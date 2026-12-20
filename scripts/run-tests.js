@@ -2660,6 +2660,49 @@ runTest("Einsingen (warmup.js): Presets, Tonart-Fortschreitung, Bass-Register & 
   assert.equal(sb.getWarmupKeyNameFromMidi(60, "minor").preferFlat, true);
 });
 
+runTest("Einsingen: Die Tonspur folgt jedem Ton, auch abwärts in melodisch Moll", () => {
+  const catalog = getLex("WARMUP_STEP_CATALOG");
+  for (const step of Object.values(catalog).filter(s => s.kind === "vocal-pattern")) {
+    const labels = sb.getWarmupDegrees(step);
+    assert.equal(labels.length, step.noteBeats.length, step.id);
+    assert.ok(labels.every(Boolean), step.id);
+  }
+  assert.deepEqual([...sb.getWarmupDegrees(catalog["minor-melodic-scale"])],
+    ["1", "2", "♭3", "4", "5", "6", "7", "8", "♭7", "♭6", "5", "4", "♭3", "2", "1"]);
+});
+
+runTest("Einsingen: Restzeit der Schlusskadenz und Tempowechsel erst ab der nächsten Runde", () => {
+  const presetId = "breath-choir";
+  const steps = sb.getWarmupStepsForPreset(presetId);
+  const stepIndex = steps.length - 1;
+  const step = steps[stepIndex];
+  assert.equal(step.kind, "choir-cadence");
+  for (let midi = 36; midi <= 82; midi++) {
+    const bass = sb.getWarmupChoirBass(midi);
+    assert.ok(bass >= 36 && bass <= midi);
+    assert.equal(bass % 12, midi % 12);
+  }
+  const beats = 1.25 + 0.8 + 4 * step.stackStepBeats + step.holdBeats + step.postRestBeats;
+  assert.equal(sb.getWarmupRoundDurationSec(step, 120), beats / 2);
+  const w = { presetId, stepIndex, status: "running", keyOffsetIndex: 0, bpm: 120, roundBpm: 80 };
+  const expected = beats * 60 / 80 + (sb.getWarmupStepRoundCount(step) - 1) * beats / 2;
+  assert.equal(sb.getWarmupRemainingSec(w), Math.round(expected));
+  assert.equal(sb.getWarmupRemainingSec({ ...w, status: "paused" }),
+    Math.round(sb.getWarmupStepRoundCount(step) * beats / 2));
+});
+
+runTest("Einsingen: Beim Schrittwechsel bleiben keine Signale der vorigen Übung stehen", () => {
+  const w = { voiceRange: "alto", bpm: 90, activeMidis: [60], patternIndex: 2,
+    breathCueText: "Einatmen", hintText: "Zyklus 1/3", vowelLabel: "A", roundStartedWallMs: 412 };
+  sb.resetWarmupCues(w);
+  assert.equal(w.activeMidis.length, 0);
+  assert.equal(w.patternIndex, -1);
+  assert.equal(w.breathCueText + w.hintText + w.vowelLabel, "");
+  assert.equal(w.roundStartedWallMs, 0);
+  assert.equal(w.voiceRange, "alto");
+  assert.equal(w.bpm, 90);
+});
+
 suite("sing");
 runTest("Mikrofon-Pitch-Analyse (pitch-capture.js): Fehler-Mapping, Median-Sprung & Gate/Sinus-Erkennung", () => {
   // 1. Fehler-Mapping

@@ -3867,7 +3867,7 @@
 @media (pointer: coarse) {
 
   :where(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .coach-close-btn, .coach-btn, .scaffold-chip-btn, .lupe-speed-btn, .module-chip-btn,
-    .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
+    .tonic-btn, .warmup-phase-pill, .warmup-breath-legend-chip, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn, .node-refresh-hint-snooze,
@@ -3877,7 +3877,7 @@
   }
 
   :is(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .coach-close-btn, .coach-btn, .scaffold-chip-btn, .lupe-speed-btn, .module-chip-btn,
-    .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
+    .tonic-btn, .warmup-phase-pill, .warmup-breath-legend-chip, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn, .node-refresh-hint-snooze,

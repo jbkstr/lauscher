@@ -1862,13 +1862,14 @@
         <div class="module-header">
           <div class="module-header-left">
             <span id="warmupTitleText" class="module-title" data-i18n="warmup.defaultTitle">5-Minuten Einsingen</span>
-            <div class="module-inline-controls">
-              <button id="warmupVoiceBtn" class="module-chip-btn chip-sage" type="button" title="Tonumfang wählen" data-i18n-title="warmup.voiceBtnTitle" aria-controls="warmupVoicePopover" aria-expanded="false">Chor-Mitte</button>
-              <button id="warmupSoundBtn" class="module-chip-btn chip-peach" type="button" title="Begleitklang wählen" data-i18n-title="warmup.soundBtnTitle" aria-controls="warmupSoundPopover" aria-expanded="false">Klavier + Stimme</button>
-              <button id="warmupBpmBtn" class="module-chip-btn chip-lilac" type="button" title="Tempo-Schieberegler öffnen" data-i18n-title="ex.bpmBtnTitle" aria-controls="warmupBpmPopover" aria-expanded="false">80 BPM</button>
-            </div>
           </div>
-          <span id="warmupRemainingBadge" class="module-badge">05:00</span>
+          <span id="warmupRemainingBadge" class="module-badge" role="timer" dir="ltr">05:00</span>
+        </div>
+
+        <div class="module-inline-controls">
+          <button id="warmupVoiceBtn" class="module-chip-btn chip-sage" type="button" title="Tonumfang wählen" data-i18n-title="warmup.voiceBtnTitle" aria-controls="warmupVoicePopover" aria-expanded="false">Chor-Mitte</button>
+          <button id="warmupSoundBtn" class="module-chip-btn chip-peach" type="button" title="Begleitklang wählen" data-i18n-title="warmup.soundBtnTitle" aria-controls="warmupSoundPopover" aria-expanded="false">Klavier + Stimme</button>
+          <button id="warmupBpmBtn" class="module-chip-btn chip-lilac" type="button" title="Tempo-Schieberegler öffnen" data-i18n-title="ex.bpmBtnTitle" aria-controls="warmupBpmPopover" aria-expanded="false">80 BPM</button>
         </div>
 
         <div id="warmupVoicePopover" class="module-inline-popover pop-accent-sage hidden">
@@ -1899,13 +1900,13 @@
           <span id="warmupBpmVal" class="popover-val">80 BPM</span>
         </div>
 
-        <div id="warmupPhasePills" class="warmup-phase-pills"></div>
+        <div id="warmupPhasePills" class="warmup-phase-pills" role="group" aria-labelledby="warmupTitleText"></div>
 
         <div class="warmup-progress-row">
           <div class="warmup-progress-track">
             <div id="warmupProgressFill" class="warmup-progress-fill" style="width: 0%;"></div>
           </div>
-          <span id="warmupStepCounter" class="warmup-step-counter">1 / 9</span>
+          <span id="warmupStepCounter" class="warmup-step-counter" dir="ltr">1 / 9</span>
         </div>
       </section>
 
@@ -1926,6 +1927,7 @@
 
           <h2 id="warmupStepTitle" class="warmup-step-title">Bauchatmung auf „ffff / ssss“</h2>
           <div id="warmupSyllableMain" class="warmup-syllable-main">ffff · ssss</div>
+          <div id="warmupContour" class="warmup-contour hidden" dir="ltr"></div>
           <div id="warmupMetaRow" class="warmup-meta-row hidden">
             <div id="warmupPatternDegrees" class="warmup-pattern-degrees hidden">1 – 2 – 3 – 2 – 1</div>
             <div id="warmupKeyNoteBadge" class="warmup-key-pill hidden">C-Dur • C4</div>

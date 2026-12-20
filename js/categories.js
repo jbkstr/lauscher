@@ -466,6 +466,7 @@ function enhanceCategoryLevelRows(container) {
 function markExerciseNodeProgress(container) {
   if (!container) return;
   enhanceCategoryLevelRows(container);
+  if (state.activeCategory === "warmup") syncWarmupCategoryOptions(container);
   container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge, .node-refresh-chip, .node-refresh-hint").forEach(el => el.remove());
   container.querySelectorAll(".subpage-node-btn").forEach(btn => btn.classList.remove("is-started", "is-mastered", "is-refresh", "is-next"));
   if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return;
@@ -3071,20 +3072,38 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
 
 }
 
+// Beim Zurückkehren können sich Tonumfang und Tempo im Programm geändert haben.
+function syncWarmupCategoryOptions(container) {
+  container.querySelectorAll("[data-select-warmup-voice]").forEach(btn => {
+    const selected = btn.dataset.selectWarmupVoice === state.warmup.voiceRange;
+    btn.classList.toggle("active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
+  });
+  container.querySelectorAll("[data-launch-warmup]").forEach(btn => {
+    const trail = btn.querySelector(".node-row-trail");
+    if (!trail) return;
+    const duration = getWarmupRemainingSec({ presetId: btn.dataset.launchWarmup, bpm: state.warmup.bpm });
+    const time = trail.querySelector("time") || document.createElement("time");
+    time.className = "warmup-duration";
+    time.dateTime = `PT${duration}S`;
+    time.textContent = formatSessionMMSS(duration);
+    if (!time.parentNode) trail.appendChild(time);
+  });
+}
+
 function renderWarmupCategoryPage(container, activeSection, categoryKey) {
-  const activeVoice = state.warmup?.voiceRange || "mixed";
   const voiceButtonsHtml = Object.values(WARMUP_VOICE_RANGES).map(vr => `
-    <button class="warmup-range-btn ${vr.id === "mixed" ? "is-wide" : ""} ${vr.id === activeVoice ? "active" : ""}" type="button" data-select-warmup-voice="${vr.id}">
+    <button class="warmup-range-btn ${vr.id === "mixed" ? "is-wide" : ""}" type="button" data-select-warmup-voice="${vr.id}">
       <span class="warmup-range-name">${tr(vr.de, vr.en)}</span>
-      <span class="warmup-range-notes">${tr(vr.subDe, vr.subEn)}</span>
+      <span class="warmup-range-notes" dir="ltr">${tr(vr.subDe, vr.subEn)}</span>
     </button>
   `).join("");
 
   container.innerHTML = `
     <div class="subpage-section">
-      <h3 class="subpage-section-title">${tr("1. Tonumfang wählen", "1. Choose Vocal Range")}</h3>
+      <h3 id="warmupRangeTitle" class="subpage-section-title">${tr("1. Tonumfang wählen", "1. Choose Vocal Range")}</h3>
       <p class="subpage-section-desc">${tr("Passt Grundton und Modulationsbereich der Übungen an dich oder deinen Chor an", "Tailors starting pitch and modulation range to your voice or choir section")}</p>
-      <div class="warmup-range-grid">${voiceButtonsHtml}</div>
+      <div class="warmup-range-grid" role="group" aria-labelledby="warmupRangeTitle">${voiceButtonsHtml}</div>
     </div>
 
     <div class="subpage-section">
@@ -3094,7 +3113,7 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
         ${WARMUP_PRESETS.map(p => `
           <button class="subpage-node-btn" type="button" data-launch-warmup="${p.id}">
             ${renderCategoryTypeTile("warmup", p.id, `<div class="node-circle ${p.circle}">${p.badge}</div>`)}
-            <span class="node-title">${tr(p.titleDe, p.titleEn)}</span>
+            <span class="node-title">${getLocalizedWarmupPreset(p.id).title}</span>
             <span class="node-sub">${tr(p.descDe, p.descEn)}</span>
           </button>
         `).join("")}
@@ -3107,9 +3126,7 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
       const voiceId = btn.dataset.selectWarmupVoice;
       if (WARMUP_VOICE_RANGES[voiceId]) {
         state.warmup.voiceRange = voiceId;
-        container.querySelectorAll("[data-select-warmup-voice]").forEach(el => {
-          el.classList.toggle("active", el.dataset.selectWarmupVoice === voiceId);
-        });
+        syncWarmupCategoryOptions(container);
       }
     });
   });

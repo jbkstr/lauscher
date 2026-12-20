@@ -3237,29 +3237,11 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   display: none;
 }
 
-.warmup-stage-card.phase-breath {
-  border-color: var(--sage);
-  background: linear-gradient(160deg, var(--surface-white) 0%, var(--sage-soft) 100%);
-}
-
-.warmup-stage-card.phase-resonance {
-  border-color: var(--lilac);
-  background: linear-gradient(160deg, var(--surface-white) 0%, var(--lilac-soft) 100%);
-}
-
-.warmup-stage-card.phase-arpeggio {
-  border-color: var(--peach);
-  background: linear-gradient(160deg, var(--surface-white) 0%, var(--peach-soft) 100%);
-}
-
-.warmup-stage-card.phase-choir {
-  border-color: var(--sage-strong);
-  background: linear-gradient(160deg, var(--surface-white) 0%, var(--sage-soft) 100%);
-}
-
 /* Größe & Sticker-Look von #warmupMascotWrap folgen den zentralen Eck-Sticker-Regeln */
 .warmup-stage-card .stage-sub {
   font-size: 0.62rem;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .warmup-step-title {
@@ -3272,10 +3254,53 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
 
 .warmup-syllable-main {
   font-size: 1.42rem;
+  font-family: var(--font-display);
   font-weight: 900;
   color: var(--raccoon-dark);
-  letter-spacing: 0.015em;
+  text-wrap: balance;
   line-height: 1.15;
+}
+
+/* Unter der Überschrift ist nur noch die untere Ecke des Stickers auf Höhe der Silben. */
+@media (min-height: 611px) and (min-width: 351px) and (max-width: 719px) {
+  #warmupStageCard #warmupSyllableMain {
+    padding-inline: 1.65rem;
+    font-size: clamp(1.12rem, 5vw, 1.42rem);
+  }
+}
+
+.warmup-contour {
+  width: 100%;
+  color: var(--lilac-strong);
+}
+
+.phase-arpeggio .warmup-contour {
+  color: var(--peach-strong);
+}
+
+.warmup-contour svg {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.warmup-contour circle {
+  fill: var(--surface-white);
+}
+
+.warmup-contour text {
+  fill: var(--raccoon-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.warmup-contour .is-current circle {
+  fill: var(--btn-primary-bg);
+}
+
+.warmup-contour .is-current text {
+  fill: var(--btn-primary-fg);
 }
 
 .warmup-meta-row {
@@ -3318,6 +3343,8 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
 
 /* Fester Container + Vektor-Größenanimation (verhindert GPU-Tile-Kreuzlinien auf Mobilgeräten) */
 .warmup-breath-orb-wrap {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--sage);
   width: 106px;
   height: 106px;
   margin: 0.08rem auto;
@@ -3340,7 +3367,7 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   gap: 0.08rem;
   text-align: center;
   padding: 0.25rem;
-  background-color: var(--sage-soft);
+  background-color: var(--surface-white);
   border: 2px solid var(--sage-strong);
   box-shadow: none;
   outline: none;
@@ -3430,7 +3457,7 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   align-items: center;
   gap: 0.2rem;
   padding: 0.18rem 0.44rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-soft);
   background-color: var(--surface-white);
   color: var(--raccoon-muted);
@@ -3446,31 +3473,6 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   width: 12px;
   height: 12px;
   flex-shrink: 0;
-}
-
-.warmup-breath-legend-chip.is-active {
-  color: var(--raccoon-dark);
-}
-
-.warmup-breath-legend-chip.is-active[data-cue="inhale"] {
-  background-color: var(--sage);
-  border-color: var(--sage-strong);
-}
-
-.warmup-breath-legend-chip.is-active[data-cue="hold"] {
-  background-color: var(--lilac-soft);
-  border-color: var(--lilac-strong);
-}
-
-.warmup-breath-legend-chip.is-active[data-cue="exhale"],
-.warmup-breath-legend-chip.is-active[data-cue="rest"] {
-  background-color: var(--sage-soft);
-  border-color: var(--sage-strong);
-}
-
-.warmup-breath-legend-chip.is-active[data-cue="pulse"] {
-  background-color: var(--peach);
-  border-color: var(--peach-strong);
 }
 
 .warmup-breath-legend-hint {
@@ -3495,12 +3497,6 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   width: 100%;
   max-width: 296px;
   margin: 0.08rem auto 0.04rem;
-  padding: 0.18rem 0.28rem;
-  border-radius: var(--radius-md);
-  background: var(--lilac-soft);
-  background: color-mix(in srgb, var(--lilac-strong) 7%, var(--surface-white));
-  border: 1px solid var(--lilac);
-  border: 1px solid color-mix(in srgb, var(--lilac-strong) 24%, var(--border-soft));
   color: var(--raccoon-dark);
   flex-shrink: 0;
 }
@@ -3632,6 +3628,27 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   transform: translateX(-50%) translateY(1.5px);
 }
 
+/* Zusätzliche Markierung für den gerade gespielten Ton, auch bei kleinen Farbunterschieden. */
+.warmup-kb-white.is-active::after,
+.warmup-kb-black.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 15%;
+  width: 70%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--sage-strong);
+}
+
+.warmup-kb-black.is-active::after {
+  background: var(--surface-white);
+}
+
+.warmup-kb-white.is-active .warmup-kb-note {
+  margin-bottom: 3px;
+}
+
 .warmup-manual-row {
   justify-content: center;
   gap: 0.36rem;
@@ -3713,93 +3730,145 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   }
 }
 
+@media (min-height: 600px) {
+  #viewWarmup .warmup-phase-pill {
+    min-height: 30px;
+    font-size: 0.73rem;
+  }
+
+  #viewWarmup .warmup-breath-legend-chip,
+  #viewWarmup .warmup-manual-row .tonic-btn {
+    min-height: 34px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+@media (max-height: 600px) {
+  .warmup-contour svg {
+    max-height: 56px;
+  }
+}
+
+#viewWarmup #warmupStageHint {
+  max-width: 46ch;
+  padding-inline: 0;
+  text-wrap: balance;
+  -webkit-line-clamp: unset;
+}
+
+#viewWarmup .warmup-breath-legend-chip.is-active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+#viewWarmup .warmup-breath-legend-chip:disabled {
+  opacity: 1;
+}
+
+#warmupRemainingBadge,
+#warmupStepCounter {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-height: 610px) and (orientation: portrait), (max-width: 350px) {
+  #viewWarmup .warmup-header-card {
+    gap: 0.26rem;
+    padding: 0.42rem 0.54rem;
+  }
+
+  #viewWarmup .warmup-header-card .module-chip-btn {
+    font-size: 0.66rem;
+    padding: 0.2rem 0.4rem;
+  }
+
+  #viewWarmup .warmup-stage-card {
+    padding: 0.45rem 0.62rem;
+    gap: 0.2rem;
+  }
+
+  #viewWarmup #warmupPhaseBadge {
+    display: none;
+  }
+
+  #viewWarmup .warmup-siren-svg {
+    max-height: 46px;
+  }
+
+  #viewWarmup .warmup-step-title {
+    font-size: 0.84rem;
+  }
+
+  #viewWarmup .warmup-syllable-main {
+    font-size: 1.1rem;
+  }
+}
+
 .warmup-range-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-top: 0.2rem;
+  gap: 4px;
+  padding: 5px;
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .warmup-range-btn {
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-md);
-  padding: 0.68rem 0.82rem;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0.24rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 0.18rem 0.36rem;
+  padding: 0.5rem 0.66rem;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  border: 0;
+  border-radius: var(--radius-md);
   text-align: start;
   cursor: pointer;
-  box-shadow: var(--shadow-card);
-  transition: transform 0.12s, border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
-}
-
-.warmup-range-btn:active {
-  transform: scale(0.97);
 }
 
 .warmup-range-btn.is-wide {
   grid-column: 1 / -1;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 0.75rem;
-  padding: 0.72rem 0.9rem;
 }
 
 .warmup-range-name {
   font-size: 0.82rem;
   font-weight: 800;
-  color: var(--raccoon-dark);
-  line-height: 1.25;
 }
 
-.warmup-range-notes {
-  font-size: 0.72rem;
+.warmup-range-notes,
+.warmup-duration {
+  font-size: 0.73rem;
   font-weight: 700;
   color: var(--raccoon-mid);
-  background-color: var(--surface-warm);
-  padding: 0.14rem 0.5rem;
-  border-radius: var(--radius-pill);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .warmup-range-btn.active {
-  background-color: var(--raccoon-dark);
-  border-color: var(--raccoon-dark);
-  box-shadow: 0 6px 14px rgba(61, 64, 91, 0.16);
-  animation: tileTapPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--sage-soft);
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
 }
 
-.warmup-range-btn.active .warmup-range-name {
-  color: #FFFFFF;
-}
-
+.warmup-range-btn.active,
 .warmup-range-btn.active .warmup-range-notes {
-  background-color: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
+  color: var(--sage-strong);
 }
 
-[data-appearance="dark"] .warmup-range-btn.active {
-  background-color: var(--btn-primary-bg);
-  border-color: var(--btn-primary-bg);
-}
+@media (min-width: 600px) {
+  .warmup-range-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 
-[data-appearance="dark"] .warmup-range-btn.active .warmup-range-name,
-[data-appearance="dark"] .warmup-range-btn.active .warmup-range-notes {
-  color: var(--btn-primary-fg);
-}
+  .warmup-range-btn.is-wide {
+    grid-column: auto;
+  }
 
-[data-appearance="dark"] .warmup-range-btn.active .warmup-range-notes {
-  background-color: rgba(0, 0, 0, 0.16);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .warmup-range-btn.active {
-    animation: none !important;
+  .warmup-range-btn {
+    flex-direction: column;
+    justify-content: center;
   }
 }
 

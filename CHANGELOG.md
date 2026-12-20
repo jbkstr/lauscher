@@ -15,6 +15,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Linked free rhythm and melody dictations as optional deepening steps in the Advanced Music Course (P4) and Music College Foundations (P5) learning paths without affecting existing 100% completions.
 
 **Improved**
+- Refreshed all seven Singing routines with a compact voice range selector, tempo-based durations, live progress and a pitch contour that highlights each scale degree in time with the accompaniment. Fixed replay from pause, stale cues after navigation, choir timing and instrument selection, and clipped guidance on smaller screens.
 - Redrew the Notation exercise icons for clefs, grand staff and key signatures at a consistent size. Interval reading now shows two notes, and two-voice dictation uses the dictation icon.
 - Improved free melody dictation entry: moved the `+` insert-note button to the top-left with an accent colour, highlighted the active note on the staff, and made previously placed notes tappable for pitch, accidental, tie and delete edits.
 - Localized Sing Melodies and Sight-Singing in French, Spanish, Italian, Polish, Ukrainian, Urdu, Turkish and Arabic.

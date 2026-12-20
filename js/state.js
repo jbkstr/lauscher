@@ -145,7 +145,9 @@ class AppState {
       token: 0,
       timerId: null,
       tickIntervalId: null,
-      tickAnchorSec: 0,
+      singleRound: false,
+      roundBpm: null,
+      patternIndex: -1,
       roundStartedWallMs: 0,
       currentTonicMidi: 60,
       activeMidis: [],
@@ -723,18 +725,11 @@ class AppState {
       mainTitle.textContent = tr("Ergebnis", "Result");
       el.textContent = getCategoryTitle(resCat);
     } else if (this.currentView === "warmup") {
-      const presetId = this.warmup?.presetId || "full-5min";
-      const preset = typeof getLocalizedWarmupPreset === "function"
-        ? getLocalizedWarmupPreset(presetId)
-        : null;
       const range = typeof getLocalizedWarmupVoiceRange === "function"
         ? getLocalizedWarmupVoiceRange(this.warmup?.voiceRange || "mixed")
         : null;
-      const isWarmupPreset = presetId === "full-5min" || presetId === "quick-3min";
-      mainTitle.textContent = isWarmupPreset
-        ? tr("Einsing-Helfer", "Vocal Warmup")
-        : tr("Singen", "Singing");
-      el.textContent = `${preset ? preset.title : tr("5-Minuten Einsingen", "5-Min Warmup")} • ${range ? range.label : tr("Chor-Mitte", "Choir Mid")}`;
+      mainTitle.textContent = getCategoryTitle("warmup");
+      el.textContent = range ? `${range.label} · ${range.sub}` : tr("Chor-Mitte", "Choir Mid");
     } else if (this.currentView === "metronome") {
       const metro = this.metronome || {};
       const beatLen = Array.isArray(metro.beats) ? metro.beats.length : 4;

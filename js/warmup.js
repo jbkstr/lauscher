@@ -197,7 +197,7 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Gentle 5th Vocal Siren",
     syllableDe: "Ng / Brrrr / Wuu",
     syllableEn: "Ng / Brrrr / Woo",
-    degreesText: "1 ↗ 5 ↘ 1 (Glide)",
+    degreesText: "1 ↗ 5 ↘ 1",
     hintDe: "Stufenlos und weich wie eine Sirene nach oben und wieder zurück gleiten – keine Stufen, kein Druck!",
     hintEn: "Glide smoothly up and back down like a siren — continuous pitch, zero strain!",
     sirenWaypoints: [
@@ -219,7 +219,7 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Octave Siren (Passaggio)",
     syllableDe: "Ng / Wuu / Mmm",
     syllableEn: "Ng / Woo / Mmm",
-    degreesText: "1 ↗ 8 ↘ 1 (Glide)",
+    degreesText: "1 ↗ 8 ↘ 1",
     hintDe: "Lass die Stimme stufenlos durch den Registerübergang (Brust → Kopf → Brust) gleiten – oben schlank und leicht bleiben.",
     hintEn: "Slide smoothly through your vocal bridge (chest → head → chest) — stay light and narrow at the top.",
     sirenWaypoints: [
@@ -265,7 +265,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Humming & Lip Trills",
     syllableDe: "Mmm / Brrrr",
     syllableEn: "Mmm / Brrrr",
-    degreesText: "1 – 2 – 3 – 2 – 1",
     hintDe: "Weich nach vorne an die Lippen summen oder locker blubbern lassen (SOVT).",
     hintEn: "Hum gently forward to the lips or flutter with a relaxed lip trill (SOVT).",
     semitones: [0, 2, 4, 2, 0],
@@ -284,7 +283,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Descending 5th Sigh",
     syllableDe: "Mjaa – Nuu",
     syllableEn: "Myaa – Noo",
-    degreesText: "5 – 4 – 3 – 2 – 1",
     hintDe: "Mit einem sanften Seufzer von oben weich durch das Register gleiten – Kiefer bleibt locker.",
     hintEn: "Glide gently downward like a relaxed sigh — keep the jaw soft and effortless.",
     semitones: [7, 5, 4, 2, 0],
@@ -305,7 +303,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Major Scale (Up & Down)",
     syllableDe: "La – la / Do – Re – Mi",
     syllableEn: "La – la / Do – Re – Mi",
-    degreesText: "1 – 2 – 3 – 4 – 5 – 6 – 7 – 8 ↘ 1",
     hintDe: "Gleichmäßig legato über die ganze Oktave singen – die Halbtonschritte 3–4 und 7–8 bewusst hoch denken.",
     hintEn: "Sing smoothly legato across the full octave — keep half-steps 3–4 and 7–8 bright and lifted.",
     semitones: [0, 2, 4, 5, 7, 9, 11, 12, 11, 9, 7, 5, 4, 2, 0],
@@ -326,7 +323,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Natural Minor Scale (Up & Down)",
     syllableDe: "Na – na – na",
     syllableEn: "Na – na – na",
-    degreesText: "1 – 2 – ♭3 – 4 – 5 – ♭6 – ♭7 – 8 ↘ 1",
     hintDe: "Weiche Moll-Farbe halten – auf die kleine Terz (♭3) und die entspannten Stufen ♭6 und ♭7 achten.",
     hintEn: "Keep a warm minor color — listen closely to the minor 3rd (♭3) and relaxed ♭6 and ♭7.",
     semitones: [0, 2, 3, 5, 7, 8, 10, 12, 10, 8, 7, 5, 3, 2, 0],
@@ -347,7 +343,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Harmonic Minor Scale (Up & Down)",
     syllableDe: "Ma – ma – ma",
     syllableEn: "Ma – ma – ma",
-    degreesText: "1 – 2 – ♭3 – 4 – 5 – ♭6 – 7 – 8 ↘ 1",
     hintDe: "Zwischen ♭6 und erhöhter 7. Stufe sauber spannen – der Leitton (7) zieht eng zur Oktave.",
     hintEn: "Span the wider step between ♭6 and raised 7 cleanly — let the leading tone (7) pull into the octave.",
     semitones: [0, 2, 3, 5, 7, 8, 11, 12, 11, 8, 7, 5, 3, 2, 0],
@@ -368,7 +363,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Melodic Minor Scale (Up & Down)",
     syllableDe: "La – le – li – lo",
     syllableEn: "La – le – li – lo",
-    degreesText: "↗ 1…♭3…6–7–8  •  ↘ ♭7–♭6…1",
     hintDe: "Aufwärts mit hoher 6. und 7. Stufe fließend öffnen, abwärts weich über ♭7 und ♭6 natürlich zurückkehren.",
     hintEn: "Ascend smoothly with raised 6th and 7th, then descend naturally through ♭7 and ♭6.",
     semitones: [0, 2, 3, 5, 7, 9, 11, 12, 10, 8, 7, 5, 3, 2, 0],
@@ -387,7 +381,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Triad Syllable Arpeggio",
     syllableDe: "Ma – Me – Mi – Mo – Mu",
     syllableEn: "Mah – Meh – Mee – Moh – Moo",
-    degreesText: "1 – 3 – 5 – 3 – 1",
     hintDe: "Vokale auf demselben Stimmstrom verbinden, bei jedem Halbton frisch nach oben denken.",
     hintEn: "Link vowels on one steady airflow; think gently upward as each half-step rises.",
     semitones: [0, 4, 7, 4, 0],
@@ -406,7 +399,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Bouncy Octave Arpeggio",
     syllableDe: "Ha – ha – ha – ha!",
     syllableEn: "Ha – ha – ha – ha!",
-    degreesText: "1 – 3 – 5 – 8 – 5 – 3 – 1",
     hintDe: "Leicht und präzise aus dem Zwerchfell abfedern – oben offen und ohne Druck klingen.",
     hintEn: "Bounce lightly from the core — let the top octave ring open without pushing.",
     semitones: [0, 4, 7, 12, 7, 4, 0],
@@ -425,7 +417,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Register Cool-Down (Descending)",
     syllableDe: "Joo – oo – ooh",
     syllableEn: "Yoh – oh – ooh",
-    degreesText: "8 – 5 – 3 – 1",
     hintDe: "Kopfklang behutsam in die entspannte Mittellage mitnehmen und weich abrunden.",
     hintEn: "Carry head resonance smoothly back down into a relaxed middle voice.",
     semitones: [12, 7, 4, 0],
@@ -444,7 +435,6 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "Vowel Morph & Blend",
     syllableDe: "U → O → A → E → I",
     syllableEn: "Oo → Oh → Ah → Eh → Ee",
-    degreesText: "1 • Vokalausgleich",
     hintDe: "Auf einem liegenden Ton weich von dunklem U bis hellem I übergehen, ohne dass der Klang abreißt.",
     hintEn: "Morph smoothly across all five vowels on one steady pitch without breaking the line.",
     vowelsDe: ["Uuuu…", "Oooo…", "Aaaa…", "Eeee…", "Iiii…"],
@@ -471,11 +461,10 @@ const WARMUP_STEP_CATALOG = {
     titleEn: "SATB Choir Blend & Cadence",
     syllableDe: "Nuu / Ahh (SATB)",
     syllableEn: "Noo / Ahh (SATB)",
-    degreesText: "Bass → Tenor → Alt → Sopran",
     hintDe: "Jede Stimme rastet nacheinander in den reinen Schlussakkord ein – ruhig lauschen und einschwingen.",
     hintEn: "Hear each voice lock in from root up to 3rd and 8ve — blend smoothly into just intonation.",
     keyOffsets: [0, 2, 4],
-    cadenceBeat: 1.35,
+    breathGapBeats: 0.8,
     stackStepBeats: 1.15,
     holdBeats: 4.5,
     postRestBeats: 1.4
@@ -609,7 +598,7 @@ function getLocalizedWarmupPreset(presetId = state?.warmup?.presetId) {
   const raw = WARMUP_PRESETS.find(p => p.id === presetId) || WARMUP_PRESETS[0];
   return {
     ...raw,
-    title: tr(raw.titleDe, raw.titleEn),
+    title: tr(raw.titleDe, raw.titleEn).replace(/(\d) (?=\S)/g, "$1\u00a0"),
     desc: tr(raw.descDe, raw.descEn)
   };
 }
@@ -690,17 +679,19 @@ function getWarmupStepRoundCount(step) {
   return Array.isArray(step.keyOffsets) && step.keyOffsets.length ? step.keyOffsets.length : 1;
 }
 
+const WARMUP_BREATH_RELEASE_MS = 220;
+
 function getWarmupRoundDurationSec(step, bpm = WARMUP_DEFAULT_BPM) {
   const beatSec = 60 / Math.max(60, Math.min(140, Number(bpm) || WARMUP_DEFAULT_BPM));
   if (step.kind === "breath-orb") {
     if (Array.isArray(step.cycleRounds) && step.cycleRounds.length > 0) {
-      return step.cycleRounds.reduce(
+      return WARMUP_BREATH_RELEASE_MS / 1000 + step.cycleRounds.reduce(
         (sum, r) => sum + (r.phases || []).reduce((ps, p) => ps + p.sec, 0),
         0
       );
     }
     const oneCycle = (step.cyclePhases || []).reduce((sum, p) => sum + p.sec, 0);
-    return (step.cycles || 3) * oneCycle;
+    return (step.cycles || 3) * oneCycle + WARMUP_BREATH_RELEASE_MS / 1000;
   }
   if (step.kind === "breath-pulse") {
     return ((step.pulseCount || 4) + (step.sustainBeats || 0) + (step.restBeats || 2.5)) * beatSec;
@@ -713,7 +704,7 @@ function getWarmupRoundDurationSec(step, bpm = WARMUP_DEFAULT_BPM) {
     return ((step.cueChordBeats || 1.35) + (step.breathGapBeats || 0.8) + vowelsLen * (step.vowelStepBeats || 1.9) + (step.postRestBeats || 1.0)) * beatSec;
   }
   if (step.kind === "choir-cadence") {
-    return (4 * (step.cadenceBeat || 1.35) + 4 * (step.stackStepBeats || 1.15) + (step.holdBeats || 4.5) + (step.postRestBeats || 1.4)) * beatSec;
+    return ((step.cueChordBeats || 1.25) + (step.breathGapBeats || 0.75) + 4 * (step.stackStepBeats || 1.15) + (step.holdBeats || 4.5) + (step.postRestBeats || 1.4)) * beatSec;
   }
   const notesBeats = (step.noteBeats || []).reduce((sum, b) => sum + b, 0);
   return ((step.cueChordBeats || 1.25) + (step.breathGapBeats || 0.75) + notesBeats + (step.postRestBeats || 0.85)) * beatSec;
@@ -732,6 +723,10 @@ function getWarmupRemainingSec(w = state.warmup) {
     const roundSec = getWarmupRoundDurationSec(step, bpm);
     const startRound = i === sIdx ? Math.max(0, Math.min(roundCount - 1, w?.keyOffsetIndex || 0)) : 0;
     totalSec += (roundCount - startRound) * roundSec;
+    // Bereits geplante Töne behalten beim Verschieben des Reglers ihr ursprüngliches Tempo.
+    if (i === sIdx && w.status === "running" && w.roundBpm && w.roundBpm !== bpm) {
+      totalSec += getWarmupRoundDurationSec(step, w.roundBpm) - roundSec;
+    }
   }
   return Math.max(0, Math.round(totalSec));
 }
@@ -821,6 +816,7 @@ function renderWarmupBreathLegend(step, show) {
     legend.append(chipsRow, hint);
   }
   legend.classList.toggle("is-running", w?.status === "running");
+  legend.querySelectorAll("button").forEach(chip => { chip.disabled = w?.status === "running"; });
   syncWarmupBreathLegendActive(w?.status === "running" ? w.breathCueKey : "");
 }
 
@@ -831,8 +827,9 @@ function previewWarmupBreathCue(cue) {
   const step = steps[Math.min(w.stepIndex, steps.length - 1)];
   const baseMidi = getWarmupBreathBaseMidi(getWarmupTonicMidi(step, w.keyOffsetIndex || 0, w));
   const durSec = WARMUP_BREATH_PREVIEW_SEC[cue] || 2;
+  const checkToken = w.token;
   const play = () => {
-    if (state.warmup.status === "running") return;
+    if (state.currentView !== "warmup" || state.warmup.token !== checkToken || state.warmup.status === "running") return;
     audioEngine.stopPlayback?.();
     if (cue === "pulse") audioEngine.playWarmupBreathPulse(baseMidi, true);
     else audioEngine.playWarmupBreathCue(cue, baseMidi, durSec);
@@ -855,7 +852,6 @@ function previewWarmupBreathCue(cue) {
   }
   syncWarmupBreathLegendActive(cue);
   if (_warmupBreathPreviewTimerId !== null) clearTimeout(_warmupBreathPreviewTimerId);
-  const checkToken = w.token;
   _warmupBreathPreviewTimerId = setTimeout(() => {
     _warmupBreathPreviewTimerId = null;
     if (state.warmup.token !== checkToken || state.warmup.status === "running") return;
@@ -928,8 +924,8 @@ function renderWarmupSirenStage(step, tonicMidi, progressFrac = -1) {
   const lowNoteLabel = midiToGermanNote(tonicMidi, keyInfo.preferFlat);
   const highNoteLabel = midiToGermanNote(tonicMidi + maxSemi, keyInfo.preferFlat);
 
-  const x0 = 34;
-  const x1 = 248;
+  const x0 = 42;
+  const x1 = 255;
   const yBot = 74;
   const yTop = 20;
   const toX = (f) => x0 + f * (x1 - x0);
@@ -963,8 +959,8 @@ function renderWarmupSirenStage(step, tonicMidi, progressFrac = -1) {
     <svg class="warmup-siren-svg" viewBox="0 0 280 94" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <line x1="${x0}" y1="${yTop}" x2="${x1}" y2="${yTop}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.22"/>
       <line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.22"/>
-      <text x="${x0 - 6}" y="${yTop + 4}" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700" fill="var(--lilac-strong, #8b7ec8)">${escapeHtml(highNoteLabel)}</text>
-      <text x="${x0 - 6}" y="${yBot + 4}" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700" fill="currentColor" opacity="0.72">${escapeHtml(lowNoteLabel)}</text>
+      <text x="${x0 - 6}" y="${yTop + 4}" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700" fill="var(--lilac-strong, #8b7ec8)">${escapeHtml(highNoteLabel)}</text>
+      <text x="${x0 - 6}" y="${yBot + 4}" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700" fill="currentColor" opacity="0.72">${escapeHtml(lowNoteLabel)}</text>
       <path class="warmup-siren-track" d="${fullPath}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
       <path id="warmupSirenActivePath" class="warmup-siren-active" d="${activePath}" fill="none" stroke="var(--lilac-strong, #8b7ec8)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
       <circle id="warmupSirenGlow" cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="${progressFrac >= 0 ? 11 : 7}" fill="var(--peach-strong, #e07a5f)" opacity="${progressFrac >= 0 ? 0.28 : 0.16}"/>
@@ -977,8 +973,8 @@ function startWarmupSirenAnimation(step, tonicMidi, glideDurMs, token) {
   stopWarmupSirenAnimation();
   const wps = step.sirenWaypoints || [{ tFrac: 0, semi: 0 }, { tFrac: 0.5, semi: 7 }, { tFrac: 1, semi: 0 }];
   const maxSemi = Math.max(5, ...wps.map(p => p.semi || 0));
-  const x0 = 34;
-  const x1 = 248;
+  const x0 = 42;
+  const x1 = 255;
   const yBot = 74;
   const yTop = 20;
   const toX = (f) => x0 + f * (x1 - x0);
@@ -1032,10 +1028,25 @@ function startWarmupSirenAnimation(step, tonicMidi, glideDurMs, token) {
   _warmupSirenRafId = requestAnimationFrame(tick);
 }
 
+function resetWarmupCues(w) {
+  w.activeMidis = [];
+  w.patternIndex = -1;
+  w.breathCueKey = "idle";
+  w.breathCueText = "";
+  w.vowelLabel = "";
+  w.hintText = "";
+  w.roundBpm = null;
+  w.roundStartedWallMs = 0;
+}
+
 function clearWarmupTimers() {
   const w = state.warmup;
   if (!w) return;
   w.token += 1;
+  if (_warmupBreathPreviewTimerId !== null) {
+    clearTimeout(_warmupBreathPreviewTimerId);
+    _warmupBreathPreviewTimerId = null;
+  }
   stopWarmupBreathPhaseTimer();
   stopWarmupSirenAnimation();
   if (w.timerId !== null) {
@@ -1075,12 +1086,19 @@ function toggleWarmupPopover(popoverId, btnId) {
   }
 }
 
+// Auch für Tenor und Bass muss der Grundton des Schlussakkords erhalten bleiben.
+function getWarmupChoirBass(tonicMidi) {
+  return tonicMidi >= 48 ? tonicMidi - 12 : tonicMidi;
+}
+
 function renderWarmupKeyboard(tonicMidi, activeMidis = []) {
   const wrap = document.getElementById("warmupKeyboardWrap");
   if (!wrap) return;
 
   const activeSet = new Set(Array.isArray(activeMidis) ? activeMidis : []);
-  const startBase = Math.max(36, Math.min(72, (Number.isFinite(tonicMidi) ? tonicMidi : 60) - 2));
+  const step = getWarmupStepsForPreset()[state.warmup.stepIndex];
+  const lowest = step?.kind === "choir-cadence" ? getWarmupChoirBass(tonicMidi) : tonicMidi - 2;
+  const startBase = Math.max(36, Math.min(72, lowest));
   const firstWhite = prevWhiteMidi(startBase);
 
   const whiteKeys = [];
@@ -1104,6 +1122,7 @@ function renderWarmupKeyboard(tonicMidi, activeMidis = []) {
     btn.className = "warmup-kb-white";
     btn.id = `warmupKey_${wk.midi}`;
     btn.dataset.midi = wk.midi;
+    btn.setAttribute("aria-label", midiToGermanNote(wk.midi));
     if (wk.midi === tonicMidi) btn.classList.add("is-tonic");
     if (activeSet.has(wk.midi)) btn.classList.add("is-active");
 
@@ -1131,6 +1150,7 @@ function renderWarmupKeyboard(tonicMidi, activeMidis = []) {
     btn.className = "warmup-kb-black";
     btn.id = `warmupKey_${bk.midi}`;
     btn.dataset.midi = bk.midi;
+    btn.setAttribute("aria-label", midiToGermanNote(bk.midi));
     btn.style.left = `${((bk.afterWhiteIdx + 1) / whiteCount) * 100}%`;
     btn.style.width = `${blackWidthPct}%`;
     if (bk.midi === tonicMidi) btn.classList.add("is-tonic");
@@ -1163,26 +1183,74 @@ function updateWarmupKeyboardHighlights(tonicMidi, activeMidis = []) {
 }
 
 async function auditionWarmupKeyboardNote(midi) {
-  await ensureAudioReady();
   const w = state.warmup;
+  const token = w.token;
+  prepareAudioNonBlocking();
+  if (!audioEngine.isInitialized) await ensureAudioReady();
+  if (w.token !== token || state.currentView !== "warmup") return;
   audioEngine.playWarmupNotes(w.soundMode, [midiToNote(midi)], 0.85, false);
   w.activeMidis = [midi];
   updateWarmupKeyboardHighlights(w.currentTonicMidi, [midi]);
-  const checkToken = w.token;
   setTimeout(() => {
-    if (state.warmup.token === checkToken && state.warmup.status !== "running") {
+    if (w.token === token && w.activeMidis[0] === midi && w.status !== "running") {
       state.warmup.activeMidis = [];
       updateWarmupKeyboardHighlights(state.warmup.currentTonicMidi, []);
     }
   }, 550);
 }
 
-function syncWarmupCountdownDisplay(liveDecrementSec = 0) {
+function syncWarmupCountdownDisplay() {
+  const w = state.warmup;
+  const steps = getWarmupStepsForPreset(w.presetId);
+  const step = steps[w.stepIndex];
+  const elapsed = w.status === "running" && w.roundStartedWallMs
+    ? Math.max(0, (Date.now() - w.roundStartedWallMs) / 1000) : 0;
   const badge = document.getElementById("warmupRemainingBadge");
-  if (!badge) return;
-  const baseRem = getWarmupRemainingSec(state.warmup);
-  const shown = Math.max(0, baseRem - Math.max(0, Math.floor(liveDecrementSec)));
-  badge.textContent = `${formatSessionMMSS(shown)}`;
+  if (badge) badge.textContent = formatSessionMMSS(Math.max(0, getWarmupRemainingSec(w) - Math.floor(elapsed)));
+
+  const progress = document.getElementById("warmupProgressFill");
+  if (!progress) return;
+  const fraction = step ? Math.min(1, elapsed / getWarmupRoundDurationSec(step, w.roundBpm || w.bpm)) : 0;
+  const position = w.stepIndex + (w.keyOffsetIndex + fraction) / getWarmupStepRoundCount(step);
+  progress.style.width = w.status === "completed" ? "100%" : `${100 * position / steps.length}%`;
+}
+
+// Die tatsächliche Tonfolge abbilden, einschließlich der abwärts veränderten melodischen Molltonleiter.
+function getWarmupDegrees(step) {
+  const labels = ["1", "♭2", "2", "♭3", "3", "4", "♯4", "5", "♭6", "6", "♭7", "7", "8"];
+  return step.semitones.map(semi => labels[semi]);
+}
+
+function renderWarmupContour(step, index) {
+  const wrap = document.getElementById("warmupContour");
+  if (!wrap) return;
+  wrap.classList.toggle("hidden", !step);
+  if (!step) return;
+  if (wrap.dataset.step !== step.id) {
+    wrap.dataset.step = step.id;
+    const degrees = getWarmupDegrees(step);
+    const spacing = step.isScale ? 23 : 38;
+    const width = 28 + (degrees.length - 1) * spacing;
+    const pitchScale = step.isScale ? 3.65 : 3.2;
+    const height = 28 + Math.max(...step.semitones) * pitchScale;
+    const points = step.semitones.map((semi, i) => [14 + i * spacing, height - 14 - semi * pitchScale]);
+    const nodes = points.map(([x, y], i) => `
+      <g transform="translate(${x} ${y})">
+        <circle r="${step.isScale ? 10.5 : 13}"/>
+        <text y="4" text-anchor="middle">${degrees[i]}</text>
+      </g>`).join("");
+    wrap.innerHTML = `
+      <svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${degrees.join(" – ")}">
+        <polyline points="${points.join(" ")}" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".42"/>
+        ${nodes}
+      </svg>`;
+  }
+  highlightWarmupDegree(index);
+}
+
+function highlightWarmupDegree(index) {
+  const nodes = document.querySelectorAll("#warmupContour g");
+  nodes.forEach((node, i) => node.classList.toggle("is-current", i === index));
 }
 
 function renderWarmupView() {
@@ -1207,42 +1275,52 @@ function renderWarmupView() {
   const voiceBtn = document.getElementById("warmupVoiceBtn");
   if (voiceBtn) voiceBtn.textContent = voiceRange.label;
   document.querySelectorAll("[data-warmup-voice]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.warmupVoice === w.voiceRange);
+    const selected = btn.dataset.warmupVoice === w.voiceRange;
+    btn.classList.toggle("active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
   });
 
   const soundBtn = document.getElementById("warmupSoundBtn");
   if (soundBtn) soundBtn.textContent = soundMode.label;
   document.querySelectorAll("[data-warmup-sound]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.warmupSound === w.soundMode);
+    const selected = btn.dataset.warmupSound === w.soundMode;
+    btn.classList.toggle("active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
   });
 
   const bpmSlider = document.getElementById("warmupBpmSlider");
   if (bpmSlider) bpmSlider.value = w.bpm;
   syncWarmupTempoUI(w.bpm);
 
-  syncWarmupCountdownDisplay(0);
+  syncWarmupCountdownDisplay();
 
   const pillsWrap = document.getElementById("warmupPhasePills");
   if (pillsWrap) {
-    const activePhaseNum = phaseInfo.num;
-    pillsWrap.innerHTML = WARMUP_PHASES.map(p => {
-      const hasPhaseSteps = steps.some(s => s.phaseId === p.id);
-      if (!hasPhaseSteps) return "";
-      const cls = p.num < activePhaseNum ? "is-done" : (p.num === activePhaseNum ? "is-active" : "");
-      return `<button type="button" class="warmup-phase-pill ${cls}" data-warmup-phase="${p.id}">${getWarmupPhasePillLabel(p, steps)}</button>`;
-    }).join("");
-    pillsWrap.querySelectorAll("[data-warmup-phase]").forEach(pill => {
-      pill.addEventListener("click", () => {
-        jumpToWarmupPhase(pill.dataset.warmupPhase);
-      });
+    const phases = WARMUP_PHASES.filter(p => steps.some(s => s.phaseId === p.id));
+    pillsWrap.classList.toggle("hidden", phases.length < 2);
+    // Vorhandene Knöpfe behalten, damit beim Phasenwechsel der Tastaturfokus bleibt.
+    const key = `${w.presetId}|${getAppLanguage()}`;
+    if (pillsWrap.dataset.key !== key) {
+      pillsWrap.dataset.key = key;
+      pillsWrap.replaceChildren(...phases.map(p => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "warmup-phase-pill";
+        pill.dataset.warmupPhase = p.id;
+        // Die Nummern in den Sprachpaketen beziehen sich auf das vollständige Programm.
+        pill.textContent = getWarmupPhasePillLabel(p, steps).replace(/^\d+\s+/, "");
+        pill.addEventListener("click", () => jumpToWarmupPhase(p.id));
+        return pill;
+      }));
+    }
+    phases.forEach((phase, i) => {
+      const pill = pillsWrap.children[i];
+      const active = phase.id === step.phaseId && w.status !== "completed";
+      pill.classList.toggle("is-done", phase.num < phaseInfo.num || w.status === "completed");
+      pill.classList.toggle("is-active", active);
+      pill.setAttribute("aria-pressed", String(active));
     });
   }
-
-  const pct = w.status === "completed"
-    ? 100
-    : Math.round(((safeIdx + (w.keyOffsetIndex / Math.max(1, getWarmupStepRoundCount(step)))) / Math.max(1, steps.length)) * 100);
-  const progressEl = document.getElementById("warmupProgressFill");
-  if (progressEl) progressEl.style.width = `${Math.max(0, Math.min(100, pct))}%`;
 
   const counterEl = document.getElementById("warmupStepCounter");
   if (counterEl) {
@@ -1268,7 +1346,7 @@ function renderWarmupView() {
   if (phaseBadgeEl) {
     phaseBadgeEl.textContent = w.status === "completed"
       ? tr("TRAINING ABGESCHLOSSEN", "SESSION COMPLETE")
-      : getWarmupStagePhaseLabel(step, phaseInfo);
+      : getWarmupStagePhaseLabel(step, phaseInfo).split("•").pop().trim();
   }
 
   const orbWrap = document.getElementById("warmupBreathOrbWrap");
@@ -1295,7 +1373,7 @@ function renderWarmupView() {
   if (sirenWrap) {
     const showSiren = isSiren && w.status !== "completed";
     sirenWrap.classList.toggle("hidden", !showSiren);
-    if (showSiren) {
+    if (showSiren && _warmupSirenRafId === null) {
       renderWarmupSirenStage(step, tonicMidi, -1);
     }
   }
@@ -1315,10 +1393,14 @@ function renderWarmupView() {
   }
 
   const degEl = document.getElementById("warmupPatternDegrees");
-  const showDeg = !isBreath && w.status !== "completed" && Boolean(step.degreesText);
+  renderWarmupContour(step.kind === "vocal-pattern" && w.status !== "completed" ? step : null, w.patternIndex);
+  const showDeg = (isSiren || step.kind === "choir-cadence") && w.status !== "completed";
   if (degEl) {
     degEl.classList.toggle("hidden", !showDeg);
-    if (showDeg) degEl.textContent = step.degreesText;
+    if (showDeg) {
+      degEl.textContent = isSiren ? step.degreesText : ["bass", "tenor", "alto", "soprano"]
+        .map(id => getLocalizedWarmupVoiceRange(id).label).join(" → ");
+    }
   }
 
   const stepTonality = step.tonality === "minor" ? "minor" : "major";
@@ -1354,11 +1436,15 @@ function renderWarmupView() {
 
   const manualBar = document.getElementById("warmupManualBar");
   const kbWrap = document.getElementById("warmupKeyboardWrap");
-  const hideTonalTools = isBreath;
-  if (manualBar) manualBar.classList.toggle("hidden", isBreath || w.status === "completed");
+  const hideTonalTools = isBreath || w.status === "completed";
+  const down = document.getElementById("warmupKeyDownBtn");
+  const up = document.getElementById("warmupKeyUpBtn");
+  if (down) down.disabled = tonicMidi <= 36 || w.transposeShift <= -12;
+  if (up) up.disabled = tonicMidi >= 82 || w.transposeShift >= 12;
+  if (manualBar) manualBar.classList.toggle("hidden", hideTonalTools);
   if (kbWrap) {
-    kbWrap.classList.toggle("hidden", hideTonalTools || w.status === "completed");
-    if (!hideTonalTools && w.status !== "completed") {
+    kbWrap.classList.toggle("hidden", hideTonalTools);
+    if (!hideTonalTools) {
       renderWarmupKeyboard(tonicMidi, w.activeMidis);
     }
   }
@@ -1382,8 +1468,8 @@ function renderWarmupView() {
 
   const prevBtn = document.getElementById("warmupPrevBtn");
   const nextBtn = document.getElementById("warmupNextBtn");
-  if (prevBtn) prevBtn.disabled = safeIdx <= 0 && w.keyOffsetIndex <= 0;
-  if (nextBtn) nextBtn.disabled = safeIdx >= steps.length - 1 && w.status === "completed";
+  if (prevBtn) prevBtn.disabled = w.stepIndex <= 0;
+  if (nextBtn) nextBtn.disabled = safeIdx >= steps.length - 1;
 
   state.updateHeaderSubtext();
 }
@@ -1429,24 +1515,24 @@ function runCurrentWarmupRound() {
   const stepTonality = step.tonality === "minor" ? "minor" : "major";
   const keyInfo = getWarmupKeyNameFromMidi(tonicMidi, stepTonality);
   w.currentTonicMidi = tonicMidi;
-  w.activeMidis = [];
-  w.vowelLabel = "";
-  w.breathCueKey = "idle";
-  w.breathCueText = "";
-  w.hintText = tr(step.hintDe, step.hintEn);
+  resetWarmupCues(w);
+  w.roundBpm = w.bpm;
   w.roundStartedWallMs = Date.now();
 
   if (w.tickIntervalId !== null) clearInterval(w.tickIntervalId);
   w.tickIntervalId = setInterval(() => {
     if (!state.warmup || state.warmup.status !== "running" || state.warmup.token !== token) return;
-    const elapsedSec = (Date.now() - state.warmup.roundStartedWallMs) / 1000;
-    syncWarmupCountdownDisplay(elapsedSec);
+    syncWarmupCountdownDisplay();
   }, 500);
 
   renderWarmupView();
 
   const advanceRoundOrStep = () => {
     if (!state.warmup || state.warmup.token !== token || state.warmup.status !== "running") return;
+    if (w.singleRound) {
+      pauseWarmupSession();
+      return;
+    }
     w.keyOffsetIndex += 1;
     resetMascotSlot("warmup");
     if (w.keyOffsetIndex >= roundCount) {
@@ -1507,7 +1593,7 @@ function runCurrentWarmupRound() {
         }
       });
     });
-    scheduleWarmupCallback(advanceRoundOrStep, cursorMs + 220, token);
+    scheduleWarmupCallback(advanceRoundOrStep, cursorMs + WARMUP_BREATH_RELEASE_MS, token);
     return;
   }
 
@@ -1637,6 +1723,7 @@ function runCurrentWarmupRound() {
         w.vowelLabel = vLabel;
         const sylEl = document.getElementById("warmupSyllableMain");
         if (sylEl) sylEl.textContent = vLabel;
+        if (w.soundMode === "voice") return;
         if (vIdx === 2) {
           audioEngine.playWarmupNotes("piano", subDomNotes, (stepMs * 2.08) / 1000, true, false, { legato: "chord" });
         } else if (vIdx === 4) {
@@ -1651,10 +1738,9 @@ function runCurrentWarmupRound() {
   }
 
   if (step.kind === "choir-cadence") {
-    const cBeatMs = (step.cadenceBeat || 1.35) * beatMs;
     const sBeatMs = (step.stackStepBeats || 1.15) * beatMs;
     const holdMs = (step.holdBeats || 4.5) * beatMs;
-    const bassMidi = Math.max(40, tonicMidi >= 48 ? tonicMidi - 12 : tonicMidi);
+    const bassMidi = getWarmupChoirBass(tonicMidi);
     const tenorMidi = bassMidi + 7;
     const altMidi = bassMidi + 12;
     const sopMidi = bassMidi + 16;
@@ -1666,7 +1752,7 @@ function runCurrentWarmupRound() {
       { midi: sopMidi,  labelDe: "4. Sopran: Strahlende Terz!",    labelEn: "4. Soprano: Shining major 3rd!" }
     ];
 
-    const stackStartMs = cueMs + beatMs * 0.8;
+    const stackStartMs = startVocalMs;
     const accumulated = [];
     layers.forEach((layer, idx) => {
       audioEngine.registerTimer(() => {
@@ -1680,7 +1766,7 @@ function runCurrentWarmupRound() {
           holdNoteSec,
           false
         );
-        if (isLast && w.soundMode !== "voice") {
+        if (isLast && w.soundMode === "piano-voice") {
           audioEngine.playWarmupNotes(
             "piano-voice",
             accumulated.map(m => midiToNote(m)),
@@ -1730,6 +1816,8 @@ function runCurrentWarmupRound() {
 
     audioEngine.registerTimer(() => {
       if (state.warmup.token !== token || state.warmup.status !== "running") return;
+      w.patternIndex = nIdx;
+      highlightWarmupDegree(nIdx);
       w.activeMidis = [playMidi];
       updateWarmupKeyboardHighlights(tonicMidi, [playMidi]);
     }, playAtMs);
@@ -1739,7 +1827,7 @@ function runCurrentWarmupRound() {
   scheduleWarmupCallback(advanceRoundOrStep, roundEndMs, token);
 }
 
-async function startOrResumeWarmup() {
+async function startOrResumeWarmup(singleRound = false) {
   const w = state.warmup;
   if (!w) return;
   if (w.status === "completed") {
@@ -1748,11 +1836,21 @@ async function startOrResumeWarmup() {
     w.transposeShift = 0;
   }
   clearWarmupTimers();
+  audioEngine.stopPlayback();
+  prepareAudioNonBlocking();
   const entryToken = w.token;
+  w.singleRound = singleRound;
   w.status = "running";
-  renderWarmupView();
 
-  await ensureAudioReady();
+  if (!audioEngine.isInitialized) {
+    renderWarmupView();
+    try {
+      await ensureAudioReady();
+    } catch (error) {
+      if (w.token === entryToken) pauseWarmupSession();
+      return;
+    }
+  }
   if (!state.warmup || state.warmup.token !== entryToken || state.warmup.status !== "running" || state.currentView !== "warmup") {
     return;
   }
@@ -1769,7 +1867,7 @@ function pauseWarmupSession(options = {}) {
   if (w.status === "running") {
     w.status = "paused";
   }
-  w.activeMidis = [];
+  resetWarmupCues(w);
   if (state.currentView === "warmup") {
     renderWarmupView();
   }
@@ -1780,9 +1878,7 @@ function finishWarmupSession() {
   stopPlayback();
   const w = state.warmup;
   w.status = "completed";
-  w.activeMidis = [];
-  w.breathCueKey = "idle";
-  w.vowelLabel = "";
+  resetWarmupCues(w);
   renderWarmupView();
   if (typeof recordAchievementEvent === "function") {
     recordAchievementEvent({ type: "warmup-finished", presetId: w.presetId });
@@ -1800,61 +1896,33 @@ function toggleWarmupPlayPause() {
 function jumpToWarmupPhase(phaseId) {
   const steps = getWarmupStepsForPreset(state.warmup.presetId);
   const idx = steps.findIndex(s => s.phaseId === phaseId);
-  if (idx < 0) return;
-  const wasRunning = state.warmup.status === "running";
-  clearWarmupTimers();
-  stopPlayback();
-  state.warmup.stepIndex = idx;
-  state.warmup.keyOffsetIndex = 0;
-  state.warmup.transposeShift = 0;
-  state.warmup.activeMidis = [];
-  state.warmup.vowelLabel = "";
-  state.warmup.breathCueKey = "idle";
-  if (wasRunning) {
-    startOrResumeWarmup();
-  } else {
-    if (state.warmup.status === "completed") state.warmup.status = "idle";
-    renderWarmupView();
-  }
+  if (idx >= 0) selectWarmupStep(idx);
 }
 
 function stepWarmupIndex(delta) {
-  const steps = getWarmupStepsForPreset(state.warmup.presetId);
-  const nextIdx = Math.max(0, Math.min(steps.length - 1, state.warmup.stepIndex + delta));
-  const wasRunning = state.warmup.status === "running";
+  const next = state.warmup.stepIndex + delta;
+  if (next >= 0 && next < getWarmupStepsForPreset().length) selectWarmupStep(next);
+}
+
+function selectWarmupStep(index) {
+  const w = state.warmup;
   clearWarmupTimers();
   stopPlayback();
-  state.warmup.stepIndex = nextIdx;
-  state.warmup.keyOffsetIndex = 0;
-  state.warmup.transposeShift = 0;
-  state.warmup.activeMidis = [];
-  state.warmup.vowelLabel = "";
-  state.warmup.breathCueKey = "idle";
-  if (wasRunning) {
-    startOrResumeWarmup();
+  w.stepIndex = index;
+  w.keyOffsetIndex = 0;
+  w.transposeShift = 0;
+  resetWarmupCues(w);
+  if (w.status === "running") {
+    startOrResumeWarmup(w.singleRound);
   } else {
-    if (state.warmup.status === "completed") state.warmup.status = "idle";
+    if (w.status === "completed") w.status = "idle";
     renderWarmupView();
   }
 }
 
-async function replayWarmupRound() {
-  const w = state.warmup;
-  if (!w) return;
-  if (w.status === "running") {
-    clearWarmupTimers();
-    stopPlayback();
-    runCurrentWarmupRound();
-    return;
-  }
-  await ensureAudioReady();
-  const steps = getWarmupStepsForPreset(w.presetId);
-  const step = steps[Math.max(0, Math.min(steps.length - 1, w.stepIndex))];
-  const tonicMidi = getWarmupTonicMidi(step, w.keyOffsetIndex, w);
-  const stepTonality = step?.tonality === "minor" ? "minor" : "major";
-  playWarmupTriadCue(tonicMidi, 0.85, w.soundMode, stepTonality);
-  w.activeMidis = getWarmupCueTriadMidis(tonicMidi, stepTonality);
-  renderWarmupView();
+function replayWarmupRound() {
+  // Im Stand das vollständige Muster einmal vorspielen, im laufenden Programm weiterzählen.
+  return startOrResumeWarmup(state.warmup.status !== "running" || state.warmup.singleRound);
 }
 
 async function shiftWarmupTranspose(deltaSemitones) {
@@ -1864,7 +1932,8 @@ async function shiftWarmupTranspose(deltaSemitones) {
   const step = steps[Math.max(0, Math.min(steps.length - 1, w.stepIndex))];
   const nextShift = Math.max(-12, Math.min(12, (w.transposeShift || 0) + deltaSemitones));
   const previewTonic = getWarmupTonicMidi(step, w.keyOffsetIndex, { ...w, transposeShift: nextShift });
-  if (previewTonic < 36 || previewTonic > 82) return;
+  if (previewTonic === w.currentTonicMidi) return;
+  prepareAudioNonBlocking();
 
   w.transposeShift = nextShift;
   if (w.status === "running") {
@@ -1873,7 +1942,9 @@ async function shiftWarmupTranspose(deltaSemitones) {
     runCurrentWarmupRound();
   } else {
     renderWarmupView();
-    await ensureAudioReady();
+    const token = w.token;
+    if (!audioEngine.isInitialized) await ensureAudioReady();
+    if (w.token !== token || w.currentTonicMidi !== previewTonic || state.currentView !== "warmup") return;
     const stepTonality = step?.tonality === "minor" ? "minor" : "major";
     playWarmupTriadCue(previewTonic, 0.75, w.soundMode, stepTonality);
   }
@@ -1916,11 +1987,7 @@ function openWarmupView(presetId = "full-5min", options = {}) {
   state.warmup.stepIndex = 0;
   state.warmup.keyOffsetIndex = 0;
   state.warmup.transposeShift = 0;
-  state.warmup.activeMidis = [];
-  state.warmup.breathCueKey = "idle";
-  state.warmup.breathCueText = "";
-  state.warmup.vowelLabel = "";
-  state.warmup.hintText = "";
+  resetWarmupCues(state.warmup);
   switchView("warmup");
 }
 

@@ -2465,8 +2465,14 @@ html.is-pinch-zoomed .view-container {
     z-index: 2;
   }
 
-  /* Bühne verdichten, wenn die Höhe knapp wird: Atemkreis per zoom (die Größen-Animation bleibt
-     unverändert), Antipp-Hinweis der Atem-Legende und Maskottchen zuerst, dann Text kürzen. */
+  @media (max-height: 335px) {
+    #viewWarmup > .warmup-stage-wrapper .warmup-stage-card {
+      padding: 0.3rem 0.5rem;
+      gap: 0.16rem;
+    }
+  }
+
+  /* Die ganze Spaltenbreite für den Hinweis nutzen, Atemkreis und Sticker verdichten. */
   @container exstage (max-height: 300px) {
     #viewWarmup .warmup-stage-card {
       gap: 0.18rem;
@@ -2511,10 +2517,6 @@ html.is-pinch-zoomed .view-container {
     #viewWarmup .warmup-stage-hint {
       font-size: 0.68rem;
       line-height: 1.22;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
   }
 
@@ -2564,10 +2566,6 @@ html.is-pinch-zoomed .view-container {
     :where(:root.no-container-queries) #viewWarmup .warmup-stage-hint {
       font-size: 0.68rem;
       line-height: 1.22;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
   }
 
@@ -2585,9 +2583,6 @@ html.is-pinch-zoomed .view-container {
     }
     #viewWarmup .warmup-siren-svg {
       max-height: 44px;
-    }
-    #viewWarmup .warmup-stage-hint {
-      -webkit-line-clamp: 2;
     }
   }
 
@@ -2607,9 +2602,6 @@ html.is-pinch-zoomed .view-container {
     }
     :where(:root.no-container-queries) #viewWarmup .warmup-siren-svg {
       max-height: 44px;
-    }
-    :where(:root.no-container-queries) #viewWarmup .warmup-stage-hint {
-      -webkit-line-clamp: 2;
     }
   }
 }
