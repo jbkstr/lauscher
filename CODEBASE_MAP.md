@@ -95,18 +95,18 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3503–3859` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
 - `L3860–4504` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
 
-## `index.html` (4581 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (4582 Zeilen) – Views, Modals & Haupt-Container
 
 - **Views:** `#viewHome` (L495), `#viewCategory` (L751), `#viewPaths` (L758), `#viewPathDetail` (L761), `#viewCategoryHelp` (L768), `#viewExamSetup` (L775), `#viewTools` (L782), `#viewKnowledge` (L931), `#viewKnowledgeDetail` (L1369), `#viewSpace` (L1376), `#viewExercise` (L1570), `#viewExamResult` (L1852), `#viewWarmup` (L1859), `#viewMetronome` (L1958), `#viewTuner` (L2093), `#viewFreeplay` (L2181), `#viewFretboard` (L2283), `#viewCircle` (L2453), `#viewCapo` (L2460), `#viewNashville` (L2467), `#viewDrone` (L2488), `#viewTranspose` (L2587), `#viewPianoGuide` (L2594)
 - **Modals:** `#exerciseTutorialBackdrop` (L1830), `#mixerBackdrop` (L2794), `#settingsBackdrop` (L2944), `#breakReminderBackdrop` (L3651), `#themeUnlockBackdrop` (L3668), `#homeworkShareBackdrop` (L3687), `#homeworkStartBackdrop` (L3731), `#whySoundBackdrop` (L3755), `#dailyRoundBackdrop` (L3774), `#explorerPinBackdrop` (L3815), `#accountSheetBackdrop` (L3855), `#profileImportBackdrop` (L4148), `#aboutBackdrop` (L4192)
 - **Kern-Anker:** `#startupSplash` (L141), `#welcomeOnboarding` (L184), `#a11yAnnouncer` (L1569), `#exerciseModuleCard` (L1597), `#bottomNav` (L2727)
-- **Skript-Ladeliste:** ab `L153` (100 `<script>`-Tags)
+- **Skript-Ladeliste:** ab `L153` (101 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 
 - **`js/mascot-fx.js`** (481 Z.): `MASCOT_FX_ANCHORS` (L27), `getMascotFxPoseKey` (L456), `getMascotFxAnchor` (L460), `renderMascotFx` (L465), `renderSplashMascotFx` (L470), `playMascotFxResonance` (L475), `playMascotFxNod` (L479)
 - **`js/icons.js`** (346 Z.): `LAUSCHER_ICON_PATHS` (L22), `getLauscherIconSVG` (L311), `hydrateLauscherIcons` (L321)
-- **`audio.js`** (5073 Z.): `triRand01` (L19), `isIOSLikeDevice` (L51), `setWebAudioSessionType` (L64), `buildNativeReverbIR` (L164), `buildLoopedPinkNoiseBuffer` (L222), `buildWhiteNoiseBuffer` (L267), `startSamplePackBundleLoading` (L5041)
+- **`audio.js`** (5083 Z.): `triRand01` (L19), `isIOSLikeDevice` (L51), `setWebAudioSessionType` (L64), `buildNativeReverbIR` (L164), `buildLoopedPinkNoiseBuffer` (L222), `buildWhiteNoiseBuffer` (L267), `startSamplePackBundleLoading` (L5051)
 - **`i18n.js`** (876 Z.): `registerLanguageBundle` (L165), `registerColocatedStatic` (L202), `registerColocatedQuotes` (L221), `registerColocatedTables` (L244), `registerColocatedPhrases` (L265), `applyFrenchTypography` (L286), `applyFrenchTypographyDeep` (L300)
 - **`knowledge.js`** (1865 Z.): `registerKnowledgeBundle` (L9), `pickLocalizedKnowledgeData` (L63), `renderRelatedArticleLink` (L78), `renderMusicalFormArticle` (L85), `renderMusicHistoryArticle` (L127), `renderMusicalGenresArticle` (L160), `renderPhysicsReferenceHTML` (L197)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
@@ -141,6 +141,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/notation-melody-entry.js`** (263 Z.): `melodyEntryTitle` (L4), `melodyEntryPrompt` (L8), `melodyEntryHint` (L12), `melodyEntryKeyHint` (L17), `evaluateMelodyEntry` (L115), `renderMelodyEntryStage` (L179), `playMelodyEntry` (L195)
 - **`js/notation-rhythm-entry.js`** (1640 Z.): `evaluateRhythmEntry` (L313), `pickRhythmEntryLevelBars` (L361), `generateRhythmEntryExercise` (L432), `playRhythmEntry` (L841), `playRhythmEntrySingleBar` (L912), `playRhythmEntryMetronome` (L924), `buildRhythmRestSvg` (L963)
 - **`js/notation-melody-dictation.js`** (2263 Z.): `buildMelodyDictationIntroCadence` (L260), `evaluateMelodyDictation` (L386), `generateWideMelodyDictationDegrees` (L505), `buildMelodyDictationTargetBars` (L551), `pickMelodyDictationExerciseData` (L629), `generateMelodyDictationExercise` (L781), `playMelodyDictation` (L1384)
+- **`js/voice-dictation.js`** (177 Z.): `createVoiceDictationScore` (L5), `createVoiceCadenceScore` (L21), `getVoiceDictationSpans` (L47), `createVoiceDictationEditor` (L58), `selectVoiceDictationPosition` (L73), `evaluateVoiceDictation` (L108), `playVoiceDictation` (L140)
 - **`js/tutorial.js`** (3200 Z.): `pickNextGraduatedScaffoldText` (L42), `syncTutorialSettingsControls` (L103), `syncSingAlongForTutorial` (L648), `renderTutorialCardActions` (L694), `syncExerciseDemoButtonUI` (L782), `stopExerciseTutorial` (L790), `openExerciseTutorialIntro` (L891)
 - **`js/profile.js`** (3776 Z.): `syncMixerSliders` (L7), `applyModeAndLevelFromConfig` (L166), `openQuickMixSettingsFromHome` (L278), `renderHomeQuickMixBar` (L285), `syncHomeQuickMixToggle` (L406), `syncHomeFocusHighlights` (L433), `applyHomeFreshStartSuggestion` (L515)
 - **`app.js`** (1805 Z.): `PWA_UPDATE_TOAST_ENABLED` (L17), `PWA_UPDATE_TOAST_KEY` (L18), `canApplyPwaUpdateNow` (L32), `tryActivatePendingPwaUpdate` (L60), `showPendingPwaUpdatedNotice` (L82), `initPwaServiceWorker` (L119), `initKeyboardFocusVisibility` (L202)

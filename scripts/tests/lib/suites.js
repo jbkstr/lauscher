@@ -85,6 +85,10 @@ const SUITES = {
     title: "Freies Melodiediktat – Tonhöhe & Dauer gemeinsam (C1d-2)",
     files: ["js/notation-melody-dictation.js"]
   },
+  "voice-dictation": {
+    title: "Mehrstimmige Diktate – Zeitachse, Stimmenwechsel und Außenstimmen (C4/C5)",
+    files: ["js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/exercises.js", "audio.js"]
+  },
   "chords": {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
     files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js"]

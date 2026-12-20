@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Prepared multi-voice dictation with a shared timeline, independent voice editing and playback that preserves the written outer voices.
 - Added Sight-Singing under Notation with five levels, a starting note and per-note feedback. Added optional singing practice to the advanced music and college entrance paths.
 - Added "Sing Melodies" (`sing-melody`) under Melody: echo-sing 3- to 5-note major and minor phrases across five levels in your vocal range with shared-octave sequence evaluation, breath-pause tolerance, per-note feedback cards with compact note names, a multi-note pitch trace, its own guided tutorial and updated microphone privacy notices.
 - Prepared an isolated sung-phrase evaluator with shared octave alignment, transition handling and synthetic pitch-trace tests.

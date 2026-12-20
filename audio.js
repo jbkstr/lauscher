@@ -4201,6 +4201,15 @@ class AudioEngine {
     });
   }
 
+  getActiveChordStems() {
+    return ["piano", "guitar", "strings", "brass", "voice"].filter(k => (this.stemLevels[k] || 0) > 0.005);
+  }
+
+  getVoiceDictationMixStatus() {
+    if (this.getActiveChordStems().length) return "ready";
+    return this.stemLevels.bass > 0.005 ? "needs-chord-stem" : "muted";
+  }
+
   /**
    * Spielt einen Schritt ausschließlich über die aktuell im Mixer aktiven Kanäle (> 0 %) ab.
    * Stumme Spuren erzeugen keine AudioNodes und verbrauchen 0 % CPU.
@@ -4221,7 +4230,11 @@ class AudioEngine {
     const minDur = timingOpts ? 0.14 : 0.2;
     const dur = Math.max(minDur, durationSec);
     const hasNotes = Array.isArray(notes) && notes.length > 0;
+    const exactVoices = timingOpts?.exactVoices === true;
+    const hasBass = Boolean(bassNote && this.bass && (this.stemLevels.bass || 0) > 0.005);
     const uniqNotes = hasNotes ? [...new Set(notes)] : [];
+    // Bei Diktaten muss der notierte Bass auch ohne Bassspur und Klavier erklingen.
+    if (exactVoices && !hasBass && bassNote && !uniqNotes.includes(bassNote)) uniqNotes.unshift(bassNote);
     const chordVel = uniqNotes.length > 0 ? Math.min(1, 1.02 / Math.sqrt(uniqNotes.length)) * velScale : velScale;
 
     let harmonicVoices = null;
@@ -4256,13 +4269,10 @@ class AudioEngine {
       : null;
 
     // Nur aktive Stems (> 0,5 %) auslösen; im Mehr-Instrumenten-Zusammenspiel feiner menschlicher Ensemble-Versatz
-    const activeChordStems = hasNotes
-      ? ["piano", "guitar", "strings", "brass", "voice"].filter(k => (this.stemLevels[k] || 0) > 0.005)
-      : [];
-    const hasBass = Boolean(bassNote && this.bass && (this.stemLevels.bass || 0) > 0.005);
+    const activeChordStems = hasNotes ? this.getActiveChordStems() : [];
     const totalActiveStems = activeChordStems.length + (hasBass ? 1 : 0);
     // Bei rhythmischen Melodien bleibt der Ensemble-Versatz besonders straff, bei Akkorden/Kadenzen organisch
-    const ensembleScale = totalActiveStems >= 2
+    const ensembleScale = !exactVoices && totalActiveStems >= 2
       ? (_mode === "melody-note" ? 0.35 : 1.0)
       : 0;
     const sampleEnsembleOffsetSec = (stemKey) => {
