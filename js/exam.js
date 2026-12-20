@@ -1363,7 +1363,7 @@ function syncExamExerciseControls() {
   }
   syncMixedExamPostAnswerDock();
 
-  const isFreeEntry = Boolean(state.currentExercise?.isNotationEntry || state.currentExercise?.isRhythmEntry || state.currentExercise?.isMelodyDictation);
+  const isFreeEntry = Boolean(state.currentExercise?.isNotationEntry || state.currentExercise?.isRhythmEntry || state.currentExercise?.isMelodyDictation || state.currentExercise?.isCadenceDictation);
   if (answerSoundBtn) answerSoundBtn.classList.toggle("hidden", isExam || !isNotationStaffMode(state?.currentExercise?.type) || Boolean(state.currentExercise?.isMelodyDictation));
   if (listenBtn) listenBtn.classList.toggle("hidden", isExam || isFreeEntry || Boolean(state?.dailyRound?.active) || Boolean(state?.practiceMix?.active) || isNotationSymbolsMode(state?.currentExercise?.type) || isSingMatchMode(state?.currentExercise?.type) || isMidiPlayMode(state?.currentExercise?.type));
   if (loopBtn) loopBtn.classList.toggle("hidden", isExam || isFreeEntry);

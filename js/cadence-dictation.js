@@ -1083,7 +1083,7 @@ function playCadenceDictationTonic(ex = state.currentExercise) {
 }
 
 // =====================================================================
-// Notensystem-SVG (Stufe 3: Bass; Stufe 4–5: Oberstimme + Bass)
+// Notensystem-SVG (Stufe 3–5: großes Einzel-System je Stimme, Lösung: gesamt)
 // =====================================================================
 
 function resolveCadenceVoiceBar(ex, voiceId, sectionIdx, { showSolution = false } = {}) {
@@ -1092,21 +1092,17 @@ function resolveCadenceVoiceBar(ex, voiceId, sectionIdx, { showSolution = false 
   return resolveMelodyDictationBar(ex.keySignatureId, raw, { clefId, draftMode: !showSolution });
 }
 
-function buildCadenceEmptySlotSvg(slotIdx, globalPos, { xStart, xEnd, sectionSize, selected }) {
+function buildCadenceEmptySlotSvg(slotIdx, { xStart, xEnd, sectionSize, selected }) {
   const span = (xEnd - xStart) / Math.max(1, sectionSize);
   const cx = xStart + (slotIdx + 0.5) * span;
-  const boxW = Math.max(24, Math.min(34, span - 8));
-  return `<g class="tv-empty-slot${selected ? " is-selected" : ""}" data-cd-slot="${slotIdx}">
-    <rect class="tv-empty-slot-box${selected ? " is-selected" : ""}" x="${(cx - boxW / 2).toFixed(1)}" y="71" width="${boxW.toFixed(1)}" height="32" rx="6"/>
-    <circle class="tv-empty-slot-dot is-hollow" cx="${cx.toFixed(1)}" cy="88" r="4"/>
-    <text class="tv-empty-slot-num" x="${cx.toFixed(1)}" y="114" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${globalPos + 1}</text>
+  return `<g class="cd-empty-slot${selected ? " is-selected" : ""}" data-cd-slot="${slotIdx}">
+    <ellipse class="cd-ghost-note${selected ? " is-selected" : ""}" cx="${cx.toFixed(1)}" cy="88" rx="6.2" ry="4.5" transform="rotate(-16 ${cx.toFixed(1)} 88)"/>
   </g>`;
 }
 
-function buildCadenceStaffBand(ex, voiceId, { sectionIdx, yShift, bandTop, bandHeight, startX, headerW, barW, endX, showSolution }) {
+function buildCadenceStaffBand(ex, voiceId, { sectionIdx, yShift, bandTop, bandHeight, startX, headerW, barW, endX, showSolution, showBeatLabels = false }) {
   const { clefId } = ex.score.voices[voiceId];
   const isActive = !showSolution && ex.activeField === voiceId;
-  const isSingleVoice = ex.requiredVoices.length === 1;
   const sectionSize = ex.sectionSize || 4;
   const resolved = resolveCadenceVoiceBar(ex, voiceId, sectionIdx, { showSolution });
 
@@ -1132,28 +1128,43 @@ function buildCadenceStaffBand(ex, voiceId, { sectionIdx, yShift, bandTop, bandH
   const slotWidth = (xEnd - xStart) / Math.max(1, sectionSize);
   resolved.forEach((ev, slotIdx) => {
     const globalPos = sectionIdx * sectionSize + slotIdx;
-    const isSel = isActive && slotIdx === selectedSlot;
+    const isSel = !showSolution && slotIdx === selectedSlot;
     const isPlayingSlot = ex.playingStep === globalPos;
     const slotXStart = xStart + slotIdx * slotWidth;
     const slotXEnd = slotXStart + slotWidth;
+    const cx = slotXStart + slotWidth / 2;
+    const posEval = ex.lastEval?.positions?.[globalPos] || null;
+    const slotErr = !showSolution && posEval && (voiceId === "lower" ? !posEval.lowerRes?.ok : !posEval.upperRes?.ok);
 
-    if (isPlayingSlot) {
-      eventsSvg += `<rect class="cd-playing-col" x="${(slotXStart + 2).toFixed(1)}" y="54" width="${Math.max(18, slotWidth - 4).toFixed(1)}" height="68" rx="6"/>`;
+    if (isPlayingSlot || isSel || slotErr) {
+      const colCls = isPlayingSlot
+        ? "cd-col-highlight is-playing"
+        : slotErr
+          ? "cd-col-highlight is-wrong"
+          : "cd-col-highlight is-selected";
+      eventsSvg += `<rect class="${colCls}" x="${(slotXStart + 3).toFixed(1)}" y="46" width="${Math.max(22, slotWidth - 6).toFixed(1)}" height="${showBeatLabels ? 96 : 76}" rx="8" data-cd-slot="${slotIdx}"/>`;
     }
 
     if (ev.kind === "empty") {
-      eventsSvg += buildCadenceEmptySlotSvg(slotIdx, globalPos, { xStart, xEnd, sectionSize, selected: isSel });
+      eventsSvg += buildCadenceEmptySlotSvg(slotIdx, { xStart, xEnd, sectionSize, selected: isSel });
     } else {
       eventsSvg += buildMelodyDictationBarSvg([ev], {
         ticksPerBeat: ex.score.ticksPerBeat,
         barTicks: ex.score.ticksPerBeat,
-        xStart: slotXStart,
-        xEnd: slotXEnd,
+        xStart: cx,
+        xEnd: cx + slotWidth,
         clefId,
         barIdx: sectionIdx,
-        selectedIndex: isSel ? 0 : null,
+        selectedIndex: null,
         interactive: true
       }).replace(/data-melody-event="0"/g, `data-cd-slot="${slotIdx}"`);
+    }
+
+    if (showBeatLabels) {
+      const symKey = showSolution ? ex.degrees[globalPos] : ex.draftSymbols[globalPos];
+      const symText = symKey ? formatCadenceDictationSymbol(symKey) : "?";
+      const lblCls = `cd-beat-label${isSel ? " is-selected" : ""}${slotErr ? " is-wrong" : ""}`;
+      eventsSvg += `<text class="${lblCls}" x="${cx.toFixed(1)}" y="137" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700" data-cd-slot="${slotIdx}">${escapeHtml(`${globalPos + 1} · ${symText}`)}</text>`;
     }
   });
 
@@ -1164,20 +1175,16 @@ function buildCadenceStaffBand(ex, voiceId, { sectionIdx, yShift, bandTop, bandH
     : `<line class="melody-barline" x1="${barEndX.toFixed(1)}" y1="64" x2="${barEndX.toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.4"/>`;
 
   const voiceLabel = voiceId === "upper" ? tr("Oberstimme", "Soprano") : tr("Bass", "Bass");
-  const tagLabel = isActive && !isSingleVoice ? `${voiceLabel} · ${tr("Aktiv", "Active")}` : voiceLabel;
 
   const cls = [
-    "tv-staff-band",
     "cd-staff-band",
-    isActive || isSingleVoice ? "is-active" : "is-orient",
-    "is-editable",
+    isActive ? "is-active" : "",
     hasErr ? "is-wrong" : "",
     isCorrect ? "is-correct" : ""
   ].filter(Boolean).join(" ");
 
   return `<g class="${cls}" data-cd-band="${voiceId}" data-cd-yshift="${yShift}" transform="translate(0 ${yShift})">
-    <rect class="tv-band-bg" x="2" y="${bandTop}" width="${endX + 4}" height="${bandHeight}" rx="9"/>
-    <text class="tv-band-tag" x="${startX + 4}" y="${bandTop + 13}" font-family="'Lauscher Sans', sans-serif" font-size="10.2" font-weight="700">${escapeHtml(tagLabel)}</text>
+    <text class="cd-band-tag" x="${startX + 2}" y="${bandTop + 12}" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700">${escapeHtml(voiceLabel)}</text>
     ${staffLines}
     ${getNotationClefGlyphSVG(clefId, startX + 7, 1, 1)}
     ${sigHtml ? `<g class="notation-keysig-layer">${sigHtml}</g>` : ""}
@@ -1186,12 +1193,20 @@ function buildCadenceStaffBand(ex, voiceId, { sectionIdx, yShift, bandTop, bandH
   </g>`;
 }
 
-function buildCadenceDictationStaffSVG(ex) {
+function buildCadenceDictationStaffSVG(ex, { voiceMode = null } = {}) {
   if (!ex || !ex.requiredVoices.length) return "";
   const showSolution = Boolean(ex.entryResult);
   const sectionIdx = ex.activeSection;
   const startX = 12;
-  const voicesToDraw = ex.requiredVoices.includes("upper") ? ["upper", "lower"] : ["lower"];
+
+  // Während der Eingabe von Bass oder Oberstimme zeigen wir nur das eine aktive System
+  // groß und gut lesbar inkl. ausgerichteter Akkordnummern/-symbole darunter.
+  // In der Lösung (oder bei expliziter Gesamtansicht) erscheinen beide geforderten Stimmen.
+  const activeVoiceOnly = !showSolution && (voiceMode || (ex.activeField === "lower" || ex.activeField === "upper" ? ex.activeField : null));
+  const voicesToDraw = activeVoiceOnly && ex.requiredVoices.includes(activeVoiceOnly)
+    ? [activeVoiceOnly]
+    : (ex.requiredVoices.includes("upper") ? ["upper", "lower"] : ["lower"]);
+
   const maxSigCount = Math.max(
     ...voicesToDraw.map(vid => getNotationKeySignatureSteps(ex.score.voices[vid].clefId, ex.keySignatureId).length)
   );
@@ -1202,25 +1217,24 @@ function buildCadenceDictationStaffSVG(ex) {
   const width = endX + 10;
 
   if (voicesToDraw.length === 1) {
+    const showBeatLabels = !showSolution;
     const bandTop = 26;
-    const bandHeight = 114;
+    const bandHeight = showBeatLabels ? 122 : 104;
     const yShift = -bandTop + 4;
-    const totalHeight = bandHeight + 8;
-    const bassSvg = buildCadenceStaffBand(ex, "lower", {
-      sectionIdx, yShift, bandTop, bandHeight, startX, headerW, barW, endX, showSolution
+    const totalHeight = bandHeight + 6;
+    const singleSvg = buildCadenceStaffBand(ex, voicesToDraw[0], {
+      sectionIdx, yShift, bandTop, bandHeight, startX, headerW, barW, endX, showSolution, showBeatLabels
     });
-    return `<svg class="notation-staff-svg cd-staff-svg is-single-staff" viewBox="0 0 ${width} ${totalHeight}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(cadenceDictationStaffDescription(ex))}" dir="ltr">${bassSvg}</svg>`;
+    return `<svg class="notation-staff-svg cd-staff-svg is-single-staff" viewBox="0 0 ${width} ${totalHeight}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(cadenceDictationStaffDescription(ex))}" dir="ltr">${singleSvg}</svg>`;
   }
 
-  const upperFocused = showSolution || ex.activeField !== "lower";
-  const lowerFocused = showSolution || ex.activeField === "lower";
-  const upperTop = upperFocused ? 24 : 38;
-  const upperHeight = upperFocused ? 114 : 84;
+  const upperTop = 24;
+  const upperHeight = 104;
   const upperShift = -upperTop + 4;
 
-  const lowerTop = lowerFocused ? 24 : 38;
-  const lowerHeight = lowerFocused ? 114 : 84;
-  const gap = 6;
+  const lowerTop = 24;
+  const lowerHeight = 104;
+  const gap = 8;
   const lowerBandY = 4 + upperHeight + gap;
   const lowerShift = lowerBandY - lowerTop;
   const totalHeight = lowerBandY + lowerHeight + 4;
@@ -1230,10 +1244,10 @@ function buildCadenceDictationStaffSVG(ex) {
   const braceSvg = `<line class="tv-system-brace" x1="${startX}" y1="${braceTopY.toFixed(1)}" x2="${startX}" y2="${braceBotY.toFixed(1)}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`;
 
   const upperSvg = buildCadenceStaffBand(ex, "upper", {
-    sectionIdx, yShift: upperShift, bandTop: upperTop, bandHeight: upperHeight, startX, headerW, barW, endX, showSolution
+    sectionIdx, yShift: upperShift, bandTop: upperTop, bandHeight: upperHeight, startX, headerW, barW, endX, showSolution, showBeatLabels: false
   });
   const lowerSvg = buildCadenceStaffBand(ex, "lower", {
-    sectionIdx, yShift: lowerShift, bandTop: lowerTop, bandHeight: lowerHeight, startX, headerW, barW, endX, showSolution
+    sectionIdx, yShift: lowerShift, bandTop: lowerTop, bandHeight: lowerHeight, startX, headerW, barW, endX, showSolution, showBeatLabels: false
   });
 
   return `<svg class="notation-staff-svg cd-staff-svg" viewBox="0 0 ${width} ${totalHeight}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(cadenceDictationStaffDescription(ex))}" dir="ltr">
@@ -1400,10 +1414,13 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
   const barsGrid = document.getElementById("barsGrid");
   if (barsGrid) {
     const showSolution = Boolean(ex.entryResult);
-    barsGrid.className = `bars-grid is-cadence-dictation${ex.requiredVoices.length ? " has-staff" : " is-symbols-only"}`;
+    const editingVoice = !showSolution && (ex.activeField === "lower" || ex.activeField === "upper") && ex.requiredVoices.includes(ex.activeField);
+    const showCards = showSolution || !editingVoice;
+    const showStaff = ex.requiredVoices.length > 0 && (showSolution || editingVoice);
+    barsGrid.className = `bars-grid is-cadence-dictation${showStaff ? " has-staff" : " is-symbols-only"}${editingVoice ? " is-editing-voice" : ""}${showSolution ? " is-solution" : ""}`;
 
     const mixCtaHtml = ex.mixWarning === "needs-chord-stem" || ex.mixWarning === "muted"
-      ? `<div class="tv-mix-banner"><button type="button" class="btn-tool tv-open-mixer-btn" data-cd-open-mixer="1">${escapeHtml(tr("Mixer öffnen", "Open Mixer"))}</button></div>`
+      ? `<div class="tv-mix-banner"><button type="button" class="cd-soft-btn cd-open-mixer-btn" data-cd-open-mixer="1">${escapeHtml(tr("Mixer öffnen", "Open Mixer"))}</button></div>`
       : "";
 
     // Abschnittsleiste (Stufe 5: 3 Abschnitte zu 4 Positionen, Nummern 1–12 bleiben stabil)
@@ -1417,63 +1434,68 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
         const complete = !hasErr && isCadenceSectionComplete(ex, secIdx);
         const isPlaying = ex.playingSection === secIdx;
         const cls = [
-          "btn-tool", "cd-section-btn",
+          "cd-segment-btn", "cd-section-btn",
           complete ? "is-complete" : "",
           isPlaying ? "is-playing" : ""
         ].filter(Boolean).join(" ");
         return `<button type="button" class="${cls}" data-cd-section="${secIdx}" aria-pressed="${active}"${hasErr ? ' aria-invalid="true"' : ""} aria-label="${escapeHtml(tf("Abschnitt {s}: Akkorde {a} bis {b}", "Section {s}: chords {a} to {b}", { s: secIdx + 1, a: from, b: to }))}"><span dir="ltr">${from}–${to}</span></button>`;
       }).join("");
-      sectionBarHtml = `<div class="cd-section-bar" role="group" aria-label="${escapeHtml(tr("Abschnitte", "Sections"))}">${secBtns}</div>`;
+      sectionBarHtml = `<div class="cd-segment-tray cd-section-bar" role="group" aria-label="${escapeHtml(tr("Abschnitte", "Sections"))}">${secBtns}</div>`;
     }
 
-    // Positionsleiste für den aktuellen Abschnitt (zeigt globale Nummern 1..12)
-    const secStart = ex.activeSection * ex.sectionSize;
-    const secEnd = Math.min(ex.length, secStart + ex.sectionSize);
-    const posCards = [];
-    for (let pos = secStart; pos < secEnd; pos++) {
-      const isSelected = pos === ex.activePos;
-      const isPlaying = ex.playingStep === pos;
-      const shownKey = showSolution ? ex.degrees[pos] : ex.draftSymbols[pos];
-      const symText = shownKey ? formatCadenceDictationSymbol(shownKey) : "?";
-      const posEval = ex.lastEval?.positions?.[pos] || null;
-      const symErr = !showSolution && posEval && !posEval.symbolRes.ok;
-      const symPartial = symErr && posEval.symbolRes.chordOk;
-      const symOk = showSolution || (posEval && posEval.symbolRes.ok);
-      const lowFilled = ex.requiredVoices.includes("lower") && getCadenceDictationDraftEvent(ex, "lower", pos)?.kind === "note";
-      const upFilled = ex.requiredVoices.includes("upper") && getCadenceDictationDraftEvent(ex, "upper", pos)?.kind === "note";
-      const lowErr = !showSolution && posEval && ex.requiredVoices.includes("lower") && !posEval.lowerRes.ok;
-      const upErr = !showSolution && posEval && ex.requiredVoices.includes("upper") && !posEval.upperRes.ok;
-      const hasAnyErr = symErr || lowErr || upErr;
-      const cls = [
-        "cd-pos-card",
-        isSelected ? "is-selected" : "",
-        isPlaying ? "is-playing" : "",
-        hasAnyErr ? "is-wrong" : (showSolution || (posEval && posEval.ok) ? "is-correct" : "")
-      ].filter(Boolean).join(" ");
+    // Ruhige Akkord-Karten im Lauscher-Design (bei Symbol-Eingabe & Lösung)
+    let cardsHtml = "";
+    if (showCards) {
+      const secStart = ex.activeSection * ex.sectionSize;
+      const secEnd = Math.min(ex.length, secStart + ex.sectionSize);
+      const posCards = [];
+      for (let pos = secStart; pos < secEnd; pos++) {
+        const isSelected = !showSolution && pos === ex.activePos;
+        const isPlaying = ex.playingStep === pos;
+        const shownKey = showSolution ? ex.degrees[pos] : ex.draftSymbols[pos];
+        const symText = shownKey ? formatCadenceDictationSymbol(shownKey) : "?";
+        const posEval = ex.lastEval?.positions?.[pos] || null;
+        const symErr = !showSolution && posEval && !posEval.symbolRes.ok;
+        const symPartial = symErr && posEval.symbolRes.chordOk;
+        const symOk = showSolution || (posEval && posEval.symbolRes.ok);
+        const lowFilled = ex.requiredVoices.includes("lower") && getCadenceDictationDraftEvent(ex, "lower", pos)?.kind === "note";
+        const upFilled = ex.requiredVoices.includes("upper") && getCadenceDictationDraftEvent(ex, "upper", pos)?.kind === "note";
+        const lowErr = !showSolution && posEval && ex.requiredVoices.includes("lower") && !posEval.lowerRes.ok;
+        const upErr = !showSolution && posEval && ex.requiredVoices.includes("upper") && !posEval.upperRes.ok;
+        const hasAnyErr = symErr || lowErr || upErr;
+        const cls = [
+          "cd-pos-card",
+          isSelected ? "is-selected" : "",
+          isPlaying ? "is-playing" : "",
+          hasAnyErr ? "is-wrong" : (showSolution || (posEval && posEval.ok) ? "is-correct" : "")
+        ].filter(Boolean).join(" ");
 
-      const pips = [];
-      if (ex.requiredVoices.length) {
-        pips.push(`<span class="cd-pip${symErr ? (symPartial ? " is-warn" : " is-err") : (shownKey ? (symOk ? " is-ok" : " is-filled") : "")}" title="${escapeHtml(tr("Symbol", "Symbol"))}">S</span>`);
-        if (ex.requiredVoices.includes("lower")) {
-          pips.push(`<span class="cd-pip${lowErr ? " is-err" : (showSolution || lowFilled ? (showSolution || posEval?.lowerRes?.ok ? " is-ok" : " is-filled") : "")}" title="${escapeHtml(tr("Bass", "Bass"))}">B</span>`);
+        // Ruhige kleine Statuspunkte (ohne Buchstaben-Kreise) ab Stufe 3
+        const dots = [];
+        if (!showSolution && ex.requiredVoices.length) {
+          dots.push(`<span class="cd-dot${symErr ? (symPartial ? " is-warn" : " is-err") : (shownKey ? (symOk ? " is-ok" : " is-filled") : "")}"></span>`);
+          if (ex.requiredVoices.includes("lower")) {
+            dots.push(`<span class="cd-dot${lowErr ? " is-err" : (lowFilled ? (posEval?.lowerRes?.ok ? " is-ok" : " is-filled") : "")}"></span>`);
+          }
+          if (ex.requiredVoices.includes("upper")) {
+            dots.push(`<span class="cd-dot${upErr ? " is-err" : (upFilled ? (posEval?.upperRes?.ok ? " is-ok" : " is-filled") : "")}"></span>`);
+          }
         }
-        if (ex.requiredVoices.includes("upper")) {
-          pips.push(`<span class="cd-pip${upErr ? " is-err" : (showSolution || upFilled ? (showSolution || posEval?.upperRes?.ok ? " is-ok" : " is-filled") : "")}" title="${escapeHtml(tr("Oberstimme", "Soprano"))}">O</span>`);
-        }
+        const aria = tf("Akkord {p}: {sym}", "Chord {p}: {sym}", { p: pos + 1, sym: shownKey ? symText : tr("offen", "empty") });
+        posCards.push(`<button type="button" class="${cls}" data-cd-pos="${pos}" aria-pressed="${isSelected}"${hasAnyErr ? ' aria-invalid="true"' : ""} aria-label="${escapeHtml(aria)}">
+          <span class="cd-pos-num">${pos + 1}</span>
+          <span class="cd-pos-sym" dir="ltr">${escapeHtml(symText)}</span>
+          ${dots.length ? `<span class="cd-pos-dots" aria-hidden="true">${dots.join("")}</span>` : ""}
+        </button>`);
       }
-      const aria = tf("Akkord {p}: {sym}", "Chord {p}: {sym}", { p: pos + 1, sym: shownKey ? symText : tr("offen", "empty") });
-      posCards.push(`<button type="button" class="${cls}" data-cd-pos="${pos}" aria-pressed="${isSelected}"${hasAnyErr ? ' aria-invalid="true"' : ""} aria-label="${escapeHtml(aria)}">
-        <span class="cd-pos-num">${pos + 1}</span>
-        <span class="cd-pos-sym" dir="ltr">${escapeHtml(symText)}</span>
-        ${pips.length ? `<span class="cd-pos-pips" aria-hidden="true">${pips.join("")}</span>` : ""}
-      </button>`);
+      cardsHtml = `<div class="cd-pos-strip" style="--cd-cols:${secEnd - secStart}" role="group" aria-label="${escapeHtml(tr("Akkordpositionen", "Chord positions"))}">${posCards.join("")}</div>`;
     }
 
-    const staffHtml = ex.requiredVoices.length
+    const staffHtml = showStaff
       ? `<div class="notation-staff-panel cd-staff-panel${ex.errorItems.length && !showSolution ? " is-wrong" : ""}${["correct", "redundant"].includes(ex.entryResult) ? " is-correct" : ""}">${buildCadenceDictationStaffSVG(ex)}</div>`
       : "";
 
-    barsGrid.innerHTML = `${mixCtaHtml}${sectionBarHtml}<div class="cd-pos-strip" style="--cd-cols:${secEnd - secStart}" role="group" aria-label="${escapeHtml(tr("Akkordpositionen", "Chord positions"))}">${posCards.join("")}</div>${staffHtml}`;
+    barsGrid.innerHTML = `${mixCtaHtml}${sectionBarHtml}${cardsHtml}${staffHtml}`;
 
     barsGrid.querySelector("[data-cd-open-mixer]")?.addEventListener("click", () => {
       document.getElementById("openMixerBtn")?.click();
@@ -1489,6 +1511,7 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
 
     const svg = barsGrid.querySelector(".cd-staff-svg");
     if (svg && !showSolution) {
+      svg.classList.add("entry-staff");
       svg.addEventListener("click", ev => {
         const band = ev.target.closest("[data-cd-band]");
         if (!band) return;
@@ -1515,6 +1538,10 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
           slotIdx = Math.floor(rel * ex.sectionSize);
         }
         const targetPos = Math.min(ex.length - 1, ex.activeSection * ex.sectionSize + slotIdx);
+        if (ev.target.classList?.contains("cd-beat-label")) {
+          selectCadenceDictationPosition(ex, targetPos);
+          return;
+        }
         setCadenceDictationPitch(ex, voiceId, targetPos, step);
       });
     }
@@ -1567,21 +1594,71 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
   btnGrid.classList.add("entry-grid", "cadence-dict-grid");
   btnGrid.innerHTML = "";
 
-  // 1. Obere Steuerzeile: Feld-Umschaltung (Stufe 3–5) + Hilfe bzw. Nach-Lösung-Vergleich
-  const topRow = document.createElement("div");
-  topRow.className = "tv-top-bar cd-top-bar";
-
   if (!resolved) {
+    // 1. Positionswahl direkt im Eingabebereich (‹ [1][2][3][4] ›, blättert bei 12 Akkorden automatisch weiter)
+    const navRow = document.createElement("div");
+    navRow.className = "cd-nav-bar";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "cd-soft-btn cd-step-btn";
+    prevBtn.dataset.cdStepPos = "-1";
+    prevBtn.textContent = "‹";
+    prevBtn.setAttribute("aria-label", tr("Vorheriger Akkord", "Previous chord"));
+    prevBtn.disabled = ex.activePos <= 0;
+    prevBtn.addEventListener("click", () => selectCadenceDictationPosition(ex, Math.max(0, ex.activePos - 1)));
+
+    const posTray = document.createElement("div");
+    posTray.className = "cd-segment-tray cd-pos-nav-tray";
+    posTray.setAttribute("role", "group");
+    posTray.setAttribute("aria-label", tr("Akkordpositionen", "Chord positions"));
+    const secStart = ex.activeSection * ex.sectionSize;
+    const secEnd = Math.min(ex.length, secStart + ex.sectionSize);
+    for (let pos = secStart; pos < secEnd; pos++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const posEval = ex.lastEval?.positions?.[pos] || null;
+      const hasErr = Boolean(posEval && !posEval.ok);
+      const isFilled = Boolean(ex.draftSymbols[pos]) && ex.requiredVoices.every(v => getCadenceDictationDraftEvent(ex, v, pos)?.kind === "note");
+      btn.className = `cd-segment-btn cd-pos-nav-btn${isFilled && !hasErr ? " is-complete" : ""}`;
+      btn.dataset.cdNavPos = String(pos);
+      btn.setAttribute("aria-pressed", String(pos === ex.activePos));
+      if (hasErr) btn.setAttribute("aria-invalid", "true");
+      const sym = ex.draftSymbols[pos] ? formatCadenceDictationSymbol(ex.draftSymbols[pos]) : "";
+      btn.innerHTML = `<span class="cd-nav-num">${pos + 1}</span>${sym ? `<span class="cd-nav-sym" dir="ltr">${escapeHtml(sym)}</span>` : ""}`;
+      btn.setAttribute("aria-label", tf("Akkord {p}: {sym}", "Chord {p}: {sym}", { p: pos + 1, sym: sym || tr("offen", "empty") }));
+      btn.addEventListener("click", () => selectCadenceDictationPosition(ex, pos));
+      posTray.appendChild(btn);
+    }
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "cd-soft-btn cd-step-btn";
+    nextBtn.dataset.cdStepPos = "1";
+    nextBtn.textContent = "›";
+    nextBtn.setAttribute("aria-label", tr("Nächster Akkord", "Next chord"));
+    nextBtn.disabled = ex.activePos >= ex.length - 1;
+    nextBtn.addEventListener("click", () => selectCadenceDictationPosition(ex, Math.min(ex.length - 1, ex.activePos + 1)));
+
+    navRow.appendChild(prevBtn);
+    navRow.appendChild(posTray);
+    navRow.appendChild(nextBtn);
+    btnGrid.appendChild(navRow);
+
+    // 2. Feld-Umschaltung (Stufe 3–5: Symbol | Bass | Oberstimme) + Hilfe im hellen App-Design
     if (ex.requiredVoices.length > 0) {
+      const modeRow = document.createElement("div");
+      modeRow.className = "cd-mode-row";
+
       const fieldGroup = document.createElement("div");
-      fieldGroup.className = "cd-field-switch";
+      fieldGroup.className = "cd-segment-tray cd-field-switch";
       fieldGroup.setAttribute("role", "group");
       fieldGroup.setAttribute("aria-label", tr("Eingabefeld", "Input field"));
       const fields = ["symbol", ...ex.requiredVoices];
       fields.forEach(fid => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "btn-tool cd-field-btn";
+        btn.className = "cd-segment-btn cd-field-btn";
         btn.dataset.cdField = fid;
         btn.setAttribute("aria-pressed", String(ex.activeField === fid));
         const hasErr = ex.errorItems.some(e => e.pos === ex.activePos && e.field === fid);
@@ -1590,62 +1667,25 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
         btn.addEventListener("click", () => selectCadenceDictationField(ex, fid));
         fieldGroup.appendChild(btn);
       });
-      topRow.appendChild(fieldGroup);
+      modeRow.appendChild(fieldGroup);
+
+      const helpBtn = document.createElement("button");
+      helpBtn.type = "button";
+      helpBtn.className = `cd-soft-btn cd-help-btn${ex.usedHelp ? " is-used" : ""}`;
+      helpBtn.dataset.cdHelp = "1";
+      helpBtn.textContent = ex.requiredVoices.includes("upper")
+        ? tr("Hilfe: Außen", "Help: Outer")
+        : tr("Hilfe: Bass", "Help: Bass");
+      helpBtn.setAttribute("aria-label", ex.requiredVoices.includes("upper")
+        ? tr("Hilfe: Außenstimmen allein anhören (ohne Ersttreffer)", "Help: listen to outer voices alone (no first-try credit)")
+        : tr("Hilfe: Bassstimme allein anhören (ohne Ersttreffer)", "Help: listen to bass line alone (no first-try credit)"));
+      helpBtn.addEventListener("click", () => playCadenceDictationHelp(ex));
+      modeRow.appendChild(helpBtn);
+
+      btnGrid.appendChild(modeRow);
     }
 
-    if (ex.sectionCount > 1) {
-      const secPlayBtn = document.createElement("button");
-      secPlayBtn.type = "button";
-      secPlayBtn.className = "btn-tool cd-sec-play-btn";
-      secPlayBtn.dataset.cdPlaySection = "1";
-      secPlayBtn.textContent = tf("Abschn. {s} ▶", "Sec. {s} ▶", { s: ex.activeSection + 1 });
-      secPlayBtn.setAttribute("aria-label", tf("Abschnitt {s} im Satz wiederholen", "Replay section {s}", { s: ex.activeSection + 1 }));
-      secPlayBtn.addEventListener("click", () => playCadenceDictationSection(ex));
-      topRow.appendChild(secPlayBtn);
-    }
-
-    const helpBtn = document.createElement("button");
-    helpBtn.type = "button";
-    helpBtn.className = `btn-tool tv-help-btn${ex.usedHelp ? " is-used" : ""}`;
-    helpBtn.dataset.cdHelp = "1";
-    helpBtn.textContent = ex.requiredVoices.includes("upper")
-      ? tr("Hilfe: Außen", "Help: Outer")
-      : tr("Hilfe: Bass", "Help: Bass");
-    helpBtn.setAttribute("aria-label", ex.requiredVoices.includes("upper")
-      ? tr("Hilfe: Außenstimmen allein anhören (ohne Ersttreffer)", "Help: listen to outer voices alone (no first-try credit)")
-      : tr("Hilfe: Bassstimme allein anhören (ohne Ersttreffer)", "Help: listen to bass line alone (no first-try credit)"));
-    helpBtn.addEventListener("click", () => playCadenceDictationHelp(ex));
-    topRow.appendChild(helpBtn);
-  } else {
-    const cmpGroup = document.createElement("div");
-    cmpGroup.className = "tv-compare-group";
-    cmpGroup.setAttribute("role", "group");
-    cmpGroup.setAttribute("aria-label", tr("Wiedergabe vergleichen", "Compare playback"));
-    const views = [
-      { id: "full", label: tr("Satz", "Full") },
-      ...(ex.requiredVoices.includes("upper") ? [{ id: "outer", label: tr("Außen", "Outer") }] : []),
-      { id: "lower", label: tr("Bass", "Bass") },
-      ...(ex.requiredVoices.includes("upper") ? [{ id: "upper", label: tr("Oben", "Top") }] : [])
-    ];
-    views.forEach(v => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-tool tv-compare-btn";
-      btn.dataset.cdCompare = v.id;
-      btn.setAttribute("aria-pressed", String(ex.activePlaybackView === v.id));
-      btn.textContent = v.label;
-      btn.addEventListener("click", () => {
-        const sec = ex.sectionCount > 1 ? ex.activeSection : null;
-        playCadenceDictationPassage(ex, { mode: v.id, sectionIndex: sec });
-      });
-      cmpGroup.appendChild(btn);
-    });
-    topRow.appendChild(cmpGroup);
-  }
-  btnGrid.appendChild(topRow);
-
-  // 2. Haupt-Eingabefeld (entweder Symbol+Stellung oder Notenhöhe+Vorzeichen)
-  if (!resolved) {
+    // 3. Haupt-Eingabefeld (helle .degree-btn Akkordkarten + Stellung oder Tonhöhen-Steuerung)
     if (ex.activeField === "symbol") {
       const currentKey = ex.draftSymbols[ex.activePos];
       const currentMeta = decomposeCadenceDegree(currentKey);
@@ -1658,15 +1698,15 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
       families.forEach(fam => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "btn-tool cd-chord-btn";
+        btn.className = "degree-btn cd-chord-btn";
         btn.dataset.cdFamily = fam.id;
         btn.dataset.cdDefaultKey = fam.defaultKey;
         const isActive = currentMeta?.family === fam.id;
+        btn.classList.toggle("is-selected", isActive);
         btn.setAttribute("aria-pressed", String(isActive));
         const shown = isActive && currentKey ? formatCadenceDictationSymbol(currentKey) : formatCadenceDictationSymbol(fam.defaultKey);
-        btn.innerHTML = `<span dir="ltr">${escapeHtml(shown)}</span>`;
+        btn.innerHTML = `<span class="cd-chord-sym" dir="ltr">${escapeHtml(shown)}</span>`;
         btn.addEventListener("click", () => {
-          // Wenn derselbe Akkordtyp schon aktiv ist, bleibt die Stellung; sonst passende Stellung beibehalten oder Standard.
           let targetKey = fam.defaultKey;
           if (currentMeta && currentMeta.family !== fam.id) {
             const sameInv = fam.keys.find(k => CADENCE_DICT_DEGREE_META[k]?.inv === currentMeta.inv);
@@ -1683,13 +1723,13 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
       if (ex.askInversion) {
         const invChoices = getCadenceDictationInversionChoices(ex.level, ex.tonality, currentKey);
         const invRow = document.createElement("div");
-        invRow.className = "cd-inv-row";
+        invRow.className = "cd-segment-tray cd-inv-row";
         invRow.setAttribute("role", "group");
         invRow.setAttribute("aria-label", tr("Stellung / Umkehrung wählen", "Choose inversion / position"));
         invChoices.forEach(opt => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "btn-tool cd-inv-btn";
+          btn.className = "cd-segment-btn cd-inv-btn";
           btn.dataset.cdInv = String(opt.inv);
           if (opt.key) btn.dataset.cdKey = opt.key;
           const isSelected = Boolean(opt.key && currentKey === opt.key);
@@ -1706,7 +1746,6 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
         btnGrid.appendChild(invRow);
       }
     } else {
-      // Bass- oder Oberstimmen-Tonhöhensteuerung (wie 5c im festen Raster)
       const curEv = getCadenceDictationDraftEvent(ex, ex.activeField, ex.activePos);
       const curSign = curEv?.kind === "note" ? (curEv.sign || 0) : 0;
       const pitchRow = document.createElement("div");
@@ -1714,7 +1753,7 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
 
       const downBtn = document.createElement("button");
       downBtn.type = "button";
-      downBtn.className = "btn-tool";
+      downBtn.className = "cd-pitch-btn";
       downBtn.dataset.cdStep = "-1";
       downBtn.textContent = "↓";
       downBtn.setAttribute("aria-label", tr("Einen Schritt tiefer", "One step down"));
@@ -1722,13 +1761,14 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
 
       const upBtn = document.createElement("button");
       upBtn.type = "button";
-      upBtn.className = "btn-tool";
+      upBtn.className = "cd-pitch-btn";
       upBtn.dataset.cdStep = "1";
       upBtn.textContent = "↑";
       upBtn.setAttribute("aria-label", tr("Einen Schritt höher", "One step up"));
       upBtn.addEventListener("click", () => nudgeCadenceDictationPitch(ex, 1));
 
-      pitchRow.append(downBtn, upBtn);
+      pitchRow.appendChild(downBtn);
+      pitchRow.appendChild(upBtn);
 
       [
         { sign: -1, label: "♭", aria: tr("Be", "Flat") },
@@ -1737,7 +1777,7 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
       ].forEach(acc => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "btn-tool";
+        b.className = "cd-pitch-btn";
         b.dataset.cdAcc = String(acc.sign);
         b.setAttribute("aria-pressed", String(curSign === acc.sign));
         b.setAttribute("aria-label", acc.aria);
@@ -1748,7 +1788,7 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
 
       const delBtn = document.createElement("button");
       delBtn.type = "button";
-      delBtn.className = "btn-tool";
+      delBtn.className = "cd-pitch-btn";
       delBtn.dataset.cdClearPitch = "1";
       delBtn.textContent = "⌫";
       delBtn.disabled = !curEv || curEv.kind === "empty";
@@ -1758,26 +1798,63 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
 
       btnGrid.appendChild(pitchRow);
     }
+  } else {
+    // Nach Lösung: ruhiger Vergleichs-Umschalter im hellen Segmented-Design
+    const cmpGroup = document.createElement("div");
+    cmpGroup.className = "cd-segment-tray cd-compare-group";
+    cmpGroup.setAttribute("role", "group");
+    cmpGroup.setAttribute("aria-label", tr("Wiedergabe vergleichen", "Compare playback"));
+    const views = [
+      { id: "full", label: tr("Satz", "Full") },
+      ...(ex.requiredVoices.includes("upper") ? [{ id: "outer", label: tr("Außen", "Outer") }] : []),
+      { id: "lower", label: tr("Bass", "Bass") },
+      ...(ex.requiredVoices.includes("upper") ? [{ id: "upper", label: tr("Oben", "Top") }] : [])
+    ];
+    views.forEach(v => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cd-segment-btn cd-compare-btn";
+      btn.dataset.cdCompare = v.id;
+      btn.setAttribute("aria-pressed", String(ex.activePlaybackView === v.id));
+      btn.textContent = v.label;
+      btn.addEventListener("click", () => {
+        const sec = ex.sectionCount > 1 ? ex.activeSection : null;
+        playCadenceDictationPassage(ex, { mode: v.id, sectionIndex: sec });
+      });
+      cmpGroup.appendChild(btn);
+    });
+    btnGrid.appendChild(cmpGroup);
   }
 
-  // 3. Fußzeile: Rückgängig, optional Fehler-Sprung, Prüfen / Weiter
+  // 4. Fußzeile: helle Sekundärknöpfe + ein einziger Primär-CTA (Prüfen / Weiter)
   const footer = document.createElement("div");
-  footer.className = "entry-footer";
+  footer.className = "entry-footer cd-footer";
 
   if (!resolved) {
     const undoBtn = document.createElement("button");
     undoBtn.type = "button";
-    undoBtn.className = "btn-tool";
+    undoBtn.className = "cd-soft-btn";
     undoBtn.dataset.cdUndo = "1";
     undoBtn.textContent = tr("Rückgängig", "Undo");
     undoBtn.disabled = !canUndoCadenceDictation(ex);
     undoBtn.addEventListener("click", () => undoCadenceDictationEdit(ex));
     footer.appendChild(undoBtn);
 
+    if (ex.requiredVoices.length === 0) {
+      const helpBtn = document.createElement("button");
+      helpBtn.type = "button";
+      helpBtn.className = `cd-soft-btn cd-help-btn${ex.usedHelp ? " is-used" : ""}`;
+      helpBtn.dataset.cdHelp = "1";
+      helpBtn.textContent = tr("Hilfe: Bass", "Help: Bass");
+      helpBtn.setAttribute("aria-label", tr("Hilfe: Bassstimme allein anhören (ohne Ersttreffer)", "Help: listen to bass line alone (no first-try credit)"));
+      helpBtn.addEventListener("click", () => playCadenceDictationHelp(ex));
+      footer.appendChild(helpBtn);
+    }
+
     if (ex.errorItems.length > 1) {
       const jumpBtn = document.createElement("button");
       jumpBtn.type = "button";
-      jumpBtn.className = "btn-tool tv-error-jump-btn";
+      jumpBtn.className = "cd-soft-btn cd-error-jump-btn";
       jumpBtn.dataset.cdNextError = "1";
       jumpBtn.textContent = tf("Fehler ({n})", "Errors ({n})", { n: ex.errorItems.length });
       jumpBtn.addEventListener("click", () => {

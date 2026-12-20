@@ -19014,5 +19014,25 @@ registerColocatedPhrases({
     ur: "دو اختتام",
     tr: "İki bitiş",
     ar: "نهايتان"
+  },
+  "Vorheriger Akkord": {
+    fr: "Accord précédent",
+    es: "Acorde anterior",
+    it: "Accordo precedente",
+    pl: "Poprzedni akord",
+    uk: "Попередній акорд",
+    ur: "پچھلا کورڈ",
+    tr: "Önceki akor",
+    ar: "الكورد السابق"
+  },
+  "Nächster Akkord": {
+    fr: "Accord suivant",
+    es: "Acorde siguiente",
+    it: "Accordo successivo",
+    pl: "Następny akord",
+    uk: "Наступний акорд",
+    ur: "اگلا کورڈ",
+    tr: "Sonraki akor",
+    ar: "الكورد التالي"
   }
 });
