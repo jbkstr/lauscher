@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Fill in missing pitches on the staff in five levels of major and harmonic minor melodies, with optional practice in the intermediate and advanced Theory & Ear paths.
+
 ## 0.55.0-beta (Build 74) – 2026-12-19
 
 **Added**

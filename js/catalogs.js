@@ -1874,6 +1874,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "notation-melody-entry": Object.freeze({
+    label: "Notation • Melodielücken", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "notation-chord-build": Object.freeze({
     label: "Notation • Akkorde bilden", category: "notation", kind: "mix",
     levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
@@ -1948,6 +1954,10 @@ const NOTATION_BUILD_MODES = Object.freeze(
 
 function isNotationBuildMode(mode) {
   return NOTATION_BUILD_MODES.includes(mode);
+}
+
+function isNotationEntryMode(mode) {
+  return isNotationBuildMode(mode) || mode === "notation-chord-build" || mode === "notation-melody-entry";
 }
 
 const NOTATION_INTERVAL_MODES = Object.freeze(

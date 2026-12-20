@@ -274,13 +274,31 @@ module.exports = t => {
     assert.equal(withOptional.complete, true);
   });
 
+  t.test("Melodielücken lassen vollständige P2- und P3-Profile bei 100 Prozent", ctx => {
+    const { profile } = ctx.resetAppState();
+    for (const id of ["theory-ear-2", "theory-ear-3"]) {
+      seedPath(profile, id);
+      const path = sb.getLearningPathById(id);
+      const progress = sb.getLearningPathProgress(path);
+      assert.equal(progress.complete, true);
+      assert.equal(progress.pct, 100);
+      assert.equal(progress.next, null);
+      const gaps = steps(id).filter(step => step.mode === "notation-melody-entry");
+      assert.ok(gaps.every(step => step.optional && !profile.levelStats[sb.getLearningPathStepKey(step)]));
+      seedStep(profile, gaps[0]);
+      const updated = sb.getLearningPathProgress(path);
+      assert.equal(updated.optionalDone, progress.optionalDone + 1);
+      assert.equal(updated.done, progress.done);
+    }
+  });
+
   t.test("Optionale Schritte: Katalog, Start und Kategorie-Schlüssel stimmen überein", ctx => {
     const state = ctx.resetAppState();
     sb.switchView = () => {};
     const expected = {
       "theory-ear-1": ["notation-build-melodic:1", "notation-build-melodic:2"],
-      "theory-ear-2": ["notation-build-mixed:3", "notation-build-mixed:4", "notation-chord-build:1", "notation-chord-build:2"],
-      "theory-ear-3": ["notation-chord-build:3", "notation-chord-build:4", "notation-build-mixed:6", "notation-build-mixed:7"],
+      "theory-ear-2": ["notation-melody-entry:1", "notation-build-mixed:3", "notation-build-mixed:4", "notation-chord-build:1", "notation-chord-build:2"],
+      "theory-ear-3": ["notation-chord-build:3", "notation-chord-build:4", "notation-build-mixed:6", "notation-build-mixed:7", "notation-melody-entry:3", "notation-melody-entry:5"],
       "advanced-music": [],
       "entrance-ear": ["notation-build-mixed:8", "notation-chord-build:5"]
     };

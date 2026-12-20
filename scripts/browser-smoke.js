@@ -194,7 +194,7 @@
     const ex = w.__lauscherSmokeBridge.state?.currentExercise;
     if (!ex || !ex.targetItem || !Array.isArray(ex.choices)) return false;
     if (ex.isNotationEntry) {
-      w.changeNotationEntry(ex, ex.targetItem.tones[0].staffStep, 0);
+      w.changeNotationEntry(ex, ex.isMelodyEntry ? -4 : ex.targetItem.tones[0].staffStep, 0);
       w.finishNotationBuild(ex, false);
       return true;
     }

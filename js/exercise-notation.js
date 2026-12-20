@@ -17,6 +17,7 @@ function getNotationLedgerLevelTag(ex) {
 function getNotationActiveKeyChipLabel(ex) {
   if (!ex) return getLocalizedNotationKeySigName("none", true);
   const sigId = normalizeNotationKeySigId(ex.keySignatureId || "none");
+  if (ex.isMelodyEntry) return ex.keyName;
   if (sigId === "none") return getLocalizedNotationKeySigName("none", true);
   const name = getLocalizedNotationKeySigName(sigId, true);
   const badge = getLocalizedNotationKeySigBadge(sigId, false);
@@ -34,8 +35,9 @@ function renderInlineNotationKeyPopover() {
   const activeSig = ex && isNotationMode(ex.type) ? normalizeNotationKeySigId(ex.keySignatureId || "none") : "none";
   const showNextKeyBtn = Boolean(ex && isNotationMode(ex.type) && isNotationKeyPoolMode(activeKeyMode) && !state.exam?.active);
 
+  const minor = ex?.isMelodyEntry && ex.tonality === "minor";
   const poolBtns = [
-    { id: "none",   label: tr("Ohne (C-Dur)", "None (C)") },
+    { id: "none",   label: minor ? notationKeyLabel("none", true) : tr("Ohne (C-Dur)", "None (C)") },
     { id: "easy",   label: tr("1–2 ♯/♭", "1–2 ♯/♭") },
     { id: "medium", label: tr("3–4 ♯/♭", "3–4 ♯/♭") },
     { id: "hard",   label: tr("5–6 ♯/♭", "5–6 ♯/♭") },
@@ -48,7 +50,8 @@ function renderInlineNotationKeyPopover() {
 
   const renderSigPopBtn = (sigId) => {
     const badge = getLocalizedNotationKeySigBadge(sigId, false);
-    const shortName = getLocalizedNotationKeySigName(sigId, true).replace(/-Dur$| Major$| majeur$| мажор$/i, "");
+    const shortName = minor ? notationKeyLabel(sigId, true)
+      : getLocalizedNotationKeySigName(sigId, true).replace(/-Dur$| Major$| majeur$| мажор$/i, "");
     const isSel = activeKeyMode === sigId || (isNotationKeyPoolMode(activeKeyMode) && activeSig === sigId);
     return `
       <button type="button" class="popover-pill-btn${isSel ? " active" : ""}" data-inline-notation-key="${sigId}">
@@ -246,7 +249,7 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
 
   if (moduleTitleEl) {
     if (ex.isNotationEntry) {
-      moduleTitleEl.textContent = ex.isChordBuilding ? chordEntryTitle() : notationBuildTitle();
+      moduleTitleEl.textContent = ex.isMelodyEntry ? melodyEntryTitle() : ex.isChordBuilding ? chordEntryTitle() : notationBuildTitle();
     } else if (ex.isIntervalReading) {
       moduleTitleEl.textContent = getNotationIntervalTitle();
     } else if (ex.isChordReading) {
@@ -275,7 +278,9 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
   tonicRefBtn?.classList.add("hidden");
   if (inputPromptText) {
     if (ex.isNotationEntry) {
-      inputPromptText.textContent = ex.isChordBuilding ? getNotationInversionLabel(ex.targetItem.inversion) : ex.level <= 2 ? tr("Nur leitereigene Töne", "Only notes in the key") : ex.keyName;
+      inputPromptText.textContent = ex.isMelodyEntry ? melodyEntryPrompt()
+        : ex.isChordBuilding ? getNotationInversionLabel(ex.targetItem.inversion)
+        : ex.level <= 2 ? tr("Nur leitereigene Töne", "Only notes in the key") : ex.keyName;
     } else if (ex.isIntervalReading) {
       inputPromptText.textContent = ex.level <= 2 ? tr("Nur die Intervallzahl", "Interval number only") : tr("Intervall", "Interval");
     } else if (ex.isChordReading && ex.targetItem?.isChord) {
@@ -347,7 +352,7 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
   panel.className = `notation-staff-panel${ex.notationPanelState ? " " + ex.notationPanelState : ""}`;
   panel.id = "notationStaffPanel";
 
-  const svg = ex.isGrandStaff
+  const svg = ex.isMelodyEntry ? buildMelodyStaffSVG(ex) : ex.isGrandStaff
     ? buildNotationGrandStaffSVG(ex.notationQueue, {
         keySignatureId: keySigId,
         highlightFirst: true,

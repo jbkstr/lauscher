@@ -330,6 +330,7 @@
     for (const id of ["phrase-errors", "phrase-features"]) {
       view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));
     }
+    view("category:notation:melody-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-entry" }));
     view("category:notation:chord-build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-chord-build" }));
     view("category:notation:build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-build" }));
     view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));
@@ -1145,7 +1146,7 @@
     const ex = w.__lauscherTextSmokeBridge.state?.currentExercise;
     if (!ex || !ex.targetItem || !Array.isArray(ex.choices)) return false;
     if (ex.isNotationEntry) {
-      w.changeNotationEntry(ex, ex.targetItem.tones[0].staffStep, 0);
+      w.changeNotationEntry(ex, ex.isMelodyEntry ? -4 : ex.targetItem.tones[0].staffStep, 0);
       w.finishNotationBuild(ex, false);
       return true;
     }

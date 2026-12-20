@@ -98,39 +98,3 @@ function evaluateChordEntry(tones, slots) {
   const redundant = notes.some(n => tones.find(t => t.staffStep === n.staffStep).shownAccidental !== n.shownAccidental);
   return { result: redundant ? "redundant" : "correct" };
 }
-
-function selectChordEntrySlot(ex, index) {
-  if (state.currentExercise !== ex || ex.entryResult) return;
-  ex.entryIndex = index;
-  const slot = ex.entrySlots[index];
-  changeNotationEntry(ex, slot.step, slot.sign);
-  ex.replaceEntry = Boolean(slot.note);
-}
-
-function createChordEntrySlots(ex) {
-  const group = document.createElement("div");
-  group.className = "entry-slots";
-  group.dir = "ltr";
-  group.setAttribute("role", "group");
-  group.setAttribute("aria-label", notationBuildPrompt(ex));
-  ex.entrySlots.forEach((slot, i) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "btn-tool";
-    button.dataset.entrySlot = String(i);
-    button.addEventListener("click", () => selectChordEntrySlot(ex, i));
-    group.appendChild(button);
-  });
-  return group;
-}
-
-function syncChordEntrySlots(ex, grid) {
-  grid.querySelectorAll("[data-entry-slot]").forEach(btn => {
-    const i = Number(btn.dataset.entrySlot);
-    const note = ex.entrySlots[i].note;
-    const label = tf("Ton {n}", "Note {n}", { n: i + 1 });
-    btn.textContent = note?.displayName || String(i + 1);
-    btn.setAttribute("aria-label", label + " · " + (note?.displayName || tr("Note setzen", "Place a note")));
-    btn.setAttribute("aria-pressed", String(ex.entryIndex === i));
-  });
-}

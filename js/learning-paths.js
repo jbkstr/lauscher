@@ -276,6 +276,7 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "melody", level: "sol-do", options: { melodyStyle: "rhythmic" } },
           { kind: "practice", mode: "solfege", level: 18 },
           { kind: "practice", mode: "melody", level: "full", options: { melodyStyle: "dictation" } },
+          { kind: "practice", mode: "notation-melody-entry", level: 1, optional: true },
           { kind: "practice", mode: "melody", level: "harmonic-minor", options: { melodyStyle: "dictation" } }
         ])
       }),
@@ -363,7 +364,9 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "phrase-errors", level: 5 },
           { kind: "practice", mode: "melody", level: "long-major", options: { melodyStyle: "dictation", melodyKeyMode: "random" } },
+          { kind: "practice", mode: "notation-melody-entry", level: 3, optional: true },
           { kind: "practice", mode: "melody", level: "long-minor", options: { melodyStyle: "dictation", melodyKeyMode: "random" } },
+          { kind: "practice", mode: "notation-melody-entry", level: 5, optional: true },
           { kind: "exam", category: "melody", preset: "melody_l5" },
           { kind: "exam", category: "mixed", preset: "mixed_d3_final", optional: true }
         ])

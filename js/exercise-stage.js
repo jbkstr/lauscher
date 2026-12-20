@@ -782,7 +782,7 @@ function updateStageMascot(mood, options = null) {
 function isKeyboardAnswerExercise(ex = state.currentExercise) {
   const type = ex?.type;
   if (!type) return false;
-  return type === "solfege" || type === "melody" || (isNotationStaffMode(type) && !isNotationChordMode(type) && !isNotationIntervalMode(type) && !isNotationBuildMode(type) && type !== "notation-chord-build");
+  return type === "solfege" || type === "melody" || (isNotationStaffMode(type) && !isNotationChordMode(type) && !isNotationIntervalMode(type) && !isNotationEntryMode(type));
 }
 
 /**

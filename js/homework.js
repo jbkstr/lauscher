@@ -860,7 +860,7 @@ function formatHomeworkSummaryChips(hw) {
   }
   if (hw.notationKeyMode && hw.notationKeyMode !== "none") {
     const label = typeof getLocalizedNotationKeyModeLabel === "function"
-      ? getLocalizedNotationKeyModeLabel(hw.notationKeyMode, true)
+      ? getLocalizedNotationKeyModeLabel(hw.notationKeyMode, true, hw.mode === "notation-melody-entry" && hw.level === 5)
       : hw.notationKeyMode;
     chips.push(label);
   }

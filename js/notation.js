@@ -190,14 +190,14 @@ function getLocalizedNotationKeySigBadge(keySigId = "none", includeAccNames = fa
   return `${head}: ${accList}`;
 }
 
-function getLocalizedNotationKeyModeLabel(keyMode = "none", compact = false) {
+function getLocalizedNotationKeyModeLabel(keyMode = "none", compact = false, minor = false) {
   const mode = normalizeNotationKeyMode(keyMode);
   if (mode === "none") return getLocalizedNotationKeySigName("none", compact);
   if (mode === "easy") return compact ? tr("Tonarten 1–2 ♯/♭", "Keys 1–2 ♯/♭") : tr("Leicht (1–2 ♯/♭)", "Easy (1–2 ♯/♭)");
   if (mode === "medium") return compact ? tr("Tonarten 3–4 ♯/♭", "Keys 3–4 ♯/♭") : tr("Mittel (3–4 ♯/♭)", "Medium (3–4 ♯/♭)");
   if (mode === "hard") return compact ? tr("Tonarten 5–6 ♯/♭", "Keys 5–6 ♯/♭") : tr("Schwer (5–6 ♯/♭)", "Hard (5–6 ♯/♭)");
   if (mode === "all") return compact ? tr("Alle Tonarten", "All Keys") : tr("Alle 12 Tonarten (1–6 ♯/♭)", "All 12 Keys (1–6 ♯/♭)");
-  return `${getLocalizedNotationKeySigName(mode)} (${getLocalizedNotationKeySigBadge(mode, false)})`;
+  return `${minor ? notationKeyLabel(mode, true) : getLocalizedNotationKeySigName(mode)} (${getLocalizedNotationKeySigBadge(mode, false)})`;
 }
 
 function getNotationMaxLevel(mode) {
@@ -255,6 +255,7 @@ function formatSpelledNotationNote(letter, accidental = 0, octave = 4, includeOc
   } else {
     base = (NOTATION_GERMAN_SPELLED[safeLetter] && NOTATION_GERMAN_SPELLED[safeLetter][String(safeAcc)]) || safeLetter;
   }
+  if (accidental === 2) base += useIntl ? "♯" : "is";
   return includeOctave ? `${base}${octave}` : base;
 }
 
@@ -269,7 +270,7 @@ function formatNotationOctaveName(letter, accidental = 0, octave = 4) {
 // Wissenschaftliche Schreibweise immer mit internationalen Buchstaben (C4, F♯5, B♭3)
 function formatNotationScientificName(letter, accidental = 0, octave = 4) {
   const safeLetter = NOTATION_LETTER_PC[letter] !== undefined ? letter : "C";
-  const accSym = accidental > 0 ? "♯" : (accidental < 0 ? "♭" : "");
+  const accSym = accidental === 2 ? "♯♯" : accidental > 0 ? "♯" : (accidental < 0 ? "♭" : "");
   return `${safeLetter}${accSym}${octave}`;
 }
 
@@ -301,7 +302,7 @@ function getNotationLedgerDescription(staffStep) {
 function getNotationNoteFromStaffStep(clefId = "treble", staffStep = 4, accidental = 0, keySignatureId = "none", shownAccidental = undefined) {
   const clef = NOTATION_CLEFS[clefId] || NOTATION_CLEFS.treble;
   const clampedStep = Math.max(-7, Math.min(15, Math.round(staffStep)));
-  const safeAcc = accidental > 0 ? 1 : (accidental < 0 ? -1 : 0);
+  const safeAcc = accidental === 2 ? 2 : accidental > 0 ? 1 : (accidental < 0 ? -1 : 0);
   const safeKeySig = normalizeNotationKeySigId(keySignatureId);
   const diatonicIndex = clef.anchorDiatonicIndex + (clampedStep - clef.anchorStep);
   const octave = Math.floor(diatonicIndex / 7);
@@ -328,6 +329,7 @@ function getNotationNoteFromStaffStep(clefId = "treble", staffStep = 4, accident
     resolvedShownAcc = safeAcc;
   }
 
+  if (shownAccidental === "double-sharp" || resolvedShownAcc === 2) resolvedShownAcc = "double-sharp";
   return {
     clefId: clef.id,
     staffStep: clampedStep,

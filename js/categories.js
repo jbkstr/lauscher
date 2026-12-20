@@ -732,7 +732,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "notation-treble": "badge:treble", "notation-bass": "badge:bass", "notation-alto": "badge:alto",
     "notation-tenor": "badge:tenor", "notation-key-id": "badge:keysig",
     "notation-scales": "type-notes-even", "notation-meter": "type-meter",
-    "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3",
+    "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3", "notation-melody-entry": "type-dictation",
     "notation-intervals": "type-chord-read", "notation-build": "type-up", "notation-keys": "badge:keysig", "notation-symbols": "type-symbols"
   },
   warmup: {
@@ -3037,6 +3037,15 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       ]
     },
     {
+      mode: "notation-melody-entry", circleClass: "circle-lilac",
+      title: melodyEntryTitle(), desc: melodyEntryHint(),
+      levels: getExerciseModeSpec("notation-melody-entry").levels.map(lvl => ({
+        lvl, badge: lvl,
+        title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: melodyEntryLevelLabel(lvl) }),
+        sub: lvl === 5 ? melodyEntryKeyHint() : tr("Nur leitereigene Töne", "Only notes in the key")
+      }))
+    },
+    {
       mode: "notation-chord-build", circleClass: "circle-lilac",
       title: chordEntryTitle(), desc: chordEntryHint(),
       levels: getExerciseModeSpec("notation-chord-build").levels.map(lvl => ({
@@ -3173,6 +3182,11 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       isBeginner: false
     },
     {
+      id: "notation-melody-entry", title: melodyEntryTitle(), desc: melodyEntryHint(),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-melody-entry").levels.length }),
+      isBeginner: false
+    },
+    {
       id: "notation-keys",
       title: tr("Tonarten-Blattspiel (Generalvorzeichen)", "Key-Signature Sight-Reading"),
       desc: tr(
@@ -3253,7 +3267,8 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       : (selectedKeyMode === "none"
           ? tr("Keine Generalvorzeichen (C-Dur)", "No key signature (C Major)")
           : `${getLocalizedNotationKeySigName(selectedKeyMode)} • ${getLocalizedNotationKeySigBadge(selectedKeyMode, true)}`);
-    const previewDesc = selectedNotType.id === "notation-chord-build"
+    const previewDesc = selectedNotType.id === "notation-melody-entry" ? melodyEntryKeyHint()
+      : selectedNotType.id === "notation-chord-build"
       ? (isNotationKeyPoolMode(selectedKeyMode)
           ? tr("Im Zufallsmodus wechselt die Tonart nach acht Akkorden.", "In random mode the key changes after eight chords.")
           : tr("Prüfe das Vorzeichen.", "Check the accidental."))
@@ -4085,7 +4100,7 @@ function buildAutoQuickMixSequences() {
 
   // Notenlesen & Symbole
   // (wie renderNotationCategoryPage; nur ohne Generalvorzeichen, der Schnellstart setzt die Tonart auf „ohne“)
-  ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", ...NOTATION_THEORY_MODES, "notation-mixed", "notation-grand", "notation-chords", "notation-chord-build", "notation-symbols"].forEach(mode => {
+  ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", ...NOTATION_THEORY_MODES, "notation-mixed", "notation-grand", "notation-chords", "notation-chord-build", "notation-melody-entry", "notation-symbols"].forEach(mode => {
     pushLevels("notation", mode, mode, EXERCISE_MODE_REGISTRY[mode]?.levels || [1, 2, 3, 4]);
   });
 

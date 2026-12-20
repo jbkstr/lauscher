@@ -335,11 +335,11 @@ module.exports = (t) => {
           const registry = sb.getExerciseModeSpec(spec.mode);
           assert.equal(spec.category, registry.category);
           assert.ok(registry.levels.includes(spec.apply[registry.levelSettingKey]));
-          assert.ok(!/^(sing-|midi-|notation-build-|notation-chord-build)/.test(spec.mode));
+          assert.ok(!/^(sing-|midi-|notation-build-|notation-chord-build|notation-melody-entry)/.test(spec.mode));
         }
       }
     }
-    for (const mode of ["sing-interval", "notation-build-melodic", "notation-chord-build"]) {
+    for (const mode of ["sing-interval", "notation-build-melodic", "notation-chord-build", "notation-melody-entry"]) {
       const registry = sb.getExerciseModeSpec(mode);
       const slots = [{ mode, apply: { [registry.levelSettingKey]: 1 } }];
       assert.equal(sb.buildMixedExamQuestionSpecs({ slots }, 10).length, 0);

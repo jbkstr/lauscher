@@ -339,6 +339,8 @@ function getTutorialMeta(groupId, ex) {
         title: notationTheoryTitle(groupId), intro: notationTheoryHint(groupId),
         listen: notationTheoryPrompt(ex), answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
       };
+    case "notation-melody-entry":
+      return { title: melodyEntryTitle(), intro: melodyEntryHint(), listen: melodyEntryPrompt(), answerPrompt: melodyEntryHint };
     case "notation-chord-build":
       return { title: chordEntryTitle(), intro: chordEntryHint(), listen: notationBuildPrompt(ex), answerPrompt: chordEntryHint };
     case "notation-build":

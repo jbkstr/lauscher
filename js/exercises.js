@@ -458,7 +458,7 @@ function buildMelodyRestGlyphSVG(beats, x) {
 // Ein Ton: Notenkopf (oval an echter Höhe oder Schrägstrich auf der Mittellinie), Hals, Fähnchen, Punkt
 function buildMelodyNoteGlyphSVG(view, x, clefId, notationKey, opts = {}) {
   const pitchKnown = Number.isFinite(view.midi);
-  const item = pitchKnown ? spellMelodyPitch(view.midi, view.degree, notationKey, clefId) : null;
+  const item = view.note || (pitchKnown ? spellMelodyPitch(view.midi, view.degree, notationKey, clefId) : null);
   const step = item ? item.staffStep : 4;
   const y = notationStepToY(step);
   const rk = view.rhythmKey;
@@ -507,7 +507,7 @@ function buildMelodyNoteGlyphSVG(view, x, clefId, notationKey, opts = {}) {
 function buildMelodyStaffSVG(ex) {
   const slots = ex.melodySlots || [];
   const clefId = ex.melodyClef || (ex.melodyClef = pickMelodyClef(ex));
-  const notationKey = getMelodyNotationKey(ex);
+  const notationKey = ex.isMelodyEntry ? { keySig: ex.keySignatureId } : getMelodyNotationKey(ex);
   const { keySig } = notationKey;
   const bpb = ex.beatsPerBar || 4;
   const [meterTop, meterBottom] = String(ex.meterKey || "4/4").split("/");
@@ -532,13 +532,13 @@ function buildMelodyStaffSVG(ex) {
   const items = [];
   let curBar = 0;
   slots.forEach((slot, idx) => {
-    const view = getMelodySlotView(ex, slot, idx);
+    const view = ex.isMelodyEntry ? melodyEntryView(ex, slot, idx) : getMelodySlotView(ex, slot, idx);
     const restBeats = Number(slot.restBeforeBeats) || 0;
     const events = [];
     if (restBeats > 0 && view.rhythmKey) {
       events.push({ type: "rest", beats: restBeats, offset: (Number(slot.beatOffset) || 0) - restBeats });
     }
-    events.push({ type: "note", idx, slot, view, offset: Number(slot.beatOffset) || 0 });
+    events.push({ type: "note", idx, slot, view, offset: ex.isMelodyEntry ? slot.start / ex.ticksPerBeat : Number(slot.beatOffset) || 0 });
     events.forEach(ev => {
       const bar = Math.floor((ev.offset + 0.001) / bpb);
       if (bar > curBar) {
@@ -551,7 +551,7 @@ function buildMelodyStaffSVG(ex) {
 
   const weight = { note: 1, rest: 0.72, bar: 0.42 };
   // Platz für das Versetzungszeichen vor einem aufgedeckten Leitton.
-  const leadingSpace = it => ex.tonality === "minor" && it.view?.degree === 6 ? 0.32 : 0;
+  const leadingSpace = it => (it.view?.note?.shownAccidental || (ex.tonality === "minor" && it.view?.degree === 6)) ? 0.32 : 0;
   const contentStart = timeX + 18;
   const contentEnd = endX - 14;
   const totalW = items.reduce((sum, it) => sum + weight[it.type] + leadingSpace(it), 0) || 1;
@@ -573,7 +573,7 @@ function buildMelodyStaffSVG(ex) {
     if (!group.every((n, k) => n.type === "note" && n.view.rhythmKey === "eighth"
         && Math.abs(n.offset - start - k / groupSize) < 0.01)) continue;
     const steps = group.map(n => Number.isFinite(n.view.midi)
-      ? spellMelodyPitch(n.view.midi, n.view.degree, notationKey, clefId).staffStep : 4);
+      ? n.view.note?.staffStep ?? spellMelodyPitch(n.view.midi, n.view.degree, notationKey, clefId).staffStep : 4);
     const stemUp = group.every(n => !Number.isFinite(n.view.midi))
       || steps.reduce((sum, st) => sum + st, 0) < 4 * groupSize;
     const ys = steps.map(notationStepToY);
@@ -593,7 +593,7 @@ function buildMelodyStaffSVG(ex) {
     inkMaxY = Math.max(inkMaxY, ky + 9);
   });
   const labelEntries = [];
-  let labelBaseline = 132;
+  let labelBaseline = ex.isMelodyEntry ? 155 : 132;
   const noteHtml = items.map(it => {
     if (it.type === "bar") {
       return `<line class="melody-barline" x1="${it.x.toFixed(1)}" y1="64" x2="${it.x.toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.4"/>`;
@@ -607,16 +607,19 @@ function buildMelodyStaffSVG(ex) {
     inkMinY = Math.min(inkMinY, glyph.minY);
     inkMaxY = Math.max(inkMaxY, glyph.maxY);
     let extra = beamHtml;
+    if (it.view.active) {
+      extra += `<rect x="${it.x - 13}" y="35" width="26" height="106" rx="7" stroke="currentColor" stroke-width="2.5" fill="currentColor" fill-opacity=".09"/>`;
+    }
     if (it.view.tone === "current") {
       extra += `<text class="melody-staff-question" x="${it.x.toFixed(1)}" y="${Math.min(52, glyph.minY - 6).toFixed(1)}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="16" fill="currentColor">?</text>`;
       inkMinY = Math.min(inkMinY, Math.min(52, glyph.minY - 6) - 14);
     }
     if (it.view.label) {
-      labelEntries.push({ x: it.x, tone: it.view.tone, text: it.view.label });
+      labelEntries.push({ x: it.x, tone: it.view.tone, text: it.view.label, gap: it.slot.gap });
       labelBaseline = Math.max(labelBaseline, glyph.maxY + 13);
     }
     // Gelöste und gesuchte Töne sind einzeln anhörbar – auch per Tastatur (siehe renderMelodyStaffPanel)
-    const replayable = Boolean(it.slot?.solved) || it.idx === ex.melodyStep;
+    const replayable = !ex.isMelodyEntry && (Boolean(it.slot?.solved) || it.idx === ex.melodyStep);
     const a11y = replayable
       ? ` role="button" tabindex="0" aria-label="${escapeHtml(tf("Ton {n}", "Note {n}", { n: it.idx + 1 }))}"`
       : "";
@@ -628,7 +631,7 @@ function buildMelodyStaffSVG(ex) {
 
   // Silben unter den Noten auf einer gemeinsamen Grundlinie
   const labelsHtml = labelEntries.map(l =>
-    `<text class="melody-staff-label is-${l.tone}" x="${l.x.toFixed(1)}" y="${labelBaseline.toFixed(1)}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="${slots.length > 6 ? 14 : 11}">${escapeHtml(l.text)}</text>`
+    `<text class="melody-staff-label is-${l.tone}"${ex.isMelodyEntry ? ` data-melody-gap="${l.gap}"` : ""} x="${l.x.toFixed(1)}" y="${labelBaseline.toFixed(1)}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="${slots.length > 6 ? 14 : 11}">${escapeHtml(l.text)}</text>`
   ).join("");
   if (labelEntries.length) inkMaxY = Math.max(inkMaxY, labelBaseline + 3);
 
@@ -640,9 +643,13 @@ function buildMelodyStaffSVG(ex) {
   const finalBar = `<line x1="${endX - 5}" y1="64" x2="${endX - 5}" y2="112" stroke="currentColor" stroke-width="1.3"/>
     <line x1="${endX - 1.5}" y1="64" x2="${endX - 1.5}" y2="112" stroke="currentColor" stroke-width="3.4"/>`;
 
+  if (ex.isMelodyEntry) {
+    inkMinY = Math.min(inkMinY, 22);
+    inkMaxY = Math.max(inkMaxY, 152);
+  }
   const vbTop = Math.floor(Math.min(inkMinY, 42) - 3);
   const vbBottom = Math.ceil(Math.max(inkMaxY, clefId === "bass" ? 118 : 132) + 4);
-  return `<svg class="notation-staff-svg melody-staff-svg" viewBox="0 ${vbTop} ${width} ${vbBottom - vbTop}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(tr("Melodie im Notensystem", "Melody on the staff"))}">
+  return `<svg class="notation-staff-svg melody-staff-svg" viewBox="0 ${vbTop} ${width} ${vbBottom - vbTop}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(ex.isMelodyEntry ? melodyEntryDescription(ex) : tr("Melodie im Notensystem", "Melody on the staff"))}">
     ${staffLines}
     ${getNotationClefGlyphSVG(clefId, startX + 8, 1, 1)}
     ${sigHtml ? `<g class="notation-keysig-layer">${sigHtml}</g>` : ""}

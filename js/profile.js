@@ -103,6 +103,7 @@ function getLevelDisplayForMix(mode, level) {
   if (isNotationTheoryMode(mode)) {
     return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: notationTheoryLevelLabel(mode, level) });
   }
+  if (mode === "notation-melody-entry") return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: melodyEntryLevelLabel(level) });
   if (mode === "notation-chord-build") return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: chordEntryLevelLabel(level) });
   if (isNotationIntervalMode(mode) || isNotationBuildMode(mode)) {
     return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: getNotationIntervalLevelLabel(level) });
@@ -153,7 +154,7 @@ function formatMixSubtitle(mix) {
   const modeLabel = getLocalizedMixModeLabel(mix.mode);
   const lvlText = getLevelDisplayForMix(mix.mode, mix.level);
   const notKeyMode = isNotationStaffMode(mix.mode) ? normalizeNotationKeyMode(mix.notationKeyMode) : "none";
-  const notKeyText = notKeyMode !== "none" ? ` • ${getLocalizedNotationKeyModeLabel(notKeyMode, true)}` : "";
+  const notKeyText = notKeyMode !== "none" ? ` • ${getLocalizedNotationKeyModeLabel(notKeyMode, true, mix.mode === "notation-melody-entry" && mix.level === 5)}` : "";
   const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !isNotationMode(mix.mode) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
   return `${modeLabel} • ${lvlText}${notKeyText}${bpmText}`;
 }

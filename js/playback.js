@@ -3591,6 +3591,7 @@ function updatePlayButtonUI(isPlaying) {
     btn.classList.remove("hidden");
     setDockActionButtonContent(btn, state.exam?.active
       ? tr("▶ Ankerton", "▶ Anchor Pitch")
+      : state.currentExercise?.isMelodyEntry ? tr("▶ Melodie anhören", "▶ Hear melody")
       : state.currentExercise?.isChordBuilding && state.currentExercise.entryResult ? tr("▶ Akkord anhören", "▶ Hear Chord")
       : state.currentExercise?.isIntervalReading || state.currentExercise?.entryResult ? tr("▶ Intervall anhören", "▶ Hear interval")
       : (isNotationChordMode(state.currentExercise?.type)

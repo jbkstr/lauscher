@@ -685,6 +685,7 @@ registerColocatedTables({
       ur: "وقفے بنائیں • مخلوط",
       ar: "كتابة المسافات • مختلط"
     },
+    "notation-melody-entry": { en: "Melody gaps" },
     "notation-chord-build": {
       en: "Writing chords",
       fr: "Former un accord",

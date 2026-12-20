@@ -83,7 +83,7 @@ module.exports = t => {
       sb.playNotationSequence({ ex });
       assert.deepEqual([...spy.soundCalls()[0].args[0]], [t.playNotes[0]]);
       const write = (index, note) => {
-        sb.selectChordEntrySlot(ex, index);
+        sb.selectNotationEntrySlot(ex, index);
         sb.changeNotationEntry(ex, note.staffStep, note.shownAccidental);
       };
       write(0, t.tones[3]);

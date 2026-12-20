@@ -57,6 +57,7 @@ const LAUSCHER_ICON_PATHS = (() => {
     /* ---------- Aufgabentypen (Wie?): Hören ---------- */
     // Gleiche optische Höhe, unabhängig von Schrift und Grundlinie.
     "entry-none": `<path d="M4 12h16"/>`,
+    "entry-double-sharp": `<path d="M5 5l14 14M5 19L19 5M5 9V5h4m6 0h4v4M5 15v4h4m6 0h4v-4"/>`,
     "entry-sharp": `<path d="M8.5 4v17m7-18v17M5 10l14-3M5 17l14-3"/>`,
     "entry-flat": `<path d="M8 3v18c4-2 8-5 8-8.5 0-4-5-4-8 .5"/>`,
     "entry-natural": `<path d="M8.5 3v14l7-2V7l-7 2m7 6v6"/>`,

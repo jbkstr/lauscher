@@ -96,12 +96,29 @@ module.exports = (t) => {
         async wrong() { sb.handleNotationSymbolChoice(ex.choices.find(k => k !== ex.targetItem.key), null); },
       };
     }
+    if (ex.isMelodyEntry) {
+      return {
+        name: type,
+        correct() {
+          ex.entrySlots.forEach(({ index }, i) => {
+            const note = ex.targetItem.tones[index];
+            sb.selectNotationEntrySlot(ex, i);
+            sb.changeNotationEntry(ex, note.staffStep, note.shownAccidental);
+          });
+          sb.finishNotationBuild(ex, false);
+        },
+        wrong() {
+          sb.changeNotationEntry(ex, -4, 0);
+          sb.finishNotationBuild(ex, false);
+        }
+      };
+    }
     if (ex.isChordBuilding) {
       return {
         name: type,
         correct() {
           ex.targetItem.tones.slice(1).reverse().forEach((note, i) => {
-            sb.selectChordEntrySlot(ex, i);
+            sb.selectNotationEntrySlot(ex, i);
             sb.changeNotationEntry(ex, note.staffStep, note.shownAccidental);
           });
           sb.finishNotationBuild(ex, false);
