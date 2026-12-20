@@ -115,8 +115,8 @@ function evaluateVoiceDictation(score, drafts) {
   return { status, results };
 }
 
-function planVoiceDictationPlayback(score) {
-  if (score.chords) {
+function planVoiceDictationPlayback(score, { voiceIds = null } = {}) {
+  if (score.chords && !voiceIds) {
     return score.chords.map((chord, i) => ({
       start: i * score.ticksPerBeat, end: (i + 1) * score.ticksPerBeat,
       notes: chord.midis.map(midiToNote), bass: midiToNote(chord.bassMidi)
@@ -124,8 +124,11 @@ function planVoiceDictationPlayback(score) {
   }
   // Gleichzeitig beginnende, gleich lange Töne gemeinsam anschlagen. Verschiedene
   // Dauern bleiben getrennt, beziehen sich aber auf dieselbe Audiozeit.
+  const ids = Array.isArray(voiceIds) && voiceIds.length
+    ? voiceIds.filter(id => Object.prototype.hasOwnProperty.call(score.voices, id))
+    : Object.keys(score.voices);
   const groups = new Map();
-  for (const id of Object.keys(score.voices)) {
+  for (const id of ids) {
     for (const { start, end, noteName } of getVoiceDictationSpans(score, id)) {
       const key = `${start}:${end}`;
       if (!groups.has(key)) groups.set(key, { start, end, notes: [], bass: null });
@@ -137,7 +140,7 @@ function planVoiceDictationPlayback(score) {
 
 // Aufruf synchron aus der Nutzeraktion. Ausschließlich die vorhandene Playback-Sitzung
 // nutzen, damit auch Hintergrundwechsel und PWA-Updates den üblichen Regeln folgen.
-function playVoiceDictation(score, bpm = 90) {
+function playVoiceDictation(score, bpm = 90, { voiceIds = null, onEnded = null } = {}) {
   if (!Number.isFinite(bpm) || bpm <= 0) throw new RangeError("Invalid tempo");
   stopPlayback({ preserveStage: true });
   prepareAudioNonBlocking();
@@ -148,7 +151,7 @@ function playVoiceDictation(score, bpm = 90) {
   const view = state.currentView;
   const exercise = state.currentExercise;
   const secondsPerTick = 60 / bpm / score.ticksPerBeat;
-  const steps = planVoiceDictationPlayback(score);
+  const steps = planVoiceDictationPlayback(score, { voiceIds });
   const lead = Math.max(0.05, audioEngine.getScheduleLookaheadSec());
   const base = audioEngine.getAudioTime() + lead;
   state.isPlaying = true;
@@ -163,7 +166,7 @@ function playVoiceDictation(score, bpm = 90) {
         return;
       }
       audioEngine.playStep(step.notes, (step.end - step.start) * secondsPerTick * 0.94,
-        step.bass, score.chords ? "cadence" : "melody-note", {
+        step.bass, score.chords && !voiceIds ? "cadence" : "melody-note", {
           atTime: base + offset, exactVoices: true, guitarVoicing: false, legato: false
         });
     }, Math.max(0, offset * 1000 - 100));
@@ -172,6 +175,7 @@ function playVoiceDictation(score, bpm = 90) {
     if (audioEngine.playbackId !== id) return;
     state.isPlaying = false;
     updatePlayButtonUI(false);
+    if (typeof onEnded === "function") onEnded();
   }, (lead + score.barCount * score.barTicks * secondsPerTick) * 1000);
   return "playing";
 }

@@ -44,6 +44,7 @@ function getExerciseNodeKey(btn) {
   if (d.launchSingInt) return `sing-interval:${d.launchSingInt}`;
   if (d.launchSingDegree) return `sing-degree:${d.launchSingDegree}`;
   if (d.launchSingMelody) return `sing-melody:${d.launchSingMelody}`;
+  if (d.launchVoiceListening) return `voice-listening:${d.launchVoiceListening}`;
   if (d.launchRhythm) return `${d.launchRhythm}${d.rhythmRead === "1" ? "-read" : ""}:${d.rhythmLvl}`;
   if (d.launchProd) return `${d.launchProd}:${d.prodLvl}`;
   if (d.launchModes) return `${d.launchModes}:${d.modesLvl}`;
@@ -903,7 +904,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "chord-arp-up": "type-arp-up", "chord-arp-down": "type-arp-down", "interval-chords": "type-stack3",
     "chord-inversions": "type-inversion", "chord-type-inversion": "type-chord-inversion", "midi-chord": "type-play"
   },
-  melody: { "phrase-errors": "type-dictation", "phrase-features": "type-notes-rhythm", steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation", "sing-melody": "type-mic" },
+  melody: { "phrase-errors": "type-dictation", "phrase-features": "type-notes-rhythm", "voice-listening": "type-stack2", steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation", "sing-melody": "type-mic" },
   solfege: { major: "cat-degrees", minor: "cat-degrees", custom: "type-custom", "sing-degree": "type-mic" },
   rhythm: {
     "rhythm-meter": "type-meter", "rhythm-dictation": "type-dictation", "rhythm-groove": "type-groove",
@@ -2251,6 +2252,16 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec(id).levels.length })
     })),
     {
+      id: "voice-listening",
+      title: getLocalizedMixModeLabel("voice-listening"),
+      desc: tr(
+        "Zwei- und dreistimmige Sätze hören und die angesagte Ober-, Unter- oder Mittelstimme aus drei Notenbeispielen auswählen.",
+        "Listen to two- and three-part textures and pick the announced upper, lower, or middle voice from three notated choices."
+      ),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("voice-listening").levels.length }),
+      isBeginner: false
+    },
+    {
       id: "sing-melody",
       title: getSingMatchModeTitle("sing-melody"),
       desc: tr(
@@ -2320,6 +2331,11 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     if (isPhraseListeningMode(activeSection)) {
       state.activeCategorySectionTitle = selectedMelType.title;
       renderPhraseLevels(container, activeSection);
+      return;
+    }
+    if (selectedMelType.id === "voice-listening") {
+      state.activeCategorySectionTitle = selectedMelType.title;
+      renderVoiceListeningCategoryLevels(container, selectedMelType.title, selectedMelType.desc);
       return;
     }
     if (selectedMelType.id === "sing-melody") {

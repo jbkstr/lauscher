@@ -49,6 +49,7 @@ class AppState {
       rhythmTapReadMode: false,  // Rhythmus vom Blatt: Notenbild lesen & zum Metronom tappen (statt nachklopfen)
       phraseErrorLevel: 1,
       phraseFeatureLevel: 1,
+      voiceListeningLevel: 1,
       rhythmMeterDifficulty: 1,
       rhythmDictationDifficulty: 1,
       rhythmDictationGuided: false,

@@ -247,6 +247,14 @@
       w.drawSingMatchTrace?.();
       return true;
     }
+    if (ex.type === "voice-listening" && Array.isArray(ex.options)) {
+      const wrong = ex.options.find(o => o.key !== ex.correctOptionKey);
+      if (!wrong) return false;
+      const btn = w.document.querySelector(`#degreeButtonsGrid .vl-choice-btn[data-choice-key="${wrong.key}"]`);
+      if (btn) btn.click();
+      else w.handleAnswer(wrong.key, null);
+      return true;
+    }
     if (!Array.isArray(ex.choices)) return false;
     if (ex.isNotationEntry) {
       w.changeNotationEntry(ex, ex.isMelodyEntry ? -4 : ex.targetItem.tones[0].staffStep, 0);

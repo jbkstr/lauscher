@@ -330,6 +330,13 @@ function getTutorialMeta(groupId, ex) {
     case "phrase-features":
       return { title: getLocalizedMixModeLabel(groupId), intro: phraseHint(groupId, ex.level),
         listen: phrasePrompt(ex), answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }) };
+    case "voice-listening":
+      return {
+        title: getLocalizedMixModeLabel(groupId),
+        intro: tr("Höre zuerst den ganzen Satz und wähle dann die passende Notenzeile.", "Listen to the full texture first, then pick the matching notation line."),
+        listen: getVoiceListeningPromptText(ex?.targetVoiceId || "upper"),
+        answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
+      };
     case "notation-key-id":
     case "notation-scales":
     case "notation-meter":

@@ -359,7 +359,7 @@ module.exports = (t) => {
   });
 
   t.test("registerExerciseMode: entkoppelte Hooks für Modi, Validierung & Dispatch-Auflösung", { tier: "fast" }, () => {
-    for (const mode of ["intonation", "prod-soundstage", "modulation", "phrase-errors", "phrase-features"]) {
+    for (const mode of ["intonation", "prod-soundstage", "modulation", "phrase-errors", "phrase-features", "voice-listening"]) {
       const h = sb.getExerciseModeHandlers(mode);
       assert.ok(h, `${mode}: Handler fehlen`);
       assert.equal(typeof h.generate, "function", `${mode}: generate fehlt`);

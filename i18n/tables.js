@@ -244,6 +244,7 @@ registerColocatedTables({
     },
     "phrase-errors": { en: "Spot the change", fr: "Repérer le changement", es: "Detectar el cambio", it: "Trova la differenza", pl: "Znajdź zmianę", tr: "Değişikliği bul", uk: "Знайди зміну", ur: "تبدیلی پہچانیں", ar: "اكتشف التغيير" },
     "phrase-features": { en: "Musical features", fr: "Caractéristiques musicales", es: "Rasgos musicales", it: "Caratteristiche musicali", pl: "Cechy muzyczne", tr: "Müzikal özellikler", uk: "Музичні ознаки", ur: "موسیقی کی خصوصیات", ar: "السمات الموسيقية" },
+    "voice-listening": { en: "Hear voices", fr: "Repérer une voix", es: "Escuchar voces", it: "Riconosci le voci", pl: "Wyłap głos", tr: "Sesleri ayırt et", uk: "Вирізняй голоси", ur: "آوازیں پہچانیں", ar: "تمييز الأصوات" },
 
     "cadence": {
       en: "Cadences",

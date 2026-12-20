@@ -210,6 +210,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "voice-listening": Object.freeze({
+    label: "Stimmen heraushören", category: "melody", kind: "mix",
+    levelSettingKey: "voiceListeningLevel", practiceNodeLevelKey: "voiceListeningLevel",
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "rhythm-meter": Object.freeze({
     label: "Rhythmus • Taktart", category: "rhythm", kind: "mix",
     levelSettingKey: "rhythmMeterDifficulty", practiceNodeLevelKey: "rhythmMeterDifficulty",
@@ -2150,7 +2156,7 @@ function sanitizeDroneMix(raw) {
 // 7 = Anzeige-Option für Kadenz-Stufen (profile.harmonyLabels: "roman" | "functions"), Standard römisch.
 // 8 = separate Stufen für Fehlerhören und musikalische Merkmale.
 // 9 = eigene Stufe für Modulationen.
-const PROFILE_SCHEMA_VERSION = 9;
+const PROFILE_SCHEMA_VERSION = 10;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2262,6 +2268,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { modulationLevel: 1, ...out.practice };
     }
     version = 9;
+  }
+  if (version < 10) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { voiceListeningLevel: 1, ...out.practice };
+    }
+    version = 10;
   }
   out.schemaVersion = version;
   return out;

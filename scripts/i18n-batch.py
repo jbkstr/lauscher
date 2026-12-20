@@ -54,6 +54,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/rhythm-wheel.js": "i18n/phrases-tools.js",
     "audio.js": "i18n/phrases-exercises.js",
     "js/exercises.js": "i18n/phrases-exercises.js",
+    "js/voice-listening.js": "i18n/phrases-exercises.js",
     "js/exercise-stage.js": "i18n/phrases-exercises.js",
     "js/exercise-notation.js": "i18n/phrases-exercises.js",
     "js/generators.js": "i18n/phrases-exercises.js",

@@ -696,6 +696,11 @@ document.addEventListener("DOMContentLoaded", () => {
       playSingMatchTargetReveal();
       return;
     }
+    if (state.settings.mode === "voice-listening" && state.currentExercise?.type === "voice-listening") {
+      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+      playVoiceListeningPassage(state.currentExercise, { solo: true, asHelp: !state.currentExercise.isSolved });
+      return;
+    }
     if (state.listenOnly.active) {
       setListenOnlyMode(false, { keepPlayback: true });
     }
@@ -813,6 +818,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mode === "notation-melody-dictation" && ex?.isMelodyDictation) {
       if (ex.hasIntroCadence) playMelodyDictationCadenceOnly();
       else playMelodyDictationTonic();
+      return;
+    }
+    if (mode === "voice-listening" && ex?.type === "voice-listening") {
+      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+      playVoiceListeningTonic(ex);
       return;
     }
     await ensureAudioReady();

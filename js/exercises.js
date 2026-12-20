@@ -2230,6 +2230,7 @@ function renderUI() {
   const solfegeWrap = document.getElementById("solfegeKeyboardWrap");
   const tapPadWrap = document.getElementById("rhythmTapPadWrap");
   solfegeWrap.classList.remove("is-midi-fallback");
+  btnGrid?.classList.remove("voice-listening-grid", "melody-dict-grid", "rhythm-entry-grid", "has-self-keysig");
 
   if (isKeyboardMode) {
     btnGrid.classList.add("hidden");
@@ -2329,7 +2330,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
   const useCompactNames = isModes || isNotationChordChoice;
 
-  btnGrid.classList.remove("hidden");
+  btnGrid.classList.remove("hidden", "voice-listening-grid", "melody-dict-grid", "rhythm-entry-grid", "has-self-keysig");
   btnGrid.innerHTML = "";
   btnGrid.classList.toggle("entry-grid", Boolean(ex.isNotationEntry));
   const isInterval = !isCadence;

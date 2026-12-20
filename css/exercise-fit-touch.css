@@ -4502,3 +4502,299 @@
     white-space: nowrap;
   }
 }
+
+/* ── C4 / Phase 5b: Stimmen heraushören (voice-listening) ─────────────────────────────── */
+#barsGrid.voice-listening-bars {
+  display: block;
+}
+.voice-listening-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vl-lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vl-lane {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-card);
+  color: var(--raccoon-dark);
+  font-size: 0.84rem;
+  line-height: 1.2;
+}
+.vl-lane.is-target {
+  border-color: var(--sage-strong);
+  background: var(--sage);
+  color: var(--raccoon-dark);
+  font-weight: 700;
+}
+.vl-lane-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.vl-lane.is-target .vl-lane-dot {
+  background: var(--sage-strong);
+}
+.vl-lane-name {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.vl-lane-meta {
+  margin-inline-start: auto;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.vl-lane.is-target .vl-lane-meta {
+  color: var(--sage-strong);
+}
+.vl-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.vl-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  color: var(--raccoon-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vl-inline-btn.is-active {
+  border-color: var(--sage-strong);
+  background: var(--sage);
+  color: var(--sage-strong);
+}
+.vl-inline-btn.is-warn {
+  border-color: var(--status-warn);
+  background: var(--peach);
+  color: var(--peach-strong);
+}
+#repeatToneBtn.is-help-used {
+  border-color: var(--status-warn);
+  color: var(--status-warn-text);
+}
+#degreeButtonsGrid.voice-listening-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  width: 100%;
+}
+.vl-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--surface-card);
+  color: var(--raccoon-dark);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
+}
+.vl-choice-btn:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+.vl-choice-btn.btn-correct {
+  border-color: var(--status-ok);
+  background: var(--sage);
+  color: var(--raccoon-dark);
+}
+.vl-choice-btn.btn-wrong {
+  border-color: var(--status-err);
+  background: var(--surface-card);
+  color: var(--raccoon-dark);
+}
+.vl-choice-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  color: var(--raccoon-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.vl-choice-btn.btn-correct .vl-choice-badge {
+  background: var(--surface-card);
+  border-color: var(--sage-strong);
+  color: var(--sage-strong);
+}
+.vl-choice-btn.btn-wrong .vl-choice-badge {
+  background: var(--surface-card);
+  border-color: var(--status-err);
+  color: var(--status-err-text);
+}
+.vl-choice-staff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.voice-listening-staff-svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  max-height: 60px;
+}
+@media (hover: hover) {
+  .vl-choice-btn:not(:disabled):hover {
+    border-color: var(--sage-strong);
+    background: var(--tint-subtle-soft);
+  }
+  .vl-inline-btn:not(:disabled):hover {
+    border-color: var(--sage-strong);
+  }
+}
+@media (pointer: coarse) {
+  .vl-choice-btn {
+    min-height: 48px;
+  }
+  .vl-inline-btn {
+    min-height: 44px;
+  }
+}
+#viewExercise.fit-1 .vl-lane {
+  padding: 4px 9px;
+  font-size: 0.8rem;
+}
+#viewExercise.fit-1 #degreeButtonsGrid.voice-listening-grid {
+  gap: 5px;
+}
+#viewExercise.fit-1 .vl-choice-btn {
+  min-height: 48px;
+  padding: 3px 8px 3px 7px;
+}
+#viewExercise.fit-1 .voice-listening-staff-svg {
+  max-height: 52px;
+}
+#viewExercise.fit-2 .voice-listening-panel {
+  gap: 4px;
+}
+#viewExercise.fit-2 .vl-lanes {
+  gap: 3px;
+}
+#viewExercise.fit-2 .vl-lane {
+  padding: 3px 8px;
+  font-size: 0.77rem;
+}
+#viewExercise.fit-2 #degreeButtonsGrid.voice-listening-grid {
+  gap: 4px;
+}
+#viewExercise.fit-2 .vl-choice-btn {
+  min-height: 44px;
+  padding: 2px 7px 2px 6px;
+}
+#viewExercise.fit-2 .voice-listening-staff-svg {
+  max-height: 46px;
+}
+#viewExercise.fit-3 .vl-lane {
+  padding: 2px 7px;
+  font-size: 0.74rem;
+}
+#viewExercise.fit-3 .vl-inline-btn {
+  min-height: 28px;
+  padding: 2px 9px;
+  font-size: 0.74rem;
+}
+#viewExercise.fit-3 #degreeButtonsGrid.voice-listening-grid {
+  gap: 3px;
+}
+#viewExercise.fit-3 .vl-choice-btn {
+  min-height: 40px;
+  padding: 2px 6px;
+}
+#viewExercise.fit-3 .vl-choice-badge {
+  width: 22px;
+  height: 22px;
+  font-size: 0.76rem;
+}
+#viewExercise.fit-3 .voice-listening-staff-svg {
+  max-height: 40px;
+}
+#viewExercise.fit-3.fit-4 .vl-choice-btn {
+  min-height: 36px;
+}
+#viewExercise.fit-3.fit-4 .voice-listening-staff-svg {
+  max-height: 35px;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .vl-lanes {
+    gap: 2px;
+  }
+  #viewExercise .vl-lane {
+    padding: 2px 7px;
+    font-size: 0.74rem;
+  }
+  #viewExercise .vl-inline-btn {
+    min-height: 28px;
+    padding: 2px 8px;
+    font-size: 0.74rem;
+  }
+  #viewExercise #degreeButtonsGrid.voice-listening-grid {
+    gap: 4px;
+  }
+  #viewExercise .vl-choice-btn {
+    min-height: 38px;
+    padding: 2px 6px;
+  }
+  #viewExercise .voice-listening-staff-svg {
+    max-height: 42px;
+  }
+  #viewExercise.fit-2 #degreeButtonsGrid.voice-listening-grid {
+    gap: 3px;
+  }
+  #viewExercise.fit-2 .vl-choice-btn {
+    min-height: 32px;
+    padding: 1px 6px;
+  }
+  #viewExercise.fit-2 .voice-listening-staff-svg {
+    max-height: 33px;
+  }
+  #viewExercise.fit-3 #degreeButtonsGrid.voice-listening-grid {
+    gap: 2px;
+  }
+  #viewExercise.fit-3 .vl-choice-btn {
+    min-height: 26px;
+    padding: 1px 5px;
+  }
+  #viewExercise.fit-3 .voice-listening-staff-svg {
+    max-height: 27px;
+  }
+  #viewExercise.fit-3.fit-4 .vl-choice-btn {
+    min-height: 24px;
+  }
+  #viewExercise.fit-3.fit-4 .voice-listening-staff-svg {
+    max-height: 24px;
+  }
+}

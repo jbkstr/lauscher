@@ -16724,5 +16724,685 @@ registerColocatedPhrases({
     ur: "نوٹ ویلیو چنیں اور + پر یا براہِ راست اسٹاف پر ٹیپ کریں۔ کسی بھی لگائے گئے نوٹ پر ٹیپ کر کے ↑/↓ اور ♯/♭/♮ سے اسے درست کریں۔",
     tr: "Nota değerini seç ve + düğmesine ya da doğrudan porteye dokun. Yerleştirdiğin bir notaya dokunarak ↑/↓ ve ♯/♭/♮ ile düzeltebilirsin.",
     ar: "اختر القيمة الزمنية ثم انقر على + أو مباشرة على المدرج. انقر على أي نغمة موضوعة لتعديلها باستخدام ↑/↓ و♯/♭/♮."
+  },
+  "Zwei- und dreistimmige Sätze hören und die angesagte Ober-, Unter- oder Mittelstimme aus drei Notenbeispielen auswählen.": {
+    fr: "Écoute des passages à deux ou trois voix et choisis la voix supérieure, inférieure ou médiane annoncée parmi trois exemples notés.",
+    es: "Escucha pasajes a dos y tres voces y elige la voz superior, inferior o intermedia indicada entre tres ejemplos escritos.",
+    it: "Ascolta brani a due e tre voci e scegli la voce superiore, inferiore o interna indicata tra tre esempi notati.",
+    pl: "Słuchaj dwu- i trzygłosowych fragmentów i wybierz wskazany głos górny, dolny lub środkowy spośród trzech zapisów nutowych.",
+    uk: "Слухай дво- і триголосі фрагменти та вибери названий верхній, нижній або середній голос із трьох нотних прикладів.",
+    ur: "دو اور تین آوازوں والے ٹکڑے سنیں اور تین نوٹیشن مثالوں میں سے بتائی گئی اوپری، نچلی یا درمیانی آواز منتخب کریں۔",
+    tr: "İki ve üç sesli pasajları dinle ve belirtilen üst, alt veya orta sesi üç notalı seçenek arasından seç.",
+    ar: "استمع إلى مقاطع من صوتين أو ثلاثة أصوات واختر الصوت العلوي أو السفلي أو الأوسط المطلوب من بين ثلاث خيارات مدوّنة."
+  },
+  "Oberstimme erkennen": {
+    fr: "Reconnaître la voix supérieure",
+    es: "Reconocer la voz superior",
+    it: "Riconosci la voce superiore",
+    pl: "Rozpoznaj głos górny",
+    uk: "Розпізнай верхній голос",
+    ur: "اوپری آواز پہچانیں",
+    tr: "Üst sesi tanı",
+    ar: "تمييز الصوت العلوي"
+  },
+  "Unterstimme erkennen": {
+    fr: "Reconnaître la voix inférieure",
+    es: "Reconocer la voz inferior",
+    it: "Riconosci la voce inferiore",
+    pl: "Rozpoznaj głos dolny",
+    uk: "Розпізнай нижній голос",
+    ur: "نچلی آواز پہچانیں",
+    tr: "Alt sesi tanı",
+    ar: "تمييز الصوت السفلي"
+  },
+  "Außenstimmen (2 Takte)": {
+    fr: "Voix extrêmes (2 mesures)",
+    es: "Voces extremas (2 compases)",
+    it: "Voci esterne (2 battute)",
+    pl: "Głosy skrajne (2 takty)",
+    uk: "Крайні голоси (2 такти)",
+    ur: "بیرونی آوازیں (2 بار)",
+    tr: "Dış sesler (2 ölçü)",
+    ar: "الصوتان الخارجيان (مازورتان)"
+  },
+  "Unabhängige Rhythmen": {
+    fr: "Rythmes indépendants",
+    es: "Ritmos independientes",
+    it: "Ritmi indipendenti",
+    pl: "Niezależne rytmy",
+    uk: "Незалежні ритми",
+    ur: "آزاد تالیں",
+    tr: "Bağımsız ritimler",
+    ar: "إيقاعات مستقلة"
+  },
+  "Mittelstimme (3-stimmig)": {
+    fr: "Voix médiane (3 voix)",
+    es: "Voz intermedia (3 voces)",
+    it: "Voce interna (3 voci)",
+    pl: "Głos środkowy (3 głosy)",
+    uk: "Середній голос (3 голоси)",
+    ur: "درمیانی آواز (3 آوازیں)",
+    tr: "Orta ses (3 sesli)",
+    ar: "الصوت الأوسط (3 أصوات)"
+  },
+  "Ein Takt in Dur (4 Viertel) – obere Linie im Violinschlüssel heraushören": {
+    fr: "Une mesure en majeur (4 noires) — repérer la ligne supérieure en clé de sol",
+    es: "Un compás en mayor (4 negras) — identificar la línea superior en clave de sol",
+    it: "Una battuta in maggiore (4 semiminime) — individua la linea superiore in chiave di violino",
+    pl: "Jeden takt w dur (4 ćwierćnuty) — wyłap górną linię w kluczu wiolinowym",
+    uk: "Один такт у мажорі (4 чвертні) — вирізни верхню лінію у скрипковому ключі",
+    ur: "میجر میں ایک بار (4 کوارٹر نوٹ) — ٹریبل کلیف میں اوپری لائن پہچانیں",
+    tr: "Majörde bir ölçü (4 dörtlük) — sol anahtarındaki üst çizgiyi bul",
+    ar: "مازورة واحدة في سلم كبير (4 نوار) — ميّز اللحن العلوي في مفتاح صول"
+  },
+  "Ein Takt in Dur (4 Viertel) – untere Linie im Bassschlüssel verfolgen": {
+    fr: "Une mesure en majeur (4 noires) — suivre la ligne inférieure en clé de fa",
+    es: "Un compás en mayor (4 negras) — seguir la línea inferior en clave de fa",
+    it: "Una battuta in maggiore (4 semiminime) — segui la linea inferiore in chiave di basso",
+    pl: "Jeden takt w dur (4 ćwierćnuty) — śledź dolną linię w kluczu basowym",
+    uk: "Один такт у мажорі (4 чвертні) — стеж за нижньою лінією у басовому ключі",
+    ur: "میجر میں ایک بار (4 کوارٹر نوٹ) — بیس کلیف میں نچلی لائن پر توجہ دیں",
+    tr: "Majörde bir ölçü (4 dörtlük) — fa anahtarındaki alt çizgiyi takip et",
+    ar: "مازورة واحدة في سلم كبير (4 نوار) — تابع اللحن السفلي في مفتاح فا"
+  },
+  "Zwei Takte in Dur oder Moll – angesagte Ober- oder Unterstimme erkennen": {
+    fr: "Deux mesures en majeur ou mineur — suivre la voix supérieure ou inférieure annoncée",
+    es: "Dos compases en mayor o menor — seguir la voz superior o inferior indicada",
+    it: "Due battute in maggiore o minore — segui la voce superiore o inferiore indicata",
+    pl: "Dwa takty w dur lub moll — śledź wskazany głos górny lub dolny",
+    uk: "Два такти в мажорі чи мінорі — стеж за названим верхнім або нижнім голосом",
+    ur: "میجر یا مائنر میں دو بار — بتائی گئی اوپری یا نچلی آواز کی پیروی کریں",
+    tr: "Majör veya minörde iki ölçü — belirtilen üst veya alt sesi takip et",
+    ar: "مازورتان في سلم كبير أو صغير — تابع الصوت العلوي أو السفلي المعلن"
+  },
+  "Zwei Takte mit gehaltenen Tönen gegen Bewegung in Dur und Moll": {
+    fr: "Deux mesures avec notes tenues face au mouvement en majeur et mineur",
+    es: "Dos compases con notas tenidas frente a líneas en movimiento en mayor y menor",
+    it: "Due battute con note tenute contro linee in movimento in maggiore e minore",
+    pl: "Dwa takty z nutami wytrzymywanymi wobec ruchu głosów w dur i moll",
+    uk: "Два такти з витриманими нотами проти рухливих ліній у мажорі та мінорі",
+    ur: "میجر اور مائنر میں متحرک سرون کے مقابل ٹھہرے ہوئے نوٹوں کے ساتھ دو بار",
+    tr: "Majör ve minörde hareketli çizgilere karşı tutulan notalarla iki ölçü",
+    ar: "مازورتان بنغمات ممتدة مقابل ألحان متحركة في الكبير والصغير"
+  },
+  "Dreistimmiger Satz ohne Stimmkreuzung – innere Linie heraushören": {
+    fr: "Écriture à trois voix sans croisement — repérer la ligne médiane",
+    es: "Textura a tres voces sin cruce de voces — identificar la línea intermedia",
+    it: "Scrittura a tre voci senza incrocio — individua la linea interna",
+    pl: "Układ trzygłosowy bez krzyżowania głosów — wyłap linię środkową",
+    uk: "Триголосий склад без перехрещення голосів — вирізни середню лінію",
+    ur: "آوازوں کے کراس ہوئے بغیر تین آوازوں والی ساخت — درمیانی لائن پہچانیں",
+    tr: "Ses kesişmesi olmadan üç sesli doku — orta çizgiyi bul",
+    ar: "نسيج من ثلاثة أصوات دون تقاطع — ميّز اللحن الأوسط"
+  },
+  "Oberstimme": {
+    fr: "Voix supérieure",
+    es: "Voz superior",
+    it: "Voce superiore",
+    pl: "Głos górny",
+    uk: "Верхній голос",
+    ur: "اوپری آواز",
+    tr: "Üst ses",
+    ar: "الصوت العلوي"
+  },
+  "Mittelstimme": {
+    fr: "Voix médiane",
+    es: "Voz intermedia",
+    it: "Voce interna",
+    pl: "Głos środkowy",
+    uk: "Середній голос",
+    ur: "درمیانی آواز",
+    tr: "Orta ses",
+    ar: "الصوت الأوسط"
+  },
+  "Unterstimme": {
+    fr: "Voix inférieure",
+    es: "Voz inferior",
+    it: "Voce inferiore",
+    pl: "Głos dolny",
+    uk: "Нижній голос",
+    ur: "نچلی آواز",
+    tr: "Alt ses",
+    ar: "الصوت السفلي"
+  },
+  "Welche Oberstimme erklingt?": {
+    fr: "Quelle voix supérieure entend-on ?",
+    es: "¿Qué voz superior suena?",
+    it: "Quale voce superiore suona?",
+    pl: "Który głos górny brzmi?",
+    uk: "Який верхній голос звучить?",
+    ur: "کون سی اوپری آواز بج رہی ہے؟",
+    tr: "Hangi üst ses çalıyor?",
+    ar: "أي صوت علوي يُعزف؟"
+  },
+  "Welche Mittelstimme erklingt?": {
+    fr: "Quelle voix médiane entend-on ?",
+    es: "¿Qué voz intermedia suena?",
+    it: "Quale voce interna suona?",
+    pl: "Który głos środkowy brzmi?",
+    uk: "Який середній голос звучить?",
+    ur: "کون سی درمیانی آواز بج رہی ہے؟",
+    tr: "Hangi orta ses çalıyor?",
+    ar: "أي صوت أوسط يُعزف؟"
+  },
+  "Welche Unterstimme erklingt?": {
+    fr: "Quelle voix inférieure entend-on ?",
+    es: "¿Qué voz inferior suena?",
+    it: "Quale voce inferiore suona?",
+    pl: "Który głos dolny brzmi?",
+    uk: "Який нижній голос звучить?",
+    ur: "کون سی نچلی آواز بج رہی ہے؟",
+    tr: "Hangi alt ses çalıyor?",
+    ar: "أي صوت سفلي يُعزف؟"
+  },
+  "INSTRUMENT WÄHLEN": {
+    fr: "CHOISIR UN INSTRUMENT",
+    es: "ELEGIR INSTRUMENTO",
+    it: "SCEGLI STRUMENTO",
+    pl: "WYBIERZ INSTRUMENT",
+    uk: "ОБЕРИ ІНСТРУМЕНТ",
+    ur: "ساز منتخب کریں",
+    tr: "ENSTRÜMAN SEÇ",
+    ar: "اختر آلة"
+  },
+  "Nur Bass aktiv": {
+    fr: "Basse seule active",
+    es: "Solo bajo activo",
+    it: "Solo basso attivo",
+    pl: "Aktywny tylko bas",
+    uk: "Активний лише бас",
+    ur: "صرف بیس فعال ہے",
+    tr: "Yalnızca bas açık",
+    ar: "الباص فقط مفعّل"
+  },
+  "Schalte im Mixer Klavier, Gitarre oder Streicher hinzu, um alle Stimmen zu hören.": {
+    fr: "Active le piano, la guitare ou les cordes dans le mixeur pour entendre toutes les voix.",
+    es: "Activa el piano, la guitarra o las cuerdas en el mezclador para escuchar todas las voces.",
+    it: "Attiva pianoforte, chitarra o archi nel mixer per ascoltare tutte le voci.",
+    pl: "Włącz w mikserze pianino, gitarę lub smyczki, aby usłyszeć wszystkie głosy.",
+    uk: "Увімкни в мікшері піаніно, гітару або струнні, щоб почути всі голоси.",
+    ur: "تمام آوازیں سننے کے لیے مکسر میں پیانو، گٹار یا اسٹرنگز آن کریں۔",
+    tr: "Tüm sesleri duymak için mikserde piyano, gitar veya yaylıları aç.",
+    ar: "فعّل البيانو أو الغيتار أو الوتريات في المازج لسماع جميع الأصوات."
+  },
+  "Im Mixer ist nur der Bass aktiv. Bitte ein Akkordinstrument dazuschalten.": {
+    fr: "Seule la basse est active dans le mixeur. Active un instrument harmonique.",
+    es: "Solo el bajo está activo en el mezclador. Activa un instrumento de acordes.",
+    it: "Nel mixer è attivo solo il basso. Attiva uno strumento armonico.",
+    pl: "W mikserze aktywny jest tylko bas. Włącz instrument akordowy.",
+    uk: "У мікшері активний лише бас. Увімкни акордовий інструмент.",
+    ur: "مکسر میں صرف بیس فعال ہے۔ براہِ کرم کوئی کورڈ ساز شامل کریں۔",
+    tr: "Mikserde yalnızca bas açık. Lütfen bir akor enstrümanı aç.",
+    ar: "الباص فقط مفعّل في المازج. يرجى تفعيل آلة كوردات."
+  },
+  "TON STUMM": {
+    fr: "SON COUPÉ",
+    es: "AUDIO SILENCIADO",
+    it: "AUDIO DISATTIVATO",
+    pl: "DŹWIĘK WYCISZONY",
+    uk: "ЗВУК ВИМКНЕНО",
+    ur: "آواز بند ہے",
+    tr: "SES KAPALI",
+    ar: "الصوت مكتوم"
+  },
+  "Lautstärke ist aus": {
+    fr: "Le volume est coupé",
+    es: "El volumen está silenciado",
+    it: "Il volume è disattivato",
+    pl: "Głośność jest wyciszona",
+    uk: "Гучність вимкнено",
+    ur: "والیوم بند ہے",
+    tr: "Ses kapalı",
+    ar: "مستوى الصوت مكتوم"
+  },
+  "Schalte den Ton im Mixer wieder ein, um den Satz zu hören.": {
+    fr: "Rétablis le son dans le mixeur pour écouter le passage.",
+    es: "Activa el sonido en el mezclador para escuchar el pasaje.",
+    it: "Riattiva l'audio nel mixer per ascoltare il brano.",
+    pl: "Włącz dźwięk w mikserze, aby usłyszeć fragment.",
+    uk: "Увімкни звук у мікшері, щоб прослухати фрагмент.",
+    ur: "ٹکڑا سننے کے لیے مکسر میں آواز آن کریں۔",
+    tr: "Pasajı duymak için mikserde sesi aç.",
+    ar: "أعد تشغيل الصوت في المازج لسماع المقطع."
+  },
+  "Der Ton ist stummgeschaltet.": {
+    fr: "Le son est coupé.",
+    es: "El audio está silenciado.",
+    it: "L'audio è disattivato.",
+    pl: "Dźwięk jest wyciszony.",
+    uk: "Звук вимкнено.",
+    ur: "آواز بند ہے۔",
+    tr: "Ses kapalı.",
+    ar: "الصوت مكتوم."
+  },
+  "EINZELSTIMME": {
+    fr: "VOIX ISOLÉE",
+    es: "VOZ AISLADA",
+    it: "VOCE ISOLATA",
+    pl: "POJEDYNCZY GŁOS",
+    uk: "ОКРЕМИЙ ГОЛОС",
+    ur: "الگ آواز",
+    tr: "TEK SES",
+    ar: "صوت منفرد"
+  },
+  "HILFE · EINZELSTIMME": {
+    fr: "AIDE · VOIX ISOLÉE",
+    es: "AYUDA · VOZ AISLADA",
+    it: "AIUTO · VOCE ISOLATA",
+    pl: "POMOC · JEDEN GŁOS",
+    uk: "ДОПОМОГА · ОКРЕМИЙ ГОЛОС",
+    ur: "مدد · الگ آواز",
+    tr: "YARDIM · TEK SES",
+    ar: "مساعدة · صوت منفرد"
+  },
+  "Zum Vergleich kannst du wieder zum ganzen Satz wechseln.": {
+    fr: "Reviens à l'ensemble pour comparer.",
+    es: "Vuelve al conjunto completo para comparar.",
+    it: "Torna all'insieme completo per confrontare.",
+    pl: "Wróć do całego układu, aby porównać.",
+    uk: "Повернися до всього складу, щоб порівняти.",
+    ur: "موازنہ کرنے کے لیے مکمل ساخت پر واپس جائیں۔",
+    tr: "Karşılaştırmak için tam dokuya geri dön.",
+    ar: "عد إلى النسيج الكامل للمقارنة."
+  },
+  "Zielstimme allein (zählt nicht als ungestützter Ersttreffer).": {
+    fr: "Voix cible seule (ne compte pas comme premier essai sans aide).",
+    es: "Voz objetivo sola (no cuenta como acierto al primer intento sin ayuda).",
+    it: "Voce target da sola (non vale come primo tentativo senza aiuto).",
+    pl: "Sam głos docelowy (nie liczy się jako trafienie bez pomocy).",
+    uk: "Лише цільовий голос (не зараховується як перша спроба без допомоги).",
+    ur: "صرف ہدف آواز (بغیر مدد پہلی کوشش شمار نہیں ہوتی)۔",
+    tr: "Yalnızca hedef ses (yardımsız ilk deneme sayılmaz).",
+    ar: "الصوت المطلوب وحده (لا يُحسب كإصابة من المحاولة الأولى دون مساعدة)."
+  },
+  "GANZER SATZ": {
+    fr: "ENSEMBLE COMPLET",
+    es: "CONJUNTO COMPLETO",
+    it: "INSIEME COMPLETO",
+    pl: "CAŁY UKŁAD",
+    uk: "УВЕСЬ СКЛАД",
+    ur: "مکمل ساخت",
+    tr: "TAM DOKU",
+    ar: "النسيج الكامل"
+  },
+  "Verfolge die Zielstimme jetzt im Gesamtklang.": {
+    fr: "Suis maintenant la voix cible dans l'ensemble.",
+    es: "Sigue ahora la voz objetivo dentro del conjunto.",
+    it: "Segui ora la voce target nell'insieme.",
+    pl: "Śledź teraz głos docelowy w całym brzmieniu.",
+    uk: "Тепер стеж за цільовим голосом у спільному звучанні.",
+    ur: "اب مکمل آواز کے اندر ہدف آواز کی پیروی کریں۔",
+    tr: "Şimdi hedef sesi tam dokunun içinde takip et.",
+    ar: "تابع الصوت المطلوب الآن داخل النسيج الكامل."
+  },
+  "Zielstimme": {
+    fr: "Voix cible",
+    es: "Voz objetivo",
+    it: "Voce target",
+    pl: "Głos docelowy",
+    uk: "Цільовий голос",
+    ur: "ہدف آواز",
+    tr: "Hedef ses",
+    ar: "الصوت المطلوب"
+  },
+  "Zielstimme allein zum Vergleich anhören": {
+    fr: "Écouter la voix cible seule pour comparer",
+    es: "Escuchar la voz objetivo sola para comparar",
+    it: "Ascolta solo la voce target per confrontare",
+    pl: "Posłuchaj samego głosu docelowego dla porównania",
+    uk: "Прослухати цільовий голос окремо для порівняння",
+    ur: "موازنے کے لیے صرف ہدف آواز سنیں",
+    tr: "Karşılaştırmak için hedef sesi tek başına dinle",
+    ar: "استمع إلى الصوت المطلوب وحده للمقارنة"
+  },
+  "Hilfe: Stimme": {
+    fr: "Aide : Voix",
+    es: "Ayuda: Voz",
+    it: "Aiuto: Voce",
+    pl: "Pomoc: Głos",
+    uk: "Допомога: Голос",
+    ur: "مدد: آواز",
+    tr: "Yardım: Ses",
+    ar: "مساعدة: الصوت"
+  },
+  "Hilfe: Zielstimme einzeln anhören (zählt dann nicht als Ersttreffer)": {
+    fr: "Aide : écouter la voix cible seule (désactive le premier essai)",
+    es: "Ayuda: escuchar la voz objetivo sola (anula el primer intento)",
+    it: "Aiuto: ascolta solo la voce target (esclude il primo tentativo)",
+    pl: "Pomoc: posłuchaj samego głosu docelowego (wyłącza trafienie za pierwszym razem)",
+    uk: "Допомога: прослухати цільовий голос окремо (скасовує першу спробу)",
+    ur: "مدد: صرف ہدف آواز سنیں (پہلی کوشش کا کریڈٹ ختم ہو جاتا ہے)",
+    tr: "Yardım: hedef sesi tek başına dinle (ilk deneme puanını kapatır)",
+    ar: "مساعدة: استمع للصوت المطلوب وحده (يلغي رصيد المحاولة الأولى)"
+  },
+  "gesucht": {
+    fr: "cible",
+    es: "objetivo",
+    it: "target",
+    pl: "szukany",
+    uk: "ціль",
+    ur: "ہدف",
+    tr: "hedef",
+    ar: "المطلوب"
+  },
+  "Mixer öffnen": {
+    fr: "Ouvrir le mixeur",
+    es: "Abrir mezclador",
+    it: "Apri mixer",
+    pl: "Otwórz mikser",
+    uk: "Відкрити мікшер",
+    ur: "مکسر کھولیں",
+    tr: "Mikseri aç",
+    ar: "فتح المازج"
+  },
+  "Vergleich abspielen": {
+    fr: "Comparer l'écoute",
+    es: "Comparar reproducción",
+    it: "Confronta ascolto",
+    pl: "Porównaj odsłuch",
+    uk: "Порівняти відтворення",
+    ur: "موازنہ سنیں",
+    tr: "Karşılaştırmalı çal",
+    ar: "مقارنة الاستماع"
+  },
+  "Ganzer Satz": {
+    fr: "Ensemble complet",
+    es: "Conjunto completo",
+    it: "Insieme completo",
+    pl: "Cały układ",
+    uk: "Увесь склад",
+    ur: "مکمل ساخت",
+    tr: "Tam doku",
+    ar: "النسيج الكامل"
+  },
+  "Nur Zielstimme": {
+    fr: "Voix cible seule",
+    es: "Solo voz objetivo",
+    it: "Solo voce target",
+    pl: "Tylko głos docelowy",
+    uk: "Лише цільовий голос",
+    ur: "صرف ہدف آواز",
+    tr: "Yalnızca hedef ses",
+    ar: "الصوت المطلوب فقط"
+  },
+  "Auswahl {letter}": {
+    fr: "Choix {letter}",
+    es: "Opción {letter}",
+    it: "Scelta {letter}",
+    pl: "Wybór {letter}",
+    uk: "Варіант {letter}",
+    ur: "انتخاب {letter}",
+    tr: "Seçenek {letter}",
+    ar: "الخيار {letter}"
+  },
+  "ZIELSTIMME": {
+    fr: "VOIX CIBLE",
+    es: "VOZ OBJETIVO",
+    it: "VOCE TARGET",
+    pl: "GŁOS DOCELOWY",
+    uk: "ЦІЛЬОВИЙ ГОЛОС",
+    ur: "ہدف آواز",
+    tr: "HEDEF SES",
+    ar: "الصوت المطلوب"
+  },
+  "Hilfe genutzt – wähle jetzt die passende Notenzeile.": {
+    fr: "Aide utilisée — choisis maintenant la portée correspondante.",
+    es: "Ayuda usada — elige ahora el pentagrama correcto.",
+    it: "Aiuto usato — scegli ora la riga musicale corrispondente.",
+    pl: "Użyto pomocy — wybierz teraz pasujący zapis nutowy.",
+    uk: "Допомогу використано — тепер вибери відповідний нотний рядок.",
+    ur: "مدد استعمال ہو چکی — اب درست نوٹیشن لائن منتخب کریں۔",
+    tr: "Yardım kullanıldı — şimdi doğru nota satırını seç.",
+    ar: "تم استخدام المساعدة — اختر الآن السطر الموسيقي المطابق."
+  },
+  "Höre zuerst den ganzen Satz und wähle dann A, B oder C.": {
+    fr: "Écoute d'abord l'ensemble, puis choisis A, B ou C.",
+    es: "Escucha primero el conjunto y luego elige A, B o C.",
+    it: "Ascolta prima l'insieme completo, poi scegli A, B o C.",
+    pl: "Posłuchaj najpierw całości, a potem wybierz A, B lub C.",
+    uk: "Спершу послухай увесь склад, а потім вибери A, B або C.",
+    ur: "پہلے مکمل ساخت سنیں، پھر A، B یا C منتخب کریں۔",
+    tr: "Önce tam dokuyu dinle, sonra A, B veya C seç.",
+    ar: "استمع أولاً إلى النسيج الكامل، ثم اختر A أو B أو C."
+  },
+  "GELÖST (MIT HILFE)": {
+    fr: "RÉSOLU (AVEC AIDE)",
+    es: "RESUELTO (CON AYUDA)",
+    it: "RISOLTO (CON AIUTO)",
+    pl: "ROZWIĄZANE (Z POMOCĄ)",
+    uk: "ВИРІШЕНО (З ДОПОМОГОЮ)",
+    ur: "حل ہو گیا (مدد کے ساتھ)",
+    tr: "ÇÖZÜLDÜ (YARDIMLA)",
+    ar: "تم الحل (بمساعدة)"
+  },
+  "Vergleiche jetzt den ganzen Satz mit der Zielstimme.": {
+    fr: "Compare maintenant l'ensemble avec la voix cible.",
+    es: "Compara ahora el conjunto completo con la voz objetivo.",
+    it: "Confronta ora l'insieme completo con la voce target.",
+    pl: "Porównaj teraz cały układ z głosem docelowym.",
+    uk: "Тепер порівняй увесь склад із цільовим голосом.",
+    ur: "اب مکمل ساخت کا ہدف آواز سے موازنہ کریں۔",
+    tr: "Şimdi tam dokuyu hedef sesle karşılaştır.",
+    ar: "قارن الآن بين النسيج الكامل والصوت المطلوب."
+  },
+  "Richtig! Auswahl {letter}.": {
+    fr: "Bravo ! Choix {letter}.",
+    es: "¡Correcto! Opción {letter}.",
+    it: "Corretto! Scelta {letter}.",
+    pl: "Dobrze! Wybór {letter}.",
+    uk: "Правильно! Варіант {letter}.",
+    ur: "درست! انتخاب {letter}۔",
+    tr: "Doğru! Seçenek {letter}.",
+    ar: "صحيح! الخيار {letter}."
+  },
+  "NOCHMAL HINHÖREN": {
+    fr: "RÉÉCOUTER",
+    es: "ESCUCHA DE NUEVO",
+    it: "RIASCOLTA",
+    pl: "POSŁUCHAJ PONOWNIE",
+    uk: "ПОСЛУХАЙ ЩЕ РАЗ",
+    ur: "دوبارہ سنیں",
+    tr: "TEKRAR DİNLE",
+    ar: "استمع مجدداً"
+  },
+  "Nicht {letter}": {
+    fr: "Pas {letter}",
+    es: "No es {letter}",
+    it: "Non è {letter}",
+    pl: "Nie {letter}",
+    uk: "Не {letter}",
+    ur: "{letter} نہیں",
+    tr: "{letter} değil",
+    ar: "ليس {letter}"
+  },
+  "Höre den Satz nochmal oder nutze „Hilfe: Stimme“.": {
+    fr: "Réécoute le passage ou utilise « Aide : Voix ».",
+    es: "Vuelve a escuchar el pasaje o usa «Ayuda: Voz».",
+    it: "Riascolta il brano o usa «Aiuto: Voce».",
+    pl: "Posłuchaj ponownie lub użyj „Pomoc: Głos”.",
+    uk: "Прослухай ще раз або скористайся «Допомога: Голос».",
+    ur: "ٹکڑا دوبارہ سنیں یا «مدد: آواز» استعمال کریں۔",
+    tr: "Pasajı tekrar dinle veya “Yardım: Ses”i kullan.",
+    ar: "أعد الاستماع للمقطع أو استخدم «مساعدة: الصوت»."
+  },
+  "Nicht Auswahl {letter}. Versuche es nochmal.": {
+    fr: "Ce n'est pas le choix {letter}. Réessaie.",
+    es: "No es la opción {letter}. Inténtalo de nuevo.",
+    it: "Non è la scelta {letter}. Riprova.",
+    pl: "To nie wybór {letter}. Spróbuj ponownie.",
+    uk: "Це не варіант {letter}. Спробуй ще раз.",
+    ur: "انتخاب {letter} درست نہیں۔ دوبارہ کوشش کریں۔",
+    tr: "Seçenek {letter} değil. Tekrar dene.",
+    ar: "ليس الخيار {letter}. حاول مجدداً."
+  },
+  "Eine Stimme im Satz verfolgen": {
+    fr: "Suivre une voix dans un ensemble",
+    es: "Seguir una voz en una textura",
+    it: "Seguire una voce nell'insieme",
+    pl: "Śledź jeden głos w układzie",
+    uk: "Стеж за одним голосом у складі",
+    ur: "ساخت میں ایک آواز کی پیروی کریں",
+    tr: "Çok sesli dokuda tek sesi takip et",
+    ar: "تابع صوتاً واحداً داخل النسيج"
+  },
+  "Hier erklingen zwei oder drei Stimmen gleichzeitig. Merke dir oben zuerst die Zielstimme und vergleiche sie mit den drei Notenzeilen.": {
+    fr: "Deux ou trois voix jouent ensemble. Repère d'abord la voix cible en haut, puis compare-la aux trois portées.",
+    es: "Suenan dos o tres voces a la vez. Fíjate primero arriba en la voz objetivo y compárala con los tres pentagramas.",
+    it: "Suonano due o tre voci insieme. Controlla prima in alto la voce target e confrontala con le tre righe notate.",
+    pl: "Brzmią jednocześnie dwa lub trzy głosy. Sprawdź najpierw u góry głos docelowy i porównaj go z trzema zapisami.",
+    uk: "Одночасно звучать два або три голоси. Спершу подивись угорі, який голос шукаєш, і порівняй його з трьома рядками.",
+    ur: "دو یا تین آوازیں ایک ساتھ بجتی ہیں۔ پہلے اوپر ہدف آواز دیکھیں، پھر اس کا تین نوٹیشن لائنوں سے موازنہ کریں۔",
+    tr: "İki veya üç ses birlikte çalar. Önce üstteki hedef sesi kontrol et, sonra üç notalı satırla karşılaştır.",
+    ar: "تُعزف صوتان أو ثلاثة أصوات معاً. راجع أولاً الصوت المطلوب في الأعلى ثم قارنه بالسطور الثلاثة المدوّنة."
+  },
+  "Erst den ganzen Satz hören – die Hilfe isoliert bei Bedarf die Zielstimme.": {
+    fr: "Écoute d'abord l'ensemble — l'aide isole la voix cible si besoin.",
+    es: "Escucha primero el conjunto — la ayuda aísla la voz objetivo si la necesitas.",
+    it: "Ascolta prima l'insieme — l'aiuto isola la voce target se serve.",
+    pl: "Najpierw posłuchaj całości — pomoc wyizoluje głos docelowy w razie potrzeby.",
+    uk: "Спершу послухай увесь склад — за потреби допомога виділить цільовий голос.",
+    ur: "پہلے مکمل ساخت سنیں — ضرورت پڑنے پر مدد ہدف آواز کو الگ کر دیتی ہے۔",
+    tr: "Önce tam dokuyu dinle — gerekirse yardım hedef sesi tek başına çalar.",
+    ar: "استمع أولاً إلى النسيج الكامل — والمساعدة تعزل الصوت المطلوب عند الحاجة."
+  },
+  "Beispiel einer Zielstimme": {
+    fr: "Exemple de voix cible",
+    es: "Ejemplo de voz objetivo",
+    it: "Esempio di voce target",
+    pl: "Przykład głosu docelowego",
+    uk: "Приклад цільового голосу",
+    ur: "ہدف آواز کی مثال",
+    tr: "Örnek hedef ses",
+    ar: "مثال لصوت مطلوب"
+  },
+  "So findest du die richtige Zeile": {
+    fr: "Comment repérer la bonne ligne",
+    es: "Cómo encontrar la línea correcta",
+    it: "Come individuare la riga giusta",
+    pl: "Jak rozpoznać właściwy zapis",
+    uk: "Як знайти правильний рядок",
+    ur: "درست لائن کیسے پہچانیں",
+    tr: "Doğru satırı nasıl bulursun",
+    ar: "كيف تميّز السطر الصحيح"
+  },
+  "Achte auf Richtung und Sprünge – alle drei Vorschläge haben denselben Rhythmus.": {
+    fr: "Concentre-toi sur le sens mélodique et les sauts — les trois choix ont le même rythme.",
+    es: "Fíjate en la dirección melódica y los saltos — las tres opciones tienen el mismo ritmo.",
+    it: "Concentrati su direzione melodica e salti — tutte e tre le scelte hanno lo stesso ritmo.",
+    pl: "Zwróć uwagę na kierunek melodii i skoki — wszystkie trzy propozycje mają ten sam rytm.",
+    uk: "Звертай увагу на напрям руху й стрибки — усі три варіанти мають однаковий ритм.",
+    ur: "سُر کی سمت اور چھلانگوں پر توجہ دیں — تینوں انتخاب کی تال یکساں ہے۔",
+    tr: "Melodik yöne ve atlamalara odaklan — üç seçenek de aynı ritme sahip.",
+    ar: "ركّز على اتجاه اللحن والقفزات — فالخيارات الثلاثة لها الإيقاع نفسه."
+  },
+  "Nach der Lösung kannst du direkt zwischen ganzem Satz und isolierter Zielstimme wechseln.": {
+    fr: "Après la solution, passe directement entre l'ensemble et la voix cible isolée.",
+    es: "Tras resolver, alterna directamente entre el conjunto y la voz objetivo aislada.",
+    it: "Dopo la soluzione, passa direttamente tra l'insieme e la voce target isolata.",
+    pl: "Po rozwiązaniu możesz bezpośrednio przełączać się między całością a samym głosem docelowym.",
+    uk: "Після вирішення можна перемикатися між усім складом і окремим цільовим голосом.",
+    ur: "حل کے بعد آپ مکمل ساخت اور الگ ہدف آواز کے درمیان فوراً بدل سکتے ہیں۔",
+    tr: "Çözdükten sonra tam doku ile tek hedef ses arasında doğrudan geçiş yap.",
+    ar: "بعد الحل يمكنك التبديل مباشرة بين النسيج الكامل والصوت المطلوب منفرداً."
+  },
+  "Ganzen Satz anhören": {
+    fr: "Écouter l'ensemble complet",
+    es: "Escuchar el conjunto completo",
+    it: "Ascolta l'insieme completo",
+    pl: "Posłuchaj całego układu",
+    uk: "Послухай увесь склад",
+    ur: "مکمل ساخت سنیں",
+    tr: "Tam dokuyu dinle",
+    ar: "استمع إلى النسيج الكامل"
+  },
+  "Verfolge die angesagte Zielstimme – alle Stimmen erklingen gemeinsam.": {
+    fr: "Suis la voix cible annoncée pendant que toutes les voix jouent ensemble.",
+    es: "Sigue la voz objetivo indicada mientras suenan todas las voces juntas.",
+    it: "Segui la voce target indicata mentre tutte le voci suonano insieme.",
+    pl: "Śledź wskazany głos docelowy, gdy wszystkie głosy brzmią razem.",
+    uk: "Стеж за названим цільовим голосом, поки всі голоси звучать разом.",
+    ur: "جب تمام آوازیں ایک ساتھ بجیں تو بتائی گئی ہدف آواز کی پیروی کریں۔",
+    tr: "Tüm sesler birlikte çalarken belirtilen hedef sesi takip et.",
+    ar: "تابع الصوت المطلوب المعلن بينما تُعزف جميع الأصوات معاً."
+  },
+  "Passende Notenzeile wählen": {
+    fr: "Choisir la portée correspondante",
+    es: "Elegir el pentagrama correcto",
+    it: "Scegli la notazione giusta",
+    pl: "Wybierz pasujący zapis",
+    uk: "Вибери відповідний запис",
+    ur: "موافق نوٹیشن منتخب کریں",
+    tr: "Eşleşen notasyonu seç",
+    ar: "اختر التدوين المطابق"
+  },
+  "Wähle die passende Karte A, B oder C (auch per Taste 1–3). „Hilfe: Stimme“ spielt die Zielstimme allein.": {
+    fr: "Choisis la carte A, B ou C (ou touches 1–3). « Aide : Voix » joue la voix cible seule.",
+    es: "Elige la tarjeta A, B o C (o teclas 1–3). «Ayuda: Voz» reproduce la voz objetivo sola.",
+    it: "Scegli la scheda A, B o C (o tasti 1–3). «Aiuto: Voce» suona la voce target da sola.",
+    pl: "Wybierz kartę A, B lub C (lub klawisze 1–3). „Pomoc: Głos” odtwarza sam głos docelowy.",
+    uk: "Вибери картку A, B або C (або клавіші 1–3). «Допомога: Голос» грає лише цільовий голос.",
+    ur: "کارڈ A، B یا C منتخب کریں (یا کلیدیں 1–3)۔ «مدد: آواز» صرف ہدف آواز بجاتی ہے۔",
+    tr: "A, B veya C kartını seç (veya 1–3 tuşları). “Yardım: Ses” hedef sesi tek başına çalar.",
+    ar: "اختر البطاقة A أو B أو C (أو المفاتيح 1–3). «مساعدة: الصوت» يعزف الصوت المطلوب وحده."
+  },
+  "Geschafft!": {
+    fr: "Bravo !",
+    es: "¡Bien hecho!",
+    it: "Ben fatto!",
+    pl: "Świetnie!",
+    uk: "Чудово!",
+    ur: "شاباش!",
+    tr: "Harika!",
+    ar: "أحسنت!"
+  },
+  "Zielstimme erkannt": {
+    fr: "Voix cible reconnue",
+    es: "Voz objetivo reconocida",
+    it: "Voce target riconosciuta",
+    pl: "Rozpoznano głos docelowy",
+    uk: "Цільовий голос розпізнано",
+    ur: "ہدف آواز پہچان لی گئی",
+    tr: "Hedef ses tanındı",
+    ar: "تم تمييز الصوت المطلوب"
+  },
+  "Zielstimme vor dem ersten Ton merken.": {
+    fr: "Repère la voix cible avant la première note.",
+    es: "Recuerda la voz objetivo antes de la primera nota.",
+    it: "Controlla la voce target prima della prima nota.",
+    pl: "Zapamiętaj głos docelowy przed pierwszym dźwiękiem.",
+    uk: "Запам’ятай цільовий голос перед першою нотою.",
+    ur: "پہلے سر سے پہلے ہدف آواز ذہن میں رکھیں۔",
+    tr: "İlk notadan önce hedef sesi aklında tut.",
+    ar: "انتبه إلى الصوت المطلوب قبل النغمة الأولى."
+  },
+  "Höre zuerst den ganzen Satz und vergleiche die Kontur mit A, B und C.": {
+    fr: "Écoute d'abord l'ensemble et compare le contour avec A, B et C.",
+    es: "Escucha primero el conjunto y compara el contorno con A, B y C.",
+    it: "Ascolta prima l'insieme e confronta il profilo con A, B e C.",
+    pl: "Posłuchaj najpierw całości i porównaj kontur z A, B i C.",
+    uk: "Спершу послухай увесь склад і порівняй контур із A, B та C.",
+    ur: "پہلے مکمل ساخت سنیں اور A، B اور C کے ساتھ خاکے کا موازنہ کریں۔",
+    tr: "Önce tam dokuyu dinle ve melodik çizgiyi A, B ve C ile karşılaştır.",
+    ar: "استمع أولاً إلى النسيج الكامل وقارن شكل اللحن مع A وB وC."
+  },
+  "Richtig gehört! Vergleiche jetzt Satz und Zielstimme.": {
+    fr: "Bien entendu ! Compare maintenant l'ensemble et la voix cible.",
+    es: "¡Bien escuchado! Compara ahora el conjunto y la voz objetivo.",
+    it: "Ben ascoltato! Confronta ora l'insieme e la voce target.",
+    pl: "Świetnie usłyszane! Porównaj teraz całość z głosem docelowym.",
+    uk: "Чудово почуто! Тепер порівняй увесь склад і цільовий голос.",
+    ur: "بہت خوب سنا! اب مکمل ساخت اور ہدف آواز کا موازنہ کریں۔",
+    tr: "İyi duydun! Şimdi tam doku ile hedef sesi karşılaştır.",
+    ar: "استماع ممتاز! قارن الآن بين النسيج الكامل والصوت المطلوب."
+  },
+  "Höre zuerst den ganzen Satz und wähle dann die passende Notenzeile.": {
+    fr: "Écoute d'abord l'ensemble, puis choisis la portée correspondante.",
+    es: "Escucha primero el conjunto y luego elige el pentagrama correcto.",
+    it: "Ascolta prima l'insieme, poi scegli la riga notata corrispondente.",
+    pl: "Posłuchaj najpierw całości, a potem wybierz pasujący zapis nutowy.",
+    uk: "Спершу послухай увесь склад, а потім вибери відповідний нотний рядок.",
+    ur: "پہلے مکمل ساخت سنیں، پھر موافق نوٹیشن لائن منتخب کریں۔",
+    tr: "Önce tam dokuyu dinle, sonra eşleşen nota satırını seç.",
+    ar: "استمع أولاً إلى النسيج الكامل ثم اختر السطر الموسيقي المطابق."
   }
 });
