@@ -685,7 +685,39 @@ registerColocatedTables({
       ur: "وقفے بنائیں • مخلوط",
       ar: "كتابة المسافات • مختلط"
     },
-    "notation-melody-entry": { en: "Melody gaps" },
+    "notation-melody-entry": {
+      en: "Melody gaps",
+      fr: "Lacunes mélodiques",
+      es: "Huecos melódicos",
+      it: "Lacune melodiche",
+      pl: "Luki melodyczne",
+      tr: "Melodi boşlukları",
+      uk: "Мелодичні прогалини",
+      ur: "دھن کے خلا",
+      ar: "فراغات اللحن"
+    },
+    "notation-rhythm-entry": {
+      en: "Rhythm notation",
+      fr: "Noter le rythme",
+      es: "Notación rítmica",
+      it: "Notazione ritmica",
+      pl: "Zapis rytmu",
+      tr: "Ritim yazma",
+      uk: "Запис ритму",
+      ur: "تال کی تحریر",
+      ar: "تدوين الإيقاع"
+    },
+    "notation-melody-dictation": {
+      en: "Free melody dictation",
+      fr: "Dictée mélodique libre",
+      es: "Dictado melódico libre",
+      it: "Dettato melodico libero",
+      pl: "Swobodne dyktando melodyczne",
+      tr: "Serbest melodi diktesi",
+      uk: "Вільний мелодичний диктант",
+      ur: "آزاد دھن کا املا",
+      ar: "إملاء لحني حر"
+    },
     "notation-chord-build": {
       en: "Writing chords",
       fr: "Former un accord",

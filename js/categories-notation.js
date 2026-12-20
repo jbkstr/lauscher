@@ -89,6 +89,24 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       }))
     },
     {
+      mode: "notation-rhythm-entry", circleClass: "circle-sage",
+      title: rhythmEntryTitle(), desc: rhythmEntryHint(),
+      levels: getExerciseModeSpec("notation-rhythm-entry").levels.map(lvl => ({
+        lvl, badge: lvl,
+        title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: rhythmEntryLevelLabel(lvl) }),
+        sub: rhythmEntryLevelSub(lvl)
+      }))
+    },
+    {
+      mode: "notation-melody-dictation", circleClass: "circle-lilac",
+      title: melodyDictationTitle(), desc: melodyDictationHint(),
+      levels: getExerciseModeSpec("notation-melody-dictation").levels.map(lvl => ({
+        lvl, badge: lvl,
+        title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: melodyDictationLevelLabel(lvl) }),
+        sub: melodyDictationLevelSub(lvl)
+      }))
+    },
+    {
       mode: "notation-chord-build", circleClass: "circle-lilac",
       title: chordEntryTitle(), desc: chordEntryHint(),
       levels: getExerciseModeSpec("notation-chord-build").levels.map(lvl => ({
@@ -230,6 +248,16 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       isBeginner: false
     },
     {
+      id: "notation-rhythm-entry", title: rhythmEntryTitle(), desc: rhythmEntryHint(),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-rhythm-entry").levels.length }),
+      isBeginner: false
+    },
+    {
+      id: "notation-melody-dictation", title: melodyDictationTitle(), desc: melodyDictationHint(),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-melody-dictation").levels.length }),
+      isBeginner: false
+    },
+    {
       id: "notation-keys",
       title: tr("Tonarten-Blattspiel (Generalvorzeichen)", "Key-Signature Sight-Reading"),
       desc: tr(
@@ -310,7 +338,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       : (selectedKeyMode === "none"
           ? tr("Keine Generalvorzeichen (C-Dur)", "No key signature (C Major)")
           : `${getLocalizedNotationKeySigName(selectedKeyMode)} • ${getLocalizedNotationKeySigBadge(selectedKeyMode, true)}`);
-    const previewDesc = selectedNotType.id === "notation-melody-entry" ? melodyEntryKeyHint()
+    const previewDesc = (selectedNotType.id === "notation-melody-entry" || selectedNotType.id === "notation-melody-dictation") ? melodyEntryKeyHint()
       : selectedNotType.id === "notation-chord-build"
       ? (isNotationKeyPoolMode(selectedKeyMode)
           ? tr("Im Zufallsmodus wechselt die Tonart nach acht Akkorden.", "In random mode the key changes after eight chords.")
@@ -543,6 +571,13 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
           ${sectionHeadHtml}
           <p class="subpage-section-desc">${sec.desc}</p>
           ${progressGroupNoteHtml}
+          ${(sec.mode === "notation-rhythm-entry" || sec.mode === "notation-melody-dictation") && !isExplorerModeEnabled() ? renderCategorySwitchCard({
+            id: sec.mode === "notation-rhythm-entry" ? "notationRhythmGuidedDictation" : "notationMelodyGuidedDictation",
+            title: tr("Geführtes Vorspielen", "Guided playback"),
+            sub: tr("Erst alles, dann Takt für Takt, dann wieder alles abspielen", "Play the whole phrase, then each bar, then the whole phrase again"),
+            checked: Boolean(state.settings.rhythmDictationGuided),
+            dataAttr: "data-guided-dictation"
+          }) : ""}
           <div class="subpage-nodes-grid">
             ${(sec.levels || NOTATION_DIFFICULTY_CARDS).map(lv => `
               <button class="subpage-node-btn" data-launch-notation="${sec.mode}" data-notation-lvl="${lv.lvl}"${keyGroupAttr}>
@@ -585,6 +620,10 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       });
       container.querySelectorAll("[data-open-nts-ref]").forEach(btn => {
         btn.addEventListener("click", () => openKnowledgeRef("notation-symbols", { returnView: "category" }));
+      });
+      bindCategorySwitchCard(container, "[data-guided-dictation]", next => {
+        state.settings.rhythmDictationGuided = next;
+        rememberPracticeProgress();
       });
     }
 

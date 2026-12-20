@@ -4018,3 +4018,298 @@
 #viewExercise .entry-footer [data-entry-sign][aria-pressed="true"] {
   box-shadow: inset 0 0 0 2px currentColor;
 }
+
+/* Freies Rhythmusdiktat auf einer 1-Linien-Rhythmuszeile (C1d-1). */
+#barsGrid.is-rhythm-entry {
+  display: block;
+}
+.rhythm-entry-panel {
+  width: 100%;
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 4px 6px;
+  color: var(--raccoon-dark);
+  direction: ltr;
+}
+.rhythm-entry-panel.is-wrong {
+  border-color: var(--status-err);
+}
+.rhythm-entry-panel.is-correct {
+  border-color: var(--status-ok);
+}
+.rhythm-entry-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 92px;
+  touch-action: manipulation;
+}
+.rhythm-entry-bar {
+  cursor: pointer;
+}
+.rhythm-entry-bar-bg {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.4;
+}
+.rhythm-entry-bar.is-active .rhythm-entry-bar-bg {
+  fill: var(--surface-warm);
+  stroke: var(--lilac-strong);
+}
+.rhythm-entry-bar.is-playing .rhythm-entry-bar-bg {
+  fill: var(--sage-soft);
+  stroke: var(--sage-strong);
+}
+.rhythm-entry-bar.is-invalid .rhythm-entry-bar-bg {
+  fill: var(--peach-soft);
+  stroke: var(--status-warn);
+}
+.rhythm-entry-bar.is-wrong .rhythm-entry-bar-bg {
+  fill: var(--peach-soft);
+  stroke: var(--status-err);
+}
+.rhythm-entry-bar.is-correct .rhythm-entry-bar-bg {
+  fill: var(--sage-soft);
+  stroke: var(--status-ok);
+}
+.rhythm-entry-bar-num {
+  fill: var(--text-muted);
+}
+.rhythm-entry-bar.is-active .rhythm-entry-bar-num {
+  fill: var(--raccoon-dark);
+}
+.rhythm-entry-bar.is-wrong .rhythm-entry-bar-num {
+  fill: var(--status-err-text);
+}
+.rhythm-entry-fill-track {
+  fill: var(--border-soft);
+  opacity: 0.55;
+}
+.rhythm-entry-fill-bar.is-partial {
+  fill: var(--lilac-strong);
+}
+.rhythm-entry-fill-bar.is-full {
+  fill: var(--status-ok);
+}
+.rhythm-entry-fill-bar.is-over {
+  fill: var(--status-err);
+}
+#degreeButtonsGrid.rhythm-entry-grid {
+  gap: 5px;
+}
+.rhythm-entry-mods {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#viewExercise .rhythm-entry-grid .entry-controls button > svg {
+  width: 24px;
+  height: 22px;
+}
+#viewExercise .rhythm-entry-grid .entry-controls button[aria-pressed="true"] {
+  background: var(--sage-soft);
+  color: var(--raccoon-dark);
+}
+@media (hover: hover) {
+  .rhythm-entry-bar:not(.is-active):hover .rhythm-entry-bar-bg {
+    fill: var(--surface-warm);
+    opacity: 0.65;
+  }
+}
+#viewExercise.fit-1 .rhythm-entry-svg {
+  max-height: 78px;
+}
+#viewExercise.fit-2 .rhythm-entry-svg {
+  max-height: 68px;
+}
+#viewExercise.fit-2 #degreeButtonsGrid.rhythm-entry-grid {
+  gap: 4px;
+}
+#viewExercise.fit-3 .rhythm-entry-panel {
+  padding: 2px 4px;
+}
+#viewExercise.fit-3 .rhythm-entry-svg {
+  max-height: 58px;
+}
+#viewExercise.fit-3 #degreeButtonsGrid.rhythm-entry-grid {
+  gap: 3px;
+}
+#viewExercise.fit-3 .rhythm-entry-grid .entry-controls button,
+#viewExercise.fit-3 .rhythm-entry-grid .entry-footer button {
+  min-height: 38px;
+}
+@media (pointer: coarse) {
+  #viewExercise.fit-3 .rhythm-entry-grid .entry-controls button,
+  #viewExercise.fit-3 .rhythm-entry-grid .entry-footer button {
+    min-height: 44px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .rhythm-entry-panel {
+    padding: 2px 5px;
+  }
+  #viewExercise .rhythm-entry-svg {
+    max-height: 64px;
+  }
+  #viewExercise #degreeButtonsGrid.rhythm-entry-grid {
+    gap: 3px;
+  }
+  #viewExercise .rhythm-entry-grid .entry-controls button,
+  #viewExercise .rhythm-entry-grid .entry-footer button {
+    min-height: 36px;
+  }
+  #viewExercise.fit-3 .rhythm-entry-svg {
+    max-height: 52px;
+  }
+  #viewExercise.fit-3 .rhythm-entry-grid .entry-controls button,
+  #viewExercise.fit-3 .rhythm-entry-grid .entry-footer button {
+    min-height: 32px;
+  }
+}
+
+/* Freies Melodiediktat (Tonhöhe + Dauer gemeinsam, C1d-2). */
+#barsGrid.is-melody-dictation {
+  display: block;
+}
+.melody-dict-panel {
+  padding: 4px 6px;
+}
+.melody-dict-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 118px;
+}
+.melody-dict-bar {
+  cursor: pointer;
+}
+.melody-dict-bar-bg {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.6;
+}
+.melody-dict-bar.is-active .melody-dict-bar-bg {
+  fill: var(--surface-warm);
+  stroke: var(--lilac-strong);
+}
+.melody-dict-bar.is-playing .melody-dict-bar-bg {
+  fill: var(--sage-soft);
+  stroke: var(--sage-strong);
+}
+.melody-dict-bar.is-invalid .melody-dict-bar-bg {
+  fill: var(--peach-soft);
+  stroke: var(--status-warn);
+}
+.melody-dict-bar.is-wrong .melody-dict-bar-bg {
+  fill: var(--peach-soft);
+  stroke: var(--status-err);
+}
+.melody-dict-bar.is-correct .melody-dict-bar-bg {
+  fill: var(--sage-soft);
+  stroke: var(--status-ok);
+}
+#degreeButtonsGrid.melody-dict-grid {
+  gap: 5px;
+}
+.melody-dict-values,
+.melody-dict-pitch {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+#viewExercise .melody-dict-grid .entry-controls button > svg {
+  width: 22px;
+  height: 21px;
+}
+#viewExercise .melody-dict-grid .entry-controls button[aria-pressed="true"] {
+  background: var(--sage-soft);
+  color: var(--raccoon-dark);
+}
+#viewExercise .melody-dict-grid .entry-slots button {
+  min-width: 36px;
+}
+#viewExercise .melody-dict-grid .entry-footer button[data-entry-check] {
+  min-width: 28%;
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  #viewExercise .melody-dict-grid .entry-slots button {
+    min-width: 44px;
+  }
+}
+@media (hover: hover) {
+  .melody-dict-bar:not(.is-active):hover .melody-dict-bar-bg {
+    fill: var(--surface-warm);
+    opacity: 0.65;
+  }
+}
+#viewExercise.fit-1 .melody-dict-svg {
+  max-height: 98px;
+}
+#viewExercise.fit-2 .melody-dict-svg {
+  max-height: 82px;
+}
+#viewExercise.fit-2 #degreeButtonsGrid.melody-dict-grid {
+  gap: 4px;
+}
+#viewExercise.fit-3 .melody-dict-panel {
+  padding: 2px 4px;
+}
+#viewExercise.fit-3 .melody-dict-svg {
+  max-height: 68px;
+}
+#viewExercise.fit-3 #degreeButtonsGrid.melody-dict-grid {
+  gap: 3px;
+}
+#viewExercise.fit-3 .melody-dict-grid .entry-controls button,
+#viewExercise.fit-3 .melody-dict-grid .entry-footer button {
+  min-height: 36px;
+}
+@media (pointer: coarse) {
+  #viewExercise.fit-3 .melody-dict-grid .entry-controls button,
+  #viewExercise.fit-3 .melody-dict-grid .entry-footer button {
+    min-height: 44px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .melody-dict-panel {
+    padding: 2px 5px;
+  }
+  #viewExercise .melody-dict-svg {
+    max-height: 80px;
+  }
+  #viewExercise #degreeButtonsGrid.melody-dict-grid {
+    gap: 2px;
+  }
+  #viewExercise .melody-dict-grid .entry-controls button,
+  #viewExercise .melody-dict-grid .entry-footer button {
+    min-height: 31px;
+    padding: 2px 6px;
+    font-size: 0.86rem;
+  }
+  #viewExercise .melody-dict-grid .entry-controls button > svg {
+    width: 19px;
+    height: 18px;
+  }
+  #viewExercise .melody-dict-grid .entry-slots button {
+    min-width: 28px;
+    padding-inline: 1px;
+  }
+  #viewExercise.fit-2 .melody-dict-grid .entry-controls button,
+  #viewExercise.fit-2 .melody-dict-grid .entry-footer button {
+    min-height: 28px;
+  }
+  #viewExercise.fit-3 .melody-dict-svg {
+    max-height: 64px;
+  }
+  #viewExercise.fit-3 .melody-dict-grid .entry-controls button,
+  #viewExercise.fit-3 .melody-dict-grid .entry-footer button {
+    min-height: 26px;
+    font-size: 0.82rem;
+  }
+  #viewExercise.fit-2 .tonic-ref-row,
+  #viewExercise.fit-3 .tonic-ref-row {
+    flex-wrap: nowrap;
+  }
+  #viewExercise.fit-2 .tonic-ref-row .tonic-btn,
+  #viewExercise.fit-3 .tonic-ref-row .tonic-btn {
+    white-space: nowrap;
+  }
+}

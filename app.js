@@ -806,6 +806,14 @@ document.addEventListener("DOMContentLoaded", () => {
       audioEngine.playRhythmSequence(getDictationPulse(ex.beatsPerBar, 60000 / (state.activeBpm || 90)));
       return;
     }
+    if (mode === "notation-rhythm-entry" && ex?.isRhythmEntry) {
+      playRhythmEntryMetronome();
+      return;
+    }
+    if (mode === "notation-melody-dictation" && ex?.isMelodyDictation) {
+      playMelodyDictationTonic();
+      return;
+    }
     await ensureAudioReady();
 
     if (mode === "rhythm-tap") {

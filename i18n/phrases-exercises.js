@@ -14954,5 +14954,1335 @@ registerColocatedPhrases({
     uk: "Залежить від запитання",
     ur: "سوال کے مطابق",
     ar: "حسب السؤال"
+  },
+  "Erst alles, dann Takt für Takt, dann wieder alles abspielen": {
+    fr: "Jouer toute la phrase, puis mesure par mesure, puis à nouveau toute la phrase",
+    es: "Reproducir toda la frase, luego compás a compás y de nuevo toda la frase",
+    it: "Riproduci tutta la frase, poi battuta per battuta e di nuovo tutta la frase",
+    pl: "Odtwórz całą frazę, potem takt po takcie i znów całą frazę",
+    uk: "Програти всю фразу, потім такт за тактом, а тоді знову всю фразу",
+    ur: "پورا جملہ، پھر ایک ایک بار، اور پھر دوبارہ پورا جملہ بجائیں",
+    tr: "Önce tüm cümleyi, sonra ölçü ölçü, ardından tekrar tüm cümleyi çal",
+    ar: "تشغيل العبارة كاملة، ثم مازورة بمازورة، ثم العبارة كاملة مجددًا"
+  },
+  "Doppelkreuz": {
+    fr: "Double dièse",
+    es: "Doble sostenido",
+    it: "Doppio diesis",
+    pl: "Podwójny krzyżyk",
+    uk: "Дубль-дієз",
+    ur: "ڈبل شارپ",
+    tr: "Çift diyez",
+    ar: "دييز مزدوج"
+  },
+  "Grundton anhören": {
+    fr: "Écouter la tonique",
+    es: "Escuchar la tónica",
+    it: "Ascolta la tonica",
+    pl: "Posłuchaj toniki",
+    uk: "Прослухати тоніку",
+    ur: "ٹانک سنیں",
+    tr: "Toniği dinle",
+    ar: "سماع القرار"
+  },
+  "Aktiven Takt nochmal anhören": {
+    fr: "Réécouter la mesure active",
+    es: "Volver a escuchar el compás activo",
+    it: "Riascolta la battuta attiva",
+    pl: "Odtwórz ponownie aktywny takt",
+    uk: "Повторити активний такт",
+    ur: "فعال بار دوبارہ سنیں",
+    tr: "Etkin ölçüyü tekrar dinle",
+    ar: "إعادة سماع المازورة النشطة"
+  },
+  "Aktuelles Diktat überspringen": {
+    fr: "Passer la dictée actuelle",
+    es: "Saltar el dictado actual",
+    it: "Salta il dettato attuale",
+    pl: "Pomiń bieżące dyktando",
+    uk: "Пропустити поточний диктант",
+    ur: "موجودہ املا چھوڑیں",
+    tr: "Mevcut dikteyi atla",
+    ar: "تخطّي الإملاء الحالي"
+  },
+  "▶ Melodie anhören": {
+    fr: "▶ Écouter la mélodie",
+    es: "▶ Escuchar melodía",
+    it: "▶ Ascolta melodia",
+    pl: "▶ Posłuchaj melodii",
+    uk: "▶ Прослухати мелодію",
+    ur: "▶ دُھن سنیں",
+    tr: "▶ Melodiyi dinle",
+    ar: "▶ سماع اللحن"
+  },
+  "Melodielücken": {
+    fr: "Mélodie à trous",
+    es: "Huecos melódicos",
+    it: "Melodia con lacune",
+    pl: "Luki w melodii",
+    uk: "Пропуски в мелодії",
+    ur: "دُھن کے خلا",
+    tr: "Melodi boşlukları",
+    ar: "فجوات اللحن"
+  },
+  "Höre die Melodie und ergänze die Lücken.": {
+    fr: "Écoute la mélodie et complète les trous.",
+    es: "Escucha la melodía y completa los huecos.",
+    it: "Ascolta la melodia e completa le lacune.",
+    pl: "Posłuchaj melodii i uzupełnij luki.",
+    uk: "Прослухай мелодію та заповни пропуски.",
+    ur: "دُھن سنیں اور خالی جگہیں پُر کریں۔",
+    tr: "Melodiyi dinle ve boşlukları doldur.",
+    ar: "استمع إلى اللحن وأكمل الفجوات."
+  },
+  "Höre die ganze Melodie. Wähle eine Lücke und tippe die Tonhöhe ins System. Der Rhythmus bleibt vorgegeben.": {
+    fr: "Écoute toute la mélodie. Choisis un trou et touche la hauteur sur la portée. Le rythme est donné.",
+    es: "Escucha toda la melodía. Elige un hueco y toca la altura en el pentagrama. El ritmo ya está dado.",
+    it: "Ascolta tutta la melodia. Seleziona una lacuna e tocca l’altezza sul pentagramma. Il ritmo è già dato.",
+    pl: "Posłuchaj całej melodii. Wybierz lukę i wskaż wysokość dźwięku na pięciolinii. Rytm jest podany.",
+    uk: "Прослухай усю мелодію. Обери пропуск і торкнися потрібної висоти на нотному стані. Ритм уже задано.",
+    ur: "پوری دُھن سنیں۔ ایک خلا منتخب کریں اور اسٹاف پر سُر کی بلندی پر ٹیپ کریں۔ تال پہلے سے دی گئی ہے۔",
+    tr: "Tüm melodiyi dinle. Bir boşluk seç ve dizekte perdeye dokun. Ritim hazır verilmiştir.",
+    ar: "استمع إلى اللحن كاملًا. اختر فجوة وانقر على طبقة النغمة على المدرج. الإيقاع مُعطى مسبقًا."
+  },
+  "In harmonisch Moll ist die siebte Stufe erhöht.": {
+    fr: "En mineur harmonique, le septième degré est haussé.",
+    es: "En menor armónica, el séptimo grado está ascendido.",
+    it: "Nel minore armonico il settimo grado è innalzato.",
+    pl: "W skali molowej harmonicznej siódmy stopień jest podwyższony.",
+    uk: "У гармонічному мінорі сьомий ступінь підвищений.",
+    ur: "ہارمونک مائنر میں ساتواں درجہ بلند ہوتا ہے۔",
+    tr: "Armonik minörde yedinci derece tizleştirilir.",
+    ar: "في السلّم الصغير الهارموني تُرفع الدرجة السابعة."
+  },
+  "Dur · 2 Takte · 1 Lücke": {
+    fr: "Majeur · 2 mesures · 1 trou",
+    es: "Mayor · 2 compases · 1 hueco",
+    it: "Maggiore · 2 battute · 1 lacuna",
+    pl: "Dur · 2 takty · 1 luka",
+    uk: "Мажор · 2 такти · 1 пропуск",
+    ur: "میجر · 2 بار · 1 خلا",
+    tr: "Majör · 2 ölçü · 1 boşluk",
+    ar: "كبير · مازورتان · فجوة واحدة"
+  },
+  "Dur · 2 Takte · 2 Lücken": {
+    fr: "Majeur · 2 mesures · 2 trous",
+    es: "Mayor · 2 compases · 2 huecos",
+    it: "Maggiore · 2 battute · 2 lacune",
+    pl: "Dur · 2 takty · 2 luki",
+    uk: "Мажор · 2 такти · 2 пропуски",
+    ur: "میجر · 2 بار · 2 خلا",
+    tr: "Majör · 2 ölçü · 2 boşluk",
+    ar: "كبير · مازورتان · فجوتان"
+  },
+  "Dur · 4 Takte · 3 Lücken": {
+    fr: "Majeur · 4 mesures · 3 trous",
+    es: "Mayor · 4 compases · 3 huecos",
+    it: "Maggiore · 4 battute · 3 lacune",
+    pl: "Dur · 4 takty · 3 luki",
+    uk: "Мажор · 4 такти · 3 пропуски",
+    ur: "میجر · 4 بار · 3 خلا",
+    tr: "Majör · 4 ölçü · 3 boşluk",
+    ar: "كبير · 4 مازورات · 3 فجوات"
+  },
+  "Dur · 4 Takte im 6/8-Takt": {
+    fr: "Majeur · 4 mesures en 6/8",
+    es: "Mayor · 4 compases en 6/8",
+    it: "Maggiore · 4 battute in 6/8",
+    pl: "Dur · 4 takty w metrum 6/8",
+    uk: "Мажор · 4 такти в 6/8",
+    ur: "میجر · 6/8 تال میں 4 بار",
+    tr: "Majör · 6/8’lik 4 ölçü",
+    ar: "كبير · 4 مازورات بوزن 6/8"
+  },
+  "Harmonisch Moll · 4 Takte": {
+    fr: "Mineur harmonique · 4 mesures",
+    es: "Menor armónica · 4 compases",
+    it: "Minore armonica · 4 battute",
+    pl: "Moll harmoniczny · 4 takty",
+    uk: "Гармонічний мінор · 4 такти",
+    ur: "ہارمونک مائنر · 4 بار",
+    tr: "Armonik minör · 4 ölçü",
+    ar: "صغير هارموني · 4 مازورات"
+  },
+  "Lücke {n}": {
+    fr: "Trou {n}",
+    es: "Hueco {n}",
+    it: "Lacuna {n}",
+    pl: "Luka {n}",
+    uk: "Пропуск {n}",
+    ur: "خلا {n}",
+    tr: "Boşluk {n}",
+    ar: "الفجوة {n}"
+  },
+  "Note fehlt": {
+    fr: "Note manquante",
+    es: "Falta una nota",
+    it: "Nota mancante",
+    pl: "Brak nuty",
+    uk: "Бракує ноти",
+    ur: "نوٹ غائب ہے",
+    tr: "Nota eksik",
+    ar: "النغمة مفقودة"
+  },
+  "Ton wiederholen": {
+    fr: "Répéter la note",
+    es: "Repetir la nota",
+    it: "Ripeti la nota",
+    pl: "Powtórz dźwięk",
+    uk: "Повторити звук",
+    ur: "سُر دہرائیں",
+    tr: "Sesi tekrarla",
+    ar: "تكرار النغمة"
+  },
+  "Anderer Stammton": {
+    fr: "Autre nom de note",
+    es: "Otra nota base",
+    it: "Altro nome di nota",
+    pl: "Inna nazwa dźwięku",
+    uk: "Інша основна нота",
+    ur: "دوسرا بنیادی سُر",
+    tr: "Farklı nota adı",
+    ar: "اسم نغمة مختلف"
+  },
+  "Vorzeichen prüfen": {
+    fr: "Vérifier l’altération",
+    es: "Comprobar alteración",
+    it: "Controlla l’alterazione",
+    pl: "Sprawdź znak chromatyczny",
+    uk: "Перевір знак альтерації",
+    ur: "علامتِ تبدیلی چیک کریں",
+    tr: "Değiştirici işareti kontrol et",
+    ar: "تحقّق من علامة التحويل"
+  },
+  "Vorgabe": {
+    fr: "Donné",
+    es: "Fijo",
+    it: "Fisso",
+    pl: "Zadany",
+    uk: "Задано",
+    ur: "طے شدہ",
+    tr: "Sabit",
+    ar: "ثابت"
+  },
+  "aktiv": {
+    fr: "actif",
+    es: "activo",
+    it: "attivo",
+    pl: "aktywny",
+    uk: "активний",
+    ur: "فعال",
+    tr: "etkin",
+    ar: "نشط"
+  },
+  "Links und rechts wechseln die Lücke. Hoch und runter ändern die Tonhöhe.": {
+    fr: "Gauche et droite changent de trou. Haut et bas modifient la hauteur.",
+    es: "Izquierda y derecha cambian de hueco. Arriba y abajo cambian la altura.",
+    it: "Sinistra e destra cambiano lacuna. Su e giù cambiano l’altezza.",
+    pl: "Strzałki w lewo i w prawo zmieniają lukę. W górę i w dół zmieniają wysokość dźwięku.",
+    uk: "Ліворуч і праворуч перемикають пропуск. Вгору і вниз змінюють висоту.",
+    ur: "بائیں اور دائیں سے خلا بدلیں۔ اوپر اور نیچے سے سُر کی بلندی بدلیں۔",
+    tr: "Sol ve sağ boşluğu değiştirir. Yukarı ve aşağı ses perdesini değiştirir.",
+    ar: "اليمين واليسار للتبديل بين الفجوات، والأعلى والأسفل لتغيير طبقة النغمة."
+  },
+  "Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich.": {
+    fr: "Une altération s’applique à la même note dans la même octave jusqu’à la barre de mesure.",
+    es: "Una alteración afecta a la misma nota en la misma octava hasta la barra de compás.",
+    it: "Un’alterazione vale per la stessa nota nella stessa ottava fino alla stanghetta.",
+    pl: "Znak przygodny obowiązuje dla tego samego dźwięku w tej samej oktawie aż do kreski taktowej.",
+    uk: "Знак альтерації діє для тієї самої ноти в тій самій октаві до тактової риски.",
+    ur: "تبدیلی کی علامت اسی آکٹیو میں اسی نوٹ پر بار لائن تک لاگو رہتی ہے۔",
+    tr: "Bir değiştirici işaret, ölçü çizgisine kadar aynı oktavdaki aynı nota için geçerlidir.",
+    ar: "تسري علامة التحويل على النغمة نفسها في الأوكتاف نفسه حتى خط المازورة."
+  },
+  "Gemeinsam üben": {
+    fr: "Pratiquer ensemble",
+    es: "Practicar juntos",
+    it: "Esercitiamoci insieme",
+    pl: "Poćwiczmy razem",
+    uk: "Попрактикуймося разом",
+    ur: "آئیں ساتھ مشق کریں",
+    tr: "Birlikte pratik yapalım",
+    ar: "نتدرّب معًا"
+  },
+  "Setze den fehlenden Ton mit den Pfeilen oder tippe ins System. Dann drücke „Prüfen“.": {
+    fr: "Place la note manquante avec les flèches ou touche la portée. Puis appuie sur « Vérifier ».",
+    es: "Coloca la nota que falta con las flechas o toca el pentagrama. Luego pulsa «Comprobar».",
+    it: "Inserisci la nota mancante con le frecce o tocca il pentagramma. Poi premi «Verifica».",
+    pl: "Ustaw brakujący dźwięk strzałkami lub dotknij pięciolinii. Potem naciśnij „Sprawdź”.",
+    uk: "Встанови пропущену ноту стрілками або торкнися нотного стану. Потім натисни «Перевірити».",
+    ur: "تیر کے نشانوں سے یا اسٹاف پر ٹیپ کر کے غائب نوٹ لگائیں۔ پھر «جانچیں» دبائیں۔",
+    tr: "Eksik notayı oklarla yerleştir veya dizeğe dokun. Sonra «Kontrol et»e bas.",
+    ar: "ضع النغمة المفقودة بالأسهم أو انقر على المدرج، ثم اضغط على «تحقّق»."
+  },
+  "Rhythmus notieren": {
+    fr: "Noter le rythme",
+    es: "Notación rítmica",
+    it: "Notazione ritmica",
+    pl: "Zapis rytmu",
+    uk: "Запис ритму",
+    ur: "تال لکھیں",
+    tr: "Ritim yazımı",
+    ar: "تدوين الإيقاع"
+  },
+  "Höre den Rhythmus und notiere Takt für Takt.": {
+    fr: "Écoute le rythme et note-le mesure par mesure.",
+    es: "Escucha el ritmo y anótalo compás a compás.",
+    it: "Ascolta il ritmo e trascrivilo battuta per battuta.",
+    pl: "Posłuchaj rytmu i zapisz go takt po takcie.",
+    uk: "Прослухай ритм і запиши такт за тактом.",
+    ur: "تال سنیں اور بار بہ بار لکھیں۔",
+    tr: "Ritmi dinle ve ölçü ölçü yaz.",
+    ar: "استمع إلى الإيقاع ودوّنه مازورة بمازورة."
+  },
+  "Höre das Diktat an und notiere jeden Takt frei auf der Rhythmuszeile – mit Notenwerten, Pausen, Punktierung, Haltebögen und Triolen.": {
+    fr: "Écoute la dictée et note librement chaque mesure sur la ligne rythmique — avec valeurs de notes, silences, points, liaisons de prolongation et triolets.",
+    es: "Escucha el dictado y anota libremente cada compás en la línea rítmica: con figuras, silencios, puntillos, ligaduras y tresillos.",
+    it: "Ascolta il dettato e trascrivi liberamente ogni battuta sulla riga ritmica — con valori, pause, punti, legature e terzine.",
+    pl: "Posłuchaj dyktanda i zapisz swobodnie każdy takt na linii rytmicznej — używając wartości rytmicznych, pauz, kropek, łuków ligaturowych i triol.",
+    uk: "Прослухай диктант і вільно запиши кожен такт на ритмічному рядку — з тривалостями, паузами, крапками, лігами та тріолями.",
+    ur: "املا سنیں اور تال کی سطر پر ہر بار آزادانہ لکھیں — نوٹ کی قدروں، وقفوں، نقطوں، ٹائی اور ٹرپلٹس کے ساتھ۔",
+    tr: "Dikteyi dinle ve her ölçüyü ritim satırına serbestçe yaz — nota değerleri, suslar, noktalar, uzatma bağları ve üçlemelerle.",
+    ar: "استمع إلى الإملاء ودوّن كل مازورة بحرّية على سطر الإيقاع — بقيم النغمات والسكتات والنقاط وأقواس الإطالة والثلاثيات."
+  },
+  "2 Takte · 2/4 & 4/4": {
+    fr: "2 mesures · 2/4 & 4/4",
+    es: "2 compases · 2/4 y 4/4",
+    it: "2 battute · 2/4 e 4/4",
+    pl: "2 takty · 2/4 i 4/4",
+    uk: "2 такти · 2/4 і 4/4",
+    ur: "2 بار · 2/4 اور 4/4",
+    tr: "2 ölçü · 2/4 ve 4/4",
+    ar: "مازورتان · 2/4 و4/4"
+  },
+  "3 Takte · 3/4 & Punktierung": {
+    fr: "3 mesures · 3/4 & pointées",
+    es: "3 compases · 3/4 y puntillo",
+    it: "3 battute · 3/4 e punto",
+    pl: "3 takty · 3/4 i kropki",
+    uk: "3 такти · 3/4 і крапка",
+    ur: "3 بار · 3/4 اور نقطہ",
+    tr: "3 ölçü · 3/4 ve noktalı",
+    ar: "3 مازورات · 3/4 والنقاط"
+  },
+  "4 Takte · 6/8 & Bindungen": {
+    fr: "4 mesures · 6/8 & liaisons",
+    es: "4 compases · 6/8 y ligaduras",
+    it: "4 battute · 6/8 e legature",
+    pl: "4 takty · 6/8 i łuki ligaturowe",
+    uk: "4 такти · 6/8 і ліги",
+    ur: "4 بار · 6/8 اور ٹائی",
+    tr: "4 ölçü · 6/8 ve bağlar",
+    ar: "4 مازورات · 6/8 والربط"
+  },
+  "4 Takte · 16tel & Triolen": {
+    fr: "4 mesures · doubles croches & triolets",
+    es: "4 compases · semicorcheas y tresillos",
+    it: "4 battute · semicrome e terzine",
+    pl: "4 takty · szesnastki i triole",
+    uk: "4 такти · шістнадцяті й тріолі",
+    ur: "4 بار · سولہویں اور ٹرپلٹس",
+    tr: "4 ölçü · onaltılıklar ve üçlemeler",
+    ar: "4 مازورات · ذات السنّين والثلاثيات"
+  },
+  "4 Takte · 4/4 ohne Pausen": {
+    fr: "4 mesures · 4/4 sans silences",
+    es: "4 compases · 4/4 sin silencios",
+    it: "4 battute · 4/4 senza pause",
+    pl: "4 takty · 4/4 bez pauz",
+    uk: "4 такти · 4/4 без пауз",
+    ur: "4 بار · 4/4 بغیر وقفوں کے",
+    tr: "4 ölçü · 4/4 sus olmadan",
+    ar: "4 مازورات · 4/4 بلا سكتات"
+  },
+  "Halbe, Viertel, Achtel & Pausen": {
+    fr: "Blanches, noires, croches & silences",
+    es: "Blancas, negras, corcheas y silencios",
+    it: "Minime, semiminime, crome e pause",
+    pl: "Półnuty, ćwierćnuty, ósemki i pauzy",
+    uk: "Половинні, четвертні, восьмі та паузи",
+    ur: "ہاف، کوارٹر، آٹھویں نوٹس اور وقفے",
+    tr: "İkilik, dörtlük, sekizlik notalar ve suslar",
+    ar: "البيضاء والسوداء وذات السن والسكتات"
+  },
+  "Zusätzlich punktierte Halbe & Viertel": {
+    fr: "Ajoute blanches pointées & noires pointées",
+    es: "Añade blancas y negras con puntillo",
+    it: "Aggiunge minime e semiminime col punto",
+    pl: "Dodaje półnuty i ćwierćnuty z kropką",
+    uk: "Додає половинні та четвертні з крапкою",
+    ur: "ڈاٹڈ ہاف اور ڈاٹڈ کوارٹر نوٹس بھی شامل",
+    tr: "Noktalı ikilik ve noktalı dörtlük notalar eklenir",
+    ar: "يضيف البيضاء المنقوطة والسوداء المنقوطة"
+  },
+  "6/8-Hauptpuls, Pausen & Haltebögen": {
+    fr: "Pulsation composée en 6/8, silences & liaisons",
+    es: "Pulso compuesto en 6/8, silencios y ligaduras",
+    it: "Pulsazione composta in 6/8, pause e legature",
+    pl: "Puls złożony 6/8, pauzy i łuki ligaturowe",
+    uk: "Складений пульс 6/8, паузи та ліги",
+    ur: "6/8 مرکب نبض، وقفے اور ٹائی",
+    tr: "6/8 bileşik nabız, suslar ve bağlar",
+    ar: "نبض 6/8 المركّب والسكتات وأقواس الإطالة"
+  },
+  "Sechzehntel, punktierte Achtel & Achteltriolen": {
+    fr: "Doubles croches, croches pointées & triolets de croches",
+    es: "Semicorcheas, corcheas con puntillo y tresillos de corcheas",
+    it: "Semicrome, crome col punto e terzine di crome",
+    pl: "Szesnastki, ósemki z kropką i triole ósemkowe",
+    uk: "Шістнадцяті, восьмі з крапкою та тріолі восьмих",
+    ur: "سولہویں گروپس، ڈاٹڈ آٹھویں اور آٹھویں ٹرپلٹس",
+    tr: "Onaltılık gruplar, noktalı sekizlikler ve sekizlik üçlemeler",
+    ar: "مجموعات ذات السنّين وذات السن المنقوطة وثلاثيات ذات السن"
+  },
+  "Synkopen, Bindungen, Triolen & Punktierung (Prüfungs-Vorbereitung)": {
+    fr: "Syncopes, liaisons, triolets & points (prépa examen)",
+    es: "Síncopas, ligaduras, tresillos y puntillos (prep. examen)",
+    it: "Sincopi, legature, terzine e punti (prep. esame)",
+    pl: "Synkopy, łuki ligaturowe, triole i kropki (przygotowanie do egzaminu)",
+    uk: "Синкопи, ліги, тріолі й крапки (підготовка до іспиту)",
+    ur: "سنکوپیشن، ٹائی، ٹرپلٹس اور نقطے (امتحانی تیاری)",
+    tr: "Senkoplar, bağlar, üçlemeler ve noktalar (sınav hazırlığı)",
+    ar: "السنكوب والربط والثلاثيات والنقاط (تحضير للامتحان)"
+  },
+  "Takt {n} voll ({used}/{max})": {
+    fr: "Mesure {n} pleine ({used}/{max})",
+    es: "Compás {n} completo ({used}/{max})",
+    it: "Battuta {n} piena ({used}/{max})",
+    pl: "Takt {n} pełny ({used}/{max})",
+    uk: "Такт {n} заповнений ({used}/{max})",
+    ur: "بار {n} مکمل ({used}/{max})",
+    tr: "Ölçü {n} dolu ({used}/{max})",
+    ar: "المازورة {n} مكتملة ({used}/{max})"
+  },
+  "Takt {n} überfüllt ({used}/{max})": {
+    fr: "Mesure {n} surchargée ({used}/{max})",
+    es: "Compás {n} excedido ({used}/{max})",
+    it: "Battuta {n} troppo piena ({used}/{max})",
+    pl: "Takt {n} przepełniony ({used}/{max})",
+    uk: "Такт {n} переповнений ({used}/{max})",
+    ur: "بار {n} حد سے زیادہ بھری ہے ({used}/{max})",
+    tr: "Ölçü {n} taştı ({used}/{max})",
+    ar: "المازورة {n} ممتلئة أكثر من اللازم ({used}/{max})"
+  },
+  "Takt {n}: {used}/{max} · noch {rem}": {
+    fr: "Mesure {n} : {used}/{max} · reste {rem}",
+    es: "Compás {n}: {used}/{max} · quedan {rem}",
+    it: "Battuta {n}: {used}/{max} · mancano {rem}",
+    pl: "Takt {n}: {used}/{max} · zostało {rem}",
+    uk: "Такт {n}: {used}/{max} · ще {rem}",
+    ur: "بار {n}: {used}/{max} · باقی {rem}",
+    tr: "Ölçü {n}: {used}/{max} · {rem} kaldı",
+    ar: "المازورة {n}: {used}/{max} · المتبقي {rem}"
+  },
+  "Pause aktiv": {
+    fr: "Mode silence actif",
+    es: "Modo silencio activado",
+    it: "Modalità pausa attiva",
+    pl: "Tryb pauzy włączony",
+    uk: "Режим паузи увімкнено",
+    ur: "وقفہ موڈ آن ہے",
+    tr: "Sus modu açık",
+    ar: "وضع السكتة مفعّل"
+  },
+  "Note aktiv": {
+    fr: "Mode note actif",
+    es: "Modo nota activado",
+    it: "Modalità nota attiva",
+    pl: "Tryb nuty włączony",
+    uk: "Режим ноти увімкнено",
+    ur: "نوٹ موڈ آن ہے",
+    tr: "Nota modu açık",
+    ar: "وضع النغمة مفعّل"
+  },
+  "Punktierung aktiv": {
+    fr: "Pointé actif",
+    es: "Puntillo activado",
+    it: "Valore puntato attivo",
+    pl: "Wartość z kropką włączona",
+    uk: "Крапка увімкнена",
+    ur: "ڈاٹڈ قدر آن ہے",
+    tr: "Noktalı değer açık",
+    ar: "القيمة المنقوطة مفعّلة"
+  },
+  "Punktierung aus": {
+    fr: "Valeur pointée désactivée",
+    es: "Puntillo desactivado",
+    it: "Punto disattivato",
+    pl: "Kropka wyłączona",
+    uk: "Крапку вимкнено",
+    ur: "ڈاٹڈ قدر بند",
+    tr: "Noktalı değer kapalı",
+    ar: "إيقاف التنقيط"
+  },
+  "Haltebogen bindet die letzte Note im Takt.": {
+    fr: "La liaison de prolongation relie la dernière note de la mesure.",
+    es: "La ligadura une la última nota del compás.",
+    it: "La legatura di valore unisce l'ultima nota della battuta.",
+    pl: "Łuk przedłużający łączy ostatnią nutę w takcie.",
+    uk: "Ліга подовження з’єднує останню ноту в такті.",
+    ur: "ٹائی بار کے آخری نوٹ کو جوڑتی ہے۔",
+    tr: "Uzatma bağı ölçüdeki son notayı bağlar.",
+    ar: "الرباط الإيقاعي يربط النغمة الأخيرة في المازورة."
+  },
+  "Haltebogen gesetzt": {
+    fr: "Liaison ajoutée",
+    es: "Ligadura añadida",
+    it: "Legatura aggiunta",
+    pl: "Dodano łuk",
+    uk: "Лігу додано",
+    ur: "ٹائی شامل ہو گئی",
+    tr: "Uzatma bağı eklendi",
+    ar: "تمت إضافة الرباط"
+  },
+  "Haltebogen entfernt": {
+    fr: "Liaison supprimée",
+    es: "Ligadura eliminada",
+    it: "Legatura rimossa",
+    pl: "Usunięto łuk",
+    uk: "Лігу видалено",
+    ur: "ٹائی ہٹا دی گئی",
+    tr: "Uzatma bağı kaldırıldı",
+    ar: "تمت إزالة الرباط"
+  },
+  "Punktierung gilt für Halbe, Viertel und Achtel.": {
+    fr: "Le point s'applique aux blanches, noires et croches.",
+    es: "El puntillo se aplica a blancas, negras y corcheas.",
+    it: "Il punto si applica a minime, semiminime e crome.",
+    pl: "Kropka dotyczy półnut, ćwierćnut i ósemek.",
+    uk: "Крапка діє для половинних, чвертних і восьмих.",
+    ur: "ڈاٹ ہاف، کوارٹر اور آٹھویں قدروں پر لاگو ہوتا ہے۔",
+    tr: "Nokta ikilik, dörtlük ve sekizlik değerler için geçerlidir.",
+    ar: "ينطبق التنقيط على البيضاء والسوداء وذات السن."
+  },
+  "Takt {n} ist bereits voll.": {
+    fr: "La mesure {n} est déjà pleine.",
+    es: "El compás {n} ya está completo.",
+    it: "La battuta {n} è già piena.",
+    pl: "Takt {n} jest już pełny.",
+    uk: "Такт {n} уже заповнений.",
+    ur: "بار {n} پہلے ہی بھرا ہوا ہے۔",
+    tr: "Ölçü {n} zaten dolu.",
+    ar: "المازورة {n} ممتلئة بالفعل."
+  },
+  "Passt nicht mehr in Takt {n} (noch {rem} frei).": {
+    fr: "Ne rentre plus dans la mesure {n} (encore {rem} libre).",
+    es: "No cabe en el compás {n} (queda {rem}).",
+    it: "Non entra nella battuta {n} (resta {rem}).",
+    pl: "Nie mieści się w takcie {n} (zostało {rem}).",
+    uk: "Не вміщається в такт {n} (залишилося {rem}).",
+    ur: "بار {n} میں فٹ نہیں آتا ({rem} باقی ہے)۔",
+    tr: "Ölçü {n} içine sığmıyor ({rem} boş kaldı).",
+    ar: "لا يتسع في المازورة {n} (المتبقي {rem})."
+  },
+  "Triole passt nicht mehr in Takt {n} (noch {rem} frei).": {
+    fr: "Le triolet ne rentre plus dans la mesure {n} (encore {rem} libre).",
+    es: "El tresillo no cabe en el compás {n} (queda {rem}).",
+    it: "La terzina non entra nella battuta {n} (resta {rem}).",
+    pl: "Triola nie mieści się w takcie {n} (zostało {rem}).",
+    uk: "Тріоль не вміщається в такт {n} (залишилося {rem}).",
+    ur: "ٹرپلیٹ بار {n} میں فٹ نہیں آتا ({rem} باقی ہے)۔",
+    tr: "Üçleme ölçü {n} içine sığmıyor ({rem} boş kaldı).",
+    ar: "الثلاثية لا تتسع في المازورة {n} (المتبقي {rem})."
+  },
+  "Takt {n} ist zu lang – entferne bitte zu viel notierte Dauer.": {
+    fr: "La mesure {n} est trop longue : retire la durée en trop.",
+    es: "El compás {n} es demasiado largo: quita la duración sobrante.",
+    it: "La battuta {n} è troppo lunga: rimuovi la durata in eccesso.",
+    pl: "Takt {n} jest za długi — usuń nadmiarową wartość.",
+    uk: "Такт {n} задовгий — прибери зайву тривалість.",
+    ur: "بار {n} زیادہ لمبا ہے — براہ کرم اضافی دورانیہ ہٹائیں۔",
+    tr: "Ölçü {n} çok uzun — lütfen fazla süreyi kaldır.",
+    ar: "المازورة {n} زائدة الطول — أزل المدة الإضافية."
+  },
+  "Takt {n} enthält eine unvollständige Triole.": {
+    fr: "La mesure {n} contient un triolet incomplet.",
+    es: "El compás {n} contiene un tresillo incompleto.",
+    it: "La battuta {n} contiene una terzina incompleta.",
+    pl: "Takt {n} zawiera niekompletną triolę.",
+    uk: "Такт {n} містить неповну тріоль.",
+    ur: "بار {n} میں ایک نامکمل ٹرپلیٹ ہے۔",
+    tr: "Ölçü {n} eksik bir üçleme içeriyor.",
+    ar: "تحتوي المازورة {n} على ثلاثية غير مكتملة."
+  },
+  "Takt {n} ist noch nicht voll (noch {rem} offen).": {
+    fr: "La mesure {n} n'est pas encore pleine (encore {rem} libre).",
+    es: "El compás {n} aún no está completo (falta {rem}).",
+    it: "La battuta {n} non è ancora piena (manca {rem}).",
+    pl: "Takt {n} nie jest jeszcze pełny (brakuje {rem}).",
+    uk: "Такт {n} ще не заповнений (залишилося {rem}).",
+    ur: "بار {n} ابھی بھرا نہیں ہے ({rem} باقی ہے)۔",
+    tr: "Ölçü {n} henüz dolmadı ({rem} eksik).",
+    ar: "المازورة {n} غير مكتملة بعد (المتبقي {rem})."
+  },
+  "Prüfe Takt {bars}.": {
+    fr: "Vérifie la mesure {bars}.",
+    es: "Revisa el compás {bars}.",
+    it: "Controlla la battuta {bars}.",
+    pl: "Sprawdź takt {bars}.",
+    uk: "Перевір такт {bars}.",
+    ur: "بار {bars} چیک کریں۔",
+    tr: "Ölçü {bars} kontrol et.",
+    ar: "تحقق من المازورة {bars}."
+  },
+  "Übersprungen – Musterlösung angezeigt.": {
+    fr: "Ignorée : solution affichée.",
+    es: "Saltado: solución mostrada.",
+    it: "Saltata: soluzione mostrata.",
+    pl: "Pominięto — pokazano rozwiązanie.",
+    uk: "Пропущено — показано розв’язок.",
+    ur: "چھوڑ دیا گیا — حل دکھایا گیا ہے۔",
+    tr: "Atlandı — çözüm gösterildi.",
+    ar: "تم التخطي — تم عرض الحل."
+  },
+  "Musterlösung": {
+    fr: "Solution",
+    es: "Solución",
+    it: "Soluzione",
+    pl: "Rozwiązanie",
+    uk: "Розв’язок",
+    ur: "حل",
+    tr: "Çözüm",
+    ar: "الحل"
+  },
+  "Einzelner Takt wird vorgespielt.": {
+    fr: "Lecture d'une seule mesure.",
+    es: "Reproduciendo un solo compás.",
+    it: "Riproduzione di una sola battuta.",
+    pl: "Odtwarzanie pojedynczego taktu.",
+    uk: "Відтворення одного такту.",
+    ur: "ایک بار چلایا جا رہا ہے۔",
+    tr: "Tek ölçü çalınıyor.",
+    ar: "يتم تشغيل مازورة واحدة."
+  },
+  "Ganze": {
+    fr: "Ronde",
+    es: "Redonda",
+    it: "Semibreve",
+    pl: "Cała nuta",
+    uk: "Ціла",
+    ur: "ہول",
+    tr: "Birlik",
+    ar: "كاملة"
+  },
+  "Triolen-Achtel": {
+    fr: "Croche de triolet",
+    es: "Corchea de tresillo",
+    it: "Croma di terzina",
+    pl: "Ósemka triolowa",
+    uk: "Тріольна восьма",
+    ur: "ٹرپلیٹ آٹھواں",
+    tr: "Üçleme sekizlik",
+    ar: "ذات سن ثلاثية"
+  },
+  "Punktierte": {
+    fr: "Pointée",
+    es: "Con puntillo",
+    it: "Col punto",
+    pl: "Z kropką",
+    uk: "З крапкою",
+    ur: "ڈاٹڈ",
+    tr: "Noktalı",
+    ar: "منقوطة"
+  },
+  "gebunden": {
+    fr: "liée",
+    es: "ligada",
+    it: "legata",
+    pl: "złączona łukiem",
+    uk: "залігована",
+    ur: "بندھی ہوئی",
+    tr: "bağlı",
+    ar: "مربوطة"
+  },
+  "Entwurf": {
+    fr: "Brouillon",
+    es: "Borrador",
+    it: "Bozza",
+    pl: "Szkic",
+    uk: "Чернетка",
+    ur: "مسودہ",
+    tr: "Taslak",
+    ar: "مسودة"
+  },
+  "leer": {
+    fr: "vide",
+    es: "vacío",
+    it: "vuota",
+    pl: "pusty",
+    uk: "порожній",
+    ur: "خالی",
+    tr: "boş",
+    ar: "فارغ"
+  },
+  "Alle Takte stimmen klanglich überein.": {
+    fr: "Toutes les mesures correspondent au rythme.",
+    es: "Todos los compases coinciden con el ritmo.",
+    it: "Tutte le battute corrispondono al ritmo.",
+    pl: "Wszystkie takty zgadzają się rytmicznie.",
+    uk: "Усі такти ритмічно збігаються.",
+    ur: "تمام بارز ردھم کے مطابق ہیں۔",
+    tr: "Tüm ölçüler ritimle eşleşiyor.",
+    ar: "جميع الموازير متطابقة إيقاعيًا."
+  },
+  "Musterlösung angezeigt – zum Anhören unten auf Abspielen tippen.": {
+    fr: "Solution affichée : appuie sur Écouter ci-dessous pour l'entendre.",
+    es: "Solución mostrada: pulsa Reproducir abajo para escuchar.",
+    it: "Soluzione mostrata: tocca Riproduci qui sotto per ascoltare.",
+    pl: "Pokazano rozwiązanie — dotknij Odtwórz poniżej, aby posłuchać.",
+    uk: "Розв’язок показано — натисни «Грати» нижче, щоб послухати.",
+    ur: "حل دکھایا گیا ہے — سننے کے لیے نیچے چلائیں پر ٹیپ کریں۔",
+    tr: "Çözüm gösterildi — dinlemek için aşağıdan Çal'a dokun.",
+    ar: "تم عرض الحل — اضغط على تشغيل بالأسفل للاستماع."
+  },
+  "Eingabe noch unvollständig – keine Fehlwertung.": {
+    fr: "Saisie incomplète : aucune erreur comptée.",
+    es: "Entrada incompleta: sin penalización.",
+    it: "Inserimento incompleto: nessuna penalità.",
+    pl: "Wpis niekompletny — bez punktu karnego.",
+    uk: "Введення неповне — без штрафу.",
+    ur: "اندراج نامکمل ہے — کوئی غلطی شمار نہیں۔",
+    tr: "Giriş eksik — ceza yok.",
+    ar: "الإدخال غير مكتمل — لا توجد عقوبة."
+  },
+  "Prüfe Takt {n}": {
+    fr: "Vérifie la mesure {n}",
+    es: "Revisa el compás {n}",
+    it: "Controlla la battuta {n}",
+    pl: "Sprawdź takt {n}",
+    uk: "Перевір такт {n}",
+    ur: "بار {n} چیک کریں",
+    tr: "Ölçü {n} kontrol et",
+    ar: "تحقق من المازورة {n}"
+  },
+  "Prüfe Takte {bars}": {
+    fr: "Vérifie les mesures {bars}",
+    es: "Revisa los compases {bars}",
+    it: "Controlla le battute {bars}",
+    pl: "Sprawdź takty {bars}",
+    uk: "Перевір такти {bars}",
+    ur: "بارز {bars} چیک کریں",
+    tr: "Ölçüleri {bars} kontrol et",
+    ar: "تحقق من الموازير {bars}"
+  },
+  "Höre den Takt nochmal an und korrigiere deine Eingabe.": {
+    fr: "Réécoute la mesure et corrige ta notation.",
+    es: "Vuelve a escuchar el compás y corrige tu notación.",
+    it: "Riascolta la battuta e correggi la tua notazione.",
+    pl: "Posłuchaj taktu jeszcze raz i popraw swój zapis.",
+    uk: "Прослухай такт ще раз і виправ свій запис.",
+    ur: "بار دوبارہ سنیں اور اپنا اندراج درست کریں۔",
+    tr: "Ölçüyü tekrar dinle ve notasyonunu düzelt.",
+    ar: "أعد الاستماع إلى المازورة وعدّل تدوينك."
+  },
+  "Stufe ohne Pausen · höre genau auf Bindungen und Triolen.": {
+    fr: "Niveau sans silences · écoute bien les liaisons et les triolets.",
+    es: "Nivel sin silencios · presta atención a las ligaduras y los tresillos.",
+    it: "Livello senza pause · ascolta bene legature e terzine.",
+    pl: "Poziom bez pauz · wsłuchaj się w łuki i triole.",
+    uk: "Рівень без пауз · уважно слухай ліги й тріолі.",
+    ur: "بغیر وقفوں کی سطح · ٹائی اور ٹرپلیٹس غور سے سنیں۔",
+    tr: "Bu seviyede es yok · bağlara ve üçlemelere dikkatle kulak ver.",
+    ar: "مستوى بلا سكتات · استمع جيدًا للروابط والثلاثيات."
+  },
+  "Musterlösung:": {
+    fr: "Solution :",
+    es: "Solución:",
+    it: "Soluzione:",
+    pl: "Rozwiązanie:",
+    uk: "Розв’язок:",
+    ur: "حل:",
+    tr: "Çözüm:",
+    ar: "الحل:"
+  },
+  "Takt {n} notieren:": {
+    fr: "Noter la mesure {n} :",
+    es: "Escribir el compás {n}:",
+    it: "Scrivi la battuta {n}:",
+    pl: "Zapisz takt {n}:",
+    uk: "Запиши такт {n}:",
+    ur: "بار {n} نوٹ کریں:",
+    tr: "Ölçü {n} notala:",
+    ar: "دوّن المازورة {n}:"
+  },
+  "Notenwerte": {
+    fr: "Valeurs de notes",
+    es: "Figuras rítmicas",
+    it: "Valori delle note",
+    pl: "Wartości nut",
+    uk: "Тривалості нот",
+    ur: "نوٹ کی قدریں",
+    tr: "Nota değerleri",
+    ar: "قيم النغمات"
+  },
+  "Ganze Pause": {
+    fr: "Pause",
+    es: "Silencio de redonda",
+    it: "Pausa di semibreve",
+    pl: "Pauza całonutowa",
+    uk: "Ціла пауза",
+    ur: "پورا وقفہ",
+    tr: "Birlik es",
+    ar: "سكتة كاملة"
+  },
+  "Halbe Pause": {
+    fr: "Demi-pause",
+    es: "Silencio de blanca",
+    it: "Pausa di minima",
+    pl: "Pauza półnutowa",
+    uk: "Половинна пауза",
+    ur: "ہاف وقفہ",
+    tr: "İkilik es",
+    ar: "سكتة بيضاء"
+  },
+  "Halbe Note": {
+    fr: "Blanche",
+    es: "Blanca",
+    it: "Minima",
+    pl: "Półnuta",
+    uk: "Половинна нота",
+    ur: "ہاف نوٹ",
+    tr: "İkilik nota",
+    ar: "نغمة بيضاء"
+  },
+  "Viertelpause": {
+    fr: "Soupir",
+    es: "Silencio de negra",
+    it: "Pausa di semiminima",
+    pl: "Pauza ćwierćnutowa",
+    uk: "Чвертна пауза",
+    ur: "کوارٹر وقفہ",
+    tr: "Dörtlük es",
+    ar: "سكتة سوداء"
+  },
+  "Achtelpause": {
+    fr: "Demi-soupir",
+    es: "Silencio de corchea",
+    it: "Pausa di croma",
+    pl: "Pauza ósemkowa",
+    uk: "Восьма пауза",
+    ur: "آٹھواں وقفہ",
+    tr: "Sekizlik es",
+    ar: "سكتة ذات سن"
+  },
+  "Achtelnote": {
+    fr: "Croche",
+    es: "Corchea",
+    it: "Croma",
+    pl: "Ósemka",
+    uk: "Восьма нота",
+    ur: "آٹھواں نوٹ",
+    tr: "Sekizlik nota",
+    ar: "نغمة ذات سن"
+  },
+  "Sechzehntelpause": {
+    fr: "Quart de soupir",
+    es: "Silencio de semicorchea",
+    it: "Pausa di semicroma",
+    pl: "Pauza szesnastkowa",
+    uk: "Шістнадцята пауза",
+    ur: "سولہواں وقفہ",
+    tr: "Onaltılık es",
+    ar: "سكتة ذات سنّين"
+  },
+  "Sechzehntelnote": {
+    fr: "Double croche",
+    es: "Semicorchea",
+    it: "Semicroma",
+    pl: "Szesnastka",
+    uk: "Шістнадцята нота",
+    ur: "سولہواں نوٹ",
+    tr: "Onaltılık nota",
+    ar: "نغمة ذات سنّين"
+  },
+  "Achteltriole (3×♪)": {
+    fr: "Triolet de croches (3×♪)",
+    es: "Tresillo de corcheas (3×♪)",
+    it: "Terzina di crome (3×♪)",
+    pl: "Triola ósemkowa (3×♪)",
+    uk: "Восьма тріоль (3×♪)",
+    ur: "آٹھواں ٹرپلیٹ (3×♪)",
+    tr: "Sekizlik üçleme (3×♪)",
+    ar: "ثلاثية ذات السن (3×♪)"
+  },
+  "Pause, Punktierung, Haltebogen und Korrektur": {
+    fr: "Silence, point, liaison et correction",
+    es: "Silencio, puntillo, ligadura y edición",
+    it: "Pausa, punto, legatura e modifica",
+    pl: "Pauza, kropka, łuk i korekta",
+    uk: "Пауза, крапка, ліга та правка",
+    ur: "وقفہ، ڈاٹ، ٹائی اور ترمیم",
+    tr: "Es, nokta, uzatma bağı ve düzeltme",
+    ar: "السكتة والتنقيط والرباط والتعديل"
+  },
+  "Pause umschalten": {
+    fr: "Basculer silence",
+    es: "Alternar silencio",
+    it: "Attiva/disattiva pausa",
+    pl: "Przełącz pauzę",
+    uk: "Перемкнути паузу",
+    ur: "وقفہ ٹوگل کریں",
+    tr: "Esi aç/kapat",
+    ar: "تبديل السكتة"
+  },
+  "Punktierung umschalten": {
+    fr: "Basculer valeur pointée",
+    es: "Alternar puntillo",
+    it: "Attiva/disattiva punto",
+    pl: "Przełącz kropkę",
+    uk: "Перемкнути крапку",
+    ur: "ڈاٹڈ قدر ٹوگل کریں",
+    tr: "Noktalı değeri aç/kapat",
+    ar: "تبديل التنقيط"
+  },
+  "Haltebogen an letzter Note": {
+    fr: "Lier la dernière note",
+    es: "Ligar la última nota",
+    it: "Lega l'ultima nota",
+    pl: "Połącz ostatnią nutę łukiem",
+    uk: "Залігувати останню ноту",
+    ur: "آخری نوٹ پر ٹائی لگائیں",
+    tr: "Son notayı bağla",
+    ar: "ربط النغمة الأخيرة"
+  },
+  "Letztes Element löschen": {
+    fr: "Supprimer le dernier élément",
+    es: "Eliminar el último elemento",
+    it: "Elimina l'ultimo elemento",
+    pl: "Usuń ostatni element",
+    uk: "Видалити останній елемент",
+    ur: "آخری عنصر حذف کریں",
+    tr: "Son öğeyi sil",
+    ar: "حذف العنصر الأخير"
+  },
+  "Takt auswählen": {
+    fr: "Sélectionner la mesure",
+    es: "Seleccionar compás",
+    it: "Seleziona battuta",
+    pl: "Wybierz takt",
+    uk: "Обрати такт",
+    ur: "بار منتخب کریں",
+    tr: "Ölçü seç",
+    ar: "اختر مازورة"
+  },
+  "Richtig notiert!": {
+    fr: "Bien noté !",
+    es: "¡Bien anotado!",
+    it: "Notato correttamente!",
+    pl: "Dobrze zapisane!",
+    uk: "Правильно записано!",
+    ur: "درست لکھا!",
+    tr: "Doğru yazıldı!",
+    ar: "تدوين صحيح!"
+  },
+  "Musterlösung angezeigt": {
+    fr: "Correction affichée",
+    es: "Solución mostrada",
+    it: "Soluzione mostrata",
+    pl: "Pokazano rozwiązanie",
+    uk: "Показано зразок розв’язку",
+    ur: "حل دکھایا گیا",
+    tr: "Çözüm gösterildi",
+    ar: "تم عرض الحل النموذجي"
+  },
+  "Notiere jeden Takt einzeln. Ein zu kurzer oder zu langer Takt verschiebt die anderen Takte nicht.": {
+    fr: "Note chaque mesure séparément. Une mesure trop courte ou trop longue ne décale pas les autres.",
+    es: "Anota cada compás por separado. Un compás demasiado corto o largo no desplaza a los demás.",
+    it: "Annota ogni battuta singolarmente. Una battuta troppo corta o troppo lunga non sposta le altre.",
+    pl: "Zapisuj każdy takt osobno. Za krótki lub za długi takt nie przesuwa pozostałych.",
+    uk: "Записуй кожен такт окремо. Закороткий або задовгий такт не зсуває інші такти.",
+    ur: "ہر بار کو الگ الگ لکھیں۔ بہت چھوٹا یا بہت لمبا بار دوسرے بارز کو آگے پیچھے نہیں کرتا۔",
+    tr: "Her ölçüyü ayrı ayrı yaz. Çok kısa veya çok uzun bir ölçü diğer ölçüleri kaydırmaz.",
+    ar: "دوّن كل مازورة على حدة. فالمازورة الناقصة أو الزائدة لا تُزيح الموازير الأخرى."
+  },
+  "Klanglich gleichwertige Schreibweisen (z. B. punktierte Viertel oder Viertel mit Haltebogen zur Achtel) zählen als Treffer.": {
+    fr: "Les écritures sonnant à l’identique (par ex. noire pointée ou noire liée à une croche) comptent comme justes.",
+    es: "Las escrituras que suenan igual (p. ej., negra con puntillo o negra ligada a una corchea) cuentan como acierto.",
+    it: "Le scritture dal suono equivalente (ad es. semiminima puntata o semiminima legata a una croma) valgono come corrette.",
+    pl: "Równoważne brzmieniowo zapisy (np. ćwierćnuta z kropką lub ćwierćnuta połączona łukiem z ósemką) liczą się jako poprawne.",
+    uk: "Рівнозначні за звучанням записи (напр., чвертна з крапкою або чвертна, залігована з восьмою) зараховуються як правильні.",
+    ur: "ایک جیسی آواز دینے والی شکلیں (مثلاً ڈاٹڈ کوارٹر یا ایٹتھ کے ساتھ ٹائی والا کوارٹر) درست شمار ہوتی ہیں۔",
+    tr: "Aynı tınlayan yazımlar (ör. noktalı dörtlük veya sekizliğe uzatma bağıyla bağlı dörtlük) doğru sayılır.",
+    ar: "تُحتسب الصيغ المتكافئة صوتيًا (مثل سوداء منقوطة أو سوداء مربوطة برباط إيقاعي إلى ذات سن) إجابةً صحيحة."
+  },
+  "Tippe für Takt 1 zwei Viertel und für Takt 2 eine Halbe ein. Dann drücke „Prüfen“.": {
+    fr: "Saisis deux noires pour la mesure 1 et une blanche pour la mesure 2, puis appuie sur « Vérifier ».",
+    es: "Introduce dos negras en el compás 1 y una blanca en el compás 2. Luego pulsa «Comprobar».",
+    it: "Inserisci due semiminime nella battuta 1 e una minima nella battuta 2. Poi premi «Verifica».",
+    pl: "Wpisz dwie ćwierćnuty w takcie 1 i półnutę w takcie 2. Następnie naciśnij „Sprawdź”.",
+    uk: "Уведи дві чвертні в такті 1 і половинну в такті 2. Потім натисни «Перевірити».",
+    ur: "بار 1 میں دو کوارٹر نوٹس اور بار 2 میں ایک ہاف نوٹ درج کریں۔ پھر ”جانچیں“ دبائیں۔",
+    tr: "1. ölçüye iki dörtlük ve 2. ölçüye bir ikilik nota gir. Ardından “Kontrol et”e bas.",
+    ar: "أدخل نغمتين سوداوين في المازورة 1 ونغمة بيضاء في المازورة 2. ثم اضغط على «تحقّق»."
+  },
+  "Takt 1: ♩ ♩ · Takt 2: 𝅗𝅥": {
+    fr: "Mesure 1 : ♩ ♩ · Mesure 2 : 𝅗𝅥",
+    es: "Compás 1: ♩ ♩ · Compás 2: 𝅗𝅥",
+    it: "Battuta 1: ♩ ♩ · Battuta 2: 𝅗𝅥",
+    pl: "Takt 1: ♩ ♩ · Takt 2: 𝅗𝅥",
+    uk: "Такт 1: ♩ ♩ · Такт 2: 𝅗𝅥",
+    ur: "بار 1: ♩ ♩ · بار 2: 𝅗𝅥",
+    tr: "1. Ölçü: ♩ ♩ · 2. Ölçü: 𝅗𝅥",
+    ar: "المازورة 1: ♩ ♩ · المازورة 2: 𝅗𝅥"
+  },
+  "Melodiediktat (frei)": {
+    fr: "Dictée mélodique (libre)",
+    es: "Dictado melódico (libre)",
+    it: "Dettato melodico (libero)",
+    pl: "Dyktando melodyczne (swobodne)",
+    uk: "Мелодичний диктант (вільний)",
+    ur: "دھن ڈکٹیشن (آزاد)",
+    tr: "Melodi diktesi (serbest)",
+    ar: "إملاء لحني (حر)"
+  },
+  "Höre die Melodie und notiere Tonhöhe und Rhythmus Takt für Takt.": {
+    fr: "Écoute la mélodie et note la hauteur et le rythme mesure par mesure.",
+    es: "Escucha la melodía y anota la altura y el ritmo compás a compás.",
+    it: "Ascolta la melodia e annota altezza e ritmo battuta per battuta.",
+    pl: "Posłuchaj melodii i zapisuj wysokość oraz rytm takt po takcie.",
+    uk: "Слухай мелодію та записуй висоту й ритм такт за тактом.",
+    ur: "دھن سنیں اور بار بہ بار سُر اور تال لکھیں۔",
+    tr: "Melodiyi dinle ve ses perdesi ile ritmi ölçü ölçü not al.",
+    ar: "استمع إلى اللحن ودوّن طبقة النغمة والإيقاع مازورة تلو الأخرى."
+  },
+  "Wähle den Notenwert und tippe die Tonhöhe ins Notensystem – frei je Takt, mit Pausen, Punktierung, Haltebögen und Vorzeichen.": {
+    fr: "Choisis la valeur rythmique et touche la hauteur sur la portée — librement par mesure, avec silences, points, liaisons et altérations.",
+    es: "Elige la figura rítmica y toca la altura en el pentagrama: libremente por compás, con silencios, puntillos, ligaduras y alteraciones.",
+    it: "Scegli il valore ritmico e tocca l’altezza sul pentagramma – liberamente per battuta, con pause, punti, legature e alterazioni.",
+    pl: "Wybierz wartość rytmiczną i stuknij wysokość na pięciolinii — swobodnie takt po takcie, z pauzami, kropkami, łukami i znakami chromatycznymi.",
+    uk: "Обери тривалість ноти й торкнися висоти на нотному стані — вільно в кожному такті, з паузами, крапками, лігами та знаками альтерації.",
+    ur: "نوٹ ویلیو چنیں اور اسٹاف پر سُر ٹیپ کریں — ہر بار میں آزادانہ، وقفوں، ڈاٹس، ٹائیز اور عارضی علامتوں کے ساتھ۔",
+    tr: "Nota değerini seç ve ses perdesini porteye dokunarak gir – her ölçüde serbestçe, suslar, noktalar, uzatma bağları ve değiştirici işaretlerle.",
+    ar: "اختر القيمة الزمنية وانقر طبقة النغمة على المدرج الموسيقي – بحرية لكل مازورة، مع السكتات والنقاط والأربطة الإيقاعية وعلامات التحويل."
+  },
+  "Dur · 2 Takte · 4/4": {
+    fr: "Majeur · 2 mesures · 4/4",
+    es: "Mayor · 2 compases · 4/4",
+    it: "Maggiore · 2 battute · 4/4",
+    pl: "Dur · 2 takty · 4/4",
+    uk: "Мажор · 2 такти · 4/4",
+    ur: "میجر · 2 بار · 4/4",
+    tr: "Majör · 2 ölçü · 4/4",
+    ar: "كبير · 2 موازير · 4/4"
+  },
+  "Dur · 2 Takte · 3/4": {
+    fr: "Majeur · 2 mesures · 3/4",
+    es: "Mayor · 2 compases · 3/4",
+    it: "Maggiore · 2 battute · 3/4",
+    pl: "Dur · 2 takty · 3/4",
+    uk: "Мажор · 2 такти · 3/4",
+    ur: "میجر · 2 بار · 3/4",
+    tr: "Majör · 2 ölçü · 3/4",
+    ar: "كبير · 2 موازير · 3/4"
+  },
+  "Dur · 4 Takte · 4/4": {
+    fr: "Majeur · 4 mesures · 4/4",
+    es: "Mayor · 4 compases · 4/4",
+    it: "Maggiore · 4 battute · 4/4",
+    pl: "Dur · 4 takty · 4/4",
+    uk: "Мажор · 4 такти · 4/4",
+    ur: "میجر · 4 بار · 4/4",
+    tr: "Majör · 4 ölçü · 4/4",
+    ar: "كبير · 4 موازير · 4/4"
+  },
+  "Dur · 4 Takte · 6/8": {
+    fr: "Majeur · 4 mesures · 6/8",
+    es: "Mayor · 4 compases · 6/8",
+    it: "Maggiore · 4 battute · 6/8",
+    pl: "Dur · 4 takty · 6/8",
+    uk: "Мажор · 4 такти · 6/8",
+    ur: "میجر · 4 بار · 6/8",
+    tr: "Majör · 4 ölçü · 6/8",
+    ar: "كبير · 4 موازير · 6/8"
+  },
+  "Halbe, Viertel & Achtel in Dur": {
+    fr: "Blanches, noires & croches en majeur",
+    es: "Blancas, negras y corcheas en mayor",
+    it: "Minime, semiminime e crome in maggiore",
+    pl: "Półnuty, ćwierćnuty i ósemki w dur",
+    uk: "Половинні, чвертні й восьмі в мажорі",
+    ur: "میجر میں ہاف، کوارٹر اور آٹھویں نوٹس",
+    tr: "Majörde ikilik, dörtlük ve sekizlikler",
+    ar: "نغمات بيضاء وسوداء وذوات سن في السلم الكبير"
+  },
+  "Dreiertakt mit Punktierungen": {
+    fr: "Mesure à trois temps avec valeurs pointées",
+    es: "Compás ternario con figuras con puntillo",
+    it: "Tempo ternario con valori puntati",
+    pl: "Metrum trójdzielne z rytmami z kropką",
+    uk: "Тридольний розмір із нотами з крапкою",
+    ur: "ڈاٹڈ ویلیوز کے ساتھ تین ضربوں والا میزان",
+    tr: "Noktalı değerlerle üçlü ölçü",
+    ar: "ميزان ثلاثي مع علامات منقوطة"
+  },
+  "Vier Takte mit Pausen, Punktierung & Bindung": {
+    fr: "Quatre mesures avec silences, points & liaisons",
+    es: "Cuatro compases con silencios, puntillos y ligaduras",
+    it: "Quattro battute con pause, punti e legature",
+    pl: "Cztery takty z pauzami, kropkami i łukami",
+    uk: "Чотири такти з паузами, крапками й лігами",
+    ur: "وقفوں، ڈاٹس اور ٹائیز کے ساتھ چار بار",
+    tr: "Suslar, noktalama ve uzatma bağlarıyla dört ölçü",
+    ar: "أربع موازير مع سكتات ونقاط وأربطة إيقاعية"
+  },
+  "Zusammengesetzter 6/8-Takt in Dur": {
+    fr: "Mesure composée à 6/8 en majeur",
+    es: "Compás compuesto de 6/8 en mayor",
+    it: "Tempo composto 6/8 in maggiore",
+    pl: "Metrum złożone 6/8 w dur",
+    uk: "Складний розмір 6/8 у мажорі",
+    ur: "میجر میں مرکب 6/8 میزان",
+    tr: "Majörde bileşik 6/8 ölçü",
+    ar: "ميزان 6/8 المركّب في السلم الكبير"
+  },
+  "4/4, 3/4 & 6/8 mit erhöhtem Leitton": {
+    fr: "4/4, 3/4 & 6/8 avec sensible haussée",
+    es: "4/4, 3/4 y 6/8 con sensible elevada",
+    it: "4/4, 3/4 e 6/8 con sensibile innalzata",
+    pl: "4/4, 3/4 i 6/8 z podwyższonym dźwiękiem prowadzącym",
+    uk: "4/4, 3/4 і 6/8 із підвищеним ввідним тоном",
+    ur: "4/4، 3/4 اور 6/8 بڑھے ہوئے لیڈنگ ٹون کے ساتھ",
+    tr: "Tizleştirilmiş yeden sesli 4/4, 3/4 ve 6/8",
+    ar: "4/4 و3/4 و6/8 مع نغمة حساسة مرفوعة"
+  },
+  "Setze zuerst eine Note, um ihr ein Vorzeichen zu geben.": {
+    fr: "Place d’abord une note pour lui ajouter une altération.",
+    es: "Coloca primero una nota para añadirle una alteración.",
+    it: "Inserisci prima una nota per aggiungerle un’alterazione.",
+    pl: "Najpierw postaw nutę, aby dodać do niej znak chromatyczny.",
+    uk: "Спершу постав ноту, щоб додати їй знак альтерації.",
+    ur: "عارضی علامت لگانے کے لیے پہلے کوئی نوٹ رکھیں۔",
+    tr: "Değiştirici işaret eklemek için önce bir nota yerleştir.",
+    ar: "ضع نغمة أولًا لإضافة علامة تحويل لها."
+  },
+  "Nochmal prüfen": {
+    fr: "Vérifier à nouveau",
+    es: "Comprobar de nuevo",
+    it: "Verifica di nuovo",
+    pl: "Sprawdź ponownie",
+    uk: "Перевірити ще раз",
+    ur: "دوبارہ جانچیں",
+    tr: "Tekrar kontrol et",
+    ar: "تحقّق مجددًا"
+  },
+  "Rhythmus und Tonhöhe prüfen": {
+    fr: "Vérifie le rythme et la hauteur",
+    es: "Revisa el ritmo y la altura",
+    it: "Controlla ritmo e altezza",
+    pl: "Sprawdź rytm i wysokość dźwięków",
+    uk: "Перевір ритм і висоту звуків",
+    ur: "تال اور سُر چیک کریں",
+    tr: "Ritmi ve ses perdesini kontrol et",
+    ar: "تحقّق من الإيقاع وطبقة النغمة"
+  },
+  "Rhythmus prüfen": {
+    fr: "Vérifie le rythme",
+    es: "Revisa el ritmo",
+    it: "Controlla il ritmo",
+    pl: "Sprawdź rytm",
+    uk: "Перевір ритм",
+    ur: "تال چیک کریں",
+    tr: "Ritmi kontrol et",
+    ar: "تحقّق من الإيقاع"
+  },
+  "Tonhöhe zu tief": {
+    fr: "Hauteur trop basse",
+    es: "Altura demasiado grave",
+    it: "Altezza troppo bassa",
+    pl: "Dźwięk za niski",
+    uk: "Занизька висота",
+    ur: "سُر بہت نیچا ہے",
+    tr: "Ses perdesi çok pes",
+    ar: "طبقة النغمة منخفضة جدًا"
+  },
+  "Tonhöhe zu hoch": {
+    fr: "Hauteur trop haute",
+    es: "Altura demasiado aguda",
+    it: "Altezza troppo alta",
+    pl: "Dźwięk za wysoki",
+    uk: "Зависока висота",
+    ur: "سُر بہت اونچا ہے",
+    tr: "Ses perdesi çok tiz",
+    ar: "طبقة النغمة مرتفعة جدًا"
+  },
+  "Tonhöhe prüfen": {
+    fr: "Vérifie la hauteur",
+    es: "Revisa la altura",
+    it: "Controlla l’altezza",
+    pl: "Sprawdź wysokość dźwięków",
+    uk: "Перевір висоту звуків",
+    ur: "سُر چیک کریں",
+    tr: "Ses perdesini kontrol et",
+    ar: "تحقّق من طبقة النغمة"
+  },
+  "Richtig! Hinweis: Mindestens ein Vorzeichen war überflüssig.": {
+    fr: "Correct ! Remarque : au moins une altération était superflue.",
+    es: "¡Correcto! Nota: al menos una alteración era innecesaria.",
+    it: "Corretto! Nota: almeno un’alterazione era superflua.",
+    pl: "Dobrze! Uwaga: co najmniej jeden znak chromatyczny był zbędny.",
+    uk: "Правильно! Примітка: принаймні один знак альтерації був зайвим.",
+    ur: "درست! نوٹ: کم از کم ایک عارضی علامت اضافی تھی۔",
+    tr: "Doğru! Not: En az bir değiştirici işaret gereksizdi.",
+    ar: "صحيح! ملاحظة: كانت هناك علامة تحويل واحدة زائدة على الأقل."
+  },
+  "Richtig! (Warnvorzeichen)": {
+    fr: "Correct ! (altération de précaution)",
+    es: "¡Correcto! (alteración de cortesía)",
+    it: "Corretto! (alterazione di cortesia)",
+    pl: "Dobrze! (znak ostrzegawczy)",
+    uk: "Правильно! (застережний знак)",
+    ur: "درست! (احتیاطی علامت)",
+    tr: "Doğru! (uyarı işareti)",
+    ar: "صحيح! (علامة تحويل احتياطية)"
+  },
+  "Klang und Rhythmus stimmen – ein Vorzeichen war überflüssig.": {
+    fr: "Hauteur et rythme sont justes — une altération était superflue.",
+    es: "Altura y ritmo coinciden; una alteración era innecesaria.",
+    it: "Altezza e ritmo corrispondono – un’alterazione era superflua.",
+    pl: "Wysokość i rytm się zgadzają — jeden znak chromatyczny był zbędny.",
+    uk: "Висота й ритм збігаються — один знак альтерації був зайвим.",
+    ur: "سُر اور تال درست ہیں — ایک عارضی علامت اضافی تھی۔",
+    tr: "Ses perdesi ve ritim uyuyor – bir değiştirici işaret gereksizdi.",
+    ar: "طبقة النغمة والإيقاع متطابقان – كانت هناك علامة تحويل زائدة."
+  },
+  "Alle Takte stimmen in Tonhöhe und Rhythmus.": {
+    fr: "Toutes les mesures sont justes en hauteur et en rythme.",
+    es: "Todos los compases coinciden en altura y ritmo.",
+    it: "Tutte le battute corrispondono per altezza e ritmo.",
+    pl: "Wszystkie takty zgadzają się pod względem wysokości i rytmu.",
+    uk: "Усі такти збігаються за висотою та ритмом.",
+    ur: "تمام بارز سُر اور تال میں بالکل درست ہیں۔",
+    tr: "Tüm ölçüler ses perdesi ve ritim açısından uyuyor.",
+    ar: "جميع الموازير متطابقة في طبقة النغمة والإيقاع."
+  },
+  "Notenwert wählen und direkt ins System tippen.": {
+    fr: "Choisis une valeur rythmique et touche directement la portée.",
+    es: "Elige una figura rítmica y toca directamente en el pentagrama.",
+    it: "Scegli un valore ritmico e tocca direttamente sul pentagramma.",
+    pl: "Wybierz wartość nuty i stuknij bezpośrednio na pięciolinii.",
+    uk: "Обери тривалість ноти й торкнися прямо нотного стану.",
+    ur: "نوٹ ویلیو چنیں اور براہِ راست اسٹاف پر ٹیپ کریں۔",
+    tr: "Nota değerini seç ve doğrudan porteye dokun.",
+    ar: "اختر قيمة النغمة وانقر مباشرة على المدرج."
+  },
+  "Notenwerte, Pause und Haltebogen": {
+    fr: "Valeurs de notes, silence et liaison",
+    es: "Figuras, silencio y ligadura",
+    it: "Valori delle note, pausa e legatura",
+    pl: "Wartości nut, pauza i łuk",
+    uk: "Тривалості нот, пауза та ліга",
+    ur: "نوٹ ویلیوز، وقفہ اور ٹائی",
+    tr: "Nota değerleri, sus ve uzatma bağı",
+    ar: "قيم النغمات والسكتة والرباط الإيقاعي"
+  },
+  "Halbe Note wählen": {
+    fr: "Choisir la blanche",
+    es: "Elegir blanca",
+    it: "Scegli minima",
+    pl: "Wybierz półnutę",
+    uk: "Обрати половинну ноту",
+    ur: "ہاف نوٹ منتخب کریں",
+    tr: "İkilik nota seç",
+    ar: "اختر نغمة بيضاء"
+  },
+  "Viertelnote wählen": {
+    fr: "Choisir la noire",
+    es: "Elegir negra",
+    it: "Scegli semiminima",
+    pl: "Wybierz ćwierćnutę",
+    uk: "Обрати чвертну ноту",
+    ur: "کوارٹر نوٹ منتخب کریں",
+    tr: "Dörtlük nota seç",
+    ar: "اختر نغمة سوداء"
+  },
+  "Achtelnote wählen": {
+    fr: "Choisir la croche",
+    es: "Elegir corchea",
+    it: "Scegli croma",
+    pl: "Wybierz ósemkę",
+    uk: "Обрати восьму ноту",
+    ur: "آٹھواں نوٹ منتخب کریں",
+    tr: "Sekizlik nota seç",
+    ar: "اختر نغمة ذات سن"
+  },
+  "Note einfügen": {
+    fr: "Insérer une note",
+    es: "Insertar nota",
+    it: "Inserisci nota",
+    pl: "Wstaw nutę",
+    uk: "Вставити ноту",
+    ur: "نوٹ شامل کریں",
+    tr: "Nota ekle",
+    ar: "إدراج نغمة"
+  },
+  "Pause einfügen": {
+    fr: "Insérer un silence",
+    es: "Insertar silencio",
+    it: "Inserisci pausa",
+    pl: "Wstaw pauzę",
+    uk: "Вставити паузу",
+    ur: "وقفہ شامل کریں",
+    tr: "Sus ekle",
+    ar: "إدراج سكتة"
+  },
+  "Tonhöhe, Vorzeichen und Korrektur": {
+    fr: "Hauteur, altérations et correction",
+    es: "Altura, alteraciones y corrección",
+    it: "Altezza, alterazioni e correzione",
+    pl: "Wysokość, znaki chromatyczne i poprawka",
+    uk: "Висота, знаки альтерації та виправлення",
+    ur: "سُر، عارضی علامتیں اور تصحیح",
+    tr: "Ses perdesi, değiştirici işaretler ve düzeltme",
+    ar: "طبقة النغمة وعلامات التحويل والتعديل"
+  },
+  "Tonhöhe tiefer": {
+    fr: "Baisser la hauteur",
+    es: "Bajar altura",
+    it: "Abbassa altezza",
+    pl: "Obniż dźwięk",
+    uk: "Нижче за висотою",
+    ur: "سُر نیچے کریں",
+    tr: "Ses perdesini düşür",
+    ar: "خفض طبقة النغمة"
+  },
+  "Tonhöhe höher": {
+    fr: "Monter la hauteur",
+    es: "Subir altura",
+    it: "Alza altezza",
+    pl: "Podwyższ dźwięk",
+    uk: "Вище за висотою",
+    ur: "سُر اوپر کریں",
+    tr: "Ses perdesini yükselt",
+    ar: "رفع طبقة النغمة"
+  },
+  "Wähle zuerst den Notenwert und tippe dann die Tonhöhe ins Notensystem. Mit ↑/↓ und ♯/♭/♮ korrigierst du die letzte Note.": {
+    fr: "Choisis d’abord la valeur rythmique, puis touche la hauteur sur la portée. Avec ↑/↓ et ♯/♭/♮, tu corriges la dernière note.",
+    es: "Elige primero la figura rítmica y luego toca la altura en el pentagrama. Con ↑/↓ y ♯/♭/♮ ajustas la última nota.",
+    it: "Scegli prima il valore ritmico e poi tocca l’altezza sul pentagramma. Con ↑/↓ e ♯/♭/♮ correggi l’ultima nota.",
+    pl: "Najpierw wybierz wartość nuty, a potem stuknij wysokość na pięciolinii. Za pomocą ↑/↓ i ♯/♭/♮ poprawisz ostatnią nutę.",
+    uk: "Спочатку обери тривалість ноти, а потім торкнися висоти на нотному стані. Кнопками ↑/↓ і ♯/♭/♮ виправляй останню ноту.",
+    ur: "پہلے نوٹ ویلیو چنیں، پھر اسٹاف پر سُر ٹیپ کریں۔ ↑/↓ اور ♯/♭/♮ سے آخری نوٹ درست کریں۔",
+    tr: "Önce nota değerini seç, sonra ses perdesini porteye dokunarak gir. ↑/↓ ve ♯/♭/♮ ile son notayı düzeltebilirsin.",
+    ar: "اختر القيمة الزمنية أولًا، ثم انقر طبقة النغمة على المدرج. استخدم ↑/↓ و♯/♭/♮ لتعديل آخر نغمة."
+  },
+  "Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich. Fehler werden getrennt nach Rhythmus und Tonhöhe je Takt angezeigt.": {
+    fr: "Une altération s’applique à la même note dans la même octave jusqu’à la barre de mesure. Les erreurs s’affichent par mesure, séparément pour le rythme et la hauteur.",
+    es: "Una alteración se mantiene para la misma nota en la misma octava hasta la línea divisoria. Los errores se muestran por compás, separados por ritmo y altura.",
+    it: "Un’alterazione vale per la stessa nota nella stessa ottava fino alla stanghetta. Gli errori vengono mostrati per battuta, separati per ritmo e altezza.",
+    pl: "Znak przygodny obowiązuje dla tego samego dźwięku w tej samej oktawie aż do kreski taktowej. Błędy są pokazywane osobno dla rytmu i wysokości w każdym takcie.",
+    uk: "Знак альтерації діє для тієї самої ноти в тій самій октаві до тактової риски. Помилки показуються окремо за ритмом і висотою для кожного такту.",
+    ur: "عارضی علامت بار لائن تک اسی آکٹیو کے اسی سُر پر لاگو رہتی ہے۔ غلطیاں ہر بار کے لیے تال اور سُر کے لحاظ سے الگ دکھائی جاتی ہیں۔",
+    tr: "Bir değiştirici işaret, ölçü çizgisine kadar aynı oktavdaki aynı nota için geçerlidir. Hatalar her ölçüde ritim ve ses perdesi için ayrı ayrı gösterilir.",
+    ar: "تسري علامة التحويل على النغمة نفسها في الأوكتاف نفسه حتى خط المازورة. وتُعرض الأخطاء لكل مازورة بشكل منفصل للإيقاع وطبقة النغمة."
+  },
+  "Notiere Takt 1 (c'–d'–e' als Viertel, Viertel, Halbe) und Takt 2 (d'–c' als Halbe, Halbe). Dann drücke „Prüfen“.": {
+    fr: "Note la mesure 1 (Do4–Ré4–Mi4 en noire, noire, blanche) et la mesure 2 (Ré4–Do4 en blanche, blanche), puis appuie sur « Vérifier ».",
+    es: "Anota el compás 1 (Do4–Re4–Mi4 como negra, negra, blanca) y el compás 2 (Re4–Do4 como blanca, blanca). Luego pulsa «Comprobar».",
+    it: "Annota la battuta 1 (Do4–Re4–Mi4 come semiminima, semiminima, minima) e la battuta 2 (Re4–Do4 come minima, minima). Poi premi «Verifica».",
+    pl: "Zapisz takt 1 (c¹–d¹–e¹ jako ćwierćnuta, ćwierćnuta, półnuta) i takt 2 (d¹–c¹ jako półnuta, półnuta). Następnie naciśnij „Sprawdź”.",
+    uk: "Запиши такт 1 (C4–D4–E4 як чвертна, чвертна, половинна) і такт 2 (D4–C4 як половинна, половинна). Потім натисни «Перевірити».",
+    ur: "بار 1 (C4–D4–E4 بطور کوارٹر، کوارٹر، ہاف) اور بار 2 (D4–C4 بطور ہاف، ہاف) لکھیں۔ پھر ”جانچیں“ دبائیں۔",
+    tr: "1. ölçüyü (C4–D4–E4; dörtlük, dörtlük, ikilik) ve 2. ölçüyü (D4–C4; ikilik, ikilik) not al. Ardından “Kontrol et”e bas.",
+    ar: "دوّن المازورة 1 (C4–D4–E4 كسوداء، سوداء، بيضاء) والمازورة 2 (D4–C4 كبيضاء، بيضاء). ثم اضغط على «تحقّق»."
   }
 });

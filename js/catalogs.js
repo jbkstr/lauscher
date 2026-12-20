@@ -369,6 +369,18 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "notation-rhythm-entry": Object.freeze({
+    label: "Notation • Rhythmus notieren", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-melody-dictation": Object.freeze({
+    label: "Notation • Melodiediktat (frei)", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "notation-chord-build": Object.freeze({
     label: "Notation • Akkorde bilden", category: "notation", kind: "mix",
     levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,

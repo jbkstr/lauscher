@@ -782,7 +782,7 @@ function updateStageMascot(mood, options = null) {
 function isKeyboardAnswerExercise(ex = state.currentExercise) {
   const type = ex?.type;
   if (!type) return false;
-  return type === "solfege" || type === "melody" || (isNotationStaffMode(type) && !isNotationChordMode(type) && !isNotationIntervalMode(type) && !isNotationEntryMode(type));
+  return type === "solfege" || type === "melody" || (isNotationStaffMode(type) && !isNotationChordMode(type) && !isNotationIntervalMode(type) && !isNotationEntryMode(type) && !isNotationMelodyDictationMode(type));
 }
 
 /**
@@ -881,6 +881,8 @@ function resetCentralStage() {
     renderStageStreakUI();
     return;
   }
+  if (ex?.isRhythmEntry) return renderRhythmEntryStage(ex);
+  if (ex?.isMelodyDictation) return renderMelodyDictationStage(ex);
   if (ex?.isNotationEntry) return renderNotationBuildStage(ex);
   if (ex?.isIntervalReading) {
     document.getElementById("centralStageCard").classList.add("has-interval-question");

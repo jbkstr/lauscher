@@ -192,7 +192,31 @@
 
   function answerWrong(w) {
     const ex = w.__lauscherSmokeBridge.state?.currentExercise;
-    if (!ex || !ex.targetItem || !Array.isArray(ex.choices)) return false;
+    if (!ex || !ex.targetItem) return false;
+    if (ex.isRhythmEntry) {
+      // Alle Takte vollständig mit einem falschen Muster (nur Pausen) füllen und prüfen
+      ex.draftBars = ex.targetBars.map(() => {
+        const rest = [];
+        let rem = ex.barTicks;
+        while (rem >= 12) { rest.push({ kind: "rest", base: "quarter", dotted: false, tuplet: null, ticks: 12, tiedToNext: false }); rem -= 12; }
+        while (rem >= 6) { rest.push({ kind: "rest", base: "eighth", dotted: false, tuplet: null, ticks: 6, tiedToNext: false }); rem -= 6; }
+        return rest;
+      });
+      w.finishRhythmEntry(ex, false);
+      return true;
+    }
+    if (ex.isMelodyDictation) {
+      ex.draftBars = ex.targetBars.map(() => {
+        const rest = [];
+        let rem = ex.barTicks;
+        while (rem >= 12) { rest.push({ kind: "rest", base: "quarter", dotted: false, ticks: 12, tiedToNext: false, staffStep: null, sign: 0, accidental: null }); rem -= 12; }
+        while (rem >= 6) { rest.push({ kind: "rest", base: "eighth", dotted: false, ticks: 6, tiedToNext: false, staffStep: null, sign: 0, accidental: null }); rem -= 6; }
+        return rest;
+      });
+      w.finishMelodyDictation(ex, false);
+      return true;
+    }
+    if (!Array.isArray(ex.choices)) return false;
     if (ex.isNotationEntry) {
       w.changeNotationEntry(ex, ex.isMelodyEntry ? -4 : ex.targetItem.tones[0].staffStep, 0);
       w.finishNotationBuild(ex, false);

@@ -732,7 +732,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "notation-treble": "badge:treble", "notation-bass": "badge:bass", "notation-alto": "badge:alto",
     "notation-tenor": "badge:tenor", "notation-key-id": "badge:keysig",
     "notation-scales": "type-notes-even", "notation-meter": "type-meter",
-    "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3", "notation-melody-entry": "type-dictation",
+    "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3", "notation-melody-entry": "type-dictation", "notation-rhythm-entry": "type-notes-rhythm", "notation-melody-dictation": "type-dictation",
     "notation-intervals": "type-chord-read", "notation-build": "type-up", "notation-keys": "badge:keysig", "notation-symbols": "type-symbols"
   },
   warmup: {

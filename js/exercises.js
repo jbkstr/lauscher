@@ -1342,8 +1342,10 @@ function renderUI() {
   const isMelody = ex.type === "melody";
   const isNotation = isNotationMode(ex.type) || isPhraseListeningMode(ex.type);
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
+  const isNotationRhythmEntry = isNotationRhythmEntryMode(ex.type);
+  const isNotationMelodyDictation = isNotationMelodyDictationMode(ex.type);
   const isNotationChordChoice = isNotationChordMode(ex.type);
-  const isKeyboardMode = isSolfege || isMelody || (isNotationStaffMode(ex.type) && !isNotationChordChoice && !ex.isNotationEntry && !ex.isIntervalReading);
+  const isKeyboardMode = isSolfege || isMelody || (isNotationStaffMode(ex.type) && !isNotationChordChoice && !ex.isNotationEntry && !ex.isIntervalReading && !ex.isMelodyDictation);
   syncAnswerCueState();
   const isRhythmMeter = ex.type === "rhythm-meter";
   const isRhythmDict = ex.type === "rhythm-dictation";
@@ -1436,8 +1438,9 @@ function renderUI() {
   // Akkord-Arpeggien nutzen wie die übrigen Übungen den BPM-Chip mit ausklappbarem Regler;
   // gleichzeitige Akkorde & Umkehrungen haben keine Tempo-Auswahl.
   const isBlockChord = isBlockChordMode(ex.type);
+  const hideBpmBtn = isProd || isIntonation || isModes || (isNotation && !doesExerciseModeSupportBpm(ex.type)) || isBlockChord || isSingMatch || isMidiPlay;
   if (moduleBpmBtn) {
-    moduleBpmBtn.classList.toggle("hidden", isProd || isIntonation || isModes || isNotation || isBlockChord || isSingMatch || isMidiPlay);
+    moduleBpmBtn.classList.toggle("hidden", hideBpmBtn);
   }
   // Pille & Regler: „90 BPM“ oder „Tempo: Mittel“ (js/tempo-display.js)
   syncExerciseTempoUI(state.activeBpm);
@@ -1455,7 +1458,7 @@ function renderUI() {
     document.getElementById("inlineNotationPacePopover")?.classList.add("hidden");
     moduleNotationPaceBtn?.classList.remove("chip-open");
   }
-  if (isProd || isIntonation || isModes || isNotation || isBlockChord || isSingMatch || isMidiPlay) {
+  if (hideBpmBtn) {
     document.getElementById("inlineBpmPopover")?.classList.add("hidden");
     moduleBpmBtn?.classList.remove("chip-open");
   }
@@ -1511,16 +1514,23 @@ function renderUI() {
   const tonicRefRow = document.getElementById("tonicRefRow");
   const tonicRefBtn = document.getElementById("tonicRefBtn");
   const tonicRefLabel = document.getElementById("tonicRefLabel");
+  const showNotationRef = isNotationRhythmEntry || isNotationMelodyDictation;
   if (tonicRefRow) {
-    tonicRefRow.classList.toggle("hidden", isNotation);
+    tonicRefRow.classList.toggle("hidden", isNotation && !showNotationRef);
   }
   if (tonicRefBtn) {
-    tonicRefBtn.classList.toggle("hidden", isNotation);
+    tonicRefBtn.classList.toggle("hidden", isNotation && !showNotationRef);
     tonicRefBtn.classList.remove("click-muted");
     if (!isProdEqNoise) tonicRefBtn.classList.remove("btn-active");
   }
 
-  if (isRhythmMeter) {
+  if (isNotationRhythmEntry) {
+    if (tonicRefLabel) tonicRefLabel.textContent = tr("Metronom", "Metronome");
+    if (tonicRefBtn) tonicRefBtn.title = `${tr("Metronom", "Metronome")} · ${ex.meterKey}`;
+  } else if (isNotationMelodyDictation) {
+    if (tonicRefLabel) tonicRefLabel.textContent = tr("Tonika", "Tonic");
+    if (tonicRefBtn) tonicRefBtn.title = `${tr("Grundton anhören", "Hear tonic")} · ${ex.keyName}`;
+  } else if (isRhythmMeter) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Viertel-Puls", "Quarter Pulse");
     if (tonicRefBtn) tonicRefBtn.title = tr("1 Takt Viertelpuls im aktuellen Tempo anhören", "Hear 1 bar of quarter-note pulse at the current tempo");
   } else if (isRhythmDict) {
@@ -1587,10 +1597,13 @@ function renderUI() {
   // „🔊 Stufe nochmal“ / „Ton nochmal“ / „Schlag nochmal“ / „Nur anhören“
   const repeatBtn = document.getElementById("repeatToneBtn");
   if (repeatBtn) {
-    const showRepeat = isCadence || isSolfege || isMelody || isRhythmDict || isRhythmTap || isSingMatch;
+    const showRepeat = isCadence || isSolfege || isMelody || isRhythmDict || isRhythmTap || isSingMatch || isNotationRhythmEntry || isNotationMelodyDictation;
     repeatBtn.classList.toggle("hidden", !showRepeat);
     const repeatSpan = repeatBtn.querySelector("span");
-    if (ex.type === "cadence-ending") {
+    if (isNotationRhythmEntry || isNotationMelodyDictation) {
+      if (repeatSpan) repeatSpan.textContent = tr("Takt nochmal", "Replay bar");
+      repeatBtn.title = tr("Aktiven Takt nochmal anhören", "Replay the active bar");
+    } else if (ex.type === "cadence-ending") {
       if (repeatSpan) repeatSpan.textContent = tr("Schluss nochmal", "Replay Ending");
       repeatBtn.title = tr("Die letzten beiden Takte nochmal abspielen", "Replay the last two bars");
     } else if (isCadence) {
@@ -1617,7 +1630,9 @@ function renderUI() {
   if (skipBtn) {
     skipBtn.classList.remove("is-labeled");
     const skipHint = isNotation && !state.exam?.active
-      ? (isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type) || ex.isIntervalReading
+      ? (isNotationRhythmEntry || isNotationMelodyDictation
+          ? tr("Aktuelles Diktat überspringen", "Skip current dictation")
+          : isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type) || ex.isIntervalReading
           ? tr("Aktuelle Frage überspringen", "Skip current question")
           : (ex?.isChordReading
               ? tr("Aktuellen Akkord überspringen", "Skip current chord")
@@ -1977,6 +1992,8 @@ function renderUI() {
     barsGrid.innerHTML = `<div class="notation-staff-panel theory-staff" dir="ltr">${buildNotationTheorySVG(ex)}</div>`;
   } else if (isNotationSymbols) {
     renderNotationSymbolPromptPanel(ex, barsGrid);
+  } else if (isNotationRhythmEntry || isNotationMelodyDictation) {
+    // Rhythmuszeile / Melodiediktat wird im registrierten render-Hook aufgebaut.
   } else if (isNotation) {
     renderNotationStaffPanel(ex, Boolean(ex.notationDidShift), barsGrid);
     ex.notationDidShift = false;

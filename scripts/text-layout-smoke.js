@@ -331,6 +331,8 @@
       view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));
     }
     view("category:notation:melody-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-entry" }));
+    view("category:notation:rhythm-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-rhythm-entry" }));
+    view("category:notation:melody-dictation", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-dictation" }));
     view("category:notation:chord-build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-chord-build" }));
     view("category:notation:build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-build" }));
     view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));

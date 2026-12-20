@@ -339,6 +339,10 @@ function getTutorialMeta(groupId, ex) {
       };
     case "notation-melody-entry":
       return { title: melodyEntryTitle(), intro: melodyEntryHint(), listen: melodyEntryPrompt(), answerPrompt: melodyEntryHint };
+    case "notation-rhythm-entry":
+      return { title: rhythmEntryTitle(), intro: rhythmEntryHint(), listen: rhythmEntryPrompt(), answerPrompt: rhythmEntryHint };
+    case "notation-melody-dictation":
+      return { title: melodyDictationTitle(), intro: melodyDictationHint(), listen: melodyDictationPrompt(), answerPrompt: melodyDictationHint };
     case "notation-chord-build":
       return { title: chordEntryTitle(), intro: chordEntryHint(), listen: notationBuildPrompt(ex), answerPrompt: chordEntryHint };
     case "notation-build":

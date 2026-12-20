@@ -562,6 +562,8 @@ class AppState {
         "notation-grand":   tr("Doppelsystem", "Grand Staff"),
         "notation-chord-build": chordEntryTitle(),
         "notation-melody-entry": melodyEntryTitle(),
+        "notation-rhythm-entry": rhythmEntryTitle(),
+        "notation-melody-dictation": melodyDictationTitle(),
         "notation-chords":  tr("Akkorde lesen", "Chord Reading"),
         "notation-symbols": tr("Symbole & Spielanweisungen", "Symbols & Markings")
       };
@@ -574,7 +576,7 @@ class AppState {
       const clefText = isStaffInterval ? getLocalizedMixModeLabel(this.settings.mode)
         : clefNames[this.settings.mode] || tr("Violinschlüssel", "Treble Clef");
       const prefix = includeCategory ? `${tr("Notation", "Notation")}: ${clefText}` : clefText;
-      const keyMode = isSym ? "none" : normalizeNotationKeyMode(this.settings.notationKeyMode);
+      const keyMode = !isNotationStaffMode(this.settings.mode) ? "none" : normalizeNotationKeyMode(this.settings.notationKeyMode);
       const keyTag = keyMode !== "none" ? ` • ${getLocalizedExerciseNotationKeyLabel(this.settings.mode, lvl, keyMode, true)}` : "";
       const modeLvlLabel = getExerciseModeLevelLabel(this.settings.mode, lvl);
       const lvlText = modeLvlLabel

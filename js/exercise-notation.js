@@ -17,7 +17,7 @@ function getNotationLedgerLevelTag(ex) {
 function getNotationActiveKeyChipLabel(ex) {
   if (!ex) return getLocalizedNotationKeySigName("none", true);
   const sigId = normalizeNotationKeySigId(ex.keySignatureId || "none");
-  if (ex.isMelodyEntry) return ex.keyName;
+  if (ex.isMelodyEntry || ex.isMelodyDictation) return ex.keyName;
   if (sigId === "none") return getLocalizedNotationKeySigName("none", true);
   const name = getLocalizedNotationKeySigName(sigId, true);
   const badge = getLocalizedNotationKeySigBadge(sigId, false);
@@ -35,7 +35,7 @@ function renderInlineNotationKeyPopover() {
   const activeSig = ex && isNotationMode(ex.type) ? normalizeNotationKeySigId(ex.keySignatureId || "none") : "none";
   const showNextKeyBtn = Boolean(ex && isNotationMode(ex.type) && isNotationKeyPoolMode(activeKeyMode) && !state.exam?.active);
 
-  const minor = ex?.isMelodyEntry && ex.tonality === "minor";
+  const minor = (ex?.isMelodyEntry || ex?.isMelodyDictation) && ex.tonality === "minor";
   const poolBtns = [
     { id: "none",   label: minor ? notationKeyLabel("none", true) : tr("Ohne (C-Dur)", "None (C)") },
     { id: "easy",   label: tr("1–2 ♯/♭", "1–2 ♯/♭") },
@@ -101,6 +101,18 @@ function applyInlineNotationKeyMode(nextKeyMode) {
 function rotateNotationExerciseKeyNow() {
   const ex = state.currentExercise;
   if (!ex || !isNotationStaffMode(ex.type) || state.exam?.active) return;
+  if (ex.isMelodyDictation) {
+    cancelListenOnlyTimers();
+    stopPlayback();
+    const nextSig = resolveNotationKeySignatureId(ex.notationKeyMode, ex.keySignatureId);
+    state.currentExercise = createMelodyDictationExercise({
+      level: ex.level,
+      keySignatureId: nextSig,
+      notationKeyMode: ex.notationKeyMode
+    });
+    renderUI();
+    return;
+  }
   if (ex.isIntervalReading || ex.isNotationEntry) {
     if (ex.chordAdvanceLock) return;
     cancelListenOnlyTimers();
@@ -181,7 +193,7 @@ function syncNotationPaceUI() {
 function syncNotationPaceVisibility(ex = state.currentExercise) {
   const paceBtn = document.getElementById("moduleNotationPaceBtn");
   if (!paceBtn) return false;
-  const show = Boolean(ex) && isNotationStaffMode(ex.type) && Boolean(state.listenOnly?.active);
+  const show = Boolean(ex) && isNotationStaffMode(ex.type) && !ex.isMelodyDictation && Boolean(state.listenOnly?.active);
   const changed = paceBtn.classList.contains("hidden") === show;
   paceBtn.classList.toggle("hidden", !show);
   if (!show) {
@@ -201,6 +213,13 @@ function setNotationListenOnlyPace(nextVal) {
 
 function syncNotationHeaderUI(ex = state.currentExercise) {
   if (!ex || !isNotationMode(ex.type)) return;
+  if (isNotationRhythmEntryMode(ex.type)) return;
+  if (isNotationMelodyDictationMode(ex.type)) {
+    const moduleNotationKeyBtn = document.getElementById("moduleNotationKeyBtn");
+    if (moduleNotationKeyBtn) moduleNotationKeyBtn.textContent = getNotationActiveKeyChipLabel(ex);
+    renderInlineNotationKeyPopover();
+    return;
+  }
   if (isNotationTheoryMode(ex.type)) {
     document.getElementById("moduleTitleText").textContent = ex.type === "notation-key-id"
       ? getLocalizedNotationClefName(ex.baseClefId)
@@ -1025,6 +1044,8 @@ function skipNotationSymbol() {
 
 function skipNotationNote() {
   const ex = state.currentExercise;
+  if (ex?.isRhythmEntry) return skipRhythmEntry();
+  if (ex?.isMelodyDictation) return skipMelodyDictation();
   if (ex?.isNotationEntry) return finishNotationBuild(ex, true);
   if (ex?.isNotationSymbols) {
     skipNotationSymbol();

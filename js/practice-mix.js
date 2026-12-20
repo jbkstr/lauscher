@@ -742,6 +742,7 @@ function completePracticeMix() {
   clearTimeout(_practiceMixNotationTimer);
   stopPracticeMixTicker();
   r.active = false;
+  _practiceMixSuppressPlayOnce = false;
   _practiceMixLastEndedAt = Date.now();
   restorePracticeMixSettings(r);
   if (r.done > 0 && typeof ensureProfileAchievements === "function" && typeof addPracticeDay === "function") {
@@ -762,10 +763,12 @@ function completePracticeMix() {
 function endPracticeMix({ reason = "left" } = {}) {
   const r = state?.practiceMix;
   if (!r?.active) return;
+  _practiceMixSuppressPlayOnce = false;
   clearTimeout(_practiceMixFinishTimer);
   clearTimeout(_practiceMixNotationTimer);
   stopPracticeMixTicker();
   r.active = false;
+  _practiceMixSuppressPlayOnce = false;
   _practiceMixLastEndedAt = Date.now();
   restorePracticeMixSettings(r);
   state.practiceMix = null;

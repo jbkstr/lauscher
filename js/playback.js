@@ -1689,6 +1689,14 @@ async function repeatSolfegeTargetTone() {
     await repeatRhythmDictationBeat(ex.rhythmStep);
     return;
   }
+  if (ex.type === "notation-rhythm-entry") {
+    playRhythmEntrySingleBar();
+    return;
+  }
+  if (ex.type === "notation-melody-dictation") {
+    playMelodyDictationSingleBar();
+    return;
+  }
   if (ex.type === "rhythm-tap") {
     await playRhythmTapDemoOnly();
     return;
@@ -1753,7 +1761,8 @@ function isCurrentExerciseSolved(ex = state.currentExercise) {
     state.solfegeAnswered ||
     state.melodyCompleted ||
     state.rhythmDictationCompleted ||
-    ex.tapEvaluated
+    ex.tapEvaluated ||
+    Boolean(ex.entryResult)
   );
 }
 

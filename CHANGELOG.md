@@ -2,9 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.56.0-beta (Build 75) – 2026-12-20
 
 **Added**
+- Notate free melody dictations (pitch and rhythm together) bar by bar on the staff across five levels in major and harmonic minor (2/4–4/4, 3/4, 6/8 and raised leading tones), with bar-scoped accidentals, ties, undo, split rhythm/pitch feedback per bar and guided playback.
+- Notate free rhythm dictations bar by bar on a single-line rhythm staff across five levels (2/4, 3/4, 6/8, 4/4 with 16ths/triplets, and 4/4 without rests), with dotted values, ties, undo, equivalent-rhythm grading and guided bar-by-bar playback.
 - Fill in missing pitches on the staff in five levels of major and harmonic minor melodies, with optional practice in the intermediate and advanced Theory & Ear paths.
 
 ## 0.55.0-beta (Build 74) – 2026-12-19

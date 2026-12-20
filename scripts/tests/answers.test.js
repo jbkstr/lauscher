@@ -137,6 +137,44 @@ module.exports = (t) => {
       };
       return { name: type, correct: () => submit(ex.targetItem.tones[1]), wrong: () => submit(ex.targetItem.tones[0]) };
     }
+    if (ex.isRhythmEntry) {
+      return {
+        name: type,
+        async correct() {
+          ex.draftBars = sb.cloneRhythmBars(ex.targetBars);
+          sb.finishRhythmEntry(ex, false);
+        },
+        async wrong() {
+          ex.draftBars = ex.targetBars.map(() => {
+            const rest = [];
+            let rem = ex.barTicks;
+            while (rem >= 12) { rest.push({ kind: "rest", base: "quarter", dotted: false, tuplet: null, ticks: 12, tiedToNext: false }); rem -= 12; }
+            while (rem >= 6) { rest.push({ kind: "rest", base: "eighth", dotted: false, tuplet: null, ticks: 6, tiedToNext: false }); rem -= 6; }
+            return rest;
+          });
+          sb.finishRhythmEntry(ex, false);
+        },
+      };
+    }
+    if (ex.isMelodyDictation) {
+      return {
+        name: type,
+        async correct() {
+          ex.draftBars = sb.cloneMelodyDictBars(ex.targetBars);
+          sb.finishMelodyDictation(ex, false);
+        },
+        async wrong() {
+          ex.draftBars = ex.targetBars.map(() => {
+            const rest = [];
+            let rem = ex.barTicks;
+            while (rem >= 12) { rest.push({ kind: "rest", base: "quarter", dotted: false, ticks: 12, tiedToNext: false, staffStep: null, sign: 0, accidental: null }); rem -= 12; }
+            while (rem >= 6) { rest.push({ kind: "rest", base: "eighth", dotted: false, ticks: 6, tiedToNext: false, staffStep: null, sign: 0, accidental: null }); rem -= 6; }
+            return rest;
+          });
+          sb.finishMelodyDictation(ex, false);
+        },
+      };
+    }
     if (ex.isChordReading || ex.isIntervalReading) {
       return {
         name: type,

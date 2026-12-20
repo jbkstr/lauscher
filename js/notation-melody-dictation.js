@@ -1,0 +1,1702 @@
+/**
+ * Lauscher • Freies Melodiediktat (Tonhöhe + Dauer gemeinsam, Dur & harmonisch Moll, C1d-2).
+ * Verbindet die freie taktweise Dauereingabe im 12er-Tick-Raster (C1d-1) mit der Noteneingabe
+ * und Takt-Vorzeichenregel aus C1c (resolveMelodyEntryNotes).
+ */
+"use strict";
+
+const MELODY_DICT_MODE_ID = "notation-melody-dictation";
+
+const MELODY_DICT_BASE_TICKS = Object.freeze({
+  half: 24,
+  quarter: 12,
+  eighth: 6
+});
+
+const MELODY_DICT_METERS = Object.freeze({
+  "3/4": Object.freeze({ meterKey: "3/4", beatsPerBar: 3, ticksPerBeat: 12, barTicks: 36 }),
+  "4/4": Object.freeze({ meterKey: "4/4", beatsPerBar: 4, ticksPerBeat: 12, barTicks: 48 }),
+  "6/8": Object.freeze({ meterKey: "6/8", beatsPerBar: 2, ticksPerBeat: 18, barTicks: 36 })
+});
+
+const MELODY_DICT_LEVEL_CONFIGS = Object.freeze({
+  1: Object.freeze({
+    barCount: 2,
+    meters: Object.freeze(["4/4"]),
+    minor: false,
+    patternsByMeter: Object.freeze({
+      "4/4": Object.freeze([
+        Object.freeze({ id: "md1_44_qqh",   tokens: Object.freeze(["q", "q", "h"]) }),
+        Object.freeze({ id: "md1_44_hqq",   tokens: Object.freeze(["h", "q", "q"]) }),
+        Object.freeze({ id: "md1_44_qeeh",  tokens: Object.freeze(["q", "e", "e", "h"]) }),
+        Object.freeze({ id: "md1_44_heeq",  tokens: Object.freeze(["h", "e", "e", "q"]) }),
+        Object.freeze({ id: "md1_44_qqqq",  tokens: Object.freeze(["q", "q", "q", "q"]) }),
+        Object.freeze({ id: "md1_44_eeqh",  tokens: Object.freeze(["e", "e", "q", "h"]) })
+      ])
+    }),
+    endingByMeter: Object.freeze({
+      "4/4": Object.freeze([
+        Object.freeze({ id: "md1_44_end_qqh", tokens: Object.freeze(["q", "q", "h"]) }),
+        Object.freeze({ id: "md1_44_end_hh",  tokens: Object.freeze(["h", "h"]) }),
+        Object.freeze({ id: "md1_44_end_eeqh", tokens: Object.freeze(["e", "e", "q", "h"]) })
+      ])
+    })
+  }),
+  2: Object.freeze({
+    barCount: 2,
+    meters: Object.freeze(["3/4"]),
+    minor: false,
+    patternsByMeter: Object.freeze({
+      "3/4": Object.freeze([
+        Object.freeze({ id: "md2_34_hq",    tokens: Object.freeze(["h", "q"]) }),
+        Object.freeze({ id: "md2_34_qh",    tokens: Object.freeze(["q", "h"]) }),
+        Object.freeze({ id: "md2_34_dqeq",  tokens: Object.freeze(["dq", "e", "q"]) }),
+        Object.freeze({ id: "md2_34_qqq",   tokens: Object.freeze(["q", "q", "q"]) }),
+        Object.freeze({ id: "md2_34_qeeq",  tokens: Object.freeze(["q", "e", "e", "q"]) })
+      ])
+    }),
+    endingByMeter: Object.freeze({
+      "3/4": Object.freeze([
+        Object.freeze({ id: "md2_34_end_dh",   tokens: Object.freeze(["dh"]) }),
+        Object.freeze({ id: "md2_34_end_qh",   tokens: Object.freeze(["q", "h"]) }),
+        Object.freeze({ id: "md2_34_end_dqeq", tokens: Object.freeze(["dq", "e", "q"]) })
+      ])
+    })
+  }),
+  3: Object.freeze({
+    barCount: 4,
+    meters: Object.freeze(["4/4"]),
+    minor: false,
+    patternsByMeter: Object.freeze({
+      "4/4": Object.freeze([
+        Object.freeze({ id: "md3_44_dqeh",   tokens: Object.freeze(["dq", "e", "h"]) }),
+        Object.freeze({ id: "md3_44_qeeqq",  tokens: Object.freeze(["q", "e", "e", "q", "q"]) }),
+        Object.freeze({ id: "md3_44_hqq",    tokens: Object.freeze(["h", "q", "q"]) }),
+        Object.freeze({ id: "md3_44_qrqeeq", tokens: Object.freeze(["q", "rq", "e", "e", "q"]) }),
+        Object.freeze({ id: "md3_44_dqeqrq", tokens: Object.freeze(["dq", "e", "q", "rq"]) }),
+        Object.freeze({ id: "md3_44_qe_eh",  tokens: Object.freeze(["q", "e~", "e", "h"]) }),
+        Object.freeze({ id: "md3_44_qeeqre", tokens: Object.freeze(["q", "e", "e", "q", "re", "e"]) })
+      ])
+    }),
+    endingByMeter: Object.freeze({
+      "4/4": Object.freeze([
+        Object.freeze({ id: "md3_44_end_qqh",  tokens: Object.freeze(["q", "q", "h"]) }),
+        Object.freeze({ id: "md3_44_end_dqeh", tokens: Object.freeze(["dq", "e", "h"]) }),
+        Object.freeze({ id: "md3_44_end_hh",   tokens: Object.freeze(["h", "h"]) })
+      ])
+    })
+  }),
+  4: Object.freeze({
+    barCount: 4,
+    meters: Object.freeze(["6/8"]),
+    minor: false,
+    patternsByMeter: Object.freeze({
+      "6/8": Object.freeze([
+        Object.freeze({ id: "md4_68_dqdq",   tokens: Object.freeze(["dq", "dq"]) }),
+        Object.freeze({ id: "md4_68_eeedq",  tokens: Object.freeze(["e", "e", "e", "dq"]) }),
+        Object.freeze({ id: "md4_68_dqqe",   tokens: Object.freeze(["dq", "q", "e"]) }),
+        Object.freeze({ id: "md4_68_qedq",   tokens: Object.freeze(["q", "e", "dq"]) }),
+        Object.freeze({ id: "md4_68_qeeee",  tokens: Object.freeze(["q", "e", "e", "e", "e"]) }),
+        Object.freeze({ id: "md4_68_qredq",  tokens: Object.freeze(["q", "re", "dq"]) }),
+        Object.freeze({ id: "md4_68_dqqre",  tokens: Object.freeze(["dq", "q", "re"]) })
+      ])
+    }),
+    endingByMeter: Object.freeze({
+      "6/8": Object.freeze([
+        Object.freeze({ id: "md4_68_end_dqdq",  tokens: Object.freeze(["dq", "dq"]) }),
+        Object.freeze({ id: "md4_68_end_qedq",  tokens: Object.freeze(["q", "e", "dq"]) }),
+        Object.freeze({ id: "md4_68_end_eeedq", tokens: Object.freeze(["e", "e", "e", "dq"]) })
+      ])
+    })
+  }),
+  5: Object.freeze({
+    barCount: 4,
+    meters: Object.freeze(["4/4", "3/4", "6/8"]),
+    minor: true,
+    patternsByMeter: Object.freeze({
+      "4/4": Object.freeze([
+        Object.freeze({ id: "md5_44_dqeh",   tokens: Object.freeze(["dq", "e", "h"]) }),
+        Object.freeze({ id: "md5_44_qeeqq",  tokens: Object.freeze(["q", "e", "e", "q", "q"]) }),
+        Object.freeze({ id: "md5_44_hqq",    tokens: Object.freeze(["h", "q", "q"]) }),
+        Object.freeze({ id: "md5_44_qrqqq",  tokens: Object.freeze(["q", "rq", "q", "q"]) }),
+        Object.freeze({ id: "md5_44_qe_eh",  tokens: Object.freeze(["q", "e~", "e", "h"]) })
+      ]),
+      "3/4": Object.freeze([
+        Object.freeze({ id: "md5_34_hq",     tokens: Object.freeze(["h", "q"]) }),
+        Object.freeze({ id: "md5_34_dqeq",   tokens: Object.freeze(["dq", "e", "q"]) }),
+        Object.freeze({ id: "md5_34_qqq",    tokens: Object.freeze(["q", "q", "q"]) }),
+        Object.freeze({ id: "md5_34_qeeq",   tokens: Object.freeze(["q", "e", "e", "q"]) })
+      ]),
+      "6/8": Object.freeze([
+        Object.freeze({ id: "md5_68_eeedq",  tokens: Object.freeze(["e", "e", "e", "dq"]) }),
+        Object.freeze({ id: "md5_68_qedq",   tokens: Object.freeze(["q", "e", "dq"]) }),
+        Object.freeze({ id: "md5_68_dqqe",   tokens: Object.freeze(["dq", "q", "e"]) }),
+        Object.freeze({ id: "md5_68_dqdq",   tokens: Object.freeze(["dq", "dq"]) })
+      ])
+    }),
+    endingByMeter: Object.freeze({
+      "4/4": Object.freeze([
+        Object.freeze({ id: "md5_44_end_qqh",  tokens: Object.freeze(["q", "q", "h"]) }),
+        Object.freeze({ id: "md5_44_end_dqeh", tokens: Object.freeze(["dq", "e", "h"]) })
+      ]),
+      "3/4": Object.freeze([
+        Object.freeze({ id: "md5_34_end_qh",   tokens: Object.freeze(["q", "h"]) }),
+        Object.freeze({ id: "md5_34_end_dqeq", tokens: Object.freeze(["dq", "e", "q"]) })
+      ]),
+      "6/8": Object.freeze([
+        Object.freeze({ id: "md5_68_end_qedq",  tokens: Object.freeze(["q", "e", "dq"]) }),
+        Object.freeze({ id: "md5_68_end_eeedq", tokens: Object.freeze(["e", "e", "e", "dq"]) })
+      ])
+    })
+  })
+});
+
+function melodyDictationTitle() {
+  return tr("Melodiediktat (frei)", "Free melody dictation");
+}
+
+function melodyDictationPrompt() {
+  return tr("Höre die Melodie und notiere Tonhöhe und Rhythmus Takt für Takt.", "Listen and notate pitch and rhythm bar by bar.");
+}
+
+function melodyDictationHint() {
+  return tr(
+    "Wähle den Notenwert und tippe die Tonhöhe ins Notensystem – frei je Takt, mit Pausen, Punktierung, Haltebögen und Vorzeichen.",
+    "Pick a note value and tap the pitch on the staff — bar by bar, with rests, dots, ties and accidentals."
+  );
+}
+
+function isMelodyDictationMinorLevel(level) {
+  return Number(level) === 5;
+}
+
+function melodyDictationLevelLabel(level) {
+  switch (Number(level)) {
+    case 1: return tr("Dur · 2 Takte · 4/4", "Major · 2 bars · 4/4");
+    case 2: return tr("Dur · 2 Takte · 3/4", "Major · 2 bars · 3/4");
+    case 3: return tr("Dur · 4 Takte · 4/4", "Major · 4 bars · 4/4");
+    case 4: return tr("Dur · 4 Takte · 6/8", "Major · 4 bars · 6/8");
+    case 5: return tr("Harmonisch Moll · 4 Takte", "Harmonic minor · 4 bars");
+    default: return tr("Dur · 2 Takte · 4/4", "Major · 2 bars · 4/4");
+  }
+}
+
+function melodyDictationLevelSub(level) {
+  switch (Number(level)) {
+    case 1: return tr("Halbe, Viertel & Achtel in Dur", "Half, quarter & eighth notes in major");
+    case 2: return tr("Dreiertakt mit Punktierungen", "Triple meter with dotted values");
+    case 3: return tr("Vier Takte mit Pausen, Punktierung & Bindung", "Four bars with rests, dots & ties");
+    case 4: return tr("Zusammengesetzter 6/8-Takt in Dur", "Compound 6/8 meter in major");
+    case 5: return tr("4/4, 3/4 & 6/8 mit erhöhtem Leitton", "4/4, 3/4 & 6/8 with raised leading tone");
+    default: return "";
+  }
+}
+
+function melodyDictationNeedsDoubleSharp(ex) {
+  return Boolean(ex && ex.tonality === "minor" && ["B", "F#"].includes(ex.keySignatureId));
+}
+
+function cloneMelodyDictBar(events) {
+  return Array.from(events || [], ev => ({
+    kind: ev.kind === "rest" ? "rest" : "note",
+    base: ev.base,
+    dotted: Boolean(ev.dotted),
+    ticks: Number(ev.ticks) || 0,
+    tiedToNext: ev.kind === "note" && Boolean(ev.tiedToNext),
+    staffStep: ev.kind === "note" && ev.staffStep != null ? Number(ev.staffStep) : null,
+    sign: ev.kind === "note" ? (ev.sign ?? 0) : 0,
+    accidental: ev.accidental != null ? Number(ev.accidental) : null
+  }));
+}
+
+function cloneMelodyDictBars(bars) {
+  return Array.from(bars || [], cloneMelodyDictBar);
+}
+
+// =====================================================================
+// Takt-Vorzeichenregel (auf Basis von C1c) & Reine Bewertungsfunktion
+// =====================================================================
+
+/**
+ * Löst alle Noten eines Takts mit der taktgebundenen Vorzeichenregel (Oktave + Taktstrich) auf.
+ * Im draftMode werden die vom Nutzer gesetzten Zeichen (`ev.sign`) angewendet;
+ * im Zielmodus (`draftMode = false`) werden objektiv nötige Vorzeichen aus `ev.accidental` bestimmt.
+ */
+function resolveMelodyDictationBar(sig, barEvents, { clefId = "treble", draftMode = true } = {}) {
+  const alterations = new Map();
+  return Array.from(barEvents || []).map(ev => {
+    if (ev.kind === "rest") {
+      return { ...ev, note: null, redundantAccidental: false };
+    }
+    const step = Number(ev.staffStep);
+    const baseNote = getNotationNoteFromStaffStep(clefId, step, 0, sig);
+    const prior = alterations.has(step) ? alterations.get(step) : baseNote.keySigAccidental;
+    let acc;
+    let shown;
+    let redundantAccidental = false;
+    if (draftMode) {
+      const s = ev.sign ?? 0;
+      acc = s === "nat" ? 0 : s === "double-sharp" ? 2 : (s || prior);
+      shown = s;
+      // Warnvorzeichen: Zeichen wurde explizit gesetzt, obwohl der Ton schon diesen Wert hatte.
+      if (s !== 0 && acc === prior) redundantAccidental = true;
+    } else {
+      acc = ev.accidental != null ? Number(ev.accidental) : prior;
+      shown = acc === prior ? 0 : acc === 2 ? "double-sharp" : (acc || "nat");
+    }
+    alterations.set(step, acc);
+    const note = getNotationNoteFromStaffStep(clefId, step, acc, sig, shown);
+    return { ...ev, note, redundantAccidental };
+  });
+}
+
+function resolveMelodyDictationBars(sig, bars, options = {}) {
+  return Array.from(bars || [], bar => resolveMelodyDictationBar(sig, bar, options));
+}
+
+/**
+ * Wandelt einen aufgelösten Melodietakt in klangliche Zeitspannen [start, end) mit Tonhöhe um.
+ * Haltebögen verlängern die vorherige Note ohne neuen Anschlag, sofern die Folgenote dieselbe
+ * Tonhöhe (`midi` und `staffStep`) trägt. Pausen brechen Bindungen sauber ab.
+ */
+function melodyBarToSoundSpans(resolvedEvents) {
+  const spans = [];
+  let cursor = 0;
+  let tiedFromPrev = false;
+  for (const ev of Array.from(resolvedEvents || [])) {
+    const dur = Number(ev?.ticks) || 0;
+    if (ev?.kind === "note" && ev.note) {
+      const prev = spans[spans.length - 1];
+      if (tiedFromPrev && prev && prev.midi === ev.note.midi && prev.staffStep === ev.note.staffStep) {
+        prev.end += dur;
+        if (ev.redundantAccidental) prev.redundantAccidental = true;
+      } else {
+        spans.push({
+          start: cursor,
+          end: cursor + dur,
+          midi: ev.note.midi,
+          staffStep: ev.note.staffStep,
+          accidental: ev.note.accidental,
+          shownAccidental: ev.note.shownAccidental,
+          noteName: ev.note.noteName,
+          displayName: ev.note.displayName,
+          redundantAccidental: Boolean(ev.redundantAccidental)
+        });
+      }
+      tiedFromPrev = Boolean(ev.tiedToNext);
+    } else {
+      tiedFromPrev = false;
+    }
+    cursor += dur;
+  }
+  return { spans, totalTicks: cursor };
+}
+
+/**
+ * Reine Bewertungsfunktion für das freie Melodiediktat (Tonhöhe + Dauer gemeinsam).
+ * 1. Prüft zuerst taktweise Unter-/Überfüllung als Eingabeproblem ohne Fehlwertung.
+ * 2. Vergleicht jeden Takt isoliert nach klanglicher Zeitachse (Rhythmus) und Tonhöhe/Vorzeichen.
+ *    Liefert lokale Hinweise pro Takt (`rhythmOk`, `pitchOk`, `pitchDetail`, `redundant`).
+ */
+function evaluateMelodyDictation(sig, targetBars, draftBars, barTicks, clefId = "treble") {
+  const count = targetBars?.length || 0;
+  const invalidBars = [];
+  for (let i = 0; i < count; i++) {
+    const draft = Array.from(draftBars?.[i] || []);
+    const total = getRhythmBarTotalTicks(draft);
+    if (total < barTicks) {
+      invalidBars.push({ bar: i, kind: "underfull", currentTicks: total, barTicks });
+    } else if (total > barTicks) {
+      invalidBars.push({ bar: i, kind: "overfull", currentTicks: total, barTicks });
+    }
+  }
+  if (invalidBars.length > 0) {
+    return {
+      status: "invalid",
+      invalidBars,
+      firstInvalidBar: invalidBars[0].bar,
+      wrongBars: [],
+      barDetails: Array.from({ length: count }, (_, i) => {
+        const inv = invalidBars.find(item => item.bar === i);
+        return { ok: false, invalidKind: inv ? inv.kind : null, rhythmOk: !inv, pitchOk: !inv, pitchDetail: "", redundant: false };
+      })
+    };
+  }
+
+  const wrongBars = [];
+  const barDetails = [];
+  let anyRedundant = false;
+
+  for (let i = 0; i < count; i++) {
+    const resolvedTarget = resolveMelodyDictationBar(sig, targetBars[i], { clefId, draftMode: false });
+    const resolvedDraft = resolveMelodyDictationBar(sig, draftBars[i], { clefId, draftMode: true });
+    const tSpans = melodyBarToSoundSpans(resolvedTarget).spans;
+    const dSpans = melodyBarToSoundSpans(resolvedDraft).spans;
+
+    const rhythmOk = tSpans.length === dSpans.length && tSpans.every((ts, k) =>
+      ts.start === dSpans[k].start && ts.end === dSpans[k].end
+    );
+
+    let pitchOk = true;
+    let pitchDetail = "";
+    let redundant = false;
+
+    if (rhythmOk) {
+      for (let k = 0; k < tSpans.length; k++) {
+        const ts = tSpans[k];
+        const ds = dSpans[k];
+        if (ds.midi !== ts.midi) {
+          pitchOk = false;
+          if (ds.staffStep === ts.staffStep) pitchDetail = "accidental";
+          else pitchDetail = ds.staffStep < ts.staffStep ? "too-low" : "too-high";
+          break;
+        }
+        if (ds.staffStep !== ts.staffStep) {
+          pitchOk = false;
+          pitchDetail = "enharmonic";
+          break;
+        }
+        if (ds.redundantAccidental) redundant = true;
+      }
+      // Auch bei gebundenen Folgegliedern auf überflüssiges Zeichen prüfen
+      if (pitchOk && resolvedDraft.some(ev => ev.kind === "note" && ev.redundantAccidental)) {
+        redundant = true;
+      }
+    } else {
+      // Grober Tonhöhenvergleich, damit bei kombiniertem Fehler „Rhythmus und Tonhöhe prüfen“ erscheint
+      const samePitchSeq = tSpans.length === dSpans.length
+        && tSpans.every((ts, k) => ts.midi === dSpans[k].midi && ts.staffStep === dSpans[k].staffStep);
+      if (!samePitchSeq) {
+        pitchOk = false;
+        pitchDetail = "pitch";
+      }
+    }
+
+    const ok = rhythmOk && pitchOk;
+    if (!ok) wrongBars.push(i);
+    else if (redundant) anyRedundant = true;
+    barDetails.push({ ok, invalidKind: null, rhythmOk, pitchOk, pitchDetail, redundant: ok && redundant });
+  }
+
+  return {
+    status: wrongBars.length === 0 ? (anyRedundant ? "redundant" : "correct") : "wrong",
+    invalidBars: [],
+    firstInvalidBar: null,
+    wrongBars,
+    barDetails
+  };
+}
+
+// =====================================================================
+// Aufgaben-Generator (nutzt C1c-Spelling & resolveMelodyEntryNotes)
+// =====================================================================
+
+function buildMelodyDictationTargetBars(sig, meterKey, patternList, degrees, minor) {
+  const tonic = notationKeyTonic(sig, minor);
+  const scale = getSolfegeScaleSteps(minor ? "minor" : "major", minor ? "harmonic-minor" : "major");
+  // Zuerst alle Events aus den Mustern parsen und den Klang-Anschlägen (ohne gebundene Folgenoten) Stufen zuweisen
+  const rawBars = patternList.map(p => parseRhythmPatternTokens(p.tokens));
+  const timeline = [];
+  const pitches = [];
+  let degIdx = 0;
+
+  rawBars.forEach((bar, barIdx) => {
+    let tiedFromPrev = false;
+    let lastPitch = null;
+    bar.forEach((ev, evIdx) => {
+      if (ev.kind === "note") {
+        let pitch;
+        if (tiedFromPrev && lastPitch) {
+          pitch = lastPitch;
+        } else {
+          const d = degrees[Math.min(degIdx, degrees.length - 1)];
+          degIdx++;
+          pitch = spellMelodyPitch(tonic.midi + scale[d].semitones, d, { keySig: sig, tonicLetter: tonic.letter });
+        }
+        timeline.push({ bar: barIdx, evIdx, gap: -1 });
+        pitches.push(pitch);
+        lastPitch = pitch;
+        tiedFromPrev = Boolean(ev.tiedToNext);
+      } else {
+        tiedFromPrev = false;
+        lastPitch = null;
+      }
+    });
+  });
+
+  // Takt-Vorzeichenregel zentral über C1c-Funktion resolveMelodyEntryNotes berechnen
+  const resolvedNotes = resolveMelodyEntryNotes(sig, timeline, pitches);
+  let notePtr = 0;
+  return rawBars.map(bar => bar.map(ev => {
+    if (ev.kind === "rest") {
+      return { kind: "rest", base: ev.base, dotted: ev.dotted, ticks: ev.ticks, tiedToNext: false, staffStep: null, sign: 0, accidental: null };
+    }
+    const n = resolvedNotes[notePtr++];
+    return {
+      kind: "note",
+      base: ev.base,
+      dotted: ev.dotted,
+      ticks: ev.ticks,
+      tiedToNext: ev.tiedToNext,
+      staffStep: n.staffStep,
+      sign: n.shownAccidental,
+      accidental: n.accidental
+    };
+  }));
+}
+
+function pickMelodyDictationExerciseData(level, keySignatureId, preferredMeter = null) {
+  const lvl = Math.max(1, Math.min(5, parseInt(level, 10) || 1));
+  const cfg = MELODY_DICT_LEVEL_CONFIGS[lvl];
+  const minor = cfg.minor;
+  const sig = normalizeNotationKeySigId(keySignatureId || "none");
+  const meterKey = preferredMeter && cfg.patternsByMeter[preferredMeter]
+    ? preferredMeter
+    : cfg.meters[Math.floor(Math.random() * cfg.meters.length)];
+  const meter = MELODY_DICT_METERS[meterKey];
+  const pool = cfg.patternsByMeter[meterKey];
+  const endings = cfg.endingByMeter[meterKey];
+
+  const chosen = [];
+  for (let i = 0; i < cfg.barCount; i++) {
+    const list = i === cfg.barCount - 1 ? endings : pool;
+    const prevId = i > 0 ? chosen[i - 1].id : null;
+    const eligible = list.filter(p => p.id !== prevId);
+    const src = eligible.length ? eligible : list;
+    chosen.push(src[Math.floor(Math.random() * src.length)]);
+  }
+
+  // Anzahl neuer Ton-Anschläge (gebundene Folgenoten wiederholen ihre Vorgängernote)
+  let attackCount = 0;
+  for (const pat of chosen) {
+    const events = parseRhythmPatternTokens(pat.tokens);
+    let tied = false;
+    for (const ev of events) {
+      if (ev.kind === "note") {
+        if (!tied) attackCount++;
+        tied = Boolean(ev.tiedToNext);
+      } else {
+        tied = false;
+      }
+    }
+  }
+
+  const scalePool = getSolfegeScaleSteps(minor ? "minor" : "major", minor ? "harmonic-minor" : "major");
+  const degrees = generateLongMelodySteps(scalePool, Math.max(3, attackCount), false)
+    .map(e => MELODY_DEGREE_INDEX[e.step.key]);
+
+  if (minor) {
+    // Harmonisch Moll: erhöhten Leitton (7. Stufe = Index 6) zuverlässig einbauen (Kadenzwendung zum Grundton)
+    if (!degrees.includes(6)) {
+      if (degrees.length >= 3) degrees.splice(-3, 3, 4, 6, 7);
+      else degrees[Math.max(0, degrees.length - 2)] = 6;
+    }
+  }
+
+  const targetBars = buildMelodyDictationTargetBars(sig, meterKey, chosen, degrees, minor);
+  return { level: lvl, minor, sig, meter, patternIds: chosen.map(p => p.id), targetBars };
+}
+
+function createMelodyDictationExercise({ level = 1, keySignatureId = null, notationKeyMode = null, meterKey = null, targetBars = null, isTutorialDemo = false } = {}) {
+  const lvl = Math.max(1, Math.min(5, parseInt(level, 10) || 1));
+  const keyMode = notationKeyMode || (typeof state !== "undefined" ? normalizeNotationKeyMode(state.settings?.notationKeyMode) : "none");
+  const sig = keySignatureId != null
+    ? normalizeNotationKeySigId(keySignatureId)
+    : (typeof resolveNotationKeySignatureId === "function" ? resolveNotationKeySignatureId(keyMode, null) : "none");
+  const minor = isMelodyDictationMinorLevel(lvl);
+  const tonic = notationKeyTonic(sig, minor);
+
+  const built = targetBars
+    ? {
+        level: lvl,
+        minor,
+        sig,
+        meter: MELODY_DICT_METERS[meterKey || "4/4"],
+        patternIds: [],
+        targetBars: cloneMelodyDictBars(targetBars)
+      }
+    : pickMelodyDictationExerciseData(lvl, sig, meterKey);
+
+  const count = built.targetBars.length;
+  return {
+    type: MELODY_DICT_MODE_ID,
+    isMelodyDictation: true,
+    isNotationEntry: false,
+    isTutorialDemo: Boolean(isTutorialDemo),
+    level: built.level,
+    tonality: built.minor ? "minor" : "major",
+    keySignatureId: built.sig,
+    notationKeyMode: keyMode,
+    keyName: notationKeyLabel(built.sig, built.minor),
+    rootMidi: tonic.midi,
+    tonicNoteName: midiToNote(tonic.midi),
+    tonicStaffStep: spellMelodyPitch(tonic.midi, 0, { keySig: built.sig, tonicLetter: tonic.letter }).staffStep,
+    melodyClef: "treble",
+    meterKey: built.meter.meterKey,
+    beatsPerBar: built.meter.beatsPerBar,
+    ticksPerBeat: built.meter.ticksPerBeat,
+    barTicks: built.meter.barTicks,
+    patternIds: built.patternIds,
+    targetBars: built.targetBars,
+    targetItem: {
+      clefId: "treble",
+      keySignatureId: built.sig,
+      key: `${built.sig}:${built.meter.meterKey}:${built.patternIds.join("|") || "custom"}`
+    },
+    draftBars: Array.from({ length: count }, () => []),
+    activeBar: 0,
+    playingBar: null,
+    selectedValue: "quarter",
+    dottedMode: false,
+    cursorStep: spellMelodyPitch(tonic.midi, 0, { keySig: built.sig, tonicLetter: tonic.letter }).staffStep,
+    undoStack: [],
+    wrongBars: [],
+    invalidBars: [],
+    barDetails: [],
+    inputNotice: "",
+    entryResult: "",
+    entryError: "",
+    hadWrongAttempt: false,
+    streakCounted: false,
+    isSolved: false
+  };
+}
+
+function generateMelodyDictationExercise() {
+  const level = Math.max(1, Math.min(5, parseInt(state.settings.notationDifficulty, 10) || 1));
+  const ex = createMelodyDictationExercise({ level });
+  state.currentExercise = ex;
+  state.exerciseSolved = false;
+  return ex;
+}
+
+// =====================================================================
+// Entwurfs-Operationen (Taktwechsel, Noten, Pausen, Vorzeichen, Undo)
+// =====================================================================
+
+function pushMelodyDictUndo(ex) {
+  if (!ex) return;
+  ex.undoStack.push({
+    draftBars: cloneMelodyDictBars(ex.draftBars),
+    activeBar: ex.activeBar,
+    selectedValue: ex.selectedValue,
+    dottedMode: ex.dottedMode,
+    cursorStep: ex.cursorStep
+  });
+  if (ex.undoStack.length > 60) ex.undoStack.shift();
+}
+
+function clearMelodyDictTransientFeedback(ex) {
+  if (!ex) return;
+  ex.inputNotice = "";
+  ex.entryError = "";
+  ex.invalidBars = [];
+  ex.wrongBars = [];
+  ex.barDetails = [];
+}
+
+function getMelodyDictSelectedTicks(ex, { base = ex.selectedValue, dotted = ex.dottedMode } = {}) {
+  const baseTicks = MELODY_DICT_BASE_TICKS[base];
+  if (!baseTicks) return 0;
+  return dotted ? Math.round(baseTicks * 1.5) : baseTicks;
+}
+
+function selectMelodyDictationBar(ex, barIdx) {
+  if (!ex || !ex.isMelodyDictation) return false;
+  const next = Math.max(0, Math.min(ex.targetBars.length - 1, Number(barIdx) || 0));
+  if (next === ex.activeBar) return false;
+  ex.activeBar = next;
+  ex.inputNotice = "";
+  const lastNote = [...(ex.draftBars[next] || [])].reverse().find(ev => ev.kind === "note");
+  if (lastNote && lastNote.staffStep != null) ex.cursorStep = lastNote.staffStep;
+  if (state.currentExercise === ex) {
+    renderMelodyDictationView({ ex });
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    announceForScreenReader(getRhythmBarStatusText(ex, next));
+  }
+  return true;
+}
+
+function selectMelodyDictationValue(ex, base) {
+  if (!ex || !ex.isMelodyDictation || ex.entryResult || !MELODY_DICT_BASE_TICKS[base]) return false;
+  ex.selectedValue = base;
+  ex.inputNotice = "";
+  if (state.currentExercise === ex) {
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+  }
+  return true;
+}
+
+function toggleMelodyDictationDot(ex) {
+  if (!ex || !ex.isMelodyDictation || ex.entryResult) return;
+  ex.dottedMode = !ex.dottedMode;
+  ex.inputNotice = "";
+  if (state.currentExercise === ex) {
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    announceForScreenReader(ex.dottedMode ? tr("Punktierung aktiv", "Dotted value on") : tr("Punktierung aus", "Dotted value off"));
+  }
+}
+
+function appendMelodyDictationNote(ex, staffStep = ex.cursorStep, options = {}) {
+  if (!ex || !ex.isMelodyDictation || ex.entryResult) return false;
+  const base = options.base || ex.selectedValue || "quarter";
+  const dotted = options.dotted != null ? Boolean(options.dotted) : Boolean(ex.dottedMode);
+  const ticks = getMelodyDictSelectedTicks(ex, { base, dotted });
+  if (!ticks) return false;
+
+  const bar = ex.draftBars[ex.activeBar];
+  const used = getRhythmBarTotalTicks(bar);
+  if (used + ticks > ex.barTicks) {
+    const rem = ex.barTicks - used;
+    ex.inputNotice = rem <= 0
+      ? tf("Takt {n} ist bereits voll.", "Bar {n} is already full.", { n: ex.activeBar + 1 })
+      : tf("Passt nicht mehr in Takt {n} (noch {rem} frei).", "Does not fit in bar {n} ({rem} left).", {
+          n: ex.activeBar + 1, rem: formatRhythmTicksAsBeats(rem, ex.ticksPerBeat)
+        });
+    if (state.currentExercise === ex) {
+      renderMelodyDictationStage(ex);
+      renderMelodyDictationView({ ex });
+      announceForScreenReader(ex.inputNotice);
+    }
+    return false;
+  }
+
+  const clampedStep = Math.max(-4, Math.min(12, Math.round(Number(staffStep) || 0)));
+  const sign = options.sign ?? 0;
+  pushMelodyDictUndo(ex);
+  clearMelodyDictTransientFeedback(ex);
+  bar.push({
+    kind: "note",
+    base,
+    dotted,
+    ticks,
+    tiedToNext: false,
+    staffStep: clampedStep,
+    sign,
+    accidental: null
+  });
+  ex.cursorStep = clampedStep;
+  if (dotted && options.dotted == null) ex.dottedMode = false;
+
+  if (state.currentExercise === ex) {
+    renderMelodyDictationView({ ex });
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    const resolved = resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: ex.melodyClef, draftMode: true });
+    const placed = resolved[resolved.length - 1]?.note;
+    announceForScreenReader((placed?.displayName || "") + " · " + getRhythmBarStatusText(ex, ex.activeBar));
+  }
+  return true;
+}
+
+function appendMelodyDictationRest(ex, options = {}) {
+  if (!ex || !ex.isMelodyDictation || ex.entryResult) return false;
+  const base = options.base || ex.selectedValue || "quarter";
+  const dotted = options.dotted != null ? Boolean(options.dotted) : Boolean(ex.dottedMode);
+  const ticks = getMelodyDictSelectedTicks(ex, { base, dotted });
+  if (!ticks) return false;
+
+  const bar = ex.draftBars[ex.activeBar];
+  const used = getRhythmBarTotalTicks(bar);
+  if (used + ticks > ex.barTicks) {
+    const rem = ex.barTicks - used;
+    ex.inputNotice = rem <= 0
+      ? tf("Takt {n} ist bereits voll.", "Bar {n} is already full.", { n: ex.activeBar + 1 })
+      : tf("Passt nicht mehr in Takt {n} (noch {rem} frei).", "Does not fit in bar {n} ({rem} left).", {
+          n: ex.activeBar + 1, rem: formatRhythmTicksAsBeats(rem, ex.ticksPerBeat)
+        });
+    if (state.currentExercise === ex) {
+      renderMelodyDictationStage(ex);
+      renderMelodyDictationView({ ex });
+      announceForScreenReader(ex.inputNotice);
+    }
+    return false;
+  }
+
+  pushMelodyDictUndo(ex);
+  clearMelodyDictTransientFeedback(ex);
+  bar.push({
+    kind: "rest",
+    base,
+    dotted,
+    ticks,
+    tiedToNext: false,
+    staffStep: null,
+    sign: 0,
+    accidental: null
+  });
+  if (dotted && options.dotted == null) ex.dottedMode = false;
+
+  if (state.currentExercise === ex) {
+    renderMelodyDictationView({ ex });
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    announceForScreenReader(tr("Pause", "Rest") + " · " + getRhythmBarStatusText(ex, ex.activeBar));
+  }
+  return true;
+}
+
+function nudgeMelodyDictationPitch(ex, delta) {
+  if (!ex || !ex.isMelodyDictation || ex.entryResult) return false;
+  const bar = ex.draftBars[ex.activeBar];
+  const last = bar?.[bar.length - 1];
+  if (!last || last.kind !== "note") {
+    // Leerer Takt oder letzte Eingabe war eine Pause -> neue Note auf angepasster Cursor-Höhe setzen
+    const targetStep = Math.max(-4, Math.min(12, (ex.cursorStep ?? ex.tonicStaffStep ?? 0) + (bar.length ? delta : 0)));
+    return appendMelodyDictationNote(ex, targetStep);
+  }
+  const nextStep = Math.max(-4, Math.min(12, last.staffStep + delta));
+  if (nextStep === last.staffStep) return false;
+  pushMelodyDictUndo(ex);
+  clearMelodyDictTransientFeedback(ex);
+  last.staffStep = nextStep;
+  ex.cursorStep = nextStep;
+  if (state.currentExercise === ex) {
+    renderMelodyDictationView({ ex });
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    const resolved = resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: ex.melodyClef, draftMode: true });
+    const placed = resolved[resolved.length - 1]?.note;
+    announceForScreenReader(placed?.displayName || "");
+  }
+  return true;
+}
+
+function toggleMelodyDictationAccidental(ex, sign) {
+  if (!ex || !ex.isMelodyDictation || ex.entryResult) return false;
+  const bar = ex.draftBars[ex.activeBar];
+  const last = bar?.[bar.length - 1];
+  if (!last || last.kind !== "note") {
+    ex.inputNotice = tr("Setze zuerst eine Note, um ihr ein Vorzeichen zu geben.", "Place a note first to add an accidental.");
+    if (state.currentExercise === ex) {
+      renderMelodyDictationStage(ex);
+      announceForScreenReader(ex.inputNotice);
+    }
+    return false;
+  }
+  pushMelodyDictUndo(ex);
+  clearMelodyDictTransientFeedback(ex);
+  last.sign = last.sign === sign ? 0 : sign;
+  if (state.currentExercise === ex) {
+    renderMelodyDictationView({ ex });
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    const resolved = resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: ex.melodyClef, draftMode: true });
+    const placed = resolved[resolved.length - 1]?.note;
+    announceForScreenReader(placed?.displayName || "");
+  }
+  return true;
+}
+
+function toggleMelodyDictationTie(ex) {
+  if (!ex || !ex.isMelodyDictation || ex.entryResult) return false;
+  const bar = ex.draftBars[ex.activeBar];
+  const last = bar?.[bar.length - 1];
+  if (!last || last.kind !== "note") {
+    ex.inputNotice = tr("Haltebogen bindet die letzte Note im Takt.", "A tie connects the last note in the bar.");
+    if (state.currentExercise === ex) {
+      renderMelodyDictationStage(ex);
+      announceForScreenReader(ex.inputNotice);
+    }
+    return false;
+  }
+  pushMelodyDictUndo(ex);
+  clearMelodyDictTransientFeedback(ex);
+  last.tiedToNext = !last.tiedToNext;
+  if (state.currentExercise === ex) {
+    renderMelodyDictationView({ ex });
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    announceForScreenReader(last.tiedToNext ? tr("Haltebogen gesetzt", "Tie added") : tr("Haltebogen entfernt", "Tie removed"));
+  }
+  return true;
+}
+
+function deleteLastMelodyDictationEvent(ex) {
+  if (!ex || !ex.isMelodyDictation || ex.entryResult) return false;
+  const bar = ex.draftBars[ex.activeBar];
+  if (!bar || bar.length === 0) return false;
+  pushMelodyDictUndo(ex);
+  clearMelodyDictTransientFeedback(ex);
+  bar.pop();
+  if (bar.length > 0 && bar[bar.length - 1].tiedToNext) {
+    bar[bar.length - 1].tiedToNext = false;
+  }
+  const prevNote = [...bar].reverse().find(ev => ev.kind === "note");
+  if (prevNote && prevNote.staffStep != null) ex.cursorStep = prevNote.staffStep;
+  if (state.currentExercise === ex) {
+    renderMelodyDictationView({ ex });
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    announceForScreenReader(getRhythmBarStatusText(ex, ex.activeBar));
+  }
+  return true;
+}
+
+function undoMelodyDictation(ex) {
+  if (!ex || !ex.isMelodyDictation || ex.entryResult || !ex.undoStack.length) return false;
+  const snap = ex.undoStack.pop();
+  ex.draftBars = cloneMelodyDictBars(snap.draftBars);
+  ex.activeBar = Math.max(0, Math.min(ex.targetBars.length - 1, snap.activeBar));
+  ex.selectedValue = snap.selectedValue || "quarter";
+  ex.dottedMode = Boolean(snap.dottedMode);
+  if (snap.cursorStep != null) ex.cursorStep = snap.cursorStep;
+  clearMelodyDictTransientFeedback(ex);
+  if (state.currentExercise === ex) {
+    renderMelodyDictationView({ ex });
+    renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    announceForScreenReader(tr("Rückgängig", "Undo") + " · " + getRhythmBarStatusText(ex, ex.activeBar));
+  }
+  return true;
+}
+
+// =====================================================================
+// Prüfen, Feedback, Überspringen & Weiter
+// =====================================================================
+
+function formatMelodyDictBarErrorMessage(barIdx, detail) {
+  const prefix = tf("Takt {n}", "Bar {n}", { n: barIdx + 1 }) + " · ";
+  if (!detail) return prefix + tr("Nochmal prüfen", "Check again");
+  if (!detail.rhythmOk && !detail.pitchOk) {
+    return prefix + tr("Rhythmus und Tonhöhe prüfen", "Check rhythm and pitch");
+  }
+  if (!detail.rhythmOk) {
+    return prefix + tr("Rhythmus prüfen", "Check rhythm");
+  }
+  switch (detail.pitchDetail) {
+    case "too-low": return prefix + tr("Tonhöhe zu tief", "Pitch too low");
+    case "too-high": return prefix + tr("Tonhöhe zu hoch", "Pitch too high");
+    case "accidental": return prefix + tr("Vorzeichen prüfen", "Check accidental");
+    case "enharmonic": return prefix + tr("Anderer Stammton", "Different note letter");
+    default: return prefix + tr("Tonhöhe prüfen", "Check pitch");
+  }
+}
+
+function finishMelodyDictation(ex, skip = false) {
+  if (!ex || !ex.isMelodyDictation || ex !== state.currentExercise || state.exam?.active || ex.entryResult) return null;
+  if (ex.isTutorialDemo && typeof _exTutorial === "object" && _exTutorial.phase !== "guided-act") return null;
+
+  if (!skip) {
+    const evalRes = evaluateMelodyDictation(ex.keySignatureId, ex.targetBars, ex.draftBars, ex.barTicks, ex.melodyClef);
+    if (evalRes.status === "invalid") {
+      ex.invalidBars = evalRes.invalidBars;
+      ex.wrongBars = [];
+      ex.barDetails = evalRes.barDetails;
+      ex.activeBar = evalRes.firstInvalidBar;
+      ex.inputNotice = formatRhythmEntryInvalidMessage(ex, evalRes.invalidBars[0]);
+      ex.entryError = "";
+      renderMelodyDictationView({ ex });
+      renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+      announceForScreenReader(ex.inputNotice);
+      queueFitExerciseLayout(false);
+      return evalRes;
+    }
+
+    if (evalRes.status === "wrong") {
+      ex.invalidBars = [];
+      ex.wrongBars = evalRes.wrongBars;
+      ex.barDetails = evalRes.barDetails;
+      ex.activeBar = evalRes.wrongBars[0];
+      ex.inputNotice = "";
+      ex.entryError = formatMelodyDictBarErrorMessage(evalRes.wrongBars[0], evalRes.barDetails[evalRes.wrongBars[0]]);
+      if (!ex.isTutorialDemo) {
+        recordExerciseWrongAnswer(ex);
+      }
+      renderMelodyDictationView({ ex });
+      renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+      announceForScreenReader(ex.entryError);
+      queueFitExerciseLayout(false);
+      return evalRes;
+    }
+
+    ex.entryResult = evalRes.status; // "correct" oder "redundant"
+  } else {
+    ex.entryResult = "skip";
+  }
+
+  stopPlayback();
+  ex.invalidBars = [];
+  ex.wrongBars = [];
+  ex.inputNotice = "";
+  ex.entryError = "";
+  ex.isSolved = !skip;
+  state.exerciseSolved = !skip;
+  ex.barDetails = ex.targetBars.map(() => ({ ok: !skip, invalidKind: null, rhythmOk: !skip, pitchOk: !skip, pitchDetail: "", redundant: ex.entryResult === "redundant" }));
+
+  renderMelodyDictationView({ ex });
+  if (ex.isTutorialDemo) {
+    prepareAudioNonBlocking();
+    completeGuidedTileAct(ex, getTutorialRecipe(getTutorialGroupId(ex)), null);
+    return { status: ex.entryResult };
+  }
+
+  if (skip) {
+    resetExerciseStreakOnAttempt(ex);
+  } else {
+    const streak = recordExerciseStreakSuccess(ex);
+    triggerCelebrationFeedback(null, { isMilestone: streak.isMilestone });
+    advanceExerciseScaffoldStep(ex);
+  }
+
+  const withAudio = shouldPlayCorrectAnswerAudio();
+  if (withAudio) {
+    prepareAudioNonBlocking();
+    playMelodyDictation({ ex, forceSimple: true });
+  }
+  updatePlayButtonUI(state.isPlaying);
+  renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+  renderMelodyDictationStage(ex);
+  document.querySelector("[data-entry-check]")?.focus({ preventScroll: true });
+  announceForScreenReader(
+    (skip
+      ? tr("Übersprungen – Musterlösung angezeigt.", "Skipped — solution shown.")
+      : ex.entryResult === "redundant"
+        ? tr("Richtig! Hinweis: Mindestens ein Vorzeichen war überflüssig.", "Correct! Note: at least one accidental was redundant.")
+        : tr("Richtig!", "Correct!"))
+    + " " + melodyDictationDescription(ex)
+  );
+  queueFitExerciseLayout(false);
+  if (!skip && !withAudio) scheduleMelodyDictationAdvance(ex, false);
+  return { status: ex.entryResult };
+}
+
+function scheduleMelodyDictationAdvance(ex, withAudio) {
+  if (!state.settings.autoNextAfterCorrect || ex.isTutorialDemo || !["correct", "redundant"].includes(ex.entryResult)) return;
+  const target = ex.targetItem;
+  const delay = (withAudio ? 500 : 1100) + (ex.entryResult === "redundant" ? 500 : 0);
+  audioEngine.registerTimer(() => {
+    if (state.currentView !== "exercise" || state.exam?.active || !state.settings.autoNextAfterCorrect) return;
+    if (state.currentExercise === ex && ex.targetItem === target) advanceMelodyDictation(ex);
+  }, delay);
+}
+
+function advanceMelodyDictation(ex) {
+  if (!ex || !ex.isMelodyDictation || ex !== state.currentExercise || !ex.entryResult) return;
+  stopPlayback();
+  if (typeof handlePracticeMixNotationAdvance === "function"
+      && handlePracticeMixNotationAdvance(ex, ex.entryResult === "skip" ? "skip" : "correct")) {
+    return;
+  }
+  generateExercise();
+  document.querySelector(".melody-dict-values button")?.focus({ preventScroll: true });
+}
+
+function skipMelodyDictation() {
+  const ex = state.currentExercise;
+  if (!ex || !ex.isMelodyDictation) return;
+  if (ex.entryResult) advanceMelodyDictation(ex);
+  else finishMelodyDictation(ex, true);
+}
+
+// =====================================================================
+// Wiedergabe mit planRhythmBars, Melodie-Spannen & Tonika-Referenz
+// =====================================================================
+
+function scheduleMelodyDictationBars(plan, targetSpanBars, beats, ticksPerBeat, beatMs, base, currentId) {
+  const pulses = [];
+  for (const { index, start } of plan.bars) {
+    pulses.push(...getDictationPulse(beats, beatMs, start, index === null));
+    if (index === null) continue;
+    const spans = targetSpanBars[index] || [];
+    spans.forEach((sp, i) => {
+      const startPulse = start + sp.start / ticksPerBeat;
+      const durPulse = (sp.end - sp.start) / ticksPerBeat;
+      const ms = startPulse * beatMs;
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== currentId) return;
+        audioEngine.playStep([sp.noteName], durPulse * beatMs / 1000 * 0.94, null, "melody-note", {
+          atTime: base + ms / 1000,
+          legato: "melody",
+          velocity: i === 0 ? 0.94 : 0.84
+        });
+      }, Math.max(0, ms - 110));
+    });
+  }
+  audioEngine.playRhythmSequence(pulses, base);
+}
+
+function playMelodyDictation({ ex = state.currentExercise, currentId = audioEngine.playbackId, singleIndex = null, forceSimple = false } = {}) {
+  if (!ex || !ex.isMelodyDictation) return;
+  const target = ex.targetItem;
+  const beatMs = 60000 / (state.activeBpm || 90);
+  const beats = ex.beatsPerBar;
+  const guided = !forceSimple && singleIndex === null && Boolean(state.settings.rhythmDictationGuided) && !state.exam?.active && !ex.isTutorialDemo && !ex.entryResult;
+  const plan = planRhythmBars(ex.targetBars.length, beats, guided, singleIndex);
+  const resolvedBars = resolveMelodyDictationBars(ex.keySignatureId, ex.targetBars, { clefId: ex.melodyClef, draftMode: false });
+  const spanBars = resolvedBars.map(bar => melodyBarToSoundSpans(bar).spans);
+
+  state.isPlaying = true;
+  updatePlayButtonUI(true);
+  ex.playingBar = null;
+  const valid = () => state.isPlaying && state.currentExercise === ex && ex.targetItem === target && audioEngine.playbackId === currentId;
+
+  const setPlayingBar = idx => {
+    ex.playingBar = idx;
+    const panel = document.getElementById("melodyDictPanel");
+    if (!panel) return;
+    panel.querySelectorAll("[data-melody-bar]").forEach(el => {
+      el.classList.toggle("is-playing", idx !== null && Number(el.dataset.melodyBar) === idx);
+    });
+  };
+
+  setPlayingBar(null);
+  scheduleMelodyDictationBars(plan, spanBars, beats, ex.ticksPerBeat, beatMs, getAudioClockSec() + 0.04, currentId);
+
+  const at = (beat, fn) => audioEngine.registerTimer(() => {
+    if (valid()) fn();
+  }, 40 + Math.round(beat * beatMs));
+
+  for (const { index, start } of plan.bars) {
+    if (index === null) {
+      for (let b = 0; b < beats; b++) {
+        at(start + b, () => {
+          setCentralStageMode("stage-playing");
+          updateStageMascot("listening");
+          document.getElementById("stageSubtext").textContent = `${tr("Metronom", "Metronome")} · ${ex.meterKey}`;
+          document.getElementById("stageMainText").textContent = `${b + 1} / ${beats}`;
+          document.getElementById("stageFunctionText").textContent = melodyDictationPrompt();
+        });
+      }
+      continue;
+    }
+    at(start, () => {
+      setPlayingBar(index);
+      setCentralStageMode(ex.entryResult ? "stage-playing" : "stage-target");
+      updateStageMascot("listening");
+      document.getElementById("stageSubtext").textContent = `${ex.keyName} · ${tf("Takt {n}", "Bar {n}", { n: index + 1 })} / ${ex.targetBars.length}`;
+      document.getElementById("stageMainText").textContent = ex.entryResult
+        ? (ex.entryResult === "skip" ? tr("Musterlösung", "Solution") : tr("Richtig!", "Correct!"))
+        : tf("Takt {n}", "Bar {n}", { n: index + 1 });
+      document.getElementById("stageFunctionText").textContent = singleIndex !== null
+        ? tr("Einzelner Takt wird vorgespielt.", "Playing single bar.")
+        : melodyDictationPrompt();
+    });
+    at(start + beats, () => setPlayingBar(null));
+  }
+
+  at(plan.totalBeats, () => {
+    setPlayingBar(null);
+    state.isPlaying = false;
+    updatePlayButtonUI(false);
+    if (ex.isTutorialDemo && typeof onExerciseTutorialPlaybackEnded === "function") {
+      onExerciseTutorialPlaybackEnded(ex);
+    } else {
+      renderMelodyDictationStage(ex);
+      if (["correct", "redundant"].includes(ex.entryResult)) scheduleMelodyDictationAdvance(ex, true);
+    }
+  });
+}
+
+function playMelodyDictationSingleBar(barIdx = null) {
+  const ex = state.currentExercise;
+  if (!ex || !ex.isMelodyDictation) return;
+  if (state.listenOnly?.active) setListenOnlyMode(false, { keepPlayback: true });
+  const idx = typeof barIdx === "number" ? barIdx : ex.activeBar;
+  if (idx < 0 || idx >= ex.targetBars.length) return;
+  if (typeof _playRequestGen === "number") ++_playRequestGen;
+  prepareAudioNonBlocking();
+  audioEngine.stopPlayback();
+  playMelodyDictation({ ex, currentId: audioEngine.playbackId, singleIndex: idx });
+}
+
+function playMelodyDictationTonic() {
+  const ex = state.currentExercise;
+  if (!ex || !ex.isMelodyDictation) return;
+  prepareAudioNonBlocking();
+  audioEngine.playStep([ex.tonicNoteName], 1.05, null, "interval");
+}
+
+// =====================================================================
+// 5-Linien-Notensystem-SVG für freies Melodiediktat
+// =====================================================================
+
+function buildMelodyDictationBarSvg(resolvedEvents, { ticksPerBeat, barTicks, xStart, xEnd, clefId }) {
+  if (!resolvedEvents.length) return "";
+  const xs = computeRhythmBarEventPositions(resolvedEvents, barTicks, xStart, xEnd);
+  const parts = [];
+  const starts = [];
+  let cursor = 0;
+  for (const ev of resolvedEvents) {
+    starts.push(cursor);
+    cursor += ev.ticks;
+  }
+
+  // Achtelbalken nach Hauptpuls gruppieren (2er im 3/4 & 4/4, 3er im 6/8)
+  const beamed = new Map();
+  let i = 0;
+  while (i < resolvedEvents.length) {
+    const ev = resolvedEvents[i];
+    if (ev.kind === "note" && ev.base === "eighth" && !ev.dotted) {
+      const beatIdx = Math.floor(starts[i] / ticksPerBeat);
+      const group = [i];
+      let j = i + 1;
+      while (j < resolvedEvents.length) {
+        const nxt = resolvedEvents[j];
+        if (nxt.kind !== "note" || nxt.base !== "eighth" || nxt.dotted) break;
+        if (Math.floor(starts[j] / ticksPerBeat) !== beatIdx) break;
+        group.push(j);
+        j++;
+      }
+      if (group.length >= 2) {
+        const steps = group.map(idx => resolvedEvents[idx].note.staffStep);
+        const stemUp = steps.reduce((s, v) => s + v, 0) < 4 * group.length;
+        const ys = steps.map(notationStepToY);
+        const tipY = stemUp ? Math.min(...ys) - 26 : Math.max(...ys) + 26;
+        const firstX = xs[group[0]] + (stemUp ? 5.6 : -5.6);
+        const lastX = xs[group[group.length - 1]] + (stemUp ? 5.6 : -5.6);
+        const beamLine = `<line class="melody-beam" x1="${firstX.toFixed(1)}" y1="${tipY.toFixed(1)}" x2="${lastX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="currentColor" stroke-width="4.2"/>`;
+        group.forEach((idx, pos) => beamed.set(idx, { stemUp, tipY, beamed: true, line: pos === 0 ? beamLine : "" }));
+      }
+      i = j;
+    } else {
+      i++;
+    }
+  }
+
+  resolvedEvents.forEach((ev, idx) => {
+    const cx = xs[idx];
+    if (ev.kind === "rest") {
+      const restBeats = ev.ticks / 12;
+      parts.push(`<g class="melody-staff-rest">${buildMelodyRestGlyphSVG(restBeats, cx)}</g>`);
+      if (ev.dotted) {
+        parts.push(`<circle cx="${(cx + 8.5).toFixed(1)}" cy="83" r="1.9" fill="currentColor"/>`);
+      }
+      return;
+    }
+    const note = ev.note;
+    const step = note.staffStep;
+    const y = notationStepToY(step);
+    const hollow = ev.base === "half";
+    const beamOpt = beamed.get(idx);
+    const stemUp = beamOpt ? beamOpt.stemUp : step < 4;
+    const tipY = beamOpt ? beamOpt.tipY : (stemUp ? y - 26 : y + 26);
+    const stemX = stemUp ? cx + 5.6 : cx - 5.6;
+
+    // Hilfslinien
+    getLedgerLinesForStep(step).forEach(ls => {
+      const ly = notationStepToY(ls);
+      parts.push(`<line class="notation-ledger-line" x1="${(cx - 10.5).toFixed(1)}" y1="${ly}" x2="${(cx + 10.5).toFixed(1)}" y2="${ly}"/>`);
+    });
+    // Versetzungszeichen
+    if (note.shownAccidental) {
+      parts.push(getNotationAccidentalGlyphSVG(note.shownAccidental, cx - 12.5, y, 0.85));
+    }
+    // Notenkopf
+    if (hollow) {
+      parts.push(`<ellipse cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.0" ry="4.2" transform="rotate(-18 ${cx.toFixed(1)} ${y.toFixed(1)})" fill="var(--surface-card, #fff)" stroke="currentColor" stroke-width="2.0"/>`);
+    } else {
+      parts.push(`<ellipse cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.2" ry="4.5" transform="rotate(-18 ${cx.toFixed(1)} ${y.toFixed(1)})" fill="currentColor"/>`);
+    }
+    // Hals
+    parts.push(`<line x1="${stemX.toFixed(1)}" y1="${(stemUp ? y - 1 : y + 1).toFixed(1)}" x2="${stemX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`);
+    // Fähnchen (nur ungebalkte Achtel)
+    if (ev.base === "eighth" && !beamOpt) {
+      parts.push(stemUp
+        ? `<path d="M${stemX.toFixed(1)} ${tipY.toFixed(1)} C${(stemX + 1).toFixed(1)} ${(tipY + 6).toFixed(1)}, ${(stemX + 9).toFixed(1)} ${(tipY + 8).toFixed(1)}, ${(stemX + 5.5).toFixed(1)} ${(tipY + 17).toFixed(1)}" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/>`
+        : `<path d="M${stemX.toFixed(1)} ${tipY.toFixed(1)} C${(stemX + 1).toFixed(1)} ${(tipY - 6).toFixed(1)}, ${(stemX + 9).toFixed(1)} ${(tipY - 8).toFixed(1)}, ${(stemX + 5.5).toFixed(1)} ${(tipY - 17).toFixed(1)}" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/>`);
+    }
+    if (beamOpt?.line) parts.push(beamOpt.line);
+    // Punktierung
+    if (ev.dotted) {
+      const dotY = step % 2 === 0 ? y - 3 : y;
+      parts.push(`<circle cx="${(cx + 10.2).toFixed(1)}" cy="${dotY.toFixed(1)}" r="2.0" fill="currentColor"/>`);
+    }
+    // Haltebogen
+    if (ev.tiedToNext) {
+      const dir = stemUp ? 1 : -1;
+      const next = resolvedEvents[idx + 1];
+      if (next && next.kind === "note") {
+        const nx = xs[idx + 1];
+        const midX = (cx + nx) / 2;
+        const startY = y + dir * 6;
+        const ctrlY = y + dir * 15;
+        parts.push(`<path class="melody-dict-tie" d="M${(cx + 2).toFixed(1)} ${startY.toFixed(1)} Q${midX.toFixed(1)} ${ctrlY.toFixed(1)} ${(nx - 2).toFixed(1)} ${startY.toFixed(1)}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>`);
+      } else {
+        const startY = y + dir * 6;
+        const ctrlY = y + dir * 13;
+        parts.push(`<path class="melody-dict-tie is-pending" d="M${(cx + 2).toFixed(1)} ${startY.toFixed(1)} Q${(cx + 9).toFixed(1)} ${ctrlY.toFixed(1)} ${(cx + 15).toFixed(1)} ${(startY + dir * 2).toFixed(1)}" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.5" stroke-linecap="round" fill="none"/>`);
+      }
+    }
+  });
+
+  return parts.join("");
+}
+
+function buildMelodyDictationSVG(ex) {
+  const showSolution = Boolean(ex.entryResult);
+  const rawBars = showSolution ? ex.targetBars : ex.draftBars;
+  const resolvedBars = resolveMelodyDictationBars(ex.keySignatureId, rawBars, { clefId: ex.melodyClef, draftMode: !showSolution });
+  const count = resolvedBars.length;
+  const clefId = ex.melodyClef || "treble";
+  const sigItems = getNotationKeySignatureSteps(clefId, ex.keySignatureId);
+  const startX = 6;
+  const sigPitch = sigItems.length > 4 ? 9.5 : 10.5;
+  const sigStartX = startX + 44;
+  const sigHtml = sigItems.map((ks, i) =>
+    getNotationAccidentalGlyphSVG(ks.accidental, sigStartX + i * sigPitch, notationStepToY(ks.staffStep), 0.88)
+  ).join("");
+  const sigRight = sigItems.length ? sigStartX + (sigItems.length - 1) * sigPitch + 8 : startX + 40;
+  const timeX = sigRight + 11;
+  const [meterTop, meterBottom] = String(ex.meterKey || "4/4").split("/");
+  const headerW = timeX + 18;
+  const barW = count <= 2 ? 185 : 132;
+  const width = headerW + count * barW + 10;
+  const endX = width - 6;
+
+  const staffLines = [0, 2, 4, 6, 8].map(st => {
+    const ly = notationStepToY(st);
+    return `<line class="notation-staff-line" x1="${startX}" y1="${ly}" x2="${endX}" y2="${ly}"/>`;
+  }).join("");
+
+  const timeHtml = `<g class="melody-time-sig" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="currentColor">
+    <text x="${timeX}" y="83.5">${escapeHtml(meterTop || "4")}</text>
+    <text x="${timeX}" y="107.5">${escapeHtml(meterBottom || "4")}</text>
+  </g>`;
+
+  const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
+  const wrongSet = new Set(ex.wrongBars || []);
+  const barParts = [];
+
+  for (let b = 0; b < count; b++) {
+    const bx = headerW + b * barW;
+    const isActive = !showSolution && ex.activeBar === b;
+    const isPlaying = ex.playingBar === b;
+    const isWrong = !showSolution && wrongSet.has(b);
+    const isInvalid = !showSolution && invalidSet.has(b);
+    const isCorrect = ex.barDetails?.[b]?.ok === true && (showSolution || ex.wrongBars.length > 0);
+    const cls = [
+      "melody-dict-bar",
+      isActive ? "is-active" : "",
+      isPlaying ? "is-playing" : "",
+      isWrong ? "is-wrong" : "",
+      isInvalid ? "is-invalid" : "",
+      isCorrect ? "is-correct" : ""
+    ].filter(Boolean).join(" ");
+
+    const used = getRhythmBarTotalTicks(rawBars[b]);
+    const ratio = Math.min(1, used / Math.max(1, ex.barTicks));
+    const fillCls = used === ex.barTicks ? "is-full" : used > ex.barTicks ? "is-over" : "is-partial";
+
+    barParts.push(`<g class="${cls}" data-melody-bar="${b}">`);
+    barParts.push(`<rect class="melody-dict-bar-bg" x="${(bx + 2).toFixed(1)}" y="24" width="${(barW - 4).toFixed(1)}" height="128" rx="8"/>`);
+    const barEndX = bx + barW;
+    if (b === count - 1) {
+      barParts.push(`<line x1="${(barEndX - 5).toFixed(1)}" y1="64" x2="${(barEndX - 5).toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.3"/>`);
+      barParts.push(`<line x1="${(barEndX - 1.5).toFixed(1)}" y1="64" x2="${(barEndX - 1.5).toFixed(1)}" y2="112" stroke="currentColor" stroke-width="3.4"/>`);
+    } else {
+      barParts.push(`<line class="melody-barline" x1="${barEndX.toFixed(1)}" y1="64" x2="${barEndX.toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.4"/>`);
+    }
+
+    barParts.push(buildMelodyDictationBarSvg(resolvedBars[b], {
+      ticksPerBeat: ex.ticksPerBeat,
+      barTicks: ex.barTicks,
+      xStart: bx + 17,
+      xEnd: bx + barW - (b === count - 1 ? 16 : 11),
+      clefId
+    }));
+
+    const trackX = bx + 10;
+    const trackW = barW - 20;
+    barParts.push(`<rect class="rhythm-entry-fill-track" x="${trackX.toFixed(1)}" y="142" width="${trackW.toFixed(1)}" height="4" rx="2"/>`);
+    if (ratio > 0) {
+      barParts.push(`<rect class="rhythm-entry-fill-bar ${fillCls}" x="${trackX.toFixed(1)}" y="142" width="${(trackW * ratio).toFixed(1)}" height="4" rx="2"/>`);
+    }
+    barParts.push(`<text class="rhythm-entry-bar-num" x="${(bx + 9).toFixed(1)}" y="39" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700">${b + 1}</text>`);
+    barParts.push("</g>");
+  }
+
+  const desc = melodyDictationDescription(ex);
+  return `<svg class="notation-staff-svg melody-staff-svg melody-dict-svg" viewBox="0 18 ${width} 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(desc)}" dir="ltr">
+    ${staffLines}
+    ${getNotationClefGlyphSVG(clefId, startX + 8, 1, 1)}
+    ${sigHtml ? `<g class="notation-keysig-layer">${sigHtml}</g>` : ""}
+    ${timeHtml}
+    ${barParts.join("")}
+  </svg>`;
+}
+
+function melodyDictationDescription(ex) {
+  const showSolution = Boolean(ex.entryResult);
+  const rawBars = showSolution ? ex.targetBars : ex.draftBars;
+  const resolvedBars = resolveMelodyDictationBars(ex.keySignatureId, rawBars, { clefId: ex.melodyClef, draftMode: !showSolution });
+  const parts = [ex.keyName, getLocalizedNotationClefName(ex.melodyClef || "treble"), ex.meterKey,
+    showSolution ? tr("Musterlösung", "Solution") : tr("Entwurf", "Draft")];
+  resolvedBars.forEach((bar, i) => {
+    const prefix = tf("Takt {n}", "Bar {n}", { n: i + 1 }) + (!showSolution && ex.activeBar === i ? " " + tr("aktiv", "active") : "");
+    if (!bar.length) {
+      parts.push(`${prefix}: ${tr("leer", "empty")}`);
+    } else {
+      const items = bar.map(ev => ev.kind === "rest"
+        ? describeRhythmEvent(ev)
+        : [ev.note?.displayName, describeRhythmEvent(ev)].filter(Boolean).join(" "));
+      parts.push(`${prefix}: ${items.join(", ")}`);
+    }
+  });
+  return parts.join(" · ");
+}
+
+// =====================================================================
+// Bühne, Panel & Eingabesteuerung
+// =====================================================================
+
+function renderMelodyDictationStage(ex) {
+  const card = document.getElementById("centralStageCard");
+  if (!card) return;
+  card.classList.add("has-entry-question");
+  const sub = document.getElementById("stageSubtext");
+  const main = document.getElementById("stageMainText");
+  const desc = document.getElementById("stageFunctionText");
+
+  if (ex.entryResult === "correct" || ex.entryResult === "redundant") {
+    setCentralStageMode("stage-playing");
+    updateStageMascot("happy");
+    if (sub) sub.textContent = `${ex.keyName} · ${ex.meterKey}`;
+    if (main) main.textContent = ex.entryResult === "redundant"
+      ? tr("Richtig! (Warnvorzeichen)", "Correct! (redundant accidental)")
+      : tr("Richtig!", "Correct!");
+    if (desc) desc.textContent = ex.entryResult === "redundant"
+      ? tr("Klang und Rhythmus stimmen – ein Vorzeichen war überflüssig.", "Pitch and rhythm match — one accidental was redundant.")
+      : tr("Alle Takte stimmen in Tonhöhe und Rhythmus.", "All bars match in pitch and rhythm.");
+    renderStageStreakUI();
+    return;
+  }
+  if (ex.entryResult === "skip") {
+    setCentralStageMode("stage-idle");
+    updateStageMascot("idle");
+    if (sub) sub.textContent = `${ex.keyName} · ${ex.meterKey}`;
+    if (main) main.textContent = tr("Übersprungen", "Skipped");
+    if (desc) desc.textContent = tr("Musterlösung angezeigt – zum Anhören unten auf Abspielen tippen.", "Solution shown — tap Play below to listen.");
+    renderStageStreakUI();
+    return;
+  }
+
+  if (ex.inputNotice) {
+    setCentralStageMode("stage-idle");
+    updateStageMascot("question");
+    if (sub) sub.textContent = `${ex.keyName} · ${ex.meterKey} · ${tf("Takt {n}", "Bar {n}", { n: ex.activeBar + 1 })}/${ex.targetBars.length}`;
+    if (main) main.textContent = ex.inputNotice;
+    if (desc) desc.textContent = tr("Eingabe noch unvollständig – keine Fehlwertung.", "Input incomplete — no penalty.");
+    renderStageStreakUI();
+    return;
+  }
+
+  if (ex.wrongBars.length > 0) {
+    setCentralStageMode("stage-wrong");
+    updateStageMascot("sad");
+    const activeDetail = ex.barDetails[ex.activeBar];
+    if (sub) sub.textContent = `${ex.keyName} · ${ex.meterKey} · ${tf("Takt {n}", "Bar {n}", { n: ex.activeBar + 1 })}/${ex.targetBars.length}`;
+    if (main) main.textContent = activeDetail && !activeDetail.ok
+      ? formatMelodyDictBarErrorMessage(ex.activeBar, activeDetail)
+      : (ex.entryError || tf("Prüfe Takt {n}", "Check bar {n}", { n: ex.wrongBars[0] + 1 }));
+    if (desc) desc.textContent = tr("Höre den Takt nochmal an und korrigiere deine Eingabe.", "Replay the bar and adjust your notation.");
+    renderStageStreakUI();
+    return;
+  }
+
+  setCentralStageMode("stage-idle");
+  updateStageMascot("idle");
+  if (sub) sub.textContent = `${ex.keyName} · ${ex.meterKey} · ${tf("Takt {n}", "Bar {n}", { n: ex.activeBar + 1 })}/${ex.targetBars.length}`;
+  if (main) main.textContent = getRhythmBarStatusText(ex, ex.activeBar);
+  if (desc) desc.textContent = ex.tonality === "minor"
+    ? melodyEntryKeyHint()
+    : tr("Notenwert wählen und direkt ins System tippen.", "Pick a note value and tap directly on the staff.");
+  renderStageStreakUI();
+}
+
+function renderMelodyDictationView({ ex = state.currentExercise } = {}) {
+  if (!ex || !ex.isMelodyDictation) return;
+  const barsGrid = document.getElementById("barsGrid");
+  if (barsGrid) {
+    barsGrid.className = "bars-grid is-notation is-melody-dictation";
+    barsGrid.innerHTML = `<div id="melodyDictPanel" class="notation-staff-panel melody-dict-panel${ex.wrongBars.length ? " is-wrong" : ""}${["correct", "redundant"].includes(ex.entryResult) ? " is-correct" : ""}" dir="ltr">${buildMelodyDictationSVG(ex)}</div>`;
+    const panel = document.getElementById("melodyDictPanel");
+    const svg = panel?.querySelector("svg");
+    if (svg && !ex.entryResult) {
+      svg.classList.add("entry-staff");
+      svg.addEventListener("click", event => {
+        const barEl = event.target.closest("[data-melody-bar]");
+        if (barEl) {
+          const barIdx = Number(barEl.dataset.melodyBar);
+          if (barIdx !== ex.activeBar) {
+            selectMelodyDictationBar(ex, barIdx);
+            return;
+          }
+        }
+        const matrix = svg.getScreenCTM?.();
+        if (!matrix) return;
+        const point = new window.DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+        const step = Math.round((point.y - notationStepToY(0)) / (notationStepToY(1) - notationStepToY(0)));
+        appendMelodyDictationNote(ex, step);
+      });
+    }
+  }
+  const moduleTitleEl = document.getElementById("moduleTitleText");
+  const targetBadgeEl = document.getElementById("targetBarBadge");
+  const promptEl = document.getElementById("inputPromptText");
+  if (moduleTitleEl) moduleTitleEl.textContent = melodyDictationTitle();
+  if (targetBadgeEl) {
+    targetBadgeEl.textContent = `${ex.meterKey} · ${tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level })}`;
+  }
+  if (promptEl) {
+    promptEl.textContent = ex.entryResult
+      ? tr("Musterlösung:", "Solution:")
+      : tf("Takt {n} notieren:", "Notate bar {n}:", { n: ex.activeBar + 1 });
+  }
+  if (!ex.isTutorialDemo) {
+    renderMelodyDictationStage(ex);
+  }
+}
+
+function getMelodyDictAddIconSVG() {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+    <line x1="12" y1="5.5" x2="12" y2="18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="5.5" y1="12" x2="18.5" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function renderMelodyDictationControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
+  if (!ex || !ex.isMelodyDictation || !btnGrid) return;
+  btnGrid.classList.remove("hidden", "grid-intervals", "grid-chords", "grid-notation-symbols", "grid-theory", "grid-chord-combo", "has-interval-help", "rhythm-entry-grid");
+  btnGrid.classList.add("entry-grid", "melody-dict-grid");
+  btnGrid.innerHTML = "";
+
+  const resolved = Boolean(ex.entryResult);
+  const activeBarEvents = ex.draftBars[ex.activeBar] || [];
+  const lastEvent = activeBarEvents[activeBarEvents.length - 1] || null;
+  const lastIsNote = Boolean(lastEvent && lastEvent.kind === "note");
+  const tieActive = Boolean(lastIsNote && lastEvent.tiedToNext);
+
+  // Zeile 1 (7 Tasten): Halbe, Viertel, Achtel, Punkt, +Note, Pause, Haltebogen
+  const valRow = document.createElement("div");
+  valRow.className = "entry-controls melody-dict-values";
+  valRow.dir = "ltr";
+  valRow.setAttribute("role", "group");
+  valRow.setAttribute("aria-label", tr("Notenwerte, Pause und Haltebogen", "Note values, rest and tie"));
+
+  const addValBtn = (key, iconSvg, label, action, { pressed = null, disabled = false } = {}) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-tool";
+    btn.dataset.melodyVal = key;
+    btn.innerHTML = iconSvg;
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+    if (pressed !== null) btn.setAttribute("aria-pressed", String(Boolean(pressed)));
+    btn.disabled = resolved || disabled;
+    btn.addEventListener("click", action);
+    valRow.appendChild(btn);
+    return btn;
+  };
+
+  addValBtn("half", getRhythmValueIconSVG("half"), tr("Halbe Note wählen", "Select half note"), () => selectMelodyDictationValue(ex, "half"), { pressed: ex.selectedValue === "half" });
+  addValBtn("quarter", getRhythmValueIconSVG("quarter"), tr("Viertelnote wählen", "Select quarter note"), () => selectMelodyDictationValue(ex, "quarter"), { pressed: ex.selectedValue === "quarter" });
+  addValBtn("eighth", getRhythmValueIconSVG("eighth"), tr("Achtelnote wählen", "Select eighth note"), () => selectMelodyDictationValue(ex, "eighth"), { pressed: ex.selectedValue === "eighth" });
+  addValBtn("dot", getRhythmModIconSVG("dot"), tr("Punktierung umschalten", "Toggle dotted value"), () => toggleMelodyDictationDot(ex), { pressed: ex.dottedMode });
+  addValBtn("add-note", getMelodyDictAddIconSVG(), tr("Note einfügen", "Insert note"), () => appendMelodyDictationNote(ex, ex.cursorStep));
+  addValBtn("rest", getRhythmModIconSVG("rest"), tr("Pause einfügen", "Insert rest"), () => appendMelodyDictationRest(ex));
+  addValBtn("tie", getRhythmModIconSVG("tie"), tr("Haltebogen an letzter Note", "Tie last note"), () => toggleMelodyDictationTie(ex), { pressed: tieActive, disabled: !lastIsNote });
+
+  // Zeile 2 (7 Tasten): ↓, ↑, ♯, ♭, ♮, Undo, Löschen
+  const pitchRow = document.createElement("div");
+  pitchRow.className = "entry-controls melody-dict-pitch";
+  pitchRow.dir = "ltr";
+  pitchRow.setAttribute("role", "group");
+  pitchRow.setAttribute("aria-label", tr("Tonhöhe, Vorzeichen und Korrektur", "Pitch, accidentals and edit"));
+
+  const addPitchBtn = (key, iconSvg, label, action, { pressed = null, disabled = false } = {}) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-tool";
+    btn.dataset.melodyPitch = key;
+    btn.innerHTML = iconSvg;
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+    if (pressed !== null) btn.setAttribute("aria-pressed", String(Boolean(pressed)));
+    btn.disabled = resolved || disabled;
+    btn.addEventListener("click", action);
+    pitchRow.appendChild(btn);
+    return btn;
+  };
+
+  addPitchBtn("down", getLauscherIconSVG("entry-down", { size: 22 }), tr("Tonhöhe tiefer", "Pitch down"), () => nudgeMelodyDictationPitch(ex, -1));
+  addPitchBtn("up", getLauscherIconSVG("entry-up", { size: 22 }), tr("Tonhöhe höher", "Pitch up"), () => nudgeMelodyDictationPitch(ex, 1));
+  addPitchBtn("sharp", getLauscherIconSVG("entry-sharp", { size: 22 }), tr("Kreuz", "Sharp"), () => toggleMelodyDictationAccidental(ex, 1), { pressed: lastIsNote && lastEvent.sign === 1, disabled: !lastIsNote });
+  addPitchBtn("flat", getLauscherIconSVG("entry-flat", { size: 22 }), tr("Be", "Flat"), () => toggleMelodyDictationAccidental(ex, -1), { pressed: lastIsNote && lastEvent.sign === -1, disabled: !lastIsNote });
+  addPitchBtn("natural", getLauscherIconSVG("entry-natural", { size: 22 }), tr("Auflösungszeichen", "Natural"), () => toggleMelodyDictationAccidental(ex, "nat"), { pressed: lastIsNote && lastEvent.sign === "nat", disabled: !lastIsNote });
+  addPitchBtn("undo", getRhythmModIconSVG("undo"), tr("Rückgängig", "Undo"), () => undoMelodyDictation(ex), { disabled: ex.undoStack.length === 0 });
+  addPitchBtn("delete", getRhythmModIconSVG("delete"), tr("Letztes Element löschen", "Delete last item"), () => deleteLastMelodyDictationEvent(ex), { disabled: activeBarEvents.length === 0 });
+
+  // Zeile 3 (Footer): Takt-Auswahl (+ ggf. Doppelkreuz bei gis-/dis-Moll) + Prüfen / Weiter
+  const footer = document.createElement("div");
+  footer.className = "entry-footer";
+
+  const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
+  const wrongSet = new Set(ex.wrongBars || []);
+
+  if (!resolved) {
+    const slots = document.createElement("div");
+    slots.className = "entry-slots";
+    slots.dir = "ltr";
+    slots.setAttribute("role", "group");
+    slots.setAttribute("aria-label", tr("Takt auswählen", "Select bar"));
+    ex.targetBars.forEach((_, idx) => {
+      const used = getRhythmBarTotalTicks(ex.draftBars[idx]);
+      const full = used === ex.barTicks;
+      const isErr = wrongSet.has(idx) || invalidSet.has(idx);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-tool" + (full ? " is-filled" : "");
+      btn.dataset.melodyBarBtn = String(idx);
+      btn.textContent = String(idx + 1);
+      btn.setAttribute("aria-pressed", String(ex.activeBar === idx));
+      btn.setAttribute("aria-invalid", String(isErr));
+      btn.setAttribute("aria-label", getRhythmBarStatusText(ex, idx));
+      btn.addEventListener("click", () => selectMelodyDictationBar(ex, idx));
+      slots.appendChild(btn);
+    });
+    footer.appendChild(slots);
+
+    if (melodyDictationNeedsDoubleSharp(ex)) {
+      const dsBtn = document.createElement("button");
+      dsBtn.type = "button";
+      dsBtn.className = "btn-tool";
+      dsBtn.dataset.entrySign = "double-sharp";
+      dsBtn.innerHTML = getLauscherIconSVG("entry-double-sharp", { size: 22 });
+      dsBtn.setAttribute("aria-label", tr("Doppelkreuz", "Double sharp"));
+      dsBtn.title = tr("Doppelkreuz", "Double sharp");
+      dsBtn.setAttribute("aria-pressed", String(lastIsNote && lastEvent.sign === "double-sharp"));
+      dsBtn.disabled = !lastIsNote;
+      dsBtn.addEventListener("click", () => toggleMelodyDictationAccidental(ex, "double-sharp"));
+      footer.appendChild(dsBtn);
+    }
+  } else {
+    const hint = document.createElement("span");
+    hint.className = "entry-feedback";
+    hint.textContent = ex.entryResult === "skip"
+      ? tr("Musterlösung angezeigt", "Solution shown")
+      : tr("Richtig notiert!", "Correctly notated!");
+    footer.appendChild(hint);
+  }
+
+  const check = document.createElement("button");
+  check.type = "button";
+  check.className = "btn-primary-action";
+  check.dataset.entryCheck = "1";
+  check.textContent = resolved ? tr("Weiter", "Next") : tr("Prüfen", "Check");
+  check.addEventListener("click", () => {
+    if (resolved) advanceMelodyDictation(ex);
+    else finishMelodyDictation(ex, false);
+  });
+  footer.appendChild(check);
+
+  const onKeyDown = ev => {
+    if (resolved) return;
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+      ev.preventDefault();
+      const count = ex.targetBars.length;
+      const next = (ex.activeBar + (ev.key === "ArrowRight" ? 1 : -1) + count) % count;
+      selectMelodyDictationBar(ex, next);
+      if (ev.target.dataset.melodyBarBtn != null) {
+        btnGrid.querySelector(`[data-melody-bar-btn="${next}"]`)?.focus();
+      }
+    } else if (ev.key === "ArrowUp" || ev.key === "ArrowDown") {
+      ev.preventDefault();
+      nudgeMelodyDictationPitch(ex, ev.key === "ArrowUp" ? 1 : -1);
+    } else if (ev.key === "Backspace" || ev.key === "Delete") {
+      ev.preventDefault();
+      deleteLastMelodyDictationEvent(ex);
+    } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") {
+      ev.preventDefault();
+      undoMelodyDictation(ex);
+    }
+  };
+  valRow.addEventListener("keydown", onKeyDown);
+  pitchRow.addEventListener("keydown", onKeyDown);
+  footer.addEventListener("keydown", onKeyDown);
+
+  btnGrid.appendChild(valRow);
+  btnGrid.appendChild(pitchRow);
+  btnGrid.appendChild(footer);
+}
+
+function refreshMelodyDictationLabels(ex) {
+  if (!ex || !ex.isMelodyDictation) return;
+  ex.keyName = notationKeyLabel(ex.keySignatureId, ex.tonality === "minor");
+  renderMelodyDictationView({ ex });
+  renderMelodyDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+}
+
+// =====================================================================
+// Tutorial-Demo & Modus-Registrierung
+// =====================================================================
+
+function melodyDictationDemo(base = {}) {
+  const targetBars = buildMelodyDictationTargetBars(
+    "none",
+    "4/4",
+    [{ tokens: ["q", "q", "h"] }, { tokens: ["h", "h"] }],
+    [0, 1, 2, 1, 0],
+    false
+  );
+  const demo = createMelodyDictationExercise({
+    level: 1,
+    keySignatureId: "none",
+    notationKeyMode: "none",
+    meterKey: "4/4",
+    targetBars,
+    isTutorialDemo: true
+  });
+  return { ...base, ...demo };
+}
+
+registerExerciseMode(MELODY_DICT_MODE_ID, {
+  generate: generateMelodyDictationExercise,
+  play: playMelodyDictation,
+  render: renderMelodyDictationView,
+  renderAnswer: renderMelodyDictationControls,
+  usesMinorKeySignature: isMelodyDictationMinorLevel,
+  levelLabel: melodyDictationLevelLabel,
+  refreshLabels: refreshMelodyDictationLabels,
+  streakScope: (mode, settings) => getNotationProgressNodeKey(mode, getExerciseModeCurrentLevel(mode, settings), settings.notationKeyMode),
+  tutorialGroup: MELODY_DICT_MODE_ID,
+  tutorialRecipe: {
+    groupId: MELODY_DICT_MODE_ID,
+    title: melodyDictationTitle,
+    lens: {
+      ...TUTORIAL_RECIPES.melody.lens,
+      ideaTitle: melodyDictationTitle,
+      ideaText: melodyDictationHint,
+      ideaMascotNote: melodyDictationPrompt,
+      ideaSvg: () => {
+        const sample = melodyDictationDemo();
+        sample.entryResult = "correct";
+        return buildMelodyDictationSVG(sample);
+      },
+      trickTitle: melodyDictationTitle,
+      tricks: () => [
+        tr(
+          "Wähle zuerst den Notenwert und tippe dann die Tonhöhe ins Notensystem. Mit ↑/↓ und ♯/♭/♮ korrigierst du die letzte Note.",
+          "Pick the note value first, then tap the pitch on the staff. Use ↑/↓ and ♯/♭/♮ to adjust the last note."
+        ),
+        tr(
+          "Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich. Fehler werden getrennt nach Rhythmus und Tonhöhe je Takt angezeigt.",
+          "An accidental applies to the same note in the same octave until the bar line. Errors are reported per bar for rhythm and pitch."
+        )
+      ],
+      startCta: () => tr("Gemeinsam üben", "Practise together")
+    },
+    buildCuratedExample: melodyDictationDemo,
+    guided: {
+      mode: "entry",
+      listenTitle: melodyDictationTitle,
+      listenText: melodyDictationHint,
+      actTitle: melodyDictationPrompt,
+      actText: () => tr(
+        "Notiere Takt 1 (c'–d'–e' als Viertel, Viertel, Halbe) und Takt 2 (d'–c' als Halbe, Halbe). Dann drücke „Prüfen“.",
+        "Notate bar 1 (C4–D4–E4 as quarter, quarter, half) and bar 2 (D4–C4 as half, half). Then press “Check”."
+      ),
+      doneTitle: () => tr("Richtig!", "Correct!"),
+      doneText: () => "C4 – D4 – E4 | D4 – C4",
+      playConfirmation: ex => playMelodyDictation({ ex, forceSimple: true })
+    },
+    scaffold: {
+      anchorText: melodyDictationTitle,
+      tipText: melodyDictationHint,
+      ahaText: () => tr("Richtig!", "Correct!")
+    }
+  }
+});
