@@ -4721,7 +4721,8 @@ registerColocatedPhrases({
     uk: "Знаки",
     ur: "کی سگنیچر",
     tr: "İşaretler",
-    ar: "التحويلات"
+    ar: "التحويلات",
+    fr: "Armure"
   },
   "Modulation": {
     es: "Modulación",

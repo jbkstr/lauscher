@@ -16314,5 +16314,265 @@ registerColocatedPhrases({
     ur: "دہرائی کو بعد کے لیے مؤخر کر دیا گیا۔",
     tr: "Tazeleme sonraya ertelendi.",
     ar: "تم تأجيل المراجعة إلى وقت لاحق."
+  },
+  "Einleitende Kadenz anhören": {
+    fr: "Écouter la cadence d’introduction",
+    es: "Escuchar la cadencia inicial",
+    it: "Ascolta la cadenza introduttiva",
+    pl: "Posłuchaj kadencji wstępnej",
+    uk: "Прослухати вступний каданс",
+    ur: "ابتدائی کیڈینس سنیں",
+    tr: "Giriş kadansını dinle",
+    ar: "الاستماع إلى القفلة التمهيدية"
+  },
+  "0–3 ♯/♭ (Standard)": {
+    fr: "0–3 ♯/♭ (Par défaut)",
+    es: "0–3 ♯/♭ (Estándar)",
+    it: "0–3 ♯/♭ (Predefinito)",
+    pl: "0–3 ♯/♭ (Domyślne)",
+    uk: "0–3 ♯/♭ (Стандарт)",
+    ur: "0–3 ♯/♭ (ڈیفالٹ)",
+    tr: "0–3 ♯/♭ (Varsayılan)",
+    ar: "0–3 ♯/♭ (افتراضي)"
+  },
+  "Leistungskurs · 4 Takte": {
+    fr: "Avancé · 4 mesures",
+    es: "Avanzado · 4 compases",
+    it: "Avanzato · 4 battute",
+    pl: "Zaawansowany · 4 takty",
+    uk: "Просунутий · 4 такти",
+    ur: "ایڈوانسڈ · 4 بار",
+    tr: "İleri düzey · 4 ölçü",
+    ar: "متقدّم · 4 مازورات"
+  },
+  "Dur & harmonisch Moll · Kadenz & eigene Vorzeichen": {
+    fr: "Majeur & mineur harmonique · cadence & armure libre",
+    es: "Mayor y menor armónica · cadencia y armadura propia",
+    it: "Maggiore e minore armonica · cadenza e armatura propria",
+    pl: "Dur i moll harmoniczny · kadencja i własne znaki",
+    uk: "Мажор і гармонічний мінор · каданс і власні знаки",
+    ur: "میجر اور ہارمونک مائنر · کیڈینس اور اپنا کی سگنیچر",
+    tr: "Majör ve armonik minör · kadans ve kendi donanımın",
+    ar: "كبير وصغير هارموني · قفلة ودليل مقام بنفسك"
+  },
+  "Keine Vorzeichen": {
+    fr: "Aucune armure",
+    es: "Sin armadura",
+    it: "Nessuna armatura",
+    pl: "Bez znaków przykluczowych",
+    uk: "Без ключових знаків",
+    ur: "کوئی کی سگنیچر نہیں",
+    tr: "Donanım yok",
+    ar: "بلا دليل مقام"
+  },
+  "1 Kreuz": {
+    fr: "1 dièse",
+    es: "1 sostenido",
+    it: "1 diesis",
+    pl: "1 krzyżyk",
+    uk: "1 дієз",
+    ur: "1 شارپ",
+    tr: "1 diyez",
+    ar: "1 دييز"
+  },
+  "{n} Kreuze": {
+    fr: "{n} dièses",
+    es: "{n} sostenidos",
+    it: "{n} diesis",
+    pl: "{n} krzyżyki",
+    uk: "{n} дієзи",
+    ur: "{n} شارپ",
+    tr: "{n} diyez",
+    ar: "{n} دييز"
+  },
+  "1 Be": {
+    fr: "1 bémol",
+    es: "1 bemol",
+    it: "1 bemolle",
+    pl: "1 bemol",
+    uk: "1 бемоль",
+    ur: "1 فلیٹ",
+    tr: "1 bemol",
+    ar: "1 بيمول"
+  },
+  "{n} Be": {
+    fr: "{n} bémols",
+    es: "{n} bemoles",
+    it: "{n} bemolli",
+    pl: "{n} bemole",
+    uk: "{n} бемолі",
+    ur: "{n} فلیٹ",
+    tr: "{n} bemol",
+    ar: "{n} بيمول"
+  },
+  "Generalvorzeichen": {
+    fr: "Armure",
+    es: "Armadura",
+    it: "Armatura di chiave",
+    pl: "Znaki przykluczowe",
+    uk: "Ключові знаки",
+    ur: "کی سگنیچر",
+    tr: "Donanım",
+    ar: "دليل المقام"
+  },
+  "Generalvorzeichen fehlen für {key}": {
+    fr: "Armure manquante pour {key}",
+    es: "Falta la armadura de {key}",
+    it: "Armatura mancante per {key}",
+    pl: "Brak znaków przykluczowych dla {key}",
+    uk: "Бракує ключових знаків для {key}",
+    ur: "{key} کے لیے کی سگنیچر موجود نہیں",
+    tr: "{key} için donanım eksik",
+    ar: "دليل المقام ناقص لمقام {key}"
+  },
+  "{key} hat keine Generalvorzeichen": {
+    fr: "{key} n’a pas d’armure",
+    es: "{key} no tiene armadura",
+    it: "{key} non ha armatura di chiave",
+    pl: "{key} nie ma znaków przykluczowych",
+    uk: "{key} не має ключових знаків",
+    ur: "{key} میں کوئی کی سگنیچر نہیں",
+    tr: "{key} tonunun donanımı yoktur",
+    ar: "مقام {key} بلا دليل مقام"
+  },
+  "Vorzeichenart (♯/♭) für {key} prüfen": {
+    fr: "Vérifie le type d’altération (♯/♭) pour {key}",
+    es: "Revisa el tipo de alteración (♯/♭) para {key}",
+    it: "Controlla il tipo di alterazione (♯/♭) per {key}",
+    pl: "Sprawdź rodzaj znaków (♯/♭) dla {key}",
+    uk: "Перевір тип знаків (♯/♭) для {key}",
+    ur: "{key} کے لیے نشان کی قسم (♯/♭) چیک کریں",
+    tr: "{key} için işaret türünü (♯/♭) kontrol et",
+    ar: "تحقّق من نوع التحويلات (♯/♭) لمقام {key}"
+  },
+  "Anzahl der Vorzeichen für {key} prüfen": {
+    fr: "Vérifie le nombre d’altérations pour {key}",
+    es: "Revisa el número de alteraciones para {key}",
+    it: "Controlla il numero di alterazioni per {key}",
+    pl: "Sprawdź liczbę znaków dla {key}",
+    uk: "Перевір кількість знаків для {key}",
+    ur: "{key} کے لیے کی سگنیچر کی تعداد چیک کریں",
+    tr: "{key} için donanım sayısını kontrol et",
+    ar: "تحقّق من عدد علامات التحويل لمقام {key}"
+  },
+  "Generalvorzeichen für {key} prüfen": {
+    fr: "Vérifie l’armure pour {key}",
+    es: "Revisa la armadura para {key}",
+    it: "Controlla l’armatura per {key}",
+    pl: "Sprawdź znaki przykluczowe dla {key}",
+    uk: "Перевір ключові знаки для {key}",
+    ur: "{key} کے لیے کی سگنیچر چیک کریں",
+    tr: "{key} için donanımı kontrol et",
+    ar: "تحقّق من دليل المقام لمقام {key}"
+  },
+  "Kadenz ({n}/4)": {
+    fr: "Cadence ({n}/4)",
+    es: "Cadencia ({n}/4)",
+    it: "Cadenza ({n}/4)",
+    pl: "Kadencja ({n}/4)",
+    uk: "Каданс ({n}/4)",
+    ur: "کیڈینس ({n}/4)",
+    tr: "Kadans ({n}/4)",
+    ar: "قفلة ({n}/4)"
+  },
+  "Prüfe zuerst die Generalvorzeichen und danach die markierten Takte.": {
+    fr: "Vérifie d’abord l’armure, puis les mesures indiquées.",
+    es: "Revisa primero la armadura y después los compases marcados.",
+    it: "Controlla prima l’armatura di chiave e poi le battute evidenziate.",
+    pl: "Sprawdź najpierw znaki przykluczowe, a potem zaznaczone takty.",
+    uk: "Спочатку перевір ключові знаки, а потім позначені такти.",
+    ur: "پہلے کی سگنیچر چیک کریں، پھر نشان زد بار دیکھیں۔",
+    tr: "Önce donanımı, ardından işaretli ölçüleri kontrol et.",
+    ar: "تحقّق أولًا من دليل المقام ثم من المازورات المعلّمة."
+  },
+  "Stelle oben die passenden Generalvorzeichen ein und prüfe erneut.": {
+    fr: "Règle l’armure correspondante ci-dessus et vérifie à nouveau.",
+    es: "Ajusta arriba la armadura correspondiente y vuelve a comprobar.",
+    it: "Imposta sopra l’armatura di chiave corretta e controlla di nuovo.",
+    pl: "Ustaw powyżej odpowiednie znaki przykluczowe i sprawdź ponownie.",
+    uk: "Налаштуй відповідні ключові знаки вище й перевір ще раз.",
+    ur: "اوپر درست کی سگنیچر سیٹ کریں اور دوبارہ چیک کریں۔",
+    tr: "Yukarıdan uygun donanımı ayarla ve tekrar kontrol et.",
+    ar: "اضبط دليل المقام المناسب في الأعلى ثم تحقّق مجددًا."
+  },
+  "Generalvorzeichen für die Tonart setzen, Kadenz hören und 4 Takte notieren.": {
+    fr: "Règle l’armure, écoute la cadence et note les 4 mesures.",
+    es: "Ajusta la armadura, escucha la cadencia y anota los 4 compases.",
+    it: "Imposta l’armatura, ascolta la cadenza e trascrivi le 4 battute.",
+    pl: "Ustaw znaki przykluczowe, posłuchaj kadencji i zapisz 4 takty.",
+    uk: "Вистав ключові знаки, послухай каданс і запиши 4 такти.",
+    ur: "ٹون کا کی سگنیچر لگائیں، کیڈینس سنیں اور 4 بار لکھیں۔",
+    tr: "Donanımı ayarla, kadansı dinle ve 4 ölçüyü notaya dök.",
+    ar: "اضبط دليل المقام واستمع إلى القفلة ثم دوّن 4 مازورات."
+  },
+  "Generalvorzeichen einstellen": {
+    fr: "Régler l’armure",
+    es: "Ajustar la armadura",
+    it: "Imposta armatura di chiave",
+    pl: "Ustaw znaki przykluczowe",
+    uk: "Налаштувати ключові знаки",
+    ur: "کی سگنیچر سیٹ کریں",
+    tr: "Donanımı ayarla",
+    ar: "ضبط دليل المقام"
+  },
+  "Ein Be hinzufügen oder ein Kreuz entfernen": {
+    fr: "Ajouter un bémol ou retirer un dièse",
+    es: "Añadir un bemol o quitar un sostenido",
+    it: "Aggiungi un bemolle o rimuovi un diesis",
+    pl: "Dodaj bemol lub usuń krzyżyk",
+    uk: "Додати бемоль або прибрати дієз",
+    ur: "ایک فلیٹ شامل کریں یا ایک شارپ ہٹائیں",
+    tr: "Bir bemol ekle veya bir diyez kaldır",
+    ar: "إضافة بيمول أو إزالة دييز"
+  },
+  "Richtung ♭": {
+    fr: "Vers ♭",
+    es: "Hacia ♭",
+    it: "Verso ♭",
+    pl: "W stronę ♭",
+    uk: "У бік ♭",
+    ur: "♭ کی طرف",
+    tr: "♭ yönünde",
+    ar: "باتجاه ♭"
+  },
+  "Tippen setzt auf 0 zurück": {
+    fr: "Appuie pour remettre à 0",
+    es: "Pulsa para volver a 0",
+    it: "Tocca per azzerare",
+    pl: "Dotknij, aby wyzerować",
+    uk: "Торкнись, щоб скинути до 0",
+    ur: "0 پر ری سیٹ کرنے کے لیے ٹیپ کریں",
+    tr: "0’a sıfırlamak için dokun",
+    ar: "اضغط للإعادة إلى 0"
+  },
+  "Auf 0 Vorzeichen zurücksetzen": {
+    fr: "Remettre à 0 altération",
+    es: "Restablecer a 0 alteraciones",
+    it: "Ripristina a 0 alterazioni",
+    pl: "Wyzeruj znaki przykluczowe",
+    uk: "Скинути до 0 знаків",
+    ur: "0 نشانات پر ری سیٹ کریں",
+    tr: "0 işarete sıfırla",
+    ar: "إعادة إلى 0 علامات تحويل"
+  },
+  "Ein Kreuz hinzufügen oder ein Be entfernen": {
+    fr: "Ajouter un dièse ou retirer un bémol",
+    es: "Añadir un sostenido o quitar un bemol",
+    it: "Aggiungi un diesis o rimuovi un bemolle",
+    pl: "Dodaj krzyżyk lub usuń bemol",
+    uk: "Додати дієз або прибрати бемоль",
+    ur: "ایک شارپ شامل کریں یا ایک فلیٹ ہٹائیں",
+    tr: "Bir diyez ekle veya bir bemol kaldır",
+    ar: "إضافة دييز أو إزالة بيمول"
+  },
+  "Richtung ♯": {
+    fr: "Vers ♯",
+    es: "Hacia ♯",
+    it: "Verso ♯",
+    pl: "W stronę ♯",
+    uk: "У бік ♯",
+    ur: "♯ کی طرف",
+    tr: "♯ yönünde",
+    ar: "باتجاه ♯"
   }
 });
