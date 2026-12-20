@@ -2,17 +2,14 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.57.0-beta (Build 76) – 2026-12-20
 
 **Added**
 - Daily rounds highlight a personal achievement and offer an optional major/minor encore after matching chord tasks. Both pieces can also be played from Songs by Ear without affecting scores. Available in all ten languages.
-- Added "Chord Progression Dictation" (`cadence-dictation`) under Cadences in all ten languages: five levels progressing from two root-position cadence chords in major, three chords with first inversions, four chords in major and minor with notated bass, four chords with dominant sevenths and both outer voices, up to twelve-chord 3×4 continuous progressions; single voice-led SATB realization via `voiceCadenceProgression`, unambiguous Roman-numeral and function-symbol display with separate chord/inversion/seventh and outer-voice evaluation, tonic reference, section replay preserving global positions 1–12, outer-voice/bass help (disabling first-try credit), post-solve comparison, mixer guard for bass-only stems, practice-mix and homework-link support, profile schema 11 migration, and its own guided tutorial.
-- Added "Two-Voice Dictation" (`notation-two-voice`) under Notation in all ten languages: five levels progressing from writing one outer voice on a fixed quarter-note grid with the other voice visible, to both voices on a shared grid, up to two-bar free-rhythm dictations in major and harmonic minor with independent rhythms, rests and intra-bar ties; aligned dual-staff SVG, voice-separated editing/undo preserving beat position, per-voice/bar rhythm and pitch (octave) feedback, isolated-voice help (disabling first-try credit), post-solve texture/voice comparison, mixer guard for bass-only stems, practice-mix support and its own guided tutorial.
-- Added "Hear voices" (`voice-listening`) under Melody in all ten languages: follow an announced upper, lower, or middle voice across five levels of two- and three-part textures (same and independent rhythms, major and minor) with three notated choices, isolated-voice help (disabling unassisted first-try credit), post-solve full-vs-solo comparison, mixer guard when only bass is active, practice-mix support and its own guided tutorial.
-- Prepared multi-voice dictation with a shared timeline, independent voice editing and playback that preserves the written outer voices.
-- Added Sight-Singing under Notation with five levels, a starting note and per-note feedback. Added optional singing practice to the advanced music and college entrance paths.
-- Added "Sing Melodies" (`sing-melody`) under Melody: echo-sing 3- to 5-note major and minor phrases across five levels in your vocal range with shared-octave sequence evaluation, breath-pause tolerance, per-note feedback cards with compact note names, a multi-note pitch trace, its own guided tutorial and updated microphone privacy notices.
-- Prepared an isolated sung-phrase evaluator with shared octave alignment, transition handling and synthetic pitch-trace tests.
+- Chord Progression Dictation takes you from two chords to twelve. Replay sections, check inversions and sevenths, and compare the outer voices with your answer.
+- In Two-Voice Dictation, start with one voice already written out and work up to writing both voices with independent rhythms.
+- In Hear Voices, follow the upper, middle or lower voice in a two- or three-part passage. Listen to the voice on its own to check what you heard.
+- Try Sight-Singing under Notation or echo short phrases in Sing Melodies under Melody. Both offer five levels and feedback on each note. Singing practice is optional in the advanced music and college entrance paths.
 - Added Level 6 (advanced course / music-college level) to free melody dictation: 4-bar 4/4 dictations in mixed major and harmonic minor with an ambitus beyond one octave, an introductory full cadence (I–IV–V–I / i–iv–V–i, also replayable via the cadence reference button), and a spoiler-free key-signature entry control (`♭`/`♯` stepper with undo and differentiated key-signature feedback).
 - Linked free rhythm and melody dictations as optional deepening steps in the Advanced Music Course (P4) and Music College Foundations (P5) learning paths without affecting existing 100% completions.
 
@@ -22,6 +19,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Improved free melody dictation entry: moved the `+` insert-note button to the top-left with an accent colour, highlighted the active note on the staff, and made previously placed notes tappable for pitch, accidental, tie and delete edits.
 - Localized Sing Melodies and Sight-Singing in French, Spanish, Italian, Polish, Ukrainian, Urdu, Turkish and Arabic.
 - Overhauled the refresher system so higher mastered or actively practised levels supersede lower ones in the same track, intervals stretch from 14 to 180 days with a 3-task check, gentle step-back and permanent completion, category pages show at most one refresher suggestion with a "Later" snooze button, passed exams refresh covered practice levels and supersede lower exam repeats, and daily rounds & reminders focus on the active learning path or chosen focuses with a cooldown between refresher rounds.
+
+**Fixed**
+- Made more room for free melody dictation on short screens and fixed clipped Urdu text in Sight-Singing.
+- Fixed answer tile layouts in modulation, phrase listening and theory exercises.
+- Centred the Check button label in notation and melody gap exercises.
 
 ## 0.56.0-beta (Build 75) – 2026-12-20
 

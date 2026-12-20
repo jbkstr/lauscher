@@ -5701,3 +5701,61 @@
     line-height: 1.1;
   }
 }
+
+/* Kurze Fenster: Referenz und Eingabekopf teilen sich eine Zeile. */
+@media (max-height: 580px) {
+  #viewExercise.fit-3 > .bottom-dock:has(> .melody-dict-grid:not(.hidden)) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    align-content: center;
+    gap: 2px 6px;
+    padding-block: 0;
+  }
+  #viewExercise.fit-3 > .bottom-dock:has(> .melody-dict-grid) > :not(.tonic-ref-row, .input-header) {
+    grid-column: 1 / -1;
+  }
+  #viewExercise.fit-3 .melody-dict-grid#degreeButtonsGrid:not(.hidden) {
+    gap: 2px;
+    padding-block: 0;
+  }
+  #viewExercise.fit-3 > .bottom-dock:has(> .melody-dict-grid) .tonic-ref-row:has(.is-landscape-docked) {
+    padding-inline: 38px 0;
+  }
+  #viewExercise.fit-3:has(.melody-dict-grid) .input-prompt {
+    min-width: 0;
+    font-size: 0.75rem;
+    white-space: normal;
+  }
+  #viewExercise.fit-3:has(.melody-dict-grid) .input-header {
+    min-width: 0;
+  }
+}
+:root:lang(ur) #centralStageCard.is-sing-match #stageMainText {
+  line-height: 1.5;
+}
+@media (orientation: landscape) and (max-height: 320px) {
+  #viewExercise.fit-3 .melody-dict-grid .entry-controls button,
+  #viewExercise.fit-3 .melody-dict-grid .entry-footer button {
+    min-height: 24px;
+    padding-block: 0;
+  }
+  #viewExercise.fit-3 .melody-dict-keysig-row {
+    padding-block: 0;
+  }
+  #viewExercise.fit-3 .melody-dict-grid#degreeButtonsGrid:not(.hidden) {
+    gap: 1px;
+  }
+  #viewExercise.fit-3:has(.melody-dict-grid) .input-header {
+    row-gap: 0;
+    padding-block: 0;
+  }
+  #viewExercise.fit-3 > .bottom-dock:has(> .melody-dict-grid) .tonic-ref-row:has(.is-landscape-docked) {
+    padding-inline-start: 32px;
+    min-height: 28px;
+  }
+  #viewExercise.fit-3 > .bottom-dock:has(> .melody-dict-grid) .stage-mascot.is-landscape-docked {
+    width: 28px;
+    height: 28px;
+  }
+}
