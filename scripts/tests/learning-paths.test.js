@@ -801,4 +801,39 @@ module.exports = t => {
       appState.profile = profileBackup;
     }
   });
+
+  runTest("Übungsfortschritt zurücksetzen: sicherer Pfadschritt wird offen und nach Rückgängig wieder sicher; Prüfungen & Meilensteine bleiben", () => {
+    const profileBackup = appState.profile;
+    try {
+      appState.profile = sb.createDefaultProfile();
+      const pathObj = sb.getLearningPathById("choir-fit");
+      assert.ok(pathObj);
+      const steps = sb.getLearningPathSteps(pathObj);
+      const practiceStep = steps.find(e => e.step.kind === "practice" && sb.getLearningPathStepKey(e.step) === "solfege:1")?.step;
+      const examStep = steps.find(e => e.step.kind === "exam")?.step;
+      assert.ok(practiceStep && examStep);
+
+      const today = sb.getLevelStatsDay();
+      appState.profile.levelStats["solfege:1"] = [30, 0xFFFFF, today, 3, 1, 0, today + 14, 0];
+      appState.profile.examHistory = [{ categoryKey: "interval", levelId: "interval_l2", percent: 85 }];
+      appState.profile.achievements.unlocked = { "path-stage-1": { ts: 1 } };
+
+      assert.equal(sb.getLearningPathStepStatus(practiceStep), "done");
+      assert.equal(sb.getLearningPathStepStatus(examStep), "done");
+
+      const res = sb.resetExerciseProgressKeys(["solfege:1"]);
+      assert.equal(res.ok, true);
+      assert.equal(sb.getLearningPathStepStatus(practiceStep), null, "zurückgesetzter Übungsschritt ist im Lernpfad wieder offen");
+      assert.equal(sb.getLearningPathStepStatus(examStep), "done", "bestandene Prüfung bleibt erhalten");
+      assert.ok(appState.profile.achievements.unlocked["path-stage-1"], "Meilensteine bleiben erhalten");
+
+      const undone = res.undo();
+      assert.equal(undone.ok, true);
+      assert.equal(sb.getLearningPathStepStatus(practiceStep), "done", "nach Rückgängig ist der Schritt wieder sicher");
+      assert.equal(sb.getLearningPathStepStatus(examStep), "done");
+      assert.ok(appState.profile.achievements.unlocked["path-stage-1"]);
+    } finally {
+      appState.profile = profileBackup;
+    }
+  });
 };

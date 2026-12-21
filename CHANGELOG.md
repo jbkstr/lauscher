@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Added a "Manage progress" menu in exercise level pickers to selectively reset a single practised level or all levels of the active exercise scope (with instant UI updates across views, learning paths and reminders, plus 6.5-second undo that preserves key order and intermediate results while leaving practice time, calendar and milestones untouched).
 - Added Jazz by Ear and Aural Skills learning paths, pulse and rhythm echo practice, paired listening questions, cadence analysis and optional voice sing-back. Both paths are available in all ten languages. All required steps work without a microphone.
 - Added four Jazz Phrases levels under Melody (1-bar motif recognition, 2-bar gap completion with protected rhythm, straight ii–V–I dictation, and 2-bar swing dictation with isolated melody playback, explicit melody/accompaniment timeline, profile schema 16, and the interactive Jazz Phrasing & Swing guide).
 - Added Minor and Major Third as the second listening comparison topic (twelve ascending intervals across C4–B4 with balanced A/B variants, fixed sampled grand piano playback, seven-day interval, personal re-listening, and independent storage in profile schema 15) alongside a new musical encore with two melody openings differing only in the third.

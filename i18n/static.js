@@ -8728,6 +8728,78 @@ registerColocatedStatic({
     tr: "Seçim sayfalarındaki açıklamaları göster veya gizle",
     ar: "إظهار أو إخفاء الأوصاف في صفحات الاختيار"
   },
+  "category.progressManageAria": {
+    de: "Fortschritt verwalten",
+    en: "Manage progress",
+    fr: "Gérer la progression",
+    es: "Gestionar progreso",
+    it: "Gestisci progressi",
+    pl: "Zarządzaj postępami",
+    uk: "Керувати прогресом",
+    ur: "پیش رفت کا انتظام کریں",
+    tr: "İlerlemeyi yönet",
+    ar: "إدارة التقدّم"
+  },
+  "category.progressResetTitle": {
+    de: "Fortschritt zurücksetzen",
+    en: "Reset progress",
+    fr: "Réinitialiser la progression",
+    es: "Restablecer progreso",
+    it: "Ripristina progressi",
+    pl: "Zresetuj postępy",
+    uk: "Скинути прогрес",
+    ur: "پیش رفت ری سیٹ کریں",
+    tr: "İlerlemeyi sıfırla",
+    ar: "إعادة ضبط التقدّم"
+  },
+  "category.progressResetWhichAria": {
+    de: "Welche Stufen?",
+    en: "Which levels?",
+    fr: "Quels niveaux ?",
+    es: "¿Qué niveles?",
+    it: "Quali livelli?",
+    pl: "Które poziomy?",
+    uk: "Які рівні?",
+    ur: "کون سی سطحیں؟",
+    tr: "Hangi seviyeler?",
+    ar: "أي مستويات؟"
+  },
+  "category.progressResetSingle": {
+    de: "Einzelne Stufe",
+    en: "Single level",
+    fr: "Un seul niveau",
+    es: "Un solo nivel",
+    it: "Singolo livello",
+    pl: "Pojedynczy poziom",
+    uk: "Окремий рівень",
+    ur: "ایک سطح",
+    tr: "Tek seviye",
+    ar: "مستوى واحد"
+  },
+  "category.progressResetSelectAria": {
+    de: "Geübte Stufe auswählen",
+    en: "Choose practised level",
+    fr: "Choisir un niveau pratiqué",
+    es: "Elegir un nivel practicado",
+    it: "Scegli un livello esercitato",
+    pl: "Wybierz ćwiczony poziom",
+    uk: "Вибрати пройдений рівень",
+    ur: "مشق کی گئی سطح منتخب کریں",
+    tr: "Çalışılan seviyeyi seç",
+    ar: "اختر مستوى تم التمرّن عليه"
+  },
+  "category.progressResetNote": {
+    de: "Übezeit, Kalender und Meilensteine bleiben erhalten.",
+    en: "Practice time, calendar and milestones remain unchanged.",
+    fr: "Le temps de pratique, le calendrier et les étapes clés restent conservés.",
+    es: "El tiempo de práctica, el calendario y los logros se conservan.",
+    it: "Tempo di pratica, calendario e traguardi restano invariati.",
+    pl: "Czas ćwiczeń, kalendarz i kamienie milowe pozostają bez zmian.",
+    uk: "Час занять, календар і досягнення залишаються без змін.",
+    ur: "مشق کا وقت، کیلنڈر اور سنگِ میل برقرار رہیں گے۔",
+    tr: "Çalışma süresi, takvim ve dönüm noktaları korunur.",
+    ar: "يبقى وقت التمرين والتقويم والإنجازات دون تغيير."
+  },
   "settings.distanceHelpShortSub": {
     de: "Halbtöne, Klaviertasten oder Bünde",
     en: "Semitones, piano keys or frets",

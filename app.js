@@ -1341,6 +1341,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   // aria-expanded/aria-controls der Pillen folgen ihren Fenstern; echte Reiter-Leisten mit Pfeiltasten
   initPillPopoverA11y();
+  if (typeof initCategoryProgressResetUI === "function") initCategoryProgressResetUI();
   initRovingTablists();
 
   document.addEventListener("click", (e) => {

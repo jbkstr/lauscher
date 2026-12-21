@@ -470,6 +470,14 @@
           </svg>
         </button>
 
+        <button id="categoryProgressResetBtn" type="button" class="icon-btn category-progress-reset-btn hidden" title="Fortschritt verwalten" aria-label="Fortschritt verwalten" aria-controls="categoryProgressResetPopover" aria-expanded="false" aria-haspopup="dialog" data-i18n-title="category.progressManageAria" data-i18n-aria="category.progressManageAria">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="19" cy="12" r="2"/>
+          </svg>
+        </button>
+
         <button id="openMixerBtn" class="icon-btn" title="Lautstärke" aria-label="Lautstärke" data-i18n-title="header.mixerTitle" data-i18n-aria="header.mixerTitle">
           <svg id="masterVolIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
@@ -480,6 +488,36 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
+        </button>
+      </div>
+
+      <div id="categoryProgressResetPopover" class="category-progress-reset-popover hidden" role="dialog" aria-labelledby="categoryProgressResetTitle">
+        <div class="category-progress-reset-top">
+          <h3 id="categoryProgressResetTitle" class="category-progress-reset-title" data-i18n="category.progressResetTitle">Fortschritt zurücksetzen</h3>
+          <button id="categoryProgressResetCloseBtn" type="button" class="category-progress-reset-close" aria-label="Schließen" data-i18n-aria="common.close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"/>
+            </svg>
+          </button>
+        </div>
+        <div id="categoryProgressResetScope" class="category-progress-reset-scope"></div>
+        <div id="categoryProgressResetOptions" class="category-progress-reset-options" role="radiogroup" aria-label="Welche Stufen?" data-i18n-aria="category.progressResetWhichAria">
+          <label id="categoryProgressResetOneLabel" class="category-progress-reset-radio">
+            <input id="categoryProgressResetModeOne" type="radio" name="categoryProgressResetMode" value="one" checked>
+            <span data-i18n="category.progressResetSingle">Einzelne Stufe</span>
+          </label>
+          <select id="categoryProgressResetSelect" class="category-progress-reset-select" aria-label="Geübte Stufe auswählen" data-i18n-aria="category.progressResetSelectAria"></select>
+          <label id="categoryProgressResetAllLabel" class="category-progress-reset-radio">
+            <input id="categoryProgressResetModeAll" type="radio" name="categoryProgressResetMode" value="all">
+            <span id="categoryProgressResetAllText"></span>
+          </label>
+        </div>
+        <p id="categoryProgressResetNote" class="category-progress-reset-note" data-i18n="category.progressResetNote">Übezeit, Kalender und Meilensteine bleiben erhalten.</p>
+        <button id="categoryProgressResetApplyBtn" type="button" class="category-progress-reset-apply">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/>
+          </svg>
+          <span id="categoryProgressResetApplyLabel"></span>
         </button>
       </div>
     </header>

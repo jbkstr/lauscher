@@ -858,9 +858,10 @@ function initPillPopoverA11y() {
 // Escape: offene Pillen-Fenster & Dropdowns schließen; lag der Fokus im Fenster (oder auf der Pille), zurück auf die Pille
 function closeTransientPopoversFromKeyboard() {
   const open = PILL_POPOVER_PAIRS.find(([popId]) => isPillPopoverOpen(popId));
+  const resetOpen = typeof isCategoryProgressResetOpen === "function" && isCategoryProgressResetOpen();
   const active = document.activeElement;
-  const pop = open ? document.getElementById(open[0]) : null;
-  const btn = open ? document.getElementById(open[1]) : null;
+  const pop = open ? document.getElementById(open[0]) : (resetOpen ? document.getElementById("categoryProgressResetPopover") : null);
+  const btn = open ? document.getElementById(open[1]) : (resetOpen ? document.getElementById("categoryProgressResetBtn") : null);
   const focusBelongs = Boolean(pop && btn && (active === btn || !active || active === document.body || pop.contains?.(active)));
   closeTransientPopovers();
   if (focusBelongs) btn.focus?.({ preventScroll: true });
@@ -922,6 +923,7 @@ function closeTransientPopovers() {
   });
   // Mitsing-Fenster (nur das per Pille geöffnete; die automatische Einführung stellt z. B. ein Tutorial selbst zurück)
   if (typeof closeSingAlongHint === "function") closeSingAlongHint();
+  if (typeof closeCategoryProgressResetPopover === "function") closeCategoryProgressResetPopover({ restoreFocus: false });
   if (typeof closeTunerDropdowns === "function") closeTunerDropdowns();
   if (typeof closeCapoDropdowns === "function") closeCapoDropdowns();
   if (typeof closeProfileMixMenu === "function") closeProfileMixMenu();
@@ -1168,7 +1170,7 @@ function navigateBackFromUI() {
 }
 
 function hasOpenTransientPopover() {
-  return PILL_POPOVER_PAIRS.some(([popId]) => isPillPopoverOpen(popId)) || Boolean(typeof _openMixMenuId !== "undefined" && _openMixMenuId) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
+  return PILL_POPOVER_PAIRS.some(([popId]) => isPillPopoverOpen(popId)) || (typeof isCategoryProgressResetOpen === "function" && isCategoryProgressResetOpen()) || Boolean(typeof _openMixMenuId !== "undefined" && _openMixMenuId) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
 }
 
 function minimizeOrExitNativeApp() {
@@ -2218,6 +2220,9 @@ function switchView(targetView, options = {}) {
   document.getElementById("backBtn")?.classList.toggle("hidden", isMainTabView);
   if (typeof syncExerciseHomeworkButtonVisibility === "function") {
     syncExerciseHomeworkButtonVisibility();
+  }
+  if (typeof syncCategoryProgressResetButton === "function") {
+    syncCategoryProgressResetButton();
   }
 
   document.querySelectorAll(".nav-tab").forEach(tab => {

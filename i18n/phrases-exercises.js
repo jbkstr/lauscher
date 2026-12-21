@@ -19194,5 +19194,95 @@ registerColocatedPhrases({
     ur: "کئی آوازیں اور سُر کی تبدیلی",
     tr: "Çok seslilik ve ton değişimleri",
     ar: "تعدد الأصوات وتغيّر السلم"
+  },
+  "Fortschritt zurücksetzen": {
+    fr: "Réinitialiser la progression",
+    es: "Restablecer progreso",
+    it: "Ripristina progressi",
+    pl: "Zresetuj postępy",
+    uk: "Скинути прогрес",
+    ur: "پیش رفت ری سیٹ کریں",
+    tr: "İlerlemeyi sıfırla",
+    ar: "إعادة ضبط التقدّم"
+  },
+  "Alle {n} Stufen zurücksetzen": {
+    fr: "Réinitialiser les {n} niveaux",
+    es: "Restablecer los {n} niveles",
+    it: "Ripristina tutti i {n} livelli",
+    pl: "Zresetuj wszystkie {n} poziomów",
+    uk: "Скинути всі {n} рівнів",
+    ur: "تمام {n} سطحیں ری سیٹ کریں",
+    tr: "Tüm {n} seviyeyi sıfırla",
+    ar: "إعادة ضبط جميع المستويات ({n})"
+  },
+  "Fortschritt": {
+    fr: "Progression",
+    es: "Progreso",
+    it: "Progressi",
+    pl: "Postępy",
+    uk: "Прогрес",
+    ur: "پیش رفت",
+    tr: "İlerleme",
+    ar: "التقدّم"
+  },
+  "{target} zurücksetzen": {
+    fr: "Réinitialiser {target}",
+    es: "Restablecer {target}",
+    it: "Ripristina {target}",
+    pl: "Zresetuj {target}",
+    uk: "Скинути {target}",
+    ur: "{target} ری سیٹ کریں",
+    tr: "{target} sıfırla",
+    ar: "إعادة ضبط {target}"
+  },
+  "Alle {n} Stufen": {
+    fr: "Tous les {n} niveaux",
+    es: "Todos los {n} niveles",
+    it: "Tutti i {n} livelli",
+    pl: "Wszystkie {n} poziomów",
+    uk: "Усі {n} рівнів",
+    ur: "تمام {n} سطحیں",
+    tr: "Tüm {n} seviye",
+    ar: "جميع المستويات ({n})"
+  },
+  "Fortschritt zurückgesetzt.": {
+    fr: "Progression réinitialisée.",
+    es: "Progreso restablecido.",
+    it: "Progressi azzerati.",
+    pl: "Zresetowano postępy.",
+    uk: "Прогрес скинуто.",
+    ur: "پیش رفت ری سیٹ ہو گئی۔",
+    tr: "İlerleme sıfırlandı.",
+    ar: "تمت إعادة ضبط التقدّم."
+  },
+  "Alle {n} Stufen zurückgesetzt.": {
+    fr: "Les {n} niveaux ont été réinitialisés.",
+    es: "Se restablecieron los {n} niveles.",
+    it: "Tutti i {n} livelli ripristinati.",
+    pl: "Zresetowano wszystkie {n} poziomów.",
+    uk: "Усі {n} рівнів скинуто.",
+    ur: "تمام {n} سطحیں ری سیٹ ہو گئیں۔",
+    tr: "Tüm {n} seviye sıfırlandı.",
+    ar: "تمت إعادة ضبط جميع المستويات ({n})."
+  },
+  "{target} zurückgesetzt.": {
+    fr: "{target} réinitialisé.",
+    es: "{target} restablecido.",
+    it: "{target} ripristinato.",
+    pl: "Zresetowano: {target}.",
+    uk: "{target} скинуто.",
+    ur: "{target} ری سیٹ ہو گیا۔",
+    tr: "{target} sıfırlandı.",
+    ar: "تمت إعادة ضبط {target}."
+  },
+  "Fortschritt wiederhergestellt.": {
+    fr: "Progression restaurée.",
+    es: "Progreso restaurado.",
+    it: "Progressi ripristinati.",
+    pl: "Przywrócono postępy.",
+    uk: "Прогрес відновлено.",
+    ur: "پیش رفت بحال ہو گئی۔",
+    tr: "İlerleme geri yüklendi.",
+    ar: "تمت استعادة التقدّم."
   }
 });

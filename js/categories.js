@@ -473,6 +473,7 @@ function markExerciseNodeProgress(container) {
   if (state.activeCategory === "warmup") syncWarmupCategoryOptions(container);
   container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge, .node-refresh-chip, .node-refresh-hint").forEach(el => el.remove());
   container.querySelectorAll(".subpage-node-btn").forEach(btn => btn.classList.remove("is-started", "is-mastered", "is-refresh", "is-next"));
+  syncCategoryProgressResetButton(container);
   if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return;
 
   const statusLabels = {
@@ -570,6 +571,653 @@ function renderNodeRefreshHint(primaryRefresh, firstGrid = null) {
 /** Marker der offenen Kategorie-Seite auffrischen (nach einer Übung oder bei geändertem Schalter) */
 function refreshCategoryNodeProgress() {
   markExerciseNodeProgress(document.getElementById("categoryPageContent"));
+}
+
+// ---------- GEZIELTES ZURÜCKSETZEN DES ÜBUNGSFORTSCHRITTS (profile.levelStats) ----------
+const ENABLE_EXERCISE_PROGRESS_RESET = true;
+let _exerciseProgressResetUndoToken = 0;
+let _pendingExerciseProgressUndo = null;
+let _exerciseProgressResetUndoToastActive = false;
+let _exerciseProgressResetOpenScopeSignature = "";
+
+/** Alle offenen Rückgängig-Aktionen verwerfen (z. B. nach Profilwechsel, Import oder Profil-Reset). */
+function invalidateExerciseProgressResetUndo() {
+  _exerciseProgressResetUndoToken += 1;
+  _pendingExerciseProgressUndo = null;
+  if (_exerciseProgressResetUndoToastActive) {
+    _exerciseProgressResetUndoToastActive = false;
+    if (typeof hideAppToast === "function") hideAppToast();
+  }
+}
+
+function getCategoryProgressResetScopeTitle(container, options = {}) {
+  const category = options.category ?? state?.activeCategory ?? "";
+  const sectionId = options.sectionId ?? state?.activeCategorySection ?? null;
+  const baseTitle = String(
+    options.sectionTitle
+    ?? state?.activeCategorySectionTitle
+    ?? (typeof getCategoryTitle === "function" ? getCategoryTitle(category) : "")
+    ?? ""
+  ).replace(/\s+/g, " ").trim();
+  const firstBtn = options.firstBtn || null;
+  if (!baseTitle) return "";
+
+  if (category === "notation") {
+    if (sectionId === "notation-keys") {
+      const clefPill = container?.querySelector?.("[data-notation-trainer-clef].active");
+      const rangePill = container?.querySelector?.("[data-notation-trainer-lvl].active");
+      const modeFromBtn = firstBtn?.dataset?.notationMode || "";
+      let clefLabel = clefPill?.textContent?.replace(/\s+/g, " ").trim() || "";
+      if (!clefLabel && modeFromBtn) {
+        if (modeFromBtn === "notation-mixed") clefLabel = tr("Schlüssel-Mix", "Mixed");
+        else if (modeFromBtn === "notation-grand") clefLabel = tr("Doppelsystem", "Grand Staff");
+        else if (typeof getLocalizedNotationClefName === "function" && typeof getNotationClefFromMode === "function") {
+          clefLabel = getLocalizedNotationClefName(getNotationClefFromMode(modeFromBtn));
+        }
+      }
+      const rangeLabel = rangePill?.textContent?.replace(/\s+/g, " ").trim()
+        || (firstBtn?.dataset?.notationLvl ? tf("Stufe {n}", "Level {n}", { n: firstBtn.dataset.notationLvl }) : "");
+      return [baseTitle, clefLabel, rangeLabel].filter(Boolean).join(" · ");
+    }
+    const launchMode = firstBtn?.dataset?.launchNotation || "";
+    if (launchMode) {
+      const parts = [baseTitle];
+      if ((sectionId === "notation-intervals" || sectionId === "notation-build") && typeof getNotationIntervalVariant === "function") {
+        const variant = getNotationIntervalVariant(launchMode);
+        if (variant) parts.push(variant);
+      }
+      if (typeof isNotationStaffMode === "function" && isNotationStaffMode(launchMode)) {
+        const keyGroup = firstBtn?.dataset?.notationKeygroup || "none";
+        const keyLabel = typeof getLocalizedNotationKeyModeLabel === "function"
+          ? getLocalizedNotationKeyModeLabel(keyGroup, false)
+          : keyGroup;
+        if (keyLabel) parts.push(keyLabel);
+      }
+      return parts.filter(Boolean).join(" · ");
+    }
+  }
+  return baseTitle;
+}
+
+/**
+ * Wertet die sichtbaren Stufen-Zeilen unter #categoryPageContent aus und liefert eindeutige
+ * Fortschrittsschlüssel, lokalisierte Beschriftungen und geübte Stufen (unabhängig von showProgressHints).
+ */
+function collectCategoryProgressResetModel(container, options = {}) {
+  const category = options.category ?? state?.activeCategory ?? "";
+  const sectionId = options.sectionId !== undefined ? options.sectionId : (state?.activeCategorySection || null);
+  const levelStats = options.levelStats !== undefined ? options.levelStats : state?.profile?.levelStats;
+  const empty = {
+    supported: false,
+    category,
+    sectionId,
+    scopeTitle: "",
+    scopeSignature: "",
+    totalCount: 0,
+    practicedCount: 0,
+    allKeys: [],
+    items: [],
+    practicedItems: []
+  };
+  if (!ENABLE_EXERCISE_PROGRESS_RESET || !container || !sectionId) return empty;
+  const buttons = typeof container.querySelectorAll === "function"
+    ? [...container.querySelectorAll(".subpage-node-btn")]
+    : [];
+  if (!buttons.length) return empty;
+
+  const seenKeys = new Set();
+  const rawItems = [];
+  let firstValidBtn = null;
+  for (const btn of buttons) {
+    const key = getExerciseProgressNodeKey(btn);
+    if (!key || !LEVEL_STATS_KEY_RE.test(key) || seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    if (!firstValidBtn) firstValidBtn = btn;
+    const rawTitle = (btn.querySelector?.(".node-title")?.textContent || "").replace(/\s+/g, " ").trim();
+    const rawSub = (btn.querySelector?.(".node-sub")?.textContent || "").replace(/\s+/g, " ").trim();
+    const sectionEl = typeof btn.closest === "function" ? btn.closest(".subpage-section") : null;
+    const headingEl = sectionEl?.querySelector?.(".subpage-section-title-main") || sectionEl?.querySelector?.(".subpage-section-title");
+    const sectionHeading = (headingEl?.textContent || "").replace(/\s+/g, " ").trim();
+    rawItems.push({ key, rawTitle, rawSub, sectionHeading });
+  }
+  if (!rawItems.length) return empty;
+
+  const titleCounts = new Map();
+  rawItems.forEach(item => {
+    titleCounts.set(item.rawTitle, (titleCounts.get(item.rawTitle) || 0) + 1);
+  });
+
+  const qualified = rawItems.map(item => {
+    const needsSection = !item.rawTitle || (titleCounts.get(item.rawTitle) || 0) > 1;
+    let baseLabel = item.rawTitle;
+    if (needsSection && item.sectionHeading && item.sectionHeading !== item.rawTitle) {
+      baseLabel = item.rawTitle ? `${item.sectionHeading} · ${item.rawTitle}` : item.sectionHeading;
+    }
+    return { ...item, baseLabel, titleWasUnique: !needsSection };
+  });
+
+  const baseCounts = new Map();
+  qualified.forEach(item => {
+    baseCounts.set(item.baseLabel, (baseCounts.get(item.baseLabel) || 0) + 1);
+  });
+
+  const finalLabels = qualified.map((item, idx) => {
+    if ((baseCounts.get(item.baseLabel) || 0) <= 1 && item.baseLabel) {
+      return { ...item, label: item.baseLabel };
+    }
+    const withSub = item.rawSub ? `${item.baseLabel} (${item.rawSub})` : `${item.baseLabel || item.key} (${idx + 1})`;
+    return { ...item, label: withSub };
+  });
+
+  const finalLabelCounts = new Map();
+  finalLabels.forEach(item => {
+    finalLabelCounts.set(item.label, (finalLabelCounts.get(item.label) || 0) + 1);
+  });
+  const dedupedLabels = finalLabels.map((item, idx) => (
+    (finalLabelCounts.get(item.label) || 0) > 1
+      ? { ...item, label: `${item.label} (${idx + 1})` }
+      : item
+  ));
+
+  const colonPrefixCounts = new Map();
+  dedupedLabels.forEach(item => {
+    if (item.titleWasUnique && item.label.includes(":")) {
+      const prefix = item.label.split(":")[0].trim();
+      if (prefix) colonPrefixCounts.set(prefix, (colonPrefixCounts.get(prefix) || 0) + 1);
+    }
+  });
+
+  const items = dedupedLabels.map(item => {
+    let shortLabel = item.label;
+    if (item.titleWasUnique && item.label.includes(":")) {
+      const prefix = item.label.split(":")[0].trim();
+      if (prefix && colonPrefixCounts.get(prefix) === 1) shortLabel = prefix;
+    }
+    const rec = levelStats && typeof levelStats === "object" && !Array.isArray(levelStats)
+      ? levelStats[item.key]
+      : null;
+    const practiced = Array.isArray(rec) && rec[0] >= 1;
+    return {
+      key: item.key,
+      label: item.label,
+      shortLabel,
+      practiced
+    };
+  });
+
+  const practicedItems = items.filter(i => i.practiced);
+  const allKeys = items.map(i => i.key);
+  const scopeTitle = getCategoryProgressResetScopeTitle(container, {
+    category,
+    sectionId,
+    sectionTitle: options.sectionTitle,
+    firstBtn: firstValidBtn
+  });
+  const scopeSignature = `${category}|${sectionId}|${allKeys.join(",")}`;
+  return {
+    supported: true,
+    category,
+    sectionId,
+    scopeTitle,
+    scopeSignature,
+    totalCount: items.length,
+    practicedCount: practicedItems.length,
+    allKeys,
+    items,
+    practicedItems
+  };
+}
+
+/**
+ * Entfernt ausschließlich die angegebenen vorhandenen Einträge aus profile.levelStats und speichert sofort.
+ * Sichert nur die entfernten Datensätze samt ursprünglicher Schlüsselreihenfolge für ein sicheres Rückgängig.
+ */
+function resetExerciseProgressKeys(targetKeys, options = {}) {
+  const profile = options.profile || state?.profile;
+  if (!profile || !profile.levelStats || typeof profile.levelStats !== "object" || Array.isArray(profile.levelStats)) {
+    return { ok: false, removedCount: 0, removedKeys: [], error: "empty" };
+  }
+  const current = profile.levelStats;
+  const originalOrder = Object.keys(current);
+  const validTargets = [];
+  const seen = new Set();
+  for (const key of (Array.isArray(targetKeys) ? targetKeys : [])) {
+    if (typeof key !== "string" || !LEVEL_STATS_KEY_RE.test(key) || seen.has(key)) continue;
+    if (!Object.prototype.hasOwnProperty.call(current, key)) continue;
+    seen.add(key);
+    validTargets.push(key);
+  }
+  if (!validTargets.length) {
+    return { ok: false, removedCount: 0, removedKeys: [], error: "empty" };
+  }
+
+  const removeSet = new Set(validTargets);
+  const removedEntries = {};
+  const nextLevelStats = {};
+  for (const key of originalOrder) {
+    const val = current[key];
+    if (removeSet.has(key)) {
+      removedEntries[key] = Array.isArray(val) ? val.slice() : val;
+    } else {
+      nextLevelStats[key] = val;
+    }
+  }
+
+  const prevLevelStats = current;
+  profile.levelStats = nextLevelStats;
+  const saved = typeof saveUserProfile === "function"
+    ? saveUserProfile(profile, { requireWrite: true, silent: Boolean(options.silent) })
+    : false;
+  if (!saved) {
+    profile.levelStats = prevLevelStats;
+    return { ok: false, removedCount: 0, removedKeys: [], error: "storage" };
+  }
+
+  _exerciseProgressResetUndoToken += 1;
+  const snapshot = {
+    token: _exerciseProgressResetUndoToken,
+    profileRef: profile,
+    originalOrder,
+    removedEntries,
+    used: false
+  };
+  _pendingExerciseProgressUndo = snapshot;
+  return {
+    ok: true,
+    removedCount: validTargets.length,
+    removedKeys: validTargets,
+    snapshot,
+    undo: () => restoreExerciseProgressSnapshot(snapshot, options)
+  };
+}
+
+/**
+ * Stellt zuvor gelöschte Einträge in ihrer ursprünglichen Schlüsselreihenfolge wieder her.
+ * Zwischenzeitlich neu erspielte Ergebnisse (auch für zurückgesetzte Stufen) und fremde Änderungen bleiben erhalten.
+ */
+function restoreExerciseProgressSnapshot(snapshot, options = {}) {
+  const profile = state?.profile;
+  if (
+    !snapshot
+    || snapshot.used
+    || snapshot.token !== _exerciseProgressResetUndoToken
+    || !profile
+    || profile !== snapshot.profileRef
+  ) {
+    return { ok: false, restoredCount: 0, restoredKeys: [], error: "stale" };
+  }
+  const current = (profile.levelStats && typeof profile.levelStats === "object" && !Array.isArray(profile.levelStats))
+    ? profile.levelStats
+    : {};
+  const originalOrder = Array.isArray(snapshot.originalOrder) ? snapshot.originalOrder : [];
+  const originalSet = new Set(originalOrder);
+  const removedEntries = snapshot.removedEntries || {};
+  const toRestoreSet = new Set(
+    Object.keys(removedEntries).filter(k => !Object.prototype.hasOwnProperty.call(current, k))
+  );
+
+  const orderedKeys = Object.keys(current);
+  for (let i = 0; i < originalOrder.length; i++) {
+    const key = originalOrder[i];
+    if (!toRestoreSet.has(key)) continue;
+    let insertAt = -1;
+    // Direkt vor dem nächsten ursprünglichen Nachfolger einfügen, der noch existiert
+    for (let j = i + 1; j < originalOrder.length; j++) {
+      const idx = orderedKeys.indexOf(originalOrder[j]);
+      if (idx !== -1) {
+        insertAt = idx;
+        break;
+      }
+    }
+    if (insertAt === -1) {
+      // Sonst direkt nach dem letzten ursprünglichen Vorgänger (vor komplett neu hinzugekommenen Schlüsseln)
+      for (let j = i - 1; j >= 0; j--) {
+        const idx = orderedKeys.indexOf(originalOrder[j]);
+        if (idx !== -1) {
+          insertAt = idx + 1;
+          break;
+        }
+      }
+    }
+    if (insertAt === -1) {
+      // Weder Nachfolger noch Vorgänger im Profil: vor neu erspielten Schlüsseln einfügen
+      const firstNewIdx = orderedKeys.findIndex(k => !originalSet.has(k));
+      insertAt = firstNewIdx === -1 ? orderedKeys.length : firstNewIdx;
+    }
+    orderedKeys.splice(insertAt, 0, key);
+  }
+
+  const restoredLevelStats = {};
+  const restoredKeys = [];
+  for (const key of orderedKeys) {
+    if (Object.prototype.hasOwnProperty.call(current, key)) {
+      restoredLevelStats[key] = current[key];
+    } else if (toRestoreSet.has(key)) {
+      const rec = removedEntries[key];
+      restoredLevelStats[key] = Array.isArray(rec) ? rec.slice() : rec;
+      restoredKeys.push(key);
+    }
+  }
+
+  const prevLevelStats = profile.levelStats;
+  profile.levelStats = restoredLevelStats;
+  const saved = typeof saveUserProfile === "function"
+    ? saveUserProfile(profile, { requireWrite: true, silent: Boolean(options.silent) })
+    : false;
+  if (!saved) {
+    profile.levelStats = prevLevelStats;
+    return { ok: false, restoredCount: 0, restoredKeys: [], error: "storage" };
+  }
+
+  snapshot.used = true;
+  if (_pendingExerciseProgressUndo === snapshot) _pendingExerciseProgressUndo = null;
+  _exerciseProgressResetUndoToastActive = false;
+  return { ok: true, restoredCount: restoredKeys.length, restoredKeys };
+}
+
+function isCategoryProgressResetOpen() {
+  if (typeof document === "undefined") return false;
+  const pop = document.getElementById("categoryProgressResetPopover");
+  return Boolean(pop && !pop.classList.contains("hidden"));
+}
+
+function positionCategoryProgressResetPopover() {
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  const pop = document.getElementById("categoryProgressResetPopover");
+  const btn = document.getElementById("categoryProgressResetBtn");
+  const bar = pop?.parentElement;
+  if (!pop || !btn || !bar || pop.classList.contains("hidden")) return;
+  const barRect = bar.getBoundingClientRect?.();
+  const btnRect = btn.getBoundingClientRect?.();
+  if (!barRect || !btnRect || !(barRect.width > 0) || !(btnRect.width > 0)) return;
+  const isRtl = document.documentElement?.getAttribute?.("dir") === "rtl";
+  const vw = window.innerWidth || barRect.width;
+  if (vw <= 540) {
+    pop.style.insetInlineEnd = "0px";
+    return;
+  }
+  const offsetEnd = isRtl
+    ? Math.max(0, Math.round(btnRect.left - barRect.left))
+    : Math.max(0, Math.round(barRect.right - btnRect.right));
+  const popWidth = pop.offsetWidth || 338;
+  const maxOffset = Math.max(0, Math.floor(barRect.width - popWidth));
+  pop.style.insetInlineEnd = `${Math.min(offsetEnd, maxOffset)}px`;
+}
+
+function closeCategoryProgressResetPopover(options = {}) {
+  if (typeof document === "undefined") return;
+  const pop = document.getElementById("categoryProgressResetPopover");
+  const btn = document.getElementById("categoryProgressResetBtn");
+  const wasOpen = Boolean(pop && !pop.classList.contains("hidden"));
+  if (pop) pop.classList.add("hidden");
+  if (btn) {
+    btn.classList.remove("chip-open");
+    btn.setAttribute("aria-expanded", "false");
+  }
+  _exerciseProgressResetOpenScopeSignature = "";
+  if (wasOpen && options.restoreFocus && btn && !btn.disabled && !btn.classList.contains("hidden")) {
+    btn.focus?.({ preventScroll: true });
+  }
+}
+
+function updateCategoryProgressResetActionLabel(model) {
+  if (typeof document === "undefined" || !model) return;
+  const modeAll = document.getElementById("categoryProgressResetModeAll");
+  const select = document.getElementById("categoryProgressResetSelect");
+  const applyLabel = document.getElementById("categoryProgressResetApplyLabel");
+  if (!applyLabel) return;
+  const singleLevelOnly = model.totalCount <= 1;
+  const isAll = !singleLevelOnly && Boolean(modeAll?.checked);
+  if (select) select.classList.toggle("hidden", singleLevelOnly || isAll);
+  if (singleLevelOnly) {
+    applyLabel.textContent = tr("Fortschritt zurücksetzen", "Reset progress");
+    return;
+  }
+  if (isAll) {
+    applyLabel.textContent = tf("Alle {n} Stufen zurücksetzen", "Reset all {n} levels", { n: model.totalCount });
+    return;
+  }
+  const chosenKey = select?.value || model.practicedItems[0]?.key || "";
+  const chosen = model.practicedItems.find(item => item.key === chosenKey) || model.practicedItems[0];
+  const target = chosen?.shortLabel || chosen?.label || tr("Fortschritt", "Progress");
+  applyLabel.textContent = tf("{target} zurücksetzen", "Reset {target}", { target });
+}
+
+function renderCategoryProgressResetPopover(model) {
+  if (typeof document === "undefined" || !model) return;
+  const scopeEl = document.getElementById("categoryProgressResetScope");
+  const optionsEl = document.getElementById("categoryProgressResetOptions");
+  const modeOne = document.getElementById("categoryProgressResetModeOne");
+  const modeAll = document.getElementById("categoryProgressResetModeAll");
+  const allLabel = document.getElementById("categoryProgressResetAllLabel");
+  const allText = document.getElementById("categoryProgressResetAllText");
+  const select = document.getElementById("categoryProgressResetSelect");
+  const applyBtn = document.getElementById("categoryProgressResetApplyBtn");
+
+  if (scopeEl) scopeEl.textContent = model.scopeTitle;
+  const singleLevelOnly = model.totalCount <= 1;
+  if (optionsEl) optionsEl.classList.toggle("hidden", singleLevelOnly);
+  if (allLabel) allLabel.classList.toggle("hidden", singleLevelOnly);
+  if (allText && !singleLevelOnly) {
+    allText.textContent = tf("Alle {n} Stufen", "All {n} levels", { n: model.totalCount });
+  }
+  if (select) {
+    const prevValue = select.value;
+    select.innerHTML = "";
+    model.practicedItems.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item.key;
+      opt.textContent = item.label;
+      select.appendChild(opt);
+    });
+    const nextValue = model.practicedItems.some(item => item.key === prevValue)
+      ? prevValue
+      : (model.practicedItems[0]?.key || "");
+    select.value = nextValue;
+  }
+  if (singleLevelOnly && modeOne) modeOne.checked = true;
+  if (modeAll && singleLevelOnly) modeAll.checked = false;
+  if (applyBtn) applyBtn.disabled = model.practicedCount === 0;
+  updateCategoryProgressResetActionLabel(model);
+}
+
+function syncCategoryProgressResetButton(container = null) {
+  if (typeof document === "undefined") return null;
+  const btn = document.getElementById("categoryProgressResetBtn");
+  const root = container || document.getElementById("categoryPageContent");
+  const isCategoryView = state?.currentView === "category";
+  const model = isCategoryView
+    ? collectCategoryProgressResetModel(root)
+    : collectCategoryProgressResetModel(null);
+
+  if (btn) {
+    const show = Boolean(ENABLE_EXERCISE_PROGRESS_RESET && isCategoryView && model.supported);
+    btn.classList.toggle("hidden", !show);
+    btn.disabled = !show || model.practicedCount === 0;
+    if (!show || btn.disabled) {
+      if (isCategoryProgressResetOpen()) closeCategoryProgressResetPopover({ restoreFocus: false });
+    }
+  }
+  if (isCategoryProgressResetOpen()) {
+    if (!model.supported || model.practicedCount === 0 || (_exerciseProgressResetOpenScopeSignature && _exerciseProgressResetOpenScopeSignature !== model.scopeSignature)) {
+      closeCategoryProgressResetPopover({ restoreFocus: false });
+    } else {
+      renderCategoryProgressResetPopover(model);
+    }
+  }
+  return model;
+}
+
+function openCategoryProgressResetPopover() {
+  if (typeof document === "undefined" || !ENABLE_EXERCISE_PROGRESS_RESET) return false;
+  if (state?.currentView !== "category") return false;
+  const root = document.getElementById("categoryPageContent");
+  const model = collectCategoryProgressResetModel(root);
+  if (!model.supported || model.practicedCount === 0) {
+    syncCategoryProgressResetButton(root);
+    return false;
+  }
+  if (typeof closeTransientPopovers === "function") closeTransientPopovers();
+  const pop = document.getElementById("categoryProgressResetPopover");
+  const btn = document.getElementById("categoryProgressResetBtn");
+  const modeOne = document.getElementById("categoryProgressResetModeOne");
+  const modeAll = document.getElementById("categoryProgressResetModeAll");
+  const applyBtn = document.getElementById("categoryProgressResetApplyBtn");
+  if (!pop || !btn) return false;
+
+  if (modeOne) modeOne.checked = true;
+  if (modeAll) modeAll.checked = false;
+  _exerciseProgressResetOpenScopeSignature = model.scopeSignature;
+  renderCategoryProgressResetPopover(model);
+  pop.classList.remove("hidden");
+  btn.classList.add("chip-open");
+  btn.setAttribute("aria-expanded", "true");
+  positionCategoryProgressResetPopover();
+  const focusTarget = model.totalCount <= 1 ? applyBtn : modeOne;
+  focusTarget?.focus?.({ preventScroll: true });
+  return true;
+}
+
+function refreshAfterExerciseProgressChange() {
+  if (typeof document === "undefined") return;
+  if (state?.currentView === "category") {
+    refreshCategoryNodeProgress();
+  } else {
+    syncCategoryProgressResetButton();
+    if (state?.currentView === "home") {
+      if (typeof renderHomeQuickMixBar === "function") renderHomeQuickMixBar();
+      if (typeof renderDailyRoundStartPane === "function") renderDailyRoundStartPane();
+    } else if (state?.currentView === "paths") {
+      if (typeof renderLearningPathsView === "function") renderLearningPathsView();
+    } else if (state?.currentView === "path-detail") {
+      if (typeof renderLearningPathDetailView === "function") renderLearningPathDetailView();
+    } else if (state?.currentView === "space") {
+      if (typeof renderProfileAccountView === "function") renderProfileAccountView();
+    }
+  }
+  if (typeof getOpenModalName === "function" && getOpenModalName() === "daily-round" && typeof renderDailyRoundStartPane === "function") {
+    renderDailyRoundStartPane();
+  }
+}
+
+function applyCategoryProgressResetSelection() {
+  if (typeof document === "undefined" || !ENABLE_EXERCISE_PROGRESS_RESET) return { ok: false, error: "disabled" };
+  if (state?.currentView !== "category") {
+    closeCategoryProgressResetPopover({ restoreFocus: false });
+    return { ok: false, error: "view" };
+  }
+  const root = document.getElementById("categoryPageContent");
+  const model = collectCategoryProgressResetModel(root);
+  if (!model.supported || model.practicedCount === 0 || (_exerciseProgressResetOpenScopeSignature && _exerciseProgressResetOpenScopeSignature !== model.scopeSignature)) {
+    closeCategoryProgressResetPopover({ restoreFocus: false });
+    syncCategoryProgressResetButton(root);
+    return { ok: false, error: "stale" };
+  }
+
+  const singleLevelOnly = model.totalCount <= 1;
+  const modeAll = document.getElementById("categoryProgressResetModeAll");
+  const select = document.getElementById("categoryProgressResetSelect");
+  const isAll = !singleLevelOnly && Boolean(modeAll?.checked);
+
+  let targetKeys = [];
+  let toastMessage = "";
+  if (singleLevelOnly) {
+    targetKeys = [model.practicedItems[0].key];
+    toastMessage = tr("Fortschritt zurückgesetzt.", "Progress reset.");
+  } else if (isAll) {
+    targetKeys = model.allKeys;
+    toastMessage = tf("Alle {n} Stufen zurückgesetzt.", "All {n} levels reset.", { n: model.totalCount });
+  } else {
+    const selectedKey = select?.value || "";
+    const chosen = model.practicedItems.find(item => item.key === selectedKey);
+    if (!chosen) {
+      renderCategoryProgressResetPopover(model);
+      return { ok: false, error: "empty" };
+    }
+    targetKeys = [chosen.key];
+    toastMessage = tf("{target} zurückgesetzt.", "{target} reset.", { target: chosen.shortLabel || chosen.label });
+  }
+
+  const result = resetExerciseProgressKeys(targetKeys);
+  if (!result.ok) return result;
+
+  closeCategoryProgressResetPopover({ restoreFocus: false });
+  refreshAfterExerciseProgressChange();
+  if (typeof showUndoToast === "function") {
+    _exerciseProgressResetUndoToastActive = true;
+    showUndoToast(toastMessage, () => {
+      const undone = result.undo();
+      if (!undone.ok) return;
+      refreshAfterExerciseProgressChange();
+      if (state?.currentView === "category") {
+        const triggerBtn = document.getElementById("categoryProgressResetBtn");
+        if (triggerBtn && !triggerBtn.disabled && !triggerBtn.classList.contains("hidden")) {
+          triggerBtn.focus?.({ preventScroll: true });
+        }
+      }
+      if (typeof announceForScreenReader === "function") {
+        announceForScreenReader(tr("Fortschritt wiederhergestellt.", "Progress restored."));
+      }
+    });
+    const undoBtn = document.querySelector("#appToast .app-toast-action");
+    if (undoBtn) undoBtn.focus?.({ preventScroll: true });
+  }
+  return result;
+}
+
+function initCategoryProgressResetUI() {
+  if (typeof document === "undefined" || initCategoryProgressResetUI._bound) return;
+  initCategoryProgressResetUI._bound = true;
+
+  const triggerBtn = document.getElementById("categoryProgressResetBtn");
+  const pop = document.getElementById("categoryProgressResetPopover");
+  const closeBtn = document.getElementById("categoryProgressResetCloseBtn");
+  const modeOne = document.getElementById("categoryProgressResetModeOne");
+  const modeAll = document.getElementById("categoryProgressResetModeAll");
+  const select = document.getElementById("categoryProgressResetSelect");
+  const applyBtn = document.getElementById("categoryProgressResetApplyBtn");
+
+  triggerBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (isCategoryProgressResetOpen()) {
+      closeCategoryProgressResetPopover({ restoreFocus: true });
+    } else {
+      openCategoryProgressResetPopover();
+    }
+  });
+
+  closeBtn?.addEventListener("click", () => {
+    closeCategoryProgressResetPopover({ restoreFocus: true });
+  });
+
+  const onSelectionChange = () => {
+    if (!isCategoryProgressResetOpen()) return;
+    const model = collectCategoryProgressResetModel(document.getElementById("categoryPageContent"));
+    if (!model.supported || model.practicedCount === 0) {
+      closeCategoryProgressResetPopover({ restoreFocus: false });
+      syncCategoryProgressResetButton();
+      return;
+    }
+    updateCategoryProgressResetActionLabel(model);
+  };
+
+  modeOne?.addEventListener("change", onSelectionChange);
+  modeAll?.addEventListener("change", onSelectionChange);
+  select?.addEventListener("change", onSelectionChange);
+
+  applyBtn?.addEventListener("click", () => {
+    applyCategoryProgressResetSelection();
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!isCategoryProgressResetOpen()) return;
+    if (pop?.contains(e.target) || triggerBtn?.contains(e.target)) return;
+    closeCategoryProgressResetPopover({ restoreFocus: false });
+  });
+
+  window.addEventListener("resize", () => {
+    if (isCategoryProgressResetOpen()) positionCategoryProgressResetPopover();
+  });
 }
 
 function markBeginnerExerciseNodes(container) {
@@ -3368,6 +4016,7 @@ function openCategoryPage(categoryKey, options = {}) {
   }
   // Erst nach dem Einblenden der Ansicht messbar
   fitCategoryNodeCircleLabels(container);
+  syncCategoryProgressResetButton(container);
 }
 
 /**

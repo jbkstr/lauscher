@@ -3210,6 +3210,7 @@ function commitProfileImport(prepared) {
       throw new Error("storage-unavailable");
     }
     state.profile = next;
+    if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
     if (typeof syncRetroactiveAchievements === "function") {
       syncRetroactiveAchievements({ save: false });
     }
@@ -3554,6 +3555,7 @@ function disarmProfileResetConfirm() {
 function resetUserProfile() {
   if (isHearingComparisonActive()) setModalVisibility(null);
   state.profile = createDefaultProfile();
+  if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
   // Schwächen-Gewichte sind mit dem neuen Profil leer; das Sitzungs-Gedächtnis ebenfalls leeren
   if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
   // Übungsstand (Stufen & Optionen aller Übungen) ebenfalls auf die App-Standards
@@ -3707,6 +3709,7 @@ function performFullAppReset() {
   if (typeof renderStageStreakUI === "function") renderStageStreakUI();
 
   state.profile = createDefaultProfile();
+  if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
   // Wie beim Erststart: Hell/Dunkel des Systems übernehmen
   state.settings.appearance = "system";
   state.settings.theme = "waldlichtung";

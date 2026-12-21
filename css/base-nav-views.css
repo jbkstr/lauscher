@@ -128,6 +128,208 @@
   transform: scale(0.95);
 }
 
+/* Gezieltes Zurücksetzen des Übungsfortschritts (Header-Knopf & Popover in #viewCategory) */
+.category-progress-reset-btn {
+  color: var(--raccoon-dark);
+}
+
+.category-progress-reset-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.category-progress-reset-btn:disabled:active {
+  background-color: var(--surface-white);
+  color: var(--raccoon-dark);
+  transform: none;
+}
+
+.category-progress-reset-btn[aria-expanded="true"],
+.category-progress-reset-btn.chip-open {
+  background-color: var(--sage-soft);
+  border-color: var(--sage-strong);
+  color: var(--sage-strong);
+}
+
+.category-progress-reset-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 90;
+  width: min(338px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  background-color: var(--surface-white);
+  color: var(--raccoon-dark);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  box-shadow: var(--shadow-float), var(--shadow-card);
+  padding: 12px 17px 17px;
+  box-sizing: border-box;
+  text-align: start;
+}
+
+.category-progress-reset-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block: -4px 0;
+  margin-inline: 0 -10px;
+}
+
+.category-progress-reset-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--raccoon-dark);
+  min-width: 0;
+}
+
+.category-progress-reset-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--raccoon-muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.category-progress-reset-scope {
+  font-size: 0.8125rem;
+  line-height: 1.32;
+  font-weight: 500;
+  color: var(--raccoon-muted);
+  margin: -3px 0 13px;
+  overflow-wrap: break-word;
+}
+
+.category-progress-reset-options {
+  border-block: 1px solid var(--border-soft);
+  padding: 3px 0;
+}
+
+.category-progress-reset-radio {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.26;
+  color: var(--raccoon-dark);
+  cursor: pointer;
+}
+
+.category-progress-reset-radio input[type="radio"] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--sage-strong);
+  cursor: pointer;
+}
+
+.category-progress-reset-select {
+  display: block;
+  margin-block: 0 6px;
+  margin-inline: 27px 0;
+  width: calc(100% - 27px);
+  min-height: 44px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--raccoon-dark);
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.category-progress-reset-note {
+  margin: 14px 0;
+  font-size: 0.8125rem;
+  line-height: 1.42;
+  font-weight: 500;
+  color: var(--raccoon-muted);
+}
+
+.category-progress-reset-apply {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--mute-border);
+  border-radius: 13px;
+  background-color: var(--mute-bg);
+  color: var(--status-err-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: filter 0.14s ease, transform 0.1s ease, background-color 0.14s ease;
+}
+
+.category-progress-reset-apply:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.category-progress-reset-apply:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.category-progress-reset-apply svg {
+  flex: none;
+}
+
+@media (hover: hover) {
+  .category-progress-reset-btn:not(:disabled):hover {
+    background-color: var(--surface-warm);
+  }
+
+  .category-progress-reset-btn[aria-expanded="true"]:not(:disabled):hover,
+  .category-progress-reset-btn.chip-open:not(:disabled):hover {
+    background-color: var(--sage-soft);
+    filter: brightness(0.96);
+  }
+
+  .category-progress-reset-close:hover {
+    background-color: var(--surface-warm);
+    color: var(--raccoon-dark);
+  }
+
+  .category-progress-reset-apply:not(:disabled):hover {
+    filter: brightness(0.95);
+  }
+}
+
+@media (max-width: 420px) {
+  .category-progress-reset-popover {
+    padding: 12px 14px 15px;
+  }
+
+  .category-progress-reset-title {
+    font-size: 1rem;
+  }
+}
+
 .mute-btn {
   background-color: var(--sage-soft);
   color: var(--sage-strong);

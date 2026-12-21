@@ -809,4 +809,297 @@ module.exports = (t) => {
       appState.profile = profileBackup;
     }
   });
+
+  runTest("Übungsfortschritt zurücksetzen: einzelne Stufe, alle Stufen, Reihenfolge, Neuladen, Rückgängig & Speicherausfall", () => {
+    const profileBackup = appState.profile;
+    const origSave = sb.saveUserProfile;
+    const today = sb.getLevelStatsDay();
+    const fullBits = (1 << 20) - 1;
+    const makeBtn = ({ dataset, title, sub = "", sectionTitle = "" }) => ({
+      dataset,
+      querySelector(sel) {
+        if (sel === ".node-title") return { textContent: title };
+        if (sel === ".node-sub") return sub ? { textContent: sub } : null;
+        return null;
+      },
+      closest(sel) {
+        if (sel === ".subpage-section" && sectionTitle) {
+          return {
+            querySelector(q) {
+              if (q === ".subpage-section-title" || q === ".subpage-section-title-main") return { textContent: sectionTitle };
+              return null;
+            }
+          };
+        }
+        return null;
+      }
+    });
+    const makeContainer = (buttons) => ({
+      querySelectorAll(sel) { return sel === ".subpage-node-btn" ? buttons : []; },
+      querySelector() { return null; }
+    });
+    const makeInterval12Container = () => makeContainer([
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "1" }, title: "Stufe 1: Einsteiger", sectionTitle: "Dur-Intervalle" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "2" }, title: "Stufe 2: Dur 1–4", sectionTitle: "Dur-Intervalle" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "3" }, title: "Stufe 3: Dur 5–8", sectionTitle: "Dur-Intervalle" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "4" }, title: "Stufe 4: Dur-Tonleiter", sectionTitle: "Dur-Intervalle" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "6" }, title: "Moll 1: Einsteiger", sectionTitle: "Moll-Intervalle" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "7" }, title: "Moll 2: Moll 1–4", sectionTitle: "Moll-Intervalle" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "8" }, title: "Moll 3: Moll 5–8", sectionTitle: "Moll-Intervalle" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "9" }, title: "Moll 4: Moll-Tonleiter", sectionTitle: "Moll-Intervalle" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "11" }, title: "Umfang 1: Bis zur Quinte", sectionTitle: "Nach Umfang" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "12" }, title: "Umfang 2: Bis zur Oktave", sectionTitle: "Nach Umfang" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "13" }, title: "Umfang 3: Bis zur Oktave + Tritonus", sectionTitle: "Nach Umfang" }),
+      makeBtn({ dataset: { launchInt: "interval-melodic", intLvl: "5" }, title: "Stufe 5: Chromatisch", sectionTitle: "Chromatisch" })
+    ]);
+
+    try {
+      // 1. Ausgangslage: Dur 1 & 2 sicher, Dur 3 geübt, Moll 1 sicher + zweite Übung (Abwärts & Solfège)
+      appState.profile = sb.createDefaultProfile();
+      appState.profile.achievements.stats.practiceDays = ["2026-12-20"];
+      appState.profile.achievements.stats.practiceDaySeconds = { "2026-12-20": 900 };
+      appState.profile.achievements.unlocked = { "first-steps": { ts: 1 } };
+      appState.profile.examHistory = [{ categoryKey: "interval", levelId: "interval_l1", percent: 90 }];
+      appState.profile.levelStats = {
+        "interval-melodic:1": [25, fullBits, today - 4, 3, 1, 0, today + 10, 0],
+        "interval-melodic-down:1": [20, fullBits, today - 3, 2, 1, 0, today + 11, 0],
+        "interval-melodic:2": [22, fullBits, today - 2, 2, 1, 0, today + 12, 0],
+        "interval-melodic:3": [6, 0b110111, today - 1, 1, 0, 0, 0, 0],
+        "interval-melodic:6": [24, fullBits, today, 2, 1, 0, today + 14, 0],
+        "solfege:1": [10, 0b1111111111, today, 1, 0, 0, 0, 0]
+      };
+      const initialOrder = Object.keys(appState.profile.levelStats);
+      const initialDur3 = appState.profile.levelStats["interval-melodic:3"].slice();
+      assert.equal(sb.saveUserProfile(appState.profile, { requireWrite: true }), true);
+
+      const container = makeInterval12Container();
+      const model = sb.collectCategoryProgressResetModel(container, {
+        category: "interval",
+        sectionId: "interval-melodic",
+        sectionTitle: "Melodische Intervalle (Aufwärts)"
+      });
+      assert.equal(model.supported, true);
+      assert.equal(model.totalCount, 12);
+      assert.equal(model.practicedCount, 4);
+      assert.deepEqual(
+        Array.from(model.practicedItems, i => i.key),
+        ["interval-melodic:1", "interval-melodic:2", "interval-melodic:3", "interval-melodic:6"]
+      );
+      assert.equal(model.practicedItems[2].shortLabel, "Stufe 3");
+      assert.equal(model.practicedItems[3].shortLabel, "Moll 1");
+
+      // Dur 3 einzeln zurücksetzen: nur dessen Stand verschwindet
+      const singleRes = sb.resetExerciseProgressKeys(["interval-melodic:3"]);
+      assert.equal(singleRes.ok, true);
+      assert.equal(singleRes.removedCount, 1);
+      assert.equal(appState.profile.levelStats["interval-melodic:3"], undefined);
+      assert.ok(appState.profile.levelStats["interval-melodic:1"]);
+      assert.ok(appState.profile.levelStats["interval-melodic:2"]);
+      assert.ok(appState.profile.levelStats["interval-melodic:6"]);
+      assert.ok(appState.profile.levelStats["interval-melodic-down:1"]);
+      assert.ok(appState.profile.levelStats["solfege:1"]);
+      // Übezeit, Kalender, Meilensteine und Prüfungen bleiben unberührt
+      assert.deepEqual([...appState.profile.achievements.stats.practiceDays], ["2026-12-20"]);
+      assert.equal(appState.profile.achievements.stats.practiceDaySeconds["2026-12-20"], 900);
+      assert.ok(appState.profile.achievements.unlocked["first-steps"]);
+      assert.equal(appState.profile.examHistory.length, 1);
+
+      // Rückgängig stellt Datensatz und Schlüsselreihenfolge exakt wieder her
+      const singleUndo = singleRes.undo();
+      assert.equal(singleUndo.ok, true);
+      assert.deepEqual(Object.keys(appState.profile.levelStats), initialOrder);
+      assert.deepEqual([...appState.profile.levelStats["interval-melodic:3"]], initialDur3);
+      // Ein zweiter Undo-Aufruf derselben Aktion greift nicht erneut
+      assert.equal(singleRes.undo().ok, false);
+
+      // 2. Alle zwölf Stufen des Beispiels zurücksetzen: nur die 4 geübten dieser Übung verschwinden
+      const allRes = sb.resetExerciseProgressKeys(model.allKeys);
+      assert.equal(allRes.ok, true);
+      assert.equal(allRes.removedCount, 4);
+      assert.deepEqual(
+        Object.keys(appState.profile.levelStats),
+        ["interval-melodic-down:1", "solfege:1"],
+        "Abwärts und Solfège bleiben erhalten"
+      );
+
+      // Nach Neuladen aus localStorage bleibt der Zustand erhalten
+      const reloaded = sb.loadUserProfile();
+      assert.deepEqual(Object.keys(reloaded.levelStats).sort(), ["interval-melodic-down:1", "solfege:1"]);
+
+      // Rückgängig für „Alle“ stellt alle 4 Stufen in der exakten Reihenfolge wieder her
+      const allUndo = allRes.undo();
+      assert.equal(allUndo.ok, true);
+      assert.deepEqual(Object.keys(appState.profile.levelStats), initialOrder);
+
+      // 3. Speicherausfall beim Reset → vorheriger Zustand bleibt erhalten, kein Erfolg
+      sb.saveUserProfile = () => false;
+      const failReset = sb.resetExerciseProgressKeys(["interval-melodic:3"], { silent: true });
+      assert.equal(failReset.ok, false);
+      assert.equal(failReset.error, "storage");
+      assert.deepEqual(Object.keys(appState.profile.levelStats), initialOrder);
+      assert.deepEqual([...appState.profile.levelStats["interval-melodic:3"]], initialDur3);
+
+      // 4. Speicherausfall beim Rückgängig → gelöschter Zustand bleibt konsistent, kein Erfolg
+      sb.saveUserProfile = origSave;
+      const okBeforeFailUndo = sb.resetExerciseProgressKeys(["interval-melodic:3"]);
+      assert.equal(okBeforeFailUndo.ok, true);
+      sb.saveUserProfile = () => false;
+      const failUndo = okBeforeFailUndo.undo();
+      assert.equal(failUndo.ok, false);
+      assert.equal(failUndo.error, "storage");
+      assert.equal(appState.profile.levelStats["interval-melodic:3"], undefined);
+      // Sobald Speicher wieder geht, funktioniert derselbe Undo-Versuch noch sauber
+      sb.saveUserProfile = origSave;
+      const retryUndo = okBeforeFailUndo.undo();
+      assert.equal(retryUndo.ok, true);
+      assert.deepEqual(Object.keys(appState.profile.levelStats), initialOrder);
+
+      // 5. Zwischenzeitlich neu erspielte Ergebnisse & fremde Änderungen beim Rückgängig bewahren
+      const midRes = sb.resetExerciseProgressKeys(["interval-melodic:2", "interval-melodic:3"]);
+      assert.equal(midRes.ok, true);
+      sb.recordPracticeNodeResult(true, "interval-melodic:3"); // zurückgesetzte Stufe sofort neu geübt
+      sb.recordPracticeNodeResult(true, "chord-arp-up:1");     // ganz neue fremde Stufe geübt
+      const midUndo = midRes.undo();
+      assert.equal(midUndo.ok, true);
+      assert.equal(appState.profile.levelStats["interval-melodic:2"][0], 22, "nicht neu geübte Stufe wird wiederhergestellt");
+      assert.equal(appState.profile.levelStats["interval-melodic:3"][0], 1, "neu erspieltes Ergebnis bleibt bewahrt");
+      assert.equal(appState.profile.levelStats["chord-arp-up:1"][0], 1, "neue fremde Stufe bleibt bewahrt");
+
+      // 6. Profilwechsel / Import verwirft offene Rückgängig-Aktion
+      const beforeImport = sb.resetExerciseProgressKeys(["interval-melodic:1"]);
+      assert.equal(beforeImport.ok, true);
+      const exported = sb.exportUserProfileJSON();
+      sb.importUserProfileJSON(exported);
+      const staleUndo = beforeImport.undo();
+      assert.equal(staleUndo.ok, false);
+      assert.equal(staleUndo.error, "stale");
+    } finally {
+      sb.saveUserProfile = origSave;
+      appState.profile = profileBackup;
+    }
+  });
+
+  runTest("Übungsfortschritt zurücksetzen: Sonderfälle, abgeschaltete Hinweise & saubere Bereichsabgrenzung", () => {
+    const profileBackup = appState.profile;
+    const today = sb.getLevelStatsDay();
+    const makeBtn = ({ dataset, title, sub = "", sectionTitle = "" }) => ({
+      dataset,
+      querySelector(sel) {
+        if (sel === ".node-title") return { textContent: title };
+        if (sel === ".node-sub") return sub ? { textContent: sub } : null;
+        return null;
+      },
+      closest(sel) {
+        if (sel === ".subpage-section" && sectionTitle) {
+          return {
+            querySelector(q) {
+              if (q === ".subpage-section-title" || q === ".subpage-section-title-main") return { textContent: sectionTitle };
+              return null;
+            }
+          };
+        }
+        return null;
+      }
+    });
+    const makeContainer = (buttons) => ({
+      querySelectorAll(sel) { return sel === ".subpage-node-btn" ? buttons : []; },
+      querySelector() { return null; }
+    });
+
+    try {
+      appState.profile = sb.createDefaultProfile();
+
+      // Keine geübte Stufe → unterstützt, aber practicedCount === 0
+      const emptyModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchRhythm: "rhythm-tap", rhythmLvl: "1" }, title: "Stufe 1: Puls-Anker" }),
+        makeBtn({ dataset: { launchRhythm: "rhythm-tap", rhythmLvl: "2" }, title: "Stufe 2: Achtel & 3/4" })
+      ]), { category: "rhythm", sectionId: "rhythm-tap", sectionTitle: "Rhythmus nachklopfen (Tap-Pad)" });
+      assert.equal(emptyModel.supported, true);
+      assert.equal(emptyModel.totalCount, 2);
+      assert.equal(emptyModel.practicedCount, 0);
+
+      // Nur eine Stufe (z. B. Solfège Eigene Tonart)
+      appState.profile.levelStats["solfege:17"] = [4, 0b1111, today, 1, 0, 0, 0, 0];
+      const oneModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchSolfege: "17" }, title: "Solfège mit eigener Tonart starten" })
+      ]), { category: "solfege", sectionId: "custom", sectionTitle: "Eigene Tonart (Dur & Moll)" });
+      assert.equal(oneModel.supported, true);
+      assert.equal(oneModel.totalCount, 1);
+      assert.equal(oneModel.practicedCount, 1);
+
+      // Doppelte Schlüssel werden dedupliziert
+      const dupModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchSolfege: "1" }, title: "Stufe 1: Do–Fa" }),
+        makeBtn({ dataset: { launchSolfege: "1" }, title: "Stufe 1: Do–Fa (Duplikat)" }),
+        makeBtn({ dataset: { launchSolfege: "2" }, title: "Stufe 2: Sol–Do" })
+      ]), { category: "solfege", sectionId: "major", sectionTitle: "Solfège • Dur" });
+      assert.deepEqual(Array.from(dupModel.allKeys), ["solfege:1", "solfege:2"]);
+      assert.equal(dupModel.totalCount, 2);
+
+      // Übungen ohne Schlüssel (z. B. MIDI-Intervalle / Warmup) → nicht unterstützt
+      const unsupportedModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchMidiInt: "1" }, title: "Stufe 1: Einsteiger" }),
+        makeBtn({ dataset: { launchWarmup: "breath" }, title: "Atmung" })
+      ]), { category: "interval", sectionId: "midi-interval", sectionTitle: "Intervalle spielen" });
+      assert.equal(unsupportedModel.supported, false);
+      assert.equal(unsupportedModel.totalCount, 0);
+
+      // Abgeschaltete Fortschrittshinweise → Reset zählt geübte Stufen trotzdem vollständig
+      appState.profile.showProgressHints = false;
+      appState.profile.levelStats["rhythm-tap:1"] = [5, 0b11111, today, 1, 0, 0, 0, 0];
+      appState.profile.levelStats["rhythm-tap-read:1"] = [3, 0b111, today, 1, 0, 0, 0, 0];
+      const hintsOffModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchRhythm: "rhythm-tap", rhythmLvl: "1" }, title: "Stufe 1: Puls-Anker" }),
+        makeBtn({ dataset: { launchRhythm: "rhythm-tap", rhythmLvl: "2" }, title: "Stufe 2: Achtel & 3/4" })
+      ]), { category: "rhythm", sectionId: "rhythm-tap", sectionTitle: "Rhythmus nachklopfen (Tap-Pad)" });
+      assert.equal(hintsOffModel.practicedCount, 1);
+
+      // Abgrenzung Rhythmus-Lesemodus (rhythm-tap vs. rhythm-tap-read)
+      const tapReadModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchRhythm: "rhythm-tap", rhythmRead: "1", rhythmLvl: "1" }, title: "Stufe 1: Viertel & Pausen" })
+      ]), { category: "rhythm", sectionId: "rhythm-tap-read", sectionTitle: "Rhythmus vom Blatt tappen" });
+      assert.deepEqual(Array.from(tapReadModel.allKeys), ["rhythm-tap-read:1"]);
+      assert.equal(sb.resetExerciseProgressKeys(hintsOffModel.allKeys).ok, true);
+      assert.equal(appState.profile.levelStats["rhythm-tap:1"], undefined);
+      assert.ok(appState.profile.levelStats["rhythm-tap-read:1"], "Lesemodus bleibt unberührt");
+
+      // Abgrenzung Melodiestile + eindeutige Beschriftung trotz identischer Button-Titel
+      appState.profile.levelStats["melody:harmonic-minor:fixed:single:steady"] = [4, 0b1111, today, 1, 0, 0, 0, 0];
+      appState.profile.levelStats["melody:harmonic-minor:fixed:multi:steady"] = [2, 0b11, today, 1, 0, 0, 0, 0];
+      appState.profile.levelStats["melody:harmonic-minor:fixed:single:rhythmic"] = [8, 0xFF, today, 1, 0, 0, 0, 0];
+      const melSteadyModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchMelody: "harmonic-minor", melodyKey: "fixed", melodyOctave: "single", melodyStyle: "steady" }, title: "c-Moll", sub: "1 Oktave", sectionTitle: "Stufe 4 · Harmonisch Moll" }),
+        makeBtn({ dataset: { launchMelody: "harmonic-minor", melodyKey: "fixed", melodyOctave: "multi", melodyStyle: "steady" }, title: "c-Moll", sub: "Mehrere Okt.", sectionTitle: "Stufe 4 · Harmonisch Moll" })
+      ]), { category: "melody", sectionId: "steady", sectionTitle: "Gleichmäßig (Basis)" });
+      assert.equal(melSteadyModel.practicedCount, 2);
+      assert.notEqual(melSteadyModel.practicedItems[0].label, melSteadyModel.practicedItems[1].label, "gleiche Titel in Moll werden eindeutig unterschieden");
+      assert.equal(sb.resetExerciseProgressKeys(melSteadyModel.allKeys).ok, true);
+      assert.equal(appState.profile.levelStats["melody:harmonic-minor:fixed:single:steady"], undefined);
+      assert.ok(appState.profile.levelStats["melody:harmonic-minor:fixed:single:rhythmic"], "Rhythmischer Stil bleibt unberührt");
+
+      // Abgrenzung Notation mit Vorzeichen (ohne vs. leicht) & Scope-Benennung
+      appState.profile.levelStats["notation-treble:1"] = [5, 0b11111, today, 1, 0, 0, 0, 0];
+      appState.profile.levelStats["notation-treble:1:easy"] = [6, 0b111111, today, 1, 0, 0, 0, 0];
+      const notEasyModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchNotation: "notation-treble", notationLvl: "1", notationKeygroup: "easy" }, title: "Stufe 1: Im System" }),
+        makeBtn({ dataset: { launchNotation: "notation-treble", notationLvl: "2", notationKeygroup: "easy" }, title: "Stufe 2: ±1–2 Hilfslinien" })
+      ]), { category: "notation", sectionId: "notation-treble", sectionTitle: "Violinschlüssel (G-Schlüssel)" });
+      assert.ok(notEasyModel.scopeTitle.includes("1–2"), `Tonart-Gruppe im Bereichsnamen erwartet: ${notEasyModel.scopeTitle}`);
+      assert.equal(sb.resetExerciseProgressKeys(notEasyModel.allKeys).ok, true);
+      assert.equal(appState.profile.levelStats["notation-treble:1:easy"], undefined);
+      assert.ok(appState.profile.levelStats["notation-treble:1"], "Notenlesen ohne Vorzeichen bleibt unberührt");
+
+      // Abgrenzung Kadenzpositionen (last vs. random)
+      appState.profile.levelStats["cadence:1:last"] = [4, 0b1111, today, 1, 0, 0, 0, 0];
+      appState.profile.levelStats["cadence:1:random"] = [7, 0b1111111, today, 1, 0, 0, 0, 0];
+      const cadLastModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchCadence: "1", cadencePos: "last", cadenceTonality: "major" }, title: "Stufe 1: Basis" })
+      ]), { category: "cadence", sectionId: "major-last", sectionTitle: "Dur • Ziel: Takt 4" });
+      assert.equal(sb.resetExerciseProgressKeys(cadLastModel.allKeys).ok, true);
+      assert.equal(appState.profile.levelStats["cadence:1:last"], undefined);
+      assert.ok(appState.profile.levelStats["cadence:1:random"], "Zufälliger Takt bleibt unberührt");
+    } finally {
+      appState.profile = profileBackup;
+    }
+  });
 };

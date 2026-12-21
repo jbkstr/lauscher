@@ -113,7 +113,7 @@ const LAUSCHER_LEGAL_DOCS = {
   privacy: {
     de: {
       title: "Datenschutzerklärung",
-      updated: "Stand: 08.12.2026",
+      updated: "Stand: 21.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
 <p>Diese Datenschutzerklärung gilt für die App <strong>Lauscher</strong>. Das umfasst die Android-App und die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>. Sie erklärt, welche Daten anfallen, wo sie bleiben und welche Rechte du hast.</p>
@@ -150,6 +150,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p><strong>Empfänger:</strong> keine. Diese Daten werden nicht an mich oder Dritte übertragen. Auch die automatische Android-Datensicherung in dein Google-Konto ist für Lauscher abgeschaltet; zum Umzug auf ein neues Gerät nutzt du die Profil-Sicherung (Abschnitt 4).</p>
 <p><strong>Löschung:</strong> Du kannst die Daten jederzeit selbst löschen:</p>
 <ul>
+  <li>für einzelne Übungsstufen oder eine gesamte Übung direkt über das Menü („Fortschritt verwalten“) in der jeweiligen Stufenauswahl (Übezeit, Kalender und Meilensteine bleiben erhalten);</li>
   <li>in der App unter <strong>Konto → Datensicherung &amp; Konto zurücksetzen → „Konto zurücksetzen“</strong>;</li>
   <li>in den <strong>App-Einstellungen über „App-Reset“</strong> (löscht alle lokalen Daten);</li>
   <li>durch Deinstallieren der App bzw. Löschen der Website-Daten im Browser.</li>
@@ -245,7 +246,7 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Privacy Policy",
-      updated: "Last updated: 8 December 2026",
+      updated: "Last updated: 21 December 2026",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
@@ -283,6 +284,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p><strong>Recipients:</strong> none. This data is not transmitted to me or to third parties. Android’s automatic backup to your Google account is also switched off for Lauscher; to move to a new device, use the profile backup (section 4).</p>
 <p><strong>Deletion:</strong> You can delete this data yourself at any time:</p>
 <ul>
+  <li>for individual levels or an entire exercise directly via the “Manage progress” menu in the respective level picker (practice time, calendar and milestones remain unchanged);</li>
   <li>in the app under <strong>Account → Backup &amp; Reset Account → “Reset Account”</strong>;</li>
   <li>in the <strong>app settings via “App Reset”</strong> (deletes all local data);</li>
   <li>by uninstalling the app or clearing the website data in your browser.</li>
