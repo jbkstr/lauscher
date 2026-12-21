@@ -763,4 +763,30 @@ module.exports = t => {
       Object.assign(appState.settings, settingsBackup);
     }
   });
+
+  runTest("Hörvergleich-Übergang: Einstieg in Songs nach Gehör bleibt außerhalb von Schritten, Zählern und Meilensteinen", () => {
+    const profileBackup = appState.profile;
+    try {
+      appState.profile = sb.createDefaultProfile();
+      const pathObj = sb.getLearningPathById("songs-by-ear");
+      assert.ok(pathObj);
+      const before = JSON.stringify(sb.getLearningPathProgress(pathObj));
+      const allSteps = pathObj.stages.flatMap(st => st.steps || []);
+      assert.ok(allSteps.every(s => !String(s.mode || "").includes("hearing")));
+
+      // Gespeicherter Hörvergleich verändert weder Fortschritt noch Pflicht-/Optionalzähler
+      const today = sb.getLocalCalendarDayIndex();
+      const base = { planVersion: 1, variant: "A", day: today - 10, order: [0,1,2,3,4,5,6,7,8,9,10,11], answers: Array(12).fill("major") };
+      const follow = { planVersion: 1, variant: "B", day: today, order: [11,10,9,8,7,6,5,4,3,2,1,0], answers: Array(12).fill("minor") };
+      appState.profile.hearingComparisons = { majorMinor: { baseline: base, followUp: follow } };
+      assert.equal(JSON.stringify(sb.getLearningPathProgress(pathObj)), before);
+      assert.deepEqual(Object.keys(appState.profile.achievements.unlocked || {}), []);
+
+      // HTML-Einstieg spiegelt denselben Zustand wie getHearingComparisonEntryState()
+      const html = sb.buildLearningPathHearingComparisonHtml();
+      assert.ok(html.includes(sb.getHearingComparisonEntryState().prompt));
+    } finally {
+      appState.profile = profileBackup;
+    }
+  });
 };

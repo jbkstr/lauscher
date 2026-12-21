@@ -44,6 +44,7 @@ JS_GROUPS = {
     "onboarding": ["main"],
     "daily-round": ["modals", "main"],
     "hearing-comparison": ["modals", "paths", "account"],
+    "hearing-comparison-plan": ["modals", "paths", "account"],
     "hearing-comparison-storage": ["modals", "paths", "account"],
     "learning-paths": ["paths", "main", "account"],
     "homework": ["modals"],

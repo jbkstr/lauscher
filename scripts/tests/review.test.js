@@ -383,6 +383,29 @@ module.exports = (t) => {
     }
   });
 
+  runTest("Hörvergleich-Übergang: Sitzungs-Gedächtnis, Schwächen-Gewichte und Verwechslungen bleiben unverändert", () => {
+    const profileBackup = appState.profile;
+    try {
+      appState.profile = sb.createDefaultProfile();
+      sb.clearSessionReviewMemory();
+      const beforeWeak = JSON.stringify(appState.profile.weakItems);
+      const beforeConf = JSON.stringify(appState.profile.confusions || {});
+      const beforeTricky = JSON.stringify(sb.getTrickySpots());
+      const first = sb.beginHearingComparisonAttempt("baseline");
+      assert.ok(first.finish(Array(12).fill("minor")).ok);
+      appState.profile.hearingComparisons.majorMinor.baseline.day -= 9;
+      assert.ok(sb.saveUserProfile(appState.profile));
+      const second = sb.beginHearingComparisonAttempt("followUp");
+      assert.ok(second.finish(Array(12).fill("major")).ok);
+      assert.equal(JSON.stringify(appState.profile.weakItems), beforeWeak);
+      assert.equal(JSON.stringify(appState.profile.confusions || {}), beforeConf);
+      assert.equal(JSON.stringify(sb.getTrickySpots()), beforeTricky);
+    } finally {
+      sb.clearSessionReviewMemory();
+      appState.profile = profileBackup;
+    }
+  });
+
   // 3. Rhythmus-Auswertung & Notations-/Akkord-Helfer
   // =====================================================
 };

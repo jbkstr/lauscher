@@ -5,6 +5,29 @@ const HEARING_COMPARISON_ENABLED = true;
 const HEARING_COMPARISON_ROOT_NAMES_DE = Object.freeze(["C", "Des", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"]);
 const HEARING_COMPARISON_ROOT_NAMES_EN = Object.freeze(["C", "D♭", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"]);
 let hearingComparisonSession = null;
+let hearingComparisonMidnightTimer = null;
+
+function clearHearingComparisonMidnightTimer() {
+  if (hearingComparisonMidnightTimer !== null) {
+    clearTimeout(hearingComparisonMidnightTimer);
+    hearingComparisonMidnightTimer = null;
+  }
+}
+
+function syncHearingComparisonMidnightTimer() {
+  clearHearingComparisonMidnightTimer();
+  if (!HEARING_COMPARISON_ENABLED || (typeof document !== "undefined" && document.hidden)) return;
+  const series = state.profile?.hearingComparisons?.majorMinor;
+  if (!series?.baseline || series.followUp || isHearingComparisonSeriesIncompatible(series)) return;
+  if (getHearingComparisonStatus(series).phase !== "waiting") return;
+  const now = new Date();
+  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 50);
+  const delay = Math.max(50, nextMidnight.getTime() - now.getTime());
+  hearingComparisonMidnightTimer = setTimeout(() => {
+    hearingComparisonMidnightTimer = null;
+    onHearingComparisonForeground();
+  }, delay);
+}
 
 function isHearingComparisonActive() {
   return hearingComparisonSession !== null;
@@ -16,6 +39,7 @@ function hearingComparisonBlocked() {
     || state.listenOnly?.active || state.isPlaying || state.metronome?.running
     || _tuner.running || _tuner.starting || _rwState.running
     || audioEngine.captureSessionActive || audioEngine.isDroneGeneratorRunning()
+    || Boolean(audioEngine.activeNoiseSession)
     || isMusicalEncorePlaying() || document.hidden;
 }
 
@@ -52,7 +76,8 @@ function formatHearingComparisonQuality(quality) {
 
 function formatHearingComparisonRootName(id) {
   const idx = ((Number(id) || 0) % 12 + 12) % 12;
-  const names = state.settings?.language === "de" ? HEARING_COMPARISON_ROOT_NAMES_DE : HEARING_COMPARISON_ROOT_NAMES_EN;
+  const useGerman = state.settings?.language === "de" && state.profile?.notation !== "intl";
+  const names = useGerman ? HEARING_COMPARISON_ROOT_NAMES_DE : HEARING_COMPARISON_ROOT_NAMES_EN;
   return names[idx];
 }
 
@@ -215,6 +240,7 @@ function refreshLearningPathHearingComparisonCard() {
 function refreshHearingComparisonEntries() {
   renderSpaceHearingComparison();
   refreshLearningPathHearingComparisonCard();
+  syncHearingComparisonMidnightTimer();
 }
 
 function onHearingComparisonForeground() {
@@ -222,7 +248,7 @@ function onHearingComparisonForeground() {
   const session = hearingComparisonSession;
   if (!session) return;
   // Wenn die zweite Probe inzwischen fällig geworden ist, darf der erste Wert nicht länger offen bleiben.
-  if (session.kind === "view" && session.series?.baseline && !session.series.followUp) {
+  if (["result", "restored"].includes(session.phase) && session.series?.baseline && !session.series.followUp) {
     const status = getHearingComparisonStatus(state.profile?.hearingComparisons?.majorMinor);
     if (status.phase === "ready") {
       setModalVisibility(null);
@@ -233,6 +259,7 @@ function onHearingComparisonForeground() {
 function openHearingComparisonFromEntry(triggerEl = null) {
   const entry = getHearingComparisonEntryState();
   if (!entry.enabled) return false;
+  refreshHearingComparisonEntries();
   if (triggerEl && typeof triggerEl.focus === "function" && document.activeElement !== triggerEl) {
     try { triggerEl.focus({ preventScroll: true }); } catch (_) {}
   }
@@ -242,7 +269,31 @@ function openHearingComparisonFromEntry(triggerEl = null) {
 function attachHearingComparisonAttempt(session, kind) {
   return beginHearingComparisonAttempt(kind, result => {
     if (result?.ok || result?.restored) refreshHearingComparisonEntries();
-    if (session !== hearingComparisonSession) return;
+    const activeSession = hearingComparisonSession;
+    if (!activeSession) return;
+    if (session !== activeSession) {
+      if (!result?.restored) return;
+      activeSession.attempt?.cancel();
+      stopHearingComparisonPlayback(activeSession);
+      const restoredSeries = cloneHearingComparisonSeries(state.profile?.hearingComparisons?.majorMinor);
+      const status = getHearingComparisonStatus(restoredSeries);
+      if (!isHearingComparisonSeriesIncompatible(restoredSeries) && status.phase === "ready") {
+        setModalVisibility(null);
+        return;
+      }
+      activeSession.result = result;
+      activeSession.series = restoredSeries;
+      activeSession.review = null;
+      activeSession.comparePlaying = null;
+      activeSession.compareReason = null;
+      activeSession.phase = "restored";
+      renderHearingComparison(activeSession);
+      return;
+    }
+    if (result?.restored) {
+      session.attempt?.cancel();
+      stopHearingComparisonPlayback(session);
+    }
     session.result = result;
     session.series = cloneHearingComparisonSeries(state.profile?.hearingComparisons?.majorMinor);
     session.review = null;
@@ -269,6 +320,7 @@ function openHearingComparison(kind = "baseline") {
   renderHearingComparison(session);
   setModalVisibility("hearingComparison");
   pushAppHistory("hearingComparison");
+  syncHearingComparisonMidnightTimer();
   return true;
 }
 
@@ -291,6 +343,7 @@ function openHearingComparisonResult() {
   renderHearingComparison(session);
   setModalVisibility("hearingComparison");
   pushAppHistory("hearingComparison");
+  syncHearingComparisonMidnightTimer();
   return true;
 }
 
@@ -333,6 +386,7 @@ function discardHearingComparison() {
 }
 
 function interruptHearingComparison(reason = "interrupted") {
+  if (typeof document !== "undefined" && document.hidden) clearHearingComparisonMidnightTimer();
   const session = hearingComparisonSession;
   if (!session) return;
   if (["loading", "playing", "answer"].includes(session.phase)) {
@@ -615,6 +669,9 @@ function continuePracticeFromHearingComparison() {
   const fromSongsPath = state.currentView === "path-detail" && state.learningPathViewId === "songs-by-ear";
   const returnView = state.currentView === "space" ? "space" : (state.currentView || "home");
   setModalVisibility(null);
+  if (typeof replaceAppHistory === "function" && window.history?.state?.modal === "hearingComparison") {
+    replaceAppHistory(null);
+  }
   if (fromSongsPath && typeof launchLearningPathStep === "function") {
     return launchLearningPathStep("songs-by-ear", "practice:interval-chords:1");
   }
@@ -638,6 +695,7 @@ function canOfferHearingComparisonEncore() {
   return typeof MUSICAL_ENCORE_ENABLED !== "undefined" && MUSICAL_ENCORE_ENABLED
     && typeof openMusicalEncore === "function"
     && state.currentView === "path-detail"
+    && state.learningPathViewId === "songs-by-ear"
     && !state.exam?.active;
 }
 
@@ -645,6 +703,9 @@ function openEncoreFromHearingComparison() {
   if (!isHearingComparisonActive() || !canOfferHearingComparisonEncore()) return false;
   if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
   openMusicalEncore(true);
+  if (typeof replaceAppHistory === "function" && window.history?.state?.modal === "hearingComparison") {
+    replaceAppHistory("dailyRound");
+  }
   return true;
 }
 
@@ -947,7 +1008,11 @@ function renderHearingComparison(session) {
 
   if (!busyPlaying) {
     el("Status")?.setAttribute("aria-busy", "false");
-    if (phase !== "intro" && document.activeElement === document.body) {
+    const backdrop = document.getElementById("hearingComparisonBackdrop");
+    const active = document.activeElement;
+    const focusLost = !active || active === document.body
+      || (backdrop?.contains?.(active) && (active.disabled || Boolean(active.closest?.(".hidden"))));
+    if (backdrop && !backdrop.classList.contains("modal-hidden") && focusLost) {
       el("Status")?.focus({ preventScroll: true });
     }
   }
@@ -993,5 +1058,9 @@ function initHearingComparison() {
   document.getElementById("spaceHearingComparisonBtn")?.addEventListener("click", e => {
     openHearingComparisonFromEntry(e.currentTarget);
   });
-  window.addEventListener("pagehide", () => interruptHearingComparison());
+  window.addEventListener("focus", () => onHearingComparisonForeground());
+  window.addEventListener("pagehide", () => {
+    clearHearingComparisonMidnightTimer();
+    interruptHearingComparison();
+  });
 }

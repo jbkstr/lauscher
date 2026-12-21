@@ -59,7 +59,7 @@ const SUITES = {
   },
   "hearing-comparison": {
     title: "Mein Hörvergleich (Aufgabenplan, Auswertung, Speicherung, Einstiege, Ergebnis und Nachhören)",
-    files: ["js/hearing-comparison*.js", "audio.js", "js/catalogs.js", "js/profile.js", "js/navigation.js", "js/onboarding.js", "js/learning-paths.js", "js/practice-insights.js", "app.js"]
+    files: ["js/hearing-comparison*.js", "audio.js", "js/catalogs.js", "js/profile.js", "js/navigation.js", "js/onboarding.js", "js/learning-paths.js", "js/practice-insights.js", "js/musical-encore.js", "js/daily-round.js", "app.js"]
   },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",

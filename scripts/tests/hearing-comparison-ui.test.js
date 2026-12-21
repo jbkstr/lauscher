@@ -453,4 +453,179 @@ module.exports = t => {
     assert.equal(box.canOfferHearingComparisonEncore(), false);
     assert.deepStrictEqual(box.state.profile.hearingComparisons, existingData, "Vorhandene Daten bleiben erhalten");
   });
+
+  t.test("Wechsel zur Fälligkeit bei geöffneter App schließt Basis-Ergebnis, aktualisiert beide Einstiege und schützt Fokus & History", opts, ctx => {
+    const { state, timers, el, finishSound } = setup(ctx);
+    state.settings.language = "de";
+    state.currentView = "path-detail";
+    state.learningPathViewId = "songs-by-ear";
+    // Abschluss am 21.12.2026: bis 27.12. gesperrt, ab 28.12. offen
+    ctx.clock.set(new Date(2026, 11, 21, 12, 0).getTime());
+    sb.renderSpaceOverviewCard();
+    assert.ok(sb.openHearingComparisonFromEntry());
+    sb.startHearingComparison();
+    for (let i = 0; i < 12; i++) {
+      finishSound();
+      sb.answerHearingComparison("major");
+    }
+    assert.equal(session().kind, "baseline");
+    assert.equal(session().phase, "result");
+    assert.match(el("hearingComparisonHeading").textContent, /6 von 12/);
+
+    // Bis einschließlich 27.12. 23:59 bleibt die Basis-Ansicht zulässig und die Folge gesperrt
+    ctx.clock.set(new Date(2026, 11, 27, 23, 59, 50).getTime());
+    sb.onHearingComparisonForeground();
+    assert.equal(session().phase, "result");
+    assert.equal(sb.getHearingComparisonEntryState().phase, "waiting");
+    assert.ok(sb.getHearingComparisonEntryState().prompt.includes("28."));
+
+    // Mitternacht bei geöffneter App (ohne Hintergrundwechsel): Timer schließt offene Basis-Ansicht (auch kind="baseline"!)
+    timers.advance(15000);
+    assert.equal(session(), null, "Offene Basis-Ansicht schließt pünktlich zur Fälligkeit bei geöffneter App");
+    assert.equal(sb.getOpenModalName(), null);
+    assert.equal(sb.getHearingComparisonEntryState().phase, "ready");
+    assert.equal(el("spaceHearingComparisonSub").textContent, sb.getHearingComparisonEntryState().spaceSub);
+    assert.ok(!el("spaceHearingComparisonSub").textContent.includes("6"));
+
+    // Start über den anderen Einstieg (space) -> „Später“ lässt normales Üben sofort zu
+    state.currentView = "space";
+    assert.ok(sb.openHearingComparisonFromEntry());
+    assert.equal(session().kind, "followUp");
+    assert.equal(session().phase, "intro");
+    sb.closeActiveModal();
+    assert.equal(session(), null);
+    assert.equal(sb.getHearingComparisonEntryState().phase, "ready");
+
+    // Zweiten Durchgang über space abschließen -> im Ergebnis auf „Neu beginnen“ behält Fokus im Dialog
+    assert.ok(sb.openHearingComparisonFromEntry());
+    sb.startHearingComparison();
+    for (let i = 0; i < 12; i++) {
+      finishSound();
+      sb.answerHearingComparison("minor");
+    }
+    assert.equal(session().phase, "result");
+    const statusEl = el("hearingComparisonStatus");
+    let statusFocused = false;
+    statusEl.focus = () => { statusFocused = true; };
+    sb.document.activeElement = sb.document.body;
+    assert.ok(sb.restartHearingComparisonFromResult());
+    assert.equal(session().phase, "intro");
+    assert.equal(statusFocused, true, "Fokus bleibt beim Wechsel zu „Neu beginnen“ im Dialog");
+    sb.closeActiveModal();
+
+    // History-Bereinigung bei Übergang zu Weiterüben und Zugabe
+    const replaced = [];
+    const origReplace = sb.replaceAppHistory;
+    const origHist = sb.window.history;
+    sb.replaceAppHistory = m => replaced.push(m);
+    sb.window.history = { state: { modal: "hearingComparison" } };
+    try {
+      state.currentView = "path-detail";
+      state.learningPathViewId = "other-path";
+      assert.equal(sb.canOfferHearingComparisonEncore(), false, "Zugabe nur in songs-by-ear");
+      state.learningPathViewId = "songs-by-ear";
+      assert.ok(sb.openHearingComparisonResult());
+      assert.ok(sb.openEncoreFromHearingComparison());
+      assert.deepStrictEqual(replaced, ["dailyRound"]);
+      sb.setModalVisibility(null);
+
+      replaced.length = 0;
+      state.currentView = "space";
+      assert.ok(sb.openHearingComparisonResult());
+      assert.ok(sb.continuePracticeFromHearingComparison());
+      assert.deepStrictEqual(replaced, [null]);
+    } finally {
+      sb.replaceAppHistory = origReplace;
+      sb.window.history = origHist;
+    }
+  });
+
+  t.test("Nachhören mit Plan B, Notations-Einstellung intl/de, später Rückgängig-Toast und vollständige Abschaltbarkeit", opts, ctx => {
+    const { state, el, played, finishSound } = setup(ctx);
+    state.settings.language = "de";
+    const today = sb.getLocalCalendarDayIndex();
+    // Basis in Plan B: erster Fehler bei Index 2 -> ID 5 (F3 = 53; Plan B: ID 5 ist Moll -> [53, 56, 60])
+    const orderB = [0, 1, 5, 2, 3, 4, 6, 7, 8, 9, 10, 11];
+    const planB = { planVersion: 1, variant: "B", order: orderB };
+    const answersB = orderB.map((id, idx) => {
+      const q = sb.getHearingComparisonTask(planB, id).quality;
+      return idx === 2 ? (q === "major" ? "minor" : "major") : q;
+    });
+    const baseB = { ...planB, day: today - 10, answers: answersB };
+    const followA = makeRun("A", today, 10, [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]);
+    state.profile.hearingComparisons = { majorMinor: { baseline: baseB, followUp: followA } };
+    const expectedMistake = sb.getHearingComparisonTask(planB, 5);
+    assert.equal(expectedMistake.quality, "minor");
+    assert.deepStrictEqual([...expectedMistake.midis], [53, 56, 60]);
+
+    assert.ok(sb.openHearingComparisonResult());
+    assert.ok(sb.startHearingComparisonReview());
+    assert.deepStrictEqual(played[0], [53, 56, 60], "Exakte MIDI-Töne des ersten Fehlers aus Plan B");
+    finishSound();
+    sb.answerHearingComparison("minor");
+    sb.playHearingComparisonCompare("major");
+    assert.deepStrictEqual(played[1], [53, 57, 60], "Dur auf demselben Grundton F3");
+    sb.playHearingComparisonCompare("minor");
+    assert.deepStrictEqual(played[2], [53, 56, 60], "Moll auf demselben Grundton F3");
+    sb.closeActiveModal();
+
+    // Notations-Einstellung bei freier Klangwahl (DE vs. International)
+    state.profile.notation = "de";
+    assert.equal(sb.formatHearingComparisonRootName(11), "H");
+    assert.equal(sb.formatHearingComparisonRootName(10), "B");
+    state.profile.notation = "intl";
+    assert.equal(sb.formatHearingComparisonRootName(11), "B");
+    assert.equal(sb.formatHearingComparisonRootName(10), "B♭");
+    state.profile.notation = "de";
+
+    // Rückgängig aus Toast einer geschlossenen replace-Session aktualisiert ein zwischenzeitlich neu geöffnetes Ergebnisfenster
+    let undoFn = null;
+    sb.showUndoToast = (_, fn) => { undoFn = fn; };
+    state.currentView = "space";
+    assert.ok(sb.openHearingComparison("replace"));
+    sb.startHearingComparison();
+    for (let i = 0; i < 12; i++) {
+      finishSound();
+      sb.answerHearingComparison("major");
+    }
+    sb.closeActiveModal();
+    assert.ok(sb.openHearingComparisonResult());
+    assert.equal(session().phase, "result");
+    undoFn();
+    assert.equal(session().phase, "restored", "Neu geöffnetes Modal übernimmt Wiederherstellung aus Toast");
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(state.profile.hearingComparisons.majorMinor.baseline)), baseB);
+    sb.closeActiveModal();
+
+    // Abschaltbarkeit: showProgressHints = false lässt beide Hörvergleich-Einstiege intakt
+    state.profile.showProgressHints = false;
+    sb.renderSpaceOverviewCard();
+    assert.equal(el("spaceHearingComparisonWrap").classList.contains("hidden"), false);
+    assert.ok(sb.buildLearningPathHearingComparisonHtml().includes("pathHearingComparisonBtn"));
+    state.profile.showProgressHints = true;
+
+    // Abschaltbarkeit mit gespeichertem Paar: deaktivieren -> Profil sichern/reaktivieren -> Paar bleibt intakt
+    const pairSnapshot = JSON.parse(JSON.stringify(state.profile.hearingComparisons));
+    const disabledSrc = fs.readFileSync(path.join(__dirname, "../../js/hearing-comparison.js"), "utf8")
+      .replace("const HEARING_COMPARISON_ENABLED = true;", "const HEARING_COMPARISON_ENABLED = false;");
+    const hiddenClasses = new Set();
+    const wrap = { classList: { toggle(cls, flag) { if (flag) hiddenClasses.add(cls); else hiddenClasses.delete(cls); } } };
+    const box = vm.createContext({
+      state: { currentView: "path-detail", learningPathViewId: "songs-by-ear", profile: { hearingComparisons: JSON.parse(JSON.stringify(pairSnapshot)) } },
+      document: { getElementById: id => (id === "spaceHearingComparisonWrap" ? wrap : null) },
+      tr: de => de, tf: de => de, escapeHtml: s => s,
+      getLocalCalendarDayIndex: () => today,
+      MUSICAL_ENCORE_ENABLED: true,
+      openMusicalEncore: () => {}
+    });
+    vm.runInContext(disabledSrc, box);
+    assert.equal(box.getHearingComparisonEntryState().enabled, false);
+    assert.equal(box.buildLearningPathHearingComparisonHtml(), "");
+    box.renderSpaceHearingComparison();
+    assert.equal(hiddenClasses.has("hidden"), true);
+    assert.deepStrictEqual(box.state.profile.hearingComparisons, pairSnapshot);
+    // Nach Reaktivierung + regulärem Speichern ist das gespeicherte Paar weiter vollständig vorhanden
+    assert.ok(sb.saveUserProfile(state.profile));
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(sb.loadUserProfile().hearingComparisons)), pairSnapshot);
+    assert.equal(sb.getHearingComparisonEntryState().phase, "complete");
+  });
 };

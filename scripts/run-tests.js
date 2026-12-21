@@ -1841,6 +1841,31 @@ runTest("Raumklang-Standardwerte (Natürlich & Konzertsaal) + einmalige Migratio
   assert.equal(custom.pianoSound.instruments.brass, 0.26);
 });
 
+runTest("Hörvergleich-Übergang: Referenz-Flügel bleibt unabhängig von Mixer, Klavierklang und Raumklang", () => {
+  const eng = getLex("new AudioEngine()");
+  const param = () => ({
+    setValueAtTime() {}, linearRampToValueAtTime(v) { this.peak ??= v; },
+    exponentialRampToValueAtTime() {}, cancelScheduledValues() {}
+  });
+  const targets = [];
+  eng.rawCtx = {
+    currentTime: 4, state: "running",
+    createGain: () => ({ gain: param(), connect(target) { targets.push(target); } }),
+    createBufferSource: () => ({ playbackRate: {}, connect() {}, stop() {}, start() {} })
+  };
+  eng.isInitialized = true;
+  eng.masterGain = eng.rawCtx.createGain();
+  eng.demoPianoBufferMap = Object.fromEntries(["C3", "D3", "E3", "F#3", "G#3"].map(note => [note, { note, duration: 4 }]));
+  // Mixer ohne Klavier + veränderter Klavier-/Raumklang dürfen Referenz-Dreiklang nicht verändern
+  eng.setPianoSoundProfile("concert", { piano: 0.9, strings: 0.8 }, "warm");
+  eng.stemLevels = { piano: 0, strings: 1, guitar: 1 };
+  const timing = eng.playReferencePianoTriad([48, 52, 55]);
+  assert.ok(timing && Math.abs(timing.endAt - timing.startAt - 1.62) < 1e-8);
+  assert.equal(eng.globalVoices.length, 3);
+  assert.ok(targets.every(t => t === eng.masterGain), "Direkt auf Master-Bus ohne Raum/Mixer");
+  assert.ok(eng.globalVoices.every(v => v.gain.gain.peak === 0.43), "Fester Referenzpegel 0,43");
+});
+
 suite("tools");
 runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhängige Standard-Beschriftung", () => {
   const defaultBpm = getLex("RHYTHM_WHEEL_DEFAULT_BPM");

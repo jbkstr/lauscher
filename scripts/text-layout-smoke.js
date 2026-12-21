@@ -406,36 +406,82 @@
       w.renderMusicalEncore(false);
     });
 
-    // Statische Dialogzustände, ohne Ton oder echten Speichervorgang.
+    // Statische Dialogzustände und beide Einstiege, ohne Ton oder echten Speichervorgang.
+    const hcToday = typeof w.getLocalCalendarDayIndex === "function" ? w.getLocalCalendarDayIndex() : 20808;
+    const hcBase = { planVersion: 1, variant: "A", order: [7, 3, 0, 10, 4, 9, 1, 8, 6, 11, 5, 2], day: hcToday - 10,
+      answers: ["major", "minor", "minor", "major", "minor", "major", "minor", "minor", "minor", "major", "major", "minor"] };
+    const hcBaseWaiting = { ...hcBase, day: hcToday - 2 };
+    const hcBaseReady = { ...hcBase, day: hcToday - 7 };
+    const hcFollow = { planVersion: 1, variant: "B", order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], day: hcToday,
+      answers: ["minor", "major", "major", "minor", "major", "minor", "major", "minor", "minor", "major", "minor", "minor"] };
+    const hcIncompatible = { baseline: { ...hcBase, planVersion: 0 }, followUp: hcFollow };
+    const withHcSeries = (id, group, series, openView) => screens.push({
+      id,
+      group,
+      async open() {
+        const prof = w.state?.profile;
+        this._prevHc = prof ? JSON.parse(JSON.stringify(prof.hearingComparisons || {})) : null;
+        if (prof) prof.hearingComparisons = series ? { majorMinor: JSON.parse(JSON.stringify(series)) } : {};
+        openView();
+        return shellRoots(d);
+      },
+      cleanup() {
+        const prof = w.state?.profile;
+        if (prof && this._prevHc !== null) {
+          prof.hearingComparisons = this._prevHc;
+          if (typeof w.refreshHearingComparisonEntries === "function") w.refreshHearingComparisonEntries();
+        }
+      }
+    });
+    for (const [label, series] of [
+      ["empty", null],
+      ["waiting", { baseline: hcBaseWaiting }],
+      ["ready", { baseline: hcBaseReady }],
+      ["complete", { baseline: hcBase, followUp: hcFollow }]
+    ]) {
+      withHcSeries(`hearing-comparison:entry-path-${label}`, "paths", series, () => {
+        w.openLearningPathDetail("songs-by-ear");
+        d.getElementById("pathHearingComparisonCard")?.scrollIntoView({ block: "center" });
+      });
+      withHcSeries(`hearing-comparison:entry-space-${label}`, "account", series, () => {
+        w.switchView("space");
+        d.getElementById("spaceHearingComparisonWrap")?.scrollIntoView({ block: "center" });
+      });
+    }
     for (const phase of ["intro", "playing", "answer", "paused", "unsaved"]) {
       modal(`hearing-comparison:${phase}`, "modals", "hearingComparisonBackdrop", () => {
-        const run = { ...w.createHearingComparisonPlan(null, () => 0.25), day: 20808, answers: Array(12).fill("minor") };
+        const run = { ...w.createHearingComparisonPlan(null, () => 0.25), day: hcToday, answers: Array(12).fill("minor") };
         w.setModalVisibility("hearingComparison");
         const message = w.tr("Der frühere Hörvergleich konnte nicht wiederhergestellt werden.", "The previous listening comparison could not be restored.");
         w.renderHearingComparison({ kind: "replace", phase, answers: run.answers.slice(0, 10), result: { run, message } });
       });
     }
-    const hcBase = { planVersion: 1, variant: "A", order: [7, 3, 0, 10, 4, 9, 1, 8, 6, 11, 5, 2], day: 20801,
-      answers: ["major", "minor", "minor", "major", "minor", "major", "minor", "minor", "minor", "major", "major", "minor"] };
-    const hcFollow = { planVersion: 1, variant: "B", order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], day: 20808,
-      answers: ["minor", "major", "major", "minor", "major", "minor", "major", "minor", "minor", "major", "minor", "minor"] };
     modal("hearing-comparison:result-single", "modals", "hearingComparisonBackdrop", () => {
       w.setModalVisibility("hearingComparison");
-      w.renderHearingComparison({ kind: "view", phase: "result", answers: [], series: { baseline: hcBase }, freeRootId: 0 });
+      w.renderHearingComparison({ kind: "view", phase: "result", answers: [], series: { baseline: hcBaseWaiting }, freeRootId: 0 });
     });
     modal("hearing-comparison:result-pair", "modals", "hearingComparisonBackdrop", () => {
       w.setModalVisibility("hearingComparison");
       w.renderHearingComparison({ kind: "view", phase: "result", answers: [], series: { baseline: hcBase, followUp: hcFollow }, freeRootId: 0 });
     });
+    modal("hearing-comparison:incompatible", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ kind: "view", phase: "result", answers: [], series: hcIncompatible, freeRootId: 0 });
+    });
     modal("hearing-comparison:review-answer", "modals", "hearingComparisonBackdrop", () => {
       w.setModalVisibility("hearingComparison");
       w.renderHearingComparison({ kind: "view", phase: "review-answer", answers: [], series: { baseline: hcBase, followUp: hcFollow },
-        review: { id: 3, quality: "major", midis: [51, 55, 58], rootMidi: 51, previousAnswer: "minor", baselineDay: 20801, currentAnswer: null } });
+        review: { id: 3, quality: "major", midis: [51, 55, 58], rootMidi: 51, previousAnswer: "minor", baselineDay: hcBase.day, currentAnswer: null } });
+    });
+    modal("hearing-comparison:review-paused", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ kind: "view", phase: "review-paused", reason: "interrupted", answers: [], series: { baseline: hcBase, followUp: hcFollow },
+        review: { id: 3, quality: "major", midis: [51, 55, 58], rootMidi: 51, previousAnswer: "minor", baselineDay: hcBase.day, currentAnswer: null } });
     });
     modal("hearing-comparison:review-compare", "modals", "hearingComparisonBackdrop", () => {
       w.setModalVisibility("hearingComparison");
       w.renderHearingComparison({ kind: "view", phase: "review-compare", answers: [], series: { baseline: hcBase, followUp: hcFollow },
-        review: { id: 3, quality: "major", midis: [51, 55, 58], rootMidi: 51, previousAnswer: "minor", baselineDay: 20801, currentAnswer: "major" } });
+        review: { id: 3, quality: "major", midis: [51, 55, 58], rootMidi: 51, previousAnswer: "minor", baselineDay: hcBase.day, currentAnswer: "major" } });
     });
     modal("hearing-comparison:free-compare", "modals", "hearingComparisonBackdrop", () => {
       w.setModalVisibility("hearingComparison");

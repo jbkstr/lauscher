@@ -2521,6 +2521,10 @@ class AudioEngine {
     const at = this.getAudioTime() + this.getScheduleLookaheadSec();
     piano.triggerAttackRelease(midis, 1.2, at, 0.43, { humanize: false });
     const voices = piano.activeVoices;
+    if (voices.length !== 3) {
+      piano.stopAll?.();
+      return null;
+    }
     return { startAt: voices[0].startAt, endAt: Math.max(...voices.map(v => v.fadeOutEnd)) };
   }
 

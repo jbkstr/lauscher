@@ -352,16 +352,18 @@ module.exports = (t) => {
   t.test("Hörvergleich: sieben lokale Kalendertage über Sommerzeit, Schaltjahr und Jahreswechsel", { tier: "standard", isolate: false }, () => {
     const probe = sb => {
       const failures = [];
-      for (const [year, month, day] of [[2024, 1, 25], [2026, 2, 5], [2026, 2, 25],
-        [2026, 9, 21], [2026, 9, 29], [2026, 11, 28]]) {
+      for (const [year, month, day] of [[2024, 1, 25], [2024, 1, 28], [2025, 0, 25], [2025, 1, 25],
+        [2026, 2, 5], [2026, 2, 25], [2026, 9, 21], [2026, 9, 29], [2026, 11, 21], [2026, 11, 28]]) {
         const start = new Date(year, month, day, 23, 59);
         const six = new Date(year, month, day + 6, 23, 59);
         const seven = new Date(year, month, day + 7, 0, 1);
+        const later = new Date(year, month, day + 400, 12, 0);
         const series = { baseline: { day: sb.getLocalCalendarDayIndex(start.getTime()) } };
         const waiting = sb.getHearingComparisonStatus(series, sb.getLocalCalendarDayIndex(six.getTime()));
         const ready = sb.getHearingComparisonStatus(series, sb.getLocalCalendarDayIndex(seven.getTime()));
+        const noExpiry = sb.getHearingComparisonStatus(series, sb.getLocalCalendarDayIndex(later.getTime()));
         const label = sb.formatPracticeCalendarDate(seven, { day: "numeric", month: "long", year: "numeric" });
-        if (waiting.phase !== "waiting" || ready.phase !== "ready"
+        if (waiting.phase !== "waiting" || ready.phase !== "ready" || noExpiry.phase !== "ready"
             || sb.formatHearingComparisonDay(ready.dueDay) !== label) failures.push(start.toString());
       }
       return failures;

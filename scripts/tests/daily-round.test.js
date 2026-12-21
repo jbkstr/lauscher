@@ -314,4 +314,31 @@ module.exports = (t) => {
       Object.assign(appState.settings, settingsBackup);
     }
   });
+
+  runTest("Hörvergleich-Übergang: Tagesrunde bleibt unbeeinflusst und sperrt konkurrierenden Hörvergleich", () => {
+    const profileBackup = appState.profile;
+    const viewBackup = appState.currentView;
+    const drBackup = appState.dailyRound;
+    try {
+      appState.profile = sb.createDefaultProfile();
+      appState.currentView = "home";
+      appState.dailyRound = null;
+      const planBefore = JSON.stringify(sb.buildDailyRoundPlan(12));
+      const today = sb.getLocalCalendarDayIndex();
+      appState.profile.hearingComparisons = {
+        majorMinor: {
+          baseline: { planVersion: 1, variant: "A", day: today - 8, order: [0,1,2,3,4,5,6,7,8,9,10,11], answers: Array(12).fill("minor") },
+          followUp: { planVersion: 1, variant: "B", day: today, order: [11,10,9,8,7,6,5,4,3,2,1,0], answers: Array(12).fill("major") }
+        }
+      };
+      assert.equal(JSON.stringify(sb.buildDailyRoundPlan(12)), planBefore, "Hörvergleich verändert Tagesrunden-Plan nicht");
+      appState.dailyRound = { active: true };
+      assert.equal(sb.hearingComparisonBlocked(), true, "Aktive Tagesrunde blockiert Hörvergleich");
+      appState.dailyRound = null;
+    } finally {
+      appState.dailyRound = drBackup;
+      appState.currentView = viewBackup;
+      appState.profile = profileBackup;
+    }
+  });
 };

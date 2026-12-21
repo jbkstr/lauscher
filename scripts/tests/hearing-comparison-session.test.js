@@ -234,4 +234,51 @@ module.exports = t => {
     assert.equal(played.length, 12);
     sb.closeActiveModal();
   });
+
+  t.test("Mitternacht im Durchgang (31.12.→01.01.), Rausch-Sperre, gehaltene Tasten und durchgehende PWA-Updatesperre", opts, ctx => {
+    const { state, engine, finishSound, el } = setup(ctx);
+    state.currentView = "home";
+    assert.equal(sb.canApplyPwaUpdateNow(), true);
+
+    // Rausch-Sitzung blockiert Start
+    engine.activeNoiseSession = { active: true };
+    assert.equal(sb.openHearingComparison(), false);
+    engine.activeNoiseSession = null;
+
+    // Start am 31.12.2026 23:59, Abschluss nach Mitternacht am 01.01.2027 00:01 -> 01.01. zählt
+    ctx.clock.set(new Date(2026, 11, 31, 23, 59, 0).getTime());
+    assert.ok(sb.openHearingComparison("baseline"));
+    assert.equal(sb.canApplyPwaUpdateNow(), false, "PWA-Update in intro gesperrt");
+
+    // Gehaltene Enter- und Leertaste werden im Dialog abgewiesen
+    const backdrop = el("hearingComparisonBackdrop");
+    const listeners = {};
+    const origAdd = backdrop.addEventListener;
+    backdrop.addEventListener = (type, fn) => { (listeners[type] ||= []).push(fn); };
+    sb.initHearingComparison();
+    backdrop.addEventListener = origAdd;
+    for (const key of ["Enter", " "]) {
+      let prevented = false;
+      for (const fn of listeners.keydown || []) fn({ repeat: true, key, preventDefault() { prevented = true; } });
+      assert.equal(prevented, true, `repeat ${JSON.stringify(key)} muss verhindert werden`);
+    }
+
+    sb.startHearingComparison();
+    assert.equal(sb.canApplyPwaUpdateNow(), false, "PWA-Update in playing gesperrt");
+    for (let i = 0; i < 11; i++) {
+      finishSound();
+      assert.equal(sb.canApplyPwaUpdateNow(), false);
+      sb.answerHearingComparison("major");
+    }
+    finishSound();
+    ctx.clock.set(new Date(2027, 0, 1, 0, 1, 0).getTime());
+    sb.answerHearingComparison("minor");
+    assert.equal(session().phase, "result");
+    assert.equal(sb.canApplyPwaUpdateNow(), false, "PWA-Update auch im Ergebnis bis zum Schließen gesperrt");
+    const expectedDay = sb.getLocalCalendarDayIndex(new Date(2027, 0, 1, 12, 0).getTime());
+    assert.equal(state.profile.hearingComparisons.majorMinor.baseline.day, expectedDay);
+    assert.equal(sb.getHearingComparisonStatus(state.profile.hearingComparisons.majorMinor).dueDay, expectedDay + 7);
+    sb.closeActiveModal();
+    assert.equal(sb.canApplyPwaUpdateNow(), true, "Nach Schließen ist PWA-Update wieder frei");
+  });
 };

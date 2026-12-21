@@ -785,4 +785,28 @@ module.exports = (t) => {
       appState.settings.explorerMode = prevExplorer;
     }
   });
+
+  runTest("Hörvergleich-Übergang: Stufenstand, Auffrischungen, Kalender, Wochenziel und Schnellstart bleiben unverändert", () => {
+    const profileBackup = appState.profile;
+    try {
+      appState.profile = sb.createDefaultProfile();
+      appState.profile.weeklyGoalDays = 4;
+      const beforeStats = JSON.stringify(appState.profile.levelStats);
+      const beforeAch = JSON.stringify(appState.profile.achievements);
+      const beforeQuick = JSON.stringify(sb.getAutoQuickMixSuggestions(3));
+      const beforeWeek = JSON.stringify(sb.getCurrentWeekPracticeStats());
+      const first = sb.beginHearingComparisonAttempt("baseline");
+      assert.ok(first.finish(Array(12).fill("major")).ok);
+      appState.profile.hearingComparisons.majorMinor.baseline.day -= 8;
+      assert.ok(sb.saveUserProfile(appState.profile));
+      const second = sb.beginHearingComparisonAttempt("followUp");
+      assert.ok(second.finish(Array(12).fill("minor")).ok);
+      assert.equal(JSON.stringify(appState.profile.levelStats), beforeStats);
+      assert.equal(JSON.stringify(appState.profile.achievements), beforeAch);
+      assert.equal(JSON.stringify(sb.getAutoQuickMixSuggestions(3)), beforeQuick);
+      assert.equal(JSON.stringify(sb.getCurrentWeekPracticeStats()), beforeWeek);
+    } finally {
+      appState.profile = profileBackup;
+    }
+  });
 };
