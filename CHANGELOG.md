@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.58.0-beta (Build 77) – 2026-12-21
 
 **Added**
 - Added a "Manage progress" menu in exercise level pickers to selectively reset a single practised level or all levels of the active exercise scope (with instant UI updates across views, learning paths and reminders, plus 6.5-second undo that preserves key order and intermediate results while leaving practice time, calendar and milestones untouched).
