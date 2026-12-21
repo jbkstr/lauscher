@@ -5843,6 +5843,31 @@
   font-weight: 700;
   white-space: nowrap;
 }
+/* Reicht die Breite nicht, bricht „Melodie allein“ zweizeilig um, statt die Takt-Knöpfe zu überdecken */
+#viewExercise .melody-dict-grid .entry-footer .entry-slots {
+  min-width: min-content;
+}
+#viewExercise .melody-dict-grid .entry-footer .jp-solo-btn {
+  flex: 0 1 auto;
+  min-width: min-content;
+  padding-inline: 8px;
+  font-size: 0.85rem;
+  line-height: 1.1;
+  white-space: normal;
+}
+#viewExercise .melody-dict-grid .entry-footer :is(.jp-compare-btn, .jp-guide-btn) {
+  flex: 1 1 auto;
+  min-width: min-content;
+}
+@media (max-width: 340px) {
+  #viewExercise .melody-dict-grid .entry-footer .jp-solo-btn {
+    padding-inline: 4px;
+    font-size: 0.8rem;
+  }
+  #viewExercise .melody-dict-grid .entry-footer .jp-solo-btn ~ [data-entry-check] {
+    padding-inline: 8px;
+  }
+}
 .jp-solo-btn[aria-pressed="true"] {
   border-color: var(--sage-strong);
   background: var(--sage);

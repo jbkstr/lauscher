@@ -10,6 +10,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Improved**
 - Replaced the system select in the "Reset progress" window with the app's own dropdown for choosing a single level, including keyboard control; Escape and Back close the open list first.
 
+**Fixed**
+- Fixed overlapping buttons below the staff in Jazz Phrases on narrow phones: the "Isolate melody" button no longer covers the bar buttons, and the buttons shown after solving stay within the row.
+
 ## 0.58.0-beta (Build 77) – 2026-12-21
 
 **Added**
