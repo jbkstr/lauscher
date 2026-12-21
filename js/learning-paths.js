@@ -556,6 +556,148 @@ const LEARNING_PATHS = Object.freeze([
         ])
       })
     ])
+  }),
+  Object.freeze({
+    id: "jazz-ear",
+    icon: "songs",
+    accent: "peach",
+    weeks: 8,
+    title: () => tr("Jazz nach Gehör", "Jazz by Ear"),
+    desc: () => tr(
+      "Erkenne Jazzakkorde in wechselnden Lagen, folge der Basslinie und schreibe zum Abschluss eine gehörte Phrase auf.",
+      "Recognize jazz chords in different voicings, follow the bass line and finish by writing down a phrase by ear."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Terz und Septime", "Third and seventh"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "jazz-voicings", level: 1 },
+          { kind: "practice", mode: "jazz-voicings", level: 2 },
+          { kind: "article", id: "art-jazz-voicings", optional: true },
+          { kind: "practice", mode: "interval-chords", level: 4, optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Dur und Moll verbinden", "Progressions in major and minor"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "jazz-voicings", level: 3 },
+          { kind: "practice", mode: "jazz-progressions", level: 1 },
+          { kind: "practice", mode: "jazz-progressions", level: 2 },
+          { kind: "article", id: "art-jazz-progressions", optional: true },
+          { kind: "practice", mode: "cadence-minor", level: 4, optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Umwege zur Tonika", "Detours to the tonic"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "jazz-voicings", level: 4 },
+          { kind: "practice", mode: "jazz-progressions", level: 3 },
+          { kind: "practice", mode: "jazz-progressions", level: 4 },
+          { kind: "practice", mode: "cadence", level: 4, optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Phrasen hören", "Listening to phrases"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "rhythm-groove", level: 1 },
+          { kind: "practice", mode: "jazz-phrases", level: 1 },
+          { kind: "practice", mode: "jazz-phrases", level: 2 },
+          { kind: "article", id: "art-jazz-phrasing", optional: true },
+          { kind: "practice", mode: "rhythm-tap", level: 3, optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Phrasen notieren", "Writing down phrases"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "jazz-phrases", level: 3 },
+          { kind: "practice", mode: "jazz-phrases", level: 4, optional: true }
+        ])
+      })
+    ])
+  }),
+  Object.freeze({
+    id: "aural-skills",
+    icon: "route",
+    accent: "sage",
+    weeks: 12,
+    title: () => tr("Musikalisches Gehör schulen", "Aural Skills"),
+    desc: () => tr(
+      "Vom Mittippen bis zum Tonartwechsel. Für den Abschluss zählen nur Hör- und Tippaufgaben. Gesang ist freiwillig. Du erhältst keine offizielle Prüfungsnote.",
+      "From tapping along to hearing key changes. Only listening and tapping tasks count for completion. Singing is optional. There is no official exam grade."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Puls und Echo", "Pulse and echo"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "aural-pulse", level: 1 },
+          { kind: "practice", mode: "rhythm-tap", level: 1 },
+          { kind: "practice", mode: "phrase-features", level: 1 },
+          { kind: "practice", mode: "phrase-features", level: 2 },
+          { kind: "practice", mode: "sing-melody", level: 1, optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Veränderungen hören", "Hearing changes"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "aural-pulse", level: 2 },
+          { kind: "practice", mode: "phrase-errors", level: 1 },
+          { kind: "practice", mode: "phrase-errors", level: 2 },
+          { kind: "practice", mode: "aural-features", level: 1 },
+          { kind: "practice", mode: "sing-melody", level: 2, optional: true },
+          { kind: "practice", mode: "sing-melody", level: 3, optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Phrasen und Takt", "Phrases and meter"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "rhythm-meter", level: 2 },
+          { kind: "practice", mode: "phrase-errors", level: 3 },
+          { kind: "practice", mode: "aural-features", level: 2 },
+          { kind: "practice", mode: "sing-melody", level: 4, optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Gedächtnis und Blattlesen", "Memory and sight-reading"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "aural-pulse", level: 3 },
+          { kind: "practice", mode: "phrase-errors", level: 4 },
+          { kind: "practice", mode: "phrase-errors", level: 5 },
+          { kind: "practice", mode: "sing-melody", level: 5, optional: true },
+          { kind: "practice", mode: "sing-sight", level: 2, optional: true },
+          { kind: "practice", mode: "sing-sight", level: 3, optional: true },
+          { kind: "article", id: "art-talking-about-music", optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Stimmen und Schlüsse", "Voices and endings"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "voice-listening", level: 1 },
+          { kind: "practice", mode: "voice-listening", level: 2 },
+          { kind: "practice", mode: "cadence-endings", level: 1 },
+          { kind: "practice", mode: "cadence-endings", level: 2 },
+          { kind: "practice", mode: "aural-cadence", level: 1 },
+          { kind: "practice", mode: "modulation", level: 1 },
+          { kind: "practice", mode: "modulation", level: 2 },
+          { kind: "practice", mode: "sing-voice", level: 1, optional: true },
+          { kind: "practice", mode: "sing-voice", level: 2, optional: true },
+          { kind: "practice", mode: "sing-sight", level: 4, optional: true },
+          { kind: "practice", mode: "aural-features", level: 3, optional: true },
+          { kind: "article", id: "art-musical-form", optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Mehrstimmigkeit und Tonartwechsel", "Part-writing and key changes"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "voice-listening", level: 4 },
+          { kind: "practice", mode: "cadence-endings", level: 4 },
+          { kind: "practice", mode: "aural-cadence", level: 2 },
+          { kind: "practice", mode: "modulation", level: 4 },
+          { kind: "practice", mode: "sing-voice", level: 3, optional: true },
+          { kind: "practice", mode: "sing-sight", level: 5, optional: true },
+          { kind: "article", id: "art-music-history", optional: true }
+        ])
+      })
+    ])
   })
 ]);
 
@@ -1156,6 +1298,7 @@ function renderLearningPathDetailView() {
         ${path.id === "theory-ear-1" && stageIdx === 1 && typeof buildLearningPathHearingComparisonHtml === "function"
           ? buildLearningPathHearingComparisonHtml("minorMajorThird") : ""}
         <div class="subpage-nodes-grid">${rows}</div>
+        ${path.id === "aural-skills" && stageIdx === 5 ? auralSelfComparisonHtml() : ""}
         ${MUSICAL_ENCORE_ENABLED && path.id === "songs-by-ear" && stageIdx === 0
           ? `<button type="button" class="btn-secondary-action lp-encore" data-encore-topic="majorMinor">${escapeHtml(getEncoreLabel("majorMinor"))}</button>` : ""}
         ${MUSICAL_ENCORE_ENABLED && path.id === "theory-ear-1" && stageIdx === 1
@@ -1216,6 +1359,7 @@ function renderLearningPathDetailView() {
       }
     });
   });
+  container.querySelector("[data-aural-example]")?.addEventListener("click", playAuralSelfComparison);
   container.querySelectorAll(".lp-encore").forEach(btn => {
     btn.addEventListener("click", () => openMusicalEncore(true, btn.dataset.encoreTopic || "majorMinor"));
   });

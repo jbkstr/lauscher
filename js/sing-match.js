@@ -99,6 +99,7 @@ function setSingMatchVoiceRange(voiceId) {
 
 function getSingMatchModeTitle(mode) {
   if (mode === "sing-degree") return tr("Stufen treffen", "Sing Degrees");
+  if (mode === "sing-voice") return tr("Eine Stimme nachsingen", "Sing a voice back");
   if (mode === "sing-sight") return tr("Vom Blatt singen", "Sight-Singing");
   if (mode === "sing-melody") return tr("Melodien treffen", "Sing Melodies");
   return tr("Intervalle treffen", "Sing Intervals");
@@ -145,9 +146,9 @@ function getSingMatchSummaryText(mode, includeCategory = true) {
     const text = `${lvlWord} ${lvl} (${getSingDegreeLevelLabel(lvl)})`;
     return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
   }
-  if (mode === "sing-sight") {
+  if (mode === "sing-sight" || mode === "sing-voice") {
     const lvl = getExerciseModeCurrentLevel(mode);
-    const text = `${lvlWord} ${lvl} (${getSingSightLevelLabel(lvl)})`;
+    const text = `${lvlWord} ${lvl} (${getExerciseModeLevelLabel(mode, lvl)})`;
     return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
   }
   if (mode === "sing-melody") {
@@ -538,6 +539,10 @@ async function startSingMatchRound(options = {}) {
   if (!isSingMatchExercise(ex) || state.exam?.active) return;
   const withPrompt = options.withPrompt !== false;
   if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+  if (ex.singTask.ensemble && withPrompt && !auralMixReady()) {
+    showAppToast(tr("Aktiviere ein Akkordinstrument im Mixer.", "Enable a chord instrument in the mixer."));
+    return;
+  }
   clearSingMatchIdleTimer();
   const token = ++_singMatch.token;
   if (_singMatch.settleTimer) clearTimeout(_singMatch.settleTimer);
@@ -580,6 +585,7 @@ async function startSingMatchRound(options = {}) {
 
 function getSingMatchPromptPlan(ex) {
   const task = ex.singTask;
+  if (task.ensemble) return task.ensemble;
   if (isSingSequenceTask(task) && task.promptKind !== "start-note") {
     const stepSec = 0.72;
     const noteDur = 0.56;
@@ -690,7 +696,7 @@ function playSingMatchPrompt(ex, token) {
     isSeq
       ? (ex.keyName || ex.singTask.taskMain)
       : (ex.singTask.kind === "degree" ? (ex.keyName || "") : tr("Ausgangston", "Root Note")),
-    ex.singTask.promptKind === "start-note" ? singSightHint() : isSeq
+    ex.singTask.ensemble ? singVoiceHint() : ex.singTask.promptKind === "start-note" ? singSightHint() : isSeq
       ? tf("Hör dir die {n} Töne an – danach singst du sie nach.", "Listen to the {n} notes — then sing them back.", { n: ex.singTask.targetMidis.length })
       : (ex.singTask.kind === "degree"
           ? tr("Die Kadenz legt die Tonart fest – danach erklingt Do.", "The cadence sets the key — then you hear Do.")
@@ -703,7 +709,7 @@ function playSingMatchPrompt(ex, token) {
   const base = (typeof getAudioClockSec === "function" ? getAudioClockSec() : (audioEngine.rawCtx?.currentTime || 0))
     + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
   plan.events.forEach(ev => {
-    audioEngine.playStep(ev.notes, ev.dur, ev.bass, ev.mode, { atTime: base + ev.atSec, legato: false });
+    audioEngine.playStep(ev.notes, ev.dur, ev.bass, ev.mode, { atTime: base + ev.atSec, legato: false, exactVoices: Boolean(ev.exactVoices) });
     if (isSeq && Number.isInteger(ev.cardIdx)) {
       const delayMs = Math.max(0, Math.round(ev.atSec * 1000));
       audioEngine.registerTimer(() => {
@@ -717,12 +723,24 @@ function playSingMatchPrompt(ex, token) {
     const refCard = document.getElementById("barCard_0");
     refCard?.classList.add("bar-active");
   }
-  audioEngine.registerTimer(() => {
+  function finishPrompt() {
     if (audioEngine.playbackId !== playbackId || token !== _singMatch.token) return;
+    if (ex.singTask.ensemble) {
+      const remaining = plan.totalMs - 1000 * (getAudibleAudioClockSec() - base);
+      if (remaining > 0) {
+        audioEngine.registerTimer(finishPrompt, Math.max(15, remaining));
+        return;
+      }
+    }
     if (isSeq) clearSingSequenceCardHighlights(ex.singTask.targetMidis.length);
     else document.getElementById("barCard_0")?.classList.remove("bar-active");
+    if (ex.singTask.ensemble) {
+      audioEngine.stopPlayback();
+      if (!auralMixReady()) return abortSingMatchRound();
+    }
     beginSingMatchSettle(token);
-  }, plan.totalMs);
+  }
+  audioEngine.registerTimer(finishPrompt, plan.totalMs);
 }
 
 function beginSingMatchSettle(token) {
@@ -756,7 +774,7 @@ function beginSingMatchListen(token) {
   setSingMatchStageText(
     tr("JETZT DU", "YOUR TURN"),
     "",
-    ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSeq
+    ex.singTask.ensemble ? singVoiceLevelLabel(ex.level) : ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSeq
       ? tf("Sing alle {n} Töne der Reihe nach nach.", "Sing all {n} notes back in order.", { n: ex.singTask.targetMidis.length })
       : (ex?.singTask?.kind === "degree"
           ? tf("Sing {target} – auf der Silbe oder auf „la“.", "Sing {target} — on the syllable or on “la”.", { target: ex.singTask.taskMain })
@@ -1109,7 +1127,7 @@ function syncSingMatchStage(ex = state.currentExercise) {
     setSingMatchStageText(
       getSingMatchModeTitle(ex.type).toUpperCase(),
       ex.singTask.taskMain,
-      ex.singTask.promptKind === "start-note" ? singSightHint() : tf("Drück ▶ – Lauscher spielt {n} Töne vor, dann singst du sie nach.", "Press ▶ — Lauscher plays {n} notes, then you sing them back.", { n: ex.singTask.targetMidis.length })
+      ex.singTask.ensemble ? singVoiceHint() : ex.singTask.promptKind === "start-note" ? singSightHint() : tf("Drück ▶ – Lauscher spielt {n} Töne vor, dann singst du sie nach.", "Press ▶ — Lauscher plays {n} notes, then you sing them back.", { n: ex.singTask.targetMidis.length })
     );
   } else {
     setSingMatchStageText(
@@ -1785,7 +1803,7 @@ function playTutorialSingPromptOnly(ex) {
   if (plan?.events?.length) {
     const base = (typeof getAudioClockSec === "function" ? getAudioClockSec() : (audioEngine.rawCtx?.currentTime || 0)) + 0.04;
     plan.events.forEach(ev => {
-      audioEngine.playStep(ev.notes, ev.dur, ev.bass, ev.mode, { atTime: base + ev.atSec, legato: false });
+      audioEngine.playStep(ev.notes, ev.dur, ev.bass, ev.mode, { atTime: base + ev.atSec, legato: false, exactVoices: Boolean(ev.exactVoices) });
     });
   } else if (Number.isFinite(ex.singTask.refMidi)) {
     audioEngine.playStep([midiToNote(ex.singTask.refMidi)], 1.0, null, "interval");

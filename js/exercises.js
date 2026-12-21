@@ -1438,7 +1438,7 @@ function renderUI() {
   // Akkord-Arpeggien nutzen wie die übrigen Übungen den BPM-Chip mit ausklappbarem Regler;
   // gleichzeitige Akkorde & Umkehrungen haben keine Tempo-Auswahl.
   const isBlockChord = isBlockChordMode(ex.type);
-  const hideBpmBtn = ex.type === "jazz-voicings" || isProd || isIntonation || isModes || (isNotation && !doesExerciseModeSupportBpm(ex.type)) || isBlockChord || isSingMatch || isMidiPlay;
+  const hideBpmBtn = isAuralMode(ex.type) || ex.type === "jazz-voicings" || isProd || isIntonation || isModes || (isNotation && !doesExerciseModeSupportBpm(ex.type)) || isBlockChord || isSingMatch || isMidiPlay;
   if (moduleBpmBtn) {
     moduleBpmBtn.classList.toggle("hidden", hideBpmBtn);
   }
@@ -1901,7 +1901,7 @@ function renderUI() {
             ? `${tr("Stufe", "Level")} ${ex.level || state.settings.singMelodyDifficulty || 1}`
             : `${tr("Stufe", "Level")} ${state.settings.singIntervalDifficulty || 1}`);
     }
-    document.getElementById("inputPromptText").textContent = ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSingSeq
+    document.getElementById("inputPromptText").textContent = ex.singTask.ensemble ? singVoiceLevelLabel(ex.level) : ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSingSeq
       ? tf("Sing die {n} Töne nach:", "Sing back the {n} notes:", { n: ex.singTask.targetMidis.length })
       : (ex.type === "sing-degree"
           ? tf("Sing {target} in der Tonart:", "Sing {target} in the key:", { target: ex.singTask.taskMain })

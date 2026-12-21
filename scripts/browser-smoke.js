@@ -268,6 +268,12 @@
       w.finishTwoVoiceDictation(ex, false);
       return true;
     }
+    if (w.isAuralMode(ex.type)) {
+      if (ex.expected) ex.tapResult = "missing";
+      else ex.draft = ex.options.map((pool, i) => pool.find(k => k !== ex.answer[i]));
+      w.finishAural(ex);
+      return true;
+    }
     if (ex.type === "jazz-progressions") {
       ex.draft = ex.degrees.slice();
       ex.draft[ex.activePos] = ex.pool.find(d => d !== ex.degrees[ex.activePos]);

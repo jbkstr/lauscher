@@ -5871,3 +5871,69 @@
     font-size: 0.74rem;
   }
 }
+
+/* Die Fragen teilen sich die Eingabeleiste mit dem Akkorddiktat. */
+#viewExercise #degreeButtonsGrid .aural-controls .cd-segment-btn,
+#viewExercise .aural-fields .cd-pos-sym {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  line-height: 1.1;
+}
+#viewExercise #degreeButtonsGrid .aural-controls [data-aural-pad] {
+  min-height: clamp(56px, 12vh, 108px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  font-size: 1rem;
+  touch-action: none;
+  user-select: none;
+}
+#viewExercise .aural-fields.aural-chords {
+  grid-template-columns: minmax(96px, 2fr) repeat(calc(var(--cd-cols, 4) - 1), minmax(44px, 1fr));
+  gap: 3px;
+}
+#viewExercise .aural-fields.aural-chords .cd-pos-card:first-child {
+  flex-direction: column;
+  padding-inline: 1px;
+}
+#viewExercise #degreeButtonsGrid .aural-controls .aural-endings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .aural-fields.aural-chords {
+    grid-template-columns: minmax(0, 2fr) repeat(calc(var(--cd-cols, 4) - 1), 44px);
+  }
+  #viewExercise .aural-fields.aural-chords .cd-pos-sym {
+    hyphens: auto;
+  }
+}
+.aural-example {
+  margin-block-start: 1rem;
+}
+.aural-example > button,
+.aural-example summary {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem;
+  cursor: pointer;
+  text-align: center;
+  white-space: normal;
+}
+.aural-description {
+  font-size: 0.84rem;
+  color: var(--raccoon-dark);
+  line-height: 1.3;
+}
+.aural-rhythm {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.aural-rhythm .phrase-pulse {
+  min-width: 0;
+  flex: 1 1 30px;
+}

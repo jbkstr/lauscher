@@ -397,6 +397,11 @@ function getTutorialMeta(groupId, ex) {
           { lbl }
         )
       };
+    case "sing-voice":
+      return {
+        title: getSingMatchModeTitle("sing-voice"),
+        intro: singVoiceHint(), listen: singVoiceHint(), answerPrompt: singVoiceHint
+      };
     case "sing-sight":
       return {
         title: getSingMatchModeTitle("sing-sight"),

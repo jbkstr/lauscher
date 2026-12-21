@@ -326,11 +326,13 @@
       view(`category:${cat}`, "categories", () => w.openCategoryPage(cat));
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
+    view("category:cadence:aural-cadence", "categories", () => w.openCategoryPage("cadence", { sectionId: "aural-cadence" }));
+    view("category:rhythm:aural-pulse", "categories", () => w.openCategoryPage("rhythm", { sectionId: "aural-pulse" }));
     view("category:cadence:modulation", "categories", () => w.openCategoryPage("cadence", { sectionId: "modulation" }));
     view("category:chords:jazz-voicings", "categories", () => w.openCategoryPage("chords", { sectionId: "jazz-voicings" }));
     view("category:cadence:jazz-progressions", "categories", () => w.openCategoryPage("cadence", { sectionId: "jazz-progressions" }));
     view("category:cadence:cadence-dictation", "categories", () => w.openCategoryPage("cadence", { sectionId: "cadence-dictation" }));
-    for (const id of ["phrase-errors", "phrase-features", "voice-listening", "jazz-phrases", "sing-melody"]) {
+    for (const id of ["phrase-errors", "phrase-features", "voice-listening", "jazz-phrases", "sing-melody", "aural-features", "sing-voice"]) {
       view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));
     }
     view("category:notation:melody-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-entry" }));

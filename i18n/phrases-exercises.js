@@ -19054,5 +19054,145 @@ registerColocatedPhrases({
     ur: "دھن کے دو آغاز",
     tr: "İki ezgi başlangıcı",
     ar: "بدايتا لحن"
+  },
+  "Puls und Echo": {
+    fr: "Pulsation et écho",
+    es: "Pulso y eco",
+    it: "Pulsazione ed eco",
+    pl: "Puls i echo",
+    uk: "Пульс і відлуння",
+    ur: "نبض اور گونج",
+    tr: "Nabız ve yankı",
+    ar: "النبض والصدى"
+  },
+  "Jazz nach Gehör": {
+    fr: "Le jazz à l’oreille",
+    es: "Jazz de oído",
+    it: "Jazz a orecchio",
+    pl: "Jazz ze słuchu",
+    uk: "Джаз на слух",
+    ur: "جاز سن کر سیکھو",
+    tr: "Kulaktan caz",
+    ar: "الجاز بالسماع"
+  },
+  "Erkenne Jazzakkorde in wechselnden Lagen, folge der Basslinie und schreibe zum Abschluss eine gehörte Phrase auf.": {
+    fr: "Reconnais les accords de jazz dans différentes positions, suis la basse et termine en notant une phrase à l’oreille.",
+    es: "Reconoce acordes de jazz en distintas posiciones, sigue el bajo y termina escribiendo una frase de oído.",
+    it: "Riconosci gli accordi jazz in varie posizioni, segui il basso e infine trascrivi una frase a orecchio.",
+    pl: "Rozpoznawaj akordy jazzowe w różnych układach, śledź linię basu i na koniec zapisz frazę ze słuchu.",
+    uk: "Розпізнавай джазові акорди в різних розташуваннях, стеж за басом і наостанок запиши фразу на слух.",
+    ur: "جاز کے کورڈ مختلف ترتیبوں میں پہچانو، باس کی دھن پر دھیان دو اور آخر میں ایک فقرہ سن کر لکھو۔",
+    tr: "Caz akorlarını farklı dizilişlerde tanı, bas çizgisini izle ve son olarak duyduğun bir cümleyi notaya al.",
+    ar: "تعرّف على تآلفات الجاز بترتيبات مختلفة، وتتبّع خط الباص، ثم دوّن جملة بالسماع."
+  },
+  "Dur und Moll verbinden": {
+    fr: "Enchaînements en majeur et mineur",
+    es: "Enlaces en mayor y menor",
+    it: "Progressioni in maggiore e minore",
+    pl: "Połączenia w dur i moll",
+    uk: "Звороти в мажорі й мінорі",
+    ur: "میجر اور مائنر میں سلسلے",
+    tr: "Majör ve minör bağlantılar",
+    ar: "تتابعات في الكبير والصغير"
+  },
+  "Umwege zur Tonika": {
+    fr: "Détours vers la tonique",
+    es: "Desvíos hacia la tónica",
+    it: "Vie indirette alla tonica",
+    pl: "Okrężnie do toniki",
+    uk: "Обхідні шляхи до тоніки",
+    ur: "ٹونک تک بالواسطہ راستے",
+    tr: "Toniğe dolaylı yollar",
+    ar: "طرق غير مباشرة إلى القرار"
+  },
+  "Phrasen hören": {
+    fr: "Écouter des phrases",
+    es: "Escuchar frases",
+    it: "Ascoltare le frasi",
+    pl: "Słuchanie fraz",
+    uk: "Слухання фраз",
+    ur: "فقرے سنو",
+    tr: "Cümleleri dinle",
+    ar: "استماع إلى الجمل"
+  },
+  "Phrasen notieren": {
+    fr: "Noter des phrases",
+    es: "Escribir frases",
+    it: "Trascrivere le frasi",
+    pl: "Zapisywanie fraz",
+    uk: "Запис фраз",
+    ur: "فقرے لکھو",
+    tr: "Cümleleri notaya al",
+    ar: "تدوين الجمل"
+  },
+  "Musikalisches Gehör schulen": {
+    fr: "Former son oreille musicale",
+    es: "Entrena el oído musical",
+    it: "Allena l’orecchio musicale",
+    pl: "Kształcenie słuchu",
+    uk: "Розвиток музичного слуху",
+    ur: "موسیقی کی سماعت نکھارو",
+    tr: "Müzik kulağını geliştir",
+    ar: "تدريب الأذن الموسيقية"
+  },
+  "Vom Mittippen bis zum Tonartwechsel. Für den Abschluss zählen nur Hör- und Tippaufgaben. Gesang ist freiwillig. Du erhältst keine offizielle Prüfungsnote.": {
+    fr: "De la pulsation aux changements de tonalité. Seuls les exercices d’écoute et de frappe comptent pour terminer. Le chant est facultatif. Aucune note d’examen officielle n’est attribuée.",
+    es: "Del pulso a los cambios de tonalidad. Para terminar solo cuentan los ejercicios de escucha y percusión con los dedos. Cantar es opcional. No se otorga una nota oficial de examen.",
+    it: "Dal pulsare del ritmo ai cambi di tonalità. Per concludere contano solo gli esercizi di ascolto e di ritmo con le dita. Il canto è facoltativo. Non ricevi un voto ufficiale d’esame.",
+    pl: "Od wystukiwania pulsu po zmiany tonacji. Do ukończenia liczą się tylko słuchanie i wystukiwanie. Śpiew jest opcjonalny. Nie otrzymujesz oficjalnej oceny egzaminacyjnej.",
+    uk: "Від відбивання пульсу до зміни тональності. Для завершення потрібні лише слухання й відбивання ритму. Спів за бажанням. Офіційної екзаменаційної оцінки немає.",
+    ur: "نبض پر تھپتھپانے سے لے کر سُر کی تبدیلی تک۔ تکمیل کے لیے صرف سننے اور تھپتھپانے کی مشقیں ضروری ہیں۔ گانا اختیاری ہے۔ کوئی باضابطہ امتحانی نمبر نہیں ملتا۔",
+    tr: "Nabız tutmaktan ton değişimlerine. Tamamlamak için yalnız dinleme ve ritim vurma alıştırmaları gerekir. Şarkı söylemek isteğe bağlıdır. Resmî sınav notu verilmez.",
+    ar: "من النقر مع النبض إلى تغيّر السلم. للإتمام تُحتسب تمارين الاستماع والنقر فقط. الغناء اختياري. لا تحصل على درجة امتحان رسمية."
+  },
+  "Veränderungen hören": {
+    fr: "Entendre les changements",
+    es: "Oír cambios",
+    it: "Cogliere i cambiamenti",
+    pl: "Słuchanie zmian",
+    uk: "Розпізнавання змін",
+    ur: "تبدیلیاں سنو",
+    tr: "Değişimleri duy",
+    ar: "تمييز التغيّرات"
+  },
+  "Phrasen und Takt": {
+    fr: "Phrases et mesure",
+    es: "Frases y compás",
+    it: "Frasi e metro",
+    pl: "Frazy i metrum",
+    uk: "Фрази й розмір",
+    ur: "فقرے اور میزان",
+    tr: "Cümleler ve ölçü",
+    ar: "الجمل والميزان"
+  },
+  "Gedächtnis und Blattlesen": {
+    fr: "Mémoire et déchiffrage",
+    es: "Memoria y lectura a primera vista",
+    it: "Memoria e lettura a prima vista",
+    pl: "Pamięć i czytanie a vista",
+    uk: "Пам’ять і читання з аркуша",
+    ur: "یادداشت اور پہلی نظر میں پڑھنا",
+    tr: "Bellek ve deşifre",
+    ar: "الذاكرة والقراءة الوهلية"
+  },
+  "Stimmen und Schlüsse": {
+    fr: "Voix et cadences",
+    es: "Voces y cadencias",
+    it: "Voci e cadenze",
+    pl: "Głosy i kadencje",
+    uk: "Голоси й каданси",
+    ur: "آوازیں اور اختتام",
+    tr: "Sesler ve kadanslar",
+    ar: "الأصوات والقفلات"
+  },
+  "Mehrstimmigkeit und Tonartwechsel": {
+    fr: "Polyphonie et changements de tonalité",
+    es: "Polifonía y cambios de tonalidad",
+    it: "Polifonia e cambi di tonalità",
+    pl: "Wielogłosowość i zmiany tonacji",
+    uk: "Багатоголосся й зміни тональності",
+    ur: "کئی آوازیں اور سُر کی تبدیلی",
+    tr: "Çok seslilik ve ton değişimleri",
+    ar: "تعدد الأصوات وتغيّر السلم"
   }
 });

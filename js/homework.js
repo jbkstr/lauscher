@@ -801,6 +801,7 @@ function getHomeworkModeDisplayName(mode) {
   if (SING_MATCH_MODE_CATALOG[mode]) {
     if (mode === "sing-interval") return tr("Intervalle treffen", "Match intervals");
     if (mode === "sing-degree") return tr("Stufen treffen", "Match scale degrees");
+    if (mode === "sing-voice") return getSingMatchModeTitle(mode);
     if (mode === "sing-sight") return tr("Vom Blatt singen", "Sight-Singing");
     if (mode === "sing-melody") return tr("Melodien treffen", "Sing Melodies");
     return SING_MATCH_MODE_CATALOG[mode].label;

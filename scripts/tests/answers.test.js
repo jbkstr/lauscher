@@ -211,6 +211,21 @@ module.exports = (t) => {
         },
       };
     }
+    if (sb.isAuralMode(type)) {
+      return {
+        name: type,
+        async correct() {
+          if (ex.expected) ex.tapResult = "hit";
+          ex.draft = ex.answer.slice();
+          sb.finishAural(ex);
+        },
+        async wrong() {
+          if (ex.expected) ex.tapResult = "missing";
+          else ex.draft = ex.options.map((pool, i) => pool.find(k => k !== ex.answer[i]));
+          sb.finishAural(ex);
+        }
+      };
+    }
     if (type === "jazz-progressions") {
       return {
         name: type,

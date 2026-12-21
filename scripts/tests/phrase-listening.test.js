@@ -22,7 +22,7 @@ module.exports = t => {
       state.settings.explorerMode = false;
       const paths = getLex("LEARNING_PATHS").filter(p => sb.getLearningPathSteps(p).some(e => e.step.mode === mode));
       assert.deepEqual(Array.from(paths, p => p.id), mode === "phrase-errors"
-        ? ["theory-ear-3", "advanced-music", "entrance-ear"] : ["advanced-music"]);
+        ? ["theory-ear-3", "advanced-music", "entrance-ear", "aural-skills"] : ["advanced-music", "aural-skills"]);
       assert.ok(!JSON.stringify(getLex("EXAM_CATEGORY_LEVELS")).includes(mode));
       for (const level of spec.levels) {
         const cfg = sb.sanitizeExerciseConfig({ mode, level });

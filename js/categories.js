@@ -43,6 +43,7 @@ function getExerciseNodeKey(btn) {
   if (d.launchSolfege) return `solfege:${d.launchSolfege}`;
   if (d.launchSingInt) return `sing-interval:${d.launchSingInt}`;
   if (d.launchSingDegree) return `sing-degree:${d.launchSingDegree}`;
+  if (d.launchAural) return d.launchAural + ":" + d.levelNum;
   if (d.launchSingMelody) return `sing-melody:${d.launchSingMelody}`;
   if (d.launchVoiceListening) return `voice-listening:${d.launchVoiceListening}`;
   if (d.launchJazzPhrases) return `jazz-phrases:${d.launchJazzPhrases}`;
@@ -768,7 +769,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   cadence: {
     "major-last": "type-bars-last", "minor-last": "type-bars-last", "major-random": "type-shuffle", "minor-random": "type-shuffle",
     modulation: "type-pendulum", "major-endings": "type-cadence-ending", "minor-endings": "type-cadence-ending",
-    "jazz-progressions": "type-stack2", "cadence-dictation": "type-dictation"
+    "aural-cadence": "type-stack2", "jazz-progressions": "type-stack2", "cadence-dictation": "type-dictation"
   },
   interval: {
     "interval-melodic": "type-up", "interval-melodic-down": "type-down", "interval-harmonic": "type-stack2",
@@ -779,10 +780,11 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "chord-arp-up": "type-arp-up", "chord-arp-down": "type-arp-down", "interval-chords": "type-stack3",
     "jazz-voicings": "type-stack2", "chord-inversions": "type-inversion", "chord-type-inversion": "type-chord-inversion", "midi-chord": "type-play"
   },
-  melody: { "phrase-errors": "type-dictation", "phrase-features": "type-notes-rhythm", "voice-listening": "type-stack2", "jazz-phrases": "type-notes-rhythm", steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation", "sing-melody": "type-mic" },
+  melody: { "aural-features": "type-notes-rhythm", "sing-voice": "type-mic", "phrase-errors": "type-dictation", "phrase-features": "type-notes-rhythm", "voice-listening": "type-stack2", "jazz-phrases": "type-notes-rhythm", steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation", "sing-melody": "type-mic" },
   solfege: { major: "cat-degrees", minor: "cat-degrees", custom: "type-custom", "sing-degree": "type-mic" },
   rhythm: {
     "rhythm-meter": "type-meter", "rhythm-dictation": "type-dictation", "rhythm-groove": "type-groove",
+    "aural-pulse": "type-tap",
     "rhythm-tap": "type-tap", "rhythm-tap-read": "type-tap-read"
   },
   production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo" },
@@ -1159,6 +1161,7 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
     renderPhraseLevels(container, activeSection);
     return;
   }
+  if (activeSection === "aural-cadence") return renderAuralLevels(container, activeSection);
   if (activeSection === "jazz-progressions") {
     state.activeCategorySectionTitle = getLocalizedMixModeLabel(activeSection);
     renderJazzProgressionLevels(container);
@@ -1181,6 +1184,7 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
       id: "modulation", title: getLocalizedMixModeLabel("modulation"), desc: phraseHint("modulation"),
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("modulation").levels.length })
     });
+    menuItems.push(auralSection("aural-cadence"));
     menuItems.push({
       id: "jazz-progressions", title: getLocalizedMixModeLabel("jazz-progressions"),
       desc: jazzProgressionHint(),
@@ -2168,6 +2172,8 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
       id, title: getLocalizedMixModeLabel(id), desc: phraseHint(id),
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec(id).levels.length })
     })),
+    auralSection("aural-features"),
+    auralSection("sing-voice"),
     {
       id: "voice-listening",
       title: getLocalizedMixModeLabel("voice-listening"),
@@ -2257,6 +2263,7 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
       renderPhraseLevels(container, activeSection);
       return;
     }
+    if (activeSection === "aural-features" || activeSection === "sing-voice") return renderAuralLevels(container, activeSection);
     if (selectedMelType.id === "voice-listening") {
       state.activeCategorySectionTitle = selectedMelType.title;
       renderVoiceListeningCategoryLevels(container, selectedMelType.title, selectedMelType.desc);
@@ -2738,6 +2745,7 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
         `).join("")}
       `
     },
+    auralSection("aural-pulse"),
     {
       id: "rhythm-tap",
       title: tr("Rhythmus nachklopfen (Tap-Pad)", "Rhythm Tap-Back (Tap Pad)"),
@@ -2838,6 +2846,7 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
     fr: "Frapper le rythme", es: "Marcar el ritmo", it: "Batti il ritmo", pl: "Wystukiwanie",
     tr: "Ritim vurma", uk: "Відстукування", ur: "تالی / ٹیپ", ar: "النقر الإيقاعي"
   });
+  if (activeSection === "aural-pulse") return renderAuralLevels(container, activeSection);
   const selectedRhythm = activeSection ? RHYTHM_SECTIONS.find(s => s.id === activeSection) : null;
   if (!selectedRhythm) {
     state.activeCategorySection = null;
@@ -3652,6 +3661,9 @@ function buildAutoQuickMixSequences() {
   });
 
   MELODY_LISTENING_MODES.forEach(mode => pushLevels("melody", mode, mode, getExerciseModeSpec(mode).levels));
+  pushLevels("rhythm", "aural-pulse", "aural-pulse", getExerciseModeSpec("aural-pulse").levels);
+  pushLevels("melody", "aural-features", "aural-features", getExerciseModeSpec("aural-features").levels);
+  pushLevels("cadence", "aural-cadence", "aural-cadence", getExerciseModeSpec("aural-cadence").levels);
   pushLevels("melody", "jazz-phrases", "jazz-phrases", getExerciseModeSpec("jazz-phrases").levels);
 
   // Notenlesen & Symbole

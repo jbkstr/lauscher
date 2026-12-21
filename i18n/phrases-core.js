@@ -13279,5 +13279,575 @@ registerColocatedPhrases({
     ur: "آپ نے جاز موٹف پہچان لیا!",
     tr: "Caz motifini tanıdın!",
     ar: "لقد ميّزت موتيف الجاز!"
+  },
+  "Puls mittippen": {
+    fr: "Taper la pulsation",
+    es: "Marca el pulso",
+    it: "Batti la pulsazione",
+    pl: "Wystukaj puls",
+    uk: "Відбивай пульс",
+    ur: "نبض پر تھپتھپاؤ",
+    tr: "Nabzı tut",
+    ar: "انقر مع النبض"
+  },
+  "Mittippen und Takt bestimmen": {
+    fr: "Taper et trouver la mesure",
+    es: "Marca e identifica el compás",
+    it: "Batti e riconosci il metro",
+    pl: "Wystukaj i rozpoznaj metrum",
+    uk: "Відбивай пульс і визнач розмір",
+    ur: "تھپتھپاؤ اور میزان پہچانو",
+    tr: "Vuruşları say ve ölçüyü bul",
+    ar: "انقر وحدد الميزان"
+  },
+  "Zwei Takte nachtippen": {
+    fr: "Reproduire deux mesures",
+    es: "Repite dos compases",
+    it: "Ripeti due battute",
+    pl: "Powtórz dwa takty",
+    uk: "Повтори два такти",
+    ur: "دو میزان دہراؤ",
+    tr: "İki ölçüyü tekrarla",
+    ar: "كرر مازورتين"
+  },
+  "Dynamik und Artikulation": {
+    fr: "Nuances et articulation",
+    es: "Dinámica y articulación",
+    it: "Dinamica e articolazione",
+    pl: "Dynamika i artykulacja",
+    uk: "Динаміка й артикуляція",
+    ur: "شدت اور ادائیگی",
+    tr: "Gürlük ve artikülasyon",
+    ar: "الشدة والأداء"
+  },
+  "Tempo und Tongeschlecht": {
+    fr: "Tempo et mode",
+    es: "Tempo y modalidad",
+    it: "Tempo e modo",
+    pl: "Tempo i tryb",
+    uk: "Темп і лад",
+    ur: "رفتار اور میجر یا مائنر",
+    tr: "Tempo ve majör/minör",
+    ar: "السرعة والسلم"
+  },
+  "Satzart und Form": {
+    fr: "Texture et forme",
+    es: "Textura y forma",
+    it: "Tessitura e forma",
+    pl: "Faktura i forma",
+    uk: "Фактура й форма",
+    ur: "آوازوں کی ساخت اور ہیئت",
+    tr: "Doku ve form",
+    ar: "النسيج والقالب"
+  },
+  "Zwei Akkorde in Grundstellung": {
+    fr: "Deux accords à l’état fondamental",
+    es: "Dos acordes en estado fundamental",
+    it: "Due accordi allo stato fondamentale",
+    pl: "Dwa akordy w postaci zasadniczej",
+    uk: "Два акорди в основному виді",
+    ur: "بنیادی حالت میں دو کورڈ",
+    tr: "Kök konumunda iki akor",
+    ar: "تآلفان في الوضع الأساسي"
+  },
+  "Drei Akkorde mit Umkehrungen": {
+    fr: "Trois accords avec renversements",
+    es: "Tres acordes con inversiones",
+    it: "Tre accordi con rivolti",
+    pl: "Trzy akordy z przewrotami",
+    uk: "Три акорди з оберненнями",
+    ur: "الٹ پھیر کے ساتھ تین کورڈ",
+    tr: "Çevrimli üç akor",
+    ar: "ثلاثة تآلفات مع انقلابات"
+  },
+  "Höre zwei Takte. Tippe den Rhythmus danach zum tiefen Puls.": {
+    fr: "Écoute deux mesures. Reproduis ensuite le rythme sur la pulsation grave.",
+    es: "Escucha dos compases. Luego repite el ritmo sobre el pulso grave.",
+    it: "Ascolta due battute. Poi ripeti il ritmo sulla pulsazione grave.",
+    pl: "Posłuchaj dwóch taktów. Potem wystukaj rytm do pulsu basu.",
+    uk: "Послухай два такти. Потім відбий ритм під низький пульс.",
+    ur: "دو میزان سنو۔ پھر نچلی آواز کی نبض کے ساتھ تال دہراؤ۔",
+    tr: "İki ölçü dinle. Sonra bas vuruşlarına uyarak ritmi tekrarla.",
+    ar: "استمع إلى مازورتين ثم كرر الإيقاع مع النبض الغليظ."
+  },
+  "Höre einen Takt zu. Tippe dann jeden Schlag bis zum Ende mit.": {
+    fr: "Écoute une mesure, puis tape chaque temps jusqu’au bout.",
+    es: "Escucha un compás y marca cada pulso hasta el final.",
+    it: "Ascolta una battuta, poi batti ogni pulsazione fino alla fine.",
+    pl: "Posłuchaj jednego taktu, potem wystukuj każde uderzenie do końca.",
+    uk: "Послухай один такт, а потім відбивай кожну долю до кінця.",
+    ur: "ایک میزان سنو، پھر آخر تک ہر ضرب پر تھپتھپاؤ۔",
+    tr: "Bir ölçü dinle, sonra sonuna kadar her vuruşa dokun.",
+    ar: "استمع إلى مازورة ثم انقر مع كل نبضة حتى النهاية."
+  },
+  "Beschreibe auch den Charakter. Vergleiche danach mit dem Beispiel.": {
+    fr: "Décris aussi le caractère, puis compare avec l’exemple.",
+    es: "Describe también el carácter y compáralo con el ejemplo.",
+    it: "Descrivi anche il carattere, poi confronta con l’esempio.",
+    pl: "Opisz też charakter i porównaj z przykładem.",
+    uk: "Опиши також характер і порівняй зі зразком.",
+    ur: "تاثر بھی بیان کرو، پھر مثال سے ملاؤ۔",
+    tr: "Karakteri de tarif et, sonra örnekle karşılaştır.",
+    ar: "صف الطابع أيضًا ثم قارن بالمثال."
+  },
+  "Höre eine Phrase und beantworte beide Fragen vor dem Prüfen.": {
+    fr: "Écoute une phrase et réponds aux deux questions avant de vérifier.",
+    es: "Escucha una frase y responde ambas preguntas antes de comprobar.",
+    it: "Ascolta una frase e rispondi a entrambe le domande prima di verificare.",
+    pl: "Posłuchaj frazy i przed sprawdzeniem odpowiedz na oba pytania.",
+    uk: "Послухай фразу й дай обидві відповіді до перевірки.",
+    ur: "ایک فقرہ سنو اور جانچ سے پہلے دونوں سوالوں کے جواب دو۔",
+    tr: "Bir cümle dinle ve kontrol etmeden önce iki soruyu da yanıtla.",
+    ar: "استمع إلى جملة وأجب عن السؤالين قبل التحقق."
+  },
+  "Nach der Tonika hörst du den Schluss. Wähle erst die Schlussart, dann die Akkorde.": {
+    fr: "Après la tonique vient la cadence. Choisis son type, puis les accords.",
+    es: "Tras la tónica oirás la cadencia. Elige primero el tipo y luego los acordes.",
+    it: "Dopo la tonica sentirai la cadenza. Scegli prima il tipo, poi gli accordi.",
+    pl: "Po tonice usłyszysz kadencję. Wybierz jej rodzaj, potem akordy.",
+    uk: "Після тоніки почуєш каданс. Вибери його тип, потім акорди.",
+    ur: "ٹونک کے بعد اختتام سنو۔ پہلے اختتام کی قسم، پھر کورڈ چنو۔",
+    tr: "Tonikten sonra kadansı dinle. Önce türünü, sonra akorları seç.",
+    ar: "بعد القرار تسمع القفلة. اختر نوعها أولًا ثم التآلفات."
+  },
+  "Einstimmig": {
+    fr: "Une voix",
+    es: "Una voz",
+    it: "Una voce",
+    pl: "Jeden głos",
+    uk: "Один голос",
+    ur: "ایک آواز",
+    tr: "Tek ses",
+    ar: "صوت واحد"
+  },
+  "Zweistimmig": {
+    fr: "Deux voix",
+    es: "Dos voces",
+    it: "Due voci",
+    pl: "Dwa głosy",
+    uk: "Два голоси",
+    ur: "دو آوازیں",
+    tr: "İki ses",
+    ar: "صوتان"
+  },
+  "Welcher Takt?": {
+    fr: "Quelle mesure ?",
+    es: "¿Qué compás es?",
+    it: "Quale metro?",
+    pl: "Jakie metrum?",
+    uk: "Який розмір?",
+    ur: "کون سی میزان؟",
+    tr: "Hangi ölçü?",
+    ar: "ما الميزان؟"
+  },
+  "Schlussart": {
+    fr: "Type de cadence",
+    es: "Tipo de cadencia",
+    it: "Tipo di cadenza",
+    pl: "Rodzaj kadencji",
+    uk: "Тип кадансу",
+    ur: "اختتام کی قسم",
+    tr: "Kadans türü",
+    ar: "نوع القفلة"
+  },
+  "Wie viele Stimmen hörst du?": {
+    fr: "Combien de voix entends-tu ?",
+    es: "¿Cuántas voces oyes?",
+    it: "Quante voci senti?",
+    pl: "Ile głosów słyszysz?",
+    uk: "Скільки голосів чуєш?",
+    ur: "کتنی آوازیں سنائی دیتی ہیں؟",
+    tr: "Kaç ses duyuyorsun?",
+    ar: "كم صوتًا تسمع؟"
+  },
+  "Wiederholung oder neuer Teil?": {
+    fr: "Reprise ou nouvelle partie ?",
+    es: "¿Repetición o parte nueva?",
+    it: "Ripetizione o nuova parte?",
+    pl: "Powtórka czy nowa część?",
+    uk: "Повтор чи нова частина?",
+    ur: "تکرار یا نیا حصہ؟",
+    tr: "Tekrar mı, yeni bölüm mü?",
+    ar: "تكرار أم قسم جديد؟"
+  },
+  "Halbes Tempo – tippe jeden Schlag.": {
+    fr: "Tempo de moitié – tape chaque temps.",
+    es: "Vas a medio tempo. Marca cada pulso.",
+    it: "Sei a metà tempo. Batti ogni pulsazione.",
+    pl: "Tempo o połowę za wolne. Wystukaj każde uderzenie.",
+    uk: "Удвічі повільніше. Відбивай кожну долю.",
+    ur: "رفتار آدھی ہے۔ ہر ضرب پر تھپتھپاؤ۔",
+    tr: "Yarı hızdasın. Her vuruşa dokun.",
+    ar: "تنقر بنصف السرعة. انقر كل نبضة."
+  },
+  "Es fehlen Schläge.": {
+    fr: "Il manque des temps.",
+    es: "Faltan pulsos.",
+    it: "Mancano dei battiti.",
+    pl: "Brakuje uderzeń.",
+    uk: "Пропущено долі.",
+    ur: "کچھ ضربیں رہ گئیں۔",
+    tr: "Eksik vuruşlar var.",
+    ar: "فاتتك بعض النبضات."
+  },
+  "Du hast zu oft getippt.": {
+    fr: "Trop de frappes.",
+    es: "Has marcado de más.",
+    it: "Hai battuto troppe volte.",
+    pl: "Za dużo uderzeń.",
+    uk: "Забагато ударів.",
+    ur: "ضرورت سے زیادہ تھپتھپایا۔",
+    tr: "Fazla vuruş yaptın.",
+    ar: "نقرت أكثر من اللازم."
+  },
+  "Zeitlich versetzt – höre noch einmal.": {
+    fr: "En décalage – réécoute.",
+    es: "Fuera de tiempo. Escucha otra vez.",
+    it: "Fuori tempo. Riascolta.",
+    pl: "Nierówno. Posłuchaj ponownie.",
+    uk: "Не в такт. Послухай ще раз.",
+    ur: "وقت میل نہیں کھاتا۔ دوبارہ سنو۔",
+    tr: "Zamanlama kaydı. Tekrar dinle.",
+    ar: "التوقيت مختلف. استمع مجددًا."
+  },
+  "Im Takt!": {
+    fr: "En rythme !",
+    es: "¡A tiempo!",
+    it: "A tempo!",
+    pl: "W rytmie!",
+    uk: "У такт!",
+    ur: "تال میں!",
+    tr: "Tam zamanında!",
+    ar: "مع الإيقاع!"
+  },
+  "Starte mit ▶": {
+    fr: "Démarre avec ▶",
+    es: "Empieza con ▶",
+    it: "Inizia con ▶",
+    pl: "Zacznij od ▶",
+    uk: "Почни з ▶",
+    ur: "▶ سے شروع کرو",
+    tr: "▶ ile başla",
+    ar: "ابدأ بالضغط على ▶"
+  },
+  "{n} Schläge": {
+    fr: "{n} temps",
+    es: "{n} pulsos",
+    it: "{n} battiti",
+    pl: "Uderzenia: {n}",
+    uk: "Ударів: {n}",
+    ur: "{n} ضربیں",
+    tr: "{n} vuruş",
+    ar: "النبضات: {n}"
+  },
+  "Jetzt tippen": {
+    fr: "Tape maintenant",
+    es: "Marca ahora",
+    it: "Batti ora",
+    pl: "Stukaj teraz",
+    uk: "Відбивай зараз",
+    ur: "اب تھپتھپاؤ",
+    tr: "Şimdi dokun",
+    ar: "انقر الآن"
+  },
+  "Jetzt du": {
+    fr: "À toi",
+    es: "Tu turno",
+    it: "Tocca a te",
+    pl: "Twoja kolej",
+    uk: "Твоя черга",
+    ur: "اب تمہاری باری",
+    tr: "Sıra sende",
+    ar: "دورك"
+  },
+  "Die einzelne Melodie wirkt wie ein schlichtes Volkslied. Eine Epoche lässt sich daran allein nicht erkennen.": {
+    fr: "La mélodie seule évoque un air populaire simple. Cela ne suffit pas pour la dater.",
+    es: "La melodía sola recuerda a una sencilla canción popular. Eso no basta para fecharla.",
+    it: "La melodia sola ricorda un semplice canto popolare. Non basta per datarla.",
+    pl: "Pojedyncza melodia przypomina prostą pieśń ludową. To za mało, by określić epokę.",
+    uk: "Одна мелодія нагадує просту народну пісню. Цього замало, щоб визначити епоху.",
+    ur: "اکیلی دھن سادہ لوک گیت جیسی ہے۔ صرف اس سے دور کا پتا نہیں چلتا۔",
+    tr: "Tek melodi sade bir halk ezgisini andırıyor. Bu tek başına dönemi belirlemeye yetmez.",
+    ar: "يذكّرني اللحن المنفرد بأغنية شعبية بسيطة. هذا وحده لا يكفي لتحديد العصر."
+  },
+  "Die ruhige zweite Stimme erinnert an einen Choral. Diesen Stil gibt es in mehreren Epochen.": {
+    fr: "La seconde voix paisible évoque un choral. Ce style traverse plusieurs époques.",
+    es: "La segunda voz tranquila recuerda a un coral. Este estilo aparece en varias épocas.",
+    it: "La seconda voce pacata ricorda un corale. Questo stile attraversa varie epoche.",
+    pl: "Spokojny drugi głos przypomina chorał. Ten styl występuje w różnych epokach.",
+    uk: "Спокійний другий голос нагадує хорал. Цей стиль трапляється в різні епохи.",
+    ur: "دوسری پرسکون آواز کورال کی یاد دلاتی ہے۔ یہ انداز کئی ادوار میں ملتا ہے۔",
+    tr: "Sakin ikinci ses bir korali andırıyor. Bu üslup farklı dönemlerde görülür.",
+    ar: "يذكّرني الصوت الثاني الهادئ بترنيمة كورالية. يظهر هذا الأسلوب في عصور عدة."
+  },
+  "Freiwillig – beschreibe den Charakter und den Verlauf in eigenen Worten. Welche Stilmerkmale hörst du?": {
+    fr: "Facultatif – décris le caractère et l’évolution avec tes mots. Quels traits de style entends-tu ?",
+    es: "Opcional. Describe el carácter y el desarrollo con tus palabras. ¿Qué rasgos de estilo oyes?",
+    it: "Facoltativo. Descrivi il carattere e lo sviluppo a parole tue. Quali tratti stilistici senti?",
+    pl: "Opcjonalnie opisz własnymi słowami charakter i przebieg. Jakie cechy stylu słyszysz?",
+    uk: "За бажанням опиши характер і розвиток своїми словами. Які риси стилю чуєш?",
+    ur: "اختیاری۔ تاثر اور پیش رفت اپنے الفاظ میں بیان کرو۔ انداز کی کون سی خصوصیات سنائی دیتی ہیں؟",
+    tr: "İsteğe bağlı. Karakteri ve gelişimi kendi sözlerinle anlat. Hangi üslup özelliklerini duyuyorsun?",
+    ar: "اختياري. صف الطابع والتطور بكلماتك. ما السمات الأسلوبية التي تسمعها؟"
+  },
+  "Hörbeispiel abspielen": {
+    fr: "Écouter l’exemple",
+    es: "Escuchar ejemplo",
+    it: "Ascolta l’esempio",
+    pl: "Odtwórz przykład",
+    uk: "Послухати приклад",
+    ur: "مثال سنو",
+    tr: "Örneği dinle",
+    ar: "شغّل المثال"
+  },
+  "Mit Musterantwort vergleichen": {
+    fr: "Comparer avec la réponse type",
+    es: "Comparar con la respuesta modelo",
+    it: "Confronta con la risposta modello",
+    pl: "Porównaj z przykładową odpowiedzią",
+    uk: "Порівняти зі зразком відповіді",
+    ur: "نمونہ جواب سے ملاؤ",
+    tr: "Örnek yanıtla karşılaştır",
+    ar: "قارن بالإجابة النموذجية"
+  },
+  "Oben höre ich eine bewegte Melodie, darunter längere Töne. Die zweite Hälfte steigt höher und kehrt zum Anfangston zurück. Der ruhige Puls erinnert mich an einen Choral. Für eine bestimmte Epoche reicht dieser Eindruck allein nicht aus.": {
+    fr: "J’entends une mélodie animée au-dessus de notes plus longues. La seconde moitié monte plus haut et revient à la note initiale. La pulsation calme me rappelle un choral. Cette impression seule ne suffit pas à déterminer l’époque.",
+    es: "Oigo una melodía movida sobre notas más largas. La segunda mitad sube más y vuelve a la nota inicial. El pulso tranquilo me recuerda a un coral. Esa impresión no basta para identificar la época.",
+    it: "Sento una melodia vivace sopra note più lunghe. La seconda metà sale più in alto e torna alla nota iniziale. La pulsazione calma mi ricorda un corale. Questa impressione non basta per stabilire l’epoca.",
+    pl: "U góry słyszę ruchliwą melodię, a niżej dłuższe dźwięki. Druga połowa wznosi się wyżej i wraca do pierwszego dźwięku. Spokojny puls przypomina mi chorał. Samo to wrażenie nie wystarcza do określenia epoki.",
+    uk: "Угорі чую рухливу мелодію, а внизу довші звуки. Друга половина піднімається вище й повертається до першого звука. Спокійний пульс нагадує мені хорал. Самого цього враження замало, щоб визначити епоху.",
+    ur: "مجھے اوپر رواں دھن اور نیچے لمبے سُر سنائی دیتے ہیں۔ دوسرا حصہ مزید اوپر جا کر پہلے سُر پر لوٹتا ہے۔ پرسکون نبض مجھے کورال کی یاد دلاتی ہے۔ صرف اس تاثر سے دور متعین نہیں ہوتا۔",
+    tr: "Üstte hareketli bir ezgi, altta daha uzun sesler duyuyorum. İkinci yarı daha yükseğe çıkıp ilk sese dönüyor. Sakin nabız bana bir korali hatırlatıyor. Bu izlenim tek başına dönemi belirlemeye yetmez.",
+    ar: "أسمع لحنًا متحركًا في الأعلى ونغمات أطول تحته. يرتفع النصف الثاني أكثر ثم يعود إلى النغمة الأولى. يذكّرني النبض الهادئ بترنيمة كورالية. هذا الانطباع وحده لا يكفي لتحديد العصر."
+  },
+  "Satzart": {
+    fr: "Texture",
+    es: "Textura",
+    it: "Tessitura",
+    pl: "Faktura",
+    uk: "Фактура",
+    ur: "آوازوں کی ساخت",
+    tr: "Doku",
+    ar: "النسيج"
+  },
+  "Form": {
+    fr: "Forme",
+    es: "Forma",
+    it: "Forma",
+    pl: "Forma",
+    uk: "Форма",
+    ur: "ہیئت",
+    tr: "Form",
+    ar: "القالب"
+  },
+  "Tippe auf die Fläche": {
+    fr: "Tape sur la zone",
+    es: "Toca la zona",
+    it: "Tocca l’area",
+    pl: "Stukaj w pole",
+    uk: "Торкайся поля",
+    ur: "خانے پر تھپتھپاؤ",
+    tr: "Alana dokun",
+    ar: "انقر على المساحة"
+  },
+  "Korrigiere – {field}": {
+    fr: "Corrige – {field}",
+    es: "Corrige – {field}",
+    it: "Correggi – {field}",
+    pl: "Popraw – {field}",
+    uk: "Виправ – {field}",
+    ur: "درست کرو – {field}",
+    tr: "Düzelt – {field}",
+    ar: "صحّح – {field}"
+  },
+  "Schluss": {
+    fr: "Cadence",
+    es: "Final",
+    it: "Finale",
+    pl: "Koniec",
+    uk: "Кінець",
+    ur: "اختتام",
+    tr: "Bitiş",
+    ar: "القفلة"
+  },
+  "Tonika + Schluss": {
+    fr: "Tonique + cadence",
+    es: "Tónica + final",
+    it: "Tonica + finale",
+    pl: "Tonika + kadencja",
+    uk: "Тоніка + каданс",
+    ur: "ٹونک + اختتام",
+    tr: "Tonik + kadans",
+    ar: "القرار + القفلة"
+  },
+  "Hör zu": {
+    fr: "Écoute",
+    es: "Escucha",
+    it: "Ascolta",
+    pl: "Słuchaj",
+    uk: "Слухай",
+    ur: "سنو",
+    tr: "Dinle",
+    ar: "استمع"
+  },
+  "Bereit?": {
+    fr: "On y va ?",
+    es: "¿Empezamos?",
+    it: "Si parte?",
+    pl: "Zaczynamy?",
+    uk: "Почнемо?",
+    ur: "تیار ہو؟",
+    tr: "Hazır mısın?",
+    ar: "هل نبدأ؟"
+  },
+  "Zähle ab dem zweiten Klang.": {
+    fr: "Compte à partir du deuxième accord.",
+    es: "Cuenta desde el segundo acorde.",
+    it: "Conta dal secondo accordo.",
+    pl: "Licz od drugiego akordu.",
+    uk: "Рахуй від другого акорду.",
+    ur: "دوسرے کورڈ سے گنو۔",
+    tr: "İkinci akordan itibaren say.",
+    ar: "عدّ بدءًا من التآلف الثاني."
+  },
+  "Zuhören": {
+    fr: "Écouter",
+    es: "Escuchar",
+    it: "Ascolta",
+    pl: "Słuchaj",
+    uk: "Слухати",
+    ur: "سنو",
+    tr: "Dinle",
+    ar: "استمع"
+  },
+  "Zähle von einem Akzent zum nächsten.": {
+    fr: "Compte d’un accent au suivant.",
+    es: "Cuenta de un acento al siguiente.",
+    it: "Conta da un accento al successivo.",
+    pl: "Licz od akcentu do akcentu.",
+    uk: "Рахуй від акценту до акценту.",
+    ur: "ایک زور سے اگلے زور تک گنو۔",
+    tr: "Bir vurgudan diğerine kadar say.",
+    ar: "عدّ من نبرة قوية إلى التالية."
+  },
+  "Höre auf den Sprung im Bass.": {
+    fr: "Écoute le saut à la basse.",
+    es: "Escucha el salto del bajo.",
+    it: "Ascolta il salto del basso.",
+    pl: "Posłuchaj skoku w basie.",
+    uk: "Прислухайся до стрибка в басі.",
+    ur: "باس میں چھلانگ پر دھیان دو۔",
+    tr: "Bastaki sıçramayı dinle.",
+    ar: "انتبه للقفزة في صوت الباص."
+  },
+  "Achte auf Lautstärke und Lücken zwischen den Tönen.": {
+    fr: "Écoute le volume et les silences entre les notes.",
+    es: "Fíjate en el volumen y los silencios entre notas.",
+    it: "Ascolta il volume e gli spazi tra le note.",
+    pl: "Zwróć uwagę na głośność i przerwy między dźwiękami.",
+    uk: "Зверни увагу на гучність і паузи між звуками.",
+    ur: "آواز کی شدت اور سُروں کے وقفوں پر دھیان دو۔",
+    tr: "Ses şiddetine ve notalar arasındaki boşluklara dikkat et.",
+    ar: "انتبه إلى شدة الصوت والفواصل بين النغمات."
+  },
+  "Hörvergleich": {
+    fr: "Comparaison à l’oreille",
+    es: "Comparación auditiva",
+    it: "Confronto all’ascolto",
+    pl: "Porównanie słuchowe",
+    uk: "Порівняння на слух",
+    ur: "سن کر موازنہ",
+    tr: "Dinleyerek karşılaştırma",
+    ar: "مقارنة سمعية"
+  },
+  "Hörtipps": {
+    fr: "Conseils d’écoute",
+    es: "Consejos de escucha",
+    it: "Consigli d’ascolto",
+    pl: "Wskazówki do słuchania",
+    uk: "Поради для слухання",
+    ur: "سننے کے مشورے",
+    tr: "Dinleme ipuçları",
+    ar: "نصائح للاستماع"
+  },
+  "Wähle {answer} und tippe auf „Prüfen“.": {
+    fr: "Choisis {answer} et touche « Vérifier ».",
+    es: "Elige {answer} y toca «Comprobar».",
+    it: "Scegli {answer} e tocca «Verifica».",
+    pl: "Wybierz {answer} i stuknij „Sprawdź”.",
+    uk: "Вибери {answer} і натисни «Перевірити».",
+    ur: "{answer} چنو اور «جانچیں» دباؤ۔",
+    tr: "{answer} seç ve “Kontrol et”e dokun.",
+    ar: "اختر {answer} ثم اضغط على «تحقّق»."
+  },
+  "Erst hören, dann allein singen. Nur die Tonfolge zählt.": {
+    fr: "Écoute, puis chante sans accompagnement. Seul l’ordre des notes compte.",
+    es: "Escucha y luego canta sin acompañamiento. Solo cuenta la secuencia de notas.",
+    it: "Ascolta, poi canta senza accompagnamento. Conta solo la sequenza delle note.",
+    pl: "Posłuchaj, potem zaśpiewaj bez akompaniamentu. Liczy się tylko kolejność dźwięków.",
+    uk: "Спершу послухай, потім співай без супроводу. Важлива лише послідовність звуків.",
+    ur: "پہلے سنو، پھر اکیلے گاؤ۔ صرف سُروں کی ترتیب اہم ہے۔",
+    tr: "Önce dinle, sonra eşliksiz söyle. Yalnızca ses dizisi değerlendirilir.",
+    ar: "استمع ثم غنِّ دون مصاحبة. يُقيّم تسلسل النغمات فقط."
+  },
+  "Oberstimme aus zwei Stimmen": {
+    fr: "Voix du haut sur deux",
+    es: "Voz superior de dos",
+    it: "Voce superiore fra due",
+    pl: "Wyższy z dwóch głosów",
+    uk: "Верхній із двох голосів",
+    ur: "دو میں سے اونچی آواز",
+    tr: "İki sesten üstteki",
+    ar: "الصوت الأعلى من صوتين"
+  },
+  "Unterstimme aus zwei Stimmen": {
+    fr: "Voix du bas sur deux",
+    es: "Voz inferior de dos",
+    it: "Voce inferiore fra due",
+    pl: "Niższy z dwóch głosów",
+    uk: "Нижній із двох голосів",
+    ur: "دو میں سے نیچی آواز",
+    tr: "İki sesten alttaki",
+    ar: "الصوت الأدنى من صوتين"
+  },
+  "Tiefste von drei Stimmen": {
+    fr: "La plus grave des trois voix",
+    es: "La más grave de tres voces",
+    it: "La più grave di tre voci",
+    pl: "Najniższy z trzech głosów",
+    uk: "Найнижчий із трьох голосів",
+    ur: "تین میں سے سب سے نیچی آواز",
+    tr: "Üç sesten en pesi",
+    ar: "أغلظ الأصوات الثلاثة"
+  },
+  "Zusammen und einzeln": {
+    fr: "Ensemble et séparément",
+    es: "Juntas y por separado",
+    it: "Insieme e separatamente",
+    pl: "Razem i osobno",
+    uk: "Разом і окремо",
+    ur: "اکٹھے اور الگ الگ",
+    tr: "Birlikte ve ayrı ayrı",
+    ar: "معًا وكلّ على حدة"
+  },
+  "Beide Stimmen": {
+    fr: "Les deux voix",
+    es: "Ambas voces",
+    it: "Entrambe le voci",
+    pl: "Oba głosy",
+    uk: "Обидва голоси",
+    ur: "دونوں آوازیں",
+    tr: "İki ses birlikte",
+    ar: "الصوتان"
+  },
+  "Sing die Oberstimme nach": {
+    fr: "Rechante la voix du haut",
+    es: "Repite cantando la voz superior",
+    it: "Ripeti cantando la voce superiore",
+    pl: "Zaśpiewaj wyższy głos",
+    uk: "Повтори співом верхній голос",
+    ur: "اونچی آواز گا کر دہراؤ",
+    tr: "Üst partiyi söyle",
+    ar: "أعد غناء الصوت الأعلى"
   }
 });

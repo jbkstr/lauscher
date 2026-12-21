@@ -426,6 +426,8 @@ module.exports = t => {
     const origSwitchView = sb.switchView;
     const origPlaySeq = sb.playSequence;
     const origOpenSummary = sb.openDailyRoundSummary;
+    const origModal = sb.getOpenModalName;
+    sb.getOpenModalName = () => null;
     let lastSummary = null;
     sb.switchView = v => { appState.currentView = v; };
     sb.playSequence = () => {};
@@ -466,6 +468,7 @@ module.exports = t => {
       sb.switchView = origSwitchView;
       sb.playSequence = origPlaySeq;
       sb.openDailyRoundSummary = origOpenSummary;
+      sb.getOpenModalName = origModal;
     }
 
     // Profil-Migration Schema 10 → 11

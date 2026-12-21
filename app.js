@@ -35,7 +35,7 @@ function canApplyPwaUpdateNow() {
   if (typeof state !== "undefined" && state) {
     if (state.currentView && state.currentView !== "home") return false;
     if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
-    if (state.isPlaying || state.metronome?.running) return false;
+    if (state.isPlaying || state.currentExercise?.pulseSession || state.metronome?.running) return false;
   }
   if (typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting)) return false;
   if (typeof audioEngine !== "undefined" && typeof audioEngine?.isDroneGeneratorRunning === "function" && audioEngine.isDroneGeneratorRunning()) {
@@ -675,6 +675,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (isNotationMode(state.settings.mode) && !isNotationTheoryMode(state.settings.mode)) {
       skipNotationNote();
+      return;
+    }
+    if (isAuralMode(state.currentExercise?.type)) {
+      const ex = state.currentExercise;
+      if (ex.entryResult) advanceAural(ex);
+      else finishAural(ex, true);
       return;
     }
     if (state.currentExercise?.type === "jazz-progressions") {
@@ -1836,6 +1842,13 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    if (state.currentView === "exercise" && state.currentExercise?.type === "aural-pulse" && document.querySelector("[data-aural-pad]")) {
+      e.preventDefault();
+      if (tutorialOpen) return;
+      if (state.currentExercise.pulseSession) auralTap(state.currentExercise);
+      else if (!state.isPlaying) playSequence();
+      return;
+    }
     if (state.currentView !== "exercise" || state.settings.mode !== "rhythm-tap" || state.listenOnly?.active) return;
     // Offenes Tutorial: Leertaste darf weder Wiedergabe starten noch in die Vorführung tippen
     if (tutorialOpen) {

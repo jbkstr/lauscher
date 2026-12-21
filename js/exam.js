@@ -1365,7 +1365,7 @@ function syncExamExerciseControls() {
 
   const isFreeEntry = Boolean(state.currentExercise?.isNotationEntry || state.currentExercise?.isRhythmEntry || state.currentExercise?.isMelodyDictation || state.currentExercise?.isCadenceDictation);
   if (answerSoundBtn) answerSoundBtn.classList.toggle("hidden", isExam || !isNotationStaffMode(state?.currentExercise?.type) || Boolean(state.currentExercise?.isMelodyDictation));
-  if (listenBtn) listenBtn.classList.toggle("hidden", isExam || isFreeEntry || state.currentExercise?.type === "jazz-progressions" || state.currentExercise?.type === "jazz-phrases" || Boolean(state?.dailyRound?.active) || Boolean(state?.practiceMix?.active) || isNotationSymbolsMode(state?.currentExercise?.type) || isSingMatchMode(state?.currentExercise?.type) || isMidiPlayMode(state?.currentExercise?.type));
+  if (listenBtn) listenBtn.classList.toggle("hidden", isExam || isFreeEntry || isAuralMode(state.currentExercise?.type) || state.currentExercise?.type === "jazz-progressions" || state.currentExercise?.type === "jazz-phrases" || Boolean(state?.dailyRound?.active) || Boolean(state?.practiceMix?.active) || isNotationSymbolsMode(state?.currentExercise?.type) || isSingMatchMode(state?.currentExercise?.type) || isMidiPlayMode(state?.currentExercise?.type));
   if (loopBtn) loopBtn.classList.toggle("hidden", isExam || isFreeEntry);
 
   [keyBtn, notationKeyBtn, notationPaceBtn, timeBtn, bpmBtn, melodyPulseBtn, midiDirBtn].forEach(btn => {

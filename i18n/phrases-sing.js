@@ -1353,5 +1353,15 @@ registerColocatedPhrases({
     ur: "پہلا سُر سنیں",
     tr: "İlk notayı dinle",
     ar: "اسمع النغمة الأولى"
+  },
+  "Eine Stimme nachsingen": {
+    fr: "Rechanter une voix",
+    es: "Repetir una voz cantando",
+    it: "Ripetere una voce cantando",
+    pl: "Powtórz głos śpiewem",
+    uk: "Проспівай один голос",
+    ur: "ایک آواز سن کر گاؤ",
+    tr: "Bir partiyi tekrarla",
+    ar: "أعد غناء صوت واحد"
   }
 });

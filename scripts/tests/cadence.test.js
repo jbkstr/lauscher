@@ -102,7 +102,7 @@ module.exports = (t) => {
     state.settings.explorerMode = false;
 
     // Lernpfade: bestehende Kadenz-Schritte unverändert (Stufen 1–2, Prüfung cadence_l1)
-    const pathSteps = getLex("LEARNING_PATHS").filter(p => !["advanced-music", "entrance-ear"].includes(p.id)).flatMap(p => sb.getLearningPathSteps(p).map(e => e.step));
+    const pathSteps = getLex("LEARNING_PATHS").filter(p => !["advanced-music", "entrance-ear", "jazz-ear"].includes(p.id)).flatMap(p => sb.getLearningPathSteps(p).map(e => e.step));
     const cadSteps = pathSteps.filter(s => s.mode === "cadence" || s.mode === "cadence-minor");
     assert.ok(cadSteps.length >= 3);
     assert.ok(cadSteps.every(s => [1, 2].includes(s.level)));

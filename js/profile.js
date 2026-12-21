@@ -178,7 +178,9 @@ function applyModeAndLevelFromConfig(cfg) {
     state.setChordTypeInversionDifficulty(cfg.level || 1);
   } else if (mode === "solfege") {
     state.setSolfegeDifficulty(cfg.level || 1);
-  } else if (isPhraseListeningMode(mode) || mode === "jazz-voicings" || mode === "jazz-progressions" || mode === "jazz-phrases" || mode === "voice-listening" || mode === "cadence-dictation") {
+  } else if (isSingMatchMode(mode)) {
+    state.setSingMatchLevel(mode, cfg.level);
+  } else if (isAuralMode(mode) || isPhraseListeningMode(mode) || mode === "jazz-voicings" || mode === "jazz-progressions" || mode === "jazz-phrases" || mode === "voice-listening" || mode === "cadence-dictation") {
     state.settings[getExerciseModeLevelSettingKey(mode)] = getExerciseModeSpec(mode).levels.includes(Number(cfg.level)) ? Number(cfg.level) : 1;
     state.updateHeaderSubtext();
     state.updateQuickStartLabel();

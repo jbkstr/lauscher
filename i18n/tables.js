@@ -253,6 +253,39 @@ registerColocatedTables({
       ur: "جاز پروگریشنز",
       ar: "تتابعات الجاز"
     },
+    "aural-pulse": {
+      en: "Pulse and echo",
+      fr: "Pulsation et écho",
+      es: "Pulso y eco",
+      it: "Pulsazione ed eco",
+      pl: "Puls i echo",
+      uk: "Пульс і відлуння",
+      ur: "نبض اور گونج",
+      tr: "Nabız ve yankı",
+      ar: "النبض والصدى"
+    },
+    "aural-features": {
+      en: "Two listening questions",
+      fr: "Deux questions d’écoute",
+      es: "Dos preguntas de escucha",
+      it: "Due domande d’ascolto",
+      pl: "Dwa pytania słuchowe",
+      uk: "Два запитання на слух",
+      ur: "سن کر دو سوال",
+      tr: "İki dinleme sorusu",
+      ar: "سؤالان عن المسموع"
+    },
+    "aural-cadence": {
+      en: "Endings and chords",
+      fr: "Cadences et accords",
+      es: "Cadencias y acordes",
+      it: "Cadenze e accordi",
+      pl: "Kadencje i akordy",
+      uk: "Каданси й акорди",
+      ur: "اختتام اور کورڈ",
+      tr: "Kadanslar ve akorlar",
+      ar: "القفلات والتآلفات"
+    },
     "jazz-phrases": {
       en: "Jazz phrases",
       fr: "Phrases jazz",

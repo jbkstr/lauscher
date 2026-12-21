@@ -234,6 +234,24 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "aural-pulse": Object.freeze({
+    label: "Puls und Echo", category: "rhythm", kind: "mix",
+    levelSettingKey: "auralPulseLevel", practiceNodeLevelKey: "auralPulseLevel",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "aural-features": Object.freeze({
+    label: "Zwei Hörfragen", category: "melody", kind: "mix",
+    levelSettingKey: "auralFeatureLevel", practiceNodeLevelKey: "auralFeatureLevel",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "aural-cadence": Object.freeze({
+    label: "Schluss und Akkorde", category: "cadence", kind: "mix",
+    levelSettingKey: "auralCadenceLevel", practiceNodeLevelKey: "auralCadenceLevel",
+    levels: Object.freeze([1, 2]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "jazz-phrases": Object.freeze({
     label: "Jazzphrasen", category: "melody", kind: "mix",
     levelSettingKey: "jazzPhraseLevel", practiceNodeLevelKey: "jazzPhraseLevel",
@@ -448,6 +466,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5, 6]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: null
   }),
+  "sing-voice": Object.freeze({
+    label: "Eine Stimme nachsingen", category: "melody", kind: "sing",
+    levelSettingKey: "singVoiceDifficulty", practiceNodeLevelKey: "singVoiceDifficulty",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "sing-sight": Object.freeze({
     label: "Vom Blatt singen", category: "notation", kind: "sing",
     levelSettingKey: "singSightDifficulty", practiceNodeLevelKey: "singSightDifficulty",
@@ -586,6 +610,10 @@ function getExerciseModeHandler(mode, hookName) {
 function doesExerciseModeUseMinorKey(mode, level) {
   const fn = getExerciseModeHandler(mode, "usesMinorKeySignature");
   return typeof fn === "function" ? Boolean(fn(level, mode)) : false;
+}
+
+function isAuralMode(mode) {
+  return mode === "aural-pulse" || mode === "aural-features" || mode === "aural-cadence";
 }
 
 function getExerciseModeLevelLabel(mode, level) {
@@ -2193,7 +2221,8 @@ function sanitizeDroneMix(raw) {
 // 14 = eigene Stufe für Jazzverbindungen.
 // 15 = zweites Hörvergleich-Thema (kleine/große Terz) in profile.hearingComparisons.
 // 16 = eigene Stufe für Jazzphrasen.
-const PROFILE_SCHEMA_VERSION = 16;
+// 17 = drei Hörübungen und Stimmen nachsingen.
+const PROFILE_SCHEMA_VERSION = 17;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2342,6 +2371,15 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { jazzPhraseLevel: 1, ...out.practice };
     }
     version = 16;
+  }
+  if (version < 17) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = {
+        auralPulseLevel: 1, auralFeatureLevel: 1, auralCadenceLevel: 1, singVoiceDifficulty: 1,
+        ...out.practice
+      };
+    }
+    version = 17;
   }
   out.schemaVersion = version;
   return out;

@@ -290,7 +290,7 @@ module.exports = t => {
       practice: { difficulty: 3, jazzProgressionLevel: 2 },
       hearingComparisons: { majorMinor: { baseline: { score: 9 } } }
     });
-    assert.equal(migrated.schemaVersion, 16);
+    assert.equal(migrated.schemaVersion, getLex("PROFILE_SCHEMA_VERSION"));
     assert.equal(migrated.practice.jazzPhraseLevel, 1);
     assert.equal(migrated.practice.jazzProgressionLevel, 2);
     assert.equal(migrated.hearingComparisons.majorMinor.baseline.score, 9);
