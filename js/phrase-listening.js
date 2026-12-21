@@ -173,7 +173,7 @@ function phraseEvents(ex, key = ex.reviewKey) {
   }
   if (errors && ex.question !== "score") {
     append(false);
-    time += 650;
+    time += 900; // Zwei volle Schläge Pause zwischen A und B.
   }
   append(errors);
   return events;

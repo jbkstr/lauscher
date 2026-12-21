@@ -68,7 +68,7 @@ module.exports = t => {
             ex.degrees.forEach(d => a.push({ midi: sb.getNotationNoteFromStaffStep("treble", d - 2).midi, beat: 450 }));
           } else {
             assert.equal(a.length, b.length);
-            assert.equal(b[0].time - a.at(-1).time - a.at(-1).beat, 650);
+            assert.equal(b[0].time - a.at(-1).time - a.at(-1).beat, 900);
           }
           const pitch = b.filter((e, i) => e.midi !== a[i].midi);
           const rhythm = b.filter((e, i) => e.beat !== a[i].beat);

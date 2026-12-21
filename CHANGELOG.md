@@ -17,6 +17,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Added optional "My listening comparison" entries in the Songs by Ear learning path and the Account practice overview, a neutral side-by-side results view, and personal re-listening of an earlier missed chord (or free major/minor comparison on the same root) without affecting regular practice progress.
 - Linked Hear Voices (Level 3), Two-Voice Dictation (Levels 3 & 5) and Chord Progression Dictation (Levels 4 & 5) as optional deepening steps in the Music College Foundations (P5) learning path without affecting existing 100% completions.
 
+**Improved**
+- Extended the pause between melodies A and B in error detection exercises from 650 to 900 ms to make the two melodies easier to distinguish.
+
 **Fixed**
 - Matched the size of hidden note icons to the root note in Jazz Voicings.
 - Hardened listening comparison edge cases: automatically hide any open single-round baseline result and refresh both entries when day 7 becomes due while the app stays open, keep keyboard focus inside the dialog when restarting a comparison, sync newly opened dialogs if an earlier replace-undo toast is triggered, clean up modal browser history when switching to practice or the musical encore, respect international vs. German note notation in free root comparison, block concurrent noise training sessions, and guard against incomplete reference piano triad playback.
