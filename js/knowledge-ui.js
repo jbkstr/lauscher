@@ -1571,9 +1571,19 @@ const FORM_PART_EIGHTH_MS = 300;
 const FORM_PART_NOTES = {
   A: [["C4", 1, "C3"], ["E4", 1], ["G4", 2], ["E4", 2, "G2"], ["C4", 2]],
   B: [["D5", 2, "G2"], ["B4", 2], ["G4", 4, "G2"]],
+  // Schließt das zweiteilige Stück auf der Tonika. Das andere B bleibt auf der Dominante offen.
+  "B:end": [["E5", 2, "C3"], ["D5", 2, "G2"], ["C5", 4, "C3"]],
   C: [["A3", 1, "F2"], ["A3", 1], ["A3", 1], ["C4", 1], ["F4", 2, "F2"], ["D4", 2, "G2"]],
   "A′": [["C4", 2, "C3"], ["E4", 1], ["G4", 1], ["E4", 1, "G2"], ["C4", 3]],
-  "A″": [["C4", 1, "C3"], ["D4", 1], ["E4", 1], ["G4", 1], ["E4", 1, "G2"], ["D4", 1], ["C4", 2]]
+  "A″": [["C4", 1, "C3"], ["D4", 1], ["E4", 1], ["G4", 1], ["E4", 1, "G2"], ["D4", 1], ["C4", 2]],
+  // Sonatenform: Die Überleitungen beginnen gleich, der Seitensatz ist nur transponiert.
+  "1": [["G4", 1, "C3"], ["G4", 1], ["C5", 2], ["B4", 1, "G2"], ["D5", 1], ["C5", 2, "C3"]],
+  "→:G": [["E5", 1, "C3"], ["D5", 1], ["C5", 2], ["A4", 1, "D3"], ["F#4", 1], ["D4", 2]],
+  "→:C": [["E5", 1, "C3"], ["D5", 1], ["C5", 2], ["D5", 1, "G2"], ["B4", 1], ["G4", 2]],
+  "2:G": [["D5", 3, "G2"], ["B4", 1], ["A4", 2, "D3"], ["G4", 2, "G2"]],
+  "2:C": [["G4", 3, "C3"], ["E4", 1], ["D4", 2, "G2"], ["C4", 2, "C3"]],
+  "1′:Am": [["E4", 1, "A2"], ["E4", 1], ["A4", 2], ["G#4", 1, "E2"], ["B4", 1], ["A4", 2, "A2"]],
+  "1′:Dm": [["A4", 1, "D3"], ["A4", 1], ["D5", 2], ["D5", 1, "G2"], ["D5", 1], ["B4", 2]]
 };
 
 function buildMusicalFormSteps(parts) {
@@ -1893,7 +1903,7 @@ function bindKnowledgeAudioButtons(rootEl) {
         let steps;
         if (topic === "genre") steps = buildMusicalGenreSteps(key);
         else if (topic === "history") steps = buildMusicHistorySteps(key);
-        else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key]);
+        else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key] || SONATA_FORM_EXAMPLES[key]);
         playSteps(steps);
         followKnowledgeDemo(btn, currentId, baseAt, Math.max(...steps.map(s => s.ms + s.dur * 1000)));
       } else if (kind === "stepwise") {

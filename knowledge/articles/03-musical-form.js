@@ -41,6 +41,30 @@ registerArticle({
     "ur": "سننا اور سمجھنا",
     "ar": "استماع وتحليل"
   }),
+  extraCopy: {
+    aaba: [
+      text({
+        "de": "Songform AABA",
+        "en": "AABA song form"
+      }),
+      text({
+        "de": "Viele Jazz-Standards folgen diesem Plan, auch „Yesterday“ von den Beatles. Das Thema A erklingt gleich zweimal, bis du es im Ohr hast. Dann bringt B, die Bridge, etwas Neues und bleibt am Ende offen. Summ weiter, bevor A zurückkehrt. Oft dauert jeder Teil acht Takte, hier sind es nur zwei.",
+        "en": "Many jazz standards follow this plan, and so does “Yesterday” by the Beatles. The theme A comes twice, until it sticks in your ear. Then B, the bridge, brings something new and leaves the ending open. Hum what should come next before A returns. Each section often lasts eight bars. Here it is just two."
+      })
+    ],
+    verseChorus: text({
+      "de": "Pop- und Rocksongs wechseln meist zwischen Strophe und Refrain. Die Strophe bringt jedes Mal neuen Text, der Refrain kehrt mit denselben Worten wieder. Wie Intro, Pre-Chorus und Bridge dazukommen, liest du hier:",
+      "en": "Pop and rock songs mostly alternate between verse and chorus. Each verse has new words, while the chorus returns with the same ones. Read here how the intro, pre-chorus and bridge fit in:"
+    }),
+    sonataKey: text({
+      "de": "Hier hörst du einen ganzen Satz im Kleinformat. 1 steht für den Hauptsatz, 2 für den Seitensatz und der Pfeil für die Überleitung. 1′ ist der veränderte Hauptsatz.",
+      "en": "Here is a whole movement in miniature. 1 is the primary theme, 2 is the secondary theme and the arrow is the transition. 1′ is the primary theme transformed."
+    }),
+    sonataCompare: text({
+      "de": "Der lange Ton im Hauptsatz ist das C, der Grundton. Spiel Exposition und Reprise direkt nacheinander ab und summ ihn jeweils am Schluss. In der Exposition endet der Seitensatz auf einem anderen Ton, dem G. In der Reprise triffst du dein C eine Oktave tiefer wieder.",
+      "en": "The long note in the primary theme is C, the home note. Play the exposition and the recapitulation back to back and hum it at the end of each. In the exposition, the secondary theme ends on a different note, G. In the recapitulation you meet your C again, an octave lower."
+    })
+  },
   render: variants({
     de: () => renderMusicalFormArticle({
       heading: "Wann kommt der Anfang wieder?",
