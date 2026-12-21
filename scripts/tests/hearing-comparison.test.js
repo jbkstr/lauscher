@@ -150,4 +150,98 @@ module.exports = (t) => {
     eng.rawCtx.state = "closed";
     assert.equal(eng.playReferencePianoTriad(triad), null);
   });
+
+  t.test("Kleine/große Terz (minorMajorThird): 24 aufwärts gespielte Aufgabenpaare fachlich balanciert und positionsgenau ausgewertet", { tier: "standard" }, () => {
+    // Unabhängige Sollwerte für die zwölf Zielnoten (C4–H4 + 3 oder + 4 Halbtöne, streng aufwärts)
+    const thirdTargets = {
+      A: [64, 64, 66, 66, 67, 69, 69, 71, 71, 73, 74, 74],
+      B: [63, 65, 65, 67, 68, 68, 70, 70, 72, 72, 73, 75]
+    };
+    const expThird = (variant, id) => thirdTargets[variant][id] === 60 + id + 4 ? "major3" : "minor3";
+    const oppThird = a => a === "major3" ? "minor3" : "major3";
+
+    for (const [draw, first, second] of [[0.499, "A", "B"], [0.5, "B", "A"]]) {
+      const baseline = sb.createHearingComparisonPlan(null, () => draw, "minorMajorThird");
+      const followUp = sb.createHearingComparisonPlan(baseline, () => draw, "minorMajorThird");
+      assert.equal(baseline.variant, first);
+      assert.equal(followUp.variant, second);
+      const combinations = new Set();
+      for (const plan of [baseline, followUp]) {
+        assert.equal(plan.planVersion, 1);
+        assert.deepStrictEqual([...plan.order].sort((a, b) => a - b), ids);
+        const majorCounts = [0, 0];
+        for (const id of plan.order) {
+          const task = sb.getHearingComparisonTask(plan, id, "minorMajorThird");
+          assert.equal(task.id, id);
+          assert.equal(task.quality, expThird(plan.variant, id));
+          assert.deepStrictEqual([...task.midis], [60 + id, thirdTargets[plan.variant][id]]);
+          assert.ok(task.midis[1] > task.midis[0], "Feste Bewegungsrichtung aufwärts");
+          if (task.quality === "major3") majorCounts[Math.floor(id / 6)]++;
+          combinations.add(task.midis.join(","));
+        }
+        assert.deepStrictEqual(majorCounts, [3, 3], "Je Hälfte exakt 3 große und 3 kleine Terzen");
+      }
+      assert.equal(combinations.size, 24, "Beide Durchgänge zusammen ergeben 24 verschiedene Aufgabenpaare");
+    }
+
+    // Vermischte Dur/Moll-Antworten dürfen bei minorMajorThird keine Wertung liefern
+    const planA = sb.createHearingComparisonPlan(null, () => 0.1, "minorMajorThird");
+    assert.equal(sb.evaluateHearingComparison({ ...planA, answers: Array(12).fill("major") }, "minorMajorThird"), null);
+
+    // Alle 4096 Antwortmuster für Variante A und B
+    for (const variant of ["A", "B"]) {
+      const plan = sb.createHearingComparisonPlan(null, () => 0.25, "minorMajorThird");
+      plan.variant = variant;
+      const solutions = plan.order.map(id => expThird(variant, id));
+      for (let mask = 0; mask < 4096; mask++) {
+        const wrong = [];
+        const answers = solutions.map((ans, i) => {
+          if (!(mask & (1 << i))) return ans;
+          wrong.push(plan.order[i]);
+          return oppThird(ans);
+        });
+        const res = sb.evaluateHearingComparison({ ...plan, answers }, "minorMajorThird");
+        assert.equal(res.score, 12 - wrong.length);
+        assert.deepStrictEqual(Array.from(res.mistakes, m => m.id), wrong);
+      }
+    }
+  });
+
+  t.test("Hörvergleich (Intervalle): Flügel aufwärts mit festem Abstand und Ausklang, ohne Synth-Ersatz", { tier: "standard" }, () => {
+    const eng = getLex("new AudioEngine()");
+    const interval = [60, 63];
+    assert.equal(eng.playReferencePianoInterval(interval), null);
+    const starts = [];
+    const param = () => ({
+      setValueAtTime() {}, linearRampToValueAtTime(v) { this.peak ??= v; },
+      exponentialRampToValueAtTime() {}, cancelScheduledValues() {}
+    });
+    eng.rawCtx = {
+      currentTime: 5, state: "running",
+      createGain: () => ({ gain: param(), connect(target) { assert.equal(target, eng.masterGain); } }),
+      createBufferSource: () => ({
+        playbackRate: {}, connect() {}, stop() {},
+        start(at) { starts.push([this.buffer.note, at, this.playbackRate.value]); }
+      })
+    };
+    eng.isInitialized = true;
+    eng.masterGain = eng.rawCtx.createGain();
+    eng.demoPianoBufferMap = Object.fromEntries(["C4", "E4"].map(note => [note, { note, duration: 4 }]));
+    assert.equal(eng.playReferencePianoInterval(interval), null, "Fehlendes D4 darf nicht ersetzt werden");
+    eng.demoPianoBufferMap.D4 = { note: "D4", duration: 4 };
+    assert.equal(eng.playReferencePianoInterval([60, 60]), null, "Identischer Ton ist keine Terz");
+    assert.equal(eng.playReferencePianoInterval([60, 63, 67]), null);
+    const timing = eng.playReferencePianoInterval(interval);
+    const semitone = Math.pow(2, 1 / 12);
+    assert.equal(starts.length, 2);
+    assert.equal(starts[0][0], "C4");
+    assert.equal(starts[1][0], "D4");
+    assert.ok(Math.abs(starts[1][1] - starts[0][1] - 0.65) < 1e-8, "Fester Einsatzabstand 0,65 s");
+    assert.ok(Math.abs(starts[1][2] - semitone) < 1e-8);
+    assert.ok(Math.abs(timing.endAt - timing.startAt - 2.02) < 1e-8, "0,65 + 0,95 + 0,42 s");
+    assert.equal(eng.globalVoices.length, 2);
+    assert.ok(eng.globalVoices.every(v => v.gain.gain.peak === 0.43));
+    eng.rawCtx.state = "closed";
+    assert.equal(eng.playReferencePianoInterval(interval), null);
+  });
 };

@@ -2529,6 +2529,32 @@ class AudioEngine {
   }
 
   /**
+   * Hörvergleich (Intervalle): immer dieselben Flügelaufnahmen (mf), nacheinander direkt über den Master.
+   * Audiozeiten einschließlich Ausklang oder null, wenn das Intervall nicht spielbar ist.
+   */
+  playReferencePianoInterval(midis) {
+    if (!this.isInitialized || !this.masterGain || !this.rawCtx || this.rawCtx.state === "closed"
+        || !this.demoPianoBufferMap || !Array.isArray(midis) || midis.length !== 2
+        || ![...midis].every(Number.isInteger) || midis[0] === midis[1]) return null;
+
+    const piano = new EarLabSampledInstrument(this.demoPianoBufferMap, this.masterGain, {
+      rawCtx: this.rawCtx, attackSec: 0.0045, releaseSec: 0.42,
+      onVoiceStart: voice => this.registerVoice(voice),
+      onVoiceEnd: voice => this.unregisterVoice(voice)
+    });
+    if (!midis.every(m => piano.findClosestSample(m)?.midi === m - m % 2)) return null;
+    const at = this.getAudioTime() + this.getScheduleLookaheadSec();
+    piano.triggerAttackRelease([midis[0]], 0.62, at, 0.43, { humanize: false });
+    piano.triggerAttackRelease([midis[1]], 0.95, at + 0.65, 0.43, { humanize: false });
+    const voices = piano.activeVoices;
+    if (voices.length !== 2) {
+      piano.stopAll?.();
+      return null;
+    }
+    return { startAt: voices[0].startAt, endAt: Math.max(...voices.map(v => v.fadeOutEnd)) };
+  }
+
+  /**
    * Spielt exakte Frequenzen in Hz mit wählbarer Wellenform über den Master-Bus ab
    * (z. B. für Wellenform-, Schwebungs- und Stimmungs-Experimente im Wissensbereich).
    */

@@ -644,6 +644,8 @@ function countDailyRoundTask(ex, { solved }) {
       seq.push(firstTry ? 1 : 0);
       if (["chord-arp-up", "chord-arp-down", "interval-chords"].includes(ex.reviewScope)
           && ["maj", "min"].includes(ex.reviewKey)) r.hasEncore = true;
+      if (["interval-melodic", "interval-melodic-down", "interval-harmonic"].includes(ex.reviewScope)
+          && ["m3", "M3"].includes(ex.reviewKey)) r.hasThirdEncore = true;
     }
   }
   if (r.done >= r.plan.length) {
@@ -785,8 +787,9 @@ function buildDailyRoundSummary(r, { completed }) {
       .filter(Boolean))];
     if (titles.length) notes.push(tf("Heute hast du {list} geübt.", "Today you practised {list}.", { list: titles.join(", ") }));
   }
+  const encoreTopic = r.hasEncore ? "majorMinor" : (r.hasThirdEncore ? "minorMajorThird" : null);
   return { completed, done: r.done, firstTry: r.firstTry, notes: [...new Set(notes)],
-    hasEncore: completed && !!r.hasEncore, length: r.plan.length };
+    hasEncore: completed && Boolean(encoreTopic), encoreTopic: completed ? encoreTopic : null, length: r.plan.length };
 }
 
 // ---------- Fenster: Start & Abschluss ----------
@@ -829,7 +832,9 @@ function showDailyRoundPane(pane) {
   const heading = document.getElementById("dailyRoundHeading");
   if (heading) {
     if (pane === "encore") {
-      heading.textContent = tr("Zwei Schlüsse", "Two endings");
+      heading.textContent = typeof encoreTopic !== "undefined" && encoreTopic === "minorMajorThird"
+        ? tr("Zwei Melodieanfänge", "Two melody openings")
+        : tr("Zwei Schlüsse", "Two endings");
     } else if (pane === "summary") {
       if (isMixSummary) {
         heading.textContent = _dailyRoundLastSummary.completed
@@ -937,7 +942,7 @@ function openDailyRoundSummary(summary) {
   const encore = document.getElementById("dailyRoundEncoreBtn");
   if (encore) {
     encore.classList.toggle("hidden", !MUSICAL_ENCORE_ENABLED || !summary.hasEncore);
-    encore.textContent = getEncoreLabel();
+    encore.textContent = getEncoreLabel(summary.encoreTopic || "majorMinor");
   }
   if (headline) headline.textContent = highlight || tf("Trainierte Klänge: {n}", "Sounds trained: {n}", { n: summary.done });
   // Gesamtstand über alle Teile: Die Hinweise unten loben nur einzelne Teile ohne Fehlversuch

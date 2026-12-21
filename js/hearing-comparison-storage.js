@@ -8,8 +8,8 @@ function isHearingComparisonDay(day) {
   return Number.isInteger(day) && day > 0 && day < 84006;
 }
 
-function sanitizeHearingComparisonRun(raw) {
-  if (!isHearingComparisonDay(raw?.day) || !isCompleteHearingComparison(raw)) return null;
+function sanitizeHearingComparisonRun(raw, topic = HEARING_COMPARISON_DEFAULT_TOPIC) {
+  if (!isHearingComparisonDay(raw?.day) || !isCompleteHearingComparison(raw, topic)) return null;
   return {
     day: raw.day, planVersion: raw.planVersion, variant: raw.variant,
     order: [...raw.order], answers: [...raw.answers]
@@ -24,12 +24,18 @@ function isHearingComparisonPair(baseline, followUp) {
 }
 
 function sanitizeHearingComparisons(raw) {
-  const baseline = sanitizeHearingComparisonRun(raw?.majorMinor?.baseline);
-  if (!baseline) return {};
-  const followUp = sanitizeHearingComparisonRun(raw.majorMinor.followUp);
-  const majorMinor = { baseline };
-  if (followUp && isHearingComparisonPair(baseline, followUp)) majorMinor.followUp = followUp;
-  return { majorMinor };
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out = {};
+  for (const topic of Object.keys(HEARING_COMPARISON_TOPICS)) {
+    const entry = raw[topic];
+    const baseline = sanitizeHearingComparisonRun(entry?.baseline, topic);
+    if (!baseline) continue;
+    const followUp = sanitizeHearingComparisonRun(entry?.followUp, topic);
+    const series = { baseline };
+    if (followUp && isHearingComparisonPair(baseline, followUp)) series.followUp = followUp;
+    out[topic] = series;
+  }
+  return out;
 }
 
 /** Bei jedem Einstieg und nach Rückkehr neu aus dem bereinigten Profil ableiten. */
@@ -49,20 +55,21 @@ function formatHearingComparisonDay(day) {
 }
 
 /**
- * Bindet den Durchgang an Profil und Ausgangsreihe. Erst finish mit zwölf Antworten
+ * Bindet den Durchgang an Profil, Thema und Ausgangsreihe. Erst finish mit zwölf Antworten
  * schreibt. Ein erneuter Versuch verwendet genau das Ergebnis vom Abschlusstag.
  * onChange informiert auch über einen späteren Klick im Toast.
  */
-function beginHearingComparisonAttempt(kind, onChange = null) {
+function beginHearingComparisonAttempt(kind, onChange = null, topic = HEARING_COMPARISON_DEFAULT_TOPIC) {
+  if (!isHearingComparisonTopic(topic)) return null;
   const profile = state.profile;
-  const previous = profile.hearingComparisons?.majorMinor;
+  const previous = profile.hearingComparisons?.[topic];
   const { phase } = getHearingComparisonStatus(previous);
   const allowed = kind === "baseline" && phase === "empty"
     || kind === "followUp" && phase === "ready"
     || kind === "replace" && phase !== "empty";
   if (!allowed) return null;
 
-  const plan = createHearingComparisonPlan(kind === "followUp" ? previous.baseline : null);
+  const plan = createHearingComparisonPlan(kind === "followUp" ? previous.baseline : null, Math.random, topic);
   if (!plan) return null;
   Object.freeze(plan.order);
   Object.freeze(plan);
@@ -70,7 +77,7 @@ function beginHearingComparisonAttempt(kind, onChange = null) {
   let completed = null;
   function guardSeries(series) {
     const snapshot = JSON.stringify(series);
-    return () => state.profile === profile && profile.hearingComparisons?.majorMinor === series
+    return () => state.profile === profile && profile.hearingComparisons?.[topic] === series
       && JSON.stringify(series) === snapshot;
   }
   const unchanged = guardSeries(previous);
@@ -81,9 +88,11 @@ function beginHearingComparisonAttempt(kind, onChange = null) {
   };
 
   // Erst nach bestätigtem Schreiben übernehmen, auch bei Rückgängig. Alle anderen
-  // Profilfelder (einschließlich zwischenzeitlicher Änderungen) bleiben aktuell.
+  // Profilfelder und übrigen Themen bleiben aktuell.
   function persist(series) {
-    const hearingComparisons = { ...profile.hearingComparisons, majorMinor: series };
+    const hearingComparisons = { ...profile.hearingComparisons };
+    if (series) hearingComparisons[topic] = series;
+    else delete hearingComparisons[topic];
     const candidate = { ...profile, hearingComparisons };
     if (!saveUserProfile(candidate, { silent: true, requireWrite: true })) return false;
     profile.hearingComparisons = hearingComparisons;
@@ -98,7 +107,7 @@ function beginHearingComparisonAttempt(kind, onChange = null) {
       actionLabel: tr("Erneut versuchen", "Try again"),
       onAction: retry
     });
-    return notify({ ok: false, error: "storage", message, run: sanitizeHearingComparisonRun(run), retry });
+    return notify({ ok: false, error: "storage", message, run: sanitizeHearingComparisonRun(run, topic), retry });
   }
 
   function save() {
@@ -111,7 +120,7 @@ function beginHearingComparisonAttempt(kind, onChange = null) {
     function undo() {
       if (!canUndo()) return { ok: false, error: "stale" };
       // Eine eigene Kopie verhindert, dass alte Aktionen nach Rückgängig erneut gültig werden.
-      const restored = sanitizeHearingComparisons({ majorMinor: previous }).majorMinor;
+      const restored = sanitizeHearingComparisons({ [topic]: previous })[topic];
       if (!persist(restored)) return storageError(completed, undo, true);
       return notify({ ok: true, restored: true });
     }
@@ -119,12 +128,12 @@ function beginHearingComparisonAttempt(kind, onChange = null) {
     if (kind === "replace") {
       showUndoToast(tr("Neuer Hörvergleich gespeichert.", "New listening comparison saved."), undo);
     }
-    return notify({ ok: true, run: sanitizeHearingComparisonRun(completed) });
+    return notify({ ok: true, run: sanitizeHearingComparisonRun(completed, topic) });
   }
 
   function finish(answers) {
     if (!isCurrent() || completed) return { ok: false, error: "stale" };
-    const run = sanitizeHearingComparisonRun({ ...plan, day: getLocalCalendarDayIndex(), answers });
+    const run = sanitizeHearingComparisonRun({ ...plan, day: getLocalCalendarDayIndex(), answers }, topic);
     if (!run || (kind === "followUp" && !isHearingComparisonPair(previous.baseline, run))) {
       return { ok: false, error: "invalid" };
     }
@@ -132,5 +141,5 @@ function beginHearingComparisonAttempt(kind, onChange = null) {
     return save();
   }
 
-  return { plan, isCurrent, finish, cancel() { closed = true; } };
+  return { topic, plan, isCurrent, finish, cancel() { closed = true; } };
 }

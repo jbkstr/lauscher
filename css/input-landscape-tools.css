@@ -1596,6 +1596,9 @@ html.is-pinch-zoomed .view-container {
 .space-hc-wrap {
   border-top: 1px solid var(--border-soft);
 }
+.space-hc-row-divider {
+  border-top: 1px solid var(--border-soft);
+}
 .space-hc-row {
   width: 100%;
   min-height: 56px;

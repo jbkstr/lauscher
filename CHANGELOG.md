@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Added Minor and Major Third as the second listening comparison topic (twelve ascending intervals across C4–B4 with balanced A/B variants, fixed sampled grand piano playback, seven-day interval, personal re-listening, and independent storage in profile schema 15) alongside a new musical encore with two melody openings differing only in the third.
 - Added four Jazz Progressions levels with close voice leading, switchable degree and chord labels, per-chord listening comparisons and an illustrated listening guide.
 - Added four Jazz Voicings levels with root selection, broken-chord help, same-root comparisons and a listening guide with audio examples.
 - Extended personal completion highlights (newly mastered levels, passed refresh checks, recovered sound streaks and error-free sections) to practice mixes and focus comparison drills, respecting the progress-hints setting across all ten languages without storing extra profile data.

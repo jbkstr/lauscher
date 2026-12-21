@@ -785,6 +785,18 @@ module.exports = t => {
       // HTML-Einstieg spiegelt denselben Zustand wie getHearingComparisonEntryState()
       const html = sb.buildLearningPathHearingComparisonHtml();
       assert.ok(html.includes(sb.getHearingComparisonEntryState().prompt));
+
+      // Zweites Thema (Kleine und große Terz) in theory-ear-1 bleibt ebenfalls außerhalb von Schritten & Fortschritt
+      const d1 = sb.getLearningPathById("theory-ear-1");
+      assert.ok(d1);
+      const d1Before = JSON.stringify(sb.getLearningPathProgress(d1));
+      appState.profile.hearingComparisons.minorMajorThird = {
+        baseline: { planVersion: 1, variant: "A", day: today - 10, order: [0,1,2,3,4,5,6,7,8,9,10,11], answers: Array(12).fill("minor3") },
+        followUp: { planVersion: 1, variant: "B", day: today, order: [11,10,9,8,7,6,5,4,3,2,1,0], answers: Array(12).fill("major3") }
+      };
+      assert.equal(JSON.stringify(sb.getLearningPathProgress(d1)), d1Before);
+      const thirdsHtml = sb.buildLearningPathHearingComparisonHtml("minorMajorThird");
+      assert.ok(thirdsHtml.includes(sb.getHearingComparisonEntryState(undefined, undefined, "minorMajorThird").prompt));
     } finally {
       appState.profile = profileBackup;
     }

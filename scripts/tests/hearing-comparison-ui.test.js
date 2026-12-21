@@ -630,4 +630,106 @@ module.exports = t => {
     assert.deepStrictEqual(JSON.parse(JSON.stringify(sb.loadUserProfile().hearingComparisons)), pairSnapshot);
     assert.equal(sb.getHearingComparisonEntryState().phase, "complete");
   });
+
+  t.test("Zweites Thema (Kleine und große Terz): Einstiege, Aufwärts-Wiedergabe, Nachhören, Weiterüben und Einzel-Abschaltbarkeit", opts, ctx => {
+    const { state, timers, el, audio, engine } = setup(ctx);
+    state.settings.language = "de";
+    const playedIntervals = [];
+    engine.playReferencePianoInterval = midis => {
+      playedIntervals.push([...midis]);
+      return { startAt: audio.currentTime + 0.03, endAt: audio.currentTime + 2.05 };
+    };
+    const finishIntervalSound = () => {
+      audio.currentTime += 2.5;
+      timers.advance(250);
+    };
+    const today = sb.getLocalCalendarDayIndex();
+    state.currentView = "space";
+    sb.renderSpaceOverviewCard();
+
+    // Beide Einstiege zeigen das zweite Thema
+    assert.equal(el("spaceHearingComparisonThirdsBtn").classList.contains("hidden"), false);
+    assert.match(el("spaceHearingComparisonThirdsTitle").textContent, /Kleine und große Terz/);
+    const pathThirdsHtml = sb.buildLearningPathHearingComparisonHtml("minorMajorThird");
+    assert.ok(pathThirdsHtml.includes("pathHearingComparisonThirdsBtn"));
+    assert.ok(pathThirdsHtml.includes("data-hc-topic=\"minorMajorThird\""));
+
+    // Durchgang 1 über minorMajorThird (spielt ausschließlich playReferencePianoInterval)
+    assert.ok(sb.openHearingComparisonFromEntry(null, "minorMajorThird"));
+    assert.equal(session().topic, "minorMajorThird");
+    assert.equal(el("hearingComparisonMajor").textContent, "Kleine Terz");
+    assert.equal(el("hearingComparisonMinor").textContent, "Große Terz");
+    sb.startHearingComparison();
+    for (let i = 0; i < 12; i++) {
+      finishIntervalSound();
+      assert.equal(session().phase, "answer");
+      sb.answerHearingComparison("minor3");
+    }
+    assert.equal(session().phase, "result");
+    assert.equal(playedIntervals.length, 12);
+    assert.ok(playedIntervals.every(m => m.length === 2 && m[1] > m[0] && (m[1] - m[0] === 3 || m[1] - m[0] === 4)));
+    assert.equal(state.profile.hearingComparisons.majorMinor, undefined, "Dur/Moll bleibt unberührt");
+    sb.closeActiveModal();
+
+    // 7 Tage später: Durchgang 2 + Nachhören + freier Vergleich auf demselben Startton
+    ctx.clock.advance(7 * 86400000);
+    assert.equal(sb.getHearingComparisonEntryState(undefined, undefined, "minorMajorThird").phase, "ready");
+    assert.ok(sb.openHearingComparisonFromEntry(null, "minorMajorThird"));
+    sb.startHearingComparison();
+    for (let i = 0; i < 12; i++) {
+      finishIntervalSound();
+      sb.answerHearingComparison("major3");
+    }
+    assert.equal(session().phase, "result");
+    const baseThirds = state.profile.hearingComparisons.minorMajorThird.baseline;
+    const expectedMistake = sb.evaluateHearingComparison(baseThirds, "minorMajorThird").mistakes[0];
+    assert.ok(expectedMistake);
+    const beforeReview = playedIntervals.length;
+    assert.ok(sb.startHearingComparisonReview());
+    assert.deepStrictEqual(playedIntervals[beforeReview], [...expectedMistake.midis], "Exaktes erstes verwechseltes Intervall aufwärts");
+    finishIntervalSound();
+    assert.equal(session().phase, "review-answer");
+    assert.equal(el("hearingComparisonReveal").innerHTML, "", "Vor Antwort keine Lösung im DOM");
+    sb.answerHearingComparison("major3");
+    assert.equal(session().phase, "review-compare");
+    assert.match(el("hearingComparisonReveal").innerHTML, /Dieses Intervall/);
+
+    const root = expectedMistake.midis[0];
+    const c1 = playedIntervals.length;
+    sb.playHearingComparisonCompare("minor3");
+    assert.deepStrictEqual(playedIntervals[c1], [root, root + 3]);
+    const c2 = playedIntervals.length;
+    sb.playHearingComparisonCompare("major3");
+    assert.deepStrictEqual(playedIntervals[c2], [root, root + 4]);
+
+    // Zugabe nur in theory-ear-1, Weiterüben startet interval-melodic Stufe 11
+    sb.backToHearingComparisonResult();
+    state.currentView = "path-detail";
+    state.learningPathViewId = "songs-by-ear";
+    assert.equal(sb.canOfferHearingComparisonEncore("minorMajorThird"), false);
+    state.learningPathViewId = "theory-ear-1";
+    assert.equal(sb.canOfferHearingComparisonEncore("minorMajorThird"), true);
+    assert.ok(sb.continuePracticeFromHearingComparison());
+    assert.equal(state.currentView, "exercise");
+    assert.equal(state.settings.mode, "interval-melodic");
+    assert.equal(Number(state.settings.intervalDifficulty), 11);
+    sb.switchView("home");
+
+    // Einzel-Abschaltbarkeit über HEARING_COMPARISON_THIRDS_ENABLED = false lässt Dur/Moll aktiv und erhält Terz-Daten
+    const thirdsOffSrc = fs.readFileSync(path.join(__dirname, "../../js/hearing-comparison.js"), "utf8")
+      .replace("const HEARING_COMPARISON_THIRDS_ENABLED = true;", "const HEARING_COMPARISON_THIRDS_ENABLED = false;");
+    const box = vm.createContext({
+      state: { currentView: "space", profile: { hearingComparisons: JSON.parse(JSON.stringify(state.profile.hearingComparisons)) } },
+      document: { getElementById: () => null },
+      tr: de => de, tf: de => de, escapeHtml: s => s,
+      getLocalCalendarDayIndex: () => today,
+      getHearingComparisonStatus: sb.getHearingComparisonStatus,
+      isCompleteHearingComparison: sb.isCompleteHearingComparison
+    });
+    vm.runInContext(thirdsOffSrc, box);
+    assert.equal(box.getHearingComparisonEntryState(undefined, today, "majorMinor").enabled, true);
+    assert.equal(box.getHearingComparisonEntryState(undefined, today, "minorMajorThird").enabled, false);
+    assert.equal(box.buildLearningPathHearingComparisonHtml("minorMajorThird"), "");
+    assert.ok(box.state.profile.hearingComparisons.minorMajorThird.followUp, "Terz-Daten bleiben erhalten");
+  });
 };

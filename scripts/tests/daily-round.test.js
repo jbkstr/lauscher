@@ -24,6 +24,54 @@ module.exports = (t) => {
     }
   });
 
+  runTest("Zugabe (Kleine/große Terz): beide Melodieanfänge unterscheiden sich nur in der einen Terz-Note und qualifizieren passende Tagesrunden", () => {
+    for (const piece of getLex("ENCORE_THIRD_PIECES")) {
+      const major = sb.buildEncoreEvents(piece, "major", "minorMajorThird");
+      const minor = sb.buildEncoreEvents(piece, "minor", "minorMajorThird");
+      assert.equal(major.length, minor.length);
+      const diffs = [];
+      for (let i = 0; i < major.length; i++) {
+        if (JSON.stringify(major[i]) !== JSON.stringify(minor[i])) diffs.push(i);
+      }
+      assert.equal(diffs.length, 1, "Exakt ein Ereignis (der Terzton) darf sich unterscheiden");
+      const idx = diffs[0];
+      assert.equal(major[idx].at, minor[idx].at);
+      assert.equal(major[idx].dur, minor[idx].dur);
+      assert.equal(major[idx].notes.length, 1);
+      assert.equal(major[idx].notes[0], piece.root + 4);
+      assert.equal(minor[idx].notes[0], piece.root + 3);
+      assert.equal(sb.buildEncoreEvents(piece, "both", "minorMajorThird").length, 2 * major.length);
+      assert.deepStrictEqual(
+        Array.from(sb.buildEncoreEvents(piece, "thirds", "minorMajorThird"), e => e.notes[0]),
+        [piece.root, piece.root + 4, piece.root, piece.root + 3]
+      );
+    }
+
+    // Tagesrunden-Qualifikation für Intervall-Terzen (ohne Dur/Moll-Akkord)
+    const prev = appState.dailyRound;
+    const exam = appState.exam;
+    appState.exam = null;
+    try {
+      const runInterval = (key) => {
+        const block = { mode: "interval-melodic", level: 11, kind: "warmup", nodeKey: "interval-melodic:11" };
+        const r = appState.dailyRound = {
+          active: true, plan: { length: 6, blocks: [block] }, blockIdx: 0, results: {},
+          done: 0, doneInBlock: 0, solved: 0, firstTry: 0, blockStats: [{ done: 0, firstTry: 0 }], statusBefore: {}
+        };
+        sb.countDailyRoundTask({ dailyRoundTask: true, reviewScope: "interval-melodic", reviewKey: key, hadWrongAttempt: false }, { solved: true });
+        return sb.buildDailyRoundSummary(r, { completed: true });
+      };
+      const withM3 = runInterval("m3");
+      assert.equal(withM3.hasEncore, true);
+      assert.equal(withM3.encoreTopic, "minorMajorThird");
+      assert.equal(runInterval("M3").encoreTopic, "minorMajorThird");
+      assert.equal(runInterval("P5").hasEncore, false, "Reine Quinte ohne Terz bietet keine Terz-Zugabe");
+    } finally {
+      appState.dailyRound = prev;
+      appState.exam = exam;
+    }
+  });
+
   runTest("Rückblick: Klangfolge, Überspringen, Stufen und Zugabe unabhängig von der Quote", () => {
     const prev = appState.dailyRound;
     const exam = appState.exam;

@@ -3128,9 +3128,12 @@ function prepareProfileImport(rawText) {
     ? (typeof sanitizeReminderPrefs === "function" ? sanitizeReminderPrefs(parsed.reminders) : null)
     : null;
   const exportedAt = isBackupFile && typeof parsed.exportedAt === "string" ? Date.parse(parsed.exportedAt) : NaN;
-  const comparison = candidate.hearingComparisons?.majorMinor;
-  const newerComparison = [comparison?.baseline, comparison?.followUp]
-    .some(run => Number.isInteger(run?.planVersion) && run.planVersion > HEARING_COMPARISON_PLAN_VERSION);
+  const comparisonMap = candidate.hearingComparisons && typeof candidate.hearingComparisons === "object"
+    ? candidate.hearingComparisons : {};
+  const newerComparison = Object.values(comparisonMap).some(series =>
+    [series?.baseline, series?.followUp]
+      .some(run => Number.isInteger(run?.planVersion) && run.planVersion > HEARING_COMPARISON_PLAN_VERSION)
+  );
   const meta = {
     name: profile.name,
     exportedAt: Number.isFinite(exportedAt) ? exportedAt : null,

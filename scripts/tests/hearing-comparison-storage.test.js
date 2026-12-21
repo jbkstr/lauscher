@@ -234,4 +234,46 @@ module.exports = (t) => {
     timers.advance(250);
     assert.deepStrictEqual(writes.at(-1), complete);
   });
+
+  t.test("Zweites Thema (minorMajorThird) speichert, ersetzt und importiert unabhängig von Dur/Moll", { tier: "standard" }, ctx => {
+    const state = setup(ctx, pair);
+    let undoThirds = null;
+    sb.showUndoToast = (_, fn) => { undoThirds = fn; };
+
+    const firstThird = sb.beginHearingComparisonAttempt("baseline", null, "minorMajorThird");
+    assert.ok(firstThird);
+    assert.equal(firstThird.finish(Array(12).fill("major")).error, "invalid", "Dur/Moll-Antworten abgelehnt");
+    assert.ok(firstThird.finish(Array(12).fill("minor3")).ok);
+    assert.deepStrictEqual(plain(stored().majorMinor), pair, "Dur/Moll bleibt unberührt");
+    assert.equal(stored().minorMajorThird.baseline.answers[0], "minor3");
+
+    // 7 Tage später Folgeprobe für Terzen
+    ctx.clock.advance(7 * 86400000);
+    const secondThird = sb.beginHearingComparisonAttempt("followUp", null, "minorMajorThird");
+    assert.ok(secondThird && secondThird.plan.variant !== firstThird.plan.variant);
+    assert.ok(secondThird.finish(Array(12).fill("major3")).ok);
+    const bothSaved = plain(stored());
+    assert.ok(bothSaved.majorMinor.followUp && bothSaved.minorMajorThird.followUp);
+
+    // Ersetzen + Rückgängig auf Terzen lässt Dur/Moll unberührt
+    const rep = sb.beginHearingComparisonAttempt("replace", null, "minorMajorThird");
+    assert.ok(rep.finish(Array(12).fill("minor3")).ok);
+    assert.equal(stored().minorMajorThird.followUp, undefined);
+    assert.deepStrictEqual(plain(stored().majorMinor), pair);
+    assert.ok(undoThirds().restored);
+    assert.deepStrictEqual(plain(stored()), bothSaved);
+
+    // Export/Import und Warnung bei neuerer Planversion in minorMajorThird
+    const backup = sb.exportUserProfileJSON();
+    sb.resetUserProfile();
+    assert.deepStrictEqual(stored(), {});
+    assert.ok(sb.importUserProfileJSON(backup).ok);
+    assert.deepStrictEqual(plain(stored()), bothSaved);
+    const future = sb.prepareProfileImport(JSON.stringify({
+      schemaVersion: 15, name: "Test",
+      hearingComparisons: { minorMajorThird: { baseline: { ...bothSaved.minorMajorThird.baseline, planVersion: 2 } } }
+    }));
+    assert.ok(future.meta.isNewer);
+    assert.deepStrictEqual(plain(future.profile.hearingComparisons), {});
+  });
 };

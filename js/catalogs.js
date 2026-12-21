@@ -2185,7 +2185,8 @@ function sanitizeDroneMix(raw) {
 // 12 = vollständige Durchgänge des persönlichen Hörvergleichs.
 // 13 = eigene Stufe für Jazz-Voicings.
 // 14 = eigene Stufe für Jazzverbindungen.
-const PROFILE_SCHEMA_VERSION = 14;
+// 15 = zweites Hörvergleich-Thema (kleine/große Terz) in profile.hearingComparisons.
+const PROFILE_SCHEMA_VERSION = 15;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2325,6 +2326,9 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { jazzProgressionLevel: 1, ...out.practice };
     }
     version = 14;
+  }
+  if (version < 15) {
+    version = 15;
   }
   out.schemaVersion = version;
   return out;

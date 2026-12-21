@@ -419,7 +419,11 @@
     });
     modal("daily-round:encore", "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
-      w.renderMusicalEncore(false);
+      w.renderMusicalEncore(false, "majorMinor");
+    });
+    modal("daily-round:encore-thirds", "modals", "dailyRoundBackdrop", () => {
+      w.setModalVisibility("dailyRound");
+      w.renderMusicalEncore(false, "minorMajorThird");
     });
 
     // Statische Dialogzustände und beide Einstiege, ohne Ton oder echten Speichervorgang.
@@ -502,6 +506,40 @@
     modal("hearing-comparison:free-compare", "modals", "hearingComparisonBackdrop", () => {
       w.setModalVisibility("hearingComparison");
       w.renderHearingComparison({ kind: "view", phase: "free-compare", answers: [], series: { baseline: hcBase, followUp: hcFollow }, freeRootId: 0 });
+    });
+    const hcThirdBase = { planVersion: 1, variant: "A", order: [0, 2, 5, 7, 9, 10, 1, 3, 4, 6, 8, 11], day: hcToday - 10,
+      answers: ["major3", "minor3", "major3", "major3", "major3", "major3", "minor3", "minor3", "minor3", "minor3", "minor3", "minor3"] };
+    const hcThirdFollow = { planVersion: 1, variant: "B", order: [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], day: hcToday,
+      answers: ["major3", "minor3", "minor3", "major3", "minor3", "major3", "minor3", "major3", "major3", "minor3", "major3", "minor3"] };
+    modal("hearing-comparison:thirds-intro", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ topic: "minorMajorThird", kind: "baseline", phase: "intro", answers: [], freeRootId: 0 });
+    });
+    modal("hearing-comparison:thirds-answer", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ topic: "minorMajorThird", kind: "baseline", phase: "answer", answers: hcThirdBase.answers.slice(0, 5), freeRootId: 0 });
+    });
+    modal("hearing-comparison:thirds-result-pair", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ topic: "minorMajorThird", kind: "view", phase: "result", answers: [], series: { baseline: hcThirdBase, followUp: hcThirdFollow }, freeRootId: 0 });
+    });
+    modal("hearing-comparison:thirds-review-compare", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ topic: "minorMajorThird", kind: "view", phase: "review-compare", answers: [], series: { baseline: hcThirdBase, followUp: hcThirdFollow },
+        review: { id: 2, quality: "major3", midis: [62, 66], rootMidi: 62, previousAnswer: "minor3", baselineDay: hcThirdBase.day, currentAnswer: "major3" } });
+    });
+    modal("hearing-comparison:thirds-free-compare", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ topic: "minorMajorThird", kind: "view", phase: "free-compare", answers: [], series: { baseline: hcThirdBase, followUp: hcThirdFollow }, freeRootId: 0 });
+    });
+    screens.push({
+      id: "hearing-comparison:entry-path-thirds",
+      group: "paths",
+      async open() {
+        w.openLearningPathDetail("theory-ear-1");
+        d.getElementById("pathHearingComparisonThirdsCard")?.scrollIntoView({ block: "center" });
+        return shellRoots(d);
+      }
     });
 
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).

@@ -2,10 +2,24 @@
 "use strict";
 
 const HEARING_COMPARISON_ENABLED = true;
+const HEARING_COMPARISON_THIRDS_ENABLED = true;
 const HEARING_COMPARISON_ROOT_NAMES_DE = Object.freeze(["C", "Des", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"]);
 const HEARING_COMPARISON_ROOT_NAMES_EN = Object.freeze(["C", "D♭", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"]);
 let hearingComparisonSession = null;
 let hearingComparisonMidnightTimer = null;
+
+function normalizeHearingComparisonTopic(topic) {
+  return topic === "minorMajorThird" ? "minorMajorThird" : "majorMinor";
+}
+
+function isHearingComparisonTopicEnabled(topic = "majorMinor") {
+  const t = normalizeHearingComparisonTopic(topic);
+  return HEARING_COMPARISON_ENABLED && (t !== "minorMajorThird" || HEARING_COMPARISON_THIRDS_ENABLED);
+}
+
+function getHearingComparisonEnabledTopics() {
+  return ["majorMinor", "minorMajorThird"].filter(isHearingComparisonTopicEnabled);
+}
 
 function clearHearingComparisonMidnightTimer() {
   if (hearingComparisonMidnightTimer !== null) {
@@ -17,9 +31,13 @@ function clearHearingComparisonMidnightTimer() {
 function syncHearingComparisonMidnightTimer() {
   clearHearingComparisonMidnightTimer();
   if (!HEARING_COMPARISON_ENABLED || (typeof document !== "undefined" && document.hidden)) return;
-  const series = state.profile?.hearingComparisons?.majorMinor;
-  if (!series?.baseline || series.followUp || isHearingComparisonSeriesIncompatible(series)) return;
-  if (getHearingComparisonStatus(series).phase !== "waiting") return;
+  const anyWaiting = getHearingComparisonEnabledTopics().some(topic => {
+    const series = state.profile?.hearingComparisons?.[topic];
+    return series?.baseline && !series.followUp
+      && !isHearingComparisonSeriesIncompatible(series, topic)
+      && getHearingComparisonStatus(series).phase === "waiting";
+  });
+  if (!anyWaiting) return;
   const now = new Date();
   const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 50);
   const delay = Math.max(50, nextMidnight.getTime() - now.getTime());
@@ -55,11 +73,12 @@ function cloneHearingComparisonSeries(series) {
   return out;
 }
 
-function isHearingComparisonSeriesIncompatible(series) {
+function isHearingComparisonSeriesIncompatible(series, topic = "majorMinor") {
+  const t = normalizeHearingComparisonTopic(topic);
   if (!series?.baseline) return false;
-  if (!isCompleteHearingComparison(series.baseline)) return true;
+  if (!isCompleteHearingComparison(series.baseline, t)) return true;
   if (series.followUp) {
-    if (!isCompleteHearingComparison(series.followUp)) return true;
+    if (!isCompleteHearingComparison(series.followUp, t)) return true;
     if (series.baseline.planVersion !== series.followUp.planVersion) return true;
   }
   return false;
@@ -70,7 +89,10 @@ function formatHearingComparisonDateLabel(day, today = getLocalCalendarDayIndex(
   return day === today ? tr("Heute", "Today") : formatHearingComparisonDay(day);
 }
 
-function formatHearingComparisonQuality(quality) {
+function formatHearingComparisonQuality(quality, topic = "majorMinor") {
+  if (normalizeHearingComparisonTopic(topic) === "minorMajorThird") {
+    return (quality === "major3" || quality === "major") ? tr("Große Terz", "Major 3rd") : tr("Kleine Terz", "Minor 3rd");
+  }
   return quality === "major" ? tr("Dur", "Major") : tr("Moll", "Minor");
 }
 
@@ -85,44 +107,70 @@ function getHearingComparisonTriadMidis(rootMidi, quality) {
   return [rootMidi, rootMidi + (quality === "major" ? 4 : 3), rootMidi + 7];
 }
 
-function getHearingComparisonFirstMistake(baseline) {
-  const ev = evaluateHearingComparison(baseline);
+function getHearingComparisonCompareMidis(rootMidi, quality, topic = "majorMinor") {
+  if (normalizeHearingComparisonTopic(topic) === "minorMajorThird") {
+    return [rootMidi, rootMidi + (quality === "major3" || quality === "major" ? 4 : 3)];
+  }
+  return getHearingComparisonTriadMidis(rootMidi, quality);
+}
+
+function getHearingComparisonFirstMistake(baseline, topic = "majorMinor") {
+  const t = normalizeHearingComparisonTopic(topic);
+  const ev = evaluateHearingComparison(baseline, t);
   if (!ev || !ev.mistakes.length) return null;
   const first = ev.mistakes[0];
-  const task = getHearingComparisonTask(baseline, first.id);
+  const task = getHearingComparisonTask(baseline, first.id, t);
   if (!task) return null;
   return { ...task, index: first.index, previousAnswer: first.answer };
 }
 
-function getHearingComparisonSummaryCopy(score1, score2) {
+function getHearingComparisonSummaryCopy(score1, score2, topic = "majorMinor") {
+  const isThirds = normalizeHearingComparisonTopic(topic) === "minorMajorThird";
   const total = HEARING_COMPARISON_SIZE;
   if (score1 === total && score2 === total) {
     return tr("Beide Durchgänge waren vollständig richtig.", "Both rounds were completely right.");
   }
   if (score2 > score1) {
     const diff = score2 - score1;
+    if (isThirds) {
+      return diff === 1
+        ? tr("Beim zweiten Mal hast du eine Terz mehr erkannt.", "The second time you recognised one more third.")
+        : tf("Beim zweiten Mal hast du {n} Terzen mehr erkannt.", "The second time you recognised {n} more thirds.", { n: diff });
+    }
     return diff === 1
       ? tr("Beim zweiten Mal hast du einen Akkord mehr erkannt.", "The second time you recognised one more chord.")
       : tf("Beim zweiten Mal hast du {n} Akkorde mehr erkannt.", "The second time you recognised {n} more chords.", { n: diff });
   }
   if (score2 === score1) {
     if (score2 === 0) {
-      return tr("An beiden Tagen war noch kein Akkord richtig.", "Neither round had a correct chord yet.");
+      return isThirds
+        ? tr("An beiden Tagen war noch keine Terz richtig.", "Neither round had a correct third yet.")
+        : tr("An beiden Tagen war noch kein Akkord richtig.", "Neither round had a correct chord yet.");
     }
     return tf("An beiden Tagen hast du {n} von {total} erkannt.", "On both days you recognised {n} of {total}.", { n: score2, total });
   }
   if (score2 === 0) {
-    return tr("Beim zweiten Mal war kein Akkord richtig.", "The second time none of the chords were right.");
+    return isThirds
+      ? tr("Beim zweiten Mal war keine Terz richtig.", "The second time none of the thirds were right.")
+      : tr("Beim zweiten Mal war kein Akkord richtig.", "The second time none of the chords were right.");
   }
   return tf("Beim zweiten Mal waren es {n} von {total}.", "The second time it was {n} of {total}.", { n: score2, total });
 }
 
-/** Gemeinsame Statuslogik für beide Einstiege (Lernpfad und Übe-Überblick). */
-function getHearingComparisonEntryState(series = state.profile?.hearingComparisons?.majorMinor, today = getLocalCalendarDayIndex()) {
-  if (!HEARING_COMPARISON_ENABLED) return { enabled: false, phase: "disabled" };
-  if (isHearingComparisonSeriesIncompatible(series)) {
+/** Gemeinsame Statuslogik für beide Einstiege (Lernpfad und Übe-Überblick) je Thema. */
+function getHearingComparisonEntryState(
+  series = undefined,
+  today = getLocalCalendarDayIndex(),
+  topic = "majorMinor"
+) {
+  const t = normalizeHearingComparisonTopic(topic);
+  if (!isHearingComparisonTopicEnabled(t)) return { enabled: false, phase: "disabled", topic: t };
+  const resolvedSeries = series === undefined ? state.profile?.hearingComparisons?.[t] : series;
+  const isThirds = t === "minorMajorThird";
+  if (isHearingComparisonSeriesIncompatible(resolvedSeries, t)) {
     return {
       enabled: true,
+      topic: t,
       phase: "incompatible",
       kind: "view",
       prompt: tr("Früheres Ergebnis ansehen", "View earlier result"),
@@ -132,16 +180,23 @@ function getHearingComparisonEntryState(series = state.profile?.hearingCompariso
       hideBaseline: false
     };
   }
-  const status = getHearingComparisonStatus(series, today);
+  const status = getHearingComparisonStatus(resolvedSeries, today);
   if (status.phase === "empty") {
     return {
       enabled: true,
+      topic: t,
       phase: "empty",
       kind: "baseline",
-      prompt: tr("Wie gut erkennst du Dur und Moll heute?", "How well can you tell major from minor today?"),
-      sub: tr("Freiwillig · 12 Akkorde am Flügel", "Optional · 12 chords on the piano"),
-      actionLabel: tr("12 Akkorde hören", "Hear 12 chords"),
-      spaceSub: tr("Wie gut erkennst du Dur und Moll heute?", "How well can you tell major from minor today?"),
+      prompt: isThirds
+        ? tr("Wie gut unterscheidest du kleine und große Terzen heute?", "How well can you tell minor from major thirds today?")
+        : tr("Wie gut erkennst du Dur und Moll heute?", "How well can you tell major from minor today?"),
+      sub: isThirds
+        ? tr("Freiwillig · 12 Intervalle aufwärts am Flügel", "Optional · 12 ascending intervals on the piano")
+        : tr("Freiwillig · 12 Akkorde am Flügel", "Optional · 12 chords on the piano"),
+      actionLabel: isThirds ? tr("12 Terzen hören", "Hear 12 thirds") : tr("12 Akkorde hören", "Hear 12 chords"),
+      spaceSub: isThirds
+        ? tr("Wie gut unterscheidest du kleine und große Terzen heute?", "How well can you tell minor from major thirds today?")
+        : tr("Wie gut erkennst du Dur und Moll heute?", "How well can you tell major from minor today?"),
       hideBaseline: false
     };
   }
@@ -149,6 +204,7 @@ function getHearingComparisonEntryState(series = state.profile?.hearingCompariso
     const dueDate = formatHearingComparisonDay(status.dueDay);
     return {
       enabled: true,
+      topic: t,
       phase: "waiting",
       kind: "view",
       dueDay: status.dueDay,
@@ -163,20 +219,24 @@ function getHearingComparisonEntryState(series = state.profile?.hearingCompariso
     // Ab Fälligkeit bis zum Abschluss keinen Hinweis auf das erste Ergebnis anzeigen.
     return {
       enabled: true,
+      topic: t,
       phase: "ready",
       kind: "followUp",
       dueDay: status.dueDay,
       prompt: tr("Bereit für die zweite Hörprobe?", "Ready for the second listening check?"),
-      sub: tr("Freiwillig · 12 neue Akkorde am Flügel", "Optional · 12 new chords on the piano"),
+      sub: isThirds
+        ? tr("Freiwillig · 12 neue Intervalle aufwärts am Flügel", "Optional · 12 new ascending intervals on the piano")
+        : tr("Freiwillig · 12 neue Akkorde am Flügel", "Optional · 12 new chords on the piano"),
       actionLabel: tr("Zweite Hörprobe", "Second check"),
       spaceSub: tr("Bereit für die zweite Hörprobe?", "Ready for the second listening check?"),
       hideBaseline: true
     };
   }
-  const firstDate = formatHearingComparisonDateLabel(series.baseline.day, today);
-  const secondDate = formatHearingComparisonDateLabel(series.followUp.day, today);
+  const firstDate = formatHearingComparisonDateLabel(resolvedSeries.baseline.day, today);
+  const secondDate = formatHearingComparisonDateLabel(resolvedSeries.followUp.day, today);
   return {
     enabled: true,
+    topic: t,
     phase: "complete",
     kind: "view",
     prompt: tr("Mein Hörvergleich ansehen", "View my listening comparison"),
@@ -187,54 +247,86 @@ function getHearingComparisonEntryState(series = state.profile?.hearingCompariso
   };
 }
 
-function buildLearningPathHearingComparisonHtml() {
-  const entry = getHearingComparisonEntryState();
+function buildLearningPathHearingComparisonHtml(topic = "majorMinor") {
+  const t = normalizeHearingComparisonTopic(topic);
+  const entry = getHearingComparisonEntryState(undefined, undefined, t);
   if (!entry.enabled) return "";
+  const isThirds = t === "minorMajorThird";
+  const prefix = isThirds ? "pathHearingComparisonThirds" : "pathHearingComparison";
+  const entryKey = isThirds ? "path-thirds" : "path";
   return `
-    <div class="hc-path-card" id="pathHearingComparisonCard">
+    <div class="hc-path-card" id="${prefix}Card">
       <div class="hc-path-copy">
-        <span class="hc-path-title" id="pathHearingComparisonTitle">${escapeHtml(entry.prompt)}</span>
-        <span class="hc-path-sub" id="pathHearingComparisonSub">${escapeHtml(entry.sub)}</span>
+        <span class="hc-path-title" id="${prefix}Title">${escapeHtml(entry.prompt)}</span>
+        <span class="hc-path-sub" id="${prefix}Sub">${escapeHtml(entry.sub)}</span>
       </div>
-      <button type="button" class="btn-secondary-action hc-path-btn" id="pathHearingComparisonBtn" data-hc-entry="path">${escapeHtml(entry.actionLabel)}</button>
+      <button type="button" class="btn-secondary-action hc-path-btn" id="${prefix}Btn" data-hc-entry="${entryKey}" data-hc-topic="${t}">${escapeHtml(entry.actionLabel)}</button>
     </div>`;
 }
 
 function renderSpaceHearingComparison() {
   const wrap = document.getElementById("spaceHearingComparisonWrap");
   if (!wrap) return;
-  const entry = getHearingComparisonEntryState();
-  wrap.classList.toggle("hidden", !entry.enabled);
-  if (!entry.enabled) return;
-  const titleEl = document.getElementById("spaceHearingComparisonTitle");
-  const subEl = document.getElementById("spaceHearingComparisonSub");
-  const actionEl = document.getElementById("spaceHearingComparisonAction");
-  if (titleEl) titleEl.textContent = tr("Mein Hörvergleich", "My listening comparison");
-  if (subEl) subEl.textContent = entry.spaceSub;
-  if (actionEl) actionEl.textContent = entry.actionLabel;
+  const majorEntry = getHearingComparisonEntryState(undefined, undefined, "majorMinor");
+  const thirdsEntry = getHearingComparisonEntryState(undefined, undefined, "minorMajorThird");
+  const anyEnabled = majorEntry.enabled || thirdsEntry.enabled;
+  wrap.classList.toggle("hidden", !anyEnabled);
+  if (!anyEnabled) return;
+
+  const majorBtn = document.getElementById("spaceHearingComparisonBtn");
+  if (majorBtn) majorBtn.classList.toggle("hidden", !majorEntry.enabled);
+  if (majorEntry.enabled) {
+    const titleEl = document.getElementById("spaceHearingComparisonTitle");
+    const subEl = document.getElementById("spaceHearingComparisonSub");
+    const actionEl = document.getElementById("spaceHearingComparisonAction");
+    if (titleEl) {
+      titleEl.textContent = thirdsEntry.enabled
+        ? tr("Mein Hörvergleich · Dur und Moll", "My listening comparison · Major and minor")
+        : tr("Mein Hörvergleich", "My listening comparison");
+    }
+    if (subEl) subEl.textContent = majorEntry.spaceSub;
+    if (actionEl) actionEl.textContent = majorEntry.actionLabel;
+  }
+
+  const thirdsBtn = document.getElementById("spaceHearingComparisonThirdsBtn");
+  if (thirdsBtn) thirdsBtn.classList.toggle("hidden", !thirdsEntry.enabled);
+  if (thirdsEntry.enabled) {
+    const titleEl = document.getElementById("spaceHearingComparisonThirdsTitle");
+    const subEl = document.getElementById("spaceHearingComparisonThirdsSub");
+    const actionEl = document.getElementById("spaceHearingComparisonThirdsAction");
+    if (titleEl) titleEl.textContent = tr("Mein Hörvergleich · Kleine und große Terz", "My listening comparison · Minor and major third");
+    if (subEl) subEl.textContent = thirdsEntry.spaceSub;
+    if (actionEl) actionEl.textContent = thirdsEntry.actionLabel;
+  }
 }
 
 function refreshLearningPathHearingComparisonCard() {
-  const card = document.getElementById("pathHearingComparisonCard");
-  const entry = getHearingComparisonEntryState();
-  if (!card) {
-    if (entry.enabled && state.currentView === "path-detail" && state.learningPathViewId === "songs-by-ear"
-        && typeof renderLearningPathDetailView === "function") {
-      renderLearningPathDetailView();
+  const configs = [
+    { topic: "majorMinor", pathId: "songs-by-ear", prefix: "pathHearingComparison" },
+    { topic: "minorMajorThird", pathId: "theory-ear-1", prefix: "pathHearingComparisonThirds" }
+  ];
+  for (const cfg of configs) {
+    const card = document.getElementById(cfg.prefix + "Card");
+    const entry = getHearingComparisonEntryState(undefined, undefined, cfg.topic);
+    if (!card) {
+      if (entry.enabled && state.currentView === "path-detail" && state.learningPathViewId === cfg.pathId
+          && typeof renderLearningPathDetailView === "function") {
+        renderLearningPathDetailView();
+      }
+      continue;
     }
-    return;
+    if (!entry.enabled) {
+      card.classList.add("hidden");
+      continue;
+    }
+    card.classList.remove("hidden");
+    const titleEl = document.getElementById(cfg.prefix + "Title");
+    const subEl = document.getElementById(cfg.prefix + "Sub");
+    const btnEl = document.getElementById(cfg.prefix + "Btn");
+    if (titleEl) titleEl.textContent = entry.prompt;
+    if (subEl) subEl.textContent = entry.sub;
+    if (btnEl) btnEl.textContent = entry.actionLabel;
   }
-  if (!entry.enabled) {
-    card.classList.add("hidden");
-    return;
-  }
-  card.classList.remove("hidden");
-  const titleEl = document.getElementById("pathHearingComparisonTitle");
-  const subEl = document.getElementById("pathHearingComparisonSub");
-  const btnEl = document.getElementById("pathHearingComparisonBtn");
-  if (titleEl) titleEl.textContent = entry.prompt;
-  if (subEl) subEl.textContent = entry.sub;
-  if (btnEl) btnEl.textContent = entry.actionLabel;
 }
 
 function refreshHearingComparisonEntries() {
@@ -247,37 +339,40 @@ function onHearingComparisonForeground() {
   refreshHearingComparisonEntries();
   const session = hearingComparisonSession;
   if (!session) return;
+  const topic = normalizeHearingComparisonTopic(session.topic);
   // Wenn die zweite Probe inzwischen fällig geworden ist, darf der erste Wert nicht länger offen bleiben.
   if (["result", "restored"].includes(session.phase) && session.series?.baseline && !session.series.followUp) {
-    const status = getHearingComparisonStatus(state.profile?.hearingComparisons?.majorMinor);
+    const status = getHearingComparisonStatus(state.profile?.hearingComparisons?.[topic]);
     if (status.phase === "ready") {
       setModalVisibility(null);
     }
   }
 }
 
-function openHearingComparisonFromEntry(triggerEl = null) {
-  const entry = getHearingComparisonEntryState();
+function openHearingComparisonFromEntry(triggerEl = null, topic = "majorMinor") {
+  const t = normalizeHearingComparisonTopic(topic || triggerEl?.dataset?.hcTopic);
+  const entry = getHearingComparisonEntryState(undefined, undefined, t);
   if (!entry.enabled) return false;
   refreshHearingComparisonEntries();
   if (triggerEl && typeof triggerEl.focus === "function" && document.activeElement !== triggerEl) {
     try { triggerEl.focus({ preventScroll: true }); } catch (_) {}
   }
-  return entry.kind === "view" ? openHearingComparisonResult() : openHearingComparison(entry.kind);
+  return entry.kind === "view" ? openHearingComparisonResult(t) : openHearingComparison(entry.kind, t);
 }
 
-function attachHearingComparisonAttempt(session, kind) {
+function attachHearingComparisonAttempt(session, kind, topic = session.topic || "majorMinor") {
+  const t = normalizeHearingComparisonTopic(topic);
   return beginHearingComparisonAttempt(kind, result => {
     if (result?.ok || result?.restored) refreshHearingComparisonEntries();
     const activeSession = hearingComparisonSession;
     if (!activeSession) return;
     if (session !== activeSession) {
-      if (!result?.restored) return;
+      if (!result?.restored || normalizeHearingComparisonTopic(activeSession.topic) !== t) return;
       activeSession.attempt?.cancel();
       stopHearingComparisonPlayback(activeSession);
-      const restoredSeries = cloneHearingComparisonSeries(state.profile?.hearingComparisons?.majorMinor);
+      const restoredSeries = cloneHearingComparisonSeries(state.profile?.hearingComparisons?.[t]);
       const status = getHearingComparisonStatus(restoredSeries);
-      if (!isHearingComparisonSeriesIncompatible(restoredSeries) && status.phase === "ready") {
+      if (!isHearingComparisonSeriesIncompatible(restoredSeries, t) && status.phase === "ready") {
         setModalVisibility(null);
         return;
       }
@@ -295,26 +390,27 @@ function attachHearingComparisonAttempt(session, kind) {
       stopHearingComparisonPlayback(session);
     }
     session.result = result;
-    session.series = cloneHearingComparisonSeries(state.profile?.hearingComparisons?.majorMinor);
+    session.series = cloneHearingComparisonSeries(state.profile?.hearingComparisons?.[t]);
     session.review = null;
     session.comparePlaying = null;
     session.compareReason = null;
     session.phase = result.restored ? "restored" : result.ok ? "result" : "unsaved";
     renderHearingComparison(session);
-  });
+  }, t);
 }
 
 /** Das Öffnen spielt noch keinen Ton. Die Starttaste gibt Audio im selben Tipp frei. */
-function openHearingComparison(kind = "baseline") {
-  if (!HEARING_COMPARISON_ENABLED || isHearingComparisonActive() || getOpenModalName()
+function openHearingComparison(kind = "baseline", topic = "majorMinor") {
+  const t = normalizeHearingComparisonTopic(topic);
+  if (!isHearingComparisonTopicEnabled(t) || isHearingComparisonActive() || getOpenModalName()
       || isWelcomeOnboardingOpen() || hearingComparisonBlocked()) return false;
   const session = {
-    kind, phase: "intro", answers: [], playback: null, result: null,
-    series: cloneHearingComparisonSeries(state.profile?.hearingComparisons?.majorMinor),
+    topic: t, kind, phase: "intro", answers: [], playback: null, result: null,
+    series: cloneHearingComparisonSeries(state.profile?.hearingComparisons?.[t]),
     profileRef: state.profile, review: null, freeRootId: 0,
     comparePlaying: null, compareReason: null
   };
-  session.attempt = attachHearingComparisonAttempt(session, kind);
+  session.attempt = attachHearingComparisonAttempt(session, kind, t);
   if (!session.attempt) return false;
   hearingComparisonSession = session;
   renderHearingComparison(session);
@@ -325,16 +421,17 @@ function openHearingComparison(kind = "baseline") {
 }
 
 /** Öffnet gespeicherte Ergebnisse (Tag 0–6 oder vollständiges Paar), nie bei fälliger zweiter Probe. */
-function openHearingComparisonResult() {
-  if (!HEARING_COMPARISON_ENABLED || isHearingComparisonActive() || getOpenModalName()
+function openHearingComparisonResult(topic = "majorMinor") {
+  const t = normalizeHearingComparisonTopic(topic);
+  if (!isHearingComparisonTopicEnabled(t) || isHearingComparisonActive() || getOpenModalName()
       || isWelcomeOnboardingOpen() || hearingComparisonBlocked()) return false;
-  const series = state.profile?.hearingComparisons?.majorMinor;
+  const series = state.profile?.hearingComparisons?.[t];
   if (!series?.baseline) return false;
-  if (!isHearingComparisonSeriesIncompatible(series) && getHearingComparisonStatus(series).phase === "ready") {
+  if (!isHearingComparisonSeriesIncompatible(series, t) && getHearingComparisonStatus(series).phase === "ready") {
     return false;
   }
   const session = {
-    kind: "view", phase: "result", answers: [], playback: null, result: null,
+    topic: t, kind: "view", phase: "result", answers: [], playback: null, result: null,
     attempt: null, series: cloneHearingComparisonSeries(series),
     profileRef: state.profile, review: null, freeRootId: 0,
     comparePlaying: null, compareReason: null
@@ -351,7 +448,8 @@ function restartHearingComparisonFromResult() {
   const session = hearingComparisonSession;
   if (!session || !["result", "restored"].includes(session.phase)) return false;
   stopHearingComparisonPlayback(session);
-  const attempt = attachHearingComparisonAttempt(session, "replace");
+  const t = normalizeHearingComparisonTopic(session.topic);
+  const attempt = attachHearingComparisonAttempt(session, "replace", t);
   if (!attempt) return false;
   session.attempt?.cancel();
   session.attempt = attempt;
@@ -478,7 +576,9 @@ function startHearingComparisonPianoPlayback(session, midis, { onStarted, onEnde
         }
         let timing;
         try {
-          timing = audioEngine.playReferencePianoTriad(midis);
+          timing = normalizeHearingComparisonTopic(session.topic) === "minorMajorThird"
+            ? audioEngine.playReferencePianoInterval(midis)
+            : audioEngine.playReferencePianoTriad(midis);
         } catch (_) {
           return interruptHearingComparison("audio");
         }
@@ -511,8 +611,9 @@ function playHearingComparisonTask(session) {
   session.phase = "loading";
   session.reason = null;
   renderHearingComparison(session);
+  const topic = normalizeHearingComparisonTopic(session.topic);
   const plan = session.attempt.plan;
-  const task = getHearingComparisonTask(plan, plan.order[session.answers.length]);
+  const task = getHearingComparisonTask(plan, plan.order[session.answers.length], topic);
   startHearingComparisonPianoPlayback(session, task.midis, {
     onStarted() {
       session.phase = "playing";
@@ -528,7 +629,8 @@ function playHearingComparisonTask(session) {
 function startHearingComparison() {
   const session = hearingComparisonSession;
   if (!session || !["intro", "paused"].includes(session.phase) || !hearingComparisonStillCurrent(session)) return;
-  if (session.kind === "followUp" && getHearingComparisonStatus(state.profile.hearingComparisons.majorMinor).phase !== "ready") {
+  const topic = normalizeHearingComparisonTopic(session.topic);
+  if (session.kind === "followUp" && getHearingComparisonStatus(state.profile.hearingComparisons?.[topic]).phase !== "ready") {
     setModalVisibility(null);
     return;
   }
@@ -536,9 +638,17 @@ function startHearingComparison() {
   playHearingComparisonTask(session);
 }
 
+function isValidHearingComparisonAnswer(answer, topic = "majorMinor") {
+  return normalizeHearingComparisonTopic(topic) === "minorMajorThird"
+    ? (answer === "minor3" || answer === "major3")
+    : (answer === "major" || answer === "minor");
+}
+
 function answerHearingComparison(answer) {
   const session = hearingComparisonSession;
-  if (!session || (answer !== "major" && answer !== "minor")) return;
+  if (!session) return;
+  const topic = normalizeHearingComparisonTopic(session.topic);
+  if (!isValidHearingComparisonAnswer(answer, topic)) return;
   if (session.phase === "review-answer") {
     answerHearingComparisonReview(answer);
     return;
@@ -556,15 +666,17 @@ function answerHearingComparison(answer) {
 }
 
 function getActiveHearingComparisonSeries(session) {
-  return session?.series || state.profile?.hearingComparisons?.majorMinor || null;
+  const topic = normalizeHearingComparisonTopic(session?.topic);
+  return session?.series || state.profile?.hearingComparisons?.[topic] || null;
 }
 
 function startHearingComparisonReview() {
   const session = hearingComparisonSession;
   if (!session || session.phase !== "result" || !hearingComparisonStillCurrent(session)) return false;
+  const topic = normalizeHearingComparisonTopic(session.topic);
   const series = getActiveHearingComparisonSeries(session);
-  if (!series?.baseline || !series?.followUp || isHearingComparisonSeriesIncompatible(series)) return false;
-  const mistake = getHearingComparisonFirstMistake(series.baseline);
+  if (!series?.baseline || !series?.followUp || isHearingComparisonSeriesIncompatible(series, topic)) return false;
+  const mistake = getHearingComparisonFirstMistake(series.baseline, topic);
   if (!mistake) {
     session.phase = "free-compare";
     session.review = null;
@@ -607,8 +719,9 @@ function playHearingComparisonReviewChord(session = hearingComparisonSession) {
 
 function answerHearingComparisonReview(answer) {
   const session = hearingComparisonSession;
-  if (!session || session.phase !== "review-answer" || !session.review
-      || (answer !== "major" && answer !== "minor") || !hearingComparisonStillCurrent(session)) return;
+  if (!session || session.phase !== "review-answer" || !session.review) return;
+  const topic = normalizeHearingComparisonTopic(session.topic);
+  if (!isValidHearingComparisonAnswer(answer, topic) || !hearingComparisonStillCurrent(session)) return;
   stopHearingComparisonPlayback(session);
   session.review.currentAnswer = answer;
   session.phase = "review-compare";
@@ -619,15 +732,20 @@ function answerHearingComparisonReview(answer) {
 
 function playHearingComparisonCompare(quality) {
   const session = hearingComparisonSession;
-  if (!session || (quality !== "major" && quality !== "minor") || !hearingComparisonStillCurrent(session)
-      || hearingComparisonBlocked()) return;
+  if (!session || !hearingComparisonStillCurrent(session) || hearingComparisonBlocked()) return;
+  const topic = normalizeHearingComparisonTopic(session.topic);
+  const normalized = topic === "minorMajorThird"
+    ? ((quality === "major" || quality === "major3") ? "major3" : (quality === "minor" || quality === "minor3") ? "minor3" : null)
+    : ((quality === "major" || quality === "minor") ? quality : null);
+  if (!normalized) return;
   if (session.phase !== "review-compare" && session.phase !== "free-compare") return;
   stopHearingComparisonPlayback(session);
+  const baseMidi = topic === "minorMajorThird" ? 60 : 48;
   const rootMidi = session.phase === "review-compare" && session.review
     ? session.review.rootMidi
-    : 48 + (session.freeRootId || 0);
-  const midis = getHearingComparisonTriadMidis(rootMidi, quality);
-  session.comparePlaying = quality;
+    : baseMidi + (session.freeRootId || 0);
+  const midis = getHearingComparisonCompareMidis(rootMidi, normalized, topic);
+  session.comparePlaying = normalized;
   session.compareReason = null;
   renderHearingComparison(session);
   startHearingComparisonPianoPlayback(session, midis, {
@@ -666,14 +784,19 @@ function backToHearingComparisonResult() {
 function continuePracticeFromHearingComparison() {
   if (!isHearingComparisonActive()) return false;
   if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
-  const fromSongsPath = state.currentView === "path-detail" && state.learningPathViewId === "songs-by-ear";
+  const topic = normalizeHearingComparisonTopic(hearingComparisonSession?.topic);
+  const isThirds = topic === "minorMajorThird";
+  const targetPathId = isThirds ? "theory-ear-1" : "songs-by-ear";
+  const targetStepKey = isThirds ? "interval-melodic:11" : "interval-chords:1";
+  const targetConfig = isThirds ? { mode: "interval-melodic", level: 11 } : { mode: "interval-chords", level: 1 };
+  const fromMatchingPath = state.currentView === "path-detail" && state.learningPathViewId === targetPathId;
   const returnView = state.currentView === "space" ? "space" : (state.currentView || "home");
   setModalVisibility(null);
   if (typeof replaceAppHistory === "function" && window.history?.state?.modal === "hearingComparison") {
     replaceAppHistory(null);
   }
-  if (fromSongsPath && typeof launchLearningPathStep === "function") {
-    return launchLearningPathStep("songs-by-ear", "practice:interval-chords:1");
+  if (fromMatchingPath && typeof launchLearningPathStep === "function") {
+    return launchLearningPathStep(targetPathId, targetStepKey);
   }
   if (typeof applyFullExerciseConfigToState === "function") {
     if (state.exam?.active && typeof cleanupActiveExamState === "function") {
@@ -681,7 +804,7 @@ function continuePracticeFromHearingComparison() {
     }
     if (state.dailyRound?.active && typeof endDailyRound === "function") endDailyRound({ reason: "replaced" });
     if (state.practiceMix?.active && typeof endPracticeMix === "function") endPracticeMix({ reason: "replaced" });
-    const { applied, hasCustomBpm } = applyFullExerciseConfigToState({ mode: "interval-chords", level: 1 });
+    const { applied, hasCustomBpm } = applyFullExerciseConfigToState(targetConfig);
     if (!applied) return false;
     if (typeof markSessionActivity === "function") markSessionActivity();
     state.exerciseReturnView = returnView;
@@ -691,18 +814,21 @@ function continuePracticeFromHearingComparison() {
   return false;
 }
 
-function canOfferHearingComparisonEncore() {
+function canOfferHearingComparisonEncore(topic = hearingComparisonSession?.topic || "majorMinor") {
+  const t = normalizeHearingComparisonTopic(topic);
+  const expectedPath = t === "minorMajorThird" ? "theory-ear-1" : "songs-by-ear";
   return typeof MUSICAL_ENCORE_ENABLED !== "undefined" && MUSICAL_ENCORE_ENABLED
     && typeof openMusicalEncore === "function"
     && state.currentView === "path-detail"
-    && state.learningPathViewId === "songs-by-ear"
+    && state.learningPathViewId === expectedPath
     && !state.exam?.active;
 }
 
 function openEncoreFromHearingComparison() {
-  if (!isHearingComparisonActive() || !canOfferHearingComparisonEncore()) return false;
+  const topic = normalizeHearingComparisonTopic(hearingComparisonSession?.topic);
+  if (!isHearingComparisonActive() || !canOfferHearingComparisonEncore(topic)) return false;
   if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
-  openMusicalEncore(true);
+  openMusicalEncore(true, topic);
   if (typeof replaceAppHistory === "function" && window.history?.state?.modal === "hearingComparison") {
     replaceAppHistory("dailyRound");
   }
@@ -728,6 +854,8 @@ function renderHearingComparisonScoreCards(cardsEl, items) {
 function renderHearingComparison(session) {
   const el = name => document.getElementById("hearingComparison" + name);
   const { phase, kind, reason, result } = session;
+  const topic = normalizeHearingComparisonTopic(session.topic);
+  const isThirds = topic === "minorMajorThird";
   const total = HEARING_COMPARISON_SIZE;
   const count = session.answers.length;
   const today = getLocalCalendarDayIndex();
@@ -755,38 +883,52 @@ function renderHearingComparison(session) {
   let compareStatus = "";
 
   if (phase === "intro") {
-    heading = kind === "followUp"
-      ? tr("Zweite Hörprobe · Dur oder Moll?", "Second check · Major or minor?")
-      : tr("Dur oder Moll?", "Major or minor?");
-    message = tr(
-      "Du hörst zwölf Akkorde jeweils einmal. Wähle nach jedem Akkord Dur oder Moll. Das Ergebnis siehst du am Ende.",
-      "You’ll hear twelve chords once each. Choose major or minor after each chord. You’ll see your score at the end."
-    );
+    heading = isThirds
+      ? (kind === "followUp"
+          ? tr("Zweite Hörprobe · Kleine oder große Terz?", "Second check · Minor or major third?")
+          : tr("Kleine oder große Terz?", "Minor or major third?"))
+      : (kind === "followUp"
+          ? tr("Zweite Hörprobe · Dur oder Moll?", "Second check · Major or minor?")
+          : tr("Dur oder Moll?", "Major or minor?"));
+    message = isThirds
+      ? tr(
+          "Du hörst zwölf Terzen aufwärts jeweils einmal. Wähle danach kleine oder große Terz. Das Ergebnis siehst du am Ende.",
+          "You’ll hear twelve ascending thirds once each. Choose minor or major third after each one. You’ll see your score at the end."
+        )
+      : tr(
+          "Du hörst zwölf Akkorde jeweils einmal. Wähle nach jedem Akkord Dur oder Moll. Das Ergebnis siehst du am Ende.",
+          "You’ll hear twelve chords once each. Choose major or minor after each chord. You’ll see your score at the end."
+        );
     if (kind === "replace") {
       message += " " + tr(
         "Erst nach zwölf vollständigen Antworten ersetzt du deinen bisherigen Vergleich. Ein Abbruch hat keine Folgen.",
         "Your previous comparison is replaced only after twelve complete answers. Cancelling leaves everything as it was."
       );
     }
-    action = tr("12 Akkorde hören", "Hear 12 chords");
+    action = isThirds ? tr("12 Terzen hören", "Hear 12 thirds") : tr("12 Akkorde hören", "Hear 12 chords");
   } else if (testing) {
     heading = tf("Aufgabe {n} von {total}", "Question {n} of {total}", { n: count + 1, total });
     if (phase === "paused") {
       message = reason === "muted"
         ? tr("Der Ton ist aus. Schalte ihn ein und starte die Hörprobe erneut.", "Sound is off. Turn it on and restart the listening round.")
         : reason === "audio"
-          ? tr("Der Akkord konnte nicht abgespielt werden. Versuche es erneut.", "The chord could not be played. Try again.")
-          : tr("Unterbrochen. Beim Fortsetzen hörst du denselben Akkord noch einmal.", "Paused. Resume to hear the same chord again.");
+          ? (isThirds
+              ? tr("Das Intervall konnte nicht abgespielt werden. Versuche es erneut.", "The interval could not be played. Try again.")
+              : tr("Der Akkord konnte nicht abgespielt werden. Versuche es erneut.", "The chord could not be played. Try again."))
+          : (isThirds
+              ? tr("Unterbrochen. Beim Fortsetzen hörst du dasselbe Intervall noch einmal.", "Paused. Resume to hear the same interval again.")
+              : tr("Unterbrochen. Beim Fortsetzen hörst du denselben Akkord noch einmal.", "Paused. Resume to hear the same chord again."));
       action = tr("Fortsetzen", "Resume");
     } else {
-      message = testWaiting ? tr("Dur oder Moll?", "Major or minor?")
+      message = testWaiting
+        ? (isThirds ? tr("Kleine oder große Terz?", "Minor or major third?") : tr("Dur oder Moll?", "Major or minor?"))
         : phase === "loading" ? tr("Der Flügel wird vorbereitet.", "Preparing the piano.") : tr("Hör zu.", "Listen.");
     }
   } else if (phase === "restored") {
     heading = tr("Voriger Hörvergleich wiederhergestellt.", "Previous listening comparison restored.");
     message = "";
   } else if (phase === "unsaved") {
-    const score = result?.run ? evaluateHearingComparison(result.run)?.score : null;
+    const score = result?.run ? evaluateHearingComparison(result.run, topic)?.score : null;
     heading = Number.isInteger(score)
       ? tf("{n} von {total} richtig", "{n} of {total} correct", { n: score, total })
       : tr("Hörvergleich nicht gespeichert.", "Listening comparison not saved.");
@@ -794,20 +936,28 @@ function renderHearingComparison(session) {
     action = tr("Erneut versuchen", "Try again");
   } else if (reviewStep) {
     // Vor der erneuten Wahl weder frühere Antwort noch Lösung anzeigen.
-    heading = tr("Ein früherer Akkord", "An earlier chord");
+    heading = isThirds ? tr("Ein früheres Intervall", "An earlier interval") : tr("Ein früherer Akkord", "An earlier chord");
     if (phase === "review-paused") {
       message = reason === "muted"
-        ? tr("Der Ton ist aus. Schalte ihn ein und hör den Akkord noch einmal.", "Sound is off. Turn it on and listen to the chord again.")
+        ? (isThirds
+            ? tr("Der Ton ist aus. Schalte ihn ein und hör das Intervall noch einmal.", "Sound is off. Turn it on and listen to the interval again.")
+            : tr("Der Ton ist aus. Schalte ihn ein und hör den Akkord noch einmal.", "Sound is off. Turn it on and listen to the chord again."))
         : reason === "audio"
-          ? tr("Der Akkord konnte nicht abgespielt werden. Versuche es erneut.", "The chord could not be played. Try again.")
-          : tr("Unterbrochen. Du kannst denselben Akkord noch einmal abspielen.", "Paused. You can play the same chord again.");
+          ? (isThirds
+              ? tr("Das Intervall konnte nicht abgespielt werden. Versuche es erneut.", "The interval could not be played. Try again.")
+              : tr("Der Akkord konnte nicht abgespielt werden. Versuche es erneut.", "The chord could not be played. Try again."))
+          : (isThirds
+              ? tr("Unterbrochen. Du kannst dasselbe Intervall noch einmal abspielen.", "Paused. You can play the same interval again.")
+              : tr("Unterbrochen. Du kannst denselben Akkord noch einmal abspielen.", "Paused. You can play the same chord again."));
       action = tr("Noch einmal hören", "Listen again");
     } else if (reviewPlaying) {
       message = phase === "review-loading"
         ? tr("Der Flügel wird vorbereitet.", "Preparing the piano.")
         : tr("Hör noch einmal hin.", "Listen again.");
     } else {
-      message = tr("Dur oder Moll? Danach siehst du deine frühere Wahl und die Lösung.", "Major or minor? Right after, you’ll see your earlier choice and the answer.");
+      message = isThirds
+        ? tr("Kleine oder große Terz? Danach siehst du deine frühere Wahl und die Lösung.", "Minor or major third? Right after, you’ll see your earlier choice and the answer.")
+        : tr("Dur oder Moll? Danach siehst du deine frühere Wahl und die Lösung.", "Major or minor? Right after, you’ll see your earlier choice and the answer.");
       action = tr("Noch einmal hören", "Listen again");
     }
     backLabel = tr("Zurück zum Ergebnis", "Back to result");
@@ -816,45 +966,56 @@ function renderHearingComparison(session) {
     heading = rev.currentAnswer === rev.quality
       ? tr("Diesmal erkannt", "Recognised this time")
       : tr("Im direkten Vergleich", "Side by side");
-    message = tr(
-      "Vergleiche Dur und Moll auf genau demselben Grundton.",
-      "Compare major and minor on the exact same root."
-    );
+    message = isThirds
+      ? tr("Vergleiche kleine und große Terz aufwärts vom selben Startton.", "Compare minor and major third ascending from the exact same starting note.")
+      : tr("Vergleiche Dur und Moll auf genau demselben Grundton.", "Compare major and minor on the exact same root.");
     const prevDate = formatHearingComparisonDateLabel(rev.baselineDay, today);
+    const solutionLabel = isThirds ? tr("Dieses Intervall", "This interval") : tr("Dieser Akkord", "This chord");
     revealHtml = `
-      <div class="hc-reveal-row"><span class="hc-reveal-label">${escapeHtml(tf("Damals ({date})", "Earlier ({date})", { date: prevDate }))}</span><span class="hc-reveal-val">${escapeHtml(formatHearingComparisonQuality(rev.previousAnswer))}</span></div>
-      <div class="hc-reveal-row"><span class="hc-reveal-label">${escapeHtml(tr("Gerade gewählt", "Just chosen"))}</span><span class="hc-reveal-val">${escapeHtml(formatHearingComparisonQuality(rev.currentAnswer))}</span></div>
-      <div class="hc-reveal-row"><span class="hc-reveal-label">${escapeHtml(tr("Dieser Akkord", "This chord"))}</span><span class="hc-reveal-val">${escapeHtml(formatHearingComparisonQuality(rev.quality))}</span></div>`;
+      <div class="hc-reveal-row"><span class="hc-reveal-label">${escapeHtml(tf("Damals ({date})", "Earlier ({date})", { date: prevDate }))}</span><span class="hc-reveal-val">${escapeHtml(formatHearingComparisonQuality(rev.previousAnswer, topic))}</span></div>
+      <div class="hc-reveal-row"><span class="hc-reveal-label">${escapeHtml(tr("Gerade gewählt", "Just chosen"))}</span><span class="hc-reveal-val">${escapeHtml(formatHearingComparisonQuality(rev.currentAnswer, topic))}</span></div>
+      <div class="hc-reveal-row"><span class="hc-reveal-label">${escapeHtml(solutionLabel)}</span><span class="hc-reveal-val">${escapeHtml(formatHearingComparisonQuality(rev.quality, topic))}</span></div>`;
     compareStatus = session.compareReason === "muted"
       ? tr("Der Ton ist aus. Schalte ihn ein, um zu vergleichen.", "Sound is off. Turn it on to compare.")
       : session.compareReason === "audio"
-        ? tr("Der Akkord konnte nicht abgespielt werden. Versuche es erneut.", "The chord could not be played. Try again.")
-        : session.comparePlaying === "major" ? tr("Dur klingt …", "Playing major…")
-        : session.comparePlaying === "minor" ? tr("Moll klingt …", "Playing minor…") : "";
+        ? (isThirds
+            ? tr("Das Intervall konnte nicht abgespielt werden. Versuche es erneut.", "The interval could not be played. Try again.")
+            : tr("Der Akkord konnte nicht abgespielt werden. Versuche es erneut.", "The chord could not be played. Try again."))
+        : isThirds
+          ? (session.comparePlaying === "major3" ? tr("Große Terz klingt …", "Playing major 3rd…")
+            : session.comparePlaying === "minor3" ? tr("Kleine Terz klingt …", "Playing minor 3rd…") : "")
+          : (session.comparePlaying === "major" ? tr("Dur klingt …", "Playing major…")
+            : session.comparePlaying === "minor" ? tr("Moll klingt …", "Playing minor…") : "");
     backLabel = tr("Zurück zum Ergebnis", "Back to result");
   } else if (phase === "free-compare") {
-    heading = tr("Dur und Moll vergleichen", "Compare major and minor");
-    message = tr(
-      "Hör beide Dreiklänge frei auf demselben Grundton am Flügel.",
-      "Listen freely to both triads on the same root on the piano."
-    );
+    heading = isThirds
+      ? tr("Kleine und große Terz vergleichen", "Compare minor and major third")
+      : tr("Dur und Moll vergleichen", "Compare major and minor");
+    message = isThirds
+      ? tr("Hör beide Terzen aufwärts frei vom selben Startton am Flügel.", "Listen freely to both ascending thirds from the same starting note on the piano.")
+      : tr("Hör beide Dreiklänge frei auf demselben Grundton am Flügel.", "Listen freely to both triads on the same root on the piano.");
     compareStatus = session.compareReason === "muted"
       ? tr("Der Ton ist aus. Schalte ihn ein, um zu vergleichen.", "Sound is off. Turn it on to compare.")
       : session.compareReason === "audio"
-        ? tr("Der Akkord konnte nicht abgespielt werden. Versuche es erneut.", "The chord could not be played. Try again.")
-        : session.comparePlaying === "major" ? tr("Dur klingt …", "Playing major…")
-        : session.comparePlaying === "minor" ? tr("Moll klingt …", "Playing minor…") : "";
+        ? (isThirds
+            ? tr("Das Intervall konnte nicht abgespielt werden. Versuche es erneut.", "The interval could not be played. Try again.")
+            : tr("Der Akkord konnte nicht abgespielt werden. Versuche es erneut.", "The chord could not be played. Try again."))
+        : isThirds
+          ? (session.comparePlaying === "major3" ? tr("Große Terz klingt …", "Playing major 3rd…")
+            : session.comparePlaying === "minor3" ? tr("Kleine Terz klingt …", "Playing minor 3rd…") : "")
+          : (session.comparePlaying === "major" ? tr("Dur klingt …", "Playing major…")
+            : session.comparePlaying === "minor" ? tr("Moll klingt …", "Playing minor…") : "");
     backLabel = tr("Zurück zum Ergebnis", "Back to result");
   } else if (phase === "result") {
-    const incompatible = isHearingComparisonSeriesIncompatible(series);
+    const incompatible = isHearingComparisonSeriesIncompatible(series, topic);
     if (incompatible) {
       heading = tr("Früheres Ergebnis", "Earlier result");
       message = tr(
         "Diese Ergebnisse stammen aus verschiedenen Aufgabenplänen und werden nicht direkt verglichen.",
         "These results come from different task plans and are not compared directly."
       );
-      const ev1 = evaluateHearingComparison(series?.baseline);
-      const ev2 = evaluateHearingComparison(series?.followUp);
+      const ev1 = evaluateHearingComparison(series?.baseline, topic);
+      const ev2 = evaluateHearingComparison(series?.followUp, topic);
       if (series?.baseline) {
         scoreCards.push({
           label: tr("Erster Durchgang", "First check"),
@@ -871,9 +1032,9 @@ function renderHearingComparison(session) {
       }
       action = tr("Neu beginnen", "Start over");
     } else if (series?.baseline && series?.followUp) {
-      const ev1 = evaluateHearingComparison(series.baseline);
-      const ev2 = evaluateHearingComparison(series.followUp);
-      heading = getHearingComparisonSummaryCopy(ev1.score, ev2.score);
+      const ev1 = evaluateHearingComparison(series.baseline, topic);
+      const ev2 = evaluateHearingComparison(series.followUp, topic);
+      heading = getHearingComparisonSummaryCopy(ev1.score, ev2.score, topic);
       message = tr(
         "Beide Werte sind Momentaufnahmen – Tagesform spielt immer mit.",
         "Both scores are snapshots — how you feel on the day always plays a part."
@@ -890,19 +1051,24 @@ function renderHearingComparison(session) {
           dateText: formatHearingComparisonDateLabel(series.followUp.day, today)
         }
       ];
-      note = tr(
-        "„Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) – dort kommen auch andere Dreiklänge vor.",
-        "“Keep practising” opens “Block Chords” (Level 1) — it also includes other triads."
-      );
+      note = isThirds
+        ? tr(
+            "„Weiterüben“ öffnet „Intervalle nacheinander“ (Bis zur Quinte) – dort kommen auch Sekunden, Quarte und Quinte vor.",
+            "“Keep practising” opens “Melodic Intervals” (Up to the 5th) — it also includes seconds, fourth and fifth."
+          )
+        : tr(
+            "„Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) – dort kommen auch andere Dreiklänge vor.",
+            "“Keep practising” opens “Block Chords” (Level 1) — it also includes other triads."
+          );
       action = ev1.mistakes.length > 0
-        ? tr("Früheren Akkord noch einmal hören", "Hear an earlier chord again")
-        : tr("Dur und Moll frei vergleichen", "Compare major and minor freely");
+        ? (isThirds ? tr("Früheres Intervall noch einmal hören", "Hear an earlier interval again") : tr("Früheren Akkord noch einmal hören", "Hear an earlier chord again"))
+        : (isThirds ? tr("Kleine und große Terz frei vergleichen", "Compare minor and major third freely") : tr("Dur und Moll frei vergleichen", "Compare major and minor freely"));
       practiceLabel = tr("Weiterüben", "Keep practising");
-      if (canOfferHearingComparisonEncore()) encoreLabel = getEncoreLabel();
+      if (canOfferHearingComparisonEncore(topic)) encoreLabel = getEncoreLabel(topic);
       restartLabel = tr("Neu beginnen", "Start over");
     } else if (series?.baseline || result?.run) {
       const run = series?.baseline || result.run;
-      const ev = evaluateHearingComparison(run);
+      const ev = evaluateHearingComparison(run, topic);
       const dueDay = run.day + HEARING_COMPARISON_GAP_DAYS;
       heading = tf("{n} von {total} richtig", "{n} of {total} correct", { n: ev.score, total });
       message = tf(
@@ -915,18 +1081,25 @@ function renderHearingComparison(session) {
         scoreText: tf("{n} von {total}", "{n} of {total}", { n: ev.score, total }),
         dateText: formatHearingComparisonDateLabel(run.day, today)
       }];
-      note = tr(
-        "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) mit weiteren Dreiklängen.",
-        "A snapshot with no effect on your practice progress. “Keep practising” opens “Block Chords” (Level 1), which also includes other triads."
-      );
+      note = isThirds
+        ? tr(
+            "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Intervalle nacheinander“ (Bis zur Quinte) mit weiteren Intervallen.",
+            "A snapshot with no effect on your practice progress. “Keep practising” opens “Melodic Intervals” (Up to the 5th), which also includes other intervals."
+          )
+        : tr(
+            "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) mit weiteren Dreiklängen.",
+            "A snapshot with no effect on your practice progress. “Keep practising” opens “Block Chords” (Level 1), which also includes other triads."
+          );
       practiceLabel = tr("Weiterüben", "Keep practising");
       restartLabel = tr("Neu beginnen", "Start over");
     }
   }
 
-  // Während des Akkords keine laufenden Ansagen des Screenreaders auslösen.
+  // Während des Klangs keine laufenden Ansagen des Screenreaders auslösen.
   if (busyPlaying) el("Status")?.setAttribute("aria-busy", "true");
-  el("Title").textContent = tr("Mein Hörvergleich", "My listening comparison");
+  el("Title").textContent = isThirds
+    ? tr("Mein Hörvergleich · Terzen", "My listening comparison · Thirds")
+    : tr("Mein Hörvergleich", "My listening comparison");
   el("Heading").textContent = heading;
   el("Message").textContent = message;
 
@@ -951,8 +1124,8 @@ function renderHearingComparison(session) {
   const showChoices = testWaiting || testPlaying || reviewWaiting || reviewPlaying;
   const choicesEnabled = testWaiting || reviewWaiting;
   el("Choices").classList.toggle("hidden", !showChoices);
-  el("Major").textContent = tr("Dur", "Major");
-  el("Minor").textContent = tr("Moll", "Minor");
+  el("Major").textContent = isThirds ? tr("Kleine Terz", "Minor 3rd") : tr("Dur", "Major");
+  el("Minor").textContent = isThirds ? tr("Große Terz", "Major 3rd") : tr("Moll", "Minor");
   el("Major").disabled = el("Minor").disabled = !choicesEnabled;
   el("Choices").setAttribute("aria-hidden", String(!choicesEnabled));
 
@@ -963,14 +1136,18 @@ function renderHearingComparison(session) {
     if (rootRow) rootRow.classList.toggle("hidden", phase !== "free-compare");
     const rootLabel = el("RootLabel");
     if (rootLabel && phase === "free-compare") {
-      rootLabel.textContent = tf("Grundton: {note}", "Root: {note}", { note: formatHearingComparisonRootName(session.freeRootId) });
+      rootLabel.textContent = isThirds
+        ? tf("Startton: {note}", "Starting note: {note}", { note: formatHearingComparisonRootName(session.freeRootId) })
+        : tf("Grundton: {note}", "Root: {note}", { note: formatHearingComparisonRootName(session.freeRootId) });
     }
     const rootNext = el("RootNext");
-    if (rootNext) rootNext.textContent = tr("Anderer Grundton", "Other root");
+    if (rootNext) {
+      rootNext.textContent = isThirds ? tr("Anderer Startton", "Other starting note") : tr("Anderer Grundton", "Other root");
+    }
     const playMaj = el("PlayMajor");
     const playMin = el("PlayMinor");
-    if (playMaj) playMaj.textContent = tr("▶ Dur", "▶ Major");
-    if (playMin) playMin.textContent = tr("▶ Moll", "▶ Minor");
+    if (playMaj) playMaj.textContent = isThirds ? tr("▶ Kleine Terz", "▶ Minor 3rd") : tr("▶ Dur", "▶ Major");
+    if (playMin) playMin.textContent = isThirds ? tr("▶ Große Terz", "▶ Major 3rd") : tr("▶ Moll", "▶ Minor");
     const cStatus = el("CompareStatus");
     if (cStatus) cStatus.textContent = compareStatus;
   }
@@ -1030,17 +1207,24 @@ function initHearingComparison() {
   const bind = (suffix, handler) => document.getElementById("hearingComparison" + suffix)?.addEventListener("click", handler);
   bind("Close", closeActiveModal);
   bind("Exit", closeActiveModal);
-  bind("Major", () => answerHearingComparison("major"));
-  bind("Minor", () => answerHearingComparison("minor"));
+  bind("Major", () => {
+    const isThirds = normalizeHearingComparisonTopic(hearingComparisonSession?.topic) === "minorMajorThird";
+    answerHearingComparison(isThirds ? "minor3" : "major");
+  });
+  bind("Minor", () => {
+    const isThirds = normalizeHearingComparisonTopic(hearingComparisonSession?.topic) === "minorMajorThird";
+    answerHearingComparison(isThirds ? "major3" : "minor");
+  });
   bind("Action", () => {
     const session = hearingComparisonSession;
     if (!session) return;
+    const topic = normalizeHearingComparisonTopic(session.topic);
     if (session.phase === "unsaved") {
       hideAppToast();
       session.result.retry();
     } else if (session.phase === "result") {
       const series = getActiveHearingComparisonSeries(session);
-      if (isHearingComparisonSeriesIncompatible(series)) restartHearingComparisonFromResult();
+      if (isHearingComparisonSeriesIncompatible(series, topic)) restartHearingComparisonFromResult();
       else startHearingComparisonReview();
     } else if (session.phase === "review-answer" || session.phase === "review-paused") {
       playHearingComparisonReviewChord(session);
@@ -1052,11 +1236,20 @@ function initHearingComparison() {
   bind("Encore", () => openEncoreFromHearingComparison());
   bind("Back", () => backToHearingComparisonResult());
   bind("Restart", () => restartHearingComparisonFromResult());
-  bind("PlayMajor", () => playHearingComparisonCompare("major"));
-  bind("PlayMinor", () => playHearingComparisonCompare("minor"));
+  bind("PlayMajor", () => {
+    const isThirds = normalizeHearingComparisonTopic(hearingComparisonSession?.topic) === "minorMajorThird";
+    playHearingComparisonCompare(isThirds ? "minor3" : "major");
+  });
+  bind("PlayMinor", () => {
+    const isThirds = normalizeHearingComparisonTopic(hearingComparisonSession?.topic) === "minorMajorThird";
+    playHearingComparisonCompare(isThirds ? "major3" : "minor");
+  });
   bind("RootNext", () => cycleHearingComparisonFreeRoot());
   document.getElementById("spaceHearingComparisonBtn")?.addEventListener("click", e => {
-    openHearingComparisonFromEntry(e.currentTarget);
+    openHearingComparisonFromEntry(e.currentTarget, "majorMinor");
+  });
+  document.getElementById("spaceHearingComparisonThirdsBtn")?.addEventListener("click", e => {
+    openHearingComparisonFromEntry(e.currentTarget, "minorMajorThird");
   });
   window.addEventListener("focus", () => onHearingComparisonForeground());
   window.addEventListener("pagehide", () => {
