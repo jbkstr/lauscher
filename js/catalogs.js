@@ -125,6 +125,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "jazz-progressions": Object.freeze({
+    label: "Jazzverbindungen", category: "cadence", kind: "mix",
+    levelSettingKey: "jazzProgressionLevel", practiceNodeLevelKey: "jazzProgressionLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "cadence-dictation": Object.freeze({
     label: "Akkordfolgen-Diktat", category: "cadence", kind: "mix",
     levelSettingKey: "cadenceDictationLevel", practiceNodeLevelKey: "cadenceDictationLevel",
@@ -2178,7 +2184,8 @@ function sanitizeDroneMix(raw) {
 // 10 = eigene Stufe für Stimmen hören, 11 = eigene Stufe für Akkordfolgen-Diktate.
 // 12 = vollständige Durchgänge des persönlichen Hörvergleichs.
 // 13 = eigene Stufe für Jazz-Voicings.
-const PROFILE_SCHEMA_VERSION = 13;
+// 14 = eigene Stufe für Jazzverbindungen.
+const PROFILE_SCHEMA_VERSION = 14;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2312,6 +2319,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { jazzVoicingLevel: 1, ...out.practice };
     }
     version = 13;
+  }
+  if (version < 14) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { jazzProgressionLevel: 1, ...out.practice };
+    }
+    version = 14;
   }
   out.schemaVersion = version;
   return out;

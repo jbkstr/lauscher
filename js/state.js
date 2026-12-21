@@ -50,6 +50,7 @@ class AppState {
       phraseErrorLevel: 1,
       phraseFeatureLevel: 1,
       jazzVoicingLevel: 1,
+      jazzProgressionLevel: 1,
       voiceListeningLevel: 1,
       cadenceDictationLevel: 1,
       rhythmMeterDifficulty: 1,
@@ -438,7 +439,7 @@ class AppState {
         ? `${tr("Kadenzen", "Cadences")}${minorTag} • ${diffText} • ${posShort}`
         : `${posShort} • ${diffText}${minorTag}`;
     }
-    if (isPhraseListeningMode(this.settings.mode) || this.settings.mode === "jazz-voicings" || this.settings.mode === "cadence-dictation") {
+    if (isPhraseListeningMode(this.settings.mode) || this.settings.mode === "jazz-voicings" || this.settings.mode === "jazz-progressions" || this.settings.mode === "cadence-dictation") {
       return getLocalizedMixModeLabel(this.settings.mode) + " · " + tf("Stufe {lvl}", "Level {lvl}", { lvl: getExerciseModeCurrentLevel(this.settings.mode, this.settings) });
     }
     if (this.settings.mode === "melody") {

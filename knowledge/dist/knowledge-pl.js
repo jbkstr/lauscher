@@ -2758,6 +2758,27 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <p>That diminished fifth is what makes the half-diminished chord stand out.</p>
         </div>
         <p>For more practice with maj9, 7♭9 and 7♯9, try level 4 of “Chords (Simultaneous)”.</p>
+      </div>`},{"id":"art-jazz-progressions","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4\"/></svg>","badgeClass":"badge-sage","title":"Hearing jazz progressions","subtitle":"From ii–V–I to turnarounds and tritone substitution","tag":"Jazz harmony","render":() => `
+      <div class="article-body">
+        <h2>Two paths to C major</h2>
+        <p class="article-lead">Follow the bass. Does it start on D or F? Both progressions lead through G7 back to the tonic Cmaj7. These examples start right away. In the exercise you hear the tonic first for orientation.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 is built on the second degree. We call ii7–V7–Imaj7 a ii–V–I for short. The F in Dm7 stays in G7 and then drops a semitone to E. In the second example the bass starts on the fourth degree.</p>
+        </div>
+        <h3>In minor</h3>
+        <p>Above D you now hear F, A♭ and C. The diminished fifth A♭ turns Dm7 into a half-diminished chord (iiø7). Compare it with Fm7 (iv7). Here G7 resolves to a plain C minor triad.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>A turnaround leads back to the start</h3>
+        <p>Play the progression twice in a row. The open ending on G7 pulls back to Cmaj7. In the second example the third of Am7 rises from C to C♯. This turns vi7 into the secondary dominant A7 (VI7), leading to Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Tritone substitution</h3>
+        <p>Replace G7 with D♭7 (♭II7). Their roots G and D♭ are a tritone apart. Both guide tones of G7, B and F, still sound. In D♭7 we spell B as C♭. The third and seventh swap roles. The bass moves down two semitones from D through D♭ to C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

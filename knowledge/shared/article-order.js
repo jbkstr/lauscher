@@ -13,6 +13,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-musical-genres",
   "art-4chords",
   "art-jazz-voicings",
+  "art-jazz-progressions",
   "art-nashville-number-system",
   "art-gravity",
   "art-minor-plagal",

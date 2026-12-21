@@ -93,6 +93,10 @@ const SUITES = {
     title: "Mehrstimmige Diktate – Zeitachse, Stimmenwechsel und Außenstimmen (C4/C5)",
     files: ["js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/exercises.js", "audio.js"]
   },
+  "jazz-progressions": {
+    title: "Jazzverbindungen, Stimmführung und Eingabe",
+    files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "audio.js"]
+  },
   "jazz-voicings": {
     title: "Jazz-Voicings, Akkordtöne und Hörvergleich",
     files: ["js/jazz-harmony.js", "js/jazz-voicings.js", "js/voice-dictation.js", "js/notation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "audio.js"]

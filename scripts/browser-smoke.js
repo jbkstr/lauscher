@@ -268,6 +268,12 @@
       w.finishTwoVoiceDictation(ex, false);
       return true;
     }
+    if (ex.type === "jazz-progressions") {
+      ex.draft = ex.degrees.slice();
+      ex.draft[ex.activePos] = ex.pool.find(d => d !== ex.degrees[ex.activePos]);
+      w.finishJazzProgression(ex);
+      return true;
+    }
     if (ex.isCadenceDictation) {
       const pool = w.getCadenceDictationPool(ex.level, ex.tonality);
       for (let i = 0; i < ex.length; i++) {

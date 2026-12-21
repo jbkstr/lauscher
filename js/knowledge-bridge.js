@@ -39,6 +39,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-musical-form": "melody",
   "art-4chords": "cadence",
   "art-jazz-voicings": { category: "chords", sectionId: "jazz-voicings" },
+  "art-jazz-progressions": { category: "cadence", sectionId: "jazz-progressions" },
   "art-minor-plagal": "cadence",
   "art-nashville-number-system": "cadence",
   "art-gravity": "solfege",
@@ -435,7 +436,7 @@ function resolveTrainEarTarget(target) {
 }
 
 function getTrainEarTargetLabel(categoryKey, sectionId = null) {
-  if (sectionId === "jazz-voicings") return getLocalizedMixModeLabel(sectionId);
+  if (sectionId === "jazz-voicings" || sectionId === "jazz-progressions") return getLocalizedMixModeLabel(sectionId);
   if (sectionId === "intonation") {
     return tr("Intonations-Trainer (zu hoch / zu tief)", "Intonation Trainer (too high / too low)", {
       fr: "Entraîneur d’intonation (trop haut / trop bas)",

@@ -211,6 +211,19 @@ module.exports = (t) => {
         },
       };
     }
+    if (type === "jazz-progressions") {
+      return {
+        name: type,
+        async correct() {
+          for (let i = 0; i < ex.fields; i++) sb.enterJazzProgressionChord(ex, ex.degrees[ex.activePos]);
+          sb.finishJazzProgression(ex);
+        },
+        async wrong() {
+          for (let i = 0; i < ex.fields; i++) sb.enterJazzProgressionChord(ex, ex.pool.find(d => d !== ex.degrees[ex.activePos]));
+          sb.finishJazzProgression(ex);
+        }
+      };
+    }
     if (ex.isCadenceDictation) {
       return {
         name: type,

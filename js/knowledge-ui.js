@@ -400,6 +400,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
     ids: [
       "art-4chords",
       "art-jazz-voicings",
+      "art-jazz-progressions",
       "art-gravity",
       "art-minor-plagal",
       "art-modes-colors",
@@ -3160,6 +3161,10 @@ function bindKnowledgeAudioButtons(rootEl) {
         audioEngine.playStep(chordNotes, 1.55, bassNote, "cadence", { atTime: baseAt, legato: "chord" });
       }
     });
+  });
+
+  rootEl.querySelectorAll("[data-play-jazz-progression]").forEach(btn => {
+    btn.addEventListener("click", () => playJazzExample(btn.dataset.playJazzProgression));
   });
 
   rootEl.querySelectorAll("[data-play-chord-seq]").forEach(btn => {

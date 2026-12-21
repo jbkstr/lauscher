@@ -5759,3 +5759,67 @@
     height: 28px;
   }
 }
+
+/* Jazzverbindungen · Positionswahl wie im Akkordfolgen-Diktat */
+.jazz-entry {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.jazz-entry .cd-nav-bar .cd-soft-btn {
+  flex: 1 1 0;
+  white-space: normal;
+  padding-inline: 3px;
+  gap: 0.3em;
+}
+#viewExercise #degreeButtonsGrid.entry-grid.cadence-dict-grid .jazz-entry button,
+#viewExercise #barsGrid .jazz-positions button,
+#viewExercise:has(.jazz-positions) #tonicRefRow .tonic-btn {
+  min-height: 44px;
+}
+#viewExercise #degreeButtonsGrid .jazz-entry .cd-segment-btn {
+  padding-inline: 1px;
+  font-size: 0.84rem;
+}
+.jazz-positions .cd-pos-card:disabled {
+  cursor: default;
+}
+.jazz-positions .cd-pos-card.is-playing {
+  outline: 2px solid var(--sage-strong);
+}
+.jazz-positions .cd-pos-card.is-selected .cd-pos-num {
+  text-decoration: underline;
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #viewExercise > .bottom-dock:has(.jazz-entry) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    gap: 2px;
+    padding-block: 0;
+  }
+  #viewExercise .bottom-dock:has(.jazz-entry) > #degreeButtonsGrid {
+    grid-column: 1 / -1;
+    padding-block: 0;
+  }
+  #viewExercise .bottom-dock:has(.jazz-entry) .input-prompt {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #viewExercise .bottom-dock:has(.jazz-entry) .input-header {
+    padding: 0;
+  }
+  #viewExercise .jazz-entry {
+    gap: 2px;
+  }
+  #viewExercise:has(.jazz-positions) #stageMainText {
+    font-size: 0.88rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

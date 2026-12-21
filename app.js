@@ -677,6 +677,12 @@ document.addEventListener("DOMContentLoaded", () => {
       skipNotationNote();
       return;
     }
+    if (state.currentExercise?.type === "jazz-progressions") {
+      const ex = state.currentExercise;
+      if (ex.entryResult) advanceJazzProgression(ex);
+      else finishJazzProgression(ex, true);
+      return;
+    }
     if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
       skipCadenceDictation();
       return;
@@ -701,6 +707,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("repeatToneBtn")?.addEventListener("click", () => {
     if (isSingMatchMode(state.settings.mode)) {
       playSingMatchTargetReveal();
+      return;
+    }
+    if (state.currentExercise?.type === "jazz-progressions") {
+      const ex = state.currentExercise;
+      playJazzProgression(ex, "single");
       return;
     }
     if (state.settings.mode === "voice-listening" && state.currentExercise?.type === "voice-listening") {
