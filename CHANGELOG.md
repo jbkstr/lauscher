@@ -12,6 +12,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Replaced the system select in the "Reset progress" window with the app's own dropdown for choosing a single level, including keyboard control; Escape and Back close the open list first.
 
 **Fixed**
+- Fixed small text layout issues in exercises on narrow phones: the cadence ending "… → V" no longer wraps in Urdu, Arabic interval names in Sing Intervals are no longer clipped, and accented mode names such as "Éolien" stay inside their tiles.
 - The binary form example in the "Musical Form" article now closes on the tonic instead of ending on an open dominant.
 - Fixed overlapping buttons below the staff in Jazz Phrases on narrow phones: the "Isolate melody" button no longer covers the bar buttons, and the buttons shown after solving stay within the row.
 

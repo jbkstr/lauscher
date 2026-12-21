@@ -5731,7 +5731,8 @@
     min-width: 0;
   }
 }
-:root:lang(ur) #centralStageCard.is-sing-match #stageMainText {
+/* Hamza, Punkte und Unterlängen brauchen mehr Zeilenhöhe, sonst schneidet die Bühne sie ab */
+:root:is(:lang(ar), :lang(ur)) #centralStageCard.is-sing-match #stageMainText {
   line-height: 1.5;
 }
 @media (orientation: landscape) and (max-height: 320px) {
