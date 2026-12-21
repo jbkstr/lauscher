@@ -8,15 +8,16 @@
 #   scripts/samples.sh pull --if-missing  nur, falls Sample-Bundles fehlen (z. B. frischer Worktree)
 #   scripts/samples.sh push ["Nachricht"] geänderte Samples ins private Repo übertragen, committen und pushen
 #
-# Ort der lokalen Kopie: $LAUSCHER_SAMPLES_DIR, sonst ~/Documents/GitHub/lauscher-samples, sonst
-# ../lauscher-samples neben diesem Checkout (Cloud-Sitzung). Fehlt sie überall, wird sie geklont.
+# Ort der lokalen Kopie: $LAUSCHER_SAMPLES_DIR, sonst ein Checkout „lauscher-samples“ direkt neben diesem Repo
+# (z. B. Claude-Code-Cloud-Sitzung mit beiden Repos), sonst ~/Documents/GitHub/lauscher-samples (wird bei Bedarf geklont).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-SAMPLES_REPO="${LAUSCHER_SAMPLES_DIR:-$HOME/Documents/GitHub/lauscher-samples}"
-if [ -z "${LAUSCHER_SAMPLES_DIR:-}" ] && [ ! -d "$SAMPLES_REPO/.git" ] && [ -d "$REPO_ROOT/../lauscher-samples/.git" ]; then
-  SAMPLES_REPO="$(cd "$REPO_ROOT/../lauscher-samples" && pwd)"
+SAMPLES_REPO="${LAUSCHER_SAMPLES_DIR:-}"
+if [ -z "$SAMPLES_REPO" ]; then
+  SAMPLES_REPO="$(dirname "$REPO_ROOT")/lauscher-samples"
+  [ -d "$SAMPLES_REPO/.git" ] || SAMPLES_REPO="$HOME/Documents/GitHub/lauscher-samples"
 fi
 INSTRUMENTS=(bass brass guitar percussion piano strings voice)
 
@@ -24,9 +25,13 @@ ensure_clone() {
   if [ ! -d "$SAMPLES_REPO/.git" ]; then
     echo "→ Klone jbkstr/lauscher-samples nach $SAMPLES_REPO"
     mkdir -p "$(dirname "$SAMPLES_REPO")"
-    # In Cloud-Sitzungen ist `gh repo clone` gesperrt, git selbst hat dort aber Zugriff.
-    gh repo clone jbkstr/lauscher-samples "$SAMPLES_REPO" -- -q 2>/dev/null \
-      || git clone -q https://github.com/jbkstr/lauscher-samples "$SAMPLES_REPO"
+    # gh braucht die GraphQL-API; wo sie gesperrt ist (Cloud-Sitzung), klont git direkt.
+    if ! gh repo clone jbkstr/lauscher-samples "$SAMPLES_REPO" -- -q 2>/dev/null &&
+       ! GIT_TERMINAL_PROMPT=0 git clone -q https://github.com/jbkstr/lauscher-samples.git "$SAMPLES_REPO"; then
+      echo "✗ Kein Zugriff auf das private Repo jbkstr/lauscher-samples." >&2
+      echo "  Lokal: gh auth login. Cloud-Sitzung: Repo lauscher-samples beim Start zusätzlich auswählen." >&2
+      exit 1
+    fi
   fi
 }
 
@@ -37,21 +42,15 @@ update_clone() {
   fi
 }
 
-# Spiegelt Ordner $1 nach $2 und entfernt dort überzählige Dateien. Ohne rsync per cp,
-# der alte Stand weicht erst nach vollständiger Kopie.
+# Ordner spiegeln; ohne rsync (schlanke Linux-Umgebungen) per Löschen + Kopieren.
 mirror_dir() {
   if command -v rsync >/dev/null 2>&1; then
     rsync -a --delete "$1/" "$2/"
-    return
+  else
+    [ -d "$1" ] || { echo "✗ Ordner fehlt: $1" >&2; exit 1; }
+    rm -rf "$2"
+    cp -Rp "$1" "$2"
   fi
-  local tmp="$2.tmp-$$"
-  rm -rf "$tmp"
-  if ! cp -Rp "$1" "$tmp"; then
-    rm -rf "$tmp"
-    return 1
-  fi
-  rm -rf "$2"
-  mv "$tmp" "$2"
 }
 
 bundles_missing() {
