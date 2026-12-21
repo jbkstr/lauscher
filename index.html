@@ -506,7 +506,8 @@
             <input id="categoryProgressResetModeOne" type="radio" name="categoryProgressResetMode" value="one" checked>
             <span data-i18n="category.progressResetSingle">Einzelne Stufe</span>
           </label>
-          <select id="categoryProgressResetSelect" class="category-progress-reset-select" aria-label="Geübte Stufe auswählen" data-i18n-aria="category.progressResetSelectAria"></select>
+          <div id="categoryProgressResetDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host category-progress-reset-dropdown"></div>
+          <select id="categoryProgressResetSelect" class="hidden" aria-hidden="true" tabindex="-1" aria-label="Geübte Stufe auswählen" data-i18n-aria="category.progressResetSelectAria"></select>
           <label id="categoryProgressResetAllLabel" class="category-progress-reset-radio">
             <input id="categoryProgressResetModeAll" type="radio" name="categoryProgressResetMode" value="all">
             <span id="categoryProgressResetAllText"></span>

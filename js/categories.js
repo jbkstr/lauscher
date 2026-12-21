@@ -949,6 +949,7 @@ function closeCategoryProgressResetPopover(options = {}) {
   const pop = document.getElementById("categoryProgressResetPopover");
   const btn = document.getElementById("categoryProgressResetBtn");
   const wasOpen = Boolean(pop && !pop.classList.contains("hidden"));
+  closeCategoryProgressResetDropdown();
   if (pop) pop.classList.add("hidden");
   if (btn) {
     btn.classList.remove("chip-open");
@@ -960,15 +961,51 @@ function closeCategoryProgressResetPopover(options = {}) {
   }
 }
 
+const CATEGORY_PROGRESS_RESET_DROPDOWN_KEY = "category-progress-reset";
+
+// Stufen-Auswahl im App-Stil; das versteckte <select> bleibt die Quelle für den gewählten Wert
+function renderCategoryProgressResetDropdown() {
+  if (typeof document === "undefined" || typeof renderProfileSingleDropdown !== "function") return;
+  const host = document.getElementById("categoryProgressResetDropdown");
+  const select = document.getElementById("categoryProgressResetSelect");
+  if (!host || !select) return;
+  const options = Array.from(select.options || []).map(opt => ({ key: opt.value, label: opt.textContent }));
+  renderProfileSingleDropdown({
+    containerEl: host,
+    key: CATEGORY_PROGRESS_RESET_DROPDOWN_KEY,
+    options,
+    selectedKey: select.value,
+    onToggle: () => renderCategoryProgressResetDropdown(),
+    onSelect: (nextKey) => {
+      select.value = nextKey;
+      renderCategoryProgressResetDropdown();
+      select.dispatchEvent(new Event("change"));
+    }
+  });
+  const name = select.getAttribute("aria-label") || "";
+  const chosen = options.find(opt => opt.key === select.value);
+  host.querySelector(".multi-dropdown-trigger")?.setAttribute("aria-label", chosen ? `${name}: ${chosen.label}` : name);
+  host.querySelector(".multi-dropdown-menu")?.setAttribute("aria-label", name);
+}
+
+// Schließt nur die offene Stufen-Liste, das Fenster selbst bleibt stehen (true = es war eine offen)
+function closeCategoryProgressResetDropdown() {
+  if (typeof _openProfileDropdownKey === "undefined" || _openProfileDropdownKey !== CATEGORY_PROGRESS_RESET_DROPDOWN_KEY) return false;
+  _openProfileDropdownKey = null;
+  renderCategoryProgressResetDropdown();
+  return true;
+}
+
 function updateCategoryProgressResetActionLabel(model) {
   if (typeof document === "undefined" || !model) return;
   const modeAll = document.getElementById("categoryProgressResetModeAll");
   const select = document.getElementById("categoryProgressResetSelect");
+  const dropdown = document.getElementById("categoryProgressResetDropdown");
   const applyLabel = document.getElementById("categoryProgressResetApplyLabel");
   if (!applyLabel) return;
   const singleLevelOnly = model.totalCount <= 1;
   const isAll = !singleLevelOnly && Boolean(modeAll?.checked);
-  if (select) select.classList.toggle("hidden", singleLevelOnly || isAll);
+  if (dropdown) dropdown.classList.toggle("hidden", singleLevelOnly || isAll);
   if (singleLevelOnly) {
     applyLabel.textContent = tr("Fortschritt zurücksetzen", "Reset progress");
     return;
@@ -1014,6 +1051,7 @@ function renderCategoryProgressResetPopover(model) {
       ? prevValue
       : (model.practicedItems[0]?.key || "");
     select.value = nextValue;
+    renderCategoryProgressResetDropdown();
   }
   if (singleLevelOnly && modeOne) modeOne.checked = true;
   if (modeAll && singleLevelOnly) modeAll.checked = false;

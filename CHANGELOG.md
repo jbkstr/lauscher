@@ -7,6 +7,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - Added an "Enharmonics" knowledge article in all ten languages on note spelling, listening examples with one key in two contexts, enharmonic keys and the difference in just intonation.
 
+**Improved**
+- Replaced the system select in the "Reset progress" window with the app's own dropdown for choosing a single level, including keyboard control; Escape and Back close the open list first.
+
 ## 0.58.0-beta (Build 77) – 2026-12-21
 
 **Added**

@@ -1486,6 +1486,8 @@ function bindProfileDropdownOutsideCloser() {
         if (typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
       } else if (prevKey === "settings-midi-device") {
         if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
+      } else if (prevKey === "category-progress-reset") {
+        if (typeof renderCategoryProgressResetDropdown === "function") renderCategoryProgressResetDropdown();
       } else {
         renderProfileAccountView();
       }

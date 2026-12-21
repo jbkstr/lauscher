@@ -239,23 +239,39 @@
   cursor: pointer;
 }
 
-.category-progress-reset-select {
-  display: block;
+/* Liste liegt über dem Fenster-Inhalt, damit der Knopf darunter beim Öffnen nicht springt */
+.category-progress-reset-dropdown {
   margin-block: 0 6px;
   margin-inline: 27px 0;
-  width: calc(100% - 27px);
+}
+
+.category-progress-reset-dropdown.hidden {
+  display: none;
+}
+
+.category-progress-reset-dropdown .multi-dropdown-trigger {
   min-height: 44px;
-  padding: 0 10px;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--raccoon-dark);
-  background-color: var(--bg-base);
-  border: 1px solid var(--border-soft);
-  border-radius: 10px;
-  cursor: pointer;
-  box-sizing: border-box;
+  font-size: 0.9375rem;
+}
+
+.category-progress-reset-dropdown .multi-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  z-index: 1;
+}
+
+/* Handy-Querformat: Liste endet vor dem unteren Bildschirmrand und scrollt innen */
+@media (max-height: 500px) {
+  .mix-single-dropdown-host.category-progress-reset-dropdown .multi-dropdown-menu {
+    max-height: max(92px, calc(100vh - 250px));
+    max-height: max(92px, calc(100dvh - 250px));
+  }
+}
+
+.category-progress-reset-dropdown .multi-dropdown-option {
+  min-height: 40px;
+  font-size: 0.875rem;
 }
 
 .category-progress-reset-note {

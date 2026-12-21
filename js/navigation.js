@@ -857,6 +857,8 @@ function initPillPopoverA11y() {
 
 // Escape: offene Pillen-Fenster & Dropdowns schließen; lag der Fokus im Fenster (oder auf der Pille), zurück auf die Pille
 function closeTransientPopoversFromKeyboard() {
+  // Offene Stufen-Liste im Fenster „Fortschritt zurücksetzen“ zuerst schließen
+  if (typeof closeCategoryProgressResetDropdown === "function" && closeCategoryProgressResetDropdown()) return;
   const open = PILL_POPOVER_PAIRS.find(([popId]) => isPillPopoverOpen(popId));
   const resetOpen = typeof isCategoryProgressResetOpen === "function" && isCategoryProgressResetOpen();
   const active = document.activeElement;
@@ -1229,6 +1231,7 @@ function handleNativeBackButton() {
     return true;
   }
 
+  if (typeof closeCategoryProgressResetDropdown === "function" && closeCategoryProgressResetDropdown()) return true;
   if (hasOpenTransientPopover()) {
     closeTransientPopovers();
     // „Zurück“ schließt auch die automatische Mitsing-Einführung
@@ -1858,6 +1861,7 @@ function handleIosEdgeBack() {
     return true;
   }
 
+  if (typeof closeCategoryProgressResetDropdown === "function" && closeCategoryProgressResetDropdown()) return true;
   if (hasOpenTransientPopover()) {
     closeTransientPopovers();
     // „Zurück“ schließt auch die automatische Mitsing-Einführung
