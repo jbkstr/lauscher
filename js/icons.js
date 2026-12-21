@@ -50,6 +50,7 @@ const LAUSCHER_ICON_PATHS = (() => {
 
   const p = {
     "play": '<path d="M6 4 20 12 6 20Z" fill="currentColor" stroke="none"/>',
+    "eighth-note": nh(9, 17.5, 1.4) + `<path d="M12 17V5c1 3 6 3.5 5 8" stroke-width="2.5"/>`,
     /* ---------- Kategorien (Was?) ---------- */
     "cat-intervals": nh(6.5, 18.5) + `<path d="M9 18V7.5"/>` + nh(16, 13.5) + `<path d="M18.5 13V3"/><path d="M9.6 16.4L13.4 14.6" stroke-dasharray=".01 2.9"/>`,
     "cat-chords": nh(10, 19.6, 0.95) + nh(10, 14.6, 0.95) + nh(10, 9.6, 0.95) + `<path d="M12.4 19.2V2.8"/>`,

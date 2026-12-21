@@ -81,10 +81,13 @@ function renderJazzTones(ex) {
   grid.className = `bars-grid cols-${tones.length}`;
   grid.innerHTML = tones.map((tone, i) => {
     const changed = ex.isSolved && chosen && chosen.tones[i].midi !== tone.midi;
-    const name = i === 0 || ex.isSolved ? jazzToneName(ex.targetVoicing, tone) : "♪";
-    const role = i === 0 || ex.isSolved ? jazzToneRole(tone.degree) : tf("Ton {n}", "Note {n}", { n: i + 1 });
+    const revealed = i === 0 || ex.isSolved;
+    const symbol = revealed
+      ? `<div class="bar-roman" dir="ltr">${escapeHtml(jazzToneName(ex.targetVoicing, tone))}</div>`
+      : getLauscherIconSVG("eighth-note", { className: "bar-roman", size: "1.1em" });
+    const role = revealed ? jazzToneRole(tone.degree) : tf("Ton {n}", "Note {n}", { n: i + 1 });
     return `<div class="bar-card${changed ? " bar-active" : ""}">
-      <div class="bar-roman" dir="ltr">${escapeHtml(name)}</div>
+      ${symbol}
       <span class="bar-label">${changed ? "✓ " : ""}${escapeHtml(role)}</span>
     </div>`;
   }).join("");
