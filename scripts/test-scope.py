@@ -64,6 +64,21 @@ def git(*args):
     return res.stdout
 
 
+def fetch_missing_origin_main():
+    """Holt origin/main einmalig nach, wenn der Klon nur den Arbeitsbranch enthält (Cloud-Sitzungen)."""
+    ref = "refs/remotes/origin/main"
+    if git("rev-parse", "--verify", "--quiet", ref):
+        return
+    print("origin/main fehlt in diesem Klon und wird einmalig nachgeladen …", file=sys.stderr)
+    try:
+        # Bewusst ohne --depth: Das würde einen vollständigen Klon nachträglich kürzen.
+        subprocess.run(["git", "fetch", "--quiet", "origin", f"+refs/heads/main:{ref}"], cwd=ROOT, check=True,
+                       timeout=120, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        sys.exit("origin/main konnte nicht nachgeladen werden. Netzwerk und GitHub-Zugriff prüfen "
+                 "oder die geänderten Pfade direkt angeben.")
+
+
 def changed_files(base):
     def checked(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
@@ -71,6 +86,8 @@ def changed_files(base):
     # Frische Klone (z. B. Cloud-Sitzungen) kennen main oft nur als origin/main.
     if base == "main" and not git("rev-parse", "--verify", "--quiet", "refs/heads/main"):
         base = "origin/main"
+    if base == "origin/main":
+        fetch_missing_origin_main()
     try:
         merge_base = checked("merge-base", "--", base, "HEAD").strip()
         paths = checked("diff", "--name-only", "-z", merge_base, "--")
