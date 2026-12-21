@@ -2788,45 +2788,45 @@ const KNOWLEDGE_ARTICLES_AR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button class="btn-tool" data-open-tuner>افتح الموالف →</button>
         </div>
       </div>
-    `},{"id":"art-jazz-voicings","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 19h18M3 12h18M3 5h18\"/><circle cx=\"7\" cy=\"19\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"5\" r=\"2\" fill=\"currentColor\"/></svg>","badgeClass":"badge-peach","title":"Hearing jazz voicings","subtitle":"How the third and seventh shape the sound and when the fifth matters","tag":"Jazz harmony","render":() => `
+    `},{"id":"art-jazz-voicings","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 19h18M3 12h18M3 5h18\"/><circle cx=\"7\" cy=\"19\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"5\" r=\"2\" fill=\"currentColor\"/></svg>","badgeClass":"badge-peach","title":"سماع توزيعات الجاز","subtitle":"كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق","tag":"هارمونية الجاز","render":() => `
       <div class="article-body">
-        <h2>One chord, two voicings</h2>
-        <p class="article-lead">A voicing is the way chord tones are distributed among the voices. Listen to C7 twice. The root C stays in the bass. Which note moves up?</p>
+        <h2>تآلف واحد، توزيعان</h2>
+        <p class="article-lead">التوزيع (Voicing) هو الطريقة التي تتوزّع بها نغمات التآلف بين الأصوات. استمع إلى C7 مرتين. تبقى النغمة الأساسية C في الباص. أي نغمة تصعد إلى الأعلى؟</p>
         <div class="article-highlight-box">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Close C7</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Open C7</button>
-          <p>The third, E, jumps up an octave. The minor seventh now lies below the third. This note is called B♭ in international notation and B in German notation.</p>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 ضيّق</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 واسع</button>
+          <p>تقفز الثالثة E أوكتافًا إلى الأعلى. والآن تقع السابعة الصغيرة تحت الثالثة. تُسمّى هذه النغمة B♭ في التدوين الدولي وB في التدوين الألماني.</p>
         </div>
-        <h3>What you can leave out</h3>
-        <p>Both examples omit the fifth, G. Above C, the major third and minor seventh already identify C7. Raise the seventh by a semitone to get Cmaj7. Add D, the major ninth, to make Cmaj9.</p>
-        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 without the fifth</button>
-        <h3>When one semitone matters</h3>
-        <p>The next two chords share the same root, minor third and minor seventh. Listen for the fifth, G, among the other notes. In the second example it drops a semitone.</p>
+        <h3>ما يمكنك الاستغناء عنه</h3>
+        <p>يستغني كلا المثالين عن الخامسة G. فوق C، تكفي الثالثة الكبيرة والسابعة الصغيرة لتمييز C7. ارفع السابعة نصف نغمة لتحصل على Cmaj7. وأضِف التاسعة الكبيرة D لتصنع Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 بدون الخامسة</button>
+        <h3>عندما يحسم نصف نغمة الفارق</h3>
+        <p>يشترك التآلفان التاليان في النغمة الأساسية نفسها والثالثة الصغيرة والسابعة الصغيرة. تتبّع الخامسة G بين النغمات الأخرى. في المثال الثاني تهبط بمقدار نصف نغمة.</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
-          <p>That diminished fifth is what makes the half-diminished chord stand out.</p>
+          <p>تلك الخامسة الناقصة هي ما يجعل التآلف نصف الناقص مسموعًا بوضوح.</p>
         </div>
-        <p>For more practice with maj9, 7♭9 and 7♯9, try level 4 of “Chords (Simultaneous)”.</p>
-      </div>`},{"id":"art-jazz-progressions","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4\"/></svg>","badgeClass":"badge-sage","title":"Hearing jazz progressions","subtitle":"From ii–V–I to turnarounds and tritone substitution","tag":"Jazz harmony","render":() => `
+        <p>وللمزيد من التمرّن على maj9 و7♭9 و7♯9، جرّب المستوى 4 في «التآلفات (متزامنة)».</p>
+      </div>`},{"id":"art-jazz-progressions","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4\"/></svg>","badgeClass":"badge-sage","title":"سماع تتابعات الجاز","subtitle":"من ii–V–I إلى التتابعات الختامية (turnarounds) واستبدال الترايتون","tag":"هارمونية الجاز","render":() => `
       <div class="article-body">
-        <h2>Two paths to C major</h2>
-        <p class="article-lead">Follow the bass. Does it start on D or F? Both progressions lead through G7 back to the tonic Cmaj7. These examples start right away. In the exercise you hear the tonic first for orientation.</p>
+        <h2>طريقان إلى دو الكبير</h2>
+        <p class="article-lead">تتبّع صوت الباس. هل يبدأ على D أم على F؟ كلا التتابعين يمرّ عبر G7 ليعود إلى درجة القرار Cmaj7. تبدأ هذه الأمثلة فوراً، أما في التمرين فتسمع درجة القرار أولاً لتحديد الاتجاه.</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
           <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
-          <p>Dm7 is built on the second degree. We call ii7–V7–Imaj7 a ii–V–I for short. The F in Dm7 stays in G7 and then drops a semitone to E. In the second example the bass starts on the fourth degree.</p>
+          <p>يُبنى Dm7 على الدرجة الثانية. ونسمّي التتابع ii7–V7–Imaj7 اختصاراً ii–V–I. تبقى نغمة F من Dm7 حاضرة في G7 ثم تهبط نصف درجة إلى E. في المثال الثاني يبدأ الباس على الدرجة الرابعة.</p>
         </div>
-        <h3>In minor</h3>
-        <p>Above D you now hear F, A♭ and C. The diminished fifth A♭ turns Dm7 into a half-diminished chord (iiø7). Compare it with Fm7 (iv7). Here G7 resolves to a plain C minor triad.</p>
+        <h3>في الصغير</h3>
+        <p>فوق D تسمع الآن F وA♭ وC. الخامسة الناقصة A♭ تحوّل Dm7 إلى تآلف نصف ناقص (iiø7). قارنه مع Fm7 (iv7). هنا يستقرّ G7 على ثلاثي دو الصغير البسيط.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
-        <h3>A turnaround leads back to the start</h3>
-        <p>Play the progression twice in a row. The open ending on G7 pulls back to Cmaj7. In the second example the third of Am7 rises from C to C♯. This turns vi7 into the secondary dominant A7 (VI7), leading to Dm7.</p>
+        <h3>التتابع الختامي (turnaround) يعيدك إلى البداية</h3>
+        <p>استمع إلى التتابع مرتين متتاليتين. النهاية المفتوحة على G7 تجذبك مجدداً نحو Cmaj7. في المثال الثاني ترتفع ثالثة Am7 من C إلى C♯، فيتحول vi7 إلى مسيطرة ثانوية A7 (VI7) تقود إلى Dm7.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
-        <h3>Tritone substitution</h3>
-        <p>Replace G7 with D♭7 (♭II7). Their roots G and D♭ are a tritone apart. Both guide tones of G7, B and F, still sound. In D♭7 we spell B as C♭. The third and seventh swap roles. The bass moves down two semitones from D through D♭ to C.</p>
+        <h3>استبدال الترايتون</h3>
+        <p>استبدل G7 بـ D♭7 (♭II7). يفصل بين أساسيْهما G وD♭ بُعد ترايتون. ولا تزال نغمتا التوجيه في G7، وهما B وF، مسموعتين في الصوت. في D♭7 نكتب B بصيغة C♭، وتتبادل الثالثة والسابعة أدوارهما. يهبط الباس نصفي درجة من D مروراً بـ D♭ إلى C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`}];

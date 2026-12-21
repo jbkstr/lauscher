@@ -5,9 +5,42 @@ registerArticle({
   id: "art-jazz-progressions",
   icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4"/></svg>',
   badgeClass: "badge-sage",
-  title: text({de: "Jazzverbindungen hören", en: "Hearing jazz progressions"}),
-  subtitle: text({de: "Vom ii–V–I zum Turnaround und zur Tritonussubstitution", en: "From ii–V–I to turnarounds and tritone substitution"}),
-  tag: text({de: "Jazzharmonik", en: "Jazz harmony"}),
+  title: text({
+    "de": "Jazzverbindungen hören",
+    "en": "Hearing jazz progressions",
+    "fr": "Entendre les progressions jazz",
+    "es": "Escuchar progresiones de jazz",
+    "it": "Ascoltare le progressioni jazz",
+    "pl": "Słyszenie progresji jazzowych",
+    "tr": "Caz akor yürüyüşlerini duymak",
+    "uk": "Слухання джазових послідовностей",
+    "ur": "جاز پروگریشنز سننا",
+    "ar": "سماع تتابعات الجاز"
+  }),
+  subtitle: text({
+    "de": "Vom ii–V–I zum Turnaround und zur Tritonussubstitution",
+    "en": "From ii–V–I to turnarounds and tritone substitution",
+    "fr": "Du ii–V–I aux turnarounds et à la substitution tritonique",
+    "es": "Del ii–V–I a los turnarounds y la sustitución de tritono",
+    "it": "Dal ii–V–I ai turnaround e alla sostituzione di tritono",
+    "pl": "Od ii–V–I do turnaroundów i substytucji trytonowej",
+    "tr": "ii–V–I'dan turnaround'lara ve triton ikamesine",
+    "uk": "Від ii–V–I до зворотів turnaround і тритонової заміни",
+    "ur": "ii–V–I سے ٹرن اراؤنڈز اور ٹرائٹون متبادل تک",
+    "ar": "من ii–V–I إلى التتابعات الختامية (turnarounds) واستبدال الترايتون"
+  }),
+  tag: text({
+    "de": "Jazzharmonik",
+    "en": "Jazz harmony",
+    "fr": "Harmonie jazz",
+    "es": "Armonía de jazz",
+    "it": "Armonia jazz",
+    "pl": "Harmonia jazzowa",
+    "tr": "Caz armonisi",
+    "uk": "Джазова гармонія",
+    "ur": "جاز ہارمنی",
+    "ar": "هارمونية الجاز"
+  }),
   render: articleBody(html({
     de: `
       <div class="article-body">
@@ -50,6 +83,182 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritone substitution</h3>
         <p>Replace G7 with D♭7 (♭II7). Their roots G and D♭ are a tritone apart. Both guide tones of G7, B and F, still sound. In D♭7 we spell B as C♭. The third and seventh swap roles. The bass moves down two semitones from D through D♭ to C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    fr: `
+      <div class="article-body">
+        <h2>Deux chemins vers do majeur</h2>
+        <p class="article-lead">Suis la basse. Commence-t-elle par D ou par F ? Les deux progressions passent par G7 pour revenir à la tonique Cmaj7. Ces exemples démarrent tout de suite. Dans l'exercice, tu entends d'abord la tonique pour te repérer.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 est construit sur le deuxième degré. On appelle ii7–V7–Imaj7 un ii–V–I en abrégé. Le F de Dm7 reste dans G7, puis descend d'un demi-ton vers E. Dans le deuxième exemple, la basse commence sur le quatrième degré.</p>
+        </div>
+        <h3>En mineur</h3>
+        <p>Au-dessus de D, tu entends maintenant F, A♭ et C. La quinte diminuée A♭ transforme Dm7 en accord demi-diminué (iiø7). Compare-le avec Fm7 (iv7). Ici, G7 se résout sur une simple triade de do mineur.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>Un turnaround ramène au début</h3>
+        <p>Écoute la progression deux fois de suite. La fin ouverte sur G7 attire de nouveau vers Cmaj7. Dans le deuxième exemple, la tierce de Am7 monte de C à C♯. Cela transforme vi7 en dominante secondaire A7 (VI7), qui mène vers Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Substitution tritonique</h3>
+        <p>Remplace G7 par D♭7 (♭II7). Leurs fondamentales G et D♭ sont séparées par un triton. Les deux notes guides de G7, B et F, continuent de sonner. Dans D♭7, B s'écrit C♭. La tierce et la septième échangent leurs rôles. La basse descend de deux demi-tons, de D à C en passant par D♭.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    es: `
+      <div class="article-body">
+        <h2>Dos caminos hacia Do mayor</h2>
+        <p class="article-lead">Sigue el bajo. ¿Empieza en D o en F? Ambas progresiones pasan por G7 y vuelven a la tónica Cmaj7. Estos ejemplos suenan directamente. En el ejercicio oyes primero la tónica para orientarte.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 se construye sobre el segundo grado. Llamamos ii7–V7–Imaj7 simplemente ii–V–I. El F de Dm7 se mantiene en G7 y luego baja un semitono hasta E. En el segundo ejemplo, el bajo empieza en el cuarto grado.</p>
+        </div>
+        <h3>En menor</h3>
+        <p>Sobre D ahora oyes F, A♭ y C. La quinta disminuida A♭ convierte Dm7 en un acorde semidisminuido (iiø7). Compáralo con Fm7 (iv7). Aquí G7 resuelve en una tríada simple de Do menor.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>Un turnaround te lleva de vuelta al principio</h3>
+        <p>Escucha la progresión dos veces seguidas. El final abierto en G7 vuelve a tirar hacia Cmaj7. En el segundo ejemplo, la tercera de Am7 sube de C a C♯. Así vi7 se convierte en la dominante secundaria A7 (VI7), que empuja hacia Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Sustitución de tritono</h3>
+        <p>Sustituye G7 por D♭7 (♭II7). Sus fundamentales G y D♭ están separadas por un tritono. Las dos notas guía de G7, B y F, siguen sonando. En D♭7 escribimos B como C♭. La tercera y la séptima intercambian sus papeles. El bajo desciende dos semitonos desde D pasando por D♭ hasta C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    it: `
+      <div class="article-body">
+        <h2>Due strade verso Do maggiore</h2>
+        <p class="article-lead">Segui il basso. Parte da D o da F? Entrambe le progressioni passano per G7 e tornano alla tonica Cmaj7. Questi esempi partono subito. Nell'esercizio senti prima la tonica per orientarti.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 si trova sul secondo grado. Chiamiamo ii7–V7–Imaj7 in breve ii–V–I. Il F di Dm7 resta in G7 e poi scende di un semitono fino a E. Nel secondo esempio il basso parte dal quarto grado.</p>
+        </div>
+        <h3>In minore</h3>
+        <p>Sopra D ora senti F, A♭ e C. La quinta diminuita A♭ trasforma Dm7 in un accordo semidiminuito (iiø7). Confrontalo con Fm7 (iv7). Qui G7 risolve su una semplice triade di Do minore.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>Un turnaround riporta all'inizio</h3>
+        <p>Ascolta la progressione due volte di fila. Il finale aperto su G7 richiama di nuovo verso Cmaj7. Nel secondo esempio la terza di Am7 sale da C a C♯. Così vi7 diventa la dominante secondaria A7 (VI7), che spinge verso Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Sostituzione di tritono</h3>
+        <p>Sostituisci G7 con D♭7 (♭II7). Le loro fondamentali G e D♭ distano un tritono. Entrambe le note guida di G7, B e F, continuano a suonare. In D♭7 scriviamo B come C♭. Terza e settima si scambiano i ruoli. Il basso scende di due semitoni da D passando per D♭ fino a C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    pl: `
+      <div class="article-body">
+        <h2>Dwie drogi do C-dur</h2>
+        <p class="article-lead">Śledź linię basu. Zaczyna się od D czy od F? Oba połączenia prowadzą przez G7 z powrotem do toniki Cmaj7. Te przykłady słyszysz od razu. W ćwiczeniu najpierw zabrzmi tonika dla orientacji.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 leży na drugim stopniu. Połączenie ii7–V7–Imaj7 nazywamy w skrócie ii–V–I. Dźwięk F z Dm7 zostaje w G7, a potem opada o półton na E. W drugim przykładzie bas startuje na czwartym stopniu.</p>
+        </div>
+        <h3>W moll</h3>
+        <p>Nad dźwiękiem D słyszysz teraz F, A♭ i C. Kwinta zmniejszona A♭ zamienia Dm7 w akord półzmniejszony (iiø7). Porównaj go z Fm7 (iv7). Tutaj G7 rozwiązuje się na zwykły trójdźwięk c-moll.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>Turnaround prowadzi z powrotem na początek</h3>
+        <p>Posłuchaj tej progresji dwa razy z rzędu. Otwarte zakończenie na G7 znów ciągnie do Cmaj7. W drugim przykładzie tercja akordu Am7 podnosi się z C na C♯. Dzięki temu vi7 staje się dominantą wtrąconą A7 (VI7), która dąży do Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Substytucja trytonowa</h3>
+        <p>Zastąp G7 akordem D♭7 (♭II7). Ich prymy G i D♭ dzieli tryton. Oba dźwięki prowadzące z G7 — B i F — nadal brzmią w tym współbrzmieniu. W D♭7 dźwięk B zapisujemy jako C♭. Tercja i septyma zamieniają się rolami. Bas schodzi o dwa półtony z D przez D♭ do C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    tr: `
+      <div class="article-body">
+        <h2>Do majöre giden iki yol</h2>
+        <p class="article-lead">Bas çizgisini takip et. D ile mi başlıyor yoksa F ile mi? Her iki yürüyüş de G7 üzerinden tonik Cmaj7'ye geri döner. Buradaki örnekler doğrudan başlar. Alıştırmada ise yönünü bulman için önce tonik duyulur.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 ikinci derece üzerinde kurulur. ii7–V7–Imaj7 bağlantısına kısaca ii–V–I deriz. Dm7 içindeki F sesi G7'de de kalır ve ardından yarım ses inerek E'ye gider. İkinci örnekte bas dördüncü dereceden başlar.</p>
+        </div>
+        <h3>Minörde</h3>
+        <p>D üzerinde artık F, A♭ ve C duyarsın. Eksik beşli A♭, Dm7'yi yarı eksiltilmiş akora (iiø7) dönüştürür. Onu Fm7 (iv7) ile karşılaştır. Burada G7 sade bir Do minör üçlüsüne çözülür.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>Turnaround başa geri götürür</h3>
+        <p>Akor yürüyüşünü arka arkaya iki kez dinle. G7 üzerindeki açık bitiş yeniden Cmaj7'ye çeker. İkinci örnekte Am7'nin üçlüsü C'den C♯'e yükselir. Böylece vi7, Dm7'ye yönelen ikincil dominant A7'ye (VI7) dönüşür.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Triton ikamesi</h3>
+        <p>G7 yerine D♭7 (♭II7) kullan. Kök sesleri G ve D♭ birbirinden bir triton uzaklıktadır. G7'nin her iki kılavuz sesi olan B ve F tınlamaya devam eder. D♭7 içinde B sesini C♭ olarak yazarız. Üçlü ve yedili rollerini değişir. Bas D'den D♭ üzerinden iki yarım ses inerek C'ye ulaşır.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    uk: `
+      <div class="article-body">
+        <h2>Два шляхи до до мажору</h2>
+        <p class="article-lead">Стеж за басом. Він починається з D чи з F? Обидві послідовності через G7 повертаються до тоніки Cmaj7. Ці приклади звучать одразу. У вправі ти спершу почуєш тоніку для орієнтації.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 будується на другому ступені. Послідовність ii7–V7–Imaj7 скорочено називають ii–V–I. Нота F із Dm7 лишається в G7, а потім опускається на півтон до E. У другому прикладі бас стартує з четвертого ступеня.</p>
+        </div>
+        <h3>У мінорі</h3>
+        <p>Над D ти тепер чуєш F, A♭ і C. Зменшена квінта A♭ перетворює Dm7 на напівзменшений акорд (iiø7). Порівняй його з Fm7 (iv7). Тут G7 розв'язується у простий тризвук до мінору.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>Зворот turnaround веде назад до початку</h3>
+        <p>Послухай послідовність двічі поспіль. Відкрите завершення на G7 знову тягне до Cmaj7. У другому прикладі терція акорду Am7 підіймається з C до C♯. Так vi7 стає побічною домінантою A7 (VI7), що веде до Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Тритонова заміна</h3>
+        <p>Заміни G7 на D♭7 (♭II7). Їхні основні тони G і D♭ розташовані на відстані тритону. Обидва провідні тони G7 — B і F — продовжують звучати. У D♭7 звук B записують як C♭. Терція та септима міняються ролями. Бас спускається на два півтони від D через D♭ до C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    ur: `
+      <div class="article-body">
+        <h2>C میجر کی طرف دو راستے</h2>
+        <p class="article-lead">باس کو غور سے سنیں۔ کیا یہ D سے شروع ہوتا ہے یا F سے؟ دونوں پروگریشنز G7 سے گزرتے ہوئے واپس ٹانک Cmaj7 پر آتی ہیں۔ یہ مثالیں فوراً شروع ہو جاتی ہیں۔ مشق میں رہنمائی کے لیے پہلے ٹانک سنائی دیتا ہے۔</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 دوسرے درجے پر بنتا ہے۔ ہم ii7–V7–Imaj7 کو مختصراً ii–V–I کہتے ہیں۔ Dm7 کا F سُر G7 میں برقرار رہتا ہے اور پھر ایک سیمی ٹون نیچے اتر کر E بن جاتا ہے۔ دوسری مثال میں باس چوتھے درجے سے شروع ہوتا ہے۔</p>
+        </div>
+        <h3>مائنر میں</h3>
+        <p>D کے اوپر اب آپ F، A♭ اور C سنتے ہیں۔ کم ففتھ A♭ کی وجہ سے Dm7 ہاف ڈمنشڈ کورڈ (iiø7) بن جاتا ہے۔ اس کا موازنہ Fm7 (iv7) سے کریں۔ یہاں G7 ایک سادہ C مائنر ٹرائیڈ پر حل ہوتا ہے۔</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>ٹرن اراؤنڈ واپس شروعات پر لے آتا ہے</h3>
+        <p>پروگریشن کو لگاتار دو بار سنیں۔ G7 پر کھلا اختتام دوبارہ Cmaj7 کی طرف کھینچتا ہے۔ دوسری مثال میں Am7 کا تھرڈ C سے بڑھ کر C♯ ہو جاتا ہے۔ اس طرح vi7 سیکنڈری ڈومیننٹ A7 (VI7) بن جاتا ہے، جو Dm7 کی طرف لے جاتا ہے۔</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>ٹرائٹون متبادل</h3>
+        <p>G7 کی جگہ D♭7 (♭II7) رکھیں۔ ان کے بنیادی سُر G اور D♭ ایک ٹرائٹون کے فاصلے پر ہیں۔ G7 کے دونوں گائیڈ ٹونز، B اور F، اب بھی سنائی دیتے ہیں۔ D♭7 میں ہم B کو C♭ لکھتے ہیں۔ تھرڈ اور سیونتھ اپنے کردار بدل لیتے ہیں۔ باس دو سیمی ٹون نیچے اتر کر D سے D♭ کے راستے C پر آتا ہے۔</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    ar: `
+      <div class="article-body">
+        <h2>طريقان إلى دو الكبير</h2>
+        <p class="article-lead">تتبّع صوت الباس. هل يبدأ على D أم على F؟ كلا التتابعين يمرّ عبر G7 ليعود إلى درجة القرار Cmaj7. تبدأ هذه الأمثلة فوراً، أما في التمرين فتسمع درجة القرار أولاً لتحديد الاتجاه.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>يُبنى Dm7 على الدرجة الثانية. ونسمّي التتابع ii7–V7–Imaj7 اختصاراً ii–V–I. تبقى نغمة F من Dm7 حاضرة في G7 ثم تهبط نصف درجة إلى E. في المثال الثاني يبدأ الباس على الدرجة الرابعة.</p>
+        </div>
+        <h3>في الصغير</h3>
+        <p>فوق D تسمع الآن F وA♭ وC. الخامسة الناقصة A♭ تحوّل Dm7 إلى تآلف نصف ناقص (iiø7). قارنه مع Fm7 (iv7). هنا يستقرّ G7 على ثلاثي دو الصغير البسيط.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>التتابع الختامي (turnaround) يعيدك إلى البداية</h3>
+        <p>استمع إلى التتابع مرتين متتاليتين. النهاية المفتوحة على G7 تجذبك مجدداً نحو Cmaj7. في المثال الثاني ترتفع ثالثة Am7 من C إلى C♯، فيتحول vi7 إلى مسيطرة ثانوية A7 (VI7) تقود إلى Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>استبدال الترايتون</h3>
+        <p>استبدل G7 بـ D♭7 (♭II7). يفصل بين أساسيْهما G وD♭ بُعد ترايتون. ولا تزال نغمتا التوجيه في G7، وهما B وF، مسموعتين في الصوت. في D♭7 نكتب B بصيغة C♭، وتتبادل الثالثة والسابعة أدوارهما. يهبط الباس نصفي درجة من D مروراً بـ D♭ إلى C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`

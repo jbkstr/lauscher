@@ -2734,45 +2734,45 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button class="btn-tool" data-open-tuner>Akort cihazını aç →</button>
         </div>
       </div>
-    `},{"id":"art-jazz-voicings","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 19h18M3 12h18M3 5h18\"/><circle cx=\"7\" cy=\"19\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"5\" r=\"2\" fill=\"currentColor\"/></svg>","badgeClass":"badge-peach","title":"Hearing jazz voicings","subtitle":"How the third and seventh shape the sound and when the fifth matters","tag":"Jazz harmony","render":() => `
+    `},{"id":"art-jazz-voicings","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 19h18M3 12h18M3 5h18\"/><circle cx=\"7\" cy=\"19\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"5\" r=\"2\" fill=\"currentColor\"/></svg>","badgeClass":"badge-peach","title":"Caz voicinglerini duymak","subtitle":"Üçlü ve yedilinin tınıyı nasıl şekillendirdiği ve beşlinin ne zaman belirleyici olduğu","tag":"Caz armonisi","render":() => `
       <div class="article-body">
-        <h2>One chord, two voicings</h2>
-        <p class="article-lead">A voicing is the way chord tones are distributed among the voices. Listen to C7 twice. The root C stays in the bass. Which note moves up?</p>
+        <h2>Bir akor, iki voicing</h2>
+        <p class="article-lead">Voicing, akor seslerinin partiler arasında nasıl dağıtıldığıdır. C7’yi iki kez dinle. Kök ses C basta kalır. Hangi nota yukarı çıkar?</p>
         <div class="article-highlight-box">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Close C7</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Open C7</button>
-          <p>The third, E, jumps up an octave. The minor seventh now lies below the third. This note is called B♭ in international notation and B in German notation.</p>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Dar C7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Geniş C7</button>
+          <p>Üçlü olan E, bir oktav yukarı sıçrar. Şimdi küçük yedili, üçlünün altında yer alır. Bu nota uluslararası yazımda B♭, Alman yazımında ise B olarak adlandırılır.</p>
         </div>
-        <h3>What you can leave out</h3>
-        <p>Both examples omit the fifth, G. Above C, the major third and minor seventh already identify C7. Raise the seventh by a semitone to get Cmaj7. Add D, the major ninth, to make Cmaj9.</p>
-        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 without the fifth</button>
-        <h3>When one semitone matters</h3>
-        <p>The next two chords share the same root, minor third and minor seventh. Listen for the fifth, G, among the other notes. In the second example it drops a semitone.</p>
+        <h3>Neleri çıkarabilirsin</h3>
+        <p>Her iki örnekte de beşli olan G kullanılmaz. C üzerinde büyük üçlü ve küçük yedili, bunun C7 olduğunu anlamak için şimdiden yeterlidir. Yediliyi yarım ses tizleştirirsen Cmaj7 elde edersin. Büyük dokuzlu olan D’yi eklersen Cmaj9 olur.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Beşlisiz Cmaj9</button>
+        <h3>Bir yarım sesin belirleyici olduğu an</h3>
+        <p>Sonraki iki akor aynı kök sese, küçük üçlüye ve küçük yediliye sahiptir. Diğer sesler arasında beşli G’yi takip et. İkinci örnekte bir yarım ses pestleşir.</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
-          <p>That diminished fifth is what makes the half-diminished chord stand out.</p>
+          <p>Yarı eksik akoru duyulur kılan da işte bu eksik beşlidir.</p>
         </div>
-        <p>For more practice with maj9, 7♭9 and 7♯9, try level 4 of “Chords (Simultaneous)”.</p>
-      </div>`},{"id":"art-jazz-progressions","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4\"/></svg>","badgeClass":"badge-sage","title":"Hearing jazz progressions","subtitle":"From ii–V–I to turnarounds and tritone substitution","tag":"Jazz harmony","render":() => `
+        <p>maj9, 7♭9 ve 7♯9 ile daha fazla alıştırma yapmak için “Akorlar (Eşzamanlı)” modunun 4. seviyesini dene.</p>
+      </div>`},{"id":"art-jazz-progressions","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4\"/></svg>","badgeClass":"badge-sage","title":"Caz akor yürüyüşlerini duymak","subtitle":"ii–V–I'dan turnaround'lara ve triton ikamesine","tag":"Caz armonisi","render":() => `
       <div class="article-body">
-        <h2>Two paths to C major</h2>
-        <p class="article-lead">Follow the bass. Does it start on D or F? Both progressions lead through G7 back to the tonic Cmaj7. These examples start right away. In the exercise you hear the tonic first for orientation.</p>
+        <h2>Do majöre giden iki yol</h2>
+        <p class="article-lead">Bas çizgisini takip et. D ile mi başlıyor yoksa F ile mi? Her iki yürüyüş de G7 üzerinden tonik Cmaj7'ye geri döner. Buradaki örnekler doğrudan başlar. Alıştırmada ise yönünü bulman için önce tonik duyulur.</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
           <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
-          <p>Dm7 is built on the second degree. We call ii7–V7–Imaj7 a ii–V–I for short. The F in Dm7 stays in G7 and then drops a semitone to E. In the second example the bass starts on the fourth degree.</p>
+          <p>Dm7 ikinci derece üzerinde kurulur. ii7–V7–Imaj7 bağlantısına kısaca ii–V–I deriz. Dm7 içindeki F sesi G7'de de kalır ve ardından yarım ses inerek E'ye gider. İkinci örnekte bas dördüncü dereceden başlar.</p>
         </div>
-        <h3>In minor</h3>
-        <p>Above D you now hear F, A♭ and C. The diminished fifth A♭ turns Dm7 into a half-diminished chord (iiø7). Compare it with Fm7 (iv7). Here G7 resolves to a plain C minor triad.</p>
+        <h3>Minörde</h3>
+        <p>D üzerinde artık F, A♭ ve C duyarsın. Eksik beşli A♭, Dm7'yi yarı eksiltilmiş akora (iiø7) dönüştürür. Onu Fm7 (iv7) ile karşılaştır. Burada G7 sade bir Do minör üçlüsüne çözülür.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
-        <h3>A turnaround leads back to the start</h3>
-        <p>Play the progression twice in a row. The open ending on G7 pulls back to Cmaj7. In the second example the third of Am7 rises from C to C♯. This turns vi7 into the secondary dominant A7 (VI7), leading to Dm7.</p>
+        <h3>Turnaround başa geri götürür</h3>
+        <p>Akor yürüyüşünü arka arkaya iki kez dinle. G7 üzerindeki açık bitiş yeniden Cmaj7'ye çeker. İkinci örnekte Am7'nin üçlüsü C'den C♯'e yükselir. Böylece vi7, Dm7'ye yönelen ikincil dominant A7'ye (VI7) dönüşür.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
-        <h3>Tritone substitution</h3>
-        <p>Replace G7 with D♭7 (♭II7). Their roots G and D♭ are a tritone apart. Both guide tones of G7, B and F, still sound. In D♭7 we spell B as C♭. The third and seventh swap roles. The bass moves down two semitones from D through D♭ to C.</p>
+        <h3>Triton ikamesi</h3>
+        <p>G7 yerine D♭7 (♭II7) kullan. Kök sesleri G ve D♭ birbirinden bir triton uzaklıktadır. G7'nin her iki kılavuz sesi olan B ve F tınlamaya devam eder. D♭7 içinde B sesini C♭ olarak yazarız. Üçlü ve yedili rollerini değişir. Bas D'den D♭ üzerinden iki yarım ses inerek C'ye ulaşır.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`}];

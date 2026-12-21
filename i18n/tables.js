@@ -231,8 +231,28 @@ registerColocatedTables({
     }
   },
   mixModes: {
-    "jazz-voicings": { en: "Jazz voicings" },
-    "jazz-progressions": { en: "Jazz progressions" },
+    "jazz-voicings": {
+      en: "Jazz voicings",
+      fr: "Voicings de jazz",
+      es: "Voicings de jazz",
+      it: "Voicing jazz",
+      pl: "Voicingi jazzowe",
+      tr: "Caz voicingleri",
+      uk: "Джазові войсінги",
+      ur: "جاز وائسنگز",
+      ar: "توزيعات الجاز"
+    },
+    "jazz-progressions": {
+      en: "Jazz progressions",
+      fr: "Progressions jazz",
+      es: "Progresiones de jazz",
+      it: "Progressioni jazz",
+      pl: "Progresje jazzowe",
+      tr: "Caz yürüyüşleri",
+      uk: "Джазові послідовності",
+      ur: "جاز پروگریشنز",
+      ar: "تتابعات الجاز"
+    },
     "modulation": {
       en: "Identify the modulation",
       fr: "Reconnaître la modulation",

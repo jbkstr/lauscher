@@ -11649,5 +11649,1045 @@ registerColocatedPhrases({
     ur: "دوسرا بنیادی سُر",
     tr: "Başka kök ses",
     ar: "درجة أساسية أخرى"
+  },
+  "Terz und Septime": {
+    fr: "Tierce et septième",
+    es: "Tercera y séptima",
+    it: "Terza e settima",
+    pl: "Tercja i septyma",
+    uk: "Терція й септима",
+    ur: "تھرڈ اور سیونتھ",
+    tr: "Üçlü ve yedili",
+    ar: "الثالثة والسابعة"
+  },
+  "Wechselnde Lagen": {
+    fr: "Voicings changeants",
+    es: "Voicings cambiantes",
+    it: "Voicing variabili",
+    pl: "Zmienne voicingi",
+    uk: "Змінні войсинги",
+    ur: "بدلتی وائسنگز",
+    tr: "Değişen voicingler",
+    ar: "توزيعات متغيرة"
+  },
+  "Die Quinte im Mollakkord": {
+    fr: "La quinte dans l’accord mineur",
+    es: "La quinta en el acorde menor",
+    it: "La quinta nell’accordo minore",
+    pl: "Kwinta w akordzie molowym",
+    uk: "Квінта в мінорному акорді",
+    ur: "مائنر کورڈ میں ففتھ",
+    tr: "Minör akorda beşli",
+    ar: "الخامسة في الكورد الصغير"
+  },
+  "Dominanten mit Optionstönen": {
+    fr: "Dominantes avec tensions",
+    es: "Dominantes con tensiones",
+    it: "Dominanti con tensioni",
+    pl: "Dominanty z napięciami",
+    uk: "Домінанти з надбудовами",
+    ur: "ڈومیننٹ ٹینشنز",
+    tr: "Gerilim sesli dominantlar",
+    ar: "المسيطرات مع نغمات إضافية"
+  },
+  "Achte auf die beiden Töne über dem Bass.": {
+    fr: "Fais attention aux deux notes au-dessus de la basse.",
+    es: "Presta atención a las dos notas sobre el bajo.",
+    it: "Fai attenzione alle due note sopra il basso.",
+    pl: "Zwróć uwagę na dwa dźwięki nad basem.",
+    uk: "Зверни увагу на дві ноти над басом.",
+    ur: "بیس کے اوپر والے دونوں سُروں پر توجہ دیں۔",
+    tr: "Basın üzerindeki iki notaya dikkat et.",
+    ar: "انتبه للنغمتين فوق الباص."
+  },
+  "Die Septime kann unter der Terz liegen.": {
+    fr: "La septième peut se trouver sous la tierce.",
+    es: "La séptima puede estar debajo de la tercera.",
+    it: "La settima può trovarsi sotto la terza.",
+    pl: "Septyma może leżeć poniżej tercji.",
+    uk: "Септима може бути нижче терції.",
+    ur: "سیونتھ، تھرڈ کے نیچے ہو سکتا ہے۔",
+    tr: "Yedili, üçlünün altında olabilir.",
+    ar: "قد تقع السابعة أسفل الثالثة."
+  },
+  "Hörst du die reine oder die verminderte Quinte?": {
+    fr: "Entends-tu la quinte juste ou diminuée ?",
+    es: "¿Escuchas una quinta justa o disminuida?",
+    it: "Senti una quinta giusta o diminuita?",
+    pl: "Słyszysz kwintę czystą czy zmniejszoną?",
+    uk: "Чуєш чисту чи зменшену квінту?",
+    ur: "کیا آپ کو خالص ففتھ سنائی دے رہا ہے یا ڈمنشڈ ففتھ؟",
+    tr: "Tam beşli mi yoksa eksik beşli mi duyuyorsun?",
+    ar: "هل تسمع الخامسة التامة أم الناقصة؟"
+  },
+  "Achte auf die Reibung der None mit Grundton oder Terz.": {
+    fr: "Écoute le frottement de la neuvième avec la fondamentale ou la tierce.",
+    es: "Escucha el roce de la novena con la fundamental o la tercera.",
+    it: "Ascolta l’attrito della nona con la fondamentale o la terza.",
+    pl: "Wsłuchaj się w tarcie nony z prymą lub tercją.",
+    uk: "Прислухайся до тертя нони з основним тоном або терцією.",
+    ur: "بنیادی سُر یا تھرڈ کے ساتھ نائنتھ کی رگڑ سنیں۔",
+    tr: "Dokuzlunun kök ses veya üçlü ile sürtünmesine dikkat et.",
+    ar: "انتبه لاحتكاك التاسعة مع الأساس أو الثالثة."
+  },
+  "None": {
+    fr: "Neuvième",
+    es: "Novena",
+    it: "Nona",
+    pl: "Nona",
+    uk: "Нона",
+    ur: "نائنتھ",
+    tr: "Dokuzlu",
+    ar: "تاسعة"
+  },
+  "Hilfe – Töne einzeln hören": {
+    fr: "Aide – entendre chaque note séparément",
+    es: "Ayuda: escuchar cada nota por separado",
+    it: "Aiuto – ascolta ogni nota separatamente",
+    pl: "Pomoc – posłuchaj dźwięków osobno",
+    uk: "Допомога – послухати ноти окремо",
+    ur: "مدد – ہر سُر الگ سنیں",
+    tr: "Yardım – her notayı ayrı duy",
+    ar: "مساعدة – سماع كل نغمة على حدة"
+  },
+  "Einzeltöne": {
+    fr: "Notes isolées",
+    es: "Notas sueltas",
+    it: "Note singole",
+    pl: "Pojedyncze dźwięki",
+    uk: "Окремі ноти",
+    ur: "الگ الگ سُر",
+    tr: "Tek notalar",
+    ar: "نغمات منفردة"
+  },
+  "Schalte den Ton ein.": {
+    fr: "Active le son.",
+    es: "Activa el sonido.",
+    it: "Attiva l’audio.",
+    pl: "Włącz dźwięk.",
+    uk: "Увімкни звук.",
+    ur: "آواز آن کریں۔",
+    tr: "Sesi aç.",
+    ar: "شغّل الصوت."
+  },
+  "Aktiviere ein Akkordinstrument im Mixer.": {
+    fr: "Active un instrument d’accords dans le mixeur.",
+    es: "Activa un instrumento de acordes en el mezclador.",
+    it: "Attiva uno strumento per accordi nel mixer.",
+    pl: "Włącz w mikserze instrument akordowy.",
+    uk: "Увімкни акордовий інструмент у мікшері.",
+    ur: "مکسر میں کوئی کورڈ ساز آن کریں۔",
+    tr: "Mikserde bir akor enstrümanı aç.",
+    ar: "فعّل آلة كوردات في المازج."
+  },
+  "Hilfe genutzt – höre von unten nach oben.": {
+    fr: "Aide utilisée – écoute de bas en haut.",
+    es: "Ayuda usada: escucha de grave a agudo.",
+    it: "Aiuto usato – ascolta dal basso verso l’alto.",
+    pl: "Użyto pomocy – słuchaj od dołu do góry.",
+    uk: "Використано підказку – слухай знизу вгору.",
+    ur: "مدد استعمال کی گئی – نیچے سے اوپر تک سنیں۔",
+    tr: "Yardım kullanıldı – alttan üste doğru dinle.",
+    ar: "تم استخدام المساعدة – استمع من الأسفل إلى الأعلى."
+  },
+  "Mit Hilfe gelöst": {
+    fr: "Résolu avec aide",
+    es: "Resuelto con ayuda",
+    it: "Risolto con aiuto",
+    pl: "Rozwiązano z pomocą",
+    uk: "Вирішено з підказкою",
+    ur: "مدد سے حل ہوا",
+    tr: "Yardımla çözüldü",
+    ar: "تم الحل بمساعدة"
+  },
+  "Drei Töne reichen": {
+    fr: "Trois notes suffisent",
+    es: "Tres notas bastan",
+    it: "Bastano tre note",
+    pl: "Wystarczą trzy dźwięki",
+    uk: "Достатньо трьох нот",
+    ur: "تین سُر کافی ہیں",
+    tr: "Üç nota yeter",
+    ar: "ثلاث نغمات تكفي"
+  },
+  "Der Bass gibt den Grundton vor. Terz und Septime verraten dir, welchen Septakkord du hörst.": {
+    fr: "La basse donne la fondamentale. La tierce et la septième te disent quel accord de 7e tu entends.",
+    es: "El bajo da la fundamental. La tercera y la séptima te indican qué acorde de séptima escuchas.",
+    it: "Il basso dà la fondamentale. Terza e settima ti rivelano quale accordo di settima stai ascoltando.",
+    pl: "Bas wyznacza prymę. Tercja i septyma zdradzają, jaki akord septymowy słyszysz.",
+    uk: "Бас задає основний тон. Терція й септима підкажуть, який септакорд ти чуєш.",
+    ur: "بیس بنیادی سُر طے کرتا ہے۔ تھرڈ اور سیونتھ بتاتے ہیں کہ آپ کون سا سیونتھ کورڈ سن رہے ہیں۔",
+    tr: "Bas, kök sesi belirler. Üçlü ve yedili, hangi yedili akoru duyduğunu gösterir.",
+    ar: "يحدّد الباص النغمة الأساسية. وتكشف لك الثالثة والسابعة أيّ كورد سباعي تسمعه."
+  },
+  "Hier fehlt die Quinte. Der Klang ist trotzdem eindeutig.": {
+    fr: "La quinte manque ici. L’accord reste pourtant sans ambiguïté.",
+    es: "Aquí falta la quinta. Aun así, el acorde se reconoce con claridad.",
+    it: "Qui manca la quinta. Eppure il suono rimane inconfondibile.",
+    pl: "Brakuje tu kwinty. Brzmienie wciąż jest jednoznaczne.",
+    uk: "Тут немає квінти. Та звучання все одно впізнаване.",
+    ur: "یہاں ففتھ موجود نہیں ہے، پھر بھی کورڈ کی پہچان بالکل واضح ہے۔",
+    tr: "Burada beşli yok. Yine de akorun kimliği açık.",
+    ar: "تغيب الخامسة هنا. ومع ذلك تبقى هوية الكورد واضحة."
+  },
+  "Eine andere Septime": {
+    fr: "Une autre septième",
+    es: "Otra séptima",
+    it: "Un’altra settima",
+    pl: "Inna septyma",
+    uk: "Інша септима",
+    ur: "ایک اور سیونتھ",
+    tr: "Farklı bir yedili",
+    ar: "سابعة مختلفة"
+  },
+  "Vergleiche den höchsten Ton.": {
+    fr: "Compare la note la plus aiguë.",
+    es: "Compara la nota más aguda.",
+    it: "Confronta la nota più acuta.",
+    pl: "Porównaj najwyższy dźwięk.",
+    uk: "Порівняй найвищу ноту.",
+    ur: "سب سے اونچے سُر کا موازنہ کریں۔",
+    tr: "En tiz notayı karşılaştır.",
+    ar: "قارن النغمة الأعلى."
+  },
+  "Bei Cmaj7 liegt die Septime einen Halbton höher.": {
+    fr: "Dans Cmaj7, la septième est un demi-ton plus haut.",
+    es: "En Cmaj7, la séptima está un semitono más arriba.",
+    it: "In Cmaj7 la settima è un semitono più in alto.",
+    pl: "W Cmaj7 septyma leży o półton wyżej.",
+    uk: "У Cmaj7 септима на півтон вища.",
+    ur: "Cmaj7 میں سیونتھ ایک نصف سُر اوپر ہوتا ہے۔",
+    tr: "Cmaj7 akorunda yedili yarım ses daha tizdir.",
+    ar: "في Cmaj7 تكون السابعة أعلى بنصف بُعد."
+  },
+  "Vom Bass nach oben": {
+    fr: "De la basse vers le haut",
+    es: "Desde el bajo hacia arriba",
+    it: "Dal basso verso l’alto",
+    pl: "Od basu w górę",
+    uk: "Від баса вгору",
+    ur: "بیس سے اوپر کی طرف",
+    tr: "Bastan yukarı doğru",
+    ar: "من الباص إلى الأعلى"
+  },
+  "Vergleiche erst die Terz. Eine kleine Terz führt dich zu m7.": {
+    fr: "Écoute d’abord la tierce. Une tierce mineure te mène à m7.",
+    es: "Escucha primero la tercera. Una tercera menor apunta a m7.",
+    it: "Ascolta prima la terza. Una terza minore porta a m7.",
+    pl: "Najpierw wsłuchaj się w tercję. Tercja mała prowadzi do m7.",
+    uk: "Спочатку прислухайся до терції. Мала терція вказує на m7.",
+    ur: "پہلے تھرڈ سنیں۔ مائنر تھرڈ m7 کی طرف اشارہ کرتا ہے۔",
+    tr: "Önce üçlüyü dinle. Küçük üçlü seni m7’ye götürür.",
+    ar: "استمع أولًا إلى الثالثة. الثالثة الصغيرة تدل على m7."
+  },
+  "Bei einer großen Terz entscheidet die Septime zwischen 7 und maj7.": {
+    fr: "Avec une tierce majeure, la septième distingue 7 de maj7.",
+    es: "Con una tercera mayor, la séptima distingue entre 7 y maj7.",
+    it: "Con una terza maggiore, la settima distingue 7 da maj7.",
+    pl: "Przy tercji wielkiej septyma rozstrzyga między 7 a maj7.",
+    uk: "За великої терції септима відрізняє 7 від maj7.",
+    ur: "میجر تھرڈ کے ساتھ، سیونتھ 7 اور maj7 میں فرق بتاتا ہے۔",
+    tr: "Büyük üçlüde yedili, 7 ile maj7 arasında ayrım yapar.",
+    ar: "مع الثالثة الكبيرة، تميّز السابعة بين 7 وmaj7."
+  },
+  "Mit „Einzeltöne“ hörst du den Akkord zerlegt. Das zählt als Hilfe.": {
+    fr: "Avec « Notes isolées », tu entends l’accord arpégé. Cela compte comme aide.",
+    es: "Con «Notas sueltas» oyes el acorde desglosado. Cuenta como ayuda.",
+    it: "Con «Note singole» ascolti l’accordo spezzato. Vale come aiuto.",
+    pl: "Przyciskiem „Pojedyncze dźwięki” usłyszysz rozłożony akord. To liczy się jako pomoc.",
+    uk: "Із «Окремі ноти» ти почуєш акорд по звуках. Це зараховується як підказка.",
+    ur: "”الگ الگ سُر“ کے ذریعے آپ کورڈ کو ٹوٹے ہوئے انداز میں سن سکتے ہیں۔ یہ مدد شمار ہوتی ہے۔",
+    tr: "“Tek notalar” ile akoru ayrı ayrı duyarsın. Bu yardım sayılır.",
+    ar: "باستخدام «نغمات منفردة» تسمع الكورد مفككًا. يُحتسب ذلك كمساعدة."
+  },
+  "Höre die Septime": {
+    fr: "Écoute la septième",
+    es: "Escucha la séptima",
+    it: "Ascolta la settima",
+    pl: "Usłysz septymę",
+    uk: "Почуй септиму",
+    ur: "سیونتھ کو سنیں",
+    tr: "Yediliyi dinle",
+    ar: "استمع إلى السابعة"
+  },
+  "Über C hörst du eine große Terz und eine kleine Septime.": {
+    fr: "Au-dessus de Do, tu entends une tierce majeure et une septième mineure.",
+    es: "Sobre Do escuchas una tercera mayor y una séptima menor.",
+    it: "Sopra Do senti una terza maggiore e una settima minore.",
+    pl: "Nad C słyszysz tercję wielką i septymę małą.",
+    uk: "Над До ти чуєш велику терцію й малу септиму.",
+    ur: "C کے اوپر آپ میجر تھرڈ اور مائنر سیونتھ سنتے ہیں۔",
+    tr: "Do üzerinde büyük üçlü ve küçük yedili duyuyorsun.",
+    ar: "فوق دو تسمع ثالثة كبيرة وسابعة صغيرة."
+  },
+  "Finde den Dominantseptakkord": {
+    fr: "Trouve l’accord de septième de dominante",
+    es: "Encuentra la séptima de dominante",
+    it: "Trova l’accordo di settima di dominante",
+    pl: "Znajdź akord dominantowy septymowy",
+    uk: "Знайди домінантсептакорд",
+    ur: "ڈومیننٹ سیونتھ تلاش کریں",
+    tr: "Dominant yediliyi bul",
+    ar: "اعثر على الكورد السباعي المسيطر"
+  },
+  "Tippe auf 7.": {
+    fr: "Appuie sur 7.",
+    es: "Toca 7.",
+    it: "Tocca 7.",
+    pl: "Stuknij 7.",
+    uk: "Натисни 7.",
+    ur: "7 پر ٹیپ کریں۔",
+    tr: "7’ye dokun.",
+    ar: "انقر على 7."
+  },
+  "Das ist C7": {
+    fr: "C’est C7",
+    es: "Eso es C7",
+    it: "Questo è C7",
+    pl: "To jest C7",
+    uk: "Це C7",
+    ur: "یہ C7 ہے",
+    tr: "Bu C7",
+    ar: "هذا هو C7"
+  },
+  "Höre die Tonika und dann die Folge. Trage die fehlenden Akkorde ein.": {
+    fr: "Écoute la tonique, puis la progression. Complète les accords manquants.",
+    es: "Escucha la tónica y luego la progresión. Completa los acordes que faltan.",
+    it: "Ascolta la tonica e poi la progressione. Inserisci gli accordi mancanti.",
+    pl: "Posłuchaj toniki, a potem pochodu akordów. Wpisz brakujące akordy.",
+    uk: "Послухай тоніку, а потім послідовність. Впиши пропущені акорди.",
+    ur: "ٹانک سنیں اور پھر ترتیب سنیں۔ غائب کورڈز بھریں۔",
+    tr: "Toniği, ardından akor dizisini dinle. Eksik akorları gir.",
+    ar: "استمع إلى القرار ثم إلى التتابع. أدخل الكوردات الناقصة."
+  },
+  "Anfang in Dur": {
+    fr: "Début en majeur",
+    es: "Comienzo en mayor",
+    it: "Inizio in maggiore",
+    pl: "Początek w dur",
+    uk: "Початок у мажорі",
+    ur: "میجر میں آغاز",
+    tr: "Majör başlangıç",
+    ar: "بداية في الكبير"
+  },
+  "Auflösung in Moll": {
+    fr: "Résolution en mineur",
+    es: "Resolución a menor",
+    it: "Risoluzione in minore",
+    pl: "Rozwiązanie w moll",
+    uk: "Розв’язання в мінор",
+    ur: "مائنر میں حل",
+    tr: "Minöre çözülme",
+    ar: "حل إلى الصغير"
+  },
+  "Dur-Turnaround": {
+    fr: "Turnaround majeur",
+    es: "Turnaround mayor",
+    it: "Turnaround maggiore",
+    pl: "Turnaround durowy",
+    uk: "Мажорний turnaround",
+    ur: "میجر ٹرن آراؤنڈ",
+    tr: "Majör turnaround",
+    ar: "Turnaround كبير"
+  },
+  "Tritonussubstitution": {
+    fr: "Substitution tritonique",
+    es: "Sustitución tritonal",
+    it: "Sostituzione di tritono",
+    pl: "Substytucja trytonowa",
+    uk: "Тритонова заміна",
+    ur: "ٹرائی ٹون متبادل",
+    tr: "Triton ikamesi",
+    ar: "استبدال الترايتون"
+  },
+  "Beginnt der Bass auf der zweiten oder vierten Stufe?": {
+    fr: "La basse commence-t-elle sur le deuxième ou le quatrième degré ?",
+    es: "¿Empieza el bajo en el segundo o en el cuarto grado?",
+    it: "Il basso inizia sul secondo o sul quarto grado?",
+    pl: "Czy bas zaczyna od drugiego czy czwartego stopnia?",
+    uk: "Бас починається з другого чи четвертого ступеня?",
+    ur: "کیا بیس دوسرے درجے سے شروع ہوتا ہے یا چوتھے سے؟",
+    tr: "Bas ikinci dereceden mi yoksa dördüncü dereceden mi başlıyor?",
+    ar: "هل يبدأ الباص من الدرجة الثانية أم الرابعة؟"
+  },
+  "Am Ende hörst du einen Molldreiklang.": {
+    fr: "Le dernier accord est une triade mineure.",
+    es: "El último acorde es una tríada menor.",
+    it: "L’ultimo accordo è una triade minore.",
+    pl: "Ostatni akord to trójdźwięk molowy.",
+    uk: "Останній акорд — мінорний тризвук.",
+    ur: "آخری کورڈ ایک مائنر ٹرائیڈ ہے۔",
+    tr: "Son akor bir minör üçlüdür.",
+    ar: "الكورد الأخير هو ثلاثي صغير."
+  },
+  "Achte auf die Terz im zweiten Akkord.": {
+    fr: "Fais attention à la tierce du deuxième accord.",
+    es: "Fíjate en la tercera del segundo acorde.",
+    it: "Fai attenzione alla terza del secondo accordo.",
+    pl: "Zwróć uwagę na tercję w drugim akordzie.",
+    uk: "Зверни увагу на терцію в другому акорді.",
+    ur: "دوسرے کورڈ کے تھرڈ پر توجہ دیں۔",
+    tr: "İkinci akordaki üçlüye dikkat et.",
+    ar: "انتبه إلى ثالثة الكورد الثاني."
+  },
+  "Fällt der Bass am Schluss um einen Halbton?": {
+    fr: "La basse descend-elle d’un demi-ton à la fin ?",
+    es: "¿Desciende el bajo un semitono al final?",
+    it: "Il basso scende di un semitono alla fine?",
+    pl: "Czy bas opada na końcu o półton?",
+    uk: "Чи опускається бас наприкінці на півтон?",
+    ur: "کیا آخر میں بیس ایک نصف سُر نیچے آتا ہے؟",
+    tr: "Bas sonda yarım ses iniyor mu?",
+    ar: "هل يهبط الباص نصف بُعد في النهاية؟"
+  },
+  "{n} Akkorde": {
+    fr: "{n} accords",
+    es: "{n} acordes",
+    it: "{n} accordi",
+    pl: "Akordy: {n}",
+    uk: "Акордів: {n}",
+    ur: "{n} کورڈز",
+    tr: "{n} akor",
+    ar: "{n} كوردات"
+  },
+  "Korrigiere Akkord {n}": {
+    fr: "Corrige l’accord {n}",
+    es: "Corrige el acorde {n}",
+    it: "Correggi l’accordo {n}",
+    pl: "Popraw akord {n}",
+    uk: "Виправ акорд {n}",
+    ur: "کورڈ {n} درست کریں",
+    tr: "{n}. akoru düzelt",
+    ar: "صحّح الكورد {n}"
+  },
+  "Welcher Akkord an Stelle {n}?": {
+    fr: "Quel accord à la position {n} ?",
+    es: "¿Qué acorde en la posición {n}?",
+    it: "Quale accordo alla posizione {n}?",
+    pl: "Jaki akord na pozycji {n}?",
+    uk: "Який акорд на позиції {n}?",
+    ur: "جگہ {n} پر کون سا کورڈ ہے؟",
+    tr: "{n}. sıradaki akor hangisi?",
+    ar: "ما الكورد في الموضع {n}؟"
+  },
+  "Tonika abspielen": {
+    fr: "Jouer la tonique",
+    es: "Reproducir la tónica",
+    it: "Riproduci la tonica",
+    pl: "Odtwórz tonikę",
+    uk: "Відтворити тоніку",
+    ur: "ٹانک بجائیں",
+    tr: "Toniği çal",
+    ar: "تشغيل كورد القرار"
+  },
+  "Tonika + Folge": {
+    fr: "Tonique + progression",
+    es: "Tónica + progresión",
+    it: "Tonica + progressione",
+    pl: "Tonika + pochód",
+    uk: "Тоніка + послідовність",
+    ur: "ٹانک + ترتیب",
+    tr: "Tonik + dizi",
+    ar: "القرار + التتابع"
+  },
+  "Vergleiche deine Eingabe mit der Lösung.": {
+    fr: "Compare ta réponse avec la solution.",
+    es: "Compara tu respuesta con la solución.",
+    it: "Confronta la tua risposta con la soluzione.",
+    pl: "Porównaj swój wpis z rozwiązaniem.",
+    uk: "Порівняй свою відповідь із розв’язком.",
+    ur: "اپنے جواب کا حل سے موازنہ کریں۔",
+    tr: "Girişini çözümle karşılaştır.",
+    ar: "قارن إجابتك بالحل."
+  },
+  "Eingabe": {
+    fr: "Saisie",
+    es: "Entrada",
+    it: "Inserimento",
+    pl: "Wpis",
+    uk: "Введення",
+    ur: "اندراج",
+    tr: "Giriş",
+    ar: "الإدخال"
+  },
+  "Jazzverbindungen verstehen": {
+    fr: "Explorer les progressions jazz",
+    es: "Explorar progresiones de jazz",
+    it: "Esplora le progressioni jazz",
+    pl: "Poznaj pochody jazzowe",
+    uk: "Досліджуй джазові послідовності",
+    ur: "جاز ترتیبیں سمجھیں",
+    tr: "Caz akor dizilerini keşfet",
+    ar: "استكشاف تتابعات الجاز"
+  },
+  "Stufen": {
+    fr: "Degrés",
+    es: "Grados",
+    it: "Gradi",
+    pl: "Stopnie",
+    uk: "Ступені",
+    ur: "درجات",
+    tr: "Dereceler",
+    ar: "الدرجات"
+  },
+  "Zwei Wege zur Tonika": {
+    fr: "Deux chemins vers la tonique",
+    es: "Dos caminos hacia la tónica",
+    it: "Due strade verso la tonica",
+    pl: "Dwie drogi do toniki",
+    uk: "Два шляхи до тоніки",
+    ur: "ٹانک تک دو راستے",
+    tr: "Toniğe giden iki yol",
+    ar: "طريقان إلى القرار"
+  },
+  "Der erste Klang gibt dir die Tonart vor. Die Nummerierung beginnt danach.": {
+    fr: "Le premier son donne la tonalité. La numérotation commence juste après.",
+    es: "El primer sonido marca la tonalidad. Empieza a contar los acordes después.",
+    it: "Il primo suono stabilisce la tonalità. Inizia a contare gli accordi dopo.",
+    pl: "Pierwsze brzmienie wyznacza tonację. Liczenie akordów zaczyna się po nim.",
+    uk: "Перше звучання задає тональність. Відлік акордів починається після нього.",
+    ur: "پہلی آواز اسکیل طے کرتی ہے۔ اس کے بعد سے کورڈز گننا شروع کریں۔",
+    tr: "İlk ses tonu belirler. Akorları bundan sonra saymaya başla.",
+    ar: "يحدّد الصوت الأول المقام. ابدأ عدّ الكوردات بعده."
+  },
+  "Gleicher Schluss, anderer Anfang": {
+    fr: "Même fin, début différent",
+    es: "Mismo final, distinto comienzo",
+    it: "Stessa fine, inizio diverso",
+    pl: "Ten sam koniec, inny początek",
+    uk: "Однаковий кінець, різний початок",
+    ur: "اختتام ایک جیسا، آغاز مختلف",
+    tr: "Aynı son, farklı başlangıç",
+    ar: "نهاية واحدة، بداية مختلفة"
+  },
+  "Vergleiche den ersten Basston.": {
+    fr: "Compare la première note de basse.",
+    es: "Compara la primera nota del bajo.",
+    it: "Confronta la prima nota del basso.",
+    pl: "Porównaj pierwszy dźwięk basu.",
+    uk: "Порівняй першу басову ноту.",
+    ur: "پہلے بیس سُر کا موازنہ کریں۔",
+    tr: "İlk bas notasını karşılaştır.",
+    ar: "قارن أول نغمة باص."
+  },
+  "Beide Wege führen über G7 zu Cmaj7.": {
+    fr: "Les deux chemins mènent à Cmaj7 via G7.",
+    es: "Ambos caminos llevan a Cmaj7 pasando por G7.",
+    it: "Entrambi i percorsi portano a Cmaj7 passando per G7.",
+    pl: "Obie drogi prowadzą przez G7 do Cmaj7.",
+    uk: "Обидва шляхи ведуть через G7 до Cmaj7.",
+    ur: "دونوں راستے G7 سے ہو کر Cmaj7 تک جاتے ہیں۔",
+    tr: "İki yol da G7 üzerinden Cmaj7’ye ulaşır.",
+    ar: "كلا المسارين يؤديان عبر G7 إلى Cmaj7."
+  },
+  "Höre die Basslinie": {
+    fr: "Suis la ligne de basse",
+    es: "Sigue la línea de bajo",
+    it: "Segui la linea di basso",
+    pl: "Śledź linię basu",
+    uk: "Стеж за лінією баса",
+    ur: "باس لائن سنیں",
+    tr: "Bas yürüyüşünü dinle",
+    ar: "تابع خط الباص"
+  },
+  "Wähle ein Feld und höre den Akkord einzeln.": {
+    fr: "Choisis une case pour réécouter son accord.",
+    es: "Elige una casilla para escuchar su acorde por separado.",
+    it: "Seleziona una casella per riascoltare il suo accordo.",
+    pl: "Wybierz pole, aby odsłuchać jego akord osobno.",
+    uk: "Обери клітинку, щоб послухати її акорд окремо.",
+    ur: "کسی خانے کو منتخب کر کے اس کا کارڈ الگ سنیں۔",
+    tr: "Bir kutu seç ve akorunu tek başına dinle.",
+    ar: "اختر خانة للاستماع إلى تآلفها منفرداً."
+  },
+  "Wechsle zwischen Stufen und Akkordnamen. Deine Eingaben bleiben erhalten.": {
+    fr: "Passe des degrés aux noms d’accords sans perdre tes saisies.",
+    es: "Cambia entre grados y nombres de acordes sin perder tus respuestas.",
+    it: "Passa tra gradi e nomi degli accordi senza perdere le tue scelte.",
+    pl: "Przełączaj między stopniami a nazwami akordów bez utraty swoich wpisów.",
+    uk: "Перемикайся між ступенями й назвами акордів — твої відповіді збережуться.",
+    ur: "درجات اور کارڈز کے ناموں کے درمیان بدلیں — آپ کے اندراجات محفوظ رہیں گے۔",
+    tr: "Dereceler ve akor adları arasında geçiş yap; seçimlerin korunur.",
+    ar: "بدّل بين الدرجات وأسماء التآلفات مع الاحتفاظ بإدخالاتك."
+  },
+  "Von D nach C": {
+    fr: "De D à C",
+    es: "De D a C",
+    it: "Da D a C",
+    pl: "Od D do C",
+    uk: "Від D до C",
+    ur: "D سے C تک",
+    tr: "D’den C’ye",
+    ar: "من D إلى C"
+  },
+  "Nach der Tonika hörst du Dm7, G7 und Cmaj7.": {
+    fr: "Après la tonique, tu entends Dm7, G7 et Cmaj7.",
+    es: "Después de la tónica escuchas Dm7, G7 y Cmaj7.",
+    it: "Dopo la tonica ascolti Dm7, G7 e Cmaj7.",
+    pl: "Po tonice słyszysz Dm7, G7 i Cmaj7.",
+    uk: "Після тоніки ти чуєш Dm7, G7 і Cmaj7.",
+    ur: "بنیادی سُر کے بعد تم Dm7، G7 اور Cmaj7 سنتے ہو۔",
+    tr: "Tonikten sonra Dm7, G7 ve Cmaj7 duyarsın.",
+    ar: "بعد درجة الأساس تسمع Dm7 وG7 وCmaj7."
+  },
+  "Ergänze den ersten Akkord": {
+    fr: "Complète le premier accord",
+    es: "Completa el primer acorde",
+    it: "Completa il primo accordo",
+    pl: "Uzupełnij pierwszy akord",
+    uk: "Доповни перший акорд",
+    ur: "پہلا کارڈ مکمل کریں",
+    tr: "İlk akoru tamamla",
+    ar: "أكمل التآلف الأول"
+  },
+  "Wähle ii7 (Dm7) und tippe auf „Prüfen“.": {
+    fr: "Choisis ii7 (Dm7) et touche « Vérifier ».",
+    es: "Elige ii7 (Dm7) y pulsa «Comprobar».",
+    it: "Seleziona ii7 (Dm7) e tocca «Verifica».",
+    pl: "Wybierz ii7 (Dm7) i stuknij „Sprawdź”.",
+    uk: "Обери ii7 (Dm7) і натисни «Перевірити».",
+    ur: "ii7 (Dm7) منتخب کریں اور «جانچیں» پر ٹیپ کریں۔",
+    tr: "ii7’yi (Dm7) seç ve “Kontrol et”e dokun.",
+    ar: "اختر ii7 (Dm7) ثم انقر على «تحقّق»."
+  },
+  "Du hast ii–V–I erkannt!": {
+    fr: "Tu as reconnu ii–V–I !",
+    es: "¡Has reconocido ii–V–I!",
+    it: "Hai riconosciuto ii–V–I!",
+    pl: "Rozpoznano ii–V–I!",
+    uk: "Ти впізнав ii–V–I!",
+    ur: "تم نے ii–V–I پہچان لیا!",
+    tr: "ii–V–I’i tanıdın!",
+    ar: "تعرّفت على ii–V–I!"
+  },
+  "Große Terz": {
+    fr: "Tierce majeure",
+    es: "Tercera mayor",
+    it: "Terza maggiore",
+    pl: "Tercja wielka",
+    uk: "Велика терція",
+    ur: "میجر تھرڈ",
+    tr: "Büyük Üçlü",
+    ar: "ثالثة كبيرة"
+  },
+  "Kleine Terz": {
+    fr: "Tierce mineure",
+    es: "Tercera menor",
+    it: "Terza minore",
+    pl: "Tercja mała",
+    uk: "Мала терція",
+    ur: "مائنر تھرڈ",
+    tr: "Küçük Üçlü",
+    ar: "ثالثة صغيرة"
+  },
+  "Beim zweiten Mal hast du eine Terz mehr erkannt.": {
+    fr: "La deuxième fois, tu as reconnu une tierce de plus.",
+    es: "La segunda vez reconociste una tercera más.",
+    it: "La seconda volta hai riconosciuto una terza in più.",
+    pl: "Za drugim razem udało się rozpoznać o jedną tercję więcej.",
+    uk: "Удруге вдалося впізнати на одну терцію більше.",
+    ur: "دوسری بار تم نے ایک تھرڈ زیادہ پہچانا۔",
+    tr: "İkinci seferde bir üçlü daha fazla tanıdın.",
+    ar: "في المرة الثانية تعرّفت على ثالثة واحدة أكثر."
+  },
+  "Beim zweiten Mal hast du {n} Terzen mehr erkannt.": {
+    fr: "La deuxième fois, tu as reconnu {n} tierces de plus.",
+    es: "La segunda vez reconociste {n} terceras más.",
+    it: "La seconda volta hai riconosciuto {n} terze in più.",
+    pl: "Za drugim razem udało się rozpoznać o {n} tercji więcej.",
+    uk: "Удруге вдалося впізнати на {n} терцій більше.",
+    ur: "دوسری بار تم نے {n} تھرڈز زیادہ پہچانے۔",
+    tr: "İkinci seferde {n} üçlü daha fazla tanıdın.",
+    ar: "في المرة الثانية تعرّفت على {n} ثالثات أكثر."
+  },
+  "An beiden Tagen war noch keine Terz richtig.": {
+    fr: "Aucune tierce n’était encore juste lors des deux séries.",
+    es: "En ninguna de las dos rondas hubo una tercera correcta todavía.",
+    it: "In entrambe le giornate non c’è ancora stata una terza corretta.",
+    pl: "W obu seriach żadna tercja nie była jeszcze poprawna.",
+    uk: "В обох серіях поки не було жодної правильної терції.",
+    ur: "دونوں دنوں میں ابھی کوئی تھرڈ درست نہیں تھا۔",
+    tr: "İki günde de henüz doğru üçlü yoktu.",
+    ar: "لم تكن أي ثالثة صحيحة في كلتا الجولتين بعد."
+  },
+  "Beim zweiten Mal war keine Terz richtig.": {
+    fr: "La deuxième fois, aucune tierce n’était juste.",
+    es: "La segunda vez ninguna tercera fue correcta.",
+    it: "La seconda volta nessuna terza era corretta.",
+    pl: "Za drugim razem żadna tercja nie była poprawna.",
+    uk: "Удруге жодна терція не була правильною.",
+    ur: "دوسری بار کوئی تھرڈ درست نہیں تھا۔",
+    tr: "İkinci seferde hiçbir üçlü doğru değildi.",
+    ar: "في المرة الثانية لم تكن أي ثالثة صحيحة."
+  },
+  "Wie gut unterscheidest du kleine und große Terzen heute?": {
+    fr: "Comment distingues-tu tierce mineure et majeure aujourd’hui ?",
+    es: "¿Qué tal distingues hoy las terceras menores y mayores?",
+    it: "Quanto riconosci oggi terze minori e maggiori?",
+    pl: "Jak dobrze odróżniasz dziś tercję małą i wielką?",
+    uk: "Наскільки добре ти розрізняєш малі й великі терції сьогодні?",
+    ur: "آج تم مائنر اور میجر تھرڈز میں کتنی اچھی طرح فرق کر لیتے ہو؟",
+    tr: "Bugün küçük ve büyük üçlüleri ne kadar iyi ayırt ediyorsun?",
+    ar: "ما مدى تمييزك اليوم بين الثالثة الصغيرة والكبيرة؟"
+  },
+  "Freiwillig · 12 Intervalle aufwärts am Flügel": {
+    fr: "Facultatif · 12 intervalles ascendants au piano",
+    es: "Opcional · 12 intervalos ascendentes al piano",
+    it: "Facoltativo · 12 intervalli ascendenti al pianoforte",
+    pl: "Opcjonalnie · 12 interwałów w górę na fortepianie",
+    uk: "За бажанням · 12 висхідних інтервалів на роялі",
+    ur: "اختیاری · پیانو پر 12 چڑھتے انٹرولز",
+    tr: "İsteğe bağlı · Piyanoda 12 çıkıcı aralık",
+    ar: "اختياري · 12 مسافة صاعدة على البيانو"
+  },
+  "12 Terzen hören": {
+    fr: "Écouter 12 tierces",
+    es: "Escuchar 12 terceras",
+    it: "Ascolta 12 terze",
+    pl: "Posłuchaj 12 tercji",
+    uk: "Послухати 12 терцій",
+    ur: "12 تھرڈز سنیں",
+    tr: "12 üçlü dinle",
+    ar: "الاستماع إلى 12 ثالثة"
+  },
+  "Freiwillig · 12 neue Intervalle aufwärts am Flügel": {
+    fr: "Facultatif · 12 nouveaux intervalles ascendants au piano",
+    es: "Opcional · 12 nuevos intervalos ascendentes al piano",
+    it: "Facoltativo · 12 nuovi intervalli ascendenti al pianoforte",
+    pl: "Opcjonalnie · 12 nowych interwałów w górę na fortepianie",
+    uk: "За бажанням · 12 нових висхідних інтервалів на роялі",
+    ur: "اختیاری · پیانو پر 12 نئے چڑھتے انٹرولز",
+    tr: "İsteğe bağlı · Piyanoda 12 yeni çıkıcı aralık",
+    ar: "اختياري · 12 مسافة صاعدة جديدة على البيانو"
+  },
+  "Mein Hörvergleich · Dur und Moll": {
+    fr: "Ma comparaison d’écoute · Majeur et mineur",
+    es: "Mi comparación auditiva · Mayor y menor",
+    it: "Il mio confronto d’ascolto · Maggiore e minore",
+    pl: "Moje porównanie słuchowe · Dur i moll",
+    uk: "Моє слухове порівняння · Мажор і мінор",
+    ur: "میرا سماعتی موازنہ · میجر اور مائنر",
+    tr: "Dinleme karşılaştırmam · Majör ve minör",
+    ar: "مقارنتي السمعية · الكبير والصغير"
+  },
+  "Mein Hörvergleich · Kleine und große Terz": {
+    fr: "Ma comparaison d’écoute · Tierce mineure et majeure",
+    es: "Mi comparación auditiva · Tercera menor y mayor",
+    it: "Il mio confronto d’ascolto · Terza minore e maggiore",
+    pl: "Moje porównanie słuchowe · Tercja mała i wielka",
+    uk: "Моє слухове порівняння · Мала і велика терція",
+    ur: "میرا سماعتی موازنہ · مائنر اور میجر تھرڈ",
+    tr: "Dinleme karşılaştırmam · Küçük ve büyük üçlü",
+    ar: "مقارنتي السمعية · الثالثة الصغيرة والكبيرة"
+  },
+  "Zweite Hörprobe · Kleine oder große Terz?": {
+    fr: "Deuxième écoute · Tierce mineure ou majeure ?",
+    es: "Segunda prueba · ¿Tercera menor o mayor?",
+    it: "Secondo ascolto · Terza minore o maggiore?",
+    pl: "Drugi odsłuch · Tercja mała czy wielka?",
+    uk: "Друге прослуховування · Мала чи велика терція?",
+    ur: "دوسرا جائزہ · مائنر یا میجر تھرڈ؟",
+    tr: "İkinci dinleme · Küçük mü büyük üçlü mü?",
+    ar: "الجولة الثانية · ثالثة صغيرة أم كبيرة؟"
+  },
+  "Kleine oder große Terz?": {
+    fr: "Tierce mineure ou majeure ?",
+    es: "¿Tercera menor o mayor?",
+    it: "Terza minore o maggiore?",
+    pl: "Tercja mała czy wielka?",
+    uk: "Мала чи велика терція?",
+    ur: "مائنر یا میجر تھرڈ؟",
+    tr: "Küçük mü büyük üçlü mü?",
+    ar: "ثالثة صغيرة أم كبيرة؟"
+  },
+  "Du hörst zwölf Terzen aufwärts jeweils einmal. Wähle danach kleine oder große Terz. Das Ergebnis siehst du am Ende.": {
+    fr: "Tu entends douze tierces ascendantes une fois chacune. Choisis tierce mineure ou majeure après chaque intervalle. Tu verras ton résultat à la fin.",
+    es: "Escucharás doce terceras ascendentes una sola vez cada una. Elige tercera menor o mayor tras cada intervalo. Verás tu resultado al final.",
+    it: "Ascolterai dodici terze ascendenti una volta ciascuna. Scegli terza minore o maggiore dopo ognuna. Vedrai il risultato alla fine.",
+    pl: "Usłyszysz dwanaście tercji w górę po jednym razie. Po każdej wybierz tercję małą lub wielką. Wynik zobaczysz na końcu.",
+    uk: "Ти почуєш дванадцять висхідних терцій по одному разу. Після кожної обери малу або велику терцію. Результат з’явиться наприкінці.",
+    ur: "تم بارہ چڑھتے تھرڈز ایک ایک بار سنو گے۔ ہر ایک کے بعد مائنر یا میجر تھرڈ چنو۔ نتیجہ آخر میں نظر آئے گا۔",
+    tr: "On iki çıkıcı üçlüyü birer kez duyacaksın. Her birinden sonra küçük veya büyük üçlü seç. Sonucu sonunda göreceksin.",
+    ar: "ستسمع اثنتي عشرة ثالثة صاعدة مرة واحدة لكل منها. اختر ثالثة صغيرة أو كبيرة بعد كل مسافة، وسترى النتيجة في النهاية."
+  },
+  "Das Intervall konnte nicht abgespielt werden. Versuche es erneut.": {
+    fr: "Impossible de jouer l’intervalle. Réessaie.",
+    es: "No se pudo reproducir el intervalo. Inténtalo de nuevo.",
+    it: "Impossibile riprodurre l’intervallo. Riprova.",
+    pl: "Nie udało się odtworzyć interwału. Spróbuj ponownie.",
+    uk: "Не вдалося відтворити інтервал. Спробуй ще раз.",
+    ur: "انٹرول بجایا نہیں جا سکا۔ دوبارہ کوشش کریں۔",
+    tr: "Aralık çalınamadı. Tekrar dene.",
+    ar: "تعذّر تشغيل المسافة. حاول مرة أخرى."
+  },
+  "Unterbrochen. Beim Fortsetzen hörst du dasselbe Intervall noch einmal.": {
+    fr: "En pause. En reprenant, tu réentendras le même intervalle.",
+    es: "En pausa. Al continuar volverás a escuchar el mismo intervalo.",
+    it: "In pausa. Riprendendo riascolterai lo stesso intervallo.",
+    pl: "Przerwano. Po wznowieniu usłyszysz ponownie ten sam interwał.",
+    uk: "Призупинено. Після продовження пролунає той самий інтервал.",
+    ur: "روک دیا گیا۔ جاری رکھنے پر یہی انٹرول دوبارہ سنائی دے گا۔",
+    tr: "Duraklatıldı. Devam ettiğinde aynı aralığı yeniden duyacaksın.",
+    ar: "تم الإيقاف مؤقتاً. عند المتابعة ستسمع المسافة نفسها مرة أخرى."
+  },
+  "Ein früheres Intervall": {
+    fr: "Un intervalle précédent",
+    es: "Un intervalo anterior",
+    it: "Un intervallo precedente",
+    pl: "Wcześniejszy interwał",
+    uk: "Попередній інтервал",
+    ur: "پچھلا ایک انٹرول",
+    tr: "Önceki bir aralık",
+    ar: "مسافة سابقة"
+  },
+  "Der Ton ist aus. Schalte ihn ein und hör das Intervall noch einmal.": {
+    fr: "Le son est coupé. Active-le et réécoute l’intervalle.",
+    es: "El sonido está desactivado. Actívalo y vuelve a escuchar el intervalo.",
+    it: "L’audio è disattivato. Attivalo e riascolta l’intervallo.",
+    pl: "Dźwięk jest wyłączony. Włącz go i posłuchaj interwału ponownie.",
+    uk: "Звук вимкнено. Увімкни його та послухай інтервал ще раз.",
+    ur: "آواز بند ہے۔ اسے آن کریں اور انٹرول دوبارہ سنیں۔",
+    tr: "Ses kapalı. Sesi aç ve aralığı tekrar dinle.",
+    ar: "الصوت مكتوم. شغّل الصوت واستمع إلى المسافة مرة أخرى."
+  },
+  "Unterbrochen. Du kannst dasselbe Intervall noch einmal abspielen.": {
+    fr: "En pause. Tu peux rejouer le même intervalle.",
+    es: "En pausa. Puedes volver a reproducir el mismo intervalo.",
+    it: "In pausa. Puoi riprodurre di nuovo lo stesso intervallo.",
+    pl: "Przerwano. Możesz odtworzyć ten sam interwał jeszcze raz.",
+    uk: "Призупинено. Можеш відтворити цей самий інтервал ще раз.",
+    ur: "روک دیا گیا۔ تم یہی انٹرول دوبارہ بجا سکتے ہو۔",
+    tr: "Duraklatıldı. Aynı aralığı tekrar çalabilirsin.",
+    ar: "تم الإيقاف مؤقتاً. يمكنك تشغيل المسافة نفسها مرة أخرى."
+  },
+  "Kleine oder große Terz? Danach siehst du deine frühere Wahl und die Lösung.": {
+    fr: "Tierce mineure ou majeure ? Juste après, tu verras ton choix précédent et la réponse.",
+    es: "¿Tercera menor o mayor? Justo después verás tu elección anterior y la respuesta.",
+    it: "Terza minore o maggiore? Subito dopo vedrai la tua scelta precedente e la risposta.",
+    pl: "Tercja mała czy wielka? Zaraz potem zobaczysz swój wcześniejszy wybór i odpowiedź.",
+    uk: "Мала чи велика терція? Одразу після цього побачиш свій попередній вибір і відповідь.",
+    ur: "مائنر یا میجر تھرڈ؟ فوراً بعد تمہیں اپنا پچھلا انتخاب اور درست جواب نظر آئے گا۔",
+    tr: "Küçük mü büyük üçlü mü? Hemen ardından önceki seçimini ve yanıtı göreceksin.",
+    ar: "ثالثة صغيرة أم كبيرة؟ سترى مباشرة بعدها اختيارك السابق والإجابة الصحيحة."
+  },
+  "Vergleiche kleine und große Terz aufwärts vom selben Startton.": {
+    fr: "Compare tierce mineure et tierce majeure ascendantes à partir exactement de la même note de départ.",
+    es: "Compara tercera menor y mayor ascendentes desde exactamente la misma nota inicial.",
+    it: "Confronta terza minore e maggiore ascendenti partendo dalla stessa identica nota iniziale.",
+    pl: "Porównaj tercję małą i wielką w górę od dokładnie tego samego dźwięku startowego.",
+    uk: "Порівняй малу й велику терції вгору від того самого початкового тону.",
+    ur: "بالکل ایک ہی ابتدائی سُر سے چڑھتے مائنر اور میجر تھرڈ کا موازنہ کریں۔",
+    tr: "Aynı başlangıç sesinden çıkan küçük ve büyük üçlüyü karşılaştır.",
+    ar: "قارن بين الثالثة الصغيرة والكبيرة الصاعدتين من نغمة البداية نفسها تماماً."
+  },
+  "Dieses Intervall": {
+    fr: "Cet intervalle",
+    es: "Este intervalo",
+    it: "Questo intervallo",
+    pl: "Ten interwał",
+    uk: "Цей інтервал",
+    ur: "یہ انٹرول",
+    tr: "Bu aralık",
+    ar: "هذه المسافة"
+  },
+  "Große Terz klingt …": {
+    fr: "Tierce majeure joue…",
+    es: "Suena tercera mayor…",
+    it: "Suona terza maggiore…",
+    pl: "Brzmi tercja wielka…",
+    uk: "Звучить велика терція…",
+    ur: "میجر تھرڈ بج رہا ہے…",
+    tr: "Büyük üçlü çalınıyor…",
+    ar: "تُعزف الثالثة الكبيرة…"
+  },
+  "Kleine Terz klingt …": {
+    fr: "Tierce mineure joue…",
+    es: "Suena tercera menor…",
+    it: "Suona terza minore…",
+    pl: "Brzmi tercja mała…",
+    uk: "Звучить мала терція…",
+    ur: "مائنر تھرڈ بج رہا ہے…",
+    tr: "Küçük üçlü çalınıyor…",
+    ar: "تُعزف الثالثة الصغيرة…"
+  },
+  "Kleine und große Terz vergleichen": {
+    fr: "Comparer tierce mineure et majeure",
+    es: "Comparar tercera menor y mayor",
+    it: "Confronta terza minore e maggiore",
+    pl: "Porównaj tercję małą i wielką",
+    uk: "Порівняти малу й велику терцію",
+    ur: "مائنر اور میجر تھرڈ کا موازنہ کریں",
+    tr: "Küçük ve büyük üçlüyü karşılaştır",
+    ar: "مقارنة الثالثة الصغيرة والكبيرة"
+  },
+  "Hör beide Terzen aufwärts frei vom selben Startton am Flügel.": {
+    fr: "Écoute librement les deux tierces ascendantes depuis la même note de départ au piano.",
+    es: "Escucha libremente ambas terceras ascendentes desde la misma nota inicial al piano.",
+    it: "Ascolta liberamente entrambe le terze ascendenti dalla stessa nota iniziale al pianoforte.",
+    pl: "Posłuchaj swobodnie obu tercji w górę od tego samego dźwięku startowego na fortepianie.",
+    uk: "Послухай вільно обидві терції вгору від того самого початкового тону на роялі.",
+    ur: "پیانو پر ایک ہی ابتدائی سُر سے دونوں چڑھتے تھرڈز آزادانہ سنیں۔",
+    tr: "Piyanoda aynı başlangıç sesinden her iki çıkıcı üçlüyü özgürce dinle.",
+    ar: "استمع بحرية إلى كلتا الثالثتين الصاعدتين من نغمة البداية نفسها على البيانو."
+  },
+  "„Weiterüben“ öffnet „Intervalle nacheinander“ (Bis zur Quinte) – dort kommen auch Sekunden, Quarte und Quinte vor.": {
+    fr: "« Continuer » ouvre « Intervalles mélodiques » (Jusqu’à la quinte), qui inclut aussi secondes, quarte et quinte.",
+    es: "«Seguir practicando» abre «Intervalos melódicos» (Hasta la quinta), que también incluye segundas, cuarta y quinta.",
+    it: "«Continua» apre «Intervalli melodici» (Fino alla quinta), che include anche seconde, quarta e quinta.",
+    pl: "„Ćwicz dalej” otwiera „Interwały melodyczne” (Do kwinty) – pojawiają się tam też sekundy, kwarta i kwinta.",
+    uk: "«Продовжити» відкриває «Мелодичні інтервали» (До квінти) — там є також секунди, кварта й квінта.",
+    ur: "«مشق جاری رکھیں» «دھنی انٹرولز» (پنجم تک) کھولتا ہے — اس میں سیکنڈز، فورتھ اور ففتھ بھی شامل ہیں۔",
+    tr: "“Çalışmaya devam et”, ikilileri, dörtlüyü ve beşliyi de içeren “Melodik Aralıklar” (Beşliye kadar) alıştırmasını açar.",
+    ar: "يفتح «متابعة التدرّب» تمرين «المسافات اللحنية» (حتى الخامسة)، وهو يشمل أيضاً الثواني والرابعة والخامسة."
+  },
+  "Früheres Intervall noch einmal hören": {
+    fr: "Réécouter un intervalle précédent",
+    es: "Volver a escuchar un intervalo anterior",
+    it: "Riascolta un intervallo precedente",
+    pl: "Posłuchaj wcześniejszego interwału",
+    uk: "Послухати попередній інтервал ще раз",
+    ur: "پچھلا انٹرول دوبارہ سنیں",
+    tr: "Önceki bir aralığı tekrar dinle",
+    ar: "الاستماع إلى مسافة سابقة مجدداً"
+  },
+  "Kleine und große Terz frei vergleichen": {
+    fr: "Comparer librement tierce mineure et majeure",
+    es: "Comparar libremente tercera menor y mayor",
+    it: "Confronta liberamente terza minore e maggiore",
+    pl: "Swobodnie porównaj tercję małą i wielką",
+    uk: "Вільно порівняти малу й велику терцію",
+    ur: "مائنر اور میجر تھرڈ کا آزادانہ موازنہ کریں",
+    tr: "Küçük ve büyük üçlüyü özgürce karşılaştır",
+    ar: "مقارنة الثالثة الصغيرة والكبيرة بحرية"
+  },
+  "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Intervalle nacheinander“ (Bis zur Quinte) mit weiteren Intervallen.": {
+    fr: "Un instantané sans effet sur ta progression. « Continuer » ouvre « Intervalles mélodiques » (Jusqu’à la quinte) avec d’autres intervalles.",
+    es: "Una instantánea sin efecto en tu progreso. «Seguir practicando» abre «Intervalos melódicos» (Hasta la quinta) con otros intervalos.",
+    it: "Un’istantanea senza effetto sui tuoi progressi. «Continua» apre «Intervalli melodici» (Fino alla quinta) con altri intervalli.",
+    pl: "Migawka bez wpływu na postępy w ćwiczeniach. „Ćwicz dalej” otwiera „Interwały melodyczne” (Do kwinty) z innymi interwałami.",
+    uk: "Зріз моменту без впливу на твій прогрес. «Продовжити» відкриває «Мелодичні інтервали» (До квінти) з іншими інтервалами.",
+    ur: "ایک وقتی جھلک جس کا تمہاری مشق کی پیش رفت پر کوئی اثر نہیں۔ «مشق جاری رکھیں» «دھنی انٹرولز» (پنجم تک) کھولتا ہے جس میں مزید انٹرولز شامل ہیں۔",
+    tr: "Çalışma ilerlemeni etkilemeyen anlık bir görünüm. “Çalışmaya devam et”, diğer aralıklarla birlikte “Melodik Aralıklar” (Beşliye kadar) alıştırmasını açar.",
+    ar: "لقطة لحظية لا تؤثر على تقدّمك في التدريب. يفتح «متابعة التدرّب» تمرين «المسافات اللحنية» (حتى الخامسة) مع مسافات أخرى."
+  },
+  "Mein Hörvergleich · Terzen": {
+    fr: "Ma comparaison d’écoute · Tierces",
+    es: "Mi comparación auditiva · Terceras",
+    it: "Il mio confronto d’ascolto · Terze",
+    pl: "Moje porównanie słuchowe · Tercje",
+    uk: "Моє слухове порівняння · Терції",
+    ur: "میرا سماعتی موازنہ · تھرڈز",
+    tr: "Dinleme karşılaştırmam · Üçlüler",
+    ar: "مقارنتي السمعية · الثالثات"
+  },
+  "Startton: {note}": {
+    fr: "Note de départ : {note}",
+    es: "Nota inicial: {note}",
+    it: "Nota iniziale: {note}",
+    pl: "Dźwięk startowy: {note}",
+    uk: "Початковий звук: {note}",
+    ur: "ابتدائی سُر: {note}",
+    tr: "Başlangıç sesi: {note}",
+    ar: "نغمة البداية: {note}"
+  },
+  "Anderer Startton": {
+    fr: "Autre note de départ",
+    es: "Otra nota inicial",
+    it: "Altra nota iniziale",
+    pl: "Inny dźwięk startowy",
+    uk: "Інший початковий звук",
+    ur: "دوسرا ابتدائی سُر",
+    tr: "Başka başlangıç sesi",
+    ar: "نغمة بداية أخرى"
+  },
+  "▶ Kleine Terz": {
+    fr: "▶ Tierce mineure",
+    es: "▶ Tercera menor",
+    it: "▶ Terza minore",
+    pl: "▶ Tercja mała",
+    uk: "▶ Мала терція",
+    ur: "▶ مائنر تھرڈ",
+    tr: "▶ Küçük Üçlü",
+    ar: "▶ ثالثة صغيرة"
+  },
+  "▶ Große Terz": {
+    fr: "▶ Tierce majeure",
+    es: "▶ Tercera mayor",
+    it: "▶ Terza maggiore",
+    pl: "▶ Tercja wielka",
+    uk: "▶ Велика терція",
+    ur: "▶ میجر تھرڈ",
+    tr: "▶ Büyük Üçlü",
+    ar: "▶ ثالثة كبيرة"
+  },
+  "♫ Zugabe hören · Kleine und große Terz": {
+    fr: "♫ Écouter le bis · Tierce mineure et majeure",
+    es: "♫ Escuchar el bis · Tercera menor y mayor",
+    it: "♫ Ascolta il bis · Terza minore e maggiore",
+    pl: "♫ Posłuchaj bisu · Tercja mała i wielka",
+    uk: "♫ Послухати на біс · Мала і велика терція",
+    ur: "♫ اضافی دھن سنیں · مائنر اور میجر تھرڈ",
+    tr: "♫ Bis dinle · Küçük ve büyük üçlü",
+    ar: "♫ استمع إلى عزف إضافي · ثالثة صغيرة وكبيرة"
+  },
+  "Zuerst die große, dann die kleine Terz vom selben Startton.": {
+    fr: "D’abord la tierce majeure, puis la tierce mineure depuis la même note de départ.",
+    es: "Primero la tercera mayor, luego la tercera menor desde la misma nota inicial.",
+    it: "Prima la terza maggiore, poi la terza minore dalla stessa nota iniziale.",
+    pl: "Najpierw tercja wielka, potem tercja mała od tego samego dźwięku startowego.",
+    uk: "Спочатку велика терція, потім мала терція від того самого початкового тону.",
+    ur: "پہلے میجر تھرڈ، پھر اسی ابتدائی سُر سے مائنر تھرڈ۔",
+    tr: "Önce aynı başlangıç sesinden büyük üçlü, ardından küçük üçlü.",
+    ar: "أولًا الثالثة الكبيرة، ثم الثالثة الصغيرة من نغمة البداية نفسها."
+  },
+  "Zuerst große, dann kleine Terz.": {
+    fr: "D’abord tierce majeure, puis mineure.",
+    es: "Primero tercera mayor, luego menor.",
+    it: "Prima terza maggiore, poi minore.",
+    pl: "Najpierw tercja wielka, potem mała.",
+    uk: "Спочатку велика терція, потім мала.",
+    ur: "پہلے میجر تھرڈ، پھر مائنر تھرڈ۔",
+    tr: "Önce büyük, sonra küçük üçlü.",
+    ar: "أولًا الثالثة الكبيرة، ثم الصغيرة."
+  },
+  "Anfang mit großer Terz": {
+    fr: "Début en tierce majeure",
+    es: "Comienzo con tercera mayor",
+    it: "Inizio con terza maggiore",
+    pl: "Początek z tercją wielką",
+    uk: "Початок із великої терції",
+    ur: "میجر تھرڈ کے ساتھ آغاز",
+    tr: "Büyük üçlüyle başlangıç",
+    ar: "بداية بثالثة كبيرة"
+  },
+  "Anfang mit kleiner Terz": {
+    fr: "Début en tierce mineure",
+    es: "Comienzo con tercera menor",
+    it: "Inizio con terza minore",
+    pl: "Początek z tercją małą",
+    uk: "Початок із малої терції",
+    ur: "مائنر تھرڈ کے ساتھ آغاز",
+    tr: "Küçük üçlüyle başlangıç",
+    ar: "بداية بثالثة صغيرة"
+  },
+  "Nur der zweite Ton ändert sich. Welcher Anfang gefällt dir besser?": {
+    fr: "Seule la deuxième note change. Quel début préfères-tu ?",
+    es: "Solo cambia la segunda nota. ¿Qué comienzo prefieres?",
+    it: "Cambia solo la seconda nota. Quale inizio preferisci?",
+    pl: "Zmienia się tylko drugi dźwięk. Który początek podoba ci się bardziej?",
+    uk: "Змінюється лише друга нота. Який початок тобі подобається більше?",
+    ur: "صرف دوسرا سُر بدلتا ہے۔ تمہیں کون سا آغاز زیادہ پسند ہے؟",
+    tr: "Yalnızca ikinci nota değişiyor. Hangi başlangıcı daha çok beğendin?",
+    ar: "تتغيّر النغمة الثانية فقط. أيّ البدايتين تفضّل؟"
+  },
+  "Jazz-Voicings verstehen": {
+    fr: "Comprendre les voicings de jazz",
+    es: "Explorar voicings de jazz",
+    it: "Esplora i voicing jazz",
+    pl: "Poznaj voicingi jazzowe",
+    uk: "Зрозуміти джазові войсінги",
+    ur: "جاز وائسنگز سمجھیں",
+    tr: "Caz voicinglerini keşfet",
+    ar: "استكشاف توزيعات الجاز"
   }
 });

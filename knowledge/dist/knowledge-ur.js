@@ -2720,45 +2720,45 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button class="btn-tool" data-open-tuner>ٹیونر کھولیں →</button>
         </div>
       </div>
-    `},{"id":"art-jazz-voicings","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 19h18M3 12h18M3 5h18\"/><circle cx=\"7\" cy=\"19\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"5\" r=\"2\" fill=\"currentColor\"/></svg>","badgeClass":"badge-peach","title":"Hearing jazz voicings","subtitle":"How the third and seventh shape the sound and when the fifth matters","tag":"Jazz harmony","render":() => `
+    `},{"id":"art-jazz-voicings","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 19h18M3 12h18M3 5h18\"/><circle cx=\"7\" cy=\"19\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"5\" r=\"2\" fill=\"currentColor\"/></svg>","badgeClass":"badge-peach","title":"جاز وائسنگز سننا","subtitle":"تھرڈ اور سیونتھ آواز کو کیسے ڈھالتے ہیں اور ففتھ کب فیصلہ کن ہوتا ہے","tag":"جاز ہارمونی","render":() => `
       <div class="article-body">
-        <h2>One chord, two voicings</h2>
-        <p class="article-lead">A voicing is the way chord tones are distributed among the voices. Listen to C7 twice. The root C stays in the bass. Which note moves up?</p>
+        <h2>ایک کارڈ، دو وائسنگز</h2>
+        <p class="article-lead">وائسنگ سے مراد آوازوں میں کارڈ کے سُروں کی تقسیم ہے۔ C7 کو دو بار سنیں۔ بنیادی سُر C باس میں رہتا ہے۔ کون سا سُر اوپر جاتا ہے؟</p>
         <div class="article-highlight-box">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Close C7</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Open C7</button>
-          <p>The third, E, jumps up an octave. The minor seventh now lies below the third. This note is called B♭ in international notation and B in German notation.</p>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ قریبی C7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ کھلا C7</button>
+          <p>تھرڈ یعنی E ایک آکٹیو اوپر چھلانگ لگاتا ہے۔ اب چھوٹا سیونتھ، تھرڈ کے نیچے آ جاتا ہے۔ بین الاقوامی تحریر میں اس سُر کو B♭ اور جرمن تحریر میں B کہا جاتا ہے۔</p>
         </div>
-        <h3>What you can leave out</h3>
-        <p>Both examples omit the fifth, G. Above C, the major third and minor seventh already identify C7. Raise the seventh by a semitone to get Cmaj7. Add D, the major ninth, to make Cmaj9.</p>
-        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 without the fifth</button>
-        <h3>When one semitone matters</h3>
-        <p>The next two chords share the same root, minor third and minor seventh. Listen for the fifth, G, among the other notes. In the second example it drops a semitone.</p>
+        <h3>آپ کیا چھوڑ سکتے ہیں</h3>
+        <p>دونوں مثالوں میں ففتھ یعنی G شامل نہیں ہے۔ C کے اوپر بڑا تھرڈ اور چھوٹا سیونتھ پہلے ہی بتا دیتے ہیں کہ یہ C7 ہے۔ سیونتھ کو ایک سیمی ٹون اوپر اٹھائیں تو Cmaj7 بن جاتا ہے۔ بڑا نائنتھ یعنی D شامل کریں تو Cmaj9 بن جاتا ہے۔</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ ففتھ کے بغیر Cmaj9</button>
+        <h3>جب ایک سیمی ٹون فیصلہ کرتا ہے</h3>
+        <p>اگلے دو کارڈز میں بنیادی سُر، چھوٹا تھرڈ اور چھوٹا سیونتھ ایک جیسے رہتے ہیں۔ باقی سُروں کے درمیان ففتھ یعنی G پر دھیان دیں۔ دوسری مثال میں یہ ایک سیمی ٹون نیچے اترتا ہے۔</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
-          <p>That diminished fifth is what makes the half-diminished chord stand out.</p>
+          <p>یہی ڈمنشڈ ففتھ، ہاف ڈمنشڈ کارڈ کو نمایاں بناتا ہے۔</p>
         </div>
-        <p>For more practice with maj9, 7♭9 and 7♯9, try level 4 of “Chords (Simultaneous)”.</p>
-      </div>`},{"id":"art-jazz-progressions","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4\"/></svg>","badgeClass":"badge-sage","title":"Hearing jazz progressions","subtitle":"From ii–V–I to turnarounds and tritone substitution","tag":"Jazz harmony","render":() => `
+        <p>maj9، 7♭9 اور 7♯9 کی مزید مشق کے لیے «کارڈز (بیک وقت)» کا لیول 4 آزمائیں۔</p>
+      </div>`},{"id":"art-jazz-progressions","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4\"/></svg>","badgeClass":"badge-sage","title":"جاز پروگریشنز سننا","subtitle":"ii–V–I سے ٹرن اراؤنڈز اور ٹرائٹون متبادل تک","tag":"جاز ہارمنی","render":() => `
       <div class="article-body">
-        <h2>Two paths to C major</h2>
-        <p class="article-lead">Follow the bass. Does it start on D or F? Both progressions lead through G7 back to the tonic Cmaj7. These examples start right away. In the exercise you hear the tonic first for orientation.</p>
+        <h2>C میجر کی طرف دو راستے</h2>
+        <p class="article-lead">باس کو غور سے سنیں۔ کیا یہ D سے شروع ہوتا ہے یا F سے؟ دونوں پروگریشنز G7 سے گزرتے ہوئے واپس ٹانک Cmaj7 پر آتی ہیں۔ یہ مثالیں فوراً شروع ہو جاتی ہیں۔ مشق میں رہنمائی کے لیے پہلے ٹانک سنائی دیتا ہے۔</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
           <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
-          <p>Dm7 is built on the second degree. We call ii7–V7–Imaj7 a ii–V–I for short. The F in Dm7 stays in G7 and then drops a semitone to E. In the second example the bass starts on the fourth degree.</p>
+          <p>Dm7 دوسرے درجے پر بنتا ہے۔ ہم ii7–V7–Imaj7 کو مختصراً ii–V–I کہتے ہیں۔ Dm7 کا F سُر G7 میں برقرار رہتا ہے اور پھر ایک سیمی ٹون نیچے اتر کر E بن جاتا ہے۔ دوسری مثال میں باس چوتھے درجے سے شروع ہوتا ہے۔</p>
         </div>
-        <h3>In minor</h3>
-        <p>Above D you now hear F, A♭ and C. The diminished fifth A♭ turns Dm7 into a half-diminished chord (iiø7). Compare it with Fm7 (iv7). Here G7 resolves to a plain C minor triad.</p>
+        <h3>مائنر میں</h3>
+        <p>D کے اوپر اب آپ F، A♭ اور C سنتے ہیں۔ کم ففتھ A♭ کی وجہ سے Dm7 ہاف ڈمنشڈ کورڈ (iiø7) بن جاتا ہے۔ اس کا موازنہ Fm7 (iv7) سے کریں۔ یہاں G7 ایک سادہ C مائنر ٹرائیڈ پر حل ہوتا ہے۔</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
-        <h3>A turnaround leads back to the start</h3>
-        <p>Play the progression twice in a row. The open ending on G7 pulls back to Cmaj7. In the second example the third of Am7 rises from C to C♯. This turns vi7 into the secondary dominant A7 (VI7), leading to Dm7.</p>
+        <h3>ٹرن اراؤنڈ واپس شروعات پر لے آتا ہے</h3>
+        <p>پروگریشن کو لگاتار دو بار سنیں۔ G7 پر کھلا اختتام دوبارہ Cmaj7 کی طرف کھینچتا ہے۔ دوسری مثال میں Am7 کا تھرڈ C سے بڑھ کر C♯ ہو جاتا ہے۔ اس طرح vi7 سیکنڈری ڈومیننٹ A7 (VI7) بن جاتا ہے، جو Dm7 کی طرف لے جاتا ہے۔</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
-        <h3>Tritone substitution</h3>
-        <p>Replace G7 with D♭7 (♭II7). Their roots G and D♭ are a tritone apart. Both guide tones of G7, B and F, still sound. In D♭7 we spell B as C♭. The third and seventh swap roles. The bass moves down two semitones from D through D♭ to C.</p>
+        <h3>ٹرائٹون متبادل</h3>
+        <p>G7 کی جگہ D♭7 (♭II7) رکھیں۔ ان کے بنیادی سُر G اور D♭ ایک ٹرائٹون کے فاصلے پر ہیں۔ G7 کے دونوں گائیڈ ٹونز، B اور F، اب بھی سنائی دیتے ہیں۔ D♭7 میں ہم B کو C♭ لکھتے ہیں۔ تھرڈ اور سیونتھ اپنے کردار بدل لیتے ہیں۔ باس دو سیمی ٹون نیچے اتر کر D سے D♭ کے راستے C پر آتا ہے۔</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`}];

@@ -2738,45 +2738,45 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button class="btn-tool" data-open-tuner>Otwórz tuner →</button>
         </div>
       </div>
-    `},{"id":"art-jazz-voicings","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 19h18M3 12h18M3 5h18\"/><circle cx=\"7\" cy=\"19\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"5\" r=\"2\" fill=\"currentColor\"/></svg>","badgeClass":"badge-peach","title":"Hearing jazz voicings","subtitle":"How the third and seventh shape the sound and when the fifth matters","tag":"Jazz harmony","render":() => `
+    `},{"id":"art-jazz-voicings","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 19h18M3 12h18M3 5h18\"/><circle cx=\"7\" cy=\"19\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"5\" r=\"2\" fill=\"currentColor\"/></svg>","badgeClass":"badge-peach","title":"Słyszenie voicingów jazzowych","subtitle":"Jak tercja i septyma kształtują brzmienie i kiedy decyduje kwinta","tag":"Harmonia jazzowa","render":() => `
       <div class="article-body">
-        <h2>One chord, two voicings</h2>
-        <p class="article-lead">A voicing is the way chord tones are distributed among the voices. Listen to C7 twice. The root C stays in the bass. Which note moves up?</p>
+        <h2>Jeden akord, dwa voicingi</h2>
+        <p class="article-lead">Voicing to sposób rozłożenia składników akordu między głosy. Posłuchaj dwukrotnie C7. Pryma C zostaje w basie. Który dźwięk wędruje w górę?</p>
         <div class="article-highlight-box">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Close C7</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Open C7</button>
-          <p>The third, E, jumps up an octave. The minor seventh now lies below the third. This note is called B♭ in international notation and B in German notation.</p>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 skupiony</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 rozległy</button>
+          <p>Tercja E skacze o oktawę w górę. Teraz septyma mała leży poniżej tercji. Dźwięk ten w zapisie międzynarodowym nazywa się B♭, a w zapisie niemieckim B.</p>
         </div>
-        <h3>What you can leave out</h3>
-        <p>Both examples omit the fifth, G. Above C, the major third and minor seventh already identify C7. Raise the seventh by a semitone to get Cmaj7. Add D, the major ninth, to make Cmaj9.</p>
-        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 without the fifth</button>
-        <h3>When one semitone matters</h3>
-        <p>The next two chords share the same root, minor third and minor seventh. Listen for the fifth, G, among the other notes. In the second example it drops a semitone.</p>
+        <h3>Co możesz pominąć</h3>
+        <p>Oba przykłady obywają się bez kwinty G. Nad dźwiękiem C już sama tercja wielka i septyma mała pozwalają rozpoznać C7. Podnieś septymę o półton, a powstanie Cmaj7. Dodaj D, czyli nonę wielką, aby uzyskać Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 bez kwinty</button>
+        <h3>Kiedy decyduje jeden półton</h3>
+        <p>Kolejne dwa akordy mają tę samą prymę, tercję małą i septymę małą. Śledź kwintę G pośród pozostałych dźwięków. W drugim przykładzie opada ona o półton.</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
-          <p>That diminished fifth is what makes the half-diminished chord stand out.</p>
+          <p>Dopiero ta kwinta zmniejszona sprawia, że akord półzmniejszony staje się wyraźnie słyszalny.</p>
         </div>
-        <p>For more practice with maj9, 7♭9 and 7♯9, try level 4 of “Chords (Simultaneous)”.</p>
-      </div>`},{"id":"art-jazz-progressions","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4\"/></svg>","badgeClass":"badge-sage","title":"Hearing jazz progressions","subtitle":"From ii–V–I to turnarounds and tritone substitution","tag":"Jazz harmony","render":() => `
+        <p>Aby poćwiczyć więcej z maj9, 7♭9 i 7♯9, wypróbuj poziom 4 w trybie „Akordy (Jednoczesne)”.</p>
+      </div>`},{"id":"art-jazz-progressions","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 8h4m3 4h4m3 4h4M3 14h4m3 4h4m3 4h4M3 2h4m3 4h4m3 4h4\"/></svg>","badgeClass":"badge-sage","title":"Słyszenie progresji jazzowych","subtitle":"Od ii–V–I do turnaroundów i substytucji trytonowej","tag":"Harmonia jazzowa","render":() => `
       <div class="article-body">
-        <h2>Two paths to C major</h2>
-        <p class="article-lead">Follow the bass. Does it start on D or F? Both progressions lead through G7 back to the tonic Cmaj7. These examples start right away. In the exercise you hear the tonic first for orientation.</p>
+        <h2>Dwie drogi do C-dur</h2>
+        <p class="article-lead">Śledź linię basu. Zaczyna się od D czy od F? Oba połączenia prowadzą przez G7 z powrotem do toniki Cmaj7. Te przykłady słyszysz od razu. W ćwiczeniu najpierw zabrzmi tonika dla orientacji.</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
           <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
-          <p>Dm7 is built on the second degree. We call ii7–V7–Imaj7 a ii–V–I for short. The F in Dm7 stays in G7 and then drops a semitone to E. In the second example the bass starts on the fourth degree.</p>
+          <p>Dm7 leży na drugim stopniu. Połączenie ii7–V7–Imaj7 nazywamy w skrócie ii–V–I. Dźwięk F z Dm7 zostaje w G7, a potem opada o półton na E. W drugim przykładzie bas startuje na czwartym stopniu.</p>
         </div>
-        <h3>In minor</h3>
-        <p>Above D you now hear F, A♭ and C. The diminished fifth A♭ turns Dm7 into a half-diminished chord (iiø7). Compare it with Fm7 (iv7). Here G7 resolves to a plain C minor triad.</p>
+        <h3>W moll</h3>
+        <p>Nad dźwiękiem D słyszysz teraz F, A♭ i C. Kwinta zmniejszona A♭ zamienia Dm7 w akord półzmniejszony (iiø7). Porównaj go z Fm7 (iv7). Tutaj G7 rozwiązuje się na zwykły trójdźwięk c-moll.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
-        <h3>A turnaround leads back to the start</h3>
-        <p>Play the progression twice in a row. The open ending on G7 pulls back to Cmaj7. In the second example the third of Am7 rises from C to C♯. This turns vi7 into the secondary dominant A7 (VI7), leading to Dm7.</p>
+        <h3>Turnaround prowadzi z powrotem na początek</h3>
+        <p>Posłuchaj tej progresji dwa razy z rzędu. Otwarte zakończenie na G7 znów ciągnie do Cmaj7. W drugim przykładzie tercja akordu Am7 podnosi się z C na C♯. Dzięki temu vi7 staje się dominantą wtrąconą A7 (VI7), która dąży do Dm7.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
-        <h3>Tritone substitution</h3>
-        <p>Replace G7 with D♭7 (♭II7). Their roots G and D♭ are a tritone apart. Both guide tones of G7, B and F, still sound. In D♭7 we spell B as C♭. The third and seventh swap roles. The bass moves down two semitones from D through D♭ to C.</p>
+        <h3>Substytucja trytonowa</h3>
+        <p>Zastąp G7 akordem D♭7 (♭II7). Ich prymy G i D♭ dzieli tryton. Oba dźwięki prowadzące z G7 — B i F — nadal brzmią w tym współbrzmieniu. W D♭7 dźwięk B zapisujemy jako C♭. Tercja i septyma zamieniają się rolami. Bas schodzi o dwa półtony z D przez D♭ do C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`}];

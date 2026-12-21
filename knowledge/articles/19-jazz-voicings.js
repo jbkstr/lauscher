@@ -5,9 +5,42 @@ registerArticle({
   id: "art-jazz-voicings",
   icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 19h18M3 12h18M3 5h18"/><circle cx="7" cy="19" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="17" cy="5" r="2" fill="currentColor"/></svg>',
   badgeClass: "badge-peach",
-  title: text({de: "Jazz-Voicings hören", en: "Hearing jazz voicings"}),
-  subtitle: text({de: "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet", en: "How the third and seventh shape the sound and when the fifth matters"}),
-  tag: text({de: "Jazzharmonik", en: "Jazz harmony"}),
+  title: text({
+    "de": "Jazz-Voicings hören",
+    "en": "Hearing jazz voicings",
+    "fr": "Entendre les voicings de jazz",
+    "es": "Escuchar voicings de jazz",
+    "it": "Ascoltare i voicing jazz",
+    "pl": "Słyszenie voicingów jazzowych",
+    "tr": "Caz voicinglerini duymak",
+    "uk": "Слухати джазові войсінги",
+    "ur": "جاز وائسنگز سننا",
+    "ar": "سماع توزيعات الجاز"
+  }),
+  subtitle: text({
+    "de": "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet",
+    "en": "How the third and seventh shape the sound and when the fifth matters",
+    "fr": "Comment la tierce et la septième façonnent le son et quand la quinte fait la différence",
+    "es": "Cómo la tercera y la séptima moldean el sonido y cuándo importa la quinta",
+    "it": "Come la terza e la settima plasmano il suono e quando conta la quinta",
+    "pl": "Jak tercja i septyma kształtują brzmienie i kiedy decyduje kwinta",
+    "tr": "Üçlü ve yedilinin tınıyı nasıl şekillendirdiği ve beşlinin ne zaman belirleyici olduğu",
+    "uk": "Як терція і септима формують звучання та коли вирішальною є квінта",
+    "ur": "تھرڈ اور سیونتھ آواز کو کیسے ڈھالتے ہیں اور ففتھ کب فیصلہ کن ہوتا ہے",
+    "ar": "كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق"
+  }),
+  tag: text({
+    "de": "Jazzharmonik",
+    "en": "Jazz harmony",
+    "fr": "Harmonie jazz",
+    "es": "Armonía de jazz",
+    "it": "Armonia jazz",
+    "pl": "Harmonia jazzowa",
+    "tr": "Caz armonisi",
+    "uk": "Джазова гармонія",
+    "ur": "جاز ہارمونی",
+    "ar": "هارمونية الجاز"
+  }),
   render: articleBody(html({
     de: `
       <div class="article-body">
@@ -50,6 +83,174 @@ registerArticle({
           <p>That diminished fifth is what makes the half-diminished chord stand out.</p>
         </div>
         <p>For more practice with maj9, 7♭9 and 7♯9, try level 4 of “Chords (Simultaneous)”.</p>
+      </div>`,
+    fr: `
+      <div class="article-body">
+        <h2>Un accord, deux voicings</h2>
+        <p class="article-lead">Un voicing est la manière dont les notes d’un accord sont réparties entre les voix. Écoute C7 deux fois. La fondamentale Do reste à la basse. Quelle note monte ?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 serré</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 large</button>
+          <p>La tierce, Mi, saute d’une octave vers le haut. La septième mineure se trouve maintenant sous la tierce. Cette note (Si♭) s’appelle B♭ en notation internationale et B en notation allemande.</p>
+        </div>
+        <h3>Ce que tu peux omettre</h3>
+        <p>Les deux exemples se passent de la quinte, Sol. Au-dessus de Do, la tierce majeure et la septième mineure suffisent déjà à reconnaître C7. Monte la septième d’un demi-ton pour obtenir Cmaj7. Ajoute Ré, la neuvième majeure, pour former Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 sans quinte</button>
+        <h3>Quand un demi-ton décide tout</h3>
+        <p>Les deux accords suivants partagent la même fondamentale, la même tierce mineure et la même septième mineure. Repère la quinte, Sol, parmi les autres notes. Dans le deuxième exemple, elle descend d’un demi-ton.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>C’est cette quinte diminuée qui rend l’accord demi-diminué reconnaissable.</p>
+        </div>
+        <p>Pour t’exercer davantage avec maj9, 7♭9 et 7♯9, essaie le niveau 4 d’« Accords (Simultanés) ».</p>
+      </div>`,
+    es: `
+      <div class="article-body">
+        <h2>Un acorde, dos voicings</h2>
+        <p class="article-lead">Un voicing es la forma en que se reparten las notas de un acorde entre las voces. Escucha C7 dos veces. La fundamental Do permanece en el bajo. ¿Qué nota sube?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 cerrado</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 abierto</button>
+          <p>La tercera, Mi, salta una octava hacia arriba. Ahora la séptima menor queda debajo de la tercera. Esta nota (Si♭) se llama B♭ en notación internacional y B en notación alemana.</p>
+        </div>
+        <h3>Lo que puedes omitir</h3>
+        <p>Ambos ejemplos prescinden de la quinta, Sol. Sobre Do, la tercera mayor y la séptima menor ya identifican a C7. Sube la séptima un semitono para obtener Cmaj7. Añade Re, la novena mayor, para formar Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 sin quinta</button>
+        <h3>Cuando un semitono decide</h3>
+        <p>Los dos acordes siguientes comparten la misma fundamental, tercera menor y séptima menor. Sigue la pista a la quinta, Sol, entre las demás notas. En el segundo ejemplo baja un semitono.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Esa quinta disminuida es la que hace audible el acorde semidisminuido.</p>
+        </div>
+        <p>Para practicar más con maj9, 7♭9 y 7♯9, prueba el nivel 4 de «Acordes (simultáneos)».</p>
+      </div>`,
+    it: `
+      <div class="article-body">
+        <h2>Un accordo, due voicing</h2>
+        <p class="article-lead">Un voicing è il modo in cui le note di un accordo vengono distribuite tra le voci. Ascolta C7 due volte. La fondamentale Do resta al basso. Quale nota sale?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 stretto</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 aperto</button>
+          <p>La terza, Mi, salta di un’ottava verso l’alto. Ora la settima minore si trova sotto la terza. Questa nota (Si♭) si chiama B♭ nella notazione internazionale e B in quella tedesca.</p>
+        </div>
+        <h3>Cosa puoi tralasciare</h3>
+        <p>Entrambi gli esempi omettono la quinta, Sol. Sopra Do, la terza maggiore e la settima minore bastano già a riconoscere C7. Alza la settima di un semitono per ottenere Cmaj7. Aggiungi Re, la nona maggiore, per formare Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 senza quinta</button>
+        <h3>Quando un semitono fa la differenza</h3>
+        <p>I due accordi seguenti condividono la stessa fondamentale, terza minore e settima minore. Segui la quinta, Sol, tra le altre note. Nel secondo esempio scende di un semitono.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Proprio quella quinta diminuita rende riconoscibile l’accordo semidiminuito.</p>
+        </div>
+        <p>Per esercitarti ancora con maj9, 7♭9 e 7♯9, prova il livello 4 di «Accordi (simultanei)».</p>
+      </div>`,
+    pl: `
+      <div class="article-body">
+        <h2>Jeden akord, dwa voicingi</h2>
+        <p class="article-lead">Voicing to sposób rozłożenia składników akordu między głosy. Posłuchaj dwukrotnie C7. Pryma C zostaje w basie. Który dźwięk wędruje w górę?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 skupiony</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 rozległy</button>
+          <p>Tercja E skacze o oktawę w górę. Teraz septyma mała leży poniżej tercji. Dźwięk ten w zapisie międzynarodowym nazywa się B♭, a w zapisie niemieckim B.</p>
+        </div>
+        <h3>Co możesz pominąć</h3>
+        <p>Oba przykłady obywają się bez kwinty G. Nad dźwiękiem C już sama tercja wielka i septyma mała pozwalają rozpoznać C7. Podnieś septymę o półton, a powstanie Cmaj7. Dodaj D, czyli nonę wielką, aby uzyskać Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 bez kwinty</button>
+        <h3>Kiedy decyduje jeden półton</h3>
+        <p>Kolejne dwa akordy mają tę samą prymę, tercję małą i septymę małą. Śledź kwintę G pośród pozostałych dźwięków. W drugim przykładzie opada ona o półton.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Dopiero ta kwinta zmniejszona sprawia, że akord półzmniejszony staje się wyraźnie słyszalny.</p>
+        </div>
+        <p>Aby poćwiczyć więcej z maj9, 7♭9 i 7♯9, wypróbuj poziom 4 w trybie „Akordy (Jednoczesne)”.</p>
+      </div>`,
+    tr: `
+      <div class="article-body">
+        <h2>Bir akor, iki voicing</h2>
+        <p class="article-lead">Voicing, akor seslerinin partiler arasında nasıl dağıtıldığıdır. C7’yi iki kez dinle. Kök ses C basta kalır. Hangi nota yukarı çıkar?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Dar C7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Geniş C7</button>
+          <p>Üçlü olan E, bir oktav yukarı sıçrar. Şimdi küçük yedili, üçlünün altında yer alır. Bu nota uluslararası yazımda B♭, Alman yazımında ise B olarak adlandırılır.</p>
+        </div>
+        <h3>Neleri çıkarabilirsin</h3>
+        <p>Her iki örnekte de beşli olan G kullanılmaz. C üzerinde büyük üçlü ve küçük yedili, bunun C7 olduğunu anlamak için şimdiden yeterlidir. Yediliyi yarım ses tizleştirirsen Cmaj7 elde edersin. Büyük dokuzlu olan D’yi eklersen Cmaj9 olur.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Beşlisiz Cmaj9</button>
+        <h3>Bir yarım sesin belirleyici olduğu an</h3>
+        <p>Sonraki iki akor aynı kök sese, küçük üçlüye ve küçük yediliye sahiptir. Diğer sesler arasında beşli G’yi takip et. İkinci örnekte bir yarım ses pestleşir.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Yarı eksik akoru duyulur kılan da işte bu eksik beşlidir.</p>
+        </div>
+        <p>maj9, 7♭9 ve 7♯9 ile daha fazla alıştırma yapmak için “Akorlar (Eşzamanlı)” modunun 4. seviyesini dene.</p>
+      </div>`,
+    uk: `
+      <div class="article-body">
+        <h2>Один акорд, два войсінги</h2>
+        <p class="article-lead">Войсінг — це спосіб розподілу тонів акорду між голосами. Послухай C7 двічі. Основний тон C залишається в басу. Яка нота переміщується вгору?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Тісний C7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Широкий C7</button>
+          <p>Терція E стрибає на октаву вгору. Тепер мала септима опиняється під терцією. У міжнародній системі запису ця нота називається B♭, а в німецькій — B.</p>
+        </div>
+        <h3>Що можна опустити</h3>
+        <p>Обидва приклади обходяться без квінти G. Над C велика терція та мала септима вже самі по собі дають почути C7. Підвищ септиму на півтон — і вийде Cmaj7. Додай D, велику нону, щоб отримати Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 без квінти</button>
+        <h3>Коли вирішує один півтон</h3>
+        <p>Наступні два акорди мають однакові основний тон, малу терцію та малу септиму. Простеж за квінтою G серед інших нот. У другому прикладі вона знижується на півтон.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Саме ця зменшена квінта робить напівзменшений акорд виразно чутним.</p>
+        </div>
+        <p>Щоб більше потренувати maj9, 7♭9 і 7♯9, спробуй рівень 4 у режимі «Акорди (Одночасні)».</p>
+      </div>`,
+    ur: `
+      <div class="article-body">
+        <h2>ایک کارڈ، دو وائسنگز</h2>
+        <p class="article-lead">وائسنگ سے مراد آوازوں میں کارڈ کے سُروں کی تقسیم ہے۔ C7 کو دو بار سنیں۔ بنیادی سُر C باس میں رہتا ہے۔ کون سا سُر اوپر جاتا ہے؟</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ قریبی C7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ کھلا C7</button>
+          <p>تھرڈ یعنی E ایک آکٹیو اوپر چھلانگ لگاتا ہے۔ اب چھوٹا سیونتھ، تھرڈ کے نیچے آ جاتا ہے۔ بین الاقوامی تحریر میں اس سُر کو B♭ اور جرمن تحریر میں B کہا جاتا ہے۔</p>
+        </div>
+        <h3>آپ کیا چھوڑ سکتے ہیں</h3>
+        <p>دونوں مثالوں میں ففتھ یعنی G شامل نہیں ہے۔ C کے اوپر بڑا تھرڈ اور چھوٹا سیونتھ پہلے ہی بتا دیتے ہیں کہ یہ C7 ہے۔ سیونتھ کو ایک سیمی ٹون اوپر اٹھائیں تو Cmaj7 بن جاتا ہے۔ بڑا نائنتھ یعنی D شامل کریں تو Cmaj9 بن جاتا ہے۔</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ ففتھ کے بغیر Cmaj9</button>
+        <h3>جب ایک سیمی ٹون فیصلہ کرتا ہے</h3>
+        <p>اگلے دو کارڈز میں بنیادی سُر، چھوٹا تھرڈ اور چھوٹا سیونتھ ایک جیسے رہتے ہیں۔ باقی سُروں کے درمیان ففتھ یعنی G پر دھیان دیں۔ دوسری مثال میں یہ ایک سیمی ٹون نیچے اترتا ہے۔</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>یہی ڈمنشڈ ففتھ، ہاف ڈمنشڈ کارڈ کو نمایاں بناتا ہے۔</p>
+        </div>
+        <p>maj9، 7♭9 اور 7♯9 کی مزید مشق کے لیے «کارڈز (بیک وقت)» کا لیول 4 آزمائیں۔</p>
+      </div>`,
+    ar: `
+      <div class="article-body">
+        <h2>تآلف واحد، توزيعان</h2>
+        <p class="article-lead">التوزيع (Voicing) هو الطريقة التي تتوزّع بها نغمات التآلف بين الأصوات. استمع إلى C7 مرتين. تبقى النغمة الأساسية C في الباص. أي نغمة تصعد إلى الأعلى؟</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 ضيّق</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 واسع</button>
+          <p>تقفز الثالثة E أوكتافًا إلى الأعلى. والآن تقع السابعة الصغيرة تحت الثالثة. تُسمّى هذه النغمة B♭ في التدوين الدولي وB في التدوين الألماني.</p>
+        </div>
+        <h3>ما يمكنك الاستغناء عنه</h3>
+        <p>يستغني كلا المثالين عن الخامسة G. فوق C، تكفي الثالثة الكبيرة والسابعة الصغيرة لتمييز C7. ارفع السابعة نصف نغمة لتحصل على Cmaj7. وأضِف التاسعة الكبيرة D لتصنع Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 بدون الخامسة</button>
+        <h3>عندما يحسم نصف نغمة الفارق</h3>
+        <p>يشترك التآلفان التاليان في النغمة الأساسية نفسها والثالثة الصغيرة والسابعة الصغيرة. تتبّع الخامسة G بين النغمات الأخرى. في المثال الثاني تهبط بمقدار نصف نغمة.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>تلك الخامسة الناقصة هي ما يجعل التآلف نصف الناقص مسموعًا بوضوح.</p>
+        </div>
+        <p>وللمزيد من التمرّن على maj9 و7♭9 و7♯9، جرّب المستوى 4 في «التآلفات (متزامنة)».</p>
       </div>`
   }))
 });

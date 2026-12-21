@@ -19034,5 +19034,25 @@ registerColocatedPhrases({
     ur: "اگلا کورڈ",
     tr: "Sonraki akor",
     ar: "الكورد التالي"
+  },
+  "Höre Terz, Septime und Optionstöne in verschiedenen Lagen.": {
+    fr: "Entends les tierces, septièmes et tensions dans différents voicings.",
+    es: "Escucha terceras, séptimas y tensiones en distintos voicings.",
+    it: "Ascolta terze, settime e tensioni in diversi voicing.",
+    pl: "Słuchaj tercji, septym i napięć w różnych voicingach.",
+    uk: "Слухай терції, септими й надбудови в різних войсингах.",
+    ur: "مختلف وائسنگز میں تھرڈز، سیونتھز اور ٹینشنز سنیں۔",
+    tr: "Farklı voicinglerde üçlüleri, yedilileri ve gerilim seslerini duy.",
+    ar: "استمع إلى الثالثات والسابعات والنغمات الإضافية في توزيعات مختلفة."
+  },
+  "Zwei Melodieanfänge": {
+    fr: "Deux débuts de mélodie",
+    es: "Dos comienzos de melodía",
+    it: "Due inizi di melodia",
+    pl: "Dwa początki melodii",
+    uk: "Два початки мелодії",
+    ur: "دھن کے دو آغاز",
+    tr: "İki ezgi başlangıcı",
+    ar: "بدايتا لحن"
   }
 });
