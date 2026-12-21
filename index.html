@@ -1423,6 +1423,15 @@
               <button type="button" class="opt-btn" data-weekly-goal="7" aria-pressed="false">7</button>
             </div>
           </div>
+          <div id="spaceHearingComparisonWrap" class="space-hc-wrap hidden">
+            <button type="button" id="spaceHearingComparisonBtn" class="space-hc-row" data-hc-entry="space">
+              <span class="space-hc-copy">
+                <span class="space-hc-title" id="spaceHearingComparisonTitle"></span>
+                <span class="space-hc-sub" id="spaceHearingComparisonSub"></span>
+              </span>
+              <span class="space-hc-action" id="spaceHearingComparisonAction"></span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -3774,7 +3783,7 @@
 
   <!-- Freiwilliger Hörvergleich (js/hearing-comparison.js) -->
   <div id="hearingComparisonBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="hearingComparisonTitle">
-    <div class="modal-dialog">
+    <div class="modal-dialog hearing-comparison-dialog">
       <div class="modal-header">
         <h3 id="hearingComparisonTitle"></h3>
         <button id="hearingComparisonClose" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
@@ -3785,12 +3794,30 @@
           <p id="hearingComparisonHeading" class="daily-round-headline"></p>
           <p id="hearingComparisonMessage" class="daily-round-intro"></p>
         </div>
+        <div id="hearingComparisonCards" class="hc-score-grid hidden"></div>
+        <p id="hearingComparisonNote" class="hc-note hidden"></p>
+        <div id="hearingComparisonReveal" class="hc-reveal hidden"></div>
         <div id="hearingComparisonChoices" class="encore-options hidden">
           <button type="button" class="opt-btn" id="hearingComparisonMajor" disabled></button>
           <button type="button" class="opt-btn" id="hearingComparisonMinor" disabled></button>
         </div>
+        <div id="hearingComparisonCompare" class="hc-compare hidden">
+          <div id="hearingComparisonRootRow" class="hc-root-row hidden">
+            <span id="hearingComparisonRootLabel" class="hc-root-label"></span>
+            <button type="button" class="btn-secondary-action hc-root-btn" id="hearingComparisonRootNext"></button>
+          </div>
+          <div class="encore-options">
+            <button type="button" class="opt-btn" id="hearingComparisonPlayMajor"></button>
+            <button type="button" class="opt-btn" id="hearingComparisonPlayMinor"></button>
+          </div>
+          <p id="hearingComparisonCompareStatus" class="hc-compare-status" role="status" aria-live="polite"></p>
+        </div>
         <button type="button" class="btn-primary-action" id="hearingComparisonAction"></button>
+        <button type="button" class="btn-secondary-action hidden" id="hearingComparisonPractice"></button>
+        <button type="button" class="btn-secondary-action hidden" id="hearingComparisonEncore"></button>
+        <button type="button" class="btn-secondary-action hidden" id="hearingComparisonBack"></button>
         <button type="button" class="btn-secondary-action" id="hearingComparisonExit"></button>
+        <button type="button" class="hc-text-link hidden" id="hearingComparisonRestart"></button>
       </div>
     </div>
   </div>

@@ -1151,6 +1151,8 @@ function renderLearningPathDetailView() {
             </svg>
           </button>
         </div>
+        ${path.id === "songs-by-ear" && stageIdx === 0 && typeof buildLearningPathHearingComparisonHtml === "function"
+          ? buildLearningPathHearingComparisonHtml() : ""}
         <div class="subpage-nodes-grid">${rows}</div>
         ${MUSICAL_ENCORE_ENABLED && path.id === "songs-by-ear" && stageIdx === 0
           ? `<button type="button" class="btn-secondary-action lp-encore">${escapeHtml(getEncoreLabel())}</button>` : ""}
@@ -1203,6 +1205,9 @@ function renderLearningPathDetailView() {
     </div>`;
 
   finishLearningPathRows(container);
+  container.querySelector("#pathHearingComparisonBtn")?.addEventListener("click", (e) => {
+    if (typeof openHearingComparisonFromEntry === "function") openHearingComparisonFromEntry(e.currentTarget);
+  });
   container.querySelector(".lp-encore")?.addEventListener("click", () => openMusicalEncore(true));
   container.querySelector("[data-lp-continue]")?.addEventListener("click", (e) => {
     continueLearningPath(e.currentTarget.dataset.lpContinue);

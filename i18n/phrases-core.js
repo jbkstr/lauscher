@@ -10939,5 +10939,715 @@ registerColocatedPhrases({
     ur: "سیکھنے کے راستے پر واپس جائیں",
     tr: "Öğrenme yoluna dön",
     ar: "العودة إلى مسار التعلّم"
+  },
+  "Der frühere Hörvergleich konnte nicht wiederhergestellt werden.": {
+    fr: "La comparaison d’écoute précédente n’a pas pu être restaurée.",
+    es: "No se pudo restaurar la comparación auditiva anterior.",
+    it: "Impossibile ripristinare il confronto d’ascolto precedente.",
+    pl: "Nie udało się przywrócić poprzedniego porównania słuchowego.",
+    uk: "Не вдалося відновити попереднє слухове порівняння.",
+    ur: "پچھلا سماعتی موازنہ بحال نہیں ہو سکا۔",
+    tr: "Önceki dinleme karşılaştırması geri yüklenemedi.",
+    ar: "تعذّرت استعادة المقارنة السمعية السابقة."
+  },
+  "Hörvergleich nicht gespeichert.": {
+    fr: "Comparaison d’écoute non enregistrée.",
+    es: "Comparación auditiva no guardada.",
+    it: "Confronto d’ascolto non salvato.",
+    pl: "Nie zapisano porównania słuchowego.",
+    uk: "Слухове порівняння не збережено.",
+    ur: "سماعتی موازنہ محفوظ نہیں ہوا۔",
+    tr: "Dinleme karşılaştırması kaydedilmedi.",
+    ar: "لم يتم حفظ المقارنة السمعية."
+  },
+  "Erneut versuchen": {
+    fr: "Réessayer",
+    es: "Intentar de nuevo",
+    it: "Riprova",
+    pl: "Spróbuj ponownie",
+    uk: "Спробувати ще раз",
+    ur: "دوبارہ کوشش کریں",
+    tr: "Tekrar dene",
+    ar: "إعادة المحاولة"
+  },
+  "Neuer Hörvergleich gespeichert.": {
+    fr: "Nouvelle comparaison d’écoute enregistrée.",
+    es: "Nueva comparación auditiva guardada.",
+    it: "Nuovo confronto d’ascolto salvato.",
+    pl: "Zapisano nowe porównanie słuchowe.",
+    uk: "Нове слухове порівняння збережено.",
+    ur: "نیا سماعتی موازنہ محفوظ ہو گیا۔",
+    tr: "Yeni dinleme karşılaştırması kaydedildi.",
+    ar: "تم حفظ المقارنة السمعية الجديدة."
+  },
+  "Beide Durchgänge waren vollständig richtig.": {
+    fr: "Les deux séries étaient entièrement justes.",
+    es: "Ambas rondas fueron completamente correctas.",
+    it: "Entrambe le serie sono state del tutto corrette.",
+    pl: "Obie serie były w pełni poprawne.",
+    uk: "Обидві серії виконано повністю правильно.",
+    ur: "دونوں راؤنڈ مکمل طور پر درست تھے۔",
+    tr: "Her iki tur da tamamen doğruydu.",
+    ar: "كانت الجولتان صحيحتين بالكامل."
+  },
+  "Beim zweiten Mal hast du einen Akkord mehr erkannt.": {
+    fr: "La deuxième fois, tu as reconnu un accord de plus.",
+    es: "La segunda vez reconociste un acorde más.",
+    it: "La seconda volta hai riconosciuto un accordo in più.",
+    pl: "Za drugim razem udało się rozpoznać o jeden akord więcej.",
+    uk: "Удруге вдалося впізнати на один акорд більше.",
+    ur: "دوسری بار تم نے ایک کارڈ زیادہ پہچانا۔",
+    tr: "İkinci seferde bir akor daha fazla tanıdın.",
+    ar: "في المرة الثانية تعرّفت على تآلف واحد أكثر."
+  },
+  "Beim zweiten Mal hast du {n} Akkorde mehr erkannt.": {
+    fr: "La deuxième fois, tu as reconnu {n} accords de plus.",
+    es: "La segunda vez reconociste {n} acordes más.",
+    it: "La seconda volta hai riconosciuto {n} accordi in più.",
+    pl: "Za drugim razem udało się rozpoznać o {n} akordy więcej.",
+    uk: "Удруге вдалося впізнати на {n} ак. більше.",
+    ur: "دوسری بار تم نے {n} کارڈز زیادہ پہچانے۔",
+    tr: "İkinci seferde {n} akor daha fazla tanıdın.",
+    ar: "في المرة الثانية تعرّفت على {n} تآلفات أكثر."
+  },
+  "An beiden Tagen war noch kein Akkord richtig.": {
+    fr: "Aucun accord n’était encore juste lors des deux séries.",
+    es: "En ninguna de las dos rondas hubo un acorde correcto todavía.",
+    it: "In entrambe le giornate non c’è ancora stato un accordo corretto.",
+    pl: "W obu seriach żaden akord nie był jeszcze poprawny.",
+    uk: "В обох серіях поки не було жодного правильного акорду.",
+    ur: "دونوں دنوں میں ابھی کوئی کارڈ درست نہیں تھا۔",
+    tr: "İki günde de henüz doğru akor yoktu.",
+    ar: "لم يكن أي تآلف صحيحاً في كلتا الجولتين بعد."
+  },
+  "An beiden Tagen hast du {n} von {total} erkannt.": {
+    fr: "Les deux jours, tu as reconnu {n} sur {total}.",
+    es: "En ambos días reconociste {n} de {total}.",
+    it: "In entrambi i giorni hai riconosciuto {n} su {total}.",
+    pl: "W oba dni rozpoznano {n} z {total}.",
+    uk: "Обидва дні ти впізнав(ла) {n} із {total}.",
+    ur: "دونوں دنوں میں تم نے {total} میں سے {n} پہچانے۔",
+    tr: "Her iki günde de {total} üzerinden {n} tanıdın.",
+    ar: "في كلا اليومين تعرّفت على {n} من {total}."
+  },
+  "Beim zweiten Mal war kein Akkord richtig.": {
+    fr: "La deuxième fois, aucun accord n’était juste.",
+    es: "La segunda vez ningún acorde fue correcto.",
+    it: "La seconda volta nessun accordo era corretto.",
+    pl: "Za drugim razem żaden akord nie był poprawny.",
+    uk: "Удруге жоден акорд не був правильним.",
+    ur: "دوسری بار کوئی کارڈ درست نہیں تھا۔",
+    tr: "İkinci seferde hiçbir akor doğru değildi.",
+    ar: "في المرة الثانية لم يكن أي تآلف صحيحاً."
+  },
+  "Beim zweiten Mal waren es {n} von {total}.": {
+    fr: "La deuxième fois, c’était {n} sur {total}.",
+    es: "La segunda vez fueron {n} de {total}.",
+    it: "La seconda volta sono stati {n} su {total}.",
+    pl: "Za drugim razem wynik wyniósł {n} z {total}.",
+    uk: "Удруге результат склав {n} із {total}.",
+    ur: "دوسری بار {total} میں سے {n} درست تھے۔",
+    tr: "İkinci seferde {total} üzerinden {n} oldu.",
+    ar: "في المرة الثانية كانت النتيجة {n} من {total}."
+  },
+  "Früheres Ergebnis ansehen": {
+    fr: "Voir le résultat précédent",
+    es: "Ver resultado anterior",
+    it: "Vedi risultato precedente",
+    pl: "Zobacz wcześniejszy wynik",
+    uk: "Переглянути попередній результат",
+    ur: "پچھلا نتیجہ دیکھیں",
+    tr: "Önceki sonucu gör",
+    ar: "عرض النتيجة السابقة"
+  },
+  "Aus einem früheren Aufgabenplan · auf Wunsch neu beginnen": {
+    fr: "Issu d’un plan précédent · recommencer si tu veux",
+    es: "De un plan anterior · empieza de nuevo si quieres",
+    it: "Da un piano precedente · ricomincia se vuoi",
+    pl: "Z wcześniejszego planu · możesz zacząć od nowa",
+    uk: "З попереднього плану · за бажанням почни заново",
+    ur: "پچھلے منصوبے سے · چاہیں تو نئے سرے سے شروع کریں",
+    tr: "Önceki bir plandan · istersen yeniden başla",
+    ar: "من خطة سابقة · يمكنك البدء من جديد متى شئت"
+  },
+  "Ansehen": {
+    fr: "Voir",
+    es: "Ver",
+    it: "Vedi",
+    pl: "Zobacz",
+    uk: "Переглянути",
+    ur: "دیکھیں",
+    tr: "Görüntüle",
+    ar: "عرض"
+  },
+  "Wie gut erkennst du Dur und Moll heute?": {
+    fr: "Comment distingues-tu majeur et mineur aujourd’hui ?",
+    es: "¿Qué tal distingues hoy mayor y menor?",
+    it: "Quanto riconosci oggi maggiore e minore?",
+    pl: "Jak dobrze odróżniasz dziś dur i moll?",
+    uk: "Наскільки добре ти розрізняєш мажор і мінор сьогодні?",
+    ur: "آج تم میجر اور مائنر کتنی اچھی طرح پہچان لیتے ہو؟",
+    tr: "Bugün majör ve minörü ne kadar iyi ayırt ediyorsun?",
+    ar: "ما مدى تمييزك اليوم بين الكبير والصغير؟"
+  },
+  "Freiwillig · 12 Akkorde am Flügel": {
+    fr: "Facultatif · 12 accords au piano",
+    es: "Opcional · 12 acordes al piano",
+    it: "Facoltativo · 12 accordi al pianoforte",
+    pl: "Opcjonalnie · 12 akordów na fortepianie",
+    uk: "За бажанням · 12 акордів на роялі",
+    ur: "اختیاری · پیانو پر 12 کارڈز",
+    tr: "İsteğe bağlı · Piyanoda 12 akor",
+    ar: "اختياري · 12 تآلفاً على البيانو"
+  },
+  "12 Akkorde hören": {
+    fr: "Écouter 12 accords",
+    es: "Escuchar 12 acordes",
+    it: "Ascolta 12 accordi",
+    pl: "Posłuchaj 12 akordów",
+    uk: "Послухати 12 акордів",
+    ur: "12 کارڈز سنیں",
+    tr: "12 akor dinle",
+    ar: "الاستماع إلى 12 تآلفاً"
+  },
+  "Wiederhören ab {date}": {
+    fr: "Deuxième écoute dès le {date}",
+    es: "Segunda prueba desde el {date}",
+    it: "Secondo ascolto dal {date}",
+    pl: "Drugi odsłuch od {date}",
+    uk: "Повторне прослуховування з {date}",
+    ur: "دوسرا جائزہ {date} سے",
+    tr: "İkinci dinleme {date} itibarıyla",
+    ar: "الجولة الثانية ابتداءً من {date}"
+  },
+  "Erster Durchgang gespeichert · Ergebnis auf Wunsch ansehen": {
+    fr: "Première série enregistrée · voir le résultat si tu veux",
+    es: "Primera ronda guardada · ver resultado si quieres",
+    it: "Prima serie salvata · vedi il risultato se vuoi",
+    pl: "Pierwsza seria zapisana · zobacz wynik, jeśli chcesz",
+    uk: "Першу серію збережено · переглянь результат за бажанням",
+    ur: "پہلا راؤنڈ محفوظ · چاہیں تو نتیجہ دیکھیں",
+    tr: "İlk tur kaydedildi · istersen sonucu gör",
+    ar: "تم حفظ الجولة الأولى · يمكنك عرض النتيجة متى شئت"
+  },
+  "Erstes Ergebnis": {
+    fr: "Premier résultat",
+    es: "Primer resultado",
+    it: "Primo risultato",
+    pl: "Pierwszy wynik",
+    uk: "Перший результат",
+    ur: "پہلا نتیجہ",
+    tr: "İlk sonuç",
+    ar: "النتيجة الأولى"
+  },
+  "Bereit für die zweite Hörprobe?": {
+    fr: "Prêt pour la deuxième écoute ?",
+    es: "¿Listo para la segunda prueba auditiva?",
+    it: "Pronto per il secondo ascolto?",
+    pl: "Gotowy na drugi odsłuch?",
+    uk: "Готові до другого прослуховування?",
+    ur: "کیا دوسرے سماعتی جائزے کے لیے تیار ہو؟",
+    tr: "İkinci dinleme turuna hazır mısın?",
+    ar: "هل أنت مستعد للجولة السمعية الثانية؟"
+  },
+  "Freiwillig · 12 neue Akkorde am Flügel": {
+    fr: "Facultatif · 12 nouveaux accords au piano",
+    es: "Opcional · 12 nuevos acordes al piano",
+    it: "Facoltativo · 12 nuovi accordi al pianoforte",
+    pl: "Opcjonalnie · 12 nowych akordów na fortepianie",
+    uk: "За бажанням · 12 нових акордів на роялі",
+    ur: "اختیاری · پیانو پر 12 نئے کارڈز",
+    tr: "İsteğe bağlı · Piyanoda 12 yeni akor",
+    ar: "اختياري · 12 تآلفاً جديداً على البيانو"
+  },
+  "Zweite Hörprobe": {
+    fr: "Deuxième écoute",
+    es: "Segunda prueba",
+    it: "Secondo ascolto",
+    pl: "Drugi odsłuch",
+    uk: "Друге прослуховування",
+    ur: "دوسرا جائزہ",
+    tr: "İkinci dinleme",
+    ar: "الجولة الثانية"
+  },
+  "Mein Hörvergleich ansehen": {
+    fr: "Voir ma comparaison d’écoute",
+    es: "Ver mi comparación auditiva",
+    it: "Vedi il mio confronto d’ascolto",
+    pl: "Zobacz moje porównanie słuchowe",
+    uk: "Переглянути моє слухове порівняння",
+    ur: "میرا سماعتی موازنہ دیکھیں",
+    tr: "Dinleme karşılaştırmamı gör",
+    ar: "عرض مقارنتي السمعية"
+  },
+  "{first} und {second}": {
+    fr: "{first} et {second}",
+    es: "{first} y {second}",
+    it: "{first} e {second}",
+    pl: "{first} i {second}",
+    uk: "{first} та {second}",
+    ur: "{first} اور {second}",
+    tr: "{first} ve {second}",
+    ar: "{first} و{second}"
+  },
+  "Mein Hörvergleich": {
+    fr: "Ma comparaison d’écoute",
+    es: "Mi comparación auditiva",
+    it: "Il mio confronto d’ascolto",
+    pl: "Moje porównanie słuchowe",
+    uk: "Моє слухове порівняння",
+    ur: "میرا سماعتی موازنہ",
+    tr: "Dinleme karşılaştırmam",
+    ar: "مقارنتي السمعية"
+  },
+  "Zweite Hörprobe · Dur oder Moll?": {
+    fr: "Deuxième écoute · Majeur ou mineur ?",
+    es: "Segunda prueba · ¿Mayor o menor?",
+    it: "Secondo ascolto · Maggiore o minore?",
+    pl: "Drugi odsłuch · Dur czy moll?",
+    uk: "Друге прослуховування · Мажор чи мінор?",
+    ur: "دوسرا جائزہ · میجر یا مائنر؟",
+    tr: "İkinci dinleme · Majör mü minör mü?",
+    ar: "الجولة الثانية · كبير أم صغير؟"
+  },
+  "Du hörst zwölf Akkorde jeweils einmal. Wähle nach jedem Akkord Dur oder Moll. Das Ergebnis siehst du am Ende.": {
+    fr: "Tu entends douze accords une fois chacun. Choisis majeur ou mineur après chaque accord. Tu verras ton résultat à la fin.",
+    es: "Escucharás doce acordes una sola vez cada uno. Elige mayor o menor tras cada acorde. Verás tu resultado al final.",
+    it: "Ascolterai dodici accordi una volta ciascuno. Scegli maggiore o minore dopo ogni accordo. Vedrai il risultato alla fine.",
+    pl: "Usłyszysz dwanaście akordów po jednym razie. Po każdym wybierz dur lub moll. Wynik zobaczysz na końcu.",
+    uk: "Ти почуєш дванадцять акордів по одному разу. Після кожного обери мажор або мінор. Результат з’явиться наприкінці.",
+    ur: "تم بارہ کارڈز ایک ایک بار سنو گے۔ ہر کارڈ کے بعد میجر یا مائنر چنو۔ نتیجہ آخر میں نظر آئے گا۔",
+    tr: "On iki akoru birer kez duyacaksın. Her akordan sonra majör veya minör seç. Sonucu sonunda göreceksin.",
+    ar: "ستسمع اثني عشر تآلفاً مرة واحدة لكل منها. اختر كبيراً أو صغيراً بعد كل تآلف، وسترى النتيجة في النهاية."
+  },
+  "Erst nach zwölf vollständigen Antworten ersetzt du deinen bisherigen Vergleich. Ein Abbruch hat keine Folgen.": {
+    fr: "Ta comparaison précédente n’est remplacée qu’après douze réponses complètes. Annuler ne change rien.",
+    es: "Tu comparación anterior solo se reemplaza tras doce respuestas completas. Cancelar no cambia nada.",
+    it: "Il confronto precedente viene sostituito solo dopo dodici risposte complete. Annullare non cambia nulla.",
+    pl: "Poprzednie porównanie zostanie zastąpione dopiero po dwunastu pełnych odpowiedziach. Przerwanie nic nie zmienia.",
+    uk: "Попереднє порівняння заміниться лише після дванадцяти повних відповідей. Скасування нічого не змінює.",
+    ur: "تمہارا پچھلا موازنہ صرف بارہ مکمل جوابات کے بعد بدلے گا۔ منسوخ کرنے سے کچھ نہیں بدلتا۔",
+    tr: "Önceki karşılaştırman yalnızca on iki tam yanıttan sonra değiştirilir. İptal etmek hiçbir şeyi değiştirmez.",
+    ar: "لن تُستبدل مقارنتك السابقة إلا بعد إكمال اثنتي عشرة إجابة. الإلغاء لا يغيّر شيئاً."
+  },
+  "Aufgabe {n} von {total}": {
+    fr: "Question {n} sur {total}",
+    es: "Pregunta {n} de {total}",
+    it: "Domanda {n} di {total}",
+    pl: "Zadanie {n} z {total}",
+    uk: "Завдання {n} із {total}",
+    ur: "سوال {n} از {total}",
+    tr: "Soru {n} / {total}",
+    ar: "السؤال {n} من {total}"
+  },
+  "Der Ton ist aus. Schalte ihn ein und starte die Hörprobe erneut.": {
+    fr: "Le son est coupé. Active-le et relance la série d’écoute.",
+    es: "El sonido está desactivado. Actívalo y reinicia la prueba auditiva.",
+    it: "L’audio è disattivato. Attivalo e riavvia l’ascolto.",
+    pl: "Dźwięk jest wyłączony. Włącz go i uruchom odsłuch ponownie.",
+    uk: "Звук вимкнено. Увімкни його та запусти прослуховування знову.",
+    ur: "آواز بند ہے۔ اسے آن کریں اور سماعتی جائزہ دوبارہ شروع کریں۔",
+    tr: "Ses kapalı. Sesi aç ve dinleme turunu yeniden başlat.",
+    ar: "الصوت مكتوم. شغّل الصوت وأعد بدء جولة الاستماع."
+  },
+  "Der Akkord konnte nicht abgespielt werden. Versuche es erneut.": {
+    fr: "Impossible de jouer l’accord. Réessaie.",
+    es: "No se pudo reproducir el acorde. Inténtalo de nuevo.",
+    it: "Impossibile riprodurre l’accordo. Riprova.",
+    pl: "Nie udało się odtworzyć akordu. Spróbuj ponownie.",
+    uk: "Не вдалося відтворити акорд. Спробуй ще раз.",
+    ur: "کارڈ بجایا نہیں جا سکا۔ دوبارہ کوشش کریں۔",
+    tr: "Akor çalınamadı. Tekrar dene.",
+    ar: "تعذّر تشغيل التآلف. حاول مرة أخرى."
+  },
+  "Unterbrochen. Beim Fortsetzen hörst du denselben Akkord noch einmal.": {
+    fr: "En pause. En reprenant, tu réentendras le même accord.",
+    es: "En pausa. Al continuar volverás a escuchar el mismo acorde.",
+    it: "In pausa. Riprendendo riascolterai lo stesso accordo.",
+    pl: "Przerwano. Po wznowieniu usłyszysz ponownie ten sam akord.",
+    uk: "Призупинено. Після продовження пролунає той самий акорд.",
+    ur: "روک دیا گیا۔ جاری رکھنے پر یہی کارڈ دوبارہ سنائی دے گا۔",
+    tr: "Duraklatıldı. Devam ettiğinde aynı akoru yeniden duyacaksın.",
+    ar: "تم الإيقاف مؤقتاً. عند المتابعة ستسمع التآلف نفسه مرة أخرى."
+  },
+  "Fortsetzen": {
+    fr: "Reprendre",
+    es: "Continuar",
+    it: "Riprendi",
+    pl: "Wznów",
+    uk: "Продовжити",
+    ur: "جاری رکھیں",
+    tr: "Devam et",
+    ar: "متابعة"
+  },
+  "Der Flügel wird vorbereitet.": {
+    fr: "Préparation du piano.",
+    es: "Preparando el piano.",
+    it: "Preparazione del pianoforte.",
+    pl: "Przygotowywanie fortepianu.",
+    uk: "Підготовка рояля.",
+    ur: "پیانو تیار ہو رہا ہے۔",
+    tr: "Piyano hazırlanıyor.",
+    ar: "جارٍ تجهيز البيانو."
+  },
+  "Hör zu.": {
+    fr: "Écoute.",
+    es: "Escucha.",
+    it: "Ascolta.",
+    pl: "Posłuchaj.",
+    uk: "Слухай.",
+    ur: "سنو۔",
+    tr: "Dinle.",
+    ar: "استمع."
+  },
+  "Voriger Hörvergleich wiederhergestellt.": {
+    fr: "Comparaison d’écoute précédente restaurée.",
+    es: "Comparación auditiva anterior restaurada.",
+    it: "Confronto d’ascolto precedente ripristinato.",
+    pl: "Przywrócono poprzednie porównanie słuchowe.",
+    uk: "Попереднє слухове порівняння відновлено.",
+    ur: "پچھلا سماعتی موازنہ بحال ہو گیا۔",
+    tr: "Önceki dinleme karşılaştırması geri yüklendi.",
+    ar: "تمت استعادة المقارنة السمعية السابقة."
+  },
+  "{n} von {total} richtig": {
+    fr: "{n} sur {total} justes",
+    es: "{n} de {total} correctos",
+    it: "{n} su {total} corretti",
+    pl: "{n} z {total} poprawnych",
+    uk: "{n} із {total} правильно",
+    ur: "{total} میں سے {n} درست",
+    tr: "{total} üzerinden {n} doğru",
+    ar: "{n} من {total} صحيحة"
+  },
+  "Ein früherer Akkord": {
+    fr: "Un accord précédent",
+    es: "Un acorde anterior",
+    it: "Un accordo precedente",
+    pl: "Wcześniejszy akord",
+    uk: "Попередній акорд",
+    ur: "پچھلا ایک کارڈ",
+    tr: "Önceki bir akor",
+    ar: "تآلف سابق"
+  },
+  "Der Ton ist aus. Schalte ihn ein und hör den Akkord noch einmal.": {
+    fr: "Le son est coupé. Active-le et réécoute l’accord.",
+    es: "El sonido está desactivado. Actívalo y vuelve a escuchar el acorde.",
+    it: "L’audio è disattivato. Attivalo e riascolta l’accordo.",
+    pl: "Dźwięk jest wyłączony. Włącz go i posłuchaj akordu ponownie.",
+    uk: "Звук вимкнено. Увімкни його та послухай акорд ще раз.",
+    ur: "آواز بند ہے۔ اسے آن کریں اور کارڈ دوبارہ سنیں۔",
+    tr: "Ses kapalı. Sesi aç ve akoru tekrar dinle.",
+    ar: "الصوت مكتوم. شغّل الصوت واستمع إلى التآلف مرة أخرى."
+  },
+  "Unterbrochen. Du kannst denselben Akkord noch einmal abspielen.": {
+    fr: "En pause. Tu peux rejouer le même accord.",
+    es: "En pausa. Puedes volver a reproducir el mismo acorde.",
+    it: "In pausa. Puoi riprodurre di nuovo lo stesso accordo.",
+    pl: "Przerwano. Możesz odtworzyć ten sam akord jeszcze raz.",
+    uk: "Призупинено. Можеш відтворити цей самий акорд ще раз.",
+    ur: "روک دیا گیا۔ تم یہی کارڈ دوبارہ بجا سکتے ہو۔",
+    tr: "Duraklatıldı. Aynı akoru tekrar çalabilirsin.",
+    ar: "تم الإيقاف مؤقتاً. يمكنك تشغيل التآلف نفسه مرة أخرى."
+  },
+  "Noch einmal hören": {
+    fr: "Réécouter",
+    es: "Escuchar otra vez",
+    it: "Ascolta ancora",
+    pl: "Posłuchaj ponownie",
+    uk: "Послухати ще раз",
+    ur: "دوبارہ سنیں",
+    tr: "Tekrar dinle",
+    ar: "الاستماع مجدداً"
+  },
+  "Hör noch einmal hin.": {
+    fr: "Réécoute attentivement.",
+    es: "Vuelve a escuchar.",
+    it: "Riascolta con calma.",
+    pl: "Posłuchaj jeszcze raz.",
+    uk: "Послухай ще раз.",
+    ur: "ایک بار پھر سنو۔",
+    tr: "Tekrar dinle.",
+    ar: "استمع مرة أخرى."
+  },
+  "Dur oder Moll? Danach siehst du deine frühere Wahl und die Lösung.": {
+    fr: "Majeur ou mineur ? Juste après, tu verras ton choix précédent et la réponse.",
+    es: "¿Mayor o menor? Justo después verás tu elección anterior y la respuesta.",
+    it: "Maggiore o minore? Subito dopo vedrai la tua scelta precedente e la risposta.",
+    pl: "Dur czy moll? Zaraz potem zobaczysz swój wcześniejszy wybór i odpowiedź.",
+    uk: "Мажор чи мінор? Одразу після цього побачиш свій попередній вибір і відповідь.",
+    ur: "میجر یا مائنر؟ فوراً بعد تمہیں اپنا پچھلا انتخاب اور درست جواب نظر آئے گا۔",
+    tr: "Majör mü minör mü? Hemen ardından önceki seçimini ve yanıtı göreceksin.",
+    ar: "كبير أم صغير؟ سترى مباشرة بعدها اختيارك السابق والإجابة الصحيحة."
+  },
+  "Zurück zum Ergebnis": {
+    fr: "Retour au résultat",
+    es: "Volver al resultado",
+    it: "Torna al risultato",
+    pl: "Wróć do wyniku",
+    uk: "Назад до результату",
+    ur: "نتیجے پر واپس جائیں",
+    tr: "Sonuca dön",
+    ar: "العودة إلى النتيجة"
+  },
+  "Diesmal erkannt": {
+    fr: "Reconnu cette fois",
+    es: "Reconocido esta vez",
+    it: "Riconosciuto stavolta",
+    pl: "Tym razem rozpoznano",
+    uk: "Цього разу впізнано",
+    ur: "اس بار پہچان لیا",
+    tr: "Bu sefer tanındı",
+    ar: "تعرّفت عليه هذه المرة"
+  },
+  "Im direkten Vergleich": {
+    fr: "En comparaison directe",
+    es: "Frente a frente",
+    it: "A confronto diretto",
+    pl: "W bezpośrednim porównaniu",
+    uk: "У прямому порівнянні",
+    ur: "براہِ راست موازنہ",
+    tr: "Yan yana karşılaştırma",
+    ar: "مقارنة مباشرة"
+  },
+  "Vergleiche Dur und Moll auf genau demselben Grundton.": {
+    fr: "Compare majeur et mineur sur exactement la même fondamentale.",
+    es: "Compara mayor y menor sobre exactamente la misma fundamental.",
+    it: "Confronta maggiore e minore sulla stessa identica fondamentale.",
+    pl: "Porównaj dur i moll na tym samym dźwięku podstawowym.",
+    uk: "Порівняй мажор і мінор на тому самому основному тоні.",
+    ur: "بالکل ایک ہی بنیادی سُر پر میجر اور مائنر کا موازنہ کریں۔",
+    tr: "Aynı kök ses üzerinde majör ve minörü karşılaştır.",
+    ar: "قارن بين الكبير والصغير على الدرجة الأساسية نفسها تماماً."
+  },
+  "Damals ({date})": {
+    fr: "Avant ({date})",
+    es: "Antes ({date})",
+    it: "Prima ({date})",
+    pl: "Wcześniej ({date})",
+    uk: "Раніше ({date})",
+    ur: "پہلے ({date})",
+    tr: "Önce ({date})",
+    ar: "سابقاً ({date})"
+  },
+  "Gerade gewählt": {
+    fr: "Choisi à l’instant",
+    es: "Elegido ahora",
+    it: "Scelto ora",
+    pl: "Wybrano teraz",
+    uk: "Обрано щойно",
+    ur: "ابھی منتخب کیا",
+    tr: "Şimdi seçilen",
+    ar: "المختار الآن"
+  },
+  "Dieser Akkord": {
+    fr: "Cet accord",
+    es: "Este acorde",
+    it: "Questo accordo",
+    pl: "Ten akord",
+    uk: "Цей акорд",
+    ur: "یہ کارڈ",
+    tr: "Bu akor",
+    ar: "هذا التآلف"
+  },
+  "Der Ton ist aus. Schalte ihn ein, um zu vergleichen.": {
+    fr: "Le son est coupé. Active-le pour comparer.",
+    es: "El sonido está desactivado. Actívalo para comparar.",
+    it: "L’audio è disattivato. Attivalo per confrontare.",
+    pl: "Dźwięk jest wyłączony. Włącz go, aby porównać.",
+    uk: "Звук вимкнено. Увімкни його для порівняння.",
+    ur: "آواز بند ہے۔ موازنہ کرنے کے لیے اسے آن کریں۔",
+    tr: "Ses kapalı. Karşılaştırmak için sesi aç.",
+    ar: "الصوت مكتوم. شغّل الصوت للمقارنة."
+  },
+  "Dur klingt …": {
+    fr: "Majeur joue…",
+    es: "Suena mayor…",
+    it: "Suona maggiore…",
+    pl: "Brzmi dur…",
+    uk: "Звучить мажор…",
+    ur: "میجر بج رہا ہے…",
+    tr: "Majör çalınıyor…",
+    ar: "يُعزف الكبير…"
+  },
+  "Moll klingt …": {
+    fr: "Mineur joue…",
+    es: "Suena menor…",
+    it: "Suona minore…",
+    pl: "Brzmi moll…",
+    uk: "Звучить мінор…",
+    ur: "مائنر بج رہا ہے…",
+    tr: "Minör çalınıyor…",
+    ar: "يُعزف الصغير…"
+  },
+  "Dur und Moll vergleichen": {
+    fr: "Comparer majeur et mineur",
+    es: "Comparar mayor y menor",
+    it: "Confronta maggiore e minore",
+    pl: "Porównaj dur i moll",
+    uk: "Порівняти мажор і мінор",
+    ur: "میجر اور مائنر کا موازنہ کریں",
+    tr: "Majör ve minörü karşılaştır",
+    ar: "مقارنة الكبير والصغير"
+  },
+  "Hör beide Dreiklänge frei auf demselben Grundton am Flügel.": {
+    fr: "Écoute librement les deux accords parfaits sur la même fondamentale au piano.",
+    es: "Escucha libremente ambas tríadas sobre la misma fundamental al piano.",
+    it: "Ascolta liberamente entrambe le triadi sulla stessa fondamentale al pianoforte.",
+    pl: "Posłuchaj swobodnie obu trójdźwięków na tym samym dźwięku podstawowym na fortepianie.",
+    uk: "Послухай вільно обидва тризвуки на тому самому основному тоні на роялі.",
+    ur: "پیانو پر ایک ہی بنیادی سُر پر دونوں ٹرائی ایڈز آزادانہ سنیں۔",
+    tr: "Piyanoda aynı kök ses üzerinde her iki üçlüyü özgürce dinle.",
+    ar: "استمع بحرية إلى كلا التآلفين الثلاثيين على الدرجة الأساسية نفسها على البيانو."
+  },
+  "Früheres Ergebnis": {
+    fr: "Résultat précédent",
+    es: "Resultado anterior",
+    it: "Risultato precedente",
+    pl: "Wcześniejszy wynik",
+    uk: "Попередній результат",
+    ur: "پچھلا نتیجہ",
+    tr: "Önceki sonuç",
+    ar: "النتيجة السابقة"
+  },
+  "Diese Ergebnisse stammen aus verschiedenen Aufgabenplänen und werden nicht direkt verglichen.": {
+    fr: "Ces résultats proviennent de plans d’écoute différents et ne sont pas comparés directement.",
+    es: "Estos resultados proceden de distintos planes de tareas y no se comparan directamente.",
+    it: "Questi risultati provengono da piani diversi e non vengono confrontati direttamente.",
+    pl: "Te wyniki pochodzą z różnych planów zadań i nie są bezpośrednio porównywane.",
+    uk: "Ці результати походять із різних планів завдань і не порівнюються напряму.",
+    ur: "یہ نتائج مختلف منصوبوں سے ہیں اس لیے ان کا براہِ راست موازنہ نہیں کیا جاتا۔",
+    tr: "Bu sonuçlar farklı görev planlarından geliyor ve doğrudan karşılaştırılmıyor.",
+    ar: "هذه النتائج من خطط مختلفة ولا تُقارن مباشرة."
+  },
+  "Erster Durchgang": {
+    fr: "Première écoute",
+    es: "Primera ronda",
+    it: "Primo ascolto",
+    pl: "Pierwsza seria",
+    uk: "Перша серія",
+    ur: "پہلا راؤنڈ",
+    tr: "İlk tur",
+    ar: "الجولة الأولى"
+  },
+  "{n} von {total}": {
+    fr: "{n} sur {total}",
+    es: "{n} de {total}",
+    it: "{n} su {total}",
+    pl: "{n} z {total}",
+    uk: "{n} із {total}",
+    ur: "{n} از {total}",
+    tr: "{n} / {total}",
+    ar: "{n} من {total}"
+  },
+  "Zweiter Durchgang": {
+    fr: "Deuxième écoute",
+    es: "Segunda ronda",
+    it: "Secondo ascolto",
+    pl: "Druga seria",
+    uk: "Друга серія",
+    ur: "دوسرا راؤنڈ",
+    tr: "İkinci tur",
+    ar: "الجولة الثانية"
+  },
+  "Neu beginnen": {
+    fr: "Recommencer",
+    es: "Empezar de nuevo",
+    it: "Ricomincia",
+    pl: "Zacznij od nowa",
+    uk: "Почати заново",
+    ur: "نئے سرے سے شروع کریں",
+    tr: "Yeniden başla",
+    ar: "البدء من جديد"
+  },
+  "Beide Werte sind Momentaufnahmen – Tagesform spielt immer mit.": {
+    fr: "Les deux scores sont des instantanés – la forme du jour joue toujours un rôle.",
+    es: "Ambos resultados son instantáneas: el día a día siempre influye.",
+    it: "Entrambi i punteggi sono istantanee: la giornata conta sempre.",
+    pl: "Oba wyniki to migawki – dyspozycja dnia zawsze ma znaczenie.",
+    uk: "Обидва результати — лише зріз моменту, настрій дня завжди впливає.",
+    ur: "دونوں اسکور محض وقتی جھلک ہیں — روزانہ کی کیفیت ہمیشہ اثر انداز ہوتی ہے۔",
+    tr: "İki puan da anlık birer görünümdür — günün formu her zaman etkilidir.",
+    ar: "كلتا النتيجتين لقطة لحظية — فحالة اليوم تؤثر دائماً."
+  },
+  "„Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) – dort kommen auch andere Dreiklänge vor.": {
+    fr: "« Continuer » ouvre « Accords (Simultanés) » (niveau 1), qui inclut aussi d’autres triades.",
+    es: "«Seguir practicando» abre «Acordes (simultáneos)» (nivel 1), que también incluye otras tríadas.",
+    it: "«Continua» apre «Accordi (simultanei)» (livello 1), che include anche altre triadi.",
+    pl: "„Ćwicz dalej” otwiera „Akordy (Jednoczesne)” (poziom 1) – pojawiają się tam też inne trójdźwięki.",
+    uk: "«Продовжити» відкриває «Акорди (Одночасні)» (рівень 1) — там є й інші тризвуки.",
+    ur: "«مشق جاری رکھیں» «کارڈز (بیک وقت)» (سطح 1) کھولتا ہے — اس میں دیگر ٹرائی ایڈز بھی شامل ہیں۔",
+    tr: "“Çalışmaya devam et”, diğer üçlüleri de içeren “Akorlar (Eşzamanlı)” (Seviye 1) alıştırmasını açar.",
+    ar: "يفتح «متابعة التدرّب» تمرين «التآلفات (متزامنة)» (المستوى 1)، وهو يشمل تآلفات ثلاثية أخرى أيضاً."
+  },
+  "Früheren Akkord noch einmal hören": {
+    fr: "Réécouter un accord précédent",
+    es: "Volver a escuchar un acorde anterior",
+    it: "Riascolta un accordo precedente",
+    pl: "Posłuchaj wcześniejszego akordu",
+    uk: "Послухати попередній акорд ще раз",
+    ur: "پچھلا کارڈ دوبارہ سنیں",
+    tr: "Önceki bir akoru tekrar dinle",
+    ar: "الاستماع إلى تآلف سابق مجدداً"
+  },
+  "Dur und Moll frei vergleichen": {
+    fr: "Comparer librement majeur et mineur",
+    es: "Comparar libremente mayor y menor",
+    it: "Confronta liberamente maggiore e minore",
+    pl: "Swobodnie porównaj dur i moll",
+    uk: "Вільно порівняти мажор і мінор",
+    ur: "میجر اور مائنر کا آزادانہ موازنہ کریں",
+    tr: "Majör ve minörü özgürce karşılaştır",
+    ar: "مقارنة الكبير والصغير بحرية"
+  },
+  "Weiterüben": {
+    fr: "Continuer",
+    es: "Seguir practicando",
+    it: "Continua",
+    pl: "Ćwicz dalej",
+    uk: "Продовжити",
+    ur: "مشق جاری رکھیں",
+    tr: "Çalışmaya devam et",
+    ar: "متابعة التدرّب"
+  },
+  "Ab {date} kannst du die zweite Hörprobe machen.": {
+    fr: "Tu pourras faire la deuxième écoute à partir du {date}.",
+    es: "Podrás hacer la segunda prueba auditiva a partir del {date}.",
+    it: "Potrai fare il secondo ascolto dal {date}.",
+    pl: "Drugi odsłuch możesz wykonać od {date}.",
+    uk: "Друге прослуховування буде доступне з {date}.",
+    ur: "تم {date} سے دوسرا سماعتی جائزہ کر سکتے ہو۔",
+    tr: "İkinci dinleme turunu {date} tarihinden itibaren yapabilirsin.",
+    ar: "يمكنك إجراء الجولة السمعية الثانية ابتداءً من {date}."
+  },
+  "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) mit weiteren Dreiklängen.": {
+    fr: "Un instantané sans effet sur ta progression. « Continuer » ouvre « Accords (Simultanés) » (niveau 1) avec d’autres triades.",
+    es: "Una instantánea sin efecto en tu progreso. «Seguir practicando» abre «Acordes (simultáneos)» (nivel 1) con otras tríadas.",
+    it: "Un’istantanea senza effetto sui tuoi progressi. «Continua» apre «Accordi (simultanei)» (livello 1) con altre triadi.",
+    pl: "Migawka bez wpływu na postępy w ćwiczeniach. „Ćwicz dalej” otwiera „Akordy (Jednoczesne)” (poziom 1) z innymi trójdźwiękami.",
+    uk: "Зріз моменту без впливу на твій прогрес. «Продовжити» відкриває «Акорди (Одночасні)» (рівень 1) з іншими тризвуками.",
+    ur: "ایک وقتی جھلک جس کا تمہاری مشق کی پیش رفت پر کوئی اثر نہیں۔ «مشق جاری رکھیں» «کارڈز (بیک وقت)» (سطح 1) کھولتا ہے جس میں مزید ٹرائی ایڈز شامل ہیں۔",
+    tr: "Çalışma ilerlemeni etkilemeyen anlık bir görünüm. “Çalışmaya devam et”, diğer üçlülerle birlikte “Akorlar (Eşzamanlı)” (Seviye 1) alıştırmasını açar.",
+    ar: "لقطة لحظية لا تؤثر على تقدّمك في التدريب. يفتح «متابعة التدرّب» تمرين «التآلفات (متزامنة)» (المستوى 1) مع تآلفات ثلاثية أخرى."
+  },
+  "Grundton: {note}": {
+    fr: "Fondamentale : {note}",
+    es: "Fundamental: {note}",
+    it: "Fondamentale: {note}",
+    pl: "Dźwięk podstawowy: {note}",
+    uk: "Основний тон: {note}",
+    ur: "بنیادی سُر: {note}",
+    tr: "Kök ses: {note}",
+    ar: "الدرجة الأساسية: {note}"
+  },
+  "Anderer Grundton": {
+    fr: "Autre fondamentale",
+    es: "Otra fundamental",
+    it: "Altra fondamentale",
+    pl: "Inny dźwięk podstawowy",
+    uk: "Інший основний тон",
+    ur: "دوسرا بنیادی سُر",
+    tr: "Başka kök ses",
+    ar: "درجة أساسية أخرى"
   }
 });

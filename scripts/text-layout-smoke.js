@@ -415,6 +415,32 @@
         w.renderHearingComparison({ kind: "replace", phase, answers: run.answers.slice(0, 10), result: { run, message } });
       });
     }
+    const hcBase = { planVersion: 1, variant: "A", order: [7, 3, 0, 10, 4, 9, 1, 8, 6, 11, 5, 2], day: 20801,
+      answers: ["major", "minor", "minor", "major", "minor", "major", "minor", "minor", "minor", "major", "major", "minor"] };
+    const hcFollow = { planVersion: 1, variant: "B", order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], day: 20808,
+      answers: ["minor", "major", "major", "minor", "major", "minor", "major", "minor", "minor", "major", "minor", "minor"] };
+    modal("hearing-comparison:result-single", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ kind: "view", phase: "result", answers: [], series: { baseline: hcBase }, freeRootId: 0 });
+    });
+    modal("hearing-comparison:result-pair", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ kind: "view", phase: "result", answers: [], series: { baseline: hcBase, followUp: hcFollow }, freeRootId: 0 });
+    });
+    modal("hearing-comparison:review-answer", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ kind: "view", phase: "review-answer", answers: [], series: { baseline: hcBase, followUp: hcFollow },
+        review: { id: 3, quality: "major", midis: [51, 55, 58], rootMidi: 51, previousAnswer: "minor", baselineDay: 20801, currentAnswer: null } });
+    });
+    modal("hearing-comparison:review-compare", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ kind: "view", phase: "review-compare", answers: [], series: { baseline: hcBase, followUp: hcFollow },
+        review: { id: 3, quality: "major", midis: [51, 55, 58], rootMidi: 51, previousAnswer: "minor", baselineDay: 20801, currentAnswer: "major" } });
+    });
+    modal("hearing-comparison:free-compare", "modals", "hearingComparisonBackdrop", () => {
+      w.setModalVisibility("hearingComparison");
+      w.renderHearingComparison({ kind: "view", phase: "free-compare", answers: [], series: { baseline: hcBase, followUp: hcFollow }, freeRootId: 0 });
+    });
 
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).
     // Der aktive Pfad wird nur für die Messung gesetzt und danach zurückgestellt (cleanup).

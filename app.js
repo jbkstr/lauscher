@@ -1558,6 +1558,7 @@ document.addEventListener("DOMContentLoaded", () => {
         armAudioUnlockListeners();
       }
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
+      if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
     } else if (document.visibilityState === "hidden") {
       interruptHearingComparison();
       if (typeof onMidiAppBackground === "function") onMidiAppBackground();

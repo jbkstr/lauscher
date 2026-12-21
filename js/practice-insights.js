@@ -1100,6 +1100,7 @@ function renderSpaceOverviewCard() {
   if (!document.getElementById("spaceOverviewCard") || !state?.profile) return;
   renderPracticeCalendar();
   renderSpaceWeeklyGoal();
+  if (typeof renderSpaceHearingComparison === "function") renderSpaceHearingComparison();
   renderSpaceTrickyList();
 }
 

@@ -610,8 +610,15 @@ function syncModalAccessibility(modalName) {
 
   const returnEl = _modalReturnFocusEl;
   _modalReturnFocusEl = null;
-  if (returnEl && returnEl.isConnected && !returnEl.closest("[inert], .hidden, .modal-hidden")) {
-    try { returnEl.focus({ preventScroll: true }); } catch (_) {}
+  let focusTarget = returnEl;
+  if (focusTarget && !focusTarget.isConnected) {
+    const hcEntry = focusTarget.dataset?.hcEntry;
+    focusTarget = (focusTarget.id && document.getElementById(focusTarget.id))
+      || (hcEntry && document.querySelector(`[data-hc-entry="${hcEntry}"]`))
+      || null;
+  }
+  if (focusTarget && focusTarget.isConnected && !focusTarget.closest("[inert], .hidden, .modal-hidden")) {
+    try { focusTarget.focus({ preventScroll: true }); } catch (_) {}
   }
 }
 
@@ -1029,6 +1036,7 @@ function applyHistorySnapshot(snapshot) {
     if (snapshot.examSetupCategory) {
       state.examSetupCategory = snapshot.examSetupCategory;
     }
+    const prevLearningPathViewId = state.learningPathViewId;
     if (snapshot.learningPathViewId) {
       state.learningPathViewId = snapshot.learningPathViewId;
     }
@@ -1050,7 +1058,8 @@ function applyHistorySnapshot(snapshot) {
     const targetSection = snapshot.activeCategorySection || null;
     const categoryStateChanged = (targetView === "category" &&
       (snapshot.activeCategory !== state.activeCategory || targetSection !== (state.activeCategorySection || null))) ||
-      (targetView === "path-detail" && state.currentView === "path-detail");
+      (targetView === "path-detail" && state.currentView === "path-detail" &&
+        Boolean(snapshot.learningPathViewId) && snapshot.learningPathViewId !== prevLearningPathViewId);
     const swipeDir = pendingSwipeDir;
     pendingSwipeDir = null;
 
@@ -1277,6 +1286,7 @@ function initCapacitorNativeBridge() {
     } else if (isActive === true) {
       syncNativeSystemBars();
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
+      if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
       if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
       if (state?.currentView === "exercise" && state.breakReminder?.pausedOnBreak === false && state.profile?.breakReminderEnabled) {
         state.breakReminder.lastActivityWallMs = Date.now();

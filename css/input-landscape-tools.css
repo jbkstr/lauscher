@@ -1392,11 +1392,14 @@ html.is-pinch-zoomed .view-container {
   gap: 0.6rem;
 }
 
+.hearing-comparison-dialog {
+  max-width: 440px;
+}
 .hearing-comparison-body {
-  gap: 0.8rem;
+  gap: 0.75rem;
 }
 .hearing-comparison-body .daily-round-intro {
-  margin-top: 0.35rem;
+  margin-top: 0.3rem;
 }
 .hearing-comparison-body button {
   min-height: 46px;
@@ -1409,8 +1412,8 @@ html.is-pinch-zoomed .view-container {
   font-weight: 800;
 }
 .hearing-comparison-body .opt-btn {
-  min-height: 56px;
-  font-size: 1.05rem;
+  min-height: 54px;
+  font-size: 1.02rem;
 }
 .hearing-comparison-body .opt-btn:disabled {
   opacity: 0.55;
@@ -1419,16 +1422,265 @@ html.is-pinch-zoomed .view-container {
   color: var(--raccoon-dark);
   border-color: var(--border-strong);
 }
+.hc-score-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+}
+.hc-score-grid.is-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.hc-score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.7rem 0.65rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-soft);
+  text-align: center;
+  min-width: 0;
+}
+.hc-score-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+  overflow-wrap: anywhere;
+}
+.hc-score-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+}
+.hc-score-date {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--raccoon-mid);
+  overflow-wrap: anywhere;
+}
+.hc-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--raccoon-muted);
+  text-align: center;
+}
+.hc-reveal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-soft);
+}
+.hc-reveal-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+.hc-reveal-label {
+  color: var(--raccoon-muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hc-reveal-val {
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  flex: none;
+}
+.hc-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.hc-root-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-soft);
+}
+.hc-root-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.hc-root-btn {
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  flex: 0 1 auto;
+  font-size: 0.82rem;
+}
+.hc-compare-status {
+  margin: 0;
+  min-height: 1.25em;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--raccoon-muted);
+  text-align: center;
+}
+.hc-text-link {
+  align-self: center;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--raccoon-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.hc-text-link:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+/* Freiwilliger Einstieg im Lernpfad „Songs nach Gehör“ */
+.hc-path-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.8rem;
+  margin-bottom: 0.65rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-card);
+}
+.hc-path-copy {
+  flex: 1 1 11rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.hc-path-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+.hc-path-sub {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--raccoon-muted);
+  overflow-wrap: anywhere;
+}
+.hc-path-btn {
+  flex: 0 1 auto;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 0.84rem;
+}
+
+/* Freiwilliger Einstieg im Übe-Überblick (#viewSpace) */
+.space-hc-wrap {
+  border-top: 1px solid var(--border-soft);
+}
+.space-hc-row {
+  width: 100%;
+  min-height: 56px;
+  padding: 0.85rem 1rem;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  text-align: start;
+  color: var(--raccoon-dark);
+  cursor: pointer;
+}
+.space-hc-row:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+  border-radius: 0 0 16px 16px;
+}
+.space-hc-copy {
+  flex: 1 1 10rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.space-hc-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+.space-hc-sub {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--raccoon-muted);
+  overflow-wrap: anywhere;
+}
+.space-hc-action {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .hc-text-link:hover {
+    color: var(--raccoon-dark);
+  }
+  .space-hc-row:hover {
+    background: var(--surface-hover);
+  }
+}
 @media (max-height: 420px) {
   #hearingComparisonBackdrop .modal-header {
     padding-block: 0.4rem;
   }
   .hearing-comparison-body {
-    padding-block: 0.55rem;
-    gap: 0.4rem;
+    padding-block: 0.5rem;
+    gap: 0.38rem;
+  }
+  .hearing-comparison-body button {
+    min-height: 44px;
   }
   .hearing-comparison-body .opt-btn {
     min-height: 44px;
+  }
+  .hc-score-card {
+    padding: 0.45rem 0.5rem;
+  }
+  .hc-score-value {
+    font-size: 1.05rem;
+  }
+  .hc-reveal {
+    padding: 0.5rem 0.65rem;
+    gap: 0.25rem;
   }
 }
 
