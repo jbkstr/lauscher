@@ -18,6 +18,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-nashville-number-system",
   "art-gravity",
   "art-minor-plagal",
+  "art-enharmonics",
   "art-modes-colors",
   "art-physics-waves",
   "art-temperament",

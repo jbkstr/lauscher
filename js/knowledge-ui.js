@@ -404,6 +404,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-jazz-phrasing",
       "art-gravity",
       "art-minor-plagal",
+      "art-enharmonics",
       "art-modes-colors",
       "art-nashville-number-system"
     ],

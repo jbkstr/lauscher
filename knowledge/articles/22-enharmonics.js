@@ -1,0 +1,1046 @@
+// Lauscher • Wissen – articles/22-enharmonics
+"use strict";
+
+registerArticle({
+  id: "art-enharmonics",
+  icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5v14M9.5 4v14M3 10l9-2M3 15.5l9-2"/><path d="M16 3.5V19c3-1.6 5-3.6 5-5.7 0-2.6-3.2-2.9-5-.6"/></svg>',
+  badgeClass: "badge-lilac",
+  title: text({
+    "de": "Enharmonik: Ist Fis dasselbe wie Ges?",
+    "en": "Enharmonics: Is F♯ the Same as G♭?",
+    "fr": "Enharmonie : Fa♯ est-il identique à Sol♭ ?",
+    "es": "Enarmonía: ¿es Fa♯ lo mismo que Sol♭?",
+    "it": "Enarmonia: Fa♯ è uguale a Sol♭?",
+    "pl": "Enharmonia: czy Fis to to samo co Ges?",
+    "tr": "Anarmoni: Fa♯ ile Sol♭ aynı mı?",
+    "uk": "Енгармонізм: чи F♯ — це те саме, що G♭?",
+    "ur": "این ہارمونک سُر: کیا F♯‎ اور G♭‎ ایک ہی ہیں؟",
+    "ar": "الترادف الإنهارموني: هل F♯‎ هي نفسها G♭‎؟"
+  }),
+  subtitle: text({
+    "de": "Eine Taste, zwei Namen: warum die Schreibweise verrät, wohin ein Ton will",
+    "en": "One key, two names: why the spelling tells you where a note wants to go",
+    "fr": "Une touche, deux noms : pourquoi l’écriture révèle où une note veut aller",
+    "es": "Una tecla, dos nombres: por qué la escritura revela adónde quiere ir una nota",
+    "it": "Un tasto, due nomi: perché la scrittura rivela dove vuole andare una nota",
+    "pl": "Jeden klawisz, dwie nazwy: dlaczego zapis zdradza, dokąd zmierza dźwięk",
+    "tr": "Tek tuş, iki ad: yazılış bir sesin nereye gitmek istediğini neden gösterir",
+    "uk": "Одна клавіша, дві назви: чому запис показує, куди прагне звук",
+    "ur": "ایک کنجی، دو نام: لکھنے کا طریقہ کیوں بتاتا ہے کہ سُر کہاں جانا چاہتا ہے",
+    "ar": "مفتاح واحد واسمان: لماذا تكشف الكتابة إلى أين تتجه النغمة"
+  }),
+  tag: text({
+    "de": "Harmonie & Notation",
+    "en": "Harmony & Notation",
+    "fr": "Harmonie & Notation",
+    "es": "Armonía y notación",
+    "it": "Armonia e notazione",
+    "pl": "Harmonia i notacja",
+    "tr": "Armoni ve notasyon",
+    "uk": "Гармонія та нотація",
+    "ur": "ہارمونی اور نوٹیشن",
+    "ar": "الهارموني والتدوين"
+  }),
+  render: articleBody(html({
+    de: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonie &amp; Notation</span>
+        <h2>Eine Taste, zwei Namen</h2>
+        <p class="article-lead">
+          Zwischen F und G liegt auf dem Klavier eine einzige schwarze Taste. Mal heißt sie Fis, mal Ges. Töne, die gleich klingen, aber verschieden geschrieben werden, nennt man <strong>enharmonisch gleich</strong>. Wer den einen Namen durch den anderen ersetzt, nimmt eine <strong>enharmonische Verwechslung</strong> vor.
+        </p>
+
+        <h3>Diese Töne teilen sich eine Taste</h3>
+        <ul class="article-steps-list">
+          <li><strong>Schwarze Tasten:</strong> Cis = Des, Dis = Es, Fis = Ges, Gis = As, Ais = B. Das deutsche B heißt international B♭.</li>
+          <li><strong>Weiße Tasten:</strong> Eis = F, Fes = E, His = C, Ces = H. Auch sie können also ein Vorzeichen tragen.</li>
+          <li><strong>Doppelte Vorzeichen:</strong> Fisis (F mit Doppelkreuz) = G, Heses (H mit Doppel-B) = A.</li>
+        </ul>
+
+        <h3>Warum ein Name nicht reicht</h3>
+        <p>
+          Dur- und Molltonleitern verwenden jeden Stammton genau einmal. D-Dur heißt deshalb D – E – <strong>Fis</strong> – G – A – H – Cis. Mit Ges stünden zwei verschiedene G in der Leiter und gar kein F. In Des-Dur ist es umgekehrt: Des – Es – F – <strong>Ges</strong> – As – B – C. Hier würde Fis die Ordnung stören.
+        </p>
+        <p>
+          Dasselbe gilt für Akkorde. Dreiklänge werden aus Terzen gebaut, also aus jedem zweiten Stammton. c-Moll schreibt man C – Es – G. C – Dis – G klingt auf dem Klavier gleich, sieht aber nicht mehr wie ein Dreiklang aus.
+        </p>
+
+        <h3>Die Schreibweise zeigt die Richtung</h3>
+        <p>
+          Ein Kreuz weist oft nach oben, ein B oft nach unten: Gis strebt zum A, As zum G. Hör dir zuerst die Taste allein an und dann in zwei Umgebungen.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Hör-Check: Gis oder As?</h4>
+          <p>Der mittlere Akkord enthält beide Male dieselbe Taste. In a-Moll ist sie die Terz von E7 und zieht als Leitton hinauf zum A. In C-Dur ist sie die Terz von f-Moll und sinkt hinab zum G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Nur der Ton</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Als Gis: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Als As: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Auch Intervalle ändern dadurch ihren Namen. F – As ist eine <strong>kleine Terz</strong>, F – Gis eine <strong>übermäßige Sekunde</strong>. Beide umfassen drei Halbtöne. Das Ohr entscheidet nach dem Zusammenhang, die Noten halten diese Entscheidung fest.
+        </p>
+
+        <h3>Ein Tritonus, zwei Ziele</h3>
+        <p>
+          Besonders spannend wird es beim Tritonus. Die Tasten H und F stecken in G7 und, als Ces und F geschrieben, auch in Des7. Beide Akkorde teilen sich also ihren spannungsreichsten Kern und lösen sich trotzdem in ganz verschiedene Tonarten auf.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Hör-Check: dieselbe Spannung, zwei Auflösungen</h4>
+          <p>H – F ist eine verminderte Quinte und zieht sich zu C – E zusammen. Ces – F ist eine übermäßige Quarte und öffnet sich zu B – Ges.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Nur der Tritonus</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Des7 → Ges</button>
+          </div>
+        </div>
+        <p>
+          Komponist:innen nutzen solche Doppeldeutigkeiten, um überraschend in entfernte Tonarten zu wechseln. Das heißt <strong>enharmonische Modulation</strong>. Im Jazz ersetzt man G7 gern direkt durch Des7, die <strong>Tritonussubstitution</strong>.
+        </p>
+
+        <h3>Auch Tonarten haben Doppelgänger</h3>
+        <p>
+          Fis-Dur (6 ♯) und Ges-Dur (6 ♭) liegen auf denselben Tasten und treffen sich unten im Quintenzirkel. Bei anderen Paaren gewinnt meist die Schreibweise mit weniger Vorzeichen: Des-Dur (5 ♭) statt Cis-Dur (7 ♯), H-Dur (5 ♯) statt Ces-Dur (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Zum Quintenzirkel →</button>
+        </div>
+
+        <h3>Klingt es wirklich immer gleich?</h3>
+        <p>
+          Auf Klavier und Keyboard ja, denn die gleichstufige Stimmung macht alle Halbtöne gleich groß. In reiner Stimmung nicht: Baut man von C aus zwei reine große Terzen nach oben, landet man bei einem Gis. Das As liegt eine reine große Terz unter dem oberen C und ist rund 41 Cent höher, also fast einen halben Halbton.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Hör-Check: reines Gis gegen reines As</h4>
+          <p>Vergleiche zuerst die einzelnen Töne. Zusammen reiben sie sich deutlich.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Reines Gis</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Reines As</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Beide zusammen</button>
+          </div>
+        </div>
+        <p>
+          Einige Orgeln und Cembali der Renaissance und des Barock hatten deshalb geteilte schwarze Tasten. Wer singt oder ein Streichinstrument spielt, passt die Tonhöhe bis heute dem Zusammenhang an. In Melodien rückt ein Leitton wie Gis dabei oft sogar näher an sein Ziel und gerät höher als As.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Zum Artikel über die Stimmung →</button>
+        </div>
+
+        <h3>So findest du die richtige Schreibweise</h3>
+        <ul class="article-steps-list">
+          <li><strong>Tonart prüfen:</strong> Gehört der Ton zur Leiter, gilt deren Vorzeichen.</li>
+          <li><strong>Akkord prüfen:</strong> Schreibe Dreiklänge und Septakkorde so, dass sie sich aus Terzen aufbauen.</li>
+          <li><strong>Richtung prüfen:</strong> Chromatische Durchgänge schreibt man aufwärts meist mit ♯ (F – Fis – G), abwärts meist mit ♭ (G – Ges – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Vorzeichen im Notensystem ansehen →</button>
+        </div>
+      </div>
+    `,
+    en: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmony &amp; Notation</span>
+        <h2>One key, two names</h2>
+        <p class="article-lead">
+          There is a single black key between F and G on the piano. Sometimes it is called F♯, sometimes G♭. Notes that sound the same but are written differently are called <strong>enharmonic equivalents</strong>. Swapping one name for the other is called <strong>enharmonic respelling</strong>.
+        </p>
+
+        <h3>These notes share a key</h3>
+        <ul class="article-steps-list">
+          <li><strong>Black keys:</strong> C♯ = D♭, D♯ = E♭, F♯ = G♭, G♯ = A♭, A♯ = B♭. In German, B♭ is simply called B.</li>
+          <li><strong>White keys:</strong> E♯ = F, F♭ = E, B♯ = C, C♭ = B. So white keys can carry an accidental too.</li>
+          <li><strong>Double accidentals:</strong> F double sharp = G, B double flat = A.</li>
+        </ul>
+
+        <h3>Why one name is not enough</h3>
+        <p>
+          Major and minor scales use each letter name exactly once. That is why D major is spelled D – E – <strong>F♯</strong> – G – A – B – C♯. With G♭, the scale would contain two different Gs and no F at all. In D♭ major it is the other way round: D♭ – E♭ – F – <strong>G♭</strong> – A♭ – B♭ – C. Here, F♯ would break the pattern.
+        </p>
+        <p>
+          The same goes for chords. Triads are built from thirds, which means every other letter name. C minor is written C – E♭ – G. C – D♯ – G sounds the same on the piano, but it no longer looks like a triad.
+        </p>
+
+        <h3>The spelling shows the direction</h3>
+        <p>
+          A sharp often points up, a flat often points down: G♯ leans toward A, A♭ toward G. Listen to the key on its own first, then in two different settings.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Listening check: G♯ or A♭?</h4>
+          <p>The middle chord contains the same key both times. In A minor it is the third of E7 and pulls up to A as the leading tone. In C major it is the third of F minor and sinks down to G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Just the note</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ As G♯: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ As A♭: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Intervals change their names in the same way. F – A♭ is a <strong>minor third</strong>, F – G♯ an <strong>augmented second</strong>. Both span three semitones. Your ear decides from the context, and the notation records that decision.
+        </p>
+
+        <h3>One tritone, two destinations</h3>
+        <p>
+          The tritone makes this especially exciting. The keys B and F are part of G7 and, spelled C♭ and F, also part of D♭7. The two chords share their tensest core, yet they resolve to completely different keys.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Listening check: same tension, two resolutions</h4>
+          <p>B – F is a diminished fifth and closes in to C – E. C♭ – F is an augmented fourth and opens out to B♭ – G♭.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Just the tritone</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ D♭7 → G♭</button>
+          </div>
+        </div>
+        <p>
+          Composers use this kind of ambiguity to slip into distant keys by surprise. This is called <strong>enharmonic modulation</strong>. Jazz musicians often replace G7 directly with D♭7, which is known as <strong>tritone substitution</strong>.
+        </p>
+
+        <h3>Keys have doubles too</h3>
+        <p>
+          F♯ major (6 ♯) and G♭ major (6 ♭) use the same piano keys and meet at the bottom of the circle of fifths. With other pairs, the spelling with fewer accidentals usually wins: D♭ major (5 ♭) rather than C♯ major (7 ♯), B major (5 ♯) rather than C♭ major (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">To the circle of fifths →</button>
+        </div>
+
+        <h3>Do they really always sound the same?</h3>
+        <p>
+          On pianos and keyboards they do, because equal temperament makes every semitone the same size. In just intonation they do not: go up two pure major thirds from C and you reach a G♯. A♭ lies one pure major third below the upper C and is about 41 cents higher, which is almost half a semitone.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Listening check: pure G♯ against pure A♭</h4>
+          <p>Compare the single notes first. Together they clash clearly.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Pure G♯</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Pure A♭</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Both together</button>
+          </div>
+        </div>
+        <p>
+          This is why some Renaissance and Baroque organs and harpsichords had split black keys. Singers and string players still adjust their pitch to the context today. In melodies, a leading tone such as G♯ often moves even closer to its target and ends up higher than A♭.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">To the article on tuning →</button>
+        </div>
+
+        <h3>How to find the right spelling</h3>
+        <ul class="article-steps-list">
+          <li><strong>Check the key:</strong> If the note belongs to the scale, use the scale’s accidental.</li>
+          <li><strong>Check the chord:</strong> Spell triads and seventh chords so that they stack up in thirds.</li>
+          <li><strong>Check the direction:</strong> Chromatic passing notes are usually written with ♯ going up (F – F♯ – G) and with ♭ going down (G – G♭ – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">See accidentals on the staff →</button>
+        </div>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonie &amp; Notation</span>
+        <h2>Une touche, deux noms</h2>
+        <p class="article-lead">
+          Entre Fa et Sol, le piano n’a qu’une seule touche noire. Elle s’appelle tantôt Fa♯, tantôt Sol♭. Des notes qui sonnent pareil mais s’écrivent différemment sont dites <strong>enharmoniques</strong>. Remplacer un nom par l’autre s’appelle un <strong>changement enharmonique</strong>.
+        </p>
+
+        <h3>Ces notes partagent une touche</h3>
+        <ul class="article-steps-list">
+          <li><strong>Touches noires :</strong> Do♯ = Ré♭, Ré♯ = Mi♭, Fa♯ = Sol♭, Sol♯ = La♭, La♯ = Si♭. En allemand, Si♭ s’appelle simplement B.</li>
+          <li><strong>Touches blanches :</strong> Mi♯ = Fa, Fa♭ = Mi, Si♯ = Do, Do♭ = Si. Une touche blanche peut donc aussi porter une altération.</li>
+          <li><strong>Doubles altérations :</strong> Fa double dièse = Sol, Si double bémol = La.</li>
+        </ul>
+
+        <h3>Pourquoi un seul nom ne suffit pas</h3>
+        <p>
+          Les gammes majeures et mineures utilisent chaque nom de note exactement une fois. C’est pourquoi Ré majeur s’écrit Ré – Mi – <strong>Fa♯</strong> – Sol – La – Si – Do♯. Avec Sol♭, la gamme aurait deux Sol différents et aucun Fa. En Ré♭ majeur, c’est l’inverse : Ré♭ – Mi♭ – Fa – <strong>Sol♭</strong> – La♭ – Si♭ – Do. Ici, c’est Fa♯ qui romprait l’ordre.
+        </p>
+        <p>
+          Il en va de même pour les accords. Les accords de trois sons se construisent en tierces, donc en prenant un nom de note sur deux. Do mineur s’écrit Do – Mi♭ – Sol. Do – Ré♯ – Sol sonne pareil au piano, mais ne ressemble plus à un accord de trois sons.
+        </p>
+
+        <h3>L’écriture montre la direction</h3>
+        <p>
+          Un dièse pointe souvent vers le haut, un bémol souvent vers le bas : Sol♯ tend vers La, La♭ vers Sol. Écoute d’abord la touche seule, puis dans deux contextes.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : Sol♯ ou La♭ ?</h4>
+          <p>L’accord du milieu contient les deux fois la même touche. En La mineur, c’est la tierce de Mi7, et elle monte vers La comme note sensible. En Do majeur, c’est la tierce de Fa mineur, et elle descend vers Sol.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ La note seule</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ En Sol♯ : Lam – Mi7 – Lam</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ En La♭ : Do – Fam – Do</button>
+          </div>
+        </div>
+        <p>
+          Les intervalles changent de nom de la même façon. Fa – La♭ est une <strong>tierce mineure</strong>, Fa – Sol♯ une <strong>seconde augmentée</strong>. Les deux comptent trois demi-tons. L’oreille tranche selon le contexte, et la partition garde la trace de ce choix.
+        </p>
+
+        <h3>Un triton, deux destinations</h3>
+        <p>
+          Avec le triton, cela devient particulièrement passionnant. Les touches Si et Fa font partie de Sol7 et, écrites Do♭ et Fa, aussi de Ré♭7. Les deux accords partagent donc leur noyau le plus tendu, et se résolvent pourtant dans des tonalités très différentes.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : même tension, deux résolutions</h4>
+          <p>Si – Fa est une quinte diminuée et se resserre vers Do – Mi. Do♭ – Fa est une quarte augmentée et s’ouvre vers Si♭ – Sol♭.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Le triton seul</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ Sol7 → Do</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Ré♭7 → Sol♭</button>
+          </div>
+        </div>
+        <p>
+          Les compositeurs exploitent cette ambiguïté pour glisser par surprise vers des tonalités éloignées. C’est la <strong>modulation enharmonique</strong>. En jazz, on remplace souvent directement Sol7 par Ré♭7 : c’est la <strong>substitution tritonique</strong>.
+        </p>
+
+        <h3>Les tonalités aussi ont leur double</h3>
+        <p>
+          Fa♯ majeur (6 ♯) et Sol♭ majeur (6 ♭) utilisent les mêmes touches et se rejoignent en bas du cycle des quintes. Pour les autres paires, l’écriture avec le moins d’altérations l’emporte en général : Ré♭ majeur (5 ♭) plutôt que Do♯ majeur (7 ♯), Si majeur (5 ♯) plutôt que Do♭ majeur (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Vers le cycle des quintes →</button>
+        </div>
+
+        <h3>Est-ce que ça sonne vraiment toujours pareil ?</h3>
+        <p>
+          Au piano et au clavier, oui, car le tempérament égal donne la même taille à tous les demi-tons. En intonation juste, non : monte de deux tierces majeures pures à partir de Do et tu arrives à un Sol♯. La♭ se trouve une tierce majeure pure sous le Do supérieur et sonne environ 41 cents plus haut, soit presque un demi demi-ton.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : Sol♯ pur contre La♭ pur</h4>
+          <p>Compare d’abord les notes seules. Ensemble, elles frottent nettement.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Sol♯ pur</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ La♭ pur</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Les deux ensemble</button>
+          </div>
+        </div>
+        <p>
+          C’est pourquoi certains orgues et clavecins de la Renaissance et du baroque avaient des touches noires divisées. Aujourd’hui encore, les personnes qui chantent ou jouent d’un instrument à cordes frottées adaptent la hauteur au contexte. Dans une mélodie, une sensible comme Sol♯ se rapproche même souvent de son but et finit plus haut que La♭.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Vers l’article sur le tempérament →</button>
+        </div>
+
+        <h3>Comment trouver la bonne écriture</h3>
+        <ul class="article-steps-list">
+          <li><strong>Vérifie la tonalité :</strong> Si la note appartient à la gamme, garde l’altération de la gamme.</li>
+          <li><strong>Vérifie l’accord :</strong> Écris les accords de trois sons et de septième de façon à empiler des tierces.</li>
+          <li><strong>Vérifie la direction :</strong> Les notes de passage chromatiques s’écrivent en général avec ♯ en montant (Fa – Fa♯ – Sol) et avec ♭ en descendant (Sol – Sol♭ – Fa).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Voir les altérations sur la portée →</button>
+        </div>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Armonía y notación</span>
+        <h2>Una tecla, dos nombres</h2>
+        <p class="article-lead">
+          Entre Fa y Sol, el piano tiene una sola tecla negra. Unas veces se llama Fa♯ y otras Sol♭. Las notas que suenan igual pero se escriben de forma distinta se llaman <strong>enarmónicas</strong>. Sustituir un nombre por el otro se llama <strong>cambio enarmónico</strong>.
+        </p>
+
+        <h3>Estas notas comparten tecla</h3>
+        <ul class="article-steps-list">
+          <li><strong>Teclas negras:</strong> Do♯ = Re♭, Re♯ = Mi♭, Fa♯ = Sol♭, Sol♯ = La♭, La♯ = Si♭. En alemán, Si♭ se llama simplemente B.</li>
+          <li><strong>Teclas blancas:</strong> Mi♯ = Fa, Fa♭ = Mi, Si♯ = Do, Do♭ = Si. Así que las teclas blancas también pueden llevar una alteración.</li>
+          <li><strong>Alteraciones dobles:</strong> Fa doble sostenido = Sol, Si doble bemol = La.</li>
+        </ul>
+
+        <h3>Por qué no basta con un nombre</h3>
+        <p>
+          Las escalas mayores y menores usan cada nombre de nota exactamente una vez. Por eso Re mayor se escribe Re – Mi – <strong>Fa♯</strong> – Sol – La – Si – Do♯. Con Sol♭, la escala tendría dos Sol distintos y ningún Fa. En Re♭ mayor ocurre lo contrario: Re♭ – Mi♭ – Fa – <strong>Sol♭</strong> – La♭ – Si♭ – Do. Aquí sería Fa♯ el que rompería el orden.
+        </p>
+        <p>
+          Lo mismo vale para los acordes. Las tríadas se construyen por terceras, es decir, con un nombre de nota sí y otro no. Do menor se escribe Do – Mi♭ – Sol. Do – Re♯ – Sol suena igual en el piano, pero ya no parece una tríada.
+        </p>
+
+        <h3>La escritura muestra la dirección</h3>
+        <p>
+          Un sostenido suele apuntar hacia arriba y un bemol, hacia abajo: Sol♯ tiende a La, La♭ a Sol. Escucha primero la tecla sola y luego en dos contextos.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Prueba auditiva: ¿Sol♯ o La♭?</h4>
+          <p>El acorde central contiene las dos veces la misma tecla. En La menor es la tercera de Mi7 y sube a La como nota sensible. En Do mayor es la tercera de Fa menor y baja a Sol.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Solo la nota</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Como Sol♯: Lam – Mi7 – Lam</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Como La♭: Do – Fam – Do</button>
+          </div>
+        </div>
+        <p>
+          Los intervalos cambian de nombre del mismo modo. Fa – La♭ es una <strong>tercera menor</strong>, Fa – Sol♯ una <strong>segunda aumentada</strong>. Ambas abarcan tres semitonos. El oído decide según el contexto y la partitura deja constancia de esa decisión.
+        </p>
+
+        <h3>Un tritono, dos destinos</h3>
+        <p>
+          Con el tritono la cosa se pone especialmente interesante. Las teclas Si y Fa forman parte de Sol7 y, escritas como Do♭ y Fa, también de Re♭7. Los dos acordes comparten su núcleo más tenso y, aun así, resuelven en tonalidades muy distintas.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Prueba auditiva: la misma tensión, dos resoluciones</h4>
+          <p>Si – Fa es una quinta disminuida y se cierra hacia Do – Mi. Do♭ – Fa es una cuarta aumentada y se abre hacia Si♭ – Sol♭.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Solo el tritono</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ Sol7 → Do</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Re♭7 → Sol♭</button>
+          </div>
+        </div>
+        <p>
+          En composición se aprovecha esta ambigüedad para pasar por sorpresa a tonalidades lejanas. Esto se llama <strong>modulación enarmónica</strong>. En el jazz es habitual cambiar Sol7 directamente por Re♭7, lo que se conoce como <strong>sustitución tritonal</strong>.
+        </p>
+
+        <h3>Las tonalidades también tienen dobles</h3>
+        <p>
+          Fa♯ mayor (6 ♯) y Sol♭ mayor (6 ♭) usan las mismas teclas y se encuentran en la parte inferior del círculo de quintas. En otras parejas suele ganar la escritura con menos alteraciones: Re♭ mayor (5 ♭) en vez de Do♯ mayor (7 ♯), Si mayor (5 ♯) en vez de Do♭ mayor (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Ir al círculo de quintas →</button>
+        </div>
+
+        <h3>¿De verdad suenan siempre igual?</h3>
+        <p>
+          En el piano y el teclado sí, porque el temperamento igual da el mismo tamaño a todos los semitonos. En la afinación justa, no: sube dos terceras mayores puras desde Do y llegarás a un Sol♯. La♭ está una tercera mayor pura por debajo del Do superior y suena unos 41 cents más alto, casi medio semitono.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Prueba auditiva: Sol♯ puro frente a La♭ puro</h4>
+          <p>Compara primero las notas por separado. Juntas chocan con claridad.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Sol♯ puro</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ La♭ puro</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Las dos juntas</button>
+          </div>
+        </div>
+        <p>
+          Por eso algunos órganos y clavecines del Renacimiento y del Barroco tenían teclas negras partidas. Quienes cantan o tocan un instrumento de cuerda frotada siguen adaptando hoy la afinación al contexto. En las melodías, una sensible como Sol♯ a menudo se acerca aún más a su meta y acaba más alta que La♭.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Ir al artículo sobre la afinación →</button>
+        </div>
+
+        <h3>Cómo encontrar la escritura correcta</h3>
+        <ul class="article-steps-list">
+          <li><strong>Comprueba la tonalidad:</strong> Si la nota pertenece a la escala, usa la alteración de la escala.</li>
+          <li><strong>Comprueba el acorde:</strong> Escribe las tríadas y los acordes de séptima de modo que se apilen por terceras.</li>
+          <li><strong>Comprueba la dirección:</strong> Las notas de paso cromáticas suelen escribirse con ♯ al subir (Fa – Fa♯ – Sol) y con ♭ al bajar (Sol – Sol♭ – Fa).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Ver las alteraciones en el pentagrama →</button>
+        </div>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Armonia e notazione</span>
+        <h2>Un tasto, due nomi</h2>
+        <p class="article-lead">
+          Tra Fa e Sol il pianoforte ha un solo tasto nero. A volte si chiama Fa♯, a volte Sol♭. Le note che suonano uguali ma si scrivono in modo diverso si dicono <strong>enarmoniche</strong>. Sostituire un nome con l’altro si chiama <strong>cambio enarmonico</strong>.
+        </p>
+
+        <h3>Queste note condividono un tasto</h3>
+        <ul class="article-steps-list">
+          <li><strong>Tasti neri:</strong> Do♯ = Re♭, Re♯ = Mi♭, Fa♯ = Sol♭, Sol♯ = La♭, La♯ = Si♭. In tedesco Si♭ si chiama semplicemente B.</li>
+          <li><strong>Tasti bianchi:</strong> Mi♯ = Fa, Fa♭ = Mi, Si♯ = Do, Do♭ = Si. Anche i tasti bianchi possono quindi avere un’alterazione.</li>
+          <li><strong>Doppie alterazioni:</strong> Fa doppio diesis = Sol, Si doppio bemolle = La.</li>
+        </ul>
+
+        <h3>Perché un nome solo non basta</h3>
+        <p>
+          Le scale maggiori e minori usano ogni nome di nota esattamente una volta. Per questo Re maggiore si scrive Re – Mi – <strong>Fa♯</strong> – Sol – La – Si – Do♯. Con Sol♭ la scala avrebbe due Sol diversi e nessun Fa. In Re♭ maggiore è il contrario: Re♭ – Mi♭ – Fa – <strong>Sol♭</strong> – La♭ – Si♭ – Do. Qui sarebbe Fa♯ a rompere l’ordine.
+        </p>
+        <p>
+          Lo stesso vale per gli accordi. Le triadi si costruiscono per terze, cioè prendendo un nome di nota sì e uno no. Do minore si scrive Do – Mi♭ – Sol. Do – Re♯ – Sol suona uguale al pianoforte, ma non sembra più una triade.
+        </p>
+
+        <h3>La scrittura mostra la direzione</h3>
+        <p>
+          Un diesis punta spesso verso l’alto, un bemolle spesso verso il basso: Sol♯ tende a La, La♭ a Sol. Ascolta prima il tasto da solo, poi in due contesti.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Prova d’ascolto: Sol♯ o La♭?</h4>
+          <p>L’accordo centrale contiene entrambe le volte lo stesso tasto. In La minore è la terza di Mi7 e sale a La come sensibile. In Do maggiore è la terza di Fa minore e scende a Sol.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Solo la nota</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Come Sol♯: Lam – Mi7 – Lam</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Come La♭: Do – Fam – Do</button>
+          </div>
+        </div>
+        <p>
+          Anche gli intervalli cambiano nome allo stesso modo. Fa – La♭ è una <strong>terza minore</strong>, Fa – Sol♯ una <strong>seconda eccedente</strong>. Entrambe comprendono tre semitoni. L’orecchio decide in base al contesto e la notazione fissa questa decisione.
+        </p>
+
+        <h3>Un tritono, due destinazioni</h3>
+        <p>
+          Con il tritono la faccenda si fa particolarmente interessante. I tasti Si e Fa fanno parte di Sol7 e, scritti Do♭ e Fa, anche di Re♭7. I due accordi condividono quindi il loro nucleo più teso, eppure risolvono in tonalità completamente diverse.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Prova d’ascolto: stessa tensione, due risoluzioni</h4>
+          <p>Si – Fa è una quinta diminuita e si chiude su Do – Mi. Do♭ – Fa è una quarta eccedente e si apre su Si♭ – Sol♭.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Solo il tritono</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ Sol7 → Do</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Re♭7 → Sol♭</button>
+          </div>
+        </div>
+        <p>
+          Chi compone sfrutta questa ambiguità per passare a sorpresa in tonalità lontane. Si parla di <strong>modulazione enarmonica</strong>. Nel jazz si sostituisce spesso Sol7 direttamente con Re♭7: è la <strong>sostituzione di tritono</strong>.
+        </p>
+
+        <h3>Anche le tonalità hanno un doppio</h3>
+        <p>
+          Fa♯ maggiore (6 ♯) e Sol♭ maggiore (6 ♭) usano gli stessi tasti e si incontrano in basso nel circolo delle quinte. Nelle altre coppie di solito vince la scrittura con meno alterazioni: Re♭ maggiore (5 ♭) invece di Do♯ maggiore (7 ♯), Si maggiore (5 ♯) invece di Do♭ maggiore (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Vai al circolo delle quinte →</button>
+        </div>
+
+        <h3>Suonano davvero sempre uguali?</h3>
+        <p>
+          Su pianoforte e tastiera sì, perché il temperamento equabile rende uguali tutti i semitoni. Nell’intonazione naturale no: sali di due terze maggiori pure da Do e arrivi a un Sol♯. La♭ si trova una terza maggiore pura sotto il Do superiore ed è più alto di circa 41 cent, quasi mezzo semitono.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Prova d’ascolto: Sol♯ puro contro La♭ puro</h4>
+          <p>Confronta prima le singole note. Insieme stridono chiaramente.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Sol♯ puro</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ La♭ puro</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Entrambi insieme</button>
+          </div>
+        </div>
+        <p>
+          Per questo alcuni organi e clavicembali del Rinascimento e del Barocco avevano i tasti neri spezzati. Chi canta o suona uno strumento ad arco adatta ancora oggi l’intonazione al contesto. Nelle melodie una sensibile come Sol♯ spesso si avvicina ancora di più alla sua meta e finisce più in alto di La♭.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Vai all’articolo sull’accordatura →</button>
+        </div>
+
+        <h3>Come trovare la scrittura giusta</h3>
+        <ul class="article-steps-list">
+          <li><strong>Controlla la tonalità:</strong> Se la nota appartiene alla scala, usa l’alterazione della scala.</li>
+          <li><strong>Controlla l’accordo:</strong> Scrivi triadi e accordi di settima in modo che si sovrappongano per terze.</li>
+          <li><strong>Controlla la direzione:</strong> Le note di passaggio cromatiche si scrivono di solito con ♯ salendo (Fa – Fa♯ – Sol) e con ♭ scendendo (Sol – Sol♭ – Fa).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Guarda le alterazioni sul pentagramma →</button>
+        </div>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonia i notacja</span>
+        <h2>Jeden klawisz, dwie nazwy</h2>
+        <p class="article-lead">
+          Między F a G fortepian ma tylko jeden czarny klawisz. Raz nazywa się Fis, raz Ges. Dźwięki, które brzmią tak samo, ale są inaczej zapisane, to dźwięki <strong>enharmonicznie równoważne</strong>. Zastąpienie jednej nazwy drugą to <strong>zamiana enharmoniczna</strong>.
+        </p>
+
+        <h3>Te dźwięki dzielą jeden klawisz</h3>
+        <ul class="article-steps-list">
+          <li><strong>Czarne klawisze:</strong> Cis = Des, Dis = Es, Fis = Ges, Gis = As, Ais = B. Polskie B to w zapisie międzynarodowym B♭.</li>
+          <li><strong>Białe klawisze:</strong> Eis = F, Fes = E, His = C, Ces = H. Białe klawisze też mogą więc mieć znak chromatyczny.</li>
+          <li><strong>Podwójne znaki:</strong> Fisis (F z podwójnym krzyżykiem) = G, Heses (H z podwójnym bemolem) = A.</li>
+        </ul>
+
+        <h3>Dlaczego jedna nazwa nie wystarcza</h3>
+        <p>
+          Gamy durowe i molowe używają każdej nazwy literowej dokładnie raz. Dlatego D-dur zapisuje się D – E – <strong>Fis</strong> – G – A – H – Cis. Z Ges gama miałaby dwa różne G i żadnego F. W Des-dur jest odwrotnie: Des – Es – F – <strong>Ges</strong> – As – B – C. Tutaj to Fis zaburzyłoby porządek.
+        </p>
+        <p>
+          To samo dotyczy akordów. Trójdźwięki buduje się z tercji, czyli z co drugiej nazwy literowej. c-moll zapisuje się C – Es – G. C – Dis – G brzmi na fortepianie tak samo, ale nie wygląda już jak trójdźwięk.
+        </p>
+
+        <h3>Zapis pokazuje kierunek</h3>
+        <p>
+          Krzyżyk często wskazuje w górę, bemol często w dół: Gis dąży do A, As do G. Posłuchaj najpierw samego klawisza, a potem w dwóch kontekstach.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: Gis czy As?</h4>
+          <p>Środkowy akord za każdym razem zawiera ten sam klawisz. W a-moll jest tercją akordu E7 i jako dźwięk prowadzący ciągnie w górę do A. W C-dur jest tercją akordu f-moll i opada na G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Tylko dźwięk</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Jako Gis: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Jako As: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Tak samo zmieniają się nazwy interwałów. F – As to <strong>tercja mała</strong>, F – Gis to <strong>sekunda zwiększona</strong>. Oba interwały mają trzy półtony. Ucho rozstrzyga na podstawie kontekstu, a nuty utrwalają tę decyzję.
+        </p>
+
+        <h3>Jeden tryton, dwa cele</h3>
+        <p>
+          Z trytonem robi się szczególnie ciekawie. Klawisze H i F należą do G7, a zapisane jako Ces i F także do Des7. Oba akordy mają więc wspólny, najbardziej napięty rdzeń, a mimo to rozwiązują się do zupełnie różnych tonacji.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: to samo napięcie, dwa rozwiązania</h4>
+          <p>H – F to kwinta zmniejszona, która zwęża się do C – E. Ces – F to kwarta zwiększona, która rozszerza się do B – Ges.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Tylko tryton</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Des7 → Ges</button>
+          </div>
+        </div>
+        <p>
+          Kompozytorzy wykorzystują tę dwuznaczność, by niespodziewanie przejść do odległych tonacji. To <strong>modulacja enharmoniczna</strong>. W jazzie często zastępuje się G7 bezpośrednio akordem Des7. To <strong>substytucja trytonowa</strong>.
+        </p>
+
+        <h3>Tonacje też mają sobowtóry</h3>
+        <p>
+          Fis-dur (6 ♯) i Ges-dur (6 ♭) leżą na tych samych klawiszach i spotykają się na dole koła kwintowego. W innych parach zwykle wygrywa zapis z mniejszą liczbą znaków: Des-dur (5 ♭) zamiast Cis-dur (7 ♯), H-dur (5 ♯) zamiast Ces-dur (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Do koła kwintowego →</button>
+        </div>
+
+        <h3>Czy naprawdę zawsze brzmią tak samo?</h3>
+        <p>
+          Na fortepianie i keyboardzie tak, bo w stroju równomiernie temperowanym wszystkie półtony są równe. W stroju naturalnym nie: idąc od C o dwie czyste tercje wielkie w górę, dojdziesz do Gis. As leży czystą tercję wielką poniżej górnego C i brzmi o około 41 centów wyżej, czyli prawie o pół półtonu.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: czyste Gis kontra czyste As</h4>
+          <p>Najpierw porównaj pojedyncze dźwięki. Razem wyraźnie się ścierają.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Czyste Gis</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Czyste As</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Oba razem</button>
+          </div>
+        </div>
+        <p>
+          Dlatego niektóre organy i klawesyny renesansu i baroku miały dzielone czarne klawisze. Kto śpiewa lub gra na instrumencie smyczkowym, do dziś dopasowuje wysokość dźwięku do kontekstu. W melodiach dźwięk prowadzący, taki jak Gis, często jeszcze bardziej zbliża się do celu i brzmi wyżej niż As.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Do artykułu o stroju →</button>
+        </div>
+
+        <h3>Jak znaleźć właściwy zapis</h3>
+        <ul class="article-steps-list">
+          <li><strong>Sprawdź tonację:</strong> Jeśli dźwięk należy do gamy, użyj znaku z tej gamy.</li>
+          <li><strong>Sprawdź akord:</strong> Zapisuj trójdźwięki i akordy septymowe tak, by układały się w tercje.</li>
+          <li><strong>Sprawdź kierunek:</strong> Chromatyczne dźwięki przejściowe zapisuje się zwykle w górę z ♯ (F – Fis – G), a w dół z ♭ (G – Ges – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Zobacz znaki chromatyczne na pięciolinii →</button>
+        </div>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Armoni ve notasyon</span>
+        <h2>Tek tuş, iki ad</h2>
+        <p class="article-lead">
+          Piyanoda Fa ile Sol arasında tek bir siyah tuş vardır. Bazen adı Fa♯, bazen Sol♭ olur. Aynı tınlayan ama farklı yazılan seslere <strong>anarmonik sesler</strong> denir. Bir adın yerine ötekini koymaya ise <strong>anarmonik değişim</strong> denir.
+        </p>
+
+        <h3>Bu sesler aynı tuşu paylaşır</h3>
+        <ul class="article-steps-list">
+          <li><strong>Siyah tuşlar:</strong> Do♯ = Re♭, Re♯ = Mi♭, Fa♯ = Sol♭, Sol♯ = La♭, La♯ = Si♭. Almancada Si♭ kısaca B diye adlandırılır.</li>
+          <li><strong>Beyaz tuşlar:</strong> Mi♯ = Fa, Fa♭ = Mi, Si♯ = Do, Do♭ = Si. Yani beyaz tuşlar da değiştirme işareti alabilir.</li>
+          <li><strong>Çift işaretler:</strong> Fa çift diyez = Sol, Si çift bemol = La.</li>
+        </ul>
+
+        <h3>Neden tek ad yetmez</h3>
+        <p>
+          Majör ve minör diziler her nota adını tam bir kez kullanır. Bu yüzden Re majör şöyle yazılır: Re – Mi – <strong>Fa♯</strong> – Sol – La – Si – Do♯. Sol♭ yazılsaydı dizide iki farklı Sol olur, hiç Fa olmazdı. Re♭ majörde durum tersidir: Re♭ – Mi♭ – Fa – <strong>Sol♭</strong> – La♭ – Si♭ – Do. Burada düzeni Fa♯ bozardı.
+        </p>
+        <p>
+          Aynısı akorlar için de geçerlidir. Üç sesli akorlar üçlülerden, yani birer atlanan nota adlarından kurulur. Do minör Do – Mi♭ – Sol diye yazılır. Do – Re♯ – Sol piyanoda aynı tınlar, ama artık üç sesli bir akor gibi görünmez.
+        </p>
+
+        <h3>Yazılış yönü gösterir</h3>
+        <p>
+          Diyez çoğu zaman yukarıyı, bemol çoğu zaman aşağıyı gösterir: Sol♯ La'ya, La♭ Sol'e yönelir. Önce tuşu tek başına, sonra iki farklı ortamda dinle.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: Sol♯ mi, La♭ mi?</h4>
+          <p>Ortadaki akor iki seferde de aynı tuşu içerir. La minörde bu ses Mi7 akorunun üçlüsüdür ve yeden olarak La'ya çıkar. Do majörde ise Fa minör akorunun üçlüsüdür ve Sol'e iner.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Yalnızca ses</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Sol♯ olarak: Lam – Mi7 – Lam</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ La♭ olarak: Do – Fam – Do</button>
+          </div>
+        </div>
+        <p>
+          Aralıkların adı da böyle değişir. Fa – La♭ bir <strong>küçük üçlü</strong>, Fa – Sol♯ ise bir <strong>artık ikili</strong> aralığıdır. İkisi de üç yarım ses genişliğindedir. Kulağın bağlama göre karar verir, nota yazısı da bu kararı kayda geçirir.
+        </p>
+
+        <h3>Tek triton, iki hedef</h3>
+        <p>
+          Triton işi özellikle ilginç kılar. Si ve Fa tuşları Sol7 akorunda yer alır; Do♭ ve Fa diye yazıldıklarında Re♭7 akorunda da bulunurlar. İki akor en gergin çekirdeğini paylaşır, yine de bambaşka tonlara çözülür.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: aynı gerilim, iki çözüm</h4>
+          <p>Si – Fa eksik beşlidir ve Do – Mi aralığına doğru kapanır. Do♭ – Fa artık dörtlüdür ve Si♭ – Sol♭ aralığına doğru açılır.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Yalnızca triton</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ Sol7 → Do</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Re♭7 → Sol♭</button>
+          </div>
+        </div>
+        <p>
+          Besteciler bu belirsizlikten yararlanarak uzak tonlara şaşırtıcı biçimde geçer. Buna <strong>anarmonik modülasyon</strong> denir. Cazda Sol7 yerine çoğu zaman doğrudan Re♭7 çalınır. Bunun adı <strong>triton ikamesi</strong>.
+        </p>
+
+        <h3>Tonların da ikizi var</h3>
+        <p>
+          Fa♯ majör (6 ♯) ile Sol♭ majör (6 ♭) aynı tuşları kullanır ve beşliler çemberinin en altında buluşur. Diğer çiftlerde genellikle daha az işaretli yazılış kazanır: Do♯ majör (7 ♯) yerine Re♭ majör (5 ♭), Do♭ majör (7 ♭) yerine Si majör (5 ♯).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Beşliler çemberine git →</button>
+        </div>
+
+        <h3>Gerçekten her zaman aynı mı tınlar?</h3>
+        <p>
+          Piyanoda ve klavyede evet, çünkü eşit tamperaman bütün yarım sesleri aynı büyüklükte yapar. Saf akortta ise hayır: Do'dan iki saf büyük üçlü yukarı çıkarsan bir Sol♯ sesine varırsın. La♭ ise üstteki Do'nun bir saf büyük üçlü altındadır ve yaklaşık 41 sent daha tizdir, yani neredeyse yarım sesin yarısı kadar.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: saf Sol♯ ve saf La♭</h4>
+          <p>Önce sesleri tek tek karşılaştır. Birlikte belirgin biçimde sürtüşürler.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Saf Sol♯</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Saf La♭</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ İkisi birlikte</button>
+          </div>
+        </div>
+        <p>
+          Bu yüzden Rönesans ve Barok döneminin bazı org ve klavsenlerinde bölünmüş siyah tuşlar vardı. Şarkı söyleyenler ve yaylı çalgı çalanlar bugün de ses yüksekliğini bağlama göre ayarlar. Ezgilerde Sol♯ gibi bir yeden çoğu zaman hedefine daha da yaklaşır ve La♭ sesinden daha tiz olur.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Akort makalesine git →</button>
+        </div>
+
+        <h3>Doğru yazılış nasıl bulunur</h3>
+        <ul class="article-steps-list">
+          <li><strong>Tonu kontrol et:</strong> Ses diziye aitse dizinin işaretini kullan.</li>
+          <li><strong>Akoru kontrol et:</strong> Üç sesli akorları ve yedili akorları üçlüler üst üste gelecek şekilde yaz.</li>
+          <li><strong>Yönü kontrol et:</strong> Kromatik geçiş sesleri genellikle çıkarken ♯ ile (Fa – Fa♯ – Sol), inerken ♭ ile (Sol – Sol♭ – Fa) yazılır.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Değiştirme işaretlerini portede gör →</button>
+        </div>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Гармонія та нотація</span>
+        <h2>Одна клавіша, дві назви</h2>
+        <p class="article-lead">
+          Між F і G на фортепіано є лише одна чорна клавіша. Іноді вона зветься F♯, іноді G♭. Звуки, які звучать однаково, але записуються по-різному, називають <strong>енгармонічно рівними</strong>. Заміну однієї назви іншою називають <strong>енгармонічною заміною</strong>.
+        </p>
+
+        <h3>Ці звуки ділять одну клавішу</h3>
+        <ul class="article-steps-list">
+          <li><strong>Чорні клавіші:</strong> C♯ = D♭, D♯ = E♭, F♯ = G♭, G♯ = A♭, A♯ = B♭. У німецькій традиції B♭ називають просто B.</li>
+          <li><strong>Білі клавіші:</strong> E♯ = F, F♭ = E, B♯ = C, C♭ = B. Отже, білі клавіші теж можуть мати знак альтерації.</li>
+          <li><strong>Подвійні знаки:</strong> F із дубль-дієзом = G, B із дубль-бемолем = A.</li>
+        </ul>
+
+        <h3>Чому однієї назви замало</h3>
+        <p>
+          Мажорні й мінорні гами використовують кожну назву ноти рівно один раз. Тому ре мажор записують D – E – <strong>F♯</strong> – G – A – B – C♯. Із G♭ у гамі було б дві різні G і жодної F. У ре-бемоль мажорі навпаки: D♭ – E♭ – F – <strong>G♭</strong> – A♭ – B♭ – C. Тут порядок порушила б F♯.
+        </p>
+        <p>
+          Те саме стосується акордів. Тризвуки будують із терцій, тобто беруть назви нот через одну. До мінор записують C – E♭ – G. C – D♯ – G звучить на фортепіано так само, але вже не схоже на тризвук.
+        </p>
+
+        <h3>Запис показує напрямок</h3>
+        <p>
+          Дієз часто вказує вгору, бемоль часто вниз: G♯ прагне до A, A♭ до G. Послухай спершу саму клавішу, а потім у двох контекстах.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Тест на слух: G♯ чи A♭?</h4>
+          <p>Середній акорд обидва рази містить ту саму клавішу. У ля мінорі це терція акорду E7, і як ввідний тон вона тягнеться вгору до A. У до мажорі це терція фа мінору, і вона сходить униз до G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Лише звук</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Як G♯: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Як A♭: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Так само змінюються й назви інтервалів. F – A♭ — це <strong>мала терція</strong>, F – G♯ — це <strong>збільшена секунда</strong>. Обидва інтервали охоплюють три півтони. Слух вирішує за контекстом, а ноти фіксують це рішення.
+        </p>
+
+        <h3>Один тритон, дві цілі</h3>
+        <p>
+          З тритоном стає особливо цікаво. Клавіші B і F входять до G7, а записані як C♭ і F — також до D♭7. Обидва акорди мають спільне найнапруженіше ядро, але розв’язуються в зовсім різні тональності.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Тест на слух: та сама напруга, два розв’язання</h4>
+          <p>B – F — це зменшена квінта, вона стискається до C – E. C♭ – F — це збільшена кварта, вона розширюється до B♭ – G♭.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Лише тритон</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ D♭7 → G♭</button>
+          </div>
+        </div>
+        <p>
+          Композитори використовують цю двозначність, щоб несподівано перейти в далекі тональності. Це називається <strong>енгармонічна модуляція</strong>. У джазі G7 часто замінюють одразу на D♭7. Це <strong>тритонова заміна</strong>.
+        </p>
+
+        <h3>Тональності теж мають двійників</h3>
+        <p>
+          Фа-дієз мажор (6 ♯) і соль-бемоль мажор (6 ♭) лежать на тих самих клавішах і зустрічаються внизу квінтового кола. В інших парах зазвичай перемагає запис із меншою кількістю знаків: ре-бемоль мажор (5 ♭) замість до-дієз мажору (7 ♯), сі мажор (5 ♯) замість до-бемоль мажору (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">До квінтового кола →</button>
+        </div>
+
+        <h3>Чи справді вони завжди звучать однаково?</h3>
+        <p>
+          На фортепіано й клавішних так, бо рівномірна темперація робить усі півтони однаковими. У чистому строї ні: піднімись від C на дві чисті великі терції, і ти дійдеш до G♯. A♭ лежить на чисту велику терцію нижче від верхнього C і звучить приблизно на 41 цент вище, тобто майже на пів півтону.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Тест на слух: чистий G♯ проти чистого A♭</h4>
+          <p>Спершу порівняй окремі звуки. Разом вони виразно труться один об одного.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Чистий G♯</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Чистий A♭</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Обидва разом</button>
+          </div>
+        </div>
+        <p>
+          Тому деякі органи й клавесини епохи Відродження та бароко мали розділені чорні клавіші. Ті, хто співає або грає на смичкових, і сьогодні пристосовують висоту звуку до контексту. У мелодіях ввідний тон, як-от G♯, часто ще ближче підходить до своєї цілі й стає вищим за A♭.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">До статті про стрій →</button>
+        </div>
+
+        <h3>Як знайти правильний запис</h3>
+        <ul class="article-steps-list">
+          <li><strong>Перевір тональність:</strong> Якщо звук належить до гами, використовуй знак цієї гами.</li>
+          <li><strong>Перевір акорд:</strong> Записуй тризвуки й септакорди так, щоб вони складалися з терцій.</li>
+          <li><strong>Перевір напрямок:</strong> Хроматичні прохідні звуки вгору зазвичай пишуть із ♯ (F – F♯ – G), а вниз із ♭ (G – G♭ – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Переглянути знаки альтерації на нотному стані →</button>
+        </div>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">ہارمونی اور نوٹیشن</span>
+        <h2>ایک کنجی، دو نام</h2>
+        <p class="article-lead">
+          پیانو پر F اور G کے درمیان صرف ایک کالی کنجی ہے۔ کبھی اس کا نام F♯‎ ہوتا ہے، کبھی G♭‎۔ جو سُر ایک جیسے سنائی دیں مگر مختلف لکھے جائیں، انہیں <strong>این ہارمونک برابر</strong> کہتے ہیں۔ ایک نام کی جگہ دوسرا نام لکھنا <strong>این ہارمونک تبدیلی</strong> کہلاتا ہے۔
+        </p>
+
+        <h3>یہ سُر ایک ہی کنجی پر ہیں</h3>
+        <ul class="article-steps-list">
+          <li><strong>کالی کنجیاں:</strong> C♯‎ = D♭‎, D♯‎ = E♭‎, F♯‎ = G♭‎, G♯‎ = A♭‎, A♯‎ = B♭‎۔ جرمن میں B♭‎ کو صرف B کہتے ہیں۔</li>
+          <li><strong>سفید کنجیاں:</strong> E♯‎ = F, F♭‎ = E, B♯‎ = C, C♭‎ = B۔ یعنی سفید کنجیوں کے ساتھ بھی شارپ یا فلیٹ آ سکتا ہے۔</li>
+          <li><strong>دہری علامتیں:</strong> F ڈبل شارپ اور G ایک ہی کنجی ہیں، اسی طرح B ڈبل فلیٹ اور A۔</li>
+        </ul>
+
+        <h3>ایک نام کافی کیوں نہیں</h3>
+        <p>
+          میجر اور مائنر اسکیل ہر حرف کو ٹھیک ایک بار استعمال کرتے ہیں۔ اسی لیے D میجر یوں لکھا جاتا ہے: D – E – <strong>F♯‎</strong> – G – A – B – C♯‎۔ اگر G♭‎ لکھیں تو اسکیل میں دو مختلف G ہوں گے اور F بالکل نہیں ہوگا۔ D♭‎ میجر میں معاملہ الٹا ہے: D♭‎ – E♭‎ – F – <strong>G♭‎</strong> – A♭‎ – B♭‎ – C۔ یہاں F♯‎ ترتیب بگاڑ دے گا۔
+        </p>
+        <p>
+          کارڈز پر بھی یہی اصول لاگو ہے۔ ٹرائڈ تھرڈز سے بنتے ہیں، یعنی ایک حرف چھوڑ کر اگلا حرف۔ C مائنر کو C – E♭‎ – G لکھتے ہیں۔ C – D♯‎ – G پیانو پر ایک جیسا سنائی دیتا ہے، مگر دیکھنے میں ٹرائڈ نہیں لگتا۔
+        </p>
+
+        <h3>لکھائی سمت بتاتی ہے</h3>
+        <p>
+          شارپ اکثر اوپر اور فلیٹ اکثر نیچے کی طرف اشارہ کرتا ہے: G♯‎ کا رخ A کی طرف ہے، A♭‎ کا G کی طرف۔ پہلے کنجی اکیلی سنیں، پھر دو مختلف ماحول میں۔
+        </p>
+        <div class="article-highlight-box">
+          <h4>سننے کا امتحان: G♯‎ یا A♭‎؟</h4>
+          <p>درمیانی کارڈ میں دونوں بار وہی کنجی ہے۔ A مائنر میں یہ E7 کا تھرڈ ہے اور لیڈنگ ٹون کے طور پر اوپر A کی طرف کھنچتی ہے۔ C میجر میں یہ F مائنر کا تھرڈ ہے اور نیچے G پر اترتی ہے۔</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ صرف سُر</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ بطور G♯‎: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ بطور A♭‎: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          وقفوں کے نام بھی اسی طرح بدلتے ہیں۔ F – A♭‎ ایک <strong>چھوٹا تھرڈ</strong> ہے، جبکہ F – G♯‎ ایک <strong>آگمینٹڈ سیکنڈ</strong> ہے۔ دونوں میں تین سیمی ٹون ہیں۔ کان سیاق سے فیصلہ کرتا ہے اور نوٹیشن اس فیصلے کو محفوظ کر لیتی ہے۔
+        </p>
+
+        <h3>ایک ٹرائی ٹون، دو منزلیں</h3>
+        <p>
+          ٹرائی ٹون میں بات خاص طور پر دلچسپ ہو جاتی ہے۔ B اور F کی کنجیاں G7 میں شامل ہیں، اور C♭‎ اور F لکھی جائیں تو D♭‎7 میں بھی۔ دونوں کارڈز کا سب سے تناؤ بھرا حصہ مشترک ہے، پھر بھی وہ بالکل مختلف سُروں میں حل ہوتے ہیں۔
+        </p>
+        <div class="article-highlight-box">
+          <h4>سننے کا امتحان: وہی تناؤ، دو حل</h4>
+          <p>B – F ڈمنشڈ ففتھ ہے اور اندر کی طرف C – E پر سمٹتا ہے۔ C♭‎ – F آگمینٹڈ فورتھ ہے اور باہر کی طرف B♭‎ – G♭‎ پر کھلتا ہے۔</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ صرف ٹرائی ٹون</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ D♭‎7 → G♭‎</button>
+          </div>
+        </div>
+        <p>
+          موسیقار اس دہرے مطلب سے فائدہ اٹھا کر اچانک دور کی کیز میں چلے جاتے ہیں۔ اسے <strong>این ہارمونک ماڈیولیشن</strong> کہتے ہیں۔ جاز میں اکثر G7 کی جگہ سیدھا D♭‎7 بجایا جاتا ہے۔ اس کا نام <strong>ٹرائی ٹون سبسٹی ٹیوشن</strong> ہے۔
+        </p>
+
+        <h3>کیز کے بھی ہم شکل ہوتے ہیں</h3>
+        <p>
+          F♯‎ میجر ‎(6 ♯)‎ اور G♭‎ میجر ‎(6 ♭)‎ انہی کنجیوں پر بجتے ہیں اور سرکل آف ففتھس کے نچلے سرے پر ملتے ہیں۔ باقی جوڑوں میں عموماً کم علامتوں والی لکھائی جیتتی ہے: C♯‎ میجر ‎(7 ♯)‎ کے بجائے D♭‎ میجر ‎(5 ♭)‎، اور C♭‎ میجر ‎(7 ♭)‎ کے بجائے B میجر ‎(5 ♯)‎۔
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">سرکل آف ففتھس کی طرف →</button>
+        </div>
+
+        <h3>کیا یہ واقعی ہمیشہ ایک جیسے سنائی دیتے ہیں؟</h3>
+        <p>
+          پیانو اور کی بورڈ پر ہاں، کیونکہ مساوی ٹیمپرامنٹ تمام آدھے سُر برابر کر دیتا ہے۔ خالص ٹیوننگ میں نہیں: C سے دو خالص بڑے تھرڈ اوپر جائیں تو آپ G♯‎ پر پہنچتے ہیں۔ A♭‎ اوپر والے C سے ایک خالص بڑا تھرڈ نیچے ہے اور تقریباً 41 سینٹ اونچا ہے، یعنی تقریباً آدھے سُر کا نصف۔
+        </p>
+        <div class="article-highlight-box">
+          <h4>سننے کا امتحان: خالص G♯‎ بمقابلہ خالص A♭‎</h4>
+          <p>پہلے الگ الگ سُروں کا موازنہ کریں۔ ایک ساتھ وہ صاف ٹکراتے ہیں۔</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ خالص G♯‎</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ خالص A♭‎</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ دونوں ایک ساتھ</button>
+          </div>
+        </div>
+        <p>
+          اسی لیے نشاۃ ثانیہ اور باروک دور کے کچھ آرگن اور ہارپسیکورڈ میں کالی کنجیاں دو حصوں میں بٹی ہوتی تھیں۔ گانے والے اور گز سے بجنے والے تار ساز بجانے والے آج بھی سُر کی اونچائی سیاق کے مطابق ڈھالتے ہیں۔ دھنوں میں G♯‎ جیسا لیڈنگ ٹون اکثر اپنی منزل کے اور قریب چلا جاتا ہے اور A♭‎ سے اونچا ہو جاتا ہے۔
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">ٹیوننگ والے مضمون کی طرف →</button>
+        </div>
+
+        <h3>درست لکھائی کیسے ڈھونڈیں</h3>
+        <ul class="article-steps-list">
+          <li><strong>کی دیکھیں:</strong> اگر سُر اسکیل کا حصہ ہے تو اسکیل ہی کی علامت استعمال کریں۔</li>
+          <li><strong>کارڈ دیکھیں:</strong> ٹرائڈ اور سیونتھ کارڈ اس طرح لکھیں کہ وہ تھرڈز کی ترتیب میں بیٹھیں۔</li>
+          <li><strong>سمت دیکھیں:</strong> کرومیٹک گزرتے سُر اوپر جاتے ہوئے عموماً ♯‎ سے ‎(F – F♯‎ – G)‎ اور نیچے آتے ہوئے ♭‎ سے ‎(G – G♭‎ – F)‎ لکھے جاتے ہیں۔</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">اسٹاف پر شارپ اور فلیٹ دیکھیں →</button>
+        </div>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">الهارموني والتدوين</span>
+        <h2>مفتاح واحد واسمان</h2>
+        <p class="article-lead">
+          بين F وG على البيانو مفتاح أسود واحد فقط. يُسمّى أحياناً F♯‎ وأحياناً G♭‎. النغمات التي تبدو متطابقة في السمع لكنها تُكتب بشكل مختلف تُسمّى <strong>مترادفات إنهارمونية</strong>. أما استبدال أحد الاسمين بالآخر فيُسمّى <strong>التبديل الإنهارموني</strong>.
+        </p>
+
+        <h3>هذه النغمات تتشارك مفتاحاً واحداً</h3>
+        <ul class="article-steps-list">
+          <li><strong>المفاتيح السوداء:</strong> C♯‎ = D♭‎, D♯‎ = E♭‎, F♯‎ = G♭‎, G♯‎ = A♭‎, A♯‎ = B♭‎. وفي الألمانية تُسمّى B♭‎ ببساطة B.</li>
+          <li><strong>المفاتيح البيضاء:</strong> E♯‎ = F, F♭‎ = E, B♯‎ = C, C♭‎ = B. إذن يمكن للمفاتيح البيضاء أيضاً أن تحمل علامة تحويل.</li>
+          <li><strong>العلامات المزدوجة:</strong> F مع دييز مزدوج هي نفسها G، وB مع بيمول مزدوج هي نفسها A.</li>
+        </ul>
+
+        <h3>لماذا لا يكفي اسم واحد</h3>
+        <p>
+          تستخدم السلالم الكبيرة والصغيرة كل حرف مرة واحدة بالضبط. لذلك يُكتب سلم D الكبير هكذا: D – E – <strong>F♯‎</strong> – G – A – B – C♯‎. ولو كتبنا G♭‎ لكان في السلم نغمتا G مختلفتان ولا توجد F إطلاقاً. وفي D♭‎ الكبير يحدث العكس: D♭‎ – E♭‎ – F – <strong>G♭‎</strong> – A♭‎ – B♭‎ – C. هنا تُخلّ F♯‎ بالترتيب.
+        </p>
+        <p>
+          ينطبق الأمر نفسه على التآلفات. تُبنى التآلفات الثلاثية من ثالثات، أي بأخذ حرف وترك الذي يليه. يُكتب C الصغير هكذا: C – E♭‎ – G. أما C – D♯‎ – G فيبدو مطابقاً في السمع على البيانو، لكنه لم يعد يشبه تآلفاً ثلاثياً.
+        </p>
+
+        <h3>الكتابة تُظهر الاتجاه</h3>
+        <p>
+          يشير الدييز غالباً إلى الأعلى والبيمول غالباً إلى الأسفل: تميل G♯‎ إلى A، وتميل A♭‎ إلى G. استمع أولاً إلى المفتاح وحده، ثم في سياقين مختلفين.
+        </p>
+        <div class="article-highlight-box">
+          <h4>اختبار سمعي: G♯‎ أم A♭‎؟</h4>
+          <p>يحتوي التآلف الأوسط في المرتين على المفتاح نفسه. في A الصغير هو ثالثة E7 ويصعد إلى A بوصفه النغمة الحساسة. وفي C الكبير هو ثالثة F الصغير ويهبط إلى G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ النغمة وحدها</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ بوصفها G♯‎: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ بوصفها A♭‎: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          تتغيّر أسماء المسافات بالطريقة نفسها. F – A♭‎ هي <strong>ثالثة صغيرة</strong>، أما F – G♯‎ فهي <strong>ثانية زائدة</strong>. كلتاهما تضم ثلاثة أنصاف درجات. تقرّر الأذن بحسب السياق، ويثبّت التدوين هذا القرار.
+        </p>
+
+        <h3>ترايتون واحد ووجهتان</h3>
+        <p>
+          يصبح الأمر مشوّقاً جداً مع الترايتون. المفتاحان B وF جزء من G7، وإذا كُتبا C♭‎ وF فهما أيضاً جزء من D♭‎7. يتشارك التآلفان نواتهما الأشد توتراً، ومع ذلك ينحلّان إلى سلّمين مختلفين تماماً.
+        </p>
+        <div class="article-highlight-box">
+          <h4>اختبار سمعي: التوتر نفسه وحلّان</h4>
+          <p>B – F خامسة ناقصة تنغلق نحو C – E. وC♭‎ – F رابعة زائدة تنفتح نحو B♭‎ – G♭‎.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ الترايتون وحده</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ D♭‎7 → G♭‎</button>
+          </div>
+        </div>
+        <p>
+          يستغل المؤلفون هذا الالتباس للانتقال المفاجئ إلى سلالم بعيدة. يُسمّى ذلك <strong>التحويل الإنهارموني</strong>. وفي الجاز كثيراً ما يُستبدل G7 مباشرةً بـ D♭‎7، ويُعرف ذلك باسم <strong>استبدال الترايتون</strong>.
+        </p>
+
+        <h3>للسلالم أيضاً توائم</h3>
+        <p>
+          يستخدم F♯‎ الكبير ‎(6 ♯)‎ وG♭‎ الكبير ‎(6 ♭)‎ المفاتيح نفسها ويلتقيان في أسفل دائرة الخامسات. وفي الأزواج الأخرى تفوز عادةً الكتابة ذات العلامات الأقل: D♭‎ الكبير ‎(5 ♭)‎ بدلاً من C♯‎ الكبير ‎(7 ♯)‎، وB الكبير ‎(5 ♯)‎ بدلاً من C♭‎ الكبير ‎(7 ♭)‎.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">إلى دائرة الخامسات →</button>
+        </div>
+
+        <h3>هل تتطابق في السمع دائماً حقاً؟</h3>
+        <p>
+          على البيانو ولوحات المفاتيح نعم، لأن التعديل المتساوي يجعل كل أنصاف الدرجات بالحجم نفسه. أما في الضبط النقي فلا: اصعد من C ثالثتين كبيرتين نقيتين فتصل إلى G♯‎. وتقع A♭‎ تحت C العليا بثالثة كبيرة نقية، وهي أعلى بنحو 41 سنت، أي ما يقارب نصف نصف الدرجة.
+        </p>
+        <div class="article-highlight-box">
+          <h4>اختبار سمعي: G♯‎ النقية مقابل A♭‎ النقية</h4>
+          <p>قارن أولاً بين النغمتين منفردتين. معاً تتصادمان بوضوح.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ G♯‎ النقية</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ A♭‎ النقية</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ الاثنتان معاً</button>
+          </div>
+        </div>
+        <p>
+          لهذا كانت لبعض آلات الأرغن والهاربسيكورد في عصر النهضة والباروك مفاتيح سوداء مقسومة. وما زال المغنون وعازفو الآلات الوترية القوسية يكيّفون طبقة الصوت مع السياق حتى اليوم. وفي الألحان كثيراً ما تقترب نغمة حساسة مثل G♯‎ أكثر من هدفها فتصبح أعلى من A♭‎.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">إلى المقال عن الضبط →</button>
+        </div>
+
+        <h3>كيف تجد الكتابة الصحيحة</h3>
+        <ul class="article-steps-list">
+          <li><strong>تحقّق من السلم:</strong> إذا كانت النغمة من السلم فاستخدم علامة السلم نفسه.</li>
+          <li><strong>تحقّق من التآلف:</strong> اكتب التآلفات الثلاثية وتآلفات السابعة بحيث تتراكب من ثالثات.</li>
+          <li><strong>تحقّق من الاتجاه:</strong> تُكتب نغمات العبور الكروماتية عادةً بعلامة ♯‎ صعوداً ‎(F – F♯‎ – G)‎ وبعلامة ♭‎ هبوطاً ‎(G – G♭‎ – F)‎.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">شاهد علامات التحويل على المدرج →</button>
+        </div>
+      </div>
+    `
+  }))
+});

@@ -42,6 +42,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-jazz-progressions": { category: "cadence", sectionId: "jazz-progressions" },
   "art-jazz-phrasing": { category: "melody", sectionId: "jazz-phrases" },
   "art-minor-plagal": "cadence",
+  "art-enharmonics": "notation",
   "art-nashville-number-system": "cadence",
   "art-gravity": "solfege",
   "art-functional": "solfege",
