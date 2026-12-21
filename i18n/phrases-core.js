@@ -12689,5 +12689,595 @@ registerColocatedPhrases({
     ur: "جاز وائسنگز سمجھیں",
     tr: "Caz voicinglerini keşfet",
     ar: "استكشاف توزيعات الجاز"
+  },
+  "Kurze Jazzmotive vom Hören bis zum Swing-Diktat mit Begleitung – Tonart und Startton sind angegeben.": {
+    fr: "Courts motifs jazz de l’écoute à la dictée swing avec accompagnement – tonalité et note de départ indiquées.",
+    es: "Breves motivos de jazz desde la escucha hasta el dictado con swing y acompañamiento: tonalidad y nota inicial indicadas.",
+    it: "Brevi motivi jazz dall’ascolto al dettato swing con accompagnamento: tonalità e nota iniziale sono indicate.",
+    pl: "Krótkie motywy jazzowe od słuchania po dyktando swingowe z akompaniamentem – tonacja i dźwięk początkowy są podane.",
+    uk: "Короткі джазові мотиви від слухання до свінгового диктанту з акомпанементом — тональність і початковий тон указано.",
+    ur: "سننے سے لے کر ہم آہنگی کے ساتھ سوئنگ املا تک مختصر جاز موٹفس — کی اور ابتدائی سُر دیے گئے ہیں۔",
+    tr: "Dinlemeden eşlikli swing diktesine kısa caz motifleri — tonalite ve başlangıç sesi verilir.",
+    ar: "موتيفات جاز قصيرة من الاستماع إلى إملاء السوينغ مع المرافقة — المفتاح والنغمة الأولى محددان."
+  },
+  "Jazzmotive erkennen": {
+    fr: "Reconnaître des motifs jazz",
+    es: "Reconocer motivos de jazz",
+    it: "Riconoscere motivi jazz",
+    pl: "Rozpoznawanie motywów jazzowych",
+    uk: "Розпізнавати джазові мотиви",
+    ur: "جاز موٹفس پہچانیں",
+    tr: "Caz motiflerini tanı",
+    ar: "تمييز موتيفات الجاز"
+  },
+  "Jazzphrasen ergänzen": {
+    fr: "Compléter des phrases jazz",
+    es: "Completar frases de jazz",
+    it: "Completare frasi jazz",
+    pl: "Uzupełnianie fraz jazzowych",
+    uk: "Доповнювати джазові фрази",
+    ur: "جاز فقرے مکمل کریں",
+    tr: "Caz cümlelerini tamamla",
+    ar: "إكمال عبارات الجاز"
+  },
+  "Jazzdiktat über ii–V–I": {
+    fr: "Dictée jazz sur ii–V–I",
+    es: "Dictado de jazz sobre ii–V–I",
+    it: "Dettato jazz su ii–V–I",
+    pl: "Dyktando jazzowe na ii–V–I",
+    uk: "Джазовий диктант на ii–V–I",
+    ur: "ii–V–I پر جاز املا",
+    tr: "ii–V–I üzerine caz diktesi",
+    ar: "إملاء جاز على ii–V–I"
+  },
+  "Swing-Diktat": {
+    fr: "Dictée swing",
+    es: "Dictado con swing",
+    it: "Dettato swing",
+    pl: "Dyktando swingowe",
+    uk: "Свінговий диктант",
+    ur: "سوئنگ املا",
+    tr: "Swing diktesi",
+    ar: "إملاء السوينغ"
+  },
+  "1 Takt · Akkordtöne & Zielton": {
+    fr: "1 mesure · notes d’accord et note cible",
+    es: "1 compás · notas del acorde y nota objetivo",
+    it: "1 battuta · note dell’accordo e nota obiettivo",
+    pl: "1 takt · dźwięki akordu i dźwięk docelowy",
+    uk: "1 такт · акордові звуки й цільовий тон",
+    ur: "1 بار · کورڈ کے سُر اور ہدف سُر",
+    tr: "1 ölçü · akor sesleri ve hedef ses",
+    ar: "مازورة واحدة · نغمات الكورد والنغمة الهدف"
+  },
+  "2 Takte · Synkopen & chromatische Annäherung": {
+    fr: "2 mesures · syncopes et approche chromatique",
+    es: "2 compases · síncopas y aproximación cromática",
+    it: "2 battute · sincopi e approccio cromatico",
+    pl: "2 takty · synkopy i podejście chromatyczne",
+    uk: "2 такти · синкопи й хроматичний підхід",
+    ur: "2 بار · سنکوپیشن اور کرومیٹک اپروچ",
+    tr: "2 ölçü · senkop ve kromatik yaklaşım",
+    ar: "مازورتان · التسنكُب والاقتراب الكروماتي"
+  },
+  "2 Takte · ii–V–I · gerade Achtel": {
+    fr: "2 mesures · ii–V–I · croches binaires",
+    es: "2 compases · ii–V–I · corcheas rectas",
+    it: "2 battute · ii–V–I · crome dritte",
+    pl: "2 takty · ii–V–I · równe ósemki",
+    uk: "2 такти · ii–V–I · рівні восьмі",
+    ur: "2 بار · ii–V–I · سیدھی آٹھویں نوٹس",
+    tr: "2 ölçü · ii–V–I · düz sekizlikler",
+    ar: "مازورتان · ii–V–I · ثمانيات مستقيمة"
+  },
+  "2 Takte · Swing-Achtel & Begleitung": {
+    fr: "2 mesures · croches swing et accompagnement",
+    es: "2 compases · corcheas con swing y acompañamiento",
+    it: "2 battute · crome swing e accompagnamento",
+    pl: "2 takty · ósemki swingowe i akompaniament",
+    uk: "2 такти · свінгові восьмі й акомпанемент",
+    ur: "2 بار · سوئنگ آٹھویں نوٹس اور ہم آہنگی",
+    tr: "2 ölçü · swing sekizlikler ve eşlik",
+    ar: "مازورتان · ثمانيات سوينغ ومرافقة"
+  },
+  "Höre auf den Zielton am Ende des Takts – alle drei Bilder starten gleich.": {
+    fr: "Écoute la note cible en fin de mesure – les trois partitions commencent pareil.",
+    es: "Escucha la nota objetivo al final del compás: las tres opciones empiezan igual.",
+    it: "Ascolta la nota obiettivo a fine battuta: tutte e tre le opzioni iniziano uguali.",
+    pl: "Wsłuchaj się w dźwięk docelowy na końcu taktu – wszystkie trzy zapisy zaczynają się tak samo.",
+    uk: "Прислухайся до цільового тону в кінці такту — усі три варіанти починаються однаково.",
+    ur: "بار کے آخر میں ہدف سُر پر دھیان دیں — تینوں اختیارات ایک ہی سُر سے شروع ہوتے ہیں۔",
+    tr: "Ölçü sonundaki hedef sese kulak ver — üç seçenek de aynı sesle başlar.",
+    ar: "أنصت إلى النغمة الهدف في نهاية المازورة — الخيارات الثلاثة تبدأ جميعها بالطريقة نفسها."
+  },
+  "Der Rhythmus steht fest. Ergänze nur die fehlenden Tonhöhen und Vorzeichen.": {
+    fr: "Le rythme est fixe. Complète uniquement les hauteurs et altérations manquantes.",
+    es: "El ritmo es fijo. Completa solo las alturas y alteraciones que faltan.",
+    it: "Il ritmo è fisso. Inserisci solo le altezze e le alterazioni mancanti.",
+    pl: "Rytm jest stały. Uzupełnij tylko brakujące wysokości i znaki chromatyczne.",
+    uk: "Ритм заданий. Допиши лише відсутні висоти звуків і знаки альтерації.",
+    ur: "تال مقرر ہے۔ صرف غائب سُر اور عارضی علامات شامل کریں۔",
+    tr: "Ritim sabittir. Sadece eksik ses yüksekliklerini ve arızaları tamamla.",
+    ar: "الإيقاع ثابت. أكمل فقط درجات الصوت وعلامات التحويل الناقصة."
+  },
+  "Die Akkordfolge ii–V–I gibt dir Halt: Achte auf Terz- und Septimziele.": {
+    fr: "La progression ii–V–I te sert de repère : écoute les tierces et septièmes cibles.",
+    es: "La progresión ii–V–I te sirve de guía: presta atención a las terceras y séptimas objetivo.",
+    it: "La progressione ii–V–I ti guida: ascolta le terze e le settime obiettivo.",
+    pl: "Progresja ii–V–I daje oparcie: zwróć uwagę na docelowe tercje i septymy.",
+    uk: "Послідовність ii–V–I дає опору: орієнтуйся на цільові терції та септими.",
+    ur: "ii–V–I کورڈ تسلسل آپ کی رہنمائی کرتا ہے: تیسرے اور ساتویں ہدف سُروں پر توجہ دیں۔",
+    tr: "ii–V–I akor yürüyüşü sana dayanak verir: hedef üçlü ve yedililere dikkat et.",
+    ar: "يمنحك تتابع ii–V–I مرجعًا واضحًا: انتبه لنغمات الثالثة والسابعة الهدف."
+  },
+  "Swing wird als normale Achtel notiert. Du kannst die Melodie jederzeit allein anhören.": {
+    fr: "Le swing s’écrit en croches normales. Tu peux isoler la mélodie à tout moment.",
+    es: "El swing se escribe con corcheas normales. Puedes escuchar la melodía sola cuando quieras.",
+    it: "Lo swing si scrive come normali crome. Puoi ascoltare la melodia da sola in qualsiasi momento.",
+    pl: "Swing zapisuje się jako zwykłe ósemki. W każdej chwili możesz posłuchać samej melodii.",
+    uk: "Свінг записується звичайними восьмими. Ти можеш будь-коли прослухати саму мелодію.",
+    ur: "سوئنگ کو عام آٹھویں نوٹس کے طور پر لکھا جاتا ہے۔ آپ کسی بھی وقت صرف دھن سن سکتے ہیں۔",
+    tr: "Swing normal sekizlik olarak yazılır. Melodiyi istediğin zaman tek başına dinleyebilirsin.",
+    ar: "يُكتب السوينغ كثُمانيات عادية. يمكنك الاستماع إلى اللحن وحده في أي وقت."
+  },
+  "Lücke {n} · Takt {b}": {
+    fr: "Trou {n} · Mesure {b}",
+    es: "Hueco {n} · Compás {b}",
+    it: "Spazio {n} · Battuta {b}",
+    pl: "Luka {n} · Takt {b}",
+    uk: "Пропуск {n} · Такт {b}",
+    ur: "خلا {n} · بار {b}",
+    tr: "Boşluk {n} · Ölçü {b}",
+    ar: "فراغ {n} · مازورة {b}"
+  },
+  "Setze zuerst eine Note in die Lücke.": {
+    fr: "Place d’abord une note dans le trou.",
+    es: "Coloca primero una nota en el hueco.",
+    it: "Inserisci prima una nota nello spazio.",
+    pl: "Najpierw wpisz nutę w lukę.",
+    uk: "Спочатку постав ноту в пропуск.",
+    ur: "پہلے خلا میں ایک نوٹ رکھیں۔",
+    tr: "Önce boşluğa bir nota yerleştir.",
+    ar: "ضع نغمة في الفراغ أولًا."
+  },
+  "Lücke {n} geleert": {
+    fr: "Trou {n} effacé",
+    es: "Hueco {n} borrado",
+    it: "Spazio {n} svuotato",
+    pl: "Luka {n} wyczyszczona",
+    uk: "Пропуск {n} очищено",
+    ur: "خلا {n} خالی ہو گیا",
+    tr: "Boşluk {n} temizlendi",
+    ar: "تم مسح الفراغ {n}"
+  },
+  "Knapp daneben – vergleiche deine Wahl mit der Lösung.": {
+    fr: "Presque – compare ton choix avec la phrase cible.",
+    es: "Casi: compara tu elección con la frase objetivo.",
+    it: "Quasi: confronta la tua scelta con la frase obiettivo.",
+    pl: "Blisko – porównaj swój wybór z rozwiązaniem.",
+    uk: "Майже — порівняй свій вибір із шуканою фразою.",
+    ur: "قریب تھا — اپنے انتخاب کا درست جملے سے موازنہ کریں۔",
+    tr: "Çok yaklaştın — seçimini hedef cümleyle karşılaştır.",
+    ar: "قريب جدًا — قارن اختيارك بالعبارة المطلوبة."
+  },
+  "Lücke {n} ist noch leer.": {
+    fr: "Le trou {n} est encore vide.",
+    es: "El hueco {n} sigue vacío.",
+    it: "Lo spazio {n} è ancora vuoto.",
+    pl: "Luka {n} jest jeszcze pusta.",
+    uk: "Пропуск {n} ще порожній.",
+    ur: "خلا {n} ابھی خالی ہے۔",
+    tr: "Boşluk {n} hâlâ boş.",
+    ar: "الفراغ {n} ما زال فارغًا."
+  },
+  "Startton {note} anhören": {
+    fr: "Écouter la note de départ {note}",
+    es: "Escuchar la nota inicial {note}",
+    it: "Ascolta la nota iniziale {note}",
+    pl: "Posłuchaj dźwięku początkowego {note}",
+    uk: "Прослухати початковий тон {note}",
+    ur: "ابتدائی سُر {note} سنیں",
+    tr: "Başlangıç sesi {note} dinle",
+    ar: "استمع إلى النغمة الأولى {note}"
+  },
+  "Melodie": {
+    fr: "Mélodie",
+    es: "Melodía",
+    it: "Melodia",
+    pl: "Melodia",
+    uk: "Мелодія",
+    ur: "دھن",
+    tr: "Melodi",
+    ar: "اللحن"
+  },
+  "Melodie allein anhören": {
+    fr: "Écouter la mélodie seule",
+    es: "Escuchar solo la melodía",
+    it: "Ascolta solo la melodia",
+    pl: "Posłuchaj samej melodii",
+    uk: "Прослухати лише мелодію",
+    ur: "صرف دھن سنیں",
+    tr: "Melodiyi tek başına dinle",
+    ar: "استمع إلى اللحن وحده"
+  },
+  "Takt {n} einzeln anhören": {
+    fr: "Écouter la mesure {n} seule",
+    es: "Escuchar solo el compás {n}",
+    it: "Ascolta solo la battuta {n}",
+    pl: "Posłuchaj samego taktu {n}",
+    uk: "Прослухати такт {n} окремо",
+    ur: "بار {n} الگ سے سنیں",
+    tr: "{n}. ölçüyü tek başına dinle",
+    ar: "استمع إلى المازورة {n} وحدها"
+  },
+  "MIXER PRÜFEN": {
+    fr: "VÉRIFIER LE MIXEUR",
+    es: "REVISAR MEZCLADOR",
+    it: "CONTROLLA MIXER",
+    pl: "SPRAWDŹ MIKSER",
+    uk: "ПЕРЕВІР МІКШЕР",
+    ur: "مکسر چیک کریں",
+    tr: "MİKSERİ KONTROL ET",
+    ar: "تحقق من المازج"
+  },
+  "Ton ist stumm": {
+    fr: "Le son est coupé",
+    es: "El sonido está silenciado",
+    it: "L’audio è disattivato",
+    pl: "Dźwięk jest wyciszony",
+    uk: "Звук вимкнено",
+    ur: "آواز بند ہے",
+    tr: "Ses kapalı",
+    ar: "الصوت مكتوم"
+  },
+  "Schalte den Ton im Mixer ein.": {
+    fr: "Réactive le son dans le mixeur.",
+    es: "Activa el sonido en el mezclador.",
+    it: "Riattiva l’audio nel mixer.",
+    pl: "Włącz dźwięk w mikserze.",
+    uk: "Увімкни звук у мікшері.",
+    ur: "مکسر میں آواز چالو کریں۔",
+    tr: "Mikserde sesi aç.",
+    ar: "أعد تشغيل الصوت في المازج."
+  },
+  "Aktiviere im Mixer Klavier, Gitarre oder Streicher.": {
+    fr: "Active le piano, la guitare ou les cordes dans le mixeur.",
+    es: "Activa piano, guitarra o cuerdas en el mezclador.",
+    it: "Attiva pianoforte, chitarra o archi nel mixer.",
+    pl: "Włącz w mikserze fortepian, gitarę lub smyczki.",
+    uk: "Увімкни в мікшері фортепіано, гітару або струнні.",
+    ur: "مکسر میں پیانو، گٹار یا اسٹرنگز فعال کریں۔",
+    tr: "Mikserde piyano, gitar veya yaylıları etkinleştir.",
+    ar: "فعّل البيانو أو الغيتار أو الوتريات في المازج."
+  },
+  "Dieselbe Notation funktioniert gerade und im Swing.": {
+    fr: "La même notation fonctionne en binaire et en swing.",
+    es: "La misma notación sirve tanto recta como con swing.",
+    it: "La stessa notazione vale sia dritta sia in swing.",
+    pl: "Ten sam zapis sprawdza się w grze równej i swingowej.",
+    uk: "Той самий запис працює і рівно, і у свінгу.",
+    ur: "یہی نوٹیشن سیدھے اور سوئنگ دونوں انداز میں کام کرتا ہے۔",
+    tr: "Aynı nota yazımı hem düz hem de swing çalımda geçerlidir.",
+    ar: "تصلح الكتابة الموسيقية نفسها للأداء المستقيم والسوينغ معًا."
+  },
+  "Phrase sicher erkannt und notiert.": {
+    fr: "Phrase reconnue et notée avec justesse.",
+    es: "Frase reconocida y escrita con precisión.",
+    it: "Frase riconosciuta e trascritta correttamente.",
+    pl: "Fraza poprawnie rozpoznana i zapisana.",
+    uk: "Фразу точно розпізнано й записано.",
+    ur: "فقرہ درستگی سے پہچانا اور لکھا گیا۔",
+    tr: "Cümle doğru şekilde tanındı ve yazıldı.",
+    ar: "تم تمييز العبارة وكتابتها بدقة."
+  },
+  "Musterlösung angezeigt – unten kannst du sie anhören.": {
+    fr: "Solution affichée – appuie sur Lecture en bas pour l’écouter.",
+    es: "Solución mostrada: pulsa Reproducir abajo para escucharla.",
+    it: "Soluzione mostrata: tocca Riproduci in basso per ascoltarla.",
+    pl: "Rozwiązanie pokazane – kliknij Odtwórz poniżej, aby go posłuchać.",
+    uk: "Рішення показано — натисни «Відтворити» внизу, щоб прослухати.",
+    ur: "حل دکھا دیا گیا ہے — سننے کے لیے نیچے چلائیں پر ٹیپ کریں۔",
+    tr: "Çözüm gösterildi — dinlemek için aşağıda Oynat’a dokun.",
+    ar: "تم عرض الحل — اضغط تشغيل بالأسفل للاستماع."
+  },
+  "Knapp daneben": {
+    fr: "Presque",
+    es: "Casi",
+    it: "Quasi",
+    pl: "Blisko",
+    uk: "Майже",
+    ur: "قریب تھا",
+    tr: "Çok yaklaştın",
+    ar: "قريب جدًا"
+  },
+  "Vergleiche deine Wahl mit der gesuchten Phrase.": {
+    fr: "Compare ton choix avec la phrase recherchée.",
+    es: "Compara tu elección con la frase buscada.",
+    it: "Confronta la tua scelta con la frase cercata.",
+    pl: "Porównaj swój wybór z szukaną frazą.",
+    uk: "Порівняй свій вибір із потрібною фразою.",
+    ur: "اپنے انتخاب کا مطلوبہ فقرے سے موازنہ کریں۔",
+    tr: "Seçimini aranan cümleyle karşılaştır.",
+    ar: "قارن اختيارك بالعبارة المطلوبة."
+  },
+  "Welches Notenbild erklingt?": {
+    fr: "Quelle partition correspond ?",
+    es: "¿Qué partitura coincide?",
+    it: "Quale notazione corrisponde?",
+    pl: "Który zapis nutowy brzmi?",
+    uk: "Який нотний запис звучить?",
+    ur: "کون سا نوٹیشن مطابقت رکھتا ہے؟",
+    tr: "Hangi nota yazımı duyuluyor?",
+    ar: "أي تدوين موسيقي يطابق ما سمعته؟"
+  },
+  "Lücke {n} ergänzen:": {
+    fr: "Compléter le trou {n} :",
+    es: "Completar hueco {n}:",
+    it: "Completa spazio {n}:",
+    pl: "Uzupełnij lukę {n}:",
+    uk: "Заповни пропуск {n}:",
+    ur: "خلا {n} پُر کریں:",
+    tr: "Boşluk {n} tamamla:",
+    ar: "أكمل الفراغ {n}:"
+  },
+  "Takt {n} (Swing · als Achtel notieren):": {
+    fr: "Mesure {n} (Swing · écrire en croches) :",
+    es: "Compás {n} (Swing · escribir en corcheas):",
+    it: "Battuta {n} (Swing · scrivi come crome):",
+    pl: "Takt {n} (Swing · zapisz jako ósemki):",
+    uk: "Такт {n} (Свінг · записуй восьмими):",
+    ur: "بار {n} (سوئنگ · آٹھویں نوٹس میں لکھیں):",
+    tr: "Ölçü {n} (Swing · sekizlik olarak yaz):",
+    ar: "المازورة {n} (سوينغ · اكتبها كثُمانيات):"
+  },
+  "Deine Wahl": {
+    fr: "Ton choix",
+    es: "Tu elección",
+    it: "La tua scelta",
+    pl: "Twój wybór",
+    uk: "Твій вибір",
+    ur: "آپ کا انتخاب",
+    tr: "Seçimin",
+    ar: "اختيارك"
+  },
+  "Mit Begleitung": {
+    fr: "Avec accords",
+    es: "Con acordes",
+    it: "Con accordi",
+    pl: "Z akordami",
+    uk: "З акордами",
+    ur: "کورڈز کے ساتھ",
+    tr: "Akorlarla",
+    ar: "مع الكوردات"
+  },
+  "Artikel": {
+    fr: "Guide",
+    es: "Guía",
+    it: "Guida",
+    pl: "Poradnik",
+    uk: "Стаття",
+    ur: "مضمون",
+    tr: "Rehber",
+    ar: "دليل"
+  },
+  "Lücke leeren": {
+    fr: "Vider le trou",
+    es: "Vaciar hueco",
+    it: "Svuota spazio",
+    pl: "Wyczyść lukę",
+    uk: "Очистити пропуск",
+    ur: "خلا صاف کریں",
+    tr: "Boşluğu temizle",
+    ar: "مسح الفراغ"
+  },
+  "Lücke auswählen": {
+    fr: "Choisir un trou",
+    es: "Seleccionar hueco",
+    it: "Seleziona spazio",
+    pl: "Wybierz lukę",
+    uk: "Обрати пропуск",
+    ur: "خلا منتخب کریں",
+    tr: "Boşluk seç",
+    ar: "اختر الفراغ"
+  },
+  "Nur Melodie": {
+    fr: "Mélodie seule",
+    es: "Solo melodía",
+    it: "Solo melodia",
+    pl: "Sama melodia",
+    uk: "Лише мелодія",
+    ur: "صرف دھن",
+    tr: "Sadece melodi",
+    ar: "اللحن فقط"
+  },
+  "Melodie allein": {
+    fr: "Isoler la mélodie",
+    es: "Aislar melodía",
+    it: "Isola melodia",
+    pl: "Wyizoluj melodię",
+    uk: "Окремо мелодія",
+    ur: "دھن الگ سنیں",
+    tr: "Melodiyi ayır",
+    ar: "عزل اللحن"
+  },
+  "Melodie ohne Begleitung anhören": {
+    fr: "Écouter la mélodie sans accompagnement",
+    es: "Escuchar la melodía sin acompañamiento",
+    it: "Ascolta la melodia senza accompagnamento",
+    pl: "Posłuchaj melodii bez akompaniamentu",
+    uk: "Прослухати мелодію без акомпанементу",
+    ur: "بغیر ہم آہنگی کے دھن سنیں",
+    tr: "Melodiyi eşliksiz dinle",
+    ar: "استمع إلى اللحن دون مرافقة"
+  },
+  "Gerade": {
+    fr: "Binaire",
+    es: "Recto",
+    it: "Dritto",
+    pl: "Równo",
+    uk: "Рівно",
+    ur: "سیدھا",
+    tr: "Düz",
+    ar: "مستقيم"
+  },
+  "Beispiel einer Jazzphrase": {
+    fr: "Exemple de phrase jazz",
+    es: "Ejemplo de frase de jazz",
+    it: "Esempio di frase jazz",
+    pl: "Przykład frazy jazzowej",
+    uk: "Приклад джазової фрази",
+    ur: "جاز فقرے کی مثال",
+    tr: "Bir caz cümlesi örneği",
+    ar: "مثال على عبارة جاز"
+  },
+  "Motive hören, Phrasen notieren": {
+    fr: "Écouter des motifs, noter des phrases",
+    es: "Escuchar motivos, escribir frases",
+    it: "Ascolta motivi, trascrivi frasi",
+    pl: "Słuchaj motywów, zapisuj frazy",
+    uk: "Слухай мотиви, записуй фрази",
+    ur: "موٹفس سنیں، فقرے لکھیں",
+    tr: "Motifleri duy, cümleleri yaz",
+    ar: "اسمع الموتيفات ودوّن العبارات"
+  },
+  "Tonart und Startton sind immer angegeben. Achte zuerst auf den Zielton und die Akkorde.": {
+    fr: "La tonalité et la note de départ sont toujours affichées. Écoute d’abord la note cible et les accords.",
+    es: "La tonalidad y la nota inicial se muestran siempre. Fíjate primero en la nota objetivo y los acordes.",
+    it: "Tonalità e nota iniziale sono sempre visibili. Ascolta prima la nota obiettivo e gli accordi.",
+    pl: "Tonacja i dźwięk początkowy są zawsze podane. Najpierw wsłuchaj się w dźwięk docelowy i akordy.",
+    uk: "Тональність і початковий тон завжди вказані. Спершу орієнтуйся на цільовий тон і акорди.",
+    ur: "کی اور ابتدائی سُر ہمیشہ دکھائے جاتے ہیں۔ پہلے ہدف سُر اور کورڈز پر توجہ دیں۔",
+    tr: "Tonalite ve başlangıç sesi her zaman gösterilir. Önce hedef sese ve akorlara kulak ver.",
+    ar: "المفتاح والنغمة الأولى ظاهران دائمًا. أنصت أولًا إلى النغمة الهدف والكوردات."
+  },
+  "Gerade und Swing aus derselben Notation": {
+    fr: "Binaire et swing à partir de la même notation",
+    es: "Recto y swing a partir de la misma notación",
+    it: "Dritto e swing dalla stessa notazione",
+    pl: "Równo i w swingu z tego samego zapisu",
+    uk: "Рівно і у свінгу з одного запису",
+    ur: "ایک ہی نوٹیشن سے سیدھا اور سوئنگ انداز",
+    tr: "Aynı nota yazımından düz ve swing",
+    ar: "أداء مستقيم وسوينغ من التدوين نفسه"
+  },
+  "Höre dieselbe geschriebene Achtelphrase gerade und im Swing.": {
+    fr: "Écoute la même phrase de croches écrite en binaire puis en swing.",
+    es: "Escucha la misma frase de corcheas escrita de forma recta y con swing.",
+    it: "Ascolta la stessa frase di crome scritta sia dritta sia in swing.",
+    pl: "Posłuchaj tej samej zapisanej frazy ósemkowej równo i w swingu.",
+    uk: "Послухай ту саму записану фразу восьмими рівно й у свінгу.",
+    ur: "اسی لکھی ہوئی آٹھویں نوٹ کی دھن کو سیدھا اور سوئنگ انداز میں سنیں۔",
+    tr: "Aynı yazılı sekizlik cümleyi önce düz, sonra swing olarak dinle.",
+    ar: "استمع إلى عبارة الثمانيات المكتوبة نفسها مستقيمة ثم بالسوينغ."
+  },
+  "Notiert werden in beiden Fällen normale Achtel.": {
+    fr: "Dans les deux cas, on écrit des croches ordinaires.",
+    es: "En ambos casos se escriben corcheas normales.",
+    it: "In entrambi i casi si scrivono crome normali.",
+    pl: "W obu przypadkach zapisuje się zwykłe ósemki.",
+    uk: "В обох випадках записуються звичайні восьмі.",
+    ur: "دونوں صورتوں میں عام آٹھویں نوٹس لکھے جاتے ہیں۔",
+    tr: "Her iki durumda da normal sekizlik notalar yazılır.",
+    ar: "في الحالتين تُكتب كثُمانيات عادية."
+  },
+  "Gerade Achtel": {
+    fr: "Croches binaires",
+    es: "Corcheas rectas",
+    it: "Crome dritte",
+    pl: "Równe ósemki",
+    uk: "Рівні восьмі",
+    ur: "سیدھی آٹھویں نوٹس",
+    tr: "Düz sekizlikler",
+    ar: "ثمانيات مستقيمة"
+  },
+  "Gleichmäßige 50:50-Teilung": {
+    fr: "Division régulière 50:50",
+    es: "División uniforme 50:50",
+    it: "Divisione regolare 50:50",
+    pl: "Równy podział 50:50",
+    uk: "Рівномірний поділ 50:50",
+    ur: "مساوی 50:50 تقسیم",
+    tr: "Eşit 50:50 bölünme",
+    ar: "تقسيم متساوٍ 50:50"
+  },
+  "Swing-Achtel": {
+    fr: "Croches swing",
+    es: "Corcheas con swing",
+    it: "Crome swing",
+    pl: "Ósemki swingowe",
+    uk: "Свінгові восьмі",
+    ur: "سوئنگ آٹھویں نوٹس",
+    tr: "Swing sekizlikler",
+    ar: "ثمانيات سوينغ"
+  },
+  "Lang–kurz im selben Schlag": {
+    fr: "Long–court dans le même temps",
+    es: "Largo–corto dentro del mismo pulso",
+    it: "Lungo–corto nello stesso movimento",
+    pl: "Długa–krótka w obrębie jednej miary",
+    uk: "Довга–коротка в межах однієї долі",
+    ur: "ایک ہی بیٹ میں لمبا–چھوٹا",
+    tr: "Aynı vuruşta uzun–kısa",
+    ar: "طويلة–قصيرة داخل النبضة نفسها"
+  },
+  "So gelingt der Einstieg": {
+    fr: "Pour bien démarrer",
+    es: "Cómo empezar",
+    it: "Come iniziare",
+    pl: "Jak zacząć",
+    uk: "Як легко почати",
+    ur: "شروع کرنے کا طریقہ",
+    tr: "Başlangıç ipuçları",
+    ar: "كيف تبدأ بسهولة"
+  },
+  "Aufwärts zum Zielton": {
+    fr: "Montée vers la note cible",
+    es: "Ascenso hacia la nota objetivo",
+    it: "Salita verso la nota obiettivo",
+    pl: "W górę do dźwięku docelowego",
+    uk: "Вгору до цільового тону",
+    ur: "ہدف سُر کی طرف چڑھاؤ",
+    tr: "Hedef sese yükseliş",
+    ar: "صعود نحو النغمة الهدف"
+  },
+  "Die Phrase beginnt auf C4 über Cmaj7 und zielt auf das H4 (große Septime).": {
+    fr: "La phrase commence sur C4 au-dessus de Cmaj7 et vise B4 (septième majeure).",
+    es: "La frase empieza en C4 sobre Cmaj7 y apunta a B4 (séptima mayor).",
+    it: "La frase inizia su C4 sopra Cmaj7 e punta a B4 (settima maggiore).",
+    pl: "Fraza zaczyna się od C4 nad Cmaj7 i prowadzi do H4 (septymy wielkiej).",
+    uk: "Фраза починається з C4 над Cmaj7 і веде до B4 (великої септими).",
+    ur: "یہ فقرہ Cmaj7 پر C4 سے شروع ہوتا ہے اور B4 (بڑی ساتویں) کو ہدف بناتا ہے۔",
+    tr: "Cümle Cmaj7 üzerinde C4 ile başlar ve B4 (büyük yedili) sesini hedefler.",
+    ar: "تبدأ العبارة على C4 فوق Cmaj7 وتستهدف B4 (السابعة الكبيرة)."
+  },
+  "Wähle das passende Notenbild": {
+    fr: "Choisis la partition correspondante",
+    es: "Elige la partitura correcta",
+    it: "Scegli la notazione corretta",
+    pl: "Wybierz pasujący zapis nutowy",
+    uk: "Обери відповідний нотний запис",
+    ur: "مناسب نوٹیشن منتخب کریں",
+    tr: "Eşleşen nota yazımını seç",
+    ar: "اختر التدوين الموسيقي المطابق"
+  },
+  "Tippe auf die Karte mit C – E – G – H.": {
+    fr: "Appuie sur la carte montrant C – E – G – B.",
+    es: "Toca la tarjeta que muestra C – E – G – B.",
+    it: "Tocca la scheda con C – E – G – B.",
+    pl: "Stuknij kartę z zapisem C – E – G – H.",
+    uk: "Натисни картку з нотами C – E – G – B.",
+    ur: "C – E – G – B دکھانے والے کارڈ پر ٹیپ کریں۔",
+    tr: "C – E – G – B gösteren karta dokun.",
+    ar: "اضغط على البطاقة التي تعرض C – E – G – B."
+  },
+  "Du hast das Jazzmotiv erkannt!": {
+    fr: "Tu as reconnu le motif jazz !",
+    es: "¡Reconociste el motivo de jazz!",
+    it: "Hai riconosciuto il motivo jazz!",
+    pl: "Rozpoznałeś motyw jazzowy!",
+    uk: "Ти розпізнав джазовий мотив!",
+    ur: "آپ نے جاز موٹف پہچان لیا!",
+    tr: "Caz motifini tanıdın!",
+    ar: "لقد ميّزت موتيف الجاز!"
   }
 });

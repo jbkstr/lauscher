@@ -5,8 +5,99 @@ const VOICE_DICT_EXTRA_METERS = Object.freeze({
   "2/4": Object.freeze({ meterKey: "2/4", beatsPerBar: 2, ticksPerBeat: 12, barTicks: 24 })
 });
 
+const VOICE_DICT_DEFAULT_SWING_RATIO = 2 / 3;
+
 function getVoiceDictationMeter(meterKey) {
   return MELODY_DICT_METERS[meterKey] || VOICE_DICT_EXTRA_METERS[meterKey] || null;
+}
+
+// Trennt geschriebene Notation von der gespielten Zeitachse.
+// Im Swing werden nur ungebundene Achtelpaare innerhalb desselben Schlags lang–kurz verteilt.
+// Taktgrenzen, Pausen, Bindungen, echte Triolen und die Gesamtdauer bleiben unverändert.
+function interpretMelodyBarForPlayback(resolvedEvents, { ticksPerBeat = 12, barTicks = 48, feel = "straight", swingRatio = VOICE_DICT_DEFAULT_SWING_RATIO } = {}) {
+  const events = Array.from(resolvedEvents || []);
+  const isSwing = feel === "swing" && Number.isInteger(ticksPerBeat) && ticksPerBeat >= 2 && ticksPerBeat % 2 === 0;
+  const ratio = Number.isFinite(swingRatio) && swingRatio > 0.5 && swingRatio < 0.85 ? swingRatio : VOICE_DICT_DEFAULT_SWING_RATIO;
+  const halfBeat = ticksPerBeat / 2;
+  const longDur = ticksPerBeat * ratio;
+  const shortDur = ticksPerBeat - longDur;
+  const spans = [];
+  let cursor = 0;
+  let tiedFromPrev = false;
+  let i = 0;
+  while (i < events.length) {
+    const ev = events[i];
+    const dur = Number(ev?.ticks) || 0;
+    const next = events[i + 1];
+    const canSwingPair = isSwing && !tiedFromPrev
+      && ev?.kind === "note" && ev.note && next?.kind === "note" && next.note
+      && !ev.tuplet && !next.tuplet
+      && ev.base === "eighth" && !ev.dotted && dur === halfBeat
+      && next.base === "eighth" && !next.dotted && Number(next.ticks) === halfBeat
+      && !ev.tiedToNext && !next.tiedToNext
+      && cursor % ticksPerBeat === 0 && cursor + ticksPerBeat <= barTicks;
+    if (canSwingPair) {
+      spans.push({
+        start: cursor,
+        end: cursor + longDur,
+        midi: ev.note.midi,
+        staffStep: ev.note.staffStep,
+        accidental: ev.note.accidental,
+        shownAccidental: ev.note.shownAccidental,
+        noteName: ev.note.noteName,
+        displayName: ev.note.displayName,
+        articulation: ev.articulation || "legato",
+        swung: true,
+        swingPos: "long",
+        redundantAccidental: Boolean(ev.redundantAccidental)
+      });
+      spans.push({
+        start: cursor + longDur,
+        end: cursor + ticksPerBeat,
+        midi: next.note.midi,
+        staffStep: next.note.staffStep,
+        accidental: next.note.accidental,
+        shownAccidental: next.note.shownAccidental,
+        noteName: next.note.noteName,
+        displayName: next.note.displayName,
+        articulation: next.articulation || "normal",
+        swung: true,
+        swingPos: "short",
+        redundantAccidental: Boolean(next.redundantAccidental)
+      });
+      cursor += ticksPerBeat;
+      tiedFromPrev = false;
+      i += 2;
+      continue;
+    }
+    if (ev?.kind === "note" && ev.note) {
+      const prev = spans[spans.length - 1];
+      if (tiedFromPrev && prev && prev.midi === ev.note.midi && prev.staffStep === ev.note.staffStep) {
+        prev.end += dur;
+        if (ev.redundantAccidental) prev.redundantAccidental = true;
+      } else {
+        spans.push({
+          start: cursor,
+          end: cursor + dur,
+          midi: ev.note.midi,
+          staffStep: ev.note.staffStep,
+          accidental: ev.note.accidental,
+          shownAccidental: ev.note.shownAccidental,
+          noteName: ev.note.noteName,
+          displayName: ev.note.displayName,
+          ...(ev.articulation ? { articulation: ev.articulation } : {}),
+          swung: false,
+          redundantAccidental: Boolean(ev.redundantAccidental)
+        });
+      }
+      tiedFromPrev = Boolean(ev.tiedToNext);
+    } else {
+      tiedFromPrev = false;
+    }
+    cursor += dur;
+    i += 1;
+  }
+  return { spans, totalTicks: cursor, feel: isSwing ? "swing" : "straight", swingRatio: ratio };
 }
 
 // Die Schlüssel von voices (upper, lower, …) bleiben auch bei gleicher Lage oder Dauer stabil.
@@ -57,12 +148,22 @@ function createVoiceCadenceScore(degreeKeys, keyCode = "C", tonality = "major", 
 }
 
 // Der Taktanfang ist absolut, auch wenn im Entwurf noch ein ganzer Takt fehlt.
-function getVoiceDictationSpans(score, id, draftBars = null) {
+function getVoiceDictationSpans(score, id, draftBars = null, options = null) {
   const { clefId, bars } = score.voices[id];
+  const feel = options?.feel ?? score.feel ?? "straight";
+  const swingRatio = options?.swingRatio ?? score.swingRatio ?? VOICE_DICT_DEFAULT_SWING_RATIO;
   return (draftBars || bars).flatMap((bar, index) => {
     const notes = resolveMelodyDictationBar(score.keySig, bar, { clefId, draftMode: draftBars !== null });
     const offset = index * score.barTicks;
-    return melodyBarToSoundSpans(notes).spans.map(span => ({
+    const interpreted = feel === "swing" || notes.some(ev => ev?.articulation)
+      ? interpretMelodyBarForPlayback(notes, {
+          ticksPerBeat: score.ticksPerBeat,
+          barTicks: score.barTicks,
+          feel,
+          swingRatio
+        })
+      : melodyBarToSoundSpans(notes);
+    return interpreted.spans.map(span => ({
       ...span, start: offset + span.start, end: offset + span.end
     }));
   });
@@ -172,9 +273,27 @@ function evaluateVoiceDictation(score, drafts, { voiceIds = null } = {}) {
   return { status, results };
 }
 
-function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null } = {}) {
+function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null, includeAccompaniment = true, feel = null, swingRatio = null } = {}) {
   const singleBar = Number.isInteger(barIndex) && barIndex >= 0 && barIndex < score.barCount ? barIndex : null;
+  const barStart = singleBar != null ? singleBar * score.barTicks : 0;
+  const barEnd = singleBar != null ? (singleBar + 1) * score.barTicks : score.barCount * score.barTicks;
   if (score.chords && !voiceIds) {
+    const hasExplicitTiming = score.chords.length > 0
+      && Number.isFinite(score.chords[0].start) && Number.isFinite(score.chords[0].end);
+    if (hasExplicitTiming) {
+      return score.chords.flatMap((chord, i) => {
+        if (chord.end <= barStart || chord.start >= barEnd) return [];
+        const relStart = Math.max(chord.start, barStart) - barStart;
+        const relEnd = Math.min(chord.end, barEnd) - barStart;
+        return [{
+          start: relStart, end: relEnd,
+          notes: chord.midis.map(midiToNote), bass: chord.bassMidi == null ? null : midiToNote(chord.bassMidi),
+          chordIndex: i,
+          ...(Number.isFinite(chord.velocity) ? { velocity: chord.velocity } : {}),
+          ...(chord.legato !== undefined ? { legato: chord.legato } : {})
+        }];
+      }).sort((a, b) => a.start - b.start);
+    }
     const sectionSize = score.sectionSize || score.beatsPerBar || 4;
     const startIdx = singleBar != null ? singleBar * sectionSize : 0;
     const endIdx = singleBar != null ? Math.min(score.chords.length, startIdx + sectionSize) : score.chords.length;
@@ -188,26 +307,55 @@ function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null } 
   // Dauern bleiben getrennt, beziehen sich aber auf dieselbe Audiozeit.
   const ids = Array.isArray(voiceIds) && voiceIds.length
     ? voiceIds.filter(id => Object.prototype.hasOwnProperty.call(score.voices, id))
-    : Object.keys(score.voices);
-  const barStart = singleBar != null ? singleBar * score.barTicks : 0;
-  const barEnd = singleBar != null ? (singleBar + 1) * score.barTicks : score.barCount * score.barTicks;
+    : Object.keys(score.voices || {});
+  const spanOpts = {
+    feel: feel ?? score.feel ?? "straight",
+    swingRatio: swingRatio ?? score.swingRatio ?? VOICE_DICT_DEFAULT_SWING_RATIO
+  };
   const groups = new Map();
   for (const id of ids) {
-    for (const { start, end, noteName } of getVoiceDictationSpans(score, id)) {
+    for (const span of getVoiceDictationSpans(score, id, null, spanOpts)) {
+      const { start, end, noteName, articulation, swung, swingPos } = span;
       if (start < barStart || start >= barEnd) continue;
       const relStart = start - barStart;
       const relEnd = Math.min(end, barEnd) - barStart;
-      const key = `${relStart}:${relEnd}`;
-      if (!groups.has(key)) groups.set(key, { start: relStart, end: relEnd, notes: [], bass: null });
+      const key = `${relStart}:${relEnd}:${articulation || ""}:${swingPos || ""}`;
+      if (!groups.has(key)) {
+        groups.set(key, {
+          start: relStart, end: relEnd, notes: [], bass: null,
+          ...(articulation ? { articulation } : {}),
+          ...(swung ? { swung: true, swingPos } : {})
+        });
+      }
       groups.get(key).notes.push(noteName);
     }
   }
-  return Array.from(groups.values()).sort((a, b) => a.start - b.start);
+  const steps = Array.from(groups.values());
+  if (includeAccompaniment && Array.isArray(score.accompaniment) && score.accompaniment.length) {
+    score.accompaniment.forEach((chord, idx) => {
+      if (!chord || chord.end <= barStart || chord.start >= barEnd) return;
+      const relStart = Math.max(chord.start, barStart) - barStart;
+      const relEnd = Math.min(chord.end, barEnd) - barStart;
+      if (relEnd <= relStart) return;
+      steps.push({
+        start: relStart,
+        end: relEnd,
+        notes: chord.midis.map(midiToNote),
+        bass: chord.bassMidi == null ? null : midiToNote(chord.bassMidi),
+        role: "accompaniment",
+        chordIndex: Number.isInteger(chord.chordIndex) ? chord.chordIndex : idx,
+        velocity: Number.isFinite(chord.velocity) ? chord.velocity : 0.62,
+        legato: chord.legato !== undefined ? chord.legato : "chord",
+        gate: Number.isFinite(chord.gate) ? chord.gate : 0.92
+      });
+    });
+  }
+  return steps.sort((a, b) => a.start - b.start || (a.role === "accompaniment" ? -1 : 0) - (b.role === "accompaniment" ? -1 : 0));
 }
 
 // Aufruf synchron aus der Nutzeraktion. Ausschließlich die vorhandene Playback-Sitzung
 // nutzen, damit auch Hintergrundwechsel und PWA-Updates den üblichen Regeln folgen.
-function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null, onBarChange = null, onStepChange = null, onEnded = null } = {}) {
+function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null, includeAccompaniment = true, feel = null, swingRatio = null, onBarChange = null, onStepChange = null, onEnded = null } = {}) {
   if (!Number.isFinite(bpm) || bpm <= 0) throw new RangeError("Invalid tempo");
   const singleBar = Number.isInteger(barIndex) && barIndex >= 0 && barIndex < score.barCount ? barIndex : null;
   stopPlayback({ preserveStage: true });
@@ -219,7 +367,7 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null,
   const view = state.currentView;
   const exercise = state.currentExercise;
   const secondsPerTick = 60 / bpm / score.ticksPerBeat;
-  const steps = planVoiceDictationPlayback(score, { voiceIds, barIndex: singleBar });
+  const steps = planVoiceDictationPlayback(score, { voiceIds, barIndex: singleBar, includeAccompaniment, feel, swingRatio });
   const totalBars = singleBar != null ? 1 : score.barCount;
   const lead = Math.max(0.05, audioEngine.getScheduleLookaheadSec());
   const base = audioEngine.getAudioTime() + lead;
@@ -256,6 +404,27 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null,
   }
   for (const step of steps) {
     const offset = step.start * secondsPerTick;
+    const isAccomp = step.role === "accompaniment";
+    const stepMode = (score.chords && !voiceIds) || isAccomp ? "cadence" : "melody-note";
+    const gate = Number.isFinite(step.gate)
+      ? step.gate
+      : (step.articulation === "staccato" ? 0.52 : step.articulation === "legato" || step.articulation === "tenuto" ? 0.96 : 0.94);
+    const playOpts = {
+      atTime: base + offset,
+      exactVoices: true,
+      guitarVoicing: false,
+      legato: step.legato !== undefined ? step.legato : (step.articulation === "legato" ? "melody" : false)
+    };
+    if (Number.isFinite(step.velocity)) {
+      playOpts.velocity = step.velocity;
+    } else if (step.articulation === "accent") {
+      playOpts.velocity = 0.98;
+    } else if (step.articulation === "tenuto") {
+      playOpts.velocity = 0.92;
+    } else if (step.swung) {
+      playOpts.velocity = step.swingPos === "short" ? 0.92 : 0.86;
+    }
+    if (step.articulation === "staccato") playOpts.staccato = true;
     audioEngine.registerTimer(() => {
       if (audioEngine.playbackId !== id || !state.isPlaying) return;
       if (view !== state.currentView || exercise !== state.currentExercise ||
@@ -263,10 +432,8 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null,
         stopPlayback({ preserveStage: true });
         return;
       }
-      audioEngine.playStep(step.notes, (step.end - step.start) * secondsPerTick * 0.94,
-        step.bass, score.chords && !voiceIds ? "cadence" : "melody-note", {
-          atTime: base + offset, exactVoices: true, guitarVoicing: false, legato: false
-        });
+      audioEngine.playStep(step.notes, (step.end - step.start) * secondsPerTick * gate,
+        step.bass, stepMode, playOpts);
     }, Math.max(0, offset * 1000 - 100));
   }
   audioEngine.registerTimer(() => {

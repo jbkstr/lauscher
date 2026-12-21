@@ -253,6 +253,17 @@ registerColocatedTables({
       ur: "جاز پروگریشنز",
       ar: "تتابعات الجاز"
     },
+    "jazz-phrases": {
+      en: "Jazz phrases",
+      fr: "Phrases jazz",
+      es: "Frases de jazz",
+      it: "Frasi jazz",
+      pl: "Frazy jazzowe",
+      tr: "Caz cümleleri",
+      uk: "Джазові фрази",
+      ur: "جاز فقرے",
+      ar: "عبارات الجاز"
+    },
     "modulation": {
       en: "Identify the modulation",
       fr: "Reconnaître la modulation",

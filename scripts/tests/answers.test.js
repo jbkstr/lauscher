@@ -224,6 +224,63 @@ module.exports = (t) => {
         }
       };
     }
+    if (type === "jazz-phrases") {
+      return {
+        name: type,
+        async correct() {
+          if (ex.level === 1) {
+            sb.handleAnswer(ex.correctOptionKey, null);
+            return;
+          }
+          if (ex.level === 2) {
+            for (let i = 0; i < ex.gapList.length; i++) {
+              sb.selectJazzPhraseGap(ex, i);
+              const slot = ex.gapList[i];
+              const resolved = sb.resolveMelodyDictationBar(ex.keySignatureId, ex.targetBars[slot.bar], { clefId: "treble", draftMode: false });
+              const goal = resolved[slot.index];
+              sb.setJazzPhraseGapPitch(ex, goal.note.staffStep, { sign: goal.note.shownAccidental || 0 });
+            }
+          } else {
+            ex.draftBars = ex.targetBars.map(bar => {
+              const resolved = sb.resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: "treble", draftMode: false });
+              return resolved.map(ev => ({
+                ...sb.cloneJazzPhraseDraftBar([ev])[0],
+                sign: ev.kind === "note" ? (ev.note?.shownAccidental || 0) : 0
+              }));
+            });
+          }
+          sb.finishJazzPhrase(ex, false);
+        },
+        async wrong() {
+          if (ex.level === 1) {
+            sb.handleAnswer(ex.options.find(o => !o.isCorrect).key, null);
+            return;
+          }
+          if (ex.level === 2) {
+            for (let i = 0; i < ex.gapList.length; i++) {
+              sb.selectJazzPhraseGap(ex, i);
+              const slot = ex.gapList[i];
+              const resolved = sb.resolveMelodyDictationBar(ex.keySignatureId, ex.targetBars[slot.bar], { clefId: "treble", draftMode: false });
+              const goal = resolved[slot.index];
+              const badStep = goal.note.staffStep >= 8 ? goal.note.staffStep - 2 : goal.note.staffStep + 2;
+              sb.setJazzPhraseGapPitch(ex, badStep, { sign: 0 });
+            }
+          } else {
+            ex.draftBars = ex.targetBars.map(bar => {
+              const resolved = sb.resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: "treble", draftMode: false });
+              const wrongBar = resolved.map(ev => ({
+                ...sb.cloneJazzPhraseDraftBar([ev])[0],
+                sign: ev.kind === "note" ? (ev.note?.shownAccidental || 0) : 0
+              }));
+              const firstNote = wrongBar.find(ev => ev.kind === "note");
+              if (firstNote) firstNote.staffStep = firstNote.staffStep >= 8 ? firstNote.staffStep - 2 : firstNote.staffStep + 2;
+              return wrongBar;
+            });
+          }
+          sb.finishJazzPhrase(ex, false);
+        }
+      };
+    }
     if (ex.isCadenceDictation) {
       return {
         name: type,

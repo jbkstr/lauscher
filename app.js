@@ -683,6 +683,10 @@ document.addEventListener("DOMContentLoaded", () => {
       else finishJazzProgression(ex, true);
       return;
     }
+    if (state.currentExercise?.type === "jazz-phrases") {
+      skipJazzPhrase();
+      return;
+    }
     if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
       skipCadenceDictation();
       return;
@@ -712,6 +716,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (state.currentExercise?.type === "jazz-progressions") {
       const ex = state.currentExercise;
       playJazzProgression(ex, "single");
+      return;
+    }
+    if (state.currentExercise?.type === "jazz-phrases") {
+      const ex = state.currentExercise;
+      if (ex.level === 1) playJazzPhrase(ex, { isolated: true });
+      else playJazzPhrase(ex, { barIndex: ex.activeBar });
       return;
     }
     if (state.settings.mode === "voice-listening" && state.currentExercise?.type === "voice-listening") {

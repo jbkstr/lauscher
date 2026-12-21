@@ -5823,3 +5823,51 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Jazzphrasen (Phase 6a.3) · Leadsheet-Symbole, Lücken & Swing-Hinweis */
+.jp-chord-symbol {
+  fill: var(--sage-strong);
+}
+.jp-swing-svg-tag {
+  fill: var(--peach-strong);
+}
+.jp-gap-filled {
+  color: var(--sage-strong);
+}
+.jp-solo-btn,
+.jp-compare-btn,
+.jp-guide-btn {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.jp-solo-btn[aria-pressed="true"] {
+  border-color: var(--sage-strong);
+  background: var(--sage);
+  color: var(--raccoon-dark);
+}
+@media (hover: hover) {
+  .jp-solo-btn:not(:disabled):hover,
+  .jp-compare-btn:not(:disabled):hover,
+  .jp-guide-btn:not(:disabled):hover {
+    border-color: var(--sage-strong);
+  }
+}
+@media (pointer: coarse) {
+  .jp-solo-btn,
+  .jp-compare-btn,
+  .jp-guide-btn {
+    min-height: 44px;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #viewExercise .jp-solo-btn,
+  #viewExercise .jp-compare-btn,
+  #viewExercise .jp-guide-btn {
+    min-height: 28px;
+    padding: 2px 7px;
+    font-size: 0.74rem;
+  }
+}

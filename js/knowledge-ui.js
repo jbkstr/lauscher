@@ -401,6 +401,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-4chords",
       "art-jazz-voicings",
       "art-jazz-progressions",
+      "art-jazz-phrasing",
       "art-gravity",
       "art-minor-plagal",
       "art-modes-colors",
@@ -3165,6 +3166,15 @@ function bindKnowledgeAudioButtons(rootEl) {
 
   rootEl.querySelectorAll("[data-play-jazz-progression]").forEach(btn => {
     btn.addEventListener("click", () => playJazzExample(btn.dataset.playJazzProgression));
+  });
+
+  rootEl.querySelectorAll("[data-play-jazz-phrase]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [exampleKey, feel, soloFlag] = String(btn.dataset.playJazzPhrase || "").split(":");
+      if (typeof playJazzPhraseArticleExample === "function") {
+        playJazzPhraseArticleExample(exampleKey, feel || null, { isolated: soloFlag === "solo" });
+      }
+    });
   });
 
   rootEl.querySelectorAll("[data-play-chord-seq]").forEach(btn => {

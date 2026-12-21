@@ -330,7 +330,7 @@
     view("category:chords:jazz-voicings", "categories", () => w.openCategoryPage("chords", { sectionId: "jazz-voicings" }));
     view("category:cadence:jazz-progressions", "categories", () => w.openCategoryPage("cadence", { sectionId: "jazz-progressions" }));
     view("category:cadence:cadence-dictation", "categories", () => w.openCategoryPage("cadence", { sectionId: "cadence-dictation" }));
-    for (const id of ["phrase-errors", "phrase-features", "voice-listening", "sing-melody"]) {
+    for (const id of ["phrase-errors", "phrase-features", "voice-listening", "jazz-phrases", "sing-melody"]) {
       view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));
     }
     view("category:notation:melody-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-entry" }));

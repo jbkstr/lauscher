@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Added four Jazz Phrases levels under Melody (1-bar motif recognition, 2-bar gap completion with protected rhythm, straight ii–V–I dictation, and 2-bar swing dictation with isolated melody playback, explicit melody/accompaniment timeline, profile schema 16, and the interactive Jazz Phrasing & Swing guide).
 - Added Minor and Major Third as the second listening comparison topic (twelve ascending intervals across C4–B4 with balanced A/B variants, fixed sampled grand piano playback, seven-day interval, personal re-listening, and independent storage in profile schema 15) alongside a new musical encore with two melody openings differing only in the third.
 - Added four Jazz Progressions levels with close voice leading, switchable degree and chord labels, per-chord listening comparisons and an illustrated listening guide.
 - Added four Jazz Voicings levels with root selection, broken-chord help, same-root comparisons and a listening guide with audio examples.

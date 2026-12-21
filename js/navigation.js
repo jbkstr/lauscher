@@ -2029,6 +2029,7 @@ function getDefaultExerciseBpm(mode = state?.settings?.mode) {
   // Feste Standardtempi je Übungsart:
   // Kadenz & Solfège: 120 BPM, Akkord-Arpeggien: 80 BPM, übrige Übungen: 90 BPM
   if (mode === "jazz-progressions") return 68;
+  if (mode === "jazz-phrases") return JAZZ_PHRASES_DEFAULT_BPM;
   if (mode === "cadence-dictation") return CADENCE_DICT_DEFAULT_BPM;
   if (isCadenceMode(mode) || isCadenceEndingMode(mode)) return CADENCE_DEFAULT_BPM;
   if (mode === "solfege") return SOLFEGE_DEFAULT_BPM;

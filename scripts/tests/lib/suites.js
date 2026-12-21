@@ -97,6 +97,10 @@ const SUITES = {
     title: "Jazzverbindungen, Stimmführung und Eingabe",
     files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "audio.js"]
   },
+  "jazz-phrases": {
+    title: "Jazzphrasen – Swing-Zeitachse, Vorlagen, Eingabe und Integration",
+    files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/jazz-phrases.js", "js/voice-dictation.js", "js/voice-listening.js", "js/notation-melody-dictation.js", "js/notation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "js/knowledge-bridge.js", "audio.js"]
+  },
   "jazz-voicings": {
     title: "Jazz-Voicings, Akkordtöne und Hörvergleich",
     files: ["js/jazz-harmony.js", "js/jazz-voicings.js", "js/voice-dictation.js", "js/notation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "audio.js"]
