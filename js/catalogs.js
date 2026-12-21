@@ -2709,7 +2709,10 @@ function sanitizeExerciseConfig(raw, options = {}) {
     out.chordRoot = raw.chordRoot;
   }
 
-  if (mode.startsWith("notation-") && !isNotationTheoryMode(mode) && raw.notationKeyMode) {
+  const supportsNotationKeyMode = typeof isNotationStaffMode === "function"
+    ? isNotationStaffMode(mode)
+    : (mode.startsWith("notation-") && !isNotationTheoryMode(mode) && mode !== "notation-symbols" && mode !== "notation-rhythm-entry" && mode !== "notation-two-voice");
+  if (supportsNotationKeyMode && raw.notationKeyMode) {
     const nkm = typeof normalizeNotationKeyMode === "function"
       ? normalizeNotationKeyMode(raw.notationKeyMode)
       : String(raw.notationKeyMode).slice(0, 16);

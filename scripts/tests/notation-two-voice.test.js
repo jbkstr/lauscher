@@ -269,11 +269,12 @@ module.exports = t => {
     state.settings.notationKeyMode = "D";
     assert.equal(sb.getPracticeNodeKeyFromSettings(state.settings), `${MODE}:3`);
 
-    // sanitizeExerciseConfig + Hausaufgaben-Roundtrip
+    // sanitizeExerciseConfig + Hausaufgaben-Roundtrip (ohne Tonart-Leck)
     const clean = sb.sanitizeExerciseConfig({ mode: MODE, level: 5, bpm: 78, notationKeyMode: "G" });
     assert.equal(clean.mode, MODE);
     assert.equal(clean.level, 5);
     assert.equal(clean.bpm, 78);
+    assert.equal(clean.notationKeyMode, undefined);
 
     // Tutorial-Demo wohlgeformt
     const demo = sb.twoVoiceDictationDemo();

@@ -569,7 +569,7 @@ function sanitizeHomeworkPayload(raw) {
     out.chordRoot = raw.chordRoot;
   }
 
-  if (isNotationMode(mode) && !isNotationTheoryMode(mode) && raw.notationKeyMode) {
+  if (isNotationStaffMode(mode) && raw.notationKeyMode) {
     const nkm = typeof normalizeNotationKeyMode === "function"
       ? normalizeNotationKeyMode(raw.notationKeyMode)
       : "none";

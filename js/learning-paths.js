@@ -504,7 +504,10 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "notation-melody-dictation", level: 5, optional: true },
           { kind: "practice", mode: "notation-melody-dictation", level: 6, optional: true },
           { kind: "practice", mode: "sing-melody", level: 5, optional: true },
-          { kind: "practice", mode: "sing-sight", level: 5, optional: true }
+          { kind: "practice", mode: "sing-sight", level: 5, optional: true },
+          { kind: "practice", mode: "voice-listening", level: 3, optional: true },
+          { kind: "practice", mode: "notation-two-voice", level: 3, optional: true },
+          { kind: "practice", mode: "notation-two-voice", level: 5, optional: true }
         ])
       }),
       Object.freeze({
@@ -537,7 +540,9 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "exam", category: "cadence", preset: "cadence_endings_all" },
           { kind: "practice", mode: "cadence", level: 5, options: { cadencePos: "random" } },
           { kind: "practice", mode: "cadence-minor", level: 5, options: { cadencePos: "random" } },
-          { kind: "exam", category: "cadence", preset: "cadence_inversions" }
+          { kind: "exam", category: "cadence", preset: "cadence_inversions" },
+          { kind: "practice", mode: "cadence-dictation", level: 4, optional: true },
+          { kind: "practice", mode: "cadence-dictation", level: 5, optional: true }
         ])
       }),
       Object.freeze({

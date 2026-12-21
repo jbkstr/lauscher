@@ -300,7 +300,13 @@ module.exports = t => {
       "theory-ear-2": ["notation-melody-entry:1", "notation-build-mixed:3", "notation-build-mixed:4", "notation-chord-build:1", "notation-chord-build:2"],
       "theory-ear-3": ["notation-chord-build:3", "notation-chord-build:4", "notation-build-mixed:6", "notation-build-mixed:7", "notation-melody-entry:3", "notation-melody-entry:5"],
       "advanced-music": ["notation-rhythm-entry:4", "notation-rhythm-entry:5", "notation-melody-dictation:3", "notation-melody-dictation:5", "notation-melody-dictation:6", "sing-sight:4"],
-      "entrance-ear": ["notation-build-mixed:8", "notation-chord-build:5", "notation-rhythm-entry:3", "notation-rhythm-entry:5", "notation-melody-dictation:4", "notation-melody-dictation:5", "notation-melody-dictation:6", "sing-melody:5", "sing-sight:5"]
+      "entrance-ear": [
+        "notation-build-mixed:8", "notation-chord-build:5", "notation-rhythm-entry:3", "notation-rhythm-entry:5",
+        "notation-melody-dictation:4", "notation-melody-dictation:5", "notation-melody-dictation:6",
+        "sing-melody:5", "sing-sight:5",
+        "voice-listening:3", "notation-two-voice:3", "notation-two-voice:5",
+        "cadence-dictation:4", "cadence-dictation:5"
+      ]
     };
     for (const [id, keys] of Object.entries(expected)) {
       const optional = steps(id).filter(step => step.optional && step.kind === "practice");
@@ -309,23 +315,229 @@ module.exports = t => {
         const key = sb.getLearningPathStepKey(step);
         // Kategorie-Start ohne Generalvorzeichen: gleicher Schlüssel wie die Stufen-Zeile.
         const singing = sb.isSingMatchMode(step.mode);
+        const fixedKeyAudio = step.mode === "voice-listening" || step.mode === "cadence-dictation";
         if (singing) {
           state.setMode(step.mode);
           state.setSingMatchLevel(step.mode, step.level);
+        } else if (fixedKeyAudio) {
+          sb.applyModeAndLevelFromConfig({ mode: step.mode, level: step.level });
         } else state.setNotationLevel(step.mode, step.level, "none");
-        const categoryKey = sb.getExerciseProgressNodeKey({
-          dataset: step.mode === "sing-melody" ? { launchSingMelody: String(step.level) } : { launchNotation: step.mode, notationLvl: String(step.level) }
-        });
+        const dataset = step.mode === "sing-melody"
+          ? { launchSingMelody: String(step.level) }
+          : step.mode === "voice-listening"
+            ? { launchVoiceListening: String(step.level) }
+            : step.mode === "cadence-dictation"
+              ? { launchCadenceDictation: String(step.level) }
+              : { launchNotation: step.mode, notationLvl: String(step.level) };
+        const categoryKey = sb.getExerciseProgressNodeKey({ dataset });
         assert.equal(sb.getPracticeNodeKeyFromSettings(), categoryKey);
         assert.equal(key, categoryKey);
         state.settings.notationKeyMode = "easy";
+        state.settings.cadencePos = "random";
         assert.equal(sb.launchLearningPathStep(id, key), true);
         assert.equal(state.settings.mode, step.mode);
         assert.equal(sb.getExerciseModeCurrentLevel(step.mode), step.level);
-        assert.equal(state.settings.notationKeyMode, singing ? "easy" : "none");
+        assert.equal(state.settings.notationKeyMode, (singing || fixedKeyAudio) ? "easy" : "none");
         assert.equal(sb.getPracticeNodeKeyFromSettings(), categoryKey);
       }
     }
+  });
+
+  t.test("5e: C4/C5 optional in P5 – Schlüssel, Profile, Meilensteine, Links und getrennte Auffrischungen", ctx => {
+    const state = ctx.resetAppState();
+    const profile = state.profile;
+    let openedDetail = null;
+    sb.switchView = () => {};
+    sb.saveUserProfile = () => {};
+    sb.showAppToast = () => {};
+    sb.showUndoToast = () => {};
+    sb.openLearningPathDetail = id => { openedDetail = id; };
+
+    const p5 = sb.getLearningPathById("entrance-ear");
+    assert.equal(p5.stages.length, 8);
+    const stageMelody = p5.stages[3].steps;
+    const stageCadence = p5.stages[6].steps;
+    const stageFinal = p5.stages[7].steps;
+
+    // Reihenfolge am Ende der beiden Etappen, alle optional; Abschlussprüfung bleibt erhalten
+    assert.deepEqual(
+      Array.from(stageMelody.slice(-3), s => [sb.getLearningPathStepKey(s), Boolean(s.optional)]),
+      [["voice-listening:3", true], ["notation-two-voice:3", true], ["notation-two-voice:5", true]]
+    );
+    assert.deepEqual(
+      Array.from(stageCadence.slice(-3), s => [sb.getLearningPathStepKey(s), Boolean(s.optional)]),
+      [["exam:cadence:cadence_inversions", false], ["cadence-dictation:4", true], ["cadence-dictation:5", true]]
+    );
+    assert.deepEqual(
+      [sb.getLearningPathStepKey(stageFinal[stageFinal.length - 1]), Boolean(stageFinal[stageFinal.length - 1].optional)],
+      ["exam:mixed:mixed_college_final", true]
+    );
+
+    // P1–P4 bleiben frei von C4/C5
+    const phase5Modes = new Set(["voice-listening", "notation-two-voice", "cadence-dictation"]);
+    for (const id of ["theory-ear-1", "theory-ear-2", "theory-ear-3", "advanced-music"]) {
+      assert.ok(steps(id).every(s => !phase5Modes.has(s.mode)), `${id} darf keine C4/C5-Schritte enthalten`);
+    }
+
+    // Kategorie, getPracticeNodeKeyFromSettings, getLearningPathStepKey, gemerkte Übung & Hausaufgabe identisch,
+    // ohne Tonart- oder cadencePos-Leck aus einer vorherigen Übung
+    const newSteps = [
+      { step: stageMelody[stageMelody.length - 3], dataset: { launchVoiceListening: "3" } },
+      { step: stageMelody[stageMelody.length - 2], dataset: { launchNotation: "notation-two-voice", notationLvl: "3" } },
+      { step: stageMelody[stageMelody.length - 1], dataset: { launchNotation: "notation-two-voice", notationLvl: "5" } },
+      { step: stageCadence[stageCadence.length - 2], dataset: { launchCadenceDictation: "4" } },
+      { step: stageCadence[stageCadence.length - 1], dataset: { launchCadenceDictation: "5" } }
+    ];
+    for (const { step, dataset } of newSteps) {
+      const key = sb.getLearningPathStepKey(step);
+      assert.equal(sb.getExerciseProgressNodeKey({ dataset }), key);
+
+      // Verunreinigte Voreinstellungen simulieren (z. B. nach Tonarten-Blattspiel & Kadenz-Zufallstakt)
+      state.settings.notationKeyMode = "D";
+      state.settings.cadencePos = "random";
+      assert.equal(sb.launchLearningPathStep("entrance-ear", key), true);
+      assert.equal(sb.getPracticeNodeKeyFromSettings(), key);
+
+      // Direktes Sanitize darf weder notationKeyMode noch cadencePos übernehmen
+      const sanitizedCfg = sb.sanitizeExerciseConfig({ mode: step.mode, level: step.level, notationKeyMode: "D", cadencePos: "random" });
+      assert.equal(sanitizedCfg.notationKeyMode, undefined);
+      assert.equal(sanitizedCfg.cadencePos, undefined);
+      const sanitizedHw = sb.sanitizeHomeworkPayload({ mode: step.mode, level: step.level, notationKeyMode: "D", cadencePos: "random" });
+      assert.equal(sanitizedHw.notationKeyMode, undefined);
+      assert.equal(sanitizedHw.cadencePos, undefined);
+
+      // Gemerkte Übung -> gleicher Schlüssel ohne Leck
+      state.settings.notationKeyMode = "G";
+      state.settings.cadencePos = "random";
+      const saved = sb.captureCurrentExerciseAsMix();
+      assert.ok(saved);
+      assert.equal(saved.notationKeyMode, undefined);
+      assert.equal(saved.cadencePos, undefined);
+      state.settings.notationKeyMode = "Bb";
+      state.settings.cadencePos = "random";
+      assert.equal(sb.applyFullExerciseConfigToState(saved).applied, true);
+      assert.equal(sb.getPracticeNodeKeyFromSettings(), key);
+
+      // Hausaufgabe -> gleicher Schlüssel ohne Leck
+      state.settings.notationKeyMode = "G";
+      state.settings.cadencePos = "random";
+      const hwPayload = sb.buildHomeworkPayloadFromCurrentExercise();
+      assert.equal(hwPayload.notationKeyMode, undefined);
+      assert.equal(hwPayload.cadencePos, undefined);
+      const decoded = sb.parseHomeworkHash(sb.encodeHomeworkHash(hwPayload));
+      assert.equal(decoded.mode, step.mode);
+      assert.equal(decoded.level, step.level);
+      assert.equal(decoded.notationKeyMode, undefined);
+      assert.equal(decoded.cadencePos, undefined);
+      state.settings.notationKeyMode = "F";
+      state.settings.cadencePos = "random";
+      assert.equal(sb.applyHomeworkConfigAndLaunch(decoded), true);
+      assert.equal(sb.getPracticeNodeKeyFromSettings(), key);
+    }
+
+    // 1. Leeres Profil: Pflichtzahl unverändert, neue optionale Schritte zählen nicht als Pflicht/Meilenstein
+    profile.levelStats = {};
+    profile.examHistory = [];
+    profile.examRefresh = {};
+    profile.achievements.stats.knowledgeSeen = [];
+    profile.achievements.unlocked = {};
+    const emptyProg = sb.getLearningPathProgress(p5);
+    assert.equal(emptyProg.total, 40);
+    assert.equal(emptyProg.done, 0);
+    assert.equal(emptyProg.optionalTotal, 15);
+    assert.equal(emptyProg.optionalDone, 0);
+    assert.equal(sb.getLearningPathStepKey(emptyProg.next.step), "notation-alto:3");
+    for (const { step } of newSteps) seedStep(profile, step);
+    const onlyOptionalProg = sb.getLearningPathProgress(p5);
+    assert.equal(onlyOptionalProg.done, 0);
+    assert.equal(onlyOptionalProg.pct, 0);
+    assert.equal(onlyOptionalProg.complete, false);
+    assert.equal(onlyOptionalProg.optionalDone, 5);
+    assert.equal(sb.countCompletedLearningPathStages(), 0);
+    assert.equal(sb.countCompletedLearningPaths(), 0);
+    assert.equal(sb.continueLearningPath("entrance-ear"), true);
+    assert.equal(sb.getPracticeNodeKeyFromSettings(), "notation-alto:3");
+
+    // 2. Begonnenes Profil: „Weiter“ führt zu offenen Pflichtschritten und überspringt optionale C4/C5-Schritte
+    profile.levelStats = {};
+    profile.examHistory = [];
+    profile.examRefresh = {};
+    for (let i = 0; i < 4; i += 1) {
+      for (const step of p5.stages[i].steps) {
+        if (!step.optional) seedStep(profile, step);
+      }
+    }
+    const midProg = sb.getLearningPathProgress(p5);
+    assert.equal(sb.getLearningPathStepKey(midProg.next.step), "chord-inversions:2");
+    assert.equal(sb.continueLearningPath("entrance-ear"), true);
+    assert.equal(sb.getPracticeNodeKeyFromSettings(), "chord-inversions:2");
+
+    // 3. Abgeschlossenes Profil: 100 %, Meilensteine, „Weiter“ & Etappenlinks bleiben ohne C4/C5 erhalten
+    profile.levelStats = {};
+    profile.examHistory = [];
+    profile.examRefresh = {};
+    profile.achievements.unlocked = {};
+    seedPath(profile, "entrance-ear");
+    const doneProg = sb.getLearningPathProgress(p5);
+    assert.equal(doneProg.total, 40);
+    assert.equal(doneProg.done, 40);
+    assert.equal(doneProg.pct, 100);
+    assert.equal(doneProg.complete, true);
+    assert.equal(doneProg.next, null);
+    assert.equal(doneProg.optionalDone, 0);
+    const unlocked = sb.syncRetroactiveAchievements({ save: false }).map(item => item.id);
+    assert.ok(unlocked.includes("path-first-stage"));
+    assert.ok(unlocked.includes("path-first-complete"));
+    openedDetail = null;
+    assert.equal(sb.continueLearningPath("entrance-ear"), false);
+    assert.equal(openedDetail, "entrance-ear");
+    for (const { step } of newSteps) seedStep(profile, step);
+    const doneWithOpt = sb.getLearningPathProgress(p5);
+    assert.equal(doneWithOpt.pct, 100);
+    assert.equal(doneWithOpt.complete, true);
+    assert.equal(doneWithOpt.optionalDone, 5);
+
+    // Entdecker-Modus blendet alle fünf neuen Schritte aus
+    sb.isExplorerModeEnabled = () => true;
+    const explorerKeys = sb.getLearningPathProgress(p5).entries.map(e => sb.getLearningPathStepKey(e.step));
+    for (const { step } of newSteps) assert.ok(!explorerKeys.includes(sb.getLearningPathStepKey(step)));
+    sb.isExplorerModeEnabled = () => false;
+
+    // 4. Auffrischungen getrennt nach Modus (kein modübergreifendes Überdecken)
+    const today = sb.getLevelStatsDay();
+    const dueRec = [30, 0xFFFFF, today - 20, 3, 1, 0, today - 2, 0];
+    const freshMastered = [30, 0xFFFFF, today, 3, 1, 0, today + 35, 0];
+    profile.levelStats = {
+      "notation-two-voice:3": [...dueRec],
+      "voice-listening:5": [...freshMastered],
+      "notation-melody-dictation:6": [...freshMastered]
+    };
+    assert.equal(sb.getPracticeNodeStats("notation-two-voice:3").needsRefresh, true);
+    profile.levelStats["notation-two-voice:5"] = [...freshMastered];
+    assert.equal(sb.getPracticeNodeStats("notation-two-voice:3").needsRefresh, false);
+
+    profile.levelStats = {
+      "voice-listening:3": [...dueRec],
+      "notation-two-voice:5": [...freshMastered]
+    };
+    assert.equal(sb.getPracticeNodeStats("voice-listening:3").needsRefresh, true);
+    profile.levelStats["voice-listening:5"] = [...freshMastered];
+    assert.equal(sb.getPracticeNodeStats("voice-listening:3").needsRefresh, false);
+
+    profile.levelStats = {
+      "cadence-dictation:4": [...dueRec],
+      "cadence:5:random": [...freshMastered],
+      "cadence-minor:5:random": [...freshMastered]
+    };
+    assert.equal(sb.getPracticeNodeStats("cadence-dictation:4").needsRefresh, true);
+    profile.levelStats["cadence-dictation:5"] = [...freshMastered];
+    assert.equal(sb.getPracticeNodeStats("cadence-dictation:4").needsRefresh, false);
+
+    profile.levelStats = {
+      "cadence:5:random": [...dueRec],
+      "cadence-dictation:5": [...freshMastered]
+    };
+    assert.equal(sb.getPracticeNodeStats("cadence:5:random").needsRefresh, true);
   });
 
   t.test("Kombi-Abschlussprüfungen stehen optional in der letzten Etappe von P1–P5", ctx => {

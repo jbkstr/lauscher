@@ -2,6 +2,14 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Linked Hear Voices (Level 3), Two-Voice Dictation (Levels 3 & 5) and Chord Progression Dictation (Levels 4 & 5) as optional deepening steps in the Music College Foundations (P5) learning path without affecting existing 100% completions.
+
+**Fixed**
+- Prevented stray key-signature settings from carrying over into saved exercises or homework links for non-staff notation modes (including Two-Voice Dictation).
+
 ## 0.57.0-beta (Build 76) – 2026-12-20
 
 **Added**
