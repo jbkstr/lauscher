@@ -68,6 +68,9 @@ def changed_files(base):
     def checked(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
 
+    # Frische Klone (z. B. Cloud-Sitzungen) kennen main oft nur als origin/main.
+    if base == "main" and not git("rev-parse", "--verify", "--quiet", "refs/heads/main"):
+        base = "origin/main"
     try:
         merge_base = checked("merge-base", "--", base, "HEAD").strip()
         paths = checked("diff", "--name-only", "-z", merge_base, "--")
