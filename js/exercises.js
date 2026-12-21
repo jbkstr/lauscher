@@ -1438,7 +1438,7 @@ function renderUI() {
   // Akkord-Arpeggien nutzen wie die übrigen Übungen den BPM-Chip mit ausklappbarem Regler;
   // gleichzeitige Akkorde & Umkehrungen haben keine Tempo-Auswahl.
   const isBlockChord = isBlockChordMode(ex.type);
-  const hideBpmBtn = isProd || isIntonation || isModes || (isNotation && !doesExerciseModeSupportBpm(ex.type)) || isBlockChord || isSingMatch || isMidiPlay;
+  const hideBpmBtn = ex.type === "jazz-voicings" || isProd || isIntonation || isModes || (isNotation && !doesExerciseModeSupportBpm(ex.type)) || isBlockChord || isSingMatch || isMidiPlay;
   if (moduleBpmBtn) {
     moduleBpmBtn.classList.toggle("hidden", hideBpmBtn);
   }
@@ -3153,8 +3153,9 @@ function renderWrongChoicePairLabel(el, def, fallbackKey = "?") {
 function renderWrongChoiceFeedbackCard(ex, chosenDef, fallbackKey = "?", showCard = true) {
   const diagBassBtn = document.getElementById("btnDiagBass");
   if (diagBassBtn) {
-    diagBassBtn.classList.toggle("hidden", isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type));
-    diagBassBtn.textContent = getDiagBassButtonLabel(ex);
+    const label = getDiagBassButtonLabel(ex);
+    diagBassBtn.classList.toggle("hidden", !label || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type));
+    diagBassBtn.textContent = label;
   }
   const chosenLabel = document.getElementById("diagChosenLabel");
   if (chosenLabel) {

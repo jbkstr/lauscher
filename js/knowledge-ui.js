@@ -399,6 +399,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
     key: "harmony",
     ids: [
       "art-4chords",
+      "art-jazz-voicings",
       "art-gravity",
       "art-minor-plagal",
       "art-modes-colors",
@@ -3117,7 +3118,11 @@ function bindKnowledgeAudioButtons(rootEl) {
       const currentId = audioEngine.playbackId;
       const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
 
-      if (mode === "arp-up" || mode === "arp-down") {
+      if (mode === "exact") {
+        audioEngine.playStep(chordNotes, 1.25, bassNote, "cadence", {
+          atTime: baseAt, exactVoices: true, guitarVoicing: false, legato: false
+        });
+      } else if (mode === "arp-up" || mode === "arp-down") {
         const seq = mode === "arp-down" ? chordNotes.slice().reverse() : chordNotes;
         const stepMs = 260;
         seq.forEach((noteName, idx) => {

@@ -775,7 +775,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   },
   chords: {
     "chord-arp-up": "type-arp-up", "chord-arp-down": "type-arp-down", "interval-chords": "type-stack3",
-    "chord-inversions": "type-inversion", "chord-type-inversion": "type-chord-inversion", "midi-chord": "type-play"
+    "jazz-voicings": "type-stack2", "chord-inversions": "type-inversion", "chord-type-inversion": "type-chord-inversion", "midi-chord": "type-play"
   },
   melody: { "phrase-errors": "type-dictation", "phrase-features": "type-notes-rhythm", "voice-listening": "type-stack2", steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation", "sing-melody": "type-mic" },
   solfege: { major: "cat-degrees", minor: "cat-degrees", custom: "type-custom", "sing-degree": "type-mic" },
@@ -1925,6 +1925,14 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
       isBeginner: sec.isBeginner
     })),
     {
+      id: "jazz-voicings",
+      group: chordListenGroup,
+      title: getLocalizedMixModeLabel("jazz-voicings"),
+      desc: tr("Höre Terz, Septime und Optionstöne in verschiedenen Lagen.", "Hear thirds, sevenths and tensions in different voicings."),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("jazz-voicings").levels.length }),
+      isBeginner: false
+    },
+    {
       id: "chord-inversions",
       group: chordListenGroup,
       title: tr("Akkordumkehrungen", "Chord Inversions"),
@@ -1957,6 +1965,9 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
   if (!selectedChordType) {
     state.activeCategorySection = null;
     renderCategoryTypeMenu(container, categoryKey, CHORD_TYPE_ITEMS);
+  } else if (selectedChordType.id === "jazz-voicings") {
+    state.activeCategorySectionTitle = selectedChordType.title;
+    renderJazzVoicingLevels(container, selectedChordType);
   } else if (selectedChordType.id === "midi-chord") {
     state.activeCategorySectionTitle = selectedChordType.title;
     container.innerHTML = `
@@ -2093,15 +2104,19 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     container.querySelectorAll("[data-launch-chord]").forEach(btn => {
       btn.addEventListener("click", () => {
         const mode = btn.dataset.launchChord;
-        state.setMode(mode);
-        if (mode === "chord-inversions") {
-          state.setChordInversionDifficulty(btn.dataset.chordLvl);
-        } else if (mode === "chord-type-inversion") {
-          state.setChordTypeInversionDifficulty(btn.dataset.chordLvl);
-        } else if (mode === "midi-chord") {
-          state.setMidiPlayLevel("midi-chord", btn.dataset.chordLvl);
+        if (mode === "jazz-voicings") {
+          applyModeAndLevelFromConfig({ mode, level: Number(btn.dataset.chordLvl) });
         } else {
-          state.setChordDifficulty(btn.dataset.chordLvl);
+          state.setMode(mode);
+          if (mode === "chord-inversions") {
+            state.setChordInversionDifficulty(btn.dataset.chordLvl);
+          } else if (mode === "chord-type-inversion") {
+            state.setChordTypeInversionDifficulty(btn.dataset.chordLvl);
+          } else if (mode === "midi-chord") {
+            state.setMidiPlayLevel("midi-chord", btn.dataset.chordLvl);
+          } else {
+            state.setChordDifficulty(btn.dataset.chordLvl);
+          }
         }
         state.exerciseReturnView = "category";
         switchView("exercise");
@@ -3551,6 +3566,7 @@ function buildAutoQuickMixSequences() {
   });
   pushLevels("chords", "chord-inversions", "chord-inversions", [1, 2, 3]);
   pushLevels("chords", "chord-inversions", "chord-inversions", [4, 5, 6]);
+  pushLevels("chords", "jazz-voicings", "jazz-voicings", getExerciseModeSpec("jazz-voicings").levels);
   pushLevels("chords", "chord-type-inversion", "chord-type-inversion", [1, 2, 3, 4]);
   pushLevels("chords", "midi-chord", "midi-chord", [1, 2, 3, 4]);
 

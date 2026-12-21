@@ -180,7 +180,7 @@ function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null } 
     const endIdx = singleBar != null ? Math.min(score.chords.length, startIdx + sectionSize) : score.chords.length;
     return score.chords.slice(startIdx, endIdx).map((chord, i) => ({
       start: i * score.ticksPerBeat, end: (i + 1) * score.ticksPerBeat,
-      notes: chord.midis.map(midiToNote), bass: midiToNote(chord.bassMidi),
+      notes: chord.midis.map(midiToNote), bass: chord.bassMidi == null ? null : midiToNote(chord.bassMidi),
       chordIndex: startIdx + i
     }));
   }

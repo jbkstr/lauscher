@@ -327,6 +327,7 @@
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
     view("category:cadence:modulation", "categories", () => w.openCategoryPage("cadence", { sectionId: "modulation" }));
+    view("category:chords:jazz-voicings", "categories", () => w.openCategoryPage("chords", { sectionId: "jazz-voicings" }));
     view("category:cadence:cadence-dictation", "categories", () => w.openCategoryPage("cadence", { sectionId: "cadence-dictation" }));
     for (const id of ["phrase-errors", "phrase-features", "voice-listening", "sing-melody"]) {
       view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));

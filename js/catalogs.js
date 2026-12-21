@@ -179,6 +179,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
   }),
+  "jazz-voicings": Object.freeze({
+    label: "Jazz-Voicings", category: "chords", kind: "mix",
+    levelSettingKey: "jazzVoicingLevel", practiceNodeLevelKey: "jazzVoicingLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "chord-inversions": Object.freeze({
     label: "Akkordumkehrungen", category: "chords", kind: "mix",
     levelSettingKey: "chordInversionDifficulty", practiceNodeLevelKey: "chordInversionDifficulty",
@@ -513,6 +519,7 @@ const EXERCISE_MODE_HOOK_NAMES = Object.freeze([
   "render",
   "renderAnswer",
   "evaluate",
+  "playReference",
   "referenceButtonLabel",
   "focusScope",
   "tutorialGroup",
@@ -2170,7 +2177,8 @@ function sanitizeDroneMix(raw) {
 // 9 = eigene Stufe für Modulationen.
 // 10 = eigene Stufe für Stimmen hören, 11 = eigene Stufe für Akkordfolgen-Diktate.
 // 12 = vollständige Durchgänge des persönlichen Hörvergleichs.
-const PROFILE_SCHEMA_VERSION = 12;
+// 13 = eigene Stufe für Jazz-Voicings.
+const PROFILE_SCHEMA_VERSION = 13;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2298,6 +2306,12 @@ function migrateUserProfileSchema(raw, options = {}) {
   if (version < 12) {
     out.hearingComparisons = {};
     version = 12;
+  }
+  if (version < 13) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { jazzVoicingLevel: 1, ...out.practice };
+    }
+    version = 13;
   }
   out.schemaVersion = version;
   return out;
@@ -2467,7 +2481,7 @@ const PRACTICE_LEVEL_KEYS = (() => {
 const PRACTICE_PITCH_CLASS_VALUES = Array.from({ length: 12 }, (_, pc) => String(pc));
 
 // Akkordübungen mit wählbarem Grundton (state.settings.chordRoot, Standard "0" = C)
-const CHORD_ROOT_MODES = Object.freeze(["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion"]);
+const CHORD_ROOT_MODES = Object.freeze(["jazz-voicings", "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion"]);
 
 // Optionen: Liste = erlaubte Werte, "bool" = Wahrheitswert, RegExp = Format (Feinprüfung später)
 const PRACTICE_OPTION_RULES = {

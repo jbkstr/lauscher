@@ -14,6 +14,10 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
     return registeredEvaluate(ex, selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
   }
 
+  return handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInputPoint);
+}
+
+function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInputPoint, answerDelayMs = 1050) {
   if (ex.type === "rhythm-dictation") {
     return handleRhythmDictationChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
   }
@@ -217,7 +221,7 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
     } else if (isListenOnly) {
       scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
     } else {
-      scheduleSimpleRevealAdvance(audioEngine.playbackId, showedIntervalVisual ? 1850 : 1050);
+      scheduleSimpleRevealAdvance(audioEngine.playbackId, showedIntervalVisual ? 1850 : answerDelayMs);
     }
 
   } else {
@@ -3460,7 +3464,7 @@ async function playSequence(options = {}) {
   if (!ex) return;
   const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
   const reqGen = ++_playRequestGen;
-  if (isPhraseListeningMode(ex.type) || isNotationMode(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
+  if (ex.type === "jazz-voicings" || isPhraseListeningMode(ex.type) || isNotationMode(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
   else await ensureAudioReady();
   if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;

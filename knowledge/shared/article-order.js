@@ -12,6 +12,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-music-history",
   "art-musical-genres",
   "art-4chords",
+  "art-jazz-voicings",
   "art-nashville-number-system",
   "art-gravity",
   "art-minor-plagal",

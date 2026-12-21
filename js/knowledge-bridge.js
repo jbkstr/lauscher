@@ -38,6 +38,7 @@ const KNOWLEDGE_REF_TRAIN_CATEGORY = {
 const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-musical-form": "melody",
   "art-4chords": "cadence",
+  "art-jazz-voicings": { category: "chords", sectionId: "jazz-voicings" },
   "art-minor-plagal": "cadence",
   "art-nashville-number-system": "cadence",
   "art-gravity": "solfege",
@@ -84,7 +85,7 @@ function getWhySoundKind(ex) {
   if (type.startsWith("interval-") && type !== "interval-chords") return "interval";
   if (typeof isChordQualityMode === "function" && isChordQualityMode(type)) return "chord";
   // „Typ + Stellung“: Vergleich der Akkordtypen (nur sinnvoll, wenn der Typ falsch war)
-  if (type === "chord-type-inversion") return "chord";
+  if (type === "chord-type-inversion" || type === "jazz-voicings") return "chord";
   if (type.startsWith("modes-")) return "mode";
   if (type === "cadence") return "cadence";
   if (type === "cadence-ending") return "cadence-ending";
@@ -148,22 +149,28 @@ function buildWhySoundChordCard(key, ex, overrides = {}) {
   const item = list.find(it => it.id === key);
   const def = typeof getLocalizedChordDef === "function" ? getLocalizedChordDef(key) : null;
   if (!item && !def) return null;
-  const offsets = item?.offsets || def?.offsets || [];
+  const voicing = ex.type === "jazz-voicings" ? ex.voicings?.find(v => v.key === key) : null;
+  const offsets = voicing ? voicing.tones.map(t => t.midi - voicing.rootMidi) : item?.offsets || def?.offsets || [];
   const lines = [];
-  if (item?.character) lines.push(`<p class="why-sound-char">${escapeHtml(item.character)}</p>`);
+  if (voicing) {
+    const notes = voicing.tones.map(tone => jazzToneName(voicing, tone));
+    const roles = voicing.tones.map(tone => jazzToneRole(tone.degree));
+    lines.push(`<p class="why-sound-char" dir="ltr">${escapeHtml(notes.join(" · "))}</p>`);
+    lines.push(`<p class="why-sound-meta">${escapeHtml(roles.join(" · "))}</p>`);
+  } else if (item?.character) lines.push(`<p class="why-sound-char">${escapeHtml(item.character)}</p>`);
   const structure = item?.structure || "";
   const formula = item?.formula || "";
-  if (structure || formula) {
+  if (!voicing && (structure || formula)) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Aufbau:", "Structure:", {
       fr: "Structure :", es: "Estructura:", it: "Struttura:", pl: "Budowa:",
       tr: "Yapı:", uk: "Будова:", ur: "ساخت:", ar: "البنية:"
     })}</strong> <span dir="ltr">${escapeHtml(formula)}</span>${structure ? ` · ${escapeHtml(structure)}` : ""}</p>`);
   }
-  const playMode = ex.type === "chord-arp-up" ? "arp-up" : (ex.type === "chord-arp-down" ? "arp-down" : "block");
-  const rootMidi = Number.isFinite(overrides.rootMidi) ? overrides.rootMidi : 60;
-  const bassAttr = playMode === "block" ? String(rootMidi - 12) : "none";
+  const playMode = voicing ? "exact" : ex.type === "chord-arp-up" ? "arp-up" : (ex.type === "chord-arp-down" ? "arp-down" : "block");
+  const rootMidi = voicing ? voicing.rootMidi : Number.isFinite(overrides.rootMidi) ? overrides.rootMidi : 60;
+  const bassAttr = voicing ? String(rootMidi) : playMode === "block" ? String(rootMidi - 12) : "none";
   return {
-    title: escapeHtml(overrides.title || item?.name || def?.label || key),
+    title: escapeHtml(voicing ? getChordRootKeyDisplayName(voicing.rootKey) + def.symbol : overrides.title || item?.name || def?.label || key),
     body: lines.join(""),
     play: offsets.length
       ? `<button type="button" class="btn-tool" data-play-chord-offsets="${offsets.join(",")}" data-chord-root="${rootMidi}" data-chord-bass="${bassAttr}" data-chord-play-mode="${playMode}">${getWhySoundPlayLabel()}</button>`
@@ -355,7 +362,7 @@ function openWhySoundModal() {
   const chosenCard = buildWhySoundCard(kind, chosenKey, ex);
   if (!targetCard || !chosenCard) return;
 
-  _whySoundContext = { kind, category: getWhySoundCategory(kind) };
+  _whySoundContext = { kind, category: getWhySoundCategory(kind), article: ex.type === "jazz-voicings" ? "art-jazz-voicings" : null };
 
   const cardsEl = document.getElementById("whySoundCards");
   if (cardsEl) {
@@ -392,7 +399,7 @@ function openWhySoundModal() {
   if (chapterBtn) {
     const showChapter = Boolean(refInfo) && !state.dailyRound?.active && !state.practiceMix?.active;
     chapterBtn.classList.toggle("hidden", !showChapter);
-    if (refInfo) chapterBtn.textContent = refInfo.openLabel;
+    if (refInfo) chapterBtn.textContent = _whySoundContext.article ? tr("Jazz-Voicings verstehen", "Explore jazz voicings") : refInfo.openLabel;
   }
 
   if (typeof setModalVisibility === "function") setModalVisibility("whySound");
@@ -409,6 +416,7 @@ function openWhySoundChapter() {
   const category = _whySoundContext?.category;
   const refInfo = typeof getCategoryKnowledgeRefInfo === "function" ? getCategoryKnowledgeRefInfo(category) : null;
   closeWhySoundModal();
+  if (_whySoundContext?.article) return openKnowledgeArticle(_whySoundContext.article, { returnView: "exercise" });
   if (!refInfo || typeof openKnowledgeRef !== "function") return;
   const detailEl = document.getElementById("viewKnowledgeDetail");
   if (detailEl && typeof detailEl.scrollTop === "number") detailEl.scrollTop = 0;
@@ -427,6 +435,7 @@ function resolveTrainEarTarget(target) {
 }
 
 function getTrainEarTargetLabel(categoryKey, sectionId = null) {
+  if (sectionId === "jazz-voicings") return getLocalizedMixModeLabel(sectionId);
   if (sectionId === "intonation") {
     return tr("Intonations-Trainer (zu hoch / zu tief)", "Intonation Trainer (too high / too low)", {
       fr: "Entraîneur d’intonation (trop haut / trop bas)",

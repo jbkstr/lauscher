@@ -1150,8 +1150,12 @@ function navigateBackFromUI() {
     if (state.examSetupCategory === "mixed") switchView("home", { skipHistoryPush: true });
     else openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
   } else if (state.currentView === "knowledge-detail") {
-    // Aus „Warum klingt das so?“ zurück in die laufende Übung: Tempo nicht zurücksetzen
-    switchView(state.knowledgeReturnView || "knowledge", { skipHistoryPush: true, preserveBpm: state.knowledgeReturnView === "exercise" });
+    // Beim Rückweg aus „Warum klingt das so?“ die laufende Aufgabe und ihr Tempo behalten.
+    switchView(state.knowledgeReturnView || "knowledge", {
+      skipHistoryPush: true,
+      preserveBpm: state.knowledgeReturnView === "exercise",
+      fromHistory: state.knowledgeReturnView === "exercise"
+    });
   } else if (state.currentView === "category-help") {
     openCategoryPage(state.activeCategory, { sectionId: null, skipHistoryPush: true });
   } else if (state.currentView === "category" && state.activeCategorySection) {

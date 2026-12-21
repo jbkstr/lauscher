@@ -231,6 +231,7 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "jazz-voicings": { en: "Jazz voicings" },
     "modulation": {
       en: "Identify the modulation",
       fr: "Reconnaître la modulation",

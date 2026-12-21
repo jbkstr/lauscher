@@ -787,6 +787,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("tonicRefBtn")?.addEventListener("click", async () => {
     const mode = state.settings.mode;
     const ex = state.currentExercise;
+    const playRef = getExerciseModeHandler(mode, "playReference");
+    if (playRef && ex?.type === mode) return playRef(ex);
     // „… treffen“: Ausgangston bzw. Do in der Stimmlage – direkt im Tipp (iOS), Mikrofon kurz taub schalten
     if (isSingMatchMode(mode) && ex?.singTask) {
       prepareAudioNonBlocking();

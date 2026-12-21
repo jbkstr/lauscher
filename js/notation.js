@@ -2646,7 +2646,7 @@ function getChoiceItem(exType, choiceKey) {
   if (exType === "cadence-minor") return getLocalizedDegreeDef(choiceKey);
   if (isNotationIntervalMode(exType)) return getNotationIntervalChoice(choiceKey);
   if (isNotationChordMode(exType)) return getNotationChordChoiceItem(choiceKey);
-  if (isChordQualityMode(exType)) return getLocalizedChordDef(choiceKey);
+  if (isChordQualityMode(exType) || exType === "jazz-voicings") return getLocalizedChordDef(choiceKey);
   if (exType === "chord-inversions") return getLocalizedChordInversionDef(choiceKey);
   if (isChordTypeInversionMode(exType)) return getChordTypeInversionChoiceItem(choiceKey);
   if (exType === "rhythm-meter") return getLocalizedRhythmMeter(choiceKey);
