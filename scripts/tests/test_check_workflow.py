@@ -3,7 +3,9 @@ import contextlib
 from importlib import import_module
 import io
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -54,6 +56,41 @@ class WorkflowTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as output:
             self.assertEqual(check.evaluate(report, {}, False), 1)
         self.assertIn("360×640 de space · clip-x · #button", output.getvalue())
+
+    def test_missing_origin_main_is_fetched(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            origin, clone = Path(tmp, "origin"), Path(tmp, "clone")
+
+            def git(cwd, *args):
+                return subprocess.check_output(
+                    ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+                     *args], cwd=cwd, text=True, stderr=subprocess.DEVNULL).strip()
+
+            origin.mkdir()
+            git(origin, "init", "-q", "-b", "main")
+            for name in ("a", "b"):
+                Path(origin, name).write_text(name)
+                git(origin, "add", ".")
+                git(origin, "commit", "-qm", name)
+            base = git(origin, "rev-parse", "HEAD")
+            git(origin, "checkout", "-qb", "work")
+            Path(origin, "c.js").write_text("c")
+            git(origin, "add", ".")
+            git(origin, "commit", "-qm", "c")
+            # main läuft nach dem Abzweig weiter
+            git(origin, "checkout", "-q", "main")
+            git(origin, "commit", "-qm", "d", "--allow-empty")
+            # Flacher Klon nur mit dem Arbeitsbranch, wie in einer Cloud-Sitzung
+            git(tmp, "clone", "-q", "--depth=2", "--branch=work", origin.as_uri(), str(clone))
+            with patch.object(scope, "ROOT", str(clone)), contextlib.redirect_stderr(io.StringIO()) as log:
+                self.assertEqual(scope.changed_files("main"), (base, ["c.js"]))
+                self.assertIn("nachgeladen", log.getvalue())
+                # Zweiter Lauf braucht kein Netz mehr
+                git(clone, "remote", "set-url", "origin", str(Path(tmp, "missing")))
+                self.assertEqual(scope.changed_files("main"), (base, ["c.js"]))
+                git(clone, "update-ref", "-d", "refs/remotes/origin/main")
+                with self.assertRaisesRegex(SystemExit, "nicht nachgeladen"):
+                    scope.changed_files("main")
 
 
 if __name__ == "__main__":
