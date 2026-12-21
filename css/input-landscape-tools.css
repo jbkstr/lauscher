@@ -1392,6 +1392,46 @@ html.is-pinch-zoomed .view-container {
   gap: 0.6rem;
 }
 
+.hearing-comparison-body {
+  gap: 0.8rem;
+}
+.hearing-comparison-body .daily-round-intro {
+  margin-top: 0.35rem;
+}
+.hearing-comparison-body button {
+  min-height: 46px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hearing-comparison-body .btn-primary-action {
+  align-items: center;
+  text-align: center;
+  font-weight: 800;
+}
+.hearing-comparison-body .opt-btn {
+  min-height: 56px;
+  font-size: 1.05rem;
+}
+.hearing-comparison-body .opt-btn:disabled {
+  opacity: 0.55;
+}
+.hearing-comparison-body .opt-btn:enabled {
+  color: var(--raccoon-dark);
+  border-color: var(--border-strong);
+}
+@media (max-height: 420px) {
+  #hearingComparisonBackdrop .modal-header {
+    padding-block: 0.4rem;
+  }
+  .hearing-comparison-body {
+    padding-block: 0.55rem;
+    gap: 0.4rem;
+  }
+  .hearing-comparison-body .opt-btn {
+    min-height: 44px;
+  }
+}
+
 .encore-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

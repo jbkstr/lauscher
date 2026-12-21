@@ -585,6 +585,7 @@ function openFirstRunOnboarding() {
 }
 
 function applyRestoredNativeAppState() {
+  if (isHearingComparisonActive()) setModalVisibility(null);
   const restoredVisual = loadVisualPrefs();
   state.settings.appearance = restoredVisual.appearance;
   state.settings.theme = restoredVisual.theme;

@@ -2682,7 +2682,7 @@ function exportUserProfileJSON() {
     cleanProf.practice = snapshotPracticeSettings();
   }
   // Version 2: komplette Sicherung für den Gerätewechsel. profile enthält Profil, Übungsstand (practice),
-  // Prüfungsverlauf (examHistory) und Meilensteine (achievements); display die Darstellung;
+  // Prüfungsverlauf (examHistory), Hörvergleiche und Meilensteine (achievements); display die Darstellung;
   // reminders die lokalen Übe-Erinnerungen (Tage, Uhrzeit, Aktiv-Status).
   // Bewusst nicht enthalten: gerätespezifische Werte wie die Tap-Latenz.
   const reminderPrefs = typeof getReminderPrefs === "function" && typeof sanitizeReminderPrefs === "function"
@@ -3128,6 +3128,9 @@ function prepareProfileImport(rawText) {
     ? (typeof sanitizeReminderPrefs === "function" ? sanitizeReminderPrefs(parsed.reminders) : null)
     : null;
   const exportedAt = isBackupFile && typeof parsed.exportedAt === "string" ? Date.parse(parsed.exportedAt) : NaN;
+  const comparison = candidate.hearingComparisons?.majorMinor;
+  const newerComparison = [comparison?.baseline, comparison?.followUp]
+    .some(run => Number.isInteger(run?.planVersion) && run.planVersion > HEARING_COMPARISON_PLAN_VERSION);
   const meta = {
     name: profile.name,
     exportedAt: Number.isFinite(exportedAt) ? exportedAt : null,
@@ -3136,7 +3139,7 @@ function prepareProfileImport(rawText) {
     milestoneCount: Object.keys(profile.achievements?.unlocked || {}).length,
     // Sicherung aus einer neueren App-Version: Unbekanntes fällt beim Prüfen weg
     isNewer: (isBackupFile && Number(parsed.version) > PROFILE_BACKUP_FORMAT_VERSION)
-      || Number(candidate.schemaVersion) > PROFILE_SCHEMA_VERSION
+      || Number(candidate.schemaVersion) > PROFILE_SCHEMA_VERSION || newerComparison
   };
   return { ok: true, profile, display, reminders, meta };
 }
@@ -3244,6 +3247,7 @@ function commitProfileImport(prepared) {
   }
 
   // Ab hier sind alle Schlüssel sicher gespeichert; Fehler beim Neuzeichnen dürfen sie nicht mehr zurückdrehen
+  if (isHearingComparisonActive()) setModalVisibility(null);
   try {
     if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
     if (hasPractice) applyPracticeProgressToSettings(next.practice);
@@ -3543,6 +3547,7 @@ function disarmProfileResetConfirm() {
 }
 
 function resetUserProfile() {
+  if (isHearingComparisonActive()) setModalVisibility(null);
   state.profile = createDefaultProfile();
   // Schwächen-Gewichte sind mit dem neuen Profil leer; das Sitzungs-Gedächtnis ebenfalls leeren
   if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
@@ -3683,6 +3688,7 @@ function disarmAppResetConfirm() {
 }
 
 function performFullAppReset() {
+  if (isHearingComparisonActive()) setModalVisibility(null);
   if (typeof stopMetronome === "function") stopMetronome();
   audioEngine?.stopPlayback?.();
   state.isPlaying = false;

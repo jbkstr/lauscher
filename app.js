@@ -30,6 +30,7 @@ const _pwaUpdateState = {
 };
 
 function canApplyPwaUpdateNow() {
+  if (isHearingComparisonActive()) return false;
   if (typeof isMusicalEncorePlaying === "function" && isMusicalEncorePlaying()) return false;
   if (typeof state !== "undefined" && state) {
     if (state.currentView && state.currentView !== "home") return false;
@@ -1558,6 +1559,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
     } else if (document.visibilityState === "hidden") {
+      interruptHearingComparison();
       if (typeof onMidiAppBackground === "function") onMidiAppBackground();
       if (isIOSLikeDevice() && !window.Capacitor?.isNativePlatform?.()) {
         // iOS-Safari/Home-Bildschirm-App: WebAudio wird im Hintergrund unterbrochen → Sitzungen sauber stoppen
@@ -1570,6 +1572,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // damit schon der nächste beliebige Tipp die Ausgabe wieder freigibt
   if (audioEngine) {
     audioEngine.onSessionInterrupted = () => {
+      interruptHearingComparison();
       stopMusicalEncore();
       if (document.visibilityState === "visible") armAudioUnlockListeners();
     };
@@ -1580,6 +1583,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initAchievementsSystem === "function") {
     initAchievementsSystem();
   }
+  initHearingComparison();
   if (typeof initPracticeInsights === "function") initPracticeInsights();
   if (typeof initCategoryDetailsToggle === "function") initCategoryDetailsToggle();
   if (typeof initDailyRound === "function") initDailyRound();

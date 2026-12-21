@@ -36,13 +36,13 @@ module.exports = (t) => {
 
   t.suite("profile");
 
-  t.test("Migrationskette: jede Startversion endet bei Schema 11, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
+  t.test("Migrationskette: jede Startversion endet bei Schema 12, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const target = getLex("PROFILE_SCHEMA_VERSION");
-    assert.strictEqual(target, 11, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
+    assert.strictEqual(target, 12, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
     const today = sb.getLevelStatsDay();
     const problems = [];
-    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
       const label = `Start ${JSON.stringify(start)}`;
       const raw = legacyProfile(start, today);
       const before = plain(raw);
@@ -53,6 +53,8 @@ module.exports = (t) => {
       const again = sb.migrateUserProfileSchema(out);
       if (JSON.stringify(again) !== JSON.stringify(out)) problems.push(`${label}: zweite Migration ändert etwas`);
       const v = Number.isInteger(Number(start)) && Number(start) >= 1 ? Number(start) : 1;
+      if (v < 12) assert.deepStrictEqual(plain(out.hearingComparisons), {});
+      else assert.ok(!("hearingComparisons" in out), "Schritt 12 lief trotz aktuellem Schema");
       // Schritt 2→3: Auffrisch-Plan & Prüfungs-Wiederholung nur für alte Profile
       const rec = out.levelStats["interval-melodic:2"];
       if (v < 3 && rec.length !== 8) problems.push(`${label}: sichere Stufe ohne Auffrisch-Plan (${JSON.stringify(rec)})`);
@@ -85,7 +87,7 @@ module.exports = (t) => {
       if (JSON.stringify(sb.sanitizeUserProfile(plain(saved))) !== JSON.stringify(saved)) problems.push(`${label}: Profil ändert sich bei jedem Speichern`);
     }
     // Neuere Version (z. B. Sicherung aus einer späteren App-Version): kein Schritt läuft, nichts wirft
-    const future = sb.sanitizeUserProfile(sb.migrateUserProfileSchema({ ...legacyProfile(12, today) }));
+    const future = sb.sanitizeUserProfile(sb.migrateUserProfileSchema(legacyProfile(target + 1, today)));
     assert.strictEqual(future.name, "Mira");
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
@@ -346,6 +348,28 @@ module.exports = (t) => {
     if (res.status !== 0) throw new Error(`TZ=${tz}: ${res.stderr || res.error}`);
     return JSON.parse(res.stdout);
   }
+
+  t.test("Hörvergleich: sieben lokale Kalendertage über Sommerzeit, Schaltjahr und Jahreswechsel", { tier: "standard", isolate: false }, () => {
+    const probe = sb => {
+      const failures = [];
+      for (const [year, month, day] of [[2024, 1, 25], [2026, 2, 5], [2026, 2, 25],
+        [2026, 9, 21], [2026, 9, 29], [2026, 11, 28]]) {
+        const start = new Date(year, month, day, 23, 59);
+        const six = new Date(year, month, day + 6, 23, 59);
+        const seven = new Date(year, month, day + 7, 0, 1);
+        const series = { baseline: { day: sb.getLocalCalendarDayIndex(start.getTime()) } };
+        const waiting = sb.getHearingComparisonStatus(series, sb.getLocalCalendarDayIndex(six.getTime()));
+        const ready = sb.getHearingComparisonStatus(series, sb.getLocalCalendarDayIndex(seven.getTime()));
+        const label = sb.formatPracticeCalendarDate(seven, { day: "numeric", month: "long", year: "numeric" });
+        if (waiting.phase !== "waiting" || ready.phase !== "ready"
+            || sb.formatHearingComparisonDay(ready.dueDay) !== label) failures.push(start.toString());
+      }
+      return failures;
+    };
+    for (const tz of ["Europe/Berlin", "America/Los_Angeles", "Pacific/Kiritimati"]) {
+      assert.deepStrictEqual(runInTimezone(tz, probe), [], tz);
+    }
+  });
 
   t.test("Regression: Profil-Migration rechnet in lokalen Kalendertagen (Prüfungs-Wiederholung & Auffrisch-Plan), auch kurz nach/vor Mitternacht", { tier: "standard", isolate: false, timeoutMs: 30000 }, (ctx) => {
     const probe = (sb) => {

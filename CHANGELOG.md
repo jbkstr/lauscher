@@ -5,6 +5,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Added two balanced sets of twelve major and minor triads for listening comparisons, with scoring based on the original task order and consistent sampled grand piano playback independent of mixer and room settings.
+- Added local profile storage for completed listening comparisons, including a seven-day interval, backup and restore, and undo when replacing a comparison. Older profiles start with no comparison data.
+- Added a listening round that accepts one answer after each chord fades out. Resuming after an interruption replays the unanswered chord.
 - Linked Hear Voices (Level 3), Two-Voice Dictation (Levels 3 & 5) and Chord Progression Dictation (Levels 4 & 5) as optional deepening steps in the Music College Foundations (P5) learning path without affecting existing 100% completions.
 
 **Fixed**

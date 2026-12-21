@@ -45,6 +45,8 @@ function getOpenModalName() {
   if (explorerPin && !explorerPin.classList.contains("modal-hidden")) return "explorerPin";
   const dailyRound = document.getElementById("dailyRoundBackdrop");
   if (dailyRound && !dailyRound.classList.contains("modal-hidden")) return "dailyRound";
+  const hearingComparison = document.getElementById("hearingComparisonBackdrop");
+  if (hearingComparison && !hearingComparison.classList.contains("modal-hidden")) return "hearingComparison";
   const whySound = document.getElementById("whySoundBackdrop");
   if (whySound && !whySound.classList.contains("modal-hidden")) return "whySound";
   const profileImport = document.getElementById("profileImportBackdrop");
@@ -567,6 +569,7 @@ const MODAL_BACKDROP_IDS = {
   homeworkStart: "homeworkStartBackdrop",
   explorerPin: "explorerPinBackdrop",
   dailyRound: "dailyRoundBackdrop",
+  hearingComparison: "hearingComparisonBackdrop",
   whySound: "whySoundBackdrop",
   profileImport: "profileImportBackdrop",
   accountSheet: "accountSheetBackdrop"
@@ -727,6 +730,7 @@ function closeSettingsSubView() {
 }
 
 function setModalVisibility(modalName) {
+  if (modalName !== "hearingComparison") discardHearingComparison();
   if (modalName !== "dailyRound" && typeof stopMusicalEncore === "function") stopMusicalEncore();
   document.getElementById("mixerBackdrop")?.classList.toggle("modal-hidden", modalName !== "mixer");
   document.getElementById("settingsBackdrop")?.classList.toggle("modal-hidden", modalName !== "settings");
@@ -736,6 +740,7 @@ function setModalVisibility(modalName) {
   document.getElementById("homeworkStartBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkStart");
   document.getElementById("explorerPinBackdrop")?.classList.toggle("modal-hidden", modalName !== "explorerPin");
   document.getElementById("dailyRoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "dailyRound");
+  document.getElementById("hearingComparisonBackdrop")?.classList.toggle("modal-hidden", modalName !== "hearingComparison");
   document.getElementById("whySoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "whySound");
   document.getElementById("profileImportBackdrop")?.classList.toggle("modal-hidden", modalName !== "profileImport");
   document.getElementById("accountSheetBackdrop")?.classList.toggle("modal-hidden", modalName !== "accountSheet");
@@ -1069,7 +1074,9 @@ function applyHistorySnapshot(snapshot) {
       }
     }
 
-    setModalVisibility(snapshot.modal || null);
+    // Vorwärts im Browserverlauf darf einen verworfenen Durchgang nicht wieder öffnen.
+    const expiredComparison = snapshot.modal === "hearingComparison" && !isHearingComparisonActive();
+    setModalVisibility(expiredComparison ? null : snapshot.modal || null);
   } finally {
     appHistoryState.isApplying = false;
   }
@@ -1079,6 +1086,7 @@ function closeActiveModal() {
   const openModal = getOpenModalName();
   if (!openModal) return;
   if (canUseHistory() && window.history.state?.modal === openModal && appHistoryState.idx > 0) {
+    if (openModal === "hearingComparison") setModalVisibility(null);
     window.history.back();
     return;
   }
@@ -1284,6 +1292,7 @@ function initCapacitorNativeBridge() {
  * Hintergrund ohnehin; ohne Stopp blieben Metronom & Co. als „läuft“ markiert, aber stumm.
  */
 function stopAllAudioSessionsForBackground() {
+  interruptHearingComparison();
   if (typeof stopMusicalEncore === "function") stopMusicalEncore();
   cancelExerciseHaptics();
   stopPlayback();
@@ -2014,6 +2023,7 @@ function getDefaultExerciseBpm(mode = state?.settings?.mode) {
 
 function switchView(targetView, options = {}) {
   const prevView = state.currentView;
+  if (prevView !== targetView && isHearingComparisonActive()) setModalVisibility(null);
   // Aktive Übezeit (js/practice-insights.js): Übe-Phase beim Verlassen einer Übe-Ansicht abschließen
   if (prevView !== targetView && typeof endPracticeTimePhase === "function") {
     endPracticeTimePhase();

@@ -43,6 +43,8 @@ JS_GROUPS = {
     "navigation": ["settings", "modals", "main"],
     "onboarding": ["main"],
     "daily-round": ["modals", "main"],
+    "hearing-comparison": ["modals"],
+    "hearing-comparison-storage": ["modals"],
     "learning-paths": ["paths", "main", "account"],
     "homework": ["modals"],
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],

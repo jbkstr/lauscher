@@ -2501,6 +2501,30 @@ class AudioEngine {
   }
 
   /**
+   * Hörvergleich: immer dieselben Flügelaufnahmen (mf), direkt über den Master.
+   * Audiozeiten einschließlich Ausklang oder null, wenn der Dreiklang nicht spielbar ist.
+   */
+  playReferencePianoTriad(midis) {
+    if (!this.isInitialized || !this.masterGain || !this.rawCtx || this.rawCtx.state === "closed"
+        || !this.demoPianoBufferMap || !Array.isArray(midis) || midis.length !== 3
+        || ![...midis].every(Number.isInteger) || new Set(midis).size !== 3) return null;
+
+    // Die vorhandenen AudioBuffer teilen, aber keine Mixer-, Hall- oder Klangprofile übernehmen.
+    const piano = new EarLabSampledInstrument(this.demoPianoBufferMap, this.masterGain, {
+      rawCtx: this.rawCtx, attackSec: 0.0045, releaseSec: 0.42,
+      onVoiceStart: voice => this.registerVoice(voice),
+      onVoiceEnd: voice => this.unregisterVoice(voice)
+    });
+    // Das Klavier enthält jeden Ganzton ab C. Bei fehlender Aufnahme darf der
+    // Sampler nicht unbemerkt auf einen anderen Nachbarton ausweichen.
+    if (!midis.every(m => piano.findClosestSample(m)?.midi === m - m % 2)) return null;
+    const at = this.getAudioTime() + this.getScheduleLookaheadSec();
+    piano.triggerAttackRelease(midis, 1.2, at, 0.43, { humanize: false });
+    const voices = piano.activeVoices;
+    return { startAt: voices[0].startAt, endAt: Math.max(...voices.map(v => v.fadeOutEnd)) };
+  }
+
+  /**
    * Spielt exakte Frequenzen in Hz mit wählbarer Wellenform über den Master-Bus ab
    * (z. B. für Wellenform-, Schwebungs- und Stimmungs-Experimente im Wissensbereich).
    */

@@ -406,6 +406,16 @@
       w.renderMusicalEncore(false);
     });
 
+    // Statische Dialogzustände, ohne Ton oder echten Speichervorgang.
+    for (const phase of ["intro", "playing", "answer", "paused", "unsaved"]) {
+      modal(`hearing-comparison:${phase}`, "modals", "hearingComparisonBackdrop", () => {
+        const run = { ...w.createHearingComparisonPlan(null, () => 0.25), day: 20808, answers: Array(12).fill("minor") };
+        w.setModalVisibility("hearingComparison");
+        const message = w.tr("Der frühere Hörvergleich konnte nicht wiederhergestellt werden.", "The previous listening comparison could not be restored.");
+        w.renderHearingComparison({ kind: "replace", phase, answers: run.answers.slice(0, 10), result: { run, message } });
+      });
+    }
+
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).
     // Der aktive Pfad wird nur für die Messung gesetzt und danach zurückgestellt (cleanup).
     if (B.learningPaths.length) {

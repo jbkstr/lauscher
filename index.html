@@ -3772,6 +3772,29 @@
     </div>
   </div>
 
+  <!-- Freiwilliger Hörvergleich (js/hearing-comparison.js) -->
+  <div id="hearingComparisonBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="hearingComparisonTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="hearingComparisonTitle"></h3>
+        <button id="hearingComparisonClose" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body hearing-comparison-body">
+        <div id="hearingComparisonProgress" class="lp-progress hidden" aria-hidden="true"><span></span></div>
+        <div id="hearingComparisonStatus" role="status" aria-atomic="true" tabindex="-1">
+          <p id="hearingComparisonHeading" class="daily-round-headline"></p>
+          <p id="hearingComparisonMessage" class="daily-round-intro"></p>
+        </div>
+        <div id="hearingComparisonChoices" class="encore-options hidden">
+          <button type="button" class="opt-btn" id="hearingComparisonMajor" disabled></button>
+          <button type="button" class="opt-btn" id="hearingComparisonMinor" disabled></button>
+        </div>
+        <button type="button" class="btn-primary-action" id="hearingComparisonAction"></button>
+        <button type="button" class="btn-secondary-action" id="hearingComparisonExit"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- Tagesrunde: Start (Plan & Länge) und Rückblick am Ende (js/daily-round.js) -->
   <div id="dailyRoundBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="dailyRoundHeading">
     <div class="modal-dialog daily-round-dialog">
@@ -4533,6 +4556,8 @@
   <script src="legal.js"></script>
   <script src="js/music-utils.js"></script>
   <script src="js/themes-mascot.js"></script>
+  <script src="js/hearing-comparison-plan.js"></script>
+  <script src="js/hearing-comparison-storage.js"></script>
   <script src="js/catalogs.js"></script>
   <script src="js/achievements.js"></script>
   <script src="js/tuner-dsp.js"></script>
@@ -4589,6 +4614,7 @@
   <script src="js/piano-guide.js"></script>
   <script src="js/onboarding.js"></script>
   <script src="js/exam.js"></script>
+  <script src="js/hearing-comparison.js"></script>
   <script src="js/practice-insights.js"></script>
   <script src="js/musical-encore.js"></script>
   <script src="js/daily-round.js"></script>

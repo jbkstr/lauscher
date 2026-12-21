@@ -57,6 +57,10 @@ const SUITES = {
     title: "Tagesrunde",
     files: ["js/daily-round.js", "js/musical-encore.js"]
   },
+  "hearing-comparison": {
+    title: "Mein Hörvergleich (Aufgabenplan, Auswertung, Speicherung und Flügelklang)",
+    files: ["js/hearing-comparison*.js", "audio.js", "js/catalogs.js", "js/profile.js", "js/navigation.js", "js/onboarding.js", "app.js"]
+  },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
     files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js"]
@@ -169,7 +173,7 @@ const SUITES = {
   // ---------- Daten & Profil ----------
   "profile": {
     title: "Profil, Sicherung, Migrationen & Speicherfehler",
-    files: ["js/profile.js", "js/catalogs.js", "js/state.js"]
+    files: ["js/profile.js", "js/catalogs.js", "js/hearing-comparison-storage.js", "js/state.js"]
   },
   "achievements": {
     title: "Meilensteine, Titel & Bonus-Themes",

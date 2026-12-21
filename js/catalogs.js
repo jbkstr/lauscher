@@ -2168,7 +2168,9 @@ function sanitizeDroneMix(raw) {
 // 7 = Anzeige-Option für Kadenz-Stufen (profile.harmonyLabels: "roman" | "functions"), Standard römisch.
 // 8 = separate Stufen für Fehlerhören und musikalische Merkmale.
 // 9 = eigene Stufe für Modulationen.
-const PROFILE_SCHEMA_VERSION = 11;
+// 10 = eigene Stufe für Stimmen hören, 11 = eigene Stufe für Akkordfolgen-Diktate.
+// 12 = vollständige Durchgänge des persönlichen Hörvergleichs.
+const PROFILE_SCHEMA_VERSION = 12;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2293,6 +2295,10 @@ function migrateUserProfileSchema(raw, options = {}) {
     }
     version = 11;
   }
+  if (version < 12) {
+    out.hearingComparisons = {};
+    version = 12;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -2372,6 +2378,7 @@ function createDefaultProfile() {
     weeklyGoalDays: 0,
     // Aktiver Lernpfad (js/learning-paths.js); der Fortschritt selbst wird nur abgeleitet
     learningPath: { activeId: "", startedDay: 0 },
+    hearingComparisons: {},
     selectedTitleId: "",
     achievements: typeof createDefaultAchievementsData === "function"
       ? createDefaultAchievementsData()
@@ -2943,6 +2950,7 @@ function sanitizeUserProfile(raw) {
     dailyRoundLength: [6, 12, 21].includes(Number(raw.dailyRoundLength)) ? Number(raw.dailyRoundLength) : 12,
     weeklyGoalDays: sanitizeWeeklyGoalDays(raw.weeklyGoalDays),
     learningPath: sanitizeLearningPathState(raw.learningPath),
+    hearingComparisons: sanitizeHearingComparisons(raw.hearingComparisons),
     selectedTitleId: typeof raw.selectedTitleId === "string" && /^[a-z0-9-]{2,32}$/.test(raw.selectedTitleId)
       ? raw.selectedTitleId
       : "",
@@ -3011,9 +3019,10 @@ function buildPersistedUserProfile(profile) {
 /**
  * Speichert das Profil. Rückgabe true, wenn das Profil selbst sicher im localStorage steht
  * (der Theme-Darstellungs-Cache zählt nicht). options.silent: keinen allgemeinen Speicher-Hinweis zeigen.
+ * options.requireWrite: aufgeschobenes Speichern gilt nicht als bestätigter Schreibvorgang.
  */
 function saveUserProfile(profile, options = null) {
-  if (_profilePersistSuspendDepth > 0) return true;
+  if (_profilePersistSuspendDepth > 0) return !options?.requireWrite;
   let sanitized = null;
   try {
     if (typeof localStorage === "undefined") return false;
