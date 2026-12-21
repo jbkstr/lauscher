@@ -352,6 +352,7 @@ module.exports = t => {
     assert.equal(state.currentView, "exercise");
     assert.equal(state.settings.mode, "interval-chords");
     assert.equal(Number(state.settings.chordDifficulty), 1);
+    sb.switchView("home");
   });
 
   t.test("Strikte Trennung: vollständiger Vergleich samt Nachhören lässt alle regulären Lern- und Profilwerte unverändert", opts, ctx => {
@@ -534,6 +535,7 @@ module.exports = t => {
       assert.ok(sb.openHearingComparisonResult());
       assert.ok(sb.continuePracticeFromHearingComparison());
       assert.deepStrictEqual(replaced, [null]);
+      sb.switchView("home");
     } finally {
       sb.replaceAppHistory = origReplace;
       sb.window.history = origHist;

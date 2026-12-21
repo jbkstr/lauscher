@@ -689,6 +689,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     stopPlayback();
+    if (typeof noteFocusDrillSkipped === "function") noteFocusDrillSkipped(state.currentExercise);
     if (typeof noteDailyRoundSkipped === "function") noteDailyRoundSkipped(state.currentExercise);
     if (typeof notePracticeMixSkipped === "function") notePracticeMixSkipped(state.currentExercise);
     generateExercise();

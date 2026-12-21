@@ -406,6 +406,92 @@ module.exports = (t) => {
     }
   });
 
+  runTest("Vergleichs-Drill: persönliche Rückmeldung nach Rangfolge, Überspringen-Schutz und Schalter", () => {
+    const profileBackup = JSON.parse(JSON.stringify(appState.profile));
+    const settingsBackup = { ...appState.settings };
+    const toastBackup = sb.showAppToast;
+    const toasts = [];
+    sb.showAppToast = (msg) => toasts.push(msg);
+    try {
+      appState.profile = sb.createDefaultProfile();
+      appState.settings.language = "de";
+      const scope = "interval-melodic";
+
+      // 1. Erst verwechselt, dann zweimal auf Anhieb erkannt (Rang 2)
+      appState.focusDrill = {
+        scope, keys: ["M6", "m6"], remaining: 3, total: 3, lastKey: null,
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5", statusBefore: "practiced"
+      };
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: true });
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: false });
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: false });
+      assert.match(toasts.at(-1), /zweimal auf Anhieb erkannt/);
+
+      // 2. Überspringen unterbricht die Trefferfolge -> fällt auf sachliche Trefferbilanz zurück
+      appState.focusDrill = {
+        scope, keys: ["M6", "m6"], remaining: 2, total: 2, lastKey: null,
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5", statusBefore: "practiced"
+      };
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: true });
+      sb.noteFocusDrillSkipped({ reviewScope: scope, reviewKey: "m6" });
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: false });
+      assert.ok(!/zweimal auf Anhieb/.test(toasts.at(-1)));
+      assert.match(toasts.at(-1), /Auf Anhieb richtig: 1 von 2/);
+
+      // 3. Alle Ziel-Paar-Aufgaben auf Anhieb (Rang 3)
+      appState.focusDrill = {
+        scope, keys: ["M6", "m6"], remaining: 3, total: 3, lastKey: null,
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5", statusBefore: "practiced"
+      };
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: false });
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: false });
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: false });
+      assert.match(toasts.at(-1), /alle 3 Aufgaben auf Anhieb gelöst/);
+
+      // 4. Neu sichere Stufe im Drill (Rang 1) schlägt alle übrigen Ränge
+      const fullBits = (1 << 20) - 1;
+      const day = sb.getLevelStatsDay();
+      appState.profile.levelStats["interval-melodic:5"] = [20, fullBits, day, 2, 1, 0, day + 14, 0];
+      appState.focusDrill = {
+        scope, keys: ["M6", "m6"], remaining: 1, total: 1, lastKey: null,
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5", statusBefore: "practiced"
+      };
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: false });
+      assert.match(toasts.at(-1), /Sitzt jetzt sicher/);
+
+      // 5. Schwieriger Drill ohne Ersttreffer -> respektvoller Standard-Hinweis
+      appState.focusDrill = {
+        scope, keys: ["M6", "m6"], remaining: 2, total: 2, lastKey: null,
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "", statusBefore: ""
+      };
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: true });
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: true });
+      assert.equal(toasts.at(-1), "Vergleich geschafft – weiter wie gewohnt.");
+
+      // 6. Fortschrittshinweise aus -> immer sachlicher Standard-Hinweis
+      appState.profile.showProgressHints = false;
+      const msgOff = sb.buildFocusDrillCompletionFeedback({
+        scope, keys: ["M6", "m6"], solved: 4, firstTry: 4, pairSolved: 4, pairFirstTry: 4, results: {}
+      });
+      assert.equal(msgOff, "Vergleich geschafft – weiter wie gewohnt.");
+      appState.profile.showProgressHints = true;
+
+      // 7. Stiller Drill (Teil der Tagesrunde) zeigt keinen eigenen Toast
+      const countBefore = toasts.length;
+      appState.focusDrill = {
+        scope, keys: ["M6", "m6"], remaining: 1, total: 1, silent: true, lastKey: null,
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "", statusBefore: ""
+      };
+      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: false });
+      assert.equal(toasts.length, countBefore);
+    } finally {
+      appState.focusDrill = null;
+      sb.showAppToast = toastBackup;
+      appState.profile = profileBackup;
+      Object.assign(appState.settings, settingsBackup);
+    }
+  });
+
   // 3. Rhythmus-Auswertung & Notations-/Akkord-Helfer
   // =====================================================
 };

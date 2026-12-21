@@ -922,10 +922,18 @@ function openDailyRoundSummary(summary) {
   const mascot = document.getElementById("dailyRoundMascot");
   if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("happy", { slot: "dailyRound" });
   const headline = document.getElementById("dailyRoundSummaryHeadline");
-  const personal = DAILY_ROUND_HIGHLIGHTS_ENABLED && summary.kind !== "mix";
-  const lines = summary.kind === "mix" || isProgressHintsEnabled() ? summary.notes : [];
-  const highlight = personal ? lines[0] : "";
-  const details = highlight ? lines.slice(1, 2) : lines;
+  const isMix = summary.kind === "mix";
+  const hintsOn = isProgressHintsEnabled();
+  let highlight = "";
+  let details = [];
+  if (isMix) {
+    highlight = DAILY_ROUND_HIGHLIGHTS_ENABLED && hintsOn ? (summary.highlight || "") : "";
+    details = Array.isArray(summary.notes) ? summary.notes : [];
+  } else {
+    const lines = hintsOn ? (summary.notes || []) : [];
+    highlight = DAILY_ROUND_HIGHLIGHTS_ENABLED ? (lines[0] || "") : "";
+    details = highlight ? lines.slice(1, 2) : lines;
+  }
   const encore = document.getElementById("dailyRoundEncoreBtn");
   if (encore) {
     encore.classList.toggle("hidden", !MUSICAL_ENCORE_ENABLED || !summary.hasEncore);

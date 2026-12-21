@@ -143,4 +143,118 @@ module.exports = (t) => {
       appState.currentView = prevView;
     }
   });
+
+  runTest("Übe-Mix: persönliche Rückmeldungen nach Rangfolge, Überspringen-Schutz & Fortschrittshinweise-Schalter", () => {
+    const profileBackup = JSON.parse(JSON.stringify(appState.profile));
+    const settingsBackup = { ...appState.settings };
+    const prevView = appState.currentView;
+    const origSwitchView = sb.switchView;
+    const origPlaySeq = sb.playSequence;
+    const origOpenSummary = sb.openDailyRoundSummary;
+    const summaries = [];
+    sb.switchView = (v) => { appState.currentView = v; };
+    sb.playSequence = () => {};
+    sb.openDailyRoundSummary = (s) => { summaries.push(s); };
+    try {
+      appState.profile = sb.createDefaultProfile();
+      appState.settings.language = "de";
+
+      // 1. Erst verwechselt (0), dann zweimal auf Anhieb (1, 1) -> persönliches Highlight
+      const mix = sb.sanitizeMixEntry({
+        id: "mix_fb_1",
+        title: "Terzen & Dreiklänge",
+        steps: [{ mode: "interval-chords", level: 1, bpm: 0, limitType: "tasks", limitValue: 3 }]
+      });
+      assert.ok(sb.startPracticeMix(mix, "home"));
+      sb.notePracticeMixSolved({ type: "interval-chords", practiceMixTask: true, reviewScope: "interval-chords", reviewKey: "min", hadWrongAttempt: true });
+      sb.notePracticeMixSolved({ type: "interval-chords", practiceMixTask: true, reviewScope: "interval-chords", reviewKey: "min", hadWrongAttempt: false });
+      sb.notePracticeMixSolved({ type: "interval-chords", practiceMixTask: true, reviewScope: "interval-chords", reviewKey: "min", hadWrongAttempt: false });
+      sb.beforePracticeMixExercise();
+      const s1 = summaries.at(-1);
+      assert.equal(s1.kind, "mix");
+      assert.equal(s1.firstTry, 2);
+      assert.match(s1.highlight, /zweimal auf Anhieb erkannt/);
+
+      // 2. Überspringen unterbricht die Trefferfolge -> kein falsches „zweimal auf Anhieb“-Highlight
+      assert.ok(sb.startPracticeMix(mix, "home"));
+      sb.notePracticeMixSolved({ type: "interval-chords", practiceMixTask: true, reviewScope: "interval-chords", reviewKey: "min", hadWrongAttempt: true });
+      sb.notePracticeMixSkipped({ type: "interval-chords", practiceMixTask: true, reviewScope: "interval-chords", reviewKey: "min" });
+      sb.notePracticeMixSolved({ type: "interval-chords", practiceMixTask: true, reviewScope: "interval-chords", reviewKey: "min", hadWrongAttempt: false });
+      sb.beforePracticeMixExercise();
+      const s2 = summaries.at(-1);
+      assert.equal(s2.highlight, "");
+      assert.equal(s2.firstTry, 1);
+
+      // 3. Ein Abschnitt vollständig auf Anhieb -> Highlight ohne doppeltes „(alles auf Anhieb)“ in der Liste
+      const mixPerfect = sb.sanitizeMixEntry({
+        id: "mix_fb_2",
+        title: "Sauberer Lauf",
+        steps: [{ mode: "interval-melodic", level: 1, bpm: 0, limitType: "tasks", limitValue: 2 }]
+      });
+      assert.ok(sb.startPracticeMix(mixPerfect, "home"));
+      sb.notePracticeMixSolved({ type: "interval-melodic", practiceMixTask: true, reviewScope: "interval-melodic", reviewKey: "M3", hadWrongAttempt: false });
+      sb.notePracticeMixSolved({ type: "interval-melodic", practiceMixTask: true, reviewScope: "interval-melodic", reviewKey: "P5", hadWrongAttempt: false });
+      sb.beforePracticeMixExercise();
+      const s3 = summaries.at(-1);
+      assert.match(s3.highlight, /alle 2 Aufgaben auf Anhieb gelöst/);
+      assert.ok(s3.notes.every(n => !n.includes("alles auf Anhieb")), "Keine doppelte Meldung in der Schrittliste");
+
+      // 4. Neu sichere Stufe (Rang 1) schlägt „alles auf Anhieb“ (Rang 4)
+      const fullBits = (1 << 20) - 1;
+      const day = sb.getLevelStatsDay();
+      appState.profile.levelStats["interval-melodic:1"] = [19, fullBits >> 1, day - 1, 1, 0, 0, 0, 0];
+      assert.ok(sb.startPracticeMix(mixPerfect, "home"));
+      sb.recordPracticeNodeResult(true, "interval-melodic:1");
+      sb.notePracticeMixSolved({ type: "interval-melodic", practiceMixTask: true, reviewScope: "interval-melodic", reviewKey: "M3", hadWrongAttempt: false });
+      sb.notePracticeMixSolved({ type: "interval-melodic", practiceMixTask: true, reviewScope: "interval-melodic", reviewKey: "P5", hadWrongAttempt: false });
+      sb.beforePracticeMixExercise();
+      const s4 = summaries.at(-1);
+      assert.match(s4.highlight, /Sitzt jetzt sicher/);
+
+      // 5. Bestandener Auffrisch-Check im Mix (Rang 2)
+      appState.profile.levelStats["interval-melodic:1"] = [20, fullBits, day - 20, 2, 1, 0, day - 1, 0];
+      assert.ok(sb.startPracticeMix(mixPerfect, "home"));
+      appState.profile.levelStats["interval-melodic:1"] = [23, fullBits, day, 3, 1, 1, day + 35, 0];
+      sb.notePracticeMixSolved({ type: "interval-melodic", practiceMixTask: true, reviewScope: "interval-melodic", reviewKey: "M3", hadWrongAttempt: false });
+      sb.notePracticeMixSolved({ type: "interval-melodic", practiceMixTask: true, reviewScope: "interval-melodic", reviewKey: "P5", hadWrongAttempt: false });
+      sb.beforePracticeMixExercise();
+      const s5 = summaries.at(-1);
+      assert.match(s5.highlight, /Aufgefrischt – sitzt weiter sicher/);
+
+      // 6. openDailyRoundSummary zeigt persönliches Mix-Highlight nur bei aktivierten Fortschrittshinweisen
+      sb.openDailyRoundSummary = origOpenSummary;
+      const headline = createStubElement("p", "dailyRoundSummaryHeadline");
+      const firstTryEl = createStubElement("p", "dailyRoundSummaryFirstTry");
+      const notesEl = createStubElement("ul", "dailyRoundSummaryNotes");
+      const prevGetById = sb.document.getElementById;
+      sb.document.getElementById = (id) => {
+        if (id === "dailyRoundSummaryHeadline") return headline;
+        if (id === "dailyRoundSummaryFirstTry") return firstTryEl;
+        if (id === "dailyRoundSummaryNotes") return notesEl;
+        return prevGetById(id);
+      };
+      try {
+        appState.profile.showProgressHints = true;
+        sb.openDailyRoundSummary(s1);
+        assert.equal(headline.textContent, s1.highlight);
+        assert.match(firstTryEl.textContent, /2 von 3/);
+        assert.ok(notesEl.innerHTML.includes("Aufgaben"));
+
+        appState.profile.showProgressHints = false;
+        sb.openDailyRoundSummary(s1);
+        assert.match(headline.textContent, /Trainierte Klänge: 3/);
+        assert.ok(notesEl.innerHTML.includes("Aufgaben"), "Sachliche Schrittliste bleibt bei ausgeschalteten Hinweisen sichtbar");
+      } finally {
+        sb.document.getElementById = prevGetById;
+      }
+    } finally {
+      if (appState.practiceMix?.active) sb.endPracticeMix({ reason: "replaced" });
+      sb.switchView = origSwitchView;
+      sb.playSequence = origPlaySeq;
+      sb.openDailyRoundSummary = origOpenSummary;
+      Object.assign(appState.settings, settingsBackup);
+      appState.profile = profileBackup;
+      appState.currentView = prevView;
+    }
+  });
 };

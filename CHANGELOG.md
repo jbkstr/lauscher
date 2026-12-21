@@ -6,6 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Added four Jazz Voicings levels with root selection, broken-chord help, same-root comparisons and a listening guide with audio examples.
+- Extended personal completion highlights (newly mastered levels, passed refresh checks, recovered sound streaks and error-free sections) to practice mixes and focus comparison drills, respecting the progress-hints setting across all ten languages without storing extra profile data.
 - Added two balanced sets of twelve major and minor triads for listening comparisons, with scoring based on the original task order and consistent sampled grand piano playback independent of mixer and room settings.
 - Added local profile storage for completed listening comparisons, including a seven-day interval, backup and restore, and undo when replacing a comparison. Older profiles start with no comparison data.
 - Added a listening round that accepts one answer after each chord fades out. Resuming after an interruption replays the unanswered chord.

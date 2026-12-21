@@ -402,6 +402,20 @@
       w.openDailyRoundSummary({ completed: true, done: 12, firstTry: 8, hasEncore: true,
         notes: [w.tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: w.getLocalizedChordDef("min").label })] });
     });
+    modal("daily-round:mix-summary", "modals", "dailyRoundBackdrop", () => {
+      w.openDailyRoundSummary({
+        kind: "mix",
+        mixTitle: w.tr("Mein Mix", "My Mix"),
+        completed: true,
+        done: 8,
+        firstTry: 6,
+        highlight: w.tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: w.getLocalizedChordDef("min").label }),
+        notes: [
+          `${w.tr("Akkorde gleichzeitig", "Block Chords")}: ${w.tf("{done} Aufgaben", "{done} tasks", { done: 4 })}`,
+          `${w.tr("Intervalle nacheinander", "Melodic Intervals")}: ${w.tf("{done} Aufgaben (alles auf Anhieb)", "{done} tasks (all first try)", { done: 4 })}`
+        ]
+      });
+    });
     modal("daily-round:encore", "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
       w.renderMusicalEncore(false);

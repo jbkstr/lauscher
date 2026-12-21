@@ -355,11 +355,21 @@ function startFocusDrill(spot) {
   const labels = getTrickySpotLabels(spot);
   state.settings[cfg.setting] = level;
   state.setMode(cfg.mode);
+  const nodeKey = typeof getPracticeNodeKeyFromSettings === "function" ? getPracticeNodeKeyFromSettings() : "";
+  const statusBefore = nodeKey && typeof getPracticeNodeStatus === "function" ? getPracticeNodeStatus(nodeKey) : "";
   state.focusDrill = {
     scope: spot.scope,
     keys: [...spot.keys],
     remaining: FOCUS_DRILL_TASKS,
-    lastKey: null
+    total: FOCUS_DRILL_TASKS,
+    lastKey: null,
+    solved: 0,
+    firstTry: 0,
+    pairSolved: 0,
+    pairFirstTry: 0,
+    results: {},
+    nodeKey: nodeKey || "",
+    statusBefore: statusBefore || ""
   };
   state.exerciseReturnView = state.currentView === "space" ? "space" : "home";
   switchView("exercise");
@@ -383,6 +393,73 @@ function pickFocusDrillKey(scope, pool, lastKey = null) {
   return key;
 }
 
+/** Überspringen unterbricht die laufende Trefferfolge des betroffenen Klangs im Vergleichs-Drill. */
+function noteFocusDrillSkipped(ex) {
+  const drill = state?.focusDrill;
+  if (!drill || state.exam?.active || !ex || ex.reviewScope !== drill.scope || ex.reviewKey == null) return;
+  const results = drill.results || (drill.results = {});
+  results[String(ex.reviewKey)] = [];
+}
+
+/** Auswertung für den Abschluss eines eigenständigen Vergleichs-Drills (ohne Anzeige-Seiteneffekte). */
+function buildFocusDrillCompletionFeedback(drill) {
+  const fallback = tr("Vergleich geschafft – weiter wie gewohnt.", "Comparison done – back to normal practice.");
+  if (!drill) return fallback;
+  const highlightsOn = typeof DAILY_ROUND_HIGHLIGHTS_ENABLED === "undefined" || DAILY_ROUND_HIGHLIGHTS_ENABLED;
+  if (!highlightsOn || !isProgressHintsEnabled()) return fallback;
+
+  const cfg = getFocusScopeConfig(drill.scope);
+  const labels = getTrickySpotLabels({ scope: drill.scope, keys: drill.keys });
+  const pairText = labels ? getTrickySpotPairText(labels) : "";
+  const exerciseLabel = labels?.exercise || cfg?.exercise?.() || "";
+
+  // 1. Geübte Stufe wechselte in diesem Drill zu „sicher“
+  if (drill.nodeKey && drill.statusBefore !== "mastered"
+      && typeof getPracticeNodeStatus === "function" && getPracticeNodeStatus(drill.nodeKey) === "mastered"
+      && exerciseLabel) {
+    return tf("Sitzt jetzt sicher: {name}", "Now mastered: {name}", { name: exerciseLabel });
+  }
+
+  // 2. Ein Klang (bevorzugt aus dem Ziel-Paar) erst falsch, dann zweimal hintereinander auf Anhieb erkannt
+  const results = drill.results || {};
+  const orderedKeys = [...(Array.isArray(drill.keys) ? drill.keys.map(String) : []),
+    ...Object.keys(results).filter(k => !(Array.isArray(drill.keys) && drill.keys.map(String).includes(k)))];
+  for (const key of orderedKeys) {
+    const seq = results[key];
+    if (!Array.isArray(seq) || !seq.includes(0) || seq.slice(-2).join("") !== "11") continue;
+    let label = "";
+    try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
+    if (label) {
+      return tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label });
+    }
+  }
+
+  // 3. Alle gelösten Aufgaben des Ziel-Paars (bzw. des gesamten Drills) saßen auf Anhieb
+  const pairSolved = Number(drill.pairSolved) || 0;
+  const pairFirstTry = Number(drill.pairFirstTry) || 0;
+  const solved = Number(drill.solved) || 0;
+  const firstTry = Number(drill.firstTry) || 0;
+  if (pairSolved >= 2 && pairFirstTry === pairSolved && pairText) {
+    return tf("{block} · Du hast alle {n} Aufgaben auf Anhieb gelöst.", "{block} · You got all {n} tasks right on the first try.", {
+      block: pairText,
+      n: pairSolved
+    });
+  }
+  if (solved >= 2 && firstTry === solved && (pairText || exerciseLabel)) {
+    return tf("{block} · Du hast alle {n} Aufgaben auf Anhieb gelöst.", "{block} · You got all {n} tasks right on the first try.", {
+      block: pairText || exerciseLabel,
+      n: solved
+    });
+  }
+
+  // 4. Gemischtes Ergebnis im Ziel-Paar mit mindestens einem Ersttreffer: sachlich und konkret
+  if (pairSolved >= 2 && pairFirstTry > 0 && pairText) {
+    return `${tf("Vergleich: {pair}", "Comparison: {pair}", { pair: pairText })} · ${tf("Auf Anhieb richtig: {first} von {done}", "Right on the first try: {first} of {done}", { first: pairFirstTry, done: pairSolved })}`;
+  }
+
+  return fallback;
+}
+
 /** Aufruf aus recordExerciseStreakSuccess() (js/exercise-stage.js): einmal pro gelöster Aufgabe */
 function noteFocusDrillSolved(ex) {
   const drill = state?.focusDrill;
@@ -392,13 +469,26 @@ function noteFocusDrillSolved(ex) {
     cancelFocusDrill();
     return;
   }
+  const firstTry = !ex.hadWrongAttempt;
+  drill.solved = (drill.solved || 0) + 1;
+  if (firstTry) drill.firstTry = (drill.firstTry || 0) + 1;
+  if (ex.reviewKey != null) {
+    const keyStr = String(ex.reviewKey);
+    const results = drill.results || (drill.results = {});
+    const seq = results[keyStr] || (results[keyStr] = []);
+    seq.push(firstTry ? 1 : 0);
+    if (Array.isArray(drill.keys) && drill.keys.map(String).includes(keyStr)) {
+      drill.pairSolved = (drill.pairSolved || 0) + 1;
+      if (firstTry) drill.pairFirstTry = (drill.pairFirstTry || 0) + 1;
+    }
+  }
   drill.remaining -= 1;
   if (drill.remaining > 0) return;
   cancelFocusDrill();
   // Drill als Teil der Tagesrunde: kein eigener Abschluss-Hinweis
   if (drill.silent) return;
   if (typeof showAppToast === "function") {
-    showAppToast(tr("Vergleich geschafft – weiter wie gewohnt.", "Comparison done – back to normal practice."), "success");
+    showAppToast(buildFocusDrillCompletionFeedback(drill), "success", 4600);
   }
 }
 
