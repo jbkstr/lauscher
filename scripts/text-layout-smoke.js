@@ -695,7 +695,16 @@
     return el;
   }
 
+  // Inhalt eines geschlossenen <details> (außer dessen erster <summary>) ist unsichtbar, hat aber Maße
+  function isInClosedDetails(el) {
+    for (let det = el.closest("details"); det; det = det.parentElement?.closest("details")) {
+      if (det !== el && !det.open && !det.querySelector(":scope > summary")?.contains(el)) return true;
+    }
+    return false;
+  }
+
   function isVisible(ctx, el) {
+    if (isInClosedDetails(el)) return false;
     const r = el.getBoundingClientRect();
     if (r.width <= 2 || r.height <= 2) return false; // auch visually-hidden (1×1 px)
     const cs = ctx.style(el);
@@ -1415,6 +1424,10 @@
     ["punct-start~pill", '<div style="width:150px">Ketten wie (<span style="display:inline-block;padding:0 4px;background:#eee">ii – V – I</span>) wandern weiter</div>'],
     ["ok-inline-object", '<div style="width:220px">Ketten wie (<span style="display:inline-block;padding:0 4px;background:#eee">ii – V – I</span>) wandern weiter</div>'],
     ["ok-wrap-text", '<p style="width:120px">Ein normaler Absatz mit mehreren Wörtern umbricht ganz normal.</p>'],
+    // Zugeklappter Inhalt behält in Chromium seine Maße, obwohl ihn niemand sieht
+    ["ok-details-closed", '<details><summary>Antwort zeigen</summary><div style="height:9px;overflow:hidden;font-size:16px;line-height:1">Oben</div></details>'],
+    ["clip-y~details-open", '<details open><summary>Antwort zeigen</summary><div style="height:9px;overflow:hidden;font-size:16px;line-height:1">Oben</div></details>'],
+    ["clip-y~summary", '<details><summary style="height:9px;overflow:hidden;font-size:16px;line-height:1">Oben</summary><p>Zugeklappter Text</p></details>'],
     // Türkisch stellt das Prozentzeichen vor die Zahl – „%80“ am Zeilenanfang ist korrekt
     ["ok-prefix-percent", '<div style="width:200px">Sınav<br>%80 ile geçilir</div>']
   ];
@@ -1501,6 +1514,10 @@
                 await runExerciseScreen(w, screen, meta, opts, record);
               } else {
                 const roots = await screen.open();
+                // Lizenztexte und Musterantwort aufgeklappt messen, sonst bliebe ihr Text ungeprüft
+                if (["legal", "paths"].includes(screen.group)) {
+                  roots.forEach((r) => r.querySelectorAll("details").forEach((det) => { det.open = true; }));
+                }
                 await sleep(opts.settleMs);
                 try { await w.document.fonts.ready; } catch (e) { /* egal */ }
                 if (!roots.length || !roots.some((r) => isVisible(makeCtx(w), r))) {
