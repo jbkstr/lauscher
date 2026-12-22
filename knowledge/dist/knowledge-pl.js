@@ -2461,7 +2461,7 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
 
         <div class="k-meta-box">
           <div><strong>Tak może to wyglądać w jednej sesji:</strong></div>
-          <div>Zadanie 4: słyszysz sekstę małą jako wielką. ✗</div>
+          <div>Zadanie 4: słyszysz sekstę małą jako wielką. ✗</div>
           <div>Zadanie 7: seksta mała wraca – tym razem dobrze. ✓</div>
           <div>Zadanie 8: dla porównania raz brzmi seksta wielka.</div>
           <div>Zadanie 14: jeszcze raz seksta mała – znowu dobrze. ✓ Opanowane!</div>

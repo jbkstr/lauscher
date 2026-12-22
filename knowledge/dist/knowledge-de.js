@@ -1101,7 +1101,7 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
 
         <div class="k-meta-box">
           <div><strong>So kann das in einer Übungsrunde aussehen:</strong></div>
-          <div>Aufgabe 4: Die kleine Sexte hältst du für eine große. ✗</div>
+          <div>Aufgabe 4: Die kleine Sexte hältst du für eine große. ✗</div>
           <div>Aufgabe 7: Die kleine Sexte kommt wieder – diesmal richtig. ✓</div>
           <div>Aufgabe 8: Zum Vergleich erklingt einmal die große Sexte.</div>
           <div>Aufgabe 14: Noch einmal die kleine Sexte – wieder richtig. ✓ Gelernt!</div>
