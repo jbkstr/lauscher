@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.58.0-beta-b77-b5d2c8c3c5dd";
+const CACHE_NAME = "lauscher-0.58.0-beta-b77-7c07ef29f1d9";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -145,14 +145,14 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=31b94935c7c6",
   "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=091d3fac8856",
   "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=e6471e781d32",
-  "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=10c5469f5640",
-  "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=178580fdb7e9",
-  "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=27f0d2652d4c",
-  "./knowledge/dist/knowledge-pl.js": "./knowledge/dist/knowledge-pl.js?h=45cb8a47b07a",
-  "./knowledge/dist/knowledge-tr.js": "./knowledge/dist/knowledge-tr.js?h=61a25fb52e00",
-  "./knowledge/dist/knowledge-uk.js": "./knowledge/dist/knowledge-uk.js?h=e56ae85186b2",
-  "./knowledge/dist/knowledge-ur.js": "./knowledge/dist/knowledge-ur.js?h=d74b65bd693c",
-  "./knowledge/dist/knowledge-ar.js": "./knowledge/dist/knowledge-ar.js?h=810a23b6126d",
+  "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=d737a3860e06",
+  "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=3fa985710d03",
+  "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=0d9f402ec4d6",
+  "./knowledge/dist/knowledge-pl.js": "./knowledge/dist/knowledge-pl.js?h=0a6d04a0d0cf",
+  "./knowledge/dist/knowledge-tr.js": "./knowledge/dist/knowledge-tr.js?h=8a93e52f8917",
+  "./knowledge/dist/knowledge-uk.js": "./knowledge/dist/knowledge-uk.js?h=89077d22a23d",
+  "./knowledge/dist/knowledge-ur.js": "./knowledge/dist/knowledge-ur.js?h=6b7857fdeaf6",
+  "./knowledge/dist/knowledge-ar.js": "./knowledge/dist/knowledge-ar.js?h=35818033db1f",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
   "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",

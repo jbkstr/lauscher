@@ -7,7 +7,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - Added an "Enharmonics" knowledge article in all ten languages on note spelling, listening examples with one key in two contexts, enharmonic keys and the difference in just intonation.
 - Added AABA song form and a playable miniature sonata movement (exposition, development, recapitulation) to the "Musical Form" article, so the secondary theme can be heard first in G major and then in C major, in all ten languages.
-- Added five more playable forms to the "Musical Form" article: the sentence as a counterpart to the period, strophic and through-composed songs, bar form, and a twelve-bar blues that highlights the current chord.
+- Added five more playable forms to the "Musical Form" article: the sentence as a counterpart to the period, strophic and through-composed songs, bar form, and a twelve-bar blues that highlights the current chord, in all ten languages.
 
 **Improved**
 - Replaced the system select in the "Reset progress" window with the app's own dropdown for choosing a single level, including keyboard control; Escape and Back close the open list first.
