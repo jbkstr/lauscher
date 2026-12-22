@@ -72,7 +72,8 @@ def run(client, exercise, options, timeout, self_test=False):
         const {status, done, total, summary, fatal, plan, failures, findings, selfTest, results} = """ + report + """;
         return {status, done, total, summary, fatal, plan, selfTest,
             issues: failures || findings, consoleErrors: window.auditErrors,
-            skippedWrong: results?.filter(r => !r.afterWrong).length};
+            skippedWrong: results?.filter(r => !r.afterWrong).length,
+            skippedRight: results?.filter(r => !r.afterRight).length};
     })()""")
 
 
@@ -87,6 +88,8 @@ def evaluate(report, options, exercise, self_test=False):
         missing = set(options.get("modes", [])) - actual
         if report.get("skippedWrong"):
             print(f"Hinweis: Falschantwort bei {report['skippedWrong']} Fällen übersprungen.")
+        if report.get("skippedRight"):
+            print(f"Hinweis: Richtige Antwort bei {report['skippedRight']} Fällen übersprungen.")
     else:
         missing = {s for s in options.get("screens", [])
                    if not any(item.startswith(s) for item in plan.get("screens", []))}

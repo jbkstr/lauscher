@@ -437,7 +437,7 @@ class AppState {
         ? `${tr("Kadenzen", "Cadences")}${minorTag} • ${diffText} • ${posShort}`
         : `${posShort} • ${diffText}${minorTag}`;
     }
-    if (isAuralMode(this.settings.mode) || isPhraseListeningMode(this.settings.mode) || this.settings.mode === "jazz-voicings" || this.settings.mode === "jazz-progressions" || this.settings.mode === "jazz-phrases" || this.settings.mode === "cadence-dictation") {
+    if (isAuralMode(this.settings.mode) || isPhraseListeningMode(this.settings.mode) || this.settings.mode === "jazz-voicings" || this.settings.mode === "jazz-progressions" || this.settings.mode === "jazz-phrases" || this.settings.mode === "cadence-dictation" || this.settings.mode === "voice-listening") {
       return getLocalizedMixModeLabel(this.settings.mode) + " · " + tf("Stufe {lvl}", "Level {lvl}", { lvl: getExerciseModeCurrentLevel(this.settings.mode, this.settings) });
     }
     if (this.settings.mode === "melody") {

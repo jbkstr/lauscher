@@ -2447,13 +2447,14 @@ html.is-pinch-zoomed .view-container {
     display: none;
   }
 
-  /* Wenn Lauschebär im Querformat rechts im Eingabemodul sitzt, nutzt die linke Bühne die volle Breite */
-  :where(#viewExercise) > .stage-wrapper .central-stage.has-detached-mascot .stage-sub {
+  /* Wenn Lauschebär im Querformat rechts im Eingabemodul sitzt, nutzt die linke Bühne die volle Breite
+     (ohne :where(), sonst gewinnt der Sticker-Rand aus exercise-stage.css) */
+  #viewExercise > .stage-wrapper #centralStageCard.has-detached-mascot .stage-sub {
     padding-inline: 2.15rem;
   }
 
-  :where(#viewExercise) > .stage-wrapper .central-stage.has-detached-mascot .stage-main,
-  :where(#viewExercise) > .stage-wrapper .central-stage.has-detached-mascot .stage-desc {
+  #viewExercise > .stage-wrapper #centralStageCard.has-detached-mascot .stage-main,
+  #viewExercise > .stage-wrapper #centralStageCard.has-detached-mascot .stage-desc {
     padding-inline: 0.35rem;
   }
 
@@ -2575,6 +2576,15 @@ html.is-pinch-zoomed .view-container {
     --stage-sticker-edge-w: 1.4px;
     width: 34px;
     height: 34px;
+  }
+
+  /* Notreserve mit Abstandshilfe: Eine dreizeilige Frage (fr, uk) braucht den Platz des Eck-Begleiters */
+  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.has-interval-help) .tonic-ref-row:has(.stage-mascot.is-landscape-docked) {
+    min-height: 0;
+  }
+
+  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.has-interval-help) .tonic-ref-row .stage-mascot.is-landscape-docked {
+    display: none;
   }
 
   :where(#viewExercise) > .bottom-dock .degree-distance-sub {
@@ -4163,6 +4173,23 @@ html.is-pinch-zoomed .view-container {
   margin-top: 0;
 }
 
+/* Drei Reihen mit Abstandshilfe (Bordun, 375×548 nach falscher Antwort): Zeilen enger, damit die Bühne reicht */
+#viewExercise.fit-3.fit-4 .degree-btn.has-interval-help .degree-roman {
+  line-height: 1.02;
+}
+
+#viewExercise.fit-3.fit-4 .degree-btn.has-interval-help .degree-label {
+  line-height: 1.1;
+}
+
+#viewExercise.fit-3.fit-4 .degree-btn.has-interval-help .degree-distance-sub {
+  line-height: 1.05;
+}
+
+#viewExercise.fit-3.fit-4 .degrees-grid.grid-intervals:has(.has-interval-help) {
+  gap: 0.2rem;
+}
+
 #viewExercise.fit-3.fit-4 .degree-distance-bar,
 #viewExercise.fit-3.fit-4 .degree-hint-sub.is-meter-count {
   display: none;
@@ -5282,6 +5309,24 @@ html.is-pinch-zoomed .view-container {
   padding: 0.4rem 0.9rem;
 }
 
+/* Nach der Lösung kommt „Vollmix / Solo“ dazu: einzeilig, und der erledigte Prüfknopf macht Platz
+   (667×300 lief sonst bis 45 px über, in fr/it brachen beide Knöpfe um) */
+#viewExercise.fit-3.fit-4 .ss-reveal-compare {
+  width: 100%;
+}
+
+#viewExercise.fit-3.fit-4 .ss-compare-btn {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#viewExercise.fit-3.fit-4 .ss-reveal-compare ~ .ss-submit-btn,
+#viewExercise.fit-3.fit-4 .ss-reveal-compare ~ .ss-slider-panel > .ss-submit-btn {
+  display: none;
+}
+
 /* Fallback für ältere Browser ohne CSS-Container-Queries (z. B. iOS 15):
    Verdichtet die Bühne über die .fit-*-Stufen von fitExerciseLayout(). */
 :root.no-container-queries #viewExercise.fit-1 .central-stage:not(.is-sing-match):not(.is-soundstage),
@@ -5316,6 +5361,9 @@ html.is-pinch-zoomed .view-container {
 }
 :root.no-container-queries #viewExercise.fit-3.fit-4 .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
   display: none;
+}
+:root.no-container-queries #viewExercise.fit-3.fit-4 .central-stage:not(.is-sing-match):not(.is-soundstage) > .stage-main {
+  font-size: 1.25rem;
 }
 
 /* ==========================================

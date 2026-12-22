@@ -43,6 +43,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - A damaged stored profile is no longer replaced by an empty one. Everything still readable is kept, and the original stays on the device as a copy that can be saved, restored or deleted under Account.
 - Fixed exercises getting stuck when the correct answer was given while the sound of the task was still loading.
 - Fixed key names in Arabic and Urdu showing the sharp or flat on the wrong side of the note letter.
+- "Hear voices" now shows its own name in the exercise header instead of "Intervals", and the Grand Staff and Chord Reading exercises show their real level names in practice mixes, saved exercises, homework and learning paths. "Soundstage & Panorama" is no longer listed under its German name in the other nine languages.
+- The streak of correct answers now starts over when you switch between tapping by ear and tapping from notation, and when you change the level in the rhythm tapping, production, mode, singing and MIDI exercises and in "Hear voices", as it already did everywhere else.
+- The piano keyboard of the previous exercise no longer stays below "Free melody dictation".
+- Exercises no longer scroll on small phones in landscape: after solving levels 3 and 4 of Soundstage & Panorama, with the keys or frets help and long questions, and in "Hear voices", where voice names also overlapped the clef. The automatic sing-along introduction shows its buttons there again, and stage texts use the full width.
 
 ## 0.58.0-beta (Build 77) – 2026-12-21
 

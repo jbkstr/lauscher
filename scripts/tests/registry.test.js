@@ -77,4 +77,82 @@ module.exports = (t) => {
   });
 
   // =====================================================
+  // Je Übung und Stufe einmal einstellen und prüfen: So fällt auf, wenn eine Funktion eine Übung nicht kennt
+  // und still auf die Intervalle oder eine nicht vorhandene Einstellung zurückfällt.
+  function eachModeLevel(state, visit) {
+    for (const [mode, spec] of Object.entries(getLex("EXERCISE_MODE_REGISTRY"))) {
+      for (const level of spec.levels) {
+        state.settings.mode = mode;
+        if (spec.levelSettingKey) state.settings[spec.levelSettingKey] = level;
+        visit(mode, level, spec);
+      }
+    }
+  }
+
+  t.test("Kopfzeile: jede Übung nennt sich selbst und jede Stufe anders", (ctx) => {
+    const state = ctx.resetAppState();
+    const seen = new Map();
+    eachModeLevel(state, (mode, level, spec) => {
+      for (const long of [true, false]) {
+        const text = state.getModeSummaryText(long);
+        assert.ok(text && !/undefined|null|NaN/.test(text), `${mode} ${level}: „${text}“`);
+        if (long && spec.category !== "interval") assert.ok(!text.startsWith("Intervalle •"), `${mode} ${level} heißt „${text}“`);
+        const key = `${mode}|${long}|${text}`;
+        assert.ok(!seen.has(key), `${mode}: Stufen ${seen.get(key)} und ${level} heißen beide „${text}“`);
+        seen.set(key, level);
+      }
+    });
+    state.settings.mode = "voice-listening";
+    state.settings.voiceListeningLevel = 3;
+    assert.equal(state.getModeSummaryText(false), "Stimmen heraushören · Stufe 3");
+  });
+
+  t.test("Stufennamen in Mixen, Hausaufgaben und Lernpfaden stimmen mit denen im Fortschritt überein", (ctx) => {
+    const state = ctx.resetAppState();
+    eachModeLevel(state, (mode, level) => {
+      if (mode === "melody" || sb.isCadenceMode(mode)) return; // eigene Zusätze (Tonart, Zufallstakt)
+      const nodeKey = sb.getPracticeNodeKeyFromSettings(state.settings);
+      if (nodeKey) assert.equal(sb.getLevelDisplayForMix(mode, level), sb.describePracticeNode(nodeKey).level, `${mode} ${level}`);
+    });
+    assert.equal(sb.getLevelDisplayForMix("notation-grand", 4), "Stufe 4 (Akkorde • Beide Hände)");
+    assert.equal(sb.getLevelDisplayForMix("notation-chords", 3), "Stufe 3 (Umkehrungen)");
+    assert.equal(sb.getLevelDisplayForMix("notation-treble", 3), "Stufe 3 (±3 Hilfslinien)");
+  });
+
+  t.test("Übungsnamen in Mixen sind in allen zehn Sprachen übersetzt", () => {
+    const tables = getLex("LOCALIZED_TABLES_BY_LANG");
+    const missing = [];
+    for (const lang of getLex("VALID_LANGUAGES").filter(code => code !== "de")) {
+      for (const mode of Object.keys(getLex("MIX_MODE_CATALOG"))) {
+        if (!tables[lang]?.mixModes?.[mode]) missing.push(`${lang}: ${mode}`);
+      }
+    }
+    assert.deepEqual(missing, []);
+  });
+
+  t.test("Serie: gilt in jeder Übung nur für die eingestellte Stufe, beim Tippen getrennt nach Gehör und Noten", (ctx) => {
+    const state = ctx.resetAppState();
+    const seen = new Map();
+    eachModeLevel(state, (mode, level) => {
+      const key = sb.getExerciseStreakScopeKey();
+      assert.ok(key.startsWith(mode) && !/undefined|null|NaN/.test(key), `${mode} ${level}: ${key}`);
+      assert.ok(!seen.has(key), `${mode} ${level} teilt sich die Serie mit ${seen.get(key)}`);
+      seen.set(key, `${mode} ${level}`);
+    });
+
+    state.settings.mode = "rhythm-tap";
+    const countAfter = (change) => {
+      sb.syncExerciseStreakScope();
+      state.streakState.count = 4;
+      change();
+      sb.syncExerciseStreakScope();
+      return state.streakState.count;
+    };
+    state.setRhythmLevel("rhythm-tap", 2, false);
+    assert.equal(countAfter(() => {}), 4, "gleiche Übung: Serie läuft weiter");
+    assert.equal(countAfter(() => state.setRhythmLevel("rhythm-tap", 2, true)), 0, "vom Gehör zu den Noten");
+    assert.equal(countAfter(() => state.setRhythmLevel("rhythm-tap", 3, true)), 0, "nächste Stufe");
+  });
+
+  // =====================================================
 };

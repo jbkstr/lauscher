@@ -528,15 +528,13 @@ function renderStageStreakUI() {
   }
 }
 
+// Die Serie gilt je Übung und Stufe. Neue Übungen brauchen hier nichts, solange nur die Stufe zählt.
 function getExerciseStreakScopeKey() {
   const s = state?.settings;
   if (!s) return "";
   const mode = String(s.mode || "cadence");
   if (mode === "cadence" || mode === "cadence-minor") {
     return `${mode}:${s.difficulty}:${s.cadencePos}`;
-  }
-  if (mode === "cadence-endings" || mode === "cadence-endings-minor") {
-    return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
   }
   if (mode === "solfege") {
     if (String(s.solfegeDifficulty) === "17") {
@@ -547,38 +545,21 @@ function getExerciseStreakScopeKey() {
   if (mode === "melody") {
     return `melody:${s.melodyStyle}:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}`;
   }
+  const level = getExerciseModeCurrentLevel(mode, s);
   if (mode === "rhythm-tap") {
-    return `rhythm-tap:${s.rhythmDifficulty}:${s.rhythmTapRead ? "read" : "ear"}`;
-  }
-  if (mode.startsWith("rhythm-")) {
-    return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
-  }
-  if (mode.startsWith("prod-")) {
-    return `${mode}:${s.prodDifficulty}`;
+    return `rhythm-tap:${level}:${s.rhythmTapReadMode ? "read" : "ear"}`;
   }
   const registeredStreakScope = getExerciseModeHandler(mode, "streakScope");
   if (typeof registeredStreakScope === "function") {
     return registeredStreakScope(mode, s);
   }
-  if (mode.startsWith("modes-")) {
-    return `${mode}:${s.modesDifficulty}`;
-  }
-  if (isPhraseListeningMode(mode) || mode.startsWith("notation-")) {
-    return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
-  }
-  if (mode === "chord-inversions" || mode === "chord-type-inversion") {
-    return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
-  }
-  if (mode === "interval-chords" || mode === "chord-arp-up" || mode === "chord-arp-down") {
-    return `${mode}:${s.chordDifficulty}`;
-  }
   if (mode === "interval-custom") {
     return `interval-custom:${s.intervalCustomScale}:${s.intervalCustomPlayMode || "melodic"}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
   }
   if (mode === "interval-melodic" || mode === "interval-melodic-down") {
-    return `${mode}:${s.intervalDifficulty}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
+    return `${mode}:${level}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
   }
-  return `${mode}:${s.intervalDifficulty}`;
+  return `${mode}:${level}`;
 }
 
 function resetExerciseStreakState(scopeKey = null) {

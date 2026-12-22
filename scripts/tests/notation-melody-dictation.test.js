@@ -338,6 +338,28 @@ module.exports = t => {
     assert.equal(st.practiceMix, null);
   });
 
+  t.test("Freies Melodiediktat: Die Klaviatur der vorigen Notenübung bleibt nicht stehen, auch nicht mit MIDI-Keyboard", ctx => {
+    const st = setup(ctx);
+    const dom = ctx.dom();
+    const keyboard = dom.el("solfegeKeyboardWrap").classList;
+    const midiBar = dom.el("notationMidiBar").classList;
+    st.notationMidiKbExpanded = true;
+    // renderUI blendet die Klaviatur aus oder ein, danach gleicht diese Funktion sie mit dem MIDI-Gerät ab
+    const syncAfterRender = (level, name) => {
+      st.setNotationLevel(name, level, "none");
+      sb.generateExercise();
+      keyboard.toggle("hidden", !sb.usesNotationKeyboard(st.currentExercise));
+      sb.syncNotationMidiKeyboardVisibility(st.currentExercise);
+      return [keyboard.contains("hidden"), midiBar.contains("hidden")];
+    };
+    for (const connected of [false, true]) {
+      sb.isMidiConnected = () => connected;
+      assert.deepEqual(syncAfterRender(5, "notation-grand"), [false, !connected], "Doppelsystem wird auf der Klaviatur beantwortet");
+      assert.deepEqual(syncAfterRender(6, mode), [true, true], "das Diktat hat keine Klaviatur");
+      assert.deepEqual(syncAfterRender(3, "notation-chords"), [true, true], "Akkorde lesen hat Kacheln");
+    }
+  });
+
   t.test("Freies Melodiediktat: planRhythmBars-Wiedergabe, gebundene Töne, Einzeltakt, Tonika & Audio-Abbruch", async ctx => {
     const st = setup(ctx, 3, "none");
     const clock = ctx.useFakeTimers();

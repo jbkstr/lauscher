@@ -565,6 +565,17 @@ registerColocatedTables({
       tr: "Prodüksiyon • Pembe Gürültü EQ",
       ar: "الإنتاج • موازن الضوضاء الوردية EQ"
     },
+    "prod-soundstage": {
+      en: "Soundstage & Panorama",
+      fr: "Image stéréo & Panorama",
+      es: "Imagen estéreo y Panorama",
+      it: "Immagine stereo e Panorama",
+      pl: "Scena stereo i Panorama",
+      uk: "Стереопанорама",
+      ur: "ساؤنڈ اسٹیج اور پینوراما",
+      tr: "Ses Sahnesi ve Panorama",
+      ar: "المجال الستيريو والبانوراما"
+    },
     "modes-scale": {
       en: "Modes • Scale Recognition",
       fr: "Modes • Reconnaître la gamme",

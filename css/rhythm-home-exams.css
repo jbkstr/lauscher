@@ -2372,6 +2372,15 @@
   display: none;
 }
 
+/* Flaches Querformat: breiter als die schmale linke Spalte, sonst liegen „Summ-Pause“ und „Verstanden“
+   unter dem Rand */
+@media (orientation: landscape) and (max-height: 540px) {
+  #exerciseModuleCard > .sing-along-hint {
+    inset-inline-end: auto;
+    width: min(420px, calc(100vw - 2.4rem));
+  }
+}
+
 .sing-along-icon {
   flex: 0 0 auto;
   width: 34px;
