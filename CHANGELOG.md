@@ -13,6 +13,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - Fixed small text layout issues in exercises on narrow phones: the cadence ending "… → V" no longer wraps in Urdu, Arabic interval names in Sing Intervals are no longer clipped, and accented mode names such as "Éolien" stay inside their tiles.
+- Notices with a button (such as "Undo") keep their text inside the rounded shape when it runs over several lines, and in Arabic and Urdu.
 - The binary form example in the "Musical Form" article now closes on the tonic instead of ending on an open dominant.
 - Fixed overlapping buttons below the staff in Jazz Phrases on narrow phones: the "Isolate melody" button no longer covers the bar buttons, and the buttons shown after solving stay within the row.
 - Singing exercises now also close the microphone when a round is cancelled while listening or while the microphone is starting (45 seconds without a new round), and immediately on every platform when the tab or app goes to the background.
