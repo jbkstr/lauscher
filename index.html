@@ -3089,6 +3089,13 @@
                 </div>
                 <button type="button" id="autoNextSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="autoNextSwitchLabel" data-auto-next-switch="1"></button>
               </div>
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="answerSoundSwitchLabel" data-i18n="settings.answerSoundShort">Klang bei richtiger Antwort</b>
+                  <span data-i18n="settings.answerSoundHint">Intervalle klingen in ihrem Akkord nach, beim Notenlesen ertönt die Note.</span>
+                </div>
+                <button type="button" id="answerSoundSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="answerSoundSwitchLabel" data-answer-sound-switch="1"></button>
+              </div>
               <div id="exerciseHapticsRow" class="settings-row settings-switch-row hidden">
                 <div class="settings-row-txt">
                   <b id="exerciseHapticsLabel" data-i18n="settings.exerciseHaptics">Vibration beim Üben</b>
@@ -4666,6 +4673,7 @@
   <script src="js/exercise-stage.js"></script>
   <script src="js/exercise-notation.js"></script>
   <script src="js/playback.js"></script>
+  <script src="js/musical-moments.js"></script>
   <script src="js/tutorial-recipes.js"></script>
   <script src="js/notation-melody-entry.js"></script>
   <script src="js/notation-rhythm-entry.js"></script>

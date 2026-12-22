@@ -627,6 +627,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Transport-Steuerung in der Übung
+  initSuccessEcho();
   syncAnswerSoundToggleUI();
   document.getElementById("answerSoundToggleBtn")?.addEventListener("click", () => {
     if (state.exam?.active || !isNotationStaffMode(state.currentExercise?.type)) return;
@@ -675,6 +676,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       return;
     }
+    if (skipSuccessEcho({ guard: false })) return;
     if (isNotationMode(state.settings.mode) && !isNotationTheoryMode(state.settings.mode)) {
       skipNotationNote();
       return;
@@ -1692,6 +1694,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-auto-next-switch]").forEach(btn => {
     btn.addEventListener("click", () => {
       setAutoNextPreference(state.settings.autoNextAfterCorrect === false ? "on" : "off");
+    });
+  });
+  document.querySelectorAll("[data-answer-sound-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setPlayCorrectAnswerAudioPreference(!shouldPlayCorrectAnswerAudio());
     });
   });
 

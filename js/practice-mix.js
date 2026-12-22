@@ -437,6 +437,8 @@ function tickPracticeMix() {
 
     const isLastStep = r.stepIdx >= r.steps.length - 1;
     const ex = state.currentExercise;
+    // Klingt die Antwort gerade nach, geht es gleich von selbst weiter
+    if (isSuccessEchoActive()) return;
     // Falls die aktuelle Aufgabe schon gelöst ist und nichts mehr spielt, direkt weitergehen
     if (ex && ex.isSolved && !state.isPlaying) {
       if (isLastStep) {

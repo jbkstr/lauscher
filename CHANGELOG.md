@@ -8,11 +8,13 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Added an "Enharmonics" knowledge article in all ten languages on note spelling, listening examples with one key in two contexts, enharmonic keys and the difference in just intonation.
 - Added AABA song form and a playable miniature sonata movement (exposition, development, recapitulation) to the "Musical Form" article, so the secondary theme can be heard first in G major and then in C major, in all ten languages.
 - Added five more playable forms to the "Musical Form" article: the sentence as a counterpart to the period, strophic and through-composed songs, bar form, and a twelve-bar blues that highlights the current chord, in all ten languages.
+- Correct answers in the four interval exercises now ring on: both notes sound once more and settle into the chord they belong to, with its key named on the stage, a little fuller from three correct answers in a row. Six ways of playing it take turns, and once an interval is familiar it also rings on in a second key, such as C–E in C major or A minor. The next task follows after a moment of silence, about a second later than before; tapping the stage, the answer or "Next" continues at once. Exams and Listen Only are unchanged. The new "Sound on correct answers" switch in the settings also controls the note sound in note reading.
 
 **Improved**
 - Replaced the system select in the "Reset progress" window with the app's own dropdown for choosing a single level, including keyboard control; Escape and Back close the open list first.
 - Keyboard focus is now clearly visible on all on-screen piano keys, on the exam setup dropdowns, on the instrument list of the Tuner, in the Circle of Fifths and in the Nashville Number System diagram.
 - Exams are easier to follow with a screen reader: every new question is read out with its number, immediate feedback names your choice and the solution, the replay limit is announced, and the result page starts with the score. Keyboard focus moves to the new question unless it is already on a control you are using.
+- Two-line texts on the exercise stage now break evenly instead of leaving a single word on the last line.
 
 **Fixed**
 - Fixed unreadable buttons in Two-Voice Dictation: filled bars, voices marked as wrong and used voice hints now have clearly legible labels in every theme, as do the button for opening the mixer (also in Jazz Phrases) and the key-signature count in free melody dictation after a wrong answer.
@@ -33,6 +35,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Exercise introductions no longer start again after many different exercises have been tried: Lauscher now remembers all of them instead of the first 32.
 - Homework links now apply the "Melodic + harmonic" interval option that the start card already showed. Links use the same start path as saved exercises and practice mixes.
 - A damaged stored profile is no longer replaced by an empty one. Everything still readable is kept, and the original stays on the device as a copy that can be saved, restored or deleted under Account.
+- Fixed exercises getting stuck when the correct answer was given while the sound of the task was still loading.
+- Fixed key names in Arabic and Urdu showing the sharp or flat on the wrong side of the note letter.
 
 ## 0.58.0-beta (Build 77) – 2026-12-21
 

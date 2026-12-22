@@ -32,7 +32,10 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     handleExamChoiceAnswer(ex, selectedKey, btnElement);
     return;
   }
-  if (ex.isSolved) return;
+  if (ex.isSolved) {
+    skipSuccessEcho();
+    return;
+  }
 
   const isListenOnly = Boolean(options.fromListenOnly && state.listenOnly?.active);
   const listenOnlyToken = isListenOnly ? state.listenOnly.token : null;
@@ -53,6 +56,8 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     }
     // Wenn Auto-Weiter, Loop oder Nur-Hören aktiv ist, nach richtiger Antwort automatisch nächste Abfrage starten
     const shouldAutoContinue = isListenOnly || state.settings.autoNextAfterCorrect || state.settings.loop;
+    // Lädt der Klang der Aufgabe noch, darf er nach der Antwort nicht verspätet starten (er bräche das Weiterschalten ab)
+    ++_playRequestGen;
     audioEngine.stopPlayback();
     state.isPlaying = false;
     updatePlayButtonUI(false);
@@ -77,7 +82,10 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     const intervalRevealDesc = !hintRevealDesc && (typeof formatIntervalRevealDescription === "function")
       ? formatIntervalRevealDescription(ex)
       : "";
-    document.getElementById("stageFunctionText").textContent = hintRevealDesc || intervalRevealDesc || ex.targetItem.label;
+    const revealText = hintRevealDesc || intervalRevealDesc || ex.targetItem.label;
+    const successEcho = isListenOnly ? null : prepareSuccessEcho(ex, streakRes.count);
+    // Heimat-Tonart der klingenden Antwort nur, wo sonst bloß der Name stünde (die Abstandshilfe hat ihren eigenen Text)
+    document.getElementById("stageFunctionText").textContent = (revealText === ex.targetItem.label && successEcho?.caption) || revealText;
     const showedIntervalVisual = (typeof renderStageIntervalVisual === "function" && renderStageIntervalVisual(ex, { mode: "reveal" }))
       || (typeof renderStageChordVisual === "function" && renderStageChordVisual(ex, { mode: "reveal" }));
     if (!isListenOnly && typeof onExerciseSolvedForScaffold === "function") {
@@ -221,7 +229,8 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     } else if (isListenOnly) {
       scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
     } else {
-      scheduleSimpleRevealAdvance(audioEngine.playbackId, showedIntervalVisual ? 1850 : answerDelayMs);
+      const echoMs = successEcho ? playSuccessEcho(ex, successEcho, advanceToNextExercise) : 0;
+      scheduleSimpleRevealAdvance(audioEngine.playbackId, Math.max(showedIntervalVisual ? 1850 : answerDelayMs, echoMs));
     }
 
   } else {
