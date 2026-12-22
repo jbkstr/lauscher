@@ -6221,16 +6221,16 @@ registerColocatedStatic({
     ar: "صوت عند الإجابة الصحيحة"
   },
   "settings.answerSoundHint": {
-    de: "Intervalle klingen in ihrem Akkord nach, beim Notenlesen ertönt die Note.",
-    en: "Intervals ring on in their chord; in note reading you hear the note.",
-    fr: "Les intervalles résonnent dans leur accord ; en lecture de notes, on entend la note.",
-    es: "Los intervalos siguen sonando en su acorde; al leer notas, suena la nota.",
-    it: "Gli intervalli risuonano nel loro accordo; nella lettura delle note si sente la nota.",
-    pl: "Interwały wybrzmiewają w swoim akordzie, a podczas czytania nut słychać dźwięk nuty.",
-    uk: "Інтервали відлунюють у своєму акорді, а під час читання нот звучить нота.",
-    ur: "انٹرولز اپنے کارڈ میں گونجتے ہیں، اور نوٹ پڑھتے وقت نوٹ سنائی دیتا ہے۔",
-    tr: "Aralıklar kendi akorları içinde tınlar, nota okurken de notanın sesi duyulur.",
-    ar: "ترنّ المسافات داخل تآلفها، وعند قراءة النوتة تُسمع النغمة."
+    de: "Intervalle, Kadenzen und Modi klingen kurz nach, beim Notenlesen ertönt die Note.",
+    en: "Intervals, cadences and modes ring on briefly; in note reading you hear the note.",
+    fr: "Intervalles, cadences et modes résonnent encore un instant ; en lecture de notes, on entend la note.",
+    es: "Intervalos, cadencias y modos siguen sonando un momento; al leer notas, suena la nota.",
+    it: "Intervalli, cadenze e modi risuonano ancora un attimo; nella lettura delle note si sente la nota.",
+    pl: "Interwały, kadencje i modusy wybrzmiewają jeszcze przez chwilę, a podczas czytania nut słychać dźwięk nuty.",
+    uk: "Інтервали, каданси та лади відлунюють ще мить, а під час читання нот звучить нота.",
+    ur: "انٹرولز، کیڈینسز اور موڈز تھوڑی دیر گونجتے رہتے ہیں، اور نوٹ پڑھتے وقت نوٹ سنائی دیتا ہے۔",
+    tr: "Aralıklar, kadanslar ve modlar kısa bir süre daha tınlar, nota okurken de notanın sesi duyulur.",
+    ar: "يستمر رنين المسافات والقفلات والأنماط لحظة قصيرة، وعند قراءة النوتة تُسمع النغمة."
   },
   "settings.exerciseHaptics": {
     de: "Vibration beim Üben",

@@ -71,7 +71,7 @@ const SUITES = {
   },
   "musical-moments": {
     title: "Klingende Antwort (Tonsatz, Ablauf, Stille, Überspringen)",
-    files: ["js/musical-moments.js", "js/playback.js", "js/catalogs.js", "js/state.js", "js/practice-mix.js"]
+    files: ["js/musical-moments.js", "js/musical-moments-harmony.js", "js/modulation.js", "js/playback.js", "js/catalogs.js", "js/state.js", "js/practice-mix.js"]
   },
   "phrase-listening": {
     title: "Fehlerhören und musikalische Merkmale",

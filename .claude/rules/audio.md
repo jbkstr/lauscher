@@ -28,6 +28,7 @@ Detailregeln für Klang, Wiedergabe und Mikrofon. Gemeinsame Grundregeln stehen 
 - Samples kommen aus `window.EARLAB_SAMPLE_PACKS`; fehlt ein Sample, springt `EarLabNativeSynth` ein. `playStep()` triggert nur Stems mit Mixer-Pegel > 0.
 - In Kadenzen (`playStep(..., "cadence")`) greift die Gitarre eigene Griffe aus `getGuitarChordVoicing()` (Standardstimmung, 4–6 Saiten, Basston = tiefster Ton); `timingOpts.guitarVoicing: false` schaltet das ab (z. B. im Freien Spiel).
 - **Velocity-Layer:** Ein Pack kann `velocityLayers: { p: { maxDynamic, notes }, f: { minDynamic, notes } }` enthalten (derzeit Klavier und Gitarre). Die Engine decodiert sie erst beim ersten Bedarf (`createVelocityLayerStore`) und wählt sie nur bei ausdrücklich übergebener Dynamik (`playStep(..., { velocity })` → `envOverride.dynamic`), nicht anhand der akkordbedingt abgesenkten Velocity. Ohne Angabe klingt immer der Hauptlayer `notes` (mf). Beim Klavier gilt: liegt der nächste Layer-Ton mehr als 2 Halbtöne entfernt, spielt die Engine den Hauptlayer.
+- **Ausklang je Ton:** `playStep(..., { releaseSec })` legt fest, wie lange ein Ton nach seiner Dauer verklingt, auch beim Ersatzklang (`staccato: true` entspricht 0,06 s). Ohne Angabe gilt die Hüllkurve des Instruments, beim Klavier die des gewählten Klangs.
 - Rhythmus-Rad, Bordun, Tuner-Referenzton usw. nutzen ausschließlich die zentrale Engine – keine eigenen AudioContexts.
 
 ## Wiedergabe (js/playback.js)

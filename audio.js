@@ -869,7 +869,7 @@ class EarLabNativeSynth {
       const peakAt = startAt + this.attack;
       const decayEnd = Math.min(startAt + dur, peakAt + this.decay);
       const relAt = Math.max(peakAt + 0.01, startAt + dur);
-      const fadeEnd = relAt + (envOverride?.staccato ? 0.06 : this.release);
+      const fadeEnd = relAt + (Number.isFinite(envOverride?.releaseSec) ? Math.max(0.04, envOverride.releaseSec) : this.release);
 
       const gp = envGain.gain;
       gp.value = 0.0001;
@@ -4311,11 +4311,12 @@ class AudioEngine {
               ? (uniqNotes.length <= 1 ? "melody" : "chord")
               : (_mode === "cadence" && uniqNotes.length >= 2 ? "chord" : null)));
     const hasExplicitDynamic = Number.isFinite(timingOpts?.velocity);
-    // Beim Artikulationsvergleich darf der Ausklang die Pause nicht überdecken.
-    const staccato = timingOpts?.staccato === true;
-    const envOverride = (legatoMode || hasExplicitDynamic || staccato)
+    // Beim Artikulationsvergleich darf der Ausklang die Pause nicht überdecken; die klingende Antwort bestimmt ihn je Ton selbst.
+    const releaseSec = timingOpts?.staccato === true ? 0.06 : timingOpts?.releaseSec;
+    const hasExplicitRelease = Number.isFinite(releaseSec);
+    const envOverride = (legatoMode || hasExplicitDynamic || hasExplicitRelease)
       ? {
-          ...(staccato ? { staccato: true, releaseSec: 0.06 } : {}),
+          ...(hasExplicitRelease ? { releaseSec } : {}),
           ...(legatoMode ? { legatoGroup: legatoMode } : {}),
           // Ausdrücklich angegebene Spieldynamik wählt bei Instrumenten mit Velocity-Layern die Anschlagsfarbe
           ...(hasExplicitDynamic ? { dynamic: velScale } : {})

@@ -9,16 +9,20 @@ const SUCCESS_ECHO_ENABLED = true;
 
 // Zeitraster der Resonanz-Ringe (js/mascot-fx.js, 125 BPM): Sechzehntel 120 ms
 const ECHO_SIXTEENTH_SEC = 0.12;
-const ECHO_END_SEC = 1.25;            // ab hier klingen alle Töne aus
-const ECHO_TAIL_MS = 850;             // 0,4 s Ausklang, dann rund eine halbe Sekunde Stille vor der nächsten Aufgabe
-const ECHO_ROOM_TAIL_MS = 1250;       // mit viel Hall (Streicher, Bläser, Stimme, Konzertsaal) klingt es 0,3 bis 0,6 s länger aus
+const ECHO_END_SEC = 1.05;            // ab hier klingen alle Töne gemeinsam aus (längere Antworten nennen ihr eigenes endSec)
+const ECHO_FADE_SEC = 1;              // so lange dauert das Ausklingen: wie ein langsam gehobenes Pedal, nicht wie ein Dämpfer
+const ECHO_PEDAL_SEC = 0.16;          // Akkordwechsel: Der alte Klang weicht so weich wie sonst in Kadenzen
+const ECHO_STRUM_SEC = 0.055;         // gebrochener Akkord: so dicht, dass er als ein Griff wirkt und nicht als schneller Lauf,
+const ECHO_STRUM_MAX_SEC = 0.165;     // und nach dieser Zeit steht er, auch mit den zusätzlichen Tönen einer Serie
+const ECHO_TAIL_MS = 1050;            // rund 0,6 s hörbarer Ausklang, dann Stille vor der nächsten Aufgabe
+const ECHO_ROOM_TAIL_MS = 1450;       // mit viel Hall (Streicher, Bläser, Stimme, Konzertsaal) klingt es länger aus
 const ECHO_ROOM_MIN_REVERB = 0.3;
 const ECHO_SKIP_GUARD_MS = 320;       // ein Doppeltipp auf die Antwort überspringt den Klang nicht
 
 // Leiser als die Aufgabe. Nie unter 0,41: Darunter lädt das Klavier eigens seine leise Anschlagsstufe nach.
-const ECHO_VELOCITY = Object.freeze({ first: 0.6, second: 0.72, arrival: 0.66, left: 0.46, run: 0.46, runEnd: 0.42, runPair: 0.6 });
+const ECHO_VELOCITY = Object.freeze({ first: 0.6, second: 0.72, arrival: 0.66, left: 0.46, run: 0.46, runEnd: 0.42 });
 
-// Lage: Bass H1–Fis3, mindestens eine Quinte unter dem tiefsten Klangton; der Lauf bleibt zwischen A3 und G5 (voll: C6)
+// Lage: Bass H1–Fis3, mindestens eine Quinte unter dem tiefsten Klangton; freie Akkordtöne zwischen A3 und G5 (mit Serie bis C6)
 const ECHO_BASS_MAX_MIDI = 54;
 const ECHO_BASS_OCTAVE_MIN_MIDI = 48;
 const ECHO_RUN_MIN_MIDI = 57;
@@ -27,22 +31,23 @@ const ECHO_RUN_MAX_MIDI_FULL = 84;
 
 /**
  * Sechs Spielweisen, damit die Antwort nicht immer gleich klingt. In Sechzehnteln: second = zweiter Aufgabenton, chord =
- * Ankunft mit der Begleitung, run = Einsätze der freien Akkordtöne (der letzte Wert gilt für alle weiteren); tones = wie
- * viele es ohne Serie sind (sonst zwei).
+ * Ankunft mit der Begleitung, run = Einsätze der freien Akkordtöne (weitere Töne durch eine Serie kommen mit dem ersten).
+ * Nach der Ankunft wird es nie schneller: Der nächste Einsatz folgt frühestens nach einer Achtel, oder der Akkord perlt
+ * als ein Griff nach oben (strum).
  */
 const ECHO_STYLES = Object.freeze([
-  // der Akkord steigt über der Begleitung auf
-  { id: "roll", second: 2, chord: 4, run: [5, 6, 7, 8], register: "above" },
+  // der Akkord perlt über der Begleitung nach oben
+  { id: "roll", second: 2, chord: 4, run: [4.5, 4.5], register: "above", strum: true },
   // Akkord zusammen, ein Ton kommt nach
-  { id: "grip", second: 2, chord: 4, run: [4, 6, 7, 8], register: "inside" },
-  // Begleitung von unten gebrochen
-  { id: "wave", second: 2, chord: 4, run: [6, 6, 7, 8], register: "above", brokenBass: true },
-  // punktiert, wie eine kleine Fanfare
-  { id: "fanfare", second: 3, chord: 4, run: [4, 7, 8], register: "above", tones: 3 },
-  // kurzer Auftakt, dann fallen Töne von oben herab
-  { id: "drops", second: 1, chord: 2, run: [4, 5, 6, 7, 8], register: "above", tones: 3, falling: true },
+  { id: "grip", second: 2, chord: 4, run: [4, 6.25], register: "inside" },
+  // erst der Bass, dann kommt der Akkord von unten nach
+  { id: "wave", second: 2, chord: 4, run: [6, 6], register: "above", strum: true, bassFirst: true },
+  // wiegender Auftakt, am Ende ein hoher Ton
+  { id: "fanfare", second: 2.5, chord: 4, run: [4, 4, 6.5], register: "above" },
+  // Töne fallen von oben herab und werden dabei langsamer
+  { id: "drops", second: 1.25, chord: 2.5, run: [2.5, 4.5, 6.75], register: "above", falling: true },
   // ruhig, alles kommt zusammen an
-  { id: "choral", second: 3, chord: 6, run: [6], register: "inside" }
+  { id: "choral", second: 2.5, chord: 5, run: [5, 5], register: "inside" }
 ].map(style => Object.freeze(style)));
 const ECHO_STYLE_REST = 3;            // so viele Antworten lang pausiert eine Spielweise
 
@@ -80,8 +85,8 @@ function getHighestMidiOfPc(pc, maxMidi) {
   return maxMidi - normalizePitchClass(maxMidi - pc);
 }
 
-/** Heimat-Akkord zu einem Intervall: Zieltöne, Begleitung (left) und aufsteigender Lauf (run) aus freien Akkordtönen. */
-function buildIntervalEchoVoicing(lowMidi, highMidi, home, { startsHigh = false, register = "above", runLength = 2, full = false } = {}) {
+/** Heimat-Akkord zu einem Intervall: Zieltöne, Begleitung (left) und freie Akkordtöne in der Reihenfolge ihrer Einsätze (run). */
+function buildIntervalEchoVoicing(lowMidi, highMidi, home, { startsHigh = false, style, fullness = 0 }) {
   const tonicPc = normalizePitchClass(lowMidi + home.tonic);
   const chordPcs = [0, home.minor ? 3 : 4, 7].map(step => normalizePitchClass(tonicPc + step));
   const moves = Boolean(home.low || home.high);
@@ -98,27 +103,61 @@ function buildIntervalEchoVoicing(lowMidi, highMidi, home, { startsHigh = false,
   });
   const upper = [...held, ...arrivals];
   const lowest = Math.min(...upper);
-  const top = Math.max(...upper);
 
   const bass = getHighestMidiOfPc(tonicPc, Math.min(ECHO_BASS_MAX_MIDI, lowest - 7));
   const left = [bass];
   if (bass + 7 < lowest) left.push(bass + 7);
 
-  // Sonst nur freie Akkordtöne; mit der Serie nimmt der Lauf klingende Töne mit, damit er nicht springt
+  return { arrivals, left, run: buildEchoRun(upper, left, chordPcs, { style, fullness }) };
+}
+
+/** Freie Akkordtöne zum Schlussakkord in der Reihenfolge, in der sie einsetzen: Eine Serie bringt bis zu zwei zusätzliche. */
+function buildEchoRun(upper, left, chordPcs, { style, fullness = 0 }) {
+  const runLength = style.run.length + Math.min(2, fullness);
+  const lowest = Math.min(...upper);
+  const top = Math.max(...upper);
   const leftTop = Math.max(...left);
   const ladder = [];
-  for (let m = Math.max(ECHO_RUN_MIN_MIDI, leftTop + 1); m <= (full ? ECHO_RUN_MAX_MIDI_FULL : ECHO_RUN_MAX_MIDI); m++) {
-    if (chordPcs.includes(normalizePitchClass(m)) && (full || !upper.includes(m))) ladder.push(m);
+  for (let m = Math.max(ECHO_RUN_MIN_MIDI, leftTop + 1); m <= (fullness > 0 ? ECHO_RUN_MAX_MIDI_FULL : ECHO_RUN_MAX_MIDI); m++) {
+    if (chordPcs.includes(normalizePitchClass(m)) && !upper.includes(m)) ladder.push(m);
   }
-  const wantsInside = register === "inside" || lowest - leftTop > 12;
-  const wantedStart = wantsInside
-    ? ladder.findIndex(m => !upper.includes(m))
-    : ladder.findIndex(m => m > top);
+  const wantsInside = style.register === "inside" || lowest - leftTop > 12;
+  const wantedStart = wantsInside ? 0 : ladder.findIndex(m => m > top);
   const lastStart = Math.max(0, ladder.length - runLength);
   const start = wantedStart < 0 ? lastStart : Math.min(wantedStart, lastStart);
   const run = ladder.slice(start, start + runLength);
-  if (arrivals.includes(run[0])) run.shift(); // schlägt schon mit dem Akkord an: Der Lauf geht von dort weiter
-  return { arrivals, left, run };
+  return style.falling ? run.reverse() : run;
+}
+
+/** Notenliste mit gemeinsamem Ausklang ab endSec. Wer vorher weitergeht, reicht weich in den nächsten Klang hinein. */
+function createEchoScore(endSec = ECHO_END_SEC) {
+  const events = [];
+  const add = (at, notes, velocity, until = endSec) => {
+    if (!notes.length) return;
+    const movesOn = until < endSec;
+    // Auch ein später Ton steht kurz, bevor er ausklingt; verklungen sind alle zur selben Zeit
+    const dur = movesOn ? until - at + 0.04 : Math.max(0.15, endSec - at);
+    events.push({ at, dur, notes, velocity, releaseSec: movesOn ? ECHO_PEDAL_SEC : endSec + ECHO_FADE_SEC - at - dur });
+  };
+  return { events, add };
+}
+
+/** Begleitung und freie Töne des Schlussakkords. chordStep = Ankunft in Sechzehnteln, die Einsätze der Spielweise rücken mit. */
+function addEchoArrival({ add }, { style, chordStep, left, run, fullness }) {
+  const toSec = step => (step + chordStep - style.chord) * ECHO_SIXTEENTH_SEC;
+  // Nach zehn richtigen in Folge bekommt der Bass seine tiefe Oktave
+  const bass = fullness >= 3 && left[0] >= ECHO_BASS_OCTAVE_MIN_MIDI ? [left[0] - 12, left[0]] : [left[0]];
+  add(toSec(style.chord), style.bassFirst ? bass : [...bass, ...left.slice(1)], ECHO_VELOCITY.left);
+
+  // Überzählige Töne kommen mit dem ersten Einsatz: Eine Serie macht den Klang voller, aber nicht schneller
+  const free = style.bassFirst ? [...left.slice(1), ...run] : run;
+  const stepOf = i => style.run[Math.max(0, i - free.length + style.run.length)];
+  [...new Set(style.run)].forEach((step, group, steps) => {
+    const notes = free.filter((_, i) => stepOf(i) === step);
+    const velocity = ECHO_VELOCITY.run - (ECHO_VELOCITY.run - ECHO_VELOCITY.runEnd) * (group / Math.max(1, steps.length - 1));
+    if (!style.strum) add(toSec(step), notes, velocity);
+    else notes.forEach((midi, i) => add(toSec(step) + i * Math.min(ECHO_STRUM_SEC, ECHO_STRUM_MAX_SEC / (notes.length - 1)), [midi], velocity));
+  });
 }
 
 /** Tonart-Name, wenn die Oberfläche beide Aufgabentöne so schreibt, wie sie dort heißen (sonst z. B. „Des“ neben cis-Moll). */
@@ -162,24 +201,14 @@ function buildIntervalSuccessEcho(ex, { fullness = 0, pick = pickSuccessEchoScen
   const startsHigh = target < root;
   const first = startsHigh ? high : low;
   const second = startsHigh ? low : high;
-  const { arrivals, left, run } = buildIntervalEchoVoicing(low, high, home, {
-    startsHigh, register: style.register, runLength: (style.tones || 2) + Math.min(2, fullness), full: fullness > 0
-  });
-  if (style.falling) run.reverse();
-  // Liegt die Quinte der Begleitung zu hoch, gibt es unten nichts zu brechen: Der Akkord steigt gleich auf
-  const plan = style.brokenBass && left.length < 2 ? ECHO_STYLES[0] : style;
+  const { arrivals, left, run } = buildIntervalEchoVoicing(low, high, home, { startsHigh, style, fullness });
 
-  const events = [];
-  const add = (at, notes, velocity, until = ECHO_END_SEC) => {
-    if (!notes.length) return;
-    // Wer weitergeht, reicht knapp in den nächsten Ton hinein und wird dann abgedämpft (sauber gebunden)
-    const movesOn = until < ECHO_END_SEC;
-    events.push({ at, dur: until - at + (movesOn ? 0.04 : 0), notes, velocity, ...(movesOn ? { staccato: true } : {}) });
-  };
+  const score = createEchoScore();
+  const { events, add } = score;
 
   // Zweimal derselbe Ton braucht mindestens eine Achtel Abstand
-  const secondStep = Math.max(plan.second, first === second ? 2 : 1);
-  const chordStep = Math.max(plan.chord, secondStep + 1);
+  const secondStep = Math.max(style.second, first === second ? 2 : 1);
+  const chordStep = Math.max(style.chord, secondStep + 1.25);
   const secondAt = secondStep * ECHO_SIXTEENTH_SEC;
   const chordAt = chordStep * ECHO_SIXTEENTH_SEC;
   const moves = Boolean(home.low || home.high);
@@ -193,23 +222,7 @@ function buildIntervalSuccessEcho(ex, { fullness = 0, pick = pickSuccessEchoScen
   }
   add(chordAt, arrivals, ECHO_VELOCITY.arrival);
 
-  // Nach zehn richtigen in Folge bekommt der Bass seine tiefe Oktave
-  const bass = fullness >= 3 && left[0] >= ECHO_BASS_OCTAVE_MIN_MIDI ? [left[0] - 12, left[0]] : [left[0]];
-  if (plan.brokenBass) {
-    add(chordAt, bass, ECHO_VELOCITY.left);
-    add(chordAt + ECHO_SIXTEENTH_SEC, left.slice(1), ECHO_VELOCITY.left);
-  } else {
-    add(chordAt, [...bass, ...left.slice(1)], ECHO_VELOCITY.left);
-  }
-  // Freie Akkordtöne nach Einsätzen; was gerade erst angeschlagen wurde, klopft nicht gleich noch einmal
-  const steps = run.map((_, i) => plan.run[Math.min(i, plan.run.length - 1)]);
-  [...new Set(steps)].forEach(step => {
-    const i = steps.indexOf(step);
-    const at = step * ECHO_SIXTEENTH_SEC;
-    const justStruck = midi => events.some(ev => ev.notes.includes(midi) && at - ev.at < 0.2);
-    const fading = ECHO_VELOCITY.run - (ECHO_VELOCITY.run - ECHO_VELOCITY.runEnd) * (i / Math.max(1, run.length - 1));
-    add(at, run.filter((midi, n) => steps[n] === step && !justStruck(midi)), plan.brokenBass && i === 0 ? ECHO_VELOCITY.runPair : fading);
-  });
+  addEchoArrival(score, { style, chordStep, left, run, fullness });
 
   const label = ex.targetItem.label;
   const keyName = keyNameOf(home);
@@ -245,10 +258,11 @@ function getSuccessEchoFullness(streakCount) {
   return [3, 5, 10].filter(min => streakCount >= min).length;
 }
 
-/** Klingende Antwort zur gelösten Aufgabe: { events, caption } oder null, wenn es still bleiben soll. */
+/** Klingende Antwort zur gelösten Aufgabe: { events, caption?, endSec? } oder null, wenn es still bleiben soll. */
 function prepareSuccessEcho(ex, streakCount = 0) {
   if (!SUCCESS_ECHO_ENABLED || !ex || state.exam?.active || state.listenOnly?.active || !shouldPlayCorrectAnswerAudio()) return null;
-  const build = getExerciseModeHandler(ex.type, "successEcho");
+  // Der Aufgabentyp heißt nicht immer wie die Übung (Schlussarten: „cadence-ending“)
+  const build = getExerciseModeHandler(ex.type, "successEcho") || getExerciseModeHandler(state.settings.mode, "successEcho");
   if (typeof build !== "function") return null;
   // Ohne hörbaren Akkordklang (stumm, Mixer aus, Ton noch nie gestartet) geht es ohne Wartezeit weiter
   if (!audioEngine.isInitialized || state.master.muted || !(state.master.volume > 0) || !audioEngine.getActiveChordStems().length) return null;
@@ -272,11 +286,11 @@ function playSuccessEcho(ex, echo, advance) {
   const startAt = getAudioClockSec() + leadSec;
   echo.events.forEach(ev => {
     audioEngine.playStep(ev.notes.map(midiToNote), ev.dur, null, "success-echo", {
-      atTime: startAt + ev.at, velocity: ev.velocity, legato: false, ...(ev.staccato ? { staccato: true } : {})
+      atTime: startAt + ev.at, velocity: ev.velocity, legato: false, releaseSec: ev.releaseSec
     });
   });
   successEchoSession = { ex, advance, playbackId: audioEngine.playbackId, startedAt: Date.now() };
-  return Math.round((leadSec + ECHO_END_SEC) * 1000) + getSuccessEchoTailMs();
+  return Math.round((leadSec + (echo.endSec || ECHO_END_SEC)) * 1000) + getSuccessEchoTailMs();
 }
 
 function isSuccessEchoActive() {
