@@ -568,7 +568,7 @@ function setKnowledgeTab(tabKey) {
   };
   Object.entries(tabEls).forEach(([k, el]) => {
     el?.classList.toggle("hidden", k !== nextTab);
-    el?.classList.remove("view-enter-from-right", "view-enter-from-left");
+    clearTabEnterAnimation(el);
   });
 
   if (prevTab !== nextTab && state.currentView === "knowledge") {

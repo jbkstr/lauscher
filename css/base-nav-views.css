@@ -402,20 +402,28 @@
   display: none;
 }
 
+/* Ansichts- & Reiterwechsel: Die alte Ansicht blendet kurz aus, dann gleitet die neue ein (kaum Überlappung).
+   Beide bleiben bewusst ohne Hintergrundfläche: Verlauf, Raster, Ziegel oder Sterne der Themes liegen auf dem body.
+   Eine deckende Fläche läge während der Animation als Kasten darüber und verschwände am Ende schlagartig. */
 .view-enter-from-right,
 .view-enter-from-left {
   position: relative;
   z-index: 2;
-  background-color: var(--bg-base);
   will-change: transform, opacity;
 }
 
 .view-enter-from-right {
-  animation: viewSlideFromRight 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: viewSlideFromRight 240ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 .view-enter-from-left {
-  animation: viewSlideFromLeft 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: viewSlideFromLeft 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Wartet, bis die alte Ansicht fast weg ist. Eigene Klasse statt :has(.view-leaving), denn ändert sich die
+   Verzögerung während der laufenden Animation, springt sie. */
+.view-enter-after-leave {
+  animation-delay: 60ms;
 }
 
 .view-leaving {
@@ -426,59 +434,59 @@
   bottom: 0;
   z-index: 1;
   pointer-events: none;
-  background-color: var(--bg-base);
   will-change: transform, opacity;
 }
 
 .view-leave-to-left {
-  animation: viewLeaveToLeft 250ms cubic-bezier(0.32, 0, 0.2, 1) both;
+  animation: viewLeaveToLeft 90ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 .view-leave-to-right {
-  animation: viewLeaveToRight 250ms cubic-bezier(0.32, 0, 0.2, 1) both;
+  animation: viewLeaveToRight 90ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 @keyframes viewSlideFromRight {
   from {
     opacity: 0;
-    transform: translateX(34%) scale(0.992);
+    transform: translate3d(28px, 0, 0);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: none;
   }
 }
 
 @keyframes viewSlideFromLeft {
   from {
     opacity: 0;
-    transform: translateX(-34%) scale(0.992);
+    transform: translate3d(-28px, 0, 0);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: none;
   }
 }
 
+/* --view-leave-from: Deckkraft beim Weitertippen, solange die Ansicht selbst noch einblendete (switchView) */
 @keyframes viewLeaveToLeft {
   from {
-    opacity: 1;
-    transform: translateX(0) scale(1);
+    opacity: var(--view-leave-from, 1);
+    transform: none;
   }
   to {
     opacity: 0;
-    transform: translateX(-20%) scale(0.978);
+    transform: translate3d(-14px, 0, 0);
   }
 }
 
 @keyframes viewLeaveToRight {
   from {
-    opacity: 1;
-    transform: translateX(0) scale(1);
+    opacity: var(--view-leave-from, 1);
+    transform: none;
   }
   to {
     opacity: 0;
-    transform: translateX(20%) scale(0.978);
+    transform: translate3d(14px, 0, 0);
   }
 }
 

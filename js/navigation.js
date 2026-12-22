@@ -1402,52 +1402,77 @@ function inferTransitionDirection(prevView, targetView) {
   return "next";
 }
 
-function finishActiveViewLeave() {
-  if (!activeViewLeaveState) return;
-  const { timer, el } = activeViewLeaveState;
-  activeViewLeaveState = null;
-  if (timer) clearTimeout(timer);
-  if (el) {
-    el.classList.remove("view-leaving", "view-leave-to-left", "view-leave-to-right");
-    el.classList.add("hidden");
-  }
+// Nur Rückfall, falls „animationend“ ausbleibt (z. B. App im Hintergrund). Bewusst viel länger als die Animationen in
+// css/base-nav-views.css: Die Zeit läuft schon, während die neue Ansicht noch gezeichnet wird. Ein knapper Timer
+// schneidet die Bewegung auf langsamen Geräten mittendrin ab.
+const VIEW_ANIM_FALLBACK_MS = 900;
+
+/** Ruft done() auf, sobald die Animation von el selbst (nicht die eines Kindes) endet. Rückgabe: vorher abmelden. */
+function onViewAnimationEnd(el, done) {
+  const cancel = () => {
+    clearTimeout(timer);
+    el.removeEventListener?.("animationend", onEnd);
+  };
+  const onEnd = (ev) => {
+    if (ev && ev.target !== el) return;
+    cancel();
+    done();
+  };
+  const timer = setTimeout(onEnd, VIEW_ANIM_FALLBACK_MS);
+  el.addEventListener?.("animationend", onEnd);
+  return cancel;
 }
 
-function triggerTabEnterAnimation(viewEl, swipeDir) {
-  if (!viewEl || !swipeDir) return;
-  if (viewEl._enterAnimCleanup) {
-    viewEl._enterAnimCleanup();
+function getVisualSwipeDir(swipeDir) {
+  const isRtl = typeof document !== "undefined" && document.documentElement?.dir === "rtl";
+  return isRtl ? (swipeDir === "next" ? "prev" : "next") : swipeDir;
+}
+
+/** Blendet die bisherige Ansicht aus und verbirgt sie danach. */
+function triggerViewLeaveAnimation(viewEl, swipeDir) {
+  // Schnelles Weitertippen: Eine Ansicht, die selbst noch einblendet, blendet aus ihrer jetzigen Deckkraft aus,
+  // sonst blitzt sie kurz voll auf.
+  if (viewEl._enterAnimCleanup && typeof getComputedStyle === "function") {
+    viewEl.style.setProperty("--view-leave-from", getComputedStyle(viewEl).opacity);
   }
-  viewEl.classList.remove(
-    "view-enter-from-right",
-    "view-enter-from-left",
-    "view-leaving",
-    "view-leave-to-left",
-    "view-leave-to-right"
-  );
+  clearTabEnterAnimation(viewEl);
+  viewEl.classList.add("view-leaving", getVisualSwipeDir(swipeDir) === "next" ? "view-leave-to-left" : "view-leave-to-right");
+  activeViewLeaveState = { el: viewEl, cancel: onViewAnimationEnd(viewEl, finishActiveViewLeave) };
+}
+
+function finishActiveViewLeave() {
+  if (!activeViewLeaveState) return;
+  const { el, cancel } = activeViewLeaveState;
+  activeViewLeaveState = null;
+  cancel();
+  el.classList.remove("view-leaving", "view-leave-to-left", "view-leave-to-right");
+  el.style.removeProperty("--view-leave-from");
+  el.classList.add("hidden");
+}
+
+/** Bricht das Einblenden einer Ansicht bzw. eines Wissens-Reiters ab und räumt auf. */
+function clearTabEnterAnimation(viewEl) {
+  viewEl?._enterAnimCleanup?.();
+}
+
+/** afterLeave: Die alte Ansicht blendet gerade noch aus, die neue wartet kurz (.view-enter-after-leave). */
+function triggerTabEnterAnimation(viewEl, swipeDir, { afterLeave = false } = {}) {
+  if (!viewEl || !swipeDir) return;
+  clearTabEnterAnimation(viewEl);
   if (prefersReducedMotion()) return;
   // Reflow anstoßen, damit aufeinanderfolgende Wechsel wieder sauber animieren
   if (typeof viewEl.offsetWidth === "number") {
     void viewEl.offsetWidth;
   }
-  const isRtl = typeof document !== "undefined" && document.documentElement?.dir === "rtl";
-  const visualDir = isRtl ? (swipeDir === "next" ? "prev" : "next") : swipeDir;
-  const enterClass = visualDir === "next" ? "view-enter-from-right" : "view-enter-from-left";
-  viewEl.classList.add(enterClass);
+  viewEl.classList.add(getVisualSwipeDir(swipeDir) === "next" ? "view-enter-from-right" : "view-enter-from-left");
+  viewEl.classList.toggle("view-enter-after-leave", afterLeave);
   const cleanup = () => {
-    if (viewEl._enterAnimCleanup !== cleanup) return;
     viewEl._enterAnimCleanup = null;
-    clearTimeout(fallbackTimer);
-    viewEl.removeEventListener?.("animationend", onEnd);
-    viewEl.classList.remove("view-enter-from-right", "view-enter-from-left");
+    cancel();
+    viewEl.classList.remove("view-enter-from-right", "view-enter-from-left", "view-enter-after-leave");
   };
-  const onEnd = (ev) => {
-    if (ev && ev.target !== viewEl) return;
-    cleanup();
-  };
-  const fallbackTimer = setTimeout(cleanup, 360);
+  const cancel = onViewAnimationEnd(viewEl, cleanup);
   viewEl._enterAnimCleanup = cleanup;
-  viewEl.addEventListener?.("animationend", onEnd);
 }
 
 function triggerTilePulse(tileEl) {
@@ -2207,29 +2232,17 @@ function switchView(targetView, options = {}) {
       }
       return;
     }
-    el.classList.remove("view-enter-from-right", "view-enter-from-left");
     if (shouldAnimateLeave && key === prevView) {
-      el.classList.remove("hidden", "view-leave-to-left", "view-leave-to-right");
-      const isRtlLeave = typeof document !== "undefined" && document.documentElement?.dir === "rtl";
-      const visualLeaveDir = isRtlLeave ? (animDir === "next" ? "prev" : "next") : animDir;
-      el.classList.add("view-leaving", visualLeaveDir === "next" ? "view-leave-to-left" : "view-leave-to-right");
+      triggerViewLeaveAnimation(el, animDir);
     } else {
+      clearTabEnterAnimation(el);
       el.classList.remove("view-leaving", "view-leave-to-left", "view-leave-to-right");
       el.classList.add("hidden");
     }
   });
 
-  if (shouldAnimateLeave) {
-    const leaveTimer = setTimeout(() => {
-      if (activeViewLeaveState && activeViewLeaveState.el === prevEl) {
-        finishActiveViewLeave();
-      }
-    }, 270);
-    activeViewLeaveState = { timer: leaveTimer, el: prevEl };
-  }
-
   if (nextEl && animDir && options.animate !== false) {
-    triggerTabEnterAnimation(nextEl, animDir);
+    triggerTabEnterAnimation(nextEl, animDir, { afterLeave: shouldAnimateLeave });
   }
 
   const isMainTabView = targetView === "home" || targetView === "tools" || targetView === "knowledge" || targetView === "space";
