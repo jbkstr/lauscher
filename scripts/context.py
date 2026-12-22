@@ -279,6 +279,14 @@ def suggest_modes(term):
     return [f"{mid} ({label})" if label else mid for _, _, mid, label in scored[:6]]
 
 
+def test_rank(name, topics):
+    """Sortierschlüssel: gleichnamige Testdatei, dann deren Ableger (<name>-….test.js), dann der Rest alphabetisch."""
+    topic = name.removesuffix(".test.js")
+    if topic in topics:
+        return 0, name
+    return (1 if any(topic.startswith(t + "-") for t in topics) else 2), name
+
+
 def suites(paths, args):
     if not paths:
         return
@@ -288,10 +296,12 @@ def suites(paths, args):
         hits.update(scope.suites_for(path, catalog))
     if hits:
         print("Tests: node scripts/run-tests.js --suite=" + ",".join(sorted(hits)))
-        tests = sorted({t["file"] for s in catalog if s["name"] in hits for t in s.get("tests", [])
-                        if t.get("file", "").endswith(".test.js")})
+        tests = {t["file"] for s in catalog if s["name"] in hits for t in s.get("tests", [])
+                 if t.get("file", "").endswith(".test.js")}
         if tests:
-            names = [p.removeprefix("scripts/tests/") for p in tests]
+            # Vor dem Kürzen die namentlich passenden Testdateien nach vorn holen
+            topics = {Path(p).name.split(".")[0] for p in paths}
+            names = sorted((p.removeprefix("scripts/tests/") for p in tests), key=lambda n: test_rank(n, topics))
             count = len(names) if args.full else min(6, len(names))
             suffix = f" (+{len(names) - count} weitere)" if count < len(names) else ""
             print("Testdateien: " + ", ".join(names[:count]) + suffix)
