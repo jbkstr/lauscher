@@ -429,17 +429,10 @@ class AppState {
     }
     if (isCadenceMode(this.settings.mode)) {
       const minorTag = isMinorCadenceMode(this.settings.mode) ? ` • ${tr("Moll", "Minor")}` : "";
-      const diffNames = {
-        1: tr("Basis", "Basics"),
-        2: tr("Diatonisch", "Diatonic"),
-        3: tr("Doppeldom.", "Sec. Dom."),
-        4: tr("Jazz & Tritone", "Jazz & Tritone"),
-        5: tr("Umkehrungen", "Inversions")
-      };
       const posShort = this.settings.cadencePos === "random"
         ? tr("Zufallstakt", "Random Bar")
         : tr("Takt 4", "Bar 4");
-      const diffText = `${lvlWord} ${this.settings.difficulty} (${diffNames[this.settings.difficulty] || tr("Basis", "Basics")})`;
+      const diffText = `${lvlWord} ${this.settings.difficulty} (${getCadenceLevelTag(this.settings.difficulty)})`;
       return includeCategory
         ? `${tr("Kadenzen", "Cadences")}${minorTag} • ${diffText} • ${posShort}`
         : `${posShort} • ${diffText}${minorTag}`;
@@ -451,10 +444,7 @@ class AppState {
       const rangeInfo = getLocalizedMelodyRange(this.settings.melodyRange || "do-fa");
       const keyLabel = this.settings.melodyKeyMode === "random" ? tr("Zufallstonart", "Random Keys") : getKeyDisplayName("C", rangeInfo.tonality);
       const octLabel = this.settings.melodyOctaveMode === "multi" ? tr("Mehrere Okt.", "Multi-Octave") : tr("1 Oktave", "1 Octave");
-      const mStyle = this.settings.melodyStyle || "rhythmic";
-      const styleTag = mStyle === "dictation"
-        ? tr("Kombi-Diktat", "Full Dictation")
-        : (mStyle === "steady" ? tr("Gleichmäßig", "Steady") : tr("Rhythmisch", "Rhythmic"));
+      const styleTag = getMelodyStyleLabel(this.settings.melodyStyle);
       if (rangeInfo.longPhrase && !includeCategory) return `${styleTag} • ${rangeInfo.label}`;
       return includeCategory
         ? `${tr("Melodien", "Melodies")} • ${styleTag} • ${rangeInfo.label} (${keyLabel}, ${octLabel})`
@@ -1617,6 +1607,22 @@ function getSolfegeCustomBadgeLabel() {
   const range = state?.settings?.solfegeCustomRange || "full";
   const rangeText = range === "do-fa" ? "Do–Fa" : (range === "sol-do" ? "Sol–Do" : "Do–Do");
   return `${keyText} • ${rangeText}`;
+}
+
+function getCadenceLevelTag(level) {
+  const tags = {
+    1: tr("Basis", "Basics"),
+    2: tr("Diatonisch", "Diatonic"),
+    3: tr("Doppeldom.", "Sec. Dom."),
+    4: tr("Jazz & Tritone", "Jazz & Tritone"),
+    5: tr("Umkehrungen", "Inversions")
+  };
+  return tags[level] || tags[1];
+}
+
+function getMelodyStyleLabel(style) {
+  if (style === "dictation") return tr("Kombi-Diktat", "Full Dictation");
+  return style === "steady" ? tr("Gleichmäßig", "Steady") : tr("Rhythmisch", "Rhythmic");
 }
 
 function getSolfegeLevelSummaryLabel(level = state?.settings?.solfegeDifficulty || 1) {

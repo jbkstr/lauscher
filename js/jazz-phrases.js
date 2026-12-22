@@ -1619,7 +1619,7 @@ function scheduleJazzPhraseAdvance(ex) {
     if (state.currentView === "exercise" && state.settings.autoNextAfterCorrect && state.currentExercise === ex) {
       advanceJazzPhrase(ex);
     }
-  }, ex.entryResult === "redundant" ? 1600 : 1200);
+  }, holdForStageMoment(ex.entryResult === "redundant" ? 1600 : 1200));
 }
 
 function advanceJazzPhrase(ex = state.currentExercise) {

@@ -499,7 +499,7 @@ function shiftAndAdvanceNotationQueue(ex, feedbackKind, stageSub, stageMain, sta
         key: getLocalizedNotationKeySigName(rotatedKeySig, true),
         acc: getLocalizedNotationKeySigBadge(rotatedKeySig, true)
       })
-    : stageDesc;
+    : (feedbackKind === "correct" && ex.isComeback && getStageComebackText()) || stageDesc;
 
   if (document.getElementById("centralStageCard")) {
     setCentralStageMode(feedbackKind === "correct" ? "stage-playing" : "stage-target");
@@ -1026,7 +1026,7 @@ function handleNotationSymbolChoice(selectedKey, btnElement, options = {}) {
       ex.advanceTimerId = null;
       if (state.currentView !== "exercise" || state.currentExercise !== ex || ex.advanceToken !== token || state.exam?.active) return;
       generateExercise();
-    }, 1550);
+    }, holdForStageMoment(1550));
   }
 }
 
@@ -1311,6 +1311,6 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
         playSequence();
       }
     }
-  }, autoNextDelayMs);
+  }, state.settings.solfegeAutoNext ? holdForStageMoment(autoNextDelayMs) : autoNextDelayMs);
 }
 

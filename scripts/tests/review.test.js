@@ -420,7 +420,7 @@ module.exports = (t) => {
       // 1. Erst verwechselt, dann zweimal auf Anhieb erkannt (Rang 2)
       appState.focusDrill = {
         scope, keys: ["M6", "m6"], remaining: 3, total: 3, lastKey: null,
-        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5", statusBefore: "practiced"
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5"
       };
       sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: true });
       sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: false });
@@ -430,7 +430,7 @@ module.exports = (t) => {
       // 2. Überspringen unterbricht die Trefferfolge -> fällt auf sachliche Trefferbilanz zurück
       appState.focusDrill = {
         scope, keys: ["M6", "m6"], remaining: 2, total: 2, lastKey: null,
-        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5", statusBefore: "practiced"
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5"
       };
       sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: true });
       sb.noteFocusDrillSkipped({ reviewScope: scope, reviewKey: "m6" });
@@ -441,7 +441,7 @@ module.exports = (t) => {
       // 3. Alle Ziel-Paar-Aufgaben auf Anhieb (Rang 3)
       appState.focusDrill = {
         scope, keys: ["M6", "m6"], remaining: 3, total: 3, lastKey: null,
-        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5", statusBefore: "practiced"
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5"
       };
       sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: false });
       sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: false });
@@ -451,18 +451,34 @@ module.exports = (t) => {
       // 4. Neu sichere Stufe im Drill (Rang 1) schlägt alle übrigen Ränge
       const fullBits = (1 << 20) - 1;
       const day = sb.getLevelStatsDay();
-      appState.profile.levelStats["interval-melodic:5"] = [20, fullBits, day, 2, 1, 0, day + 14, 0];
-      appState.focusDrill = {
+      const drillOn = nodeKey => ({
         scope, keys: ["M6", "m6"], remaining: 1, total: 1, lastKey: null,
-        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "interval-melodic:5", statusBefore: "practiced"
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey
+      });
+      const solveDrillTask = () => {
+        sb.recordPracticeNodeResult(true, "interval-melodic:5");
+        sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: false });
       };
-      sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: false });
-      assert.match(toasts.at(-1), /Sitzt jetzt sicher/);
+      appState.profile.levelStats["interval-melodic:5"] = [19, fullBits >> 1, day - 1, 1, 0, 0, 0, 0];
+      appState.focusDrill = drillOn("interval-melodic:5");
+      const beforeChange = toasts.length;
+      solveDrillTask();
+      assert.match(toasts.at(-1), /Sitzt jetzt sicher: .*Aufwärts.* · /);
+      assert.equal(toasts.length, beforeChange + 1, "der Wechsel steht nur im Abschluss-Hinweis");
+      // Auffrischung im Drill bestanden; abgebrochen wird sie trotzdem genannt, einmal
+      appState.profile.levelStats["interval-melodic:5"] = [22, fullBits, day, 2, 1, 0, day, 2];
+      appState.focusDrill = drillOn("interval-melodic:5");
+      sb.recordPracticeNodeResult(true, "interval-melodic:5");
+      assert.equal(toasts.length, beforeChange + 1);
+      sb.cancelFocusDrill();
+      sb.cancelFocusDrill();
+      assert.match(toasts.at(-1), /Aufgefrischt – sitzt weiter sicher/);
+      assert.equal(toasts.length, beforeChange + 2);
 
       // 5. Schwieriger Drill ohne Ersttreffer -> respektvoller Standard-Hinweis
       appState.focusDrill = {
         scope, keys: ["M6", "m6"], remaining: 2, total: 2, lastKey: null,
-        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "", statusBefore: ""
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: ""
       };
       sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: true });
       sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "m6", hadWrongAttempt: true });
@@ -480,7 +496,7 @@ module.exports = (t) => {
       const countBefore = toasts.length;
       appState.focusDrill = {
         scope, keys: ["M6", "m6"], remaining: 1, total: 1, silent: true, lastKey: null,
-        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: "", statusBefore: ""
+        solved: 0, firstTry: 0, pairSolved: 0, pairFirstTry: 0, results: {}, nodeKey: ""
       };
       sb.noteFocusDrillSolved({ reviewScope: scope, reviewKey: "M6", hadWrongAttempt: false });
       assert.equal(toasts.length, countBefore);

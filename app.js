@@ -628,6 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Transport-Steuerung in der Übung
   initSuccessEcho();
+  initStageMoments();
   syncAnswerSoundToggleUI();
   document.getElementById("answerSoundToggleBtn")?.addEventListener("click", () => {
     if (state.exam?.active || !isNotationStaffMode(state.currentExercise?.type)) return;

@@ -92,10 +92,11 @@ function rememberSessionMistake(scope, key, payload = null, queueBased = false, 
   trimSessionReviewBucket(bucket, key);
 }
 
+/** Liefert true beim ersten Treffer nach einer Verwechslung („Vorhin verwechselt, jetzt erkannt“, js/stage-moments.js) */
 function recordSessionReviewSuccess(scope, key) {
   const bucket = getSessionReviewBucket(scope);
   const entry = bucket?.get(key);
-  if (!entry) return;
+  if (!entry) return false;
   const wasRealMistake = !entry.contrast;
   entry.hits += 1;
   entry.pending = false;
@@ -108,6 +109,7 @@ function recordSessionReviewSuccess(scope, key) {
   if (wasRealMistake && typeof recordAchievementEvent === "function") {
     recordAchievementEvent({ type: "review-comeback" });
   }
+  return wasRealMistake && entry.hits === 1;
 }
 
 // Eine neue Aufgabe beginnt: Wartezeiten herunterzählen, liegengebliebene Einstreuungen freigeben
@@ -310,6 +312,7 @@ function getLastTargetKeyForType(type) {
 function noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey = null) {
   if (!ex?.reviewScope || ex.reviewKey == null || state.exam?.active) return;
   if (!isCorrect) {
+    ex.isComeback = false;
     if (!ex.reviewMissed) {
       ex.reviewMissed = true;
       rememberSessionMistake(ex.reviewScope, ex.reviewKey);
@@ -324,7 +327,8 @@ function noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey = null) {
   }
   if (!ex.reviewMissed && !ex.reviewCounted) {
     ex.reviewCounted = true;
-    recordSessionReviewSuccess(ex.reviewScope, ex.reviewKey);
+    ex.isComeback = recordSessionReviewSuccess(ex.reviewScope, ex.reviewKey);
+    if (ex.isComeback) showStageComeback();
     adjustReviewWeight(ex.reviewScope, ex.reviewKey, -REVIEW_WEIGHT_HIT);
     easeReviewConfusionsForTarget(ex.reviewScope, ex.reviewKey);
   }
@@ -354,7 +358,8 @@ function noteNotationReviewAnswer(ex, item, isCorrect, selectedKey = null) {
     }
     return;
   }
-  if (!item.reviewMissed) recordSessionReviewSuccess(scope, key);
+  ex.isComeback = !item.reviewMissed && recordSessionReviewSuccess(scope, key);
+  if (ex.isComeback) showStageComeback();
 }
 
 // Nach dem Weiterrücken: ein fälliges Element an Platz 3–5 der kommenden Noten einsetzen

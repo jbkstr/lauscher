@@ -199,7 +199,7 @@ module.exports = (t) => {
       assert.match(s3.highlight, /alle 2 Aufgaben auf Anhieb gelöst/);
       assert.ok(s3.notes.every(n => !n.includes("alles auf Anhieb")), "Keine doppelte Meldung in der Schrittliste");
 
-      // 4. Neu sichere Stufe (Rang 1) schlägt „alles auf Anhieb“ (Rang 4)
+      // 4. Neu sichere Stufe (Rang 1) schlägt „alles auf Anhieb“ (Rang 3)
       const fullBits = (1 << 20) - 1;
       const day = sb.getLevelStatsDay();
       appState.profile.levelStats["interval-melodic:1"] = [19, fullBits >> 1, day - 1, 1, 0, 0, 0, 0];
@@ -211,10 +211,10 @@ module.exports = (t) => {
       const s4 = summaries.at(-1);
       assert.match(s4.highlight, /Sitzt jetzt sicher/);
 
-      // 5. Bestandener Auffrisch-Check im Mix (Rang 2)
+      // 5. Bestandener Auffrisch-Check im Mix, ebenfalls Rang 1
       appState.profile.levelStats["interval-melodic:1"] = [20, fullBits, day - 20, 2, 1, 0, day - 1, 0];
       assert.ok(sb.startPracticeMix(mixPerfect, "home"));
-      appState.profile.levelStats["interval-melodic:1"] = [23, fullBits, day, 3, 1, 1, day + 35, 0];
+      for (let i = 0; i < 3; i++) sb.recordPracticeNodeResult(true, "interval-melodic:1");
       sb.notePracticeMixSolved({ type: "interval-melodic", practiceMixTask: true, reviewScope: "interval-melodic", reviewKey: "M3", hadWrongAttempt: false });
       sb.notePracticeMixSolved({ type: "interval-melodic", practiceMixTask: true, reviewScope: "interval-melodic", reviewKey: "P5", hadWrongAttempt: false });
       sb.beforePracticeMixExercise();

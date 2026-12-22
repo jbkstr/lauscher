@@ -144,7 +144,7 @@ function scheduleJazzProgressionAdvance(ex) {
   if (ex.isTutorialDemo || ex.entryResult !== "correct" || !state.settings.autoNextAfterCorrect) return;
   audioEngine.registerTimer(() => {
     if (state.currentView === "exercise" && state.settings.autoNextAfterCorrect) advanceJazzProgression(ex);
-  }, 1200);
+  }, holdForStageMoment(1200));
 }
 
 function advanceJazzProgression(ex) {

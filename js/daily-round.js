@@ -511,8 +511,8 @@ function applyDailyRoundBlockSettings(block) {
 
   if (block.drill && typeof FOCUS_DRILL_TASKS !== "undefined") {
     state.focusDrill = { scope: block.drill.scope, keys: [...block.drill.keys], remaining: block.quota, lastKey: null, silent: true };
-  } else if (state.focusDrill) {
-    state.focusDrill = null;
+  } else {
+    cancelFocusDrill();
   }
   if (typeof syncAutoNextControls === "function") syncAutoNextControls();
   state.updateHeaderSubtext();
@@ -525,16 +525,6 @@ function startDailyRound(plan = _dailyRoundPendingPlan || buildDailyRoundPlan())
   clearTimeout(_dailyRoundFinishTimer);
   _dailyRoundPendingPlan = null;
 
-  const statusBefore = {};
-  const refreshBefore = {};
-  plan.blocks.forEach(block => {
-    statusBefore[block.nodeKey] = getPracticeNodeStatus(block.nodeKey);
-    if (block.kind === "refresh") {
-      const st = getPracticeNodeStats(block.nodeKey);
-      refreshBefore[block.nodeKey] = st ? { stage: st.refreshStage, dueDay: st.refreshDueDay } : null;
-    }
-  });
-
   state.dailyRound = {
     active: true,
     plan,
@@ -545,8 +535,6 @@ function startDailyRound(plan = _dailyRoundPendingPlan || buildDailyRoundPlan())
     firstTry: 0,
     blockStats: plan.blocks.map(() => ({ done: 0, firstTry: 0 })),
     results: {},
-    statusBefore,
-    refreshBefore,
     prevSettings: snapshotDailyRoundSettings(),
     prevHasManualBpm: Boolean(state.hasManualExerciseBpm),
     prevActiveBpm: state.activeBpm,
@@ -731,37 +719,15 @@ function endDailyRound({ reason = "left" } = {}) {
   if (reason === "left" && r.done >= DAILY_ROUND_SUMMARY_MIN_TASKS) {
     const summary = buildDailyRoundSummary(r, { completed: false });
     setTimeout(() => openDailyRoundSummary(summary), 0);
-  } else if (typeof showAppToast === "function") {
+  } else if (!showLevelChangesToast(r)) {
     showAppToast(tr("Tagesrunde beendet", "Daily round ended"), "success");
   }
 }
 
 // ---------- Rückblick ----------
 function buildDailyRoundSummary(r, { completed }) {
-  const notes = [];
-  // 1. Neu sichere Stufen
-  r.plan.blocks.forEach(block => {
-    if (notes.length >= 2) return;
-    if (r.statusBefore[block.nodeKey] !== "mastered" && getPracticeNodeStatus(block.nodeKey) === "mastered") {
-      const desc = describeDailyRoundTarget(block);
-      notes.push(tf("Sitzt jetzt sicher: {name}", "Now mastered: {name}", { name: [desc.title, desc.sub].filter(Boolean).join(" · ") }));
-    }
-  });
-  // Auffrisch-Check bestanden (nächster, längerer Abstand)
-  r.plan.blocks.forEach(block => {
-    if (notes.length >= 2) return;
-    const before = r.refreshBefore?.[block.nodeKey];
-    if (block.kind !== "refresh" || !before) return;
-    const after = getPracticeNodeStats(block.nodeKey);
-    if (!after?.mastered || after.refreshDueDay === before.dueDay) return;
-    const maxStage = NODE_REFRESH_INTERVAL_DAYS.length - 1;
-    const passed = after.refreshStage > before.stage || (before.stage === maxStage && after.refreshStage === maxStage);
-    if (!passed) return;
-    const desc = describeDailyRoundTarget(block);
-    notes.push(tf("Aufgefrischt – sitzt weiter sicher: {name}", "Refreshed – still mastered: {name}", {
-      name: [desc.title, desc.sub].filter(Boolean).join(" · ")
-    }));
-  });
+  // 1. Neu sichere und aufgefrischte Stufen: alle, die übrigen Hinweise füllen nur bis zwei auf
+  const notes = getLevelChangeLines(r);
   // 2. Erst verwechselt, am Ende zweimal richtig
   Object.values(r.results).forEach(({ scope, key, seq }) => {
     if (notes.length >= 2) return;
@@ -933,11 +899,11 @@ function openDailyRoundSummary(summary) {
   let details = [];
   if (isMix) {
     highlight = DAILY_ROUND_HIGHLIGHTS_ENABLED && hintsOn ? (summary.highlight || "") : "";
-    details = Array.isArray(summary.notes) ? summary.notes : [];
+    details = [...(highlight ? summary.moreHighlights || [] : []), ...(summary.notes || [])];
   } else {
     const lines = hintsOn ? (summary.notes || []) : [];
     highlight = DAILY_ROUND_HIGHLIGHTS_ENABLED ? (lines[0] || "") : "";
-    details = highlight ? lines.slice(1, 2) : lines;
+    details = highlight ? lines.slice(1) : lines;
   }
   const encore = document.getElementById("dailyRoundEncoreBtn");
   if (encore) {

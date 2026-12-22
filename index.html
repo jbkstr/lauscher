@@ -1788,6 +1788,10 @@
         <div id="centralStageCard" class="central-stage stage-idle">
           <div id="stageBurstLayer" class="stage-burst-layer" aria-hidden="true"></div>
           <div id="stageMascotWrap" class="stage-mascot"></div>
+          <!-- Momente wie „Sitzt jetzt sicher“ (js/stage-moments.js) stehen solange an Stelle der drei Zeilen darunter -->
+          <span id="stageMomentKicker" class="stage-sub stage-moment-line hidden"></span>
+          <div id="stageMomentName" class="stage-main stage-moment-line hidden"></div>
+          <span id="stageMomentLevel" class="stage-desc stage-moment-line hidden"></span>
           <span id="stageSubtext" class="stage-sub">STATUS</span>
           <div id="stageMainText" class="stage-main">Bereit</div>
           <span id="stageFunctionText" class="stage-desc">Drücke unten auf Abspielen</span>
@@ -4591,10 +4595,11 @@
   </div>
 
   <!-- Barrierefreiheit: unsichtbare Ansagen für Bildschirmleser (announceForScreenReader in js/exercise-stage.js).
-       Außerhalb von .app-shell, die bei offenen Dialogen inert ist. Toasts haben einen eigenen Bereich, damit sie das
-       Ergebnis einer Antwort nicht verdrängen; #appToast selbst ist bis zum Einblenden nicht gerendert. -->
+       Außerhalb von .app-shell, die bei offenen Dialogen inert ist. Toasts und Bühnen-Momente haben eigene Bereiche, damit
+       sie das Ergebnis einer Antwort nicht verdrängen; #appToast selbst ist bis zum Einblenden nicht gerendert. -->
   <div id="a11yAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="a11yToastAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11yMomentAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="appToast" class="app-toast hidden"></div>
 
   <!-- Dezenter Rand-Pfeil-Indikator für die iOS-Zurück-Wischgeste (nur native iOS-App / Standalone-PWA) -->
@@ -4675,6 +4680,7 @@
   <script src="js/playback.js"></script>
   <script src="js/musical-moments.js"></script>
   <script src="js/musical-moments-harmony.js"></script>
+  <script src="js/stage-moments.js"></script>
   <script src="js/tutorial-recipes.js"></script>
   <script src="js/notation-melody-entry.js"></script>
   <script src="js/notation-rhythm-entry.js"></script>

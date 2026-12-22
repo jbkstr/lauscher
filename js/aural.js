@@ -339,7 +339,7 @@ function finishAural(ex, skip = false) {
   if (!skip && state.settings.autoNextAfterCorrect && !isAuralDescription(ex)) {
     audioEngine.registerTimer(() => {
       if (state.currentView === "exercise" && state.settings.autoNextAfterCorrect) advanceAural(ex);
-    }, 1700);
+    }, holdForStageMoment(1700));
   }
 }
 

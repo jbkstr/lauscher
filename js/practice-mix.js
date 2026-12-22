@@ -374,7 +374,7 @@ function applyPracticeMixStepSettings(step) {
     state.activeBpm = bpm;
     state.hasManualExerciseBpm = false;
   }
-  if (state.focusDrill) state.focusDrill = null;
+  cancelFocusDrill();
   if (typeof syncAutoNextControls === "function") syncAutoNextControls();
   state.updateHeaderSubtext();
 }
@@ -501,18 +501,6 @@ function showPracticeMixStepToast(idx) {
   showAppToast(msg, "success");
 }
 
-function snapshotPracticeMixStepProgress(r, stepIdx) {
-  if (!r || !r.stepNodeKeys) return;
-  const nodeKey = typeof getPracticeNodeKeyFromSettings === "function" ? getPracticeNodeKeyFromSettings() : null;
-  r.stepNodeKeys[stepIdx] = nodeKey || "";
-  if (!nodeKey || Object.prototype.hasOwnProperty.call(r.statusBefore, nodeKey)) return;
-  r.statusBefore[nodeKey] = typeof getPracticeNodeStatus === "function" ? getPracticeNodeStatus(nodeKey) : "";
-  const st = typeof getPracticeNodeStats === "function" ? getPracticeNodeStats(nodeKey) : null;
-  if (st?.mastered && st.refreshDueDay) {
-    r.refreshBefore[nodeKey] = { stage: st.refreshStage, dueDay: st.refreshDueDay };
-  }
-}
-
 function startPracticeMix(mix, returnView = state.currentView === "home" ? "home" : "space") {
   if (!mix || !Array.isArray(mix.steps) || mix.steps.length === 0 || state.exam?.active) return false;
 
@@ -553,9 +541,6 @@ function startPracticeMix(mix, returnView = state.currentView === "home" ? "home
     solved: 0,
     firstTry: 0,
     stepStats: runnableSteps.map(() => ({ done: 0, solved: 0, firstTry: 0, elapsedSec: 0 })),
-    stepNodeKeys: runnableSteps.map(() => ""),
-    statusBefore: {},
-    refreshBefore: {},
     results: {},
     prevSettings: snapshotPracticeMixSettings(),
     prevHasManualBpm: Boolean(state.hasManualExerciseBpm),
@@ -566,7 +551,6 @@ function startPracticeMix(mix, returnView = state.currentView === "home" ? "home
   };
 
   applyPracticeMixStepSettings(state.practiceMix.steps[0]);
-  snapshotPracticeMixStepProgress(state.practiceMix, 0);
   state.exerciseReturnView = returnView;
   switchView("exercise", { preserveBpm: true });
   state.updateHeaderSubtext();
@@ -602,7 +586,6 @@ function beforePracticeMixExercise() {
       r.elapsedSecInStep = 0;
       r.timeUpInStep = false;
       applyPracticeMixStepSettings(r.steps[r.stepIdx]);
-      snapshotPracticeMixStepProgress(r, r.stepIdx);
       startPracticeMixTicker();
       r.offerTutorial = true;
       showPracticeMixStepToast(r.stepIdx);
@@ -736,47 +719,13 @@ function restorePracticeMixSettings(r) {
 }
 
 function buildPracticeMixHighlight(r) {
-  if (!r || !r.solved) return { text: "", perfectStepIdx: -1 };
-  const nodeKeys = Array.isArray(r.stepNodeKeys) ? r.stepNodeKeys : [];
-  const statusBefore = r.statusBefore || {};
-  const refreshBefore = r.refreshBefore || {};
+  if (!r || !r.solved) return { text: "", more: [], perfectStepIdx: -1 };
 
-  // 1. Eine Stufe im Mix wurde neu „sicher“
-  if (typeof getPracticeNodeStatus === "function") {
-    for (let idx = 0; idx < r.steps.length; idx++) {
-      const nodeKey = nodeKeys[idx];
-      if (!nodeKey || statusBefore[nodeKey] === "mastered") continue;
-      if (getPracticeNodeStatus(nodeKey) === "mastered") {
-        return {
-          text: tf("Sitzt jetzt sicher: {name}", "Now mastered: {name}", { name: getSavedExerciseDisplayTitle(r.steps[idx]) }),
-          perfectStepIdx: -1
-        };
-      }
-    }
-  }
+  // 1. Neu sichere und aufgefrischte Stufen: die erste als Überschrift, alle weiteren darunter
+  const [text, ...more] = getLevelChangeLines(r);
+  if (text) return { text, more, perfectStepIdx: -1 };
 
-  // 2. Ein fälliger Auffrisch-Check einer Stufe im Mix wurde bestanden
-  if (typeof getPracticeNodeStats === "function" && typeof NODE_REFRESH_INTERVAL_DAYS !== "undefined") {
-    const maxStage = NODE_REFRESH_INTERVAL_DAYS.length - 1;
-    for (let idx = 0; idx < r.steps.length; idx++) {
-      const nodeKey = nodeKeys[idx];
-      const before = nodeKey ? refreshBefore[nodeKey] : null;
-      if (!before) continue;
-      const after = getPracticeNodeStats(nodeKey);
-      if (!after?.mastered || after.refreshDueDay === before.dueDay) continue;
-      const passed = after.refreshStage > before.stage || (before.stage === maxStage && after.refreshStage === maxStage);
-      if (passed) {
-        return {
-          text: tf("Aufgefrischt – sitzt weiter sicher: {name}", "Refreshed – still mastered: {name}", {
-            name: getSavedExerciseDisplayTitle(r.steps[idx])
-          }),
-          perfectStepIdx: -1
-        };
-      }
-    }
-  }
-
-  // 3. Derselbe Klang erst verwechselt, dann zweimal hintereinander auf Anhieb erkannt
+  // 2. Derselbe Klang erst verwechselt, dann zweimal hintereinander auf Anhieb erkannt
   const results = r.results ? Object.values(r.results) : [];
   for (const { scope, key, seq } of results) {
     if (!Array.isArray(seq) || !seq.includes(0) || seq.slice(-2).join("") !== "11") continue;
@@ -786,12 +735,13 @@ function buildPracticeMixHighlight(r) {
     if (label) {
       return {
         text: tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label }),
+        more: [],
         perfectStepIdx: -1
       };
     }
   }
 
-  // 4. Ein Abschnitt mit mindestens zwei Aufgaben gelang vollständig auf Anhieb
+  // 3. Ein Abschnitt mit mindestens zwei Aufgaben gelang vollständig auf Anhieb
   for (let idx = 0; idx < r.steps.length; idx++) {
     const st = r.stepStats?.[idx];
     if (!st || st.done < 2 || st.firstTry !== st.done) continue;
@@ -800,15 +750,16 @@ function buildPracticeMixHighlight(r) {
         n: st.done,
         block: getSavedExerciseDisplayTitle(r.steps[idx])
       }),
+      more: [],
       perfectStepIdx: idx
     };
   }
 
-  return { text: "", perfectStepIdx: -1 };
+  return { text: "", more: [], perfectStepIdx: -1 };
 }
 
 function buildPracticeMixSummary(r, { completed }) {
-  const { text: highlight, perfectStepIdx } = buildPracticeMixHighlight(r);
+  const { text: highlight, more: moreHighlights, perfectStepIdx } = buildPracticeMixHighlight(r);
   const notes = [];
   r.steps.forEach((step, idx) => {
     const st = r.stepStats[idx];
@@ -834,6 +785,7 @@ function buildPracticeMixSummary(r, { completed }) {
     done: r.done,
     firstTry: r.firstTry,
     highlight,
+    moreHighlights,
     notes
   };
 }
@@ -876,7 +828,10 @@ function endPracticeMix({ reason = "left" } = {}) {
   restorePracticeMixSettings(r);
   state.practiceMix = null;
 
-  if (reason === "replaced") return;
+  if (reason === "replaced") {
+    showLevelChangesToast(r);
+    return;
+  }
 
   if (r.finishing) {
     const summary = buildPracticeMixSummary(r, { completed: true });
@@ -888,7 +843,7 @@ function endPracticeMix({ reason = "left" } = {}) {
   if (reason === "left" && r.done >= PRACTICE_MIX_SUMMARY_MIN_TASKS && typeof openDailyRoundSummary === "function") {
     const summary = buildPracticeMixSummary(r, { completed: false });
     setTimeout(() => openDailyRoundSummary(summary), 0);
-  } else if (typeof showAppToast === "function") {
+  } else if (!showLevelChangesToast(r)) {
     showAppToast(tr("Mix beendet", "Mix ended"), "success");
   }
 }

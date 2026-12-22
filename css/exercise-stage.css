@@ -609,6 +609,106 @@
   color: var(--raccoon-mid);
 }
 
+/* Momente wie „Sitzt jetzt sicher“ (js/stage-moments.js): drei eigene Zeilen mit den Klassen der gewohnten, die solange
+   ausgeblendet sind. Farben, Themes und Verdichtung gelten dadurch von selbst mit. */
+.stage-moment-line:not(.hidden) ~ :is(#stageSubtext, #stageMainText, #stageFunctionText) {
+  display: none !important;
+}
+
+#stageMomentKicker {
+  text-transform: uppercase;
+}
+
+.stage-moment-line > svg {
+  width: 1.4em;
+  height: 1.4em;
+  margin-inline-end: 0.32em;
+  vertical-align: -0.34em;
+}
+
+/* Übungsnamen sind länger als die meisten Antworten: kleiner gesetzt, bei Bedarf zweizeilig */
+.central-stage:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > #stageMomentName {
+  font-size: 1.14rem;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+@container exstage (max-height: 94px) {
+  .central-stage:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > #stageMomentName {
+    font-size: 0.94rem;
+  }
+}
+
+@container exstage (max-height: 82px) {
+  .central-stage:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > #stageMomentName {
+    white-space: nowrap;
+  }
+}
+
+:root.no-container-queries #viewExercise:is(.fit-2, .fit-3) .central-stage > #stageMomentName {
+  font-size: 0.94rem;
+}
+
+:root.no-container-queries #viewExercise.fit-3.fit-4 .central-stage > #stageMomentName {
+  white-space: nowrap;
+}
+
+/* Über der Abstandshilfe bleibt nur eine Zeile für den Namen */
+#viewExercise #centralStageCard.has-interval-visual > #stageMomentName {
+  font-size: 0.98rem;
+}
+
+@media (max-width: 340px) {
+  #viewExercise .central-stage:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > #stageMomentName {
+    font-size: 0.98rem;
+  }
+
+  #viewExercise #centralStageCard.has-interval-visual > .stage-moment-line {
+    padding-inline-end: 0.4rem;
+  }
+}
+
+/* Schmale Bühne im Querformat: Die Zeilen rücken neben den Sticker und nutzen dort die ganze Breite. „Vorhin verwechselt,
+   jetzt erkannt“ (.stage-comeback-line) steht als dritte Zeile darunter. */
+@media (orientation: landscape) and (max-width: 700px) and (max-height: 540px) {
+  #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage) > :is(.stage-moment-line, .stage-comeback-line) {
+    padding-inline: 3.4rem 0.35rem;
+  }
+
+  #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-desc.stage-comeback-line {
+    padding-inline: 0.35rem;
+  }
+
+  @container exstage (max-height: 94px) {
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage) > :is(.stage-sub, .stage-main, .stage-desc):is(.stage-moment-line, .stage-comeback-line) {
+      padding-inline-start: 2.2rem;
+    }
+  }
+
+  #viewExercise #centralStageCard.is-sing-match > .stage-moment-line {
+    padding-inline-end: 0;
+  }
+
+  #viewExercise #centralStageCard.is-sing-match > #stageMomentName {
+    font-size: 0.94rem;
+    white-space: normal;
+  }
+
+  :root.no-container-queries #viewExercise .central-stage > #stageMomentName {
+    font-size: 0.94rem;
+  }
+
+  :root.no-container-queries #viewExercise .central-stage > #stageMomentLevel {
+    -webkit-line-clamp: 1;
+  }
+}
+
+/* Sitzt Lauschebär beim Antwortfeld oder ist er ausgeblendet, bleibt kein Rand für ihn frei */
+#viewExercise #centralStageCard.has-detached-mascot:not(.is-sing-match):not(.is-soundstage) > :is(.stage-sub, .stage-main, .stage-desc):is(.stage-moment-line, .stage-comeback-line),
+:root[data-stage-sticker="off"] #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage) > :is(.stage-moment-line, .stage-comeback-line) {
+  padding-inline: 0.35rem;
+}
+
 .stage-playing {
   border-color: var(--sage-strong);
   background-color: var(--sage-soft);

@@ -406,7 +406,7 @@ function scheduleNotationBuildAdvance(ex, withAudio) {
   audioEngine.registerTimer(() => {
     if (state.currentView !== "exercise" || state.exam?.active || !state.settings.autoNextAfterCorrect) return;
     if (ex.targetItem === target) advanceNotationBuild(ex);
-  }, delay);
+  }, holdForStageMoment(delay));
 }
 
 function playNotationEntrySolution(ex) {
