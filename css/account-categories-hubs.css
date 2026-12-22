@@ -4428,6 +4428,7 @@ button.account-row:focus-visible {
 /* Abschluss-CTA „Jetzt im Gehör trainieren“: weiße Karte + 40-px-Kachel + ein klarer Primär-Knopf */
 #viewKnowledgeDetail .train-ear-cta {
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
   margin-top: 0.35rem;
@@ -4448,9 +4449,10 @@ button.account-row:focus-visible {
   place-items: center;
 }
 
+/* Passt das längste Wort nicht mehr neben den Knopf, rutscht dieser in eine eigene Zeile und füllt sie */
 #viewKnowledgeDetail .train-ear-cta-text {
-  flex: 1;
-  min-width: 0;
+  flex: 999 1 0;
+  min-width: min-content;
   gap: 0.12rem;
 }
 
@@ -4468,7 +4470,8 @@ button.account-row:focus-visible {
 }
 
 #viewKnowledgeDetail .train-ear-cta-btn {
-  flex: none;
+  flex: 1 0 auto;
+  align-items: center;
   min-height: 40px;
   padding: 0.5rem 1rem;
   border-radius: var(--radius-md);
