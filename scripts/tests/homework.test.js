@@ -22,6 +22,7 @@ module.exports = (t) => {
     opts.intervalCustomScope = pick(R.intervalCustomScope);
     const keys = ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"];
     opts.intervalCustomPool = keys.filter(() => rng() < 0.5).slice(0, 8);
+    opts.intervalMelodicThenHarmonic = rng() < 0.5;
     opts.solfegeCustomKey = pick(R.solfegeCustomKey);
     opts.solfegeCustomTonality = pick(R.solfegeCustomTonality);
     opts.solfegeCustomRange = pick(R.solfegeCustomRange);
@@ -230,6 +231,43 @@ module.exports = (t) => {
     delete state.__baseSettings;
     assert.ok(cases >= 150, `zu wenige Fälle (${cases})`);
     assert.deepStrictEqual(problems.slice(0, 20), [], problems.slice(0, 20).join("\n"));
+  });
+
+  t.test("Start aus dem Link übernimmt jede Option und ersetzt eigene Voreinstellungen (danach geteilt ergibt sich derselbe Link)", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    sb.switchView = () => {};
+    sb.setModalVisibility = () => {};
+    sb.clearHomeworkUrlHash = () => {};
+    const rounds = ctx.iterations({ fast: 1, standard: 4, deep: 25 });
+    const comparable = (hw) => {
+      const out = withoutDefaults(hw);
+      delete out.title;
+      if (out.intervalCustomPool) out.intervalCustomPool.sort();
+      return out;
+    };
+    const problems = [];
+    let combos = 0;
+    for (const [mode, spec] of Object.entries(getLex("EXERCISE_MODE_REGISTRY"))) {
+      for (const level of spec.levels) {
+        for (let i = 0; i < rounds; i++) {
+          // Auf dem Gerät ist dieselbe Übung bereits mit anderen Optionen eingestellt
+          sb.applyHomeworkConfigAndLaunch({ mode, level, ...randomOptions(ctx.rng, mode), ...(mode === "melody" ? { melodyRange: level } : {}) });
+          state.hasManualExerciseBpm = false;
+          const link = sb.encodeHomeworkHash({ mode, level, ...randomOptions(ctx.rng, mode), ...(mode === "melody" ? { melodyRange: level } : {}) });
+          const hw = sb.parseHomeworkHash(link);
+          if (hw.intervalMelodicThenHarmonic) combos++;
+          assert.ok(sb.applyHomeworkConfigAndLaunch(hw));
+          try {
+            assert.deepStrictEqual(comparable(sb.buildHomeworkPayloadFromCurrentExercise()), comparable(hw));
+          } catch (_) {
+            problems.push(`${mode} L${level} #${i}: ${JSON.stringify(comparable(hw))}\n  → ${JSON.stringify(comparable(sb.buildHomeworkPayloadFromCurrentExercise()))}`);
+          }
+        }
+      }
+    }
+    assert.ok(combos > 5, "„Nacheinander + zusammen“ kam im Test nicht vor");
+    assert.deepStrictEqual(problems.slice(0, 10), [], problems.slice(0, 10).join("\n"));
   });
 
   t.test("Fuzzing: Müll-Payloads & kaputte Hashes → nie eine Exception, nur null oder gültige bereinigte Daten", { tier: "standard" }, (ctx) => {

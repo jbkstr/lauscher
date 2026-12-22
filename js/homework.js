@@ -950,74 +950,9 @@ function applyHomeworkConfigAndLaunch(hw, { activatePath = true } = {}) {
     cleanupActiveExamState({ restoreSettings: true });
   }
 
-  const mode = clean.mode;
-  if (isSingMatchMode(mode) && typeof state.setSingMatchLevel === "function") {
-    state.setMode(mode);
-    state.setSingMatchLevel(mode, clean.level);
-    if (mode === "sing-interval") {
-      state.settings.singIntervalDirection = clean.singIntervalDirection || "up";
-    }
-  } else if (isMidiPlayMode(mode) && typeof state.setMidiPlayLevel === "function") {
-    state.setMode(mode);
-    state.setMidiPlayLevel(mode, clean.level);
-    if (mode === "midi-interval") {
-      state.settings.midiIntervalDirection = clean.midiIntervalDirection || "up";
-    }
-  } else if (mode === "interval-custom") {
-    state.setMode("interval-custom");
-    state.settings.intervalCustomRoot = clean.intervalCustomRoot || "random";
-    state.settings.intervalCustomScale = clean.intervalCustomScale || "ionian";
-    state.settings.intervalCustomScope = clean.intervalCustomScope || "full";
-    state.settings.intervalCustomPool = Array.isArray(clean.intervalCustomPool) ? [...clean.intervalCustomPool] : null;
-  } else {
-    applyModeAndLevelFromConfig({
-      mode: clean.mode,
-      level: clean.level,
-      bpm: clean.bpm || 0,
-      melodyRange: clean.melodyRange || (mode === "melody" ? clean.level : undefined),
-      melodyKeyMode: clean.melodyKeyMode || "fixed",
-      melodyOctaveMode: clean.melodyOctaveMode || "single",
-      melodyStyle: clean.melodyStyle || "steady",
-      melodyPulse: clean.melodyPulse !== false,
-      notationKeyMode: clean.notationKeyMode || "none"
-    });
-  }
-
-  if (isCadenceMode(mode)) {
-    state.settings.cadencePos = clean.cadencePos === "random" ? "random" : "last";
-    state.settings.keyMode = clean.keyMode || "fixed";
-    state.settings.timeSig = clean.timeSignature || "4/4";
-  }
-  if (isCadenceEndingMode(mode)) {
-    state.settings.keyMode = clean.keyMode || "fixed";
-  }
-  if (mode === "solfege" && clean.level === 17) {
-    state.settings.solfegeCustomKey = clean.solfegeCustomKey || "C";
-    state.settings.solfegeCustomTonality = clean.solfegeCustomTonality || "major";
-    state.settings.solfegeCustomRange = clean.solfegeCustomRange || "full";
-    state.settings.solfegeCustomOctave = clean.solfegeCustomOctave || "single";
-  }
-  if (mode === "rhythm-tap") {
-    state.settings.rhythmTapReadMode = Boolean(clean.rhythmTapReadMode);
-    state.settings.rhythmTapClick = clean.rhythmTapClick !== false;
-  }
-  if (mode.startsWith("modes-")) {
-    state.settings.modesRoot = clean.modesRoot || "auto";
-    state.settings.modesRootPad = Boolean(clean.modesRootPad);
-  }
-  if (CHORD_ROOT_MODES.includes(mode)) {
-    state.settings.chordRoot = clean.chordRoot || "0";
-  }
-
-  const hasCustomBpm = Boolean(clean.bpm && clean.bpm >= 55);
-  if (hasCustomBpm) {
-    state.settings.bpm = clean.bpm;
-    state.settings.randomBpm = false;
-    state.activeBpm = clean.bpm;
-    state.hasManualExerciseBpm = true;
-    const inlineSlider = document.getElementById("inlineBpmSlider");
-    if (inlineSlider) inlineSlider.value = clean.bpm;
-  }
+  // Derselbe Weg wie bei gemerkten Übungen, Mixen und Lernpfaden – so kommt jede Option aus dem Link an
+  const { applied, hasCustomBpm } = applyFullExerciseConfigToState(clean);
+  if (!applied) return false;
 
   if (typeof markSessionActivity === "function") markSessionActivity();
   state.exerciseReturnView = "home";

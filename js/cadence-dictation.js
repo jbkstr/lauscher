@@ -912,10 +912,8 @@ function finishCadenceDictation(ex = state.currentExercise, skip = false) {
   }
 
   syncCadenceDictationUI(ex);
-  const withAudio = !skip && shouldPlayCorrectAnswerAudio();
-  if (withAudio) {
-    playCadenceDictationPassage(ex, { mode: "full" });
-  }
+  const withAudio = !skip && shouldPlayCorrectAnswerAudio()
+    && playCadenceDictationPassage(ex, { mode: "full", asSolution: true }) === "playing";
   document.querySelector("[data-entry-check]")?.focus({ preventScroll: true });
   announceForScreenReader(
     skip
@@ -988,7 +986,7 @@ function handleCadenceDictationPlaybackStatus(ex, status, modeLabel) {
   }
 }
 
-function playCadenceDictationPassage(ex = state.currentExercise, { mode = "full", sectionIndex = null, asHelp = false } = {}) {
+function playCadenceDictationPassage(ex = state.currentExercise, { mode = "full", sectionIndex = null, asHelp = false, asSolution = false } = {}) {
   if (!ex || !ex.isCadenceDictation) return "invalid";
   // Der erste Durchlauf spielt immer die vollständige Folge.
   const effectiveSection = mode === "section"
@@ -1031,6 +1029,8 @@ function playCadenceDictationPassage(ex = state.currentExercise, { mode = "full"
   if (status === "playing" && effectiveSection == null && !voiceIds) {
     ex.hasPlayedFull = true;
   }
+  // Kann die Lösung nicht klingen (stumm, nur Bass), bleibt der Erfolg auf der Bühne statt eines Mixer-Hinweises
+  if (asSolution && status !== "playing") return status;
   handleCadenceDictationPlaybackStatus(ex, status, mode);
   return status;
 }

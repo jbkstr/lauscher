@@ -1467,6 +1467,13 @@ button.account-row:focus-visible {
   margin: 0;
 }
 
+/* Kopie eines beschädigten Profils: Erklärung und darunter zwei Knöpfe */
+.account-profile-rescue {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
 /* ---------- Konto-Blatt (ein Modal für Profil, Sammlung, Prüfungen, Mix & Farbeditor) ---------- */
 .account-sheet-dialog {
   max-width: 500px;
