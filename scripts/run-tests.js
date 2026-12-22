@@ -757,6 +757,7 @@ runTest("Hausaufgaben-Links & Offline-QR-Code: Roundtrip, Sanitization & ISO-Str
   const prevSettings = { ...st.settings };
   const prevNotation = st.profile.notation;
   const prevMixes = [...(st.profile.mixes || [])];
+  const prevView = st.currentView;
   try {
     st.settings.mode = "cadence";
     st.settings.difficulty = 2;
@@ -787,6 +788,9 @@ runTest("Hausaufgaben-Links & Offline-QR-Code: Roundtrip, Sanitization & ISO-Str
     st.profile.notation = "de";
     assert.equal(sb.getHomeworkPitchClassName("11"), "H", "Deutsche Notation zeigt H");
   } finally {
+    // Der echte Start öffnet eine Übungs-Einführung – ohne Aufräumen pausiert sie z. B. den Übe-Mix-Zähler späterer Tests
+    sb.stopExerciseTutorial({ refreshExercise: false });
+    st.currentView = prevView;
     Object.assign(st.settings, prevSettings);
     st.profile.notation = prevNotation;
     st.profile.mixes = prevMixes;

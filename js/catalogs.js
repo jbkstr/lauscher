@@ -6,6 +6,8 @@
 "use strict";
 
 const PERSONAL_PROFILE_STORAGE_KEY = "lauschebaer_profile_v1";
+// Unveränderter Text eines Profils, das sich nicht vollständig lesen ließ (siehe loadUserProfile)
+const PROFILE_RESCUE_STORAGE_KEY = "lauschebaer_profile_rescue_v1";
 const PROFILE_ROLE_DEFAULT = "self";
 const PROFILE_ROLE_OPTIONS = {
   self:     { key: "self",     label: "Selbstlerner",      hint: "Ich übe eigenständig für mich" },
@@ -33,6 +35,8 @@ const PROFILE_FOCUS_CATEGORY_MAP = {
   production: ["production"],
   modes:      ["modes"]
 };
+// Gemerkte Übungs-Einführungen. Die Grenze schützt nur vor aufgeblähten Profilen und liegt weit über der Zahl der Gruppen.
+const SEEN_TUTORIALS_MAX = 96;
 
 function getFocusedHomeCategories(profile = state?.profile) {
   const focusKeys = getResolvedProfileFocuses(profile);
@@ -3018,7 +3022,7 @@ function sanitizeUserProfile(raw) {
     singVoiceRange: ["mixed", "soprano", "alto", "tenor", "bass"].includes(raw.singVoiceRange) ? raw.singVoiceRange : "",
     exerciseTutorials: raw.exerciseTutorials !== false,
     seenTutorials: Array.isArray(raw.seenTutorials)
-      ? Array.from(new Set(raw.seenTutorials.filter(k => typeof k === "string" && /^[a-z0-9-]{2,32}$/.test(k)))).slice(0, 32)
+      ? Array.from(new Set(raw.seenTutorials.filter(k => typeof k === "string" && /^[a-z0-9-]{2,32}$/.test(k)))).slice(-SEEN_TUTORIALS_MAX)
       : [],
     modesRootHintSeen: Boolean(raw.modesRootHintSeen),
     chordRootHintSeen: Boolean(raw.chordRootHintSeen),
@@ -3046,26 +3050,89 @@ function sanitizeUserProfile(raw) {
   };
 }
 
+// ---------- Beschädigtes Profil ----------
+// Lässt sich das gespeicherte Profil nicht vollständig lesen, übernimmt loadUserProfile() jedes noch lesbare Feld und
+// hebt den alten Text unverändert als Kopie auf, bevor ihn das nächste Speichern ersetzt. Das Konto zeigt die Kopie,
+// bis sie wiederhergestellt oder gelöscht ist (js/profile.js, „Kopie eines beschädigten Profils“).
+let _profileRescuePending = false; // Lesen fehlgeschlagen, Kopie noch nicht angelegt
+let _profileDamageFound = false;   // in dieser Sitzung aufgefallen → Hinweis nach dem Start
+
+function getProfileRescueCopy() {
+  try {
+    return (typeof localStorage !== "undefined" && localStorage.getItem(PROFILE_RESCUE_STORAGE_KEY)) || "";
+  } catch (_err) {
+    return "";
+  }
+}
+
+/** Legt die Kopie an, falls eine aussteht. false: noch nicht möglich, das Profil darf dann nicht überschrieben werden. */
+function keepProfileRescueCopy() {
+  if (!_profileRescuePending) return true;
+  try {
+    const raw = localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY) || "";
+    // Ohne ein einziges ausgefülltes Feld gibt es nichts zu retten; eine ausführlichere ältere Kopie bleibt stehen
+    if (/"\w+"\s*:\s*[^\s,}]/.test(raw) && raw.length > getProfileRescueCopy().length) {
+      localStorage.setItem(PROFILE_RESCUE_STORAGE_KEY, raw);
+    }
+    _profileRescuePending = false;
+    return true;
+  } catch (_err) {
+    return false;
+  }
+}
+
+/** Kopie bewusst aufgeben (gelöscht, wiederhergestellt oder alles zurückgesetzt). */
+function clearProfileRescueCopy() {
+  _profileRescuePending = false;
+  try {
+    if (typeof localStorage !== "undefined") localStorage.removeItem(PROFILE_RESCUE_STORAGE_KEY);
+  } catch (_err) {}
+}
+
+function readStoredUserProfile(parsed) {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new TypeError("profile is not an object");
+  const needsLegacyThemes = !(Number(parsed.schemaVersion) >= 2);
+  return sanitizeUserProfile(migrateUserProfileSchema(parsed, {
+    legacyCustomThemes: needsLegacyThemes ? loadLegacyCustomThemesFromStorage() : null
+  }));
+}
+
+/** Feld für Feld: Ein einzelner Fehler (kaputter Wert, Fehler in einer Teilprüfung) kostet nur dieses Feld. */
+function rescueReadableProfileFields(parsed) {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+  const { schemaVersion, ...fields } = parsed;
+  let kept = { schemaVersion };
+  let rescued = null;
+  for (const [key, value] of Object.entries(fields)) {
+    try {
+      const next = { ...kept, [key]: value };
+      rescued = readStoredUserProfile(next);
+      kept = next;
+    } catch (_err) {}
+  }
+  return rescued;
+}
+
 function loadUserProfile() {
+  let parsed = null;
   try {
     if (typeof localStorage === "undefined") return createDefaultProfile();
     const raw = localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY);
-    if (!raw) {
-      // Kein Profil, aber evtl. Alt-Themes aus einer sehr frühen Version
-      const def = createDefaultProfile();
-      def.customThemes = loadLegacyCustomThemesFromStorage();
-      return def;
+    if (raw) {
+      parsed = JSON.parse(raw);
+      return readStoredUserProfile(parsed);
     }
-    const parsed = JSON.parse(raw);
-    const needsLegacyThemes = !(Number(parsed?.schemaVersion) >= 2);
-    return sanitizeUserProfile(migrateUserProfileSchema(parsed, {
-      legacyCustomThemes: needsLegacyThemes ? loadLegacyCustomThemesFromStorage() : null
-    }));
   } catch (_err) {
-    const def = createDefaultProfile();
-    def.customThemes = loadLegacyCustomThemesFromStorage();
-    return def;
+    _profileDamageFound = true;
+    _profileRescuePending = true;
+    keepProfileRescueCopy();
+    const rescued = rescueReadableProfileFields(parsed);
+    if (rescued) return rescued;
   }
+  // Kein (lesbares) Profil, aber evtl. Alt-Themes aus einer sehr frühen Version
+  const def = createDefaultProfile();
+  def.customThemes = loadLegacyCustomThemesFromStorage();
+  return def;
 }
 
 // Die Start-Aufgabe, die app.js beim Laden im Hintergrund erzeugt, darf nichts speichern: Bei einem Erststart
@@ -3110,6 +3177,8 @@ function saveUserProfile(profile, options = null) {
     if (typeof localStorage === "undefined") return false;
     const built = buildPersistedUserProfile(profile);
     sanitized = built.sanitized;
+    // Ein beschädigter alter Stand wird erst ersetzt, wenn seine Kopie sicher liegt
+    if (!keepProfileRescueCopy()) throw new Error("profile copy missing");
     localStorage.setItem(PERSONAL_PROFILE_STORAGE_KEY, JSON.stringify(built.persisted));
   } catch (_err) {
     if (!options?.silent) notifyStorageSaveFailed();

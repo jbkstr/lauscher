@@ -1583,6 +1583,14 @@
           </button>
         </div>
         <p id="spaceStorageHint" class="account-storage-hint hidden" data-i18n="space.safariStorageHint">Hinweis für Safari: iOS löscht lokale Daten von Webseiten, die 7 Tage lang nicht geöffnet wurden. Sichere dein Profil ab und zu. Als App auf dem Home-Bildschirm („Teilen → Zum Home-Bildschirm“) bleiben die Daten erhalten – sie startet aber mit eigenem Speicher, also vorher Profil sichern und dort laden.</p>
+        <!-- Kopie eines beschädigten Profils: nur sichtbar, solange es eine gibt (renderProfileRescueHint, js/profile.js) -->
+        <div id="spaceProfileRescue" class="account-storage-hint account-profile-rescue hidden" role="group" aria-labelledby="spaceProfileRescueText">
+          <p id="spaceProfileRescueText"></p>
+          <div class="account-btn-row">
+            <button id="profileRescueMainBtn" type="button" class="btn-tool account-export-local-btn"></button>
+            <button id="profileRescueDeleteBtn" type="button" class="btn-tool account-btn-danger"></button>
+          </div>
+        </div>
         <div class="account-card account-card-group">
           <button id="exportProfileBtn" type="button" class="account-row account-row-action">
             <span class="account-row-tile tile-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>

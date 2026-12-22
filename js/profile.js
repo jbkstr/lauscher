@@ -1771,6 +1771,7 @@ function renderProfileAccountView(options = {}) {
     rotateMascotSlot("spaceMascotSvg", "idle", { slot: "space", forceRotate: true });
   }
   document.getElementById("spaceProfileEditBtn")?.classList.toggle("is-suggested", shouldAutoOpenProfileEdit(p));
+  renderProfileRescueHint();
 
   const titleEl = document.getElementById("spaceGreetingTitle");
   const subEl = document.getElementById("spaceGreetingSub");
@@ -2822,10 +2823,10 @@ async function initStoragePersistence() {
   document.getElementById("spaceStorageHint")?.classList.toggle("hidden", !showSafariHint);
 }
 
-function getProfileBackupFileName() {
+function getProfileBackupFileName(prefix = "") {
   const d = new Date();
   const pad = n => String(n).padStart(2, "0");
-  return `lauscher-profil-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+  return `lauscher-profil-${prefix}${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
 }
 
 function isShareCancelError(err) {
@@ -2902,18 +2903,16 @@ function hideProfileExportChooser() {
 }
 
 function saveProfileBackupLocally() {
-  return runProfileBackupOnce(saveProfileBackupLocallyNow);
+  return runProfileBackupOnce(() => saveProfileBackupLocallyNow());
 }
 
-async function saveProfileBackupLocallyNow() {
+async function saveProfileBackupLocallyNow(json = buildVerifiedProfileBackupJSON(), fileName = getProfileBackupFileName()) {
   hideProfileExportChooser();
   const failMsg = tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again.");
-  const json = buildVerifiedProfileBackupJSON();
   if (!json) {
     setSpaceBackupStatus(failMsg, true);
     return;
   }
-  const fileName = getProfileBackupFileName();
   const toastOk = `✓ ${tr("Profil lokal gespeichert", "Profile saved locally")}`;
 
   const fsPlugin = getCapacitorNativePlugin("Filesystem");
@@ -3249,6 +3248,8 @@ function commitProfileImport(prepared) {
     for (const [key, serialized] of writes) {
       localStorage.setItem(key, serialized);
     }
+    // Ein beschädigter alter Stand ist damit bewusst ersetzt, es steht keine Kopie mehr aus
+    _profileRescuePending = false;
   } catch (_saveErr) {
     rollbackImport();
     return { ok: false, error: "storage" };
@@ -3322,6 +3323,10 @@ function reportProfileImportError(code) {
 function finishProfileImport(prepared) {
   const result = commitProfileImport(prepared);
   if (result.ok) {
+    if (prepared.fromRescueCopy) {
+      clearProfileRescueCopy();
+      renderProfileRescueHint();
+    }
     // Kurz & kompakt wie alle Bestätigungen; die Statuszeile darunter wird geleert statt doppelt zu melden
     setSpaceBackupStatus("", false, { toast: false });
     showAppToast(`✓ ${tr("Profil geladen", "Profile loaded")}`, "success");
@@ -3465,6 +3470,82 @@ function initProfileImportModal() {
   });
 }
 
+// ---------- Kopie eines beschädigten Profils ----------
+// Angelegt beim Laden (js/catalogs.js, „Beschädigtes Profil“). Der Hinweis unter „Lokal & Privat“ bietet an, sie als
+// Datei zu sichern. Lässt sie sich wieder vollständig lesen (etwa nach einem App-Update), bietet er stattdessen an,
+// sie wie eine Sicherung zu laden.
+const PROFILE_RESCUE_NOTICE_DELAY_MS = 1700; // nach dem Startbild
+
+function renderProfileRescueHint() {
+  const wrap = document.getElementById("spaceProfileRescue");
+  if (!wrap) return;
+  const copy = getProfileRescueCopy();
+  wrap.classList.toggle("hidden", !copy);
+  if (!copy) return;
+  const restorable = prepareProfileImport(copy).ok;
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  setText("spaceProfileRescueText", restorable
+    ? tr(
+      "Dein früheres Profil war beschädigt. Die aufgehobene Kopie lässt sich jetzt wieder vollständig lesen.",
+      "Your earlier profile was damaged. The copy that was kept can now be read completely again."
+    )
+    : tr(
+      "Dein gespeichertes Profil war beschädigt. Alles noch Lesbare ist übernommen, der alte Stand liegt als Kopie auf diesem Gerät.",
+      "Your saved profile was damaged. Everything still readable has been kept, and the old state is stored as a copy on this device."
+    ));
+  setText("profileRescueMainBtn", restorable ? tr("Wiederherstellen", "Restore") : tr("Kopie sichern", "Save Copy"));
+  setText("profileRescueDeleteBtn", tr("Kopie löschen", "Delete Copy"));
+}
+
+/** Kopie laden (mit derselben Rückfrage wie „Profil laden“) oder, solange sie nicht lesbar ist, als Datei sichern. */
+function useProfileRescueCopy() {
+  const copy = getProfileRescueCopy();
+  if (!copy) return undefined;
+  const prepared = prepareProfileImport(copy);
+  if (prepared.ok) return openProfileImportConfirm({ ...prepared, fromRescueCopy: true });
+  return runProfileBackupOnce(() => saveProfileBackupLocallyNow(copy, getProfileBackupFileName("kopie-")));
+}
+
+function deleteProfileRescueCopy() {
+  const copy = getProfileRescueCopy();
+  if (!copy) return;
+  clearProfileRescueCopy();
+  // Übernommenen Stand gleich speichern, sonst fiele das beschädigte Profil beim nächsten Start erneut auf
+  saveUserProfile(state.profile);
+  renderProfileRescueHint();
+  showUndoToast(tr("Kopie gelöscht.", "Copy deleted."), () => {
+    try { localStorage.setItem(PROFILE_RESCUE_STORAGE_KEY, copy); } catch (_err) {}
+    renderProfileRescueHint();
+  });
+}
+
+/** Kurz nach dem Start einmal melden, dass das Profil beschädigt war. */
+function showProfileRescueNotice() {
+  setTimeout(() => {
+    if (!_profileDamageFound || !getProfileRescueCopy()) return;
+    const msg = tr(
+      "Dein Profil war beschädigt. Eine Kopie davon liegt unter „Konto“.",
+      "Your profile was damaged. A copy of it is kept under “Account”."
+    );
+    // Eine wiederhergestellte Prüfung nicht durch den Wechsel ins Konto abbrechen
+    showAppToast(msg, "error", 9000, state.exam?.active ? null : {
+      actionLabel: tr("Ansehen", "View"),
+      onAction: openProfileRescueHint
+    });
+  }, PROFILE_RESCUE_NOTICE_DELAY_MS);
+}
+
+function openProfileRescueHint() {
+  if (state.exam?.active) return;
+  switchView("space");
+  setTimeout(() => {
+    document.getElementById("spaceProfileRescue")?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+  }, 60);
+}
+
 // Konto-Reset: zweistufig wie beim App-Reset. Der eigentliche Lösch-Knopf liegt unterhalb
 // (andere Stelle) und ist erst nach kurzer Sperrzeit aktiv – ein Doppeltipp bricht ab.
 const PROFILE_RESET_CONFIRM_DELAY_MS = 2000;
@@ -3570,6 +3651,7 @@ function resetUserProfile() {
     if (!state.profile.notationManual) state.profile.notation = "intl";
     if (!state.profile.intervalNotationManual) state.profile.intervalNotation = "intl";
   }
+  clearProfileRescueCopy();
   saveUserProfile(state.profile);
   if (state.customThemeEditor) state.customThemeEditor.open = false;
   if (CUSTOM_THEME_SLOT_IDS.includes(state.settings.theme)) {
@@ -3737,6 +3819,7 @@ function performFullAppReset() {
   } catch (_err) {
     // Auf eingeschränkten WebViews ignorieren
   }
+  clearProfileRescueCopy();
   if (typeof clearNativeStorageMirror === "function") {
     clearNativeStorageMirror();
   }

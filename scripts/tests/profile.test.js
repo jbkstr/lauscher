@@ -12,6 +12,8 @@ module.exports = (t) => {
   const { assert, sb, getLex, fs, path, ROOT, createStubElement } = t;
 
   const PROFILE_KEY = "lauschebaer_profile_v1";
+  const RESCUE_KEY = "lauschebaer_profile_rescue_v1";
+  const RESCUE_LEX = ["_profileRescuePending", "_profileDamageFound"];
   const plain = (v) => JSON.parse(JSON.stringify(v));
   const kindOf = (v) => (v === null ? "null" : Array.isArray(v) ? "array" : typeof v);
 
@@ -148,7 +150,7 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems.slice(0, 20), [], problems.slice(0, 20).join("\n"));
   });
 
-  t.test("Start mit kaputtem Speicher: jedes Rohformat lädt ein gültiges Profil, ohne zu werfen und ohne den Speicher zu überschreiben", { tier: "fast" }, (ctx) => {
+  t.test("Start mit kaputtem Speicher: jedes Rohformat lädt ein gültiges Profil, ohne zu werfen und ohne den Speicher zu überschreiben", { tier: "fast", lex: RESCUE_LEX }, (ctx) => {
     ctx.resetAppState();
     const ls = sb.localStorage;
     const def = plain(sb.createDefaultProfile());
@@ -175,6 +177,259 @@ module.exports = (t) => {
     } finally {
       ls.getItem = origGet;
     }
+  });
+
+  // ---------- Beschädigtes Profil: Kopie statt stillem Überschreiben ----------
+
+  // Gespeichertes Profil mit echtem Inhalt in vielen Feldern (Text, wie er im localStorage steht)
+  function storedProfileText() {
+    const today = sb.getLevelStatsDay();
+    const p = sb.sanitizeUserProfile(sb.migrateUserProfileSchema(legacyProfile(1, today)));
+    p.notation = "intl";
+    p.notationManual = true;
+    p.weeklyGoalDays = 4;
+    p.seenTutorials = ["interval", "cadence"];
+    p.reviewWeights = sb.sanitizeReviewWeights({ "interval-melodic": { M3: [2, today] } });
+    return JSON.stringify(sb.buildPersistedUserProfile(p).persisted);
+  }
+
+  t.test("Beschädigtes Profil: Der alte Text bleibt nach dem nächsten Speichern als Kopie erhalten, wertloser Text erzeugt keine", { tier: "fast", lex: RESCUE_LEX }, (ctx) => {
+    const state = ctx.resetAppState();
+    const ls = sb.localStorage;
+    const full = storedProfileText();
+
+    // Gesundes oder fehlendes Profil: keine Kopie
+    ls.setItem(PROFILE_KEY, full);
+    assert.strictEqual(sb.loadUserProfile().name, "Mira");
+    assert.strictEqual(ls.getItem(RESCUE_KEY), null);
+    ls.removeItem(PROFILE_KEY);
+    sb.loadUserProfile();
+    assert.strictEqual(ls.getItem(RESCUE_KEY), null);
+    assert.strictEqual(getLex("_profileDamageFound"), false);
+
+    // Abgeschnittener Text: unverändert aufgehoben, auch nachdem das neue Profil gespeichert ist
+    const cut = full.slice(0, Math.floor(full.length * 0.7));
+    ls.setItem(PROFILE_KEY, cut);
+    state.profile = sb.loadUserProfile();
+    assert.strictEqual(getLex("_profileDamageFound"), true);
+    state.profile.name = "Neu";
+    assert.strictEqual(sb.saveUserProfile(state.profile), true);
+    assert.strictEqual(JSON.parse(ls.getItem(PROFILE_KEY)).name, "Neu");
+    assert.strictEqual(ls.getItem(RESCUE_KEY), cut, "alter Text ist nach dem Speichern verloren");
+
+    // Erneut beschädigt: die ausführlichere Kopie bleibt, ein längerer Stand ersetzt sie
+    ls.setItem(PROFILE_KEY, "{\"name\":\"Kurz\",");
+    sb.loadUserProfile();
+    assert.strictEqual(ls.getItem(RESCUE_KEY), cut);
+    const longer = full.slice(0, -1);
+    ls.setItem(PROFILE_KEY, longer);
+    sb.loadUserProfile();
+    assert.strictEqual(ls.getItem(RESCUE_KEY), longer);
+
+    // Nichts Ausgefülltes im Text: keine Kopie, Speichern geht trotzdem
+    for (const junk of ["{", "null", "[]", "\"Mira\"", "123", "undefined", "{\"name\":", "{\"name\": ,", "\u0000\u0001", "x".repeat(5000)]) {
+      ls.clear();
+      ls.setItem(PROFILE_KEY, junk);
+      state.profile = sb.loadUserProfile();
+      assert.strictEqual(ls.getItem(RESCUE_KEY), null, `Kopie für ${JSON.stringify(junk.slice(0, 20))}`);
+      assert.strictEqual(sb.saveUserProfile(state.profile), true);
+      assert.strictEqual(JSON.parse(ls.getItem(PROFILE_KEY)).schemaVersion, getLex("PROFILE_SCHEMA_VERSION"));
+    }
+  });
+
+  t.test("Beschädigtes Profil: Ein Fehler in einer Teilprüfung kostet nur dieses Feld, alles andere bleibt", { tier: "standard", lex: RESCUE_LEX }, (ctx) => {
+    ctx.resetAppState();
+    const ls = sb.localStorage;
+    const full = storedProfileText();
+    const parsed = JSON.parse(full);
+    const fields = Object.keys(parsed).filter(k => k !== "schemaVersion");
+    assert.ok(fields.length > 50, `nur ${fields.length} Felder im Testprofil`);
+    const originalSanitize = sb.sanitizeUserProfile;
+    const problems = [];
+    const check = (broken) => {
+      ls.clear();
+      ls.setItem(PROFILE_KEY, full);
+      sb.sanitizeUserProfile = (raw) => {
+        if (raw && broken.some(k => Object.prototype.hasOwnProperty.call(raw, k))) throw new Error(`Programmfehler bei ${broken}`);
+        return originalSanitize(raw);
+      };
+      const loaded = plain(sb.loadUserProfile());
+      sb.sanitizeUserProfile = originalSanitize;
+      const readable = Object.fromEntries(Object.entries(parsed).filter(([k]) => !broken.includes(k)));
+      // Ist gar kein Feld lesbar, bleibt nur das leere Standardprofil
+      const expected = plain(Object.keys(readable).length > 1 ? originalSanitize(readable) : sb.createDefaultProfile());
+      if (JSON.stringify(loaded) !== JSON.stringify(expected)) {
+        problems.push(`${broken}: abweichend ${Object.keys(expected).filter(k => JSON.stringify(loaded[k]) !== JSON.stringify(expected[k]))}`);
+      }
+      if (ls.getItem(RESCUE_KEY) !== full) problems.push(`${broken}: Kopie fehlt oder ist verändert`);
+    };
+    for (const field of fields) check([field]);
+    for (let i = 0; i < 20; i++) check([...ctx.rng.shuffle([...fields])].slice(0, ctx.rng.int(2, 12)));
+    check(fields);
+    assert.deepStrictEqual(problems, [], problems.slice(0, 10).join("\n"));
+  });
+
+  t.test("Beschädigtes Profil: Ohne Platz für die Kopie bleibt der alte Stand stehen; Lesefehler beim Start überschreiben nichts ungesichert", { tier: "fast", lex: RESCUE_LEX }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    sb.showAppToast = () => {};
+    const ls = sb.localStorage;
+    const full = storedProfileText();
+    const cut = full.slice(0, -20);
+    const origSet = ls.setItem;
+    const origGet = ls.getItem;
+    const blockCopy = () => { ls.setItem = (k, v) => { if (k === RESCUE_KEY) throw new Error("QuotaExceededError"); return origSet.call(ls, k, v); }; };
+    try {
+      ls.setItem(PROFILE_KEY, cut);
+      blockCopy();
+      state.profile = sb.loadUserProfile();
+      assert.strictEqual(sb.saveUserProfile(state.profile), false);
+      assert.strictEqual(ls.getItem(PROFILE_KEY), cut, "alter Stand trotz fehlender Kopie überschrieben");
+      ls.setItem = origSet;
+      assert.strictEqual(sb.saveUserProfile(state.profile), true, "sobald Platz ist, wird gespeichert");
+      assert.strictEqual(ls.getItem(RESCUE_KEY), cut);
+
+      // Bewusst eine Sicherung geladen, während die Kopie noch aussteht: danach wird normal gespeichert
+      ls.clear();
+      ls.setItem(PROFILE_KEY, cut);
+      blockCopy();
+      state.profile = sb.loadUserProfile();
+      assert.strictEqual(sb.commitProfileImport(sb.prepareProfileImport(full)).ok, true);
+      assert.strictEqual(sb.saveUserProfile(state.profile), true);
+      ls.setItem = origSet;
+      assert.strictEqual(sb.saveUserProfile(state.profile), true);
+      assert.strictEqual(ls.getItem(RESCUE_KEY), null, "das geladene, gesunde Profil ist keine Kopie wert");
+      assert.strictEqual(state.profile.name, "Mira");
+
+      // Speicher beim Start kurz nicht lesbar: vor dem ersten Speichern wird der ungelesene Stand gesichert
+      ls.clear();
+      ls.setItem(PROFILE_KEY, full);
+      ls.getItem = () => { throw new Error("InvalidStateError"); };
+      state.profile = sb.loadUserProfile();
+      assert.strictEqual(state.profile.name, "");
+      assert.strictEqual(sb.saveUserProfile(state.profile), false);
+      ls.getItem = origGet;
+      assert.strictEqual(sb.saveUserProfile(state.profile), true);
+      assert.strictEqual(ls.getItem(RESCUE_KEY), full);
+    } finally {
+      ls.setItem = origSet;
+      ls.getItem = origGet;
+    }
+  });
+
+  t.test("Kopie eines beschädigten Profils im Konto: sichern, wiederherstellen (mit Rückfrage), löschen (mit Rückgängig); beide Resets entfernen sie", { tier: "standard", lex: RESCUE_LEX }, async (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.useFakeTimers();
+    const { el } = ctx.dom();
+    sb.document.querySelector = () => null;
+    sb.document.querySelectorAll = () => [];
+    const ls = sb.localStorage;
+    const toasts = [];
+    sb.showAppToast = (...args) => toasts.push(args);
+    sb.applyThemeAndAppearance = () => {};
+    const files = [];
+    sb.downloadProfileBackupFile = (text, name) => { files.push({ text, name }); return true; };
+    let openModal = null;
+    sb.setModalVisibility = (name) => { openModal = name; };
+    sb.getOpenModalName = () => openModal;
+    const hintVisible = () => { sb.renderProfileRescueHint(); return !el("spaceProfileRescue").classList.contains("hidden"); };
+    const full = storedProfileText();
+    const cut = full.slice(0, -20);
+
+    assert.strictEqual(hintVisible(), false);
+    sb.useProfileRescueCopy();
+    sb.deleteProfileRescueCopy();
+    assert.deepStrictEqual([files.length, toasts.length, openModal], [0, 0, null], "ohne Kopie passiert nichts");
+
+    // Nicht lesbar: als Datei sichern, unverändert und mit eigenem Namen; die Kopie bleibt
+    ls.setItem(PROFILE_KEY, cut);
+    state.profile = sb.loadUserProfile();
+    assert.strictEqual(hintVisible(), true);
+    assert.strictEqual(el("profileRescueMainBtn").textContent, "Kopie sichern");
+    await sb.useProfileRescueCopy();
+    assert.strictEqual(files.length, 1);
+    assert.strictEqual(files[0].text, cut);
+    assert.match(files[0].name, /^lauscher-profil-kopie-\d{4}-\d{2}-\d{2}\.json$/);
+    assert.strictEqual(ls.getItem(RESCUE_KEY), cut);
+
+    // Normale Sicherung unverändert: gültiges Profil unter dem bisherigen Namen
+    await sb.saveProfileBackupLocally();
+    assert.strictEqual(JSON.parse(files[1].text).app, "Lauschebaer");
+    assert.match(files[1].name, /^lauscher-profil-\d{4}-\d{2}-\d{2}\.json$/);
+
+    // Löschen: sofort weg, beim nächsten Start nicht wieder da, Rückgängig stellt exakt wieder her
+    toasts.length = 0;
+    sb.deleteProfileRescueCopy();
+    assert.strictEqual(ls.getItem(RESCUE_KEY), null);
+    assert.strictEqual(hintVisible(), false);
+    sb.loadUserProfile();
+    assert.strictEqual(ls.getItem(RESCUE_KEY), null, "beschädigter Stand taucht nach dem Löschen wieder auf");
+    const undo = toasts.at(-1)[3];
+    assert.strictEqual(undo.actionLabel, "Rückgängig");
+    undo.onAction();
+    assert.strictEqual(ls.getItem(RESCUE_KEY), cut);
+    assert.strictEqual(hintVisible(), true);
+
+    // Wieder lesbar (z. B. Fehler in einem App-Update behoben): laden erst nach Bestätigung
+    ls.setItem(RESCUE_KEY, full);
+    state.profile.name = "Zwischenstand";
+    assert.strictEqual(hintVisible(), true);
+    assert.strictEqual(el("profileRescueMainBtn").textContent, "Wiederherstellen");
+    sb.useProfileRescueCopy();
+    assert.strictEqual(openModal, "profileImport");
+    assert.strictEqual(el("profileImportName").textContent, "Mira");
+    sb.cancelPendingProfileImport();
+    assert.strictEqual(state.profile.name, "Zwischenstand");
+    assert.strictEqual(ls.getItem(RESCUE_KEY), full, "Abbrechen lässt die Kopie stehen");
+    sb.useProfileRescueCopy();
+    sb.confirmPendingProfileImport();
+    assert.strictEqual(state.profile.name, "Mira");
+    assert.strictEqual(JSON.parse(ls.getItem(PROFILE_KEY)).name, "Mira");
+    assert.strictEqual(ls.getItem(RESCUE_KEY), null);
+    assert.strictEqual(hintVisible(), false);
+
+    // Scheitert das Übernehmen, bleibt die Kopie; eine normale Sicherung lässt sie ebenfalls stehen
+    ls.setItem(RESCUE_KEY, full);
+    const origSet = ls.setItem;
+    sb.useProfileRescueCopy();
+    ls.setItem = (k, v) => { if (k === PROFILE_KEY) throw new Error("QuotaExceededError"); return origSet.call(ls, k, v); };
+    sb.confirmPendingProfileImport();
+    ls.setItem = origSet;
+    assert.strictEqual(ls.getItem(RESCUE_KEY), full);
+    assert.strictEqual(sb.importUserProfileJSON(full).ok, true);
+    assert.strictEqual(ls.getItem(RESCUE_KEY), full);
+
+    // Zurücksetzen löscht alle Profildaten, also auch die Kopie
+    sb.resetUserProfile();
+    assert.strictEqual(ls.getItem(RESCUE_KEY), null, "Profil zurücksetzen");
+    ls.setItem(RESCUE_KEY, full);
+    sb.performFullAppReset();
+    assert.strictEqual(ls.getItem(RESCUE_KEY), null, "App zurücksetzen");
+  });
+
+  t.test("Beschädigtes Profil: Meldung kurz nach dem Start mit Weg ins Konto, während einer Prüfung ohne Absprung", { tier: "fast", lex: RESCUE_LEX }, (ctx) => {
+    const state = ctx.resetAppState();
+    const timers = ctx.useFakeTimers();
+    ctx.dom();
+    const ls = sb.localStorage;
+    const toasts = [];
+    sb.showAppToast = (...args) => toasts.push(args);
+    const views = [];
+    sb.switchView = (view) => views.push(view);
+    const start = () => { toasts.length = 0; sb.loadUserProfile(); sb.showProfileRescueNotice(); timers.advance(5000); return toasts.length; };
+    assert.strictEqual(start(), 0, "ohne Profil keine Meldung");
+    ls.setItem(PROFILE_KEY, storedProfileText());
+    assert.strictEqual(start(), 0, "gesundes Profil keine Meldung");
+    ls.setItem(PROFILE_KEY, storedProfileText().slice(0, -20));
+    assert.strictEqual(start(), 1);
+    assert.ok(toasts[0][0].includes("beschädigt"));
+    toasts[0][3].onAction();
+    assert.deepStrictEqual(views, ["space"]);
+    state.exam = { active: true };
+    assert.strictEqual(start(), 1);
+    assert.strictEqual(toasts[0][3], null, "Absprung würde die Prüfung beenden");
+    sb.openProfileRescueHint();
+    assert.deepStrictEqual(views, ["space"]);
   });
 
   t.test("Rückgängig: Mix, eigenes Theme (aktiv & inaktiv), Lernpfad beenden & wechseln – stellt exakt wieder her, auch gespeichert; doppelt tippen dupliziert nichts",

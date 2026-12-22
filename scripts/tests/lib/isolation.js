@@ -96,8 +96,8 @@ function createClock(RealDate = Date, start = DEFAULT_CLOCK_START) {
   return clock;
 }
 
-// IDs laufen wie im Browser über alle Tests weiter. Sonst löscht eine alte ID, die ein früherer Test
-// in einer App-Variable hinterlassen hat, per clearTimeout einen fremden neuen Timer.
+// Kennungen wie im Browser über alle Tests eindeutig: Bliebe eine im App-Zustand stehen, würde ihr clearTimeout sonst
+// im nächsten Test einen fremden Timer löschen
 let fakeTimerSeq = 0;
 
 function createFakeTimers(clock) {

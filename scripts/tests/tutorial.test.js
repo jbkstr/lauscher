@@ -411,4 +411,37 @@ module.exports = (t) => {
       appState.currentView = prevView;
     }
   });
+
+  t.test("Gesehene Einführungen: jede Gruppe bleibt nach dem Neustart gemerkt, auch wenn alle Übungen geöffnet wurden", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    state.currentView = "exercise";
+    const groups = new Set();
+    for (const [mode, spec] of Object.entries(getLex("EXERCISE_MODE_REGISTRY"))) {
+      for (const level of spec.levels) {
+        for (const melodyStyle of mode === "melody" ? ["play", "dictation"] : [undefined]) {
+          sb.applyFullExerciseConfigToState({ mode, level, melodyStyle });
+          sb.generateExercise();
+          const id = sb.getTutorialGroupId(state.currentExercise);
+          if (id) groups.add(id);
+        }
+      }
+    }
+    assert.ok(groups.size > 32, `nur ${groups.size} Gruppen gefunden – Aufzählung prüfen`);
+    for (const id of groups) sb.markTutorialGroupSeen(id);
+
+    const forgotten = (seen) => [...groups].filter(id => !seen.has(id));
+    assert.deepStrictEqual(forgotten(sb.getSeenTutorialSet()), [], "direkt nach dem Ansehen vergessen");
+    const reloaded = sb.loadUserProfile();
+    assert.deepStrictEqual(forgotten(new Set(reloaded.seenTutorials)), [], "nach dem Neustart vergessen");
+
+    // Obergrenze: genug Luft für neue Übungen; ist sie doch erreicht, fallen die ältesten Einträge heraus
+    const max = getLex("SEEN_TUTORIALS_MAX");
+    assert.ok(groups.size * 1.5 <= max, `SEEN_TUTORIALS_MAX (${max}) wird knapp für ${groups.size} Gruppen`);
+    state.profile.seenTutorials = Array.from({ length: max }, (_, i) => `alt-${i}`);
+    sb.markTutorialGroupSeen("neu");
+    assert.equal(state.profile.seenTutorials.length, max);
+    assert.ok(sb.getSeenTutorialSet().has("neu"));
+    assert.ok(sb.loadUserProfile().seenTutorials.includes("neu"));
+  });
 };
