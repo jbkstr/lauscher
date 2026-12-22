@@ -259,14 +259,19 @@ function getSuccessEchoFullness(streakCount) {
   return [3, 5, 10].filter(min => streakCount >= min).length;
 }
 
-/** Klingende Antwort zur gelösten Aufgabe: { events, caption?, endSec? } oder null, wenn es still bleiben soll. */
+/**
+ * Klingende Antwort zur gelösten Aufgabe: { events, caption?, endSec? } oder null, wenn es still bleiben soll. Würdigt die Bühne
+ * gerade eine Stufe, ist es deren Musik (js/musical-moments-mastery.js), auch in Übungen ohne eigenen Hook.
+ */
 function prepareSuccessEcho(ex, streakCount = 0) {
   if (!SUCCESS_ECHO_ENABLED || !ex || state.exam?.active || state.listenOnly?.active || !shouldPlayCorrectAnswerAudio()) return null;
+  // Ohne hörbaren Akkordklang (stumm, Mixer aus, Ton noch nie gestartet) geht es ohne Wartezeit weiter
+  if (!audioEngine.isInitialized || state.master.muted || !(state.master.volume > 0) || !audioEngine.getActiveChordStems().length) return null;
+  const levelMusic = prepareLevelMusic(ex);
+  if (levelMusic) return levelMusic;
   // Der Aufgabentyp heißt nicht immer wie die Übung (Schlussarten: „cadence-ending“)
   const build = getExerciseModeHandler(ex.type, "successEcho") || getExerciseModeHandler(state.settings.mode, "successEcho");
   if (typeof build !== "function") return null;
-  // Ohne hörbaren Akkordklang (stumm, Mixer aus, Ton noch nie gestartet) geht es ohne Wartezeit weiter
-  if (!audioEngine.isInitialized || state.master.muted || !(state.master.volume > 0) || !audioEngine.getActiveChordStems().length) return null;
   const fullness = ex.isComeback ? COMEBACK_ECHO_FULLNESS : getSuccessEchoFullness(streakCount);
   const echo = build(ex, { fullness });
   return echo?.events?.length ? echo : null;

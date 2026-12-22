@@ -10,10 +10,10 @@
 const STAGE_MOMENTS_ENABLED = true;
 
 const STAGE_MOMENT_DELAY_MS = 450;     // zuerst ist „RICHTIG!“ zu sehen, dann wechselt die Bühne
-const STAGE_MOMENT_MS = 3200;          // von der Antwort bis zur nächsten Aufgabe
+const STAGE_MOMENT_MS = 3200;          // von der Antwort bis zur nächsten Aufgabe, mit Musik rund 4,5 s
 const STAGE_MOMENT_READ_MS = 700;      // war er kürzer zu sehen, steht er danach im Toast
 const STAGE_MOMENT_LINGER_MS = 300;    // überdauert die Wartezeit knapp, damit vor der nächsten Aufgabe kein alter Text aufblitzt
-const STAGE_MOMENT_MAX_EXTRA_MS = 1500; // so viel länger bleibt er in Übungen, die von sich aus länger warten
+const STAGE_MOMENT_MAX_EXTRA_MS = 2000; // so viel länger bleibt er, wenn Musik dazu klingt oder die Übung selbst länger wartet
 const STAGE_COMEBACK_MS = 1850;        // Lesezeit für „Vorhin verwechselt …“ ohne Klang, so lang wie bei der Abstandshilfe
 const STAGE_MOMENT_SAY_DELAY_MS = 450; // Bildschirmleser sagen zuerst „Richtig: …“
 const LEVEL_CHANGE_TOAST_MS = 5200;
@@ -90,6 +90,11 @@ function startStageMoment(change) {
     advance: null
   };
   return true;
+}
+
+/** Wechsel, den die Bühne gerade würdigt (js/musical-moments-mastery.js spielt Musik dazu), sonst null */
+function getStageMomentChange() {
+  return stageMoment?.change || null;
 }
 
 function showStageMoment() {
