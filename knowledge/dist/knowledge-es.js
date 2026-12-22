@@ -2457,10 +2457,10 @@ const KNOWLEDGE_ARTICLES_ES = [{"id":"art-why-ear-training","icon":"<svg width=\
 
         <div class="k-meta-box">
           <div><strong>Así puede verse en una sesión:</strong></div>
-          <div>Pregunta 4: oyes la sexta menor como sexta mayor. ✗</div>
-          <div>Pregunta 7: vuelve la sexta menor – esta vez bien. ✓</div>
+          <div>Pregunta 4: oyes la sexta menor como sexta mayor. ✗</div>
+          <div>Pregunta 7: vuelve la sexta menor – esta vez bien. ✓</div>
           <div>Pregunta 8: para comparar, suena una vez la sexta mayor.</div>
-          <div>Pregunta 14: otra vez la sexta menor – de nuevo bien. ✓ ¡Aprendida!</div>
+          <div>Pregunta 14: otra vez la sexta menor – de nuevo bien. ✓ ¡Aprendida!</div>
         </div>
 
         <h3>A lo largo de los días: tus pesos de puntos débiles</h3>
