@@ -41,6 +41,70 @@ registerArticle({
     "ur": "سننا اور سمجھنا",
     "ar": "استماع وتحليل"
   }),
+  extraCopy: {
+    aaba: [
+      text({
+        "de": "Songform AABA",
+        "en": "AABA song form",
+        "fr": "Forme AABA",
+        "es": "Forma de canción AABA",
+        "it": "Forma canzone AABA",
+        "pl": "Forma piosenki AABA",
+        "tr": "AABA şarkı biçimi",
+        "uk": "Пісенна форма AABA",
+        "ur": "گانے کی ساخت AABA",
+        "ar": "صيغة الأغنية AABA"
+      }),
+      text({
+        "de": "Viele Jazz-Standards folgen diesem Plan, auch „Yesterday“ von den Beatles. Das Thema A erklingt gleich zweimal, bis du es im Ohr hast. Dann bringt B, die Bridge, etwas Neues und bleibt am Ende offen. Summ weiter, bevor A zurückkehrt. Oft dauert jeder Teil acht Takte, hier sind es nur zwei.",
+        "en": "Many jazz standards follow this plan, and so does “Yesterday” by the Beatles. The theme A comes twice, until it sticks in your ear. Then B, the bridge, brings something new and leaves the ending open. Hum what should come next before A returns. Each section often lasts eight bars. Here it is just two.",
+        "fr": "Beaucoup de standards de jazz suivent ce plan, tout comme « Yesterday » des Beatles. Le thème A passe deux fois, le temps de bien l’avoir dans l’oreille. Puis B, le pont, apporte du nouveau et reste en suspens. Fredonne la suite avant le retour de A. Chaque partie dure souvent huit mesures. Ici, il n’y en a que deux.",
+        "es": "Muchos estándares de jazz siguen este plan, y también «Yesterday» de los Beatles. El tema A suena dos veces, hasta que se te queda en el oído. Después B, el puente, trae algo nuevo y deja el final abierto. Tararea cómo seguiría antes de que vuelva A. Cada sección suele durar ocho compases. Aquí son solo dos.",
+        "it": "Molti standard jazz seguono questo schema, e anche «Yesterday» dei Beatles. Il tema A si sente due volte, finché non ti resta nell’orecchio. Poi B, il bridge, porta qualcosa di nuovo e lascia il finale aperto. Canticchia come potrebbe continuare prima che ritorni A. Spesso ogni sezione dura otto battute. Qui sono solo due.",
+        "pl": "Tak zbudowanych jest wiele standardów jazzowych, a także „Yesterday” Beatlesów. Temat A rozbrzmiewa dwa razy, aż wpadnie ci w ucho. Potem B, czyli mostek, wnosi coś nowego i kończy się otwarcie. Zanuć dalszy ciąg, zanim wróci A. Każda część trwa często osiem taktów. Tutaj ma tylko dwa.",
+        "tr": "Birçok caz standardı bu planı izler, Beatles’ın “Yesterday” şarkısı da öyle. A teması kulağına yerleşsin diye iki kez duyulur. Ardından B, yani köprü, yeni bir şey getirir ve sonunu açık bırakır. A dönmeden önce devamını mırıldan. Her bölme çoğu zaman sekiz ölçü sürer. Burada yalnızca iki ölçü.",
+        "uk": "За таким планом побудовано багато джазових стандартів, а також «Yesterday» гурту The Beatles. Тема A звучить двічі, щоб добре запам’ятатися. Потім B, тобто бридж, приносить щось нове й лишає кінець відкритим. Наспівай продовження, перш ніж повернеться A. Часто кожна частина триває вісім тактів. Тут їх лише два.",
+        "ur": "جاز کے بہت سے اسٹینڈرڈز اسی خاکے پر بنے ہیں، اور بیٹلز کا «Yesterday» بھی۔ دُھن A دو بار آتی ہے تاکہ کانوں میں بس جائے۔ پھر B یعنی برِج کچھ نیا لاتا ہے اور اس کا اختتام ادھورا سا رہتا ہے۔ A کے لوٹنے سے پہلے خود گنگناؤ کہ آگے کیا آنا چاہیے۔ اکثر ہر حصہ آٹھ میزان کا ہوتا ہے۔ یہاں صرف دو میزان ہیں۔",
+        "ar": "تسير على هذا المخطط مقطوعات كثيرة من كلاسيكيات الجاز، وكذلك أغنية «Yesterday» لفرقة البيتلز. يُعزف اللحن A مرتين حتى يعلق في أذنك. ثم يأتي B، أي الجسر، بشيء جديد ويترك نهايته مفتوحة. دندن بما تتوقّعه قبل أن يعود A. كثيرًا ما يدوم كل قسم ثماني مازورات. أما هنا فمازورتان فقط."
+      })
+    ],
+    verseChorus: text({
+      "de": "Pop- und Rocksongs wechseln meist zwischen Strophe und Refrain. Die Strophe bringt jedes Mal neuen Text, der Refrain kehrt mit denselben Worten wieder. Wie Intro, Pre-Chorus und Bridge dazukommen, liest du hier:",
+      "en": "Pop and rock songs mostly alternate between verse and chorus. Each verse has new words, while the chorus returns with the same ones. Read here how the intro, pre-chorus and bridge fit in:",
+      "fr": "Les chansons pop et rock alternent le plus souvent couplet et refrain. Chaque couplet apporte de nouvelles paroles, tandis que le refrain revient avec les mêmes mots. Découvre ici comment s’y ajoutent l’intro, le pré-refrain et le pont :",
+      "es": "Las canciones de pop y rock suelen alternar estrofa y estribillo. Cada estrofa trae una letra nueva, mientras que el estribillo vuelve con las mismas palabras. Aquí puedes leer cómo se suman la intro, el pre-estribillo y el puente:",
+      "it": "Le canzoni pop e rock alternano per lo più strofa e ritornello. Ogni strofa porta parole nuove, mentre il ritornello torna con le stesse parole. Qui puoi leggere come si aggiungono intro, pre-chorus e bridge:",
+      "pl": "W piosenkach popowych i rockowych zwykle przeplatają się zwrotka i refren. Każda zwrotka przynosi nowy tekst, a refren wraca z tymi samymi słowami. Tutaj przeczytasz, jak dołączają do nich intro, pre-chorus i mostek:",
+      "tr": "Pop ve rock şarkılarında çoğunlukla kıta ile nakarat dönüşümlü gelir. Her kıta yeni sözler getirir, nakarat ise aynı sözlerle döner. Intro, pre-chorus ve köprünün bunlara nasıl eklendiğini buradan okuyabilirsin:",
+      "uk": "У поп- і рок-піснях здебільшого чергуються куплет і приспів. Кожен куплет має новий текст, а приспів повертається з тими самими словами. Як до них додаються вступ, пре-приспів і бридж, читай тут:",
+      "ur": "پاپ اور راک گانوں میں عموماً ورس اور کورس باری باری آتے ہیں۔ ہر ورس میں نئے بول ہوتے ہیں، جبکہ کورس انھی بولوں کے ساتھ لوٹتا ہے۔ انٹرو، پری کورس اور برِج ان کے ساتھ کیسے جڑتے ہیں، یہ یہاں پڑھو:",
+      "ar": "تتناوب في أغاني البوب والروك غالبًا الكوبليه واللازمة. يحمل كل كوبليه كلمات جديدة، أما اللازمة فتعود بالكلمات نفسها. اقرأ هنا كيف تنضم إليهما المقدمة وما قبل اللازمة والجسر:"
+    }),
+    sonataKey: text({
+      "de": "Hier hörst du einen ganzen Satz im Kleinformat. 1 steht für den Hauptsatz, 2 für den Seitensatz und der Pfeil für die Überleitung. 1′ ist der veränderte Hauptsatz.",
+      "en": "Here is a whole movement in miniature. 1 is the primary theme, 2 is the secondary theme and the arrow is the transition. 1′ is the primary theme transformed.",
+      "fr": "Voici un mouvement entier en miniature. 1 désigne le premier thème, 2 le second et la flèche la transition. 1′ est le premier thème transformé.",
+      "es": "Aquí tienes un movimiento entero en miniatura. 1 es el tema principal, 2 el segundo tema y la flecha, la transición. 1′ es el tema principal transformado.",
+      "it": "Ecco un intero movimento in miniatura. 1 è il tema principale, 2 il secondo tema e la freccia indica la transizione. 1′ è il tema principale trasformato.",
+      "pl": "Oto cała część sonaty w miniaturze. 1 to pierwszy temat, 2 to drugi temat, a strzałka oznacza łącznik. 1′ to przekształcony pierwszy temat.",
+      "tr": "Burada koca bir bölümü minyatür hâlinde dinliyorsun. 1 ana temayı, 2 ikinci temayı, ok ise köprüyü gösterir. 1′ ana temanın değişmiş hâlidir.",
+      "uk": "Ось ціла частина сонати в мініатюрі. 1 — це головна партія, 2 — побічна, а стрілка позначає сполучну. 1′ — це змінена головна партія.",
+      "ur": "یہاں پوری موومنٹ چھوٹی شکل میں سنو۔ 1 پہلی دُھن ہے، 2 دوسری دُھن اور تیر ان کے بیچ کا رابطہ ہے۔ 1′ پہلی دُھن کی بدلی ہوئی صورت ہے۔",
+      "ar": "إليك حركة كاملة مصغّرة. يرمز 1 إلى الموضوع الأول و2 إلى الموضوع الثاني، ويرمز السهم إلى المقطع الانتقالي. أما 1′ فهو الموضوع الأول بعد تحويله."
+    }),
+    sonataCompare: text({
+      "de": "Der lange Ton im Hauptsatz ist das C, der Grundton. Spiel Exposition und Reprise direkt nacheinander ab und summ ihn jeweils am Schluss. In der Exposition endet der Seitensatz auf einem anderen Ton, dem G. In der Reprise triffst du dein C eine Oktave tiefer wieder.",
+      "en": "The long note in the primary theme is C, the home note. Play the exposition and the recapitulation back to back and hum it at the end of each. In the exposition, the secondary theme ends on a different note, G. In the recapitulation you meet your C again, an octave lower.",
+      "fr": "La note longue du premier thème est do, la tonique. Écoute l’exposition puis la réexposition à la suite et fredonne cette note à la fin de chacune. Dans l’exposition, le second thème se termine sur une autre note, sol. Dans la réexposition, tu retrouves ton do une octave plus bas.",
+      "es": "La nota larga del tema principal es do, la tónica. Escucha la exposición y la reexposición seguidas y tararea esa nota al final de cada una. En la exposición, el segundo tema termina en otra nota, sol. En la reexposición vuelves a encontrar tu do una octava más abajo.",
+      "it": "La nota lunga del tema principale è il do, la tonica. Ascolta l’esposizione e la ripresa una dopo l’altra e canticchia quella nota alla fine di ognuna. Nell’esposizione il secondo tema finisce su un’altra nota, il sol. Nella ripresa ritrovi il tuo do un’ottava più in basso.",
+      "pl": "Długi dźwięk w pierwszym temacie to C, czyli tonika. Odtwórz ekspozycję i repryzę jedna po drugiej i na końcu każdej zanuć ten dźwięk. W ekspozycji drugi temat kończy się na innym dźwięku, G. W repryzie odnajdziesz swoje C o oktawę niżej.",
+      "tr": "Ana temadaki uzun ses Do’dur, yani ana ses. Sergiyi ve yeniden sergiyi art arda çal ve her birinin sonunda bu sesi mırıldan. Sergide ikinci tema başka bir seste, Sol’de biter. Yeniden sergide Do’nu bir oktav aşağıda yeniden bulursun.",
+      "uk": "Довгий звук у головній партії — це до, тоніка. Увімкни експозицію й репризу одну за одною і наприкінці кожної наспівай цей звук. В експозиції побічна партія закінчується на іншому звуці, соль. У репризі ти знову знайдеш своє до, але на октаву нижче.",
+      "ur": "پہلی دُھن کا لمبا سُر سی (C) ہے، یعنی بنیادی سُر۔ تعارف اور واپسی کو ایک کے بعد ایک چلاؤ اور ہر ایک کے آخر میں یہی سُر گنگناؤ۔ تعارف میں دوسری دُھن ایک اور سُر، جی (G)، پر ختم ہوتی ہے۔ واپسی میں تمھیں اپنا سی ایک آکٹیو نیچے پھر مل جاتا ہے۔",
+      "ar": "النغمة الطويلة في الموضوع الأول هي دو، النغمة الأساسية. شغّل العرض وإعادة العرض واحدًا بعد الآخر ودندن بهذه النغمة في نهاية كل منهما. في العرض ينتهي الموضوع الثاني على نغمة أخرى هي صول. وفي إعادة العرض تجد نغمة دو من جديد، أخفض بأوكتاف."
+    })
+  },
   render: variants({
     de: () => renderMusicalFormArticle({
       heading: "Wann kommt der Anfang wieder?",

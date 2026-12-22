@@ -21,12 +21,12 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L870–1546` SOLFÈGE KLAVIATUR (H bis D)
 - `L1547–1599` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
 
-## `css/modals-onboarding.css` (1757 Zeilen)
+## `css/modals-onboarding.css` (1762 Zeilen)
 
-- `L2–750` MODALS & DIALOGE
-- `L751–914` STARTUP SPLASH ANIMATION (LAUSCHEBÄR LOGO)
-- `L915–1573` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
-- `L1574–1757` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
+- `L2–755` MODALS & DIALOGE
+- `L756–919` STARTUP SPLASH ANIMATION (LAUSCHEBÄR LOGO)
+- `L920–1578` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
+- `L1579–1762` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
 
 ## `css/rhythm-home-exams.css` (5929 Zeilen)
 
@@ -39,18 +39,18 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5218–5377` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
 - `L5378–5929` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
-## `css/tools-exercise-layout.css` (5996 Zeilen)
+## `css/tools-exercise-layout.css` (6004 Zeilen)
 
 - `L2–21` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
 - `L22–922` METRONOM-ANSICHT (#viewMetronome)
 - `L923–1039` RTL-UNTERSTÜTZUNG & ARABISCH/URDU-TYPOGRAFIE ([dir="rtl"] / [data-lang="ur"] / [data-…
 - `L1040–1606` ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
-- `L1607–2339` FESTE ÜBUNGSHÖHE (vor allem mobil)
-- `L2340–2430` MELODIE IM NOTENSYSTEM
-- `L2431–3520` CHROMATISCHER TUNER (#viewTuner)
-- `L3521–4098` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
-- `L4099–5229` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
-- `L5230–5996` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
+- `L1607–2347` FESTE ÜBUNGSHÖHE (vor allem mobil)
+- `L2348–2438` MELODIE IM NOTENSYSTEM
+- `L2439–3528` CHROMATISCHER TUNER (#viewTuner)
+- `L3529–4106` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
+- `L4107–5237` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
+- `L5238–6004` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
 ## `css/tutorials-notation-themes.css` (4276 Zeilen)
 
@@ -62,38 +62,38 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L2737–3007` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
 - `L3008–4276` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
-## `css/input-landscape-tools.css` (6091 Zeilen)
+## `css/input-landscape-tools.css` (6094 Zeilen)
 
 - `L2–391` „… TREFFEN“: NACHSINGEN MIT RÜCKMELDUNG (js/sing-match.js)
 - `L392–822` MIDI-EINGABE, EINSTELLUNGEN & MIDI-SPIELÜBUNGEN
-- `L823–940` BARRIEREFREIHEIT: ZOOM & EINGABEFELDER
-- `L941–1947` HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
-- `L1948–3396` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
-- `L3397–3803` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
-- `L3804–3941` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
-- `L3942–4783` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
-- `L4784–5314` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
-- `L5315–5627` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
-- `L5628–5922` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
-- `L5923–6091` WERKZEUG: KLAVIATUR (#viewPianoGuide)
+- `L823–943` BARRIEREFREIHEIT: ZOOM & EINGABEFELDER
+- `L944–1950` HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
+- `L1951–3399` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
+- `L3400–3806` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
+- `L3807–3944` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
+- `L3945–4786` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
+- `L4787–5317` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
+- `L5318–5630` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
+- `L5631–5925` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
+- `L5926–6094` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
-## `css/account-categories-hubs.css` (5609 Zeilen)
+## `css/account-categories-hubs.css` (5613 Zeilen)
 
 - `L2–1817` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
 - `L1818–2531` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
 - `L2532–3418` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
 - `L3419–3607` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
-- `L3608–4509` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L4510–5609` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+- `L3608–4513` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+- `L4514–5613` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
-## `css/exercise-fit-touch.css` (5964 Zeilen)
+## `css/exercise-fit-touch.css` (5965 Zeilen)
 
 - `L2–1678` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L1679–2645` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
 - `L2646–3083` ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
 - `L3084–3502` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
 - `L3503–3859` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
-- `L3860–5964` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
+- `L3860–5965` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
 
 ## `index.html` (4716 Zeilen) – Views, Modals & Haupt-Container
 
@@ -108,7 +108,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/icons.js`** (367 Z.): `LAUSCHER_ICON_PATHS` (L22), `getLauscherIconSVG` (L332), `hydrateLauscherIcons` (L342)
 - **`audio.js`** (5137 Z.): `triRand01` (L19), `isIOSLikeDevice` (L51), `setWebAudioSessionType` (L64), `buildNativeReverbIR` (L164), `buildLoopedPinkNoiseBuffer` (L222), `buildWhiteNoiseBuffer` (L267), `startSamplePackBundleLoading` (L5105)
 - **`i18n.js`** (876 Z.): `registerLanguageBundle` (L165), `registerColocatedStatic` (L202), `registerColocatedQuotes` (L221), `registerColocatedTables` (L244), `registerColocatedPhrases` (L265), `applyFrenchTypography` (L286), `applyFrenchTypographyDeep` (L300)
-- **`knowledge.js`** (1865 Z.): `registerKnowledgeBundle` (L9), `pickLocalizedKnowledgeData` (L63), `renderRelatedArticleLink` (L78), `renderMusicalFormArticle` (L85), `renderMusicHistoryArticle` (L127), `renderMusicalGenresArticle` (L160), `renderPhysicsReferenceHTML` (L197)
+- **`knowledge.js`** (1877 Z.): `registerKnowledgeBundle` (L9), `pickLocalizedKnowledgeData` (L63), `renderRelatedArticleLink` (L78), `renderMusicalFormDemo` (L85), `renderMusicalFormArticle` (L98), `renderMusicHistoryArticle` (L139), `renderMusicalGenresArticle` (L172)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
 - **`legal.js`** (739 Z.): `LAUSCHER_LEGAL_DRAFT` (L26), `LAUSCHER_PRIVACY_URL` (L27), `LAUSCHER_TERMS_URL` (L28), `LAUSCHER_LICENSES_URL` (L29), `LAUSCHER_LEGAL_URLS` (L30), `LAUSCHER_MIT_BODY` (L36), `getLegalDocument` (L726)
 - **`js/music-utils.js`** (171 Z.): `normalizePitchClass` (L20), `midiToFreq` (L26), `freqToMidi` (L31), `midiToNote` (L38), `noteToMidi` (L49), `midiToGermanNote` (L63), `formatPitchClassDisplay` (L73)
@@ -127,7 +127,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/tempo-display.js`** (124 Z.): `isTempoBpmDisplayEnabled` (L14), `getTempoStepWord` (L22), `syncTempoPopoverUI` (L59), `syncExerciseTempoUI` (L68), `syncWarmupTempoUI` (L79), `syncTempoDisplaySettingsUI` (L95), `initTempoDisplayControls` (L118)
 - **`js/notation-terms.js`** (1342 Z.): `pickNotationTermLang` (L162), `buildNotationMiniStaffLinesSVG` (L222), `buildSegnoGlyphInner` (L231), `buildCodaGlyphInner` (L245), `buildNotationSymbolSVG` (L255), `buildNotationFlowDiagramSVG` (L607), `playNotationTermDemo` (L755)
 - **`js/navigation.js`** (2443 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L69), `openAboutHelp` (L107), `closeAboutHelp` (L119), `closeAboutSubPane` (L127), `openAboutLegal` (L139), `closeAboutLegal` (L196)
-- **`js/knowledge-ui.js`** (3289 Z.): `buildKnowledgeSearchSnippet` (L211), `initKnowledgeSearch` (L443), `renderKnowledgeHub` (L468), `openKnowledgeRef` (L598), `openKnowledgeArticle` (L1278), `openCircleOfFifthsView` (L1309), `renderCircleOfFifthsView` (L1314)
+- **`js/knowledge-ui.js`** (3299 Z.): `buildKnowledgeSearchSnippet` (L211), `initKnowledgeSearch` (L443), `renderKnowledgeHub` (L468), `openKnowledgeRef` (L598), `openKnowledgeArticle` (L1278), `openCircleOfFifthsView` (L1309), `renderCircleOfFifthsView` (L1314)
 - **`js/rhythm-wheel.js`** (843 Z.): `getRhythmWheelCurrentLang` (L200), `getRhythmWheelDefaultLabelMode` (L205), `buildRhythmWheelNotationSvg` (L237), `renderRhythmWheelSvg` (L376), `renderRhythmWheelInfoStrip` (L493), `startRhythmWheel` (L666), `stopRhythmWheel` (L701)
 - **`js/categories-notation.js`** (684 Z.): `getNotationIntervalMenuItem` (L7), `renderNotationCategoryPage` (L18)
 - **`js/categories.js`** (4665 Z.): `renderNodeRefreshHint` (L544), `closeCategoryProgressResetPopover` (L947), `renderCategoryProgressResetDropdown` (L967), `closeCategoryProgressResetDropdown` (L992), `renderCategoryProgressResetPopover` (L1023), `syncCategoryProgressResetButton` (L1062), `openCategoryProgressResetPopover` (L1089)
@@ -135,7 +135,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/notation-intervals.js`** (187 Z.): `isNotationIntervalMode` (L4), `getNotationIntervalVariant` (L8), `getNotationIntervalTitle` (L13), `getNotationIntervalPrompt` (L17), `getNotationIntervalHint` (L21), `getNotationIntervalLevelLabel` (L25), `playNotationInterval` (L178)
 - **`js/notation-entry.js`** (426 Z.): `notationBuildTitle` (L4), `evaluateNotationEntry` (L61), `renderNotationBuildStage` (L148), `syncNotationEntryControls` (L207), `syncNotationEntrySlots` (L253), `renderNotationEntryControls` (L268), `playNotationEntrySolution` (L412)
 - **`js/notation-chord-entry.js`** (100 Z.): `chordEntryTitle` (L4), `chordEntryHint` (L8), `chordEntryLevelLabel` (L13), `chordEntryPool` (L23), `chordEntryTones` (L32), `populateChordEntry` (L40), `evaluateChordEntry` (L85)
-- **`js/exercises.js`** (3185 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L387), `buildMelodyRestGlyphSVG` (L445)
+- **`js/exercises.js`** (3191 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L387), `buildMelodyRestGlyphSVG` (L445)
 - **`js/exercise-stage.js`** (1179 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L176), `initExerciseFitObserver` (L308), `announceForScreenReader` (L356), `initAnswerFeedbackAnnouncer` (L374), `renderStageStreakUI` (L433), `syncExerciseStreakScope` (L541)
 - **`js/exercise-notation.js`** (1304 Z.): `renderInlineNotationKeyPopover` (L30), `applyInlineNotationKeyMode` (L101), `syncNotationPaceUI` (L185), `syncNotationPaceVisibility` (L207), `syncNotationHeaderUI` (L228), `renderNotationStaffPanel` (L363), `handleNotationTileChoice` (L516)
 - **`js/playback.js`** (3683 Z.): `handleAnswer` (L7), `handleDefaultAnswer` (L20), `playMelodicIntervalPair` (L271), `playWrongAnswerCompareSide` (L299), `handleRhythmDictationChoice` (L467), `loadTapLatencyExtraMs` (L716), `saveTapLatencyExtraMs` (L730)

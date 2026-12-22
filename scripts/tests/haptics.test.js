@@ -23,6 +23,17 @@ module.exports = (t) => {
     return { state, ex: state.currentExercise, dom, timers, pulses };
   }
 
+  t.test("Simulierte Timer: IDs aus früheren Tests löschen keine neuen Timer", (ctx) => {
+    const { createFakeTimers } = require("./lib/isolation.js");
+    const staleId = createFakeTimers(ctx.clock).setTimeout(() => {}, 100);
+    const timers = createFakeTimers(ctx.clock);
+    let fired = 0;
+    timers.setTimeout(() => { fired++; }, 100);
+    timers.clearTimeout(staleId);
+    timers.advance(100);
+    assert.equal(fired, 1);
+  });
+
   t.test("Haptik: nur nativ, standardmäßig aus, Vorschau und gerätespezifischer Schalter", options, (ctx) => {
     const { dom, pulses } = setup(ctx);
     const key = getLex("HAPTICS_STORAGE_KEY");

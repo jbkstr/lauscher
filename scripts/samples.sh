@@ -35,6 +35,13 @@ ensure_clone() {
   fi
 }
 
+# Ein neuer Arbeitsbranch hat noch kein Gegenstück auf GitHub, dann gibt es nichts zu holen.
+update_clone() {
+  if git -C "$SAMPLES_REPO" rev-parse -q --verify '@{upstream}' >/dev/null 2>&1; then
+    git -C "$SAMPLES_REPO" pull -q --ff-only
+  fi
+}
+
 # Ordner spiegeln; ohne rsync (schlanke Linux-Umgebungen) per Löschen + Kopieren.
 mirror_dir() {
   if command -v rsync >/dev/null 2>&1; then
@@ -60,7 +67,7 @@ case "$cmd" in
       exit 0
     fi
     ensure_clone
-    git -C "$SAMPLES_REPO" pull -q --ff-only || echo "⚠️  git pull im Sample-Repo fehlgeschlagen, nutze lokalen Stand"
+    update_clone || echo "⚠️  git pull im Sample-Repo fehlgeschlagen, nutze lokalen Stand"
     mkdir -p "$REPO_ROOT/samples"
     for i in "${INSTRUMENTS[@]}"; do
       mirror_dir "$SAMPLES_REPO/$i" "$REPO_ROOT/samples/$i"
@@ -70,7 +77,7 @@ case "$cmd" in
     ;;
   push)
     ensure_clone
-    git -C "$SAMPLES_REPO" pull -q --ff-only
+    update_clone
     for i in "${INSTRUMENTS[@]}"; do
       mirror_dir "$REPO_ROOT/samples/$i" "$SAMPLES_REPO/$i"
       cp -p "$REPO_ROOT/samples/$i-bundle.js" "$SAMPLES_REPO/"
@@ -81,11 +88,11 @@ case "$cmd" in
     fi
     git -C "$SAMPLES_REPO" add -A
     git -C "$SAMPLES_REPO" commit -q -m "${2:-Update samples from lauscher $(git -C "$REPO_ROOT" rev-parse --short HEAD)}"
-    git -C "$SAMPLES_REPO" push -q
-    echo "✓ Samples übertragen und gepusht ($(git -C "$SAMPLES_REPO" log -1 --format='%h %s'))"
+    git -C "$SAMPLES_REPO" push -q -u origin HEAD
+    echo "✓ Samples übertragen und auf $(git -C "$SAMPLES_REPO" branch --show-current) gepusht ($(git -C "$SAMPLES_REPO" log -1 --format='%h %s'))"
     ;;
   *)
-    sed -n 2,13p "$0" | sed 's/^# \{0,1\}//'
+    sed -n 2,12p "$0" | sed 's/^# \{0,1\}//'
     exit 1
     ;;
 esac

@@ -6,11 +6,15 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Added an "Enharmonics" knowledge article in all ten languages on note spelling, listening examples with one key in two contexts, enharmonic keys and the difference in just intonation.
+- Added AABA song form and a playable miniature sonata movement (exposition, development, recapitulation) to the "Musical Form" article, so the secondary theme can be heard first in G major and then in C major, in all ten languages.
 
 **Improved**
 - Replaced the system select in the "Reset progress" window with the app's own dropdown for choosing a single level, including keyboard control; Escape and Back close the open list first.
 
 **Fixed**
+- Fixed small text layout issues in exercises on narrow phones: the cadence ending "… → V" no longer wraps in Urdu, Arabic interval names in Sing Intervals are no longer clipped, and accented mode names such as "Éolien" stay inside their tiles.
+- Notices with a button (such as "Undo") keep their text inside the rounded shape when it runs over several lines, and in Arabic and Urdu.
+- The binary form example in the "Musical Form" article now closes on the tonic instead of ending on an open dominant.
 - Fixed overlapping buttons below the staff in Jazz Phrases on narrow phones: the "Isolate melody" button no longer covers the bar buttons, and the buttons shown after solving stay within the row.
 - Singing exercises now also close the microphone when a round is cancelled while listening or while the microphone is starting (45 seconds without a new round), and immediately on every platform when the tab or app goes to the background.
 - Two-Voice Dictation and Chord Progression Dictation now confirm a correct answer even when the sound is muted, instead of showing a mixer warning. "Auto-advance" continues as usual.

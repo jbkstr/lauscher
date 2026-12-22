@@ -498,6 +498,11 @@
   white-space: nowrap;
 }
 
+/* Schluss-Formeln wie „… → V“ nie umbrechen, fitChoiceNamesToTiles verkleinert sie bei Bedarf */
+.degrees-grid.grid-cadence-endings .degree-roman {
+  white-space: nowrap;
+}
+
 /* „Akkordtyp + Stellung“: zwei Kachelgruppen (Typ, Stellung) – erst beides gewählt, dann ausgewertet */
 .degrees-grid.grid-chord-combo {
   gap: 0.5rem;

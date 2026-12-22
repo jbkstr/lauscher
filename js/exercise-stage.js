@@ -280,7 +280,7 @@ function fitExerciseLayout(reset = true) {
     if (view.scrollHeight > view.clientHeight + 1) view.classList.add("fit-overflow");
     view.dataset.fitLevel = String(level);
     const grid = document.getElementById("degreeButtonsGrid");
-    if (grid && (grid.querySelector(".degree-step") || grid.classList.contains("grid-chords"))) fitChoiceNamesToTiles(grid);
+    if (hasFittedChoiceNames(grid)) fitChoiceNamesToTiles(grid);
     lastExerciseFitSnapshot = getExerciseFitSnapshot();
     lastExerciseFitViewSize = getExerciseFitViewSize();
   } finally {

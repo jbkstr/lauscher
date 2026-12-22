@@ -2319,7 +2319,7 @@ function renderUI() {
 }
 
 const EXERCISE_BTN_GRID_MODE_CLASSES = Object.freeze([
-  "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-notation-symbols",
+  "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-cadence-endings", "grid-notation-symbols",
   "grid-theory", "grid-chord-combo", "has-interval-help", "is-svg-choices", "is-flow-choices",
   "voice-listening-grid", "cadence-dict-grid", "melody-dict-grid", "tv-dict-grid",
   "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid"
@@ -2341,7 +2341,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   const isModes = ex.type.startsWith("modes-");
   const isNotationChordChoice = isNotationChordMode(ex.type);
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
-  const useCompactNames = isModes || isNotationChordChoice;
+  const useCompactNames = isModes || isNotationChordChoice || isCadenceEnding;
 
   resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.innerHTML = "";
@@ -2350,6 +2350,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   const isChoiceGridMode = isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type);
   btnGrid.classList.toggle("grid-intervals", isInterval && !isChoiceGridMode);
   btnGrid.classList.toggle("grid-chords", isChordMode(ex.type) || isNotationChordChoice || isRhythmGroove || isProd || isModes);
+  btnGrid.classList.toggle("grid-cadence-endings", isCadenceEnding);
   btnGrid.classList.toggle("grid-notation-symbols", isChoiceGridMode);
   btnGrid.classList.toggle("is-svg-choices", isNotationSymbols && ex.promptKind === "meaning-to-symbol");
   btnGrid.classList.toggle("is-flow-choices", isNotationSymbols && ex.promptKind === "flow-order");
@@ -2726,7 +2727,12 @@ function getChordComboWrongStageText(res) {
   return tr("Akkordtyp und Stellung stimmen noch nicht. Vergleiche beide Klänge:", "Neither quality nor inversion is right yet. Compare both sounds:");
 }
 
-// Lange Namen (z. B. Modi auf Ukrainisch oder Akkordsymbole) einheitlich verkleinern
+// Raster mit einzeiligen Namen, die nach jeder Größenänderung neu eingepasst werden
+function hasFittedChoiceNames(grid) {
+  return Boolean(grid) && (grid.classList.contains("grid-chords") || grid.classList.contains("grid-cadence-endings"));
+}
+
+// Lange Namen (z. B. Modi auf Ukrainisch, Akkordsymbole oder „… → V“) einheitlich verkleinern
 function fitChoiceNamesToTiles(grid) {
   if (!grid) return;
   const names = [...grid.querySelectorAll(".degree-btn .degree-roman")];
@@ -2744,7 +2750,7 @@ function fitChoiceNamesToTiles(grid) {
 
 window.addEventListener("resize", () => {
   const grid = document.getElementById("degreeButtonsGrid");
-  if (grid && !grid.classList.contains("hidden") && (grid.querySelector(".degree-step") || grid.classList.contains("grid-chords"))) fitChoiceNamesToTiles(grid);
+  if (hasFittedChoiceNames(grid) && !grid.classList.contains("hidden")) fitChoiceNamesToTiles(grid);
 });
 
 

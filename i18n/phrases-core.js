@@ -13849,5 +13849,75 @@ registerColocatedPhrases({
     ur: "اونچی آواز گا کر دہراؤ",
     tr: "Üst partiyi söyle",
     ar: "أعد غناء الصوت الأعلى"
+  },
+  "Dein früheres Profil war beschädigt. Die aufgehobene Kopie lässt sich jetzt wieder vollständig lesen.": {
+    fr: "Ton ancien profil était endommagé. La copie conservée est de nouveau entièrement lisible.",
+    es: "Tu perfil anterior estaba dañado. La copia conservada ya se puede volver a leer por completo.",
+    it: "Il tuo profilo precedente era danneggiato. La copia conservata è di nuovo completamente leggibile.",
+    pl: "Twój wcześniejszy profil był uszkodzony. Zachowaną kopię można teraz znowu w całości odczytać.",
+    uk: "Твій попередній профіль було пошкоджено. Збережену копію тепер знову можна повністю прочитати.",
+    ur: "آپ کا پچھلا پروفائل خراب ہو گیا تھا۔ محفوظ رکھی گئی کاپی اب دوبارہ پوری طرح پڑھی جا سکتی ہے۔",
+    tr: "Önceki profilin hasarlıydı. Saklanan kopya artık yeniden eksiksiz okunabiliyor.",
+    ar: "كان ملفك الشخصي السابق تالفًا. يمكن الآن قراءة النسخة المحفوظة كاملةً من جديد."
+  },
+  "Dein gespeichertes Profil war beschädigt. Alles noch Lesbare ist übernommen, der alte Stand liegt als Kopie auf diesem Gerät.": {
+    fr: "Ton profil enregistré était endommagé. Tout ce qui était encore lisible a été repris, et l’ancien état est conservé sous forme de copie sur cet appareil.",
+    es: "Tu perfil guardado estaba dañado. Se ha conservado todo lo que aún se podía leer, y el estado anterior está guardado como copia en este dispositivo.",
+    it: "Il tuo profilo salvato era danneggiato. Tutto ciò che era ancora leggibile è stato mantenuto e lo stato precedente è conservato come copia su questo dispositivo.",
+    pl: "Twój zapisany profil był uszkodzony. Zachowano wszystko, co dało się odczytać, a poprzedni stan jest przechowywany jako kopia na tym urządzeniu.",
+    uk: "Твій збережений профіль було пошкоджено. Усе, що ще вдалося прочитати, збережено, а попередній стан лежить як копія на цьому пристрої.",
+    ur: "آپ کا محفوظ شدہ پروفائل خراب ہو گیا تھا۔ جو کچھ پڑھا جا سکتا تھا وہ برقرار ہے، اور پرانی حالت اس آلے پر کاپی کے طور پر محفوظ ہے۔",
+    tr: "Kayıtlı profilin hasarlıydı. Hâlâ okunabilen her şey korundu; eski hâli bu cihazda kopya olarak duruyor.",
+    ar: "كان ملفك الشخصي المحفوظ تالفًا. تم الاحتفاظ بكل ما أمكنت قراءته، والحالة السابقة محفوظة كنسخة على هذا الجهاز."
+  },
+  "Wiederherstellen": {
+    fr: "Restaurer",
+    es: "Restaurar",
+    it: "Ripristina",
+    pl: "Przywróć",
+    uk: "Відновити",
+    ur: "بحال کریں",
+    tr: "Geri Yükle",
+    ar: "استعادة"
+  },
+  "Kopie sichern": {
+    fr: "Enregistrer la copie",
+    es: "Guardar copia",
+    it: "Salva copia",
+    pl: "Zapisz kopię",
+    uk: "Зберегти копію",
+    ur: "کاپی محفوظ کریں",
+    tr: "Kopyayı Kaydet",
+    ar: "حفظ النسخة"
+  },
+  "Kopie löschen": {
+    fr: "Supprimer la copie",
+    es: "Eliminar copia",
+    it: "Elimina copia",
+    pl: "Usuń kopię",
+    uk: "Видалити копію",
+    ur: "کاپی حذف کریں",
+    tr: "Kopyayı Sil",
+    ar: "حذف النسخة"
+  },
+  "Kopie gelöscht.": {
+    fr: "Copie supprimée.",
+    es: "Copia eliminada.",
+    it: "Copia eliminata.",
+    pl: "Usunięto kopię.",
+    uk: "Копію видалено.",
+    ur: "کاپی حذف ہو گئی۔",
+    tr: "Kopya silindi.",
+    ar: "تم حذف النسخة."
+  },
+  "Dein Profil war beschädigt. Eine Kopie davon liegt unter „Konto“.": {
+    fr: "Ton profil était endommagé. Une copie est conservée sous « Mon compte ».",
+    es: "Tu perfil estaba dañado. Hay una copia guardada en «Mi cuenta».",
+    it: "Il tuo profilo era danneggiato. Una copia è conservata in «Il mio account».",
+    pl: "Twój profil był uszkodzony. Jego kopię znajdziesz w sekcji „Mój profil”.",
+    uk: "Твій профіль було пошкоджено. Його копія лежить у розділі «Мій профіль».",
+    ur: "آپ کا پروفائل خراب ہو گیا تھا۔ اس کی ایک کاپی «میرا اکاؤنٹ» میں موجود ہے۔",
+    tr: "Profilin hasarlıydı. Bir kopyası “Hesabım” bölümünde duruyor.",
+    ar: "كان ملفك الشخصي تالفًا. توجد نسخة منه ضمن «حسابي»."
   }
 });

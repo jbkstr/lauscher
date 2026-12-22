@@ -4364,6 +4364,10 @@ button.account-row:focus-visible {
   min-height: 44px;
 }
 
+#viewKnowledgeDetail .article-steps-list .form-demo {
+  margin-top: 0.4rem;
+}
+
 .form-parts {
   display: flex;
   gap: 0.32rem;
