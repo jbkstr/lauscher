@@ -63,6 +63,7 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 ## Hausaufgaben-Links (js/homework.js)
 
 - Serverlose Links `#hw=…` / `#mix=…`, reiner Offline-QR-Code-SVG-Generator (ISO/IEC 18004, ECC M, V1–V10), Teilen-Dialog `#homeworkShareBackdrop`, Schüler-Startkarte `#homeworkStartBackdrop`.
+- Der Start (`applyHomeworkConfigAndLaunch`) übernimmt die Übung über `applyFullExerciseConfigToState` wie gemerkte Übungen, Mixe und Lernpfade. Neue Optionen nur dort und in `sanitizeExerciseConfig` ergänzen, nie im Startweg der Hausaufgaben.
 
 ## Einzelne Übungen
 
@@ -70,4 +71,4 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - **Stereobild & Panorama** (js/soundstage.js, `prod-soundstage`): mehrspurige 2-Takt-Band-Arrangements mit Panning je Spur, 4 Stufen (5 Zonen, 7 Zonen, stufenloser Regler ±`SOUNDSTAGE_SLIDER_TOLERANCE_PCT`, 3 Instrumente zuordnen), Halbkreis-Bühne `#stageSoundstageVisual`, Antwortbereich `#soundstageControlWrap`, Solo/Vollmix-A/B & automatische Loop-Wiedergabe (`generateProdSoundstageExercise`, `playSoundstageExercise`, `handleSoundstage…`).
 - **Intonation** (js/intonation.js, `intonation`, Kategorie Intervalle): Zielton über Bordun (Grundton + reine Quinte + Oktave) bzw. ab Stufe 5 über reinem Dur-/Moll-Akkord – zu tief / sauber / zu hoch (`INTONATION_LEVELS`, 5 Stufen, 35 → 5 Cent, `state.settings.intonationDifficulty`). „Sauber“ = rein gestimmt zum Bezug (`INTONATION_JUST_RATIOS`). Vergleich nach Fehlern `playIntonationComparison`, Bezug allein `playIntonationReference`.
 - **MIDI-Spielübungen:** siehe [native-apps.md](native-apps.md).
-- **Tutorials** (js/tutorial.js + deklarative Rezepte in js/tutorial-recipes.js): interaktive Vormach-Tutorials pro Übungsmechanik (`#exerciseTutorialBackdrop`, `openExerciseTutorialIntro`). Ein offenes Tutorial (`inset: -4px`) erhöht `scrollHeight` um 4 px – vor Layout-Messungen schließen.
+- **Tutorials** (js/tutorial.js + deklarative Rezepte in js/tutorial-recipes.js): interaktive Vormach-Tutorials pro Übungsmechanik (`#exerciseTutorialBackdrop`, `openExerciseTutorialIntro`). Ein offenes Tutorial (`inset: -4px`) erhöht `scrollHeight` um 4 px – vor Layout-Messungen schließen. Gesehene Gruppen stehen in `profile.seenTutorials` (Grenze `SEEN_TUTORIALS_MAX`, muss über der Zahl der Gruppen liegen).

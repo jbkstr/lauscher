@@ -349,6 +349,7 @@ function createHarness(env) {
         const internals = env.internals.SANDBOX_INTERNALS.get(sb);
         internals.storage.clear();
         internals.sessionStore.clear();
+        env.getLex("_profileRescuePending = false; _profileDamageFound = false;");
         const fresh = env.getLex("new AppState()");
         const st = env.getLex("state");
         for (const k of Object.keys(st)) {

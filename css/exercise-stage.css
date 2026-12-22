@@ -925,6 +925,21 @@
   border-right: none;
 }
 
+/* Fokusring aller Klaviaturen: Der Ring des Browsers hebt sich auf den Tasten kaum ab.
+   Weiße Tasten nutzen ihre Schriftfarbe, die zu jeder Statusfläche passt */
+:is(.piano-white-key, .freeplay-kb-white, .warmup-kb-white):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+
+/* Schwarze Tasten: weißer Ring am Rand (innen bleibt Platz für die Beschriftung) und dunkler Saum außen, trägt so auch auf
+   farbig markierten Tasten (:root, damit der Tastenschatten von Analog-Studio den Saum nicht überschreibt) */
+:root button:is(.piano-black-key, .freeplay-kb-black, .warmup-kb-black):focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 2px var(--piano-black-bg-bottom);
+}
+
 .piano-white-key.is-c-key {
   background: linear-gradient(180deg, var(--surface-white) 0%, var(--sage-soft) 100%);
 }
@@ -1027,6 +1042,7 @@
 .piano-black-key.key-wrong {
   background: linear-gradient(180deg, #F5B5B5 0%, #FDE2E2 100%) !important;
   border-color: var(--status-err) !important;
+  color: var(--key-wrong-ink) !important;
 }
 
 .piano-white-key.key-wrong .solfege-key-box,
@@ -1044,6 +1060,7 @@
 .piano-white-key.is-solfege-anchor:not(.key-wrong):not(.key-correct) {
   background: var(--sage-soft);
   background: linear-gradient(180deg, color-mix(in srgb, var(--sage-soft) 52%, var(--surface-white)) 0%, color-mix(in srgb, var(--sage-soft) 78%, var(--surface-white)) 100%);
+  color: var(--raccoon-dark);
   box-shadow: inset 0 0 0 1.5px var(--sage-strong);
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sage-strong) 42%, transparent);
 }

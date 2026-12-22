@@ -510,6 +510,62 @@ module.exports = (t) => {
     assert.strictEqual(ex.melodyStep, 1, "mit beidem geht es zum nächsten Ton");
   });
 
+  t.test("Barrierefreiheit: Klaviatur, MIDI, Klopfen und Singen sagen Fehler, Zwischenstand und Treffer an", { tier: "fast" }, async (ctx) => {
+    const state = setup(ctx);
+    const said = [];
+    sb.announceForScreenReader = (text, options = {}) => { said.push([text, options.delayMs > 60 ? "verzögert" : "sofort"]); };
+    const start = (mode, level) => {
+      setModeLevel(state, mode, level);
+      sb.generateExercise();
+      return state.currentExercise;
+    };
+    const expectSaid = async (label, act, pattern, timing = "sofort") => {
+      said.length = 0;
+      await act();
+      const last = said[said.length - 1] || ["(keine Ansage)"];
+      assert.match(last[0], pattern, label);
+      assert.strictEqual(last[1], timing, `${label}: ${last[0]}`);
+    };
+
+    let mech = mechanicFor(start("solfege", 1));
+    await expectSaid("Solfège falsch", mech.wrong, /^Noch nicht ganz\. .+\? Nein\./);
+    await expectSaid("Solfège richtig", mech.correct, /^Richtig! .+\. \S+\.$/);
+
+    mech = mechanicFor(start("notation-treble", 1));
+    await expectSaid("Notenlesen falsch", mech.wrong, /^Noch nicht ganz\. .+\? Nein\./);
+    const note = state.currentExercise.targetItem.displayName;
+    await expectSaid("Notenlesen richtig", mech.correct, /^Richtig gelesen! /);
+    assert.ok(said[0][0].includes(note), `nennt die gelesene Note ${note}, nicht schon die nächste: ${said[0][0]}`);
+    await expectSaid("Notenlesen übersprungen", () => sb.skipNotationNote(), /^Übersprungen, das war: /);
+
+    state.settings.melodyStyle = "rhythmic";
+    const melody = start("melody", 1);
+    mech = mechanicFor(melody);
+    await expectSaid("Melodie falsch", mech.wrong, /^Ton 1 von \d+, noch nicht\./);
+    const first = melody.melodySlots[0];
+    await expectSaid("Melodie: ein Ton", () => sb.handleMelodyKeyClick({ syllable: first.syllable, midi: first.midi }, t.createStubElement()), /^Ton 1 richtig\. /, "verzögert");
+    await expectSaid("Melodie gelöst", mech.correct, /^Melodie gelöst! /);
+
+    const interval = start("midi-interval", 1).midiTask;
+    await expectSaid("MIDI-Intervall falsch", () => sb.handleMidiPlayNoteOn(interval.targetMidi + 1, 90), /^Noch nicht ganz\. /);
+    await expectSaid("MIDI-Intervall richtig", () => sb.handleMidiPlayNoteOn(interval.targetMidi, 90), /^Sauber gespielt! [^✓]+\.$/);
+    const scale = start("midi-scale", 1).midiTask;
+    await expectSaid("MIDI-Tonleiter: ein Ton", () => sb.handleMidiPlayNoteOn(scale.rootMidi, 90, { fromScreen: true }), /^Ton 1 von \d+\. [^✓]+\.$/, "verzögert");
+
+    const tap = (tapsMs) => () => {
+      start("rhythm-tap", 1);
+      state.rhythmTapSession = { expectedEvents: [{ relMs: 0, beatIdx: 0 }, { relMs: 600, beatIdx: 1 }], tapsMs, beatMs: 600, phase: "tap" };
+      sb.finishRhythmTapRound();
+    };
+    await expectSaid("Klopfen daneben", tap([]), /^Nochmal versuchen\. 0\/2 Treffer\./);
+    await expectSaid("Klopfen getroffen", tap([0, 600]), /^Perfekt getroffen! 2\/2\.$/);
+
+    const sung = (res) => () => sb.applySingMatchResult(start("sing-interval", 1), res);
+    await expectSaid("Singen: nichts gehört", sung({ status: "none" }), /^Ich habe dich nicht gehört\. /);
+    await expectSaid("Singen: fast", sung({ status: "miss", nearMiss: true, deviation: -0.6, sungMidi: 60 }), /^Etwas zu tief\. /);
+    await expectSaid("Singen: Treffer", sung({ status: "hit", direction: "center" }), /^Getroffen! Genau in der Mitte\.$/);
+  });
+
   t.test("Prüfung: Melodiediktat und Rhythmus-Diktat werten Teilpunkte je Slot", { tier: "standard" }, async (ctx) => {
     const state = setup(ctx);
     const entries = [];

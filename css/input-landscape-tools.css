@@ -892,8 +892,11 @@ html.is-pinch-zoomed .view-container {
   outline: none;
 }
 
-/* Willkommens-Assistent: Schritt-Überschriften bekommen den Fokus nur programmatisch (tabindex="-1") */
-.welcome-onboarding [tabindex="-1"]:focus {
+/* Überschriften, die den Fokus nur programmatisch bekommen (tabindex="-1"): Schritte im Willkommens-Assistenten,
+   Prüfungsfrage und Prüfungsergebnis */
+.welcome-onboarding [tabindex="-1"]:focus,
+.input-prompt:focus,
+.exam-result-title:focus {
   outline: none;
 }
 
@@ -905,7 +908,10 @@ html.is-pinch-zoomed .view-container {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.32rem 0.38rem 0.32rem 1rem;
+  padding-block: 0.32rem;
+  padding-inline: 1rem 0.38rem;
+  /* Halbe Höhe bei bis zu zwei Zeilen; eine Pillenform würde bei mehr Zeilen Text an den Ecken abschneiden */
+  border-radius: 28px;
   text-align: start;
 }
 

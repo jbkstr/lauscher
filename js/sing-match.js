@@ -43,6 +43,7 @@ const SING_MATCH_CONFIG = Object.freeze({
 const _singMatch = {
   phase: "idle",             // idle | starting | prompt | settle | listen | result
   token: 0,
+  autoNextToken: -1,         // Runde, nach der „Automatisch weiter“ ansteht (hinfällig, sobald token weiterzählt)
   ex: null,
   frames: [],
   listenStartAt: 0,
@@ -474,14 +475,23 @@ function clearSingMatchIdleTimer() {
   _singMatch.idleTimer = 0;
 }
 
+/**
+ * Zeitlimit für das offene Mikrofon. Jeder Schritt einer Runde (Start, Zuhören, Ergebnis) stellt es neu,
+ * ein Abbruch nicht. So schließt das Mikrofon auch nach „Stopp“, „Weiter“ oder einem hängenden Vorspiel.
+ */
 function armSingMatchIdleTimer() {
   clearSingMatchIdleTimer();
   _singMatch.idleTimer = setTimeout(() => {
     _singMatch.idleTimer = 0;
-    if (_singMatch.phase === "result" || _singMatch.phase === "idle") {
-      stopSingMatchCapture();
-    }
+    closeSingMatchMicUnattended();
   }, SING_MATCH_CONFIG.idleMicCloseMs);
+}
+
+/** Mikrofon ohne Zutun schließen (Zeitlimit, Seite verdeckt). Eine noch laufende Runde endet dabei. */
+function closeSingMatchMicUnattended() {
+  if (!isSingMatchExercise() && !isPitchCaptureRunning()) return;
+  if (_singMatch.phase !== "idle" && _singMatch.phase !== "result") stopPlayback();
+  stopSingMatchCapture();
 }
 
 /** Mikrofon schließen und laufende Runde beenden (Ansicht verlassen, Hintergrund, Moduswechsel). */
@@ -494,7 +504,7 @@ function stopSingMatchCapture() {
   renderSingMatchPad();
 }
 
-/** Laufendes Zuhören abbrechen (Mikrofon bleibt für die nächste Runde offen). */
+/** Laufendes Zuhören abbrechen (Mikrofon bleibt für die nächste Runde offen, bis das Zeitlimit abläuft). */
 function abortSingMatchRound() {
   _singMatch.token += 1;
   if (_singMatch.settleTimer) clearTimeout(_singMatch.settleTimer);
@@ -561,7 +571,9 @@ async function startSingMatchRound(options = {}) {
     renderSingMatchPad();
     const res = await startPitchCapture();
     if (token !== _singMatch.token || state.currentExercise !== ex || state.currentView !== "exercise") {
-      if (state.currentView !== "exercise") stopSingMatchCapture();
+      // Runde beim Mikrofonstart abgebrochen: außerhalb der Singübungen sofort schließen, sonst gilt das Zeitlimit
+      if (state.currentView !== "exercise" || !isSingMatchExercise()) stopSingMatchCapture();
+      else if (isPitchCaptureRunning()) armSingMatchIdleTimer();
       return;
     }
     if (!res.ok) {
@@ -572,6 +584,7 @@ async function startSingMatchRound(options = {}) {
       return;
     }
   }
+  armSingMatchIdleTimer();
   setPitchCaptureListener(onSingMatchFrame);
   startSingMatchTraceLoop();
 
@@ -763,6 +776,7 @@ function beginSingMatchListen(token) {
   if (_singMatch.settleTimer) clearTimeout(_singMatch.settleTimer);
   _singMatch.settleTimer = 0;
   setPitchCaptureFloorFrozen(false);
+  armSingMatchIdleTimer();
   _singMatch.phase = "listen";
   _singMatch.frames = [];
   _singMatch.listenStartAt = performance.now();
@@ -841,6 +855,7 @@ function onSingMatchFrame(frame) {
 function finishSingMatchListening() {
   if (_singMatch.phase !== "listen") return;
   const ex = _singMatch.ex;
+  armSingMatchIdleTimer();
   _singMatch.phase = "result";
   state.isPlaying = false;
   updatePlayButtonUI(false);
@@ -852,7 +867,6 @@ function finishSingMatchListening() {
   applySingMatchResult(ex, res);
   renderSingMatchPad();
   drawSingMatchTrace();
-  armSingMatchIdleTimer();
 }
 
 // ---------- Ergebnis anzeigen & werten ----------
@@ -931,6 +945,7 @@ function applySingSequenceResult(ex, res) {
     if (!isReplay && state.settings.singMatchAutoNext) {
       const playbackId = audioEngine.playbackId;
       const token = _singMatch.token;
+      _singMatch.autoNextToken = token;
       audioEngine.registerTimer(() => {
         if (audioEngine.playbackId !== playbackId || token !== _singMatch.token) return;
         if (state.currentView !== "exercise" || state.currentExercise !== ex) return;
@@ -1002,6 +1017,7 @@ function applySingMatchResult(ex, res) {
       ? tr("Getroffen – ein Hauch zu hoch.", "Got it — a touch sharp.")
       : (res.direction === "low" ? tr("Getroffen – ein Hauch zu tief.", "Got it — a touch flat.") : tr("Genau in der Mitte.", "Right in the middle."));
     setSingMatchStageText(getPersonalizedCorrectStageSubtext(tr("GETROFFEN!", "SPOT ON!")), ex.singTask.taskMain, hint);
+    announceForScreenReader(["high", "low"].includes(res.direction) ? hint : `${tr("Getroffen!", "Spot on!")} ${hint}`);
     revealSingMatchTargetCard(ex);
     if (shouldPlayCorrectAnswerAudio()) {
       audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.9, null, "interval");
@@ -1009,6 +1025,7 @@ function applySingMatchResult(ex, res) {
     if (!isReplay && state.settings.singMatchAutoNext) {
       const playbackId = audioEngine.playbackId;
       const token = _singMatch.token;
+      _singMatch.autoNextToken = token;
       audioEngine.registerTimer(() => {
         if (audioEngine.playbackId !== playbackId || token !== _singMatch.token) return;
         if (state.currentView !== "exercise" || state.currentExercise !== ex) return;
@@ -1027,6 +1044,7 @@ function applySingMatchResult(ex, res) {
       tr("Ich habe dich nicht gehört", "I didn’t hear you"),
       tr("Sing etwas lauter oder näher am Gerät – und halte den Ton kurz.", "Sing a little louder or closer to the device — and hold the note briefly.")
     );
+    announceSingMatchStageText();
     return;
   }
 
@@ -1055,6 +1073,7 @@ function applySingMatchResult(ex, res) {
       `${tf("Gesucht: {target}.", "Target: {target}.", { target: ex.singTask.taskLabel })} ${dirText}`
     );
   }
+  announceSingMatchStageText();
 }
 
 // ---------- Bühne: Texte & Singspur ----------
@@ -1062,6 +1081,11 @@ function applySingMatchResult(ex, res) {
 function setSingMatchStageMode(mode) {
   _singMatch.stageMode = mode;
   setCentralStageMode(mode);
+}
+
+// Ohne Kopfzeile, wie bei den Tonfolgen (js/sing-melody.js)
+function announceSingMatchStageText() {
+  announceFeedbackLines(["", ..._singMatch.stageText.slice(1)]);
 }
 
 function setSingMatchStageText(sub, main, desc) {
@@ -1519,7 +1543,7 @@ function renderSingMatchPad() {
     const status = _singMatch.result?.status;
     if (status === "hit") {
       title = tr("Getroffen!", "Spot on!");
-      sub = state.settings.singMatchAutoNext && !ex.singReplay
+      sub = _singMatch.autoNextToken === _singMatch.token
         ? tr("Die nächste Aufgabe kommt gleich …", "Next task coming up …")
         : tr("Tippe für die nächste Aufgabe.", "Tap for the next task.");
     } else {

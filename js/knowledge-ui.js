@@ -1571,9 +1571,20 @@ const FORM_PART_EIGHTH_MS = 300;
 const FORM_PART_NOTES = {
   A: [["C4", 1, "C3"], ["E4", 1], ["G4", 2], ["E4", 2, "G2"], ["C4", 2]],
   B: [["D5", 2, "G2"], ["B4", 2], ["G4", 4, "G2"]],
+  // Schließt das zweiteilige Stück auf der Tonika. Das andere B bleibt auf der Dominante offen.
+  "B:end": [["E5", 2, "C3"], ["D5", 2, "G2"], ["C5", 4, "C3"]],
   C: [["A3", 1, "F2"], ["A3", 1], ["A3", 1], ["C4", 1], ["F4", 2, "F2"], ["D4", 2, "G2"]],
+  D: [["E4", 1, "C3"], ["F4", 1], ["G4", 1], ["A4", 1], ["B4", 2, "G2"], ["C5", 2, "C3"]],
   "A′": [["C4", 2, "C3"], ["E4", 1], ["G4", 1], ["E4", 1, "G2"], ["C4", 3]],
-  "A″": [["C4", 1, "C3"], ["D4", 1], ["E4", 1], ["G4", 1], ["E4", 1, "G2"], ["D4", 1], ["C4", 2]]
+  "A″": [["C4", 1, "C3"], ["D4", 1], ["E4", 1], ["G4", 1], ["E4", 1, "G2"], ["D4", 1], ["C4", 2]],
+  // Sonatenform: Die Überleitungen beginnen gleich, der Seitensatz ist nur transponiert.
+  "1": [["G4", 1, "C3"], ["G4", 1], ["C5", 2], ["B4", 1, "G2"], ["D5", 1], ["C5", 2, "C3"]],
+  "→:G": [["E5", 1, "C3"], ["D5", 1], ["C5", 2], ["A4", 1, "D3"], ["F#4", 1], ["D4", 2]],
+  "→:C": [["E5", 1, "C3"], ["D5", 1], ["C5", 2], ["D5", 1, "G2"], ["B4", 1], ["G4", 2]],
+  "2:G": [["D5", 3, "G2"], ["B4", 1], ["A4", 2, "D3"], ["G4", 2, "G2"]],
+  "2:C": [["G4", 3, "C3"], ["E4", 1], ["D4", 2, "G2"], ["C4", 2, "C3"]],
+  "1′:Am": [["E4", 1, "A2"], ["E4", 1], ["A4", 2], ["G#4", 1, "E2"], ["B4", 1], ["A4", 2, "A2"]],
+  "1′:Dm": [["A4", 1, "D3"], ["A4", 1], ["D5", 2], ["D5", 1, "G2"], ["D5", 1], ["B4", 2]]
 };
 
 function buildMusicalFormSteps(parts) {
@@ -1587,6 +1598,29 @@ function buildMusicalFormSteps(parts) {
     }
   }
   return steps;
+}
+
+// Zwölftaktiger Blues in C. Jeder Takt hat zwei Schläge, die Achtel sind geshuffelt (2 : 1).
+const BLUES_BAR_MS = 4 * FORM_PART_EIGHTH_MS;
+const BLUES_CHORDS = { I: ["C3", "E3", "Bb3"], IV: ["F2", "Eb3", "A3"], V: ["G2", "F3", "B3"] };
+// Tonhöhe, Beginn innerhalb der Zeile und Länge in ms. Zeile 1 und 2 sind gleich, Zeile 3 antwortet.
+const BLUES_CALL = [["G4", 0, 400], ["Bb4", 400, 200], ["C5", 600, 600], ["Eb5", 1200, 400], ["C5", 1600, 200], ["Bb4", 1800, 600], ["G4", 2400, 1200]];
+const BLUES_ANSWER = [["D5", 0, 400], ["C5", 400, 200], ["B4", 600, 600], ["C5", 1200, 400], ["A4", 1600, 200], ["F4", 1800, 600], ["Eb4", 2400, 200], ["E4", 2600, 400], ["G4", 3000, 600], ["C4", 3600, 1200]];
+
+function buildBluesFormSteps() {
+  const steps = [];
+  BLUES_FORM_BARS.forEach((chord, i) => {
+    const [bass, ...notes] = BLUES_CHORDS[chord];
+    const ms = i * BLUES_BAR_MS;
+    steps.push({ ms, notes, dur: 0.5, bass, velocity: 0.45, legato: false });
+    steps.push({ ms: ms + BLUES_BAR_MS / 2, notes, dur: 0.25, velocity: 0.38, legato: false });
+  });
+  [BLUES_CALL, BLUES_CALL, BLUES_ANSWER].forEach((line, i) => {
+    for (const [note, ms, length] of line) {
+      steps.push({ ms: i * 4 * BLUES_BAR_MS + ms, notes: [note], dur: (length - 35) / 1000 });
+    }
+  });
+  return steps.sort((a, b) => a.ms - b.ms);
 }
 
 // Eigene Hörskizzen, keine Ausschnitte der im Artikel empfohlenen Werke.
@@ -1722,7 +1756,7 @@ function buildMusicalGenreSteps(genre) {
   return steps.sort((a, b) => a.ms - b.ms);
 }
 
-function followKnowledgeDemo(btn, currentId, baseAt, durationMs) {
+function followKnowledgeDemo(btn, currentId, baseAt, durationMs, partMs = 8 * FORM_PART_EIGHTH_MS) {
   const chips = btn.querySelectorAll(".form-part");
   const action = btn.querySelector(".demo-action");
   action.textContent = tr("Stopp", "Stop");
@@ -1731,7 +1765,7 @@ function followKnowledgeDemo(btn, currentId, baseAt, durationMs) {
   function update() {
     if (!btn.isConnected) return;
     const elapsedMs = (getAudibleAudioClockSec() - baseAt) * 1000;
-    const index = Math.floor(elapsedMs / (8 * FORM_PART_EIGHTH_MS));
+    const index = Math.floor(elapsedMs / partMs);
     if (currentId !== audioEngine.playbackId || elapsedMs >= durationMs) {
       chips[last]?.classList.remove("is-current");
       btn.classList.remove("is-playing");
@@ -1893,9 +1927,10 @@ function bindKnowledgeAudioButtons(rootEl) {
         let steps;
         if (topic === "genre") steps = buildMusicalGenreSteps(key);
         else if (topic === "history") steps = buildMusicHistorySteps(key);
-        else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key]);
+        else if (key === "blues") steps = buildBluesFormSteps();
+        else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key] || SONATA_FORM_EXAMPLES[key]);
         playSteps(steps);
-        followKnowledgeDemo(btn, currentId, baseAt, Math.max(...steps.map(s => s.ms + s.dur * 1000)));
+        followKnowledgeDemo(btn, currentId, baseAt, Math.max(...steps.map(s => s.ms + s.dur * 1000)), key === "blues" ? BLUES_BAR_MS : undefined);
       } else if (kind === "stepwise") {
         // Bogen-Kontur: Stufenweise + gezielter Quartsprung (E->A) + ruhiger Ausgleich abwärts
         playSteps([
@@ -1987,6 +2022,24 @@ function bindKnowledgeAudioButtons(rootEl) {
           { ms: 3240, notes: ["G4"], dur: 0.46, bass: "F2" },
           { ms: 3700, notes: ["D4"], dur: 0.36, bass: "G2" },
           { ms: 4060, notes: ["C4"], dur: 1.25, bass: "C3" }
+        ]);
+      } else if (kind === "sentence") {
+        // Satz mit demselben Anfang wie die Periode: Idee, versetzte Wiederholung, dann kürzere Glieder bis zum Schluss
+        playSteps([
+          { ms: 0,    notes: ["E4"], dur: 0.34, bass: "C3" },
+          { ms: 340,  notes: ["F4"], dur: 0.34 },
+          { ms: 680,  notes: ["G4"], dur: 0.6 },
+          { ms: 1360, notes: ["D4"], dur: 0.34, bass: "G2" },
+          { ms: 1700, notes: ["E4"], dur: 0.34 },
+          { ms: 2040, notes: ["F4"], dur: 0.6 },
+          // Halb so lange Glieder drängen zum Schluss
+          { ms: 2720, notes: ["G4"], dur: 0.34, bass: "C3" },
+          { ms: 3060, notes: ["E4"], dur: 0.32 },
+          { ms: 3400, notes: ["A4"], dur: 0.34, bass: "F2" },
+          { ms: 3740, notes: ["F4"], dur: 0.32 },
+          { ms: 4080, notes: ["E4"], dur: 0.34, bass: "G2" },
+          { ms: 4420, notes: ["D4"], dur: 0.34 },
+          { ms: 4760, notes: ["C4"], dur: 1.25, bass: "C3" }
         ]);
       } else if (kind === "chord-tones") {
         // Reine Akkordtöne über C-Dur (stabil, aber schlicht)

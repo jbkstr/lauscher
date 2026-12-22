@@ -46,6 +46,7 @@ Detailregeln für Klang, Wiedergabe und Mikrofon. Gemeinsame Grundregeln stehen 
 ## Hintergrund & Unterbrechungen
 
 - `stopAllAudioSessionsForBackground()` (js/navigation.js) stoppt alle Klang-Sitzungen – in der Android-App über `appStateChange`, auf iOS (Safari/Home-Bildschirm-App) über `visibilitychange`. **Neue Klang-Sitzungen dort eintragen** (und in `canApplyPwaUpdateNow`, siehe [pwa-deploy.md](pwa-deploy.md)).
+- **Mikrofon der Singübungen** (js/sing-match.js): bleibt zwischen Runden offen, schließt aber nach 45 s ohne neuen Rundenschritt und auf allen Plattformen, sobald die Seite verdeckt ist (`closeSingMatchMicUnattended`). Neue Phasen einer Runde stellen das Limit mit `armSingMatchIdleTimer()` neu, ein Abbruch lässt es laufen.
 - Bei `interrupted`/`suspended` ruft die Engine `audioEngine.onSessionInterrupted` auf (app.js stellt dann die Unlock-Listener neu scharf).
 
 ## Tuner & Tonhöhenerfassung

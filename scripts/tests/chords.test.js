@@ -69,7 +69,8 @@ module.exports = (t) => {
       assert.equal(sb.isExplorerCategoryNodeAllowed({ dataset: { launchChord: mode, chordLvl: "2" } }, "chords"), true);
     }
 
-    const rounds = ctx.iterations({ fast: 6, standard: 30, deep: 120 });
+    // Genug Runden, damit beide Sext-Akkorde bei jedem Seed praktisch sicher vorkommen
+    const rounds = ctx.iterations({ fast: 120, standard: 120, deep: 240 });
     for (const mode of ["interval-chords", "chord-arp-up", "chord-arp-down"]) {
       // Stufen 1–4: klingen exakt wie im Katalog (keine Verdopplung)
       for (let lvl = 1; lvl <= 4; lvl++) {
@@ -87,8 +88,7 @@ module.exports = (t) => {
       state.setMode(mode);
       state.setChordDifficulty(5);
       const seen = new Set();
-      // Weiterwürfeln, bis beide Sixte-ajoutée-Akkorde dran waren: In 30 Ziehungen fehlt öfter einer
-      for (let i = 0; i < rounds || (i < 600 && !(seen.has("6") && seen.has("m6"))); i++) {
+      for (let i = 0; i < rounds; i++) {
         state.settings.chordRoot = String(i % 12);
         sb.generateExercise();
         const ex = state.currentExercise;

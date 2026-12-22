@@ -96,7 +96,8 @@ function createClock(RealDate = Date, start = DEFAULT_CLOCK_START) {
   return clock;
 }
 
-// Wie im Browser über alle Tests eindeutig: Merkt sich die App eine alte Nummer, darf clearTimeout keinen neuen Timer treffen
+// Kennungen wie im Browser über alle Tests eindeutig: Bliebe eine im App-Zustand stehen, würde ihr clearTimeout sonst
+// im nächsten Test einen fremden Timer löschen
 let fakeTimerSeq = 0;
 
 function createFakeTimers(clock) {

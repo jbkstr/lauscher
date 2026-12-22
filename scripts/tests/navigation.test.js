@@ -79,6 +79,66 @@ module.exports = (t) => {
 
   t.suite("navigation");
 
+  t.test("Barrierefreiheit: Ansagen ziehen in den offenen Dialog um, Toast und Ergebnis verdrängen sich nicht",
+    { tier: "fast", lex: ["_appToastFadeTimer", "_appToastHideTimer"] }, (ctx) => {
+      // .app-shell ist bei offenem Dialog inert: Beide Bereiche müssen direkt im body stehen
+      const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
+        .replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/gi, "");
+      const parentTag = (id) => {
+        const stack = [];
+        for (const [tag, close, name] of html.matchAll(/<(\/?)([a-z][\w-]*)\b[^>]*>/gi)) {
+          if (tag.includes(`id="${id}"`)) return stack[stack.length - 1];
+          if (close) stack.length = Math.max(0, stack.lastIndexOf(name));
+          else if (!tag.endsWith("/>") && !/^(input|br|img|hr|meta|link|source)$/.test(name)) stack.push(name);
+        }
+        return null;
+      };
+      for (const id of ["a11yAnnouncer", "a11yToastAnnouncer"]) assert.strictEqual(parentTag(id), "body", `#${id} liegt nicht direkt im body`);
+      // Der Umzug erkennt offene Dialoge an genau diesen Attributen auf dem Element, das verborgen wird
+      for (const id of Object.values(getLex("MODAL_BACKDROP_IDS"))) {
+        assert.match((html.match(new RegExp(`<div id="${id}"[^>]*>`)) || [""])[0], /role="dialog" aria-modal="true"/, `#${id}: role/aria-modal fehlt`);
+      }
+
+      const { dom, timers } = setupDom(ctx);
+      const host = () => {
+        const el = createStubElement();
+        el.appendChild = (child) => { child.parentElement = el; return child; };
+        return el;
+      };
+      const body = host();
+      const dialog = host();
+      let openDialogs = [];
+      sb.document.body = body;
+      sb.document.querySelectorAll = (sel) => (sel.includes('[aria-modal="true"]') ? openDialogs : []);
+      const result = dom.el("a11yAnnouncer");
+      const toast = dom.el("a11yToastAnnouncer");
+      result.parentElement = toast.parentElement = body;
+
+      sb.announceForScreenReader("Richtig: V");
+      sb.showAppToast("Block geschafft");
+      timers.advance(60);
+      assert.deepStrictEqual([result.textContent, toast.textContent], ["Richtig: V", "Block geschafft"], "Ergebnis und Toast gleichzeitig");
+      sb.announceForScreenReader("Richtig: V");
+      assert.strictEqual(result.textContent, "", "gleiche Ansage wird erst geleert, sonst liest sie niemand erneut vor");
+      sb.announceForScreenReader("Leider falsch: IV");
+      timers.advance(60);
+      assert.strictEqual(result.textContent, "Leider falsch: IV", "die letzte Ansage gewinnt");
+
+      openDialogs = [host(), dialog];
+      sb.showAppToast("Kopiert");
+      timers.advance(60);
+      assert.deepStrictEqual([toast.parentElement === dialog, toast.textContent], [true, ""], "Umzug in den obersten offenen Dialog, dort kurz warten");
+      timers.advance(180);
+      assert.strictEqual(toast.textContent, "Kopiert");
+      // Derselbe Klick schließt den Dialog erst nach dem Toast (z. B. gesperrter Hausaufgaben-Link)
+      sb.showAppToast("Gelöscht", "success", 3400, { actionLabel: "Rückgängig", onAction() {} });
+      openDialogs = [];
+      timers.advance(240);
+      assert.deepStrictEqual([toast.parentElement === body, toast.textContent], [true, "Gelöscht Rückgängig"], "zurück im body, mit Aktion");
+      timers.advance(9000);
+      assert.strictEqual(toast.textContent, "", "ausgeblendeter Toast bleibt nicht im Bereich stehen");
+    });
+
   t.test("Modals: jedes Fenster öffnet exklusiv, sperrt den Hintergrund (inert, aria-hidden), fokussiert den Dialog und gibt den Fokus zurück",
     { tier: "fast", lex: ["_modalA11yOpenName", "_modalReturnFocusEl"] }, (ctx) => {
       const { dom, shell } = setupDom(ctx);
@@ -615,6 +675,88 @@ module.exports = (t) => {
     }
     sb.document.querySelectorAll = prevQsa;
     assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("Escape & „Zurück“: Pillen-Fenster in einer ausgeblendeten Ansicht oder hinter einem Dialog zählen nicht; Escape schließt die automatische Mitsing-Einführung",
+    { tier: "fast" }, (ctx) => {
+    const { dom, state, shell } = setupDom(ctx);
+    const hint = dom.el("singAlongHint");
+    const chip = dom.el("singAlongChipBtn");
+    chip.tagName = "BUTTON";
+    const ex = { type: "solfege", singIntroShown: true };
+    state.currentView = "exercise";
+    state.currentExercise = ex;
+    state.singAlongExpanded = false;
+    hint.classList.remove("hidden");
+
+    hint.getClientRects = () => [];
+    assert.strictEqual(sb.hasOpenTransientPopover(), false, "Fenster einer ausgeblendeten Ansicht zählt als offen");
+    hint.getClientRects = () => [{}];
+    hint.closest = (sel) => (sel === "[inert]" ? shell : null);
+    assert.strictEqual(sb.hasOpenTransientPopover(), false, "Fenster hinter einem Dialog zählt als offen");
+    sb.syncPillPopoverExpanded();
+    assert.strictEqual(chip.getAttribute("aria-expanded"), "true", "aria-expanded folgt weiter der Sichtbarkeits-Klasse");
+
+    hint.closest = () => null;
+    assert.strictEqual(sb.hasOpenTransientPopover(), true, "sichtbares Fenster zählt nicht als offen");
+    sb.closeTransientPopoversFromKeyboard();
+    assert.ok(hint.classList.contains("hidden"), "Escape schließt die automatische Einführung nicht");
+    assert.strictEqual(ex.singIntroShown, false);
+    assert.strictEqual(sb.hasOpenTransientPopover(), false);
+  });
+
+  t.test("Einstellungen: aus einer Unter-Ansicht zurück an dieselbe Stelle mit Fokus auf der geöffneten Zeile; beim Schließen des Fensters springt nichts",
+    { tier: "fast", lex: ["_activeSettingsSubView", "_settingsMainScrollTop", "_modalA11yOpenName", "_modalReturnFocusEl"] }, (ctx) => {
+    const { dom } = setupDom(ctx);
+    const dialog = focusable();
+    const query = sb.document.querySelector;
+    sb.document.querySelector = (sel) => (sel === "#settingsBackdrop .modal-dialog" ? dialog : query(sel));
+    const rows = { language: focusable(), midi: focusable(), "explorer-pin": focusable({ closest: (sel) => (sel === ".hidden" ? createStubElement() : null) }) };
+    dom.el("settingsMainPane").querySelector = (sel) => rows[sel.match(/data-settings-sub-open="([\w-]+)"/)[1]] || null;
+    const panel = createStubElement();
+    dom.el("settingsSubPane").querySelector = () => panel;
+    dom.el("settingsSubPane").querySelectorAll = () => [panel];
+    const body = dom.el("settingsModalBody");
+    for (const fn of ["renderSettingsLanguageDropdown", "syncMidiSettingsUI", "syncExplorerModeUI"]) sb[fn] = () => {};
+
+    sb.setModalVisibility("settings");
+    dialog.focusCalls = 0;
+    body.scrollTop = 420;
+    sb.openSettingsSubView("language");
+    assert.strictEqual(body.scrollTop, 0, "Unter-Ansicht beginnt oben");
+    sb.closeSettingsSubView();
+    assert.strictEqual(body.scrollTop, 420, "Übersicht springt an eine andere Stelle");
+    assert.deepStrictEqual([rows.language.focusCalls, rows.midi.focusCalls, dialog.focusCalls], [1, 0, 0]);
+
+    // Die Zeile gibt es nicht mehr (Entdecker-Modus aus) → Fokus bleibt im Fenster
+    sb.openSettingsSubView("explorer-pin");
+    sb.closeSettingsSubView();
+    assert.deepStrictEqual([rows["explorer-pin"].focusCalls, dialog.focusCalls], [0, 1]);
+
+    // Fenster ganz geschlossen: Fokus geht an den Auslöser des Fensters, nicht an die Zeile
+    sb.openSettingsSubView("midi");
+    sb.setModalVisibility(null);
+    assert.strictEqual(rows.midi.focusCalls, 0);
+    assert.strictEqual(sb.isSettingsSubViewOpen(), false);
+  });
+
+  t.test("Semantik: Schieberegler haben einen Namen, Lautstärken werden in Prozent angesagt", { tier: "fast" }, (ctx) => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const sliders = [...html.matchAll(/<input[^>]*type="range"[^>]*>/g)].map(m => m[0]);
+    assert.ok(sliders.length >= 10, `nur ${sliders.length} Schieberegler gefunden`);
+    const nameless = sliders.filter(tag => {
+      const id = (tag.match(/\bid="([\w-]+)"/) || [])[1];
+      return !/\baria-label(?:ledby)?="[^"]+"/.test(tag) && !(id && html.includes(`for="${id}"`));
+    });
+    assert.deepStrictEqual(nameless, [], `Schieberegler ohne Namen:\n${nameless.join("\n")}`);
+
+    const { dom, state } = setupDom(ctx);
+    Object.assign(state.mixer, { piano: 0.9, guitar: 0, strings: 0.55 });
+    sb.syncMixerSliders();
+    const shown = ["Piano", "Guitar", "Strings"].map(ch => [
+      dom.el(`mix${ch}`).getAttribute("aria-valuetext"), dom.el(`val${ch}`).textContent, dom.el(`val${ch}`).classList.contains("is-zero")
+    ]);
+    assert.deepStrictEqual(shown, [["90%", "90%", false], ["0%", "0%", true], ["55%", "55%", false]]);
   });
 
   t.test("Semantik: Reiter-Leisten in index.html steuern echte Bereiche, Filter & Segmente sind keine Reiter", { tier: "fast", isolate: false }, () => {

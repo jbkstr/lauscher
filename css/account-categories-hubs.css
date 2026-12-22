@@ -1467,6 +1467,13 @@ button.account-row:focus-visible {
   margin: 0;
 }
 
+/* Kopie eines beschädigten Profils: Erklärung und darunter zwei Knöpfe */
+.account-profile-rescue {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
 /* ---------- Konto-Blatt (ein Modal für Profil, Sammlung, Prüfungen, Mix & Farbeditor) ---------- */
 .account-sheet-dialog {
   max-width: 500px;
@@ -4357,6 +4364,10 @@ button.account-row:focus-visible {
   min-height: 44px;
 }
 
+#viewKnowledgeDetail .article-steps-list .form-demo {
+  margin-top: 0.4rem;
+}
+
 .form-parts {
   display: flex;
   gap: 0.32rem;
@@ -4372,6 +4383,19 @@ button.account-row:focus-visible {
 #viewKnowledgeDetail .form-part.tag-sage {
   background: var(--sage);
   color: var(--raccoon-dark);
+}
+
+/* Vierter Abschnitt (D): neutral, damit er nicht wie A aussieht */
+#viewKnowledgeDetail .form-part.tag-plain {
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+/* Blues: zwölf Takte in drei Zeilen zu vier */
+.form-parts-bars {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
 }
 
 .form-part.is-current {
@@ -4404,6 +4428,7 @@ button.account-row:focus-visible {
 /* Abschluss-CTA „Jetzt im Gehör trainieren“: weiße Karte + 40-px-Kachel + ein klarer Primär-Knopf */
 #viewKnowledgeDetail .train-ear-cta {
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
   margin-top: 0.35rem;
@@ -4424,9 +4449,10 @@ button.account-row:focus-visible {
   place-items: center;
 }
 
+/* Passt das längste Wort nicht mehr neben den Knopf, rutscht dieser in eine eigene Zeile und füllt sie */
 #viewKnowledgeDetail .train-ear-cta-text {
-  flex: 1;
-  min-width: 0;
+  flex: 999 1 0;
+  min-width: min-content;
   gap: 0.12rem;
 }
 
@@ -4444,7 +4470,8 @@ button.account-row:focus-visible {
 }
 
 #viewKnowledgeDetail .train-ear-cta-btn {
-  flex: none;
+  flex: 1 0 auto;
+  align-items: center;
   min-height: 40px;
   padding: 0.5rem 1rem;
   border-radius: var(--radius-md);
@@ -5144,6 +5171,11 @@ button.account-row:focus-visible {
   border: 0;
   border-radius: var(--radius-md);
   box-shadow: none;
+}
+
+#viewTuner .tuner-dropdown-host .multi-dropdown-trigger:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
 }
 
 #viewTuner .tuner-dropdown-host .multi-dropdown-menu {

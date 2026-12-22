@@ -276,6 +276,68 @@ module.exports = t => {
     }
   });
 
+  t.test("Tasten: Browser-Kürzel, gehaltene Tasten, offene Fenster und die Einführung lösen nichts aus; Strg/Cmd+Z nimmt weiter zurück", ctx => {
+    const bind = sb.bindJazzPhraseKeyboardShortcuts;
+    const wasBound = bind._bound;
+    let onKey = null;
+    sb.document.addEventListener = (type, fn) => { if (type === "keydown") onKey = fn; };
+    bind._bound = false;
+    bind();
+    bind._bound = wasBound;
+    const press = (key, extra = {}) => {
+      const ev = { key, target: sb.document.body, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, ...extra };
+      onKey(ev);
+      return ev.defaultPrevented;
+    };
+    const blocked = {
+      "offenes Fenster": () => { sb.getOpenModalName = () => "mixer"; },
+      "laufende Einführung": () => { sb.isExerciseTutorialActive = () => true; }
+    };
+    const unblock = () => { sb.getOpenModalName = () => null; sb.isExerciseTutorialActive = () => false; };
+
+    // Stufe 1: 1–3 und A–C wählen eine Antwort, sonst nichts
+    const { ex: choice } = setup(ctx, 1, 0);
+    const answers = [];
+    sb.handleAnswer = key => answers.push(key);
+    sb.document.querySelector = () => ({ disabled: false });
+    unblock();
+    for (const [key, extra] of [["c", { ctrlKey: true }], ["a", { ctrlKey: true }], ["c", { metaKey: true }], ["1", { altKey: true }],
+      ["2", { ctrlKey: true }], ["z", { ctrlKey: true }], ["b", { repeat: true }], ["b", { defaultPrevented: true }]]) {
+      press(key, extra);
+      assert.deepEqual(answers, [], `${JSON.stringify(extra)} + ${key} wurde als Antwort gewertet`);
+    }
+    for (const [name, block] of Object.entries(blocked)) {
+      block();
+      assert.equal(press("b"), false, name);
+      assert.deepEqual(answers, [], `${name}: b wurde als Antwort gewertet`);
+      unblock();
+    }
+    assert.ok(press("b") && press("3") && press("A", { shiftKey: true }));
+    assert.deepEqual(answers, [1, 2, 0].map(i => choice.options[i].key));
+
+    // Stufen 2 und 3: Pfeile verschieben den Ton, Strg/Cmd+Z nimmt zurück, hinter Fenstern bleibt der Entwurf gleich
+    for (const level of [2, 3]) {
+      const { ex } = setup(ctx, level, 0);
+      const draft = () => JSON.stringify([ex.draftBars, ex.activeBar, ex.activeGap]);
+      const start = draft();
+      for (const [name, block] of Object.entries(blocked)) {
+        block();
+        for (const key of ["ArrowUp", "ArrowRight", "Backspace"]) assert.equal(press(key), false, `Stufe ${level}, ${name}: ${key}`);
+        assert.equal(draft(), start, `Stufe ${level}, ${name}: Entwurf verändert`);
+        unblock();
+      }
+      for (const mod of ["ctrlKey", "metaKey"]) {
+        assert.ok(press("ArrowUp"));
+        const edited = draft();
+        assert.notEqual(edited, start, `Stufe ${level}: Pfeil ohne Wirkung`);
+        assert.equal(press("ArrowUp", { [mod]: true }), false);
+        assert.equal(draft(), edited, `Stufe ${level}: ${mod} + Pfeil verändert den Entwurf`);
+        assert.ok(press("z", { [mod]: true }));
+        assert.equal(draft(), start, `Stufe ${level}: ${mod} + Z nimmt nicht zurück`);
+      }
+    }
+  });
+
   t.test("Registry, Migration 15→16, Hausaufgaben, Mix mit Zeitlimit/Skip, Tutorial & Wissensartikel", ctx => {
     const { state, dom } = setup(ctx, 1, 0);
     const spec = sb.getExerciseModeSpec(mode);

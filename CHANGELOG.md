@@ -6,16 +6,37 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Added an "Enharmonics" knowledge article in all ten languages on note spelling, listening examples with one key in two contexts, enharmonic keys and the difference in just intonation.
+- Added AABA song form and a playable miniature sonata movement (exposition, development, recapitulation) to the "Musical Form" article, so the secondary theme can be heard first in G major and then in C major, in all ten languages.
+- Added five more playable forms to the "Musical Form" article: the sentence as a counterpart to the period, strophic and through-composed songs, bar form, and a twelve-bar blues that highlights the current chord, in all ten languages.
 - Correct answers in the four interval exercises now ring on: both notes sound once more and settle into the chord they belong to, with its key named on the stage, a little fuller from three correct answers in a row. Six ways of playing it take turns, and once an interval is familiar it also rings on in a second key, such as C–E in C major or A minor. The next task follows after a moment of silence, about a second later than before; tapping the stage, the answer or "Next" continues at once. Exams and Listen Only are unchanged. The new "Sound on correct answers" switch in the settings also controls the note sound in note reading.
 
 **Improved**
 - Replaced the system select in the "Reset progress" window with the app's own dropdown for choosing a single level, including keyboard control; Escape and Back close the open list first.
+- Keyboard focus is now clearly visible on all on-screen piano keys, on the exam setup dropdowns, on the instrument list of the Tuner, in the Circle of Fifths and in the Nashville Number System diagram.
+- Exams are easier to follow with a screen reader: every new question is read out with its number, immediate feedback names your choice and the solution, the replay limit is announced, and the result page starts with the score. Keyboard focus moves to the new question unless it is already on a control you are using.
 - Two-line texts on the exercise stage now break evenly instead of leaving a single word on the last line.
 
 **Fixed**
+- Fixed unreadable buttons in Two-Voice Dictation: filled bars, voices marked as wrong and used voice hints now have clearly legible labels in every theme, as do the button for opening the mixer (also in Jazz Phrases) and the key-signature count in free melody dictation after a wrong answer.
+- Jazz Phrases no longer counts browser shortcuts such as Ctrl+C as an answer, and ignores key presses while a window or the introduction is open.
+- Escape now closes the start card of a homework link right away and also closes the automatic sing-along introduction. Leaving a settings sub-page returns to the row that opened it, at the same scroll position.
+- The volume sliders of the individual instruments now have a name and a percentage value for screen readers, and the hue slider in the theme editor has a name.
+- Screen readers now also announce the result when you answer on the on-screen piano or a MIDI keyboard, by singing or by tapping a rhythm, as well as the progress within a melody, scale or chord.
+- In exams with immediate feedback, screen readers no longer announce "Correct" after a wrong answer when reading intervals and chords. The same applies to skipped notation symbols in practice.
+- Short notices such as "Copied" are now also read out while a window is open.
+- In dark themes, the root of a chord held in Free Play stands out from the other notes again, and the key waiting for its note value in melody dictation has a clearly visible outline. Placeholder text in name fields is easier to read in all themes.
+- Fixed small text layout issues in exercises on narrow phones: the cadence ending "… → V" no longer wraps in Urdu, Arabic interval names in Sing Intervals are no longer clipped, and accented mode names such as "Éolien" stay inside their tiles.
+- The "Now train your ear" box below knowledge articles no longer splits a word in Ukrainian on very narrow phones; the button moves to its own line instead.
+- Notices with a button (such as "Undo") keep their text inside the rounded shape when it runs over several lines, and in Arabic and Urdu.
+- The binary form example in the "Musical Form" article now closes on the tonic instead of ending on an open dominant.
+- Fixed overlapping buttons below the staff in Jazz Phrases on narrow phones: the "Isolate melody" button no longer covers the bar buttons, and the buttons shown after solving stay within the row.
+- Singing exercises now also close the microphone when a round is cancelled while listening or while the microphone is starting (45 seconds without a new round), and immediately on every platform when the tab or app goes to the background.
+- Two-Voice Dictation and Chord Progression Dictation now confirm a correct answer even when the sound is muted, instead of showing a mixer warning. "Auto-advance" continues as usual.
+- Exercise introductions no longer start again after many different exercises have been tried: Lauscher now remembers all of them instead of the first 32.
+- Homework links now apply the "Melodic + harmonic" interval option that the start card already showed. Links use the same start path as saved exercises and practice mixes.
+- A damaged stored profile is no longer replaced by an empty one. Everything still readable is kept, and the original stays on the device as a copy that can be saved, restored or deleted under Account.
 - Fixed exercises getting stuck when the correct answer was given while the sound of the task was still loading.
 - Fixed key names in Arabic and Urdu showing the sharp or flat on the wrong side of the note letter.
-- Fixed overlapping buttons below the staff in Jazz Phrases on narrow phones: the "Isolate melody" button no longer covers the bar buttons, and the buttons shown after solving stay within the row.
 
 ## 0.58.0-beta (Build 77) – 2026-12-21
 

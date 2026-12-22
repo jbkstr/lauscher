@@ -250,6 +250,44 @@ module.exports = t => {
     assert.ok(calls.every(c => c.notes.length === 1), "Hilfe darf nur eine Stimme abspielen");
   });
 
+  t.test("Richtige Lösung ohne Ton: Erfolg statt Mixer-Hinweis, „Automatisch weiter“ läuft; Abspielen danach warnt weiter", ctx => {
+    for (const [label, silence, warning] of [
+      ["Ton stumm", env => { env.state.master.muted = true; }, "muted"],
+      ["Lautstärke 0", env => { env.state.master.volume = 0; }, "muted"],
+      ["nur Bass", env => { env.engine.stemLevels = { bass: 1 }; }, "needs-chord-stem"]
+    ]) {
+      const env = setupAudio(ctx);
+      const { state, timers, engine, calls } = env;
+      engine.stemLevels = { piano: 1 };
+      state.master.muted = false;
+      state.master.volume = 0.8;
+      state.settings.mode = MODE;
+      state.settings.notationDifficulty = 1;
+      state.settings.autoNextAfterCorrect = true;
+      const main = () => sb.document.getElementById("stageMainText").textContent;
+      const solve = () => {
+        sb.generateExercise();
+        const ex = state.currentExercise;
+        for (const v of ex.requiredVoices) ex.editor.drafts[v] = sb.cloneMelodyDictBars(ex.score.voices[v].bars);
+        assert.equal(sb.finishTwoVoiceDictation(ex, false).status, "correct");
+        return ex;
+      };
+
+      silence(env);
+      const ex = solve();
+      assert.equal(ex.mixWarning, null, `${label}: Warnung verdrängt den Erfolg`);
+      assert.equal(main(), "Richtig notiert!", label);
+      assert.equal(calls.length, 0);
+      // Bewusstes Abspielen nach der Lösung erklärt weiterhin, warum nichts klingt
+      assert.equal(sb.playTwoVoicePassage(ex, { mode: "full" }), warning);
+      assert.equal(ex.mixWarning, warning, label);
+
+      const next = solve();
+      timers.advance(1200);
+      assert.notEqual(state.currentExercise, next, `${label}: „Automatisch weiter“ bleibt stehen`);
+    }
+  });
+
   t.test("Registry, Fortschrittsschlüssel ohne Tonart-Leck, Mix/Hausaufgaben & Tutorial-Demo", ctx => {
     const state = ctx.resetAppState();
     ctx.dom();

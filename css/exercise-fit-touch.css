@@ -4306,15 +4306,20 @@
   width: 18px;
   height: 18px;
 }
+/* Ruhige Fläche statt der kräftigen .btn-tool-Fläche, auf der die Fehlerfarbe nicht lesbar wäre */
 #viewExercise .melody-dict-keysig-val {
   min-width: 48px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: none;
   font-weight: 700;
   font-size: 0.86rem;
   white-space: nowrap;
 }
 #viewExercise .melody-dict-keysig-row.is-wrong .melody-dict-keysig-val {
+  border-color: currentColor;
   color: var(--status-err-text);
-  border-color: var(--status-err);
 }
 .melody-dict-values,
 .melody-dict-pitch {
@@ -4893,8 +4898,6 @@
 .tv-open-mixer-btn {
   min-height: 32px;
   padding: 3px 12px;
-  border-color: var(--status-warn);
-  color: var(--status-warn-text);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -4935,46 +4938,46 @@
   flex: 1 1 0;
   min-width: 0;
 }
-.tv-voice-btn[aria-pressed="true"],
-.tv-bar-btn[aria-pressed="true"],
-.tv-compare-btn[aria-pressed="true"] {
-  border-color: var(--sage-strong);
-  background: var(--sage);
+/* Ruhige Fläche wie .entry-controls statt der kräftigen .btn-tool-Fläche, auf der die Statusfarben der Schrift
+   nicht lesbar wären. Reihenfolge = Vorrang: gefüllt/Hinweis, gewählt, falsch. Der Rahmen folgt der Schriftfarbe. */
+#viewExercise :is(.tv-voice-btn, .tv-bar-btn, .tv-compare-btn, .tv-help-btn, .tv-error-jump-btn, .tv-open-mixer-btn) {
+  border: 1px solid var(--border-soft);
+  background: var(--surface-warm);
   color: var(--raccoon-dark);
+  box-shadow: none;
 }
-.tv-voice-btn[aria-invalid="true"],
-.tv-bar-btn[aria-invalid="true"] {
-  border-color: var(--status-err);
-  color: var(--status-err-text);
-}
-.tv-bar-btn.is-filled:not([aria-pressed="true"]):not([aria-invalid="true"]) {
-  border-color: var(--status-ok);
+#viewExercise .tv-bar-btn.is-filled {
+  border-color: currentColor;
   color: var(--status-ok-text);
 }
+#viewExercise :is(.tv-help-btn.is-used, .tv-open-mixer-btn) {
+  border-color: currentColor;
+  color: var(--status-warn-text);
+}
+#viewExercise :is(.tv-voice-btn, .tv-bar-btn, .tv-compare-btn)[aria-pressed="true"] {
+  border-color: currentColor;
+  background: var(--sage-soft);
+  color: var(--raccoon-dark);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+#viewExercise :is(.tv-voice-btn, .tv-bar-btn)[aria-invalid="true"],
+#viewExercise .tv-error-jump-btn {
+  border-color: currentColor;
+  background: var(--surface-white);
+  color: var(--status-err-text);
+}
 .tv-voice-btn.is-locked {
-  opacity: 0.72;
+  opacity: 0.8;
 }
 .tv-help-btn {
   flex: 0 0 auto;
-}
-.tv-help-btn.is-used {
-  border-color: var(--status-warn);
-  color: var(--status-warn-text);
-}
-.tv-error-jump-btn {
-  border-color: var(--status-err);
-  color: var(--status-err-text);
 }
 @media (hover: hover) {
   .tv-staff-band.is-orient.is-editable:hover {
     opacity: 0.94;
   }
-  .tv-voice-btn:not(:disabled):hover,
-  .tv-bar-btn:not(:disabled):hover,
-  .tv-compare-btn:not(:disabled):hover,
-  .tv-help-btn:not(:disabled):hover,
-  .tv-error-jump-btn:not(:disabled):hover {
-    border-color: var(--sage-strong);
+  #viewExercise :is(.tv-voice-btn, .tv-bar-btn, .tv-compare-btn, .tv-help-btn):not(:disabled):hover {
+    border-color: currentColor;
   }
 }
 @media (pointer: coarse) {
@@ -5731,7 +5734,8 @@
     min-width: 0;
   }
 }
-:root:lang(ur) #centralStageCard.is-sing-match #stageMainText {
+/* Hamza, Punkte und Unterlängen brauchen mehr Zeilenhöhe, sonst schneidet die Bühne sie ab */
+:root:is(:lang(ar), :lang(ur)) #centralStageCard.is-sing-match #stageMainText {
   line-height: 1.5;
 }
 @media (orientation: landscape) and (max-height: 320px) {

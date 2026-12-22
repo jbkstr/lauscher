@@ -82,21 +82,37 @@ function renderRelatedArticleLink(id) {
     : "";
 }
 
-function renderMusicalFormArticle(copy) {
-  const examples = Object.entries(MUSICAL_FORM_EXAMPLES).map(([key, parts]) => {
-    const [title, description] = copy[key];
-    const chips = parts.map(part => {
-      const tone = part === "B" ? "peach" : part === "C" ? "lilac" : "sage";
-      return `<span class="form-part tag-${tone}">${part}</span>`;
-    }).join(" ");
-    return `
-      <h3>${escapeHtml(title)}</h3>
-      <p>${escapeHtml(description)}</p>
+function renderMusicalFormDemo(key, parts) {
+  const chips = parts.map(part => {
+    const label = part.split(":")[0];
+    const tone = ["B", "2", "IV"].includes(label) ? "peach" : ["C", "→", "V"].includes(label) ? "lilac" : label === "D" ? "plain" : "sage";
+    return `<span class="form-part tag-${tone}">${label}</span>`;
+  }).join(" ");
+  return `
       <button type="button" class="btn-tool form-demo" data-play-melody-demo="form-${key}">
         <span class="demo-action">${escapeHtml(tr("Abspielen", "Play"))}</span>
-        <span dir="ltr" class="form-parts">${chips}</span>
+        <span dir="ltr" class="form-parts${key === "blues" ? " form-parts-bars" : ""}">${chips}</span>
       </button>`;
-  }).join("");
+}
+
+function renderMusicalFormArticle(copy) {
+  // Als text()-Karten am Artikel, damit der Übersetzungs-Batch sie findet und Englisch einspringt.
+  const { extraCopy } = getLocalizedKnowledgeArticles().find(item => item.id === "art-musical-form");
+  const songLink = `
+      <p>${escapeHtml(extraCopy.verseChorus)}</p>
+      <button type="button" class="btn-tool" data-jump-ref="melody">${escapeHtml(copy.more)} →</button>`;
+  const renderExample = (key, parts) => {
+    const [title, description] = extraCopy[key] || copy[key];
+    return `
+      <h3>${escapeHtml(title)}</h3>
+      <p>${escapeHtml(description)}</p>${renderMusicalFormDemo(key, parts)}`;
+  };
+  // Nach diesen Beispielen folgt noch etwas: der Weg zur Songform bzw. der Blues als zweites AAB.
+  const after = { aaba: songLink, bar: renderExample("blues", BLUES_FORM_BARS) };
+  const examples = Object.entries(MUSICAL_FORM_EXAMPLES)
+    .map(([key, parts]) => renderExample(key, parts) + (after[key] || "")).join("");
+  const [sentenceTitle, sentence, sentencePlay] = extraCopy.sentence;
+  const sonataDemos = Object.entries(SONATA_FORM_EXAMPLES);
   return `
     <div class="article-body">
       <h2>${escapeHtml(copy.heading)}</h2>
@@ -105,18 +121,22 @@ function renderMusicalFormArticle(copy) {
         <h3>${escapeHtml(copy.periodTitle)}</h3>
         <p>${escapeHtml(copy.period)}</p>
         <button type="button" class="btn-tool" data-play-melody-demo="period">${escapeHtml(copy.periodPlay)}</button>
+        <h3>${escapeHtml(sentenceTitle)}</h3>
+        <p>${escapeHtml(sentence)}</p>
+        <button type="button" class="btn-tool" data-play-melody-demo="sentence">${escapeHtml(sentencePlay)}</button>
       </div>
       <p>${escapeHtml(copy.letters)}</p>
       ${examples}
       <h3>${escapeHtml(copy.sonataTitle)}</h3>
       <p>${escapeHtml(copy.sonata)}</p>
+      <p>${escapeHtml(extraCopy.sonataKey)}</p>
       <ol class="article-steps-list">
-        ${copy.stages.map(([label, text]) => `<li><strong>${escapeHtml(label)}</strong> ${escapeHtml(text)}</li>`).join("")}
+        ${copy.stages.map(([label, text], i) => `<li><strong>${escapeHtml(label)}</strong> ${escapeHtml(text)}${renderMusicalFormDemo(...sonataDemos[i])}</li>`).join("")}
       </ol>
+      <p>${escapeHtml(extraCopy.sonataCompare)}</p>
       <div class="article-highlight-box">
         <h3>${escapeHtml(copy.tipTitle)}</h3>
         <p>${escapeHtml(copy.tip)}</p>
-        <button type="button" class="btn-tool" data-jump-ref="melody">${escapeHtml(copy.more)} →</button>
         ${renderRelatedArticleLink("art-musical-genres")}
         ${renderRelatedArticleLink("art-music-history")}
       </div>

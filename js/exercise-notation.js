@@ -735,6 +735,7 @@ function handleNotationGrandMultiSolved(ex, options = {}) {
     document.getElementById("stageSubtext").textContent = stageSub;
     document.getElementById("stageMainText").textContent = stageMain;
     document.getElementById("stageFunctionText").textContent = stageDesc;
+    announceStageFeedback();
     renderStageStreakUI();
   }
 
@@ -799,6 +800,7 @@ async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
           });
           document.getElementById("stageMainText").textContent = tone ? tone.shortName : "✓";
           document.getElementById("stageFunctionText").textContent = tr("Weiter so – welche Töne fehlen noch?", "Keep going — which notes are still missing?");
+          announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
         }
         return;
       }
@@ -849,6 +851,7 @@ async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
           { target: targetLbl }
         );
       }
+      announceStageFeedback();
     }
     return;
   }
@@ -871,10 +874,13 @@ async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
     if (typeof advanceExerciseScaffoldStep === "function") advanceExerciseScaffoldStep(ex);
   }
 
+  const stageSub = tr("RICHTIG GELESEN!", "READ CORRECTLY!");
+  // Vor dem Weiterrücken: In der Tagesrunde folgt darin schon die nächste Aufgabe oder die Auswertung der Runde
+  announceFeedbackLines([stageSub, target.displayName]);
   shiftAndAdvanceNotationQueue(
     ex,
     "correct",
-    tr("RICHTIG GELESEN!", "READ CORRECTLY!"),
+    stageSub,
     target.displayName,
     tf("{clef} • {ledger}", "{clef} • {ledger}", {
       clef: getLocalizedNotationClefName(target.clefId),
@@ -1051,6 +1057,7 @@ function skipNotationSymbol() {
       ? target.displayName
       : `${target.termLabel} (${target.abbr})`;
     document.getElementById("stageFunctionText").textContent = target.explanation || target.shortMeaning || "";
+    setTimeout(announceStageFeedback); // nach dem Beobachter, der die aufgedeckte Kachel sonst als „Richtig“ ansagt
   }
   updatePlayButtonUI(false);
   queueFitExerciseLayout(false);
@@ -1091,10 +1098,12 @@ function skipNotationNote() {
   const detailDesc = target.isChord
     ? `${target.inversionDesc || target.ledgerDesc} • ${target.toneNames}`
     : target.ledgerDesc;
+  const stageSub = tr("ÜBERSPRUNGEN • DAS WAR:", "SKIPPED • THAT WAS:");
+  announceFeedbackLines([stageSub, target.displayName]);
   shiftAndAdvanceNotationQueue(
     ex,
     "skip",
-    tr("ÜBERSPRUNGEN • DAS WAR:", "SKIPPED • THAT WAS:"),
+    stageSub,
     target.displayName,
     tf("{clef} • {ledger}", "{clef} • {ledger}", {
       clef: getLocalizedNotationClefName(target.clefId),
@@ -1140,6 +1149,7 @@ function revealNotationListenOnly(ex, token) {
       clef: getLocalizedNotationClefName(target.clefId),
       ledger: target.isChord ? `${target.inversionDesc || target.ledgerDesc} • ${target.toneNames}` : target.ledgerDesc
     });
+    announceStageFeedback();
   }
 
   scheduleListenOnlyStep((nextToken) => {
@@ -1221,6 +1231,7 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
     }
     document.getElementById("stageFunctionText").textContent = (solfegeDirInfo && solfegeDirInfo.text)
       || tr("Tippe weiter oder hör dir den Ton nochmal an!", "Keep trying or replay the tone!");
+    announceStageFeedback();
     return;
   }
 
@@ -1258,6 +1269,7 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
   document.getElementById("stageSubtext").textContent = tr("RICHTIG! AUFLÖSUNG ZUR TONIKA", "CORRECT! RESOLVING TO TONIC");
   document.getElementById("stageMainText").textContent = getSolfegeDisplayLabel(target.syllable);
   document.getElementById("stageFunctionText").textContent = target.label;
+  announceStageFeedback();
   if (!isListenOnly && typeof onExerciseSolvedForScaffold === "function") {
     onExerciseSolvedForScaffold(ex, true);
   }

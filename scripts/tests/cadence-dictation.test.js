@@ -379,6 +379,51 @@ module.exports = t => {
     assert.equal(ex.hadWrongAttempt, true);
   });
 
+  t.test("Richtige Lösung ohne Ton: Erfolg statt Mixer-Hinweis, „Automatisch weiter“ läuft; Abspielen danach warnt weiter", ctx => {
+    for (const [label, silence, warning] of [
+      ["Ton stumm", (st) => { st.master.muted = true; }, "muted"],
+      ["Lautstärke 0", (st) => { st.master.volume = 0; }, "muted"],
+      ["nur Bass", (st, engine) => { engine.stemLevels = { bass: 1 }; }, "needs-chord-stem"]
+    ]) {
+      const appState = ctx.resetAppState();
+      appState.currentView = "exercise";
+      ctx.dom();
+      const timers = ctx.useFakeTimers();
+      const engine = getLex("audioEngine");
+      sb.prepareAudioNonBlocking = () => {};
+      engine.isInitialized = true;
+      engine.rawCtx = { state: "running", currentTime: 1 };
+      engine.stemLevels = { piano: 1, bass: 1 };
+      const spy = installAudioSpy(engine);
+      appState.master.muted = false;
+      appState.master.volume = 0.8;
+      appState.settings.mode = "cadence-dictation";
+      appState.settings.cadenceDictationLevel = 1;
+      appState.settings.autoNextAfterCorrect = true;
+      const main = () => sb.document.getElementById("stageMainText").textContent;
+      const solve = () => {
+        sb.generateExercise();
+        const ex = appState.currentExercise;
+        fillCorrectDraft(ex);
+        assert.equal(sb.finishCadenceDictation(ex, false).status, "correct");
+        return ex;
+      };
+
+      silence(appState, engine);
+      const ex = solve();
+      assert.equal(ex.mixWarning, null, `${label}: Warnung verdrängt den Erfolg`);
+      assert.equal(main(), "Akkordfolge richtig!", label);
+      assert.equal(spy.calls.filter(c => c.name === "playStep").length, 0);
+      // Bewusstes Abspielen nach der Lösung erklärt weiterhin, warum nichts klingt
+      assert.equal(sb.playCadenceDictationPassage(ex, { mode: "full" }), warning);
+      assert.equal(ex.mixWarning, warning, label);
+
+      const next = solve();
+      timers.advance(1300);
+      assert.notEqual(appState.currentExercise, next, `${label}: „Automatisch weiter“ bleibt stehen`);
+    }
+  });
+
   t.test("Registry, Fortschrittsschlüssel, sanitizeExerciseConfig, Hausaufgaben, Skip & Tutorial-Demo", ctx => {
     const appState = ctx.resetAppState();
     const spec = sb.getExerciseModeSpec("cadence-dictation");

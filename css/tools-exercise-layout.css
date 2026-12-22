@@ -746,6 +746,11 @@
   min-width: 0;
 }
 
+.metro-profile-input::placeholder {
+  color: var(--raccoon-muted);
+  opacity: 1;
+}
+
 .metro-save-btn {
   flex-shrink: 0;
 }
@@ -2158,6 +2163,14 @@
 }
 #viewExercise.fit-3.fit-4 .degree-roman {
   font-size: 1rem;
+}
+/* Modi: Akzente auf Großbuchstaben („Éolien“) ragten oben aus der Kachel. Der Abstand zur Stufe
+   wandert deshalb über den Namen, die Kachel bleibt gleich hoch. */
+#viewExercise.fit-3.fit-4 .degree-roman:has(+ .degree-step) {
+  padding-top: 0.1rem;
+}
+#viewExercise.fit-3.fit-4 .degree-step {
+  margin-top: 0;
 }
 #viewExercise.fit-3.fit-4 .degree-label {
   font-size: 0.58rem;
@@ -5413,6 +5426,8 @@
 }
 
 .nns-svg-node:focus-visible circle {
+  stroke: var(--raccoon-dark);
+  stroke-width: 5;
   filter: brightness(0.96);
   transform: scale(1.06);
 }

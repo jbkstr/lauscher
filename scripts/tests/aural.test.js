@@ -111,7 +111,8 @@ module.exports = t => {
       sb.getAudibleAudioClockSec = () => 5 + (t + ex.startMs + 210) / 1000;
       sb.auralTap(ex);
     }
-    assert.deepEqual(Array.from(ex.pulseSession.taps, tap => Math.round(tap) + 0), Array.from(ex.expected)); // + 0: aus -0 wird 0
+    // + 0 macht aus dem Rundungsergebnis -0 eine 0
+    assert.deepEqual(Array.from(ex.pulseSession.taps, tap => Math.round(tap) + 0), Array.from(ex.expected));
     sb.stopPlayback();
     assert.equal(ex.pulseSession, null);
     assert.ok(!state.profile.levelStats["aural-pulse:1"]);
