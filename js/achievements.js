@@ -25,25 +25,17 @@ const ACHIEVEMENT_TOOL_VIEWS = new Set([
   "nashville"
 ]);
 
-const ACHIEVEMENT_INTERVAL_MODES = new Set([
-  "interval-melodic",
-  "interval-melodic-down",
-  "interval-harmonic",
-  "interval-drone"
-]);
+const ACHIEVEMENT_INTERVAL_MODES = ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"];
+const ACHIEVEMENT_TRITONE_LEVELS = ["5", "13"]; // „Alle Intervalle“ und „Bis zur Oktave mit Tritonus“
 
-const ACHIEVEMENT_MODE_TYPES = new Set([
-  "modes-scale",
-  "modes-char",
-  "modes-cadence"
-]);
+// Höchste Stufen für „Gipfelstürmer“, wo die Übung mehrere Reihen hat. Sonst gilt die letzte Stufe der Registry.
+const ACHIEVEMENT_HIGHEST_LEVELS = {
+  ...Object.fromEntries(ACHIEVEMENT_INTERVAL_MODES.map(mode => [mode, ["5"]])),
+  solfege: ["8", "16"],
+  melody: ["long-major", "long-minor"]
+};
 
-const ACHIEVEMENT_RHYTHM_MODES = new Set([
-  "rhythm-meter",
-  "rhythm-dictation",
-  "rhythm-tap",
-  "rhythm-groove"
-]);
+const ACHIEVEMENT_LASTING_STAGE = 3; // Auffrischung nach der 90-Tage-Pause bestanden (NODE_REFRESH_INTERVAL_DAYS)
 
 // Jedes Bonus-Theme hat ein eigenes Bühnenbild (css/tutorials-notation-themes.css), eine Kurzbeschreibung und
 // eine kleine Erkennungsmelodie für den Freischalt-Moment: [Startzeit s, Töne, Dauer s].
@@ -113,9 +105,51 @@ const ACHIEVEMENT_TITLES = [
   { id: "title-master",        milestoneId: "exam-six-categories" },
   { id: "title-kapellmeister", milestoneId: "exam-complete-all" },
   { id: "title-steady",        milestoneId: "days-7" },
-  { id: "title-grandmaster",   milestoneId: "solved-1000" }
+  { id: "title-grandmaster",   milestoneId: "mastered-areas" }
 ];
 
+// ---------- Sichere Stufen (Häkchen aus profile.levelStats) ----------
+
+/**
+ * Sichere Stufen für die Können-Meilensteine: [{ mode, level, category, refreshStage }]. Varianten derselben Stufe
+ * (Kadenz an letzter oder zufälliger Stelle, Tonart-Gruppen beim Notenlesen, Melodie-Stile) zählen nur einmal.
+ */
+function getMasteredLevels() {
+  const found = new Map();
+  for (const [nodeKey, rec] of Object.entries(state?.profile?.levelStats || {})) {
+    if (!Array.isArray(rec) || rec[4] !== 1) continue;
+    const parts = nodeKey.split(":");
+    const mode = parts[0] === "rhythm-tap-read" ? "rhythm-tap" : parts[0];
+    if (!getExerciseModeSpec(mode)) continue;
+    const levelKey = parts.slice(0, mode === "melody" ? 4 : 2).join(":");
+    const refreshStage = Math.max(Number(rec[5]) || 0, found.get(levelKey)?.refreshStage || 0);
+    found.set(levelKey, { mode, level: parts[1], category: MODE_CATEGORY_MAP[mode], refreshStage });
+  }
+  return [...found.values()];
+}
+
+function countMasteredLevels(levels, modes) {
+  return levels.filter(entry => modes.includes(entry.mode)).length;
+}
+
+function countMasteredModes(levels, modes) {
+  return modes.filter(mode => levels.some(entry => entry.mode === mode)).length;
+}
+
+function hasMasteredLevel(levels, modes, allowedLevels = null) {
+  return levels.some(entry => modes.includes(entry.mode) && (!allowedLevels || allowedLevels.includes(entry.level))) ? 1 : 0;
+}
+
+function isHighestExerciseLevel({ mode, level }) {
+  const all = getExerciseModeSpec(mode).levels;
+  const highest = ACHIEVEMENT_HIGHEST_LEVELS[mode] || [String(all[all.length - 1])];
+  return all.length > 1 && highest.includes(level);
+}
+
+// ---------- Katalog ----------
+// getValue(stats, levels): levels = getMasteredLevels(). „Sicher“ heißt überall dasselbe wie das Häkchen der Stufe.
+// retired: nicht mehr erreichbar und nur noch für alle sichtbar, die ihn haben. Nie löschen, sonst fehlt er in der
+// Zahl der Meilensteine und ein Bonus-Theme könnte sich wieder sperren.
 const ACHIEVEMENTS_CATALOG = [
   // ===== 1. ENTDECKER (8) =====
   {
@@ -178,7 +212,36 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => stats.usedListenOnly ? 1 : 0
   },
 
-  // ===== 2. GEHÖR & HARMONIE (14) =====
+  // ===== 2. GEHÖR & HARMONIE (20) =====
+  {
+    id: "mastered-first",
+    group: "music",
+    icon: "goal-mastered",
+    target: 1,
+    getValue: (_stats, levels) => Math.min(1, levels.length)
+  },
+  {
+    id: "mastered-five",
+    group: "music",
+    icon: "goal-foundation",
+    target: 5,
+    getValue: (_stats, levels) => Math.min(5, levels.length)
+  },
+  {
+    id: "mastered-areas",
+    group: "music",
+    icon: "goal-areas",
+    titleRewardId: "title-grandmaster",
+    target: 5,
+    getValue: (_stats, levels) => Math.min(5, new Set(levels.map(entry => entry.category)).size)
+  },
+  {
+    id: "mastered-lasting",
+    group: "music",
+    icon: "goal-lasting",
+    target: 1,
+    getValue: (_stats, levels) => levels.some(entry => entry.refreshStage >= ACHIEVEMENT_LASTING_STAGE) ? 1 : 0
+  },
   {
     id: "streak-5",
     group: "music",
@@ -206,37 +269,37 @@ const ACHIEVEMENTS_CATALOG = [
     id: "tritone-tamer",
     group: "music",
     icon: "bolt",
-    target: 5,
-    getValue: (stats) => Math.min(5, Number(stats.tritoneSolved) || 0)
+    target: 1,
+    getValue: (_stats, levels) => hasMasteredLevel(levels, ACHIEVEMENT_INTERVAL_MODES, ACHIEVEMENT_TRITONE_LEVELS)
   },
   {
     id: "interval-all-directions",
     group: "music",
     icon: "arrows",
     target: 4,
-    getValue: (stats) => Math.min(4, (stats.intervalModesSolved || []).length)
+    getValue: (_stats, levels) => countMasteredModes(levels, ACHIEVEMENT_INTERVAL_MODES)
   },
   {
     id: "chord-inversions-pro",
     group: "music",
     icon: "layers",
-    target: 10,
-    getValue: (stats) => Math.min(10, Number(stats.chordInversionsSolved) || 0)
+    target: 1,
+    getValue: (_stats, levels) => hasMasteredLevel(levels, ["chord-inversions", "chord-type-inversion"])
   },
   {
     id: "cadence-minor-ear",
     group: "music",
     icon: "moon",
-    target: 10,
-    getValue: (stats) => Math.min(10, Number(stats.minorCadencesSolved) || 0)
+    target: 1,
+    getValue: (_stats, levels) => hasMasteredLevel(levels, ["cadence-minor", "cadence-endings-minor"])
   },
   {
     id: "cadence-architect",
     group: "music",
     icon: "cadence",
     titleRewardId: "title-harmony",
-    target: 25,
-    getValue: (stats) => Math.min(25, Number(stats.cadencesSolved) || 0)
+    target: 3,
+    getValue: (_stats, levels) => Math.min(3, countMasteredLevels(levels, ["cadence", "cadence-minor", "cadence-endings", "cadence-endings-minor"]))
   },
   {
     id: "modes-traveler",
@@ -244,36 +307,36 @@ const ACHIEVEMENTS_CATALOG = [
     icon: "prism",
     titleRewardId: "title-modes",
     target: 3,
-    getValue: (stats) => Math.min(3, (stats.modeTypesSolved || []).length)
+    getValue: (_stats, levels) => countMasteredModes(levels, ["modes-scale", "modes-char", "modes-cadence"])
   },
   {
     id: "melody-catcher",
     group: "music",
     icon: "melody",
     target: 10,
-    getValue: (stats) => Math.min(10, Number(stats.melodiesSolved) || 0)
+    getValue: (stats) => Math.min(10, Number(stats.cleanMelodiesSolved) || 0)
   },
   {
     id: "solfege-deep",
     group: "music",
     icon: "stairs",
-    target: 25,
-    getValue: (stats) => Math.min(25, Number(stats.solfegeSolved) || 0)
+    target: 3,
+    getValue: (_stats, levels) => Math.min(3, countMasteredLevels(levels, ["solfege"]))
   },
   {
     id: "prod-studio-ear",
     group: "music",
     icon: "sliders",
     titleRewardId: "title-studio",
-    target: 10,
-    getValue: (stats) => Math.min(10, Number(stats.productionSolved) || 0)
+    target: 2,
+    getValue: (_stats, levels) => countMasteredModes(levels, ["prod-tone", "prod-eq-noise"])
   },
   {
     id: "soundstage-ear",
     group: "music",
     icon: "headphones",
-    target: 10,
-    getValue: (stats) => Math.min(10, Number(stats.soundstageSolved) || 0)
+    target: 1,
+    getValue: (_stats, levels) => hasMasteredLevel(levels, ["prod-soundstage"])
   },
   {
     id: "soundstage-architect",
@@ -288,7 +351,7 @@ const ACHIEVEMENTS_CATALOG = [
     group: "music",
     icon: "mountain",
     target: 1,
-    getValue: (stats) => Math.min(1, Number(stats.maxLevelSolvedCount) || 0)
+    getValue: (_stats, levels) => levels.some(isHighestExerciseLevel) ? 1 : 0
   },
   {
     id: "comeback-ear",
@@ -305,43 +368,43 @@ const ACHIEVEMENTS_CATALOG = [
     icon: "clef",
     titleRewardId: "title-reader",
     target: 3,
-    getValue: (stats) => Math.min(3, (stats.clefsRead || []).length)
+    getValue: (_stats, levels) => countMasteredModes(levels, ["notation-treble", "notation-bass", "notation-alto"])
   },
   {
     id: "score-pilot",
     group: "craft",
     icon: "coda",
     target: 1,
-    getValue: (stats) => Math.min(1, Number(stats.flowPuzzlesSolved) || 0)
+    getValue: (_stats, levels) => hasMasteredLevel(levels, ["notation-symbols"], ["4", "5"]) // Stufen mit Ablauf-Aufgaben
   },
   {
     id: "grand-staff-reader",
     group: "craft",
     icon: "grandstaff",
-    target: 10,
-    getValue: (stats) => Math.min(10, Number(stats.grandStaffSolved) || 0)
+    target: 1,
+    getValue: (_stats, levels) => hasMasteredLevel(levels, ["notation-grand"])
   },
   {
     id: "chord-sight-reader",
     group: "craft",
     icon: "chordstaff",
-    target: 10,
-    getValue: (stats) => Math.min(10, Number(stats.notationChordsSolved) || 0)
+    target: 1,
+    getValue: (_stats, levels) => hasMasteredLevel(levels, ["notation-chords"])
   },
   {
     id: "odd-meter-master",
     group: "craft",
     icon: "metronome",
     titleRewardId: "title-meter",
-    target: 5,
-    getValue: (stats) => Math.min(5, Number(stats.oddMetersSolved) || 0)
+    target: 1,
+    getValue: (_stats, levels) => hasMasteredLevel(levels, ["rhythm-meter"], ["3"]) // einzige Stufe mit 5/4 und 7/8
   },
   {
     id: "rhythm-allrounder",
     group: "craft",
     icon: "drum",
     target: 4,
-    getValue: (stats) => Math.min(4, (stats.rhythmModesSolved || []).length)
+    getValue: (_stats, levels) => countMasteredModes(levels, ["rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove"])
   },
   {
     id: "blind-groove",
@@ -363,16 +426,16 @@ const ACHIEVEMENTS_CATALOG = [
     id: "pitch-singer",
     group: "craft",
     icon: "target",
-    target: 10,
-    getValue: (stats) => Math.min(10, Number(stats.singMatchSolved) || 0)
+    target: 1,
+    getValue: (_stats, levels) => levels.some(entry => isSingMatchMode(entry.mode)) ? 1 : 0
   },
   {
     id: "active-player",
     group: "craft",
     icon: "piano",
     titleRewardId: "title-player",
-    target: 10,
-    getValue: (stats) => Math.min(10, Number(stats.midiPlaySolved) || 0)
+    target: 1,
+    getValue: (_stats, levels) => hasMasteredLevel(levels, ["midi-chord", "midi-scale"])
   },
 
   // ===== 4. PRÜFUNGEN (8) =====
@@ -411,7 +474,7 @@ const ACHIEVEMENTS_CATALOG = [
     group: "exams",
     icon: "ribbon",
     target: 5,
-    getValue: (stats) => Math.min(5, Number(stats.examsPassedTotal) || 0)
+    getValue: (stats) => Math.min(5, (stats.examLevelsPassed || []).length)
   },
   {
     id: "exam-strict-pass",
@@ -508,6 +571,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "day-time-60",
+    retired: true,
     group: "habit",
     icon: "clock",
     hideProgressValue: true,
@@ -516,6 +580,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "day-time-120",
+    retired: true,
     group: "habit",
     icon: "clockstar",
     hideProgressValue: true,
@@ -524,6 +589,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "solved-50",
+    retired: true,
     group: "habit",
     icon: "flame",
     target: 50,
@@ -540,7 +606,6 @@ const ACHIEVEMENTS_CATALOG = [
     id: "solved-1000",
     group: "habit",
     icon: "infinity",
-    titleRewardId: "title-grandmaster",
     target: 1000,
     getValue: (stats) => Math.min(1000, Number(stats.solvedCount) || 0)
   },
@@ -706,6 +771,7 @@ function sanitizeUniqueStringList(raw, maxLen = 64, itemFilter = null) {
 function createDefaultAchievementsData() {
   return {
     unlocked: {},
+    keptTitles: [], // Titel, deren Bedingung sich geändert hat, für alle, die sie vorher hatten
     stats: {
       solvedCount: 0,
       maxSessionStreak: 0,
@@ -713,11 +779,8 @@ function createDefaultAchievementsData() {
       knowledgeSeen: [],
       toolsUsed: [],
       usedListenOnly: false,
-      clefsRead: [],
-      flowPuzzlesSolved: 0,
       singSessionsCompleted: 0,
       blindGroovesPassed: 0,
-      tritoneSolved: 0,
       examCategoriesPassed: [],
       perfectExamDone: false,
       notationSymbolsExamPassed: false,
@@ -731,25 +794,10 @@ function createDefaultAchievementsData() {
       lastDailyRoundRefreshDay: "",
       personalStyleCreated: false,
       // Erweiterte Musik-, Aktiv- & Prüfungs-Statistiken
-      intervalModesSolved: [],
-      chordInversionsSolved: 0,
-      minorCadencesSolved: 0,
-      cadencesSolved: 0,
-      modeTypesSolved: [],
-      melodiesSolved: 0,
-      solfegeSolved: 0,
-      productionSolved: 0,
-      soundstageSolved: 0,
+      cleanMelodiesSolved: 0,
       soundstagePerfectMultiDone: false,
-      maxLevelSolvedCount: 0,
       reviewComebacksSolved: 0,
-      grandStaffSolved: 0,
-      notationChordsSolved: 0,
-      oddMetersSolved: 0,
-      rhythmModesSolved: [],
-      singMatchSolved: 0,
-      midiPlaySolved: 0,
-      examsPassedTotal: 0,
+      examLevelsPassed: [],
       strictExamPassed: false
     }
   };
@@ -775,7 +823,6 @@ function sanitizeAchievementsData(raw) {
     const n = parseInt(v, 10);
     return Number.isFinite(n) && n > 0 ? Math.min(max, n) : 0;
   };
-  const validClefs = new Set(["treble", "bass", "alto"]);
   const practiceDaySeconds = sanitizePracticeDaySeconds(s.practiceDaySeconds);
   const bestPracticeDaySeconds = Math.max(
     clampInt(s.bestPracticeDaySeconds, PRACTICE_DAY_SECONDS_MAX),
@@ -784,6 +831,7 @@ function sanitizeAchievementsData(raw) {
 
   return {
     unlocked,
+    keptTitles: sanitizeUniqueStringList(raw.keptTitles, 8, v => ACHIEVEMENT_VALID_TITLE_IDS.has(v)),
     stats: {
       solvedCount: clampInt(s.solvedCount, 1000000),
       maxSessionStreak: clampInt(s.maxSessionStreak, 10000),
@@ -791,11 +839,8 @@ function sanitizeAchievementsData(raw) {
       knowledgeSeen: sanitizeUniqueStringList(s.knowledgeSeen, 64),
       toolsUsed: sanitizeUniqueStringList(s.toolsUsed, 16, v => ACHIEVEMENT_TOOL_VIEWS.has(v)),
       usedListenOnly: Boolean(s.usedListenOnly),
-      clefsRead: sanitizeUniqueStringList(s.clefsRead, 4, v => validClefs.has(v)),
-      flowPuzzlesSolved: clampInt(s.flowPuzzlesSolved, 10000),
       singSessionsCompleted: clampInt(s.singSessionsCompleted, 10000),
       blindGroovesPassed: clampInt(s.blindGroovesPassed, 10000),
-      tritoneSolved: clampInt(s.tritoneSolved, 10000),
       examCategoriesPassed: sanitizeUniqueStringList(s.examCategoriesPassed, 24),
       perfectExamDone: Boolean(s.perfectExamDone),
       notationSymbolsExamPassed: Boolean(s.notationSymbolsExamPassed),
@@ -808,25 +853,10 @@ function sanitizeAchievementsData(raw) {
       lastDailyRoundDay: typeof s.lastDailyRoundDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDailyRoundDay) ? s.lastDailyRoundDay : "",
       lastDailyRoundRefreshDay: typeof s.lastDailyRoundRefreshDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDailyRoundRefreshDay) ? s.lastDailyRoundRefreshDay : "",
       personalStyleCreated: Boolean(s.personalStyleCreated),
-      intervalModesSolved: sanitizeUniqueStringList(s.intervalModesSolved, 8, v => ACHIEVEMENT_INTERVAL_MODES.has(v)),
-      chordInversionsSolved: clampInt(s.chordInversionsSolved, 100000),
-      minorCadencesSolved: clampInt(s.minorCadencesSolved, 100000),
-      cadencesSolved: clampInt(s.cadencesSolved, 100000),
-      modeTypesSolved: sanitizeUniqueStringList(s.modeTypesSolved, 8, v => ACHIEVEMENT_MODE_TYPES.has(v)),
-      melodiesSolved: clampInt(s.melodiesSolved, 100000),
-      solfegeSolved: clampInt(s.solfegeSolved, 100000),
-      productionSolved: clampInt(s.productionSolved, 100000),
-      soundstageSolved: clampInt(s.soundstageSolved, 100000),
+      cleanMelodiesSolved: clampInt(s.cleanMelodiesSolved, 100000),
       soundstagePerfectMultiDone: Boolean(s.soundstagePerfectMultiDone),
-      maxLevelSolvedCount: clampInt(s.maxLevelSolvedCount, 100000),
       reviewComebacksSolved: clampInt(s.reviewComebacksSolved, 100000),
-      grandStaffSolved: clampInt(s.grandStaffSolved, 100000),
-      notationChordsSolved: clampInt(s.notationChordsSolved, 100000),
-      oddMetersSolved: clampInt(s.oddMetersSolved, 100000),
-      rhythmModesSolved: sanitizeUniqueStringList(s.rhythmModesSolved, 8, v => ACHIEVEMENT_RHYTHM_MODES.has(v)),
-      singMatchSolved: clampInt(s.singMatchSolved, 100000),
-      midiPlaySolved: clampInt(s.midiPlaySolved, 100000),
-      examsPassedTotal: clampInt(s.examsPassedTotal, 10000),
+      examLevelsPassed: sanitizeUniqueStringList(s.examLevelsPassed, 64, v => Boolean(getExamRefreshPreset(v))),
       strictExamPassed: Boolean(s.strictExamPassed)
     }
   };
@@ -838,6 +868,11 @@ function ensureProfileAchievements() {
     state.profile.achievements = sanitizeAchievementsData(state.profile.achievements);
   }
   return state.profile.achievements;
+}
+
+/** Auslaufende Meilensteine sieht nur, wer sie hat. */
+function getVisibleAchievements(data) {
+  return ACHIEVEMENTS_CATALOG.filter(item => !item.retired || data.unlocked[item.id]);
 }
 
 function getUnlockedAchievementIds() {
@@ -872,8 +907,8 @@ let _bonusThemeRevealTimer = null;
 let _bonusThemeRevealId = null;
 
 function showBonusThemeUnlockToast(themeDef) {
-  if (typeof showAppToast !== "function") return;
-  showAppToast(`${formatAchievementUI("bonusToast")} ${formatAchievementUI(themeDef.nameKey)}`, "success", 4200);
+  if (typeof queueAppToast !== "function") return;
+  queueAppToast(`${formatAchievementUI("bonusToast")} ${formatAchievementUI(themeDef.nameKey)}`, "success", 4200);
 }
 
 /** Wartet kurz, damit die Erfolgs-Animation der Übung erst ausspielen kann. */
@@ -945,7 +980,7 @@ function initBonusThemeUnlockModal() {
 
 function getUnlockedAchievementTitles() {
   const data = ensureProfileAchievements();
-  return ACHIEVEMENT_TITLES.filter(t => Boolean(data.unlocked[t.milestoneId]));
+  return ACHIEVEMENT_TITLES.filter(t => data.unlocked[t.milestoneId] || data.keptTitles?.includes(t.id));
 }
 
 function getActiveProfileTitleLabel() {
@@ -959,9 +994,10 @@ function getActiveProfileTitleLabel() {
 
 function evaluateAchievementUnlocks(data, now = Date.now()) {
   const newlyUnlocked = [];
+  const levels = getMasteredLevels();
   for (const item of ACHIEVEMENTS_CATALOG) {
-    if (data.unlocked[item.id]) continue;
-    const val = item.getValue(data.stats);
+    if (item.retired || data.unlocked[item.id]) continue;
+    const val = item.getValue(data.stats, levels);
     if (val >= item.target) {
       data.unlocked[item.id] = now;
       newlyUnlocked.push(item);
@@ -1071,6 +1107,13 @@ function addPracticeDayLogEntry(stats, entry, ts = Date.now()) {
   return changed;
 }
 
+/** Bestandene Prüfungsstufe merken („kategorie:stufen-id“). Eigene Zusammenstellungen haben keine feste Stufe. */
+function addPassedExamLevel(stats, key) {
+  if (!getExamRefreshPreset(key)) return false;
+  stats.examLevelsPassed ||= [];
+  return addUniqueStatItem(stats.examLevelsPassed, key, 64);
+}
+
 function isStrictExamConfig(feedbackMode, maxReplays) {
   const replays = Number(maxReplays);
   return feedbackMode === "blind" && Number.isFinite(replays) && replays > 0 && replays <= 2;
@@ -1084,13 +1127,11 @@ function syncRetroactiveAchievements(options = {}) {
 
   // 1. Prüfungsverlauf rückwirkend anrechnen
   const history = Array.isArray(state.profile.examHistory) ? state.profile.examHistory : [];
-  let passedInHistory = 0;
   for (const entry of history) {
     if (!entry || typeof entry !== "object") continue;
     if (entry.completedAt && addPracticeDay(stats, entry.completedAt)) dirty = true;
     const pct = Number(entry.percent) || 0;
     if (pct >= 80) {
-      passedInHistory += 1;
       if (entry.categoryKey) {
         if (addUniqueStatItem(stats.examCategoriesPassed, String(entry.categoryKey), 24)) dirty = true;
         if (addUniqueStatItem(stats.categoriesTried, String(entry.categoryKey), 24)) dirty = true;
@@ -1114,9 +1155,9 @@ function syncRetroactiveAchievements(options = {}) {
     }
   }
 
-  if (passedInHistory > (Number(stats.examsPassedTotal) || 0)) {
-    stats.examsPassedTotal = Math.min(10000, passedInHistory);
-    dirty = true;
+  // examRefresh kennt jede bestandene Prüfungsstufe, der Verlauf nur die letzten 25 Prüfungen
+  for (const key of Object.keys(state.profile.examRefresh || {})) {
+    if (addPassedExamLevel(stats, key)) dirty = true;
   }
 
   // 2. Eigene Farbthemes oder selbst angelegte Übe-Mixe rückwirkend anrechnen
@@ -1141,6 +1182,19 @@ function syncRetroactiveAchievements(options = {}) {
     }
   }
   return newlyUnlocked;
+}
+
+function getNewlyUnlockedBonusTheme(prevCount) {
+  const count = getUnlockedAchievementCount();
+  return ACHIEVEMENT_BONUS_THEMES.find(t => prevCount < t.requiredCount && count >= t.requiredCount) || null;
+}
+
+/** Ein Hinweis für alle neuen Meilensteine. Nennt die Bühne gerade eine sichere Stufe, kommt er danach. */
+function showNewAchievementsToast(newlyUnlocked) {
+  if (!newlyUnlocked.length || state.profile.showAchievements === false || typeof queueAppToast !== "function") return;
+  const { title } = getLocalizedAchievementCopy(newlyUnlocked[newlyUnlocked.length - 1].id);
+  const more = newlyUnlocked.length > 1 ? ` ${formatAchievementUI("toastMore", { n: newlyUnlocked.length - 1 })}` : "";
+  afterStageMoment(() => queueAppToast(`${formatAchievementUI("toastPrefix")} ${title}${more}`, "success", 3800));
 }
 
 function recordAchievementEvent(event) {
@@ -1172,74 +1226,14 @@ function recordAchievementEvent(event) {
         dirty = true;
       }
 
-      if (event.clefId && ["treble", "bass", "alto"].includes(event.clefId)) {
-        if (addUniqueStatItem(stats.clefsRead, event.clefId, 4)) dirty = true;
-      }
-      if (event.isFlowOrder) {
-        stats.flowPuzzlesSolved = Math.min(10000, (Number(stats.flowPuzzlesSolved) || 0) + 1);
-        dirty = true;
-      }
       if (event.isBlindTap) {
         stats.blindGroovesPassed = Math.min(10000, (Number(stats.blindGroovesPassed) || 0) + 1);
         dirty = true;
       }
-      if (event.isTritone) {
-        stats.tritoneSolved = Math.min(10000, (Number(stats.tritoneSolved) || 0) + 1);
-        dirty = true;
+      if (mode === "melody" && event.firstTry !== false) {
+        stats.cleanMelodiesSolved = Math.min(100000, (Number(stats.cleanMelodiesSolved) || 0) + 1);
       }
-
-      // Erweiterte Fach- und Aktiv-Meilensteine
-      if (ACHIEVEMENT_INTERVAL_MODES.has(mode)) {
-        if (addUniqueStatItem(stats.intervalModesSolved, mode, 8)) dirty = true;
-      }
-      if (mode === "chord-inversions" || mode === "chord-type-inversion") {
-        stats.chordInversionsSolved = Math.min(100000, (Number(stats.chordInversionsSolved) || 0) + 1);
-      }
-      if (mode === "cadence" || mode === "cadence-minor" || mode === "cadence-ending") {
-        stats.cadencesSolved = Math.min(100000, (Number(stats.cadencesSolved) || 0) + 1);
-        if (event.isMinorCadence || mode === "cadence-minor") {
-          stats.minorCadencesSolved = Math.min(100000, (Number(stats.minorCadencesSolved) || 0) + 1);
-        }
-      }
-      if (ACHIEVEMENT_MODE_TYPES.has(mode)) {
-        if (addUniqueStatItem(stats.modeTypesSolved, mode, 8)) dirty = true;
-      }
-      if (mode === "melody") {
-        stats.melodiesSolved = Math.min(100000, (Number(stats.melodiesSolved) || 0) + 1);
-      }
-      if (mode === "solfege") {
-        stats.solfegeSolved = Math.min(100000, (Number(stats.solfegeSolved) || 0) + 1);
-      }
-      if (mode === "prod-tone" || mode === "prod-eq-noise" || mode === "prod-soundstage") {
-        stats.productionSolved = Math.min(100000, (Number(stats.productionSolved) || 0) + 1);
-      }
-      if (mode === "prod-soundstage") {
-        stats.soundstageSolved = Math.min(100000, (Number(stats.soundstageSolved) || 0) + 1);
-        if (event.isSoundstagePerfectMulti && !stats.soundstagePerfectMultiDone) {
-          stats.soundstagePerfectMultiDone = true;
-        }
-      }
-      if (event.isMaxLevel) {
-        stats.maxLevelSolvedCount = Math.min(100000, (Number(stats.maxLevelSolvedCount) || 0) + 1);
-      }
-      if (mode === "notation-grand") {
-        stats.grandStaffSolved = Math.min(100000, (Number(stats.grandStaffSolved) || 0) + 1);
-      }
-      if (mode === "notation-chords") {
-        stats.notationChordsSolved = Math.min(100000, (Number(stats.notationChordsSolved) || 0) + 1);
-      }
-      if (event.isOddMeter) {
-        stats.oddMetersSolved = Math.min(100000, (Number(stats.oddMetersSolved) || 0) + 1);
-      }
-      if (ACHIEVEMENT_RHYTHM_MODES.has(mode)) {
-        if (addUniqueStatItem(stats.rhythmModesSolved, mode, 8)) dirty = true;
-      }
-      if (typeof isSingMatchMode === "function" ? isSingMatchMode(mode) : (mode === "sing-interval" || mode === "sing-degree" || mode === "sing-melody")) {
-        stats.singMatchSolved = Math.min(100000, (Number(stats.singMatchSolved) || 0) + 1);
-      }
-      if (mode === "midi-interval" || mode === "midi-chord" || mode === "midi-scale") {
-        stats.midiPlaySolved = Math.min(100000, (Number(stats.midiPlaySolved) || 0) + 1);
-      }
+      if (event.isSoundstagePerfectMulti) stats.soundstagePerfectMultiDone = true;
       break;
     }
 
@@ -1257,8 +1251,7 @@ function recordAchievementEvent(event) {
         dirty = true;
       }
       if (pct >= 80) {
-        stats.examsPassedTotal = Math.min(10000, (Number(stats.examsPassedTotal) || 0) + 1);
-        dirty = true;
+        if (addPassedExamLevel(stats, getExamRefreshKey(event.categoryKey, event.levelId))) dirty = true;
         if (event.categoryKey && addUniqueStatItem(stats.examCategoriesPassed, String(event.categoryKey), 24)) {
           dirty = true;
         }
@@ -1335,27 +1328,13 @@ function recordAchievementEvent(event) {
   }
 
   if (newlyUnlocked.length > 0) {
-    const nextCount = getUnlockedAchievementCount();
-    const newlyUnlockedTheme = ACHIEVEMENT_BONUS_THEMES.find(
-      t => prevCount < t.requiredCount && nextCount >= t.requiredCount
-    );
-
-    if (newlyUnlockedTheme && typeof applyThemeAndAppearance === "function") {
-      applyThemeAndAppearance();
-    }
-
-    if (state.profile.showAchievements !== false && typeof showAppToast === "function") {
-      if (newlyUnlockedTheme) {
-        // Eigener Freischalt-Moment mit Vorschau statt nur eines Toasts
-        scheduleBonusThemeUnlockReveal(newlyUnlockedTheme);
-      } else {
-        const primary = newlyUnlocked[newlyUnlocked.length - 1];
-        const copy = getLocalizedAchievementCopy(primary.id);
-        const extra = newlyUnlocked.length > 1
-          ? ` ${formatAchievementUI("toastMore", { n: newlyUnlocked.length - 1 })}`
-          : "";
-        showAppToast(`${formatAchievementUI("toastPrefix")} ${copy.title}${extra}`, "success", 3800);
-      }
+    const newTheme = getNewlyUnlockedBonusTheme(prevCount);
+    if (newTheme && typeof applyThemeAndAppearance === "function") applyThemeAndAppearance();
+    if (newTheme && state.profile.showAchievements !== false) {
+      // Eigener Freischalt-Moment mit Vorschau statt nur eines Toasts
+      scheduleBonusThemeUnlockReveal(newTheme);
+    } else {
+      showNewAchievementsToast(newlyUnlocked);
     }
 
     if (state.currentView === "space") {
@@ -1425,7 +1404,7 @@ function buildAchievementIconSVG(iconKey) {
     clockstar: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.6 13.2A8 8 0 1 1 11 4.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11.6 8.2V12.4l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.8 2.8l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" fill="currentColor"/></svg>`,
     palette: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16h1.3a2.2 2.2 0 0 0 1.6-3.7c-.7-.8-.2-2 .8-2H17a3 3 0 0 0 3-3A7.3 7.3 0 0 0 12 4Z" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="11.5" cy="8.2" r="1.2" fill="currentColor"/><circle cx="15.2" cy="9.4" r="1.2" fill="currentColor"/></svg>`
   };
-  return icons[iconKey] || icons.note;
+  return icons[iconKey] || getLauscherIconSVG(iconKey) || icons.note;
 }
 
 function formatAchievementDate(ts) {
@@ -1520,9 +1499,10 @@ function renderProfileTitleSelector() {
 
 function getNextUpAchievements(data, limit = 2) {
   const candidates = [];
-  for (const item of ACHIEVEMENTS_CATALOG) {
+  const levels = getMasteredLevels();
+  for (const item of getVisibleAchievements(data)) {
     if (data.unlocked[item.id]) continue;
-    const val = Math.min(item.target, Number(item.getValue(data.stats)) || 0);
+    const val = Math.min(item.target, Number(item.getValue(data.stats, levels)) || 0);
     if (val <= 0 || item.target <= 1) continue;
     const ratio = val / item.target;
     candidates.push({ item, val, ratio });
@@ -1539,7 +1519,7 @@ function renderSpaceAchievementsCard() {
 
   const enabled = state.profile.showAchievements !== false;
   const data = ensureProfileAchievements();
-  const totalCount = ACHIEVEMENTS_CATALOG.length;
+  const totalCount = getVisibleAchievements(data).length;
   const unlockedCount = getUnlockedAchievementCount();
 
   document.getElementById("spaceAchievementsSwitch")?.setAttribute("aria-checked", String(enabled));
@@ -1665,10 +1645,10 @@ function renderSpaceAchievementsCollection() {
     </div>
   ` : "";
 
+  const visible = getVisibleAchievements(data);
+  const levels = getMasteredLevels();
   const countGroup = (groupKey) => {
-    const items = groupKey === "all"
-      ? ACHIEVEMENTS_CATALOG
-      : ACHIEVEMENTS_CATALOG.filter(i => i.group === groupKey);
+    const items = groupKey === "all" ? visible : visible.filter(i => i.group === groupKey);
     const done = items.filter(i => Boolean(data.unlocked[i.id])).length;
     return { done, total: items.length };
   };
@@ -1704,7 +1684,7 @@ function renderSpaceAchievementsCollection() {
     </button>
   `).join("");
 
-  const visibleItems = ACHIEVEMENTS_CATALOG.filter(item => {
+  const visibleItems = visible.filter(item => {
     const inGroup = _achievementsActiveFilter === "all" || item.group === _achievementsActiveFilter;
     if (!inGroup) return false;
     const isUnlocked = Boolean(data.unlocked[item.id]);
@@ -1717,7 +1697,7 @@ function renderSpaceAchievementsCollection() {
     const unlockedTs = data.unlocked[item.id] || 0;
     const isUnlocked = Boolean(unlockedTs);
     const copy = getLocalizedAchievementCopy(item.id);
-    const currentVal = isUnlocked ? item.target : Math.min(item.target, item.getValue(data.stats));
+    const currentVal = isUnlocked ? item.target : Math.min(item.target, item.getValue(data.stats, levels));
     const showProgress = !isUnlocked && item.target > 1;
     const progressPct = item.target > 0 ? Math.round((currentVal / item.target) * 100) : 0;
     const rewardTitle = item.titleRewardId ? getLocalizedAchievementTitleLabel(item.titleRewardId) : "";
@@ -1776,7 +1756,12 @@ function renderSpaceAchievementsCollection() {
 
 function initAchievementsSystem() {
   if (!state?.profile) return;
-  syncRetroactiveAchievements({ save: true });
+  // Schon Geschafftes zählt nach einem Update sofort (z. B. Stufen, die bereits sicher sind)
+  const prevCount = getUnlockedAchievementCount();
+  const newlyUnlocked = syncRetroactiveAchievements({ save: true });
+  const newTheme = getNewlyUnlockedBonusTheme(prevCount);
+  showNewAchievementsToast(newlyUnlocked);
+  if (newTheme && state.profile.showAchievements !== false) showBonusThemeUnlockToast(newTheme);
 
   const achSwitch = document.getElementById("spaceAchievementsSwitch");
   if (achSwitch && achSwitch.dataset.achBound !== "1") {

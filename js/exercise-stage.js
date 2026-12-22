@@ -619,27 +619,6 @@ function resetExerciseStreakOnAttempt(ex) {
   renderStageStreakUI();
 }
 
-function getAchievementExerciseLevel(ex, mode) {
-  if (ex && ex.level != null) return ex.level;
-  const s = state?.settings;
-  if (!s || !mode) return null;
-  if (mode === "melody") return ex?.range || s.melodyRange || null;
-  const levelKey = typeof getExerciseModeLevelSettingKey === "function"
-    ? getExerciseModeLevelSettingKey(mode)
-    : null;
-  return levelKey && s[levelKey] != null ? s[levelKey] : null;
-}
-
-function isAchievementExerciseMaxLevel(ex, mode) {
-  if (!ex || !mode) return false;
-  const spec = typeof getExerciseModeSpec === "function" ? getExerciseModeSpec(mode) : null;
-  const levels = spec?.levels;
-  if (!Array.isArray(levels) || levels.length < 2) return false;
-  const maxVal = levels[levels.length - 1];
-  const cur = getAchievementExerciseLevel(ex, mode);
-  return cur != null && String(cur) === String(maxVal);
-}
-
 function recordExerciseStreakSuccess(ex) {
   syncExerciseStreakScope();
   if (!ex || ex.streakCounted) {
@@ -667,23 +646,13 @@ function recordExerciseStreakSuccess(ex) {
   renderStageStreakUI();
   if (typeof recordAchievementEvent === "function") {
     const mode = ex.type || state?.settings?.mode || "";
-    const isNotationStaff = isNotationStaffMode(mode);
-    const isIntervalMode = mode.startsWith("interval-") && mode !== "interval-chords";
-    const meterKey = String(ex.targetItem?.key || "");
     recordAchievementEvent({
       type: "exercise-solved",
       mode,
       firstTry: !ex.hadWrongAttempt,
       firstTryCredit: getExerciseFirstTryCredit(ex),
       streak: state.streakState.count,
-      clefId: isNotationStaff ? (ex.targetItem?.clefId || ex.baseClefId || "") : "",
-      isTritone: isIntervalMode && Number(ex.targetItem?.semitones) === 6,
-      isFlowOrder: mode === "notation-symbols" && ex.promptKind === "flow-order",
       isBlindTap: mode === "rhythm-tap" && Boolean(ex.blind),
-      isMinorCadence: ((mode === "cadence" || mode === "cadence-ending") && ex.tonality === "minor")
-        || state?.settings?.mode === "cadence-minor" || state?.settings?.mode === "cadence-endings-minor",
-      isOddMeter: mode === "rhythm-meter" && (meterKey === "5/4" || meterKey === "7/8"),
-      isMaxLevel: isAchievementExerciseMaxLevel(ex, mode),
       isSoundstagePerfectMulti: mode === "prod-soundstage" && ex.level === 4 && Boolean(ex.soundstagePerfectMulti)
     });
   }

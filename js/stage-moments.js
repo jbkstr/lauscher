@@ -20,7 +20,7 @@ const LEVEL_CHANGE_TOAST_MS = 5200;
 
 const STAGE_MOMENT_LINE_IDS = Object.freeze(["stageMomentKicker", "stageMomentName", "stageMomentLevel"]);
 
-let stageMoment = null;                // laufender Moment: { change, until, timers, isShown, unreadUntil, isAutoNext, advance }
+let stageMoment = null;                // laufender Moment: { change, until, timers, isShown, unreadUntil, isAutoNext, advance, afterwards }
 let stageComebackUntil = 0;
 
 // ---------- Wechsel im Stand einer Stufe ----------
@@ -87,7 +87,8 @@ function startStageMoment(change) {
     isShown: false,
     unreadUntil: Infinity,
     isAutoNext: false,
-    advance: null
+    advance: null,
+    afterwards: null
   };
   return true;
 }
@@ -209,7 +210,7 @@ function hideStageMomentLines() {
 /** Zeit um, neue Aufgabe, falsche Antwort oder Ansicht verlassen */
 function endStageMoment() {
   if (!stageMoment) return;
-  const { change, timers, unreadUntil } = stageMoment;
+  const { change, timers, unreadUntil, afterwards } = stageMoment;
   stageMoment = null;
   timers.forEach(timer => clearTimeout(timer));
   hideStageMomentLines();
@@ -218,6 +219,13 @@ function endStageMoment() {
     clearScreenReaderAnnouncement("a11yMomentAnnouncer");
     showStageMomentToast(change);
   }
+  afterwards?.();
+}
+
+/** Sofort, oder sobald die Bühne die sichere Stufe genannt hat (Meilenstein-Hinweis, js/achievements.js) */
+function afterStageMoment(callback) {
+  if (stageMoment) stageMoment.afterwards = callback;
+  else callback();
 }
 
 /**

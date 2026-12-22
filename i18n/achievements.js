@@ -138,16 +138,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Officina completa", pl: "Pełny warsztat", uk: "Повна майстерня", ur: "مکمل ورکشاپ", tr: "Eksiksiz Atölye", ar: "ورشة متكاملة"
     },
     desc: {
-      de: "Alle 7 Musik-Werkzeuge mindestens einmal geöffnet.",
-      en: "Opened all 7 music tools at least once.",
-      fr: "Tu as ouvert les 7 outils musicaux au moins une fois.",
-      es: "Has abierto las 7 herramientas musicales al menos una vez.",
-      it: "Hai aperto tutti e 7 gli strumenti musicali almeno una volta.",
-      pl: "Otwarto wszystkie 7 narzędzi muzycznych co najmniej raz.",
-      uk: "Відкрито всі 7 музичних інструментів щонайменше раз.",
-      ur: "تمام 7 میوزک ٹولز کم از کم ایک بار کھولے۔",
-      tr: "7 müzik aracının tamamını en az bir kez açtın.",
-      ar: "فتحت جميع الأدوات الموسيقية السبع مرة واحدة على الأقل."
+      de: "7 verschiedene Musik-Werkzeuge mindestens einmal geöffnet.",
+      en: "Opened 7 different music tools at least once.",
+      fr: "Tu as ouvert 7 outils musicaux différents au moins une fois.",
+      es: "Has abierto 7 herramientas musicales distintas al menos una vez.",
+      it: "Hai aperto 7 strumenti musicali diversi almeno una volta.",
+      pl: "Otwarto 7 różnych narzędzi muzycznych co najmniej raz.",
+      tr: "7 farklı müzik aracını en az bir kez açtın.",
+      uk: "Відкрито 7 різних музичних інструментів щонайменше раз.",
+      ur: "7 مختلف میوزک ٹولز کم از کم ایک بار کھولے۔",
+      ar: "فتحت 7 أدوات موسيقية مختلفة مرة واحدة على الأقل."
     }
   },
   "knowledge-scholar": {
@@ -170,6 +170,110 @@ const ACHIEVEMENTS_I18N = {
   },
 
   // ===== 2. HÖR- & SPIELPRAXIS =====
+  "mastered-first": {
+    title: {
+      de: "Das sitzt",
+      en: "Nailed It",
+      fr: "C’est acquis",
+      es: "Ya lo tienes",
+      it: "Ormai è tuo",
+      pl: "To już umiesz",
+      tr: "Tam oturdu",
+      uk: "Це вже твоє",
+      ur: "پکا ہو گیا",
+      ar: "أصبح راسخًا"
+    },
+    desc: {
+      de: "Deine erste Stufe sitzt sicher: 17 der letzten 20 Aufgaben auf Anhieb richtig, an zwei Tagen geübt.",
+      en: "Mastered your first level: 17 of the last 20 tasks right first time, practiced on two days.",
+      fr: "Tu maîtrises ton premier niveau : 17 des 20 derniers exercices réussis du premier coup, en t’entraînant sur deux jours.",
+      es: "Dominas tu primer nivel: 17 de los últimos 20 ejercicios bien a la primera, practicando en dos días.",
+      it: "Padroneggi il tuo primo livello: 17 degli ultimi 20 compiti giusti al primo colpo, esercitandoti in due giorni.",
+      pl: "Pierwszy poziom opanowany: 17 z ostatnich 20 zadań dobrze za pierwszym razem, ćwiczono w dwa różne dni.",
+      tr: "İlk seviyen oturdu: son 20 görevin 17’si ilk denemede doğru, iki ayrı günde çalıştın.",
+      uk: "Перший рівень засвоєно: 17 з останніх 20 завдань правильно з першої спроби, заняття у два різні дні.",
+      ur: "پہلا لیول پختہ ہو گیا: آخری 20 میں سے 17 سوال پہلی کوشش میں درست، دو مختلف دنوں میں مشق۔",
+      ar: "أتقنت مستواك الأول: 17 من آخر 20 تمريناً صحيحة من المحاولة الأولى، مع التدرّب في يومين."
+    }
+  },
+  "mastered-five": {
+    title: {
+      de: "Festes Fundament",
+      en: "Solid Foundation",
+      fr: "Bases solides",
+      es: "Base sólida",
+      it: "Basi solide",
+      pl: "Solidny fundament",
+      tr: "Sağlam Temel",
+      uk: "Міцний фундамент",
+      ur: "مضبوط بنیاد",
+      ar: "أساس متين"
+    },
+    desc: {
+      de: "Fünf Stufen sitzen sicher.",
+      en: "Mastered five levels.",
+      fr: "Tu maîtrises cinq niveaux.",
+      es: "Dominas cinco niveles.",
+      it: "Padroneggi cinque livelli.",
+      pl: "Opanowano pięć poziomów.",
+      tr: "Beş seviye tam oturdu.",
+      uk: "Засвоєно п’ять рівнів.",
+      ur: "پانچ لیول پختہ ہو گئے۔",
+      ar: "أتقنت خمسة مستويات."
+    }
+  },
+  "mastered-areas": {
+    title: {
+      de: "Vielseitiges Gehör",
+      en: "Versatile Ear",
+      fr: "Oreille polyvalente",
+      es: "Oído versátil",
+      it: "Orecchio versatile",
+      pl: "Wszechstronne ucho",
+      tr: "Çok Yönlü Kulak",
+      uk: "Різнобічний слух",
+      ur: "ہمہ گیر سماعت",
+      ar: "أذن متعددة المهارات"
+    },
+    desc: {
+      de: "In 5 verschiedenen Übungskategorien sitzt je eine Stufe sicher.",
+      en: "Mastered one level in each of 5 different exercise categories.",
+      fr: "Tu maîtrises au moins un niveau dans 5 catégories d’exercices différentes.",
+      es: "Dominas al menos un nivel en 5 categorías de ejercicios distintas.",
+      it: "Padroneggi almeno un livello in 5 diverse categorie di esercizi.",
+      pl: "Opanowano co najmniej jeden poziom w 5 różnych kategoriach ćwiczeń.",
+      tr: "5 farklı alıştırma kategorisinin her birinde bir seviye oturdu.",
+      uk: "Засвоєно щонайменше по одному рівню в 5 різних категоріях вправ.",
+      ur: "مشقوں کی 5 مختلف اقسام میں کم از کم ایک ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى واحداً على الأقل في 5 فئات مختلفة من التمارين."
+    }
+  },
+  "mastered-lasting": {
+    title: {
+      de: "Bleibt im Ohr",
+      en: "Here to Stay",
+      fr: "Gravé dans l’oreille",
+      es: "Se queda en el oído",
+      it: "Resta nell’orecchio",
+      pl: "Zostaje w uchu",
+      tr: "Kulakta Kalır",
+      uk: "Лишається на слуху",
+      ur: "کانوں میں بسا ہوا",
+      ar: "يبقى في الأذن"
+    },
+    desc: {
+      de: "Eine sichere Stufe auch 90 Tage nach der letzten Auffrischung noch gekonnt.",
+      en: "Still on top of a mastered level 90 days after its last refresher.",
+      fr: "Tu maîtrises encore un niveau 90 jours après sa dernière révision.",
+      es: "Sigues dominando un nivel 90 días después de su último repaso.",
+      it: "Padroneggi ancora un livello 90 giorni dopo l’ultimo ripasso.",
+      pl: "Opanowany poziom nadal pewny 90 dni po ostatniej powtórce.",
+      tr: "Oturmuş bir seviye, son tazelemeden 90 gün sonra bile hâlâ yerinde.",
+      uk: "Засвоєний рівень і через 90 днів після останнього повторення все ще вдається.",
+      ur: "آخری دہرائی کے 90 دن بعد بھی ایک پختہ لیول یاد رہا۔",
+      ar: "ما زلت تتقن مستوى بعد 90 يوماً من آخر مراجعة له."
+    }
+  },
   "streak-5": {
     title: {
       de: "Im Flow", en: "In the Flow", fr: "Dans le flow", es: "En sintonía",
@@ -212,16 +316,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Esperto di chiavi", pl: "Znawca kluczy", uk: "Знавець ключів", ur: "کلیف ماہر", tr: "Anahtar Ustası", ar: "خبير المفاتيح"
     },
     desc: {
-      de: "Noten im Violin-, Bass- und Altschlüssel erfolgreich gelesen.",
-      en: "Successfully read notes in Treble, Bass, and Alto clefs.",
-      fr: "Tu as lu des notes en clés de Sol, Fa et Ut 3.",
-      es: "Has leído notas en claves de sol, fa y do en 3.ª.",
-      it: "Hai letto note in chiave di violino, basso e contralto.",
-      pl: "Odczytano nuty w kluczu wiolinowym, basowym i altowym.",
-      uk: "Прочитано ноти у скрипковому, басовому та альтовому ключах.",
-      ur: "ٹریبل، باس اور آلٹو تینوں کلیفس میں نوٹس پڑھے۔",
-      tr: "Sol, Fa ve Do (Alto) anahtarlarında notaları başarıyla okudun.",
-      ar: "قرأت النغمات بنجاح في مفاتيح صول وفا وألتو."
+      de: "Im Violin-, Bass- und Altschlüssel sitzt je eine Stufe sicher.",
+      en: "Mastered one reading level each in Treble, Bass, and Alto clef.",
+      fr: "Tu maîtrises un niveau en clé de Sol, un en clé de Fa et un en clé d’Ut 3.",
+      es: "Dominas un nivel en clave de sol, otro en clave de fa y otro en clave de do en 3.ª.",
+      it: "Padroneggi un livello in chiave di violino, uno in chiave di basso e uno in chiave di contralto.",
+      pl: "Opanowano po jednym poziomie w kluczu wiolinowym, basowym i altowym.",
+      tr: "Sol, Fa ve Do (Alto) anahtarlarının her birinde bir seviye oturdu.",
+      uk: "Засвоєно по одному рівню у скрипковому, басовому та альтовому ключах.",
+      ur: "ٹریبل، باس اور آلٹو کلیف میں ایک ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى في كل من مفتاح صول ومفتاح فا ومفتاح دو (ألتو)."
     }
   },
   "score-pilot": {
@@ -230,16 +334,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Pilota di spartito", pl: "Nawigator partytury", uk: "Штурман партитури", ur: "اسکور گائیڈ", tr: "Partisyon Rehberi", ar: "مرشد المدونة"
     },
     desc: {
-      de: "Eine Ablauf-Aufgabe mit Wiederholung, Segno oder Coda richtig gelöst.",
-      en: "Solved a score roadmap puzzle with repeats, Segno, or Coda.",
-      fr: "Tu as résolu un parcours de partition avec reprise, Segno ou Coda.",
-      es: "Has resuelto un recorrido de partitura con repetición, Segno o Coda.",
-      it: "Hai risolto un percorso di spartito con ritornello, Segno o Coda.",
-      pl: "Rozwiązano zadanie z przebiegiem partytury (repetycja, Segno lub Coda).",
-      uk: "Розв’язано задачу з маршрутом партитури (реприза, Segno або Кода).",
-      ur: "دہرائی، سیگنو یا کوڈا والی ترتیب کا سوال درست حل کیا۔",
-      tr: "Tekrar, Segno veya Coda içeren bir partisyon akışı görevini doğru çözdün.",
-      ar: "أتممت تمرين مسار المدونة الموسيقية مع علامات التكرار أو Segno أو Coda."
+      de: "In „Symbole & Begriffe“ sitzt die Stufe „Ablauf & Form“ oder „Alle“ sicher.",
+      en: "Mastered the “Form & Roadmaps” or “All” level in “Symbols & Markings”.",
+      fr: "Tu maîtrises le niveau « Structure & reprises » ou « Tout » dans « Symboles & indications ».",
+      es: "Dominas el nivel «Estructura y saltos» o «Todo» en «Símbolos e indicaciones».",
+      it: "Padroneggi il livello «Struttura e ritornelli» o «Tutto» in «Simboli e indicazioni».",
+      pl: "Opanowano poziom „Przebieg i forma” lub „Wszystkie” w ćwiczeniu „Symbole i oznaczenia”.",
+      tr: "“Semboller ve İşaretler” alıştırmasında “Akış ve Form” veya “Tümü” seviyesi oturdu.",
+      uk: "У вправі «Символи й позначення» засвоєно рівень «Форма й повтори» або «Усі».",
+      ur: "«علامات اور ہدایات» میں «ترتیب اور علامات» یا «سب» والا لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى «التسلسل والقالب» أو «الكل» في «الرموز والعلامات»."
     }
   },
   "sing-session": {
@@ -284,16 +388,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Domatore di tritono", pl: "Pogromca trytonu", uk: "Приборкувач тритону", ur: "ٹرائی ٹون ماہر", tr: "Triton Avcısı", ar: "مروّض الترايتون"
     },
     desc: {
-      de: "Den spannungsgeladenen Tritonus 5× sicher erkannt.",
-      en: "Recognized the tense tritone interval 5 times.",
-      fr: "Tu as reconnu le triton 5 fois avec assurance.",
-      es: "Has reconocido el tritono 5 veces con seguridad.",
-      it: "Hai riconosciuto il tritono 5 volte con sicurezza.",
-      pl: "Rozpoznano tryton 5 razy bez wahania.",
-      uk: "Упевнено розпізнано тритон 5 разів.",
-      ur: "ٹرائی ٹون کو 5 بار درست پہچانا۔",
-      tr: "Gerilimli triton aralığını 5 kez güvenle tanıdın.",
-      ar: "تعرّفت بثقة على مسافة الترايتون المشحونة بالتوتر 5 مرات."
+      de: "Eine Intervall-Stufe mit Tritonus sitzt sicher („Alle Intervalle“ oder „Bis zur Oktave mit Tritonus“).",
+      en: "Mastered an interval level that includes the tritone (“All Intervals” or “Up to the octave with tritone”).",
+      fr: "Tu maîtrises un niveau d’intervalles avec triton (« Tous les intervalles » ou « Jusqu’à l’octave avec triton »).",
+      es: "Dominas un nivel de intervalos con tritono («Todos los intervalos» o «Hasta la octava con tritono»).",
+      it: "Padroneggi un livello di intervalli con tritono («Tutti gli intervalli» o «Fino all’ottava con tritono»).",
+      pl: "Opanowano poziom interwałów z trytonem („Wszystkie interwały” lub „Do oktawy z trytonem”).",
+      tr: "Triton içeren bir aralık seviyesi oturdu (“Tüm Aralıklar” veya “Triton dahil sekizliye kadar”).",
+      uk: "Засвоєно рівень інтервалів із тритоном («Усі інтервали» або «До октави з тритоном»).",
+      ur: "ٹرائٹون والا ایک انٹرول لیول پختہ ہو گیا («تمام انٹرولز» یا «ٹرائٹون سمیت آکٹیو تک»)۔",
+      ar: "أتقنت مستوى مسافات يتضمّن التريتون («جميع المسافات» أو «حتى الأوكتاف مع التريتون»)."
     }
   },
   "streak-20": {
@@ -320,16 +424,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Da ogni angolazione", pl: "Z każdej strony", uk: "З усіх боків", ur: "ہر زاویے سے", tr: "Her Açıdan", ar: "من كل زاوية"
     },
     desc: {
-      de: "Intervalle in allen 4 Hörarten gelöst (Aufwärts, Abwärts, Gleichzeitig & Grundton-Fläche).",
-      en: "Solved intervals in all 4 listening modes (Ascending, Descending, Harmonic & Drone).",
-      fr: "Tu as réussi des intervalles dans les 4 modes (ascendant, descendant, harmonique et bourdon).",
-      es: "Has resuelto intervalos en los 4 modos (ascendente, descendente, armónico y bordón).",
-      it: "Hai risolto intervalli in tutte e 4 le modalità (ascendente, discendente, armonico e bordone).",
-      pl: "Rozwiązano interwały we wszystkich 4 trybach (w górę, w dół, harmonicznie i z burdonem).",
-      uk: "Розв’язано інтервали в усіх 4 режимах (угору, вниз, гармонічно та на бурдоні).",
-      ur: "چاروں طریقوں (چڑھتے، اترتے، ہم آہنگ اور ڈرون) میں انٹرولز حل کیے۔",
-      tr: "Aralıkları 4 dinleme modunun tamamında çözdün (çıkıcı, inici, armonik ve dem sesi).",
-      ar: "أتممت المسافات في أوضاع الاستماع الأربعة كلها (صاعد وهابط ومتزامن ومع النغمة الأساسية)."
+      de: "In allen 4 Hörarten sitzt je eine Intervall-Stufe sicher (Aufwärts, Abwärts, Gleichzeitig & Grundton-Fläche).",
+      en: "Mastered one interval level in each of the 4 listening modes (Ascending, Descending, Harmonic & Drone).",
+      fr: "Tu maîtrises un niveau d’intervalles dans chacun des 4 modes d’écoute (ascendant, descendant, harmonique et bourdon).",
+      es: "Dominas un nivel de intervalos en cada uno de los 4 modos de escucha (ascendente, descendente, armónico y bordón).",
+      it: "Padroneggi un livello di intervalli in ognuna delle 4 modalità di ascolto (ascendente, discendente, armonico e bordone).",
+      pl: "Opanowano po jednym poziomie interwałów w każdym z 4 trybów słuchania (w górę, w dół, harmonicznie i z burdonem).",
+      tr: "4 dinleme modunun her birinde bir aralık seviyesi oturdu (çıkıcı, inici, armonik ve dem sesi).",
+      uk: "Засвоєно по одному рівню інтервалів у кожному з 4 режимів слухання (угору, вниз, гармонічно та на бурдоні).",
+      ur: "سننے کے چاروں طریقوں (چڑھتے، اترتے، ہم آہنگ اور ڈرون) میں انٹرولز کا ایک ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى مسافات في كل من أوضاع الاستماع الأربعة (صاعد وهابط ومتزامن ومع النغمة الأساسية)."
     }
   },
   "chord-inversions-pro": {
@@ -338,16 +442,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Senso dei rivolti", pl: "Wyczucie przewrotów", uk: "Чуття обернень", ur: "اُلٹ پلٹ کی پہچان", tr: "Çevrim Sezgisi", ar: "حسّ الانقلابات"
     },
     desc: {
-      de: "10 Akkordumkehrungen sicher am Klang erkannt.",
-      en: "Accurately identified 10 chord inversions by ear.",
-      fr: "Tu as reconnu 10 renversements d’accords à l’oreille.",
-      es: "Has reconocido 10 inversiones de acordes de oído.",
-      it: "Hai riconosciuto 10 rivolti di accordi a orecchio.",
-      pl: "Rozpoznano ze słuchu 10 przewrotów akordów.",
-      uk: "Упевнено розпізнано на слух 10 обернень акордів.",
-      ur: "سُن کر 10 کورڈ اِنورژنز درست پہچانے۔",
-      tr: "10 akor çevrimini kulaktan güvenle tanıdın.",
-      ar: "تعرّفت سماعياً على 10 انقلابات تآلفية بثقة."
+      de: "Eine Stufe in „Akkordumkehrungen“ oder „Akkordtyp + Stellung“ sitzt sicher.",
+      en: "Mastered a level in “Chord Inversions” or “Chord Quality + Inversion”.",
+      fr: "Tu maîtrises un niveau dans « Renversements d’accords » ou « Type d’accord + renversement ».",
+      es: "Dominas un nivel en «Inversiones de acordes» o «Tipo de acorde + inversión».",
+      it: "Padroneggi un livello in «Rivolti di accordi» o «Tipo di accordo + rivolto».",
+      pl: "Opanowano poziom w ćwiczeniu „Przewroty akordów” lub „Rodzaj akordu + przewrót”.",
+      tr: "“Akor Çevrimleri” veya “Akor türü + çevrim” alıştırmasında bir seviye oturdu.",
+      uk: "Засвоєно рівень у вправі «Обернення акордів» або «Тип акорду + обернення».",
+      ur: "«کارڈ انورژنز» یا «کارڈ کی قسم + اُلٹاؤ» میں ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى في «انقلابات التآلفات» أو «نوع التآلف + الانقلاب»."
     }
   },
   "cadence-minor-ear": {
@@ -356,16 +460,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Sensibilità minore", pl: "Wyczucie molowe", uk: "Відчуття мінору", ur: "مائنر کی نزاکت", tr: "Minör Sezgisi", ar: "إحساس الصغير"
     },
     desc: {
-      de: "10 Moll-Kadenzen erfolgreich bestimmt.",
-      en: "Successfully identified 10 minor-key cadences.",
-      fr: "Tu as identifié 10 cadences en mineur avec succès.",
-      es: "Has identificado 10 cadencias en modo menor.",
-      it: "Hai riconosciuto 10 cadenze in modo minore.",
-      pl: "Poprawnie rozpoznano 10 kadencji molowych.",
-      uk: "Успішно визначено 10 мінорних каденцій.",
-      ur: "10 مائنر کیڈینسز کامیابی سے پہچانے۔",
-      tr: "10 minör kadansı başarıyla belirledin.",
-      ar: "حدّدت 10 قفلات موسيقية في السلم الصغير بنجاح."
+      de: "Eine Moll-Stufe in „Kadenzen“ oder „Schlussarten“ sitzt sicher.",
+      en: "Mastered a minor-key level in “Cadences” or “Cadence Endings”.",
+      fr: "Tu maîtrises un niveau en mineur dans « Cadences » ou « Types de cadences ».",
+      es: "Dominas un nivel en modo menor de «Cadencias» o «Tipos de cadencia».",
+      it: "Padroneggi un livello in minore di «Cadenze» o «Tipi di cadenza».",
+      pl: "Opanowano poziom molowy w ćwiczeniu „Kadencje” lub „Rodzaje kadencji”.",
+      tr: "“Kadanslar” veya “Kadans türleri” alıştırmasında bir minör seviye oturdu.",
+      uk: "Засвоєно мінорний рівень у вправі «Каданси» або «Види кадансів».",
+      ur: "«کیڈینسز» یا «کیڈنس کی اقسام» میں ایک مائنر لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى من السلم الصغير في «القفلات الموسيقية» أو «أنواع القفلات»."
     }
   },
   "cadence-architect": {
@@ -374,16 +478,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Senso armonico", pl: "Zmysł harmonii", uk: "Чуття гармонії", ur: "ہم آہنگی کا احساس", tr: "Armoni Sezgisi", ar: "حسّ الهارموني"
     },
     desc: {
-      de: "25 Kadenzen (Dur oder Moll) erfolgreich gelöst.",
-      en: "Solved 25 cadences across major or minor keys.",
-      fr: "Tu as résolu 25 cadences (en majeur ou en mineur).",
-      es: "Has resuelto 25 cadencias (mayores o menores).",
-      it: "Hai risolto 25 cadenze (maggiori o minori).",
-      pl: "Rozwiązano 25 kadencji (durowych lub molowych).",
-      uk: "Розв’язано 25 каденцій (мажорних або мінорних).",
-      ur: "میجر یا مائنر میں کل 25 کیڈینسز حل کیے۔",
-      tr: "Majör veya minör toplam 25 kadansı başarıyla çözdün.",
-      ar: "أتممت 25 قفلة موسيقية (كبيرة أو صغيرة) بنجاح."
+      de: "Drei Stufen in „Kadenzen“ oder „Schlussarten“ sitzen sicher, in Dur oder Moll.",
+      en: "Mastered three levels in “Cadences” or “Cadence Endings”, in major or minor.",
+      fr: "Tu maîtrises trois niveaux dans « Cadences » ou « Types de cadences », en majeur ou en mineur.",
+      es: "Dominas tres niveles de «Cadencias» o «Tipos de cadencia», en mayor o menor.",
+      it: "Padroneggi tre livelli di «Cadenze» o «Tipi di cadenza», in maggiore o minore.",
+      pl: "Opanowano trzy poziomy w ćwiczeniach „Kadencje” lub „Rodzaje kadencji”, w dur lub moll.",
+      tr: "“Kadanslar” veya “Kadans türleri” alıştırmalarında majör veya minör üç seviye oturdu.",
+      uk: "Засвоєно три рівні у вправах «Каданси» або «Види кадансів», у мажорі чи мінорі.",
+      ur: "«کیڈینسز» یا «کیڈنس کی اقسام» میں تین لیول پختہ ہو گئے، میجر یا مائنر میں۔",
+      ar: "أتقنت ثلاثة مستويات في «القفلات الموسيقية» أو «أنواع القفلات»، في الكبير أو الصغير."
     }
   },
   "modes-traveler": {
@@ -392,16 +496,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Viaggiatore modale", pl: "Podróżnik modalny", uk: "Мандрівник ладами", ur: "موڈل مسافر", tr: "Mod Yolcusu", ar: "رحّالة المقامات"
     },
     desc: {
-      de: "Alle 3 Modi-Übungen gemeistert (Tonleitern, Charakterton & Kadenzen).",
-      en: "Completed tasks in all 3 Modes exercises (Scales, Characteristic Note & Cadences).",
-      fr: "Tu as réussi les 3 exercices de modes (gammes, note caractéristique et cadences).",
-      es: "Has superado los 3 ejercicios de modos (escalas, nota característica y cadencias).",
-      it: "Hai completato tutti e 3 gli esercizi sui modi (scale, nota caratteristica e cadenze).",
-      pl: "Zaliczono wszystkie 3 ćwiczenia modalne (skale, dźwięk charakterystyczny i kadencje).",
-      uk: "Пройдено всі 3 вправи на лади (гами, характерний звук і каденції).",
-      ur: "موڈز کی تینوں مشقیں (اسکیلز، خاص سُر اور کیڈینسز) مکمل کیں۔",
-      tr: "3 mod alıştırmasının tamamında görev çözdün (diziler, karakteristik nota ve kadanslar).",
-      ar: "أتممت التمارين في جميع تدريبات الصيغ الثلاثة (السلالم والنغمة المميزة والقفلات)."
+      de: "In allen 3 Modi-Übungen sitzt je eine Stufe sicher (Tonleitern, Charakterton & Kadenzen).",
+      en: "Mastered one level in each of the 3 Modes exercises (Scales, Characteristic Note & Cadences).",
+      fr: "Tu maîtrises un niveau dans chacun des 3 exercices de modes (gammes, note caractéristique et cadences).",
+      es: "Dominas un nivel en cada uno de los 3 ejercicios de modos (escalas, nota característica y cadencias).",
+      it: "Padroneggi un livello in ognuno dei 3 esercizi sui modi (scale, nota caratteristica e cadenze).",
+      pl: "Opanowano po jednym poziomie w każdym z 3 ćwiczeń modalnych (skale, dźwięk charakterystyczny i kadencje).",
+      tr: "3 mod alıştırmasının her birinde bir seviye oturdu (diziler, karakteristik nota ve kadanslar).",
+      uk: "Засвоєно по одному рівню в кожній із 3 вправ на лади (гами, характерний звук і каданси).",
+      ur: "موڈز کی تینوں مشقوں (اسکیلز، خاص سُر اور کیڈینسز) میں ایک ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى في كل من تمارين الصيغ الثلاثة (السلالم والنغمة المميزة والقفلات)."
     }
   },
   "melody-catcher": {
@@ -410,16 +514,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Cattura-melodie", pl: "Łowca melodii", uk: "Ловець мелодій", ur: "دُھن شناس", tr: "Melodi Avcısı", ar: "لاقط الألحان"
     },
     desc: {
-      de: "10 Melodie-Phrasen erfolgreich nachgespielt.",
-      en: "Played back 10 melody phrases accurately.",
-      fr: "Tu as rejoué 10 phrases mélodiques avec justesse.",
-      es: "Has reproducido 10 frases melódicas con precisión.",
-      it: "Hai riprodotto 10 frasi melodiche con precisione.",
-      pl: "Poprawnie odtworzono 10 fraz melodycznych.",
-      uk: "Точно відтворено 10 мелодичних фраз.",
-      ur: "10 میلوڈی فریزز درست بجا کر دکھائے۔",
-      tr: "10 melodi cümlesini başarıyla çaldın.",
-      ar: "أعدت عزف 10 جُمل لحنية بدقة."
+      de: "10 Melodie-Phrasen ohne einen falschen Ton nachgespielt.",
+      en: "Played back 10 melody phrases without a single wrong note.",
+      fr: "Tu as rejoué 10 phrases mélodiques sans une seule fausse note.",
+      es: "Has reproducido 10 frases melódicas sin una sola nota equivocada.",
+      it: "Hai riprodotto 10 frasi melodiche senza una sola nota sbagliata.",
+      pl: "Odtworzono 10 fraz melodycznych bez ani jednego błędnego dźwięku.",
+      tr: "10 melodi cümlesini tek bir yanlış nota olmadan çaldın.",
+      uk: "Відтворено 10 мелодичних фраз без жодної хибної ноти.",
+      ur: "10 میلوڈی فریزز ایک بھی غلط سُر کے بغیر بجا کر دکھائے۔",
+      ar: "أعدت عزف 10 جُمل لحنية دون أي نغمة خاطئة."
     }
   },
   "solfege-deep": {
@@ -428,16 +532,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Bussola del solfeggio", pl: "Kompas solfeżu", uk: "Компас сольфеджіо", ur: "سولفیج قطب نما", tr: "Solfej Pusulası", ar: "بوصلة الصولفيج"
     },
     desc: {
-      de: "25 Solfège-Aufgaben sicher gelöst.",
-      en: "Solved 25 Solfège exercises with confidence.",
-      fr: "Tu as résolu 25 exercices de solfège avec assurance.",
-      es: "Has resuelto 25 ejercicios de solfeo con seguridad.",
-      it: "Hai risolto 25 esercizi di solfeggio con sicurezza.",
-      pl: "Rozwiązano pewnie 25 zadań z solfeżu.",
-      uk: "Упевнено розв’язано 25 завдань із сольфеджіо.",
-      ur: "سولفیج کی 25 مشقیں اعتماد سے حل کیں۔",
-      tr: "25 solfej görevini güvenle çözdün.",
-      ar: "أتممت 25 تمريناً في الصولفيج بثقة."
+      de: "Drei Solfège-Stufen sitzen sicher.",
+      en: "Mastered three Solfège levels.",
+      fr: "Tu maîtrises trois niveaux de solfège.",
+      es: "Dominas tres niveles de solfeo.",
+      it: "Padroneggi tre livelli di solfeggio.",
+      pl: "Opanowano trzy poziomy solfeżu.",
+      tr: "Üç solfej seviyesi oturdu.",
+      uk: "Засвоєно три рівні сольфеджіо.",
+      ur: "سولفیج کے تین لیول پختہ ہو گئے۔",
+      ar: "أتقنت ثلاثة مستويات في الصولفيج."
     }
   },
   "prod-studio-ear": {
@@ -446,16 +550,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Orecchio da studio", pl: "Studyjne ucho", uk: "Студійний слух", ur: "اسٹوڈیو کان", tr: "Stüdyo Kulağı", ar: "أذن الاستوديو"
     },
     desc: {
-      de: "10 Aufgaben in Frequenzen, EQ oder Stereobild gelöst.",
-      en: "Solved 10 exercises in Frequencies, EQ, or Soundstage.",
-      fr: "Tu as résolu 10 exercices en fréquences, EQ ou panorama.",
-      es: "Has resuelto 10 ejercicios de frecuencias, EQ o panorama.",
-      it: "Hai risolto 10 esercizi di frequenze, EQ o panorama.",
-      pl: "Rozwiązano 10 zadań z częstotliwości, EQ lub panoramy.",
-      uk: "Розв’язано 10 завдань із частот, EQ або панорами.",
-      ur: "فریکوئنسی، EQ یا ساؤنڈ اسٹیج کی 10 مشقیں حل کیں۔",
-      tr: "Frekans, EQ veya Ses Sahnesi alanında 10 görev çözdün.",
-      ar: "أتممت 10 تمارين في الترددات أو المعادل أو المجال الستيريو."
+      de: "In „Frequenzen“ und in „EQ“ sitzt je eine Stufe sicher.",
+      en: "Mastered one level each in “Frequencies” and “Pink Noise EQ”.",
+      fr: "Tu maîtrises un niveau en « Fréquences » et un en « Égalisation bruit rose ».",
+      es: "Dominas un nivel en «Frecuencias» y otro en «Ecualización en ruido rosa».",
+      it: "Padroneggi un livello in «Frequenze» e uno in «EQ nel rumore rosa».",
+      pl: "Opanowano po jednym poziomie w ćwiczeniach „Częstotliwości” i „EQ w szumie różowym”.",
+      tr: "“Frekanslar” ve “Pembe Gürültü EQ” alıştırmalarının her birinde bir seviye oturdu.",
+      uk: "Засвоєно по одному рівню у вправах «Частоти» та «EQ у рожевому шумі».",
+      ur: "«فریکوئنسیز» اور «پنک نوائز EQ» دونوں میں ایک ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى في «الترددات» وآخر في «موازن الضوضاء الوردية EQ»."
     }
   },
   "soundstage-ear": {
@@ -464,16 +568,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Bussola stereo", pl: "Kompas stereo", uk: "Стерео-компас", ur: "اسٹیریو قطب نما", tr: "Stereo Pusula", ar: "بوصلة الستيريو"
     },
     desc: {
-      de: "10 Aufgaben in „Stereobild & Panorama“ erfolgreich geortet.",
-      en: "Accurately located instruments in 10 Soundstage & Panorama tasks.",
-      fr: "Tu as localisé des instruments dans 10 exercices d’image stéréo et panorama.",
-      es: "Has ubicado instrumentos en 10 tareas de imagen estéreo y panorama.",
-      it: "Hai localizzato strumenti in 10 compiti di immagine stereo e panorama.",
-      pl: "Zlokalizowano instrumenty w 10 zadaniach sceny dźwiękowej i panoramy.",
-      uk: "Точно визначено положення інструментів у 10 завданнях стереопанорами.",
-      ur: "ساؤنڈ اسٹیج اور پینوراما کی 10 مشقوں میں سازوں کی سمت درست پہچانی۔",
-      tr: "Ses Sahnesi ve Panorama alanında 10 görevi başarıyla konumlandırdın.",
-      ar: "حدّدت مواقع الآلات بدقة في 10 تمارين للمجال الستيريو والبانوراما."
+      de: "Eine Stufe in „Stereobild & Panorama“ sitzt sicher.",
+      en: "Mastered a level in “Soundstage & Panorama”.",
+      fr: "Tu maîtrises un niveau dans « Image stéréo & Panorama ».",
+      es: "Dominas un nivel de «Imagen estéreo y Panorama».",
+      it: "Padroneggi un livello di «Immagine stereo e Panorama».",
+      pl: "Opanowano poziom w ćwiczeniu „Scena stereo i Panorama”.",
+      tr: "“Ses Sahnesi ve Panorama” alıştırmasında bir seviye oturdu.",
+      uk: "Засвоєно рівень у вправі «Стереопанорама».",
+      ur: "«ساؤنڈ اسٹیج اور پینوراما» میں ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى في «المجال الستيريو والبانوراما»."
     }
   },
   "soundstage-architect": {
@@ -500,16 +604,16 @@ const ACHIEVEMENTS_I18N = {
       it: "In vetta", pl: "Zdobywca szczytów", uk: "Підкорювач вершин", ur: "بلندیوں کا مسافر", tr: "Zirve Yolcusu", ar: "قاهر القمم"
     },
     desc: {
-      de: "Eine Aufgabe auf der jeweils höchsten Stufe einer Übung gemeistert.",
-      en: "Solved a task at the highest difficulty level of any exercise.",
-      fr: "Tu as réussi une tâche au niveau le plus élevé d’un exercice.",
-      es: "Has superado una tarea en el nivel más alto de un ejercicio.",
-      it: "Hai risolto un compito al livello più alto di un esercizio.",
-      pl: "Rozwiązano zadanie na najwyższym poziomie trudności ćwiczenia.",
-      uk: "Виконано завдання на найвищому рівні складності вправи.",
-      ur: "کسی بھی مشق کے بلند ترین درجے پر ایک سوال حل کیا۔",
-      tr: "Herhangi bir alıştırmanın en yüksek seviyesinde bir görevi başardın.",
-      ar: "أتممت مهمة في أعلى مستوى صعوبة لأي تمرين."
+      de: "Die höchste Stufe einer Übung sitzt sicher.",
+      en: "Mastered the highest level of any exercise.",
+      fr: "Tu maîtrises le niveau le plus élevé d’un exercice.",
+      es: "Dominas el nivel más alto de un ejercicio.",
+      it: "Padroneggi il livello più alto di un esercizio.",
+      pl: "Opanowano najwyższy poziom dowolnego ćwiczenia.",
+      tr: "Bir alıştırmanın en yüksek seviyesi oturdu.",
+      uk: "Засвоєно найвищий рівень будь-якої вправи.",
+      ur: "کسی بھی مشق کا بلند ترین لیول پختہ ہو گیا۔",
+      ar: "أتقنت أعلى مستوى في أحد التمارين."
     }
   },
   "comeback-ear": {
@@ -538,16 +642,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Doppio pentagramma", pl: "Wielka pięciolinia", uk: "Фортепіанна партитура", ur: "گرینڈ اسٹاف قاری", tr: "Büyük Portre Okuru", ar: "قارئ المدرج المزدوج"
     },
     desc: {
-      de: "10 Noten im Doppelsystem (Violin- und Bassschlüssel gemeinsam) gelesen.",
-      en: "Read 10 notes across the Grand Staff (Treble and Bass combined).",
-      fr: "Tu as lu 10 notes sur la double portée (clés de Sol et Fa réunies).",
-      es: "Has leído 10 notas en el pentagrama doble (claves de sol y fa).",
-      it: "Hai letto 10 note sul doppio pentagramma (violino e basso).",
-      pl: "Odczytano 10 nut na podwójnej pięciolinii (klucz wiolinowy i basowy).",
-      uk: "Прочитано 10 нот на подвійному нотоносці (скрипковий і басовий ключі).",
-      ur: "گرینڈ اسٹاف (ٹریبل اور باس ملا کر) میں 10 نوٹس پڑھے۔",
-      tr: "Çift portede (Sol ve Fa anahtarları birlikte) 10 nota okudun.",
-      ar: "قرأت 10 نغمات على المدرج المزدوج (مفتاحا صول وفا معاً)."
+      de: "Eine Stufe im Doppelsystem sitzt sicher (Violin- und Bassschlüssel gemeinsam).",
+      en: "Mastered a Grand Staff level (Treble and Bass combined).",
+      fr: "Tu maîtrises un niveau sur la grande portée (clés de Sol et de Fa réunies).",
+      es: "Dominas un nivel del sistema de piano (claves de sol y fa juntas).",
+      it: "Padroneggi un livello sul doppio pentagramma (chiave di violino e di basso insieme).",
+      pl: "Opanowano poziom w systemie fortepianowym (klucz wiolinowy i basowy razem).",
+      tr: "Piyano portesinde bir seviye oturdu (Sol ve Fa anahtarları birlikte).",
+      uk: "Засвоєно рівень на подвійному стані (скрипковий і басовий ключі разом).",
+      ur: "گرینڈ اسٹاف (ٹریبل اور باس ملا کر) کا ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى على المدرج المزدوج (مفتاحا صول وفا معاً)."
     }
   },
   "chord-sight-reader": {
@@ -556,16 +660,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Accordi a prima vista", pl: "Akordy z nut", uk: "Акорди з листа", ur: "نوٹیشن سے کورڈز", tr: "Notadan Akor", ar: "قراءة التآلفات"
     },
     desc: {
-      de: "10 notierte Akkorde im Notensystem richtig erkannt.",
-      en: "Identified 10 notated chords directly from the staff.",
-      fr: "Tu as reconnu 10 accords écrits sur la portée.",
-      es: "Has reconocido 10 acordes escritos en el pentagrama.",
-      it: "Hai riconosciuto 10 accordi scritti sul pentagramma.",
-      pl: "Rozpoznano 10 akordów zapisanych na pięciolinii.",
-      uk: "Розпізнано 10 акордів, записаних на нотоносці.",
-      ur: "نوٹیشن پر لکھے 10 کورڈز درست پہچانے۔",
-      tr: "Porte üzerinde yazılı 10 akoru doğru tanıdın.",
-      ar: "تعرّفت على 10 تآلفات مدوّنة على المدرج الموسيقي."
+      de: "Eine Stufe in „Akkorde lesen“ sitzt sicher.",
+      en: "Mastered a level in “Chord Reading”.",
+      fr: "Tu maîtrises un niveau dans « Lire des accords ».",
+      es: "Dominas un nivel de «Leer acordes».",
+      it: "Padroneggi un livello di «Lettura accordi».",
+      pl: "Opanowano poziom w ćwiczeniu „Czytanie akordów”.",
+      tr: "“Akor Okuma” alıştırmasında bir seviye oturdu.",
+      uk: "Засвоєно рівень у вправі «Читання акордів».",
+      ur: "«کارڈز پڑھنا» میں ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى في «قراءة التآلفات»."
     }
   },
   "odd-meter-master": {
@@ -574,16 +678,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Tempi dispari", pl: "Nieparzyste metra", uk: "Непарні розміри", ur: "طاق تال کا ماہر", tr: "Aksak Ölçüler", ar: "إيقاعات فردية"
     },
     desc: {
-      de: "5 Aufgaben in ungeraden Taktarten (5/4 oder 7/8) sicher erkannt.",
-      en: "Accurately identified 5 odd time signatures (5/4 or 7/8).",
-      fr: "Tu as reconnu 5 mesures impaires (5/4 ou 7/8) avec assurance.",
-      es: "Has reconocido 5 compases impares (5/4 o 7/8) con seguridad.",
-      it: "Hai riconosciuto 5 tempi dispari (5/4 o 7/8) con sicurezza.",
-      pl: "Pewnie rozpoznano 5 taktów nieparzystych (5/4 lub 7/8).",
-      uk: "Упевнено розпізнано 5 непарних розмірів (5/4 або 7/8).",
-      ur: "5 طاق تال (5/4 یا 7/8) اعتماد سے پہچانے۔",
-      tr: "5 aksak ölçüyü (5/4 veya 7/8) güvenle tanıdın.",
-      ar: "تعرّفت بثقة على 5 موازين إيقاعية فردية (5/4 أو 7/8)."
+      de: "Die Taktart-Stufe mit 5/4 und 7/8 sitzt sicher (Stufe 3).",
+      en: "Mastered the Time Signature level with 5/4 and 7/8 (Level 3).",
+      fr: "Tu maîtrises le niveau 3 de « Chiffrage de mesure », avec 5/4 et 7/8.",
+      es: "Dominas el nivel 3 de «Cifrado de compás», con 5/4 y 7/8.",
+      it: "Padroneggi il livello 3 di «Indicazione di tempo», con 5/4 e 7/8.",
+      pl: "Opanowano poziom 3 w ćwiczeniu „Metrum”, z 5/4 i 7/8.",
+      tr: "“Ölçü Birimi” alıştırmasında 5/4 ve 7/8 içeren 3. seviye oturdu.",
+      uk: "Засвоєно рівень 3 у вправі «Розмір» — з 5/4 та 7/8.",
+      ur: "«ٹائم سگنیچر» کا لیول 3 پختہ ہو گیا، جس میں 5/4 اور 7/8 شامل ہیں۔",
+      ar: "أتقنت المستوى 3 في «الوزن الإيقاعي»، مع 5/4 و7/8."
     }
   },
   "rhythm-allrounder": {
@@ -592,16 +696,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Quartetto ritmico", pl: "Kwartet rytmiczny", uk: "Ритмічний квартет", ur: "تال کی چوکڑی", tr: "Ritim Dörtlüsü", ar: "رباعي الإيقاع"
     },
     desc: {
-      de: "Alle 4 Rhythmus-Übungen gemeistert (Taktart, Diktat, Nachklopfen & Groove).",
-      en: "Solved tasks in all 4 Rhythm exercises (Meter, Dictation, Tap-Back & Groove).",
-      fr: "Tu as réussi les 4 exercices de rythme (mesure, dictée, frappé et groove).",
-      es: "Has superado los 4 ejercicios de ritmo (compás, dictado, marcar y groove).",
-      it: "Hai completato tutti e 4 gli esercizi di ritmo (metro, dettato, battito e groove).",
-      pl: "Zaliczono wszystkie 4 ćwiczenia rytmiczne (metrum, dyktando, wystukiwanie i groove).",
-      uk: "Пройдено всі 4 ритмічні вправи (розмір, диктант, відстукування та грув).",
-      ur: "تال کی چاروں مشقیں (میٹر، ڈکٹیشن، تھپک اور گروو) مکمل کیں۔",
-      tr: "4 ritim alıştırmasının tamamında görev çözdün (ölçü, dikte, tekrar ve groove).",
-      ar: "أتممت المهام في جميع تمارين الإيقاع الأربعة (الميزان والإملاء والنقر والغروف)."
+      de: "In allen 4 Rhythmus-Übungen sitzt je eine Stufe sicher (Taktart, Diktat, Nachklopfen & Groove).",
+      en: "Mastered one level in each of the 4 Rhythm exercises (Meter, Dictation, Tap-Back & Groove).",
+      fr: "Tu maîtrises un niveau dans chacun des 4 exercices de rythme (mesure, dictée, frappé et groove).",
+      es: "Dominas un nivel en cada uno de los 4 ejercicios de ritmo (compás, dictado, marcar y groove).",
+      it: "Padroneggi un livello in ognuno dei 4 esercizi di ritmo (metro, dettato, battito e groove).",
+      pl: "Opanowano po jednym poziomie w każdym z 4 ćwiczeń rytmicznych (metrum, dyktando, wystukiwanie i groove).",
+      tr: "4 ritim alıştırmasının her birinde bir seviye oturdu (ölçü, dikte, tekrar ve groove).",
+      uk: "Засвоєно по одному рівню в кожній із 4 ритмічних вправ (розмір, диктант, відстукування та грув).",
+      ur: "تال کی چاروں مشقوں (میٹر، ڈکٹیشن، تھپک اور گروو) میں ایک ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى في كل من تمارين الإيقاع الأربعة (الميزان والإملاء والنقر والغروف)."
     }
   },
   "pitch-singer": {
@@ -610,16 +714,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Nota centrata", pl: "Trafiony dźwięk", uk: "Точно в ноту", ur: "سُر پر نشانہ", tr: "Tam İsabet Ses", ar: "في الصميم الصوتي"
     },
     desc: {
-      de: "10 Nachsing-Aufgaben („Intervalle treffen“ oder „Stufen treffen“) gemeistert.",
-      en: "Completed 10 sing-back tasks (“Match Intervals” or “Match Degrees”).",
-      fr: "Tu as réussi 10 exercices chantés (« Chanter l’intervalle » ou « Chanter le degré »).",
-      es: "Has superado 10 ejercicios cantados («Cantar intervalos» o «Cantar grados»).",
-      it: "Hai completato 10 esercizi cantati («Canta l’intervallo» o «Canta il grado»).",
-      pl: "Zaliczono 10 zadań wokalnych („Zaśpiewaj interwał” lub „Zaśpiewaj stopień”).",
-      uk: "Виконано 10 завдань із проспівування («Влучити в інтервал» або «Влучити в ступінь»).",
-      ur: "سُر ملانے (انٹرول یا درجہ گانے) کی 10 مشقیں کامیابی سے پوری کیں۔",
-      tr: "10 geri söyleme görevini («Aralığı Tut» veya «Dereceyi Tut») başardın.",
-      ar: "أتممت 10 مهام في تمارين الغناء الصوتي (إصابة المسافات أو الدرجات)."
+      de: "In einer der Nachsing-Übungen sitzt eine Stufe sicher, etwa in „Intervalle treffen“.",
+      en: "Mastered a level in any sing-back exercise, such as “Match intervals”.",
+      fr: "Tu maîtrises un niveau dans l’un des exercices chantés, par exemple « Chanter les intervalles ».",
+      es: "Dominas un nivel en uno de los ejercicios cantados, por ejemplo «Cantar intervalos».",
+      it: "Padroneggi un livello in uno degli esercizi cantati, ad esempio «Cantare gli intervalli».",
+      pl: "Opanowano poziom w jednym z ćwiczeń śpiewanych, np. „Trafiaj interwały”.",
+      tr: "Söyleme alıştırmalarından birinde, örneğin “Aralıkları tuttur” alıştırmasında, bir seviye oturdu.",
+      uk: "Засвоєно рівень в одній зі співочих вправ, наприклад «Влучай в інтервали».",
+      ur: "گانے کی کسی ایک مشق میں ایک لیول پختہ ہو گیا، مثلاً «وقفے گا کر پکڑیں»۔",
+      ar: "أتقنت مستوى في أحد تمارين الغناء، مثل «أصب الفواصل بصوتك»."
     }
   },
   "active-player": {
@@ -628,16 +732,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Mani sui tasti", pl: "Przy instrumencie", uk: "Сам за інструментом", ur: "خود ساز پر", tr: "Tuşların Başında", ar: "على الآلة بنفسك"
     },
     desc: {
-      de: "10 aktive Spielaufgaben gelöst (Intervalle, Akkorde oder Tonleitern selbst gespielt).",
-      en: "Solved 10 active playing tasks (played intervals, chords, or scales yourself).",
-      fr: "Tu as réussi 10 tâches de jeu actif (intervalles, accords ou gammes joués toi-même).",
-      es: "Has resuelto 10 tareas tocando tú mismo (intervalos, acordes o escalas).",
-      it: "Hai risolto 10 compiti suonando in prima persona (intervalli, accordi o scale).",
-      pl: "Rozwiązano 10 aktywnych zadań gry (interwały, akordy lub skale zagrane samodzielnie).",
-      uk: "Виконано 10 активних ігрових завдань (інтервали, акорди або гами зіграно власноруч).",
-      ur: "خود بجا کر 10 مشقیں (انٹرولز، کورڈز یا اسکیلز) حل کیں۔",
-      tr: "10 aktif çalma görevini (aralıklar, akorlar veya diziler) kendin çalarak çözdün.",
-      ar: "أتممت 10 مهام عزف فعلي (مسافات أو تآلفات أو سلالم عزفتها بنفسك)."
+      de: "Eine Stufe in „Akkorde greifen“ oder „Tonleitern & Modi spielen“ sitzt sicher.",
+      en: "Mastered a level in “Play chords” or “Play scales & modes”.",
+      fr: "Tu maîtrises un niveau dans « Jouer des accords » ou « Jouer gammes et modes ».",
+      es: "Dominas un nivel de «Tocar acordes» o «Tocar escalas y modos».",
+      it: "Padroneggi un livello in «Suonare gli accordi» o «Suonare scale e modi».",
+      pl: "Opanowano poziom w ćwiczeniu „Chwytaj akordy” lub „Graj gamy i skale”.",
+      tr: "“Akorları çal” veya “Gam ve modları çal” alıştırmasında bir seviye oturdu.",
+      uk: "Засвоєно рівень у вправі «Грай акорди» або «Грай гами та лади».",
+      ur: "«کارڈز بجائیں» یا «اسکیلز اور موڈز بجائیں» میں ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى في «اعزف الكوردات» أو «اعزف السلالم والمقامات»."
     }
   },
 
@@ -720,16 +824,16 @@ const ACHIEVEMENTS_I18N = {
       it: "Abitudine agli esami", pl: "Egzaminacyjna rutyna", uk: "Іспитова впевненість", ur: "امتحانی مہارت", tr: "Sınav Rutini", ar: "خبرة الاختبارات"
     },
     desc: {
-      de: "Insgesamt 5 Prüfungen bestanden (≥ 80 %).",
-      en: "Passed a total of 5 exams (≥ 80%).",
-      fr: "Tu as réussi 5 examens au total (≥ 80 %).",
-      es: "Has aprobado 5 exámenes en total (≥ 80 %).",
-      it: "Hai superato 5 esami in totale (≥ 80%).",
-      pl: "Zdano łącznie 5 egzaminów (≥ 80%).",
-      uk: "Успішно складено 5 іспитів загалом (≥ 80%).",
-      ur: "کل 5 امتحانات کامیابی سے پاس کیے (≥ 80%)۔",
-      tr: "Toplamda 5 sınavı başarıyla geçtin (≥ %80).",
-      ar: "نجحت في 5 اختبارات إجمالاً (≥ 80%)."
+      de: "5 verschiedene Prüfungen bestanden (≥ 80 %).",
+      en: "Passed 5 different exams (≥ 80%).",
+      fr: "Tu as réussi 5 examens différents (≥ 80 %).",
+      es: "Has aprobado 5 exámenes distintos (≥ 80 %).",
+      it: "Hai superato 5 esami diversi (≥ 80%).",
+      pl: "Zdano 5 różnych egzaminów (≥ 80%).",
+      tr: "5 farklı sınavı geçtin (≥ %80).",
+      uk: "Складено 5 різних іспитів (≥ 80%).",
+      ur: "5 مختلف امتحانات پاس کیے (≥ 80%)۔",
+      ar: "نجحت في 5 اختبارات مختلفة (≥ 80%)."
     }
   },
   "exam-strict-pass": {
@@ -790,8 +894,16 @@ const ACHIEVEMENTS_I18N = {
   // ===== 4. GEWOHNHEIT & STIL =====
   "days-3": {
     title: {
-      de: "Dranbleiber", en: "Staying Curious", fr: "Régulier", es: "Constante",
-      it: "Costante", pl: "Konsekwentny", uk: "Наполегливий", ur: "مستقل مزاج", tr: "İstikrarlı", ar: "مثابر"
+      de: "Drei Klangtage",
+      en: "Three Days of Sound",
+      fr: "Trois jours en musique",
+      es: "Tres días de música",
+      it: "Tre giorni in musica",
+      pl: "Trzy dni z dźwiękiem",
+      tr: "Müzikle Üç Gün",
+      uk: "Три дні музики",
+      ur: "موسیقی کے تین دن",
+      ar: "ثلاثة أيام من النغم"
     },
     desc: {
       de: "An 3 verschiedenen Tagen geübt – ganz ohne Serien-Zwang.",
