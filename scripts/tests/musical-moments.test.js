@@ -1,8 +1,10 @@
 // Klingende Antwort (js/musical-moments.js): Der Tonsatz wird über alle Intervalle, Grundtöne, Richtungen, Tonarten, Spielweisen
 // und Serienstände geprüft (Aufgabentöne zuerst, am Ende ein vollständiger Heimat-Akkord ohne fremde Töne, spielbarer Umfang),
-// dazu die Abwechslung: Spielweisen pausieren, das zweite Zuhause kommt erst bei vertrauten Intervallen. Und der Ablauf nach einer
-// richtigen Antwort: Stille vor der nächsten Aufgabe, höchstens 1,1 s länger als ohne Klang, Tipp geht sofort weiter, Verlassen der
-// Übung lässt nichts nachlaufen, und Prüfung, Nur-Hören, ausgeschalteter oder stummer Ton bleiben wie bisher.
+// dazu die Abwechslung: Spielweisen pausieren, das zweite Zuhause kommt erst bei vertrauten Intervallen. Der Schluss bleibt ruhig:
+// Nach dem Schlussakkord wird es nie schneller, eine Serie füllt den Klang statt ihn zu beschleunigen, und alles klingt gemeinsam
+// sanft aus. Und der Ablauf nach einer richtigen Antwort: Stille vor der nächsten Aufgabe, höchstens 1,1 s länger als ohne Klang,
+// Tipp geht sofort weiter, Verlassen der Übung lässt nichts nachlaufen, und Prüfung, Nur-Hören, ausgeschalteter oder stummer Ton
+// bleiben wie bisher.
 "use strict";
 
 const { installAudioSpy } = require("./lib/audio-spy.js");
@@ -10,7 +12,7 @@ const { installAudioSpy } = require("./lib/audio-spy.js");
 const SILENT_ADVANCE_MS = 1050;      // Wartezeit ohne klingende Antwort (handleDefaultAnswer)
 const HELP_ADVANCE_MS = 1850;        // mit Abstandshilfe
 const MAX_EXTRA_MS = 1100;
-const FADE_MS = 400;                 // so lange klingt das Klavier nach dem letzten Ton hörbar aus (gemessen bis -40 dB)
+const FADE_MS = 600;                 // so lange ist der gemeinsame Ausklang hörbar (gemessen bis -40 dB)
 const MIN_SILENCE_MS = 400;          // danach Ruhe, damit der Nachklang die nächste Aufgabe nicht färbt
 const ROOM_EXTRA_MS = 400;           // mit viel Hall dauert das Ausklingen länger
 
@@ -75,10 +77,13 @@ module.exports = (t) => {
       const all = echo.events.flatMap(ev => ev.notes);
       if (Math.min(...all) < 35 || Math.max(...all) > 88) fail(`Umfang ${Math.min(...all)}–${Math.max(...all)}`);
       if (echo.events.some(ev => !(ev.velocity > 0.4 && ev.velocity < 0.95))) fail("Anschlag außerhalb der mittleren Klangstufe");
-      if (echo.events.some(ev => !(ev.dur > 0.14) || ev.at + ev.dur > end + 0.001)) fail("Dauer");
-      if (Math.max(...echo.events.map(ev => ev.at)) > 0.961) fail("letzter Einsatz zu spät");
-      // Was am Schluss klingt, ist der ganze Heimat-Akkord und nichts anderes
-      const ringing = [...new Set(echo.events.filter(ev => ev.at + ev.dur > end - 0.001).flatMap(ev => ev.notes))].sort((a, b) => a - b);
+      if (echo.events.some(ev => !(ev.dur > 0.14))) fail("Dauer");
+      if (Math.max(...echo.events.map(ev => ev.at)) > 0.901) fail("letzter Einsatz zu spät, er hat keine Zeit zum Klingen");
+      // Was am Schluss klingt, ist der ganze Heimat-Akkord und nichts anderes; alles verklingt sanft und gemeinsam
+      const last = echo.events.filter(ev => ev.at + ev.dur > end - 0.001);
+      if (last.some(ev => ev.releaseSec < 0.9 || Math.abs(ev.at + ev.dur + ev.releaseSec - end - getLex("ECHO_FADE_SEC")) > 1e-6)) fail("Ausklang");
+      if (echo.events.some(ev => !last.includes(ev) && !(ev.releaseSec >= 0.1 && ev.releaseSec <= 0.2))) fail("Akkordwechsel zu hart oder verwaschen");
+      const ringing = [...new Set(last.flatMap(ev => ev.notes))].sort((a, b) => a - b);
       const pcs = new Set(ringing.map(pcOf));
       if (chord.some(pc => !pcs.has(pc))) fail(`Akkord unvollständig: ${ringing}`);
       if (ringing.some(m => !chord.includes(pcOf(m)))) fail(`fremder Ton: ${ringing}`);
@@ -126,12 +131,56 @@ module.exports = (t) => {
     assert.deepEqual([0, 2, 3, 4, 5, 9, 10, 40].map(sb.getSuccessEchoFullness), [0, 0, 1, 1, 2, 2, 3, 3]);
   });
 
-  t.test("Sechs Spielweisen mit eigenem Rhythmus: fünf Muster, vier verschiedene Anfänge", () => {
+  t.test("Sechs Spielweisen mit eigenem Rhythmus und vier verschiedenen Anfängen", () => {
     const rhythms = [...getLex("ECHO_STYLES")].map(({ id }) =>
       [...new Set(buildEcho(exampleOf("M3", 60), { pick: fixedPick(id) }).events.map(ev => ev.at.toFixed(2)))]);
     assert.equal(rhythms.length, 6);
-    assert.equal(new Set(rhythms.map(r => r.join(" "))).size, 5);
+    assert.equal(new Set(rhythms.map(r => r.join(" "))).size, 6);
     assert.equal(new Set(rhythms.map(r => r.slice(0, 3).join(" "))).size, 4);
+  });
+
+  t.test("Ruhiger Schluss: nach dem Akkord mindestens Achtel, nie schneller werdend, eine Serie bringt keine weiteren Einsätze", () => {
+    const problems = [];
+    const counts = new Map();
+    eachIntervalEcho(({ key, style, fullness, echo, id }) => {
+      const onsets = [...new Set(echo.events.map(ev => ev.at))].sort((a, b) => a - b);
+      // Ein gebrochener Akkord zählt als ein Einsatz: so dicht, dass er als Griff wirkt, und nach kurzer Zeit steht er
+      const starts = onsets.filter((at, i) => !i || at - onsets[i - 1] > 0.0601);
+      const spread = Math.max(...starts.map((at, i) => Math.max(...onsets.filter(o => o >= at && o < (starts[i + 1] ?? Infinity))) - at));
+      if (spread > 0.226) problems.push(`${id}: gebrochener Akkord dauert ${spread.toFixed(2)} s`);
+      const gaps = starts.map((at, i) => at - starts[i - 1]).slice(starts.findIndex(at => at >= style.chord * 0.12 - 1e-6) + 1);
+      if (gaps.some((gap, i) => gap < 0.239 || (i && gap < gaps[i - 1] - 1e-6))) problems.push(`${id}: Einsätze ${starts.map(at => at.toFixed(2))}`);
+      const known = `${key}|${style.id}`;
+      if (!fullness) counts.set(known, starts.length);
+      else if (starts.length > counts.get(known)) problems.push(`${id}: ${starts.length} statt ${counts.get(known)} Einsätze`);
+    });
+    assert.deepEqual(problems.slice(0, 8), [], `${problems.length} Verstöße`);
+  });
+
+  t.test("playStep gibt den Ausklang je Ton weiter, auch an den Ersatzklang; ohne Angabe bleibt die Hüllkurve", (ctx) => {
+    ctx.resetAppState();
+    const engine = getLex("new AudioEngine()");
+    engine.isInitialized = true;
+    engine.rawCtx = { state: "running", currentTime: 1 };
+    engine.stemLevels = { piano: 1 };
+    const envs = [];
+    engine.piano = { triggerAttackRelease(...args) { envs.push(args[4]); } };
+    [{ releaseSec: 1, velocity: 0.5, legato: false }, { releaseSec: undefined, velocity: 0.5 }, {}].forEach(opts => engine.playStep(["C4"], 0.5, null, "success-echo", opts));
+    assert.equal(envs[0].releaseSec, 1);
+    assert.equal(envs[0].legatoGroup, undefined);
+    assert.equal("releaseSec" in envs[1], false);
+    assert.equal(envs[2], null);
+
+    const ramps = [];
+    const param = { value: 0, setValueAtTime() {}, linearRampToValueAtTime(v, at) { ramps.push(at); }, exponentialRampToValueAtTime() {} };
+    const node = () => ({ gain: param, frequency: param, detune: param, connect() {}, start() {}, stop() {} });
+    const synth = getLex("EarLabNativeSynth");
+    const endOf = env => {
+      ramps.length = 0;
+      new synth({ currentTime: 0, createGain: node, createOscillator: node }, node(), { release: 0.5 }).triggerAttackRelease(["C4"], 0.5, 1, 0.5, env);
+      return Math.max(...ramps);
+    };
+    assert.ok(Math.abs(endOf({ releaseSec: 1 }) - 2.5) < 0.001 && Math.abs(endOf(null) - 2) < 0.001 && Math.abs(endOf({ releaseSec: 0.06 }) - 1.56) < 0.001);
   });
 
   t.test("Auswahl: Jede Spielweise pausiert drei Antworten, je Aufgabe kommen erst alle sechs dran", LEX, () => {
@@ -265,8 +314,11 @@ module.exports = (t) => {
         assert.ok(text === label || new RegExp(`^${label}\u00a0• (hier in|führt nach) .+-(Dur|Moll)$`).test(text), text);
         const ms = msUntilNext();
         assert.ok(ms > SILENT_ADVANCE_MS && ms <= SILENT_ADVANCE_MS + MAX_EXTRA_MS, `${mode}: nächste Aufgabe nach ${ms} ms`);
-        const lastEnd = Math.max(...calls.map(c => c.args[4].atTime + c.args[1])) - Math.min(...calls.map(c => c.args[4].atTime));
-        assert.ok(ms - lastEnd * 1000 >= FADE_MS + MIN_SILENCE_MS, `${mode}: nur ${Math.round(ms - lastEnd * 1000)} ms zwischen letztem Ton und nächster Aufgabe`);
+        const start = Math.min(...calls.map(c => c.args[4].atTime));
+        const fadeStart = Math.max(...calls.map(c => c.args[4].atTime + c.args[1])) - start;
+        assert.ok(ms - fadeStart * 1000 >= FADE_MS + MIN_SILENCE_MS, `${mode}: nur ${Math.round(ms - fadeStart * 1000)} ms zwischen Ausklang und nächster Aufgabe`);
+        const silent = Math.max(...calls.map(c => c.args[4].atTime + c.args[1] + c.args[4].releaseSec)) - start;
+        assert.ok(silent > fadeStart + 0.9 && silent * 1000 < ms, `${mode}: Ausklang bis ${silent.toFixed(2)} s, nächste Aufgabe nach ${ms} ms`);
         await Promise.resolve();
       }
       engine.stopPlayback();
