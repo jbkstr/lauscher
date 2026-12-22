@@ -77,14 +77,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5634–5928` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
 - `L5929–6097` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
-## `css/account-categories-hubs.css` (5631 Zeilen)
+## `css/account-categories-hubs.css` (5634 Zeilen)
 
 - `L2–1817` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
 - `L1818–2531` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
 - `L2532–3418` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
 - `L3419–3607` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
-- `L3608–4526` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L4527–5631` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+- `L3608–4529` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+- `L4530–5634` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
 ## `css/exercise-fit-touch.css` (5968 Zeilen)
 
