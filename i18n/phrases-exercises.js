@@ -19304,5 +19304,65 @@ registerColocatedPhrases({
     ur: "{label} • یہاں {key} میں",
     tr: "{label} • burada {key}de",
     ar: "{label} • هنا في {key}"
+  },
+  "Sitzt dauerhaft: {name}": {
+    fr: "Maîtrisé durablement : {name}",
+    es: "Dominado para siempre: {name}",
+    it: "Acquisito per sempre: {name}",
+    pl: "Opanowane na stałe: {name}",
+    uk: "Засвоєно назавжди: {name}",
+    ur: "مستقل طور پر پختہ: {name}",
+    tr: "Kalıcı olarak oturdu: {name}",
+    ar: "متقَن بشكل دائم: {name}"
+  },
+  "Sitzt dauerhaft": {
+    fr: "Maîtrisé durablement",
+    es: "Dominado para siempre",
+    it: "Acquisito per sempre",
+    pl: "Opanowane na stałe",
+    uk: "Засвоєно назавжди",
+    ur: "مستقل طور پر پختہ",
+    tr: "Kalıcı olarak oturdu",
+    ar: "متقَن بشكل دائم"
+  },
+  "Sitzt weiter sicher": {
+    fr: "Toujours maîtrisé",
+    es: "Sigue dominado",
+    it: "Ancora padroneggiato",
+    pl: "Nadal opanowane",
+    uk: "Досі засвоєно",
+    ur: "اب بھی پختہ",
+    tr: "Hâlâ oturmuş",
+    ar: "ما زال متقَنًا"
+  },
+  "Sitzt jetzt sicher": {
+    fr: "Maîtrisé maintenant",
+    es: "Ya dominado",
+    it: "Ora padroneggiato",
+    pl: "Teraz opanowane",
+    uk: "Тепер засвоєно",
+    ur: "اب پختہ",
+    tr: "Artık oturdu",
+    ar: "أصبح متقَنًا"
+  },
+  "Vorhin verwechselt, jetzt erkannt": {
+    fr: "Confondu avant, reconnu maintenant",
+    es: "Antes confundido, ahora reconocido",
+    it: "Prima confuso, ora riconosciuto",
+    pl: "Wcześniej pomylone, teraz rozpoznane",
+    uk: "Раніше переплутано, тепер упізнано",
+    ur: "پہلے الجھا تھا، اب پہچان لیا",
+    tr: "Az önce karıştırdın, şimdi tanıdın",
+    ar: "اختلط عليك قبل قليل، والآن تعرّفت عليه"
+  },
+  "Schritt geschafft": {
+    fr: "Étape réussie",
+    es: "Paso superado",
+    it: "Passo completato",
+    pl: "Krok zaliczony",
+    uk: "Крок пройдено",
+    ur: "قدم مکمل",
+    tr: "Adım tamam",
+    ar: "اكتملت الخطوة"
   }
 });

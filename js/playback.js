@@ -164,7 +164,10 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
       ? ex.targetItem.notes
       : null;
 
-    if (ex.type === "notation-key-id" && !isListenOnly && shouldPlayCorrectAnswerAudio()) {
+    if (successEcho) {
+      const echoMs = playSuccessEcho(ex, successEcho, advanceToNextExercise);
+      scheduleSimpleRevealAdvance(audioEngine.playbackId, Math.max(showedIntervalVisual ? 1850 : answerDelayMs, echoMs));
+    } else if (ex.type === "notation-key-id" && !isListenOnly && shouldPlayCorrectAnswerAudio()) {
       prepareAudioNonBlocking();
       scheduleSimpleRevealAdvance(audioEngine.playbackId, playNotationTheoryExample(ex));
     } else if (chordNotes && chordNotes.length > 0) {
@@ -229,8 +232,7 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     } else if (isListenOnly) {
       scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
     } else {
-      const echoMs = successEcho ? playSuccessEcho(ex, successEcho, advanceToNextExercise) : 0;
-      scheduleSimpleRevealAdvance(audioEngine.playbackId, Math.max(showedIntervalVisual ? 1850 : answerDelayMs, echoMs));
+      scheduleSimpleRevealAdvance(audioEngine.playbackId, showedIntervalVisual ? 1850 : answerDelayMs);
     }
 
   } else {
