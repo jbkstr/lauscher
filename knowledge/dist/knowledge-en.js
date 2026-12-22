@@ -2547,9 +2547,9 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
         <div class="k-meta-box">
           <div><strong>What this can look like in one session:</strong></div>
           <div>Question 4: You hear the minor sixth as a major sixth. ✗</div>
-          <div>Question 7: The minor sixth returns – correct this time. ✓</div>
+          <div>Question 7: The minor sixth returns – correct this time. ✓</div>
           <div>Question 8: For contrast, the major sixth plays once.</div>
-          <div>Question 14: The minor sixth once more – correct again. ✓ Learned!</div>
+          <div>Question 14: The minor sixth once more – correct again. ✓ Learned!</div>
         </div>
 
         <h3>Across days: your weak-spot weights</h3>

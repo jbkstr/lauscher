@@ -61,9 +61,9 @@ registerArticle({
         <div class="k-meta-box">
           <div><strong>So kann das in einer Übungsrunde aussehen:</strong></div>
           <div>Aufgabe 4: Die kleine Sexte hältst du für eine große. ✗</div>
-          <div>Aufgabe 7: Die kleine Sexte kommt wieder – diesmal richtig. ✓</div>
+          <div>Aufgabe 7: Die kleine Sexte kommt wieder – diesmal richtig. ✓</div>
           <div>Aufgabe 8: Zum Vergleich erklingt einmal die große Sexte.</div>
-          <div>Aufgabe 14: Noch einmal die kleine Sexte – wieder richtig. ✓ Gelernt!</div>
+          <div>Aufgabe 14: Noch einmal die kleine Sexte – wieder richtig. ✓ Gelernt!</div>
         </div>
 
         <h3>Über Tage hinweg: deine Schwächen-Gewichte</h3>
@@ -128,9 +128,9 @@ registerArticle({
         <div class="k-meta-box">
           <div><strong>What this can look like in one session:</strong></div>
           <div>Question 4: You hear the minor sixth as a major sixth. ✗</div>
-          <div>Question 7: The minor sixth returns – correct this time. ✓</div>
+          <div>Question 7: The minor sixth returns – correct this time. ✓</div>
           <div>Question 8: For contrast, the major sixth plays once.</div>
-          <div>Question 14: The minor sixth once more – correct again. ✓ Learned!</div>
+          <div>Question 14: The minor sixth once more – correct again. ✓ Learned!</div>
         </div>
 
         <h3>Across days: your weak-spot weights</h3>
@@ -195,9 +195,9 @@ registerArticle({
         <div class="k-meta-box">
           <div><strong>Voici à quoi cela peut ressembler dans une séance :</strong></div>
           <div>Question 4 : tu entends la sixte mineure comme une sixte majeure. ✗</div>
-          <div>Question 7 : la sixte mineure revient – juste cette fois. ✓</div>
+          <div>Question 7 : la sixte mineure revient – juste cette fois. ✓</div>
           <div>Question 8 : pour comparer, la sixte majeure retentit une fois.</div>
-          <div>Question 14 : encore la sixte mineure – de nouveau juste. ✓ Acquis !</div>
+          <div>Question 14 : encore la sixte mineure – de nouveau juste. ✓ Acquis !</div>
         </div>
 
         <h3>Sur plusieurs jours : tes poids de points faibles</h3>
@@ -262,9 +262,9 @@ registerArticle({
         <div class="k-meta-box">
           <div><strong>Así puede verse en una sesión:</strong></div>
           <div>Pregunta 4: oyes la sexta menor como sexta mayor. ✗</div>
-          <div>Pregunta 7: vuelve la sexta menor – esta vez bien. ✓</div>
+          <div>Pregunta 7: vuelve la sexta menor – esta vez bien. ✓</div>
           <div>Pregunta 8: para comparar, suena una vez la sexta mayor.</div>
-          <div>Pregunta 14: otra vez la sexta menor – de nuevo bien. ✓ ¡Aprendida!</div>
+          <div>Pregunta 14: otra vez la sexta menor – de nuevo bien. ✓ ¡Aprendida!</div>
         </div>
 
         <h3>A lo largo de los días: tus pesos de puntos débiles</h3>
@@ -329,9 +329,9 @@ registerArticle({
         <div class="k-meta-box">
           <div><strong>Ecco come può apparire in una sessione:</strong></div>
           <div>Domanda 4: senti la sesta minore come sesta maggiore. ✗</div>
-          <div>Domanda 7: la sesta minore ritorna – stavolta giusta. ✓</div>
+          <div>Domanda 7: la sesta minore ritorna – stavolta giusta. ✓</div>
           <div>Domanda 8: per confronto suona una volta la sesta maggiore.</div>
-          <div>Domanda 14: ancora la sesta minore – di nuovo giusta. ✓ Imparata!</div>
+          <div>Domanda 14: ancora la sesta minore – di nuovo giusta. ✓ Imparata!</div>
         </div>
 
         <h3>Nel corso dei giorni: i tuoi pesi dei punti deboli</h3>
@@ -396,9 +396,9 @@ registerArticle({
         <div class="k-meta-box">
           <div><strong>Tak może to wyglądać w jednej sesji:</strong></div>
           <div>Zadanie 4: słyszysz sekstę małą jako wielką. ✗</div>
-          <div>Zadanie 7: seksta mała wraca – tym razem dobrze. ✓</div>
+          <div>Zadanie 7: seksta mała wraca – tym razem dobrze. ✓</div>
           <div>Zadanie 8: dla porównania raz brzmi seksta wielka.</div>
-          <div>Zadanie 14: jeszcze raz seksta mała – znowu dobrze. ✓ Opanowane!</div>
+          <div>Zadanie 14: jeszcze raz seksta mała – znowu dobrze. ✓ Opanowane!</div>
         </div>
 
         <h3>Przez kolejne dni: twoje wagi słabych punktów</h3>
@@ -465,7 +465,7 @@ registerArticle({
           <div>Soru 4: Küçük altılıyı büyük altılı sanıyorsun. ✗</div>
           <div>Soru 7: Küçük altılı geri geliyor – bu kez doğru. ✓</div>
           <div>Soru 8: Karşılaştırma için bir kez büyük altılı çalıyor.</div>
-          <div>Soru 14: Küçük altılı bir kez daha – yine doğru. ✓ Oturdu!</div>
+          <div>Soru 14: Küçük altılı bir kez daha – yine doğru. ✓ Oturdu!</div>
         </div>
 
         <h3>Günler boyunca: zayıf nokta ağırlıkların</h3>
@@ -530,9 +530,9 @@ registerArticle({
         <div class="k-meta-box">
           <div><strong>Так це може виглядати за одне заняття:</strong></div>
           <div>Завдання 4: ти чуєш малу сексту як велику. ✗</div>
-          <div>Завдання 7: мала секста повертається – цього разу правильно. ✓</div>
+          <div>Завдання 7: мала секста повертається – цього разу правильно. ✓</div>
           <div>Завдання 8: для порівняння один раз звучить велика секста.</div>
-          <div>Завдання 14: ще раз мала секста – знову правильно. ✓ Засвоєно!</div>
+          <div>Завдання 14: ще раз мала секста – знову правильно. ✓ Засвоєно!</div>
         </div>
 
         <h3>Протягом днів: твої ваги слабких місць</h3>
@@ -597,9 +597,9 @@ registerArticle({
         <div class="k-meta-box">
           <div><strong>ایک نشست میں یہ کچھ یوں ہو سکتا ہے:</strong></div>
           <div>سوال 4: آپ چھوٹے سکستھ کو بڑا سکستھ سنتے ہیں۔ ✗</div>
-          <div>سوال 7: چھوٹا سکستھ واپس آتا ہے – اس بار درست۔ ✓</div>
+          <div>سوال 7: چھوٹا سکستھ واپس آتا ہے – اس بار درست۔ ✓</div>
           <div>سوال 8: موازنے کے لیے ایک بار بڑا سکستھ بجتا ہے۔</div>
-          <div>سوال 14: ایک بار پھر چھوٹا سکستھ – پھر درست۔ ✓ پکا ہو گیا!</div>
+          <div>سوال 14: ایک بار پھر چھوٹا سکستھ – پھر درست۔ ✓ پکا ہو گیا!</div>
         </div>
 
         <h3>دنوں کے دوران: آپ کی کمزوری کے وزن</h3>
@@ -664,9 +664,9 @@ registerArticle({
         <div class="k-meta-box">
           <div><strong>هكذا قد يبدو الأمر في جلسة واحدة:</strong></div>
           <div>المهمة 4: تسمع السادسة الصغيرة على أنها كبيرة. ✗</div>
-          <div>المهمة 7: تعود السادسة الصغيرة – وهذه المرة صحيح. ✓</div>
+          <div>المهمة 7: تعود السادسة الصغيرة – وهذه المرة صحيح. ✓</div>
           <div>المهمة 8: للمقارنة تُعزف السادسة الكبيرة مرة واحدة.</div>
-          <div>المهمة 14: السادسة الصغيرة مرة أخرى – صحيح مجدداً. ✓ ترسّخت!</div>
+          <div>المهمة 14: السادسة الصغيرة مرة أخرى – صحيح مجدداً. ✓ ترسّخت!</div>
         </div>
 
         <h3>عبر الأيام: أوزان نقاط ضعفك</h3>

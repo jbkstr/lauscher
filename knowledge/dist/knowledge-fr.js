@@ -2458,9 +2458,9 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <div class="k-meta-box">
           <div><strong>Voici à quoi cela peut ressembler dans une séance :</strong></div>
           <div>Question 4 : tu entends la sixte mineure comme une sixte majeure. ✗</div>
-          <div>Question 7 : la sixte mineure revient – juste cette fois. ✓</div>
+          <div>Question 7 : la sixte mineure revient – juste cette fois. ✓</div>
           <div>Question 8 : pour comparer, la sixte majeure retentit une fois.</div>
-          <div>Question 14 : encore la sixte mineure – de nouveau juste. ✓ Acquis !</div>
+          <div>Question 14 : encore la sixte mineure – de nouveau juste. ✓ Acquis !</div>
         </div>
 
         <h3>Sur plusieurs jours : tes poids de points faibles</h3>

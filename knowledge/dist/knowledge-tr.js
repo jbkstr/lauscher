@@ -2460,7 +2460,7 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <div>Soru 4: Küçük altılıyı büyük altılı sanıyorsun. ✗</div>
           <div>Soru 7: Küçük altılı geri geliyor – bu kez doğru. ✓</div>
           <div>Soru 8: Karşılaştırma için bir kez büyük altılı çalıyor.</div>
-          <div>Soru 14: Küçük altılı bir kez daha – yine doğru. ✓ Oturdu!</div>
+          <div>Soru 14: Küçük altılı bir kez daha – yine doğru. ✓ Oturdu!</div>
         </div>
 
         <h3>Günler boyunca: zayıf nokta ağırlıkların</h3>

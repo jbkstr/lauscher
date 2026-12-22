@@ -2458,9 +2458,9 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
         <div class="k-meta-box">
           <div><strong>Ecco come può apparire in una sessione:</strong></div>
           <div>Domanda 4: senti la sesta minore come sesta maggiore. ✗</div>
-          <div>Domanda 7: la sesta minore ritorna – stavolta giusta. ✓</div>
+          <div>Domanda 7: la sesta minore ritorna – stavolta giusta. ✓</div>
           <div>Domanda 8: per confronto suona una volta la sesta maggiore.</div>
-          <div>Domanda 14: ancora la sesta minore – di nuovo giusta. ✓ Imparata!</div>
+          <div>Domanda 14: ancora la sesta minore – di nuovo giusta. ✓ Imparata!</div>
         </div>
 
         <h3>Nel corso dei giorni: i tuoi pesi dei punti deboli</h3>
