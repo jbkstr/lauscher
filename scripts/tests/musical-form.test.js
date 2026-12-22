@@ -34,6 +34,39 @@ module.exports = (t) => {
     assert.deepStrictEqual(ending("B"), ["G", "G"]);
   });
 
+  t.test("Formenlehre: Strophenlied, Barform und durchkomponierte Form klingen wie beschriftet", { tier: "standard" }, () => {
+    const { strophic, through, bar } = getLex("MUSICAL_FORM_EXAMPLES");
+    const melody = part => sb.buildMusicalFormSteps([part]).map(s => s.notes[0]).join(" ");
+    const roots = part => sb.buildMusicalFormSteps([part]).filter(s => s.bass).map(s => s.bass.slice(0, -1));
+    assert.equal(new Set(strophic).size, 1);
+    assert.equal(new Set(through.map(melody)).size, through.length, "Durchkomponiert: kein Teil kehrt wieder");
+    assert.equal(bar[0], bar[1]);
+    assert.notEqual(melody(bar[2]), melody(bar[0]));
+    // Stücke, die nicht mit A enden, schließen auf der Tonika
+    for (const last of [through.at(-1), bar.at(-1)]) {
+      assert.equal(melody(last).split(" ").at(-1).slice(0, -1), "C");
+      assert.equal(roots(last).at(-1), "C");
+    }
+  });
+
+  t.test("Zwölftaktiger Blues: Schema, wiederholte erste Zeile, Schluss auf der Tonika", { tier: "standard" }, () => {
+    const bars = [...getLex("BLUES_FORM_BARS")];
+    assert.equal(bars.join(" "), "I I I I IV IV I I V IV I I");
+    const barMs = getLex("BLUES_BAR_MS");
+    const steps = [...sb.buildBluesFormSteps()];
+    const roots = steps.filter(s => s.bass);
+    assert.deepStrictEqual(roots.map(s => s.ms), bars.map((_, i) => i * barMs));
+    assert.deepStrictEqual(roots.map(s => s.bass.slice(0, -1)), bars.map(b => ({ I: "C", IV: "F", V: "G" })[b]));
+    const lines = [0, 1, 2].map(i => steps
+      .filter(s => s.notes.length === 1 && Math.floor(s.ms / (4 * barMs)) === i)
+      .map(s => `${s.notes[0]}@${s.ms - i * 4 * barMs}`));
+    assert.deepStrictEqual(lines[0], lines[1]);
+    assert.notDeepStrictEqual(lines[2], lines[0]);
+    assert.ok(lines[2].at(-1).startsWith("C4@"));
+    const toMidi = getLex("EarLabSampledInstrument").noteToMidi;
+    assert.ok(steps.every(s => s.dur > 0 && s.ms + s.dur * 1000 <= 12 * barMs && s.notes.every(n => Number.isFinite(toMidi(n)))));
+  });
+
   t.test("Sonatenform: Seitensatz erst in G-Dur, dann unverändert in C-Dur", { tier: "standard" }, () => {
     const { exposition, development, recapitulation } = getLex("SONATA_FORM_EXAMPLES");
     const steps = part => sb.buildMusicalFormSteps([part]);
@@ -56,7 +89,8 @@ module.exports = (t) => {
       const html = article.render();
       assert.ok(html.includes('data-jump-ref="melody"'), lang);
       assert.ok(sb.renderMelodyReferenceHTML().includes(article.title), lang);
-      const examples = { ...getLex("MUSICAL_FORM_EXAMPLES"), ...getLex("SONATA_FORM_EXAMPLES") };
+      assert.ok(html.includes('data-play-melody-demo="sentence"'), lang);
+      const examples = { ...getLex("MUSICAL_FORM_EXAMPLES"), ...getLex("SONATA_FORM_EXAMPLES"), blues: getLex("BLUES_FORM_BARS") };
       for (const [key, parts] of Object.entries(examples)) {
         const button = html.split(`data-play-melody-demo="form-${key}"`)[1].split("</button>")[0];
         const shown = [...button.matchAll(/class="form-part [^"]+">([^<]+)</g)].map(m => m[1]);
