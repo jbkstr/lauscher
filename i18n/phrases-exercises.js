@@ -15415,16 +15415,6 @@ registerColocatedPhrases({
     tr: "Noktalı değer kapalı",
     ar: "إيقاف التنقيط"
   },
-  "Haltebogen bindet die letzte Note im Takt.": {
-    fr: "La liaison de prolongation relie la dernière note de la mesure.",
-    es: "La ligadura une la última nota del compás.",
-    it: "La legatura di valore unisce l'ultima nota della battuta.",
-    pl: "Łuk przedłużający łączy ostatnią nutę w takcie.",
-    uk: "Ліга подовження з’єднує останню ноту в такті.",
-    ur: "ٹائی بار کے آخری نوٹ کو جوڑتی ہے۔",
-    tr: "Uzatma bağı ölçüdeki son notayı bağlar.",
-    ar: "الرباط الإيقاعي يربط النغمة الأخيرة في المازورة."
-  },
   "Haltebogen gesetzt": {
     fr: "Liaison ajoutée",
     es: "Ligadura añadida",
@@ -15514,16 +15504,6 @@ registerColocatedPhrases({
     ur: "بار {n} ابھی بھرا نہیں ہے ({rem} باقی ہے)۔",
     tr: "Ölçü {n} henüz dolmadı ({rem} eksik).",
     ar: "المازورة {n} غير مكتملة بعد (المتبقي {rem})."
-  },
-  "Prüfe Takt {bars}.": {
-    fr: "Vérifie la mesure {bars}.",
-    es: "Revisa el compás {bars}.",
-    it: "Controlla la battuta {bars}.",
-    pl: "Sprawdź takt {bars}.",
-    uk: "Перевір такт {bars}.",
-    ur: "بار {bars} چیک کریں۔",
-    tr: "Ölçü {bars} kontrol et.",
-    ar: "تحقق من المازورة {bars}."
   },
   "Übersprungen – Musterlösung angezeigt.": {
     fr: "Ignorée : solution affichée.",
@@ -15834,26 +15814,6 @@ registerColocatedPhrases({
     ur: "ڈاٹڈ قدر ٹوگل کریں",
     tr: "Noktalı değeri aç/kapat",
     ar: "تبديل التنقيط"
-  },
-  "Haltebogen an letzter Note": {
-    fr: "Lier la dernière note",
-    es: "Ligar la última nota",
-    it: "Lega l'ultima nota",
-    pl: "Połącz ostatnią nutę łukiem",
-    uk: "Залігувати останню ноту",
-    ur: "آخری نوٹ پر ٹائی لگائیں",
-    tr: "Son notayı bağla",
-    ar: "ربط النغمة الأخيرة"
-  },
-  "Letztes Element löschen": {
-    fr: "Supprimer le dernier élément",
-    es: "Eliminar el último elemento",
-    it: "Elimina l'ultimo elemento",
-    pl: "Usuń ostatni element",
-    uk: "Видалити останній елемент",
-    ur: "آخری عنصر حذف کریں",
-    tr: "Son öğeyi sil",
-    ar: "حذف العنصر الأخير"
   },
   "Takt auswählen": {
     fr: "Sélectionner la mesure",
@@ -16464,16 +16424,6 @@ registerColocatedPhrases({
     ur: "کیڈینس ({n}/4)",
     tr: "Kadans ({n}/4)",
     ar: "قفلة ({n}/4)"
-  },
-  "Prüfe zuerst die Generalvorzeichen und danach die markierten Takte.": {
-    fr: "Vérifie d’abord l’armure, puis les mesures indiquées.",
-    es: "Revisa primero la armadura y después los compases marcados.",
-    it: "Controlla prima l’armatura di chiave e poi le battute evidenziate.",
-    pl: "Sprawdź najpierw znaki przykluczowe, a potem zaznaczone takty.",
-    uk: "Спочатку перевір ключові знаки, а потім позначені такти.",
-    ur: "پہلے کی سگنیچر چیک کریں، پھر نشان زد بار دیکھیں۔",
-    tr: "Önce donanımı, ardından işaretli ölçüleri kontrol et.",
-    ar: "تحقّق أولًا من دليل المقام ثم من المازورات المعلّمة."
   },
   "Stelle oben die passenden Generalvorzeichen ein und prüfe erneut.": {
     fr: "Règle l’armure correspondante ci-dessus et vérifie à nouveau.",

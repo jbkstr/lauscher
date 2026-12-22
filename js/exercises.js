@@ -2324,8 +2324,11 @@ const EXERCISE_BTN_GRID_MODE_CLASSES = Object.freeze([
   "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid"
 ]);
 
-function resetExerciseButtonsGridClasses(btnGrid) {
+// focusable: Der Antwortbereich selbst kann den Fokus halten (nur Modi, deren Tasten an ihm hängen)
+function resetExerciseButtonsGridClasses(btnGrid, { focusable = false } = {}) {
   if (!btnGrid) return;
+  if (focusable) btnGrid.setAttribute("tabindex", "-1");
+  else btnGrid.removeAttribute?.("tabindex");
   btnGrid.classList.remove(...EXERCISE_BTN_GRID_MODE_CLASSES);
   btnGrid.classList.add("degrees-grid");
 }

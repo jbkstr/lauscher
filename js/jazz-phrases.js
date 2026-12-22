@@ -1100,7 +1100,8 @@ function selectJazzPhraseGap(ex, gapIdx) {
   if (ev && ev.kind === "note" && ev.staffStep != null) ex.cursorStep = ev.staffStep;
   if (state.currentExercise === ex) {
     syncJazzPhraseUI(ex);
-    announceForScreenReader(tf("Lücke {n} · Takt {b}", "Gap {n} · Bar {b}", { n: safe + 1, b: slot.bar + 1 }));
+    announceForScreenReader(formatEntryStatusLabel(
+      tf("Lücke {n} · Takt {b}", "Gap {n} · Bar {b}", { n: safe + 1, b: slot.bar + 1 }), getJazzPhraseGapStatus(ex, slot)));
   }
   return true;
 }
@@ -1191,7 +1192,7 @@ function selectJazzPhraseBar(ex, barIdx) {
   if (lastNote && lastNote.staffStep != null) ex.cursorStep = lastNote.staffStep;
   if (state.currentExercise === ex) {
     syncJazzPhraseUI(ex);
-    announceForScreenReader(getRhythmBarStatusText(ex, next));
+    announceForScreenReader(getMelodyDictBarLabel(ex, next));
   }
   return true;
 }
@@ -1213,8 +1214,31 @@ function selectJazzPhraseEvent(ex, barIdx, eventIdx) {
   ex.selectedEventIndex = idx;
   ex.inputNotice = "";
   if (bar[idx]?.kind === "note" && bar[idx].staffStep != null) ex.cursorStep = bar[idx].staffStep;
-  if (state.currentExercise === ex) syncJazzPhraseUI(ex);
+  if (state.currentExercise === ex) {
+    syncJazzPhraseUI(ex);
+    const ev = resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: "treble", draftMode: true })[idx];
+    const label = [ev.kind === "rest" ? "" : ev.note?.displayName, describeRhythmEvent(ev)].filter(Boolean).join(" ");
+    const barLabel = formatEntryStatusLabel(tf("Takt {n}", "Bar {n}", { n: nextBar + 1 }), getMelodyDictBarStatus(ex, nextBar));
+    announceForScreenReader(formatEntrySelectionLabel(label, idx, bar.length, barLabel));
+  }
   return true;
+}
+
+// Im falschen Takt kann eine einzelne Lücke trotzdem stimmen: verglichen wird wie in evaluateMelodyDictation
+function getJazzPhraseGapStatus(ex, slot) {
+  const barStatus = getMelodyDictBarStatus(ex, slot.bar);
+  if (barStatus !== "wrong") return barStatus;
+  const [target, draft] = [[ex.targetBars, false], [ex.draftBars, true]].map(([bars, draftMode]) =>
+    resolveMelodyDictationBar(ex.keySignatureId, bars[slot.bar], { clefId: "treble", draftMode })[slot.index]?.note);
+  return target && draft && target.midi === draft.midi && target.staffStep === draft.staffStep ? "correct" : "wrong";
+}
+
+// Pfeil links/rechts: Lücke für Lücke (Stufe 2) bzw. Note für Note, am Taktende weiter in den Nachbartakt
+function moveJazzPhraseSelection(ex, dir) {
+  if (!ex || ex.level < 2 || ex.entryResult) return false;
+  if (ex.level === 2) return selectJazzPhraseGap(ex, ex.activeGap + dir);
+  const next = stepEntrySelection(ex.draftBars, ex.activeBar, getJazzPhraseSelectedEvent(ex).index, dir);
+  return next.event == null ? selectJazzPhraseBar(ex, next.bar) : selectJazzPhraseEvent(ex, next.bar, next.event);
 }
 
 function selectJazzPhraseValue(ex, base) {
@@ -1384,7 +1408,7 @@ function toggleJazzPhraseTie(ex) {
   if (!ex || ex.level < 3 || ex.entryResult) return false;
   const { index, event: selected } = getJazzPhraseSelectedEvent(ex);
   if (!selected || selected.kind !== "note") {
-    ex.inputNotice = tr("Haltebogen bindet die letzte Note im Takt.", "A tie connects the last note in the bar.");
+    ex.inputNotice = tr("Wähle zuerst eine Note für den Haltebogen.", "Select a note for the tie first.");
     if (state.currentExercise === ex) {
       renderJazzPhraseStage(ex);
       announceForScreenReader(ex.inputNotice);
@@ -1531,6 +1555,7 @@ function finishJazzPhrase(ex = state.currentExercise, skip = false) {
       ex.invalidBars = evalRes.invalidBars;
       ex.wrongBars = [];
       ex.barDetails = evalRes.barDetails;
+      if (ex.activeBar !== evalRes.firstInvalidBar) ex.selectedEventIndex = null;
       ex.activeBar = evalRes.firstInvalidBar;
       if (ex.level === 2 && Number.isInteger(evalRes.firstEmptyGap)) {
         ex.activeGap = evalRes.firstEmptyGap;
@@ -1550,9 +1575,12 @@ function finishJazzPhrase(ex = state.currentExercise, skip = false) {
       ex.invalidBars = [];
       ex.wrongBars = evalRes.wrongBars;
       ex.barDetails = evalRes.barDetails;
-      if (evalRes.wrongBars.length > 0) ex.activeBar = evalRes.wrongBars[0];
+      if (evalRes.wrongBars.length > 0 && ex.activeBar !== evalRes.wrongBars[0]) {
+        ex.activeBar = evalRes.wrongBars[0];
+        ex.selectedEventIndex = null;
+      }
       if (ex.level === 2) {
-        const wrongGap = ex.gapList.find(slot => evalRes.wrongBars.includes(slot.bar));
+        const wrongGap = ex.gapList.find(slot => getJazzPhraseGapStatus(ex, slot) === "wrong");
         if (wrongGap) {
           ex.activeGap = wrongGap.gapIndex;
           ex.selectedEventIndex = wrongGap.index;
@@ -1566,7 +1594,8 @@ function finishJazzPhrase(ex = state.currentExercise, skip = false) {
         resetExerciseStreakOnAttempt(ex);
       }
       syncJazzPhraseUI(ex);
-      announceForScreenReader(ex.entryError);
+      const wrongText = getMelodyDictWrongText(ex);
+      announceForScreenReader(ex.wrongBars.length > 1 ? `${wrongText.main}. ${wrongText.line}` : wrongText.main);
       return evalRes;
     }
     ex.entryResult = evalRes.status;
@@ -1629,7 +1658,11 @@ function advanceJazzPhrase(ex = state.currentExercise) {
   if (typeof handlePracticeMixNotationAdvance === "function" && handlePracticeMixNotationAdvance(ex, outcome)) {
     return;
   }
+  // „Weiter“ steht in Stufe 1 im Modul und verschwindet mit der neuen Aufgabe. Den Fokus hält dann der Antwortbereich selbst,
+  // damit ein gehaltenes Enter nicht gleich die erste Karte wählt.
+  const keepFocus = isJazzPhraseAnswerFocus(document.activeElement);
   generateExercise();
+  if (keepFocus && !isJazzPhraseAnswerFocus(document.activeElement)) document.getElementById("degreeButtonsGrid")?.focus({ preventScroll: true });
 }
 
 function skipJazzPhrase() {
@@ -1913,6 +1946,8 @@ function buildJazzPhraseDictationSVG(ex) {
       }
     }
     barParts.push(`<text class="rhythm-entry-bar-num" x="${(bx + 8).toFixed(1)}" y="39" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700">${b + 1}</text>`);
+    // Rechts neben der Taktnummer beginnt das Akkordsymbol, deshalb steht die Marke darunter
+    barParts.push(buildEntryStatusMarkSVG(isWrong ? "wrong" : isCorrect ? "correct" : "", bx + 7.5, 52));
     barParts.push("</g>");
   }
 
@@ -2029,12 +2064,14 @@ function renderJazzPhraseStage(ex) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     if (sub) sub.textContent = metaLine;
-    if (main) main.textContent = ex.level === 1
-      ? tr("Knapp daneben", "Not quite")
-      : (ex.entryError || tf("Prüfe Takt {n}", "Check bar {n}", { n: ex.wrongBars[0] + 1 }));
-    if (fn) fn.textContent = ex.level === 1
-      ? tr("Vergleiche deine Wahl mit der gesuchten Phrase.", "Compare your pick with the target phrase.")
-      : tr("Höre den Takt nochmal an und korrigiere deine Eingabe.", "Replay the bar and adjust your notation.");
+    const wrongText = ex.level === 1
+      ? {
+          main: tr("Knapp daneben", "Not quite"),
+          line: tr("Vergleiche deine Wahl mit der gesuchten Phrase.", "Compare your pick with the target phrase.")
+        }
+      : getMelodyDictWrongText(ex);
+    if (main) main.textContent = wrongText.main;
+    if (fn) fn.textContent = wrongText.line;
     renderStageStreakUI();
     return;
   }
@@ -2078,6 +2115,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
 
   const barsGrid = document.getElementById("barsGrid");
   if (barsGrid) {
+    const restoreFocus = rememberControlFocus(barsGrid);
     if (ex.level === 1) {
       const chordLine = ex.score.accompaniment.map(c => c.label).join(" – ");
       const actions = [];
@@ -2121,7 +2159,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
       const warnHtml = ex.mixWarning
         ? `<div class="tv-mix-banner"><button type="button" class="btn-tool tv-open-mixer-btn" data-jp-action="open-mixer">${escapeHtml(tr("Mixer öffnen", "Open mixer"))}</button></div>`
         : "";
-      barsGrid.innerHTML = `${warnHtml}<div id="jazzPhrasePanel" class="notation-staff-panel melody-dict-panel${ex.wrongBars.length ? " is-wrong" : ""}${["correct", "redundant"].includes(ex.entryResult) ? " is-correct" : ""}" dir="ltr">${buildJazzPhraseDictationSVG(ex)}</div>`;
+      barsGrid.innerHTML = `${warnHtml}<div id="jazzPhrasePanel" tabindex="-1" class="notation-staff-panel melody-dict-panel${ex.wrongBars.length ? " is-wrong" : ""}${["correct", "redundant"].includes(ex.entryResult) ? " is-correct" : ""}" dir="ltr">${buildJazzPhraseDictationSVG(ex)}</div>`;
       barsGrid.querySelector('[data-jp-action="open-mixer"]')?.addEventListener("click", () => document.getElementById("openMixerBtn")?.click());
       const svg = barsGrid.querySelector("svg");
       if (svg && !ex.entryResult) {
@@ -2165,6 +2203,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
         });
       }
     }
+    restoreFocus();
   }
 
   renderJazzPhraseStage(ex);
@@ -2173,7 +2212,13 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
 
 function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || ex.type !== JAZZ_PHRASES_MODE_ID || !btnGrid) return;
-  resetExerciseButtonsGridClasses(btnGrid);
+  // Ein Klick neben oder (in Safari) auf einen Knopf fokussiert so den Antwortbereich, und die Tasten wirken weiter
+  resetExerciseButtonsGridClasses(btnGrid, { focusable: true });
+  const restoreFocus = rememberControlFocus(btnGrid, {
+    // Stufe 1: „Weiter“ steht im Modul darüber. Bis dahin hält der Antwortbereich selbst den Fokus, denn die nächste
+    // Karte würde ein gehaltenes Enter gleich als Antwort werten
+    fallback: ['[data-jp-gap-btn][aria-pressed="true"]', '[data-melody-bar-btn][aria-pressed="true"]', "[data-entry-check]", "#degreeButtonsGrid"]
+  });
   btnGrid.innerHTML = "";
 
   if (ex.level === 1) {
@@ -2211,6 +2256,7 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
       });
       btnGrid.appendChild(btn);
     });
+    restoreFocus();
     return;
   }
 
@@ -2248,7 +2294,7 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
     addVal("eighth", getRhythmValueIconSVG("eighth"), tr("Achtelnote wählen", "Select eighth note"), () => selectJazzPhraseValue(ex, "eighth"), { pressed: ex.selectedValue === "eighth" });
     addVal("dot", getRhythmModIconSVG("dot"), tr("Punktierung umschalten", "Toggle dotted value"), () => toggleJazzPhraseDot(ex), { pressed: ex.dottedMode });
     addVal("rest", getRhythmModIconSVG("rest"), tr("Pause einfügen", "Insert rest"), () => appendJazzPhraseRest(ex));
-    addVal("tie", getRhythmModIconSVG("tie"), tr("Haltebogen an letzter Note", "Tie last note"), () => toggleJazzPhraseTie(ex), { pressed: Boolean(selIsNote && selEv.tiedToNext), disabled: !selIsNote });
+    addVal("tie", getRhythmModIconSVG("tie"), tr("Haltebogen an markierter Note", "Tie selected note"), () => toggleJazzPhraseTie(ex), { pressed: Boolean(selIsNote && selEv.tiedToNext), disabled: !selIsNote });
     btnGrid.appendChild(valRow);
   }
 
@@ -2290,14 +2336,13 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
   addPitch("flat", getLauscherIconSVG("entry-flat", { size: 22 }), tr("Be", "Flat"), () => toggleJazzPhraseAccidental(ex, -1), { pressed: activeIsNote && activeEv.sign === -1, disabled: !activeIsNote });
   addPitch("natural", getLauscherIconSVG("entry-natural", { size: 22 }), tr("Auflösungszeichen", "Natural"), () => toggleJazzPhraseAccidental(ex, "nat"), { pressed: activeIsNote && activeEv.sign === "nat", disabled: !activeIsNote });
   addPitch("undo", getRhythmModIconSVG("undo"), tr("Rückgängig", "Undo"), () => undoJazzPhraseEdit(ex), { disabled: ex.undoStack.length === 0 });
-  addPitch("delete", getRhythmModIconSVG("delete"), ex.level === 2 ? tr("Lücke leeren", "Clear gap") : tr("Letztes Element löschen", "Delete last item"), () => deleteJazzPhraseEvent(ex), { disabled: !canDelete });
+  addPitch("delete", getRhythmModIconSVG("delete"), ex.level === 2 ? tr("Lücke leeren", "Clear gap") : tr("Markiertes Element löschen", "Delete selected item"), () => deleteJazzPhraseEvent(ex), { disabled: !canDelete });
   btnGrid.appendChild(pitchRow);
 
   // Footer: Lücken- oder Takt-Auswahl + (Stufe 4) Melodie allein + (gelöst) Artikel + Prüfen / Weiter
   const footer = document.createElement("div");
   footer.className = "entry-footer";
 
-  const wrongSet = new Set(ex.wrongBars || []);
   const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
 
   if (!resolved) {
@@ -2310,15 +2355,14 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
       ex.gapList.forEach((slot, idx) => {
         const ev = ex.draftBars[slot.bar]?.[slot.index];
         const filled = Boolean(ev && ev.kind === "note");
-        const isErr = wrongSet.has(slot.bar) || invalidSet.has(slot.bar);
+        const status = getJazzPhraseGapStatus(ex, slot);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "btn-tool" + (filled ? " is-filled" : "");
+        btn.className = "btn-tool" + (filled ? " is-filled" : "") + (invalidSet.has(slot.bar) ? " is-invalid" : "") + getEntryStatusClass(status);
         btn.dataset.jpGapBtn = String(idx);
         btn.textContent = String(idx + 1);
         btn.setAttribute("aria-pressed", String(ex.activeGap === idx));
-        btn.setAttribute("aria-invalid", String(isErr));
-        btn.setAttribute("aria-label", tf("Lücke {n}", "Gap {n}", { n: idx + 1 }));
+        btn.setAttribute("aria-label", formatEntryStatusLabel(tf("Lücke {n}", "Gap {n}", { n: idx + 1 }), status));
         btn.addEventListener("click", () => selectJazzPhraseGap(ex, idx));
         slots.appendChild(btn);
       });
@@ -2328,15 +2372,14 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
       ex.targetBars.forEach((_, idx) => {
         const used = getRhythmBarTotalTicks(ex.draftBars[idx]);
         const full = used === ex.barTicks;
-        const isErr = wrongSet.has(idx) || invalidSet.has(idx);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "btn-tool" + (full ? " is-filled" : "");
+        btn.className = "btn-tool" + (full ? " is-filled" : "") + (invalidSet.has(idx) ? " is-invalid" : "")
+          + getEntryStatusClass(getMelodyDictBarStatus(ex, idx));
         btn.dataset.melodyBarBtn = String(idx);
         btn.textContent = String(idx + 1);
         btn.setAttribute("aria-pressed", String(ex.activeBar === idx));
-        btn.setAttribute("aria-invalid", String(isErr));
-        btn.setAttribute("aria-label", getRhythmBarStatusText(ex, idx));
+        btn.setAttribute("aria-label", getMelodyDictBarLabel(ex, idx));
         btn.addEventListener("click", () => selectJazzPhraseBar(ex, idx));
         slots.appendChild(btn);
       });
@@ -2391,6 +2434,7 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
   });
   footer.appendChild(check);
   btnGrid.appendChild(footer);
+  restoreFocus();
 }
 
 function syncJazzPhraseUI(ex, focusSelector = null) {
@@ -2401,23 +2445,28 @@ function syncJazzPhraseUI(ex, focusSelector = null) {
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 
+// Einzeltasten (A–C, 1–3, Pfeile, Löschen) gelten nur, solange der Fokus bei Noten oder Antworten liegt (WCAG 2.1.4)
+function isJazzPhraseAnswerFocus(el) {
+  return Boolean(el?.closest?.("#barsGrid, #degreeButtonsGrid"));
+}
+
 function bindJazzPhraseKeyboardShortcuts() {
   if (bindJazzPhraseKeyboardShortcuts._bound) return;
   bindJazzPhraseKeyboardShortcuts._bound = true;
   document.addEventListener("keydown", ev => {
     const ex = state.currentExercise;
-    if (!ex || ex.type !== JAZZ_PHRASES_MODE_ID || state.currentView !== "exercise") return;
-    // Hinter Fenstern und während der Einführung nichts werten; Browser-Kürzel wie Strg+C sind keine Antwort (nur Strg/Cmd+Z)
-    if (ev.defaultPrevented || ev.altKey) return;
+    if (!ex || ex.type !== JAZZ_PHRASES_MODE_ID || ex.entryResult || state.currentView !== "exercise") return;
+    // Hinter Fenstern und während der Einführung nichts werten
+    if (ev.defaultPrevented) return;
     if (typeof getOpenModalName === "function" && getOpenModalName()) return;
     if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return;
-    const key = String(ev.key || "").toLowerCase();
-    const hasModifier = ev.ctrlKey || ev.metaKey;
-    const isUndo = hasModifier && key === "z";
-    if (hasModifier && !isUndo) return;
     if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
-    if (ex.level === 1 && !ex.entryResult) {
-      if (ev.repeat) return;
+    // Strg/Cmd+Z wirkt in der ganzen Übung, andere Browser-Kürzel wie Strg+C sind keine Antwort
+    if (!isEntryUndoKey(ev) && (ev.ctrlKey || ev.metaKey || ev.altKey || !isJazzPhraseAnswerFocus(ev.target))) return;
+
+    if (ex.level === 1) {
+      if (ev.repeat || isEntryUndoKey(ev)) return;
+      const key = String(ev.key || "").toLowerCase();
       const idx = key === "1" || key === "a" ? 0 : key === "2" || key === "b" ? 1 : key === "3" || key === "c" ? 2 : -1;
       if (idx >= 0 && ex.options[idx]) {
         const btn = document.querySelector(`[data-choice-key="${ex.options[idx].key}"]`);
@@ -2428,24 +2477,21 @@ function bindJazzPhraseKeyboardShortcuts() {
       }
       return;
     }
-    if (ex.level >= 2 && !ex.entryResult) {
-      if (ev.key === "ArrowUp" || ev.key === "ArrowDown") {
-        ev.preventDefault();
-        nudgeJazzPhrasePitch(ex, ev.key === "ArrowUp" ? 1 : -1);
-      } else if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
-        ev.preventDefault();
-        const dir = ev.key === "ArrowRight" ? 1 : -1;
-        if (ex.level === 2) selectJazzPhraseGap(ex, ex.activeGap + dir);
-        else selectJazzPhraseBar(ex, (ex.activeBar + dir + ex.targetBars.length) % ex.targetBars.length);
-      } else if (ev.key === "Backspace" || ev.key === "Delete") {
-        ev.preventDefault();
-        deleteJazzPhraseEvent(ex);
-      } else if (isUndo) {
-        ev.preventDefault();
-        undoJazzPhraseEdit(ex);
-      }
-    }
+    handleJazzPhraseEditorKey(ex, ev);
   });
+}
+
+function handleJazzPhraseEditorKey(ex, ev) {
+  createEntryKeyHandler({
+    step: (dir, target) => {
+      moveJazzPhraseSelection(ex, dir);
+      const follow = target?.dataset?.jpGapBtn != null ? "data-jp-gap-btn" : target?.dataset?.melodyBarBtn != null ? "data-melody-bar-btn" : "";
+      if (follow) document.querySelector(`#degreeButtonsGrid [${follow}][aria-pressed="true"]`)?.focus({ preventScroll: true });
+    },
+    nudge: dir => nudgeJazzPhrasePitch(ex, dir),
+    remove: () => deleteJazzPhraseEvent(ex),
+    undo: () => undoJazzPhraseEdit(ex)
+  })(ev);
 }
 
 function renderJazzPhraseCategoryLevels(container, title, desc) {

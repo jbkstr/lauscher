@@ -621,6 +621,7 @@ function createCadenceDictationExercise({ level = 1, template = null, keyCode = 
     activeField: "symbol", // "symbol" | "lower" | "upper"
     entryResult: null,     // null | "correct" | "redundant" | "skip"
     lastEval: null,
+    editedSinceEval: new Set(), // "Position:Feld" – dort gilt das Urteil aus lastEval nicht mehr
     inputNotice: "",
     errorItems: [],
     wrongSections: [],
@@ -690,6 +691,38 @@ function selectCadenceDictationField(ex, field) {
   syncCadenceDictationUI(ex);
 }
 
+// Eine Eingabe entwertet das Urteil der letzten Prüfung nur für ihr eigenes Feld, alle anderen Marken bleiben stehen
+function forgetCadenceDictationResult(ex, pos, field) {
+  ex.editedSinceEval.add(`${pos}:${field}`);
+  ex.errorItems = ex.errorItems.filter(e => e.pos !== pos || e.field !== field);
+  ex.wrongSections = ex.wrongSections.filter(section => ex.errorItems.some(e => e.section === section));
+}
+
+function getCadenceDictationFieldStatus(ex, pos, field) {
+  const posEval = ex.lastEval?.positions?.[pos];
+  if (ex.entryResult || !posEval || ex.editedSinceEval.has(`${pos}:${field}`)) return "";
+  return posEval[`${field}Res`].ok ? "correct" : "wrong";
+}
+
+function getCadenceDictationPosStatus(ex, pos) {
+  const fields = ["symbol", ...ex.requiredVoices].map(field => getCadenceDictationFieldStatus(ex, pos, field));
+  if (fields.includes("wrong")) return "wrong";
+  return fields.every(status => status === "correct") ? "correct" : "";
+}
+
+function getCadenceDictationSectionStatus(ex, secIdx) {
+  const from = secIdx * ex.sectionSize;
+  const count = Math.min(ex.length, from + ex.sectionSize) - from;
+  const statuses = Array.from({ length: count }, (_, i) => getCadenceDictationPosStatus(ex, from + i));
+  if (statuses.includes("wrong")) return "wrong";
+  return statuses.every(status => status === "correct") ? "correct" : "";
+}
+
+function getCadenceDictationPosLabel(ex, pos, degreeKey = ex.draftSymbols[pos]) {
+  const sym = degreeKey ? formatCadenceDictationSymbol(degreeKey) : tr("offen", "empty");
+  return formatEntryStatusLabel(tf("Akkord {p}: {sym}", "Chord {p}: {sym}", { p: pos + 1, sym }), getCadenceDictationPosStatus(ex, pos));
+}
+
 function setCadenceDictationSymbol(ex, posIdx, degreeKey) {
   if (!ex || !ex.isCadenceDictation || ex.entryResult) return false;
   const idx = Math.max(0, Math.min(ex.length - 1, Number(posIdx)));
@@ -703,6 +736,7 @@ function setCadenceDictationSymbol(ex, posIdx, degreeKey) {
   ex.symbolHistory.push({ pos: idx, prev: ex.draftSymbols[idx] });
   if (ex.symbolHistory.length > 80) ex.symbolHistory.shift();
   ex.draftSymbols[idx] = degreeKey;
+  forgetCadenceDictationResult(ex, idx, "symbol");
   ex.activePos = idx;
   ex.activeField = "symbol";
   ex.inputNotice = "";
@@ -718,6 +752,7 @@ function clearCadenceDictationSymbol(ex, posIdx = ex.activePos) {
   ex.symbolHistory.push({ pos: idx, prev: ex.draftSymbols[idx] });
   if (ex.symbolHistory.length > 80) ex.symbolHistory.shift();
   ex.draftSymbols[idx] = null;
+  forgetCadenceDictationResult(ex, idx, "symbol");
   ex.inputNotice = "";
   syncCadenceDictationUI(ex);
   return true;
@@ -753,6 +788,7 @@ function setCadenceDictationPitch(ex, voiceId, posIdx, staffStep, sign = null) {
     accidental: null
   };
   replaceVoiceDictationBar(ex.editor, bar);
+  forgetCadenceDictationResult(ex, idx, voiceId);
   ex.editor.views[voiceId].cursorStep = clampedStep;
   ex.inputNotice = "";
   syncCadenceDictationUI(ex);
@@ -804,6 +840,7 @@ function clearCadenceDictationPitch(ex) {
     accidental: null
   };
   replaceVoiceDictationBar(ex.editor, bar);
+  forgetCadenceDictationResult(ex, ex.activePos, voiceId);
   ex.inputNotice = "";
   syncCadenceDictationUI(ex);
   return true;
@@ -815,6 +852,7 @@ function undoCadenceDictationEdit(ex) {
     const prev = ex.symbolHistory.pop();
     if (!prev) return false;
     ex.draftSymbols[prev.pos] = prev.prev;
+    forgetCadenceDictationResult(ex, prev.pos, "symbol");
     ex.activePos = prev.pos;
     ex.inputNotice = "";
     syncCadenceDictationEditorCursor(ex);
@@ -828,6 +866,7 @@ function undoCadenceDictationEdit(ex) {
   const slot = Math.floor(ex.editor.tick / ex.score.ticksPerBeat);
   ex.activeSection = ex.editor.bar;
   ex.activePos = Math.min(ex.length - 1, ex.editor.bar * ex.sectionSize + slot);
+  forgetCadenceDictationResult(ex, ex.activePos, ex.activeField);
   ex.inputNotice = "";
   syncCadenceDictationUI(ex);
   return true;
@@ -842,6 +881,10 @@ function canUndoCadenceDictation(ex) {
 // =====================================================================
 // Prüfen, Abschluss, Weiter & Überspringen
 // =====================================================================
+
+function getCadenceDictationErrorCountText(ex) {
+  return tf("Noch {n} Felder prüfen – richtige Positionen bleiben erhalten.", "Check {n} fields — correct positions stay intact.", { n: ex.errorItems.length });
+}
 
 function finishCadenceDictation(ex = state.currentExercise, skip = false) {
   if (!ex || !ex.isCadenceDictation || ex.entryResult) return null;
@@ -861,6 +904,7 @@ function finishCadenceDictation(ex = state.currentExercise, skip = false) {
     }
 
     ex.lastEval = evalRes;
+    ex.editedSinceEval.clear();
     if (evalRes.status === "wrong") {
       ex.hadWrongAttempt = true;
       if (!ex.isTutorialDemo) resetExerciseStreakOnAttempt(ex);
@@ -879,7 +923,9 @@ function finishCadenceDictation(ex = state.currentExercise, skip = false) {
             list: evalRes.wrongSections.map(s => s + 1).join(", ")
           })} · `
         : "";
-      announceForScreenReader(secSummary + (firstErr ? firstErr.label : tr("Bitte Eingaben prüfen.", "Please check your entries.")));
+      announceForScreenReader(secSummary + (firstErr
+        ? [firstErr.label, ex.errorItems.length > 1 ? getCadenceDictationErrorCountText(ex) : ""].filter(Boolean).join(". ")
+        : tr("Bitte Eingaben prüfen.", "Please check your entries.")));
       return evalRes;
     }
 
@@ -1133,8 +1179,8 @@ function buildCadenceStaffBand(ex, voiceId, { sectionIdx, yShift, bandTop, bandH
     const slotXStart = xStart + slotIdx * slotWidth;
     const slotXEnd = slotXStart + slotWidth;
     const cx = slotXStart + slotWidth / 2;
-    const posEval = ex.lastEval?.positions?.[globalPos] || null;
-    const slotErr = !showSolution && posEval && (voiceId === "lower" ? !posEval.lowerRes?.ok : !posEval.upperRes?.ok);
+    const slotStatus = getCadenceDictationFieldStatus(ex, globalPos, voiceId);
+    const slotErr = slotStatus === "wrong";
 
     if (isPlayingSlot || isSel || slotErr) {
       const colCls = isPlayingSlot
@@ -1159,6 +1205,8 @@ function buildCadenceStaffBand(ex, voiceId, { sectionIdx, yShift, bandTop, bandH
         interactive: true
       }).replace(/data-melody-event="0"/g, `data-cd-slot="${slotIdx}"`);
     }
+
+    eventsSvg += buildEntryStatusMarkSVG(slotStatus, slotXEnd - 14, 57, 9);
 
     if (showBeatLabels) {
       const symKey = showSolution ? ex.degrees[globalPos] : ex.draftSymbols[globalPos];
@@ -1269,7 +1317,7 @@ function cadenceDictationStaffDescription(ex) {
     const items = resolved.map((ev, s) => {
       const p = secStart + s + 1;
       if (ev.kind === "empty" || !ev.note) return tf("Pos. {p} leer", "Pos. {p} empty", { p });
-      return `${p}: ${ev.note.displayName}`;
+      return formatEntryStatusLabel(`${p}: ${ev.note.displayName}`, getCadenceDictationFieldStatus(ex, p - 1, vid));
     });
     parts.push(`${getCadenceDictationFieldName(vid)}: ${items.join(", ")}`);
   }
@@ -1369,7 +1417,7 @@ function renderCadenceDictationStage(ex) {
       : metaSub;
     if (main) main.textContent = activeErr.label;
     if (desc) desc.textContent = ex.errorItems.length > 1
-      ? tf("Noch {n} Felder prüfen – richtige Positionen bleiben erhalten.", "Check {n} fields — correct positions stay intact.", { n: ex.errorItems.length })
+      ? getCadenceDictationErrorCountText(ex)
       : tr("Korrigiere das markierte Feld – alles Übrige stimmt.", "Adjust the highlighted field — everything else is right.");
     renderStageStreakUI();
     return;
@@ -1430,15 +1478,17 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
         const from = secIdx * ex.sectionSize + 1;
         const to = Math.min(ex.length, from + ex.sectionSize - 1);
         const active = secIdx === ex.activeSection;
-        const hasErr = !showSolution && ex.wrongSections.includes(secIdx);
-        const complete = !hasErr && isCadenceSectionComplete(ex, secIdx);
+        const status = getCadenceDictationSectionStatus(ex, secIdx);
+        const complete = status !== "wrong" && isCadenceSectionComplete(ex, secIdx);
         const isPlaying = ex.playingSection === secIdx;
         const cls = [
           "cd-segment-btn", "cd-section-btn",
           complete ? "is-complete" : "",
           isPlaying ? "is-playing" : ""
-        ].filter(Boolean).join(" ");
-        return `<button type="button" class="${cls}" data-cd-section="${secIdx}" aria-pressed="${active}"${hasErr ? ' aria-invalid="true"' : ""} aria-label="${escapeHtml(tf("Abschnitt {s}: Akkorde {a} bis {b}", "Section {s}: chords {a} to {b}", { s: secIdx + 1, a: from, b: to }))}"><span dir="ltr">${from}–${to}</span></button>`;
+        ].filter(Boolean).join(" ") + getEntryStatusClass(status);
+        const label = formatEntryStatusLabel(
+          tf("Abschnitt {s}: Akkorde {a} bis {b}", "Section {s}: chords {a} to {b}", { s: secIdx + 1, a: from, b: to }), status);
+        return `<button type="button" class="${cls}" data-cd-section="${secIdx}" aria-pressed="${active}" aria-label="${escapeHtml(label)}"><span dir="ltr">${from}–${to}</span></button>`;
       }).join("");
       sectionBarHtml = `<div class="cd-segment-tray cd-section-bar" role="group" aria-label="${escapeHtml(tr("Abschnitte", "Sections"))}">${secBtns}</div>`;
     }
@@ -1454,35 +1504,33 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
         const isPlaying = ex.playingStep === pos;
         const shownKey = showSolution ? ex.degrees[pos] : ex.draftSymbols[pos];
         const symText = shownKey ? formatCadenceDictationSymbol(shownKey) : "?";
-        const posEval = ex.lastEval?.positions?.[pos] || null;
-        const symErr = !showSolution && posEval && !posEval.symbolRes.ok;
-        const symPartial = symErr && posEval.symbolRes.chordOk;
-        const symOk = showSolution || (posEval && posEval.symbolRes.ok);
+        const posStatus = getCadenceDictationPosStatus(ex, pos);
+        const symStatus = getCadenceDictationFieldStatus(ex, pos, "symbol");
+        const symErr = symStatus === "wrong";
+        const symPartial = symErr && ex.lastEval.positions[pos].symbolRes.chordOk;
         const lowFilled = ex.requiredVoices.includes("lower") && getCadenceDictationDraftEvent(ex, "lower", pos)?.kind === "note";
         const upFilled = ex.requiredVoices.includes("upper") && getCadenceDictationDraftEvent(ex, "upper", pos)?.kind === "note";
-        const lowErr = !showSolution && posEval && ex.requiredVoices.includes("lower") && !posEval.lowerRes.ok;
-        const upErr = !showSolution && posEval && ex.requiredVoices.includes("upper") && !posEval.upperRes.ok;
-        const hasAnyErr = symErr || lowErr || upErr;
+        const lowStatus = getCadenceDictationFieldStatus(ex, pos, "lower");
+        const upStatus = getCadenceDictationFieldStatus(ex, pos, "upper");
         const cls = [
           "cd-pos-card",
           isSelected ? "is-selected" : "",
           isPlaying ? "is-playing" : "",
-          hasAnyErr ? "is-wrong" : (showSolution || (posEval && posEval.ok) ? "is-correct" : "")
-        ].filter(Boolean).join(" ");
+          showSolution ? "is-correct" : ""
+        ].filter(Boolean).join(" ") + getEntryStatusClass(posStatus);
 
         // Ruhige kleine Statuspunkte (ohne Buchstaben-Kreise) ab Stufe 3
         const dots = [];
         if (!showSolution && ex.requiredVoices.length) {
-          dots.push(`<span class="cd-dot${symErr ? (symPartial ? " is-warn" : " is-err") : (shownKey ? (symOk ? " is-ok" : " is-filled") : "")}"></span>`);
+          dots.push(`<span class="cd-dot${symErr ? (symPartial ? " is-warn" : " is-err") : (shownKey ? (symStatus === "correct" ? " is-ok" : " is-filled") : "")}"></span>`);
           if (ex.requiredVoices.includes("lower")) {
-            dots.push(`<span class="cd-dot${lowErr ? " is-err" : (lowFilled ? (posEval?.lowerRes?.ok ? " is-ok" : " is-filled") : "")}"></span>`);
+            dots.push(`<span class="cd-dot${lowStatus === "wrong" ? " is-err" : (lowFilled ? (lowStatus === "correct" ? " is-ok" : " is-filled") : "")}"></span>`);
           }
           if (ex.requiredVoices.includes("upper")) {
-            dots.push(`<span class="cd-dot${upErr ? " is-err" : (upFilled ? (posEval?.upperRes?.ok ? " is-ok" : " is-filled") : "")}"></span>`);
+            dots.push(`<span class="cd-dot${upStatus === "wrong" ? " is-err" : (upFilled ? (upStatus === "correct" ? " is-ok" : " is-filled") : "")}"></span>`);
           }
         }
-        const aria = tf("Akkord {p}: {sym}", "Chord {p}: {sym}", { p: pos + 1, sym: shownKey ? symText : tr("offen", "empty") });
-        posCards.push(`<button type="button" class="${cls}" data-cd-pos="${pos}" aria-pressed="${isSelected}"${hasAnyErr ? ' aria-invalid="true"' : ""} aria-label="${escapeHtml(aria)}">
+        posCards.push(`<button type="button" class="${cls}" data-cd-pos="${pos}" aria-pressed="${isSelected}" aria-label="${escapeHtml(getCadenceDictationPosLabel(ex, pos, shownKey))}">
           <span class="cd-pos-num">${pos + 1}</span>
           <span class="cd-pos-sym" dir="ltr">${escapeHtml(symText)}</span>
           ${dots.length ? `<span class="cd-pos-dots" aria-hidden="true">${dots.join("")}</span>` : ""}
@@ -1495,7 +1543,9 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
       ? `<div class="notation-staff-panel cd-staff-panel${ex.errorItems.length && !showSolution ? " is-wrong" : ""}${["correct", "redundant"].includes(ex.entryResult) ? " is-correct" : ""}">${buildCadenceDictationStaffSVG(ex)}</div>`
       : "";
 
+    const restoreFocus = rememberControlFocus(barsGrid, { fallback: ['[data-cd-pos][aria-pressed="true"]', "[data-entry-check]"] });
     barsGrid.innerHTML = `${mixCtaHtml}${sectionBarHtml}${cardsHtml}${staffHtml}`;
+    restoreFocus();
 
     barsGrid.querySelector("[data-cd-open-mixer]")?.addEventListener("click", () => {
       document.getElementById("openMixerBtn")?.click();
@@ -1592,6 +1642,7 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
 
   resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.classList.add("entry-grid", "cadence-dict-grid");
+  const restoreFocus = rememberControlFocus(btnGrid, { fallback: ['[data-cd-nav-pos][aria-pressed="true"]', "[data-entry-check]"] });
   btnGrid.innerHTML = "";
 
   if (!resolved) {
@@ -1606,7 +1657,11 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
     prevBtn.textContent = "‹";
     prevBtn.setAttribute("aria-label", tr("Vorheriger Akkord", "Previous chord"));
     prevBtn.disabled = ex.activePos <= 0;
-    prevBtn.addEventListener("click", () => selectCadenceDictationPosition(ex, Math.max(0, ex.activePos - 1)));
+    const stepPosition = dir => {
+      selectCadenceDictationPosition(ex, Math.max(0, Math.min(ex.length - 1, ex.activePos + dir)));
+      announceForScreenReader(getCadenceDictationPosLabel(ex, ex.activePos));
+    };
+    prevBtn.addEventListener("click", () => stepPosition(-1));
 
     const posTray = document.createElement("div");
     posTray.className = "cd-segment-tray cd-pos-nav-tray";
@@ -1617,16 +1672,14 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
     for (let pos = secStart; pos < secEnd; pos++) {
       const btn = document.createElement("button");
       btn.type = "button";
-      const posEval = ex.lastEval?.positions?.[pos] || null;
-      const hasErr = Boolean(posEval && !posEval.ok);
+      const status = getCadenceDictationPosStatus(ex, pos);
       const isFilled = Boolean(ex.draftSymbols[pos]) && ex.requiredVoices.every(v => getCadenceDictationDraftEvent(ex, v, pos)?.kind === "note");
-      btn.className = `cd-segment-btn cd-pos-nav-btn${isFilled && !hasErr ? " is-complete" : ""}`;
+      btn.className = `cd-segment-btn cd-pos-nav-btn${isFilled && status !== "wrong" ? " is-complete" : ""}${getEntryStatusClass(status)}`;
       btn.dataset.cdNavPos = String(pos);
       btn.setAttribute("aria-pressed", String(pos === ex.activePos));
-      if (hasErr) btn.setAttribute("aria-invalid", "true");
       const sym = ex.draftSymbols[pos] ? formatCadenceDictationSymbol(ex.draftSymbols[pos]) : "";
       btn.innerHTML = `<span class="cd-nav-num">${pos + 1}</span>${sym ? `<span class="cd-nav-sym" dir="ltr">${escapeHtml(sym)}</span>` : ""}`;
-      btn.setAttribute("aria-label", tf("Akkord {p}: {sym}", "Chord {p}: {sym}", { p: pos + 1, sym: sym || tr("offen", "empty") }));
+      btn.setAttribute("aria-label", getCadenceDictationPosLabel(ex, pos));
       btn.addEventListener("click", () => selectCadenceDictationPosition(ex, pos));
       posTray.appendChild(btn);
     }
@@ -1638,7 +1691,7 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
     nextBtn.textContent = "›";
     nextBtn.setAttribute("aria-label", tr("Nächster Akkord", "Next chord"));
     nextBtn.disabled = ex.activePos >= ex.length - 1;
-    nextBtn.addEventListener("click", () => selectCadenceDictationPosition(ex, Math.min(ex.length - 1, ex.activePos + 1)));
+    nextBtn.addEventListener("click", () => stepPosition(1));
 
     navRow.appendChild(prevBtn);
     navRow.appendChild(posTray);
@@ -1658,12 +1711,12 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
       fields.forEach(fid => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "cd-segment-btn cd-field-btn";
+        const status = getCadenceDictationFieldStatus(ex, ex.activePos, fid);
+        btn.className = "cd-segment-btn cd-field-btn" + getEntryStatusClass(status);
         btn.dataset.cdField = fid;
         btn.setAttribute("aria-pressed", String(ex.activeField === fid));
-        const hasErr = ex.errorItems.some(e => e.pos === ex.activePos && e.field === fid);
-        if (hasErr) btn.setAttribute("aria-invalid", "true");
         btn.textContent = getCadenceDictationFieldName(fid);
+        if (status) btn.setAttribute("aria-label", formatEntryStatusLabel(btn.textContent, status));
         btn.addEventListener("click", () => selectCadenceDictationField(ex, fid));
         fieldGroup.appendChild(btn);
       });
@@ -1851,7 +1904,8 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
       footer.appendChild(helpBtn);
     }
 
-    if (ex.errorItems.length > 1) {
+    // Auch der letzte Fehler braucht den Knopf, solange er an einer anderen Stelle steht
+    if (ex.errorItems.length > 1 || ex.errorItems.some(e => e.pos !== ex.activePos || e.field !== ex.activeField)) {
       const jumpBtn = document.createElement("button");
       jumpBtn.type = "button";
       jumpBtn.className = "cd-soft-btn cd-error-jump-btn";
@@ -1878,26 +1932,27 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
   footer.appendChild(checkBtn);
   btnGrid.appendChild(footer);
 
-  // Tastaturbedienung
-  const onKeyDown = ev => {
-    if (resolved) return;
-    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
-      ev.preventDefault();
-      const dir = ev.key === "ArrowRight" ? 1 : -1;
-      selectCadenceDictationPosition(ex, (ex.activePos + dir + ex.length) % ex.length);
-    } else if ((ev.key === "ArrowUp" || ev.key === "ArrowDown") && ex.requiredVoices.includes(ex.activeField)) {
-      ev.preventDefault();
-      nudgeCadenceDictationPitch(ex, ev.key === "ArrowUp" ? 1 : -1);
-    } else if ((ev.key === "Backspace" || ev.key === "Delete")) {
-      ev.preventDefault();
-      if (ex.activeField === "symbol") clearCadenceDictationSymbol(ex, ex.activePos);
-      else clearCadenceDictationPitch(ex);
-    } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") {
-      ev.preventDefault();
-      undoCadenceDictationEdit(ex);
-    }
-  };
-  btnGrid.onkeydown = onKeyDown;
+  // Tastaturbedienung (an den Zeilen, nicht am gemeinsamen Raster: Dort bliebe sie nach einem Moduswechsel hängen)
+  if (!resolved) {
+    const onKeyDown = createEntryKeyHandler({
+      step: (dir, target) => {
+        selectCadenceDictationPosition(ex, (ex.activePos + dir + ex.length) % ex.length);
+        if (target?.dataset?.cdNavPos != null) {
+          btnGrid.querySelector(`[data-cd-nav-pos="${ex.activePos}"]`)?.focus({ preventScroll: true });
+        } else {
+          announceForScreenReader(getCadenceDictationPosLabel(ex, ex.activePos));
+        }
+      },
+      nudge: dir => nudgeCadenceDictationPitch(ex, dir),
+      remove: () => {
+        if (ex.activeField === "symbol") clearCadenceDictationSymbol(ex, ex.activePos);
+        else clearCadenceDictationPitch(ex);
+      },
+      undo: () => undoCadenceDictationEdit(ex)
+    });
+    Array.from(btnGrid.children || []).forEach(row => row.addEventListener("keydown", onKeyDown));
+  }
+  restoreFocus();
 }
 
 function syncCadenceDictationUI(ex = state.currentExercise) {

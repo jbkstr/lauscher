@@ -70,6 +70,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/notation.js": "i18n/phrases-exercises.js",
     "js/notation-terms.js": "i18n/phrases-exercises.js",
     "js/notation-intervals.js": "i18n/phrases-exercises.js",
+    "js/entry-editor.js": "i18n/phrases-exercises.js",
     "js/notation-entry.js": "i18n/phrases-exercises.js",
     "js/notation-melody-entry.js": "i18n/phrases-exercises.js",
     "js/notation-rhythm-entry.js": "i18n/phrases-exercises.js",
