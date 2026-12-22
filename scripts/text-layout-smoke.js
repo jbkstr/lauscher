@@ -364,6 +364,22 @@
       });
     });
 
+    // Hinweis auf die Kopie eines beschädigten Profils (nur als Datei zu sichern bzw. wieder lesbar), ohne Speicherzugriff
+    for (const [label, copy] of [["save", "{\"name\":\"Mira\","], ["restore", JSON.stringify({ name: "Mira", role: "student" })]]) {
+      screens.push({ id: `space-profile-rescue:${label}`, group: "account",
+        async open() {
+          this._readCopy = w.getProfileRescueCopy;
+          w.getProfileRescueCopy = () => copy;
+          w.switchView("space");
+          d.getElementById("spaceProfileRescue")?.scrollIntoView({ block: "center" });
+          return shellRoots(d);
+        },
+        cleanup() {
+          if (this._readCopy) w.getProfileRescueCopy = this._readCopy;
+          w.renderProfileRescueHint();
+        } });
+    }
+
     modal("settings", "settings", "settingsBackdrop", () => w.openSettingsModal());
     [...new Set([...d.querySelectorAll("[data-settings-sub-open]")].map((el) => el.dataset.settingsSubOpen))]
       .filter(Boolean)

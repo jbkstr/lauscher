@@ -74,7 +74,7 @@ function markTutorialGroupSeen(groupId) {
   const list = Array.isArray(state.profile.seenTutorials) ? [...state.profile.seenTutorials] : [];
   if (!list.includes(groupId)) {
     list.push(groupId);
-    state.profile.seenTutorials = list.slice(0, 32);
+    state.profile.seenTutorials = list.slice(-SEEN_TUTORIALS_MAX);
     saveUserProfile(state.profile);
   }
 }

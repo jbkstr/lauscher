@@ -1317,10 +1317,8 @@ function finishTwoVoiceDictation(ex, skip = false) {
   }
 
   syncTwoVoiceUI(ex);
-  const withAudio = !skip && shouldPlayCorrectAnswerAudio();
-  if (withAudio) {
-    playTwoVoicePassage(ex, { mode: "full" });
-  }
+  const withAudio = !skip && shouldPlayCorrectAnswerAudio()
+    && playTwoVoicePassage(ex, { mode: "full", asSolution: true }) === "playing";
   document.querySelector("[data-entry-check]")?.focus({ preventScroll: true });
   announceForScreenReader(
     skip
@@ -1393,7 +1391,7 @@ function handleTwoVoicePlaybackStatus(ex, status, modeLabel) {
   }
 }
 
-function playTwoVoicePassage(ex = state.currentExercise, { mode = "full", barIndex = null, asHelp = false } = {}) {
+function playTwoVoicePassage(ex = state.currentExercise, { mode = "full", barIndex = null, asHelp = false, asSolution = false } = {}) {
   if (!ex || !ex.isTwoVoiceDictation) return "invalid";
   const voiceIds = mode === "upper" ? ["upper"] : (mode === "lower" ? ["lower"] : null);
   if (asHelp && !ex.entryResult) {
@@ -1417,6 +1415,8 @@ function playTwoVoicePassage(ex = state.currentExercise, { mode = "full", barInd
       }
     }
   });
+  // Kann die Lösung nicht klingen (stumm, nur Bass), bleibt der Erfolg auf der Bühne statt eines Mixer-Hinweises
+  if (asSolution && status !== "playing") return status;
   handleTwoVoicePlaybackStatus(ex, status, mode);
   return status;
 }

@@ -12,6 +12,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - Fixed overlapping buttons below the staff in Jazz Phrases on narrow phones: the "Isolate melody" button no longer covers the bar buttons, and the buttons shown after solving stay within the row.
+- Singing exercises now also close the microphone when a round is cancelled while listening or while the microphone is starting (45 seconds without a new round), and immediately on every platform when the tab or app goes to the background.
+- Two-Voice Dictation and Chord Progression Dictation now confirm a correct answer even when the sound is muted, instead of showing a mixer warning. "Auto-advance" continues as usual.
+- Exercise introductions no longer start again after many different exercises have been tried: Lauscher now remembers all of them instead of the first 32.
+- Homework links now apply the "Melodic + harmonic" interval option that the start card already showed. Links use the same start path as saved exercises and practice mixes.
+- A damaged stored profile is no longer replaced by an empty one. Everything still readable is kept, and the original stays on the device as a copy that can be saved, restored or deleted under Account.
 
 ## 0.58.0-beta (Build 77) – 2026-12-21
 

@@ -96,11 +96,14 @@ function createClock(RealDate = Date, start = DEFAULT_CLOCK_START) {
   return clock;
 }
 
+// Kennungen wie im Browser über alle Tests eindeutig: Bliebe eine im App-Zustand stehen, würde ihr clearTimeout sonst
+// im nächsten Test einen fremden Timer löschen
+let fakeTimerSeq = 0;
+
 function createFakeTimers(clock) {
-  let seq = 0;
   const queue = new Map();
   const add = (fn, ms, args, interval) => {
-    const id = ++seq;
+    const id = ++fakeTimerSeq;
     const delay = Math.max(0, Number(ms) || 0);
     queue.set(id, { id, at: clock.now() + delay, fn, args, interval: interval ? Math.max(1, delay) : 0 });
     return id;

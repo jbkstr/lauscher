@@ -501,6 +501,8 @@ document.addEventListener("DOMContentLoaded", () => {
     shareProfileBackup();
   });
   document.getElementById("importProfileBtn")?.addEventListener("click", openProfileBackupFilePicker);
+  document.getElementById("profileRescueMainBtn")?.addEventListener("click", useProfileRescueCopy);
+  document.getElementById("profileRescueDeleteBtn")?.addEventListener("click", deleteProfileRescueCopy);
   document.getElementById("importProfileFile")?.addEventListener("change", (e) => {
     const file = e.target?.files?.[0];
     // Zurücksetzen, damit dieselbe Datei erneut gewählt werden kann (die File-Referenz bleibt gültig)
@@ -1541,6 +1543,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   initStartupSplash();
+  showProfileRescueNotice();
   if (typeof setWebAudioSessionType === "function") {
     setWebAudioSessionType("playback");
   }
@@ -1592,6 +1595,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
     } else if (document.visibilityState === "hidden") {
       interruptHearingComparison();
+      // Mikrofon der Singübungen überall schließen (der Tuner stoppt in js/tuner.js selbst)
+      closeSingMatchMicUnattended();
       if (typeof onMidiAppBackground === "function") onMidiAppBackground();
       if (isIOSLikeDevice() && !window.Capacitor?.isNativePlatform?.()) {
         // iOS-Safari/Home-Bildschirm-App: WebAudio wird im Hintergrund unterbrochen → Sitzungen sauber stoppen
