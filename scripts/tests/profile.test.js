@@ -38,13 +38,13 @@ module.exports = (t) => {
 
   t.suite("profile");
 
-  t.test("Migrationskette: jede Startversion endet bei Schema 17, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
+  t.test("Migrationskette: jede Startversion endet bei Schema 18, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const target = getLex("PROFILE_SCHEMA_VERSION");
-    assert.strictEqual(target, 17, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
+    assert.strictEqual(target, 18, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
     const today = sb.getLevelStatsDay();
     const problems = [];
-    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]) {
+    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]) {
       const label = `Start ${JSON.stringify(start)}`;
       const raw = legacyProfile(start, today);
       const before = plain(raw);
@@ -83,6 +83,11 @@ module.exports = (t) => {
       assert.equal(progress.jazzPhraseLevel, v < 16 ? 1 : undefined);
       for (const key of ["auralPulseLevel", "auralFeatureLevel", "auralCadenceLevel", "singVoiceDifficulty"]) {
         assert.equal(progress[key], v < 17 ? 1 : undefined);
+      }
+      // Schritt 17→18: „Klang-Meister“ bleibt, wer ihn für 1.000 Aufgaben schon hat
+      for (const [unlockedAt, kept] of [[1700000000000, ["title-grandmaster"]], [0, undefined]]) {
+        const { achievements } = sb.migrateUserProfileSchema({ schemaVersion: start, achievements: { unlocked: { "solved-1000": unlockedAt } } });
+        assert.deepEqual(achievements.keptTitles && [...achievements.keptTitles], v < 18 ? kept : undefined);
       }
       assert.equal(progress.cadenceDictationLevel, v < 11 ? 1 : undefined);
       for (const key of ["phraseErrorLevel", "phraseFeatureLevel"]) assert.equal(progress[key], v < 8 ? 1 : undefined);

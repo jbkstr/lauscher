@@ -2227,7 +2227,8 @@ function sanitizeDroneMix(raw) {
 // 15 = zweites Hörvergleich-Thema (kleine/große Terz) in profile.hearingComparisons.
 // 16 = eigene Stufe für Jazzphrasen.
 // 17 = drei Hörübungen und Stimmen nachsingen.
-const PROFILE_SCHEMA_VERSION = 17;
+// 18 = Titel „Klang-Meister“ gibt es für sichere Stufen statt für 1.000 Aufgaben (achievements.keptTitles).
+const PROFILE_SCHEMA_VERSION = 18;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2385,6 +2386,13 @@ function migrateUserProfileSchema(raw, options = {}) {
       };
     }
     version = 17;
+  }
+  if (version < 18) {
+    // Wer „Klang-Meister“ für 1.000 gelöste Aufgaben schon hat, behält ihn
+    if (Number(out.achievements?.unlocked?.["solved-1000"]) > 0) {
+      out.achievements = { ...out.achievements, keptTitles: ["title-grandmaster"] };
+    }
+    version = 18;
   }
   out.schemaVersion = version;
   return out;

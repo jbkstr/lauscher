@@ -321,7 +321,17 @@ const LAUSCHER_ICON_PATHS = (() => {
       `<path d="M6.2 9.4H13.3" stroke-width="1.4" opacity=".65"/>` +
       `<path d="M19.2 7.5V20M17.2 20H21.2" stroke-width="1.7"/><circle cx="19.2" cy="5.4" r="1.8"/>`,
     "inst-choir-ensemble": `<circle cx="6.2" cy="8.5" r="2.1"/><circle cx="12" cy="6.2" r="2.4"/><circle cx="17.8" cy="8.5" r="2.1"/>` +
-      `<path d="M3.2 19.5A8.8 6.2 0 0 1 20.8 19.5"/><path d="M8.5 15.2Q12 13.2 15.5 15.2" stroke-width="1.3" opacity=".6"/>`
+      `<path d="M3.2 19.5A8.8 6.2 0 0 1 20.8 19.5"/><path d="M8.5 15.2Q12 13.2 15.5 15.2" stroke-width="1.3" opacity=".6"/>`,
+
+    // Können-Meilensteine: erste sichere Stufe, fünf Stufen, fünf Bereiche, nach 90 Tagen noch sicher
+    "goal-mastered": `<circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.4L11 15.1L15.9 9.4"/>`,
+    "goal-foundation": `<rect x="8" y="4.2" width="8" height="5" rx="1.2"/><rect x="3.6" y="9.2" width="8.4" height="5" rx="1.2"/>` +
+      `<rect x="12" y="9.2" width="8.4" height="5" rx="1.2"/><rect x="3.6" y="14.2" width="16.8" height="5.4" rx="1.2"/>`,
+    "goal-areas": dot(12, 12, 2.6) + [0, 1, 2, 3, 4].map(i => {
+      const a = (i * 72 - 90) * Math.PI / 180;
+      return `<circle cx="${f(12 + 7.6 * Math.cos(a))}" cy="${f(12.4 + 7.6 * Math.sin(a))}" r="2.2"/>`;
+    }).join(""),
+    "goal-lasting": `<circle cx="12" cy="5.4" r="2.2"/><path d="M12 7.6V20.4M8.4 11H15.6M4.2 13.4C4.6 17.8 7.8 20.4 12 20.4C16.2 20.4 19.4 17.8 19.8 13.4"/>`
   };
   p["type-down"] = flip(p["type-up"]);
   p["type-arp-down"] = flip(p["type-arp-up"]);
