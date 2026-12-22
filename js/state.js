@@ -1277,6 +1277,10 @@ function syncAnswerSoundToggleUI() {
       ? tr("Notenton: An", "Note Audio: On")
       : tr("Notenton: Aus", "Note Audio: Off");
   }
+  // Derselbe Schalter in den Einstellungen gilt auch für die klingende Antwort (js/musical-moments.js)
+  document.querySelectorAll("[data-answer-sound-switch]").forEach(sw => {
+    sw.setAttribute?.("aria-checked", String(enabled));
+  });
 }
 
 function setPlayCorrectAnswerAudioPreference(nextEnabled) {
@@ -1668,18 +1672,23 @@ const MINOR_KEY_NAMES_INTL = {
   "Ab": "G#-Moll", "A": "A-Moll", "E": "E-Moll", "B": "B-Moll", "F#": "F#-Moll", "Db": "C#-Moll"
 };
 
+/** Urdu/Arabisch: Note samt Vorzeichen als links-nach-rechts isolieren, sonst steht dort „♯F“ statt „F♯“. */
+function isolateKeyNameNote(name) {
+  return ["ur", "ar"].includes(getAppLanguage()) ? name.replace(/^[A-G][♯♭]/, note => `\u2066${note}\u2069`) : name;
+}
+
 function getKeyDisplayName(keyCode, tonality = "major") {
   if (tonality === "minor") {
     if (typeof getLocalizedTableEntry === "function") {
       const localized = getLocalizedTableEntry("minorKeyNames", keyCode);
-      if (localized) return localized;
+      if (localized) return isolateKeyNameNote(localized);
     }
     const useIntlMinor = typeof state !== "undefined" && state?.profile?.notation === "intl";
     return (useIntlMinor ? MINOR_KEY_NAMES_INTL[keyCode] : MINOR_KEY_NAMES_DE[keyCode]) || `${keyCode}-Moll`;
   }
   if (typeof getLocalizedKeyName === "function") {
     const localized = getLocalizedKeyName(keyCode);
-    if (localized) return localized;
+    if (localized) return isolateKeyNameNote(localized);
   }
   const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
   if (useIntl) {

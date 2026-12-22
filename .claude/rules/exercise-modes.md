@@ -14,6 +14,7 @@ paths:
   - "js/tutorial.js"
   - "js/tutorial-recipes.js"
   - "js/interval-help.js"
+  - "js/musical-moments.js"
   - "js/sing-match.js"
   - "js/midi-play.js"
   - "js/soundstage.js"
@@ -30,7 +31,7 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - Jeder Modus steht genau einmal in der Registry mit `category`, `kind` (`mix` / Sing- / MIDI-Übung), `levelSettingKey`, `practiceNodeLevelKey`, `levels`, `supportsBpm`, `explorerMaxLevel` (`null` = im Entdecker-Modus ausgeblendet) und `dailyRoundLevels` (`null` = nicht in der Tagesrunde).
 - Daraus abgeleitet: `MIX_MODE_CATALOG`, `SING_MATCH_MODE_CATALOG`, `MIDI_PLAY_MODE_CATALOG`, `MODE_CATEGORY_MAP`, `PRACTICE_LEVEL_KEYS`, `PRACTICE_NODE_LEVEL_SETTING`, `EXPLORER_MODE_POLICY.maxLevelsByMode` und `DAILY_ROUND_MODE_LEVELS`. Ein Logik-Test prüft die Registry gegen alle abgeleiteten Kataloge. Die Registry ist eingefroren – Schreibzugriffe werfen (`"use strict"`).
 - Stufe & BPM-Fähigkeit nie per eigener `if (mode === …)`-Kette ermitteln, sondern über `getExerciseModeCurrentLevel(mode, settings)`, `getExerciseModeLevelSettingKey` und `doesExerciseModeSupportBpm`.
-- **Entkoppelte Modus-Hooks (`registerExerciseMode(modeOrModes, handlers)`, js/catalogs.js):** Neue (und ausgelagerte) Übungsmodi registrieren ihre Verhaltens-Hooks direkt in ihrer eigenen Datei `js/<modus>.js` statt über `generators.js`, `playback.js`, `exercises.js`, `exercise-stage.js`, `practice-insights.js`, `tutorial.js` & `tutorial-recipes.js` verstreut zu werden. Erlaubte Hooks (`EXERCISE_MODE_HOOK_NAMES`): `generate`, `play`, `playCompare`, `render`, `renderAnswer`, `evaluate`, `referenceButtonLabel`, `focusScope`, `tutorialGroup`, `tutorialRecipe`, `streakScope`, `refreshLabels`, `usesMinorKeySignature`, `levelLabel`. Unbekannte Modi oder Hook-Namen werfen sofort beim Laden. Vorbilder: `js/intonation.js`, `js/soundstage.js`, `js/modulation.js`, `js/phrase-listening.js`. Prüfungs-Auswertung in `js/exam.js` nur bei eigener Antwort-UI; Texte per DE+EN-first (`scripts/i18n-batch.py`), Layout per Smoke-Test.
+- **Entkoppelte Modus-Hooks (`registerExerciseMode(modeOrModes, handlers)`, js/catalogs.js):** Neue (und ausgelagerte) Übungsmodi registrieren ihre Verhaltens-Hooks direkt in ihrer eigenen Datei `js/<modus>.js` statt über `generators.js`, `playback.js`, `exercises.js`, `exercise-stage.js`, `practice-insights.js`, `tutorial.js` & `tutorial-recipes.js` verstreut zu werden. Erlaubte Hooks (`EXERCISE_MODE_HOOK_NAMES`): `generate`, `play`, `playCompare`, `successEcho`, `render`, `renderAnswer`, `evaluate`, `referenceButtonLabel`, `focusScope`, `tutorialGroup`, `tutorialRecipe`, `streakScope`, `refreshLabels`, `usesMinorKeySignature`, `levelLabel`. Unbekannte Modi oder Hook-Namen werfen sofort beim Laden. Vorbilder: `js/intonation.js`, `js/soundstage.js`, `js/modulation.js`, `js/phrase-listening.js`. Prüfungs-Auswertung in `js/exam.js` nur bei eigener Antwort-UI; Texte per DE+EN-first (`scripts/i18n-batch.py`), Layout per Smoke-Test.
 
 ## Wiederholen von Fehlern (js/generators.js, oben)
 
@@ -39,6 +40,15 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - Beides nur beim Üben, nie in Prüfungen und nicht im Nur-Hören-Modus.
 - Neue Übungen mit festem Antwort-Pool: `reviewScope`/`reviewKey` am Aufgabenobjekt setzen, Ziel über `pickTargetKeyWithSessionReview` (oder `pickSessionReviewKey` + `filterCoolingSessionReviewKeys` + `pickWeightedReviewItem`) wählen und die Antwort per `noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey)` melden.
 - **„Gerade knifflig“ & Vergleichs-Drill** (js/practice-insights.js): aus `profile.reviewConfusions` (`getTrickySpots`, Startseite `#homeTrickyHint`); der Drill (`state.focusDrill`) greift über `pickFocusDrillKey` in `pickSessionReviewKey` und endet nach `FOCUS_DRILL_TASKS` gelösten Aufgaben.
+
+## Klingende Antwort (js/musical-moments.js)
+
+- Nach einer richtigen Antwort klingen die Töne der Aufgabe kurz nach und kommen in einem Akkord an, in dem sie zu Hause sind. Übungen liefern das über den Hook `successEcho(ex, { fullness, pick })` → `{ events: [{ at, dur, notes (MIDI), velocity, staccato? }], caption }`; ohne Hook bleibt es still. Bisher nur die vier Intervall-Übungen (Ablauf in `handleDefaultAnswer`).
+- **Abwechslung:** `pick(itemKey, contexts)` → `{ style, context }` wählt Umgebung und Spielweise, Standard ist `pickSuccessEchoScene`: Jede der sechs Spielweisen (`ECHO_STYLES`) pausiert drei Antworten, zuerst kommt die, die für diese Aufgabe am seltensten dran war. Weitere Übungen geben ihre eigenen Umgebungen hinein. Tests legen die Wahl über `pick` fest.
+- **Zwei Zuhause je Intervall** (`INTERVAL_ECHO_HOMES`): eines in Dur, eines in Moll, das vertraute steht vorn. Das zweite kommt erst dazu, wenn das Intervall rund fünfmal gelöst ist (`INTERVAL_FAMILIAR_COUNT`, geschätzt aus `profile.levelStats` aller vier Übungen, ohne eigenes Profilfeld) und sich seine Tonart nennen lässt.
+- Nie in Prüfungen, im Hörvergleich und im Nur-Hören-Modus. Keine Wertung, nichts wird gespeichert, jede richtige Antwort klingt (nur Spielweise und Tonart wechseln). Schalter ist `playCorrectAnswerAudio`: „Klang bei richtiger Antwort“ in den Einstellungen und „Notenton“ beim Notenlesen. Aus oder stumm heißt: Wartezeit wie ohne Klang.
+- Nach dem Ausklingen bleibt es rund 0,4 bis 0,6 s still, erst dann kommt die nächste Aufgabe (`ECHO_TAIL_MS`, mit viel Hall `ECHO_ROOM_TAIL_MS`; ohne diese Pause wirkte der Übergang gehetzt). Sie kommt 1,1 s später als ohne Klang, mit viel Hall 1,5 s. Tipp auf Bühne, Kachel oder „Weiter“ überspringt (`skipSuccessEcho`). Die Sitzung hängt nur an `audioEngine.playbackId`, jedes `stopPlayback()` beendet sie mit.
+- Tonsatz: Anschlag zwischen 0,41 und 0,94 (sonst lädt das Klavier eine weitere Anschlagsstufe), Bass mindestens eine Quinte unter dem tiefsten Klangton, kein Ton schlägt zweimal dicht hintereinander an. Die Suite `musical-moments` zählt alle Fälle durch. Die Tonart steht nur im Text, wenn beide Töne so geschrieben sind, wie sie dort heißen (`getIntervalEchoKeyName`: Stufe und Vorzeichen, F–Ges ist Ges-Dur, F–Fis nicht Fis-Dur).
 
 ## Entdecker-Modus (js/explorer.js)
 

@@ -552,6 +552,7 @@ const EXERCISE_MODE_HOOK_NAMES = Object.freeze([
   "generate",
   "play",
   "playCompare",
+  "successEcho",
   "render",
   "renderAnswer",
   "evaluate",

@@ -6,11 +6,15 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Added an "Enharmonics" knowledge article in all ten languages on note spelling, listening examples with one key in two contexts, enharmonic keys and the difference in just intonation.
+- Correct answers in the four interval exercises now ring on: both notes sound once more and settle into the chord they belong to, with its key named on the stage, a little fuller from three correct answers in a row. Six ways of playing it take turns, and once an interval is familiar it also rings on in a second key, such as C–E in C major or A minor. The next task follows after a moment of silence, about a second later than before; tapping the stage, the answer or "Next" continues at once. Exams and Listen Only are unchanged. The new "Sound on correct answers" switch in the settings also controls the note sound in note reading.
 
 **Improved**
 - Replaced the system select in the "Reset progress" window with the app's own dropdown for choosing a single level, including keyboard control; Escape and Back close the open list first.
+- Two-line texts on the exercise stage now break evenly instead of leaving a single word on the last line.
 
 **Fixed**
+- Fixed exercises getting stuck when the correct answer was given while the sound of the task was still loading.
+- Fixed key names in Arabic and Urdu showing the sharp or flat on the wrong side of the note letter.
 - Fixed overlapping buttons below the staff in Jazz Phrases on narrow phones: the "Isolate melody" button no longer covers the bar buttons, and the buttons shown after solving stay within the row.
 
 ## 0.58.0-beta (Build 77) – 2026-12-21

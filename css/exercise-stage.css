@@ -450,6 +450,7 @@
   max-width: 100%;
   padding-inline: 2.45rem;
   box-sizing: border-box;
+  text-wrap: balance; /* kein einzelnes Wort in der letzten Zeile */
 }
 
 /* Frage und Hinweis vollständig umbrechen, damit die Höhenmessung alle Zeilen berücksichtigt. */

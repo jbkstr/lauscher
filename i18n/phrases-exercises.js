@@ -19284,5 +19284,25 @@ registerColocatedPhrases({
     ur: "پیش رفت بحال ہو گئی۔",
     tr: "İlerleme geri yüklendi.",
     ar: "تمت استعادة التقدّم."
+  },
+  "{label} • führt nach {key}": {
+    fr: "{label} • se résout en {key}",
+    es: "{label} • resuelve en {key}",
+    it: "{label} • risolve in {key}",
+    pl: "{label} • prowadzi do {key}",
+    uk: "{label} • веде в {key}",
+    ur: "{label} • {key} میں حل ہوتا ہے",
+    tr: "{label} • {key}e çözülür",
+    ar: "{label} • يُحَلّ إلى {key}"
+  },
+  "{label} • hier in {key}": {
+    fr: "{label} • ici en {key}",
+    es: "{label} • aquí en {key}",
+    it: "{label} • qui in {key}",
+    pl: "{label} • tu w {key}",
+    uk: "{label} • тут: {key}",
+    ur: "{label} • یہاں {key} میں",
+    tr: "{label} • burada {key}de",
+    ar: "{label} • هنا في {key}"
   }
 });

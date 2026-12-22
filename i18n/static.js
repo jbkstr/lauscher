@@ -6208,6 +6208,30 @@ registerColocatedStatic({
     tr: "Doğru yanıtın ardından bir sonraki görevi otomatik olarak çalar.",
     ar: "يشغّل التمرين التالي تلقائيًا بعد كل إجابة صحيحة."
   },
+  "settings.answerSoundShort": {
+    de: "Klang bei richtiger Antwort",
+    en: "Sound on correct answers",
+    fr: "Son après une bonne réponse",
+    es: "Sonido al acertar",
+    it: "Suono a ogni risposta corretta",
+    pl: "Dźwięk po poprawnej odpowiedzi",
+    uk: "Звук після правильної відповіді",
+    ur: "صحیح جواب پر آواز",
+    tr: "Doğru yanıtta ses",
+    ar: "صوت عند الإجابة الصحيحة"
+  },
+  "settings.answerSoundHint": {
+    de: "Intervalle klingen in ihrem Akkord nach, beim Notenlesen ertönt die Note.",
+    en: "Intervals ring on in their chord; in note reading you hear the note.",
+    fr: "Les intervalles résonnent dans leur accord ; en lecture de notes, on entend la note.",
+    es: "Los intervalos siguen sonando en su acorde; al leer notas, suena la nota.",
+    it: "Gli intervalli risuonano nel loro accordo; nella lettura delle note si sente la nota.",
+    pl: "Interwały wybrzmiewają w swoim akordzie, a podczas czytania nut słychać dźwięk nuty.",
+    uk: "Інтервали відлунюють у своєму акорді, а під час читання нот звучить нота.",
+    ur: "انٹرولز اپنے کارڈ میں گونجتے ہیں، اور نوٹ پڑھتے وقت نوٹ سنائی دیتا ہے۔",
+    tr: "Aralıklar kendi akorları içinde tınlar, nota okurken de notanın sesi duyulur.",
+    ar: "ترنّ المسافات داخل تآلفها، وعند قراءة النوتة تُسمع النغمة."
+  },
   "settings.exerciseHaptics": {
     de: "Vibration beim Üben",
     en: "Vibration during practice",

@@ -69,6 +69,10 @@ const SUITES = {
     title: "Antwort-Auswertung aller Mechaniken",
     files: ["js/playback.js", "js/exercises.js", "js/exercise-notation.js", "js/interval-help.js", "js/soundstage.js", "js/intonation.js"]
   },
+  "musical-moments": {
+    title: "Klingende Antwort (Tonsatz, Ablauf, Stille, Überspringen)",
+    files: ["js/musical-moments.js", "js/playback.js", "js/catalogs.js", "js/state.js", "js/practice-mix.js"]
+  },
   "phrase-listening": {
     title: "Fehlerhören und musikalische Merkmale",
     files: ["js/modulation.js", "js/phrase-listening.js", "js/generators.js", "js/playback.js", "js/categories.js"]
