@@ -2,7 +2,7 @@
  * Browser-Smoke-Test für Lauscher (nur lokal, wird nie deployt).
  *
  * Prüft für alle Übungsmodi der EXERCISE_MODE_REGISTRY (niedrigste & höchste Stufe, je direkt nach
- * dem Erzeugen und nach einer falschen Antwort) in mehreren Fenstergrößen und Sprachen:
+ * dem Erzeugen, nach einer falschen und nach einer richtigen Antwort) in mehreren Fenstergrößen und Sprachen:
  *   - #viewExercise scrollt nicht (Layout-Regel „feste Höhe“)
  *   - Bühne ≥ Mindesthöhe (gleiche Logik wie fits() in fitExerciseLayout, js/exercise-stage.js)
  *   - Bühnenkarte & im flachen Querformat Kopfmodul/Antwortbereich laufen nicht über
@@ -47,6 +47,7 @@
     kinds: null,            // z. B. ["mix"], null = alle Arten (mix / Sing- / MIDI-Übungen)
     levels: "minmax",       // "minmax" | "max" | "all"
     wrongAnswer: true,
+    rightAnswer: true,      // dazu eine frische Aufgabe auf Anhieb richtig lösen (Diktate mit Noteneingabe ausgenommen)
     settleMs: 450,          // Wartezeit nach Erzeugen bzw. Antwort (fitExerciseLayout, Popover, Feedback)
     keepFrame: false,       // iframe nach dem Lauf stehen lassen (zum Ansehen)
     // Browser ohne Container Queries nachstellen (Safari 15.4–15.x): alle @container-Regeln und container-type-
@@ -169,6 +170,18 @@
     const card = d.getElementById("exerciseModuleCard");
     const dock = view?.querySelector(".bottom-dock");
     if (!view) return { problems: ["#viewExercise fehlt"] };
+    // Wie fitExerciseLayout(): offene Pillen-Fenster („Sing mit!“ beim ersten Start) schweben und zählen nicht mit
+    const popovers = card ? [...card.querySelectorAll(":scope > .module-inline-popover:not(.hidden)")] : [];
+    popovers.forEach((pop) => { pop.style.display = "none"; });
+    try {
+      return measureVisible(w, { view, stageWrap, stageCard, card, dock });
+    } finally {
+      popovers.forEach((pop) => { pop.style.display = ""; });
+    }
+  }
+
+  function measureVisible(w, { view, stageWrap, stageCard, card, dock }) {
+    const d = w.document;
     const isLandscape = typeof w.isExerciseLandscapeSplit === "function" ? w.isExerciseLandscapeSplit(view) : false;
     const stageHidden = !stageWrap || w.getComputedStyle(stageWrap).display === "none";
     const B = w.__lauscherSmokeBridge;
@@ -343,6 +356,50 @@
     return true;
   }
 
+  // Auf Anhieb richtig antworten. false: Übung ohne einfache Antwort (Singen, MIDI, Tippen, Diktate mit Noteneingabe)
+  function answerRight(w) {
+    const ex = w.__lauscherSmokeBridge.state?.currentExercise;
+    if (!ex) return false;
+    if (w.isAuralMode(ex.type)) {
+      if (ex.expected) return false;
+      ex.draft = ex.answer.slice();
+      w.finishAural(ex);
+      return true;
+    }
+    if (ex.type === "jazz-progressions") {
+      ex.draft = ex.degrees.slice();
+      w.finishJazzProgression(ex);
+      return true;
+    }
+    if (ex.type === "voice-listening" && ex.correctOptionKey != null) {
+      w.handleAnswer(ex.correctOptionKey, null);
+      return true;
+    }
+    if (ex.type === "prod-soundstage" && ex.level === 3) {
+      ex.sliderPct = ex.targetItem.pct;
+      w.handleSoundstageSliderSubmit();
+      return true;
+    }
+    if (ex.type === "prod-soundstage" && ex.level === 4) {
+      ex.multiAssignments = Object.fromEntries(ex.targetTracks.map((track) => [track.id, track.zoneKey]));
+      w.handleSoundstageMultiSubmit();
+      return true;
+    }
+    if (ex.type === "prod-soundstage") {
+      w.handleSoundstageZoneAnswer(ex.targetItem.key, null);
+      return true;
+    }
+    if (!ex.targetItem || !Array.isArray(ex.choices) || ex.isNotationEntry || ex.isTwoVoiceDictation || ex.isCadenceDictation) return false;
+    if (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading) {
+      const pcs = ex.targetItem.isChord && Array.isArray(ex.targetItem.pcs) ? ex.targetItem.pcs : [ex.targetItem.pc];
+      pcs.forEach((pc) => w.document.querySelector(`#solfegeKeyboardWrap button[data-pc="${pc}"]`)?.click());
+      return true;
+    }
+    if (ex.type === "melody" || ex.type === "rhythm-dictation" || ex.type === "jazz-phrases") return false;
+    w.handleAnswer(ex.targetItem.key, null);
+    return true;
+  }
+
   async function runLauscherSmoke(userOpts = {}) {
     const opts = { ...DEFAULT_OPTS, ...userOpts };
     const report = window.__lauscherSmoke = {
@@ -405,6 +462,16 @@
                   const after = measure(w);
                   row.afterWrong = after;
                   row.problems.push(...after.problems.map((p) => `falsch: ${p}`));
+                }
+                if (opts.rightAnswer) {
+                  w.generateExercise();
+                  if (answerRight(w)) {
+                    await sleep(opts.settleMs + 300);
+                    w.fitExerciseLayout?.(false);
+                    const solved = measure(w);
+                    row.afterRight = solved;
+                    row.problems.push(...solved.problems.map((p) => `richtig: ${p}`));
+                  }
                 }
                 w.__lauscherSmokeBridge.audioEngine?.stopPlayback?.();
               } catch (e) {

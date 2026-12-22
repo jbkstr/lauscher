@@ -4654,12 +4654,10 @@ function describePracticeNode(nodeKey) {
     return { title, level: `${subtitle} • ${getMelodyStyleLabel(melodyStyle)}` };
   }
   const lvl = parseInt(rawLevel, 10) || 1;
-  // Kadenzen, Doppelsystem und Akkordlesen haben Stufennamen, die getLevelDisplayForMix nicht kennt
+  // Kadenzen haben Stufennamen, die getLevelDisplayForMix nicht kennt
   const isCadence = isCadenceMode(mode);
-  const ownTag = isCadence ? getCadenceLevelTag(lvl)
-    : (mode === "notation-grand" ? getNotationGrandLevelTag(lvl) : (mode === "notation-chords" ? getNotationChordLevelTag(lvl) : ""));
-  const level = ownTag
-    ? tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl, lbl: ownTag })
+  const level = isCadence
+    ? tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl, lbl: getCadenceLevelTag(lvl) })
     : formatAutoQuickMixDisplay({ mode, level: lvl, rhythmRead }).subtitle;
   const detail = isCadence
     ? (options[0] === "random" ? tr("Zufallstakt", "Random Bar") : "")

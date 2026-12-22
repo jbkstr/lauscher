@@ -4753,6 +4753,30 @@
 #viewExercise.fit-3.fit-4 .voice-listening-staff-svg {
   max-height: 35px;
 }
+/* Notreserve: Stimmname einzeilig, der Schlüssel steht schon in den Antworten (sonst bricht der Name um
+   und überlappt ihn, bei 568×320 blieb nach der Lösung keine Bühne übrig) */
+#viewExercise.fit-3.fit-4 .vl-lane-clef {
+  display: none;
+}
+#viewExercise.fit-3.fit-4 .vl-lane-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#viewExercise.fit-3.fit-4 .voice-listening-panel {
+  gap: 2px;
+}
+#viewExercise.fit-3.fit-4 .vl-action-row {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+#viewExercise.fit-3.fit-4 .vl-inline-btn {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 2px 5px;
+  font-size: 0.68rem;
+  line-height: 1.1;
+}
 @media (orientation: landscape) and (max-height: 540px) {
   #viewExercise .vl-lanes {
     gap: 2px;

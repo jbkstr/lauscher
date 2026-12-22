@@ -120,6 +120,8 @@ function getLevelDisplayForMix(mode, level) {
     const lbl = typeof getNotationSymbolsLevelLabel === "function" ? getNotationSymbolsLevelLabel(level) : "";
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
+  if (mode === "notation-grand") return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: getNotationGrandLevelTag(level) });
+  if (mode === "notation-chords") return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: getNotationChordLevelTag(level) });
   if (isNotationMode(mode)) {
     const notationLvlLabels = {
       1: tr("Stammlinien", "5-Line Staff"),

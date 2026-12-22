@@ -1344,8 +1344,7 @@ function renderUI() {
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
   const isNotationRhythmEntry = isNotationRhythmEntryMode(ex.type);
   const isNotationMelodyDictation = isNotationMelodyDictationMode(ex.type);
-  const isNotationChordChoice = isNotationChordMode(ex.type);
-  const isKeyboardMode = isSolfege || isMelody || (isNotationStaffMode(ex.type) && !isNotationChordChoice && !ex.isNotationEntry && !ex.isIntervalReading && !ex.isMelodyDictation);
+  const isKeyboardMode = isSolfege || isMelody || usesNotationKeyboard(ex);
   syncAnswerCueState();
   const isRhythmMeter = ex.type === "rhythm-meter";
   const isRhythmDict = ex.type === "rhythm-dictation";

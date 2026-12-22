@@ -649,6 +649,12 @@ async function handleNotationTileChoice(selectedKey, btnElement, options = {}) {
   }, ex.isIntervalReading ? 750 : 260);
 }
 
+/** Notenübungen, die auf der Bildschirm-Klaviatur beantwortet werden (nicht mit Kacheln oder Noteneingabe). */
+function usesNotationKeyboard(ex) {
+  return Boolean(ex) && isNotationStaffMode(ex.type) && !isNotationChordMode(ex.type) &&
+    !ex.isNotationEntry && !ex.isIntervalReading && !ex.isMelodyDictation;
+}
+
 /**
  * Kompakter MIDI-Modus im Notenlesen: Ist ein MIDI-Keyboard verbunden, kann die Bildschirm-Klaviatur
  * eingeklappt bleiben, sodass besonders das Doppelsystem auf Smartphones deutlich größer dargestellt wird.
@@ -662,8 +668,7 @@ function syncNotationMidiKeyboardVisibility(ex = state?.currentExercise) {
   const isNotationKb = Boolean(
     state?.currentView === "exercise" &&
     ex &&
-    isNotationStaffMode(ex.type) &&
-    !ex.isChordReading && !ex.isIntervalReading && !ex.isNotationEntry
+    usesNotationKeyboard(ex)
   );
   const connected = typeof isMidiConnected === "function" && isMidiConnected();
   if (!isNotationKb || !connected) {

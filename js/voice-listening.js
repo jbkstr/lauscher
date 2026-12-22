@@ -1176,7 +1176,7 @@ function renderVoiceListeningModulePanel(ex = state.currentExercise) {
     return `<div class="vl-lane${isTarget ? " is-target" : ""}">
       <span class="vl-lane-dot" aria-hidden="true"></span>
       <span class="vl-lane-name">${escapeHtml(getVoiceListeningVoiceName(id))}</span>
-      <span class="vl-lane-meta">${escapeHtml(clefLabel)}${roleTag ? ` · ${escapeHtml(roleTag)}` : ""}</span>
+      <span class="vl-lane-meta"><span class="vl-lane-clef">${escapeHtml(clefLabel)}${roleTag ? " · " : ""}</span>${escapeHtml(roleTag)}</span>
     </div>`;
   }).join("");
 
