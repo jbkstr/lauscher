@@ -85,13 +85,13 @@ function renderRelatedArticleLink(id) {
 function renderMusicalFormDemo(key, parts) {
   const chips = parts.map(part => {
     const label = part.split(":")[0];
-    const tone = label === "B" || label === "2" ? "peach" : label === "C" || label === "→" ? "lilac" : "sage";
+    const tone = ["B", "2", "IV"].includes(label) ? "peach" : ["C", "→", "V"].includes(label) ? "lilac" : label === "D" ? "plain" : "sage";
     return `<span class="form-part tag-${tone}">${label}</span>`;
   }).join(" ");
   return `
       <button type="button" class="btn-tool form-demo" data-play-melody-demo="form-${key}">
         <span class="demo-action">${escapeHtml(tr("Abspielen", "Play"))}</span>
-        <span dir="ltr" class="form-parts">${chips}</span>
+        <span dir="ltr" class="form-parts${key === "blues" ? " form-parts-bars" : ""}">${chips}</span>
       </button>`;
 }
 
@@ -101,12 +101,17 @@ function renderMusicalFormArticle(copy) {
   const songLink = `
       <p>${escapeHtml(extraCopy.verseChorus)}</p>
       <button type="button" class="btn-tool" data-jump-ref="melody">${escapeHtml(copy.more)} →</button>`;
-  const examples = Object.entries(MUSICAL_FORM_EXAMPLES).map(([key, parts]) => {
-    const [title, description] = key === "aaba" ? extraCopy.aaba : copy[key];
+  const renderExample = (key, parts) => {
+    const [title, description] = extraCopy[key] || copy[key];
     return `
       <h3>${escapeHtml(title)}</h3>
-      <p>${escapeHtml(description)}</p>${renderMusicalFormDemo(key, parts)}${key === "aaba" ? songLink : ""}`;
-  }).join("");
+      <p>${escapeHtml(description)}</p>${renderMusicalFormDemo(key, parts)}`;
+  };
+  // Nach diesen Beispielen folgt noch etwas: der Weg zur Songform bzw. der Blues als zweites AAB.
+  const after = { aaba: songLink, bar: renderExample("blues", BLUES_FORM_BARS) };
+  const examples = Object.entries(MUSICAL_FORM_EXAMPLES)
+    .map(([key, parts]) => renderExample(key, parts) + (after[key] || "")).join("");
+  const [sentenceTitle, sentence, sentencePlay] = extraCopy.sentence;
   const sonataDemos = Object.entries(SONATA_FORM_EXAMPLES);
   return `
     <div class="article-body">
@@ -116,6 +121,9 @@ function renderMusicalFormArticle(copy) {
         <h3>${escapeHtml(copy.periodTitle)}</h3>
         <p>${escapeHtml(copy.period)}</p>
         <button type="button" class="btn-tool" data-play-melody-demo="period">${escapeHtml(copy.periodPlay)}</button>
+        <h3>${escapeHtml(sentenceTitle)}</h3>
+        <p>${escapeHtml(sentence)}</p>
+        <button type="button" class="btn-tool" data-play-melody-demo="sentence">${escapeHtml(sentencePlay)}</button>
       </div>
       <p>${escapeHtml(copy.letters)}</p>
       ${examples}
