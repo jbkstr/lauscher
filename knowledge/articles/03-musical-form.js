@@ -42,6 +42,60 @@ registerArticle({
     "ar": "استماع وتحليل"
   }),
   extraCopy: {
+    sentence: [
+      text({
+        "de": "Der Satz nimmt Anlauf",
+        "en": "The sentence builds momentum"
+      }),
+      text({
+        "de": "Mit denselben drei Tönen kann auch ein Satz beginnen. Gemeint ist hier eine Melodieform, nicht der Satz einer Sonate. Die Idee erklingt sofort noch einmal, oft auf anderer Tonhöhe. Danach werden die Bausteine kürzer und drängen zum Schluss. Die Periode fragt und antwortet, der Satz läuft auf ein Ziel zu.",
+        "en": "A sentence can begin with the same three notes. In music, this is a way of building a melody. The idea is repeated straight away, often at a different pitch. Then the building blocks get shorter and push towards the cadence. A period asks and answers, a sentence heads for a goal."
+      }),
+      text({
+        "de": "▶ Satz hören",
+        "en": "▶ Hear the sentence"
+      })
+    ],
+    strophic: [
+      text({
+        "de": "Strophenlied",
+        "en": "Strophic song"
+      }),
+      text({
+        "de": "Jede Strophe bringt neuen Text, die Musik bleibt gleich. So kannst du nach der ersten Strophe schon mitsingen. Viele Volkslieder funktionieren so, und auch Schubert hat das „Heidenröslein“ als Strophenlied vertont.",
+        "en": "Each verse brings new words, but the music stays the same. After one verse you can already sing along. Many folk songs work this way, and so does Schubert’s “Heidenröslein”."
+      })
+    ],
+    through: [
+      text({
+        "de": "Durchkomponiert",
+        "en": "Through-composed"
+      }),
+      text({
+        "de": "Hier bekommt jeder Abschnitt eigene Musik. So kann ein Lied seiner Geschichte Schritt für Schritt folgen, etwa in Schuberts „Erlkönig“. Dort hält das pochende Klavier alles zusammen. Hör auf die Grenzen: Kommt irgendwo etwas Bekanntes wieder?",
+        "en": "Here every section gets music of its own. This lets a song follow its story step by step, as in Schubert’s “Erlkönig”. There, the pounding piano holds everything together. Listen at each boundary: does anything familiar come back?"
+      })
+    ],
+    bar: [
+      text({
+        "de": "Barform AAB",
+        "en": "Bar form AAB"
+      }),
+      text({
+        "de": "Zwei gleiche Teile, die Stollen, führen zu einem neuen dritten, dem Abgesang. Schon Minnesänger bauten ihre Strophen so, später auch viele Choräle, zum Beispiel „Wachet auf, ruft uns die Stimme“. Anders als bei AABA endet das Stück hier mit B.",
+        "en": "Two matching sections, called Stollen, lead to a new third one, the Abgesang. German minnesingers built their verses this way, and so did many later chorales, such as “Wachet auf, ruft uns die Stimme”. Unlike AABA, the music ends with B here."
+      })
+    ],
+    blues: [
+      text({
+        "de": "Zwölftaktiger Blues",
+        "en": "Twelve-bar blues"
+      }),
+      text({
+        "de": "Auch viele Bluesstrophen folgen AAB, hier als drei Zeilen zu je vier Takten. Die erste Zeile wird wiederholt, die dritte antwortet. Darunter wechseln die Akkorde auf der ersten, vierten und fünften Stufe: I, IV und V. Hör auf den Anfang jeder Zeile. Die zweite beginnt mit IV, die dritte mit V.",
+        "en": "Many blues verses follow AAB too, here as three lines of four bars each. The first line is repeated, the third one answers. Underneath, the chords move between the first, fourth and fifth degrees: I, IV and V. Listen to the start of each line. The second begins on IV, the third on V."
+      })
+    ],
     aaba: [
       text({
         "de": "Songform AABA",

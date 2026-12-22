@@ -4385,6 +4385,19 @@ button.account-row:focus-visible {
   color: var(--raccoon-dark);
 }
 
+/* Vierter Abschnitt (D): neutral, damit er nicht wie A aussieht */
+#viewKnowledgeDetail .form-part.tag-plain {
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+/* Blues: zwölf Takte in drei Zeilen zu vier */
+.form-parts-bars {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+}
+
 .form-part.is-current {
   outline: 2px solid currentColor;
   text-decoration: underline;
