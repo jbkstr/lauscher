@@ -44,6 +44,8 @@ const CONTRAST_ALLOWLIST = new Map([]);
 const FOCUS_OUTLINE_ALLOWLIST = new Map([
   [".modal-dialog:focus", "Dialog-Container bekommt den Fokus nur programmatisch beim Öffnen (Bildschirmleser), kein Bedienelement"],
   ['.welcome-onboarding [tabindex="-1"]:focus', "Schritt-Überschriften bekommen den Fokus nur programmatisch (focusWelcomeStep)"],
+  [".input-prompt:focus", "Prüfungsfrage bekommt den Fokus nur programmatisch beim Fragewechsel (focusExamQuestion), kein Bedienelement"],
+  [".exam-result-title:focus", "Überschrift der Ergebnisseite bekommt den Fokus nur programmatisch (openExamResultView), kein Bedienelement"],
 ]);
 
 // ── Hilfen ────────────────────────────────────────────────────────────────────────────────────────────────────

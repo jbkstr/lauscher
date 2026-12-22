@@ -516,4 +516,82 @@ module.exports = (t) => {
     sb.requestExamAbort();
     assert.ok(bannerEl.classList.contains("hidden"), "ohne Prüfung kein Banner");
   });
+
+  t.test("Barrierefreiheit: Fragewechsel führt zur neuen Frage, Sofort-Feedback nennt Auswahl und Lösung, der Blind-Modus verrät nichts",
+    { tier: "fast" }, async (ctx) => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const promptTag = (html.match(/<[a-z]+[^>]*\bid="inputPromptText"[^>]*>/) || [""])[0];
+    assert.ok(/role="heading"/.test(promptTag) && /tabindex="-1"/.test(promptTag), "Fragetext ist eine per Skript fokussierbare Überschrift");
+
+    const openResultView = sb.openExamResultView; // setup() ersetzt sie
+    const { state, results } = setup(ctx);
+    const dom = ctx.dom();
+    const said = [];
+    sb.announceForScreenReader = (text) => { said.push(text); };
+    const last = () => said[said.length - 1] || "(keine Ansage)";
+    dom.el("examAbortConfirmBanner").contains = () => false;
+    const prompt = dom.el("inputPromptText");
+    sb.renderUI = () => { prompt.textContent = "Welches Intervall erklingt?"; };
+    prompt.focusCalls = 0;
+    prompt.focus = () => { prompt.focusCalls++; };
+    const start = (category, levelId, feedbackMode) => {
+      sb.document.activeElement = sb.document.body;
+      state.examConfig = { count: 10, feedbackMode, maxReplays: 2 };
+      sb.startCategoryExam(category, levelId);
+      sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+      return state.currentExercise;
+    };
+
+    let ex = start("interval", "interval_l1", "instant");
+    assert.strictEqual(prompt.focusCalls, 1, "erste Frage bekommt den Fokus");
+    assert.strictEqual(prompt.getAttribute("aria-labelledby"), "examCounterPill inputPromptText", "Name mit Zähler");
+    const wrongKey = ex.choices.map(c => c.key || c).find(key => key !== ex.targetItem.key);
+    sb.handleExamChoiceAnswer(ex, wrongKey, createStubElement());
+    assert.match(last(), /^Knapp daneben\. Gewählt: .+, Lösung: .+\.$/);
+
+    // Fokus auf einem sichtbaren Element der Übung (z. B. „Abspielen“) bleibt dort, die Frage wird angesagt
+    const control = Object.assign(createStubElement(), { closest: (sel) => (sel.includes("#viewExercise") ? createStubElement() : null), getClientRects: () => [{}] });
+    sb.document.activeElement = control;
+    sb.advanceExamQuestion();
+    assert.strictEqual(prompt.focusCalls, 1, "niemandem den Fokus wegnehmen");
+    assert.strictEqual(last(), "Frage 2 / 10. Welches Intervall erklingt?");
+    ex = state.currentExercise;
+    sb.handleExamChoiceAnswer(ex, ex.targetItem.key, createStubElement());
+    assert.match(last(), /^Richtig! ./);
+    // „Nächste Frage“ hatte den Fokus und ist jetzt ausgeblendet
+    control.getClientRects = () => [];
+    sb.advanceExamQuestion();
+    assert.strictEqual(prompt.focusCalls, 2, "ausgeblendetes Element: Fokus zur Frage");
+
+    // Beim Lesen wird erst die richtige, dann die gewählte Kachel markiert: Der Beobachter würde „Richtig“ melden
+    let observed = null;
+    sb.MutationObserver = class { constructor(callback) { observed = callback; } observe() {} };
+    sb.Element = Object;
+    sb.initAnswerFeedbackAnnouncer();
+    const tile = createStubElement();
+    tile.classList.add("btn-correct");
+    said.length = 0;
+    observed([{ target: tile, oldValue: "degree-btn" }]);
+    assert.deepStrictEqual(said, [], "in der Prüfung schweigt der Beobachter");
+
+    // Mehrteilige Frage: nächster Ton, im Blind-Modus ohne Ergebnis
+    for (const [feedbackMode, pattern] of [["instant", /^Gewählt: \S+, Lösung: \S+\. .*Ton 2 von \d+/], ["blind", /^Tippe Ton 2 von \d+ auf der Klaviatur:$/]]) {
+      ex = start("melody", "melody_l1", feedbackMode);
+      const slot = ex.melodySlots[0];
+      sb.handleExamMelodyAnswer(ex, { syllable: slot.syllable === "Re" ? "Mi" : "Re", midi: slot.midi + 2 }, null);
+      assert.match(last(), pattern, feedbackMode);
+    }
+
+    // Ergebnisseite: Überschrift erst nach dem Ansichtswechsel fokussieren, denn der zeichnet die Seite neu
+    sb.completeCategoryExam();
+    const order = [];
+    sb.switchView = () => { order.push("Ansicht"); };
+    dom.el("examResultTitle").focus = () => { order.push("Fokus"); };
+    openResultView(null, { entryObj: results[0].opts.entryObj });
+    assert.deepStrictEqual(order, ["Ansicht", "Fokus"]);
+    sb.syncExamExerciseControls();
+    assert.strictEqual(prompt.getAttribute("aria-labelledby"), null, "ohne Prüfung kein Zähler am Fragetext");
+    observed([{ target: tile, oldValue: "degree-btn" }]);
+    assert.match(last(), /^Richtig/, "im Training sagt der Beobachter die Kachel an");
+  });
 };

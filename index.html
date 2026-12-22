@@ -1628,8 +1628,6 @@
     <!-- =====================================================
          ANSICHT 4: AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
          ===================================================== -->
-    <!-- Barrierefreiheit: unsichtbare Ansage für Bildschirmleser (Richtig/Falsch) -->
-    <div id="a11yAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
     <main id="viewExercise" class="view-exercise-container hidden">
 
       <div id="examStatusBar" class="exam-status-bar hidden">
@@ -1846,7 +1844,7 @@
         </div>
 
         <div class="input-header">
-          <span id="inputPromptText" class="input-prompt">Tippe Stufe für Takt 4:</span>
+          <span id="inputPromptText" class="input-prompt" role="heading" aria-level="2" tabindex="-1">Tippe Stufe für Takt 4:</span>
           <div class="input-header-actions">
             <button id="answerSoundToggleBtn" type="button" class="answer-sound-btn hidden" aria-pressed="true" title="Abspielen der richtigen Note ein-/ausschalten (Aus = stumm zur nächsten Note)" data-i18n-title="ex.answerSoundTitle" data-i18n-aria="ex.answerSoundAria">
               <svg class="answer-sound-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4585,7 +4583,12 @@
     </div>
   </div>
 
-  <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
+  <!-- Barrierefreiheit: unsichtbare Ansagen für Bildschirmleser (announceForScreenReader in js/exercise-stage.js).
+       Außerhalb von .app-shell, die bei offenen Dialogen inert ist. Toasts haben einen eigenen Bereich, damit sie das
+       Ergebnis einer Antwort nicht verdrängen; #appToast selbst ist bis zum Einblenden nicht gerendert. -->
+  <div id="a11yAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11yToastAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="appToast" class="app-toast hidden"></div>
 
   <!-- Dezenter Rand-Pfeil-Indikator für die iOS-Zurück-Wischgeste (nur native iOS-App / Standalone-PWA) -->
   <div id="iosEdgeBackIndicator" class="ios-edge-back-indicator" aria-hidden="true">

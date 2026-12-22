@@ -2450,6 +2450,7 @@ body.is-hum-pause #solfegeKeyboardWrap {
 
 #viewExercise.answer-cue .input-prompt::before {
   content: "?";
+  content: "?" / ""; /* Zierde, nicht vorlesen (ältere Browser nehmen die Zeile darüber) */
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;

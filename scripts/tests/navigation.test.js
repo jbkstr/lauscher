@@ -79,6 +79,66 @@ module.exports = (t) => {
 
   t.suite("navigation");
 
+  t.test("Barrierefreiheit: Ansagen ziehen in den offenen Dialog um, Toast und Ergebnis verdrängen sich nicht",
+    { tier: "fast", lex: ["_appToastFadeTimer", "_appToastHideTimer"] }, (ctx) => {
+      // .app-shell ist bei offenem Dialog inert: Beide Bereiche müssen direkt im body stehen
+      const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
+        .replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/gi, "");
+      const parentTag = (id) => {
+        const stack = [];
+        for (const [tag, close, name] of html.matchAll(/<(\/?)([a-z][\w-]*)\b[^>]*>/gi)) {
+          if (tag.includes(`id="${id}"`)) return stack[stack.length - 1];
+          if (close) stack.length = Math.max(0, stack.lastIndexOf(name));
+          else if (!tag.endsWith("/>") && !/^(input|br|img|hr|meta|link|source)$/.test(name)) stack.push(name);
+        }
+        return null;
+      };
+      for (const id of ["a11yAnnouncer", "a11yToastAnnouncer"]) assert.strictEqual(parentTag(id), "body", `#${id} liegt nicht direkt im body`);
+      // Der Umzug erkennt offene Dialoge an genau diesen Attributen auf dem Element, das verborgen wird
+      for (const id of Object.values(getLex("MODAL_BACKDROP_IDS"))) {
+        assert.match((html.match(new RegExp(`<div id="${id}"[^>]*>`)) || [""])[0], /role="dialog" aria-modal="true"/, `#${id}: role/aria-modal fehlt`);
+      }
+
+      const { dom, timers } = setupDom(ctx);
+      const host = () => {
+        const el = createStubElement();
+        el.appendChild = (child) => { child.parentElement = el; return child; };
+        return el;
+      };
+      const body = host();
+      const dialog = host();
+      let openDialogs = [];
+      sb.document.body = body;
+      sb.document.querySelectorAll = (sel) => (sel.includes('[aria-modal="true"]') ? openDialogs : []);
+      const result = dom.el("a11yAnnouncer");
+      const toast = dom.el("a11yToastAnnouncer");
+      result.parentElement = toast.parentElement = body;
+
+      sb.announceForScreenReader("Richtig: V");
+      sb.showAppToast("Block geschafft");
+      timers.advance(60);
+      assert.deepStrictEqual([result.textContent, toast.textContent], ["Richtig: V", "Block geschafft"], "Ergebnis und Toast gleichzeitig");
+      sb.announceForScreenReader("Richtig: V");
+      assert.strictEqual(result.textContent, "", "gleiche Ansage wird erst geleert, sonst liest sie niemand erneut vor");
+      sb.announceForScreenReader("Leider falsch: IV");
+      timers.advance(60);
+      assert.strictEqual(result.textContent, "Leider falsch: IV", "die letzte Ansage gewinnt");
+
+      openDialogs = [host(), dialog];
+      sb.showAppToast("Kopiert");
+      timers.advance(60);
+      assert.deepStrictEqual([toast.parentElement === dialog, toast.textContent], [true, ""], "Umzug in den obersten offenen Dialog, dort kurz warten");
+      timers.advance(180);
+      assert.strictEqual(toast.textContent, "Kopiert");
+      // Derselbe Klick schließt den Dialog erst nach dem Toast (z. B. gesperrter Hausaufgaben-Link)
+      sb.showAppToast("Gelöscht", "success", 3400, { actionLabel: "Rückgängig", onAction() {} });
+      openDialogs = [];
+      timers.advance(240);
+      assert.deepStrictEqual([toast.parentElement === body, toast.textContent], [true, "Gelöscht Rückgängig"], "zurück im body, mit Aktion");
+      timers.advance(9000);
+      assert.strictEqual(toast.textContent, "", "ausgeblendeter Toast bleibt nicht im Bereich stehen");
+    });
+
   t.test("Modals: jedes Fenster öffnet exklusiv, sperrt den Hintergrund (inert, aria-hidden), fokussiert den Dialog und gibt den Fokus zurück",
     { tier: "fast", lex: ["_modalA11yOpenName", "_modalReturnFocusEl"] }, (ctx) => {
       const { dom, shell } = setupDom(ctx);

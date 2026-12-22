@@ -1355,8 +1355,12 @@ function syncExamExerciseControls() {
   const bpmBtn = document.getElementById("moduleBpmBtn");
   const melodyPulseBtn = document.getElementById("melodyPulseBtn");
   const midiDirBtn = document.getElementById("midiDirChipBtn");
+  const promptEl = document.getElementById("inputPromptText");
 
   statusEl?.classList.toggle("hidden", !isExam);
+  // „Frage 2 / 10, Welches Intervall?“: In der Prüfung gehört der Zähler zur Frage, die nach dem Wechsel den Fokus bekommt
+  if (isExam) promptEl?.setAttribute("aria-labelledby", "examCounterPill inputPromptText");
+  else promptEl?.removeAttribute("aria-labelledby");
   if (!isExam) {
     abortBanner?.classList.add("hidden");
     postAnswerBar?.classList.add("hidden");
@@ -1461,6 +1465,7 @@ function tryConsumeExamReplay(options = {}) {
         "Wiederholungs-Limit erreicht – wähle jetzt deine Antwort.",
         "Replay limit reached — please choose your answer now."
       );
+      announceForScreenReader(fnEl.textContent);
     }
     return false;
   }
@@ -1487,6 +1492,16 @@ function triggerExamPlayAction() {
   playSequence();
 }
 
+// Nach dem Fragewechsel zur neuen Frage führen. Liegt der Fokus noch auf einem bedienbaren Element der Übung, bleibt er
+// dort und die Frage wird nur angesagt; sonst (Antwort neu gezeichnet, „Nächste Frage“ ausgeblendet) springt er zur Frage.
+function focusExamQuestion() {
+  const promptEl = document.getElementById("inputPromptText");
+  const active = document.activeElement;
+  const hasFocus = Boolean(active?.closest?.("#viewExercise, #appBottomBar")) && !active.disabled && active.getClientRects?.().length > 0;
+  if (hasFocus) announceFeedbackLines(["", document.getElementById("examCounterPill")?.textContent, promptEl?.textContent]);
+  else promptEl?.focus?.({ preventScroll: true });
+}
+
 function loadCurrentExamQuestion(options = {}) {
   const exam = state?.exam;
   if (!exam || !exam.active) return;
@@ -1511,6 +1526,7 @@ function loadCurrentExamQuestion(options = {}) {
   generateExercise();
   state.updateHeaderSubtext();
   syncExamExerciseControls();
+  focusExamQuestion();
 
   // Rhythmus-Nachklopfen & Notation warten auf bewusste Nutzereingabe (kein automatisches Zielton-Audio!)
   if (!options.suppressAutoPlay && planMode !== "rhythm-tap" && !isNotationMode(planMode)) {
@@ -1694,7 +1710,19 @@ function getExamChoiceDisplayText(mode, key) {
   return sym && item.label && sym !== item.label ? `${sym} • ${item.label}` : (item.label || sym || String(key));
 }
 
-function showExamPostAnswerNextBar() {
+function getExamPickedTargetLine(chosen, target) {
+  return tf("Gewählt: {ch} • Lösung: {tg}", "Picked: {ch} • Target: {tg}", { ch: chosen, tg: target });
+}
+
+// Mehrteilige Fragen (Melodie, Rhythmusdiktat): nächste Teilfrage ansagen, bei Sofort-Feedback mit dem Ergebnis davor
+function announceExamSlotStep(isCorrect, chosen, target, { stepElId = "inputPromptText", ...options } = {}) {
+  const result = state.exam?.feedbackMode === "blind" ? ""
+    : (isCorrect ? tr("Richtig!", "Correct!") : getExamPickedTargetLine(chosen, target));
+  announceFeedbackLines(["", result, document.getElementById(stepElId)?.textContent], options);
+}
+
+// resultLine: kürzere oder genauere Ansage, wenn die Bühne nur das Kürzel der Lösung zeigt oder sie doppelt nennt
+function showExamPostAnswerNextBar(resultLine = "") {
   const exam = state?.exam;
   const bar = document.getElementById("examPostAnswerBar");
   const nextBtn = document.getElementById("examNextQuestionBtn");
@@ -1704,6 +1732,8 @@ function showExamPostAnswerNextBar() {
   bar.classList.remove("hidden");
   syncMixedExamPostAnswerDock();
   updatePlayButtonUI(false);
+  if (resultLine) announceFeedbackLines([document.getElementById("stageSubtext")?.textContent, resultLine]);
+  else announceStageFeedback();
   if (exam.isMixed) queueFitExerciseLayout(false);
 }
 
@@ -1852,7 +1882,14 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     renderWrongChoiceFeedbackCard(ex, chosenDef, selectedKey, true);
   }
 
-  showExamPostAnswerNextBar();
+  // Angesagt wird das Kürzel nur, wenn der volle Name nicht selbst damit beginnt („V • Dominante“, aber „3/4-Takt (Walzer)“)
+  const getSpokenName = (key) => {
+    const { roman, label } = getChoiceItem(ex.type, key) || {};
+    return label && (!roman || label.startsWith(roman.replace(/ \(.*/, ""))) ? label : getExamChoiceDisplayText(ex.type, key);
+  };
+  showExamPostAnswerNextBar(isCorrect
+    ? getSpokenName(targetKey)
+    : getExamPickedTargetLine(getSpokenName(selectedKey), getSpokenName(targetKey)));
 }
 
 function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
@@ -1921,12 +1958,9 @@ function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
     document.getElementById("stageSubtext").textContent = tr("KNAPP DANEBEN", "NOT QUITE");
   }
   document.getElementById("stageMainText").textContent = getSolfegeDisplayLabel(target.syllable);
-  document.getElementById("stageFunctionText").textContent = tf(
-    "Gewählt: {ch} • Lösung: {tg}",
-    "Picked: {ch} • Target: {tg}",
-    { ch: getSolfegeDisplayLabel(clickedKeyDef.syllable), tg: getSolfegeDisplayLabel(target.syllable) }
-  );
-  showExamPostAnswerNextBar();
+  const pickedTargetLine = getExamPickedTargetLine(getSolfegeDisplayLabel(clickedKeyDef.syllable), getSolfegeDisplayLabel(target.syllable));
+  document.getElementById("stageFunctionText").textContent = pickedTargetLine;
+  showExamPostAnswerNextBar(isCorrect ? "" : pickedTargetLine);
 }
 
 function handleExamNotationAnswer(ex, clickedKeyDef, keyBtn) {
@@ -2015,12 +2049,9 @@ function handleExamNotationAnswer(ex, clickedKeyDef, keyBtn) {
     document.getElementById("stageSubtext").textContent = tr("NICHT GANZ", "NOT QUITE");
   }
   document.getElementById("stageMainText").textContent = target.displayName;
-  document.getElementById("stageFunctionText").textContent = tf(
-    "Gewählt: {ch} • Lösung: {tg}",
-    "Picked: {ch} • Target: {tg}",
-    { ch: chosenDisplay, tg: target.displayName }
-  );
-  showExamPostAnswerNextBar();
+  const pickedTargetLine = getExamPickedTargetLine(chosenDisplay, target.displayName);
+  document.getElementById("stageFunctionText").textContent = pickedTargetLine;
+  showExamPostAnswerNextBar(isCorrect ? "" : pickedTargetLine);
 }
 
 function getNotationPairSnapshot(ex) {
@@ -2109,12 +2140,9 @@ function handleExamNotationTileAnswer(ex, selectedKey, btnElement) {
     document.getElementById("stageSubtext").textContent = tr("NICHT GANZ", "NOT QUITE");
   }
   document.getElementById("stageMainText").textContent = target.displayName;
-  document.getElementById("stageFunctionText").textContent = tf(
-    "Gewählt: {ch} • Lösung: {tg}",
-    "Picked: {ch} • Target: {tg}",
-    { ch: chosenDisplay, tg: target.displayName }
-  );
-  showExamPostAnswerNextBar();
+  const pickedTargetLine = getExamPickedTargetLine(chosenDisplay, target.displayName);
+  document.getElementById("stageFunctionText").textContent = pickedTargetLine;
+  showExamPostAnswerNextBar(isCorrect ? "" : pickedTargetLine);
 }
 
 function handleExamNotationSymbolAnswer(ex, selectedKey, btnElement) {
@@ -2198,7 +2226,7 @@ function handleExamNotationSymbolAnswer(ex, selectedKey, btnElement) {
     ? target.displayName
     : `${target.termLabel} (${target.abbr})`;
   document.getElementById("stageFunctionText").textContent = target.explanation || target.shortMeaning || "";
-  showExamPostAnswerNextBar();
+  showExamPostAnswerNextBar(isCorrect ? "" : getExamPickedTargetLine(chosenDisplay, target.displayName));
 }
 
 function finalizeExamMelodySlot(ex, idx) {
@@ -2223,6 +2251,12 @@ function finalizeExamMelodySlot(ex, idx) {
   slot.examRhythmCorrect = rhythmOk;
   slot.examCorrect = pitchOk && rhythmOk;
   slot.examSlotScore = isDictation ? ((pitchOk ? 0.5 : 0) + (rhythmOk ? 0.5 : 0)) : (pitchOk ? 1 : 0);
+  const formatExamSlot = (s, isTarget) => {
+    const syl = getSolfegeDisplayLabel(isTarget ? s.syllable : (s.examChosenSyllable || "?"));
+    if (!isDictation) return syl;
+    const rk = isTarget ? s.rhythmKey : (s.examChosenRhythm || s.rhythmKey);
+    return `${syl} (${getLocalizedMelodyRhythmValue(rk).short})`;
+  };
 
   document.querySelectorAll("#solfegeKeyboardWrap .piano-white-key, #solfegeKeyboardWrap .piano-black-key").forEach(el => {
     el.classList.remove("key-pending-pair");
@@ -2282,6 +2316,7 @@ function finalizeExamMelodySlot(ex, idx) {
     if (isDictation) {
       renderMelodyRhythmPicker(ex);
     }
+    announceExamSlotStep(slot.examCorrect, formatExamSlot(slot, false), formatExamSlot(slot, true), { delayMs: A11Y_PROGRESS_DELAY_MS });
     return;
   }
 
@@ -2305,15 +2340,8 @@ function finalizeExamMelodySlot(ex, idx) {
   const score = Math.round((totalScoreSum / totalSlots) * 100) / 100;
   const status = totalScoreSum >= totalSlots - 0.001 ? "correct" : (totalScoreSum > 0 ? "partial" : "wrong");
 
-  const formatExamSeq = (isTarget) => slots.map(s => {
-    const syl = getSolfegeDisplayLabel(isTarget ? s.syllable : (s.examChosenSyllable || "?"));
-    if (!isDictation) return syl;
-    const rk = isTarget ? s.rhythmKey : (s.examChosenRhythm || s.rhythmKey);
-    return `${syl} (${getLocalizedMelodyRhythmValue(rk).short})`;
-  }).join(" – ");
-
-  const chosenSeqLabel = formatExamSeq(false);
-  const targetSeqLabel = formatExamSeq(true);
+  const chosenSeqLabel = slots.map(s => formatExamSlot(s, false)).join(" – ");
+  const targetSeqLabel = slots.map(s => formatExamSlot(s, true)).join(" – ");
 
   recordExamQuestionEntry({
     mode: "melody",
@@ -2477,6 +2505,8 @@ function handleExamRhythmDictationAnswer(ex, cellKey, btnElement) {
       if (nl) nl.textContent = tr("Gesucht", "Target");
     }
     updateRhythmDictationPrompt(ex);
+    // Taktweise nennt nur das Abzeichen den nächsten Takt („Takt 2 / 4“), die Frage bleibt gleich
+    announceExamSlotStep(slotCorrect, chosenCell?.short || cellKey, slot.cell.short, ex.byBar ? { stepElId: "targetBarBadge" } : {});
     return;
   }
 
@@ -3201,6 +3231,7 @@ function openExamResultView(examId, options = {}) {
     fromHistory: Boolean(options.fromHistory),
     examCompletedTransition: true
   });
+  document.getElementById("examResultTitle")?.focus?.({ preventScroll: true });
 }
 
 function renderExamResultView() {
@@ -3344,8 +3375,8 @@ function renderExamResultView() {
   container.innerHTML = `
     <section class="exam-result-hero ${badge.tierCls}">
       <div class="exam-result-emblem ${badge.emblemCls}" aria-hidden="true">${getExamIconSVG(badge.iconKey, 24)}</div>
-      <div class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
-      <h2 class="exam-result-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelTitle}`)}</h2>
+      <div id="examResultScore" class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
+      <h2 id="examResultTitle" class="exam-result-title" tabindex="-1" aria-labelledby="examResultScore examResultTitle">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelTitle}`)}</h2>
       <div class="exam-result-badge-row">
         <span class="exam-badge-pill ${badge.emblemCls}">${escapeHtml(badge.title)}</span>
         ${newBestBadge}

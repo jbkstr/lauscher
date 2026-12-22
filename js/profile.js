@@ -2624,6 +2624,7 @@ function showAppToast(msg, variant = "success", durationMs = 3400, options = nul
   if (hasAction) el.classList.add("has-action");
   void el.offsetWidth;
   el.classList.add("is-visible");
+  announceForScreenReader(hasAction ? `${msg} ${options.actionLabel}` : msg, { regionId: "a11yToastAnnouncer" });
   _appToastFadeTimer = setTimeout(hideAppToast, Math.max(hasAction ? 5000 : 1500, durationMs));
 }
 
@@ -2637,6 +2638,7 @@ function hideAppToast() {
     el.classList.add("hidden");
     el.classList.remove("has-action");
     el.textContent = "";
+    clearScreenReaderAnnouncement("a11yToastAnnouncer");
   }, 220);
 }
 
