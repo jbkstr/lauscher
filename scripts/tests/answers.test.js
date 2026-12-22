@@ -489,6 +489,86 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
 
+  t.test("Alle Mechaniken: „Sitzt jetzt sicher“ bleibt stehen, bevor die nächste Aufgabe kommt; ein Tipp geht sofort weiter", { tier: "standard", lex: ["stageMoment", "stageComebackUntil"] }, async (ctx) => {
+    const state = setup(ctx);
+    const timers = ctx.useFakeTimers();
+    const dom = ctx.dom();
+    sb.showAppToast = () => {};
+    // Ohne Klang: Auflösungen, die der Klang verlängert, würden die Wartezeit der Bühne verdecken
+    state.settings.playCorrectAnswerAudio = false;
+    ["autoNextAfterCorrect", "melodyAutoNext", "rhythmDictationAutoNext", "solfegeAutoNext"].forEach(key => { state.settings[key] = true; });
+    const generate = sb.generateExercise;
+    const day = sb.getLevelStatsDay();
+    const problems = [];
+    const STEP_MS = 150;
+    let held = 0;
+
+    /** Löst eine frische Aufgabe und misst, wann die nächste kommt (null: gar nicht von selbst) */
+    const solveAndWait = async (mode, level, { withChange, tapAfterMs = null }) => {
+      sb.generateExercise = generate;
+      state.settings.mode = mode;
+      setModeLevel(state, mode, level);
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      const mech = mechanicFor(ex);
+      const nodeKey = sb.getPracticeNodeKeyFromSettings();
+      if (!mech || !nodeKey) return null;
+      // Noch weit von „sicher“ entfernt oder genau eine Aufgabe davor
+      state.profile.levelStats[nodeKey] = withChange ? [19, 0x7FFFF, day - 1, 1, 0, 0, 0, 0] : [1, 1, day, 1, 0, 0, 0, 0];
+      let nextAt = null;
+      let skipped = 0;
+      const start = ctx.clock.now();
+      const noteNext = () => { nextAt ??= ctx.clock.now() - start; };
+      sb.generateExercise = noteNext;
+      dom.el("skipBtn").click = () => { skipped++; };
+      await mech.correct();
+      const target = ex.targetItem; // manche Übungen rücken schon beim Lösen Feld für Feld weiter
+      let momentAt = null;
+      let goneAt = null; // Moment vorbei, während noch auf die nächste Aufgabe gewartet wird
+      for (let ms = 0; ms < 9000; ms += STEP_MS) {
+        if (momentAt === null && getLex("stageMoment")?.isShown) momentAt = ms;
+        if (momentAt !== null && nextAt === null && !getLex("stageMoment")) goneAt ??= ms;
+        if (ms === tapAfterMs) sb.skipStageMoment();
+        timers.advance(STEP_MS);
+        await Promise.resolve();
+        if (state.currentExercise === ex && ex.targetItem !== target) noteNext();
+        if (nextAt !== null && (!mech.queue || ms > 4000)) break;
+      }
+      const isOver = getLex("stageMoment") === null;
+      sb.resetCentralStage();
+      timers.advance(9000);
+      return { nextAt, momentAt, goneAt, skipped, isOver, queue: Boolean(mech.queue) };
+    };
+
+    for (const [mode, spec] of Object.entries(getLex("EXERCISE_MODE_REGISTRY"))) {
+      if (spec.kind !== "mix" || NO_CHOICE_MODES.has(mode)) continue;
+      for (const level of levelsOf(spec)) {
+        const label = `${mode} L${level}`;
+        const plain = await solveAndWait(mode, level, { withChange: false });
+        if (!plain) continue;
+        const change = await solveAndWait(mode, level, { withChange: true });
+        if (plain.momentAt !== null) problems.push(`${label}: Moment ohne Wechsel`);
+        if (change.momentAt !== 450) problems.push(`${label}: Moment nach ${change.momentAt} statt 450 ms`);
+        if (change.queue) {
+          // Notenlesen läuft im eigenen Takt weiter, die Zeile bleibt dabei stehen
+          if (change.nextAt !== plain.nextAt || !change.isOver) problems.push(`${label}: Notenlesen ${plain.nextAt} → ${change.nextAt}, vorbei: ${change.isOver}`);
+          continue;
+        }
+        if ((plain.nextAt === null) !== (change.nextAt === null)) { problems.push(`${label}: Weiter ohne Wechsel ${plain.nextAt}, mit ${change.nextAt}`); continue; }
+        if (plain.nextAt === null) continue;
+        held++;
+        if (change.nextAt < 3200 || change.nextAt > Math.max(3200 + STEP_MS, plain.nextAt * 2)) problems.push(`${label}: nächste Aufgabe nach ${change.nextAt} statt ab 3200 ms (sonst ${plain.nextAt})`);
+        // Übungen, die selbst etwas länger warten, zeigen den Moment bis zur nächsten Aufgabe
+        if (change.goneAt !== null && change.nextAt < 4500) problems.push(`${label}: Moment endet nach ${change.goneAt} ms, die nächste Aufgabe kommt nach ${change.nextAt} ms`);
+        const tapped = await solveAndWait(mode, level, { withChange: true, tapAfterMs: 900 });
+        const wentOn = tapped.skipped === 1 || (tapped.nextAt !== null && tapped.nextAt <= 900 + STEP_MS);
+        if (!wentOn) problems.push(`${label}: Tipp auf die Bühne geht nicht weiter (${JSON.stringify(tapped)})`);
+      }
+    }
+    assert.ok(held > 60, `zu wenige Übungen mit automatischem Weiter geprüft: ${held}`);
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
   t.test("Melodiediktat: Notenwert & Tonhöhe getrennt, falscher Notenwert wird gemerkt, Slot erst mit beidem gelöst", { tier: "fast" }, async (ctx) => {
     const state = setup(ctx);
     state.settings.melodyStyle = "dictation";

@@ -47,11 +47,11 @@ const SUITES = {
   },
   "review": {
     title: "Sitzungs-Gedächtnis, Schwächen-Gewichte & Verwechslungen",
-    files: ["js/generators.js", "js/practice-insights.js"]
+    files: ["js/generators.js", "js/practice-insights.js", "js/stage-moments.js"]
   },
   "progress": {
     title: "Übungstage, Stufen-Stand, Auffrischen, Wochenziel & Schnellstart",
-    files: ["js/categories.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js"]
+    files: ["js/categories.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js", "js/stage-moments.js"]
   },
   "daily-round": {
     title: "Tagesrunde",

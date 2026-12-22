@@ -1323,7 +1323,7 @@ function evaluateVoiceListeningAnswer(ex, selectedKey, btnElement, options = {})
         if (typeof shouldBlockPracticeMixPlayback === "function" && shouldBlockPracticeMixPlayback()) return;
         generateExercise();
         playSequence();
-      }, 1350);
+      }, holdForStageMoment(1350));
     }
     return;
   }

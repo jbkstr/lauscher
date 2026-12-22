@@ -342,8 +342,11 @@ function getFocusDrillLevel(scope, keys) {
   return found ?? null;
 }
 
+/** Drill endet ohne Abschluss-Hinweis: Was dabei sicher wurde, steht dann im Toast */
 function cancelFocusDrill() {
+  const drill = state.focusDrill;
   state.focusDrill = null;
+  showLevelChangesToast(drill);
 }
 
 function startFocusDrill(spot) {
@@ -355,8 +358,6 @@ function startFocusDrill(spot) {
   const labels = getTrickySpotLabels(spot);
   state.settings[cfg.setting] = level;
   state.setMode(cfg.mode);
-  const nodeKey = typeof getPracticeNodeKeyFromSettings === "function" ? getPracticeNodeKeyFromSettings() : "";
-  const statusBefore = nodeKey && typeof getPracticeNodeStatus === "function" ? getPracticeNodeStatus(nodeKey) : "";
   state.focusDrill = {
     scope: spot.scope,
     keys: [...spot.keys],
@@ -368,8 +369,7 @@ function startFocusDrill(spot) {
     pairSolved: 0,
     pairFirstTry: 0,
     results: {},
-    nodeKey: nodeKey || "",
-    statusBefore: statusBefore || ""
+    nodeKey: getPracticeNodeKeyFromSettings() || ""
   };
   state.exerciseReturnView = state.currentView === "space" ? "space" : "home";
   switchView("exercise");
@@ -413,12 +413,9 @@ function buildFocusDrillCompletionFeedback(drill) {
   const pairText = labels ? getTrickySpotPairText(labels) : "";
   const exerciseLabel = labels?.exercise || cfg?.exercise?.() || "";
 
-  // 1. Geübte Stufe wechselte in diesem Drill zu „sicher“
-  if (drill.nodeKey && drill.statusBefore !== "mastered"
-      && typeof getPracticeNodeStatus === "function" && getPracticeNodeStatus(drill.nodeKey) === "mastered"
-      && exerciseLabel) {
-    return tf("Sitzt jetzt sicher: {name}", "Now mastered: {name}", { name: exerciseLabel });
-  }
+  // 1. Geübte Stufe wurde in diesem Drill sicher oder aufgefrischt
+  const [changeLine] = getLevelChangeLines(drill);
+  if (changeLine) return changeLine;
 
   // 2. Ein Klang (bevorzugt aus dem Ziel-Paar) erst falsch, dann zweimal hintereinander auf Anhieb erkannt
   const results = drill.results || {};
@@ -484,7 +481,7 @@ function noteFocusDrillSolved(ex) {
   }
   drill.remaining -= 1;
   if (drill.remaining > 0) return;
-  cancelFocusDrill();
+  state.focusDrill = null;
   // Drill als Teil der Tagesrunde: kein eigener Abschluss-Hinweis
   if (drill.silent) return;
   if (typeof showAppToast === "function") {

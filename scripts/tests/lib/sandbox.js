@@ -53,6 +53,7 @@ function createStubElement() {
       },
       contains(n) { return classes.has(n); }
     },
+    getClientRects() { return classes.has("hidden") ? [] : [{}]; },
     style: {
       setProperty(k, v) { styleMap.set(k, String(v)); },
       removeProperty(k) { styleMap.delete(k); },
@@ -136,6 +137,7 @@ function loadAppSandbox() {
       querySelector: () => null,
       querySelectorAll: () => [],
       createElement: () => createStubElement(),
+      createRange: () => ({ selectNodeContents() {}, getBoundingClientRect: () => ({ width: 0, height: 0 }) }),
       createTextNode: (t) => ({ nodeType: 3, textContent: String(t) })
     },
     window: {

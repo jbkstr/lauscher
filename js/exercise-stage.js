@@ -851,6 +851,8 @@ function syncAnswerCueState(stageStateClass = null) {
 }
 
 function setCentralStageMode(stageStateClass) {
+  // Die Rückmeldung zu einer falschen Antwort geht vor
+  if (stageStateClass === "stage-wrong") endStageMoment();
   const stage = document.getElementById("centralStageCard");
   if (!stage) return;
   const preservedClasses = ["has-tutorial-coach", "is-coach-guided", "is-coach-lupe", "is-coach-scaffold", "is-coach-done", "has-detached-mascot"]
@@ -894,6 +896,7 @@ function setCentralStageMode(stageStateClass) {
 }
 
 function resetCentralStage() {
+  clearStageMoments();
   if (!document.getElementById("centralStageCard")) return;
   const burstLayer = document.getElementById("stageBurstLayer");
   if (burstLayer) burstLayer.innerHTML = "";

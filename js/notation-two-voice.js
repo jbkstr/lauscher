@@ -1338,7 +1338,7 @@ function scheduleTwoVoiceAdvance(ex, withAudio) {
   audioEngine.registerTimer(() => {
     if (state.currentView !== "exercise" || state.exam?.active || !state.settings.autoNextAfterCorrect) return;
     if (state.currentExercise === ex && ex.targetItem === target) advanceTwoVoiceDictation(ex);
-  }, delay);
+  }, holdForStageMoment(delay));
 }
 
 function advanceTwoVoiceDictation(ex) {

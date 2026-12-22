@@ -56,7 +56,7 @@ module.exports = (t) => {
         const block = { mode: "interval-melodic", level: 11, kind: "warmup", nodeKey: "interval-melodic:11" };
         const r = appState.dailyRound = {
           active: true, plan: { length: 6, blocks: [block] }, blockIdx: 0, results: {},
-          done: 0, doneInBlock: 0, solved: 0, firstTry: 0, blockStats: [{ done: 0, firstTry: 0 }], statusBefore: {}
+          done: 0, doneInBlock: 0, solved: 0, firstTry: 0, blockStats: [{ done: 0, firstTry: 0 }]
         };
         sb.countDailyRoundTask({ dailyRoundTask: true, reviewScope: "interval-melodic", reviewKey: key, hadWrongAttempt: false }, { solved: true });
         return sb.buildDailyRoundSummary(r, { completed: true });
@@ -81,7 +81,7 @@ module.exports = (t) => {
       const r = appState.dailyRound = {
         active: true, plan: { length: 12, blocks: [block, { ...block, level: 2 }] },
         blockIdx: 0, results: {}, done: 0, doneInBlock: 0, solved: 0, firstTry: 0,
-        blockStats: [{ done: 0, firstTry: 0 }, { done: 0, firstTry: 0 }], statusBefore: {}
+        blockStats: [{ done: 0, firstTry: 0 }, { done: 0, firstTry: 0 }]
       };
       for (const result of sequence) {
         if (result === "|") { r.blockIdx++; continue; }

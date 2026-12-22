@@ -1190,7 +1190,7 @@ function finalizeSoundstageCorrect(ex, btnEl = null, inputEvent = null, customFe
       if (state.currentView !== "exercise" || state.currentExercise !== ex || state.exam?.active) return;
       if (typeof generateExercise === "function") generateExercise();
       if (shouldAutoContinue && typeof playSequence === "function") playSequence();
-    }, 1850);
+    }, holdForStageMoment(1850));
   }
 }
 

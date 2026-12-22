@@ -93,7 +93,7 @@ module.exports = (t) => {
         }
         return null;
       };
-      for (const id of ["a11yAnnouncer", "a11yToastAnnouncer"]) assert.strictEqual(parentTag(id), "body", `#${id} liegt nicht direkt im body`);
+      for (const id of ["a11yAnnouncer", "a11yToastAnnouncer", "a11yMomentAnnouncer"]) assert.strictEqual(parentTag(id), "body", `#${id} liegt nicht direkt im body`);
       // Der Umzug erkennt offene Dialoge an genau diesen Attributen auf dem Element, das verborgen wird
       for (const id of Object.values(getLex("MODAL_BACKDROP_IDS"))) {
         assert.match((html.match(new RegExp(`<div id="${id}"[^>]*>`)) || [""])[0], /role="dialog" aria-modal="true"/, `#${id}: role/aria-modal fehlt`);

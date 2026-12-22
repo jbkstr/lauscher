@@ -1068,9 +1068,10 @@ function clearLearningPathRun() {
 
 /**
  * Nach jeder gezählten Aufgabe (recordPracticeNodeResult): Wird die Stufe des laufenden Pfad-Schritts
- * gerade sicher, gibt es einen Toast mit „Weiter“ zum nächsten offenen Schritt.
+ * gerade sicher, gibt es einen Toast mit „Weiter“ zum nächsten offenen Schritt. „Sitzt sicher“ steht dort nur,
+ * wenn es nicht schon die Bühne sagt (isOnStage, js/stage-moments.js).
  */
-function noteLearningPathNodeResult(nodeKey, wasMastered, mastered) {
+function noteLearningPathNodeResult(nodeKey, wasMastered, mastered, isOnStage = false) {
   if (!mastered || wasMastered) return;
   const hit = getCurrentLearningPathRunEntry();
   if (!hit || getLearningPathStepKey(hit.entry.step) !== nodeKey) return;
@@ -1086,11 +1087,14 @@ function noteLearningPathNodeResult(nodeKey, wasMastered, mastered) {
     );
     return;
   }
+  const stepText = isOnStage
+    ? tr("Schritt geschafft", "Step done")
+    : tr("Schritt geschafft – sitzt sicher.", "Step done – you’ve got it.");
   if (!progress.next) {
-    showAppToast(tr("Schritt geschafft – sitzt sicher.", "Step done – you’ve got it."), "success");
+    showAppToast(stepText, "success");
     return;
   }
-  showAppToast(tr("Schritt geschafft – sitzt sicher.", "Step done – you’ve got it."), "success", 6500, {
+  showAppToast(stepText, "success", 6500, {
     actionLabel: tr("Weiter", "Next"),
     onAction: () => continueLearningPath(pathId)
   });

@@ -153,7 +153,7 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
         audioEngine.registerTimer(() => {
           if (audioEngine.playbackId !== delayPlaybackId) return;
           advanceToNextExercise();
-        }, delayMs);
+        }, holdForStageMoment(delayMs, advanceToNextExercise));
       }
     };
 
@@ -198,7 +198,7 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
           audioEngine.registerTimer(() => {
             if (audioEngine.playbackId !== arpeggioPlaybackId) return;
             advanceToNextExercise();
-          }, Math.max(nextExerciseDelayMs, showedIntervalVisual ? 1750 : 0));
+          }, holdForStageMoment(Math.max(nextExerciseDelayMs, showedIntervalVisual ? 1750 : 0), advanceToNextExercise));
         },
         () => scheduleSimpleRevealAdvance(arpeggioPlaybackId, showedIntervalVisual ? 1750 : 1050)
       );
@@ -592,7 +592,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
     if (state.settings.rhythmDictationAutoNext) {
       playSequence();
     }
-  }, 1150);
+  }, holdForStageMoment(1150));
 }
 
 /**
@@ -1248,7 +1248,7 @@ function finishRhythmTapRound() {
       if (state.currentView !== "exercise" || state.settings.mode !== "rhythm-tap") return;
       generateExercise();
       playSequence();
-    }, 1350);
+    }, holdForStageMoment(1350));
   }
 
   return res;

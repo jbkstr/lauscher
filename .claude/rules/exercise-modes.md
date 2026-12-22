@@ -16,6 +16,7 @@ paths:
   - "js/interval-help.js"
   - "js/musical-moments.js"
   - "js/musical-moments-harmony.js"
+  - "js/stage-moments.js"
   - "js/sing-match.js"
   - "js/midi-play.js"
   - "js/soundstage.js"
@@ -53,6 +54,15 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - **Ausklang:** Ab `endSec` verklingen alle Töne gemeinsam über `ECHO_FADE_SEC` (1 s), Akkordwechsel gehen mit `ECHO_PEDAL_SEC` ineinander über. Beides steht als `releaseSec` an jedem Ton, `createEchoScore` rechnet es aus. Ohne Angabe gilt der kurze Ausklang des eingestellten Klavierklangs (0,42 s), der den letzten Ton abschneidet.
 - Danach bleibt es rund 0,4 bis 0,5 s still, erst dann kommt die nächste Aufgabe (`ECHO_TAIL_MS`, mit viel Hall `ECHO_ROOM_TAIL_MS`). Sie kommt 1,1 s später als ohne Klang (1,05 s), bei drei Akkorden 1,4 s, mit viel Hall jeweils 0,4 s mehr. Diese Wartezeit hat der Nutzer ausdrücklich gelobt, mehr Ruhe also nur innerhalb dieser Zeit schaffen. Tipp auf Bühne, Kachel oder „Weiter“ überspringt (`skipSuccessEcho`). Die Sitzung hängt nur an `audioEngine.playbackId`, jedes `stopPlayback()` beendet sie mit.
 - Tonsatz: Anschlag zwischen 0,41 und 0,94 (sonst lädt das Klavier eine weitere Anschlagsstufe), Bass mindestens eine Quinte unter dem tiefsten Klangton, kein Ton schlägt zweimal dicht hintereinander an. Die Suite `musical-moments` zählt alle Fälle durch. Die Tonart steht nur im Text, wenn beide Töne so geschrieben sind, wie sie dort heißen (`getIntervalEchoKeyName`: Stufe und Vorzeichen, F–Ges ist Ges-Dur, F–Fis nicht Fis-Dur).
+
+## Momente auf der Bühne (js/stage-moments.js)
+
+- **„Sitzt jetzt sicher“, „Sitzt weiter sicher“ (Auffrischung bestanden), „Sitzt dauerhaft“:** `recordPracticeNodeResult` erkennt den Wechsel (`getLevelChangeKind`) und gibt ihn an `noteLevelChange`. Jeder Wechsel hat genau einen Empfänger: Tagesrunde, Übe-Mix und Vergleichs-Drill nennen ihn im Rückblick (`getLevelChangeLines`, nur Stufen, die am Ende noch sicher sind; endet die Runde ohne Rückblick, im Toast), sonst nennt ihn die Bühne. Kein Fenster, kein Profilfeld.
+- **Ablauf:** 0,45 s „RICHTIG!“, dann drei eigene Zeilen (`#stageMomentKicker`, `#stageMomentName`, `#stageMomentLevel`), nach 3,2 s die nächste Aufgabe. Ein Tipp auf die Bühne geht sofort weiter. Übungen mit eigenem Weiter-Timer geben ihre Wartezeit durch `holdForStageMoment(ms)`, sonst kommt die nächste Aufgabe zu früh (Test „Alle Mechaniken: „Sitzt jetzt sicher“ …“ in answers.test.js). Ohne Moment bleibt die Wartezeit unverändert. Nur das Notenlesen läuft im eigenen Takt weiter.
+- **Platz:** Die Zeilen tragen die Klassen der gewohnten und verdichten sich mit. Fehlt eine, rückt der Text auf. Lange Stufennamen werden gekürzt statt abgeschnitten (`getLevelNameVariants`, gemessen mit `isStageLineCut`). In den Toast kommt der Wechsel, wenn die Bühne keinen Platz hat oder er weniger als 0,7 s zu sehen war, etwa weil „Weiter“ getippt wurde oder ein Fenster ihn verdeckt.
+- **„Vorhin verwechselt, jetzt erkannt“** gehört zu `review-comeback`: einmal je Verwechslung beim ersten Treffer danach (`ex.isComeback`, gesetzt in `noteSessionReviewAnswer` und `noteNotationReviewAnswer`). Der Satz steht als dritte Bühnenzeile, wo er ganz hineinpasst, dazu klingt die Antwort so voll wie zehn richtige in Folge (`COMEBACK_ECHO_FULLNESS`). Die Serie beginnt nach dem Fehler trotzdem bei null. Wird dabei auch die Stufe sicher, hat das Vorrang.
+- Ohne „Fortschrittshinweise“, in Prüfungen, im Hörvergleich und im Nur-Hören-Modus entfallen die Texte (`canShowStageMoment`). Ist nur der Klang aus, bleiben sie. Ansage über `#a11yMomentAnnouncer`, damit sie „Richtig: …“ nicht verdrängt.
+- Neue Übung mit eigenen Stufennamen: `describePracticeNode` (js/categories.js) muss den Schlüssel aus `levelStats` richtig benennen.
 
 ## Entdecker-Modus (js/explorer.js)
 

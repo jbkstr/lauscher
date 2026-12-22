@@ -143,7 +143,18 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
       .forEach(k => { delete all[k]; });
   }
   if (typeof scheduleReviewWeightsSave === "function") scheduleReviewWeightsSave();
-  if (typeof noteLearningPathNodeResult === "function") noteLearningPathNodeResult(nodeKey, wasMastered, mastered);
+  // Bühne oder Rückblick nennen den Wechsel (js/stage-moments.js)
+  const change = getLevelChangeKind(wasMastered, mastered, prev?.[5] || 0, refresh[0]);
+  const isOnStage = change ? noteLevelChange(nodeKey, change) : false;
+  if (typeof noteLearningPathNodeResult === "function") noteLearningPathNodeResult(nodeKey, wasMastered, mastered, isOnStage);
+}
+
+/** Was die gerade gelöste Aufgabe am Stand ihrer Stufe geändert hat: neu sicher, Auffrischung bestanden, dauerhaft verfestigt */
+function getLevelChangeKind(wasMastered, mastered, stageBefore, stageAfter) {
+  if (!mastered) return null;
+  if (!wasMastered) return "mastered";
+  if (stageAfter <= stageBefore) return null;
+  return stageAfter >= NODE_REFRESH_INTERVAL_DAYS.length ? "lasting" : "refreshed";
 }
 
 function countRecentFirstTry(solved, bits) {
@@ -4629,6 +4640,31 @@ function formatAutoQuickMixDisplay(item) {
     subtitle,
     category: item.category || (typeof MODE_CATEGORY_MAP !== "undefined" ? MODE_CATEGORY_MAP[mode] : "")
   };
+}
+
+/** Stufen-Schlüssel aus profile.levelStats → Anzeigename, z. B. { title: "Intervalle (Aufwärts)", level: "Stufe 3 (Dur 5–8)" } */
+function describePracticeNode(nodeKey) {
+  const [rawMode, rawLevel, ...options] = String(nodeKey || "").split(":");
+  const rhythmRead = rawMode === "rhythm-tap-read";
+  const mode = rhythmRead ? "rhythm-tap" : rawMode;
+  const title = getExerciseModeLocalizedName(mode);
+  if (mode === "melody") {
+    const [melodyKeyMode, melodyOctaveMode, melodyStyle] = options;
+    const { subtitle } = formatAutoQuickMixDisplay({ mode, melodyRange: rawLevel, melodyKeyMode, melodyOctaveMode });
+    return { title, level: `${subtitle} • ${getMelodyStyleLabel(melodyStyle)}` };
+  }
+  const lvl = parseInt(rawLevel, 10) || 1;
+  // Kadenzen, Doppelsystem und Akkordlesen haben Stufennamen, die getLevelDisplayForMix nicht kennt
+  const isCadence = isCadenceMode(mode);
+  const ownTag = isCadence ? getCadenceLevelTag(lvl)
+    : (mode === "notation-grand" ? getNotationGrandLevelTag(lvl) : (mode === "notation-chords" ? getNotationChordLevelTag(lvl) : ""));
+  const level = ownTag
+    ? tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl, lbl: ownTag })
+    : formatAutoQuickMixDisplay({ mode, level: lvl, rhythmRead }).subtitle;
+  const detail = isCadence
+    ? (options[0] === "random" ? tr("Zufallstakt", "Random Bar") : "")
+    : (options[0] ? getLocalizedExerciseNotationKeyLabel(mode, lvl, options[0], true) : "");
+  return { title, level: [level, detail].filter(Boolean).join(" • ") };
 }
 
 function launchAutoQuickMixItem(item, returnView = state.currentView === "home" ? "home" : "space") {

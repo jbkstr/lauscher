@@ -802,7 +802,7 @@ function scheduleRhythmEntryAdvance(ex, withAudio) {
   audioEngine.registerTimer(() => {
     if (state.currentView !== "exercise" || state.exam?.active || !state.settings.autoNextAfterCorrect) return;
     if (state.currentExercise === ex && ex.targetItem === target) advanceRhythmEntry(ex);
-  }, delay);
+  }, holdForStageMoment(delay));
 }
 
 function advanceRhythmEntry(ex) {

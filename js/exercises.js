@@ -2939,7 +2939,7 @@ function completeMelodyFreeSlot(ex, currentSlotIdx, triggerEl, options = {}) {
     if (state.settings.melodyAutoNext) {
       playSequence();
     }
-  }, 1150);
+  }, holdForStageMoment(1150));
 }
 
 /**

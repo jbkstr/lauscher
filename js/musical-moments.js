@@ -18,6 +18,7 @@ const ECHO_TAIL_MS = 1050;            // rund 0,6 s hörbarer Ausklang, dann Sti
 const ECHO_ROOM_TAIL_MS = 1450;       // mit viel Hall (Streicher, Bläser, Stimme, Konzertsaal) klingt es länger aus
 const ECHO_ROOM_MIN_REVERB = 0.3;
 const ECHO_SKIP_GUARD_MS = 320;       // ein Doppeltipp auf die Antwort überspringt den Klang nicht
+const COMEBACK_ECHO_FULLNESS = 3;     // „Vorhin verwechselt, jetzt erkannt“ klingt so voll wie zehn richtige Antworten in Folge
 
 // Leiser als die Aufgabe. Nie unter 0,41: Darunter lädt das Klavier eigens seine leise Anschlagsstufe nach.
 const ECHO_VELOCITY = Object.freeze({ first: 0.6, second: 0.72, arrival: 0.66, left: 0.46, run: 0.46, runEnd: 0.42 });
@@ -253,7 +254,7 @@ function pickSuccessEchoScene(itemKey, contexts) {
   return { style, context: contexts[contextIdx] };
 }
 
-/** Ab 3, 5 und 10 richtigen Antworten in Folge klingt die Antwort eine Spur voller. */
+/** Ab 3, 5 und 10 richtigen Antworten in Folge klingt die Antwort eine Spur voller, höchstens Stufe 3. */
 function getSuccessEchoFullness(streakCount) {
   return [3, 5, 10].filter(min => streakCount >= min).length;
 }
@@ -266,7 +267,8 @@ function prepareSuccessEcho(ex, streakCount = 0) {
   if (typeof build !== "function") return null;
   // Ohne hörbaren Akkordklang (stumm, Mixer aus, Ton noch nie gestartet) geht es ohne Wartezeit weiter
   if (!audioEngine.isInitialized || state.master.muted || !(state.master.volume > 0) || !audioEngine.getActiveChordStems().length) return null;
-  const echo = build(ex, { fullness: getSuccessEchoFullness(streakCount) });
+  const fullness = ex.isComeback ? COMEBACK_ECHO_FULLNESS : getSuccessEchoFullness(streakCount);
+  const echo = build(ex, { fullness });
   return echo?.events?.length ? echo : null;
 }
 

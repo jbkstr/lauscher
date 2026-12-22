@@ -425,7 +425,7 @@ function handleMidiPlaySolved(ex, headline, subline) {
       if (state.currentView === "exercise" && state.currentExercise === ex && ex.isSolved) {
         generateExercise();
       }
-    }, MIDI_PLAY_CONFIG.autoNextDelayMs);
+    }, holdForStageMoment(MIDI_PLAY_CONFIG.autoNextDelayMs));
   }
 }
 

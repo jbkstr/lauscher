@@ -951,7 +951,7 @@ function applySingSequenceResult(ex, res) {
         if (state.currentView !== "exercise" || state.currentExercise !== ex) return;
         generateExercise();
         startSingMatchRound({ withPrompt: true });
-      }, SING_MATCH_CONFIG.autoNextDelayMs);
+      }, holdForStageMoment(SING_MATCH_CONFIG.autoNextDelayMs));
     }
     return;
   }
@@ -1031,7 +1031,7 @@ function applySingMatchResult(ex, res) {
         if (state.currentView !== "exercise" || state.currentExercise !== ex) return;
         generateExercise();
         startSingMatchRound({ withPrompt: true });
-      }, SING_MATCH_CONFIG.autoNextDelayMs);
+      }, holdForStageMoment(SING_MATCH_CONFIG.autoNextDelayMs));
     }
     return;
   }
