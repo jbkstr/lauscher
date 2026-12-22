@@ -892,8 +892,11 @@ html.is-pinch-zoomed .view-container {
   outline: none;
 }
 
-/* Willkommens-Assistent: Schritt-Überschriften bekommen den Fokus nur programmatisch (tabindex="-1") */
-.welcome-onboarding [tabindex="-1"]:focus {
+/* Überschriften, die den Fokus nur programmatisch bekommen (tabindex="-1"): Schritte im Willkommens-Assistenten,
+   Prüfungsfrage und Prüfungsergebnis */
+.welcome-onboarding [tabindex="-1"]:focus,
+.input-prompt:focus,
+.exam-result-title:focus {
   outline: none;
 }
 

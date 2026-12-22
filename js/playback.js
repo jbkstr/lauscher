@@ -1214,6 +1214,7 @@ function finishRhythmTapRound() {
           tol: ex.toleranceMs
         });
     }
+    announceStageFeedback();
   }
 
   const titleEl = document.getElementById("rhythmPadTitle");

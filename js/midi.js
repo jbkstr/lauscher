@@ -1186,6 +1186,7 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
           "Spiele den Akkord in der notierten Oktavlage!",
           "Play the chord in the written octave!"
         );
+        announceStageFeedback();
       } else if (res.status === "incomplete" && res.matchedCount > 0) {
         setCentralStageMode("stage-playing");
         updateStageMascot("listening");
@@ -1195,6 +1196,7 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
         });
         document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
         document.getElementById("stageFunctionText").textContent = tr("Halte alle Töne in beiden Systemen gleichzeitig gedrückt!", "Hold all notes in both staves together!");
+        announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
       } else if (res.status === "wrong-notes" && held.length >= targetMidis.length) {
         setCentralStageMode("stage-wrong");
         updateStageMascot("thinking");
@@ -1204,6 +1206,7 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
           "Prüfe Vorzeichen und Lage im Notensystem.",
           "Check accidentals and octave on the staff."
         );
+        announceStageFeedback();
       }
     }
     return;
@@ -1250,6 +1253,7 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
           "Spiele den Akkord in der notierten Oktavlage!",
           "Play the chord in the written octave!"
         );
+        announceStageFeedback();
       } else if (res.status === "incomplete" && res.matchedCount > 0) {
         setCentralStageMode("stage-playing");
         updateStageMascot("listening");
@@ -1259,6 +1263,7 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
         });
         document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
         document.getElementById("stageFunctionText").textContent = tr("Halte alle Akkordtöne gleichzeitig gedrückt!", "Hold all chord tones together!");
+        announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
       } else if (res.status === "wrong-notes" && held.length >= targetMidis.length) {
         setCentralStageMode("stage-wrong");
         updateStageMascot("thinking");
@@ -1268,6 +1273,7 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
           "Prüfe Vorzeichen und Lage im Notensystem.",
           "Check accidentals and octave on the staff."
         );
+        announceStageFeedback();
       }
     }
     return;
@@ -1364,6 +1370,7 @@ function handleSolfegeMidiNoteOn(ex, midi, velocity) {
     document.getElementById("stageSubtext").textContent = tr("NICHT IN DER TONLEITER", "OUTSIDE THE SCALE");
     document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)}? ${tr("Nein", "No")}`;
     document.getElementById("stageFunctionText").textContent = tr("Dieser Ton gehört nicht zur aktuellen Tonleiter.", "That note is not in the current scale.");
+    announceStageFeedback();
   }
 }
 
@@ -1400,6 +1407,7 @@ function handleMelodyMidiNoteOn(ex, midi, velocity) {
     document.getElementById("stageSubtext").textContent = tr("NICHT IN DER TONLEITER", "OUTSIDE THE SCALE");
     document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)}? ${tr("Nein", "No")}`;
     document.getElementById("stageFunctionText").textContent = tr("Dieser Ton gehört nicht zur aktuellen Tonleiter.", "That note is not in the current scale.");
+    announceStageFeedback();
   }
 }
 

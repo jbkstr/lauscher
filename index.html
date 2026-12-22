@@ -1628,8 +1628,6 @@
     <!-- =====================================================
          ANSICHT 4: AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
          ===================================================== -->
-    <!-- Barrierefreiheit: unsichtbare Ansage für Bildschirmleser (Richtig/Falsch) -->
-    <div id="a11yAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
     <main id="viewExercise" class="view-exercise-container hidden">
 
       <div id="examStatusBar" class="exam-status-bar hidden">
@@ -1846,7 +1844,7 @@
         </div>
 
         <div class="input-header">
-          <span id="inputPromptText" class="input-prompt">Tippe Stufe für Takt 4:</span>
+          <span id="inputPromptText" class="input-prompt" role="heading" aria-level="2" tabindex="-1">Tippe Stufe für Takt 4:</span>
           <div class="input-header-actions">
             <button id="answerSoundToggleBtn" type="button" class="answer-sound-btn hidden" aria-pressed="true" title="Abspielen der richtigen Note ein-/ausschalten (Aus = stumm zur nächsten Note)" data-i18n-title="ex.answerSoundTitle" data-i18n-aria="ex.answerSoundAria">
               <svg class="answer-sound-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2885,32 +2883,32 @@
             <div class="mixer-list">
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.piano">Klavier</span>
-                <input type="range" id="mixPiano" min="0" max="1" step="0.05" value="0.90">
+                <input type="range" id="mixPiano" min="0" max="1" step="0.05" value="0.90" aria-label="Klavier" data-i18n-aria="mixer.piano">
                 <span id="valPiano" class="mixer-val">90%</span>
               </div>
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.guitar">Gitarre</span>
-                <input type="range" id="mixGuitar" min="0" max="1" step="0.05" value="0.00">
+                <input type="range" id="mixGuitar" min="0" max="1" step="0.05" value="0.00" aria-label="Gitarre" data-i18n-aria="mixer.guitar">
                 <span id="valGuitar" class="mixer-val is-zero">0%</span>
               </div>
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.strings">Streicher</span>
-                <input type="range" id="mixStrings" min="0" max="1" step="0.05" value="0.00">
+                <input type="range" id="mixStrings" min="0" max="1" step="0.05" value="0.00" aria-label="Streicher" data-i18n-aria="mixer.strings">
                 <span id="valStrings" class="mixer-val is-zero">0%</span>
               </div>
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.brass">Bläser</span>
-                <input type="range" id="mixBrass" min="0" max="1" step="0.05" value="0.00">
+                <input type="range" id="mixBrass" min="0" max="1" step="0.05" value="0.00" aria-label="Bläser" data-i18n-aria="mixer.brass">
                 <span id="valBrass" class="mixer-val is-zero">0%</span>
               </div>
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.voice">Stimme</span>
-                <input type="range" id="mixVoice" min="0" max="1" step="0.05" value="0.00">
+                <input type="range" id="mixVoice" min="0" max="1" step="0.05" value="0.00" aria-label="Stimme" data-i18n-aria="mixer.voice">
                 <span id="valVoice" class="mixer-val is-zero">0%</span>
               </div>
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.bass">Bass</span>
-                <input type="range" id="mixBass" min="0" max="1" step="0.05" value="0.00">
+                <input type="range" id="mixBass" min="0" max="1" step="0.05" value="0.00" aria-label="Bass" data-i18n-aria="mixer.bass">
                 <span id="valBass" class="mixer-val is-zero">0%</span>
               </div>
             </div>
@@ -4167,7 +4165,7 @@
 
               <div class="cp-hue-row">
                 <span class="cp-ch-badge ch-hue" data-i18n="space.hueLabel">Farbton</span>
-                <input id="cpHueSlider" class="cp-range cp-range-hue" type="range" min="0" max="360" step="1" value="38">
+                <input id="cpHueSlider" class="cp-range cp-range-hue" type="range" min="0" max="360" step="1" value="38" aria-label="Farbton" data-i18n-aria="space.hueLabel">
                 <span id="cpHueVal" class="cp-hue-val">38°</span>
               </div>
 
@@ -4585,7 +4583,12 @@
     </div>
   </div>
 
-  <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
+  <!-- Barrierefreiheit: unsichtbare Ansagen für Bildschirmleser (announceForScreenReader in js/exercise-stage.js).
+       Außerhalb von .app-shell, die bei offenen Dialogen inert ist. Toasts haben einen eigenen Bereich, damit sie das
+       Ergebnis einer Antwort nicht verdrängen; #appToast selbst ist bis zum Einblenden nicht gerendert. -->
+  <div id="a11yAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11yToastAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="appToast" class="app-toast hidden"></div>
 
   <!-- Dezenter Rand-Pfeil-Indikator für die iOS-Zurück-Wischgeste (nur native iOS-App / Standalone-PWA) -->
   <div id="iosEdgeBackIndicator" class="ios-edge-back-indicator" aria-hidden="true">

@@ -413,6 +413,7 @@ function handleMidiPlaySolved(ex, headline, subline) {
       : tr("SAUBER GESPIELT!", "NICELY PLAYED!");
     document.getElementById("stageMainText").textContent = headline;
     document.getElementById("stageFunctionText").textContent = subline;
+    announceStageFeedback();
     if (typeof renderStageStreakUI === "function") renderStageStreakUI();
   }
 
@@ -501,6 +502,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
           { name: task.intervalName, arrow: task.directionArrow, root: task.rootLabel || formatMidiNoteDisplay(task.rootMidi) }
         );
       }
+      announceStageFeedback();
     }
     renderMidiPlayPad(ex);
     return res;
@@ -560,6 +562,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
           ? tr("Tippe alle Akkordtöne an – nochmal tippen hebt die Auswahl auf.", "Tap all chord tones — tap again to deselect.")
           : tr("Halte alle Akkordtöne gleichzeitig gedrückt!", "Hold all chord tones together!");
       }
+      announceStageFeedback(isWrongAttempt ? {} : { delayMs: A11Y_PROGRESS_DELAY_MS });
     }
     renderMidiPlayPad(ex);
     syncMidiPlayFallbackKeyboardMarks(ex);
@@ -593,6 +596,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
         });
         document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)} ✓`;
         document.getElementById("stageFunctionText").textContent = tr("Weiter aufwärts zum nächsten Ton!", "Continue upward to the next note!");
+        announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
       }
       renderMidiPlayPad(ex);
       syncMidiPlayFallbackKeyboardMarks(ex);
@@ -622,6 +626,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
           ? tf("Starte auf dem Grundton {root}!", "Start on the root note {root}!", { root: task.rootName })
           : tr("Prüfe den Halbton-/Ganztonschritt und probiere diesen Ton nochmal.", "Check the half/whole step and try this note again.");
       }
+      announceStageFeedback();
     }
     renderMidiPlayPad(ex);
     return res;
@@ -702,6 +707,7 @@ function handleMidiPlayExamNoteOn(ex, midi, options = {}) {
           "Tippe auf „Antwort prüfen“, sobald dein Akkord steht.",
           "Tap “Check Answer” once your chord is ready."
         );
+        announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
       }
       renderMidiPlayPad(ex);
       syncMidiPlayFallbackKeyboardMarks(ex);
@@ -735,6 +741,7 @@ function handleMidiPlayExamNoteOn(ex, midi, options = {}) {
         "Halte alle Akkordtöne gleichzeitig gedrückt!",
         "Hold all chord tones together!"
       );
+      announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
     }
     renderMidiPlayPad(ex);
     return res;
@@ -805,6 +812,7 @@ function handleMidiPlayExamNoteOn(ex, midi, options = {}) {
         document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)} (${tr("Ziel", "Target")}: ${formatMidiNoteDisplay(expMidi)})`;
         document.getElementById("stageFunctionText").textContent = tr("Spiele die Tonleiter einfach weiter bis zum Schluss!", "Keep playing the rest of the scale to the end!");
       }
+      announceStageFeedback(isBlind || stepRes.ok ? { delayMs: A11Y_PROGRESS_DELAY_MS } : {});
     }
     renderMidiPlayPad(ex);
     syncMidiPlayFallbackKeyboardMarks(ex);

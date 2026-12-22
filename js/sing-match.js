@@ -1017,6 +1017,7 @@ function applySingMatchResult(ex, res) {
       ? tr("Getroffen – ein Hauch zu hoch.", "Got it — a touch sharp.")
       : (res.direction === "low" ? tr("Getroffen – ein Hauch zu tief.", "Got it — a touch flat.") : tr("Genau in der Mitte.", "Right in the middle."));
     setSingMatchStageText(getPersonalizedCorrectStageSubtext(tr("GETROFFEN!", "SPOT ON!")), ex.singTask.taskMain, hint);
+    announceForScreenReader(["high", "low"].includes(res.direction) ? hint : `${tr("Getroffen!", "Spot on!")} ${hint}`);
     revealSingMatchTargetCard(ex);
     if (shouldPlayCorrectAnswerAudio()) {
       audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.9, null, "interval");
@@ -1043,6 +1044,7 @@ function applySingMatchResult(ex, res) {
       tr("Ich habe dich nicht gehört", "I didn’t hear you"),
       tr("Sing etwas lauter oder näher am Gerät – und halte den Ton kurz.", "Sing a little louder or closer to the device — and hold the note briefly.")
     );
+    announceSingMatchStageText();
     return;
   }
 
@@ -1071,6 +1073,7 @@ function applySingMatchResult(ex, res) {
       `${tf("Gesucht: {target}.", "Target: {target}.", { target: ex.singTask.taskLabel })} ${dirText}`
     );
   }
+  announceSingMatchStageText();
 }
 
 // ---------- Bühne: Texte & Singspur ----------
@@ -1078,6 +1081,11 @@ function applySingMatchResult(ex, res) {
 function setSingMatchStageMode(mode) {
   _singMatch.stageMode = mode;
   setCentralStageMode(mode);
+}
+
+// Ohne Kopfzeile, wie bei den Tonfolgen (js/sing-melody.js)
+function announceSingMatchStageText() {
+  announceFeedbackLines(["", ..._singMatch.stageText.slice(1)]);
 }
 
 function setSingMatchStageText(sub, main, desc) {

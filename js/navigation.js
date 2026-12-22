@@ -623,6 +623,7 @@ function syncModalAccessibility(modalName) {
 }
 
 let _activeSettingsSubView = null;
+let _settingsMainScrollTop = 0; // Scrollstand der Übersicht, solange eine Unter-Ansicht offen ist
 
 function isSettingsSubViewOpen() {
   return Boolean(_activeSettingsSubView);
@@ -666,11 +667,13 @@ function openSettingsSubView(subKey) {
   const subTitle = document.getElementById("settingsSubTitle");
   const backBtn = document.getElementById("settingsSubBackBtn");
   const dialog = document.querySelector("#settingsBackdrop .modal-dialog");
+  const body = document.getElementById("settingsModalBody");
   if (!mainPane || !subPane) return;
 
   const targetPanel = subPane.querySelector(`[data-settings-sub="${subKey}"]`);
   if (!targetPanel) return;
 
+  if (!_activeSettingsSubView) _settingsMainScrollTop = body?.scrollTop || 0;
   _activeSettingsSubView = subKey;
   mainPane.classList.add("hidden");
   subPane.classList.remove("hidden");
@@ -700,7 +703,6 @@ function openSettingsSubView(subKey) {
     syncExplorerModeUI();
   }
 
-  const body = document.getElementById("settingsModalBody");
   if (body) body.scrollTop = 0;
   try { backBtn?.focus({ preventScroll: true }); } catch (_) {}
 }
@@ -734,6 +736,14 @@ function closeSettingsSubView() {
   if (subTitle) subTitle.classList.add("hidden");
   if (backBtn) backBtn.classList.add("hidden");
   if (dialog) dialog.classList.remove("is-settings-sub");
+
+  // Rückweg in die Übersicht (nicht beim Schließen des Fensters): an derselben Stelle weiter, Fokus auf der Zeile, die geöffnet wurde
+  if (getOpenModalName() !== "settings") return;
+  const body = document.getElementById("settingsModalBody");
+  if (body) body.scrollTop = _settingsMainScrollTop;
+  const opener = mainPane?.querySelector(`[data-settings-sub-open="${prevSub}"]`);
+  const focusTarget = opener && !opener.closest(".hidden") ? opener : dialog;
+  try { focusTarget?.focus({ preventScroll: true }); } catch (_) {}
 }
 
 function setModalVisibility(modalName) {
@@ -825,6 +835,15 @@ function isPillPopoverOpen(popId) {
   return Boolean(el && !el.classList.contains("hidden"));
 }
 
+// Für Escape und „Zurück“ zählt nur ein Fenster, das gerade zu sehen und bedienbar ist – nicht eines, das in einer
+// ausgeblendeten Ansicht oder hinter einem Dialog offen geblieben ist (es würde den Tastendruck sonst schlucken).
+function isPillPopoverReachable(popId) {
+  if (!isPillPopoverOpen(popId)) return false;
+  const el = document.getElementById(popId);
+  if (el.closest?.("[inert]")) return false;
+  return typeof el.getClientRects !== "function" || el.getClientRects().length > 0;
+}
+
 // aria-expanded der Pillen folgt der Sichtbarkeit ihres Fensters – egal, welcher Code es öffnet oder schließt.
 // Nur echte Knöpfe bekommen es (das Ziel-Badge ist nur bei wählbarem Grundton ein Knopf).
 function syncPillPopoverExpanded() {
@@ -859,13 +878,15 @@ function initPillPopoverA11y() {
 function closeTransientPopoversFromKeyboard() {
   // Offene Stufen-Liste im Fenster „Fortschritt zurücksetzen“ zuerst schließen
   if (typeof closeCategoryProgressResetDropdown === "function" && closeCategoryProgressResetDropdown()) return;
-  const open = PILL_POPOVER_PAIRS.find(([popId]) => isPillPopoverOpen(popId));
+  const open = PILL_POPOVER_PAIRS.find(([popId]) => isPillPopoverReachable(popId));
   const resetOpen = typeof isCategoryProgressResetOpen === "function" && isCategoryProgressResetOpen();
   const active = document.activeElement;
   const pop = open ? document.getElementById(open[0]) : (resetOpen ? document.getElementById("categoryProgressResetPopover") : null);
   const btn = open ? document.getElementById(open[1]) : (resetOpen ? document.getElementById("categoryProgressResetBtn") : null);
   const focusBelongs = Boolean(pop && btn && (active === btn || !active || active === document.body || pop.contains?.(active)));
   closeTransientPopovers();
+  // Wie „Zurück“ schließt Escape auch die automatische Mitsing-Einführung
+  if (open?.[0] === "singAlongHint" && typeof closeSingAlongHint === "function") closeSingAlongHint({ intro: true });
   if (focusBelongs) btn.focus?.({ preventScroll: true });
 }
 
@@ -1172,7 +1193,7 @@ function navigateBackFromUI() {
 }
 
 function hasOpenTransientPopover() {
-  return PILL_POPOVER_PAIRS.some(([popId]) => isPillPopoverOpen(popId)) || (typeof isCategoryProgressResetOpen === "function" && isCategoryProgressResetOpen()) || Boolean(typeof _openMixMenuId !== "undefined" && _openMixMenuId) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
+  return PILL_POPOVER_PAIRS.some(([popId]) => isPillPopoverReachable(popId)) || (typeof isCategoryProgressResetOpen === "function" && isCategoryProgressResetOpen()) || Boolean(typeof _openMixMenuId !== "undefined" && _openMixMenuId) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
 }
 
 function minimizeOrExitNativeApp() {

@@ -9,5 +9,5 @@ paths:
 - **Wiederkehrende Maße:** 8-px-Parameter-Chips, 12/8-px-Segment-Leisten, 16-px-Karten, 40-px-Listen-Kacheln (Radius 12), Pastell-Kacheln (Salbei, Pfirsich, Flieder), rahmenlose weiße Karten ohne 3D-Kanten oder Diagonal-Verläufe, Überschriften über den Karten statt Karte-in-Karte.
 
 - **Dropdowns:** eigene Dropdowns statt `<select>`: `renderProfileSingleDropdown({containerEl, key, options, selectedKey, onSelect})` für Einfachauswahl, Mehrfachauswahl im gleichen Stil (`multi-dropdown-*`). Das offene Dropdown steht in `_openProfileDropdownKey`; Außenklick und Android-„Zurück“ schließen es automatisch.
-- **Toasts:** `showAppToast(msg, "success"|"error")` (`#appToast`), Rückgängig über `showUndoToast(msg, onUndo)`.
+- **Toasts:** `showAppToast(msg, "success"|"error")` (`#appToast`), Rückgängig über `showUndoToast(msg, onUndo)`. Beide sagen sich über `#a11yToastAnnouncer` selbst an, nicht zusätzlich ansagen.
 - **Ein/Aus:** `.account-switch` (`role="switch"`, `aria-checked`).

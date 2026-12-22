@@ -2885,14 +2885,17 @@ function completeMelodyFreeSlot(ex, currentSlotIdx, triggerEl, options = {}) {
       renderMelodyRhythmPicker(ex);
     }
 
+    const solvedSub = tf("TON {n} RICHTIG", "NOTE {n} CORRECT", { n: currentSlotIdx + 1 });
+    const solvedMain = ex.melodyStyle === "dictation"
+      ? `${getSolfegeDisplayLabel(slot.syllable)} · ${getLocalizedMelodyRhythmValue(slot.rhythmKey).short}`
+      : getSolfegeDisplayLabel(slot.syllable);
+    // Auch während der Wiedergabe, die Bühne bleibt dann unverändert
+    announceFeedbackLines([solvedSub, solvedMain], { delayMs: A11Y_PROGRESS_DELAY_MS });
     if (!state.isPlaying) {
       setCentralStageMode("stage-playing");
       updateStageMascot("happy");
       triggerMascotNod();
-      document.getElementById("stageSubtext").textContent = tf("TON {n} RICHTIG", "NOTE {n} CORRECT", { n: currentSlotIdx + 1 });
-      const solvedMain = ex.melodyStyle === "dictation"
-        ? `${getSolfegeDisplayLabel(slot.syllable)} · ${getLocalizedMelodyRhythmValue(slot.rhythmKey).short}`
-        : getSolfegeDisplayLabel(slot.syllable);
+      document.getElementById("stageSubtext").textContent = solvedSub;
       document.getElementById("stageMainText").textContent = solvedMain;
       document.getElementById("stageFunctionText").textContent = tf("Jetzt gesucht: Ton {n} von {tot}", "Next target: Note {n} of {tot}", { n: nextIdx + 1, tot });
     }
@@ -2926,6 +2929,7 @@ function completeMelodyFreeSlot(ex, currentSlotIdx, triggerEl, options = {}) {
   document.getElementById("stageSubtext").textContent = tf("MELODIE GELÖST! ({tot}/{tot})", "MELODY SOLVED! ({tot}/{tot})", { tot });
   document.getElementById("stageMainText").textContent = getSolvedMelodyLabel(ex.melodySlots);
   document.getElementById("stageFunctionText").textContent = tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
+  announceStageFeedback();
 
   const completionPlaybackId = audioEngine.playbackId;
   audioEngine.registerTimer(() => {
@@ -2967,6 +2971,7 @@ async function handleMelodyRhythmClick(rhythmKey, btn, options = {}) {
       "Notenwert stimmt schon — wähle noch die Tonhöhe auf der Klaviatur!",
       "Note value already matches — now pick the pitch on the keyboard!"
     );
+    announceForScreenReader(document.getElementById("stageFunctionText").textContent);
     return;
   }
 
@@ -2981,6 +2986,7 @@ async function handleMelodyRhythmClick(rhythmKey, btn, options = {}) {
     document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOTENWERT NOCH NICHT", "NOTE {n} OF {tot} • WRONG VALUE", { n: currentSlotIdx + 1, tot });
     document.getElementById("stageMainText").textContent = `${rDef.short} (${rDef.label})? ${tr("Nein", "No")}`;
     document.getElementById("stageFunctionText").textContent = tr("Hör mit dem Puls genau hin oder probiere „Ton nochmal“!", "Listen closely with the pulse or tap “Replay Tone”!");
+    announceStageFeedback();
     return;
   }
 
@@ -3001,6 +3007,7 @@ async function handleMelodyRhythmClick(rhythmKey, btn, options = {}) {
   document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOTENWERT RICHTIG", "NOTE {n} OF {tot} • VALUE CORRECT", { n: currentSlotIdx + 1, tot });
   document.getElementById("stageMainText").textContent = `${rDef.short} • ${rDef.label}`;
   document.getElementById("stageFunctionText").textContent = tr("Jetzt noch die Tonhöhe unten auf der Klaviatur tippen!", "Now tap the matching pitch on the keyboard below!");
+  announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
 }
 
 /**
@@ -3039,6 +3046,7 @@ async function handleMelodyKeyClick(clickedKeyDef, keyBtn, options = {}) {
       "Tonhöhe stimmt schon — wähle noch den Notenwert darüber!",
       "Pitch already matches — now choose the note value above!"
     );
+    announceForScreenReader(document.getElementById("stageFunctionText").textContent);
     return;
   }
 
@@ -3052,6 +3060,7 @@ async function handleMelodyKeyClick(clickedKeyDef, keyBtn, options = {}) {
     document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOCH NICHT", "NOTE {n} OF {tot} • NOT QUITE", { n: currentSlotIdx + 1, tot });
     document.getElementById("stageMainText").textContent = `${getSolfegeDisplayLabel(clickedKeyDef.syllable)}? ${tr("Nein", "No")}`;
     document.getElementById("stageFunctionText").textContent = tr("Tippe weiter oder nutze „Ton nochmal“!", "Keep trying or tap “Replay Tone”!");
+    announceStageFeedback();
     return;
   }
 
@@ -3083,6 +3092,7 @@ async function handleMelodyKeyClick(clickedKeyDef, keyBtn, options = {}) {
   document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • TONHÖHE RICHTIG", "NOTE {n} OF {tot} • PITCH CORRECT", { n: currentSlotIdx + 1, tot });
   document.getElementById("stageMainText").textContent = getSolfegeDisplayLabel(slot.syllable);
   document.getElementById("stageFunctionText").textContent = tr("Jetzt noch den passenden Notenwert darüber wählen!", "Now pick the matching note value above!");
+  announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
 }
 
 

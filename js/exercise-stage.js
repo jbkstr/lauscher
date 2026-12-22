@@ -349,19 +349,65 @@ function initExerciseFitObserver() {
   if (dock) ro.observe(dock);
 }
 
-// Barrierefreiheit: Richtig/Falsch für Bildschirmleser ansagen (#a11yAnnouncer, aria-live="polite").
-// Ein Beobachter auf den Antwort-Kacheln fängt alle Auswertungswege (Übung, Prüfung, Notenlesen) zentral ab.
-let a11yAnnounceTimerId = 0;
+// Barrierefreiheit: Ansagen für Bildschirmleser (aria-live="polite"). Je Bereich gilt die letzte Ansage; Toasts nutzen
+// #a11yToastAnnouncer, damit „Block geschafft“ das Ergebnis der Antwort in #a11yAnnouncer nicht verdrängt.
+const A11Y_ANNOUNCE_DELAY_MS = 60;
+const A11Y_ANNOUNCE_MOVED_DELAY_MS = 180; // nach einem Umzug: bis der Bildschirmleser den Bereich dort kennt
+// Zwischenstände („Akkordton 2/3“): erst ansagen, wenn der gespielte Ton verklungen ist und kein weiterer folgt
+const A11Y_PROGRESS_DELAY_MS = 700;
+const _a11yAnnounceTimerIds = {};
 
-function announceForScreenReader(text) {
-  const el = document.getElementById("a11yAnnouncer");
-  if (!el || !text) return;
-  el.textContent = "";
-  clearTimeout(a11yAnnounceTimerId);
+// Ein offener Dialog sperrt alles außerhalb (inert, aria-modal): Vorgelesen wird dann nur, was in ihm steht
+function getA11yAnnouncerHost() {
+  const dialogs = document.querySelectorAll('[role="dialog"][aria-modal="true"]:not(.hidden, .modal-hidden)');
+  return dialogs[dialogs.length - 1] || document.body;
+}
+
+function clearScreenReaderAnnouncement(regionId = "a11yAnnouncer") {
+  clearTimeout(_a11yAnnounceTimerIds[regionId]);
+  const el = document.getElementById(regionId);
+  if (el) el.textContent = "";
+  return el;
+}
+
+function announceForScreenReader(text, { regionId = "a11yAnnouncer", delayMs = A11Y_ANNOUNCE_DELAY_MS } = {}) {
+  if (!text) return;
   // Kurz leeren und neu setzen, damit gleiche Ansagen hintereinander wieder vorgelesen werden
-  a11yAnnounceTimerId = setTimeout(() => {
-    el.textContent = String(text);
-  }, 60);
+  const el = clearScreenReaderAnnouncement(regionId);
+  if (!el) return;
+  // Den Platz erst beim Sprechen wählen: Derselbe Klick kann danach noch einen Dialog öffnen oder schließen
+  const speak = (hasMoved) => {
+    const host = getA11yAnnouncerHost();
+    if (hasMoved || el.parentElement === host) {
+      el.textContent = String(text);
+      return;
+    }
+    host.appendChild(el);
+    _a11yAnnounceTimerIds[regionId] = setTimeout(() => speak(true), A11Y_ANNOUNCE_MOVED_DELAY_MS);
+  };
+  _a11yAnnounceTimerIds[regionId] = setTimeout(() => speak(false), delayMs);
+}
+
+// Kopfzeile und weitere Zeilen als Sätze ansagen. Kopfzeilen der Bühne stehen in Versalien, die manche Bildschirmleser
+// buchstabieren; „✓“ und „•“ würden sie als Zeichen vorlesen.
+function announceFeedbackLines([headline, ...lines], options) {
+  const head = String(headline || "");
+  const text = [head.charAt(0) + head.slice(1).toLocaleLowerCase(document.documentElement.lang || undefined), ...lines]
+    .map(line => String(line || "").replace(/✓/g, "").replace(/\s*•\s*/g, ", ").replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .map(line => (/[.!?…:؟۔]$/.test(line) ? line : `${line}.`))
+    .join(" ");
+  announceForScreenReader(text, options);
+}
+
+// Rückmeldung ansagen, die nur auf der Bühne steht (Klaviatur, MIDI, Klopfen): direkt nach dem Setzen der Bühnentexte
+// aufrufen. Den Hinweis in der dritten Zeile gibt es nur bei Fehlern, denn nach einer richtigen Antwort folgt gleich Klang.
+// Antwort-Kacheln übernimmt der Beobachter unten, Klaviertasten bewusst nicht: key-correct und key-wrong leuchten auch
+// beim Vorspielen auf.
+function announceStageFeedback(options) {
+  const isWrong = document.getElementById("centralStageCard")?.classList.contains("stage-wrong");
+  const ids = ["stageSubtext", "stageMainText"].concat(isWrong ? "stageFunctionText" : []);
+  announceFeedbackLines(ids.map(id => document.getElementById(id)?.textContent), options);
 }
 
 function getAnswerButtonA11yText(btn) {
@@ -371,10 +417,13 @@ function getAnswerButtonA11yText(btn) {
   return raw.replace(/\s+/g, " ").trim().slice(0, 80);
 }
 
+// Richtig/Falsch der Antwort-Kacheln: Ein Beobachter fängt alle Auswertungswege im Training zentral ab. In der Prüfung
+// markiert eine falsche Antwort auch die richtige Kachel, dort sagt showExamPostAnswerNextBar() Ergebnis und Lösung an.
 function initAnswerFeedbackAnnouncer() {
   const view = document.getElementById("viewExercise");
   if (!view || typeof MutationObserver !== "function") return;
   const mo = new MutationObserver((records) => {
+    if (state.exam?.active) return;
     for (const rec of records) {
       const el = rec.target;
       if (!(el instanceof Element)) continue;
