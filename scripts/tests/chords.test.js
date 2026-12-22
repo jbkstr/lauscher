@@ -87,7 +87,8 @@ module.exports = (t) => {
       state.setMode(mode);
       state.setChordDifficulty(5);
       const seen = new Set();
-      for (let i = 0; i < rounds; i++) {
+      // Weiterwürfeln, bis beide Sixte-ajoutée-Akkorde dran waren: In 30 Ziehungen fehlt öfter einer
+      for (let i = 0; i < rounds || (i < 600 && !(seen.has("6") && seen.has("m6"))); i++) {
         state.settings.chordRoot = String(i % 12);
         sb.generateExercise();
         const ex = state.currentExercise;
