@@ -849,7 +849,12 @@
 
 .cof-wedge-group:focus-visible .cof-wedge-path {
   stroke: var(--raccoon-dark);
-  stroke-width: 2.3;
+  stroke-width: 5;
+}
+
+.cof-wedge-group.is-selected:focus-visible .cof-wedge-path {
+  stroke: var(--on-strong-accent);
+  stroke-width: 6;
 }
 
 .cof-wedge-label {
@@ -5369,10 +5374,17 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--peach-strong);
 }
 
-.piano-white-key.key-pending-pair,
-.piano-black-key.key-pending-pair {
-  outline: 2.5px solid var(--lilac-strong);
+/* Taste, zu der noch der Notenwert fehlt. Mit Tastaturfokus gilt der Fokusring */
+:is(.piano-white-key, .piano-black-key).key-pending-pair:not(:focus-visible) {
+  outline: 2.5px solid var(--pending-ring, var(--lilac-strong));
   outline-offset: -2px;
+}
+
+/* Weiße Tasten bleiben im Dunkelmodus hell, schwarze im hellen Modus dunkel (richtig gelöste umgekehrt): dort trägt der andere Fliederton */
+[data-appearance="dark"] .piano-white-key:not(.key-correct),
+[data-appearance="dark"] .piano-black-key.key-correct,
+:root:not([data-appearance="dark"]) .piano-black-key {
+  --pending-ring: var(--lilac);
 }
 
 /* =====================================================

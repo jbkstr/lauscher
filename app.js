@@ -941,12 +941,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const muteBtn = document.getElementById("masterMuteToggle");
 
   const syncMasterVolumeControls = () => {
-    const pct = Math.round(state.master.volume * 100);
     if (volSlider) volSlider.value = String(state.master.volume);
-    if (volVal) {
-      volVal.textContent = `${pct}%`;
-      volVal.classList.toggle("is-zero", pct === 0);
-    }
+    renderVolumePercent(volSlider, volVal, state.master.volume);
     if (muteBtn) {
       muteBtn.textContent = state.master.muted ? tr("Stumm", "Muted") : tr("An", "On");
       muteBtn.title = state.master.muted ? tr("Ton einschalten", "Unmute Audio") : tr("Stummschalten", "Mute Audio");
@@ -963,9 +959,7 @@ document.addEventListener("DOMContentLoaded", () => {
       muteBtn.title = tr("Stummschalten", "Mute Audio");
       muteBtn.classList.remove("muted");
     }
-    const pct = Math.round(state.master.volume * 100);
-    volVal.textContent = `${pct}%`;
-    volVal.classList.toggle("is-zero", pct === 0);
+    renderVolumePercent(volSlider, volVal, state.master.volume);
     await ensureAudioReady();
     audioEngine.setMasterVolume(state.master.volume, state.master.muted);
   });
@@ -1363,12 +1357,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById(`mix${ch}`)?.addEventListener("input", async (e) => {
       const key = ch.toLowerCase();
       state.mixer[key] = parseFloat(e.target.value);
-      const pct = Math.round(state.mixer[key] * 100);
-      const valEl = document.getElementById(`val${ch}`);
-      if (valEl) {
-        valEl.textContent = `${pct}%`;
-        valEl.classList.toggle("is-zero", pct === 0);
-      }
+      renderVolumePercent(e.target, document.getElementById(`val${ch}`), state.mixer[key]);
       // Sobald ein Preset manuell verändert wird, automatisch "Benutzerdefiniert" aktivieren & Stand sichern
       state.customMixer = { ...state.mixer };
       state.activePreset = "custom";

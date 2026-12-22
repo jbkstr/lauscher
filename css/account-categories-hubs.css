@@ -5157,6 +5157,11 @@ button.account-row:focus-visible {
   box-shadow: none;
 }
 
+#viewTuner .tuner-dropdown-host .multi-dropdown-trigger:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
 #viewTuner .tuner-dropdown-host .multi-dropdown-menu {
   border: 0;
   border-radius: var(--radius-md);

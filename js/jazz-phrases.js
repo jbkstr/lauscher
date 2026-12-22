@@ -2407,9 +2407,17 @@ function bindJazzPhraseKeyboardShortcuts() {
   document.addEventListener("keydown", ev => {
     const ex = state.currentExercise;
     if (!ex || ex.type !== JAZZ_PHRASES_MODE_ID || state.currentView !== "exercise") return;
+    // Hinter Fenstern und während der Einführung nichts werten; Browser-Kürzel wie Strg+C sind keine Antwort (nur Strg/Cmd+Z)
+    if (ev.defaultPrevented || ev.altKey) return;
+    if (typeof getOpenModalName === "function" && getOpenModalName()) return;
+    if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return;
+    const key = String(ev.key || "").toLowerCase();
+    const hasModifier = ev.ctrlKey || ev.metaKey;
+    const isUndo = hasModifier && key === "z";
+    if (hasModifier && !isUndo) return;
     if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
     if (ex.level === 1 && !ex.entryResult) {
-      const key = String(ev.key || "").toLowerCase();
+      if (ev.repeat) return;
       const idx = key === "1" || key === "a" ? 0 : key === "2" || key === "b" ? 1 : key === "3" || key === "c" ? 2 : -1;
       if (idx >= 0 && ex.options[idx]) {
         const btn = document.querySelector(`[data-choice-key="${ex.options[idx].key}"]`);
@@ -2432,7 +2440,7 @@ function bindJazzPhraseKeyboardShortcuts() {
       } else if (ev.key === "Backspace" || ev.key === "Delete") {
         ev.preventDefault();
         deleteJazzPhraseEvent(ex);
-      } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") {
+      } else if (isUndo) {
         ev.preventDefault();
         undoJazzPhraseEdit(ex);
       }

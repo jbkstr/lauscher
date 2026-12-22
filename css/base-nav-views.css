@@ -1909,10 +1909,21 @@ button.practice-cal-day {
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
+.account-input::placeholder {
+  color: var(--raccoon-muted);
+  opacity: 1;
+}
+
 .account-input:focus,
 .account-select:focus {
   outline: none;
   border-color: var(--sage-strong);
+}
+
+/* Eigener Ring: Ansichten wie „Prüfung einrichten“ überschreiben die Rahmenfarbe */
+.account-select:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
 }
 
 .settings-language-select {

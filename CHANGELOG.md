@@ -10,8 +10,14 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - Replaced the system select in the "Reset progress" window with the app's own dropdown for choosing a single level, including keyboard control; Escape and Back close the open list first.
+- Keyboard focus is now clearly visible on all on-screen piano keys, on the exam setup dropdowns, on the instrument list of the Tuner, in the Circle of Fifths and in the Nashville Number System diagram.
 
 **Fixed**
+- Fixed unreadable buttons in Two-Voice Dictation: filled bars, voices marked as wrong and used voice hints now have clearly legible labels in every theme, as do the button for opening the mixer (also in Jazz Phrases) and the key-signature count in free melody dictation after a wrong answer.
+- Jazz Phrases no longer counts browser shortcuts such as Ctrl+C as an answer, and ignores key presses while a window or the introduction is open.
+- Escape now closes the start card of a homework link right away and also closes the automatic sing-along introduction. Leaving a settings sub-page returns to the row that opened it, at the same scroll position.
+- The volume sliders of the individual instruments now have a name and a percentage value for screen readers, and the hue slider in the theme editor has a name.
+- In dark themes, the root of a chord held in Free Play stands out from the other notes again, and the key waiting for its note value in melody dictation has a clearly visible outline. Placeholder text in name fields is easier to read in all themes.
 - Fixed small text layout issues in exercises on narrow phones: the cadence ending "… → V" no longer wraps in Urdu, Arabic interval names in Sing Intervals are no longer clipped, and accented mode names such as "Éolien" stay inside their tiles.
 - Notices with a button (such as "Undo") keep their text inside the rounded shape when it runs over several lines, and in Arabic and Urdu.
 - The binary form example in the "Musical Form" article now closes on the tonic instead of ending on an open dominant.
