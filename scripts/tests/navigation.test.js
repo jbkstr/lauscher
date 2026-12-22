@@ -1,6 +1,7 @@
 // Navigation, Modals & Layout-Verdichtung (Paket 2): Barrierefreiheit der Modals (inert, aria-hidden, Fokus),
 // die Rangfolge der Android-„Zurück“-Taste, die Rückwege aller Unteransichten, das Aufräumen beim Verlassen von
-// Ansichten mit Klang-/Mikrofon-Sitzung und fitExerciseLayout (innerhalb einer Aufgabe nur verdichten, nie zurück).
+// Ansichten mit Klang-/Mikrofon-Sitzung, die Animation beim Ansichtswechsel und fitExerciseLayout (innerhalb einer
+// Aufgabe nur verdichten, nie zurück).
 // Die statische Deckung (index.html ↔ MODAL_BACKDROP_IDS ↔ getOpenModalName, Popover-Listen) prüft guards-architecture.
 "use strict";
 
@@ -409,6 +410,116 @@ module.exports = (t) => {
         if (ends.exam.length !== 1 || ends.exam[0][0].restoreSettings !== true) problems.push(`Prüfung: ${JSON.stringify(ends.exam)}`);
       });
       assert.deepStrictEqual(problems, [], problems.join("\n"));
+    });
+
+  // ---------- Ansichtswechsel (Animation) ----------
+  // Stubs kennen keine Animationen: endAnimation() meldet „animationend“ an die Zuhörer des Elements.
+  function animatable(el) {
+    const listeners = new Set();
+    el.addEventListener = (type, fn) => { if (type === "animationend") listeners.add(fn); };
+    el.removeEventListener = (type, fn) => { if (type === "animationend") listeners.delete(fn); };
+    el.endAnimation = (target = el) => { for (const fn of [...listeners]) fn({ target }); };
+    el.waiting = () => listeners.size;
+    return el;
+  }
+  const VIEW_ANIM_CLASSES = ["view-leaving", "view-leave-to-left", "view-leave-to-right",
+    "view-enter-from-right", "view-enter-from-left", "view-enter-after-leave", "hidden"];
+  const viewAnimClasses = (el) => VIEW_ANIM_CLASSES.filter(c => el.classList.contains(c)).join(" ");
+  function setupViewAnimations(ctx) {
+    const env = setupDom(ctx);
+    const el = Object.fromEntries(["Home", "Tools", "Knowledge", "Space"].map(k => [k.toLowerCase(), animatable(env.dom.el(`view${k}`))]));
+    for (const [view, node] of Object.entries(el)) node.classList.toggle("hidden", view !== "home");
+    env.state.currentView = "home";
+    return { ...env, ...el };
+  }
+
+  t.test("Ansichtswechsel: Aus- und Einblenden laufen bis zu ihrem eigenen Ende, kein Timer schneidet sie ab; danach ist aufgeräumt",
+    { tier: "standard", lex: ["activeViewLeaveState"] }, (ctx) => {
+      const fallbackMs = getLex("VIEW_ANIM_FALLBACK_MS");
+      const { timers, home, tools, knowledge } = setupViewAnimations(ctx);
+      sb.switchView("tools");
+      const leaving = "view-leaving view-leave-to-left";
+      const entering = "view-enter-from-right view-enter-after-leave";
+      assert.deepStrictEqual([viewAnimClasses(home), viewAnimClasses(tools)], [leaving, entering]);
+
+      // Langsames Gerät: Das Zeichnen der neuen Ansicht dauert, die Animation beginnt erst danach
+      timers.advance(fallbackMs / 2);
+      assert.deepStrictEqual([viewAnimClasses(home), viewAnimClasses(tools)], [leaving, entering], "Timer bricht die Animation ab");
+      // Animationen von Kindern (Karten, Lauschebär) steigen als Ereignis auf und zählen nicht
+      home.endAnimation(createStubElement());
+      tools.endAnimation(createStubElement());
+      assert.deepStrictEqual([viewAnimClasses(home), viewAnimClasses(tools)], [leaving, entering], "Animation eines Kindes beendet den Wechsel");
+
+      home.endAnimation();
+      assert.deepStrictEqual([viewAnimClasses(home), viewAnimClasses(tools)], ["hidden", entering]);
+      tools.endAnimation();
+      assert.strictEqual(viewAnimClasses(tools), "");
+      assert.strictEqual(home.waiting() + tools.waiting(), 0, "Zuhörer bleiben hängen");
+
+      // Bleibt „animationend“ aus (App im Hintergrund), räumt der Rückfall auf – auch rückwärts
+      sb.switchView("home");
+      assert.deepStrictEqual([viewAnimClasses(tools), viewAnimClasses(home)],
+        ["view-leaving view-leave-to-right", "view-enter-from-left view-enter-after-leave"]);
+      timers.advance(fallbackMs);
+      assert.deepStrictEqual([viewAnimClasses(tools), viewAnimClasses(home)], ["hidden", ""]);
+      assert.strictEqual(home.waiting() + tools.waiting(), 0, "Zuhörer bleiben nach dem Rückfall hängen");
+
+      // Arabisch & Urdu gespiegelt
+      sb.document.documentElement.dir = "rtl";
+      sb.switchView("knowledge");
+      assert.deepStrictEqual([viewAnimClasses(home), viewAnimClasses(knowledge)],
+        ["view-leaving view-leave-to-right", "view-enter-from-left view-enter-after-leave"]);
+    });
+
+  t.test("Ansichtswechsel: schnelles Weitertippen blendet aus der jetzigen Deckkraft aus und lässt nur die letzte Ansicht stehen",
+    { tier: "standard", lex: ["activeViewLeaveState"] }, (ctx) => {
+      const { timers, home, tools, knowledge, space } = setupViewAnimations(ctx);
+      const opacity = new Map([[home, "1"], [tools, "0.4"]]);
+      const neutral = sb.getComputedStyle;
+      sb.getComputedStyle = (el) => ({ ...neutral(el), opacity: opacity.get(el) || "1" });
+      const leaveFrom = (el) => el.style.getPropertyValue("--view-leave-from");
+
+      sb.switchView("tools");
+      assert.strictEqual(leaveFrom(home), "", "ruhende Ansicht blendet aus voller Deckkraft aus");
+      sb.switchView("knowledge"); // „Werkzeuge“ ist erst zu 40 % eingeblendet
+      assert.deepStrictEqual([home, tools, knowledge].map(viewAnimClasses),
+        ["hidden", "view-leaving view-leave-to-left", "view-enter-from-right view-enter-after-leave"]);
+      assert.strictEqual(leaveFrom(tools), "0.4", "Ansicht blitzt beim Weitertippen voll auf");
+      tools.endAnimation();
+      assert.deepStrictEqual([viewAnimClasses(tools), leaveFrom(tools)], ["hidden", ""], "Start-Deckkraft bleibt hängen");
+
+      for (const view of ["space", "home", "tools", "space"]) sb.switchView(view);
+      timers.advance(getLex("VIEW_ANIM_FALLBACK_MS"));
+      assert.deepStrictEqual([home, tools, knowledge, space].map(viewAnimClasses), ["hidden", "hidden", "hidden", ""]);
+      assert.deepStrictEqual([home, tools, knowledge, space].map(leaveFrom), ["", "", "", ""]);
+      // Mitten im Einblenden ohne Animation weiter: Die halb eingeblendete Ansicht behält keine Klassen
+      sb.switchView("tools");
+      sb.switchView("home", { animate: false });
+      assert.deepStrictEqual([home, tools, knowledge, space].map(viewAnimClasses), ["", "hidden", "hidden", "hidden"]);
+      assert.strictEqual([home, tools, knowledge, space].reduce((n, el) => n + el.waiting(), 0), 0, "Zuhörer bleiben hängen");
+    });
+
+  t.test("Ansichtswechsel: reduzierte Bewegung schaltet ohne Animation um; Wissens-Reiter räumen beim Weitertippen auf",
+    { tier: "standard", lex: ["activeViewLeaveState"] }, (ctx) => {
+      ctx.isolate(() => {
+        const { home, tools } = setupViewAnimations(ctx);
+        sb.window.matchMedia = (query) => ({ matches: /prefers-reduced-motion/.test(query), addEventListener() {}, removeEventListener() {} });
+        sb.switchView("tools");
+        assert.deepStrictEqual([viewAnimClasses(home), viewAnimClasses(tools)], ["hidden", ""]);
+        assert.strictEqual(home.waiting() + tools.waiting(), 0);
+      });
+      const { state, dom } = setupViewAnimations(ctx);
+      const tabs = ["Theory", "Articles", "Instruments"].map(k => animatable(dom.el(`knowledgeTab${k}`)));
+      state.currentView = "knowledge";
+      state.activeKnowledgeTab = "theory";
+      sb.setKnowledgeTab("articles");
+      assert.deepStrictEqual(tabs.map(viewAnimClasses), ["hidden", "view-enter-from-right", "hidden"]);
+      sb.setKnowledgeTab("instruments");
+      assert.deepStrictEqual(tabs.map(viewAnimClasses), ["hidden", "hidden", "view-enter-from-right"]);
+      sb.setKnowledgeTab("theory");
+      assert.deepStrictEqual(tabs.map(viewAnimClasses), ["view-enter-from-left", "hidden", "hidden"]);
+      tabs[0].endAnimation();
+      assert.deepStrictEqual([viewAnimClasses(tabs[0]), ...tabs.map(el => el.waiting())], ["", 0, 0, 0]);
     });
 
   // ---------- fitExerciseLayout ----------

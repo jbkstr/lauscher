@@ -19,6 +19,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Exams are easier to follow with a screen reader: every new question is read out with its number, immediate feedback names your choice and the solution, the replay limit is announced, and the result page starts with the score. Keyboard focus moves to the new question unless it is already on a control you are using.
 - Two-line texts on the exercise stage now break evenly instead of leaving a single word on the last line.
 - The reviews of the daily round and of practice mixes now name every level that became mastered or passed its refresher, not just the first one or two. Ending a round early no longer hides them, and a refresher passed in a comparison drill is mentioned too.
+- Switching between tabs and pages is calmer in every theme: the old page fades out quickly, then the new one glides in, so their texts no longer run into each other. The theme's background stays visible throughout. Before, a plain box covered it during the switch and then vanished, which stood out most in Midnight Jazz and Sound Cosmos. The movement is no longer cut off halfway on slower devices, and these two themes take less work to draw.
 
 **Fixed**
 - Fixed unreadable buttons in Two-Voice Dictation: filled bars, voices marked as wrong and used voice hints now have clearly legible labels in every theme, as do the button for opening the mixer (also in Jazz Phrases) and the key-signature count in free melody dictation after a wrong answer.

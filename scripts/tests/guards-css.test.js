@@ -7,6 +7,7 @@
 //    in allen Themes (hell & dunkel); --status-ok/-warn/-err als Fläche/Symbol ≥ 3:1 auf Seitengrund & Karte
 //  • outline: none in :focus-Regeln nur mit sichtbarem Ersatz (Rahmen, Schatten, Fläche, SVG-Strich)
 //  • keine Überschriften oder verschachtelten Bedienelemente in <button> (index.html)
+//  • ein-/ausblendende Ansichten ohne Hintergrundfläche, Animationsdauer passend zum Rückfall in js/navigation.js
 // Bestandsverstöße stehen bewusst sichtbar in den Allowlists unten (mit Begründung) – neue Verstöße lassen den Test scheitern.
 "use strict";
 
@@ -370,6 +371,42 @@ module.exports = (t) => {
     }
     assert.ok(count > 100, `zu wenige <button> erkannt (${count})`);
     assert.deepStrictEqual(bad, [], `Überschrift/Bedienelement in <button> (Titel als <span>, vgl. .cat-title):\n  ${bad.join("\n  ")}`);
+  });
+
+  t.test("Ansichtswechsel: animierte Ansichten ohne Hintergrundfläche; Dauer deutlich unter dem JS-Rückfall", { tier: "fast", isolate: false }, () => {
+    const painted = [];
+    const animations = [];
+    let delay = null;
+    let order = 0;
+    const firstMs = (value) => {
+      const m = /(?:^|\s)(\d*\.?\d+)(ms|s)\b/.exec(value);
+      return m ? Number(m[1]) * (m[2] === "s" ? 1000 : 1) : NaN;
+    };
+    cssLib.walk(tree(), (node, ancestors) => {
+      if (node.type !== "rule") return;
+      order++;
+      const name = node.selectors.map(sel => (/\.view-(?:enter-|leave-|leaving)[\w-]*/.exec(sel) || [])[0]).find(Boolean);
+      const inKeyframes = ancestors.some(a => a.type === "at" && a.name === "keyframes" && /^view(?:SlideFrom|LeaveTo)/.test(a.prelude));
+      if (!name && !inKeyframes) return;
+      const reduced = ancestors.some(a => a.type === "at" && /prefers-reduced-motion/.test(a.prelude));
+      for (const d of node.decls) {
+        if (/^background(?:-color|-image)?$/.test(d.prop) && !/^(?:none|transparent)$/.test(d.value)) painted.push(`${node.file}:${d.line} ${d.prop}: ${d.value}`);
+        if (d.prop === "animation" && !reduced) animations.push({ name, order, ms: firstMs(d.value) });
+        if (d.prop === "animation-delay" && !reduced) delay = { name, order, ms: firstMs(d.value) };
+      }
+    });
+    const enter = animations.filter(a => a.name.startsWith(".view-enter-from-"));
+    const leave = animations.filter(a => a.name.startsWith(".view-leave-to-"));
+    assert.deepStrictEqual([enter.length, leave.length, delay?.name], [2, 2, ".view-enter-after-leave"], "Klassen des Ansichtswechsels umbenannt? Wächter anpassen");
+
+    // Verlauf, Raster, Ziegel & Sterne der Themes liegen auf dem body. Eine Fläche auf der animierten Ansicht verdeckt sie
+    // als Kasten und verschwindet am Ende schlagartig.
+    assert.deepStrictEqual(painted, [], `Hintergrundfläche auf einer animierten Ansicht:\n  ${painted.join("\n  ")}`);
+    // Die Kurzschreibweise „animation“ setzt die Verzögerung zurück: Bei gleicher Spezifität gewinnt die spätere Regel
+    assert.ok(enter.every(a => a.order < delay.order), ".view-enter-after-leave muss nach .view-enter-from-* stehen, sonst wirkt die Verzögerung nicht");
+    const longest = Math.max(...enter.map(a => a.ms + delay.ms), ...leave.map(a => a.ms));
+    const fallbackMs = getLex("VIEW_ANIM_FALLBACK_MS");
+    assert.ok(longest * 2 <= fallbackMs, `Animation ${longest} ms, Rückfall ${fallbackMs} ms: Auf langsamen Geräten schneidet der Rückfall sie ab`);
   });
 
   t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js)", { tier: "fast", isolate: false }, () => {
