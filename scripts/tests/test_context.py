@@ -47,6 +47,13 @@ class ContextTest(unittest.TestCase):
         self.put("js/learning-paths.js", "".join(f"function fn{i}() {{}}\n" for i in range(12)))
         self.assertIn("js/learning-paths.js:12:", self.query("--symbol", "fn11"))
         self.assertIn("learning-paths.test.js", self.query("--file", "js/learning-paths.js"))
+        # Passende Testdatei zuerst, danach ihre Ableger, höchstens sechs insgesamt
+        files = self.query("--file", "js/learning-paths.js").split("Testdateien: ")[1].splitlines()[0]
+        self.assertTrue(files.startswith("learning-paths.test.js, "), files)
+        self.assertLessEqual(files.count(".test.js"), 6)
+        self.put("js/hearing-comparison.js", "function other() {}\n")
+        self.assertIn("Testdateien: hearing-comparison.test.js, hearing-comparison-",
+                      self.query("--file", "js/hearing-comparison.js"))
         self.assertIn("main #viewSpace", self.query("--file", "index.html"))
 
     def test_limits_and_empty(self):

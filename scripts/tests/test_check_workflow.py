@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -30,6 +31,19 @@ class WorkflowTest(unittest.TestCase):
                     '- Tabelle "x" in ar fehlen Keys (1): b', '- anderer Hinweis']
         self.assertEqual(finish.extract_notable_lines("\n".join(warnings)),
                          [warnings[0].replace("fr", "fr/es"), *warnings[2:]])
+
+    def test_context_tests_run_when_relevant(self):
+        def labels(path, **options):
+            args = dict.fromkeys(("quick", "sync", "sync_only", "strict", "dev", "all_tests", "no_bundle",
+                                  "no_contrast", "force"), False)
+            steps, _ = finish.build_plan(scope, [path], SimpleNamespace(**{**args, "tier": "standard", **options}))
+            return [label for label, _, _ in steps]
+        for path in ("scripts/context.py", "scripts/build-map.py", "scripts/tests/lib/suites.js",
+                     "scripts/tests/aural.test.js", "scripts/tests/test_context.py"):
+            self.assertIn("test-context", labels(path), path)
+        self.assertNotIn("test-context", labels("js/aural.js"))
+        self.assertIn("test-context", labels("js/aural.js", tier="deep"))
+        self.assertNotIn("test-context", labels("scripts/context.py", quick=True))
 
     def test_text_selection(self):
         with patch.object(check.scope, "changed_files", return_value=("base", ["js/learning-paths.js"])):

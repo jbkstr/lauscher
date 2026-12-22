@@ -46,6 +46,10 @@ AUDIO_RE = re.compile(r"^(audio\.js|js/(tuner|tuner-dsp|pitch-capture|sing-match
 EXERCISE_LAYOUT_RE = re.compile(r"^(css/.+\.css|index\.html|js/(jazz-voicings|jazz-progressions|jazz-phrases|exercises|exercise-stage|exercise-notation|playback|notation|notation-two-voice|cadence-dictation|sing-match|sing-melody|sing-sight|aural|sing-voice|voice-listening|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-help|mascot-fx)\.js)$")
 TEST_INFRA_RE = re.compile(r"^scripts/(run-tests\.js|tests/lib/.+)$")
 TEST_FILE_RE = re.compile(r"^scripts/tests/[^/]+\.test\.js$")
+# context.py samt Hilfsmodulen und Test. Der Test nutzt den echten Suite-Katalog, daher zählen auch Testdateien dazu.
+CONTEXT_TOOL_RE = re.compile(
+    r"^scripts/((context|build-map|stylesheets|test-scope)\.py|tests/(test_context\.py|lib/.+|[^/]+\.test\.js)|run-tests\.js)$"
+)
 IGNORED_RE = re.compile(r"^(docs/|\.claude/|.*\.md$|LICENSE|\.gitignore$|\.github/)")
 NATIVE_RE = re.compile(r"^(android/|ios/|scripts/android/|scripts/sync-(android|ios)\.sh$|capacitor\.config)")
 BUILD_SCRIPT_CHECKS = {

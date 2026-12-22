@@ -237,6 +237,10 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
             check_cmd.append(f"--tier={args.tier}")
         steps.append(("check-project", check_cmd, True))
 
+        # Bewusst nicht in check-project.py: Das sperrt auch den Deploy, und dieser Test betrifft nur ein Werkzeug
+        if any(scope.CONTEXT_TOOL_RE.match(f) for f in files) or args.tier == "deep" or args.force:
+            steps.append(("test-context", [py, "-m", "unittest", "scripts/tests/test_context.py"], False))
+
     # 3. Optionaler Native-Sync (überspringt bereits erledigte Builds/Checks)
     if args.sync and (web_changed or native_changed or args.force):
         steps.append(("sync-android", [str(SCRIPTS_DIR / "sync-android.sh"), "--no-open", "--skip-build"], False))
