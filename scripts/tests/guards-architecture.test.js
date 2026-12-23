@@ -51,7 +51,7 @@ const LEGACY_UNREGISTERED_MODES = new Set([
 ]);
 
 module.exports = (t) => {
-  const { assert, fs, path, ROOT, getLex } = t;
+  const { assert, sb, fs, path, ROOT, getLex } = t;
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
   const html = read("index.html");
 
@@ -276,5 +276,26 @@ module.exports = (t) => {
       `veraltete Einträge in LEGACY_UNREGISTERED_MODES (bereits entkoppelt/entfernt): ${staleLegacy.join(", ")}`
     );
   });
-};
 
+  t.test("Rechtstexte passen zum Code: Singübungen, Ko-fi-Schalter, Menünamen, keine Platzhalter", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const singModes = Object.keys(getLex("SING_MATCH_MODE_CATALOG"));
+    assert.ok(singModes.includes("sing-voice"));
+    for (const lang of ["de", "en"]) {
+      state.settings.language = lang;
+      const privacy = sb.getLegalDocument("privacy", lang).html;
+      const terms = sb.getLegalDocument("terms", lang).html;
+      for (const mode of singModes) {
+        const title = sb.getSingMatchModeTitle(mode);
+        assert.ok(privacy.split(title).length > 2, `${lang}: „${title}“ fehlt beim Mikrofon (Kurzfassung oder Abschnitt 3)`);
+      }
+      for (const [name, html] of [["privacy", privacy], ["terms", terms]]) {
+        assert.strictEqual(html.includes("Ko-fi"), getLex("ABOUT_SUPPORT_ENABLED"), `${lang} ${name}: Ko-fi nur beschreiben, solange der Link sichtbar ist`);
+        assert.ok(!/\[[^\]<]+\]/.test(html), `${lang} ${name}: Platzhalter in eckigen Klammern`);
+      }
+      for (const key of ["space.backupTitle", "space.exportBtn", "space.resetBtn", "settings.appResetHeading"]) {
+        assert.ok(privacy.includes(sb.getStaticI18nText(key).replace("&", "&amp;")), `${lang}: Menüname ${key} stimmt nicht mehr`);
+      }
+    }
+  });
+};

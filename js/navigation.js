@@ -201,12 +201,13 @@ function closeAboutLegal() {
 }
 
 // ---------- Über-Fenster: Aktionen ----------
-// Kontakt läuft über eine Weiterleitungs-Adresse (Alias), damit die private Adresse verborgen bleibt.
+// Eigenes Postfach bei Proton Mail, getrennt von der privaten Adresse (Anbieter steht in der Datenschutzerklärung).
 const LAUSCHER_CONTACT_EMAIL = "lauscher-app@proton.me";
 // „App bewerten“ erst einblenden, wenn Lauscher in den App-Stores ist (dann Store-Link in handleAboutAction ergänzen).
 const ABOUT_RATE_ENABLED = false;
 // Freiwillige Unterstützung (Ko-fi). Bei späterer Store-Einreichung prüfen, ob externe Links zulässig sind.
-// Vorerst ausgeblendet; zum Reaktivieren auf true setzen (dann auch „about.linksHeading“ wieder um „Unterstützung“ ergänzen).
+// Vorerst ausgeblendet; zum Reaktivieren auf true setzen (dann auch „about.linksHeading“ wieder um „Unterstützung“ ergänzen
+// und Ko-fi in legal.js wieder beschreiben: Datenschutz und Nutzungsbedingungen, DE + EN).
 const LAUSCHER_SUPPORT_URL = "https://ko-fi.com/lauscher";
 const ABOUT_SUPPORT_ENABLED = false;
 
@@ -290,7 +291,10 @@ function buildContactMailUrl() {
   });
   const greeting = tr("Hallo,", "Hi,", { fr: "Bonjour,", es: "Hola:", it: "Ciao,", pl: "Cześć,", tr: "Merhaba,", uk: "Привіт,", ur: "السلام علیکم،", ar: "مرحباً،" });
   const isNativeApp = Boolean(getCapacitorNativePlugin("App"));
-  const platform = isNativeApp
+  const isIosApp = isNativeApp && window.Capacitor?.getPlatform?.() === "ios";
+  const platform = isIosApp
+    ? tr("iOS-App", "iOS app", { fr: "Application iOS", es: "App de iOS", it: "App iOS", pl: "Aplikacja iOS", tr: "iOS uygulaması", uk: "iOS-застосунок", ur: "iOS ایپ", ar: "تطبيق iOS" })
+    : isNativeApp
     ? tr("Android-App", "Android app", { fr: "Application Android", es: "App de Android", it: "App Android", pl: "Aplikacja Android", tr: "Android uygulaması", uk: "Android-застосунок", ur: "اینڈرائیڈ ایپ", ar: "تطبيق أندرويد" })
     : tr("Browser", "Browser", { fr: "Navigateur", es: "Navegador", it: "Browser", pl: "Przeglądarka", tr: "Tarayıcı", uk: "Браузер", ur: "براؤزر", ar: "المتصفح" });
   const version = getAppVersionLabel();
@@ -1378,6 +1382,7 @@ function initCapacitorNativeBridge() {
       stopBreakReminderTicker();
     } else if (isActive === true) {
       syncNativeSystemBars();
+      cleanupSharedProfileBackups();
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
       if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
       if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();

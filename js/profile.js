@@ -2890,6 +2890,24 @@ function getProfileBackupFileName(prefix = "") {
   return `lauscher-profil-${prefix}${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
 }
 
+// Beim Teilen liegt die Sicherung als Datei im App-Cache. Die Ziel-App (Mail, Messenger, Cloud) liest sie
+// teils erst nach dem Schließen des Teilen-Menüs, deshalb wird sie nicht sofort, sondern beim nächsten
+// Start bzw. Zurückkehren nach dieser Frist gelöscht. Der App-Reset löscht sofort (all: true).
+const SHARED_BACKUP_KEEP_MS = 60 * 60 * 1000;
+
+async function cleanupSharedProfileBackups({ all = false } = {}) {
+  const fs = getCapacitorNativePlugin("Filesystem");
+  if (typeof fs?.readdir !== "function" || typeof fs.deleteFile !== "function") return;
+  try {
+    const { files } = await fs.readdir({ path: "", directory: "CACHE" });
+    for (const file of files || []) {
+      if (!/^lauscher-profil-.*\.json$/.test(file?.name || "")) continue;
+      if (!all && Date.now() - Number(file.mtime) < SHARED_BACKUP_KEEP_MS) continue;
+      await fs.deleteFile({ path: file.name, directory: "CACHE" }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
 function isShareCancelError(err) {
   const msg = String(err?.message || err || "").toLowerCase();
   return err?.name === "AbortError" || msg.includes("cancel") || msg.includes("abort");
@@ -3884,9 +3902,11 @@ function performFullAppReset() {
   if (typeof clearNativeStorageMirror === "function") {
     clearNativeStorageMirror();
   }
-  // Gerätespezifische Einstellungen (MIDI, Tap-Latenz, Vibration, lokale Erinnerungen) und laufende Prüfung beim Reset leeren
+  cleanupSharedProfileBackups({ all: true });
+  // Gerätespezifische Einstellungen (MIDI, Tap-Latenz, Vibration, Tastenkürzel, lokale Erinnerungen) und laufende Prüfung beim Reset leeren
   if (typeof clearActiveExamSession === "function") clearActiveExamSession();
   setExerciseHaptics(false);
+  setKeyShortcutsEnabled(true);
   resetClosingMusicHistory();
   resetListeningPauseHistory();
   if (typeof resetMidiForAppReset === "function") resetMidiForAppReset();

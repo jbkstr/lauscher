@@ -1619,6 +1619,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   initTabSwipeNavigation();
   initCapacitorNativeBridge();
+  cleanupSharedProfileBackups();
   initPwaServiceWorker();
   if (typeof initAchievementsSystem === "function") {
     initAchievementsSystem();

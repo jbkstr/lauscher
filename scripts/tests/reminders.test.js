@@ -93,4 +93,20 @@ module.exports = (t) => {
     assert.ok(bodies.size > 40, `nur ${bodies.size} verschiedene Texte`);
     assert.deepStrictEqual(problems.slice(0, 20), [], problems.slice(0, 20).join("\n"));
   });
+
+  t.test("Erinnerungen planen nur ungefähre Alarme (keine Berechtigung für exakte Alarme nötig)", { tier: "fast" }, async (ctx) => {
+    ctx.resetAppState();
+    ctx.dom();
+    ctx.clock.set(new Date(2026, 11, 23, 12).getTime());
+    const planned = [];
+    sb.getLocalNotificationsPlugin = () => ({
+      checkPermissions: async () => ({ display: "granted" }),
+      schedule: async ({ notifications }) => { planned.push(...notifications); }
+    });
+    sb.saveReminderPrefs({ enabled: true, days: [1, 3, 5], time: "17:00" });
+    const result = await sb.syncLocalRemindersSchedule();
+    assert.strictEqual(result.ok, true);
+    assert.ok(planned.length > 0);
+    assert.ok(planned.every(n => n.isExactNotification === false && n.schedule.at instanceof Date));
+  });
 };
