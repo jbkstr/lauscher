@@ -3904,12 +3904,14 @@
       <div class="modal-body daily-round-body">
         <div id="dailyRoundMascot" class="daily-round-mascot" aria-hidden="true"></div>
         <div id="dailyRoundStartPane" class="daily-round-pane">
-          <p class="daily-round-intro" data-i18n="dailyRound.startSub">Kurze Teile, passend zu deinem Stand. Nach jeder richtigen Antwort geht es automatisch weiter.</p>
+          <p id="dailyRoundIntro" class="daily-round-intro" data-i18n="dailyRound.startSub">Kurze Teile, passend zu deinem Stand. Nach jeder richtigen Antwort geht es automatisch weiter.</p>
           <span class="account-label" data-i18n="dailyRound.lengthLabel">Länge</span>
           <div class="btn-group daily-round-length-group">
             <button type="button" class="opt-btn opt-btn-stacked" data-daily-round-length="6" aria-pressed="false"><span class="opt-btn-line-main" data-i18n="dailyRound.lengthShort">Kurz</span><span class="opt-btn-line-sub"></span></button>
             <button type="button" class="opt-btn opt-btn-stacked active" data-daily-round-length="12" aria-pressed="true"><span class="opt-btn-line-main" data-i18n="dailyRound.lengthNormal">Normal</span><span class="opt-btn-line-sub"></span></button>
             <button type="button" class="opt-btn opt-btn-stacked" data-daily-round-length="21" aria-pressed="false"><span class="opt-btn-line-main" data-i18n="dailyRound.lengthLong">Lang</span><span class="opt-btn-line-sub"></span></button>
+            <!-- „Heute nur hören“ (js/listening-pause.js) -->
+            <button type="button" id="dailyRoundListenBtn" class="opt-btn opt-btn-stacked" aria-pressed="false"><span class="opt-btn-line-main"></span><span class="opt-btn-line-sub"></span></button>
           </div>
           <ol id="dailyRoundPlanList" class="daily-round-plan"></ol>
           <div class="daily-round-actions">
@@ -3929,6 +3931,16 @@
           <div class="daily-round-actions">
             <button type="button" class="btn-primary-action" id="encoreDone"></button>
             <button type="button" class="btn-secondary-action" id="encoreBack"></button>
+          </div>
+        </div>
+        <!-- Hörpause zwischen zwei Teilen und „Heute nur hören“ (js/listening-pause.js) -->
+        <div id="listeningPausePane" class="daily-round-pane hidden">
+          <p id="listeningPauseKicker" class="listening-pause-kicker"></p>
+          <p id="listeningPauseName" class="daily-round-headline listening-pause-name"></p>
+          <p id="listeningPauseSub" class="daily-round-intro listening-pause-sub"></p>
+          <div class="daily-round-actions">
+            <button id="listeningPausePrimaryBtn" type="button" class="btn-primary-action"></button>
+            <button id="listeningPauseSecondaryBtn" type="button" class="theme-unlock-later hidden"></button>
           </div>
         </div>
         <!-- Schlussmusik vor dem Rückblick (js/closing-music.js) -->
@@ -4745,6 +4757,9 @@
   <script src="js/closing-music-score.js"></script>
   <script src="js/closing-music-performance.js"></script>
   <script src="js/closing-music.js"></script>
+  <script src="js/listening-pause-score.js"></script>
+  <script src="js/listening-pause-performance.js"></script>
+  <script src="js/listening-pause.js"></script>
   <script src="js/daily-round.js"></script>
   <script src="js/practice-mix.js"></script>
   <script src="js/learning-paths.js"></script>

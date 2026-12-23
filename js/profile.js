@@ -3888,6 +3888,7 @@ function performFullAppReset() {
   if (typeof clearActiveExamSession === "function") clearActiveExamSession();
   setExerciseHaptics(false);
   resetClosingMusicHistory();
+  resetListeningPauseHistory();
   if (typeof resetMidiForAppReset === "function") resetMidiForAppReset();
   if (typeof saveTapLatencyExtraMs === "function") saveTapLatencyExtraMs(null);
   if (typeof resetLocalRemindersForAppReset === "function") resetLocalRemindersForAppReset();

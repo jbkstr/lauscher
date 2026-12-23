@@ -13,7 +13,7 @@
  * „Automatisch weiter“ an; Übungseinstellungen und Übungsstand werden danach exakt wiederhergestellt.
  * Anbindung: beforeDailyRoundExercise()/afterDailyRoundExerciseGenerated() in generateExercise(),
  * noteDailyRoundSolved() in recordExerciseStreakSuccess(), noteDailyRoundSkipped() am Überspringen-Knopf,
- * endDailyRound() beim Verlassen der Übung (switchView), Fenster #dailyRoundBackdrop (Start, Schlussmusik & Rückblick).
+ * endDailyRound() beim Verlassen der Übung (switchView), Fenster #dailyRoundBackdrop (Start, Hörpause, Schlussmusik & Rückblick).
  */
 "use strict";
 
@@ -61,6 +61,7 @@ let _dailyRoundSuppressPlayOnce = false;
 let _dailyRoundFinishTimer = null;
 let _dailyRoundPendingPlan = null;
 let _dailyRoundLastSummary = null;
+let _dailyRoundListenOnly = false;                        // im Startfenster ist „Heute nur hören“ gewählt
 
 // ---------- Hilfen: Stufen, Schlüssel & Einstellungen ----------
 function isDailyRoundActive() {
@@ -604,7 +605,14 @@ function showDailyRoundBlockToast(idx) {
   showAppToast(desc.title ? `${head} – ${desc.title}` : head, "success");
 }
 
-/** Aufruf ganz oben in generateExercise(): Teilwechsel bzw. Ende. "ended" = keine neue Aufgabe erzeugen. */
+/** Nach der Hörpause (js/listening-pause.js) beginnt der nächste Teil wie nach „Weiter“ */
+function continueDailyRound(r, play) {
+  if (state.dailyRound !== r || !r.active || state.currentView !== "exercise") return;
+  generateExercise();
+  if (play) playSequence();
+}
+
+/** Aufruf ganz oben in generateExercise(): Teilwechsel bzw. Ende. "ended" und "pause" (Hörpause) = keine neue Aufgabe erzeugen. */
 function beforeDailyRoundExercise() {
   const r = state?.dailyRound;
   if (!r?.active || state.exam?.active) return null;
@@ -613,6 +621,7 @@ function beforeDailyRoundExercise() {
     return "ended";
   }
   if (r.doneInBlock >= r.plan.blocks[r.blockIdx].quota && r.blockIdx < r.plan.blocks.length - 1) {
+    if (isListeningPauseActive() || offerRoundListeningPause(r, ({ play = true } = {}) => continueDailyRound(r, play))) return "pause";
     r.blockIdx += 1;
     r.doneInBlock = 0;
     applyDailyRoundBlockSettings(r.plan.blocks[r.blockIdx]);
@@ -642,8 +651,9 @@ function afterDailyRoundExerciseGenerated(ex) {
   }, 0);
 }
 
-/** Aufruf am Anfang von playSequence(): direkt nach dem Ende bzw. vor einer Einführung nichts abspielen */
+/** Aufruf am Anfang von playSequence(): direkt nach dem Ende, während der Hörpause und vor einer Einführung nichts abspielen */
 function shouldBlockDailyRoundPlayback() {
+  if (isListeningPauseActive()) return true;
   if (_dailyRoundSuppressPlayOnce) {
     _dailyRoundSuppressPlayOnce = false;
     return true;
@@ -678,6 +688,7 @@ function countDailyRoundTask(ex, { solved }) {
           && ["m3", "M3"].includes(ex.reviewKey)) r.hasThirdEncore = true;
     }
   }
+  if (r.plan.blocks[r.blockIdx].quota - r.doneInBlock <= LISTENING_PAUSE_PREPARE_TASKS) prepareRoundListeningPause(r);
   if (r.plan.length - r.done <= CLOSING_MUSIC_PREPARE_TASKS) prepareClosingMusic(r);
   if (r.done >= r.plan.length) {
     r.finishing = true;
@@ -792,6 +803,7 @@ function endDailyRound({ reason = "left" } = {}) {
   if (!r?.active) return;
   clearTimeout(_dailyRoundFinishTimer);
   r.active = false;
+  if (cancelListeningPause() && getOpenModalName() === "dailyRound") setModalVisibility(null);
   _dailyRoundLastEndedAt = Date.now();
   restoreDailyRoundSettings(r);
   state.dailyRound = null;
@@ -866,12 +878,26 @@ function renderDailyRoundStartPane() {
   }).join("");
   document.querySelectorAll("[data-daily-round-length]").forEach(btn => {
     const len = Number(btn.dataset.dailyRoundLength);
-    const active = len === plan.length;
+    const active = !_dailyRoundListenOnly && len === plan.length;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
     const sub = btn.querySelector(".opt-btn-line-sub");
-    if (sub) sub.textContent = tf("≈ {n} Min.", "≈ {n} min", { n: DAILY_ROUND_MINUTES[len] });
+    if (sub) sub.textContent = tf("≈ {n} Min.", "≈ {n} min", { n: getDailyRoundMinutes(len) });
   });
+  const listenBtn = document.getElementById("dailyRoundListenBtn");
+  if (!listenBtn) return;
+  listenBtn.classList.toggle("hidden", !LISTENING_PAUSE_ENABLED);
+  listenBtn.classList.toggle("active", _dailyRoundListenOnly);
+  listenBtn.setAttribute("aria-pressed", String(_dailyRoundListenOnly));
+  listenBtn.querySelector(".opt-btn-line-main").textContent = tr("Heute nur hören", "Just listening today");
+  listenBtn.querySelector(".opt-btn-line-sub").textContent = tf("≈ {n} Min.", "≈ {n} min", { n: LISTENING_SESSION_MINUTES });
+  list.classList.toggle("hidden", _dailyRoundListenOnly);
+  document.getElementById("dailyRoundIntro").textContent = _dailyRoundListenOnly
+    ? tr("Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben, und der Tag zählt als Übungstag.",
+      "Ten short pieces to listen to. The screen names the sounds as you hear them. There are no tasks, and the day counts as a practice day.")
+    : getStaticI18nText("dailyRound.startSub");
+  document.getElementById("dailyRoundStartBtn").textContent = _dailyRoundListenOnly
+    ? tr("▶ Anhören", "▶ Listen") : getStaticI18nText("dailyRound.startBtn");
 }
 
 function renderDailyRoundMascot(mood) {
@@ -885,6 +911,9 @@ function showDailyRoundPane(pane) {
   document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-start-pane", pane === "start");
   document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-closing-pane", pane === "closing");
   document.getElementById("closingMusicPane")?.classList.toggle("hidden", pane !== "closing");
+  document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-pause-pane", pane === "pause");
+  document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.remove("is-skippable");
+  document.getElementById("listeningPausePane")?.classList.toggle("hidden", pane !== "pause");
   document.getElementById("dailyRoundStartPane")?.classList.toggle("hidden", pane !== "start");
   document.getElementById("dailyRoundSummaryPane")?.classList.toggle("hidden", pane !== "summary");
   const isMixSummary = (pane === "summary" || pane === "closing") && _dailyRoundLastSummary?.kind === "mix";
@@ -894,6 +923,8 @@ function showDailyRoundPane(pane) {
       heading.textContent = typeof encoreTopic !== "undefined" && encoreTopic === "minorMajorThird"
         ? tr("Zwei Melodieanfänge", "Two melody openings")
         : tr("Zwei Schlüsse", "Two endings");
+    } else if (pane === "pause") {
+      heading.textContent = getListeningPauseHeading();
     } else if (pane === "summary" || pane === "closing") {
       if (isMixSummary) {
         heading.textContent = _dailyRoundLastSummary.completed
@@ -927,6 +958,7 @@ function showDailyRoundPane(pane) {
 function openDailyRoundStart() {
   if (state.exam?.active || isDailyRoundActive()) return;
   _dailyRoundPendingPlan = buildDailyRoundPlan(getDailyRoundLength());
+  _dailyRoundListenOnly = false;
   const mascot = document.getElementById("dailyRoundMascot");
   if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("idle", { slot: "dailyRound" });
   showDailyRoundPane("start");
@@ -939,6 +971,7 @@ function setDailyRoundLength(len) {
   state.profile.dailyRoundLength = len;
   if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
   _dailyRoundPendingPlan = buildDailyRoundPlan(len);
+  _dailyRoundListenOnly = false;
   renderDailyRoundStartPane();
   renderHomeDailyRoundRow();
 }
@@ -1045,7 +1078,7 @@ function renderHomeDailyRoundRow() {
   const stats = state.profile.achievements?.stats || {};
   const doneToday = stats.lastDailyRoundDay && stats.lastDailyRoundDay === getLocalDateKey(Date.now());
   const sub = document.getElementById("homeDailyRoundSub");
-  const minutes = DAILY_ROUND_MINUTES[getDailyRoundLength()];
+  const minutes = getDailyRoundMinutes(getDailyRoundLength());
   let subText = doneToday
     ? tr("Heute geschafft ✓ · Lust auf noch eine?", "Done for today ✓ · Fancy another?")
     : (buildDailyRoundPlan().blocks.some(b => b.kind === "refresh")
@@ -1069,11 +1102,20 @@ function renderHomeDailyRoundRow() {
 
 function initDailyRound() {
   initMusicalEncore();
+  initListeningPause();
   document.getElementById("homeDailyRoundBtn")?.addEventListener("click", () => openDailyRoundStart());
   document.querySelectorAll("[data-daily-round-length]").forEach(btn => {
     btn.addEventListener("click", () => setDailyRoundLength(Number(btn.dataset.dailyRoundLength)));
   });
-  document.getElementById("dailyRoundStartBtn")?.addEventListener("click", () => startDailyRound());
+  document.getElementById("dailyRoundListenBtn")?.addEventListener("click", () => {
+    _dailyRoundListenOnly = true;
+    renderDailyRoundStartPane();
+  });
+  document.getElementById("dailyRoundStartBtn")?.addEventListener("click", (e) => {
+    if (!_dailyRoundListenOnly) { startDailyRound(); return; }
+    e.stopPropagation();
+    startListeningSession();
+  });
   document.getElementById("dailyRoundLaterBtn")?.addEventListener("click", () => setModalVisibility(null));
   document.getElementById("closeDailyRoundBtn")?.addEventListener("click", () => {
     if (!isClosingMusicActive()) setModalVisibility(null);
@@ -1095,6 +1137,7 @@ function initDailyRound() {
   backdrop?.addEventListener("click", (e) => {
     // Während der Schlussmusik führt jeder Tipp zum Rückblick
     if (isClosingMusicActive()) skipClosingMusic();
+    else if (isListeningPausePlaying()) tapListeningPause();
     else if (e.target === backdrop) setModalVisibility(null);
   });
   renderHomeDailyRoundRow();

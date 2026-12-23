@@ -1286,6 +1286,14 @@ function recordAchievementEvent(event) {
       break;
     }
 
+    // „Heute nur hören“ (js/listening-pause.js) zählt als Übungstag mit Übezeit, aber nie für eine Stufe
+    case "listening-session": {
+      addPracticeDay(stats);
+      addPracticeDaySeconds(stats, event.seconds);
+      dirty = true;
+      break;
+    }
+
     case "listen-only": {
       if (!stats.usedListenOnly) {
         stats.usedListenOnly = true;

@@ -32,6 +32,7 @@ const _pwaUpdateState = {
 function canApplyPwaUpdateNow() {
   if (isHearingComparisonActive()) return false;
   if (typeof isMusicalEncorePlaying === "function" && isMusicalEncorePlaying()) return false;
+  if (typeof isListeningPauseActive === "function" && isListeningPauseActive()) return false;
   if (typeof state !== "undefined" && state) {
     if (state.currentView && state.currentView !== "home") return false;
     if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;

@@ -755,9 +755,17 @@ function setModalVisibility(modalName) {
     skipClosingMusic({ guard: false });
     return;
   }
+  // Schließen während der Hörpause führt in der Runde zum nächsten Teil
+  if (!modalName && isListeningPauseActive()) {
+    leaveListeningPause();
+    return;
+  }
   if (modalName !== "hearingComparison") discardHearingComparison();
   if (modalName !== "dailyRound" && typeof stopMusicalEncore === "function") stopMusicalEncore();
-  if (modalName !== "dailyRound") cancelRoundClosing();
+  if (modalName !== "dailyRound") {
+    cancelRoundClosing();
+    replaceListeningPause();
+  }
   document.getElementById("mixerBackdrop")?.classList.toggle("modal-hidden", modalName !== "mixer");
   document.getElementById("settingsBackdrop")?.classList.toggle("modal-hidden", modalName !== "settings");
   document.getElementById("aboutBackdrop")?.classList.toggle("modal-hidden", modalName !== "about");
@@ -1025,7 +1033,7 @@ function replaceAppHistory(modalName = getOpenModalName()) {
 
 function applyHistorySnapshot(snapshot) {
   if (!snapshot || typeof snapshot.idx !== "number") return;
-  const leadsToRoundSummary = isClosingMusicActive();
+  const leadsToRoundSummary = isClosingMusicActive() || isListeningPauseActive();
   appHistoryState.isApplying = true;
   try {
     appHistoryState.idx = snapshot.idx;
@@ -1124,7 +1132,7 @@ function applyHistorySnapshot(snapshot) {
   } finally {
     appHistoryState.isApplying = false;
   }
-  // „Zurück“ während der Schlussmusik öffnet den Rückblick. Das nächste schließt ihn, statt die App zu verlassen
+  // „Zurück“ während der Schlussmusik öffnet den Rückblick, bei „Heute nur hören“ den Abschluss. Das nächste schließt ihn, statt die App zu verlassen
   if (leadsToRoundSummary && getOpenModalName() === "dailyRound") pushAppHistory(null);
 }
 
@@ -1347,6 +1355,7 @@ function stopAllAudioSessionsForBackground() {
   interruptHearingComparison();
   if (typeof stopMusicalEncore === "function") stopMusicalEncore();
   stopClosingMusic()?.();
+  interruptListeningPause();
   cancelExerciseHaptics();
   stopPlayback();
   audioEngine?.stopOnboardingWelcomeMelody?.();

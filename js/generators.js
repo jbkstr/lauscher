@@ -394,7 +394,7 @@ function injectNotationSessionReview(ex) {
 
 function generateExercise() {
   // Tagesrunde & Übe-Mix: Teilwechsel bzw. Ende (dann keine neue Aufgabe)
-  if (typeof beforeDailyRoundExercise === "function" && beforeDailyRoundExercise() === "ended") return;
+  if (typeof beforeDailyRoundExercise === "function" && beforeDailyRoundExercise() !== null) return;
   if (typeof beforePracticeMixExercise === "function" && beforePracticeMixExercise() === "ended") return;
   if (state.settings.mode === "solfege") {
     const sCfg = getSolfegeLevelConfig(getExerciseModeCurrentLevel("solfege"));

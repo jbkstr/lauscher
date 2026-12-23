@@ -2,6 +2,7 @@
 paths:
   - "js/daily-round.js"
   - "js/closing-music*.js"
+  - "js/listening-pause*.js"
   - "js/learning-paths.js"
   - "scripts/tests/learning-paths.test.js"
 ---
@@ -19,6 +20,15 @@ Zur Registry siehe [Übungsmodi](exercise-modes.md).
 - Übe-Mixe (js/practice-mix.js, Runner `state.practiceMix`) funktionieren ähnlich: Aufgaben-Zähler bzw. Minuten-Timer je Schritt, Einstellungs-Wiederherstellung, Abschluss-Rückblick.
 - Rundenende von Runde und Mix: `finishRoundWithMusic(r, summary)` spielt die Schlussmusik im Rundenfenster (`#closingMusicPane`) und öffnet danach `openDailyRoundSummary`. Ab der letzten Aufgabe (`beginRoundEnd`) sammelt `collectRoundEndMilestones` neue Meilensteine und Bonus-Themes für den Rückblick, statt sie als Hinweis zu zeigen.
 - Neu sichere und aufgefrischte Stufen stehen im Rückblick von Runde und Mix vollzählig oben (`levelChanges`, gesammelt von `noteLevelChange`), die übrigen Hinweise füllen in der Runde nur bis zwei Zeilen auf. Während der Runde sagt die Bühne dazu nichts, siehe [Momente auf der Bühne](exercise-modes.md#momente-auf-der-bühne-jsstage-momentsjs).
+
+## Hörpausen und „Heute nur hören“ (js/listening-pause*.js)
+
+- Zwei Klänge kehren rund 15 s lang in einer ruhigen Akkordfolge wieder, der Bildschirm nennt sie beim Erklingen. Zwölf Stücke, vom Nutzer nach vier Hörproben abgenommen (Vortrag „Natürlich“, `PAUSE_STRENGTH`): Noten in `listening-pause-score.js`, Vortrag in `listening-pause-performance.js`, Auswahl und Ablauf in `listening-pause.js`, Klang in `audioEngine.playClosingMusic`. Noten, Vortrag und Mischung nur nach neuer Hörprobe ändern.
+- **Was menschlich klingt:** eigene Geste je Zeile, Atem vor der nächsten, versetzte Hände. Gezupftes bleibt je Figur bei einer Aufnahme (`layer`) und ähnlicher Stärke, Streuung von Ton zu Ton klang „viel zu unregelmäßig“. Streicher: Überlappung am Akkordwechsel, Einsatz mitten im Strich (`skipSec`), und wer nur einen Schritt weiterrückt, lässt den alten Ton schnell los. Den Strich wählt `bowing` je Stück (`PAUSE_BOWING`, einzeln abgenommen): `natural` ist Standard, `clear` (Pegelausgleich `even`, Helligkeit folgt der Lautstärke `tint`) nur für „Fa und Ti“ und das Cello unter der Gitarre, `soft` für die Schlüsse, wo `clear` „wirsch“ klang. Einen abgenommenen Strich nicht für andere Stücke mitändern.
+- **In der Runde:** 1/2/3 Pausen zwischen den Teilen (`LISTENING_PAUSE_COUNTS`, `getListeningPauseBlocks`). `beforeDailyRoundExercise` liefert dann `"pause"`, `continueDailyRound` geht danach weiter. Musik erst nach Tipp auf „Anhören“ (Entscheidung des Nutzers). Tipp, ✕, Escape und „Überspringen“ führen zum nächsten Teil, im Hintergrund hält sie an. Ohne Klang (Bedingungen wie Schlussmusik) gibt es keine Pause, die angezeigten Minuten stimmen in beiden Fällen (`getDailyRoundMinutes`).
+- **Auswahl** (`pickListeningPause`): verwechselter Klang der Runde vor geübtem, dann dieselbe Kategorie, sonst Terzen oder Dreiklänge. Nie dasselbe Stück zweimal hintereinander (`lauschebaer_listening_pause_v1`, nur auf dem Gerät).
+- **„Heute nur hören“** (vierte Wahl im Startfenster, `startListeningSession`): zehn Stücke, rund 3 Minuten, 1,2 s Stille dazwischen, darin steht das nächste Thema. Zählt ab einer Minute als Übungstag mit Übezeit (`listening-session`), nie für „sicher“ und nicht als geschaffte Tagesrunde. Der Kalender erkennt solche Tage an Übezeit ohne Aufgaben, ein Profilfeld gibt es nicht.
+- Neues Stück: `LISTENING_PAUSE_TOPICS`, `LISTENING_SESSION_ORDER` ergänzen, Lautheit messen und `gainDb` auf rund −26,5 LUFS (Klang-Standardeinstellungen) abgleichen. Schalter `LISTENING_PAUSE_ENABLED`.
 
 ## Schlussmusik (js/closing-music*.js)
 
