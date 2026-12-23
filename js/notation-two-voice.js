@@ -828,6 +828,33 @@ function switchTwoVoiceActiveVoice(ex, voiceId) {
   return true;
 }
 
+// Ergebnis der letzten Prüfung je Stimme und Takt; jede Eingabe löscht es wieder (clearTwoVoiceTransientFeedback)
+function getTwoVoiceBarStatus(ex, voiceId, barIdx) {
+  if (ex.entryResult || ex.evaluation?.status !== "wrong" || isTwoVoiceLocked(ex, voiceId)) return "";
+  const res = ex.evaluation.results?.[voiceId];
+  if (res?.wrongBars?.includes(barIdx)) return "wrong";
+  return res?.barDetails?.[barIdx]?.ok === true ? "correct" : "";
+}
+
+function getTwoVoiceStatus(ex, voiceId) {
+  const bars = Array.from({ length: ex.barCount }, (_, b) => getTwoVoiceBarStatus(ex, voiceId, b));
+  if (bars.includes("wrong")) return "wrong";
+  return bars.every(status => status === "correct") ? "correct" : "";
+}
+
+function getTwoVoiceBarLabel(ex, voiceId, barIdx) {
+  return formatEntryStatusLabel(tf("Takt {n}", "Bar {n}", { n: barIdx + 1 }), getTwoVoiceBarStatus(ex, voiceId, barIdx));
+}
+
+// Pfeil links/rechts: Note für Note (festes Raster: Platz für Platz), am Taktende weiter in den Nachbartakt
+function moveTwoVoiceSelection(ex, dir) {
+  if (!ex || !ex.isTwoVoiceDictation || ex.entryResult) return false;
+  const voiceId = ex.editor.activeId;
+  const { index } = getTwoVoiceSelectedEvent(ex, voiceId);
+  const next = stepEntrySelection(ex.editor.drafts[voiceId], ex.editor.bar, index, dir);
+  return next.event == null ? selectTwoVoiceBar(ex, next.bar) : selectTwoVoiceEvent(ex, voiceId, next.bar, next.event);
+}
+
 function selectTwoVoiceBar(ex, barIdx) {
   if (!ex || !ex.isTwoVoiceDictation) return false;
   const nextBar = Math.max(0, Math.min(ex.barCount - 1, Number(barIdx) || 0));
@@ -840,7 +867,7 @@ function selectTwoVoiceBar(ex, barIdx) {
   selectVoiceDictationPosition(ex.editor, voiceId, nextBar, Math.min(ex.barTicks - 1, nextTick));
   ex.inputNotice = "";
   syncTwoVoiceUI(ex);
-  announceForScreenReader(tf("Takt {n}", "Bar {n}", { n: nextBar + 1 }));
+  announceForScreenReader(getTwoVoiceBarLabel(ex, voiceId, nextBar));
   return true;
 }
 
@@ -867,7 +894,8 @@ function selectTwoVoiceEvent(ex, voiceId, barIdx, eventIdx) {
     : ev?.kind === "rest"
       ? describeRhythmEvent(ev)
       : [ev?.note?.displayName, ev ? describeRhythmEvent(ev) : ""].filter(Boolean).join(" ");
-  announceForScreenReader([getTwoVoiceName(voiceId), ex.barCount > 1 ? tf("Takt {n}", "Bar {n}", { n: nextBar + 1 }) : "", label].filter(Boolean).join(" · "));
+  const barLabel = ex.barCount > 1 || getTwoVoiceBarStatus(ex, voiceId, nextBar) ? getTwoVoiceBarLabel(ex, voiceId, nextBar) : "";
+  announceForScreenReader(`${getTwoVoiceName(voiceId)} · ${formatEntrySelectionLabel(label, idx, events.length, barLabel)}`);
   return true;
 }
 
@@ -1236,6 +1264,10 @@ function collectTwoVoiceErrorItems(ex, evalRes) {
   return items;
 }
 
+function getTwoVoiceErrorCountText(ex) {
+  return tf("Noch {n} Stellen prüfen – korrekte Takte bleiben erhalten.", "Check {n} places — correct bars stay intact.", { n: ex.errorItems.length });
+}
+
 function jumpToTwoVoiceIssue(ex, voiceId, barIdx, slotIdx = null) {
   if (!ex || !ex.isTwoVoiceDictation || isTwoVoiceLocked(ex, voiceId)) return false;
   const bar = ex.editor.drafts[voiceId]?.[barIdx] || [];
@@ -1285,7 +1317,9 @@ function finishTwoVoiceDictation(ex, skip = false) {
       } else {
         syncTwoVoiceUI(ex);
       }
-      announceForScreenReader(firstErr ? firstErr.label : tr("Noch nicht richtig – bitte prüfen.", "Not quite right — please check."));
+      announceForScreenReader(firstErr
+        ? [firstErr.label, ex.errorItems.length > 1 ? getTwoVoiceErrorCountText(ex) : ""].filter(Boolean).join(". ")
+        : tr("Noch nicht richtig – bitte prüfen.", "Not quite right — please check."));
       return { status: "wrong", errors: ex.errorItems };
     }
 
@@ -1542,10 +1576,10 @@ function buildTwoVoiceStaffBand(ex, voiceId, { barIdx, yShift, bandTop, bandHeig
   const isPlayingBar = ex.playingBar === barIdx;
 
   const voiceEval = ex.evaluation?.results?.[voiceId];
-  const barDetail = voiceEval?.barDetails?.[barIdx];
-  const isWrong = !showSolution && !isLocked && voiceEval?.wrongBars?.includes(barIdx);
+  const status = getTwoVoiceBarStatus(ex, voiceId, barIdx);
+  const isWrong = status === "wrong";
   const isInvalid = !showSolution && !isLocked && voiceEval?.invalidBars?.some(item => item.bar === barIdx);
-  const isCorrect = !isLocked && (showSolution || (Boolean(ex.evaluation) && !isWrong && !isInvalid && barDetail?.ok === true));
+  const isCorrect = !isLocked && (showSolution || status === "correct");
 
   const staffLines = [0, 2, 4, 6, 8].map(st => {
     const ly = notationStepToY(st);
@@ -1631,6 +1665,7 @@ function buildTwoVoiceStaffBand(ex, voiceId, { barIdx, yShift, bandTop, bandHeig
 
   return `<g class="${cls}" data-tv-band="${voiceId}" data-tv-yshift="${yShift}" transform="translate(0 ${yShift})">
     <rect class="tv-band-bg" x="2" y="${bandTop}" width="${endX + 4}" height="${bandHeight}" rx="9"/>
+    ${buildEntryStatusMarkSVG(status, endX - 9, bandTop + 15)}
     <text class="tv-band-tag" x="${startX + 4}" y="${bandTop + 14}" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700">${escapeHtml(tagLabel)}</text>
     ${staffLines}
     ${getNotationClefGlyphSVG(clefId, startX + 7, 1, 1)}
@@ -1713,7 +1748,7 @@ function twoVoiceDictationDescription(ex) {
       if (ev.kind === "rest") return describeRhythmEvent(ev);
       return [ev.note?.displayName, describeRhythmEvent(ev)].filter(Boolean).join(" ");
     });
-    parts.push(`${getTwoVoiceName(voiceId)} (${roleTag}): ${items.length ? items.join(", ") : tr("leer", "empty")}`);
+    parts.push(`${formatEntryStatusLabel(`${getTwoVoiceName(voiceId)} (${roleTag})`, getTwoVoiceBarStatus(ex, voiceId, ex.editor.bar))}: ${items.length ? items.join(", ") : tr("leer", "empty")}`);
   }
   return parts.join(" · ");
 }
@@ -1806,7 +1841,7 @@ function renderTwoVoiceStage(ex) {
     if (sub) sub.textContent = metaSub;
     if (main) main.textContent = activeErr.label;
     if (desc) desc.textContent = ex.errorItems.length > 1
-      ? tf("Noch {n} Stellen prüfen – korrekte Takte bleiben erhalten.", "Check {n} places — correct bars stay intact.", { n: ex.errorItems.length })
+      ? getTwoVoiceErrorCountText(ex)
       : tr("Korrigiere die markierte Stimme – korrekte Takte bleiben erhalten.", "Adjust the marked voice — correct bars stay intact.");
     renderStageStreakUI();
     return;
@@ -1838,12 +1873,14 @@ function renderTwoVoiceDictationView({ ex = state.currentExercise } = {}) {
     const mixCtaHtml = ex.mixWarning === "needs-chord-stem" || ex.mixWarning === "muted"
       ? `<div class="tv-mix-banner"><button type="button" class="btn-tool tv-open-mixer-btn" data-tv-open-mixer="1">${escapeHtml(tr("Mixer öffnen", "Open Mixer"))}</button></div>`
       : "";
+    const restoreFocus = rememberControlFocus(barsGrid);
     barsGrid.innerHTML = `
       <div id="twoVoicePanel" class="notation-staff-panel tv-dict-panel${hasErr ? " is-wrong" : ""}${isOk ? " is-correct" : ""}" dir="ltr">
         ${buildTwoVoiceDictationSVG(ex)}
       </div>
       ${mixCtaHtml}
     `;
+    restoreFocus();
 
     barsGrid.querySelector("[data-tv-open-mixer]")?.addEventListener("click", () => {
       document.getElementById("openMixerBtn")?.click();
@@ -1948,6 +1985,9 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
   resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.classList.add("entry-grid", "melody-dict-grid", "tv-dict-grid");
   btnGrid.classList.toggle("is-fixed-grid", ex.inputMode === "fixed");
+  const restoreFocus = rememberControlFocus(btnGrid, {
+    fallback: ["[data-tv-slot-btn]", "[data-tv-bar-btn]", "[data-tv-voice-btn]"].map(s => `${s}[aria-pressed="true"]`).concat("[data-entry-check]")
+  });
   btnGrid.innerHTML = "";
 
   const resolved = Boolean(ex.entryResult);
@@ -1970,16 +2010,16 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
 
     for (const id of ["upper", "lower"]) {
       const locked = isTwoVoiceLocked(ex, id);
-      const hasVoiceErr = ex.errorItems.some(it => it.voiceId === id);
+      const voiceStatus = getTwoVoiceStatus(ex, id);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn-tool tv-voice-btn" + (locked ? " is-locked" : "");
+      btn.className = "btn-tool tv-voice-btn" + (locked ? " is-locked" : "") + getEntryStatusClass(voiceStatus);
       btn.dataset.tvVoiceBtn = id;
       btn.textContent = locked
         ? `${getTwoVoiceShortName(id)} (${tr("fest", "fixed")})`
         : getTwoVoiceShortName(id);
       btn.setAttribute("aria-pressed", String(!locked && voiceId === id));
-      btn.setAttribute("aria-invalid", String(hasVoiceErr));
+      if (voiceStatus) btn.setAttribute("aria-label", formatEntryStatusLabel(getTwoVoiceShortName(id), voiceStatus));
       btn.disabled = locked;
       btn.addEventListener("click", () => switchTwoVoiceActiveVoice(ex, id));
       voiceGroup.appendChild(btn);
@@ -1997,15 +2037,13 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
       for (let b = 0; b < ex.barCount; b++) {
         const used = getRhythmBarTotalTicks(ex.editor.drafts[voiceId][b]);
         const full = used === ex.barTicks;
-        const barErr = ex.errorItems.some(it => it.voiceId === voiceId && it.barIdx === b);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "btn-tool tv-bar-btn" + (full ? " is-filled" : "");
+        btn.className = "btn-tool tv-bar-btn" + (full ? " is-filled" : "") + getEntryStatusClass(getTwoVoiceBarStatus(ex, voiceId, b));
         btn.dataset.tvBarBtn = String(b);
         btn.textContent = tf("T.{n}", "B.{n}", { n: b + 1 });
         btn.setAttribute("aria-pressed", String(ex.editor.bar === b));
-        btn.setAttribute("aria-invalid", String(barErr));
-        btn.setAttribute("aria-label", tf("Takt {n}", "Bar {n}", { n: b + 1 }));
+        btn.setAttribute("aria-label", getTwoVoiceBarLabel(ex, voiceId, b));
         btn.addEventListener("click", () => selectTwoVoiceBar(ex, b));
         barGroup.appendChild(btn);
       }
@@ -2160,7 +2198,8 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
     errChip.type = "button";
     errChip.className = "btn-tool tv-error-jump-btn";
     errChip.dataset.tvErrorJump = "1";
-    const nextErr = ex.errorItems.find(it => it.voiceId !== voiceId || it.barIdx !== ex.editor.bar) || ex.errorItems[0];
+    const errIdx = ex.errorItems.findIndex(it => it.voiceId === voiceId && it.barIdx === ex.editor.bar);
+    const nextErr = ex.errorItems[(errIdx + 1) % ex.errorItems.length];
     errChip.textContent = ex.errorItems.length > 1
       ? tf("Nächster Fehler ({n})", "Next error ({n})", { n: ex.errorItems.length })
       : tr("Zum Fehler", "Jump to error");
@@ -2188,38 +2227,25 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
   btnGrid.appendChild(footer);
 
   // Tastaturbedienung
-  const onKeyDown = ev => {
-    if (resolved) return;
-    if (ev.key === "ArrowUp" || ev.key === "ArrowDown") {
-      ev.preventDefault();
-      nudgeTwoVoicePitch(ex, ev.key === "ArrowUp" ? 1 : -1);
-    } else if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
-      ev.preventDefault();
-      const dir = ev.key === "ArrowRight" ? 1 : -1;
-      if (ex.inputMode === "fixed" && activeBarEvents.length) {
-        const cur = selectedIdx != null ? selectedIdx : 0;
-        const next = (cur + dir + activeBarEvents.length) % activeBarEvents.length;
-        selectTwoVoiceEvent(ex, voiceId, ex.editor.bar, next);
-      } else if (ex.barCount > 1) {
-        const nextBar = (ex.editor.bar + dir + ex.barCount) % ex.barCount;
-        selectTwoVoiceBar(ex, nextBar);
+  if (!resolved) {
+    const onKeyDown = createEntryKeyHandler({
+      step: (dir, target) => {
+        moveTwoVoiceSelection(ex, dir);
+        const follow = target?.dataset?.tvSlotBtn != null ? "data-tv-slot-btn" : target?.dataset?.tvBarBtn != null ? "data-tv-bar-btn" : "";
+        if (follow) btnGrid.querySelector(`[${follow}][aria-pressed="true"]`)?.focus({ preventScroll: true });
+      },
+      nudge: dir => nudgeTwoVoicePitch(ex, dir),
+      remove: () => deleteTwoVoiceEvent(ex),
+      undo: () => undoTwoVoiceEdit(ex),
+      extra: key => {
+        if (key !== "v" || ex.requiredVoices.length < 2) return false;
+        switchTwoVoiceActiveVoice(ex, voiceId === "upper" ? "lower" : "upper");
+        return true;
       }
-    } else if (ev.key === "Backspace" || ev.key === "Delete") {
-      ev.preventDefault();
-      deleteTwoVoiceEvent(ex);
-    } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") {
-      ev.preventDefault();
-      undoTwoVoiceEdit(ex);
-    } else if (ev.key.toLowerCase() === "v" && ex.requiredVoices.length > 1) {
-      ev.preventDefault();
-      switchTwoVoiceActiveVoice(ex, voiceId === "upper" ? "lower" : "upper");
-    }
-  };
-
-  topRow.addEventListener("keydown", onKeyDown);
-  if (valRow) valRow.addEventListener("keydown", onKeyDown);
-  pitchRow.addEventListener("keydown", onKeyDown);
-  footer.addEventListener("keydown", onKeyDown);
+    });
+    [topRow, valRow, pitchRow, footer].forEach(row => row?.addEventListener("keydown", onKeyDown));
+  }
+  restoreFocus();
 }
 
 function refreshTwoVoiceDictationLabels(ex) {

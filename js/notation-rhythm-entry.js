@@ -413,6 +413,7 @@ function createRhythmEntryExercise({ level, meterKey = null, targetBars = null, 
     targetItem: { key: `${built.meter.meterKey}:${built.patternIds.join("|") || "custom"}` },
     draftBars: Array.from({ length: count }, () => []),
     activeBar: 0,
+    selectedEventIndex: null, // null = letztes Element, -1 = vor dem ersten
     playingBar: null,
     restMode: false,
     dottedMode: false,
@@ -442,6 +443,7 @@ function pushRhythmEntryUndo(ex) {
   ex.undoStack.push({
     draftBars: cloneRhythmBars(ex.draftBars),
     activeBar: ex.activeBar,
+    selectedEventIndex: ex.selectedEventIndex,
     restMode: ex.restMode,
     dottedMode: ex.dottedMode
   });
@@ -490,16 +492,82 @@ function getRhythmBarStatusText(ex, barIdx = ex.activeBar) {
   });
 }
 
+// Ergebnis der letzten Prüfung je Takt; jede Eingabe löscht es wieder (clearRhythmEntryTransientFeedback)
+function getRhythmEntryBarStatus(ex, barIdx) {
+  const result = ex.barResults?.[barIdx];
+  return result === "wrong" || result === "correct" ? result : "";
+}
+
+function getRhythmEntryBarLabel(ex, barIdx) {
+  const status = getRhythmEntryBarStatus(ex, barIdx);
+  return status
+    ? formatEntryStatusLabel(tf("Takt {n}", "Bar {n}", { n: barIdx + 1 }), status)
+    : getRhythmBarStatusText(ex, barIdx);
+}
+
+// Markiertes Element im aktiven Takt; -1: leerer Takt oder Eingabe vor dem ersten Element
+function getRhythmEntrySelectedIndex(ex) {
+  const count = ex.draftBars[ex.activeBar]?.length || 0;
+  const idx = ex.selectedEventIndex;
+  return Number.isInteger(idx) && idx >= -1 && idx < count ? idx : count - 1;
+}
+
+// Eine Achteltriole gehört zusammen: Anfang und Ende der Dreiergruppe um idx, sonst das einzelne Element
+function getRhythmEntryGroupRange(bar, idx) {
+  if (bar[idx]?.tuplet !== 3) return { start: idx, end: idx };
+  let runStart = idx;
+  let runEnd = idx;
+  while (bar[runStart - 1]?.tuplet === 3) runStart--;
+  while (bar[runEnd + 1]?.tuplet === 3) runEnd++;
+  if ((runEnd - runStart + 1) % 3 !== 0) return { start: idx, end: idx };
+  const start = runStart + Math.floor((idx - runStart) / 3) * 3;
+  return { start, end: start + 2 };
+}
+
+// Neue Elemente kommen hinter das markierte (ohne Auswahl also ans Taktende), nie mitten in eine Triole
+function insertRhythmEntryEvents(ex, events) {
+  const bar = ex.draftBars[ex.activeBar];
+  const idx = getRhythmEntrySelectedIndex(ex);
+  const at = idx < 0 ? 0 : getRhythmEntryGroupRange(bar, idx).end + 1;
+  bar.splice(at, 0, ...events);
+  ex.selectedEventIndex = at + events.length - 1;
+}
+
+function selectRhythmEntryEvent(ex, barIdx, eventIdx) {
+  if (!ex || !ex.isRhythmEntry || ex.entryResult) return false;
+  const bar = ex.draftBars[barIdx];
+  if (!bar?.[eventIdx]) return false;
+  if (barIdx === ex.activeBar && eventIdx === getRhythmEntrySelectedIndex(ex)) return false;
+  ex.activeBar = barIdx;
+  ex.selectedEventIndex = eventIdx;
+  ex.inputNotice = "";
+  if (state.currentExercise === ex) {
+    renderRhythmEntryView({ ex });
+    renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+    const barLabel = formatEntryStatusLabel(tf("Takt {n}", "Bar {n}", { n: barIdx + 1 }), getRhythmEntryBarStatus(ex, barIdx));
+    announceForScreenReader(formatEntrySelectionLabel(describeRhythmEvent(bar[eventIdx]), eventIdx, bar.length, barLabel));
+  }
+  return true;
+}
+
+// Pfeil links/rechts: Note für Note, am Taktende weiter in den Nachbartakt
+function moveRhythmEntrySelection(ex, dir) {
+  if (!ex || !ex.isRhythmEntry || ex.entryResult) return false;
+  const next = stepEntrySelection(ex.draftBars, ex.activeBar, getRhythmEntrySelectedIndex(ex), dir);
+  return next.event == null ? selectRhythmEntryBar(ex, next.bar) : selectRhythmEntryEvent(ex, next.bar, next.event);
+}
+
 function selectRhythmEntryBar(ex, barIdx) {
   if (!ex || !ex.isRhythmEntry) return false;
   const next = Math.max(0, Math.min(ex.targetBars.length - 1, Number(barIdx) || 0));
   if (next === ex.activeBar) return false;
   ex.activeBar = next;
+  ex.selectedEventIndex = null;
   ex.inputNotice = "";
   if (state.currentExercise === ex) {
     renderRhythmEntryView({ ex });
     renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
-    announceForScreenReader(getRhythmBarStatusText(ex, next));
+    announceForScreenReader(getRhythmEntryBarLabel(ex, next));
   }
   return true;
 }
@@ -527,9 +595,9 @@ function toggleRhythmEntryDottedMode(ex) {
 function toggleRhythmEntryTie(ex) {
   if (!ex || !ex.isRhythmEntry || ex.entryResult) return false;
   const bar = ex.draftBars[ex.activeBar];
-  const last = bar?.[bar.length - 1];
-  if (!last || last.kind !== "note") {
-    ex.inputNotice = tr("Haltebogen bindet die letzte Note im Takt.", "A tie connects the last note in the bar.");
+  const selected = bar?.[getRhythmEntrySelectedIndex(ex)];
+  if (!selected || selected.kind !== "note") {
+    ex.inputNotice = tr("Wähle zuerst eine Note.", "Select a note first.");
     if (state.currentExercise === ex) {
       renderRhythmEntryStage(ex);
       announceForScreenReader(ex.inputNotice);
@@ -538,11 +606,11 @@ function toggleRhythmEntryTie(ex) {
   }
   pushRhythmEntryUndo(ex);
   clearRhythmEntryTransientFeedback(ex);
-  last.tiedToNext = !last.tiedToNext;
+  selected.tiedToNext = !selected.tiedToNext;
   if (state.currentExercise === ex) {
     renderRhythmEntryView({ ex });
     renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
-    announceForScreenReader(last.tiedToNext ? tr("Haltebogen gesetzt", "Tie added") : tr("Haltebogen entfernt", "Tie removed"));
+    announceForScreenReader(selected.tiedToNext ? tr("Haltebogen gesetzt", "Tie added") : tr("Haltebogen entfernt", "Tie removed"));
   }
   return true;
 }
@@ -584,14 +652,14 @@ function appendRhythmEntryValue(ex, base, options = {}) {
 
   pushRhythmEntryUndo(ex);
   clearRhythmEntryTransientFeedback(ex);
-  bar.push({
+  insertRhythmEntryEvents(ex, [{
     kind: isRest ? "rest" : "note",
     base,
     dotted,
     tuplet: null,
     ticks,
     tiedToNext: false
-  });
+  }]);
   // Punktierung nach dem Einfügen zurücksetzen, damit Folgeeingaben unpunktiert bleiben.
   if (dotted && options.dotted == null) ex.dottedMode = false;
   if (state.currentExercise === ex) {
@@ -629,16 +697,14 @@ function appendRhythmEntryTriplet(ex, options = {}) {
   }
   pushRhythmEntryUndo(ex);
   clearRhythmEntryTransientFeedback(ex);
-  for (let i = 0; i < count; i++) {
-    bar.push({
-      kind: isRest ? "rest" : "note",
-      base: "eighth",
-      dotted: false,
-      tuplet: 3,
-      ticks: 4,
-      tiedToNext: false
-    });
-  }
+  insertRhythmEntryEvents(ex, Array.from({ length: count }, () => ({
+    kind: isRest ? "rest" : "note",
+    base: "eighth",
+    dotted: false,
+    tuplet: 3,
+    ticks: 4,
+    tiedToNext: false
+  })));
   if (ex.dottedMode) ex.dottedMode = false;
   if (state.currentExercise === ex) {
     renderRhythmEntryView({ ex });
@@ -654,25 +720,19 @@ function deleteLastRhythmEntryEvent(ex) {
   if (!bar || bar.length === 0) return false;
   pushRhythmEntryUndo(ex);
   clearRhythmEntryTransientFeedback(ex);
-  // Vollständige 3er-Triole am Taktende in einem Schritt entfernen, damit keine 8-Tick-Reste entstehen.
-  if (bar.length >= 3 && bar[bar.length - 1].tuplet === 3 && bar[bar.length - 2].tuplet === 3 && bar[bar.length - 3].tuplet === 3) {
-    let run = 0;
-    for (let i = bar.length - 1; i >= 0 && bar[i].tuplet === 3; i--) run++;
-    if (run % 3 === 0) {
-      bar.splice(bar.length - 3, 3);
-    } else {
-      bar.pop();
-    }
-  } else {
-    bar.pop();
-  }
-  if (bar.length > 0 && bar[bar.length - 1].tiedToNext) {
-    bar[bar.length - 1].tiedToNext = false;
-  }
+  // Markiertes Element entfernen, eine Triole im Ganzen, damit keine 8-Tick-Reste entstehen. Danach ist das Element davor
+  // markiert, damit die nächste Eingabe an derselben Stelle landet. Vor dem ersten Element fällt das folgende weg.
+  const { start, end } = getRhythmEntryGroupRange(bar, Math.max(0, getRhythmEntrySelectedIndex(ex)));
+  bar.splice(start, end - start + 1);
+  ex.selectedEventIndex = start - 1;
+  if (start > 0 && bar[start]?.kind !== "note") bar[start - 1].tiedToNext = false;
   if (state.currentExercise === ex) {
     renderRhythmEntryView({ ex });
     renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
-    announceForScreenReader(getRhythmBarStatusText(ex, ex.activeBar));
+    announceForScreenReader([
+      getRhythmBarStatusText(ex, ex.activeBar),
+      start === 0 && bar.length ? tr("Eingabe am Taktanfang", "Input at the start of the bar") : ""
+    ].filter(Boolean).join(" · "));
   }
   return true;
 }
@@ -682,6 +742,7 @@ function undoRhythmEntry(ex) {
   const snap = ex.undoStack.pop();
   ex.draftBars = cloneRhythmBars(snap.draftBars);
   ex.activeBar = Math.max(0, Math.min(ex.targetBars.length - 1, snap.activeBar));
+  ex.selectedEventIndex = snap.selectedEventIndex ?? null;
   ex.restMode = Boolean(snap.restMode);
   ex.dottedMode = Boolean(snap.dottedMode);
   clearRhythmEntryTransientFeedback(ex);
@@ -721,6 +782,7 @@ function finishRhythmEntry(ex, skip = false) {
       ex.invalidBars = evalRes.invalidBars;
       ex.wrongBars = [];
       ex.barResults = evalRes.barResults;
+      if (ex.activeBar !== evalRes.firstInvalidBar) ex.selectedEventIndex = null;
       ex.activeBar = evalRes.firstInvalidBar;
       ex.inputNotice = formatRhythmEntryInvalidMessage(ex, evalRes.invalidBars[0]);
       ex.entryError = "";
@@ -735,6 +797,7 @@ function finishRhythmEntry(ex, skip = false) {
       ex.invalidBars = [];
       ex.wrongBars = evalRes.wrongBars;
       ex.barResults = evalRes.barResults;
+      if (ex.activeBar !== evalRes.wrongBars[0]) ex.selectedEventIndex = null;
       ex.activeBar = evalRes.wrongBars[0];
       ex.inputNotice = "";
       ex.entryError = "wrong";
@@ -743,8 +806,7 @@ function finishRhythmEntry(ex, skip = false) {
       }
       renderRhythmEntryView({ ex });
       renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
-      const barList = evalRes.wrongBars.map(i => i + 1).join(", ");
-      announceForScreenReader(tf("Prüfe Takt {bars}.", "Check bar {bars}.", { bars: barList }));
+      announceForScreenReader(formatEntryWrongBars(evalRes.wrongBars));
       queueFitExerciseLayout(false);
       return evalRes;
     }
@@ -985,11 +1047,24 @@ function buildRhythmRestSvg(ev, cx, lineY) {
   return parts.join("");
 }
 
-function buildRhythmBarEventsSvg(events, { ticksPerBeat, barTicks, xStart, xEnd, lineY }) {
+// selectedIndex: markiertes Element (-1 = Einfügestelle am Taktanfang, null = nichts). interactive: Elemente einzeln antippbar
+function buildRhythmBarEventsSvg(events, { ticksPerBeat, barTicks, xStart, xEnd, lineY, selectedIndex = null, interactive = false }) {
   if (!events.length) return "";
   const xs = computeRhythmBarEventPositions(events, barTicks, xStart, xEnd);
   const stemTopY = lineY - 27;
   const parts = [];
+  // Marke und Tippfläche je Element: bis zur Mitte zum Nachbarn, höchstens 13 zu jeder Seite
+  const spans = xs.map((x, i) => {
+    const left = Math.max(i > 0 ? (xs[i - 1] + x) / 2 : xStart - 9, x - 13);
+    const right = Math.min(i < xs.length - 1 ? (x + xs[i + 1]) / 2 : xEnd + 8, x + 13);
+    return { left, width: Math.max(8, right - left) };
+  });
+  if (selectedIndex === -1) {
+    parts.push(`<line class="rhythm-entry-caret" x1="${(xs[0] - 7.5).toFixed(1)}" y1="${stemTopY.toFixed(1)}" x2="${(xs[0] - 7.5).toFixed(1)}" y2="${(lineY + 10).toFixed(1)}"/>`);
+  } else if (selectedIndex != null && spans[selectedIndex]) {
+    const width = Math.min(17, spans[selectedIndex].width);
+    parts.push(`<rect class="melody-dict-event-focus" x="${(xs[selectedIndex] + 1 - width / 2).toFixed(1)}" y="${(stemTopY - 2).toFixed(1)}" width="${width.toFixed(1)}" height="42" rx="4"/>`);
+  }
   const starts = [];
   let cursor = 0;
   for (const ev of events) {
@@ -1117,6 +1192,11 @@ function buildRhythmBarEventsSvg(events, { ticksPerBeat, barTicks, xStart, xEnd,
     }
   }
 
+  if (interactive) {
+    spans.forEach((span, idx) => {
+      parts.push(`<rect class="melody-dict-event-hit" data-rhythm-event="${idx}" x="${span.left.toFixed(1)}" y="${(lineY - 32).toFixed(1)}" width="${span.width.toFixed(1)}" height="50"/>`);
+    });
+  }
   return parts.join("");
 }
 
@@ -1180,7 +1260,9 @@ function buildRhythmLineSVG(ex) {
       barTicks: ex.barTicks,
       xStart: bx + 11,
       xEnd: bx + barW - (b === count - 1 ? 13 : 9),
-      lineY
+      lineY,
+      selectedIndex: isActive ? getRhythmEntrySelectedIndex(ex) : null,
+      interactive: isActive
     });
     svgParts.push(evSvg);
 
@@ -1192,6 +1274,7 @@ function buildRhythmLineSVG(ex) {
       svgParts.push(`<rect class="rhythm-entry-fill-bar ${fillCls}" x="${trackX}" y="68" width="${(trackW * ratio).toFixed(1)}" height="3.2" rx="1.6"/>`);
     }
     svgParts.push(`<text class="rhythm-entry-bar-num" x="${bx + 8}" y="14.5" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${b + 1}</text>`);
+    svgParts.push(buildEntryStatusMarkSVG(isWrong ? "wrong" : isCorrect ? "correct" : "", bx + 16, 15, 9.5));
     svgParts.push("</g>");
   }
 
@@ -1220,7 +1303,7 @@ function rhythmEntryDescription(ex) {
   const bars = showSolution ? ex.targetBars : ex.draftBars;
   const parts = [ex.meterKey, showSolution ? tr("Musterlösung", "Solution") : tr("Entwurf", "Draft")];
   bars.forEach((bar, i) => {
-    const prefix = tf("Takt {n}", "Bar {n}", { n: i + 1 }) + (!showSolution && ex.activeBar === i ? " " + tr("aktiv", "active") : "");
+    const prefix = formatEntryStatusLabel(tf("Takt {n}", "Bar {n}", { n: i + 1 }), showSolution ? "" : getRhythmEntryBarStatus(ex, i)) + (!showSolution && ex.activeBar === i ? " " + tr("aktiv", "active") : "");
     if (!bar.length) {
       parts.push(`${prefix}: ${tr("leer", "empty")}`);
     } else {
@@ -1274,11 +1357,8 @@ function renderRhythmEntryStage(ex) {
   if (ex.wrongBars.length > 0) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("sad");
-    const list = ex.wrongBars.map(i => i + 1).join(", ");
     if (sub) sub.textContent = `${ex.meterKey} · ${tf("Takt {n}", "Bar {n}", { n: ex.activeBar + 1 })} / ${ex.targetBars.length}`;
-    if (main) main.textContent = ex.wrongBars.length === 1
-      ? tf("Prüfe Takt {n}", "Check bar {n}", { n: ex.wrongBars[0] + 1 })
-      : tf("Prüfe Takte {bars}", "Check bars {bars}", { bars: list });
+    if (main) main.textContent = formatEntryWrongBars(ex.wrongBars);
     if (desc) desc.textContent = tr("Höre den Takt nochmal an und korrigiere deine Eingabe.", "Replay the bar and adjust your notation.");
     renderStageStreakUI();
     return;
@@ -1305,7 +1385,10 @@ function renderRhythmEntryView({ ex = state.currentExercise } = {}) {
       panel.addEventListener("click", ev => {
         const g = ev.target.closest("[data-rhythm-bar]");
         if (!g) return;
-        selectRhythmEntryBar(ex, Number(g.dataset.rhythmBar));
+        // Einzelne Noten nur im aktiven Takt antippbar: In den schmalen Nachbartakten zielt ein Tipp auf den Takt
+        const evEl = ev.target.closest("[data-rhythm-event]");
+        if (evEl) selectRhythmEntryEvent(ex, ex.activeBar, Number(evEl.dataset.rhythmEvent));
+        else selectRhythmEntryBar(ex, Number(g.dataset.rhythmBar));
       });
     }
   }
@@ -1416,13 +1499,14 @@ function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = docum
   if (!ex || !ex.isRhythmEntry || !btnGrid) return;
   resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.classList.add("entry-grid", "rhythm-entry-grid");
+  const restoreFocus = rememberControlFocus(btnGrid, { fallback: ['[data-rhythm-bar-btn][aria-pressed="true"]', "[data-entry-check]"] });
   btnGrid.innerHTML = "";
 
   const resolved = Boolean(ex.entryResult);
   const activeBarEvents = ex.draftBars[ex.activeBar] || [];
-  const lastEvent = activeBarEvents[activeBarEvents.length - 1] || null;
-  const tieActive = Boolean(lastEvent && lastEvent.kind === "note" && lastEvent.tiedToNext);
-  const canTie = !resolved && Boolean(lastEvent && lastEvent.kind === "note");
+  const selectedEvent = activeBarEvents[getRhythmEntrySelectedIndex(ex)] || null;
+  const canTie = !resolved && selectedEvent?.kind === "note";
+  const tieActive = selectedEvent?.kind === "note" && Boolean(selectedEvent.tiedToNext);
 
   // Zeile 1: Notenwerte + Achteltriole
   const valRow = document.createElement("div");
@@ -1479,16 +1563,15 @@ function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = docum
 
   addMod("rest", tr("Pause umschalten", "Toggle rest"), () => toggleRhythmEntryRestMode(ex), { pressed: ex.restMode });
   addMod("dot", tr("Punktierung umschalten", "Toggle dotted value"), () => toggleRhythmEntryDottedMode(ex), { pressed: ex.dottedMode });
-  addMod("tie", tr("Haltebogen an letzter Note", "Tie last note"), () => toggleRhythmEntryTie(ex), { pressed: tieActive, disabled: !canTie });
+  addMod("tie", tr("Haltebogen an markierter Note", "Tie selected note"), () => toggleRhythmEntryTie(ex), { pressed: tieActive, disabled: !canTie });
   addMod("undo", tr("Rückgängig", "Undo"), () => undoRhythmEntry(ex), { disabled: ex.undoStack.length === 0 });
-  addMod("delete", tr("Letztes Element löschen", "Delete last item"), () => deleteLastRhythmEntryEvent(ex), { disabled: activeBarEvents.length === 0 });
+  addMod("delete", tr("Markiertes Element löschen", "Delete selected item"), () => deleteLastRhythmEntryEvent(ex), { disabled: activeBarEvents.length === 0 });
 
   // Zeile 3: Takt-Tabs + Prüfen / Weiter
   const footer = document.createElement("div");
   footer.className = "entry-footer";
 
   const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
-  const wrongSet = new Set(ex.wrongBars || []);
 
   if (!resolved) {
     const slots = document.createElement("div");
@@ -1499,15 +1582,14 @@ function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = docum
     ex.targetBars.forEach((_, idx) => {
       const used = getRhythmBarTotalTicks(ex.draftBars[idx]);
       const full = used === ex.barTicks;
-      const isErr = wrongSet.has(idx) || invalidSet.has(idx);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn-tool" + (full ? " is-filled" : "");
+      btn.className = "btn-tool" + (full ? " is-filled" : "") + (invalidSet.has(idx) ? " is-invalid" : "")
+        + getEntryStatusClass(getRhythmEntryBarStatus(ex, idx));
       btn.dataset.rhythmBarBtn = String(idx);
       btn.textContent = String(idx + 1);
       btn.setAttribute("aria-pressed", String(ex.activeBar === idx));
-      btn.setAttribute("aria-invalid", String(isErr));
-      btn.setAttribute("aria-label", getRhythmBarStatusText(ex, idx));
+      btn.setAttribute("aria-label", getRhythmEntryBarLabel(ex, idx));
       btn.addEventListener("click", () => selectRhythmEntryBar(ex, idx));
       slots.appendChild(btn);
     });
@@ -1532,31 +1614,24 @@ function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = docum
   });
   footer.appendChild(check);
 
-  const onKeyDown = ev => {
-    if (resolved) return;
-    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
-      ev.preventDefault();
-      const count = ex.targetBars.length;
-      const next = (ex.activeBar + (ev.key === "ArrowRight" ? 1 : -1) + count) % count;
-      selectRhythmEntryBar(ex, next);
-      if (ev.target.dataset.rhythmBarBtn != null) {
-        btnGrid.querySelector(`[data-rhythm-bar-btn="${next}"]`)?.focus();
-      }
-    } else if (ev.key === "Backspace" || ev.key === "Delete") {
-      ev.preventDefault();
-      deleteLastRhythmEntryEvent(ex);
-    } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") {
-      ev.preventDefault();
-      undoRhythmEntry(ex);
-    }
-  };
-  valRow.addEventListener("keydown", onKeyDown);
-  modRow.addEventListener("keydown", onKeyDown);
-  footer.addEventListener("keydown", onKeyDown);
+  if (!resolved) {
+    const onKeyDown = createEntryKeyHandler({
+      step: (dir, target) => {
+        moveRhythmEntrySelection(ex, dir);
+        if (target?.dataset?.rhythmBarBtn != null) {
+          btnGrid.querySelector(`[data-rhythm-bar-btn="${ex.activeBar}"]`)?.focus({ preventScroll: true });
+        }
+      },
+      remove: () => deleteLastRhythmEntryEvent(ex),
+      undo: () => undoRhythmEntry(ex)
+    });
+    [valRow, modRow, footer].forEach(row => row.addEventListener("keydown", onKeyDown));
+  }
 
   btnGrid.appendChild(valRow);
   btnGrid.appendChild(modRow);
   btnGrid.appendChild(footer);
+  restoreFocus();
 }
 
 function refreshRhythmEntryLabels(ex) {

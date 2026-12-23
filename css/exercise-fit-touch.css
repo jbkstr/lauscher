@@ -4026,7 +4026,30 @@
 #notationStaffPanel .melody-staff-label { fill: var(--raccoon-dark); font-size: 16px; }
 #notationStaffPanel .melody-staff-label.is-wrong { fill: var(--status-err-text); }
 #viewExercise .entry-slots button.is-filled { background: var(--sage-soft); }
-#viewExercise .entry-slots button[aria-invalid="true"] { color: var(--status-err-text); }
+#viewExercise .entry-slots button:is([aria-invalid="true"], .is-invalid, .is-wrong) { color: var(--status-err-text); }
+#viewExercise .entry-slots button.is-wrong { background: var(--peach-soft); }
+
+/* Ergebnis der Prüfung nicht nur als Farbe: ✓/✗ neben der Taktnummer, im Notensystem (buildEntryStatusMarkSVG) und auf dem
+   Knopf (getEntryStatusClass, beides js/entry-editor.js). Akkordkarten und -positionen tragen die Marke in der Ecke. */
+.entry-status-mark { stroke-width: 2; }
+.entry-status-mark.is-correct { stroke: var(--status-ok-text); }
+.entry-status-mark.is-wrong { stroke: var(--status-err-text); }
+.entry-status-btn::after {
+  margin-inline-start: 3px;
+  font-size: 0.82em;
+  font-weight: 800;
+  line-height: 1;
+}
+:is(.cd-pos-card, .cd-pos-nav-btn).entry-status-btn { position: relative; }
+:is(.cd-pos-card, .cd-pos-nav-btn).entry-status-btn::after {
+  position: absolute;
+  top: 3px;
+  inset-inline-end: 4px;
+  margin: 0;
+  font-size: 0.7rem;
+}
+.entry-status-btn.is-correct::after { content: "✓"; color: var(--status-ok-text); }
+.entry-status-btn.is-wrong::after { content: "✗"; color: var(--status-err-text); }
 #viewExercise .entry-footer [data-entry-sign] {
   flex: 0 0 44px;
   min-width: 44px;
@@ -4098,6 +4121,12 @@
 }
 .rhythm-entry-bar.is-wrong .rhythm-entry-bar-num {
   fill: var(--status-err-text);
+}
+/* Einfügestelle vor der ersten Note, sonst zeigt der Rahmen um die markierte Note, wo es weitergeht */
+.rhythm-entry-caret {
+  stroke: var(--lilac-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 .rhythm-entry-fill-track {
   fill: var(--border-soft);
@@ -4984,7 +5013,7 @@
   color: var(--raccoon-dark);
   box-shadow: inset 0 0 0 1px currentColor;
 }
-#viewExercise :is(.tv-voice-btn, .tv-bar-btn)[aria-invalid="true"],
+#viewExercise :is(.tv-voice-btn, .tv-bar-btn).is-wrong,
 #viewExercise .tv-error-jump-btn {
   border-color: currentColor;
   background: var(--surface-white);
@@ -5160,12 +5189,14 @@
   color: var(--sage-strong);
   box-shadow: var(--shadow-card);
 }
-.cd-segment-btn[aria-invalid="true"] {
+.cd-segment-btn.is-wrong {
   background: var(--peach-soft);
   color: var(--status-err-text);
   box-shadow: inset 0 0 0 1.5px var(--status-err);
 }
-.cd-segment-btn.is-complete:not([aria-pressed="true"]):not([aria-invalid="true"]) {
+/* „Oberstimme ✓“ braucht mehr Platz als „Bass ✗“, gleich breite Knöpfe schnitten lange Namen ab */
+.cd-field-btn { flex: 1 1 auto; }
+.cd-segment-btn.is-complete:not([aria-pressed="true"]) {
   color: var(--status-ok-text);
 }
 .cd-segment-btn:disabled {

@@ -276,7 +276,7 @@ module.exports = t => {
     }
   });
 
-  t.test("Tasten: Browser-Kürzel, gehaltene Tasten, offene Fenster und die Einführung lösen nichts aus; Strg/Cmd+Z nimmt weiter zurück", ctx => {
+  t.test("Tasten: nur mit Fokus bei Noten oder Antworten; Browser-Kürzel, gehaltene Tasten, offene Fenster und die Einführung lösen nichts aus; Strg/Cmd+Z nimmt überall zurück", ctx => {
     const bind = sb.bindJazzPhraseKeyboardShortcuts;
     const wasBound = bind._bound;
     let onKey = null;
@@ -284,8 +284,10 @@ module.exports = t => {
     bind._bound = false;
     bind();
     bind._bound = wasBound;
+    // Antwortbereich und Notensystem zählen, alles andere (Seite, Kopfzeile, „Abspielen“) nicht
+    const inAnswers = { tagName: "BUTTON", dataset: {}, closest: sel => (/#degreeButtonsGrid/.test(sel) && /#barsGrid/.test(sel) ? {} : null) };
     const press = (key, extra = {}) => {
-      const ev = { key, target: sb.document.body, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, ...extra };
+      const ev = { key, target: inAnswers, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, ...extra };
       onKey(ev);
       return ev.defaultPrevented;
     };
@@ -312,6 +314,8 @@ module.exports = t => {
       assert.deepEqual(answers, [], `${name}: b wurde als Antwort gewertet`);
       unblock();
     }
+    for (const key of ["a", "1", "C"]) assert.equal(press(key, { target: sb.document.body }), false, `${key} ohne Fokus bei den Antworten`);
+    assert.deepEqual(answers, [], "Einzeltaste ohne Fokus bei den Antworten gewertet");
     assert.ok(press("b") && press("3") && press("A", { shiftKey: true }));
     assert.deepEqual(answers, [1, 2, 0].map(i => choice.options[i].key));
 
@@ -326,13 +330,15 @@ module.exports = t => {
         assert.equal(draft(), start, `Stufe ${level}, ${name}: Entwurf verändert`);
         unblock();
       }
+      for (const key of ["ArrowUp", "ArrowRight", "Backspace"]) assert.equal(press(key, { target: sb.document.body }), false, `Stufe ${level}: ${key} ohne Fokus`);
+      assert.equal(draft(), start, `Stufe ${level}: Entwurf ohne Fokus verändert`);
       for (const mod of ["ctrlKey", "metaKey"]) {
         assert.ok(press("ArrowUp"));
         const edited = draft();
         assert.notEqual(edited, start, `Stufe ${level}: Pfeil ohne Wirkung`);
         assert.equal(press("ArrowUp", { [mod]: true }), false);
         assert.equal(draft(), edited, `Stufe ${level}: ${mod} + Pfeil verändert den Entwurf`);
-        assert.ok(press("z", { [mod]: true }));
+        assert.ok(press("z", { [mod]: true, target: sb.document.body }));
         assert.equal(draft(), start, `Stufe ${level}: ${mod} + Z nimmt nicht zurück`);
       }
     }

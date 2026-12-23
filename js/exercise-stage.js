@@ -388,6 +388,55 @@ function announceForScreenReader(text, { regionId = "a11yAnnouncer", delayMs = A
   _a11yAnnounceTimerIds[regionId] = setTimeout(() => speak(false), delayMs);
 }
 
+// Barrierefreiheit: Fokus über einen Neuaufbau retten. Wer die Knöpfe in container neu zeichnet, ruft vorher
+//   const restoreFocus = rememberControlFocus(container, { fallback: ["[data-…]"] });
+// und danach restoreFocus(). Gemerkt wird nur, wenn der Fokus wirklich in container liegt. Wiedererkannt werden Bedienelemente
+// an id oder erstem data-*-Merkmal (z. B. data-melody-val="half"), sonst an ihrer Position. Ist das Ziel weg oder gesperrt,
+// folgen die Selektoren aus fallback (am besten Knöpfe, die bei gehaltenem Enter nichts verändern; auch außerhalb von
+// container), dann der nächste Nachbar.
+const CONTROL_FOCUS_SELECTOR = "button, a[href], input, select, textarea, [tabindex]";
+
+function getFocusableControls(container) {
+  const seen = new Map();
+  return Array.from(container.querySelectorAll(CONTROL_FOCUS_SELECTOR), (el, i) => {
+    const attr = Array.from(el.attributes || []).find(a => a.name.startsWith("data-"));
+    const base = el.id ? `#${el.id}` : attr ? `${attr.name}=${attr.value}` : `${el.tagName}@${i}`;
+    const count = seen.get(base) || 0;
+    seen.set(base, count + 1);
+    return { el, key: count ? `${base}~${count}` : base };
+  });
+}
+
+function rememberControlFocus(container, { fallback = [] } = {}) {
+  const active = document.activeElement;
+  if (!container || !active || active === container || !container.contains(active)) return () => false;
+  const before = getFocusableControls(container);
+  const index = before.findIndex(item => item.el === active);
+  if (index < 0) return () => false;
+  const row = active.parentElement;
+  // Nachbarn aus derselben Zeile zuerst, danach nach Abstand
+  const order = before
+    .map((item, i) => ({ key: item.key, rank: (item.el.parentElement === row ? 0 : before.length) + Math.abs(i - index) }))
+    .sort((a, b) => a.rank - b.rank)
+    .map(item => item.key);
+  // Nach Maus oder Tippen darf der Neuaufbau keinen Fokusring aufblitzen lassen
+  const showRing = active.matches(":focus-visible");
+
+  return () => {
+    // Inzwischen hat jemand anderes den Fokus gesetzt (z. B. ein Fenster)
+    const current = document.activeElement;
+    if (current && current !== document.body && current.isConnected) return false;
+    const after = new Map(getFocusableControls(container).filter(item => !item.el.disabled).map(item => [item.key, item.el]));
+    const byFallback = () => fallback
+      .map(selector => container.querySelector(selector) || document.querySelector(selector))
+      .find(el => el && !el.disabled);
+    const target = after.get(order[0]) || byFallback() || after.get(order.find(key => after.has(key))) || after.values().next().value;
+    if (!target) return false;
+    target.focus(showRing ? { preventScroll: true } : { preventScroll: true, focusVisible: false });
+    return true;
+  };
+}
+
 // Kopfzeile und weitere Zeilen als Sätze ansagen. Kopfzeilen der Bühne stehen in Versalien, die manche Bildschirmleser
 // buchstabieren; „✓“ und „•“ würden sie als Zeichen vorlesen.
 function announceFeedbackLines([headline, ...lines], options) {
