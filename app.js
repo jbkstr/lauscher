@@ -213,7 +213,7 @@ function initKeyboardFocusVisibility() {
     const visibleBottom = vv.offsetTop + vv.height;
     if (rect.bottom > visibleBottom - 8 || rect.top < visibleTop) {
       try {
-        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        el.scrollIntoView({ block: "center", behavior: getScrollBehavior() });
       } catch (_) {
         el.scrollIntoView();
       }
@@ -1059,7 +1059,7 @@ document.addEventListener("DOMContentLoaded", () => {
     switchView("space", { skipHistoryPush: true });
     replaceAppHistory(null);
     setTimeout(() => {
-      document.getElementById("spaceMixesCard")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      document.getElementById("spaceMixesCard")?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "start" });
     }, 60);
   });
   // Farbdesigner im Konto → Theme-Auswahl gibt es nur in den App-Einstellungen
@@ -1070,7 +1070,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pushAppHistory("settings");
     }
     setTimeout(() => {
-      document.getElementById("settingsAppearanceGroupLabel")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      document.getElementById("settingsAppearanceGroupLabel")?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "start" });
     }, 60);
   });
   document.getElementById("settingsCustomizeThemesBtn")?.addEventListener("click", () => {
@@ -1082,7 +1082,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const targetSlot = activeSlotIdx >= 0 ? activeSlotIdx : (firstEmptyIdx >= 0 ? firstEmptyIdx : 0);
     openCustomThemeEditor(targetSlot);
     setTimeout(() => {
-      document.getElementById("spaceThemesCard")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      document.getElementById("spaceThemesCard")?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "start" });
     }, 60);
   });
 

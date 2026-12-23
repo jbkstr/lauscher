@@ -503,7 +503,7 @@ function centerPianoGuideKeyboardOnMidis(midis) {
   const left = Math.min(firstEl.offsetLeft, lastEl.offsetLeft);
   const right = Math.max(firstEl.offsetLeft + firstEl.offsetWidth, lastEl.offsetLeft + lastEl.offsetWidth);
   const target = Math.round((left + right) / 2 - scroller.clientWidth / 2);
-  scroller.scrollTo({ left: Math.max(0, target), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  scroller.scrollTo({ left: Math.max(0, target), behavior: getScrollBehavior() });
 }
 
 function renderPianoGuideRootGrid(hostId, activePc) {

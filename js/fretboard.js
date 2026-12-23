@@ -776,9 +776,8 @@ function scrollFretboardToRange(minFret, maxFret) {
   const scroller = document.getElementById("fbNeckScroll");
   if (!scroller) return;
   const targetX = minFret <= 1 ? 0 : Math.max(0, (minFret - 2) * FB_FRET_PX);
-  const behavior = typeof prefersReducedMotion === "function" && prefersReducedMotion() ? "auto" : "smooth";
   try {
-    scroller.scrollTo({ left: targetX, behavior });
+    scroller.scrollTo({ left: targetX, behavior: getScrollBehavior() });
   } catch (e) {
     scroller.scrollLeft = targetX;
   }

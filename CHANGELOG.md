@@ -18,9 +18,13 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - After checking a dictation, every bar shows ✓ or ✗ next to its number in the staff and on its button, so right and wrong no longer depend on colour. Melody Dictation and Jazz Phrases now name all bars to check instead of only the first, and screen readers hear the result in the button's name ("Bar 4, incorrect").
 - Secondary text is easier to read in every theme. Small captions, counters and hints that used to be faded now have a proper text colour, for example on locked milestones and themes, in the Tuner before it hears a note, on the fretboard outside the chosen position and in the inactive staff of Two-Voice Dictation.
 - States are easier to tell apart without relying on colour alone: practised days in the calendar have an outline and today has a stronger one, the selected theme and other chosen cards have a clearly visible border, empty slots in Two-Voice Dictation have a visible outline, and the MIDI indicator is a ring while no keyboard is connected and a filled dot once one is. In exercises it now also says "No keyboard" instead of showing the same label in both cases.
+- The dictation editors are easier to use on small phones. The buttons in Two-Voice Dictation and Chord Progression Dictation are taller, and in landscape Rhythm Notation, Melody Dictation, Two-Voice Dictation, Chord Progression Dictation and Jazz Phrases now fill the available height instead of shrinking to thin rows.
 
 **Fixed**
 - In Two-Voice Dictation, a staff line no longer runs through the hints in empty bars, and the long Ukrainian name of the Mixolydian mode no longer breaks off a single letter in the "Why?" comparison.
+- "Root", "Replay bar" and similar buttons above the answers now respond over their full height on touch screens instead of partly triggering "Demo" below them. In Jazz Voicings, the hint bubble no longer covers the button for choosing the root.
+- Long names of inversions, such as "Quarte et sixte", are no longer cut off in Chord Progression Dictation.
+- With "Reduce motion" turned on in the system, the app now jumps straight to a section instead of scrolling there.
 - The replay button keeps its symbol after Chord Progression Dictation and Two-Voice Dictation and no longer shows their label in the next exercise.
 - The dictation editors no longer lose keyboard focus after every input, so arrow keys, Delete and Ctrl/Cmd+Z keep working.
 - The single-key shortcuts of Jazz Phrases (A–C, 1–3, arrows, Delete) now only respond while the focus is on the notes or answers. Ctrl/Cmd+Z still works anywhere in the exercise.

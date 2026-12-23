@@ -4,6 +4,7 @@
 //  • Pillen-Fenster: index.html (.module-inline-popover) ↔ closeTransientPopovers ↔ hasOpenTransientPopover (Android-„Zurück“)
 //  • Klang-Sitzungen: jede stop…Session/…Capture/…Playback-Funktion ist von stopAllAudioSessionsForBackground erreichbar
 //  • typeof-Wachen in diesen Knotenfunktionen zeigen auf existierende Funktionen (Umbenennung fiele sonst still durch)
+//  • Weiches Scrollen läuft über getScrollBehavior() und achtet damit auf „Bewegung reduzieren“
 //  • Jede App-Datei aus index.html gehört zu mindestens einer Test-Suite (Grundlage für scripts/test-scope.py)
 "use strict";
 
@@ -209,6 +210,18 @@ module.exports = (t) => {
       }
     }
     assert.deepStrictEqual(deadGlobs, [], "Suite-Katalog nennt Dateien, die es nicht gibt");
+  });
+
+  t.test("Weiches Scrollen: nur über getScrollBehavior(), damit „Bewegung reduzieren“ gilt", { tier: "fast", isolate: false }, () => {
+    const files = ["app.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`)];
+    const bad = [];
+    for (const rel of files) {
+      read(rel).split("\n").forEach((line, i) => {
+        if (/^\s*(?:\/\/|\*)/.test(line)) return;
+        if (/behavior\s*[:=].*["']smooth["']/.test(line)) bad.push(`${rel}:${i + 1}`);
+      });
+    }
+    assert.deepStrictEqual(bad, [], `behavior: getScrollBehavior() (js/navigation.js) statt "smooth" nutzen:\n${bad.join("\n")}`);
   });
 
   t.test("Tageswerte: keine neue UTC-Tagesrechnung (Math.floor(ms / 86400000)) außerhalb der Allowlist", { tier: "fast", isolate: false }, () => {

@@ -1642,7 +1642,7 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
   const resolved = Boolean(ex.entryResult);
 
   resetExerciseButtonsGridClasses(btnGrid);
-  btnGrid.classList.add("entry-grid", "cadence-dict-grid");
+  btnGrid.classList.add("entry-grid", "cadence-dict-grid", "dictation-grid");
   const restoreFocus = rememberControlFocus(btnGrid, { fallback: ['[data-cd-nav-pos][aria-pressed="true"]', "[data-entry-check]"] });
   btnGrid.innerHTML = "";
 
@@ -1650,6 +1650,8 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
     // 1. Positionswahl direkt im Eingabebereich (‹ [1][2][3][4] ›, blättert bei 12 Akkorden automatisch weiter)
     const navRow = document.createElement("div");
     navRow.className = "cd-nav-bar";
+    // Bei der Symbol-Eingabe stehen dieselben Positionen oben als Karten: Wird es eng, entfällt die Leiste (CSS)
+    navRow.classList.toggle("is-doubled", ex.requiredVoices.length > 0 && ex.activeField === "symbol");
 
     const prevBtn = document.createElement("button");
     prevBtn.type = "button";

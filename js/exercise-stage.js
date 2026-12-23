@@ -82,6 +82,7 @@ function syncExerciseLandscapeDock(view) {
     isSplit
     && !stageCard.classList.contains("is-sing-match")
     && !stageCard.classList.contains("is-soundstage")
+    && !dock.querySelector(":scope > .dictation-grid") // Referenz, Demo und Tasten brauchen dort jede Zeile
     && canFitMascotInTonicRow()
   );
   if (moveMascotToDock) {

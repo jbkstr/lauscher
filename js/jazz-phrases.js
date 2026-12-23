@@ -2258,7 +2258,7 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
     return;
   }
 
-  btnGrid.classList.add("entry-grid", "melody-dict-grid");
+  btnGrid.classList.add("entry-grid", "melody-dict-grid", "dictation-grid");
   if (ex.level === 2) btnGrid.classList.add("jp-gap-grid");
   const resolved = Boolean(ex.entryResult);
 

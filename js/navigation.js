@@ -553,7 +553,7 @@ function openSettingsModal(focusSection = null) {
   }
   if (focusSection === "midi") {
     requestAnimationFrame(() => {
-      document.getElementById("midiSettingsSection")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("midiSettingsSection")?.scrollIntoView({ behavior: getScrollBehavior(), block: "center" });
     });
   }
 }
@@ -1370,6 +1370,11 @@ function prefersReducedMotion() {
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
+}
+
+// Für scrollTo()/scrollIntoView(): Der Browser scrollt sonst auch bei „Bewegung reduzieren“ sichtbar
+function getScrollBehavior() {
+  return prefersReducedMotion() ? "auto" : "smooth";
 }
 
 function getTabForView(view) {

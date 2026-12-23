@@ -692,7 +692,7 @@ function initExplorerModeControls() {
       pushAppHistory("settings");
     }
     setTimeout(() => {
-      document.getElementById("explorerModeSettingsSection")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      document.getElementById("explorerModeSettingsSection")?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "start" });
     }, 60);
   });
 
