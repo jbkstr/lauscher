@@ -1729,7 +1729,7 @@ function syncMidiStatusChips() {
     const show = Boolean(state?.currentView === "exercise" && ex && (enabled && isMidiSupportedForExercise(ex) || isMidiEx));
     exChip.classList.toggle("hidden", !show);
     exChip.classList.toggle("is-connected", connected);
-    exChip.innerHTML = `<span class="midi-dot" aria-hidden="true"></span><span>${escapeHtml(tr("Keyboard", "Keyboard"))}</span>`;
+    exChip.innerHTML = `<span class="midi-dot" aria-hidden="true"></span><span>${escapeHtml(connected ? tr("Keyboard", "Keyboard") : tr("Kein Keyboard", "No keyboard"))}</span>`;
     exChip.title = getMidiStatusSummaryText();
   }
 

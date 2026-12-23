@@ -769,7 +769,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.28rem 0.62rem;
-  border: 1.5px solid var(--peach);
+  border: 1.5px solid var(--peach-strong);
   border-radius: var(--radius-md);
   background: var(--peach-soft);
   color: var(--peach-strong);
@@ -780,7 +780,7 @@
 }
 
 .feedback-pair-btn.is-target {
-  border-color: var(--sage);
+  border-color: var(--sage-strong);
   background: var(--sage-soft);
   color: var(--sage-strong);
 }

@@ -572,7 +572,7 @@
   --icon-ink: #F2EFF7;
   --raccoon-dark: #ECE9F4;
   --raccoon-mid: #BCB6CB;
-  --raccoon-muted: #A19BB2; /* ≥ 4.5:1 auf allen Flächen */
+  --raccoon-muted: #A7A1B8; /* ≥ 4.5:1 auf allen Flächen */
   --border-soft: rgba(236, 233, 244, 0.10);
   --border-strong: rgba(236, 233, 244, 0.22);
   --tint-subtle: rgba(236, 233, 244, 0.09);
@@ -907,7 +907,7 @@
   --icon-ink: #F2F6FF;
   --raccoon-dark: #ECF2FF;
   --raccoon-mid: #AFBDD9;
-  --raccoon-muted: #7D8FB5; /* ≥ 4.5:1 auf allen Flächen */
+  --raccoon-muted: #8092B8; /* ≥ 4.5:1 auf allen Flächen */
   --border-soft: rgba(132, 178, 255, 0.16);
   --border-strong: rgba(244, 190, 94, 0.34);
   --tint-subtle: rgba(116, 181, 255, 0.095);

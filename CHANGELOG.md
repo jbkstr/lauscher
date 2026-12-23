@@ -8,12 +8,15 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The dictation editors (Rhythm Notation, Melody Dictation, Two-Voice Dictation, Chord Progression Dictation and Jazz Phrases) now work smoothly from the keyboard. Left and right move from note to note and on into the next bar, so an early note can be corrected without deleting everything after it, and the position is read out ("Quarter, 2 of 3 · Bar 1").
 - Rhythm Notation lets you select single notes by tapping or with the arrow keys. New notes are inserted after the selected one, and delete and tie apply to it; a triplet stays together.
 - After checking a dictation, every bar shows ✓ or ✗ next to its number in the staff and on its button, so right and wrong no longer depend on colour. Melody Dictation and Jazz Phrases now name all bars to check instead of only the first, and screen readers hear the result in the button's name ("Bar 4, incorrect").
+- Secondary text is easier to read in every theme. Small captions, counters and hints that used to be faded now have a proper text colour, for example on locked milestones and themes, in the Tuner before it hears a note, on the fretboard outside the chosen position and in the inactive staff of Two-Voice Dictation.
+- States are easier to tell apart without relying on colour alone: practised days in the calendar have an outline and today has a stronger one, the selected theme and other chosen cards have a clearly visible border, empty slots in Two-Voice Dictation have a visible outline, and the MIDI indicator is a ring while no keyboard is connected and a filled dot once one is. In exercises it now also says "No keyboard" instead of showing the same label in both cases.
 
 **Fixed**
 - The dictation editors no longer lose keyboard focus after every input, so arrow keys, Delete and Ctrl/Cmd+Z keep working.
 - The single-key shortcuts of Jazz Phrases (A–C, 1–3, arrows, Delete) now only respond while the focus is on the notes or answers. Ctrl/Cmd+Z still works anywhere in the exercise.
 - "Next error" in Two-Voice Dictation now reaches every marked place instead of switching between the first two.
 - Chord Progression Dictation no longer marks a field as wrong after you have changed it. The buttons for symbol, bass and upper voice no longer cut off longer names in French, Italian, Spanish and Ukrainian.
+- A wrong gap in Melody Gaps is no longer shown in red on green, so its number stays readable.
 - Button labels in the parental PIN window and on the play button of the rhythm wheel stay clearly readable while the pointer is over them, and the placeholder of the search in Knowledge is easier to read in Firefox.
 - In dark themes, the note name on the highlighted Do key in Solfège and on pressed piano keys is visible again, and the R, G and B labels in the colour editor for custom themes are clearly readable. Note names on piano keys are no longer dimmed in any theme.
 

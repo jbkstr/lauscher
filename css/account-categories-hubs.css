@@ -522,12 +522,13 @@ button.account-row:focus-visible {
   font-size: 0.78rem;
 }
 
+/* Heute: kräftiger und in Schriftfarbe, damit es sich von der Kontur geübter Tage abhebt */
 #viewSpace .practice-cal-day.is-today {
-  box-shadow: inset 0 0 0 2px var(--sage-strong);
+  box-shadow: inset 0 0 0 3px var(--raccoon-dark);
 }
 
 #viewSpace .practice-cal-day.lvl-3.is-today {
-  box-shadow: inset 0 0 0 1px var(--sage-strong), inset 0 0 0 2px var(--on-strong-accent);
+  box-shadow: inset 0 0 0 2px var(--sage-strong), inset 0 0 0 4px var(--on-strong-accent);
 }
 
 #viewSpace .space-weekly-goal {
@@ -720,7 +721,6 @@ button.account-row:focus-visible {
 .mix-chain-flow-line {
   font-size: 0.74rem;
   color: var(--raccoon-muted);
-  opacity: 0.92;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2350,11 +2350,15 @@ button.account-row:focus-visible {
 #settingsBackdrop .theme-preview-item.settings-theme-card.is-bonus-theme.active[data-theme-choice] {
   background: var(--sage-soft);
   border-color: var(--sage-strong);
-  border-color: color-mix(in srgb, var(--sage-strong) 40%, transparent);
 }
 
-#settingsBackdrop .theme-preview-item.settings-theme-card.is-bonus-locked {
-  opacity: 0.68;
+/* Gesperrt: nur die Farbtupfer treten zurück, der Text erklärt die Freischaltung und bleibt lesbar */
+#settingsBackdrop .settings-theme-card.is-bonus-locked .theme-swatches {
+  opacity: 0.6;
+}
+
+#settingsBackdrop .settings-theme-card.is-bonus-locked .theme-name {
+  color: var(--raccoon-muted);
 }
 
 #settingsBackdrop .settings-theme-top {
@@ -2781,7 +2785,6 @@ button.account-row:focus-visible {
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle-stack .node-stack-sub {
   font-size: 0.56rem;
   line-height: 1;
-  opacity: 0.85;
 }
 
 /* Textkörper (Titel + Beschreibung + ruhige Meta-Zeile ohne Pillen-Kasten) */
@@ -5242,7 +5245,6 @@ button.account-row:focus-visible {
 
 #viewDrone .drone-opt-btn.active .opt-btn-line-sub {
   color: inherit;
-  opacity: 0.85;
 }
 
 #viewDrone .drone-target-btn.is-anchor {
@@ -5551,7 +5553,6 @@ button.account-row:focus-visible {
 
 #viewTranspose .transpose-inst-btn.active .opt-btn-line-sub {
   color: inherit;
-  opacity: 0.85;
 }
 
 #viewTranspose .transpose-guide-list code {

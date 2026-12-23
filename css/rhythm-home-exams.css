@@ -142,8 +142,8 @@
   margin-top: 0.1rem;
 }
 
-.bar-card.rhythm-blind {
-  opacity: 0.72;
+.bar-card.rhythm-blind :is(.bar-roman, .bar-label) {
+  color: var(--raccoon-muted);
 }
 
 .bar-card.rhythm-tap-exact {
@@ -1590,20 +1590,17 @@
   opacity: 0.65;
 }
 
-/* Markierung passender Übungskacheln für gewählte Trainings-Schwerpunkte (Akzent-Punkt + Hauch-Rahmen) */
+/* Markierung passender Übungskacheln für gewählte Trainings-Schwerpunkte (Akzent-Punkt + Akzent-Rahmen) */
 .category-nav-card.is-focus-match.card-accent-sage {
-  border-color: var(--sage);
-  border-color: color-mix(in srgb, var(--sage-strong) 24%, var(--border-soft));
+  border-color: var(--sage-strong);
 }
 
 .category-nav-card.is-focus-match.card-accent-peach {
-  border-color: var(--peach);
-  border-color: color-mix(in srgb, var(--peach-strong) 24%, var(--border-soft));
+  border-color: var(--peach-strong);
 }
 
 .category-nav-card.is-focus-match.card-accent-lilac {
-  border-color: var(--lilac);
-  border-color: color-mix(in srgb, var(--lilac-strong) 24%, var(--border-soft));
+  border-color: var(--lilac-strong);
 }
 
 .cat-focus-dot {
@@ -3197,7 +3194,7 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
 .warmup-phase-pill.is-done {
   background: var(--sage-soft);
   color: var(--sage-strong);
-  border-color: var(--sage);
+  border-color: var(--sage-strong);
 }
 
 .warmup-phase-pill.is-active {
@@ -5125,10 +5122,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   background-color: var(--status-err-text);
   border-color: var(--status-err-text);
   box-shadow: none;
-}
-
-#accountSheetBackdrop .exam-history-clear-btn.is-armed {
-  opacity: 0.52;
 }
 
 .exam-history-summary {
