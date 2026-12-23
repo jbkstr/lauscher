@@ -38,6 +38,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - In dark themes, the note name on the highlighted Do key in Solfège and on pressed piano keys is visible again, and the R, G and B labels in the colour editor for custom themes are clearly readable. Note names on piano keys are no longer dimmed in any theme.
 - After an answer in the "Play Scales & Modes" exam, the keyboard now shows the whole scale in green and every key outside the scale in red. Before, wrong keys were only named in the text next to it.
 - In Stereo Image, the answer buttons are readable on phones in landscape: "L 100" and "R 100" fit their buttons, ✓ and ✗ no longer cover the text, and captions such as "Hard Right" wrap onto a second line instead of being cut off.
+- Screen readers now announce the red, green, blue and opacity controls in the editor for custom themes in the language of the app instead of always in German. The same goes for the sound test buttons in the settings and the "Close" buttons of the exercise introduction and the "About" window.
 
 ## 0.59.0-beta (Build 78) – 2026-12-22
 

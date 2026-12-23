@@ -104,6 +104,16 @@ module.exports = t => {
     }
   });
 
+  t.test("Namen für Screenreader in index.html folgen der App-Sprache (data-i18n-aria, sonst Allowlist)", { tier: "fast", isolate: false }, () => {
+    const html = read("index.html").replace(/<!--[\s\S]*?-->/g, "");
+    const languageNeutral = /^[+−-]\d+\sBPM$/;
+    const setByScript = new Set(["metroBpmValue"]);
+    const open = [...html.matchAll(/<[a-z][^>]*\saria-label="([^"]*)"[^>]*>/g)]
+      .filter(([tag, label]) => !tag.includes("data-i18n-aria=") && !languageNeutral.test(label) && !setByScript.has(tag.match(/\sid="([^"]+)"/)?.[1]))
+      .map(([tag, label]) => `${label}: ${tag.slice(0, 90)}`);
+    assert.deepStrictEqual(open, [], "aria-label bleibt in allen Sprachen deutsch");
+  });
+
   t.test("Seitentitel: Fenstertitel folgt der Kopfzeile, Startseite behält den App-Titel, Ansicht heißt wie ihr Titel", page, (ctx) => {
     const { main, goTo } = setupPage(ctx);
     assert.equal(sb.document.title, sb.getStaticI18nText("app.title"));

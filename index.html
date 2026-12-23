@@ -1902,7 +1902,7 @@
             </div>
             <strong id="exTutorialTitle" class="ex-tutorial-title">So funktioniert diese Übung</strong>
           </div>
-          <button type="button" id="exTutorialCloseBtn" class="ex-tutorial-close" aria-label="Schließen">✕</button>
+          <button type="button" id="exTutorialCloseBtn" class="ex-tutorial-close" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
         </div>
         <p id="exTutorialText" class="ex-tutorial-text" aria-live="polite"></p>
         <div id="exTutorialRichBody" class="ex-tutorial-rich-body hidden"></div>
@@ -2970,37 +2970,37 @@
                 <span class="mixer-name" data-i18n="mixer.piano">Klavier</span>
                 <input type="range" id="pianoReverbSlider" data-reverb-slider="piano" min="0" max="100" step="2" value="6" aria-label="Instrumenten-Raumhall" data-i18n-aria="settings.pianoReverbAria">
                 <span id="pianoReverbDisplay" class="mixer-val">6%</span>
-                <button id="testPianoSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="piano" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Klavier"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
+                <button id="testPianoSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="piano" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Klavier" data-i18n-aria="mixer.piano"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.guitar">Gitarre</span>
                 <input type="range" id="reverbGuitarSlider" data-reverb-slider="guitar" min="0" max="100" step="2" value="28" aria-label="Gitarre" data-i18n-aria="mixer.guitar">
                 <span id="reverbGuitarDisplay" class="mixer-val">28%</span>
-                <button id="testGuitarSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="guitar" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Gitarre"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
+                <button id="testGuitarSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="guitar" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Gitarre" data-i18n-aria="mixer.guitar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.strings">Streicher</span>
                 <input type="range" id="reverbStringsSlider" data-reverb-slider="strings" min="0" max="100" step="2" value="34" aria-label="Streicher" data-i18n-aria="mixer.strings">
                 <span id="reverbStringsDisplay" class="mixer-val">34%</span>
-                <button id="testStringsSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="strings" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Streicher"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
+                <button id="testStringsSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="strings" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Streicher" data-i18n-aria="mixer.strings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.brass">Bläser</span>
                 <input type="range" id="reverbBrassSlider" data-reverb-slider="brass" min="0" max="100" step="2" value="40" aria-label="Bläser" data-i18n-aria="mixer.brass">
                 <span id="reverbBrassDisplay" class="mixer-val">40%</span>
-                <button id="testBrassSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="brass" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Bläser"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
+                <button id="testBrassSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="brass" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Bläser" data-i18n-aria="mixer.brass"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.voice">Stimme</span>
                 <input type="range" id="reverbVoiceSlider" data-reverb-slider="voice" min="0" max="100" step="2" value="40" aria-label="Stimme" data-i18n-aria="mixer.voice">
                 <span id="reverbVoiceDisplay" class="mixer-val">40%</span>
-                <button id="testVoiceSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="voice" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Stimme"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
+                <button id="testVoiceSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="voice" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Stimme" data-i18n-aria="mixer.voice"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.bass">Bass</span>
                 <input type="range" id="reverbBassSlider" data-reverb-slider="bass" min="0" max="100" step="2" value="6" aria-label="Bass" data-i18n-aria="mixer.bass">
                 <span id="reverbBassDisplay" class="mixer-val">6%</span>
-                <button id="testBassSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="bass" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Bass"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
+                <button id="testBassSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="bass" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Bass" data-i18n-aria="mixer.bass"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
             </div>
           </div>
@@ -4192,26 +4192,26 @@
               <div class="cp-rgba-rows">
                 <div class="cp-channel-row">
                   <span class="cp-ch-badge ch-r">R</span>
-                  <input id="cpRangeR" class="cp-range" type="range" min="0" max="255" step="1" value="250" aria-label="Rot (R)">
-                  <input id="cpNumR" class="cp-num-input" type="number" min="0" max="255" step="1" value="250" aria-label="Rot Wert">
+                  <input id="cpRangeR" class="cp-range" type="range" min="0" max="255" step="1" value="250" aria-label="Rot (R)" data-i18n-aria="space.channelRedSliderLabel">
+                  <input id="cpNumR" class="cp-num-input" type="number" min="0" max="255" step="1" value="250" aria-label="Rotwert (R)" data-i18n-aria="space.channelRedValueLabel">
                 </div>
                 <div class="cp-channel-row">
                   <span class="cp-ch-badge ch-g">G</span>
-                  <input id="cpRangeG" class="cp-range" type="range" min="0" max="255" step="1" value="247" aria-label="Grün (G)">
-                  <input id="cpNumG" class="cp-num-input" type="number" min="0" max="255" step="1" value="247" aria-label="Grün Wert">
+                  <input id="cpRangeG" class="cp-range" type="range" min="0" max="255" step="1" value="247" aria-label="Grün (G)" data-i18n-aria="space.channelGreenSliderLabel">
+                  <input id="cpNumG" class="cp-num-input" type="number" min="0" max="255" step="1" value="247" aria-label="Grünwert (G)" data-i18n-aria="space.channelGreenValueLabel">
                 </div>
                 <div class="cp-channel-row">
                   <span class="cp-ch-badge ch-b">B</span>
-                  <input id="cpRangeB" class="cp-range" type="range" min="0" max="255" step="1" value="242" aria-label="Blau (B)">
-                  <input id="cpNumB" class="cp-num-input" type="number" min="0" max="255" step="1" value="242" aria-label="Blau Wert">
+                  <input id="cpRangeB" class="cp-range" type="range" min="0" max="255" step="1" value="242" aria-label="Blau (B)" data-i18n-aria="space.channelBlueSliderLabel">
+                  <input id="cpNumB" class="cp-num-input" type="number" min="0" max="255" step="1" value="242" aria-label="Blauwert (B)" data-i18n-aria="space.channelBlueValueLabel">
                 </div>
                 <div class="cp-channel-row">
                   <span class="cp-ch-badge ch-a">A</span>
                   <div class="cp-alpha-slider-wrap">
                     <div id="cpAlphaTrackFill" class="cp-alpha-track-fill"></div>
-                    <input id="cpRangeA" class="cp-range cp-range-alpha" type="range" min="0" max="100" step="1" value="100" aria-label="Deckkraft / Alpha (A)">
+                    <input id="cpRangeA" class="cp-range cp-range-alpha" type="range" min="0" max="100" step="1" value="100" aria-label="Deckkraft (A)" data-i18n-aria="space.channelAlphaSliderLabel">
                   </div>
-                  <input id="cpNumA" class="cp-num-input" type="number" min="0" max="1" step="0.01" value="1.00" aria-label="Alpha Wert">
+                  <input id="cpNumA" class="cp-num-input" type="number" min="0" max="1" step="0.01" value="1.00" aria-label="Deckkraftwert (A)" data-i18n-aria="space.channelAlphaValueLabel">
                 </div>
               </div>
             </div>
@@ -4332,7 +4332,7 @@
     <div class="modal-dialog about-modal-dialog">
       <div class="modal-header">
         <h3 id="aboutModalTitle" data-i18n="about.title">Über Lauscher</h3>
-        <button id="closeAboutBtn" class="modal-close-btn" type="button" aria-label="Schließen">✕</button>
+        <button id="closeAboutBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
       </div>
       <div class="modal-body about-modal-body">
         <div class="about-hero">
