@@ -2543,11 +2543,6 @@
   align-items: center;
   gap: 0.18rem;
   margin-top: -0.15rem;
-  transition: opacity 0.25s ease;
-}
-.tuner-display.is-idle .tuner-readout,
-.tuner-display.is-quiet .tuner-readout {
-  opacity: 0.45;
 }
 
 .tuner-target-label {
@@ -2597,6 +2592,10 @@
   text-align: end;
 }
 .tuner-meta-dot {
+  color: var(--raccoon-muted);
+}
+/* Ohne Ton: Anzeige tritt über die Schriftfarbe zurück */
+.tuner-display:is(.is-idle, .is-quiet) :is(.tuner-note-name, .tuner-meta-row) {
   color: var(--raccoon-muted);
 }
 
@@ -3637,8 +3636,7 @@
 
 .freeplay-note-pill-role {
   font-size: 0.65rem;
-  font-weight: 800;
-  opacity: 0.78;
+  font-weight: 700;
 }
 
 .freeplay-notes-placeholder {
@@ -3995,9 +3993,8 @@
   flex-shrink: 0;
   line-height: 1.15;
   font-size: 0.66rem;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  opacity: 0.82;
 }
 
 .freeplay-inst-bar {
@@ -4755,7 +4752,7 @@
   background-color: transparent;
   border-style: dashed;
   border-color: var(--border-strong);
-  color: var(--raccoon-muted);
+  color: var(--raccoon-mid);
   font-size: 0.72rem;
 }
 
@@ -4786,9 +4783,18 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
 }
 
+/* Töne außerhalb der gewählten Lage: hohl statt durchsichtig, damit der Tonname lesbar bleibt */
 .fb-nut-btn.is-dimmed {
-  opacity: 0.34;
+  background-color: var(--fb-nut-bg);
+  border-color: var(--border-strong);
+  color: var(--raccoon-mid);
+  box-shadow: none;
   transform: scale(0.84);
+}
+
+.fb-nut-btn.is-root.is-dimmed,
+.fb-dot.is-root.is-dimmed {
+  border-color: var(--fb-root-bg);
 }
 
 .fb-nut-btn.is-playing {
@@ -4864,7 +4870,9 @@
 }
 
 .fb-dot.is-dimmed {
-  opacity: 0.3;
+  background-color: var(--fb-board-bg);
+  border-color: var(--border-strong);
+  color: var(--raccoon-mid);
   transform: scale(0.8);
   box-shadow: none;
 }
@@ -5145,6 +5153,10 @@
   font-weight: 700;
   color: var(--raccoon-mid);
   line-height: 1.15;
+}
+
+.fb-scale-btn.active .fb-scale-btn-formula {
+  color: inherit;
 }
 
 /* Scale-Lagen (Alle Bünde + Lage 1–5) */
@@ -5468,16 +5480,11 @@
 
 .nns-svg-role {
   fill: var(--raccoon-dark);
-  opacity: 0.85;
 }
 
-.nns-svg-role-sub {
-  opacity: 0.88;
-}
-
-.nns-svg-node-tonic .nns-svg-role { fill: var(--sage-strong); opacity: 1; }
-.nns-svg-node-subdom .nns-svg-role { fill: var(--lilac-strong); opacity: 1; }
-.nns-svg-node-dom .nns-svg-role { fill: var(--peach-strong); opacity: 1; }
+.nns-svg-node-tonic .nns-svg-role { fill: var(--sage-strong); }
+.nns-svg-node-subdom .nns-svg-role { fill: var(--lilac-strong); }
+.nns-svg-node-dom .nns-svg-role { fill: var(--peach-strong); }
 
 .nns-svg-node-root .nns-svg-num,
 .nns-svg-node-root .nns-svg-chord {

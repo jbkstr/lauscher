@@ -1069,9 +1069,11 @@ button.practice-cal-day {
   opacity: 0.4;
 }
 
+/* Geübte Tage tragen zusätzlich eine Kontur: Die zarten Flächen allein sind in vielen Themes kaum zu unterscheiden */
 .practice-cal-day.is-practiced {
   color: var(--raccoon-dark);
   font-weight: 800;
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
 }
 
 .practice-cal-day.lvl-1 {
@@ -1088,7 +1090,7 @@ button.practice-cal-day {
 }
 
 .practice-cal-day.is-today {
-  box-shadow: inset 0 0 0 2px var(--raccoon-dark);
+  box-shadow: inset 0 0 0 3px var(--raccoon-dark);
 }
 
 /* Flexibles Wochenziel im Konto */

@@ -1058,7 +1058,7 @@ function renderRhythmTapTimeline(ex, res, beatMs) {
   for (let b = 0; b <= beats; b++) {
     const x = (x0 + (b / beats) * span).toFixed(1);
     marks += `<line x1="${x}" y1="${b === 0 || b === beats ? 9 : 12}" x2="${x}" y2="${b === 0 || b === beats ? 27 : 24}" stroke="currentColor" stroke-width="${b === 0 || b === beats ? 1.4 : 0.9}" opacity="0.45"/>`;
-    if (b < beats) marks += `<text x="${(x0 + ((b + 0.5) / beats) * span).toFixed(1)}" y="38" text-anchor="middle" font-size="8" font-weight="800" fill="currentColor" opacity="0.55">${b + 1}</text>`;
+    if (b < beats) marks += `<text x="${(x0 + ((b + 0.5) / beats) * span).toFixed(1)}" y="38" text-anchor="middle" font-size="8" font-weight="800" fill="var(--text-muted)">${b + 1}</text>`;
   }
   res.expResults.forEach(r => {
     marks += `<circle cx="${xOf(r.relMs)}" cy="18" r="4.4" fill="${r.status === "missed" ? "none" : colorOf(r.status)}" stroke="${colorOf(r.status)}" stroke-width="1.8"/>`;

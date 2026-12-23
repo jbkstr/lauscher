@@ -370,7 +370,7 @@ function buildTutorialSingMelodySvg(activeKind = "overview") {
       ${pts.map(p => `
         <g opacity="${anyHi && !promptHi && !answerHi ? 0.45 : 1}">
           <circle cx="${p.x}" cy="${p.y}" r="${promptHi || answerHi ? 10 : 8.5}" fill="${promptHi ? "var(--lilac-strong)" : "var(--sage-strong)"}"/>
-          <text x="${p.x}" y="${p.y + 3.5}" text-anchor="middle" fill="#fff" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${p.lbl}</text>
+          <text x="${p.x}" y="${p.y + 3.5}" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${p.lbl}</text>
         </g>
       `).join("")}
       <text x="132" y="106" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${escapeHtml(promptHi ? tr("1. Lauscher: 3 Töne", "1. Lauscher: 3 notes") : tr("2. Du singst alle 3 nach", "2. You echo all 3 notes"))}</text>

@@ -264,13 +264,13 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
 
   const dynText = (txt, size = 34, sub = "") => wrap(`
     <text x="60" y="${sub ? 39 : 47}" text-anchor="middle" font-family="'Lauscher Sans', Georgia, serif" font-size="${size}" font-weight="700" font-style="italic" fill="${accent}" letter-spacing="-0.8">${txt}</text>
-    ${sub ? `<text x="60" y="60" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700" fill="currentColor" opacity="0.68">${sub}</text>` : ""}
+    ${sub ? `<text x="60" y="60" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700" fill="currentColor">${sub}</text>` : ""}
   `);
 
   const wordCard = (main, sub = "", color = "currentColor", size = 21) => wrap(`
     <rect x="10" y="13" width="100" height="46" rx="11" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
     <text x="60" y="${sub ? 39 : 43}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="${size}" font-weight="700" font-style="italic" fill="${color}">${main}</text>
-    ${sub ? `<text x="60" y="53" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="10.2" font-weight="700" fill="currentColor" opacity="0.62">${sub}</text>` : ""}
+    ${sub ? `<text x="60" y="53" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="10.2" font-weight="700" fill="currentColor">${sub}</text>` : ""}
   `);
 
   switch (svgKey) {
@@ -291,12 +291,12 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
     case "cresc":
       return wrap(`
         <path d="M 18 33 L 102 20 M 18 33 L 102 46" fill="none" stroke="${accent}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        ${compact ? "" : `<text x="60" y="63" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" font-style="italic" fill="currentColor" opacity="0.72">cresc.</text>`}
+        ${compact ? "" : `<text x="60" y="63" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" font-style="italic" fill="currentColor">cresc.</text>`}
       `);
     case "decresc":
       return wrap(`
         <path d="M 18 20 L 102 33 M 18 46 L 102 33" fill="none" stroke="${accent}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        ${compact ? "" : `<text x="60" y="63" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" font-style="italic" fill="currentColor" opacity="0.72">dim. / decresc.</text>`}
+        ${compact ? "" : `<text x="60" y="63" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" font-style="italic" fill="currentColor">dim. / decresc.</text>`}
       `);
 
     // --- 2. TEMPO & CHARAKTER ---

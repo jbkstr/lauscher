@@ -331,7 +331,6 @@
 .sing-voice-sub {
   font-size: 0.68rem;
   font-weight: 600;
-  opacity: 0.72;
 }
 .sing-voice-hint {
   display: block;
@@ -398,19 +397,19 @@
   align-items: center;
   gap: 0.32rem;
 }
+/* Getrennt: Ring, verbunden: gefüllter Punkt. So trägt nicht allein die Farbe den Zustand */
 .midi-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--raccoon-mid);
-  opacity: 0.55;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--raccoon-mid);
   flex-shrink: 0;
   transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.14s ease;
 }
 .midi-status-chip.is-connected .midi-dot,
 .midi-pad-conn.is-connected .midi-dot {
   background: var(--sage-strong);
-  opacity: 1;
   box-shadow: 0 0 0 2px var(--sage-soft);
 }
 .midi-status-chip.is-midi-pulse .midi-dot {
@@ -995,7 +994,7 @@ html.is-pinch-zoomed .view-container {
 
 .homework-info-btn.is-active {
   background-color: var(--sage-soft);
-  border-color: var(--sage);
+  border-color: var(--sage-strong);
   color: var(--sage-strong);
 }
 
@@ -1253,12 +1252,12 @@ html.is-pinch-zoomed .view-container {
 
 .why-sound-card.is-target {
   background: var(--sage-soft);
-  border-color: var(--sage);
+  border-color: var(--sage-strong);
 }
 
 .why-sound-card.is-chosen {
   background: var(--peach-soft);
-  border-color: var(--peach);
+  border-color: var(--peach-strong);
 }
 
 .why-sound-tag {

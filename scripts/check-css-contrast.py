@@ -127,6 +127,7 @@ CURATED_TEXT_PAIRS = [
     ("--piano-black-solfege-ink", "--piano-black-solfege-bg", AA_NORMAL, "Klaviatur: Solfège auf schwarzer Taste"),
     ("--key-wrong-ink", "--key-wrong-bg", AA_NORMAL, "Klaviatur: falsche Taste"),
     ("--status-ok-text", "--sage-soft", AA_NORMAL, "Status-OK auf Salbei-Tönung"),
+    ("--text-muted", "--sage-soft", AA_NORMAL, "Nebentext auf Salbei-Tönung (Taktnummern, Atemlegende)"),
     ("--status-err-text", "--mute-bg", AA_NORMAL, "Status-Fehler auf Rot-Tönung"),
 ]
 # Nicht-Text (≥ 3:1)
@@ -210,7 +211,6 @@ OPACITY_EXEMPT = {
     ".tuner-tick": "Skalenstrich",
     ".tuner-gauge-zone": "Skalenfeld",
     ".sing-pad-level": "Pegel",
-    ".midi-dot": "Statuspunkt",
     ".daily-round-week-dot": "Wochenpunkt",
     ".meter-dot": "Schlagpunkt",
     ".degree-distance-fill": "Abstandsbalken",
@@ -226,8 +226,8 @@ OPACITY_EXEMPT = {
     ".drone-ring-3": "Zierring",
     ".drone-ring-core": "Zierring",
     ".sing-sight-staff .bar-active": "Taktmarkierung im Sing-Blatt",
-    ".mix-chain-flow-line": "Verbindungslinie",
     ".ach-bonus-dot": "Farbpunkt",
+    ".theme-swatches": "Farbtupfer der Theme-Auswahl",
     ".practice-cal-exam-dot": "Prüfungspunkt",
     ".rw-note-ring": "Ring im Ton-Rad (SVG)",
     ".rhythm-entry-fill-track": "Füllstandsbalken",
@@ -245,47 +245,11 @@ OPACITY_EXEMPT = {
 # OPACITY_EXEMPT vorkommen. "@rect.x": Die Fläche kommt aus dieser SVG-Form.
 OPACITY_TEXT_CASES = (
     "div.modal-dialog button.homework-save-exercise-btn:hover",
-    "div#accountSheetBackdrop button.btn-tool.account-btn-danger.exam-history-clear-btn.is-armed",
     "div.piano-keyboard button.piano-black-key.key-in-scale{,.is-root-key} > span.piano-black-label",
     "div.midi-fallback-kb button.piano-black-key.key-in-scale{,.is-root-key,.is-selected,.is-done}"
     " > span.piano-black-label",
-    "main#viewFreeplay button.freeplay-note-pill{,.is-root,:hover} > span.freeplay-note-pill-role",
-    "main#viewFretboard button.freeplay-note-pill{,.is-root,:hover} > span.freeplay-note-pill-role",
     "main#viewFreeplay button.freeplay-kb-black{,.is-root-key,.is-char-key,.is-active,.is-pressed}"
     " > span.freeplay-kb-black-label",
-    "main#viewFreeplay button.freeplay-inst-chip{,.is-on,:hover} > span.freeplay-inst-top > span.freeplay-inst-pct",
-    "main#viewFretboard div.fb-neck-scroll div.fb-string-row div.fb-nut-cell > "
-    "button.fb-nut-btn.is-dimmed{.is-root,.is-char,.is-tone}{,:hover}",
-    "main#viewFretboard div.fb-neck-scroll button.fb-fret-cell{,.is-in-box} > "
-    "span.fb-dot.is-dimmed{.is-root,.is-char,.is-tone}",
-    "div#settingsBackdrop div.settings-card div.settings-seg button.settings-seg-btn.opt-btn-stacked{,.active,:hover}"
-    " > span.opt-btn-line-sub",
-    "div#dailyRoundBackdrop button.opt-btn.opt-btn-stacked{,.active,:hover} > span.opt-btn-line-sub",
-    "main#viewDrone button.opt-btn.opt-btn-stacked.drone-opt-btn{,.active,:hover} > span.opt-btn-line-sub",
-    "main#viewTranspose button.opt-btn.opt-btn-stacked.drone-opt-btn.transpose-inst-btn{,.active,:hover}"
-    " > span.opt-btn-line-sub",
-    "span.exam-row-tile.t-{sage,peach,lilac}.is-stacked > span.exam-tile-sub",
-    "main#viewExercise div.cd-segment-tray.cd-pos-nav-tray button.cd-segment-btn.cd-pos-nav-btn{,.is-complete,.entry-status-btn.is-wrong,"
-    ".entry-status-btn.is-correct,[aria-pressed=\"true\"],:hover} > span.cd-nav-num",
-    "main#viewExercise div.bar-card{.melody-slot-pending,.rhythm-blind} > {span.bar-tag,div.bar-roman,span.bar-label}",
-    "div#accountSheetBackdrop article.ach-card.is-locked div.ach-card-body {div.ach-card-top > h4.ach-card-title,"
-    "p.ach-card-desc,div.ach-item-progress > span.ach-item-ratio,span.ach-reward-chip}",
-    "div#accountSheetBackdrop button.k-filter-pill.ach-group-pill{,.active,:hover} > span.ach-pill-count",
-    "{div#settingsBackdrop button.theme-preview-item.settings-theme-card,button.theme-preview-item}"
-    ".is-bonus-theme.is-bonus-locked{,:hover} > div.theme-info > span.theme-{name,status}",
-    "main#viewExercise g.notation-keysig-zone{,.is-wrong}@rect.notation-keysig-box > text.notation-keysig-placeholder",
-    "main#viewExercise g.tv-staff-band.is-orient{.is-editable,.is-editable.is-wrong,.is-editable.is-correct,"
-    ".is-editable:hover,.is-locked}@rect.tv-band-bg > text.tv-band-tag",
-    "svg@rect.nns-svg-zone.nns-svg-zone-tonic g.nns-svg-node.nns-svg-node-tonic > text.nns-svg-role{, > tspan.nns-svg-role-sub}",
-    "svg@rect.nns-svg-zone.nns-svg-zone-subdom g.nns-svg-node.nns-svg-node-subdom > text.nns-svg-role{, > tspan.nns-svg-role-sub}",
-    "svg@rect.nns-svg-zone.nns-svg-zone-dom g.nns-svg-node.nns-svg-node-dom > text.nns-svg-role{, > tspan.nns-svg-role-sub}",
-    "main#viewTuner div.tuner-display{.is-idle,.is-quiet} div.tuner-readout {div.tuner-note-bubble > span.tuner-note-name,"
-    "div.tuner-meta-row > span.tuner-cents,div.tuner-meta-row > span.tuner-freq}",
-    "main#viewKnowledgeDetail article.knowledge-card.inst-card div.inst-range-viz > div.inst-range-scale > span",
-    "main#viewExercise div#inlineSingVoicePopover.module-inline-popover.pop-accent-sage.sing-voice-popover "
-    "div.popover-pills-row > button.popover-pill-btn{,.active,:hover} > span.sing-voice-sub",
-    "main#view{Category,Paths,PathDetail} button.subpage-node-btn div.node-circle.circle-{sage,peach,lilac}"
-    ".node-circle-stack > span.node-stack-sub",
 )
 # (Listenname, Liste, Kategorie, die sie nutzt) – ungenutzte Einträge melden, damit keine Ausnahme liegen bleibt
 EXCEPTION_LISTS = (("ICON_ONLY_SELECTORS", ICON_ONLY_SELECTORS, "rule"),

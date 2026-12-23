@@ -344,7 +344,7 @@ function renderNashvilleDiagramSVG(keyEntry, mode) {
         const badgeMarkup = badgeParts.length >= 2
           ? `<text x="${n.x}" y="${badgeY}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" class="nns-svg-role">
               <tspan x="${n.x}" dy="0">${escapeHtml(badgeParts[0])}</tspan>
-              <tspan x="${n.x}" dy="13" font-size="10.8" class="nns-svg-role-sub">${escapeHtml(badgeParts.slice(1).join(" · "))}</tspan>
+              <tspan x="${n.x}" dy="13" font-size="10.8">${escapeHtml(badgeParts.slice(1).join(" · "))}</tspan>
             </text>`
           : `<text x="${n.x}" y="${badgeY}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" class="nns-svg-role">${escapeHtml(badge)}</text>`;
         const numSize = n.r >= 35 ? 21 : (n.r >= 31 ? 18.5 : (n.r >= 28 ? 17 : 16));

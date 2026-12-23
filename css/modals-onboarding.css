@@ -192,7 +192,6 @@
 .opt-btn-stacked .opt-btn-line-sub {
   font-size: clamp(0.62rem, 2.7vw, 0.71rem);
   font-weight: 600;
-  opacity: 0.86;
 }
 
 .opt-btn.active {
@@ -658,7 +657,6 @@
   font-size: 0.66rem;
   font-weight: 700;
   color: var(--raccoon-mid);
-  opacity: 0.85;
   padding: 0 0.1rem;
 }
 
@@ -1758,8 +1756,8 @@ body,
 }
 
 /* Melodie-Modul Slots (?, gelöst, wartend) */
-.bar-card.melody-slot-pending {
-  opacity: 0.72;
+.bar-card.melody-slot-pending :is(.bar-roman, .bar-label) {
+  color: var(--raccoon-muted);
 }
 
 .bar-card.melody-slot-solved {

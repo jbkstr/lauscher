@@ -1838,7 +1838,6 @@
   font-size: 0.54rem;
   font-weight: 800;
   line-height: 1;
-  opacity: 0.86;
 }
 
 .exam-row-tile.t-sage {
@@ -2643,6 +2642,13 @@
   background: rgba(230, 126, 126, 0.08);
 }
 
+/* Rückfrage offen: Der Auslöser tritt zurück, bleibt aber lesbar und bedienbar */
+:root #accountSheetBackdrop button.exam-history-clear-btn.is-armed {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+  color: var(--raccoon-muted);
+}
+
 /* ==========================================
    ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
    ========================================== */
@@ -2729,6 +2735,7 @@
   width: 10px;
   height: 10px;
   border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--sage-strong);
 }
 
 #viewSpace .practice-cal-swatch.lvl-1 {
@@ -3811,7 +3818,7 @@
 
 .rw-toggle-pill.is-on {
   background-color: var(--sage-soft);
-  border-color: var(--sage);
+  border-color: var(--sage-strong);
   color: var(--sage-strong);
 }
 
@@ -4031,8 +4038,7 @@
 #notationStaffPanel .melody-staff-label { fill: var(--raccoon-dark); font-size: 16px; }
 #notationStaffPanel .melody-staff-label.is-wrong { fill: var(--status-err-text); }
 #viewExercise .entry-slots button.is-filled { background: var(--sage-soft); }
-#viewExercise .entry-slots button:is([aria-invalid="true"], .is-invalid, .is-wrong) { color: var(--status-err-text); }
-#viewExercise .entry-slots button.is-wrong { background: var(--peach-soft); }
+#viewExercise .entry-slots button:is([aria-invalid="true"], .is-invalid, .is-wrong) { background: var(--peach-soft); color: var(--status-err-text); }
 
 /* Ergebnis der Prüfung nicht nur als Farbe: ✓/✗ neben der Taktnummer, im Notensystem (buildEntryStatusMarkSVG) und auf dem
    Knopf (getEntryStatusClass, beides js/entry-editor.js). Akkordkarten und -positionen tragen die Marke in der Ecke. */
@@ -4292,7 +4298,6 @@
 }
 .notation-keysig-placeholder {
   fill: var(--text-muted);
-  opacity: 0.78;
 }
 #degreeButtonsGrid.melody-dict-grid {
   gap: 5px;
@@ -4892,8 +4897,9 @@
   stroke: var(--sage-strong);
   stroke-width: 1.8;
 }
+/* Die inaktive Stimme tritt über ruhigere Noten zurück, nicht über Deckkraft: Beschriftungen bleiben lesbar */
 .tv-staff-band.is-orient {
-  opacity: 0.78;
+  color: var(--raccoon-mid);
 }
 .tv-staff-band.is-orient.is-editable {
   cursor: pointer;
@@ -4924,7 +4930,7 @@
 }
 .tv-empty-slot-box {
   fill: var(--tint-subtle-soft);
-  stroke: var(--border-strong);
+  stroke: var(--text-muted);
   stroke-width: 1.2;
   stroke-dasharray: 3 2.5;
 }
@@ -4934,11 +4940,11 @@
   stroke-dasharray: none;
 }
 .tv-empty-slot-dot {
-  fill: var(--border-strong);
+  fill: var(--text-muted);
 }
 .tv-empty-slot-dot.is-hollow {
   fill: var(--surface-card);
-  stroke: var(--border-strong);
+  stroke: var(--text-muted);
   stroke-width: 1.6;
 }
 .tv-empty-slot-num,
@@ -5032,7 +5038,7 @@
 }
 @media (hover: hover) {
   .tv-staff-band.is-orient.is-editable:hover {
-    opacity: 0.94;
+    color: var(--raccoon-dark);
   }
   #viewExercise :is(.tv-voice-btn, .tv-bar-btn, .tv-compare-btn, .tv-help-btn):not(:disabled):hover {
     border-color: currentColor;
@@ -5440,11 +5446,7 @@
 }
 .cd-nav-num {
   font-size: 0.72rem;
-  font-weight: 800;
-  opacity: 0.72;
-}
-.cd-pos-nav-btn[aria-pressed="true"] .cd-nav-num {
-  opacity: 1;
+  font-weight: 700;
 }
 .cd-nav-sym {
   font-size: 0.84rem;

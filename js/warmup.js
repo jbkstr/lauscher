@@ -960,7 +960,7 @@ function renderWarmupSirenStage(step, tonicMidi, progressFrac = -1) {
       <line x1="${x0}" y1="${yTop}" x2="${x1}" y2="${yTop}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.22"/>
       <line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.22"/>
       <text x="${x0 - 6}" y="${yTop + 4}" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700" fill="var(--lilac-strong, #8b7ec8)">${escapeHtml(highNoteLabel)}</text>
-      <text x="${x0 - 6}" y="${yBot + 4}" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700" fill="currentColor" opacity="0.72">${escapeHtml(lowNoteLabel)}</text>
+      <text x="${x0 - 6}" y="${yBot + 4}" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700" fill="currentColor">${escapeHtml(lowNoteLabel)}</text>
       <path class="warmup-siren-track" d="${fullPath}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
       <path id="warmupSirenActivePath" class="warmup-siren-active" d="${activePath}" fill="none" stroke="var(--lilac-strong, #8b7ec8)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
       <circle id="warmupSirenGlow" cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="${progressFrac >= 0 ? 11 : 7}" fill="var(--peach-strong, #e07a5f)" opacity="${progressFrac >= 0 ? 0.28 : 0.16}"/>

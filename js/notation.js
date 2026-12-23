@@ -704,7 +704,7 @@ function buildNotationNoteLabelSVG(item, nx, options = {}) {
   const x = nx.toFixed(1);
   if (options.labelDual) {
     return `<text x="${x}" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">${escapeHtml(item.helmholtzName)}</text>
-        <text x="${x}" y="183" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" opacity="0.62">${escapeHtml(item.scientificName)}</text>`;
+        <text x="${x}" y="183" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-muted)">${escapeHtml(item.scientificName)}</text>`;
   }
   const text = options.labelOctave ? item.octaveName : (options.labelShort ? item.shortName : item.displayName);
   return `<text x="${x}" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">${escapeHtml(text)}</text>`;
@@ -818,9 +818,10 @@ function buildNotationStaffSVG(notes, options = {}) {
     const fadeOp = isTarget ? 1 : Math.max(0.64, 0.78 - idx * 0.028);
     const grpClass = `notation-note-group ${isTarget ? "is-target" : "is-upcoming"}`;
 
+    // Nur die Note wird ruhiger, ihre Beschriftung bleibt voll lesbar
     return `${changeClefHtml}
-      <g class="${grpClass}" opacity="${fadeOp.toFixed(2)}">
-        ${glyph.html}
+      <g class="${grpClass}">
+        <g opacity="${fadeOp.toFixed(2)}">${glyph.html}</g>
         ${options.showLabels ? buildNotationNoteLabelSVG(item, nx, options) : ""}
       </g>`;
   }).join("");
