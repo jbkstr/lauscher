@@ -183,7 +183,8 @@ module.exports = t => {
     assert.deepEqual(sb.buildDailyRoundPlan(), baseline);
     activePath([first]);
     assert.deepEqual(sb.buildDailyRoundPlan(), baseline);
-    assert.equal(new Set(baseline.blocks.map(b => b.nodeKey)).size, baseline.blocks.length);
+    const parts = baseline.blocks.filter(b => b.kind !== "closing"); // nur der Ausklang darf eine Stufe wiederholen
+    assert.equal(new Set(parts.map(b => b.nodeKey)).size, parts.length);
   });
 
   t.test("Tagesrunde: Entdecker-Grenzen gelten auch für Lernpfad-Kandidaten", ctx => {

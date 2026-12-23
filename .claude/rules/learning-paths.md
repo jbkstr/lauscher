@@ -11,7 +11,8 @@ Zur Registry siehe [Übungsmodi](exercise-modes.md).
 
 ## Tagesrunde (js/daily-round.js)
 
-- `#homeDailyRoundBtn`, Fenster `#dailyRoundBackdrop`. Plan aus bis zu 3 Teilen Aufwärmen/Feinschliff/Neuer Impuls (`buildDailyRoundPlan`, Länge `profile.dailyRoundLength` 6/12/21); stellt Stufen & Auto-Weiter je Teil ein und danach exakt zurück.
+- `#homeDailyRoundBtn`, Fenster `#dailyRoundBackdrop`. Plan aus bis zu 4 Teilen Aufwärmen/Feinschliff/Neuer Impuls/Ausklang (`buildDailyRoundPlan`, Länge `profile.dailyRoundLength` 6/12/21); stellt Stufen & Auto-Weiter je Teil ein und danach exakt zurück.
+- Ausklang (`kind: "closing"`, Schalter `DAILY_ROUND_CLOSING_ENABLED`): 1/2/3 Aufgaben aus einer sicheren Stufe, ohne sichere Stufe aus einer leichten der Runde (`pickDailyRoundClosingTarget`). Er nimmt sie vom Aufwärmen, die Länge bleibt gleich. Neben dem 3er-Check geben Feinschliff und Neues ab, in der kurzen Runde gehört er selbst zum Check. Nur er darf eine Stufe der Runde wiederholen, nie direkt hintereinander.
 - Hooks: `generateExercise` (`beforeDailyRoundExercise`/`afterDailyRoundExerciseGenerated`), `recordExerciseStreakSuccess` (`noteDailyRoundSolved`), Überspringen (`noteDailyRoundSkipped`), `playSequence` (`shouldBlockDailyRoundPlayback`) und `switchView` (`endDailyRound`).
 - `DAILY_ROUND_MODE_LEVELS` kommt aus `dailyRoundLevels` der Registry; im Entdecker-Modus filtert die Tagesrunde Modi & Stufen über `isModeAllowedInExplorerMix` / `getExplorerAllowedLevelsForMix`.
 - Übe-Mixe (js/practice-mix.js, Runner `state.practiceMix`) funktionieren ähnlich: Aufgaben-Zähler bzw. Minuten-Timer je Schritt, Einstellungs-Wiederherstellung, Abschluss-Rückblick.

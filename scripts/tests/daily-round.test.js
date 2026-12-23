@@ -180,11 +180,12 @@ module.exports = (t) => {
 
       // Ganz neu: Aufwärmen = aktueller Übungsstand, kein Feinschliff, Neues nur am Anfang einer Kategorie
       let plan = sb.buildDailyRoundPlan(12);
-      assert.deepEqual([...plan.blocks.map(b => b.kind)], ["warmup", "impulse"]);
+      assert.deepEqual([...plan.blocks.map(b => b.kind)], ["warmup", "impulse", "closing"]);
       assert.equal(plan.blocks[0].nodeKey, "interval-melodic:1");
       assert.ok(startModes.has(plan.blocks[1].mode) && plan.blocks[1].mode !== "interval-melodic", "Einstieg einer anderen Kategorie");
       assert.equal(plan.blocks[1].level, 1);
-      assert.deepEqual([...plan.blocks.map(b => b.quota)], [6, 6]);
+      assert.deepEqual([...plan.blocks.map(b => b.quota)], [4, 6, 2]);
+      assert.equal(plan.blocks[2].nodeKey, "interval-melodic:1", "ohne sichere Stufe: leichteste Stufe der Runde");
       assert.equal(sb.buildDailyRoundPlan(21).blocks.reduce((sum, b) => sum + b.quota, 0), 21);
       assert.equal(sb.buildDailyRoundPlan(99).length, 12, "unbekannte Länge → Normal");
       // Wechselt von Tag zu Tag
@@ -201,11 +202,12 @@ module.exports = (t) => {
       appState.profile.reviewConfusions = { "interval-melodic": { "M6>m6": [2, today] } };
       appState.settings.intervalDifficulty = 5;
       plan = sb.buildDailyRoundPlan(12);
-      assert.deepEqual([...plan.blocks.map(b => b.kind)], ["warmup", "polish", "impulse"]);
+      assert.deepEqual([...plan.blocks.map(b => b.kind)], ["warmup", "polish", "impulse", "closing"]);
       assert.equal(plan.blocks[0].nodeKey, "chord-arp-up:2");
       assert.equal(plan.blocks[1].nodeKey, "interval-melodic:5");
       assert.deepEqual([...plan.blocks[1].drill.keys], ["M6", "m6"]);
-      assert.deepEqual([...plan.blocks.map(b => b.quota)], [4, 4, 4]);
+      assert.deepEqual([...plan.blocks.map(b => b.quota)], [2, 4, 4, 2]);
+      assert.equal(plan.blocks[3].nodeKey, "chord-arp-up:2", "Ausklang: was zum Aufwärmen gut lief");
       // Neues: Akkorde & Intervalle sind schon dran; der nächste Schritt in Intervallen (abwärts) ist jetzt freigeschaltet
       assert.ok(!["chord-arp-up", "interval-melodic"].includes(plan.blocks[2].mode));
       assert.ok(startModes.has(plan.blocks[2].mode) || ["interval-melodic-down", "chord-arp-down"].includes(plan.blocks[2].mode));
@@ -244,6 +246,123 @@ module.exports = (t) => {
       appState.profile = profileBackup;
       Object.assign(appState.settings, settingsBackup);
     }
+  });
+
+  // levelStats: [gelöst, Trefferbits, letzter Tag, Tage, sicher, Auffrisch-Stufe, fällig ab, Check]
+  const secure = (lastDay, dueIn = 14) => [30, 0xFFFFF, lastDay, 3, 1, 0, lastDay + dueIn, 0];
+  const weak = lastDay => [10, 0x1F, lastDay, 1, 0, 0, 0, 0];
+  const planOf = (length, build = sb.buildDailyRoundPlan) => {
+    const { blocks } = build(length);
+    return { blocks, kinds: blocks.map(b => b.kind).join(), quotas: blocks.map(b => b.quota).join() };
+  };
+  const setupClosing = (ctx, levelStats, focuses = ["allround"]) => {
+    const state = ctx.resetAppState();
+    Object.assign(state.profile, { levelStats, focuses, focus: focuses[0] });
+    Object.assign(state.settings, { mode: "interval-melodic", intervalDifficulty: 1 });
+    return state;
+  };
+
+  t.test("Ausklang: Aufteilung in allen Längen, mit und ohne Auffrischen", ctx => {
+    const day = sb.getLevelStatsDay();
+    setupClosing(ctx, { "chord-arp-up:1": secure(day - 1), "solfege:1": secure(day - 3), "interval-melodic:5": weak(day - 1) });
+    for (const [length, quotas] of [[6, "1,2,2,1"], [12, "2,4,4,2"], [21, "4,7,7,3"]]) {
+      const plan = planOf(length);
+      assert.equal(plan.kinds, "warmup,polish,impulse,closing");
+      assert.equal(plan.quotas, quotas);
+      assert.equal(plan.blocks[3].nodeKey, "solfege:1", "sichere Stufe, die in der Runde noch nicht vorkam");
+    }
+    setupClosing(ctx, { "chord-arp-up:1": secure(day - 20), "solfege:1": secure(day - 3), "interval-melodic:5": weak(day - 1) });
+    for (const [length, quotas] of [[6, "1,2,2,1"], [12, "3,4,4,1"], [21, "3,8,7,3"]]) {
+      const plan = planOf(length);
+      assert.equal(plan.kinds, "refresh,polish,impulse,closing");
+      assert.equal(plan.quotas, quotas);
+      assert.equal(plan.blocks[0].nodeKey, "chord-arp-up:1");
+      // Kurze Runde: beide Teile zusammen bringen den 3er-Check wie bisher in zwei Runden zu Ende
+      assert.equal(plan.blocks[3].nodeKey, length === 6 ? "chord-arp-up:1" : "solfege:1");
+    }
+  });
+
+  t.test("Ausklang: Schwerpunkt vor anderen Kategorien, fällige Stufen zuletzt, Wechsel von Runde zu Runde", ctx => {
+    const day = sb.getLevelStatsDay();
+    const stats = { "modes-scale:1": secure(day - 1), "rhythm-meter:1": secure(day - 2), "chord-arp-up:1": secure(day - 9) };
+    const closingKey = () => sb.buildDailyRoundPlan(12).blocks.at(-1).nodeKey;
+    setupClosing(ctx, structuredClone(stats), ["rhythm"]);
+    assert.equal(closingKey(), "rhythm-meter:1");
+
+    const state = setupClosing(ctx, { ...structuredClone(stats), "solfege:1": secure(day - 20) });
+    state.profile.achievements.stats.lastDailyRoundRefreshDay = sb.formatDailyRoundDayKey(day);
+    const seen = [];
+    for (let i = 0; i < 3; i++) {
+      seen.push(closingKey());
+      sb.recordPracticeNodeResult(true, seen.at(-1));
+    }
+    assert.ok(!seen.includes("solfege:1"), "fällige Stufe wartet auf ihren Auffrisch-Teil");
+    assert.equal(seen[0], "chord-arp-up:1", "am längsten nicht geübt zuerst");
+    assert.ok(new Set(seen).size >= 2, `Ausklang wechselt nicht: ${seen}`);
+
+    // Alles am selben Tag geübt: nicht noch einmal die Stufe vom Aufwärmen
+    setupClosing(ctx, { "modes-scale:1": secure(day), "chord-arp-up:1": secure(day) });
+    const { blocks } = sb.buildDailyRoundPlan(12);
+    assert.notEqual(blocks.at(-1).nodeKey, blocks[0].nodeKey);
+  });
+
+  t.test("Ausklang: ohne sichere Stufe leicht, nie zweimal dieselbe Stufe hintereinander", ctx => {
+    const day = sb.getLevelStatsDay();
+    const state = setupClosing(ctx, { "chord-arp-up:3": [4, 0, day, 1, 0, 0, 0, 0] });
+    Object.assign(state.settings, { mode: "chord-arp-up", chordDifficulty: 3 });
+    const plan = planOf(12);
+    assert.equal(plan.blocks[0].nodeKey, "chord-arp-up:3");
+    assert.equal(plan.blocks.at(-1).nodeKey, "chord-arp-up:1", "Einstiegsstufe statt der wackligen Stufe 3");
+    // Nur ein Teil und keine andere Stufe: dann lieber gar kein Ausklang
+    const single = [{ kind: "warmup", mode: "solfege", level: 1, nodeKey: "solfege:1" }];
+    assert.equal(sb.pickDailyRoundClosingTarget(sb.getDailyRoundStatsEntries(), single), null);
+    state.profile.levelStats = { "solfege:1": secure(day) };
+    assert.equal(sb.pickDailyRoundClosingTarget(sb.getDailyRoundStatsEntries(), single), null);
+  });
+
+  t.test("Ausklang: zufällige Stände ergeben immer ganze Runden, ohne Schalter bleibt alles wie zuvor", ctx => {
+    const buildWithout = getLex(`(() => { const DAILY_ROUND_CLOSING_ENABLED = false; return ${sb.buildDailyRoundPlan}; })()`);
+    const day = sb.getLevelStatsDay();
+    const nodes = Object.entries(getLex("DAILY_ROUND_MODE_LEVELS"))
+      .flatMap(([mode, levels]) => levels.map(level => sb.getDailyRoundNodeKey(mode, level)));
+    let withClosing = 0;
+    for (let i = 0; i < 150; i++) {
+      const stats = {};
+      for (let n = ctx.rng.int(0, 8); n > 0; n--) {
+        const last = day - ctx.rng.int(0, 30);
+        stats[nodes[ctx.rng.int(0, nodes.length - 1)]] = ctx.rng() < 0.5 ? secure(last) : weak(last);
+      }
+      setupClosing(ctx, stats, [["allround"], ["rhythm"], ["production"]][i % 3]);
+      for (const length of [6, 12, 21]) {
+        const info = `Runde ${i}, Länge ${length}: ${JSON.stringify(stats)}`;
+        const plan = planOf(length);
+        const before = planOf(length, buildWithout);
+        assert.ok(!before.kinds.includes("closing"), info);
+        for (const { blocks } of [plan, before]) {
+          assert.equal(blocks.reduce((sum, b) => sum + b.quota, 0), length, info);
+          assert.ok(blocks.every(b => b.quota > 0), info);
+          assert.ok(blocks.every((b, idx) => !idx || b.nodeKey !== blocks[idx - 1].nodeKey), info);
+        }
+        const main = plan.blocks.filter(b => b.kind !== "closing");
+        assert.equal(main.map(b => b.nodeKey).join(), before.blocks.map(b => b.nodeKey).join(), `gleiche Übungen davor. ${info}`);
+        if (plan.blocks.at(-1).kind === "closing") withClosing++;
+      }
+    }
+    assert.ok(withClosing > 400, `Ausklang fehlt zu oft: ${withClosing} von 450`);
+  });
+
+  t.test("Ausklang: kein Lob im Rückblick für einen fehlerfreien Ausklang", () => {
+    const blocks = [
+      { kind: "impulse", mode: "cadence", level: 2, nodeKey: "cadence:2:last", quota: 2 },
+      { kind: "closing", mode: "solfege", level: 1, nodeKey: "solfege:1", quota: 2 }
+    ];
+    const summary = sb.buildDailyRoundSummary({
+      plan: { length: 4, blocks }, results: {}, done: 4, solved: 4, firstTry: 3,
+      blockStats: [{ done: 2, firstTry: 1 }, { done: 2, firstTry: 2 }]
+    }, { completed: true });
+    assert.equal(sb.getDailyRoundBlockLabel("closing"), "Ausklang");
+    assert.ok(!summary.notes.some(note => note.includes("Ausklang")), summary.notes.join());
+    assert.match(summary.notes[0], /^Heute hast du/);
   });
 
   runTest("Tagesrunde: Ablauf, Zählen & Wiederherstellen", () => {
