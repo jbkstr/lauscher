@@ -19644,5 +19644,115 @@ registerColocatedPhrases({
     ur: "سننے کے لیے دس مختصر دھنیں۔ آوازیں بجتے ہی اسکرین ان کے نام دکھاتی ہے۔ کوئی مشق حل نہیں کرنی، اور دن مشق کے دن میں شمار ہوتا ہے۔",
     tr: "Dinlemek için on kısa parça. Sesler duyulur duyulmaz ekranda adları görünür. Görev yok ve gün, çalışma günü sayılır.",
     ar: "عشر مقطوعات قصيرة للاستماع. تعرض الشاشة أسماء الأصوات فور سماعها. لا توجد تمارين، ويُحتسب اليوم يوم تمرين."
+  },
+  "Zähle die Klammern. Jede ist so lang wie eine Viertelnote.": {
+    fr: "Compte les crochets. Chacun dure une noire.",
+    es: "Cuenta los corchetes. Cada uno dura una negra.",
+    it: "Conta le parentesi. Ognuna dura una semiminima.",
+    pl: "Policz nawiasy. Każdy trwa jedną ćwierćnutę.",
+    uk: "Полічи дужки. Кожна триває одну чверть.",
+    ur: "قوسیں گنیں۔ ہر ایک کی لمبائی ایک کوارٹر نوٹ ہے۔",
+    tr: "Ayraçları say. Her biri bir dörtlük nota uzunluğunda.",
+    ar: "عُدّ الأقواس. مدة كل قوس نغمة سوداء واحدة."
+  },
+  "Jede Klammer fasst drei Achtel zusammen. Zähle alle Achtel.": {
+    fr: "Chaque crochet regroupe trois croches. Compte toutes les croches.",
+    es: "Cada corchete agrupa tres corcheas. Cuenta todas las corcheas.",
+    it: "Ogni parentesi raggruppa tre crome. Conta tutte le crome.",
+    pl: "Każdy nawias łączy trzy ósemki. Policz wszystkie ósemki.",
+    uk: "Кожна дужка об’єднує три восьмі. Полічи всі восьмі.",
+    ur: "ہر قوس تین آٹھویں نوٹس کو جوڑتی ہے۔ تمام آٹھویں نوٹس گنیں۔",
+    tr: "Her ayraç üç sekizliği gruplar. Tüm sekizlikleri say.",
+    ar: "يجمع كل قوس ثلاث نغمات ذات سن. عُدّها كلها."
+  },
+  "Oben: wie viele? Unten: welcher Notenwert? Achte auf die Länge der Klammern.": {
+    fr: "En haut : combien ? En bas : quelle valeur de note ? Observe la durée des crochets.",
+    es: "Arriba: ¿cuántas? Abajo: ¿qué figura? Fíjate en la duración de los corchetes.",
+    it: "Sopra: quante? Sotto: quale valore? Osserva la durata delle parentesi.",
+    pl: "Góra: ile? Dół: jaka wartość nuty? Zwróć uwagę na długość nawiasów.",
+    uk: "Вгорі: скільки? Внизу: яка тривалість? Зверни увагу на довжину дужок.",
+    ur: "اوپر: کتنے؟ نیچے: کون سا نوٹ؟ قوسوں کی لمبائی پر دھیان دیں۔",
+    tr: "Üstte: kaç tane? Altta: hangi nota değeri? Ayraçların uzunluğuna dikkat et.",
+    ar: "الأعلى: كم العدد؟ الأسفل: أي قيمة زمنية؟ انتبه إلى طول الأقواس."
+  },
+  "Die Klammern zeigen, wie viele Schläge der Takt hat und wie lang sie sind.": {
+    fr: "Les crochets montrent combien de temps compte la mesure et combien ils durent.",
+    es: "Los corchetes muestran cuántos pulsos tiene el compás y cuánto duran.",
+    it: "Le parentesi mostrano quanti battiti ha la battuta e quanto durano.",
+    pl: "Nawiasy pokazują, ile uderzeń ma takt i jak długo trwają.",
+    uk: "Дужки показують, скільки долей у такті та яка їхня тривалість.",
+    ur: "قوسیں دکھاتی ہیں کہ بار میں کتنی ضربیں ہیں اور وہ کتنی لمبی ہیں۔",
+    tr: "Ayraçlar, ölçüde kaç vuruş olduğunu ve ne kadar sürdüklerini gösterir.",
+    ar: "تبيّن الأقواس عدد النبضات في المازورة ومدة كل منها."
+  },
+  "Klammern mit 2+2+3 Achteln = 7 Achtel.": {
+    fr: "Crochets de 2+2+3 croches = 7 croches.",
+    es: "Corchetes de 2+2+3 corcheas = 7 corcheas.",
+    it: "Parentesi di 2+2+3 crome = 7 crome.",
+    pl: "Nawiasy po 2+2+3 ósemki = 7 ósemek.",
+    uk: "Дужки по 2+2+3 восьмі = 7 восьмих.",
+    ur: "2+2+3 آٹھویں نوٹس کی قوسیں = 7 آٹھویں نوٹس۔",
+    tr: "2+2+3 sekizlik ayraçlar = 7 sekizlik.",
+    ar: "أقواس من 2+2+3 نغمات ذات سن = 7 نغمات ذات سن."
+  },
+  "1 Klammer mit 3 Achteln.": {
+    fr: "1 crochet de 3 croches.",
+    es: "1 corchete de 3 corcheas.",
+    it: "1 parentesi di 3 crome.",
+    pl: "1 nawias z 3 ósemkami.",
+    uk: "1 дужка з 3 восьмими.",
+    ur: "3 آٹھویں نوٹس کی 1 قوس۔",
+    tr: "3 sekizlikten oluşan 1 ayraç.",
+    ar: "قوس واحد من 3 نغمات ذات سن."
+  },
+  "{n} Klammern, jede so lang wie eine Viertelnote.": {
+    fr: "{n} crochets, chacun de la durée d’une noire.",
+    es: "{n} corchetes, cada uno dura una negra.",
+    it: "{n} parentesi, ognuna dura una semiminima.",
+    pl: "{n} × nawias, każdy trwa ćwierćnutę.",
+    uk: "{n} × дужка, кожна триває чверть.",
+    ur: "{n} قوسیں، ہر ایک کوارٹر نوٹ جتنی لمبی۔",
+    tr: "{n} ayraç, her biri bir dörtlük nota uzunluğunda.",
+    ar: "{n} × قوس، مدة كل منها نغمة سوداء."
+  },
+  "{n} Klammern, jede so lang wie eine halbe Note.": {
+    fr: "{n} crochets, chacun de la durée d’une blanche.",
+    es: "{n} corchetes, cada uno dura una blanca.",
+    it: "{n} parentesi, ognuna dura una minima.",
+    pl: "{n} × nawias, każdy trwa półnutę.",
+    uk: "{n} × дужка, кожна триває половинну.",
+    ur: "{n} قوسیں، ہر ایک ہاف نوٹ جتنی لمبی۔",
+    tr: "{n} ayraç, her biri bir ikilik nota uzunluğunda.",
+    ar: "{n} × قوس، مدة كل منها نغمة بيضاء."
+  },
+  "{n} Klammern mit je 3 Achteln = {sum} Achtel.": {
+    fr: "{n} crochets de 3 croches = {sum} croches.",
+    es: "{n} corchetes de 3 corcheas = {sum} corcheas.",
+    it: "{n} parentesi di 3 crome = {sum} crome.",
+    pl: "{n} × nawias po 3 ósemki = {sum} ósemek.",
+    uk: "{n} × дужка по 3 восьмі = {sum} восьмих.",
+    ur: "3 آٹھویں نوٹس کی {n} قوسیں = {sum} آٹھویں نوٹس۔",
+    tr: "3 sekizlikten oluşan {n} ayraç = {sum} sekizlik.",
+    ar: "{n} × قوس من 3 نغمات ذات سن = {sum} ذات سن."
+  },
+  "{n} Klammern mit je 3 Vierteln = {sum} Viertel.": {
+    fr: "{n} crochets de 3 noires = {sum} noires.",
+    es: "{n} corchetes de 3 negras = {sum} negras.",
+    it: "{n} parentesi di 3 semiminime = {sum} semiminime.",
+    pl: "{n} × nawias po 3 ćwierćnuty = {sum} ćwierćnut.",
+    uk: "{n} × дужка по 3 чверті = {sum} чвертей.",
+    ur: "3 کوارٹر نوٹس کی {n} قوسیں = {sum} کوارٹر نوٹس۔",
+    tr: "3 dörtlükten oluşan {n} ayraç = {sum} dörtlük.",
+    ar: "{n} × قوس من 3 نغمات سوداء = {sum} سوداء."
+  },
+  "{meter} wäre: {text}": {
+    fr: "{meter}, ce serait : {text}",
+    es: "{meter} sería: {text}",
+    it: "{meter} sarebbe: {text}",
+    pl: "{meter} to byłoby: {text}",
+    uk: "{meter} — це було б: {text}",
+    ur: "{meter} ہوتا تو: {text}",
+    tr: "{meter} olsaydı: {text}",
+    ar: "لو كان {meter}: {text}"
   }
 });
