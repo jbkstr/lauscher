@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Practice statistics are now optional and turned off by default. Lauscher saves practice days, practice time and task totals only after you turn on "Save practice statistics" in the introduction or in the app settings. Turning them off stops recording at once, and "Delete saved statistics" removes earlier data, with an undo. Learning progress, mastered levels, refreshers, exams, daily rounds, learning paths and unlocked milestones work the same either way. Existing users find recording turned off, keep their earlier data and see one notice on the home screen. Loading a backup never turns recording on and adopts saved statistics only if you choose so.
 - Added a "Keyboard shortcuts" switch in the app settings for devices with a mouse or keyboard. It turns off the single letters and digits that play notes in Free Play or pick answers in Hear Voices, so they no longer get in the way of voice control.
 - Added a "Skip to content" button as the first stop of the Tab key.
 - A completed daily round or practice mix now ends with a few seconds of music before the summary appears. There are 18 versions with piano, strings, guitar, bass, choir and percussion, chosen to suit what you practised and often built on a sound from the round. The same phrase never plays twice in a row, and every performance is slightly different, as if played by hand. Tap anywhere to skip it. With "Sound after correct answer" turned off or the app muted, the summary appears right away as before. Available in all ten languages.
@@ -14,6 +15,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Added a Legal Notice (Imprint) document (`imprint.html` and in the About dialog) alongside Privacy Policy, Terms of Use and Licenses, plus direct Legal Notice and Privacy Policy links in the onboarding footer.
 
 **Improved**
+- Clarified that Lauscher is for all ages and updated the privacy guidance for children.
+- Counters needed for learning progress now stop at their goal, so they no longer add up to a record of how much you practise. The practice calendar now says "No entry" instead of "No practice" for days without data, and days with only an exam no longer count as recorded practice days.
+- Closing music and listening breaks now remember recent pieces only during the current session. The app removes the two old histories from local storage on startup.
+- Clarified the German and English legal notices, privacy policy and terms. The policy now explains local audio processing, backups, web requests, sharing and the right to object, with a separate note about Android build 78.
 - Milestones and bonus themes unlocked at the end of a daily round or mix are now listed in the summary instead of covering it.
 - The daily round now ends gently. After the new and hardest part, one to three tasks from a level you have already mastered round it off. If nothing is mastered yet, you get an easy level from the same round. The round stays as long as before, with a shorter warm-up in return. Available in all ten languages.
 - Moving around with a keyboard or screen reader is much smoother. After opening a page, the focus starts at the top of that page and the page name is read out and shown in the window title. In the tools, in Knowledge, on the learning paths and in the account, the focus stays on the button you just pressed instead of jumping back to the start.
@@ -33,6 +38,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The Android app no longer asks for the "Alarms & reminders" permission. Practice reminders may appear a little later than the chosen time.
 
 **Fixed**
+- With the contrast themes of Windows, the home screen no longer shows through the introduction.
 - In Pulse and Echo, the tap area now only counts your beats. Play, stop and next are found solely in the bar at the bottom, so tapping once too often no longer starts the sound again or skips to the next task. The tap area is larger and shows when to listen and when to tap.
 - Rhythm Tap-Back works the same way: the pad only counts your taps, and rounds are started, stopped and skipped from the bar at the bottom. After a clean round, "Next" is highlighted there. The space bar no longer starts another round by accident right after the last beat, and stopping a second attempt resets the pad and the stage.
 - In Two-Voice Dictation, a staff line no longer runs through the hints in empty bars, and the long Ukrainian name of the Mixolydian mode no longer breaks off a single letter in the "Why?" comparison.

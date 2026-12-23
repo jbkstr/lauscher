@@ -157,7 +157,7 @@ const ACHIEVEMENTS_CATALOG = [
     group: "explore",
     icon: "note",
     target: 1,
-    getValue: (stats) => Math.min(1, Number(stats.solvedCount) || 0)
+    getValue: (stats) => (Number(stats.solvedCount) || 0) > 0 || stats.categoriesTried?.length ? 1 : 0
   },
   {
     id: "category-explorer",
@@ -524,6 +524,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "days-3",
+    needsStats: true,
     group: "habit",
     icon: "calendar",
     target: 3,
@@ -531,6 +532,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "days-7",
+    needsStats: true,
     group: "habit",
     icon: "calendar",
     titleRewardId: "title-steady",
@@ -539,6 +541,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "days-21",
+    needsStats: true,
     group: "habit",
     icon: "sun",
     target: 21,
@@ -546,6 +549,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "days-50",
+    needsStats: true,
     group: "habit",
     icon: "constellation",
     target: 50,
@@ -555,6 +559,7 @@ const ACHIEVEMENTS_CATALOG = [
   // hideProgressValue: Fortschritt nur als Balken – die gemessenen Minuten bleiben bewusst im Hintergrund.
   {
     id: "day-time-15",
+    needsStats: true,
     group: "habit",
     icon: "hourglass",
     hideProgressValue: true,
@@ -563,6 +568,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "day-time-30",
+    needsStats: true,
     group: "habit",
     icon: "stopwatch",
     hideProgressValue: true,
@@ -571,6 +577,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "day-time-60",
+    needsStats: true,
     retired: true,
     group: "habit",
     icon: "clock",
@@ -580,6 +587,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "day-time-120",
+    needsStats: true,
     retired: true,
     group: "habit",
     icon: "clockstar",
@@ -589,6 +597,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "solved-50",
+    needsStats: true,
     retired: true,
     group: "habit",
     icon: "flame",
@@ -597,6 +606,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "solved-250",
+    needsStats: true,
     group: "habit",
     icon: "gem",
     target: 250,
@@ -604,6 +614,7 @@ const ACHIEVEMENTS_CATALOG = [
   },
   {
     id: "solved-1000",
+    needsStats: true,
     group: "habit",
     icon: "infinity",
     target: 1000,
@@ -870,9 +881,10 @@ function ensureProfileAchievements() {
   return state.profile.achievements;
 }
 
-/** Auslaufende Meilensteine sieht nur, wer sie hat. */
+/** Auslaufende Meilensteine sieht nur, wer sie hat. Ohne Übungsstatistik gilt das auch für die, die sie brauchen (needsStats). */
 function getVisibleAchievements(data) {
-  return ACHIEVEMENTS_CATALOG.filter(item => !item.retired || data.unlocked[item.id]);
+  const statsOn = isPracticeStatsEnabled();
+  return ACHIEVEMENTS_CATALOG.filter(item => data.unlocked[item.id] || !(item.retired || (item.needsStats && !statsOn)));
 }
 
 function getUnlockedAchievementIds() {
@@ -1014,7 +1026,9 @@ function addUniqueStatItem(arr, value, maxLen = 64) {
   return true;
 }
 
+// Die vier addPracticeDay…-Funktionen schreiben nur mit eingeschalteter Übungsstatistik (js/practice-stats.js)
 function addPracticeDay(stats, ts = Date.now()) {
+  if (!isPracticeStatsEnabled()) return false;
   const key = getLocalDateKey(ts);
   if (!key) return false;
   if (!Array.isArray(stats.practiceDays)) stats.practiceDays = [];
@@ -1028,6 +1042,7 @@ function addPracticeDay(stats, ts = Date.now()) {
 
 // Gelöste Aufgaben eines Tages für den Übe-Kalender mitzählen
 function addPracticeDayCount(stats, amount = 1, ts = Date.now()) {
+  if (!isPracticeStatsEnabled()) return false;
   const key = getLocalDateKey(ts);
   const n = Math.round(Number(amount));
   if (!key || !Number.isFinite(n) || n < 1) return false;
@@ -1045,6 +1060,7 @@ function addPracticeDayCount(stats, amount = 1, ts = Date.now()) {
 
 // Aktive Übezeit eines Tages aufaddieren (Sekunden); hält auch den längsten Übetag fest
 function addPracticeDaySeconds(stats, seconds, ts = Date.now()) {
+  if (!isPracticeStatsEnabled()) return false;
   const key = getLocalDateKey(ts);
   const n = Math.round(Number(seconds));
   if (!key || !stats || !Number.isFinite(n) || n < 1) return false;
@@ -1065,6 +1081,7 @@ function addPracticeDaySeconds(stats, seconds, ts = Date.now()) {
 
 // Kompaktes Tages-Protokoll für das Tages-Überblick-Fenster im Übe-Kalender (letzte 120 Tage)
 function addPracticeDayLogEntry(stats, entry, ts = Date.now()) {
+  if (!isPracticeStatsEnabled()) return false;
   const key = getLocalDateKey(ts);
   if (!key || !stats || !entry || typeof entry !== "object") return false;
   if (!stats.practiceDayLog || typeof stats.practiceDayLog !== "object" || Array.isArray(stats.practiceDayLog)) {
@@ -1125,11 +1142,10 @@ function syncRetroactiveAchievements(options = {}) {
   const stats = data.stats;
   let dirty = false;
 
-  // 1. Prüfungsverlauf rückwirkend anrechnen
+  // 1. Prüfungsverlauf rückwirkend anrechnen. Übungstage und Aufgabenzahl gehören zur Übungsstatistik und werden nie nachgetragen
   const history = Array.isArray(state.profile.examHistory) ? state.profile.examHistory : [];
   for (const entry of history) {
     if (!entry || typeof entry !== "object") continue;
-    if (entry.completedAt && addPracticeDay(stats, entry.completedAt)) dirty = true;
     const pct = Number(entry.percent) || 0;
     if (pct >= 80) {
       if (entry.categoryKey) {
@@ -1147,10 +1163,6 @@ function syncRetroactiveAchievements(options = {}) {
     }
     if (pct >= 80 && entry.levelId === "notation_l7" && !stats.notationSymbolsExamPassed) {
       stats.notationSymbolsExamPassed = true;
-      dirty = true;
-    }
-    if ((Number(entry.correctCount) || 0) > 0 && stats.solvedCount === 0) {
-      stats.solvedCount = Math.max(stats.solvedCount, Number(entry.correctCount) || 0);
       dirty = true;
     }
   }
@@ -1210,7 +1222,7 @@ function recordAchievementEvent(event) {
     case "exercise-solved": {
       // Gelöste Aufgaben sind auch ohne Tipp ein Lebenszeichen (Mikrofon-Übungen, MIDI)
       if (typeof notePracticeTimeActivity === "function") notePracticeTimeActivity(Date.now(), { deferFlush: true });
-      stats.solvedCount = Math.min(1000000, (Number(stats.solvedCount) || 0) + 1);
+      if (isPracticeStatsEnabled()) stats.solvedCount = Math.min(1000000, (Number(stats.solvedCount) || 0) + 1);
       dirty = true;
       if (addPracticeDay(stats)) dirty = true;
       addPracticeDayCount(stats, 1);
@@ -1223,24 +1235,25 @@ function recordAchievementEvent(event) {
       if (cat && addUniqueStatItem(stats.categoriesTried, cat, 24)) dirty = true;
 
       const streak = parseInt(event.streak, 10) || 0;
-      if (streak > stats.maxSessionStreak) {
-        stats.maxSessionStreak = Math.min(10000, streak);
+      // Zähler für Könnens-Meilensteine laufen nur bis zu ihrem Ziel (js/practice-stats.js)
+      if (Math.min(SKILL_COUNTER_GOALS.maxSessionStreak, streak) > stats.maxSessionStreak) {
+        stats.maxSessionStreak = Math.min(SKILL_COUNTER_GOALS.maxSessionStreak, streak);
         dirty = true;
       }
 
       if (event.isBlindTap) {
-        stats.blindGroovesPassed = Math.min(10000, (Number(stats.blindGroovesPassed) || 0) + 1);
+        stats.blindGroovesPassed = countUpToGoal(stats.blindGroovesPassed, SKILL_COUNTER_GOALS.blindGroovesPassed);
         dirty = true;
       }
       if (mode === "melody" && event.firstTry !== false) {
-        stats.cleanMelodiesSolved = Math.min(100000, (Number(stats.cleanMelodiesSolved) || 0) + 1);
+        stats.cleanMelodiesSolved = countUpToGoal(stats.cleanMelodiesSolved, SKILL_COUNTER_GOALS.cleanMelodiesSolved);
       }
       if (event.isSoundstagePerfectMulti) stats.soundstagePerfectMultiDone = true;
       break;
     }
 
     case "review-comeback": {
-      stats.reviewComebacksSolved = Math.min(100000, (Number(stats.reviewComebacksSolved) || 0) + 1);
+      stats.reviewComebacksSolved = countUpToGoal(stats.reviewComebacksSolved, SKILL_COUNTER_GOALS.reviewComebacksSolved);
       dirty = true;
       break;
     }
@@ -1279,7 +1292,7 @@ function recordAchievementEvent(event) {
     }
 
     case "warmup-finished": {
-      stats.singSessionsCompleted = Math.min(10000, (Number(stats.singSessionsCompleted) || 0) + 1);
+      stats.singSessionsCompleted = countUpToGoal(stats.singSessionsCompleted, SKILL_COUNTER_GOALS.singSessionsCompleted);
       addPracticeDay(stats);
       addPracticeDayLogEntry(stats, { warmup: true });
       dirty = true;
@@ -1288,9 +1301,8 @@ function recordAchievementEvent(event) {
 
     // „Heute nur hören“ (js/listening-pause.js) zählt als Übungstag mit Übezeit, aber nie für eine Stufe
     case "listening-session": {
-      addPracticeDay(stats);
-      addPracticeDaySeconds(stats, event.seconds);
-      dirty = true;
+      if (addPracticeDay(stats)) dirty = true;
+      if (addPracticeDaySeconds(stats, event.seconds)) dirty = true;
       break;
     }
 

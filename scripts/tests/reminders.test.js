@@ -10,7 +10,7 @@ module.exports = (t) => {
 
   t.suite("reminders");
 
-  t.test("Erinnerungs-Plan (Fuzz): IDs lückenlos, Termine aufsteigend & in der Zukunft, nur gewählte Tage/Uhrzeit, Texte vollständig", { tier: "standard" }, (ctx) => {
+  t.test("Erinnerungs-Plan (Fuzz): IDs lückenlos, Termine aufsteigend & in der Zukunft, nur gewählte Tage/Uhrzeit, Texte vollständig", { practiceStats: true, tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
     const ID_BASE = getLex("REMINDER_NOTIFICATION_ID_BASE");
     const MAX = getLex("REMINDER_MAX_SCHEDULED_OCCURRENCES");

@@ -8178,10 +8178,6 @@ registerColocatedPhrases({
     fr: "Entraînement fait", es: "Practicado", it: "Esercitato", pl: "Ćwiczono",
     uk: "Заняття було", ur: "مشق کی", tr: "Çalışıldı", ar: "تمرّنت"
   },
-  "Nicht geübt": {
-    fr: "Pas d’entraînement", es: "Sin práctica", it: "Nessuna pratica", pl: "Bez ćwiczeń",
-    uk: "Без занять", ur: "مشق نہیں کی", tr: "Çalışılmadı", ar: "لم تتمرّن"
-  },
   "Vorheriger Monat": {
     fr: "Mois précédent", es: "Mes anterior", it: "Mese precedente", pl: "Poprzedni miesiąc",
     uk: "Попередній місяць", ur: "پچھلا مہینہ", tr: "Önceki ay", ar: "الشهر السابق"

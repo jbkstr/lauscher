@@ -203,6 +203,11 @@ const SUITES = {
     title: "Profil, Sicherung, Migrationen & Speicherfehler",
     files: ["js/profile.js", "js/catalogs.js", "js/hearing-comparison-storage.js", "js/state.js"]
   },
+  "practice-stats": {
+    title: "Freiwillige Übungsstatistik: Entscheidung, Sperre, Löschen, Import & Reset",
+    files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/themes-mascot.js",
+      "js/onboarding.js", "js/reminders.js", "js/daily-round.js", "js/categories.js"]
+  },
   "achievements": {
     title: "Meilensteine, Titel & Bonus-Themes",
     files: ["js/achievements.js", "i18n/achievements.js", "dev/lauscher-dev-profile.json"]

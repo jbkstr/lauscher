@@ -727,7 +727,8 @@ function restoreDailyRoundSettings(r) {
 function recordDailyRoundCompletion(round = null) {
   if (typeof ensureProfileAchievements !== "function" || !state?.profile) return;
   const stats = ensureProfileAchievements().stats;
-  stats.dailyRoundsCompleted = Math.min(100000, (Number(stats.dailyRoundsCompleted) || 0) + 1);
+  if (isPracticeStatsEnabled()) stats.dailyRoundsCompleted = Math.min(100000, (Number(stats.dailyRoundsCompleted) || 0) + 1);
+  // Nur das letzte Datum, für „Heute geschafft“ auf der Startseite
   stats.lastDailyRoundDay = getLocalDateKey(Date.now());
   if (round?.plan?.blocks?.some(b => b.kind === "refresh")) {
     stats.lastDailyRoundRefreshDay = formatDailyRoundDayKey(getDailyRoundToday());
@@ -893,8 +894,11 @@ function renderDailyRoundStartPane() {
   listenBtn.querySelector(".opt-btn-line-sub").textContent = tf("≈ {n} Min.", "≈ {n} min", { n: LISTENING_SESSION_MINUTES });
   list.classList.toggle("hidden", _dailyRoundListenOnly);
   document.getElementById("dailyRoundIntro").textContent = _dailyRoundListenOnly
-    ? tr("Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben, und der Tag zählt als Übungstag.",
-      "Ten short pieces to listen to. The screen names the sounds as you hear them. There are no tasks, and the day counts as a practice day.")
+    ? (isPracticeStatsEnabled()
+        ? tr("Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben, und der Tag zählt als Übungstag.",
+          "Ten short pieces to listen to. The screen names the sounds as you hear them. There are no tasks, and the day counts as a practice day.")
+        : tr("Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben.",
+          "Ten short pieces to listen to. The screen names the sounds as you hear them. There are no tasks."))
     : getStaticI18nText("dailyRound.startSub");
   document.getElementById("dailyRoundStartBtn").textContent = _dailyRoundListenOnly
     ? tr("▶ Anhören", "▶ Listen") : getStaticI18nText("dailyRound.startBtn");
@@ -979,7 +983,8 @@ function setDailyRoundLength(len) {
 function renderDailyRoundWeekStrip() {
   const host = document.getElementById("dailyRoundWeek");
   if (!host) return;
-  const week = typeof getCurrentWeekPracticeStats === "function"
+  document.getElementById("dailyRoundWeekWrap")?.classList.toggle("hidden", !isPracticeStatsEnabled());
+  const week = isPracticeStatsEnabled() && typeof getCurrentWeekPracticeStats === "function"
     ? getCurrentWeekPracticeStats()
     : null;
   let practicedCount = 0;
@@ -988,7 +993,7 @@ function renderDailyRoundWeekStrip() {
     host.innerHTML = week.days.map(item => {
       const narrow = formatPracticeCalendarDate(item.date, { weekday: "narrow" });
       const long = formatPracticeCalendarDate(item.date, { weekday: "long" });
-      const detail = item.isFuture ? "" : `: ${item.practiced ? tr("Geübt", "Practised") : tr("Nicht geübt", "Not practised")}`;
+      const detail = item.isFuture ? "" : `: ${item.practiced ? tr("Geübt", "Practised") : tr("Kein Eintrag", "No entry")}`;
       const cls = ["daily-round-week-dot", item.practiced ? "is-practiced" : "", item.isToday ? "is-today" : "", item.isFuture ? "is-future" : ""]
         .filter(Boolean).join(" ");
       return `<li class="daily-round-week-day" aria-label="${escapeHtml(long + detail)}"><span class="daily-round-week-name" aria-hidden="true">${escapeHtml(narrow)}</span><span class="${cls}" aria-hidden="true"></span></li>`;
@@ -1101,6 +1106,10 @@ function renderHomeDailyRoundRow() {
 }
 
 function initDailyRound() {
+  // Frühere Versionen speicherten die Musikauswahl dauerhaft. Alte Einträge ungelesen entfernen.
+  for (const key of ["lauschebaer_closing_music_v1", "lauschebaer_listening_pause_v1"]) {
+    try { localStorage.removeItem(key); } catch (_) {}
+  }
   initMusicalEncore();
   initListeningPause();
   document.getElementById("homeDailyRoundBtn")?.addEventListener("click", () => openDailyRoundStart());

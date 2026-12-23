@@ -127,10 +127,10 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
   const all = state.profile.levelStats;
   const prev = Array.isArray(all[nodeKey]) ? all[nodeKey] : null;
   const today = getLevelStatsDay();
-  const solved = Math.min(LEVEL_STATS_SOLVED_MAX, (prev?.[0] || 0) + 1);
+  const solved = countUpToGoal(prev?.[0], LEVEL_STATS_COUNT_GOAL);
   const bits = (((prev?.[1] || 0) << 1) | (firstTry ? 1 : 0)) & LEVEL_STATS_WINDOW_MASK;
   const prevDays = prev ? (Number.isInteger(prev[3]) ? prev[3] : 1) : 0;
-  const days = Math.min(LEVEL_STATS_DAYS_MAX, prev && prev[2] === today ? prevDays : prevDays + 1);
+  const days = prev && prev[2] === today ? prevDays : countUpToGoal(prevDays, NODE_MASTERED_MIN_DAYS);
   const wasMastered = prev?.[4] === 1;
   const mastered = getNextNodeMasteredFlag(wasMastered, solved, bits, days);
   const refresh = getNextNodeRefreshState(wasMastered, mastered, prev ? prev.slice(5, 8) : null, bits, today);

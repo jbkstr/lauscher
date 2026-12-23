@@ -216,7 +216,8 @@ function createHarness(env) {
         /**
          * t.test(name, [options], fn)
          * options: tier ("fast" | "standard" | "deep"), isolate (Standard true), realTime (Standard false:
-         * eingefrorene Uhr), lex (zusätzliche `let`-Variablen für die Isolation)
+         * eingefrorene Uhr), lex (zusätzliche `let`-Variablen für die Isolation),
+         * practiceStats (freiwillige Übungsstatistik eingeschaltet, Standard false wie in der App)
          */
         test(name, optsOrFn, maybeFn) {
           const testOpts = typeof optsOrFn === "function" ? {} : (optsOrFn || {});
@@ -233,6 +234,7 @@ function createHarness(env) {
             isolate: testOpts.isolate !== false,
             realTime: Boolean(testOpts.realTime),
             lex: testOpts.lex || [],
+            practiceStats: Boolean(testOpts.practiceStats),
             timeoutMs: testOpts.timeoutMs || ASYNC_TEST_TIMEOUT_MS
           });
         }
@@ -350,6 +352,7 @@ function createHarness(env) {
         const internals = env.internals.SANDBOX_INTERNALS.get(sb);
         internals.storage.clear();
         internals.sessionStore.clear();
+        if (test.practiceStats) sb.storePracticeStatsChoice(true);
         env.getLex("_profileRescuePending = false; _profileDamageFound = false;");
         const fresh = env.getLex("new AppState()");
         const st = env.getLex("state");
@@ -379,6 +382,7 @@ function createHarness(env) {
     const t0 = process.hrtime.bigint();
     let error = null;
     let timeoutHandle = null;
+    if (test.practiceStats) sb.storePracticeStatsChoice(true);
     try {
       if (test.kind === "legacy-sync") {
         test.fn();
@@ -398,6 +402,7 @@ function createHarness(env) {
     } catch (err) {
       error = err;
     } finally {
+      if (test.practiceStats) sb.forgetPracticeStatsChoice();
       if (timeoutHandle) clearTimeout(timeoutHandle);
       if (snap) {
         try {

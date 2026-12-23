@@ -4012,6 +4012,22 @@ html.is-pinch-zoomed .view-container {
   font-weight: 700;
 }
 
+.profile-import-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-import-stats-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  font-size: 0.88rem;
+  color: var(--raccoon-dark);
+}
+
 .profile-import-actions {
   display: flex;
   gap: 0.5rem;

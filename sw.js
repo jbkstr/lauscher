@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.59.0-beta-b78-eba58e70ce4b";
+const CACHE_NAME = "lauscher-0.59.0-beta-b78-9026e49f0995";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -46,6 +46,7 @@ const PRECACHE_URLS = [
   "./js/hearing-comparison-storage.js",
   "./js/catalogs.js",
   "./js/achievements.js",
+  "./js/practice-stats.js",
   "./js/tuner-dsp.js",
   "./js/state.js",
   "./js/notation.js",
@@ -152,14 +153,14 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=2689f9c653cc",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=2045ce82adbe",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=78cb4d330b33",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=803d57188170",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=a5f64ac4b3a6",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=bdc72001c5c7",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=7e4456e38d6f",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=bd27435a4393",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=ad6955f3ca02",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=df70e5e09b66",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=182f7a92aa4e",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=637c28f13422",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=f98803ffcc97",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=dedfdc8e8c95",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=3a762b3b34e4",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=2d421e8cbc2a",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=1ce38055f364",
   "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=bf2c2d7382c2",
   "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=c25b6cada8e4",

@@ -2645,6 +2645,9 @@ const LEVEL_STATS_MAX_ENTRIES = 270;
 const LEVEL_STATS_WINDOW = 20;
 const LEVEL_STATS_WINDOW_MASK = (1 << LEVEL_STATS_WINDOW) - 1;
 const LEVEL_STATS_SOLVED_MAX = 1000000;
+// Weiter zählt keine Stufe: 20 Aufgaben braucht das Häkchen, 75 der Klang vertrauter Intervalle
+// (INTERVAL_FAMILIAR_COUNT × 15 Intervalle der größten Stufe). Mehr wäre Nutzungsstatistik (js/practice-stats.js).
+const LEVEL_STATS_COUNT_GOAL = 75;
 const LEVEL_STATS_KEY_RE = /^[a-z0-9:-]{3,48}$/;
 const LEVEL_STATS_DAYS_MAX = 9999;
 // Auffrisch-Abstände in Tagen: nach dem Sicher-Werden 14 Tage, nach jedem bestandenen kurzen Check der nächste;

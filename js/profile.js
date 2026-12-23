@@ -548,6 +548,7 @@ function renderHomeProfileGreeting() {
   renderHomeQuickMixBar();
   syncHomeFocusHighlights();
   if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
+  renderPracticeStatsNotice();
   if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
   if (typeof renderHomeLearningPathRow === "function") renderHomeLearningPathRow();
 }
@@ -1966,6 +1967,7 @@ function renderProfileAccountView(options = {}) {
   if (typeof renderSpaceOverviewCard === "function") renderSpaceOverviewCard();
   if (typeof renderSpaceLearningPathSection === "function") renderSpaceLearningPathSection();
   if (typeof syncProgressHintsSettingsUI === "function") syncProgressHintsSettingsUI();
+  renderPracticeStatsSettings();
   if (typeof syncCategoryDetailsUI === "function") syncCategoryDetailsUI();
   renderProfileMixes();
   renderMixCreatorDropdowns();
@@ -3284,6 +3286,9 @@ function commitProfileImport(prepared) {
   };
 
   const next = prepared.profile;
+  // Die Übungsstatistik einer Sicherung kommt nur mit, wenn sie hier eingeschaltet ist oder ausdrücklich gewählt wurde.
+  // An der Entscheidung dieses Geräts ändert ein Import nie etwas
+  if (!isPracticeStatsEnabled() && !prepared.includeStats) stripPracticeStats(next);
   let hasPractice = false;
   try {
     if (typeof localStorage === "undefined") {
@@ -3466,6 +3471,9 @@ function openProfileImportConfirm(prepared) {
   setText("profileImportExams", String(meta.examCount || 0));
   setText("profileImportMilestones", String(meta.milestoneCount || 0));
   document.getElementById("profileImportNewerHint")?.classList.toggle("hidden", !meta.isNewer);
+  document.getElementById("profileImportStatsRow")?.classList
+    .toggle("hidden", isPracticeStatsEnabled() || !hasStoredPracticeStats(prepared.profile));
+  document.getElementById("profileImportStatsSwitch")?.setAttribute("aria-checked", "false");
   // Im Willkommens-Assistenten gibt es noch kein Profil zum Ersetzen: passender Text & Knopf
   const fromWelcome = typeof isWelcomeOnboardingOpen === "function" && isWelcomeOnboardingOpen();
   backdrop.classList.toggle("is-welcome", fromWelcome);
@@ -3488,6 +3496,7 @@ function confirmPendingProfileImport() {
   }
   // Doppeltipp: der zweite Tipp findet nichts mehr vor
   if (!prepared) return;
+  prepared.includeStats = document.getElementById("profileImportStatsSwitch")?.getAttribute("aria-checked") === "true";
   finishProfileImport(prepared);
 }
 
@@ -3731,6 +3740,8 @@ function resetUserProfile() {
     if (!state.profile.intervalNotationManual) state.profile.intervalNotation = "intl";
   }
   clearProfileRescueCopy();
+  const hadStatsOn = isPracticeStatsEnabled();
+  storePracticeStatsChoice(false);
   saveUserProfile(state.profile);
   if (state.customThemeEditor) state.customThemeEditor.open = false;
   if (CUSTOM_THEME_SLOT_IDS.includes(state.settings.theme)) {
@@ -3754,7 +3765,9 @@ function resetUserProfile() {
   disarmProfileResetConfirm();
   disarmAppResetConfirm();
   setSettingsAppResetStatus("");
-  setSpaceBackupStatus(tr("Lokales Profil auf Standardwerte zurückgesetzt.", "Local profile reset to defaults."));
+  setSpaceBackupStatus(hadStatsOn
+    ? tr("Lokales Profil auf Standardwerte zurückgesetzt. Die Übungsstatistik ist jetzt ausgeschaltet.", "Local profile reset to defaults. Practice statistics are now turned off.")
+    : tr("Lokales Profil auf Standardwerte zurückgesetzt.", "Local profile reset to defaults."));
 }
 
 // App-Reset: zweistufig. Der eigentliche Lösch-Knopf liegt unterhalb (andere Stelle)
@@ -3899,6 +3912,7 @@ function performFullAppReset() {
     // Auf eingeschränkten WebViews ignorieren
   }
   clearProfileRescueCopy();
+  forgetPracticeStatsChoice();
   if (typeof clearNativeStorageMirror === "function") {
     clearNativeStorageMirror();
   }

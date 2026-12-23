@@ -47,9 +47,19 @@ function flushPracticeTime(now = Date.now()) {
   return true;
 }
 
+/** Nicht gespeicherte Übezeit verwerfen (Übungsstatistik aus- oder umgeschaltet, js/practice-stats.js) */
+function discardPendingPracticeTime() {
+  _practiceTimeLastSignalMs = 0;
+  _practiceTimePendingMs = 0;
+}
+
 /** Lebenszeichen: Tipp, Taste, MIDI-Ton oder gelöste Aufgabe.
  *  deferFlush: nur sammeln (Aufruf aus recordAchievementEvent heraus, dort nicht verschachtelt speichern) */
 function notePracticeTimeActivity(now = Date.now(), options = {}) {
+  if (!isPracticeStatsEnabled()) {
+    discardPendingPracticeTime();
+    return;
+  }
   if (!isPracticeTimeTrackingView()) {
     // Übe-Ansicht verlassen oder im Hintergrund: Phase beenden, Rest sichern
     _practiceTimeLastSignalMs = 0;
@@ -623,7 +633,7 @@ function renderPracticeCalendar() {
     const key = getLocalDateKey(date.getTime());
     const isFuture = key > todayKey;
     const hasExam = examDays.has(key);
-    const practiced = days.has(key) || hasExam;
+    const practiced = days.has(key);
     const count = Number(counts[key]) || 0;
     if (practiced) practicedInMonth += 1;
     tasksInMonth += count;
@@ -631,7 +641,7 @@ function renderPracticeCalendar() {
     const dateLabel = formatPracticeCalendarDate(date, { weekday: "long", day: "numeric", month: "long" });
     const detail = practiced
       ? (count > 0 ? tf("Gelöste Aufgaben: {n}", "Solved tasks: {n}", { n: count }) : tr("Geübt", "Practised"))
-      : tr("Nicht geübt", "Not practised");
+      : (hasExam ? tr("Mit Prüfung", "With exam") : tr("Kein Eintrag", "No entry"));
     const cls = [
       "practice-cal-day",
       level ? `is-practiced lvl-${level}` : "",
@@ -909,7 +919,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
     .filter(Boolean);
 
   const warmups = Number(log?.warmups) || 0;
-  const dailyRoundDone = Boolean(log?.dailyRound) || stats.lastDailyRoundDay === key;
+  const dailyRoundDone = Boolean(log?.dailyRound);
 
   // Geübte Modi nach Kategorie gruppieren
   const byCategory = new Map();
@@ -1019,10 +1029,10 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
       <div class="practice-day-info-card">
         <span class="exam-row-tile t-sage" aria-hidden="true">${leafSvg}</span>
         <div class="practice-day-row-body">
-          <span class="practice-day-row-title">${escapeHtml(tr("Ruhetag", "Rest day"))}</span>
+          <span class="practice-day-row-title">${escapeHtml(tr("Kein Eintrag", "No entry"))}</span>
           <span class="practice-day-row-sub">${escapeHtml(tr(
-            "An diesem Tag wurde nicht geübt – Pausentage gehören zum Gehörtraining ausdrücklich dazu.",
-            "No practice on this day — rest days are a welcome part of ear training."
+            "Für diesen Tag ist keine Übung gespeichert. Pausentage gehören zum Gehörtraining dazu.",
+            "No practice is saved for this day. Rest days are a welcome part of ear training."
           ))}</span>
         </div>
       </div>
@@ -1101,8 +1111,8 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
           <div class="practice-day-row-body">
             <span class="practice-day-row-title">${escapeHtml(tr("Älterer Übungstag", "Earlier practice day"))}</span>
             <span class="practice-day-row-sub">${escapeHtml(tr(
-              "Genaue Bereiche und Trefferquote werden ab diesem Update für neue Übungstage automatisch mitgespeichert.",
-              "Detailed areas and first-try accuracy are automatically saved for new practice days starting with this update."
+              "Bereiche und Trefferquote sind für diesen Tag nicht gespeichert.",
+              "Areas and first-try accuracy are not saved for this day."
             ))}</span>
           </div>
         </div>
@@ -1189,14 +1199,23 @@ function renderSpaceTrickyList() {
 
 function renderSpaceOverviewCard() {
   if (!document.getElementById("spaceOverviewCard") || !state?.profile) return;
-  renderPracticeCalendar();
+  // Ohne Übungsstatistik bleibt nur, was früher gespeichert wurde. Ein leerer Kalender sähe aus wie „nie geübt“
+  const statsOn = isPracticeStatsEnabled();
+  const showCalendar = statsOn || hasStoredPracticeStats();
+  document.getElementById("spacePracticeCalendar")?.classList.toggle("hidden", !showCalendar);
+  document.getElementById("spaceCalendarTapHint")?.classList.toggle("hidden", !showCalendar);
+  document.getElementById("spaceWeeklyGoalWrap")?.classList.toggle("hidden", !statsOn);
+  document.getElementById("spacePracticeStatsBtn")?.classList.toggle("hidden", statsOn);
+  if (showCalendar) renderPracticeCalendar();
   renderSpaceWeeklyGoal();
   if (typeof renderSpaceHearingComparison === "function") renderSpaceHearingComparison();
   renderSpaceTrickyList();
 }
 
 // ---------- Flexibles Wochenziel (Phase 1, Schritt 7a) ----------
+/** 0 = kein Wochenziel. Ohne Übungsstatistik pausiert es, die Einstellung im Profil bleibt. */
 function getWeeklyGoalDays() {
+  if (!isPracticeStatsEnabled()) return 0;
   const raw = state?.profile?.weeklyGoalDays;
   return typeof sanitizeWeeklyGoalDays === "function" ? sanitizeWeeklyGoalDays(raw) : 0;
 }

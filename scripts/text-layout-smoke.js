@@ -381,6 +381,49 @@
         } });
     }
 
+    // Freiwillige Übungsstatistik: Startseiten-Hinweis, Konto und Einstellungen mit bisherigen Daten, Lade-Fenster mit Schalter
+    const withPracticeStats = (id, group, { choice, stats }, fn) => screens.push({ id, group,
+      async open() {
+        const saved = B.state.profile.achievements.stats;
+        this._prev = { choice: w.getPracticeStatsChoice(), stats: saved };
+        const today = w.getLocalDateKey(Date.now());
+        B.state.profile.achievements.stats = { ...saved, ...(stats
+          ? { practiceDays: [today], practiceDayCounts: { [today]: 12 }, practiceDaySeconds: { [today]: 900 }, solvedCount: 12 }
+          : { practiceDays: [], practiceDayCounts: {}, practiceDayLog: {}, practiceDaySeconds: {}, bestPracticeDaySeconds: 0, solvedCount: 0, dailyRoundsCompleted: 0 }) };
+        if (choice) w.storePracticeStatsChoice(choice === "on");
+        else w.forgetPracticeStatsChoice();
+        w.refreshPracticeStatsViews();
+        return fn();
+      },
+      cleanup() {
+        if (!this._prev) return;
+        B.state.profile.achievements.stats = this._prev.stats;
+        if (this._prev.choice) w.storePracticeStatsChoice(this._prev.choice === "on");
+        else w.forgetPracticeStatsChoice();
+        w.refreshPracticeStatsViews();
+      } });
+    const showShell = (viewName, elId) => () => {
+      w.switchView(viewName);
+      d.getElementById(elId)?.scrollIntoView({ block: "center" });
+      return shellRoots(d);
+    };
+    withPracticeStats("practice-stats:notice", "main", { choice: null, stats: true }, showShell("home", "homePracticeStatsNotice"));
+    withPracticeStats("practice-stats:account-off", "account", { choice: "off", stats: false }, showShell("space", "spaceOverviewCard"));
+    withPracticeStats("practice-stats:account-kept", "account", { choice: "off", stats: true }, showShell("space", "spaceOverviewCard"));
+    withPracticeStats("practice-stats:account-on", "account", { choice: "on", stats: true }, showShell("space", "spaceOverviewCard"));
+    for (const choice of ["off", "on"]) {
+      withPracticeStats(`practice-stats:settings-${choice}`, "settings", { choice, stats: true }, () => {
+        w.openSettingsModal();
+        d.getElementById("practiceStatsSwitch")?.scrollIntoView({ block: "center" });
+        return modalRoots(d, "settingsBackdrop");
+      });
+    }
+    withPracticeStats("practice-stats:import", "account", { choice: "off", stats: true }, () => {
+      w.switchView("space");
+      w.openProfileImportConfirm(w.prepareProfileImport(w.exportUserProfileJSON()));
+      return modalRoots(d, "profileImportBackdrop");
+    });
+
     modal("settings", "settings", "settingsBackdrop", () => w.openSettingsModal());
     [...new Set([...d.querySelectorAll("[data-settings-sub-open]")].map((el) => el.dataset.settingsSubOpen))]
       .filter(Boolean)

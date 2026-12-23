@@ -1130,6 +1130,7 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
 
   // Kopplung an Übungs-Tracking: heute geübt -> heute überspringen, morgen „gestern fleißig geübt“, danach Fortschritt & Pause
   const prevProfile = appState.profile;
+  sb.storePracticeStatsChoice(true); // Serie, Wochenziel und Aufgabenzahl kommen aus der Übungsstatistik
   try {
     appState.profile = sb.createDefaultProfile();
     appState.profile.name = "Mira";
@@ -1213,6 +1214,7 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
     assert.ok(pauseMsgs.some(m => /Waschbär-Ohren|längeren Pause|Kein Punktestand/i.test(m)));
     assert.equal(pauseMsgs.some(m => /gestern/i.test(m)), false);
   } finally {
+    sb.forgetPracticeStatsChoice();
     appState.profile = prevProfile;
   }
 

@@ -235,7 +235,7 @@ module.exports = (t) => {
     assert.ok(unlocked()["exam-five-total"]);
   });
 
-  t.test("Auslaufende Meilensteine: nicht mehr erreichbar, sichtbar nur für alle, die sie haben, und weiter mitgezählt", { tier: "fast" }, (ctx) => {
+  t.test("Auslaufende Meilensteine: nicht mehr erreichbar, sichtbar nur für alle, die sie haben, und weiter mitgezählt", { practiceStats: true, tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     const data = state.profile.achievements;
     Object.assign(data.stats, { solvedCount: 5000, bestPracticeDaySeconds: 3 * 3600 });
@@ -251,7 +251,7 @@ module.exports = (t) => {
     assert.equal(sb.sanitizeAchievementsData(plain(data)).unlocked["day-time-120"], 1700000000000);
   });
 
-  t.test("Klang-Meister: bleibt allen erhalten, die ihn hatten, sonst gibt es ihn für sichere Stufen in fünf Kategorien", { tier: "fast" }, (ctx) => {
+  t.test("Klang-Meister: bleibt allen erhalten, die ihn hatten, sonst gibt es ihn für sichere Stufen in fünf Kategorien", { practiceStats: true, tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     const TITLE = "title-grandmaster";
     const hasTitle = profile => {

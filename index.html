@@ -369,6 +369,25 @@
         </div>
       </div>
 
+      <!-- Freiwillige Übungsstatistik: ohne Tipp bleibt sie aus (js/practice-stats.js) -->
+      <div id="welcomeStepStats" class="welcome-step hidden">
+        <h2 id="welcomeStatsTitle" class="welcome-step-title" data-i18n="welcome.statsTitle">Deine Übungsstatistik</h2>
+        <p id="welcomeStatsSub" class="welcome-step-sub" data-i18n="welcome.statsSub">Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.</p>
+
+        <div class="welcome-panel">
+          <div class="btn-group" role="group" aria-labelledby="welcomeStatsTitle" aria-describedby="welcomeStatsNote">
+            <button type="button" class="opt-btn active" data-welcome-stats="off" aria-pressed="true" data-i18n="welcome.statsOptOff">Ohne Statistik</button>
+            <button type="button" class="opt-btn" data-welcome-stats="on" aria-pressed="false" data-i18n="welcome.statsOptOn">Mit Statistik</button>
+          </div>
+          <p id="welcomeStatsNote" class="settings-hint" data-i18n="welcome.statsNote">Dein Lernfortschritt bleibt auch ohne diese Statistik erhalten. Du kannst deine Entscheidung jederzeit in den Einstellungen ändern.</p>
+        </div>
+
+        <div class="welcome-nav-row">
+          <button type="button" id="welcomeStatsBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
+          <button type="button" id="welcomeStatsNextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
+        </div>
+      </div>
+
       <!-- Optionaler Schritt (nur native Android-App): Lokale Erinnerung an die Tagesrunde -->
       <div id="welcomeStepReminder" class="welcome-step hidden">
         <h2 id="welcomeReminderTitle" class="welcome-step-title" data-i18n="welcome.reminderTitle">Erinnerung an deine Tagesrunde?</h2>
@@ -604,6 +623,17 @@
           </span>
           <span id="homeTrickyAction" class="home-tricky-action"></span>
         </button>
+        </div>
+      </section>
+
+      <!-- Einmaliger Hinweis für bestehende Profile: Übungsstatistik ist jetzt freiwillig (js/practice-stats.js) -->
+      <section id="homePracticeStatsNotice" class="home-stats-notice hidden" aria-labelledby="homePracticeStatsNoticeTitle">
+        <h2 id="homePracticeStatsNoticeTitle" class="home-stats-notice-title" data-i18n="home.statsNoticeTitle">Übungsstatistik: Du entscheidest</h2>
+        <p data-i18n="home.statsNoticeText">Lauscher speichert Übungstage und Übezeit nur noch, wenn du das möchtest. Zurzeit ist die Übungsstatistik ausgeschaltet. Dein Lernfortschritt bleibt in jedem Fall erhalten, und du kannst deine Wahl jederzeit in den Einstellungen ändern.</p>
+        <p id="homePracticeStatsNoticeKept" data-i18n="home.statsNoticeKept">Deine bisherige Statistik bleibt gespeichert, bis du sie in den Einstellungen löschst.</p>
+        <div class="home-stats-notice-actions">
+          <button type="button" class="btn-tool" data-stats-notice="off" data-i18n="home.statsNoticeOff">Ausgeschaltet lassen</button>
+          <button type="button" class="btn-tool" data-stats-notice="on" data-i18n="home.statsNoticeOn">Einschalten</button>
         </div>
       </section>
 
@@ -1447,9 +1477,18 @@
       <section class="account-section" id="spaceOverviewCard">
         <div class="account-sec-head">
           <h3 data-i18n="space.overviewTitle">Dein Übe-Überblick</h3>
-          <span class="account-sec-hint" data-i18n="space.calTapHint">Tag antippen für Details</span>
+          <span id="spaceCalendarTapHint" class="account-sec-hint" data-i18n="space.calTapHint">Tag antippen für Details</span>
         </div>
         <div class="account-card account-card-group">
+          <!-- Nur bei ausgeschalteter Übungsstatistik (js/practice-stats.js) -->
+          <button type="button" id="spacePracticeStatsBtn" class="account-row hidden">
+            <span class="account-row-tile tile-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span>
+            <span class="account-row-text">
+              <span class="account-row-title" data-i18n="space.statsOffTitle">Übungsstatistik ist ausgeschaltet</span>
+              <span class="account-row-sub" data-i18n="space.statsOffSub">Dein Lernfortschritt wird trotzdem gespeichert. Ändern kannst du das in den Einstellungen.</span>
+            </span>
+            <svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
           <div id="spacePracticeCalendar" class="practice-cal"></div>
           <div id="spaceWeeklyGoalWrap" class="space-weekly-goal">
             <div class="space-weekly-goal-head">
@@ -3536,6 +3575,24 @@
                 <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
               </button>
 
+              <!-- Freiwillige Übungsstatistik (js/practice-stats.js) -->
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="practiceStatsSwitchLabel" data-i18n="settings.practiceStats">Übungsstatistik speichern</b>
+                  <span id="practiceStatsHint" role="status"></span>
+                </div>
+                <button type="button" id="practiceStatsSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="practiceStatsSwitchLabel" aria-describedby="practiceStatsHint"></button>
+              </div>
+              <button id="practiceStatsDeleteBtn" type="button" class="settings-row settings-row-compact settings-row-btn settings-row-danger hidden">
+                <span class="settings-tile t-danger" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.2 11v5M13.8 11v5"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.practiceStatsDelete">Bisherige Statistik löschen</b>
+                  <span data-i18n="settings.practiceStatsDeleteSub">Lernfortschritt, Prüfungen und Meilensteine bleiben erhalten.</span>
+                </div>
+              </button>
+
               <button id="appResetBtn" type="button" class="settings-row settings-row-compact settings-row-btn settings-row-danger">
                 <span class="settings-tile t-danger" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg>
@@ -3982,7 +4039,7 @@
           <p id="dailyRoundSummaryFirstTry" class="daily-round-first-try hidden"></p>
           <button type="button" id="dailyRoundEncoreBtn" class="btn-secondary-action hidden"></button>
           <ul id="dailyRoundSummaryNotes" class="daily-round-notes"></ul>
-          <div class="daily-round-week-wrap">
+          <div id="dailyRoundWeekWrap" class="daily-round-week-wrap">
             <span class="account-label" data-i18n="dailyRound.weekLabel">Deine Woche</span>
             <ol id="dailyRoundWeek" class="daily-round-week"></ol>
             <p id="dailyRoundWeekGoal" class="daily-round-week-goal hidden"></p>
@@ -4364,6 +4421,14 @@
           </dl>
         </div>
         <p id="profileImportNewerHint" class="profile-import-note is-warn hidden" data-i18n="profileImport.newerHint">Diese Sicherung stammt aus einer neueren Lauscher-Version. Was diese Version noch nicht kennt, wird nicht übernommen.</p>
+        <!-- Nur wenn die Sicherung eine Übungsstatistik enthält und sie auf diesem Gerät ausgeschaltet ist -->
+        <div id="profileImportStatsRow" class="profile-import-stats-row hidden">
+          <span class="profile-import-stats-copy">
+            <strong id="profileImportStatsLabel" data-i18n="profileImport.statsLabel">Übungsstatistik mit laden</strong>
+            <span id="profileImportStatsHint" class="profile-import-note" data-i18n="profileImport.statsHint">Die Sicherung enthält Übungstage und Übezeiten. Mit dem Schalter lädst du sie mit. Neue Übungstage speichert Lauscher trotzdem erst, wenn du die Statistik in den Einstellungen einschaltest.</span>
+          </span>
+          <button type="button" id="profileImportStatsSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="profileImportStatsLabel" aria-describedby="profileImportStatsHint"></button>
+        </div>
         <p class="profile-import-note profile-import-replace-only" data-i18n="profileImport.tip">Tipp: Sichere vorher dein aktuelles Profil, wenn du es behalten möchtest.</p>
         <div class="profile-import-actions">
           <button id="profileImportCancelBtn" type="button" class="btn-secondary-action" data-i18n="profileImport.cancelBtn">Abbrechen</button>
@@ -4727,6 +4792,7 @@
   <script src="js/hearing-comparison-storage.js"></script>
   <script src="js/catalogs.js"></script>
   <script src="js/achievements.js"></script>
+  <script src="js/practice-stats.js"></script>
   <script src="js/tuner-dsp.js"></script>
   <script src="js/state.js"></script>
   <script src="js/notation.js"></script>

@@ -6,6 +6,7 @@ paths:
   - "js/achievements.js"
   - "js/categories.js"
   - "js/practice-insights.js"
+  - "js/practice-stats.js"
   - "js/practice-mix.js"
   - "js/onboarding.js"
   - "js/welcome-music.js"
@@ -15,7 +16,7 @@ paths:
 # Daten, Profil & Speicher
 
 - **Speicher-Schlüssel (alles lokal, jeder Zugriff in `try/catch`):**
-  - `localStorage`: `lauschebaer_profile_v1`, `lauschebaer_visual_prefs_v1`, `lauschebaer_custom_themes_v1` (abgeleiteter Cache); gerätespezifisch (nicht im Profil-Export): `lauschebaer_tap_latency_v1`, `lauschebaer_midi_prefs_v1`, `lauschebaer_closing_music_v1` (zuletzt gespielte Schlussmusik), `lauschebaer_listening_pause_v1` (zuletzt gespielte Hörpausen), `lauschebaer_reminder_prefs_v1`, `lauschebaer_profile_rescue_v1` (Kopie eines beschädigten Profils).
+  - `localStorage`: `lauschebaer_profile_v1`, `lauschebaer_visual_prefs_v1`, `lauschebaer_custom_themes_v1` (abgeleiteter Cache); gerätespezifisch (nicht im Profil-Export): `lauschebaer_tap_latency_v1`, `lauschebaer_midi_prefs_v1`, `lauschebaer_reminder_prefs_v1`, `lauschebaer_practice_stats_v1` (Entscheidung zur Übungsstatistik), `lauschebaer_profile_rescue_v1` (Kopie eines beschädigten Profils).
   - `sessionStorage` (Kurzzeit-Daten): `lauschebaer_active_exam_v1`, `lauscher_pwa_updated_v1`, `lauscher_pwa_reload_at_v1`.
 - **Migration & Tageswerte:** Profil trägt `schemaVersion` (`PROFILE_SCHEMA_VERSION`, `js/catalogs.js`). Strukturänderungen nur mit hochgezählter Version und Migrationsschritt in `migrateUserProfileSchema()` (läuft beim Laden & Import vor `sanitizeUserProfile`). Neue Übungs-Einstellungen, die Neustarts überdauern sollen, in `PRACTICE_LEVEL_KEYS` / `PRACTICE_OPTION_RULES` eintragen. Tageswerte immer nach lokaler Zeit (`getLocalDateKey` / `getLevelStatsDay`), nie `Math.floor(ms / 86400000)`.
 
@@ -55,6 +56,15 @@ paths:
   - **Hinweis:** Er kommt nach dem Moment auf der Bühne (`afterStageMoment`) und wartet auf sichtbare Hinweise (`queueAppToast`). Nach einem Update nennt ihn der App-Start einmal gebündelt.
 - **Dev-Profil zum Testen:** [dev/lauscher-dev-profile.json](../../dev/lauscher-dev-profile.json) ist eine normale Sicherung mit allen Meilensteinen (also allen Bonus-Themes & Titeln); in der App über „Profil laden“ einspielen. Erzeugt von `python3 scripts/build-dev-profile.py` (IDs aus js/achievements.js) – nach neuen Meilensteinen neu erzeugen, ein Logik-Test meldet veraltete Dateien. Es gibt bewusst keinen versteckten Freischalt-Weg in der App.
 - Gemerkte Übungen (`profile.savedExercises`) und Übe-Mixe (`profile.mixes`, Schritte mit Aufgabenanzahl oder Minuten) in js/practice-mix.js.
+
+## Freiwillige Übungsstatistik (js/practice-stats.js)
+
+- Standard aus (Datenschutz-Entscheidung). Nur bei `isPracticeStatsEnabled()` schreiben die Funktionen in js/achievements.js die Felder aus `PRACTICE_STATS_FIELDS` (Übungstage, Tageswerte, Übezeit, Summe der Aufgaben und Tagesrunden). Neue Felder, die festhalten, wann oder wie viel geübt wurde, dort eintragen, in der schreibenden Funktion sperren, in legal.js beschreiben. Ein Logik-Test prüft jede Schreibstelle.
+- **Lernfortschritt läuft immer weiter**, darf aber kein Ersatz-Zähler werden: `levelStats` zählt Aufgaben nur bis `LEVEL_STATS_COUNT_GOAL` und Tage nur bis `NODE_MASTERED_MIN_DAYS`, Könnens-Zähler nur bis `SKILL_COUNTER_GOALS` (`countUpToGoal`). Neue Zähler genauso deckeln. Auch mit Statistik gilt der Deckel.
+- **Entscheidung je Gerät** (`"on"`/`"off"`, ohne Eintrag aus), nie im Profil oder Export. Import ändert sie nicht; ist sie aus, entfernt `commitProfileImport` die Statistik, außer der Schalter im Lade-Fenster ist an. Die native Kopie trägt nur ein „off“ weiter. Profil-Reset schaltet aus, App-Reset vergisst die Entscheidung.
+- **Nie nachtragen:** Übungstage und Summen nicht aus Prüfungen, `levelStats` oder Meilensteinen ableiten.
+- **Ansichten bei „aus“:** Kalender nur mit alten Daten, kein Wochenziel und keine Wochenleiste, offene Meilensteine mit `needsStats: true` ausgeblendet, erreichte bleiben. Tage ohne Daten heißen „Kein Eintrag“. Hinweis `#homePracticeStatsNotice` nur ohne Entscheidung und mit gespeichertem Profil, jede Antwort beendet ihn für immer.
+- **Löschen:** `deletePracticeStats` sofort mit „Rückgängig“, kürzt alte Zähler auf den Deckel und bereinigt auch die Kopie eines beschädigten Profils. Tests mit Statistik: `t.test(name, { practiceStats: true }, …)`.
 
 ## Safari-Speicher
 
