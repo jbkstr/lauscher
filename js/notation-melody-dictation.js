@@ -1989,7 +1989,7 @@ function getMelodyDictAddIconSVG() {
 function renderMelodyDictationControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || !ex.isMelodyDictation || !btnGrid) return;
   resetExerciseButtonsGridClasses(btnGrid);
-  btnGrid.classList.add("entry-grid", "melody-dict-grid");
+  btnGrid.classList.add("entry-grid", "melody-dict-grid", "dictation-grid");
   if (ex.selfKeySignature) btnGrid.classList.add("has-self-keysig");
   const restoreFocus = rememberControlFocus(btnGrid, { fallback: ['[data-melody-bar-btn][aria-pressed="true"]', "[data-entry-check]"] });
   btnGrid.innerHTML = "";

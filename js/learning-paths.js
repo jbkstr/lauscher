@@ -1162,8 +1162,7 @@ function openLearningPathDetail(pathId, { focusStageIdx } = {}) {
     if (stage) {
       stage.classList.add("is-shared");
       stage.querySelector("h3")?.focus({ preventScroll: true });
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      stage.scrollIntoView({ block: "start", behavior: reducedMotion ? "instant" : "smooth" });
+      stage.scrollIntoView({ block: "start", behavior: getScrollBehavior() });
     }
   }
 }

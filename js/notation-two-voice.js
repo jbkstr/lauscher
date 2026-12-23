@@ -1984,7 +1984,7 @@ function renderTwoVoiceDictationView({ ex = state.currentExercise } = {}) {
 function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || !ex.isTwoVoiceDictation || !btnGrid) return;
   resetExerciseButtonsGridClasses(btnGrid);
-  btnGrid.classList.add("entry-grid", "melody-dict-grid", "tv-dict-grid");
+  btnGrid.classList.add("entry-grid", "melody-dict-grid", "tv-dict-grid", "dictation-grid");
   btnGrid.classList.toggle("is-fixed-grid", ex.inputMode === "fixed");
   const restoreFocus = rememberControlFocus(btnGrid, {
     fallback: ["[data-tv-slot-btn]", "[data-tv-bar-btn]", "[data-tv-voice-btn]"].map(s => `${s}[aria-pressed="true"]`).concat("[data-entry-check]")

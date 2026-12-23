@@ -286,7 +286,7 @@ function getHomeQuickMixMode() {
 function openQuickMixSettingsFromHome() {
   if (typeof switchView === "function") switchView("space");
   setTimeout(() => {
-    document.getElementById("spaceMixesCard")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    document.getElementById("spaceMixesCard")?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "start" });
   }, 60);
 }
 
@@ -1144,7 +1144,7 @@ function renderProfileSingleDropdown({
     }
     if (_openProfileDropdownKey === key) {
       const openedMenu = containerEl.querySelector(".multi-dropdown-menu");
-      openedMenu?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+      openedMenu?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "nearest" });
       const activeEl = containerEl.querySelector(".multi-dropdown-option.is-selected");
       activeEl?.scrollIntoView?.({ block: "nearest" });
     }
@@ -2714,7 +2714,7 @@ function setSpaceBackupStatus(msg, isError = false, options = null) {
     el.classList.toggle("is-error", Boolean(isError));
     el.classList.toggle("hidden", !msg);
     if (msg) {
-      el.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+      el.scrollIntoView?.({ behavior: getScrollBehavior(), block: "nearest" });
     }
   }
   if (msg && options?.toast !== false) {
@@ -3115,7 +3115,7 @@ async function exportUserProfileBackup() {
       chooser.classList.toggle("hidden", !willOpen);
       btn?.setAttribute("aria-expanded", String(willOpen));
       if (willOpen) {
-        chooser.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+        chooser.scrollIntoView?.({ behavior: getScrollBehavior(), block: "nearest" });
       }
       return;
     }
@@ -3603,7 +3603,7 @@ function openProfileRescueHint() {
   if (state.exam?.active) return;
   switchView("space");
   setTimeout(() => {
-    document.getElementById("spaceProfileRescue")?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    document.getElementById("spaceProfileRescue")?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "center" });
   }, 60);
 }
 

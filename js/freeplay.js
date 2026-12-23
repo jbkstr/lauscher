@@ -820,9 +820,8 @@ function scrollFreeplayKeyboardToWhite(whiteIdx, smooth = false) {
   }
   const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
   const left = Math.max(0, Math.min(maxLeft, Math.round(whiteIdx * keyW)));
-  const reduced = typeof prefersReducedMotion === "function" && prefersReducedMotion();
-  if (smooth && !reduced && typeof scroller.scrollTo === "function") {
-    scroller.scrollTo({ left, behavior: "smooth" });
+  if (smooth && typeof scroller.scrollTo === "function") {
+    scroller.scrollTo({ left, behavior: getScrollBehavior() });
   } else {
     scroller.scrollLeft = left;
   }

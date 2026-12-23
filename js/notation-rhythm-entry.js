@@ -1498,7 +1498,7 @@ function getRhythmModIconSVG(kind) {
 function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || !ex.isRhythmEntry || !btnGrid) return;
   resetExerciseButtonsGridClasses(btnGrid);
-  btnGrid.classList.add("entry-grid", "rhythm-entry-grid");
+  btnGrid.classList.add("entry-grid", "rhythm-entry-grid", "dictation-grid");
   const restoreFocus = rememberControlFocus(btnGrid, { fallback: ['[data-rhythm-bar-btn][aria-pressed="true"]', "[data-entry-check]"] });
   btnGrid.innerHTML = "";
 

@@ -30,3 +30,5 @@ paths:
   - „… treffen“ (`.is-sing-match`): Bühne mit Singspur über die volle Höhe links, oberes Modul rechts über dem Mikrofon-Feld.
   - Einsing-Helfer: links Steuerpult (Kopfkarte → Klaviatur & Halbton-Knöpfe → Transportleiste), rechts Bühne in voller Höhe (verdichtet per `@container exstage`).
 - Flache Phones (≤ 500 px Höhe) verdichten zusätzlich die Abstände.
+- **Diktate** (`#degreeButtonsGrid.dictation-grid`: Rhythmus-, Melodie-, Zweistimm-, Akkordfolgen-Diktat, Jazzphrasen): Im flachen Querformat teilen sich Referenz, Demo und „Nur Hören“ eine Zeile, die Tastenzeilen darunter teilen sich die Resthöhe (bis 44 px, Schlussabschnitt in `css/exercise-fit-touch.css`). Dort keine festen Tastenhöhen je `.fit`-Stufe ergänzen. Lauschebär dockt dann nicht in die Referenzzeile. Lange Sprachen brechen in dieser Zeile um (fr, es, it, ar prüfen).
+- **Tippflächen der Referenzzeile:** „Grundton“/„Takt nochmal“ und „Demo“/„Nur Hören“ liegen im Hochformat 5 px auseinander. Ihre unsichtbaren Flächen (`::before`) wachsen deshalb voneinander weg: oben in die Bühne, unten zur Tastatur. Der Smoke-Test meldet `pointer: fine` und sieht das nicht, nur echte Touch-Emulation.
