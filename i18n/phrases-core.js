@@ -13530,16 +13530,6 @@ registerColocatedPhrases({
     tr: "Tam zamanında!",
     ar: "مع الإيقاع!"
   },
-  "Starte mit ▶": {
-    fr: "Démarre avec ▶",
-    es: "Empieza con ▶",
-    it: "Inizia con ▶",
-    pl: "Zacznij od ▶",
-    uk: "Почни з ▶",
-    ur: "▶ سے شروع کرو",
-    tr: "▶ ile başla",
-    ar: "ابدأ بالضغط على ▶"
-  },
   "{n} Schläge": {
     fr: "{n} temps",
     es: "{n} pulsos",

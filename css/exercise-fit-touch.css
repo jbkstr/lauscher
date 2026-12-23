@@ -1450,6 +1450,11 @@
   background: var(--surface-warm);
 }
 
+#appBottomBar .dock-icon-btn.is-next-ready {
+  background: var(--sage-soft);
+  color: var(--raccoon-dark);
+}
+
 #appBottomBar .dock-icon-btn.btn-active {
   background: var(--lilac-soft);
   color: var(--lilac-strong);
@@ -5912,15 +5917,13 @@
   font-size: 0.8rem;
   line-height: 1.1;
 }
-#viewExercise #degreeButtonsGrid .aural-controls [data-aural-pad] {
-  min-height: clamp(56px, 12vh, 108px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  font-size: 1rem;
+#viewExercise #degreeButtonsGrid.entry-grid.cadence-dict-grid .aural-controls [data-aural-pad] {
+  min-height: clamp(76px, 21vh, 158px);
   touch-action: none;
-  user-select: none;
+}
+/* Die leere Hinweiszeile hält ihren Platz, damit das Feld beim Einsatz nicht springt */
+.aural-controls .rhythm-pad-sub:empty::before {
+  content: "\00a0";
 }
 #viewExercise .aural-fields.aural-chords {
   grid-template-columns: minmax(96px, 2fr) repeat(calc(var(--cd-cols, 4) - 1), minmax(44px, 1fr));

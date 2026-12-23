@@ -118,6 +118,36 @@ module.exports = t => {
     assert.ok(!state.profile.levelStats["aural-pulse:1"]);
   });
 
+  t.test("Puls und Echo: Tippfeld ohne Navigation, gleich in jeder Phase", ctx => {
+    const { ex, engine } = setup(ctx, "aural-pulse", 1);
+    const html = () => {
+      const grid = ctx.dom().el("degreeButtonsGrid");
+      sb.renderAuralControls({ ex, btnGrid: grid });
+      return grid.innerHTML;
+    };
+    const check = (phase, title) => {
+      const out = html();
+      assert.match(out, /data-aural-pad/);
+      assert.doesNotMatch(out, /data-entry-check/);
+      assert.ok(out.includes(title), title);
+      assert.equal(sb.getAuralPadContent(ex).phase, phase);
+    };
+    check("", "Bereit zum Klopfen");
+    ex.pulseSession = { start: 0, extra: 0, taps: [], id: engine.playbackId };
+    check("is-counting", "Zuhören");
+    ex.pulseSession.ready = true;
+    check("is-ready", "Jetzt tippen");
+    ex.pulseSession = null;
+    ex.tapResult = "extra";
+    check("", "Du hast zu oft getippt.");
+    ex.tapResult = "hit";
+    ex.entryResult = "correct";
+    ex.isSolved = true;
+    check("is-ready", "Im Takt!");
+    ex.tapLockUntil = Date.now() + 5000;
+    assert.equal(sb.isAuralTapLocked(ex), true);
+  });
+
   t.test("Zwei unabhängige Merkmale aus derselben Zeitachse, Wiederholung und Kontrast", () => {
     for (const level of [1, 2, 3]) for (const key of sb.auralPool("aural-features", level)) {
       const { answer: [a, b], events } = sb.buildAuralExercise("aural-features", level, key);

@@ -1845,7 +1845,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Per Tastatur fokussierte Bedienelemente behalten die Leertaste (Knopf auslösen, Dropdown öffnen) –
     // außer dem Tap-Pad, das genau dafür da ist. Nach Mausklick (kein :focus-visible) bleibt die Abkürzung.
     const focusedControl = e.target?.closest?.('button, a[href], summary, [role="button"], [role="option"], [role="listbox"], [role="menuitem"], [role="switch"], [role="checkbox"], [contenteditable=""], [contenteditable="true"]');
-    if (focusedControl && focusedControl.id !== "rhythmTapPadBtn") {
+    if (focusedControl && focusedControl.id !== "rhythmTapPadBtn" && !focusedControl.matches("[data-aural-pad]")) {
       let keyboardFocused = true;
       try { keyboardFocused = focusedControl.matches(":focus-visible"); } catch (_) {}
       if (keyboardFocused) return;
@@ -1867,8 +1867,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (state.currentView === "exercise" && state.currentExercise?.type === "aural-pulse" && document.querySelector("[data-aural-pad]")) {
       e.preventDefault();
       if (tutorialOpen) return;
-      if (state.currentExercise.pulseSession) auralTap(state.currentExercise);
-      else if (!state.isPlaying) playSequence();
+      const ex = state.currentExercise;
+      if (ex.pulseSession) auralTap(ex);
+      else if (!state.isPlaying && !ex.entryResult && !isAuralTapLocked(ex)) playSequence();
       return;
     }
     if (state.currentView !== "exercise" || state.settings.mode !== "rhythm-tap" || state.listenOnly?.active) return;

@@ -29,6 +29,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - "Read the meter" now tells you how to find the answer. Each level has its own hint, a correct answer explains the meter from its brackets ("2 brackets, each as long as a half note"), and a wrong one shows what your choice would look like without giving away the solution. The next task waits a little longer so there is time to read. 2/2 moved from level 1 to level 3, next to 3/2 and 4/2.
 
 **Fixed**
+- In Pulse and Echo, the tap area now only counts your beats. Play, stop and next are found solely in the bar at the bottom, so tapping once too often no longer starts the sound again or skips to the next task. The tap area is larger and shows when to listen and when to tap.
 - In Two-Voice Dictation, a staff line no longer runs through the hints in empty bars, and the long Ukrainian name of the Mixolydian mode no longer breaks off a single letter in the "Why?" comparison.
 - "Root", "Replay bar" and similar buttons above the answers now respond over their full height on touch screens instead of partly triggering "Demo" below them. In Jazz Voicings, the hint bubble no longer covers the button for choosing the root.
 - Long names of inversions, such as "Quarte et sixte", are no longer cut off in Chord Progression Dictation.
