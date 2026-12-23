@@ -19734,5 +19734,55 @@ registerColocatedPhrases({
     ur: "{meter} ہوتا تو: {text}",
     tr: "{meter} olsaydı: {text}",
     ar: "لو كان {meter}: {text}"
+  },
+  "Kein Eintrag": {
+    fr: "Aucune entrée",
+    es: "Sin registro",
+    it: "Nessuna voce",
+    pl: "Brak wpisu",
+    uk: "Немає запису",
+    ur: "کوئی اندراج نہیں",
+    tr: "Kayıt yok",
+    ar: "لا يوجد سجل"
+  },
+  "Für diesen Tag ist keine Übung gespeichert. Pausentage gehören zum Gehörtraining dazu.": {
+    fr: "Aucun entraînement n’est enregistré pour ce jour. Les jours de pause font partie de la formation de l’oreille.",
+    es: "No hay ninguna práctica guardada para este día. Los días de descanso también forman parte del entrenamiento auditivo.",
+    it: "Nessun esercizio salvato per questo giorno. I giorni di pausa fanno parte dell’allenamento dell’orecchio.",
+    pl: "Dla tego dnia nie zapisano żadnych ćwiczeń. Dni odpoczynku to naturalna część kształcenia słuchu.",
+    uk: "За цей день немає збережених занять. Дні відпочинку — важлива частина тренування слуху.",
+    ur: "اس دن کے لیے کوئی مشق محفوظ نہیں ہے۔ آرام کے دن سماعتی تربیت کا حصہ ہیں۔",
+    tr: "Bu gün için kayıtlı alıştırma yok. Dinlenme günleri de kulak eğitiminin bir parçasıdır.",
+    ar: "لا يوجد تمرين محفوظ لهذا اليوم. أيام الراحة جزء طبيعي من تدريب الأذن."
+  },
+  "Bereiche und Trefferquote sind für diesen Tag nicht gespeichert.": {
+    fr: "Les domaines et la précision au premier essai ne sont pas enregistrés pour ce jour.",
+    es: "Las áreas y el porcentaje de acierto al primer intento no están guardados para este día.",
+    it: "Le aree e la precisione al primo tentativo non sono salvate per questo giorno.",
+    pl: "Obszary i skuteczność za pierwszym razem nie są zapisane dla tego dnia.",
+    uk: "Розділи та точність із першої спроби за цей день не збережено.",
+    ur: "اس دن کے لیے مشق کے شعبے اور پہلی کوشش میں درستگی محفوظ نہیں ہے۔",
+    tr: "Bu gün için alanlar ve ilk denemedeki doğruluk oranı kayıtlı değil.",
+    ar: "لم تُحفظ المجالات ودقة المحاولة الأولى لهذا اليوم."
+  },
+  "Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben.": {
+    fr: "Dix courts extraits à écouter. L’écran nomme les sons dès qu’ils retentissent. Il n’y a aucune question.",
+    es: "Diez breves piezas para escuchar. La pantalla muestra el nombre de los sonidos en cuanto suenan. No hay ejercicios.",
+    it: "Dieci brevi brani da ascoltare. Lo schermo indica i suoni man mano che risuonano. Non ci sono esercizi.",
+    pl: "Dziesięć krótkich utworów do słuchania. Ekran podaje nazwy dźwięków, gdy tylko zabrzmią. Nie ma żadnych zadań.",
+    uk: "Десять коротких фрагментів для слухання. Екран називає звучання щойно воно лунає. Жодних завдань немає.",
+    ur: "سننے کے لیے دس مختصر ٹکڑے۔ آواز سنتے ہی اسکرین پر ان کے نام نظر آتے ہیں۔ اس میں کوئی سوال نہیں۔",
+    tr: "Dinlemek için on kısa parça. Sesler duyuldukça ekran adlarını gösterir. Hiçbir görev yok.",
+    ar: "عشر مقطوعات قصيرة للاستماع. تعرض الشاشة أسماء الأصوات فور سماعها. لا توجد أي مهام."
+  },
+  "Vergib eine 4-stellige PIN, damit Kinder den Entdecker-Modus nicht selbst ausschalten und die Übungsstatistik nicht ohne PIN einschalten können.": {
+    fr: "Définis un code PIN à 4 chiffres afin que les enfants ne puissent ni désactiver le Mode Explorateur ni activer les statistiques d’entraînement sans code PIN.",
+    es: "Establece un PIN de 4 dígitos para que los niños no puedan desactivar el Modo Explorador ni activar las estadísticas de práctica por su cuenta.",
+    it: "Imposta un PIN a 4 cifre affinché i bambini non possano disattivare la Modalità Esploratore o attivare le statistiche di esercizio da soli.",
+    pl: "Ustaw 4-cyfrowy PIN, aby dzieci nie mogły samodzielnie wyłączyć Trybu odkrywcy ani włączyć statystyk ćwiczeń.",
+    uk: "Установи 4-значний PIN, щоб діти не могли самостійно вимкнути Режим дослідника або ввімкнути статистику занять.",
+    ur: "4 ہندسوں کا PIN سیٹ کریں تاکہ بچے خود ایکسپلورر موڈ بند نہ کر سکیں اور نہ ہی PIN کے بغیر مشق کے اعداد و شمار آن کر سکیں۔",
+    tr: "Çocukların Kaşif Modu’nu kendi başlarına kapatmaması ve alıştırma istatistiklerini PIN olmadan açmaması için 4 haneli bir PIN belirle.",
+    ar: "عيّن رمز PIN من 4 أرقام حتى لا يتمكن الأطفال من إيقاف وضع المستكشف أو تفعيل إحصاءات التمرين بأنفسهم."
   }
 });

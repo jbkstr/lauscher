@@ -1076,9 +1076,10 @@
   }
 }
 
-/* Bestätigungsfenster „Profil laden“ & „Über Lauscher“ (Impressum/Datenschutz) müssen auch über dem Willkommens-Assistenten (z-index 210) liegen */
+/* Bestätigungsfenster „Profil laden“, „Über Lauscher“ & Eltern-PIN-Modal müssen auch über dem Willkommens-Assistenten (z-index 210) liegen */
 #profileImportBackdrop,
-#aboutBackdrop {
+#aboutBackdrop,
+#explorerPinBackdrop {
   z-index: 230;
 }
 

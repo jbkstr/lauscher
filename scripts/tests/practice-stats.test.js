@@ -481,6 +481,56 @@ module.exports = (t) => {
     }
   });
 
+  t.test("Entdecker-Modus mit Eltern-PIN: Einschalten geschützt, Ausschalten jederzeit ohne PIN", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const calls = [];
+    const origRequest = sb.requestExplorerPinProtectedAction;
+    sb.requestExplorerPinProtectedAction = (onAuthorized, options) => {
+      calls.push({ onAuthorized, options });
+    };
+    try {
+      // Im Entdecker-Modus ohne PIN: direkt umschaltbar
+      state.settings.explorerMode = true;
+      state.settings.explorerPinHash = "";
+      assert.equal(sb.requestPracticeStatsEnabled(true, { returnModal: "settings" }), true);
+      assert.equal(calls.length, 0);
+      assert.equal(sb.requestPracticeStatsEnabled(false, { returnModal: "settings" }), false);
+      assert.equal(calls.length, 0);
+
+      // Mit aktiver Eltern-PIN: Einschalten fragt PIN ab, Status nennt PIN
+      state.settings.explorerPinHash = sb.hashExplorerPin("1234");
+      assert.match(sb.getPracticeStatsStatusText(), /Eltern-PIN|parent PIN/i);
+      assert.equal(sb.requestPracticeStatsEnabled(true, { returnModal: "settings" }), false);
+      assert.equal(calls.length, 1);
+      assert.equal(calls[0].options.returnModal, "settings");
+      assert.equal(sb.isPracticeStatsEnabled(), false, "vor PIN-Freigabe noch aus");
+
+      // Erst nach PIN-Freigabe eingeschaltet
+      calls[0].onAuthorized();
+      assert.equal(sb.isPracticeStatsEnabled(), true);
+
+      // Ausschalten geht jederzeit ohne PIN
+      assert.equal(sb.requestPracticeStatsEnabled(false, { returnModal: "settings" }), false);
+      assert.equal(calls.length, 1, "keine PIN-Abfrage beim Ausschalten");
+
+      // Bestandsnutzerhinweis: Einschalten geschützt (returnModal: null), Auslassen ohne PIN
+      sb.forgetPracticeStatsChoice();
+      sb.answerPracticeStatsNotice(true);
+      assert.equal(calls.length, 2);
+      assert.equal(calls[1].options.returnModal, null);
+      assert.equal(sb.getPracticeStatsChoice(), null, "Abbruch lässt Hinweis offen");
+      calls[1].onAuthorized();
+      assert.equal(sb.isPracticeStatsEnabled(), true);
+
+      sb.forgetPracticeStatsChoice();
+      sb.answerPracticeStatsNotice(false);
+      assert.equal(calls.length, 2, "Auslassen braucht keine PIN");
+      assert.equal(sb.getPracticeStatsChoice(), "off");
+    } finally {
+      sb.requestExplorerPinProtectedAction = origRequest;
+    }
+  });
+
   t.test("Wächter: Statistikfelder schreibt nur, wer die Entscheidung prüft", { tier: "fast" }, () => {
     const files = fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`).concat("app.js");
     const write = new RegExp(`\\b(?:stats|s)\\.(?:${FIELDS.join("|")})\\s*(?:\\+=|\\+\\+|=(?!=))`);

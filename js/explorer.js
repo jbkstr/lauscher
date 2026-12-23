@@ -350,6 +350,7 @@ function syncExplorerModeUI() {
   }
 
   if (typeof syncHomeFocusHighlights === "function") syncHomeFocusHighlights();
+  if (typeof renderPracticeStatsSettings === "function") renderPracticeStatsSettings();
 }
 
 function setExplorerMode(enabled, options = {}) {
@@ -513,7 +514,7 @@ function openExplorerPinModal(mode, options = {}) {
   }
   if (descEl) {
     descEl.textContent = options.description || (isSetup
-      ? tr("Vergib eine 4-stellige PIN, damit Kinder den Entdecker-Modus nicht selbst ausschalten können.", "Set a 4-digit PIN so children cannot turn off Explorer Mode on their own.")
+      ? tr("Vergib eine 4-stellige PIN, damit Kinder den Entdecker-Modus nicht selbst ausschalten und die Übungsstatistik nicht ohne PIN einschalten können.", "Set a 4-digit PIN so children cannot turn off Explorer Mode or turn on practice statistics on their own.")
       : tr("Bitte gib die 4-stellige Eltern- oder Lehrkraft-PIN ein, um fortzufahren.", "Please enter the 4-digit parent or teacher PIN to continue."));
   }
   if (noteEl) noteEl.classList.toggle("hidden", !isSetup);

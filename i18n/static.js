@@ -4385,16 +4385,16 @@ registerColocatedStatic({
     ar: "محلي بنسبة 100% على جهازك"
   },
   "space.privacyInfoLocalBody": {
-    de: "Kein Konto, kein Server, kein Tracking – dein Profil, dein Übungsstand und alle Einstellungen bleiben ausschließlich auf diesem Gerät. Mikrofon-Eingaben werden nur live ausgewertet und nie gespeichert.",
-    en: "No account, no server, no tracking — your profile, practice progress and all settings stay exclusively on this device. Microphone input is only analysed live and never saved.",
-    fr: "Aucun compte, aucun serveur, aucun pistage : ton profil, ta progression et tous tes réglages restent uniquement sur cet appareil. Le micro est analysé en direct et n’est jamais enregistré.",
-    es: "Sin cuenta, sin servidor y sin rastreo: tu perfil, tu progreso y todos tus ajustes permanecen solo en este dispositivo. El micrófono se analiza en directo y nunca se guarda.",
-    it: "Nessun account, nessun server, nessun tracciamento: profilo, progressi e impostazioni restano esclusivamente su questo dispositivo. Il microfono viene analizzato solo dal vivo e mai salvato.",
-    pl: "Bez konta, bez serwera i bez śledzenia — Twój profil, postępy i wszystkie ustawienia zostają wyłącznie na tym urządzeniu. Dźwięk z mikrofonu jest analizowany na żywo i nigdy nie jest zapisywany.",
-    uk: "Без облікового запису, без серверів і без стеження — твій профіль, прогрес і всі налаштування зберігаються лише на цьому пристрої. Мікрофон аналізується лише наживо й ніколи не записується.",
-    ur: "کوئی اکاؤنٹ نہیں، کوئی سرور نہیں، کوئی ٹریکنگ نہیں — آپ کا پروفائل، مشق کی پیش رفت اور تمام ترتیبات صرف اسی ڈیوائس پر رہتی ہیں۔ مائیکروفون کی آواز صرف لائیو پرکھی جاتی ہے اور کبھی محفوظ نہیں کی جاتی۔",
-    tr: "Hesap yok, sunucu yok, takip yok — profilin, alıştırma ilerlemen ve tüm ayarların yalnızca bu cihazda kalır. Mikrofon girişi yalnızca canlı olarak analiz edilir ve asla kaydedilmez.",
-    ar: "بلا حساب، بلا خادم، وبلا تتبّع — يبقى ملفك الشخصي وتقدمك في التمارين وجميع إعداداتك على هذا الجهاز فقط. يُحلَّل صوت الميكروفون مباشرةً ولا يُحفظ أبدًا."
+    de: "Kein Konto, kein eigener Server, kein Tracking – Lauscher speichert Profil, Übungsstand und Einstellungen lokal auf deinem Gerät (Geräte-Backups oder eigene Sicherungen ausgenommen). Mikrofon-Eingaben werden nur live ausgewertet und nicht als Ton gespeichert.",
+    en: "No account, no own server, no tracking — Lauscher stores your profile, practice progress and settings locally on your device (excluding device backups or backups you share). Microphone input is only analysed live and never saved as audio.",
+    fr: "Aucun compte, aucun serveur propre, aucun pistage : Lauscher enregistre ton profil, ta progression et tes réglages localement sur ton appareil (hors sauvegardes de l’appareil ou fichiers que tu partages). Le micro est analysé en direct et n’est jamais enregistré en audio.",
+    es: "Sin cuenta, sin servidor propio y sin rastreo: Lauscher guarda tu perfil, tu progreso y tus ajustes localmente en tu dispositivo (salvo copias del dispositivo o copias que compartas). El micrófono se analiza en directo y nunca se guarda como audio.",
+    it: "Nessun account, nessun server proprio, nessun tracciamento: Lauscher salva profilo, progressi e impostazioni localmente sul tuo dispositivo (esclusi eventuali backup del dispositivo o copie condivise). Il microfono viene analizzato solo dal vivo e mai salvato come audio.",
+    pl: "Bez konta, własnego serwera i śledzenia — Lauscher zapisuje Twój profil, postępy i ustawienia lokalnie na tym urządzeniu (z wyjątkiem kopii zapasowych urządzenia lub udostępnionych przez Ciebie kopii). Dźwięk z mikrofonu jest analizowany na żywo i nigdy nie jest zapisywany jako nagranie.",
+    uk: "Без облікового запису, власного сервера й стеження — Lauscher зберігає твій профіль, прогрес і налаштування локально на пристрої (окрім резервних копій пристрою чи файлів, якими ти ділишся). Мікрофон аналізується лише наживо й ніколи не зберігається як аудіо.",
+    ur: "کوئی اکاؤنٹ نہیں، کوئی ذاتی سرور نہیں، کوئی ٹریکنگ نہیں — Lauscher آپ کا پروفائل، مشق کی پیش رفت اور ترتیبات مقامی طور پر آپ کی ڈیوائس پر محفوظ کرتا ہے (ڈیوائس بیک اپ یا شیئر کی گئی کاپیوں کے علاوہ)۔ مائیکروفون کی آواز صرف لائیو پرکھی جاتی ہے اور کبھی آڈیو کے طور پر محفوظ نہیں کی جاتی۔",
+    tr: "Hesap yok, kendi sunucumuz yok, takip yok — Lauscher profilini, alıştırma ilerlemeni ve ayarlarını cihazında yerel olarak saklar (cihaz yedekleri veya paylaştığın yedekler hariç). Mikrofon girişi yalnızca canlı olarak analiz edilir ve asla ses olarak kaydedilmez.",
+    ar: "بلا حساب وبلا خادم خاص وبلا تتبّع — يحفظ Lauscher ملفك الشخصي وتقدمك وإعداداتك محليًا على جهازك (باستثناء النسخ الاحتياطية للجهاز أو النسخ التي تشاركها). يُحلَّل صوت الميكروفون مباشرةً ولا يُحفظ أبدًا كملف صوتي."
   },
   "space.privacyInfoBackupTitle": {
     de: "Was „Profil sichern“ enthält",
@@ -4409,16 +4409,16 @@ registerColocatedStatic({
     ar: "ماذا يشمل «نسخ احتياطي للملف»"
   },
   "space.privacyInfoBackupBody": {
-    de: "Eine einzige Sicherungsdatei (.json) mit allem für den Gerätewechsel: Name & Instrumente, Übungsstand & Serien, Prüfungsverlauf, Meilensteine, eigene Mixe, eigene Themes, Erinnerungen und Darstellung.",
-    en: "One single backup file (.json) with everything you need to switch devices: name & instruments, practice progress & streaks, exam history, milestones, custom mixes, custom themes, reminders and display settings.",
-    fr: "Un seul fichier de sauvegarde (.json) avec tout le nécessaire pour changer d’appareil : nom et instruments, progression et séries, examens, jalons, mix personnels, thèmes personnalisés, rappels et affichage.",
-    es: "Un único archivo de copia (.json) con todo lo necesario para cambiar de dispositivo: nombre e instrumentos, progreso y rachas, exámenes, logros, mezclas propias, temas propios, recordatorios y apariencia.",
-    it: "Un unico file di backup (.json) con tutto il necessario per cambiare dispositivo: nome e strumenti, progressi e serie, cronologia esami, traguardi, mix personali, temi personalizzati, promemoria e aspetto.",
-    pl: "Jeden plik kopii zapasowej (.json) ze wszystkim do przeniesienia na inne urządzenie: imię i instrumenty, postępy i serie, historia egzaminów, kamienie milowe, własne miksy, własne motywy, przypomnienia i wygląd.",
-    uk: "Один файл резервної копії (.json) з усім для переходу на інший пристрій: ім’я й інструменти, прогрес і серії, історія іспитів, досягнення, власні мікси, власні теми, нагадування та вигляд.",
-    ur: "ڈیوائس بدلنے کے لیے سب کچھ ایک ہی بیک اپ فائل (.json) میں: نام اور ساز، مشق کی پیش رفت اور سلسلے، امتحانات کی تاریخ، سنگِ میل، ذاتی مکس، ذاتی تھیمز، یاد دہانیاں اور ظاہری ترتیبات۔",
-    tr: "Cihaz değiştirmek için gereken her şeyi içeren tek bir yedek dosyası (.json): ad ve enstrümanlar, alıştırma ilerlemesi ve seriler, sınav geçmişi, dönüm noktaları, özel miksler, özel temalar, hatırlatıcılar ve görünüm.",
-    ar: "ملف نسخ احتياطي واحد (.json) يضم كل ما تحتاجه للانتقال إلى جهاز آخر: الاسم والآلات، وتقدم التمارين والسلاسل، وسجل الاختبارات، والإنجازات، والتوليفات الخاصة، والسمات المخصّصة، والتذكيرات، وإعدادات العرض."
+    de: "Eine unverschlüsselte Sicherungsdatei (.json) für den Gerätewechsel: Name & Instrumente, Übungsstand, Prüfungsverlauf, Meilensteine, eine gespeicherte Übungsstatistik, eigene Mixe, eigene Themes, Erinnerungen und Darstellung (ohne Eltern-PIN).",
+    en: "An unencrypted backup file (.json) for switching devices: name & instruments, practice progress, exam history, milestones, any saved practice statistics, custom mixes, custom themes, reminders and display settings (without the parent PIN).",
+    fr: "Un fichier de sauvegarde non chiffré (.json) pour changer d’appareil : nom et instruments, progression, examens, jalons, statistiques d’entraînement enregistrées, mix personnels, thèmes personnalisés, rappels et affichage (sans le code PIN parental).",
+    es: "Un archivo de copia de seguridad sin cifrar (.json) para cambiar de dispositivo: nombre e instrumentos, progreso, exámenes, logros, estadísticas de práctica guardadas, mezclas propias, temas propios, recordatorios y apariencia (sin el PIN parental).",
+    it: "Un file di backup non cifrato (.json) per cambiare dispositivo: nome e strumenti, progressi, cronologia esami, traguardi, eventuali statistiche di esercizio salvate, mix personali, temi personalizzati, promemoria e aspetto (senza il PIN genitori).",
+    pl: "Niezaszyfrowany plik kopii zapasowej (.json) do przeniesienia na inne urządzenie: imię i instrumenty, postępy, historia egzaminów, kamienie milowe, zapisane statystyki ćwiczeń, własne miksy, własne motywy, przypomnienia i wygląd (bez PIN-u rodzica).",
+    uk: "Незашифрований файл резервної копії (.json) для переходу на інший пристрій: ім’я й інструменти, прогрес, історія іспитів, досягнення, збережена статистика занять, власні мікси, власні теми, нагадування та вигляд (без батьківського PIN).",
+    ur: "ڈیوائس بدلنے کے لیے ایک غیر خفیہ کردہ بیک اپ فائل (.json): نام اور ساز، مشق کی پیش رفت، امتحانات کی تاریخ، سنگِ میل، محفوظ شدہ مشق کے اعداد و شمار، ذاتی مکس، ذاتی تھیمز، یاد دہانیاں اور ظاہری ترتیبات (والدین کے PIN کے بغیر)۔",
+    tr: "Cihaz değiştirmek için şifrelenmemiş bir yedek dosyası (.json): ad ve enstrümanlar, alıştırma ilerlemesi, sınav geçmişi, dönüm noktaları, kayıtlı alıştırma istatistikleri, özel miksler, özel temalar, hatırlatıcılar ve görünüm (ebeveyn PIN’i hariç).",
+    ar: "ملف نسخ احتياطي غير مشفّر (.json) للانتقال إلى جهاز آخر: الاسم والآلات، وتقدم التمارين، وسجل الاختبارات، والإنجازات، وأي إحصاءات تمرين محفوظة، والتوليفات الخاصة، والسمات المخصّصة، والتذكيرات، وإعدادات العرض (من دون رمز PIN للوالدين)."
   },
   "space.privacyInfoTransferTitle": {
     de: "Gerätewechsel & Wiederherstellen",
@@ -4433,16 +4433,16 @@ registerColocatedStatic({
     ar: "الانتقال إلى جهاز جديد والاستعادة"
   },
   "space.privacyInfoTransferBody": {
-    de: "Öffne Lauscher auf dem neuen Gerät und tippe auf „Profil laden“ – dein gesamter Stand ist sofort wieder da. Die Datei lässt sich bequem direkt über „Teilen“ übertragen.",
-    en: "Open Lauscher on your new device and tap “Load Profile” — your entire progress is right back. You can easily transfer the file directly via “Share”.",
-    fr: "Ouvre Lauscher sur le nouvel appareil et touche « Charger le profil » : toute ta progression revient aussitôt. Tu peux transférer le fichier directement via « Partager ».",
-    es: "Abre Lauscher en el nuevo dispositivo y toca «Cargar perfil»: todo tu progreso vuelve al instante. Puedes enviar el archivo cómodamente con «Compartir».",
-    it: "Apri Lauscher sul nuovo dispositivo e tocca «Carica profilo»: tutti i tuoi progressi tornano subito. Puoi trasferire il file comodamente tramite «Condividi».",
-    pl: "Otwórz Lauscher na nowym urządzeniu i wybierz „Wczytaj profil” — cały Twój postęp od razu wróci. Plik łatwo prześlesz bezpośrednio przez „Udostępnij”.",
-    uk: "Відкрий Lauscher на новому пристрої й натисни «Завантажити профіль» — увесь твій прогрес одразу повернеться. Файл зручно передати напряму через «Поширити».",
-    ur: "نئی ڈیوائس پر Lauscher کھولیں اور „پروفائل لوڈ کریں“ پر ٹیپ کریں — آپ کی تمام پیش رفت فوراً واپس آ جائے گی۔ فائل کو „شیئر کریں“ کے ذریعے آسانی سے منتقل کیا جا سکتا ہے۔",
-    tr: "Yeni cihazında Lauscher’ı aç ve „Profil Yükle“ye dokun — tüm ilerlemen anında geri gelir. Dosyayı „Paylaş“ üzerinden doğrudan kolayca aktarabilirsin.",
-    ar: "افتح Lauscher على جهازك الجديد واضغط على «استعادة ملف» — فيعود كامل تقدمك فورًا. يمكنك نقل الملف بسهولة مباشرة عبر «مشاركة»."
+    de: "Öffne Lauscher auf dem neuen Gerät und tippe auf „Profil laden“ – dein Profil und Lernstand sind sofort wieder da. Die Übungsstatistik bleibt dort ausgeschaltet, bis du sie einschaltest. Die Datei lässt sich direkt über „Teilen“ übertragen.",
+    en: "Open Lauscher on your new device and tap “Load Profile” — your profile and learning progress are right back. Practice statistics stay turned off there until you turn them on. You can transfer the file directly via “Share”.",
+    fr: "Ouvre Lauscher sur le nouvel appareil et touche « Charger le profil » : ton profil et ta progression reviennent aussitôt. Les statistiques d’entraînement y restent désactivées jusqu’à ce que tu les actives. Tu peux transférer le fichier directement via « Partager ».",
+    es: "Abre Lauscher en el nuevo dispositivo y toca «Cargar perfil»: tu perfil y tu progreso de aprendizaje vuelven al instante. Las estadísticas de práctica permanecen desactivadas allí hasta que las actives. Puedes enviar el archivo directamente con «Compartir».",
+    it: "Apri Lauscher sul nuovo dispositivo e tocca «Carica profilo»: il tuo profilo e i tuoi progressi tornano subito. Le statistiche di esercizio restano disattivate finché non le attivi. Puoi trasferire il file direttamente tramite «Condividi».",
+    pl: "Otwórz Lauscher na nowym urządzeniu i wybierz „Wczytaj profil” — Twój profil i postępy w nauce od razu wrócą. Statystyki ćwiczeń pozostaną tam wyłączone, dopóki ich nie włączysz. Plik możesz przesłać bezpośrednio przez „Udostępnij”.",
+    uk: "Відкрий Lauscher на новому пристрої й натисни «Завантажити профіль» — твій профіль і навчальний прогрес одразу повернуться. Статистика занять залишиться там вимкненою, доки ти її не ввімкнеш. Файл можна передати напряму через «Поширити».",
+    ur: "نئی ڈیوائس پر Lauscher کھولیں اور „پروفائل لوڈ کریں“ پر ٹیپ کریں — آپ کا پروفائل اور سیکھنے کی پیش رفت فوراً واپس آ جائے گی۔ وہاں مشق کے اعداد و شمار اس وقت تک آف رہیں گے جب تک آپ انہیں آن نہ کریں۔ آپ فائل کو „شیئر کریں“ کے ذریعے براہِ راست منتقل کر سکتے ہیں۔",
+    tr: "Yeni cihazında Lauscher’ı aç ve „Profil Yükle“ye dokun — profilin ve öğrenme ilerlemen anında geri gelir. Alıştırma istatistikleri sen açana kadar orada kapalı kalır. Dosyayı „Paylaş“ üzerinden doğrudan aktarabilirsin.",
+    ar: "افتح Lauscher على جهازك الجديد واضغط على «استعادة ملف» — فيعود ملفك الشخصي وتقدمك في التعلم فورًا. وتبقى إحصاءات التمرين متوقفة هناك حتى تقوم بتفعيلها. يمكنك نقل الملف مباشرة عبر «مشاركة»."
   },
   "space.privacyInfoTipTitle": {
     de: "Wann sich eine Sicherung lohnt",
@@ -10399,70 +10399,206 @@ registerColocatedStatic({
   },
   "welcome.statsTitle": {
     de: "Deine Übungsstatistik",
-    en: "Your practice statistics"
+    en: "Your practice statistics",
+    fr: "Tes statistiques d’entraînement",
+    es: "Tus estadísticas de práctica",
+    it: "Le tue statistiche di esercizio",
+    pl: "Twoje statystyki ćwiczeń",
+    uk: "Твоя статистика занять",
+    ur: "آپ کی مشق کے اعداد و شمار",
+    tr: "Alıştırma istatistiklerin",
+    ar: "إحصاءات التمرين"
   },
   "welcome.statsSub": {
     de: "Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.",
-    en: "Would you like to see on which days and for how long you practised? Lauscher can save your practice statistics on this device for that."
+    en: "Would you like to see on which days and for how long you practised? Lauscher can save your practice statistics on this device for that.",
+    fr: "Veux-tu voir quels jours et combien de temps tu t’es entraîné ? Lauscher peut enregistrer tes statistiques d’entraînement sur cet appareil pour cela.",
+    es: "¿Te gustaría ver qué días y cuánto tiempo has practicado? Para ello, Lauscher puede guardar tus estadísticas de práctica en este dispositivo.",
+    it: "Vuoi vedere in quali giorni e per quanto tempo ti sei esercitato? Per questo Lauscher può salvare le tue statistiche di esercizio su questo dispositivo.",
+    pl: "Chcesz widzieć, w jakie dni i jak długo ćwiczyłeś? W tym celu Lauscher może zapisywać Twoje statystyki ćwiczeń na tym urządzeniu.",
+    uk: "Хочеш бачити, в які дні й скільки часу ти займався? Для цього Lauscher може зберігати статистику твоїх занять на цьому пристрої.",
+    ur: "کیا آپ دیکھنا چاہتے ہیں کہ آپ نے کن دنوں اور کتنی دیر مشق کی؟ اس کے لیے Lauscher اس ڈیوائس پر آپ کی مشق کے اعداد و شمار محفوظ کر سکتا ہے۔",
+    tr: "Hangi günlerde ve ne kadar süre alıştırma yaptığını görmek ister misin? Lauscher bunun için alıştırma istatistiklerini bu cihazda kaydedebilir.",
+    ar: "هل تريد معرفة الأيام التي تمرّنت فيها والمدة؟ يمكن لـ Lauscher حفظ إحصاءات التمرين على هذا الجهاز لهذا الغرض."
   },
   "welcome.statsOptOff": {
     de: "Ohne Statistik",
-    en: "Without statistics"
+    en: "Without statistics",
+    fr: "Sans statistiques",
+    es: "Sin estadísticas",
+    it: "Senza statistiche",
+    pl: "Bez statystyk",
+    uk: "Без статистики",
+    ur: "اعداد و شمار کے بغیر",
+    tr: "İstatistiksiz",
+    ar: "من دون إحصاءات"
   },
   "welcome.statsOptOn": {
     de: "Mit Statistik",
-    en: "With statistics"
+    en: "With statistics",
+    fr: "Avec statistiques",
+    es: "Con estadísticas",
+    it: "Con statistiche",
+    pl: "Ze statystykami",
+    uk: "Зі статистикою",
+    ur: "اعداد و شمار کے ساتھ",
+    tr: "İstatistikli",
+    ar: "مع الإحصاءات"
   },
   "welcome.statsNote": {
     de: "Dein Lernfortschritt bleibt auch ohne diese Statistik erhalten. Du kannst deine Entscheidung jederzeit in den Einstellungen ändern.",
-    en: "Your learning progress is kept without these statistics too. You can change your decision in the settings at any time."
+    en: "Your learning progress is kept without these statistics too. You can change your decision in the settings at any time.",
+    fr: "Ta progression est conservée même sans ces statistiques. Tu peux modifier ta décision à tout moment dans les réglages.",
+    es: "Tu progreso de aprendizaje se conserva también sin estas estadísticas. Puedes cambiar tu decisión en cualquier momento en los ajustes.",
+    it: "I tuoi progressi di apprendimento restano salvati anche senza queste statistiche. Puoi cambiare decisione in qualsiasi momento nelle impostazioni.",
+    pl: "Twoje postępy w nauce pozostają zachowane także bez tych statystyk. Możesz zmienić decyzję w każdej chwili w ustawieniach.",
+    uk: "Твій навчальний прогрес зберігається і без цієї статистики. Ти можеш змінити рішення будь-коли в налаштуваннях.",
+    ur: "ان اعداد و شمار کے بغیر بھی آپ کی سیکھنے کی پیش رفت محفوظ رہتی ہے۔ آپ ترتیبات میں کسی بھی وقت اپنا فیصلہ بدل سکتے ہیں۔",
+    tr: "Öğrenme ilerlemen bu istatistikler olmadan da korunur. Kararını istediğin zaman ayarlardan değiştirebilirsin.",
+    ar: "يبقى تقدمك في التعلم محفوظًا حتى من دون هذه الإحصاءات. يمكنك تغيير قرارك في الإعدادات في أي وقت."
   },
   "home.statsNoticeTitle": {
     de: "Übungsstatistik: Du entscheidest",
-    en: "Practice statistics: you decide"
+    en: "Practice statistics: you decide",
+    fr: "Statistiques d’entraînement : c’est toi qui choisis",
+    es: "Estadísticas de práctica: tú decides",
+    it: "Statistiche di esercizio: decidi tu",
+    pl: "Statystyki ćwiczeń: Ty decydujesz",
+    uk: "Статистика занять: вирішуєш ти",
+    ur: "مشق کے اعداد و شمار: فیصلہ آپ کا ہے",
+    tr: "Alıştırma istatistikleri: Karar senin",
+    ar: "إحصاءات التمرين: القرار لك"
   },
   "home.statsNoticeText": {
     de: "Lauscher speichert Übungstage und Übezeit nur noch, wenn du das möchtest. Zurzeit ist die Übungsstatistik ausgeschaltet. Dein Lernfortschritt bleibt in jedem Fall erhalten, und du kannst deine Wahl jederzeit in den Einstellungen ändern.",
-    en: "Lauscher now saves practice days and practice time only if you want it to. Practice statistics are currently turned off. Your learning progress is kept either way, and you can change your choice in the settings at any time."
+    en: "Lauscher now saves practice days and practice time only if you want it to. Practice statistics are currently turned off. Your learning progress is kept either way, and you can change your choice in the settings at any time.",
+    fr: "Lauscher n’enregistre désormais les jours et le temps d’entraînement que si tu le souhaites. Les statistiques d’entraînement sont actuellement désactivées. Ta progression reste conservée dans tous les cas, et tu peux changer d’avis à tout moment dans les réglages.",
+    es: "Lauscher ahora guarda los días y el tiempo de práctica solo si tú quieres. Las estadísticas de práctica están desactivadas en este momento. Tu progreso de aprendizaje se conserva en cualquier caso y puedes cambiar tu elección en cualquier momento en los ajustes.",
+    it: "Lauscher ora salva i giorni e il tempo di pratica solo se lo desideri. Le statistiche di esercizio sono attualmente disattivate. I tuoi progressi di apprendimento restano comunque salvati e puoi cambiare scelta in qualsiasi momento nelle impostazioni.",
+    pl: "Lauscher zapisuje teraz dni i czas ćwiczeń tylko wtedy, gdy tego chcesz. Statystyki ćwiczeń są obecnie wyłączone. Twoje postępy w nauce pozostają zachowane w każdym przypadku, a wybór możesz zmienić w każdej chwili w ustawieniach.",
+    uk: "Lauscher тепер зберігає дні та час занять лише за твоїм бажанням. Зараз статистика занять вимкнена. Твій навчальний прогрес у будь-якому разі зберігається, а вибір можна змінити будь-коли в налаштуваннях.",
+    ur: "Lauscher اب مشق کے دن اور وقت صرف آپ کی مرضی سے محفوظ کرتا ہے۔ اس وقت مشق کے اعداد و شمار آف ہیں۔ آپ کی سیکھنے کی پیش رفت ہر حال میں محفوظ رہے گی، اور آپ ترتیبات میں کسی بھی وقت اپنا فیصلہ بدل سکتے ہیں۔",
+    tr: "Lauscher artık alıştırma günlerini ve süresini yalnızca sen istersen kaydeder. Alıştırma istatistikleri şu anda kapalı. Öğrenme ilerlemen her durumda korunur ve seçimini istediğin zaman ayarlardan değiştirebilirsin.",
+    ar: "يحفظ Lauscher الآن أيام التمرين ووقته فقط إذا رغبت في ذلك. إحصاءات التمرين متوقفة حاليًا. يبقى تقدمك في التعلم محفوظًا في كل الأحوال، ويمكنك تغيير اختيارك في الإعدادات في أي وقت."
   },
   "home.statsNoticeKept": {
     de: "Deine bisherige Statistik bleibt gespeichert, bis du sie in den Einstellungen löschst.",
-    en: "Your earlier statistics stay saved until you delete them in the settings."
+    en: "Your earlier statistics stay saved until you delete them in the settings.",
+    fr: "Tes anciennes statistiques restent enregistrées jusqu’à ce que tu les supprimes dans les réglages.",
+    es: "Tus estadísticas anteriores siguen guardadas hasta que las elimines en los ajustes.",
+    it: "Le statistiche precedenti restano salvate finché non le elimini nelle impostazioni.",
+    pl: "Twoje dotychczasowe statystyki pozostają zapisane, dopóki nie usuniesz ich w ustawieniach.",
+    uk: "Твоя попередня статистика залишається збереженою, доки ти не видалиш її в налаштуваннях.",
+    ur: "آپ کے پرانے اعداد و شمار اس وقت تک محفوظ رہیں گے جب تک آپ انہیں ترتیبات میں حذف نہ کریں۔",
+    tr: "Önceki istatistiklerin, ayarlardan silene kadar kayıtlı kalır.",
+    ar: "تبقى إحصاءاتك السابقة محفوظة حتى تحذفها من الإعدادات."
   },
   "home.statsNoticeOff": {
     de: "Ausgeschaltet lassen",
-    en: "Keep turned off"
+    en: "Keep turned off",
+    fr: "Laisser désactivé",
+    es: "Dejar desactivado",
+    it: "Lascia disattivato",
+    pl: "Zostaw wyłączone",
+    uk: "Залишити вимкненою",
+    ur: "آف رہنے دیں",
+    tr: "Kapalı bırak",
+    ar: "إبقاء الإيقاف"
   },
   "home.statsNoticeOn": {
     de: "Einschalten",
-    en: "Turn on"
+    en: "Turn on",
+    fr: "Activer",
+    es: "Activar",
+    it: "Attiva",
+    pl: "Włącz",
+    uk: "Увімкнути",
+    ur: "آن کریں",
+    tr: "Aç",
+    ar: "تفعيل"
   },
   "space.statsOffTitle": {
     de: "Übungsstatistik ist ausgeschaltet",
-    en: "Practice statistics are turned off"
+    en: "Practice statistics are turned off",
+    fr: "Les statistiques d’entraînement sont désactivées",
+    es: "Las estadísticas de práctica están desactivadas",
+    it: "Le statistiche di esercizio sono disattivate",
+    pl: "Statystyki ćwiczeń są wyłączone",
+    uk: "Статистику занять вимкнено",
+    ur: "مشق کے اعداد و شمار آف ہیں",
+    tr: "Alıştırma istatistikleri kapalı",
+    ar: "إحصاءات التمرين متوقفة"
   },
   "space.statsOffSub": {
     de: "Dein Lernfortschritt wird trotzdem gespeichert. Ändern kannst du das in den Einstellungen.",
-    en: "Your learning progress is still saved. You can change this in the settings."
+    en: "Your learning progress is still saved. You can change this in the settings.",
+    fr: "Ta progression reste tout de même enregistrée. Tu peux modifier ce choix dans les réglages.",
+    es: "Tu progreso de aprendizaje se sigue guardando. Puedes cambiarlo en los ajustes.",
+    it: "I tuoi progressi di apprendimento vengono comunque salvati. Puoi cambiarlo nelle impostazioni.",
+    pl: "Twoje postępy w nauce są nadal zapisywane. Możesz to zmienić w ustawieniach.",
+    uk: "Твій навчальний прогрес усе одно зберігається. Це можна змінити в налаштуваннях.",
+    ur: "آپ کی سیکھنے کی پیش رفت پھر بھی محفوظ رہے گی۔ آپ اسے ترتیبات میں بدل سکتے ہیں۔",
+    tr: "Öğrenme ilerlemen yine de kaydedilir. Bunu ayarlardan değiştirebilirsin.",
+    ar: "يستمر حفظ تقدمك في التعلم. يمكنك تغيير ذلك من الإعدادات."
   },
   "settings.practiceStats": {
     de: "Übungsstatistik speichern",
-    en: "Save practice statistics"
+    en: "Save practice statistics",
+    fr: "Enregistrer les statistiques d’entraînement",
+    es: "Guardar estadísticas de práctica",
+    it: "Salva statistiche di esercizio",
+    pl: "Zapisuj statystyki ćwiczeń",
+    uk: "Зберігати статистику занять",
+    ur: "مشق کے اعداد و شمار محفوظ کریں",
+    tr: "Alıştırma istatistiklerini kaydet",
+    ar: "حفظ إحصاءات التمرين"
   },
   "settings.practiceStatsDelete": {
     de: "Bisherige Statistik löschen",
-    en: "Delete saved statistics"
+    en: "Delete saved statistics",
+    fr: "Supprimer les statistiques enregistrées",
+    es: "Eliminar estadísticas guardadas",
+    it: "Elimina statistiche salvate",
+    pl: "Usuń zapisane statystyki",
+    uk: "Видалити збережену статистику",
+    ur: "محفوظ اعداد و شمار حذف کریں",
+    tr: "Kayıtlı istatistikleri sil",
+    ar: "حذف الإحصاءات المحفوظة"
   },
   "settings.practiceStatsDeleteSub": {
     de: "Lernfortschritt, Prüfungen und Meilensteine bleiben erhalten.",
-    en: "Learning progress, exams and milestones are kept."
+    en: "Learning progress, exams and milestones are kept.",
+    fr: "Ta progression, tes examens et tes jalons sont conservés.",
+    es: "El progreso de aprendizaje, los exámenes y los logros se conservan.",
+    it: "Progressi di apprendimento, esami e traguardi restano salvati.",
+    pl: "Postępy w nauce, egzaminy i kamienie milowe pozostają zachowane.",
+    uk: "Навчальний прогрес, іспити та досягнення залишаються збереженими.",
+    ur: "سیکھنے کی پیش رفت، امتحانات اور سنگِ میل محفوظ رہیں گے۔",
+    tr: "Öğrenme ilerlemesi, sınavlar ve dönüm noktaları korunur.",
+    ar: "يبقى تقدم التعلم والاختبارات والإنجازات محفوظة."
   },
   "profileImport.statsLabel": {
     de: "Übungsstatistik mit laden",
-    en: "Load practice statistics too"
+    en: "Load practice statistics too",
+    fr: "Charger aussi les statistiques d’entraînement",
+    es: "Cargar también las estadísticas de práctica",
+    it: "Carica anche le statistiche di esercizio",
+    pl: "Wczytaj też statystyki ćwiczeń",
+    uk: "Завантажити також статистику занять",
+    ur: "مشق کے اعداد و شمار بھی لوڈ کریں",
+    tr: "Alıştırma istatistiklerini de yükle",
+    ar: "تحميل إحصاءات التمرين أيضًا"
   },
   "profileImport.statsHint": {
     de: "Die Sicherung enthält Übungstage und Übezeiten. Mit dem Schalter lädst du sie mit. Neue Übungstage speichert Lauscher trotzdem erst, wenn du die Statistik in den Einstellungen einschaltest.",
-    en: "The backup contains practice days and practice times. The switch loads them too. Lauscher still saves new practice days only once you turn on the statistics in the settings."
+    en: "The backup contains practice days and practice times. The switch loads them too. Lauscher still saves new practice days only once you turn on the statistics in the settings.",
+    fr: "La sauvegarde contient des jours et des durées d’entraînement. Active l’interrupteur pour les charger aussi. Lauscher n’enregistrera de nouveaux jours qu’une fois les statistiques activées dans les réglages.",
+    es: "La copia de seguridad contiene días y tiempos de práctica. Con este interruptor también los cargarás. Aun así, Lauscher solo guardará nuevos días cuando actives las estadísticas en los ajustes.",
+    it: "Il backup contiene giorni e tempi di pratica. Con l’interruttore li carichi insieme al profilo. Lauscher salverà comunque nuovi giorni solo quando attiverai le statistiche nelle impostazioni.",
+    pl: "Kopia zapasowa zawiera dni i czasy ćwiczeń. Tym przełącznikiem wczytasz je również. Mimo to Lauscher zapisze nowe dni dopiero po włączeniu statystyk w ustawieniach.",
+    uk: "Резервна копія містить дні та час занять. Цим перемикачем їх також можна завантажити. Попри це, нові дні Lauscher зберігатиме лише після ввімкнення статистики в налаштуваннях.",
+    ur: "بیک اپ میں مشق کے دن اور اوقات شامل ہیں۔ اس سوئچ سے آپ انہیں بھی لوڈ کر سکتے ہیں۔ اس کے باوجود Lauscher نئے دن صرف تب محفوظ کرے گا جب آپ ترتیبات میں اعداد و شمار آن کریں گے۔",
+    tr: "Yedek, alıştırma günlerini ve sürelerini içerir. Bu anahtarla onları da yüklersin. Yine de Lauscher yeni alıştırma günlerini ancak ayarlardan istatistikleri açtığında kaydeder.",
+    ar: "تتضمن النسخة الاحتياطية أيام التمرين وأوقاته. يتيح لك هذا المفتاح تحميلها أيضًا. ومع ذلك، لن يحفظ Lauscher أيام تمرين جديدة إلا بعد تفعيل الإحصاءات في الإعدادات."
   }
 });

@@ -80,6 +80,29 @@ function setPracticeStatsEnabled(enabled) {
   return isPracticeStatsEnabled();
 }
 
+/** Einschalten bei aktiver Eltern-PIN im Entdecker-Modus absichern; Ausschalten bleibt jederzeit ohne PIN möglich. */
+function requestPracticeStatsEnabled(enabled, options = {}) {
+  const want = Boolean(enabled);
+  const apply = () => {
+    const isOn = setPracticeStatsEnabled(want);
+    if (typeof options.onAfterChange === "function") options.onAfterChange(isOn);
+    return isOn;
+  };
+  if (want && !isPracticeStatsEnabled()
+    && typeof isExplorerPinLockActive === "function" && isExplorerPinLockActive()
+    && typeof requestExplorerPinProtectedAction === "function") {
+    requestExplorerPinProtectedAction(apply, {
+      description: tr(
+        "Gib die Eltern-PIN ein, um die Übungsstatistik einzuschalten.",
+        "Enter the parent PIN to turn on practice statistics."
+      ),
+      returnModal: options.returnModal !== undefined ? options.returnModal : null
+    });
+    return isPracticeStatsEnabled();
+  }
+  return apply();
+}
+
 // ---------- Daten ----------
 /** Zähler um eins erhöhen, höchstens bis zum Ziel. Ältere, höhere Stände bleiben stehen. */
 function countUpToGoal(value, goal) {
@@ -186,12 +209,15 @@ function getPracticeStatsStatusText() {
     return tr("Lauscher merkt sich Übungstage, Übezeit und gelöste Aufgaben auf diesem Gerät. Auch Profil- und Geräte-Sicherungen können sie enthalten.",
       "Lauscher remembers practice days, practice time and solved tasks on this device. Profile and device backups may contain them too.");
   }
+  const pinNote = typeof isExplorerPinLockActive === "function" && isExplorerPinLockActive()
+    ? ` ${tr("Zum Einschalten ist die Eltern-PIN nötig.", "The parent PIN is required to turn it on.")}`
+    : "";
   if (hasStoredPracticeStats()) {
     return tr("Ausgeschaltet. Neue Übungstage kommen nicht dazu, das Wochenziel pausiert. Deine bisherige Statistik ist noch da. Du kannst sie behalten oder löschen.",
-      "Turned off. No new practice days are added and the weekly goal is paused. Your earlier statistics are still here. You can keep or delete them.");
+      "Turned off. No new practice days are added and the weekly goal is paused. Your earlier statistics are still here. You can keep or delete them.") + pinNote;
   }
   return tr("Ausgeschaltet. Es fehlen nur Übe-Kalender, Wochenziel und die Meilensteine für Übungstage, Übezeit und Aufgabenzahl. Dein Lernfortschritt wird trotzdem gespeichert.",
-    "Turned off. Only the practice calendar, the weekly goal and the milestones for practice days, practice time and number of tasks are missing. Your learning progress is still saved.");
+    "Turned off. Only the practice calendar, the weekly goal and the milestones for practice days, practice time and number of tasks are missing. Your learning progress is still saved.") + pinNote;
 }
 
 function renderPracticeStatsSettings() {
@@ -231,12 +257,17 @@ function renderPracticeStatsNotice() {
 }
 
 function answerPracticeStatsNotice(enabled) {
-  const isOn = setPracticeStatsEnabled(enabled);
-  document.getElementById("homePracticeStatsNotice")?.classList.add("hidden");
-  if (isOn !== enabled) return;
-  showAppToast(isOn
-    ? tr("Übungsstatistik eingeschaltet.", "Practice statistics turned on.")
-    : tr("Übungsstatistik bleibt ausgeschaltet.", "Practice statistics stay turned off."), "success");
+  const want = Boolean(enabled);
+  requestPracticeStatsEnabled(want, {
+    returnModal: null,
+    onAfterChange(isOn) {
+      document.getElementById("homePracticeStatsNotice")?.classList.add("hidden");
+      if (isOn !== want) return;
+      showAppToast(isOn
+        ? tr("Übungsstatistik eingeschaltet.", "Practice statistics turned on.")
+        : tr("Übungsstatistik bleibt ausgeschaltet.", "Practice statistics stay turned off."), "success");
+    }
+  });
 }
 
 function openPracticeStatsSettings() {
@@ -250,14 +281,16 @@ function openPracticeStatsSettings() {
 
 function initPracticeStats() {
   document.getElementById("practiceStatsSwitch")?.addEventListener("click", () => {
-    setPracticeStatsEnabled(!isPracticeStatsEnabled());
+    requestPracticeStatsEnabled(!isPracticeStatsEnabled(), { returnModal: "settings" });
   });
   document.getElementById("practiceStatsDeleteBtn")?.addEventListener("click", () => {
     // Der Knopf verschwindet mit den Daten, der Fokus bleibt in der Nähe
     if (deletePracticeStats()) document.getElementById("practiceStatsSwitch")?.focus({ preventScroll: true });
   });
   document.querySelectorAll("[data-welcome-stats]").forEach(btn => {
-    btn.addEventListener("click", () => setPracticeStatsEnabled(btn.dataset.welcomeStats === "on"));
+    btn.addEventListener("click", () => {
+      requestPracticeStatsEnabled(btn.dataset.welcomeStats === "on", { returnModal: null });
+    });
   });
   document.querySelectorAll("[data-stats-notice]").forEach(btn => {
     btn.addEventListener("click", () => answerPracticeStatsNotice(btn.dataset.statsNotice === "on"));
