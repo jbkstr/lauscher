@@ -3022,6 +3022,10 @@ html.is-pinch-zoomed .view-container {
     flex-basis: 34px;
   }
 
+  .app-brand {
+    min-height: 34px;
+  }
+
   .bottom-nav {
     margin-top: 0.22rem;
     padding: 0.2rem 0.45rem;
