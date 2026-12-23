@@ -49,4 +49,5 @@ Die Link-Reihenfolge in `index.html` bestimmt die Kaskade von `css/tokens-themes
 - [Icons](ui-icons.md), [Themes und Schriften](ui-themes.md), [Bedienelemente und Maße](ui-components.md)
 - [Navigation und Startseite](ui-navigation.md), [Konto und Einstellungen](ui-account.md)
 - [Kategorien, Lernpfade, Wissen, Werkzeuge, Prüfungen](ui-views.md)
+- [A11y-Prüfung](testing.md#a11y-prüfung) für jedes neue oder geänderte Bedienelement, bevor es als fertig gilt
 - [Browserprüfungen](testing.md#browser-smoke-tests), [Textlayout](ui-testing.md)

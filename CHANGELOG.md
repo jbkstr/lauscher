@@ -47,6 +47,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - After an answer in the "Play Scales & Modes" exam, the keyboard now shows the whole scale in green and every key outside the scale in red. Before, wrong keys were only named in the text next to it.
 - In Stereo Image, the answer buttons are readable on phones in landscape: "L 100" and "R 100" fit their buttons, ✓ and ✗ no longer cover the text, and captions such as "Hard Right" wrap onto a second line instead of being cut off.
 - Screen readers now announce the red, green, blue and opacity controls in the editor for custom themes in the language of the app instead of always in German. The same goes for the sound test buttons in the settings and the "Close" buttons of the exercise introduction and the "About" window.
+- The cards for the reference sound in the exercises on modes, intonation, intervals over a root pad and EQ boosts can now be played from the keyboard and are announced as buttons.
+- In Hear Voices, Soundstage & Panorama and the MIDI exercises, the keyboard focus no longer gets lost after an answer or after choosing an instrument.
+- Screen readers now hear which answer was right or wrong in Hear Voices and Jazz Phrases, which position is selected in Soundstage & Panorama, and the full chord names on the fretboard and in the Piano Guide. The "Why?" comparison after a wrong answer keeps its name on very small screens.
+- "Listen Only" no longer appears briefly in Hear Voices and Two-Voice Dictation, which do not support it.
+- The question mark on the stage of Soundstage & Panorama and the main button of the Analog Studio theme are easier to read.
 
 ## 0.59.0-beta (Build 78) – 2026-12-22
 

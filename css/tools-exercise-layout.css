@@ -2310,9 +2310,17 @@
   gap: 0.24rem;
 }
 #viewExercise.fit-3.fit-4 .feedback-text,
-#viewExercise.fit-3.fit-4 .feedback-pair-kicker,
 #viewExercise.fit-3.fit-4 .feedback-pair-name {
   display: none;
+}
+/* Nur optisch weg: „Gesucht“ bleibt der Name des Knopfs, auf dem sonst nur „?“ steht */
+#viewExercise.fit-3.fit-4 .feedback-pair-kicker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 #viewExercise.fit-3.fit-4 .feedback-pair {
   flex: 1 1 auto;
@@ -2359,8 +2367,8 @@
 .melody-staff-svg {
   max-height: 128px;
 }
+.melody-staff-note[role="button"] { cursor: pointer; }
 .melody-staff-note {
-  cursor: pointer;
   transition: color 0.18s ease, opacity 0.18s ease;
 }
 .melody-staff-note.is-pending {

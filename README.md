@@ -143,7 +143,7 @@ python3 scripts/check-project.py --strict # fail on any translation/knowledge ga
 python3 scripts/check-project.py --no-tests # fast check for CSS/text-only edits
 ```
 
-**Browser smoke tests (local):** `scripts/browser-smoke.js` checks fixed-height non-scrolling exercise layouts across mobile & landscape viewports; `scripts/text-layout-smoke.js` checks visible text across all views and languages for clipping, overflow and untranslated strings.
+**Browser smoke tests (local):** `scripts/browser-smoke.js` checks fixed-height non-scrolling exercise layouts across mobile & landscape viewports; `scripts/text-layout-smoke.js` checks visible text across all views and languages for clipping, overflow and untranslated strings. `python3 scripts/browser-check.py --a11y` measures names, states, keyboard access, focus, announcements, tap areas, contrast in every theme and reduced motion (`scripts/a11y-smoke.js`).
 
 **Single-file bundle:** `scripts/build-mobile-bundle.py` builds `lauscher-mobile.html`, a self-contained file with all CSS, JS, fonts and samples inline (not committed, because it contains the samples). `--check` tells you whether it is up to date.
 

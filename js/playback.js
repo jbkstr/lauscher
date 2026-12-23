@@ -1810,14 +1810,23 @@ function clearTransientExerciseWrongMarks() {
   state.wrongAnswerData = null;
 }
 
+// „Nur Hören“ braucht eine Aufgabe mit fertiger Antwort zum Vorspielen; geführte Abläufe haben ihren eigenen Takt
+const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases"]);
+
+function isListenOnlyUnavailable(ex = state.currentExercise) {
+  return Boolean(state.exam?.active || state.dailyRound?.active || state.practiceMix?.active
+    || ex?.isNotationEntry || ex?.isRhythmEntry || ex?.isMelodyDictation || ex?.isCadenceDictation
+    || LISTEN_ONLY_UNAVAILABLE_MODES.has(ex?.type) || isAuralMode(ex?.type) || isNotationSymbolsMode(ex?.type)
+    || isSingMatchMode(ex?.type) || isMidiPlayMode(ex?.type));
+}
+
 function syncListenOnlyUI() {
   const btn = document.getElementById("listenOnlyBtn");
   const lbl = document.getElementById("listenOnlyBtnLabel");
   const active = Boolean(state.listenOnly?.active);
-  const hideForMode = state.currentExercise?.isNotationEntry || state.currentExercise?.type === "voice-listening" || state.currentExercise?.type === "notation-two-voice" || state.currentExercise?.type === "cadence-dictation" || isAuralMode(state.currentExercise?.type) || state.currentExercise?.type === "jazz-progressions" || state.currentExercise?.type === "jazz-phrases" || Boolean(state.exam?.active) || Boolean(state.dailyRound?.active) || Boolean(state.practiceMix?.active) || isNotationSymbolsMode(state.currentExercise?.type) || isSingMatchMode(state.currentExercise?.type) || isMidiPlayMode(state.currentExercise?.type);
   if (syncNotationPaceVisibility() && typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(true);
   if (btn) {
-    btn.classList.toggle("hidden", hideForMode);
+    btn.classList.toggle("hidden", isListenOnlyUnavailable());
     btn.classList.toggle("btn-active", active);
     btn.setAttribute("aria-pressed", active ? "true" : "false");
     btn.title = active

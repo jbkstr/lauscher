@@ -60,7 +60,12 @@ BUILD_SCRIPT_CHECKS = {
     "scripts/check_identifiers.py": "python3 scripts/check-project.py --no-tests",
     "scripts/text-layout-smoke.js": "runLauscherTextSmokeSelfTest() im Browser (muss ok: true liefern)",
     "scripts/browser-smoke.js": "runLauscherSmoke({ modes: […] }) mit 1–2 Modi im Browser",
+    "scripts/a11y-smoke.js": "python3 scripts/browser-check.py --a11y --self-test",
 }
+A11Y_HINT = (
+    "Neue oder geänderte Bedienelemente: python3 scripts/browser-check.py --a11y --mode MODUS oder --screen ANSICHT,"
+    " Ergebnis in den Abschlussbericht"
+)
 
 
 def git(*args):
@@ -259,6 +264,8 @@ def main():
             steps.append("Browser: python3 scripts/browser-check.py " + target)
         elif js_logic:
             steps.append("Browser: betroffene Ansicht öffnen, Konsole fehlerfrei (Mobilbreite, dunkles Theme, RTL je nach Änderung)")
+        if css_changed or js_logic:
+            steps.append(A11Y_HINT)
 
     for s in dict.fromkeys(steps):
         print(f"    {s}")

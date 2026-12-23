@@ -208,6 +208,10 @@ function fitExerciseLayout(reset = true) {
   // Schwebende Einstellungs-Popovers & Tutorial-Karte für die synchrone Messung ausblenden, damit sie
   // view.scrollHeight selbst auf sehr kleinen Bildschirmen nie verfälschen (kein Paint dazwischen).
   openFloatingPopovers.forEach(pop => { pop.style.display = "none"; });
+  // Auch die Tipp-Blase zählt nicht mit: Ihre unsichtbare Tippfläche ragt aus flachen Karten heraus. „fixed“ statt „none“,
+  // sonst begänne ihre Einblendung nach jeder Messung von vorn.
+  const hintBubbles = Array.from(card?.querySelectorAll(".modes-root-hint-bubble") || []);
+  hintBubbles.forEach(bubble => { bubble.style.position = "fixed"; });
 
   try {
     const stageWrap = view.querySelector(".stage-wrapper");
@@ -286,6 +290,7 @@ function fitExerciseLayout(reset = true) {
     lastExerciseFitViewSize = getExerciseFitViewSize();
   } finally {
     openFloatingPopovers.forEach(pop => { pop.style.display = ""; });
+    hintBubbles.forEach(bubble => { bubble.style.position = ""; });
     positionOpenModulePopovers();
   }
 }

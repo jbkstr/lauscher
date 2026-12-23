@@ -2198,25 +2198,41 @@ function renderUI() {
       card.appendChild(mainText);
       card.appendChild(lbl);
 
+      let playCard = null;
       if (isProdEqNoise) {
-        card.addEventListener("click", () => {
+        playCard = () => {
           if (state.exam?.active && idx === 1 && !state.isPlaying) {
             triggerExamPlayAction();
             return;
           }
           triggerProdEqNoiseComparison(idx === 0);
-        });
+        };
       } else if (isModes && idx === 0) {
-        card.addEventListener("click", async () => {
+        playCard = async () => {
           await ensureAudioReady();
           audioEngine.playStep(ex.anchorNotes, 1.15, null, "cadence");
-        });
+        };
       } else if (isIntonation && idx === 0) {
-        card.addEventListener("click", () => playIntonationReference(ex));
+        playCard = () => playIntonationReference(ex);
       } else if (isDroneCard && idx === 0) {
-        card.addEventListener("click", async () => {
+        playCard = async () => {
           await ensureAudioReady();
           audioEngine.playInstrumentSample("strings", ex.padNotes, 1.85, 0, audioEngine.dronePadGainScale, { attackSec: 0.14, releaseSec: 0.85 });
+        };
+      }
+      if (playCard) {
+        card.setAttribute("role", "button");
+        // Auf flachen Bildschirmen fehlt die Überschrift, dann bliebe als Name nur „?“. Verweise zählen auch ausgeblendet
+        // und bleiben aktuell, wenn die Lösung den Text ersetzt.
+        const nameParts = [tag, mainText, lbl];
+        nameParts.forEach((el, i) => { el.id = `${card.id}_name${i}`; });
+        card.setAttribute("aria-labelledby", nameParts.map(el => el.id).join(" "));
+        card.setAttribute("tabindex", "0");
+        card.addEventListener("click", playCard);
+        card.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          if (!e.repeat) playCard();
         });
       }
 

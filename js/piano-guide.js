@@ -522,7 +522,7 @@ function renderPianoGuideQualityGrid(pg) {
   host.innerHTML = FB_CHORD_QUALITIES.map(q => {
     const active = q.id === pg.qualityId;
     const lbl = q.id === "maj" ? tr(q.btn, q.btnEn) : q.btn;
-    return `<button type="button" class="fb-quality-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-quality="${q.id}" title="${escapeHtml(getFretboardQualityLabel(q) || lbl)}">${escapeHtml(lbl)}</button>`;
+    return `<button type="button" class="fb-quality-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-quality="${q.id}" aria-label="${escapeHtml(nameWithVisibleText(lbl, getFretboardQualityLabel(q) || lbl))}" title="${escapeHtml(getFretboardQualityLabel(q) || lbl)}">${escapeHtml(lbl)}</button>`;
   }).join("");
 }
 

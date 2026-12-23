@@ -1211,7 +1211,10 @@ function renderVoiceListeningModulePanel(ex = state.currentExercise) {
 
 function renderVoiceListeningControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || ex.type !== VOICE_LISTENING_MODE_ID || !btnGrid) return;
-  resetExerciseButtonsGridClasses(btnGrid);
+  // Bis zur nächsten Aufgabe hält der Antwortbereich selbst den Fokus: Auf der nächsten Karte würde ein gehaltenes Enter
+  // gleich als Antwort zählen (wie in js/jazz-phrases.js)
+  resetExerciseButtonsGridClasses(btnGrid, { focusable: true });
+  const restoreFocus = rememberControlFocus(btnGrid, { fallback: ["#degreeButtonsGrid"] });
   btnGrid.classList.add("voice-listening-grid");
   btnGrid.innerHTML = "";
 
@@ -1228,7 +1231,7 @@ function renderVoiceListeningControls({ ex = state.currentExercise, btnGrid = do
     if (ex.isSolved || isWrong) btn.disabled = true;
 
     const ariaLabel = tf("Auswahl {letter}", "Choice {letter}", { letter: opt.letter });
-    btn.setAttribute("aria-label", ariaLabel);
+    btn.setAttribute("aria-label", formatEntryStatusLabel(ariaLabel, isWrong ? "wrong" : isRevealedCorrect ? "correct" : ""));
 
     const badge = document.createElement("span");
     badge.className = "vl-choice-badge";
@@ -1247,6 +1250,7 @@ function renderVoiceListeningControls({ ex = state.currentExercise, btnGrid = do
     });
     btnGrid.appendChild(btn);
   });
+  restoreFocus();
 }
 
 function renderVoiceListeningExercise({ ex = state.currentExercise } = {}) {

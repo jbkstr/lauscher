@@ -3930,8 +3930,8 @@
   }
 
   /* Tipp-Blase nutzt ::before bereits für den Pfeil → unsichtbare 44-px-Tippfläche über ::after.
-     Sie wächst fast nur nach unten: Höher verdeckt sie die Pille darüber, auf die sie zeigt, tiefer ragt sie aus
-     flachen Karten heraus und zählt bei der Höhenmessung mit. */
+     Sie wächst fast nur nach unten: Höher verdeckt sie die Pille darüber, auf die sie zeigt. Aus flachen Karten darf sie
+     unten herausragen, fitExerciseLayout() misst ohne sie. */
   .modes-root-hint-bubble::after {
     content: "";
     position: absolute;
@@ -4639,7 +4639,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.vl-inline-btn.is-active {
+.vl-inline-btn:is(.is-active, .is-primary) {
   border-color: var(--sage-strong);
   background: var(--sage);
   color: var(--sage-strong);
@@ -5799,6 +5799,10 @@
 }
 .jazz-positions .cd-pos-card.is-playing {
   outline: 2px solid var(--sage-strong);
+}
+/* Der Fokus bleibt auch auf der gerade klingenden Karte erkennbar */
+.jazz-positions .cd-pos-card.is-playing:focus-visible {
+  outline: 3px solid var(--raccoon-dark);
 }
 .jazz-positions .cd-pos-card.is-selected .cd-pos-num {
   text-decoration: underline;

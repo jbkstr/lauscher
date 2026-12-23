@@ -155,6 +155,7 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
         "native_changed": native_changed,
         "only_docs": only_docs,
         "markup_changed": "index.html" in files,
+        "a11y_hint": scope.A11Y_HINT if css_changed or js_logic else "",
     }
 
     steps: list[tuple[str, list[str], bool]] = []
@@ -268,6 +269,8 @@ def print_browser_hints(info: dict, *, synced: bool, base: str, explicit: bool) 
             hints.append("Textlayout: python3 scripts/browser-check.py --changed --base " + shlex.quote(base))
     elif info["js_logic"] and not info["layout_changed"]:
         hints.append("Betroffene Ansicht im Browser öffnen (Konsole fehlerfrei)")
+    if info["a11y_hint"]:
+        hints.append(info["a11y_hint"])
     if not synced and (info["web_changed"] or info["native_changed"]):
         hints.append("Native Sync am Paketende und vor Gerätetest/Release nach erfolgreichem Build: python3 scripts/finish.py --sync-only")
     for h in hints:

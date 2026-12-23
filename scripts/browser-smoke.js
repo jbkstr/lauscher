@@ -54,7 +54,10 @@
     // Angaben aus dem CSSOM des iframes entfernen und – wie app.js – :root.no-container-queries setzen
     emulateNoContainerQueries: false,
     // Profil-Einstellungen nur für diesen Lauf (z. B. Abstandshilfe); der Speicher wird danach ohnehin zurückgeschrieben
-    profilePatch: null
+    profilePatch: null,
+    // Zusätzliche Messung je Zustand („neu“, „falsch“, „richtig“): { attach(w), beforeAnswer(), measure(w, meta, renew) },
+    // siehe exerciseProbe in a11y-smoke.js
+    probe: null
   };
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -173,10 +176,13 @@
     // Wie fitExerciseLayout(): offene Pillen-Fenster („Sing mit!“ beim ersten Start) schweben und zählen nicht mit
     const popovers = card ? [...card.querySelectorAll(":scope > .module-inline-popover:not(.hidden)")] : [];
     popovers.forEach((pop) => { pop.style.display = "none"; });
+    const bubbles = card ? [...card.querySelectorAll(".modes-root-hint-bubble")] : [];
+    bubbles.forEach((bubble) => { bubble.style.position = "fixed"; }); // wie fitExerciseLayout()
     try {
       return measureVisible(w, { view, stageWrap, stageCard, card, dock });
     } finally {
       popovers.forEach((pop) => { pop.style.display = ""; });
+      bubbles.forEach((bubble) => { bubble.style.position = ""; });
     }
   }
 
@@ -213,6 +219,22 @@
     const fit = [...view.classList].filter((c) => /^fit-\d$/.test(c)).sort().pop() || "fit-0";
     return { stage: stageH, minStage, fit, problems };
   }
+
+  // Mit Kachel wie beim Tippen: Nur dann wird sie als richtig oder falsch markiert und angesagt. Singen, MIDI und Klopfen
+  // haben keine; dort wertet der Smoke nur für das Layout aus, auf einem Weg, den es in der App nicht gibt.
+  let answeredLikeUser = true;
+  function pressAnswer(w, key) {
+    const tile = [...w.document.querySelectorAll("#degreeButtonsGrid [data-choice]")]
+      // Übungen ohne Kacheln blenden den Bereich nur aus, darin stehen noch die der vorigen Aufgabe
+      .find((btn) => btn.dataset.choice === String(key) && btn.getClientRects().length);
+    answeredLikeUser = Boolean(tile);
+    w.handleAnswer(key, tile || null);
+  }
+
+  const answerWith = (answer, w) => {
+    answeredLikeUser = true;
+    return answer(w);
+  };
 
   function answerWrong(w) {
     const ex = w.__lauscherSmokeBridge.state?.currentExercise;
@@ -265,7 +287,7 @@
       if (!wrong) return false;
       const btn = w.document.querySelector(`#degreeButtonsGrid .vl-choice-btn[data-choice-key="${wrong.key}"]`);
       if (btn) btn.click();
-      else w.handleAnswer(wrong.key, null);
+      else pressAnswer(w, wrong.key);
       return true;
     }
     if (ex.isTwoVoiceDictation) {
@@ -296,7 +318,7 @@
     if (ex.type === "jazz-phrases") {
       if (ex.level === 1) {
         const wrongOpt = ex.options.find(o => !o.isCorrect);
-        if (wrongOpt) w.handleAnswer(wrongOpt.key, null);
+        if (wrongOpt) pressAnswer(w, wrongOpt.key);
         return true;
       }
       if (ex.level === 2) {
@@ -337,6 +359,15 @@
       w.finishCadenceDictation(ex, false);
       return true;
     }
+    if (ex.type === "prod-soundstage" && ex.level === 3) {
+      ex.sliderPct = ex.targetItem.pct > 0 ? -100 : 100;
+      w.handleSoundstageSliderSubmit();
+      return true;
+    }
+    if (ex.type === "prod-soundstage" && ex.level < 3) {
+      w.handleSoundstageZoneAnswer(ex.choices.find((k) => k !== ex.targetItem.key), null);
+      return true;
+    }
     if (!Array.isArray(ex.choices)) return false;
     if (ex.isNotationEntry) {
       w.changeNotationEntry(ex, ex.isMelodyEntry ? -4 : ex.targetItem.tones[0].staffStep, 0);
@@ -352,7 +383,7 @@
     }
     const wrong = ex.choices.find((k) => k !== ex.targetItem.key);
     if (wrong == null) return false;
-    w.handleAnswer(wrong, null);
+    pressAnswer(w, wrong);
     return true;
   }
 
@@ -372,7 +403,7 @@
       return true;
     }
     if (ex.type === "voice-listening" && ex.correctOptionKey != null) {
-      w.handleAnswer(ex.correctOptionKey, null);
+      pressAnswer(w, ex.correctOptionKey);
       return true;
     }
     if (ex.type === "prod-soundstage" && ex.level === 3) {
@@ -396,7 +427,7 @@
       return true;
     }
     if (ex.type === "melody" || ex.type === "rhythm-dictation" || ex.type === "jazz-phrases") return false;
-    w.handleAnswer(ex.targetItem.key, null);
+    pressAnswer(w, ex.targetItem.key);
     return true;
   }
 
@@ -423,6 +454,7 @@
           if (!(await waitForApp(w))) throw new Error("App im iframe nicht geladen");
           hookErrors(w, report.errors);
           if (opts.emulateNoContainerQueries) report.noContainerQueries = stripContainerQueries(w);
+          opts.probe?.attach(w);
           if (opts.profilePatch && typeof opts.profilePatch === "object") Object.assign(w.__lauscherSmokeBridge.state.profile, opts.profilePatch);
           const reg = w.__lauscherSmokeBridge.registry;
           const modes = (opts.modes || Object.keys(reg)).filter((m) => reg[m] && (!opts.kinds || opts.kinds.includes(reg[m].kind)));
@@ -450,27 +482,39 @@
                 const key = typeof w.getExerciseModeLevelSettingKey === "function" ? w.getExerciseModeLevelSettingKey(mode) : null;
                 if (key && level != null) st.settings[key] = level;
                 if (st.currentView !== "exercise") w.switchView("exercise");
-                w.generateExercise();
-                await sleep(opts.settleMs);
-                w.fitExerciseLayout?.(false);
+                const renew = async (settleMs = opts.settleMs) => {
+                  w.generateExercise();
+                  await sleep(settleMs);
+                  w.fitExerciseLayout?.(false);
+                };
+                const probe = (phase) => opts.probe?.measure(w, { ...row, phase, answeredLikeUser }, renew);
+                await renew();
                 const first = measure(w);
                 row.fresh = first;
                 row.problems.push(...first.problems.map((p) => `neu: ${p}`));
-                if (opts.wrongAnswer && answerWrong(w)) {
+                if (opts.probe) {
+                  await probe("neu");
+                  await renew();
+                  opts.probe.beforeAnswer();
+                }
+                if (opts.wrongAnswer && answerWith(answerWrong, w)) {
                   await sleep(opts.settleMs + 300);
                   w.fitExerciseLayout?.(false);
                   const after = measure(w);
                   row.afterWrong = after;
                   row.problems.push(...after.problems.map((p) => `falsch: ${p}`));
+                  await probe("falsch");
                 }
                 if (opts.rightAnswer) {
                   w.generateExercise();
-                  if (answerRight(w)) {
+                  opts.probe?.beforeAnswer();
+                  if (answerWith(answerRight, w)) {
                     await sleep(opts.settleMs + 300);
                     w.fitExerciseLayout?.(false);
                     const solved = measure(w);
                     row.afterRight = solved;
                     row.problems.push(...solved.problems.map((p) => `richtig: ${p}`));
+                    await probe("richtig");
                   }
                 }
                 w.__lauscherSmokeBridge.audioEngine?.stopPlayback?.();

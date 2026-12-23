@@ -9,6 +9,7 @@ paths:
   - "scripts/finish.py"
   - "scripts/browser-check.py"
   - "scripts/local_browser.py"
+  - "scripts/a11y-smoke.js"
   - "scripts/i18n-batch.py"
   - "scripts/knowledge-batch.py"
   - "scripts/dump-knowledge.js"
@@ -71,6 +72,7 @@ Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nic
 - `guards-architecture.test.js`: `BACKGROUND_STOP_ALLOWLIST`, `DEAD_POPOVER_ID_ALLOWLIST`, `UTC_DAY_ALLOWLIST` (`/ 86400000` nur für bewusste UTC-Tageszählung), `LEGACY_UNREGISTERED_MODES` (Altmodi vor `registerExerciseMode()`)
 - `deep.test.js`: `TZ_KNOWN_FAILURES` (zeitzonenabhängige Bestandstests)
 - `check-css-contrast.py`: `ICON_ONLY_SELECTORS`, `NO_TEXT_SELECTORS`, `OPACITY_EXEMPT`, `OPACITY_TEXT_CASES` (veraltete Einträge sind ein Fehler)
+- `a11y-smoke.js`: `A11Y_ALLOWLIST` (gleichwertiger anderer Bedienweg oder Messgrenze; veraltete Einträge fallen hier nicht auf)
 
 ## check-project.py, test-scope.py & finish.py
 
@@ -97,10 +99,11 @@ Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nic
 |---|---|
 | Nur Dokumentation | Links und Inhalt prüfen. Kein App-Build. |
 | CSS | Wächter, beim Abschluss Kontrast, betroffene Ansichten und Übungslayouts einschließlich Rückfällen und Touch. |
+| Bedienelemente, Zustände, Farben | [A11y-Prüfung](#a11y-prüfung) der geänderten Ansichten und Modi, auch bei reinem CSS oder reiner Logik. |
 | Texte und Wissen | Sprachpakete und Übersetzungsstatus, Textlayout für betroffene Gruppen und Sprachen, Rückfrage gemäß AGENTS.md. |
-| Logik | Schnelllauf mit betroffenen Suiten, Standardlauf mit allen Logiktests, betroffene Ansicht und Konsole. Bei sichtbaren Änderungen auch Layout. |
-| Neue Übung | Wie Logik plus Registry, Kategorieseite, Textlayout und Modus-Smoke in allen Standardgrößen, auch ohne Container Queries prüfen. |
-| Release | [RELEASING.md](../../RELEASING.md), `finish.py --tier=deep --force`, alle Modi, Text-Smoke laut Scope, ggf. Audio-Audit, beide Syncs. |
+| Logik | Schnelllauf mit betroffenen Suiten, Standardlauf mit allen Logiktests, betroffene Ansicht und Konsole. Bei sichtbaren Änderungen auch Layout und A11y-Prüfung. |
+| Neue Übung | Wie Logik plus Registry, Kategorieseite, Textlayout, A11y-Prüfung und Modus-Smoke in allen Standardgrößen, auch ohne Container Queries prüfen. |
+| Release | [RELEASING.md](../../RELEASING.md), `finish.py --tier=deep --force`, alle Modi, A11y-Prüfung über alles, Text-Smoke laut Scope, ggf. Audio-Audit, beide Syncs. |
 
 Die Fast-Wächter laufen im schnellen Projektcheck bereits mit. Nur reine Fast-Wächter entfallen beim zweiten Aufruf. Gemischte Suiten bleiben erhalten. `--verbose` zeigt alle Meldungen. Native Sync gebündelt gemäß AGENTS.md.
 
@@ -119,3 +122,23 @@ Die Fast-Wächter laufen im schnellen Projektcheck bereits mit. Nur reine Fast-W
 - **Lokal starten:** `python3 -m http.server 8000` (oder `Start-Lauscher.command`), dann `http://localhost:8000` (nie per `file://`, Chrome blockiert Schriften).
 - **Übungs-Layouts ([scripts/browser-smoke.js](../../scripts/browser-smoke.js)):** auf der lokalen Seite per `<script src="scripts/browser-smoke.js">` nachladen, dann `runLauscherSmoke({ viewports, langs, modes, kinds, levels, emulateNoContainerQueries, profilePatch })` (Standard: 375×667, 375×548, 667×300 · `de` · alle Modi, ca. 5 Min.; `emulateNoContainerQueries` stellt Safari 15.4–15.x nach; `profilePatch` z. B. für die Abstandshilfe); Ergebnis in `window.__lauscherSmoke` (`summary`, `failures`). Prüft alle Modi der Registry (niedrigste & höchste Stufe, neu, nach falscher und nach richtiger Antwort): kein Scrollen (`view.scrollHeight <= view.clientHeight`), Bühne ≥ `EXERCISE_MIN_STAGE_PX`, keine Überläufe, keine JS-Fehler; `localStorage` wird gesichert und zurückgeschrieben. Der iframe meldet sich als Maus-Gerät (`pointer: fine`) – Touch-Regeln nur per echter Viewport-Emulation prüfbar.
 - **Text-Layout ([scripts/text-layout-smoke.js](../../scripts/text-layout-smoke.js)):** passenden Aufruf liefert `python3 scripts/text-smoke-scope.py`; Details & Selbsttest in [ui-testing.md](ui-testing.md).
+
+## A11y-Prüfung
+
+Läuft direkt mit jedem neuen oder geänderten Bedienelement, nicht als Audit hinterher. Geprüft wird nur das Geänderte, mit Touch-Emulation und reduzierter Bewegung:
+
+- `python3 scripts/browser-check.py --a11y --mode MODUS` misst Übungen (neu, falsch, richtig; Hoch- und Querformat), `--a11y --screen ANSICHT` Ansichten und Dialoge. Alles: `--a11y --all-modes` und `--a11y --all-text`. Nach Änderungen an [scripts/a11y-smoke.js](../../scripts/a11y-smoke.js): `--a11y --self-test`.
+- **Fehler** (Exit 1): kein Name, sichtbarer Text fehlt im Namen, Zustand nur als Klasse, nur per Maus bedienbar, Fokus auf Unsichtbarem, ohne Fokusring oder nach dem Tippen verloren, Kontrast in einem der eingebauten Themes zu gering, Tippfläche unter 24 px ohne Abstand, Antwort ohne Ansage, Bewegung trotz „Bewegung reduzieren“.
+- **Tippflächen:** Unter 36 px ist eine Warnung: vergrößern oder im Bericht begründen. 36–43 px stehen als Hinweis da, Ziel bleiben 44 px.
+- Befunde beheben. `A11Y_ALLOWLIST` nur mit Begründung, wenn es einen gleichwertigen Weg gibt oder die Messung den Fall nicht versteht.
+
+Von Hand, was das Skript nicht beurteilen kann:
+
+1. **Tastatur:** Aufgabe einmal ohne Maus lösen. Reihenfolge wie im Bild, alles erreichbar, gehaltenes Enter löst nichts Falsches aus.
+2. **Ansage:** Der Wortlaut ergibt ohne Bild Sinn, verrät keine Lösung und kommt nicht doppelt.
+3. **Name und Zustand:** Man versteht den Knopf auch ohne die Umgebung, gewählt/offen/gesperrt stimmt nach jedem Tipp.
+4. **Nicht nur Farbe:** Richtig, falsch und gewählt zusätzlich durch Zeichen, Form oder Text.
+5. **Hochkontrast:** Neue Flächen, Zustände und SVG-Teile mit `forced-colors` ansehen ([ui-design.md](ui-design.md)).
+6. **Eigene Farben:** Bei neuen Farbvariablen auch ein selbst gestaltetes Theme ansehen.
+
+VoiceOver und TalkBack auf echten Geräten bleiben Handarbeit vor einem Release. Im Bericht als offen nennen, nicht als geprüft.
