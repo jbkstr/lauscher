@@ -47,28 +47,12 @@ const CLOSING_MUSIC_SHAPES = {
   }
 };
 
-/**
- * Gespielte Fassung als Liste von Tönen: { inst, at, dur, midi, vel, releaseSec, attackSec?, dynamic?, shelf (Höhen in dB), swell? }.
- * Schlagwerk: { inst: "perc", at, kind, vel, shelf, rate }. Gleicher seed = gleicher Vortrag.
- */
-const performClosingMusic = (() => {
+/** Werkzeuge für den Vortrag, auch für die Begrüßungsmusik (js/welcome-music.js) */
+const PERFORMANCE_TOOLS = (() => {
   const db = value => Math.pow(10, value / 20);
   const clamp = (value, lo, hi) => Math.max(lo, Math.min(hi, value));
 
-  /** Alle Noten einer Fassung: { inst, beat, beats, midi, vel, arp?, strum?, of? }, Schlagwerk { inst: "perc", beat, kind, vel } */
-  function listNotes(phrase, take, motif) {
-    const notes = [];
-    const add = (inst, list) => list.forEach(([at, beats, midis, vel, mark]) => [].concat(midis).forEach(midi =>
-      notes.push({ inst, beats, midi: midi + take.shift, vel, ...mark, beat: mark?.at ?? at, from: at })));
-    if (phrase.motifs) add("piano", phrase.motifs[motif]);
-    add("piano", phrase.melody);
-    Object.entries(take.tracks).forEach(([inst, list]) => {
-      if (inst === "perc") list.forEach(([beat, kind, vel]) => notes.push({ inst, beat, from: beat, kind, vel }));
-      else add(inst, list);
-    });
-    return notes.sort((a, b) => a.from - b.from);
-  }
-
+  /** Weiche Kurve durch Stützpunkte [[x, y], …] */
   function curve(keys, x) {
     if (x <= keys[0][0]) return keys[0][1];
     for (let i = 1; i < keys.length; i++) {
@@ -89,6 +73,30 @@ const performClosingMusic = (() => {
     };
     const spread = sd => sd * clamp(Math.sqrt(-2 * Math.log(next() || 1e-9)) * Math.cos(2 * Math.PI * next()), -2, 2);
     return { next, spread };
+  }
+
+  return { db, clamp, curve, createRandom };
+})();
+
+/**
+ * Gespielte Fassung als Liste von Tönen: { inst, at, dur, midi, vel, releaseSec, attackSec?, dynamic?, shelf (Höhen in dB), swell? }.
+ * Schlagwerk: { inst: "perc", at, kind, vel, shelf, rate }. Gleicher seed = gleicher Vortrag.
+ */
+const performClosingMusic = (() => {
+  const { db, clamp, curve, createRandom } = PERFORMANCE_TOOLS;
+
+  /** Alle Noten einer Fassung: { inst, beat, beats, midi, vel, arp?, strum?, of? }, Schlagwerk { inst: "perc", beat, kind, vel } */
+  function listNotes(phrase, take, motif) {
+    const notes = [];
+    const add = (inst, list) => list.forEach(([at, beats, midis, vel, mark]) => [].concat(midis).forEach(midi =>
+      notes.push({ inst, beats, midi: midi + take.shift, vel, ...mark, beat: mark?.at ?? at, from: at })));
+    if (phrase.motifs) add("piano", phrase.motifs[motif]);
+    add("piano", phrase.melody);
+    Object.entries(take.tracks).forEach(([inst, list]) => {
+      if (inst === "perc") list.forEach(([beat, kind, vel]) => notes.push({ inst, beat, from: beat, kind, vel }));
+      else add(inst, list);
+    });
+    return notes.sort((a, b) => a.from - b.from);
   }
 
   /** Schlag → Sekunde: Tempokurve aufsummiert. Der Schlussakkord kommt zur geplanten Zeit, davor verteilt sich die Zeit neu. */
