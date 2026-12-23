@@ -138,10 +138,16 @@ function startClosingMusic(run, onDone) {
   return true;
 }
 
-/** Name des Klangs, aus dem die Musik entstanden ist, wie in der Übung, aber ohne Formel „(1–♭3–5)“. Leer, wenn er nicht dran war. */
+/**
+ * Name des Klangs, aus dem die Musik entstanden ist, wie in der Übung, aber ohne Zusatz in Klammern („Moll-Dreiklang (1–♭3–5)“).
+ * Schlussarten mit vollem Namen, die Kurzform heißt in manchen Sprachen nur „Rompue“. Leer, wenn der Klang nicht dran war.
+ */
 function getClosingMusicSoundName(scope, key) {
   if (!scope) return "";
-  try { return String(getFocusScopeConfig(scope)?.label(key) || "").replace(/\s*\([^()]*\d[^()]*\)(?=[\u2066-\u2069]*$)/, ""); } catch (_) { return ""; }
+  try {
+    const name = getLocalizedCadenceEndingDef(key)?.label || getFocusScopeConfig(scope)?.label(key) || "";
+    return String(name).replace(/\s*\([^()]*\)/g, "");
+  } catch (_) { return ""; }
 }
 
 function renderClosingMusic(soundName) {

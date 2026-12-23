@@ -220,6 +220,11 @@ module.exports = (t) => {
     assert.equal(sb.getClosingMusicSoundName("chord-arp-up", "min"), "Moll-Dreiklang");
     assert.equal(sb.getClosingMusicSoundName("interval-melodic", "P5"), "Reine Quinte");
     assert.equal(sb.getClosingMusicSoundName("cadence-endings", "authentic"), "Ganzschluss");
+    assert.match(sb.getLocalizedCadenceEndingDef("deceptive").label, /Trugschluss/);
+    for (const take of phrases().flatMap(p => p.takes).filter(take => ["authentic", "deceptive", "plagal"].includes(take.sound))) {
+      const name = sb.getClosingMusicSoundName("cadence-endings", take.sound);
+      assert.ok(name.length > 6 && !/[()]/.test(name), name);
+    }
     assert.equal(sb.getClosingMusicSoundName(undefined, "P5"), "");
     assert.equal(sb.getClosingMusicSoundName("gibt-es-nicht", "P5"), "");
   });
