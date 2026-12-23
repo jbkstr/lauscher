@@ -749,4 +749,62 @@ module.exports = (t) => {
     }
     assert.deepStrictEqual(problems, [], problems.slice(0, 20).join("\n"));
   });
+
+  t.test("Geteilte Sicherung: bleibt eine Stunde im App-Cache, der App-Reset löscht sie sofort", { tier: "fast" }, async (ctx) => {
+    ctx.resetAppState();
+    ctx.dom();
+    const now = new Date(2026, 11, 23, 12).getTime();
+    ctx.clock.set(now);
+    const HOUR = 3600000;
+    let files;
+    const deleted = [];
+    const fill = () => {
+      deleted.length = 0;
+      files = [
+        { name: "lauscher-profil-2026-12-22.json", mtime: now - 24 * HOUR },
+        { name: "lauscher-profil-2026-12-23.json", mtime: now - HOUR / 2 },
+        { name: "andere-datei.json", mtime: 0 }
+      ];
+    };
+    sb.window.Capacitor = {
+      isNativePlatform: () => true,
+      Plugins: { Filesystem: {
+        readdir: async ({ directory }) => { assert.strictEqual(directory, "CACHE"); return { files }; },
+        deleteFile: async ({ path: name, directory }) => { if (directory === "CACHE") deleted.push(name); }
+      } }
+    };
+    fill();
+    await sb.cleanupSharedProfileBackups();
+    assert.deepStrictEqual(deleted, ["lauscher-profil-2026-12-22.json"], "frische Datei liest die Ziel-App vielleicht noch");
+    fill();
+    sb.performFullAppReset();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepStrictEqual(deleted, ["lauscher-profil-2026-12-22.json", "lauscher-profil-2026-12-23.json"]);
+    sb.window.Capacitor.Plugins.Filesystem.readdir = async () => { throw new Error("kein Ordner"); };
+    await sb.cleanupSharedProfileBackups();
+    sb.window.Capacitor = undefined;
+    await sb.cleanupSharedProfileBackups();
+  });
+
+  t.test("App-Reset: Tastenkürzel sind wieder an und ihr Schlüssel ist weg", { tier: "fast", lex: ["_keyShortcutsEnabled"] }, (ctx) => {
+    ctx.resetAppState();
+    ctx.dom();
+    const key = getLex("KEY_SHORTCUTS_STORAGE_KEY");
+    sb.setKeyShortcutsEnabled(false);
+    assert.strictEqual(sb.localStorage.getItem(key), "0");
+    sb.performFullAppReset();
+    assert.strictEqual(sb.localStorage.getItem(key), null);
+    assert.strictEqual(sb.areKeyShortcutsEnabled(), true);
+  });
+
+  t.test("Kontakt-Mail nennt die richtige Plattform", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const line = () => decodeURIComponent(sb.buildContactMailUrl()).split("\n").at(-1);
+    sb.window.Capacitor = undefined;
+    assert.ok(line().includes(" · Browser · "), line());
+    for (const [platform, label] of [["ios", "iOS-App"], ["android", "Android-App"]]) {
+      sb.window.Capacitor = { isNativePlatform: () => true, getPlatform: () => platform, Plugins: { App: {} } };
+      assert.ok(line().includes(` · ${label} · `), line());
+    }
+  });
 };

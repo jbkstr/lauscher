@@ -29,6 +29,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Lauscher now works with the contrast themes of Windows (high contrast). Buttons, piano keys and switches have clear borders again, the selected note value, the current bar and correct answers are filled, wrong answers have a dashed border and incomplete bars a dotted one. Staves, the Circle of Fifths, the fretboard and the Tuner use the colours of the contrast theme.
 - "Read the meter" now tells you how to find the answer. Each level has its own hint, a correct answer explains the meter from its brackets ("2 brackets, each as long as a half note"), and a wrong one shows what your choice would look like without giving away the solution. The next task waits a little longer so there is time to read. 2/2 moved from level 1 to level 3, next to 3/2 and 4/2.
 - Help, Legal Notice and Privacy Policy are now reachable within two clicks from anywhere via an info button in the top bar next to App Settings, with Legal links placed near the top of the About dialog. Master volume, mute and the link to Instrument Mix & Reverb now sit at the very top of App Settings; exercises that open the mixer directly keep working via `openMixerModal()`. Available in all ten languages.
+- The Privacy Policy, Terms of Use and Licenses now match what the app really does. They cover the iOS app, all five singing exercises, practice time per day, the contents of a profile backup, the practice reminder, every Android permission and the network that delivers the web version, and they use the menu names shown in the app. The section on Ko-fi is gone while the link is switched off.
+- The Android app no longer asks for the "Alarms & reminders" permission. Practice reminders may appear a little later than the chosen time.
 
 **Fixed**
 - In Pulse and Echo, the tap area now only counts your beats. Play, stop and next are found solely in the bar at the bottom, so tapping once too often no longer starts the sound again or skips to the next task. The tap area is larger and shows when to listen and when to tap.
@@ -55,6 +57,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Screen readers now hear which answer was right or wrong in Hear Voices and Jazz Phrases, which position is selected in Soundstage & Panorama, and the full chord names on the fretboard and in the Piano Guide. The "Why?" comparison after a wrong answer keeps its name on very small screens.
 - "Listen Only" no longer appears briefly in Hear Voices and Two-Voice Dictation, which do not support it.
 - The question mark on the stage of Soundstage & Panorama and the main button of the Analog Studio theme are easier to read.
+- The app reset now also switches keyboard shortcuts back on. Until now, this one setting survived the reset.
+- In the Android and iOS apps, the copy of your profile that is created for sharing a backup no longer stays in the app's temporary folder. It is removed after an hour the next time you open or return to the app, and right away by the app reset.
+- Messages to the developer sent from the iOS app now name iOS instead of Android as the platform.
+- In the English settings, the "&" in the mixer entry no longer stands alone on its own line on narrow phones.
 
 ## 0.59.0-beta (Build 78) – 2026-12-22
 

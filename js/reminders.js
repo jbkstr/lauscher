@@ -1141,7 +1141,9 @@ async function syncLocalRemindersScheduleNow(options = {}, syncGen = _localRemin
       return { ok: true, skipped: true };
     }
     if (typeof plugin.schedule === "function" && notifications.length > 0) {
-      await plugin.schedule({ notifications });
+      // Nur ungefähre Alarme: Android darf eine Erinnerung etwas später zeigen, dafür braucht die App keine
+      // Berechtigung für exakte Alarme (sync-android.sh entfernt sie) und öffnet keine Systemseite.
+      await plugin.schedule({ notifications: notifications.map(n => ({ ...n, isExactNotification: false })) });
     }
     if (syncGen !== _localReminderSyncGen) {
       return { ok: true, skipped: true };

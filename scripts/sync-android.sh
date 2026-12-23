@@ -317,6 +317,21 @@ if changed:
     print("  → MIDI- & Bluetooth-LE-Berechtigungen im AndroidManifest ergänzt")
 PYEOF
 
+  # @capacitor/local-notifications bringt SCHEDULE_EXACT_ALARM mit. Die Übe-Erinnerungen kommen mit
+  # ungefähren Alarmen aus (js/reminders.js, isExactNotification: false) – Berechtigung beim Zusammenführen entfernen.
+  python3 - "$MANIFEST" <<'PYEOF'
+import sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+if "android.permission.SCHEDULE_EXACT_ALARM" not in s:
+    if "xmlns:tools=" not in s:
+        s = s.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+    line = '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />\n'
+    s = s.replace("</manifest>", line + "</manifest>", 1)
+    open(path, "w", encoding="utf-8").write(s)
+    print("  → Berechtigung SCHEDULE_EXACT_ALARM im AndroidManifest entfernt")
+PYEOF
+
   # Keine automatische Android-Sicherung ins Google-Konto: Profil & Einstellungen bleiben auf dem Gerät
   # (Datenschutzversprechen; Umzug aufs neue Handy über „Profil sichern“)
   python3 - "$MANIFEST" <<'PYEOF'

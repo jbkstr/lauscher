@@ -8382,7 +8382,7 @@ registerColocatedStatic({
   },
   "settings.mixerRowTitle": {
     de: "Instrumenten-Mix & Hall",
-    en: "Instrument Mix & Reverb",
+    en: "Instrument Mix & Reverb",
     fr: "Mixage et réverbération",
     es: "Mezcla y reverberación",
     it: "Mix strumenti e riverbero",
@@ -8394,7 +8394,7 @@ registerColocatedStatic({
   },
   "settings.mixerRowSub": {
     de: "Instrumente, Klavierklang & Raumhall",
-    en: "Instruments, piano tone & room reverb",
+    en: "Instruments, piano tone & room reverb",
     fr: "Instruments, son du piano et réverbération",
     es: "Instrumentos, timbre de piano y reverberación",
     it: "Strumenti, timbro del pianoforte e riverbero",
