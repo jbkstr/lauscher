@@ -13927,14 +13927,84 @@ registerColocatedPhrases({
     ar: "التشبع {s}%، السطوع {v}%"
   },
   "Einschalten ging nicht: Auf diesem Gerät lässt sich gerade nichts speichern.": {
-    fr: "Impossible d’activer : rien ne peut être enregistré sur cet appareil pour le moment.",
+    fr: "Activation impossible : rien ne peut être enregistré sur cet appareil pour le moment.",
     es: "No se pudo activar: ahora mismo no se puede guardar nada en este dispositivo.",
-    it: "Impossibile attivare: al momento non è possibile salvare nulla su questo dispositivo.",
+    it: "Attivazione non riuscita: al momento non è possibile salvare nulla su questo dispositivo.",
     pl: "Nie udało się włączyć: na tym urządzeniu nie można teraz niczego zapisać.",
-    uk: "Не вдалося ввімкнути: зараз на цьому пристрої нічого не вдається зберегти.",
-    ur: "اسے آن نہیں کیا جا سکا: اس وقت اس ڈیوائس پر کچھ بھی محفوظ نہیں کیا جا سکتا۔",
+    uk: "Не вдалося ввімкнути: зараз на цьому пристрої нічого не можна зберегти.",
+    ur: "آن نہیں ہو سکا: اس وقت اس ڈیوائس پر کچھ محفوظ نہیں ہو سکتا۔",
     tr: "Açılamadı: Şu anda bu cihaza hiçbir şey kaydedilemiyor.",
     ar: "تعذّر التفعيل: لا يمكن حفظ أي شيء على هذا الجهاز حاليًا."
+  },
+  "Übungsstatistik gelöscht.": {
+    fr: "Statistiques de pratique supprimées.",
+    es: "Estadísticas de práctica eliminadas.",
+    it: "Statistiche di pratica eliminate.",
+    pl: "Usunięto statystyki ćwiczeń.",
+    uk: "Статистику занять видалено.",
+    ur: "مشق کے اعداد و شمار حذف ہو گئے۔",
+    tr: "Çalışma istatistikleri silindi.",
+    ar: "تم حذف إحصاءات التمرّن."
+  },
+  "Lauscher merkt sich Übungstage, Übezeit und gelöste Aufgaben auf diesem Gerät. Auch Profil- und Geräte-Sicherungen können sie enthalten.": {
+    fr: "Lauscher retient les jours d’entraînement, le temps de pratique et les exercices résolus sur cet appareil. Les sauvegardes du profil et de l’appareil peuvent aussi les contenir.",
+    es: "Lauscher recuerda los días de práctica, el tiempo de práctica y los ejercicios resueltos en este dispositivo. Las copias de seguridad del perfil y del dispositivo también pueden contenerlos.",
+    it: "Lauscher ricorda i giorni di pratica, il tempo di pratica e gli esercizi risolti su questo dispositivo. Anche i backup del profilo e del dispositivo possono contenerli.",
+    pl: "Lauscher zapamiętuje dni ćwiczeń, czas ćwiczeń i rozwiązane zadania na tym urządzeniu. Mogą się one znaleźć także w kopiach zapasowych profilu i urządzenia.",
+    uk: "Lauscher запам’ятовує дні занять, час занять і розв’язані завдання на цьому пристрої. Вони можуть міститися й у резервних копіях профілю та пристрою.",
+    ur: "Lauscher اس ڈیوائس پر مشق کے دن، مشق کا وقت اور حل شدہ مشقیں یاد رکھتا ہے۔ پروفائل اور ڈیوائس کے بیک اپ میں بھی یہ شامل ہو سکتے ہیں۔",
+    tr: "Lauscher çalışılan günleri, çalışma süresini ve çözülen görevleri bu cihazda saklar. Profil ve cihaz yedekleri de bunları içerebilir.",
+    ar: "يحفظ Lauscher أيام التمرّن ووقت التمرين والمهام المحلولة على هذا الجهاز. وقد تتضمنها أيضًا النسخ الاحتياطية للملف الشخصي وللجهاز."
+  },
+  "Ausgeschaltet. Neue Übungstage kommen nicht dazu, das Wochenziel pausiert. Deine bisherige Statistik ist noch da. Du kannst sie behalten oder löschen.": {
+    fr: "Désactivé. Aucun nouveau jour d’entraînement n’est ajouté et l’objectif hebdomadaire est en pause. Vos statistiques précédentes sont toujours là. Vous pouvez les garder ou les supprimer.",
+    es: "Desactivado. No se añaden nuevos días de práctica y la meta semanal está en pausa. Tus estadísticas anteriores siguen ahí. Puedes conservarlas o eliminarlas.",
+    it: "Disattivato. Non si aggiungono nuovi giorni di pratica e l’obiettivo settimanale è in pausa. Le tue statistiche precedenti ci sono ancora. Puoi conservarle o eliminarle.",
+    pl: "Wyłączone. Nowe dni ćwiczeń nie są dodawane, a cel tygodniowy jest wstrzymany. Twoje dotychczasowe statystyki nadal tu są. Możesz je zachować lub usunąć.",
+    uk: "Вимкнено. Нові дні занять не додаються, тижневу ціль призупинено. Твоя попередня статистика ще тут. Її можна залишити або видалити.",
+    ur: "بند ہے۔ مشق کے نئے دن شامل نہیں ہوتے اور ہفتہ وار ہدف رکا ہوا ہے۔ آپ کے پچھلے اعداد و شمار ابھی موجود ہیں۔ آپ انہیں رکھ سکتے ہیں یا حذف کر سکتے ہیں۔",
+    tr: "Kapalı. Yeni çalışma günleri eklenmez, haftalık hedef duraklatılır. Önceki istatistiklerin hâlâ burada. Onları saklayabilir veya silebilirsin.",
+    ar: "متوقف. لا تُضاف أيام تمرّن جديدة، والهدف الأسبوعي متوقف مؤقتًا. إحصاءاتك السابقة ما زالت موجودة. يمكنك الاحتفاظ بها أو حذفها."
+  },
+  "Ausgeschaltet. Es fehlen nur Übe-Kalender, Wochenziel und die Meilensteine für Übungstage, Übezeit und Aufgabenzahl. Dein Lernfortschritt wird trotzdem gespeichert.": {
+    fr: "Désactivé. Il ne manque que le calendrier de pratique, l’objectif hebdomadaire et les jalons liés aux jours d’entraînement, au temps de pratique et au nombre d’exercices. Votre progression est quand même enregistrée.",
+    es: "Desactivado. Solo faltan el calendario de práctica, la meta semanal y los logros por días de práctica, tiempo de práctica y número de ejercicios. Tu progreso se guarda igualmente.",
+    it: "Disattivato. Mancano solo il calendario di pratica, l’obiettivo settimanale e i traguardi per giorni di pratica, tempo di pratica e numero di esercizi. I tuoi progressi vengono salvati comunque.",
+    pl: "Wyłączone. Brakuje tylko kalendarza ćwiczeń, celu tygodniowego oraz kamieni milowych za dni ćwiczeń, czas ćwiczeń i liczbę zadań. Twoje postępy w nauce i tak są zapisywane.",
+    uk: "Вимкнено. Немає лише календаря занять, тижневої цілі та досягнень за дні занять, час занять і кількість завдань. Твій навчальний прогрес усе одно зберігається.",
+    ur: "بند ہے۔ صرف مشق کا کیلنڈر، ہفتہ وار ہدف اور مشق کے دنوں، مشق کے وقت اور مشقوں کی تعداد کے سنگِ میل موجود نہیں۔ آپ کی سیکھنے کی پیش رفت پھر بھی محفوظ ہوتی ہے۔",
+    tr: "Kapalı. Yalnızca çalışma takvimi, haftalık hedef ile çalışılan gün, çalışma süresi ve görev sayısı için dönüm noktaları eksik. Öğrenme ilerlemen yine de kaydedilir.",
+    ar: "متوقف. لا ينقص سوى تقويم التمرّن والهدف الأسبوعي وإنجازات أيام التمرّن ووقت التمرين وعدد المهام. ومع ذلك يُحفظ تقدّمك في التعلّم."
+  },
+  "Übungsstatistik eingeschaltet.": {
+    fr: "Statistiques de pratique activées.",
+    es: "Estadísticas de práctica activadas.",
+    it: "Statistiche di pratica attivate.",
+    pl: "Włączono statystyki ćwiczeń.",
+    uk: "Статистику занять увімкнено.",
+    ur: "مشق کے اعداد و شمار آن ہو گئے۔",
+    tr: "Çalışma istatistikleri açıldı.",
+    ar: "تم تفعيل إحصاءات التمرّن."
+  },
+  "Übungsstatistik bleibt ausgeschaltet.": {
+    fr: "Les statistiques de pratique restent désactivées.",
+    es: "Las estadísticas de práctica siguen desactivadas.",
+    it: "Le statistiche di pratica restano disattivate.",
+    pl: "Statystyki ćwiczeń pozostają wyłączone.",
+    uk: "Статистика занять залишається вимкненою.",
+    ur: "مشق کے اعداد و شمار بند رہیں گے۔",
+    tr: "Çalışma istatistikleri kapalı kalıyor.",
+    ar: "تبقى إحصاءات التمرّن متوقفة."
+  },
+  "Lokales Profil auf Standardwerte zurückgesetzt. Die Übungsstatistik ist jetzt ausgeschaltet.": {
+    fr: "Profil local réinitialisé aux valeurs par défaut. Les statistiques de pratique sont maintenant désactivées.",
+    es: "Perfil local restablecido a los valores predeterminados. Las estadísticas de práctica están ahora desactivadas.",
+    it: "Profilo locale ripristinato ai valori predefiniti. Le statistiche di pratica ora sono disattivate.",
+    pl: "Przywrócono domyślne ustawienia profilu lokalnego. Statystyki ćwiczeń są teraz wyłączone.",
+    uk: "Локальний профіль скинуто до стандартних значень. Статистику занять тепер вимкнено.",
+    ur: "مقامی پروفائل ڈیفالٹ پر ری سیٹ ہو گیا۔ مشق کے اعداد و شمار اب بند ہیں۔",
+    tr: "Yerel profil varsayılan değerlere sıfırlandı. Çalışma istatistikleri artık kapalı.",
+    ar: "أُعيد ضبط الملف الشخصي المحلي إلى القيم الافتراضية. إحصاءات التمرّن متوقفة الآن."
   },
   "Gib die Eltern-PIN ein, um die Übungsstatistik einzuschalten.": {
     fr: "Saisis le code PIN parental pour activer les statistiques d’entraînement.",
@@ -13946,26 +14016,6 @@ registerColocatedPhrases({
     tr: "Alıştırma istatistiklerini açmak için ebeveyn PIN’ini gir.",
     ar: "أدخل رمز PIN للوالدين لتفعيل إحصاءات التمرين."
   },
-  "Übungsstatistik gelöscht.": {
-    fr: "Statistiques d’entraînement supprimées.",
-    es: "Estadísticas de práctica eliminadas.",
-    it: "Statistiche di esercizio eliminate.",
-    pl: "Statystyki ćwiczeń zostały usunięte.",
-    uk: "Статистику занять видалено.",
-    ur: "مشق کے اعداد و شمار حذف کر دیے گئے۔",
-    tr: "Alıştırma istatistikleri silindi.",
-    ar: "تم حذف إحصاءات التمرين."
-  },
-  "Lauscher merkt sich Übungstage, Übezeit und gelöste Aufgaben auf diesem Gerät. Auch Profil- und Geräte-Sicherungen können sie enthalten.": {
-    fr: "Lauscher enregistre les jours d’entraînement, le temps de pratique et les exercices réussis sur cet appareil. Les sauvegardes de profil et d’appareil peuvent aussi les inclure.",
-    es: "Lauscher guarda los días de práctica, el tiempo de práctica y los ejercicios resueltos en este dispositivo. Las copias de seguridad del perfil y del dispositivo también pueden incluirlos.",
-    it: "Lauscher memorizza su questo dispositivo i giorni di pratica, il tempo di esercizio e gli esercizi risolti. Anche i backup del profilo e del dispositivo possono includerli.",
-    pl: "Lauscher zapisuje na tym urządzeniu dni ćwiczeń, czas ćwiczeń i rozwiązane zadania. Kopie zapasowe profilu i urządzenia również mogą je zawierać.",
-    uk: "Lauscher зберігає на цьому пристрої дні занять, час практики та розв’язані завдання. Резервні копії профілю та пристрою також можуть їх містити.",
-    ur: "Lauscher اس ڈیوائس پر مشق کے دن، مشق کا وقت اور حل کیے گئے سوالات یاد رکھتا ہے۔ پروفائل اور ڈیوائس بیک اپ میں بھی یہ شامل ہو سکتے ہیں۔",
-    tr: "Lauscher bu cihazda alıştırma günlerini, alıştırma süresini ve çözülen soruları kaydeder. Profil ve cihaz yedekleri de bunları içerebilir.",
-    ar: "يحفظ Lauscher أيام التمرين ووقته والتمارين المحلولة على هذا الجهاز. وقد تتضمن النسخ الاحتياطية للملف الشخصي والجهاز هذه البيانات أيضًا."
-  },
   "Zum Einschalten ist die Eltern-PIN nötig.": {
     fr: "Le code PIN parental est nécessaire pour l’activer.",
     es: "Se necesita el PIN parental para activarlo.",
@@ -13975,55 +14025,5 @@ registerColocatedPhrases({
     ur: "اسے آن کرنے کے لیے والدین کا PIN ضروری ہے۔",
     tr: "Açmak için ebeveyn PIN’i gereklidir.",
     ar: "يلزم رمز PIN للوالدين للتفعيل."
-  },
-  "Ausgeschaltet. Neue Übungstage kommen nicht dazu, das Wochenziel pausiert. Deine bisherige Statistik ist noch da. Du kannst sie behalten oder löschen.": {
-    fr: "Désactivé. Aucun nouveau jour d’entraînement n’est ajouté et l’objectif hebdomadaire est en pause. Tes anciennes statistiques sont toujours là : tu peux les garder ou les supprimer.",
-    es: "Desactivado. No se añaden nuevos días de práctica y el objetivo semanal queda en pausa. Tus estadísticas anteriores siguen aquí: puedes conservarlas o eliminarlas.",
-    it: "Disattivato. Non vengono aggiunti nuovi giorni di pratica e l’obiettivo settimanale è in pausa. Le statistiche precedenti sono ancora qui: puoi tenerle o eliminarle.",
-    pl: "Wyłączone. Nowe dni ćwiczeń nie są dopisywane, a cel tygodniowy jest wstrzymany. Twoje dotychczasowe statystyki nadal tu są — możesz je zachować lub usunąć.",
-    uk: "Вимкнено. Нові дні занять не додаються, а тижнева ціль на паузі. Твоя попередня статистика досі тут — її можна залишити або видалити.",
-    ur: "آف ہے۔ مشق کے نئے دن شامل نہیں ہوں گے اور ہفتہ وار ہدف رکا ہوا ہے۔ آپ کے پرانے اعداد و شمار اب بھی موجود ہیں؛ آپ انہیں رکھ سکتے ہیں یا حذف کر سکتے ہیں۔",
-    tr: "Kapalı. Yeni alıştırma günleri eklenmez ve haftalık hedef duraklatılır. Önceki istatistiklerin hâlâ burada; onları saklayabilir veya silebilirsin.",
-    ar: "متوقف. لن تُضاف أيام تمرين جديدة وسيتوقف الهدف الأسبوعي مؤقتًا. إحصاءاتك السابقة ما زالت موجودة؛ يمكنك الاحتفاظ بها أو حذفها."
-  },
-  "Ausgeschaltet. Es fehlen nur Übe-Kalender, Wochenziel und die Meilensteine für Übungstage, Übezeit und Aufgabenzahl. Dein Lernfortschritt wird trotzdem gespeichert.": {
-    fr: "Désactivé. Seuls le calendrier d’entraînement, l’objectif hebdomadaire et les jalons liés aux jours, au temps et au nombre d’exercices manquent. Ta progression reste enregistrée.",
-    es: "Desactivado. Solo faltan el calendario de práctica, el objetivo semanal y los logros por días, tiempo y número de ejercicios. Tu progreso de aprendizaje se sigue guardando.",
-    it: "Disattivato. Mancano solo il calendario di pratica, l’obiettivo settimanale e i traguardi per giorni, tempo e numero di esercizi. I tuoi progressi di apprendimento vengono comunque salvati.",
-    pl: "Wyłączone. Brakuje tylko kalendarza ćwiczeń, celu tygodniowego oraz kamieni milowych za dni, czas i liczbę zadań. Twoje postępy w nauce są nadal zapisywane.",
-    uk: "Вимкнено. Немає лише календаря занять, тижневої цілі та досягнень за дні, час і кількість завдань. Твій навчальний прогрес усе одно зберігається.",
-    ur: "آف ہے۔ صرف مشق کا کیلنڈر، ہفتہ وار ہدف اور مشق کے دن، وقت اور سوالات کی تعداد کے سنگِ میل غائب ہوں گے۔ آپ کی سیکھنے کی پیش رفت پھر بھی محفوظ رہے گی۔",
-    tr: "Kapalı. Yalnızca alıştırma takvimi, haftalık hedef ile gün, süre ve soru sayısına bağlı dönüm noktaları eksik olur. Öğrenme ilerlemen yine de kaydedilir.",
-    ar: "متوقف. لن يغيب سوى تقويم التمرين والهدف الأسبوعي والإنجازات المرتبطة بأيام التمرين ووقته وعدد التمارين. سيستمر حفظ تقدمك في التعلم."
-  },
-  "Übungsstatistik eingeschaltet.": {
-    fr: "Statistiques d’entraînement activées.",
-    es: "Estadísticas de práctica activadas.",
-    it: "Statistiche di esercizio attivate.",
-    pl: "Statystyki ćwiczeń włączone.",
-    uk: "Статистику занять увімкнено.",
-    ur: "مشق کے اعداد و شمار آن ہو گئے۔",
-    tr: "Alıştırma istatistikleri açıldı.",
-    ar: "تم تفعيل إحصاءات التمرين."
-  },
-  "Übungsstatistik bleibt ausgeschaltet.": {
-    fr: "Les statistiques d’entraînement restent désactivées.",
-    es: "Las estadísticas de práctica siguen desactivadas.",
-    it: "Le statistiche di esercizio restano disattivate.",
-    pl: "Statystyki ćwiczeń pozostają wyłączone.",
-    uk: "Статистика занять залишається вимкненою.",
-    ur: "مشق کے اعداد و شمار آف رہیں گے۔",
-    tr: "Alıştırma istatistikleri kapalı kalmaya devam edecek.",
-    ar: "ستبقى إحصاءات التمرين متوقفة."
-  },
-  "Lokales Profil auf Standardwerte zurückgesetzt. Die Übungsstatistik ist jetzt ausgeschaltet.": {
-    fr: "Profil local réinitialisé par défaut. Les statistiques d’entraînement sont maintenant désactivées.",
-    es: "Perfil local restablecido a los valores predeterminados. Las estadísticas de práctica están ahora desactivadas.",
-    it: "Profilo locale ripristinato ai valori predefiniti. Le statistiche di esercizio sono ora disattivate.",
-    pl: "Lokalny profil został przywrócony do ustawień domyślnych. Statystyki ćwiczeń są teraz wyłączone.",
-    uk: "Локальний профіль скинуто до стандартних значень. Статистику занять тепер вимкнено.",
-    ur: "مقامی پروفائل ڈیفالٹ پر ری سیٹ ہو گیا۔ مشق کے اعداد و شمار اب آف ہیں۔",
-    tr: "Yerel profil varsayılanlara sıfırlandı. Alıştırma istatistikleri artık kapalı.",
-    ar: "تمت إعادة تعيين الملف المحلي إلى الإعدادات الافتراضية. إحصاءات التمرين متوقفة الآن."
   }
 });

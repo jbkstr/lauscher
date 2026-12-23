@@ -19738,7 +19738,7 @@ registerColocatedPhrases({
   "Kein Eintrag": {
     fr: "Aucune entrée",
     es: "Sin registro",
-    it: "Nessuna voce",
+    it: "Nessun dato",
     pl: "Brak wpisu",
     uk: "Немає запису",
     ur: "کوئی اندراج نہیں",
@@ -19747,33 +19747,33 @@ registerColocatedPhrases({
   },
   "Für diesen Tag ist keine Übung gespeichert. Pausentage gehören zum Gehörtraining dazu.": {
     fr: "Aucun entraînement n’est enregistré pour ce jour. Les jours de pause font partie de la formation de l’oreille.",
-    es: "No hay ninguna práctica guardada para este día. Los días de descanso también forman parte del entrenamiento auditivo.",
-    it: "Nessun esercizio salvato per questo giorno. I giorni di pausa fanno parte dell’allenamento dell’orecchio.",
-    pl: "Dla tego dnia nie zapisano żadnych ćwiczeń. Dni odpoczynku to naturalna część kształcenia słuchu.",
-    uk: "За цей день немає збережених занять. Дні відпочинку — важлива частина тренування слуху.",
-    ur: "اس دن کے لیے کوئی مشق محفوظ نہیں ہے۔ آرام کے دن سماعتی تربیت کا حصہ ہیں۔",
-    tr: "Bu gün için kayıtlı alıştırma yok. Dinlenme günleri de kulak eğitiminin bir parçasıdır.",
-    ar: "لا يوجد تمرين محفوظ لهذا اليوم. أيام الراحة جزء طبيعي من تدريب الأذن."
+    es: "No hay ninguna práctica guardada para este día. Los días de descanso forman parte del entrenamiento auditivo.",
+    it: "Per questo giorno non è salvata alcuna pratica. I giorni di pausa fanno parte dell’allenamento dell’orecchio.",
+    pl: "Dla tego dnia nie zapisano ćwiczeń. Dni przerwy są częścią kształcenia słuchu.",
+    uk: "Для цього дня не збережено занять. Дні відпочинку є частиною тренування слуху.",
+    ur: "اس دن کے لیے کوئی مشق محفوظ نہیں۔ آرام کے دن کان کی تربیت کا حصہ ہیں۔",
+    tr: "Bu gün için kayıtlı çalışma yok. Dinlenme günleri kulak eğitiminin bir parçasıdır.",
+    ar: "لا يوجد تمرين محفوظ لهذا اليوم. أيام الراحة جزء من تدريب الأذن."
   },
   "Bereiche und Trefferquote sind für diesen Tag nicht gespeichert.": {
-    fr: "Les domaines et la précision au premier essai ne sont pas enregistrés pour ce jour.",
-    es: "Las áreas y el porcentaje de acierto al primer intento no están guardados para este día.",
-    it: "Le aree e la precisione al primo tentativo non sono salvate per questo giorno.",
-    pl: "Obszary i skuteczność za pierwszym razem nie są zapisane dla tego dnia.",
-    uk: "Розділи та точність із першої спроби за цей день не збережено.",
-    ur: "اس دن کے لیے مشق کے شعبے اور پہلی کوشش میں درستگی محفوظ نہیں ہے۔",
-    tr: "Bu gün için alanlar ve ilk denemedeki doğruluk oranı kayıtlı değil.",
-    ar: "لم تُحفظ المجالات ودقة المحاولة الأولى لهذا اليوم."
+    fr: "Les domaines et le taux de réussite du premier coup ne sont pas enregistrés pour ce jour.",
+    es: "Las áreas y el porcentaje de acierto a la primera no están guardados para este día.",
+    it: "Aree e precisione al primo tentativo non sono salvate per questo giorno.",
+    pl: "Działy i skuteczność za pierwszym razem nie są zapisane dla tego dnia.",
+    uk: "Розділи й точність з першого разу для цього дня не збережено.",
+    ur: "اس دن کے لیے شعبے اور پہلی کوشش کی درستگی محفوظ نہیں ہیں۔",
+    tr: "Bu gün için alanlar ve ilk deneme başarısı kayıtlı değil.",
+    ar: "المجالات ونسبة النجاح من أول محاولة غير محفوظة لهذا اليوم."
   },
   "Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben.": {
-    fr: "Dix courts extraits à écouter. L’écran nomme les sons dès qu’ils retentissent. Il n’y a aucune question.",
-    es: "Diez breves piezas para escuchar. La pantalla muestra el nombre de los sonidos en cuanto suenan. No hay ejercicios.",
-    it: "Dieci brevi brani da ascoltare. Lo schermo indica i suoni man mano che risuonano. Non ci sono esercizi.",
-    pl: "Dziesięć krótkich utworów do słuchania. Ekran podaje nazwy dźwięków, gdy tylko zabrzmią. Nie ma żadnych zadań.",
-    uk: "Десять коротких фрагментів для слухання. Екран називає звучання щойно воно лунає. Жодних завдань немає.",
-    ur: "سننے کے لیے دس مختصر ٹکڑے۔ آواز سنتے ہی اسکرین پر ان کے نام نظر آتے ہیں۔ اس میں کوئی سوال نہیں۔",
-    tr: "Dinlemek için on kısa parça. Sesler duyuldukça ekran adlarını gösterir. Hiçbir görev yok.",
-    ar: "عشر مقطوعات قصيرة للاستماع. تعرض الشاشة أسماء الأصوات فور سماعها. لا توجد أي مهام."
+    fr: "Dix courts morceaux à écouter. L’écran nomme les sons au moment où ils résonnent. Il n’y a pas d’exercices.",
+    es: "Diez piezas cortas para escuchar. La pantalla nombra los sonidos en cuanto suenan. No hay ejercicios.",
+    it: "Dieci brevi brani da ascoltare. Lo schermo nomina i suoni appena risuonano. Non ci sono esercizi.",
+    pl: "Dziesięć krótkich utworów do słuchania. Ekran podaje nazwy brzmień, gdy tylko się pojawią. Nie ma zadań.",
+    uk: "Десять коротких творів для слухання. Екран називає звучання, щойно вони лунають. Завдань немає.",
+    ur: "سننے کے لیے دس مختصر دھنیں۔ آوازیں بجتے ہی اسکرین ان کے نام دکھاتی ہے۔ کوئی مشق حل نہیں کرنی۔",
+    tr: "Dinlemek için on kısa parça. Sesler duyulur duyulmaz ekranda adları görünür. Görev yok.",
+    ar: "عشر مقطوعات قصيرة للاستماع. تعرض الشاشة أسماء الأصوات فور سماعها. لا توجد تمارين."
   },
   "Vergib eine 4-stellige PIN, damit Kinder den Entdecker-Modus nicht selbst ausschalten und die Übungsstatistik nicht ohne PIN einschalten können.": {
     fr: "Définis un code PIN à 4 chiffres afin que les enfants ne puissent ni désactiver le Mode Explorateur ni activer les statistiques d’entraînement sans code PIN.",
