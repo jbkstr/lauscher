@@ -7,10 +7,14 @@ function notationTheoryTitle(mode) {
   return tr("Taktart lesen", "Read the meter");
 }
 
-function notationTheoryHint(mode) {
+// Mit Stufe der konkrete Lösungsweg für die Bühne, ohne Stufe die allgemeine Beschreibung für Auswahl und Tutorial.
+function notationTheoryHint(mode, level = null) {
   if (mode === "notation-key-id") return tr("Zähle die Vorzeichen und achte auf Dur oder Moll.", "Count the accidentals and check whether major or minor is asked for.");
   if (mode === "notation-scales") return tr("Wo liegen die Halbtonschritte?", "Where are the half steps?");
-  return tr("Jede Klammer zeigt einen Schlag. Zähle die Notenwerte und Pausen.", "Each bracket marks one beat. Count the note values and rests.");
+  if (level === 1) return tr("Zähle die Klammern. Jede ist so lang wie eine Viertelnote.", "Count the brackets. Each one lasts a quarter note.");
+  if (level === 2) return tr("Jede Klammer fasst drei Achtel zusammen. Zähle alle Achtel.", "Each bracket groups three eighth notes. Count all the eighths.");
+  if (level === 3) return tr("Oben: wie viele? Unten: welcher Notenwert? Achte auf die Länge der Klammern.", "Top: how many? Bottom: which note value? Watch the length of the brackets.");
+  return tr("Die Klammern zeigen, wie viele Schläge der Takt hat und wie lang sie sind.", "The brackets show how many beats the bar has and how long they are.");
 }
 
 function notationTheoryPrompt(ex) {
@@ -102,9 +106,29 @@ const NOTATION_METER_GROUPS = {
   "5/4": [2, 2, 2, 2, 2], "7/8": [2, 2, 3]
 };
 const NOTATION_METER_LEVELS = [
-  ["2/4", "3/4", "4/4", "2/2"], ["3/8", "6/8", "9/8", "12/8"],
-  ["3/2", "4/2", "6/4", "5/4", "7/8"]
+  ["2/4", "3/4", "4/4"], ["3/8", "6/8", "9/8", "12/8"],
+  ["2/2", "3/2", "4/2", "6/4", "5/4", "7/8"]
 ];
+// So lange bleibt die Erklärung nach einer richtigen Antwort stehen, bevor die nächste Aufgabe kommt.
+const NOTATION_METER_REVEAL_MS = 2600;
+
+// Erklärt eine Taktart aus ihren Klammern: für die Auflösung und für die eigene falsche Wahl.
+function notationMeterExplanation(key) {
+  const groups = NOTATION_METER_GROUPS[key];
+  const n = groups.length;
+  if (key === "7/8") return tr("Klammern mit 2+2+3 Achteln = 7 Achtel.", "Brackets of 2+2+3 eighths = 7 eighths.");
+  if (key === "3/8") return tr("1 Klammer mit 3 Achteln.", "1 bracket of 3 eighths.");
+  if (groups[0] === 2) return tf("{n} Klammern, jede so lang wie eine Viertelnote.", "{n} brackets, each as long as a quarter note.", { n });
+  if (groups[0] === 4) return tf("{n} Klammern, jede so lang wie eine halbe Note.", "{n} brackets, each as long as a half note.", { n });
+  return groups[0] === 3
+    ? tf("{n} Klammern mit je 3 Achteln = {sum} Achtel.", "{n} brackets of 3 eighths = {sum} eighths.", { n, sum: n * 3 })
+    : tf("{n} Klammern mit je 3 Vierteln = {sum} Viertel.", "{n} brackets of 3 quarters = {sum} quarters.", { n, sum: n * 3 });
+}
+
+// Die Lösung bleibt nach einem Fehler verdeckt, deshalb beschreibt die Bühne nur, woran man die eigene Wahl erkennen würde.
+function notationMeterWrongText(key) {
+  return tf("{meter} wäre: {text}", "{meter} would be: {text}", { meter: key, text: notationMeterExplanation(key) });
+}
 
 function notationMeterBar(key, variant = 0) {
   const patterns = {
