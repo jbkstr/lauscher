@@ -15,6 +15,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - "Next error" in Two-Voice Dictation now reaches every marked place instead of switching between the first two.
 - Chord Progression Dictation no longer marks a field as wrong after you have changed it. The buttons for symbol, bass and upper voice no longer cut off longer names in French, Italian, Spanish and Ukrainian.
 - Button labels in the parental PIN window and on the play button of the rhythm wheel stay clearly readable while the pointer is over them, and the placeholder of the search in Knowledge is easier to read in Firefox.
+- In dark themes, the note name on the highlighted Do key in Solfège and on pressed piano keys is visible again, and the R, G and B labels in the colour editor for custom themes are clearly readable. Note names on piano keys are no longer dimmed in any theme.
 
 ## 0.59.0-beta (Build 78) – 2026-12-22
 

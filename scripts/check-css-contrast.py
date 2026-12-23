@@ -246,10 +246,6 @@ OPACITY_EXEMPT = {
 OPACITY_TEXT_CASES = (
     "div.modal-dialog button.homework-save-exercise-btn:hover",
     "div#accountSheetBackdrop button.btn-tool.account-btn-danger.exam-history-clear-btn.is-armed",
-    "div.piano-keyboard button.piano-white-key.piano-key-scale{,.is-solfege-anchor,.key-correct,.key-wrong,:hover}"
-    " > span.piano-note-hint",
-    "div.midi-fallback-kb button.piano-white-key.piano-key-scale{,.is-c-key,.is-root-key,.is-selected,.is-done}"
-    " > span.piano-note-hint",
     "div.piano-keyboard button.piano-black-key.key-in-scale{,.is-root-key} > span.piano-black-label",
     "div.midi-fallback-kb button.piano-black-key.key-in-scale{,.is-root-key,.is-selected,.is-done}"
     " > span.piano-black-label",
