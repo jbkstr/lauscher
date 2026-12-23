@@ -5069,8 +5069,12 @@ html.is-pinch-zoomed .view-container {
   text-align: center;
 }
 
-.degree-btn.ss-zone-btn .ss-zone-short {
+/* Gilt für alle .fit-*-Stufen: Deren Größe für .degree-roman wäre für „L 100“ in einer schmalen Kachel zu breit */
+#viewExercise .ss-zone-strip .ss-zone-btn .degree-roman.ss-zone-short {
   font-size: 0.96rem;
+}
+
+.degree-btn.ss-zone-btn .ss-zone-short {
   font-weight: 800;
   line-height: 1.12;
   white-space: nowrap;
@@ -5081,14 +5085,33 @@ html.is-pinch-zoomed .view-container {
   font-weight: 700;
   line-height: 1.12;
   color: var(--raccoon-mid);
-  white-space: nowrap;
+  white-space: normal; /* „Hart Rechts“ steht in schmalen Kacheln zweizeilig statt gekürzt */
+  hyphens: auto;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
 }
 
-.ss-zone-strip.is-count-7 .degree-btn.ss-zone-btn .ss-zone-short {
-  font-size: 0.86rem;
+@media (min-width: 521px) {
+  #viewExercise .ss-zone-strip.is-count-7 .ss-zone-btn .degree-roman.ss-zone-short {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 520px), (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .ss-zone-strip.is-count-5 .ss-zone-btn .degree-roman.ss-zone-short {
+    font-size: 0.86rem;
+  }
+}
+
+.degree-btn.ss-zone-btn:is(.btn-correct, .btn-wrong)::after {
+  top: 2px;
+  inset-inline-end: 4px;
+  font-size: 0.68rem;
+}
+
+#viewExercise .ss-zone-strip .degree-btn.ss-zone-btn {
+  padding-inline: 0.1rem;
 }
 
 .degree-btn.ss-zone-btn.is-selected {
@@ -5273,6 +5296,14 @@ html.is-pinch-zoomed .view-container {
 #viewExercise.fit-3.fit-4 .degree-btn.ss-zone-btn {
   min-height: 38px;
   padding: 0.18rem 0.12rem;
+}
+
+/* Querformat: Die Kacheln stehen schmal in einer Reihe, ✓/✗ braucht deshalb Platz über dem Text */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .ss-zone-strip .degree-btn.ss-zone-btn:not(.ss-zone-multi) {
+    min-height: 60px;
+    padding-block: 9px 3px;
+  }
 }
 
 @container exstage (max-height: 185px) {

@@ -2863,6 +2863,7 @@ function handleExamMidiScaleFinished(ex, runRes) {
   const okCount = runRes?.correctCount || 0;
   const status = runRes?.status || "wrong";
   const score = Number.isFinite(Number(runRes?.score)) ? Number(runRes.score) : 0;
+  if (Number.isFinite(runRes?.anchorMidi)) task.anchorMidi = runRes.anchorMidi; // Oktave der Auswertung auch für die Tasten
 
   const playedDisplay = steps
     .map(s => (Number.isFinite(s.playedMidi) ? formatMidiNoteDisplay(s.playedMidi) : "?"))
