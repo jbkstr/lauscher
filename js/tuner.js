@@ -756,7 +756,8 @@ function detectTunerPitchWithProfile(rawSignal, sampleRate, prep, minFreq, maxFr
 }
 
 function readTunerColors() {
-  const cs = getComputedStyle(document.documentElement);
+  // am Canvas lesen: css/forced-colors.css setzt die Farben im Hochkontrast nur auf svg und canvas
+  const cs = getComputedStyle(document.getElementById("tunerSpectrum") || document.documentElement);
   const v = (name, fb) => (cs.getPropertyValue(name) || "").trim() || fb;
   _tuner.colors = {
     ink: v("--raccoon-dark", "#1F3342"),

@@ -6,6 +6,7 @@
 //  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen sowie --*-strong auf --sage/--peach/--lilac
 //    in allen Themes (hell & dunkel); --status-ok/-warn/-err als Fläche/Symbol ≥ 3:1 auf Seitengrund & Karte
 //  • outline: none in :focus-Regeln nur mit sichtbarem Ersatz (Rahmen, Schatten, Fläche, SVG-Strich)
+//  • Hochkontrast (css/forced-colors.css): Farbvariablen vollständig, Zustände abgedeckt, nur Systemfarben
 //  • keine Überschriften oder verschachtelten Bedienelemente in <button> (index.html)
 //  • ein-/ausblendende Ansichten ohne Hintergrundfläche, Animationsdauer passend zum Rückfall in js/navigation.js
 // Bestandsverstöße stehen bewusst sichtbar in den Allowlists unten (mit Begründung) – neue Verstöße lassen den Test scheitern.
@@ -71,6 +72,9 @@ function familyListAllowed(value, opts = {}) {
 
 const isRtlScopedRule = (node) => (node.selectors || []).length > 0 && node.selectors.every(s => /data-lang="(?:ur|ar)"|\[dir="rtl"\]/.test(s));
 
+// Variablen in :root ohne Farbe für SVG/Canvas (Schrift, Radien, Schatten, Kanten, Abdunkelung hinter Dialogen)
+const HC_NON_COLOR_TOKENS = /^--(?:font-|radius-|shadow-|tactile-|backdrop-scrim$)/;
+
 module.exports = (t) => {
   const { assert, fs, path, ROOT, getLex } = t;
   const sheets = cssLib.readStylesheets(ROOT);
@@ -94,7 +98,7 @@ module.exports = (t) => {
     const files = fs.readdirSync(path.join(ROOT, "css")).filter(f => f.endsWith(".css")).map(f => "css/" + f);
     assert.deepStrictEqual(sheets.map(s => s.file).sort(), files.sort(), "Fehlender oder doppelter Stylesheet-Link");
     assert.equal(sheets[0].file, "css/tokens-themes.css");
-    assert.equal(sheets[sheets.length - 1].file, "css/exercise-fit-touch.css");
+    assert.deepStrictEqual(sheets.slice(-2).map(s => s.file), ["css/exercise-fit-touch.css", "css/forced-colors.css"]);
     let rules = 0, decls = 0;
     cssLib.walk(tree(), (node) => {
       if (node.type === "rule") rules++;
@@ -330,6 +334,38 @@ module.exports = (t) => {
       }
     });
     assert.deepStrictEqual(bad, [], "Undefinierte Custom Properties ohne Rückfall:\n  " + bad.join("\n  "));
+  });
+
+  t.test("Hochkontrast: css/forced-colors.css wirkt nur dort, setzt sich durch und kennt alle Farbvariablen und Zustände", { tier: "fast", isolate: false }, () => {
+    const sheet = sheets.find(s => s.file === "css/forced-colors.css");
+    const media = sheet.tree.children;
+    assert.equal(media.length, 1, "Alles gehört in einen @media-Block");
+    assert.match(media[0].prelude, /^\(forced-colors: active\)$/);
+    assert.deepStrictEqual(media[0].children.map(n => n.name), ["layer"], "Alles gehört in @layer forced-colors (schlägt sonst fremdes !important nicht)");
+    const rules = [];
+    cssLib.walk(media[0], (node) => { if (node.type === "rule") rules.push(node); });
+    const weak = [];
+    const literal = [];
+    for (const node of rules) {
+      for (const d of node.decls) {
+        if (!d.important) weak.push(`${node.file}:${d.line} ${d.prop}`);
+        if (/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|color-mix)a?\(/i.test(d.value)) literal.push(`${node.file}:${d.line} ${d.prop}: ${d.value}`);
+      }
+    }
+    assert.deepStrictEqual(weak, [], "Ohne !important verliert eine Regel in @layer gegen alle übrigen:\n  " + weak.join("\n  "));
+    assert.deepStrictEqual(literal, [], "Nur Systemfarben oder --hc-*:\n  " + literal.join("\n  "));
+
+    // SVG und Canvas behalten im Hochkontrast ihre Farben – jede Farbvariable der App braucht deshalb eine Systemfarbe
+    const palette = new Set(rules.filter(n => n.selectors.join() === "svg,canvas").flatMap(n => n.decls.map(d => d.prop)));
+    const root = sheets.find(s => s.file === "css/tokens-themes.css").tree.children.find(n => n.type === "rule" && n.selectors.join() === ":root");
+    const missing = root.decls.filter(d => d.prop.startsWith("--") && !HC_NON_COLOR_TOKENS.test(d.prop) && !palette.has(d.prop)).map(d => d.prop);
+    assert.deepStrictEqual([...new Set(missing)], [], "Farbvariablen fehlen im Abschnitt „SVG & Canvas“ von css/forced-colors.css: " + missing.join(", "));
+
+    const all = rules.flatMap(n => n.selectors).join("\n");
+    for (const state of ['[aria-pressed="true"]', '[aria-checked="true"]', '[aria-selected="true"]', "[aria-current]", '[aria-invalid="true"]',
+      ".active", ".is-active", ".is-selected", ".bar-active", ".btn-correct", ".btn-wrong", ".key-correct", ".key-wrong", ".is-wrong", ":focus-visible"]) {
+      assert.ok(all.includes(state), `Zustand ${state} ist im Hochkontrast nicht erkennbar`);
+    }
   });
 
   t.test("outline: none in :focus-Regeln nur mit sichtbarem Ersatz-Fokusring (Bestand in Allowlist)", { tier: "fast", isolate: false }, () => {

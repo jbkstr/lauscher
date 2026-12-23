@@ -97,12 +97,16 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3872–5959` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
 - `L5960–6115` DIKTATE IM FLACHEN QUERFORMAT
 
-## `index.html` (4746 Zeilen) – Views, Modals & Haupt-Container
+## `css/forced-colors.css` (235 Zeilen)
 
-- **Views:** `#viewHome` (L536), `#viewCategory` (L792), `#viewPaths` (L799), `#viewPathDetail` (L802), `#viewCategoryHelp` (L809), `#viewExamSetup` (L816), `#viewTools` (L823), `#viewKnowledge` (L972), `#viewKnowledgeDetail` (L1410), `#viewSpace` (L1417), `#viewExercise` (L1633), `#viewExamResult` (L1919), `#viewWarmup` (L1926), `#viewMetronome` (L2027), `#viewTuner` (L2162), `#viewFreeplay` (L2250), `#viewFretboard` (L2352), `#viewCircle` (L2522), `#viewCapo` (L2529), `#viewNashville` (L2536), `#viewDrone` (L2557), `#viewTranspose` (L2656), `#viewPianoGuide` (L2663)
-- **Modals:** `#exerciseTutorialBackdrop` (L1897), `#mixerBackdrop` (L2863), `#settingsBackdrop` (L3013), `#breakReminderBackdrop` (L3734), `#themeUnlockBackdrop` (L3751), `#homeworkShareBackdrop` (L3770), `#homeworkStartBackdrop` (L3814), `#whySoundBackdrop` (L3838), `#hearingComparisonBackdrop` (L3857), `#dailyRoundBackdrop` (L3898), `#explorerPinBackdrop` (L3954), `#accountSheetBackdrop` (L3994), `#profileImportBackdrop` (L4287), `#aboutBackdrop` (L4331)
-- **Kern-Anker:** `#startupSplash` (L141), `#welcomeOnboarding` (L184), `#exerciseModuleCard` (L1660), `#bottomNav` (L2796), `#a11yAnnouncer` (L4609)
-- **Skript-Ladeliste:** ab `L153` (120 `<script>`-Tags)
+- `L1–235` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+
+## `index.html` (4747 Zeilen) – Views, Modals & Haupt-Container
+
+- **Views:** `#viewHome` (L537), `#viewCategory` (L793), `#viewPaths` (L800), `#viewPathDetail` (L803), `#viewCategoryHelp` (L810), `#viewExamSetup` (L817), `#viewTools` (L824), `#viewKnowledge` (L973), `#viewKnowledgeDetail` (L1411), `#viewSpace` (L1418), `#viewExercise` (L1634), `#viewExamResult` (L1920), `#viewWarmup` (L1927), `#viewMetronome` (L2028), `#viewTuner` (L2163), `#viewFreeplay` (L2251), `#viewFretboard` (L2353), `#viewCircle` (L2523), `#viewCapo` (L2530), `#viewNashville` (L2537), `#viewDrone` (L2558), `#viewTranspose` (L2657), `#viewPianoGuide` (L2664)
+- **Modals:** `#exerciseTutorialBackdrop` (L1898), `#mixerBackdrop` (L2864), `#settingsBackdrop` (L3014), `#breakReminderBackdrop` (L3735), `#themeUnlockBackdrop` (L3752), `#homeworkShareBackdrop` (L3771), `#homeworkStartBackdrop` (L3815), `#whySoundBackdrop` (L3839), `#hearingComparisonBackdrop` (L3858), `#dailyRoundBackdrop` (L3899), `#explorerPinBackdrop` (L3955), `#accountSheetBackdrop` (L3995), `#profileImportBackdrop` (L4288), `#aboutBackdrop` (L4332)
+- **Kern-Anker:** `#startupSplash` (L142), `#welcomeOnboarding` (L185), `#exerciseModuleCard` (L1661), `#bottomNav` (L2797), `#a11yAnnouncer` (L4610)
+- **Skript-Ladeliste:** ab `L154` (120 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 
@@ -164,7 +168,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`app.js`** (1890 Z.): `PWA_UPDATE_TOAST_ENABLED` (L17), `PWA_UPDATE_TOAST_KEY` (L18), `canApplyPwaUpdateNow` (L32), `tryActivatePendingPwaUpdate` (L62), `showPendingPwaUpdatedNotice` (L84), `initPwaServiceWorker` (L121), `initKeyboardFocusVisibility` (L204)
 - **`js/warmup.js`** (1993 Z.): `syncWarmupBreathLegendActive` (L777), `renderWarmupBreathLegend` (L785), `stopWarmupBreathPhaseTimer` (L865), `startWarmupBreathPhaseTimer` (L872), `stopWarmupSirenAnimation` (L892), `renderWarmupSirenStage` (L915), `startWarmupSirenAnimation` (L972)
 - **`js/metronome.js`** (1061 Z.): `syncMetronomeTransportUI` (L103), `startMetronome` (L312), `stopMetronome` (L343), `openMetronomeBpmEditor` (L368), `closeMetronomeBpmEditor` (L379), `renderMetronomeBpmUI` (L450), `handleMetronomeTap` (L508)
-- **`js/tuner.js`** (2558 Z.): `applyTunerBandpass` (L162), `buildTunerGauge` (L774), `renderTunerBadges` (L1106), `renderTunerReadout` (L1141), `renderTunerStrings` (L1202), `renderTunerContextRow` (L1232), `syncTunerDisplayModeUI` (L1273)
+- **`js/tuner.js`** (2559 Z.): `applyTunerBandpass` (L162), `buildTunerGauge` (L775), `renderTunerBadges` (L1107), `renderTunerReadout` (L1142), `renderTunerStrings` (L1203), `renderTunerContextRow` (L1233), `syncTunerDisplayModeUI` (L1274)
 - **`js/pitch-capture.js`** (356 Z.): `isPitchCaptureRunning` (L53), `isPitchCaptureBluetooth` (L57), `setPitchCaptureListener` (L62), `setPitchCaptureFloorFrozen` (L70), `startPitchCapture` (L90), `startPitchCaptureInternal` (L99), `stopPitchCapture` (L235)
 - **`js/sing-match.js`** (2013 Z.): `evaluateSungPitch` (L245), `evaluateSungSequence` (L392), `closeSingMatchMicUnattended` (L491), `stopSingMatchCapture` (L498), `startSingMatchRound` (L547), `playSingMatchPrompt` (L696), `applySingSequenceResult` (L919)
 - **`js/sing-melody.js`** (564 Z.): `getSingMelodyLevelConfig` (L66), `getSingMelodyLevelLabel` (L71), `getSingMelodyLevelDesc` (L83), `buildSingMelodyDegreeIndices` (L103), `generateSingMelodyExercise` (L183), `buildTutorialSingMelodySvg` (L351), `buildCuratedSingMelodyDemoExercise` (L381)

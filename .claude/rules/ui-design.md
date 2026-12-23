@@ -30,7 +30,7 @@ paths:
 
 # UI-Design & Ansichten
 
-Die Link-Reihenfolge in `index.html` bestimmt die Kaskade von `css/tokens-themes.css` bis `css/exercise-fit-touch.css`. Sektionen und lokale Zeilennummern stehen in [CODEBASE_MAP.md](../../CODEBASE_MAP.md). CSS-`url(...)` bezieht sich auf `css/`, etwa `url("icons/app-icon.jpg")`.
+Die Link-Reihenfolge in `index.html` bestimmt die Kaskade von `css/tokens-themes.css` bis `css/exercise-fit-touch.css`; zuletzt lädt `css/forced-colors.css` (nur Hochkontrast). Sektionen und lokale Zeilennummern stehen in [CODEBASE_MAP.md](../../CODEBASE_MAP.md). CSS-`url(...)` bezieht sich auf `css/`, etwa `url("icons/app-icon.jpg")`.
 
 ## Gemeinsame Regeln
 
@@ -39,6 +39,7 @@ Die Link-Reihenfolge in `index.html` bestimmt die Kaskade von `css/tokens-themes
 - **Schrift:** Basis-UI & Fließtext nur **Lauscher Sans**, dosierte Überschriften/Marke/Bühnen-Titel über `--font-display` (**Lauscher Display**). Keine anderen `font-family`-Werte (Ausnahme SVG-`<text>`/Canvas: „Lauscher Sans“). Details & Build-Skripte: [ui-themes.md](ui-themes.md#schriften).
 
 - **Kontrast:** Nebentexte nicht mit `opacity` abschwächen, sondern mit Farbe (auf neutraler Fläche `--text-muted`, auf farbiger `inherit`); die Abstufung tragen Größe und Schriftschnitt. Jede Deckkraft < 1 auf Schrift verlangt sonst eine Einordnung im Kontrast-Checker ([testing.md](testing.md#check-projectpy-test-scopepy--finishpy)).
+- **Hochkontrast (`forced-colors`, Windows-Kontrastdesigns):** Der Browser entfernt Flächen, Schatten und Verläufe; nur [css/forced-colors.css](../../css/forced-colors.css) stellt Zustände wieder her (gewählt/richtig = gefüllt, falsch = gestrichelt, unvollständig = gepunktet). Zustände über `aria-pressed`/`-checked`/`-selected`/`-current` oder die üblichen Klassen (`.active`, `.is-active`, `.is-selected`, `.is-wrong` …) an `button` sind automatisch abgedeckt. Neue Farbvariablen, reine Farbpunkte/-balken, Überlagerungen ohne Rahmen und Zustände im SVG dort ergänzen. Canvas-Farben per `getComputedStyle(canvas)` lesen. Prüfen: Playwright-Kontext mit `forcedColors: "active"`, `colorScheme` hell und dunkel.
 - **Browser-Rückfälle:** Neue `color-mix()`-Deklarationen bekommen davor eine einfache Farbe als Rückfall; Layouts, die von `@container exstage` abhängen, brauchen eine Entsprechung unter `:root.no-container-queries` (Klasse setzt app.js per `CSS.supports`). In `#viewExercise` reichen meist die `.fit-*`-Stufen (Rückfall-Regeln mit `:where(:root.no-container-queries …)`-Präfix halten die Spezifität gleich); `#viewWarmup` hat keine `.fit-Stufen` und nutzt Medienabfragen über die Fensterhöhe. Jede Bühnenart steht mit Begründung in `NO_CONTAINER_QUERY_FALLBACKS` (guards-css.test.js). Prüfen: `runLauscherSmoke({ emulateNoContainerQueries: true })` entfernt im iframe alle `@container`-Regeln wie Safari 15.4–15.x; `profilePatch` setzt Profil-Optionen für den Lauf (z. B. Abstandshilfe). Mindestversionen: Tabelle in [README.md](../../README.md#browser-support).
 - **Safe-Areas:** `viewport-fit=cover` in index.html, Abstände über `env(safe-area-inset-*)` bzw. `--safe-area-inset-*` (z. B. `.app-shell`). Neue randnahe Vollbild-Elemente ebenso absichern.
 

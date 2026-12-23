@@ -1167,9 +1167,9 @@ function invalidateSingMatchColors() {
   _singMatch.colors = null;
 }
 
-function readSingMatchColors(stage, force = false) {
+function readSingMatchColors(canvas, force = false) {
   if (!force && _singMatch.colors) return _singMatch.colors;
-  const cs = stage && typeof getComputedStyle === "function" ? getComputedStyle(stage) : null;
+  const cs = canvas && typeof getComputedStyle === "function" ? getComputedStyle(canvas) : null;
   const v = (name, fallback) => (cs?.getPropertyValue(name) || "").trim() || fallback;
   const colors = {
     grid: v("--border-soft", "rgba(0,0,0,0.12)"),
@@ -1397,7 +1397,7 @@ function drawSingMatchTrace() {
   g.clearRect(0, 0, cssW, cssH);
   // Spur läuft immer links → rechts (Zeit), auch bei RTL-Sprachen; sonst rutschen die Tonnamen aus dem Bild
   if ("direction" in g) g.direction = "ltr";
-  const colors = readSingMatchColors(document.getElementById("centralStageCard"));
+  const colors = readSingMatchColors(canvas);
   if (isSingSequenceTask(ex.singTask)) {
     drawSingSequenceTrace(g, cssW, cssH, colors, ex);
     return;

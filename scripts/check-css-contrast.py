@@ -1187,7 +1187,8 @@ class Model:
         for node, anc in walk(self.tree):
             if node.type != "rule":
                 continue
-            if any(a.type == "at" and a.name in ("keyframes", "-webkit-keyframes", "font-face", "page") for a in anc):
+            if any(a.type == "at" and (a.name in ("keyframes", "-webkit-keyframes", "font-face", "page")
+                   or (a.name == "media" and "forced-colors: active" in a.prelude)) for a in anc):
                 continue
             ctx_parts = [("@%s %s" % (a.name, a.prelude)).strip() for a in anc if a.type == "at"]
             context = " | ".join(ctx_parts)
