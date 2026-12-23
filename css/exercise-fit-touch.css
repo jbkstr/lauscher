@@ -118,6 +118,12 @@
   font-weight: 800;
 }
 
+/* Hierher springt der Fokus nach jeder Antwort: Ohne Abstand ginge der dunkle Ring am dunklen Knopf unter */
+#examPostAnswerBar .exam-next-btn:focus-visible {
+  outline: 2px solid var(--raccoon-dark);
+  outline-offset: 2px;
+}
+
 #examPostAnswerBar .exam-next-btn:active {
   transform: scale(0.985);
   box-shadow: none;
@@ -1545,21 +1551,28 @@
   }
 }
 
-/* Nach der Antwort übernimmt „Weiter“ die Transportleiste der Kombi-Prüfung. */
-#exerciseDockBar.is-mixed-exam-next > :is(#playBtn, #skipBtn, #loopToggleBtn) {
+/* Nach der Antwort in der Prüfung übernimmt „Nächste Frage“ die Transportleiste. */
+#exerciseDockBar.is-exam-next > :is(#playBtn, #skipBtn, #loopToggleBtn) {
   display: none;
 }
 
-#exerciseDockBar.is-mixed-exam-next > #examPostAnswerBar {
+#exerciseDockBar.is-exam-next > #examPostAnswerBar {
   grid-column: 1 / -1;
   width: 100%;
-  margin: 0;
 }
 
-#exerciseDockBar.is-mixed-exam-next #examNextQuestionBtn {
+#exerciseDockBar.is-exam-next #examNextQuestionBtn {
+  align-items: center;
   width: 100%;
   min-height: 44px;
   padding-block: 0.3rem;
+}
+
+/* Flache Leiste: Platz für den Fokusring lassen */
+@media (orientation: landscape) and (max-height: 540px) {
+  #exerciseDockBar.is-exam-next #examNextQuestionBtn {
+    min-height: 38px;
+  }
 }
 
 /* Kombi-Prüfung im sehr flachen Querformat: Kopfzeile nennt bereits Modus und Frage.

@@ -2624,8 +2624,37 @@ html.is-pinch-zoomed .view-container {
     margin-bottom: 0;
   }
 
-  #viewExercise > .bottom-dock > #examPostAnswerBar:not(.hidden) {
-    margin-top: auto;
+  /* MIDI-Übungen: Die Bildschirm-Klaviatur füllt die Resthöhe samt Notennamen; erst unter der Mindesthöhe verdichtet sich
+     die Übung. Das Feld darunter bleibt möglichst einzeilig, „Keyboard verbinden“ steckt schon in der Pille „Kein Keyboard“. */
+  #viewExercise > .bottom-dock .solfege-keyboard-wrap.is-midi-fallback:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    min-height: 72px;
+  }
+
+  #viewExercise > .bottom-dock .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  #viewExercise .midi-play-pad-wrap.has-screen-kb .midi-pad-card {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem 0.6rem;
+    padding-block: 0.3rem;
+  }
+
+  #viewExercise .midi-play-pad-wrap.has-screen-kb .midi-pad-top {
+    order: 1;
+  }
+
+  #viewExercise .midi-play-pad-wrap.has-screen-kb :is(.midi-pad-conn, .midi-pad-top:not(:has(.midi-pad-mini-actions))) {
+    display: none;
+  }
+
+  #viewExercise .midi-play-pad-wrap.has-screen-kb:not(:has(.midi-pad-mini-actions, .midi-pad-body)) {
+    display: none;
   }
 
   /* Einsing-Helfer im flachen Querformat: links ein kompaktes Steuerpult (Kopfkarte → Klaviatur &
@@ -4293,7 +4322,15 @@ html.is-pinch-zoomed .view-container {
 
   #viewExercise.fit-3.fit-4 .midi-pad-card {
     padding: 0.18rem 0.4rem;
-    gap: 0.1rem;
+    gap: 0.1rem 0.5rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .midi-play-pad-wrap.has-screen-kb .midi-pad-card {
+    padding-block: 0;
+  }
+
+  #viewExercise.fit-3.fit-4 > .bottom-dock .solfege-keyboard-wrap.is-midi-fallback:not(.hidden) {
+    min-height: 64px;
   }
 
   #viewExercise.fit-3 .melody-rhythm-picker {

@@ -762,6 +762,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("examNextQuestionBtn")?.addEventListener("click", () => {
     if (state.exam?.active) advanceExamQuestion();
   });
+  // Der Fokus springt nach der Antwort hierher: Gehaltenes Enter darf das Ergebnis nicht gleich überspringen
+  document.getElementById("examNextQuestionBtn")?.addEventListener("keydown", (e) => {
+    if (e.repeat) e.preventDefault();
+  });
   document.getElementById("examAbortBtn")?.addEventListener("click", () => {
     requestExamAbort();
   });
