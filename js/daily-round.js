@@ -1,12 +1,14 @@
 /**
  * Lauscher • Tagesrunde (Phase 1, Schritt 5)
- * Eine kurze, geführte Übe-Runde aus bis zu drei Teilen, zusammengestellt aus dem eigenen Stand:
+ * Eine kurze, geführte Übe-Runde aus bis zu vier Teilen, zusammengestellt aus dem eigenen Stand:
  *   1. Aufwärmen     – etwas, das zuletzt gut lief (levelStats), sonst der aktuelle Übungsstand.
  *      Auffrischen   – statt Aufwärmen, wenn eine sichere Stufe wieder fällig ist (Auffrisch-Plan in
  *                      js/categories.js); der Teil hat dann genug Aufgaben für den Auffrisch-Check
  *   2. Feinschliff   – stärkstes Verwechslungs-Paar mit Vergleichs-Drill (js/practice-insights.js),
  *                      sonst die Übung mit den höchsten Schwächen-Gewichten bzw. die schwächste Stufe
  *   3. Neuer Impuls  – nächste nicht sichere Stufe aus den Schwerpunkt-Kategorien, bevorzugt länger nicht geübt
+ *   4. Ausklang      – wenige Aufgaben aus einer sicheren Stufe, damit die Runde leicht endet. Sie kommen vom
+ *                      Aufwärmen, die Runde wird nicht länger
  * Gezählt wird nach Aufgaben (gelöst oder übersprungen), nicht nach Zeit. Während der Runde ist
  * „Automatisch weiter“ an; Übungseinstellungen und Übungsstand werden danach exakt wiederhergestellt.
  * Anbindung: beforeDailyRoundExercise()/afterDailyRoundExerciseGenerated() in generateExercise(),
@@ -27,7 +29,9 @@ const DAILY_ROUND_REFRESH_COOLDOWN_DAYS = 2;              // mindestens 2 Tage A
 const DAILY_ROUND_WARMUP_MIN_RECENT = 5;
 const DAILY_ROUND_WARMUP_MIN_RATE = 0.8;
 const DAILY_ROUND_WEAK_SCOPE_MIN = 1.5;
-const DAILY_ROUND_BLOCK_KINDS = ["refresh", "warmup", "polish", "impulse"];
+const DAILY_ROUND_BLOCK_KINDS = ["refresh", "warmup", "polish", "impulse", "closing"];
+const DAILY_ROUND_CLOSING_ENABLED = true;
+const DAILY_ROUND_CLOSING_TASKS = { 6: 1, 12: 2, 21: 3 };
 
 // Übungen der Tagesrunde (v1): aus EXERCISE_MODE_REGISTRY (js/catalogs.js) abgeleitet.
 // Stufen in sinnvoller Lern-Reihenfolge (Intervalle: Dur → Moll → chromatisch; ohne eigene Auswahl).
@@ -291,12 +295,15 @@ function pickDailyRoundRefreshTarget(preferred = null) {
   return makeDailyRoundTarget(parsed.mode, parsed.level);
 }
 
+function isDailyRoundLevelGoingWell(stats) {
+  return Boolean(stats) && stats.recentTotal >= DAILY_ROUND_WARMUP_MIN_RECENT
+    && stats.recentFirstTry / stats.recentTotal >= DAILY_ROUND_WARMUP_MIN_RATE;
+}
+
 /** Aufwärmen: kürzlich geübte Stufe mit guter Trefferquote → aktueller Übungsstand → Einstieg der Schwerpunkte */
 function pickDailyRoundWarmupTarget(entries, exclude, avoidDuplicate = false) {
   const good = entries
-    .filter(e => isDailyRoundModeAllowed(e.mode) && e.nodeKey !== exclude?.nodeKey &&
-      e.stats.recentTotal >= DAILY_ROUND_WARMUP_MIN_RECENT &&
-      e.stats.recentFirstTry / e.stats.recentTotal >= DAILY_ROUND_WARMUP_MIN_RATE)
+    .filter(e => isDailyRoundModeAllowed(e.mode) && e.nodeKey !== exclude?.nodeKey && isDailyRoundLevelGoingWell(e.stats))
     .sort((a, b) => b.stats.lastDay - a.stats.lastDay
       || (b.stats.recentFirstTry / b.stats.recentTotal) - (a.stats.recentFirstTry / a.stats.recentTotal));
   // Lieber eine andere Übung als der Feinschliff
@@ -319,6 +326,29 @@ function pickDailyRoundWarmupTarget(entries, exclude, avoidDuplicate = false) {
     }
   }
   return null;
+}
+
+/**
+ * Ausklang: eine sichere Stufe, bevorzugt aus dem Lernpfad, dann aus den Schwerpunkten, dann aus dem Rest. Innerhalb dieser
+ * Gruppen stehen Stufen hinten, die schon in der Runde vorkommen oder zum Auffrischen fällig sind. Sonst kommt die am
+ * längsten nicht geübte zuerst, so wechselt der Ausklang von Runde zu Runde. Ohne sichere Stufe: der erste Teil der Runde, falls er zuletzt gut lief, sonst
+ * die Einstiegsstufe seiner Übung. null, wenn es nur dieselbe Stufe wie im Teil davor gäbe.
+ */
+function pickDailyRoundClosingTarget(entries, blocks, reached = null) {
+  const lastKey = blocks[blocks.length - 1].nodeKey;
+  const usedKeys = new Set(blocks.map(block => block.nodeKey));
+  const focused = getFocusedHomeCategories(state?.profile);
+  const rank = ({ nodeKey, mode, stats }) => (reached?.has(nodeKey) ? 0 : (focused.has(getCategoryForMode(mode)) ? 4 : 8))
+    + (stats.needsRefresh ? 2 : 0) + (usedKeys.has(nodeKey) ? 1 : 0);
+  const secure = entries
+    .filter(e => e.stats.mastered && e.nodeKey !== lastKey)
+    .sort((a, b) => rank(a) - rank(b) || a.stats.lastDay - b.stats.lastDay)[0];
+  if (secure) return makeDailyRoundTarget(secure.mode, secure.level);
+
+  const { mode, level, nodeKey } = blocks[0];
+  const target = makeDailyRoundTarget(mode, isDailyRoundLevelGoingWell(getPracticeNodeStats(nodeKey))
+    ? level : getDailyRoundAllowedLevels(mode)[0]);
+  return target?.nodeKey === lastKey ? null : target;
 }
 
 /** Kategorien für „Neuer Impuls“: Schwerpunkte zuerst (ohne Schwerpunkt alle) */
@@ -354,7 +384,8 @@ function pickDailyRoundImpulseTarget(entries, usedModes) {
 
 /**
  * Rundenplan: { length, blocks: [{ kind, mode, level, nodeKey, quota, drill? }] }.
- * Fehlt ein sinnvoller Teil oder wäre er doppelt, wird er weggelassen und die Aufgaben verteilt.
+ * Fehlt ein sinnvoller Teil oder wäre er doppelt, wird er weggelassen und die Aufgaben verteilt. Nur der Ausklang darf eine
+ * Stufe der Runde wiederholen.
  */
 function buildDailyRoundPlan(length = getDailyRoundLength()) {
   const total = DAILY_ROUND_LENGTHS.includes(length) ? length : DAILY_ROUND_DEFAULT_LENGTH;
@@ -392,9 +423,15 @@ function buildDailyRoundPlan(length = getDailyRoundLength()) {
   let open = blocks.length;
   const checkTasks = typeof NODE_REFRESH_CHECK_TASKS === "number" ? NODE_REFRESH_CHECK_TASKS : 3;
   const refreshBlock = blocks.find(b => b.kind === "refresh");
-  if (refreshBlock && blocks.length > 1 && total >= DAILY_ROUND_DEFAULT_LENGTH) {
+  const hasFixedCheck = Boolean(refreshBlock && blocks.length > 1 && total >= DAILY_ROUND_DEFAULT_LENGTH);
+  // In der kurzen Runde gehört auch der Ausklang zum Auffrisch-Check, sonst bräuchte der drei statt zwei Runden.
+  const closing = !DAILY_ROUND_CLOSING_ENABLED ? null
+    : (refreshBlock && !hasFixedCheck && blocks.length > 1 ? refresh : pickDailyRoundClosingTarget(entries, blocks, path?.reached));
+  // Seine Aufgaben kommen vom ersten Teil. Neben dem festen Check geben Feinschliff & Neues ab, in der normalen Runde nur eine.
+  const closingTasks = !closing ? 0 : (hasFixedCheck && total === DAILY_ROUND_DEFAULT_LENGTH ? 1 : DAILY_ROUND_CLOSING_TASKS[total]);
+  if (hasFixedCheck) {
     refreshBlock.quota = checkTasks;
-    remaining -= refreshBlock.quota;
+    remaining -= checkTasks + closingTasks;
     open -= 1;
   }
   const base = Math.floor(remaining / open);
@@ -404,6 +441,10 @@ function buildDailyRoundPlan(length = getDailyRoundLength()) {
     block.quota = base + (rest > 0 ? 1 : 0);
     if (rest > 0) rest -= 1;
   });
+  if (closing) {
+    if (!hasFixedCheck) blocks[0].quota -= closingTasks;
+    blocks.push({ kind: "closing", ...path?.reached.get(closing.nodeKey), ...closing, quota: closingTasks });
+  }
   return { length: total, blocks };
 }
 
@@ -417,6 +458,7 @@ function getDailyRoundBlockLabel(kind) {
   if (kind === "polish") return tr("Feinschliff", "Fine-tuning");
   if (kind === "impulse") return tr("Neuer Impuls", "Something new");
   if (kind === "refresh") return tr("Auffrischen", "Refresher");
+  if (kind === "closing") return tr("Ausklang", "Wind-down");
   return tr("Aufwärmen", "Warm-up");
 }
 
@@ -737,9 +779,9 @@ function buildDailyRoundSummary(r, { completed }) {
     try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
     if (label) notes.push(tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label }));
   });
-  // 3. Ein Teil ganz ohne Fehlversuch
+  // 3. Ein Teil ganz ohne Fehlversuch. Der Ausklang ist leicht gewählt, dafür gibt es kein Lob
   r.blockStats.forEach((bs, idx) => {
-    if (notes.length >= 2 || bs.done < 2 || bs.firstTry !== bs.done) return;
+    if (notes.length >= 2 || bs.done < 2 || bs.firstTry !== bs.done || r.plan.blocks[idx].kind === "closing") return;
     notes.push(tf("{block} · Du hast alle {n} Aufgaben auf Anhieb gelöst.", "{block} · You got all {n} tasks right on the first try.", {
       n: bs.done,
       block: getDailyRoundBlockLabel(r.plan.blocks[idx].kind)

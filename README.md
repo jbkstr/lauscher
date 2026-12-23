@@ -45,7 +45,7 @@ Every category has graded levels, listening aids (A/B comparison, root/bass reve
 
 ## Guided Practice & Accessibility
 
-- **Daily Round:** automatically blends warmup, refinement, spaced refresh of mastered levels and something new into one short session.
+- **Daily Round:** automatically blends warmup, refinement, spaced refresh of mastered levels, something new and an easy wind-down into one short session.
 - **Learning Paths:** structured multi-stage tracks with derived progress straight from your regular practice.
 - **Saved Exercises & Practice Mixes:** bookmark any exercise setup or chain multiple exercises into timed or count-based routines.
 - **Practice Insights:** local practice calendar coloured by active practice time, weekly goal tracking, plus **Tricky Spots** and targeted comparison drills for frequently confused items.
