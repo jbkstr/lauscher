@@ -19404,5 +19404,255 @@ registerColocatedPhrases({
     ur: "ابھی سنی گئی ایک آواز کے ساتھ: {item}",
     tr: "Az önce duyduğun bir sesle: {item}",
     ar: "مع صوت سمعته قبل قليل: {item}"
+  },
+  "Musik gehört": {
+    fr: "Musique écoutée",
+    es: "Música escuchada",
+    it: "Musica ascoltata",
+    pl: "Słuchanie muzyki",
+    uk: "Слухання музики",
+    ur: "موسیقی سنی",
+    tr: "Müzik dinlendi",
+    ar: "استماع إلى الموسيقى"
+  },
+  "Die Klänge sind noch nicht geladen. Bitte versuch es gleich noch einmal.": {
+    fr: "Les sons ne sont pas encore chargés. Réessaie dans un instant.",
+    es: "Los sonidos aún no se han cargado. Vuelve a intentarlo en un momento.",
+    it: "I suoni non sono ancora caricati. Riprova tra un attimo.",
+    pl: "Dźwięki nie są jeszcze wczytane. Spróbuj ponownie za chwilę.",
+    uk: "Звуки ще не завантажилися. Спробуй ще раз за мить.",
+    ur: "آوازیں ابھی لوڈ نہیں ہوئیں۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
+    tr: "Sesler henüz yüklenmedi. Birazdan tekrar dene.",
+    ar: "لم تُحمَّل الأصوات بعد. حاول مرة أخرى بعد قليل."
+  },
+  "will nach Hause und biegt ab": {
+    fr: "veut rentrer à la maison, puis bifurque",
+    es: "quiere volver a casa y se desvía",
+    it: "vuole tornare a casa, poi devia",
+    pl: "chce wrócić do domu, ale skręca",
+    uk: "прямує додому, але звертає вбік",
+    ur: "گھر کی طرف چلتا ہے، پھر مڑ جاتا ہے",
+    tr: "eve yönelir, sonra yoldan sapar",
+    ar: "تتجه إلى البيت ثم تنعطف"
+  },
+  "kommt zu Hause an": {
+    fr: "arrive à la maison",
+    es: "llega a casa",
+    it: "arriva a casa",
+    pl: "dociera do domu",
+    uk: "приходить додому",
+    ur: "گھر پہنچ جاتا ہے",
+    tr: "eve varır",
+    ar: "تصل إلى البيت"
+  },
+  "mit großer Sexte": {
+    fr: "avec sixte majeure",
+    es: "con sexta mayor",
+    it: "con sesta maggiore",
+    pl: "z sekstą wielką",
+    uk: "з великою секстою",
+    ur: "میجر سکستھ کے ساتھ",
+    tr: "büyük altılıyla",
+    ar: "بسادسة كبيرة"
+  },
+  "mit kleiner Sexte": {
+    fr: "avec sixte mineure",
+    es: "con sexta menor",
+    it: "con sesta minore",
+    pl: "z sekstą małą",
+    uk: "з малою секстою",
+    ur: "مائنر سکستھ کے ساتھ",
+    tr: "küçük altılıyla",
+    ar: "بسادسة صغيرة"
+  },
+  "zieht zu Mi": {
+    fr: "tend vers Mi",
+    es: "tiende a Mi",
+    it: "tende al Mi",
+    pl: "dąży do Mi",
+    uk: "тяжіє до Mi",
+    ur: "Mi کی طرف کھنچتا ہے",
+    tr: "Mi’ye çekilir",
+    ar: "تنجذب نحو Mi"
+  },
+  "zieht zu Do": {
+    fr: "tend vers Do",
+    es: "tiende a Do",
+    it: "tende al Do",
+    pl: "dąży do Do",
+    uk: "тяжіє до Do",
+    ur: "Do کی طرف کھنچتا ہے",
+    tr: "Do’ya çekilir",
+    ar: "تنجذب نحو Do"
+  },
+  "das Holz allein": {
+    fr: "le woodblock seul",
+    es: "solo el woodblock",
+    it: "solo il woodblock",
+    pl: "sam woodblock",
+    uk: "лише вудблок",
+    ur: "صرف ووڈ بلاک",
+    tr: "yalnızca woodblock",
+    ar: "وود بلوك وحده"
+  },
+  "derselbe Rhythmus als Musik": {
+    fr: "le même rythme en musique",
+    es: "el mismo ritmo hecho música",
+    it: "lo stesso ritmo in musica",
+    pl: "ten sam rytm jako muzyka",
+    uk: "той самий ритм як музика",
+    ur: "وہی ردھم موسیقی کی صورت میں",
+    tr: "aynı ritim müzik olarak",
+    ar: "الإيقاع نفسه في موسيقى"
+  },
+  "Heute nur hören": {
+    fr: "Aujourd’hui, juste écouter",
+    es: "Hoy, solo escuchar",
+    it: "Oggi solo ascolto",
+    pl: "Dziś tylko słuchanie",
+    uk: "Сьогодні лише слухаю",
+    ur: "آج صرف سننا",
+    tr: "Bugün sadece dinle",
+    ar: "اليوم استماع فقط"
+  },
+  "Hörpause": {
+    fr: "Pause d’écoute",
+    es: "Pausa para escuchar",
+    it: "Pausa d’ascolto",
+    pl: "Przerwa na słuchanie",
+    uk: "Музична пауза",
+    ur: "سننے کا وقفہ",
+    tr: "Dinleme molası",
+    ar: "استراحة استماع"
+  },
+  "Stück {n} von {total}": {
+    fr: "Morceau {n} sur {total}",
+    es: "Pieza {n} de {total}",
+    it: "Brano {n} di {total}",
+    pl: "Utwór {n} z {total}",
+    uk: "Твір {n} з {total}",
+    ur: "دھن {n} از {total}",
+    tr: "Parça {n} / {total}",
+    ar: "المقطوعة {n} من {total}"
+  },
+  "Anhören": {
+    fr: "Écouter",
+    es: "Escuchar",
+    it: "Ascolta",
+    pl: "Posłuchaj",
+    uk: "Слухати",
+    ur: "سنیں",
+    tr: "Dinle",
+    ar: "استمع"
+  },
+  "Schön, dass du zugehört hast": {
+    fr: "Merci d’avoir écouté",
+    es: "Gracias por escuchar",
+    it: "Grazie per l’ascolto",
+    pl: "Dziękujemy za wysłuchanie",
+    uk: "Дякуємо, що слухаєш",
+    ur: "سننے کا شکریہ",
+    tr: "Dinlediğin için teşekkürler",
+    ar: "شكرًا لاستماعك"
+  },
+  "Heute zählt als Übungstag.": {
+    fr: "Aujourd’hui compte comme jour d’entraînement.",
+    es: "Hoy cuenta como día de práctica.",
+    it: "Oggi conta come giorno di pratica.",
+    pl: "Dzisiejszy dzień liczy się jako dzień ćwiczeń.",
+    uk: "Сьогодні зараховано як день занять.",
+    ur: "آج کا دن مشق کے دن میں شمار ہوتا ہے۔",
+    tr: "Bugün çalışma günü sayılıyor.",
+    ar: "يُحتسب اليوم يوم تمرين."
+  },
+  "Zeit zum Zuhören": {
+    fr: "Un moment pour écouter",
+    es: "Momento de escuchar",
+    it: "È il momento di ascoltare",
+    pl: "Czas na słuchanie",
+    uk: "Час послухати",
+    ur: "سننے کا وقت",
+    tr: "Dinleme zamanı",
+    ar: "وقت الاستماع"
+  },
+  "Klänge aus deiner Runde kehren als Musik wieder. Du musst nichts tun.": {
+    fr: "Des sons de ta séance reviennent en musique. Tu n’as rien à faire.",
+    es: "Los sonidos de tu ronda vuelven hechos música. No tienes que hacer nada.",
+    it: "I suoni del tuo giro ritornano in musica. Non devi fare nulla.",
+    pl: "Dźwięki z twojej rundy wracają jako muzyka. Nie musisz nic robić.",
+    uk: "Звуки з твого кола повертаються як музика. Робити нічого не треба.",
+    ur: "آپ کے راؤنڈ کی آوازیں موسیقی بن کر لوٹتی ہیں۔ آپ کو کچھ نہیں کرنا۔",
+    tr: "Turundaki sesler müzik olarak geri dönüyor. Hiçbir şey yapman gerekmiyor.",
+    ar: "تعود أصوات جولتك في موسيقى. لا يلزمك فعل أي شيء."
+  },
+  "Ein wenig Musik zum Zurücklehnen. Du musst nichts tun.": {
+    fr: "Un peu de musique pour te détendre. Tu n’as rien à faire.",
+    es: "Un poco de música para relajarte. No tienes que hacer nada.",
+    it: "Un po’ di musica per rilassarti. Non devi fare nulla.",
+    pl: "Trochę muzyki na chwilę odpoczynku. Nie musisz nic robić.",
+    uk: "Трохи музики для відпочинку. Робити нічого не треба.",
+    ur: "آرام سے سننے کے لیے تھوڑی سی موسیقی۔ آپ کو کچھ نہیں کرنا۔",
+    tr: "Arkana yaslanman için biraz müzik. Hiçbir şey yapman gerekmiyor.",
+    ar: "قليل من الموسيقى للاسترخاء. لا يلزمك فعل أي شيء."
+  },
+  "Angehalten": {
+    fr: "En pause",
+    es: "En pausa",
+    it: "In pausa",
+    pl: "Wstrzymano",
+    uk: "На паузі",
+    ur: "وقتی طور پر رکا",
+    tr: "Duraklatıldı",
+    ar: "متوقف مؤقتًا"
+  },
+  "Weiter hören": {
+    fr: "Continuer l’écoute",
+    es: "Seguir escuchando",
+    it: "Continua l’ascolto",
+    pl: "Słuchaj dalej",
+    uk: "Слухати далі",
+    ur: "سننا جاری رکھیں",
+    tr: "Dinlemeye devam et",
+    ar: "متابعة الاستماع"
+  },
+  "Beenden": {
+    fr: "Terminer",
+    es: "Terminar",
+    it: "Termina",
+    pl: "Zakończ",
+    uk: "Завершити",
+    ur: "ختم کریں",
+    tr: "Bitir",
+    ar: "إنهاء"
+  },
+  "Nächstes Stück": {
+    fr: "Morceau suivant",
+    es: "Siguiente pieza",
+    it: "Brano successivo",
+    pl: "Następny utwór",
+    uk: "Наступний твір",
+    ur: "اگلی دھن",
+    tr: "Sonraki parça",
+    ar: "المقطوعة التالية"
+  },
+  "Als Nächstes: {topic}": {
+    fr: "Ensuite : {topic}",
+    es: "A continuación: {topic}",
+    it: "Tra poco: {topic}",
+    pl: "Następnie: {topic}",
+    uk: "Далі: {topic}",
+    ur: "اس کے بعد: {topic}",
+    tr: "Sırada: {topic}",
+    ar: "التالي: {topic}"
+  },
+  "Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben, und der Tag zählt als Übungstag.": {
+    fr: "Dix courts morceaux à écouter. L’écran nomme les sons au moment où ils résonnent. Il n’y a pas d’exercices, et la journée compte comme jour d’entraînement.",
+    es: "Diez piezas cortas para escuchar. La pantalla nombra los sonidos en cuanto suenan. No hay ejercicios y el día cuenta como día de práctica.",
+    it: "Dieci brevi brani da ascoltare. Lo schermo nomina i suoni appena risuonano. Non ci sono esercizi e la giornata conta come giorno di pratica.",
+    pl: "Dziesięć krótkich utworów do słuchania. Ekran podaje nazwy brzmień, gdy tylko się pojawią. Nie ma zadań, a dzień liczy się jako dzień ćwiczeń.",
+    uk: "Десять коротких творів для слухання. Екран називає звучання, щойно вони лунають. Завдань немає, а день зараховується як день занять.",
+    ur: "سننے کے لیے دس مختصر دھنیں۔ آوازیں بجتے ہی اسکرین ان کے نام دکھاتی ہے۔ کوئی مشق حل نہیں کرنی، اور دن مشق کے دن میں شمار ہوتا ہے۔",
+    tr: "Dinlemek için on kısa parça. Sesler duyulur duyulmaz ekranda adları görünür. Görev yok ve gün, çalışma günü sayılır.",
+    ar: "عشر مقطوعات قصيرة للاستماع. تعرض الشاشة أسماء الأصوات فور سماعها. لا توجد تمارين، ويُحتسب اليوم يوم تمرين."
   }
 });

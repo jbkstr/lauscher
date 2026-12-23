@@ -104,7 +104,7 @@ module.exports = (t) => {
     assert.equal(choice.phrase.id === "minor" ? choice.motif : "m6", "m6");
   });
 
-  t.test("Schlussmusik: nie dieselbe Phrase zweimal hintereinander, alle Fassungen kommen dran", { isolate: LEX }, (ctx) => {
+  t.test("Schlussmusik: nie dieselbe Phrase zweimal hintereinander, alle Fassungen kommen dran", LEX, (ctx) => {
     ctx.resetAppState();
     const modes = Object.keys(getLex("MODE_CATEGORY_MAP"));
     const rounds = ctx.iterations({ fast: 40, standard: 400, deep: 3000 });
@@ -162,7 +162,7 @@ module.exports = (t) => {
     const finish = () => { sb.beginRoundEnd(); sb.finishRoundWithMusic(run, summary); };
     return { state, timers, dom, log, run, summary, finish };
   }
-  const FLOW = { isolate: LEX };
+  const FLOW = LEX;
 
   t.test("Schlussmusik: erklingt vor dem Rückblick, der von selbst folgt", FLOW, (ctx) => {
     const { timers, log, finish } = setup(ctx);

@@ -14,7 +14,7 @@ paths:
 # Daten, Profil & Speicher
 
 - **Speicher-Schlüssel (alles lokal, jeder Zugriff in `try/catch`):**
-  - `localStorage`: `lauschebaer_profile_v1`, `lauschebaer_visual_prefs_v1`, `lauschebaer_custom_themes_v1` (abgeleiteter Cache); gerätespezifisch (nicht im Profil-Export): `lauschebaer_tap_latency_v1`, `lauschebaer_midi_prefs_v1`, `lauschebaer_closing_music_v1` (zuletzt gespielte Schlussmusik), `lauschebaer_reminder_prefs_v1`, `lauschebaer_profile_rescue_v1` (Kopie eines beschädigten Profils).
+  - `localStorage`: `lauschebaer_profile_v1`, `lauschebaer_visual_prefs_v1`, `lauschebaer_custom_themes_v1` (abgeleiteter Cache); gerätespezifisch (nicht im Profil-Export): `lauschebaer_tap_latency_v1`, `lauschebaer_midi_prefs_v1`, `lauschebaer_closing_music_v1` (zuletzt gespielte Schlussmusik), `lauschebaer_listening_pause_v1` (zuletzt gespielte Hörpausen), `lauschebaer_reminder_prefs_v1`, `lauschebaer_profile_rescue_v1` (Kopie eines beschädigten Profils).
   - `sessionStorage` (Kurzzeit-Daten): `lauschebaer_active_exam_v1`, `lauscher_pwa_updated_v1`, `lauscher_pwa_reload_at_v1`.
 - **Migration & Tageswerte:** Profil trägt `schemaVersion` (`PROFILE_SCHEMA_VERSION`, `js/catalogs.js`). Strukturänderungen nur mit hochgezählter Version und Migrationsschritt in `migrateUserProfileSchema()` (läuft beim Laden & Import vor `sanitizeUserProfile`). Neue Übungs-Einstellungen, die Neustarts überdauern sollen, in `PRACTICE_LEVEL_KEYS` / `PRACTICE_OPTION_RULES` eintragen. Tageswerte immer nach lokaler Zeit (`getLocalDateKey` / `getLevelStatsDay`), nie `Math.floor(ms / 86400000)`.
 

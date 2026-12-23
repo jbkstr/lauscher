@@ -1733,6 +1733,38 @@ html.is-pinch-zoomed .view-container {
   height: 132px;
 }
 
+/* Hörpause (js/listening-pause.js): Name und Zusatz wechseln, die Knöpfe darunter bleiben stehen */
+#dailyRoundListenBtn {
+  grid-column: 1 / -1;
+}
+.daily-round-dialog.is-skippable {
+  cursor: pointer;
+}
+.daily-round-dialog.is-pause-pane .daily-round-mascot,
+.daily-round-dialog.is-pause-pane .daily-round-mascot svg {
+  width: 132px;
+  height: 132px;
+}
+.listening-pause-kicker {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+  text-align: center;
+}
+.listening-pause-name {
+  min-height: 2.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.listening-pause-sub {
+  min-height: 2.8em;
+}
+
 .daily-round-plan {
   list-style: none;
   margin: 0;

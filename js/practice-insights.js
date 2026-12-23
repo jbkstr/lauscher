@@ -937,6 +937,9 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
   const examQuestionTotal = dayExams.reduce((s, e) => s + (Number(e.totalQuestions) || 0), 0);
   const totalTasks = Math.max(dayCount, logSolvedTotal + examQuestionTotal);
   const practiced = daysSet.has(key) || totalTasks > 0 || dayExams.length > 0 || warmups > 0 || dailyRoundDone;
+  // „Heute nur hören“: Übezeit ohne Aufgaben. Ein eigenes Profilfeld braucht es dafür nicht
+  const listenedOnly = daysSet.has(key) && Number(stats.practiceDaySeconds?.[key]) > 0
+    && totalTasks === 0 && dayExams.length === 0 && warmups === 0 && !dailyRoundDone;
 
   const pctClsOf = (p) => (p >= 80 ? "is-ok" : (p >= 50 ? "is-mid" : "is-low"));
   const chevSvg = (dir) => `<svg class="practice-day-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir < 0 ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6"}"/></svg>`;
@@ -999,6 +1002,9 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
   if (warmups > 0) {
     highlights.push(`<span class="practice-day-pill t-lilac">${musicSvg}<span>${escapeHtml(tf("{n}× Einsingen", "{n}× Warm-up", { n: warmups }))}</span></span>`);
   }
+  if (listenedOnly) {
+    highlights.push(`<span class="practice-day-pill t-lilac">${musicSvg}<span>${escapeHtml(tr("Musik gehört", "Listened to music"))}</span></span>`);
+  }
   dayAchievements.slice(0, 3).forEach(title => {
     highlights.push(`<span class="practice-day-pill t-peach">${starSvg}<span>${escapeHtml(tf("Meilenstein: {title}", "Milestone: {title}", { title }))}</span></span>`);
   });
@@ -1037,7 +1043,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
       ? (areaCount === 1 ? tr("Bereich", "Area") : tr("Bereiche", "Areas"))
       : tr("Prüfungen", "Exams");
 
-    const metricsHtml = `
+    const metricsHtml = listenedOnly ? "" : `
       <div class="exam-metrics-strip practice-day-metrics">
         <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(String(totalTasks))}</span>
@@ -1088,7 +1094,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
       `
       : "";
 
-    const legacyNoticeHtml = (!hasDetailedLog && dayExams.length === 0 && warmups === 0 && !dailyRoundDone)
+    const legacyNoticeHtml = (!hasDetailedLog && dayExams.length === 0 && warmups === 0 && !dailyRoundDone && !listenedOnly)
       ? `
         <div class="practice-day-info-card">
           <span class="exam-row-tile t-grey" aria-hidden="true">${infoSvg}</span>

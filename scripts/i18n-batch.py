@@ -83,6 +83,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/phrase-listening.js": "i18n/phrases-exercises.js",
     "js/daily-round.js": "i18n/phrases-exercises.js",
     "js/closing-music.js": "i18n/phrases-exercises.js",
+    "js/listening-pause.js": "i18n/phrases-exercises.js",
     "js/practice-mix.js": "i18n/phrases-exercises.js",
     "js/practice-insights.js": "i18n/phrases-exercises.js",
     "js/learning-paths.js": "i18n/phrases-exercises.js",

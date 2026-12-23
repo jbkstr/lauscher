@@ -370,6 +370,39 @@ function getGuitarChordVoicing(notes, bassNote = null) {
   return result;
 }
 
+const SAMPLE_LEVEL_STEP_SEC = 0.05;
+const SAMPLE_EVEN_LEVEL_DB = -20.5;       // mittlere Lautheit der Streicheraufnahmen, gemessen mit getSampleLevels
+const SAMPLE_EVEN_MAX_DB = 6;             // größter Ausgleich
+const sampleLevelCache = new WeakMap();
+
+/** Lautheit einer Aufnahme in dB je SAMPLE_LEVEL_STEP_SEC, ohne tiefes Rumpeln und leicht geglättet. Wird nur einmal gemessen. */
+function getSampleLevels(buffer) {
+  if (sampleLevelCache.has(buffer)) return sampleLevelCache.get(buffer);
+  const stride = 2, hop = Math.round(buffer.sampleRate * SAMPLE_LEVEL_STEP_SEC / stride), count = Math.floor(buffer.length / stride / hop);
+  const keep = 1 - 2 * Math.PI * 150 * stride / buffer.sampleRate;       // Hochpass bei 150 Hz
+  // Monosumme, wie auf den Spuren: Manche Aufnahme löscht sich dort zum Teil aus
+  const channels = Array.from({ length: buffer.numberOfChannels }, (_, ch) => buffer.getChannelData(ch));
+  let last = 0, high = 0;
+  const power = Array.from({ length: count }, (_, k) => {
+    let sum = 0;
+    for (let i = k * hop; i < (k + 1) * hop; i++) {
+      let value = 0;
+      for (const data of channels) value += data[i * stride];
+      value /= channels.length;
+      high = keep * (high + value - last);
+      last = value;
+      sum += high * high;
+    }
+    return sum / hop + 1e-10;
+  });
+  const levels = power.map((_, k) => {
+    const near = power.slice(Math.max(0, k - 1), k + 2);
+    return 10 * Math.log10(near.reduce((sum, value) => sum + value, 0) / near.length);
+  });
+  sampleLevelCache.set(buffer, levels);
+  return levels;
+}
+
 /**
  * Schlanker nativer WebAudio-Sampler für Studio-Samples.
  * Features:
@@ -441,6 +474,32 @@ class EarLabSampledInstrument {
 
   static midiToFreq(midi) {
     return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  /**
+   * Aufnahme für einen Ton. Ein Layer deckt nicht jeden Ton ab (z. B. Klavier p/f nur C2–C6): bei weitem Abstand lieber der
+   * Hauptlayer, statt ein Sample stark zu transponieren.
+   */
+  chooseSample(targetMidi, layerSamples = null) {
+    const chosen = this.findClosestSample(targetMidi, layerSamples);
+    return layerSamples && chosen && Math.abs(chosen.midi - targetMidi) > 2 ? this.findClosestSample(targetMidi) : chosen;
+  }
+
+  /**
+   * Gleicht aus, was eine gestrichene Aufnahme von sich aus lauter und leiser wird (bis 6 dB), damit nur die Musik den Verlauf
+   * bestimmt: Faktoren im Abstand SAMPLE_LEVEL_STEP_SEC ab dem Einsatz.
+   */
+  getEvenGains(targetMidi, durSec, skipSec = 0) {
+    const sample = this.chooseSample(targetMidi);
+    if (!sample) return null;
+    const levels = getSampleLevels(sample.buffer);
+    const from = ((sample.trimOffsetSec || 0) + skipSec) / SAMPLE_LEVEL_STEP_SEC, rate = Math.pow(2, (targetMidi - sample.midi) / 12);
+    let gain = 1;
+    return Array.from({ length: Math.ceil(durSec / SAMPLE_LEVEL_STEP_SEC) + 1 }, (_, i) => {
+      const lift = SAMPLE_EVEN_LEVEL_DB - levels[Math.round(from + i * rate)];
+      if (lift < 2 * SAMPLE_EVEN_MAX_DB) gain = Math.pow(10, Math.max(-SAMPLE_EVEN_MAX_DB, Math.min(SAMPLE_EVEN_MAX_DB, lift)) / 20); // das Ende der Aufnahme nicht hochziehen
+      return gain;
+    });
   }
 
   findClosestSample(targetMidi, sampleList = null) {
@@ -545,7 +604,7 @@ class EarLabSampledInstrument {
           // Klangwechsel: Vorgängerton trägt bis kurz nach startAt und blendet dann wie beim Halbpedal/Bogenwechsel weich aus
           this.retireVoice(existing, crossfadeSec, startAt + overlapSec);
         }
-      } else if (isSamePitch && existingEnd > startAt - 0.01) {
+      } else if (isSamePitch && !envOverride?.keepSame && existingEnd > startAt - 0.01) {
         // Same-Note-Anti-Stacking erst am tatsächlichen startAt statt sofort bei Lookahead-Vorplanung
         this.retireVoice(existing, 0.036, Math.max(now + 0.006, startAt - 0.004));
       }
@@ -559,7 +618,9 @@ class EarLabSampledInstrument {
         ? envOverride.attackSec
         : (useLegatoContinuation ? Math.max(baseAttackSec, this.legatoAttackSec) : baseAttackSec)
     );
-    const extraStartSkipSec = useLegatoContinuation ? this.legatoStartSkipSec : 0;
+    // skipSec: mitten im Strich beginnen statt mit einem neuen Ansatz
+    const extraStartSkipSec = Number.isFinite(envOverride?.skipSec) ? envOverride.skipSec
+      : (useLegatoContinuation ? this.legatoStartSkipSec : 0);
     const baseReleaseSec = Number.isFinite(envOverride?.releaseSec)
       ? Math.max(0.04, envOverride.releaseSec)
       : (prof ? (prof.releaseSec ?? this.releaseSec) : this.releaseSec);
@@ -583,12 +644,7 @@ class EarLabSampledInstrument {
       : null;
 
     resolvedEntries.forEach(({ targetMidi }) => {
-      let chosen = this.findClosestSample(targetMidi, layerSamples);
-      // Layer deckt nicht jeden Ton ab (z. B. Klavier p/f nur C2–C6): bei weitem Abstand lieber den Hauptlayer,
-      // statt ein Sample stark zu transponieren
-      if (layerSamples && chosen && Math.abs(chosen.midi - targetMidi) > 2) {
-        chosen = this.findClosestSample(targetMidi);
-      }
+      const chosen = this.chooseSample(targetMidi, layerSamples);
       if (!chosen) return;
 
       while (this.activeVoices.length >= this.maxPolyphony) {
@@ -942,7 +998,7 @@ class EarLabNativeSynth {
   }
 }
 
-/** Spuren der Schlussmusik (playClosingMusic): Pegel, Panorama, Hallanteil, Stereobreite. shelfHz = ab hier formt der Anschlag die Farbe */
+/** Spuren von Schlussmusik und Hörpausen (playClosingMusic): Pegel, Panorama, Hallanteil, Stereobreite. shelfHz = ab hier formt der Anschlag die Farbe */
 const CLOSING_MUSIC_TRACKS = Object.freeze({
   // Klavier und Streicher springen in den Aufnahmen je Ton im Stereobild, deshalb schmaler
   piano:   { gain: 0.86, pan: 0,     reverb: 0.16, width: 0.18, filterHz: 7200, shelfHz: 1800 },
@@ -952,6 +1008,17 @@ const CLOSING_MUSIC_TRACKS = Object.freeze({
   voice:   { gain: 0.60, pan: 0.05,  reverb: 0.40, width: 1, shelfHz: 1700 },
   perc:    { gain: 0.90, pan: 0.10,  reverb: 0.12, width: 1, shelfHz: 2500 }
 });
+/** Verlauf eines Tons (swell: [[Sekunde, Faktor], …]) mal Ausgleich der Aufnahme (gains aus getEvenGains) */
+function evenOutSwell(swell, gains) {
+  if (!swell) return gains.map((gain, i) => [i * SAMPLE_LEVEL_STEP_SEC, gain]);
+  let k = 0;
+  return gains.map((gain, i) => {
+    const sec = i * SAMPLE_LEVEL_STEP_SEC;
+    while (k < swell.length - 2 && sec > swell[k + 1][0]) k++;
+    const [t0, v0] = swell[k], [t1, v1] = swell[k + 1];
+    return [sec, gain * (v0 + (v1 - v0) * Math.max(0, Math.min(1, (sec - t0) / (t1 - t0))))];
+  });
+}
 const CLOSING_MUSIC_PERC_LEVELS = Object.freeze({ kick: 0.92, hat: 0.78, clave: 0.84, shaker: 0.75 });
 
 /**
@@ -4865,10 +4932,10 @@ class AudioEngine {
     return totalMs;
   }
 
-  /** Lädt, was die Schlussmusik braucht: die Instrumente und die leisen Klavieraufnahmen. */
-  prefetchClosingMusic(stems) {
+  /** Lädt, was Schlussmusik und Hörpausen brauchen: die Instrumente und ihre leisen Aufnahmen (soft = welche davon). */
+  prefetchClosingMusic(stems, soft = ["piano"]) {
     this.prefetchSoundstageStems(stems);
-    if (stems.includes("piano")) this.piano?.velocityLayerStore?.pick(0.3);
+    soft.forEach(stem => { if (stems.includes(stem)) this[stem]?.velocityLayerStore?.pick(0.3); });
   }
 
   isClosingMusicReady(stems) {
@@ -4876,8 +4943,8 @@ class AudioEngine {
   }
 
   /**
-   * Spielt die Schlussmusik (Töne aus js/closing-music-performance.js) mit festen Instrumenten auf eigenen Spuren, ohne den
-   * persönlichen Mixer zu verändern. Alle Töne sind sofort geplant, deshalb stockt auch bei einem Ansichtswechsel nichts;
+   * Spielt Schlussmusik oder Hörpause (Töne aus js/closing-music-performance.js bzw. js/listening-pause-performance.js) mit
+   * festen Instrumenten auf eigenen Spuren, ohne den persönlichen Mixer zu verändern. Alle Töne sind sofort geplant, deshalb stockt auch bei einem Ansichtswechsel nichts;
    * stopPlayback() nimmt sie zurück. gain = Pegel im Ganzen, mix = Pegel einzelner Spuren. Liefert den Vorlauf in Sekunden.
    */
   playClosingMusic(notes, { gain = 1, mix = {} } = {}) {
@@ -4905,11 +4972,20 @@ class AudioEngine {
       tone.type = "highshelf";
       tone.frequency.value = CLOSING_MUSIC_TRACKS[note.inst].shelfHz;
       tone.gain.value = usesFallback ? note.shelfWithoutLayer : note.shelf;
+      // Beim Anschwellen wird der Strich auch heller
+      note.tint?.forEach(([sec, value], i) => {
+        if (i) tone.gain.linearRampToValueAtTime(value, at + sec);
+        else tone.gain.setValueAtTime(value, at + sec);
+      });
+      const dynamic = note.inst === "piano" ? (usesFallback ? 0.6 : note.dynamic) : note.layer;
+      const even = note.even
+        ? this[note.inst].getEvenGains?.(note.midi, note.dur + note.releaseSec, note.skipSec) : null;
+      const swell = even ? evenOutSwell(note.swell, even.map(gain => gain ** note.even)) : note.swell;
       let out = tone;
-      if (note.swell) {
+      if (swell) {
         // Bogen und Stimme schwellen innerhalb des Tons
         out = rawCtx.createGain();
-        note.swell.forEach(([sec, value], i) => {
+        swell.forEach(([sec, value], i) => {
           if (i) out.gain.linearRampToValueAtTime(value, at + sec);
           else out.gain.setValueAtTime(value, at + sec);
         });
@@ -4922,8 +4998,8 @@ class AudioEngine {
         return;
       }
       this[note.inst].triggerAttackRelease([note.midi], note.dur, at, note.vel, {
-        outputNode: tone, humanize: false, attackSec: note.attackSec, releaseSec: note.releaseSec,
-        dynamic: note.inst === "piano" ? (usesFallback ? 0.6 : note.dynamic) : undefined
+        outputNode: tone, humanize: false, attackSec: note.attackSec, releaseSec: note.releaseSec, dynamic,
+        skipSec: note.skipSec, keepSame: note.keepSame
       });
       endSec = Math.max(endSec, note.at + note.dur + note.releaseSec);
     });

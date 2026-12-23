@@ -43,6 +43,8 @@ JS_GROUPS = {
     "navigation": ["settings", "modals", "main"],
     "onboarding": ["main"],
     "daily-round": ["modals", "main"],
+    **dict.fromkeys(["closing-music", "closing-music-score", "closing-music-performance",
+                     "listening-pause", "listening-pause-score", "listening-pause-performance"], ["modals"]),
     "hearing-comparison": ["modals", "paths", "account"],
     "hearing-comparison-plan": ["modals", "paths", "account"],
     "hearing-comparison-storage": ["modals", "paths", "account"],

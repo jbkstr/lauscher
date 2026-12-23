@@ -424,6 +424,23 @@
         w.renderClosingMusic(w.getClosingMusicSoundName("chord-arp-up", "min"));
         w.showDailyRoundPane("closing");
       }));
+    modal("daily-round:listen", "modals", "dailyRoundBackdrop", () => {
+      w.openDailyRoundStart();
+      d.getElementById("dailyRoundListenBtn").click();
+    });
+    // Hörpause: warten, jeder Zusatz beim Namen, Stille mit dem längsten Thema, angehalten und Abschluss
+    const pauseState = (kind, extra) => () => {
+      const piece = w.getListeningSessionPiece("endings-strings");
+      w.openListeningPause({ kind, pieces: Array(10).fill(piece), idx: 8, onDone: () => {}, ...extra });
+    };
+    [["round", "round", { phase: "ready", fromRound: true }],
+      ["name", "round", { phase: "playing", cell: { sound: ["cadence-endings", "deceptive"], sub: "turns-away", named: true } }],
+      ["session", "session", { phase: "playing", cell: { sound: ["modes-scale", "dorian"], sub: "major-sixth", named: true } }],
+      ["rhythm", "session", { phase: "playing", cell: { name: "♪ ♩ ♪ ♩ ♩", sub: "as-music", named: true } }],
+      ["next", "session", { phase: "gap" }],
+      ["stopped", "session", { phase: "ready" }],
+      ["done", "session", { phase: "done" }]
+    ].forEach(([id, kind, extra]) => modal(`daily-round:pause-${id}`, "modals", "dailyRoundBackdrop", pauseState(kind, extra)));
     modal("daily-round:summary", "modals", "dailyRoundBackdrop", () => {
       w.openDailyRoundSummary({ completed: true, done: 12, firstTry: 8, hasEncore: true,
         notes: [w.tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: w.getLocalizedChordDef("min").label })] });

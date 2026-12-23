@@ -54,8 +54,8 @@ const SUITES = {
     files: ["js/categories.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js", "js/stage-moments.js"]
   },
   "daily-round": {
-    title: "Tagesrunde und Schlussmusik",
-    files: ["js/daily-round.js", "js/musical-encore.js", "js/closing-music*.js"]
+    title: "Tagesrunde, Hörpausen und Schlussmusik",
+    files: ["js/daily-round.js", "js/musical-encore.js", "js/closing-music*.js", "js/listening-pause*.js"]
   },
   "hearing-comparison": {
     title: "Mein Hörvergleich (Aufgabenplan, Auswertung, Speicherung, Einstiege, Ergebnis und Nachhören)",
