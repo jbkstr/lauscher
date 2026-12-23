@@ -1055,7 +1055,6 @@
 
 .piano-white-key.is-root-key .piano-note-hint {
   color: var(--peach-strong);
-  opacity: 1;
 }
 
 .piano-white-key:not(.piano-key-inactive):active {
@@ -1109,12 +1108,12 @@
   }
 }
 
+/* Tonname folgt der Schriftfarbe der Taste, die zu jeder Statusfläche passt (hell wie dunkel) */
 .piano-note-hint {
   font-size: 0.66rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--piano-white-active-ink);
-  opacity: 0.72;
+  color: inherit;
   pointer-events: none;
 }
 

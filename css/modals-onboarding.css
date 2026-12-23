@@ -1652,9 +1652,13 @@ body,
 }
 
 [data-appearance="dark"] .freeplay-kb-white.is-c-key .freeplay-kb-white-label,
-[data-appearance="dark"] .warmup-kb-white.is-c-key .warmup-kb-note,
-[data-appearance="dark"] .piano-white-key.is-c-key .piano-note-hint {
+[data-appearance="dark"] .warmup-kb-white.is-c-key .warmup-kb-note {
   color: var(--piano-white-active-ink);
+}
+
+/* Folgt der Taste, damit der Tonname auch gedrückt (dunkle Fläche) lesbar bleibt */
+[data-appearance="dark"] .piano-white-key.is-c-key .piano-note-hint {
+  color: inherit;
 }
 
 /* Dunkle Statusflächen: helle Schriftfarbe, der auch der Fokusring der Taste folgt */

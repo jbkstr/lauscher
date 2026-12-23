@@ -2886,6 +2886,11 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
 .cp-ch-badge.ch-b { color: #2B59A8; }
 .cp-ch-badge.ch-a { color: var(--raccoon-mid); }
 
+/* Dunkle Themes: dieselben Kanalfarben aufgehellt */
+[data-appearance="dark"] .cp-ch-badge.ch-r { color: #FF9B9B; }
+[data-appearance="dark"] .cp-ch-badge.ch-g { color: #7FD6A3; }
+[data-appearance="dark"] .cp-ch-badge.ch-b { color: #9DBEFF; }
+
 .cp-hue-val {
   font-size: 0.72rem;
   font-weight: 800;

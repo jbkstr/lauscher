@@ -706,7 +706,6 @@
 }
 .midi-fallback-kb .piano-note-hint {
   font-size: 0.68rem;
-  opacity: 0.92;
 }
 .midi-fallback-kb.is-dense .piano-note-hint {
   font-size: clamp(0.54rem, 1.75vw, 0.64rem);
@@ -724,7 +723,6 @@
 }
 .midi-fallback-kb .piano-white-key.is-selected .piano-note-hint {
   color: var(--lilac-strong);
-  opacity: 1;
 }
 .midi-fallback-kb .piano-black-key.is-selected {
   background: linear-gradient(180deg, var(--lilac) 0%, var(--lilac-strong) 58%);
@@ -737,7 +735,6 @@
 }
 .midi-fallback-kb .piano-white-key.is-done .piano-note-hint {
   color: var(--sage-strong);
-  opacity: 1;
 }
 .midi-fallback-kb .piano-black-key.is-done {
   background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
