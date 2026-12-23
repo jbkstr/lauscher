@@ -29,7 +29,7 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    - Fehlendes ergänzen, Übersicht: `git log --oneline $(git describe --tags --abbrev=0)..HEAD`.
    - Formulierung für Nutzer, nicht für Entwickler (siehe frühere Abschnitte als Vorbild).
 4. **Release-Schalter & Übersetzungen prüfen**
-   - `LAUSCHER_LEGAL_DRAFT` in [legal.js](legal.js): den Nutzer fragen, ob es `true` bleiben soll.
+   - `LAUSCHER_LEGAL_DRAFT` in [legal.js](legal.js): den Nutzer je Dokument (`imprint`, `privacy`, `terms`) fragen, ob es `true` bleiben soll.
    - `python3 scripts/i18n-batch.py status` und `python3 scripts/knowledge-batch.py status` ausführen: Falls noch Übersetzungen in den 8 Zielsprachen (`fr`…`ar`) fehlen, **den Nutzer fragen**, ob sie jetzt per `scripts/i18n-batch.py` bzw. `scripts/knowledge-batch.py` (idealerweise über ein Flash-Modell) ergänzt werden sollen. Für ein Release müssen alle 10 Sprachen komplett sein (`check-project.py --strict` blockiert Lücken).
 5. **Version hochzählen** (nur per Skript, nie von Hand in `version.js`):
    ```bash

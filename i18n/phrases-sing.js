@@ -464,16 +464,6 @@ registerColocatedPhrases({
     tr: "▶'a bas – Lauscher önce çalar, sonra sen söylersin.",
     ar: "اضغط ▶ – يعزف Lauscher أولًا، ثم تغني أنت."
   },
-  "Nichts wird aufgenommen oder gespeichert.": {
-    fr: "Rien n'est enregistré ni sauvegardé.",
-    es: "No se graba ni se guarda nada.",
-    it: "Niente viene registrato o salvato.",
-    pl: "Nic nie jest nagrywane ani zapisywane.",
-    uk: "Нічого не записується і не зберігається.",
-    ur: "کچھ بھی ریکارڈ یا محفوظ نہیں ہوتا۔",
-    tr: "Hiçbir şey kaydedilmez veya saklanmaz.",
-    ar: "لا يُسجَّل أو يُحفظ أي شيء."
-  },
   "Hör zu …": {
     fr: "Écoute …",
     es: "Escucha…",
@@ -1363,5 +1353,15 @@ registerColocatedPhrases({
     ur: "ایک آواز سن کر گاؤ",
     tr: "Bir partiyi tekrarla",
     ar: "أعد غناء صوت واحد"
+  },
+  "Es wird kein Ton aufgenommen.": {
+    fr: "Aucun son n'est enregistré.",
+    es: "No se graba ningún sonido.",
+    it: "Non viene registrato alcun audio.",
+    pl: "Dźwięk nie jest nagrywany.",
+    uk: "Звук не записується.",
+    ur: "کوئی آواز ریکارڈ نہیں ہوتی۔",
+    tr: "Ses kaydı yapılmaz.",
+    ar: "لا يُسجَّل أي صوت."
   }
 });

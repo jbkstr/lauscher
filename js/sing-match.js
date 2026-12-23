@@ -1527,7 +1527,7 @@ function renderSingMatchPad() {
   let sub = "";
   if (phase === "starting") {
     title = tr("Mikrofon wird gestartet …", "Starting microphone …");
-    sub = tr("Nichts wird aufgenommen oder gespeichert.", "Nothing is recorded or stored.");
+    sub = tr("Es wird kein Ton aufgenommen.", "No audio is recorded.");
   } else if (phase === "prompt") {
     title = tr("Hör zu …", "Listen …");
     sub = tr("Gleich bist du dran.", "You’re up next.");

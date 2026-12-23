@@ -8381,7 +8381,7 @@ registerColocatedStatic({
     ar: "مستوى الصوت والصوت"
   },
   "settings.mixerRowTitle": {
-    de: "Instrumenten-Mix & Hall",
+    de: "Instrumenten-Mix & Hall",
     en: "Instrument Mix & Reverb",
     fr: "Mixage et réverbération",
     es: "Mezcla y reverberación",
@@ -8393,7 +8393,7 @@ registerColocatedStatic({
     ar: "مزج الآلات والصدى"
   },
   "settings.mixerRowSub": {
-    de: "Instrumente, Klavierklang & Raumhall",
+    de: "Instrumente, Klavierklang & Raumhall",
     en: "Instruments, piano tone & room reverb",
     fr: "Instruments, son du piano et réverbération",
     es: "Instrumentos, timbre de piano y reverberación",
@@ -8417,16 +8417,16 @@ registerColocatedStatic({
     ar: "خصوصية، دون إنترنت ونسخ احتياطي"
   },
   "about.helpLocalDesc": {
-    de: "Lauscher braucht weder Anmeldung noch Internet – alle Daten bleiben auf deinem Gerät. Im Konto kannst du dein Profil jederzeit als Datei sichern und auf einem anderen Gerät wieder laden.",
-    en: "Lauscher needs no sign-in and no internet — everything stays on your device. In My Account you can export your profile as a file anytime and load it on another device.",
-    fr: "Lauscher ne demande ni compte ni Internet : tout reste sur ton appareil. Dans Mon compte, tu peux exporter ton profil en fichier à tout moment et le recharger sur un autre appareil.",
-    es: "Lauscher no necesita registro ni Internet: todo permanece en tu dispositivo. En Mi cuenta puedes exportar tu perfil como archivo cuando quieras y cargarlo en otro dispositivo.",
-    it: "Lauscher non richiede account né Internet: tutti i dati restano sul tuo dispositivo. In Il mio account puoi esportare il profilo in un file quando vuoi e ricaricarlo su un altro dispositivo.",
-    pl: "Lauscher nie wymaga logowania ani internetu — wszystkie dane zostają na Twoim urządzeniu. W zakładce Mój profil możesz w każdej chwili zapisać profil do pliku i wczytać go na innym urządzeniu.",
-    uk: "Lauscher не потребує реєстрації чи інтернету — усі дані залишаються на твоєму пристрої. У «Мій профіль» можна будь-коли зберегти профіль у файл і завантажити на іншому пристрої.",
-    ur: "Lauscher کو نہ اکاؤنٹ چاہیے اور نہ انٹرنیٹ — تمام ڈیٹا آپ کے آلے پر محفوظ رہتا ہے۔ میرا اکاؤنٹ میں آپ کسی بھی وقت اپنا پروفائل فائل کے طور پر محفوظ کر کے دوسرے آلے پر لوڈ کر سکتے ہیں۔",
-    tr: "Lauscher için hesap veya internet gerekmez — tüm verilerin cihazında kalır. Hesabım bölümünden profilini istediğin zaman dosya olarak yedekleyip başka bir cihaza aktarabilirsin.",
-    ar: "لا يحتاج Lauscher إلى تسجيل دخول أو اتصال بالإنترنت — كل بياناتك تبقى على جهازك. من «حسابي» يمكنك حفظ ملفك كملف في أي وقت واستعادته على جهاز آخر."
+    de: "Lauscher braucht keine Anmeldung und funktioniert nach dem ersten Laden auch offline. Dein Profil und deine Ergebnisse liegen auf deinem Gerät und werden nicht an den Entwickler geschickt. Im Konto kannst du dein Profil jederzeit als Datei sichern und auf einem anderen Gerät wieder laden.",
+    en: "Lauscher needs no sign-in and also works offline once it has loaded. Your profile and results are stored on your device and are not sent to the developer. In My Account you can export your profile as a file anytime and load it on another device.",
+    fr: "Lauscher ne demande aucune inscription et fonctionne aussi hors ligne après le premier chargement. Ton profil et tes résultats se trouvent sur ton appareil et ne sont pas envoyés au développeur. Dans Mon compte, tu peux exporter ton profil en fichier à tout moment et le recharger sur un autre appareil.",
+    es: "Lauscher no necesita registro y, tras la primera carga, también funciona sin conexión. Tu perfil y tus resultados se guardan en tu dispositivo y no se envían al desarrollador. En Mi cuenta puedes exportar tu perfil como archivo cuando quieras y cargarlo en otro dispositivo.",
+    it: "Lauscher non richiede registrazione e, dopo il primo caricamento, funziona anche offline. Il tuo profilo e i tuoi risultati si trovano sul tuo dispositivo e non vengono inviati allo sviluppatore. In Il mio account puoi esportare il profilo in un file quando vuoi e ricaricarlo su un altro dispositivo.",
+    pl: "Lauscher nie wymaga logowania i po pierwszym wczytaniu działa także offline. Twój profil i wyniki są zapisane na Twoim urządzeniu i nie są wysyłane do twórcy aplikacji. W zakładce Mój profil możesz w każdej chwili zapisać profil do pliku i wczytać go na innym urządzeniu.",
+    uk: "Lauscher не потребує реєстрації та після першого завантаження працює й офлайн. Твій профіль і результати зберігаються на твоєму пристрої й не надсилаються розробнику. У «Мій профіль» можна будь-коли зберегти профіль у файл і завантажити на іншому пристрої.",
+    ur: "Lauscher کو سائن اِن کی ضرورت نہیں اور پہلی بار لوڈ ہونے کے بعد یہ آف لائن بھی چلتا ہے۔ آپ کا پروفائل اور نتائج آپ کے آلے پر محفوظ رہتے ہیں اور ڈیولپر کو نہیں بھیجے جاتے۔ میرا اکاؤنٹ میں آپ کسی بھی وقت اپنا پروفائل فائل کے طور پر محفوظ کر کے دوسرے آلے پر لوڈ کر سکتے ہیں۔",
+    tr: "Lauscher için oturum açman gerekmez; ilk yüklemeden sonra çevrimdışı da çalışır. Profilin ve sonuçların cihazında saklanır ve geliştiriciye gönderilmez. Hesabım bölümünden profilini istediğin zaman dosya olarak yedekleyip başka bir cihaza aktarabilirsin.",
+    ar: "لا يحتاج Lauscher إلى تسجيل دخول، ويعمل أيضًا دون اتصال بعد التحميل الأول. ملفك الشخصي ونتائجك محفوظة على جهازك ولا تُرسَل إلى المطوّر. من «حسابي» يمكنك حفظ ملفك كملف في أي وقت واستعادته على جهاز آخر."
   },
   "about.helpTipTitle": {
     de: "Tipp für den Alltag",

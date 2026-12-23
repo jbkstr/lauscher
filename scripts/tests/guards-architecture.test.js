@@ -296,6 +296,35 @@ module.exports = (t) => {
       for (const key of ["space.backupTitle", "space.exportBtn", "space.resetBtn", "settings.appResetHeading"]) {
         assert.ok(privacy.includes(sb.getStaticI18nText(key).replace("&", "&amp;")), `${lang}: Menüname ${key} stimmt nicht mehr`);
       }
+      const micCloseSec = getLex("SING_MATCH_CONFIG").idleMicCloseMs / 1000;
+      assert.ok(privacy.includes(`${micCloseSec} ${lang === "de" ? "Sekunden" : "seconds"}`), `${lang}: Zeitlimit des Mikrofons in den Singübungen (${micCloseSec} s) fehlt`);
+      assert.ok(!/alle Daten bleiben|everything stays/i.test(sb.getStaticI18nText("about.helpLocalDesc")), `${lang}: Hilfetext verspricht mehr als die Datenschutzerklärung`);
     }
+  });
+
+  t.test("Anbieterangaben ohne JavaScript entsprechen dem Impressum", { tier: "fast" }, () => {
+    const address = sb.getLegalDocument("imprint", "de").html.match(/<p>(Jens Strauch<br>[^\n]*?)<\/p>/)[1];
+    const mail = getLex("LAUSCHER_CONTACT_EMAIL");
+    for (const page of ["imprint.html", "privacy.html"]) {
+      const noscript = fs.readFileSync(path.join(ROOT, page), "utf8").match(/<noscript>[\s\S]*?<\/noscript>/)[0];
+      assert.ok(noscript.includes(address), `${page}: Anschrift weicht vom Impressum ab`);
+      assert.ok(noscript.includes(`mailto:${mail}`), `${page}: Kontaktadresse fehlt`);
+    }
+  });
+
+  t.test("Entwurfs-Hinweis der Rechtstexte gilt je Dokument", { tier: "fast" }, () => {
+    const drafts = getLex("LAUSCHER_LEGAL_DRAFT");
+    for (const kind of ["imprint", "privacy", "terms"]) {
+      const before = drafts[kind];
+      try {
+        for (const value of [true, false]) {
+          drafts[kind] = value;
+          for (const lang of ["de", "en"]) assert.strictEqual(sb.getLegalDocument(kind, lang).isDraft, value, `${lang} ${kind}`);
+        }
+      } finally {
+        drafts[kind] = before;
+      }
+    }
+    assert.strictEqual(sb.getLegalDocument("licenses", "de").isDraft, false);
   });
 };

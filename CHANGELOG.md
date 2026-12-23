@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.60.0-beta (Build 79) – 2026-12-23
 
 **Added**
 - Practice statistics are now optional and turned off by default. Lauscher saves practice days, practice time and task totals only after you turn on "Save practice statistics" in the introduction or in the app settings. Turning them off stops recording at once, and "Delete saved statistics" removes earlier data, with an undo. Learning progress, mastered levels, refreshers, exams, daily rounds, learning paths and unlocked milestones work the same either way. Existing users find recording turned off, keep their earlier data and see one notice on the home screen. Loading a backup never turns recording on and adopts saved statistics only if you choose so.
@@ -16,8 +16,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - Clarified that Lauscher is for all ages and updated the privacy guidance for children.
+- The help text, the microphone notice and the privacy policy now say more precisely what stays on your device and when the microphone turns off in singing exercises: 45 seconds after the last round at the latest.
+- The legal notice and the privacy policy are no longer marked as drafts. The terms of use still are.
+- The privacy policy opens the section on local data with a short overview, explains public reports on GitHub, and says that the iOS app and store versions are not available yet. The provider's name, address and email now also appear on the legal notice and privacy pages when JavaScript is off.
 - Counters needed for learning progress now stop at their goal, so they no longer add up to a record of how much you practise. The practice calendar now says "No entry" instead of "No practice" for days without data, and days with only an exam no longer count as recorded practice days.
-- Closing music and listening breaks now remember recent pieces only during the current session. The app removes the two old histories from local storage on startup.
+- Closing music and listening breaks remember recent pieces only during the current session. The web version removes the two histories that it briefly kept in local storage.
 - Clarified the German and English legal notices, privacy policy and terms. The policy now explains local audio processing, backups, web requests, sharing and the right to object, with a separate note about Android build 78.
 - Milestones and bonus themes unlocked at the end of a daily round or mix are now listed in the summary instead of covering it.
 - The daily round now ends gently. After the new and hardest part, one to three tasks from a level you have already mastered round it off. If nothing is mastered yet, you get an easy level from the same round. The round stays as long as before, with a shorter warm-up in return. Available in all ten languages.
@@ -66,7 +69,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The app reset now also switches keyboard shortcuts back on. Until now, this one setting survived the reset.
 - In the Android and iOS apps, the copy of your profile that is created for sharing a backup no longer stays in the app's temporary folder. It is removed after an hour the next time you open or return to the app, and right away by the app reset.
 - Messages to the developer sent from the iOS app now name iOS instead of Android as the platform.
-- In the English settings, the "&" in the mixer entry no longer stands alone on its own line on narrow phones.
+- In the German and English settings, the "&" in the mixer entry no longer stands alone on its own line on narrow phones.
 
 ## 0.59.0-beta (Build 78) – 2026-12-22
 

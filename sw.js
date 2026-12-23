@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.59.0-beta-b78-f9b18a7f5072";
+const CACHE_NAME = "lauscher-0.60.0-beta-b79-67f5f1925b49";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -153,14 +153,14 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=2bcf26f10d0b",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=e89dd10801a4",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=78217d10bd74",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=3fd17d8d2aed",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=9af96d10a621",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=bdf12ce12ca7",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=595861c18af5",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=7e6c768f7515",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=e24544cd38e8",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=682aaa15e0b0",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=56a19b90699d",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=7a0b5de17e17",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=be2a7a2051bb",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=a3e7a7bed700",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=82573bab7b76",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=c05742b9e24f",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=1ce38055f364",
   "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=bf2c2d7382c2",
   "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=c25b6cada8e4",
