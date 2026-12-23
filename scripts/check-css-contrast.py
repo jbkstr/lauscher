@@ -10,13 +10,19 @@ Bildet die CSS-Kaskade von css/*.css für jedes Theme × Erscheinungsbild nach u
   token-ui       Nicht-Text-Kontrast (≥ 3:1): Status-Flächen, Icon-Tinte auf Pastell   → Fehler
   token-ext      Erweiterte Token-Matrix (theoretische Kombinationen)                  → Hinweis
   rule           Regeln (gleicher Selektor, inkl. Theme-Overrides), die Schrift- UND
-                 Hintergrundfarbe festlegen; Zustände (:hover, .active …) erben fehlende
-                 Werte vom Grundzustand                                                → Fehler
+                 Hintergrundfarbe festlegen (samt Glanzverlauf als background-image);
+                 Zustände (:hover, .active …) erben fehlende Werte in Kaskadenfolge
+                 von ihren Teilzuständen                                               → Fehler
   rule-inherit   Komponenten mit eigener Fläche ohne eigene Schriftfarbe: geerbter
                  Grundtext (--raccoon-dark) bzw. Deckkraft < 1 (Heuristik)             → Hinweis
   status-misuse  `color: var(--status-ok|warn|err)` statt `--status-*-text`            → Fehler
                  (css/*.css, index.html, app.js, js/*.js)
   focus          :focus-visible-Ringe (outline/box-shadow) gegen die Grundflächen (≥ 3:1) → Fehler
+  opacity        Schrift unter Deckkraft < 1 (auch geerbt); jede solche Regel muss eingeordnet
+                 sein (OPACITY_TEXT_CASES / OPACITY_EXEMPT), dazu <text opacity> in JS-SVG  → Fehler
+  placeholder    Platzhalter aller Eingabefelder, Chrome/Safari und Firefox            → Fehler
+  composite      Schrift aus einer Klasse, Fläche aus einer anderen am selben Element  → Fehler
+  focus-lost     outline: none, dessen Ersatz eine andere Regel überschreibt           → Fehler
   ui-state       Aktiv-/Auswahl-Rahmen gegen Grundflächen (≥ 3:1, Heuristik)           → Hinweis
 
 Farben: #rgb/#rgba/#rrggbb/#rrggbbaa, rgb()/rgba() (Komma- & Leerzeichen-Syntax, %), hsl()/hsla(),
@@ -25,8 +31,13 @@ Farbnamen, transparent, currentColor, verschachtelte var(--x, fallback) und colo
 halbtransparente Flächen werden über Seitengrund UND Karte gelegt – gewertet wird der schlechtere Fall.
 Was sich nicht auflösen lässt, steht ausdrücklich unter „nicht auflösbar“.
 
-Grenzen (bewusst): Kaskade je Selektor-Text (ein Selektor + seine Theme-Varianten), nicht je DOM-Element;
-geerbte Farben aus Elternelementen nur heuristisch; Regeln in @media/@container gelten als eigener Kontext.
+Die letzten vier Kategorien bilden das Element nach: DOM-Pfade bzw. Klassenkombinationen aus index.html und den
+Skripten, Selektoren mit :not()/:is(), Vererbung von außen nach innen, Gruppen-Deckkraft und Glanzverläufe.
+--css DATEI prüft ohne Markup.
+
+Grenzen (bewusst): rule/focus rechnen je Selektor-Text (ein Selektor + seine Theme-Varianten), nicht je DOM-Element;
+geerbte Farben aus Elternelementen dort nur heuristisch; Regeln in @media/@container gelten als eigener Kontext.
+Deaktiviert (ausgenommen) sind nur :disabled, aria-disabled="true", .is-disabled, .disabled und :read-only.
 
 Aufruf:
   python3 scripts/check-css-contrast.py                   # Übersicht + Fehler nach Theme, Exit 1 bei Fehlern
@@ -45,12 +56,15 @@ neue. Nach Kontrast-Korrekturen neu schreiben:
 """
 import argparse
 import colorsys
+import functools
+import itertools
 import json
 import math
 import os
 import re
 import sys
 from collections import OrderedDict, defaultdict
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import NamedTuple
 
@@ -66,7 +80,8 @@ AA_NORMAL = 4.5
 AA_LARGE = 3.0
 AA_UI = 3.0
 
-HARD_CATEGORIES = ["token-core", "token-pair", "token-ui", "rule", "status-misuse", "focus"]
+HARD_CATEGORIES = ["token-core", "token-pair", "token-ui", "rule", "status-misuse", "focus", "opacity",
+                   "placeholder", "composite", "focus-lost"]
 SOFT_CATEGORIES = ["token-ext", "rule-inherit", "ui-state"]
 ALL_CATEGORIES = HARD_CATEGORIES + SOFT_CATEGORIES
 
@@ -80,6 +95,10 @@ CATEGORY_LABELS = {
     "status-misuse": "Status-Flächenfarbe als Schriftfarbe",
     "focus": "Fokusringe (:focus-visible)",
     "ui-state": "Aktiv-/Auswahl-Rahmen (Heuristik)",
+    "opacity": "Text unter Deckkraft < 1",
+    "placeholder": "Platzhalter in Eingabefeldern",
+    "composite": "Schrift und Fläche aus verschiedenen Klassen",
+    "focus-lost": "Fokus durch eine andere Regel unsichtbar",
 }
 
 # ── Kern-Token-Sätze ────────────────────────────────────────────────────────────────────────────────────────────
@@ -144,10 +163,142 @@ STATE_CLASSES = ["active", "is-active", "selected", "is-selected", "is-open", "o
                  "correct", "wrong", "is-done", "done", "is-checked", "is-recording", "recording", "is-running",
                  "running", "is-target", "is-focus-match", "is-picked", "picked", "is-chosen"]
 STATE_CLASS_RE = re.compile(r"\.(" + "|".join(re.escape(c) for c in STATE_CLASSES) + r")(?![\w-])")
+# Nur echte Sperren befreien von der Kontrastpflicht. .is-locked (gesperrte Meilensteine) und .is-muted (stumm) sind
+# lesbare Zustände; :not(:disabled) heißt „bedienbar“ und zählt deshalb nicht (is_disabled).
 DISABLED_RE = re.compile(r":disabled\b|\[disabled\]|\[aria-disabled=\"true\"\]|\.is-disabled(?![\w-])|"
-                         r"\.disabled(?![\w-])|\.is-locked(?![\w-])|\.locked(?![\w-])|:read-only\b|\.is-muted(?![\w-])")
+                         r"\.disabled(?![\w-])|:read-only\b")
+NEGATION_RE = re.compile(r":not\((?:[^()]|\([^()]*\))*\)")
 SKIP_SELECTOR_RE = re.compile(r"::-webkit-scrollbar|::-moz-selection|\.visually-hidden|\.sr-only|::marker|"
                               r"::-webkit-(?:inner|outer)-spin-button|::-webkit-search")
+# Elemente, die nur ein Icon zeigen: Für Grafiken reichen 3:1 (WCAG 1.4.11)
+ICON_ONLY_SELECTORS = {
+    ".ach-icon-wrap": "Meilenstein-Symbol (SVG, aria-hidden, js/achievements.js)",
+    ".node-progress-mark": "Haken am Lernpfad-Knoten (SVG, aria-hidden, js/categories.js, js/learning-paths.js)",
+    ".mix-step-icon-btn": "Pfeile und × im Übe-Mix (SVG mit aria-label, js/practice-mix.js)",
+}
+# Regeln, deren Element gar keine Schrift trägt
+NO_TEXT_SELECTORS = {
+    ".warmup-kb-black.is-active": "schwarze Taste der Einsing-Klaviatur ohne Beschriftung (js/warmup.js)",
+}
+ACTIVE_RE = re.compile(r":active\b")
+INTERACTION_RE = re.compile(r":(?:hover|active|focus|focus-visible|focus-within)\b")
+# Daran ist ein Fokus zu erkennen (neben einer outline)
+FOCUS_CUES = ("shadow", "border", "bg", "color", "svgfill", "stroke", "decoration", "transform")
+# Deckkraft < 1 ohne Schrift oder auf wirklich Inaktivem. Einträge mit Leerzeichen gelten für genau diesen Selektor,
+# sonst für jedes Element mit allen genannten Klassen bzw. IDs.
+OPACITY_EXEMPT = {
+    # Inaktive Bedienelemente (dafür gilt WCAG 1.4.3 nicht)
+    ".practice-cal-day.is-future": "inaktiv: künftiger Tag ist ein disabled-Knopf",
+    ".k-filter-pill.is-capped": "inaktiv: aria-disabled, Auswahl-Obergrenze erreicht",
+    ".is-combo-blocked": "inaktiv: aria-disabled (Akkord-Kombination)",
+    ".piano-key-inactive": "inaktiv: Taste außerhalb der Tonleiter, aria-disabled",
+    ".module-chip-btn.exam-locked": "inaktiv: in Prüfungen disabled",
+    "#degreeButtonsGrid": "inaktiv beim Mitsummen (pointer-events: none)",
+    "#solfegeKeyboardWrap": "inaktiv beim Mitsummen (pointer-events: none)",
+    ".tutorial-choice-dimmed": "inaktiv: das Tutorial lässt nur die Zielantwort zu",
+    ".tv-voice-btn.is-locked": "inaktiv: Vorgabe-Stimme, disabled",
+    # Kurzer Zustand
+    ".metro-tap-circle.is-beat-muted": "Aufblitzen unter 0,3 s je Schlag",
+    # Grafik und Zierde ohne Schrift
+    ".freq-spec-fill": "Balken im Frequenzspektrum",
+    ".inst-range-mid-tick": "Teilstrich",
+    ".cat-chevron": "Zierpfeil ›",
+    ".notation-staff-line": "Notenlinie",
+    ".notation-ledger-line": "Hilfslinie",
+    ".metro-pendulum-orb": "Pendelkugel",
+    ".melody-staff-note": "wartender Notenkopf (SVG)",
+    ".tuner-tick": "Skalenstrich",
+    ".tuner-gauge-zone": "Skalenfeld",
+    ".sing-pad-level": "Pegel",
+    ".midi-dot": "Statuspunkt",
+    ".daily-round-week-dot": "Wochenpunkt",
+    ".meter-dot": "Schlagpunkt",
+    ".degree-distance-fill": "Abstandsbalken",
+    ".ivis-stem": "Abstandsgrafik (SVG)",
+    ".ivis-arc": "Abstandsgrafik (SVG)",
+    ".ivis-arrow": "Abstandsgrafik (SVG)",
+    ".ifb-inlay": "Griffbrett-Einlage (SVG)",
+    ".ifb-span": "Griffbrett-Markierung (SVG)",
+    ".ss-target-ray": "Strahl im Stereobild",
+    ".ss-live-ray": "Strahl im Stereobild",
+    ".drone-ring": "Zierring",
+    ".drone-ring-2": "Zierring",
+    ".drone-ring-3": "Zierring",
+    ".drone-ring-core": "Zierring",
+    ".sing-sight-staff .bar-active": "Taktmarkierung im Sing-Blatt",
+    ".mix-chain-flow-line": "Verbindungslinie",
+    ".ach-bonus-dot": "Farbpunkt",
+    ".practice-cal-exam-dot": "Prüfungspunkt",
+    ".rw-note-ring": "Ring im Ton-Rad (SVG)",
+    ".rhythm-entry-fill-track": "Füllstandsbalken",
+    ".rhythm-entry-bar-bg": "Taktfläche (SVG-Rechteck)",
+    ".melody-dict-bar-bg": "Taktfläche (SVG-Rechteck)",
+    ".tv-system-brace": "Akkoladenstrich",
+    ".cd-col-highlight": "Spaltenmarkierung (SVG)",
+    ".multi-selected-remove": "× als Icon (SVG)",
+    ".nts-tempo-play": "▶ als Icon",
+    ".fb-string-wire": "Saite (Linie)",
+    ".piano-key-inactive .piano-note-hint": "inaktiv: Tonname auf einer Taste außerhalb der Tonleiter",
+    ".node-progress-mark": "Haken-Icon (SVG)",
+}
+# Text unter Deckkraft < 1: DOM-Pfade (außen → innen) mit Zuständen in {…}. Jede solche Regel muss hier oder in
+# OPACITY_EXEMPT vorkommen. "@rect.x": Die Fläche kommt aus dieser SVG-Form.
+OPACITY_TEXT_CASES = (
+    "div.modal-dialog button.homework-save-exercise-btn:hover",
+    "div#accountSheetBackdrop button.btn-tool.account-btn-danger.exam-history-clear-btn.is-armed",
+    "div.piano-keyboard button.piano-white-key.piano-key-scale{,.is-solfege-anchor,.key-correct,.key-wrong,:hover}"
+    " > span.piano-note-hint",
+    "div.midi-fallback-kb button.piano-white-key.piano-key-scale{,.is-c-key,.is-root-key,.is-selected,.is-done}"
+    " > span.piano-note-hint",
+    "div.piano-keyboard button.piano-black-key.key-in-scale{,.is-root-key} > span.piano-black-label",
+    "div.midi-fallback-kb button.piano-black-key.key-in-scale{,.is-root-key,.is-selected,.is-done}"
+    " > span.piano-black-label",
+    "main#viewFreeplay button.freeplay-note-pill{,.is-root,:hover} > span.freeplay-note-pill-role",
+    "main#viewFretboard button.freeplay-note-pill{,.is-root,:hover} > span.freeplay-note-pill-role",
+    "main#viewFreeplay button.freeplay-kb-black{,.is-root-key,.is-char-key,.is-active,.is-pressed}"
+    " > span.freeplay-kb-black-label",
+    "main#viewFreeplay button.freeplay-inst-chip{,.is-on,:hover} > span.freeplay-inst-top > span.freeplay-inst-pct",
+    "main#viewFretboard div.fb-neck-scroll div.fb-string-row div.fb-nut-cell > "
+    "button.fb-nut-btn.is-dimmed{.is-root,.is-char,.is-tone}{,:hover}",
+    "main#viewFretboard div.fb-neck-scroll button.fb-fret-cell{,.is-in-box} > "
+    "span.fb-dot.is-dimmed{.is-root,.is-char,.is-tone}",
+    "div#settingsBackdrop div.settings-card div.settings-seg button.settings-seg-btn.opt-btn-stacked{,.active,:hover}"
+    " > span.opt-btn-line-sub",
+    "div#dailyRoundBackdrop button.opt-btn.opt-btn-stacked{,.active,:hover} > span.opt-btn-line-sub",
+    "main#viewDrone button.opt-btn.opt-btn-stacked.drone-opt-btn{,.active,:hover} > span.opt-btn-line-sub",
+    "main#viewTranspose button.opt-btn.opt-btn-stacked.drone-opt-btn.transpose-inst-btn{,.active,:hover}"
+    " > span.opt-btn-line-sub",
+    "span.exam-row-tile.t-{sage,peach,lilac}.is-stacked > span.exam-tile-sub",
+    "main#viewExercise div.cd-segment-tray.cd-pos-nav-tray button.cd-segment-btn.cd-pos-nav-btn{,.is-complete,.entry-status-btn.is-wrong,"
+    ".entry-status-btn.is-correct,[aria-pressed=\"true\"],:hover} > span.cd-nav-num",
+    "main#viewExercise div.bar-card{.melody-slot-pending,.rhythm-blind} > {span.bar-tag,div.bar-roman,span.bar-label}",
+    "div#accountSheetBackdrop article.ach-card.is-locked div.ach-card-body {div.ach-card-top > h4.ach-card-title,"
+    "p.ach-card-desc,div.ach-item-progress > span.ach-item-ratio,span.ach-reward-chip}",
+    "div#accountSheetBackdrop button.k-filter-pill.ach-group-pill{,.active,:hover} > span.ach-pill-count",
+    "{div#settingsBackdrop button.theme-preview-item.settings-theme-card,button.theme-preview-item}"
+    ".is-bonus-theme.is-bonus-locked{,:hover} > div.theme-info > span.theme-{name,status}",
+    "main#viewExercise g.notation-keysig-zone{,.is-wrong}@rect.notation-keysig-box > text.notation-keysig-placeholder",
+    "main#viewExercise g.tv-staff-band.is-orient{.is-editable,.is-editable.is-wrong,.is-editable.is-correct,"
+    ".is-editable:hover,.is-locked}@rect.tv-band-bg > text.tv-band-tag",
+    "svg@rect.nns-svg-zone.nns-svg-zone-tonic g.nns-svg-node.nns-svg-node-tonic > text.nns-svg-role{, > tspan.nns-svg-role-sub}",
+    "svg@rect.nns-svg-zone.nns-svg-zone-subdom g.nns-svg-node.nns-svg-node-subdom > text.nns-svg-role{, > tspan.nns-svg-role-sub}",
+    "svg@rect.nns-svg-zone.nns-svg-zone-dom g.nns-svg-node.nns-svg-node-dom > text.nns-svg-role{, > tspan.nns-svg-role-sub}",
+    "main#viewTuner div.tuner-display{.is-idle,.is-quiet} div.tuner-readout {div.tuner-note-bubble > span.tuner-note-name,"
+    "div.tuner-meta-row > span.tuner-cents,div.tuner-meta-row > span.tuner-freq}",
+    "main#viewKnowledgeDetail article.knowledge-card.inst-card div.inst-range-viz > div.inst-range-scale > span",
+    "main#viewExercise div#inlineSingVoicePopover.module-inline-popover.pop-accent-sage.sing-voice-popover "
+    "div.popover-pills-row > button.popover-pill-btn{,.active,:hover} > span.sing-voice-sub",
+    "main#view{Category,Paths,PathDetail} button.subpage-node-btn div.node-circle.circle-{sage,peach,lilac}"
+    ".node-circle-stack > span.node-stack-sub",
+)
+# (Listenname, Liste, Kategorie, die sie nutzt) – ungenutzte Einträge melden, damit keine Ausnahme liegen bleibt
+EXCEPTION_LISTS = (("ICON_ONLY_SELECTORS", ICON_ONLY_SELECTORS, "rule"),
+                   ("NO_TEXT_SELECTORS", NO_TEXT_SELECTORS, "rule"),
+                   ("OPACITY_EXEMPT", OPACITY_EXEMPT, "opacity"),
+                   ("OPACITY_TEXT_CASES", OPACITY_TEXT_CASES, "opacity"))
+# Klaviertasten beschriften sich unten (flex-end): Die Schrift steht auf dem untersten Verlaufsstopp
+BOTTOM_LABEL_CLASSES = ("piano-black-key", "freeplay-kb-black", "warmup-kb-black", "piano-white-key",
+                        "freeplay-kb-white", "warmup-kb-white")
 PSEUDO_EL_RE = re.compile(r"::?(before|after)\b")
 FOCUS_RE = re.compile(r":focus-visible\b|:focus\b(?!-within)")
 UI_STATE_RE = re.compile(STATE_ATTR.pattern + r"|" + STATE_CLASS_RE.pattern + r"|:checked\b")
@@ -630,12 +781,379 @@ def sel_info(raw):
     return info
 
 
+def is_disabled(key):
+    return DISABLED_RE.search(NEGATION_RE.sub("", key)) is not None
+
+
 def base_state_key(key):
     k = STATE_PSEUDO.sub("", key)
     k = STATE_ATTR.sub("", k)
     k = STATE_CLASS_RE.sub("", k)
     k = re.sub(r"\s+", " ", k).strip()
     return k
+
+
+def state_spans(key):
+    """Textbereiche der Zustands-Bedingungen im Selektor: Pseudoklassen, ARIA-/open-Attribute, Zustandsklassen
+    und ganze :not()-Klammern (ohne sie passt der Selektor erst recht)."""
+    spans = []
+    pos = 0
+    while True:
+        start = key.find(":not(", pos)
+        if start < 0:
+            break
+        depth, i = 1, start + 5
+        while i < len(key) and depth:
+            depth += {"(": 1, ")": -1}.get(key[i], 0)
+            i += 1
+        spans.append((start, i))
+        pos = i
+    for regex in (STATE_PSEUDO, STATE_ATTR, STATE_CLASS_RE):
+        for m in regex.finditer(key):
+            if not any(a <= m.start() < b for a, b in spans):
+                spans.append(m.span())
+    return sorted(spans)
+
+
+def sub_state_keys(key, limit=6):
+    """Alle Selektoren, die ein Element in diesem Zustand ebenfalls treffen: derselbe Selektor mit jeder Teilmenge
+    der Zustände (.a.is-target:hover → .a, .a.is-target, .a:hover, .a.is-target:hover)."""
+    spans = state_spans(key)[:limit]
+    keys = []
+    for mask in range(1 << len(spans)):
+        out, last = [], 0
+        for i, (a, b) in enumerate(spans):
+            if not mask & (1 << i):
+                out.append(key[last:a])
+                last = b
+        out.append(key[last:])
+        k = re.sub(r"\s+", " ", "".join(out)).strip()
+        if k and k not in keys:
+            keys.append(k)
+    return keys
+
+
+def split_compounds(key):
+    """Selektor → [(Kombinator davor, Compound)], z. B. ".a > .b .c" → [("", ".a"), (">", ".b"), (" ", ".c")]."""
+    parts, buf, depth, comb, pending = [], "", 0, "", False
+    for ch in key:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth -= 1
+        if depth == 0 and ch in " >+~":
+            if buf:
+                parts.append((comb, buf))
+                buf, comb, pending = "", " ", True
+            if ch != " ":
+                comb, pending = ch, True
+            continue
+        buf += ch
+    if buf:
+        parts.append((comb, buf))
+    return parts
+
+
+def subject_of(key):
+    """Letztes Compound ohne Pseudo-Element (das Element, das die Regel gestaltet)."""
+    parts = split_compounds(key)
+    last = parts[-1][1] if parts else ""
+    return re.split(r"::?(?:before|after|placeholder|first-line|first-letter|selection)\b", last)[0]
+
+
+def has_class(compound, name):
+    """Compound nennt die Klasse selbst (nicht nur innerhalb von :not())."""
+    bare = re.sub(r":not\([^()]*(?:\([^()]*\))?[^()]*\)", "", compound)
+    return re.search(r"\." + re.escape(name) + r"(?![\w-])", bare) is not None
+
+
+# ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Elemente: Selektoren gegen DOM-Pfade (für Deckkraft-, Mehrklassen- und Platzhalter-Prüfung)
+# ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+PSEUDO_ELEMENTS = ("before", "after", "placeholder", "first-line", "first-letter", "selection", "marker")
+DYNAMIC_PSEUDOS = ("hover", "focus", "focus-visible", "focus-within", "active", "checked", "disabled", "read-only",
+                   "visited", "empty")
+SIMPLE_SELECTOR_RE = re.compile(r"(?P<tag>^(?:[a-zA-Z][\w-]*|\*))|#(?P<id>[\w-]+)|\.(?P<cls>[\w-]+)|"
+                                r"\[(?P<attr>[^\]]*)\]|(?P<colons>::?)(?P<pseudo>[\w-]+)")
+
+
+class Compound(NamedTuple):
+    tag: str
+    ids: frozenset
+    classes: frozenset
+    attrs: frozenset        # (Name, Wert oder None)
+    states: frozenset       # dynamische Pseudoklassen
+    element: str            # Pseudo-Element ("after", "placeholder" …) oder ""
+    nots: tuple             # je :not() die Alternativen als Teilselektoren
+    anys: tuple             # je :is()/:where() die Alternativen
+    never: bool             # Struktur-Pseudoklassen u. Ä.: trifft nie
+
+
+@functools.lru_cache(maxsize=None)
+def parse_compound(text):
+    tag, element, never = "", "", False
+    ids, classes, attrs, states, nots, anys = set(), set(), set(), set(), [], []
+    i = 0
+    while i < len(text):
+        m = SIMPLE_SELECTOR_RE.match(text, i)
+        if not m:
+            never = True
+            break
+        i = m.end()
+        if m.group("tag"):
+            tag = m.group("tag").lower()
+        elif m.group("id"):
+            ids.add(m.group("id"))
+        elif m.group("cls"):
+            classes.add(m.group("cls"))
+        elif m.group("attr") is not None:
+            name, eq, value = m.group("attr").partition("=")
+            if name.rstrip().endswith(("^", "$", "*", "~", "|")):
+                never = True
+            attrs.add((name.strip(), value.strip().strip("\"'") if eq else None))
+        else:
+            name, arg = m.group("pseudo").lower(), None
+            if i < len(text) and text[i] == "(":
+                depth, j = 1, i + 1
+                while j < len(text) and depth:
+                    depth += {"(": 1, ")": -1}.get(text[j], 0)
+                    j += 1
+                arg, i = text[i + 1:j - 1], j
+            if name == "not":
+                nots.append(tuple(parse_selector(a) for a in split_top_level(arg or "")))
+            elif name in ("is", "where", "matches", "-webkit-any"):
+                anys.append(tuple(parse_selector(a) for a in split_top_level(arg or "")))
+            elif m.group("colons") == "::" or name in PSEUDO_ELEMENTS:
+                element = name
+            elif name in DYNAMIC_PSEUDOS:
+                states.add(name)
+            elif name == "root":
+                tag = "html"
+            else:
+                never = True
+    return Compound(tag, frozenset(ids), frozenset(classes), frozenset(attrs), frozenset(states), element,
+                    tuple(nots), tuple(anys), never)
+
+
+@functools.lru_cache(maxsize=None)
+def parse_selector(key):
+    """Selektor → [(Kombinator davor, Compound)]."""
+    return [(comb, parse_compound(c)) for comb, c in split_compounds(key)]
+
+
+def expand_braces(text):
+    """"a{,.x} b" → ["a b", "a.x b"] – Schreibweise für Zustände in den Textfällen."""
+    m = re.search(r"\{([^{}]*)\}", text)
+    if not m:
+        return [text]
+    return [x for alt in m.group(1).split(",") for x in expand_braces(text[:m.start()] + alt + text[m.end():])]
+
+
+class Element(NamedTuple):
+    tag: str
+    ids: frozenset
+    classes: frozenset
+    attrs: frozenset
+    states: frozenset
+    element: str            # Pseudo-Element; Klassen & Co. sind dann die des erzeugenden Elements
+    shape: object           # SVG-Form, deren Füllung die Fläche dieses Knotens bildet (oder None)
+
+
+def element_from(c, element="", shape=None):
+    return Element(c.tag, c.ids, c.classes, c.attrs, c.states, element, shape)
+
+
+def parse_path(text):
+    """DOM-Pfad "div#x button.a.active:hover > span.b" (außen → innen). "g.zone@rect.box": Die Fläche kommt aus
+    der Füllung des rect. "input.f::placeholder" hängt das Pseudo-Element als eigene Ebene an."""
+    path = []
+    for _, part in split_compounds(text):
+        part, _, shape = part.partition("@")
+        c = parse_compound(part)
+        path.append(element_from(c, shape=element_from(parse_compound(shape)) if shape else None))
+        if c.element:
+            path.append(element_from(c, element=c.element))
+    return path
+
+
+def compound_matches(c, path, j):
+    el = path[j]
+    if c.never or c.element != el.element:
+        return False
+    if c.tag and c.tag != "*" and c.tag != el.tag:
+        return False
+    if not (c.ids <= el.ids and c.classes <= el.classes and c.states <= el.states):
+        return False
+    if any(a not in el.attrs and not (a[1] is None and any(n == a[0] for n, _ in el.attrs)) for a in c.attrs):
+        return False
+    k = j - 1 if el.element else j   # :not()/:is() gelten dem erzeugenden Element
+    if any(selector_matches(alt, path, k) for group in c.nots for alt in group):
+        return False
+    return all(any(selector_matches(alt, path, k) for alt in group) for group in c.anys)
+
+
+def selector_matches(parts, path, j, i=None):
+    """Trifft der Selektor das Element path[j]? Geschwister-Kombinatoren gelten als unbekannt (trifft nicht)."""
+    i = len(parts) - 1 if i is None else i
+    if i < 0 or not compound_matches(parts[i][1], path, j):
+        return False
+    if i == 0:
+        return True
+    comb = parts[i][0]
+    up = j - 2 if path[j].element else j - 1
+    if comb == ">":
+        return up >= 0 and selector_matches(parts, path, up, i - 1)
+    if comb == " ":
+        return any(selector_matches(parts, path, k, i - 1) for k in range(up, -1, -1))
+    return False
+
+
+# ── Markup: Felder mit Platzhalter ──
+VOID_TAGS = frozenset("area base br col embed hr img input link meta source track wbr".split())
+FIELD_TAGS = ("input", "textarea")
+
+
+def markup_element(tag, attrs):
+    a = {k: v or "" for k, v in attrs}
+    return Element(tag, frozenset(x for x in (a.get("id"),) if x), frozenset(a.get("class", "").split()),
+                   frozenset((k, v) for k, v in a.items() if k not in ("id", "class")), frozenset(), "", None)
+
+
+class FieldParser(HTMLParser):
+    """Felder mit Platzhalter samt Vorfahren."""
+
+    def __init__(self):
+        super().__init__()
+        self.stack, self.fields = [], []
+
+    def handle_starttag(self, tag, attrs):
+        el = markup_element(tag, attrs)
+        if tag in FIELD_TAGS and any(k == "placeholder" for k, _ in attrs):
+            self.fields.append((self.stack + [el], self.getpos()[0]))
+        if tag not in VOID_TAGS:
+            self.stack.append(el)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                return
+
+
+def script_tags(text):
+    """(Start-Tag, Zeile) für <input>/<textarea> in Skript-Vorlagen; ">" innerhalb von ${…} beendet das Tag nicht."""
+    for m in re.finditer(r"<(?:%s)\b" % "|".join(FIELD_TAGS), text):
+        depth, i = 0, m.end()
+        while i < len(text) and not (text[i] == ">" and depth == 0):
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        yield text[m.start():i + 1], text.count("\n", 0, m.start()) + 1
+
+
+def placeholder_fields(sources):
+    """[(DOM-Pfad, Fundstelle)] aller Felder mit Platzhalter aus index.html und den Skripten."""
+    out = []
+    for name, text in sources:
+        if name.endswith(".html"):
+            parser = FieldParser()
+            parser.feed(text)
+            out += [(path, SourceLine(name, line)) for path, line in parser.fields]
+            continue
+        for tag, line in script_tags(text):
+            if not re.search(r"\bplaceholder=", tag):
+                continue
+            plain = re.sub(r"\$\{(?:[^{}]|\{[^{}]*\})*\}", "", tag)
+            parser = FieldParser()
+            parser.feed("<html><body>" + plain)
+            out += [(path, SourceLine(name, line)) for path, _ in parser.fields]
+    return out
+
+
+def markup_sources(root=ROOT):
+    """index.html und die App-Skripte."""
+    base = Path(root)
+    files = [base / "index.html", base / "app.js", base / "knowledge.js"] + sorted((base / "js").glob("*.js"))
+    return [(f.relative_to(base).as_posix(), f.read_text(encoding="utf-8")) for f in files if f.exists()]
+
+
+# ── Markup: Deckkraft an SVG-Text ──
+SVG_FADED_TEXT_RE = re.compile(
+    r"""<(?:text|tspan)\b(?:\$\{(?:[^{}]|\{[^{}]*\})*\}|[^<>$])*?\s(?:fill-)?opacity="(0?\.\d+)"(?:\$\{(?:[^{}]|\{[^{}]*\})*\}|[^<>$])*>""")
+
+
+def faded_svg_texts(sources):
+    """(Fundstelle, Deckkraft, Inhalt) für <text> mit festem opacity-Attribut in den Skripten."""
+    for name, text in sources:
+        if not name.endswith(".js"):
+            continue
+        for m in SVG_FADED_TEXT_RE.finditer(text):
+            content = text[m.end():].split("</", 1)[0].strip()
+            yield SourceLine(name, text.count("\n", 0, m.start()) + 1), float(m.group(1)), " ".join(content.split())[:60]
+
+
+# ── Markup: Klassenkombinationen ──
+INTERPOLATION_RE = re.compile(r"\$\{(?:[^{}]|\{[^{}]*\})*\}")
+CLASS_ATTR_RE = re.compile(r"""class(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|`([^`]*)`)""")
+MARKUP_STATE_RE = re.compile(r"^(?:is-|has-)|^(?:active|selected|open|current|correct|wrong|done|entry-status-btn)$")
+
+
+def class_combos(sources):
+    """Klassen, die laut Markup gemeinsam an einem Element stehen (nur feste Namen, ab zwei)."""
+    combos = set()
+    for _, text in sources:
+        for m in CLASS_ATTR_RE.finditer(text):
+            value = INTERPOLATION_RE.sub(" ", next(g for g in m.groups() if g is not None))
+            classes = frozenset(c for c in value.split() if re.fullmatch(r"[A-Za-z_][\w-]*[\w]", c))
+            if len(classes) >= 2:
+                combos.add(classes)
+    return combos
+
+
+def witness(c, element=""):
+    """Ein Element, auf das der Teilselektor passt (bei :is() die erste Alternative)."""
+    ids, classes, attrs, states, tag = set(c.ids), set(c.classes), set(c.attrs), set(c.states), c.tag
+    for group in c.anys:
+        alt = group[0][-1][1]
+        ids |= alt.ids
+        classes |= alt.classes
+        attrs |= alt.attrs
+        states |= alt.states
+        tag = tag or alt.tag
+    return Element(tag, frozenset(ids), frozenset(classes), frozenset(attrs), frozenset(states), element, None)
+
+
+def subject_variants(c):
+    """Die Alternativen eines gestalteten Elements: (Klassen, Element) je :is()-Zweig."""
+    options = [c]
+    for group in c.anys:
+        rest = c._replace(anys=())
+        options = [rest._replace(ids=o.ids | a[-1][1].ids, classes=o.classes | a[-1][1].classes,
+                                 attrs=o.attrs | a[-1][1].attrs, states=o.states | a[-1][1].states,
+                                 tag=o.tag or a[-1][1].tag)
+                   for o in options for a in group]
+    return [witness(o) for o in options]
+
+
+def over(src, dst):
+    """Source-over mit Alpha auf beiden Seiten (für Gruppen-Deckkraft)."""
+    a = src.a + dst.a * (1 - src.a)
+    if a <= 0:
+        return Color(0, 0, 0, 0)
+    mix = [(s * src.a + d * dst.a * (1 - src.a)) / a for s, d in ((src.r, dst.r), (src.g, dst.g), (src.b, dst.b))]
+    return Color(mix[0], mix[1], mix[2], a)
+
+
+def fade(c, opacity):
+    return Color(c.r, c.g, c.b, c.a * opacity)
+
+
+def opacity_value(value):
+    try:
+        v = value.strip()
+        return float(v[:-1]) / 100 if v.endswith("%") else float(v)
+    except ValueError:
+        return 1.0
 
 
 # ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -698,6 +1216,7 @@ class Model:
         self.root_decls = []      # (prop, value, important, spec, order, SelInfo, line)
         self.local_props = defaultdict(list)   # Custom Properties außerhalb von :root: prop → [(value, key, line)]
         self.groups = OrderedDict()             # (context, key) → [entry]
+        self._index, self._matches = None, {}
         self._collect()
         for v in self.variants:
             v.tokens = self._cascade_tokens(v)
@@ -855,6 +1374,59 @@ class Model:
     def token(self, name, variant):
         return self.resolve("var(%s)" % name, variant)
 
+    # ── Elemente ──
+    def matching(self, path):
+        """Regelgruppen (Kontext, Selektor), die das letzte Element des Pfads treffen. Derselbe Pfad kommt in
+        jeder Variante wieder, deshalb gemerkt."""
+        key = tuple(path)
+        hit = self._matches.get(key)
+        if hit is not None:
+            return hit
+        if self._index is None:
+            by_class, by_id, by_tag, rest = defaultdict(list), defaultdict(list), defaultdict(list), []
+            for ck in self.groups:
+                parts = parse_selector(ck[1])
+                subject = parts[-1][1] if parts else None
+                if subject and subject.classes:
+                    by_class[min(subject.classes)].append((ck, parts))
+                elif subject and subject.ids:
+                    by_id[min(subject.ids)].append((ck, parts))
+                elif subject and subject.tag not in ("", "*"):
+                    by_tag[subject.tag].append((ck, parts))
+                else:
+                    rest.append((ck, parts))
+            self._index = (by_class, by_id, by_tag, rest)
+        by_class, by_id, by_tag, rest = self._index
+        j = len(path) - 1
+        candidates = [item for c in path[j].classes for item in by_class.get(c, ())]
+        candidates += [item for i in path[j].ids for item in by_id.get(i, ())]
+        candidates += by_tag.get(path[j].tag, []) + rest
+        hit = self._matches[key] = [ck for ck, parts in candidates if selector_matches(parts, path, j)]
+        return hit
+
+    def cascade(self, matched, context, variant):
+        """Gewinnende Deklarationen je Slot und eigene Variablen aus allen treffenden Regeln im Kontext."""
+        best, local = {}, {}
+        for ck in matched:
+            if ck[0] and ck[0] != context:
+                continue
+            for e in self.groups[ck]:
+                info = e["info"]
+                if not info.applies(variant.theme, variant.appearance):
+                    continue
+                for idx, (prop, value, imp, line) in enumerate(e["decls"]):
+                    rank = (imp, info.spec, e["order"], idx)
+                    if prop.startswith("--"):
+                        if prop not in local or rank >= local[prop][0]:
+                            local[prop] = (rank, value)
+                        continue
+                    slots = self._PROP_TO_SLOT.get(prop)
+                    # Die Kurzschrift background setzt auch background-image zurück
+                    for slot in ((slots, "bg-image") if prop == "background" else (slots,) if slots else ()):
+                        if slot not in best or rank >= best[slot]["rank"]:
+                            best[slot] = {"rank": rank, "prop": prop, "value": value, "line": line, "group": ck}
+        return best, {k: v[1] for k, v in local.items()}
+
     # ── Effektive Werte einer Selektor-Gruppe für eine Variante ──
     SLOT_PROPS = {
         "color": ("color",),
@@ -871,6 +1443,12 @@ class Model:
         "content": ("content",),
         "clip": ("background-clip", "-webkit-background-clip"),
         "fill": ("-webkit-text-fill-color",),
+        "svgfill": ("fill",),
+        "fill-opacity": ("fill-opacity",),
+        "bg-image": ("background-image",),
+        "stroke": ("stroke", "stroke-width"),
+        "decoration": ("text-decoration",),
+        "transform": ("transform",),
     }
     _PROP_TO_SLOT = {p: s for s, props in SLOT_PROPS.items() for p in props}
 
@@ -1004,8 +1582,26 @@ class Checker:
         self.m = model
         self.args = args
         self.results = []        # dict je geprüftem Paar
+        self.markup = []         # [(Datei, Text)] für die Platzhalter-Prüfung
         self.unresolved = []     # dict
         self.exempt = 0
+        self.used_exceptions = set()
+        self.stale_exceptions = []
+
+    def _listed(self, key, selectors):
+        """Trifft ein Eintrag der Ausnahmelisten das gestaltete Element? Dann als benutzt merken.
+        Einträge mit Leerzeichen meinen genau den Selektor."""
+        subject = parse_compound(subject_of(key))
+        for entry in selectors:
+            if " " in entry:
+                hit = entry == key
+            else:
+                want = parse_compound(entry)
+                hit = bool(want.classes or want.ids) and want.classes <= subject.classes and want.ids <= subject.ids
+            if hit:
+                self.used_exceptions.add(entry)
+                return True
+        return False
 
     def add(self, cat, variant, fg_hex, bg_hex, ratio, target, where, what, note="", status="verifiziert", extra=None):
         r = {
@@ -1066,21 +1662,30 @@ class Checker:
                         worst = (ratio, fg.hex(), bgc.hex(), note)
         return worst + (best,)
 
+    INHERITED_SLOTS = ("color", "bg", "font-size", "font-weight", "opacity", "content", "clip", "fill")
+
     def _eff_with_base(self, context, key, v):
-        """Effektive Werte eines Selektors; fehlende Werte erbt ein Zustand (:hover, .active …) vom Grundzustand."""
+        """Effektive Werte eines Selektors. Ein Zustand (:hover, .active …) trifft auch alle Regeln seiner
+        Teilzustände und des Grundzustands; je Eigenschaft gewinnt die Deklaration mit dem höchsten Rang
+        (!important, Spezifität, Reihenfolge) wie in der Kaskade."""
         m = self.m
         eff = m.effective(context, key, v)
         derived = []
-        base_key = base_state_key(key)
-        if base_key != key:
-            base_eff = m.effective(context, base_key, v) or (m.effective("", base_key, v) if context else None) or {}
-            if eff is None and base_eff:
-                eff = {}
-            if eff is not None:
-                for slot in ("color", "bg", "font-size", "font-weight", "opacity", "content", "clip", "fill"):
-                    if slot not in eff and slot in base_eff:
-                        eff[slot] = base_eff[slot]
-                        derived.append(slot)
+        contexts = (context, "") if context else ("",)
+        for other in sub_state_keys(key):
+            for ctx in contexts:
+                if other == key and ctx == context:
+                    continue
+                inherited = m.effective(ctx, other, v)
+                if not inherited:
+                    continue
+                if eff is None:
+                    eff = {}
+                for slot in self.INHERITED_SLOTS:
+                    if slot in inherited and (slot not in eff or inherited[slot]["rank"] > eff[slot]["rank"]):
+                        eff[slot] = inherited[slot]
+                        if slot not in derived:
+                            derived.append(slot)
         return eff, derived
 
     def _ancestors(self, key):
@@ -1212,7 +1817,7 @@ class Checker:
         for (context, key), entries in m.groups.items():
             if SKIP_SELECTOR_RE.search(key):
                 continue
-            is_disabled = bool(DISABLED_RE.search(key))
+            disabled = is_disabled(key)
             pseudo = bool(PSEUDO_EL_RE.search(key))
             for v in m.variants:
                 eff, derived = self._eff_with_base(context, key, v)
@@ -1223,7 +1828,10 @@ class Checker:
                 op = self._opacity(eff)
                 if op <= 0.01:
                     continue   # ausgeblendeter Zustand (opacity: 0)
-                if is_disabled:
+                if disabled:
+                    self.exempt += 1
+                    continue
+                if not pseudo and self._listed(key, NO_TEXT_SELECTORS):
                     self.exempt += 1
                     continue
                 anc = self._ancestor_context(context, key, v)
@@ -1244,7 +1852,9 @@ class Checker:
         except ValueError:
             return 1.0
 
-    def _target(self, eff, pseudo):
+    def _target(self, eff, pseudo, key):
+        if not pseudo and self._listed(key, ICON_ONLY_SELECTORS):
+            return AA_UI, "reines Icon"
         if pseudo:
             content = (eff.get("content") or {}).get("value", "")
             if not re.search(r"[A-Za-zÀ-ÿ0-9]", content.replace("attr(", "")) or content.strip() in ('""', "''"):
@@ -1273,6 +1883,8 @@ class Checker:
             return None, kind
         if any(x.strip().lower() == "currentcolor" for x in bg_vals):
             return None, "currentcolor"   # Form in Schriftfarbe (Strich, Punkt) – kein Text auf Fläche
+        if kind == "gradient" and self._labelled_at_bottom(what):
+            bg_vals = bg_vals[-1:]
         bgs = []
         for bv in bg_vals:
             try:
@@ -1282,6 +1894,11 @@ class Checker:
                 return None, "unresolved"
         bgs = [(c, n) for c, n in bgs if c.a > 0.001]
         return (bgs or None), kind
+
+    def _labelled_at_bottom(self, what):
+        key = what.split(" [", 1)[0]
+        subject = subject_of(key)
+        return not PSEUDO_EL_RE.search(key) and any(has_class(subject, c) for c in BOTTOM_LABEL_CLASSES)
 
     def _status_for(self, w, target, kind, extra_vermutet=False):
         # Verlauf: Text liegt evtl. nur auf dem hellen bzw. dunklen Teil → nur „vermutet“, wenn der beste Stopp reicht
@@ -1301,11 +1918,18 @@ class Checker:
         bgs, kind = self._resolve_bg(v, eff, fgs, "rule", loc, what)
         if not bgs:
             return
-        target, tnote = self._target(eff, pseudo)
+        # Glanzverlauf: background-image über der Flächenfarbe (die Kurzschrift background setzt ihn zurück)
+        image, gloss = eff.get("bg-image"), []
+        if image and image["prop"] == "background-image" and GRADIENT_RE.search(image["value"]) and (
+                eff["bg"]["prop"] != "background" or image["rank"] > eff["bg"]["rank"]):
+            gloss = self._gloss(image["value"], v, image["local"], fgs[0][0])
+            bgs = [(over(g, c), n) for c, n in bgs for g in gloss] or bgs
+        target, tnote = self._target(eff, pseudo, key)
         w = self._worst(fgs, bgs, v, opacity=op, anc_bg=anc.get("bg"))
         translucent = any(not c.opaque() for c, _ in bgs)
         notes = [x for x in (tnote, ("Verlauf: bester Stopp %.2f" % w[4] if kind == "gradient" else ""),
                              ("Deckkraft %.2f" % op if op < 1 else ""),
+                             ("mit Glanzverlauf" if gloss else ""),
                              ("vom Grundzustand: " + ", ".join(derived) if derived else ""),
                              ("Untergrund %s" % anc["bg_where"] if translucent and anc.get("bg") else ""), w[3]) if x]
         self.add("rule", v, w[1], w[2], w[0], target, loc, what, "; ".join(notes),
@@ -1329,7 +1953,7 @@ class Checker:
         bgs, kind = self._resolve_bg(v, eff, fgs, cat, loc, what)
         if not bgs:
             return
-        target, tnote = self._target(eff, False)
+        target, tnote = self._target(eff, False, key)
         w = self._worst(fgs, bgs, v, opacity=op, anc_bg=anc.get("bg"))
         status = self._status_for(w, target, kind, status == "vermutet")
         self.add(cat, v, w[1], w[2], w[0], target, loc, what,
@@ -1341,7 +1965,7 @@ class Checker:
         if self._skip_text(eff):
             return
         loc, what = self._where(context, key, eff["color"])
-        target, tnote = self._target(eff, pseudo)
+        target, tnote = self._target(eff, pseudo, key)
         try:
             fgs = self.m.resolve(eff["color"]["value"], v, eff["color"]["local"])
         except Unresolved as e:
@@ -1469,7 +2093,7 @@ class Checker:
     def check_ui_state(self):
         m = self.m
         for (context, key), entries in m.groups.items():
-            if not UI_STATE_RE.search(key) or DISABLED_RE.search(key) or PSEUDO_EL_RE.search(key):
+            if not UI_STATE_RE.search(key) or is_disabled(key) or PSEUDO_EL_RE.search(key):
                 continue
             for v in m.variants:
                 eff = m.effective(context, key, v)
@@ -1490,7 +2114,392 @@ class Checker:
                 self.add("ui-state", v, w[1], w[2], w[0], AA_UI, loc, key, "Rahmen gegen Karte; " + w[3],
                          status="vermutet", extra={"line": eff["border"]["line"], "key": key})
 
-    def run(self, categories):
+    # ── 6. Deckkraft ──
+    def _opacity_rules(self):
+        """Regeln mit 0 < opacity < 1, die Schrift treffen können → {(Kontext, Selektor): Fundstelle}."""
+        out = OrderedDict()
+        for ck, entries in self.m.groups.items():
+            key = ck[1]
+            if is_disabled(key) or ACTIVE_RE.search(key):
+                continue
+            for e in entries:
+                for prop, value, imp, line in e["decls"]:
+                    if prop == "opacity" and 0.01 < opacity_value(value) < 0.999 and not self._graphic_pseudo(ck):
+                        out.setdefault(ck, line)
+        return out
+
+    def _graphic_pseudo(self, ck):
+        """Pseudo-Elemente ohne Buchstaben sind Grafik; Platzhalter prüft check_placeholders."""
+        element = parse_compound(split_compounds(ck[1])[-1][1]).element
+        if element in ("", "first-line", "first-letter"):
+            return False
+        if element not in ("before", "after"):
+            return True
+        eff, _ = self._eff_with_base(ck[0], ck[1], self.m.variants[0])
+        content = ((eff or {}).get("content") or {}).get("value", "")
+        return not re.search(r"[A-Za-zÀ-ÿ0-9]|attr\(", content)
+
+    def _paint(self, value, v, local, current):
+        """Farbkandidaten einer Deklaration; None, wenn sie den geerbten Wert stehen lässt."""
+        low = value.strip().lower()
+        if low in ("inherit", "unset", "revert", "revert-layer", "currentcolor"):
+            return None
+        try:
+            return self.m.resolve(value, v, local, current)
+        except Unresolved:
+            return None
+
+    def _fills(self, decl, v, local, color, bottom_label, clear=False):
+        """Flächen-Kandidaten aus background/-color; [] ohne Fläche. clear: auch ganz durchsichtige behalten."""
+        vals, kind = extract_bg_values(self.m.expand(decl["value"], v, local))
+        if kind in ("none", "image") or any(x.strip().lower() == "currentcolor" for x in vals):
+            return []
+        if kind == "gradient" and bottom_label:
+            vals = vals[-1:]
+        out = []
+        for val in vals:
+            out.extend(self._paint(val, v, local, color) or [])
+        return [(c, n) for c, n in out if clear or c.a > 0.001]
+
+    def _gloss(self, value, v, local, color, height=0.3):
+        """Glanzverlauf über der Flächenfarbe (background-image): durchscheinende Farbe an der Oberkante der
+        Schrift. Bei anderen als senkrechten Verläufen alle durchscheinenden Stopps."""
+        fallback = [c for c, _ in self._fills({"value": value}, v, local, color, False, clear=True)
+                    if not c.opaque()]
+        text = self.m.expand(value, v, local).strip()
+        m = re.fullmatch(r"linear-gradient\((.*)\)", text, re.S)
+        if not m or len(split_top_level(text)) > 1:
+            return fallback
+        args = [a.strip() for a in split_top_level(m.group(1))]
+        if re.fullmatch(r"180deg|to\s+bottom", args[0]):
+            args = args[1:]
+        stops = []
+        for arg in args:
+            pos = re.search(r"\s+([\d.]+)%$", arg)
+            paint = self._paint(arg[:pos.start()] if pos else arg, v, local, color)
+            if not paint:
+                return fallback
+            stops.append((paint[0][0], float(pos.group(1)) / 100 if pos else None))
+        if not stops or all(c.opaque() for c, _ in stops):
+            return []
+        known = [(i, p) for i, (_, p) in enumerate(stops) if p is not None]
+        if not known or known[0][0] != 0:
+            known.insert(0, (0, 0.0))
+        if known[-1][0] != len(stops) - 1:
+            known.append((len(stops) - 1, 1.0))
+        pos = [0.0] * len(stops)
+        for (i, a), (j, b) in zip(known, known[1:]):
+            for k in range(i, j + 1):
+                pos[k] = a + (b - a) * (k - i) / (j - i or 1)
+        pos[known[0][0]] = known[0][1]
+        if height <= pos[0]:
+            return [stops[0][0]]
+        for (c1, _), (c2, _), a, b in zip(stops, stops[1:], pos, pos[1:]):
+            if a <= height <= b:
+                f = (height - a) / (b - a) if b > a else 1.0
+                alpha = c1.a + (c2.a - c1.a) * f
+                if alpha <= 0:
+                    return [TRANSPARENT]
+                mix = [(x * c1.a * (1 - f) + y * c2.a * f) / alpha for x, y in ((c1.r, c2.r), (c1.g, c2.g), (c1.b, c2.b))]
+                return [Color(mix[0], mix[1], mix[2], alpha)]
+        return [stops[-1][0]]
+
+    def _render(self, path, context, v, engine=""):
+        """Wie der Browser von außen nach innen: → (Schrift-Kandidaten, [(Flächen, Deckkraft, Regel)], Schriftgrad,
+        Gewicht, getroffene Regeln)."""
+        m = self.m
+        try:
+            color = m.token("--raccoon-dark", v)   # Grundschrift von html/body
+        except Unresolved:
+            color = [(Color(0, 0, 0), "")]
+        fill, size, weight, local, levels, matched = None, 16.0, 400, {}, [], set()
+        for i, el in enumerate(path):
+            rules = m.matching(path[: i + 1])
+            matched.update(rules)
+            best, own = m.cascade(rules, context, v)
+            local = dict(local, **own)
+            if el.element == "placeholder" and "color" not in best:
+                if engine != "firefox":     # Chrome und Safari: Grau; Firefox behält die Feldfarbe
+                    color = [(Color(117, 117, 117), "Browser-Grau")]
+            elif el.tag in ("button", "input", "select", "textarea") and "color" not in best and not el.element:
+                color = [(Color(255, 255, 255) if v.appearance == "dark" else Color(0, 0, 0), "Browser-Vorgabe")]
+            elif "color" in best:
+                color = self._paint(best["color"]["value"], v, local, color) or color
+            if "svgfill" in best:
+                fill = self._paint(best["svgfill"]["value"], v, local, color) or color
+            if "font-size" in best:
+                value = best["font-size"]["value"].strip()
+                rel = re.fullmatch(r"([\d.]+)(em|%)", value)
+                px = size * float(rel.group(1)) / (100 if rel.group(2) == "%" else 1) if rel else font_px(value)
+                size = px or size
+            if "font-weight" in best:
+                weight = font_weight(best["font-weight"]["value"])
+            bottom = bool(el.classes & frozenset(BOTTOM_LABEL_CLASSES))
+            fills = []
+            if "bg" in best:
+                fills = self._fills(best["bg"], v, local, color, bottom)
+            if "bg" not in best and el.tag in FIELD_TAGS and not el.element:
+                fills = [(Color(59, 59, 59) if v.appearance == "dark" else Color(255, 255, 255), "Browser-Feld")]
+            image = best.get("bg-image")
+            if fills and image and image["prop"] == "background-image" and GRADIENT_RE.search(image["value"]):
+                gloss = self._gloss(image["value"], v, local, color)
+                fills = [(over(g, c), n) for c, n in fills for g in gloss] or fills
+            if el.shape:
+                shape_rules = m.matching(path[: i + 1] + [el.shape])
+                matched.update(shape_rules)
+                shape, _ = m.cascade(shape_rules, context, v)
+                if "svgfill" in shape:
+                    alpha = opacity_value(shape["fill-opacity"]["value"]) if "fill-opacity" in shape else 1.0
+                    paint = self._paint(shape["svgfill"]["value"], v, local, color) or []
+                    fills = [(fade(c, alpha), n) for c, n in paint]
+            op = best.get("opacity")
+            alpha = opacity_value(op["value"]) if op else 1.0
+            if el.element == "placeholder" and not op and engine == "firefox":
+                alpha = 0.54    # Firefox blendet Platzhalter ohne opacity: 1 ab
+            levels.append((fills or [(TRANSPARENT, "")], alpha, (op["group"], op["line"]) if op else None))
+        if path[-1].tag in ("text", "tspan") and fill:
+            color = fill
+        return color, levels, size, weight, matched
+
+    def _compose(self, fgs, levels, v):
+        """Schlechtestes Verhältnis mit Gruppen-Deckkraft: Schrift- und Flächenpixel getrennt nach außen mischen."""
+        worst = None
+        bases = self._bases(v)
+        for fg, fn in fgs:
+            for fills in itertools.islice(itertools.product(*[lv[0] for lv in levels]), 48):
+                text, back = fg, TRANSPARENT
+                for (bg, _), (_, opacity, _) in zip(reversed(fills), reversed(levels)):
+                    text, back = fade(over(text, bg), opacity), fade(over(back, bg), opacity)
+                for base, name in bases:
+                    f, b = over(text, base), over(back, base)
+                    ratio = contrast(f, b)
+                    if worst is None or ratio < worst[0]:
+                        worst = (ratio, f.hex(), b.hex(), "; ".join(x for x in (fn, "Seite: " + name) if x))
+        return worst
+
+    def _check_case(self, path, context, v, targets):
+        """→ (Ergebnis, Schriftgrad-Ziel) oder None, wenn in diesem Zustand nichts abgeschwächt ist."""
+        color, levels, size, weight, _ = self._render(path, context, v)
+        faded = [lv[2] for lv in levels if lv[1] < 0.999 and lv[2] and lv[2][0] in targets]
+        if not faded:
+            return None
+        large = size >= 24 or (size >= 18.66 and weight >= 700)
+        if self._listed(" ".join("." + c for c in sorted(path[-1].classes)) or "*", ICON_ONLY_SELECTORS):
+            target = AA_UI
+        else:
+            target = AA_LARGE if large else AA_NORMAL
+        worst = self._compose(color, levels, v)
+        return worst, target, faded[-1], min(lv[1] for lv in levels)
+
+    def check_opacity(self):
+        rules = self._opacity_rules()
+        targets = {ck for ck in rules if not self._listed(ck[1], OPACITY_EXEMPT)}
+        covered, worst = set(), OrderedDict()
+        for template in OPACITY_TEXT_CASES:
+            for case in expand_braces(template):
+                path = parse_path(case)
+                matched = set()
+                for i, el in enumerate(path):
+                    matched.update(self.m.matching(path[: i + 1]))
+                    if el.shape:
+                        matched.update(self.m.matching(path[: i + 1] + [el.shape]))
+                if not matched & targets:
+                    continue
+                self.used_exceptions.add(template)
+                covered |= matched & targets
+                for context in [""] + sorted({c for c, _ in matched if c}):
+                    for v in self.m.variants:
+                        found = self._check_case(path, context, v, targets)
+                        if not found:
+                            continue
+                        (ratio, _, _, _), target, (ck, _), _ = found
+                        old = worst.get((v.id, ck))
+                        if old is None or ratio - target < old[0]:
+                            worst[(v.id, ck)] = (ratio - target, v, found, case)
+        for _, v, found, case in worst.values():
+            (ratio, fg, bg, note), target, (ck, line), opacity = found
+            self.add("opacity", v, fg, bg, ratio, target, str(line), ck[1] + ((" [%s]" % ck[0]) if ck[0] else ""),
+                     "Deckkraft %.2f; %s; Fall: %s" % (opacity, note, case), extra={"line": line, "key": ck[1]})
+        # Dasselbe als Attribut im SVG-Markup: Das sieht keine CSS-Regel
+        for where, value, content in faded_svg_texts(self.markup):
+            # Der Wert gehört zum Fingerprint: Zwei gleiche Vorlagen dürfen sich in der Baseline nicht verdecken
+            self.add("opacity", None, "", "", None, 0, str(where), "SVG-Text %s (Deckkraft %g)" % (content, value),
+                     "opacity=%.2f am <text>: Schriftfarbe statt Deckkraft verwenden" % value,
+                     extra={"pass": False, "line": where})
+        for ck, line in rules.items():
+            if ck in targets and ck not in covered:
+                self.add("opacity", None, "", "", None, 0, str(line), ck[1] + ((" [%s]" % ck[0]) if ck[0] else ""),
+                         "Deckkraft < 1 ohne Einordnung: lieber Farbe (--text-muted) statt opacity, sonst in "
+                         "OPACITY_TEXT_CASES oder OPACITY_EXEMPT eintragen", extra={"pass": False, "line": line})
+
+    # ── 7. Platzhalter ──
+    def check_placeholders(self):
+        """Ohne eigene ::placeholder-Regel gilt Browser-Grau, ohne opacity: 1 blendet Firefox zusätzlich ab."""
+        for path, where in placeholder_fields(self.markup):
+            field = path[-1]
+            full = path + [field._replace(element="placeholder")]
+            name = "#" + min(field.ids) if field.ids else ".".join([field.tag] + sorted(field.classes))
+            for v in self.m.variants:
+                results = []
+                for engine, label in (("", ""), ("firefox", "; in Firefox")):
+                    color, levels, size, weight, _ = self._render(full, "", v, engine)
+                    results.append((self._compose(color, levels, v), size, weight, label))
+                (ratio, fg, bg, note), size, weight, label = min(results, key=lambda r: r[0][0])
+                target = AA_LARGE if size >= 24 or (size >= 18.66 and weight >= 700) else AA_NORMAL
+                best, _ = self.m.cascade(self.m.matching(full), "", v)
+                loc = best["color"]["line"] if "color" in best else where
+                self.add("placeholder", v, fg, bg, ratio, target, str(loc), name, note + label, extra={"line": loc})
+
+    # ── 8. Schrift und Fläche aus verschiedenen Klassen ──
+    def _class_rules(self):
+        """Regeln mit Schrift oder Fläche je Klasse des gestalteten Elements."""
+        index = defaultdict(list)
+        for ck, entries in self.m.groups.items():
+            key = ck[1]
+            if is_disabled(key) or ACTIVE_RE.search(key):
+                continue
+            props = {d[0] for e in entries for d in e["decls"]}
+            kinds = (bool(props & {"color"}), bool(props & {"background", "background-color"}))
+            if not any(kinds):
+                continue
+            parts = parse_selector(key)
+            if not parts or parts[-1][1].element or parts[-1][1].never:
+                continue
+            chain = [witness(c) for _, c in parts[:-1]]
+            for subject in subject_variants(parts[-1][1]):
+                for cls in subject.classes:
+                    index[cls].append((ck, subject, chain, kinds))
+        return index
+
+    def check_composite(self):
+        """Bekommt ein Element Schrift und Fläche aus verschiedenen Klassen (.btn-tool + .tv-bar-btn), sieht die
+        Regelprüfung das Paar nie. Die Kombinationen stammen aus dem Markup, die Zustände aus den Schriftregeln."""
+        index, worst, seen = self._class_rules(), OrderedDict(), set()
+        for combo in sorted(class_combos(self.markup), key=sorted):
+            # Kandidaten teilen mit dem Element eine echte Klasse; weitere dürfen nur Zustände sein
+            rules = [r for cls in sorted(combo) if not MARKUP_STATE_RE.match(cls) for r in index.get(cls, ())
+                     if all(MARKUP_STATE_RE.match(c) for c in r[1].classes - combo)]
+            if not any(r[3][1] for r in rules):
+                continue
+            for ck, subject, chain, kinds in rules:
+                if not kinds[0] or kinds[1]:
+                    continue
+                # Wo das Element steht, verraten nur Regeln seiner eigenen Klasse, nicht die der Basisklasse
+                own = {c for c in subject.classes & combo if not MARKUP_STATE_RE.match(c)}
+                leaf = subject._replace(classes=subject.classes | combo)
+                paths = [chain + [leaf]]
+                for other in rules:
+                    if other[2] and other[2] != chain and own & other[1].classes:
+                        paths.append(other[2] + chain + [leaf])
+                signature = (ck, leaf, tuple(tuple(x) for x in paths))
+                if signature in seen:
+                    continue
+                seen.add(signature)
+                for context in sorted({"", ck[0]}):
+                    for v in self.m.variants:
+                        found = None
+                        for path in paths:
+                            best, _ = self.m.cascade(self.m.matching(path), context, v)
+                            fg, bg = best.get("color"), best.get("bg")
+                            if not fg or not bg or fg["group"] == bg["group"]:
+                                found = None
+                                break
+                            color, levels, size, weight, _ = self._render(path, context, v)
+                            if all(c.a == 0 for c, _ in levels[-1][0]):
+                                found = None
+                                break
+                            result = self._compose(color, levels, v)
+                            large = size >= 24 or (size >= 18.66 and weight >= 700)
+                            target = AA_LARGE if large else AA_NORMAL
+                            if self._listed(fg["group"][1], ICON_ONLY_SELECTORS):
+                                target = AA_UI
+                            if result[0] + 1e-9 >= target:
+                                found = None
+                                break
+                            if found is None or result[0] > found[0][0]:
+                                found = (result, target, fg, bg)
+                        if not found:
+                            continue
+                        result, target, fg, bg = found
+                        key = (v.id, fg["group"], bg["group"])
+                        if key not in worst or result[0] - target < worst[key][0]:
+                            worst[key] = (result[0] - target, v, result, target, fg, bg, combo)
+        for _, v, (ratio, fg_hex, bg_hex, note), target, fg, bg, combo in worst.values():
+            self.add("composite", v, fg_hex, bg_hex, ratio, target, str(fg["line"]),
+                     "%s auf %s" % (fg["group"][1], bg["group"][1]),
+                     "Element mit .%s; %s" % (".".join(sorted(combo)), note), extra={"line": fg["line"]})
+
+    # ── 9. Fokus, den eine andere Regel überschreibt ──
+    def _subjects(self, key):
+        """(Element, Vorfahren) je Alternative des gestalteten Elements."""
+        parts = parse_selector(key)
+        if not parts or parts[-1][1].element or parts[-1][1].never:
+            return []
+        chain = [witness(c) for _, c in parts[:-1]]
+        return [(subject, chain) for subject in subject_variants(parts[-1][1])]
+
+    def check_focus_lost(self):
+        """outline: none mit Ersatz (Rahmen, Schatten …) reicht nicht, wenn eine spezifischere Regel genau diesen
+        Ersatz wieder überschreibt. Verglichen wird das Element mit und ohne Fokus."""
+        focus, others = [], defaultdict(list)
+        for ck, entries in self.m.groups.items():
+            key = ck[1]
+            if ck[0] or is_disabled(key):
+                continue
+            decls = [d for e in entries for d in e["decls"]]
+            slots = {self.m._PROP_TO_SLOT.get(d[0]) for d in decls}
+            if FOCUS_RE.search(key) and ":not(:focus-visible)" not in key:
+                if any(d[0] == "outline" and re.match(r"(none|0)\b", d[1].strip()) for d in decls):
+                    focus += [(ck, subject, chain, slots) for subject, chain in self._subjects(key) if subject.classes]
+            elif not INTERACTION_RE.search(key) and slots & set(FOCUS_CUES):
+                for subject, chain in self._subjects(key):
+                    for cls in subject.classes:
+                        others[cls].append((ck, subject, chain, slots))
+        combos, found, seen = class_combos(self.markup), OrderedDict(), set()
+        for ck, subject, chain, slots in focus:
+            override = [r for cls in sorted(subject.classes) for r in others.get(cls, ())]
+            override += [r for combo in combos if subject.classes <= combo
+                         for cls in sorted(combo - subject.classes) if not MARKUP_STATE_RE.match(cls)
+                         for r in others.get(cls, ())]
+            for other_ck, other, other_chain, other_slots in override:
+                classes = subject.classes | other.classes
+                if not slots & other_slots & set(FOCUS_CUES) or other_ck == ck:
+                    continue
+                if not (other.classes <= subject.classes or any(classes <= combo for combo in combos)):
+                    continue
+                leaf = Element(subject.tag or other.tag, subject.ids | other.ids, classes,
+                               subject.attrs | other.attrs, subject.states | other.states, "", None)
+                idle = other_chain + chain + [leaf._replace(states=other.states - {"focus", "focus-visible"})]
+                focused = other_chain + chain + [leaf._replace(states=leaf.states | {"focus", "focus-visible"})]
+                signature = (ck, other_ck, tuple(focused))
+                if signature in seen:
+                    continue
+                seen.add(signature)
+                rules_idle, rules_focused = self.m.matching(idle), self.m.matching(focused)
+                for v in self.m.variants:
+                    before, local_before = self.m.cascade(rules_idle, "", v)
+                    after, local_after = self.m.cascade(rules_focused, "", v)
+
+                    def value(best, local, slot):
+                        d = best.get(slot)
+                        return self.m.expand(d["value"], v, local).strip() if d else ""
+
+                    outline = value(after, local_after, "outline").lower()
+                    if not outline or not re.match(r"(none|0)\b", outline):
+                        continue
+                    if any(value(before, local_before, c) != value(after, local_after, c) for c in FOCUS_CUES):
+                        continue
+                    lost = [after[c] for c in FOCUS_CUES if c in slots and c in after and after[c]["group"] != ck]
+                    line = lost[0]["line"] if lost else "css"
+                    name = lost[0]["group"][1] if lost else other_ck[1]
+                    found.setdefault((v.id, ck[1], name), (v, line, "%s überschrieben von %s" % (ck[1], name)))
+        for v, line, what in found.values():
+            self.add("focus-lost", v, "", "", None, 0, str(line), what,
+                     "Fokus ändert nichts Sichtbares: Ersatz für outline: none hat zu geringen Vorrang",
+                     extra={"pass": False, "line": line})
+
+    def run(self, categories, complete=True):
+        """complete: alle Stylesheets und Theme-Varianten – nur dann sind ungenutzte Ausnahmen aussagekräftig."""
         if any(c.startswith("token") for c in categories):
             self.check_tokens()
         if "rule" in categories or "rule-inherit" in categories:
@@ -1501,8 +2510,19 @@ class Checker:
             self.check_focus()
         if "ui-state" in categories:
             self.check_ui_state()
+        if "opacity" in categories:
+            self.check_opacity()
+        if "placeholder" in categories:
+            self.check_placeholders()
+        if "composite" in categories:
+            self.check_composite()
+        if "focus-lost" in categories:
+            self.check_focus_lost()
         self.results = [r for r in self.results if r["category"] in categories]
         self.unresolved = [u for u in self.unresolved if u["category"] in categories]
+        if complete:
+            self.stale_exceptions = ["%s: %s" % (name, entry) for name, entries, category in EXCEPTION_LISTS
+                                     if category in categories for entry in entries if entry not in self.used_exceptions]
 
 
 # ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -1568,7 +2588,8 @@ def main():
     if bad:
         ap.error("unbekannte Kategorien: " + ", ".join(bad))
     checker = Checker(model, args)
-    checker.run(categories)
+    checker.markup = [] if args.css else markup_sources()
+    checker.run(categories, complete=not (args.css or args.theme or args.appearance))
 
     hard = set(HARD_CATEGORIES) | (set(SOFT_CATEGORIES) if args.strict else set())
     baseline = set()
@@ -1597,6 +2618,7 @@ def main():
             "failures": failures,
             "unresolved": checker.unresolved,
             "exempt_disabled": checker.exempt,
+            "stale_exceptions": checker.stale_exceptions,
             "checked": len(checker.results),
             "baseline": {
                 "file": args.baseline,
@@ -1612,7 +2634,7 @@ def main():
 
     if args.report:
         return 0
-    return 1 if counted else 0
+    return 1 if counted or checker.stale_exceptions else 0
 
 
 def summarize(checker, model, hard):
@@ -1624,9 +2646,11 @@ def summarize(checker, model, hard):
             if rs:
                 row[cat] = {"checked": len(rs), "failed": sum(1 for r in rs if not r["pass"])}
         summ[v.label] = row
-    glob = [r for r in checker.results if r["variant"] == "alle"]
-    if glob:
-        summ["alle"] = {"status-misuse": {"checked": len(glob), "failed": sum(1 for r in glob if not r["pass"])}}
+    for cat in ALL_CATEGORIES:
+        glob = [r for r in checker.results if r["variant"] == "alle" and r["category"] == cat]
+        if glob:
+            summ.setdefault("alle", OrderedDict())[cat] = {"checked": len(glob),
+                                                           "failed": sum(1 for r in glob if not r["pass"])}
     return summ
 
 
@@ -1637,7 +2661,9 @@ def print_text(checker, model, args, hard, failures):
           % (", ".join(model.sources), len(model.variants), len(checker.results), checker.exempt))
     print()
     short = {"token-core": "core", "token-pair": "paar", "token-ui": "ui", "token-ext": "ext*", "rule": "regel",
-             "rule-inherit": "erbt*", "status-misuse": "status", "focus": "fokus", "ui-state": "aktiv*"}
+             "rule-inherit": "erbt*", "status-misuse": "status", "focus": "fokus", "ui-state": "aktiv*",
+             "opacity": "deckkraft", "placeholder": "platzh.", "composite": "klassen",
+             "focus-lost": "fokus weg"}
     header = "Variante".ljust(24) + "".join(short[c].rjust(13) for c in cats)
     print(header)
     print("-" * len(header))
@@ -1652,9 +2678,10 @@ def print_text(checker, model, args, hard, failures):
             cell = ("%d/%d" % (len(rs) - f, len(rs))) + ("" if f == 0 else " ✗")
             line += cell.rjust(13)
         print(line)
-    glob = [r for r in checker.results if r["variant"] == "alle"]
-    if glob:
-        print("%s %d Stelle(n) mit Status-Flächenfarbe als Schrift" % ("status (global):".ljust(24), len(glob)))
+    for cat in ALL_CATEGORIES:
+        glob = [r for r in checker.results if r["variant"] == "alle" and r["category"] == cat]
+        if glob:
+            print("%s %d Stelle(n) unabhängig vom Theme" % ((short[cat] + " (global):").ljust(24), len(glob)))
     print("(bestanden/geprüft; * = Hinweis-Kategorie, zählt nur mit --strict)")
     print()
 
@@ -1725,6 +2752,8 @@ def print_text(checker, model, args, hard, failures):
     if args.baseline and args.baseline_stale:
         print("Baseline: %d Einträge treten nicht mehr auf – neu schreiben mit --write-baseline %s"
               % (len(args.baseline_stale), args.baseline))
+    if checker.stale_exceptions:
+        print("Veraltete Ausnahmen (bitte entfernen): " + "; ".join(checker.stale_exceptions))
 
 
 def fmt_row(r):

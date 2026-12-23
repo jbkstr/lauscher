@@ -7,13 +7,13 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1–66` SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
 - `L67–1130` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
 
-## `css/base-nav-views.css` (3066 Zeilen)
+## `css/base-nav-views.css` (3060 Zeilen)
 
 - `L2–371` TOP APP BAR
-- `L372–1439` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
-- `L1440–1765` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
-- `L1766–2449` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
-- `L2450–3066` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
+- `L372–1433` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
+- `L1434–1759` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
+- `L1760–2443` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
+- `L2444–3060` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
 
 ## `css/exercise-stage.css` (1717 Zeilen)
 
@@ -28,16 +28,16 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L920–1578` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
 - `L1579–1775` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
 
-## `css/rhythm-home-exams.css` (5951 Zeilen)
+## `css/rhythm-home-exams.css` (5952 Zeilen)
 
-- `L2–1345` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
-- `L1346–3132` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
-- `L3133–3889` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
-- `L3890–4119` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
-- `L4120–4224` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
-- `L4225–5232` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
-- `L5233–5399` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
-- `L5400–5951` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
+- `L2–1346` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
+- `L1347–3133` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
+- `L3134–3890` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
+- `L3891–4120` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
+- `L4121–4225` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
+- `L4226–5233` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
+- `L5234–5400` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
+- `L5401–5952` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
 ## `css/tools-exercise-layout.css` (6011 Zeilen)
 
@@ -62,20 +62,20 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L2737–3008` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
 - `L3009–4276` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
-## `css/input-landscape-tools.css` (6145 Zeilen)
+## `css/input-landscape-tools.css` (6150 Zeilen)
 
 - `L2–391` „… TREFFEN“: NACHSINGEN MIT RÜCKMELDUNG (js/sing-match.js)
 - `L392–822` MIDI-EINGABE, EINSTELLUNGEN & MIDI-SPIELÜBUNGEN
 - `L823–946` BARRIEREFREIHEIT: ZOOM & EINGABEFELDER
 - `L947–1953` HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
 - `L1954–3412` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
-- `L3413–3819` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
-- `L3820–3957` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
-- `L3958–4816` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
-- `L4817–5368` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
-- `L5369–5681` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
-- `L5682–5976` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
-- `L5977–6145` WERKZEUG: KLAVIATUR (#viewPianoGuide)
+- `L3413–3824` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
+- `L3825–3962` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
+- `L3963–4821` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
+- `L4822–5373` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
+- `L5374–5686` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
+- `L5687–5981` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
+- `L5982–6150` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
 ## `css/account-categories-hubs.css` (5634 Zeilen)
 
@@ -86,14 +86,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3608–4529` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
 - `L4530–5634` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
-## `css/exercise-fit-touch.css` (6023 Zeilen)
+## `css/exercise-fit-touch.css` (6028 Zeilen)
 
 - `L2–1678` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L1679–2645` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
 - `L2646–3083` ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
 - `L3084–3502` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
-- `L3503–3859` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
-- `L3860–6023` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
+- `L3503–3864` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
+- `L3865–6028` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
 
 ## `index.html` (4736 Zeilen) – Views, Modals & Haupt-Container
 

@@ -572,8 +572,12 @@ def check_css_contrast(root: Path, errors: list[str]) -> "Optional[dict]":
         errors.append(f"Kontrastprüfung lieferte kein JSON:\n{((res.stdout or '') + (res.stderr or '')).strip()[-2000:]}")
         return None
     info = data.get("baseline") or {}
+    stale = data.get("stale_exceptions") or []
+    if stale:
+        errors.append("WCAG-Kontrast: veraltete Ausnahmen in scripts/check-css-contrast.py entfernen: " + "; ".join(stale))
     new_rows = [r for r in data.get("failures", []) if not r.get("baseline") and r.get("category") in
-                ("token-core", "token-pair", "token-ui", "rule", "status-misuse", "focus")]
+                ("token-core", "token-pair", "token-ui", "rule", "status-misuse", "focus",
+                  "opacity", "placeholder", "composite", "focus-lost")]
     if new_rows:
         grouped: dict = {}
         for r in new_rows:

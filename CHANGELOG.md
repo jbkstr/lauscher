@@ -14,6 +14,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The single-key shortcuts of Jazz Phrases (A–C, 1–3, arrows, Delete) now only respond while the focus is on the notes or answers. Ctrl/Cmd+Z still works anywhere in the exercise.
 - "Next error" in Two-Voice Dictation now reaches every marked place instead of switching between the first two.
 - Chord Progression Dictation no longer marks a field as wrong after you have changed it. The buttons for symbol, bass and upper voice no longer cut off longer names in French, Italian, Spanish and Ukrainian.
+- Button labels in the parental PIN window and on the play button of the rhythm wheel stay clearly readable while the pointer is over them, and the placeholder of the search in Knowledge is easier to read in Firefox.
 
 ## 0.59.0-beta (Build 78) – 2026-12-22
 

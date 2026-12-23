@@ -1291,12 +1291,6 @@ button.practice-cal-day {
   font-weight: 800;
 }
 
-.btn-primary-action small {
-  font-size: 0.66rem;
-  opacity: 0.82;
-  margin-top: 0.08rem;
-}
-
 .btn-primary-action:active {
   transform: scale(0.98);
 }
