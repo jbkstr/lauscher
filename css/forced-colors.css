@@ -100,6 +100,11 @@
       fill: none !important;
     }
 
+    /* Vollbild mit Verlauf als Grund: Ohne eigene Fläche schiene die Startseite durch */
+    .welcome-onboarding {
+      background: Canvas !important;
+    }
+
     /* --- 2. Ränder & Anzeigen --- */
     :is(button, summary, select, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"]):not(svg *, :focus-visible,
       .hero-mascot-btn, .practice-cal-day, .category-details-inline-toggle) {

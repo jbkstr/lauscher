@@ -1634,26 +1634,6 @@ registerColocatedPhrases({
     tr: "Kilometre taşı: {title}",
     ar: "إنجاز: {title}"
   },
-  "Ruhetag": {
-    fr: "Jour de repos",
-    es: "Día de descanso",
-    it: "Giorno di riposo",
-    pl: "Dzień odpoczynku",
-    uk: "День відпочинку",
-    ur: "آرام کا دن",
-    tr: "Dinlenme günü",
-    ar: "يوم راحة"
-  },
-  "An diesem Tag wurde nicht geübt – Pausentage gehören zum Gehörtraining ausdrücklich dazu.": {
-    fr: "Pas d’entraînement ce jour-là – les jours de pause font pleinement partie de la formation de l’oreille.",
-    es: "No practicaste este día: los días de descanso forman parte del entrenamiento auditivo.",
-    it: "Nessuna pratica in questo giorno: i giorni di pausa fanno parte dell’allenamento dell’orecchio.",
-    pl: "Tego dnia nie było ćwiczeń – dni przerwy są ważną częścią kształcenia słuchu.",
-    uk: "Цього дня занять не було — дні відпочинку є важливою частиною тренування слуху.",
-    ur: "اس دن مشق نہیں ہوئی — آرام کے دن کان کی تربیت کا اہم حصہ ہیں۔",
-    tr: "Bu gün çalışma yapılmadı – dinlenme günleri kulak eğitiminin önemli bir parçasıdır.",
-    ar: "لم يكن هناك تدريب في هذا اليوم – أيام الراحة جزء مهم من تدريب الأذن."
-  },
   "Tagesrunde starten": {
     fr: "Lancer le tour du jour",
     es: "Iniciar ronda diaria",
@@ -1733,16 +1713,6 @@ registerColocatedPhrases({
     ur: "پچھلا مشق کا دن",
     tr: "Önceki çalışma günü",
     ar: "يوم تدريب سابق"
-  },
-  "Genaue Bereiche und Trefferquote werden ab diesem Update für neue Übungstage automatisch mitgespeichert.": {
-    fr: "Les domaines précis et le taux de réussite du premier coup sont enregistrés automatiquement pour les nouveaux jours dès cette mise à jour.",
-    es: "A partir de esta actualización se guardan automáticamente las áreas concretas y el porcentaje de acierto a la primera para cada nuevo día.",
-    it: "Da questo aggiornamento aree e precisione al primo tentativo vengono salvate automaticamente per ogni nuovo giorno di pratica.",
-    pl: "Od tej aktualizacji konkretne działy i skuteczność za pierwszym razem zapisują się automatycznie dla nowych dni ćwiczeń.",
-    uk: "Починаючи з цього оновлення, конкретні розділи та точність з першого разу автоматично зберігаються для нових днів занять.",
-    ur: "اس اپ ڈیٹ سے نئے مشق کے دنوں کے لیے تفصیلی شعبے اور پہلی کوشش کی درستگی خودکار طور پر محفوظ کی جاتی ہے۔",
-    tr: "Bu güncellemeden itibaren yeni çalışma günleri için çalışılan alanlar ve ilk deneme başarısı otomatik olarak kaydedilir.",
-    ar: "بدءاً من هذا التحديث، تُحفظ المجالات الدقيقة ونسبة النجاح من أول محاولة تلقائياً لكل يوم تدريب جديد."
   },
   "Punkte": {
     fr: "Points",

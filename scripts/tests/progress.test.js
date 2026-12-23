@@ -6,11 +6,13 @@ module.exports = (t) => {
   const appState = getLex("state");
   let _tier = "standard";
   const runTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
+  // mit eingeschalteter Übungsstatistik
+  const runStatsTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true, practiceStats: true }, fn);
   const runAsyncTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
 
   _tier = "standard";
   t.suite("progress");
-  runTest("Übungstage: Ringpuffer, Sortierung & Aufgaben pro Tag", () => {
+  runStatsTest("Übungstage: Ringpuffer, Sortierung & Aufgaben pro Tag", () => {
     const DAY = 86400000;
     const base = Date.UTC(2024, 0, 1, 12);
     const stats = sb.createDefaultAchievementsData().stats;
@@ -48,7 +50,7 @@ module.exports = (t) => {
     appState.profile = profileBackup;
   });
 
-  runTest("Übe-Überblick: aktive Übezeit mit Pausen-Deckel, strenge Kalender-Stufen & Zeit-Meilensteine", () => {
+  runStatsTest("Übe-Überblick: aktive Übezeit mit Pausen-Deckel, strenge Kalender-Stufen & Zeit-Meilensteine", () => {
     const profileBackup = appState.profile;
     const viewBackup = appState.currentView;
     try {
@@ -630,7 +632,7 @@ module.exports = (t) => {
 
   _tier = "standard";
   t.suite("progress");
-  runTest("practiceDayLog: protokollieren, begrenzen und bereinigen", () => {
+  runStatsTest("practiceDayLog: protokollieren, begrenzen und bereinigen", () => {
     const stats = sb.createDefaultAchievementsData().stats;
     const ts1 = new Date(2026, 11, 6, 10, 30).getTime();
     assert.equal(sb.addPracticeDayLogEntry(stats, { mode: "interval-melodic", firstTry: true }, ts1), true);
@@ -660,7 +662,7 @@ module.exports = (t) => {
     assert.deepEqual(Array.from(partial["2026-12-07"].modes.melody), [3, 1.67]);
   });
 
-  runTest("Melodie: Teilwertung pro Ton im Tages-Überblick", () => {
+  runStatsTest("Melodie: Teilwertung pro Ton im Tages-Überblick", () => {
     const slots = (n) => Array.from({ length: n }, () => ({}));
     const melody = { type: "melody", melodySlots: slots(4), melodyStep: 0 };
     assert.equal(sb.getExerciseFirstTryCredit(melody), 1);

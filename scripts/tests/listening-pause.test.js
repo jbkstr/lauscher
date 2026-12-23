@@ -290,7 +290,7 @@ module.exports = (t) => {
     assert.equal(`${log.played} ${r.blockIdx} ${log.generated}`, "0 1 1");
   });
 
-  t.test("Heute nur hören: zehn Stücke mit Stille dazwischen, rund drei Minuten, zählt als Übungstag", FLOW, (ctx) => {
+  t.test("Heute nur hören: zehn Stücke mit Stille dazwischen, rund drei Minuten, zählt als Übungstag", { ...FLOW, practiceStats: true }, (ctx) => {
     const { state, timers, log } = setup(ctx);
     state.dailyRound = null;
     state.currentView = "home";

@@ -10396,5 +10396,73 @@ registerColocatedStatic({
     ur: "جی ہاں، یاد دلائیں",
     tr: "Evet, hatırlat",
     ar: "نعم، ذكّرني"
+  },
+  "welcome.statsTitle": {
+    de: "Deine Übungsstatistik",
+    en: "Your practice statistics"
+  },
+  "welcome.statsSub": {
+    de: "Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.",
+    en: "Would you like to see on which days and for how long you practised? Lauscher can save your practice statistics on this device for that."
+  },
+  "welcome.statsOptOff": {
+    de: "Ohne Statistik",
+    en: "Without statistics"
+  },
+  "welcome.statsOptOn": {
+    de: "Mit Statistik",
+    en: "With statistics"
+  },
+  "welcome.statsNote": {
+    de: "Dein Lernfortschritt bleibt auch ohne diese Statistik erhalten. Du kannst deine Entscheidung jederzeit in den Einstellungen ändern.",
+    en: "Your learning progress is kept without these statistics too. You can change your decision in the settings at any time."
+  },
+  "home.statsNoticeTitle": {
+    de: "Übungsstatistik: Du entscheidest",
+    en: "Practice statistics: you decide"
+  },
+  "home.statsNoticeText": {
+    de: "Lauscher speichert Übungstage und Übezeit nur noch, wenn du das möchtest. Zurzeit ist die Übungsstatistik ausgeschaltet. Dein Lernfortschritt bleibt in jedem Fall erhalten, und du kannst deine Wahl jederzeit in den Einstellungen ändern.",
+    en: "Lauscher now saves practice days and practice time only if you want it to. Practice statistics are currently turned off. Your learning progress is kept either way, and you can change your choice in the settings at any time."
+  },
+  "home.statsNoticeKept": {
+    de: "Deine bisherige Statistik bleibt gespeichert, bis du sie in den Einstellungen löschst.",
+    en: "Your earlier statistics stay saved until you delete them in the settings."
+  },
+  "home.statsNoticeOff": {
+    de: "Ausgeschaltet lassen",
+    en: "Keep turned off"
+  },
+  "home.statsNoticeOn": {
+    de: "Einschalten",
+    en: "Turn on"
+  },
+  "space.statsOffTitle": {
+    de: "Übungsstatistik ist ausgeschaltet",
+    en: "Practice statistics are turned off"
+  },
+  "space.statsOffSub": {
+    de: "Dein Lernfortschritt wird trotzdem gespeichert. Ändern kannst du das in den Einstellungen.",
+    en: "Your learning progress is still saved. You can change this in the settings."
+  },
+  "settings.practiceStats": {
+    de: "Übungsstatistik speichern",
+    en: "Save practice statistics"
+  },
+  "settings.practiceStatsDelete": {
+    de: "Bisherige Statistik löschen",
+    en: "Delete saved statistics"
+  },
+  "settings.practiceStatsDeleteSub": {
+    de: "Lernfortschritt, Prüfungen und Meilensteine bleiben erhalten.",
+    en: "Learning progress, exams and milestones are kept."
+  },
+  "profileImport.statsLabel": {
+    de: "Übungsstatistik mit laden",
+    en: "Load practice statistics too"
+  },
+  "profileImport.statsHint": {
+    de: "Die Sicherung enthält Übungstage und Übezeiten. Mit dem Schalter lädst du sie mit. Neue Übungstage speichert Lauscher trotzdem erst, wenn du die Statistik in den Einstellungen einschaltest.",
+    en: "The backup contains practice days and practice times. The switch loads them too. Lauscher still saves new practice days only once you turn on the statistics in the settings."
   }
 });

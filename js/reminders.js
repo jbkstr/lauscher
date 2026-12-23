@@ -245,10 +245,11 @@ function getReminderMasteredLevelsCount() {
 }
 
 /**
- * Sammelt alle lokalen Übungstage ("JJJJ-MM-TT") bis einschließlich todayKey aus Tages-Liste,
- * Tages-Zähler, Tages-Protokoll und Prüfungsverlauf (sortiert, eindeutig).
+ * Sammelt alle Übungstage ("JJJJ-MM-TT") bis einschließlich todayKey aus der Übungsstatistik (Tages-Liste,
+ * Tages-Zähler, Tages-Protokoll), sortiert und eindeutig. Prüfungen zählen nicht: Aus ihnen ließe sich sonst
+ * eine Serie für Zeiten ableiten, in denen die Statistik aus war.
  */
-function getReminderPracticeDays(stats, examHistory, todayKey) {
+function getReminderPracticeDays(stats, todayKey) {
   const set = new Set();
   const addKey = (k) => {
     if (typeof k === "string" && /^\d{4}-\d{2}-\d{2}$/.test(k) && (!todayKey || k <= todayKey)) {
@@ -266,14 +267,20 @@ function getReminderPracticeDays(stats, examHistory, todayKey) {
   if (stats?.practiceDayLog && typeof stats.practiceDayLog === "object") {
     Object.keys(stats.practiceDayLog).forEach(addKey);
   }
-  if (Array.isArray(examHistory)) {
-    for (const entry of examHistory) {
-      if (!entry?.completedAt) continue;
-      const k = typeof getLocalDateKey === "function" ? getLocalDateKey(entry.completedAt) : formatReminderLocalDateKey(new Date(entry.completedAt));
-      addKey(k);
-    }
-  }
   return Array.from(set).sort();
+}
+
+/**
+ * Letzter Tag mit Übung, abgelesen am Lernfortschritt (Stand je Stufe, letzte Tagesrunde, Prüfungen). Damit passen
+ * Erinnerungen auch ohne Übungsstatistik: kein „erste Runde“ für Geübte und keine am Tag einer Übung.
+ */
+function getReminderLastProgressDay(stats, examHistory, todayKey) {
+  const days = [
+    stats?.lastDailyRoundDay,
+    ...Object.values(state?.profile?.levelStats || {}).map(rec => Array.isArray(rec) ? formatDailyRoundDayKey(rec[2]) : ""),
+    ...(Array.isArray(examHistory) ? examHistory : []).map(entry => entry?.completedAt ? getLocalDateKey(entry.completedAt) : "")
+  ].filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day || "") && day <= todayKey);
+  return days.sort().pop() || "";
 }
 
 /**
@@ -344,13 +351,17 @@ function getCurrentReminderContext(nowDate = new Date()) {
   const hintsOn = typeof isProgressHintsEnabled === "function" ? isProgressHintsEnabled() : true;
   const achievementsOn = state?.profile?.showAchievements !== false;
   const userName = typeof getProfileUserName === "function" ? getProfileUserName(true) : "";
-  const stats = state?.profile?.achievements?.stats || {};
+  const savedStats = state?.profile?.achievements?.stats || {};
+  // Ausgeschaltete Übungsstatistik: Was früher gespeichert wurde, ist nicht mehr aktuell und bleibt außen vor
+  const stats = isPracticeStatsEnabled() ? savedStats : { lastDailyRoundDay: savedStats.lastDailyRoundDay };
   const examHistory = Array.isArray(state?.profile?.examHistory) ? state.profile.examHistory : [];
 
-  const allPracticeDays = getReminderPracticeDays(stats, examHistory, todayKey);
-  const practicedToday = allPracticeDays.includes(todayKey);
-  const lastPracticeDay = allPracticeDays.length > 0 ? allPracticeDays[allPracticeDays.length - 1] : "";
-  const recentDayStreak = computeReminderDayStreak(allPracticeDays);
+  const allPracticeDays = getReminderPracticeDays(stats, todayKey);
+  const lastStatsDay = allPracticeDays[allPracticeDays.length - 1] || "";
+  const lastProgressDay = getReminderLastProgressDay(stats, examHistory, todayKey);
+  const lastPracticeDay = lastStatsDay > lastProgressDay ? lastStatsDay : lastProgressDay;
+  const practicedToday = lastPracticeDay === todayKey;
+  const recentDayStreak = lastStatsDay === lastPracticeDay ? computeReminderDayStreak(allPracticeDays) : 0;
   const totalPracticeDays = allPracticeDays.length;
   const totalSolved = Number(stats.solvedCount) || 0;
   const dailyRoundsCompleted = Number(stats.dailyRoundsCompleted) || 0;
@@ -359,7 +370,7 @@ function getCurrentReminderContext(nowDate = new Date()) {
     : 0;
   const hasPracticed = Boolean(
     state?.profile?.hasPracticed !== false &&
-    (totalPracticeDays > 0 || totalSolved > 0 || examHistory.length > 0)
+    (lastPracticeDay || totalSolved > 0 || examHistory.length > 0)
   );
 
   const lastSummary = getReminderLastPracticeSummary(lastPracticeDay, stats, examHistory);

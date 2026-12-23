@@ -399,7 +399,7 @@ function describeListeningPause() {
   const count = isRound ? "" : tf("Stück {n} von {total}", "Piece {n} of {total}", { n: idx + 1, total: pieces.length });
   const listen = [tr("Anhören", "Listen"), playListeningPause];
   if (phase === "done") {
-    return { kicker: "", name: tr("Schön, dass du zugehört hast", "Thanks for listening"), sub: tr("Heute zählt als Übungstag.", "Today counts as a practice day."),
+    return { kicker: "", name: tr("Schön, dass du zugehört hast", "Thanks for listening"), sub: isPracticeStatsEnabled() ? tr("Heute zählt als Übungstag.", "Today counts as a practice day.") : "",
       primary: [tr("Fertig", "Done"), leaveListeningPause] };
   }
   if (phase === "ready") {

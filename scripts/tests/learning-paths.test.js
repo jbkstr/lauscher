@@ -55,7 +55,7 @@ module.exports = t => {
     assert.equal(JSON.stringify(profile.achievements.unlocked), before);
   });
 
-  t.test("Lernpfad-Meilensteine: Artikel, Übung und Prüfung lösen sofort und einmalig aus", ctx => {
+  t.test("Lernpfad-Meilensteine: Artikel, Übung und Prüfung lösen sofort und einmalig aus", { practiceStats: true }, ctx => {
     const state = ctx.resetAppState();
     const profile = state.profile;
     ctx.dom();

@@ -1378,7 +1378,9 @@ function writeNativeStorageMirrorNow() {
       ? localStorage.getItem(REMINDER_PREFS_STORAGE_KEY)
       : null;
     if (!visual && !profile && !customThemes && !reminders) return;
-    const payload = JSON.stringify({ v: 1, visual, profile, customThemes, reminders });
+    // Eine Zustimmung zur Übungsstatistik gilt nur für den Speicher dieser Installation, gespiegelt wird nur das Nein
+    const practiceStats = getPracticeStatsChoice() === "off" ? "off" : null;
+    const payload = JSON.stringify({ v: 1, visual, profile, customThemes, reminders, practiceStats });
     Promise.resolve(fs.writeFile({
       path: NATIVE_STORAGE_MIRROR_PATH,
       data: payload,
@@ -1450,6 +1452,7 @@ async function restoreNativeStorageMirrorIfNeeded() {
       localStorage.setItem(REMINDER_PREFS_STORAGE_KEY, parsed.reminders);
       restoredAny = true;
     }
+    if (parsed.practiceStats === "off") localStorage.setItem(PRACTICE_STATS_STORAGE_KEY, "off");
     return restoredAny;
   } catch (_err) {
     return false;

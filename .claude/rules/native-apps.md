@@ -42,4 +42,5 @@ Nach Web- oder Native-Änderungen Android und iOS gebündelt am Paketende synchr
 ## Lokale Übe-Erinnerungen ([js/reminders.js](../../js/reminders.js))
 
 - 100 % lokal für die native Android- & iOS-App (`@capacitor/local-notifications`, bis zu 21 konkrete Termine mit IDs 7101–7121, im Browser ausgeblendet). Speicherung gerätespezifisch in `lauschebaer_reminder_prefs_v1`, Berechtigung erst beim Einschalten (`POST_NOTIFICATIONS`). Bewusst nur ungefähre Alarme (`isExactNotification: false`); `sync-android.sh` entfernt `SCHEDULE_EXACT_ALARM` aus dem Manifest.
+- Ohne Übungsstatistik kommt „heute geübt“ nur aus dem Lernfortschritt (`getReminderLastProgressDay`), Serie, Wochenziel und Summen entfallen.
 - Gekoppelt an das Übungs-Tracking: überspringt den heutigen Termin bei heutiger Übung, passt Nachrichten tagesgenau an (gestriges Üben, Serie, Pause, Wochenziel, sichere Stufen, Auffrisch-Bedarf, knifflige Paare, Meilensteine, Profilname) in der Lauscher-Stimme; entprelltes Nachziehen aus `saveUserProfile` sowie bei `appStateChange`.

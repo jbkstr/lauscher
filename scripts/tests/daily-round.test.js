@@ -6,6 +6,8 @@ module.exports = (t) => {
   const appState = getLex("state");
   let _tier = "standard";
   const runTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
+  // mit eingeschalteter Übungsstatistik
+  const runStatsTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true, practiceStats: true }, fn);
   const runAsyncTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
 
   _tier = "standard";
@@ -365,7 +367,7 @@ module.exports = (t) => {
     assert.match(summary.notes[0], /^Heute hast du/);
   });
 
-  runTest("Tagesrunde: Ablauf, Zählen & Wiederherstellen", () => {
+  runStatsTest("Tagesrunde: Ablauf, Zählen & Wiederherstellen", () => {
     appState.exam = null;
     const profileBackup = appState.profile;
     const settingsBackup = { ...appState.settings };

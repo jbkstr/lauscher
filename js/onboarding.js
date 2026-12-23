@@ -22,6 +22,7 @@ const ALL_WELCOME_WIZARD_STEPS = [
   "welcomeStepBeginner1",
   "welcomeStepBeginner2",
   "welcomeStepBeginner3",
+  "welcomeStepStats",
   "welcomeStepReminder",
   "welcomeStepGreet"
 ];
@@ -60,6 +61,7 @@ function getActiveWelcomeWizardSteps() {
   if (_welcomeOnboardingState.beginnerIntroOptIn) {
     steps.push(...WELCOME_WIZARD_BEGINNER_STEPS);
   }
+  steps.push("welcomeStepStats");
   if (hasLocalReminderOnboardingStep()) {
     steps.push("welcomeStepReminder");
   }
@@ -334,6 +336,7 @@ function bindWelcomeOnboardingControls() {
     "welcomeBeginner1BackBtn", "welcomeBeginner1NextBtn",
     "welcomeBeginner2BackBtn", "welcomeBeginner2NextBtn",
     "welcomeBeginner3BackBtn", "welcomeBeginner3NextBtn",
+    "welcomeStatsBackBtn", "welcomeStatsNextBtn",
     "welcomeReminderBackBtn", "welcomeReminderNextBtn",
     "welcomeGreetBackBtn"
   ].forEach(btnId => {
@@ -402,6 +405,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
     if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   }
   if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerOptInUI();
+  if (nextStepId === "welcomeStepStats") renderWelcomeStatsStep();
   if (nextStepId === "welcomeStepReminder" && typeof renderLocalReminderSettingsUI === "function") {
     renderLocalReminderSettingsUI();
   }
@@ -455,11 +459,14 @@ function setWelcomeRestoreStatus(text) {
 function finishWelcomeOnboardingAfterRestore() {
   if (!isWelcomeOnboardingOpen()) return;
   setWelcomeRestoreStatus("");
-  completeWelcomeOnboarding();
+  completeWelcomeOnboarding({ restored: true });
 }
 
-function completeWelcomeOnboarding() {
+function completeWelcomeOnboarding({ restored = false } = {}) {
   if (_welcomeOnboardingState.exiting) return;
+  // Der Assistent hat gefragt, ohne Antwort bleibt die Übungsstatistik aus. Nach „Sicherung laden“ war die Frage
+  // noch nicht dran, dann stellt sie der Hinweis auf der Startseite
+  if (!restored && !getPracticeStatsChoice()) storePracticeStatsChoice(false);
   _welcomeOnboardingState.exiting = true;
   clearWelcomeOnboardingTimers();
   fadeOutWelcomeMusic();
@@ -509,6 +516,7 @@ function completeWelcomeOnboarding() {
     _welcomeOnboardingState.selecting = false;
     _welcomeOnboardingState.exiting = false;
     _welcomeOnboardingState.exitTimer = null;
+    renderPracticeStatsNotice();
     if (typeof consumePendingHomeworkIfAny === "function") {
       consumePendingHomeworkIfAny();
     }

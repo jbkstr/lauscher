@@ -1144,6 +1144,15 @@
   text-align: start;
 }
 
+/* Übungsstatistik: Hinweis direkt unter der Auswahl, beide Knöpfe gleich groß */
+#welcomeStepStats .settings-hint {
+  margin: 0;
+}
+
+#welcomeStepStats .opt-btn {
+  min-height: 44px;
+}
+
 .welcome-field {
   display: flex;
   flex-direction: column;
