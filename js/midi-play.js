@@ -1337,13 +1337,26 @@ function renderMidiPlayFallbackKeyboard(ex = state?.currentExercise) {
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 
-// Markiert angewählte Akkordtöne bzw. bereits gespielte Tonleiter-Töne
+// Markiert angewählte Akkordtöne bzw. bereits gespielte Tonleiter-Töne. Nach der Antwort in der Tonleiter-Prüfung stehen
+// die Lösung in Grün und Tasten außerhalb der Tonleiter in Rot (Akkorde und Intervalle markiert js/exam.js).
 function syncMidiPlayFallbackKeyboardMarks(ex = state?.currentExercise) {
   const wrap = document.getElementById("solfegeKeyboardWrap");
   if (!wrap || !wrap.classList.contains("is-midi-fallback") || !ex?.midiTask) return;
   const task = ex.midiTask;
   const isExam = Boolean(state?.exam?.active);
   const isBlindExam = isExam && state.exam.feedbackMode === "blind";
+  if (ex.type === "midi-scale" && isExam && !isBlindExam && state.exam.currentAnswered) {
+    const anchor = Number(task.anchorMidi ?? task.rootMidi);
+    const solutionMidis = new Set(task.scaleIntervals.map(i => anchor + Number(i)));
+    const playedMidis = new Set(_midiPlay.examScaleSteps.map(s => s.playedMidi));
+    wrap.querySelectorAll("[data-midi]").forEach(el => {
+      const m = parseInt(el.dataset.midi, 10);
+      el.classList.remove("is-selected", "is-done");
+      el.classList.toggle("key-correct", solutionMidis.has(m));
+      el.classList.toggle("key-wrong", playedMidis.has(m) && !solutionMidis.has(m));
+    });
+    return;
+  }
   const doneMidis = new Set();
   const recordedMidis = new Set();
   if (ex.type === "midi-scale") {
@@ -1376,14 +1389,17 @@ function handleMidiPlayFallbackKeyTap(midi, keyEl) {
   const res = handleMidiPlayNoteOn(midi, 96, { fromScreen: true });
   if (!res || !keyEl) return;
   if (isExam) {
-    // Im Blind-Modus kein richtig/falsch aufblitzen; bei abgeschlossener Frage markiert js/exam.js dauerhaft
+    // Im Blind-Modus kein richtig/falsch aufblitzen; bei abgeschlossener Frage bleibt die Markierung stehen
     if (state.exam.feedbackMode === "blind") {
       keyEl.classList.add("key-exam-recorded");
       setTimeout(() => keyEl.classList.remove("key-exam-recorded"), 260);
     } else if (!state.exam.currentAnswered) {
       const cls = res.ok ? "key-correct" : "key-wrong";
       keyEl.classList.add(cls);
-      setTimeout(() => keyEl.classList.remove(cls), 320);
+      setTimeout(() => {
+        keyEl.classList.remove(cls);
+        syncMidiPlayFallbackKeyboardMarks(); // Der letzte Ton kann schon gespielt sein
+      }, 320);
     }
     return;
   }

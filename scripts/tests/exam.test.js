@@ -673,4 +673,41 @@ module.exports = (t) => {
     assert.strictEqual(dock.classList.contains("is-exam-next"), false, "neue Frage: Abspielen und Überspringen sind zurück");
     assert.strictEqual(answer("interval", "interval_l1", "blind"), false, "Blind-Modus schaltet selbst weiter");
   });
+
+  t.test("Tonleiter-Prüfung: Nach der Antwort zeigt die Klaviatur Lösung und falsche Tasten", { tier: "fast" }, (ctx) => {
+    const { state, timers } = setup(ctx);
+    const wrap = ctx.dom().el("solfegeKeyboardWrap");
+    const play = (feedbackMode) => {
+      state.examConfig = { count: 10, feedbackMode, maxReplays: 2 };
+      sb.startCategoryExam("modes", "midi_scale_l1");
+      sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+      const ex = state.currentExercise;
+      assert.strictEqual(ex.type, "midi-scale");
+      const root = Math.round(ex.midiTask.rootMidi);
+      const scale = [...ex.midiTask.scaleIntervals].map(i => root + i);
+      const keys = new Map();
+      for (let m = root - 2; m <= root + 14; m++) keys.set(m, Object.assign(createStubElement(), { dataset: { midi: String(m) } }));
+      wrap.classList.add("is-midi-fallback");
+      wrap.querySelectorAll = () => [...keys.values()];
+      // Zweiter Ton einen Halbton über dem Grundton: gehört zu keiner Dur-/Moll-Tonleiter
+      const played = scale.map((m, i) => (i === 1 ? root + 1 : m));
+      played.forEach(m => sb.handleMidiPlayFallbackKeyTap(m, keys.get(m)));
+      const marked = (cls) => [...keys].filter(([, el]) => el.classList.contains(cls)).map(([m]) => m);
+      return { scale, wrong: root + 1, marked };
+    };
+
+    const open = play("instant");
+    assert.ok(!open.scale.includes(open.wrong), "Testton liegt außerhalb der Tonleiter");
+    const check = (when) => {
+      assert.deepStrictEqual(open.marked("key-correct"), open.scale, `${when}: ganze Tonleiter grün, auch der nicht gespielte Ton`);
+      assert.deepStrictEqual(open.marked("key-wrong"), [open.wrong], `${when}: falsche Taste rot`);
+      assert.deepStrictEqual(open.marked("is-done"), [], when);
+    };
+    check("sofort");
+    timers.advance(400);
+    check("nach dem Aufblitzen der letzten Töne");
+
+    const blind = play("blind");
+    assert.deepStrictEqual([...blind.marked("key-correct"), ...blind.marked("key-wrong")], [], "Blind-Modus verrät nichts");
+  });
 };
