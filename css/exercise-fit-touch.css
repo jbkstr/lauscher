@@ -3773,7 +3773,12 @@
   #viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn:not(.is-running):hover {
     background: var(--btn-primary-bg);
     color: var(--btn-primary-fg);
-    opacity: 0.92;
+  }
+  @supports (color: color-mix(in srgb, red, blue)) {
+    #viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn:not(.is-running):hover {
+      background: var(--btn-primary-bg);
+      background: color-mix(in srgb, var(--btn-primary-bg) 95%, var(--surface-card));
+    }
   }
   #viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn.is-running:hover {
     background: var(--peach);

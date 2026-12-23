@@ -3528,13 +3528,18 @@ html.is-pinch-zoomed .view-container {
 }
 
 @media (hover: hover) {
-  #settingsBackdrop .explorer-pin-btn-row .explorer-pin-primary-btn:hover {
-    opacity: 0.92;
+  /* Nur die Fläche zur Karte hin aufhellen bzw. abdunkeln: Deckkraft ließe die Schrift mit verblassen. @supports,
+     weil der Rückfall bei var() nicht greift – ohne color-mix bliebe die Fläche sonst durchsichtig */
+  @supports (color: color-mix(in srgb, red, blue)) {
+    #settingsBackdrop .explorer-pin-btn-row .explorer-pin-primary-btn:hover {
+      background: var(--btn-primary-bg);
+      background: color-mix(in srgb, var(--btn-primary-bg) 95%, var(--surface-card));
+    }
   }
 
   #settingsBackdrop .explorer-pin-btn-row .explorer-pin-danger-btn:hover {
     background: var(--surface-warm);
-    background: color-mix(in srgb, var(--surface-white) 90%, var(--status-err) 10%);
+    background: color-mix(in srgb, var(--surface-white) 93%, var(--status-err) 7%);
   }
 }
 

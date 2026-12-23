@@ -40,6 +40,12 @@ CONTRAST_EXTRA_FILES = {
     "scripts/stylesheets.py",
     "scripts/css-contrast-baseline.json",
 }
+# Kontrast-Checker samt Hilfsmodul und Test (wie bei context.py bewusst nicht in check-project.py, damit kein Deploy hängt)
+CONTRAST_TOOL_FILES = {
+    "scripts/check-css-contrast.py",
+    "scripts/stylesheets.py",
+    "scripts/tests/test_check_css_contrast.py",
+}
 
 
 def load_test_scope():
@@ -240,6 +246,8 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
         # Bewusst nicht in check-project.py: Das sperrt auch den Deploy, und dieser Test betrifft nur ein Werkzeug
         if any(scope.CONTEXT_TOOL_RE.match(f) for f in files) or args.tier == "deep" or args.force:
             steps.append(("test-context", [py, "-m", "unittest", "scripts/tests/test_context.py"], False))
+        if CONTRAST_TOOL_FILES.intersection(files) or args.tier == "deep" or args.force:
+            steps.append(("test-contrast", [py, "-m", "unittest", "scripts/tests/test_check_css_contrast.py"], False))
 
     # 3. Optionaler Native-Sync (überspringt bereits erledigte Builds/Checks)
     if args.sync and (web_changed or native_changed or args.force):

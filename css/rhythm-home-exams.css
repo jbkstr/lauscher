@@ -596,6 +596,7 @@
 
 .knowledge-search-input::placeholder {
   color: var(--raccoon-muted);
+  opacity: 1;
   font-size: 0.86rem;
 }
 
