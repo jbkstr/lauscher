@@ -938,16 +938,16 @@ function renderProfileMixes() {
         </button>
         ${isMenuOpen ? `
         <div class="account-mix-menu" role="menu">
-          <button type="button" role="menuitem" data-edit-mix="${id}">
+          <button type="button" role="menuitem" tabindex="-1" data-edit-mix="${id}">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
             <span>${escapeHtml(editMixLabel)}</span>
           </button>
           ${canShareSingle ? `
-          <button type="button" role="menuitem" data-share-mix="${id}">
+          <button type="button" role="menuitem" tabindex="-1" data-share-mix="${id}">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/></svg>
             <span>${escapeHtml(shareMixLabel)}</span>
           </button>` : ""}
-          <button type="button" role="menuitem" class="is-danger" data-delete-mix="${id}">
+          <button type="button" role="menuitem" tabindex="-1" class="is-danger" data-delete-mix="${id}">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
             <span>${escapeHtml(removeMixLabel)}</span>
           </button>
@@ -1019,11 +1019,11 @@ function renderProfileMixes() {
           </button>
           ${isMenuOpen ? `
           <div class="account-mix-menu" role="menu">
-            <button type="button" role="menuitem" data-share-saved-ex="${id}">
+            <button type="button" role="menuitem" tabindex="-1" data-share-saved-ex="${id}">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/></svg>
               <span>${escapeHtml(shareMixLabel)}</span>
             </button>
-            <button type="button" role="menuitem" class="is-danger" data-delete-saved-ex="${id}">
+            <button type="button" role="menuitem" tabindex="-1" class="is-danger" data-delete-saved-ex="${id}">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
               <span>${escapeHtml(removeSavedLabel)}</span>
             </button>
@@ -1130,8 +1130,9 @@ function renderProfileSingleDropdown({
   trigger.dataset.dropdownTrigger = key;
   trigger.setAttribute?.("aria-haspopup", "listbox");
   trigger.setAttribute?.("aria-expanded", String(isOpen));
-  if (ariaLabelledBy) trigger.setAttribute?.("aria-labelledby", ariaLabelledBy);
-  trigger.innerHTML = `<span class="multi-dropdown-summary">${escapeHtml(selectedOpt ? selectedOpt.label : "")}</span><span class="multi-dropdown-meta">${buildDropdownChevronSVG()}</span>`;
+  const valueId = `${key}DropdownValue`;
+  if (ariaLabelledBy) trigger.setAttribute?.("aria-labelledby", `${ariaLabelledBy} ${valueId}`);
+  trigger.innerHTML = `<span id="${escapeHtml(valueId)}" class="multi-dropdown-summary">${escapeHtml(selectedOpt ? selectedOpt.label : "")}</span><span class="multi-dropdown-meta">${buildDropdownChevronSVG()}</span>`;
   trigger.addEventListener("click", (e) => {
     e?.stopPropagation?.();
     _openProfileDropdownKey = isOpen ? null : key;
@@ -1163,6 +1164,7 @@ function renderProfileSingleDropdown({
     optBtn.className = `multi-dropdown-option${isSel ? " is-selected" : ""}${isDisabled ? " is-disabled" : ""}`;
     optBtn.dataset.dropdownOption = String(opt.key);
     optBtn.setAttribute?.("role", "option");
+    optBtn.setAttribute?.("tabindex", "-1");
     optBtn.setAttribute?.("aria-selected", String(Boolean(isSel)));
     if (isDisabled) {
       optBtn.disabled = true;
@@ -1208,7 +1210,7 @@ function renderSettingsLanguageDropdown(lang = state?.settings?.language || "de"
       ? `<span class="settings-radio-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>`
       : "";
     return `
-      <button type="button" class="settings-row settings-row-compact settings-row-btn settings-radio-row${isSel ? " active" : ""}${item.disabled ? " is-disabled" : ""}" role="option" aria-selected="${String(isSel)}" data-lang-choice="${escapeHtml(item.code)}"${item.disabled ? " disabled" : ""}>
+      <button type="button" class="settings-row settings-row-compact settings-row-btn settings-radio-row${isSel ? " active" : ""}${item.disabled ? " is-disabled" : ""}" role="option" aria-selected="${String(isSel)}" tabindex="${isSel ? 0 : -1}" data-lang-choice="${escapeHtml(item.code)}"${item.disabled ? " disabled" : ""}>
         <div class="settings-row-txt"><b>${label}</b></div>
         ${meta}${check}
       </button>
@@ -1576,6 +1578,7 @@ function renderProfileMultiDropdown({
     resetBtn.className = `multi-dropdown-option multi-dropdown-option-divider${isResetActive ? " is-selected" : ""}`;
     resetBtn.dataset.dropdownOption = resetOption.key;
     resetBtn.setAttribute?.("role", "option");
+    resetBtn.setAttribute?.("tabindex", "-1");
     resetBtn.setAttribute?.("aria-selected", String(isResetActive));
     resetBtn.innerHTML = `<span class="multi-dropdown-check" aria-hidden="true">${isResetActive ? "✓" : ""}</span><span class="multi-dropdown-opt-text"><span>${escapeHtml(resetOption.label)}</span></span>`;
     resetBtn.addEventListener("click", (e) => {
@@ -1592,6 +1595,7 @@ function renderProfileMultiDropdown({
     optBtn.className = `multi-dropdown-option${isSel ? " is-selected" : ""}`;
     optBtn.dataset.dropdownOption = opt.key;
     optBtn.setAttribute?.("role", "option");
+    optBtn.setAttribute?.("tabindex", "-1");
     optBtn.setAttribute?.("aria-selected", String(isSel));
     const hintHtml = opt.hint ? `<span class="multi-dropdown-opt-hint">${escapeHtml(opt.hint)}</span>` : "";
     optBtn.innerHTML = `<span class="multi-dropdown-check" aria-hidden="true">${isSel ? "✓" : ""}</span><span class="multi-dropdown-opt-text"><span>${escapeHtml(opt.label)}</span>${hintHtml}</span>`;
@@ -2327,6 +2331,9 @@ function syncColorPickerUI() {
 
   const svPad = document.getElementById("cpSvPad");
   if (svPad?.style) svPad.style.backgroundColor = `hsl(${hsv.h}, 100%, 50%)`;
+  // Zwei Werte in einem Regler: aria-valuenow trägt die Sättigung, vorgelesen werden beide
+  svPad?.setAttribute("aria-valuenow", String(Math.round(hsv.s)));
+  svPad?.setAttribute("aria-valuetext", tf("Sättigung {s} %, Helligkeit {v} %", "Saturation {s}%, brightness {v}%", { s: Math.round(hsv.s), v: Math.round(hsv.v) }));
 
   const svThumb = document.getElementById("cpSvThumb");
   if (svThumb?.style) {
@@ -2442,7 +2449,7 @@ function renderCustomThemeEditor() {
 
   document.querySelectorAll("[data-editor-slot]").forEach(btn => {
     const idx = parseInt(btn.dataset?.editorSlot, 10);
-    btn.classList?.toggle("active", idx === ed.slotIndex);
+    setToggleActive(btn, idx === ed.slotIndex);
     btn.textContent = getCustomThemeSlotLabel(idx);
   });
 
@@ -2596,13 +2603,43 @@ function renderCustomThemeSection() {
 
 let _appToastHideTimer = null;
 let _appToastFadeTimer = null;
+let _appToastReturnFocus = [];
 const _appToastQueue = [];
+const APP_TOAST_HOLD_RECHECK_MS = 1500;
+
+// Solange jemand auf dem Hinweis steht (Fokus oder Mauszeiger), läuft seine Zeit nicht ab (WCAG 2.2.1).
+// Auf Touch-Geräten bleibt :hover nach einem Tipp hängen und zählt deshalb nicht.
+function isAppToastHeld(el) {
+  if (el.contains?.(document.activeElement)) return true;
+  return Boolean(window.matchMedia?.("(hover: hover)")?.matches && el.matches?.(":hover"));
+}
+
+function scheduleAppToastHide(delayMs) {
+  clearTimeout(_appToastFadeTimer);
+  _appToastFadeTimer = setTimeout(() => {
+    const el = document.getElementById("appToast");
+    if (el && isAppToastHeld(el)) scheduleAppToastHide(APP_TOAST_HOLD_RECHECK_MS);
+    else hideAppToast();
+  }, delayMs);
+}
+
+// Bevor „Rückgängig“ verschwindet, den Fokus dorthin zurückgeben, wo er vorher war
+function releaseAppToastFocus(el) {
+  if (!el.contains?.(document.activeElement)) return;
+  const target = _appToastReturnFocus
+    .map(item => typeof item === "string" ? document.querySelector(item) : item)
+    .find(item => item && !isControlFocusLost(item) && !item.closest?.(".hidden, .modal-hidden, [inert]"));
+  if (target) target.focus({ preventScroll: true });
+  else focusViewStart();
+}
 
 function showAppToast(msg, variant = "success", durationMs = 3400, options = null) {
   const el = document.getElementById("appToast");
   if (!el || !msg) return;
   clearTimeout(_appToastHideTimer);
   clearTimeout(_appToastFadeTimer);
+  releaseAppToastFocus(el);
+  _appToastReturnFocus = [options?.returnFocus].filter(Boolean);
   el.textContent = "";
   const textEl = document.createElement("span");
   textEl.className = "app-toast-text";
@@ -2619,6 +2656,10 @@ function showAppToast(msg, variant = "success", durationMs = 3400, options = nul
       hideAppToast();
       options.onAction();
     }, { once: true });
+    actionBtn.addEventListener("focus", (e) => {
+      // Auch als Selektor: „Rückgängig“ zeichnet die Liste neu
+      if (e.relatedTarget) _appToastReturnFocus.unshift(e.relatedTarget, getControlSelector(e.relatedTarget));
+    }, { once: true });
     el.appendChild(actionBtn);
   }
   el.classList.remove("hidden", "is-visible", "is-success", "is-error", "has-action");
@@ -2628,7 +2669,7 @@ function showAppToast(msg, variant = "success", durationMs = 3400, options = nul
   void el.offsetWidth;
   el.classList.add("is-visible");
   announceForScreenReader(hasAction ? `${msg} ${options.actionLabel}` : msg, { regionId: "a11yToastAnnouncer" });
-  _appToastFadeTimer = setTimeout(hideAppToast, Math.max(hasAction ? 5000 : 1500, durationMs));
+  scheduleAppToastHide(Math.max(hasAction ? 5000 : 1500, durationMs));
 }
 
 function hideAppToast() {
@@ -2638,6 +2679,7 @@ function hideAppToast() {
   clearTimeout(_appToastHideTimer);
   el.classList.remove("is-visible");
   _appToastHideTimer = setTimeout(() => {
+    releaseAppToastFocus(el);
     el.classList.add("hidden");
     el.classList.remove("has-action");
     el.textContent = "";
@@ -2656,10 +2698,12 @@ function queueAppToast(msg, variant, durationMs) {
 // Einheitliches Muster für destruktive Aktionen:
 // Wiederherstellbares (Übe-Mix, eigenes Theme) wird sofort gelöscht und per „Rückgängig“-Toast zurückgeholt;
 // Unwiderrufliches (Konto- und App-Reset) braucht eine zweite Bestätigung.
-function showUndoToast(msg, onUndo) {
+// returnFocus: Selektor für den Fokus danach, falls der Auslöser selbst verschwindet.
+function showUndoToast(msg, onUndo, { returnFocus = null } = {}) {
   showAppToast(msg, "success", 6500, {
     actionLabel: tr("Rückgängig", "Undo"),
-    onAction: onUndo
+    onAction: onUndo,
+    returnFocus
   });
 }
 

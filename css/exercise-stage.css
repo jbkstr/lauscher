@@ -808,6 +808,10 @@
   overflow-wrap: anywhere;
 }
 
+.feedback-pair-label.has-long-word {
+  font-size: 0.76rem;
+}
+
 @media (hover: hover) {
   .feedback-pair-btn:hover {
     background: var(--peach);

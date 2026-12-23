@@ -1908,10 +1908,10 @@ registerKnowledgeBundle("de",{"data":{"intervalEncyclopedia":INTERVAL_ENCYCLOPED
     </div>
 
     <div class="k-filter-row" aria-label="Tonarten nach Vorzeichen filtern">
-      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">Alle 12 Zentren</button>
-      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">C / a (0 Vz.)</button>
-      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Kreuz (♯)</button>
-      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Be (♭)</button>
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Alle 12 Zentren</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / a (0 Vz.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Kreuz (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Be (♭)</button>
     </div>
 
     <div class="knowledge-list">
@@ -2049,10 +2049,10 @@ registerKnowledgeBundle("de",{"data":{"intervalEncyclopedia":INTERVAL_ENCYCLOPED
     </article>
 
     <div class="k-filter-row" aria-label="Modi filtern">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA.length})</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Dur-Familie (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Moll-Familie (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Moll-Varianten (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Dur-Familie (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Moll-Familie (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Moll-Varianten (2)</button>
     </div>
 
     <div class="knowledge-list">
@@ -2392,10 +2392,10 @@ registerKnowledgeBundle("de",{"data":{"intervalEncyclopedia":INTERVAL_ENCYCLOPED
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Reiner Sinuston:</strong> Nur ein einziger Balken bei 1× – null Obertöne. Klingt sehr glatt, fast steril, weil keine höheren Frequenzen mitfärben.">▶ Sinuston (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Klavier (Sample):</strong> Kräftiger Grundton, dazu runde untere Obertöne, die nach oben sanft ausfaden – deshalb klingt das Piano voll und warm.">▶ Klavier-Sample (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitarre (Sample):</strong> Die gezupfte Saite packt deutlich mehr Energie in die mittleren und oberen Balken – daher kommen Brillanz und Anschlags-„Pluck“.">▶ Gitarre-Sample (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Streicher (Sample):</strong> Der Bogen regt selbst hohe Obertöne (6×–10×) dauerhaft an. Darum schimmern Streicher seidig und setzen sich im Mix gut durch.">▶ Streicher-Sample (C4)</button>
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Reiner Sinuston:</strong> Nur ein einziger Balken bei 1× – null Obertöne. Klingt sehr glatt, fast steril, weil keine höheren Frequenzen mitfärben.">▶ Sinuston (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Klavier (Sample):</strong> Kräftiger Grundton, dazu runde untere Obertöne, die nach oben sanft ausfaden – deshalb klingt das Piano voll und warm.">▶ Klavier-Sample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitarre (Sample):</strong> Die gezupfte Saite packt deutlich mehr Energie in die mittleren und oberen Balken – daher kommen Brillanz und Anschlags-„Pluck“.">▶ Gitarre-Sample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Streicher (Sample):</strong> Der Bogen regt selbst hohe Obertöne (6×–10×) dauerhaft an. Darum schimmern Streicher seidig und setzen sich im Mix gut durch.">▶ Streicher-Sample (C4)</button>
         </div>
 
         <div class="freq-spec-bars">
@@ -2453,14 +2453,14 @@ registerKnowledgeBundle("de",{"data":{"intervalEncyclopedia":INTERVAL_ENCYCLOPED
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Oktave (2:1)</button>
-        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Quinte (3:2)</button>
-        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Quarte (4:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">Gr. Terz (5:4)</button>
-        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">Kl. Terz (6:5)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">Gr. Sexte (5:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Tritonus (45:32)</button>
-        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">Kl. Sekunde (16:15)</button>
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">Oktave (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">Quinte (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">Quarte (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">Gr. Terz (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">Kl. Terz (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">Gr. Sexte (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">Tritonus (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">Kl. Sekunde (16:15)</button>
       </div>
     </div>
 

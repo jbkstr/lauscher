@@ -313,7 +313,7 @@ function renderNashvilleDiagramSVG(keyEntry, mode) {
     `;
 
   return `
-    <svg class="nns-diagram-svg" viewBox="0 0 456 368" role="img" aria-label="${escapeHtml(tf("Nashville-Diagramm für {key}", "Nashville diagram for {key}", { key: formatNnsKeyTitle(keyEntry, mode) }))}" xmlns="http://www.w3.org/2000/svg">
+    <svg class="nns-diagram-svg" viewBox="0 0 456 368" role="group" aria-label="${escapeHtml(tf("Nashville-Diagramm für {key}", "Nashville diagram for {key}", { key: formatNnsKeyTitle(keyEntry, mode) }))}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="nnsArrowDom" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--peach-strong)"/>

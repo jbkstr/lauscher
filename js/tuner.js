@@ -1240,18 +1240,18 @@ function renderTunerContextRow(prefs = getTunerPrefs()) {
     const buttons = keys.map(k => {
       const def = TUNER_TRANSPOSITIONS[k];
       const on = prefs.transposition === k;
-      return `<button type="button" class="tuner-ctx-btn${on ? " active" : ""}" role="radio" aria-checked="${on}" data-tuner-transpose="${k}">${escapeHtml(def.label)}</button>`;
+      return `<button type="button" class="tuner-ctx-btn${on ? " active" : ""}" aria-pressed="${on}" data-tuner-transpose="${k}">${escapeHtml(def.label)}</button>`;
     }).join("");
-    row.innerHTML = `<span class="tuner-ctx-label">${escapeHtml(tr("Transposition", "Transposition"))}</span><div class="tuner-ctx-group" role="radiogroup" aria-label="${escapeHtml(tr("Transposition", "Transposition"))}">${buttons}</div>`;
+    row.innerHTML = `<span class="tuner-ctx-label">${escapeHtml(tr("Transposition", "Transposition"))}</span><div class="tuner-ctx-group" role="group" aria-label="${escapeHtml(tr("Transposition", "Transposition"))}">${buttons}</div>`;
     return;
   }
 
   if (inst.supportsSweetened) {
     row.classList.remove("hidden");
     const on = Boolean(prefs.guitarSweetened);
-    row.innerHTML = `<span class="tuner-ctx-label">${escapeHtml(tr("Intonation", "Intonation"))}</span><div class="tuner-ctx-group" role="radiogroup" aria-label="${escapeHtml(tr("Intonation", "Intonation"))}">
-      <button type="button" class="tuner-ctx-btn${!on ? " active" : ""}" role="radio" aria-checked="${!on}" data-tuner-sweetened="0">${escapeHtml(tr("Gleichstufig", "Equal"))}</button>
-      <button type="button" class="tuner-ctx-btn${on ? " active" : ""}" role="radio" aria-checked="${on}" data-tuner-sweetened="1">${escapeHtml(tr("Sweetened", "Sweetened"))}</button>
+    row.innerHTML = `<span class="tuner-ctx-label">${escapeHtml(tr("Intonation", "Intonation"))}</span><div class="tuner-ctx-group" role="group" aria-label="${escapeHtml(tr("Intonation", "Intonation"))}">
+      <button type="button" class="tuner-ctx-btn${!on ? " active" : ""}" aria-pressed="${!on}" data-tuner-sweetened="0">${escapeHtml(tr("Gleichstufig", "Equal"))}</button>
+      <button type="button" class="tuner-ctx-btn${on ? " active" : ""}" aria-pressed="${on}" data-tuner-sweetened="1">${escapeHtml(tr("Sweetened", "Sweetened"))}</button>
     </div>`;
     return;
   }
@@ -1259,9 +1259,9 @@ function renderTunerContextRow(prefs = getTunerPrefs()) {
   if (inst.supportsStretch) {
     row.classList.remove("hidden");
     const on = Boolean(prefs.pianoStretch);
-    row.innerHTML = `<span class="tuner-ctx-label">${escapeHtml(tr("Spreizung", "Stretch"))}</span><div class="tuner-ctx-group" role="radiogroup" aria-label="${escapeHtml(tr("Spreizung", "Stretch"))}">
-      <button type="button" class="tuner-ctx-btn${!on ? " active" : ""}" role="radio" aria-checked="${!on}" data-tuner-stretch="0">${escapeHtml(tr("Gleichstufig", "Equal"))}</button>
-      <button type="button" class="tuner-ctx-btn${on ? " active" : ""}" role="radio" aria-checked="${on}" data-tuner-stretch="1">${escapeHtml(tr("Railsback", "Railsback"))}</button>
+    row.innerHTML = `<span class="tuner-ctx-label">${escapeHtml(tr("Spreizung", "Stretch"))}</span><div class="tuner-ctx-group" role="group" aria-label="${escapeHtml(tr("Spreizung", "Stretch"))}">
+      <button type="button" class="tuner-ctx-btn${!on ? " active" : ""}" aria-pressed="${!on}" data-tuner-stretch="0">${escapeHtml(tr("Gleichstufig", "Equal"))}</button>
+      <button type="button" class="tuner-ctx-btn${on ? " active" : ""}" aria-pressed="${on}" data-tuner-stretch="1">${escapeHtml(tr("Railsback", "Railsback"))}</button>
     </div>`;
     return;
   }
@@ -1279,7 +1279,7 @@ function syncTunerDisplayModeUI(prefs = getTunerPrefs()) {
   document.querySelectorAll("[data-tuner-view]").forEach(btn => {
     const on = btn.dataset.tunerView === prefs.displayMode;
     btn.classList.toggle("active", on);
-    btn.setAttribute("aria-checked", String(on));
+    btn.setAttribute("aria-pressed", String(on));
   });
   if (isStrobe) {
     drawTunerStrobe(0);
@@ -1296,13 +1296,13 @@ function renderTunerDropdown(host, { key, ariaLabel, options, selectedKey, onSel
   const optionsHtml = options.map(opt => {
     const isSel = opt.key === selected?.key;
     const hint = opt.hint ? `<span class="multi-dropdown-opt-hint">${escapeHtml(opt.hint)}</span>` : "";
-    return `<button type="button" class="multi-dropdown-option${isSel ? " is-selected" : ""}" role="option" aria-selected="${isSel}" data-tuner-option="${escapeHtml(opt.key)}">
+    return `<button type="button" class="multi-dropdown-option${isSel ? " is-selected" : ""}" role="option" tabindex="-1" aria-selected="${isSel}" data-tuner-option="${escapeHtml(opt.key)}">
         <span class="multi-dropdown-check" aria-hidden="true">${isSel ? "✓" : ""}</span>
         <span class="multi-dropdown-opt-text"><span>${escapeHtml(opt.label)}</span>${hint}</span>
       </button>`;
   }).join("");
   host.innerHTML = `<div class="multi-dropdown-wrap">
-      <button type="button" class="account-select multi-dropdown-trigger${isOpen ? " is-open" : ""}" aria-haspopup="listbox" aria-expanded="${isOpen}" aria-label="${escapeHtml(ariaLabel)}" data-tuner-trigger="${key}">
+      <button type="button" class="account-select multi-dropdown-trigger${isOpen ? " is-open" : ""}" aria-haspopup="listbox" aria-expanded="${isOpen}" aria-label="${escapeHtml(selected ? `${ariaLabel}: ${selected.label}` : ariaLabel)}" data-tuner-trigger="${key}">
         <span class="multi-dropdown-summary">${escapeHtml(selected ? selected.label : "")}</span>
         <span class="multi-dropdown-meta">${selected?.badge ? `<span class="tuner-dropdown-badge">${escapeHtml(selected.badge)}</span>` : ""}${buildDropdownChevronSVG()}</span>
       </button>
@@ -1398,7 +1398,7 @@ function syncTunerSetupUI() {
   document.querySelectorAll("[data-tuner-mode]").forEach(btn => {
     const on = btn.dataset.tunerMode === prefs.mode;
     btn.classList.toggle("active", on);
-    btn.setAttribute("aria-checked", String(on));
+    btn.setAttribute("aria-pressed", String(on));
   });
   const a4El = document.getElementById("tunerA4Value");
   if (a4El) a4El.textContent = `A = ${prefs.a4} Hz`;
@@ -1415,7 +1415,8 @@ function syncTunerStartButton() {
   if (!btn) return;
   btn.textContent = _tuner.running ? tr("Tuner stoppen", "Stop tuner") : tr("Tuner starten", "Start tuner");
   btn.classList.toggle("btn-stop", _tuner.running);
-  btn.disabled = _tuner.starting;
+  // Nicht disabled: Sonst fiele der Fokus beim Warten auf das Mikrofon ins Leere
+  btn.setAttribute("aria-disabled", String(_tuner.starting));
   btn.closest(".tuner-main-card")?.classList.toggle("is-playing", _tuner.running);
 }
 
@@ -2447,7 +2448,8 @@ function bindTunerControls() {
   root._tunerBound = true;
 
   document.getElementById("tunerStartBtn")?.addEventListener("click", () => {
-    if (_tuner.running || _tuner.starting) stopTunerSession();
+    if (_tuner.starting) return;
+    if (_tuner.running) stopTunerSession();
     else startTunerSession();
   });
   document.addEventListener("click", (e) => {

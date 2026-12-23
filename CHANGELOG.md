@@ -4,7 +4,15 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- Added a "Keyboard shortcuts" switch in the app settings for devices with a mouse or keyboard. It turns off the single letters and digits that play notes in Free Play or pick answers in Hear Voices, so they no longer get in the way of voice control.
+- Added a "Skip to content" button as the first stop of the Tab key.
+
 **Improved**
+- Moving around with a keyboard or screen reader is much smoother. After opening a page, the focus starts at the top of that page and the page name is read out and shown in the window title. In the tools, in Knowledge, on the learning paths and in the account, the focus stays on the button you just pressed instead of jumping back to the start.
+- All drop-down lists and menus now work with the arrow keys, Home, End and Escape, and close when you tab out of them. The colour field in the editor for custom themes can be adjusted with the arrow keys.
+- The "Undo" notice stays for as long as it has the focus or the pointer rests on it.
+- Screen readers now announce which filter, key, instrument or chord is selected everywhere, and the parts of the Circle of Fifths, the Nashville diagram and the melody staff can be reached one by one. Voice control finds buttons by the text shown on them, for example "Demo" or "Details".
 - The dictation editors (Rhythm Notation, Melody Dictation, Two-Voice Dictation, Chord Progression Dictation and Jazz Phrases) now work smoothly from the keyboard. Left and right move from note to note and on into the next bar, so an early note can be corrected without deleting everything after it, and the position is read out ("Quarter, 2 of 3 · Bar 1").
 - Rhythm Notation lets you select single notes by tapping or with the arrow keys. New notes are inserted after the selected one, and delete and tie apply to it; a triplet stays together.
 - After checking a dictation, every bar shows ✓ or ✗ next to its number in the staff and on its button, so right and wrong no longer depend on colour. Melody Dictation and Jazz Phrases now name all bars to check instead of only the first, and screen readers hear the result in the button's name ("Bar 4, incorrect").
@@ -12,6 +20,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - States are easier to tell apart without relying on colour alone: practised days in the calendar have an outline and today has a stronger one, the selected theme and other chosen cards have a clearly visible border, empty slots in Two-Voice Dictation have a visible outline, and the MIDI indicator is a ring while no keyboard is connected and a filled dot once one is. In exercises it now also says "No keyboard" instead of showing the same label in both cases.
 
 **Fixed**
+- In Two-Voice Dictation, a staff line no longer runs through the hints in empty bars, and the long Ukrainian name of the Mixolydian mode no longer breaks off a single letter in the "Why?" comparison.
+- The replay button keeps its symbol after Chord Progression Dictation and Two-Voice Dictation and no longer shows their label in the next exercise.
 - The dictation editors no longer lose keyboard focus after every input, so arrow keys, Delete and Ctrl/Cmd+Z keep working.
 - The single-key shortcuts of Jazz Phrases (A–C, 1–3, arrows, Delete) now only respond while the focus is on the notes or answers. Ctrl/Cmd+Z still works anywhere in the exercise.
 - "Next error" in Two-Voice Dictation now reaches every marked place instead of switching between the first two.

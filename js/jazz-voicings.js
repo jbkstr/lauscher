@@ -105,7 +105,10 @@ function renderJazzExercise({ ex, btnGrid }) {
   btnGrid.classList.add("grid-chords");
   btnGrid.querySelectorAll(".degree-btn").forEach(btn => {
     btn.querySelector(".degree-roman").dir = "ltr";
-    btn.setAttribute("aria-label", getLocalizedChordDef(btn.dataset.choice).label);
+    const shown = [".degree-roman", ".degree-label"].map(sel => btn.querySelector(sel)?.textContent || "").join(" ");
+    const { label } = getLocalizedChordDef(btn.dataset.choice);
+    btn.setAttribute("aria-label", nameWithVisibleText(shown, label));
+    btn.dataset.a11yAnswer = label;
     if (ex.wrongKeys.includes(btn.dataset.choice)) btn.classList.add("btn-wrong");
   });
   renderJazzTones(ex);

@@ -109,7 +109,7 @@ function renderCapoView() {
               const sig = capoMode === "minor" ? k.minorSig : k.sig;
               const isSel = idx === safeKeyIdx;
               return `
-                <button type="button" class="nns-capo-dropdown-opt${isSel ? " is-selected" : ""}" data-capo-key="${idx}" role="option" aria-selected="${isSel}">
+                <button type="button" class="nns-capo-dropdown-opt${isSel ? " is-selected" : ""}" data-capo-key="${idx}" role="option" tabindex="-1" aria-selected="${isSel}">
                   <span>${escapeHtml(title)}</span>
                   <small>${escapeHtml(sig)}</small>
                 </button>
@@ -138,7 +138,7 @@ function renderCapoView() {
               const resShapeTitle = formatNnsKeyTitle(resShapeKey, capoMode);
               const isSel = f === capoFret;
               return `
-                <button type="button" class="nns-capo-dropdown-opt${isSel ? " is-selected" : ""}" data-capo-fret="${f}" role="option" aria-selected="${isSel}">
+                <button type="button" class="nns-capo-dropdown-opt${isSel ? " is-selected" : ""}" data-capo-fret="${f}" role="option" tabindex="-1" aria-selected="${isSel}">
                   <span>${f === 0 ? tr("Ohne Kapo", "No Capo") : tf("Bund {n}", "Fret {n}", { n: f })}</span>
                   <small>${escapeHtml(resShapeTitle)}</small>
                 </button>
@@ -166,7 +166,7 @@ function renderCapoView() {
               const fretLabel = reqFret === 0 ? tr("Ohne Kapo", "No Capo") : tf("Bund {n}", "Fret {n}", { n: reqFret });
               const isSel = k.pc === capoShapeKey.pc;
               return `
-                <button type="button" class="nns-capo-dropdown-opt${isSel ? " is-selected" : ""}" data-capo-shape-pc="${k.pc}" role="option" aria-selected="${isSel}">
+                <button type="button" class="nns-capo-dropdown-opt${isSel ? " is-selected" : ""}" data-capo-shape-pc="${k.pc}" role="option" tabindex="-1" aria-selected="${isSel}">
                   <span>${escapeHtml(title)}</span>
                   <small>${escapeHtml(fretLabel)}</small>
                 </button>

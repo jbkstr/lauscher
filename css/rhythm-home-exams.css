@@ -2830,6 +2830,11 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   background-color: hsl(38, 100%, 50%);
 }
 
+.cp-sv-pad:focus-visible {
+  outline: 3px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
 .cp-sv-white {
   position: absolute;
   inset: 0;

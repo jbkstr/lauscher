@@ -456,6 +456,7 @@ function renderMetronomeBpmUI() {
       digitsEl.textContent = String(bpm);
       alignMetronomeBpmDigitsInk(digitsEl);
     } else valEl.textContent = String(bpm);
+    valEl.setAttribute?.("aria-label", nameWithVisibleText(String(bpm), getStaticI18nText("metro.bpmEditAria")));
   }
   const inputEl = document.getElementById("metroBpmInput");
   if (inputEl && document?.activeElement !== inputEl) {
@@ -586,11 +587,11 @@ function renderMetronomeBeatGrid() {
 
   document.querySelectorAll("[data-metro-meter]").forEach(btn => {
     const m = parseInt(btn.dataset.metroMeter, 10);
-    btn.classList.toggle("active", m === beats.length);
+    setToggleActive(btn, m === beats.length);
   });
 
   document.querySelectorAll("[data-metro-subdiv]").forEach(btn => {
-    btn.classList.toggle("active", normalizeMetronomeSubdivision(btn.dataset.metroSubdiv) === sub);
+    setToggleActive(btn, normalizeMetronomeSubdivision(btn.dataset.metroSubdiv) === sub);
   });
 
   const grid = document.getElementById("metroBeatGrid");

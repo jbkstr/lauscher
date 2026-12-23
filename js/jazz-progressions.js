@@ -273,7 +273,6 @@ function renderJazzProgression({ ex }) {
   const tonic = document.getElementById("tonicRefBtn");
   tonic.classList.remove("hidden");
   tonic.title = tr("Tonika abspielen", "Play tonic chord");
-  tonic.setAttribute("aria-label", tonic.title);
   document.getElementById("tonicRefLabel").textContent = tr("Tonika", "Tonic");
   const repeat = document.getElementById("repeatToneBtn");
   repeat.classList.remove("hidden");
@@ -281,7 +280,6 @@ function renderJazzProgression({ ex }) {
   if (repeatText) repeatText.textContent = position;
   else repeat.textContent = position;
   repeat.title = position;
-  repeat.removeAttribute("aria-label");
 
   const grid = document.getElementById("barsGrid");
   grid.className = "bars-grid is-cadence-dictation is-symbols-only";

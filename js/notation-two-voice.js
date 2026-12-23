@@ -1622,7 +1622,7 @@ function buildTwoVoiceStaffBand(ex, voiceId, { barIdx, yShift, bandTop, bandHeig
     });
   }
 
-  // Bei leerem freien Takt einen ruhigen Hinweis im System zeigen
+  // Bei leerem freien Takt einen ruhigen Hinweis im System zeigen, sein Saum unterbricht die Mittellinie
   const emptyFreeHint = !showSolution && !isLocked && ex.inputMode === "free" && resolved.length === 0
     ? `<text class="tv-empty-bar-hint" x="${((xStart + xEnd) / 2).toFixed(1)}" y="92" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="600">${escapeHtml(isActive ? tr("Hier tippen oder +", "Tap here or +") : tr("Noch leer", "Empty"))}</text>`
     : "";
@@ -1964,14 +1964,15 @@ function renderTwoVoiceDictationView({ ex = state.currentExercise } = {}) {
   if (tonicLabel) tonicLabel.textContent = tr("Grundton", "Tonic");
   if (tonicBtn) {
     tonicBtn.classList.remove("hidden");
-    tonicBtn.setAttribute("aria-label", tr("Grundton abspielen", "Play tonic reference"));
+    tonicBtn.title = tr("Grundton abspielen", "Play tonic reference");
   }
   if (repeatBtn) {
     const showSingleBar = ex.barCount > 1;
     repeatBtn.classList.toggle("hidden", !showSingleBar);
     if (showSingleBar) {
-      repeatBtn.textContent = tf("Takt {n}", "Bar {n}", { n: ex.editor.bar + 1 });
-      repeatBtn.setAttribute("aria-label", tf("Takt {n} anhören", "Replay bar {n}", { n: ex.editor.bar + 1 }));
+      const repeatLabel = repeatBtn.querySelector("span");
+      if (repeatLabel) repeatLabel.textContent = tf("Takt {n}", "Bar {n}", { n: ex.editor.bar + 1 });
+      repeatBtn.title = tf("Takt {n} anhören", "Replay bar {n}", { n: ex.editor.bar + 1 });
     }
   }
 
@@ -2057,7 +2058,6 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
     helpBtn.dataset.tvVoiceHelp = "1";
     helpBtn.textContent = tr("Hilfe: Stimme", "Help: Voice");
     helpBtn.title = tr("Spielt nur die aktive Stimme (zählt dann nicht als Ersttreffer)", "Plays only the active voice (disables first-try credit)");
-    helpBtn.setAttribute("aria-label", tr("Hilfe: Aktive Stimme allein anhören", "Help: Listen to active voice alone"));
     helpBtn.addEventListener("click", () => playTwoVoiceActiveVoiceHelp(ex));
     topRow.appendChild(helpBtn);
   } else {

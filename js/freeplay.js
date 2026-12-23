@@ -917,7 +917,10 @@ function renderFreeplayKeyboard() {
     btn.type = "button";
     btn.id = `freeplayKey_${midi}`;
     btn.dataset.fpMidi = String(midi);
-    btn.setAttribute("aria-label", formatFreeplayMidiLabel(midi, false));
+    // Schwarze Tasten mit beiden Namen: Beschriftet sind sie mal mit Dis, mal mit Es
+    btn.setAttribute("aria-label", FREEPLAY_BLACK_PCS.has(pc)
+      ? `${formatFreeplayPitchClass(pc, false)}/${formatFreeplayPitchClass(pc, true)} ${oct}`
+      : formatFreeplayMidiLabel(midi, false));
     const lbl = document.createElement("span");
 
     if (!FREEPLAY_BLACK_PCS.has(pc)) {
@@ -1144,7 +1147,7 @@ function setFreeplayMode(nextMode) {
   document.querySelectorAll("#viewFreeplay [data-freeplay-mode]").forEach(btn => {
     const active = btn.dataset.freeplayMode === target;
     btn.classList.toggle("active", active);
-    btn.setAttribute("aria-checked", active ? "true" : "false");
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
   });
   updateFreeplayAnalyzerUI();
 }
@@ -1205,7 +1208,7 @@ function renderFreeplayInstrumentGrid() {
       }
       state.customMixer = { ...state.mixer };
       state.activePreset = "custom";
-      document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === "custom"));
+      document.querySelectorAll("[data-preset]").forEach(b => setToggleActive(b, b.dataset.preset === "custom"));
       syncMixerSliders();
       await ensureAudioReady();
       audioEngine.setMixerGains(state.mixer);
@@ -1217,7 +1220,7 @@ function renderFreeplayInstrumentGrid() {
   });
 
   document.querySelectorAll("#freeplayPresetRow [data-freeplay-preset]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.freeplayPreset === state.activePreset);
+    setToggleActive(btn, btn.dataset.freeplayPreset === state.activePreset);
   });
 }
 
@@ -1254,7 +1257,7 @@ function renderFreeplayChordPads() {
       document.querySelectorAll("#viewFreeplay [data-freeplay-mode]").forEach(b => {
         const active = b.dataset.freeplayMode === "hold";
         b.classList.toggle("active", active);
-        b.setAttribute("aria-checked", active ? "true" : "false");
+        b.setAttribute("aria-pressed", active ? "true" : "false");
       });
       _freeplay.latchedMidis = [...new Set(midis)].sort((a, b) => a - b);
       _freeplay.activePadId = pad.id;
@@ -1324,7 +1327,7 @@ function initFreeplayEventListeners() {
       if (!preset) return;
       state.activePreset = key;
       state.mixer = { voice: 0, ...preset };
-      document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === key));
+      document.querySelectorAll("[data-preset]").forEach(b => setToggleActive(b, b.dataset.preset === key));
       syncMixerSliders();
       await ensureAudioReady();
       audioEngine.setMixerGains(state.mixer);
@@ -1342,7 +1345,7 @@ function initFreeplayEventListeners() {
 
   // Desktop-Tastatur-Unterstützung im Freien Spiel (A–; spielt C bis E)
   document.addEventListener("keydown", (e) => {
-    if (state.currentView !== "freeplay" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (state.currentView !== "freeplay" || !areKeyShortcutsEnabled() || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
     const tag = e.target?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (typeof getOpenModalName === "function" && getOpenModalName()) return;

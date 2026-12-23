@@ -53,7 +53,7 @@ function renderInlineNotationKeyPopover() {
     { id: "hard",   label: tr("5–6 ♯/♭", "5–6 ♯/♭") },
     { id: "all",    label: tr("Alle 12", "All 12") }
   ].map(item => `
-    <button type="button" class="popover-pill-btn${activeKeyMode === item.id ? " active" : ""}" data-inline-notation-key="${item.id}">
+    <button type="button" class="popover-pill-btn${activeKeyMode === item.id ? " active" : ""}" aria-pressed="${activeKeyMode === item.id}" data-inline-notation-key="${item.id}">
       ${escapeHtml(item.label)}
     </button>
   `).join("");
@@ -64,7 +64,7 @@ function renderInlineNotationKeyPopover() {
       : getLocalizedNotationKeySigName(sigId, true).replace(/-Dur$| Major$| majeur$| мажор$/i, "");
     const isSel = activeKeyMode === sigId || (isNotationKeyPoolMode(activeKeyMode) && activeSig === sigId);
     return `
-      <button type="button" class="popover-pill-btn${isSel ? " active" : ""}" data-inline-notation-key="${sigId}">
+      <button type="button" class="popover-pill-btn${isSel ? " active" : ""}" aria-pressed="${isSel}" data-inline-notation-key="${sigId}">
         ${escapeHtml(shortName)} ${escapeHtml(badge)}
       </button>
     `;

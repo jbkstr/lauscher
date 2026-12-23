@@ -429,7 +429,7 @@ function renderAural({ ex }) {
         const error = ex.errors.includes(i);
         return `<button class="cd-pos-card${ex.pos === i ? " is-selected" : ""}${error ? " is-wrong" : ""}"
           data-aural-pos="${i}" aria-pressed="${ex.pos === i}" aria-invalid="${error}"
-          aria-label="${escapeHtml(auralQuestion(ex, i) + " · " + value)}"
+          aria-label="${escapeHtml(`${number}: ${auralQuestion(ex, i)} · ${value}`)}"
           ${resolved || (i > 0 && !ex.draft[0]) ? "disabled" : ""}>
           <span class="cd-pos-num">${number}${error ? " ×" : ""}</span>
           <span class="cd-pos-sym">${escapeHtml(value)}</span></button>`;

@@ -1368,7 +1368,7 @@ function bindVoiceListeningKeyboardShortcuts() {
   if (voiceListeningKeyboardBound || typeof document === "undefined") return;
   voiceListeningKeyboardBound = true;
   document.addEventListener("keydown", (e) => {
-    if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.defaultPrevented || !areKeyShortcutsEnabled() || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
     if (state.currentView !== "exercise" || state.settings.mode !== VOICE_LISTENING_MODE_ID) return;
     if (typeof getOpenModalName === "function" && getOpenModalName()) return;
     if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return;

@@ -1183,15 +1183,14 @@ function renderHearingComparison(session) {
     restartBtn.classList.toggle("hidden", !restartLabel);
   }
 
-  if (!busyPlaying) {
-    el("Status")?.setAttribute("aria-busy", "false");
-    const backdrop = document.getElementById("hearingComparisonBackdrop");
-    const active = document.activeElement;
-    const focusLost = !active || active === document.body
-      || (backdrop?.contains?.(active) && (active.disabled || Boolean(active.closest?.(".hidden"))));
-    if (backdrop && !backdrop.classList.contains("modal-hidden") && focusLost) {
-      el("Status")?.focus({ preventScroll: true });
-    }
+  if (!busyPlaying) el("Status")?.setAttribute("aria-busy", "false");
+  // Start und Antwort sperren den gerade gedrückten Knopf: Den Fokus sofort auf den Status legen, nicht erst nach dem Klang
+  const backdrop = document.getElementById("hearingComparisonBackdrop");
+  const active = document.activeElement;
+  const focusLost = !active || active === document.body
+    || (backdrop?.contains?.(active) && (active.disabled || Boolean(active.closest?.(".hidden"))));
+  if (backdrop && !backdrop.classList.contains("modal-hidden") && focusLost) {
+    el("Status")?.focus({ preventScroll: true });
   }
 }
 

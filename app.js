@@ -392,19 +392,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const svPad = document.getElementById("cpSvPad");
   if (svPad) {
     let svDragging = false;
-    const updateSvFromPointer = (clientX, clientY) => {
+    const setPadSv = (s, v) => {
       const ed = state.customThemeEditor;
       if (!ed.activeRole) return;
+      const clampPct = value => Math.max(0, Math.min(100, Math.round(value)));
+      ed.pickerHsv = { h: ed.pickerHsv?.h || 0, s: clampPct(s), v: clampPct(v) };
+      const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
+      setCustomThemeRoleColorFromRgba({ ...hsvToRgb(ed.pickerHsv), a: cur.a }, false);
+    };
+    const updateSvFromPointer = (clientX, clientY) => {
       const rect = svPad.getBoundingClientRect?.();
       if (!rect || !rect.width || !rect.height) return;
-      const xRatio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      const yRatio = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-      const hue = ed.pickerHsv?.h || 0;
-      ed.pickerHsv = { h: hue, s: Math.round(xRatio * 100), v: Math.round((1 - yRatio) * 100) };
-      const rgb = hsvToRgb(ed.pickerHsv);
-      const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
-      setCustomThemeRoleColorFromRgba({ ...rgb, a: cur.a }, false);
+      setPadSv((clientX - rect.left) / rect.width * 100, (1 - (clientY - rect.top) / rect.height) * 100);
     };
+    // ←/→ ändert die Sättigung, ↑/↓ die Helligkeit; mit Umschalt in Zehnerschritten
+    svPad.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const { s = 0, v = 0 } = state.customThemeEditor.pickerHsv || {};
+      const step = e.shiftKey ? 10 : 1;
+      const next = {
+        ArrowLeft: [s - step, v], ArrowRight: [s + step, v], ArrowDown: [s, v - step], ArrowUp: [s, v + step],
+        PageDown: [s, v - 10], PageUp: [s, v + 10], Home: [0, v], End: [100, v]
+      }[e.key];
+      if (!next) return;
+      e.preventDefault();
+      setPadSv(...next);
+    });
     svPad.addEventListener("pointerdown", (e) => {
       svDragging = true;
       svPad.setPointerCapture?.(e.pointerId);
@@ -1351,7 +1364,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function setActivePresetButton(presetKey) {
     document.querySelectorAll("[data-preset]").forEach(b => {
-      b.classList.toggle("active", b.dataset.preset === presetKey);
+      setToggleActive(b, b.dataset.preset === presetKey);
     });
   }
 
@@ -1400,7 +1413,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const chosenMode = btn.dataset.keymode;
       document.querySelectorAll("[data-keymode]").forEach(b => {
-        b.classList.toggle("active", b.dataset.keymode === chosenMode);
+        setToggleActive(b, b.dataset.keymode === chosenMode);
       });
       state.settings.keyMode = chosenMode;
       cancelListenOnlyTimers();
@@ -1435,7 +1448,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const chosenSig = btn.dataset.timesig;
       document.querySelectorAll("[data-timesig]").forEach(b => {
-        b.classList.toggle("active", b.dataset.timesig === chosenSig);
+        setToggleActive(b, b.dataset.timesig === chosenSig);
       });
       state.settings.timeSig = chosenSig;
       cancelListenOnlyTimers();
@@ -1628,6 +1641,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   if (typeof initStoragePersistence === "function") initStoragePersistence().catch(() => {});
   initKeyboardFocusVisibility();
+  initA11yFocus();
   syncPianoSoundControls();
   syncDroneMixControls();
 

@@ -2033,10 +2033,10 @@ function renderMelodyDictationControls({ ex = state.currentExercise, btnGrid = d
     valBtn.className = "btn-tool melody-dict-keysig-val" + getEntryStatusClass(keySigStatus);
     valBtn.dataset.melodyKeysig = "reset";
     valBtn.textContent = formatMelodyDictKeySigShortBadge(draftSig);
-    valBtn.setAttribute("aria-label",
+    valBtn.setAttribute("aria-label", nameWithVisibleText(valBtn.textContent,
       formatEntryStatusLabel(tr("Generalvorzeichen", "Key signature") + ": " + formatMelodyDictKeySigStatus(draftSig), keySigStatus)
       + (draftSig !== "none" ? " · " + tr("Tippen setzt auf 0 zurück", "Tap to reset to 0") : "")
-    );
+    ));
     valBtn.title = draftSig !== "none" ? tr("Auf 0 Vorzeichen zurücksetzen", "Reset to 0 accidentals") : formatMelodyDictKeySigStatus(draftSig);
     valBtn.disabled = draftSig === "none";
     valBtn.addEventListener("click", () => resetMelodyDictationKeySig(ex));

@@ -1488,7 +1488,7 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
         ].filter(Boolean).join(" ") + getEntryStatusClass(status);
         const label = formatEntryStatusLabel(
           tf("Abschnitt {s}: Akkorde {a} bis {b}", "Section {s}: chords {a} to {b}", { s: secIdx + 1, a: from, b: to }), status);
-        return `<button type="button" class="${cls}" data-cd-section="${secIdx}" aria-pressed="${active}" aria-label="${escapeHtml(label)}"><span dir="ltr">${from}–${to}</span></button>`;
+        return `<button type="button" class="${cls}" data-cd-section="${secIdx}" aria-pressed="${active}" aria-label="${escapeHtml(nameWithVisibleText(`${from}–${to}`, label))}"><span dir="ltr">${from}–${to}</span></button>`;
       }).join("");
       sectionBarHtml = `<div class="cd-segment-tray cd-section-bar" role="group" aria-label="${escapeHtml(tr("Abschnitte", "Sections"))}">${secBtns}</div>`;
     }
@@ -1620,14 +1620,15 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
   if (tonicLabel) tonicLabel.textContent = tr("Grundton", "Tonic");
   if (tonicBtn) {
     tonicBtn.classList.remove("hidden");
-    tonicBtn.setAttribute("aria-label", tr("Grundton abspielen", "Play tonic reference"));
+    tonicBtn.title = tr("Grundton abspielen", "Play tonic reference");
   }
   if (repeatBtn) {
     const showSecBtn = ex.sectionCount > 1;
     repeatBtn.classList.toggle("hidden", !showSecBtn);
     if (showSecBtn) {
-      repeatBtn.textContent = tf("Abschn. {s}", "Sec. {s}", { s: ex.activeSection + 1 });
-      repeatBtn.setAttribute("aria-label", tf("Abschnitt {s} im Satz wiederholen", "Replay section {s}", { s: ex.activeSection + 1 }));
+      const repeatLabel = repeatBtn.querySelector("span");
+      if (repeatLabel) repeatLabel.textContent = tf("Abschn. {s}", "Sec. {s}", { s: ex.activeSection + 1 });
+      repeatBtn.title = tf("Abschnitt {s} im Satz wiederholen", "Replay section {s}", { s: ex.activeSection + 1 });
     }
   }
 
@@ -1729,9 +1730,9 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
       helpBtn.textContent = ex.requiredVoices.includes("upper")
         ? tr("Hilfe: Außen", "Help: Outer")
         : tr("Hilfe: Bass", "Help: Bass");
-      helpBtn.setAttribute("aria-label", ex.requiredVoices.includes("upper")
+      helpBtn.title = ex.requiredVoices.includes("upper")
         ? tr("Hilfe: Außenstimmen allein anhören (ohne Ersttreffer)", "Help: listen to outer voices alone (no first-try credit)")
-        : tr("Hilfe: Bassstimme allein anhören (ohne Ersttreffer)", "Help: listen to bass line alone (no first-try credit)"));
+        : tr("Hilfe: Bassstimme allein anhören (ohne Ersttreffer)", "Help: listen to bass line alone (no first-try credit)");
       helpBtn.addEventListener("click", () => playCadenceDictationHelp(ex));
       modeRow.appendChild(helpBtn);
 
@@ -1790,7 +1791,7 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
           btn.disabled = !opt.key;
           const symSuffix = opt.key ? ` · ${formatCadenceDictationSymbol(opt.key)}` : "";
           btn.innerHTML = `<span>${escapeHtml(opt.short)}</span>${symSuffix ? `<span class="cd-inv-sym" dir="ltr">${escapeHtml(symSuffix)}</span>` : ""}`;
-          btn.setAttribute("aria-label", opt.key ? `${opt.spoken}: ${formatCadenceDictationSymbol(opt.key)}` : opt.spoken);
+          btn.setAttribute("aria-label", nameWithVisibleText(`${opt.short}${symSuffix}`, opt.spoken));
           btn.addEventListener("click", () => {
             if (opt.key) setCadenceDictationSymbol(ex, ex.activePos, opt.key);
           });
@@ -1899,7 +1900,7 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
       helpBtn.className = `cd-soft-btn cd-help-btn${ex.usedHelp ? " is-used" : ""}`;
       helpBtn.dataset.cdHelp = "1";
       helpBtn.textContent = tr("Hilfe: Bass", "Help: Bass");
-      helpBtn.setAttribute("aria-label", tr("Hilfe: Bassstimme allein anhören (ohne Ersttreffer)", "Help: listen to bass line alone (no first-try credit)"));
+      helpBtn.title = tr("Hilfe: Bassstimme allein anhören (ohne Ersttreffer)", "Help: listen to bass line alone (no first-try credit)");
       helpBtn.addEventListener("click", () => playCadenceDictationHelp(ex));
       footer.appendChild(helpBtn);
     }

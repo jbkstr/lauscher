@@ -621,7 +621,7 @@ function buildMelodyStaffSVG(ex) {
     // Gelöste und gesuchte Töne sind einzeln anhörbar – auch per Tastatur (siehe renderMelodyStaffPanel)
     const replayable = !ex.isMelodyEntry && (Boolean(it.slot?.solved) || it.idx === ex.melodyStep);
     const a11y = replayable
-      ? ` role="button" tabindex="0" aria-label="${escapeHtml(tf("Ton {n}", "Note {n}", { n: it.idx + 1 }))}"`
+      ? ` role="button" tabindex="0"${it.view.tone === "current" ? ' aria-current="true"' : ""} aria-label="${escapeHtml(tf("Ton {n}", "Note {n}", { n: it.idx + 1 }))}"`
       : "";
     return `<g id="barCard_${it.idx}" class="melody-staff-note is-${it.view.tone}" data-melody-slot="${it.idx}"${a11y}>
         <rect class="melody-staff-hit" x="${(it.x - 15).toFixed(1)}" y="40" width="30" height="100" fill="transparent"/>
@@ -649,7 +649,7 @@ function buildMelodyStaffSVG(ex) {
   }
   const vbTop = Math.floor(Math.min(inkMinY, 42) - 3);
   const vbBottom = Math.ceil(Math.max(inkMaxY, clefId === "bass" ? 118 : 132) + 4);
-  return `<svg class="notation-staff-svg melody-staff-svg" viewBox="0 ${vbTop} ${width} ${vbBottom - vbTop}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(ex.isMelodyEntry ? melodyEntryDescription(ex) : tr("Melodie im Notensystem", "Melody on the staff"))}">
+  return `<svg class="notation-staff-svg melody-staff-svg" viewBox="0 ${vbTop} ${width} ${vbBottom - vbTop}" xmlns="http://www.w3.org/2000/svg" role="${ex.isMelodyEntry ? "img" : "group"}" aria-label="${escapeHtml(ex.isMelodyEntry ? melodyEntryDescription(ex) : tr("Melodie im Notensystem", "Melody on the staff"))}">
     ${staffLines}
     ${getNotationClefGlyphSVG(clefId, startX + 8, 1, 1)}
     ${sigHtml ? `<g class="notation-keysig-layer">${sigHtml}</g>` : ""}
@@ -2432,7 +2432,6 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
       btn.className = "degree-btn";
       if (hasIntervalHelp) btn.classList.add("has-interval-help");
       btn.dataset.choice = choiceKey;
-      if (ex.isIntervalReading) btn.setAttribute("aria-label", item.label);
 
       const distInfo = hasIntervalHelp
         ? formatIntervalTileDistance(item.semitones, ex.type, intervalHelpMode, useIntervalSimpleHeadline)
@@ -2466,6 +2465,10 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
         btn.appendChild(step);
       }
       btn.appendChild(l);
+      if (ex.isIntervalReading) {
+        btn.setAttribute("aria-label", nameWithVisibleText(`${sym.textContent} ${l.textContent}`, item.label));
+        btn.dataset.a11yAnswer = item.label; // „Richtig: …“ nennt nur den vollen Namen
+      }
       if (distInfo) {
         const sub = document.createElement("span");
         sub.className = "degree-distance-sub";
@@ -2612,7 +2615,7 @@ function renderChordComboChoiceGrid(ex, btnGrid) {
         btn.dataset.comboPart = part;
         btn.dataset.comboKey = key;
         btn.setAttribute("aria-pressed", "false");
-        btn.setAttribute("aria-label", item.label || item.short || key);
+        btn.setAttribute("aria-label", nameWithVisibleText(`${item.symbol || key} ${item.short || key}`, item.label));
         const sym = document.createElement("div");
         sym.className = "degree-roman";
         sym.setAttribute("dir", "ltr");
@@ -3152,6 +3155,8 @@ function getWrongChoicePairLabelParts(def, fallbackKey = "?") {
   return { sym: sym || name || fallbackKey, name: "" };
 }
 
+const FEEDBACK_PAIR_LONG_WORD_CHARS = 13;
+
 function renderWrongChoicePairLabel(el, def, fallbackKey = "?") {
   const { sym, name } = getWrongChoicePairLabelParts(def, fallbackKey);
   const symEl = document.createElement("span");
@@ -3165,6 +3170,9 @@ function renderWrongChoicePairLabel(el, def, fallbackKey = "?") {
     nameEl.textContent = ` · ${name}`;
     el.appendChild(nameEl);
   }
+  // Auf schmalen Handys bräche ein Wort wie „Міксолідійський“ sonst mitten im Wort um
+  const longestWord = Math.max(...`${sym} ${name}`.split(/[\s-]+/).map(word => word.length));
+  el.classList.toggle("has-long-word", longestWord >= FEEDBACK_PAIR_LONG_WORD_CHARS);
 }
 
 /** Aktualisiert Hörpaar, Hinweiszeile, Werkzeug-Button, Sichtbarkeit und Fit-Layout der Fehler-Karte. */

@@ -748,6 +748,18 @@ registerColocatedStatic({
     tr: "Ana sayfaya yönlendiriliyorsun…",
     ar: "جارٍ نقلك إلى الشاشة الرئيسية…"
   },
+  "nav.skipToContent": {
+    de: "Zum Inhalt",
+    en: "Skip to content",
+    fr: "Aller au contenu",
+    es: "Ir al contenido",
+    it: "Vai al contenuto",
+    pl: "Przejdź do treści",
+    uk: "Перейти до вмісту",
+    ur: "مواد پر جائیں",
+    tr: "İçeriğe geç",
+    ar: "الانتقال إلى المحتوى"
+  },
   "nav.backTitle": {
     de: "Zurück",
     en: "Back",
@@ -5188,18 +5200,6 @@ registerColocatedStatic({
     tr: "Doğru nota sesinin çalınmasını aç/kapat (Kapalı = sessizce sonraki notaya geç)",
     ar: "تبديل تشغيل صوت النغمة الصحيحة (إيقاف = الانتقال بصمت للنغمة التالية)"
   },
-  "ex.answerSoundAria": {
-    de: "Notenton bei richtiger Antwort ein-/ausschalten",
-    en: "Toggle correct note sound",
-    fr: "Activer ou couper le son de la note",
-    es: "Activar o silenciar el sonido de la nota",
-    it: "Attiva o disattiva il suono della nota corretta",
-    pl: "Dźwięk poprawnej nuty",
-    uk: "Звук правильної ноти",
-    ur: "صحیح جواب پر نوٹ آواز تبدیل کریں",
-    tr: "Doğru nota sesini aç/kapat",
-    ar: "تبديل صوت النغمة الصحيحة"
-  },
   "ex.listenOnly": {
     de: "Nur Hören",
     en: "Listen Only",
@@ -6232,6 +6232,30 @@ registerColocatedStatic({
     tr: "Aralıklar, kadanslar ve modlar kısa bir süre daha tınlar, nota okurken de notanın sesi duyulur.",
     ar: "يستمر رنين المسافات والقفلات والأنماط لحظة قصيرة، وعند قراءة النوتة تُسمع النغمة."
   },
+  "settings.keyShortcuts": {
+    de: "Tastenkürzel",
+    en: "Keyboard shortcuts",
+    fr: "Raccourcis clavier",
+    es: "Atajos de teclado",
+    it: "Scorciatoie da tastiera",
+    pl: "Skróty klawiszowe",
+    uk: "Клавіатурні скорочення",
+    ur: "کی بورڈ شارٹ کٹس",
+    tr: "Klavye kısayolları",
+    ar: "اختصارات لوحة المفاتيح"
+  },
+  "settings.keyShortcutsHint": {
+    de: "Einzelne Buchstaben und Ziffern spielen Töne oder wählen Antworten.",
+    en: "Single letters and digits play notes or pick answers.",
+    fr: "Une lettre ou un chiffre seul joue une note ou choisit une réponse.",
+    es: "Las letras y los números sueltos tocan notas o eligen respuestas.",
+    it: "Singole lettere e cifre suonano note o scelgono risposte.",
+    pl: "Pojedyncze litery i cyfry grają dźwięki lub wybierają odpowiedzi.",
+    uk: "Окремі літери й цифри грають ноти або вибирають відповіді.",
+    ur: "اکیلے حروف اور ہندسے سُر بجاتے یا جواب چنتے ہیں۔",
+    tr: "Tek harfler ve rakamlar nota çalar veya yanıt seçer.",
+    ar: "تعزف الحروف والأرقام المفردة نغمات أو تختار الإجابات."
+  },
   "settings.exerciseHaptics": {
     de: "Vibration beim Üben",
     en: "Vibration during practice",
@@ -7072,6 +7096,18 @@ registerColocatedStatic({
     tr: "Sistem renk seçicisini aç",
     ar: "فتح منتقي ألوان النظام"
   },
+  "space.svPadLabel": {
+    de: "Sättigung und Helligkeit",
+    en: "Saturation and brightness",
+    fr: "Saturation et luminosité",
+    es: "Saturación y brillo",
+    it: "Saturazione e luminosità",
+    pl: "Nasycenie i jasność",
+    uk: "Насиченість і яскравість",
+    ur: "سیرابی اور چمک",
+    tr: "Doygunluk ve parlaklık",
+    ar: "التشبع والسطوع"
+  },
   "space.hueLabel": {
     de: "Farbton",
     en: "Hue",
@@ -7275,18 +7311,6 @@ registerColocatedStatic({
     ur: "لائیو رفتار جاننے کے لیے ٹیپ کریں (Tap Tempo)",
     tr: "Canlı tempo için dokun (Tap Tempo)",
     ar: "انقر لتحديد السرعة مباشرة (Tap Tempo)"
-  },
-  "metro.tapAria": {
-    de: "Tap-Tempo",
-    en: "Tap Tempo",
-    fr: "Tap Tempo",
-    es: "Tap tempo",
-    it: "Tap Tempo",
-    pl: "Tap Tempo",
-    uk: "Tap-темп",
-    ur: "ٹیپ ٹیمپو",
-    tr: "Tap Tempo",
-    ar: "نقر السرعة"
   },
   "metro.tapLabel": {
     de: "TAP",
@@ -8249,16 +8273,16 @@ registerColocatedStatic({
     ar: "مشاهدة مثال توضيحي سريع"
   },
   "ex.demoBtnAria": {
-    de: "Übung einmal vormachen",
-    en: "Demonstrate exercise once",
-    fr: "Montrer un exemple",
-    es: "Mostrar un ejemplo",
-    it: "Mostra un esempio dell’esercizio",
-    pl: "Pokaż przykład ćwiczenia",
-    uk: "Показати приклад вправи",
-    ur: "مشق کی ایک مثال دکھائیں",
-    tr: "Alıştırmayı bir kez göster",
-    ar: "عرض مثال توضيحي للتمرين مرة واحدة"
+    de: "Demo: Übung einmal vormachen",
+    en: "Demo: Demonstrate exercise once",
+    fr: "Démo : Montrer un exemple",
+    es: "Demo: Mostrar un ejemplo",
+    it: "Demo: Mostra un esempio dell’esercizio",
+    pl: "Demo: Pokaż przykład ćwiczenia",
+    uk: "Демо: Показати приклад вправи",
+    ur: "ڈیمو: مشق کی ایک مثال دکھائیں",
+    tr: "Demo: Alıştırmayı bir kez göster",
+    ar: "عرض توضيحي: عرض مثال توضيحي للتمرين مرة واحدة"
   },
   "settings.tutorialsHeading": {
     de: "Übungs-Tutorials (Vormachen)",

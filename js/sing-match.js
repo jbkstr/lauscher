@@ -1687,7 +1687,7 @@ function renderSingMatchVoicePopover() {
     <div class="popover-pills-row">
       ${SING_MATCH_VOICE_ORDER.map(id => {
         const v = getSingMatchVoiceLabel(id);
-        return `<button type="button" class="popover-pill-btn${cur === id ? " active" : ""}" data-sing-voice="${id}">${escapeHtml(v.label)} <span class="sing-voice-sub">${escapeHtml(v.sub)}</span></button>`;
+        return `<button type="button" class="popover-pill-btn${cur === id ? " active" : ""}" aria-pressed="${cur === id}" data-sing-voice="${id}">${escapeHtml(v.label)} <span class="sing-voice-sub">${escapeHtml(v.sub)}</span></button>`;
       }).join("")}
     </div>
     <span class="sing-voice-hint">${escapeHtml(tr("Die Aufgaben liegen dann bequem in deiner Lage. Oktaven zählen gleich.", "Tasks then sit comfortably in your range. Octaves count the same."))}</span>
