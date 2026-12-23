@@ -1114,7 +1114,7 @@ function toggleMelodyDictationTie(ex) {
   if (!ex || !ex.isMelodyDictation || ex.entryResult) return false;
   const { index, event: selected } = getMelodyDictSelectedEvent(ex);
   if (!selected || selected.kind !== "note") {
-    ex.inputNotice = tr("Wähle zuerst eine Note für den Haltebogen.", "Select a note for the tie first.");
+    ex.inputNotice = tr("Wähle zuerst eine Note.", "Select a note first.");
     if (state.currentExercise === ex) {
       renderMelodyDictationStage(ex);
       announceForScreenReader(ex.inputNotice);

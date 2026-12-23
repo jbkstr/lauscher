@@ -1408,7 +1408,7 @@ function toggleJazzPhraseTie(ex) {
   if (!ex || ex.level < 3 || ex.entryResult) return false;
   const { index, event: selected } = getJazzPhraseSelectedEvent(ex);
   if (!selected || selected.kind !== "note") {
-    ex.inputNotice = tr("Wähle zuerst eine Note für den Haltebogen.", "Select a note for the tie first.");
+    ex.inputNotice = tr("Wähle zuerst eine Note.", "Select a note first.");
     if (state.currentExercise === ex) {
       renderJazzPhraseStage(ex);
       announceForScreenReader(ex.inputNotice);

@@ -597,7 +597,7 @@ function toggleRhythmEntryTie(ex) {
   const bar = ex.draftBars[ex.activeBar];
   const selected = bar?.[getRhythmEntrySelectedIndex(ex)];
   if (!selected || selected.kind !== "note") {
-    ex.inputNotice = tr("Wähle zuerst eine Note für den Haltebogen.", "Select a note for the tie first.");
+    ex.inputNotice = tr("Wähle zuerst eine Note.", "Select a note first.");
     if (state.currentExercise === ex) {
       renderRhythmEntryStage(ex);
       announceForScreenReader(ex.inputNotice);
