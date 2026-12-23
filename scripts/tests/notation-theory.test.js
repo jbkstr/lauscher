@@ -103,7 +103,8 @@ module.exports = t => {
     };
     for (const level of [1, 2, 3]) {
       const pool = sb.getNotationTheoryPool(modes[3], level);
-      assert.equal(pool.length, [4, 4, 13][level - 1]);
+      assert.equal(pool.length, [3, 4, 13][level - 1]);
+      assert.equal(pool.includes("2/2"), level === 3, "2/2 erst neben den anderen halben Schlägen");
       for (const key of pool) {
         const [n, d] = key.split("/").map(Number);
         for (let variant = 0; variant < 4; variant++) {
@@ -120,6 +121,34 @@ module.exports = t => {
         }
       }
     }
+  });
+
+  t.test("Taktarten: Hinweis je Stufe, Auflösung nennt Klammern und Notenwert, Fehler verrät die Lösung nicht", ctx => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    const expected = {
+      "2/4": "2 Klammern, jede so lang wie eine Viertelnote.", "3/4": "3 Klammern, jede so lang wie eine Viertelnote.",
+      "4/4": "4 Klammern, jede so lang wie eine Viertelnote.", "5/4": "5 Klammern, jede so lang wie eine Viertelnote.",
+      "2/2": "2 Klammern, jede so lang wie eine halbe Note.", "3/2": "3 Klammern, jede so lang wie eine halbe Note.",
+      "4/2": "4 Klammern, jede so lang wie eine halbe Note.", "3/8": "1 Klammer mit 3 Achteln.",
+      "6/8": "2 Klammern mit je 3 Achteln = 6 Achtel.", "9/8": "3 Klammern mit je 3 Achteln = 9 Achtel.",
+      "12/8": "4 Klammern mit je 3 Achteln = 12 Achtel.", "6/4": "2 Klammern mit je 3 Vierteln = 6 Viertel.",
+      "7/8": "Klammern mit 2+2+3 Achteln = 7 Achtel."
+    };
+    for (const key of sb.getNotationTheoryPool(modes[3], 3)) assert.equal(sb.notationMeterExplanation(key), expected[key]);
+    assert.equal(new Set([null, 1, 2, 3].map(level => sb.notationTheoryHint(modes[3], level))).size, 4);
+
+    state.settings.mode = modes[3];
+    state.settings.notationDifficulty = 3;
+    state.currentView = "exercise";
+    const ex = sb.generateNotationTheoryExercise(modes[3]);
+    state.currentExercise = ex;
+    const wrong = ex.choices.find(key => key !== ex.reviewKey);
+    sb.handleAnswer(wrong, null);
+    const text = () => dom.el("stageFunctionText").textContent;
+    assert.equal(text(), `${wrong} wäre: ${expected[wrong]}`);
+    sb.handleAnswer(ex.reviewKey, null);
+    assert.equal(text(), expected[ex.reviewKey]);
   });
 
   t.test("B7: Stufenschlüssel, Mix, Hausaufgabe, QR, Entdecker und unveränderte Prüfungen und Pfadwahl ab B10", ctx => {

@@ -519,16 +519,6 @@ registerColocatedPhrases({
     ur: "نصف سُر کہاں ہیں؟",
     ar: "أين تقع أنصاف الأبعاد؟"
   },
-  "Jede Klammer zeigt einen Schlag. Zähle die Notenwerte und Pausen.": {
-    fr: "Chaque crochet indique un temps. Additionne les durées des notes et des silences.",
-    es: "Cada corchete marca un pulso. Suma las duraciones de las notas y los silencios.",
-    it: "Ogni parentesi indica un battito. Somma i valori delle note e delle pause.",
-    pl: "Każdy nawias oznacza jedno uderzenie. Zsumuj wartości nut i pauz.",
-    tr: "Her ayraç bir vuruşu gösterir. Nota ve sus sürelerini topla.",
-    uk: "Кожна дужка позначає одну долю. Додай тривалості нот і пауз.",
-    ur: "ہر قوس ایک ضرب دکھاتی ہے۔ سُروں اور وقفوں کی مدت جمع کریں۔",
-    ar: "يشير كل قوس إلى نبضة واحدة. اجمع مدد النغمات والسكتات."
-  },
   "Welche Molltonart?": {
     fr: "Quelle tonalité mineure ?",
     es: "¿Qué tonalidad menor?",

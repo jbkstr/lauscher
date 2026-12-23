@@ -82,7 +82,10 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     const intervalRevealDesc = !hintRevealDesc && (typeof formatIntervalRevealDescription === "function")
       ? formatIntervalRevealDescription(ex)
       : "";
-    const revealText = hintRevealDesc || intervalRevealDesc || ex.targetItem.label;
+    const isMeterReading = ex.type === "notation-meter";
+    const revealText = isMeterReading
+      ? notationMeterExplanation(ex.targetItem.key)
+      : hintRevealDesc || intervalRevealDesc || ex.targetItem.label;
     const successEcho = isListenOnly ? null : prepareSuccessEcho(ex, streakRes.count);
     // Heimat-Tonart der klingenden Antwort nur, wo sonst bloß der Name stünde (die Abstandshilfe hat ihren eigenen Text)
     document.getElementById("stageFunctionText").textContent = (revealText === ex.targetItem.label && successEcho?.caption) || revealText;
@@ -144,7 +147,9 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     };
 
     const isProdReveal = ex.type === "prod-eq-noise" || ex.type === "prod-tone";
-    const listenOnlyPostRevealMs = isProdReveal ? LISTEN_ONLY_PROD_POST_REVEAL_MS : LISTEN_ONLY_POST_REVEAL_MS;
+    const listenOnlyPostRevealMs = isMeterReading
+      ? NOTATION_METER_REVEAL_MS
+      : isProdReveal ? LISTEN_ONLY_PROD_POST_REVEAL_MS : LISTEN_ONLY_POST_REVEAL_MS;
 
     const scheduleSimpleRevealAdvance = (delayPlaybackId, delayMs = 1050) => {
       if (isListenOnly) {
@@ -232,7 +237,7 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     } else if (isListenOnly) {
       scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
     } else {
-      scheduleSimpleRevealAdvance(audioEngine.playbackId, showedIntervalVisual ? 1850 : answerDelayMs);
+      scheduleSimpleRevealAdvance(audioEngine.playbackId, isMeterReading ? NOTATION_METER_REVEAL_MS : showedIntervalVisual ? 1850 : answerDelayMs);
     }
 
   } else {
@@ -256,6 +261,8 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     const isModesWrong = ex.type.startsWith("modes-");
     document.getElementById("stageFunctionText").textContent = comboWrongRes
       ? getChordComboWrongStageText(comboWrongRes)
+      : ex.type === "notation-meter"
+      ? notationMeterWrongText(selectedKey)
       : isRhythmWrong
       ? tr("Hör dir beide Rhythmen direkt nacheinander an:", "Hear both rhythms back-to-back:")
       : (isProdWrong
