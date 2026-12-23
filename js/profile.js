@@ -3887,6 +3887,7 @@ function performFullAppReset() {
   // Gerätespezifische Einstellungen (MIDI, Tap-Latenz, Vibration, lokale Erinnerungen) und laufende Prüfung beim Reset leeren
   if (typeof clearActiveExamSession === "function") clearActiveExamSession();
   setExerciseHaptics(false);
+  resetClosingMusicHistory();
   if (typeof resetMidiForAppReset === "function") resetMidiForAppReset();
   if (typeof saveTapLatencyExtraMs === "function") saveTapLatencyExtraMs(null);
   if (typeof resetLocalRemindersForAppReset === "function") resetLocalRemindersForAppReset();

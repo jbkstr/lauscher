@@ -1723,6 +1723,16 @@ html.is-pinch-zoomed .view-container {
   display: none;
 }
 
+/* Während der Schlussmusik (js/closing-music.js) führt ein Tipp an beliebiger Stelle weiter */
+.daily-round-dialog.is-closing-pane {
+  cursor: pointer;
+}
+.daily-round-dialog.is-closing-pane .daily-round-mascot,
+.daily-round-dialog.is-closing-pane .daily-round-mascot svg {
+  width: 132px;
+  height: 132px;
+}
+
 .daily-round-plan {
   list-style: none;
   margin: 0;

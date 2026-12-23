@@ -750,8 +750,14 @@ function closeSettingsSubView() {
 }
 
 function setModalVisibility(modalName) {
+  // Schließen während der Schlussmusik (Escape, „Zurück“) führt zum Rückblick
+  if (!modalName && isClosingMusicActive()) {
+    skipClosingMusic({ guard: false });
+    return;
+  }
   if (modalName !== "hearingComparison") discardHearingComparison();
   if (modalName !== "dailyRound" && typeof stopMusicalEncore === "function") stopMusicalEncore();
+  if (modalName !== "dailyRound") cancelRoundClosing();
   document.getElementById("mixerBackdrop")?.classList.toggle("modal-hidden", modalName !== "mixer");
   document.getElementById("settingsBackdrop")?.classList.toggle("modal-hidden", modalName !== "settings");
   document.getElementById("aboutBackdrop")?.classList.toggle("modal-hidden", modalName !== "about");
@@ -1019,6 +1025,7 @@ function replaceAppHistory(modalName = getOpenModalName()) {
 
 function applyHistorySnapshot(snapshot) {
   if (!snapshot || typeof snapshot.idx !== "number") return;
+  const leadsToRoundSummary = isClosingMusicActive();
   appHistoryState.isApplying = true;
   try {
     appHistoryState.idx = snapshot.idx;
@@ -1117,6 +1124,8 @@ function applyHistorySnapshot(snapshot) {
   } finally {
     appHistoryState.isApplying = false;
   }
+  // „Zurück“ während der Schlussmusik öffnet den Rückblick. Das nächste schließt ihn, statt die App zu verlassen
+  if (leadsToRoundSummary && getOpenModalName() === "dailyRound") pushAppHistory(null);
 }
 
 function closeActiveModal() {
@@ -1337,6 +1346,7 @@ function initCapacitorNativeBridge() {
 function stopAllAudioSessionsForBackground() {
   interruptHearingComparison();
   if (typeof stopMusicalEncore === "function") stopMusicalEncore();
+  stopClosingMusic()?.();
   cancelExerciseHaptics();
   stopPlayback();
   audioEngine?.stopOnboardingWelcomeMelody?.();

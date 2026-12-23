@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.59.0-beta-b78-c8629e95c23a";
+const CACHE_NAME = "lauscher-0.59.0-beta-b78-8a99d77ac904";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -114,6 +114,9 @@ const PRECACHE_URLS = [
   "./js/hearing-comparison.js",
   "./js/practice-insights.js",
   "./js/musical-encore.js",
+  "./js/closing-music-score.js",
+  "./js/closing-music-performance.js",
+  "./js/closing-music.js",
   "./js/daily-round.js",
   "./js/practice-mix.js",
   "./js/learning-paths.js",

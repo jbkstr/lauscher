@@ -417,6 +417,13 @@
       w.openDailyRoundStart();
     });
 
+    [["closing", {}], ["mix-closing", { kind: "mix", mixTitle: w.tr("Mein Mix", "My Mix") }]].forEach(([id, extra]) =>
+      modal(`daily-round:${id}`, "modals", "dailyRoundBackdrop", () => {
+        w.openDailyRoundSummary({ completed: true, done: 12, firstTry: 8, notes: [], ...extra });
+        w.renderDailyRoundMascot("listening");
+        w.renderClosingMusic(w.getClosingMusicSoundName("chord-arp-up", "min"));
+        w.showDailyRoundPane("closing");
+      }));
     modal("daily-round:summary", "modals", "dailyRoundBackdrop", () => {
       w.openDailyRoundSummary({ completed: true, done: 12, firstTry: 8, hasEncore: true,
         notes: [w.tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: w.getLocalizedChordDef("min").label })] });

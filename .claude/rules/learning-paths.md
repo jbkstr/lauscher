@@ -1,6 +1,7 @@
 ---
 paths:
   - "js/daily-round.js"
+  - "js/closing-music*.js"
   - "js/learning-paths.js"
   - "scripts/tests/learning-paths.test.js"
 ---
@@ -16,7 +17,17 @@ Zur Registry siehe [Übungsmodi](exercise-modes.md).
 - Hooks: `generateExercise` (`beforeDailyRoundExercise`/`afterDailyRoundExerciseGenerated`), `recordExerciseStreakSuccess` (`noteDailyRoundSolved`), Überspringen (`noteDailyRoundSkipped`), `playSequence` (`shouldBlockDailyRoundPlayback`) und `switchView` (`endDailyRound`).
 - `DAILY_ROUND_MODE_LEVELS` kommt aus `dailyRoundLevels` der Registry; im Entdecker-Modus filtert die Tagesrunde Modi & Stufen über `isModeAllowedInExplorerMix` / `getExplorerAllowedLevelsForMix`.
 - Übe-Mixe (js/practice-mix.js, Runner `state.practiceMix`) funktionieren ähnlich: Aufgaben-Zähler bzw. Minuten-Timer je Schritt, Einstellungs-Wiederherstellung, Abschluss-Rückblick.
+- Rundenende von Runde und Mix: `finishRoundWithMusic(r, summary)` spielt die Schlussmusik im Rundenfenster (`#closingMusicPane`) und öffnet danach `openDailyRoundSummary`. Ab der letzten Aufgabe (`beginRoundEnd`) sammelt `collectRoundEndMilestones` neue Meilensteine und Bonus-Themes für den Rückblick, statt sie als Hinweis zu zeigen.
 - Neu sichere und aufgefrischte Stufen stehen im Rückblick von Runde und Mix vollzählig oben (`levelChanges`, gesammelt von `noteLevelChange`), die übrigen Hinweise füllen in der Runde nur bis zwei Zeilen auf. Während der Runde sagt die Bühne dazu nichts, siehe [Momente auf der Bühne](exercise-modes.md#momente-auf-der-bühne-jsstage-momentsjs).
+
+## Schlussmusik (js/closing-music*.js)
+
+- Sechs Phrasen mit je drei Begleitungen, vom Nutzer nach zwei Hörproben gewählt: Noten in `closing-music-score.js`, Vortrag in `closing-music-performance.js`, Auswahl und Ablauf in `closing-music.js`, Klang in `audioEngine.playClosingMusic`. Noten, Stärke (`strength`) und Mischung nur nach neuer Hörprobe ändern. Der Vortrag ist nötig: Im genauen Raster klangen dieselben Noten „robotisch“.
+- Schlussakkord nach 5–6 s, nach spätestens 8 s Stille. Nach dem Schlussakkord wird es nie dichter, alles verklingt gemeinsam.
+- Auswahl nach den geübten Kategorien (`CLOSING_MUSIC_TOPICS`), Dur und Moll beginnen möglichst mit einem Klang der Runde. Nie dieselbe Phrase zweimal hintereinander, sonst die am längsten nicht gespielte Fassung (`lauschebaer_closing_music_v1`, nur auf dem Gerät).
+- Instrumente sind fest und vom Mixer unabhängig. `prepareClosingMusic` lädt sie kurz vor Schluss, fehlen sie trotzdem, spielt eine andere geladene Fassung oder es bleibt still.
+- Gleiche Bedingungen wie die klingende Antwort (`playCorrectAnswerAudio`, nicht stumm). Ohne Musik erscheint der Rückblick sofort. Tipp, ✕, Escape, „Zurück“ und Hintergrund führen gleich zum Rückblick. Schalter `CLOSING_MUSIC_ENABLED`.
+- Neue oder geänderte Fassung: Lautheit messen und `CLOSING_MUSIC_GAIN_DB` auf rund −26,5 LUFS (Klang-Standardeinstellungen) abgleichen.
 
 ## Lernpfade (js/learning-paths.js)
 

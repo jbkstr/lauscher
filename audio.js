@@ -942,6 +942,18 @@ class EarLabNativeSynth {
   }
 }
 
+/** Spuren der Schlussmusik (playClosingMusic): Pegel, Panorama, Hallanteil, Stereobreite. shelfHz = ab hier formt der Anschlag die Farbe */
+const CLOSING_MUSIC_TRACKS = Object.freeze({
+  // Klavier und Streicher springen in den Aufnahmen je Ton im Stereobild, deshalb schmaler
+  piano:   { gain: 0.86, pan: 0,     reverb: 0.16, width: 0.18, filterHz: 7200, shelfHz: 1800 },
+  strings: { gain: 0.62, pan: 0.06,  reverb: 0.34, width: 0.35, shelfHz: 1700 },
+  guitar:  { gain: 1.08, pan: -0.14, reverb: 0.22, width: 1, shelfHz: 1500 },
+  bass:    { gain: 0.62, pan: 0,     reverb: 0.04, width: 1, shelfHz: 700 },
+  voice:   { gain: 0.60, pan: 0.05,  reverb: 0.40, width: 1, shelfHz: 1700 },
+  perc:    { gain: 0.90, pan: 0.10,  reverb: 0.12, width: 1, shelfHz: 2500 }
+});
+const CLOSING_MUSIC_PERC_LEVELS = Object.freeze({ kick: 0.92, hat: 0.78, clave: 0.84, shaker: 0.75 });
+
 /**
  * Lauscher-Willkommensmelodie für die letzte Onboarding-Seite (nur Klavier, F-Dur).
  * Motiv: Warmes, neugierig-fröhliches pentatonisches Aufblühen (C4–F4–G4–A4 | G4–A4–C5–D5–C5 | G4–A4–C5–F5)
@@ -4673,7 +4685,11 @@ class AudioEngine {
     this.syncReverbReturnState();
   }
 
-  createSoundstageTrackBus(pan = 0, gainVal = 0.85, reverbSendVal = 0.12) {
+  /**
+   * Eigene Spur mit Panorama, Pegel und Hallanteil. width = Anteil der Stereobreite, der von der Aufnahme bleibt
+   * (Standard 0 = mono, 1 = unverändert), filterHz dämpft die Höhen, maxGain ist die Obergrenze des Pegels.
+   */
+  createSoundstageTrackBus(pan = 0, gainVal = 0.85, reverbSendVal = 0.12, { width = 0, filterHz = 0, maxGain = 1.3 } = {}) {
     const rawCtx = this.rawCtx;
     if (!rawCtx || !this.masterGain) return null;
 
@@ -4681,8 +4697,9 @@ class AudioEngine {
     const monoInput = rawCtx.createGain();
     monoInput.gain.value = 1.0;
     try {
-      monoInput.channelCount = 1;
-      monoInput.channelCountMode = "explicit";
+      monoInput.channelCount = width > 0 ? 2 : 1;
+      // Unverändert heißt auch: Monoaufnahmen bleiben mono, sonst legt der Panner sie 3 dB lauter an
+      monoInput.channelCountMode = width === 1 ? "max" : "explicit";
       monoInput.channelInterpretation = "speakers";
     } catch (_) {}
 
@@ -4694,13 +4711,35 @@ class AudioEngine {
     }
 
     const outGain = rawCtx.createGain();
-    outGain.gain.value = Math.max(0.01, Math.min(1.3, Number(gainVal) || 0.8));
+    outGain.gain.value = Math.max(0.01, Math.min(maxGain, Number(gainVal) || 0.8));
 
+    let source = monoInput;
+    if (filterHz > 0) {
+      const filter = rawCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = filterHz;
+      filter.Q.value = 0.7;
+      source.connect(filter);
+      source = filter;
+    }
+    if (width > 0 && width < 1) {
+      // Seitenanteil verringern: Jede Seite bekommt einen Teil der anderen dazu
+      const splitter = rawCtx.createChannelSplitter(2);
+      const merger = rawCtx.createChannelMerger(2);
+      source.connect(splitter);
+      [[0, 0], [1, 1], [0, 1], [1, 0]].forEach(([from, to]) => {
+        const share = rawCtx.createGain();
+        share.gain.value = (from === to ? 1 + width : 1 - width) / 2;
+        splitter.connect(share, from);
+        share.connect(merger, 0, to);
+      });
+      source = merger;
+    }
     if (panner) {
-      monoInput.connect(panner);
+      source.connect(panner);
       panner.connect(outGain);
     } else {
-      monoInput.connect(outGain);
+      source.connect(outGain);
     }
     outGain.connect(this.masterGain);
 
@@ -4824,6 +4863,72 @@ class AudioEngine {
       }, totalMs);
     }
     return totalMs;
+  }
+
+  /** Lädt, was die Schlussmusik braucht: die Instrumente und die leisen Klavieraufnahmen. */
+  prefetchClosingMusic(stems) {
+    this.prefetchSoundstageStems(stems);
+    if (stems.includes("piano")) this.piano?.velocityLayerStore?.pick(0.3);
+  }
+
+  isClosingMusicReady(stems) {
+    return stems.every(stem => stem === "perc" ? this.percUsingSamples : this.sampledStems[stem] === true);
+  }
+
+  /**
+   * Spielt die Schlussmusik (Töne aus js/closing-music-performance.js) mit festen Instrumenten auf eigenen Spuren, ohne den
+   * persönlichen Mixer zu verändern. Alle Töne sind sofort geplant, deshalb stockt auch bei einem Ansichtswechsel nichts;
+   * stopPlayback() nimmt sie zurück. gain = Pegel im Ganzen, mix = Pegel einzelner Spuren. Liefert den Vorlauf in Sekunden.
+   */
+  playClosingMusic(notes, { gain = 1, mix = {} } = {}) {
+    if (!this.isInitialized || !this.rawCtx || !notes?.length) return null;
+    const rawCtx = this.rawCtx;
+    if ((rawCtx.state === "suspended" || rawCtx.state === "interrupted") && typeof rawCtx.resume === "function") {
+      try { Promise.resolve(rawCtx.resume()).catch(() => {}); } catch (_) {}
+    }
+    const buses = {};
+    for (const inst of new Set(notes.map(note => note.inst))) {
+      const track = CLOSING_MUSIC_TRACKS[inst];
+      const bus = this.createSoundstageTrackBus(track.pan, track.gain * (mix[inst] ?? 1) * gain, track.reverb, { ...track, maxGain: 6 });
+      if (!bus) return null;
+      buses[inst] = bus;
+    }
+    const hasSoftLayer = Boolean(this.piano?.velocityLayerStore?.samples?.p);
+    const leadSec = Math.max(0.1, this.getScheduleLookaheadSec());
+    const startAt = this.getAudioTime() + leadSec;
+    let endSec = 0;
+    notes.forEach(note => {
+      const at = startAt + note.at;
+      const usesFallback = note.shelfWithoutLayer !== undefined && !hasSoftLayer;
+      // Der Anschlag formt die Klangfarbe
+      const tone = rawCtx.createBiquadFilter();
+      tone.type = "highshelf";
+      tone.frequency.value = CLOSING_MUSIC_TRACKS[note.inst].shelfHz;
+      tone.gain.value = usesFallback ? note.shelfWithoutLayer : note.shelf;
+      let out = tone;
+      if (note.swell) {
+        // Bogen und Stimme schwellen innerhalb des Tons
+        out = rawCtx.createGain();
+        note.swell.forEach(([sec, value], i) => {
+          if (i) out.gain.linearRampToValueAtTime(value, at + sec);
+          else out.gain.setValueAtTime(value, at + sec);
+        });
+        tone.connect(out);
+      }
+      out.connect(buses[note.inst].monoInput);
+      if (note.inst === "perc") {
+        const level = note.vel * CLOSING_MUSIC_PERC_LEVELS[note.kind];
+        this.playPercussionSample(this.percSamples[note.kind], at, level, note.rate, tone, "playback");
+        return;
+      }
+      this[note.inst].triggerAttackRelease([note.midi], note.dur, at, note.vel, {
+        outputNode: tone, humanize: false, attackSec: note.attackSec, releaseSec: note.releaseSec,
+        dynamic: note.inst === "piano" ? (usesFallback ? 0.6 : note.dynamic) : undefined
+      });
+      endSec = Math.max(endSec, note.at + note.dur + note.releaseSec);
+    });
+    this.registerTimer(() => Object.values(buses).forEach(bus => this.stopSoundstageBusEntry(bus)), (leadSec + endSec + 0.4) * 1000);
+    return leadSec;
   }
 
   /**
