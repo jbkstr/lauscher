@@ -10399,70 +10399,206 @@ registerColocatedStatic({
   },
   "welcome.statsTitle": {
     de: "Deine Übungsstatistik",
-    en: "Your practice statistics"
+    en: "Your practice statistics",
+    fr: "Vos statistiques de pratique",
+    es: "Tus estadísticas de práctica",
+    it: "Le tue statistiche di pratica",
+    pl: "Twoje statystyki ćwiczeń",
+    uk: "Твоя статистика занять",
+    ur: "آپ کی مشق کے اعداد و شمار",
+    tr: "Çalışma istatistiklerin",
+    ar: "إحصاءات تمرّنك"
   },
   "welcome.statsSub": {
     de: "Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.",
-    en: "Would you like to see on which days and for how long you practised? Lauscher can save your practice statistics on this device for that."
+    en: "Would you like to see on which days and for how long you practised? Lauscher can save your practice statistics on this device for that.",
+    fr: "Souhaitez-vous voir quels jours et combien de temps vous avez pratiqué ? Pour cela, Lauscher peut enregistrer vos statistiques de pratique sur cet appareil.",
+    es: "¿Quieres ver qué días y cuánto tiempo has practicado? Para ello, Lauscher puede guardar tus estadísticas de práctica en este dispositivo.",
+    it: "Vuoi vedere in quali giorni e per quanto tempo hai fatto pratica? Per questo Lauscher può salvare le tue statistiche di pratica su questo dispositivo.",
+    pl: "Chcesz widzieć, w które dni i jak długo trwały Twoje ćwiczenia? Lauscher może w tym celu zapisywać Twoje statystyki ćwiczeń na tym urządzeniu.",
+    uk: "Хочеш бачити, у які дні та як довго тривали твої заняття? Для цього Lauscher може зберігати твою статистику занять на цьому пристрої.",
+    ur: "کیا آپ دیکھنا چاہتے ہیں کہ آپ نے کن دنوں میں اور کتنی دیر مشق کی؟ اس کے لیے Lauscher آپ کی مشق کے اعداد و شمار اس ڈیوائس پر محفوظ کر سکتا ہے۔",
+    tr: "Hangi günlerde ve ne kadar süre çalıştığını görmek ister misin? Lauscher bunun için çalışma istatistiklerini bu cihaza kaydedebilir.",
+    ar: "هل تريد أن ترى في أي أيام تمرّنت وكم من الوقت؟ يمكن لـ Lauscher أن يحفظ لذلك إحصاءات تمرّنك على هذا الجهاز."
   },
   "welcome.statsOptOff": {
     de: "Ohne Statistik",
-    en: "Without statistics"
+    en: "Without statistics",
+    fr: "Sans statistiques",
+    es: "Sin estadísticas",
+    it: "Senza statistiche",
+    pl: "Bez statystyk",
+    uk: "Без статистики",
+    ur: "اعداد و شمار کے بغیر",
+    tr: "İstatistiksiz",
+    ar: "من دون إحصاءات"
   },
   "welcome.statsOptOn": {
     de: "Mit Statistik",
-    en: "With statistics"
+    en: "With statistics",
+    fr: "Avec statistiques",
+    es: "Con estadísticas",
+    it: "Con statistiche",
+    pl: "Ze statystykami",
+    uk: "Зі статистикою",
+    ur: "اعداد و شمار کے ساتھ",
+    tr: "İstatistikli",
+    ar: "مع إحصاءات"
   },
   "welcome.statsNote": {
     de: "Dein Lernfortschritt bleibt auch ohne diese Statistik erhalten. Du kannst deine Entscheidung jederzeit in den Einstellungen ändern.",
-    en: "Your learning progress is kept without these statistics too. You can change your decision in the settings at any time."
+    en: "Your learning progress is kept without these statistics too. You can change your decision in the settings at any time.",
+    fr: "Votre progression est conservée même sans ces statistiques. Vous pouvez changer votre décision à tout moment dans les réglages.",
+    es: "Tu progreso se conserva también sin estas estadísticas. Puedes cambiar tu decisión cuando quieras en los ajustes.",
+    it: "I tuoi progressi restano salvati anche senza queste statistiche. Puoi cambiare la tua decisione in qualsiasi momento nelle impostazioni.",
+    pl: "Twoje postępy w nauce zostają zachowane także bez tych statystyk. Swoją decyzję możesz w każdej chwili zmienić w ustawieniach.",
+    uk: "Твій навчальний прогрес зберігається і без цієї статистики. Своє рішення можна будь-коли змінити в налаштуваннях.",
+    ur: "آپ کی سیکھنے کی پیش رفت ان اعداد و شمار کے بغیر بھی برقرار رہتی ہے۔ آپ اپنا فیصلہ کسی بھی وقت سیٹنگز میں بدل سکتے ہیں۔",
+    tr: "Öğrenme ilerlemen bu istatistikler olmadan da korunur. Kararını istediğin zaman ayarlardan değiştirebilirsin.",
+    ar: "يبقى تقدّمك في التعلّم محفوظًا حتى من دون هذه الإحصاءات. يمكنك تغيير قرارك في أي وقت من الإعدادات."
   },
   "home.statsNoticeTitle": {
     de: "Übungsstatistik: Du entscheidest",
-    en: "Practice statistics: you decide"
+    en: "Practice statistics: you decide",
+    fr: "Statistiques de pratique : à vous de décider",
+    es: "Estadísticas de práctica: tú decides",
+    it: "Statistiche di pratica: decidi tu",
+    pl: "Statystyki ćwiczeń: Ty decydujesz",
+    uk: "Статистика занять: вирішуєш ти",
+    ur: "مشق کے اعداد و شمار: فیصلہ آپ کا",
+    tr: "Çalışma istatistikleri: Karar senin",
+    ar: "إحصاءات التمرّن: القرار لك"
   },
   "home.statsNoticeText": {
     de: "Lauscher speichert Übungstage und Übezeit nur noch, wenn du das möchtest. Zurzeit ist die Übungsstatistik ausgeschaltet. Dein Lernfortschritt bleibt in jedem Fall erhalten, und du kannst deine Wahl jederzeit in den Einstellungen ändern.",
-    en: "Lauscher now saves practice days and practice time only if you want it to. Practice statistics are currently turned off. Your learning progress is kept either way, and you can change your choice in the settings at any time."
+    en: "Lauscher now saves practice days and practice time only if you want it to. Practice statistics are currently turned off. Your learning progress is kept either way, and you can change your choice in the settings at any time.",
+    fr: "Lauscher n’enregistre désormais les jours d’entraînement et le temps de pratique que si vous le souhaitez. Les statistiques de pratique sont actuellement désactivées. Votre progression est conservée dans tous les cas, et vous pouvez changer votre choix à tout moment dans les réglages.",
+    es: "Ahora Lauscher solo guarda los días y el tiempo de práctica si tú quieres. Las estadísticas de práctica están desactivadas en este momento. Tu progreso se conserva en cualquier caso y puedes cambiar tu elección cuando quieras en los ajustes.",
+    it: "Ora Lauscher salva i giorni e il tempo di pratica solo se lo desideri. Al momento le statistiche di pratica sono disattivate. I tuoi progressi restano salvati in ogni caso e puoi cambiare la tua scelta in qualsiasi momento nelle impostazioni.",
+    pl: "Lauscher zapisuje teraz dni i czas ćwiczeń tylko wtedy, gdy tego chcesz. Obecnie statystyki ćwiczeń są wyłączone. Twoje postępy w nauce zostają zachowane w każdym przypadku, a swój wybór możesz w każdej chwili zmienić w ustawieniach.",
+    uk: "Тепер Lauscher зберігає дні та час занять, лише якщо ти цього хочеш. Зараз статистику занять вимкнено. Твій навчальний прогрес зберігається в будь-якому разі, а свій вибір можна будь-коли змінити в налаштуваннях.",
+    ur: "اب Lauscher مشق کے دن اور مشق کا وقت صرف تب محفوظ کرتا ہے جب آپ چاہیں۔ اس وقت مشق کے اعداد و شمار بند ہیں۔ آپ کی سیکھنے کی پیش رفت ہر صورت میں برقرار رہتی ہے، اور آپ اپنا انتخاب کسی بھی وقت سیٹنگز میں بدل سکتے ہیں۔",
+    tr: "Lauscher artık çalışılan günleri ve çalışma süresini yalnızca sen istersen kaydeder. Çalışma istatistikleri şu anda kapalı. Öğrenme ilerlemen her durumda korunur ve seçimini istediğin zaman ayarlardan değiştirebilirsin.",
+    ar: "لم يعد Lauscher يحفظ أيام التمرّن ووقت التمرين إلا إذا أردت ذلك. إحصاءات التمرّن متوقفة حاليًا. يبقى تقدّمك في التعلّم محفوظًا في كل الأحوال، ويمكنك تغيير اختيارك في أي وقت من الإعدادات."
   },
   "home.statsNoticeKept": {
     de: "Deine bisherige Statistik bleibt gespeichert, bis du sie in den Einstellungen löschst.",
-    en: "Your earlier statistics stay saved until you delete them in the settings."
+    en: "Your earlier statistics stay saved until you delete them in the settings.",
+    fr: "Vos statistiques précédentes restent enregistrées jusqu’à ce que vous les supprimiez dans les réglages.",
+    es: "Tus estadísticas anteriores siguen guardadas hasta que las elimines en los ajustes.",
+    it: "Le tue statistiche precedenti restano salvate finché non le elimini nelle impostazioni.",
+    pl: "Twoje dotychczasowe statystyki pozostaną zapisane, dopóki nie usuniesz ich w ustawieniach.",
+    uk: "Твоя попередня статистика зберігатиметься, доки ти не видалиш її в налаштуваннях.",
+    ur: "آپ کے پچھلے اعداد و شمار محفوظ رہیں گے جب تک آپ انہیں سیٹنگز میں حذف نہ کریں۔",
+    tr: "Önceki istatistiklerin, sen ayarlardan silene kadar kayıtlı kalır.",
+    ar: "تبقى إحصاءاتك السابقة محفوظة إلى أن تحذفها في الإعدادات."
   },
   "home.statsNoticeOff": {
     de: "Ausgeschaltet lassen",
-    en: "Keep turned off"
+    en: "Keep turned off",
+    fr: "Laisser désactivé",
+    es: "Dejar desactivadas",
+    it: "Lascia disattivate",
+    pl: "Pozostaw wyłączone",
+    uk: "Залишити вимкненою",
+    ur: "بند رہنے دیں",
+    tr: "Kapalı kalsın",
+    ar: "إبقاؤها متوقفة"
   },
   "home.statsNoticeOn": {
     de: "Einschalten",
-    en: "Turn on"
+    en: "Turn on",
+    fr: "Activer",
+    es: "Activar",
+    it: "Attiva",
+    pl: "Włącz",
+    uk: "Увімкнути",
+    ur: "آن کریں",
+    tr: "Aç",
+    ar: "تفعيل"
   },
   "space.statsOffTitle": {
     de: "Übungsstatistik ist ausgeschaltet",
-    en: "Practice statistics are turned off"
+    en: "Practice statistics are turned off",
+    fr: "Les statistiques de pratique sont désactivées",
+    es: "Las estadísticas de práctica están desactivadas",
+    it: "Le statistiche di pratica sono disattivate",
+    pl: "Statystyki ćwiczeń są wyłączone",
+    uk: "Статистику занять вимкнено",
+    ur: "مشق کے اعداد و شمار بند ہیں",
+    tr: "Çalışma istatistikleri kapalı",
+    ar: "إحصاءات التمرّن متوقفة"
   },
   "space.statsOffSub": {
     de: "Dein Lernfortschritt wird trotzdem gespeichert. Ändern kannst du das in den Einstellungen.",
-    en: "Your learning progress is still saved. You can change this in the settings."
+    en: "Your learning progress is still saved. You can change this in the settings.",
+    fr: "Votre progression est quand même enregistrée. Vous pouvez changer cela dans les réglages.",
+    es: "Tu progreso se guarda igualmente. Puedes cambiarlo en los ajustes.",
+    it: "I tuoi progressi vengono salvati comunque. Puoi cambiarlo nelle impostazioni.",
+    pl: "Twoje postępy w nauce i tak są zapisywane. Możesz to zmienić w ustawieniach.",
+    uk: "Твій навчальний прогрес усе одно зберігається. Змінити це можна в налаштуваннях.",
+    ur: "آپ کی سیکھنے کی پیش رفت پھر بھی محفوظ ہوتی ہے۔ آپ اسے سیٹنگز میں بدل سکتے ہیں۔",
+    tr: "Öğrenme ilerlemen yine de kaydedilir. Bunu ayarlardan değiştirebilirsin.",
+    ar: "يُحفظ تقدّمك في التعلّم رغم ذلك. يمكنك تغيير هذا في الإعدادات."
   },
   "settings.practiceStats": {
     de: "Übungsstatistik speichern",
-    en: "Save practice statistics"
+    en: "Save practice statistics",
+    fr: "Enregistrer les statistiques de pratique",
+    es: "Guardar estadísticas de práctica",
+    it: "Salva le statistiche di pratica",
+    pl: "Zapisuj statystyki ćwiczeń",
+    uk: "Зберігати статистику занять",
+    ur: "مشق کے اعداد و شمار محفوظ کریں",
+    tr: "Çalışma istatistiklerini kaydet",
+    ar: "حفظ إحصاءات التمرّن"
   },
   "settings.practiceStatsDelete": {
     de: "Bisherige Statistik löschen",
-    en: "Delete saved statistics"
+    en: "Delete saved statistics",
+    fr: "Supprimer les statistiques enregistrées",
+    es: "Eliminar estadísticas guardadas",
+    it: "Elimina le statistiche salvate",
+    pl: "Usuń zapisane statystyki",
+    uk: "Видалити збережену статистику",
+    ur: "محفوظ اعداد و شمار حذف کریں",
+    tr: "Kayıtlı istatistikleri sil",
+    ar: "حذف الإحصاءات المحفوظة"
   },
   "settings.practiceStatsDeleteSub": {
     de: "Lernfortschritt, Prüfungen und Meilensteine bleiben erhalten.",
-    en: "Learning progress, exams and milestones are kept."
+    en: "Learning progress, exams and milestones are kept.",
+    fr: "La progression, les examens et les jalons sont conservés.",
+    es: "El progreso, los exámenes y los logros se conservan.",
+    it: "Progressi, esami e traguardi restano salvati.",
+    pl: "Postępy w nauce, egzaminy i kamienie milowe zostają zachowane.",
+    uk: "Навчальний прогрес, іспити та досягнення залишаються.",
+    ur: "سیکھنے کی پیش رفت، امتحانات اور سنگِ میل برقرار رہیں گے۔",
+    tr: "Öğrenme ilerlemesi, sınavlar ve dönüm noktaları korunur.",
+    ar: "يبقى تقدّم التعلّم والاختبارات والإنجازات محفوظًا."
   },
   "profileImport.statsLabel": {
     de: "Übungsstatistik mit laden",
-    en: "Load practice statistics too"
+    en: "Load practice statistics too",
+    fr: "Charger aussi les statistiques de pratique",
+    es: "Cargar también las estadísticas de práctica",
+    it: "Carica anche le statistiche di pratica",
+    pl: "Wczytaj też statystyki ćwiczeń",
+    uk: "Завантажити й статистику занять",
+    ur: "مشق کے اعداد و شمار بھی لوڈ کریں",
+    tr: "Çalışma istatistiklerini de yükle",
+    ar: "تحميل إحصاءات التمرّن أيضًا"
   },
   "profileImport.statsHint": {
     de: "Die Sicherung enthält Übungstage und Übezeiten. Mit dem Schalter lädst du sie mit. Neue Übungstage speichert Lauscher trotzdem erst, wenn du die Statistik in den Einstellungen einschaltest.",
-    en: "The backup contains practice days and practice times. The switch loads them too. Lauscher still saves new practice days only once you turn on the statistics in the settings."
+    en: "The backup contains practice days and practice times. The switch loads them too. Lauscher still saves new practice days only once you turn on the statistics in the settings.",
+    fr: "La sauvegarde contient des jours d’entraînement et des temps de pratique. L’interrupteur permet de les charger aussi. Lauscher n’enregistre toutefois de nouveaux jours que lorsque vous activez les statistiques dans les réglages.",
+    es: "La copia contiene días y tiempos de práctica. Con el interruptor también los cargas. Aun así, Lauscher solo guarda nuevos días de práctica cuando activas las estadísticas en los ajustes.",
+    it: "Il backup contiene giorni e tempi di pratica. Con l’interruttore carichi anche questi. Lauscher salva comunque nuovi giorni di pratica solo quando attivi le statistiche nelle impostazioni.",
+    pl: "Kopia zawiera dni i czasy ćwiczeń. Ten przełącznik wczytuje je razem z nią. Nowe dni ćwiczeń Lauscher i tak zapisuje dopiero po włączeniu statystyk w ustawieniach.",
+    uk: "Копія містить дні та час занять. Перемикач завантажує і їх. Нові дні занять Lauscher однаково зберігатиме лише тоді, коли ти ввімкнеш статистику в налаштуваннях.",
+    ur: "بیک اپ میں مشق کے دن اور مشق کے اوقات شامل ہیں۔ یہ سوئچ انہیں بھی لوڈ کرتا ہے۔ پھر بھی Lauscher مشق کے نئے دن تبھی محفوظ کرتا ہے جب آپ سیٹنگز میں اعداد و شمار آن کریں۔",
+    tr: "Yedekte çalışılan günler ve çalışma süreleri var. Bu anahtar onları da yükler. Lauscher yeni çalışma günlerini yine de ancak istatistikleri ayarlardan açtığında kaydeder.",
+    ar: "تتضمن النسخة الاحتياطية أيام التمرّن وأوقاته. يحمّلها هذا المفتاح أيضًا. ومع ذلك لا يحفظ Lauscher أيام تمرّن جديدة إلا عند تفعيل الإحصاءات في الإعدادات."
   }
 });
