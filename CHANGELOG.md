@@ -7,8 +7,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - Added a "Keyboard shortcuts" switch in the app settings for devices with a mouse or keyboard. It turns off the single letters and digits that play notes in Free Play or pick answers in Hear Voices, so they no longer get in the way of voice control.
 - Added a "Skip to content" button as the first stop of the Tab key.
+- A completed daily round or practice mix now ends with a few seconds of music before the summary appears. There are 18 versions with piano, strings, guitar, bass, choir and percussion, chosen to suit what you practised and often built on a sound from the round. The same phrase never plays twice in a row, and every performance is slightly different, as if played by hand. Tap anywhere to skip it. With "Sound after correct answer" turned off or the app muted, the summary appears right away as before. Available in all ten languages.
 
 **Improved**
+- Milestones and bonus themes unlocked at the end of a daily round or mix are now listed in the summary instead of covering it.
 - The daily round now ends gently. After the new and hardest part, one to three tasks from a level you have already mastered round it off. If nothing is mastered yet, you get an easy level from the same round. The round stays as long as before, with a shorter warm-up in return. Available in all ten languages.
 - Moving around with a keyboard or screen reader is much smoother. After opening a page, the focus starts at the top of that page and the page name is read out and shown in the window title. In the tools, in Knowledge, on the learning paths and in the account, the focus stays on the button you just pressed instead of jumping back to the start.
 - All drop-down lists and menus now work with the arrow keys, Home, End and Escape, and close when you tab out of them. The colour field in the editor for custom themes can be adjusted with the arrow keys.

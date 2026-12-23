@@ -13,7 +13,7 @@
  * „Automatisch weiter“ an; Übungseinstellungen und Übungsstand werden danach exakt wiederhergestellt.
  * Anbindung: beforeDailyRoundExercise()/afterDailyRoundExerciseGenerated() in generateExercise(),
  * noteDailyRoundSolved() in recordExerciseStreakSuccess(), noteDailyRoundSkipped() am Überspringen-Knopf,
- * endDailyRound() beim Verlassen der Übung (switchView), Fenster #dailyRoundBackdrop (Start & Abschluss).
+ * endDailyRound() beim Verlassen der Übung (switchView), Fenster #dailyRoundBackdrop (Start, Schlussmusik & Rückblick).
  */
 "use strict";
 
@@ -678,8 +678,10 @@ function countDailyRoundTask(ex, { solved }) {
           && ["m3", "M3"].includes(ex.reviewKey)) r.hasThirdEncore = true;
     }
   }
+  if (r.plan.length - r.done <= CLOSING_MUSIC_PREPARE_TASKS) prepareClosingMusic(r);
   if (r.done >= r.plan.length) {
     r.finishing = true;
+    beginRoundEnd();
     clearTimeout(_dailyRoundFinishTimer);
     // Normalerweise endet die Runde, sobald die nächste Aufgabe erzeugt würde (nach Feedback & Auflösung)
     _dailyRoundFinishTimer = setTimeout(() => {
@@ -739,7 +741,49 @@ function completeDailyRound() {
     switchView(r.returnView || state.exerciseReturnView || "home", { skipHistoryPush: true });
     if (typeof replaceAppHistory === "function") replaceAppHistory(null);
   }
-  openDailyRoundSummary(summary);
+  finishRoundWithMusic(r, summary);
+}
+
+// ---------- Abschluss von Runde und Mix ----------
+let _roundEndMilestones = null;       // sammelt ab der letzten Aufgabe, was sonst als Hinweis über dem Rückblick läge
+
+function beginRoundEnd() {
+  _roundEndMilestones ||= [];
+}
+
+/** Meilensteine von der letzten Aufgabe bis zum Rückblick stehen dort als Zeile. false = wie gewohnt als Hinweis zeigen. */
+function collectRoundEndMilestones(lines) {
+  if (!_roundEndMilestones) return false;
+  _roundEndMilestones.push(...lines);
+  return true;
+}
+
+function takeRoundEndMilestones() {
+  const lines = [...new Set(_roundEndMilestones || [])];
+  _roundEndMilestones = null;
+  return lines;
+}
+
+/** Erst die Schlussmusik im Rundenfenster, dann der Rückblick. Ohne Musik kommt er sofort. */
+function finishRoundWithMusic(r, summary) {
+  if (!startClosingMusic(r, () => openDailyRoundSummary(summary))) {
+    openDailyRoundSummary(summary);
+    return;
+  }
+  _dailyRoundLastSummary = summary;
+  renderDailyRoundMascot("listening");
+  showDailyRoundPane("closing");
+  setModalVisibility("dailyRound");
+}
+
+/** Es gibt keinen Rückblick mehr: Die gesammelten Meilensteine kommen doch als Hinweis */
+function flushRoundEndMilestones() {
+  takeRoundEndMilestones().forEach(line => queueAppToast(line, "success", 3800));
+}
+
+/** Ein anderes Fenster öffnet sich während der Schlussmusik */
+function cancelRoundClosing() {
+  if (stopClosingMusic()) flushRoundEndMilestones();
 }
 
 /** Runde endet vorzeitig (Übung verlassen): Einstellungen zurück, ab 3 Aufgaben ein kurzer Rückblick */
@@ -830,20 +874,27 @@ function renderDailyRoundStartPane() {
   });
 }
 
+function renderDailyRoundMascot(mood) {
+  const mascot = document.getElementById("dailyRoundMascot");
+  if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG(mood, { slot: "dailyRound" });
+}
+
 function showDailyRoundPane(pane) {
   document.getElementById("encorePane")?.classList.toggle("hidden", pane !== "encore");
   if (pane !== "encore") stopMusicalEncore();
   document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-start-pane", pane === "start");
+  document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-closing-pane", pane === "closing");
+  document.getElementById("closingMusicPane")?.classList.toggle("hidden", pane !== "closing");
   document.getElementById("dailyRoundStartPane")?.classList.toggle("hidden", pane !== "start");
   document.getElementById("dailyRoundSummaryPane")?.classList.toggle("hidden", pane !== "summary");
-  const isMixSummary = pane === "summary" && _dailyRoundLastSummary?.kind === "mix";
+  const isMixSummary = (pane === "summary" || pane === "closing") && _dailyRoundLastSummary?.kind === "mix";
   const heading = document.getElementById("dailyRoundHeading");
   if (heading) {
     if (pane === "encore") {
       heading.textContent = typeof encoreTopic !== "undefined" && encoreTopic === "minorMajorThird"
         ? tr("Zwei Melodieanfänge", "Two melody openings")
         : tr("Zwei Schlüsse", "Two endings");
-    } else if (pane === "summary") {
+    } else if (pane === "summary" || pane === "closing") {
       if (isMixSummary) {
         heading.textContent = _dailyRoundLastSummary.completed
           ? (_dailyRoundLastSummary.mixTitle
@@ -932,8 +983,7 @@ function renderDailyRoundWeekStrip() {
 function openDailyRoundSummary(summary) {
   if (!summary) return;
   _dailyRoundLastSummary = summary;
-  const mascot = document.getElementById("dailyRoundMascot");
-  if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("happy", { slot: "dailyRound" });
+  renderDailyRoundMascot("happy");
   const headline = document.getElementById("dailyRoundSummaryHeadline");
   const isMix = summary.kind === "mix";
   const hintsOn = isProgressHintsEnabled();
@@ -947,6 +997,7 @@ function openDailyRoundSummary(summary) {
     highlight = DAILY_ROUND_HIGHLIGHTS_ENABLED ? (lines[0] || "") : "";
     details = highlight ? lines.slice(1) : lines;
   }
+  details = [...details, ...takeRoundEndMilestones()];
   const encore = document.getElementById("dailyRoundEncoreBtn");
   if (encore) {
     encore.classList.toggle("hidden", !MUSICAL_ENCORE_ENABLED || !summary.hasEncore);
@@ -974,8 +1025,11 @@ function openDailyRoundSummary(summary) {
   renderDailyRoundWeekStrip();
   // „Noch eine Runde“ nur nach einer ganz geschafften Runde – nach einem Abbruch reicht „Fertig“
   document.getElementById("dailyRoundAgainBtn")?.classList.toggle("hidden", !summary.completed);
+  // „Weiter“ verschwindet mit der Schlussmusik, der Fokus bleibt im Fenster
+  const hadFocusInClosing = document.activeElement?.id === "closingMusicNextBtn";
   showDailyRoundPane("summary");
   setModalVisibility("dailyRound");
+  if (hadFocusInClosing) document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.focus({ preventScroll: true });
   if (typeof announceForScreenReader === "function") {
     announceForScreenReader(`${document.getElementById("dailyRoundHeading")?.textContent || ""} ${headline?.textContent || ""} ${hasFirstTry ? firstTryEl?.textContent || "" : ""}`.trim());
   }
@@ -1021,7 +1075,9 @@ function initDailyRound() {
   });
   document.getElementById("dailyRoundStartBtn")?.addEventListener("click", () => startDailyRound());
   document.getElementById("dailyRoundLaterBtn")?.addEventListener("click", () => setModalVisibility(null));
-  document.getElementById("closeDailyRoundBtn")?.addEventListener("click", () => setModalVisibility(null));
+  document.getElementById("closeDailyRoundBtn")?.addEventListener("click", () => {
+    if (!isClosingMusicActive()) setModalVisibility(null);
+  });
   document.getElementById("dailyRoundAgainBtn")?.addEventListener("click", () => {
     if (_dailyRoundLastSummary?.kind === "mix" && _dailyRoundLastSummary.mixId && typeof startPracticeMixById === "function") {
       setModalVisibility(null);
@@ -1037,7 +1093,9 @@ function initDailyRound() {
   });
   const backdrop = document.getElementById("dailyRoundBackdrop");
   backdrop?.addEventListener("click", (e) => {
-    if (e.target === backdrop) setModalVisibility(null);
+    // Während der Schlussmusik führt jeder Tipp zum Rückblick
+    if (isClosingMusicActive()) skipClosingMusic();
+    else if (e.target === backdrop) setModalVisibility(null);
   });
   renderHomeDailyRoundRow();
 }

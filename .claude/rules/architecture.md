@@ -50,7 +50,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 ## Übungsarten & Übe-Funktionen (`js/`)
 
 - `sing-match.js` + `pitch-capture.js`: Nachsing-Übungen „… treffen“ mit Mikrofon. `soundstage.js`: Stereobild & Panorama. `intonation.js`: Intonations-Trainer. `modulation.js`: Modulation. `phrase-listening.js`: Melodie-Fehler & musikalische Merkmale. `midi.js` + `midi-play.js`: MIDI-Eingabe & Spielübungen.
-- `exam.js`: Prüfungsmodus (`sessionStorage`). `daily-round.js`: Tagesrunde. `practice-mix.js`: gemerkte Übungen & Übe-Mixe. `learning-paths.js`: Lernpfade (`LEARNING_PATHS`, Fortschritt nur abgeleitet). `practice-insights.js`: Übe-Kalender, Wochenziel, „Gerade knifflig“ & Vergleichs-Drill. `homework.js`: Hausaufgaben-Links & QR-Code. `explorer.js`: Entdecker-Modus. `reminders.js`: lokale Übe-Erinnerungen (nur native App). `onboarding.js`: Willkommens-Assistent & Startbildschirm (`#welcomeOnboarding`, `#startupSplash`).
+- `exam.js`: Prüfungsmodus (`sessionStorage`). `daily-round.js`: Tagesrunde. `closing-music*.js`: Schlussmusik nach Runde und Mix. `practice-mix.js`: gemerkte Übungen & Übe-Mixe. `learning-paths.js`: Lernpfade (`LEARNING_PATHS`, Fortschritt nur abgeleitet). `practice-insights.js`: Übe-Kalender, Wochenziel, „Gerade knifflig“ & Vergleichs-Drill. `homework.js`: Hausaufgaben-Links & QR-Code. `explorer.js`: Entdecker-Modus. `reminders.js`: lokale Übe-Erinnerungen (nur native App). `onboarding.js`: Willkommens-Assistent & Startbildschirm (`#welcomeOnboarding`, `#startupSplash`).
 
 ## Werkzeuge (`js/`)
 

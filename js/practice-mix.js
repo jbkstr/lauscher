@@ -657,8 +657,11 @@ function countPracticeMixTask(ex, { solved, forceStaffNotation = false }) {
 
   const stepDone = isPracticeMixStepFinished(r);
   const isLastStep = r.stepIdx >= r.steps.length - 1;
+  const { limitType, limitValue } = r.steps[r.stepIdx];
+  if (isLastStep && (limitType === "minutes" || limitValue - r.doneInStep <= CLOSING_MUSIC_PREPARE_TASKS)) prepareClosingMusic(r);
   if (stepDone && isLastStep) {
     r.finishing = true;
+    beginRoundEnd();
     stopPracticeMixTicker();
     clearTimeout(_practiceMixFinishTimer);
     if (!isStaffNotation) {
@@ -797,6 +800,7 @@ function completePracticeMix() {
   clearTimeout(_practiceMixNotationTimer);
   stopPracticeMixTicker();
   r.active = false;
+  beginRoundEnd();
   _practiceMixSuppressPlayOnce = false;
   _practiceMixLastEndedAt = Date.now();
   restorePracticeMixSettings(r);
@@ -810,9 +814,7 @@ function completePracticeMix() {
     switchView(r.returnView || state.exerciseReturnView || "home", { skipHistoryPush: true });
     if (typeof replaceAppHistory === "function") replaceAppHistory(null);
   }
-  if (typeof openDailyRoundSummary === "function") {
-    openDailyRoundSummary(summary);
-  }
+  finishRoundWithMusic(r, summary);
 }
 
 function endPracticeMix({ reason = "left" } = {}) {
@@ -830,6 +832,7 @@ function endPracticeMix({ reason = "left" } = {}) {
 
   if (reason === "replaced") {
     showLevelChangesToast(r);
+    flushRoundEndMilestones();
     return;
   }
 

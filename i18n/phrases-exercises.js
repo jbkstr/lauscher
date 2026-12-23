@@ -19384,5 +19384,25 @@ registerColocatedPhrases({
     ur: "پہلے کی سگنیچر چیک کریں، پھر بارز {bars}۔",
     tr: "Önce donanımı, ardından {bars} numaralı ölçüleri kontrol et.",
     ar: "تحقّق أولًا من دليل المقام ثم من الموازير {bars}."
+  },
+  "Zum Abschluss ein wenig Musik": {
+    fr: "Pour finir, un peu de musique",
+    es: "Para terminar, un poco de música",
+    it: "Per finire, un po’ di musica",
+    pl: "Na koniec trochę muzyki",
+    uk: "Наостанок трохи музики",
+    ur: "آخر میں تھوڑی سی موسیقی",
+    tr: "Bitirirken biraz müzik",
+    ar: "في الختام، قليل من الموسيقى"
+  },
+  "Mit einem Klang von eben: {item}": {
+    fr: "Avec un son que tu viens d’entendre : {item}",
+    es: "Con un sonido que acabas de escuchar: {item}",
+    it: "Con un suono appena ascoltato: {item}",
+    pl: "Z brzmieniem sprzed chwili: {item}",
+    uk: "Зі щойно почутим звучанням: {item}",
+    ur: "ابھی سنی گئی ایک آواز کے ساتھ: {item}",
+    tr: "Az önce duyduğun bir sesle: {item}",
+    ar: "مع صوت سمعته قبل قليل: {item}"
   }
 });

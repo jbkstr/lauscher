@@ -1192,6 +1192,8 @@ function getNewlyUnlockedBonusTheme(prevCount) {
 /** Ein Hinweis für alle neuen Meilensteine. Nennt die Bühne gerade eine sichere Stufe, kommt er danach. */
 function showNewAchievementsToast(newlyUnlocked) {
   if (!newlyUnlocked.length || state.profile.showAchievements === false || typeof queueAppToast !== "function") return;
+  // Am Ende von Runde und Mix stehen sie im Rückblick, statt über ihm zu liegen
+  if (collectRoundEndMilestones(newlyUnlocked.map(({ id }) => `${formatAchievementUI("toastPrefix")} ${getLocalizedAchievementCopy(id).title}`))) return;
   const { title } = getLocalizedAchievementCopy(newlyUnlocked[newlyUnlocked.length - 1].id);
   const more = newlyUnlocked.length > 1 ? ` ${formatAchievementUI("toastMore", { n: newlyUnlocked.length - 1 })}` : "";
   afterStageMoment(() => queueAppToast(`${formatAchievementUI("toastPrefix")} ${title}${more}`, "success", 3800));
@@ -1330,7 +1332,8 @@ function recordAchievementEvent(event) {
   if (newlyUnlocked.length > 0) {
     const newTheme = getNewlyUnlockedBonusTheme(prevCount);
     if (newTheme && typeof applyThemeAndAppearance === "function") applyThemeAndAppearance();
-    if (newTheme && state.profile.showAchievements !== false) {
+    if (newTheme && state.profile.showAchievements !== false
+        && !collectRoundEndMilestones([`${formatAchievementUI("bonusToast")} ${formatAchievementUI(newTheme.nameKey)}`])) {
       // Eigener Freischalt-Moment mit Vorschau statt nur eines Toasts
       scheduleBonusThemeUnlockReveal(newTheme);
     } else {
