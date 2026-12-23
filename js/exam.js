@@ -1871,7 +1871,9 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
   }
 
   document.getElementById("stageMainText").textContent = ex.targetItem.roman || ex.targetItem.symbol;
-  document.getElementById("stageFunctionText").textContent = ex.targetItem.label;
+  document.getElementById("stageFunctionText").textContent = ex.type === "notation-meter"
+    ? notationMeterExplanation(targetKey)
+    : ex.targetItem.label;
 
   const revealAllNonRef = ex.type === "rhythm-meter" || (ex.type === "rhythm-groove" && ex.grooveKind === "style");
   if (Array.isArray(ex.hiddenIndices) && typeof revealCadenceEndingBars === "function") revealCadenceEndingBars(ex);

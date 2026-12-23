@@ -924,7 +924,7 @@ function resetCentralStage() {
   if (isNotationTheoryMode(mode)) {
     document.getElementById("stageSubtext").textContent = tr("NOTATIONS-WISSEN", "NOTATION KNOWLEDGE");
     document.getElementById("stageMainText").textContent = notationTheoryPrompt(ex);
-    document.getElementById("stageFunctionText").textContent = notationTheoryHint(mode);
+    document.getElementById("stageFunctionText").textContent = notationTheoryHint(mode, ex.level);
     renderStageStreakUI();
     return;
   }
