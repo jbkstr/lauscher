@@ -1979,7 +1979,6 @@ function syncJazzPhraseActionButtons(ex) {
   if (tonicBtn) {
     tonicBtn.classList.remove("hidden");
     tonicBtn.title = tf("Startton {note} anhören", "Hear starting note {note}", { note: startLabel });
-    tonicBtn.setAttribute("aria-label", tonicBtn.title);
   }
   if (tonicLbl) tonicLbl.textContent = `${tr("Start", "Start")}: ${startLabel}`;
 
@@ -1999,7 +1998,6 @@ function syncJazzPhraseActionButtons(ex) {
     if (span) span.textContent = label;
     else repeatBtn.textContent = label;
     repeatBtn.title = title;
-    repeatBtn.setAttribute("aria-label", title);
   }
 }
 

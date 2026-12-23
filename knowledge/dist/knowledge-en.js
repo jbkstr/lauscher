@@ -421,10 +421,10 @@ function renderKeysReferenceHTML_EN(circleFilter = "all") {
     </div>
 
     <div class="k-filter-row" aria-label="Filter keys by signature">
-      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">All 12 Keys</button>
-      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">C / Am (0 Sig.)</button>
-      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Sharps (♯)</button>
-      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Flats (♭)</button>
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">All 12 Keys</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am (0 Sig.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Sharps (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Flats (♭)</button>
     </div>
 
     <div class="knowledge-list">
@@ -563,10 +563,10 @@ function renderModesReferenceHTML_EN(familyFilter = "all") {
     </article>
 
     <div class="k-filter-row" aria-label="Filter modes">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">All (${MODES_ENCYCLOPEDIA_EN.length})</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Major Family (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Minor Family (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Minor Variants (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">All (${MODES_ENCYCLOPEDIA_EN.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Major Family (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Minor Family (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Minor Variants (2)</button>
     </div>
 
     <div class="knowledge-list">
@@ -897,10 +897,10 @@ function renderPhysicsReferenceHTML_EN() {
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Pure Sine Tone:</strong> Just one lonely bar at 1× — zero overtones. Sounds ultra-clean, almost sterile, with no higher frequencies coloring the tone.">▶ Sine Wave (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (Sample):</strong> Strong fundamental backed by round lower overtones that taper off gently higher up — giving piano its full, warm body.">▶ Piano Sample (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitar (Sample):</strong> Plucked strings pack noticeably more energy into the mid and upper bars — that’s where the bright snap and pluck attack live.">▶ Guitar Sample (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Strings (Sample):</strong> The bow keeps even high overtones (6×–10×) energized continuously — creating silky shimmer that cuts effortlessly through a mix.">▶ Strings Sample (C4)</button>
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Pure Sine Tone:</strong> Just one lonely bar at 1× — zero overtones. Sounds ultra-clean, almost sterile, with no higher frequencies coloring the tone.">▶ Sine Wave (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (Sample):</strong> Strong fundamental backed by round lower overtones that taper off gently higher up — giving piano its full, warm body.">▶ Piano Sample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitar (Sample):</strong> Plucked strings pack noticeably more energy into the mid and upper bars — that’s where the bright snap and pluck attack live.">▶ Guitar Sample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Strings (Sample):</strong> The bow keeps even high overtones (6×–10×) energized continuously — creating silky shimmer that cuts effortlessly through a mix.">▶ Strings Sample (C4)</button>
         </div>
 
         <div class="freq-spec-bars">
@@ -957,14 +957,14 @@ function renderPhysicsReferenceHTML_EN() {
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Octave (2:1)</button>
-        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">5th (3:2)</button>
-        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">4th (4:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">Maj 3rd (5:4)</button>
-        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">Min 3rd (6:5)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">Maj 6th (5:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Tritone (45:32)</button>
-        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">Min 2nd (16:15)</button>
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">Octave (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">5th (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">4th (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">Maj 3rd (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">Min 3rd (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">Maj 6th (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">Tritone (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">Min 2nd (16:15)</button>
       </div>
     </div>
 

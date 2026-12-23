@@ -387,10 +387,10 @@ function renderKeysReferenceHTML_AR(circleFilter = "all") {
     </div>
 
     <div class="k-filter-row" aria-label="تصفية المقامات حسب دليل المقام">
-      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">جميع المقامات الـ 12</button>
-      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">C / Am (0 علامات)</button>
-      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">الدييز (♯)</button>
-      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">البيمول (♭)</button>
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">جميع المقامات الـ 12</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am (0 علامات)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">الدييز (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">البيمول (♭)</button>
     </div>
   `;
 
@@ -529,10 +529,10 @@ function renderModesReferenceHTML_AR(familyFilter = "all") {
     </article>
 
     <div class="k-filter-row" aria-label="تصفية الأنماط">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">الكل (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">عائلة الكبير (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">عائلة الصغير (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">تنويعات الصغير (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">الكل (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">عائلة الكبير (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">عائلة الصغير (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">تنويعات الصغير (2)</button>
     </div>
   `;
 
@@ -865,10 +865,10 @@ function renderPhysicsReferenceHTML_AR() {
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>نغمة جيبية نقية:</strong> عمود واحد منفرد عند 1× — صفر توافقيات. تبدو فائقة الصفاء، شبه معقّمة، بلا أي ترددات أعلى تلوّن الصوت.">▶ موجة جيبية (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>بيانو (عينة):</strong> نغمة أساسية قوية مدعومة بتوافقيات سفلية مستديرة تتلاشى بلطف كلما صعدنا — مما يمنح البيانو جسمه الدافئ الممتلئ.">▶ عينة بيانو (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>جيتار (عينة):</strong> الأوتار المنقورة تحشد طاقة أكبر بوضوح في الأعمدة الوسطى والعليا — وهناك تعيش لمعة النقر والهجوم الواضح.">▶ عينة جيتار (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>وتريات (عينة):</strong> يُبقي القوس حتى التوافقيات العالية (6×–10×) نشطة باستمرار — ليصنع بريقاً حريرياً يخترق المزيج بسهولة.">▶ عينة وتريات (C4)</button>
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>نغمة جيبية نقية:</strong> عمود واحد منفرد عند 1× — صفر توافقيات. تبدو فائقة الصفاء، شبه معقّمة، بلا أي ترددات أعلى تلوّن الصوت.">▶ موجة جيبية (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>بيانو (عينة):</strong> نغمة أساسية قوية مدعومة بتوافقيات سفلية مستديرة تتلاشى بلطف كلما صعدنا — مما يمنح البيانو جسمه الدافئ الممتلئ.">▶ عينة بيانو (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>جيتار (عينة):</strong> الأوتار المنقورة تحشد طاقة أكبر بوضوح في الأعمدة الوسطى والعليا — وهناك تعيش لمعة النقر والهجوم الواضح.">▶ عينة جيتار (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>وتريات (عينة):</strong> يُبقي القوس حتى التوافقيات العالية (6×–10×) نشطة باستمرار — ليصنع بريقاً حريرياً يخترق المزيج بسهولة.">▶ عينة وتريات (C4)</button>
         </div>
 
         <div class="freq-spec-bars" dir="ltr">
@@ -925,14 +925,14 @@ function renderPhysicsReferenceHTML_AR() {
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">أوكتاف (2:1)</button>
-        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">خامسة (3:2)</button>
-        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">رابعة (4:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">ثالثة كبيرة (5:4)</button>
-        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">ثالثة صغيرة (6:5)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">سادسة كبيرة (5:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">ترايتون (45:32)</button>
-        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">ثانية صغيرة (16:15)</button>
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">أوكتاف (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">خامسة (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">رابعة (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">ثالثة كبيرة (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">ثالثة صغيرة (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">سادسة كبيرة (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">ترايتون (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">ثانية صغيرة (16:15)</button>
       </div>
     </div>
 

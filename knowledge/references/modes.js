@@ -50,10 +50,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="Modi filtern">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA.length})</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Dur-Familie (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Moll-Familie (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Moll-Varianten (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Dur-Familie (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Moll-Familie (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Moll-Varianten (2)</button>
     </div>
 
     <div class="knowledge-list">
@@ -139,10 +139,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="Filter modes">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">All (${MODES_ENCYCLOPEDIA_EN.length})</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Major Family (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Minor Family (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Minor Variants (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">All (${MODES_ENCYCLOPEDIA_EN.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Major Family (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Minor Family (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Minor Variants (2)</button>
     </div>
 
     <div class="knowledge-list">
@@ -226,10 +226,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="Filtrer les modes">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Tous (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Famille majeure (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Famille mineure (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Variantes mineures (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Tous (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Famille majeure (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Famille mineure (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Variantes mineures (2)</button>
     </div>
   `;
 
@@ -315,10 +315,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="Filtrar los modos">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Todos (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Familia mayor (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Familia menor (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Variantes menores (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Todos (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Familia mayor (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Familia menor (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Variantes menores (2)</button>
     </div>
   `;
 
@@ -404,10 +404,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="Filtra i modi">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Tutti (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Famiglia maggiore (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Famiglia minore (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Varianti minori (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Tutti (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Famiglia maggiore (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Famiglia minore (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Varianti minori (2)</button>
     </div>
   `;
 
@@ -495,10 +495,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="Filtruj tryby">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Wszystkie (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Durowe (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Molowe (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Odmiany moll (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Wszystkie (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Durowe (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Molowe (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Odmiany moll (2)</button>
     </div>
 
     <div class="knowledge-list">
@@ -569,10 +569,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="Modları filtrele">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Tümü (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Majör ailesi (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Minör ailesi (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Minör varyantları (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Tümü (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Majör ailesi (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Minör ailesi (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Minör varyantları (2)</button>
     </div>
   `;
 
@@ -660,10 +660,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="Фільтрувати лади">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Усі (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Мажорні (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Мінорні (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Варіанти мінору (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Усі (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Мажорні (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Мінорні (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Варіанти мінору (2)</button>
     </div>
 
     <div class="knowledge-list">
@@ -736,10 +736,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="موڈز فلٹر کریں">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">تمام (${MODES_ENCYCLOPEDIA_UR.length})</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">میجر خاندان (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">مائنر خاندان (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">مائنر اقسام (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">تمام (${MODES_ENCYCLOPEDIA_UR.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">میجر خاندان (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">مائنر خاندان (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">مائنر اقسام (2)</button>
     </div>
 
     <div class="knowledge-list">
@@ -823,10 +823,10 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="تصفية الأنماط">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">الكل (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">عائلة الكبير (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">عائلة الصغير (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">تنويعات الصغير (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">الكل (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">عائلة الكبير (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">عائلة الصغير (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">تنويعات الصغير (2)</button>
     </div>
   `;
 

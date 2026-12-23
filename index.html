@@ -265,7 +265,7 @@
             </div>
           </div>
 
-          <div id="welcomeFocusList" class="welcome-focus-grid" role="radiogroup"></div>
+          <div id="welcomeFocusList" class="welcome-focus-grid" role="group" aria-labelledby="welcomeFocusTitle"></div>
 
           <div id="welcomePathWrap" class="welcome-path-wrap">
             <div class="welcome-path-head">
@@ -436,6 +436,8 @@
   </div>
 
   <div class="app-shell has-bottom-bar">
+    <!-- Erster Tabstopp, nur bei Tastaturfokus sichtbar (js/a11y-focus.js) -->
+    <button type="button" id="skipToContentBtn" class="skip-link" data-i18n="nav.skipToContent">Zum Inhalt</button>
 
     <!-- ==========================================
          TOP APP BAR
@@ -1850,7 +1852,7 @@
         <div class="input-header">
           <span id="inputPromptText" class="input-prompt" role="heading" aria-level="2" tabindex="-1">Tippe Stufe für Takt 4:</span>
           <div class="input-header-actions">
-            <button id="answerSoundToggleBtn" type="button" class="answer-sound-btn hidden" aria-pressed="true" title="Abspielen der richtigen Note ein-/ausschalten (Aus = stumm zur nächsten Note)" data-i18n-title="ex.answerSoundTitle" data-i18n-aria="ex.answerSoundAria">
+            <button id="answerSoundToggleBtn" type="button" class="answer-sound-btn hidden" aria-pressed="true" title="Abspielen der richtigen Note ein-/ausschalten (Aus = stumm zur nächsten Note)" data-i18n-title="ex.answerSoundTitle">
               <svg class="answer-sound-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                 <path class="sound-wave-arc" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -2028,7 +2030,7 @@
         <div class="metro-top-row">
           <div class="metro-bpm-block">
             <div class="metro-bpm-readout">
-              <button id="metroBpmValue" class="metro-bpm-number metro-bpm-trigger" type="button" title="Tippen, um BPM genau einzugeben" aria-label="BPM genau eingeben" data-i18n-title="metro.bpmEditTitle" data-i18n-aria="metro.bpmEditAria"><span class="metro-bpm-digits">120</span></button>
+              <button id="metroBpmValue" class="metro-bpm-number metro-bpm-trigger" type="button" title="Tippen, um BPM genau einzugeben" aria-label="120: BPM genau eingeben" data-i18n-title="metro.bpmEditTitle"><span class="metro-bpm-digits">120</span></button>
               <input id="metroBpmInput" class="metro-bpm-input hidden" type="number" inputmode="numeric" min="30" max="240" step="1" aria-label="Genaue BPM eingeben" data-i18n-aria="metro.bpmInputAria">
               <span class="metro-bpm-unit">BPM</span>
             </div>
@@ -2036,7 +2038,7 @@
           </div>
 
           <div class="metro-tap-wrap">
-            <button id="metroTapCircle" class="metro-tap-circle" type="button" title="Tippen für Live-Tempo (Tap-Tempo)" aria-label="Tap-Tempo" data-i18n-title="metro.tapTitle" data-i18n-aria="metro.tapAria">
+            <button id="metroTapCircle" class="metro-tap-circle" type="button" title="Tippen für Live-Tempo (Tap-Tempo)" data-i18n-title="metro.tapTitle">
               <span class="metro-tap-label" data-i18n="metro.tapLabel">TAP</span>
               <span id="metroTapSub" class="metro-tap-sub" data-i18n="metro.tapHint">Tempo tippen</span>
             </button>
@@ -2163,9 +2165,9 @@
         <div id="tunerDisplay" class="tuner-display is-idle">
           <div class="tuner-display-bar">
             <div id="tunerBadges" class="tuner-badges" aria-live="polite"></div>
-            <div class="tuner-view-toggle" role="radiogroup" aria-label="Anzeige" data-i18n-aria="tuner.viewModeAria">
-              <button id="tunerViewGaugeBtn" class="tuner-view-btn active" type="button" role="radio" aria-checked="true" data-tuner-view="gauge" data-i18n="tuner.viewGauge">Zeiger</button>
-              <button id="tunerViewStrobeBtn" class="tuner-view-btn" type="button" role="radio" aria-checked="false" data-tuner-view="strobe" data-i18n="tuner.viewStrobe">Strobe</button>
+            <div class="tuner-view-toggle" role="group" aria-label="Anzeige" data-i18n-aria="tuner.viewModeAria">
+              <button id="tunerViewGaugeBtn" class="tuner-view-btn active" type="button" aria-pressed="true" data-tuner-view="gauge" data-i18n="tuner.viewGauge">Zeiger</button>
+              <button id="tunerViewStrobeBtn" class="tuner-view-btn" type="button" aria-pressed="false" data-tuner-view="strobe" data-i18n="tuner.viewStrobe">Strobe</button>
             </div>
           </div>
           <svg id="tunerGauge" class="tuner-gauge" viewBox="0 0 300 180" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
@@ -2211,9 +2213,9 @@
 
         <div id="tunerContextRow" class="tuner-context-row hidden"></div>
 
-        <div class="tuner-mode-toggle" role="radiogroup" aria-label="Erkennung" data-i18n-aria="tuner.modeAria">
-          <button id="tunerModeAutoBtn" class="opt-btn tuner-mode-btn active" type="button" role="radio" aria-checked="true" data-tuner-mode="auto" data-i18n="tuner.modeAuto">Automatisch</button>
-          <button id="tunerModeSingleBtn" class="opt-btn tuner-mode-btn" type="button" role="radio" aria-checked="false" data-tuner-mode="single" data-i18n="tuner.modeSingle">Einzelton</button>
+        <div class="tuner-mode-toggle" role="group" aria-label="Erkennung" data-i18n-aria="tuner.modeAria">
+          <button id="tunerModeAutoBtn" class="opt-btn tuner-mode-btn active" type="button" aria-pressed="true" data-tuner-mode="auto" data-i18n="tuner.modeAuto">Automatisch</button>
+          <button id="tunerModeSingleBtn" class="opt-btn tuner-mode-btn" type="button" aria-pressed="false" data-tuner-mode="single" data-i18n="tuner.modeSingle">Einzelton</button>
         </div>
 
         <div id="tunerStringsRow" class="tuner-strings-row"></div>
@@ -2276,9 +2278,9 @@
       <!-- 2. Interaktive Spiel-Klaviatur + Steuerung -->
       <section class="module-card freeplay-kb-card">
         <div class="freeplay-kb-toolbar">
-          <div class="freeplay-mode-group" role="radiogroup" aria-label="Spielmodus" data-i18n-aria="freeplay.modeAria">
-            <button id="freeplayModeLiveBtn" type="button" class="opt-btn freeplay-mode-btn active" role="radio" aria-checked="true" data-freeplay-mode="live" data-i18n="freeplay.modeLive">Frei</button>
-            <button id="freeplayModeHoldBtn" type="button" class="opt-btn freeplay-mode-btn" role="radio" aria-checked="false" data-freeplay-mode="hold" data-i18n="freeplay.modeHold">Akkord bauen</button>
+          <div class="freeplay-mode-group" role="group" aria-label="Spielmodus" data-i18n-aria="freeplay.modeAria">
+            <button id="freeplayModeLiveBtn" type="button" class="opt-btn freeplay-mode-btn active" aria-pressed="true" data-freeplay-mode="live" data-i18n="freeplay.modeLive">Frei</button>
+            <button id="freeplayModeHoldBtn" type="button" class="opt-btn freeplay-mode-btn" aria-pressed="false" data-freeplay-mode="hold" data-i18n="freeplay.modeHold">Akkord bauen</button>
           </div>
 
           <div class="freeplay-oct-controls">
@@ -2586,17 +2588,17 @@
               <button id="droneOctUpBtn" type="button" class="metro-mini-btn" aria-label="Oktave höher" data-i18n-aria="freeplay.octUpAria">+</button>
             </div>
           </div>
-          <div id="droneRootGrid" class="fb-root-grid" role="radiogroup" aria-label="Grundton" data-i18n-aria="fb.rootLabel"></div>
+          <div id="droneRootGrid" class="fb-root-grid" role="group" aria-label="Grundton" data-i18n-aria="fb.rootLabel"></div>
         </div>
 
         <div class="fb-param-block">
           <span class="fb-param-label" data-i18n="drone.voicingLabel">Schichtung</span>
-          <div id="droneVoicingGrid" class="drone-option-grid" role="radiogroup" aria-label="Schichtung" data-i18n-aria="drone.voicingLabel"></div>
+          <div id="droneVoicingGrid" class="drone-option-grid" role="group" aria-label="Schichtung" data-i18n-aria="drone.voicingLabel"></div>
         </div>
 
         <div class="fb-param-block">
           <span class="fb-param-label" data-i18n="drone.timbreLabel">Klangfarbe</span>
-          <div id="droneTimbreGrid" class="drone-option-grid" role="radiogroup" aria-label="Klangfarbe" data-i18n-aria="drone.timbreLabel"></div>
+          <div id="droneTimbreGrid" class="drone-option-grid" role="group" aria-label="Klangfarbe" data-i18n-aria="drone.timbreLabel"></div>
         </div>
       </section>
 
@@ -2717,18 +2719,18 @@
         </div>
 
         <!-- Umkehrungen (Akkord-Modus) -->
-        <div id="pgInversionPills" class="fb-voicing-pills" role="radiogroup"></div>
+        <div id="pgInversionPills" class="fb-voicing-pills" role="group"></div>
       </section>
 
       <!-- 3a. Parameter: Akkorde -->
       <section id="pgChordParamsCard" class="module-card fb-params-card" role="tabpanel" aria-labelledby="pgTabChordsBtn">
         <div class="fb-param-block">
           <span class="fb-param-label" data-i18n="fb.rootLabel">Grundton</span>
-          <div id="pgChordRootGrid" class="fb-root-grid" role="radiogroup" aria-label="Grundton" data-i18n-aria="fb.rootLabel"></div>
+          <div id="pgChordRootGrid" class="fb-root-grid" role="group" aria-label="Grundton" data-i18n-aria="fb.rootLabel"></div>
         </div>
         <div class="fb-param-block">
           <span class="fb-param-label" data-i18n="fb.qualityLabel">Akkordtyp / Qualität</span>
-          <div id="pgQualityGrid" class="fb-quality-grid" role="radiogroup" aria-label="Akkordtyp / Qualität" data-i18n-aria="fb.qualityLabel"></div>
+          <div id="pgQualityGrid" class="fb-quality-grid" role="group" aria-label="Akkordtyp / Qualität" data-i18n-aria="fb.qualityLabel"></div>
         </div>
         <div class="fb-legend-row">
           <span class="fb-legend-item"><span class="pg-legend-dot is-root"></span><span data-i18n="fb.legendRoot">Grundton (1)</span></span>
@@ -2752,11 +2754,11 @@
       <section id="pgScaleParamsCard" class="module-card fb-params-card hidden" role="tabpanel" aria-labelledby="pgTabScalesBtn">
         <div class="fb-param-block">
           <span class="fb-param-label" data-i18n="fb.scaleRootLabel">Grundton der Tonleiter</span>
-          <div id="pgScaleRootGrid" class="fb-root-grid" role="radiogroup" aria-label="Grundton der Tonleiter" data-i18n-aria="fb.scaleRootLabel"></div>
+          <div id="pgScaleRootGrid" class="fb-root-grid" role="group" aria-label="Grundton der Tonleiter" data-i18n-aria="fb.scaleRootLabel"></div>
         </div>
         <div class="fb-param-block">
           <span class="fb-param-label" data-i18n="fb.scaleTypeLabel">Tonleiter / Modus</span>
-          <div id="pgScaleTypeGrid" class="fb-scale-type-grid" role="radiogroup" aria-label="Tonleiter / Modus" data-i18n-aria="fb.scaleTypeLabel"></div>
+          <div id="pgScaleTypeGrid" class="fb-scale-type-grid" role="group" aria-label="Tonleiter / Modus" data-i18n-aria="fb.scaleTypeLabel"></div>
         </div>
         <div class="fb-legend-row">
           <span class="fb-legend-item"><span class="pg-legend-dot is-root"></span><span data-i18n="fb.legendRoot">Grundton (1)</span></span>
@@ -3106,6 +3108,13 @@
                   <span id="exerciseHapticsHint" data-i18n="settings.exerciseHapticsHint">Ein Impuls bei richtiger Antwort, zwei bei falscher. Keine Vibration bei MIDI-Eingabe.</span>
                 </div>
                 <button type="button" id="exerciseHapticsSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="exerciseHapticsLabel" aria-describedby="exerciseHapticsHint"></button>
+              </div>
+              <div id="keyShortcutsRow" class="settings-row settings-switch-row hidden">
+                <div class="settings-row-txt">
+                  <b id="keyShortcutsLabel" data-i18n="settings.keyShortcuts">Tastenkürzel</b>
+                  <span id="keyShortcutsHint" data-i18n="settings.keyShortcutsHint">Einzelne Buchstaben und Ziffern spielen Töne oder wählen Antworten.</span>
+                </div>
+                <button type="button" id="keyShortcutsSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="keyShortcutsLabel" aria-describedby="keyShortcutsHint"></button>
               </div>
               <div class="settings-row settings-switch-row">
                 <div class="settings-row-txt">
@@ -4168,7 +4177,7 @@
                 </label>
               </div>
 
-              <div id="cpSvPad" class="cp-sv-pad" role="slider" aria-label="Sättigung und Helligkeit">
+              <div id="cpSvPad" class="cp-sv-pad" role="slider" tabindex="0" aria-label="Sättigung und Helligkeit" data-i18n-aria="space.svPadLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="cp-sv-white"></div>
                 <div class="cp-sv-black"></div>
                 <div id="cpSvThumb" class="cp-sv-thumb"></div>
@@ -4666,6 +4675,7 @@
   <script src="js/tempo-display.js"></script>
   <script src="js/notation-terms.js"></script>
   <script src="js/navigation.js"></script>
+  <script src="js/a11y-focus.js"></script>
   <script src="js/knowledge-ui.js"></script>
   <script src="js/rhythm-wheel.js"></script>
   <script src="js/categories-notation.js"></script>

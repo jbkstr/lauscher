@@ -899,7 +899,7 @@ function renderRhythmTapPad() {
   if (!wrap || !ex || ex.type !== "rhythm-tap") return;
 
   wrap.innerHTML = `
-    <button id="rhythmTapPadBtn" type="button" class="rhythm-tap-pad" aria-label="${tr("Rhythmus-Tap-Pad", "Rhythm Tap Pad")}">
+    <button id="rhythmTapPadBtn" type="button" class="rhythm-tap-pad">
       <div class="rhythm-pad-icon" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="8"/>

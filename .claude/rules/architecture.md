@@ -37,6 +37,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 - `state.js`: `AppState`, `state`, `audioEngine`, Theme-/Sprach-/Settings-Sync, `applyPracticeProgressToSettings`.
 - `achievements.js`: Meilensteine, Titel & Bonus-Themes. Zum Testen: [dev/lauscher-dev-profile.json](../../dev/lauscher-dev-profile.json) über „Profil laden“ schaltet alles frei (nach neuen Meilensteinen `python3 scripts/build-dev-profile.py`).
 - `navigation.js`: Routing (`switchView`), History, Modals (`setModalVisibility`, `MODAL_BACKDROP_IDS`), Popovers (`PILL_POPOVER_PAIRS`, `hasOpenTransientPopover`), Capacitor-Brücke, Tab-Swipe, Über-/Rechts-Fenster, Startseiten-Zitate.
+- `a11y-focus.js`: Seitenwechsel (Fenstertitel, Fokus am Seitenanfang), Fokus-Wächter beim Neuaufbau, Tasten für Aufklapplisten, Sprunglink, abschaltbare Einzeltasten, `setToggleActive`, `nameWithVisibleText`.
 - `profile.js`: Mixer-Sync, Home-Schnellmix, Konto, eigene Dropdowns, Farb-Editor, Toasts (`showUndoToast`), Profil-Sicherung & Reset.
 - `categories.js` + `categories-notation.js`: Kategorie-Seiten (`#viewCategory`, `CATEGORY_PAGE_BUILDERS`, Notationsauswahl ausgelagert), Stufen-Fortschritt (`profile.levelStats`), Kategorie-Hilfen.
 - `generators.js`: Sitzungs-Gedächtnis & alle Übungs-Generatoren (`generateExercise`).

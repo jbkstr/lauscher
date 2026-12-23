@@ -387,10 +387,10 @@ function renderKeysReferenceHTML_TR(circleFilter = "all") {
     </div>
 
     <div class="k-filter-row" aria-label="Tonaliteleri donanıma göre filtrele">
-      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">12 tonalitenin tümü</button>
-      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">Do / Lam (0 değ.)</button>
-      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Diyezler (♯)</button>
-      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Bemoller (♭)</button>
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">12 tonalitenin tümü</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">Do / Lam (0 değ.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Diyezler (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Bemoller (♭)</button>
     </div>
   `;
 
@@ -529,10 +529,10 @@ function renderModesReferenceHTML_TR(familyFilter = "all") {
     </article>
 
     <div class="k-filter-row" aria-label="Modları filtrele">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Tümü (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Majör ailesi (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Minör ailesi (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Minör varyantları (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Tümü (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Majör ailesi (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Minör ailesi (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Minör varyantları (2)</button>
     </div>
   `;
 
@@ -865,10 +865,10 @@ function renderPhysicsReferenceHTML_TR() {
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Saf sinüs:</strong> 1× üzerinde tek bir çubuk, sıfır doğuşkan. Rengini değiştiren tiz frekanslar olmadan çok pürüzsüz, neredeyse nötr bir ses.">▶ Sinüs (Do4)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piyano (örnek):</strong> Güçlü kök ses ve yukarı doğru yumuşakça sönen dolgun ilk doğuşkanlar: o sıcak yuvarlaklık buradan gelir.">▶ Piyano (Do4 örneği)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitar (örnek):</strong> Çekilen tel spektrumun orta ve üst-orta bölgesine çok daha fazla enerji yükler: atağa keskinlik ve parlaklık veren budur.">▶ Gitar (Do4 örneği)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Yaylılar (örnek):</strong> Yay tiz doğuşkanları da (6×–10×) kesintisiz besler ve mikste kolayca öne çıkan o ipeksi dokuyu kazandırır.">▶ Yaylılar (Do4 örneği)</button>
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Saf sinüs:</strong> 1× üzerinde tek bir çubuk, sıfır doğuşkan. Rengini değiştiren tiz frekanslar olmadan çok pürüzsüz, neredeyse nötr bir ses.">▶ Sinüs (Do4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piyano (örnek):</strong> Güçlü kök ses ve yukarı doğru yumuşakça sönen dolgun ilk doğuşkanlar: o sıcak yuvarlaklık buradan gelir.">▶ Piyano (Do4 örneği)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitar (örnek):</strong> Çekilen tel spektrumun orta ve üst-orta bölgesine çok daha fazla enerji yükler: atağa keskinlik ve parlaklık veren budur.">▶ Gitar (Do4 örneği)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Yaylılar (örnek):</strong> Yay tiz doğuşkanları da (6×–10×) kesintisiz besler ve mikste kolayca öne çıkan o ipeksi dokuyu kazandırır.">▶ Yaylılar (Do4 örneği)</button>
         </div>
 
         <div class="freq-spec-bars">
@@ -925,14 +925,14 @@ function renderPhysicsReferenceHTML_TR() {
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Oktav (2:1)</button>
-        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Beşli (3:2)</button>
-        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Dörtlü (4:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">Büyük 3'lü (5:4)</button>
-        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">Küçük 3'lü (6:5)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">Büyük 6'lı (5:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Triton (45:32)</button>
-        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">Küçük 2'li (16:15)</button>
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">Oktav (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">Beşli (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">Dörtlü (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">Büyük 3'lü (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">Küçük 3'lü (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">Büyük 6'lı (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">Triton (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">Küçük 2'li (16:15)</button>
       </div>
     </div>
 

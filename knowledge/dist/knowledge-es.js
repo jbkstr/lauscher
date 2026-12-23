@@ -387,10 +387,10 @@ function renderKeysReferenceHTML_ES(circleFilter = "all") {
     </div>
 
     <div class="k-filter-row" aria-label="Filtrar las tonalidades por armadura">
-      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">Las 12 tonalidades</button>
-      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">Do / Lam (0 alt.)</button>
-      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Sostenidos (♯)</button>
-      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Bemoles (♭)</button>
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Las 12 tonalidades</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">Do / Lam (0 alt.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Sostenidos (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Bemoles (♭)</button>
     </div>
   `;
 
@@ -529,10 +529,10 @@ function renderModesReferenceHTML_ES(familyFilter = "all") {
     </article>
 
     <div class="k-filter-row" aria-label="Filtrar los modos">
-      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Todos (9)</button>
-      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Familia mayor (3)</button>
-      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Familia menor (4)</button>
-      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Variantes menores (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Todos (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Familia mayor (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Familia menor (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Variantes menores (2)</button>
     </div>
   `;
 
@@ -865,10 +865,10 @@ function renderPhysicsReferenceHTML_ES() {
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Sinusoide pura:</strong> Una sola barra en 1×, cero armónicos. Un sonido muy liso, casi neutro, sin frecuencias agudas que lo coloreen.">▶ Sinusoide (Do4)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Fundamental sólida y primeros armónicos redondos que se apagan con suavidad hacia arriba: de ahí esa redondez cálida.">▶ Piano (sample Do4)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitarra (sample):</strong> La cuerda pulsada inyecta claramente más energía en la parte media y alta del espectro: eso da el mordiente y el chasquido del ataque.">▶ Guitarra (sample Do4)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Cuerdas (sample):</strong> El arco mantiene incluso los armónicos agudos (6×–10×) de forma continua, ofreciendo ese grano sedoso que atraviesa fácilmente una mezcla.">▶ Cuerdas (sample Do4)</button>
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Sinusoide pura:</strong> Una sola barra en 1×, cero armónicos. Un sonido muy liso, casi neutro, sin frecuencias agudas que lo coloreen.">▶ Sinusoide (Do4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Fundamental sólida y primeros armónicos redondos que se apagan con suavidad hacia arriba: de ahí esa redondez cálida.">▶ Piano (sample Do4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitarra (sample):</strong> La cuerda pulsada inyecta claramente más energía en la parte media y alta del espectro: eso da el mordiente y el chasquido del ataque.">▶ Guitarra (sample Do4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Cuerdas (sample):</strong> El arco mantiene incluso los armónicos agudos (6×–10×) de forma continua, ofreciendo ese grano sedoso que atraviesa fácilmente una mezcla.">▶ Cuerdas (sample Do4)</button>
         </div>
 
         <div class="freq-spec-bars">
@@ -925,14 +925,14 @@ function renderPhysicsReferenceHTML_ES() {
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Octava (2:1)</button>
-        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Quinta (3:2)</button>
-        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Cuarta (4:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">3.ª may (5:4)</button>
-        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">3.ª men (6:5)</button>
-        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">6.ª may (5:3)</button>
-        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Tritono (45:32)</button>
-        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">2.ª men (16:15)</button>
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">Octava (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">Quinta (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">Cuarta (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">3.ª may (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">3.ª men (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">6.ª may (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">Tritono (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">2.ª men (16:15)</button>
       </div>
     </div>
 

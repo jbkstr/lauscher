@@ -207,7 +207,7 @@ function renderDroneRootGrid() {
   const ds = getDroneState();
   host.innerHTML = Array.from({ length: 12 }, (_, pc) => {
     const active = pc === ds.pc;
-    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-drone-pc="${pc}">${escapeHtml(formatDronePitchClass(pc))}</button>`;
+    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" aria-pressed="${active}" data-drone-pc="${pc}">${escapeHtml(formatDronePitchClass(pc))}</button>`;
   }).join("");
 }
 
@@ -218,7 +218,7 @@ function renderDroneOptionGrids() {
     voicingHost.innerHTML = getDroneVoicingOptions().map(opt => {
       const active = opt.id === ds.voicing;
       return `
-        <button type="button" class="opt-btn opt-btn-stacked drone-opt-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-drone-voicing="${opt.id}">
+        <button type="button" class="opt-btn opt-btn-stacked drone-opt-btn${active ? " active" : ""}" aria-pressed="${active}" data-drone-voicing="${opt.id}">
           <span class="opt-btn-line-main" dir="ltr">${escapeHtml(opt.main)}</span>
           <span class="opt-btn-line-sub">${escapeHtml(opt.sub)}</span>
         </button>`;
@@ -228,7 +228,7 @@ function renderDroneOptionGrids() {
   if (timbreHost) {
     timbreHost.innerHTML = getDroneTimbreOptions().map(opt => {
       const active = opt.id === ds.timbre;
-      return `<button type="button" class="opt-btn drone-opt-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-drone-timbre="${opt.id}">${escapeHtml(opt.label)}</button>`;
+      return `<button type="button" class="opt-btn drone-opt-btn${active ? " active" : ""}" aria-pressed="${active}" data-drone-timbre="${opt.id}">${escapeHtml(opt.label)}</button>`;
     }).join("");
   }
 }
@@ -309,17 +309,17 @@ function syncDroneView() {
   document.querySelectorAll("#droneRootGrid [data-drone-pc]").forEach(btn => {
     const active = Number(btn.dataset.dronePc) === ds.pc;
     btn.classList.toggle("active", active);
-    btn.setAttribute("aria-checked", String(active));
+    btn.setAttribute("aria-pressed", String(active));
   });
   document.querySelectorAll("#droneVoicingGrid [data-drone-voicing]").forEach(btn => {
     const active = btn.dataset.droneVoicing === ds.voicing;
     btn.classList.toggle("active", active);
-    btn.setAttribute("aria-checked", String(active));
+    btn.setAttribute("aria-pressed", String(active));
   });
   document.querySelectorAll("#droneTimbreGrid [data-drone-timbre]").forEach(btn => {
     const active = btn.dataset.droneTimbre === ds.timbre;
     btn.classList.toggle("active", active);
-    btn.setAttribute("aria-checked", String(active));
+    btn.setAttribute("aria-pressed", String(active));
   });
 
   renderDroneTargetGrid();

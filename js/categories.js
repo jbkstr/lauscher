@@ -1207,7 +1207,7 @@ function applyCategoryProgressResetSelection() {
       if (typeof announceForScreenReader === "function") {
         announceForScreenReader(tr("Fortschritt wiederhergestellt.", "Progress restored."));
       }
-    });
+    }, { returnFocus: "#categoryProgressResetBtn" });
     const undoBtn = document.querySelector("#appToast .app-toast-action");
     if (undoBtn) undoBtn.focus?.({ preventScroll: true });
   }
@@ -1353,7 +1353,7 @@ function syncCategoryDetailsUI() {
   document.querySelectorAll("[data-category-details-toggle]").forEach(btn => {
     btn.classList.toggle("is-active", enabled);
     btn.setAttribute("aria-checked", String(enabled));
-    btn.setAttribute("aria-label", ariaText);
+    btn.setAttribute("aria-label", nameWithVisibleText(labelText, ariaText));
     const lbl = btn.querySelector(".category-details-inline-label");
     if (lbl) lbl.textContent = labelText;
   });
@@ -1376,7 +1376,7 @@ function createCategoryDetailsToggleButton() {
   btn.className = "category-details-inline-toggle";
   btn.setAttribute("role", "switch");
   btn.setAttribute("aria-checked", String(isCategoryDetailsEnabled()));
-  btn.setAttribute("aria-label", ariaText);
+  btn.setAttribute("aria-label", nameWithVisibleText(labelText, ariaText));
   btn.dataset.categoryDetailsToggle = "1";
   btn.innerHTML =
     `<span class="category-details-inline-label">${escapeHtml(labelText)}</span>` +
@@ -2377,7 +2377,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
               <span class="notation-key-quick-label">${tr("1. Grundton / Tonart:", "1. Root / Key:")}</span>
               <div class="notation-key-quick-row">
                 ${rootOptions.map(opt => `
-                  <button type="button" class="k-filter-pill${curRoot === opt ? " active" : ""}" data-int-custom-root="${opt}">
+                  <button type="button" class="k-filter-pill${curRoot === opt ? " active" : ""}" aria-pressed="${curRoot === opt}" data-int-custom-root="${opt}">
                     ${escapeHtml(getIntervalCustomRootLabel(opt))}
                   </button>
                 `).join("")}
@@ -2387,7 +2387,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
               <span class="notation-key-quick-label">${tr("2. Tonleiter / Modus:", "2. Scale / Mode:")}</span>
               <div class="notation-key-quick-row">
                 ${scaleIds.map(sid => `
-                  <button type="button" class="k-filter-pill${curScale === sid ? " active" : ""}" data-int-custom-scale="${sid}">
+                  <button type="button" class="k-filter-pill${curScale === sid ? " active" : ""}" aria-pressed="${curScale === sid}" data-int-custom-scale="${sid}">
                     ${escapeHtml(getLocalizedIntervalCustomScaleLabel(sid))}
                   </button>
                 `).join("")}
@@ -2397,7 +2397,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
               <span class="notation-key-quick-label">${tr("3. Umfang / Ausschnitt:", "3. Scale Range:")}</span>
               <div class="notation-key-quick-row">
                 ${scopeIds.map(sc => `
-                  <button type="button" class="k-filter-pill${curScope === sc && !hasManualPool ? " active" : ""}" data-int-custom-scope="${sc}">
+                  <button type="button" class="k-filter-pill${curScope === sc && !hasManualPool ? " active" : ""}" aria-pressed="${curScope === sc && !hasManualPool}" data-int-custom-scope="${sc}">
                     ${escapeHtml(getLocalizedIntervalCustomScopeLabel(sc))}
                   </button>
                 `).join("")}
@@ -3306,8 +3306,8 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
             <div class="notation-key-quick-group">
               <span class="notation-key-quick-label">${tr("1. Tongeschlecht:", "1. Tonality:")}</span>
               <div class="notation-key-quick-row">
-                <button type="button" class="k-filter-pill${curTonality === "major" ? " active" : ""}" data-solf-custom-tonality="major">${tr("Dur", "Major")}</button>
-                <button type="button" class="k-filter-pill${curTonality === "minor" ? " active" : ""}" data-solf-custom-tonality="minor">${tr("Moll", "Minor")}</button>
+                <button type="button" class="k-filter-pill${curTonality === "major" ? " active" : ""}" aria-pressed="${curTonality === "major"}" data-solf-custom-tonality="major">${tr("Dur", "Major")}</button>
+                <button type="button" class="k-filter-pill${curTonality === "minor" ? " active" : ""}" aria-pressed="${curTonality === "minor"}" data-solf-custom-tonality="minor">${tr("Moll", "Minor")}</button>
               </div>
             </div>
             <div class="notation-key-quick-group">
@@ -3315,7 +3315,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
               <div class="notation-key-quick-row">
                 ${keyOrder.map(k => {
                   const lbl = k === "random" ? tr("Zufall", "Random") : getKeyDisplayName(k, curTonality);
-                  return `<button type="button" class="k-filter-pill${k === curKey ? " active" : ""}" data-solf-custom-key="${k}">${escapeHtml(lbl)}</button>`;
+                  return `<button type="button" class="k-filter-pill${k === curKey ? " active" : ""}" aria-pressed="${k === curKey}" data-solf-custom-key="${k}">${escapeHtml(lbl)}</button>`;
                 }).join("")}
               </div>
             </div>
@@ -3323,15 +3323,15 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
               <span class="notation-key-quick-label">${tr("3. Tonraum:", "3. Scale Range:")}</span>
               <div class="notation-key-quick-row">
                 ${rangeDefs.map(r => `
-                  <button type="button" class="k-filter-pill${r.id === curRange ? " active" : ""}" data-solf-custom-range="${r.id}">${escapeHtml(r.label)}</button>
+                  <button type="button" class="k-filter-pill${r.id === curRange ? " active" : ""}" aria-pressed="${r.id === curRange}" data-solf-custom-range="${r.id}">${escapeHtml(r.label)}</button>
                 `).join("")}
               </div>
             </div>
             <div class="notation-key-quick-group">
               <span class="notation-key-quick-label">${tr("4. Oktavlage:", "4. Octave Register:")}</span>
               <div class="notation-key-quick-row">
-                <button type="button" class="k-filter-pill${curOct === "single" ? " active" : ""}" data-solf-custom-oct="single">${tr("1 Oktave", "1 Octave")}</button>
-                <button type="button" class="k-filter-pill${curOct === "multi" ? " active" : ""}" data-solf-custom-oct="multi">${tr("Mehrere Oktaven", "Multi-Octave")}</button>
+                <button type="button" class="k-filter-pill${curOct === "single" ? " active" : ""}" aria-pressed="${curOct === "single"}" data-solf-custom-oct="single">${tr("1 Oktave", "1 Octave")}</button>
+                <button type="button" class="k-filter-pill${curOct === "multi" ? " active" : ""}" aria-pressed="${curOct === "multi"}" data-solf-custom-oct="multi">${tr("Mehrere Oktaven", "Multi-Octave")}</button>
               </div>
             </div>
           </div>

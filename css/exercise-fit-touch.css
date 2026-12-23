@@ -4951,6 +4951,16 @@
 .tv-empty-bar-hint {
   fill: var(--text-muted);
 }
+/* Saum in Kartenfarbe: unterbricht die mittlere Notenlinie, sonst wirkt der Hinweis durchgestrichen */
+.tv-empty-bar-hint {
+  paint-order: stroke;
+  stroke: var(--surface-card);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+}
+.tv-staff-band.is-active .tv-empty-bar-hint {
+  stroke: var(--surface-white, var(--surface-card));
+}
 .tv-system-brace {
   opacity: 0.75;
 }

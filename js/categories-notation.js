@@ -382,7 +382,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       const shortName = getLocalizedNotationKeySigName(sigId, true).replace(/-Dur$| Major$| majeur$| мажор$/i, "");
       const activeCls = selectedKeyMode === sigId ? " active" : "";
       return `
-        <button type="button" class="notation-key-sig-btn${activeCls}" data-notation-keymode="${sigId}">
+        <button type="button" class="notation-key-sig-btn${activeCls}" aria-pressed="${selectedKeyMode === sigId}" data-notation-keymode="${sigId}">
           <span class="notation-key-sig-name">${escapeHtml(shortName)}</span>
           <span class="notation-key-sig-badge">${escapeHtml(badge)}</span>
         </button>
@@ -457,7 +457,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       <div class="notation-key-toolbar">
         <div class="notation-key-pool-row">
           ${KEY_POOL_CHIPS.map(ch => `
-            <button type="button" class="k-filter-pill${selectedKeyMode === ch.id ? " active" : ""}" data-notation-keymode="${ch.id}">
+            <button type="button" class="k-filter-pill${selectedKeyMode === ch.id ? " active" : ""}" aria-pressed="${selectedKeyMode === ch.id}" data-notation-keymode="${ch.id}">
               ${escapeHtml(ch.label)}
             </button>
           `).join("")}

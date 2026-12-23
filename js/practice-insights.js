@@ -648,14 +648,13 @@ function renderPracticeCalendar() {
     }
   }
 
-  // Wochentags-Köpfe (schmal) ab dem ersten Wochentag der Sprache
+  // Wochentags-Köpfe (schmal) ab dem ersten Wochentag der Sprache; vorgelesen steht der Wochentag im Namen jedes Tages
   const refSunday = new Date(2024, 0, 7); // ein Sonntag
   const heads = Array.from({ length: 7 }, (_, i) => {
     const date = new Date(refSunday);
     date.setDate(refSunday.getDate() + ((firstWeekday + i) % 7));
     const narrow = formatPracticeCalendarDate(date, { weekday: "narrow" });
-    const long = formatPracticeCalendarDate(date, { weekday: "long" });
-    return `<span class="practice-cal-head" role="columnheader" aria-label="${escapeHtml(long)}">${escapeHtml(narrow)}</span>`;
+    return `<span class="practice-cal-head" aria-hidden="true">${escapeHtml(narrow)}</span>`;
   }).join("");
 
   const isCurrentMonth = _practiceCalendarMonthOffset === 0;
@@ -674,9 +673,9 @@ function renderPracticeCalendar() {
       <button type="button" class="practice-cal-nav-btn" data-practice-cal-step="-1" aria-label="${escapeHtml(tr("Vorheriger Monat", "Previous month"))}"${isOldest ? " disabled" : ""}>${chevron(-1)}</button>
       <button type="button" class="practice-cal-nav-btn" data-practice-cal-step="1" aria-label="${escapeHtml(tr("Nächster Monat", "Next month"))}"${isCurrentMonth ? " disabled" : ""}>${chevron(1)}</button>
     </div>
-    <div class="practice-cal-grid" role="grid" aria-label="${escapeHtml(monthLabel)}">
-      <div class="practice-cal-row" role="row">${heads}</div>
-      <div class="practice-cal-row practice-cal-days" role="row">${cells.join("")}</div>
+    <div class="practice-cal-grid" role="group" aria-label="${escapeHtml(monthLabel)}">
+      <div class="practice-cal-row">${heads}</div>
+      <div class="practice-cal-row practice-cal-days">${cells.join("")}</div>
     </div>
     <div class="practice-cal-legend" aria-hidden="true">
       <span class="practice-cal-legend-exam">
@@ -696,7 +695,6 @@ function renderPracticeCalendar() {
     btn.addEventListener("click", () => {
       _practiceCalendarMonthOffset += Number(btn.dataset.practiceCalStep) || 0;
       renderPracticeCalendar();
-      host.querySelector(`[data-practice-cal-step="${btn.dataset.practiceCalStep}"]:not([disabled])`)?.focus();
     });
   });
 

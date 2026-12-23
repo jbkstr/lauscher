@@ -619,6 +619,9 @@ function syncModalAccessibility(modalName) {
   }
   if (focusTarget && focusTarget.isConnected && !focusTarget.closest("[inert], .hidden, .modal-hidden")) {
     try { focusTarget.focus({ preventScroll: true }); } catch (_) {}
+  } else if (returnEl && typeof focusViewStart === "function") {
+    // Der Auslöser ist mit dem Schließen verschwunden (z. B. gelöschter Eintrag)
+    focusViewStart();
   }
 }
 
@@ -2265,7 +2268,10 @@ function switchView(targetView, options = {}) {
   }
 
   document.querySelectorAll(".nav-tab").forEach(tab => {
-    tab.classList.toggle("active", Boolean(activeTab && tab.dataset.nav === activeTab));
+    const isCurrent = Boolean(activeTab && tab.dataset.nav === activeTab);
+    tab.classList.toggle("active", isCurrent);
+    if (isCurrent) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
   });
 
   state.updateHeaderSubtext();

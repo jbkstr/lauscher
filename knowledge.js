@@ -955,12 +955,12 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
 
     return `
       <text class="cof-sig-label ${isCenter ? "is-selected" : ""}" x="${sigPt.x.toFixed(1)}" y="${sigPt.y.toFixed(1)}">${item.sigShort}</text>
-      <g class="${majClasses.join(" ")}" role="button" tabindex="0" data-cof-idx="${item.idx}" data-cof-target-ring="major" aria-label="${d.majorFull}">
+      <g class="${majClasses.join(" ")}" role="button" tabindex="0" data-cof-idx="${item.idx}" data-cof-target-ring="major" aria-pressed="${isCenter && safeRing === "major"}" aria-label="${nameWithVisibleText(`${d.majorWheel} ${majRoleTag}`, d.majorFull)}">
         <path class="cof-wedge-path" d="${majPath}"/>
         <text class="cof-wedge-label" x="${majLblPt.x.toFixed(1)}" y="${(majRoleTag ? majLblPt.y - 3.5 : majLblPt.y).toFixed(1)}"${majFontSize}>${d.majorWheel}</text>
         ${majRoleTag ? `<text class="cof-wedge-role-tag" x="${majRolePt.x.toFixed(1)}" y="${majRolePt.y.toFixed(1)}">${majRoleTag}</text>` : ""}
       </g>
-      <g class="${minClasses.join(" ")}" role="button" tabindex="0" data-cof-idx="${item.idx}" data-cof-target-ring="minor" aria-label="${d.minorFull}">
+      <g class="${minClasses.join(" ")}" role="button" tabindex="0" data-cof-idx="${item.idx}" data-cof-target-ring="minor" aria-pressed="${isCenter && safeRing === "minor"}" aria-label="${nameWithVisibleText(`${d.minorWheel} ${minRoleTag}`, d.minorFull)}">
         <path class="cof-wedge-path" d="${minPath}"/>
         <text class="cof-wedge-label" x="${minLblPt.x.toFixed(1)}" y="${(minRoleTag ? minLblPt.y - 2.5 : minLblPt.y).toFixed(1)}"${minFontSize}>${d.minorWheel}</text>
         ${minRoleTag ? `<text class="cof-wedge-role-tag" x="${minRolePt.x.toFixed(1)}" y="${minRolePt.y.toFixed(1)}">${minRoleTag}</text>` : ""}
@@ -1046,8 +1046,8 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
       <section class="cof-lab-card" aria-label="${lc("Interaktiver Quintenzirkel", "Interactive Circle of Fifths", "Cycle des quintes interactif")}">
         <div class="cof-top-controls">
           <div class="k-filter-row" role="group" aria-label="${lc("Dur oder Moll Fokus", "Major or minor focus", "Choix majeur ou mineur")}">
-            <button class="k-filter-pill ${safeRing === "major" ? "active" : ""}" data-cof-ring="major">${lc("Dur (Außen)", "Major (Outer)", "Majeur (Ext.)")}</button>
-            <button class="k-filter-pill ${safeRing === "minor" ? "active" : ""}" data-cof-ring="minor">${lc("Moll (Innen)", "Minor (Inner)", "Mineur (Int.)")}</button>
+            <button class="k-filter-pill ${safeRing === "major" ? "active" : ""}" aria-pressed="${safeRing === "major"}" data-cof-ring="major">${lc("Dur (Außen)", "Major (Outer)", "Majeur (Ext.)")}</button>
+            <button class="k-filter-pill ${safeRing === "minor" ? "active" : ""}" aria-pressed="${safeRing === "minor"}" data-cof-ring="minor">${lc("Moll (Innen)", "Minor (Inner)", "Mineur (Int.)")}</button>
           </div>
           <div class="cof-step-nav">
             <button class="cof-step-btn" data-cof-step="-1" title="${lc("Gegen Uhrzeigersinn (+1♭)", "Move counter-clockwise (+1♭)", "Sens antihoraire (+1♭)")}">◀ −1 ♯ / +1 ♭</button>
@@ -1056,7 +1056,7 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
         </div>
 
         <div class="cof-wheel-wrap">
-          <svg class="cof-wheel-svg" viewBox="5 5 350 350" role="img" aria-label="${lc("Interaktives Quintenzirkel-Rad", "Interactive Circle of Fifths wheel", "Roue interactive du Cycle des quintes")}">
+          <svg class="cof-wheel-svg" viewBox="5 5 350 350" role="group" aria-label="${lc("Interaktives Quintenzirkel-Rad", "Interactive Circle of Fifths wheel", "Roue interactive du Cycle des quintes")}">
             ${wedgesSvg}
             <circle class="cof-center-circle" cx="180" cy="180" r="59"/>
             <text class="cof-center-kicker" x="180" y="153">${safeRing === "minor" ? lc("MOLL", "MINOR", "MINEUR") : lc("DUR", "MAJOR", "MAJEUR")} • ${current.sigShort}</text>
@@ -1199,11 +1199,11 @@ function renderChordsReferenceHTML(familyFilter = "all") {
         <h4>${copy.lexTitle}</h4>
         <p>${copy.lexIntro}</p>
         <div class="k-filter-row" aria-label="${copy.filterAria}" style="margin-top:0.45rem;">
-          <button type="button" class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-chfilter="all">${copy.filterAll} (${all.length})</button>
-          <button type="button" class="k-filter-pill ${familyFilter === "triad" ? "active" : ""}" data-chfilter="triad">${copy.filterTriad} (${countBy("triad")})</button>
-          <button type="button" class="k-filter-pill ${familyFilter === "sus" ? "active" : ""}" data-chfilter="sus">${copy.filterSus} (${countBy("sus")})</button>
-          <button type="button" class="k-filter-pill ${familyFilter === "seventh" ? "active" : ""}" data-chfilter="seventh">${copy.filterSeventh} (${countBy("seventh")})</button>
-          <button type="button" class="k-filter-pill ${familyFilter === "extended" ? "active" : ""}" data-chfilter="extended">${copy.filterExtended} (${countBy("extended")})</button>
+          <button type="button" class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-chfilter="all">${copy.filterAll} (${all.length})</button>
+          <button type="button" class="k-filter-pill ${familyFilter === "triad" ? "active" : ""}" aria-pressed="${familyFilter === "triad"}" data-chfilter="triad">${copy.filterTriad} (${countBy("triad")})</button>
+          <button type="button" class="k-filter-pill ${familyFilter === "sus" ? "active" : ""}" aria-pressed="${familyFilter === "sus"}" data-chfilter="sus">${copy.filterSus} (${countBy("sus")})</button>
+          <button type="button" class="k-filter-pill ${familyFilter === "seventh" ? "active" : ""}" aria-pressed="${familyFilter === "seventh"}" data-chfilter="seventh">${copy.filterSeventh} (${countBy("seventh")})</button>
+          <button type="button" class="k-filter-pill ${familyFilter === "extended" ? "active" : ""}" aria-pressed="${familyFilter === "extended"}" data-chfilter="extended">${copy.filterExtended} (${countBy("extended")})</button>
         </div>
       </article>
 

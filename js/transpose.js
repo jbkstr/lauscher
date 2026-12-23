@@ -354,6 +354,19 @@ function renderTransposeView() {
       <span class="transpose-key-sig" dir="ltr">${escapeHtml(formatTransposeSig(writtenSig))}</span>
     </div>`;
 
+  const lblInstrument = tr("Instrument", "Instrument", {
+    fr: "Instrument", es: "Instrumento", it: "Strumento", pl: "Instrument",
+    tr: "Enstrüman", uk: "Інструмент", ur: "ساز", ar: "الآلة"
+  });
+  const lblKey = tr("Tonart", "Key", {
+    fr: "Tonalité", es: "Tonalidad", it: "Tonalità", pl: "Tonacja",
+    tr: "Ton", uk: "Тональність", ur: "اسکیل", ar: "المقام"
+  });
+  const lblSingleNote = tr("Einzelton umrechnen", "Convert a single note", {
+    fr: "Convertir une note", es: "Convertir una nota", it: "Converti una nota", pl: "Przelicz pojedynczy dźwięk",
+    tr: "Tek nota çevir", uk: "Перерахувати окрему ноту", ur: "ایک سُر بدلیں", ar: "حوّل نغمة واحدة"
+  });
+
   container.innerHTML = `
     <!-- 1. Bühne: klingende ↔ notierte Tonart & Stufenakkorde -->
     <section class="module-card transpose-hero-card">
@@ -399,15 +412,12 @@ function renderTransposeView() {
     <!-- 2. Instrument & Tonart -->
     <section class="module-card fb-params-card transpose-params-card">
       <div class="fb-param-block">
-        <span class="fb-param-label">${escapeHtml(tr("Instrument", "Instrument", {
-          fr: "Instrument", es: "Instrumento", it: "Strumento", pl: "Instrument",
-          tr: "Enstrüman", uk: "Інструмент", ur: "ساز", ar: "الآلة"
-        }))}</span>
-        <div class="transpose-inst-grid" role="radiogroup">
+        <span class="fb-param-label">${escapeHtml(lblInstrument)}</span>
+        <div class="transpose-inst-grid" role="group" aria-label="${escapeHtml(lblInstrument)}">
           ${TRANSPOSE_INSTRUMENTS.map(item => {
             const active = item.id === inst.id;
             return `
-              <button type="button" class="opt-btn opt-btn-stacked drone-opt-btn transpose-inst-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-tr-inst="${item.id}">
+              <button type="button" class="opt-btn opt-btn-stacked drone-opt-btn transpose-inst-btn${active ? " active" : ""}" aria-pressed="${active}" data-tr-inst="${item.id}">
                 <span class="opt-btn-line-main">${escapeHtml(getTransposeInstrumentName(item))}</span>
                 <span class="opt-btn-line-sub" dir="ltr">${escapeHtml(formatTransposePcLabel(writtenToConcertPc(0, item)))} · ${escapeHtml(item.keySigDelta)}</span>
               </button>`;
@@ -417,19 +427,16 @@ function renderTransposeView() {
 
       <div class="fb-param-block">
         <div class="fb-param-head">
-          <span class="fb-param-label">${escapeHtml(tr("Tonart", "Key", {
-            fr: "Tonalité", es: "Tonalidad", it: "Tonalità", pl: "Tonacja",
-            tr: "Ton", uk: "Тональність", ur: "اسکیل", ar: "المقام"
-          }))}</span>
+          <span class="fb-param-label">${escapeHtml(lblKey)}</span>
           <div class="fb-label-mode-group" role="group">
             <button type="button" class="k-filter-pill${keySide === "concert" ? " active" : ""}" data-tr-key-side="concert" aria-pressed="${keySide === "concert"}">${escapeHtml(lblConcert)}</button>
             <button type="button" class="k-filter-pill${keySide === "written" ? " active" : ""}" data-tr-key-side="written" aria-pressed="${keySide === "written"}">${escapeHtml(lblWritten)}</button>
           </div>
         </div>
-        <div class="fb-root-grid" role="radiogroup" dir="ltr">
+        <div class="fb-root-grid" role="group" aria-label="${escapeHtml(lblKey)}" dir="ltr">
           ${keysByPc.map(k => {
             const active = k.pc === activeKeyPc;
-            return `<button type="button" class="fb-root-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-tr-key-pc="${k.pc}">${escapeHtml(getTransposeKeyRootLabel(k, mode))}</button>`;
+            return `<button type="button" class="fb-root-btn${active ? " active" : ""}" aria-pressed="${active}" data-tr-key-pc="${k.pc}">${escapeHtml(getTransposeKeyRootLabel(k, mode))}</button>`;
           }).join("")}
         </div>
       </div>
@@ -439,10 +446,7 @@ function renderTransposeView() {
     <section class="module-card transpose-note-card">
       <div class="freeplay-section-head">
         <div>
-          <h3 class="freeplay-section-title">${escapeHtml(tr("Einzelton umrechnen", "Convert a single note", {
-            fr: "Convertir une note", es: "Convertir una nota", it: "Converti una nota", pl: "Przelicz pojedynczy dźwięk",
-            tr: "Tek nota çevir", uk: "Перерахувати окрему ноту", ur: "ایک سُر بدلیں", ar: "حوّل نغمة واحدة"
-          }))}</h3>
+          <h3 class="freeplay-section-title">${escapeHtml(lblSingleNote)}</h3>
           <p class="freeplay-section-sub">${escapeHtml(tr("Tippe einen Ton – du hörst ihn so, wie er klingt.", "Tap a note – you'll hear how it actually sounds.", {
             fr: "Touchez une note – vous l’entendez telle qu’elle sonne.", es: "Toca una nota: la oirás tal como suena.",
             it: "Tocca una nota: la senti come suona davvero.", pl: "Dotknij dźwięku – usłyszysz, jak naprawdę brzmi.",
@@ -470,10 +474,10 @@ function renderTransposeView() {
         <button type="button" class="transpose-hear-btn" data-tr-hear="1" aria-label="${escapeHtml(hearLabel)}" title="${escapeHtml(hearLabel)}">${getLauscherIconSVG("play", { size: 18 })}</button>
       </div>
 
-      <div class="fb-root-grid" role="radiogroup" dir="ltr">
+      <div class="fb-root-grid" role="group" aria-label="${escapeHtml(lblSingleNote)}" dir="ltr">
         ${Array.from({ length: 12 }, (_, pc) => {
           const active = pc === selPc;
-          return `<button type="button" class="fb-root-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-tr-note-pc="${pc}">${escapeHtml(formatTransposePcLabel(pc))}</button>`;
+          return `<button type="button" class="fb-root-btn${active ? " active" : ""}" aria-pressed="${active}" data-tr-note-pc="${pc}">${escapeHtml(formatTransposePcLabel(pc))}</button>`;
         }).join("")}
       </div>
     </section>

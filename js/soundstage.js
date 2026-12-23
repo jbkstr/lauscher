@@ -820,10 +820,10 @@ function renderSoundstageAnswerUI(ex) {
   const soloTargetLabel = getSoundstageInstrumentLabel(ex.targetInstrumentId);
   const soloBarHtml = showSoloBar ? `
     <div class="ss-reveal-compare">
-      <button type="button" class="btn-tool ss-compare-btn ${!ex.soloRevealActive ? "active" : ""}" data-ss-compare="full">
+      <button type="button" class="btn-tool ss-compare-btn ${!ex.soloRevealActive ? "active" : ""}" aria-pressed="${!ex.soloRevealActive}" data-ss-compare="full">
         ${escapeHtml(tr("Vollmix hören", "Hear Full Mix"))}
       </button>
-      <button type="button" class="btn-tool ss-compare-btn ${ex.soloRevealActive ? "active" : ""}" data-ss-compare="solo">
+      <button type="button" class="btn-tool ss-compare-btn ${ex.soloRevealActive ? "active" : ""}" aria-pressed="${Boolean(ex.soloRevealActive)}" data-ss-compare="solo">
         ${escapeHtml(tf("Solo: {inst}", "Solo: {inst}", { inst: soloTargetLabel }))}
       </button>
     </div>
@@ -898,7 +898,7 @@ function renderSoundstageAnswerUI(ex) {
       const evalState = ex.multiEval?.[t.id] || "";
       return `
         <button type="button"
-          class="ss-multi-inst-btn ${isSelected ? "active" : ""} ${assignedKey ? "is-assigned" : ""} ${evalState === "ok" ? "is-ok" : ""} ${evalState === "wrong" ? "is-wrong" : ""}"
+          class="ss-multi-inst-btn ${isSelected ? "active" : ""} ${assignedKey ? "is-assigned" : ""} ${evalState === "ok" ? "is-ok" : ""} ${evalState === "wrong" ? "is-wrong" : ""}" aria-pressed="${isSelected}"
           data-ss-inst="${t.id}"
           style="--ss-inst-color:${meta.colorHex}">
           <span class="ss-multi-inst-icon">${buildSoundstageInstrumentIconSVG(t.id)}</span>

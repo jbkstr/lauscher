@@ -407,6 +407,12 @@ function getFocusableControls(container) {
   });
 }
 
+// Verloren ist der Fokus auch auf einem Element, das inzwischen gesperrt oder ausgeblendet ist: Der Browser setzt ihn erst
+// beim nächsten Bild auf <body> zurück.
+function isControlFocusLost(el = document.activeElement) {
+  return !el || el === document.body || !el.isConnected || Boolean(el.disabled) || el.getClientRects?.().length === 0;
+}
+
 function rememberControlFocus(container, { fallback = [] } = {}) {
   const active = document.activeElement;
   if (!container || !active || active === container || !container.contains(active)) return () => false;
@@ -424,13 +430,15 @@ function rememberControlFocus(container, { fallback = [] } = {}) {
 
   return () => {
     // Inzwischen hat jemand anderes den Fokus gesetzt (z. B. ein Fenster)
-    const current = document.activeElement;
-    if (current && current !== document.body && current.isConnected) return false;
-    const after = new Map(getFocusableControls(container).filter(item => !item.el.disabled).map(item => [item.key, item.el]));
+    if (!isControlFocusLost()) return false;
+    const isReachable = el => Boolean(el) && !el.disabled && el.getClientRects?.().length !== 0;
+    const after = new Map(getFocusableControls(container).filter(item => isReachable(item.el)).map(item => [item.key, item.el]));
     const byFallback = () => fallback
       .map(selector => container.querySelector(selector) || document.querySelector(selector))
-      .find(el => el && !el.disabled);
-    const target = after.get(order[0]) || byFallback() || after.get(order.find(key => after.has(key))) || after.values().next().value;
+      .find(isReachable);
+    // Als Nachbar nie ein Textfeld: Auf dem Handy ginge sonst die Bildschirmtastatur auf
+    const neighbors = order.map(key => after.get(key)).concat(...after.values()).filter(el => el && !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName));
+    const target = after.get(order[0]) || byFallback() || neighbors[0];
     if (!target) return false;
     target.focus(showRing ? { preventScroll: true } : { preventScroll: true, focusVisible: false });
     return true;

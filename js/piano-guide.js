@@ -512,7 +512,7 @@ function renderPianoGuideRootGrid(hostId, activePc) {
   host.innerHTML = Array.from({ length: 12 }, (_, pc) => {
     const active = pc === activePc;
     const label = pgFormatPc(pc, [3, 8, 10].includes(pc));
-    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-pg-root="${pc}">${escapeHtml(label)}</button>`;
+    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-root="${pc}">${escapeHtml(label)}</button>`;
   }).join("");
 }
 
@@ -522,7 +522,7 @@ function renderPianoGuideQualityGrid(pg) {
   host.innerHTML = FB_CHORD_QUALITIES.map(q => {
     const active = q.id === pg.qualityId;
     const lbl = q.id === "maj" ? tr(q.btn, q.btnEn) : q.btn;
-    return `<button type="button" class="fb-quality-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-pg-quality="${q.id}" title="${escapeHtml(getFretboardQualityLabel(q) || lbl)}">${escapeHtml(lbl)}</button>`;
+    return `<button type="button" class="fb-quality-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-quality="${q.id}" title="${escapeHtml(getFretboardQualityLabel(q) || lbl)}">${escapeHtml(lbl)}</button>`;
   }).join("");
 }
 
@@ -532,7 +532,7 @@ function renderPianoGuideScaleGrid(pg) {
   host.innerHTML = FB_SCALES.map(sc => {
     const active = sc.id === pg.scaleId;
     return `
-      <button type="button" class="fb-scale-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-pg-scale="${sc.id}">
+      <button type="button" class="fb-scale-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-scale="${sc.id}">
         <span class="fb-scale-btn-name">${escapeHtml(tr(sc.de, sc.en))}</span>
         <span class="fb-scale-btn-formula" dir="ltr">${escapeHtml(sc.degrees.join("–"))}</span>
       </button>`;
@@ -628,9 +628,10 @@ function renderPianoGuideChordsTab(pg) {
   const invHost = document.getElementById("pgInversionPills");
   if (invHost) {
     invHost.classList.remove("hidden");
+    invHost.setAttribute("aria-label", tr("Umkehrungen", "Inversions"));
     invHost.innerHTML = Array.from({ length: voicing.maxInversion + 1 }, (_, i) => {
       const active = i === voicing.inversion;
-      return `<button type="button" class="fb-voicing-pill${active ? " active" : ""}" role="radio" aria-checked="${active}" data-pg-inv="${i}">${escapeHtml(getPianoInversionLabel(i))}</button>`;
+      return `<button type="button" class="fb-voicing-pill${active ? " active" : ""}" aria-pressed="${active}" data-pg-inv="${i}">${escapeHtml(getPianoInversionLabel(i))}</button>`;
     }).join("");
   }
 

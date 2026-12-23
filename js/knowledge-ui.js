@@ -620,11 +620,11 @@ function openKnowledgeRef(refKey, options = {}) {
     container.innerHTML = `
       ${typeof getLocalizedIntervalNamingGuideHTML === "function" ? getLocalizedIntervalNamingGuideHTML() : ""}
       <div class="k-filter-row" id="intervalRefFilterRow">
-        <button class="k-filter-pill active" data-ifilter="all">${tr("Alle (15)", "All (15)")}</button>
-        <button class="k-filter-pill" data-ifilter="pure">${tr("Rein & Stabil", "Pure & Stable")}</button>
-        <button class="k-filter-pill" data-ifilter="major">${tr("Dur & Hell", "Major & Bright")}</button>
-        <button class="k-filter-pill" data-ifilter="minor">${tr("Moll & Warm", "Minor & Warm")}</button>
-        <button class="k-filter-pill" data-ifilter="tension">${tr("Spannung & Reibung", "Tension & Grit")}</button>
+        <button class="k-filter-pill active" data-ifilter="all" aria-pressed="true">${tr("Alle (15)", "All (15)")}</button>
+        <button class="k-filter-pill" data-ifilter="pure" aria-pressed="false">${tr("Rein & Stabil", "Pure & Stable")}</button>
+        <button class="k-filter-pill" data-ifilter="major" aria-pressed="false">${tr("Dur & Hell", "Major & Bright")}</button>
+        <button class="k-filter-pill" data-ifilter="minor" aria-pressed="false">${tr("Moll & Warm", "Minor & Warm")}</button>
+        <button class="k-filter-pill" data-ifilter="tension" aria-pressed="false">${tr("Spannung & Reibung", "Tension & Grit")}</button>
       </div>
       <div class="knowledge-list" id="intervalRefCards"></div>
     `;
@@ -646,7 +646,7 @@ function openKnowledgeRef(refKey, options = {}) {
           <article class="knowledge-card">
             <div class="k-card-top-row">
               <span class="k-card-tag is-interval-tag ${tagClass}">${symLabel} • ${item.semitones} ${semiUnit}</span>
-              <button class="k-ratio-btn" data-toggle-ratio="${idx}" title="${item.ratioExplain}">
+              <button class="k-ratio-btn" data-toggle-ratio="${idx}" aria-expanded="false" title="${item.ratioExplain}">
                 <span>ⓘ ${tr("Frequenz", "Ratio")} ${item.ratio}</span>
               </button>
             </div>
@@ -676,6 +676,7 @@ function openKnowledgeRef(refKey, options = {}) {
           if (box) {
             const isHidden = box.classList.toggle("hidden");
             btn.classList.toggle("active", !isHidden);
+            btn.setAttribute("aria-expanded", String(!isHidden));
           }
         });
       });
@@ -687,8 +688,7 @@ function openKnowledgeRef(refKey, options = {}) {
 
     container.querySelectorAll("[data-ifilter]").forEach(pill => {
       pill.addEventListener("click", () => {
-        container.querySelectorAll("[data-ifilter]").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
+        container.querySelectorAll("[data-ifilter]").forEach(p => setToggleActive(p, p === pill));
         renderIntervalCards(pill.dataset.ifilter);
       });
     });
@@ -724,8 +724,7 @@ function openKnowledgeRef(refKey, options = {}) {
 
     container.querySelectorAll("[data-chfilter]").forEach(pill => {
       pill.addEventListener("click", () => {
-        container.querySelectorAll("[data-chfilter]").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
+        container.querySelectorAll("[data-chfilter]").forEach(p => setToggleActive(p, p === pill));
         const listEl = document.getElementById("chordsRefCards");
         if (listEl && typeof renderChordLexiconCardsHTML === "function") {
           listEl.innerHTML = renderChordLexiconCardsHTML(pill.dataset.chfilter || "all");
@@ -741,11 +740,11 @@ function openKnowledgeRef(refKey, options = {}) {
 
     container.innerHTML = `
       <div class="k-filter-row">
-        <button class="k-filter-pill active" data-cfilter="all">${tr("Alle", "All")} (${cadList.length})</button>
-        <button class="k-filter-pill" data-cfilter="classic">${tr("Basis &amp; Klassisch", "Core &amp; Classic")}</button>
-        <button class="k-filter-pill" data-cfilter="pop">${tr("Pop &amp; Evergreen", "Pop &amp; Classics")}</button>
-        <button class="k-filter-pill" data-cfilter="epic">${tr("Film &amp; Epik", "Film &amp; Cinematic")}</button>
-        <button class="k-filter-pill" data-cfilter="jazz">${tr("Jazz &amp; Blues", "Jazz &amp; Blues")}</button>
+        <button class="k-filter-pill active" data-cfilter="all" aria-pressed="true">${tr("Alle", "All")} (${cadList.length})</button>
+        <button class="k-filter-pill" data-cfilter="classic" aria-pressed="false">${tr("Basis &amp; Klassisch", "Core &amp; Classic")}</button>
+        <button class="k-filter-pill" data-cfilter="pop" aria-pressed="false">${tr("Pop &amp; Evergreen", "Pop &amp; Classics")}</button>
+        <button class="k-filter-pill" data-cfilter="epic" aria-pressed="false">${tr("Film &amp; Epik", "Film &amp; Cinematic")}</button>
+        <button class="k-filter-pill" data-cfilter="jazz" aria-pressed="false">${tr("Jazz &amp; Blues", "Jazz &amp; Blues")}</button>
       </div>
       <div class="knowledge-list" id="cadenceRefCards"></div>
     `;
@@ -792,8 +791,7 @@ function openKnowledgeRef(refKey, options = {}) {
 
     container.querySelectorAll("[data-cfilter]").forEach(pill => {
       pill.addEventListener("click", () => {
-        container.querySelectorAll("[data-cfilter]").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
+        container.querySelectorAll("[data-cfilter]").forEach(p => setToggleActive(p, p === pill));
         renderCadenceCards(pill.dataset.cfilter);
       });
     });
@@ -828,8 +826,7 @@ function openKnowledgeRef(refKey, options = {}) {
 
     container.querySelectorAll("[data-wave-ratio]").forEach(btn => {
       btn.addEventListener("click", () => {
-        container.querySelectorAll("[data-wave-ratio]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+        container.querySelectorAll("[data-wave-ratio]").forEach(b => setToggleActive(b, b === btn));
         const key = btn.dataset.waveRatio;
         const [num, den] = key.split(",").map(Number);
         const semi = parseInt(btn.dataset.waveSemi, 10);
@@ -970,10 +967,10 @@ function openKnowledgeRef(refKey, options = {}) {
 
     container.innerHTML = `
       <div class="k-filter-row">
-        <button class="k-filter-pill active" data-rfilter="all">${tr("Alle", "All")} (${rInstList.length})</button>
-        <button class="k-filter-pill" data-rfilter="drumset">${tr("Schlagzeug-Set", "Drum Kit")}</button>
-        <button class="k-filter-pill" data-rfilter="world">${tr("Hand- &amp; Weltpercussion", "Hand &amp; World Percussion")}</button>
-        <button class="k-filter-pill" data-rfilter="small">${tr("Kleinpercussion &amp; Taktgeber", "Aux Percussion &amp; Clocks")}</button>
+        <button class="k-filter-pill active" data-rfilter="all" aria-pressed="true">${tr("Alle", "All")} (${rInstList.length})</button>
+        <button class="k-filter-pill" data-rfilter="drumset" aria-pressed="false">${tr("Schlagzeug-Set", "Drum Kit")}</button>
+        <button class="k-filter-pill" data-rfilter="world" aria-pressed="false">${tr("Hand- &amp; Weltpercussion", "Hand &amp; World Percussion")}</button>
+        <button class="k-filter-pill" data-rfilter="small" aria-pressed="false">${tr("Kleinpercussion &amp; Taktgeber", "Aux Percussion &amp; Clocks")}</button>
       </div>
       <div class="knowledge-list" id="rhythmInstCards"></div>
     `;
@@ -989,8 +986,7 @@ function openKnowledgeRef(refKey, options = {}) {
 
     container.querySelectorAll("[data-rfilter]").forEach(pill => {
       pill.addEventListener("click", () => {
-        container.querySelectorAll("[data-rfilter]").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
+        container.querySelectorAll("[data-rfilter]").forEach(p => setToggleActive(p, p === pill));
         renderInstCards(pill.dataset.rfilter);
       });
     });
@@ -1537,7 +1533,7 @@ function initPhysicsSpectrumExplorer(rootEl) {
   const applyPreset = (btn) => {
     const key = btn.dataset.specPreset || "sine";
     const profile = PHYSICS_SPECTRUM_PROFILES[key] || PHYSICS_SPECTRUM_PROFILES.sine;
-    btns.forEach(b => b.classList.toggle("active", b === btn));
+    btns.forEach(b => setToggleActive(b, b === btn));
     bars.forEach((bar, idx) => {
       const pct = Math.max(0, Math.min(100, profile[idx] ?? 0));
       bar.style.height = `${Math.max(3, pct)}%`;

@@ -932,7 +932,7 @@ function renderFretboardRootGrids() {
     return pcs.map(pc => {
       const preferFlat = [3, 8, 10].includes(pc);
       const label = formatFreeplayPitchClass(pc, preferFlat);
-      return `<button type="button" class="fb-root-btn${pc === activePc ? " active" : ""}" ${attr}="${pc}">${escapeHtml(label)}</button>`;
+      return `<button type="button" class="fb-root-btn${pc === activePc ? " active" : ""}" aria-pressed="${pc === activePc}" ${attr}="${pc}">${escapeHtml(label)}</button>`;
     }).join("");
   };
 
@@ -967,7 +967,7 @@ function renderFretboardQualityGrid() {
   if (!host) return;
   host.innerHTML = FB_CHORD_QUALITIES.map(q => {
     const lbl = q.id === "maj" ? tr(q.btn, q.btnEn) : q.btn;
-    return `<button type="button" class="fb-quality-btn${q.id === _fb.chordQuality ? " active" : ""}" data-fb-quality="${q.id}">${escapeHtml(lbl)}</button>`;
+    return `<button type="button" class="fb-quality-btn${q.id === _fb.chordQuality ? " active" : ""}" aria-pressed="${q.id === _fb.chordQuality}" data-fb-quality="${q.id}">${escapeHtml(lbl)}</button>`;
   }).join("");
 
   host.querySelectorAll("[data-fb-quality]").forEach(btn => {
@@ -1021,7 +1021,7 @@ function renderFretboardScaleControls() {
       const name = tr(sc.de, sc.en);
       const formula = sc.degrees.join("–");
       return `
-        <button type="button" class="fb-scale-btn${sc.id === _fb.scaleId ? " active" : ""}" data-fb-scale="${sc.id}">
+        <button type="button" class="fb-scale-btn${sc.id === _fb.scaleId ? " active" : ""}" aria-pressed="${sc.id === _fb.scaleId}" data-fb-scale="${sc.id}">
           <span class="fb-scale-btn-name">${escapeHtml(name)}</span>
           <span class="fb-scale-btn-formula">${escapeHtml(formula)}</span>
         </button>
@@ -1040,11 +1040,11 @@ function renderFretboardScaleControls() {
   if (posHost) {
     const allActive = _fb.scalePosIdx === -1;
     const pills = [
-      `<button type="button" class="fb-scale-pos-btn${allActive ? " active" : ""}" data-fb-scale-pos="-1">${escapeHtml(tr("Alle Bünde (0–15)", "All Frets (0–15)"))}</button>`
+      `<button type="button" class="fb-scale-pos-btn${allActive ? " active" : ""}" aria-pressed="${allActive}" data-fb-scale-pos="-1">${escapeHtml(tr("Alle Bünde (0–15)", "All Frets (0–15)"))}</button>`
     ];
     _fb.scaleBoxes.forEach((box, idx) => {
       const lbl = tf("Lage {n} ({a}–{b})", "Pos {n} ({a}–{b})", { n: idx + 1, a: box.minFret, b: box.maxFret });
-      pills.push(`<button type="button" class="fb-scale-pos-btn${_fb.scalePosIdx === idx ? " active" : ""}" data-fb-scale-pos="${idx}">${escapeHtml(lbl)}</button>`);
+      pills.push(`<button type="button" class="fb-scale-pos-btn${_fb.scalePosIdx === idx ? " active" : ""}" aria-pressed="${_fb.scalePosIdx === idx}" data-fb-scale-pos="${idx}">${escapeHtml(lbl)}</button>`);
     });
     posHost.innerHTML = pills.join("");
 
@@ -1069,7 +1069,7 @@ function renderFretboardVoicingPills() {
   host.innerHTML = _fb.voicings.map((v, idx) => {
     const active = idx === _fb.voicingIdx && !_fb.isModified;
     const barreTag = v.fingering?.barre ? " ▮" : "";
-    return `<button type="button" class="fb-voicing-pill${active ? " active" : ""}" data-fb-vidx="${idx}">${escapeHtml(`${idx + 1}. ${getFretboardVoicingShortLabel(v)}${barreTag}`)}</button>`;
+    return `<button type="button" class="fb-voicing-pill${active ? " active" : ""}" aria-pressed="${active}" data-fb-vidx="${idx}">${escapeHtml(`${idx + 1}. ${getFretboardVoicingShortLabel(v)}${barreTag}`)}</button>`;
   }).join("");
 
   host.querySelectorAll("[data-fb-vidx]").forEach(btn => {
@@ -1445,7 +1445,7 @@ function renderFretboardNeck() {
     _fb.labelMode = "notes";
   }
   document.querySelectorAll("#viewFretboard [data-fb-label-mode]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.fbLabelMode === _fb.labelMode);
+    setToggleActive(btn, btn.dataset.fbLabelMode === _fb.labelMode);
   });
 
   if (_fb.tab === "chords") {

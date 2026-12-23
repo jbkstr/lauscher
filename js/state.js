@@ -828,6 +828,8 @@ class AppState {
       mainTitle.textContent = getCategoryTitle(getCategoryForMode(this.settings.mode));
       el.textContent = this.getModeSummaryText(false);
     }
+    // Fenstertitel, Name der Ansicht & Fokus nach einem Seitenwechsel (js/a11y-focus.js)
+    if (typeof syncPageIdentity === "function") syncPageIdentity();
   }
 
   // Weiterüben-Zeile der Startseite (#quickStartBtn): nennt die Übung, mit der es weitergeht.
@@ -863,7 +865,8 @@ class AppState {
     const btn = document.getElementById("quickStartBtn");
     if (btn) {
       const action = labelText.replace(/^[▶\s]+/, "").trim();
-      btn.setAttribute("aria-label", [action, title, sub].filter(Boolean).join(" – "));
+      const kicker = document.getElementById("quickStartKicker")?.textContent;
+      btn.setAttribute("aria-label", [kicker, title, sub, action].filter(Boolean).join(" – "));
     }
   }
 }

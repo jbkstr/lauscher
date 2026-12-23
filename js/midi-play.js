@@ -1303,7 +1303,7 @@ function renderMidiPlayFallbackKeyboard(ex = state?.currentExercise) {
     const isRoot = bk.midi === rootMidi;
     blackEl.className = `piano-black-key key-in-scale${isRoot ? " is-root-key" : ""}`;
     blackEl.dataset.midi = bk.midi;
-    blackEl.setAttribute("aria-label", formatMidiNoteDisplay(bk.midi));
+    blackEl.setAttribute("aria-label", nameWithVisibleText(bk.label, formatMidiNoteDisplay(bk.midi)));
 
     if ((!isDense || isRoot) && bk.label) {
       const lbl = document.createElement("span");
