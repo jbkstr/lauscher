@@ -728,6 +728,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof noteDailyRoundSkipped === "function") noteDailyRoundSkipped(state.currentExercise);
     if (typeof notePracticeMixSkipped === "function") notePracticeMixSkipped(state.currentExercise);
     generateExercise();
+    // Bliebe der Fokus auf „Weiter“, übersprünge die nächste Leertaste die neue Runde
+    if (state.settings.mode === "rhythm-tap" && document.activeElement?.id === "skipBtn") {
+      document.getElementById("rhythmTapPadBtn")?.focus({ preventScroll: true });
+    }
     if (state.settings.mode === "solfege" || state.settings.mode === "melody" || state.settings.mode === "rhythm-dictation" || isSingMatchMode(state.settings.mode)) {
       playSequence();
     }
@@ -1885,7 +1889,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (session.phase === "listen") {
         handleRhythmTapInput();
       }
-    } else if (!state.isPlaying) {
+    } else if (!state.isPlaying && !isRhythmTapStartLocked()) {
       if (state.exam?.active) {
         if (!state.exam.currentAnswered) triggerExamPlayAction();
       } else {

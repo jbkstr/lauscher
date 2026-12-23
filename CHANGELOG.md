@@ -30,6 +30,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - In Pulse and Echo, the tap area now only counts your beats. Play, stop and next are found solely in the bar at the bottom, so tapping once too often no longer starts the sound again or skips to the next task. The tap area is larger and shows when to listen and when to tap.
+- Rhythm Tap-Back works the same way: the pad only counts your taps, and rounds are started, stopped and skipped from the bar at the bottom. After a clean round, "Next" is highlighted there. The space bar no longer starts another round by accident right after the last beat, and stopping a second attempt resets the pad and the stage.
 - In Two-Voice Dictation, a staff line no longer runs through the hints in empty bars, and the long Ukrainian name of the Mixolydian mode no longer breaks off a single letter in the "Why?" comparison.
 - "Root", "Replay bar" and similar buttons above the answers now respond over their full height on touch screens instead of partly triggering "Demo" below them. In Jazz Voicings, the hint bubble no longer covers the button for choosing the root.
 - Long names of inversions, such as "Quarte et sixte", are no longer cut off in Chord Progression Dictation.
