@@ -15,7 +15,7 @@ const SOUND_METHODS = new Set([
   "playStep", "playFrequencies", "playRhythmSequence", "playSoundstageMix", "playIntonationCue", "playProductionTone",
   "playProductionNoiseEQ", "startProductionNoiseContinuous", "playDroneIntervalCue", "playRootPad", "triggerPercussion",
   "playPercussionSample", "playClosingMusic", "triggerNativePercussionSynth", "playExpressiveSynthDemo", "playInstrumentEnsembleDemo",
-  "playInstrumentSample", "playOnboardingWelcomeMelody", "playWarmupNotes", "playWarmupBreathCue", "playWarmupBreathPulse",
+  "playInstrumentSample", "playWarmupNotes", "playWarmupBreathCue", "playWarmupBreathPulse",
   "playWarmupBreathTick", "playWarmupSirenGlide", "playStereoLRCheck", "startDroneGenerator",
 ]);
 

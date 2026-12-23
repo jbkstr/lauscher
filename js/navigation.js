@@ -1358,7 +1358,6 @@ function stopAllAudioSessionsForBackground() {
   interruptListeningPause();
   cancelExerciseHaptics();
   stopPlayback();
-  audioEngine?.stopOnboardingWelcomeMelody?.();
   if (typeof stopMetronome === "function") stopMetronome();
   if (typeof stopRhythmWheel === "function") stopRhythmWheel();
   if (typeof pauseWarmupSession === "function") pauseWarmupSession({ keepPlayback: false });

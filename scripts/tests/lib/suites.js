@@ -217,7 +217,7 @@ const SUITES = {
   },
   "onboarding": {
     title: "Willkommens-Assistent & Startbildschirm",
-    files: ["js/onboarding.js"]
+    files: ["js/onboarding.js", "js/welcome-music.js", "js/closing-music-performance.js"]
   },
   "knowledge": {
     title: "Wissen, Artikel & Instrumente",

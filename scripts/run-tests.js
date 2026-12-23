@@ -947,41 +947,6 @@ runTest("Profil-Rolle: Entkopplung, Sanitization, i18n & rollenabhängige Teilen
   st.profile.role = prevRole;
 });
 
-suite("onboarding");
-runTest("Onboarding-Willkommensmelodie: Klavier-Komposition & Schutz vor stopPlayback()", () => {
-  const melody = getLex("ONBOARDING_WELCOME_MELODY");
-  const SampledInst = getLex("EarLabSampledInstrument");
-  const Engine = getLex("AudioEngine");
-  assert.ok(Array.isArray(melody) && melody.length >= 16);
-
-  // Jede Note muss gültig sein, Spielzeit zwischen 3 und 5 Sekunden
-  let maxStart = 0;
-  melody.forEach(ev => {
-    const midi = SampledInst.noteToMidi(ev.note);
-    assert.ok(Number.isInteger(midi) && midi >= 36 && midi <= 96, `Ungültige Note: ${ev.note}`);
-    assert.ok(ev.t >= 0 && ev.dur > 0 && ev.vel > 0 && ev.vel <= 1);
-    if (ev.t > maxStart) maxStart = ev.t;
-  });
-  assert.ok(maxStart >= 3.0 && maxStart <= 5.0, `Melodie-Länge außerhalb 3–5 s: ${maxStart}`);
-
-  // stopPlayback() darf eine laufende Welcome-Session NICHT vorzeitig abbrechen
-  const engine = new Engine();
-  let released = false;
-  engine.activeWelcomeSession = {
-    instrument: { releaseAll() { released = true; } },
-    tempGain: null,
-    cleanupTimer: null
-  };
-  engine.stopPlayback();
-  assert.equal(released, false, "stopPlayback() darf die Onboarding-Melodie nicht stoppen");
-  assert.ok(engine.activeWelcomeSession, "activeWelcomeSession muss bei stopPlayback() erhalten bleiben");
-
-  // Explizites stopOnboardingWelcomeMelody() (z. B. App-Hintergrund) stoppt sie sauber
-  engine.stopOnboardingWelcomeMelody();
-  assert.equal(released, true, "stopOnboardingWelcomeMelody() muss die Melodie sauber beenden");
-  assert.equal(engine.activeWelcomeSession, null);
-});
-
 suite("tools");
 runTest("Bordun-Generator: Frequenzen (A4=440/442) & reine Quinte (3:2)", () => {
   assert.equal(typeof sb.computeDroneFrequencyHz, "function");

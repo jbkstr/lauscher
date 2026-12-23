@@ -34,44 +34,21 @@ const _welcomeOnboardingState = {
   exiting: false,
   stepTimer: null,
   autoTimer: null,
-  exitTimer: null,
-  melodyToken: 0
+  exitTimer: null
 };
 
-// Begrüßungsmelodie im letzten Onboarding-Schritt: vorerst abgeschaltet (klang zu synthetisch),
-// Code bleibt für eine spätere, natürlichere Variante erhalten (audio.js: playOnboardingWelcomeMelody).
-const ONBOARDING_WELCOME_MELODY_ENABLED = false;
+const WELCOME_AUTO_ADVANCE_MS = 9000;     // so lange läuft auch der Balken (welcomeAutoProgress in css/modals-onboarding.css)
+const WELCOME_MUSIC_WAIT_STEPS = 15;      // höchstens 1,5 s auf die Instrumente warten
 
-function triggerWelcomeOnboardingMelody() {
-  if (!ONBOARDING_WELCOME_MELODY_ENABLED) return;
-  if (typeof audioEngine === "undefined" || typeof audioEngine.playOnboardingWelcomeMelody !== "function") return;
-  if (typeof prepareAudioNonBlocking === "function") {
-    prepareAudioNonBlocking();
-  }
-  const token = ++_welcomeOnboardingState.melodyToken;
-  const startNow = () => {
-    if (_welcomeOnboardingState.melodyToken !== token) return;
-    if (typeof document !== "undefined" && document.hidden) return;
-    audioEngine.playOnboardingWelcomeMelody();
-  };
-
-  if (audioEngine.pianoUsingSampler) {
-    startNow();
+/** Letzter Schritt: Musik und Balken beginnen gemeinsam. Laden die Instrumente noch, warten beide kurz auf sie. */
+function startWelcomeGreeting(waitSteps = WELCOME_MUSIC_WAIT_STEPS) {
+  if (waitSteps > 0 && !isWelcomeMusicSettled()) {
+    _welcomeOnboardingState.autoTimer = setTimeout(() => startWelcomeGreeting(waitSteps - 1), 100);
     return;
   }
-
-  const waitTarget = audioEngine.stemLoadingPromises?.piano || audioEngine.wave1SamplesPromise;
-  if (waitTarget && typeof waitTarget.then === "function") {
-    Promise.race([
-      waitTarget.catch(() => {}),
-      new Promise(resolve => setTimeout(resolve, 350))
-    ]).then(() => {
-      startNow();
-    });
-    return;
-  }
-
-  startNow();
+  startWelcomeMusic();
+  document.getElementById("welcomeAutoFill")?.classList.add("is-counting");
+  _welcomeOnboardingState.autoTimer = setTimeout(completeWelcomeOnboarding, WELCOME_AUTO_ADVANCE_MS);
 }
 
 function hasLocalReminderOnboardingStep() {
@@ -410,11 +387,12 @@ function goToWelcomeStep(targetIdx, options = {}) {
   const nextStepId = activeSteps[nextIdx];
 
   clearWelcomeOnboardingTimers();
+  fadeOutWelcomeMusic();
+  if (nextIdx > 0) prepareWelcomeMusic();
   _welcomeOnboardingState.currentStep = nextIdx;
   _welcomeOnboardingState.selecting = false;
 
-  const autoFill = document.getElementById("welcomeAutoFill");
-  autoFill?.classList.remove("is-counting");
+  document.getElementById("welcomeAutoFill")?.classList.remove("is-counting");
 
   renderWelcomeProgress(nextIdx);
   if (nextStepId === "welcomeStepProfile") renderWelcomeProfileStep();
@@ -440,13 +418,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
       el.classList.toggle("hidden", stepId !== nextStepId);
     });
     if (isWelcomeOnboardingOpen()) focusWelcomeStep(nextStepId);
-    if (nextStepId === "welcomeStepGreet") {
-      triggerWelcomeOnboardingMelody();
-      if (autoFill) autoFill.classList.add("is-counting");
-      _welcomeOnboardingState.autoTimer = setTimeout(() => {
-        completeWelcomeOnboarding();
-      }, 9000);
-    }
+    if (nextStepId === "welcomeStepGreet") startWelcomeGreeting();
   };
 
   const prevEl = prevStepId && prevStepId !== nextStepId ? document.getElementById(prevStepId) : null;
@@ -490,6 +462,7 @@ function completeWelcomeOnboarding() {
   if (_welcomeOnboardingState.exiting) return;
   _welcomeOnboardingState.exiting = true;
   clearWelcomeOnboardingTimers();
+  fadeOutWelcomeMusic();
 
   const overlay = document.getElementById("welcomeOnboarding");
   const homeView = document.getElementById("viewHome");

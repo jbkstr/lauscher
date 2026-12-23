@@ -234,7 +234,7 @@ window.audit = (() => {
     if (full) {
       add("breath-tick",1.3,e => e.playWarmupBreathTick(48));
       add("breath-pulse",1.6,e => e.playWarmupBreathPulse(48,true));
-      add("welcome-disabled",7,e => e.playOnboardingWelcomeMelody());
+      add("welcome",10,e => e.playClosingMusic(performWelcomeMusic(), {gain: 10 ** (WELCOME_MUSIC_GAIN_DB / 20)}));
       const styles = ("piano guitar ebass choir strings brass violin viola cello contrabass strings-sordino trumpet " +
         "flugelhorn horn trombone tuba brass-mute brass-wah nylon eguitar-clean eguitar-overdrive sul-tasto " +
         "sul-ponticello fx-dry fx-reverb fx-delay flute recorder oboe clarinet bassoon sax reed pizzicato " +
