@@ -13919,5 +13919,15 @@ registerColocatedPhrases({
     ur: "آپ کا پروفائل خراب ہو گیا تھا۔ اس کی ایک کاپی «میرا اکاؤنٹ» میں موجود ہے۔",
     tr: "Profilin hasarlıydı. Bir kopyası “Hesabım” bölümünde duruyor.",
     ar: "كان ملفك الشخصي تالفًا. توجد نسخة منه ضمن «حسابي»."
+  },
+  "Sättigung {s} %, Helligkeit {v} %": {
+    fr: "Saturation {s} %, luminosité {v} %",
+    es: "Saturación {s} %, brillo {v} %",
+    it: "Saturazione {s}%, luminosità {v}%",
+    pl: "Nasycenie {s}%, jasność {v}%",
+    uk: "Насиченість {s} %, яскравість {v} %",
+    ur: "سیرابی {s}%، چمک {v}%",
+    tr: "Doygunluk %{s}, parlaklık %{v}",
+    ar: "التشبع {s}%، السطوع {v}%"
   }
 });

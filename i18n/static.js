@@ -750,7 +750,15 @@ registerColocatedStatic({
   },
   "nav.skipToContent": {
     de: "Zum Inhalt",
-    en: "Skip to content"
+    en: "Skip to content",
+    fr: "Aller au contenu",
+    es: "Ir al contenido",
+    it: "Vai al contenuto",
+    pl: "Przejdź do treści",
+    uk: "Перейти до вмісту",
+    ur: "مواد پر جائیں",
+    tr: "İçeriğe geç",
+    ar: "الانتقال إلى المحتوى"
   },
   "nav.backTitle": {
     de: "Zurück",
@@ -6226,11 +6234,27 @@ registerColocatedStatic({
   },
   "settings.keyShortcuts": {
     de: "Tastenkürzel",
-    en: "Keyboard shortcuts"
+    en: "Keyboard shortcuts",
+    fr: "Raccourcis clavier",
+    es: "Atajos de teclado",
+    it: "Scorciatoie da tastiera",
+    pl: "Skróty klawiszowe",
+    uk: "Клавіатурні скорочення",
+    ur: "کی بورڈ شارٹ کٹس",
+    tr: "Klavye kısayolları",
+    ar: "اختصارات لوحة المفاتيح"
   },
   "settings.keyShortcutsHint": {
     de: "Einzelne Buchstaben und Ziffern spielen Töne oder wählen Antworten.",
-    en: "Single letters and digits play notes or pick answers."
+    en: "Single letters and digits play notes or pick answers.",
+    fr: "Une lettre ou un chiffre seul joue une note ou choisit une réponse.",
+    es: "Las letras y los números sueltos tocan notas o eligen respuestas.",
+    it: "Singole lettere e cifre suonano note o scelgono risposte.",
+    pl: "Pojedyncze litery i cyfry grają dźwięki lub wybierają odpowiedzi.",
+    uk: "Окремі літери й цифри грають ноти або вибирають відповіді.",
+    ur: "اکیلے حروف اور ہندسے سُر بجاتے یا جواب چنتے ہیں۔",
+    tr: "Tek harfler ve rakamlar nota çalar veya yanıt seçer.",
+    ar: "تعزف الحروف والأرقام المفردة نغمات أو تختار الإجابات."
   },
   "settings.exerciseHaptics": {
     de: "Vibration beim Üben",
@@ -7074,7 +7098,15 @@ registerColocatedStatic({
   },
   "space.svPadLabel": {
     de: "Sättigung und Helligkeit",
-    en: "Saturation and brightness"
+    en: "Saturation and brightness",
+    fr: "Saturation et luminosité",
+    es: "Saturación y brillo",
+    it: "Saturazione e luminosità",
+    pl: "Nasycenie i jasność",
+    uk: "Насиченість і яскравість",
+    ur: "سیرابی اور چمک",
+    tr: "Doygunluk ve parlaklık",
+    ar: "التشبع والسطوع"
   },
   "space.hueLabel": {
     de: "Farbton",
