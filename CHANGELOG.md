@@ -15,6 +15,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Added a Legal Notice (Imprint) document (`imprint.html` and in the About dialog) alongside Privacy Policy, Terms of Use and Licenses, plus direct Legal Notice and Privacy Policy links in the onboarding footer.
 
 **Improved**
+- Clarified that Lauscher is for all ages and updated the privacy guidance for children.
 - Counters needed for learning progress now stop at their goal, so they no longer add up to a record of how much you practise. The practice calendar now says "No entry" instead of "No practice" for days without data, and days with only an exam no longer count as recorded practice days.
 - Closing music and listening breaks now remember recent pieces only during the current session. The app removes the two old histories from local storage on startup.
 - Clarified the German and English legal notices, privacy policy and terms. The policy now explains local audio processing, backups, web requests, sharing and the right to object, with a separate note about Android build 78.

@@ -177,7 +177,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <ul>
   <li>Lauscher hat <strong>kein Benutzerkonto, keine Werbung, kein Tracking und keine Analyse-Werkzeuge</strong>.</li>
   <li>Lauscher wertet deinen Lernstand auf deinem Gerät aus und wählt passende Aufgaben aus. Beim Üben erhalte ich dein Profil und deine Ergebnisse nicht. Auf iPhone und iPad können App-Daten im Geräte-Backup enthalten sein.</li>
-  <li>Eine <strong>Übungsstatistik</strong> mit Übungstagen und Übezeit speichert Lauscher nur, wenn du sie einschaltest. Sie ist freiwillig, zu Beginn ausgeschaltet und bleibt auf deinem Gerät.</li>
+  <li>Die <strong>Übungsstatistik</strong> ist freiwillig und zunächst ausgeschaltet. Erst wenn du sie einschaltest, erfasst Lauscher deine Übungstage und Übezeit auf deinem Gerät. Vorhandene Statistikdaten können in Profil- und Geräte-Backups enthalten sein.</li>
   <li>Das <strong>Mikrofon</strong> wird nur im Stimmgerät (Tuner) und in den Singübungen („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“, „Vom Blatt singen“, „Eine Stimme nachsingen“) genutzt, und nur, wenn du es startest. Lauscher erkennt die Tonhöhe auf deinem Gerät. Es entsteht <strong>keine Tondatei</strong> und kein Ton wird verschickt.</li>
   <li>Beim Laden und Aktualisieren der Web-Version verarbeiten GitHub und Fastly Verbindungsdaten. Weitere Empfänger können Daten erhalten, wenn du eine Sicherung, eine Hausaufgabe oder die App teilst, einen Link öffnest oder mir schreibst.</li>
 </ul>
@@ -202,7 +202,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Übe-Erinnerung (Android- und iOS-App):</strong> ob sie eingeschaltet ist, die gewählten Wochentage und die Uhrzeit. Ist sie eingeschaltet, plant die App die nächsten Erinnerungen im Voraus auf deinem Gerät. Deren Texte können deinen Profilnamen und Angaben zu deinem Übungsstand enthalten (z. B. sichere Stufen, bei eingeschalteter Übungsstatistik auch deine Übungstage) und erscheinen als Benachrichtigung, je nach Geräteeinstellung auch auf dem Sperrbildschirm.</li>
   <li><strong>Laufende Prüfung:</strong> Lauscher speichert Aufgaben und bisherige Antworten im Sitzungsspeicher („sessionStorage“), damit du nach einem Neuladen weitermachen kannst. Beim Abschluss oder Abbruch wird der Zwischenstand gelöscht. Ist er älter als zwölf Stunden, lässt sich die Prüfung damit nicht mehr fortsetzen. Die Web-Version merkt sich hier auch kurz den letzten Aktualisierungsvorgang, um wiederholtes Neuladen zu verhindern.</li>
 </ul>
-<p><strong>Freiwillige Übungsstatistik.</strong> Lauscher kann festhalten, an welchen Tagen und wie lange du geübt hast. Damit zeigt dir die App deinen Übungskalender mit Tagesrückblick, dein Wochenziel und die Meilensteine für Übungstage, Übezeit und Aufgabenzahl. Diese Statistik ist zu Beginn ausgeschaltet. Du kannst sie im Willkommens-Assistenten oder jederzeit in den App-Einstellungen über „Übungsstatistik speichern“ einschalten. Ohne sie kannst du alle Übungen, Prüfungen, Tagesrunden und Lernpfade nutzen, und dein Lernfortschritt bleibt erhalten. Nur bei eingeschalteter Statistik speichert Lauscher:</p>
+<p><strong>Freiwillige Übungsstatistik.</strong> Lauscher kann festhalten, an welchen Tagen und wie lange du geübt hast. Damit zeigt dir die App deinen Übungskalender mit Tagesrückblick, dein Wochenziel und die Meilensteine für Übungstage, Übezeit und Aufgabenzahl. Diese Statistik ist zu Beginn ausgeschaltet. Du kannst sie im Willkommens-Assistenten oder jederzeit in den App-Einstellungen über „Übungsstatistik speichern“ einschalten. Ohne sie kannst du alle Übungen, Prüfungen, Tagesrunden und Lernpfade nutzen, und dein Lernfortschritt bleibt erhalten. Bei eingeschalteter Statistik zeichnet Lauscher Folgendes auf:</p>
 <ul>
   <li>deine Übungstage (höchstens 400) und deine längste Übezeit an einem Tag;</li>
   <li>für jeden der letzten 120 Übungstage die Zahl der gelösten Aufgaben, die aktive Übezeit, je Übung die Zahl der gelösten und der auf Anhieb richtigen Aufgaben, die Zahl der Einsingprogramme und ob du die Tagesrunde abgeschlossen hast;</li>
@@ -293,7 +293,9 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Lauscher wertet deinen Lernstand auf deinem Gerät aus und lässt dich zum Beispiel schwierige Aufgaben häufiger üben. Diese Auswahl hat keine rechtlichen oder ähnlich erheblichen Folgen für dich (Art. 22 DSGVO). Ich verkaufe keine Daten und erstelle keine Werbeprofile. Die App enthält keine Werbe-, Analyse- oder Tracking-Bibliotheken.</p>
 
 <h3>9. Kinder</h3>
-<p>Lauscher eignet sich auch für Kinder ab etwa acht Jahren. Du brauchst deinen echten Namen nicht einzugeben. Wenn du eine Sicherung verschickst, können andere deinen Namen und deine Ergebnisse lesen. Frag vorher deine Eltern. Frag sie bitte auch, bevor du mir schreibst.</p>
+<p>Lauscher richtet sich gleichermaßen an Kinder, Jugendliche und Erwachsene.</p>
+<p><strong>Für Kinder</strong></p>
+<p>Du musst deinen echten Namen nicht eingeben. Du kannst auch ohne Übungsstatistik üben. Frag deine Eltern, bevor du sie einschaltest. Wenn du eine Sicherung verschickst, können andere deinen Namen und deine Ergebnisse lesen. Frag vorher deine Eltern. Frag sie bitte auch, bevor du mir schreibst.</p>
 <p>Eltern können das Profil, den Übungsstand und die Einstellungen über „App zurücksetzen“ löschen. Bereits gespeicherte oder geteilte Sicherungen bleiben davon unberührt.</p>
 
 <h3>10. Datensicherheit</h3>
@@ -332,7 +334,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <ul>
   <li>Lauscher has <strong>no user account, no ads, no tracking and no analytics tools</strong>.</li>
   <li>Lauscher uses your progress to select tasks on your device. I do not receive your profile or results when you practice. On iPhone and iPad, device backups may include app data.</li>
-  <li>Lauscher saves <strong>practice statistics</strong> with practice days and practice time only if you turn them on. They are optional, turned off at first and stay on your device.</li>
+  <li><strong>Practice statistics</strong> are optional and off by default. Lauscher only starts recording your practice days and practice time on your device when you turn them on. Profile and device backups may include existing statistics.</li>
   <li>The <strong>microphone</strong> is used only by the tuner and the singing exercises (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”, “Sight-Singing”, “Sing a voice back”), and only when you start them. Lauscher detects pitch on your device. It creates <strong>no audio file</strong> and sends no audio off your device.</li>
   <li>GitHub and Fastly process connection data when the web version loads or updates. Others may receive data when you share a backup, homework or the app, open a link or email me.</li>
 </ul>
@@ -357,7 +359,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Practice reminder (Android and iOS apps):</strong> whether it is turned on, the chosen weekdays and the time. When it is on, the app schedules the next reminders on your device in advance. Their texts may contain your profile name and details of your practice progress (e.g. mastered levels and, with practice statistics turned on, your practice days) and appear as notifications, depending on your device settings also on the lock screen.</li>
   <li><strong>Exam in progress:</strong> Lauscher keeps the questions and your answers in session storage (“sessionStorage”) so you can continue after reloading. Finishing or cancelling the exam deletes this record. You cannot resume an exam from a record more than twelve hours old. The web version also briefly stores update information here to prevent repeated reloads.</li>
 </ul>
-<p><strong>Optional practice statistics.</strong> Lauscher can keep track of the days on which you practised and for how long. The app uses this to show your practice calendar with a review of each day, your weekly goal and the milestones for practice days, practice time and number of tasks. These statistics are turned off at first. You can turn them on in the welcome assistant or at any time in the app settings via “Save practice statistics”. Without them you can use all exercises, exams, daily rounds and learning paths, and your learning progress is kept. Only when the statistics are turned on does Lauscher store:</p>
+<p><strong>Optional practice statistics.</strong> Lauscher can keep track of the days on which you practised and for how long. The app uses this to show your practice calendar with a review of each day, your weekly goal and the milestones for practice days, practice time and number of tasks. These statistics are turned off at first. You can turn them on in the welcome assistant or at any time in the app settings via “Save practice statistics”. Without them you can use all exercises, exams, daily rounds and learning paths, and your learning progress is kept. When turned on, this feature records the following:</p>
 <ul>
   <li>your practice days (at most 400) and your longest practice time in a single day;</li>
   <li>for each of the last 120 practice days the number of tasks solved, the active practice time, the number of tasks solved and solved on the first try for each exercise, the number of warm-up programs and whether you completed the daily round;</li>
@@ -448,7 +450,9 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Lauscher uses your progress on your device to give you more practice with tasks you find difficult. This selection has no legal or similarly significant effects on you (Art. 22 GDPR). I do not sell data or create advertising profiles. The app contains no advertising, analytics or tracking libraries.</p>
 
 <h3>9. Children</h3>
-<p>Children from about age eight can also use Lauscher. You do not need to enter your real name. If you send someone a backup, they can read your name and results. Ask your parents first. Please also ask them before emailing me.</p>
+<p>Lauscher is designed equally for children, teenagers and adults.</p>
+<p><strong>For children</strong></p>
+<p>You do not need to enter your real name. You can practice without keeping statistics. Ask your parents before turning them on. If you send someone a backup, they can read your name and results. Ask your parents first. Please also ask them before emailing me.</p>
 <p>Parents can delete the profile, practice progress and settings via “Reset App”. This does not remove backups already saved or shared.</p>
 
 <h3>10. Data security</h3>

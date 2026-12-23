@@ -183,8 +183,8 @@ function refreshPracticeStatsViews() {
 
 function getPracticeStatsStatusText() {
   if (isPracticeStatsEnabled()) {
-    return tr("Lauscher merkt sich Übungstage, Übezeit und gelöste Aufgaben, nur auf diesem Gerät.",
-      "Lauscher remembers practice days, practice time and solved tasks, only on this device.");
+    return tr("Lauscher merkt sich Übungstage, Übezeit und gelöste Aufgaben auf diesem Gerät. Auch Profil- und Geräte-Sicherungen können sie enthalten.",
+      "Lauscher remembers practice days, practice time and solved tasks on this device. Profile and device backups may contain them too.");
   }
   if (hasStoredPracticeStats()) {
     return tr("Ausgeschaltet. Neue Übungstage kommen nicht dazu, das Wochenziel pausiert. Deine bisherige Statistik ist noch da. Du kannst sie behalten oder löschen.",
