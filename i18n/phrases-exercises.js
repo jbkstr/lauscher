@@ -3432,16 +3432,6 @@ registerColocatedPhrases({
     tr: "Vur!",
     ar: "انقر!"
   },
-  "Knapp ({hit}/{tot}) – nochmal tippen": {
-    fr: "De justesse ({hit}/{tot}) — réessayez",
-    es: "Por poco ({hit}/{tot}): inténtalo de nuevo",
-    it: "Per un soffio ({hit}/{tot}) – riprova",
-    pl: "Blisko ({hit}/{tot}) — spróbuj jeszcze raz",
-    uk: "Близько ({hit}/{tot}) — спробуй ще раз",
-    ur: "قریب ({hit}/{tot}) — دوبارہ کوشش کریں",
-    tr: "Yaklaştı ({hit}/{tot}) – tekrar dokun",
-    ar: "قريب ({hit}/{tot}) – أعد النقر"
-  },
   "Kontext Kadenz": {
     fr: "Cadence de contexte",
     es: "Cadencia de contexto",
@@ -4331,16 +4321,6 @@ registerColocatedPhrases({
     ur: "پیڈ پر ٹیپ کریں یا اسپیس بار دبائیں",
     tr: "Pede dokun veya boşluk tuşuna bas",
     ar: "انقر على اللوحة أو اضغط مفتاح المسافة"
-  },
-  "Tippe das Pad oder „▶ Abspielen“": {
-    fr: "Touchez le pad ou « ▶ Écouter »",
-    es: "Toca el pad o «▶ Escuchar»",
-    it: "Tocca il pad o «▶ Ascolta»",
-    pl: "Dotknij pada lub kliknij „▶ Odtwórz”",
-    uk: "Торкнися педа або «▶ Слухати»",
-    ur: "پیڈ پر ٹیپ کریں یا «▶ چلائیں» دبائیں",
-    tr: "Pede dokun veya \"▶ Çal\"a bas",
-    ar: "انقر على اللوحة أو «▶ تشغيل»"
   },
   "Tippe die Stufe auf der Klaviatur an!": {
     fr: "Touchez le degré sur le clavier !",

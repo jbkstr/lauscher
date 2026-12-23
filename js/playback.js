@@ -900,6 +900,7 @@ function getAudioClockSec() {
   return Date.now() / 1000;
 }
 
+// Das Tippfeld nimmt nur Schläge an. Start, Stopp und Weiter liegen allein in der Transportleiste.
 function renderRhythmTapPad() {
   const wrap = document.getElementById("rhythmTapPadWrap");
   const ex = state.currentExercise;
@@ -947,18 +948,18 @@ function renderRhythmTapPad() {
         const subEl = document.getElementById("rhythmPadSub");
         if (subEl) subEl.textContent = tr("Noch einen Moment – erst zu Ende hören!", "Hold on — listen to the whole demo first!");
       }
-      return;
     }
-    if (state.listenOnly?.active) {
-      setListenOnlyMode(false, { keepPlayback: true });
-    }
-    if (state.exam?.active) {
-      if (state.exam.currentAnswered) return;
-      triggerExamPlayAction();
-      return;
-    }
-    playSequence();
   });
+  // Die Leertaste zählt schon beim Drücken (app.js), das Loslassen darf nicht noch einmal tippen
+  padBtn.addEventListener("keyup", (e) => { if (e.key === " ") e.preventDefault(); });
+}
+
+// Wer am Ende einen Schlag zu viel tippt oder auf die nächste Runde wartet, soll mit der Leertaste nichts neu starten
+function isRhythmTapStartLocked() {
+  const session = state.rhythmTapSession;
+  if (!session?.ended) return false;
+  return Date.now() < (session.lockUntil || 0)
+    || Boolean(state.currentExercise?.lastEvaluation?.passed && state.settings.rhythmTapAutoNext);
 }
 
 let _playRequestGen = 0;
@@ -1129,6 +1130,7 @@ function finishRhythmTapRound() {
 
   session.ended = true;
   session.phase = "done";
+  session.lockUntil = Date.now() + session.beatMs;
   state.isPlaying = false;
 
   const res = evaluateRhythmTaps(session.expectedEvents, session.tapsMs, ex.toleranceMs);
@@ -1240,13 +1242,14 @@ function finishRhythmTapRound() {
   if (titleEl) {
     titleEl.textContent = res.passed
       ? tf("Sauber! {hit}/{tot} Treffer", "Clean! {hit}/{tot} hits", { hit: hitCount, tot: totalExpected })
-      : tf("Knapp ({hit}/{tot}) – nochmal tippen", "Close ({hit}/{tot}) — tap again", { hit: hitCount, tot: totalExpected });
+      : tf("{hit}/{tot} Treffer", "{hit}/{tot} hits", { hit: hitCount, tot: totalExpected });
   }
   if (subEl) {
     subEl.textContent = res.passed && state.settings.rhythmTapAutoNext
       ? tr("Nächste Runde startet gleich…", "Next round starting soon…")
-      : tr("Tippe das Pad oder „▶ Abspielen“", "Tap the pad or press “▶ Play”");
+      : tr("Tippe „▶ Abspielen“ oder drücke die Leertaste", "Tap “▶ Play” or press Spacebar");
   }
+  document.getElementById("skipBtn")?.classList.toggle("is-next-ready", res.passed);
 
   updatePlayButtonUI(false);
 
@@ -2627,6 +2630,9 @@ async function playRhythmTapSequence(ctx) {
   const padSub = document.getElementById("rhythmPadSub");
   padBtn?.classList.remove("is-ready", "is-hit");
   padBtn?.classList.add("is-counting");
+  document.getElementById("skipBtn")?.classList.remove("is-next-ready");
+  // Bliebe der Fokus auf „Abspielen“, stoppte die Leertaste die Runde, statt zu tippen
+  if (document.activeElement?.id === "playBtn") padBtn?.focus({ preventScroll: true });
 
   // Erst beim jeweiligen Einsatz mit der hörbaren Uhr abgleichen. Beim Start des
   // Audiokontexts ist der Ausgabezeitstempel oft noch nicht verfügbar.
@@ -3528,19 +3534,21 @@ function stopPlayback(options = {}) {
   }
 
   const padBtn = document.getElementById("rhythmTapPadBtn");
+  // Auch ein abgebrochener zweiter Versuch setzt Feld und Bühne zurück
+  const tapAborted = Boolean(padBtn?.classList.contains("is-counting") || padBtn?.classList.contains("is-ready"));
   if (padBtn) {
     padBtn.classList.remove("is-counting", "is-ready", "is-hit");
     const padTitle = document.getElementById("rhythmPadTitle");
     const padSub = document.getElementById("rhythmPadSub");
-    if (padTitle && !state.currentExercise?.tapEvaluated) {
+    if (padTitle && (tapAborted || !state.currentExercise?.tapEvaluated)) {
       padTitle.textContent = tr("Bereit zum Klopfen", "Ready to Tap");
     }
-    if (padSub && !state.currentExercise?.tapEvaluated) {
+    if (padSub && (tapAborted || !state.currentExercise?.tapEvaluated)) {
       padSub.textContent = tr("Tippe „▶ Abspielen“ oder drücke die Leertaste", "Tap “▶ Play” or press Spacebar");
     }
   }
 
-  const tapFinished = state.currentExercise?.type === "rhythm-tap" && state.currentExercise?.tapEvaluated;
+  const tapFinished = state.currentExercise?.type === "rhythm-tap" && state.currentExercise?.tapEvaluated && !tapAborted;
   const symbolSolved = Boolean(state.currentExercise?.isNotationSymbols && state.currentExercise?.isSolved);
   if (!options?.preserveStage && !state.solfegeAnswered && !state.melodyCompleted && !state.rhythmDictationCompleted && !tapFinished && !symbolSolved && !isAuralMode(state.currentExercise?.type) && state.currentExercise?.type !== "jazz-progressions" && state.currentExercise?.type !== "jazz-phrases") {
     resetCentralStage();

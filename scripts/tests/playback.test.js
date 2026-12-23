@@ -254,6 +254,40 @@ module.exports = (t) => {
     assert.equal(sb.finishRhythmTapRound().passed, true);
   });
 
+  t.test("Nachklopfen: Nach der Runde startet die Leertaste nicht aus Versehen neu, Abbruch setzt das Feld zurück", async (ctx) => {
+    const { state } = setup(ctx);
+    setModeLevel(state, "rhythm-tap", 1);
+    state.settings.rhythmTapAutoNext = false;
+    sb.generateExercise();
+    assert.equal(sb.isRhythmTapStartLocked(), false);
+    const el = id => sb.document.getElementById(id);
+    const playRound = async (isClean) => {
+      await sb.playSequence();
+      const session = state.rhythmTapSession;
+      session.phase = "listen";
+      if (isClean) for (const event of session.expectedEvents) sb.handleRhythmTapInput(event.relMs);
+      sb.finishRhythmTapRound();
+      return session;
+    };
+    let session = await playRound(true);
+    assert.ok(el("skipBtn").classList.contains("is-next-ready"));
+    assert.equal(sb.isRhythmTapStartLocked(), true);
+    ctx.clock.advance(session.beatMs + 1);
+    assert.equal(sb.isRhythmTapStartLocked(), false);
+    state.settings.rhythmTapAutoNext = true;
+    assert.equal(sb.isRhythmTapStartLocked(), true);
+
+    session = await playRound(false);
+    assert.equal(el("skipBtn").classList.contains("is-next-ready"), false);
+    ctx.clock.advance(session.beatMs + 1);
+    assert.equal(sb.isRhythmTapStartLocked(), false);
+
+    await sb.playSequence();
+    el("rhythmPadTitle").textContent = "Vorzähler: 1";
+    sb.stopPlayback();
+    assert.equal(el("rhythmPadTitle").textContent, "Bereit zum Klopfen");
+  });
+
   for (const source of ["Zeitstempel", "gemeldete Latenz", "Kalibrierung"]) {
     t.test(`Nachklopfen mit Bluetooth: letzte Triole bei 260 ms Verzögerung (${source})`, async (ctx) => {
       const { state, timers, engine } = setup(ctx);
