@@ -117,14 +117,13 @@ module.exports = (t) => {
     assert.equal(sb.pickListeningPause(run([], ["prod-soundstage"])).fromRound, false);
   });
 
-  t.test("Hörpause: nie dasselbe Stück zweimal hintereinander, auch nach Neustart", LEX, (ctx) => {
+  t.test("Hörpause: innerhalb einer Sitzung nie dasselbe Stück zweimal hintereinander", LEX, (ctx) => {
     ctx.resetAppState();
     const modes = ["interval-melodic", "chord-arp-up", "cadence", "modes-scale", "solfege", "rhythm-tap-back", "prod-soundstage"].filter(mode => getLex("MODE_CATEGORY_MAP")[mode]);
     const seen = new Set();
     let last = "";
     const rounds = ctx.iterations({ fast: 40, standard: 300, deep: 3000 });
     for (let i = 0; i < rounds; i++) {
-      if (i % 4 === 0) getLex("listeningPauseHistory = null");
       const { piece } = sb.pickListeningPause(run([], [modes[Math.floor(ctx.rng() * modes.length)]]));
       assert.notEqual(piece.id, last, `Runde ${i}`);
       last = piece.id;
@@ -132,12 +131,22 @@ module.exports = (t) => {
       sb.noteListeningPausePlayed(piece.id);
     }
     assert.ok(seen.size >= 9, [...seen].join());
-    for (const broken of ["{", "null", "[1,2]", "\"x\""]) {
-      sb.localStorage.setItem("lauschebaer_listening_pause_v1", broken);
-      getLex("listeningPauseHistory = null");
-      assert.ok(sb.pickListeningPause(run([])));
-    }
+    assert.equal(sb.localStorage.getItem("lauschebaer_listening_pause_v1"), null);
+    sb.resetListeningPauseHistory();
+    assert.equal(getLex("listeningPauseHistory").length, 0);
     assert.equal(sb.pickListeningPause(run([]), () => false), null, "nur geladene Instrumente");
+  });
+
+  t.test("Tagesrunde: Beim Start verschwinden nur die alten Musikverläufe", LEX, (ctx) => {
+    ctx.resetAppState();
+    ctx.dom();
+    sb.localStorage.setItem("lauschebaer_closing_music_v1", '["major-piano"]');
+    sb.localStorage.setItem("lauschebaer_listening_pause_v1", '["thirds-piano"]');
+    sb.localStorage.setItem("lauschebaer_profile_v1", "{}");
+    sb.initDailyRound();
+    assert.equal(sb.localStorage.getItem("lauschebaer_closing_music_v1"), null);
+    assert.equal(sb.localStorage.getItem("lauschebaer_listening_pause_v1"), null);
+    assert.equal(sb.localStorage.getItem("lauschebaer_profile_v1"), "{}");
   });
 
   /** Runde vor dem Wechsel zum zweiten Teil, ohne echten Klang */
@@ -186,7 +195,7 @@ module.exports = (t) => {
     assert.equal(r.blockIdx, 1);
     assert.equal(log.generated, 1);
     assert.equal(log.plays, 1, "die nächste Aufgabe erklingt gleich");
-    assert.equal(JSON.parse(sb.localStorage.getItem("lauschebaer_listening_pause_v1")).length, 1);
+    assert.equal(getLex("listeningPauseHistory").length, 1);
     assert.equal(sb.offerRoundListeningPause(r, () => {}), false, "nach diesem Teil gibt es keine Pause");
   });
 
@@ -300,8 +309,8 @@ module.exports = (t) => {
     assert.equal(JSON.stringify(state.profile.levelStats || {}), before, "nichts wird „sicher“");
     sb.leaveListeningPause();
     assert.equal(sb.isListeningPauseActive(), false);
-    // Am nächsten Tag geht es woanders weiter
-    const played = JSON.parse(sb.localStorage.getItem("lauschebaer_listening_pause_v1"));
+    // Beim erneuten Start in derselben Sitzung geht es woanders weiter
+    const played = getLex("listeningPauseHistory");
     assert.notEqual(sb.buildListeningSession()[0].id, played.at(-1));
   });
 

@@ -14,6 +14,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Added a Legal Notice (Imprint) document (`imprint.html` and in the About dialog) alongside Privacy Policy, Terms of Use and Licenses, plus direct Legal Notice and Privacy Policy links in the onboarding footer.
 
 **Improved**
+- Closing music and listening breaks now remember recent pieces only during the current session. The app removes the two old histories from local storage on startup.
+- Clarified the German and English legal notices, privacy policy and terms. The policy now explains local audio processing, backups, web requests, sharing and the right to object, with a separate note about Android build 78.
 - Milestones and bonus themes unlocked at the end of a daily round or mix are now listed in the summary instead of covering it.
 - The daily round now ends gently. After the new and hardest part, one to three tasks from a level you have already mastered round it off. If nothing is mastered yet, you get an easy level from the same round. The round stays as long as before, with a shorter warm-up in return. Available in all ten languages.
 - Moving around with a keyboard or screen reader is much smoother. After opening a page, the focus starts at the top of that page and the page name is read out and shown in the window title. In the tools, in Knowledge, on the learning paths and in the account, the focus stays on the button you just pressed instead of jumping back to the start.

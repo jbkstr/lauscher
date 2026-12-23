@@ -1101,6 +1101,10 @@ function renderHomeDailyRoundRow() {
 }
 
 function initDailyRound() {
+  // Frühere Versionen speicherten die Musikauswahl dauerhaft. Alte Einträge ungelesen entfernen.
+  for (const key of ["lauschebaer_closing_music_v1", "lauschebaer_listening_pause_v1"]) {
+    try { localStorage.removeItem(key); } catch (_) {}
+  }
   initMusicalEncore();
   initListeningPause();
   document.getElementById("homeDailyRoundBtn")?.addEventListener("click", () => openDailyRoundStart());
