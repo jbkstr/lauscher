@@ -732,7 +732,7 @@ function buildSoundstageVisualSVG(ex) {
     markersSvg += `
       <g class="ss-marker is-mystery">
         <circle cx="${cx}" cy="${cy - 54}" r="14" fill="var(--surface-white)" stroke="${meta.colorHex}" stroke-width="2" stroke-dasharray="3 2.5" />
-        <text x="${cx}" y="${cy - 49.5}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" fill="${meta.colorHex}">?</text>
+        <text x="${cx}" y="${cy - 49.5}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" fill="var(--raccoon-dark)">?</text>
       </g>
     `;
   }
@@ -812,6 +812,7 @@ function renderSoundstageAnswerUI(ex) {
   }
 
   wrap.classList.remove("hidden");
+  const restoreFocus = rememberControlFocus(wrap, { fallback: ["[data-ss-compare]"] });
   const lvl = ex.level || 1;
   const isSolved = Boolean(ex.solved);
 
@@ -918,7 +919,7 @@ function renderSoundstageAnswerUI(ex) {
       }).join("");
       return `
         <button type="button"
-          class="degree-btn ss-zone-btn ss-zone-multi ${activeAssignedKey === z.key ? "is-selected" : ""}"
+          class="degree-btn ss-zone-btn ss-zone-multi ${activeAssignedKey === z.key ? "is-selected" : ""}" aria-pressed="${activeAssignedKey === z.key}"
           data-ss-multi-zone="${z.key}"
           ${isSolved ? "disabled" : ""}>
           <div class="degree-roman ss-zone-short">${escapeHtml(z.short)}</div>
@@ -970,6 +971,7 @@ function renderSoundstageAnswerUI(ex) {
       triggerSoundstageComparePlayback(mode === "solo");
     });
   });
+  restoreFocus();
 }
 
 /* =====================================================

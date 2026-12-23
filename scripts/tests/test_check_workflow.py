@@ -45,6 +45,18 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("test-context", labels("js/aural.js", tier="deep"))
         self.assertNotIn("test-context", labels("scripts/context.py", quick=True))
 
+    def test_a11y_hint_for_ui_changes(self):
+        def hints(path):
+            args = SimpleNamespace(**dict.fromkeys(("quick", "sync", "sync_only", "strict", "dev", "all_tests", "no_bundle",
+                                                    "no_contrast", "force"), False), tier="standard")
+            _, info = finish.build_plan(scope, [path], args)
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                finish.print_browser_hints(info, synced=False, base="main", explicit=True)
+            return out.getvalue()
+        for path in ("css/exercise-stage.css", "js/aural.js", "index.html"):
+            self.assertIn("--a11y", hints(path), path)
+        self.assertNotIn("--a11y", hints("CHANGELOG.md"))
+
     def test_text_selection(self):
         with patch.object(check.scope, "changed_files", return_value=("base", ["js/learning-paths.js"])):
             _, langs, groups, _ = check.scope.plan()

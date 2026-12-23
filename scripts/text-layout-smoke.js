@@ -129,6 +129,7 @@
     recheckMs: 250,          // Abstand der zweiten Messung (Stabilitätsprüfung)
     stable: true,            // nur Befunde zählen, die in beiden Messungen auftreten
     minFontPx: 10,
+    probe: null,             // eigene Messung statt der Textprüfung: async (w, roots, meta), siehe a11y-smoke.js
     includeInfo: false,      // Hinweise (info) in Zusammenfassung & Tabelle aufnehmen
     keepFrame: false         // iframe nach dem Lauf stehen lassen (zum Ansehen)
   };
@@ -1334,6 +1335,10 @@
   }
 
   async function measureStable(w, roots, meta, opts) {
+    if (opts.probe) {
+      await opts.probe(w, roots, meta);
+      return { findings: [], texts: {} };
+    }
     const first = await measureScreen(w, roots, meta, opts);
     if (!opts.stable || !first.findings.length) return first;
     await sleep(opts.recheckMs);
@@ -1526,7 +1531,7 @@
           w = frame.contentWindow;
           if (!(await waitForApp(w))) throw new Error("App im iframe nicht geladen");
           hookErrors(w, report.errors);
-          freezeMotion(w.document);
+          if (!opts.probe) freezeMotion(w.document);
           dismissOverlays(w);
           const B = w.__lauscherTextSmokeBridge;
           langs = opts.langs === "all" ? B.languages : opts.langs;
@@ -1609,7 +1614,8 @@
   // Zum Nachmessen einzelner Stellen im iframe (keepFrame: true): __lauscherTextSmokeDebug.measure(iframeWindow, [wurzel])
   window.__lauscherTextSmokeDebug = {
     measure: (w, roots, lang = "de") => measureScreen(w, roots, { lang, viewport: "debug", screen: "debug" }, { ...DEFAULT_OPTS }),
-    blocks: (w, roots) => collectBlocks(makeCtx(w), roots)
+    blocks: (w, roots) => collectBlocks(makeCtx(w), roots),
+    helpers: { makeCtx, isVisible, visibleClip, elementPath } // für a11y-smoke.js
   };
   window.TEXT_SMOKE_ALLOWLIST = TEXT_SMOKE_ALLOWLIST;
 })();

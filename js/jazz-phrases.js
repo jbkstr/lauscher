@@ -2121,7 +2121,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
         actions.push(`<button type="button" class="vl-inline-btn is-warn" data-jp-action="open-mixer">${escapeHtml(tr("Mixer öffnen", "Open mixer"))}</button>`);
       } else if (ex.lastWrongChoiceKey && !ex.entryResult) {
         actions.push(`<button type="button" class="vl-inline-btn" data-jp-action="play-wrong">▶ ${escapeHtml(tr("Deine Wahl", "Your pick"))}</button>`);
-        actions.push(`<button type="button" class="vl-inline-btn is-active" data-jp-action="play-full">▶ ${escapeHtml(tr("Gesucht", "Target"))}</button>`);
+        actions.push(`<button type="button" class="vl-inline-btn is-primary" data-jp-action="play-full">▶ ${escapeHtml(tr("Gesucht", "Target"))}</button>`);
       } else if (ex.entryResult) {
         actions.push(`<button type="button" class="vl-inline-btn" data-jp-action="play-full">▶ ${escapeHtml(tr("Mit Begleitung", "With chords"))}</button>`);
         actions.push(`<button type="button" class="vl-inline-btn" data-jp-action="play-solo">▶ ${escapeHtml(tr("Melodie", "Melody"))}</button>`);
@@ -2129,7 +2129,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
           actions.push(`<button type="button" class="vl-inline-btn" data-jp-action="open-guide">${escapeHtml(tr("Artikel", "Guide"))}</button>`);
         }
         if (!ex.isTutorialDemo) {
-          actions.push(`<button type="button" class="vl-inline-btn is-active" data-entry-check="1">${escapeHtml(tr("Weiter", "Next"))}</button>`);
+          actions.push(`<button type="button" class="vl-inline-btn is-primary" data-entry-check="1">${escapeHtml(tr("Weiter", "Next"))}</button>`);
         }
       }
       barsGrid.className = "bars-grid voice-listening-bars";
@@ -2234,7 +2234,7 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
       if (ex.entryResult || isWrong) btn.disabled = true;
 
       const ariaLabel = tf("Auswahl {letter}", "Choice {letter}", { letter: opt.letter });
-      btn.setAttribute("aria-label", ariaLabel);
+      btn.setAttribute("aria-label", formatEntryStatusLabel(ariaLabel, isWrong ? "wrong" : isCorrectShown ? "correct" : ""));
 
       const badge = document.createElement("span");
       badge.className = "vl-choice-badge";

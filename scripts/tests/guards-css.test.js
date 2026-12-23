@@ -446,7 +446,7 @@ module.exports = (t) => {
     assert.ok(longest * 2 <= fallbackMs, `Animation ${longest} ms, Rückfall ${fallbackMs} ms: Auf langsamen Geräten schneidet der Rückfall sie ab`);
   });
 
-  t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js)", { tier: "fast", isolate: false }, () => {
+  t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js, a11y-smoke.js)", { tier: "fast", isolate: false }, () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     const state = fs.readFileSync(path.join(ROOT, "js/state.js"), "utf8");
     const darkSets = [];
@@ -459,7 +459,10 @@ module.exports = (t) => {
         darkSets.push({ where: `${name}:${text.slice(0, m.index).split("\n").length}`, ids: ids.join(",") });
       }
     }
-    assert.ok(darkSets.length >= 3, `Dark-only-Abfragen nicht gefunden (${darkSets.length})`);
+    const smoke = fs.readFileSync(path.join(ROOT, "scripts/a11y-smoke.js"), "utf8").match(/DARK_ONLY_THEMES = \[([^\]]*)\]/);
+    assert.ok(smoke, "DARK_ONLY_THEMES fehlt in scripts/a11y-smoke.js");
+    darkSets.push({ where: "scripts/a11y-smoke.js", ids: [...smoke[1].matchAll(/"([\w-]+)"/g)].map(x => x[1]).sort().join(",") });
+    assert.ok(darkSets.length >= 4, `Dark-only-Abfragen nicht gefunden (${darkSets.length})`);
     const distinct = [...new Set(darkSets.map(d => d.ids))];
     assert.strictEqual(distinct.length, 1, "Unterschiedliche Dark-only-Listen:\n  " + darkSets.map(d => `${d.where}: ${d.ids}`).join("\n  "));
     // Jedes eingebaute Theme steht im Kopfskript von index.html (sonst springt es beim Start auf das Standard-Theme)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bestehende Layoutprüfungen in lokalem Headless-Chrome ausführen (kein Touch-Test)."""
+"""Layoutprüfungen (als Maus-Gerät) und mit --a11y die A11y-Prüfung (Touch emuliert) in lokalem Headless-Chrome ausführen."""
 import argparse
 from importlib import import_module
 import json
@@ -33,7 +33,9 @@ def parse_args():
     target.add_argument("--all-text", action="store_true", help="Alle Textgruppen und Sprachen")
     target.add_argument("--mode", action="append", help="Übungslayout für Modus-ID")
     target.add_argument("--all-modes", action="store_true", help="Vollständiger Übungs-Smoke")
-    target.add_argument("--self-test", action="store_true", help="Textlayout-Selbsttest")
+    target.add_argument("--self-test", action="store_true", help="Selbsttest des Textlayouts, mit --a11y der A11y-Prüfung")
+    parser.add_argument("--a11y", action="store_true",
+                        help="Statt Layout: Namen, Zustände, Tastatur, Fokus, Ansagen, Tippflächen, Kontrast in allen Themes, Bewegung")
     parser.add_argument("--lang", action="append", choices=scope.ALL_LANGS, help="Wiederholbar, Standard de")
     parser.add_argument("--viewport", action="append", type=viewport, help="Wiederholbar, z. B. 375x667")
     parser.add_argument("--base", default="main")
@@ -47,19 +49,34 @@ def parse_args():
         parser.error("--lang nur für gezielte Prüfungen verwenden")
     if args.self_test and (args.lang or args.viewport or args.all_langs):
         parser.error("Der Selbsttest hat feste Vorgaben.")
+    if args.a11y and args.changed:
+        parser.error("--a11y braucht eine Auswahl: --screen, --group, --mode, --all-text oder --all-modes")
     if args.base != "main" and not args.changed:
         parser.error("--base nur mit --changed")
     return args
 
 
-def run(client, exercise, options, timeout, self_test=False):
+def run_a11y_self_test(client):
+    for script in ("text-layout-smoke.js", "a11y-smoke.js"):
+        client.eval_js((HERE / script).read_text())
+    result = client.eval_js("window.__lauscherA11y.runSelfTest()")
+    print("A11y-Selbsttest: " + json.dumps(result, ensure_ascii=False))
+    return 0 if result["ok"] else 1
+
+
+def run(client, exercise, options, timeout, self_test=False, a11y=False):
     script = "browser-smoke.js" if exercise else "text-layout-smoke.js"
     function = "runLauscherSmoke" if exercise else "runLauscherTextSmoke"
     if self_test:
         function += "SelfTest"
     report = "window.__lauscherSmoke" if exercise else "window.__lauscherTextSmoke"
+    probe = ""
+    if a11y:
+        for helper in ("text-layout-smoke.js", "a11y-smoke.js"):
+            client.eval_js((HERE / helper).read_text())
+        probe = ", probe: window.__lauscherA11y." + ("exerciseProbe" if exercise else "probeScreen")
     client.eval_js((HERE / script).read_text())
-    client.eval_js(f"void {function}({json.dumps(options)})")
+    client.eval_js(f"void {function}({{...{json.dumps(options)}{probe}}})")
     end = time.monotonic() + timeout
     while True:
         status = client.eval_js(f"({{status:{report}.status, current:{report}.current}})")
@@ -122,10 +139,28 @@ def evaluate(report, options, exercise, self_test=False):
     return 1 if problems else 0
 
 
+def evaluate_a11y(client):
+    probes, findings = client.eval_js("[window.__lauscherA11y.probes, window.__lauscherA11y.findings()]")
+    errors, warnings, hints = ([f for f in findings if f["severity"] == s] for s in ("error", "warn", "hint"))
+    print(f"A11y: {probes} Zustände gemessen, {len(errors)} Fehler, {len(warnings)} Warnungen, {len(hints)} Hinweise")
+    for finding in errors + warnings:
+        label = "Fehler" if finding["severity"] == "error" else "Warnung"
+        screens = finding["screens"]
+        more = f" (+{len(screens) - 4})" if len(screens) > 4 else ""
+        print(f"{label}: {finding['type']} · {finding['path']}\n    {' | '.join(finding['details'][:2])}\n    {', '.join(screens[:4])}{more}")
+    if hints:
+        print("Hinweis: Tippfläche unter 44 px bei " + ", ".join(f["path"].split(" > ")[-1] for f in hints))
+    if not probes:
+        print("Fehler: nichts gemessen")
+    print("Von Hand prüfen: Checkliste „A11y-Prüfung“ (python3 scripts/context.py --topic testing#a11y-pruefung)")
+    return 1 if errors or not probes else 0
+
+
 def main():
     args = parse_args()
     exercise = bool(args.mode or args.all_modes)
-    options = {"langs": scope.ALL_LANGS if args.all_langs or args.all_text else (args.lang or ["de"])}
+    all_langs = args.all_langs or (args.all_text and not args.a11y)
+    options = {"langs": scope.ALL_LANGS if all_langs else (args.lang or ["de"])}
     if args.changed:
         _, langs, groups, _ = scope.plan(args.base, args.all_langs)
         if not langs or not groups:
@@ -135,10 +170,16 @@ def main():
     for key in ("screen", "group", "mode", "viewport"):
         if getattr(args, key):
             options[key + "s"] = getattr(args, key)
-    print(("Übungen" if exercise else "Text") + " · " + json.dumps(options, ensure_ascii=False), flush=True)
-    with browser(args.chrome) as client:
-        report = run(client, exercise, options, args.timeout, args.self_test)
-    return evaluate(report, options, exercise, args.self_test)
+    if args.a11y and exercise:
+        options.setdefault("viewports", [[360, 640], [667, 300]])
+    if args.a11y and args.self_test:
+        with browser(args.chrome, a11y=True) as client:
+            return run_a11y_self_test(client)
+    print(("A11y · " if args.a11y else "") + ("Übungen" if exercise else "Text") + " · " + json.dumps(options, ensure_ascii=False), flush=True)
+    with browser(args.chrome, a11y=args.a11y) as client:
+        report = run(client, exercise, options, args.timeout, args.self_test, args.a11y)
+        code = evaluate_a11y(client) if args.a11y else 0
+    return max(code, evaluate(report, options, exercise, args.self_test))
 
 
 if __name__ == "__main__":

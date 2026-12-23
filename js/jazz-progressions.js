@@ -287,10 +287,12 @@ function renderJazzProgression({ ex }) {
     ${ex.degrees.map((d, i) => {
       const shown = resolved ? d : ex.draft[i];
       const error = ex.errors.includes(i);
+      const value = shown ? jazzProgressionLabel(ex, shown) : "?";
       return `<button type="button" class="cd-pos-card${pos === i ? " is-selected" : ""}${error ? " is-wrong" : ""}"
-        data-jazz-pos="${i}" aria-pressed="${pos === i}" aria-invalid="${error}" ${!resolved && i >= ex.fields ? "disabled" : ""}>
+        data-jazz-pos="${i}" aria-pressed="${pos === i}" aria-invalid="${error}"
+        aria-label="${escapeHtml(formatEntryStatusLabel(`${i + 1}: ${value}`, error ? "wrong" : ""))}" ${!resolved && i >= ex.fields ? "disabled" : ""}>
         <span class="cd-pos-num">${i + 1}${error ? " ×" : ""}</span>
-        <span class="cd-pos-sym">${shown ? escapeHtml(jazzProgressionLabel(ex, shown)) : "?"}</span>
+        <span class="cd-pos-sym">${escapeHtml(value)}</span>
       </button>`;
     }).join("")}</div>`;
   grid.querySelectorAll("[data-jazz-pos]").forEach(btn => btn.addEventListener("click", () => {

@@ -964,6 +964,8 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
   }
 
   wrap.classList.remove("hidden");
+  // „Weiter“ verschwindet mit der nächsten Aufgabe: Auf „Lösung“ daneben würde ein gehaltenes Enter sie gleich verraten
+  const restoreFocus = rememberControlFocus(wrap, { fallback: ["#playBtn"] });
   const task = ex.midiTask;
   const isExam = Boolean(state?.exam?.active);
   const isBlindExam = isExam && state.exam.feedbackMode === "blind";
@@ -1092,6 +1094,7 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
       }
     });
   });
+  restoreFocus();
 
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }

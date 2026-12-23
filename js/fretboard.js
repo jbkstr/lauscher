@@ -966,7 +966,7 @@ function renderFretboardQualityGrid() {
   if (!host) return;
   host.innerHTML = FB_CHORD_QUALITIES.map(q => {
     const lbl = q.id === "maj" ? tr(q.btn, q.btnEn) : q.btn;
-    return `<button type="button" class="fb-quality-btn${q.id === _fb.chordQuality ? " active" : ""}" aria-pressed="${q.id === _fb.chordQuality}" data-fb-quality="${q.id}">${escapeHtml(lbl)}</button>`;
+    return `<button type="button" class="fb-quality-btn${q.id === _fb.chordQuality ? " active" : ""}" aria-pressed="${q.id === _fb.chordQuality}" data-fb-quality="${q.id}" aria-label="${escapeHtml(nameWithVisibleText(lbl, getFretboardQualityLabel(q) || lbl))}">${escapeHtml(lbl)}</button>`;
   }).join("");
 
   host.querySelectorAll("[data-fb-quality]").forEach(btn => {
@@ -1555,6 +1555,7 @@ function renderFretboardNeck() {
       const midi = openMidi + f;
       const pc = ((midi % 12) + 12) % 12;
       const inBoxHighlight = boxMin >= 0 && f >= boxMin && f <= boxMax;
+      let dotText = "";
       let dotHtml = "";
 
       if (isScaleMode) {
@@ -1565,26 +1566,26 @@ function renderFretboardNeck() {
           const inBox = boxMin < 0 || (f >= boxMin && f <= boxMax);
           const notePf = info.deg.includes("♭") ? true : (info.deg.includes("♯") ? false : preferFlat);
           const dotClass = `fb-dot ${isRoot ? "is-root" : (isChar ? "is-char" : "is-tone")}${inBox ? "" : " is-dimmed"}`;
-          const dotLabel = _fb.labelMode === "intervals"
+          dotText = _fb.labelMode === "intervals"
             ? info.deg
             : formatFreeplayPitchClass(pc, notePf);
-          dotHtml = `<span class="${dotClass}">${escapeHtml(dotLabel)}</span>`;
+          dotHtml = `<span class="${dotClass}">${escapeHtml(dotText)}</span>`;
         }
       } else if (activeFret === f) {
         const isRoot = rootPc !== null && pc === rootPc;
         const dotClass = `fb-dot ${isRoot ? "is-root" : "is-tone"}`;
-        let dotLabel = formatFreeplayPitchClass(pc, preferFlat);
+        dotText = formatFreeplayPitchClass(pc, preferFlat);
         if (_fb.labelMode === "intervals" && rootPc !== null) {
-          dotLabel = getFreeplayDegreeRole(pc - rootPc, tplId);
+          dotText = getFreeplayDegreeRole(pc - rootPc, tplId);
         } else if (_fb.labelMode === "fingers") {
           const fNum = fingering?.fingers?.[s] || 0;
-          dotLabel = fNum > 0 ? String(fNum) : "•";
+          dotText = fNum > 0 ? String(fNum) : "•";
         }
-        dotHtml = `<span class="${dotClass}">${escapeHtml(dotLabel)}</span>`;
+        dotHtml = `<span class="${dotClass}">${escapeHtml(dotText)}</span>`;
       }
 
       cellsHtml.push(
-        `<button type="button" class="fb-fret-cell${inBoxHighlight ? " is-in-box" : ""}" data-fb-s="${s}" data-fb-f="${f}" aria-label="${escapeHtml(`${stringLabel} ${f}`)}">${dotHtml}</button>`
+        `<button type="button" class="fb-fret-cell${inBoxHighlight ? " is-in-box" : ""}" data-fb-s="${s}" data-fb-f="${f}" aria-label="${escapeHtml(nameWithVisibleText(dotText, `${stringLabel} ${f}`))}">${dotHtml}</button>`
       );
     }
 
