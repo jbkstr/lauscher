@@ -225,6 +225,10 @@ function handleAboutAction(action) {
     openSupportPage();
     return;
   }
+  if (action === "imprint") {
+    openAboutLegal("imprint");
+    return;
+  }
   if (action === "privacy") {
     openAboutLegal("privacy");
     return;
@@ -529,21 +533,71 @@ function openWebVersionPage() {
   });
 }
 
-function openAboutModal() {
+function openAboutModal(legalKind = null) {
   const prevModal = getOpenModalName();
-  if (prevModal === "about") return;
-  renderAboutModalContent();
-  setModalVisibility("about");
-  if (prevModal) {
-    replaceAppHistory("about");
+  if (prevModal !== "about") {
+    renderAboutModalContent();
+    setModalVisibility("about");
+    if (prevModal) {
+      replaceAppHistory("about");
+    } else {
+      pushAppHistory("about");
+    }
   } else {
-    pushAppHistory("about");
+    renderAboutModalContent();
+  }
+  if (legalKind) {
+    openAboutLegal(legalKind);
+  }
+}
+
+function syncMasterVolumeControls() {
+  if (typeof state === "undefined" || !state?.master) return;
+  const volSlider = document.getElementById("masterVolSlider");
+  const volVal = document.getElementById("masterVolVal");
+  const muteBtn = document.getElementById("masterMuteToggle");
+  const settingsVolSlider = document.getElementById("settingsMasterVolSlider");
+  const settingsVolVal = document.getElementById("settingsMasterVolVal");
+  const settingsMuteBtn = document.getElementById("settingsMasterMuteToggle");
+  const muteText = state.master.muted ? tr("Stumm", "Muted") : tr("An", "On");
+  const muteTitle = state.master.muted ? tr("Ton einschalten", "Unmute Audio") : tr("Stummschalten", "Mute Audio");
+  const isMuted = Boolean(state.master.muted);
+  [
+    [volSlider, volVal, muteBtn],
+    [settingsVolSlider, settingsVolVal, settingsMuteBtn]
+  ].forEach(([sl, val, btn]) => {
+    if (sl) sl.value = String(state.master.volume);
+    if (typeof renderVolumePercent === "function") renderVolumePercent(sl, val, state.master.volume);
+    if (btn) {
+      btn.textContent = muteText;
+      btn.title = muteTitle;
+      btn.classList.toggle("muted", isMuted);
+    }
+  });
+  const mixerRowVal = document.getElementById("settingsMixerRowVal");
+  if (mixerRowVal) {
+    const activePresetBtn = document.querySelector("#mixerBackdrop [data-preset].active");
+    mixerRowVal.textContent = activePresetBtn ? activePresetBtn.textContent.trim() : "";
+  }
+}
+
+function openMixerModal() {
+  const prevModal = getOpenModalName();
+  if (prevModal === "mixer") return;
+  if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
+  setModalVisibility("mixer");
+  if (prevModal) {
+    replaceAppHistory("mixer");
+  } else {
+    pushAppHistory("mixer");
   }
 }
 
 function openSettingsModal(focusSection = null) {
   const prevModal = getOpenModalName();
+  if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
   if (prevModal !== "settings") {
+    if (typeof closeSettingsSubView === "function") closeSettingsSubView();
     setModalVisibility("settings");
     if (prevModal) {
       replaceAppHistory("settings");
@@ -650,17 +704,6 @@ function syncSettingsSubViewTitle() {
   if (!_activeSettingsSubView) return;
   const subTitleEl = document.getElementById("settingsSubTitle");
   if (subTitleEl) subTitleEl.textContent = getSettingsSubViewTitle(_activeSettingsSubView);
-}
-
-function syncSettingsAboutSubtitle() {
-  const el = document.getElementById("settingsAboutSubtitle");
-  if (!el) return;
-  const ver = typeof LAUSCHER_VERSION === "object" && LAUSCHER_VERSION?.name ? LAUSCHER_VERSION.name : "";
-  const legalLabel = tr("Rechtliches", "Legal", {
-    fr: "Mentions légales", es: "Aviso legal", it: "Note legali", pl: "Informacje prawne",
-    uk: "Правова інфо", ur: "قانونی معلومات", tr: "Yasal", ar: "قانوني"
-  });
-  el.textContent = ver ? `Version ${ver} · ${legalLabel}` : legalLabel;
 }
 
 function openSettingsSubView(subKey) {
@@ -799,7 +842,7 @@ function setModalVisibility(modalName) {
       if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
     }
   } else {
-    syncSettingsAboutSubtitle();
+    if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
     if (typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
     if (typeof syncMidiSettingsUI === "function") syncMidiSettingsUI();
     if (typeof syncIntervalHelpSettingsUI === "function") syncIntervalHelpSettingsUI();

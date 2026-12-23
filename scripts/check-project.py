@@ -509,7 +509,7 @@ def check_pwa(root: Path, node_bin: str, errors: list[str]) -> None:
 
 def check_legal_pages(root: Path, errors: list[str]) -> None:
     url_re = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)')
-    for page in ("privacy.html", "terms.html", "licenses.html"):
+    for page in ("imprint.html", "privacy.html", "terms.html", "licenses.html"):
         p = root / page
         if not p.is_file():
             errors.append(f"Öffentliche Rechtstext-Seite fehlt: {page}")

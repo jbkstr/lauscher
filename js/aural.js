@@ -530,7 +530,7 @@ function renderAuralControls({ ex, btnGrid }) {
     ${pulseDone ? "" : `<div class="entry-footer cd-footer"><button class="btn-primary-action" data-entry-check="1"
       ${!ex.entryResult && ex.draft.includes(null) ? "disabled" : ""}>${action}</button></div>`}`}
     </div>`;
-  btnGrid.querySelector("[data-aural-mixer]")?.addEventListener("click", () => document.getElementById("openMixerBtn").click());
+  btnGrid.querySelector("[data-aural-mixer]")?.addEventListener("click", () => openMixerModal());
   btnGrid.querySelectorAll("[data-aural-choice]").forEach(btn =>
     btn.addEventListener("click", () => {
       if (!isAuralTapLocked(ex)) selectAural(ex, btn.dataset.auralChoice);

@@ -3182,7 +3182,13 @@
   gap: 0.7rem;
 }
 
-#mixerBackdrop .mute-btn {
+#settingsBackdrop .settings-master-row {
+  padding: 0;
+  gap: 0.7rem;
+}
+
+#mixerBackdrop .mute-btn,
+#settingsBackdrop .mute-btn {
   flex: none;
   border: 0;
   border-radius: var(--radius-pill);
@@ -3198,29 +3204,34 @@
 }
 
 @media (hover: hover) {
-  #mixerBackdrop .mute-btn:not(.muted):hover {
+  #mixerBackdrop .mute-btn:not(.muted):hover,
+  #settingsBackdrop .mute-btn:not(.muted):hover {
     background: var(--sage);
     color: var(--raccoon-dark);
   }
 }
 
-#mixerBackdrop .mute-btn.muted {
+#mixerBackdrop .mute-btn.muted,
+#settingsBackdrop .mute-btn.muted {
   background: var(--mute-bg);
   color: var(--status-err-text);
   border: 0;
 }
 
-#mixerBackdrop .mute-btn:focus-visible {
+#mixerBackdrop .mute-btn:focus-visible,
+#settingsBackdrop .mute-btn:focus-visible {
   outline: 2px solid var(--sage-strong);
   outline-offset: 2px;
 }
 
-#mixerBackdrop input[type="range"] {
+#mixerBackdrop input[type="range"],
+#settingsBackdrop .settings-master-row input[type="range"] {
   accent-color: var(--sage-strong);
   cursor: pointer;
 }
 
-#mixerBackdrop .vol-percent {
+#mixerBackdrop .vol-percent,
+#settingsBackdrop .vol-percent {
   font-size: 0.82rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -3231,7 +3242,9 @@
 }
 
 #mixerBackdrop .vol-percent.is-zero,
-#mixerBackdrop .mixer-master-row:has(.mute-btn.muted) .vol-percent {
+#mixerBackdrop .mixer-master-row:has(.mute-btn.muted) .vol-percent,
+#settingsBackdrop .vol-percent.is-zero,
+#settingsBackdrop .settings-master-row:has(.mute-btn.muted) .vol-percent {
   color: var(--raccoon-muted);
   font-weight: 600;
 }

@@ -1548,7 +1548,7 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
     restoreFocus();
 
     barsGrid.querySelector("[data-cd-open-mixer]")?.addEventListener("click", () => {
-      document.getElementById("openMixerBtn")?.click();
+      openMixerModal();
     });
 
     barsGrid.querySelectorAll("[data-cd-section]").forEach(btn => {

@@ -28,7 +28,7 @@ PRELOAD_FONT_RE = re.compile(r'<link\b[^>]*\brel="preload"[^>]*\bhref="([^"]+\.(
 VERSION_NAME_RE = re.compile(r'\bname\s*:\s*"([^"]+)"')
 VERSION_BUILD_RE = re.compile(r'\bbuild\s*:\s*(\d+)')
 
-LEGAL_PAGES = ("privacy.html", "terms.html", "licenses.html")
+LEGAL_PAGES = ("imprint.html", "privacy.html", "terms.html", "licenses.html")
 
 
 def read_version_tag(root: Path) -> str:

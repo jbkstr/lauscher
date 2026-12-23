@@ -1,9 +1,9 @@
 /**
- * Lauscher • Rechtstexte (Datenschutzerklärung, Nutzungsbedingungen & Lizenzen)
+ * Lauscher • Rechtstexte (Impressum, Datenschutzerklärung, Nutzungsbedingungen & Lizenzen)
  *
- * Einzige Textquelle für Datenschutzerklärung, Nutzungsbedingungen und Open-Source-Lizenzen:
- * Alle drei werden in der App im Über-Fenster angezeigt (app.js → openAboutLegal) sowie auf den
- * öffentlichen Seiten privacy.html, terms.html und licenses.html.
+ * Einzige Textquelle für Impressum, Datenschutzerklärung, Nutzungsbedingungen und Open-Source-Lizenzen:
+ * Alle vier werden in der App im Über-Fenster angezeigt (js/navigation.js → openAboutLegal) sowie auf den
+ * öffentlichen Seiten imprint.html, privacy.html, terms.html und licenses.html.
  *
  * ⚠️ ENTWURF (Datenschutz & Nutzungsbedingungen) – nicht rechtsgeprüft. Vor Veröffentlichung
  * juristisch prüfen lassen und:
@@ -24,10 +24,12 @@
 "use strict";
 
 const LAUSCHER_LEGAL_DRAFT = true;
+const LAUSCHER_IMPRINT_URL = "https://jbkstr.github.io/lauscher/imprint.html";
 const LAUSCHER_PRIVACY_URL = "https://jbkstr.github.io/lauscher/privacy.html";
 const LAUSCHER_TERMS_URL = "https://jbkstr.github.io/lauscher/terms.html";
 const LAUSCHER_LICENSES_URL = "https://jbkstr.github.io/lauscher/licenses.html";
 const LAUSCHER_LEGAL_URLS = {
+  imprint: LAUSCHER_IMPRINT_URL,
   privacy: LAUSCHER_PRIVACY_URL,
   terms: LAUSCHER_TERMS_URL,
   licenses: LAUSCHER_LICENSES_URL
@@ -110,6 +112,68 @@ https://www.apache.org/licenses/LICENSE-2.0
 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.`;
 
 const LAUSCHER_LEGAL_DOCS = {
+  imprint: {
+    de: {
+      title: "Impressum",
+      updated: "Stand: 23.12.2026",
+      draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
+      html: `
+<p>Angaben gemäß § 5 DDG für die App <strong>Lauscher</strong> (Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> sowie Android- und iOS-App).</p>
+
+<h3>Anbieter</h3>
+<p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
+
+<h3>Kontakt</h3>
+<p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+
+<h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+<p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
+
+<h3>Verbraucherstreitbeilegung (§ 36 VSBG)</h3>
+<p>Ich bin nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+<h3>Urheberrecht &amp; Lizenzen</h3>
+<p>Inhalte, Texte, Grafiken, Gestaltung und Programmcode dieser App unterliegen dem Urheberrecht. Hinweise zu verwendeten Open-Source-Komponenten, Schriften und Klang-Samples findest du unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
+
+<h3>Weitere rechtliche Hinweise</h3>
+<ul>
+  <li><a href="https://jbkstr.github.io/lauscher/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a></li>
+  <li><a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a></li>
+</ul>
+`
+    },
+    en: {
+      title: "Legal Notice (Imprint)",
+      updated: "Last updated: 23 Dec 2026",
+      draftNotice: "Draft – not yet legally reviewed.",
+      langNotice: "The German version is legally binding; this English version is provided for convenience.",
+      html: `
+<p>Information pursuant to Section 5 of the German Digital Services Act (DDG) for the <strong>Lauscher</strong> app (web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>, as well as the Android and iOS apps).</p>
+
+<h3>Provider</h3>
+<p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
+
+<h3>Contact</h3>
+<p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+
+<h3>Responsible for content (Section 18(2) MStV)</h3>
+<p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
+
+<h3>Consumer dispute resolution (Section 36 VSBG)</h3>
+<p>I am neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+
+<h3>Copyright &amp; Licenses</h3>
+<p>Content, texts, artwork, design and source code of this app are protected by copyright. Information on open-source components, fonts and audio samples used can be found under <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>
+
+<h3>Further legal information</h3>
+<ul>
+  <li><a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a></li>
+  <li><a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a></li>
+</ul>
+`
+    }
+  },
+
   privacy: {
     de: {
       title: "Datenschutzerklärung",
@@ -176,7 +240,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Die Sicherungsdatei ist <strong>nicht verschlüsselt</strong>. Bewahre sie deshalb so auf, wie du es für deinen Namen und deine Einstellungen für angemessen hältst.</p>
 
 <h3>5. Kontakt per E-Mail</h3>
-<p>Über <strong>App-Einstellungen → Über Lauscher → „Nachricht an den Entwickler / Kontakt“</strong> öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Die Nachricht enthält eine Infozeile mit App-Version, Plattform (Android-App oder Browser) und App-Sprache. Du kannst sie vor dem Senden löschen.</p>
+<p>Über <strong>Info („Über Lauscher“) → „Nachricht an den Entwickler / Kontakt“</strong> öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Die Nachricht enthält eine Infozeile mit App-Version, Plattform (Android-App oder Browser) und App-Sprache. Du kannst sie vor dem Senden löschen.</p>
 <ul>
   <li><strong>Verarbeitete Daten:</strong> deine E-Mail-Adresse, ggf. dein Name, der Inhalt deiner Nachricht und die genannte Infozeile.</li>
   <li><strong>Zweck:</strong> Bearbeitung deiner Anfrage, Fehlerbehebung und Verbesserung der App.</li>
@@ -310,7 +374,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>The backup file is <strong>not encrypted</strong>, so keep it in a place you consider appropriate for your name and settings.</p>
 
 <h3>5. Contact by email</h3>
-<p>Via <strong>App settings → About Lauscher → “Message the Developer / Contact”</strong>, your email app opens with a prepared message. It contains an info line with the app version, platform (Android app or browser) and app language, which you can delete before sending.</p>
+<p>Via <strong>Info (“About Lauscher”) → “Message the Developer / Contact”</strong>, your email app opens with a prepared message. It contains an info line with the app version, platform (Android app or browser) and app language, which you can delete before sending.</p>
 <ul>
   <li><strong>Data processed:</strong> your email address, possibly your name, the content of your message and the info line mentioned above.</li>
   <li><strong>Purpose:</strong> handling your request, fixing bugs and improving the app.</li>

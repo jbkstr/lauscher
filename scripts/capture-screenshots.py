@@ -770,7 +770,7 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         document.querySelector(".main-content")?.scrollTo(0, 0);
       }} else if (shotId === "15") {{
         switchView("home", {{ skipHistoryPush: true }});
-        document.getElementById("openMixerBtn")?.click();
+        openMixerModal();
         await wait(60);
         document.getElementById("mixerTabReverbBtn")?.click();
       }} else if (shotId === "16") {{

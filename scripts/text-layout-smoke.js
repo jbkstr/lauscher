@@ -409,7 +409,7 @@
       w.openAboutModal();
       w.openAboutHelp();
     });
-    ["privacy", "terms", "licenses"].forEach((kind) => modal(`about-legal:${kind}`, "legal", "aboutBackdrop", () => {
+    ["imprint", "privacy", "terms", "licenses"].forEach((kind) => modal(`about-legal:${kind}`, "legal", "aboutBackdrop", () => {
       w.openAboutModal();
       w.openAboutLegal(kind);
     }));

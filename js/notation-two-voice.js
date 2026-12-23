@@ -1883,7 +1883,7 @@ function renderTwoVoiceDictationView({ ex = state.currentExercise } = {}) {
     restoreFocus();
 
     barsGrid.querySelector("[data-tv-open-mixer]")?.addEventListener("click", () => {
-      document.getElementById("openMixerBtn")?.click();
+      openMixerModal();
     });
 
     const svg = barsGrid.querySelector("#twoVoicePanel svg");

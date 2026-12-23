@@ -133,7 +133,7 @@ function jazzMixReady(ex) {
   const grid = document.getElementById("barsGrid");
   grid.className = "bars-grid cols-1";
   grid.innerHTML = `<button type="button" class="btn-tool">${escapeHtml(tr("Mixer öffnen", "Open mixer"))}</button>`;
-  grid.querySelector("button").addEventListener("click", () => document.getElementById("openMixerBtn")?.click());
+  grid.querySelector("button").addEventListener("click", () => openMixerModal());
   document.getElementById("stageFunctionText").textContent = hint;
   announceForScreenReader(hint);
   return false;

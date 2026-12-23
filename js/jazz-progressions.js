@@ -352,7 +352,7 @@ function renderJazzProgressionControls({ ex, btnGrid }) {
     btn.addEventListener("click", () => playJazzProgression(ex, btn.dataset.jazzPlay)));
   btnGrid.querySelectorAll("[data-jazz-example]").forEach(btn =>
     btn.addEventListener("click", () => playJazzProgression(ex, "example", btn.dataset.jazzExample)));
-  btnGrid.querySelector("[data-jazz-mixer]")?.addEventListener("click", () => document.getElementById("openMixerBtn").click());
+  btnGrid.querySelector("[data-jazz-mixer]")?.addEventListener("click", () => openMixerModal());
   btnGrid.querySelector("[data-jazz-guide]")?.addEventListener("click", () => openKnowledgeArticle("art-jazz-progressions", { returnView: "exercise" }));
   btnGrid.querySelector("[data-entry-check]").addEventListener("click", e => {
     if (e.detail > 1) return;

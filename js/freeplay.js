@@ -1316,7 +1316,7 @@ function initFreeplayEventListeners() {
   });
 
   document.getElementById("freeplayOpenMixerBtn")?.addEventListener("click", () => {
-    document.getElementById("openMixerBtn")?.click();
+    openMixerModal();
   });
 
   document.querySelectorAll("#freeplayPresetRow [data-freeplay-preset]").forEach(btn => {

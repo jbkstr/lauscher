@@ -2143,7 +2143,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
         </div>
         ${actions.length ? `<div class="vl-action-row">${actions.join("")}</div>` : ""}
       </div>`;
-      barsGrid.querySelector('[data-jp-action="open-mixer"]')?.addEventListener("click", () => document.getElementById("openMixerBtn")?.click());
+      barsGrid.querySelector('[data-jp-action="open-mixer"]')?.addEventListener("click", () => openMixerModal());
       barsGrid.querySelector('[data-jp-action="play-wrong"]')?.addEventListener("click", () => playJazzPhrase(ex, { optionKey: ex.lastWrongChoiceKey, isolated: true }));
       barsGrid.querySelector('[data-jp-action="play-full"]')?.addEventListener("click", () => playJazzPhrase(ex, { isolated: false }));
       barsGrid.querySelector('[data-jp-action="play-solo"]')?.addEventListener("click", () => playJazzPhrase(ex, { isolated: true }));
@@ -2158,7 +2158,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
         ? `<div class="tv-mix-banner"><button type="button" class="btn-tool tv-open-mixer-btn" data-jp-action="open-mixer">${escapeHtml(tr("Mixer öffnen", "Open mixer"))}</button></div>`
         : "";
       barsGrid.innerHTML = `${warnHtml}<div id="jazzPhrasePanel" tabindex="-1" class="notation-staff-panel melody-dict-panel${ex.wrongBars.length ? " is-wrong" : ""}${["correct", "redundant"].includes(ex.entryResult) ? " is-correct" : ""}" dir="ltr">${buildJazzPhraseDictationSVG(ex)}</div>`;
-      barsGrid.querySelector('[data-jp-action="open-mixer"]')?.addEventListener("click", () => document.getElementById("openMixerBtn")?.click());
+      barsGrid.querySelector('[data-jp-action="open-mixer"]')?.addEventListener("click", () => openMixerModal());
       const svg = barsGrid.querySelector("svg");
       if (svg && !ex.entryResult) {
         svg.classList.add("entry-staff");

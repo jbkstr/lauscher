@@ -808,6 +808,30 @@ registerColocatedStatic({
     tr: "Sesi Aç",
     ar: "تشغيل الصوت"
   },
+  "header.aboutTitle": {
+    de: "Info, Hilfe & Rechtliches",
+    en: "Info, Help & Legal",
+    fr: "Infos, aide et mentions légales",
+    es: "Info, ayuda y aviso legal",
+    it: "Info, aiuto e note legali",
+    pl: "Info, pomoc i informacje prawne",
+    uk: "Інфо, довідка і правова інфо",
+    ur: "معلومات، مدد اور قانونی معلومات",
+    tr: "Bilgi, Yardım ve Yasal",
+    ar: "معلومات ومساعدة وقانوني"
+  },
+  "header.aboutAria": {
+    de: "Info, Hilfe & Rechtliches",
+    en: "Info, Help & Legal",
+    fr: "Infos, aide et mentions légales",
+    es: "Info, ayuda y aviso legal",
+    it: "Info, aiuto e note legali",
+    pl: "Info, pomoc i informacje prawne",
+    uk: "Інфо, довідка і правова інфо",
+    ur: "معلومات، مدد اور قانونی معلومات",
+    tr: "Bilgi, Yardım ve Yasal",
+    ar: "معلومات ومساعدة وقانوني"
+  },
   "header.mixerTitle": {
     de: "Lautstärke",
     en: "Volume",
@@ -821,16 +845,16 @@ registerColocatedStatic({
     ar: "مستوى الصوت"
   },
   "header.settingsTitle": {
-    de: "Einstellungen, Sprache & Theme",
-    en: "Settings, Language & Theme",
-    fr: "Paramètres, langue et thème",
-    es: "Ajustes, idioma y tema",
-    it: "Impostazioni, lingua e tema",
-    pl: "Ustawienia, język i motyw",
-    uk: "Налаштування, мова й тема",
-    ur: "ترتیبات، زبان اور تھیم",
-    tr: "Ayarlar, Dil ve Tema",
-    ar: "الإعدادات واللغة والمظهر"
+    de: "Einstellungen, Lautstärke & Theme",
+    en: "Settings, Volume & Theme",
+    fr: "Paramètres, volume et thème",
+    es: "Ajustes, volumen y tema",
+    it: "Impostazioni, volume e tema",
+    pl: "Ustawienia, głośność i motyw",
+    uk: "Налаштування, гучність і тема",
+    ur: "ترتیبات، والیوم اور تھیم",
+    tr: "Ayarlar, Ses Düzeyi ve Tema",
+    ar: "الإعدادات والصوت والمظهر"
   },
   "header.settingsAria": {
     de: "Einstellungen",
@@ -8008,6 +8032,42 @@ registerColocatedStatic({
     tr: "Lauscher'ı Destekle",
     ar: "دعم Lauscher"
   },
+  "about.legalHeading": {
+    de: "Rechtliches",
+    en: "Legal",
+    fr: "Mentions légales",
+    es: "Aviso legal",
+    it: "Note legali",
+    pl: "Informacje prawne",
+    uk: "Правова інформація",
+    ur: "قانونی معلومات",
+    tr: "Yasal",
+    ar: "معلومات قانونية"
+  },
+  "about.contactHeading": {
+    de: "Kontakt & Teilen",
+    en: "Contact & Share",
+    fr: "Contact et partage",
+    es: "Contacto y compartir",
+    it: "Contatto e condivisione",
+    pl: "Kontakt i udostępnianie",
+    uk: "Контакт і поділитися",
+    ur: "رابطہ اور شیئر کریں",
+    tr: "İletişim ve Paylaş",
+    ar: "التواصل والمشاركة"
+  },
+  "about.linkImprint": {
+    de: "Impressum",
+    en: "Legal Notice",
+    fr: "Mentions légales",
+    es: "Aviso legal",
+    it: "Note legali",
+    pl: "Nota prawna",
+    uk: "Вихідні дані",
+    ur: "قانونی نوٹس",
+    tr: "Künye",
+    ar: "بيانات قانونية"
+  },
   "about.linkPrivacy": {
     de: "Datenschutz",
     en: "Privacy Policy",
@@ -8272,6 +8332,18 @@ registerColocatedStatic({
     tr: "Üst çubukta",
     ar: "في الشريط العلوي"
   },
+  "about.helpTopAbout": {
+    de: "Hilfe, Kontakt, Impressum & Datenschutz jederzeit mit einem Tipp erreichbar.",
+    en: "Help, contact, legal notice, and privacy policy always one tap away.",
+    fr: "Aide, contact, mentions légales et confidentialité accessibles en un geste.",
+    es: "Ayuda, contacto, aviso legal y privacidad siempre a un toque.",
+    it: "Aiuto, contatto, note legali e privacy sempre a portata di tocco.",
+    pl: "Pomoc, kontakt, nota prawna i prywatność zawsze pod ręką.",
+    uk: "Довідка, контакт, вихідні дані та конфіденційність завжди в один дотик.",
+    ur: "مدد، رابطہ، قانونی نوٹس اور رازداری کی پالیسی ہمیشہ ایک ٹیپ کی دوری پر۔",
+    tr: "Yardım, iletişim, künye ve gizlilik politikası her zaman tek dokunuşla erişilebilir.",
+    ar: "المساعدة والتواصل والبيانات القانونية والخصوصية متاحة دائماً بلمسة واحدة."
+  },
   "about.helpTopVolume": {
     de: "Gesamtlautstärke, Stummschaltung, Instrumenten-Mix und Raumhall.",
     en: "Master volume, mute toggle, instrument mix, and room reverb.",
@@ -8285,16 +8357,52 @@ registerColocatedStatic({
     ar: "مستوى الصوت العام وكتم الصوت ومزج الآلات والصدى."
   },
   "about.helpTopSettings": {
-    de: "Sprache (10\u00a0Sprachen), Farbschema & Hell/Dunkel, Entdecker-Modus für Kinder und Einsteiger, Tempo-Anzeige und MIDI-Keyboard.",
-    en: "Language (10\u00a0languages), color theme & light/dark mode, Explorer Mode for kids and beginners, tempo display, and MIDI keyboard.",
-    fr: "Langue (10\u00a0langues), thème et mode clair/sombre, Mode Découverte pour enfants et débutants, affichage du tempo et clavier MIDI.",
-    es: "Idioma (10\u00a0idiomas), tema y modo claro/oscuro, Modo Explorador para niños y principiantes, vista de tempo y teclado MIDI.",
-    it: "Lingua (10\u00a0lingue), tema colori e chiaro/scuro, Modalità Esploratore per bambini e principianti, indicazione del tempo e tastiera MIDI.",
-    pl: "Język (10\u00a0języków), motyw i tryb jasny/ciemny, Tryb Odkrywcy dla dzieci i początkujących, wyświetlanie tempa oraz klawiatura MIDI.",
-    uk: "Мова (10\u00a0мов), тема й світлий/темний режим, Режим відкривача для дітей і початківців, показ темпу та MIDI-клавіатура.",
-    ur: "زبان (10\u00a0زبانیں)، رنگین تھیم اور روشن/تاریک موڈ، بچوں اور نئے سیکھنے والوں کے لیے ایکسپلورر موڈ، ٹیمپو اور MIDI کی بورڈ۔",
-    tr: "Dil (10\u00a0dil), renk teması ve açık/koyu görünüm, çocuklar ve yeni başlayanlar için Kaşif Modu, tempo gösterimi ve MIDI klavye.",
-    ar: "اللغة (10\u00a0لغات)، السمة والوضع الفاتح/الداكن، وضع الاستكشاف للأطفال والمبتدئين، عرض السرعة ولوحة MIDI."
+    de: "Lautstärke & Instrumenten-Mix, Sprache (10\u00a0Sprachen), Farbschema & Hell/Dunkel, Entdecker-Modus für Kinder und Einsteiger, Tempo-Anzeige und MIDI-Keyboard.",
+    en: "Volume & instrument mix, language (10\u00a0languages), color theme & light/dark mode, Explorer Mode for kids and beginners, tempo display, and MIDI keyboard.",
+    fr: "Volume et mixage des instruments, langue (10\u00a0langues), thème et mode clair/sombre, Mode Découverte pour enfants et débutants, affichage du tempo et clavier MIDI.",
+    es: "Volumen y mezcla de instrumentos, idioma (10\u00a0idiomas), tema y modo claro/oscuro, Modo Explorador para niños y principiantes, vista de tempo y teclado MIDI.",
+    it: "Volume e mix degli strumenti, lingua (10\u00a0lingue), tema colori e chiaro/scuro, Modalità Esploratore per bambini e principianti, indicazione del tempo e tastiera MIDI.",
+    pl: "Głośność i miks instrumentów, język (10\u00a0języków), motyw i tryb jasny/ciemny, Tryb Odkrywcy dla dzieci i początkujących, wyświetlanie tempa oraz klawiatura MIDI.",
+    uk: "Гучність і мікс інструментів, мова (10\u00a0мов), тема й світлий/темний режим, Режим відкривача для дітей і початківців, показ темпу та MIDI-клавіатура.",
+    ur: "والیوم اور سازوں کا مکس، زبان (10\u00a0زبانیں)، رنگین تھیم اور روشن/تاریک موڈ، بچوں اور نئے سیکھنے والوں کے لیے ایکسپلورر موڈ، ٹیمپو اور MIDI کی بورڈ۔",
+    tr: "Ses düzeyi ve enstrüman karışımı, dil (10\u00a0dil), renk teması ve açık/koyu görünüm, çocuklar ve yeni başlayanlar için Kaşif Modu, tempo gösterimi ve MIDI klavye.",
+    ar: "مستوى الصوت ومزج الآلات، اللغة (10\u00a0لغات)، السمة والوضع الفاتح/الداكن، وضع الاستكشاف للأطفال والمبتدئين، عرض السرعة ولوحة MIDI."
+  },
+  "settings.groupVolume": {
+    de: "Lautstärke & Klang",
+    en: "Volume & Sound",
+    fr: "Volume et son",
+    es: "Volumen y sonido",
+    it: "Volume e suono",
+    pl: "Głośność i brzmienie",
+    uk: "Гучність і звук",
+    ur: "والیوم اور آواز",
+    tr: "Ses Düzeyi ve Ses",
+    ar: "مستوى الصوت والصوت"
+  },
+  "settings.mixerRowTitle": {
+    de: "Instrumenten-Mix & Hall",
+    en: "Instrument Mix & Reverb",
+    fr: "Mixage et réverbération",
+    es: "Mezcla y reverberación",
+    it: "Mix strumenti e riverbero",
+    pl: "Miks instrumentów i pogłos",
+    uk: "Мікс інструментів і реверберація",
+    ur: "سازوں کا مکس اور ریورب",
+    tr: "Enstrüman Karışımı ve Yankı",
+    ar: "مزج الآلات والصدى"
+  },
+  "settings.mixerRowSub": {
+    de: "Instrumente, Klavierklang & Raumhall",
+    en: "Instruments, piano tone & room reverb",
+    fr: "Instruments, son du piano et réverbération",
+    es: "Instrumentos, timbre de piano y reverberación",
+    it: "Strumenti, timbro del pianoforte e riverbero",
+    pl: "Instrumenty, brzmienie pianina i pogłos",
+    uk: "Інструменти, тембр фортепіано й реверберація",
+    ur: "ساز، پیانو کی آواز اور کمرے کا ریورب",
+    tr: "Enstrümanlar, piyano tınısı ve oda yankısı",
+    ar: "الآلات، نغمة البيانو وصدى الغرفة"
   },
   "about.helpLocalTitle": {
     de: "Privat, offline & Profil sichern",

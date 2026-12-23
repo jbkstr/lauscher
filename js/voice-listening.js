@@ -1199,7 +1199,7 @@ function renderVoiceListeningModulePanel(ex = state.currentExercise) {
   </div>`;
 
   barsGrid.querySelector('[data-vl-action="open-mixer"]')?.addEventListener("click", () => {
-    document.getElementById("openMixerBtn")?.click();
+    openMixerModal();
   });
   barsGrid.querySelector('[data-vl-action="play-full"]')?.addEventListener("click", () => {
     playVoiceListeningPassage(ex, { solo: false, asHelp: false });

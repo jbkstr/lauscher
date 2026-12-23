@@ -1076,9 +1076,54 @@
   }
 }
 
-/* Bestätigungsfenster „Profil laden“ muss auch über dem Willkommens-Assistenten (z-index 210) liegen */
-#profileImportBackdrop {
+/* Bestätigungsfenster „Profil laden“ & „Über Lauscher“ (Impressum/Datenschutz) müssen auch über dem Willkommens-Assistenten (z-index 210) liegen */
+#profileImportBackdrop,
+#aboutBackdrop {
   z-index: 230;
+}
+
+.welcome-legal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.welcome-legal-link {
+  border: 0;
+  background: transparent;
+  color: var(--raccoon-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.38rem 0.5rem;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+@media (hover: hover) {
+  .welcome-legal-link:hover {
+    color: var(--raccoon-dark);
+    background-color: var(--tint-subtle);
+  }
+}
+
+.welcome-legal-link:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+.welcome-legal-sep {
+  color: var(--raccoon-muted);
+  font-size: 0.78rem;
+  user-select: none;
 }
 
 #profileImportBackdrop:not(.is-welcome) .profile-import-welcome-only,

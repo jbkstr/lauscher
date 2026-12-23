@@ -268,6 +268,7 @@
       </div>
       <nav class="legal-footer" aria-label="Weitere Seiten">
         <a id="legalAppLink" href="./">← Zur App</a>
+        <a id="legalImprintLink" href="imprint.html">Impressum</a>
         <a id="legalPrivacyLink" href="privacy.html">Datenschutzerklärung</a>
         <a id="legalTermsLink" href="terms.html">Nutzungsbedingungen</a>
       </nav>
@@ -299,9 +300,14 @@
       });
       if (doc.lang === "en") {
         var appLink = document.getElementById("legalAppLink");
+        var imprintLink = document.getElementById("legalImprintLink");
         var privacyLink = document.getElementById("legalPrivacyLink");
         var termsLink = document.getElementById("legalTermsLink");
         if (appLink) appLink.textContent = "← Back to app";
+        if (imprintLink) {
+          imprintLink.textContent = "Legal Notice";
+          imprintLink.href = "imprint.html?lang=en";
+        }
         if (privacyLink) {
           privacyLink.textContent = "Privacy Policy";
           privacyLink.href = "privacy.html?lang=en";

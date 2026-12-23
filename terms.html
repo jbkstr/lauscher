@@ -207,6 +207,7 @@
       </div>
       <nav class="legal-footer" aria-label="Weitere Seiten">
         <a id="legalAppLink" href="./">← Zur App</a>
+        <a id="legalImprintLink" href="imprint.html">Impressum</a>
         <a id="legalSiblingLink" href="privacy.html">Datenschutzerklärung</a>
         <a id="legalLicensesLink" href="licenses.html">Lizenzen</a>
       </nav>
@@ -237,10 +238,15 @@
         a.setAttribute("aria-current", String(a.dataset.lang === doc.lang));
       });
       var appLink = document.getElementById("legalAppLink");
+      var imprintLink = document.getElementById("legalImprintLink");
       var siblingLink = document.getElementById("legalSiblingLink");
       var licensesLink = document.getElementById("legalLicensesLink");
       if (doc.lang === "en") {
         if (appLink) appLink.textContent = "← Back to app";
+        if (imprintLink) {
+          imprintLink.textContent = "Legal Notice";
+          imprintLink.href = "imprint.html?lang=en";
+        }
         if (siblingLink) {
           siblingLink.textContent = "Privacy Policy";
           siblingLink.href = "privacy.html?lang=en";

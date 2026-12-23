@@ -960,43 +960,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Master-Lautstärke & Mute (oben im Lautstärke-Modal)
+  // Master-Lautstärke & Mute (im Mixer-Modal und oben in den App-Einstellungen synchron)
   const volSlider = document.getElementById("masterVolSlider");
-  const volVal = document.getElementById("masterVolVal");
   const muteBtn = document.getElementById("masterMuteToggle");
-
-  const syncMasterVolumeControls = () => {
-    if (volSlider) volSlider.value = String(state.master.volume);
-    renderVolumePercent(volSlider, volVal, state.master.volume);
-    if (muteBtn) {
-      muteBtn.textContent = state.master.muted ? tr("Stumm", "Muted") : tr("An", "On");
-      muteBtn.title = state.master.muted ? tr("Ton einschalten", "Unmute Audio") : tr("Stummschalten", "Mute Audio");
-      muteBtn.classList.toggle("muted", Boolean(state.master.muted));
-    }
-  };
+  const settingsVolSlider = document.getElementById("settingsMasterVolSlider");
+  const settingsMuteBtn = document.getElementById("settingsMasterMuteToggle");
   syncMasterVolumeControls();
 
-  volSlider?.addEventListener("input", async (e) => {
+  const onMasterVolInput = async (e) => {
     state.master.volume = parseFloat(e.target.value);
     if (state.master.volume > 0 && state.master.muted) {
       state.master.muted = false;
-      muteBtn.textContent = tr("An", "On");
-      muteBtn.title = tr("Stummschalten", "Mute Audio");
-      muteBtn.classList.remove("muted");
     }
-    renderVolumePercent(volSlider, volVal, state.master.volume);
+    syncMasterVolumeControls();
     await ensureAudioReady();
     audioEngine.setMasterVolume(state.master.volume, state.master.muted);
-  });
+  };
+  volSlider?.addEventListener("input", onMasterVolInput);
+  settingsVolSlider?.addEventListener("input", onMasterVolInput);
 
-  muteBtn?.addEventListener("click", async () => {
+  const onMasterMuteClick = async () => {
     state.master.muted = !state.master.muted;
-    muteBtn.textContent = state.master.muted ? tr("Stumm", "Muted") : tr("An", "On");
-    muteBtn.title = state.master.muted ? tr("Ton einschalten", "Unmute Audio") : tr("Stummschalten", "Mute Audio");
-    muteBtn.classList.toggle("muted", state.master.muted);
+    syncMasterVolumeControls();
     await ensureAudioReady();
     audioEngine.setMasterVolume(state.master.volume, state.master.muted);
-  });
+  };
+  muteBtn?.addEventListener("click", onMasterMuteClick);
+  settingsMuteBtn?.addEventListener("click", onMasterMuteClick);
 
   // Modals öffnen & schließen
   const mixerModal = document.getElementById("mixerBackdrop");
@@ -1011,8 +1001,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
   if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();
 
-  document.getElementById("openAboutFromSettingsBtn")?.addEventListener("click", () => {
+  document.getElementById("openAboutBtn")?.addEventListener("click", () => {
     openAboutModal();
+  });
+  document.querySelectorAll("[data-welcome-legal]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      openAboutModal(btn.dataset.welcomeLegal);
+    });
   });
   document.getElementById("closeAboutBtn")?.addEventListener("click", () => closeActiveModal());
   document.querySelectorAll("[data-about-action]").forEach(btn => {
@@ -1030,19 +1025,13 @@ document.addEventListener("DOMContentLoaded", () => {
     copyContactAddressToClipboard();
   });
 
-  document.getElementById("openMixerBtn")?.addEventListener("click", () => {
-    if (getOpenModalName() === "mixer") return;
-    syncMasterVolumeControls();
-    setModalVisibility("mixer");
-    pushAppHistory("mixer");
+  document.getElementById("settingsOpenMixerBtn")?.addEventListener("click", () => {
+    openMixerModal();
   });
   document.getElementById("closeMixerBtn")?.addEventListener("click", () => closeActiveModal());
 
   document.getElementById("openSettingsBtn")?.addEventListener("click", () => {
-    if (getOpenModalName() === "settings") return;
-    if (typeof closeSettingsSubView === "function") closeSettingsSubView();
-    setModalVisibility("settings");
-    pushAppHistory("settings");
+    openSettingsModal();
   });
   document.getElementById("closeSettingsBtn")?.addEventListener("click", () => closeActiveModal());
   document.getElementById("settingsSubBackBtn")?.addEventListener("click", () => {

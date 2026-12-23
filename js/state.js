@@ -1183,7 +1183,7 @@ function refreshLanguageDependentUI(lang) {
   }
 
   if (typeof syncSettingsSubViewTitle === "function") syncSettingsSubViewTitle();
-  if (typeof syncSettingsAboutSubtitle === "function") syncSettingsAboutSubtitle();
+  if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
   if (typeof syncIntervalHelpSettingsUI === "function") syncIntervalHelpSettingsUI();
   state.updateHeaderSubtext();
 }
