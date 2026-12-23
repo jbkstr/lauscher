@@ -8279,6 +8279,16 @@ registerColocatedPhrases({
     tr: "Yeni bir şey",
     ar: "شيء جديد"
   },
+  "Ausklang": {
+    fr: "Détente",
+    es: "Vuelta a la calma",
+    it: "Finale dolce",
+    pl: "Wyciszenie",
+    uk: "Завершення",
+    ur: "پُرسکون اختتام",
+    tr: "Sakin kapanış",
+    ar: "ختام هادئ"
+  },
   "Fokus: {pair}": {
     fr: "Focus : {pair}",
     es: "Enfoque: {pair}",
