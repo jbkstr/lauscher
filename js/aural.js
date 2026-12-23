@@ -199,8 +199,60 @@ function auralTapHint(result) {
     case "extra": return tr("Du hast zu oft getippt.", "You tapped too many times.");
     case "shift": return tr("Zeitlich versetzt – höre noch einmal.", "Out of time — listen again.");
     case "hit": return tr("Im Takt!", "In time!");
-    default: return tr("Starte mit ▶", "Start with ▶");
+    default: return tr("Bereit zum Klopfen", "Ready to Tap");
   }
+}
+
+// Das Tippfeld nimmt nur Schläge an. Start, Stopp und Weiter liegen allein in der Transportleiste.
+function getAuralPadContent(ex) {
+  const session = ex.pulseSession;
+  if (ex.entryResult) {
+    return {
+      phase: ex.isSolved ? "is-ready" : "",
+      title: ex.isSolved ? tr("Im Takt!", "In time!") : tr("Übersprungen", "Skipped"),
+      sub: ex.isSolved && state.settings.autoNextAfterCorrect ? tr("Nächste Runde startet gleich…", "Next round starting soon…") : ""
+    };
+  }
+  if (!session) {
+    return { phase: "", title: auralTapHint(ex.tapResult), sub: tr("Tippe „▶ Abspielen“ oder drücke die Leertaste", "Tap “▶ Play” or press Spacebar") };
+  }
+  if (!session.ready && !session.taps.length) return { phase: "is-counting", title: tr("Zuhören", "Listen"), sub: "" };
+  return {
+    phase: "is-ready",
+    title: session.taps.length ? tf("{n} Schläge", "{n} beats", { n: session.taps.length }) : tr("Jetzt tippen", "Tap now"),
+    sub: tr("Tippe auf das Pad oder die Leertaste", "Tap the pad or press Spacebar")
+  };
+}
+
+function auralPadHtml(ex) {
+  const { phase, title, sub } = getAuralPadContent(ex);
+  return `<button type="button" class="rhythm-tap-pad ${phase}" data-aural-pad>
+    <span class="rhythm-pad-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span>
+    <span class="rhythm-pad-title">${escapeHtml(title)}</span>
+    <span class="rhythm-pad-sub">${escapeHtml(sub)}</span>
+  </button>`;
+}
+
+// Ohne Neuaufbau, damit Finger und Fokus auf dem Feld bleiben
+function updateAuralPad(ex, isHit = false) {
+  const pad = document.querySelector("[data-aural-pad]");
+  if (!pad) return;
+  const { phase, title, sub } = getAuralPadContent(ex);
+  pad.classList.toggle("is-counting", phase === "is-counting");
+  pad.classList.toggle("is-ready", phase === "is-ready");
+  pad.querySelector(".rhythm-pad-title").textContent = title;
+  pad.querySelector(".rhythm-pad-sub").textContent = sub;
+  if (!isHit) return;
+  pad.classList.add("is-hit");
+  const count = ex.pulseSession.taps.length;
+  audioEngine.registerTimer(() => {
+    if (ex.pulseSession?.taps.length === count) pad.classList.remove("is-hit");
+  }, 110);
+}
+
+// Wer am Ende einen Schlag zu viel tippt, soll damit nichts auslösen
+function isAuralTapLocked(ex) {
+  return Date.now() < (ex.tapLockUntil || 0);
 }
 
 function cancelAuralPulse(ex) {
@@ -216,8 +268,7 @@ function auralTap(ex) {
   session.taps.push(ms);
   document.querySelectorAll(".aural-rhythm .phrase-pulse").forEach((el, i) =>
     el.classList.toggle("active", i === (session.taps.length - 1) % 8));
-  const pad = document.querySelector("[data-aural-pad]");
-  if (pad) pad.textContent = tf("{n} Schläge", "{n} beats", { n: session.taps.length });
+  updateAuralPad(ex, true);
 }
 
 function auralMixReady() {
@@ -261,8 +312,7 @@ function playAural({ ex, currentId }) {
     if (elapsed < end) {
       if (tapping && elapsed >= ex.startMs - 240 && !ex.pulseSession.ready) {
         ex.pulseSession.ready = true;
-        const pad = document.querySelector("[data-aural-pad]");
-        if (pad) pad.textContent = tr("Jetzt tippen", "Tap now");
+        updateAuralPad(ex);
         document.getElementById("stageMainText").textContent = tr("Jetzt du", "Your turn");
         announceForScreenReader(tr("Jetzt tippen", "Tap now"));
       }
@@ -274,6 +324,7 @@ function playAural({ ex, currentId }) {
     if (tapping) {
       const taps = ex.pulseSession.taps;
       ex.pulseSession = null;
+      ex.tapLockUntil = Date.now() + ex.beat;
       ex.tapResult = auralMixReady() ? judgeAuralPulse(ex.expected, taps, ex.beat) : "empty";
       if (ex.tapResult !== "empty" && (ex.tapResult !== "hit" || !ex.answer.length)) return finishAural(ex);
       syncAural(ex, "[data-aural-choice]");
@@ -292,6 +343,10 @@ function advanceAural(ex) {
   if (state.currentExercise !== ex || !ex.entryResult || ex.isTutorialDemo) return;
   stopPlayback({ preserveStage: true });
   if (!handlePracticeMixNotationAdvance(ex, ex.entryResult)) generateExercise();
+  // Bliebe der Fokus auf „Weiter“, übersprünge die nächste Leertaste die neue Aufgabe
+  if (ex.expected && document.activeElement?.id === "skipBtn") {
+    document.querySelector("[data-aural-pad]")?.focus({ preventScroll: true });
+  }
 }
 
 function finishAural(ex, skip = false) {
@@ -335,7 +390,7 @@ function finishAural(ex, skip = false) {
     triggerCelebrationFeedback(null, { isMilestone: streak.isMilestone });
     advanceExerciseScaffoldStep(ex);
   }
-  syncAural(ex, "[data-entry-check]");
+  syncAural(ex, !ex.expected ? "[data-entry-check]" : skip || ex.answer.length ? "#skipBtn" : "[data-aural-pad]");
   if (!skip && state.settings.autoNextAfterCorrect && !isAuralDescription(ex)) {
     audioEngine.registerTimer(() => {
       if (state.currentView === "exercise" && state.settings.autoNextAfterCorrect) advanceAural(ex);
@@ -461,37 +516,41 @@ function renderAuralControls({ ex, btnGrid }) {
   resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.classList.add("entry-grid", "cadence-dict-grid");
   const tapping = ex.expected && !ex.entryResult && ex.tapResult !== "hit";
-  const choices = ex.entryResult || tapping ? [] : ex.options[ex.pos];
+  const pulseDone = Boolean(ex.expected && ex.entryResult);
+  const choices = tapping || (ex.entryResult && !ex.expected) ? [] : ex.options[ex.pos] || [];
+  const chosen = pulseDone ? ex.answer[ex.pos] : ex.draft[ex.pos];
   const action = ex.entryResult ? tr("Weiter", "Next") : tr("Prüfen", "Check");
   btnGrid.innerHTML = `<div class="jazz-entry aural-controls">
     ${ex.entryResult && isAuralDescription(ex) ? `<div class="aural-description">${escapeHtml(auralDescription(ex))}</div>` : ""}
     ${ex.mixWarning && !ex.entryResult ? `<button class="cd-soft-btn" data-aural-mixer>${tr("Mixer öffnen", "Open mixer")}</button>`
-    : tapping ? `<button class="btn-primary-action" data-aural-pad>${ex.pulseSession ? tr("Zuhören", "Listen") : auralTapHint()}</button>`
+    : tapping || (pulseDone && !choices.length) ? auralPadHtml(ex)
     : `${choices.length ? `<div class="cd-segment-tray${ex.type === "aural-cadence" && !ex.pos ? " aural-endings" : ""}" role="group" aria-label="${escapeHtml(auralQuestion(ex, ex.pos))}">
-      ${choices.map(k => `<button class="cd-segment-btn" data-aural-choice="${k}" aria-pressed="${ex.draft[ex.pos] === k}">${escapeHtml(auralLabel(k, ex.minor))}</button>`).join("")}
+      ${choices.map(k => `<button class="cd-segment-btn" data-aural-choice="${k}" aria-pressed="${chosen === k}"${pulseDone ? " disabled" : ""}>${escapeHtml(auralLabel(k, ex.minor))}</button>`).join("")}
     </div>` : ""}
-    <div class="entry-footer cd-footer"><button class="btn-primary-action" data-entry-check="1"
-      ${!ex.entryResult && ex.draft.includes(null) ? "disabled" : ""}>${action}</button></div>`}
+    ${pulseDone ? "" : `<div class="entry-footer cd-footer"><button class="btn-primary-action" data-entry-check="1"
+      ${!ex.entryResult && ex.draft.includes(null) ? "disabled" : ""}>${action}</button></div>`}`}
     </div>`;
   btnGrid.querySelector("[data-aural-mixer]")?.addEventListener("click", () => document.getElementById("openMixerBtn").click());
   btnGrid.querySelectorAll("[data-aural-choice]").forEach(btn =>
-    btn.addEventListener("click", () => selectAural(ex, btn.dataset.auralChoice)));
+    btn.addEventListener("click", () => {
+      if (!isAuralTapLocked(ex)) selectAural(ex, btn.dataset.auralChoice);
+    }));
+  // Nach der Lösung führt nur noch „Weiter“ in der Transportleiste weiter, deshalb hebt sie es hervor
+  document.getElementById("skipBtn")?.classList.toggle("is-next-ready", pulseDone && !ex.isTutorialDemo);
   btnGrid.querySelector("[data-entry-check]")?.addEventListener("click", () => {
     if (ex.entryResult) advanceAural(ex);
     else finishAural(ex);
   });
   const pad = btnGrid.querySelector("[data-aural-pad]");
   if (!pad) return;
-  const tap = () => {
-    if (ex.pulseSession) auralTap(ex);
-    else if (ex === state.currentExercise) playSequence();
-  };
   pad.addEventListener("pointerdown", e => {
     if (e.button !== 0) return;
     e.preventDefault();
-    tap();
+    auralTap(ex);
   });
-  pad.addEventListener("click", e => { if (!e.detail) tap(); });
+  pad.addEventListener("click", e => { if (!e.detail) auralTap(ex); });
+  // Die Leertaste zählt schon beim Drücken (app.js), das Loslassen darf nicht noch einmal tippen
+  pad.addEventListener("keyup", e => { if (e.key === " ") e.preventDefault(); });
 }
 
 function auralTutorial(mode) {

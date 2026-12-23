@@ -1642,7 +1642,7 @@ function renderUI() {
   const skipBtn = document.getElementById("skipBtn");
   const skipBtnLabel = document.getElementById("skipBtnLabel");
   if (skipBtn) {
-    skipBtn.classList.remove("is-labeled");
+    skipBtn.classList.remove("is-labeled", "is-next-ready");
     const skipHint = isNotation && !state.exam?.active
       ? (isNotationRhythmEntry || isNotationMelodyDictation
           ? tr("Aktuelles Diktat überspringen", "Skip current dictation")
