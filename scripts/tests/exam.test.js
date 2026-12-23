@@ -651,4 +651,26 @@ module.exports = (t) => {
     const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
     assert.match(app, /getElementById\("examNextQuestionBtn"\)\?\.addEventListener\("keydown", \(e\) => \{\s*if \(e\.repeat\) e\.preventDefault\(\);/, "gehaltenes Enter überspringt das Ergebnis nicht");
   });
+
+  t.test("Prüfungen: „Nächste Frage“ ersetzt die Transportknöpfe und nimmt dem Antwortbereich keine Höhe", { tier: "fast" }, (ctx) => {
+    const { state } = setup(ctx);
+    const dom = ctx.dom();
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const dockHtml = html.slice(html.indexOf('id="exerciseDockBar"'), html.indexOf('id="warmupDockBar"'));
+    assert.ok(dockHtml.includes('id="examPostAnswerBar"'), "die Leiste gehört in die Transportleiste");
+
+    const dock = dom.el("exerciseDockBar");
+    const answer = (category, levelId, feedbackMode) => {
+      state.examConfig = { count: 10, feedbackMode, maxReplays: 2 };
+      sb.startCategoryExam(category, levelId);
+      sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+      const ex = state.currentExercise;
+      sb.handleExamChoiceAnswer(ex, ex.targetItem.key, createStubElement());
+      return dock.classList.contains("is-exam-next");
+    };
+    assert.strictEqual(answer("interval", "interval_l1", "instant"), true, "Sofort-Feedback");
+    sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+    assert.strictEqual(dock.classList.contains("is-exam-next"), false, "neue Frage: Abspielen und Überspringen sind zurück");
+    assert.strictEqual(answer("interval", "interval_l1", "blind"), false, "Blind-Modus schaltet selbst weiter");
+  });
 };

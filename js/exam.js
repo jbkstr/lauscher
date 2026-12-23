@@ -1328,15 +1328,12 @@ function startCategoryExam(categoryKey, levelId, options = {}) {
   switchView("exercise", { preserveBpm: true });
 }
 
-// Bei Kombi-Prüfungen ersetzt «Weiter» die Transportknöpfe, sobald die Antwort feststeht.
-function syncMixedExamPostAnswerDock() {
+// „Nächste Frage“ ersetzt die Transportknöpfe, sobald die Antwort feststeht. Als eigene Zeile im Antwortbereich nähme sie im
+// Querformat der Klaviatur die Höhe.
+function syncExamPostAnswerDock() {
   const bar = document.getElementById("examPostAnswerBar");
-  const transport = document.getElementById("exerciseDockBar");
-  if (!bar || !transport) return;
-  const mixed = Boolean(state.exam?.active && state.exam.isMixed);
-  const target = mixed ? transport : document.querySelector("#viewExercise > .bottom-dock");
-  if (target && bar.parentElement !== target) target.appendChild(bar);
-  transport.classList.toggle("is-mixed-exam-next", mixed && !bar.classList.contains("hidden"));
+  const isShown = Boolean(state.exam?.active && bar && !bar.classList.contains("hidden"));
+  document.getElementById("exerciseDockBar")?.classList.toggle("is-exam-next", isShown);
 }
 
 function syncExamExerciseControls() {
@@ -1365,7 +1362,7 @@ function syncExamExerciseControls() {
     abortBanner?.classList.add("hidden");
     postAnswerBar?.classList.add("hidden");
   }
-  syncMixedExamPostAnswerDock();
+  syncExamPostAnswerDock();
 
   const isFreeEntry = Boolean(state.currentExercise?.isNotationEntry || state.currentExercise?.isRhythmEntry || state.currentExercise?.isMelodyDictation || state.currentExercise?.isCadenceDictation);
   if (answerSoundBtn) answerSoundBtn.classList.toggle("hidden", isExam || !isNotationStaffMode(state?.currentExercise?.type) || Boolean(state.currentExercise?.isMelodyDictation));
@@ -1510,7 +1507,7 @@ function loadCurrentExamQuestion(options = {}) {
   stopPlayback();
   hideExamAbortBanner();
   document.getElementById("examPostAnswerBar")?.classList.add("hidden");
-  syncMixedExamPostAnswerDock();
+  syncExamPostAnswerDock();
 
   const preset = getExamPresetById(exam.categoryKey, exam.levelId);
   const planMode = exam.plan[exam.currentIdx] || preset?.modes?.[0] || "cadence";
@@ -1743,13 +1740,13 @@ function showExamPostAnswerNextBar(resultLine = "") {
   const isLast = exam.currentIdx >= exam.totalQuestions - 1;
   nextBtn.textContent = isLast ? tr("Auswertung ansehen →", "View Results →") : tr("Nächste Frage →", "Next Question →");
   bar.classList.remove("hidden");
-  syncMixedExamPostAnswerDock();
+  syncExamPostAnswerDock();
   updatePlayButtonUI(false);
   // Vor der Ansage, sonst unterbricht der Fokuswechsel das Ergebnis
   focusExamNextButton(nextBtn);
   if (resultLine) announceFeedbackLines([document.getElementById("stageSubtext")?.textContent, resultLine]);
   else announceStageFeedback();
-  if (exam.isMixed) queueFitExerciseLayout(false);
+  queueFitExerciseLayout(false);
 }
 
 function scheduleExamAutoAdvance(delayMs = 260) {

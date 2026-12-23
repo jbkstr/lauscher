@@ -4705,10 +4705,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   flex-wrap: wrap;
 }
 
-.exam-post-answer-bar {
-  margin-bottom: 8px;
-}
-
 .exam-next-btn {
   width: 100%;
   padding: 11px 16px;
