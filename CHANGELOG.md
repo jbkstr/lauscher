@@ -31,6 +31,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The single-key shortcuts of Jazz Phrases (A–C, 1–3, arrows, Delete) now only respond while the focus is on the notes or answers. Ctrl/Cmd+Z still works anywhere in the exercise.
 - "Next error" in Two-Voice Dictation now reaches every marked place instead of switching between the first two.
 - Chord Progression Dictation no longer marks a field as wrong after you have changed it. The buttons for symbol, bass and upper voice no longer cut off longer names in French, Italian, Spanish and Ukrainian.
+- In exams with instant feedback, the keyboard focus now moves to "Next Question" after every answer. Before, it stayed on the answer or got lost in MIDI chords and Soundstage & Panorama. In Rhythm Tap-Back it stays on the tap pad, so a late tap cannot skip the result.
 - A wrong gap in Melody Gaps is no longer shown in red on green, so its number stays readable.
 - Button labels in the parental PIN window and on the play button of the rhythm wheel stay clearly readable while the pointer is over them, and the placeholder of the search in Knowledge is easier to read in Firefox.
 - In dark themes, the note name on the highlighted Do key in Solfège and on pressed piano keys is visible again, and the R, G and B labels in the colour editor for custom themes are clearly readable. Note names on piano keys are no longer dimmed in any theme.

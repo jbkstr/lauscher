@@ -594,4 +594,61 @@ module.exports = (t) => {
     observed([{ target: tile, oldValue: "degree-btn" }]);
     assert.match(last(), /^Richtig/, "im Training sagt der Beobachter die Kachel an");
   });
+
+  t.test("Barrierefreiheit: Nach der Antwort mit Sofort-Feedback geht der Fokus auf „Nächste Frage“, Nachklopfen und andere Knöpfe behalten ihn",
+    { tier: "fast", lex: ["globalPointerTrackerBound", "lastPointerInputPoint"] }, (ctx) => {
+    const { state } = setup(ctx);
+    const dom = ctx.dom();
+    const said = [];
+    sb.announceForScreenReader = () => said.push("Ansage");
+    dom.el("examAbortConfirmBanner").contains = () => false;
+    const next = dom.el("examNextQuestionBtn");
+    next.focus = (options) => { said.push("Fokus"); next.focusOptions = options; };
+    const visible = (area) => Object.assign(createStubElement(), {
+      isConnected: true, getClientRects: () => [{}], closest: (sel) => (area && sel.includes(area) ? createStubElement() : null)
+    });
+    const answer = (category, levelId, active, feedbackMode = "instant") => {
+      state.examConfig = { count: 10, feedbackMode, maxReplays: 2 };
+      sb.startCategoryExam(category, levelId);
+      sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+      sb.document.activeElement = active;
+      said.length = 0;
+      const ex = state.currentExercise;
+      sb.handleExamChoiceAnswer(ex, ex.targetItem.key, createStubElement());
+      return said.join(" → ");
+    };
+
+    assert.strictEqual(answer("interval", "interval_l1", visible("#degreeButtonsGrid")), "Fokus → Ansage", "Fokus auf der Kachel: erst weiter, dann das Ergebnis");
+    assert.strictEqual(next.focusOptions.preventScroll, true, "die Übung scrollt nie");
+    assert.ok(!("focusVisible" in next.focusOptions), "Tastatur: Fokusring");
+    // Safari meldet Enter als Klick mit detail 0 und den Koordinaten des Knopfs: trotzdem Tastatur
+    const listeners = {};
+    sb.document.addEventListener = (type, fn) => { listeners[type] = fn; };
+    getLex("globalPointerTrackerBound = false");
+    sb.bindGlobalPointerInputTracker();
+    listeners.keydown();
+    listeners.click({ detail: 0, clientX: 243, clientY: 625 });
+    answer("interval", "interval_l1", visible("#degreeButtonsGrid"));
+    assert.ok(!("focusVisible" in next.focusOptions), "Enter in Safari: Fokusring");
+    listeners.pointerdown({ clientX: 243, clientY: 625 });
+    listeners.click({ detail: 1, clientX: 243, clientY: 625 });
+    answer("interval", "interval_l1", visible("#degreeButtonsGrid"));
+    assert.strictEqual(next.focusOptions.focusVisible, false, "Tippen: kein Fokusring");
+    listeners.keydown();
+    assert.strictEqual(answer("interval", "interval_l1", sb.document.body), "Fokus → Ansage", "Antwort neu gezeichnet (Stereobild, MIDI-Akkorde)");
+    assert.strictEqual(answer("interval", "interval_l1", visible("#inputPromptText")), "Fokus → Ansage", "Antwort am MIDI-Keyboard, Fokus noch auf der Frage");
+    assert.strictEqual(answer("interval", "interval_l1", visible("")), "Ansage", "anderer bedienbarer Knopf behält den Fokus");
+    assert.ok(!answer("interval", "interval_l1", visible("#degreeButtonsGrid"), "blind").includes("Fokus"), "Blind-Modus schaltet selbst weiter");
+
+    // Ein verspäteter Schlag mit der Leertaste würde das Ergebnis überspringen
+    said.length = 0;
+    state.exam.feedbackMode = "instant";
+    state.currentExercise = { type: "rhythm-tap" };
+    sb.document.activeElement = visible("#inputPromptText");
+    sb.showExamPostAnswerNextBar();
+    assert.deepStrictEqual(said, ["Ansage"], "Nachklopfen");
+
+    const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+    assert.match(app, /getElementById\("examNextQuestionBtn"\)\?\.addEventListener\("keydown", \(e\) => \{\s*if \(e\.repeat\) e\.preventDefault\(\);/, "gehaltenes Enter überspringt das Ergebnis nicht");
+  });
 };

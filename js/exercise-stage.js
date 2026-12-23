@@ -766,8 +766,9 @@ function bindGlobalPointerInputTracker() {
   document.addEventListener("pointerdown", capturePoint, { capture: true, passive: true });
   document.addEventListener("touchstart", capturePoint, { capture: true, passive: true });
   document.addEventListener("click", (ev) => {
-    // Tastatur-Aktivierung (Enter/Space) sendet detail===0 & (0,0) — nur echte Zeiger-/Touch-Klicks übernehmen
-    if (ev && ev.detail === 0 && ev.clientX === 0 && ev.clientY === 0) {
+    // Tastatur-Aktivierung (Enter/Space) sendet detail===0 (Chromium mit (0,0), Safari mit der Mitte des Knopfs) — nur
+    // echte Zeiger-/Touch-Klicks übernehmen
+    if (ev && ev.detail === 0) {
       if (!lastPointerInputPoint || (Date.now() - lastPointerInputPoint.atMs > 450)) {
         lastPointerInputPoint = null;
       }

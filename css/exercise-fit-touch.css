@@ -118,6 +118,12 @@
   font-weight: 800;
 }
 
+/* Hierher springt der Fokus nach jeder Antwort: Ohne Abstand ginge der dunkle Ring am dunklen Knopf unter */
+#examPostAnswerBar .exam-next-btn:focus-visible {
+  outline: 2px solid var(--raccoon-dark);
+  outline-offset: 2px;
+}
+
 #examPostAnswerBar .exam-next-btn:active {
   transform: scale(0.985);
   box-shadow: none;

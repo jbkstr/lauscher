@@ -1721,6 +1721,19 @@ function announceExamSlotStep(isCorrect, chosen, target, { stepElId = "inputProm
   announceFeedbackLines(["", result, document.getElementById(stepElId)?.textContent], options);
 }
 
+// Nach der Antwort ist „Nächste Frage“ der nächste Schritt. Der Fokus geht dorthin, wenn er in der Antwort oder auf der
+// Frage lag oder mit dem Neuzeichnen verschwunden ist; andere Knöpfe (Wiedergabe, Abbrechen) behalten ihn. Ausnahme
+// Nachklopfen: Ein verspäteter Schlag mit der Leertaste würde sonst das Ergebnis überspringen.
+const EXAM_ANSWER_AREA_SELECTOR = "#inputPromptText, #degreeButtonsGrid, #melodyRhythmPicker, #solfegeKeyboardWrap, #midiPlayPadWrap, #soundstageControlWrap";
+
+function focusExamNextButton(nextBtn) {
+  if (state.currentExercise?.type === "rhythm-tap") return;
+  const active = document.activeElement;
+  if (!isControlFocusLost(active) && !active.closest?.(EXAM_ANSWER_AREA_SELECTOR)) return;
+  // Kein Fokusring nach Maus oder Tippen
+  nextBtn.focus(getFreshPointerInputPoint() ? { preventScroll: true, focusVisible: false } : { preventScroll: true });
+}
+
 // resultLine: kürzere oder genauere Ansage, wenn die Bühne nur das Kürzel der Lösung zeigt oder sie doppelt nennt
 function showExamPostAnswerNextBar(resultLine = "") {
   const exam = state?.exam;
@@ -1732,6 +1745,8 @@ function showExamPostAnswerNextBar(resultLine = "") {
   bar.classList.remove("hidden");
   syncMixedExamPostAnswerDock();
   updatePlayButtonUI(false);
+  // Vor der Ansage, sonst unterbricht der Fokuswechsel das Ergebnis
+  focusExamNextButton(nextBtn);
   if (resultLine) announceFeedbackLines([document.getElementById("stageSubtext")?.textContent, resultLine]);
   else announceStageFeedback();
   if (exam.isMixed) queueFitExerciseLayout(false);
