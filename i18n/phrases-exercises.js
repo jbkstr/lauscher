@@ -19734,5 +19734,45 @@ registerColocatedPhrases({
     ur: "{meter} ہوتا تو: {text}",
     tr: "{meter} olsaydı: {text}",
     ar: "لو كان {meter}: {text}"
+  },
+  "Kein Eintrag": {
+    fr: "Aucune entrée",
+    es: "Sin registro",
+    it: "Nessun dato",
+    pl: "Brak wpisu",
+    uk: "Немає запису",
+    ur: "کوئی اندراج نہیں",
+    tr: "Kayıt yok",
+    ar: "لا يوجد سجل"
+  },
+  "Für diesen Tag ist keine Übung gespeichert. Pausentage gehören zum Gehörtraining dazu.": {
+    fr: "Aucun entraînement n’est enregistré pour ce jour. Les jours de pause font partie de la formation de l’oreille.",
+    es: "No hay ninguna práctica guardada para este día. Los días de descanso forman parte del entrenamiento auditivo.",
+    it: "Per questo giorno non è salvata alcuna pratica. I giorni di pausa fanno parte dell’allenamento dell’orecchio.",
+    pl: "Dla tego dnia nie zapisano ćwiczeń. Dni przerwy są częścią kształcenia słuchu.",
+    uk: "Для цього дня не збережено занять. Дні відпочинку є частиною тренування слуху.",
+    ur: "اس دن کے لیے کوئی مشق محفوظ نہیں۔ آرام کے دن کان کی تربیت کا حصہ ہیں۔",
+    tr: "Bu gün için kayıtlı çalışma yok. Dinlenme günleri kulak eğitiminin bir parçasıdır.",
+    ar: "لا يوجد تمرين محفوظ لهذا اليوم. أيام الراحة جزء من تدريب الأذن."
+  },
+  "Bereiche und Trefferquote sind für diesen Tag nicht gespeichert.": {
+    fr: "Les domaines et le taux de réussite du premier coup ne sont pas enregistrés pour ce jour.",
+    es: "Las áreas y el porcentaje de acierto a la primera no están guardados para este día.",
+    it: "Aree e precisione al primo tentativo non sono salvate per questo giorno.",
+    pl: "Działy i skuteczność za pierwszym razem nie są zapisane dla tego dnia.",
+    uk: "Розділи й точність з першого разу для цього дня не збережено.",
+    ur: "اس دن کے لیے شعبے اور پہلی کوشش کی درستگی محفوظ نہیں ہیں۔",
+    tr: "Bu gün için alanlar ve ilk deneme başarısı kayıtlı değil.",
+    ar: "المجالات ونسبة النجاح من أول محاولة غير محفوظة لهذا اليوم."
+  },
+  "Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben.": {
+    fr: "Dix courts morceaux à écouter. L’écran nomme les sons au moment où ils résonnent. Il n’y a pas d’exercices.",
+    es: "Diez piezas cortas para escuchar. La pantalla nombra los sonidos en cuanto suenan. No hay ejercicios.",
+    it: "Dieci brevi brani da ascoltare. Lo schermo nomina i suoni appena risuonano. Non ci sono esercizi.",
+    pl: "Dziesięć krótkich utworów do słuchania. Ekran podaje nazwy brzmień, gdy tylko się pojawią. Nie ma zadań.",
+    uk: "Десять коротких творів для слухання. Екран називає звучання, щойно вони лунають. Завдань немає.",
+    ur: "سننے کے لیے دس مختصر دھنیں۔ آوازیں بجتے ہی اسکرین ان کے نام دکھاتی ہے۔ کوئی مشق حل نہیں کرنی۔",
+    tr: "Dinlemek için on kısa parça. Sesler duyulur duyulmaz ekranda adları görünür. Görev yok.",
+    ar: "عشر مقطوعات قصيرة للاستماع. تعرض الشاشة أسماء الأصوات فور سماعها. لا توجد تمارين."
   }
 });
