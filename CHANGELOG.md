@@ -16,6 +16,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - In the settings, the percentage of the master volume no longer touches the edge of its frame.
+- The solfège level pages no longer show an empty bar below the heading.
 
 ## 0.61.0-beta (Build 80) – 2026-12-24
 

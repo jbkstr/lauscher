@@ -828,7 +828,7 @@ module.exports = (t) => {
         if (sel === ".subpage-section" && sectionTitle) {
           return {
             querySelector(q) {
-              if (q === ".subpage-section-title" || q === ".subpage-section-title-main") return { textContent: sectionTitle };
+              if (q === ".subpage-section-title") return { textContent: sectionTitle };
               return null;
             }
           };
@@ -995,7 +995,7 @@ module.exports = (t) => {
         if (sel === ".subpage-section" && sectionTitle) {
           return {
             querySelector(q) {
-              if (q === ".subpage-section-title" || q === ".subpage-section-title-main") return { textContent: sectionTitle };
+              if (q === ".subpage-section-title") return { textContent: sectionTitle };
               return null;
             }
           };
