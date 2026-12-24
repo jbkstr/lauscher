@@ -293,6 +293,17 @@ module.exports = t => {
     }
   });
 
+  t.test("Stufe 4 gelöst: Ein Häkchen an der berichtigten Zahl, nirgends sonst, und es ist nicht die Laufmarkierung", ctx => {
+    const { ex } = setup(ctx, 4);
+    const checks = () => (sb.document.getElementById("barsGrid").innerHTML.match(/class="tab-check"/g) || []).length;
+    sb.handleAnswer(wrongKeyOf(ex), null);
+    assert.equal(checks(), 0, "vor der Lösung verrät nichts die Stelle");
+    sb.handleAnswer(ex.targetItem.key, null);
+    assert.equal(checks(), 2, "je eines in der breiten und der flachen Fassung");
+    const panel = sb.document.getElementById("barsGrid").innerHTML;
+    assert.equal((panel.match(new RegExp(`is-ok" data-tab-beat="${ex.mistake.marks[0]}"><rect class="tab-beat-mark"[^>]+><path class="tab-check"`, "g")) || []).length, 2);
+  });
+
   t.test("Eingebunden in Mixe, gemerkte Übungen und Hausaufgaben, aber nicht in Startseite, Tagesrunde, Prüfung und Entdecker-Modus", ctx => {
     const state = ctx.resetAppState();
     assert.equal(sb.isTabMode(mode), true);
@@ -313,15 +324,15 @@ module.exports = t => {
     assert.equal(sb.isModeAllowedInExplorerMix(mode), false);
   });
 
-  t.test("Tabulatur-Seite: „Lesen“ und „Hören“ zeigen je vier Stufen, offen ist die zuletzt gestartete Übung", { tier: "fast" }, ctx => {
+  t.test("Tabulatur-Seite: „Lesen“ und „Hören“ zeigen je vier Stufen, „Zeichen“ zwei, offen ist die zuletzt gestartete Übung", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     const launches = html => [...html.matchAll(/data-launch-notation="([^"]+)" data-notation-lvl="(\d)"/g)].map(([, m, lvl]) => `${m}:${lvl}`);
-    for (const page of ["tab-ear", "tab-read"]) {
+    for (const [page, levels] of [["tab-ear", LEVELS], ["tab-read", LEVELS], ["tab-symbols", [1, 2]]]) {
       state.settings.mode = page;
       const html = sb.renderTablaturePageHtml();
-      assert.deepEqual(launches(html), LEVELS.map(level => `${page}:${level}`));
+      assert.deepEqual(launches(html), levels.map(level => `${page}:${level}`));
       assert.ok(html.includes(`data-tablature-page="${page}" aria-pressed="true"`));
-      assert.equal((html.match(/aria-pressed="false"/g) || []).length, 1);
+      assert.equal((html.match(/aria-pressed="false"/g) || []).length, 2);
     }
   });
 };

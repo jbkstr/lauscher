@@ -1826,7 +1826,7 @@ function clearTransientExerciseWrongMarks() {
 }
 
 // „Nur Hören“ braucht eine Aufgabe mit fertiger Antwort zum Vorspielen; geführte Abläufe haben ihren eigenen Takt
-const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases", "tab-ear"]);
+const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases", "tab-ear", "tab-symbols"]);
 
 function isListenOnlyUnavailable(ex = state.currentExercise) {
   return Boolean(state.exam?.active || state.dailyRound?.active || state.practiceMix?.active
@@ -3510,6 +3510,11 @@ async function playSequence(options = {}) {
   }
   const ex = state.currentExercise;
   if (!ex) return;
+  // Stumme Übung: Der Hauptknopf zeigt einen Hinweis oder geht weiter
+  if (ex.type === "tab-symbols") {
+    pressTabSymbolsMainButton(ex);
+    return;
+  }
   const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
   const reqGen = ++_playRequestGen;
   if (isAuralMode(ex.type) || ex.type === "jazz-voicings" || ex.type === "jazz-progressions" || ex.type === "jazz-phrases" || isPhraseListeningMode(ex.type) || isTabMode(ex.type) || startsExerciseSilently(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
@@ -3655,7 +3660,7 @@ function updatePlayButtonUI(isPlaying) {
   if (isPlaying) {
     setDockActionButtonContent(btn, tr("■ Stopp", "■ Stop"));
     btn.classList.add("btn-stop");
-  } else if (isNotationSymbolsMode(state.currentExercise?.type)) {
+  } else if (isNotationSymbolsMode(state.currentExercise?.type) || state.currentExercise?.type === "tab-symbols") {
     const symSolved = Boolean(state.currentExercise?.isSolved);
     if (state.exam?.active) {
       btn.classList.toggle("hidden", !(state.exam.currentAnswered && state.exam.feedbackMode === "instant"));

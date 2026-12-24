@@ -43,7 +43,7 @@ JS_LOGIC_RE = re.compile(r"^(app\.js|audio\.js|i18n\.js|knowledge\.js|js/.+\.js)
 TEXT_RE = re.compile(r"^(i18n/[^/]+\.js|knowledge\.js|knowledge/.+\.js|legal\.js)$")
 CSS_RE = re.compile(r"^css/.+\.css$")
 AUDIO_RE = re.compile(r"^(audio\.js|js/(tuner|tuner-dsp|pitch-capture|sing-match|sing-melody|sing-sight|aural|sing-voice|jazz-harmony|jazz-voicings|jazz-progressions|jazz-phrases|tab-read|tab-ear|tab-phrases|voice-dictation|voice-listening|notation-two-voice|cadence-dictation|intonation|soundstage|drone|metronome|midi-play)\.js|samples/.+)$")
-EXERCISE_LAYOUT_RE = re.compile(r"^(css/.+\.css|index\.html|js/(jazz-voicings|jazz-progressions|jazz-phrases|tab-read|tab-ear|exercises|exercise-stage|exercise-notation|playback|notation|notation-two-voice|cadence-dictation|sing-match|sing-melody|sing-sight|aural|sing-voice|voice-listening|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-help|mascot-fx)\.js)$")
+EXERCISE_LAYOUT_RE = re.compile(r"^(css/.+\.css|index\.html|js/(jazz-voicings|jazz-progressions|jazz-phrases|tab-read|tab-ear|tab-symbols|exercises|exercise-stage|exercise-notation|playback|notation|notation-two-voice|cadence-dictation|sing-match|sing-melody|sing-sight|aural|sing-voice|voice-listening|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-help|mascot-fx)\.js)$")
 TEST_INFRA_RE = re.compile(r"^scripts/(run-tests\.js|tests/lib/.+)$")
 TEST_FILE_RE = re.compile(r"^scripts/tests/[^/]+\.test\.js$")
 # context.py samt Hilfsmodulen und Test. Der Test nutzt den echten Suite-Katalog, daher zählen auch Testdateien dazu.

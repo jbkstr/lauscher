@@ -10,7 +10,7 @@ const { scanValue } = require("./lib/invariants.js");
 
 // „… treffen“ startet das Mikrofon (eigene Tests in der Suite sing); Notensymbole spielen bewusst nichts (Tipp statt Klang)
 const SKIP_PLAYBACK_KINDS = new Set(["sing"]);
-const SILENT_MODES = new Set(["notation-symbols"]);
+const SILENT_MODES = new Set(["notation-symbols", "tab-symbols"]);
 // Dauerklang bis zum Stopp bzw. bis zum Auto-Stopp der echten Engine (120 s Rauschen, Stereobild-Schleife) –
 // ohne AudioContext meldet die Engine das Ende nicht, isPlaying bleibt hier also absichtlich true
 const CONTINUOUS_MODES = new Set(["prod-eq-noise", "prod-soundstage"]);
@@ -590,7 +590,7 @@ module.exports = (t) => {
           continue;
         }
         if (!isRunning()) { problems.push(`${label}: Tutorial läuft nach dem Start nicht`); continue; }
-        if (group !== "notation-symbols" && spy.soundCalls().length === 0) problems.push(`${label}: Vorspiel bleibt 10 s stumm`);
+        if (!SILENT_MODES.has(group) && spy.soundCalls().length === 0) problems.push(`${label}: Vorspiel bleibt 10 s stumm`);
         problems.push(...soundArgProblems(spy, label, noteToMidi));
         sb.stopAllAudioSessionsForBackground();
         if (isRunning()) problems.push(`${label}: Tutorial läuft nach dem Hintergrund-Stopp weiter`);

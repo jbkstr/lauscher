@@ -20944,5 +20944,1065 @@ registerColocatedPhrases({
     ur: "ہر ضرب درست ہونی چاہیے۔",
     tr: "Her vuruş yerine oturmalı.",
     ar: "يجب أن تصيب كل النقرات."
+  },
+  "Zeichen": {
+    fr: "Signes",
+    es: "Signos",
+    it: "Segni",
+    pl: "Znaki",
+    uk: "Знаки",
+    ur: "علامتیں",
+    tr: "İşaretler",
+    ar: "العلامات"
+  },
+  "Spielzeichen": {
+    fr: "Signes de jeu",
+    es: "Signos de ejecución",
+    it: "Segni di esecuzione",
+    pl: "Znaki wykonawcze",
+    uk: "Знаки виконання",
+    ur: "بجانے کی علامتیں",
+    tr: "Çalış İşaretleri",
+    ar: "علامات العزف"
+  },
+  "Lerne, was Bögen, Pfeile und Buchstaben im Tab bedeuten.": {
+    fr: "Découvre ce que veulent dire les arcs, les flèches et les lettres d’une tablature.",
+    es: "Aprende qué significan los arcos, las flechas y las letras de una tablatura.",
+    it: "Impara che cosa significano archi, frecce e lettere in una tablatura.",
+    pl: "Dowiedz się, co znaczą łuki, strzałki i litery w tabulaturze.",
+    uk: "Дізнайся, що означають дуги, стрілки й літери в табулатурі.",
+    ur: "جانیں کہ ٹیب میں قوس، تیر اور حروف کا کیا مطلب ہے۔",
+    tr: "Tabdaki yayların, okların ve harflerin ne anlama geldiğini öğren.",
+    ar: "تعلّم معنى الأقواس والأسهم والحروف في التابلاتشر."
+  },
+  "Tabs lesen, hören oder Zeichen lernen": {
+    fr: "Lire ou écouter des tablatures, ou apprendre les signes",
+    es: "Leer u oír tablaturas, o aprender los signos",
+    it: "Leggere o ascoltare tablature, oppure imparare i segni",
+    pl: "Czytaj tabulatury, słuchaj ich lub poznaj znaki",
+    uk: "Читати чи слухати табулатури або вивчати знаки",
+    ur: "ٹیب پڑھیں، سنیں یا علامتیں سیکھیں",
+    tr: "Tab oku, dinle veya işaretleri öğren",
+    ar: "قراءة التابلاتشر أو سماعه أو تعلّم العلامات"
+  },
+  "Lies Zahlen auf sechs Linien, finde Tabs nach Gehör und lerne die Spielzeichen.": {
+    fr: "Lis des chiffres sur six lignes, trouve des tablatures à l’oreille et apprends les signes de jeu.",
+    es: "Lee números en seis líneas, encuentra tablaturas de oído y aprende los signos de ejecución.",
+    it: "Leggi numeri su sei linee, trova le tablature a orecchio e impara i segni di esecuzione.",
+    pl: "Czytaj liczby na sześciu liniach, znajduj tabulatury ze słuchu i poznaj znaki wykonawcze.",
+    uk: "Читай цифри на шести лініях, знаходь табулатури на слух і вивчай знаки виконання.",
+    ur: "چھ لکیروں پر اعداد پڑھیں، سُن کر ٹیب ڈھونڈیں اور بجانے کی علامتیں سیکھیں۔",
+    tr: "Altı çizgideki sayıları oku, tabları kulaktan bul ve çalış işaretlerini öğren.",
+    ar: "اقرأ الأرقام على ستة خطوط، واعثر على التابلاتشر بالسمع، وتعلّم علامات العزف."
+  },
+  "Leersaite": {
+    fr: "Corde à vide",
+    es: "Cuerda al aire",
+    it: "Corda a vuoto",
+    pl: "Pusta struna",
+    uk: "Відкрита струна",
+    ur: "کھلا تار",
+    tr: "Boş tel",
+    ar: "وتر مطلق"
+  },
+  "Saite ungegriffen spielen": {
+    fr: "Jouer la corde sans appuyer dessus",
+    es: "Tocar la cuerda sin pisarla",
+    it: "Suonare la corda senza premerla",
+    pl: "Zagrać strunę bez przyciskania",
+    uk: "Грати струну, не притискаючи її",
+    ur: "تار کو دبائے بغیر بجانا",
+    tr: "Tele basmadan çalmak",
+    ar: "عزف الوتر دون الضغط عليه"
+  },
+  "Eine 0 auf der Linie": {
+    fr: "Un 0 sur la ligne",
+    es: "Un 0 en la línea",
+    it: "Uno 0 sulla linea",
+    pl: "0 na linii",
+    uk: "0 на лінії",
+    ur: "لکیر پر 0",
+    tr: "Çizgide bir 0",
+    ar: "رقم 0 على الخط"
+  },
+  "Abgedämpfter Ton": {
+    fr: "Note étouffée",
+    es: "Nota apagada",
+    it: "Nota stoppata",
+    pl: "Stłumiony dźwięk",
+    uk: "Приглушений звук",
+    ur: "دبا ہوا سُر",
+    tr: "Susturulmuş ses",
+    ar: "نغمة مكتومة"
+  },
+  "Greifhand berührt die Saite nur, kein klarer Ton": {
+    fr: "La main du manche effleure la corde, sans note claire",
+    es: "La mano del mástil solo roza la cuerda, sin nota clara",
+    it: "La mano sul manico sfiora la corda, senza nota chiara",
+    pl: "Dłoń na gryfie tylko dotyka struny, bez wyraźnego dźwięku",
+    uk: "Рука на грифі лише торкається струни, без чіткого звуку",
+    ur: "گردن والا ہاتھ تار کو صرف چھوتا ہے، صاف سُر نہیں آتا",
+    tr: "Saptaki el tele yalnızca dokunur, net ses çıkmaz",
+    ar: "اليد التي على الرقبة تلمس الوتر فقط، دون نغمة واضحة"
+  },
+  "Ein x anstelle der Zahl": {
+    fr: "Un x à la place du chiffre",
+    es: "Una x en lugar del número",
+    it: "Una x al posto del numero",
+    pl: "x zamiast liczby",
+    uk: "x замість цифри",
+    ur: "عدد کی جگہ x",
+    tr: "Sayının yerinde bir x",
+    ar: "حرف x مكان الرقم"
+  },
+  "Zahlen übereinander": {
+    fr: "Chiffres superposés",
+    es: "Números superpuestos",
+    it: "Numeri sovrapposti",
+    pl: "Liczby jedna nad drugą",
+    uk: "Цифри одна над одною",
+    ur: "اوپر تلے اعداد",
+    tr: "Üst üste sayılar",
+    ar: "أرقام فوق بعضها"
+  },
+  "Töne gleichzeitig anschlagen": {
+    fr: "Jouer les notes en même temps",
+    es: "Tocar las notas a la vez",
+    it: "Suonare le note insieme",
+    pl: "Zagrać dźwięki jednocześnie",
+    uk: "Зіграти звуки одночасно",
+    ur: "سُر ایک ساتھ بجانا",
+    tr: "Sesleri aynı anda çalmak",
+    ar: "عزف النغمات في وقت واحد"
+  },
+  "7, 7 und 5 übereinander": {
+    fr: "7, 7 et 5 superposés",
+    es: "7, 7 y 5 superpuestos",
+    it: "7, 7 e 5 sovrapposti",
+    pl: "7, 7 i 5 jedna nad drugą",
+    uk: "7, 7 і 5 одна над одною",
+    ur: "اوپر تلے 7، 7 اور 5",
+    tr: "Üst üste 7, 7 ve 5",
+    ar: "7 و7 و5 فوق بعضها"
+  },
+  "Hammer-on": {
+    fr: "Hammer-on",
+    es: "Hammer-on",
+    it: "Hammer-on",
+    pl: "Hammer-on",
+    uk: "Hammer-on",
+    ur: "Hammer-on",
+    tr: "Hammer-on",
+    ar: "Hammer-on"
+  },
+  "Zweiter Ton durch Aufschlagen eines Greiffingers": {
+    fr: "Un doigt frappe la corde pour la seconde note",
+    es: "Un dedo golpea la cuerda para la segunda nota",
+    it: "Un dito batte sulla corda per la seconda nota",
+    pl: "Drugi dźwięk przez uderzenie palcem w strunę na gryfie",
+    uk: "Другий звук — від удару пальцем по струні на грифі",
+    ur: "دوسرا سُر تار پر انگلی مارنے سے بجتا ہے",
+    tr: "İkinci ses, bir parmağın tele vurmasıyla çıkar",
+    ar: "النغمة الثانية بطرق الوتر بإصبع على الرقبة"
+  },
+  "5 und 7 mit Bogen, darüber ein H": {
+    fr: "5 et 7 reliés par un arc, avec un H au-dessus",
+    es: "5 y 7 unidos por un arco, con una H encima",
+    it: "5 e 7 uniti da un arco, con una H sopra",
+    pl: "5 i 7 połączone łukiem, nad nim H",
+    uk: "5 і 7 з’єднані дугою, над нею H",
+    ur: "قوس سے جڑے 5 اور 7، اوپر H",
+    tr: "Yayla bağlı 5 ve 7, üstünde H",
+    ar: "5 و7 يصلهما قوس، وفوقه H"
+  },
+  "Pull-off": {
+    fr: "Pull-off",
+    es: "Pull-off",
+    it: "Pull-off",
+    pl: "Pull-off",
+    uk: "Pull-off",
+    ur: "Pull-off",
+    tr: "Pull-off",
+    ar: "Pull-off"
+  },
+  "Finger abziehen, der tiefere Ton klingt": {
+    fr: "Retirer le doigt, la note plus grave sonne",
+    es: "Retirar el dedo, suena la nota más grave",
+    it: "Togliere il dito, suona la nota più grave",
+    pl: "Oderwać palec, zabrzmi niższy dźwięk",
+    uk: "Зірвати палець, звучить нижчий звук",
+    ur: "انگلی کھینچ کر ہٹانا، نیچا سُر بجتا ہے",
+    tr: "Parmağı çekip kaldırmak, daha pes ses tınlar",
+    ar: "سحب الإصبع عن الوتر، فترنّ النغمة الأغلظ"
+  },
+  "7 und 5 mit Bogen, darüber ein P": {
+    fr: "7 et 5 reliés par un arc, avec un P au-dessus",
+    es: "7 y 5 unidos por un arco, con una P encima",
+    it: "7 e 5 uniti da un arco, con una P sopra",
+    pl: "7 i 5 połączone łukiem, nad nim P",
+    uk: "7 і 5 з’єднані дугою, над нею P",
+    ur: "قوس سے جڑے 7 اور 5، اوپر P",
+    tr: "Yayla bağlı 7 ve 5, üstünde P",
+    ar: "7 و5 يصلهما قوس، وفوقه P"
+  },
+  "Slide": {
+    fr: "Slide",
+    es: "Slide",
+    it: "Slide",
+    pl: "Slide",
+    uk: "Slide",
+    ur: "Slide",
+    tr: "Slide",
+    ar: "Slide"
+  },
+  "Finger rutscht zum nächsten Bund": {
+    fr: "Le doigt glisse jusqu’à la case suivante",
+    es: "El dedo se desliza hasta el siguiente traste",
+    it: "Il dito scivola fino al tasto successivo",
+    pl: "Palec ślizga się do następnego progu",
+    uk: "Палець ковзає до наступного ладу",
+    ur: "انگلی پھسل کر اگلے فریٹ تک جاتی ہے",
+    tr: "Parmak sonraki perdeye kayar",
+    ar: "ينزلق الإصبع إلى الحاجز التالي"
+  },
+  "Schrägstrich zwischen 5 und 7, dann zwischen 7 und 5": {
+    fr: "Un trait oblique entre 5 et 7, puis entre 7 et 5",
+    es: "Una línea inclinada entre 5 y 7, luego entre 7 y 5",
+    it: "Una linea obliqua tra 5 e 7, poi tra 7 e 5",
+    pl: "Ukośna kreska między 5 i 7, potem między 7 i 5",
+    uk: "Похила риска між 5 і 7, потім між 7 і 5",
+    ur: "5 اور 7 کے بیچ ترچھی لکیر، پھر 7 اور 5 کے بیچ",
+    tr: "5 ile 7 arasında, sonra 7 ile 5 arasında eğik çizgi",
+    ar: "خط مائل بين 5 و7، ثم بين 7 و5"
+  },
+  "Bending": {
+    fr: "Bend",
+    es: "Bend",
+    it: "Bend",
+    pl: "Bend",
+    uk: "Бенд",
+    ur: "Bend",
+    tr: "Bend",
+    ar: "Bend"
+  },
+  "Saite zur Seite ziehen, der Ton steigt": {
+    fr: "Pousser la corde sur le côté, la note monte",
+    es: "Empujar la cuerda hacia un lado, la nota sube",
+    it: "Spingere la corda di lato, la nota sale",
+    pl: "Podciągnąć strunę w bok, dźwięk się podnosi",
+    uk: "Відтягнути струну вбік, звук підвищується",
+    ur: "تار کو ایک طرف دھکیلنا، سُر اونچا ہوتا ہے",
+    tr: "Teli yana itmek, ses tizleşir",
+    ar: "دفع الوتر جانبًا، فترتفع النغمة"
+  },
+  "7 mit gebogenem Pfeil nach oben, darüber ½": {
+    fr: "7 avec une flèche courbe vers le haut, ½ au-dessus",
+    es: "7 con una flecha curva hacia arriba y ½ encima",
+    it: "7 con una freccia curva verso l’alto e ½ sopra",
+    pl: "7 z zakrzywioną strzałką w górę, nad nią ½",
+    uk: "7 із вигнутою стрілкою вгору, над нею ½",
+    ur: "7 کے ساتھ اوپر مڑتا ہوا تیر، اس کے اوپر ½",
+    tr: "Yukarı kıvrılan oklu 7, üstünde ½",
+    ar: "7 مع سهم منحنٍ إلى الأعلى، وفوقه ½"
+  },
+  "Der Ton bebt leicht": {
+    fr: "La note ondule légèrement",
+    es: "La nota ondula ligeramente",
+    it: "La nota oscilla leggermente",
+    pl: "Dźwięk lekko faluje",
+    uk: "Звук злегка коливається",
+    ur: "سُر ہلکا سا لہراتا ہے",
+    tr: "Ses hafifçe dalgalanır",
+    ar: "تتموّج النغمة قليلًا"
+  },
+  "7 mit einer Wellenlinie darüber": {
+    fr: "7 avec une ligne ondulée au-dessus",
+    es: "7 con una línea ondulada encima",
+    it: "7 con una linea ondulata sopra",
+    pl: "7 z falistą linią u góry",
+    uk: "7 із хвилястою лінією вгорі",
+    ur: "7 کے اوپر لہردار لکیر",
+    tr: "Üstünde dalgalı çizgi olan 7",
+    ar: "7 فوقه خط متموّج"
+  },
+  "Bending mit Release": {
+    fr: "Bend et release",
+    es: "Bend y release",
+    it: "Bend e release",
+    pl: "Bend i release",
+    uk: "Бенд із release",
+    ur: "Bend اور release",
+    tr: "Bend ve release",
+    ar: "Bend ثم release"
+  },
+  "Ziehen und wieder zurücklassen": {
+    fr: "Pousser la corde, puis la laisser revenir",
+    es: "Subir la cuerda y dejarla volver",
+    it: "Tirare la corda e poi lasciarla tornare",
+    pl: "Podciągnąć strunę i puścić ją z powrotem",
+    uk: "Підтягнути струну й відпустити назад",
+    ur: "تار کو دھکیلنا اور پھر واپس چھوڑنا",
+    tr: "Teli itip yeniden geri bırakmak",
+    ar: "دفع الوتر ثم إرجاعه"
+  },
+  "7 mit Pfeil nach oben und wieder nach unten, darüber full": {
+    fr: "7 avec une flèche qui monte puis redescend, full au-dessus",
+    es: "7 con una flecha que sube y vuelve a bajar, con full encima",
+    it: "7 con una freccia che sale e poi scende, con full sopra",
+    pl: "7 ze strzałką w górę i z powrotem w dół, nad nią full",
+    uk: "7 зі стрілкою вгору й назад униз, над нею full",
+    ur: "7 کے ساتھ تیر جو اوپر جا کر واپس نیچے آتا ہے، اوپر full",
+    tr: "Yukarı çıkıp geri inen oklu 7, üstünde full",
+    ar: "7 مع سهم يصعد ثم يعود إلى الأسفل، وفوقه full"
+  },
+  "Halbton-Bending": {
+    fr: "Bend d’un demi-ton",
+    es: "Bend de medio tono",
+    it: "Bend di un semitono",
+    pl: "Bend o półton",
+    uk: "Бенд на півтон",
+    ur: "آدھے سُر کا bend",
+    tr: "Yarım ses bend",
+    ar: "Bend بنصف بُعد"
+  },
+  "Einen Halbton hochziehen": {
+    fr: "Monter la note d’un demi-ton",
+    es: "Subir la nota un semitono",
+    it: "Alzare la nota di un semitono",
+    pl: "Podciągnąć o półton",
+    uk: "Підтягнути на півтон",
+    ur: "سُر کو ایک سیمی ٹون اونچا کرنا",
+    tr: "Yarım ses yukarı itmek",
+    ar: "رفع النغمة بنصف بُعد"
+  },
+  "Ganzton-Bending": {
+    fr: "Bend d’un ton",
+    es: "Bend de un tono",
+    it: "Bend di un tono",
+    pl: "Bend o cały ton",
+    uk: "Бенд на цілий тон",
+    ur: "پورے سُر کا bend",
+    tr: "Tam ses bend",
+    ar: "Bend ببُعد كامل"
+  },
+  "Einen Ganzton hochziehen": {
+    fr: "Monter la note d’un ton entier",
+    es: "Subir la nota un tono entero",
+    it: "Alzare la nota di un tono intero",
+    pl: "Podciągnąć o cały ton",
+    uk: "Підтягнути на цілий тон",
+    ur: "سُر کو ایک پورا ٹون اونچا کرنا",
+    tr: "Tam ses yukarı itmek",
+    ar: "رفع النغمة ببُعد كامل"
+  },
+  "7 mit gebogenem Pfeil nach oben, darüber full": {
+    fr: "7 avec une flèche courbe vers le haut, full au-dessus",
+    es: "7 con una flecha curva hacia arriba y full encima",
+    it: "7 con una freccia curva verso l’alto e full sopra",
+    pl: "7 z zakrzywioną strzałką w górę, nad nią full",
+    uk: "7 із вигнутою стрілкою вгору, над нею full",
+    ur: "7 کے ساتھ اوپر مڑتا ہوا تیر، اس کے اوپر full",
+    tr: "Yukarı kıvrılan oklu 7, üstünde full",
+    ar: "7 مع سهم منحنٍ إلى الأعلى، وفوقه full"
+  },
+  "Palm Mute": {
+    fr: "Palm mute",
+    es: "Palm mute",
+    it: "Palm mute",
+    pl: "Palm mute",
+    uk: "Palm mute",
+    ur: "Palm mute",
+    tr: "Palm mute",
+    ar: "Palm mute"
+  },
+  "Handballen dämpft, der Ton bleibt erkennbar": {
+    fr: "Le tranchant de la main étouffe, la note reste reconnaissable",
+    es: "El canto de la mano apaga, la nota aún se reconoce",
+    it: "Il taglio della mano smorza, la nota resta riconoscibile",
+    pl: "Krawędź dłoni tłumi, dźwięk pozostaje rozpoznawalny",
+    uk: "Ребро долоні глушить, але звук ще впізнаваний",
+    ur: "ہتھیلی کا کنارہ آواز دباتا ہے، سُر پہچانا جاتا ہے",
+    tr: "Elin kenarı susturur, ses yine de seçilir",
+    ar: "حافة الكف تكتم الصوت، وتبقى النغمة مميّزة"
+  },
+  "Drei Zahlen, darüber P.M. mit Strichlinie": {
+    fr: "Trois chiffres, avec P.M. et des tirets au-dessus",
+    es: "Tres números, con P.M. y una línea discontinua encima",
+    it: "Tre numeri, con P.M. e una linea tratteggiata sopra",
+    pl: "Trzy liczby, nad nimi P.M. i linia przerywana",
+    uk: "Три цифри, над ними P.M. і пунктирна лінія",
+    ur: "تین اعداد، اوپر P.M. اور ٹوٹی ہوئی لکیر",
+    tr: "Üç sayı, üstünde P.M. ve kesik çizgi",
+    ar: "ثلاثة أرقام، وفوقها P.M. وخط متقطّع"
+  },
+  "Let ring": {
+    fr: "Let ring",
+    es: "Let ring",
+    it: "Let ring",
+    pl: "Let ring",
+    uk: "Let ring",
+    ur: "Let ring",
+    tr: "Let ring",
+    ar: "Let ring"
+  },
+  "Töne ineinander klingen lassen": {
+    fr: "Laisser les notes résonner ensemble",
+    es: "Dejar que las notas suenen unas sobre otras",
+    it: "Lasciare risuonare le note insieme",
+    pl: "Pozwolić dźwiękom wybrzmiewać razem",
+    uk: "Дати звукам звучати разом",
+    ur: "سُروں کو ایک دوسرے میں گونجنے دینا",
+    tr: "Seslerin iç içe tınlamasını sağlamak",
+    ar: "ترك النغمات ترنّ متداخلة"
+  },
+  "Drei Zahlen, darüber let ring mit Strichlinie": {
+    fr: "Trois chiffres, avec let ring et des tirets au-dessus",
+    es: "Tres números, con let ring y una línea discontinua encima",
+    it: "Tre numeri, con let ring e una linea tratteggiata sopra",
+    pl: "Trzy liczby, nad nimi let ring i linia przerywana",
+    uk: "Три цифри, над ними let ring і пунктирна лінія",
+    ur: "تین اعداد، اوپر let ring اور ٹوٹی ہوئی لکیر",
+    tr: "Üç sayı, üstünde let ring ve kesik çizgi",
+    ar: "ثلاثة أرقام، وفوقها let ring وخط متقطّع"
+  },
+  "Flageolett": {
+    fr: "Harmonique naturelle",
+    es: "Armónico natural",
+    it: "Armonico naturale",
+    pl: "Flażolet naturalny",
+    uk: "Натуральний флажолет",
+    ur: "قدرتی ہارمونک",
+    tr: "Doğal flajöle",
+    ar: "هارمونيك طبيعي"
+  },
+  "Saite über dem Bund nur leicht berühren": {
+    fr: "Effleurer la corde au-dessus de la frette",
+    es: "Rozar la cuerda justo sobre el traste",
+    it: "Sfiorare la corda proprio sopra la barretta",
+    pl: "Lekko dotknąć struny tuż nad progiem",
+    uk: "Лише злегка торкнутися струни над порожком",
+    ur: "فریٹ کی پتری کے اوپر تار کو ہلکا سا چھونا",
+    tr: "Perde telinin üstünde tele hafifçe dokunmak",
+    ar: "لمس الوتر بخفة فوق الحاجز مباشرة"
+  },
+  "12 in einer Raute, darüber N.H.": {
+    fr: "12 dans un losange, avec N.H. au-dessus",
+    es: "12 dentro de un rombo, con N.H. encima",
+    it: "12 dentro un rombo, con N.H. sopra",
+    pl: "12 w rombie, nad nim N.H.",
+    uk: "12 у ромбі, над ним N.H.",
+    ur: "معین شکل میں 12، اوپر N.H.",
+    tr: "Eşkenar dörtgen içinde 12, üstünde N.H.",
+    ar: "12 داخل معيّن، وفوقه N.H."
+  },
+  "Tapping": {
+    fr: "Tapping",
+    es: "Tapping",
+    it: "Tapping",
+    pl: "Tapping",
+    uk: "Теппінг",
+    ur: "Tapping",
+    tr: "Tapping",
+    ar: "Tapping"
+  },
+  "Finger der Anschlagshand schlägt auf den Bund": {
+    fr: "Un doigt de la main qui joue frappe la case",
+    es: "Un dedo de la mano que pulsa golpea el traste",
+    it: "Un dito della mano che plettra batte sul tasto",
+    pl: "Palec dłoni uderzającej struny stuka w próg",
+    uk: "Палець руки, що б’є по струнах, ударяє по ладу",
+    ur: "چھیڑنے والے ہاتھ کی انگلی فریٹ پر ضرب لگاتی ہے",
+    tr: "Vuran elin bir parmağı perdeye vurur",
+    ar: "إصبع من يد النقر يطرق على الحاجز"
+  },
+  "12 mit einem T darüber": {
+    fr: "12 avec un T au-dessus",
+    es: "12 con una T encima",
+    it: "12 con una T sopra",
+    pl: "12, nad nią T",
+    uk: "12, над нею T",
+    ur: "12 کے اوپر T",
+    tr: "12, üstünde T",
+    ar: "12 وفوقه T"
+  },
+  "Triller": {
+    fr: "Trille",
+    es: "Trino",
+    it: "Trillo",
+    pl: "Tryl",
+    uk: "Трель",
+    ur: "ٹرل",
+    tr: "Tril",
+    ar: "ترِلّ"
+  },
+  "Schnell zwischen zwei Tönen wechseln": {
+    fr: "Alterner rapidement entre deux notes",
+    es: "Alternar rápido entre dos notas",
+    it: "Alternare velocemente due note",
+    pl: "Szybko zmieniać dwa dźwięki",
+    uk: "Швидко чергувати два звуки",
+    ur: "دو سُروں کے بیچ تیزی سے بدلنا",
+    tr: "İki ses arasında hızla gidip gelmek",
+    ar: "التبديل بسرعة بين نغمتين"
+  },
+  "5 und 7 in Klammern, darüber tr mit Wellenlinie": {
+    fr: "5 et un 7 entre parenthèses, avec tr et une ligne ondulée au-dessus",
+    es: "5 y un 7 entre paréntesis, con tr y una línea ondulada encima",
+    it: "5 e un 7 tra parentesi, con tr e una linea ondulata sopra",
+    pl: "5 i 7 w nawiasie, nad nimi tr i falista linia",
+    uk: "5 і 7 у дужках, над ними tr і хвиляста лінія",
+    ur: "5 اور قوسین میں 7، اوپر tr اور لہردار لکیر",
+    tr: "5 ve parantez içinde 7, üstünde tr ve dalgalı çizgi",
+    ar: "5 و7 بين قوسين، وفوقهما tr وخط متموّج"
+  },
+  "Abschlag": {
+    fr: "Coup vers le bas",
+    es: "Púa hacia abajo",
+    it: "Pennata in giù",
+    pl: "Uderzenie w dół",
+    uk: "Удар униз",
+    ur: "نیچے کی ضرب",
+    tr: "Aşağı vuruş",
+    ar: "ضربة إلى الأسفل"
+  },
+  "Nach unten anschlagen": {
+    fr: "Attaquer la corde vers le bas",
+    es: "Atacar la cuerda hacia abajo",
+    it: "Colpire la corda verso il basso",
+    pl: "Uderzyć strunę w dół",
+    uk: "Ударити по струні вниз",
+    ur: "تار پر نیچے کی طرف ضرب لگانا",
+    tr: "Tele aşağı doğru vurmak",
+    ar: "ضرب الوتر نحو الأسفل"
+  },
+  "5, darüber ein eckiger Bogen, unten offen": {
+    fr: "5 surmonté d’un crochet carré, ouvert en bas",
+    es: "5 con un corchete cuadrado encima, abierto por abajo",
+    it: "5 con una parentesi squadrata sopra, aperta in basso",
+    pl: "5, nad nią kanciasta klamra otwarta u dołu",
+    uk: "5, над нею квадратна дужка, відкрита знизу",
+    ur: "5 کے اوپر چوکور نشان، نیچے سے کھلا",
+    tr: "5, üstünde altı açık köşeli işaret",
+    ar: "5 وفوقه علامة مربّعة مفتوحة من الأسفل"
+  },
+  "Aufschlag": {
+    fr: "Coup vers le haut",
+    es: "Púa hacia arriba",
+    it: "Pennata in su",
+    pl: "Uderzenie w górę",
+    uk: "Удар угору",
+    ur: "اوپر کی ضرب",
+    tr: "Yukarı vuruş",
+    ar: "ضربة إلى الأعلى"
+  },
+  "Nach oben anschlagen": {
+    fr: "Attaquer la corde vers le haut",
+    es: "Atacar la cuerda hacia arriba",
+    it: "Colpire la corda verso l’alto",
+    pl: "Uderzyć strunę w górę",
+    uk: "Ударити по струні вгору",
+    ur: "تار پر اوپر کی طرف ضرب لگانا",
+    tr: "Tele yukarı doğru vurmak",
+    ar: "ضرب الوتر نحو الأعلى"
+  },
+  "5, darüber ein V": {
+    fr: "5 surmonté d’un V",
+    es: "5 con una V encima",
+    it: "5 con una V sopra",
+    pl: "5, nad nią V",
+    uk: "5, над нею V",
+    ur: "5 کے اوپر V",
+    tr: "5, üstünde V",
+    ar: "5 وفوقه V"
+  },
+  "Zahl in Klammern": {
+    fr: "Chiffre entre parenthèses",
+    es: "Número entre paréntesis",
+    it: "Numero tra parentesi",
+    pl: "Liczba w nawiasie",
+    uk: "Цифра в дужках",
+    ur: "قوسین میں عدد",
+    tr: "Parantez içinde sayı",
+    ar: "رقم بين قوسين"
+  },
+  "Klingt weiter oder wird nur leise gespielt": {
+    fr: "Continue de sonner ou se joue tout doucement",
+    es: "Sigue sonando o se toca muy suave",
+    it: "Continua a suonare o si suona molto piano",
+    pl: "Brzmi dalej albo jest grany bardzo cicho",
+    uk: "Звучить далі або грається дуже тихо",
+    ur: "بجتا رہتا ہے یا بہت ہلکا بجایا جاتا ہے",
+    tr: "Tınlamaya devam eder ya da çok hafif çalınır",
+    ar: "تستمر في الرنين أو تُعزف بخفوت شديد"
+  },
+  "5 in Klammern": {
+    fr: "5 entre parenthèses",
+    es: "5 entre paréntesis",
+    it: "5 tra parentesi",
+    pl: "5 w nawiasie",
+    uk: "5 у дужках",
+    ur: "قوسین میں 5",
+    tr: "Parantez içinde 5",
+    ar: "5 بين قوسين"
+  },
+  "Grundzeichen": {
+    fr: "Signes de base",
+    es: "Signos básicos",
+    it: "Segni di base",
+    pl: "Znaki podstawowe",
+    uk: "Основні знаки",
+    ur: "بنیادی علامتیں",
+    tr: "Temel işaretler",
+    ar: "العلامات الأساسية"
+  },
+  "Weitere Zeichen": {
+    fr: "Autres signes",
+    es: "Más signos",
+    it: "Altri segni",
+    pl: "Kolejne znaki",
+    uk: "Інші знаки",
+    ur: "مزید علامتیں",
+    tr: "Diğer işaretler",
+    ar: "علامات أخرى"
+  },
+  "Hammer-on, Slide, Bending und mehr": {
+    fr: "Hammer-on, slide, bend et plus",
+    es: "Hammer-on, slide, bend y más",
+    it: "Hammer-on, slide, bend e altro",
+    pl: "Hammer-on, slide, bend i więcej",
+    uk: "Hammer-on, slide, бенд та інше",
+    ur: "Hammer-on، slide، bend اور مزید",
+    tr: "Hammer-on, slide, bend ve dahası",
+    ar: "Hammer-on وslide وbend والمزيد"
+  },
+  "Palm Mute, Triller, Anschlag und mehr": {
+    fr: "Palm mute, trille, coups et plus",
+    es: "Palm mute, trino, ataques y más",
+    it: "Palm mute, trillo, pennate e altro",
+    pl: "Palm mute, tryl, uderzenia i więcej",
+    uk: "Palm mute, трель, удари та інше",
+    ur: "Palm mute، ٹرل، ضربیں اور مزید",
+    tr: "Palm mute, tril, vuruşlar ve dahası",
+    ar: "Palm mute والترِلّ والضربات والمزيد"
+  },
+  "{numbers} untereinander": {
+    fr: "{numbers} l’un sous l’autre",
+    es: "{numbers} uno debajo de otro",
+    it: "{numbers} uno sotto l’altro",
+    pl: "{numbers} jedna pod drugą",
+    uk: "{numbers} одна під одною",
+    ur: "{numbers} اوپر تلے",
+    tr: "Alt alta {numbers}",
+    ar: "{numbers} تحت بعضها"
+  },
+  "{look}. Im Internet-Tab: {web}": {
+    fr: "{look}. Sur Internet : {web}",
+    es: "{look}. En internet: {web}",
+    it: "{look}. In internet: {web}",
+    pl: "{look}. W internecie: {web}",
+    uk: "{look}. В інтернеті: {web}",
+    ur: "{look}۔ انٹرنیٹ ٹیب میں: {web}",
+    tr: "{look}. İnternet tabında: {web}",
+    ar: "{look}. في تابلاتشر الإنترنت: {web}"
+  },
+  "Tabs sind nicht einheitlich. Es gilt immer die Legende.": {
+    fr: "Les tablatures ne sont pas uniformes. C’est toujours la légende qui compte.",
+    es: "Las tablaturas no son uniformes. Siempre vale la leyenda.",
+    it: "Le tablature non sono uniformi. Vale sempre la legenda.",
+    pl: "Tabulatury nie są jednolite. Zawsze decyduje legenda.",
+    uk: "Єдиного стандарту немає. Завжди діє пояснення знаків.",
+    ur: "ٹیب یکساں نہیں ہوتے۔ ہمیشہ علامتوں کی وضاحت ہی معتبر ہے۔",
+    tr: "Tablar tek tip değildir. Her zaman işaret açıklaması geçerlidir.",
+    ar: "التابلاتشر غير موحّد. المرجع دائمًا هو شرح العلامات."
+  },
+  "Schau, was auf der Linie steht: eine Null, ein x oder mehrere Zahlen zugleich.": {
+    fr: "Regarde ce qui se trouve sur la ligne : un zéro, un x ou plusieurs chiffres à la fois.",
+    es: "Mira qué hay en la línea: un cero, una x o varios números a la vez.",
+    it: "Guarda che cosa c’è sulla linea: uno zero, una x o più numeri insieme.",
+    pl: "Zobacz, co stoi na linii: zero, x czy kilka liczb naraz.",
+    uk: "Подивися, що стоїть на лінії: нуль, x чи кілька цифр одразу.",
+    ur: "دیکھیں کہ لکیر پر کیا ہے: صفر، x یا ایک ساتھ کئی اعداد۔",
+    tr: "Çizgide ne olduğuna bak: bir sıfır, bir x ya da aynı anda birkaç sayı.",
+    ar: "انظر ماذا يوجد على الخط: صفر أم x أم عدة أرقام معًا."
+  },
+  "Bei Bogen und Strich schlägst du nur den ersten Ton an. Steigen oder fallen die Zahlen?": {
+    fr: "Avec un arc ou un trait oblique, tu ne joues que la première note. Les chiffres montent ou descendent ?",
+    es: "Con un arco o una línea inclinada solo pulsas la primera nota. ¿Los números suben o bajan?",
+    it: "Con un arco o una linea obliqua pizzichi solo la prima nota. I numeri salgono o scendono?",
+    pl: "Przy łuku i ukośnej kresce uderzasz tylko pierwszy dźwięk. Liczby rosną czy maleją?",
+    uk: "З дугою чи похилою рискою ти щипаєш лише перший звук. Цифри зростають чи спадають?",
+    ur: "قوس یا ترچھی لکیر میں آپ صرف پہلا سُر چھیڑتے ہیں۔ اعداد بڑھ رہے ہیں یا گھٹ رہے ہیں؟",
+    tr: "Yayda ve eğik çizgide yalnızca ilk sesi çekersin. Sayılar artıyor mu, azalıyor mu?",
+    ar: "مع القوس أو الخط المائل تنقر النغمة الأولى فقط. هل تزداد الأرقام أم تنقص؟"
+  },
+  "Ein Pfeil zeigt, wohin der Ton geht. Bei einer Welle schwankt er.": {
+    fr: "Une flèche montre où va la note. Avec une ligne ondulée, elle oscille.",
+    es: "Una flecha muestra adónde va la nota. Con una línea ondulada, oscila.",
+    it: "Una freccia mostra dove va la nota. Con una linea ondulata, oscilla.",
+    pl: "Strzałka pokazuje, dokąd idzie dźwięk. Przy falistej linii się waha.",
+    uk: "Стрілка показує, куди йде звук. Із хвилястою лінією він коливається.",
+    ur: "تیر دکھاتا ہے کہ سُر کدھر جاتا ہے۔ لہر میں وہ ڈولتا ہے۔",
+    tr: "Ok, sesin nereye gittiğini gösterir. Dalgalı çizgide ses salınır.",
+    ar: "يبيّن السهم إلى أين تتجه النغمة. ومع الخط المتموّج تتأرجح."
+  },
+  "Folge dem Pfeil bis zum Ende. Ein Ganzton entspricht zwei Bünden.": {
+    fr: "Suis la flèche jusqu’au bout. Un ton entier correspond à deux cases.",
+    es: "Sigue la flecha hasta el final. Un tono entero equivale a dos trastes.",
+    it: "Segui la freccia fino in fondo. Un tono intero corrisponde a due tasti.",
+    pl: "Prześledź strzałkę do końca. Cały ton to dwa progi.",
+    uk: "Простеж стрілку до кінця. Цілий тон — це два лади.",
+    ur: "تیر کو آخر تک دیکھیں۔ پورا ٹون دو فریٹ کے برابر ہے۔",
+    tr: "Oku sonuna kadar izle. Tam ses iki perdeye eşittir.",
+    ar: "اتبع السهم حتى نهايته. البُعد الكامل يساوي حاجزين."
+  },
+  "Die Strichlinie zeigt, wie lange es gilt. „Mute“ heißt dämpfen, „ring“ heißt klingen.": {
+    fr: "Les tirets montrent la durée de l’effet. « Mute » veut dire étouffer, « ring » veut dire sonner.",
+    es: "La línea discontinua muestra cuánto dura. «Mute» significa apagar; «ring», sonar.",
+    it: "La linea tratteggiata mostra quanto dura. «Mute» significa smorzare, «ring» significa risuonare.",
+    pl: "Linia przerywana pokazuje, jak długo to trwa. „Mute” znaczy tłumić, „ring” znaczy brzmieć.",
+    uk: "Пунктир показує, як довго це триває. «Mute» означає глушити, «ring» — звучати.",
+    ur: "ٹوٹی ہوئی لکیر بتاتی ہے کہ یہ کب تک جاری رہے۔ «Mute» یعنی دبانا، «ring» یعنی گونجنا۔",
+    tr: "Kesik çizgi ne kadar sürdüğünü gösterir. “Mute” susturmak, “ring” tınlamak demektir.",
+    ar: "يبيّن الخط المتقطّع مدة التأثير. «Mute» تعني الكتم، و«ring» تعني الرنين."
+  },
+  "Raute oder spitze Klammern: Hier wird nicht bis aufs Griffbrett gedrückt.": {
+    fr: "Losange ou chevrons : ici, on n’appuie pas jusqu’à la touche.",
+    es: "Rombo o corchetes angulares: aquí no se pisa la cuerda hasta el diapasón.",
+    it: "Rombo o parentesi angolari: qui non si preme la corda fino alla tastiera.",
+    pl: "Romb albo nawiasy ostre: tutaj nie dociskasz struny do podstrunnicy.",
+    uk: "Ромб або кутові дужки: тут струну не притискають до грифа.",
+    ur: "معین شکل یا نوکیلے قوسین: یہاں تار کو فریٹ بورڈ تک نہیں دبایا جاتا۔",
+    tr: "Eşkenar dörtgen ya da açılı parantez: Burada tel klavyeye kadar bastırılmaz.",
+    ar: "معيّن أو قوسان حادّان: هنا لا يُضغط الوتر حتى لوحة الأصابع."
+  },
+  "T und tr sind zwei Zeichen. Nur bei tr gehören zwei Töne dazu.": {
+    fr: "T et tr sont deux signes différents. Seul tr demande deux notes.",
+    es: "T y tr son dos signos distintos. Solo tr necesita dos notas.",
+    it: "T e tr sono due segni diversi. Solo tr richiede due note.",
+    pl: "T i tr to dwa różne znaki. Tylko tr dotyczy dwóch dźwięków.",
+    uk: "T і tr — два різні знаки. Лише для tr потрібні два звуки.",
+    ur: "T اور tr دو الگ علامتیں ہیں۔ صرف tr میں دو سُر ہوتے ہیں۔",
+    tr: "T ve tr iki ayrı işarettir. Yalnızca tr iki ses içerir.",
+    ar: "T وtr علامتان مختلفتان. وحدها tr تتطلب نغمتين."
+  },
+  "Im Internet-Tab stehen dafür d und u, vom englischen „down“ und „up“.": {
+    fr: "Sur Internet, on écrit d et u, de l’anglais « down » et « up ».",
+    es: "En internet se usan d y u, del inglés «down» y «up».",
+    it: "In internet si usano d e u, dall’inglese «down» e «up».",
+    pl: "W internecie pisze się d i u, od angielskich „down” i „up”.",
+    uk: "В інтернеті пишуть d і u, від англійських «down» і «up».",
+    ur: "انٹرنیٹ ٹیب میں d اور u لکھا جاتا ہے، انگریزی «down» اور «up» سے۔",
+    tr: "İnternet tablarında d ve u yazılır, İngilizce “down” ve “up” sözcüklerinden.",
+    ar: "في تابلاتشر الإنترنت يُكتب d وu، من الإنجليزية «down» و«up»."
+  },
+  "Die Klammer nimmt den Ton zurück: Er wird nicht normal angeschlagen.": {
+    fr: "Les parenthèses mettent la note en retrait : elle n’est pas jouée normalement.",
+    es: "El paréntesis deja la nota en segundo plano: no se toca de forma normal.",
+    it: "La parentesi attenua la nota: non viene suonata normalmente.",
+    pl: "Nawias osłabia dźwięk: nie uderza się go normalnie.",
+    uk: "Дужки послаблюють звук: його не беруть як зазвичай.",
+    ur: "قوسین سُر کو ہلکا کر دیتے ہیں: اسے عام طریقے سے نہیں چھیڑا جاتا۔",
+    tr: "Parantez sesi geri plana alır: Normal şekilde çalınmaz.",
+    ar: "القوسان يخفّفان النغمة: فهي لا تُنقر بالطريقة المعتادة."
+  },
+  "Was davon gilt, steht in der Legende.": {
+    fr: "La légende te dit ce qui s’applique.",
+    es: "La leyenda te dice cuál de las dos vale.",
+    it: "La legenda ti dice quale delle due vale.",
+    pl: "Co z tego obowiązuje, mówi legenda.",
+    uk: "Що саме діє, каже пояснення знаків.",
+    ur: "ان میں سے کیا مراد ہے، یہ علامتوں کی وضاحت میں لکھا ہوتا ہے۔",
+    tr: "Hangisinin geçerli olduğunu işaret açıklaması söyler.",
+    ar: "شرح العلامات يخبرك أيّهما المقصود."
+  },
+  "Im Internet-Tab steht es genauso da.": {
+    fr: "Sur Internet, c’est écrit pareil.",
+    es: "En internet se escribe igual.",
+    it: "In internet si scrive allo stesso modo.",
+    pl: "W internecie zapis jest taki sam.",
+    uk: "В інтернеті записують так само.",
+    ur: "انٹرنیٹ ٹیب میں بھی ایسے ہی لکھا جاتا ہے۔",
+    tr: "İnternet tabında da aynı yazılır.",
+    ar: "تُكتب بالشكل نفسه في تابلاتشر الإنترنت."
+  },
+  "Im Internet-Tab oft: {web}": {
+    fr: "Souvent sur Internet : {web}",
+    es: "A menudo en internet: {web}",
+    it: "Spesso in internet: {web}",
+    pl: "W internecie często: {web}",
+    uk: "В інтернеті часто: {web}",
+    ur: "انٹرنیٹ ٹیب میں اکثر: {web}",
+    tr: "İnternet tabında çoğu zaman: {web}",
+    ar: "غالبًا في تابلاتشر الإنترنت: {web}"
+  },
+  "Im Internet-Tab": {
+    fr: "Sur Internet",
+    es: "En internet",
+    it: "In internet",
+    pl: "W internecie",
+    uk: "В інтернеті",
+    ur: "انٹرنیٹ ٹیب میں",
+    tr: "İnternet tabında",
+    ar: "في الإنترنت"
+  },
+  "Welches Zeichen passt?": {
+    fr: "Quel signe convient ?",
+    es: "¿Qué signo encaja?",
+    it: "Quale segno è giusto?",
+    pl: "Który znak pasuje?",
+    uk: "Який знак підходить?",
+    ur: "کون سی علامت درست ہے؟",
+    tr: "Hangi işaret uyuyor?",
+    ar: "أي علامة تناسب؟"
+  },
+  "Was heißt das Zeichen?": {
+    fr: "Que veut dire le signe ?",
+    es: "¿Qué significa el signo?",
+    it: "Che cosa significa il segno?",
+    pl: "Co oznacza ten znak?",
+    uk: "Що означає цей знак?",
+    ur: "اس علامت کا کیا مطلب ہے؟",
+    tr: "İşaret ne anlama geliyor?",
+    ar: "ماذا تعني العلامة؟"
+  },
+  "Gedruckt und im Internet-Tab:": {
+    fr: "Imprimé et sur Internet :",
+    es: "Impreso y en internet:",
+    it: "Stampato e in internet:",
+    pl: "W druku i w internecie:",
+    uk: "У друці та в інтернеті:",
+    ur: "چھپا ہوا اور انٹرنیٹ ٹیب میں:",
+    tr: "Basılı ve internet tabında:",
+    ar: "في المطبوع وفي الإنترنت:"
+  },
+  "Passende Bedeutung wählen:": {
+    fr: "Choisis la bonne signification :",
+    es: "Elige el significado correcto:",
+    it: "Scegli il significato giusto:",
+    pl: "Wybierz pasujące znaczenie:",
+    uk: "Обери відповідне значення:",
+    ur: "درست مطلب چنیں:",
+    tr: "Uyan anlamı seç:",
+    ar: "اختر المعنى المناسب:"
+  },
+  "Das wäre: {name}": {
+    fr: "Ce serait : {name}",
+    es: "Eso sería: {name}",
+    it: "Sarebbe: {name}",
+    pl: "To byłoby: {name}",
+    uk: "Це було б: {name}",
+    ur: "یہ ہوتا: {name}",
+    tr: "Bu şu olurdu: {name}",
+    ar: "هذه تكون: {name}"
+  },
+  "Zeichen sagen, wie du spielst": {
+    fr: "Les signes disent comment jouer",
+    es: "Los signos dicen cómo tocar",
+    it: "I segni dicono come suonare",
+    pl: "Znaki mówią, jak grać",
+    uk: "Знаки кажуть, як грати",
+    ur: "علامتیں بتاتی ہیں کہ کیسے بجانا ہے",
+    tr: "İşaretler nasıl çalacağını söyler",
+    ar: "العلامات تخبرك كيف تعزف"
+  },
+  "Die Zahl nennt den Bund. Kleine Zeichen daneben sagen, ob du den Ton aufschlägst, ziehst oder dämpfst.": {
+    fr: "Le chiffre indique la case. De petits signes à côté disent s’il faut frapper, pousser ou étouffer la corde.",
+    es: "El número indica el traste. Los pequeños signos a su lado dicen si golpeas, empujas o apagas la cuerda.",
+    it: "Il numero indica il tasto. Piccoli segni accanto dicono se battere, tirare o smorzare la corda.",
+    pl: "Liczba wskazuje próg. Małe znaki obok mówią, czy masz uderzyć palcem, podciągnąć czy stłumić strunę.",
+    uk: "Цифра показує лад. Маленькі знаки поруч кажуть, чи вдарити по струні, підтягнути її чи приглушити.",
+    ur: "عدد فریٹ بتاتا ہے۔ ساتھ کی چھوٹی علامتیں بتاتی ہیں کہ تار پر انگلی مارنی ہے، اسے دھکیلنا ہے یا دبانا ہے۔",
+    tr: "Sayı perdeyi gösterir. Yanındaki küçük işaretler tele vuracağını, onu iteceğini ya da susturacağını söyler.",
+    ar: "الرقم يحدّد الحاجز. والعلامات الصغيرة بجانبه تخبرك هل تطرق الوتر أم تدفعه أم تكتمه."
+  },
+  "Ein Zeichen, zwei Formen": {
+    fr: "Un signe, deux formes",
+    es: "Un signo, dos formas",
+    it: "Un segno, due forme",
+    pl: "Jeden znak, dwie formy",
+    uk: "Один знак, дві форми",
+    ur: "ایک علامت، دو شکلیں",
+    tr: "Bir işaret, iki biçim",
+    ar: "علامة واحدة وشكلان"
+  },
+  "Sieh dir beide Formen an.": {
+    fr: "Regarde les deux formes.",
+    es: "Mira las dos formas.",
+    it: "Guarda entrambe le forme.",
+    pl: "Przyjrzyj się obu formom.",
+    uk: "Подивися на обидві форми.",
+    ur: "دونوں شکلیں دیکھیں۔",
+    tr: "İki biçime de bak.",
+    ar: "انظر إلى الشكلين."
+  },
+  "Beides heißt: 5 anschlagen, den Finger auf 7 aufschlagen.": {
+    fr: "Les deux veulent dire : jouer 5, puis frapper la case 7 avec un doigt.",
+    es: "Las dos significan: tocar 5 y golpear el traste 7 con un dedo.",
+    it: "Entrambi significano: suona 5, poi batti un dito sul tasto 7.",
+    pl: "Oba znaczą: zagraj 5, potem uderz palcem w próg 7.",
+    uk: "Обидві означають: зіграй 5, потім удар пальцем по ладу 7.",
+    ur: "دونوں کا مطلب ہے: 5 بجائیں، پھر انگلی 7 پر ماریں۔",
+    tr: "İkisi de şu demek: 5’i çal, sonra parmağını 7’ye vur.",
+    ar: "كلاهما يعني: اعزف 5، ثم اطرق بإصبع على 7."
+  },
+  "Gedruckt": {
+    fr: "Imprimé",
+    es: "Impreso",
+    it: "Stampato",
+    pl: "W druku",
+    uk: "У друці",
+    ur: "چھپا ہوا",
+    tr: "Basılı",
+    ar: "مطبوع"
+  },
+  "Bogen mit H": {
+    fr: "Arc avec un H",
+    es: "Arco con una H",
+    it: "Arco con una H",
+    pl: "Łuk z literą H",
+    uk: "Дуга з літерою H",
+    ur: "H والی قوس",
+    tr: "H harfli yay",
+    ar: "قوس مع H"
+  },
+  "Buchstabe zwischen den Zahlen": {
+    fr: "Une lettre entre les chiffres",
+    es: "Una letra entre los números",
+    it: "Una lettera tra i numeri",
+    pl: "Litera między liczbami",
+    uk: "Літера між цифрами",
+    ur: "اعداد کے بیچ حرف",
+    tr: "Sayıların arasında bir harf",
+    ar: "حرف بين الأرقام"
+  },
+  "So merkst du dir die Zeichen": {
+    fr: "Comment retenir les signes",
+    es: "Cómo recordar los signos",
+    it: "Come ricordare i segni",
+    pl: "Jak zapamiętać znaki",
+    uk: "Як запам’ятати знаки",
+    ur: "علامتیں کیسے یاد رکھیں",
+    tr: "İşaretleri nasıl aklında tutarsın",
+    ar: "كيف تتذكّر العلامات"
+  },
+  "Viele Buchstaben kommen aus dem Englischen: h für hammer, p für pull, b für bend.": {
+    fr: "Beaucoup de lettres viennent de l’anglais : h pour hammer, p pour pull, b pour bend.",
+    es: "Muchas letras vienen del inglés: h de hammer, p de pull, b de bend.",
+    it: "Molte lettere vengono dall’inglese: h per hammer, p per pull, b per bend.",
+    pl: "Wiele liter pochodzi z angielskiego: h jak hammer, p jak pull, b jak bend.",
+    uk: "Багато літер походять з англійської: h від hammer, p від pull, b від bend.",
+    ur: "کئی حروف انگریزی سے آتے ہیں: hammer کے لیے h، pull کے لیے p، bend کے لیے b۔",
+    tr: "Birçok harf İngilizceden gelir: h hammer, p pull, b bend için.",
+    ar: "حروف كثيرة تأتي من الإنجليزية: h من hammer، وp من pull، وb من bend."
+  },
+  "Lies zuerst die Zeichenerklärung am Anfang oder Ende des Tabs.": {
+    fr: "Lis d’abord la légende au début ou à la fin de la tablature.",
+    es: "Lee primero la leyenda al principio o al final de la tablatura.",
+    it: "Leggi prima la legenda all’inizio o alla fine della tablatura.",
+    pl: "Najpierw przeczytaj legendę na początku lub na końcu tabulatury.",
+    uk: "Спершу прочитай пояснення знаків на початку або в кінці табулатури.",
+    ur: "پہلے ٹیب کے شروع یا آخر میں علامتوں کی وضاحت پڑھیں۔",
+    tr: "Önce tabın başındaki ya da sonundaki işaret açıklamasını oku.",
+    ar: "اقرأ أولًا شرح العلامات في بداية التابلاتشر أو نهايته."
+  },
+  "▶ 1× gemeinsam üben": {
+    fr: "▶ S’exercer 1× ensemble",
+    es: "▶ Practicar 1× juntos",
+    it: "▶ Esercitati 1× insieme",
+    pl: "▶ Poćwicz 1× wspólnie",
+    uk: "▶ Потренуватися 1× разом",
+    ur: "▶ ایک ساتھ 1× مشق کریں",
+    tr: "▶ Birlikte 1× çalış",
+    ar: "▶ تدرّب 1× معًا"
+  },
+  "Schau dir das Zeichen an": {
+    fr: "Regarde le signe",
+    es: "Mira el signo",
+    it: "Guarda il segno",
+    pl: "Przyjrzyj się znakowi",
+    uk: "Подивися на знак",
+    ur: "علامت کو دیکھیں",
+    tr: "İşarete bak",
+    ar: "انظر إلى العلامة"
+  },
+  "Oben steht es gedruckt, daneben so, wie es in Internet-Tabs aussieht.": {
+    fr: "Tu le vois en version imprimée et, à côté, comme sur Internet.",
+    es: "Lo ves impreso y, al lado, como aparece en internet.",
+    it: "Lo vedi stampato e, accanto, come appare in internet.",
+    pl: "Widzisz go w druku, a obok tak, jak wygląda w internecie.",
+    uk: "Ти бачиш його в друці, а поруч — так, як в інтернеті.",
+    ur: "یہ چھپی ہوئی شکل میں ہے، اور ساتھ وہ شکل جو انٹرنیٹ ٹیب میں ہوتی ہے۔",
+    tr: "Basılı hâlini, yanında da internet tablarındaki hâlini görürsün.",
+    ar: "تراها مطبوعة، وبجانبها شكلها في تابلاتشر الإنترنت."
+  },
+  "Tippe unten auf „{lbl}“.": {
+    fr: "Touche « {lbl} » en bas.",
+    es: "Toca abajo «{lbl}».",
+    it: "Tocca «{lbl}» in basso.",
+    pl: "Stuknij poniżej „{lbl}”.",
+    uk: "Натисни внизу «{lbl}».",
+    ur: "نیچے «{lbl}» پر ٹیپ کریں۔",
+    tr: "Aşağıda “{lbl}” seçeneğine dokun.",
+    ar: "انقر في الأسفل على «{lbl}»."
+  },
+  "Das ist: {name}": {
+    fr: "C’est : {name}",
+    es: "Esto es: {name}",
+    it: "Questo è: {name}",
+    pl: "To jest: {name}",
+    uk: "Це: {name}",
+    ur: "یہ ہے: {name}",
+    tr: "Bu: {name}",
+    ar: "هذه هي: {name}"
+  },
+  "Den Namen erfährst du immer nach der Antwort.": {
+    fr: "Tu découvres toujours le nom après ta réponse.",
+    es: "Siempre descubres el nombre después de responder.",
+    it: "Scopri sempre il nome dopo la risposta.",
+    pl: "Nazwę zawsze poznajesz po odpowiedzi.",
+    uk: "Назву ти завжди дізнаєшся після відповіді.",
+    ur: "نام آپ کو ہمیشہ جواب کے بعد معلوم ہوتا ہے۔",
+    tr: "Adını her zaman cevabından sonra öğrenirsin.",
+    ar: "تعرف الاسم دائمًا بعد الإجابة."
+  },
+  "Unsicher? „Hinweis“ hilft.": {
+    fr: "Un doute ? Touche « Indice ».",
+    es: "¿Dudas? Toca «Pista».",
+    it: "In dubbio? Tocca «Indizio».",
+    pl: "Nie wiesz? Stuknij „Podpowiedź”.",
+    uk: "Сумніваєшся? Натисни «Підказка».",
+    ur: "یقین نہیں؟ «اشارہ» پر ٹیپ کریں۔",
+    tr: "Emin değil misin? “İpucu”na dokun.",
+    ar: "غير متأكد؟ انقر على «تلميح»."
+  },
+  "Unterschied ansehen →": {
+    fr: "Voir la différence →",
+    es: "Ver la diferencia →",
+    it: "Vedi la differenza →",
+    pl: "Zobacz różnicę →",
+    uk: "Побачити різницю →",
+    ur: "فرق دیکھیں →",
+    tr: "Farkı gör →",
+    ar: "شاهد الفرق →"
+  },
+  "DIE IDEE · 1 / 3": {
+    fr: "L’IDÉE · 1 / 3",
+    es: "LA IDEA · 1 / 3",
+    it: "L’IDEA · 1 / 3",
+    pl: "POMYSŁ · 1 / 3",
+    uk: "ІДЕЯ · 1 / 3",
+    ur: "تصور · 1 / 3",
+    tr: "FİKİR · 1 / 3",
+    ar: "الفكرة · 1 / 3"
+  },
+  "Zum Merk-Trick →": {
+    fr: "Astuce mémoire →",
+    es: "Truco para recordar →",
+    it: "Trucco per ricordare →",
+    pl: "Jak zapamiętać →",
+    uk: "Як запам’ятати →",
+    ur: "یاد رکھنے کا گر →",
+    tr: "Hatırlama ipucu →",
+    ar: "حيلة للتذكّر →"
   }
 });

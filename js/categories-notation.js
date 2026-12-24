@@ -15,7 +15,7 @@ function getNotationIntervalMenuItem() {
   };
 }
 
-const TABLATURE_PAGE_MODES = Object.freeze(["tab-read", "tab-ear"]);
+const TABLATURE_PAGE_MODES = Object.freeze(["tab-read", "tab-ear", "tab-symbols"]);
 let tablaturePageMode = "tab-read";
 let tablaturePageLastMode = "";
 
@@ -38,11 +38,27 @@ function bindTablaturePageSwitch(container, render) {
   });
 }
 
-/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören“ mit den Stufen, darunter Anleitung und Wissensmodul */
+/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen“ mit den Stufen, darunter Anleitung und Wissensmodul */
 function renderTablaturePageHtml() {
   const pageMode = getTablaturePageMode();
-  const isEar = pageMode === "tab-ear";
-  const pageLabels = { "tab-read": tr("Lesen", "Reading"), "tab-ear": tr("Hören", "Listening") };
+  const pages = {
+    "tab-read": {
+      tab: tr("Lesen", "Reading"), title: tr("Tabs lesen", "Reading tabs"),
+      desc: tr("Finde zu jeder Zahl die Saite und später den Ton.", "Find the string for each number, and later the note."),
+      levelLabel: tabReadLevelLabel, levelDesc: tabReadLevelDesc
+    },
+    "tab-ear": {
+      tab: tr("Hören", "Listening"), title: tr("Tab nach Gehör", "Tab by ear"),
+      desc: tr("Höre eine kurze Phrase und finde den Tab, der genau passt.", "Listen to a short phrase and find the tab that matches exactly."),
+      levelLabel: tabEarLevelLabel, levelDesc: tabEarLevelDesc
+    },
+    "tab-symbols": {
+      tab: tr("Zeichen", "Signs"), title: tr("Spielzeichen", "Playing Signs"),
+      desc: tr("Lerne, was Bögen, Pfeile und Buchstaben im Tab bedeuten.", "Learn what arcs, arrows and letters in a tab mean."),
+      levelLabel: tabSymbolsLevelLabel, levelDesc: tabSymbolsLevelDesc
+    }
+  };
+  const page = pages[pageMode];
   const footerRow = (idAttr, tone, iconPaths, title, sub = "") => `
     <button ${idAttr} class="category-footer-row category-help-btn" type="button">
       <span class="category-footer-tile ${tone}" aria-hidden="true">
@@ -57,25 +73,23 @@ function renderTablaturePageHtml() {
   return `
     <div class="notation-key-toolbar category-tonality-toolbar">
       <div class="notation-key-quick-group">
-        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Tabs lesen oder hören", "Read or hear tabs"))}">
+        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Tabs lesen, hören oder Zeichen lernen", "Read tabs, hear tabs or learn the signs"))}">
           ${TABLATURE_PAGE_MODES.map(mode => `
             <button type="button" class="k-filter-pill${mode === pageMode ? " active" : ""}"
-              data-tablature-page="${mode}" aria-pressed="${mode === pageMode}">${escapeHtml(pageLabels[mode])}</button>
+              data-tablature-page="${mode}" aria-pressed="${mode === pageMode}">${escapeHtml(pages[mode].tab)}</button>
           `).join("")}
         </div>
       </div>
     </div>
     <div class="subpage-section">
-      <h3 class="subpage-section-title">${escapeHtml(isEar ? tr("Tab nach Gehör", "Tab by ear") : tr("Tabs lesen", "Reading tabs"))}</h3>
-      <p class="subpage-section-desc">${escapeHtml(isEar
-        ? tr("Höre eine kurze Phrase und finde den Tab, der genau passt.", "Listen to a short phrase and find the tab that matches exactly.")
-        : tr("Finde zu jeder Zahl die Saite und später den Ton.", "Find the string for each number, and later the note."))}</p>
+      <h3 class="subpage-section-title">${escapeHtml(page.title)}</h3>
+      <p class="subpage-section-desc">${escapeHtml(page.desc)}</p>
       <div class="subpage-nodes-grid">
         ${getExerciseModeSpec(pageMode).levels.map(lvl => `
           <button class="subpage-node-btn" data-launch-notation="${pageMode}" data-notation-lvl="${lvl}">
             <div class="node-circle"></div>
-            <span class="node-title">${escapeHtml(tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: isEar ? tabEarLevelLabel(lvl) : tabReadLevelLabel(lvl) }))}</span>
-            <span class="node-sub">${escapeHtml(isEar ? tabEarLevelDesc(lvl) : tabReadLevelDesc(lvl))}</span>
+            <span class="node-title">${escapeHtml(tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: page.levelLabel(lvl) }))}</span>
+            <span class="node-sub">${escapeHtml(page.levelDesc(lvl))}</span>
           </button>
         `).join("")}
       </div>
@@ -382,7 +396,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     {
       id: "tab-read",
       title: tr("Tabulatur", "Tablature"),
-      desc: tr("Lies Zahlen auf sechs Linien oder finde nach Gehör den passenden Tab.", "Read numbers on six lines, or find the matching tab by ear."),
+      desc: tr("Lies Zahlen auf sechs Linien, finde Tabs nach Gehör und lerne die Spielzeichen.", "Read numbers on six lines, find tabs by ear and learn the playing signs."),
       meta: tf("{n} Stufen", "{n} Levels", { n: TABLATURE_PAGE_MODES.reduce((sum, mode) => sum + getExerciseModeSpec(mode).levels.length, 0) })
     }
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));

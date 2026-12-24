@@ -231,6 +231,17 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "tab-symbols": {
+      en: "Tablature • Playing Signs",
+      fr: "Tablature • Signes de jeu",
+      es: "Tablatura • Signos de ejecución",
+      it: "Tablatura • Segni di esecuzione",
+      pl: "Tabulatura • Znaki wykonawcze",
+      tr: "Tablatür • Çalış İşaretleri",
+      uk: "Табулатура • Знаки виконання",
+      ur: "ٹیبلیچر • بجانے کی علامتیں",
+      ar: "تابلاتشر • علامات العزف"
+    },
     "tab-ear": {
       en: "Tablature • Tab by ear",
       fr: "Tablature • Tablature à l’oreille",

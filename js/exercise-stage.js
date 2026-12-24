@@ -921,6 +921,7 @@ function resetCentralStage() {
   const mode = ex?.type;
   if (isTabMode(mode)) {
     if (mode === "tab-ear") renderTabEarStage(ex);
+    else if (mode === "tab-symbols") renderTabSymbolsStage(ex);
     else renderTabReadStage(ex);
     return;
   }

@@ -118,6 +118,32 @@ module.exports = (t) => {
     assert.match(css, /\.tab-staff-svg \{[^}]*overflow: visible/);
   });
 
+  t.test("Spielzeichen: Buchstaben, Pfeile und Linien liegen im Bild und berühren keine Zahl, die Raute umschließt ihre", { tier: "fast" }, () => {
+    const one = (f, tech, extra) => ({ notes: [{ s: 3, f }], tech, ...extra });
+    const rows = {
+      br: [one(7, "br", { amount: "full" }), one(7)], lr: [one(3, "lr"), one(2, "lr"), one(1, "lr")], pm: [one(3, "pm"), one(3, "pm")],
+      nh: [one(12, "nh")], t: [one(12, "t")], tr: [one(5, "tr"), one("(7)")], down: [one(5, "down")], up: [one(5, "up")]
+    };
+    for (const [tech, beats] of Object.entries(rows)) {
+      const svg = sb.buildTabSVG(beats, { width: 150, gap: 10.5, digit: 14, clef: false, bar: false, lead: 30, tail: 60 });
+      assertReadable(svg, tech);
+      assert.ok(svg.includes('class="tab-sign'), tech);
+      const { h, digits } = readTab(svg);
+      for (const tag of tags(svg, /<text class="tab-sign-text"[^>]*>/g)) {
+        const y = Number(attr(tag, "y"));
+        assert.ok(y - Number(attr(tag, "font-size")) * 0.75 >= -1 && y < h, `${tech}: Schrift ragt aus dem Bild`);
+        assert.ok(y < Math.min(...digits.map(digit => digit.y - digit.halfH)), `${tech}: Schrift berührt eine Zahl`);
+      }
+    }
+    // Die Raute: links und rechts der Zahl, die Linie endet an ihren Spitzen
+    const svg = sb.buildTabSVG(rows.nh, { width: 150, gap: 10.5, digit: 14, clef: false, bar: false });
+    const { lines, digits } = readTab(svg);
+    const [, left, y] = /class="tab-sign" d="M(\S+) (\S+)L/.exec(svg).map(Number);
+    assert.ok(left < digits[0].x - digits[0].half);
+    const own = lines.filter(line => Math.abs(line.y - y) < 0.2);
+    assert.ok(own.length === 2 && own.every(line => line.x2 <= left + 0.2 || line.x1 > digits[0].x + digits[0].half));
+  });
+
   t.test("Schläge zählen über beide Zeilen weiter; ohne Vorlesetext ist das Bild für Bildschirmleser verborgen", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const beats = [{ notes: [{ s: 5, f: 0 }] }, { notes: [{ s: 0, f: 12 }] }];
