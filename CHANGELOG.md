@@ -4,6 +4,12 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- New exercise "Playing Signs": see a sign on a guitar tab and pick its meaning, or the other way round. Level 1 covers open strings, muted notes, stacked numbers, hammer-ons, pull-offs, slides, bends and vibrato. Level 2 adds bend amounts, bend and release, palm mute, let ring, harmonics, tapping, trills, pick strokes and numbers in brackets. Every sign appears as printed and the way it looks in internet tabs. The name follows after your answer, and "Hint" helps without giving it away. You find it under "Notation", "Tablature", "Signs", along with a short guide. It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
+
+**Improved**
+- In level 4 of "Tab by ear", the corrected number now also gets a small check mark, so it stands out without color.
+
 **Fixed**
 - In the settings, the percentage of the master volume no longer touches the edge of its frame.
 

@@ -58,6 +58,7 @@ class AppState {
       jazzPhraseLevel: 1,
       tabReadLevel: 1,
       tabEarLevel: 1,
+      tabSymbolsLevel: 1,
       voiceListeningLevel: 1,
       cadenceDictationLevel: 1,
       rhythmMeterDifficulty: 1,

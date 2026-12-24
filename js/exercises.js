@@ -2339,7 +2339,7 @@ const EXERCISE_BTN_GRID_MODE_CLASSES = Object.freeze([
   "grid-theory", "grid-chord-combo", "has-interval-help", "is-svg-choices", "is-flow-choices",
   "voice-listening-grid", "cadence-dict-grid", "melody-dict-grid", "tv-dict-grid", "dictation-grid",
   "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid", "tab-string-grid",
-  "tab-ear-grid", "tab-ear-note-grid"
+  "tab-ear-grid", "tab-ear-note-grid", "tab-symbols-grid"
 ]);
 
 // focusable: Der Antwortbereich selbst kann den Fokus halten (nur Modi, deren Tasten an ihm hängen)

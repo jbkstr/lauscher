@@ -1725,7 +1725,7 @@ function renderTutorialLensStep() {
         }
       },
       {
-        label: tr("Unterschied hören →", "Hear the difference →"),
+        label: lens.isSilent ? tr("Unterschied ansehen →", "See the difference →") : tr("Unterschied hören →", "Hear the difference →"),
         cls: "ex-tutorial-btn is-primary",
         onClick: () => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
@@ -1746,7 +1746,7 @@ function renderTutorialLensStep() {
       });
     }
     updateTutorialCardUI({
-      badge: tr("HÖR-IDEE · 1 / 3", "LISTENING IDEA · 1 / 3"),
+      badge: lens.isSilent ? tr("DIE IDEE · 1 / 3", "THE IDEA · 1 / 3") : tr("HÖR-IDEE · 1 / 3", "LISTENING IDEA · 1 / 3"),
       title: lens.ideaTitle(ex),
       text: lens.ideaText(ex),
       mood: "idle",
@@ -1769,7 +1769,7 @@ function renderTutorialLensStep() {
       return `
         <button type="button" class="ex-lens-contrast-btn ${toneCls}${isActive ? " is-active" : ""}" data-lens-contrast="${escapeHtml(o.id)}">
           <span class="ex-lens-contrast-top">
-            <span class="ex-lens-play-pill">▶ ${escapeHtml(tr("Hören", "Listen"))}</span>
+            <span class="ex-lens-play-pill">${lens.isSilent ? escapeHtml(tr("Ansehen", "View")) : `▶ ${escapeHtml(tr("Hören", "Listen"))}`}</span>
             ${isHeard ? `<span class="ex-lens-heard-mark" aria-hidden="true">✓</span>` : ""}
           </span>
           <strong class="ex-lens-contrast-title">${escapeHtml(o.title)}</strong>
@@ -1807,7 +1807,7 @@ function renderTutorialLensStep() {
           }
         },
         {
-          label: tr("Zum Hör-Trick →", "Listening trick →"),
+          label: lens.isSilent ? tr("Zum Merk-Trick →", "Memory trick →") : tr("Zum Hör-Trick →", "Listening trick →"),
           cls: "ex-tutorial-btn is-primary",
           onClick: () => {
             clearTutorialTimers();
@@ -1831,7 +1831,7 @@ function renderTutorialLensStep() {
         if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
         ls.activeContrastId = opt.id;
         ls.heardIds.add(opt.id);
-        try { opt.play(); } catch (_) {}
+        try { opt.play?.(); } catch (_) {}
         renderTutorialLensStep();
       });
     });

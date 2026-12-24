@@ -721,6 +721,10 @@ document.addEventListener("DOMContentLoaded", () => {
       skipTabEar();
       return;
     }
+    if (state.currentExercise?.type === "tab-symbols") {
+      skipTabSymbols();
+      return;
+    }
     if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
       skipCadenceDictation();
       return;

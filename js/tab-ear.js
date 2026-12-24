@@ -213,7 +213,7 @@ function renderTabEarNoteButtons(ex, btnGrid) {
 function renderTabEarAnswer({ ex, btnGrid }) {
   // Fällt der Fokus weg, hält ihn der Antwortbereich selbst, nie die nächste Karte (gehaltenes Enter wäre eine Antwort)
   resetExerciseButtonsGridClasses(btnGrid, { focusable: true });
-  const restoreFocus = rememberControlFocus(btnGrid, { fallback: "#degreeButtonsGrid" });
+  const restoreFocus = rememberControlFocus(btnGrid, { fallback: ["#degreeButtonsGrid"] });
   if (isTabEarErrorTask(ex)) renderTabEarNoteButtons(ex, btnGrid);
   else renderTabEarCards(ex, btnGrid);
   btnGrid.querySelectorAll("[data-choice]").forEach(btn => {
@@ -233,7 +233,7 @@ function renderTabEarPanel(ex) {
     return;
   }
   const beats = ex.isSolved
-    ? ex.beats.map((beat, i) => (i === ex.mistake.marks[0] ? { ...beat, state: "ok" } : beat))
+    ? ex.beats.map((beat, i) => (i === ex.mistake.marks[0] ? { ...beat, state: "ok", check: true } : beat))
     : ex.shownBeats;
   const mark = ex.isSolved ? " is-correct" : ex.wrongKeys.length ? " is-wrong" : "";
   const label = describeTab(beats, getTabStringNames("guitar"));

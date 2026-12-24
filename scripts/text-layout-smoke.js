@@ -359,15 +359,17 @@
       w.openCategoryPage("notation", { sectionId: "tab-read" });
       w.openCategoryHelpPage("notation");
     });
-    const openTabEarPage = () => {
-      w.openCategoryPage("notation", { sectionId: "tab-read" });
-      w.document.querySelector('[data-tablature-page="tab-ear"]')?.click();
-    };
-    view("category:notation:tab-ear", "categories", openTabEarPage);
-    view("category-help:tablature-ear", "categories", () => {
-      openTabEarPage();
-      w.openCategoryHelpPage("notation");
-    });
+    for (const [mode, guide] of [["tab-ear", "tablature-ear"], ["tab-symbols", "tablature-symbols"]]) {
+      const openPage = () => {
+        w.openCategoryPage("notation", { sectionId: "tab-read" });
+        w.document.querySelector(`[data-tablature-page="${mode}"]`)?.click();
+      };
+      view(`category:notation:${mode}`, "categories", openPage);
+      view(`category-help:${guide}`, "categories", () => {
+        openPage();
+        w.openCategoryHelpPage("notation");
+      });
+    }
     for (const id of ["tenor", "keys", "key-id", "scales", "meter"]) {
       view(`category:notation:${id}`, "categories", () => w.openCategoryPage("notation", { sectionId: "notation-" + id }));
     }

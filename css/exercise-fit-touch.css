@@ -6280,3 +6280,155 @@
     max-height: 78px;
   }
 }
+
+/* ---------- Spielzeichen (js/tab-symbols.js) ---------- */
+#viewExercise.fit-2 .tab-symbols-panel {
+  min-height: 92px;
+}
+#viewExercise.fit-2 .tab-symbols-panel .tab-symbol-picture {
+  width: 122px;
+}
+#viewExercise.fit-2 .tab-symbols-grid {
+  gap: 6px;
+}
+#viewExercise.fit-2 .tab-symbols-grid .tab-symbol-btn {
+  min-height: 62px;
+  padding-block: 4px;
+}
+#viewExercise.fit-2 .tab-symbol-btn .tab-symbol-picture {
+  width: 106px;
+}
+#viewExercise.fit-3 .notation-staff-panel.tab-symbols-panel {
+  min-height: 78px;
+  padding-block: 5px;
+}
+#viewExercise.fit-3 .tab-symbols-panel .tab-symbol-picture {
+  width: 106px;
+}
+#viewExercise.fit-3 .tab-symbols-grid {
+  gap: 5px;
+}
+#viewExercise.fit-3 .tab-symbols-grid .tab-symbol-btn {
+  min-height: 50px;
+  padding-block: 3px;
+  gap: 1px;
+}
+#viewExercise.fit-3 .tab-symbol-btn .tab-symbol-picture {
+  width: 97px;
+}
+#viewExercise.fit-3 .tab-symbol-btn :is(.tab-symbol-text, .tab-symbol-code) {
+  font-size: 0.86rem;
+}
+/* Knappe Bühne: Die Erklärung ist wichtiger als die Dachzeile */
+#viewExercise:has(.tab-symbols-grid) #centralStageCard .stage-main {
+  white-space: normal;
+  text-wrap: balance;
+}
+#viewExercise.fit-3:has(.tab-symbols-grid) #centralStageCard .stage-sub {
+  display: none;
+}
+#viewExercise.fit-3:has(.tab-symbols-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+  display: block;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  white-space: normal;
+}
+/* Flaches Querformat: Internet-Form neben dem Bild, zwei Reihen passen dann über die Leiste */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .notation-staff-panel.tab-symbols-panel {
+    gap: 0.7rem;
+    min-height: 84px;
+    padding-block: 5px;
+  }
+  #viewExercise .tab-symbols-panel .tab-symbol-picture {
+    width: 112px;
+  }
+  #viewExercise .tab-symbol-meaning {
+    font-size: 1.05rem;
+  }
+  #viewExercise .degrees-grid.tab-symbols-grid {
+    gap: 5px;
+  }
+  #viewExercise .tab-symbols-grid .tab-symbol-btn {
+    min-height: 62px;
+    padding-block: 2px;
+  }
+  #viewExercise .tab-symbols-grid .tab-symbol-btn.is-sign {
+    flex-direction: row;
+    gap: 4px;
+  }
+  #viewExercise .tab-symbol-btn .tab-symbol-picture {
+    width: 100px;
+  }
+  #viewExercise .tab-symbol-btn .tab-symbol-code {
+    font-size: 0.84rem;
+    letter-spacing: 0;
+    white-space: pre-line;
+  }
+  #viewExercise:has(.tab-symbols-grid) #centralStageCard .stage-sub {
+    display: none;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-symbols-grid) #centralStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.4px;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0.3rem;
+    width: 34px;
+    height: 34px;
+    margin-block: auto;
+  }
+  :root #viewExercise:has(.tab-symbols-grid) #centralStageCard :is(.stage-main, .stage-desc) {
+    padding-inline: 0;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-symbols-grid) #centralStageCard :is(.stage-main, .stage-desc) {
+    padding-inline: 2.3rem 0;
+  }
+  /* Mit Stützrädern ist der Sticker ausgeblendet */
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-symbols-grid) #centralStageCard.is-coach-scaffold :is(.stage-main, .stage-desc) {
+    padding-inline: 0;
+  }
+  #viewExercise:has(.tab-symbols-grid:not(.has-stage-hint)) #centralStageCard .stage-main {
+    font-size: 1rem;
+    line-height: 1.15;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  #viewExercise:has(.tab-symbols-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: block;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+@media (orientation: landscape) and (max-width: 640px) and (max-height: 540px) {
+  #viewExercise .tab-symbols-grid .tab-symbol-btn.is-sign:not(.is-stack) {
+    flex-direction: column;
+    gap: 0;
+  }
+  #viewExercise .tab-symbols-grid .tab-symbol-btn .tab-symbol-picture {
+    width: 92px;
+  }
+  #viewExercise .notation-staff-panel.tab-symbols-panel {
+    gap: 0.4rem;
+  }
+  #viewExercise .tab-symbols-panel .tab-symbol-picture {
+    width: 104px;
+  }
+  #viewExercise .tab-symbols-panel .tab-symbol-code {
+    padding-inline: 6px;
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    white-space: pre-line;
+  }
+  #viewExercise:has(.tab-symbols-grid.has-stage-hint) #centralStageCard .stage-main {
+    font-size: 0.76rem;
+    line-height: 1.18;
+  }
+  #viewExercise:has(.tab-symbols-grid.has-stage-hint) #centralStageCard.is-coach-scaffold .stage-main {
+    font-size: 0.72rem;
+    line-height: 1.12;
+  }
+  #viewExercise .tab-symbol-web {
+    font-size: 0.68rem;
+  }
+}

@@ -1,0 +1,230 @@
+// Spielzeichen: Katalog, Antworten ohne zweite Lösung, Texte ohne Verrat, Auswertung, Hinweis, Wiederholung und Einbindung.
+"use strict";
+
+const { checkMarkup } = require("./lib/svg");
+
+module.exports = t => {
+  const { assert, sb, getLex } = t;
+  const mode = "tab-symbols";
+  const catalog = () => getLex("TAB_SYMBOL_CATALOG");
+  const keysOf = level => Array.from(sb.getTabSymbolKeys(level));
+
+  t.suite(mode);
+
+  function setup(ctx, level = 1) {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    sb.stopExerciseTutorial({ keepPlayback: true, refreshExercise: false });
+    const timers = ctx.useFakeTimers();
+    state.currentView = "exercise";
+    sb.applyModeAndLevelFromConfig({ mode, level });
+    state.settings.autoNextAfterCorrect = false;
+    state.currentExercise = null;
+    // Nur die eigenen Teile zeichnen, der Rest der Übungsansicht braucht ein echtes DOM
+    sb.renderUI = () => {
+      const { currentExercise: ex } = state;
+      sb.renderTabSymbolsAnswer({ ex, btnGrid: sb.document.getElementById("degreeButtonsGrid") });
+      sb.resetCentralStage();
+      sb.renderTabSymbolsExercise({ ex });
+    };
+    sb.generateExercise();
+    return { state, timers, ex: state.currentExercise };
+  }
+
+  const text = id => sb.document.getElementById(id).textContent;
+  const html = id => sb.document.getElementById(id).innerHTML;
+  const wrongKeyOf = ex => ex.choices.find(key => key !== ex.targetItem.key && !ex.wrongKeys.includes(key));
+
+  t.test("Katalog: acht Zeichen in Stufe 1, elf in Stufe 2, Bedeutungen und Namen eindeutig", { tier: "fast" }, ctx => {
+    ctx.resetAppState();
+    assert.deepEqual([keysOf(1).length, keysOf(2).length], [8, 11]);
+    const all = Object.values(catalog());
+    for (const field of ["name", "meaning"]) assert.equal(new Set(all.map(symbol => symbol[field]())).size, 19, field);
+    for (const pair of [...getLex("TAB_SYMBOL_CONFLICTS"), ...getLex("TAB_SYMBOL_GROUPS")]) {
+      assert.ok(pair.every(key => catalog()[key]), `unbekanntes Zeichen in ${pair}`);
+    }
+  });
+
+  t.test("Kein Bild enthält nebenbei ein anderes Zeichen des Katalogs", { tier: "fast" }, () => {
+    for (const [key, { beats }] of Object.entries(catalog())) {
+      const notes = beats.flatMap(beat => beat.notes);
+      assert.equal(notes.some(({ f }) => f === 0), key === "open", `${key}: 0`);
+      assert.equal(notes.some(({ f }) => f === "x"), key === "muted", `${key}: x`);
+      assert.equal(beats.some(beat => beat.notes.length > 1), key === "stacked", `${key}: Zahlen übereinander`);
+      assert.equal(notes.some(({ f }) => String(f).startsWith("(")), ["bracket", "trill"].includes(key), `${key}: Klammern`);
+    }
+  });
+
+  t.test("Vier verschiedene Antworten, nie zwei vertretbare, Verwechselbares zuerst", { tier: "fast" }, () => {
+    const never = [["bend", "bendHalf"], ["bend", "bendFull"], ["bend", "release"], ["release", "bendFull"], ["bracket", "letRing"],
+      ["bracket", "harmonic"], ["bracket", "trill"], ["up", "vibrato"], ["trill", "hammer"], ["trill", "pull"]];
+    for (const level of [1, 2]) {
+      for (const target of keysOf(level)) {
+        const places = [0, 0, 0, 0];
+        for (let i = 0; i < 200; i++) {
+          const choices = Array.from(sb.pickTabSymbolChoices(target, level));
+          const label = `${target}: ${choices}`;
+          assert.equal(new Set(choices).size, 4, label);
+          assert.ok(choices.includes(target), label);
+          assert.ok(choices.every(key => catalog()[key].level <= level), label);
+          assert.ok(!never.some(pair => pair.every(key => choices.includes(key))), label);
+          // Gleiche Schreibweise im Internet-Tab wäre nicht zu unterscheiden
+          assert.equal(new Set(choices.map(key => catalog()[key].web.join())).size, 4, label);
+          const isRelated = key => key !== target && getLex("TAB_SYMBOL_GROUPS").some(group => group.includes(target) && group.includes(key));
+          if (target !== "bracket") assert.ok(choices.some(isRelated), label);
+          places[choices.indexOf(target)]++;
+        }
+        assert.ok(places.every(n => n > 20), `${target}: Platz ${places}`);
+      }
+    }
+  });
+
+  t.test("Bild, Beschriftung und Vorlesetext nennen vor der Antwort weder Namen noch Lösung", ctx => {
+    const visible = markup => markup.replace(/<[^>]+>/g, " ") + [...markup.matchAll(/(?:aria-label|title)="([^"]*)"/g)].map(([, label]) => label).join(" ");
+    for (const level of [1, 2]) {
+      const { state } = setup(ctx, level);
+      for (const key of keysOf(level)) {
+        for (const asksSign of [false, true]) {
+          state.currentExercise = sb.buildTabSymbolsExercise(level, key, asksSign);
+          sb.renderUI();
+          const panel = html("barsGrid");
+          const cards = html("degreeButtonsGrid");
+          assert.deepEqual([...checkMarkup(panel, "Tab"), ...checkMarkup(cards, "Karten")], [], key);
+          assert.ok(!/btn-correct|btn-wrong|is-status/.test(cards), key);
+          const { meaning, name, web } = catalog()[key];
+          // „Zahl in Klammern“, „Zahlen übereinander“ und „let ring“ beschreiben sich selbst, sonst ist der Name tabu
+          const seen = visible(asksSign ? cards : panel).toLowerCase();
+          assert.ok(!seen.includes(meaning().toLowerCase()), `${key}: Bedeutung steht beim Zeichen`);
+          if (!["letRing"].includes(key)) assert.ok(!seen.includes(name().toLowerCase()), `${key}: Name steht beim Zeichen`);
+          const stage = [text("stageSubtext"), text("stageMainText"), text("stageFunctionText")].join(" ");
+          assert.ok(![name(), meaning()].some(word => stage.includes(word)), `${key}: Bühne verrät die Lösung`);
+          if (!asksSign) assert.ok(panel.replace(/<\/?span>/g, "").includes(sb.escapeHtml(web.join("\n"))), `${key}: Internet-Form fehlt`);
+          const labels = [...cards.matchAll(/<button[^>]*aria-label="([^"]+)"/g)].map(([, label]) => label);
+          assert.equal(new Set(labels).size, 4, `${key}: gleiche Vorlesetexte`);
+        }
+      }
+    }
+  });
+
+  t.test("Hinweis hilft, ohne Namen oder Bedeutung zu nennen, und zählt nicht als Fehler", ctx => {
+    for (const level of [1, 2]) {
+      const { state } = setup(ctx, level);
+      for (const key of keysOf(level)) {
+        const ex = state.currentExercise = sb.buildTabSymbolsExercise(level, key, false);
+        sb.playSequence();
+        const hint = text("stageMainText");
+        assert.ok(hint.length > 20, key);
+        assert.ok(!hint.includes(catalog()[key].name()) && !hint.includes(catalog()[key].meaning()), `${key}: ${hint}`);
+        assert.equal(state.currentExercise, ex);
+        assert.deepEqual([ex.isSolved, ex.wrongKeys.length, Boolean(ex.reviewMissed)], [false, 0, false]);
+      }
+    }
+  });
+
+  t.test("Falsch: nennt das gewählte Zeichen und lässt weiter raten. Richtig: nennt den Namen, zählt einmal, dann weiter", ctx => {
+    for (const asksSign of [false, true]) {
+      const { state } = setup(ctx, 1);
+      const ex = state.currentExercise = sb.buildTabSymbolsExercise(1, "hammer", asksSign);
+      sb.renderUI();
+      const wrong = wrongKeyOf(ex);
+      sb.handleAnswer(wrong, null);
+      assert.ok(text("stageMainText").includes(catalog()[wrong].name()));
+      assert.ok(html("degreeButtonsGrid").includes(`btn-wrong`) && !html("degreeButtonsGrid").includes("btn-correct"));
+      sb.handleAnswer(wrong, null);
+      assert.equal(ex.wrongKeys.length, 1, "dieselbe falsche Antwort zählt nicht doppelt");
+      // Ein Stopp im Hintergrund löscht die Erklärung nicht
+      sb.stopPlayback();
+      assert.ok(text("stageMainText").includes(catalog()[wrong].name()));
+      sb.handleAnswer("hammer", null);
+      assert.equal(text("stageMainText"), "Hammer-on");
+      assert.ok(text("stageFunctionText").includes("5h7"));
+      assert.ok(html("degreeButtonsGrid").includes("btn-correct"));
+      assert.equal(state.profile.levelStats[`${mode}:1`][0], 1);
+      sb.playSequence();
+      assert.notEqual(state.currentExercise, ex, "„Nächste Frage“ geht weiter");
+    }
+  });
+
+  t.test("Automatisch weiter nur mit der Einstellung, Überspringen löst erst auf und zählt nicht", ctx => {
+    const { state, timers, ex } = setup(ctx, 2);
+    sb.handleAnswer(ex.targetItem.key, null);
+    timers.runAll({ maxMs: 10000 });
+    assert.equal(state.currentExercise, ex);
+    state.settings.autoNextAfterCorrect = true;
+    sb.generateExercise();
+    const second = state.currentExercise;
+    sb.handleAnswer(second.targetItem.key, null);
+    timers.advance(1500);
+    assert.equal(state.currentExercise, second);
+    timers.advance(6000);
+    const third = state.currentExercise;
+    assert.notEqual(third, second);
+    const solved = state.profile.levelStats[`${mode}:2`][0];
+    sb.skipTabSymbols();
+    assert.equal(state.currentExercise, third);
+    assert.equal(text("stageMainText"), third.targetItem.short);
+    assert.equal(state.profile.levelStats[`${mode}:2`][0], solved);
+    sb.skipTabSymbols();
+    assert.notEqual(state.currentExercise, third);
+  });
+
+  t.test("Ein verwechseltes Zeichen kommt bald wieder, keines zweimal hintereinander, beide Richtungen kommen vor", ctx => {
+    const { state, ex } = setup(ctx, 2);
+    sb.handleAnswer(wrongKeyOf(ex), null);
+    sb.handleAnswer(ex.targetItem.key, null);
+    const directions = new Set();
+    let foundAt = 0;
+    let last = ex.reviewKey;
+    for (let i = 1; i <= 40; i++) {
+      sb.generateExercise();
+      const next = state.currentExercise;
+      assert.notEqual(next.reviewKey, last);
+      last = next.reviewKey;
+      directions.add(next.asksSign);
+      if (!foundAt && last === ex.reviewKey) foundAt = i;
+      sb.handleAnswer(next.targetItem.key, null);
+    }
+    assert.ok(foundAt >= 2 && foundAt <= 6, `nach ${foundAt}`);
+    assert.equal(directions.size, 2);
+  });
+
+  t.test("Eingebunden in Mixe, gemerkte Übungen und Hausaufgaben, aber nicht in Startseite, Tagesrunde, Prüfung und Entdecker-Modus", ctx => {
+    const state = ctx.resetAppState();
+    assert.equal(sb.isTabMode(mode), true);
+    assert.equal(sb.isNotationMode(mode), false);
+    assert.equal(sb.startsExerciseSilently(mode), true);
+    assert.equal(sb.doesExerciseModeSupportBpm(mode), false);
+    assert.equal(sb.isListenOnlyUnavailable({ type: mode }), true);
+    assert.ok(getLex("MIX_MODE_CATALOG")[mode]);
+    const { entry } = sb.saveExerciseToProfile({ mode, level: 2 });
+    const homework = sb.parseHomeworkHash(sb.encodeHomeworkHash(sb.buildHomeworkPayloadFromSavedExercise(entry)));
+    assert.deepEqual([homework.mode, homework.level], [mode, 2]);
+    sb.applyModeAndLevelFromConfig({ mode, level: 99 });
+    assert.equal(state.settings.tabSymbolsLevel, 1);
+    assert.equal(getLex("DAILY_ROUND_MODE_LEVELS")[mode], undefined);
+    assert.ok(!JSON.stringify(getLex("EXAM_CATEGORY_LEVELS")).includes(mode));
+    state.settings.explorerMode = true;
+    assert.equal(sb.isModeAllowedInExplorerMix(mode), false);
+  });
+
+  t.test("Alle Sprachen: Namen und Bedeutungen bleiben eindeutig, Internet-Form in Urdu und Arabisch links nach rechts isoliert", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    for (const lang of ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+      state.settings.language = lang;
+      state.profile.language = lang;
+      const items = Object.values(catalog());
+      for (const field of ["name", "meaning"]) assert.equal(new Set(items.map(item => item[field]())).size, items.length, `${lang}: ${field} doppelt`);
+      assert.equal(sb.getTabSymbolWebText("palm"), ["ur", "ar"].includes(lang) ? "\u2066PM---\u2069" : "PM---", lang);
+    }
+  });
+
+  t.test("Anleitung nennt alle 19 Zeichen samt Internet-Form", { tier: "fast" }, ctx => {
+    ctx.resetAppState();
+    const { sections } = sb.getLocalizedCategoryHelpGuide("tablature-symbols");
+    const guide = String(sections).replace(/&#92;/g, "\\");
+    for (const [key, { name, web }] of Object.entries(catalog())) {
+      assert.ok(guide.includes(`<strong>${name()}`), `${key}: Name fehlt`);
+      if (web.length === 1) for (const form of web[0].split(" ").filter(part => /\d|[xdu]$|---/.test(part))) assert.ok(guide.includes(sb.escapeHtml(form)), `${key}: ${form} fehlt`);
+    }
+  });
+};
