@@ -1924,6 +1924,21 @@
   text-overflow: ellipsis;
 }
 
+/* Unter 360 px sind fünf Spalten schmaler als „18:30“: zwei volle Reihen (3 + 2) */
+@media (max-width: 359px) {
+  #settingsBackdrop .reminder-time-presets {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  #settingsBackdrop .reminder-time-presets .k-filter-pill {
+    grid-column: span 2;
+  }
+
+  #settingsBackdrop .reminder-time-presets .k-filter-pill:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
 /* Flaches Querformat: Rhythmus beibehalten, nur etwas enger */
 @media (max-height: 540px) {
   #settingsBackdrop {

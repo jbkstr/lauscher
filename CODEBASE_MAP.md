@@ -29,16 +29,16 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L918–1631` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
 - `L1632–1832` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
 
-## `css/rhythm-home-exams.css` (5992 Zeilen)
+## `css/rhythm-home-exams.css` (6007 Zeilen)
 
 - `L2–1346` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
-- `L1347–3181` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
-- `L3182–3938` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
-- `L3939–4168` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
-- `L4169–4273` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
-- `L4274–5273` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
-- `L5274–5440` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
-- `L5441–5992` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
+- `L1347–3196` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
+- `L3197–3953` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
+- `L3954–4183` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
+- `L4184–4288` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
+- `L4289–5288` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
+- `L5289–5455` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
+- `L5456–6007` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
 ## `css/tools-exercise-layout.css` (6026 Zeilen)
 
