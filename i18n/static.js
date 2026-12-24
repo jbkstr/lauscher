@@ -2728,6 +2728,18 @@ registerColocatedStatic({
     tr: "↗ Tek Tek Çal",
     ar: "↗ نبر متتابع"
   },
+  "fb.asTabBtn": {
+    de: "Als Tab",
+    en: "As Tab",
+    fr: "En tablature",
+    es: "En tablatura",
+    it: "In tablatura",
+    pl: "Tabulatura",
+    uk: "Табулатура",
+    ur: "بطور ٹیب",
+    tr: "Tab olarak",
+    ar: "تابلاتشر"
+  },
   "fb.prevPosAria": {
     de: "Vorherige Lage",
     en: "Previous position",
@@ -2897,16 +2909,16 @@ registerColocatedStatic({
     ar: "فكّ شيفرة أي قبضة"
   },
   "fb.reverseCardSub": {
-    de: "Tippe Bünde auf dem Griffbrett an – links am Sattel wechselst du zwischen Leersaite (◯) und gedämpft (✕).",
-    en: "Tap frets on the neck — at the nut on the left, toggle open (◯) or muted (✕) strings.",
-    fr: "Touche les cases sur le manche — à gauche au sillet, alterne entre corde à vide (◯) et étouffée (✕).",
-    es: "Toca los trastes del mástil; a la izquierda, en la cejuela, alterna entre cuerda al aire (◯) y apagada (✕).",
-    it: "Tocca i tasti sulla tastiera: a sinistra sul capotasto alterni tra corda a vuoto (◯) e stoppata (✕).",
-    pl: "Dotknij progów na gryfie — po lewej na siodełku przełączaj pustą strunę (◯) i tłumienie (✕).",
-    uk: "Торкайся ладів на грифі — ліворуч біля поріжка перемикай відкриту струну (◯) і заглушену (✕).",
-    ur: "فریٹ بورڈ پر فریٹس کو ٹیپ کریں — بائیں جانب نٹ پر کھلے تار (◯) اور بند تار (✕) بدلیں۔",
-    tr: "Klavyedeki perdelere dokun — soldaki üst eşikte boş (◯) veya susturulmuş (✕) telleri değiştir.",
-    ar: "اضغط على الدساتين في الرقبة — وعند الأنف يسارًا بدّل بين الوتر المطلق (◯) والمكتوم (✕)."
+    de: "Tippe Bünde auf dem Griffbrett an – links am Sattel wechselst du zwischen Leersaite (◯) und gedämpft (✕).",
+    en: "Tap frets on the neck — at the nut on the left, toggle open (◯) or muted (✕) strings.",
+    fr: "Touche les cases sur le manche — à gauche au sillet, alterne entre corde à vide (◯) et étouffée (✕).",
+    es: "Toca los trastes del mástil; a la izquierda, en la cejuela, alterna entre cuerda al aire (◯) y apagada (✕).",
+    it: "Tocca i tasti sulla tastiera: a sinistra sul capotasto alterni tra corda a vuoto (◯) e stoppata (✕).",
+    pl: "Dotknij progów na gryfie — po lewej na siodełku przełączaj pustą strunę (◯) i tłumienie (✕).",
+    uk: "Торкайся ладів на грифі — ліворуч біля поріжка перемикай відкриту струну (◯) і заглушену (✕).",
+    ur: "فریٹ بورڈ پر فریٹس کو ٹیپ کریں — بائیں جانب نٹ پر کھلے تار (◯) اور بند تار (✕) بدلیں۔",
+    tr: "Klavyedeki perdelere dokun — soldaki üst eşikte boş (◯) veya susturulmuş (✕) telleri değiştir.",
+    ar: "اضغط على الدساتين في الرقبة — وعند الأنف يسارًا بدّل بين الوتر المطلق (◯) والمكتوم (✕)."
   },
   "fb.legendRoot": {
     de: "Grundton (1)",

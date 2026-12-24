@@ -249,6 +249,10 @@ const SUITES = {
       "js/metronome.js", "js/capo.js", "js/nashville.js", "js/tempo-display.js", "js/rhythm-wheel.js"
     ]
   },
+  "tablature": {
+    title: "Tabulatur (Tab-Bild, Vorlesetext, Tab im Griffbrett)",
+    files: ["js/tablature.js", "css/tablature.css", "js/fretboard.js"]
+  },
   "warmup": {
     title: "Einsingen",
     files: ["js/warmup.js"]
