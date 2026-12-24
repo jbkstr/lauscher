@@ -50,7 +50,7 @@ const NOTATION_BLACK_LABELS_INTL = {
   10: "A♯\nB♭"
 };
 
-function renderNotationKeyboard(wrap, ex) {
+function renderNotationKeyboard(wrap, ex, onKey = handleNotationKeyClick) {
   wrap.classList.add("is-notation");
   const firstWhite = 60; // C4
   const lastWhite = 71;  // H4 / B4 – genau eine chromatische Oktave ohne ausgegraute Rahmentasten
@@ -98,7 +98,7 @@ function renderNotationKeyboard(wrap, ex) {
     box.className = "solfege-key-box notation-key-box-white";
     box.textContent = wk.noteLabel;
     keyBtn.appendChild(box);
-    keyBtn.addEventListener("click", (e) => handleNotationKeyClick(wk, keyBtn, { inputEvent: e }));
+    keyBtn.addEventListener("click", (e) => onKey(wk, keyBtn, { inputEvent: e }));
 
     whiteKeyEls.push(keyBtn);
     kb.appendChild(keyBtn);
@@ -120,7 +120,7 @@ function renderNotationKeyboard(wrap, ex) {
       box.textContent = bk.noteLabel;
       blackEl.appendChild(box);
     }
-    blackEl.addEventListener("click", (e) => handleNotationKeyClick(bk, blackEl, { inputEvent: e }));
+    blackEl.addEventListener("click", (e) => onKey(bk, blackEl, { inputEvent: e }));
     blackKeyEls.push(blackEl);
     kb.appendChild(blackEl);
   });
@@ -1340,7 +1340,7 @@ function renderUI() {
 
   const isSolfege = ex.type === "solfege";
   const isMelody = ex.type === "melody";
-  const isNotation = isNotationMode(ex.type) || isPhraseListeningMode(ex.type);
+  const isNotation = isNotationMode(ex.type) || isTabMode(ex.type) || isPhraseListeningMode(ex.type);
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
   const isNotationRhythmEntry = isNotationRhythmEntryMode(ex.type);
   const isNotationMelodyDictation = isNotationMelodyDictationMode(ex.type);
@@ -1646,7 +1646,7 @@ function renderUI() {
     const skipHint = isNotation && !state.exam?.active
       ? (isNotationRhythmEntry || isNotationMelodyDictation
           ? tr("Aktuelles Diktat überspringen", "Skip current dictation")
-          : isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type) || ex.isIntervalReading
+          : isNotationSymbols || isNotationTheoryMode(ex.type) || isTabMode(ex.type) || isPhraseListeningMode(ex.type) || ex.isIntervalReading
           ? tr("Aktuelle Frage überspringen", "Skip current question")
           : (ex?.isChordReading
               ? tr("Aktuellen Akkord überspringen", "Skip current chord")
@@ -2337,7 +2337,7 @@ const EXERCISE_BTN_GRID_MODE_CLASSES = Object.freeze([
   "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-cadence-endings", "grid-notation-symbols",
   "grid-theory", "grid-chord-combo", "has-interval-help", "is-svg-choices", "is-flow-choices",
   "voice-listening-grid", "cadence-dict-grid", "melody-dict-grid", "tv-dict-grid", "dictation-grid",
-  "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid"
+  "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid", "tab-string-grid"
 ]);
 
 // focusable: Der Antwortbereich selbst kann den Fokus halten (nur Modi, deren Tasten an ihm hängen)

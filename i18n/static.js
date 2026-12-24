@@ -3016,6 +3016,18 @@ registerColocatedStatic({
     tr: "Klavye Pozisyonu (CAGED Kutuları)",
     ar: "وضعية الرقبة (مربعات CAGED)"
   },
+  "fb.jumpTablature": {
+    de: "Tabulatur →",
+    en: "Tablature →",
+    fr: "Tablature →",
+    es: "Tablatura →",
+    it: "Tablatura →",
+    pl: "Tabulatura →",
+    uk: "Табулатура →",
+    ur: "ٹیبلیچر →",
+    tr: "Tablatür →",
+    ar: "التابلاتشر →"
+  },
   "fb.jumpModes": {
     de: "Tonleitern & Modi →",
     en: "Scales & Modes →",

@@ -23,6 +23,7 @@ paths:
   - "js/soundstage.js"
   - "js/intonation.js"
   - "js/notation-melody-entry.js"
+  - "js/tab-read.js"
 ---
 
 # Übungsmodi, Generatoren & Übe-Funktionen
@@ -95,5 +96,6 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - **Intonation** (js/intonation.js, `intonation`, Kategorie Intervalle): Zielton über Bordun (Grundton + reine Quinte + Oktave) bzw. ab Stufe 5 über reinem Dur-/Moll-Akkord – zu tief / sauber / zu hoch (`INTONATION_LEVELS`, 5 Stufen, 35 → 5 Cent, `state.settings.intonationDifficulty`). „Sauber“ = rein gestimmt zum Bezug (`INTONATION_JUST_RATIOS`). Vergleich nach Fehlern `playIntonationComparison`, Bezug allein `playIntonationReference`.
 - **Puls und Echo** (js/aural.js, `aural-pulse`): Das Tippfeld `[data-aural-pad]` nimmt nur Schläge an und startet nie etwas. Abspielen, Stopp und Weiter liegen allein in `#exerciseDockBar` (`#skipBtn.is-next-ready` nach der Lösung). Nach dem letzten Takt sperrt `tapLockUntil` einen Schlag lang Taktart-Auswahl und Leertaste.
 - **Rhythmus nachklopfen** (js/playback.js, `rhythm-tap`, `#rhythmTapPadBtn`): gleiche Trennung wie bei „Puls und Echo“, auch in Prüfungen. `isRhythmTapStartLocked()` sperrt die Leertaste nach der Runde. Neue Tippfelder nie als Start- oder Weiter-Knopf nutzen.
+- **Tabs lesen** (js/tab-read.js, `tab-read`, Zeile „Tabulatur“ unter „Notation“): Jede Zahl ist eine eigene Aufgabe, `ex.tabQueue` wandert von Aufgabe zu Aufgabe. Stufe 1 fragt die Saite (Tasten), ab Stufe 2 den Ton (`ex.isTabKeyboard`, Klaviatur). Wiederholt wird je Saite (`tab-read:string`) bzw. je Griffstelle (`tab-read`). Tab-Übungen zählen nicht zu `isNotationMode()`, dafür gibt es `isTabMode()`; ohne Vorspielen starten beide (`startsExerciseSilently()`). Zusatzangebot: bewusst ohne Startseiten-Vorschlag, Tagesrunde, Prüfung und Entdecker-Modus.
 - **MIDI-Spielübungen:** siehe [native-apps.md](native-apps.md).
 - **Tutorials** (js/tutorial.js + deklarative Rezepte in js/tutorial-recipes.js): interaktive Vormach-Tutorials pro Übungsmechanik (`#exerciseTutorialBackdrop`, `openExerciseTutorialIntro`). Ein offenes Tutorial (`inset: -4px`) erhöht `scrollHeight` um 4 px – vor Layout-Messungen schließen. Gesehene Gruppen stehen in `profile.seenTutorials` (Grenze `SEEN_TUTORIALS_MAX`, muss über der Zahl der Gruppen liegen).

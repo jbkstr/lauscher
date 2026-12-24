@@ -457,6 +457,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: null
   }),
+  "tab-read": Object.freeze({
+    label: "Tabulatur • Tabs lesen", category: "notation", kind: "mix",
+    levelSettingKey: "tabReadLevel", practiceNodeLevelKey: "tabReadLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   // Unterübungen „… treffen“ (Mikrofon, js/sing-match.js – nicht in MIX_MODE_CATALOG)
   "sing-interval": Object.freeze({
     label: "Intervalle treffen", category: "interval", kind: "sing",
@@ -540,6 +546,20 @@ function isNotationEntryMode(mode) {
 const NOTATION_INTERVAL_MODES = Object.freeze(
   Object.keys(EXERCISE_MODE_REGISTRY).filter(mode => mode.startsWith("notation-interval-"))
 );
+
+/** Tab-Übungen stehen unter „Notation“, haben aber weder Schlüssel noch Vorzeichen (isNotationMode nimmt sie aus). */
+const TAB_MODES = Object.freeze(
+  Object.keys(EXERCISE_MODE_REGISTRY).filter(mode => mode.startsWith("tab-"))
+);
+
+function isTabMode(mode) {
+  return TAB_MODES.includes(mode);
+}
+
+/** Leseübungen beginnen ohne Klang, der Ton kommt auf Wunsch oder nach der Antwort. */
+function startsExerciseSilently(mode) {
+  return isNotationMode(mode) || mode === "tab-read";
+}
 
 function getExerciseModeSpec(mode) {
   return Object.prototype.hasOwnProperty.call(EXERCISE_MODE_REGISTRY, String(mode || ""))
@@ -2229,7 +2249,8 @@ function sanitizeDroneMix(raw) {
 // 17 = drei Hörübungen und Stimmen nachsingen.
 // 18 = Titel „Klang-Meister“ gibt es für sichere Stufen statt für 1.000 Aufgaben (achievements.keptTitles).
 // 19 = Schalter „Als Tab“ im Griffbrett (fretboardTab).
-const PROFILE_SCHEMA_VERSION = 19;
+// 20 = eigene Stufe für „Tabs lesen“.
+const PROFILE_SCHEMA_VERSION = 20;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2397,6 +2418,12 @@ function migrateUserProfileSchema(raw, options = {}) {
   }
   if (version < 19) {
     version = 19;
+  }
+  if (version < 20) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabReadLevel: 1, ...out.practice };
+    }
+    version = 20;
   }
   out.schemaVersion = version;
   return out;

@@ -5,6 +5,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- New exercise "Reading tabs": see a number on a tab and name the string, or from level 2 the note on the keyboard. Four levels lead from lines and strings to frets 5 to 12, and mistakes come back a few numbers later. You find it under "Notation" in the new "Tablature" row, along with a short guide. It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
+- The fretboard and the Knowledge module "Tablature" now link straight to the new exercise.
 - The fretboard can now show the current chord or scale as guitar tablature. Turn on "As Tab" below the neck: chords appear first together and then note by note, scales as an ascending run, and a marker follows along during playback. The switch is off by default and your choice is remembered.
 - New Knowledge module "Tablature" under "Rhythm & Notes": seven short cards explain lines, numbers, rhythm, playing signs, tunings, capo and bass tabs. Five of them have audio examples with a marker that follows the sound. "Notation & Clefs" and "Plucked Strings & Guitars" link to it.
 
@@ -15,6 +17,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The learning paths overview now has the usual space between the introduction and the first path.
 
 **Fixed**
+- Polish and Ukrainian now use the right word form after numbers of semitones, frets and notes, such as "3 półtony" instead of "3 półtonów". This affects the interval help, the comparison after a wrong answer, MIDI exercises, Free Play, the tuner and the interval reference.
 - Practice reminders no longer praise an exam you did not pass, no longer mention a weekly goal that can't be reached any more, and stay quiet on days when you only warmed up your voice, listened to the daily pieces or practised without a level.
 - Tapping a practice reminder during a daily round or practice mix no longer ends it.
 - Open guitar chords and the "open" hint for half cadences were labelled "pending" or "waiting" in French, Spanish, Italian, Ukrainian and Urdu. They now use the musical word for "open".

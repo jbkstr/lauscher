@@ -1,0 +1,264 @@
+// Lauscher • Wissen – guides/11-tablature
+"use strict";
+
+registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
+  tagClass: "tag-sage",
+  tag: text({
+    "de": "Anleitung • Tabulatur",
+    "en": "How It Works • Tablature",
+    "fr": "Mode d’emploi • Tablature",
+    "es": "Instrucciones • Tablatura",
+    "it": "Istruzioni • Tablatura",
+    "pl": "Instrukcja • Tabulatura",
+    "tr": "Rehber • Tablatür",
+    "uk": "Як це працює • Табулатура",
+    "ur": "طریقہ کار • ٹیبلیچر",
+    "ar": "كيف يعمل • التابلاتشر"
+  }),
+  title: text({
+    "de": "So funktioniert „Tabs lesen“",
+    "en": "How “Reading tabs” works",
+    "fr": "Comment fonctionne « Lire des tablatures »",
+    "es": "Cómo funciona «Leer tablaturas»",
+    "it": "Come funziona «Leggere le tablature»",
+    "pl": "Jak działa „Czytanie tabulatury”",
+    "tr": "“Tab okuma” nasıl işler?",
+    "uk": "Як працює «Читання табулатури»",
+    "ur": "«ٹیب پڑھنا» کیسے کام کرتا ہے",
+    "ar": "كيف يعمل تمرين «قراءة التابلاتشر»"
+  }),
+  lead: text({
+    "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
+    "en": "A tab shows you where to play. Here you learn to name the string and the note.",
+    "fr": "Une tablature te montre où poser les doigts. Ici, tu apprends à nommer la corde et la note.",
+    "es": "Una tablatura te muestra dónde poner los dedos. Aquí aprendes a nombrar la cuerda y la nota.",
+    "it": "Una tablatura ti mostra dove mettere le dita. Qui impari a dire il nome della corda e della nota.",
+    "pl": "Tabulatura pokazuje, gdzie położyć palce. Tutaj uczysz się nazywać strunę i dźwięk.",
+    "tr": "Tab, parmaklarını nereye koyacağını gösterir. Burada teli ve notayı söylemeyi öğrenirsin.",
+    "uk": "Табулатура показує, де притискати струни. Тут ти вчишся називати струну й ноту.",
+    "ur": "ٹیب دکھاتا ہے کہ انگلیاں کہاں رکھنی ہیں۔ یہاں آپ تار اور سُر کا نام بتانا سیکھتے ہیں۔",
+    "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة."
+  }),
+  sections: html({
+    de: `
+      <h3>So läuft eine Runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Erste Zahl ansehen:</strong> Gefragt ist immer die erste, kräftige Zahl. Die blassen Zahlen dahinter kommen als Nächstes.</li>
+        <li><strong>2. Antworten:</strong> In Stufe 1 tippst du auf die Saite, ab Stufe 2 auf den Ton in der Klaviatur. Die Oktave spielt keine Rolle.</li>
+        <li><strong>3. Hören:</strong> Nach der richtigen Antwort klingt der Ton und die Reihe rückt nach. Mit <strong>Ton anhören</strong> hörst du ihn schon vorher.</li>
+        <li><strong>4. Fehler:</strong> Die Bühne zeigt dir, wie du zur Lösung zählst. Dieselbe Stelle kommt später noch einmal.</li>
+      </ul>
+
+      <h3>Die vier Stufen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Stufe 1, Linie und Saite:</strong> Oben liegt die hohe e-Saite, unten die tiefe E-Saite. Saite 1 ist die höchste.</li>
+        <li><strong>Stufe 2, Töne bis zum 3. Bund:</strong> Zähle von der leeren Saite aufwärts, jeder Bund ist ein Halbton.</li>
+        <li><strong>Stufe 3, erste Lage mit ♯ und ♭:</strong> Jetzt kommen alle Töne bis zum 4. Bund dazu.</li>
+        <li><strong>Stufe 4, Bünde 5 bis 12:</strong> Der 5. Bund klingt wie die nächsthöhere leere Saite, auf der G-Saite schon der 4. Bund. Im 12. Bund beginnt der Name der Saite von vorn.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ohne Ton üben</h4>
+        <p>Mit <strong>Notenton: An/Aus</strong> über den Antworten schaltest du den Ton nach der Antwort aus. <strong>Nur Hören</strong> spielt die Zahlen nacheinander vor und nennt dir die Lösung.</p>
+      </div>
+    `,
+    en: `
+      <h3>How a round works</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Look at the first number:</strong> The question is always about the first, bold number. The pale numbers after it come next.</li>
+        <li><strong>2. Answer:</strong> At level 1 you tap the string, from level 2 the note on the keyboard. The octave does not matter.</li>
+        <li><strong>3. Listen:</strong> After a correct answer the note sounds and the row moves on. Tap <strong>Hear Note</strong> to hear it beforehand.</li>
+        <li><strong>4. Mistakes:</strong> The stage shows you how to count to the answer. The same spot comes back later.</li>
+      </ul>
+
+      <h3>The four levels</h3>
+      <ul class="article-steps-list">
+        <li><strong>Level 1, lines and strings:</strong> The high e string is at the top, the low E string at the bottom. String 1 is the highest.</li>
+        <li><strong>Level 2, notes up to fret 3:</strong> Count up from the open string, each fret is a semitone.</li>
+        <li><strong>Level 3, first position with ♯ and ♭:</strong> Now all notes up to fret 4 are included.</li>
+        <li><strong>Level 4, frets 5 to 12:</strong> Fret 5 sounds like the next higher open string, on the G string it is fret 4. At fret 12 the string’s own name comes round again.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Practising without sound</h4>
+        <p>Use <strong>Note Audio: On/Off</strong> above the answers to mute the note after each answer. <strong>Listen Only</strong> plays the numbers one after another and tells you the answer.</p>
+      </div>
+    `,
+    fr: `
+      <h3>Déroulement d’une série</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Regarde le premier chiffre :</strong> La question porte toujours sur le premier chiffre, celui qui ressort. Les chiffres pâles viennent ensuite.</li>
+        <li><strong>2. Réponds :</strong> Au niveau 1, tu touches la corde, à partir du niveau 2 la note sur le clavier. L’octave ne compte pas.</li>
+        <li><strong>3. Écoute :</strong> Après la bonne réponse, la note sonne et la suite avance. Avec <strong>Écouter la note</strong>, tu l’entends avant de répondre.</li>
+        <li><strong>4. Erreurs :</strong> La scène te montre comment compter jusqu’à la réponse. Le même endroit revient plus tard.</li>
+      </ul>
+
+      <h3>Les quatre niveaux</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, lignes et cordes :</strong> La corde e aiguë est en haut, la corde E grave en bas. La corde 1 est la plus aiguë.</li>
+        <li><strong>Niveau 2, notes jusqu’à la case 3 :</strong> Compte en montant depuis la corde à vide, chaque case est un demi-ton.</li>
+        <li><strong>Niveau 3, première position avec ♯ et ♭ :</strong> Toutes les notes jusqu’à la case 4 s’ajoutent.</li>
+        <li><strong>Niveau 4, cases 5 à 12 :</strong> La case 5 sonne comme la corde à vide suivante, plus aiguë. Sur la corde G, c’est déjà la case 4. À la case 12, on retrouve le nom de la corde.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>S’entraîner sans le son</h4>
+        <p>Avec <strong>Son note : Oui/Non</strong> au-dessus des réponses, tu coupes la note qui suit la réponse. <strong>Écoute seule</strong> joue les chiffres l’un après l’autre et te donne la réponse.</p>
+      </div>
+    `,
+    es: `
+      <h3>Cómo es una ronda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Mira el primer número:</strong> Siempre se pregunta por el primer número, el que más resalta. Los números claros vienen después.</li>
+        <li><strong>2. Responde:</strong> En el nivel 1 tocas la cuerda; desde el nivel 2, la nota en el teclado. La octava no importa.</li>
+        <li><strong>3. Escucha:</strong> Tras la respuesta correcta suena la nota y la fila avanza. Con <strong>Escuchar la nota</strong> la oyes antes de responder.</li>
+        <li><strong>4. Errores:</strong> El escenario te muestra cómo contar hasta la respuesta. El mismo punto vuelve más tarde.</li>
+      </ul>
+
+      <h3>Los cuatro niveles</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivel 1, líneas y cuerdas:</strong> La cuerda e aguda está arriba y la cuerda E grave, abajo. La cuerda 1 es la más aguda.</li>
+        <li><strong>Nivel 2, notas hasta el traste 3:</strong> Cuenta hacia arriba desde la cuerda al aire; cada traste es un semitono.</li>
+        <li><strong>Nivel 3, primera posición con ♯ y ♭:</strong> Ahora se suman todas las notas hasta el traste 4.</li>
+        <li><strong>Nivel 4, trastes 5 a 12:</strong> El traste 5 suena como la siguiente cuerda más aguda al aire. En la cuerda G es ya el traste 4. En el traste 12 vuelve a aparecer el nombre de la cuerda.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Practicar sin sonido</h4>
+        <p>Con <strong>Sonido de nota: sí/no</strong>, encima de las respuestas, desactivas la nota que suena tras responder. <strong>Solo escuchar</strong> toca los números uno tras otro y te dice la respuesta.</p>
+      </div>
+    `,
+    it: `
+      <h3>Come si svolge un turno</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Guarda il primo numero:</strong> La domanda riguarda sempre il primo numero, quello più marcato. I numeri chiari vengono dopo.</li>
+        <li><strong>2. Rispondi:</strong> Al livello 1 tocchi la corda, dal livello 2 la nota sulla tastiera. L’ottava non conta.</li>
+        <li><strong>3. Ascolta:</strong> Dopo la risposta giusta senti la nota e la fila avanza. Con <strong>Ascolta la nota</strong> la senti già prima.</li>
+        <li><strong>4. Errori:</strong> Il palco ti mostra come contare fino alla soluzione. Lo stesso punto ritorna più avanti.</li>
+      </ul>
+
+      <h3>I quattro livelli</h3>
+      <ul class="article-steps-list">
+        <li><strong>Livello 1, linee e corde:</strong> In alto c’è la corda e acuta, in basso la corda E grave. La corda 1 è la più acuta.</li>
+        <li><strong>Livello 2, note fino al tasto 3:</strong> Conta a salire dalla corda a vuoto: ogni tasto è un semitono.</li>
+        <li><strong>Livello 3, prima posizione con ♯ e ♭:</strong> Ora si aggiungono tutte le note fino al tasto 4.</li>
+        <li><strong>Livello 4, tasti da 5 a 12:</strong> Il tasto 5 suona come la corda a vuoto successiva, più acuta. Sulla corda G è già il tasto 4. Al tasto 12 ritorna il nome della corda.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Esercitarsi senza suono</h4>
+        <p>Con <strong>Suono nota: Sì/No</strong>, sopra le risposte, disattivi la nota dopo la risposta. <strong>Solo ascolto</strong> suona i numeri uno dopo l’altro e ti dice la soluzione.</p>
+      </div>
+    `,
+    pl: `
+      <h3>Jak przebiega runda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Spójrz na pierwszą liczbę:</strong> Pytanie dotyczy zawsze pierwszej, wyraźnej liczby. Blade liczby za nią przyjdą później.</li>
+        <li><strong>2. Odpowiedz:</strong> Na poziomie 1 stukasz strunę, od poziomu 2 dźwięk na klawiaturze. Oktawa nie ma znaczenia.</li>
+        <li><strong>3. Posłuchaj:</strong> Po dobrej odpowiedzi słychać dźwięk, a szereg się przesuwa. Przycisk <strong>Posłuchaj nuty</strong> zagra go już wcześniej.</li>
+        <li><strong>4. Błędy:</strong> Scena pokazuje, jak doliczyć się do odpowiedzi. To samo miejsce wróci później.</li>
+      </ul>
+
+      <h3>Cztery poziomy</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poziom 1, linie i struny:</strong> Na górze jest wysoka struna e, na dole niska struna E. Struna 1 jest najwyższa.</li>
+        <li><strong>Poziom 2, dźwięki do 3. progu:</strong> Licz w górę od pustej struny, każdy próg to półton.</li>
+        <li><strong>Poziom 3, pierwsza pozycja z ♯ i ♭:</strong> Dochodzą wszystkie dźwięki do 4. progu.</li>
+        <li><strong>Poziom 4, progi od 5 do 12:</strong> 5. próg brzmi jak następna, wyższa pusta struna, a na strunie G już 4. próg. Na 12. progu wraca nazwa struny.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ćwiczenie bez dźwięku</h4>
+        <p>Przyciskiem <strong>Dźwięk nuty: Wł./Wył.</strong> nad odpowiedziami wyłączysz dźwięk po odpowiedzi. <strong>Tylko słuchaj</strong> gra liczby po kolei i podaje rozwiązanie.</p>
+      </div>
+    `,
+    tr: `
+      <h3>Bir tur nasıl ilerler?</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. İlk sayıya bak:</strong> Soru her zaman ilk, belirgin sayıyla ilgilidir. Arkasındaki soluk sayılar sonra gelir.</li>
+        <li><strong>2. Cevapla:</strong> 1. seviyede tele, 2. seviyeden itibaren klavyedeki notaya dokunursun. Oktav önemli değildir.</li>
+        <li><strong>3. Dinle:</strong> Doğru cevaptan sonra nota çalar ve sıra ilerler. <strong>Sesi dinle</strong> ile notayı önceden duyabilirsin.</li>
+        <li><strong>4. Hatalar:</strong> Sahne, cevaba nasıl sayacağını gösterir. Aynı yer daha sonra yeniden gelir.</li>
+      </ul>
+
+      <h3>Dört seviye</h3>
+      <ul class="article-steps-list">
+        <li><strong>Seviye 1, çizgiler ve teller:</strong> Üstte tiz e teli, altta pes E teli vardır. 1. tel en tizidir.</li>
+        <li><strong>Seviye 2, 3. perdeye kadar notalar:</strong> Boş telden yukarı say, her perde bir yarım tondur.</li>
+        <li><strong>Seviye 3, ♯ ve ♭ ile birinci pozisyon:</strong> Artık 4. perdeye kadar tüm notalar eklenir.</li>
+        <li><strong>Seviye 4, 5–12. perdeler:</strong> 5. perde bir sonraki daha tiz boş tel gibi tınlar, G telinde ise 4. perde. 12. perdede telin adı yeniden gelir.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Sessiz çalışmak</h4>
+        <p>Cevapların üstündeki <strong>Nota sesi: Açık/Kapalı</strong> ile cevaptan sonraki sesi kapatırsın. <strong>Sadece Dinle</strong> sayıları sırayla çalar ve cevabı söyler.</p>
+      </div>
+    `,
+    uk: `
+      <h3>Як проходить раунд</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Поглянь на першу цифру:</strong> Питання завжди про першу, чітку цифру. Бліді цифри за нею йдуть далі.</li>
+        <li><strong>2. Відповідай:</strong> На рівні 1 ти натискаєш струну, з рівня 2 — ноту на клавіатурі. Октава не має значення.</li>
+        <li><strong>3. Слухай:</strong> Після правильної відповіді звучить нота, і ряд зсувається. Кнопка <strong>Послухати ноту</strong> зіграє її заздалегідь.</li>
+        <li><strong>4. Помилки:</strong> Сцена показує, як дорахувати до відповіді. Те саме місце повернеться пізніше.</li>
+      </ul>
+
+      <h3>Чотири рівні</h3>
+      <ul class="article-steps-list">
+        <li><strong>Рівень 1, лінії та струни:</strong> Угорі висока струна e, унизу низька струна E. Струна 1 — найвища.</li>
+        <li><strong>Рівень 2, ноти до 3-го ладу:</strong> Рахуй угору від відкритої струни, кожен лад — це півтон.</li>
+        <li><strong>Рівень 3, перша позиція з ♯ і ♭:</strong> Тепер додаються всі ноти до 4-го ладу.</li>
+        <li><strong>Рівень 4, лади з 5 по 12:</strong> 5-й лад звучить як наступна, вища відкрита струна, а на струні G — уже 4-й лад. На 12-му ладу назва струни повторюється.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Вправлятися без звуку</h4>
+        <p>Кнопкою <strong>Звук ноти: Так/Ні</strong> над відповідями ти вимикаєш ноту після відповіді. <strong>Лише слухати</strong> грає цифри одну за одною й називає відповідь.</p>
+      </div>
+    `,
+    ur: `
+      <h3>ایک راؤنڈ کیسے چلتا ہے</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. پہلا عدد دیکھیں:</strong> سوال ہمیشہ پہلے، نمایاں عدد کا ہوتا ہے۔ اس کے بعد والے ہلکے اعداد آگے آئیں گے۔</li>
+        <li><strong>2. جواب دیں:</strong> درجہ 1 میں تار پر ٹیپ کریں، درجہ 2 سے کی بورڈ پر سُر پر۔ اوکٹیو سے فرق نہیں پڑتا۔</li>
+        <li><strong>3. سنیں:</strong> درست جواب کے بعد سُر بجتا ہے اور قطار آگے بڑھتی ہے۔ <strong>نوٹ سنیں</strong> سے آپ اسے پہلے ہی سن سکتے ہیں۔</li>
+        <li><strong>4. غلطیاں:</strong> اسٹیج دکھاتا ہے کہ جواب تک کیسے گننا ہے۔ وہی جگہ بعد میں پھر آتی ہے۔</li>
+      </ul>
+
+      <h3>چار درجے</h3>
+      <ul class="article-steps-list">
+        <li><strong>درجہ 1، لکیریں اور تار:</strong> سب سے اوپر اونچا e تار ہے، سب سے نیچے نیچا E تار۔ تار 1 سب سے اونچا ہے۔</li>
+        <li><strong>درجہ 2، فریٹ 3 تک کے سُر:</strong> کھلے تار سے اوپر کی طرف گنیں، ہر فریٹ ایک سیمی ٹون ہے۔</li>
+        <li><strong>درجہ 3، پہلی پوزیشن، ♯ اور ♭ کے ساتھ:</strong> اب فریٹ 4 تک کے تمام سُر شامل ہو جاتے ہیں۔</li>
+        <li><strong>درجہ 4، فریٹ 5 تا 12:</strong> فریٹ 5 اگلے، زیادہ اونچے کھلے تار جیسا بجتا ہے، G تار پر یہ فریٹ 4 ہی ہے۔ فریٹ 12 پر تار کا اپنا نام پھر آ جاتا ہے۔</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>آواز کے بغیر مشق</h4>
+        <p>جوابات کے اوپر <strong>نوٹ آواز: آن/آف</strong> سے آپ جواب کے بعد کا سُر بند کر سکتے ہیں۔ <strong>صرف سنیں</strong> اعداد کو باری باری بجاتا ہے اور جواب بتاتا ہے۔</p>
+      </div>
+    `,
+    ar: `
+      <h3>كيف تسير الجولة</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. انظر إلى الرقم الأول:</strong> السؤال دائمًا عن الرقم الأول البارز. أما الأرقام الباهتة بعده فتأتي لاحقًا.</li>
+        <li><strong>2. أجب:</strong> في المستوى 1 تنقر على الوتر، وابتداءً من المستوى 2 على النغمة في لوحة المفاتيح. لا أهمية للأوكتاف.</li>
+        <li><strong>3. استمع:</strong> بعد الإجابة الصحيحة ترنّ النغمة ويتقدّم الصف. وبزر <strong>سماع النغمة</strong> تسمعها قبل أن تجيب.</li>
+        <li><strong>4. الأخطاء:</strong> تريك المنصة كيف تصل بالعدّ إلى الحل. ويعود الموضع نفسه لاحقًا.</li>
+      </ul>
+
+      <h3>المستويات الأربعة</h3>
+      <ul class="article-steps-list">
+        <li><strong>المستوى 1، الخطوط والأوتار:</strong> في الأعلى وتر e الحاد، وفي الأسفل وتر E الغليظ. الوتر 1 هو الأكثر حدّة.</li>
+        <li><strong>المستوى 2، النغمات حتى الحاجز 3:</strong> عُدّ صعودًا من الوتر المفتوح، فكل حاجز نصف نغمة.</li>
+        <li><strong>المستوى 3، الوضعية الأولى مع ♯ و♭:</strong> تنضم الآن كل النغمات حتى الحاجز 4.</li>
+        <li><strong>المستوى 4، الحواجز من 5 إلى 12:</strong> الحاجز 5 يعطي صوت الوتر المفتوح التالي الأكثر حدّة، وعلى وتر G يكون ذلك عند الحاجز 4. عند الحاجز 12 يعود اسم الوتر من جديد.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>التمرّن بلا صوت</h4>
+        <p>بزر <strong>صوت النغمة: تشغيل/إيقاف</strong> فوق الإجابات توقف النغمة التي تلي الإجابة. أما <strong>الاستماع فقط</strong> فيعزف الأرقام واحدًا تلو الآخر ويخبرك بالحل.</p>
+      </div>
+    `
+  })
+});

@@ -538,8 +538,8 @@ registerColocatedPhrases({
     fr: "{n} demi-tons",
     es: "{n} semitonos",
     it: "{n} semitoni",
-    pl: "{n} półtonów",
-    uk: "{n} півтонів",
+    pl: "{n} {n|półton|półtony|półtonów}",
+    uk: "{n} {n|півтон|півтони|півтонів}",
     ur: "{n} نصف سُر",
     tr: "{n} yarım ton",
     ar: "{n} أنصاف درجات"

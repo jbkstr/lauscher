@@ -643,7 +643,7 @@ function openKnowledgeRef(refKey, options = {}) {
       list.innerHTML = filtered.map((item, idx) => {
         const tagClass = item.category === "pure" ? "tag-sage"
           : (item.category === "minor" ? "tag-lilac" : "tag-peach");
-        const semiUnit = item.semitones === 1 ? tr("Halbton", "Semitone") : tr("Halbtöne", "Semitones");
+        const semiUnit = item.semitones === 1 ? tr("Halbton", "Semitone") : tf("Halbtöne", "Semitones", { n: item.semitones });
         const symLabel = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(item.symbol) : item.symbol;
         return `
           <article class="knowledge-card">

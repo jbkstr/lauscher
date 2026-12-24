@@ -354,6 +354,11 @@
     view("category:notation:chord-build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-chord-build" }));
     view("category:notation:build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-build" }));
     view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));
+    view("category:notation:tab-read", "categories", () => w.openCategoryPage("notation", { sectionId: "tab-read" }));
+    view("category-help:tablature", "categories", () => {
+      w.openCategoryPage("notation", { sectionId: "tab-read" });
+      w.openCategoryHelpPage("notation");
+    });
     for (const id of ["tenor", "keys", "key-id", "scales", "meter"]) {
       view(`category:notation:${id}`, "categories", () => w.openCategoryPage("notation", { sectionId: "notation-" + id }));
     }

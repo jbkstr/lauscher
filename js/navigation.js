@@ -1157,6 +1157,7 @@ function applyHistorySnapshot(snapshot) {
       if (targetView === "category" && snapshot.activeCategory) {
         openCategoryPage(snapshot.activeCategory, { sectionId: targetSection, skipHistoryPush: true });
       } else if (targetView === "category-help" && snapshot.activeCategory) {
+        state.activeCategorySection = targetSection;
         openCategoryHelpPage(snapshot.activeCategory);
       } else if (targetView === "exam-setup" && (snapshot.examSetupCategory || snapshot.activeCategory)) {
         openExamSetupPage(snapshot.examSetupCategory || snapshot.activeCategory, { fromHistory: true });
@@ -1249,7 +1250,7 @@ function navigateBackFromUI() {
       fromHistory: state.knowledgeReturnView === "exercise"
     });
   } else if (state.currentView === "category-help") {
-    openCategoryPage(state.activeCategory, { sectionId: null, skipHistoryPush: true });
+    openCategoryPage(state.activeCategory, { sectionId: state.activeCategorySection || null, skipHistoryPush: true });
   } else if (state.currentView === "category" && state.activeCategorySection) {
     openCategoryPage(state.activeCategory, { sectionId: null, skipHistoryPush: true });
   } else if (state.currentView === "path-detail") {

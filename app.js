@@ -645,7 +645,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initStageMoments();
   syncAnswerSoundToggleUI();
   document.getElementById("answerSoundToggleBtn")?.addEventListener("click", () => {
-    if (state.exam?.active || !isNotationStaffMode(state.currentExercise?.type)) return;
+    if (state.exam?.active || !hasAnswerSoundToggle(state.currentExercise?.type)) return;
     setPlayCorrectAnswerAudioPreference(!(state.settings.playCorrectAnswerAudio !== false));
   });
   document.getElementById("listenOnlyBtn")?.addEventListener("click", () => {
@@ -710,6 +710,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (state.currentExercise?.type === "jazz-phrases") {
       skipJazzPhrase();
+      return;
+    }
+    if (state.currentExercise?.type === "tab-read") {
+      skipTabRead();
       return;
     }
     if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
@@ -935,7 +939,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (isNotationMode(mode)) return;
+    if (startsExerciseSilently(mode)) return;
 
     if (mode.startsWith("rhythm-")) {
       const beatMs = 60000 / (state.activeBpm || 90);

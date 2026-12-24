@@ -1538,8 +1538,8 @@ registerColocatedPhrases({
     fr: "demi-tons",
     es: "semitonos",
     it: "semitoni",
-    pl: "półtonów",
-    uk: "півтонів",
+    pl: "{n|półton|półtony|półtonów}",
+    uk: "{n|півтон|півтони|півтонів}",
     ur: "سیمی ٹونز",
     tr: "Yarım ton",
     ar: "أنصاف نغمات"

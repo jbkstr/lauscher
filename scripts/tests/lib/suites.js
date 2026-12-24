@@ -249,6 +249,10 @@ const SUITES = {
       "js/metronome.js", "js/capo.js", "js/nashville.js", "js/tempo-display.js", "js/rhythm-wheel.js"
     ]
   },
+  "tab-read": {
+    title: "Tabs lesen – Griffstellen, Reihe, Auswertung, Fehler-Wiederholung und Einbindung",
+    files: ["js/tab-read.js", "js/tablature.js", "js/catalogs.js", "js/notation.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
   "tablature": {
     title: "Tabulatur (Tab-Bild, Vorlesetext, Tab im Griffbrett)",
     files: ["js/tablature.js", "css/tablature.css", "js/fretboard.js"]

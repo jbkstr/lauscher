@@ -852,7 +852,7 @@ function stopExerciseTutorial(options = {}) {
   if (shouldRefresh && (hadCard || wasCuratedDemo) && state.currentView === "exercise" && !state.exam?.active) {
     generateExercise();
     const freshEx = state.currentExercise;
-    if (options.autoPlay && freshEx && !isNotationMode(freshEx.type)) {
+    if (options.autoPlay && freshEx && !startsExerciseSilently(freshEx.type)) {
       if (typeof ensureAudioReady === "function") ensureAudioReady();
       _exTutorial.autoPlayTimer = setTimeout(() => {
         _exTutorial.autoPlayTimer = null;

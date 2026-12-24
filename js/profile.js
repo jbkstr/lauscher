@@ -165,7 +165,7 @@ function formatMixSubtitle(mix) {
   const lvlText = getLevelDisplayForMix(mix.mode, mix.level);
   const notKeyMode = isNotationStaffMode(mix.mode) ? normalizeNotationKeyMode(mix.notationKeyMode) : "none";
   const notKeyText = notKeyMode !== "none" ? ` • ${getLocalizedExerciseNotationKeyLabel(mix.mode, mix.level, notKeyMode, true)}` : "";
-  const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !isNotationMode(mix.mode) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
+  const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !startsExerciseSilently(mix.mode) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
   return `${modeLabel} • ${lvlText}${notKeyText}${bpmText}`;
 }
 
@@ -186,7 +186,7 @@ function applyModeAndLevelFromConfig(cfg) {
     state.setSolfegeDifficulty(cfg.level || 1);
   } else if (isSingMatchMode(mode)) {
     state.setSingMatchLevel(mode, cfg.level);
-  } else if (isAuralMode(mode) || isPhraseListeningMode(mode) || mode === "jazz-voicings" || mode === "jazz-progressions" || mode === "jazz-phrases" || mode === "voice-listening" || mode === "cadence-dictation") {
+  } else if (isAuralMode(mode) || isTabMode(mode) || isPhraseListeningMode(mode) || mode === "jazz-voicings" || mode === "jazz-progressions" || mode === "jazz-phrases" || mode === "voice-listening" || mode === "cadence-dictation") {
     state.settings[getExerciseModeLevelSettingKey(mode)] = getExerciseModeSpec(mode).levels.includes(Number(cfg.level)) ? Number(cfg.level) : 1;
     state.updateHeaderSubtext();
     state.updateQuickStartLabel();

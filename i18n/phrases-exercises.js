@@ -9662,16 +9662,16 @@ registerColocatedPhrases({
     uk: "1 лад", ur: "1 فریٹ", tr: "1 perde", ar: "عتبة واحدة"
   },
   "{n} Bünde": {
-    fr: "{n} frettes", es: "{n} trastes", it: "{n} tasti", pl: "{n} progi",
-    uk: "{n} ладів", ur: "{n} فریٹس", tr: "{n} perde", ar: "{n} عتبات"
+    fr: "{n} frettes", es: "{n} trastes", it: "{n} tasti", pl: "{n} {n|próg|progi|progów}",
+    uk: "{n} {n|лад|лади|ладів}", ur: "{n} فریٹس", tr: "{n} perde", ar: "{n} عتبات"
   },
   "1 Halbton": {
     fr: "1 demi-ton", es: "1 semitono", it: "1 semitono", pl: "1 półton",
     uk: "1 півтон", ur: "1 سیمی ٹون", tr: "1 yarım ton", ar: "نصف نغمة"
   },
   "{n} Halbtöne": {
-    fr: "{n} demi-tons", es: "{n} semitonos", it: "{n} semitoni", pl: "{n} półtonów",
-    uk: "{n} півтонів", ur: "{n} سیمی ٹونز", tr: "{n} yarım ton", ar: "{n} أنصاف نغمات"
+    fr: "{n} demi-tons", es: "{n} semitonos", it: "{n} semitoni", pl: "{n} {n|półton|półtony|półtonów}",
+    uk: "{n} {n|півтон|півтони|півтонів}", ur: "{n} سیمی ٹونز", tr: "{n} yarım ton", ar: "{n} أنصاف نغمات"
   },
   "{n} HT": {
     fr: "{n} DT", es: "{n} ST", it: "{n} ST", pl: "{n} PT",
@@ -14595,8 +14595,8 @@ registerColocatedPhrases({
     uk: "Підказка: послухай початковий звук ще раз кнопкою ▶.", ur: "مشورہ: ▶ دبا کر ابتدائی سُر دوبارہ سنیں۔", tr: "İpucu: ▶ ile başlangıç sesini tekrar dinle.", ar: "تلميح: أعد سماع نغمة البداية بالزر ▶."
   },
   "Tipp: Zähle {n} Halbtöne {dir} ab {root}.": {
-    fr: "Astuce : compte {n} demi-tons {dir} à partir de {root}.", es: "Consejo: cuenta {n} semitonos {dir} desde {root}.", it: "Consiglio: conta {n} semitoni {dir} da {root}.", pl: "Wskazówka: policz {n} półtonów {dir} od {root}.",
-    uk: "Підказка: відрахуй {n} півтонів {dir} від {root}.", ur: "مشورہ: {root} سے {dir} کی طرف {n} سیمی ٹونز گنیں۔", tr: "İpucu: {root} sesinden {dir} {n} yarım ton say.", ar: "تلميح: عُدّ {n} أنصاف درجات {dir} انطلاقًا من {root}."
+    fr: "Astuce : compte {n} demi-tons {dir} à partir de {root}.", es: "Consejo: cuenta {n} semitonos {dir} desde {root}.", it: "Consiglio: conta {n} semitoni {dir} da {root}.", pl: "Wskazówka: policz {n} {n|półton|półtony|półtonów} {dir} od {root}.",
+    uk: "Підказка: відрахуй {n} {n|півтон|півтони|півтонів} {dir} від {root}.", ur: "مشورہ: {root} سے {dir} کی طرف {n} سیمی ٹونز گنیں۔", tr: "İpucu: {root} sesinden {dir} {n} yarım ton say.", ar: "تلميح: عُدّ {n} أنصاف درجات {dir} انطلاقًا من {root}."
   },
   "Tipp: Der tiefste Ton des Akkords ist {bass}.": {
     fr: "Astuce : la note la plus grave de cet accord est {bass}.", es: "Consejo: la nota más grave de este acorde es {bass}.", it: "Consiglio: la nota più bassa di questo accordo è {bass}.", pl: "Wskazówka: najniższym dźwiękiem tego akordu jest {bass}.",
@@ -19784,5 +19784,515 @@ registerColocatedPhrases({
     ur: "4 ہندسوں کا PIN سیٹ کریں تاکہ بچے خود ایکسپلورر موڈ بند نہ کر سکیں اور نہ ہی PIN کے بغیر مشق کے اعداد و شمار آن کر سکیں۔",
     tr: "Çocukların Kaşif Modu’nu kendi başlarına kapatmaması ve alıştırma istatistiklerini PIN olmadan açmaması için 4 haneli bir PIN belirle.",
     ar: "عيّن رمز PIN من 4 أرقام حتى لا يتمكن الأطفال من إيقاف وضع المستكشف أو تفعيل إحصاءات التمرين بأنفسهم."
+  },
+  "Tabs lesen": {
+    fr: "Lire des tablatures",
+    es: "Leer tablaturas",
+    it: "Leggere le tablature",
+    pl: "Czytanie tabulatury",
+    uk: "Читання табулатури",
+    ur: "ٹیب پڑھنا",
+    tr: "Tab okuma",
+    ar: "قراءة التابلاتشر"
+  },
+  "Finde zu jeder Zahl die Saite und später den Ton.": {
+    fr: "Trouve la corde de chaque chiffre, puis la note.",
+    es: "Encuentra la cuerda de cada número y, más adelante, la nota.",
+    it: "Trova la corda di ogni numero e, più avanti, la nota.",
+    pl: "Znajdź strunę dla każdej liczby, a później dźwięk.",
+    uk: "Знайди струну для кожної цифри, а згодом і ноту.",
+    ur: "ہر عدد کا تار ڈھونڈیں، اور بعد میں سُر۔",
+    tr: "Her sayının telini, daha sonra da notasını bul.",
+    ar: "اعثر على وتر كل رقم، ثم على نغمته لاحقًا."
+  },
+  "Lies Zahlen auf sechs Linien und finde Saite und Ton.": {
+    fr: "Lis des chiffres sur six lignes et trouve la corde et la note.",
+    es: "Lee números en seis líneas y encuentra la cuerda y la nota.",
+    it: "Leggi numeri su sei linee e trova la corda e la nota.",
+    pl: "Czytaj liczby na sześciu liniach i znajdź strunę oraz dźwięk.",
+    uk: "Читай цифри на шести лініях і знаходь струну та ноту.",
+    ur: "چھ لکیروں پر اعداد پڑھیں اور تار اور سُر ڈھونڈیں۔",
+    tr: "Altı çizgideki sayıları oku, teli ve notayı bul.",
+    ar: "اقرأ الأرقام على ستة خطوط واعثر على الوتر والنغمة."
+  },
+  "Wissen: Tabulatur": {
+    fr: "Théorie : Tablature",
+    es: "Teoría: Tablatura",
+    it: "Teoria: Tablatura",
+    pl: "Teoria: Tabulatura",
+    uk: "Теорія: Табулатура",
+    ur: "تھیوری: ٹیبلیچر",
+    tr: "Teori: Tablatür",
+    ar: "النظرية: التابلاتشر"
+  },
+  "Wissensmodul: Tabulatur öffnen →": {
+    fr: "Ouvrir la fiche Tablature →",
+    es: "Abrir guía de Tablatura →",
+    it: "Apri guida Tablatura →",
+    pl: "Otwórz poradnik Tabulatura →",
+    uk: "Відкрити довідник «Табулатура» →",
+    ur: "ٹیبلیچر گائیڈ کھولیں →",
+    tr: "Tablatür rehberini aç →",
+    ar: "فتح مرجع التابلاتشر →"
+  },
+  "Linie und Saite": {
+    fr: "Lignes et cordes",
+    es: "Líneas y cuerdas",
+    it: "Linee e corde",
+    pl: "Linie i struny",
+    uk: "Лінії та струни",
+    ur: "لکیریں اور تار",
+    tr: "Çizgiler ve teller",
+    ar: "الخطوط والأوتار"
+  },
+  "Töne bis zum 3. Bund": {
+    fr: "Notes jusqu’à la case 3",
+    es: "Notas hasta el traste 3",
+    it: "Note fino al tasto 3",
+    pl: "Dźwięki do 3. progu",
+    uk: "Ноти до 3-го ладу",
+    ur: "فریٹ 3 تک کے سُر",
+    tr: "3. perdeye kadar notalar",
+    ar: "النغمات حتى الحاجز 3"
+  },
+  "Erste Lage mit ♯ und ♭": {
+    fr: "Première position avec ♯ et ♭",
+    es: "Primera posición con ♯ y ♭",
+    it: "Prima posizione con ♯ e ♭",
+    pl: "Pierwsza pozycja z ♯ i ♭",
+    uk: "Перша позиція з ♯ і ♭",
+    ur: "پہلی پوزیشن، ♯ اور ♭ کے ساتھ",
+    tr: "♯ ve ♭ ile birinci pozisyon",
+    ar: "الوضعية الأولى مع ♯ و♭"
+  },
+  "Bünde 5 bis 12": {
+    fr: "Cases 5 à 12",
+    es: "Trastes 5 a 12",
+    it: "Tasti da 5 a 12",
+    pl: "Progi od 5 do 12",
+    uk: "Лади з 5 по 12",
+    ur: "فریٹ 5 تا 12",
+    tr: "5–12. perdeler",
+    ar: "الحواجز من 5 إلى 12"
+  },
+  "Welche Linie gehört zu welcher Saite?": {
+    fr: "Quelle ligne correspond à quelle corde ?",
+    es: "¿Qué línea corresponde a cada cuerda?",
+    it: "Quale linea corrisponde a quale corda?",
+    pl: "Która linia oznacza którą strunę?",
+    uk: "Яка лінія відповідає якій струні?",
+    ur: "کون سی لکیر کس تار کی ہے؟",
+    tr: "Hangi çizgi hangi tele ait?",
+    ar: "أي خط يمثّل أي وتر؟"
+  },
+  "Bund 0–3, nur Stammtöne": {
+    fr: "Cases 0–3, notes naturelles seulement",
+    es: "Trastes 0–3, solo notas naturales",
+    it: "Tasti 0–3, solo note naturali",
+    pl: "Progi 0–3, tylko dźwięki naturalne",
+    uk: "Лади 0–3, лише натуральні ноти",
+    ur: "فریٹ 0–3، صرف خالص سُر",
+    tr: "Perde 0–3, yalnızca doğal notalar",
+    ar: "الحواجز 0–3، نغمات طبيعية فقط"
+  },
+  "Bund 0–4, alle Töne": {
+    fr: "Cases 0–4, toutes les notes",
+    es: "Trastes 0–4, todas las notas",
+    it: "Tasti 0–4, tutte le note",
+    pl: "Progi 0–4, wszystkie dźwięki",
+    uk: "Лади 0–4, усі ноти",
+    ur: "فریٹ 0–4، تمام سُر",
+    tr: "Perde 0–4, tüm notalar",
+    ar: "الحواجز 0–4، كل النغمات"
+  },
+  "Nur Stammtöne": {
+    fr: "Notes naturelles seulement",
+    es: "Solo notas naturales",
+    it: "Solo note naturali",
+    pl: "Tylko dźwięki naturalne",
+    uk: "Лише натуральні ноти",
+    ur: "صرف خالص سُر",
+    tr: "Yalnızca doğal notalar",
+    ar: "نغمات طبيعية فقط"
+  },
+  "Leere {name}-Saite": {
+    fr: "Corde {name} à vide",
+    es: "Cuerda {name} al aire",
+    it: "Corda {name} a vuoto",
+    pl: "Pusta struna {name}",
+    uk: "Відкрита струна {name}",
+    ur: "{name} تار کھلا",
+    tr: "{name} teli boş",
+    ar: "وتر {name} مفتوح"
+  },
+  "{name}-Saite, {n}. Bund": {
+    fr: "Corde {name}, case {n}",
+    es: "Cuerda {name}, traste {n}",
+    it: "Corda {name}, tasto {n}",
+    pl: "Struna {name}, {n}. próg",
+    uk: "Струна {name}, {n}-й лад",
+    ur: "{name} تار، فریٹ {n}",
+    tr: "{name} teli, {n}. perde",
+    ar: "وتر {name}، الحاجز {n}"
+  },
+  "2 Halbtöne": {
+    fr: "2 demi-tons",
+    es: "2 semitonos",
+    it: "2 semitoni",
+    pl: "2 półtony",
+    uk: "2 півтони",
+    ur: "2 سیمی ٹونز",
+    tr: "2 yarım ton",
+    ar: "نصفي نغمة"
+  },
+  "3 Halbtöne": {
+    fr: "3 demi-tons",
+    es: "3 semitonos",
+    it: "3 semitoni",
+    pl: "3 półtony",
+    uk: "3 півтони",
+    ur: "3 سیمی ٹونز",
+    tr: "3 yarım ton",
+    ar: "3 أنصاف نغمات"
+  },
+  "4 Halbtöne": {
+    fr: "4 demi-tons",
+    es: "4 semitonos",
+    it: "4 semitoni",
+    pl: "4 półtony",
+    uk: "4 півтони",
+    ur: "4 سیمی ٹونز",
+    tr: "4 yarım ton",
+    ar: "4 أنصاف نغمات"
+  },
+  "Oben liegt die höchste Saite.": {
+    fr: "La corde la plus aiguë est en haut.",
+    es: "La cuerda más aguda está arriba.",
+    it: "La corda più acuta è in alto.",
+    pl: "Na górze jest najwyższa struna.",
+    uk: "Найвища струна — вгорі.",
+    ur: "سب سے اونچا تار اوپر ہے۔",
+    tr: "En tiz tel en üsttedir.",
+    ar: "الوتر الأكثر حدّة في الأعلى."
+  },
+  "Eine leere Saite klingt so, wie sie heißt.": {
+    fr: "Une corde à vide donne la note dont elle porte le nom.",
+    es: "Una cuerda al aire suena como se llama.",
+    it: "Una corda a vuoto suona la nota da cui prende il nome.",
+    pl: "Pusta struna brzmi tak, jak się nazywa.",
+    uk: "Відкрита струна звучить так, як називається.",
+    ur: "کھلا تار وہی سُر دیتا ہے جو اس کا نام ہے۔",
+    tr: "Boş tel, adını taşıdığı notayı verir.",
+    ar: "الوتر المفتوح يعطي النغمة التي يحمل اسمها."
+  },
+  "Zähle von der leeren Saite aufwärts: {dist}.": {
+    fr: "Compte en montant depuis la corde à vide : {dist}.",
+    es: "Cuenta hacia arriba desde la cuerda al aire: {dist}.",
+    it: "Conta a salire dalla corda a vuoto: {dist}.",
+    pl: "Licz w górę od pustej struny: {dist}.",
+    uk: "Рахуй угору від відкритої струни: {dist}.",
+    ur: "کھلے تار سے اوپر کی طرف گنیں: {dist}۔",
+    tr: "Boş telden yukarı say: {dist}.",
+    ar: "عُدّ صعودًا من الوتر المفتوح بمقدار {dist}."
+  },
+  "Im 12. Bund beginnt der Name der Saite von vorn.": {
+    fr: "À la case 12, on retrouve le nom de la corde.",
+    es: "En el traste 12 vuelve a aparecer el nombre de la cuerda.",
+    it: "Al tasto 12 ritorna il nome della corda.",
+    pl: "Na 12. progu wraca nazwa struny.",
+    uk: "На 12-му ладу назва струни повторюється.",
+    ur: "فریٹ 12 پر تار کا اپنا نام پھر آ جاتا ہے۔",
+    tr: "12. perdede telin adı yeniden gelir.",
+    ar: "عند الحاجز 12 يعود اسم الوتر من جديد."
+  },
+  "Der {n}. Bund klingt wie die leere {name}-Saite.": {
+    fr: "La case {n} sonne comme la corde {name} à vide.",
+    es: "El traste {n} suena como la cuerda {name} al aire.",
+    it: "Il tasto {n} suona come la corda {name} a vuoto.",
+    pl: "{n}. próg brzmi jak pusta struna {name}.",
+    uk: "{n}-й лад звучить як відкрита струна {name}.",
+    ur: "فریٹ {n} کھلے {name} تار جیسا بجتا ہے۔",
+    tr: "{n}. perde, boş {name} teli gibi tınlar.",
+    ar: "الحاجز {n} يعطي صوت وتر {name} المفتوح."
+  },
+  "Zähle die Linien von oben: {names}.": {
+    fr: "Compte les lignes depuis le haut : {names}.",
+    es: "Cuenta las líneas desde arriba: {names}.",
+    it: "Conta le linee dall’alto: {names}.",
+    pl: "Licz linie od góry: {names}.",
+    uk: "Рахуй лінії згори: {names}.",
+    ur: "لکیریں اوپر سے گنیں: {names}۔",
+    tr: "Çizgileri yukarıdan say: {names}.",
+    ar: "عُدّ الخطوط من الأعلى: {names}."
+  },
+  "Leere {name}-Saite: {note}.": {
+    fr: "Corde {name} à vide : {note}.",
+    es: "Cuerda {name} al aire: {note}.",
+    it: "Corda {name} a vuoto: {note}.",
+    pl: "Pusta struna {name}: {note}.",
+    uk: "Відкрита струна {name}: {note}.",
+    ur: "کھلا {name} تار: {note}۔",
+    tr: "Boş {name} teli: {note}.",
+    ar: "وتر {name} المفتوح: {note}."
+  },
+  "{name}-Saite leer ist {start}, {dist} höher liegt {note}.": {
+    fr: "Corde {name} à vide : {start}. {dist} plus haut : {note}.",
+    es: "Cuerda {name} al aire: {start}. {dist} más arriba: {note}.",
+    it: "Corda {name} a vuoto: {start}. {dist} più su: {note}.",
+    pl: "Pusta struna {name} to {start}, o {dist} wyżej jest {note}.",
+    uk: "Відкрита струна {name} — це {start}, на {dist} вище — {note}.",
+    ur: "کھلا {name} تار {start} ہے، {dist} اوپر {note} ہے۔",
+    tr: "Boş {name} teli {start}, {dist} yukarısı {note}.",
+    ar: "وتر {name} المفتوح هو {start}، وأعلى منه بمقدار {dist} تقع {note}."
+  },
+  "Im {n}. Bund der {name}-Saite liegt {note}.": {
+    fr: "Corde {name}, case {n} : {note}.",
+    es: "Cuerda {name}, traste {n}: {note}.",
+    it: "Corda {name}, tasto {n}: {note}.",
+    pl: "Na {n}. progu struny {name} jest {note}.",
+    uk: "На {n}-му ладу струни {name} — {note}.",
+    ur: "{name} تار کے فریٹ {n} پر {note} ہے۔",
+    tr: "{name} telinin {n}. perdesi: {note}.",
+    ar: "عند الحاجز {n} من وتر {name} تقع {note}."
+  },
+  "Im {n}. Bund liegt {start}, {dist} höher {note}.": {
+    fr: "Case {n} : {start}. {dist} plus haut : {note}.",
+    es: "Traste {n}: {start}. {dist} más arriba: {note}.",
+    it: "Tasto {n}: {start}. {dist} più su: {note}.",
+    pl: "Na {n}. progu jest {start}, o {dist} wyżej {note}.",
+    uk: "На {n}-му ладу — {start}, на {dist} вище — {note}.",
+    ur: "فریٹ {n} پر {start} ہے، {dist} اوپر {note}۔",
+    tr: "{n}. perde {start}, {dist} yukarısı {note}.",
+    ar: "عند الحاجز {n} تقع {start}، وأعلى منها بمقدار {dist} تقع {note}."
+  },
+  "Im {n}. Bund liegt {start}, {dist} tiefer {note}.": {
+    fr: "Case {n} : {start}. {dist} plus bas : {note}.",
+    es: "Traste {n}: {start}. {dist} más abajo: {note}.",
+    it: "Tasto {n}: {start}. {dist} più giù: {note}.",
+    pl: "Na {n}. progu jest {start}, o {dist} niżej {note}.",
+    uk: "На {n}-му ладу — {start}, на {dist} нижче — {note}.",
+    ur: "فریٹ {n} پر {start} ہے، {dist} نیچے {note}۔",
+    tr: "{n}. perde {start}, {dist} aşağısı {note}.",
+    ar: "عند الحاجز {n} تقع {start}، وأخفض منها بمقدار {dist} تقع {note}."
+  },
+  "Linie {n} von oben, Zahl {f}": {
+    fr: "Ligne {n} depuis le haut, chiffre {f}",
+    es: "Línea {n} desde arriba, número {f}",
+    it: "Linea {n} dall’alto, numero {f}",
+    pl: "Linia {n} od góry, liczba {f}",
+    uk: "Лінія {n} згори, цифра {f}",
+    ur: "اوپر سے لکیر {n}، عدد {f}",
+    tr: "Yukarıdan {n}. çizgi, sayı {f}",
+    ar: "الخط {n} من الأعلى، الرقم {f}"
+  },
+  "TABULATUR": {
+    fr: "TABLATURE",
+    es: "TABLATURA",
+    it: "TABLATURA",
+    pl: "TABULATURA",
+    uk: "ТАБУЛАТУРА",
+    ur: "ٹیبلیچر",
+    tr: "TABLATÜR",
+    ar: "تابلاتشر"
+  },
+  "Welche Saite?": {
+    fr: "Quelle corde ?",
+    es: "¿Qué cuerda?",
+    it: "Quale corda?",
+    pl: "Która struna?",
+    uk: "Яка струна?",
+    ur: "کون سا تار؟",
+    tr: "Hangi tel?",
+    ar: "أي وتر؟"
+  },
+  "Stufe {lvl} • Bund {from}–{to}": {
+    fr: "Niveau {lvl} • Cases {from}–{to}",
+    es: "Nivel {lvl} • Trastes {from}–{to}",
+    it: "Livello {lvl} • Tasti {from}–{to}",
+    pl: "Poziom {lvl} • Progi {from}–{to}",
+    uk: "Рівень {lvl} • Лади {from}–{to}",
+    ur: "لیول {lvl} • فریٹ {from}–{to}",
+    tr: "Seviye {lvl} • Perde {from}–{to}",
+    ar: "المستوى {lvl} • الحواجز {from}–{to}"
+  },
+  "Saite der ersten Zahl:": {
+    fr: "Corde du premier chiffre :",
+    es: "Cuerda del primer número:",
+    it: "Corda del primo numero:",
+    pl: "Struna pierwszej liczby:",
+    uk: "Струна першої цифри:",
+    ur: "پہلے عدد کا تار:",
+    tr: "İlk sayının teli:",
+    ar: "وتر الرقم الأول:"
+  },
+  "Ton der ersten Zahl:": {
+    fr: "Note du premier chiffre :",
+    es: "Nota del primer número:",
+    it: "Nota del primo numero:",
+    pl: "Dźwięk pierwszej liczby:",
+    uk: "Нота першої цифри:",
+    ur: "پہلے عدد کا سُر:",
+    tr: "İlk sayının notası:",
+    ar: "نغمة الرقم الأول:"
+  },
+  "Saite {n} ({name})": {
+    fr: "Corde {n} ({name})",
+    es: "Cuerda {n} ({name})",
+    it: "Corda {n} ({name})",
+    pl: "Struna {n} ({name})",
+    uk: "Струна {n} ({name})",
+    ur: "تار {n} ({name})",
+    tr: "Tel {n} ({name})",
+    ar: "الوتر {n} ({name})"
+  },
+  "Sechs Linien, sechs Saiten": {
+    fr: "Six lignes, six cordes",
+    es: "Seis líneas, seis cuerdas",
+    it: "Sei linee, sei corde",
+    pl: "Sześć linii, sześć strun",
+    uk: "Шість ліній, шість струн",
+    ur: "چھ لکیریں، چھ تار",
+    tr: "Altı çizgi, altı tel",
+    ar: "ستة خطوط، ستة أوتار"
+  },
+  "Jede Linie ist eine Gitarrensaite. Die höchste liegt oben, die tiefste unten. Die Zahl nennt den Bund.": {
+    fr: "Chaque ligne est une corde de guitare. La plus aiguë est en haut, la plus grave en bas. Le chiffre indique la case.",
+    es: "Cada línea es una cuerda de la guitarra. La más aguda está arriba y la más grave abajo. El número indica el traste.",
+    it: "Ogni linea è una corda della chitarra. La più acuta è in alto, la più grave in basso. Il numero indica il tasto.",
+    pl: "Każda linia to struna gitary. Najwyższa jest na górze, najniższa na dole. Liczba podaje próg.",
+    uk: "Кожна лінія — це струна гітари. Найвища вгорі, найнижча внизу. Цифра називає лад.",
+    ur: "ہر لکیر گٹار کا ایک تار ہے۔ سب سے اونچا اوپر، سب سے نیچا نیچے۔ عدد فریٹ بتاتا ہے۔",
+    tr: "Her çizgi bir gitar telidir. En tizi üstte, en pesi alttadır. Sayı perdeyi söyler.",
+    ar: "كل خط هو وتر من أوتار الجيتار. الأكثر حدّة في الأعلى والأغلظ في الأسفل. يخبرك الرقم بالحاجز."
+  },
+  "Ein Tab zeigt dir, wo du greifst. Den Ton findest du durch Abzählen.": {
+    fr: "Une tablature te montre où poser les doigts. Tu trouves la note en comptant.",
+    es: "Una tablatura te muestra dónde poner los dedos. La nota la encuentras contando.",
+    it: "Una tablatura ti mostra dove mettere le dita. La nota la trovi contando.",
+    pl: "Tabulatura pokazuje, gdzie położyć palce. Dźwięk znajdziesz, licząc progi.",
+    uk: "Табулатура показує, де притискати струни. Ноту знайдеш, рахуючи лади.",
+    ur: "ٹیب دکھاتا ہے کہ انگلیاں کہاں رکھنی ہیں۔ سُر آپ گن کر ڈھونڈتے ہیں۔",
+    tr: "Tab, parmaklarını nereye koyacağını gösterir. Notayı sayarak bulursun.",
+    ar: "يريك التابلاتشر أين تضع أصابعك. وتجد النغمة بالعدّ."
+  },
+  "Leer oder gegriffen": {
+    fr: "À vide ou appuyée",
+    es: "Al aire o pisada",
+    it: "A vuoto o premuta",
+    pl: "Pusta czy dociśnięta",
+    uk: "Відкрита чи притиснута",
+    ur: "کھلا یا دبا ہوا",
+    tr: "Boş mu, basılı mı?",
+    ar: "مفتوح أم مضغوط"
+  },
+  "Tippe beide Zahlen an und vergleiche.": {
+    fr: "Touche les deux chiffres et compare.",
+    es: "Toca los dos números y compara.",
+    it: "Tocca i due numeri e confronta.",
+    pl: "Stuknij obie liczby i porównaj.",
+    uk: "Торкнись обох цифр і порівняй.",
+    ur: "دونوں اعداد پر ٹیپ کریں اور موازنہ کریں۔",
+    tr: "İki sayıya da dokun ve karşılaştır.",
+    ar: "انقر على الرقمين وقارن."
+  },
+  "Jeder Bund ist ein Halbton. Zwei Bünde über D liegt E.": {
+    fr: "Chaque case est un demi-ton. Deux cases au-dessus de D, c’est E.",
+    es: "Cada traste es un semitono. Dos trastes por encima de D está E.",
+    it: "Ogni tasto è un semitono. Due tasti sopra D c’è E.",
+    pl: "Każdy próg to półton. Dwa progi nad D jest E.",
+    uk: "Кожен лад — це півтон. На два лади вище від D — E.",
+    ur: "ہر فریٹ ایک سیمی ٹون ہے۔ D سے دو فریٹ اوپر E ہے۔",
+    tr: "Her perde bir yarım tondur. D’nin iki perde yukarısı E’dir.",
+    ar: "كل حاجز نصف نغمة. على بُعد حاجزين فوق D تقع E."
+  },
+  "So liest du schneller": {
+    fr: "Pour lire plus vite",
+    es: "Así lees más rápido",
+    it: "Così leggi più in fretta",
+    pl: "Jak czytać szybciej",
+    uk: "Як читати швидше",
+    ur: "تیزی سے پڑھنے کا طریقہ",
+    tr: "Daha hızlı okumak için",
+    ar: "هكذا تقرأ أسرع"
+  },
+  "Schau zuerst auf die Linie, dann auf die Zahl.": {
+    fr: "Regarde d’abord la ligne, puis le chiffre.",
+    es: "Mira primero la línea y luego el número.",
+    it: "Guarda prima la linea, poi il numero.",
+    pl: "Spójrz najpierw na linię, potem na liczbę.",
+    uk: "Спершу дивись на лінію, потім на цифру.",
+    ur: "پہلے لکیر دیکھیں، پھر عدد۔",
+    tr: "Önce çizgiye, sonra sayıya bak.",
+    ar: "انظر إلى الخط أولًا، ثم إلى الرقم."
+  },
+  "0 heißt leere Saite. Sie klingt so, wie sie heißt.": {
+    fr: "0 signifie corde à vide. Elle donne la note dont elle porte le nom.",
+    es: "0 significa cuerda al aire. Suena como se llama.",
+    it: "0 significa corda a vuoto. Suona la nota da cui prende il nome.",
+    pl: "0 oznacza pustą strunę. Brzmi tak, jak się nazywa.",
+    uk: "0 означає відкриту струну. Вона звучить так, як називається.",
+    ur: "0 کا مطلب کھلا تار ہے۔ وہ وہی سُر دیتا ہے جو اس کا نام ہے۔",
+    tr: "0 boş tel demektir. Adını taşıdığı notayı verir.",
+    ar: "0 يعني وترًا مفتوحًا. يعطي النغمة التي يحمل اسمها."
+  },
+  "Von oben nach unten zählt man die Saiten 1 bis 6.": {
+    fr: "De haut en bas, les cordes sont numérotées de 1 à 6.",
+    es: "De arriba abajo, las cuerdas se numeran del 1 al 6.",
+    it: "Dall’alto in basso le corde si contano da 1 a 6.",
+    pl: "Od góry do dołu struny mają numery od 1 do 6.",
+    uk: "Згори вниз струни рахують від 1 до 6.",
+    ur: "اوپر سے نیچے تاروں کو 1 سے 6 تک گنا جاتا ہے۔",
+    tr: "Teller yukarıdan aşağıya 1’den 6’ya sayılır.",
+    ar: "تُعدّ الأوتار من الأعلى إلى الأسفل من 1 إلى 6."
+  },
+  "Schau auf die erste Zahl": {
+    fr: "Regarde le premier chiffre",
+    es: "Mira el primer número",
+    it: "Guarda il primo numero",
+    pl: "Spójrz na pierwszą liczbę",
+    uk: "Поглянь на першу цифру",
+    ur: "پہلے عدد کو دیکھیں",
+    tr: "İlk sayıya bak",
+    ar: "انظر إلى الرقم الأول"
+  },
+  "Gefragt ist immer die erste Zahl.": {
+    fr: "La question porte toujours sur le premier chiffre.",
+    es: "Siempre se pregunta por el primer número.",
+    it: "La domanda riguarda sempre il primo numero.",
+    pl: "Pytanie dotyczy zawsze pierwszej liczby.",
+    uk: "Питання завжди про першу цифру.",
+    ur: "سوال ہمیشہ پہلے عدد کا ہوتا ہے۔",
+    tr: "Soru her zaman ilk sayıyla ilgilidir.",
+    ar: "السؤال دائمًا عن الرقم الأول."
+  },
+  "Tippe unten auf {lbl}.": {
+    fr: "Touche {lbl} ci-dessous.",
+    es: "Toca {lbl} abajo.",
+    it: "Tocca {lbl} qui sotto.",
+    pl: "Stuknij {lbl} poniżej.",
+    uk: "Натисни {lbl} нижче.",
+    ur: "نیچے {lbl} پر ٹیپ کریں۔",
+    tr: "Aşağıda şuna dokun: {lbl}.",
+    ar: "انقر على {lbl} في الأسفل."
+  },
+  "Richtig gelesen": {
+    fr: "Bien lu",
+    es: "Bien leído",
+    it: "Letto bene",
+    pl: "Dobrze odczytane",
+    uk: "Прочитано правильно",
+    ur: "درست پڑھا",
+    tr: "Doğru okudun",
+    ar: "قراءة صحيحة"
+  },
+  "Nach jeder Antwort rückt die Reihe nach.": {
+    fr: "Après chaque réponse, la suite avance.",
+    es: "Después de cada respuesta, la fila avanza.",
+    it: "Dopo ogni risposta la fila avanza.",
+    pl: "Po każdej odpowiedzi szereg się przesuwa.",
+    uk: "Після кожної відповіді ряд зсувається.",
+    ur: "ہر جواب کے بعد قطار آگے بڑھتی ہے۔",
+    tr: "Her cevaptan sonra sıra ilerler.",
+    ar: "بعد كل إجابة يتقدّم الصف."
   }
 });

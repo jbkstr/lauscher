@@ -520,7 +520,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Die Android-App gibt es als APK-Datei auf GitHub (Abschnitt 7). In App-Stores gibt es Lauscher derzeit nicht.</p>
 
 <h3>2. Was Lauscher bietet</h3>
-<p>Lauscher bietet Übungen zu Gehörbildung, Musiktheorie, Notenlesen, Rhythmus, Singen und Studio-Hören. Dazu kommen Lernpfade, Prüfungen, Wissensartikel und Werkzeuge wie Metronom, Stimmgerät und Griffbrett. Die Nutzung ist kostenlos und erfordert keine Registrierung.</p>
+<p>Lauscher bietet Übungen zu Gehörbildung, Musiktheorie, Notenlesen, Tabulatur, Rhythmus, Singen und Studio-Hören. Dazu kommen Lernpfade, Prüfungen, Wissensartikel und Werkzeuge wie Metronom, Stimmgerät und Griffbrett. Die Nutzung ist kostenlos und erfordert keine Registrierung.</p>
 <p>Lauscher ist eine <strong>Beta-Version</strong>. Übungen, Bewertungen und Texte können Fehler enthalten. Ich entwickle die App in meiner Freizeit weiter und kann dabei Funktionen, Inhalte und Klänge ändern oder entfernen. Ich kann auch das ganze Angebot einstellen. Updates, bestimmte künftige Funktionen und eine ständige Verfügbarkeit der Web-Version sage ich nicht zu. Deine gesetzlichen Rechte bleiben davon unberührt.</p>
 
 <h3>3. Erlaubte Nutzung</h3>
@@ -605,7 +605,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>The Android app is available as an APK file on GitHub (section 7). Lauscher is currently not available in app stores.</p>
 
 <h3>2. What Lauscher offers</h3>
-<p>Lauscher offers exercises for ear training, music theory, sight-reading, rhythm, singing and studio listening. It also includes learning paths, exams, knowledge articles and tools such as a metronome, a tuner and a fretboard. It is free to use and requires no registration.</p>
+<p>Lauscher offers exercises for ear training, music theory, sight-reading, tablature, rhythm, singing and studio listening. It also includes learning paths, exams, knowledge articles and tools such as a metronome, a tuner and a fretboard. It is free to use and requires no registration.</p>
 <p>Lauscher is a <strong>beta version</strong>. Exercises, scoring and texts may contain errors. I develop the app in my spare time and may change or remove features, content and sounds. I may also discontinue Lauscher altogether. I do not promise updates, specific future features or constant availability of the web version. This does not affect your statutory rights.</p>
 
 <h3>3. Permitted use</h3>

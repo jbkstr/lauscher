@@ -171,3 +171,53 @@
   min-height: 32px;
   white-space: nowrap;
 }
+
+/* ---------- Übung „Tabs lesen“ (js/tab-read.js) ---------- */
+/* Zwei Fassungen im Panel: sechs Zahlen, im flachen Querformat vier größere (css/exercise-fit-touch.css) */
+/* Innenabstand: der Rahmen um eine falsche Zahl ragt auf den Außensaiten über das Bild hinaus */
+#viewExercise .notation-staff-panel.tab-read-panel {
+  padding-block: 8px;
+}
+
+.tab-read-panel svg {
+  max-height: 126px;
+}
+
+.tab-read-flat {
+  display: none;
+}
+
+.degrees-grid.tab-string-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#viewExercise .tab-string-grid .tab-string-btn {
+  flex-direction: row;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 62px;
+}
+
+.tab-string-num {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.tab-string-letter {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* Stützräder zeigen denselben Hinweis schon in ihrer Leiste; nach einem Fehler steht hier die Erklärung */
+#viewExercise:has(.tab-read-panel) #centralStageCard.is-coach-scaffold:not(.stage-wrong):not(.stage-target):not(.stage-celebrate) > .stage-desc {
+  display: none;
+}

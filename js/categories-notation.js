@@ -15,6 +15,46 @@ function getNotationIntervalMenuItem() {
   };
 }
 
+/** Unterseite „Tabulatur“: Stufen von „Tabs lesen“, darunter Anleitung und Wissensmodul */
+function renderTablaturePageHtml() {
+  const footerRow = (idAttr, tone, iconPaths, title, sub = "") => `
+    <button ${idAttr} class="category-footer-row category-help-btn" type="button">
+      <span class="category-footer-tile ${tone}" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPaths}</svg>
+      </span>
+      <span class="category-type-body">
+        <span class="category-type-title">${escapeHtml(title)}</span>
+        ${sub ? `<span class="category-type-desc">${escapeHtml(sub)}</span>` : ""}
+      </span>
+      ${CATEGORY_CHEVRON_SVG}
+    </button>`;
+  return `
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${escapeHtml(tr("Tabs lesen", "Reading tabs"))}</h3>
+      <p class="subpage-section-desc">${escapeHtml(tr("Finde zu jeder Zahl die Saite und später den Ton.", "Find the string for each number, and later the note."))}</p>
+      <div class="subpage-nodes-grid">
+        ${getExerciseModeSpec("tab-read").levels.map(lvl => `
+          <button class="subpage-node-btn" data-launch-notation="tab-read" data-notation-lvl="${lvl}">
+            <div class="node-circle"></div>
+            <span class="node-title">${escapeHtml(tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: tabReadLevelLabel(lvl) }))}</span>
+            <span class="node-sub">${escapeHtml(tabReadLevelDesc(lvl))}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+    <section class="cat-group cat-footer-group">
+      <div class="cat-sec-head"><h3>${escapeHtml(getHelpTheoryHeading())}</h3></div>
+      <div class="category-types-list category-footer-card">
+        ${footerRow('id="openTablatureHelpBtn"', "t-grey",
+          '<circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.8 2.8 0 0 1 5.5 1c0 1.8-2.7 2.5-2.7 2.5"/><line x1="12" y1="16.8" x2="12.01" y2="16.8"/>',
+          tr("So funktioniert’s", "How It Works"))}
+        ${footerRow('id="openTablatureKnowledgeRefBtn"', "t-lilac",
+          '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+          getCategoryKnowledgeRefInfo("tablature").shortLabel, getTheoryExamplesLabel())}
+      </div>
+    </section>`;
+}
+
 function renderNotationCategoryPage(container, activeSection, categoryKey) {
   const variants = activeSection === "notation-build" ? NOTATION_BUILD_MODES : NOTATION_INTERVAL_MODES;
   let intervalMode = variants.includes(state.settings.mode) ? state.settings.mode : variants[0];
@@ -300,6 +340,12 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       ),
       meta: tf("{n} Stufen", "{n} Levels", { n: 5 }),
       isBeginner: true
+    },
+    {
+      id: "tab-read",
+      title: tr("Tabulatur", "Tablature"),
+      desc: tr("Lies Zahlen auf sechs Linien und finde Saite und Ton.", "Read numbers on six lines and find the string and the note."),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("tab-read").levels.length })
     }
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));
 
@@ -319,7 +365,8 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       });
       const groupedNotation = NOTATION_TYPE_ITEMS.map(item => ({
         ...item,
-        group: (item.id === "notation-keys" || isNotationSymbolsMode(item.id) || isNotationTheoryMode(item.id)) ? groupKeysSymbols : groupNotes
+        group: item.id === "tab-read" ? tr("Gitarre", "Guitar")
+          : (item.id === "notation-keys" || isNotationSymbolsMode(item.id) || isNotationTheoryMode(item.id)) ? groupKeysSymbols : groupNotes
       }));
       renderCategoryTypeMenu(container, categoryKey, groupedNotation);
       return;
@@ -481,7 +528,11 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       </div>
     `;
 
-    if (selectedNotType.id === "notation-keys") {
+    if (selectedNotType.id === "tab-read") {
+      container.innerHTML = renderTablaturePageHtml();
+      document.getElementById("openTablatureHelpBtn")?.addEventListener("click", () => openCategoryHelpPage(categoryKey));
+      document.getElementById("openTablatureKnowledgeRefBtn")?.addEventListener("click", () => openKnowledgeRef("tablature", { returnView: "category" }));
+    } else if (selectedNotType.id === "notation-keys") {
       container.innerHTML = `
         <div class="subpage-section">
           <h3 class="subpage-section-title">${formatStackedParenTitle(tr("Tonarten-Blattspiel (Generalvorzeichen)", "Key-Signature Sight-Reading"))}</h3>
@@ -670,7 +721,8 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         if (isSingMatchMode(launchNotation)) {
           state.setMode(launchNotation);
           state.setSingMatchLevel(launchNotation, notationLvl);
-        } else state.setNotationLevel(launchNotation, notationLvl);
+        } else if (isTabMode(launchNotation)) applyModeAndLevelFromConfig({ mode: launchNotation, level: notationLvl });
+        else state.setNotationLevel(launchNotation, notationLvl);
         state.exerciseReturnView = "category";
         switchView("exercise");
       });

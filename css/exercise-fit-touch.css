@@ -6146,3 +6146,44 @@
     padding-inline: 4px;
   }
 }
+
+/* ---------- Tabs lesen (js/tab-read.js) ---------- */
+#viewExercise.fit-2 .tab-read-panel svg {
+  max-height: 108px;
+}
+#viewExercise.fit-2 .tab-string-grid .tab-string-btn {
+  min-height: 52px;
+}
+#viewExercise.fit-3 .tab-read-panel svg {
+  max-height: 92px;
+}
+#viewExercise.fit-3 .tab-string-grid .tab-string-btn {
+  min-height: 46px;
+}
+/* Flaches Querformat: vier Zahlen ohne „TAB“, sonst fielen die Ziffern in der schmalen Spalte auf rund 10 px */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .tab-read-wide {
+    display: none;
+  }
+  #viewExercise .tab-read-flat {
+    display: block;
+  }
+  #viewExercise .tab-read-panel svg {
+    max-height: 84px;
+  }
+}
+/* Schmale Bühne: Sticker klein an den Rand, sonst bricht „G-Saite, 2. Bund“ ab (wie bei den Diktaten) */
+@media (orientation: landscape) and (max-width: 640px) and (max-height: 540px) {
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-read-panel) #centralStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.4px;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0.3rem;
+    width: 34px;
+    height: 34px;
+    margin-block: auto;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-read-panel) #centralStageCard :is(.stage-sub, .stage-main, .stage-desc) {
+    padding-inline: 2.1rem 0;
+  }
+}

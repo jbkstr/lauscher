@@ -385,6 +385,13 @@ module.exports = (t) => {
         async wrong() { sb.handleSoundstageZoneAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
       };
     }
+    if (ex.isTabKeyboard) {
+      return {
+        name: "tab/klaviatur",
+        async correct() { sb.handleAnswer(ex.targetItem.key, null); },
+        async wrong() { sb.handleAnswer(String((ex.targetItem.pc + 1) % 12), null); },
+      };
+    }
     if (Array.isArray(ex.choices) && ex.choices.length > 1 && ex.targetItem) {
       return {
         name: `auswahl/${type}`,

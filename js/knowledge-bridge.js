@@ -21,6 +21,7 @@ const KNOWLEDGE_REF_TRAIN_CATEGORY = {
   "rhythm-instruments": "rhythm",
   notation: "notation",
   "notation-symbols": "notation",
+  tablature: { category: "notation", sectionId: "tab-read" },
   vocals: "warmup",
   "sing-and-play": "warmup",
   intonation: { category: "interval", sectionId: "intonation" },
@@ -388,7 +389,7 @@ function openWhySoundModal() {
           })
         : tf("Unterschied: {n} Halbtöne.", "Difference: {n} semitones.", { n }, {
             fr: "Différence : {n} demi-tons.", es: "Diferencia: {n} semitonos.", it: "Differenza: {n} semitoni.",
-            pl: "Różnica: {n} półtonów.", tr: "Fark: {n} yarım ses.", uk: "Різниця: {n} півтонів.",
+            pl: "Różnica: {n} {n|półton|półtony|półtonów}.", tr: "Fark: {n} yarım ses.", uk: "Різниця: {n} {n|півтон|півтони|півтонів}.",
             ur: "فرق: {n} نیم سُر۔", ar: "الفرق: {n} أنصاف نغمات."
           });
     }
@@ -439,6 +440,7 @@ function resolveTrainEarTarget(target) {
 
 function getTrainEarTargetLabel(categoryKey, sectionId = null) {
   if (sectionId === "jazz-voicings" || sectionId === "jazz-progressions" || sectionId === "jazz-phrases") return getLocalizedMixModeLabel(sectionId);
+  if (sectionId === "tab-read") return tr("Tabulatur", "Tablature");
   if (sectionId === "intonation") {
     return tr("Intonations-Trainer (zu hoch / zu tief)", "Intonation Trainer (too high / too low)", {
       fr: "Entraîneur d’intonation (trop haut / trop bas)",
