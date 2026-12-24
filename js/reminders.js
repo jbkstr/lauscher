@@ -3,18 +3,18 @@
  * - Nur sichtbar, wenn das Capacitor-Plugin LocalNotifications vorhanden ist (im Browser ausgeblendet).
  * - Einstellungen in localStorage (lauschebaer_reminder_prefs_v1); werden auch im Profil-Export mitgesichert.
  * - Fragt die Berechtigung erst an, wenn der Nutzer Erinnerungen aktiv einschaltet (Onboarding oder Einstellungen).
- * - Koppelt die Erinnerungen an das App-interne Übungs-Tracking (Übungstage, Tagesleistung, Serie, Wochenziel,
- *   sichere Stufen, Auffrisch-Bedarf, knifflige Paare, Meilensteine & Profilname) und plant konkrete kommende
- *   Termine (IDs 7101–7121) in der warmen, druckfreien Lauscher-Stimme – ohne Cloud/Server.
+ * - Plant konkrete Termine (IDs ab 7101) im Voraus auf dem Gerät, ohne Cloud/Server. Die Texte laden ein statt zu
+ *   mahnen, folgen dem Lernstand (Auffrischen, Verwechslungen, sichere Stufen, Wochenziel) und führen beim Antippen
+ *   dorthin, wovon sie sprechen. Bleibt die App lange zu, werden sie seltener und hören auf.
  */
 "use strict";
 
 const REMINDER_PREFS_STORAGE_KEY = "lauschebaer_reminder_prefs_v1";
 const REMINDER_NOTIFICATION_ID_BASE = 7101;
-const REMINDER_MAX_SCHEDULED_OCCURRENCES = 21; // IDs 7101–7121 (sicher unter iOS-Limit 64; bei 3 Tagen/Woche = 7 Wochen)
+const REMINDER_MAX_SCHEDULED_OCCURRENCES = 21; // IDs 7101–7121 werden vor jedem neuen Plan gelöscht (iOS-Limit 64)
 const REMINDER_HORIZON_DAYS = 42;              // bis zu 6 Wochen vorausplanen
+const REMINDER_FULL_RHYTHM_DAYS = 14;          // so lange alle gewählten Tage, danach höchstens einmal pro Woche
 const REMINDER_MIN_LEAD_MS = 60 * 1000;        // heute nicht planen, wenn Termin < 60 s entfernt
-const REMINDER_INTENSE_DAY_TASKS = 10;         // ab 10 Aufgaben (oder Tagesrunde / Prüfung) = „fleißig geübt“
 const REMINDER_CONTENT_REFRESH_DEBOUNCE_MS = 1500;
 const REMINDER_DEFAULT_DAYS = [1, 3, 5];       // Montag, Mittwoch, Freitag (0 = Sonntag … 6 = Samstag)
 const REMINDER_DEFAULT_TIME = "18:30";
@@ -26,6 +26,7 @@ let _localReminderActionBound = false;
 let _localReminderScheduleTimer = null;
 let _localReminderContentRefreshTimer = null;
 let _localReminderLastSignature = "";
+let _localReminderPracticedDay = "";           // nur im Arbeitsspeicher, siehe noteReminderPracticeToday()
 let _localReminderSyncGen = 0;
 let _localReminderSyncChain = Promise.resolve();
 
@@ -136,118 +137,71 @@ function formatReminderLocalDateKey(dateObj) {
   return `${y}-${m}-${d}`;
 }
 
-/**
- * Rundet die Gesamtanzahl gelöster Aufgaben für „Mehr als {n} Aufgaben…“ ab,
- * sodass der Wert immer ehrlich stimmt und die Signatur nur an Meilensteinen wechselt.
- */
-function getReminderSolvedMilestone(totalSolved) {
-  const n = Math.floor(Number(totalSolved) || 0);
-  if (n <= 25) return 0;
-  if (n <= 100) return Math.floor((n - 1) / 25) * 25;
-  if (n <= 500) return Math.floor((n - 1) / 50) * 50;
-  if (n <= 1000) return Math.floor((n - 1) / 100) * 100;
-  return Math.floor((n - 1) / 250) * 250;
+// ---------- STAND DER ÜBENDEN ----------
+
+/** Kategorie einer Übung, z. B. "interval" ("" = unbekannt oder im Entdecker-Modus ausgeblendet) */
+function getReminderCategory(modeOrNodeKey) {
+  const rawMode = String(modeOrNodeKey || "").split(":")[0];
+  const mode = rawMode === "rhythm-tap-read" ? "rhythm-tap" : rawMode;
+  return isModeAllowedInExplorerMix(mode) ? MODE_CATEGORY_MAP[mode] || "" : "";
 }
 
-/**
- * Ordnet einen Übungsmodus dem kurzen, lokalisierten Kategorienamen zu (z. B. „Intervalle“, „Akkorde“),
- * damit standabhängige Erinnerungen natürlich klingen.
- */
-function getReminderTopicCategoryKey(mode) {
-  const m = String(mode || "");
-  if (!m) return "";
-  if (m === "interval-chords" || m.startsWith("chord-") || m === "midi-chord") return "home.catChords";
-  if (m.startsWith("interval-") || m === "midi-interval" || m === "intonation") return "home.catIntervals";
-  if (m === "cadence" || m === "cadence-minor") return "home.catCadences";
-  if (m === "solfege") return "home.catSolfege";
-  if (m === "melody") return "home.catMelodies";
-  if (m.startsWith("modes-") || m === "midi-scale") return "home.catModes";
-  if (m.startsWith("rhythm-")) return "home.catRhythm";
-  if (m.startsWith("notation-")) return "home.catNotation";
-  if (m.startsWith("sing-") || m === "warmup") return "home.catWarmup";
-  if (m.startsWith("prod-")) return "home.catProduction";
-  return "";
-}
-
-function getReminderCategoryLabelByKey(catKey) {
-  const map = {
-    interval: "home.catIntervals",
-    chords: "home.catChords",
-    cadence: "home.catCadences",
-    solfege: "home.catSolfege",
-    melody: "home.catMelodies",
-    modes: "home.catModes",
-    rhythm: "home.catRhythm",
-    notation: "home.catNotation",
-    warmup: "home.catWarmup",
-    production: "home.catProduction"
-  };
-  const i18nKey = map[String(catKey || "")];
-  if (i18nKey && typeof getStaticI18nText === "function") {
-    const label = getStaticI18nText(i18nKey);
-    if (label) return label;
-  }
-  if (typeof getCategoryTitle === "function" && catKey) return getCategoryTitle(catKey);
-  return "";
-}
-
-function getReminderTopicLabelForMode(mode) {
-  const i18nKey = getReminderTopicCategoryKey(mode);
-  if (!i18nKey) return "";
-  return (typeof getStaticI18nText === "function" && getStaticI18nText(i18nKey)) || "";
-}
-
-function getReminderCurrentTopicLabel() {
+/** Kategorie der zuletzt gestarteten Übung */
+function getReminderCurrentCategory() {
   if (!state?.profile || state.profile.hasPracticed === false) return "";
-  const lastMode = state.profile.practice?.mode || state.settings?.mode || "";
-  return getReminderTopicLabelForMode(lastMode);
+  return getReminderCategory(state.profile.practice?.mode || state.settings?.mode);
 }
 
-function getReminderTrickyPairText() {
-  if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return "";
-  if (typeof getTrickySpots !== "function" || typeof getTrickySpotLabels !== "function") return "";
-  const spot = getTrickySpots(1)[0];
+/**
+ * „Gerade knifflig“ mit derselben Schwelle wie auf der Startseite. Verwechslungen klingen ab, deshalb sagt
+ * daysValid, wie viele Tage der Hinweis dort noch zu sehen ist.
+ */
+function getReminderTrickyPair() {
+  const spot = isProgressHintsEnabled() ? getTrickySpots(1, TRICKY_HOME_MIN_SCORE)[0] : null;
   const labels = spot ? getTrickySpotLabels(spot) : null;
-  if (!labels) return "";
-  return typeof getTrickySpotPairText === "function" ? getTrickySpotPairText(labels) : `${labels.a} ↔ ${labels.b}`;
+  if (!labels) return null;
+  return {
+    text: getTrickySpotPairText(labels),
+    daysValid: Math.floor(REVIEW_WEIGHT_HALF_LIFE_DAYS * Math.log2(spot.score / TRICKY_HOME_MIN_SCORE))
+  };
 }
 
-function getReminderRefreshTopicLabel() {
-  if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return "";
-  if (typeof getPracticeNodesNeedingRefresh !== "function") return "";
-  const explorerOn = typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled();
-  const focused = typeof getFocusedHomeCategories === "function" ? getFocusedHomeCategories(state?.profile) : new Set();
-  const due = getPracticeNodesNeedingRefresh(nodeKey => {
-    const mode = String(nodeKey || "").split(":")[0];
-    if (explorerOn && typeof isModeAllowedInExplorerMix === "function" && !isModeAllowedInExplorerMix(mode)) {
-      return false;
-    }
-    if (focused.size > 0 && typeof getCategoryForMode === "function") {
-      const cat = getCategoryForMode(mode);
-      if (!cat || !focused.has(cat)) return false;
-    }
-    return true;
-  });
-  if (!due.length) return "";
-  const mode = String(due[0].nodeKey || "").split(":")[0];
-  return getReminderTopicLabelForMode(mode);
-}
-
-function getReminderMasteredLevelsCount() {
-  if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return 0;
+/**
+ * Ab welchem Tag je Kategorie eine sichere Stufe zum Auffrischen ansteht, frühester zuerst: [{ category, day }].
+ * Auch künftige Tage, damit eine Wochen vorher geplante Erinnerung zum richtigen Zeitpunkt darauf hinweist.
+ */
+function getReminderRefreshPlan(today) {
   const all = state?.profile?.levelStats;
-  if (!all || typeof all !== "object") return 0;
-  let count = 0;
-  for (const rec of Object.values(all)) {
-    if (Array.isArray(rec) && rec[4] === 1) count += 1;
+  if (!all || !isProgressHintsEnabled()) return [];
+  const focused = getFocusedHomeCategories(state.profile);
+  const firstDays = new Map();
+  for (const [nodeKey, rec] of Object.entries(all)) {
+    if (!Array.isArray(rec) || rec[4] !== 1 || !(rec[6] > 0)) continue;
+    const category = getReminderCategory(nodeKey);
+    if (!category || (focused.size > 0 && !focused.has(category))) continue;
+    if (isPracticeNodeSuperseded(nodeKey, all, today)) continue;
+    // Gleiche Bedingung wie isNodeRefreshNeeded()
+    const day = rec[7] > 0 ? rec[6] : Math.max(rec[6], rec[2] + NODE_REFRESH_IDLE_DAYS);
+    if (!(firstDays.get(category) <= day)) firstDays.set(category, day);
   }
-  return count;
+  return [...firstDays].map(([category, day]) => ({ category, day })).sort((a, b) => a.day - b.day);
+}
+
+/** Kategorien mit den meisten sicheren Stufen: [{ category, count }]. Zählt wie die Meilensteine. */
+function getReminderMasteredTopics() {
+  if (!isProgressHintsEnabled()) return [];
+  const counts = new Map();
+  getMasteredLevels().forEach(({ mode }) => {
+    const category = getReminderCategory(mode);
+    if (category) counts.set(category, (counts.get(category) || 0) + 1);
+  });
+  return [...counts].map(([category, count]) => ({ category, count })).sort((a, b) => b.count - a.count).slice(0, 3);
 }
 
 /**
  * Sammelt alle Übungstage ("JJJJ-MM-TT") bis einschließlich todayKey aus der Übungsstatistik (Tages-Liste,
- * Tages-Zähler, Tages-Protokoll), sortiert und eindeutig. Prüfungen zählen nicht: Aus ihnen ließe sich sonst
- * eine Serie für Zeiten ableiten, in denen die Statistik aus war.
+ * Tages-Zähler, Tages-Protokoll), sortiert und eindeutig. Prüfungen zählen nicht: Aus ihnen ließen sich sonst
+ * Übungstage für Zeiten ableiten, in denen die Statistik aus war.
  */
 function getReminderPracticeDays(stats, todayKey) {
   const set = new Set();
@@ -272,7 +226,7 @@ function getReminderPracticeDays(stats, todayKey) {
 
 /**
  * Letzter Tag mit Übung, abgelesen am Lernfortschritt (Stand je Stufe, letzte Tagesrunde, Prüfungen). Damit passen
- * Erinnerungen auch ohne Übungsstatistik: kein „erste Runde“ für Geübte und keine am Tag einer Übung.
+ * Erinnerungen auch ohne Übungsstatistik und kommen nicht am Tag einer Übung.
  */
 function getReminderLastProgressDay(stats, examHistory, todayKey) {
   const days = [
@@ -283,683 +237,405 @@ function getReminderLastProgressDay(stats, examHistory, todayKey) {
   return days.sort().pop() || "";
 }
 
-/**
- * Zählt aufeinanderfolgende Übungstage bis zum letzten bekannten Übungstag.
- */
-function computeReminderDayStreak(sortedDays) {
-  if (!Array.isArray(sortedDays) || sortedDays.length === 0) return 0;
-  let streak = 1;
-  for (let i = sortedDays.length - 1; i > 0; i--) {
-    if (diffReminderDayKeys(sortedDays[i], sortedDays[i - 1]) === 1) {
-      streak += 1;
-    } else {
-      break;
-    }
-  }
-  return streak;
+/** Kategorie, in der an diesem Tag wirklich geübt wurde ("" = nicht feststellbar) */
+function getReminderCategoryOfDay(dayKey) {
+  const day = parseReminderDayKeyToUtcDay(dayKey);
+  if (day === null) return "";
+  const categories = Object.entries(state?.profile?.levelStats || {})
+    .filter(([, rec]) => Array.isArray(rec) && rec[2] === day)
+    .map(([nodeKey]) => getReminderCategory(nodeKey))
+    .filter(Boolean);
+  const current = getReminderCurrentCategory();
+  return categories.includes(current) ? current : categories[0] || "";
 }
 
 /**
- * Ermittelt, was am letzten Übungstag gemacht wurde (Aufgabenanzahl, Tagesrunde, Prüfung, Hauptthema).
+ * Merkt sich nur im Arbeitsspeicher, dass heute geübt wurde. Einsingen, „Heute nur hören“ und Übungen ohne Stufe
+ * hinterlassen ohne Übungsstatistik keinen Tag im Profil, die Erinnerung am Abend soll trotzdem ausbleiben.
  */
-function getReminderLastPracticeSummary(lastDay, stats, examHistory) {
-  if (!lastDay) {
-    return {
-      tasks: 0,
-      dailyRound: false,
-      hadExam: false,
-      wasIntense: false,
-      topicLabel: ""
-    };
-  }
-  const dayCount = Number(stats?.practiceDayCounts?.[lastDay]) || 0;
-  const log = stats?.practiceDayLog && typeof stats.practiceDayLog === "object" ? stats.practiceDayLog[lastDay] : null;
-  const modes = log?.modes && typeof log.modes === "object" ? log.modes : {};
-  let logSolved = 0;
-  let topMode = "";
-  let topModeSolved = 0;
-  for (const [modeKey, pair] of Object.entries(modes)) {
-    if (!Array.isArray(pair)) continue;
-    const solved = Number(pair[0]) || 0;
-    if (solved < 1) continue;
-    logSolved += solved;
-    if (solved > topModeSolved) {
-      topModeSolved = solved;
-      topMode = modeKey;
-    }
-  }
-
-  const dayExams = Array.isArray(examHistory)
-    ? examHistory.filter(e => e?.completedAt && (typeof getLocalDateKey === "function" ? getLocalDateKey(e.completedAt) : formatReminderLocalDateKey(new Date(e.completedAt))) === lastDay)
-    : [];
-  const examQuestions = dayExams.reduce((sum, e) => sum + (Number(e.totalQuestions) || 0), 0);
-  const tasks = Math.max(dayCount, logSolved + examQuestions);
-  const dailyRound = Boolean(log?.dailyRound) || stats?.lastDailyRoundDay === lastDay;
-  const hadExam = dayExams.length > 0;
-  const wasIntense = tasks >= REMINDER_INTENSE_DAY_TASKS || dailyRound || hadExam;
-
-  let topicLabel = topMode ? getReminderTopicLabelForMode(topMode) : "";
-  if (!topicLabel && dayExams.length > 0 && dayExams[0].categoryKey) {
-    topicLabel = getReminderCategoryLabelByKey(dayExams[0].categoryKey);
-  }
-  return { tasks, dailyRound, hadExam, wasIntense, topicLabel };
+function noteReminderPracticeToday() {
+  const todayKey = getLocalDateKey(Date.now());
+  if (_localReminderPracticedDay === todayKey) return;
+  _localReminderPracticedDay = todayKey;
+  scheduleLocalRemindersContentRefresh();
 }
 
 function getCurrentReminderContext(nowDate = new Date()) {
-  const ref = nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
-  const todayKey = formatReminderLocalDateKey(ref);
-  const hintsOn = typeof isProgressHintsEnabled === "function" ? isProgressHintsEnabled() : true;
-  const achievementsOn = state?.profile?.showAchievements !== false;
-  const userName = typeof getProfileUserName === "function" ? getProfileUserName(true) : "";
+  const todayKey = formatReminderLocalDateKey(nowDate);
   const savedStats = state?.profile?.achievements?.stats || {};
   // Ausgeschaltete Übungsstatistik: Was früher gespeichert wurde, ist nicht mehr aktuell und bleibt außen vor
   const stats = isPracticeStatsEnabled() ? savedStats : { lastDailyRoundDay: savedStats.lastDailyRoundDay };
   const examHistory = Array.isArray(state?.profile?.examHistory) ? state.profile.examHistory : [];
 
-  const allPracticeDays = getReminderPracticeDays(stats, todayKey);
-  const lastStatsDay = allPracticeDays[allPracticeDays.length - 1] || "";
-  const lastProgressDay = getReminderLastProgressDay(stats, examHistory, todayKey);
-  const lastPracticeDay = lastStatsDay > lastProgressDay ? lastStatsDay : lastProgressDay;
-  const practicedToday = lastPracticeDay === todayKey;
-  const recentDayStreak = lastStatsDay === lastPracticeDay ? computeReminderDayStreak(allPracticeDays) : 0;
-  const totalPracticeDays = allPracticeDays.length;
-  const totalSolved = Number(stats.solvedCount) || 0;
-  const dailyRoundsCompleted = Number(stats.dailyRoundsCompleted) || 0;
-  const unlockedAchievementsCount = achievementsOn && typeof getUnlockedAchievementCount === "function"
-    ? getUnlockedAchievementCount()
-    : 0;
-  const hasPracticed = Boolean(
-    state?.profile?.hasPracticed !== false &&
-    (lastPracticeDay || totalSolved > 0 || examHistory.length > 0)
-  );
+  const practiceDays = getReminderPracticeDays(stats, todayKey);
+  const lastPracticeDay = [
+    practiceDays[practiceDays.length - 1] || "",
+    getReminderLastProgressDay(stats, examHistory, todayKey),
+    _localReminderPracticedDay === todayKey ? todayKey : ""
+  ].sort().pop();
+  // Nur bestandene Prüfungen nennen: Lob ohne Grundlage hilft nicht. Kombi-Prüfungen haben kein eigenes Thema.
+  const passedExam = examHistory.find(entry => entry?.completedAt && getLocalDateKey(entry.completedAt) === lastPracticeDay
+    && Number(entry.percent) >= EXAM_REFRESH_PASS_PERCENT && entry.categoryKey !== "mixed");
 
-  const lastSummary = getReminderLastPracticeSummary(lastPracticeDay, stats, examHistory);
-  const topicLabel = getReminderCurrentTopicLabel();
-  const lastPracticeTopicLabel = lastSummary.topicLabel || topicLabel;
-  const trickyPair = getReminderTrickyPairText();
-  const refreshTopicLabel = getReminderRefreshTopicLabel();
-  const masteredLevelsCount = getReminderMasteredLevelsCount();
-
-  const weeklyGoal = hintsOn && typeof getWeeklyGoalDays === "function" ? getWeeklyGoalDays() : 0;
-  const hasWeeklyGoal = weeklyGoal > 0;
-  let weekDone = 0;
-  let weekStartKey = "";
-  let weekEndKey = "";
-  if (typeof getCurrentWeekPracticeStats === "function") {
-    const week = getCurrentWeekPracticeStats(ref, allPracticeDays);
-    weekDone = Number(week.practicedCount) || 0;
-    if (Array.isArray(week.days) && week.days.length === 7) {
-      weekStartKey = week.days[0].key;
-      weekEndKey = week.days[6].key;
-    }
-  }
-
-  const rotationOffset = typeof getLevelStatsDay === "function"
-    ? getLevelStatsDay(ref.getTime())
-    : (parseReminderDayKeyToUtcDay(todayKey) || 0);
-
+  const week = getCurrentWeekPracticeStats(nowDate, practiceDays);
   return {
-    nowDate: ref,
+    nowDate,
     todayKey,
-    userName,
-    hintsOn,
-    achievementsOn,
-    hasPracticed,
-    practicedToday,
+    userName: getProfileUserName(true),
+    hasPracticed: state?.profile?.hasPracticed !== false,
+    practicedToday: lastPracticeDay === todayKey,
     lastPracticeDay,
-    lastPracticeTasks: lastSummary.tasks,
-    lastPracticeWasIntense: lastSummary.wasIntense,
-    lastPracticeDailyRound: lastSummary.dailyRound,
-    lastPracticeHadExam: lastSummary.hadExam,
-    lastPracticeTopicLabel,
-    recentDayStreak,
-    totalPracticeDays,
-    totalSolved,
-    dailyRoundsCompleted,
-    unlockedAchievementsCount,
-    masteredLevelsCount,
-    topicLabel,
-    trickyPair,
-    refreshTopicLabel,
-    weeklyGoal,
-    hasWeeklyGoal,
-    weekDone,
-    weekStartKey,
-    weekEndKey,
-    rotationOffset
+    lastPracticeCategory: getReminderCategoryOfDay(lastPracticeDay),
+    passedExamCategory: passedExam?.categoryKey || "",
+    currentCategory: getReminderCurrentCategory(),
+    trickyPair: getReminderTrickyPair(),
+    refreshPlan: getReminderRefreshPlan(parseReminderDayKeyToUtcDay(todayKey)),
+    masteredTopics: getReminderMasteredTopics(),
+    weeklyGoal: isProgressHintsEnabled() ? getWeeklyGoalDays() : 0,
+    weekDone: week.practicedCount,
+    weekStartKey: week.days[0].key,
+    roundMinutes: getDailyRoundMinutes(getDailyRoundLength())
   };
 }
 
-/**
- * Webt den Profilnamen gelegentlich (ca. jede 3. Erinnerung) warm und grammatikalisch
- * sauber vor die Nachricht – nie aufdringlich und nie bei bereits personalisierten Texten.
- */
+// ---------- TEXTE ----------
+// Leitlinien (Einzelheiten: .claude/rules/native-apps.md):
+// - Einladen statt mahnen: Niemand wartet, nichts geht verloren, es gibt nichts aufzuholen.
+// - Rückmeldung nennt Können (sichere Stufen, bestandene Prüfung), nie Mengen oder Tage in Folge.
+// - Nur behaupten, was der gespeicherte Stand hergibt. Der Text wird bis zu sechs Wochen vorher geschrieben.
+// - Der Tipp führt dorthin, wovon der Text spricht: "home", "round" (Tagesrunde) oder "category:<schlüssel>".
+
+function createReminderMessage(text, target = "round") {
+  return { text, target };
+}
+
+function createReminderCategoryMessage(category, buildText) {
+  return createReminderMessage(buildText(getCategoryTitle(category)), `category:${category}`);
+}
+
+/** Vor der ersten Aufgabe: kleinster Schritt, Fehler gehören dazu */
+function buildReminderFirstMessages() {
+  return [
+    createReminderMessage(tr(
+      "Deine erste Hörrunde darf winzig sein: Play tippen, zuhören, raten. Fehler gehören dazu.",
+      "Your first listening round can be tiny: tap Play, listen, take a guess. Mistakes are part of it."
+    ), "home"),
+    createReminderMessage(tr(
+      "Neugierig, was du schon hörst? Probier eine einzige Aufgabe, mehr muss es nicht sein.",
+      "Curious what you can already hear? Try a single task, that's all it takes."
+    ), "home")
+  ];
+}
+
+/** Am Tag nach dem Üben: Erinnern mit Abstand festigt mehr als sofortiges Wiederholen */
+function buildReminderNextDayMessages(ctx) {
+  const list = [createReminderMessage(tr(
+    "Gestern geübt, heute kurz wiederholt: Mit etwas Abstand bleibt Gehörtes besser hängen.",
+    "Practised yesterday, a short repeat today: with a little space in between, sounds stick better."
+  ))];
+  if (ctx.lastPracticeCategory) {
+    list.unshift(createReminderCategoryMessage(ctx.lastPracticeCategory, topic => tf(
+      "Eine Nacht später: Was ist von „{topic}“ hängen geblieben? Ein paar Aufgaben zeigen es dir.",
+      "One night later: how much of “{topic}” has stuck? A few tasks will tell you.",
+      { topic }
+    )));
+  }
+  return list;
+}
+
+function buildReminderExamMessage(category) {
+  return createReminderMessage(tf(
+    "Gestern hast du die Prüfung „{topic}“ bestanden. Heute darf es etwas Leichtes sein, zum Beispiel „Heute nur hören“.",
+    "You passed the “{topic}” exam yesterday. Today can be something light, like “Just listening today”.",
+    { topic: getCategoryTitle(category) }
+  ));
+}
+
+/** Eine sichere Stufe steht zum Auffrischen an (wachsende Abstände, js/categories.js) */
+function buildReminderRefreshMessage(category) {
+  return createReminderCategoryMessage(category, topic => tf(
+    "Bei „{topic}“ ist eine sichere Stufe wieder dran. {n} Aufgaben genügen zum Auffrischen.",
+    "A mastered level in “{topic}” is due again. {n} tasks are enough to refresh it.",
+    { topic, n: NODE_REFRESH_CHECK_TASKS }
+  ));
+}
+
+/** Nach einer Woche und mehr: Wiedereinstieg ohne Aufholen */
+function buildReminderComebackMessages() {
+  return [
+    createReminderMessage(tr(
+      "Du musst nichts aufholen. Fang einfach mit etwas Vertrautem an.",
+      "There's nothing to catch up on. Just start with something familiar."
+    )),
+    createReminderMessage(tr(
+      "Länger nicht geübt? Vieles kommt schneller zurück, als du denkst. Eine kurze Runde reicht zum Ankommen.",
+      "Been a while? Much of it comes back faster than you'd think. One short round is enough to settle in."
+    ))
+  ];
+}
+
+/** Letzte Erinnerung des Plans: sagt offen, dass es jetzt still wird */
+function buildReminderFarewellMessage() {
+  return createReminderMessage(tr(
+    "Das ist vorerst meine letzte Erinnerung. Wenn du Lauscher wieder öffnest, melde ich mich an deinen Tagen zurück.",
+    "This is my last reminder for now. Open Lauscher again and I'll be back on your chosen days."
+  ), "home");
+}
+
+/** Wochenziel: Stand der Woche, in der die Erinnerung erscheint. Ist es nicht mehr zu schaffen, bleibt es unerwähnt. */
+function getReminderWeeklyGoalMessage(ctx, slot) {
+  const goal = ctx.weeklyGoal;
+  const daysIntoPlan = goal > 0 ? diffReminderDayKeys(slot.dateKey, ctx.weekStartKey) : null;
+  if (daysIntoPlan === null || daysIntoPlan < 0) return null;
+  const weekday = daysIntoPlan % 7;
+  // In späteren Wochen wurde bis dahin nicht geübt, sonst wäre der Plan neu geschrieben
+  const done = daysIntoPlan < 7 ? ctx.weekDone : 0;
+  if (done >= goal) {
+    return createReminderMessage(tf(
+      "Dein Wochenziel ({goal} Tage) ist geschafft. Alles Weitere ist Zugabe.",
+      "You've reached your weekly goal ({goal} days). Anything more is an encore.",
+      { goal }
+    ));
+  }
+  if (goal - done > 7 - weekday) return null;
+  if (done > 0) {
+    return createReminderMessage(tf(
+      "Dein Wochenziel steht bei {done} von {goal} Tagen. Passt heute eine kurze Runde?",
+      "Your weekly goal stands at {done} of {goal} days. Would a short round fit in today?",
+      { done, goal }
+    ));
+  }
+  return weekday <= 2 ? createReminderMessage(tf(
+    "Neue Woche, neuer Anfang: {goal} Übungstage hast du dir vorgenommen. Verteil sie, wie es dir passt.",
+    "New week, fresh start: you're aiming for {goal} practice days. Spread them however it suits you.",
+    { goal }
+  )) : null;
+}
+
+function buildReminderProgressMessages(ctx, slot) {
+  const mastered = ctx.masteredTopics.map(({ category, count }) => createReminderCategoryMessage(category, topic => count === 1
+    ? tf(
+        "Bei „{topic}“ hast du eine Stufe sicher im Ohr. Worauf hast du als Nächstes Lust?",
+        "You've mastered a level in “{topic}”. What would you like to try next?",
+        { topic }
+      )
+    : tf(
+        "Sichere Stufen bei „{topic}“: {n}. Worauf hast du als Nächstes Lust?",
+        "Mastered levels in “{topic}”: {n}. What would you like to try next?",
+        { topic, n: count }
+      )));
+  return [getReminderWeeklyGoalMessage(ctx, slot), ...mastered].filter(Boolean);
+}
+
+/** Passend zum eigenen Lernstand: gestern Geübtes, fälliges Auffrischen, Verwechslungen, aktuelles Thema */
+function buildReminderLearningMessages(ctx, slot) {
+  const list = slot.daysSinceLastPractice === 1 ? buildReminderNextDayMessages(ctx) : [];
+  ctx.refreshPlan.filter(({ day }) => day <= slot.day).forEach(({ category }) => list.push(buildReminderRefreshMessage(category)));
+  if (ctx.trickyPair && slot.daysFromNow <= ctx.trickyPair.daysValid) {
+    list.push(createReminderMessage(tf(
+      "Zum Verwechseln ähnlich: {pair}. Ein kurzer Vergleich hilft beim Unterscheiden.",
+      "Easy to mix up: {pair}. A quick comparison helps you tell them apart.",
+      { pair: ctx.trickyPair.text }
+    ), "home"));
+  }
+  if (ctx.currentCategory) {
+    list.push(createReminderCategoryMessage(ctx.currentCategory, topic => tf(
+      "Lust auf eine kurze Runde „{topic}“?",
+      "Fancy a short round of “{topic}”?",
+      { topic }
+    )));
+  }
+  return list;
+}
+
+/** Kleine Höraufgaben, die schon beim Lesen wirken, auch wenn die App zu bleibt */
+function buildReminderListeningPrompts() {
+  return [
+    createReminderMessage(tr(
+      "Kleine Höraufgabe: Welcher Klang um dich herum ist gerade der tiefste?",
+      "A little listening task: which sound around you is the lowest right now?"
+    )),
+    createReminderMessage(tr(
+      "Welches Lied hast du im Kopf? Summ die letzte Zeile: Kommt sie zur Ruhe oder bleibt sie offen?",
+      "Which song is in your head? Hum its last line: does it come to rest or stay open?"
+    )),
+    createReminderMessage(tr(
+      "Klopf einen ruhigen Puls und zähl bis acht. Bleibt er gleichmäßig?",
+      "Tap a calm pulse and count to eight. Does it stay even?"
+    )),
+    createReminderMessage(tr(
+      "Achte auf das nächste Geräusch: Steigt es, fällt es oder bleibt es gleich hoch?",
+      "Listen for the next sound you hear: does it rise, fall or stay at the same pitch?"
+    ))
+  ];
+}
+
+/** Einladungen mit ehrlicher Dauer, freier Wahl und einem festen Platz im Alltag */
+function buildReminderInvitations(ctx) {
+  const list = [
+    createReminderMessage(tf(
+      "Deine Tagesrunde dauert rund {n} Minuten. Passt sie gerade?",
+      "Your daily round takes about {n} minutes. Does it fit right now?",
+      { n: ctx.roundMinutes }
+    )),
+    createReminderMessage(tr(
+      "Etwas Vertrautes oder etwas Neues? Heute entscheidest du.",
+      "Something familiar or something new? It's your call today."
+    ), "home"),
+    createReminderMessage(tr(
+      "Tipp: Häng deine Tagesrunde an etwas Festes, etwa nach dem Frühstück oder vor dem Instrument. So wird sie leichter zur Gewohnheit.",
+      "Tip: link your daily round to something fixed, like after breakfast or before you play. That makes it easier to become a habit."
+    )),
+    createReminderMessage(tr(
+      "Gerade unpassend? Such dir einen Moment, der heute ohnehin kommt, zum Beispiel nach dem Essen.",
+      "Not a good time? Pick a moment that's coming up today anyway, like after your next meal."
+    )),
+    createReminderMessage(tr(
+      "Kurz und öfter hilft deinem Gehör mehr als lang und selten. Heute eine kurze Runde?",
+      "Short and often helps your ear more than long and rarely. A short round today?"
+    ))
+  ];
+  if (LISTENING_PAUSE_ENABLED) {
+    list.push(createReminderMessage(tr(
+      "Keine Lust auf Aufgaben? In der Tagesrunde gibt es auch „Heute nur hören“.",
+      "Not in the mood for tasks? The daily round also offers “Just listening today”."
+    )));
+  }
+  return list;
+}
+
+/** Setzt den Profilnamen vor die Nachricht. Nur gelegentlich nutzen, sonst nutzt er sich ab. */
 function applyReminderPersonalGreeting(message, userName, seed = 0) {
   const msg = String(message || "").trim();
   const name = String(userName || "").trim();
   if (!msg || !name) return msg;
-  if (msg.toLowerCase().includes(name.toLowerCase())) return msg;
-  const idx = Math.abs(Math.trunc(Number(seed) || 0)) % 3;
-  if (idx === 0) {
-    return tf("Hey {name}! {msg}", "Hey {name}! {msg}", { name, msg });
-  }
-  if (idx === 1) {
-    return tf("Hallo {name}! {msg}", "Hi {name}! {msg}", { name, msg });
-  }
-  return tf("Na, {name}? {msg}", "Ready, {name}? {msg}", { name, msg });
+  return Math.trunc(seed) % 2 === 0
+    ? tf("Hey {name}! {msg}", "Hey {name}! {msg}", { name, msg })
+    : tf("Hallo {name}! {msg}", "Hi {name}! {msg}", { name, msg });
 }
+
+// ---------- PLAN ----------
 
 /**
- * Erzeugt standabhängige Texte passend zum genauen Abstand seit dem letzten Übungstag
- * (1 = gestern, 2–3 = neulich, 4–6 = kurze Pause, 7+ = längere Pause, null = allererste Runde).
+ * Die nächsten Termine ab nowDate. Heute entfällt, wenn schon geübt wurde oder die Uhrzeit vorbei ist.
+ * Öffnet niemand die App, werden die Termine nach zwei Wochen seltener (höchstens einer je Woche) und enden nach
+ * sechs Wochen. Jedes Öffnen schreibt den Plan neu und beginnt wieder mit allen gewählten Tagen.
  */
-function buildReminderRecencyMessages(ctx = {}, daysSinceLastPractice = null) {
-  const list = [];
-  const topic = String(ctx.lastPracticeTopicLabel || ctx.topicLabel || "").trim();
-  const streak = Math.max(0, Math.trunc(Number(ctx.recentDayStreak) || 0));
-
-  if (daysSinceLastPractice === null || ctx.hasPracticed === false) {
-    list.push(
-      tr(
-        "Bereit für deine erste kleine Hörrunde? Kein Druck, einfach mal reinlauschen. 🎧",
-        "Ready for your very first short listening round? No pressure, just have a listen. 🎧"
-      ),
-      tr(
-        "Meine Waschbär-Ohren warten auf unsere erste Runde – 5 Minuten reichen zum Kennenlernen. 🎧",
-        "My raccoon ears are ready for our first round — 5 minutes is plenty to get started. 🎧"
-      ),
-      tr(
-        "Lust auf die ersten paar Klänge? Einfach auf Play tippen und entdecken, wie’s klingt. 🎧",
-        "Ready for your first few sounds? Just tap Play and discover how they feel. 🎧"
-      )
-    );
-    return list;
-  }
-
-  if (daysSinceLastPractice === 1) {
-    if (ctx.lastPracticeWasIntense) {
-      list.push(tr(
-        "Du hast gestern fleißig geübt – warum nicht auch heute eine kleine Runde? 🎧",
-        "You practised so well yesterday — why not a quick round today too? 🎧"
-      ));
-    }
-    if (streak >= 2) {
-      list.push(tf(
-        "Schon {n} Tage am Stück geübt – warum nicht auch heute kurz reinlauschen? 🎧",
-        "{n} days of practice in a row already — why not tune in for a bit today too? 🎧",
-        { n: streak }
-      ));
-      list.push(tf(
-        "{n} Übungstage in Folge – deine Ohren sind im Schwung! Heute wieder 5 Minuten? 🎧",
-        "{n} practice days in a row — your ears are on a roll! Up for 5 minutes today? 🎧",
-        { n: streak }
-      ));
-    }
-    if (ctx.lastPracticeHadExam) {
-      list.push(tr(
-        "Stark, dass du gestern eine Prüfung gemeistert hast! Heute ganz entspannt ein paar Klänge? 🎧",
-        "Awesome job taking on an exam yesterday! Ready for a few relaxed sounds today? 🎧"
-      ));
-    }
-    if (ctx.lastPracticeDailyRound) {
-      list.push(tr(
-        "Deine Tagesrunde gestern war klasse – Lust, auch heute kurz die Ohren zu spitzen? 🎧",
-        "Great daily round yesterday — ready to tune your ears in for a few minutes today too? 🎧"
-      ));
-    }
-    if (ctx.lastPracticeWasIntense) {
-      if (topic) {
-        list.push(tf(
-          "Gestern lief’s rund bei „{topic}“ – heute Lust auf eine kleine Zugabe? 🎧",
-          "“{topic}” went great yesterday — fancy a short encore today? 🎧",
-          { topic }
-        ));
-      }
-      list.push(tr(
-        "Gestern warst du richtig im Hör-Flow! Lust, heute noch ein paar Klänge dranzuhängen? 🎧",
-        "You were really in the listening flow yesterday! Up for a few more sounds today? 🎧"
-      ));
-    } else {
-      list.push(tr(
-        "Schön, dass du gestern kurz reingehört hast – Lust auf die nächste kleine Runde heute? 🎧",
-        "Nice that you tuned in yesterday — up for the next short round today? 🎧"
-      ));
-      if (topic) {
-        list.push(tf(
-          "Gestern kurz bei „{topic}“ reingelauscht – Lust, heute entspannt weiterzumachen? 🎧",
-          "You dipped into “{topic}” yesterday — fancy continuing calmly today? 🎧",
-          { topic }
-        ));
-      }
-      list.push(tr(
-        "Gestern ein paar Töne, heute wieder ein paar – so lernt dein Gehör am liebsten. 🎧",
-        "A few notes yesterday, a few more today — that’s how your ear learns best. 🎧"
-      ));
-    }
-    return list;
-  }
-
-  if (daysSinceLastPractice >= 2 && daysSinceLastPractice <= 3) {
-    list.push(tr(
-      "Deine Ohren hatten kurz Verschnaufpause – Lust auf eine kleine Runde heute? 🎧",
-      "Your ears had a short breather — up for a quick round today? 🎧"
-    ));
-    if (topic) {
-      list.push(tf(
-        "Neulich lief „{topic}“ bei dir – Lust, heute gemütlich anzuknüpfen? 🎧",
-        "You worked on “{topic}” recently — ready to pick up calmly today? 🎧",
-        { topic }
-      ));
-    }
-    list.push(tr(
-      "Ein kurzer Hör-Impuls zwischendurch? Deine Ohren merken sich mehr, als du denkst. 🎧",
-      "A short listening spark in between? Your ears remember more than you think. 🎧"
-    ));
-    return list;
-  }
-
-  if (daysSinceLastPractice >= 4 && daysSinceLastPractice <= 6) {
-    list.push(tr(
-      "Ein paar ruhige Tage gehören dazu! Lust, heute wieder kurz reinzulauschen? 🎧",
-      "A few quiet days are part of the journey! Up for a short listen again today? 🎧"
-    ));
-    list.push(tr(
-      "Kein Druck, kein Aufholen – 5 entspannte Minuten reichen, und deine Ohren sind wieder da. 🎧",
-      "No pressure, nothing to catch up on — 5 calm minutes and your ears are right back in it. 🎧"
-    ));
-    if (topic) {
-      list.push(tf(
-        "Wie wär’s nach ein paar ruhigen Tagen mit einer gemütlichen Runde „{topic}“? 🎧",
-        "After a few quiet days, how about a cozy round of “{topic}”? 🎧",
-        { topic }
-      ));
-    }
-    list.push(tr(
-      "Pause tut dem Gehör oft richtig gut – Lust zu hören, was sich gesetzt hat? 🎧",
-      "A break often does your ear wonders — curious to hear what has settled in? 🎧"
-    ));
-    return list;
-  }
-
-  // 7+ Tage Pause (oder fallback bei 0)
-  list.push(
-    tr(
-      "Meine Waschbär-Ohren sind hellwach – Lust auf ein ganz entspanntes Wiederhören? 🎧",
-      "My raccoon ears are wide awake — up for a totally relaxed comeback session? 🎧"
-    ),
-    tr(
-      "Auch nach einer längeren Pause finden deine Ohren schnell wieder rein – 3 Minuten reichen. 🎧",
-      "Even after a longer break, your ears settle right back in — 3 minutes is plenty. 🎧"
-    ),
-    tr(
-      "Kein Punktestand, kein Stress: Einfach Play drücken und ein paar vertrauten Klängen lauschen. 🎧",
-      "No scores, no stress: just hit Play and listen to a few familiar sounds. 🎧"
-    ),
-    tr(
-      "Schön, wenn du mal wieder reinschaust – deine Tagesrunde wartet ganz geduldig auf dich. 🎧",
-      "Always lovely when you drop back in — your daily round is waiting patiently for you. 🎧"
-    )
-  );
-  return list;
-}
-
-/**
- * Erzeugt motivierende Fortschritts-Hinweise (Wochenziel, sichere Stufen, Übungstage,
- * gelöste Aufgaben, Tagesrunden, Meilensteine, Auffrischen & knifflige Paare).
- */
-function buildReminderProgressMessages(ctx = {}, options = {}) {
-  const list = [];
-  const sameWeek = options.sameCalendarWeek !== false;
-  const hintsOn = ctx.hintsOn !== false;
-  const achievementsOn = ctx.achievementsOn !== false;
-
-  const weeklyGoal = Math.max(0, Math.trunc(Number(ctx.weeklyGoal) || 0));
-  const weekDone = Math.max(0, Math.trunc(Number(ctx.weekDone) || 0));
-  if (hintsOn && (weeklyGoal > 0 || ctx.hasWeeklyGoal)) {
-    if (weeklyGoal > 0 && sameWeek) {
-      if (weekDone >= weeklyGoal) {
-        list.push(tf(
-          "Dein Wochenziel ({goal} Tage) hast du schon geschafft – heute nur ganz nach Lust und Laune? 🎧",
-          "You’ve already reached your weekly goal ({goal} days) — today is purely for fun if you feel like it! 🎧",
-          { goal: weeklyGoal }
-        ));
-      } else if (weeklyGoal - weekDone === 1) {
-        list.push(tf(
-          "Nur noch 1 Tag bis zu deinem Wochenziel ({done}/{goal}) – deine Ohren schaffen das im Vorbeigehen! 🎧",
-          "Just 1 more day to reach your weekly goal ({done}/{goal}) — your ears have got this! 🎧",
-          { done: weekDone, goal: weeklyGoal }
-        ));
-      } else if (weekDone > 0) {
-        list.push(tf(
-          "Diese Woche schon {done} von {goal} Tagen geschafft – noch ein ruhiger Baustein für dein Wochenziel? 🎧",
-          "Already {done} of {goal} days done this week — ready for one more calm step toward your goal? 🎧",
-          { done: weekDone, goal: weeklyGoal }
-        ));
-      } else {
-        list.push(tf(
-          "Frischer Start fürs Wochenziel ({goal} Tage) – wie wär’s heute mit dem ersten kleinen Baustein? 🎧",
-          "Fresh start for your weekly goal ({goal} days) — how about the first small step today? 🎧",
-          { goal: weeklyGoal }
-        ));
-      }
-    } else {
-      list.push(tr(
-        "Noch ein ruhiger Baustein für dein Wochenziel – deine Tagesrunde wartet. 🎧",
-        "One calm step towards your weekly goal — your daily round is ready. 🎧"
-      ));
-    }
-  }
-
-  const mastered = Math.max(0, Math.trunc(Number(ctx.masteredLevelsCount) || 0));
-  if (hintsOn && mastered === 1) {
-    list.push(tr(
-      "Deine erste Stufe sitzt schon sicher im Ohr – Lust, heute den nächsten Klang zu entdecken? 🎧",
-      "Your first level is already solid — ready to explore the next sound today? 🎧"
-    ));
-  } else if (hintsOn && mastered >= 2) {
-    list.push(tf(
-      "Schon {n} Stufen sicher im Ohr – dein Fortschritt kann sich hören lassen! Lust auf die nächste Runde? 🎧",
-      "Already {n} levels mastered — your progress is really taking shape! Up for the next round? 🎧",
-      { n: mastered }
-    ));
-  }
-
-  const totalDays = Math.max(0, Math.trunc(Number(ctx.totalPracticeDays) || 0));
-  if (totalDays >= 3) {
-    list.push(tf(
-      "Schon {n} Übungstage gesammelt – genau diese kleinen Schritte machen dein Gehör so stark. 🎧",
-      "Already {n} practice days collected — those small steps are what build a strong ear. 🎧",
-      { n: totalDays }
-    ));
-  }
-
-  const solvedMilestone = getReminderSolvedMilestone(ctx.totalSolved);
-  if (solvedMilestone >= 25) {
-    list.push(tf(
-      "Mehr als {n} Aufgaben hast du schon gelöst – deine Ohren leisten ganze Arbeit! Lust auf ein paar neue Klänge? 🎧",
-      "You’ve already solved over {n} tasks — your ears are doing wonderful work! Up for a few fresh sounds? 🎧",
-      { n: solvedMilestone }
-    ));
-  }
-
-  const dailyRounds = Math.max(0, Math.trunc(Number(ctx.dailyRoundsCompleted) || 0));
-  if (dailyRounds >= 3) {
-    list.push(tf(
-      "Schon {n} Tagesrunden geschafft – deine Ohren lieben diese kleinen Hörpausen. 🎧",
-      "Already {n} daily rounds completed — your ears love these short listening breaks. 🎧",
-      { n: dailyRounds }
-    ));
-  }
-
-  const unlockedCount = Math.max(0, Math.trunc(Number(ctx.unlockedAchievementsCount) || 0));
-  if (achievementsOn && unlockedCount >= 3) {
-    list.push(tf(
-      "Schon {n} Meilensteine gesammelt – Lust, heute gemütlich weiterzulauschen? 🎧",
-      "Already {n} milestones collected — up for a cozy listening session today? 🎧",
-      { n: unlockedCount }
-    ));
-  }
-
-  const refreshTopic = String(ctx.refreshTopicLabel || "").trim();
-  if (hintsOn && refreshTopic) {
-    list.push(tf(
-      "Eine sichere Stufe bei „{topic}“ freut sich aufs kurze Auffrischen – 5 Minuten reichen. 🎧",
-      "A mastered level in “{topic}” is ready for a quick refresh — 5 minutes is plenty. 🎧",
-      { topic: refreshTopic }
-    ));
-  }
-
-  const pair = String(ctx.trickyPair || "").trim();
-  if (hintsOn && pair) {
-    list.push(tf(
-      "Lust auf einen kurzen Vergleich ({pair})? 5 Minuten reichen. 🎧",
-      "Up for a quick comparison ({pair})? 5 minutes is enough. 🎧",
-      { pair }
-    ));
-  }
-
-  return list;
-}
-
-function buildReminderGeneralMessages(ctx = {}) {
-  const topic = String(ctx.topicLabel || "").trim();
-  const list = [];
-  if (topic) {
-    list.push(tf(
-      "Na, hast du heute Lust auf eine kleine Runde „{topic}“? 🎧",
-      "Fancy a short round of “{topic}” today? 🎧",
-      { topic }
-    ));
-  }
-  list.push(
-    tr("Zeit für deine Tagesrunde? 🎧 5 Minuten reichen.", "Time for your daily round? 🎧 5 minutes is enough."),
-    tr("Kleine Hörpause gefällig? Deine Tagesrunde wartet auf dich. 🎧", "Ready for a short listening break? Your daily round is waiting. 🎧"),
-    tr("Ein paar Klänge zwischendurch? Deine Ohren lernen bei jeder kleinen Runde. 🎧", "A few sounds in between? Your ears grow with every short session. 🎧"),
-    tr("Lust auf 5 Minuten entspanntes Lauschen? Kein Punktestand, nur Klang. 🎧", "Up for 5 minutes of calm listening? No scores, just sound. 🎧"),
-    tr("Ohren spitzen? Eine kurze Tagesrunde hält dein Gehör spielend fit. 🎧", "Ready to tune in? A short daily round keeps your ear sharp with ease. 🎧"),
-    tr("Kurzer Klang-Check heute? Ein paar Minuten am Tag machen den Unterschied. 🎧", "Quick sound check today? A few minutes a day make all the difference. 🎧"),
-    tr("Waschbär-Tipp: Schon zwei Minuten genaues Hinhören bringen dein Ohr weiter. 🎧", "Raccoon tip: even two minutes of attentive listening move your ear forward. 🎧"),
-    tr("Kurz abschalten und nur dem Klang folgen – deine Tagesrunde steht bereit. 🎧", "Unwind for a moment and just follow the sound — your daily round is ready. 🎧")
-  );
-  return list;
-}
-
-function rotateReminderArray(arr, offset) {
-  if (!Array.isArray(arr) || arr.length <= 1) return Array.isArray(arr) ? arr.slice() : [];
-  const shift = ((Math.trunc(Number(offset) || 0) % arr.length) + arr.length) % arr.length;
-  return arr.map((_, i) => arr[(i + shift) % arr.length]);
-}
-
-function pickUnusedReminderMessage(pool, usedSet, offset = 0) {
-  if (!Array.isArray(pool) || pool.length === 0) return "";
-  const rotated = rotateReminderArray(pool, offset);
-  for (const msg of rotated) {
-    if (msg && !usedSet.has(msg)) return msg;
-  }
-  return "";
-}
-
-/**
- * Erzeugt eine abwechslungsreiche Liste lokaler Benachrichtigungstexte für einen gegebenen Stand:
- * verzahnt standabhängige Impulse (letzter Übungstag, Fortschritt, Thema, kniffliges Paar, Wochenziel)
- * mit dem allgemeinen Lauscher-Pool.
- */
-function buildLocalReminderMessageCandidates(context = {}) {
-  const ctx = context && typeof context === "object" ? context : {};
-  const offset = Math.abs(Math.trunc(Number(ctx.rotationOffset) || 0));
-  const daysSince = typeof ctx.daysSinceLastPractice === "number"
-    ? ctx.daysSinceLastPractice
-    : (ctx.lastPracticeDay && ctx.todayKey ? diffReminderDayKeys(ctx.todayKey, ctx.lastPracticeDay) : null);
-
-  const recency = daysSince !== null && daysSince >= 1
-    ? buildReminderRecencyMessages(ctx, daysSince)
-    : (ctx.hasPracticed === false ? buildReminderRecencyMessages(ctx, null) : []);
-  const progress = buildReminderProgressMessages(ctx, { sameCalendarWeek: true });
-  const general = buildReminderGeneralMessages(ctx);
-
-  const contextual = [...recency, ...progress];
-  const rotatedGeneral = rotateReminderArray(general, offset);
-
-  const mixed = [];
-  const seen = new Set();
-  const pushUnique = (msg) => {
-    if (!msg || seen.has(msg)) return;
-    seen.add(msg);
-    mixed.push(msg);
-  };
-
-  let cIdx = 0;
-  let gIdx = 0;
-  while (cIdx < contextual.length || gIdx < rotatedGeneral.length) {
-    if (cIdx < contextual.length) pushUnique(contextual[cIdx++]);
-    if (gIdx < rotatedGeneral.length) pushUnique(rotatedGeneral[gIdx++]);
-  }
-  return mixed;
-}
-
-function getLocalReminderMessageText() {
-  return buildLocalReminderMessageCandidates(getCurrentReminderContext())[0];
-}
-
-/**
- * Berechnet die nächsten konkreten Erinnerungs-Zeitpunkte ab nowDate.
- * Überspringt den heutigen Termin automatisch, wenn heute bereits geübt wurde oder die Uhrzeit vorbei ist.
- */
-function buildReminderUpcomingSlots(prefs, ctx = {}, nowDate = null) {
+function buildReminderUpcomingSlots(prefs, ctx, nowDate = ctx.nowDate) {
   const safe = sanitizeReminderPrefs(prefs);
   if (!safe.enabled || safe.days.length === 0) return [];
-  const ref = nowDate instanceof Date && !Number.isNaN(nowDate.getTime())
-    ? nowDate
-    : (ctx.nowDate instanceof Date && !Number.isNaN(ctx.nowDate.getTime()) ? ctx.nowDate : new Date());
   const { hour, minute } = parseReminderTime(safe.time);
-  const daySet = new Set(safe.days);
   const slots = [];
-
-  for (let dayOffset = 0; dayOffset <= REMINDER_HORIZON_DAYS && slots.length < REMINDER_MAX_SCHEDULED_OCCURRENCES; dayOffset++) {
-    const slotDate = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() + dayOffset, hour, minute, 0, 0);
-    if (!daySet.has(slotDate.getDay())) continue;
-    if (dayOffset === 0) {
-      if (slotDate.getTime() <= ref.getTime() + REMINDER_MIN_LEAD_MS) continue;
-      if (ctx.practicedToday) continue;
-    }
-    const slotKey = formatReminderLocalDateKey(slotDate);
-    const daysSinceLastPractice = ctx.hasPracticed !== false && ctx.lastPracticeDay
-      ? diffReminderDayKeys(slotKey, ctx.lastPracticeDay)
-      : null;
-    const isSameCalendarWeek = Boolean(
-      ctx.weekStartKey && ctx.weekEndKey && slotKey >= ctx.weekStartKey && slotKey <= ctx.weekEndKey
-    );
+  let lastOffset = -Infinity;
+  for (let dayOffset = 0; dayOffset <= REMINDER_HORIZON_DAYS; dayOffset++) {
+    const date = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() + dayOffset, hour, minute, 0, 0);
+    if (!safe.days.includes(date.getDay())) continue;
+    if (dayOffset === 0 && (ctx.practicedToday || date.getTime() <= nowDate.getTime() + REMINDER_MIN_LEAD_MS)) continue;
+    if (dayOffset > REMINDER_FULL_RHYTHM_DAYS && dayOffset - lastOffset < 7) continue;
+    lastOffset = dayOffset;
+    const dateKey = formatReminderLocalDateKey(date);
     slots.push({
-      index: slots.length,
-      date: slotDate,
-      dateKey: slotKey,
-      weekday: slotDate.getDay(),
-      daysSinceLastPractice,
-      isSameCalendarWeek
+      date,
+      dateKey,
+      day: parseReminderDayKeyToUtcDay(dateKey),
+      daysFromNow: dayOffset,
+      daysSinceLastPractice: ctx.lastPracticeDay ? diffReminderDayKeys(dateKey, ctx.lastPracticeDay) : null
     });
   }
   return slots;
 }
 
-/**
- * Wählt für einen einzelnen geplanten Termin eine passende, abwechslungsreiche Lauscher-Nachricht:
- * - Slot 0 orientiert sich direkt am aktuellen Übungs-Rhythmus (z. B. „gestern fleißig geübt“).
- * - Hin und wieder (ca. jeder 3. Termin) wird ein Fortschritts-Hinweis eingestreut.
- * - Gelegentlich spricht Lauschebär den Nutzer persönlich mit Namen an.
- * - Keine direkten Wiederholungen über den gesamten Planungszeitraum.
- */
-function selectReminderMessageForSlot(ctx, slot, usedBaseMessages, lastBaseRef = null) {
-  const offset = Math.abs(Math.trunc(Number(ctx.rotationOffset) || 0));
-  const recencyPool = buildReminderRecencyMessages(ctx, slot.daysSinceLastPractice);
-  const progressPool = buildReminderProgressMessages(ctx, { sameCalendarWeek: slot.isSameCalendarWeek });
-  const generalPool = buildReminderGeneralMessages(ctx);
-
-  let chosen = "";
-  const isYesterdaySlot = slot.daysSinceLastPractice === 1;
-  const isFirstTimeUser = slot.daysSinceLastPractice === null || ctx.hasPracticed === false;
-  const isProgressTurn = !isFirstTimeUser && !isYesterdaySlot && progressPool.length > 0 && (slot.index % 3 === 1);
-  const isRecencyTurn = slot.index === 0 || isYesterdaySlot || (slot.index % 3 === 0);
-
-  if (isYesterdaySlot) {
-    // Gestern geübt: immer zuerst den passenden Gestern-/Serien-Text wählen
-    chosen = pickUnusedReminderMessage(recencyPool, usedBaseMessages, offset + slot.index);
-  } else if (isProgressTurn) {
-    chosen = pickUnusedReminderMessage(progressPool, usedBaseMessages, offset + Math.floor(slot.index / 3));
-  } else if (isRecencyTurn) {
-    chosen = pickUnusedReminderMessage(recencyPool, usedBaseMessages, offset + slot.index);
-  } else {
-    chosen = pickUnusedReminderMessage(generalPool, usedBaseMessages, offset + slot.index);
+/** Tageszahl des gewählten Wochentags davor */
+function getPreviousReminderDay(slot, days) {
+  for (let back = 1; back < 7; back++) {
+    if (days.includes((slot.date.getDay() - back + 7) % 7)) return slot.day - back;
   }
-
-  // Fallback über die übrigen Pools, falls der gewünschte Pool schon ausgeschöpft ist
-  if (!chosen && !isFirstTimeUser) {
-    chosen = pickUnusedReminderMessage(progressPool, usedBaseMessages, offset + slot.index);
-  }
-  if (!chosen) {
-    chosen = pickUnusedReminderMessage(generalPool, usedBaseMessages, offset + slot.index);
-  }
-  if (!chosen) {
-    chosen = pickUnusedReminderMessage(recencyPool, usedBaseMessages, offset + slot.index);
-  }
-  if (!chosen) {
-    const prevBase = lastBaseRef?.value || "";
-    usedBaseMessages.clear();
-    if (prevBase) usedBaseMessages.add(prevBase);
-    const fallbackPool = isYesterdaySlot ? recencyPool : generalPool;
-    chosen = pickUnusedReminderMessage(fallbackPool, usedBaseMessages, offset + slot.index)
-      || rotateReminderArray(fallbackPool, offset + slot.index)[0]
-      || generalPool[0]
-      || "";
-  }
-
-  if (chosen) {
-    usedBaseMessages.add(chosen);
-    if (lastBaseRef) lastBaseRef.value = chosen;
-  }
-
-  // Gelegentliche persönliche Ansprache mit Profilnamen (ca. jede 3. Nachricht, nie zweimal in Folge)
-  const shouldPersonalize = Boolean(ctx.userName) && ((slot.index + offset) % 3 === 0);
-  if (shouldPersonalize) {
-    return applyReminderPersonalGreeting(chosen, ctx.userName, offset + slot.index);
-  }
-  return chosen;
+  return slot.day - 7;
 }
 
-function buildLocalReminderNotifications(prefs, messageTextOrListOrContext, options = {}) {
-  const safe = sanitizeReminderPrefs(prefs);
-  if (!safe.enabled || safe.days.length === 0) return [];
+/** Nachrichten für einen Termin, wichtigste Gruppe zuerst. Aus der Gruppe kommt die erste noch ungenutzte. */
+function getReminderMessageGroups(ctx, slot, { isLast, previousDay, hadComeback }) {
+  if (isLast) return [[buildReminderFarewellMessage()]];
+  if (!ctx.hasPracticed) return [buildReminderFirstMessages(), rotateReminderArray(buildReminderListeningPrompts(), slot.day)];
 
-  const isCustomString = typeof messageTextOrListOrContext === "string" && messageTextOrListOrContext.trim().length > 0;
-  const isCustomArray = Array.isArray(messageTextOrListOrContext) && messageTextOrListOrContext.length > 0;
-  const ctx = (!isCustomString && !isCustomArray && messageTextOrListOrContext && typeof messageTextOrListOrContext === "object")
-    ? messageTextOrListOrContext
-    : getCurrentReminderContext(options.nowDate);
+  const groups = [];
+  if (slot.daysSinceLastPractice === 1 && ctx.passedExamCategory) groups.push([buildReminderExamMessage(ctx.passedExamCategory)]);
+  // Auffrischen genau dann nennen, wenn es ansteht. Danach reiht es sich in den Wechsel ein.
+  const newlyDue = ctx.refreshPlan.filter(({ day }) => day <= slot.day && day > previousDay);
+  if (newlyDue.length) groups.push(newlyDue.map(({ category }) => buildReminderRefreshMessage(category)));
+  if (slot.daysSinceLastPractice >= 7 && !hadComeback) groups.push(rotateReminderArray(buildReminderComebackMessages(), slot.day));
 
-  const nowDate = options.nowDate instanceof Date && !Number.isNaN(options.nowDate.getTime())
-    ? options.nowDate
-    : (ctx.nowDate instanceof Date && !Number.isNaN(ctx.nowDate.getTime()) ? ctx.nowDate : new Date());
+  // Der Wechsel hängt am Kalendertag: So bringt auch ein täglich neu geschriebener Plan jeden Tag eine andere Art
+  const kinds = [
+    buildReminderLearningMessages(ctx, slot),
+    buildReminderListeningPrompts(),
+    buildReminderProgressMessages(ctx, slot),
+    buildReminderInvitations(ctx)
+  ].filter(list => list.length > 0);
+  const round = Math.floor(slot.day / kinds.length);
+  groups.push(...rotateReminderArray(kinds, slot.day).map(list => rotateReminderArray(list, round)));
+  return groups;
+}
 
-  const slots = buildReminderUpcomingSlots(safe, isCustomString || isCustomArray ? { practicedToday: false, nowDate } : ctx, nowDate);
-  if (slots.length === 0) return [];
-
-  if (isCustomString) {
-    const fixedBody = messageTextOrListOrContext;
-    return slots.map((slot, idx) => ({
-      id: REMINDER_NOTIFICATION_ID_BASE + idx,
-      title: "Lauscher",
-      body: fixedBody,
-      schedule: {
-        at: slot.date,
-        allowWhileIdle: true
-      }
-    }));
-  }
-
-  if (isCustomArray) {
-    const messages = messageTextOrListOrContext.map(m => String(m));
-    return slots.map((slot, idx) => ({
-      id: REMINDER_NOTIFICATION_ID_BASE + idx,
-      title: "Lauscher",
-      body: messages[idx % messages.length],
-      schedule: {
-        at: slot.date,
-        allowWhileIdle: true
-      }
-    }));
-  }
-
-  const usedBaseMessages = new Set();
-  const lastBaseRef = { value: "" };
-  return slots.map((slot, idx) => ({
-    id: REMINDER_NOTIFICATION_ID_BASE + idx,
-    title: "Lauscher",
-    body: selectReminderMessageForSlot(ctx, slot, usedBaseMessages, lastBaseRef),
-    schedule: {
-      at: slot.date,
-      allowWhileIdle: true
+function buildLocalReminderNotifications(prefs, ctx = getCurrentReminderContext(), { nowDate = ctx.nowDate } = {}) {
+  const { days } = sanitizeReminderPrefs(prefs);
+  const slots = buildReminderUpcomingSlots(prefs, ctx, nowDate);
+  const comebackTexts = buildReminderComebackMessages().map(message => message.text);
+  const used = new Set();
+  let previousText = "";
+  return slots.map((slot, idx) => {
+    const groups = getReminderMessageGroups(ctx, slot, {
+      isLast: idx > 0 && idx === slots.length - 1,
+      previousDay: idx > 0 ? slots[idx - 1].day : getPreviousReminderDay(slot, days),
+      hadComeback: comebackTexts.some(text => used.has(text))
+    });
+    const candidates = groups.flat();
+    let message = candidates.find(({ text }) => !used.has(text));
+    if (!message) {
+      used.clear();
+      message = candidates.find(({ text }) => text !== previousText) || candidates[0];
     }
-  }));
+    used.add(message.text);
+    previousText = message.text;
+    return {
+      id: REMINDER_NOTIFICATION_ID_BASE + idx,
+      title: "Lauscher",
+      body: slot.day % 3 === 0 ? applyReminderPersonalGreeting(message.text, ctx.userName, slot.day / 3) : message.text,
+      extra: { target: message.target },
+      schedule: { at: slot.date, allowWhileIdle: true }
+    };
+  });
 }
+
+function rotateReminderArray(arr, offset) {
+  const shift = arr.length ? offset % arr.length : 0;
+  return [...arr.slice(shift), ...arr.slice(0, shift)];
+}
+
+// ---------- ANTIPPEN ----------
+
+/** Führt nach dem Antippen dorthin, wovon die Nachricht spricht. Startet nichts von selbst. */
+function openReminderTarget(target) {
+  // Eine laufende Runde, Prüfung oder Musik nicht abbrechen
+  if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return;
+  if (isWelcomeOnboardingOpen() || isListeningPauseActive() || isClosingMusicActive()) return;
+  // Ein liegen gebliebener Rückblick darf weg, in anderen Fenstern könnte noch Unfertiges stehen
+  const openModal = getOpenModalName();
+  if (openModal && openModal !== "dailyRound") return;
+  if (openModal) {
+    setModalVisibility(null);
+    replaceAppHistory(null);
+  }
+  const [kind, category] = String(target || "home").split(":");
+  if (kind === "category" && CATEGORY_PAGE_BUILDERS[category]) {
+    openCategoryPage(category);
+    return;
+  }
+  switchView("home", { animate: false });
+  if (kind === "round" && state.profile?.hasPracticed !== false) openDailyRoundStart();
+}
+
+// ---------- EINSTELLUNGEN & PLANUNG AUF DEM GERÄT ----------
 
 function getLocalNotificationsPlugin() {
   if (typeof getCapacitorNativePlugin !== "function") return null;
@@ -1020,37 +696,9 @@ function getReminderPrefs() {
   return _localReminderPrefs;
 }
 
-function computeReminderContentSignature(prefs, ctx) {
-  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  return [
-    lang,
-    prefs.enabled ? "1" : "0",
-    prefs.time,
-    prefs.days.join(","),
-    ctx.todayKey || "",
-    ctx.userName || "",
-    ctx.hintsOn ? "1" : "0",
-    ctx.achievementsOn ? "1" : "0",
-    ctx.hasPracticed ? "1" : "0",
-    ctx.practicedToday ? "1" : "0",
-    ctx.lastPracticeDay || "",
-    ctx.lastPracticeWasIntense ? "1" : "0",
-    ctx.lastPracticeDailyRound ? "1" : "0",
-    ctx.lastPracticeHadExam ? "1" : "0",
-    ctx.recentDayStreak || 0,
-    ctx.lastPracticeTopicLabel || "",
-    ctx.topicLabel || "",
-    ctx.trickyPair || "",
-    ctx.refreshTopicLabel || "",
-    ctx.weeklyGoal || 0,
-    ctx.weekDone || 0,
-    ctx.masteredLevelsCount || 0,
-    ctx.totalPracticeDays || 0,
-    getReminderSolvedMilestone(ctx.totalSolved),
-    ctx.dailyRoundsCompleted || 0,
-    ctx.unlockedAchievementsCount || 0,
-    ctx.rotationOffset
-  ].join("|");
+/** Erkennt, ob sich am Plan auf dem Gerät etwas ändern würde */
+function getReminderPlanSignature(notifications) {
+  return JSON.stringify(notifications.map(({ body, extra, schedule }) => [schedule.at.getTime(), body, extra.target]));
 }
 
 function setLocalReminderStatus(text, isError = false) {
@@ -1146,8 +794,7 @@ async function syncLocalRemindersScheduleNow(options = {}, syncGen = _localRemin
       return { ok: false, reason: "denied" };
     }
 
-    const ctx = getCurrentReminderContext();
-    const notifications = buildLocalReminderNotifications(prefs, ctx);
+    const notifications = buildLocalReminderNotifications(prefs);
     if (syncGen !== _localReminderSyncGen) {
       return { ok: true, skipped: true };
     }
@@ -1159,7 +806,7 @@ async function syncLocalRemindersScheduleNow(options = {}, syncGen = _localRemin
     if (syncGen !== _localReminderSyncGen) {
       return { ok: true, skipped: true };
     }
-    _localReminderLastSignature = computeReminderContentSignature(prefs, ctx);
+    _localReminderLastSignature = getReminderPlanSignature(notifications);
     setLocalReminderStatus("");
     if (options.showToast && typeof showAppToast === "function") {
       showAppToast(tr("Übe-Erinnerung gespeichert.", "Practice reminder saved."), "success");
@@ -1239,6 +886,7 @@ function renderLocalReminderSettingsUI() {
       });
       const configWrap = document.getElementById("localReminderConfigWrap");
       if (configWrap) configWrap.classList.toggle("hidden", !prefs.enabled);
+      document.getElementById("localReminderRhythmHint")?.classList.toggle("hidden", !prefs.enabled);
       const daysGroup = document.getElementById("localReminderDaysGroup");
       if (daysGroup) daysGroup.innerHTML = daysHtml;
       syncReminderTimeControlsInContainer(section, "localReminderHourVal", "localReminderMinVal", prefs);
@@ -1330,28 +978,25 @@ function rescheduleLocalRemindersIfEnabled() {
 
 /**
  * Frischt aktive Erinnerungen still mit dem aktuellen Übungsstand und neuer Tages-Rotation auf
- * (ohne Berechtigungsdialog und ohne Toast; nur wenn sich Tracking-Stand, Tag, Ziel oder Sprache geändert haben).
+ * (ohne Berechtigungsdialog und ohne Toast; nur wenn sich am Plan etwas ändert).
  */
 function refreshLocalRemindersContentIfEnabled() {
   cancelPendingReminderContentRefresh();
   if (!getLocalNotificationsPlugin()) return;
   const prefs = getReminderPrefs();
   if (!prefs.enabled || prefs.days.length === 0) return;
-  const sig = computeReminderContentSignature(prefs, getCurrentReminderContext());
-  if (sig === _localReminderLastSignature) return;
+  if (getReminderPlanSignature(buildLocalReminderNotifications(prefs)) === _localReminderLastSignature) return;
   syncLocalRemindersSchedule({ requestPermission: false, showToast: false });
 }
 
 /**
  * Entprelltes Nachziehen nach Übungs-/Profil-Updates (z. B. nach der ersten Aufgabe heute,
- * beim Erreichen der Tages-Schwelle oder bei geändertem Wochenziel/Profilnamen).
+ * bei einer neuen sicheren Stufe oder bei geändertem Wochenziel/Profilnamen).
  */
 function scheduleLocalRemindersContentRefresh() {
   if (!getLocalNotificationsPlugin()) return;
   const prefs = getReminderPrefs();
   if (!prefs.enabled || prefs.days.length === 0) return;
-  const sig = computeReminderContentSignature(prefs, getCurrentReminderContext());
-  if (sig === _localReminderLastSignature) return;
   if (_localReminderContentRefreshTimer) clearTimeout(_localReminderContentRefreshTimer);
   _localReminderContentRefreshTimer = setTimeout(() => {
     _localReminderContentRefreshTimer = null;
@@ -1369,6 +1014,7 @@ function resetLocalRemindersForAppReset() {
   _localReminderStatusText = "";
   _localReminderStatusIsError = false;
   _localReminderLastSignature = "";
+  _localReminderPracticedDay = "";
   try {
     if (typeof localStorage !== "undefined") {
       localStorage.removeItem(REMINDER_PREFS_STORAGE_KEY);
@@ -1428,10 +1074,8 @@ function initLocalReminders() {
   if (plugin && !_localReminderActionBound && typeof plugin.addListener === "function") {
     _localReminderActionBound = true;
     try {
-      plugin.addListener("localNotificationActionPerformed", () => {
-        if (!state?.exam?.active && typeof switchView === "function") {
-          switchView("home", { animate: false });
-        }
+      plugin.addListener("localNotificationActionPerformed", (action) => {
+        openReminderTarget(action?.notification?.extra?.target);
       });
     } catch (_) {
       // Listener optional

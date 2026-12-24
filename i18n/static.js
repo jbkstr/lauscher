@@ -10337,6 +10337,14 @@ registerColocatedStatic({
     tr: "Saat",
     ar: "الوقت"
   },
+  "settings.localReminderTimeHint": {
+    de: "Am leichtesten wird es zur Gewohnheit, wenn du etwas Festes wählst, zum Beispiel nach dem Frühstück oder vor dem Instrument.",
+    en: "It becomes a habit most easily when linked to something fixed, like after breakfast or before you play your instrument."
+  },
+  "settings.localReminderRhythmHint": {
+    de: "Hast du an dem Tag schon geübt, kommt keine Erinnerung. Öffnest du Lauscher länger nicht, werden sie seltener und hören nach sechs Wochen auf.",
+    en: "If you've already practised that day, there's no reminder. If you don't open Lauscher for a while, they become less frequent and stop after six weeks."
+  },
   "settings.localReminderHourDownAria": {
     de: "Stunde verringern",
     en: "Decrease hour",
