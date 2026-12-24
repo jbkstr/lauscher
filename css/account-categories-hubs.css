@@ -2784,14 +2784,6 @@ button.account-row:focus-visible {
   margin-bottom: 0.35rem;
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-title.subpage-section-title-tones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 0.6rem;
-}
-
 :is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-desc {
   margin: 0 0 0.65rem;
   padding: 0 0.2rem;
