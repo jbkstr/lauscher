@@ -3592,6 +3592,30 @@ registerColocatedStatic({
     tr: "Dinamikler, tempo, artikülasyon, Coda ve akış",
     ar: "الديناميكية، السرعة، الأداء، الكودا وخرائط التكرار"
   },
+  "knowledge.refTablature": {
+    de: "Tabulatur",
+    en: "Tablature",
+    fr: "Tablature",
+    es: "Tablatura",
+    it: "Tablatura",
+    pl: "Tabulatura",
+    uk: "Табулатура",
+    ur: "ٹیبلیچر",
+    tr: "Tablatür",
+    ar: "تابلاتشر"
+  },
+  "knowledge.refTablatureSub": {
+    de: "Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen",
+    en: "Reading tabs: lines, numbers, rhythm & playing signs",
+    fr: "Lire les tablatures : lignes, chiffres, rythme et signes de jeu",
+    es: "Leer tablaturas: líneas, números, ritmo y signos",
+    it: "Leggere le tablature: linee, numeri, ritmo e segni",
+    pl: "Czytanie tabulatur: linie, liczby, rytm i znaki",
+    uk: "Читання табулатур: лінії, цифри, ритм і знаки",
+    ur: "ٹیب پڑھنا: لکیریں، اعداد، تال اور علامتیں",
+    tr: "Tab okuma: çizgiler, sayılar, ritim ve çalış işaretleri",
+    ar: "قراءة التابلاتشر: خطوط وأرقام وإيقاع وعلامات"
+  },
   "knowledge.refProduction": {
     de: "Produktion & Mixing",
     en: "Production & Mixing",

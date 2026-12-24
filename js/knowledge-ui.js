@@ -6,6 +6,8 @@
 
 let _knowledgeSearchBound = false;
 const _knowledgeSearchIndexCache = {};
+// Suchwörter, die in manchen Sprachen nicht im Text stehen
+const KNOWLEDGE_SEARCH_ALIASES = { tablature: "tab tabs" };
 
 function normalizeKnowledgeSearchText(str) {
   return String(str || "")
@@ -72,6 +74,7 @@ function extractRefBodyTextForSearch(refKey) {
     if (refKey === "notation-symbols" && typeof renderNotationSymbolsReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderNotationSymbolsReferenceHTML());
     }
+    if (refKey === "tablature") return stripKnowledgeHtmlToText(renderTablatureReferenceHTML());
     if (refKey === "vocals" && typeof renderVocalsReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderVocalsReferenceHTML());
     }
@@ -139,7 +142,7 @@ function getKnowledgeSearchIndex() {
       body,
       normTitle: normalizeKnowledgeSearchText(title),
       normSub: normalizeKnowledgeSearchText(subtitle),
-      normBody: normalizeKnowledgeSearchText(body)
+      normBody: normalizeKnowledgeSearchText(`${body} ${KNOWLEDGE_SEARCH_ALIASES[refKey] || ""}`)
     });
   });
 
@@ -1063,7 +1066,7 @@ function openKnowledgeRef(refKey, options = {}) {
         </div>
       </article>
     `;
-    container.innerHTML = `<div class="knowledge-list">${html}${crosslinkHtml}</div>`;
+    container.innerHTML = `<div class="knowledge-list">${html}${crosslinkHtml}${renderTablatureLinkCard()}</div>`;
     container.querySelectorAll("[data-open-ref-inline]").forEach(btn => {
       btn.addEventListener("click", () => openKnowledgeRef(btn.dataset.openRefInline));
     });
@@ -1078,6 +1081,15 @@ function openKnowledgeRef(refKey, options = {}) {
     if (typeof bindNotationSymbolsKnowledgeHandlers === "function") {
       bindNotationSymbolsKnowledgeHandlers(container);
     }
+
+  } else if (refKey === "tablature") {
+    state.knowledgeTitle = tr("Tabulatur", "Tablature");
+    state.knowledgeSub = tr("Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen", "Reading tabs: lines, numbers, rhythm & playing signs");
+    // Samples vorab laden, damit das erste Hörbeispiel auch auf iOS sofort echt klingt
+    ["guitar", "bass"].forEach(stem => audioEngine?.prefetchStem?.(stem));
+
+    container.innerHTML = `<div class="knowledge-list">${renderTablatureReferenceHTML()}</div>`;
+    bindKnowledgeAudioButtons(container);
 
   } else if (refKey === "melody") {
     state.knowledgeTitle = tr("Melodie & Songform", "Melody & Song Form", {
@@ -1885,6 +1897,37 @@ function bindKnowledgeAudioButtons(rootEl) {
       } else if (kind === "cut-mid") {
         audioEngine.playProductionNoiseEQ({ mode: "ab-switch", filterType: "peaking", freqHz: 500, q: 1.5, gainDb: -11, flatDurationSec: 1.05, boostDurationSec: 1.95 });
       }
+    });
+  });
+
+  // Tab-Beispiele: Die Markierung folgt dem Ton, ein zweiter Tipp hält an
+  rootEl.querySelectorAll("[data-play-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+      if (btn.classList.contains("is-playing")) {
+        audioEngine.stopPlayback();
+        return;
+      }
+      const example = TABLATURE_EXAMPLES[btn.dataset.playTab];
+      const [from, to] = (btn.dataset.tabRange || `0-${example.beats.length}`).split("-").map(Number);
+      const figure = btn.closest(".tab-example");
+      const action = btn.querySelector(".demo-action");
+      const label = action.textContent;
+      playTab(example.beats.slice(from, to), {
+        ...example,
+        onBeat: index => {
+          figure.querySelector(".tab-beat.is-playing")?.classList.remove("is-playing");
+          if (index >= 0) figure.querySelector(`[data-tab-beat="${from + index}"]`)?.classList.add("is-playing");
+        },
+        onEnd: () => {
+          btn.classList.remove("is-playing");
+          action.textContent = label;
+        }
+      });
+      // Breite halten, damit die Nachbarknöpfe nicht springen
+      btn.style.minWidth = `${btn.offsetWidth}px`;
+      btn.classList.add("is-playing");
+      action.textContent = tr("Stopp", "Stop");
     });
   });
 

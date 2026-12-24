@@ -6,6 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - The fretboard can now show the current chord or scale as guitar tablature. Turn on "As Tab" below the neck: chords appear first together and then note by note, scales as an ascending run, and a marker follows along during playback. The switch is off by default and your choice is remembered.
+- New Knowledge module "Tablature" under "Rhythm & Notes": seven short cards explain lines, numbers, rhythm, playing signs, tunings, capo and bass tabs. Five of them have audio examples with a marker that follows the sound. "Notation & Clefs" and "Plucked Strings & Guitars" link to it.
 
 **Improved**
 - The terms of use are shorter and easier to understand. They now clearly allow Lauscher in paid music lessons, say which terms apply to which version, and explain liability in plain words. They are no longer marked as a draft.

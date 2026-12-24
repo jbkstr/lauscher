@@ -640,7 +640,7 @@ function renderInstrumentModuleHTML(refKey) {
     </article>
   ` : "";
 
-  return introCard + itemCards + extraCard + linksCard;
+  return introCard + itemCards + extraCard + (refKey === "plucked" ? renderTablatureLinkCard() : "") + linksCard;
 }
 
 /**
@@ -1596,6 +1596,161 @@ function renderMelodyReferenceHTML() {
       </div>
     </article>
   `;
+}
+
+// =========================================================================
+// WISSENSMODUL: TABULATUR (Zeichner & Abspielen: js/tablature.js)
+// =========================================================================
+// Saiten: Index 0 = tiefste. Dauern in Ticks, Viertel = 12. Eigene kurze Beispiele, keine Songzitate.
+const TABLATURE_EXAMPLES = (() => {
+  const one = (s, f, dur = 12, more = {}) => ({ notes: [{ s, f }], dur, ...more });
+  const eighths = 6;
+  const half = 24;
+  const bar = stops => stops.map(f => ({ notes: [0, 1, 2].map(s => ({ s, f })) }));
+  return {
+    // C-Dur: fünf einzelne Töne, danach alle zusammen
+    chord: {
+      bpm: 150, letRing: true,
+      beats: [one(1, 3), one(2, 2), one(3, 0), one(4, 1), one(5, 0, 12, { space: 1.5 }),
+        { notes: [[1, 3], [2, 2], [3, 0], [4, 1], [5, 0]].map(([s, f]) => ({ s, f })), dur: half }]
+    },
+    riff: {
+      bpm: 126,
+      beats: [one(1, 0), one(1, 0), one(1, 3), one(2, 0), one(1, 3), one(2, 2), one(2, 0),
+        { notes: [{ s: 1, f: 0 }, { s: 2, f: 2 }], dur: half }]
+    },
+    minor: { bpm: 126, letRing: true, beats: [one(1, 0), one(2, 2), one(3, 2), one(4, 1), one(5, 0, half)] },
+    legend: { rhythm: true, beats: [one(2, 2), one(2, 2, eighths), one(2, 2, eighths), one(2, 2, half), one(2, 2, 48)] },
+    rhythmA: { bpm: 96, rhythm: true, beats: [one(1, 0), one(1, 3), one(2, 0, eighths), one(2, 2, eighths), one(2, 0)] },
+    rhythmB: { bpm: 96, rhythm: true, beats: [one(1, 0, eighths), one(1, 3, eighths), one(2, 0, eighths), one(2, 2, eighths), one(2, 0, half)] },
+    dropD: { beats: bar([0, 3, 5]) },
+    bass: { bpm: 116, instrument: "bass", beats: [one(1, 3), one(2, 2), one(2, 5), one(3, 2), one(3, 5), one(3, 2), one(2, 5), one(1, 3, half)] },
+    signs: {
+      hammer: [one(4, 5, 12, { tech: "h" }), one(4, 7)],
+      pull: [one(4, 7, 12, { tech: "p" }), one(4, 5)],
+      slide: [one(4, 5, 12, { tech: "/", space: 1 }), one(4, 7, 12, { space: 0.8 }), one(4, 7, 12, { tech: "\\" }), one(4, 5)],
+      bend: [one(4, 7, 12, { tech: "b", amount: "½" })],
+      vibrato: [one(4, 7, 12, { tech: "~" })],
+      palm: [one(0, 0, 12, { tech: "pm" }), one(0, 0, 12, { tech: "pm" }), one(0, 0, 12, { tech: "pm" })],
+      mute: [{ notes: [2, 3, 4].map(s => ({ s, f: "x" })) }]
+    }
+  };
+})();
+
+function getLocalizedTablatureReferenceCopy() {
+  return pickLocalizedKnowledgeData("tablatureReferenceCopy");
+}
+
+/** Hinweis-Karte in verwandten Modulen (Notation, Zupfinstrumente) */
+function renderTablatureLinkCard() {
+  const copy = getLocalizedTablatureReferenceCopy();
+  return `
+    <article class="knowledge-card">
+      <h4>${copy.linkTitle}</h4>
+      <p>${copy.linkText}</p>
+      <div class="k-btn-row">
+        <button type="button" class="btn-tool" data-jump-ref="tablature">${copy.linkBtn}</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderTablatureReferenceHTML() {
+  const copy = getLocalizedTablatureReferenceCopy();
+  const guitarNames = getTabStringNames("guitar");
+  const withNames = html => html.replaceAll("{h}", guitarNames[4]);
+
+  const tab = (key, options = {}) => {
+    const { beats, instrument = "guitar", rhythm = false } = TABLATURE_EXAMPLES[key];
+    const names = options.names || getTabStringNames(instrument);
+    return buildTabSVG(beats, {
+      strings: names.length, width: 300, gap: 13, digit: 14, rhythm, ...options, names,
+      label: `${tr("Tabulatur", "Tablature")}: ${describeTab(beats, names, { rhythm })}`
+    });
+  };
+  const play = (key, label, range = "") =>
+    `<button type="button" class="btn-tool" data-play-tab="${key}"${range ? ` data-tab-range="${range}"` : ""}>▶ <span class="demo-action">${label}</span></button>`;
+  const figure = (picture, title, text, buttons = "") => `
+      <div class="notation-knowledge-card tab-example">
+        ${picture}
+        <h5>${title}</h5>
+        ${text ? `<p>${withNames(text)}</p>` : ""}
+        ${buttons ? `<div class="k-btn-row">${buttons}</div>` : ""}
+      </div>`;
+  const list = items => `<ul class="k-physics-list">${items.map(item => `<li>${item}</li>`).join("")}</ul>`;
+  const card = (nr, tone, body) => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-${tone}">${copy[`sec${nr}Tag`]}</span>
+        <span class="k-ratio-chip">${copy[`sec${nr}Chip`]}</span>
+      </div>
+      <h4>${copy[`sec${nr}Title`]}</h4>
+      <p>${withNames(copy[`sec${nr}Lead`])}</p>
+      ${body}
+    </article>`;
+
+  // Kleiner Tab-Ausschnitt mit allen sechs Linien, damit die Lage der Saite stimmt
+  const signs = [
+    ["hammer", "Hammer-on", "5h7", copy.sec5Hammer],
+    ["pull", "Pull-off", "7p5", copy.sec5Pull],
+    ["slide", "Slide", "5/7 · 7\\5", copy.sec5Slide],
+    ["bend", "Bending", "7b8", copy.sec5Bend],
+    ["vibrato", "Vibrato", "7~", copy.sec5Vibrato],
+    ["palm", "Palm Mute", "PM---", copy.sec5Palm],
+    ["mute", copy.sec5MuteName, "x", copy.sec5Mute]
+  ].map(([key, name, ascii, text]) => `
+        <div class="notation-knowledge-card tab-sign-card">
+          ${buildTabSVG(TABLATURE_EXAMPLES.signs[key], { width: 150, gap: 9, digit: 14, clef: false, bar: false, lead: 26, tail: 52 })}
+          <h5>${name} <code dir="ltr">${ascii}</code></h5>
+          <p>${text}</p>
+        </div>`).join("");
+
+  // a-Moll in Noten: für Gitarre eine Oktave höher geschrieben, als es klingt (a, e', a', c'', e'')
+  const notesSvg = buildNotationKnowledgeStaffSVG("treble", [-4, 0, 3, 5, 7], { width: 340, showLabels: true });
+  const fretboardLabel = getInstrumentToolLinkLabel({ type: "tool", target: "fretboard" });
+  const tunerLabel = getInstrumentToolLinkLabel({ type: "tool", target: "tuner" });
+  const capoLabel = getInstrumentToolLinkLabel({ type: "tool", target: "capo" });
+  const dropDNames = [guitarNames[2], ...guitarNames.slice(1)];
+
+  return [
+    card(1, "peach", `
+      <div class="k-meta-box"><div>${copy.sec1Memory}</div></div>
+      ${figure(tab("chord"), copy.sec1FigTitle, copy.sec1FigText, play("chord", copy.sec1BtnSeq, "0-5") + play("chord", copy.sec1BtnAll, "5-6"))}
+      ${list(copy.sec1Points)}`),
+    card(2, "sage", `
+      ${list(copy.sec2Points)}
+      ${figure(tab("riff"), copy.sec2FigTitle, copy.sec2FigText, play("riff", copy.sec2Btn))}`),
+    card(3, "lilac", `
+      <div class="notation-knowledge-grid">
+        ${figure(tab("minor"), copy.sec3TabTitle, copy.sec3TabText, play("minor", copy.sec3Btn))}
+        ${figure(buildTabGripSVG([-1, 0, 2, 2, 1, 0], copy.sec3GripLabel), copy.sec3GripTitle, copy.sec3GripText)}
+        ${figure(notesSvg, copy.sec3NotesTitle, copy.sec3NotesText)}
+      </div>
+      <p>${copy.sec3Tool}</p>
+      <div class="k-btn-row"><button type="button" class="btn-tool" data-open-tool="fretboard">${fretboardLabel}</button></div>`),
+    card(4, "peach", `
+      ${list(copy.sec4Points)}
+      ${figure(tab("legend"), copy.sec4LegendTitle, copy.sec4LegendText)}
+      <div class="notation-knowledge-grid">
+        ${figure(tab("rhythmA"), copy.sec4ATitle, copy.sec4AText, play("rhythmA", copy.sec4ABtn))}
+        ${figure(tab("rhythmB"), copy.sec4BTitle, copy.sec4BText, play("rhythmB", copy.sec4BBtn))}
+      </div>
+      <div class="k-meta-box"><div>${copy.sec4Tip}</div></div>`),
+    card(5, "sage", `
+      <div class="tab-sign-grid">${signs}
+      </div>
+      <div class="k-meta-box"><div>${copy.sec5Note}</div></div>`),
+    card(6, "lilac", `
+      ${figure(tab("dropD", { names: dropDNames }), copy.sec6FigTitle, copy.sec6FigText)}
+      ${list(copy.sec6Points)}
+      <div class="k-btn-row">
+        <button type="button" class="btn-tool" data-open-tuner>${tunerLabel}</button>
+        <button type="button" class="btn-tool" data-open-capo-tool data-explorer-hide="1">${capoLabel}</button>
+      </div>`),
+    card(7, "peach", `
+      ${figure(tab("bass"), copy.sec7FigTitle, copy.sec7FigText, play("bass", copy.sec7Btn))}
+      ${list(copy.sec7Points)}`)
+  ].join("");
 }
 
 // =========================================================================

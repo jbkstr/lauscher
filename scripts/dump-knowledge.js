@@ -30,7 +30,7 @@ for (const file of files) {
 
 const references = [
   "Physics", "Rhythm", "Vocals", "Modes", "Keys", "SingAndPlay", "CircleOfFifths",
-  "Notation", "Arranging", "Chords", "Production", "Melody", "Counterpoint", "Intonation"
+  "Notation", "Arranging", "Chords", "Production", "Melody", "Counterpoint", "Intonation", "Tablature"
 ];
 for (const lang of ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
   app.getAppLanguage = () => lang;

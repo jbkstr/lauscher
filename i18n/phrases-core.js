@@ -14025,5 +14025,25 @@ registerColocatedPhrases({
     ur: "اسے آن کرنے کے لیے والدین کا PIN ضروری ہے۔",
     tr: "Açmak için ebeveyn PIN’i gereklidir.",
     ar: "يلزم رمز PIN للوالدين للتفعيل."
+  },
+  "Tabulatur": {
+    fr: "Tablature",
+    es: "Tablatura",
+    it: "Tablatura",
+    pl: "Tabulatura",
+    uk: "Табулатура",
+    ur: "ٹیبلیچر",
+    tr: "Tablatür",
+    ar: "تابلاتشر"
+  },
+  "Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen": {
+    fr: "Lire les tablatures : lignes, chiffres, rythme et signes de jeu",
+    es: "Leer tablaturas: líneas, números, ritmo y signos",
+    it: "Leggere le tablature: linee, numeri, ritmo e segni",
+    pl: "Czytanie tabulatur: linie, liczby, rytm i znaki",
+    uk: "Читання табулатур: лінії, цифри, ритм і знаки",
+    ur: "ٹیب پڑھنا: لکیریں، اعداد، تال اور علامتیں",
+    tr: "Tab okuma: çizgiler, sayılar, ritim ve çalış işaretleri",
+    ar: "قراءة التابلاتشر: خطوط وأرقام وإيقاع وعلامات"
   }
 });
