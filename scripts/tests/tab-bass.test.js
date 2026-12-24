@@ -267,4 +267,22 @@ module.exports = t => {
       }
     }
   });
+
+  t.test("Anleitungen haben die Bass-Zeilen in allen zehn Sprachen", { tier: "fast" }, () => {
+    // Fehlende Zeilen innerhalb eines Sprachtextes meldet knowledge-batch.py nicht
+    const fs = require("fs");
+    const path = require("path");
+    const languages = ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
+    for (const [file, bass, guitar] of [["11-tablature.js", 2, 2], ["12-tablature-ear.js", 1, 0]]) {
+      const source = fs.readFileSync(path.join(__dirname, "../../knowledge/guides", file), "utf8");
+      const blocks = source.split(/^ {4}([a-z]{2}): `$/m);
+      const texts = {};
+      for (let i = 1; i < blocks.length; i += 2) texts[blocks[i]] = blocks[i + 1];
+      for (const lang of languages) {
+        const count = name => (texts[lang] || "").split(`data-tab-instrument="${name}"`).length - 1;
+        assert.equal(count("bass"), bass, `${file}, ${lang}: bass`);
+        assert.equal(count("guitar"), guitar, `${file}, ${lang}: guitar`);
+      }
+    }
+  });
 };

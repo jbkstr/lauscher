@@ -115,6 +115,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
         <h4>Trop rapide ?</h4>
         <p>Baisse le tempo. Fredonner aide : en chantant une note, on remarque plus facilement si la suivante est plus haute ou plus basse.</p>
       </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Bien entendre les notes graves</h4>
+        <p>Mets de préférence un casque. Le haut-parleur du téléphone ne rend les notes graves de la basse que faiblement.</p>
+      </div>
     `,
     es: `
       <h3>Cómo es una ronda</h3>
@@ -136,6 +141,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box">
         <h4>¿Demasiado rápido?</h4>
         <p>Baja el tempo. Tararear ayuda: si cantas una nota, es más fácil notar si la siguiente es más aguda o más grave.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Oír bien las notas graves</h4>
+        <p>Usa preferiblemente auriculares. El altavoz del móvil apenas reproduce las notas graves del bajo.</p>
       </div>
     `,
     it: `
@@ -159,6 +169,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
         <h4>Troppo veloce?</h4>
         <p>Abbassa il tempo. Canticchiare aiuta: se canti una nota, senti più facilmente se la successiva è più acuta o più grave.</p>
       </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Sentire bene le note gravi</h4>
+        <p>Indossa preferibilmente le cuffie. L’altoparlante del telefono riproduce solo debolmente le note gravi del basso.</p>
+      </div>
     `,
     pl: `
       <h3>Jak przebiega runda</h3>
@@ -180,6 +195,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box">
         <h4>Za szybko?</h4>
         <p>Ustaw wolniejsze tempo. Pomaga nucenie: gdy śpiewasz dźwięk, łatwiej zauważysz, czy następny jest wyższy, czy niższy.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Jak dobrze słyszeć niskie dźwięki</h4>
+        <p>Najlepiej załóż słuchawki. Głośnik telefonu odtwarza niskie dźwięki basu tylko cicho.</p>
       </div>
     `,
     tr: `
@@ -203,6 +223,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
         <h4>Çok mu hızlı?</h4>
         <p>Tempoyu düşür. Mırıldanmak yardımcı olur: Bir sesi söylersen, sonrakinin daha tiz mi daha pes mi olduğunu kolayca fark edersin.</p>
       </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Pes sesleri iyi duymak</h4>
+        <p>En iyisi kulaklık tak. Telefon hoparlörü pes bas seslerini yalnızca kısık verir.</p>
+      </div>
     `,
     uk: `
       <h3>Як проходить раунд</h3>
@@ -224,6 +249,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box">
         <h4>Зашвидко?</h4>
         <p>Зменш темп. Допомагає наспівування: коли співаєш ноту, легше помітити, чи наступна вища, чи нижча.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Як добре чути низькі ноти</h4>
+        <p>Найкраще вдягнути навушники. Динамік телефону відтворює низькі ноти баса лише тихо.</p>
       </div>
     `,
     ur: `
@@ -247,6 +277,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
         <h4>بہت تیز؟</h4>
         <p>رفتار کم کریں۔ ساتھ گنگنانا مدد دیتا ہے: سُر گانے سے آسانی سے پتا چلتا ہے کہ اگلا سُر اونچا ہے یا نیچا۔</p>
       </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>نیچے سُر اچھی طرح سننا</h4>
+        <p>بہتر ہے ہیڈ فون لگائیں۔ فون کے اسپیکر سے باس کے نیچے سُر صرف دھیمے سنائی دیتے ہیں۔</p>
+      </div>
     `,
     ar: `
       <h3>كيف تسير الجولة</h3>
@@ -268,6 +303,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box">
         <h4>سريع جدًا؟</h4>
         <p>اخفض السرعة. الدندنة تساعدك: حين تغنّي نغمة، يسهل عليك أن تلاحظ إن كانت التالية أعلى أم أخفض.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>سماع النغمات الغليظة جيدًا</h4>
+        <p>يفضّل ارتداء السماعات. فسماعة الهاتف لا تُخرج نغمات الباص الغليظة إلا بصوت خافت.</p>
       </div>
     `
   })
