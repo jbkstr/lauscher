@@ -25,6 +25,11 @@ module.exports = t => {
     return { state, engine, timers, ex: state.currentExercise };
   }
 
+  function startRound(ex, engine, { start = 0, extra = 0 } = {}) {
+    ex.pulseSession = { start, extra, taps: [], id: engine.playbackId, ready: ex.level !== 3, feedback: "",
+      score: sb.scoreAuralTaps(ex, [], -Infinity) };
+  }
+
   t.test("Pflichtpfade ohne Mikrofon, Zwischenstand nach vier Etappen, Abschluss ohne freiwillige Schritte", ctx => {
     const state = ctx.resetAppState();
     ctx.dom();
@@ -86,64 +91,155 @@ module.exports = t => {
     }
   });
 
-  t.test("Puls und Echo mit Orientierungszeit, fehlenden, doppelten, versetzten und halb so schnellen Schlägen", () => {
-    for (const level of [1, 2, 3]) for (const key of sb.auralPool("aural-pulse", level)) {
-      const ex = sb.buildAuralExercise("aural-pulse", level, key);
+  t.test("Tutorial der reinen Tippstufen erklärt die Felder und startet die Übung statt der Taktfrage", ctx => {
+    const { state } = setup(ctx, "aural-pulse", 1);
+    const { lens } = sb.getTutorialRecipe("aural-pulse");
+    for (const [level, tapOnly] of [[1, true], [2, false], [3, true]]) {
+      sb.applyModeAndLevelFromConfig({ mode: "aural-pulse", level });
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      assert.equal(lens.ideaTitle(ex), sb.auralLevelLabel(level, "aural-pulse"));
+      assert.equal(lens.ideaText(ex), sb.auralHint("aural-pulse", level));
+      assert.equal(lens.startsExercise(ex), tapOnly);
+      const subs = lens.contrastOptions(ex).map(option => option.sub);
+      if (!tapOnly) continue;
+      assert.match(subs[0], level === 1 ? /^8\/8/ : /^10\/10/);
+      assert.match(subs[1], level === 1 ? /^0\/8/ : /^[4-8]\/10/);
+      assert.equal((lens.ideaSvg(ex).match(/is-hit/g) || []).length, 5);
+    }
+  });
+
+  t.test("Puls: Acht Treffer füllen die Reihe, egal wann man einsteigt und wie verzögert der Ton ankommt", () => {
+    for (const level of [1, 2]) for (const key of sb.auralPool("aural-pulse", level)) for (const motif of [0, 1, 2]) {
+      const ex = sb.buildAuralExercise("aural-pulse", level, key, 60, false, motif);
       const { expected, beat } = ex;
-      const judge = taps => sb.judgeAuralPulse(expected, taps, beat);
-      assert.equal(ex.startMs, beat * (level === 3 ? 8 : Number(key[0])));
-      assert.equal(judge(expected.map(t => t + 90)), "hit");
-      assert.equal(judge(expected.slice(1)), "missing");
-      assert.equal(judge([...expected, expected.at(-1)]), "extra");
-      assert.equal(judge(expected.map(t => t - 200)), "shift");
-      if (level !== 3) assert.equal(judge(expected.filter((_, i) => !(i % 2))), "half");
-      else assert.deepEqual(Array.from(ex.events.filter(e => e.midis[0] >= 60), e => e.time), Array.from(expected));
+      const judge = taps => sb.judgeAuralTaps(ex, taps);
+      // Gleiche Länge für alle Taktarten, sonst verriete sie die Antwort
+      assert.equal(ex.endMs, 24 * beat);
+      assert.equal(ex.startMs, 0);
+      for (const join of [0, 1, 5, 14]) for (const offset of [-120, -40, 0, 90, 180]) {
+        const taps = expected.slice(join).map(t => t + offset);
+        assert.equal(judge(taps.slice(0, 7)), "missing", `${join} ${offset}`);
+        assert.equal(judge(taps.slice(0, 8)), "hit", `${join} ${offset}`);
+      }
+      // Ein verpasster oder doppelter Schlag kostet ein Feld, nicht die Runde
+      const taps = expected.slice(1, 12).filter((_, i) => i !== 4);
+      assert.equal(sb.scoreAuralTaps(ex, taps.slice(0, 4), expected[5] + 200).count, 3);
+      assert.equal(judge(taps), "hit");
+      const doubled = [...expected.slice(0, 4), expected[3] + 250];
+      assert.equal(sb.scoreAuralTaps(ex, doubled, expected[3] + 250).count, 3);
+
+      assert.equal(judge([]), "empty");
+      assert.equal(judge(expected.filter((_, i) => !(i % 2))), "half");
+      assert.equal(judge(expected.flatMap(t => [t, t + beat / 2])), "extra");
+      assert.equal(judge(expected.map(t => t + beat / 2)), "offset");
+      assert.notEqual(judge(Array.from({ length: 26 }, (_, i) => i * beat * 0.9)), "hit");
+    }
+  });
+
+  t.test("Echo: ein Fehler ist erlaubt, wer nur den Puls tippt, besteht nicht", () => {
+    for (const key of sb.auralPool("aural-pulse", 3)) {
+      const ex = sb.buildAuralExercise("aural-pulse", 3, key);
+      const { expected, beat } = ex;
+      const judge = taps => sb.judgeAuralTaps(ex, taps);
+      assert.equal(ex.startMs, 8 * beat);
+      assert.deepEqual(Array.from(ex.events.filter(e => e.midis[0] >= 60), e => e.time), Array.from(expected));
+      for (const offset of [-40, 0, 130]) assert.equal(judge(expected.map(t => t + offset)), "hit");
+      assert.equal(judge(expected.slice(1)), "hit");
+      assert.equal(judge([...expected, expected[2] + beat * 0.3].sort((a, b) => a - b)), "hit");
+      assert.equal(judge(expected.slice(2)), "missing");
+      assert.notEqual(judge(Array.from({ length: 8 }, (_, i) => i * beat)), "hit");
+      const { slots, count, isDone } = sb.scoreAuralTaps(ex, [expected[1]], expected[1]);
+      assert.deepEqual([slots[0], slots[1], slots[2], count, isDone], ["missed", "hit", "", 1, false]);
     }
   });
 
   t.test("Tippen auf der hörbaren Uhr, genau eine Zusatzkorrektur, Abbruch ohne Wertung", ctx => {
-    const { ex, state, engine } = setup(ctx, "aural-pulse", 1);
-    ex.pulseSession = { start: 5, extra: 210, taps: [], id: engine.playbackId };
-    sb.getAudibleAudioClockSec = () => 5;
-    sb.auralTap(ex);
-    assert.equal(ex.pulseSession.taps.length, 0);
-    for (const t of ex.expected) {
+    const { ex, state, engine } = setup(ctx, "aural-pulse", 3);
+    startRound(ex, engine, { start: 5, extra: 210 });
+    const tapAt = t => {
       sb.getAudibleAudioClockSec = () => 5 + (t + ex.startMs + 210) / 1000;
       sb.auralTap(ex);
+    };
+    tapAt(-ex.startMs);
+    assert.equal(ex.pulseSession.taps.length, 0);
+    assert.ok(ex.pulseSession.isEarly);
+    const some = ex.expected.slice(0, 6);
+    for (const t of some) {
+      tapAt(t);
+      tapAt(t + 30);
     }
     // + 0 macht aus dem Rundungsergebnis -0 eine 0
-    assert.deepEqual(Array.from(ex.pulseSession.taps, tap => Math.round(tap) + 0), Array.from(ex.expected));
+    assert.deepEqual(Array.from(ex.pulseSession.taps, tap => Math.round(tap) + 0), Array.from(some));
     sb.stopPlayback();
     assert.equal(ex.pulseSession, null);
-    assert.ok(!state.profile.levelStats["aural-pulse:1"]);
+    assert.ok(!state.profile.levelStats["aural-pulse:3"]);
   });
 
-  t.test("Puls und Echo: Tippfeld ohne Navigation, gleich in jeder Phase", ctx => {
-    const { ex, engine } = setup(ctx, "aural-pulse", 1);
+  t.test("Puls: Die volle Reihe beendet die Runde sofort und zählt als gelöst", ctx => {
+    const { ex, state, engine } = setup(ctx, "aural-pulse", 1);
+    startRound(ex, engine);
+    ex.expected.slice(3, 11).forEach((t, i) => {
+      assert.equal(ex.pulseSession.score.count, i);
+      assert.ok(!ex.isSolved);
+      sb.getAudibleAudioClockSec = () => t / 1000;
+      sb.auralTap(ex);
+    });
+    assert.equal(ex.pulseSession, null);
+    assert.ok(ex.isSolved);
+    assert.equal(ex.hadWrongAttempt, undefined);
+    assert.equal(sb.document.getElementById("stageMainText").textContent, "Geschafft!");
+    assert.equal(sb.document.getElementById("stageSubtext").textContent, "8/8 Treffer");
+    assert.equal(state.profile.levelStats["aural-pulse:1"][0], 1);
+    assert.equal(sb.isAuralTapLocked(ex), true);
+  });
+
+  t.test("Puls mit Taktart: Nach der vollen Reihe folgt erst die Frage nach dem Takt", ctx => {
+    const { ex, engine } = setup(ctx, "aural-pulse", 2);
+    startRound(ex, engine);
+    for (const t of ex.expected.slice(0, 8)) {
+      sb.getAudibleAudioClockSec = () => t / 1000;
+      sb.auralTap(ex);
+    }
+    assert.equal(ex.tapResult, "hit");
+    assert.ok(!ex.isSolved);
+    assert.equal(sb.document.getElementById("stageMainText").textContent, "Welcher Takt?");
+    sb.selectAural(ex, ex.answer[0]);
+    sb.finishAural(ex);
+    assert.ok(ex.isSolved);
+  });
+
+  t.test("Puls und Echo: Tippfeld ohne Navigation, Ziel und Stand in jeder Phase", ctx => {
+    const { ex, engine } = setup(ctx, "aural-pulse", 3);
     const html = () => {
       const grid = ctx.dom().el("degreeButtonsGrid");
       sb.renderAuralControls({ ex, btnGrid: grid });
       return grid.innerHTML;
     };
-    const check = (phase, title) => {
+    const check = (phase, title, stage) => {
       const out = html();
       assert.match(out, /data-aural-pad/);
       assert.doesNotMatch(out, /data-entry-check/);
       assert.ok(out.includes(title), title);
       assert.equal(sb.getAuralPadContent(ex).phase, phase);
+      const { sub, main } = sb.getAuralPulseStage(ex);
+      assert.deepEqual([sub, main], stage);
     };
-    check("", "Bereit zum Klopfen");
-    ex.pulseSession = { start: 0, extra: 0, taps: [], id: engine.playbackId };
-    check("is-counting", "Zuhören");
+    check("", "Bereit zum Klopfen", ["Ziel: 9/10 Treffer", "Bereit?"]);
+    startRound(ex, engine);
+    check("is-counting", "Zuhören", ["Ziel: 9/10 Treffer", "Hör zu"]);
+    ex.pulseSession.isNext = true;
+    check("is-counting", "Gleich bist du dran.", ["Ziel: 9/10 Treffer", "Gleich …"]);
     ex.pulseSession.ready = true;
-    check("is-ready", "Jetzt tippen");
+    check("is-ready", "Jetzt tippen", ["Ziel: 9/10 Treffer", "Jetzt du"]);
     ex.pulseSession = null;
     ex.tapResult = "extra";
-    check("", "Du hast zu oft getippt.");
+    check("", "Noch nicht geschafft", ["Noch nicht geschafft", "0/10"]);
+    assert.equal(sb.getAuralPulseStage(ex).text, "Du hast zu oft getippt.");
     ex.tapResult = "hit";
     ex.entryResult = "correct";
     ex.isSolved = true;
-    check("is-ready", "Im Takt!");
+    check("is-ready", "Geschafft!", ["0/10 Treffer", "Geschafft!"]);
     ex.tapLockUntil = Date.now() + 5000;
     assert.equal(sb.isAuralTapLocked(ex), true);
   });

@@ -1838,8 +1838,9 @@ function renderTutorialLensStep() {
     return;
   }
 
-  // Schritt 3: Hör-Trick + direkter Start in Stufe 2 (Hand-in-Hand / Klang-Lupe)
+  // Schritt 3: Hör-Trick + direkter Start in Stufe 2 (Hand-in-Hand / Klang-Lupe) oder gleich in die Übung
   const tricks = lens.tricks(ex) || [];
+  const startsExercise = Boolean(lens.startsExercise?.(ex));
   const tricksHtml = `
     <div class="ex-lens-tricks">
       ${tricks.map((line, i) => `
@@ -1870,10 +1871,15 @@ function renderTutorialLensStep() {
         }
       },
       {
-        label: lens.startCta(ex),
+        label: startsExercise ? tr("Direkt starten", "Start right away") : lens.startCta(ex),
         cls: "ex-tutorial-btn is-primary",
         onClick: () => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          if (startsExercise) {
+            markTutorialGroupSeen(groupId);
+            stopExerciseTutorial();
+            return;
+          }
           startGuidedTutorialStep(groupId, ex);
         }
       }

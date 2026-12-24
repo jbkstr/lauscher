@@ -1867,7 +1867,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       if (tutorialOpen) return;
       const ex = state.currentExercise;
-      if (ex.pulseSession) auralTap(ex);
+      if (ex.pulseSession) auralTap(ex, e);
       else if (!state.isPlaying && !ex.entryResult && !isAuralTapLocked(ex)) playSequence();
       return;
     }
@@ -1882,7 +1882,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const session = state.rhythmTapSession;
     if (session && !session.ended) {
       if (session.phase === "listen") {
-        handleRhythmTapInput();
+        handleRhythmTapInput(null, null, e);
       }
     } else if (!state.isPlaying && !isRhythmTapStartLocked()) {
       if (state.exam?.active) {

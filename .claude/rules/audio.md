@@ -35,7 +35,7 @@ Detailregeln für Klang, Wiedergabe und Mikrofon. Gemeinsame Grundregeln stehen 
 
 - `playSequence` verteilt über die Dispatch-Map `PLAY_SEQUENCE_EXACT_HANDLERS` (Übungstyp → Handler); neue Übungstypen mit eigener Wiedergabe dort eintragen.
 - Wiedergaben nach `await ensureAudioReady()` sind über `_playRequestGen` gegen Ansichtswechsel/Doppeltipp abgesichert – neue async Abspielpfade genauso schützen.
-- **Rhythmus-Taps & Latenz:** Taps werden gegen die hörbare Audio-Zeit gemessen (`getAudibleAudioClockSec()`: `getOutputTimestamp()` interpoliert, Fallback `currentTime − outputLatency − baseLatency`), nicht gegen `currentTime` (springt bei `latencyHint: "playback"` in Puffer-Schritten). Zusätzlich zieht `handleRhythmTapInput` den in den Einstellungen eingemessenen Zusatz ab (Bluetooth, das iOS nicht meldet; gespeichert in `lauschebaer_tap_latency_v1`).
+- **Rhythmus-Taps & Latenz:** Taps werden gegen die hörbare Audio-Zeit gemessen (`getAudibleAudioClockSec()`: `getOutputTimestamp()` interpoliert, Fallback `currentTime − outputLatency − baseLatency`), nicht gegen `currentTime` (springt bei `latencyHint: "playback"` in Puffer-Schritten). Zusätzlich zieht `handleRhythmTapInput` den in den Einstellungen eingemessenen Zusatz ab (Bluetooth, das iOS nicht meldet; gespeichert in `lauschebaer_tap_latency_v1`), und `getInputLagMs(event)` die Zeit, die der Tipp auf seine Verarbeitung gewartet hat.
 
 ## iPhone / iOS (Safari & WKWebView)
 
