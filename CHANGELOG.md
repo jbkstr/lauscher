@@ -9,6 +9,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 - New exercise "Chords in tabs": see a chord as guitar tablature and pick its name from eight tiles. Level 1 covers open chords, level 2 seventh chords, level 3 shows both as picking patterns, and level 4 moves on to barre and power chords. The task starts silently, and "Hear Chord" plays it with a marker that follows along. After a mistake, the stage tells you how to spot the chord you picked, and you can compare "Your pick" with "Target". Chords whose notes are all part of another chord, such as Am and Am7, never appear side by side as answers. You find it under "Notation", "Tablature", "Chords", along with a short guide. It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
 
+- "Reading tabs" and "Tab by ear" now also work for bass. Choose "Guitar" or "Bass" on the Tablature page: bass tabs have four lines, their own string names and 36 new phrases written for Lauscher, played with the bass sound. If your profile lists bass but no guitar, bass is selected from the start, and your last choice is remembered. Progress counts for both instruments together, while mistakes come back separately for each. Practice mixes, saved exercises and homework links keep the instrument. A short tip recommends headphones, because phone speakers play low notes only quietly.
+
 **Improved**
 - In level 4 of "Tab by ear", the corrected number now also gets a small check mark, so it stands out without color.
 

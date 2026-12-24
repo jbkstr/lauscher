@@ -191,6 +191,19 @@
   white-space: nowrap;
 }
 
+/* ---------- Tabulatur-Seite: Auswahl „Gitarre/Bass“ unter den Teilen ---------- */
+.tab-instrument-group {
+  margin-top: 10px;
+}
+
+.tab-instrument-tip {
+  margin: 8px 6px 4px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
 /* ---------- Übung „Tabs lesen“ (js/tab-read.js) ---------- */
 /* Zwei Fassungen im Panel: sechs Zahlen, im flachen Querformat vier größere (css/exercise-fit-touch.css) */
 /* Innenabstand: der Rahmen um eine falsche Zahl ragt auf den Außensaiten über das Bild hinaus */
@@ -210,6 +223,11 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+
+/* Bass: vier Saiten in zwei Zeilen */
+.degrees-grid.tab-string-grid:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 #viewExercise .tab-string-grid .tab-string-btn {

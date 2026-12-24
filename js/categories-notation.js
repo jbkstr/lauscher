@@ -38,6 +38,36 @@ function bindTablaturePageSwitch(container, render) {
   });
 }
 
+/** Auswahl „Gitarre/Bass“, gilt für „Lesen“ und „Hören“ gemeinsam und bleibt gespeichert (Übungsstand) */
+function bindTabInstrumentSwitch(container, render) {
+  container.querySelectorAll("[data-tab-instrument-choice]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const instrument = btn.dataset.tabInstrumentChoice;
+      if (instrument === getTabInstrument()) return;
+      state.settings.tabInstrument = instrument;
+      rememberPracticeProgress();
+      render();
+      container.querySelector(`[data-tab-instrument-choice="${instrument}"]`)?.focus({ preventScroll: true });
+    });
+  });
+}
+
+/** Zweite Zeile der Auswahlkarte. Der Hinweis steht hier, denn Beschreibungen blendet der Schalter „Details“ aus. */
+function renderTabInstrumentSwitchHtml() {
+  const instrument = getTabInstrument();
+  const choices = [["guitar", tr("Gitarre", "Guitar")], ["bass", tr("Bass", "Bass")]];
+  return `
+      <div class="notation-key-quick-group tab-instrument-group">
+        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Instrument wählen", "Choose an instrument"))}">
+          ${choices.map(([key, label]) => `
+            <button type="button" class="k-filter-pill${key === instrument ? " active" : ""}"
+              data-tab-instrument-choice="${key}" aria-pressed="${key === instrument}">${escapeHtml(label)}</button>
+          `).join("")}
+        </div>
+        ${instrument === "bass" ? `<p class="tab-instrument-tip">${escapeHtml(tr("Mit Kopfhörern hörst du die tiefen Basstöne am besten.", "You hear the low bass notes best with headphones."))}</p>` : ""}
+      </div>`;
+}
+
 /** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen/Akkorde“ mit den Stufen, darunter Anleitung und Wissensmodul */
 function renderTablaturePageHtml() {
   const pageMode = getTablaturePageMode();
@@ -84,7 +114,7 @@ function renderTablaturePageHtml() {
               data-tablature-page="${mode}" aria-pressed="${mode === pageMode}">${escapeHtml(pages[mode].tab)}</button>
           `).join("")}
         </div>
-      </div>
+      </div>${TAB_INSTRUMENT_MODES.includes(pageMode) ? renderTabInstrumentSwitchHtml() : ""}
     </div>
     <div class="subpage-section">
       <h3 class="subpage-section-title">${escapeHtml(page.title)}</h3>
@@ -422,7 +452,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       });
       const groupedNotation = NOTATION_TYPE_ITEMS.map(item => ({
         ...item,
-        group: item.id === "tab-read" ? tr("Gitarre", "Guitar")
+        group: item.id === "tab-read" ? tr("Gitarre & Bass", "Guitar & Bass")
           : (item.id === "notation-keys" || isNotationSymbolsMode(item.id) || isNotationTheoryMode(item.id)) ? groupKeysSymbols : groupNotes
       }));
       renderCategoryTypeMenu(container, categoryKey, groupedNotation);
@@ -588,6 +618,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     if (selectedNotType.id === "tab-read") {
       container.innerHTML = renderTablaturePageHtml();
       bindTablaturePageSwitch(container, renderNotationCategoryBody);
+      bindTabInstrumentSwitch(container, renderNotationCategoryBody);
       document.getElementById("openTablatureHelpBtn")?.addEventListener("click", () => openCategoryHelpPage(categoryKey));
       document.getElementById("openTablatureKnowledgeRefBtn")?.addEventListener("click", () => openKnowledgeRef("tablature", { returnView: "category" }));
     } else if (selectedNotType.id === "notation-keys") {

@@ -39,6 +39,7 @@ module.exports = (t) => {
     opts.notationKeyMode = pick(["none", "G", "F", "D", "Bb", "sharps", "flats"]);
     opts.singIntervalDirection = pick(R.singIntervalDirection);
     opts.midiIntervalDirection = pick(R.midiIntervalDirection);
+    opts.tabInstrument = pick(R.tabInstrument);
     if (mode === "melody") opts.melodyRange = pick(R.melodyRange);
     return opts;
   }
@@ -387,7 +388,7 @@ module.exports = (t) => {
         intervalCustomPool: ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6"], solfegeCustomKey: "F#", solfegeCustomTonality: "minor",
         solfegeCustomRange: "sol-do", solfegeCustomOctave: "multi", melodyRange: "full", melodyKeyMode: "random", melodyOctaveMode: "multi",
         melodyStyle: "dictation", melodyPulse: false, rhythmTapReadMode: true, rhythmTapClick: false, modesRoot: "11", modesRootPad: true,
-        chordRoot: "11", notationKeyMode: "sharps-flats", singIntervalDirection: "mixed", midiIntervalDirection: "mixed",
+        chordRoot: "11", notationKeyMode: "sharps-flats", singIntervalDirection: "mixed", midiIntervalDirection: "mixed", tabInstrument: "bass",
         title: "Hausaufgabe für Mittwoch, Kl. 7b",
       };
       const url = sb.buildHomeworkShareUrl(raw);

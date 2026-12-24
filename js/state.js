@@ -60,6 +60,7 @@ class AppState {
       tabEarLevel: 1,
       tabSymbolsLevel: 1,
       tabChordsLevel: 1,
+      tabInstrument: "",         // "guitar" | "bass", leer = nach dem Musiker-Profil (getTabInstrument)
       voiceListeningLevel: 1,
       cadenceDictationLevel: 1,
       rhythmMeterDifficulty: 1,

@@ -582,6 +582,7 @@ function sanitizeHomeworkPayload(raw) {
   if (mode === "midi-interval" && PRACTICE_OPTION_RULES.midiIntervalDirection.includes(raw.midiIntervalDirection) && raw.midiIntervalDirection !== "up") {
     out.midiIntervalDirection = raw.midiIntervalDirection;
   }
+  if (TAB_INSTRUMENT_MODES.includes(mode) && raw.tabInstrument === "bass") out.tabInstrument = "bass";
 
   return out;
 }
@@ -619,7 +620,8 @@ function buildHomeworkPayloadFromCurrentExercise() {
     chordRoot: s.chordRoot,
     notationKeyMode: isNotationStaffMode(mode) ? s.notationKeyMode : "none",
     singIntervalDirection: s.singIntervalDirection,
-    midiIntervalDirection: s.midiIntervalDirection
+    midiIntervalDirection: s.midiIntervalDirection,
+    tabInstrument: getTabInstrument()
   };
   return sanitizeHomeworkPayload(raw);
 }
@@ -688,6 +690,7 @@ function encodeHomeworkHash(payload) {
   if (clean.notationKeyMode) params.set("nkm", clean.notationKeyMode);
   if (clean.singIntervalDirection) params.set("sdr", clean.singIntervalDirection);
   if (clean.midiIntervalDirection) params.set("mdr", clean.midiIntervalDirection);
+  if (clean.tabInstrument) params.set("ti", clean.tabInstrument);
   if (clean.title) params.set("t", clean.title);
   return `#hw=${params.toString()}`;
 }
@@ -765,7 +768,8 @@ function parseHomeworkHash(hashStr) {
     chordRoot: params.get("cr") || undefined,
     notationKeyMode: params.get("nkm") || undefined,
     singIntervalDirection: params.get("sdr") || undefined,
-    midiIntervalDirection: params.get("mdr") || undefined
+    midiIntervalDirection: params.get("mdr") || undefined,
+    tabInstrument: params.get("ti") || undefined
   };
   return sanitizeHomeworkPayload(candidate);
 }
@@ -887,6 +891,7 @@ function formatHomeworkSummaryChips(hw) {
   if (CHORD_ROOT_MODES.includes(hw.mode) && hw.chordRoot && hw.chordRoot !== "0") {
     chips.push(hw.chordRoot === "random" ? tr("Grundton: Zufall", "Root: Random") : tf("Grundton: {n}", "Root: {n}", { n: getHomeworkPitchClassName(hw.chordRoot) }));
   }
+  if (hw.tabInstrument === "bass") chips.push(tr("Bass", "Bass"));
   if (hw.intervalMelodicThenHarmonic) {
     chips.push(tr("Nacheinander + zusammen", "Melodic + harmonic"));
   }

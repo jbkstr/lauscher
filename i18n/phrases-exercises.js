@@ -22384,5 +22384,75 @@ registerColocatedPhrases({
     ur: "کارڈ سنیں اور دیکھیں",
     tr: "Akoru dinle ve incele",
     ar: "استمع إلى التآلف وانظر إليه"
+  },
+  "Instrument wählen": {
+    fr: "Choisir un instrument",
+    es: "Elegir instrumento",
+    it: "Scegli uno strumento",
+    pl: "Wybierz instrument",
+    uk: "Вибрати інструмент",
+    ur: "ساز منتخب کریں",
+    tr: "Enstrüman seç",
+    ar: "اختر الآلة"
+  },
+  "Mit Kopfhörern hörst du die tiefen Basstöne am besten.": {
+    fr: "Avec un casque, tu entends le mieux les notes graves de la basse.",
+    es: "Con auriculares oirás mejor las notas graves del bajo.",
+    it: "Con le cuffie senti meglio le note gravi del basso.",
+    pl: "W słuchawkach najlepiej słychać niskie dźwięki basu.",
+    uk: "У навушниках найкраще чути низькі ноти баса.",
+    ur: "ہیڈ فون کے ساتھ باس کے نیچے سُر سب سے اچھے سنائی دیتے ہیں۔",
+    tr: "Pes bas seslerini en iyi kulaklıkla duyarsın.",
+    ar: "مع سماعات الرأس تسمع نغمات الباص الغليظة بأفضل صورة."
+  },
+  "Gitarre & Bass": {
+    fr: "Guitare & basse",
+    es: "Guitarra y bajo",
+    it: "Chitarra e basso",
+    pl: "Gitara i bas",
+    uk: "Гітара й бас",
+    ur: "گٹار اور باس",
+    tr: "Gitar ve bas",
+    ar: "الجيتار والباص"
+  },
+  "Vier Linien, vier Saiten": {
+    fr: "Quatre lignes, quatre cordes",
+    es: "Cuatro líneas, cuatro cuerdas",
+    it: "Quattro linee, quattro corde",
+    pl: "Cztery linie, cztery struny",
+    uk: "Чотири лінії, чотири струни",
+    ur: "چار لکیریں، چار تار",
+    tr: "Dört çizgi, dört tel",
+    ar: "أربعة خطوط، أربعة أوتار"
+  },
+  "Jede Linie ist eine Basssaite. Die höchste liegt oben, die tiefste unten. Die Zahl nennt den Bund.": {
+    fr: "Chaque ligne est une corde de basse. La plus aiguë est en haut, la plus grave en bas. Le chiffre indique la case.",
+    es: "Cada línea es una cuerda del bajo. La más aguda está arriba y la más grave abajo. El número indica el traste.",
+    it: "Ogni linea è una corda del basso. La più acuta è in alto, la più grave in basso. Il numero indica il tasto.",
+    pl: "Każda linia to struna basu. Najwyższa jest na górze, najniższa na dole. Liczba podaje próg.",
+    uk: "Кожна лінія — це струна баса. Найвища вгорі, найнижча внизу. Цифра називає лад.",
+    ur: "ہر لکیر باس کا ایک تار ہے۔ سب سے اونچا اوپر، سب سے نیچا نیچے۔ عدد فریٹ بتاتا ہے۔",
+    tr: "Her çizgi bir bas telidir. En tizi üstte, en pesi alttadır. Sayı perdeyi söyler.",
+    ar: "كل خط هو وتر من أوتار الباص. الأكثر حدّة في الأعلى والأغلظ في الأسفل. يخبرك الرقم بالحاجز."
+  },
+  "Von oben nach unten zählt man die Saiten 1 bis 4.": {
+    fr: "De haut en bas, les cordes sont numérotées de 1 à 4.",
+    es: "De arriba abajo, las cuerdas se numeran del 1 al 4.",
+    it: "Dall’alto in basso le corde si contano da 1 a 4.",
+    pl: "Od góry do dołu struny mają numery od 1 do 4.",
+    uk: "Згори вниз струни рахують від 1 до 4.",
+    ur: "اوپر سے نیچے تاروں کو 1 سے 4 تک گنا جاتا ہے۔",
+    tr: "Teller yukarıdan aşağıya 1’den 4’e sayılır.",
+    ar: "تُعدّ الأوتار من الأعلى إلى الأسفل من 1 إلى 4."
+  },
+  "Setz am besten Kopfhörer auf. Aus dem Handylautsprecher kommen tiefe Basstöne nur leise.": {
+    fr: "Mets de préférence un casque. Le haut-parleur du téléphone ne rend les notes graves de la basse que faiblement.",
+    es: "Usa preferiblemente auriculares. El altavoz del móvil apenas reproduce las notas graves del bajo.",
+    it: "Indossa preferibilmente le cuffie. L’altoparlante del telefono riproduce solo debolmente le note gravi del basso.",
+    pl: "Najlepiej załóż słuchawki. Głośnik telefonu odtwarza niskie dźwięki basu tylko cicho.",
+    uk: "Найкраще вдягнути навушники. Динамік телефону відтворює низькі ноти баса лише тихо.",
+    ur: "بہتر ہے ہیڈ فون لگائیں۔ فون کے اسپیکر سے باس کے نیچے سُر صرف دھیمے سنائی دیتے ہیں۔",
+    tr: "En iyisi kulaklık tak. Telefon hoparlörü pes bas seslerini yalnızca kısık verir.",
+    ar: "يفضّل ارتداء السماعات. فسماعة الهاتف لا تُخرج نغمات الباص الغليظة إلا بصوت خافت."
   }
 });

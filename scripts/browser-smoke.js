@@ -458,7 +458,11 @@
           if (opts.profilePatch && typeof opts.profilePatch === "object") Object.assign(w.__lauscherSmokeBridge.state.profile, opts.profilePatch);
           const reg = w.__lauscherSmokeBridge.registry;
           const modes = (opts.modes || Object.keys(reg)).filter((m) => reg[m] && (!opts.kinds || opts.kinds.includes(reg[m].kind)));
-          report.plan = modes.map((m) => ({ mode: m, levels: pickLevels(reg[m].levels, opts.levels) }));
+          // „Tabs lesen“ und „Tab nach Gehör“ laufen zweimal, für Gitarre und Bass
+          report.plan = modes.flatMap((m) => {
+            const levels = pickLevels(reg[m].levels, opts.levels);
+            return m === "tab-read" || m === "tab-ear" ? [{ mode: m, levels }, { mode: m, levels, instrument: "bass" }] : [{ mode: m, levels }];
+          });
           report.total = opts.viewports.length * opts.langs.length *
             report.plan.reduce((n, p) => n + p.levels.length, 0);
         }
@@ -468,16 +472,18 @@
             await w.setLanguagePreference(lang);
             await sleep(500);
           }
-          for (const { mode, levels } of report.plan) {
+          for (const { mode, levels, instrument } of report.plan) {
             for (const level of levels) {
-              const tag = `${vw}×${vh} ${lang} ${mode} L${level}`;
+              const label = instrument ? `${mode} ${instrument}` : mode;
+              const tag = `${vw}×${vh} ${lang} ${label} L${level}`;
               report.current = tag;
               const errBefore = report.errors.length;
-              const row = { viewport: `${vw}×${vh}`, lang, mode, level, problems: [] };
+              const row = { viewport: `${vw}×${vh}`, lang, mode: label, level, problems: [] };
               try {
                 dismissOverlays(w);
                 const st = w.__lauscherSmokeBridge.state;
                 st.settings.mode = mode;
+                st.settings.tabInstrument = instrument || "guitar";
                 st.settings.autoNextAfterCorrect = false;
                 const key = typeof w.getExerciseModeLevelSettingKey === "function" ? w.getExerciseModeLevelSettingKey(mode) : null;
                 if (key && level != null) st.settings[key] = level;

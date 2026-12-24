@@ -51,10 +51,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>Die vier Stufen</h3>
       <ul class="article-steps-list">
-        <li><strong>Stufe 1, Linie und Saite:</strong> Oben liegt die hohe e-Saite, unten die tiefe E-Saite. Saite 1 ist die höchste.</li>
+        <li data-tab-instrument="guitar"><strong>Stufe 1, Linie und Saite:</strong> Oben liegt die hohe e-Saite, unten die tiefe E-Saite. Saite 1 ist die höchste.</li>
+        <li data-tab-instrument="bass"><strong>Stufe 1, Linie und Saite:</strong> Oben liegt die hohe G-Saite, unten die tiefe E-Saite. Saite 1 ist die höchste.</li>
         <li><strong>Stufe 2, Töne bis zum 3. Bund:</strong> Zähle von der leeren Saite aufwärts, jeder Bund ist ein Halbton.</li>
         <li><strong>Stufe 3, erste Lage mit ♯ und ♭:</strong> Jetzt kommen alle Töne bis zum 4. Bund dazu.</li>
-        <li><strong>Stufe 4, Bünde 5 bis 12:</strong> Der 5. Bund klingt wie die nächsthöhere leere Saite, auf der G-Saite schon der 4. Bund. Im 12. Bund beginnt der Name der Saite von vorn.</li>
+        <li data-tab-instrument="guitar"><strong>Stufe 4, Bünde 5 bis 12:</strong> Der 5. Bund klingt wie die nächsthöhere leere Saite, auf der G-Saite schon der 4. Bund. Im 12. Bund beginnt der Name der Saite von vorn.</li>
+        <li data-tab-instrument="bass"><strong>Stufe 4, Bünde 5 bis 12:</strong> Der 5. Bund klingt wie die nächsthöhere leere Saite. Im 12. Bund beginnt der Name der Saite von vorn.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -73,10 +75,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>The four levels</h3>
       <ul class="article-steps-list">
-        <li><strong>Level 1, lines and strings:</strong> The high e string is at the top, the low E string at the bottom. String 1 is the highest.</li>
+        <li data-tab-instrument="guitar"><strong>Level 1, lines and strings:</strong> The high e string is at the top, the low E string at the bottom. String 1 is the highest.</li>
+        <li data-tab-instrument="bass"><strong>Level 1, lines and strings:</strong> The high G string is at the top, the low E string at the bottom. String 1 is the highest.</li>
         <li><strong>Level 2, notes up to fret 3:</strong> Count up from the open string, each fret is a semitone.</li>
         <li><strong>Level 3, first position with ♯ and ♭:</strong> Now all notes up to fret 4 are included.</li>
-        <li><strong>Level 4, frets 5 to 12:</strong> Fret 5 sounds like the next higher open string, on the G string it is fret 4. At fret 12 the string’s own name comes round again.</li>
+        <li data-tab-instrument="guitar"><strong>Level 4, frets 5 to 12:</strong> Fret 5 sounds like the next higher open string, on the G string it is fret 4. At fret 12 the string’s own name comes round again.</li>
+        <li data-tab-instrument="bass"><strong>Level 4, frets 5 to 12:</strong> Fret 5 sounds like the next higher open string. At fret 12 the string’s own name comes round again.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -95,10 +99,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>Les quatre niveaux</h3>
       <ul class="article-steps-list">
-        <li><strong>Niveau 1, lignes et cordes :</strong> La corde e aiguë est en haut, la corde E grave en bas. La corde 1 est la plus aiguë.</li>
+        <li data-tab-instrument="guitar"><strong>Niveau 1, lignes et cordes :</strong> La corde e aiguë est en haut, la corde E grave en bas. La corde 1 est la plus aiguë.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 1, lignes et cordes :</strong> La corde G aiguë est en haut, la corde E grave en bas. La corde 1 est la plus aiguë.</li>
         <li><strong>Niveau 2, notes jusqu’à la case 3 :</strong> Compte en montant depuis la corde à vide, chaque case est un demi-ton.</li>
         <li><strong>Niveau 3, première position avec ♯ et ♭ :</strong> Toutes les notes jusqu’à la case 4 s’ajoutent.</li>
-        <li><strong>Niveau 4, cases 5 à 12 :</strong> La case 5 sonne comme la corde à vide suivante, plus aiguë. Sur la corde G, c’est déjà la case 4. À la case 12, on retrouve le nom de la corde.</li>
+        <li data-tab-instrument="guitar"><strong>Niveau 4, cases 5 à 12 :</strong> La case 5 sonne comme la corde à vide suivante, plus aiguë. Sur la corde G, c’est déjà la case 4. À la case 12, on retrouve le nom de la corde.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 4, cases 5 à 12 :</strong> La case 5 sonne comme la corde à vide suivante, plus aiguë. À la case 12, on retrouve le nom de la corde.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -117,10 +123,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>Los cuatro niveles</h3>
       <ul class="article-steps-list">
-        <li><strong>Nivel 1, líneas y cuerdas:</strong> La cuerda e aguda está arriba y la cuerda E grave, abajo. La cuerda 1 es la más aguda.</li>
+        <li data-tab-instrument="guitar"><strong>Nivel 1, líneas y cuerdas:</strong> La cuerda e aguda está arriba y la cuerda E grave, abajo. La cuerda 1 es la más aguda.</li>
+        <li data-tab-instrument="bass"><strong>Nivel 1, líneas y cuerdas:</strong> La cuerda G aguda está arriba y la cuerda E grave, abajo. La cuerda 1 es la más aguda.</li>
         <li><strong>Nivel 2, notas hasta el traste 3:</strong> Cuenta hacia arriba desde la cuerda al aire; cada traste es un semitono.</li>
         <li><strong>Nivel 3, primera posición con ♯ y ♭:</strong> Ahora se suman todas las notas hasta el traste 4.</li>
-        <li><strong>Nivel 4, trastes 5 a 12:</strong> El traste 5 suena como la siguiente cuerda más aguda al aire. En la cuerda G es ya el traste 4. En el traste 12 vuelve a aparecer el nombre de la cuerda.</li>
+        <li data-tab-instrument="guitar"><strong>Nivel 4, trastes 5 a 12:</strong> El traste 5 suena como la siguiente cuerda más aguda al aire. En la cuerda G es ya el traste 4. En el traste 12 vuelve a aparecer el nombre de la cuerda.</li>
+        <li data-tab-instrument="bass"><strong>Nivel 4, trastes 5 a 12:</strong> El traste 5 suena como la siguiente cuerda más aguda al aire. En el traste 12 vuelve a aparecer el nombre de la cuerda.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -139,10 +147,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>I quattro livelli</h3>
       <ul class="article-steps-list">
-        <li><strong>Livello 1, linee e corde:</strong> In alto c’è la corda e acuta, in basso la corda E grave. La corda 1 è la più acuta.</li>
+        <li data-tab-instrument="guitar"><strong>Livello 1, linee e corde:</strong> In alto c’è la corda e acuta, in basso la corda E grave. La corda 1 è la più acuta.</li>
+        <li data-tab-instrument="bass"><strong>Livello 1, linee e corde:</strong> In alto c’è la corda G acuta, in basso la corda E grave. La corda 1 è la più acuta.</li>
         <li><strong>Livello 2, note fino al tasto 3:</strong> Conta a salire dalla corda a vuoto: ogni tasto è un semitono.</li>
         <li><strong>Livello 3, prima posizione con ♯ e ♭:</strong> Ora si aggiungono tutte le note fino al tasto 4.</li>
-        <li><strong>Livello 4, tasti da 5 a 12:</strong> Il tasto 5 suona come la corda a vuoto successiva, più acuta. Sulla corda G è già il tasto 4. Al tasto 12 ritorna il nome della corda.</li>
+        <li data-tab-instrument="guitar"><strong>Livello 4, tasti da 5 a 12:</strong> Il tasto 5 suona come la corda a vuoto successiva, più acuta. Sulla corda G è già il tasto 4. Al tasto 12 ritorna il nome della corda.</li>
+        <li data-tab-instrument="bass"><strong>Livello 4, tasti da 5 a 12:</strong> Il tasto 5 suona come la corda a vuoto successiva, più acuta. Al tasto 12 ritorna il nome della corda.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -161,10 +171,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>Cztery poziomy</h3>
       <ul class="article-steps-list">
-        <li><strong>Poziom 1, linie i struny:</strong> Na górze jest wysoka struna e, na dole niska struna E. Struna 1 jest najwyższa.</li>
+        <li data-tab-instrument="guitar"><strong>Poziom 1, linie i struny:</strong> Na górze jest wysoka struna e, na dole niska struna E. Struna 1 jest najwyższa.</li>
+        <li data-tab-instrument="bass"><strong>Poziom 1, linie i struny:</strong> Na górze jest wysoka struna G, na dole niska struna E. Struna 1 jest najwyższa.</li>
         <li><strong>Poziom 2, dźwięki do 3. progu:</strong> Licz w górę od pustej struny, każdy próg to półton.</li>
         <li><strong>Poziom 3, pierwsza pozycja z ♯ i ♭:</strong> Dochodzą wszystkie dźwięki do 4. progu.</li>
-        <li><strong>Poziom 4, progi od 5 do 12:</strong> 5. próg brzmi jak następna, wyższa pusta struna, a na strunie G już 4. próg. Na 12. progu wraca nazwa struny.</li>
+        <li data-tab-instrument="guitar"><strong>Poziom 4, progi od 5 do 12:</strong> 5. próg brzmi jak następna, wyższa pusta struna, a na strunie G już 4. próg. Na 12. progu wraca nazwa struny.</li>
+        <li data-tab-instrument="bass"><strong>Poziom 4, progi od 5 do 12:</strong> 5. próg brzmi jak następna, wyższa pusta struna. Na 12. progu wraca nazwa struny.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -183,10 +195,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>Dört seviye</h3>
       <ul class="article-steps-list">
-        <li><strong>Seviye 1, çizgiler ve teller:</strong> Üstte tiz e teli, altta pes E teli vardır. 1. tel en tizidir.</li>
+        <li data-tab-instrument="guitar"><strong>Seviye 1, çizgiler ve teller:</strong> Üstte tiz e teli, altta pes E teli vardır. 1. tel en tizidir.</li>
+        <li data-tab-instrument="bass"><strong>Seviye 1, çizgiler ve teller:</strong> Üstte tiz G teli, altta pes E teli vardır. 1. tel en tizidir.</li>
         <li><strong>Seviye 2, 3. perdeye kadar notalar:</strong> Boş telden yukarı say, her perde bir yarım tondur.</li>
         <li><strong>Seviye 3, ♯ ve ♭ ile birinci pozisyon:</strong> Artık 4. perdeye kadar tüm notalar eklenir.</li>
-        <li><strong>Seviye 4, 5–12. perdeler:</strong> 5. perde bir sonraki daha tiz boş tel gibi tınlar, G telinde ise 4. perde. 12. perdede telin adı yeniden gelir.</li>
+        <li data-tab-instrument="guitar"><strong>Seviye 4, 5–12. perdeler:</strong> 5. perde bir sonraki daha tiz boş tel gibi tınlar, G telinde ise 4. perde. 12. perdede telin adı yeniden gelir.</li>
+        <li data-tab-instrument="bass"><strong>Seviye 4, 5–12. perdeler:</strong> 5. perde bir sonraki daha tiz boş tel gibi tınlar. 12. perdede telin adı yeniden gelir.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -205,10 +219,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>Чотири рівні</h3>
       <ul class="article-steps-list">
-        <li><strong>Рівень 1, лінії та струни:</strong> Угорі висока струна e, унизу низька струна E. Струна 1 — найвища.</li>
+        <li data-tab-instrument="guitar"><strong>Рівень 1, лінії та струни:</strong> Угорі висока струна e, унизу низька струна E. Струна 1 — найвища.</li>
+        <li data-tab-instrument="bass"><strong>Рівень 1, лінії та струни:</strong> Угорі висока струна G, унизу низька струна E. Струна 1 — найвища.</li>
         <li><strong>Рівень 2, ноти до 3-го ладу:</strong> Рахуй угору від відкритої струни, кожен лад — це півтон.</li>
         <li><strong>Рівень 3, перша позиція з ♯ і ♭:</strong> Тепер додаються всі ноти до 4-го ладу.</li>
-        <li><strong>Рівень 4, лади з 5 по 12:</strong> 5-й лад звучить як наступна, вища відкрита струна, а на струні G — уже 4-й лад. На 12-му ладу назва струни повторюється.</li>
+        <li data-tab-instrument="guitar"><strong>Рівень 4, лади з 5 по 12:</strong> 5-й лад звучить як наступна, вища відкрита струна, а на струні G — уже 4-й лад. На 12-му ладу назва струни повторюється.</li>
+        <li data-tab-instrument="bass"><strong>Рівень 4, лади з 5 по 12:</strong> 5-й лад звучить як наступна, вища відкрита струна. На 12-му ладу назва струни повторюється.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -227,10 +243,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>چار درجے</h3>
       <ul class="article-steps-list">
-        <li><strong>درجہ 1، لکیریں اور تار:</strong> سب سے اوپر اونچا e تار ہے، سب سے نیچے نیچا E تار۔ تار 1 سب سے اونچا ہے۔</li>
+        <li data-tab-instrument="guitar"><strong>درجہ 1، لکیریں اور تار:</strong> سب سے اوپر اونچا e تار ہے، سب سے نیچے نیچا E تار۔ تار 1 سب سے اونچا ہے۔</li>
+        <li data-tab-instrument="bass"><strong>درجہ 1، لکیریں اور تار:</strong> سب سے اوپر اونچا G تار ہے، سب سے نیچے نیچا E تار۔ تار 1 سب سے اونچا ہے۔</li>
         <li><strong>درجہ 2، فریٹ 3 تک کے سُر:</strong> کھلے تار سے اوپر کی طرف گنیں، ہر فریٹ ایک سیمی ٹون ہے۔</li>
         <li><strong>درجہ 3، پہلی پوزیشن، ♯ اور ♭ کے ساتھ:</strong> اب فریٹ 4 تک کے تمام سُر شامل ہو جاتے ہیں۔</li>
-        <li><strong>درجہ 4، فریٹ 5 تا 12:</strong> فریٹ 5 اگلے، زیادہ اونچے کھلے تار جیسا بجتا ہے، G تار پر یہ فریٹ 4 ہی ہے۔ فریٹ 12 پر تار کا اپنا نام پھر آ جاتا ہے۔</li>
+        <li data-tab-instrument="guitar"><strong>درجہ 4، فریٹ 5 تا 12:</strong> فریٹ 5 اگلے، زیادہ اونچے کھلے تار جیسا بجتا ہے، G تار پر یہ فریٹ 4 ہی ہے۔ فریٹ 12 پر تار کا اپنا نام پھر آ جاتا ہے۔</li>
+        <li data-tab-instrument="bass"><strong>درجہ 4، فریٹ 5 تا 12:</strong> فریٹ 5 اگلے، زیادہ اونچے کھلے تار جیسا بجتا ہے۔ فریٹ 12 پر تار کا اپنا نام پھر آ جاتا ہے۔</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -249,10 +267,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>المستويات الأربعة</h3>
       <ul class="article-steps-list">
-        <li><strong>المستوى 1، الخطوط والأوتار:</strong> في الأعلى وتر e الحاد، وفي الأسفل وتر E الغليظ. الوتر 1 هو الأكثر حدّة.</li>
+        <li data-tab-instrument="guitar"><strong>المستوى 1، الخطوط والأوتار:</strong> في الأعلى وتر e الحاد، وفي الأسفل وتر E الغليظ. الوتر 1 هو الأكثر حدّة.</li>
+        <li data-tab-instrument="bass"><strong>المستوى 1، الخطوط والأوتار:</strong> في الأعلى وتر G الحاد، وفي الأسفل وتر E الغليظ. الوتر 1 هو الأكثر حدّة.</li>
         <li><strong>المستوى 2، النغمات حتى الحاجز 3:</strong> عُدّ صعودًا من الوتر المفتوح، فكل حاجز نصف نغمة.</li>
         <li><strong>المستوى 3، الوضعية الأولى مع ♯ و♭:</strong> تنضم الآن كل النغمات حتى الحاجز 4.</li>
-        <li><strong>المستوى 4، الحواجز من 5 إلى 12:</strong> الحاجز 5 يعطي صوت الوتر المفتوح التالي الأكثر حدّة، وعلى وتر G يكون ذلك عند الحاجز 4. عند الحاجز 12 يعود اسم الوتر من جديد.</li>
+        <li data-tab-instrument="guitar"><strong>المستوى 4، الحواجز من 5 إلى 12:</strong> الحاجز 5 يعطي صوت الوتر المفتوح التالي الأكثر حدّة، وعلى وتر G يكون ذلك عند الحاجز 4. عند الحاجز 12 يعود اسم الوتر من جديد.</li>
+        <li data-tab-instrument="bass"><strong>المستوى 4، الحواجز من 5 إلى 12:</strong> الحاجز 5 يعطي صوت الوتر المفتوح التالي الأكثر حدّة. عند الحاجز 12 يعود اسم الوتر من جديد.</li>
       </ul>
 
       <div class="article-highlight-box">
