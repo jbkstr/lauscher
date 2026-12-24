@@ -1217,6 +1217,7 @@ function recordAchievementEvent(event) {
   const stats = data.stats;
   const prevCount = getUnlockedAchievementCount();
   let dirty = false;
+  if (["exercise-solved", "exam-completed", "warmup-finished", "listening-session"].includes(event.type)) noteReminderPracticeToday();
 
   switch (event.type) {
     case "exercise-solved": {

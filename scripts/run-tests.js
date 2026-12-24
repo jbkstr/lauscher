@@ -1081,12 +1081,11 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
   assert.equal(sb.jsWeekdayToCapacitorWeekday(6), 7);
   assert.equal(sb.jsWeekdayToCapacitorWeekday(7), null);
 
-  // Payload-Bau mit konkreten Terminen (IDs ab 7101, schedule.at)
+  // Payload-Bau mit konkreten Terminen (IDs ab 7101, schedule.at). Inhalte prüft scripts/tests/reminders.test.js
   const fixedNow = new Date(2026, 11, 7, 15, 0, 0, 0); // Montag, 07.12.2026, 15:00 lokal
   const list = sb.buildLocalReminderNotifications(
     { enabled: true, days: [0, 3, 6], time: "19:15" },
-    "Test-Text",
-    { nowDate: fixedNow }
+    sb.getCurrentReminderContext(fixedNow)
   );
   assert.ok(list.length >= 6 && list.length <= 21);
   assert.deepEqual([...list.slice(0, 3).map(n => n.id)], [7101, 7102, 7103]);
@@ -1094,10 +1093,9 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
   assert.equal(list[0].schedule.at.getHours(), 19);
   assert.equal(list[0].schedule.at.getMinutes(), 15);
   assert.equal(list[0].schedule.allowWhileIdle, true);
-  assert.equal(list[0].body, "Test-Text");
 
   // Deaktiviert -> leere Liste
-  assert.equal(sb.buildLocalReminderNotifications({ enabled: false, days: [1, 3], time: "18:30" }, "Test").length, 0);
+  assert.equal(sb.buildLocalReminderNotifications({ enabled: false, days: [1, 3], time: "18:30" }).length, 0);
 
   // In-App-Zeitauswahl: Stepper mit Überlauf & 5-Minuten-Raster
   assert.equal(typeof sb.stepReminderTime, "function");
@@ -1109,114 +1107,6 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
   assert.equal(sb.stepReminderTime("18:00", "minute", -5), "18:55");
   assert.equal(sb.stepReminderTime("18:32", "minute", 5), "18:35");
   assert.equal(sb.stepReminderTime("18:32", "minute", -5), "18:30");
-
-  // Abwechslungsreiche & standabhängige Benachrichtigungen (jeder geplante Tag ein eigener Text)
-  assert.equal(typeof sb.buildLocalReminderMessageCandidates, "function");
-  const cands = sb.buildLocalReminderMessageCandidates({
-    topicLabel: "Intervalle",
-    trickyPair: "kl. Sexte ↔ gr. Sexte",
-    hasWeeklyGoal: true,
-    rotationOffset: 0
-  });
-  assert.ok(cands.length >= 9);
-  assert.ok(cands.some(t => t.includes("Intervalle")));
-  assert.ok(cands.some(t => t.includes("kl. Sexte ↔ gr. Sexte")));
-  const multiDay = sb.buildLocalReminderNotifications(
-    { enabled: true, days: [1, 3, 5, 6], time: "18:30" },
-    cands,
-    { nowDate: fixedNow }
-  );
-  assert.equal(new Set(multiDay.slice(0, 4).map(n => n.body)).size, 4, "Die nächsten 4 Termine sollen unterschiedliche Texte erhalten");
-
-  // Kopplung an Übungs-Tracking: heute geübt -> heute überspringen, morgen „gestern fleißig geübt“, danach Fortschritt & Pause
-  const prevProfile = appState.profile;
-  sb.storePracticeStatsChoice(true); // Serie, Wochenziel und Aufgabenzahl kommen aus der Übungsstatistik
-  try {
-    appState.profile = sb.createDefaultProfile();
-    appState.profile.name = "Mira";
-    appState.profile.hasPracticed = true;
-    appState.profile.weeklyGoalDays = 4;
-    appState.profile.practice = { mode: "interval-melodic" };
-    appState.profile.achievements.stats.solvedCount = 132;
-    appState.profile.achievements.stats.dailyRoundsCompleted = 5;
-    appState.profile.achievements.stats.practiceDays = ["2026-12-06", "2026-12-07"];
-    appState.profile.achievements.stats.practiceDayCounts = { "2026-12-06": 8, "2026-12-07": 14 };
-    appState.profile.achievements.stats.practiceDayLog = {
-      "2026-12-07": { modes: { "interval-melodic": [14, 12] }, dailyRound: true }
-    };
-    appState.profile.levelStats = {
-      "interval-melodic:1": [24, 0xfffff, sb.getLevelStatsDay(fixedNow.getTime()), 3, 1, 0, sb.getLevelStatsDay(fixedNow.getTime()) + 14, 0],
-      "chord-arp-up:1": [22, 0xfffff, sb.getLevelStatsDay(fixedNow.getTime()), 2, 1, 0, sb.getLevelStatsDay(fixedNow.getTime()) + 14, 0]
-    };
-
-    const ctx = sb.getCurrentReminderContext(fixedNow);
-    assert.equal(ctx.practicedToday, true);
-    assert.equal(ctx.lastPracticeDay, "2026-12-07");
-    assert.equal(ctx.lastPracticeWasIntense, true);
-    assert.equal(ctx.recentDayStreak, 2);
-    assert.equal(ctx.masteredLevelsCount, 2);
-    assert.equal(ctx.weekDone, 1, "Montag 07.12.2026 ist Tag 1 der neuen Kalenderwoche (DE: Wochenstart Montag)");
-
-    const planned = sb.buildLocalReminderNotifications(
-      { enabled: true, days: [1, 2, 4, 6], time: "18:30" },
-      ctx,
-      { nowDate: fixedNow }
-    );
-    assert.ok(planned.length >= 8);
-    // Montag 18:30 (heute) wurde übersprungen -> erster Termin ist Dienstag 08.12.2026
-    assert.equal(planned[0].schedule.at.getDate(), 8, "Wenn heute schon geübt wurde, muss der heutige Termin übersprungen werden");
-    assert.ok(
-      /gestern|Tage am Stück|Übungstage in Folge/i.test(planned[0].body),
-      `Morgen-Nachricht nach fleißigem Üben muss an gestern/Serie anknüpfen, war: ${planned[0].body}`
-    );
-    // Donnerstag (3 Tage später) darf NICHT fälschlich „gestern“ sagen
-    assert.equal(/gestern/i.test(planned[1].body), false, `3 Tage später darf kein „gestern“ stehen, war: ${planned[1].body}`);
-    // Hin und wieder Fortschrittshinweis (Wochenziel, sichere Stufen, gelöste Aufgaben, Tagesrunden)
-    assert.ok(
-      planned.some(n => /Wochenziel|Stufen sicher|Mehr als 100|Tagesrunden/i.test(n.body)),
-      "Geplante Erinnerungen müssen hin und wieder auf den eigenen Fortschritt hinweisen"
-    );
-    // Keine zwei identischen Nachrichten direkt hintereinander
-    for (let i = 1; i < planned.length; i++) {
-      assert.notEqual(planned[i].body, planned[i - 1].body, `Keine direkten Wiederholungen an Slot ${i}`);
-    }
-    // Name wird gelegentlich, aber nicht bei jeder einzelnen Nachricht eingebaut
-    const namedCount = planned.filter(n => n.body.includes("Mira")).length;
-    assert.ok(namedCount > 0 && namedCount < planned.length, `Name soll gelegentlich vorkommen (${namedCount}/${planned.length})`);
-
-    // Wochenziel bereits erreicht -> feiert statt „noch ein Baustein“ in derselben Woche
-    const reachedMsgs = sb.buildReminderProgressMessages(
-      { hintsOn: true, weeklyGoal: 3, weekDone: 3 },
-      { sameCalendarWeek: true }
-    );
-    assert.ok(reachedMsgs.some(m => /schon geschafft/i.test(m)));
-
-    // Fortschrittshinweise aus -> keine Stufen-/Wochenziel-/Knifflig-Hinweise
-    appState.profile.showProgressHints = false;
-    const noHintCtx = sb.getCurrentReminderContext(fixedNow);
-    assert.equal(noHintCtx.weeklyGoal, 0);
-    assert.equal(noHintCtx.masteredLevelsCount, 0);
-    assert.equal(noHintCtx.trickyPair, "");
-
-    // Noch nie geübt -> einladende Erststart-Nachricht
-    appState.profile = sb.createDefaultProfile();
-    const freshCtx = sb.getCurrentReminderContext(fixedNow);
-    const freshPlanned = sb.buildLocalReminderNotifications(
-      { enabled: true, days: [1, 3, 5], time: "18:30" },
-      freshCtx,
-      { nowDate: fixedNow }
-    );
-    assert.equal(freshPlanned[0].schedule.at.getDate(), 7, "Ohne heutige Übung bleibt der heutige Termin aktiv");
-    assert.ok(/erste|ersten|Waschbär-Ohren/i.test(freshPlanned[0].body), `Erststart-Text erwartet, war: ${freshPlanned[0].body}`);
-
-    // Längere Pause (8 Tage) -> druckfreies, warmes Wiederhören
-    const pauseMsgs = sb.buildReminderRecencyMessages({ hasPracticed: true, topicLabel: "Akkorde" }, 8);
-    assert.ok(pauseMsgs.some(m => /Waschbär-Ohren|längeren Pause|Kein Punktestand/i.test(m)));
-    assert.equal(pauseMsgs.some(m => /gestern/i.test(m)), false);
-  } finally {
-    sb.forgetPracticeStatsChoice();
-    appState.profile = prevProfile;
-  }
 
   // Onboarding: Erinnerungs-Schritt nur sichtbar, wenn LocalNotifications-Plugin vorhanden ist
   assert.equal(typeof sb.getActiveWelcomeWizardSteps, "function");

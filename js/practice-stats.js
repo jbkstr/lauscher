@@ -200,7 +200,7 @@ function refreshPracticeStatsViews() {
   renderSpaceAchievementsCard();
   renderHomeDailyRoundRow();
   renderDailyRoundWeekStrip();
-  // Geplante Erinnerungen nennen Serie und Wochenziel
+  // Geplante Erinnerungen nennen das Wochenziel
   if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
 }
 

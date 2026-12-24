@@ -1301,6 +1301,11 @@ button.practice-cal-day {
   margin-top: 0.1rem;
 }
 
+.settings-hint.reminder-time-hint {
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+}
+
 .reminder-status-note {
   margin-top: 0.35rem;
 }
