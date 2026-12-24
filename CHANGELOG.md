@@ -4,6 +4,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Fixed**
+- In the settings, the percentage of the master volume no longer touches the edge of its frame.
+
+## 0.61.0-beta (Build 80) – 2026-12-24
+
 **Added**
 - Four color vision themes: "Red-weak" (protan), "Green-weak" (deutan), "Blue-weak" (tritan) and "No color" (achromatopsia), each for light and dark. In the app settings, "Color vision themes" sits directly below the bonus themes. Right and wrong differ in both color and brightness, and mistakes also get a dashed outline. A small preview shows how the chosen theme looks. No milestones needed.
 - New exercise "Reading tabs": see a number on a tab and name the string, or from level 2 the note on the keyboard. Four levels lead from lines and strings to frets 5 to 12, and mistakes come back a few numbers later. You find it under "Notation" in the new "Tablature" row, along with a short guide. It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
@@ -30,7 +35,6 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Tapping a practice reminder during a daily round or practice mix no longer ends it.
 - On screens narrower than 360 px, the suggested reminder times in the settings are no longer cut off, the plus and minus buttons of the reminder time stay inside their frame, and long sound theme names and the title of the color vision themes no longer break inside a word. The appearance buttons and the color vision samples also fit in all languages.
 - In the settings, the name of the current instrument mix no longer covers the text next to it on phones.
-- In the settings, the percentage of the master volume no longer touches the edge of its frame.
 - Open guitar chords and the "open" hint for half cadences were labelled "pending" or "waiting" in French, Spanish, Italian, Ukrainian and Urdu. They now use the musical word for "open".
 
 ## 0.60.0-beta (Build 79) – 2026-12-23
