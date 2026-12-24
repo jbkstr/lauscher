@@ -475,6 +475,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "tab-chords": Object.freeze({
+    label: "Tabulatur • Akkorde im Tab", category: "notation", kind: "mix",
+    levelSettingKey: "tabChordsLevel", practiceNodeLevelKey: "tabChordsLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   // Unterübungen „… treffen“ (Mikrofon, js/sing-match.js – nicht in MIX_MODE_CATALOG)
   "sing-interval": Object.freeze({
     label: "Intervalle treffen", category: "interval", kind: "sing",
@@ -570,7 +576,7 @@ function isTabMode(mode) {
 
 /** Leseübungen beginnen ohne Klang, der Ton kommt auf Wunsch oder nach der Antwort. */
 function startsExerciseSilently(mode) {
-  return isNotationMode(mode) || mode === "tab-read" || mode === "tab-symbols";
+  return isNotationMode(mode) || ["tab-read", "tab-symbols", "tab-chords"].includes(mode);
 }
 
 function getExerciseModeSpec(mode) {
@@ -2262,8 +2268,8 @@ function sanitizeDroneMix(raw) {
 // 18 = Titel „Klang-Meister“ gibt es für sichere Stufen statt für 1.000 Aufgaben (achievements.keptTitles).
 // 19 = Schalter „Als Tab“ im Griffbrett (fretboardTab).
 // 20 = eigene Stufe für „Tabs lesen“, 21 = eigene Stufe für „Tab nach Gehör“,
-// 22 = eigene Stufe für „Spielzeichen“.
-const PROFILE_SCHEMA_VERSION = 22;
+// 22 = eigene Stufe für „Spielzeichen“, 23 = eigene Stufe für „Akkorde im Tab“.
+const PROFILE_SCHEMA_VERSION = 23;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2449,6 +2455,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { tabSymbolsLevel: 1, ...out.practice };
     }
     version = 22;
+  }
+  if (version < 23) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabChordsLevel: 1, ...out.practice };
+    }
+    version = 23;
   }
   out.schemaVersion = version;
   return out;

@@ -4220,12 +4220,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
 
 /**
  * Baut die dedizierte Erklärseite („So funktioniert’s“) für die aktive Übungskategorie auf.
- * Die Tabulatur-Seite hat als einzige Unterseite eigene Anleitungen, je eine für „Lesen“, „Hören“ und „Zeichen“.
+ * Die Tabulatur-Seite hat als einzige Unterseite eigene Anleitungen, je eine für „Lesen“, „Hören“, „Zeichen“ und „Akkorde“.
  */
 function openCategoryHelpPage(categoryKey, options = {}) {
   const container = document.getElementById("categoryHelpContent");
   const isTablature = state.activeCategorySection === "tab-read";
-  const tablatureGuides = { "tab-read": "tablature", "tab-ear": "tablature-ear", "tab-symbols": "tablature-symbols" };
+  const tablatureGuides = { "tab-read": "tablature", "tab-ear": "tablature-ear", "tab-symbols": "tablature-symbols", "tab-chords": "tablature-chords" };
   const guideKey = isTablature ? tablatureGuides[getTablaturePageMode()] : categoryKey;
   const guide = typeof getLocalizedCategoryHelpGuide === "function"
     ? getLocalizedCategoryHelpGuide(guideKey)

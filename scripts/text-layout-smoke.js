@@ -359,7 +359,7 @@
       w.openCategoryPage("notation", { sectionId: "tab-read" });
       w.openCategoryHelpPage("notation");
     });
-    for (const [mode, guide] of [["tab-ear", "tablature-ear"], ["tab-symbols", "tablature-symbols"]]) {
+    for (const [mode, guide] of [["tab-ear", "tablature-ear"], ["tab-symbols", "tablature-symbols"], ["tab-chords", "tablature-chords"]]) {
       const openPage = () => {
         w.openCategoryPage("notation", { sectionId: "tab-read" });
         w.document.querySelector(`[data-tablature-page="${mode}"]`)?.click();

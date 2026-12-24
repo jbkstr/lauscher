@@ -22004,5 +22004,385 @@ registerColocatedPhrases({
     ur: "یاد رکھنے کا گر →",
     tr: "Hatırlama ipucu →",
     ar: "حيلة للتذكّر →"
+  },
+  "Akkorde im Tab": {
+    fr: "Accords en tablature",
+    es: "Acordes en tablatura",
+    it: "Accordi in tablatura",
+    pl: "Akordy w tabulaturze",
+    uk: "Акорди в табулатурі",
+    ur: "ٹیب میں کارڈز",
+    tr: "Tabda akorlar",
+    ar: "التآلفات في التابلاتشر"
+  },
+  "Erkenne am Zahlenbild, welcher Akkord im Tab steht.": {
+    fr: "Reconnais l’accord à la forme que dessinent les chiffres.",
+    es: "Reconoce el acorde por el dibujo que forman los números.",
+    it: "Riconosci l’accordo dal disegno dei numeri.",
+    pl: "Rozpoznaj akord po układzie liczb.",
+    uk: "Розпізнай акорд за малюнком із цифр.",
+    ur: "اعداد کی شکل سے پہچانیں کہ ٹیب میں کون سا کارڈ ہے۔",
+    tr: "Sayıların oluşturduğu şekilden akoru tanı.",
+    ar: "تعرّف على التآلف من شكل الأرقام."
+  },
+  "Teil der Tabulatur wählen": {
+    fr: "Choisir une partie de la tablature",
+    es: "Elegir una parte de la tablatura",
+    it: "Scegli una parte della tablatura",
+    pl: "Wybierz część tabulatury",
+    uk: "Обрати розділ табулатури",
+    ur: "ٹیبلیچر کا حصہ چنیں",
+    tr: "Tablatür bölümünü seç",
+    ar: "اختيار قسم من التابلاتشر"
+  },
+  "Lies Zahlen und Akkorde, finde Tabs nach Gehör und lerne die Spielzeichen.": {
+    fr: "Lis des chiffres et des accords, trouve des tablatures à l’oreille et apprends les signes de jeu.",
+    es: "Lee números y acordes, encuentra tablaturas de oído y aprende los signos de ejecución.",
+    it: "Leggi numeri e accordi, trova le tablature a orecchio e impara i segni di esecuzione.",
+    pl: "Czytaj liczby i akordy, znajduj tabulatury ze słuchu i poznaj znaki wykonawcze.",
+    uk: "Читай цифри й акорди, знаходь табулатури на слух і вивчай знаки виконання.",
+    ur: "اعداد اور کارڈز پڑھیں، سُن کر ٹیب ڈھونڈیں اور بجانے کی علامتیں سیکھیں۔",
+    tr: "Sayıları ve akorları oku, tabları kulaktan bul ve çalış işaretlerini öğren.",
+    ar: "اقرأ الأرقام والتآلفات، واعثر على التابلاتشر بالسمع، وتعلّم علامات العزف."
+  },
+  "Offene Griffe": {
+    fr: "Accords ouverts",
+    es: "Acordes abiertos",
+    it: "Accordi aperti",
+    pl: "Otwarte chwyty",
+    uk: "Відкриті акорди",
+    ur: "کھلے کارڈز",
+    tr: "Açık akorlar",
+    ar: "تآلفات مفتوحة"
+  },
+  "Zerlegt": {
+    fr: "Arpégés",
+    es: "Arpegiados",
+    it: "Arpeggiati",
+    pl: "Rozłożone",
+    uk: "Перебором",
+    ur: "الگ الگ سُروں میں",
+    tr: "Kırık akorlar",
+    ar: "تآلفات مفرّقة"
+  },
+  "Barré und Powerchords": {
+    fr: "Barrés et power chords",
+    es: "Cejilla y power chords",
+    it: "Barré e power chord",
+    pl: "Barré i powerchordy",
+    uk: "Баре та пауер-акорди",
+    ur: "بیری اور پاور کورڈز",
+    tr: "Bare ve power akorlar",
+    ar: "الباريه والباور كورد"
+  },
+  "Acht Griffe, zusammen und nacheinander": {
+    fr: "Huit accords, ensemble puis note par note",
+    es: "Ocho acordes, juntos y nota a nota",
+    it: "Otto accordi, insieme e nota per nota",
+    pl: "Osiem chwytów, razem i po kolei",
+    uk: "Вісім акордів, разом і по одному звуку",
+    ur: "آٹھ کارڈز، اکٹھے اور ایک ایک سُر کر کے",
+    tr: "Sekiz akor, birlikte ve tek tek",
+    ar: "ثمانية تآلفات، معًا ثم نغمة تلو الأخرى"
+  },
+  "Acht offene Griffe mit Septime": {
+    fr: "Huit accords ouverts avec septième",
+    es: "Ocho acordes abiertos con séptima",
+    it: "Otto accordi aperti con settima",
+    pl: "Osiem otwartych chwytów z septymą",
+    uk: "Вісім відкритих акордів із септимою",
+    ur: "سیونتھ والے آٹھ کھلے کارڈز",
+    tr: "Yedilisi olan sekiz açık akor",
+    ar: "ثمانية تآلفات مفتوحة مع السابعة"
+  },
+  "Griffe aus Stufe 1 und 2 als Zupfmuster": {
+    fr: "Les accords des niveaux 1 et 2 en arpèges",
+    es: "Acordes de los niveles 1 y 2 en arpegio",
+    it: "Accordi dei livelli 1 e 2 come arpeggi",
+    pl: "Chwyty z poziomów 1 i 2 grane arpeggio",
+    uk: "Акорди з рівнів 1 і 2 перебором",
+    ur: "درجہ 1 اور 2 کے کارڈز، ایک ایک تار چھیڑ کر",
+    tr: "Seviye 1 ve 2’deki akorlar arpej olarak",
+    ar: "تآلفات المستويين 1 و2 بنقر الأوتار تباعًا"
+  },
+  "Verschiebbare Formen bis zum 8. Bund": {
+    fr: "Formes déplaçables jusqu’à la case 8",
+    es: "Formas móviles hasta el traste 8",
+    it: "Forme mobili fino all’8º tasto",
+    pl: "Przesuwne układy do 8. progu",
+    uk: "Рухомі форми до 8-го ладу",
+    ur: "آٹھویں فریٹ تک سرکنے والی شکلیں",
+    tr: "8. perdeye kadar kaydırılabilen şekiller",
+    ar: "أشكال قابلة للنقل حتى الحاجز 8"
+  },
+  "Dominantseptakkord": {
+    fr: "Septième de dominante",
+    es: "Séptima de dominante",
+    it: "Settima di dominante",
+    pl: "Akord dominantowy septymowy",
+    uk: "Домінантсептакорд",
+    ur: "ڈومیننٹ سیونتھ",
+    tr: "Dominant yedili",
+    ar: "تآلف سباعي مسيطر"
+  },
+  "Mollseptakkord": {
+    fr: "Mineur septième",
+    es: "Menor con séptima",
+    it: "Minore settima",
+    pl: "Akord mollowy septymowy",
+    uk: "Мінорний септакорд",
+    ur: "مائنر سیونتھ",
+    tr: "Minör yedili",
+    ar: "تآلف سباعي صغير"
+  },
+  "Powerchord": {
+    fr: "Power chord",
+    es: "Power chord",
+    it: "Power chord",
+    pl: "Powerchord",
+    uk: "Пауер-акорд",
+    ur: "پاور کورڈ",
+    tr: "Power akor",
+    ar: "باور كورد"
+  },
+  "Der erste Ton ist der Grundton.": {
+    fr: "La première note est la fondamentale.",
+    es: "La primera nota es la fundamental.",
+    it: "La prima nota è la fondamentale.",
+    pl: "Pierwszy dźwięk to dźwięk podstawowy.",
+    uk: "Перший звук є основним тоном.",
+    ur: "پہلا سُر کارڈ کی جڑ ہے۔",
+    tr: "İlk ses kök sestir.",
+    ar: "النغمة الأولى هي النغمة الأساسية."
+  },
+  "Die unterste Zahl zeigt den Grundton.": {
+    fr: "Le chiffre le plus bas indique la fondamentale.",
+    es: "El número más bajo indica la fundamental.",
+    it: "Il numero più in basso indica la fondamentale.",
+    pl: "Najniższa liczba wskazuje dźwięk podstawowy.",
+    uk: "Найнижча цифра показує основний тон.",
+    ur: "سب سے نیچے کا عدد کارڈ کی جڑ دکھاتا ہے۔",
+    tr: "En alttaki sayı kök sesi gösterir.",
+    ar: "الرقم الأسفل يدلّ على النغمة الأساسية."
+  },
+  "{chord}: eine Linie höher": {
+    fr: "{chord} : une ligne plus haut",
+    es: "{chord}: una línea más arriba",
+    it: "{chord}: una linea più in alto",
+    pl: "{chord}: o linię wyżej",
+    uk: "{chord}: на лінію вище",
+    ur: "{chord}: ایک لکیر اوپر",
+    tr: "{chord}: bir çizgi yukarıda",
+    ar: "{chord}: أعلى بخط واحد"
+  },
+  "{chord}: eine Linie tiefer": {
+    fr: "{chord} : une ligne plus bas",
+    es: "{chord}: una línea más abajo",
+    it: "{chord}: una linea più in basso",
+    pl: "{chord}: o linię niżej",
+    uk: "{chord}: на лінію нижче",
+    ur: "{chord}: ایک لکیر نیچے",
+    tr: "{chord}: bir çizgi aşağıda",
+    ar: "{chord}: أسفل بخط واحد"
+  },
+  "Die Zahlen sind gleich, die Saiten nicht.": {
+    fr: "Les chiffres sont les mêmes, pas les cordes.",
+    es: "Los números son iguales, las cuerdas no.",
+    it: "I numeri sono uguali, le corde no.",
+    pl: "Liczby są te same, struny nie.",
+    uk: "Цифри ті самі, а струни інші.",
+    ur: "اعداد وہی ہیں، تار نہیں۔",
+    tr: "Sayılar aynı, teller farklı.",
+    ar: "الأرقام نفسها، لكن الأوتار مختلفة."
+  },
+  "Bei {chord}: {name}-Saite stumm": {
+    fr: "{chord} : corde {name} muette",
+    es: "{chord}: cuerda {name} sin tocar",
+    it: "{chord}: corda {name} muta",
+    pl: "{chord}: struna {name} niema",
+    uk: "{chord}: струна {name} мовчить",
+    ur: "{chord}: {name} تار خاموش",
+    tr: "{chord}: {name} teli sessiz",
+    ar: "{chord}: وتر {name} صامت"
+  },
+  "Bei {chord}: {name}-Saite leer": {
+    fr: "{chord} : corde {name} à vide",
+    es: "{chord}: cuerda {name} al aire",
+    it: "{chord}: corda {name} a vuoto",
+    pl: "{chord}: pusta struna {name}",
+    uk: "{chord}: відкрита струна {name}",
+    ur: "{chord}: {name} تار کھلا",
+    tr: "{chord}: {name} teli boş",
+    ar: "{chord}: وتر {name} مفتوح"
+  },
+  "Bei {chord}: {name}-Saite, {n}. Bund": {
+    fr: "{chord} : corde {name}, case {n}",
+    es: "{chord}: cuerda {name}, traste {n}",
+    it: "{chord}: corda {name}, tasto {n}",
+    pl: "{chord}: struna {name}, {n}. próg",
+    uk: "{chord}: струна {name}, {n}-й лад",
+    ur: "{chord}: {name} تار، فریٹ {n}",
+    tr: "{chord}: {name} teli, {n}. perde",
+    ar: "{chord}: وتر {name}، الحاجز {n}"
+  },
+  "Vergleiche diese Stelle mit dem Tab.": {
+    fr: "Compare cet endroit avec la tablature.",
+    es: "Compara ese punto con la tablatura.",
+    it: "Confronta questo punto con la tablatura.",
+    pl: "Porównaj to miejsce z tabulaturą.",
+    uk: "Порівняй це місце з табулатурою.",
+    ur: "اس جگہ کا ٹیب سے موازنہ کریں۔",
+    tr: "Bu yeri tabla karşılaştır.",
+    ar: "قارن هذا الموضع بالتابلاتشر."
+  },
+  "Den gewählten Akkord anhören": {
+    fr: "Écouter l’accord choisi",
+    es: "Escuchar el acorde elegido",
+    it: "Ascolta l’accordo scelto",
+    pl: "Posłuchaj wybranego akordu",
+    uk: "Послухати обраний акорд",
+    ur: "منتخب کیا ہوا کارڈ سنیں",
+    tr: "Seçtiğin akoru dinle",
+    ar: "سماع التآلف الذي اخترته"
+  },
+  "Den gesuchten Akkord anhören": {
+    fr: "Écouter l’accord recherché",
+    es: "Escuchar el acorde buscado",
+    it: "Ascolta l’accordo cercato",
+    pl: "Posłuchaj szukanego akordu",
+    uk: "Послухати шуканий акорд",
+    ur: "مطلوبہ کارڈ سنیں",
+    tr: "Aranan akoru dinle",
+    ar: "سماع التآلف المطلوب"
+  },
+  "Welcher Akkord?": {
+    fr: "Quel accord ?",
+    es: "¿Qué acorde?",
+    it: "Quale accordo?",
+    pl: "Jaki to akord?",
+    uk: "Який акорд?",
+    ur: "کون سا کارڈ؟",
+    tr: "Hangi akor?",
+    ar: "أيّ تآلف؟"
+  },
+  "Passenden Akkord wählen:": {
+    fr: "Choisis le bon accord :",
+    es: "Elige el acorde correcto:",
+    it: "Scegli l’accordo giusto:",
+    pl: "Wybierz pasujący akord:",
+    uk: "Обери правильний акорд:",
+    ur: "درست کارڈ چنیں:",
+    tr: "Uyan akoru seç:",
+    ar: "اختر التآلف المطابق:"
+  },
+  "Übereinander heißt zusammen": {
+    fr: "Superposé veut dire ensemble",
+    es: "Uno sobre otro significa juntos",
+    it: "Uno sopra l’altro vuol dire insieme",
+    pl: "Jedna nad drugą znaczy razem",
+    uk: "Одна над одною означає разом",
+    ur: "اوپر نیچے کا مطلب ہے اکٹھے",
+    tr: "Üst üste, birlikte demek",
+    ar: "فوق بعضها تعني معًا"
+  },
+  "Stehen Zahlen übereinander, schlägst du alle Saiten zugleich an. Stehen sie nebeneinander, zupfst du sie nacheinander. Der Akkord bleibt derselbe.": {
+    fr: "Quand les chiffres sont superposés, tu joues toutes les cordes à la fois. Quand ils sont côte à côte, tu les pinces l’une après l’autre. L’accord reste le même.",
+    es: "Si los números están uno sobre otro, tocas todas las cuerdas a la vez. Si están uno al lado del otro, las pulsas una tras otra. El acorde es el mismo.",
+    it: "Se i numeri sono uno sopra l’altro, suoni tutte le corde insieme. Se sono uno accanto all’altro, le pizzichi una dopo l’altra. L’accordo resta lo stesso.",
+    pl: "Gdy liczby stoją jedna nad drugą, uderzasz wszystkie struny naraz. Gdy stoją obok siebie, szarpiesz je po kolei. Akord pozostaje ten sam.",
+    uk: "Якщо цифри стоять одна над одною, грай усі струни одразу. Якщо вони стоять поруч, грай їх по черзі. Акорд той самий.",
+    ur: "اعداد اوپر نیچے ہوں تو سب تار ایک ساتھ بجائیں۔ ساتھ ساتھ ہوں تو تار ایک کے بعد ایک چھیڑیں۔ کارڈ وہی رہتا ہے۔",
+    tr: "Sayılar üst üsteyse bütün tellere aynı anda vurursun. Yan yanaysa telleri sırayla çekersin. Akor aynı kalır.",
+    ar: "إذا كانت الأرقام فوق بعضها، تعزف كل الأوتار معًا. وإذا كانت متجاورة، تنقرها واحدًا تلو الآخر. ويبقى التآلف نفسه."
+  },
+  "Eine Linie ohne Zahl heißt: Diese Saite spielst du nicht.": {
+    fr: "Une ligne sans chiffre veut dire : tu ne joues pas cette corde.",
+    es: "Una línea sin número significa que esa cuerda no se toca.",
+    it: "Una linea senza numero vuol dire che quella corda non si suona.",
+    pl: "Linia bez liczby oznacza, że tej struny nie grasz.",
+    uk: "Лінія без цифри означає, що цю струну не грають.",
+    ur: "جس لکیر پر عدد نہ ہو، وہ تار نہیں بجانا۔",
+    tr: "Sayısı olmayan çizgi, o teli çalmayacağın anlamına gelir.",
+    ar: "الخط الخالي من رقم يعني أنك لا تعزف هذا الوتر."
+  },
+  "Gleiche Zahlen, andere Saiten": {
+    fr: "Mêmes chiffres, autres cordes",
+    es: "Mismos números, otras cuerdas",
+    it: "Stessi numeri, altre corde",
+    pl: "Te same liczby, inne struny",
+    uk: "Ті самі цифри, інші струни",
+    ur: "وہی اعداد، دوسرے تار",
+    tr: "Aynı sayılar, farklı teller",
+    ar: "الأرقام نفسها، أوتار مختلفة"
+  },
+  "Tippe beide an und schau, wo die Zahlen stehen.": {
+    fr: "Touche les deux et regarde où sont les chiffres.",
+    es: "Toca los dos y mira dónde están los números.",
+    it: "Tocca entrambi e guarda dove sono i numeri.",
+    pl: "Dotknij obu i zobacz, gdzie stoją liczby.",
+    uk: "Торкнися обох і подивись, де стоять цифри.",
+    ur: "دونوں پر ٹیپ کریں اور دیکھیں کہ اعداد کہاں ہیں۔",
+    tr: "İkisine de dokun ve sayıların yerine bak.",
+    ar: "المس كليهما ولاحظ مواضع الأرقام."
+  },
+  "Dieselben Zahlen liegen eine Linie höher. Schon ist es ein anderer Akkord.": {
+    fr: "Les mêmes chiffres sont une ligne plus haut, et c’est déjà un autre accord.",
+    es: "Los mismos números están una línea más arriba y ya es otro acorde.",
+    it: "Gli stessi numeri stanno una linea più in alto, ed è già un altro accordo.",
+    pl: "Te same liczby leżą o linię wyżej i to już inny akord.",
+    uk: "Ті самі цифри стоять на лінію вище, і це вже інший акорд.",
+    ur: "وہی اعداد ایک لکیر اوپر ہیں، اور کارڈ بدل گیا۔",
+    tr: "Aynı sayılar bir çizgi yukarıda ve artık başka bir akor.",
+    ar: "الأرقام نفسها أعلى بخط واحد، فأصبح تآلفًا آخر."
+  },
+  "So erkennst du Griffe schneller": {
+    fr: "Reconnaître les accords plus vite",
+    es: "Cómo reconocer antes los acordes",
+    it: "Come riconoscere prima gli accordi",
+    pl: "Jak szybciej rozpoznawać chwyty",
+    uk: "Як швидше розпізнавати акорди",
+    ur: "کارڈز جلدی کیسے پہچانیں",
+    tr: "Akorları daha hızlı tanımak için",
+    ar: "كيف تتعرّف على التآلفات أسرع"
+  },
+  "Schau zuerst auf die unterste Zahl. Bei diesen Griffen ist sie der Grundton.": {
+    fr: "Regarde d’abord le chiffre le plus bas. Dans ces accords, c’est la fondamentale.",
+    es: "Mira primero el número más bajo. En estos acordes es la fundamental.",
+    it: "Guarda prima il numero più in basso. In questi accordi è la fondamentale.",
+    pl: "Najpierw spójrz na najniższą liczbę. W tych chwytach to dźwięk podstawowy.",
+    uk: "Спершу подивись на найнижчу цифру. У цих акордах це основний тон.",
+    ur: "پہلے سب سے نیچے کا عدد دیکھیں۔ ان کارڈز میں وہی جڑ ہے۔",
+    tr: "Önce en alttaki sayıya bak. Bu akorlarda kök ses odur.",
+    ar: "انظر أولًا إلى الرقم الأسفل. في هذه التآلفات هو النغمة الأساسية."
+  },
+  "Dur und Moll unterscheiden sich nur in einer Zahl, einen Bund auseinander.": {
+    fr: "Majeur et mineur ne diffèrent que d’un chiffre, à une case d’écart.",
+    es: "Mayor y menor se diferencian en un solo número, a un traste de distancia.",
+    it: "Maggiore e minore differiscono in un solo numero, a un tasto di distanza.",
+    pl: "Dur i moll różnią się tylko jedną liczbą, o jeden próg.",
+    uk: "Мажор і мінор різняться лише однією цифрою, на один лад.",
+    ur: "میجر اور مائنر میں صرف ایک عدد کا فرق ہے، ایک فریٹ کا۔",
+    tr: "Majör ile minör yalnızca bir sayıda, bir perde farkla ayrılır.",
+    ar: "يختلف الكبير عن الصغير في رقم واحد فقط، بفارق حاجز واحد."
+  },
+  "Präge dir das Bild als Ganzes ein, wie ein Wort.": {
+    fr: "Mémorise l’image entière, comme un mot.",
+    es: "Memoriza el dibujo entero, como una palabra.",
+    it: "Memorizza il disegno intero, come una parola.",
+    pl: "Zapamiętaj cały obraz, jak słowo.",
+    uk: "Запам’ятай малюнок цілком, як слово.",
+    ur: "پوری شکل ایک لفظ کی طرح یاد کریں۔",
+    tr: "Şekli bir kelime gibi bütün olarak aklında tut.",
+    ar: "احفظ الشكل كاملًا، كأنه كلمة."
+  },
+  "Hör und sieh dir den Griff an": {
+    fr: "Écoute et observe l’accord",
+    es: "Escucha y mira el acorde",
+    it: "Ascolta e guarda l’accordo",
+    pl: "Posłuchaj i obejrzyj chwyt",
+    uk: "Послухай і роздивись акорд",
+    ur: "کارڈ سنیں اور دیکھیں",
+    tr: "Akoru dinle ve incele",
+    ar: "استمع إلى التآلف وانظر إليه"
   }
 });

@@ -6432,3 +6432,64 @@
     font-size: 0.68rem;
   }
 }
+
+/* ---------- Akkorde im Tab (js/tab-chords.js) ---------- */
+/* „Bei Am7: H-Saite, 1. Bund“ umbrechen statt abschneiden */
+#viewExercise:has(.tab-chords-grid) #centralStageCard .stage-main {
+  white-space: normal;
+  text-wrap: balance;
+}
+/* Unterlängen wie in „مفتوح“ berühren sonst die Zeile darunter */
+:root:is([data-lang="ar"], [data-lang="ur"]) #viewExercise:has(.tab-chords-grid) #centralStageCard .stage-desc {
+  margin-top: 6px;
+}
+#viewExercise.fit-2 .tab-chords-panel svg {
+  max-height: 106px;
+}
+#viewExercise.fit-2 .tab-chords-grid .tab-chord-btn {
+  min-height: 52px;
+}
+#viewExercise.fit-3 .tab-chords-panel svg {
+  max-height: 92px;
+}
+#viewExercise.fit-3 .tab-chords-grid .tab-chord-btn {
+  min-height: 46px;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .tab-chords-wide {
+    display: none;
+  }
+  #viewExercise .tab-chords-flat {
+    display: block;
+  }
+  #viewExercise .tab-chords-panel svg,
+  #viewExercise.fit-2 .tab-chords-panel svg,
+  #viewExercise.fit-3 .tab-chords-panel svg {
+    max-height: 84px;
+  }
+  /* Knappe Bühne: Töne und Erklärung sind wichtiger als die Dachzeile */
+  #viewExercise:has(.tab-chords-grid) #centralStageCard .stage-sub {
+    display: none;
+  }
+  #viewExercise:has(.tab-chords-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: block;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+@media (orientation: landscape) and (max-width: 640px) and (max-height: 540px) {
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-chords-grid) #centralStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.4px;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0.3rem;
+    width: 34px;
+    height: 34px;
+    margin-block: auto;
+  }
+  /* Mit dem Hörpaar sitzt der Waschbär dort, die Bühne hat dann die volle Breite */
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-chords-grid):has(#tonicRefRow.hidden) #centralStageCard :is(.stage-sub, .stage-main, .stage-desc) {
+    padding-inline: 2.1rem 0;
+  }
+}

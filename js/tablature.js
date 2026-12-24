@@ -1,7 +1,7 @@
 // =====================================================
 // TABULATUR (Griffschrift für Gitarre und Bass): Zeichner, Vorlesetext & Abspielen
 // Genutzt vom Griffbrett (js/fretboard.js, Schalter „Als Tab“), vom Wissensmodul „Tabulatur“ (knowledge.js) und von den
-// Übungen js/tab-read.js, js/tab-ear.js und js/tab-symbols.js.
+// Übungen js/tab-read.js, js/tab-ear.js, js/tab-symbols.js und js/tab-chords.js.
 // Saiten wie dort: Index 0 = tiefste Saite. Gezeichnet wird die höchste oben.
 // =====================================================
 "use strict";
