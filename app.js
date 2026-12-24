@@ -725,6 +725,10 @@ document.addEventListener("DOMContentLoaded", () => {
       skipTabSymbols();
       return;
     }
+    if (state.currentExercise?.type === "tab-chords") {
+      skipTabChords();
+      return;
+    }
     if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
       skipCadenceDictation();
       return;
@@ -768,6 +772,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (state.currentExercise?.type === "tab-ear") {
       playTabEarButton(state.currentExercise, true);
+      return;
+    }
+    if (state.currentExercise?.type === "tab-chords") {
+      playTabChordsButton(state.currentExercise, true);
       return;
     }
     if (state.settings.mode === "voice-listening" && state.currentExercise?.type === "voice-listening") {

@@ -15,7 +15,7 @@ function getNotationIntervalMenuItem() {
   };
 }
 
-const TABLATURE_PAGE_MODES = Object.freeze(["tab-read", "tab-ear", "tab-symbols"]);
+const TABLATURE_PAGE_MODES = Object.freeze(["tab-read", "tab-ear", "tab-symbols", "tab-chords"]);
 let tablaturePageMode = "tab-read";
 let tablaturePageLastMode = "";
 
@@ -38,7 +38,7 @@ function bindTablaturePageSwitch(container, render) {
   });
 }
 
-/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen“ mit den Stufen, darunter Anleitung und Wissensmodul */
+/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen/Akkorde“ mit den Stufen, darunter Anleitung und Wissensmodul */
 function renderTablaturePageHtml() {
   const pageMode = getTablaturePageMode();
   const pages = {
@@ -56,6 +56,11 @@ function renderTablaturePageHtml() {
       tab: tr("Zeichen", "Signs"), title: tr("Spielzeichen", "Playing Signs"),
       desc: tr("Lerne, was Bögen, Pfeile und Buchstaben im Tab bedeuten.", "Learn what arcs, arrows and letters in a tab mean."),
       levelLabel: tabSymbolsLevelLabel, levelDesc: tabSymbolsLevelDesc
+    },
+    "tab-chords": {
+      tab: tr("Akkorde", "Chords"), title: tr("Akkorde im Tab", "Chords in tabs"),
+      desc: tr("Erkenne am Zahlenbild, welcher Akkord im Tab steht.", "Recognize the chord from its pattern of numbers."),
+      levelLabel: tabChordsLevelLabel, levelDesc: tabChordsLevelDesc
     }
   };
   const page = pages[pageMode];
@@ -73,7 +78,7 @@ function renderTablaturePageHtml() {
   return `
     <div class="notation-key-toolbar category-tonality-toolbar">
       <div class="notation-key-quick-group">
-        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Tabs lesen, hören oder Zeichen lernen", "Read tabs, hear tabs or learn the signs"))}">
+        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Teil der Tabulatur wählen", "Choose a part of tablature"))}">
           ${TABLATURE_PAGE_MODES.map(mode => `
             <button type="button" class="k-filter-pill${mode === pageMode ? " active" : ""}"
               data-tablature-page="${mode}" aria-pressed="${mode === pageMode}">${escapeHtml(pages[mode].tab)}</button>
@@ -396,7 +401,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     {
       id: "tab-read",
       title: tr("Tabulatur", "Tablature"),
-      desc: tr("Lies Zahlen auf sechs Linien, finde Tabs nach Gehör und lerne die Spielzeichen.", "Read numbers on six lines, find tabs by ear and learn the playing signs."),
+      desc: tr("Lies Zahlen und Akkorde, finde Tabs nach Gehör und lerne die Spielzeichen.", "Read numbers and chords, find tabs by ear and learn the playing signs."),
       meta: tf("{n} Stufen", "{n} Levels", { n: TABLATURE_PAGE_MODES.reduce((sum, mode) => sum + getExerciseModeSpec(mode).levels.length, 0) })
     }
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));

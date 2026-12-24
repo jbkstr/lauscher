@@ -231,6 +231,17 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "tab-chords": {
+      en: "Tablature • Chords in tabs",
+      fr: "Tablature • Accords en tablature",
+      es: "Tablatura • Acordes en tablatura",
+      it: "Tablatura • Accordi in tablatura",
+      pl: "Tabulatura • Akordy w tabulaturze",
+      tr: "Tablatür • Tabda Akorlar",
+      uk: "Табулатура • Акорди в табулатурі",
+      ur: "ٹیبلیچر • ٹیب میں کورڈز",
+      ar: "تابلاتشر • التآلفات في التابلاتشر"
+    },
     "tab-symbols": {
       en: "Tablature • Playing Signs",
       fr: "Tablature • Signes de jeu",

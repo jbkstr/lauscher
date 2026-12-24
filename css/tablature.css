@@ -474,3 +474,40 @@
 #viewExercise:has(.tab-symbols-grid) #centralStageCard.is-coach-scaffold:not(.stage-wrong):not(.stage-target):not(.stage-celebrate) > .stage-desc {
   display: none;
 }
+
+/* ---------- Übung „Akkorde im Tab“ (js/tab-chords.js) ---------- */
+/* Zwei Fassungen im Panel wie bei „Tabs lesen“: breit und fürs flache Querformat (css/exercise-fit-touch.css) */
+#viewExercise .notation-staff-panel.tab-chords-panel {
+  padding-block: 8px;
+}
+
+.tab-chords-panel svg {
+  max-height: 124px;
+}
+
+.tab-chords-flat {
+  display: none;
+}
+
+.degrees-grid.tab-chords-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#viewExercise .tab-chords-grid .tab-chord-btn {
+  width: 100%;
+  min-height: 62px;
+  padding-inline: 4px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.tab-chord-btn[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* Stützräder zeigen denselben Hinweis schon in ihrer Leiste */
+#viewExercise:has(.tab-chords-grid) #centralStageCard.is-coach-scaffold:not(.stage-wrong):not(.stage-target):not(.stage-celebrate) > .stage-desc {
+  display: none;
+}

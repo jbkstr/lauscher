@@ -1826,7 +1826,7 @@ function clearTransientExerciseWrongMarks() {
 }
 
 // „Nur Hören“ braucht eine Aufgabe mit fertiger Antwort zum Vorspielen; geführte Abläufe haben ihren eigenen Takt
-const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases", "tab-ear", "tab-symbols"]);
+const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases", "tab-ear", "tab-symbols", "tab-chords"]);
 
 function isListenOnlyUnavailable(ex = state.currentExercise) {
   return Boolean(state.exam?.active || state.dailyRound?.active || state.practiceMix?.active
@@ -3674,6 +3674,9 @@ function updatePlayButtonUI(isPlaying) {
       }
       btn.classList.remove("btn-stop");
     }
+  } else if (state.currentExercise?.type === "tab-chords") {
+    btn.classList.remove("hidden", "btn-stop");
+    setDockActionButtonContent(btn, tr("▶ Akkord anhören", "▶ Hear Chord"));
   } else if (hasAnswerSoundToggle(state.currentExercise?.type)) {
     btn.classList.remove("hidden");
     setDockActionButtonContent(btn, state.exam?.active
