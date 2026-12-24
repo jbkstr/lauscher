@@ -277,6 +277,9 @@ function doesPracticeNodeCover(higherKey, lowerKey) {
     return hLvl >= lLvl && hGrp >= lGrp && (hLvl > lLvl || hGrp > lGrp);
   }
 
+  // „Nach Gehör“ übt andere Fähigkeiten als das Lesen und ersetzt dessen Auffrischung nicht
+  if (mode === "tab-symbols" && hParts[1] === "3") return false;
+
   if (hParts.length === 2 && lParts.length === 2 && /^\d+$/.test(hParts[1]) && /^\d+$/.test(lParts[1])) {
     return parseInt(hParts[1], 10) > parseInt(lParts[1], 10);
   }

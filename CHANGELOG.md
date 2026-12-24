@@ -5,6 +5,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Playing techniques in guitar tabs now have their own sound. Hammer-ons, pull-offs, slides, bends, bend and release, vibrato and trills are played with a single pluck while the pitch moves, and palm mutes, muted notes and harmonics sound the way they do on a guitar. Everything is made from the guitar samples already in the app.
+- "Playing Signs" has a new level 3, "By ear": hear a technique and pick the matching sign from four that all start on the same fret. After a mistake you can compare your pick with the target.
+- In the Knowledge module "Tablature", each of the seven playing signs now has a "Listen" button with a marker that follows the sound.
 - New exercise "Playing Signs": see a sign on a guitar tab and pick its meaning, or the other way round. Level 1 covers open strings, muted notes, stacked numbers, hammer-ons, pull-offs, slides, bends and vibrato. Level 2 adds bend amounts, bend and release, palm mute, let ring, harmonics, tapping, trills, pick strokes and numbers in brackets. Every sign appears as printed and the way it looks in internet tabs. The name follows after your answer, and "Hint" helps without giving it away. You find it under "Notation", "Tablature", "Signs", along with a short guide. It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
 
 - New exercise "Chords in tabs": see a chord as guitar tablature and pick its name from eight tiles. Level 1 covers open chords, level 2 seventh chords, level 3 shows both as picking patterns, and level 4 moves on to barre and power chords. The task starts silently, and "Hear Chord" plays it with a marker that follows along. After a mistake, the stage tells you how to spot the chord you picked, and you can compare "Your pick" with "Target". Chords whose notes are all part of another chord, such as Am and Am7, never appear side by side as answers. You find it under "Notation", "Tablature", "Chords", along with a short guide. It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
@@ -14,6 +17,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - New learning path "Learn to Read Tabs" for guitar and bass, with three stages from lines and numbers to finding mistakes by ear. Chords in tabs are optional, because that exercise is for guitar. You choose the instrument on the path page. In the welcome assistant, the path only appears if you picked guitar or bass.
 
 **Improved**
+- In levels 1 and 2 of "Playing Signs", you now hear what most signs sound like after a correct answer. The switch "Sound on correct answer" turns this off.
 - In level 4 of "Tab by ear", the corrected number now also gets a small check mark, so it stands out without color.
 
 **Fixed**

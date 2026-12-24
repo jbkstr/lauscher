@@ -1,7 +1,9 @@
 // =====================================================
-// SPIELZEICHEN (tab-symbols): Zeichen im Tab sehen und die Bedeutung wählen, oder umgekehrt
+// SPIELZEICHEN (tab-symbols): Zeichen im Tab sehen und die Bedeutung wählen, oder umgekehrt (Stufe 1 und 2),
+// Spielweise hören und das Zeichen wählen (Stufe 3)
 // Jedes Zeichen steht als Druckbild (js/tablature.js) und in der Schreibweise von Internet-Tabs da. Eine Norm gibt es nicht.
-// Die Übung bleibt stumm. Der Name eines Zeichens steht erst nach der Antwort da, ein „H“ verriete sonst den Hammer-on.
+// Stufe 1 und 2 sind bis zur richtigen Antwort stumm. Der Name eines Zeichens steht erst nach der Antwort da, ein „H“ verriete
+// sonst den Hammer-on.
 // =====================================================
 "use strict";
 
@@ -9,6 +11,11 @@ const TAB_SYMBOLS = "tab-symbols";
 const TAB_SYMBOLS_NEXT_MS = 1900;      // Name und Internet-Form sollen lesbar sein. Ein Tipp geht sofort weiter.
 const TAB_SYMBOLS_TAP_GUARD_MS = 250;  // Doppeltipp auf die richtige Antwort überspringt nichts
 const TAB_SYMBOLS_CHOICES = 4;
+const TAB_SYMBOLS_EAR_LEVEL = 3;
+const TAB_SYMBOLS_EAR_SCOPE = "tab-symbols:ear";
+const TAB_SYMBOLS_SKIPPED_MS = 1800;   // Stufe 3 geht auch nach dem Überspringen von selbst weiter
+const TAB_SYMBOLS_NEXT_TAIL_MS = 250;  // Luft nach dem Klang
+const TAB_SYMBOLS_LOOP_PAUSE_MS = 700;
 
 const tabSymbolBeat = (f, tech, extra = {}) => ({ notes: [{ s: 3, f }], tech, ...extra });
 
@@ -134,6 +141,74 @@ const TAB_SYMBOL_CATALOG = Object.freeze({
   }
 });
 
+/**
+ * Tempo, in dem ein Zeichen nach der richtigen Antwort klingt. Was hier fehlt, bleibt stumm: Auf- und Abschlag, Klammer und
+ * Tapping klingen mit unseren Gitarrentönen wie ein gewöhnlicher Ton und lehrten das Falsche.
+ */
+const TAB_SYMBOL_BPM = Object.freeze({
+  open: 60, muted: 60, stacked: 60, hammer: 92, pull: 92, slide: 130, bend: 50, vibrato: 50,
+  release: 60, bendHalf: 50, bendFull: 50, palm: 222, letRing: 130, harmonic: 50, trill: 120
+});
+
+/**
+ * Stufe 3 „Nach Gehör“, vom Nutzer nach einem Blindtest freigegeben. Alle vier Antworten einer Gruppe beginnen auf demselben
+ * Bund. at: Startstelle { s, f }, web: Internet-Form, clue: woran man die Spielweise hört.
+ */
+const TAB_SYMBOL_EAR_OPTIONS = Object.freeze({
+  pluck: {
+    group: "run", beats: ({ s, f }) => [{ notes: [{ s, f }] }, { notes: [{ s, f: f + 2 }] }], web: f => `${f} ${f + 2}`,
+    name: () => tr("Zwei Anschläge", "Two plucks"),
+    clue: () => tr("Beide Töne werden angeschlagen.", "Both notes are plucked."),
+    look: params => tf("{from} und {to} ohne Zeichen", "{from} and {to} without a sign", params)
+  },
+  hammer: {
+    group: "run", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "h" }, { notes: [{ s, f: f + 2 }] }], web: f => `${f}h${f + 2}`,
+    name: () => TAB_SYMBOL_CATALOG.hammer.name(),
+    clue: () => tr("Der zweite Ton springt ohne Anschlag hoch.", "The second note jumps up without a pluck."),
+    look: params => tf("{from} und {to} mit Bogen, darüber ein H", "{from} and {to} joined by an arc, with an H above", params)
+  },
+  slide: {
+    group: "run", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "/" }, { notes: [{ s, f: f + 2 }] }], web: f => `${f}/${f + 2}`,
+    name: () => TAB_SYMBOL_CATALOG.slide.name(),
+    clue: () => tr("Der Ton rutscht Bund für Bund hinauf.", "The note slides up fret by fret."),
+    look: params => tf("Schrägstrich zwischen {from} und {to}", "A slanted line between {from} and {to}", params)
+  },
+  bend: {
+    group: "run", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "b", amount: "full", dur: 24 }], web: f => `${f}b${f + 2}`,
+    name: () => TAB_SYMBOL_CATALOG.bend.name(),
+    clue: () => tr("Der Ton steigt ohne Stufen an.", "The note rises without steps."),
+    look: params => tf("{from} mit gebogenem Pfeil nach oben, darüber full", "{from} with a curved arrow pointing up, full above it", params)
+  },
+  plain: {
+    group: "tone", beats: ({ s, f }) => [{ notes: [{ s, f }] }], web: f => `${f}`,
+    name: () => tr("Ohne Zeichen", "No sign"),
+    clue: () => tr("Der Ton bleibt gleich hoch.", "The pitch stays the same."),
+    look: params => tf("{from} ohne Zeichen", "{from} without a sign", params)
+  },
+  vibrato: {
+    group: "tone", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "~" }], web: f => `${f}~`,
+    name: () => TAB_SYMBOL_CATALOG.vibrato.name(),
+    clue: () => tr("Der Ton bebt leicht.", "The note wavers slightly."),
+    look: params => tf("{from} mit einer Wellenlinie darüber", "{from} with a wavy line above", params)
+  },
+  bendHalf: {
+    group: "tone", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "b", amount: "½" }], web: f => `${f}b${f + 1}`,
+    name: () => TAB_SYMBOL_CATALOG.bendHalf.name(),
+    clue: () => tr("Der Ton steigt um einen Bund.", "The note rises by one fret."),
+    look: params => tf("{from} mit gebogenem Pfeil nach oben, darüber ½", "{from} with a curved arrow pointing up, ½ above it", params)
+  },
+  bendFull: {
+    group: "tone", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "b", amount: "full" }], web: f => `${f}b${f + 2}`,
+    name: () => TAB_SYMBOL_CATALOG.bendFull.name(),
+    clue: () => tr("Der Ton steigt um zwei Bünde.", "The note rises by two frets."),
+    look: params => tf("{from} mit gebogenem Pfeil nach oben, darüber full", "{from} with a curved arrow pointing up, full above it", params)
+  }
+});
+const TAB_SYMBOL_EAR_BPM = Object.freeze({ run: 92, tone: 50 });
+// G- und H-Saite, Zahlen bleiben auch zwei Bünde höher einstellig
+const TAB_SYMBOL_EAR_STRINGS = Object.freeze([3, 4]);
+const TAB_SYMBOL_EAR_FRETS = Object.freeze([5, 6, 7]);
+
 /** Leicht zu verwechseln: Falsche Antworten kommen zuerst aus der Gruppe des gesuchten Zeichens */
 const TAB_SYMBOL_GROUPS = Object.freeze([
   ["open", "muted", "stacked"],
@@ -160,13 +235,14 @@ const TAB_SYMBOL_CONFLICTS = Object.freeze([
 let tabSymbolsKeysBound = false;
 
 function tabSymbolsLevelLabel(level) {
-  return { 1: tr("Grundzeichen", "Basic signs"), 2: tr("Weitere Zeichen", "More signs") }[level] || "";
+  return { 1: tr("Grundzeichen", "Basic signs"), 2: tr("Weitere Zeichen", "More signs"), 3: tr("Nach Gehör", "By ear") }[level] || "";
 }
 
 function tabSymbolsLevelDesc(level) {
   return {
     1: tr("Hammer-on, Slide, Bending und mehr", "Hammer-on, slide, bend and more"),
-    2: tr("Palm Mute, Triller, Anschlag und mehr", "Palm mute, trill, strokes and more")
+    2: tr("Palm Mute, Triller, Anschlag und mehr", "Palm mute, trill, strokes and more"),
+    3: tr("Hören, wie gespielt wird, und das Zeichen finden", "Hear how it is played and find the sign")
   }[level] || "";
 }
 
@@ -203,7 +279,28 @@ function buildTabSymbolsExercise(level, key, asksSign, choices = pickTabSymbolCh
   return ex;
 }
 
+function isTabSymbolsByEar(ex) {
+  return ex?.type === TAB_SYMBOLS && ex.level === TAB_SYMBOLS_EAR_LEVEL;
+}
+
+/** at: Startstelle { s, f } für alle vier Antworten. Sie stehen immer in derselben Reihenfolge, so prägt sich der Klang ein. */
+function buildTabSymbolsEarExercise(key, at) {
+  const { group } = TAB_SYMBOL_EAR_OPTIONS[key];
+  const ex = {
+    type: TAB_SYMBOLS, level: TAB_SYMBOLS_EAR_LEVEL, bars: [], asksSign: true, at, targetItem: { key },
+    choices: Object.keys(TAB_SYMBOL_EAR_OPTIONS).filter(other => TAB_SYMBOL_EAR_OPTIONS[other].group === group),
+    reviewScope: TAB_SYMBOLS_EAR_SCOPE, reviewKey: key, wrongKeys: [], lastWrongKey: null, isSolved: false
+  };
+  refreshTabSymbolsLabels(ex);
+  return ex;
+}
+
 function refreshTabSymbolsLabels(ex) {
+  if (isTabSymbolsByEar(ex)) {
+    const option = TAB_SYMBOL_EAR_OPTIONS[ex.targetItem.key];
+    Object.assign(ex.targetItem, { short: option.name(), label: option.clue() });
+    return;
+  }
   const symbol = TAB_SYMBOL_CATALOG[ex.targetItem.key];
   Object.assign(ex.targetItem, { short: symbol.name(), label: symbol.meaning() });
 }
@@ -211,7 +308,13 @@ function refreshTabSymbolsLabels(ex) {
 function generateTabSymbolsExercise() {
   const level = Number(getExerciseModeCurrentLevel(TAB_SYMBOLS)) || 1;
   const prev = state.currentExercise;
-  const lastKey = prev?.type === TAB_SYMBOLS ? prev.reviewKey : null;
+  const lastKey = prev?.type === TAB_SYMBOLS && isTabSymbolsByEar(prev) === (level === TAB_SYMBOLS_EAR_LEVEL) ? prev.reviewKey : null;
+  if (level === TAB_SYMBOLS_EAR_LEVEL) {
+    const earKeys = Object.keys(TAB_SYMBOL_EAR_OPTIONS).filter(key => key !== lastKey);
+    return buildTabSymbolsEarExercise(pickTargetKeyWithSessionReview(TAB_SYMBOLS_EAR_SCOPE, earKeys, lastKey), {
+      s: shuffleNotationArray([...TAB_SYMBOL_EAR_STRINGS])[0], f: shuffleNotationArray([...TAB_SYMBOL_EAR_FRETS])[0]
+    });
+  }
   const keys = getTabSymbolKeys(level).filter(key => key !== lastKey);
   return buildTabSymbolsExercise(level, pickTargetKeyWithSessionReview(TAB_SYMBOLS, keys, lastKey), Math.random() < 0.5);
 }
@@ -229,6 +332,19 @@ function getTabSymbolWebText(key) {
 /** Beschreibt nur, was zu sehen ist. Was es bedeutet und wie es heißt, ist die Aufgabe. */
 function describeTabSymbol(key) {
   return tf("{look}. Im Internet-Tab: {web}", "{look}. In internet tabs: {web}", { look: TAB_SYMBOL_CATALOG[key].look(), web: getTabSymbolWebText(key) });
+}
+
+function describeTabSymbolEarOption(ex, key) {
+  const { look, web } = TAB_SYMBOL_EAR_OPTIONS[key];
+  const { f } = ex.at;
+  return tf("{look}. Im Internet-Tab: {web}", "{look}. In internet tabs: {web}", { look: look({ from: f, to: f + 2 }), web: web(f) });
+}
+
+/** Worauf man in Stufe 3 achtet, ohne die Lösung zu nennen */
+function getTabSymbolsEarHint(group) {
+  return group === "run"
+    ? tr("Achte auf den zweiten Ton: neuer Anschlag, Sprung, Stufen oder gleitend?", "Listen to the second note: a new pluck, a jump, steps or a smooth rise?")
+    : tr("Bleibt der Ton stehen, bebt er oder steigt er? Und wie weit?", "Does the note stay, waver or rise? And how far?");
 }
 
 function getTabSymbolLegendNote() {
@@ -257,8 +373,7 @@ function getTabSymbolSolvedNote(key) {
 
 // ---------- Anzeige ----------
 
-function buildTabSymbolPicture(key, options = {}) {
-  const { beats } = TAB_SYMBOL_CATALOG[key];
+function buildTabSymbolPicture(key, options = {}, beats = TAB_SYMBOL_CATALOG[key].beats) {
   const hasRow = beats.length > 1;
   const isStack = beats[0].notes.length > 1;
   return buildTabSVG(beats, {
@@ -267,9 +382,9 @@ function buildTabSymbolPicture(key, options = {}) {
   });
 }
 
-function buildTabSymbolCode(key) {
+function buildTabSymbolCode(key, web = TAB_SYMBOL_CATALOG[key].web.join("\n")) {
   // Jedes Wort für sich, damit „let ring---“ nur am Leerzeichen umbricht
-  const words = escapeHtml(TAB_SYMBOL_CATALOG[key].web.join("\n")).replace(/\S+/g, "<span>$&</span>");
+  const words = escapeHtml(web).replace(/\S+/g, "<span>$&</span>");
   return `<code class="tab-symbol-code" dir="ltr">${words}</code>`;
 }
 
@@ -277,6 +392,11 @@ function renderTabSymbolsPanel(ex) {
   const grid = document.getElementById("barsGrid");
   if (!grid) return;
   const { key } = ex.targetItem;
+  if (isTabSymbolsByEar(ex)) {
+    grid.className = "bars-grid is-notation hidden";
+    grid.innerHTML = "";
+    return;
+  }
   const mark = ex.isSolved ? " is-correct" : ex.wrongKeys.length ? " is-wrong" : "";
   grid.className = "bars-grid is-notation";
   grid.innerHTML = `<div id="notationStaffPanel" class="notation-staff-panel tab-symbols-panel${mark}">${ex.asksSign
@@ -290,20 +410,41 @@ function renderTabSymbolsAnswer({ ex, btnGrid }) {
   // Fällt der Fokus weg, hält ihn der Antwortbereich selbst, nie die nächste Karte (gehaltenes Enter wäre eine Antwort)
   resetExerciseButtonsGridClasses(btnGrid, { focusable: true });
   btnGrid.classList.add("tab-symbols-grid");
+  const isByEar = isTabSymbolsByEar(ex);
   const restoreFocus = rememberControlFocus(btnGrid, { fallback: ["#degreeButtonsGrid"] });
   btnGrid.innerHTML = ex.choices.map(key => {
     const isWrong = ex.wrongKeys.includes(key);
     const status = isWrong ? "wrong" : ex.isSolved && key === ex.targetItem.key ? "correct" : "";
-    const label = ex.asksSign ? describeTabSymbol(key) : TAB_SYMBOL_CATALOG[key].meaning();
-    return `<button type="button" class="degree-btn tab-symbol-btn${ex.asksSign ? " is-sign" : ""}${ex.asksSign && TAB_SYMBOL_CATALOG[key].web.length > 1 ? " is-stack" : ""}${status ? ` btn-${status}` : ""}${getEntryStatusClass(status)}" data-choice="${key}"${isWrong && !ex.isSolved ? ' aria-disabled="true"' : ""}
-      aria-label="${escapeHtml(formatEntryStatusLabel(label, status))}">${ex.asksSign
-        ? `<span class="tab-symbol-picture">${buildTabSymbolPicture(key)}</span>${buildTabSymbolCode(key)}`
-        : `<span class="tab-symbol-text">${escapeHtml(label)}</span>`}</button>`;
+    const label = isByEar ? describeTabSymbolEarOption(ex, key) : ex.asksSign ? describeTabSymbol(key) : TAB_SYMBOL_CATALOG[key].meaning();
+    const isStack = ex.asksSign && !isByEar && TAB_SYMBOL_CATALOG[key].web.length > 1;
+    const sign = !ex.asksSign ? "" : isByEar
+      ? `<span class="tab-symbol-picture">${buildTabSymbolPicture(key, { signRoom: true }, TAB_SYMBOL_EAR_OPTIONS[key].beats(ex.at))}</span>${buildTabSymbolCode(key, TAB_SYMBOL_EAR_OPTIONS[key].web(ex.at.f))}`
+      : `<span class="tab-symbol-picture">${buildTabSymbolPicture(key)}</span>${buildTabSymbolCode(key)}`;
+    return `<button type="button" class="degree-btn tab-symbol-btn${ex.asksSign ? " is-sign" : ""}${isStack ? " is-stack" : ""}${status ? ` btn-${status}` : ""}${getEntryStatusClass(status)}" data-choice="${key}"${isWrong && !ex.isSolved ? ' aria-disabled="true"' : ""}
+      aria-label="${escapeHtml(formatEntryStatusLabel(label, status))}">${sign || `<span class="tab-symbol-text">${escapeHtml(label)}</span>`}</button>`;
   }).join("");
   btnGrid.querySelectorAll("[data-choice]").forEach(btn => {
     btn.addEventListener("click", event => handleAnswer(btn.dataset.choice, btn, { inputEvent: event }));
   });
   restoreFocus();
+}
+
+/** Stufe 3: nach einem Fehler das Hörpaar „Deine Wahl“ und „Gesucht“. Sonst gibt es die Zeile nicht. */
+function syncTabSymbolsButtons(ex) {
+  const row = document.getElementById("tonicRefRow");
+  const first = document.getElementById("tonicRefBtn");
+  const second = document.getElementById("repeatToneBtn");
+  if (!row || !first || !second) return;
+  const isPair = isTabSymbolsByEar(ex) && Boolean(ex.lastWrongKey);
+  row.classList.toggle("hidden", !isPair);
+  row.classList.toggle("is-hear-pair", isPair);
+  first.classList.toggle("hidden", !isPair);
+  second.classList.toggle("hidden", !isPair);
+  if (!isPair) return;
+  document.getElementById("tonicRefLabel").textContent = tr("Deine Wahl", "Your pick");
+  first.title = tr("Das gewählte Zeichen anhören", "Hear the sign you picked");
+  second.querySelector("span").textContent = tr("Gesucht", "Target");
+  second.title = tr("Das gesuchte Zeichen anhören", "Hear the target sign");
 }
 
 /** Bühne im Ruhezustand oder mit der letzten Rückmeldung (aus resetCentralStage) */
@@ -316,7 +457,9 @@ function renderTabSymbolsStage(ex) {
   const [sub, main, desc] = texts ? texts() : [
     tr("TABULATUR", "TABLATURE"),
     ex.asksSign ? tr("Welches Zeichen passt?", "Which sign fits?") : tr("Was heißt das Zeichen?", "What does the sign mean?"),
-    getTabSymbolLegendNote()
+    isTabSymbolsByEar(ex)
+      ? tf("Alle vier beginnen gleich: {place}.", "All four start the same: {place}.", { place: getTabReadPlaceName(ex.at, "guitar") })
+      : getTabSymbolLegendNote()
   ];
   document.getElementById("stageSubtext").textContent = sub;
   document.getElementById("stageMainText").textContent = main;
@@ -340,13 +483,17 @@ function renderTabSymbolsExercise({ ex }) {
     ? tr("Gedruckt und im Internet-Tab:", "In print and in internet tabs:")
     : tr("Passende Bedeutung wählen:", "Pick the matching meaning:");
   renderTabSymbolsPanel(ex);
+  syncTabSymbolsButtons(ex);
   bindTabSymbolsKeys();
+  // Der erste Klang kommt oft erst nach der Antwort. Bis dahin sind die Gitarrentöne da.
+  if (shouldPlayCorrectAnswerAudio() || isTabSymbolsByEar(ex)) audioEngine.prefetchStem("guitar");
 }
 
 /** Nach einer Antwort: Karten und Tab neu, ohne die Bühne anzufassen */
 function refreshTabSymbolsView(ex) {
   renderTabSymbolsAnswer({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
   renderTabSymbolsPanel(ex);
+  syncTabSymbolsButtons(ex);
   updatePlayButtonUI(false);
   queueFitExerciseLayout(false);
 }
@@ -369,9 +516,86 @@ function bindTabSymbolsKeys() {
   });
 }
 
+// ---------- Klang ----------
+
+/** follow: CSS-Selektor des Tabs, in dem die Markierung mitläuft. Rückgabe: Dauer in ms */
+function playTabSymbolBeats(beats, bpm, follow = "") {
+  const showBeat = index => {
+    if (!follow) return;
+    document.querySelectorAll(`${follow} .tab-beat`).forEach(el => el.classList.toggle("is-playing", Number(el.dataset.tabBeat) === index));
+  };
+  return playTab(beats, { bpm, onBeat: showBeat });
+}
+
+function getTabSymbolCardSelector(key) {
+  return `#degreeButtonsGrid [data-choice="${key}"]`;
+}
+
+/** Stufe 3: Das Zeichen key ab der Startstelle der Aufgabe. Der Hauptknopf zeigt so lange „Stopp“. */
+function playTabSymbolEarOption(ex, key, { follow = "", onEnd = null } = {}) {
+  const { beats, group } = TAB_SYMBOL_EAR_OPTIONS[key];
+  state.isPlaying = true;
+  updatePlayButtonUI(true);
+  const durationMs = playTabSymbolBeats(beats(ex.at), TAB_SYMBOL_EAR_BPM[group], follow);
+  const { playbackId } = audioEngine;
+  audioEngine.registerTimer(() => {
+    if (audioEngine.playbackId !== playbackId) return;
+    state.isPlaying = false;
+    updatePlayButtonUI(false);
+    onEnd?.();
+  }, durationMs);
+  return durationMs;
+}
+
+/** Vor der Lösung läuft keine Markierung mit, sie würde die Karte verraten */
+function playTabSymbolEarTarget(ex, options = {}) {
+  const { key } = ex.targetItem;
+  return playTabSymbolEarOption(ex, key, { follow: ex.isSolved ? getTabSymbolCardSelector(key) : "", ...options });
+}
+
+/** Hauptknopf „Abspielen“ in Stufe 3 */
+function playTabSymbolsEarExercise(ex, keepPromptLooping) {
+  if (ex.isSolved && !ex.isTutorialDemo) {
+    state.isPlaying = false;
+    advanceTabSymbols(ex);
+    return;
+  }
+  const play = () => playTabSymbolEarTarget(ex, {
+    onEnd: () => {
+      if (!keepPromptLooping?.() || ex.isSolved) return;
+      const { playbackId } = audioEngine;
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId === playbackId && state.currentExercise === ex && keepPromptLooping()) play();
+      }, TAB_SYMBOLS_LOOP_PAUSE_MS);
+    }
+  });
+  play();
+}
+
+/** „Deine Wahl“ und „Gesucht“. Nach der Lösung bleibt die Aufgabe dann stehen. */
+function playTabSymbolsButton(ex, isSecond) {
+  if (!isTabSymbolsByEar(ex) || !ex.lastWrongKey) return;
+  if (ex.isSolved) holdTabSymbols(ex);
+  if (isSecond) playTabSymbolEarTarget(ex);
+  else playTabSymbolEarOption(ex, ex.lastWrongKey, { follow: getTabSymbolCardSelector(ex.lastWrongKey) });
+}
+
+/**
+ * Nach der richtigen Antwort klingt das Zeichen einmal. Rückgabe: Wartezeit bis zur nächsten Aufgabe, 0 ohne Klang.
+ * In Stufe 1 und 2 bleibt der Hauptknopf dabei „Nächste Frage“.
+ */
+function replayTabSymbolSolution(ex) {
+  if (!shouldPlayCorrectAnswerAudio() || state.master.muted || !(state.master.volume > 0)) return 0;
+  if (isTabSymbolsByEar(ex)) return playTabSymbolEarTarget(ex) + TAB_SYMBOLS_NEXT_TAIL_MS;
+  const { key } = ex.targetItem;
+  const bpm = TAB_SYMBOL_BPM[key];
+  if (!bpm) return 0;
+  return playTabSymbolBeats(TAB_SYMBOL_CATALOG[key].beats, bpm, ex.asksSign ? getTabSymbolCardSelector(key) : "#barsGrid .tab-symbols-panel") + TAB_SYMBOLS_NEXT_TAIL_MS;
+}
+
 // ---------- Hinweis und Antwort ----------
 
-/** Hauptknopf: vor der Lösung „Hinweis“, danach „Nächste Frage“ (playSequence in js/playback.js) */
+/** Hauptknopf in Stufe 1 und 2: vor der Lösung „Hinweis“, danach „Nächste Frage“ (playSequence in js/playback.js) */
 function pressTabSymbolsMainButton(ex) {
   if (ex.isSolved) {
     advanceTabSymbols(ex);
@@ -382,11 +606,30 @@ function pressTabSymbolsMainButton(ex) {
   queueFitExerciseLayout(false);
 }
 
+function holdTabSymbols(ex) {
+  clearTimeout(ex.advanceTimer);
+  ex.advanceTimer = null;
+  document.getElementById("skipBtn")?.classList.add("is-next-ready");
+}
+
 function advanceTabSymbols(ex) {
   clearTimeout(ex.advanceTimer);
   ex.advanceTimer = null;
   if (state.currentExercise !== ex || state.currentView !== "exercise") return;
+  stopPlayback({ preserveStage: true });
   generateExercise();
+  if (state.currentExercise === ex) return; // Runde zu Ende, es kommt keine neue Aufgabe
+  // Im Übe-Mix kann als Nächstes eine Übung kommen, die mit Klang beginnt
+  if (!startsExerciseSilently(state.settings.mode)) playSequence();
+}
+
+function scheduleTabSymbolsAdvance(ex, delayMs) {
+  if (!state.settings.autoNextAfterCorrect) {
+    if (isTabSymbolsByEar(ex)) holdTabSymbols(ex);
+    return;
+  }
+  const advance = () => advanceTabSymbols(ex);
+  ex.advanceTimer = setTimeout(advance, holdForStageMoment(delayMs, advance));
 }
 
 function solveTabSymbols(ex, stage) {
@@ -400,42 +643,50 @@ function solveTabSymbols(ex, stage) {
 function evaluateTabSymbolsAnswer(ex, key, btn, options = {}) {
   if (isExerciseTutorialRunning()) return;
   if (ex.isSolved) {
-    if (Date.now() - ex.solvedAt > TAB_SYMBOLS_TAP_GUARD_MS) advanceTabSymbols(ex);
+    if (Date.now() - ex.solvedAt > TAB_SYMBOLS_TAP_GUARD_MS && !skipSuccessEcho()) advanceTabSymbols(ex);
     return;
   }
   if (ex.wrongKeys.includes(key) || !ex.choices.includes(key)) return;
   const isCorrect = key === ex.targetItem.key;
   noteSessionReviewAnswer(ex, isCorrect, isCorrect ? null : key);
+  stopPlayback({ preserveStage: true });
+  const isByEar = isTabSymbolsByEar(ex);
 
   if (!isCorrect) {
     recordExerciseWrongAnswer(ex);
     ex.wrongKeys.push(key);
+    ex.lastWrongKey = key;
     refreshTabSymbolsView(ex);
-    const chosen = TAB_SYMBOL_CATALOG[key];
+    const chosen = isByEar ? TAB_SYMBOL_EAR_OPTIONS[key] : TAB_SYMBOL_CATALOG[key];
     setTabSymbolsStage(ex, {
       mode: "stage-wrong", mascot: "thinking",
       texts: () => [
         tr("NOCH NICHT GANZ", "NOT QUITE"),
         tf("Das wäre: {name}", "That would be: {name}", { name: chosen.name() }),
-        ex.asksSign ? chosen.meaning() : getTabSymbolSolvedNote(key)
+        isByEar ? chosen.clue() : ex.asksSign ? chosen.meaning() : getTabSymbolSolvedNote(key)
       ]
     });
     announceStageFeedback();
     return;
   }
 
-  solveTabSymbols(ex, { mode: "stage-playing", mascot: "happy", texts: () => [tr("RICHTIG!", "CORRECT!"), ex.targetItem.short, getTabSymbolSolvedNote(ex.targetItem.key)] });
+  solveTabSymbols(ex, { mode: "stage-playing", mascot: "happy", texts: () => [tr("RICHTIG!", "CORRECT!"), ex.targetItem.short, getTabSymbolSolvedText(ex)] });
   const streak = recordExerciseStreakSuccess(ex);
   renderStageStreakUI();
   announceStageFeedback();
   triggerCelebrationFeedback(document.querySelector(`#degreeButtonsGrid [data-choice="${key}"]`), { isMilestone: streak.isMilestone, inputPoint: options.inputPoint });
   onExerciseSolvedForScaffold(ex, true);
-  if (!state.settings.autoNextAfterCorrect) return;
-  const advance = () => advanceTabSymbols(ex);
-  ex.advanceTimer = setTimeout(advance, holdForStageMoment(TAB_SYMBOLS_NEXT_MS, advance));
+  // Wird die Stufe gerade sicher, klingt deren Musik statt des Zeichens
+  const music = prepareSuccessEcho(ex, streak.count);
+  const waitMs = music ? playSuccessEcho(ex, music, () => advanceTabSymbols(ex)) : replayTabSymbolSolution(ex);
+  scheduleTabSymbolsAdvance(ex, Math.max(TAB_SYMBOLS_NEXT_MS, waitMs));
 }
 
-/** „Weiter“: Eine offene Aufgabe wird erst aufgelöst, der zweite Tipp geht weiter. */
+function getTabSymbolSolvedText(ex) {
+  return isTabSymbolsByEar(ex) ? ex.targetItem.label : getTabSymbolSolvedNote(ex.targetItem.key);
+}
+
+/** „Weiter“: Eine offene Aufgabe wird erst aufgelöst, der zweite Tipp geht weiter. Stufe 3 spielt die Lösung dabei vor. */
 function skipTabSymbols() {
   const ex = state.currentExercise;
   if (!ex || ex.type !== TAB_SYMBOLS) return;
@@ -443,14 +694,16 @@ function skipTabSymbols() {
     advanceTabSymbols(ex);
     return;
   }
+  stopPlayback({ preserveStage: true });
   notePracticeMixSkipped(ex);
   noteSessionReviewAnswer(ex, false);
   resetExerciseStreakOnAttempt(ex);
   solveTabSymbols(ex, {
     mode: "stage-target", mascot: "idle",
-    texts: () => [tr("ÜBERSPRUNGEN • DAS WAR:", "SKIPPED • THAT WAS:"), ex.targetItem.short, getTabSymbolSolvedNote(ex.targetItem.key)]
+    texts: () => [tr("ÜBERSPRUNGEN • DAS WAR:", "SKIPPED • THAT WAS:"), ex.targetItem.short, getTabSymbolSolvedText(ex)]
   });
   announceStageFeedback();
+  if (isTabSymbolsByEar(ex)) scheduleTabSymbolsAdvance(ex, Math.max(TAB_SYMBOLS_SKIPPED_MS, replayTabSymbolSolution(ex)));
 }
 
 // ---------- Einführung ----------
@@ -511,15 +764,70 @@ const TAB_SYMBOLS_TUTORIAL = {
   }
 };
 
+const TAB_SYMBOLS_DEMO_AT = Object.freeze({ s: 3, f: 5 });
+
+function buildTabSymbolsEarDemo(key) {
+  return buildTabSymbolPicture(key, { names: getTabStringNames("guitar"), width: 280, gap: 14, digit: 15, lead: 60, tail: 76, signRoom: true },
+    TAB_SYMBOL_EAR_OPTIONS[key].beats(TAB_SYMBOLS_DEMO_AT));
+}
+
+/** Eigene Einführung für Stufe 3: Wer Stufe 1 kennt, hat das Hören noch nicht gesehen */
+const TAB_SYMBOLS_EAR_TUTORIAL = {
+  groupId: "tab-symbols-ear",
+  title: () => tr("Spielzeichen nach Gehör", "Playing signs by ear"),
+  lens: {
+    ideaTitle: () => tr("Jede Spielweise klingt anders", "Every technique sounds different"),
+    ideaText: () => tr("Vom selben Bund aus kannst du auf viele Arten weiterspielen. Du hörst eine davon und wählst das passende Zeichen.",
+      "From the same fret you can play on in many ways. You hear one of them and pick the matching sign."),
+    ideaMascotNote: () => tr("Alle vier Antworten beginnen auf demselben Bund. Achte also nur auf die Spielweise.", "All four answers start on the same fret, so just listen to how it is played."),
+    ideaSvg: () => buildTabSymbolsEarDemo("hammer"),
+    contrastTitle: () => tr("Mit oder ohne Anschlag", "With or without a pluck"),
+    contrastHint: () => tr("Tippe beide an und achte auf den zweiten Ton.", "Tap both and listen to the second note."),
+    contrastDoneHint: () => tr("Beim Hammer-on fehlt das Zupfen vor dem zweiten Ton. Er klingt weicher.", "With a hammer-on there is no pluck before the second note. It sounds softer."),
+    contrastSvg: activeId => buildTabSymbolsEarDemo(activeId || "pluck"),
+    contrastOptions: () => ["pluck", "hammer"].map(key => ({
+      id: key, tone: key === "pluck" ? "sage" : "peach", title: TAB_SYMBOL_EAR_OPTIONS[key].name(), sub: TAB_SYMBOL_EAR_OPTIONS[key].web(TAB_SYMBOLS_DEMO_AT.f),
+      play: () => playTab(TAB_SYMBOL_EAR_OPTIONS[key].beats(TAB_SYMBOLS_DEMO_AT), { bpm: TAB_SYMBOL_EAR_BPM.run })
+    })),
+    trickTitle: () => tr("Darauf kannst du achten", "What to listen for"),
+    tricks: () => [
+      getTabSymbolsEarHint("run"),
+      getTabSymbolsEarHint("tone"),
+      tr("Nach einem Fehler kannst du deine Wahl und das gesuchte Zeichen vergleichen.", "After a mistake you can compare your pick with the target sign.")
+    ],
+    startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+  },
+  buildCuratedExample: () => ({ ...buildTabSymbolsEarExercise("hammer", TAB_SYMBOLS_DEMO_AT), isTutorialDemo: true }),
+  guided: {
+    mode: "choice",
+    listenTitle: () => tr("Hör genau hin", "Listen closely"),
+    listenText: ex => getTabSymbolsEarHint(TAB_SYMBOL_EAR_OPTIONS[ex.targetItem.key].group),
+    actTitle: () => tr("Welches Zeichen passt?", "Which sign fits?"),
+    actText: (_, ex) => tf("Tippe unten auf die Karte mit {web}.", "Tap the card with {web} below.", { web: TAB_SYMBOL_EAR_OPTIONS[ex.targetItem.key].web(ex.at.f) }),
+    doneTitle: () => tr("Richtig gehört", "Well heard"),
+    doneText: ex => `${ex.targetItem.short}: ${ex.targetItem.label}`,
+    playConfirmation(ex) {
+      ex.isSolved = true;
+      playTabSymbolEarTarget(ex);
+    }
+  },
+  scaffold: {
+    anchorText: ex => getTabSymbolsEarHint(TAB_SYMBOL_EAR_OPTIONS[ex.targetItem.key].group),
+    tipText: ex => getTabSymbolsEarHint(TAB_SYMBOL_EAR_OPTIONS[ex.targetItem.key].group),
+    ahaText: ex => `${ex.targetItem.short} · ${ex.targetItem.label}`
+  }
+};
+
 registerExerciseMode(TAB_SYMBOLS, {
   generate: generateTabSymbolsExercise,
-  play: ({ ex }) => pressTabSymbolsMainButton(ex),
+  play: ({ ex, keepPromptLooping }) => (isTabSymbolsByEar(ex) ? playTabSymbolsEarExercise(ex, keepPromptLooping) : pressTabSymbolsMainButton(ex)),
+  playReference: ex => playTabSymbolsButton(ex, false),
   render: renderTabSymbolsExercise,
   renderAnswer: renderTabSymbolsAnswer,
   evaluate: evaluateTabSymbolsAnswer,
   levelLabel: tabSymbolsLevelLabel,
   streakScope: (mode, settings) => `${mode}:${getExerciseModeCurrentLevel(mode, settings)}`,
-  tutorialGroup: TAB_SYMBOLS,
-  tutorialRecipe: TAB_SYMBOLS_TUTORIAL,
+  tutorialGroup: ex => (isTabSymbolsByEar(ex) ? TAB_SYMBOLS_EAR_TUTORIAL.groupId : TAB_SYMBOLS),
+  tutorialRecipe: [TAB_SYMBOLS_TUTORIAL, TAB_SYMBOLS_EAR_TUTORIAL],
   refreshLabels: refreshTabSymbolsLabels
 });

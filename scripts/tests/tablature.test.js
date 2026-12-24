@@ -157,7 +157,7 @@ module.exports = (t) => {
   // Alle Beispiele des Wissensmoduls samt Optionen: [Name, Schläge, Beispiel]
   const examples = () => {
     const { signs, ...rest } = getLex("TABLATURE_EXAMPLES");
-    return [...Object.entries(rest).map(([k, ex]) => [k, ex.beats, ex]), ...Object.entries(signs).map(([k, beats]) => [`signs.${k}`, beats, {}])];
+    return [...Object.entries(rest).map(([k, ex]) => [k, ex.beats, ex]), ...Object.entries(signs).map(([k, ex]) => [`signs.${k}`, ex.beats, ex])];
   };
 
   t.test("Stimmungen: Tabulatur, Griffbrett und Stimmgerät nennen dieselben Leersaiten", { tier: "fast" }, () => {
@@ -250,13 +250,15 @@ module.exports = (t) => {
       sb.getAudibleAudioClockSec = () => clock;
       sb.requestAnimationFrame = fn => { clock += 0.25; fn(); };
       const beats = [{ notes: [{ s: 1, f: 0 }], dur: 12 }, { notes: [{ s: 2, f: "x" }], dur: 6 }, { notes: [{ s: 2, f: 2 }], dur: 6 }, { notes: [{ s: 1, f: 3 }], dur: 24 }];
+      // Das x klickt ohne Tonhöhe, samt Nachbarsaiten
+      const clicked = [["C3", 100], ["F3", 101], ["A#3", 101]].map(([note, at]) => ["guitar-muted", note, 6, at]);
       sb.playTab(beats, { bpm: 60, onBeat: i => marks.push(i), onEnd: () => ended++ });
-      assert.deepStrictEqual(calls, [["guitar", "A2", 100, 0], ["guitar", "E3", 50, 150], ["guitar", "C3", 250, 200]]);
+      assert.deepStrictEqual(calls, [["guitar", "A2", 100, 0], ...clicked, ["guitar", "E3", 50, 150], ["guitar", "C3", 250, 200]]);
       assert.deepStrictEqual([marks, ended], [[0, 1, 2, 3, -1], 1]);
       calls.length = 0;
       clock = 10;
       sb.playTab(beats, { bpm: 60, letRing: true });
-      assert.deepStrictEqual(calls.map(c => c[2]), [200, 300, 250]);
+      assert.deepStrictEqual(calls.filter(c => c[0] === "guitar").map(c => c[2]), [200, 300, 250]);
       calls.length = 0;
       clock = 10;
       sb.playTab([{ notes: [{ s: 1, f: 3 }] }], { instrument: "bass" });
@@ -294,8 +296,10 @@ module.exports = (t) => {
       assert.strictEqual(html.match(/<article /g).length, 7, lang);
       assert.ok(!/undefined|\{h\}/.test(html), lang);
       const cards = html.split("<article ").slice(1);
-      assert.strictEqual(cards.filter(c => c.includes("data-play-tab=")).length, 5, lang);
-      for (const [, key] of html.matchAll(/data-play-tab="([^"]+)"/g)) assert.ok(known[key]?.bpm, key);
+      assert.strictEqual(cards.filter(c => c.includes("data-play-tab=")).length, 6, lang);
+      for (const [, key] of html.matchAll(/data-play-tab="([^"]+)"/g)) assert.ok(key.split(".").reduce((group, part) => group[part], known)?.bpm, key);
+      const signs = [...html.matchAll(/data-play-tab="signs\.[^"]+">(.*?)<\/button>/g)].map(([, label]) => label);
+      assert.deepStrictEqual([signs.length, new Set(signs).size], [7, 7], `${lang}: Jeder Hörknopf nennt sein Zeichen`);
       assert.ok(Buffer.byteLength(JSON.stringify(sb.getLocalizedTablatureReferenceCopy())) <= 10000, lang);
     }
   });

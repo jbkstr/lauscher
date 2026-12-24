@@ -3510,8 +3510,8 @@ async function playSequence(options = {}) {
   }
   const ex = state.currentExercise;
   if (!ex) return;
-  // Stumme Übung: Der Hauptknopf zeigt einen Hinweis oder geht weiter
-  if (ex.type === "tab-symbols") {
+  // Spielzeichen lesen: Der Hauptknopf zeigt einen Hinweis oder geht weiter
+  if (ex.type === "tab-symbols" && !isTabSymbolsByEar(ex)) {
     pressTabSymbolsMainButton(ex);
     return;
   }
@@ -3660,7 +3660,7 @@ function updatePlayButtonUI(isPlaying) {
   if (isPlaying) {
     setDockActionButtonContent(btn, tr("■ Stopp", "■ Stop"));
     btn.classList.add("btn-stop");
-  } else if (isNotationSymbolsMode(state.currentExercise?.type) || state.currentExercise?.type === "tab-symbols") {
+  } else if (isNotationSymbolsMode(state.currentExercise?.type) || (state.currentExercise?.type === "tab-symbols" && !isTabSymbolsByEar(state.currentExercise))) {
     const symSolved = Boolean(state.currentExercise?.isSolved);
     if (state.exam?.active) {
       btn.classList.toggle("hidden", !(state.exam.currentAnswered && state.exam.feedbackMode === "instant"));

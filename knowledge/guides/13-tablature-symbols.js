@@ -44,7 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>So läuft eine Runde</h3>
       <ul class="article-steps-list">
         <li><strong>1. Lesen:</strong> Mal siehst du ein Zeichen und suchst die Bedeutung, mal ist es umgekehrt. <strong>Hinweis</strong> gibt dir einen Tipp.</li>
-        <li><strong>2. Antworten:</strong> Danach steht der Name des Zeichens auf der Bühne. Vorher würde er die Lösung verraten.</li>
+        <li><strong>2. Antworten:</strong> Danach steht der Name des Zeichens auf der Bühne, und du hörst, wie es klingt. Vorher würde beides die Lösung verraten.</li>
         <li><strong>3. Fehler:</strong> Du erfährst, zu welchem Zeichen deine Wahl gehört, und kannst es noch einmal versuchen. Beide kommen später wieder.</li>
       </ul>
 
@@ -75,6 +75,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Zahl in Klammern</strong> <code>(5)</code>: Der Ton klingt nur weiter, oder du spielst ihn leise. Was gemeint ist, steht in der Legende.</li>
       </ul>
 
+      <h3>Stufe 3: Nach Gehör</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hören:</strong> Diesmal hörst du die Spielweise und suchst das passende Zeichen. Alle vier Antworten beginnen auf demselben Bund.</li>
+        <li><strong>Zwei Töne:</strong> Beim Hammer-on springt der zweite Ton ohne Anschlag hoch, beim Slide rutscht er Bund für Bund, beim Bending steigt er ohne Stufen.</li>
+        <li><strong>Ein Ton:</strong> Bleibt er stehen, bebt er, oder steigt er um einen oder zwei Bünde?</li>
+        <li><strong>Vergleichen:</strong> Nach einem Fehler spielst du mit <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Klänge ab.</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>Keine feste Norm</h4>
         <p>Tabs sind nicht einheitlich. Dasselbe Zeichen kann anders aussehen oder etwas anderes heißen. Oft steht am Anfang oder Ende eine Legende, und die gilt.</p>
@@ -84,7 +92,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>How a round works</h3>
       <ul class="article-steps-list">
         <li><strong>1. Read:</strong> Sometimes you see a sign and look for its meaning, sometimes it is the other way round. <strong>Hint</strong> gives you a tip.</li>
-        <li><strong>2. Answer:</strong> The stage then shows the name of the sign. Before that, it would give the answer away.</li>
+        <li><strong>2. Answer:</strong> The stage then shows the name of the sign, and you hear what it sounds like. Before that, both would give the answer away.</li>
         <li><strong>3. Mistakes:</strong> You find out which sign your pick belongs to and can try again. Both come back later.</li>
       </ul>
 
@@ -113,6 +121,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Downstroke</strong> <code>d</code>: You strike downwards, towards the floor. In print the sign is square and open at the bottom.</li>
         <li><strong>Upstroke</strong> <code>u</code>: You strike upwards. In print the sign looks like a V.</li>
         <li><strong>Number in brackets</strong> <code>(5)</code>: The note just keeps ringing, or you play it softly. The key in the tab tells you which.</li>
+      </ul>
+
+      <h3>Level 3: By ear</h3>
+      <ul class="article-steps-list">
+        <li><strong>Listen:</strong> This time you hear the technique and look for the matching sign. All four answers start on the same fret.</li>
+        <li><strong>Two notes:</strong> With a hammer-on the second note jumps up without a pluck, with a slide it moves fret by fret, and with a bend it rises without steps.</li>
+        <li><strong>One note:</strong> Does it stay, does it waver, or does it rise by one fret or two?</li>
+        <li><strong>Compare:</strong> After a mistake, <strong>Your pick</strong> and <strong>Target</strong> play both sounds.</li>
       </ul>
 
       <div class="article-highlight-box">
