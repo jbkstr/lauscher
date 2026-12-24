@@ -701,7 +701,8 @@ class AppState {
       el.textContent = tr("Profil, Mixe & Vorlieben", "Profile, Mixes & Preferences");
     } else if (this.currentView === "category" || this.currentView === "category-help") {
       if (this.currentView === "category" && this.activeCategorySection) {
-        mainTitle.textContent = this.activeCategorySectionTitle || getCategoryTitle(this.activeCategory);
+        // Pfeil nicht allein in die nächste Zeile rutschen lassen
+        mainTitle.textContent = (this.activeCategorySectionTitle || getCategoryTitle(this.activeCategory)).replace(/ ([↗↘]\))/, "\u00A0$1");
         el.textContent = `${getCategoryTitle(this.activeCategory)} • ${tr("Schwierigkeitsgrad wählen", "Choose difficulty")}`;
       } else {
         mainTitle.textContent = getCategoryTitle(this.activeCategory);

@@ -7,14 +7,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1–66` SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
 - `L67–1130` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
 
-## `css/base-nav-views.css` (3110 Zeilen)
+## `css/base-nav-views.css` (3114 Zeilen)
 
 - `L2–38` SPRUNGLINK & FOKUS NACH DEM SEITENWECHSEL (js/a11y-focus.js)
-- `L39–409` TOP APP BAR
-- `L410–1505` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
-- `L1506–1803` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
-- `L1804–2493` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
-- `L2494–3110` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
+- `L39–413` TOP APP BAR
+- `L414–1509` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
+- `L1510–1807` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
+- `L1808–2497` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
+- `L2498–3114` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
 
 ## `css/exercise-stage.css` (1720 Zeilen)
 
@@ -78,14 +78,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5813–6107` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
 - `L6108–6276` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
-## `css/account-categories-hubs.css` (5831 Zeilen)
+## `css/account-categories-hubs.css` (5853 Zeilen)
 
 - `L2–1817` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
 - `L1818–2736` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
-- `L2737–3614` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
-- `L3615–3806` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
-- `L3807–4728` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L4729–5831` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+- `L2737–3636` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
+- `L3637–3828` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
+- `L3829–4750` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+- `L4751–5853` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
 ## `css/tablature.css` (543 Zeilen)
 
@@ -133,7 +133,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/achievements.js`** (1801 Z.): `pickAchievementLang` (L642), `playBonusThemeJingle` (L936), `openBonusThemeUnlockModal` (L947), `applyRevealedBonusTheme` (L975), `initBonusThemeUnlockModal` (L986), `evaluateAchievementUnlocks` (L1007), `syncRetroactiveAchievements` (L1139)
 - **`js/practice-stats.js`** (310 Z.): `getPracticeStatsChoice` (L35), `savePracticeStatsChange` (L187), `renderPracticeStatsSettings` (L223), `renderWelcomeStatsStep` (L233), `renderPracticeStatsNotice` (L252), `openPracticeStatsSettings` (L273), `initPracticeStats` (L282)
 - **`js/tuner-dsp.js`** (959 Z.): `tunerNoteToMidi` (L293), `tunerMidiToFreq` (L300), `tunerFreqToMidiFloat` (L304), `tunerRmsToDb` (L308), `getTunerDspProfile` (L312), `getTunerTranspositionSemis` (L317), `getTunerRailsbackOffset` (L325)
-- **`js/state.js`** (1803 Z.): `syncColorVisionSettingsRow` (L900), `applyThemeAndAppearance` (L912), `syncLanguageControls` (L1055), `syncAutoNextControls` (L1239), `syncAnswerSoundToggleUI` (L1278), `applyPracticeProgressToSettings` (L1348), `switchMixerTab` (L1431)
+- **`js/state.js`** (1804 Z.): `syncColorVisionSettingsRow` (L901), `applyThemeAndAppearance` (L913), `syncLanguageControls` (L1056), `syncAutoNextControls` (L1240), `syncAnswerSoundToggleUI` (L1279), `applyPracticeProgressToSettings` (L1349), `switchMixerTab` (L1432)
 - **`js/notation.js`** (2750 Z.): `pickRandomNotationNoteItem` (L375), `buildNotationNoteGlyph` (L516), `buildNotationGrandStaffSVG` (L601), `buildNotationNoteLabelSVG` (L703), `buildNotationStaffSVG` (L713), `buildNotationMiniStaffSVG` (L856), `buildNotationKnowledgeStaffSVG` (L898)
 - **`js/notation-theory.js`** (180 Z.): `notationTheoryTitle` (L4), `notationTheoryHint` (L11), `notationTheoryPrompt` (L20), `notationTheoryLevelLabel` (L27), `notationKeyTonic` (L44), `notationKeyLabel` (L52), `buildNotationTheorySVG` (L170)
 - **`js/modulation.js`** (98 Z.): `modulationRelationName` (L9), `modulationLevelLabel` (L15), `modulationDestination` (L23), `modulationChoice` (L29), `modulationChords` (L36), `generateModulation` (L51), `playModulationExample` (L70)
