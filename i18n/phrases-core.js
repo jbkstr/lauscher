@@ -12876,26 +12876,6 @@ registerColocatedPhrases({
     tr: "Çevrimli üç akor",
     ar: "ثلاثة تآلفات مع انقلابات"
   },
-  "Höre zwei Takte. Tippe den Rhythmus danach zum tiefen Puls.": {
-    fr: "Écoute deux mesures. Reproduis ensuite le rythme sur la pulsation grave.",
-    es: "Escucha dos compases. Luego repite el ritmo sobre el pulso grave.",
-    it: "Ascolta due battute. Poi ripeti il ritmo sulla pulsazione grave.",
-    pl: "Posłuchaj dwóch taktów. Potem wystukaj rytm do pulsu basu.",
-    uk: "Послухай два такти. Потім відбий ритм під низький пульс.",
-    ur: "دو میزان سنو۔ پھر نچلی آواز کی نبض کے ساتھ تال دہراؤ۔",
-    tr: "İki ölçü dinle. Sonra bas vuruşlarına uyarak ritmi tekrarla.",
-    ar: "استمع إلى مازورتين ثم كرر الإيقاع مع النبض الغليظ."
-  },
-  "Höre einen Takt zu. Tippe dann jeden Schlag bis zum Ende mit.": {
-    fr: "Écoute une mesure, puis tape chaque temps jusqu’au bout.",
-    es: "Escucha un compás y marca cada pulso hasta el final.",
-    it: "Ascolta una battuta, poi batti ogni pulsazione fino alla fine.",
-    pl: "Posłuchaj jednego taktu, potem wystukuj każde uderzenie do końca.",
-    uk: "Послухай один такт, а потім відбивай кожну долю до кінця.",
-    ur: "ایک میزان سنو، پھر آخر تک ہر ضرب پر تھپتھپاؤ۔",
-    tr: "Bir ölçü dinle, sonra sonuna kadar her vuruşa dokun.",
-    ar: "استمع إلى مازورة ثم انقر مع كل نبضة حتى النهاية."
-  },
   "Beschreibe auch den Charakter. Vergleiche danach mit dem Beispiel.": {
     fr: "Décris aussi le caractère, puis compare avec l’exemple.",
     es: "Describe también el carácter y compáralo con el ejemplo.",
@@ -13035,16 +13015,6 @@ registerColocatedPhrases({
     ur: "تال میں!",
     tr: "Tam zamanında!",
     ar: "مع الإيقاع!"
-  },
-  "{n} Schläge": {
-    fr: "{n} temps",
-    es: "{n} pulsos",
-    it: "{n} battiti",
-    pl: "Uderzenia: {n}",
-    uk: "Ударів: {n}",
-    ur: "{n} ضربیں",
-    tr: "{n} vuruş",
-    ar: "النبضات: {n}"
   },
   "Jetzt tippen": {
     fr: "Tape maintenant",

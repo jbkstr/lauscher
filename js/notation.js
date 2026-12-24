@@ -2142,6 +2142,8 @@ function getRhythmBarLabel(cell) {
   }).join(", ");
 }
 
+const RHYTHM_TAP_SHIFT_EARLY_MS = 50;  // so viel gleichmäßiger Versatz zählt nicht als Fehler
+const RHYTHM_TAP_SHIFT_LATE_MS = 90;
 const RHYTHM_TAP_LEVELS = {
   1: { label: "Puls-Anker",        toleranceMs: 115, meters: ["4/4"],       cells: ["quarter", "rest"],                               blind: false },
   2: { label: "Achtel & 3/4",      toleranceMs: 90,  meters: ["4/4", "3/4"], cells: ["quarter", "rest", "eighth2"],                   blind: false },
@@ -2377,44 +2379,69 @@ function buildRhythmGrooveEvents(ex, overrideKey = null, bpm = 90) {
   return { events, totalMs: 8 * beatMs, barMs: 4 * beatMs };
 }
 
-/**
- * Bewertet angetippte Zeitpunkte (ms relativ zum Start der Spieler-Zählzeit) gegen erwartete Zielzeitpunkte.
- * Nutzt Minimum-Distance-Matching, damit ein leicht verschobener Schlag keine Nachbarn verdrängt.
- */
-function evaluateRhythmTaps(expectedEvents, actualTapsMs, toleranceMs) {
-  const maxWindow = toleranceMs * 1.35;
-  const exactWindow = toleranceMs * 0.65;
+/** Ordnet Taps den Zielzeitpunkten zu, der kleinste Abstand zuerst. Je Ziel { tapIdx, diff } oder null. */
+function matchRhythmTaps(expectedMs, tapsMs, windowMs, shiftMs = 0) {
   const pairs = [];
-
-  expectedEvents.forEach((ev, expIdx) => {
-    actualTapsMs.forEach((tapMs, tapIdx) => {
-      const diff = tapMs - ev.relMs;
-      const absDiff = Math.abs(diff);
-      if (absDiff <= maxWindow) {
-        pairs.push({ expIdx, tapIdx, diff, absDiff });
-      }
+  expectedMs.forEach((targetMs, expIdx) => {
+    tapsMs.forEach((tapMs, tapIdx) => {
+      const diff = tapMs - shiftMs - targetMs;
+      if (Math.abs(diff) <= windowMs) pairs.push({ expIdx, tapIdx, diff });
     });
   });
-
-  pairs.sort((a, b) => a.absDiff - b.absDiff);
-
-  const usedExp = new Set();
+  pairs.sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff));
+  const matches = expectedMs.map(() => null);
   const usedTaps = new Set();
-  const expResults = expectedEvents.map(ev => ({
+  pairs.forEach(({ expIdx, tapIdx, diff }) => {
+    if (matches[expIdx] || usedTaps.has(tapIdx)) return;
+    usedTaps.add(tapIdx);
+    matches[expIdx] = { tapIdx, diff };
+  });
+  return matches;
+}
+
+/**
+ * Kleinster gleichmäßiger Versatz, mit dem die meisten Taps treffen. Wer im Takt bleibt, aber durch Kopfhörer, Gerät
+ * oder Gewohnheit immer gleich viel zu früh oder zu spät ankommt, soll daran nicht scheitern.
+ */
+function findRhythmTapShift(expectedMs, tapsMs, windowMs, earlyMs, lateMs) {
+  const countHits = shift => matchRhythmTaps(expectedMs, tapsMs, windowMs, shift).filter(Boolean).length;
+  let best = 0;
+  let bestHits = countHits(0);
+  for (let step = 10; step <= Math.max(earlyMs, lateMs) && bestHits < tapsMs.length; step += 10) {
+    for (const shift of [step, -step]) {
+      if (shift > lateMs || -shift > earlyMs) continue;
+      const hits = countHits(shift);
+      if (hits > bestHits) {
+        best = shift;
+        bestHits = hits;
+      }
+    }
+  }
+  return best;
+}
+
+/**
+ * Bewertet angetippte Zeitpunkte (ms relativ zum Start der Spieler-Zählzeit) gegen erwartete Zielzeitpunkte.
+ * Minimum-Distance-Matching, damit ein leicht verschobener Schlag keine Nachbarn verdrängt.
+ * diffMs bleibt der gemessene Abstand, nur die Einstufung rechnet einen gleichmäßigen Versatz heraus.
+ * Mit barMs zählt ein Schlag auf die nächste Eins nicht als zu viel: Wer im Puls bleibt, klopft dort von selbst weiter.
+ */
+function evaluateRhythmTaps(expectedEvents, actualTapsMs, toleranceMs, { barMs = Infinity } = {}) {
+  const maxWindow = toleranceMs * 1.35;
+  const exactWindow = toleranceMs * 0.65;
+  const expectedMs = expectedEvents.map(ev => ev.relMs);
+  const minGapMs = expectedMs.reduce((gap, t, i) => i ? Math.min(gap, t - expectedMs[i - 1]) : gap, Infinity);
+  const shiftMs = findRhythmTapShift(expectedMs, actualTapsMs, maxWindow,
+    Math.min(RHYTHM_TAP_SHIFT_EARLY_MS, minGapMs * 0.25), Math.min(RHYTHM_TAP_SHIFT_LATE_MS, minGapMs * 0.4));
+  const matches = matchRhythmTaps(expectedMs, actualTapsMs, maxWindow, shiftMs);
+  const usedTaps = new Set(matches.map(match => match?.tapIdx));
+  const expResults = expectedEvents.map((ev, i) => ({
     ...ev,
-    status: "missed",
-    diffMs: null
+    status: !matches[i] ? "missed" : Math.abs(matches[i].diff) <= exactWindow ? "exact" : "close",
+    diffMs: matches[i] ? Math.round(matches[i].diff + shiftMs) : null
   }));
 
-  pairs.forEach(p => {
-    if (usedExp.has(p.expIdx) || usedTaps.has(p.tapIdx)) return;
-    usedExp.add(p.expIdx);
-    usedTaps.add(p.tapIdx);
-    expResults[p.expIdx].status = p.absDiff <= exactWindow ? "exact" : "close";
-    expResults[p.expIdx].diffMs = Math.round(p.diff);
-  });
-
-  const extraTapsMs = actualTapsMs.filter((_, idx) => !usedTaps.has(idx));
+  const extraTapsMs = actualTapsMs.filter((tapMs, idx) => !usedTaps.has(idx) && tapMs - shiftMs < barMs - maxWindow);
   const exactCount = expResults.filter(r => r.status === "exact").length;
   const closeCount = expResults.filter(r => r.status === "close").length;
   const missedCount = expResults.filter(r => r.status === "missed").length;

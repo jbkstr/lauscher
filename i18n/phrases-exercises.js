@@ -4172,16 +4172,6 @@ registerColocatedPhrases({
     tr: "Vuruşları hisset – birazdan cowbell vurgusu gelecek",
     ar: "اشعر بالنبضات – سيأتي نبر الجرس الإيقاعي حالًا"
   },
-  "Starte unten die Runde und klopfe danach im Takt mit!": {
-    fr: "Lancez l’écoute ci-dessous puis frappez en rythme !",
-    es: "¡Inicia la escucha abajo y toca a ritmo!",
-    it: "Avvia il turno qui sotto e poi batti a tempo!",
-    pl: "Uruchom rundę poniżej i powtórz rytm w takcie!",
-    uk: "Запусти раунд внизу й відстукай у такт!",
-    ur: "نیچے چلائیں دبائیں اور تال کے ساتھ ٹیپ کریں!",
-    tr: "Aşağıdan turu başlat ve ardından ölçüyle birlikte vur!",
-    ar: "ابدأ الجولة بالأسفل ثم انقر الإيقاع مع النبض!"
-  },
   "Stille!": {
     fr: "Silence !",
     es: "¡Silencio!",
@@ -4531,16 +4521,6 @@ registerColocatedPhrases({
     ur: "لوپ ؟",
     tr: "Sarkaç ?",
     ar: "تأرجح ؟"
-  },
-  "Verfehlt: {missed} • Extraschläge: {extra} (Toleranz ±{tol} ms)": {
-    fr: "Manqués : {missed} • En trop : {extra} (tolérance ±{tol} ms)",
-    es: "Fallados: {missed} • De más: {extra} (tolerancia ±{tol} ms)",
-    it: "Mancati: {missed} • Extra: {extra} (tolleranza ±{tol} ms)",
-    pl: "Pominięte: {missed} • Dodatkowe: {extra} (tolerancja ±{tol} ms)",
-    uk: "Пропущено: {missed} • Зайвих ударів: {extra} (допуск ±{tol} мс)",
-    ur: "چوک: {missed} • اضافی ضربیں: {extra} (گنجائش ±{tol} ms)",
-    tr: "Kaçırılan: {missed} • Fazla vuruş: {extra} (Tolerans ±{tol} ms)",
-    ar: "فائتة: {missed} • نقرات زائدة: {extra} (هامش التسامح ±{tol} ms)"
   },
   "Vergleich (Klick)": {
     fr: "Comparer (Clic)",

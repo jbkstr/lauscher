@@ -1000,7 +1000,7 @@ function resetCentralStage() {
     : tr("Bereit", "Ready");
   document.getElementById("stageFunctionText").textContent =
     mode === "rhythm-tap"
-      ? tr("Starte unten die Runde und klopfe danach im Takt mit!", "Press Play below and tap along in time!")
+      ? tr("Klopfe den Rhythmus. Alle Schläge müssen sitzen.", "Tap the rhythm. Every beat has to be in place.")
       : tr("Drücke unten auf Abspielen", "Press Play below to listen");
   renderStageStreakUI();
   if (typeof syncExerciseTutorialStageUI === "function") {
