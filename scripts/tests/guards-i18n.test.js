@@ -10,7 +10,7 @@
 
 const LANGS = ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
 // Exakt die Platzhalter-Syntax von tf() (i18n.js)
-const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)\}/g;
+const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}/g;
 const SUSPICIOUS_RE = /\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}/;
 
 const placeholderKey = (s) => [...new Set([...String(s).matchAll(PLACEHOLDER_RE)].map(m => m[1]))].sort().join(",");
@@ -209,17 +209,21 @@ module.exports = (t) => {
 
   t.suite("guards-i18n");
 
-  t.test("Zahlformen {n|…}: nur Polnisch und Ukrainisch, genau drei Formen, Variable steht im Schlüssel", { tier: "fast", isolate: false }, () => {
+  t.test("Zahlformen {n|…}: drei Formen für pl und uk, vier für ar, Variable im Schlüssel, Zahl geht nicht verloren", { tier: "fast", isolate: false }, () => {
     const problems = [];
     let found = 0;
     for (const { rel, kind, data } of loadI18nSources()) {
       for (const [at, text] of Object.entries(collectLeaves(data, "", {}))) {
         for (const [, name, forms] of text.matchAll(/\{([a-zA-Z0-9_]+)\|([^{}]*)\}/g)) {
           found++;
-          if (kind !== "phrases" || !/\.(pl|uk)$/.test(at)) problems.push(`${rel} ${at}: Zahlform nur in phrases-*.js für pl und uk`);
-          if (forms.split("|").filter(Boolean).length !== 3) problems.push(`${rel} ${at}: drei Formen nötig`);
-          // „Halbtöne“ steht neben einer Zahl, die der Aufruf selbst setzt
-          if (!at.includes(`{${name}}`) && !at.startsWith("Halbtöne.")) problems.push(`${rel} ${at}: Variable ${name} fehlt im Schlüssel`);
+          const list = forms.split("|");
+          const lang = (at.match(/\.(pl|uk|ar)$/) || [])[1];
+          if (kind !== "phrases" || !lang) { problems.push(`${rel} ${at}: Zahlform nur in phrases-*.js für pl, uk und ar`); continue; }
+          if (list.some(f => !f.trim()) || list.length !== (lang === "ar" ? 4 : 3)) problems.push(`${rel} ${at}: ${lang === "ar" ? "vier" : "drei"} Formen nötig`);
+          // Arabisch trägt die Zahl als # in den Formen, sonst steht {n} davor
+          const numberShown = lang === "ar" ? list.slice(2).every(f => f.includes("#")) : text.includes(`{${name}}`);
+          if (!numberShown) problems.push(`${rel} ${at}: Zahl fehlt im Text`);
+          if (!at.includes(`{${name}}`)) problems.push(`${rel} ${at}: Variable ${name} fehlt im Schlüssel`);
         }
       }
     }
@@ -240,7 +244,6 @@ module.exports = (t) => {
         const form = rules.select(n);
         assert.equal(sb.formatIntervalUnitCount(n, "semitones"), `${n} ${words[lang].semi[form]}`);
         assert.equal(sb.formatIntervalUnitCount(n, "frets"), `${n} ${words[lang].fret[form]}`);
-        assert.equal(sb.tf("Halbtöne", "Semitones", { n }), words[lang].semi[form]);
       }
       assert.equal(sb.formatTabReadDistance(3), `3 ${words[lang].semi.few}`);
     }
@@ -252,6 +255,28 @@ module.exports = (t) => {
     assert.equal(sb.tf("Tipp: Zähle {n} Halbtöne {dir} ab {root}.", "", { n: 4, dir: "вгору", root: "C" }), "Підказка: відрахуй 4 півтони вгору від C.");
     state.settings.language = "fr";
     assert.equal(sb.formatIntervalUnitCount(3, "semitones"), "3 demi-tons");
+  });
+
+  t.test("Halbtöne, Bünde und Tasten haben auf Arabisch die richtige Zahlform", { tier: "fast" }, ctx => {
+    ctx.resetAppState().settings.language = "ar";
+    const words = {
+      semitones: { one: "نصف نغمة", two: "نصفا نغمة", few: "أنصاف نغمات", many: "نصف نغمة" },
+      frets: { one: "عتبة واحدة", two: "عتبتان", few: "عتبات", many: "عتبة" },
+      keys: { one: "مفتاح واحد", two: "مفتاحان", few: "مفاتيح", many: "مفتاحًا" }
+    };
+    const rules = new Intl.PluralRules("ar");
+    for (const [mode, forms] of Object.entries(words)) {
+      for (let n = 1; n <= 99; n++) {
+        const form = rules.select(n);
+        assert.equal(sb.formatIntervalUnitCount(n, mode), n <= 2 ? forms[form] : `${n} ${forms[form]}`);
+      }
+    }
+    // Nach Präposition und im Akkusativ endet der Dual auf -ay
+    assert.equal(sb.tf("Etwa {n} Halbtöne zu tief", "", { n: 2 }), "أخفض بنحو نصفي بُعد");
+    assert.equal(sb.tf("Etwa {n} Halbtöne zu hoch", "", { n: 12 }), "أعلى بنحو 12 نصف بُعد");
+    assert.equal(sb.tf("{notes} • {semi} Halbtöne", "", { notes: "C → D", semi: 2 }), "C → D • نصفا بُعد");
+    assert.equal(sb.tf("{n} Töne • Umfang: {span} Halbtöne", "", { n: 5, span: 22 }), "5 نغمات • المدى: 22 نصف بُعد");
+    assert.equal(sb.tf("{n} Halbtöne", "", { n: 0 }), "0 نصف نغمة");
   });
 
   t.test("Wächter-Selbsttest: Platzhalter-Fehler und verdächtige Reste werden erkannt", { tier: "fast", isolate: false }, () => {

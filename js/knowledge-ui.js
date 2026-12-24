@@ -643,12 +643,12 @@ function openKnowledgeRef(refKey, options = {}) {
       list.innerHTML = filtered.map((item, idx) => {
         const tagClass = item.category === "pure" ? "tag-sage"
           : (item.category === "minor" ? "tag-lilac" : "tag-peach");
-        const semiUnit = item.semitones === 1 ? tr("Halbton", "Semitone") : tf("Halbtöne", "Semitones", { n: item.semitones });
+        const semiText = item.semitones === 1 ? tr("1 Halbton", "1 Semitone") : tf("{n} Halbtöne", "{n} Semitones", { n: item.semitones });
         const symLabel = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(item.symbol) : item.symbol;
         return `
           <article class="knowledge-card">
             <div class="k-card-top-row">
-              <span class="k-card-tag is-interval-tag ${tagClass}">${symLabel} • ${item.semitones} ${semiUnit}</span>
+              <span class="k-card-tag is-interval-tag ${tagClass}">${symLabel} • ${semiText}</span>
               <button class="k-ratio-btn" data-toggle-ratio="${idx}" aria-expanded="false" title="${item.ratioExplain}">
                 <span>ⓘ ${tr("Frequenz", "Ratio")} ${item.ratio}</span>
               </button>

@@ -390,7 +390,7 @@ function openWhySoundModal() {
         : tf("Unterschied: {n} Halbtöne.", "Difference: {n} semitones.", { n }, {
             fr: "Différence : {n} demi-tons.", es: "Diferencia: {n} semitonos.", it: "Differenza: {n} semitoni.",
             pl: "Różnica: {n} {n|półton|półtony|półtonów}.", tr: "Fark: {n} yarım ses.", uk: "Різниця: {n} {n|півтон|півтони|півтонів}.",
-            ur: "فرق: {n} نیم سُر۔", ar: "الفرق: {n} أنصاف نغمات."
+            ur: "فرق: {n} نیم سُر۔", ar: "الفرق: {n|نصف نغمة|نصفا نغمة|# أنصاف نغمات|# نصف نغمة}."
           });
     }
     diffEl.textContent = diffText;

@@ -534,16 +534,6 @@ registerColocatedPhrases({
     tr: "Birli (aynı nota)",
     ar: "أول (نفس النغمة)"
   },
-  "{n} Halbtöne": {
-    fr: "{n} demi-tons",
-    es: "{n} semitonos",
-    it: "{n} semitoni",
-    pl: "{n} {n|półton|półtony|półtonów}",
-    uk: "{n} {n|півтон|півтони|півтонів}",
-    ur: "{n} نصف سُر",
-    tr: "{n} yarım ton",
-    ar: "{n} أنصاف درجات"
-  },
   "SAUBER GESPIELT!": {
     fr: "BIEN JOUÉ !",
     es: "¡BIEN TOCADO!",

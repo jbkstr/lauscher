@@ -373,7 +373,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "tr": "tam 4’lü (5 YT) + büyük 2’li (2 YT)",
       "uk": "чиста кварта (5 ПТ) + велика секунда (2 ПТ)",
       "ur": "خالص فورتھ (5 سیمی ٹون) + بڑا سیکنڈ (2 سیمی ٹون)",
-      "ar": "رابعة تامة (5 أنصاف أبعاد) + ثانية كبيرة (2 نصف بُعد)"
+      "ar": "رابعة تامة (5 أنصاف أبعاد) + ثانية كبيرة (نصفا بُعد)"
     }),
     character: text({
       "de": "Offen, erwartungsvoll und schwebend – weder Dur noch Moll, weil die Terz fehlt und durch die 4 ersetzt (vorgehalten) wird.",
@@ -453,7 +453,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "tr": "büyük 2’li (2 YT) + tam 4’lü (5 YT)",
       "uk": "велика секунда (2 ПТ) + чиста кварта (5 ПТ)",
       "ur": "بڑا سیکنڈ (2 سیمی ٹون) + خالص فورتھ (5 سیمی ٹون)",
-      "ar": "ثانية كبيرة (2 نصف بُعد) + رابعة تامة (5 أنصاف أبعاد)"
+      "ar": "ثانية كبيرة (نصفا بُعد) + رابعة تامة (5 أنصاف أبعاد)"
     }),
     character: text({
       "de": "Luftig, weit, klar und modern – noch offener und weniger drängend als sus4. Lässt viel Raum für Gesang und Melodien.",
