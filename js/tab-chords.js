@@ -464,7 +464,7 @@ function playTabChordsButton(ex, isSecond) {
 }
 
 // ---------- Antwort ----------
-// Anhalten, Weitergehen und Planen nutzt auch js/tab-place.js
+// Anhalten, Weitergehen und Planen nutzen auch js/tab-place.js und js/tab-dictation.js
 
 function holdTabExercise(ex) {
   clearTimeout(ex.advanceTimer);

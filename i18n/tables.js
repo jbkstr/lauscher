@@ -231,6 +231,17 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "tab-dictation": {
+      en: "Tablature • Tab dictation",
+      fr: "Tablature • Dictée",
+      es: "Tablatura • Dictado",
+      it: "Tablatura • Dettato",
+      pl: "Tabulatura • Dyktando",
+      tr: "Tablatür • Dikte",
+      uk: "Табулатура • Диктант",
+      ur: "ٹیبلیچر • ڈکٹیشن",
+      ar: "تابلاتشر • إملاء"
+    },
     "tab-place": {
       en: "Tablature • Find the frets",
       fr: "Tablature • Placer les doigts",

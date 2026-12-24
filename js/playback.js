@@ -1826,7 +1826,7 @@ function clearTransientExerciseWrongMarks() {
 }
 
 // „Nur Hören“ braucht eine Aufgabe mit fertiger Antwort zum Vorspielen; geführte Abläufe haben ihren eigenen Takt
-const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases", "tab-ear", "tab-symbols", "tab-chords", "tab-place"]);
+const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases", "tab-ear", "tab-symbols", "tab-chords", "tab-place", "tab-dictation"]);
 
 function isListenOnlyUnavailable(ex = state.currentExercise) {
   return Boolean(state.exam?.active || state.dailyRound?.active || state.practiceMix?.active
@@ -3680,6 +3680,9 @@ function updatePlayButtonUI(isPlaying) {
   } else if (state.currentExercise?.type === "tab-place") {
     btn.classList.remove("hidden", "btn-stop");
     setDockActionButtonContent(btn, getTabPlaceMainLabel(state.currentExercise));
+  } else if (state.currentExercise?.type === "tab-dictation") {
+    btn.classList.remove("hidden", "btn-stop");
+    setDockActionButtonContent(btn, getTabDictationMainLabel());
   } else if (hasAnswerSoundToggle(state.currentExercise?.type)) {
     btn.classList.remove("hidden");
     setDockActionButtonContent(btn, state.exam?.active

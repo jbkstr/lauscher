@@ -4216,7 +4216,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
 function openCategoryHelpPage(categoryKey, options = {}) {
   const container = document.getElementById("categoryHelpContent");
   const isTablature = state.activeCategorySection === "tab-read";
-  const tablatureGuides = { "tab-read": "tablature", "tab-ear": "tablature-ear", "tab-symbols": "tablature-symbols", "tab-chords": "tablature-chords", "tab-place": "tablature-place" };
+  const tablatureGuides = { "tab-read": "tablature", "tab-ear": "tablature-ear", "tab-symbols": "tablature-symbols", "tab-chords": "tablature-chords", "tab-place": "tablature-place", "tab-dictation": "tablature-dictation" };
   const guideKey = isTablature ? tablatureGuides[getTablaturePageMode()] : categoryKey;
   const guide = typeof getLocalizedCategoryHelpGuide === "function"
     ? getLocalizedCategoryHelpGuide(guideKey)

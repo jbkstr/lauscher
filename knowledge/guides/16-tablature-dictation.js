@@ -1,0 +1,394 @@
+// Lauscher • Wissen – guides/16-tablature-dictation
+"use strict";
+
+registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
+  tagClass: "tag-lilac",
+  tag: text({
+    "de": "Anleitung • Tabulatur",
+    "en": "How It Works • Tablature",
+    "fr": "Mode d’emploi • Tablature",
+    "es": "Instrucciones • Tablatura",
+    "it": "Istruzioni • Tablatura",
+    "pl": "Instrukcja • Tabulatura",
+    "tr": "Rehber • Tablatür",
+    "uk": "Як це працює • Табулатура",
+    "ur": "طریقہ کار • ٹیبلیچر",
+    "ar": "كيف يعمل • التابلاتشر"
+  }),
+  title: text({
+    "de": "So funktioniert „Tab-Diktat“",
+    "en": "How “Tab dictation” works",
+    "fr": "Comment fonctionne « Dictée en tablature »",
+    "es": "Cómo funciona «Dictado de tablatura»",
+    "it": "Come funziona «Dettato in tablatura»",
+    "pl": "Jak działa „Dyktando w tabulaturze”",
+    "tr": "“Tab diktesi” nasıl işler?",
+    "uk": "Як працює «Табулатурний диктант»",
+    "ur": "«ٹیب ڈکٹیشن» کیسے کام کرتا ہے",
+    "ar": "كيف يعمل تمرين «إملاء التابلاتشر»"
+  }),
+  lead: text({
+    "de": "Du hörst eine kurze Phrase und schreibst sie Ton für Ton als Tab auf. So übst du, was du beim Heraushören eigener Lieder brauchst.",
+    "en": "You hear a short phrase and write it down as a tab, note by note. That’s the skill you need to work out songs by ear.",
+    "fr": "Tu entends une courte phrase et tu l’écris note par note en tablature. C’est exactement ce qu’il te faut pour relever tes morceaux à l’oreille.",
+    "es": "Oyes una frase corta y la escribes en tablatura nota a nota. Así practicas justo lo que necesitas para sacar canciones de oído.",
+    "it": "Senti una breve frase e la scrivi in tablatura nota per nota. È proprio quello che ti serve per ricavare i brani a orecchio.",
+    "pl": "Słyszysz krótką frazę i zapisujesz ją w tabulaturze dźwięk po dźwięku. Ćwiczysz dokładnie to, czego potrzeba przy rozpracowywaniu utworów ze słuchu.",
+    "tr": "Kısa bir cümle duyar ve onu ses ses tab olarak yazarsın. Böylece şarkıları kulaktan çıkarmak için gereken beceriyi çalışırsın.",
+    "uk": "Ти чуєш коротку фразу й записуєш її табулатурою нота за нотою. Саме це вміння потрібне, щоб підбирати пісні на слух.",
+    "ur": "آپ ایک مختصر جملہ سنتے ہیں اور اسے سُر بہ سُر ٹیب میں لکھتے ہیں۔ گانے سُن کر نکالنے کے لیے یہی مہارت چاہیے۔",
+    "ar": "تسمع جملة قصيرة وتكتبها في التابلاتشر نغمة نغمة. هذه هي المهارة التي تحتاجها لاستخراج الأغاني بالسمع."
+  }),
+  sections: html({
+    de: `
+      <h3>So läuft eine Runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Hören:</strong> Die Phrase klingt sofort. Mit <strong>Phrase anhören</strong> hörst du sie so oft, wie du magst. Eine Markierung läuft im Tab mit und zeigt, welcher Ton gerade klingt.</li>
+        <li><strong>2. Schreiben:</strong> Tippe auf dem Griffbrett auf Saite und Bund. Der Ton klingt, seine Zahl steht am markierten Platz im Tab, und der nächste Platz ist dran.</li>
+        <li><strong>3. Vergleichen:</strong> <strong>Mein Tab</strong> spielt, was du bisher geschrieben hast. Tippe im Tab auf einen Platz, um ihn zu hören und zu ändern. Die Löschtaste nimmt einen Ton wieder weg.</li>
+        <li><strong>4. Prüfen:</strong> Gewertet wird erst mit <strong>Prüfen</strong>. Was stimmt, bekommt ein Häkchen und bleibt stehen. Zum ersten falschen Ton erfährst du, ob er zu hoch oder zu tief ist.</li>
+      </ul>
+      <p>Mit <strong>Weiter</strong> löst du eine Aufgabe auf und siehst den ganzen Tab.</p>
+
+      <h3>Die vier Stufen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Stufe 1, kurze Phrase:</strong> Drei oder vier Töne. Der erste steht schon da.</li>
+        <li><strong>Stufe 2, fünf Töne:</strong> Kleine Melodien. Der erste Ton steht schon da.</li>
+        <li><strong>Stufe 3, Riffs:</strong> Ein Takt. Der Rhythmus steht unter den Linien, du suchst die Töne. Vier leise Viertel zählen vor.</li>
+        <li><strong>Stufe 4, ohne Startton:</strong> Melodien und Riffs, bei denen du auch den ersten Ton selbst findest.</li>
+      </ul>
+
+      <h3>Wann ein Ton zählt</h3>
+      <ul class="article-steps-list">
+        <li><strong>Der Klang entscheidet:</strong> Viele Töne liegen auf mehreren Saiten. Jede Stelle, die genauso hoch klingt, ist richtig.</li>
+        <li><strong>Der Ausschnitt hilft:</strong> Alle Töne der Phrase liegen in den fünf Bünden, die du siehst.</li>
+        <li><strong>Der erste Versuch zählt:</strong> Danach darfst du in Ruhe verbessern.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Für den Bass</h4>
+        <p>Setz am besten Kopfhörer auf. Aus dem Handylautsprecher kommen tiefe Basstöne nur leise.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Mit der Tastatur</h4>
+        <p>Die Pfeiltasten bewegen dich über das Griffbrett, Enter oder die Leertaste schreibt den Ton, Entf löscht ihn. Sind Tastaturkürzel eingeschaltet, schreibt eine Ziffer direkt den Bund auf der aktuellen Saite.</p>
+      </div>
+    `,
+    en: `
+      <h3>How a round works</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Listen:</strong> The phrase plays right away. <strong>Hear phrase</strong> repeats it as often as you like. A marker moves along the tab and shows which note is sounding.</li>
+        <li><strong>2. Write:</strong> Tap a string and fret on the fretboard. The note sounds, its number appears at the marked spot in the tab, and the next spot is up.</li>
+        <li><strong>3. Compare:</strong> <strong>My tab</strong> plays what you have written so far. Tap a spot in the tab to hear it and change it. The delete key removes a note.</li>
+        <li><strong>4. Check:</strong> Nothing counts until you tap <strong>Check</strong>. Correct notes get a check mark and stay. For the first wrong note you learn whether it is too high or too low.</li>
+      </ul>
+      <p><strong>Next</strong> solves the task and shows you the whole tab.</p>
+
+      <h3>The four levels</h3>
+      <ul class="article-steps-list">
+        <li><strong>Level 1, short phrase:</strong> Three or four notes. The first one is given.</li>
+        <li><strong>Level 2, five notes:</strong> Short melodies. The first note is given.</li>
+        <li><strong>Level 3, riffs:</strong> One bar. The rhythm is written below the lines, you find the notes. Four quiet beats count you in.</li>
+        <li><strong>Level 4, no first note:</strong> Melodies and riffs where you find the first note yourself too.</li>
+      </ul>
+
+      <h3>When a note counts</h3>
+      <ul class="article-steps-list">
+        <li><strong>The sound decides:</strong> Many notes can be played on more than one string. Every spot with exactly the same pitch is correct.</li>
+        <li><strong>The section helps:</strong> All notes of the phrase are within the five frets you see.</li>
+        <li><strong>The first try counts:</strong> After that you can take your time to improve it.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>For bass</h4>
+        <p>Headphones are best here. Phone speakers play low bass notes only quietly.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Using a keyboard</h4>
+        <p>The arrow keys move you around the fretboard, Enter or Space writes the note, and Delete removes it. With keyboard shortcuts turned on, a number key writes that fret on the current string.</p>
+      </div>
+    `,
+    fr: `
+      <h3>Déroulement d’une série</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Écoute :</strong> La phrase sonne tout de suite. Avec <strong>Écouter la phrase</strong>, tu la réentends autant de fois que tu veux. Un repère avance dans la tablature et montre la note qui sonne.</li>
+        <li><strong>2. Écris :</strong> Touche une corde et une case sur le manche. La note sonne, son chiffre apparaît à la place marquée dans la tablature, et c’est au tour de la place suivante.</li>
+        <li><strong>3. Compare :</strong> <strong>Ma tablature</strong> joue ce que tu as écrit jusque-là. Touche une place dans la tablature pour l’entendre et la modifier. La touche d’effacement retire une note.</li>
+        <li><strong>4. Vérifie :</strong> Rien ne compte avant <strong>Vérifier</strong>. Les notes justes reçoivent une coche et restent en place. Pour la première note fausse, tu apprends si elle est trop haute ou trop basse.</li>
+      </ul>
+      <p><strong>Suivant</strong> donne la solution et te montre toute la tablature.</p>
+
+      <h3>Les quatre niveaux</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, phrase courte :</strong> Trois ou quatre notes. La première est donnée.</li>
+        <li><strong>Niveau 2, cinq notes :</strong> Petites mélodies. La première note est donnée.</li>
+        <li><strong>Niveau 3, riffs :</strong> Une mesure. Le rythme est écrit sous les lignes, à toi de trouver les notes. Quatre temps discrets donnent le départ.</li>
+        <li><strong>Niveau 4, sans note de départ :</strong> Mélodies et riffs dont tu trouves aussi la première note.</li>
+      </ul>
+
+      <h3>Quand une note compte</h3>
+      <ul class="article-steps-list">
+        <li><strong>Le son décide :</strong> Beaucoup de notes se jouent sur plusieurs cordes. Chaque endroit qui sonne exactement à la même hauteur est juste.</li>
+        <li><strong>La section aide :</strong> Toutes les notes de la phrase se trouvent dans les cinq cases que tu vois.</li>
+        <li><strong>Le premier essai compte :</strong> Ensuite, tu peux corriger tranquillement.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Pour la basse</h4>
+        <p>Mets de préférence un casque. Le haut-parleur du téléphone ne rend les notes graves de la basse que faiblement.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Avec le clavier</h4>
+        <p>Les flèches te déplacent sur le manche, Entrée ou Espace écrit la note, Suppr l’efface. Si les raccourcis clavier sont activés, un chiffre écrit directement cette case sur la corde actuelle.</p>
+      </div>
+    `,
+    es: `
+      <h3>Cómo es una ronda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Escucha:</strong> La frase suena enseguida. Con <strong>Escuchar la frase</strong> la oyes las veces que quieras. Una marca avanza por la tablatura y muestra qué nota está sonando.</li>
+        <li><strong>2. Escribe:</strong> Toca una cuerda y un traste en el mástil. La nota suena, su número aparece en el lugar marcado de la tablatura y le toca al siguiente.</li>
+        <li><strong>3. Compara:</strong> <strong>Mi tablatura</strong> toca lo que has escrito hasta ahora. Toca un lugar de la tablatura para oírlo y cambiarlo. La tecla de borrar quita una nota.</li>
+        <li><strong>4. Comprueba:</strong> Nada cuenta hasta que tocas <strong>Comprobar</strong>. Las notas correctas reciben una marca y se quedan. De la primera nota equivocada sabrás si es demasiado aguda o demasiado grave.</li>
+      </ul>
+      <p><strong>Siguiente</strong> resuelve el ejercicio y te muestra la tablatura completa.</p>
+
+      <h3>Los cuatro niveles</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivel 1, frase corta:</strong> Tres o cuatro notas. La primera ya está.</li>
+        <li><strong>Nivel 2, cinco notas:</strong> Melodías cortas. La primera nota ya está.</li>
+        <li><strong>Nivel 3, riffs:</strong> Un compás. El ritmo está escrito debajo de las líneas y tú buscas las notas. Cuatro tiempos suaves marcan la entrada.</li>
+        <li><strong>Nivel 4, sin nota inicial:</strong> Melodías y riffs en los que también encuentras tú la primera nota.</li>
+      </ul>
+
+      <h3>Cuándo cuenta una nota</h3>
+      <ul class="article-steps-list">
+        <li><strong>Decide el sonido:</strong> Muchas notas están en varias cuerdas. Cada lugar que suena exactamente a la misma altura es correcto.</li>
+        <li><strong>La sección ayuda:</strong> Todas las notas de la frase están en los cinco trastes que ves.</li>
+        <li><strong>Cuenta el primer intento:</strong> Después puedes corregir con calma.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Para el bajo</h4>
+        <p>Usa preferiblemente auriculares. El altavoz del móvil apenas reproduce las notas graves del bajo.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Con el teclado</h4>
+        <p>Las flechas te mueven por el mástil, Intro o la barra espaciadora escribe la nota y Supr la borra. Si los atajos de teclado están activados, un número escribe directamente ese traste en la cuerda actual.</p>
+      </div>
+    `,
+    it: `
+      <h3>Come si svolge un turno</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Ascolta:</strong> La frase suona subito. Con <strong>Ascolta la frase</strong> la risenti quante volte vuoi. Un segno scorre nella tablatura e mostra quale nota sta suonando.</li>
+        <li><strong>2. Scrivi:</strong> Tocca una corda e un tasto sulla tastiera. La nota suona, il suo numero compare nel posto evidenziato della tablatura e si passa al posto successivo.</li>
+        <li><strong>3. Confronta:</strong> <strong>La mia tab</strong> suona quello che hai scritto finora. Tocca un posto nella tablatura per ascoltarlo e cambiarlo. Il pulsante di cancellazione toglie una nota.</li>
+        <li><strong>4. Verifica:</strong> Nulla conta finché non tocchi <strong>Verifica</strong>. Le note giuste ricevono un segno di spunta e restano. Per la prima nota sbagliata scopri se è troppo acuta o troppo grave.</li>
+      </ul>
+      <p><strong>Avanti</strong> risolve l’esercizio e ti mostra tutta la tablatura.</p>
+
+      <h3>I quattro livelli</h3>
+      <ul class="article-steps-list">
+        <li><strong>Livello 1, frase breve:</strong> Tre o quattro note. La prima è data.</li>
+        <li><strong>Livello 2, cinque note:</strong> Piccole melodie. La prima nota è data.</li>
+        <li><strong>Livello 3, riff:</strong> Una battuta. Il ritmo è scritto sotto le linee, tu cerchi le note. Quattro movimenti leggeri danno l’attacco.</li>
+        <li><strong>Livello 4, senza nota iniziale:</strong> Melodie e riff in cui trovi da te anche la prima nota.</li>
+      </ul>
+
+      <h3>Quando una nota conta</h3>
+      <ul class="article-steps-list">
+        <li><strong>Decide il suono:</strong> Molte note si trovano su più corde. Ogni punto che suona esattamente alla stessa altezza è giusto.</li>
+        <li><strong>La sezione aiuta:</strong> Tutte le note della frase sono nei cinque tasti che vedi.</li>
+        <li><strong>Conta il primo tentativo:</strong> Dopo puoi correggere con calma.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Per il basso</h4>
+        <p>Indossa preferibilmente le cuffie. L’altoparlante del telefono riproduce solo debolmente le note gravi del basso.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Con la tastiera del computer</h4>
+        <p>Le frecce ti spostano sul manico, Invio o la barra spaziatrice scrive la nota, Canc la cancella. Se le scorciatoie da tastiera sono attive, una cifra scrive direttamente quel tasto sulla corda attuale.</p>
+      </div>
+    `,
+    pl: `
+      <h3>Jak przebiega runda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Posłuchaj:</strong> Fraza brzmi od razu. Przycisk <strong>Posłuchaj frazy</strong> odtwarza ją tyle razy, ile chcesz. Znacznik przesuwa się po tabulaturze i pokazuje, który dźwięk właśnie brzmi.</li>
+        <li><strong>2. Zapisz:</strong> Dotknij struny i progu na gryfie. Dźwięk zabrzmi, jego liczba pojawi się w zaznaczonym miejscu tabulatury i przyjdzie kolej na następne miejsce.</li>
+        <li><strong>3. Porównaj:</strong> <strong>Mój zapis</strong> odtwarza to, co jest już zapisane. Stuknij miejsce w tabulaturze, aby je usłyszeć i zmienić. Klawisz usuwania zabiera dźwięk.</li>
+        <li><strong>4. Sprawdź:</strong> Liczy się dopiero <strong>Sprawdź</strong>. Poprawne dźwięki dostają znacznik i zostają. Przy pierwszym błędnym dowiesz się, czy jest za wysoki, czy za niski.</li>
+      </ul>
+      <p><strong>Dalej</strong> rozwiązuje zadanie i pokazuje całą tabulaturę.</p>
+
+      <h3>Cztery poziomy</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poziom 1, krótka fraza:</strong> Trzy lub cztery dźwięki. Pierwszy jest podany.</li>
+        <li><strong>Poziom 2, pięć dźwięków:</strong> Krótkie melodie. Pierwszy dźwięk jest podany.</li>
+        <li><strong>Poziom 3, riffy:</strong> Jeden takt. Rytm jest zapisany pod liniami, a ty szukasz dźwięków. Cztery ciche ćwierćnuty odliczają początek.</li>
+        <li><strong>Poziom 4, bez dźwięku startowego:</strong> Melodie i riffy, w których także pierwszy dźwięk znajdujesz samodzielnie.</li>
+      </ul>
+
+      <h3>Kiedy dźwięk się liczy</h3>
+      <ul class="article-steps-list">
+        <li><strong>Decyduje brzmienie:</strong> Wiele dźwięków leży na kilku strunach. Każde miejsce, które brzmi dokładnie tak samo wysoko, jest poprawne.</li>
+        <li><strong>Wycinek pomaga:</strong> Wszystkie dźwięki frazy leżą w pięciu progach, które widzisz.</li>
+        <li><strong>Liczy się pierwsza próba:</strong> Potem możesz spokojnie poprawiać.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Dla basu</h4>
+        <p>Najlepiej załóż słuchawki. Głośnik telefonu odtwarza niskie dźwięki basu tylko cicho.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Z klawiaturą</h4>
+        <p>Strzałki przesuwają cię po gryfie, Enter lub spacja zapisuje dźwięk, a Delete go usuwa. Gdy skróty klawiszowe są włączone, cyfra od razu zapisuje ten próg na bieżącej strunie.</p>
+      </div>
+    `,
+    tr: `
+      <h3>Bir tur nasıl ilerler?</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Dinle:</strong> Cümle hemen çalar. <strong>Cümleyi dinle</strong> ile onu istediğin kadar duyarsın. Bir işaret tab üzerinde ilerler ve o anda hangi sesin çaldığını gösterir.</li>
+        <li><strong>2. Yaz:</strong> Klavyede bir tele ve perdeye dokun. Ses duyulur, sayısı tabdaki işaretli yere yazılır ve sıra bir sonraki yere geçer.</li>
+        <li><strong>3. Karşılaştır:</strong> <strong>Benim tabım</strong> şimdiye kadar yazdıklarını çalar. Tabda bir yere dokunarak onu dinler ve değiştirirsin. Silme tuşu bir sesi kaldırır.</li>
+        <li><strong>4. Kontrol et:</strong> <strong>Kontrol et</strong> düğmesine dokunana kadar hiçbir şey sayılmaz. Doğru sesler onay işareti alır ve yerinde kalır. İlk yanlış sesin fazla tiz mi, fazla pes mi olduğunu öğrenirsin.</li>
+      </ul>
+      <p><strong>İleri</strong> alıştırmayı çözer ve tabın tamamını gösterir.</p>
+
+      <h3>Dört seviye</h3>
+      <ul class="article-steps-list">
+        <li><strong>Seviye 1, kısa cümle:</strong> Üç veya dört ses. İlki verilmiştir.</li>
+        <li><strong>Seviye 2, beş ses:</strong> Küçük melodiler. İlk ses verilmiştir.</li>
+        <li><strong>Seviye 3, riffler:</strong> Bir ölçü. Ritim çizgilerin altında yazılıdır, sesleri sen bulursun. Dört hafif vuruş girişi sayar.</li>
+        <li><strong>Seviye 4, başlangıç sesi yok:</strong> İlk sesini de kendin bulduğun melodiler ve riffler.</li>
+      </ul>
+
+      <h3>Bir ses ne zaman sayılır?</h3>
+      <ul class="article-steps-list">
+        <li><strong>Tını belirler:</strong> Birçok ses birkaç telde bulunur. Tam olarak aynı yükseklikte duyulan her yer doğrudur.</li>
+        <li><strong>Bölüm yardımcı olur:</strong> Cümlenin bütün sesleri gördüğün beş perdededir.</li>
+        <li><strong>İlk deneme sayılır:</strong> Sonrasında rahatça düzeltebilirsin.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Bas için</h4>
+        <p>En iyisi kulaklık tak. Telefon hoparlörü pes bas seslerini yalnızca kısık verir.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Bilgisayar klavyesiyle</h4>
+        <p>Ok tuşları seni gitar klavyesinde gezdirir, Enter veya boşluk tuşu sesi yazar, Delete siler. Klavye kısayolları açıksa bir rakam, o perdeyi doğrudan geçerli tele yazar.</p>
+      </div>
+    `,
+    uk: `
+      <h3>Як проходить раунд</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Слухай:</strong> Фраза звучить одразу. Кнопка <strong>Послухати фразу</strong> грає її скільки завгодно разів. Позначка рухається табулатурою й показує, яка нота зараз звучить.</li>
+        <li><strong>2. Записуй:</strong> Торкнися струни й ладу на грифі. Нота звучить, її цифра з’являється в позначеному місці табулатури, і настає черга наступного місця.</li>
+        <li><strong>3. Порівнюй:</strong> <strong>Мій запис</strong> грає те, що вже записано. Торкнися місця в табулатурі, щоб почути його й змінити. Кнопка видалення прибирає ноту.</li>
+        <li><strong>4. Перевіряй:</strong> Оцінюється лише після <strong>Перевірити</strong>. Правильні ноти отримують галочку й залишаються. Про першу хибну ноту дізнаєшся, зависока вона чи занизька.</li>
+      </ul>
+      <p><strong>Далі</strong> розв’язує завдання й показує всю табулатуру.</p>
+
+      <h3>Чотири рівні</h3>
+      <ul class="article-steps-list">
+        <li><strong>Рівень 1, коротка фраза:</strong> Три або чотири ноти. Перша вже є.</li>
+        <li><strong>Рівень 2, п’ять нот:</strong> Невеликі мелодії. Перша нота вже є.</li>
+        <li><strong>Рівень 3, рифи:</strong> Один такт. Ритм записано під лініями, а ноти шукаєш ти. Чотири тихі чверті відлічують початок.</li>
+        <li><strong>Рівень 4, без початкового звуку:</strong> Мелодії та рифи, у яких і першу ноту ти знаходиш самостійно.</li>
+      </ul>
+
+      <h3>Коли нота зараховується</h3>
+      <ul class="article-steps-list">
+        <li><strong>Вирішує звучання:</strong> Багато нот є на кількох струнах. Кожне місце, що звучить точно на тій самій висоті, правильне.</li>
+        <li><strong>Ділянка допомагає:</strong> Усі ноти фрази лежать у п’яти ладах, які ти бачиш.</li>
+        <li><strong>Рахується перша спроба:</strong> Після неї можна спокійно виправляти.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Для баса</h4>
+        <p>Найкраще вдягнути навушники. Динамік телефону відтворює низькі ноти баса лише тихо.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>З клавіатурою</h4>
+        <p>Стрілки пересувають тебе по грифу, Enter або пробіл записує ноту, Delete видаляє її. Якщо клавіатурні скорочення ввімкнено, цифра одразу записує цей лад на поточній струні.</p>
+      </div>
+    `,
+    ur: `
+      <h3>ایک راؤنڈ کیسے چلتا ہے</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. سنیں:</strong> جملہ فوراً بجتا ہے۔ <strong>جملہ سنیں</strong> سے آپ اسے جتنی بار چاہیں سن سکتے ہیں۔ ٹیب میں ایک نشان ساتھ ساتھ چلتا ہے اور دکھاتا ہے کہ ابھی کون سا سُر بج رہا ہے۔</li>
+        <li><strong>2. لکھیں:</strong> فریٹ بورڈ پر تار اور فریٹ پر ٹیپ کریں۔ سُر بجتا ہے، اس کا عدد ٹیب میں نشان زدہ جگہ پر آ جاتا ہے، اور پھر اگلی جگہ کی باری آتی ہے۔</li>
+        <li><strong>3. موازنہ کریں:</strong> <strong>میرا ٹیب</strong> وہ بجاتا ہے جو آپ نے اب تک لکھا ہے۔ ٹیب میں کسی جگہ پر ٹیپ کر کے اسے سنیں اور بدلیں۔ مٹانے والا بٹن سُر ہٹا دیتا ہے۔</li>
+        <li><strong>4. جانچیں:</strong> <strong>جانچیں</strong> پر ٹیپ کرنے سے پہلے کچھ شمار نہیں ہوتا۔ درست سُروں پر ٹک کا نشان لگتا ہے اور وہ اپنی جگہ رہتے ہیں۔ پہلے غلط سُر کے بارے میں آپ کو پتا چلتا ہے کہ وہ زیادہ اونچا ہے یا زیادہ نیچا۔</li>
+      </ul>
+      <p><strong>اگلا</strong> سوال حل کر دیتا ہے اور پورا ٹیب دکھاتا ہے۔</p>
+
+      <h3>چار درجے</h3>
+      <ul class="article-steps-list">
+        <li><strong>درجہ 1، مختصر جملہ:</strong> تین یا چار سُر۔ پہلا دیا ہوا ہے۔</li>
+        <li><strong>درجہ 2، پانچ سُر:</strong> چھوٹی دھنیں۔ پہلا سُر دیا ہوا ہے۔</li>
+        <li><strong>درجہ 3، رِف:</strong> ایک بار۔ تال لکیروں کے نیچے لکھی ہے، سُر آپ ڈھونڈتے ہیں۔ چار ہلکی بیٹس شروع کی گنتی دیتی ہیں۔</li>
+        <li><strong>درجہ 4، ابتدائی سُر کے بغیر:</strong> دھنیں اور رِف جن میں پہلا سُر بھی آپ خود ڈھونڈتے ہیں۔</li>
+      </ul>
+
+      <h3>سُر کب شمار ہوتا ہے</h3>
+      <ul class="article-steps-list">
+        <li><strong>آواز فیصلہ کرتی ہے:</strong> بہت سے سُر کئی تاروں پر ہوتے ہیں۔ ہر وہ جگہ درست ہے جو بالکل اتنی ہی اونچی بجتی ہے۔</li>
+        <li><strong>دکھایا گیا حصہ مدد دیتا ہے:</strong> جملے کے تمام سُر انہی پانچ فریٹس میں ہیں جو آپ کو نظر آتے ہیں۔</li>
+        <li><strong>پہلی کوشش شمار ہوتی ہے:</strong> اس کے بعد آپ اطمینان سے درست کر سکتے ہیں۔</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>باس کے لیے</h4>
+        <p>بہتر ہے ہیڈ فون لگائیں۔ فون کے اسپیکر سے باس کے نیچے سُر صرف دھیمے سنائی دیتے ہیں۔</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>کی بورڈ کے ساتھ</h4>
+        <p>تیر والی کلیدیں آپ کو فریٹ بورڈ پر حرکت دیتی ہیں، Enter یا اسپیس سُر لکھتا ہے، Delete اسے مٹاتا ہے۔ اگر کی بورڈ شارٹ کٹس آن ہوں تو عدد والی کلید موجودہ تار پر سیدھا وہی فریٹ لکھ دیتی ہے۔</p>
+      </div>
+    `,
+    ar: `
+      <h3>كيف تسير الجولة</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. استمع:</strong> تُعزف الجملة فورًا. وبزرّ <strong>سماع الجملة</strong> تسمعها كما تشاء. تتحرك علامة في التابلاتشر وتبيّن النغمة التي تُسمع الآن.</li>
+        <li><strong>2. اكتب:</strong> انقر على وتر وحاجز على رقبة الجيتار. تُسمع النغمة، ويظهر رقمها في الموضع المحدد من التابلاتشر، ثم يأتي دور الموضع التالي.</li>
+        <li><strong>3. قارن:</strong> زرّ <strong>ما كتبته</strong> يعزف ما كتبته حتى الآن. انقر على موضع في التابلاتشر لتسمعه وتغيّره. وزر الحذف يزيل نغمة.</li>
+        <li><strong>4. تحقّق:</strong> لا يُحتسب شيء قبل النقر على <strong>تحقّق</strong>. تحصل النغمات الصحيحة على علامة صح وتبقى مكانها. وعن أول نغمة خاطئة تعرف هل هي أعلى من اللازم أم أخفض.</li>
+      </ul>
+      <p><strong>التالي</strong> يحل التمرين ويعرض التابلاتشر كاملًا.</p>
+
+      <h3>المستويات الأربعة</h3>
+      <ul class="article-steps-list">
+        <li><strong>المستوى 1، جملة قصيرة:</strong> ثلاث نغمات أو أربع. الأولى معطاة.</li>
+        <li><strong>المستوى 2، خمس نغمات:</strong> ألحان صغيرة. النغمة الأولى معطاة.</li>
+        <li><strong>المستوى 3، ألحان قصيرة مع الإيقاع:</strong> مازورة واحدة. الإيقاع مكتوب تحت الخطوط، وأنت تبحث عن النغمات. أربع نقرات خافتة تعدّ البداية.</li>
+        <li><strong>المستوى 4، بدون نغمة البداية:</strong> ألحان من المستويين 2 و3 تجد فيها النغمة الأولى أيضًا بنفسك.</li>
+      </ul>
+
+      <h3>متى تُحتسب النغمة</h3>
+      <ul class="article-steps-list">
+        <li><strong>الصوت هو الحَكَم:</strong> توجد نغمات كثيرة على أكثر من وتر. كل موضع يعطي الارتفاع نفسه تمامًا صحيح.</li>
+        <li><strong>الجزء الظاهر يساعدك:</strong> كل نغمات الجملة تقع ضمن الحواجز الخمسة التي تراها.</li>
+        <li><strong>تُحتسب المحاولة الأولى:</strong> بعدها يمكنك التصحيح على مهل.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>للباص</h4>
+        <p>يفضّل ارتداء السماعات. فسماعة الهاتف لا تُخرج نغمات الباص الغليظة إلا بصوت خافت.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>باستخدام لوحة المفاتيح</h4>
+        <p>تنقلك الأسهم على رقبة الجيتار، ويكتب Enter أو مفتاح المسافة النغمة، ويحذفها Delete. وإذا كانت اختصارات لوحة المفاتيح مفعّلة، يكتب الرقم الحاجز مباشرة على الوتر الحالي.</p>
+      </div>
+    `
+  })
+});

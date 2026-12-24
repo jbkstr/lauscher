@@ -15,7 +15,7 @@ function getNotationIntervalMenuItem() {
   };
 }
 
-const TABLATURE_PAGE_MODES = Object.freeze(["tab-read", "tab-ear", "tab-symbols", "tab-chords", "tab-place"]);
+const TABLATURE_PAGE_MODES = Object.freeze(["tab-read", "tab-ear", "tab-symbols", "tab-chords", "tab-place", "tab-dictation"]);
 let tablaturePageMode = "tab-read";
 let tablaturePageLastMode = "";
 
@@ -38,7 +38,7 @@ function bindTablaturePageSwitch(container, render) {
   });
 }
 
-/** Auswahl „Gitarre/Bass“, gilt für „Lesen“, „Hören“ und „Setzen“ gemeinsam und bleibt gespeichert (Übungsstand) */
+/** Auswahl „Gitarre/Bass“, gilt für „Lesen“, „Hören“, „Setzen“ und „Diktat“ gemeinsam und bleibt gespeichert (Übungsstand) */
 function bindTabInstrumentSwitch(container, render) {
   container.querySelectorAll("[data-tab-instrument-choice]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -70,7 +70,7 @@ function renderTabInstrumentSwitchHtml(mode = "") {
       </div>`;
 }
 
-/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen/Akkorde/Setzen“ mit den Stufen, darunter Anleitung und Wissensmodul */
+/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen/Akkorde/Setzen/Diktat“ mit den Stufen, darunter Anleitung und Wissensmodul */
 function renderTablaturePageHtml() {
   const pageMode = getTablaturePageMode();
   const pages = {
@@ -98,6 +98,11 @@ function renderTablaturePageHtml() {
       tab: tr("Setzen", "Frets"), title: tr("Griffe setzen", "Find the frets"),
       desc: tr("Setze Töne und Akkorde selbst auf dem Griffbrett.", "Place notes and chords on the fretboard yourself."),
       levelLabel: tabPlaceLevelLabel, levelDesc: tabPlaceLevelDesc
+    },
+    "tab-dictation": {
+      tab: tr("Diktat", "Dictation"), title: tabDictationTitle(),
+      desc: tr("Höre eine kurze Phrase und schreibe sie selbst als Tab auf.", "Listen to a short phrase and write it down as a tab yourself."),
+      levelLabel: tabDictationLevelLabel, levelDesc: tabDictationLevelDesc
     }
   };
   const page = pages[pageMode];
@@ -438,7 +443,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     {
       id: "tab-read",
       title: tr("Tabulatur", "Tablature"),
-      desc: tr("Lies Zahlen und Akkorde, finde Tabs nach Gehör, lerne die Spielzeichen und setze Griffe selbst.", "Read numbers and chords, find tabs by ear, learn the playing signs and place notes yourself."),
+      desc: tr("Lies Zahlen und Akkorde, lerne die Spielzeichen, setze Griffe und schreibe Phrasen nach Gehör auf.", "Read numbers and chords, learn the playing signs, place notes yourself and write down phrases by ear."),
       meta: tf("{n} Stufen", "{n} Levels", { n: TABLATURE_PAGE_MODES.reduce((sum, mode) => sum + getExerciseModeSpec(mode).levels.length, 0) })
     }
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));

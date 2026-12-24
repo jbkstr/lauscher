@@ -22905,16 +22905,6 @@ registerColocatedPhrases({
     tr: "Notaları ve akorları klavyeye kendin yerleştir.",
     ar: "ضع النغمات والتآلفات بنفسك على رقبة الجيتار."
   },
-  "Lies Zahlen und Akkorde, finde Tabs nach Gehör, lerne die Spielzeichen und setze Griffe selbst.": {
-    fr: "Lis des chiffres et des accords, trouve des tablatures à l’oreille, apprends les signes de jeu et place les doigts toi-même.",
-    es: "Lee números y acordes, encuentra tablaturas de oído, aprende los signos de ejecución y coloca tú los dedos.",
-    it: "Leggi numeri e accordi, trova le tablature a orecchio, impara i segni di esecuzione e posiziona tu le dita.",
-    pl: "Czytaj liczby i akordy, znajduj tabulatury ze słuchu, poznaj znaki wykonawcze i samodzielnie ustawiaj palce.",
-    uk: "Читай цифри й акорди, знаходь табулатури на слух, вивчай знаки виконання й самостійно став пальці на лади.",
-    ur: "اعداد اور کارڈز پڑھیں، سُن کر ٹیب ڈھونڈیں، بجانے کی علامتیں سیکھیں اور انگلیاں خود رکھیں۔",
-    tr: "Sayıları ve akorları oku, tabları kulaktan bul, çalış işaretlerini öğren ve parmakları kendin yerleştir.",
-    ar: "اقرأ الأرقام والتآلفات، واعثر على التابلاتشر بالسمع، وتعلّم علامات العزف، وضع أصابعك بنفسك."
-  },
   "Saite {n} ({name}), Bund 0, leer": {
     fr: "Corde {n} ({name}), case 0, à vide",
     es: "Cuerda {n} ({name}), traste 0, al aire",
@@ -23654,5 +23644,575 @@ registerColocatedPhrases({
     ur: "دوبارہ ٹیپ کرنے سے انگلی ہٹ جاتی ہے، اسی تار کے دوسرے فریٹ پر ٹیپ کرنے سے وہاں سرک جاتی ہے۔",
     tr: "Parmağı kaldırmak için yeniden dokun, kaydırmak için aynı telde başka bir perdeye dokun.",
     ar: "انقر مرة أخرى لرفع الإصبع، أو على حاجز آخر من الوتر نفسه لنقله."
+  },
+  "Höre eine kurze Phrase und schreibe sie selbst als Tab auf.": {
+    fr: "Écoute une courte phrase et écris-la toi-même en tablature.",
+    es: "Escucha una frase corta y escríbela tú en tablatura.",
+    it: "Ascolta una breve frase e scrivila tu in tablatura.",
+    pl: "Posłuchaj krótkiej frazy i samodzielnie zapisz ją w tabulaturze.",
+    uk: "Послухай коротку фразу й самостійно запиши її табулатурою.",
+    ur: "ایک مختصر جملہ سنیں اور اسے خود ٹیب میں لکھیں۔",
+    tr: "Kısa bir cümle dinle ve onu kendin tab olarak yaz.",
+    ar: "استمع إلى جملة قصيرة واكتبها بنفسك في التابلاتشر."
+  },
+  "Lies Zahlen und Akkorde, lerne die Spielzeichen, setze Griffe und schreibe Phrasen nach Gehör auf.": {
+    fr: "Lis des chiffres et des accords, apprends les signes de jeu, place les doigts et écris des phrases à l’oreille.",
+    es: "Lee números y acordes, aprende los signos de ejecución, coloca los dedos y escribe frases de oído.",
+    it: "Leggi numeri e accordi, impara i segni di esecuzione, posiziona le dita e scrivi frasi a orecchio.",
+    pl: "Czytaj liczby i akordy, poznaj znaki wykonawcze, ustawiaj palce i zapisuj frazy ze słuchu.",
+    uk: "Читай цифри й акорди, вивчай знаки виконання, став пальці на лади й записуй фрази на слух.",
+    ur: "اعداد اور کارڈز پڑھیں، بجانے کی علامتیں سیکھیں، انگلیاں رکھیں اور جملے سُن کر لکھیں۔",
+    tr: "Sayıları ve akorları oku, çalış işaretlerini öğren, parmakları yerleştir ve cümleleri kulaktan yaz.",
+    ar: "اقرأ الأرقام والتآلفات، وتعلّم علامات العزف، وضع أصابعك، واكتب الجمل بالسمع."
+  },
+  "Tab-Diktat": {
+    fr: "Dictée en tablature",
+    es: "Dictado de tablatura",
+    it: "Dettato in tablatura",
+    pl: "Dyktando w tabulaturze",
+    uk: "Табулатурний диктант",
+    ur: "ٹیب ڈکٹیشن",
+    tr: "Tab diktesi",
+    ar: "إملاء التابلاتشر"
+  },
+  "Kurze Phrase": {
+    fr: "Phrase courte",
+    es: "Frase corta",
+    it: "Frase breve",
+    pl: "Krótka fraza",
+    uk: "Коротка фраза",
+    ur: "مختصر جملہ",
+    tr: "Kısa cümle",
+    ar: "جملة قصيرة"
+  },
+  "Fünf Töne": {
+    fr: "Cinq notes",
+    es: "Cinco notas",
+    it: "Cinque note",
+    pl: "Pięć dźwięków",
+    uk: "П’ять нот",
+    ur: "پانچ سُر",
+    tr: "Beş ses",
+    ar: "خمس نغمات"
+  },
+  "Riffs": {
+    fr: "Riffs",
+    es: "Riffs",
+    it: "Riff",
+    pl: "Riffy",
+    uk: "Рифи",
+    ur: "رِف",
+    tr: "Riffler",
+    ar: "ألحان قصيرة مع الإيقاع"
+  },
+  "Ohne Startton": {
+    fr: "Sans note de départ",
+    es: "Sin nota inicial",
+    it: "Senza nota iniziale",
+    pl: "Bez dźwięku startowego",
+    uk: "Без початкового звуку",
+    ur: "ابتدائی سُر کے بغیر",
+    tr: "Başlangıç sesi yok",
+    ar: "بدون نغمة البداية"
+  },
+  "Drei oder vier Töne, der erste steht da": {
+    fr: "Trois ou quatre notes, la première est donnée",
+    es: "Tres o cuatro notas, la primera ya está",
+    it: "Tre o quattro note, la prima è data",
+    pl: "Trzy lub cztery dźwięki, pierwszy jest podany",
+    uk: "Три або чотири ноти, перша вже є",
+    ur: "تین یا چار سُر، پہلا دیا ہوا ہے",
+    tr: "Üç veya dört ses, ilki verilmiş",
+    ar: "ثلاث نغمات أو أربع، والأولى معطاة"
+  },
+  "Kleine Melodien, der erste Ton steht da": {
+    fr: "Petites mélodies, la première note est donnée",
+    es: "Melodías cortas, la primera nota ya está",
+    it: "Piccole melodie, la prima nota è data",
+    pl: "Krótkie melodie, pierwszy dźwięk jest podany",
+    uk: "Невеликі мелодії, перша нота вже є",
+    ur: "چھوٹی دھنیں، پہلا سُر دیا ہوا ہے",
+    tr: "Küçük melodiler, ilk ses verilmiş",
+    ar: "ألحان صغيرة، والنغمة الأولى معطاة"
+  },
+  "Ein Takt, der Rhythmus steht da": {
+    fr: "Une mesure, le rythme est donné",
+    es: "Un compás, el ritmo ya está",
+    it: "Una battuta, il ritmo è dato",
+    pl: "Jeden takt, rytm jest podany",
+    uk: "Один такт, ритм уже є",
+    ur: "ایک بار، تال دی ہوئی ہے",
+    tr: "Bir ölçü, ritim verilmiş",
+    ar: "مازورة واحدة، والإيقاع معطى"
+  },
+  "Auch den ersten Ton findest du selbst": {
+    fr: "Tu trouves aussi la première note toi-même",
+    es: "También encuentras tú la primera nota",
+    it: "Trovi da te anche la prima nota",
+    pl: "Pierwszy dźwięk też znajdujesz samodzielnie",
+    uk: "Першу ноту теж знаходиш самостійно",
+    ur: "پہلا سُر بھی آپ خود ڈھونڈتے ہیں",
+    tr: "İlk sesi de kendin bulursun",
+    ar: "تجد النغمة الأولى أيضًا بنفسك"
+  },
+  "Schreibe die Phrase": {
+    fr: "Écris la phrase",
+    es: "Escribe la frase",
+    it: "Scrivi la frase",
+    pl: "Zapisz frazę",
+    uk: "Запиши фразу",
+    ur: "جملہ لکھیں",
+    tr: "Cümleyi yaz",
+    ar: "اكتب الجملة"
+  },
+  "Der erste Ton steht schon da.": {
+    fr: "La première note est déjà là.",
+    es: "La primera nota ya está.",
+    it: "La prima nota c’è già.",
+    pl: "Pierwszy dźwięk już tu jest.",
+    uk: "Перша нота вже є.",
+    ur: "پہلا سُر پہلے سے موجود ہے۔",
+    tr: "İlk ses zaten yazılı.",
+    ar: "النغمة الأولى موجودة بالفعل."
+  },
+  "Suche den ersten Ton": {
+    fr: "Cherche la première note",
+    es: "Busca la primera nota",
+    it: "Cerca la prima nota",
+    pl: "Znajdź pierwszy dźwięk",
+    uk: "Знайди першу ноту",
+    ur: "پہلا سُر ڈھونڈیں",
+    tr: "İlk sesi bul",
+    ar: "ابحث عن النغمة الأولى"
+  },
+  "Diesmal steht er nicht da.": {
+    fr: "Cette fois, elle n’est pas donnée.",
+    es: "Esta vez no está dada.",
+    it: "Questa volta non è data.",
+    pl: "Tym razem nie jest podany.",
+    uk: "Цього разу її немає.",
+    ur: "اس بار یہ دیا ہوا نہیں۔",
+    tr: "Bu kez verilmedi.",
+    ar: "هذه المرة ليست معطاة."
+  },
+  "Ton {n} von {total}": {
+    fr: "Note {n} sur {total}",
+    es: "Nota {n} de {total}",
+    it: "Nota {n} di {total}",
+    pl: "Dźwięk {n} z {total}",
+    uk: "Нота {n} із {total}",
+    ur: "سُر {n} از {total}",
+    tr: "Ses {n} / {total}",
+    ar: "النغمة {n} من {total}"
+  },
+  "Der Rhythmus steht schon da.": {
+    fr: "Le rythme est déjà là.",
+    es: "El ritmo ya está.",
+    it: "Il ritmo c’è già.",
+    pl: "Rytm już tu jest.",
+    uk: "Ритм уже є.",
+    ur: "تال پہلے سے موجود ہے۔",
+    tr: "Ritim zaten yazılı.",
+    ar: "الإيقاع موجود بالفعل."
+  },
+  "Tippe, was du hörst.": {
+    fr: "Touche ce que tu entends.",
+    es: "Toca lo que oyes.",
+    it: "Tocca quello che senti.",
+    pl: "Stukaj to, co słyszysz.",
+    uk: "Торкайся того, що чуєш.",
+    ur: "جو سنیں، اس پر ٹیپ کریں۔",
+    tr: "Duyduğuna dokun.",
+    ar: "انقر على ما تسمعه."
+  },
+  "Alles gesetzt": {
+    fr: "Tout est placé",
+    es: "Todo colocado",
+    it: "Tutto a posto",
+    pl: "Wszystko zapisane",
+    uk: "Усе записано",
+    ur: "سب لکھ لیا",
+    tr: "Hepsi yazıldı",
+    ar: "اكتملت الكتابة"
+  },
+  "Hör noch einmal hin und prüfe dann.": {
+    fr: "Réécoute encore, puis vérifie.",
+    es: "Escucha otra vez y luego comprueba.",
+    it: "Riascolta e poi verifica.",
+    pl: "Posłuchaj jeszcze raz, a potem sprawdź.",
+    uk: "Послухай ще раз, а потім перевір.",
+    ur: "ایک بار پھر سنیں، پھر جانچیں۔",
+    tr: "Bir kez daha dinle, sonra kontrol et.",
+    ar: "استمع مرة أخرى ثم تحقّق."
+  },
+  "Ton {n} ist zu hoch": {
+    fr: "La note {n} est trop haute",
+    es: "Nota {n}: demasiado aguda",
+    it: "La nota {n} è troppo acuta",
+    pl: "Dźwięk {n} jest za wysoki",
+    uk: "Нота {n} зависока",
+    ur: "سُر {n} زیادہ اونچا ہے",
+    tr: "{n}. ses fazla tiz",
+    ar: "النغمة {n} مرتفعة جدًا"
+  },
+  "Ton {n} ist zu tief": {
+    fr: "La note {n} est trop basse",
+    es: "Nota {n}: demasiado grave",
+    it: "La nota {n} è troppo grave",
+    pl: "Dźwięk {n} jest za niski",
+    uk: "Нота {n} занизька",
+    ur: "سُر {n} زیادہ نیچا ہے",
+    tr: "{n}. ses fazla pes",
+    ar: "النغمة {n} منخفضة جدًا"
+  },
+  "Auch noch falsch: Ton {list}": {
+    fr: "À corriger aussi : note {list}",
+    es: "También mal: nota {list}",
+    it: "Da correggere anche: nota {list}",
+    pl: "Do poprawy też: dźwięk {list}",
+    uk: "Також хибно: нота {list}",
+    ur: "یہ بھی غلط: سُر {list}",
+    tr: "Şunlar da yanlış: {list}. ses",
+    ar: "خطأ أيضًا: النغمة {list}"
+  },
+  "Die anderen zwei stimmen.": {
+    fr: "Les deux autres sont justes.",
+    es: "Las otras dos son correctas.",
+    it: "Le altre due sono giuste.",
+    pl: "Pozostałe dwa się zgadzają.",
+    uk: "Інші дві правильні.",
+    ur: "باقی دو درست ہیں۔",
+    tr: "Diğer ikisi doğru.",
+    ar: "النغمتان الأخريان صحيحتان."
+  },
+  "Die anderen drei stimmen.": {
+    fr: "Les trois autres sont justes.",
+    es: "Las otras tres son correctas.",
+    it: "Le altre tre sono giuste.",
+    pl: "Pozostałe trzy się zgadzają.",
+    uk: "Інші три правильні.",
+    ur: "باقی تین درست ہیں۔",
+    tr: "Diğer üçü doğru.",
+    ar: "النغمات الثلاث الأخرى صحيحة."
+  },
+  "Die anderen vier stimmen.": {
+    fr: "Les quatre autres sont justes.",
+    es: "Las otras cuatro son correctas.",
+    it: "Le altre quattro sono giuste.",
+    pl: "Pozostałe cztery się zgadzają.",
+    uk: "Інші чотири правильні.",
+    ur: "باقی چار درست ہیں۔",
+    tr: "Diğer dördü doğru.",
+    ar: "النغمات الأربع الأخرى صحيحة."
+  },
+  "Die anderen fünf stimmen.": {
+    fr: "Les cinq autres sont justes.",
+    es: "Las otras cinco son correctas.",
+    it: "Le altre cinque sono giuste.",
+    pl: "Pozostałe pięć się zgadza.",
+    uk: "Інші п’ять правильні.",
+    ur: "باقی پانچ درست ہیں۔",
+    tr: "Diğer beşi doğru.",
+    ar: "النغمات الخمس الأخرى صحيحة."
+  },
+  "Die leere {name}-Saite klingt genauso.": {
+    fr: "La corde {name} à vide sonne pareil.",
+    es: "La cuerda {name} al aire suena igual.",
+    it: "La corda {name} a vuoto suona uguale.",
+    pl: "Pusta struna {name} brzmi tak samo.",
+    uk: "Відкрита струна {name} звучить так само.",
+    ur: "کھلا {name} تار بھی ایسا ہی بجتا ہے۔",
+    tr: "Boş {name} teli de aynı tınlar.",
+    ar: "وتر {name} المفتوح يعطي الصوت نفسه."
+  },
+  "Die {name}-Saite im {n}. Bund klingt genauso.": {
+    fr: "La corde {name}, case {n}, sonne pareil.",
+    es: "La cuerda {name} en el traste {n} suena igual.",
+    it: "La corda {name} al tasto {n} suona uguale.",
+    pl: "Struna {name} na {n}. progu brzmi tak samo.",
+    uk: "Струна {name} на {n}-му ладу звучить так само.",
+    ur: "{name} تار کا فریٹ {n} بھی ایسا ہی بجتا ہے۔",
+    tr: "{name} telinin {n}. perdesi de aynı tınlar.",
+    ar: "وتر {name} عند الحاجز {n} يعطي الصوت نفسه."
+  },
+  "Drei von drei Tönen sitzen.": {
+    fr: "Trois notes sur trois sont justes.",
+    es: "Tres de tres notas son correctas.",
+    it: "Tre note su tre sono giuste.",
+    pl: "Trzy z trzech dźwięków się zgadzają.",
+    uk: "Три ноти з трьох правильні.",
+    ur: "تین میں سے تین سُر درست ہیں۔",
+    tr: "Üç sesin üçü de doğru.",
+    ar: "ثلاث نغمات من ثلاث صحيحة."
+  },
+  "Vier von vier Tönen sitzen.": {
+    fr: "Quatre notes sur quatre sont justes.",
+    es: "Cuatro de cuatro notas son correctas.",
+    it: "Quattro note su quattro sono giuste.",
+    pl: "Cztery z czterech dźwięków się zgadzają.",
+    uk: "Чотири ноти з чотирьох правильні.",
+    ur: "چار میں سے چار سُر درست ہیں۔",
+    tr: "Dört sesin dördü de doğru.",
+    ar: "أربع نغمات من أربع صحيحة."
+  },
+  "Fünf von fünf Tönen sitzen.": {
+    fr: "Cinq notes sur cinq sont justes.",
+    es: "Cinco de cinco notas son correctas.",
+    it: "Cinque note su cinque sono giuste.",
+    pl: "Pięć z pięciu dźwięków się zgadza.",
+    uk: "П’ять нот із п’яти правильні.",
+    ur: "پانچ میں سے پانچ سُر درست ہیں۔",
+    tr: "Beş sesin beşi de doğru.",
+    ar: "خمس نغمات من خمس صحيحة."
+  },
+  "Sechs von sechs Tönen sitzen.": {
+    fr: "Six notes sur six sont justes.",
+    es: "Seis de seis notas son correctas.",
+    it: "Sei note su sei sono giuste.",
+    pl: "Sześć z sześciu dźwięków się zgadza.",
+    uk: "Шість нот із шести правильні.",
+    ur: "چھ میں سے چھ سُر درست ہیں۔",
+    tr: "Altı sesin altısı da doğru.",
+    ar: "ست نغمات من ست صحيحة."
+  },
+  "Summe den ersten Ton und suche ihn auf dem Griffbrett.": {
+    fr: "Fredonne la première note et cherche-la sur le manche.",
+    es: "Tararea la primera nota y búscala en el mástil.",
+    it: "Canticchia la prima nota e cercala sulla tastiera.",
+    pl: "Zanuć pierwszy dźwięk i poszukaj go na gryfie.",
+    uk: "Наспівай першу ноту й пошукай її на грифі.",
+    ur: "پہلا سُر گنگنائیں اور اسے فریٹ بورڈ پر ڈھونڈیں۔",
+    tr: "İlk sesi mırıldan ve onu klavyede ara.",
+    ar: "دندِن النغمة الأولى وابحث عنها على رقبة الجيتار."
+  },
+  "noch leer": {
+    fr: "encore vide",
+    es: "aún vacía",
+    it: "ancora vuota",
+    pl: "jeszcze puste",
+    uk: "ще порожньо",
+    ur: "ابھی خالی",
+    tr: "henüz boş",
+    ar: "ما زالت فارغة"
+  },
+  "{label}, vorgegeben": {
+    fr: "{label}, donnée",
+    es: "{label}, dada",
+    it: "{label}, data",
+    pl: "{label}, podany",
+    uk: "{label}, задано",
+    ur: "{label}، دیا ہوا",
+    tr: "{label}, verilmiş",
+    ar: "{label}، معطاة"
+  },
+  "Dein Tab": {
+    fr: "Ta tablature",
+    es: "Tu tablatura",
+    it: "La tua tablatura",
+    pl: "Twoja tabulatura",
+    uk: "Твоя табулатура",
+    ur: "آپ کا ٹیب",
+    tr: "Senin tabın",
+    ar: "التابلاتشر الخاص بك"
+  },
+  "▶ Mein Tab": {
+    fr: "▶ Ma tablature",
+    es: "▶ Mi tablatura",
+    it: "▶ La mia tab",
+    pl: "▶ Mój zapis",
+    uk: "▶ Мій запис",
+    ur: "▶ میرا ٹیب",
+    tr: "▶ Benim tabım",
+    ar: "▶ ما كتبته"
+  },
+  "Ton löschen": {
+    fr: "Effacer la note",
+    es: "Borrar nota",
+    it: "Cancella nota",
+    pl: "Usuń dźwięk",
+    uk: "Видалити ноту",
+    ur: "سُر مٹائیں",
+    tr: "Sesi sil",
+    ar: "حذف النغمة"
+  },
+  "Ton {n} löschen": {
+    fr: "Effacer la note {n}",
+    es: "Borrar la nota {n}",
+    it: "Cancella la nota {n}",
+    pl: "Usuń dźwięk {n}",
+    uk: "Видалити ноту {n}",
+    ur: "سُر {n} مٹائیں",
+    tr: "{n}. sesi sil",
+    ar: "حذف النغمة {n}"
+  },
+  "▶ Phrase anhören": {
+    fr: "▶ Écouter la phrase",
+    es: "▶ Escuchar la frase",
+    it: "▶ Ascolta la frase",
+    pl: "▶ Posłuchaj frazy",
+    uk: "▶ Послухати фразу",
+    ur: "▶ جملہ سنیں",
+    tr: "▶ Cümleyi dinle",
+    ar: "▶ سماع الجملة"
+  },
+  "Stimmt genau": {
+    fr: "Tout est juste",
+    es: "Todo correcto",
+    it: "Tutto giusto",
+    pl: "Wszystko się zgadza",
+    uk: "Усе правильно",
+    ur: "بالکل درست",
+    tr: "Tam doğru",
+    ar: "صحيح تمامًا"
+  },
+  "Die Phrase als Tab": {
+    fr: "La phrase en tablature",
+    es: "La frase en tablatura",
+    it: "La frase in tablatura",
+    pl: "Fraza w tabulaturze",
+    uk: "Фраза в табулатурі",
+    ur: "جملہ ٹیب میں",
+    tr: "Tab olarak cümle",
+    ar: "الجملة في التابلاتشر"
+  },
+  "Tippe auf eine Zahl, um sie zu hören.": {
+    fr: "Touche un chiffre pour l’entendre.",
+    es: "Toca un número para oírlo.",
+    it: "Tocca un numero per ascoltarlo.",
+    pl: "Stuknij liczbę, aby ją usłyszeć.",
+    uk: "Торкнися цифри, щоб її почути.",
+    ur: "سننے کے لیے کسی عدد پر ٹیپ کریں۔",
+    tr: "Duymak için bir sayıya dokun.",
+    ar: "انقر على رقم لسماعه."
+  },
+  "Vom Ohr in den Tab": {
+    fr: "De l’oreille à la tablature",
+    es: "Del oído a la tablatura",
+    it: "Dall’orecchio alla tablatura",
+    pl: "Od ucha do tabulatury",
+    uk: "Зі слуху в табулатуру",
+    ur: "کان سے ٹیب تک",
+    tr: "Kulaktan taba",
+    ar: "من الأذن إلى التابلاتشر"
+  },
+  "Du hörst eine kurze Phrase und schreibst sie Ton für Ton auf. Jeder Tipp aufs Griffbrett klingt und setzt die nächste Zahl.": {
+    fr: "Tu entends une courte phrase et tu l’écris note par note. Chaque touche sur le manche sonne et ajoute le chiffre suivant.",
+    es: "Oyes una frase corta y la escribes nota a nota. Cada toque en el mástil suena y añade el siguiente número.",
+    it: "Senti una breve frase e la scrivi nota per nota. Ogni tocco sulla tastiera suona e aggiunge il numero successivo.",
+    pl: "Słyszysz krótką frazę i zapisujesz ją dźwięk po dźwięku. Każde dotknięcie gryfu brzmi i dodaje następną liczbę.",
+    uk: "Ти чуєш коротку фразу й записуєш її нота за нотою. Кожен дотик до грифа звучить і додає наступну цифру.",
+    ur: "آپ ایک مختصر جملہ سنتے ہیں اور اسے سُر بہ سُر لکھتے ہیں۔ فریٹ بورڈ پر ہر ٹیپ بجتا ہے اور اگلا عدد لکھ دیتا ہے۔",
+    tr: "Kısa bir cümle duyar ve onu ses ses yazarsın. Klavyeye her dokunuş ses verir ve sıradaki sayıyı ekler.",
+    ar: "تسمع جملة قصيرة وتكتبها نغمة نغمة. كل نقرة على رقبة الجيتار تُسمع وتضيف الرقم التالي."
+  },
+  "Hör die Phrase so oft, wie du magst. Gewertet wird erst mit „Prüfen“.": {
+    fr: "Écoute la phrase autant de fois que tu veux. Rien ne compte avant « Vérifier ».",
+    es: "Escucha la frase las veces que quieras. Nada cuenta hasta que tocas «Comprobar».",
+    it: "Ascolta la frase quante volte vuoi. Nulla conta finché non tocchi «Verifica».",
+    pl: "Słuchaj frazy tyle razy, ile chcesz. Liczy się dopiero „Sprawdź”.",
+    uk: "Слухай фразу скільки завгодно. Оцінюється лише після «Перевірити».",
+    ur: "جملہ جتنی بار چاہیں سنیں۔ «جانچیں» پر ٹیپ کرنے سے پہلے کچھ شمار نہیں ہوتا۔",
+    tr: "Cümleyi istediğin kadar dinle. “Kontrol et” düğmesine dokunana kadar hiçbir şey sayılmaz.",
+    ar: "استمع إلى الجملة كما تشاء. لا يُحتسب شيء قبل النقر على «تحقّق»."
+  },
+  "Schritt oder Sprung": {
+    fr: "Pas ou saut",
+    es: "Paso o salto",
+    it: "Passo o salto",
+    pl: "Krok czy skok",
+    uk: "Крок чи стрибок",
+    ur: "قدم یا چھلانگ",
+    tr: "Adım mı, sıçrama mı?",
+    ar: "خطوة أم قفزة"
+  },
+  "Tippe beide an und achte auf den Abstand.": {
+    fr: "Touche les deux et écoute l’écart.",
+    es: "Toca los dos y fíjate en la distancia.",
+    it: "Tocca entrambi e fai attenzione alla distanza.",
+    pl: "Stuknij oba i zwróć uwagę na odległość.",
+    uk: "Торкнися обох і зверни увагу на відстань.",
+    ur: "دونوں پر ٹیپ کریں اور فاصلے پر توجہ دیں۔",
+    tr: "İkisine de dokun ve aradaki mesafeye dikkat et.",
+    ar: "انقر على كليهما وانتبه إلى المسافة."
+  },
+  "Kleine Schritte bleiben oft auf der Saite, große wechseln meist auf eine andere.": {
+    fr: "Les petits pas restent souvent sur la corde, les grands passent le plus souvent sur une autre.",
+    es: "Los pasos pequeños suelen quedarse en la cuerda, los grandes casi siempre cambian a otra.",
+    it: "I passi piccoli restano spesso sulla corda, quelli grandi passano di solito a un’altra.",
+    pl: "Małe kroki często zostają na strunie, duże zwykle przechodzą na inną.",
+    uk: "Малі кроки часто лишаються на струні, великі здебільшого переходять на іншу.",
+    ur: "چھوٹے قدم اکثر اسی تار پر رہتے ہیں، بڑے عموماً دوسرے تار پر جاتے ہیں۔",
+    tr: "Küçük adımlar çoğu zaman aynı telde kalır, büyükler genellikle başka bir tele geçer.",
+    ar: "الخطوات الصغيرة تبقى غالبًا على الوتر نفسه، والكبيرة تنتقل عادةً إلى وتر آخر."
+  },
+  "Bleibt auf der D-Saite": {
+    fr: "Reste sur la corde D",
+    es: "Se queda en la cuerda D",
+    it: "Resta sulla corda D",
+    pl: "Zostaje na strunie D",
+    uk: "Лишається на струні D",
+    ur: "D تار پر رہتا ہے",
+    tr: "D telinde kalır",
+    ar: "يبقى على وتر D"
+  },
+  "Wechselt auf die G-Saite": {
+    fr: "Passe sur la corde G",
+    es: "Cambia a la cuerda G",
+    it: "Passa alla corda G",
+    pl: "Przechodzi na strunę G",
+    uk: "Переходить на струну G",
+    ur: "G تار پر جاتا ہے",
+    tr: "G teline geçer",
+    ar: "ينتقل إلى وتر G"
+  },
+  "So schreibst du sicher mit": {
+    fr: "Pour bien noter ce que tu entends",
+    es: "Así escribes con seguridad",
+    it: "Come scrivere con sicurezza",
+    pl: "Jak pewnie zapisywać",
+    uk: "Як записувати впевнено",
+    ur: "اعتماد سے کیسے لکھیں",
+    tr: "Duyduğunu güvenle yazmak için",
+    ar: "كيف تكتب ما تسمعه بثقة"
+  },
+  "Summe die Phrase einmal nach, bevor du tippst.": {
+    fr: "Fredonne la phrase une fois avant de toucher le manche.",
+    es: "Tararea la frase una vez antes de tocar.",
+    it: "Canticchia la frase una volta prima di toccare.",
+    pl: "Zanuć frazę raz, zanim zaczniesz stukać.",
+    uk: "Наспівай фразу один раз, перш ніж торкатися.",
+    ur: "ٹیپ کرنے سے پہلے جملہ ایک بار گنگنائیں۔",
+    tr: "Dokunmadan önce cümleyi bir kez mırıldan.",
+    ar: "دندِن الجملة مرة قبل أن تنقر."
+  },
+  "Höre bei jedem Ton: höher oder tiefer, nah oder weit?": {
+    fr: "Pour chaque note, écoute : plus haute ou plus basse, proche ou loin ?",
+    es: "En cada nota, escucha: ¿más aguda o más grave, cerca o lejos?",
+    it: "A ogni nota ascolta: più acuta o più grave, vicina o lontana?",
+    pl: "Przy każdym dźwięku słuchaj: wyżej czy niżej, blisko czy daleko?",
+    uk: "На кожній ноті слухай: вище чи нижче, близько чи далеко?",
+    ur: "ہر سُر پر سنیں: اونچا یا نیچا، قریب یا دور؟",
+    tr: "Her seste dinle: daha tiz mi, daha pes mi, yakın mı, uzak mı?",
+    ar: "استمع عند كل نغمة: أعلى أم أخفض، قريبة أم بعيدة؟"
+  },
+  "Mit „Mein Tab“ hörst du, was du geschrieben hast, und vergleichst.": {
+    fr: "Avec « Ma tablature », tu entends ce que tu as écrit et tu compares.",
+    es: "Con «Mi tablatura» oyes lo que has escrito y comparas.",
+    it: "Con «La mia tab» senti quello che hai scritto e confronti.",
+    pl: "„Mój zapis” odtwarza to, co masz zapisane, żeby łatwo porównać.",
+    uk: "«Мій запис» грає те, що вже записано, щоб можна було порівняти.",
+    ur: "«میرا ٹیب» سے آپ اپنا لکھا ہوا سنتے ہیں اور موازنہ کرتے ہیں۔",
+    tr: "“Benim tabım” yazdıklarını çalar, böylece karşılaştırabilirsin.",
+    ar: "بزرّ «ما كتبته» تسمع ما كتبته وتقارن."
+  },
+  "Tippe auf das markierte Feld, bis alles steht, und dann auf „Prüfen“.": {
+    fr: "Touche chaque fois la case marquée jusqu’à ce que tout soit écrit, puis « Vérifier ».",
+    es: "Toca cada vez la casilla marcada hasta tenerlo todo y luego «Comprobar».",
+    it: "Tocca ogni volta la casella evidenziata finché c’è tutto, poi «Verifica».",
+    pl: "Stukaj zaznaczone pole, aż wszystko będzie zapisane, a potem „Sprawdź”.",
+    uk: "Торкайся позначеного місця, доки все не буде записано, а потім натисни «Перевірити».",
+    ur: "نشان زدہ جگہ پر ٹیپ کرتے رہیں جب تک سب لکھ نہ لیا جائے، پھر «جانچیں» پر۔",
+    tr: "Hepsi yazılana kadar işaretli yere, ardından “Kontrol et” düğmesine dokun.",
+    ar: "انقر على الموضع المحدد حتى يكتمل كل شيء، ثم على «تحقّق»."
   }
 });

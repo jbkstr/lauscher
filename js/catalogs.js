@@ -487,6 +487,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "tab-dictation": Object.freeze({
+    label: "Tabulatur • Tab-Diktat", category: "notation", kind: "mix",
+    levelSettingKey: "tabDictationLevel", practiceNodeLevelKey: "tabDictationLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   // Unterübungen „… treffen“ (Mikrofon, js/sing-match.js – nicht in MIX_MODE_CATALOG)
   "sing-interval": Object.freeze({
     label: "Intervalle treffen", category: "interval", kind: "sing",
@@ -577,7 +583,7 @@ const TAB_MODES = Object.freeze(
 );
 
 /** Tab-Übungen, die es für Gitarre und Bass gibt */
-const TAB_INSTRUMENT_MODES = Object.freeze(["tab-read", "tab-ear", "tab-place"]);
+const TAB_INSTRUMENT_MODES = Object.freeze(["tab-read", "tab-ear", "tab-place", "tab-dictation"]);
 
 /** Gibt es diese Stufe für den Bass? Die Akkordstufen von „Griffe setzen“ gehören zur Gitarre. */
 function hasTabInstrumentChoice(mode, level) {
@@ -2290,8 +2296,9 @@ function sanitizeDroneMix(raw) {
 // 19 = Schalter „Als Tab“ im Griffbrett (fretboardTab).
 // 20 = eigene Stufe für „Tabs lesen“, 21 = eigene Stufe für „Tab nach Gehör“,
 // 22 = eigene Stufe für „Spielzeichen“, 23 = eigene Stufe für „Akkorde im Tab“,
-// 24 = Gitarre oder Bass in Tab-Übungen (tabInstrument), 25 = eigene Stufe für „Griffe setzen“.
-const PROFILE_SCHEMA_VERSION = 25;
+// 24 = Gitarre oder Bass in Tab-Übungen (tabInstrument), 25 = eigene Stufe für „Griffe setzen“,
+// 26 = eigene Stufe für „Tab-Diktat“.
+const PROFILE_SCHEMA_VERSION = 26;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2495,6 +2502,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { tabPlaceLevel: 1, ...out.practice };
     }
     version = 25;
+  }
+  if (version < 26) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabDictationLevel: 1, ...out.practice };
+    }
+    version = 26;
   }
   out.schemaVersion = version;
   return out;

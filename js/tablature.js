@@ -1,7 +1,7 @@
 // =====================================================
 // TABULATUR (Griffschrift für Gitarre und Bass): Zeichner, Vorlesetext & Abspielen
 // Genutzt vom Griffbrett (js/fretboard.js, Schalter „Als Tab“), vom Wissensmodul „Tabulatur“ (knowledge.js) und von den
-// Übungen js/tab-read.js, js/tab-ear.js, js/tab-symbols.js, js/tab-chords.js und js/tab-place.js.
+// Übungen js/tab-read.js, js/tab-ear.js, js/tab-symbols.js, js/tab-chords.js, js/tab-place.js und js/tab-dictation.js.
 // Saiten wie dort: Index 0 = tiefste Saite. Gezeichnet wird die höchste oben.
 // =====================================================
 "use strict";
@@ -61,6 +61,20 @@ function getTabDigitWidth(f) {
   return TAB_DIGIT_WIDTH[Math.min(length, TAB_DIGIT_WIDTH.length) - 1];
 }
 
+/** Senkrechte Maße des Tab-Bilds, auch um vorab eine passende Größe zu suchen. Optionen wie bei buildTabSVG */
+function getTabPictureMetrics(beats, { strings, gap, digit, rhythm = false, numbers = false, signRoom = false }) {
+  const isLong = beat => rhythm && (beat.dur || TAB_QUARTER) >= 24;
+  const longR = digit * TAB_LONG_RADIUS;
+  const pad = beats.some(isLong) ? longR + 1.6 : digit * TAB_DIGIT_HALF_HEIGHT + 2;
+  const topPad = pad + (signRoom || beats.some(beat => TAB_SIGNS_ABOVE.includes(beat.tech)) ? digit * 0.72 + 9 : 0);
+  const bottom = topPad + (strings - 1) * gap;
+  const stemTop = bottom + pad + 1;
+  const stemEnd = stemTop + digit * 0.85;
+  const numberSize = digit * 0.8;
+  const height = rhythm ? stemEnd + 2 : bottom + pad + (numbers ? numberSize + 3 : 0);
+  return { isLong, longR, topPad, bottom, stemTop, stemEnd, numberSize, height };
+}
+
 /**
  * Tab-Bild als SVG. Die Linien sind an den Ziffern unterbrochen, nicht übermalt. So stimmt das Bild auf jeder Fläche,
  * in allen Themes und im Hochkontrast. Farben und Zustände stehen in css/tablature.css.
@@ -95,18 +109,9 @@ function buildTabSVG(beats, options = {}) {
   const rhythm = options.rhythm === true;
   const numbers = options.numbers === true;
   const ticks = beat => beat.dur || TAB_QUARTER;
-  const isLong = beat => rhythm && ticks(beat) >= 24;
   const n = v => String(Math.round(v * 10) / 10);
-  const longR = digit * TAB_LONG_RADIUS;
-  const pad = beats.some(isLong) ? longR + 1.6 : digit * TAB_DIGIT_HALF_HEIGHT + 2;
-  const signRoom = options.signRoom || beats.some(beat => TAB_SIGNS_ABOVE.includes(beat.tech)) ? digit * 0.72 + 9 : 0;
-  const topPad = pad + signRoom;
+  const { isLong, longR, topPad, bottom, stemTop, stemEnd, numberSize, height } = getTabPictureMetrics(beats, { ...options, strings, gap, digit, rhythm, numbers });
   const lineY = s => topPad + (strings - 1 - s) * gap;
-  const bottom = lineY(0);
-  const stemTop = bottom + pad + 1;
-  const stemEnd = stemTop + digit * 0.85;
-  const numberSize = digit * 0.8;
-  const height = rhythm ? stemEnd + 2 : bottom + pad + (numbers ? numberSize + 3 : 0);
   const x0 = names ? nameWidth : 6;
   const x1 = width - 6;
   const clefWidth = clef ? Math.max(16, digit * 1.35) : 0;
@@ -319,15 +324,18 @@ function getTabPictureStrings(instrument = getTabInstrument()) {
   return { strings: names.length, names };
 }
 
+function getTabDurationName(dur = TAB_QUARTER) {
+  return {
+    6: tr("Achtel", "Eighth note"), 12: tr("Viertel", "Quarter note"),
+    24: tr("Halbe", "Half note"), 48: tr("Ganze", "Whole note")
+  }[dur];
+}
+
 /**
  * Vorlesetext: Saite mit Nummer, weil Namen doppelt vorkommen (e/E, in DADGAD dreimal D). names: Index wie s.
  * rhythm: nennt zu jedem Schlag auch die Dauer
  */
 function describeTab(beats, names, { rhythm = false } = {}) {
-  const durations = {
-    6: tr("Achtel", "Eighth note"), 12: tr("Viertel", "Quarter note"),
-    24: tr("Halbe", "Half note"), 48: tr("Ganze", "Whole note")
-  };
   return beats.filter(beat => beat.notes?.length).map(beat => {
     const parts = beat.notes.map(({ s, f }) => {
       const params = { n: names.length - s, name: names[s], f };
@@ -336,7 +344,7 @@ function describeTab(beats, names, { rhythm = false } = {}) {
         ? tf("Saite {n} ({name}) leer", "string {n} ({name}) open", params)
         : tf("Saite {n} ({name}) Bund {f}", "string {n} ({name}) fret {f}", params);
     });
-    const duration = rhythm ? durations[beat.dur || TAB_QUARTER] : "";
+    const duration = rhythm ? getTabDurationName(beat.dur) : "";
     return (duration ? [...parts, duration] : parts).join(", ");
   }).join("; ");
 }

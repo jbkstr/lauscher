@@ -1,6 +1,6 @@
 // =====================================================
 // GRIFFBRETT ZUM ANTIPPEN: Eingabe für Tab-Übungen, immer fünf Spalten, ohne Scrollen
-// Genutzt von js/tab-place.js. Der Baustein kennt keine Aufgabe: Er zeigt Markierungen und meldet nur { s, f }.
+// Genutzt von js/tab-place.js und js/tab-dictation.js. Der Baustein kennt keine Aufgabe: Er zeigt Markierungen und meldet nur { s, f }.
 // Saiten wie in js/tablature.js: Index 0 = tiefste, gezeichnet wird die höchste oben. Auch in Urdu und Arabisch links der Sattel.
 // Die Schwingung der Saiten kommt aus js/fretboard.js (createStringVibrations).
 // =====================================================
@@ -53,7 +53,7 @@ function getTabInputPlaceName({ s, f }, instrument) {
 function getTabInputCellLabel(place, instrument, mark) {
   const name = getTabInputPlaceName(place, instrument);
   if (!mark || mark.kind === "set") return name;
-  const label = `${name}, ${mark.text}`;
+  const label = mark.text ? `${name}, ${mark.text}` : name;
   if (mark.kind === "ok") return formatEntryStatusLabel(label, "correct");
   if (mark.kind === "err") return formatEntryStatusLabel(label, "wrong");
   return mark.kind === "more" ? tf("{label}, passt auch", "{label}, fits too", { label }) : label;
@@ -62,7 +62,7 @@ function getTabInputCellLabel(place, instrument, mark) {
 function buildTabInputDot({ f }, mark) {
   if (!mark) return "";
   const sign = { ok: "✓", err: "✗" }[mark.kind];
-  return `<span class="tab-input-dot is-${mark.kind}">${escapeHtml(mark.kind === "set" ? String(f) : mark.text)}${sign ? `<small aria-hidden="true">${sign}</small>` : ""}</span>`;
+  return `<span class="tab-input-dot is-${mark.kind}">${escapeHtml(mark.kind === "set" || !mark.text ? String(f) : mark.text)}${sign ? `<small aria-hidden="true">${sign}</small>` : ""}</span>`;
 }
 
 /** Lagepunkte zwischen den Saiten: 3, 5, 7 und 9 in der Mitte, der 12. Bund doppelt */
@@ -75,6 +75,7 @@ function hasTabInputInlay({ s, f }, stringCount) {
 /**
  * marks: { "Saite-Bund": { kind, text } }
  *   set = gesetzt (zeigt die Bundzahl), ok und err = gewertet, more = passt auch (Ring), show = aufgelöst
+ *   text = Tonname. Ohne ihn steht auch auf gewerteten Punkten die Bundzahl.
  * hints: Felder, die die Einführung hervorhebt
  */
 function buildTabInputHTML({ instrument = "guitar", from = 0, marks = {}, hints = [], label = "" }) {

@@ -226,6 +226,16 @@ module.exports = (t) => {
         }
       };
     }
+    if (type === "tab-dictation") {
+      const write = change => {
+        ex.beats.forEach((beat, i) => {
+          const { s, f } = beat.notes[0];
+          if (sb.isTabDictationOpen(ex, i)) sb.handleAnswer(change && i === ex.beats.length - 1 ? `0-${ex.from + (s === 0 && f === ex.from ? 1 : 0)}` : `${s}-${f}`, null);
+        });
+        sb.handleAnswer("check", null);
+      };
+      return { name: type, async correct() { write(false); }, async wrong() { write(true); } };
+    }
     if (type === "tab-place") {
       const tap = ({ s, f }) => { if (!ex.isSolved) sb.handleAnswer(`${s}-${f}`, null); };
       return {
