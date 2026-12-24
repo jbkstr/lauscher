@@ -277,6 +277,10 @@ const SUITES = {
     title: "Griffe setzen – Töne, Regel für eigene Griffe, Texte ohne Verrat, Auswertung, Griffbrett-Baustein und Einbindung",
     files: ["js/tab-place.js", "js/tab-input.js", "js/tab-chords.js", "js/tablature.js", "js/fretboard.js", "js/catalogs.js", "js/playback.js", "js/homework.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
   },
+  "tab-dictation": {
+    title: "Tab-Diktat – Ausschnitt, gleiche Töne auf anderen Saiten, Eingabe, Texte ohne Verrat, Auswertung, Tab in der Bühne und Einbindung",
+    files: ["js/tab-dictation.js", "js/tab-input.js", "js/tab-phrases.js", "js/tab-chords.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/homework.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
   "tablature": {
     title: "Tabulatur (Tab-Bild, Vorlesetext, Tab im Griffbrett)",
     files: ["js/tablature.js", "css/tablature.css", "js/fretboard.js"]

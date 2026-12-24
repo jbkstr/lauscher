@@ -231,6 +231,9 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "tab-dictation": {
+      en: "Tablature • Tab dictation"
+    },
     "tab-place": {
       en: "Tablature • Find the frets",
       fr: "Tablature • Placer les doigts",

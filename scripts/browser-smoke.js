@@ -372,6 +372,15 @@
       w.handleSoundstageZoneAnswer(ex.choices.find((k) => k !== ex.targetItem.key), null);
       return true;
     }
+    if (ex.type === "tab-dictation") {
+      // Alle offenen Plätze eine Saite daneben: mehrere Fehler auf einmal, längste Rückmeldung
+      ex.beats.forEach((beat, i) => {
+        const { s, f } = beat.notes[0];
+        if (w.isTabDictationOpen(ex, i)) pressTabCell(w, { s: s ? s - 1 : 1, f });
+      });
+      w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
+      return true;
+    }
     if (ex.type === "tab-place") {
       // Töne: jede Saite einmal daneben. Akkorde: ganz verschobener Griff, damit viele Felder markiert sind
       const miss = [...w.document.querySelectorAll("#degreeButtonsGrid [data-tab-cell]")].map((cell) => w.parseTabInputKey(cell.dataset.tabCell))
@@ -430,6 +439,11 @@
     }
     if (ex.type === "prod-soundstage") {
       w.handleSoundstageZoneAnswer(ex.targetItem.key, null);
+      return true;
+    }
+    if (ex.type === "tab-dictation") {
+      ex.beats.forEach((beat, i) => { if (w.isTabDictationOpen(ex, i)) pressTabCell(w, beat.notes[0]); });
+      w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
       return true;
     }
     if (ex.type === "tab-place") {

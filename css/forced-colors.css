@@ -252,6 +252,25 @@
     #viewExercise .tab-input .tab-input-dot.is-err {
       border-style: dashed !important;
     }
+    /* Tab-Diktat: Rahmen statt Füllung, sonst verschwänden Linien und Zahlen darüber */
+    #viewExercise .tab-dict-sheet button.tab-dict-slot {
+      forced-color-adjust: none !important;
+      border: 0 !important;
+      outline: 0 !important;
+      background: transparent !important;
+    }
+    #viewExercise .tab-dict-sheet button.tab-dict-slot.is-current {
+      outline: 3px solid Highlight !important;
+      outline-offset: -3px !important;
+    }
+    #viewExercise .tab-dict-sheet button.tab-dict-slot.is-playing {
+      outline: 3px dotted CanvasText !important;
+      outline-offset: -3px !important;
+    }
+    #viewExercise .tab-dict-sheet button.tab-dict-slot:focus-visible {
+      outline: 4px double CanvasText !important;
+      outline-offset: 0 !important;
+    }
     .tab-input-cell.has-inlay::before {
       forced-color-adjust: none !important;
       background: GrayText !important;

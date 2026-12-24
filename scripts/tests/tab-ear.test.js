@@ -324,15 +324,15 @@ module.exports = t => {
     assert.equal(sb.isModeAllowedInExplorerMix(mode), false);
   });
 
-  t.test("Tabulatur-Seite: „Lesen“ und „Hören“ zeigen je vier Stufen, „Akkorde“ auch, „Zeichen“ drei, „Setzen“ fünf, offen ist die zuletzt gestartete Übung", { tier: "fast" }, ctx => {
+  t.test("Tabulatur-Seite: „Lesen“ und „Hören“ zeigen je vier Stufen, „Akkorde“ auch, „Zeichen“ drei, „Setzen“ fünf, „Diktat“ vier, offen ist die zuletzt gestartete Übung", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     const launches = html => [...html.matchAll(/data-launch-notation="([^"]+)" data-notation-lvl="(\d)"/g)].map(([, m, lvl]) => `${m}:${lvl}`);
-    for (const [page, levels] of [["tab-ear", LEVELS], ["tab-read", LEVELS], ["tab-symbols", [1, 2, 3]], ["tab-chords", LEVELS], ["tab-place", [1, 2, 3, 4, 5]]]) {
+    for (const [page, levels] of [["tab-ear", LEVELS], ["tab-read", LEVELS], ["tab-symbols", [1, 2, 3]], ["tab-chords", LEVELS], ["tab-place", [1, 2, 3, 4, 5]], ["tab-dictation", LEVELS]]) {
       state.settings.mode = page;
       const html = sb.renderTablaturePageHtml();
       assert.deepEqual(launches(html), levels.map(level => `${page}:${level}`));
       assert.ok(html.includes(`data-tablature-page="${page}" aria-pressed="true"`));
-      assert.equal((html.match(/data-tablature-page="[^"]+" aria-pressed="false"/g) || []).length, 4);
+      assert.equal((html.match(/data-tablature-page="[^"]+" aria-pressed="false"/g) || []).length, 5);
     }
   });
 };

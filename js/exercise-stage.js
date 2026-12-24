@@ -924,6 +924,7 @@ function resetCentralStage() {
     else if (mode === "tab-symbols") renderTabSymbolsStage(ex);
     else if (mode === "tab-chords") renderTabChordsStage(ex);
     else if (mode === "tab-place") renderTabPlaceStage(ex);
+    else if (mode === "tab-dictation") renderTabDictationStage(ex);
     else renderTabReadStage(ex);
     return;
   }
