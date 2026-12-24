@@ -95,7 +95,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–673` THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „T…
 
-## `css/exercise-fit-touch.css` (6963 Zeilen)
+## `css/exercise-fit-touch.css` (6964 Zeilen)
 
 - `L2–1700` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L1701–2673` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
@@ -103,7 +103,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3113–3546` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
 - `L3547–3908` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
 - `L3909–6020` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
-- `L6021–6963` DIKTATE IM FLACHEN QUERFORMAT
+- `L6021–6964` DIKTATE IM FLACHEN QUERFORMAT
 
 ## `css/forced-colors.css` (301 Zeilen)
 
@@ -179,7 +179,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/tab-chords.js`** (633 Z.): `buildTabChordMovableGrip` (L83), `pickTabChordBrokenChoices` (L135), `pickTabChordBarreChoices` (L148), `pickTabChordChoices` (L160), `pickRandomTabChordItem` (L171), `buildTabChordsExercise` (L175), `generateTabChordsExercise` (L191)
 - **`js/tab-input.js`** (205 Z.): `getTabInputFrets` (L26), `getTabInputStringConfig` (L30), `getTabInputKey` (L34), `buildTabInputDot` (L62), `buildTabInputHTML` (L81), `syncTabInput` (L106), `handleTabInputKey` (L132)
 - **`js/tab-place.js`** (710 Z.): `buildTabPlaceExercise` (L110), `generateTabPlaceExercise` (L130), `renderTabPlaceAnswer` (L273), `syncTabPlaceFoot` (L298), `renderTabPlaceStage` (L327), `renderTabPlaceExercise` (L341), `playTabPlaceBeats` (L363)
-- **`js/tab-dictation.js`** (692 Z.): `buildTabDictationExercise` (L58), `generateTabDictationExercise` (L80), `buildTabDictationSheet` (L226), `syncTabDictationSheet` (L273), `renderTabDictationAnswer` (L305), `syncTabDictationFoot` (L330), `renderTabDictationStage` (L367)
+- **`js/tab-dictation.js`** (693 Z.): `buildTabDictationExercise` (L58), `generateTabDictationExercise` (L80), `buildTabDictationSheet` (L226), `syncTabDictationSheet` (L273), `renderTabDictationAnswer` (L305), `syncTabDictationFoot` (L330), `renderTabDictationStage` (L367)
 - **`js/tutorial.js`** (3222 Z.): `pickNextGraduatedScaffoldText` (L42), `syncTutorialSettingsControls` (L103), `syncSingAlongForTutorial` (L664), `renderTutorialCardActions` (L710), `syncExerciseDemoButtonUI` (L798), `stopExerciseTutorial` (L806), `openExerciseTutorialIntro` (L907)
 - **`js/profile.js`** (3972 Z.): `renderVolumePercent` (L8), `syncMixerSliders` (L16), `applyModeAndLevelFromConfig` (L172), `openQuickMixSettingsFromHome` (L286), `renderHomeQuickMixBar` (L293), `syncHomeQuickMixToggle` (L414), `syncHomeFocusHighlights` (L441)
 - **`app.js`** (1928 Z.): `PWA_UPDATE_TOAST_ENABLED` (L17), `PWA_UPDATE_TOAST_KEY` (L18), `canApplyPwaUpdateNow` (L32), `tryActivatePendingPwaUpdate` (L63), `showPendingPwaUpdatedNotice` (L85), `initPwaServiceWorker` (L122), `initKeyboardFocusVisibility` (L205)

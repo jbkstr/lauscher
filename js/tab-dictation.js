@@ -380,7 +380,8 @@ function renderTabDictationStage(ex) {
 
 function renderTabDictationExercise({ ex }) {
   document.getElementById("moduleTitleText").textContent = tabDictationTitle();
-  document.getElementById("targetBarBadge").textContent = tf("Stufe {lvl} • {lbl}", "Level {lvl} • {lbl}", { lvl: ex.level, lbl: getTabPlaceWindowText(ex.from) });
+  // Die Stufe steht schon in der oberen Leiste. Mit ihr ragte das Tempo auf schmalen Handys aus der Karte.
+  document.getElementById("targetBarBadge").textContent = getTabPlaceWindowText(ex.from);
   document.getElementById("inputPromptText").textContent = tr("Saite und Bund antippen:", "Tap a string and fret:");
   document.getElementById("barsGrid").innerHTML = "";
   document.getElementById("tonicRefRow")?.classList.add("hidden");

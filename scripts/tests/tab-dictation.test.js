@@ -116,7 +116,7 @@ module.exports = t => {
             ex.places.map((_, i) => (i < ex.givenCount ? "" : sb.getTabDictationSlotLabel(ex, i)))
           ]);
           assert.ok(!/Saite|Bund/.test(shown), `${phrase.id}: ${shown}`);
-          assert.match(text("targetBarBadge"), /^Stufe \d • (Leersaite bis Bund 4|Bund 5–9)$/, "nur der Ausschnitt");
+          assert.match(text("targetBarBadge"), /^(Leersaite bis Bund 4|Bund 5–9)$/, "nur der Ausschnitt");
           const { marks, hints } = sb.getTabDictationBoardView(ex);
           assert.deepEqual(Object.keys(marks), ex.givenCount ? [keyOf(targetsOf(ex)[0])] : []);
           assert.equal(hints.length, 0);
