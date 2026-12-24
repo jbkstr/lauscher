@@ -187,7 +187,7 @@
     }
 
     /* --- 3. Zustände --- */
-    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
+    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot, .aural-slot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
       [aria-current]:not([aria-current="false"]), .active, .is-active, .is-selected, .is-on, .is-current, .is-playing, .is-pressed, .is-hit,
       .btn-active, .btn-correct, .key-correct, .key-exam-recorded, .exam-choice-recorded, .bar-active, .is-correct, .is-ok, .is-done, .is-recorded,
       .rhythm-tap-exact) {
@@ -202,7 +202,7 @@
       box-shadow: none !important;
       text-shadow: none !important;
     }
-    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
+    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot, .aural-slot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
       [aria-current]:not([aria-current="false"]), .active, .is-active, .is-selected, .is-on, .is-current, .is-playing, .is-pressed, .is-hit,
       .btn-active, .btn-correct, .key-correct, .key-exam-recorded, .exam-choice-recorded, .bar-active, .is-correct, .is-ok, .is-done, .is-recorded,
       .rhythm-tap-exact) :not(svg, svg *, .tonic-dot, .listen-only-dot, .meter-dot, .cd-dot, .midi-dot, .practice-cal-exam-dot, .ss-cast-dot, .category-details-mini-switch, .theme-swatches,
@@ -229,7 +229,7 @@
       outline: 3px solid Highlight !important;
     }
     /* auf gefüllten Knöpfen hebt sich Highlight nicht ab */
-    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
+    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot, .aural-slot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
       [aria-current]:not([aria-current="false"]), .active, .is-active, .is-selected, .is-on, .is-current, .is-playing, .is-pressed, .is-hit,
       .btn-active, .btn-correct, .key-correct, .key-exam-recorded, .exam-choice-recorded, .bar-active, .is-correct, .is-ok, .is-done, .is-recorded,
       .rhythm-tap-exact):focus-visible {

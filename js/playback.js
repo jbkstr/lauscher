@@ -681,6 +681,7 @@ const TAP_LATENCY_CALIB_COUNT_IN = 4;
 const TAP_LATENCY_CALIB_CLICKS = 12;
 const TAP_LATENCY_CALIB_MIN_TAPS = 6;
 const TAP_LATENCY_CALIB_MAX_SPREAD_MS = 45;
+const TAP_BOUNCE_MS = 60;           // zwei Finger oder ein Preller zählen als ein Schlag
 let _tapLatencyExtraCache;
 let _tapLatencyCalib = null;
 
@@ -721,6 +722,12 @@ function getAudibleAudioClockSec() {
     } catch (_) {}
   }
   return getAudioClockSec() - getReportedOutputLatencyMs() / 1000;
+}
+
+/** Wartezeit eines Tipps bis zu seiner Verarbeitung (ms), damit eine beschäftigte Seite keinen Schlag verspätet zählt. */
+function getInputLagMs(event) {
+  const lag = Number.isFinite(event?.timeStamp) && typeof performance !== "undefined" ? performance.now() - event.timeStamp : 0;
+  return lag > 0 && lag < 250 ? lag : 0;
 }
 
 /** Automatisch erkannte Ausgabe-Latenz in ms (nur zur Anzeige, auf 5 ms gerundet). */
@@ -821,10 +828,10 @@ function finishTapLatencyCalibration() {
   cancelTapLatencyCalibration(statusText);
 }
 
-function handleTapLatencyPadInput() {
+function handleTapLatencyPadInput(inputEvent = null) {
   const calib = _tapLatencyCalib;
   if (!calib || !calib.running) return;
-  const relMs = (getAudibleAudioClockSec() - calib.startSec) * 1000;
+  const relMs = (getAudibleAudioClockSec() - calib.startSec) * 1000 - getInputLagMs(inputEvent);
   // Fenster -25 % … +75 % je Klick: Latenz verschiebt Taps fast immer nach hinten
   const idx = Math.floor((relMs + calib.beatMs * 0.25) / calib.beatMs);
   const pad = document.getElementById("tapLatencyPad");
@@ -882,7 +889,7 @@ function initTapLatencySettings() {
   });
   document.getElementById("tapLatencyPad")?.addEventListener("pointerdown", (e) => {
     e.preventDefault();
-    handleTapLatencyPadInput();
+    handleTapLatencyPadInput(e);
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelTapLatencyCalibration("");
@@ -930,7 +937,7 @@ function renderRhythmTapPad() {
     lastPointerDownWallMs = Date.now();
     if (session.phase === "listen") {
       e.preventDefault();
-      handleRhythmTapInput(null, extractEventInputPoint(e));
+      handleRhythmTapInput(null, extractEventInputPoint(e), e);
     } else if (session.phase === "counting" || session.phase === "demo") {
       e.preventDefault();
       const subEl = document.getElementById("rhythmPadSub");
@@ -943,7 +950,7 @@ function renderRhythmTapPad() {
     const session = state.rhythmTapSession;
     if (session && !session.ended) {
       if (session.phase === "listen") {
-        handleRhythmTapInput(null, extractEventInputPoint(e));
+        handleRhythmTapInput(null, extractEventInputPoint(e), e);
       } else {
         const subEl = document.getElementById("rhythmPadSub");
         if (subEl) subEl.textContent = tr("Noch einen Moment – erst zu Ende hören!", "Hold on — listen to the whole demo first!");
@@ -1041,7 +1048,7 @@ async function playRhythmTapDemoOnly(options = {}) {
   }, 50 + Math.round(2 * barMs + 140));
 }
 
-function handleRhythmTapInput(overrideRelMs = null, inputPoint = null) {
+function handleRhythmTapInput(overrideRelMs = null, inputPoint = null, inputEvent = null) {
   const session = state.rhythmTapSession;
   const ex = state.currentExercise;
   if (!session || session.ended || session.phase !== "listen" || !ex || ex.type !== "rhythm-tap") {
@@ -1063,9 +1070,12 @@ function handleRhythmTapInput(overrideRelMs = null, inputPoint = null) {
     } else {
       relMs = Date.now() - session.playerBarWallStartMs - getRhythmTapLatencyMs();
     }
+    relMs -= getInputLagMs(inputEvent);
   }
 
   const roundedMs = Math.round(relMs);
+  const previousMs = session.tapsMs[session.tapsMs.length - 1];
+  if (previousMs !== undefined && Math.abs(roundedMs - previousMs) < TAP_BOUNCE_MS) return null;
   session.tapsMs.push(roundedMs);
 
   // Nur optisch bestätigen, damit die Audio-Ausgabelatenz den Takt nicht verfälscht.
@@ -1081,7 +1091,9 @@ function handleRhythmTapInput(overrideRelMs = null, inputPoint = null) {
   }
   if (subEl) {
     const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-    if (lang === "uk") {
+    if (!ex.blind) {
+      subEl.textContent = tf("{n} von {total} Taps", "{n} of {total} taps", { n: session.tapsMs.length, total: session.expectedEvents.length });
+    } else if (lang === "uk") {
       const n = session.tapsMs.length;
       const mod100 = n % 100;
       const mod10 = n % 10;
@@ -1133,7 +1145,7 @@ function finishRhythmTapRound() {
   session.lockUntil = Date.now() + session.beatMs;
   state.isPlaying = false;
 
-  const res = evaluateRhythmTaps(session.expectedEvents, session.tapsMs, ex.toleranceMs);
+  const res = evaluateRhythmTaps(session.expectedEvents, session.tapsMs, ex.toleranceMs, { barMs: session.barMs });
   ex.tapEvaluated = true;
   ex.lastEvaluation = res;
   state.exerciseSolved = true;
@@ -1227,12 +1239,12 @@ function finishRhythmTapRound() {
       updateStageMascot("thinking");
       document.getElementById("stageSubtext").textContent = tr("NOCHMAL VERSUCHEN", "TRY AGAIN");
       document.getElementById("stageMainText").textContent = tf("{hit}/{tot} Treffer", "{hit}/{tot} hits", { hit: hitCount, tot: totalExpected });
+      const misses = [
+        res.missedCount ? tf("Verfehlt: {n}", "Missed: {n}", { n: res.missedCount }) : "",
+        res.extraCount ? tf("Zu viel: {n}", "Extra: {n}", { n: res.extraCount }) : ""
+      ].filter(Boolean).join(" • ");
       document.getElementById("stageFunctionText").textContent =
-        tf("Verfehlt: {missed} • Extraschläge: {extra} (Toleranz ±{tol} ms)", "Missed: {missed} • Extra taps: {extra} (tolerance ±{tol} ms)", {
-          missed: res.missedCount,
-          extra: res.extraCount,
-          tol: ex.toleranceMs
-        });
+        `${tr("Alle Schläge müssen sitzen.", "Every beat has to be in place.")} ${misses}`;
     }
     announceStageFeedback();
   }
@@ -2687,7 +2699,9 @@ async function playRhythmTapSequence(ctx) {
       document.getElementById("stageSubtext").textContent = tf("VORSPIEL • SCHLAG {n}/{tot}", "DEMO • BEAT {n}/{tot}", { n: b + 1, tot: beatsPerBar });
       document.getElementById("stageMainText").textContent = ex.tapSlots[b].cell.short;
       document.getElementById("stageFunctionText").textContent = tr("Höre zu und bereite deinen Einsatz vor…", "Listen closely and get ready to tap…");
-      if (padTitle) padTitle.textContent = tf("Demo: Schlag {n}", "Demo: Beat {n}", { n: b + 1 });
+      if (padTitle) padTitle.textContent = b === beatsPerBar - 1
+        ? tr("Gleich bist du dran.", "You’re up next.")
+        : tf("Demo: Schlag {n}", "Demo: Beat {n}", { n: b + 1 });
       if (padSub) padSub.textContent = tr("Danach sofort nachklopfen!", "Tap right back after this!");
     }, 50 + Math.round(barMs + b * beatMs));
   }

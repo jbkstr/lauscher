@@ -4172,16 +4172,6 @@ registerColocatedPhrases({
     tr: "Vuruşları hisset – birazdan cowbell vurgusu gelecek",
     ar: "اشعر بالنبضات – سيأتي نبر الجرس الإيقاعي حالًا"
   },
-  "Starte unten die Runde und klopfe danach im Takt mit!": {
-    fr: "Lancez l’écoute ci-dessous puis frappez en rythme !",
-    es: "¡Inicia la escucha abajo y toca a ritmo!",
-    it: "Avvia il turno qui sotto e poi batti a tempo!",
-    pl: "Uruchom rundę poniżej i powtórz rytm w takcie!",
-    uk: "Запусти раунд внизу й відстукай у такт!",
-    ur: "نیچے چلائیں دبائیں اور تال کے ساتھ ٹیپ کریں!",
-    tr: "Aşağıdan turu başlat ve ardından ölçüyle birlikte vur!",
-    ar: "ابدأ الجولة بالأسفل ثم انقر الإيقاع مع النبض!"
-  },
   "Stille!": {
     fr: "Silence !",
     es: "¡Silencio!",
@@ -4531,16 +4521,6 @@ registerColocatedPhrases({
     ur: "لوپ ؟",
     tr: "Sarkaç ?",
     ar: "تأرجح ؟"
-  },
-  "Verfehlt: {missed} • Extraschläge: {extra} (Toleranz ±{tol} ms)": {
-    fr: "Manqués : {missed} • En trop : {extra} (tolérance ±{tol} ms)",
-    es: "Fallados: {missed} • De más: {extra} (tolerancia ±{tol} ms)",
-    it: "Mancati: {missed} • Extra: {extra} (tolleranza ±{tol} ms)",
-    pl: "Pominięte: {missed} • Dodatkowe: {extra} (tolerancja ±{tol} ms)",
-    uk: "Пропущено: {missed} • Зайвих ударів: {extra} (допуск ±{tol} мс)",
-    ur: "چوک: {missed} • اضافی ضربیں: {extra} (گنجائش ±{tol} ms)",
-    tr: "Kaçırılan: {missed} • Fazla vuruş: {extra} (Tolerans ±{tol} ms)",
-    ar: "فائتة: {missed} • نقرات زائدة: {extra} (هامش التسامح ±{tol} ms)"
   },
   "Vergleich (Klick)": {
     fr: "Comparer (Clic)",
@@ -20294,5 +20274,45 @@ registerColocatedPhrases({
     ur: "ہر جواب کے بعد قطار آگے بڑھتی ہے۔",
     tr: "Her cevaptan sonra sıra ilerler.",
     ar: "بعد كل إجابة يتقدّم الصف."
+  },
+  "Klopfe den Rhythmus. Alle Schläge müssen sitzen.": {
+    fr: "Frappe le rythme. Tous les coups doivent être en place.",
+    es: "Toca el ritmo. Todos los golpes deben estar en su sitio.",
+    it: "Batti il ritmo. Tutti i colpi devono essere a tempo.",
+    pl: "Wystukaj rytm. Każde uderzenie musi trafić.",
+    uk: "Відстукай ритм. Кожен удар має бути точним.",
+    ur: "ردھم تھپتھپاؤ۔ ہر ضرب درست ہونی چاہیے۔",
+    tr: "Ritmi vur. Her vuruş yerine oturmalı.",
+    ar: "انقر الإيقاع. يجب أن تصيب كل النقرات."
+  },
+  "Verfehlt: {n}": {
+    fr: "Manqués : {n}",
+    es: "Fallados: {n}",
+    it: "Mancati: {n}",
+    pl: "Pominięte: {n}",
+    uk: "Пропущено: {n}",
+    ur: "چھوٹے: {n}",
+    tr: "Kaçırılan: {n}",
+    ar: "الفائتة: {n}"
+  },
+  "Zu viel: {n}": {
+    fr: "En trop : {n}",
+    es: "De más: {n}",
+    it: "In più: {n}",
+    pl: "Dodatkowe: {n}",
+    uk: "Зайві: {n}",
+    ur: "زائد: {n}",
+    tr: "Fazladan: {n}",
+    ar: "الزائدة: {n}"
+  },
+  "Alle Schläge müssen sitzen.": {
+    fr: "Tous les coups doivent être en place.",
+    es: "Todos los golpes deben estar en su sitio.",
+    it: "Tutti i colpi devono essere a tempo.",
+    pl: "Każde uderzenie musi trafić.",
+    uk: "Кожен удар має бути точним.",
+    ur: "ہر ضرب درست ہونی چاہیے۔",
+    tr: "Her vuruş yerine oturmalı.",
+    ar: "يجب أن تصيب كل النقرات."
   }
 });
