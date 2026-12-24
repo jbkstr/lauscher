@@ -109,7 +109,7 @@ function applyFullExerciseConfigToState(cfg) {
   if (CHORD_ROOT_MODES.includes(mode)) {
     state.settings.chordRoot = clean.chordRoot || "0";
   }
-  if (TAB_INSTRUMENT_MODES.includes(mode)) state.settings.tabInstrument = clean.tabInstrument || "guitar";
+  if (hasTabInstrumentChoice(mode, clean.level)) state.settings.tabInstrument = clean.tabInstrument || "guitar";
 
   const hasCustomBpm = Boolean(clean.bpm && clean.bpm >= 55 && doesExerciseModeSupportBpm(mode));
   if (hasCustomBpm) {
@@ -1163,7 +1163,7 @@ function initPracticeMixControls() {
     const level = document.getElementById("mixLevelSelect")?.value || 1;
     const bpm = parseInt(document.getElementById("mixBpmSelect")?.value || "0", 10);
     const added = addStepToMixEditor({
-      tabInstrument: getTabInstrument(), // zählt nur bei „Tabs lesen“ und „Tab nach Gehör“
+      tabInstrument: getTabInstrument(), // zählt nur, wo es Gitarre und Bass gibt
       mode,
       level,
       melodyRange: mode === "melody" ? level : "do-fa",

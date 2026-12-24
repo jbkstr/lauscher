@@ -481,6 +481,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "tab-place": Object.freeze({
+    label: "Tabulatur • Griffe setzen", category: "notation", kind: "mix",
+    levelSettingKey: "tabPlaceLevel", practiceNodeLevelKey: "tabPlaceLevel",
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   // Unterübungen „… treffen“ (Mikrofon, js/sing-match.js – nicht in MIX_MODE_CATALOG)
   "sing-interval": Object.freeze({
     label: "Intervalle treffen", category: "interval", kind: "sing",
@@ -571,7 +577,12 @@ const TAB_MODES = Object.freeze(
 );
 
 /** Tab-Übungen, die es für Gitarre und Bass gibt */
-const TAB_INSTRUMENT_MODES = Object.freeze(["tab-read", "tab-ear"]);
+const TAB_INSTRUMENT_MODES = Object.freeze(["tab-read", "tab-ear", "tab-place"]);
+
+/** Gibt es diese Stufe für den Bass? Die Akkordstufen von „Griffe setzen“ gehören zur Gitarre. */
+function hasTabInstrumentChoice(mode, level) {
+  return TAB_INSTRUMENT_MODES.includes(mode) && !(mode === "tab-place" && Number(level) > 2);
+}
 
 function isTabMode(mode) {
   return TAB_MODES.includes(mode);
@@ -580,7 +591,7 @@ function isTabMode(mode) {
 /** Leseübungen beginnen ohne Klang, der Ton kommt auf Wunsch oder nach der Antwort. level zählt nur bei „Spielzeichen“ */
 function startsExerciseSilently(mode, level = getExerciseModeCurrentLevel(mode)) {
   if (mode === "tab-symbols" && Number(level) === 3) return false; // „Nach Gehör“
-  return isNotationMode(mode) || ["tab-read", "tab-symbols", "tab-chords"].includes(mode);
+  return isNotationMode(mode) || ["tab-read", "tab-symbols", "tab-chords", "tab-place"].includes(mode);
 }
 
 function getExerciseModeSpec(mode) {
@@ -2278,8 +2289,9 @@ function sanitizeDroneMix(raw) {
 // 18 = Titel „Klang-Meister“ gibt es für sichere Stufen statt für 1.000 Aufgaben (achievements.keptTitles).
 // 19 = Schalter „Als Tab“ im Griffbrett (fretboardTab).
 // 20 = eigene Stufe für „Tabs lesen“, 21 = eigene Stufe für „Tab nach Gehör“,
-// 22 = eigene Stufe für „Spielzeichen“, 23 = eigene Stufe für „Akkorde im Tab“.
-const PROFILE_SCHEMA_VERSION = 24;
+// 22 = eigene Stufe für „Spielzeichen“, 23 = eigene Stufe für „Akkorde im Tab“,
+// 24 = Gitarre oder Bass in Tab-Übungen (tabInstrument), 25 = eigene Stufe für „Griffe setzen“.
+const PROFILE_SCHEMA_VERSION = 25;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2477,6 +2489,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { tabInstrument: "", ...out.practice };
     }
     version = 24;
+  }
+  if (version < 25) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabPlaceLevel: 1, ...out.practice };
+    }
+    version = 25;
   }
   out.schemaVersion = version;
   return out;
@@ -2917,7 +2935,7 @@ function sanitizeExerciseConfig(raw, options = {}) {
     out.midiIntervalDirection = raw.midiIntervalDirection;
   }
   // Gitarre ist der Standard und steht nicht dabei. So bleiben ältere Einträge und Links gültig.
-  if (TAB_INSTRUMENT_MODES.includes(mode) && raw.tabInstrument === "bass") out.tabInstrument = "bass";
+  if (hasTabInstrumentChoice(mode, out.level) && raw.tabInstrument === "bass") out.tabInstrument = "bass";
 
   return out;
 }

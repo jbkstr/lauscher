@@ -256,20 +256,24 @@ function getTabChordSpokenName(key) {
   return `${getTabChordSymbol(key)}, ${getTabChordQualityName(key)}`;
 }
 
-/** Klingende Töne des Griffs vom Grundton aus, buchstabengenau: B in C7 ist die Septime, nicht Ais */
-function getTabChordToneNames(key, frets) {
-  const { root, quality } = parseTabChord(key);
-  const def = getFretboardQualityDef(quality);
-  const degrees = def.intervals.map(interval => ({ 0: 1, 3: 3, 4: 3, 7: 5, 10: 7 })[interval]);
-  const pcs = getTabChordGripPcs(frets);
+/** Akkordton buchstabengenau: B in C7 ist die Septime, nicht Ais */
+function spellTabChordTone(key, interval) {
+  const { root } = parseTabChord(key);
   const rootKey = root === 10 ? "Bb" : ["C", "", "D", "", "E", "F", "", "G", "", "A", "", "B"][root];
-  return isolateTabChordText(def.intervals
-    .map((interval, i) => (pcs.includes((root + interval) % 12) ? spellChordToneName(60 + root + interval, 60 + root, rootKey, degrees[i], false) : ""))
-    .filter(Boolean).map(name => name.replace(/^([A-G])b$/, "$1♭").replace(/^([A-G])#$/, "$1♯")).join(" – "));
+  const degree = { 0: 1, 3: 3, 4: 3, 7: 5, 10: 7 }[interval];
+  return spellChordToneName(60 + root + interval, 60 + root, rootKey, degree, false).replace(/^([A-G])b$/, "$1♭").replace(/^([A-G])#$/, "$1♯");
 }
 
-function getTabChordSolvedText(ex) {
-  return `${getTabChordQualityName(ex.targetItem.key)}: ${getTabChordToneNames(ex.targetItem.key, ex.frets)}`;
+/** Klingende Töne des Griffs vom Grundton aus */
+function getTabChordToneNames(key, frets) {
+  const { root, quality } = parseTabChord(key);
+  const pcs = getTabChordGripPcs(frets);
+  return isolateTabChordText(getFretboardQualityDef(quality).intervals
+    .filter(interval => pcs.includes((root + interval) % 12)).map(interval => spellTabChordTone(key, interval)).join(" – "));
+}
+
+function getTabChordSolvedText({ targetItem: { key }, frets }) {
+  return `${getTabChordQualityName(key)}: ${getTabChordToneNames(key, frets)}`;
 }
 
 function getTabChordsHint(level) {
@@ -448,26 +452,27 @@ function playTabChordsBeats(beats, { follow = false } = {}) {
 
 /** Hauptknopf „Akkord anhören“: der Tab, wie er dasteht. Nach der Lösung bleibt die Aufgabe dann stehen. */
 function playTabChordsExercise({ ex }) {
-  if (ex.isSolved) holdTabChords(ex);
+  if (ex.isSolved) holdTabExercise(ex);
   playTabChordsBeats(getTabChordsBeats(ex), { follow: true });
 }
 
 /** „Deine Wahl“ und „Gesucht“ */
 function playTabChordsButton(ex, isSecond) {
   if (!ex.lastWrongKey) return;
-  if (ex.isSolved) holdTabChords(ex);
+  if (ex.isSolved) holdTabExercise(ex);
   playTabChordsBeats(getTabChordComparisonBeats(ex, isSecond ? ex.targetItem.key : ex.lastWrongKey), { follow: isSecond });
 }
 
 // ---------- Antwort ----------
+// Anhalten, Weitergehen und Planen nutzt auch js/tab-place.js
 
-function holdTabChords(ex) {
+function holdTabExercise(ex) {
   clearTimeout(ex.advanceTimer);
   ex.advanceTimer = null;
   document.getElementById("skipBtn")?.classList.add("is-next-ready");
 }
 
-function advanceTabChords(ex) {
+function advanceTabExercise(ex) {
   clearTimeout(ex.advanceTimer);
   ex.advanceTimer = null;
   if (state.currentExercise !== ex || state.currentView !== "exercise") return;
@@ -478,12 +483,12 @@ function advanceTabChords(ex) {
   if (!startsExerciseSilently(state.settings.mode)) playSequence();
 }
 
-function scheduleTabChordsAdvance(ex, delayMs) {
+function scheduleTabExerciseAdvance(ex, delayMs) {
   if (!state.settings.autoNextAfterCorrect) {
-    holdTabChords(ex);
+    holdTabExercise(ex);
     return;
   }
-  const advance = () => advanceTabChords(ex);
+  const advance = () => advanceTabExercise(ex);
   ex.advanceTimer = setTimeout(advance, holdForStageMoment(delayMs, advance));
 }
 
@@ -504,7 +509,7 @@ function solveTabChords(ex, stage) {
 function evaluateTabChordsAnswer(ex, key, btn, options = {}) {
   if (isExerciseTutorialRunning()) return;
   if (ex.isSolved) {
-    if (Date.now() - ex.solvedAt > TAB_CHORDS_TAP_GUARD_MS && !skipSuccessEcho()) advanceTabChords(ex);
+    if (Date.now() - ex.solvedAt > TAB_CHORDS_TAP_GUARD_MS && !skipSuccessEcho()) advanceTabExercise(ex);
     return;
   }
   if (ex.wrongKeys.includes(key) || !ex.choices.includes(key)) return;
@@ -530,8 +535,8 @@ function evaluateTabChordsAnswer(ex, key, btn, options = {}) {
   onExerciseSolvedForScaffold(ex, true);
   // Wird die Stufe gerade sicher, klingt deren Musik statt des Griffs
   const music = prepareSuccessEcho(ex, streak.count);
-  const waitMs = music ? playSuccessEcho(ex, music, () => advanceTabChords(ex)) : replayTabChordsSolution(ex);
-  scheduleTabChordsAdvance(ex, Math.max(TAB_CHORDS_NEXT_SILENT_MS, waitMs));
+  const waitMs = music ? playSuccessEcho(ex, music, () => advanceTabExercise(ex)) : replayTabChordsSolution(ex);
+  scheduleTabExerciseAdvance(ex, Math.max(TAB_CHORDS_NEXT_SILENT_MS, waitMs));
 }
 
 /** „Weiter“: Eine offene Aufgabe wird erst aufgelöst, der zweite Tipp geht sofort weiter. */
@@ -539,7 +544,7 @@ function skipTabChords() {
   const ex = state.currentExercise;
   if (!ex || ex.type !== TAB_CHORDS) return;
   if (ex.isSolved) {
-    advanceTabChords(ex);
+    advanceTabExercise(ex);
     return;
   }
   stopPlayback({ preserveStage: true });
@@ -551,7 +556,7 @@ function skipTabChords() {
     texts: () => [tr("ÜBERSPRUNGEN • DAS WAR:", "SKIPPED • THAT WAS:"), ex.targetItem.short, getTabChordSolvedText(ex)]
   });
   announceStageFeedback();
-  scheduleTabChordsAdvance(ex, Math.max(TAB_CHORDS_SKIPPED_MS, replayTabChordsSolution(ex)));
+  scheduleTabExerciseAdvance(ex, Math.max(TAB_CHORDS_SKIPPED_MS, replayTabChordsSolution(ex)));
 }
 
 // ---------- Einführung ----------

@@ -231,6 +231,10 @@
     w.handleAnswer(key, tile || null);
   }
 
+  function pressTabCell(w, { s, f }) {
+    w.document.querySelector(`#degreeButtonsGrid [data-tab-cell="${s}-${f}"]`).click();
+  }
+
   const answerWith = (answer, w) => {
     answeredLikeUser = true;
     return answer(w);
@@ -368,6 +372,14 @@
       w.handleSoundstageZoneAnswer(ex.choices.find((k) => k !== ex.targetItem.key), null);
       return true;
     }
+    if (ex.type === "tab-place") {
+      // Töne: jede Saite einmal daneben. Akkorde: ganz verschobener Griff, damit viele Felder markiert sind
+      const miss = [...w.document.querySelectorAll("#degreeButtonsGrid [data-tab-cell]")].map((cell) => w.parseTabInputKey(cell.dataset.tabCell))
+        .filter(({ s, f }) => (ex.isChord ? ex.grip[s] >= 0 && f === (ex.grip[s] === ex.from ? ex.from + 1 : ex.from) : !ex.spots.some((spot) => spot.s === s && spot.f === f) && f === ex.from + 1));
+      miss.forEach((place) => pressTabCell(w, place));
+      if (ex.isChord) w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
+      return true;
+    }
     if (!Array.isArray(ex.choices)) return false;
     if (ex.isNotationEntry) {
       w.changeNotationEntry(ex, ex.isMelodyEntry ? -4 : ex.targetItem.tones[0].staffStep, 0);
@@ -420,6 +432,12 @@
       w.handleSoundstageZoneAnswer(ex.targetItem.key, null);
       return true;
     }
+    if (ex.type === "tab-place") {
+      const places = ex.isChord ? ex.grip.map((f, s) => ({ s, f })).filter(({ f }) => f >= 0) : ex.spots.slice(0, ex.level === 1 ? 1 : undefined);
+      places.forEach((place) => pressTabCell(w, place));
+      if (ex.isChord) w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
+      return true;
+    }
     if (!ex.targetItem || !Array.isArray(ex.choices) || ex.isNotationEntry || ex.isTwoVoiceDictation || ex.isCadenceDictation) return false;
     if (ex.isTabKeyboard || (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading)) {
       const pcs = ex.targetItem.isChord && Array.isArray(ex.targetItem.pcs) ? ex.targetItem.pcs : [ex.targetItem.pc];
@@ -458,10 +476,11 @@
           if (opts.profilePatch && typeof opts.profilePatch === "object") Object.assign(w.__lauscherSmokeBridge.state.profile, opts.profilePatch);
           const reg = w.__lauscherSmokeBridge.registry;
           const modes = (opts.modes || Object.keys(reg)).filter((m) => reg[m] && (!opts.kinds || opts.kinds.includes(reg[m].kind)));
-          // „Tabs lesen“ und „Tab nach Gehör“ laufen zweimal, für Gitarre und Bass
+          // Tab-Übungen mit Instrumentwahl laufen zweimal, „Griffe setzen“ für Bass nur in den Stufen, die es dort gibt
           report.plan = modes.flatMap((m) => {
             const levels = pickLevels(reg[m].levels, opts.levels);
-            return m === "tab-read" || m === "tab-ear" ? [{ mode: m, levels }, { mode: m, levels, instrument: "bass" }] : [{ mode: m, levels }];
+            const bassLevels = levels.filter((level) => w.hasTabInstrumentChoice?.(m, level));
+            return bassLevels.length ? [{ mode: m, levels }, { mode: m, levels: bassLevels, instrument: "bass" }] : [{ mode: m, levels }];
           });
           report.total = opts.viewports.length * opts.langs.length *
             report.plan.reduce((n, p) => n + p.levels.length, 0);

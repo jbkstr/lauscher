@@ -1063,7 +1063,7 @@ function launchLearningPathStep(pathId, stepKey) {
   if (state.practiceMix?.active && typeof endPracticeMix === "function") endPracticeMix({ reason: "replaced" });
 
   const cfg = getLearningPathStepConfig(step);
-  if (TAB_INSTRUMENT_MODES.includes(step.mode)) cfg.tabInstrument = getTabInstrument(); // Schritte gelten für beide Instrumente
+  if (hasTabInstrumentChoice(step.mode, step.level)) cfg.tabInstrument = getTabInstrument(); // Schritte gelten für beide Instrumente
   const { applied, hasCustomBpm } = applyFullExerciseConfigToState(cfg);
   if (!applied) return false;
   if (typeof markSessionActivity === "function") markSessionActivity();

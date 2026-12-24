@@ -22864,5 +22864,795 @@ registerColocatedPhrases({
     ur: "نیچے {web} والے کارڈ پر ٹیپ کریں۔",
     tr: "Aşağıda {web} yazan karta dokun.",
     ar: "انقر بالأسفل على البطاقة {web}."
+  },
+  "Die Stufen 3 bis 5 gibt es nur für Gitarre.": {
+    fr: "Les niveaux 3 à 5 n’existent que pour la guitare.",
+    es: "Los niveles 3 a 5 son solo para guitarra.",
+    it: "I livelli da 3 a 5 ci sono solo per la chitarra.",
+    pl: "Poziomy 3–5 są tylko dla gitary.",
+    uk: "Рівні 3–5 є лише для гітари.",
+    ur: "لیول 3 سے 5 صرف گٹار کے لیے ہیں۔",
+    tr: "3–5. seviyeler yalnızca gitar içindir.",
+    ar: "المستويات من 3 إلى 5 للجيتار فقط."
+  },
+  "Setzen": {
+    fr: "Placer",
+    es: "Colocar",
+    it: "Posiziona",
+    pl: "Ustaw",
+    uk: "Лади",
+    ur: "رکھیں",
+    tr: "Yerleştir",
+    ar: "ضع"
+  },
+  "Griffe setzen": {
+    fr: "Placer les doigts",
+    es: "Colocar los dedos",
+    it: "Posizionare le dita",
+    pl: "Ustawianie palców",
+    uk: "Пошук ладів",
+    ur: "انگلیاں رکھنا",
+    tr: "Parmak yerleştirme",
+    ar: "وضع الأصابع"
+  },
+  "Setze Töne und Akkorde selbst auf dem Griffbrett.": {
+    fr: "Place toi-même des notes et des accords sur le manche.",
+    es: "Coloca tú las notas y los acordes en el mástil.",
+    it: "Metti tu note e accordi sulla tastiera.",
+    pl: "Samodzielnie ustawiaj dźwięki i akordy na gryfie.",
+    uk: "Став ноти й акорди на грифі самостійно.",
+    ur: "فریٹ بورڈ پر سُر اور کارڈز خود رکھیں۔",
+    tr: "Notaları ve akorları klavyeye kendin yerleştir.",
+    ar: "ضع النغمات والتآلفات بنفسك على رقبة الجيتار."
+  },
+  "Lies Zahlen und Akkorde, finde Tabs nach Gehör, lerne die Spielzeichen und setze Griffe selbst.": {
+    fr: "Lis des chiffres et des accords, trouve des tablatures à l’oreille, apprends les signes de jeu et place les doigts toi-même.",
+    es: "Lee números y acordes, encuentra tablaturas de oído, aprende los signos de ejecución y coloca tú los dedos.",
+    it: "Leggi numeri e accordi, trova le tablature a orecchio, impara i segni di esecuzione e posiziona tu le dita.",
+    pl: "Czytaj liczby i akordy, znajduj tabulatury ze słuchu, poznaj znaki wykonawcze i samodzielnie ustawiaj palce.",
+    uk: "Читай цифри й акорди, знаходь табулатури на слух, вивчай знаки виконання й самостійно став пальці на лади.",
+    ur: "اعداد اور کارڈز پڑھیں، سُن کر ٹیب ڈھونڈیں، بجانے کی علامتیں سیکھیں اور انگلیاں خود رکھیں۔",
+    tr: "Sayıları ve akorları oku, tabları kulaktan bul, çalış işaretlerini öğren ve parmakları kendin yerleştir.",
+    ar: "اقرأ الأرقام والتآلفات، واعثر على التابلاتشر بالسمع، وتعلّم علامات العزف، وضع أصابعك بنفسك."
+  },
+  "Saite {n} ({name}), Bund 0, leer": {
+    fr: "Corde {n} ({name}), case 0, à vide",
+    es: "Cuerda {n} ({name}), traste 0, al aire",
+    it: "Corda {n} ({name}), tasto 0, a vuoto",
+    pl: "Struna {n} ({name}), próg 0, pusta",
+    uk: "Струна {n} ({name}), лад 0, відкрита",
+    ur: "تار {n} ({name})، فریٹ 0، کھلا",
+    tr: "{n}. tel ({name}), 0. perde, boş",
+    ar: "الوتر {n} ({name})، الحاجز 0، مفتوح"
+  },
+  "Saite {n} ({name}), {f}. Bund": {
+    fr: "Corde {n} ({name}), case {f}",
+    es: "Cuerda {n} ({name}), traste {f}",
+    it: "Corda {n} ({name}), tasto {f}",
+    pl: "Struna {n} ({name}), próg {f}",
+    uk: "Струна {n} ({name}), лад {f}",
+    ur: "تار {n} ({name})، فریٹ {f}",
+    tr: "{n}. tel ({name}), {f}. perde",
+    ar: "الوتر {n} ({name})، الحاجز {f}"
+  },
+  "{label}, passt auch": {
+    fr: "{label}, convient aussi",
+    es: "{label}, también vale",
+    it: "{label}, va bene anche questo",
+    pl: "{label}, też pasuje",
+    uk: "{label}, теж підходить",
+    ur: "{label}، یہ بھی درست ہے",
+    tr: "{label}, bu da uyar",
+    ar: "{label}، مناسب أيضًا"
+  },
+  "Ein Ton": {
+    fr: "Une note",
+    es: "Una nota",
+    it: "Una nota",
+    pl: "Jeden dźwięk",
+    uk: "Одна нота",
+    ur: "ایک سُر",
+    tr: "Tek ses",
+    ar: "نغمة واحدة"
+  },
+  "Alle Stellen": {
+    fr: "Tous les endroits",
+    es: "Todos los sitios",
+    it: "Tutti i punti",
+    pl: "Wszystkie miejsca",
+    uk: "Усі місця",
+    ur: "تمام جگہیں",
+    tr: "Tüm yerler",
+    ar: "كل المواضع"
+  },
+  "Stammtöne bis zum 4. Bund, eine Stelle genügt": {
+    fr: "Notes naturelles jusqu’à la case 4, un seul endroit suffit",
+    es: "Notas naturales hasta el traste 4, basta con un sitio",
+    it: "Note naturali fino al 4º tasto, basta un punto",
+    pl: "Dźwięki naturalne do 4. progu, wystarczy jedno miejsce",
+    uk: "Натуральні ноти до 4-го ладу, досить одного місця",
+    ur: "چوتھے فریٹ تک خالص سُر، ایک جگہ کافی ہے",
+    tr: "4. perdeye kadar doğal notalar, tek yer yeter",
+    ar: "نغمات طبيعية حتى الحاجز 4، ويكفي موضع واحد"
+  },
+  "Alle zwölf Töne, bis zum 12. Bund": {
+    fr: "Les douze notes, jusqu’à la case 12",
+    es: "Las doce notas, hasta el traste 12",
+    it: "Tutte e dodici le note, fino al 12º tasto",
+    pl: "Wszystkie dwanaście dźwięków, do 12. progu",
+    uk: "Усі дванадцять нот, до 12-го ладу",
+    ur: "تمام بارہ سُر، بارہویں فریٹ تک",
+    tr: "On iki notanın hepsi, 12. perdeye kadar",
+    ar: "النغمات الاثنتا عشرة كلها، حتى الحاجز 12"
+  },
+  "Acht Akkorde, jeder spielbare Griff zählt": {
+    fr: "Huit accords, tout doigté jouable compte",
+    es: "Ocho acordes, vale cualquier posición que se pueda tocar",
+    it: "Otto accordi, vale ogni posizione suonabile",
+    pl: "Osiem akordów, liczy się każdy chwyt, który da się zagrać",
+    uk: "Вісім акордів, підходить кожна позиція, яку можна зіграти",
+    ur: "آٹھ کارڈز، ہر وہ گرفت درست ہے جو بجائی جا سکے",
+    tr: "Sekiz akor, çalınabilen her basış geçerli",
+    ar: "ثمانية تآلفات، وتُحتسب كل مسكة يمكن عزفها"
+  },
+  "Verschiebbare Formen bis zum 9. Bund": {
+    fr: "Formes déplaçables jusqu’à la case 9",
+    es: "Formas móviles hasta el traste 9",
+    it: "Forme mobili fino al 9º tasto",
+    pl: "Przesuwne układy do 9. progu",
+    uk: "Рухомі форми до 9-го ладу",
+    ur: "نویں فریٹ تک سرکنے والی شکلیں",
+    tr: "9. perdeye kadar kaydırılabilen şekiller",
+    ar: "أشكال قابلة للنقل حتى الحاجز 9"
+  },
+  "Leersaite bis Bund 4": {
+    fr: "De la corde à vide à la case 4",
+    es: "De la cuerda al aire al traste 4",
+    it: "Dalla corda a vuoto al 4º tasto",
+    pl: "Od pustej struny do 4. progu",
+    uk: "Від відкритої струни до 4-го ладу",
+    ur: "کھلے تار سے چوتھے فریٹ تک",
+    tr: "Boş telden 4. perdeye",
+    ar: "من الوتر المفتوح حتى الحاجز 4"
+  },
+  "Bund {from}–{to}": {
+    fr: "Cases {from}–{to}",
+    es: "Trastes {from}–{to}",
+    it: "Tasti {from}–{to}",
+    pl: "Progi {from}–{to}",
+    uk: "Лади {from}–{to}",
+    ur: "فریٹ {from}–{to}",
+    tr: "Perde {from}–{to}",
+    ar: "الحواجز {from}–{to}"
+  },
+  "Setze den Akkord {chord}": {
+    fr: "Place l’accord {chord}",
+    es: "Coloca el acorde {chord}",
+    it: "Posiziona l’accordo {chord}",
+    pl: "Ustaw akord {chord}",
+    uk: "Постав акорд {chord}",
+    ur: "کارڈ {chord} بنائیں",
+    tr: "{chord} akorunu yerleştir",
+    ar: "ضع التآلف {chord}"
+  },
+  "Setze alle {note}": {
+    fr: "Trouve tous les {note}",
+    es: "Busca todos los {note}",
+    it: "Trova ogni {note}",
+    pl: "Znajdź wszystkie {note}",
+    uk: "Знайди всі {note}",
+    ur: "ہر {note} ڈھونڈیں",
+    tr: "Tüm {note} seslerini bul",
+    ar: "اعثر على كل {note}"
+  },
+  "Setze ein {note}": {
+    fr: "Trouve un {note}",
+    es: "Busca un {note}",
+    it: "Trova un {note}",
+    pl: "Znajdź {note}",
+    uk: "Знайди {note}",
+    ur: "ایک {note} ڈھونڈیں",
+    tr: "Bir {note} bul",
+    ar: "اعثر على {note}"
+  },
+  "Gefunden: {n} von {total}": {
+    fr: "Trouvés : {n} sur {total}",
+    es: "Encontrados: {n} de {total}",
+    it: "Trovati: {n} di {total}",
+    pl: "Znalezione: {n} z {total}",
+    uk: "Знайдено: {n} із {total}",
+    ur: "مل گئے: {n} از {total}",
+    tr: "Bulunan: {n} / {total}",
+    ar: "ما وجدته: {n} من {total}"
+  },
+  "Der tiefste Ton ist der Grundton.": {
+    fr: "La note la plus grave est la fondamentale.",
+    es: "La nota más grave es la fundamental.",
+    it: "La nota più grave è la fondamentale.",
+    pl: "Najniższy dźwięk to dźwięk podstawowy.",
+    uk: "Найнижчий звук є основним тоном.",
+    ur: "سب سے نیچا سُر کارڈ کی جڑ ہے۔",
+    tr: "En pes ses kök sestir.",
+    ar: "أخفض نغمة هي النغمة الأساسية."
+  },
+  "Derselbe Ton liegt auf mehreren Saiten.": {
+    fr: "La même note se trouve sur plusieurs cordes.",
+    es: "La misma nota está en varias cuerdas.",
+    it: "La stessa nota si trova su più corde.",
+    pl: "Ten sam dźwięk jest na kilku strunach.",
+    uk: "Та сама нота є на кількох струнах.",
+    ur: "ایک ہی سُر کئی تاروں پر ہوتا ہے۔",
+    tr: "Aynı ses birkaç telde bulunur.",
+    ar: "النغمة نفسها موجودة على عدة أوتار."
+  },
+  "Jede passende Stelle zählt.": {
+    fr: "Chaque endroit correct compte.",
+    es: "Vale cualquier sitio correcto.",
+    it: "Vale ogni punto giusto.",
+    pl: "Liczy się każde pasujące miejsce.",
+    uk: "Підходить кожне правильне місце.",
+    ur: "ہر درست جگہ مانی جاتی ہے۔",
+    tr: "Uyan her yer geçerlidir.",
+    ar: "يُحتسب كل موضع صحيح."
+  },
+  "{note} gehört nicht zu {chord}": {
+    fr: "{note} ne fait pas partie de {chord}",
+    es: "{note} no pertenece a {chord}",
+    it: "{note} non fa parte di {chord}",
+    pl: "{note} nie należy do {chord}",
+    uk: "{note} не входить до {chord}",
+    ur: "سُر {note} کارڈ {chord} میں نہیں",
+    tr: "{chord} akorunda {note} yok",
+    ar: "النغمة {note} ليست من {chord}"
+  },
+  "Die anderen Töne passen.": {
+    fr: "Les autres notes conviennent.",
+    es: "Las demás notas encajan.",
+    it: "Le altre note vanno bene.",
+    pl: "Pozostałe dźwięki pasują.",
+    uk: "Інші ноти підходять.",
+    ur: "باقی سُر درست ہیں۔",
+    tr: "Diğer sesler uyuyor.",
+    ar: "النغمات الأخرى صحيحة."
+  },
+  "Das passt nicht zu {chord}": {
+    fr: "Ça ne va pas avec {chord}",
+    es: "Eso no encaja con {chord}",
+    it: "Questo non va con {chord}",
+    pl: "To nie pasuje do {chord}",
+    uk: "Це не пасує до {chord}",
+    ur: "یہ {chord} سے میل نہیں کھاتا",
+    tr: "Bu, {chord} ile uyuşmuyor",
+    ar: "هذا لا يناسب {chord}"
+  },
+  "Die markierten Töne gehören nicht dazu, die anderen schon.": {
+    fr: "Les notes marquées n’en font pas partie, les autres si.",
+    es: "Las notas marcadas no pertenecen, las demás sí.",
+    it: "Le note segnate non ne fanno parte, le altre sì.",
+    pl: "Zaznaczone dźwięki nie należą do akordu, pozostałe tak.",
+    uk: "Позначені ноти сюди не входять, інші — так.",
+    ur: "نشان زد سُر اس کارڈ کے نہیں، باقی ہیں۔",
+    tr: "İşaretli sesler akora ait değil, diğerleri ait.",
+    ar: "النغمات المعلَّمة ليست منه، أما الأخرى فمنه."
+  },
+  "Es fehlt noch: {notes}": {
+    fr: "Il manque encore : {notes}",
+    es: "Todavía falta: {notes}",
+    it: "Manca ancora: {notes}",
+    pl: "Brakuje jeszcze: {notes}",
+    uk: "Ще бракує: {notes}",
+    ur: "ابھی باقی ہے: {notes}",
+    tr: "Hâlâ eksik: {notes}",
+    ar: "ما زال ينقص: {notes}"
+  },
+  "Was schon sitzt, passt.": {
+    fr: "Ce que tu as déjà placé convient.",
+    es: "Lo que ya has colocado encaja.",
+    it: "Quello che hai già messo va bene.",
+    pl: "To, co już jest, pasuje.",
+    uk: "Те, що вже поставлено, підходить.",
+    ur: "جو رکھ چکے ہیں، وہ درست ہے۔",
+    tr: "Şimdiye kadar yerleştirdiklerin uyuyor.",
+    ar: "ما وضعته حتى الآن صحيح."
+  },
+  "Unten klingt {note}": {
+    fr: "La plus grave est {note}",
+    es: "La más grave es {note}",
+    it: "La più grave è {note}",
+    pl: "Najniżej brzmi {note}",
+    uk: "Найнижче звучить {note}",
+    ur: "سب سے نیچا سُر {note} ہے",
+    tr: "En pes ses {note}",
+    ar: "أخفض نغمة هي {note}"
+  },
+  "Die Töne stimmen. Gesucht ist der Grundton als tiefster Ton.": {
+    fr: "Les notes sont justes. La plus grave doit être la fondamentale.",
+    es: "Las notas son correctas. La más grave debe ser la fundamental.",
+    it: "Le note sono giuste. La più grave deve essere la fondamentale.",
+    pl: "Dźwięki się zgadzają. Najniższy ma być dźwięk podstawowy.",
+    uk: "Ноти правильні. Найнижчим має бути основний тон.",
+    ur: "سُر درست ہیں۔ سب سے نیچا سُر کارڈ کی جڑ ہونا چاہیے۔",
+    tr: "Sesler doğru. En pes ses kök ses olmalı.",
+    ar: "النغمات صحيحة. يجب أن تكون النغمة الأساسية هي الأخفض."
+  },
+  "Kaum zu greifen": {
+    fr: "Difficile à jouer",
+    es: "Difícil de tocar",
+    it: "Difficile da suonare",
+    pl: "Trudno to złapać",
+    uk: "Важко взяти",
+    ur: "بجانا مشکل ہے",
+    tr: "Basması zor",
+    ar: "يصعب عزفها"
+  },
+  "Die Töne stimmen, aber vier Finger reichen dafür nicht.": {
+    fr: "Les notes sont justes, mais quatre doigts ne suffisent pas.",
+    es: "Las notas son correctas, pero cuatro dedos no bastan.",
+    it: "Le note sono giuste, ma quattro dita non bastano.",
+    pl: "Dźwięki się zgadzają, ale cztery palce nie wystarczą.",
+    uk: "Ноти правильні, але чотирьох пальців не вистачить.",
+    ur: "سُر درست ہیں، مگر چار انگلیاں کافی نہیں۔",
+    tr: "Sesler doğru, ama dört parmak yetmez.",
+    ar: "النغمات صحيحة، لكن أربع أصابع لا تكفي."
+  },
+  "Ein Powerchord hat nur zwei verschiedene Töne.": {
+    fr: "Un power chord n’a que deux notes différentes.",
+    es: "Un power chord solo tiene dos notas distintas.",
+    it: "Un power chord ha solo due note diverse.",
+    pl: "Powerchord ma tylko dwa różne dźwięki.",
+    uk: "Пауер-акорд має лише дві різні ноти.",
+    ur: "پاور کورڈ میں صرف دو مختلف سُر ہوتے ہیں۔",
+    tr: "Power akorda yalnızca iki farklı ses vardır.",
+    ar: "في الباور كورد نغمتان مختلفتان فقط."
+  },
+  "Der Akkord hat drei verschiedene Töne.": {
+    fr: "L’accord a trois notes différentes.",
+    es: "El acorde tiene tres notas distintas.",
+    it: "L’accordo ha tre note diverse.",
+    pl: "Akord ma trzy różne dźwięki.",
+    uk: "Акорд має три різні ноти.",
+    ur: "کارڈ میں تین مختلف سُر ہیں۔",
+    tr: "Akorda üç farklı ses vardır.",
+    ar: "في التآلف ثلاث نغمات مختلفة."
+  },
+  "Der Akkord hat vier verschiedene Töne.": {
+    fr: "L’accord a quatre notes différentes.",
+    es: "El acorde tiene cuatro notas distintas.",
+    it: "L’accordo ha quattro note diverse.",
+    pl: "Akord ma cztery różne dźwięki.",
+    uk: "Акорд має чотири різні ноти.",
+    ur: "کارڈ میں چار مختلف سُر ہیں۔",
+    tr: "Akorda dört farklı ses vardır.",
+    ar: "في التآلف أربع نغمات مختلفة."
+  },
+  "Die Ringe passen auch dazu.": {
+    fr: "Les cercles conviennent aussi.",
+    es: "Los círculos también encajan.",
+    it: "Vanno bene anche i cerchietti.",
+    pl: "Kółka też pasują.",
+    uk: "Кільця теж підходять.",
+    ur: "حلقے والے سُر بھی درست ہیں۔",
+    tr: "Halkalar da uyar.",
+    ar: "الحلقات مناسبة أيضًا."
+  },
+  "Hier liegt der Ton überall.": {
+    fr: "Voici tous les endroits.",
+    es: "Estos son todos los sitios.",
+    it: "Ecco tutti i punti.",
+    pl: "To wszystkie miejsca.",
+    uk: "Ось усі місця.",
+    ur: "یہ تمام جگہیں ہیں۔",
+    tr: "Tüm yerler bunlar.",
+    ar: "هذه كل المواضع."
+  },
+  "Alle Stellen gefunden.": {
+    fr: "Tous les endroits sont trouvés.",
+    es: "Has encontrado todos los sitios.",
+    it: "Hai trovato tutti i punti.",
+    pl: "Wszystkie miejsca znalezione.",
+    uk: "Усі місця знайдено.",
+    ur: "تمام جگہیں مل گئیں۔",
+    tr: "Tüm yerler bulundu.",
+    ar: "عُثر على كل المواضع."
+  },
+  "Jede dieser Stellen wäre richtig.": {
+    fr: "Chacun de ces endroits serait juste.",
+    es: "Cualquiera de estos sitios sería correcto.",
+    it: "Ognuno di questi punti sarebbe giusto.",
+    pl: "Każde z tych miejsc byłoby dobre.",
+    uk: "Кожне з цих місць було б правильним.",
+    ur: "ان میں سے کوئی بھی جگہ درست ہوتی۔",
+    tr: "Bu yerlerin her biri doğru olurdu.",
+    ar: "أيّ موضع من هذه كان سيكون صحيحًا."
+  },
+  "Hier ist das die einzige Stelle.": {
+    fr: "Ici, c’est le seul endroit.",
+    es: "Aquí es el único sitio.",
+    it: "Qui è l’unico punto.",
+    pl: "Tutaj to jedyne miejsce.",
+    uk: "Тут це єдине місце.",
+    ur: "یہاں یہی واحد جگہ ہے۔",
+    tr: "Burada tek yer bu.",
+    ar: "هذا هو الموضع الوحيد هنا."
+  },
+  "Der Ring zeigt, wo der Ton noch liegt.": {
+    fr: "Le cercle montre où la note se trouve aussi.",
+    es: "El círculo muestra dónde más está la nota.",
+    it: "Il cerchietto mostra dove altro si trova la nota.",
+    pl: "Kółko pokazuje, gdzie jeszcze jest ten dźwięk.",
+    uk: "Кільце показує, де ще є ця нота.",
+    ur: "حلقہ دکھاتا ہے کہ سُر اور کہاں ہے۔",
+    tr: "Halka, sesin başka nerede olduğunu gösterir.",
+    ar: "تُظهر الحلقة أين توجد النغمة أيضًا."
+  },
+  "Die Ringe zeigen, wo der Ton noch liegt.": {
+    fr: "Les cercles montrent où la note se trouve aussi.",
+    es: "Los círculos muestran dónde más está la nota.",
+    it: "I cerchietti mostrano dove altro si trova la nota.",
+    pl: "Kółka pokazują, gdzie jeszcze jest ten dźwięk.",
+    uk: "Кільця показують, де ще є ця нота.",
+    ur: "حلقے دکھاتے ہیں کہ سُر اور کہاں ہے۔",
+    tr: "Halkalar, sesin başka nerede olduğunu gösterir.",
+    ar: "تُظهر الحلقات أين توجد النغمة أيضًا."
+  },
+  "Gesetzt: {notes}": {
+    fr: "Placé : {notes}",
+    es: "Colocado: {notes}",
+    it: "Posizionato: {notes}",
+    pl: "Ustawione: {notes}",
+    uk: "Поставлено: {notes}",
+    ur: "رکھا گیا: {notes}",
+    tr: "Yerleştirilen: {notes}",
+    ar: "تم وضع: {notes}"
+  },
+  "Leeren": {
+    fr: "Effacer",
+    es: "Borrar",
+    it: "Svuota",
+    pl: "Wyczyść",
+    uk: "Очистити",
+    ur: "صاف کریں",
+    tr: "Temizle",
+    ar: "مسح"
+  },
+  "▶ Gesucht": {
+    fr: "▶ Recherché",
+    es: "▶ Buscado",
+    it: "▶ Cercato",
+    pl: "▶ Szukane",
+    uk: "▶ Шукаємо",
+    ur: "▶ مطلوبہ",
+    tr: "▶ Aranan",
+    ar: "▶ مطلوب"
+  },
+  "Saite und Bund antippen:": {
+    fr: "Touche une corde et une case :",
+    es: "Toca cuerda y traste:",
+    it: "Tocca corda e tasto:",
+    pl: "Dotknij struny i progu:",
+    uk: "Торкнися струни й ладу:",
+    ur: "تار اور فریٹ پر ٹیپ کریں:",
+    tr: "Tele ve perdeye dokun:",
+    ar: "انقر على الوتر والحاجز:"
+  },
+  "▶ Griff anhören": {
+    fr: "▶ Écouter le doigté",
+    es: "▶ Oír posición",
+    it: "▶ Ascolta posizione",
+    pl: "▶ Posłuchaj chwytu",
+    uk: "▶ Слухати позицію",
+    ur: "▶ گرفت سنیں",
+    tr: "▶ Basışı dinle",
+    ar: "▶ سماع المسكة"
+  },
+  "Tippe zuerst auf Saiten und Bünde.": {
+    fr: "Touche d’abord des cordes et des cases.",
+    es: "Toca primero cuerdas y trastes.",
+    it: "Tocca prima corde e tasti.",
+    pl: "Najpierw dotknij strun i progów.",
+    uk: "Спершу торкнися струн і ладів.",
+    ur: "پہلے تاروں اور فریٹس پر ٹیپ کریں۔",
+    tr: "Önce tellere ve perdelere dokun.",
+    ar: "انقر أولًا على الأوتار والحواجز."
+  },
+  "Das ist {note}": {
+    fr: "C’est {note}",
+    es: "Eso es {note}",
+    it: "Questo è {note}",
+    pl: "To jest {note}",
+    uk: "Це {note}",
+    ur: "یہ {note} ہے",
+    tr: "Bu {note}",
+    ar: "هذه {note}"
+  },
+  "Gesucht ist {note}. Jeder Bund ist ein Halbton.": {
+    fr: "On cherche {note}. Chaque case est un demi-ton.",
+    es: "Se busca {note}. Cada traste es un semitono.",
+    it: "Si cerca {note}. Ogni tasto è un semitono.",
+    pl: "Szukane: {note}. Każdy próg to półton.",
+    uk: "Шукаємо {note}. Кожен лад — це півтон.",
+    ur: "مطلوبہ سُر {note} ہے۔ ہر فریٹ ایک سیمی ٹون ہے۔",
+    tr: "Aranan: {note}. Her perde bir yarım tondur.",
+    ar: "المطلوب {note}. كل حاجز نصف نغمة."
+  },
+  "Du setzt den ganzen Griff und tippst dann auf „Prüfen“. Vorher wird nichts gewertet.": {
+    fr: "Tu places tout le doigté, puis tu touches « Vérifier ». Rien n’est évalué avant.",
+    es: "Colocas la posición completa y luego tocas «Comprobar». Antes no se evalúa nada.",
+    it: "Metti tutta la posizione e poi tocca «Verifica». Prima non viene valutato nulla.",
+    pl: "Ustawiasz cały chwyt i dopiero potem stukasz „Sprawdź”. Wcześniej nic nie jest oceniane.",
+    uk: "Постав усю позицію, а потім натисни «Перевірити». До того нічого не оцінюється.",
+    ur: "پہلے پوری گرفت رکھیں، پھر «جانچیں» پر ٹیپ کریں۔ اس سے پہلے کچھ نہیں جانچا جاتا۔",
+    tr: "Bütün basışı yerleştirir, sonra “Kontrol et” düğmesine dokunursun. Öncesinde hiçbir şey değerlendirilmez.",
+    ar: "ضع المسكة كاملة ثم انقر على «تحقّق». قبل ذلك لا يُقيَّم شيء."
+  },
+  "Jeder Tipp klingt und zählt sofort.": {
+    fr: "Chaque touche sonne et compte tout de suite.",
+    es: "Cada toque suena y cuenta al momento.",
+    it: "Ogni tocco suona e conta subito.",
+    pl: "Każde dotknięcie brzmi i od razu się liczy.",
+    uk: "Кожен дотик звучить і одразу зараховується.",
+    ur: "ہر ٹیپ بجتا ہے اور فوراً شمار ہوتا ہے۔",
+    tr: "Her dokunuş ses verir ve hemen sayılır.",
+    ar: "كل نقرة تُسمع وتُحتسب فورًا."
+  },
+  "Tippe auf alle markierten Felder und dann auf „Prüfen“.": {
+    fr: "Touche toutes les cases marquées, puis « Vérifier ».",
+    es: "Toca todas las casillas marcadas y luego «Comprobar».",
+    it: "Tocca tutti i punti segnati e poi «Verifica».",
+    pl: "Stuknij wszystkie zaznaczone pola, a potem „Sprawdź”.",
+    uk: "Торкнися всіх позначених місць, а потім натисни «Перевірити».",
+    ur: "تمام نشان زد جگہوں پر ٹیپ کریں، پھر «جانچیں» پر۔",
+    tr: "İşaretli yerlerin hepsine, sonra “Kontrol et” düğmesine dokun.",
+    ar: "انقر على كل المواضع المعلَّمة ثم على «تحقّق»."
+  },
+  "Tippe auf jedes markierte Feld.": {
+    fr: "Touche chaque case marquée.",
+    es: "Toca cada casilla marcada.",
+    it: "Tocca ogni punto segnato.",
+    pl: "Stuknij każde zaznaczone pole.",
+    uk: "Торкнися кожного позначеного місця.",
+    ur: "ہر نشان زد جگہ پر ٹیپ کریں۔",
+    tr: "İşaretli her yere dokun.",
+    ar: "انقر على كل موضع معلَّم."
+  },
+  "Richtig gesetzt": {
+    fr: "Bien placé",
+    es: "Bien colocado",
+    it: "Posizione giusta",
+    pl: "Dobrze ustawione",
+    uk: "Поставлено правильно",
+    ur: "درست رکھا",
+    tr: "Doğru yerleştirildi",
+    ar: "وُضع بشكل صحيح"
+  },
+  "Suche zuerst den Grundton auf einer tiefen Saite.": {
+    fr: "Cherche d’abord la fondamentale sur une corde grave.",
+    es: "Busca primero la fundamental en una cuerda grave.",
+    it: "Cerca prima la fondamentale su una corda grave.",
+    pl: "Najpierw znajdź dźwięk podstawowy na niskiej strunie.",
+    uk: "Спершу знайди основний тон на низькій струні.",
+    ur: "پہلے کسی نیچے سُر والے تار پر جڑ ڈھونڈیں۔",
+    tr: "Önce kök sesi pes bir telde bul.",
+    ar: "ابحث أولًا عن النغمة الأساسية على وتر غليظ."
+  },
+  "Starte bei der leeren Saite und zähle in Halbtönen.": {
+    fr: "Pars de la corde à vide et compte en demi-tons.",
+    es: "Empieza por la cuerda al aire y cuenta en semitonos.",
+    it: "Parti dalla corda a vuoto e conta in semitoni.",
+    pl: "Zacznij od pustej struny i licz półtonami.",
+    uk: "Почни з відкритої струни й рахуй півтонами.",
+    ur: "کھلے تار سے شروع کریں اور سیمی ٹون گنیں۔",
+    tr: "Boş telden başla ve yarım ton yarım ton say.",
+    ar: "ابدأ من الوتر المفتوح وعُدّ بأنصاف النغمات."
+  },
+  "Ein Griffbrett wie der Tab": {
+    fr: "Un manche comme la tablature",
+    es: "Un mástil como la tablatura",
+    it: "Una tastiera come la tablatura",
+    pl: "Gryf jak w tabulaturze",
+    uk: "Гриф, як у табулатурі",
+    ur: "ٹیب جیسا فریٹ بورڈ",
+    tr: "Tab gibi bir klavye",
+    ar: "رقبة مرتّبة مثل التابلاتشر"
+  },
+  "Die hohe Saite liegt oben, die tiefe unten, genau wie im Tab. Links stehen die leeren Saiten, darunter die Nummern der Bünde.": {
+    fr: "La corde aiguë est en haut, la grave en bas, comme dans la tablature. Les cordes à vide sont à gauche, les numéros des cases en bas.",
+    es: "La cuerda aguda está arriba y la grave abajo, igual que en la tablatura. A la izquierda están las cuerdas al aire y debajo, los números de los trastes.",
+    it: "La corda acuta è in alto, la grave in basso, proprio come nella tablatura. A sinistra ci sono le corde a vuoto, sotto i numeri dei tasti.",
+    pl: "Wysoka struna jest na górze, niska na dole, tak jak w tabulaturze. Po lewej są puste struny, a pod spodem numery progów.",
+    uk: "Висока струна вгорі, низька внизу, точно як у табулатурі. Ліворуч — відкриті струни, унизу — номери ладів.",
+    ur: "اونچا تار اوپر اور نیچا تار نیچے ہے، بالکل ٹیب کی طرح۔ بائیں طرف کھلے تار ہیں اور نیچے فریٹس کے نمبر۔",
+    tr: "Tiz tel üstte, pes tel alttadır, tıpkı tabdaki gibi. Solda boş teller, altta perde numaraları durur.",
+    ar: "الوتر الحادّ في الأعلى والغليظ في الأسفل، تمامًا كما في التابلاتشر. على اليسار الأوتار المفتوحة، وفي الأسفل أرقام الحواجز."
+  },
+  "Eine Zahl im Punkt ist der Bund, wie im Tab.": {
+    fr: "Le chiffre dans un point est la case, comme dans la tablature.",
+    es: "El número dentro de un punto es el traste, como en la tablatura.",
+    it: "Il numero in un punto è il tasto, come nella tablatura.",
+    pl: "Liczba w kropce to próg, jak w tabulaturze.",
+    uk: "Цифра в крапці — це лад, як у табулатурі.",
+    ur: "نقطے میں لکھا عدد فریٹ ہے، جیسے ٹیب میں۔",
+    tr: "Noktadaki sayı perdedir, tabdaki gibi.",
+    ar: "الرقم داخل النقطة هو الحاجز، كما في التابلاتشر."
+  },
+  "Gleicher Ton, andere Stelle": {
+    fr: "Même note, autre endroit",
+    es: "Misma nota, otro sitio",
+    it: "Stessa nota, altro punto",
+    pl: "Ten sam dźwięk, inne miejsce",
+    uk: "Та сама нота, інше місце",
+    ur: "وہی سُر، دوسری جگہ",
+    tr: "Aynı ses, başka yer",
+    ar: "النغمة نفسها، موضع آخر"
+  },
+  "Tippe beide an und vergleiche.": {
+    fr: "Touche les deux et compare.",
+    es: "Toca los dos y compara.",
+    it: "Tocca entrambi e confronta.",
+    pl: "Stuknij oba i porównaj.",
+    uk: "Торкнися обох і порівняй.",
+    ur: "دونوں پر ٹیپ کریں اور موازنہ کریں۔",
+    tr: "İkisine de dokun ve karşılaştır.",
+    ar: "انقر على كليهما وقارن."
+  },
+  "Beide heißen G. Der zweite klingt eine Oktave höher.": {
+    fr: "Les deux s’appellent G. Le second sonne une octave plus haut.",
+    es: "Los dos se llaman G. El segundo suena una octava más arriba.",
+    it: "Entrambi si chiamano G. Il secondo suona un’ottava più in alto.",
+    pl: "Oba nazywają się G. Drugi brzmi o oktawę wyżej.",
+    uk: "Обидві називаються G. Друга звучить на октаву вище.",
+    ur: "دونوں کا نام G ہے۔ دوسرا ایک آکٹیو اونچا بجتا ہے۔",
+    tr: "İkisinin de adı G. İkincisi bir oktav daha tiz duyulur.",
+    ar: "كلاهما اسمه G. والثاني أعلى بأوكتاف."
+  },
+  "So findest du Töne schneller": {
+    fr: "Trouver les notes plus vite",
+    es: "Cómo encontrar antes las notas",
+    it: "Come trovare prima le note",
+    pl: "Jak szybciej znajdować dźwięki",
+    uk: "Як швидше знаходити ноти",
+    ur: "سُر جلدی کیسے ڈھونڈیں",
+    tr: "Sesleri daha hızlı bulmak için",
+    ar: "كيف تجد النغمات أسرع"
+  },
+  "Jeder Bund ist ein Halbton. Zwischen E und F sowie H und C liegt nur einer.": {
+    fr: "Chaque case est un demi-ton. Entre E et F, et entre B et C, il n’y en a qu’un.",
+    es: "Cada traste es un semitono. Entre E y F y entre B y C solo hay uno.",
+    it: "Ogni tasto è un semitono. Tra E e F e tra B e C ce n’è uno solo.",
+    pl: "Każdy próg to półton. Między E i F oraz między H i C jest tylko jeden.",
+    uk: "Кожен лад — це півтон. Між E та F і між B та C лише один.",
+    ur: "ہر فریٹ ایک سیمی ٹون ہے۔ E اور F کے درمیان، اور B اور C کے درمیان، صرف ایک ہے۔",
+    tr: "Her perde bir yarım tondur. E ile F ve B ile C arasında yalnızca bir tane vardır.",
+    ar: "كل حاجز نصف نغمة. بين E وF وبين B وC نصف نغمة واحد فقط."
+  },
+  "Merke dir auf jeder Saite einen Ton und zähle von dort.": {
+    fr: "Retiens une note sur chaque corde et compte à partir de là.",
+    es: "Memoriza una nota en cada cuerda y cuenta desde ahí.",
+    it: "Ricorda una nota per ogni corda e conta da lì.",
+    pl: "Zapamiętaj na każdej strunie jeden dźwięk i licz od niego.",
+    uk: "Запам’ятай на кожній струні одну ноту й рахуй від неї.",
+    ur: "ہر تار پر ایک سُر یاد رکھیں اور وہاں سے گنیں۔",
+    tr: "Her telde bir sesi aklında tut ve oradan say.",
+    ar: "احفظ نغمة واحدة على كل وتر وعُدّ منها."
+  },
+  "Dein Griff zählt": {
+    fr: "Ton doigté compte",
+    es: "Tu posición vale",
+    it: "La tua posizione vale",
+    pl: "Twój chwyt się liczy",
+    uk: "Твоя позиція зараховується",
+    ur: "آپ کی گرفت مانی جاتی ہے",
+    tr: "Senin basışın geçerli",
+    ar: "مسكتك تُحتسب"
+  },
+  "Setze die Töne des Akkords, wo du magst. Es muss nicht der bekannteste Griff sein, nur spielbar mit vier Fingern.": {
+    fr: "Place les notes de l’accord où tu veux. Le doigté n’a pas besoin d’être le plus connu, il doit seulement être jouable avec quatre doigts.",
+    es: "Coloca las notas del acorde donde quieras. No tiene que ser la posición más conocida, solo que se pueda tocar con cuatro dedos.",
+    it: "Metti le note dell’accordo dove vuoi. Non deve essere la posizione più nota, basta che si suoni con quattro dita.",
+    pl: "Ustaw dźwięki akordu tam, gdzie chcesz. Nie musi to być najbardziej znany chwyt, wystarczy, że da się go zagrać czterema palcami.",
+    uk: "Став звуки акорду де завгодно. Це не мусить бути найвідоміша позиція, аби її можна було зіграти чотирма пальцями.",
+    ur: "کارڈ کے سُر جہاں چاہیں رکھیں۔ سب سے مشہور گرفت ہونا ضروری نہیں، بس چار انگلیوں سے بجائی جا سکے۔",
+    tr: "Akorun seslerini istediğin yere yerleştir. En bilinen basış olması gerekmez, dört parmakla çalınabilmesi yeter.",
+    ar: "ضع نغمات التآلف حيث تشاء. ليس من الضروري أن تكون المسكة الأشهر، يكفي أن تُعزف بأربع أصابع."
+  },
+  "Saiten, die du nicht antippst, bleiben stumm.": {
+    fr: "Les cordes que tu ne touches pas restent muettes.",
+    es: "Las cuerdas que no tocas no suenan.",
+    it: "Le corde che non tocchi restano mute.",
+    pl: "Struny, których nie dotkniesz, pozostają nieme.",
+    uk: "Струни, яких ти не торкаєшся, мовчать.",
+    ur: "جن تاروں پر آپ ٹیپ نہیں کرتے، وہ خاموش رہتے ہیں۔",
+    tr: "Dokunmadığın teller sessiz kalır.",
+    ar: "الأوتار التي لا تنقر عليها تبقى صامتة."
+  },
+  "Der tiefste Ton zählt mit": {
+    fr: "La note la plus grave compte aussi",
+    es: "La nota más grave también cuenta",
+    it: "Conta anche la nota più grave",
+    pl: "Najniższy dźwięk też się liczy",
+    uk: "Найнижчий звук теж важливий",
+    ur: "سب سے نیچا سُر بھی اہم ہے",
+    tr: "En pes ses de önemli",
+    ar: "أخفض نغمة مهمة أيضًا"
+  },
+  "Tippe beide an und höre auf den tiefsten Ton.": {
+    fr: "Touche les deux et écoute la note la plus grave.",
+    es: "Toca los dos y fíjate en la nota más grave.",
+    it: "Tocca entrambi e ascolta la nota più grave.",
+    pl: "Stuknij oba i posłuchaj najniższego dźwięku.",
+    uk: "Торкнися обох і прислухайся до найнижчого звука.",
+    ur: "دونوں پر ٹیپ کریں اور سب سے نیچے سُر پر توجہ دیں۔",
+    tr: "İkisine de dokun ve en pes sese dikkat et.",
+    ar: "انقر على كليهما وانتبه إلى أخفض نغمة."
+  },
+  "Beide haben die Töne von C. Hier zählt der Griff mit C ganz unten.": {
+    fr: "Les deux ont les notes de C. Ici, c’est le doigté avec C tout en bas qui compte.",
+    es: "Los dos tienen las notas de C. Aquí vale la posición con C abajo del todo.",
+    it: "Entrambi hanno le note di C. Qui vale la posizione con C in fondo.",
+    pl: "Oba mają dźwięki akordu C. Tutaj liczy się chwyt z C na samym dole.",
+    uk: "Обидві мають звуки акорду C. Тут зараховується позиція, де C найнижче.",
+    ur: "دونوں میں C کے سُر ہیں۔ یہاں وہ گرفت مانی جاتی ہے جس میں C سب سے نیچے ہو۔",
+    tr: "İkisinde de C akorunun sesleri var. Burada en altta C olan basış geçerlidir.",
+    ar: "في كلتيهما نغمات C. هنا تُحتسب المسكة التي تكون فيها C في الأسفل."
+  },
+  "C ganz unten": {
+    fr: "C tout en bas",
+    es: "C abajo del todo",
+    it: "C in fondo",
+    pl: "C na samym dole",
+    uk: "C найнижче",
+    ur: "C سب سے نیچے",
+    tr: "En altta C",
+    ar: "C في الأسفل"
+  },
+  "E ganz unten": {
+    fr: "E tout en bas",
+    es: "E abajo del todo",
+    it: "E in fondo",
+    pl: "E na samym dole",
+    uk: "E найнижче",
+    ur: "E سب سے نیچے",
+    tr: "En altta E",
+    ar: "E في الأسفل"
+  },
+  "So baust du den Griff auf": {
+    fr: "Comment construire le doigté",
+    es: "Cómo montar la posición",
+    it: "Come costruire la posizione",
+    pl: "Jak zbudować chwyt",
+    uk: "Як побудувати позицію",
+    ur: "گرفت کیسے بنائیں",
+    tr: "Basışı nasıl kurarsın",
+    ar: "كيف تبني المسكة"
+  },
+  "Setze zuerst den Grundton auf eine tiefe Saite.": {
+    fr: "Place d’abord la fondamentale sur une corde grave.",
+    es: "Coloca primero la fundamental en una cuerda grave.",
+    it: "Metti prima la fondamentale su una corda grave.",
+    pl: "Najpierw ustaw dźwięk podstawowy na niskiej strunie.",
+    uk: "Спершу постав основний тон на низьку струну.",
+    ur: "پہلے جڑ کو کسی نیچے سُر والے تار پر رکھیں۔",
+    tr: "Önce kök sesi pes bir tele yerleştir.",
+    ar: "ضع النغمة الأساسية أولًا على وتر غليظ."
+  },
+  "Drei Saiten genügen oft schon.": {
+    fr: "Trois cordes suffisent souvent.",
+    es: "A menudo bastan tres cuerdas.",
+    it: "Spesso bastano tre corde.",
+    pl: "Często wystarczą trzy struny.",
+    uk: "Часто досить трьох струн.",
+    ur: "اکثر تین تار ہی کافی ہوتے ہیں۔",
+    tr: "Çoğu zaman üç tel yeter.",
+    ar: "غالبًا ما تكفي ثلاثة أوتار."
+  },
+  "Nochmal tippen nimmt den Finger weg, ein anderer Bund auf derselben Saite verschiebt ihn.": {
+    fr: "Touche encore pour lever le doigt, ou touche une autre case de la même corde pour le déplacer.",
+    es: "Vuelve a tocar para levantar el dedo, o toca otro traste de la misma cuerda para moverlo.",
+    it: "Tocca di nuovo per togliere il dito, oppure un altro tasto della stessa corda per spostarlo.",
+    pl: "Stuknij ponownie, aby zdjąć palec, albo inny próg na tej samej strunie, aby go przesunąć.",
+    uk: "Торкнися ще раз, щоб забрати палець, або іншого ладу на тій самій струні, щоб його пересунути.",
+    ur: "دوبارہ ٹیپ کرنے سے انگلی ہٹ جاتی ہے، اسی تار کے دوسرے فریٹ پر ٹیپ کرنے سے وہاں سرک جاتی ہے۔",
+    tr: "Parmağı kaldırmak için yeniden dokun, kaydırmak için aynı telde başka bir perdeye dokun.",
+    ar: "انقر مرة أخرى لرفع الإصبع، أو على حاجز آخر من الوتر نفسه لنقله."
   }
 });

@@ -729,6 +729,10 @@ document.addEventListener("DOMContentLoaded", () => {
       skipTabChords();
       return;
     }
+    if (state.currentExercise?.type === "tab-place") {
+      skipTabPlace();
+      return;
+    }
     if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
       skipCadenceDictation();
       return;

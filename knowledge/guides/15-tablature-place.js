@@ -1,0 +1,364 @@
+// Lauscher • Wissen – guides/15-tablature-place
+"use strict";
+
+registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
+  tagClass: "tag-lilac",
+  tag: text({
+    "de": "Anleitung • Tabulatur",
+    "en": "How It Works • Tablature",
+    "fr": "Mode d’emploi • Tablature",
+    "es": "Instrucciones • Tablatura",
+    "it": "Istruzioni • Tablatura",
+    "pl": "Instrukcja • Tabulatura",
+    "tr": "Rehber • Tablatür",
+    "uk": "Як це працює • Табулатура",
+    "ur": "طریقہ کار • ٹیبلیچر",
+    "ar": "كيف يعمل • التابلاتشر"
+  }),
+  title: text({
+    "de": "So funktioniert „Griffe setzen“",
+    "en": "How “Find the frets” works",
+    "fr": "Comment fonctionne « Placer les doigts »",
+    "es": "Cómo funciona «Colocar los dedos»",
+    "it": "Come funziona «Posizionare le dita»",
+    "pl": "Jak działa „Ustawianie palców”",
+    "tr": "“Parmak yerleştirme” nasıl işler?",
+    "uk": "Як працює «Пошук ладів»",
+    "ur": "«انگلیاں رکھنا» کیسے کام کرتا ہے",
+    "ar": "كيف يعمل تمرين «وضع الأصابع»"
+  }),
+  lead: text({
+    "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
+    "en": "Here you do the placing: you read a note or chord and tap the string and fret on the fretboard.",
+    "fr": "Ici, c’est toi qui places : tu lis une note ou un accord et tu touches la corde et la case sur le manche.",
+    "es": "Aquí colocas tú: lees una nota o un acorde y tocas la cuerda y el traste en el mástil.",
+    "it": "Qui posizioni tu: leggi una nota o un accordo e tocchi corda e tasto sulla tastiera.",
+    "pl": "Tutaj ustawiasz samodzielnie: czytasz dźwięk lub akord i dotykasz struny i progu na gryfie.",
+    "tr": "Burada yerleştiren sensin: Bir ses ya da akor okur, klavyede tele ve perdeye dokunursun.",
+    "uk": "Тут ти ставиш усе самостійно: читаєш ноту або акорд і торкаєшся струни та ладу на грифі.",
+    "ur": "یہاں آپ خود رکھتے ہیں: ایک سُر یا کارڈ پڑھیں اور فریٹ بورڈ پر تار اور فریٹ پر ٹیپ کریں۔",
+    "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار."
+  }),
+  sections: html({
+    de: `
+      <h3>So läuft eine Runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lesen:</strong> Die Bühne nennt einen Ton oder Akkord. Das Griffbrett liegt wie im Tab, die hohe Saite oben.</li>
+        <li><strong>2. Setzen:</strong> Tippe auf Saite und Bund. Jeder Tipp klingt. Nochmal tippen nimmt den Finger wieder weg, ein anderer Bund auf derselben Saite verschiebt ihn.</li>
+        <li><strong>3. Werten:</strong> Töne zählen sofort. Bei Akkorden tippst du auf <strong>Prüfen</strong>, sobald dein Griff steht.</li>
+        <li><strong>4. Fehler:</strong> Markiert wird nur, was nicht passt. Mit <strong>Gesucht</strong> hörst du dann, wie der Akkord klingen soll. Mit <strong>Weiter</strong> löst du die Aufgabe auf.</li>
+      </ul>
+
+      <h3>Die fünf Stufen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Stufe 1, ein Ton:</strong> Stammtöne bis zum 4. Bund. Eine richtige Stelle genügt, die Ringe zeigen danach die übrigen.</li>
+        <li><strong>Stufe 2, alle Stellen:</strong> Alle zwölf Töne in Ausschnitten bis zum 12. Bund. Hier suchst du jede Stelle, an der der Ton liegt.</li>
+        <li><strong>Stufe 3, offene Griffe:</strong> Acht Akkorde mit leeren Saiten.</li>
+        <li><strong>Stufe 4, Septakkorde:</strong> Acht offene Griffe mit Septime.</li>
+        <li><strong>Stufe 5, Barré und Powerchords:</strong> Verschiebbare Formen bis zum 9. Bund, ohne leere Saiten.</li>
+      </ul>
+      <p>Stufe 1 und 2 gibt es auch für den Bass, die Akkordstufen nur für die Gitarre.</p>
+
+      <h3>Wann ein Griff zählt</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nur Akkordtöne:</strong> Kein Ton gehört woandershin, und keiner fehlt. Bei Septakkorden darf die Quinte fehlen, wie im üblichen C7.</li>
+        <li><strong>Grundton unten:</strong> Der tiefste Ton ist der Grundton.</li>
+        <li><strong>Spielbar:</strong> Vier Finger reichen aus. Es muss nicht der bekannteste Griff sein, und drei Saiten genügen oft.</li>
+        <li><strong>Unberührte Saiten:</strong> Sie bleiben stumm.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Mit der Tastatur</h4>
+        <p>Die Pfeiltasten bewegen dich über das Griffbrett, Enter oder die Leertaste setzt, Entf leert die Saite. Sind Tastaturkürzel eingeschaltet, setzt eine Ziffer direkt den Bund auf der aktuellen Saite.</p>
+      </div>
+    `,
+    en: `
+      <h3>How a round works</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Read:</strong> The stage names a note or chord. The fretboard is laid out like a tab, with the high string at the top.</li>
+        <li><strong>2. Place:</strong> Tap a string and fret. Every tap sounds. Tap again to lift the finger, or tap another fret on the same string to move it.</li>
+        <li><strong>3. Check:</strong> Notes count right away. For chords, tap <strong>Check</strong> once your shape is ready.</li>
+        <li><strong>4. Mistakes:</strong> Only what doesn’t fit is marked. <strong>Target</strong> then lets you hear how the chord should sound. <strong>Next</strong> shows you the answer.</li>
+      </ul>
+
+      <h3>The five levels</h3>
+      <ul class="article-steps-list">
+        <li><strong>Level 1, one note:</strong> Natural notes up to fret 4. One correct spot is enough, and the rings then show you the others.</li>
+        <li><strong>Level 2, every spot:</strong> All twelve notes in sections up to fret 12. Here you look for every spot where the note sits.</li>
+        <li><strong>Level 3, open chords:</strong> Eight chords with open strings.</li>
+        <li><strong>Level 4, seventh chords:</strong> Eight open chords with a seventh.</li>
+        <li><strong>Level 5, barre and power chords:</strong> Movable shapes up to fret 9, without open strings.</li>
+      </ul>
+      <p>Levels 1 and 2 are also available for bass, the chord levels are for guitar only.</p>
+
+      <h3>When a shape counts</h3>
+      <ul class="article-steps-list">
+        <li><strong>Chord notes only:</strong> No note is out of place and none is missing. In seventh chords the fifth may be left out, as in the usual C7.</li>
+        <li><strong>Root at the bottom:</strong> The lowest note is the root note.</li>
+        <li><strong>Playable:</strong> Four fingers are enough. It doesn’t have to be the best-known shape, and three strings are often enough.</li>
+        <li><strong>Untouched strings:</strong> They stay silent.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Using a keyboard</h4>
+        <p>The arrow keys move you around the fretboard, Enter or Space places a note, and Delete clears the string. With keyboard shortcuts turned on, a number key places that fret on the current string.</p>
+      </div>
+    `,
+    fr: `
+      <h3>Déroulement d’une série</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lis :</strong> La scène nomme une note ou un accord. Le manche est orienté comme la tablature, la corde aiguë en haut.</li>
+        <li><strong>2. Place :</strong> Touche une corde et une case. Chaque touche sonne. Touche encore pour lever le doigt, ou touche une autre case de la même corde pour le déplacer.</li>
+        <li><strong>3. Vérifie :</strong> Les notes comptent tout de suite. Pour les accords, touche <strong>Vérifier</strong> dès que ton doigté est prêt.</li>
+        <li><strong>4. Erreurs :</strong> Seul ce qui ne convient pas est marqué. <strong>Recherché</strong> te fait alors entendre comment l’accord doit sonner. <strong>Suivant</strong> donne la solution.</li>
+      </ul>
+
+      <h3>Les cinq niveaux</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, une note :</strong> Notes naturelles jusqu’à la case 4. Un seul endroit correct suffit, les cercles montrent ensuite les autres.</li>
+        <li><strong>Niveau 2, tous les endroits :</strong> Les douze notes, par sections jusqu’à la case 12. Ici, tu cherches chaque endroit où se trouve la note.</li>
+        <li><strong>Niveau 3, accords ouverts :</strong> Huit accords avec des cordes à vide.</li>
+        <li><strong>Niveau 4, accords de septième :</strong> Huit accords ouverts avec une septième.</li>
+        <li><strong>Niveau 5, barrés et power chords :</strong> Formes déplaçables jusqu’à la case 9, sans cordes à vide.</li>
+      </ul>
+      <p>Les niveaux 1 et 2 existent aussi pour la basse, les niveaux d’accords seulement pour la guitare.</p>
+
+      <h3>Quand un doigté compte</h3>
+      <ul class="article-steps-list">
+        <li><strong>Seulement les notes de l’accord :</strong> Aucune note étrangère, et aucune ne manque. Dans les accords de septième, la quinte peut manquer, comme dans le C7 habituel.</li>
+        <li><strong>Fondamentale en bas :</strong> La note la plus grave est la fondamentale.</li>
+        <li><strong>Jouable :</strong> Quatre doigts suffisent. Le doigté n’a pas besoin d’être le plus connu, et trois cordes suffisent souvent.</li>
+        <li><strong>Cordes non touchées :</strong> Elles restent muettes.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Avec le clavier</h4>
+        <p>Les flèches te déplacent sur le manche, Entrée ou Espace place une note, Suppr vide la corde. Si les raccourcis clavier sont activés, un chiffre place directement cette case sur la corde actuelle.</p>
+      </div>
+    `,
+    es: `
+      <h3>Cómo es una ronda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lee:</strong> El escenario nombra una nota o un acorde. El mástil está orientado como la tablatura, con la cuerda aguda arriba.</li>
+        <li><strong>2. Coloca:</strong> Toca una cuerda y un traste. Cada toque suena. Vuelve a tocar para levantar el dedo, o toca otro traste de la misma cuerda para moverlo.</li>
+        <li><strong>3. Comprueba:</strong> Las notas cuentan al momento. En los acordes, toca <strong>Comprobar</strong> cuando tu posición esté lista.</li>
+        <li><strong>4. Errores:</strong> Solo se marca lo que no encaja. Con <strong>Buscado</strong> oyes entonces cómo debe sonar el acorde. Con <strong>Siguiente</strong> ves la solución.</li>
+      </ul>
+
+      <h3>Los cinco niveles</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivel 1, una nota:</strong> Notas naturales hasta el traste 4. Basta con un sitio correcto; después, los círculos muestran los demás.</li>
+        <li><strong>Nivel 2, todos los sitios:</strong> Las doce notas, por zonas hasta el traste 12. Aquí buscas cada sitio donde está la nota.</li>
+        <li><strong>Nivel 3, acordes abiertos:</strong> Ocho acordes con cuerdas al aire.</li>
+        <li><strong>Nivel 4, acordes de séptima:</strong> Ocho acordes abiertos con séptima.</li>
+        <li><strong>Nivel 5, cejilla y power chords:</strong> Formas móviles hasta el traste 9, sin cuerdas al aire.</li>
+      </ul>
+      <p>Los niveles 1 y 2 también existen para bajo; los de acordes, solo para guitarra.</p>
+
+      <h3>Cuándo vale una posición</h3>
+      <ul class="article-steps-list">
+        <li><strong>Solo notas del acorde:</strong> No sobra ninguna nota y no falta ninguna. En los acordes de séptima puede faltar la quinta, como en el C7 habitual.</li>
+        <li><strong>Fundamental abajo:</strong> La nota más grave es la fundamental.</li>
+        <li><strong>Se puede tocar:</strong> Bastan cuatro dedos. No tiene que ser la posición más conocida, y a menudo bastan tres cuerdas.</li>
+        <li><strong>Cuerdas sin tocar:</strong> No suenan.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Con el teclado</h4>
+        <p>Las flechas te mueven por el mástil, Intro o la barra espaciadora coloca una nota y Supr vacía la cuerda. Si los atajos de teclado están activados, un número coloca directamente ese traste en la cuerda actual.</p>
+      </div>
+    `,
+    it: `
+      <h3>Come si svolge un turno</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Leggi:</strong> Il palco nomina una nota o un accordo. La tastiera è orientata come la tablatura, con la corda acuta in alto.</li>
+        <li><strong>2. Posiziona:</strong> Tocca una corda e un tasto. Ogni tocco suona. Tocca di nuovo per togliere il dito, oppure un altro tasto della stessa corda per spostarlo.</li>
+        <li><strong>3. Verifica:</strong> Le note contano subito. Con gli accordi tocca <strong>Verifica</strong> quando la tua posizione è pronta.</li>
+        <li><strong>4. Errori:</strong> Viene segnato solo ciò che non va. Con <strong>Cercato</strong> senti allora come deve suonare l’accordo. Con <strong>Avanti</strong> vedi la soluzione.</li>
+      </ul>
+
+      <h3>I cinque livelli</h3>
+      <ul class="article-steps-list">
+        <li><strong>Livello 1, una nota:</strong> Note naturali fino al 4º tasto. Basta un punto giusto, poi i cerchietti mostrano gli altri.</li>
+        <li><strong>Livello 2, tutti i punti:</strong> Tutte e dodici le note, in sezioni fino al 12º tasto. Qui cerchi ogni punto in cui si trova la nota.</li>
+        <li><strong>Livello 3, accordi aperti:</strong> Otto accordi con corde a vuoto.</li>
+        <li><strong>Livello 4, accordi di settima:</strong> Otto accordi aperti con la settima.</li>
+        <li><strong>Livello 5, barré e power chord:</strong> Forme mobili fino al 9º tasto, senza corde a vuoto.</li>
+      </ul>
+      <p>I livelli 1 e 2 ci sono anche per il basso, quelli con gli accordi solo per la chitarra.</p>
+
+      <h3>Quando vale una posizione</h3>
+      <ul class="article-steps-list">
+        <li><strong>Solo note dell’accordo:</strong> Nessuna nota è di troppo e nessuna manca. Negli accordi di settima può mancare la quinta, come nel solito C7.</li>
+        <li><strong>Fondamentale in basso:</strong> La nota più grave è la fondamentale.</li>
+        <li><strong>Suonabile:</strong> Bastano quattro dita. Non deve essere la posizione più nota, e spesso bastano tre corde.</li>
+        <li><strong>Corde non toccate:</strong> Restano mute.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Con la tastiera del computer</h4>
+        <p>Le frecce ti spostano sul manico, Invio o la barra spaziatrice posiziona una nota, Canc svuota la corda. Se le scorciatoie da tastiera sono attive, una cifra imposta direttamente quel tasto sulla corda attuale.</p>
+      </div>
+    `,
+    pl: `
+      <h3>Jak przebiega runda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Przeczytaj:</strong> Scena podaje dźwięk lub akord. Gryf leży tak jak w tabulaturze, z wysoką struną na górze.</li>
+        <li><strong>2. Ustaw:</strong> Dotknij struny i progu. Każde dotknięcie brzmi. Stuknij ponownie, aby zdjąć palec, albo inny próg na tej samej strunie, aby go przesunąć.</li>
+        <li><strong>3. Sprawdź:</strong> Dźwięki liczą się od razu. Przy akordach stuknij <strong>Sprawdź</strong>, gdy chwyt jest gotowy.</li>
+        <li><strong>4. Błędy:</strong> Zaznaczone jest tylko to, co nie pasuje. Przycisk <strong>Szukane</strong> pozwala wtedy usłyszeć, jak akord ma brzmieć. Przycisk <strong>Dalej</strong> pokazuje rozwiązanie.</li>
+      </ul>
+
+      <h3>Pięć poziomów</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poziom 1, jeden dźwięk:</strong> Dźwięki naturalne do 4. progu. Wystarczy jedno dobre miejsce, a kółka pokażą potem pozostałe.</li>
+        <li><strong>Poziom 2, wszystkie miejsca:</strong> Wszystkie dwanaście dźwięków, we fragmentach do 12. progu. Tutaj szukasz każdego miejsca, w którym leży dźwięk.</li>
+        <li><strong>Poziom 3, otwarte chwyty:</strong> Osiem akordów z pustymi strunami.</li>
+        <li><strong>Poziom 4, akordy septymowe:</strong> Osiem otwartych chwytów z septymą.</li>
+        <li><strong>Poziom 5, barré i powerchordy:</strong> Przesuwne układy do 9. progu, bez pustych strun.</li>
+      </ul>
+      <p>Poziomy 1 i 2 są też dla basu, a poziomy z akordami tylko dla gitary.</p>
+
+      <h3>Kiedy chwyt się liczy</h3>
+      <ul class="article-steps-list">
+        <li><strong>Tylko dźwięki akordu:</strong> Żaden dźwięk nie jest obcy i żadnego nie brakuje. W akordach septymowych może brakować kwinty, jak w typowym C7.</li>
+        <li><strong>Dźwięk podstawowy na dole:</strong> Najniższy dźwięk to dźwięk podstawowy.</li>
+        <li><strong>Da się zagrać:</strong> Wystarczą cztery palce. Nie musi to być najbardziej znany chwyt, a trzy struny często wystarczą.</li>
+        <li><strong>Niedotknięte struny:</strong> Pozostają nieme.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Z klawiaturą</h4>
+        <p>Strzałki przesuwają cię po gryfie, Enter lub spacja ustawia dźwięk, a Delete czyści strunę. Gdy skróty klawiszowe są włączone, cyfra od razu ustawia ten próg na bieżącej strunie.</p>
+      </div>
+    `,
+    tr: `
+      <h3>Bir tur nasıl ilerler?</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Oku:</strong> Sahne bir ses ya da akor söyler. Klavye tabdaki gibi durur, tiz tel üsttedir.</li>
+        <li><strong>2. Yerleştir:</strong> Bir tele ve perdeye dokun. Her dokunuş ses verir. Parmağı kaldırmak için yeniden dokun, kaydırmak için aynı telde başka bir perdeye dokun.</li>
+        <li><strong>3. Kontrol et:</strong> Tek sesler hemen sayılır. Akorlarda basışın hazır olunca <strong>Kontrol et</strong> düğmesine dokun.</li>
+        <li><strong>4. Hatalar:</strong> Yalnızca uymayan işaretlenir. <strong>Aranan</strong> ile akorun nasıl duyulması gerektiğini dinlersin. <strong>İleri</strong> sana çözümü gösterir.</li>
+      </ul>
+
+      <h3>Beş seviye</h3>
+      <ul class="article-steps-list">
+        <li><strong>Seviye 1, tek ses:</strong> 4. perdeye kadar doğal notalar. Doğru tek yer yeter, ardından halkalar diğerlerini gösterir.</li>
+        <li><strong>Seviye 2, tüm yerler:</strong> On iki notanın hepsi, bölümler hâlinde 12. perdeye kadar. Burada sesin bulunduğu her yeri ararsın.</li>
+        <li><strong>Seviye 3, açık akorlar:</strong> Boş telli sekiz akor.</li>
+        <li><strong>Seviye 4, yedili akorlar:</strong> Yedilisi olan sekiz açık akor.</li>
+        <li><strong>Seviye 5, bare ve power akorlar:</strong> 9. perdeye kadar kaydırılabilen şekiller, boş tel olmadan.</li>
+      </ul>
+      <p>Seviye 1 ve 2 bas için de vardır, akor seviyeleri yalnızca gitar içindir.</p>
+
+      <h3>Bir basış ne zaman geçerlidir?</h3>
+      <ul class="article-steps-list">
+        <li><strong>Yalnızca akor sesleri:</strong> Yabancı ses yoktur ve hiçbiri eksik değildir. Yedili akorlarda beşli eksik olabilir, alışılmış C7’deki gibi.</li>
+        <li><strong>Kök ses altta:</strong> En pes ses kök sestir.</li>
+        <li><strong>Çalınabilir:</strong> Dört parmak yeter. En bilinen basış olması gerekmez ve çoğu zaman üç tel yeter.</li>
+        <li><strong>Dokunulmayan teller:</strong> Sessiz kalır.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Bilgisayar klavyesiyle</h4>
+        <p>Ok tuşları seni gitar klavyesinde gezdirir, Enter veya boşluk tuşu sesi yerleştirir, Delete teli boşaltır. Klavye kısayolları açıksa bir rakam, o perdeyi doğrudan geçerli tele yerleştirir.</p>
+      </div>
+    `,
+    uk: `
+      <h3>Як проходить раунд</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Читай:</strong> Сцена називає ноту або акорд. Гриф розташований як у табулатурі, висока струна вгорі.</li>
+        <li><strong>2. Став:</strong> Торкнися струни й ладу. Кожен дотик звучить. Торкнися ще раз, щоб забрати палець, або іншого ладу на тій самій струні, щоб його пересунути.</li>
+        <li><strong>3. Перевіряй:</strong> Ноти зараховуються одразу. В акордах натисни <strong>Перевірити</strong>, щойно позиція готова.</li>
+        <li><strong>4. Помилки:</strong> Позначається лише те, що не підходить. Кнопка <strong>Шукаємо</strong> тоді дає почути, як має звучати акорд. Кнопка <strong>Далі</strong> показує розв’язок.</li>
+      </ul>
+
+      <h3>П’ять рівнів</h3>
+      <ul class="article-steps-list">
+        <li><strong>Рівень 1, одна нота:</strong> Натуральні ноти до 4-го ладу. Досить одного правильного місця, а кільця потім покажуть решту.</li>
+        <li><strong>Рівень 2, усі місця:</strong> Усі дванадцять нот, ділянками до 12-го ладу. Тут ти шукаєш кожне місце, де є ця нота.</li>
+        <li><strong>Рівень 3, відкриті акорди:</strong> Вісім акордів із відкритими струнами.</li>
+        <li><strong>Рівень 4, септакорди:</strong> Вісім відкритих акордів із септимою.</li>
+        <li><strong>Рівень 5, баре та пауер-акорди:</strong> Рухомі форми до 9-го ладу, без відкритих струн.</li>
+      </ul>
+      <p>Рівні 1 і 2 є також для баса, рівні з акордами — лише для гітари.</p>
+
+      <h3>Коли позиція зараховується</h3>
+      <ul class="article-steps-list">
+        <li><strong>Лише звуки акорду:</strong> Немає зайвих звуків, і жодного не бракує. У септакордах може бракувати квінти, як у звичному C7.</li>
+        <li><strong>Основний тон унизу:</strong> Найнижчий звук є основним тоном.</li>
+        <li><strong>Можна зіграти:</strong> Досить чотирьох пальців. Це не мусить бути найвідоміша позиція, і часто досить трьох струн.</li>
+        <li><strong>Незачеплені струни:</strong> Вони мовчать.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>З клавіатурою</h4>
+        <p>Стрілки пересувають тебе по грифу, Enter або пробіл ставить ноту, Delete очищає струну. Якщо клавіатурні скорочення ввімкнено, цифра одразу ставить цей лад на поточній струні.</p>
+      </div>
+    `,
+    ur: `
+      <h3>ایک راؤنڈ کیسے چلتا ہے</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. پڑھیں:</strong> اسٹیج ایک سُر یا کارڈ کا نام دیتا ہے۔ فریٹ بورڈ ٹیب کی طرح رکھا ہے، اونچا تار اوپر۔</li>
+        <li><strong>2. رکھیں:</strong> تار اور فریٹ پر ٹیپ کریں۔ ہر ٹیپ بجتا ہے۔ دوبارہ ٹیپ کرنے سے انگلی ہٹ جاتی ہے، اسی تار کے دوسرے فریٹ پر ٹیپ کرنے سے وہاں سرک جاتی ہے۔</li>
+        <li><strong>3. جانچیں:</strong> سُر فوراً شمار ہوتے ہیں۔ کارڈز میں جب گرفت تیار ہو تو <strong>جانچیں</strong> پر ٹیپ کریں۔</li>
+        <li><strong>4. غلطیاں:</strong> صرف وہی نشان زد ہوتا ہے جو درست نہیں۔ پھر <strong>مطلوبہ</strong> سے آپ سنتے ہیں کہ کارڈ کو کیسا بجنا چاہیے۔ <strong>اگلا</strong> سے حل دکھائی دیتا ہے۔</li>
+      </ul>
+
+      <h3>پانچ درجے</h3>
+      <ul class="article-steps-list">
+        <li><strong>درجہ 1، ایک سُر:</strong> چوتھے فریٹ تک خالص سُر۔ ایک درست جگہ کافی ہے، پھر حلقے باقی جگہیں دکھاتے ہیں۔</li>
+        <li><strong>درجہ 2، تمام جگہیں:</strong> تمام بارہ سُر، حصوں میں بارہویں فریٹ تک۔ یہاں آپ ہر وہ جگہ ڈھونڈتے ہیں جہاں سُر موجود ہے۔</li>
+        <li><strong>درجہ 3، کھلے کارڈز:</strong> کھلے تاروں والے آٹھ کارڈز۔</li>
+        <li><strong>درجہ 4، سیونتھ کارڈز:</strong> سیونتھ والے آٹھ کھلے کارڈز۔</li>
+        <li><strong>درجہ 5، بیری اور پاور کورڈز:</strong> نویں فریٹ تک سرکنے والی شکلیں، کھلے تاروں کے بغیر۔</li>
+      </ul>
+      <p>درجہ 1 اور 2 باس کے لیے بھی ہیں، کارڈز والے درجے صرف گٹار کے لیے۔</p>
+
+      <h3>گرفت کب مانی جاتی ہے</h3>
+      <ul class="article-steps-list">
+        <li><strong>صرف کارڈ کے سُر:</strong> کوئی سُر باہر کا نہیں اور کوئی کم نہیں۔ سیونتھ کارڈز میں ففتھ چھوٹ سکتا ہے، جیسے عام C7 میں۔</li>
+        <li><strong>جڑ سب سے نیچے:</strong> سب سے نیچا سُر کارڈ کی جڑ ہے۔</li>
+        <li><strong>بجانے کے قابل:</strong> چار انگلیاں کافی ہیں۔ سب سے مشہور گرفت ہونا ضروری نہیں، اور اکثر تین تار ہی کافی ہوتے ہیں۔</li>
+        <li><strong>جن تاروں کو نہ چھوا ہو:</strong> وہ خاموش رہتے ہیں۔</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>کی بورڈ کے ساتھ</h4>
+        <p>تیر والی کلیدیں آپ کو فریٹ بورڈ پر حرکت دیتی ہیں، Enter یا اسپیس سُر رکھتا ہے، Delete تار خالی کرتا ہے۔ اگر کی بورڈ شارٹ کٹس آن ہوں تو عدد والی کلید موجودہ تار پر سیدھا وہی فریٹ رکھ دیتی ہے۔</p>
+      </div>
+    `,
+    ar: `
+      <h3>كيف تسير الجولة</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. اقرأ:</strong> تذكر المنصة نغمة أو تآلفًا. رقبة الجيتار مرتّبة كما في التابلاتشر، والوتر الحادّ في الأعلى.</li>
+        <li><strong>2. ضع:</strong> انقر على وتر وحاجز. كل نقرة تُسمع. انقر مرة أخرى لرفع الإصبع، أو على حاجز آخر من الوتر نفسه لنقله.</li>
+        <li><strong>3. تحقّق:</strong> تُحتسب النغمات فورًا. أما في التآلفات فانقر على <strong>تحقّق</strong> عندما تصبح مسكتك جاهزة.</li>
+        <li><strong>4. الأخطاء:</strong> لا يُعلَّم إلا ما لا يناسب. وبزر <strong>مطلوب</strong> تسمع عندها كيف يجب أن يكون صوت التآلف. وبزر <strong>التالي</strong> يظهر لك الحل.</li>
+      </ul>
+
+      <h3>المستويات الخمسة</h3>
+      <ul class="article-steps-list">
+        <li><strong>المستوى 1، نغمة واحدة:</strong> نغمات طبيعية حتى الحاجز 4. يكفي موضع صحيح واحد، ثم تُظهر الحلقات المواضع الأخرى.</li>
+        <li><strong>المستوى 2، كل المواضع:</strong> النغمات الاثنتا عشرة كلها، في مقاطع حتى الحاجز 12. هنا تبحث عن كل موضع توجد فيه النغمة.</li>
+        <li><strong>المستوى 3، تآلفات مفتوحة:</strong> ثمانية تآلفات بأوتار مطلقة.</li>
+        <li><strong>المستوى 4، تآلفات سباعية:</strong> ثمانية تآلفات مفتوحة مع السابعة.</li>
+        <li><strong>المستوى 5، الباريه والباور كورد:</strong> أشكال قابلة للنقل حتى الحاجز 9، دون أوتار مطلقة.</li>
+      </ul>
+      <p>المستويان 1 و2 متاحان للباص أيضًا، أما مستويات التآلفات فللجيتار فقط.</p>
+
+      <h3>متى تُحتسب المسكة</h3>
+      <ul class="article-steps-list">
+        <li><strong>نغمات التآلف فقط:</strong> لا نغمة غريبة ولا نغمة ناقصة. في التآلفات السباعية يمكن أن تغيب الخامسة، كما في C7 المعتاد.</li>
+        <li><strong>النغمة الأساسية في الأسفل:</strong> أخفض نغمة هي النغمة الأساسية.</li>
+        <li><strong>قابلة للعزف:</strong> تكفي أربع أصابع. ليس من الضروري أن تكون المسكة الأشهر، وغالبًا ما تكفي ثلاثة أوتار.</li>
+        <li><strong>الأوتار التي لم تلمسها:</strong> تبقى صامتة.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>باستخدام لوحة المفاتيح</h4>
+        <p>تنقلك الأسهم على رقبة الجيتار، ويضع Enter أو مفتاح المسافة نغمة، ويُفرغ Delete الوتر. وإذا كانت اختصارات لوحة المفاتيح مفعّلة، يضع الرقم الحاجز مباشرة على الوتر الحالي.</p>
+      </div>
+    `
+  })
+});

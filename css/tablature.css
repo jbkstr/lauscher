@@ -210,7 +210,19 @@
   height: auto;
 }
 
-/* ---------- Tabulatur-Seite: Auswahl „Gitarre/Bass“ unter den Teilen ---------- */
+/* ---------- Tabulatur-Seite ---------- */
+/* Alle fünf Reiter in einer Zeile, auch in langen Sprachen auf schmalen Handys */
+@media (max-width: 400px) {
+  .notation-key-quick-row:has(> [data-tablature-page]) {
+    gap: 5px;
+  }
+
+  .k-filter-pill[data-tablature-page] {
+    padding-inline: 8.5px;
+  }
+}
+
+/* Auswahl „Gitarre/Bass“ unter den Teilen */
 .tab-instrument-group {
   margin-top: 10px;
 }
@@ -550,5 +562,250 @@
 
 /* Stützräder zeigen denselben Hinweis schon in ihrer Leiste */
 #viewExercise:has(.tab-chords-grid) #centralStageCard.is-coach-scaffold:not(.stage-wrong):not(.stage-target):not(.stage-celebrate) > .stage-desc {
+  display: none;
+}
+
+/* ---------- Griffbrett zum Antippen (js/tab-input.js) ---------- */
+/* Spalten wie in TAB_INPUT_NAME_PX und TAB_INPUT_TAIL_PX. Der Rest rechts zeigt die schwingende Saite auch hinter dem letzten Bund. */
+.tab-input {
+  --tab-input-name: 24px;
+  --tab-input-tail: 14px;
+  --tab-input-row: clamp(44px, 6.2vh, 56px);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--fb-board-bg);
+}
+
+.tab-input-board {
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-input-row,
+.tab-input-numbers {
+  display: grid;
+  grid-template-columns: var(--tab-input-name) repeat(5, minmax(0, 1fr)) var(--tab-input-tail);
+}
+
+.tab-input-row {
+  position: relative;
+  height: var(--tab-input-row);
+}
+
+.tab-input .fb-string-wire,
+.tab-input .fb-string-vibe-svg {
+  left: var(--tab-input-name);
+}
+
+.tab-input .fb-string-vibe-svg {
+  width: calc(100% - var(--tab-input-name));
+  height: 100%;
+}
+
+.tab-input-row.is-wound .fb-string-wire {
+  background-color: var(--fb-string-wound);
+}
+
+.tab-input-name {
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--raccoon-mid);
+}
+
+.tab-input-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 2px solid var(--fb-fret-wire);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Sattel */
+.tab-input-cell.is-open {
+  border-right: 5px solid var(--fb-nut-wire);
+  background: var(--fb-nut-bg);
+}
+
+.tab-input-cell.has-inlay::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fb-inlay-color);
+  transform: translate(-50%, 50%);
+}
+
+.tab-input-cell:focus-visible {
+  z-index: 5;
+  outline: 3px solid var(--sage-strong);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+
+/* Einführung: diese Felder antippen */
+.tab-input-cell.is-hint::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 3;
+  border: 2.5px dashed var(--peach-strong);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.tab-input-dot {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 5px;
+  border: 2.2px solid transparent;
+  border-radius: 16px;
+  background: var(--raccoon-dark);
+  color: var(--fb-board-bg);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tab-input-dot small {
+  font-size: 0.72rem;
+}
+
+.tab-input-dot:is(.is-ok, .is-show) {
+  background: var(--fb-tone-bg);
+  color: var(--fb-tone-fg);
+}
+
+.tab-input-dot.is-err {
+  border: 2.2px dashed var(--status-err-text);
+  background: var(--surface-warm);
+  color: var(--status-err-text);
+}
+
+/* Passt auch: Ring statt Fläche */
+.tab-input-dot.is-more {
+  border-color: var(--fb-tone-bg);
+  background: var(--fb-board-bg);
+  color: var(--fb-tone-bg);
+}
+
+.tab-input-dot.is-playing {
+  box-shadow: 0 0 0 4px var(--peach);
+  transform: scale(1.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-input-dot {
+    transition: none;
+  }
+  .tab-input-dot.is-playing {
+    transform: none;
+  }
+}
+
+.tab-input-numbers {
+  flex: none;
+  height: 16px;
+  color: var(--raccoon-mid);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+.tab-input-numbers .is-first {
+  color: var(--raccoon-dark);
+}
+
+/* ---------- Übung „Griffe setzen“ (js/tab-place.js) ---------- */
+#viewExercise .degrees-grid.tab-place-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+}
+
+.tab-place-foot {
+  display: flex;
+  gap: 8px;
+}
+
+#viewExercise .tab-place-foot button {
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 8px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+#viewExercise .tab-place-foot button[hidden] {
+  display: none;
+}
+
+#viewExercise .tab-place-foot .btn-primary-action {
+  display: flex;
+  flex-grow: 1.35;
+  align-items: center;
+  border-radius: 22px;
+  font-weight: 800;
+}
+
+#viewExercise .tab-place-foot .btn-tool {
+  border: 1.5px solid var(--border-soft);
+  background: var(--surface-white);
+  box-shadow: none;
+  color: var(--raccoon-dark);
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+/* Gesperrt nicht durch Deckkraft, sonst fehlt der Schrift Kontrast */
+#viewExercise .tab-place-foot button:disabled {
+  background: var(--surface-warm);
+  box-shadow: none;
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* Die Bühne sagt schon, was zu tun ist. So bleiben die Felder auch auf kleinen Handys groß. */
+#viewExercise:has(.tab-place-grid) :is(#barsGrid, .bottom-dock > .input-header) {
+  display: none;
+}
+
+#viewExercise:has(.tab-place-grid) #exerciseModuleCard .module-header {
+  margin-bottom: 0;
+}
+
+/* Stützräder zeigen denselben Hinweis schon in ihrer Leiste */
+#viewExercise:has(.tab-place-grid) #centralStageCard.is-coach-scaffold:not(.stage-wrong):not(.stage-target):not(.stage-celebrate) > .stage-desc {
   display: none;
 }

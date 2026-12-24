@@ -273,6 +273,10 @@ const SUITES = {
     title: "Akkorde im Tab – Griffe, genau eine richtige Antwort, Texte ohne Verrat, Auswertung, Hörpaar und Einbindung",
     files: ["js/tab-chords.js", "js/tablature.js", "js/fretboard.js", "js/catalogs.js", "js/playback.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
   },
+  "tab-place": {
+    title: "Griffe setzen – Töne, Regel für eigene Griffe, Texte ohne Verrat, Auswertung, Griffbrett-Baustein und Einbindung",
+    files: ["js/tab-place.js", "js/tab-input.js", "js/tab-chords.js", "js/tablature.js", "js/fretboard.js", "js/catalogs.js", "js/playback.js", "js/homework.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
   "tablature": {
     title: "Tabulatur (Tab-Bild, Vorlesetext, Tab im Griffbrett)",
     files: ["js/tablature.js", "css/tablature.css", "js/fretboard.js"]

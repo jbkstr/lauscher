@@ -226,6 +226,28 @@ module.exports = (t) => {
         }
       };
     }
+    if (type === "tab-place") {
+      const tap = ({ s, f }) => { if (!ex.isSolved) sb.handleAnswer(`${s}-${f}`, null); };
+      return {
+        name: type,
+        async correct() {
+          if (!ex.isChord) { ex.spots.forEach(tap); return; }
+          sb.clearTabPlaceStrings(ex);
+          ex.grip.forEach((f, s) => { if (f >= 0) tap({ s, f }); });
+          sb.handleAnswer("check", null);
+        },
+        async wrong() {
+          if (!ex.isChord) {
+            const isSpot = f => ex.spots.some(spot => spot.s === 0 && spot.f === f);
+            tap({ s: 0, f: isSpot(ex.from) ? ex.from + 1 : ex.from });
+            return;
+          }
+          // Ein einzelner Ton ist nie ein Akkord
+          tap({ s: 0, f: ex.from });
+          sb.handleAnswer("check", null);
+        }
+      };
+    }
     if (type === "jazz-progressions") {
       return {
         name: type,

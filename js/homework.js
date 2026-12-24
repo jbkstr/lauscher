@@ -582,7 +582,7 @@ function sanitizeHomeworkPayload(raw) {
   if (mode === "midi-interval" && PRACTICE_OPTION_RULES.midiIntervalDirection.includes(raw.midiIntervalDirection) && raw.midiIntervalDirection !== "up") {
     out.midiIntervalDirection = raw.midiIntervalDirection;
   }
-  if (TAB_INSTRUMENT_MODES.includes(mode) && raw.tabInstrument === "bass") out.tabInstrument = "bass";
+  if (hasTabInstrumentChoice(mode, out.level) && raw.tabInstrument === "bass") out.tabInstrument = "bass";
 
   return out;
 }

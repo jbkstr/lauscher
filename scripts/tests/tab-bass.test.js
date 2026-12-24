@@ -233,11 +233,11 @@ module.exports = t => {
     assert.equal(sb.snapshotPracticeMixSettings().tabInstrument, "bass");
   });
 
-  t.test("Tabulatur-Seite: Auswahl und Kopfhörer-Hinweis nur bei „Lesen“ und „Hören“", { tier: "fast" }, ctx => {
+  t.test("Tabulatur-Seite: Auswahl und Kopfhörer-Hinweis nur bei „Lesen“, „Hören“ und „Setzen“", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     for (const instrument of ["guitar", "bass"]) {
       state.settings.tabInstrument = instrument;
-      for (const [page, hasChoice] of [["tab-read", true], ["tab-ear", true], ["tab-symbols", false], ["tab-chords", false]]) {
+      for (const [page, hasChoice] of [["tab-read", true], ["tab-ear", true], ["tab-place", true], ["tab-symbols", false], ["tab-chords", false]]) {
         state.settings.mode = page;
         const html = sb.renderTablaturePageHtml();
         assert.equal(html.includes("data-tab-instrument-choice"), hasChoice, page);

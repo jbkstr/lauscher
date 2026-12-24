@@ -1,7 +1,7 @@
 // =====================================================
 // TABULATUR (Griffschrift für Gitarre und Bass): Zeichner, Vorlesetext & Abspielen
 // Genutzt vom Griffbrett (js/fretboard.js, Schalter „Als Tab“), vom Wissensmodul „Tabulatur“ (knowledge.js) und von den
-// Übungen js/tab-read.js, js/tab-ear.js, js/tab-symbols.js und js/tab-chords.js.
+// Übungen js/tab-read.js, js/tab-ear.js, js/tab-symbols.js, js/tab-chords.js und js/tab-place.js.
 // Saiten wie dort: Index 0 = tiefste Saite. Gezeichnet wird die höchste oben.
 // =====================================================
 "use strict";
@@ -43,7 +43,7 @@ const TAB_MUTED = Object.freeze({ sound: "guitar-muted", fret: 3, durSec: 0.06, 
 // Ein einzelnes x bleibt eine Saite. minDurSec hebt die übliche Mindestdauer auf, sonst klänge der Klick wie ein kurzer Ton.
 const TAB_MUTED_ONE = Object.freeze({ sound: "guitar-muted-one", durSec: 0.012, releaseSec: 0.14, gain: 1.2 });
 
-/** Gewähltes Instrument für „Tabs lesen“ und „Tab nach Gehör“. Ohne eigene Wahl entscheidet das Musiker-Profil. */
+/** Gewähltes Instrument für Tab-Übungen, die es für Gitarre und Bass gibt (hasTabInstrumentChoice). Ohne eigene Wahl entscheidet das Musiker-Profil. */
 function getTabInstrument() {
   const chosen = state.settings.tabInstrument;
   if (TAB_INSTRUMENTS[chosen]) return chosen;

@@ -11,7 +11,6 @@
 // Stopp-Funktionen, die bewusst NICHT im Hintergrund-Stopp hängen (mit Begründung)
 const BACKGROUND_STOP_ALLOWLIST = new Map([
   ["stopWaveAnimation", "reine Canvas-Animation im Wissen; der Wellen-Ton läuft über audioEngine und endet mit stopPlayback()"],
-  ["stopFretboardStringVibrations", "reine Saiten-Animation; Klang endet über stopFretboardSession/stopPlayback"],
   ["stopWarmupSirenAnimation", "reine Animation; Einsingen pausiert über pauseWarmupSession"],
   ["stopWarmupBreathPhaseTimer", "Atem-Anzeige; Einsingen pausiert über pauseWarmupSession"],
   ["stopBreakReminderTicker", "Pausen-Erinnerung ohne Klang"],
