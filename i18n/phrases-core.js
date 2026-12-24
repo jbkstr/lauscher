@@ -13575,5 +13575,265 @@ registerColocatedPhrases({
     ur: "ٹیب پڑھنا: لکیریں، اعداد، تال اور علامتیں",
     tr: "Tab okuma: çizgiler, sayılar, ritim ve çalış işaretleri",
     ar: "قراءة التابلاتشر: خطوط وأرقام وإيقاع وعلامات"
+  },
+  "Deine erste Hörrunde darf winzig sein: Play tippen, zuhören, raten. Fehler gehören dazu.": {
+    fr: "Ta première séance d’écoute peut être toute petite : touche Play, écoute, devine. Les erreurs en font partie.",
+    es: "Tu primera ronda de escucha puede ser mínima: toca Play, escucha y prueba. Equivocarse forma parte del camino.",
+    it: "Il tuo primo giro d’ascolto può essere piccolissimo: tocca Play, ascolta, prova a indovinare. Sbagliare fa parte del gioco.",
+    pl: "Pierwsza runda słuchania może być całkiem mała: dotknij Play, posłuchaj, zgadnij. Błędy są częścią nauki.",
+    uk: "Перше коло слухання може бути зовсім маленьким: торкнись Play, послухай, вгадай. Помилки — це частина навчання.",
+    ur: "سننے کا پہلا راؤنڈ بالکل چھوٹا ہو سکتا ہے: Play دبائیں، سنیں، اندازہ لگائیں۔ غلطیاں سیکھنے کا حصہ ہیں۔",
+    tr: "İlk dinleme turun minicik olabilir: Play’e dokun, dinle, tahmin et. Hatalar da işin parçası.",
+    ar: "يمكن أن تكون جولة الاستماع الأولى صغيرة جدًا: اضغط Play واستمع وخمّن. الأخطاء جزء من التعلّم."
+  },
+  "Neugierig, was du schon hörst? Probier eine einzige Aufgabe, mehr muss es nicht sein.": {
+    fr: "Envie de savoir ce que tu entends déjà ? Essaie un seul exercice, pas besoin de plus.",
+    es: "¿Quieres saber qué reconoces ya de oído? Prueba un solo ejercicio, no hace falta más.",
+    it: "Vuoi scoprire che cosa riconosci già a orecchio? Prova un solo esercizio, non serve altro.",
+    pl: "Ciekawi cię, co już słyszysz? Spróbuj jednego zadania, więcej nie trzeba.",
+    uk: "Цікаво, що ти вже чуєш? Спробуй одне-єдине завдання, більше й не треба.",
+    ur: "جاننا چاہتے ہیں کہ آپ کے کان ابھی کیا پہچانتے ہیں؟ صرف ایک مشق آزمائیں، اتنا ہی کافی ہے۔",
+    tr: "Şimdiden neler duyabildiğini merak ediyor musun? Tek bir alıştırma dene, fazlası gerekmez.",
+    ar: "هل يدفعك الفضول لمعرفة ما تميّزه أذنك الآن؟ جرّب تمرينًا واحدًا فقط، فهذا يكفي."
+  },
+  "Gestern geübt, heute kurz wiederholt: Mit etwas Abstand bleibt Gehörtes besser hängen.": {
+    fr: "Pratique hier, petite révision aujourd’hui : avec un peu de recul, les sons restent mieux en mémoire.",
+    es: "Ayer práctica, hoy un breve repaso: con algo de distancia, lo escuchado se fija mejor.",
+    it: "Ieri pratica, oggi un breve ripasso: con un po’ di distanza, i suoni restano più impressi.",
+    pl: "Wczoraj ćwiczenia, dziś krótka powtórka: z małym odstępem dźwięki lepiej zapadają w pamięć.",
+    uk: "Учора вправи, сьогодні коротке повторення: з невеликою перервою почуте краще запам’ятовується.",
+    ur: "کل مشق، آج مختصر دہرائی: تھوڑے وقفے کے بعد سنی ہوئی آوازیں بہتر یاد رہتی ہیں۔",
+    tr: "Dün alıştırma, bugün kısa bir tekrar: Araya biraz zaman girince duydukların daha iyi yerleşir.",
+    ar: "تمرين أمس ومراجعة قصيرة اليوم: مع فاصل زمني صغير يثبت ما تسمعه بشكل أفضل."
+  },
+  "Eine Nacht später: Was ist von „{topic}“ hängen geblieben? Ein paar Aufgaben zeigen es dir.": {
+    fr: "Une nuit plus tard : que reste-t-il de « {topic} » ? Quelques exercices te le diront.",
+    es: "Una noche después: ¿qué se te ha quedado de «{topic}»? Unos pocos ejercicios te lo dirán.",
+    it: "Una notte dopo: che cosa ti è rimasto di «{topic}»? Bastano pochi esercizi per scoprirlo.",
+    pl: "Jedna noc później: ile zostało w uchu z „{topic}”? Pokaże to kilka zadań.",
+    uk: "Минула ніч: що запам’яталося з теми «{topic}»? Кілька завдань покажуть.",
+    ur: "ایک رات بعد: «{topic}» میں سے کیا یاد رہا؟ چند مشقیں بتا دیں گی۔",
+    tr: "Bir gece sonra: “{topic}” konusundan aklında ne kaldı? Birkaç alıştırma bunu gösterir.",
+    ar: "بعد ليلة واحدة: ما الذي بقي في أذنك من «{topic}»؟ بضعة تمارين تكشف لك ذلك."
+  },
+  "Gestern hast du die Prüfung „{topic}“ bestanden. Heute darf es etwas Leichtes sein, zum Beispiel „Heute nur hören“.": {
+    fr: "Hier, tu as réussi l’examen « {topic} ». Aujourd’hui, place à plus léger, par exemple « Aujourd’hui, juste écouter ».",
+    es: "Ayer aprobaste el examen «{topic}». Hoy puede ser algo ligero, por ejemplo «Hoy, solo escuchar».",
+    it: "Ieri hai superato l’esame «{topic}». Oggi va bene qualcosa di leggero, per esempio «Oggi solo ascolto».",
+    pl: "Wczorajszy egzamin „{topic}” zdany. Dziś może być coś lekkiego, na przykład „Dziś tylko słuchanie”.",
+    uk: "Учорашній іспит «{topic}» складено. Сьогодні можна щось легке, наприклад «Сьогодні лише слухаю».",
+    ur: "آپ نے کل «{topic}» کا امتحان پاس کیا۔ آج کچھ ہلکا بھی ٹھیک ہے، مثلاً «آج صرف سننا»۔",
+    tr: "Dün “{topic}” sınavını geçtin. Bugün hafif bir şey olabilir, örneğin “Bugün sadece dinle”.",
+    ar: "اجتزت أمس اختبار «{topic}». يمكن أن يكون اليوم خفيفًا، مثل «اليوم استماع فقط»."
+  },
+  "Bei „{topic}“ ist eine sichere Stufe wieder dran. {n} Aufgaben genügen zum Auffrischen.": {
+    fr: "Un niveau acquis en « {topic} » est à revoir. {n} exercices suffisent pour le rafraîchir.",
+    es: "Toca repasar un nivel dominado de «{topic}». Con {n} ejercicios basta para refrescarlo.",
+    it: "È il momento di ripassare un livello sicuro di «{topic}». Bastano {n} esercizi per rinfrescarlo.",
+    pl: "Czas odświeżyć opanowany poziom w „{topic}”. Wystarczą {n} zadania.",
+    uk: "Час освіжити закріплений рівень у «{topic}». Достатньо {n} завдань.",
+    ur: "«{topic}» کے ایک پختہ درجے کی دہرائی کا وقت ہے۔ تازہ کرنے کے لیے {n} مشقیں کافی ہیں۔",
+    tr: "“{topic}” konusunda sağlam bir seviyenin tekrar zamanı geldi. Tazelemek için {n} alıştırma yeter.",
+    ar: "حان وقت مراجعة مستوى متقن في «{topic}». تكفي {n} تمارين لتنشيطه."
+  },
+  "Du musst nichts aufholen. Fang einfach mit etwas Vertrautem an.": {
+    fr: "Tu n’as rien à rattraper. Commence simplement par quelque chose de familier.",
+    es: "No tienes que recuperar nada. Empieza simplemente con algo conocido.",
+    it: "Non devi recuperare nulla. Comincia semplicemente da qualcosa di familiare.",
+    pl: "Nie musisz niczego nadrabiać. Zacznij po prostu od czegoś znajomego.",
+    uk: "Нічого не треба надолужувати. Просто почни з чогось знайомого.",
+    ur: "آپ کو کوئی کمی پوری نہیں کرنی۔ بس کسی مانوس چیز سے شروع کریں۔",
+    tr: "Telafi etmen gereken bir şey yok. Tanıdık bir şeyle başla, yeter.",
+    ar: "لا يوجد ما عليك تعويضه. ابدأ ببساطة بشيء مألوف."
+  },
+  "Länger nicht geübt? Vieles kommt schneller zurück, als du denkst. Eine kurze Runde reicht zum Ankommen.": {
+    fr: "Pas pratiqué depuis un moment ? Beaucoup de choses reviennent plus vite que tu ne crois. Une courte séance suffit pour reprendre.",
+    es: "¿Hace tiempo que no practicas? Mucho vuelve antes de lo que crees. Una ronda corta basta para retomar.",
+    it: "È da un po’ che non ti eserciti? Molto torna più in fretta di quanto pensi. Basta un giro breve per riprendere.",
+    pl: "Dłuższa przerwa? Wiele wraca szybciej, niż myślisz. Na początek wystarczy krótka runda.",
+    uk: "Була довша перерва? Багато що повертається швидше, ніж здається. Для початку досить короткого кола.",
+    ur: "کافی عرصے سے مشق نہیں کی؟ بہت کچھ توقع سے جلد واپس آ جاتا ہے۔ دوبارہ شروع کرنے کے لیے ایک مختصر راؤنڈ کافی ہے۔",
+    tr: "Bir süredir çalışmadın mı? Birçok şey sandığından hızlı geri gelir. Isınmak için kısa bir tur yeter.",
+    ar: "مرّ وقت دون تمرين؟ يعود الكثير أسرع مما تظن. تكفي جولة قصيرة للعودة."
+  },
+  "Das ist vorerst meine letzte Erinnerung. Wenn du Lauscher wieder öffnest, melde ich mich an deinen Tagen zurück.": {
+    fr: "C’est mon dernier rappel pour l’instant. Rouvre Lauscher et je reviendrai les jours que tu as choisis.",
+    es: "Este es mi último recordatorio por ahora. Cuando vuelvas a abrir Lauscher, regresaré en los días que elegiste.",
+    it: "Per ora questo è il mio ultimo promemoria. Quando riaprirai Lauscher, tornerò nei giorni che hai scelto.",
+    pl: "To na razie moje ostatnie przypomnienie. Gdy znów otworzysz Lauscher, wrócę w wybrane przez ciebie dni.",
+    uk: "Це поки що моє останнє нагадування. Коли знову відкриєш Lauscher, я повернуся у вибрані дні.",
+    ur: "فی الحال یہ میری آخری یاددہانی ہے۔ جب آپ Lauscher دوبارہ کھولیں گے تو آپ کے منتخب دنوں پر یاددہانی پھر آئے گی۔",
+    tr: "Bu, şimdilik son hatırlatmam. Lauscher’ı yeniden açtığında seçtiğin günlerde geri dönerim.",
+    ar: "هذا آخر تذكير مني في الوقت الحالي. عندما تفتح Lauscher من جديد، سأعود في الأيام التي اخترتها."
+  },
+  "Dein Wochenziel ({goal} Tage) ist geschafft. Alles Weitere ist Zugabe.": {
+    fr: "Ton objectif hebdo ({goal} jours) est atteint. Tout le reste, c’est du bonus.",
+    es: "Has alcanzado tu meta semanal ({goal} días). Todo lo demás es un bis.",
+    it: "Hai raggiunto il tuo obiettivo settimanale ({goal} giorni). Tutto il resto è un bis.",
+    pl: "Cel tygodniowy ({goal} dni) osiągnięty. Wszystko ponad to jest bisem.",
+    uk: "Тижневу ціль досягнуто (днів: {goal}). Усе інше — на біс.",
+    ur: "آپ کا ہفتہ وار ہدف ({goal} دن) پورا ہو گیا۔ اب جو بھی ہو، اضافی لطف ہے۔",
+    tr: "Haftalık hedefine ({goal} gün) ulaştın. Bundan sonrası bis.",
+    ar: "حققت هدفك الأسبوعي (عدد الأيام: {goal}). كل ما يأتي بعد ذلك إضافة ممتعة."
+  },
+  "Dein Wochenziel steht bei {done} von {goal} Tagen. Passt heute eine kurze Runde?": {
+    fr: "Objectif hebdo : {done} sur {goal} jours. Une courte séance trouverait-elle sa place aujourd’hui ?",
+    es: "Tu meta semanal va por {done} de {goal} días. ¿Te encaja hoy una ronda corta?",
+    it: "Il tuo obiettivo settimanale è a {done} giorni su {goal}. Oggi ci sta un giro breve?",
+    pl: "Cel tygodniowy: {done} z {goal} dni. Czy pasuje ci dziś krótka runda?",
+    uk: "Тижнева ціль: {done} із {goal} днів. Чи знайдеться сьогодні час на коротке коло?",
+    ur: "ہفتہ وار ہدف: {goal} میں سے {done} دن۔ کیا آج ایک مختصر راؤنڈ کی گنجائش ہے؟",
+    tr: "Haftalık hedefin: {done}/{goal} gün. Bugün kısa bir tur uyar mı?",
+    ar: "هدفك الأسبوعي: {done} من أصل {goal} أيام. هل تناسبك جولة قصيرة اليوم؟"
+  },
+  "Neue Woche, neuer Anfang: {goal} Übungstage hast du dir vorgenommen. Verteil sie, wie es dir passt.": {
+    fr: "Nouvelle semaine, nouveau départ : tu as prévu {goal} jours de pratique. Répartis-les comme cela t’arrange.",
+    es: "Semana nueva, nuevo comienzo: te has propuesto {goal} días de práctica. Repártelos como te venga bien.",
+    it: "Nuova settimana, nuovo inizio: il tuo obiettivo è di {goal} giorni di pratica. Distribuiscili come preferisci.",
+    pl: "Nowy tydzień, nowy początek: twój cel to {goal} dni ćwiczeń. Rozłóż je tak, jak ci pasuje.",
+    uk: "Новий тиждень, новий початок. Твоя ціль у днях занять: {goal}. Розподіли їх, як тобі зручно.",
+    ur: "نیا ہفتہ، نئی شروعات: آپ کا ہدف مشق کے {goal} دن ہے۔ انہیں اپنی سہولت سے تقسیم کریں۔",
+    tr: "Yeni hafta, yeni başlangıç: Hedefin {goal} çalışma günü. Günleri sana uyduğu gibi dağıt.",
+    ar: "أسبوع جديد وبداية جديدة. هدفك من أيام التمرّن: {goal}. وزّعها كما يناسبك."
+  },
+  "Bei „{topic}“ hast du eine Stufe sicher im Ohr. Worauf hast du als Nächstes Lust?": {
+    fr: "Tu maîtrises déjà un niveau en « {topic} ». De quoi as-tu envie maintenant ?",
+    es: "Ya dominas un nivel de «{topic}». ¿Qué te apetece ahora?",
+    it: "Hai già un livello sicuro in «{topic}». Che cosa ti va di provare adesso?",
+    pl: "Masz już opanowany poziom w „{topic}”. Na co masz teraz ochotę?",
+    uk: "У тебе вже є закріплений рівень у «{topic}». Що хочеться спробувати далі?",
+    ur: "«{topic}» میں آپ کا ایک درجہ پختہ ہے۔ اب کیا آزمانا چاہیں گے؟",
+    tr: "“{topic}” konusunda bir seviyen artık sağlam. Sırada ne denemek istersin?",
+    ar: "لديك مستوى متقن في «{topic}». ماذا تود أن تجرّب بعد ذلك؟"
+  },
+  "Sichere Stufen bei „{topic}“: {n}. Worauf hast du als Nächstes Lust?": {
+    fr: "Niveaux acquis en « {topic} » : {n}. De quoi as-tu envie maintenant ?",
+    es: "Niveles dominados en «{topic}»: {n}. ¿Qué te apetece ahora?",
+    it: "Livelli sicuri in «{topic}»: {n}. Che cosa ti va di provare adesso?",
+    pl: "Opanowane poziomy w „{topic}”: {n}. Na co masz teraz ochotę?",
+    uk: "Закріплені рівні у «{topic}»: {n}. Що хочеться спробувати далі?",
+    ur: "«{topic}» میں پختہ درجے: {n}۔ اب کیا آزمانا چاہیں گے؟",
+    tr: "“{topic}” konusunda sağlam seviyeler: {n}. Sırada ne denemek istersin?",
+    ar: "المستويات المتقنة في «{topic}»: {n}. ماذا تود أن تجرّب بعد ذلك؟"
+  },
+  "Zum Verwechseln ähnlich: {pair}. Ein kurzer Vergleich hilft beim Unterscheiden.": {
+    fr: "Faciles à confondre : {pair}. Une petite comparaison aide à les distinguer.",
+    es: "Fáciles de confundir: {pair}. Una breve comparación ayuda a distinguirlos.",
+    it: "Facili da confondere: {pair}. Un breve confronto aiuta a distinguerli.",
+    pl: "Łatwo pomylić: {pair}. Krótkie porównanie pomaga je odróżnić.",
+    uk: "Легко сплутати: {pair}. Коротке порівняння допоможе їх розрізнити.",
+    ur: "آسانی سے گڈمڈ ہونے والے: {pair}۔ مختصر موازنہ فرق پہچاننے میں مدد دیتا ہے۔",
+    tr: "Karıştırması kolay: {pair}. Kısa bir karşılaştırma ayırt etmene yardımcı olur.",
+    ar: "يسهل الخلط بينهما: {pair}. مقارنة قصيرة تساعدك على التمييز."
+  },
+  "Lust auf eine kurze Runde „{topic}“?": {
+    fr: "Envie d’une courte séance « {topic} » ?",
+    es: "¿Te apetece una ronda corta de «{topic}»?",
+    it: "Ti va un giro breve di «{topic}»?",
+    pl: "Masz ochotę na krótką rundę „{topic}”?",
+    uk: "Хочеш коротке коло «{topic}»?",
+    ur: "کیا «{topic}» کا ایک مختصر راؤنڈ کرنا چاہیں گے؟",
+    tr: "Kısa bir “{topic}” turuna ne dersin?",
+    ar: "هل تود جولة قصيرة من «{topic}»؟"
+  },
+  "Kleine Höraufgabe: Welcher Klang um dich herum ist gerade der tiefste?": {
+    fr: "Petit défi d’écoute : quel est le son le plus grave autour de toi en ce moment ?",
+    es: "Pequeño reto de escucha: ¿cuál es ahora el sonido más grave a tu alrededor?",
+    it: "Piccolo compito d’ascolto: qual è adesso il suono più grave intorno a te?",
+    pl: "Małe zadanie dla ucha: który dźwięk wokół ciebie jest teraz najniższy?",
+    uk: "Маленьке завдання для вух: який звук довкола тебе зараз найнижчий?",
+    ur: "سننے کا چھوٹا سا کام: اس وقت آپ کے ارد گرد سب سے نیچی آواز کون سی ہے؟",
+    tr: "Küçük bir dinleme görevi: Şu anda çevrendeki en pes ses hangisi?",
+    ar: "مهمة استماع صغيرة: ما أخفض صوت من حولك طبقةً الآن؟"
+  },
+  "Welches Lied hast du im Kopf? Summ die letzte Zeile: Kommt sie zur Ruhe oder bleibt sie offen?": {
+    fr: "Quelle chanson as-tu en tête ? Fredonne la dernière phrase : trouve-t-elle le repos ou reste-t-elle ouverte ?",
+    es: "¿Qué canción tienes en la cabeza? Tararea la última frase: ¿llega al reposo o queda abierta?",
+    it: "Quale canzone hai in testa? Canticchia l’ultima frase: arriva a riposo o resta aperta?",
+    pl: "Jaka piosenka chodzi ci po głowie? Zanuć ostatnią frazę: uspokaja się czy zostaje otwarta?",
+    uk: "Яка пісня крутиться в голові? Наспівай останній рядок: він приходить до спокою чи лишається відкритим?",
+    ur: "آپ کے ذہن میں کون سا گیت ہے؟ آخری سطر گنگنائیں: کیا وہ ٹھہراؤ پر آتی ہے یا کھلی رہتی ہے؟",
+    tr: "Aklında hangi şarkı var? Son dizesini mırıldan: Dinginliğe mi varıyor, açık mı kalıyor?",
+    ar: "أي أغنية تدور في رأسك؟ دندن آخر جملة: هل تصل إلى استقرار أم تبقى مفتوحة؟"
+  },
+  "Klopf einen ruhigen Puls und zähl bis acht. Bleibt er gleichmäßig?": {
+    fr: "Tape une pulsation calme et compte jusqu’à huit. Reste-t-elle régulière ?",
+    es: "Marca un pulso tranquilo y cuenta hasta ocho. ¿Se mantiene regular?",
+    it: "Batti una pulsazione calma e conta fino a otto. Resta regolare?",
+    pl: "Wystukaj spokojny puls i policz do ośmiu. Pozostaje równy?",
+    uk: "Відстукай спокійний пульс і порахуй до восьми. Він залишається рівним?",
+    ur: "ایک پرسکون تال تھپتھپائیں اور آٹھ تک گنیں۔ کیا وہ ہموار رہتی ہے؟",
+    tr: "Sakin bir nabız vuruşu tut ve sekize kadar say. Düzenli kalıyor mu?",
+    ar: "انقر نبضًا هادئًا وعدّ حتى ثمانية. هل يبقى منتظمًا؟"
+  },
+  "Achte auf das nächste Geräusch: Steigt es, fällt es oder bleibt es gleich hoch?": {
+    fr: "Écoute le prochain son : monte-t-il, descend-il ou reste-t-il à la même hauteur ?",
+    es: "Fíjate en el próximo sonido: ¿sube, baja o se mantiene a la misma altura?",
+    it: "Fai attenzione al prossimo suono: sale, scende o resta alla stessa altezza?",
+    pl: "Zwróć uwagę na następny dźwięk: wznosi się, opada czy zostaje na tej samej wysokości?",
+    uk: "Прислухайся до наступного звуку: він піднімається, опускається чи лишається на тій самій висоті?",
+    ur: "اگلی آواز پر دھیان دیں: کیا وہ اوپر جاتی ہے، نیچے آتی ہے یا ایک ہی اونچائی پر رہتی ہے؟",
+    tr: "Duyacağın ilk sese dikkat et: Yükseliyor mu, alçalıyor mu, aynı perdede mi kalıyor?",
+    ar: "انتبه إلى الصوت التالي: هل يصعد أم يهبط أم يبقى على الطبقة نفسها؟"
+  },
+  "Deine Tagesrunde dauert rund {n} Minuten. Passt sie gerade?": {
+    fr: "Ta séance du jour dure environ {n} minutes. C’est le bon moment ?",
+    es: "Tu ronda diaria dura unos {n} minutos. ¿Te viene bien ahora?",
+    it: "Il tuo giro del giorno dura circa {n} minuti. Va bene adesso?",
+    pl: "Runda dnia trwa około {n} min. Pasuje ci teraz?",
+    uk: "Щоденне коло триває приблизно {n} хв. Зараз зручно?",
+    ur: "آپ کا روزانہ راؤنڈ تقریباً {n} منٹ کا ہے۔ کیا ابھی مناسب وقت ہے؟",
+    tr: "Günlük turun yaklaşık {n} dakika sürüyor. Şu an uygun mu?",
+    ar: "مدة جولتك اليومية بالدقائق: نحو {n}. هل الوقت مناسب الآن؟"
+  },
+  "Etwas Vertrautes oder etwas Neues? Heute entscheidest du.": {
+    fr: "Du familier ou du nouveau ? Aujourd’hui, c’est toi qui choisis.",
+    es: "¿Algo conocido o algo nuevo? Hoy decides tú.",
+    it: "Qualcosa di familiare o qualcosa di nuovo? Oggi decidi tu.",
+    pl: "Coś znajomego czy coś nowego? Dziś ty decydujesz.",
+    uk: "Щось знайоме чи щось нове? Сьогодні вирішуєш ти.",
+    ur: "کچھ مانوس یا کچھ نیا؟ آج فیصلہ آپ کا ہے۔",
+    tr: "Tanıdık bir şey mi, yeni bir şey mi? Bugün karar senin.",
+    ar: "شيء مألوف أم شيء جديد؟ القرار لك اليوم."
+  },
+  "Tipp: Häng deine Tagesrunde an etwas Festes, etwa nach dem Frühstück oder vor dem Instrument. So wird sie leichter zur Gewohnheit.": {
+    fr: "Astuce : associe ta séance du jour à un moment fixe, après le petit-déjeuner ou avant de jouer. L’habitude vient plus facilement.",
+    es: "Consejo: une tu ronda diaria a algo fijo, como después del desayuno o antes de tocar. Así se vuelve hábito más fácilmente.",
+    it: "Consiglio: lega il giro del giorno a un momento fisso, come dopo colazione o prima di suonare. Così diventa più facilmente un’abitudine.",
+    pl: "Wskazówka: połącz rundę dnia z czymś stałym, np. po śniadaniu lub przed grą na instrumencie. Łatwiej wejdzie w nawyk.",
+    uk: "Порада: прив’яжи щоденне коло до чогось сталого, як-от після сніданку чи перед грою на інструменті. Так легше виробити звичку.",
+    ur: "مشورہ: روزانہ راؤنڈ کو کسی مقررہ وقت سے جوڑیں، جیسے ناشتے کے بعد یا ساز بجانے سے پہلے۔ یوں عادت آسانی سے بنتی ہے۔",
+    tr: "İpucu: Günlük turunu sabit bir şeye bağla; örneğin kahvaltı sonrasına ya da çalgından öncesine. Böylece daha kolay alışkanlık olur.",
+    ar: "نصيحة: اربط جولتك اليومية بأمر ثابت، مثل ما بعد الفطور أو قبل العزف. هكذا تصبح عادة بسهولة أكبر."
+  },
+  "Gerade unpassend? Such dir einen Moment, der heute ohnehin kommt, zum Beispiel nach dem Essen.": {
+    fr: "Pas le bon moment ? Choisis-en un qui viendra de toute façon aujourd’hui, par exemple après le repas.",
+    es: "¿No es buen momento? Elige uno que hoy llegará de todos modos, por ejemplo después de comer.",
+    it: "Non è il momento giusto? Scegline uno che oggi arriverà comunque, per esempio dopo mangiato.",
+    pl: "Nie pora? Wybierz moment, który i tak dziś nadejdzie, na przykład po posiłku.",
+    uk: "Зараз незручно? Вибери момент, який сьогодні все одно настане, наприклад після їжі.",
+    ur: "ابھی مناسب وقت نہیں؟ آج کا کوئی ایسا لمحہ چنیں جو ویسے بھی آئے گا، مثلاً کھانے کے بعد۔",
+    tr: "Şu an uygun değil mi? Bugün nasılsa gelecek bir an seç, örneğin yemekten sonrasını.",
+    ar: "الوقت غير مناسب؟ اختر لحظة ستأتي اليوم على أي حال، مثل ما بعد الطعام."
+  },
+  "Kurz und öfter hilft deinem Gehör mehr als lang und selten. Heute eine kurze Runde?": {
+    fr: "Peu mais souvent aide plus ton oreille que longtemps mais rarement. Une courte séance aujourd’hui ?",
+    es: "Poco y a menudo ayuda más a tu oído que mucho y de vez en cuando. ¿Una ronda corta hoy?",
+    it: "Poco ma spesso aiuta l’orecchio più di tanto ma di rado. Oggi un giro breve?",
+    pl: "Krótko, a częściej pomaga uchu bardziej niż długo, a rzadko. Dziś krótka runda?",
+    uk: "Коротко, але частіше — корисніше для слуху, ніж довго, але зрідка. Сьогодні коротке коло?",
+    ur: "تھوڑا مگر بار بار سننا، زیادہ مگر کبھی کبھار سے بہتر ہے۔ آج ایک مختصر راؤنڈ؟",
+    tr: "Kısa ama sık çalışmak, kulağına uzun ama seyrek çalışmaktan daha iyi gelir. Bugün kısa bir tur?",
+    ar: "القليل المتكرر يفيد أذنك أكثر من الطويل النادر. جولة قصيرة اليوم؟"
+  },
+  "Keine Lust auf Aufgaben? In der Tagesrunde gibt es auch „Heute nur hören“.": {
+    fr: "Pas envie d’exercices ? La séance du jour propose aussi « Aujourd’hui, juste écouter ».",
+    es: "¿Sin ganas de ejercicios? La ronda diaria también ofrece «Hoy, solo escuchar».",
+    it: "Non hai voglia di esercizi? Nel giro del giorno c’è anche «Oggi solo ascolto».",
+    pl: "Nie masz ochoty na zadania? W rundzie dnia jest też „Dziś tylko słuchanie”.",
+    uk: "Не хочеться завдань? У щоденному колі є також «Сьогодні лише слухаю».",
+    ur: "مشقوں کا دل نہیں؟ روزانہ راؤنڈ میں «آج صرف سننا» بھی موجود ہے۔",
+    tr: "Canın alıştırma istemiyor mu? Günlük turda “Bugün sadece dinle” de var.",
+    ar: "لا رغبة لك في التمارين؟ في جولة اليوم أيضًا «اليوم استماع فقط»."
   }
 });

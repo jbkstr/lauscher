@@ -10339,11 +10339,27 @@ registerColocatedStatic({
   },
   "settings.localReminderTimeHint": {
     de: "Am leichtesten wird es zur Gewohnheit, wenn du etwas Festes wählst, zum Beispiel nach dem Frühstück oder vor dem Instrument.",
-    en: "It becomes a habit most easily when linked to something fixed, like after breakfast or before you play your instrument."
+    en: "It becomes a habit most easily when linked to something fixed, like after breakfast or before you play your instrument.",
+    fr: "L’habitude vient plus facilement si tu choisis un repère fixe, par exemple après le petit-déjeuner ou avant de jouer de ton instrument.",
+    es: "Se convierte en hábito más fácilmente si eliges algo fijo, por ejemplo después del desayuno o antes de tocar tu instrumento.",
+    it: "Diventa più facilmente un’abitudine se scegli un momento fisso, per esempio dopo colazione o prima di suonare il tuo strumento.",
+    pl: "Najłatwiej wejdzie w nawyk, gdy wybierzesz coś stałego, na przykład po śniadaniu lub przed grą na instrumencie.",
+    uk: "Звичка виробляється найлегше, якщо вибрати щось стале, наприклад після сніданку чи перед грою на інструменті.",
+    ur: "عادت سب سے آسانی سے تب بنتی ہے جب آپ کوئی مقررہ وقت چنیں، مثلاً ناشتے کے بعد یا ساز بجانے سے پہلے۔",
+    tr: "Sabit bir an seçersen en kolay alışkanlığa dönüşür; örneğin kahvaltıdan sonra ya da çalgını çalmadan önce.",
+    ar: "يصبح الأمر عادة بأسهل صورة إذا اخترت وقتًا ثابتًا، مثل ما بعد الفطور أو قبل العزف على آلتك."
   },
   "settings.localReminderRhythmHint": {
     de: "Hast du an dem Tag schon geübt, kommt keine Erinnerung. Öffnest du Lauscher länger nicht, werden sie seltener und hören nach sechs Wochen auf.",
-    en: "If you've already practised that day, there's no reminder. If you don't open Lauscher for a while, they become less frequent and stop after six weeks."
+    en: "If you've already practised that day, there's no reminder. If you don't open Lauscher for a while, they become less frequent and stop after six weeks.",
+    fr: "Si tu as déjà pratiqué ce jour-là, aucun rappel n’arrive. Si tu n’ouvres pas Lauscher pendant un moment, ils s’espacent, puis s’arrêtent au bout de six semaines.",
+    es: "Si ese día ya has practicado, no llega ningún recordatorio. Si pasas un tiempo sin abrir Lauscher, se espacian y cesan a las seis semanas.",
+    it: "Se quel giorno hai già fatto pratica, non arriva alcun promemoria. Se non apri Lauscher per un po’, si diradano e dopo sei settimane si fermano.",
+    pl: "W dniu, w którym były już ćwiczenia, przypomnienie nie przychodzi. Gdy dłużej nie otwierasz Lauscher, pojawiają się rzadziej, a po sześciu tygodniach ustają.",
+    uk: "Якщо того дня вже були вправи, нагадування не буде. Якщо довго не відкривати Lauscher, вони приходитимуть рідше, а через шість тижнів припиняться.",
+    ur: "اگر آپ اس دن مشق کر چکے ہوں تو یاددہانی نہیں آتی۔ اگر آپ کچھ عرصہ Lauscher نہ کھولیں تو یہ کم ہو جاتی ہیں اور چھ ہفتوں بعد رک جاتی ہیں۔",
+    tr: "O gün zaten çalıştıysan hatırlatma gelmez. Lauscher’ı uzun süre açmazsan hatırlatmalar seyrekleşir ve altı hafta sonra durur.",
+    ar: "إذا تمرّنت في ذلك اليوم فلن يصلك تذكير. وإذا لم تفتح Lauscher لفترة، تقلّ التذكيرات ثم تتوقف بعد ستة أسابيع."
   },
   "settings.localReminderHourDownAria": {
     de: "Stunde verringern",
