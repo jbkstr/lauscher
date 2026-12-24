@@ -635,7 +635,15 @@ registerData("TABLATURE_REFERENCE_COPY", {
   }),
   sec4Article: text({
     "de": "Artikel: Stimmt dieser Tab? →",
-    "en": "Article: Is This Tab Right? →"
+    "en": "Article: Is This Tab Right? →",
+    "fr": "Article : Cette tablature est-elle juste ? →",
+    "es": "Artículo: ¿Es correcta esta tablatura? →",
+    "it": "Articolo: Questa tablatura è giusta? →",
+    "pl": "Artykuł: Czy ta tabulatura się zgadza? →",
+    "tr": "Makale: Bu Tab Doğru mu? →",
+    "uk": "Стаття: Чи правильна ця табулатура? →",
+    "ur": "مضمون: کیا یہ ٹیب درست ہے؟ →",
+    "ar": "مقالة: هل هذا التابلاتشر صحيح؟ →"
   }),
   sec5Tag: text({
     "de": "5. Spielzeichen",

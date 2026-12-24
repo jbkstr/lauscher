@@ -3053,7 +3053,7 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
         </div>
 
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-jump-ref="tablature">Knowledge: Tablature →</button>
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Theory: Tablature →</button>
         </div>
       </div>
     `}];
