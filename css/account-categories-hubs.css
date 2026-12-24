@@ -1870,6 +1870,18 @@ button.account-row:focus-visible {
   height: 16px;
 }
 
+/* Unter 360 px: Platz für lange Titelwörter („Farbsehschwächen“), sonst brechen sie mitten im Wort */
+@media (max-width: 359px) {
+  #settingsBackdrop .settings-modal-header {
+    gap: 0.4rem;
+    padding-inline: 0.75rem;
+  }
+
+  #settingsBackdrop .settings-modal-header .settings-sub-title {
+    font-size: 0.95rem;
+  }
+}
+
 #settingsBackdrop .settings-sub-back:focus:not(:focus-visible) {
   outline: none;
 }
@@ -2451,6 +2463,33 @@ button.account-row:focus-visible {
 #settingsBackdrop .settings-theme-card.active .theme-status {
   color: var(--status-ok-text);
   font-weight: 700;
+}
+
+/* Unter 360 px sind zwei Spalten schmaler als „Mitternachts-“: flache Zeilen (Farbtupfer, Name, Häkchen oder Schloss) */
+@media (max-width: 359px) {
+  #settingsBackdrop .settings-theme-grid:not(.is-single) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #settingsBackdrop .settings-theme-grid:not(.is-single) .theme-preview-item.settings-theme-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.45rem 0.6rem;
+  }
+
+  #settingsBackdrop .settings-theme-grid:not(.is-single) .settings-theme-top {
+    display: contents;
+  }
+
+  #settingsBackdrop .settings-theme-grid:not(.is-single) .theme-info {
+    flex: 1 1 auto;
+  }
+
+  #settingsBackdrop .settings-theme-grid:not(.is-single) :is(.settings-theme-check, .settings-theme-lock) {
+    order: 1;
+  }
 }
 
 #settingsBackdrop .settings-sub-cap {
