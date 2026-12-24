@@ -4252,6 +4252,9 @@ function openCategoryHelpPage(categoryKey, options = {}) {
     </div>
   `;
 
+  // Zeilen für das andere Instrument weglassen, etwa die Saiten der Gitarre beim Bass
+  if (isTablature) container.querySelectorAll(`[data-tab-instrument]:not([data-tab-instrument="${getTabInstrument()}"])`).forEach(el => el.remove());
+
   document.getElementById("closeCategoryHelpBtn")?.addEventListener("click", () => {
     navigateBackFromUI();
   });

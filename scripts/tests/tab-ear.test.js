@@ -332,7 +332,7 @@ module.exports = t => {
       const html = sb.renderTablaturePageHtml();
       assert.deepEqual(launches(html), levels.map(level => `${page}:${level}`));
       assert.ok(html.includes(`data-tablature-page="${page}" aria-pressed="true"`));
-      assert.equal((html.match(/aria-pressed="false"/g) || []).length, 3);
+      assert.equal((html.match(/data-tablature-page="[^"]+" aria-pressed="false"/g) || []).length, 3);
     }
   });
 };

@@ -61,6 +61,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
         <h4>Zu schnell?</h4>
         <p>Stell das Tempo niedriger ein. Mitsummen hilft: Wer einen Ton singt, merkt leichter, ob der nächste höher oder tiefer liegt.</p>
       </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Tiefe Töne gut hören</h4>
+        <p>Setz am besten Kopfhörer auf. Aus dem Handylautsprecher kommen tiefe Basstöne nur leise.</p>
+      </div>
     `,
     en: `
       <h3>How a round works</h3>
@@ -82,6 +87,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box">
         <h4>Too fast?</h4>
         <p>Turn the tempo down. Humming along helps: if you sing a note, it is easier to tell whether the next one is higher or lower.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Hearing the low notes</h4>
+        <p>Headphones are best here. Phone speakers play low bass notes only quietly.</p>
       </div>
     `,
     fr: `

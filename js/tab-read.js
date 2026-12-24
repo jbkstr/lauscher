@@ -1,6 +1,7 @@
 // =====================================================
 // TABS LESEN (tab-read): Zahl im Tab sehen, Saite (Stufe 1) oder Ton (ab Stufe 2) nennen
 // Tab-Bild, Vorlesetext und Klang kommen aus js/tablature.js. Saiten: Index 0 = tiefste.
+// Instrument der Aufgabe: ex.instrument („guitar“ oder „bass“, Auswahl getTabInstrument in js/tablature.js).
 // Jede Zahl ist eine eigene Aufgabe. Die Reihe (ex.tabQueue) wandert von Aufgabe zu Aufgabe mit.
 // =====================================================
 "use strict";
@@ -8,7 +9,6 @@
 const TAB_READ = "tab-read";
 const TAB_READ_QUEUE_SIZE = 6;
 const TAB_READ_QUEUE_SIZE_FLAT = 4; // flaches Querformat (css/exercise-fit-touch.css)
-const TAB_READ_INSTRUMENT = "guitar";
 // Zeit bis zur nächsten Zahl: Der Ton soll klingen und die Bühne lesbar sein. Ein Tipp geht sofort weiter.
 const TAB_READ_NEXT_MS = 1000;
 const TAB_READ_NEXT_SILENT_MS = 750;
@@ -48,17 +48,17 @@ function tabReadLevelDesc(level) {
 
 // ---------- Aufgaben ----------
 
-function getTabReadMidi({ s, f }) {
-  return TAB_INSTRUMENTS[TAB_READ_INSTRUMENT].strings[s] + f;
+function getTabReadMidi({ s, f }, instrument = "guitar") {
+  return TAB_INSTRUMENTS[instrument].strings[s] + f;
 }
 
 /** Alle Griffstellen einer Stufe: [{ s, f }] */
-function getTabReadPlaces(level) {
+function getTabReadPlaces(level, instrument = "guitar") {
   const { frets: [from, to], naturals } = getTabReadConfig(level);
   const places = [];
-  TAB_INSTRUMENTS[TAB_READ_INSTRUMENT].strings.forEach((_, s) => {
+  TAB_INSTRUMENTS[instrument].strings.forEach((_, s) => {
     for (let f = from; f <= to; f++) {
-      if (!naturals || isWhiteMidi(getTabReadMidi({ s, f }))) places.push({ s, f });
+      if (!naturals || isWhiteMidi(getTabReadMidi({ s, f }, instrument))) places.push({ s, f });
     }
   });
   return places;
@@ -69,59 +69,62 @@ function getTabReadReviewKey(place, level) {
   return getTabReadConfig(level).asks === "string" ? String(place.s) : `${place.s}-${place.f}`;
 }
 
-function getTabReadReviewScope(level) {
-  return getTabReadConfig(level).asks === "string" ? "tab-read:string" : TAB_READ;
+function getTabReadReviewScope(level, instrument = "guitar") {
+  const scope = getTabReviewScope(TAB_READ, instrument);
+  return getTabReadConfig(level).asks === "string" ? `${scope}:string` : scope;
 }
 
-function getTabReadPlaceForKey(key, level) {
-  const matches = getTabReadPlaces(level).filter(place => getTabReadReviewKey(place, level) === key);
+function getTabReadPlaceForKey(key, level, instrument) {
+  const matches = getTabReadPlaces(level, instrument).filter(place => getTabReadReviewKey(place, level) === key);
   return matches[Math.floor(Math.random() * matches.length)] || null;
 }
 
 /** Ergänzt die Reihe bis zur vollen Länge. Zwei gleiche Antwortstellen stehen nie direkt nebeneinander. */
-function fillTabReadQueue(queue, level) {
-  const scope = getTabReadReviewScope(level);
-  const keys = [...new Set(getTabReadPlaces(level).map(place => getTabReadReviewKey(place, level)))];
+function fillTabReadQueue(queue, level, instrument = "guitar") {
+  const scope = getTabReadReviewScope(level, instrument);
+  const keys = [...new Set(getTabReadPlaces(level, instrument).map(place => getTabReadReviewKey(place, level)))];
   while (queue.length < TAB_READ_QUEUE_SIZE) {
     const last = queue.length ? getTabReadReviewKey(queue[queue.length - 1], level) : null;
     const isFree = key => key !== last;
     const pool = state.listenOnly?.active
       ? keys.filter(isFree)
       : filterCoolingSessionReviewKeys(scope, keys.filter(isFree), last);
-    queue.push(getTabReadPlaceForKey(pickWeightedReviewItem(scope, pool), level));
+    queue.push(getTabReadPlaceForKey(pickWeightedReviewItem(scope, pool), level, instrument));
   }
   return queue;
 }
 
 /** Ein fälliger Fehler kommt an Platz 3 bis 5 der Reihe wieder, wie beim Notenlesen */
-function injectTabReadReview(queue, level) {
+function injectTabReadReview(queue, level, instrument) {
   if (state.listenOnly?.active) return;
-  const scope = getTabReadReviewScope(level);
+  const scope = getTabReadReviewScope(level, instrument);
   const keys = queue.map(place => getTabReadReviewKey(place, level));
   tickSessionReview(scope, entry => keys.includes(entry.key));
   const slotsFor = key => [2, 3, 4].filter(i => i < keys.length && keys[i - 1] !== key && keys[i + 1] !== key);
-  const entry = pickDueSessionReviewEntry(scope, e => !keys.includes(e.key) && slotsFor(e.key).length && getTabReadPlaceForKey(e.key, level));
+  const entry = pickDueSessionReviewEntry(scope, e => !keys.includes(e.key) && slotsFor(e.key).length && getTabReadPlaceForKey(e.key, level, instrument));
   if (!entry) return;
   const slots = slotsFor(entry.key);
-  queue[slots[Math.floor(Math.random() * slots.length)]] = getTabReadPlaceForKey(entry.key, level);
+  queue[slots[Math.floor(Math.random() * slots.length)]] = getTabReadPlaceForKey(entry.key, level, instrument);
   entry.pending = true;
 }
 
 function refreshTabReadLabels(ex) {
   const place = ex.tabQueue[0];
-  const label = getTabReadPlaceName(place);
+  const { instrument } = ex;
+  const label = getTabReadPlaceName(place, instrument);
+  const pc = getTabReadPc(place, instrument);
   ex.targetItem = getTabReadConfig(ex.level).asks === "string"
-    ? { key: String(place.s), short: getTabReadStringButtonText(place.s), label }
-    : { key: String(getTabReadPc(place)), pc: getTabReadPc(place), short: getTabReadNoteName(place), label };
+    ? { key: String(place.s), short: getTabReadStringButtonText(place.s, instrument), label }
+    : { key: String(pc), pc, short: getTabReadPcName(pc), label };
 }
 
-function buildTabReadExercise(level, queue) {
+function buildTabReadExercise(level, queue, instrument = "guitar") {
   const isStringTask = getTabReadConfig(level).asks === "string";
   const ex = {
-    type: TAB_READ, level, bars: [], tabQueue: queue, tabMark: "main",
+    type: TAB_READ, level, instrument, bars: [], tabQueue: queue, tabMark: "main",
     isTabKeyboard: !isStringTask, allowAccidentals: !isStringTask && !getTabReadConfig(level).naturals,
-    choices: isStringTask ? TAB_INSTRUMENTS[TAB_READ_INSTRUMENT].strings.map((_, s) => String(s)).reverse() : [],
-    reviewScope: getTabReadReviewScope(level), reviewKey: getTabReadReviewKey(queue[0], level),
+    choices: isStringTask ? TAB_INSTRUMENTS[instrument].strings.map((_, s) => String(s)).reverse() : [],
+    reviewScope: getTabReadReviewScope(level, instrument), reviewKey: getTabReadReviewKey(queue[0], level),
     isSolved: false
   };
   refreshTabReadLabels(ex);
@@ -130,17 +133,18 @@ function buildTabReadExercise(level, queue) {
 
 function generateTabReadExercise() {
   const level = Number(getExerciseModeCurrentLevel(TAB_READ)) || 1;
+  const instrument = getTabInstrument();
   const prev = state.currentExercise;
-  const continues = prev?.type === TAB_READ && prev.level === level && !prev.isTutorialDemo;
-  const queue = fillTabReadQueue(continues ? prev.tabQueue.slice(1) : [], level);
-  injectTabReadReview(queue, level);
-  return buildTabReadExercise(level, queue);
+  const continues = prev?.type === TAB_READ && prev.level === level && prev.instrument === instrument && !prev.isTutorialDemo;
+  const queue = fillTabReadQueue(continues ? prev.tabQueue.slice(1) : [], level, instrument);
+  injectTabReadReview(queue, level, instrument);
+  return buildTabReadExercise(level, queue, instrument);
 }
 
 // ---------- Texte ----------
 
-function getTabReadPc(place) {
-  return getTabReadMidi(place) % 12;
+function getTabReadPc(place, instrument) {
+  return getTabReadMidi(place, instrument) % 12;
 }
 
 /** Wie auf der Taste, bei schwarzen Tasten mit beiden Namen („Dis / Es“) */
@@ -152,21 +156,21 @@ function getTabReadPcName(pc) {
   return ["ur", "ar"].includes(getAppLanguage()) ? `\u2066${pair}\u2069` : pair;
 }
 
-function getTabReadNoteName(place) {
-  return getTabReadPcName(getTabReadPc(place));
+function getTabReadNoteName(place, instrument) {
+  return getTabReadPcName(getTabReadPc(place, instrument));
 }
 
-function getTabReadStringName(s) {
-  return getTabStringNames(TAB_READ_INSTRUMENT)[s];
+function getTabReadStringName(s, instrument) {
+  return getTabStringNames(instrument)[s];
 }
 
 /** „4 · D“: Saiten zählt man von der höchsten aus */
-function getTabReadStringButtonText(s) {
-  return `${TAB_INSTRUMENTS[TAB_READ_INSTRUMENT].strings.length - s} · ${getTabReadStringName(s)}`;
+function getTabReadStringButtonText(s, instrument = "guitar") {
+  return `${TAB_INSTRUMENTS[instrument].strings.length - s} · ${getTabReadStringName(s, instrument)}`;
 }
 
-function getTabReadPlaceName({ s, f }) {
-  const name = getTabReadStringName(s);
+function getTabReadPlaceName({ s, f }, instrument) {
+  const name = getTabReadStringName(s, instrument);
   return f === 0
     ? tf("Leere {name}-Saite", "Open {name} string", { name })
     : tf("{name}-Saite, {n}. Bund", "{name} string, fret {n}", { name, n: f });
@@ -181,32 +185,33 @@ function formatTabReadDistance(n) {
 }
 
 /** Zählhilfe vor der Antwort, ohne den Ton zu nennen */
-function getTabReadHint({ level, tabQueue: [place] }) {
+function getTabReadHint({ level, instrument, tabQueue: [place] }) {
   const { s, f } = place;
   if (getTabReadConfig(level).asks === "string") return tr("Oben liegt die höchste Saite.", "The highest string is at the top.");
   if (f === 0) return tr("Eine leere Saite klingt so, wie sie heißt.", "An open string sounds the note it is named after.");
   if (level < 4) return tf("Zähle von der leeren Saite aufwärts: {dist}.", "Count up from the open string: {dist}.", { dist: formatTabReadDistance(f) });
-  if (s === 5) return tr("Im 12. Bund beginnt der Name der Saite von vorn.", "At fret 12 the string’s own name comes round again.");
-  // Auf der G-Saite liegt der Ton der nächsten Saite schon im 4. Bund
+  const { strings } = TAB_INSTRUMENTS[instrument];
+  if (s === strings.length - 1) return tr("Im 12. Bund beginnt der Name der Saite von vorn.", "At fret 12 the string’s own name comes round again.");
+  // Meist im 5. Bund, auf der G-Saite der Gitarre schon im 4.
   return tf("Der {n}. Bund klingt wie die leere {name}-Saite.", "Fret {n} sounds like the open {name} string.", {
-    n: s === 3 ? 4 : 5, name: getTabReadStringName(s + 1)
+    n: strings[s + 1] - strings[s], name: getTabReadStringName(s + 1, instrument)
   });
 }
 
 /** Zählweise nach einem Fehler: vom nächsten bekannten Punkt aus. In hohen Lagen sind das der 5. und der 12. Bund. */
-function explainTabReadPlace({ level, tabQueue: [place] }) {
+function explainTabReadPlace({ level, instrument, tabQueue: [place] }) {
   const { s, f } = place;
   if (getTabReadConfig(level).asks === "string") {
     return tf("Zähle die Linien von oben: {names}.", "Count the lines from the top: {names}.", {
-      names: getTabStringNames(TAB_READ_INSTRUMENT).reverse().join(" ")
+      names: getTabStringNames(instrument).reverse().join(" ")
     });
   }
-  const name = getTabReadStringName(s);
-  const note = getTabReadNoteName(place);
+  const name = getTabReadStringName(s, instrument);
+  const note = getTabReadNoteName(place, instrument);
   if (f === 0) return tf("Leere {name}-Saite: {note}.", "Open {name} string: {note}.", { name, note });
   const from = level < 4 ? 0 : (f - 5 <= 12 - f ? 5 : 12);
   const dist = formatTabReadDistance(Math.abs(f - from));
-  const start = getTabReadNoteName({ s, f: from });
+  const start = getTabReadNoteName({ s, f: from }, instrument);
   if (from === 0) {
     return tf("{name}-Saite leer ist {start}, {dist} höher liegt {note}.", "The open {name} string is {start}, {dist} higher is {note}.", { name, start, dist, note });
   }
@@ -220,8 +225,8 @@ function explainTabReadPlace({ level, tabQueue: [place] }) {
 function describeTabReadPlace(ex) {
   const { s, f } = ex.tabQueue[0];
   return getTabReadConfig(ex.level).asks === "string"
-    ? tf("Linie {n} von oben, Zahl {f}", "Line {n} from the top, number {f}", { n: 6 - s, f })
-    : describeTab([{ notes: [{ s, f }] }], getTabStringNames(TAB_READ_INSTRUMENT));
+    ? tf("Linie {n} von oben, Zahl {f}", "Line {n} from the top, number {f}", { n: TAB_INSTRUMENTS[ex.instrument].strings.length - s, f })
+    : describeTab([{ notes: [{ s, f }] }], getTabStringNames(ex.instrument));
 }
 
 // ---------- Anzeige ----------
@@ -231,14 +236,15 @@ function renderTabReadPanel(ex) {
   if (!grid) return;
   const isStringTask = getTabReadConfig(ex.level).asks === "string";
   const beats = ex.tabQueue.map((place, i) => ({ notes: [place], state: i ? "dim" : ex.tabMark }));
-  const names = isStringTask ? null : getTabStringNames(TAB_READ_INSTRUMENT);
-  const shared = { names, bar: false, label: describeTabReadPlace(ex) };
+  const strings = TAB_INSTRUMENTS[ex.instrument].strings.length;
+  const names = isStringTask ? null : getTabStringNames(ex.instrument);
+  const shared = { strings, names, bar: false, label: describeTabReadPlace(ex) };
   const mark = { ok: " is-correct", err: " is-wrong" }[ex.tabMark] || "";
   grid.className = "bars-grid is-notation";
   // Beide Fassungen liegen bereit, CSS zeigt eine davon. So passt das Bild auch nach dem Drehen des Geräts.
   grid.innerHTML = `<div id="notationStaffPanel" class="notation-staff-panel tab-read-panel${mark}">
-    <div class="tab-read-wide">${buildTabSVG(beats, { ...shared, width: 320, gap: 17, digit: 17, lead: 28, tail: 32 })}</div>
-    <div class="tab-read-flat">${buildTabSVG(beats.slice(0, TAB_READ_QUEUE_SIZE_FLAT), { ...shared, clef: false, width: 210, gap: 14, digit: 16, lead: 24, tail: 36 })}</div>
+    <div class="tab-read-wide">${buildTabSVG(beats, { ...shared, width: 320, gap: strings === 4 ? 21 : 17, digit: 17, lead: 28, tail: 32 })}</div>
+    <div class="tab-read-flat">${buildTabSVG(beats.slice(0, TAB_READ_QUEUE_SIZE_FLAT), { ...shared, clef: false, width: 210, gap: strings === 4 ? 18 : 14, digit: 16, lead: 24, tail: 36 })}</div>
   </div>`;
 }
 
@@ -255,7 +261,7 @@ function setTabReadStage(mode, mascot, [sub, main, desc]) {
 function renderTabReadStage(ex) {
   const isStringTask = getTabReadConfig(ex.level).asks === "string";
   document.getElementById("stageSubtext").textContent = tr("TABULATUR", "TABLATURE");
-  document.getElementById("stageMainText").textContent = isStringTask ? tr("Welche Saite?", "Which string?") : getTabReadPlaceName(ex.tabQueue[0]);
+  document.getElementById("stageMainText").textContent = isStringTask ? tr("Welche Saite?", "Which string?") : getTabReadPlaceName(ex.tabQueue[0], ex.instrument);
   document.getElementById("stageFunctionText").textContent = getTabReadHint(ex);
   renderStageStreakUI();
   syncExerciseTutorialStageUI(ex);
@@ -286,7 +292,7 @@ function renderTabReadAnswer({ ex, btnGrid }) {
   btnGrid.classList.add("tab-string-grid");
   btnGrid.innerHTML = ex.choices.map(key => {
     const n = ex.choices.length - Number(key);
-    const name = getTabReadStringName(Number(key));
+    const name = getTabReadStringName(Number(key), ex.instrument);
     const label = tf("Saite {n} ({name})", "String {n} ({name})", { n, name });
     return `<button type="button" class="degree-btn tab-string-btn" data-choice="${key}" aria-label="${escapeHtml(label)}">
       <span class="tab-string-num">${n}</span><span class="tab-string-letter">${escapeHtml(name)}</span></button>`;
@@ -297,7 +303,7 @@ function renderTabReadAnswer({ ex, btnGrid }) {
   restoreFocus();
 }
 
-/** Tasten 1 bis 6 für die Saiten, nur mit eingeschalteten Tastaturkürzeln */
+/** Tasten 1 bis 6 (Bass 1 bis 4) für die Saiten, nur mit eingeschalteten Tastaturkürzeln */
 function bindTabReadKeys() {
   if (tabReadKeysBound) return;
   tabReadKeysBound = true;
@@ -306,7 +312,7 @@ function bindTabReadKeys() {
     const ex = state.currentExercise;
     if (state.currentView !== "exercise" || ex?.type !== TAB_READ || ex.isTabKeyboard) return;
     if (getOpenModalName() || isExerciseTutorialActive() || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName)) return;
-    const btn = /^[1-6]$/.test(e.key) && document.querySelector(`#degreeButtonsGrid [data-choice="${6 - Number(e.key)}"]`);
+    const btn = /^[1-9]$/.test(e.key) && document.querySelector(`#degreeButtonsGrid [data-choice="${ex.choices.length - Number(e.key)}"]`);
     if (!btn) return;
     e.preventDefault();
     handleAnswer(btn.dataset.choice, btn);
@@ -316,7 +322,7 @@ function bindTabReadKeys() {
 // ---------- Klang ----------
 
 function playTabReadNote(ex) {
-  playTab([{ notes: [ex.tabQueue[0]] }], { instrument: TAB_READ_INSTRUMENT, bpm: 60 });
+  playTab([{ notes: [ex.tabQueue[0]] }], { instrument: ex.instrument, bpm: 60 });
 }
 
 /** „Ton anhören“ und „Nur Hören“ */
@@ -376,7 +382,7 @@ function evaluateTabReadAnswer(ex, key, btn, options = {}) {
     markTabReadAnswer(ex, btn, "err");
     setTabReadStage("stage-wrong", "thinking", [
       tr("NOCH NICHT GANZ", "NOT QUITE"),
-      tf("{note}? Nein", "{note}? No", { note: isStringTask ? getTabReadStringButtonText(Number(key)) : getTabReadPcName(Number(key)) }),
+      tf("{note}? Nein", "{note}? No", { note: isStringTask ? getTabReadStringButtonText(Number(key), ex.instrument) : getTabReadPcName(Number(key)) }),
       explainTabReadPlace(ex)
     ]);
     announceStageFeedback();
@@ -447,16 +453,20 @@ const TAB_READ_DEMO_PLACES = Object.freeze({ open: Object.freeze({ s: 2, f: 0 })
 
 function buildTabReadDemoSVG(activeId = "") {
   const beats = Object.entries(TAB_READ_DEMO_PLACES).map(([id, place]) => ({ notes: [place], state: id === activeId ? "ok" : undefined }));
-  return buildTabSVG(beats, { names: getTabStringNames(TAB_READ_INSTRUMENT), width: 280, gap: 14, digit: 15, lead: 44, tail: 60 });
+  const lines = getTabPictureStrings();
+  return buildTabSVG(beats, { ...lines, width: 280, gap: lines.strings === 4 ? 18 : 14, digit: 15, lead: 44, tail: 60 });
 }
 
 const TAB_READ_TUTORIAL = {
   groupId: TAB_READ,
   title: () => tr("Tabs lesen", "Reading tabs"),
   lens: {
-    ideaTitle: () => tr("Sechs Linien, sechs Saiten", "Six lines, six strings"),
-    ideaText: () => tr("Jede Linie ist eine Gitarrensaite. Die höchste liegt oben, die tiefste unten. Die Zahl nennt den Bund.",
-      "Each line is a guitar string, with the highest at the top and the lowest at the bottom. The number tells you the fret."),
+    ideaTitle: () => (getTabInstrument() === "bass" ? tr("Vier Linien, vier Saiten", "Four lines, four strings") : tr("Sechs Linien, sechs Saiten", "Six lines, six strings")),
+    ideaText: () => (getTabInstrument() === "bass"
+      ? tr("Jede Linie ist eine Basssaite. Die höchste liegt oben, die tiefste unten. Die Zahl nennt den Bund.",
+        "Each line is a bass string, with the highest at the top and the lowest at the bottom. The number tells you the fret.")
+      : tr("Jede Linie ist eine Gitarrensaite. Die höchste liegt oben, die tiefste unten. Die Zahl nennt den Bund.",
+        "Each line is a guitar string, with the highest at the top and the lowest at the bottom. The number tells you the fret.")),
     ideaMascotNote: () => tr("Ein Tab zeigt dir, wo du greifst. Den Ton findest du durch Abzählen.", "A tab shows you where to play. You find the note by counting."),
     ideaSvg: () => buildTabReadDemoSVG(),
     contrastTitle: () => tr("Leer oder gegriffen", "Open or fretted"),
@@ -467,20 +477,23 @@ const TAB_READ_TUTORIAL = {
       id,
       tone: id === "open" ? "sage" : "peach",
       title: `${place.f} → ${getTabReadNoteName(place)}`,
-      sub: getTabReadPlaceName(place),
-      play: () => playTab([{ notes: [place] }], { bpm: 60 })
+      sub: getTabReadPlaceName(place, getTabInstrument()),
+      play: () => playTab([{ notes: [place] }], { instrument: getTabInstrument(), bpm: 60 })
     })),
     trickTitle: () => tr("So liest du schneller", "How to read faster"),
     tricks: () => [
       tr("Schau zuerst auf die Linie, dann auf die Zahl.", "Look at the line first, then at the number."),
       tr("0 heißt leere Saite. Sie klingt so, wie sie heißt.", "0 means open string. It sounds the note it is named after."),
-      tr("Von oben nach unten zählt man die Saiten 1 bis 6.", "From top to bottom, the strings are numbered 1 to 6.")
+      getTabInstrument() === "bass"
+        ? tr("Von oben nach unten zählt man die Saiten 1 bis 4.", "From top to bottom, the strings are numbered 1 to 4.")
+        : tr("Von oben nach unten zählt man die Saiten 1 bis 6.", "From top to bottom, the strings are numbered 1 to 6.")
     ],
     startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
   },
   buildCuratedExample(baseEx) {
     const level = baseEx?.level || 1;
-    return { ...buildTabReadExercise(level, fillTabReadQueue([level < 4 ? { s: 2, f: 2 } : { s: 2, f: 7 }], level)), isTutorialDemo: true };
+    const instrument = baseEx?.instrument || getTabInstrument();
+    return { ...buildTabReadExercise(level, fillTabReadQueue([{ s: 2, f: level < 4 ? 2 : 7 }], level, instrument), instrument), isTutorialDemo: true };
   },
   guided: {
     get mode() { return state.currentExercise?.isTabKeyboard ? "keyboard" : "choice"; },

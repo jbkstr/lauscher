@@ -570,6 +570,9 @@ const TAB_MODES = Object.freeze(
   Object.keys(EXERCISE_MODE_REGISTRY).filter(mode => mode.startsWith("tab-"))
 );
 
+/** Tab-Übungen, die es für Gitarre und Bass gibt */
+const TAB_INSTRUMENT_MODES = Object.freeze(["tab-read", "tab-ear"]);
+
 function isTabMode(mode) {
   return TAB_MODES.includes(mode);
 }
@@ -2269,7 +2272,7 @@ function sanitizeDroneMix(raw) {
 // 19 = Schalter „Als Tab“ im Griffbrett (fretboardTab).
 // 20 = eigene Stufe für „Tabs lesen“, 21 = eigene Stufe für „Tab nach Gehör“,
 // 22 = eigene Stufe für „Spielzeichen“, 23 = eigene Stufe für „Akkorde im Tab“.
-const PROFILE_SCHEMA_VERSION = 23;
+const PROFILE_SCHEMA_VERSION = 24;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2461,6 +2464,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { tabChordsLevel: 1, ...out.practice };
     }
     version = 23;
+  }
+  if (version < 24) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabInstrument: "", ...out.practice };
+    }
+    version = 24;
   }
   out.schemaVersion = version;
   return out;
@@ -2658,7 +2667,8 @@ const PRACTICE_OPTION_RULES = {
   notationKeyMode: /^[A-Za-z0-9#_-]{1,24}$/,
   notationKeyTrainerClef: /^notation-[a-z]{3,10}$/,
   singIntervalDirection: ["up", "down", "mixed"],
-  midiIntervalDirection: ["up", "down", "mixed"]
+  midiIntervalDirection: ["up", "down", "mixed"],
+  tabInstrument: ["", "guitar", "bass"]
 };
 
 function getPracticeValidModes() {
@@ -2899,6 +2909,8 @@ function sanitizeExerciseConfig(raw, options = {}) {
   if (mode === "midi-interval" && PRACTICE_OPTION_RULES.midiIntervalDirection.includes(raw.midiIntervalDirection) && raw.midiIntervalDirection !== "up") {
     out.midiIntervalDirection = raw.midiIntervalDirection;
   }
+  // Gitarre ist der Standard und steht nicht dabei. So bleiben ältere Einträge und Links gültig.
+  if (TAB_INSTRUMENT_MODES.includes(mode) && raw.tabInstrument === "bass") out.tabInstrument = "bass";
 
   return out;
 }

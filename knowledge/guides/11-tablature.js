@@ -51,10 +51,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>Die vier Stufen</h3>
       <ul class="article-steps-list">
-        <li><strong>Stufe 1, Linie und Saite:</strong> Oben liegt die hohe e-Saite, unten die tiefe E-Saite. Saite 1 ist die höchste.</li>
+        <li data-tab-instrument="guitar"><strong>Stufe 1, Linie und Saite:</strong> Oben liegt die hohe e-Saite, unten die tiefe E-Saite. Saite 1 ist die höchste.</li>
+        <li data-tab-instrument="bass"><strong>Stufe 1, Linie und Saite:</strong> Oben liegt die hohe G-Saite, unten die tiefe E-Saite. Saite 1 ist die höchste.</li>
         <li><strong>Stufe 2, Töne bis zum 3. Bund:</strong> Zähle von der leeren Saite aufwärts, jeder Bund ist ein Halbton.</li>
         <li><strong>Stufe 3, erste Lage mit ♯ und ♭:</strong> Jetzt kommen alle Töne bis zum 4. Bund dazu.</li>
-        <li><strong>Stufe 4, Bünde 5 bis 12:</strong> Der 5. Bund klingt wie die nächsthöhere leere Saite, auf der G-Saite schon der 4. Bund. Im 12. Bund beginnt der Name der Saite von vorn.</li>
+        <li data-tab-instrument="guitar"><strong>Stufe 4, Bünde 5 bis 12:</strong> Der 5. Bund klingt wie die nächsthöhere leere Saite, auf der G-Saite schon der 4. Bund. Im 12. Bund beginnt der Name der Saite von vorn.</li>
+        <li data-tab-instrument="bass"><strong>Stufe 4, Bünde 5 bis 12:</strong> Der 5. Bund klingt wie die nächsthöhere leere Saite. Im 12. Bund beginnt der Name der Saite von vorn.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -73,10 +75,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>The four levels</h3>
       <ul class="article-steps-list">
-        <li><strong>Level 1, lines and strings:</strong> The high e string is at the top, the low E string at the bottom. String 1 is the highest.</li>
+        <li data-tab-instrument="guitar"><strong>Level 1, lines and strings:</strong> The high e string is at the top, the low E string at the bottom. String 1 is the highest.</li>
+        <li data-tab-instrument="bass"><strong>Level 1, lines and strings:</strong> The high G string is at the top, the low E string at the bottom. String 1 is the highest.</li>
         <li><strong>Level 2, notes up to fret 3:</strong> Count up from the open string, each fret is a semitone.</li>
         <li><strong>Level 3, first position with ♯ and ♭:</strong> Now all notes up to fret 4 are included.</li>
-        <li><strong>Level 4, frets 5 to 12:</strong> Fret 5 sounds like the next higher open string, on the G string it is fret 4. At fret 12 the string’s own name comes round again.</li>
+        <li data-tab-instrument="guitar"><strong>Level 4, frets 5 to 12:</strong> Fret 5 sounds like the next higher open string, on the G string it is fret 4. At fret 12 the string’s own name comes round again.</li>
+        <li data-tab-instrument="bass"><strong>Level 4, frets 5 to 12:</strong> Fret 5 sounds like the next higher open string. At fret 12 the string’s own name comes round again.</li>
       </ul>
 
       <div class="article-highlight-box">

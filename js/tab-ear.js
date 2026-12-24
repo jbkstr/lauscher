@@ -1,5 +1,6 @@
 // =====================================================
 // TAB NACH GEHÖR (tab-ear): Phrase hören, den passenden Tab wählen (Stufe 1 bis 3) oder den falschen Ton finden (Stufe 4)
+// Instrument der Aufgabe: ex.instrument („guitar“ oder „bass“), kommt aus der Phrase.
 // Phrasen und Regeln für falsche Antworten in js/tab-phrases.js, Tab-Bild und Klang in js/tablature.js.
 // =====================================================
 "use strict";
@@ -39,8 +40,9 @@ function isTabEarErrorTask(ex) {
 
 // ---------- Aufgaben ----------
 
-function getTabEarReviewScope(level) {
-  return level === 4 ? "tab-ear:error" : TAB_EAR;
+function getTabEarReviewScope(level, instrument = "guitar") {
+  const scope = getTabReviewScope(TAB_EAR, instrument);
+  return level === 4 ? `${scope}:error` : scope;
 }
 
 /** Stufe 4: Zuerst wird die Stelle gewählt, damit der Fehler auf jedem Ton gleich oft liegt */
@@ -53,8 +55,8 @@ function pickTabEarMistake(phrase) {
 
 function buildTabEarExercise(level, phrase) {
   const ex = {
-    type: TAB_EAR, level, bars: [], phraseId: phrase.id, beats: phrase.beats,
-    reviewScope: getTabEarReviewScope(level), reviewKey: phrase.id,
+    type: TAB_EAR, level, instrument: phrase.instrument, bars: [], phraseId: phrase.id, beats: phrase.beats,
+    reviewScope: getTabEarReviewScope(level, phrase.instrument), reviewKey: phrase.id,
     wrongKeys: [], lastWrongKey: null, isSolved: false
   };
   if (level === 4) {
@@ -84,10 +86,11 @@ function refreshTabEarLabels(ex) {
 
 function generateTabEarExercise() {
   const level = Number(getExerciseModeCurrentLevel(TAB_EAR)) || 1;
+  const instrument = getTabInstrument();
   const prev = state.currentExercise;
   const lastId = prev?.type === TAB_EAR ? prev.phraseId : null;
-  const ids = getTabPhrasesForLevel(level).map(phrase => phrase.id).filter(id => id !== lastId);
-  return buildTabEarExercise(level, getTabPhrase(pickTargetKeyWithSessionReview(getTabEarReviewScope(level), ids, lastId)));
+  const ids = getTabPhrasesForLevel(level, instrument).map(phrase => phrase.id).filter(id => id !== lastId);
+  return buildTabEarExercise(level, getTabPhrase(pickTargetKeyWithSessionReview(getTabEarReviewScope(level, instrument), ids, lastId)));
 }
 
 // ---------- Texte ----------
@@ -140,7 +143,7 @@ function explainTabEarMistake(ex) {
   return shown.s === played.s
     ? tf("Im Tab stand Bund {a}, gespielt wurde Bund {b}.", "The tab said fret {a}, but fret {b} was played.", { a: shown.f, b: played.f })
     : tf("Im Tab stand die {a}-Saite, gespielt wurde die {b}-Saite.", "The tab said the {a} string, but the {b} string was played.", {
-      a: getTabReadStringName(shown.s), b: getTabReadStringName(played.s)
+      a: getTabReadStringName(shown.s, ex.instrument), b: getTabReadStringName(played.s, ex.instrument)
     });
 }
 
@@ -183,7 +186,9 @@ function getTabEarMarkedBeats(option, isWrong) {
 function renderTabEarCards(ex, btnGrid) {
   btnGrid.classList.add("tab-ear-grid");
   const rhythm = ex.level === 3;
-  const names = getTabStringNames("guitar");
+  const { strings, names } = getTabPictureStrings(ex.instrument);
+  // Vier Linien lassen mehr Luft zwischen den Zahlen, die Karten bleiben gleich hoch
+  const [wideGap, flatGap] = strings === 4 ? (rhythm ? [10, 12.5] : [11.5, 15]) : (rhythm ? [6.4, 8] : [7.6, 10]);
   btnGrid.innerHTML = ex.options.map(option => {
     const isWrong = ex.wrongKeys.includes(option.key);
     const isRight = ex.isSolved && option.key === ex.targetItem.key;
@@ -193,8 +198,8 @@ function renderTabEarCards(ex, btnGrid) {
       aria-label="${escapeHtml(formatEntryStatusLabel(label, status))}">
       <span class="vl-choice-badge" aria-hidden="true">${option.key}</span>
       ${buildTabEarPicture(getTabEarMarkedBeats(option, isWrong),
-        { width: 272, gap: rhythm ? 6.4 : 7.6, digit: 12.6 },
-        { width: 104, gap: rhythm ? 8 : 10, digit: 13, lead: 8, tail: 9, bar: false }, { rhythm })}
+        { width: 272, gap: wideGap, digit: 12.6 },
+        { width: 104, gap: flatGap, digit: 13, lead: 8, tail: 9, bar: false }, { strings, rhythm })}
     </button>`;
   }).join("");
 }
@@ -236,10 +241,11 @@ function renderTabEarPanel(ex) {
     ? ex.beats.map((beat, i) => (i === ex.mistake.marks[0] ? { ...beat, state: "ok", check: true } : beat))
     : ex.shownBeats;
   const mark = ex.isSolved ? " is-correct" : ex.wrongKeys.length ? " is-wrong" : "";
-  const label = describeTab(beats, getTabStringNames("guitar"));
+  const { strings, names } = getTabPictureStrings(ex.instrument);
+  const label = describeTab(beats, names);
   grid.innerHTML = `<div id="notationStaffPanel" class="notation-staff-panel tab-ear-panel${mark}">
-    ${buildTabEarPicture(beats, { width: 300, gap: 17, digit: 17, lead: 30, tail: 34 }, { width: 210, gap: 12.5, digit: 15, lead: 26, tail: 30 },
-      { numbers: true, bar: false, label })}
+    ${buildTabEarPicture(beats, { width: 300, gap: strings === 4 ? 21 : 17, digit: 17, lead: 30, tail: 34 }, { width: 210, gap: strings === 4 ? 16 : 12.5, digit: 15, lead: 26, tail: 30 },
+      { strings, numbers: true, bar: false, label })}
   </div>`;
 }
 
@@ -279,7 +285,7 @@ function renderTabEarStage(ex) {
     setCentralStageMode(mode);
     updateStageMascot(mascot);
   }
-  const start = getTabReadPlaceName(ex.beats[0].notes[0]);
+  const start = getTabReadPlaceName(ex.beats[0].notes[0], ex.instrument);
   const [sub, main, desc] = texts ? texts() : isTabEarErrorTask(ex)
     ? [tr("TABULATUR", "TABLATURE"), tr("Finde den Fehler", "Find the mistake"), tr("Eine Zahl passt nicht zu dem, was du hörst.", "One number doesn’t match what you hear.")]
     : [tr("TABULATUR", "TABLATURE"), tr("Welcher Tab?", "Which tab?"), tf("Alle drei beginnen gleich: {place}.", "All three start the same: {place}.", { place: start })];
@@ -340,7 +346,7 @@ function playTabEarBeats(ex, beats, { follow = "", countIn = ex.level === 3 ? TA
     if (!follow) return;
     document.querySelectorAll(`${follow} .tab-beat`).forEach(el => el.classList.toggle("is-playing", Number(el.dataset.tabBeat) === index));
   };
-  const durationMs = playTab(beats, { bpm: state.activeBpm || 90, countIn, onBeat: showBeat });
+  const durationMs = playTab(beats, { instrument: ex.instrument, bpm: state.activeBpm || 90, countIn, onBeat: showBeat });
   const playbackId = audioEngine.playbackId;
   audioEngine.registerTimer(() => {
     if (audioEngine.playbackId !== playbackId) return;
@@ -518,8 +524,9 @@ const TAB_EAR_DEMO_BEATS = Object.freeze({
 });
 
 function buildTabEarDemoSVG(id = "up") {
+  const lines = getTabPictureStrings();
   return buildTabSVG(TAB_EAR_DEMO_BEATS[id] || TAB_EAR_DEMO_BEATS.up, {
-    names: getTabStringNames("guitar"), width: 280, gap: 14, digit: 15, lead: 40, tail: 52
+    ...lines, width: 280, gap: lines.strings === 4 ? 18 : 14, digit: 15, lead: 40, tail: 52
   });
 }
 
@@ -530,15 +537,17 @@ const TAB_EAR_TUTORIAL = {
     ideaTitle: () => tr("Hören, ob ein Tab stimmt", "Hear whether a tab is right"),
     ideaText: () => tr("Du hörst eine kurze Phrase. Ein Tab passt genau, die anderen weichen an wenigen Stellen ab.",
       "You hear a short phrase. One tab matches exactly, the others differ in just a few places."),
-    ideaMascotNote: () => tr("So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.", "That is how you can tell when a number in a tab from the internet is wrong."),
+    ideaMascotNote: () => (getTabInstrument() === "bass"
+      ? tr("Setz am besten Kopfhörer auf. Aus dem Handylautsprecher kommen tiefe Basstöne nur leise.", "Headphones are best here. Phone speakers play low bass notes only quietly.")
+      : tr("So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.", "That is how you can tell when a number in a tab from the internet is wrong.")),
     ideaSvg: () => buildTabEarDemoSVG("up"),
     contrastTitle: () => tr("Auf oder ab", "Up or down"),
     contrastHint: () => tr("Tippe beide an und schau dabei auf die Zahlen.", "Tap both and watch the numbers."),
     contrastDoneHint: () => tr("Höherer Bund oder höhere Saite heißt höherer Ton.", "A higher fret or a higher string means a higher note."),
     contrastSvg: activeId => buildTabEarDemoSVG(activeId),
     contrastOptions: () => [
-      { id: "up", tone: "sage", title: tr("Aufwärts", "Upwards"), sub: tr("Endet auf der G-Saite", "Ends on the G string"), play: () => playTab(TAB_EAR_DEMO_BEATS.up) },
-      { id: "down", tone: "peach", title: tr("Abwärts", "Downwards"), sub: tr("Endet auf der D-Saite", "Ends on the D string"), play: () => playTab(TAB_EAR_DEMO_BEATS.down) }
+      { id: "up", tone: "sage", title: tr("Aufwärts", "Upwards"), sub: tr("Endet auf der G-Saite", "Ends on the G string"), play: () => playTab(TAB_EAR_DEMO_BEATS.up, { instrument: getTabInstrument() }) },
+      { id: "down", tone: "peach", title: tr("Abwärts", "Downwards"), sub: tr("Endet auf der D-Saite", "Ends on the D string"), play: () => playTab(TAB_EAR_DEMO_BEATS.down, { instrument: getTabInstrument() }) }
     ],
     trickTitle: () => tr("So findest du den richtigen Tab", "How to find the right tab"),
     tricks: () => [getTabEarHint(1), getTabEarHint(2), getTabEarHint(3)],
@@ -546,7 +555,7 @@ const TAB_EAR_TUTORIAL = {
   },
   buildCuratedExample(baseEx) {
     const level = baseEx?.level || 1;
-    return { ...buildTabEarExercise(level, getTabPhrasesForLevel(level)[0]), isTutorialDemo: true };
+    return { ...buildTabEarExercise(level, getTabPhrasesForLevel(level, baseEx?.instrument || getTabInstrument())[0]), isTutorialDemo: true };
   },
   guided: {
     mode: "choice",

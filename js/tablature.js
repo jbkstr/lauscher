@@ -26,6 +26,19 @@ const TAB_INSTRUMENTS = Object.freeze({
 const TAB_SIGNS_ABOVE = Object.freeze(["h", "p", "b", "br", "~", "pm", "lr", "nh", "t", "tr", "down", "up"]);
 const TAB_SIGN_HARMONIC_SIZE = 1.15; // halbe Breite der Raute, Anteil der Zifferngröße
 
+/** Gewähltes Instrument für „Tabs lesen“ und „Tab nach Gehör“. Ohne eigene Wahl entscheidet das Musiker-Profil. */
+function getTabInstrument() {
+  const chosen = state.settings.tabInstrument;
+  if (TAB_INSTRUMENTS[chosen]) return chosen;
+  const played = state.profile?.instruments || [];
+  return played.includes("Bass") && !played.includes("Gitarre") ? "bass" : "guitar";
+}
+
+/** Fehlergedächtnis je Instrument. Die Gitarre behält den Namen ohne Zusatz, damit gespeicherte Gewichte weiter gelten. */
+function getTabReviewScope(mode, instrument) {
+  return instrument === "bass" ? `${mode}:bass` : mode;
+}
+
 function getTabDigitWidth(f) {
   const length = String(f).length;
   return TAB_DIGIT_WIDTH[Math.min(length, TAB_DIGIT_WIDTH.length) - 1];
@@ -281,6 +294,12 @@ function buildTabGripSVG(frets, label) {
 function getTabStringNames(instrument = "guitar") {
   const midis = TAB_INSTRUMENTS[instrument].strings;
   return midis.map((_, s) => getFretboardStringLabel({ midis }, s));
+}
+
+/** Linien und Saitennamen für buildTabSVG */
+function getTabPictureStrings(instrument = getTabInstrument()) {
+  const names = getTabStringNames(instrument);
+  return { strings: names.length, names };
 }
 
 /**

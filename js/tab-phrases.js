@@ -5,6 +5,7 @@
 // =====================================================
 "use strict";
 
+// Bassphrasen („bass-…“) schreiben sich gleich und benutzen nur die Saiten E, A, D und G.
 const TAB_PHRASE_STRINGS = "EADGBe"; // Index 0 = tiefste Saite wie in js/tablature.js
 const TAB_PHRASE_BAR_TICKS = 48;
 const TAB_PHRASE_MAX_SPAN = 3;       // gegriffene Bünde: höchstens vier nebeneinander
@@ -16,7 +17,7 @@ const TAB_PHRASE_RULES = Object.freeze({
   3: Object.freeze({ notes: Object.freeze([5, 6]), maxFret: 4 })
 });
 
-function parseTabPhrase(id, level, text) {
+function parseTabPhrase(id, level, text, instrument = "guitar") {
   let at = 0;
   const beats = text.split(" ").map(token => {
     const dur = token.endsWith("/") ? 6 : 12;
@@ -27,7 +28,7 @@ function parseTabPhrase(id, level, text) {
     at += dur;
     return beat;
   });
-  return Object.freeze({ id, level, beats: Object.freeze(beats) });
+  return Object.freeze({ id, level, instrument, beats: Object.freeze(beats) });
 }
 
 const TAB_PHRASES = Object.freeze([
@@ -72,20 +73,67 @@ const TAB_PHRASES = Object.freeze([
   ["ear-3-12", 3, "D7/ G5/ D7/ D5/ A7 A5"]
 ].map(([id, level, text]) => parseTabPhrase(id, level, text)));
 
-const TAB_PHRASE_BY_ID = new Map(TAB_PHRASES.map(phrase => [phrase.id, phrase]));
+// Bass: vor allem A-, D- und G-Saite, denn die tiefe E-Saite geht auf Handylautsprechern fast unter
+const TAB_BASS_PHRASES = Object.freeze([
+  // Stufe 1: jeder Verlauf aus zwei oder drei Schritten kommt genau einmal vor
+  ["bass-1-01", 1, "A3 D0 D2"],
+  ["bass-1-02", 1, "D0 G0 D2"],
+  ["bass-1-03", 1, "D2 A3 D0"],
+  ["bass-1-04", 1, "D3 D0 A3"],
+  ["bass-1-05", 1, "A0 A2 D0 D2"],
+  ["bass-1-06", 1, "A3 D2 D3 D0"],
+  ["bass-1-07", 1, "D0 D3 D2 G0"],
+  ["bass-1-08", 1, "D2 G0 D3 D0"],
+  ["bass-1-09", 1, "D2 A3 D0 D3"],
+  ["bass-1-10", 1, "G0 D2 G2 D3"],
+  ["bass-1-11", 1, "G2 G0 D2 G0"],
+  ["bass-1-12", 1, "G2 G0 D3 D0"],
+  // Stufe 2: kleine Basslinien in Dur und Moll
+  ["bass-2-01", 2, "A3 D2 G0 D2 D0"],
+  ["bass-2-02", 2, "A0 D0 D2 G0 D2"],
+  ["bass-2-03", 2, "G0 D0 D2 D3 D0"],
+  ["bass-2-04", 2, "D0 D3 G2 G0 D3"],
+  ["bass-2-05", 2, "E3 A2 D0 D2 D0"],
+  ["bass-2-06", 2, "A0 A2 A3 D2 A0"],
+  ["bass-2-07", 2, "G0 D3 D2 D0 A3"],
+  ["bass-2-08", 2, "A3 A2 A0 E3 A0"],
+  ["bass-2-09", 2, "D2 G0 G2 D2 D0"],
+  ["bass-2-10", 2, "D0 A3 D2 D3 G0"],
+  ["bass-2-11", 2, "G2 D2 D3 D0 D2"],
+  ["bass-2-12", 2, "D3 A3 D0 D2 D3"],
+  // Stufe 3: Riffs über einen Takt
+  ["bass-3-01", 3, "A0 G2/ G0/ D2 A3"],
+  ["bass-3-02", 3, "D0 A3/ D0/ D3 D2"],
+  ["bass-3-03", 3, "A3/ D2/ G0 G2/ G0/ D2"],
+  ["bass-3-04", 3, "E3 D0/ D2/ G0 D0"],
+  ["bass-3-05", 3, "G0/ D3/ D0 A3 A0"],
+  ["bass-3-06", 3, "D0/ D3/ A3 A0/ A2/ D0"],
+  ["bass-3-07", 3, "A5 D7/ D5/ G7 D7"],
+  ["bass-3-08", 3, "E5/ A7/ D7 A7 A5"],
+  ["bass-3-09", 3, "D5 G7/ G5/ D7 D5"],
+  ["bass-3-10", 3, "D2/ D4/ G2 G4/ G2/ D4"],
+  ["bass-3-11", 3, "A3 G0/ D2/ D0 A2"],
+  ["bass-3-12", 3, "G0 G2/ G0/ D4 D0"]
+].map(([id, level, text]) => parseTabPhrase(id, level, text, "bass")));
+
+const TAB_PHRASE_BY_ID = new Map([...TAB_PHRASES, ...TAB_BASS_PHRASES].map(phrase => [phrase.id, phrase]));
 
 function getTabPhrase(id) {
   return TAB_PHRASE_BY_ID.get(id) || null;
 }
 
 /** Phrasen einer Stufe. Stufe 4 („Fehler finden“) nutzt die aus Stufe 2. */
-function getTabPhrasesForLevel(level) {
+function getTabPhrasesForLevel(level, instrument = "guitar") {
   const source = level === 4 ? 2 : level;
-  return TAB_PHRASES.filter(phrase => phrase.level === source);
+  return (instrument === "bass" ? TAB_BASS_PHRASES : TAB_PHRASES).filter(phrase => phrase.level === source);
 }
 
 // ---------- Hilfen ----------
 
+/**
+ * Tonhöhe auf der Gitarre. Zum Vergleichen reicht das auch beim Bass: Seine vier Saiten klingen genau eine Oktave
+ * tiefer. Den Klang holt playTab() aus TAB_INSTRUMENTS.
+ */
 function getTabBeatMidi(beat) {
   const { s, f } = beat.notes[0];
   return TAB_INSTRUMENTS.guitar.strings[s] + f;
@@ -94,6 +142,11 @@ function getTabBeatMidi(beat) {
 /** Was man hört: Tonhöhe und Dauer je Schlag. Zwei Tabs mit gleichem Klang dürfen nie zur Wahl stehen. */
 function getTabSoundKey(beats) {
   return beats.map(beat => `${getTabBeatMidi(beat)}:${beat.dur}`).join(" ");
+}
+
+/** Index der höchsten Saite, auf der eine Phrase liegen darf */
+function getTabTopString({ instrument }) {
+  return TAB_INSTRUMENTS[instrument].strings.length - 1;
 }
 
 function getTabSteps(beats) {
@@ -162,7 +215,7 @@ function listTabContourErrors(phrase, source = phrase.beats) {
   const steps = getTabSteps(source);
   const errors = [];
   for (let i = 1; i < source.length; i++) {
-    for (let s = Math.max(0, Math.min(...used) - 1); s <= Math.min(5, Math.max(...used) + 1); s++) {
+    for (let s = Math.max(0, Math.min(...used) - 1); s <= Math.min(getTabTopString(phrase), Math.max(...used) + 1); s++) {
       for (let f = from; f <= to; f++) {
         const notes = { [i]: { s, f } };
         const beats = replaceTabNotes(source, notes);
@@ -253,7 +306,7 @@ function pickTabOptionSet(phrase, allGroups = listTabOptionSets(phrase)) {
 function listTabMistakes(phrase) {
   const wrongString = phrase.beats.flatMap((beat, i) => {
     const { s, f } = beat.notes[0];
-    return i === 0 ? [] : [s - 1, s + 1].filter(other => other >= 0 && other <= 5)
+    return i === 0 ? [] : [s - 1, s + 1].filter(other => other >= 0 && other <= getTabTopString(phrase))
       .map(other => ({ kind: "string", marks: [i], notes: { [i]: { s: other, f } } }));
   });
   return [...listTabFretErrors(phrase), ...wrongString]
@@ -266,7 +319,7 @@ function validateTabPhrase(phrase) {
   const problems = [];
   const rules = TAB_PHRASE_RULES[phrase?.level];
   if (!rules || !Array.isArray(phrase.beats) || !phrase.beats.length) return ["Stufe oder Schläge fehlen"];
-  const strings = TAB_INSTRUMENTS.guitar.strings;
+  const { strings } = TAB_INSTRUMENTS[phrase.instrument];
   let at = 0;
   phrase.beats.forEach((beat, i) => {
     const { s, f } = beat.notes?.[0] || {};

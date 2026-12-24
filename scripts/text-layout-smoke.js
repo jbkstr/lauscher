@@ -354,18 +354,16 @@
     view("category:notation:chord-build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-chord-build" }));
     view("category:notation:build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-build" }));
     view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));
-    view("category:notation:tab-read", "categories", () => w.openCategoryPage("notation", { sectionId: "tab-read" }));
-    view("category-help:tablature", "categories", () => {
-      w.openCategoryPage("notation", { sectionId: "tab-read" });
-      w.openCategoryHelpPage("notation");
-    });
-    for (const [mode, guide] of [["tab-ear", "tablature-ear"], ["tab-symbols", "tablature-symbols"], ["tab-chords", "tablature-chords"]]) {
+    for (const [mode, guide, instrument] of [["tab-read", "tablature"], ["tab-ear", "tablature-ear"], ["tab-symbols", "tablature-symbols"],
+      ["tab-chords", "tablature-chords"], ["tab-read", "tablature", "bass"], ["tab-ear", "tablature-ear", "bass"]]) {
       const openPage = () => {
+        B.state.settings.tabInstrument = instrument || "guitar";
         w.openCategoryPage("notation", { sectionId: "tab-read" });
         w.document.querySelector(`[data-tablature-page="${mode}"]`)?.click();
       };
-      view(`category:notation:${mode}`, "categories", openPage);
-      view(`category-help:${guide}`, "categories", () => {
+      const suffix = instrument ? `-${instrument}` : "";
+      view(`category:notation:${mode}${suffix}`, "categories", openPage);
+      view(`category-help:${guide}${suffix}`, "categories", () => {
         openPage();
         w.openCategoryHelpPage("notation");
       });
