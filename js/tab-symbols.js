@@ -787,7 +787,8 @@ const TAB_SYMBOLS_EAR_TUTORIAL = {
     contrastDoneHint: () => tr("Beim Hammer-on fehlt das Zupfen vor dem zweiten Ton. Er klingt weicher.", "With a hammer-on there is no pluck before the second note. It sounds softer."),
     contrastSvg: activeId => buildTabSymbolsEarDemo(activeId || "pluck"),
     contrastOptions: () => ["pluck", "hammer"].map(key => ({
-      id: key, tone: key === "pluck" ? "sage" : "peach", title: TAB_SYMBOL_EAR_OPTIONS[key].name(), sub: TAB_SYMBOL_EAR_OPTIONS[key].web(TAB_SYMBOLS_DEMO_AT.f),
+      id: key, tone: key === "pluck" ? "sage" : "peach", title: TAB_SYMBOL_EAR_OPTIONS[key].name(),
+      sub: `\u2066${TAB_SYMBOL_EAR_OPTIONS[key].web(TAB_SYMBOLS_DEMO_AT.f)}\u2069`, // sonst stünde auf Arabisch und Urdu „7 5“ da
       play: () => playTab(TAB_SYMBOL_EAR_OPTIONS[key].beats(TAB_SYMBOLS_DEMO_AT), { bpm: TAB_SYMBOL_EAR_BPM.run })
     })),
     trickTitle: () => tr("Darauf kannst du achten", "What to listen for"),

@@ -387,6 +387,9 @@ module.exports = t => {
       assert.equal(Boolean(recipe.lens.isSilent), level !== 3);
       assert.equal(recipe.buildCuratedExample(state.currentExercise).level, level);
     }
+    // Tab-Zahlen laufen auch auf Arabisch und Urdu von links nach rechts
+    const subs = Array.from(sb.getTutorialRecipe("tab-symbols-ear").lens.contrastOptions(), ({ sub }) => sub);
+    assert.deepEqual(subs, ["\u20665 7\u2069", "\u20665h7\u2069"]);
     // Kein Tempo im Untertitel gemerkter Übungen, die Übung kennt keines
     assert.ok(!sb.formatMixSubtitle({ mode, level: 3, bpm: 90 }).includes("BPM"));
   });

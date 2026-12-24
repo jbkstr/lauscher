@@ -20965,16 +20965,6 @@ registerColocatedPhrases({
     tr: "Çalış İşaretleri",
     ar: "علامات العزف"
   },
-  "Lerne, was Bögen, Pfeile und Buchstaben im Tab bedeuten.": {
-    fr: "Découvre ce que veulent dire les arcs, les flèches et les lettres d’une tablature.",
-    es: "Aprende qué significan los arcos, las flechas y las letras de una tablatura.",
-    it: "Impara che cosa significano archi, frecce e lettere in una tablatura.",
-    pl: "Dowiedz się, co znaczą łuki, strzałki i litery w tabulaturze.",
-    uk: "Дізнайся, що означають дуги, стрілки й літери в табулатурі.",
-    ur: "جانیں کہ ٹیب میں قوس، تیر اور حروف کا کیا مطلب ہے۔",
-    tr: "Tabdaki yayların, okların ve harflerin ne anlama geldiğini öğren.",
-    ar: "تعلّم معنى الأقواس والأسهم والحروف في التابلاتشر."
-  },
   "Tabs lesen, hören oder Zeichen lernen": {
     fr: "Lire ou écouter des tablatures, ou apprendre les signes",
     es: "Leer u oír tablaturas, o aprender los signos",
@@ -22514,5 +22504,365 @@ registerColocatedPhrases({
     ur: "ہو گیا! آپ نے تمام لازمی مراحل سیکھ لیے ہیں۔",
     tr: "Başardın! Tüm zorunlu adımları öğrendin.",
     ar: "أحسنت! أتقنت جميع الخطوات الإلزامية."
+  },
+  "Lerne, was Bögen, Pfeile und Buchstaben im Tab bedeuten und wie sie klingen.": {
+    fr: "Découvre ce que veulent dire les arcs, les flèches et les lettres d’une tablature, et comment ils sonnent.",
+    es: "Aprende qué significan los arcos, las flechas y las letras de una tablatura y cómo suenan.",
+    it: "Impara che cosa significano archi, frecce e lettere in una tablatura e come suonano.",
+    pl: "Dowiedz się, co znaczą łuki, strzałki i litery w tabulaturze i jak brzmią.",
+    uk: "Дізнайся, що означають дуги, стрілки й літери в табулатурі та як вони звучать.",
+    ur: "جانیں کہ ٹیب میں قوس، تیر اور حروف کا کیا مطلب ہے اور وہ کیسے سنائی دیتے ہیں۔",
+    tr: "Tabdaki yayların, okların ve harflerin ne anlama geldiğini ve nasıl duyulduğunu öğren.",
+    ar: "تعلّم معنى الأقواس والأسهم والحروف في التابلاتشر وكيف يكون صوتها."
+  },
+  "Zwei Anschläge": {
+    fr: "Deux attaques",
+    es: "Dos pulsaciones",
+    it: "Due pizzicate",
+    pl: "Dwa uderzenia",
+    uk: "Два щипки",
+    ur: "دو ضربیں",
+    tr: "İki vuruş",
+    ar: "نقرتان"
+  },
+  "Beide Töne werden angeschlagen.": {
+    fr: "Les deux notes sont attaquées.",
+    es: "Se pulsan las dos notas.",
+    it: "Tutte e due le note vengono pizzicate.",
+    pl: "Oba dźwięki są uderzane.",
+    uk: "Обидва звуки защипуються.",
+    ur: "دونوں سُر الگ الگ چھیڑے جاتے ہیں۔",
+    tr: "İki ses de ayrı ayrı çalınır.",
+    ar: "تُنقر النغمتان كلتاهما."
+  },
+  "{from} und {to} ohne Zeichen": {
+    fr: "{from} et {to} sans signe",
+    es: "{from} y {to} sin signo",
+    it: "{from} e {to} senza segno",
+    pl: "{from} i {to} bez znaku",
+    uk: "{from} і {to} без знака",
+    ur: "{from} اور {to}، بغیر علامت",
+    tr: "İşaretsiz {from} ve {to}",
+    ar: "{from} و{to} دون علامة"
+  },
+  "Der zweite Ton springt ohne Anschlag hoch.": {
+    fr: "La seconde note saute vers le haut sans attaque.",
+    es: "La segunda nota salta hacia arriba sin pulsación.",
+    it: "La seconda nota salta in su senza essere pizzicata.",
+    pl: "Drugi dźwięk przeskakuje w górę bez uderzenia.",
+    uk: "Другий звук стрибає вгору без щипка.",
+    ur: "دوسرا سُر بغیر چھیڑے اوپر چھلانگ لگاتا ہے۔",
+    tr: "İkinci ses, yeni bir vuruş olmadan yukarı sıçrar.",
+    ar: "تقفز النغمة الثانية إلى الأعلى دون نقرة."
+  },
+  "{from} und {to} mit Bogen, darüber ein H": {
+    fr: "{from} et {to} reliés par un arc, avec un H au-dessus",
+    es: "{from} y {to} unidos por un arco, con una H encima",
+    it: "{from} e {to} uniti da un arco, con una H sopra",
+    pl: "{from} i {to} połączone łukiem, nad nim H",
+    uk: "{from} і {to} з’єднані дугою, над нею H",
+    ur: "قوس سے جڑے {from} اور {to}، اوپر H",
+    tr: "Yayla bağlı {from} ve {to}, üstünde H",
+    ar: "{from} و{to} يصلهما قوس، وفوقه H"
+  },
+  "Der Ton rutscht Bund für Bund hinauf.": {
+    fr: "La note glisse vers le haut, case par case.",
+    es: "La nota se desliza hacia arriba traste a traste.",
+    it: "La nota scivola in su, tasto dopo tasto.",
+    pl: "Dźwięk ślizga się w górę próg po progu.",
+    uk: "Звук ковзає вгору лад за ладом.",
+    ur: "سُر فریٹ بہ فریٹ اوپر پھسلتا ہے۔",
+    tr: "Ses perde perde yukarı kayar.",
+    ar: "تنزلق النغمة صعودًا حاجزًا بعد حاجز."
+  },
+  "Schrägstrich zwischen {from} und {to}": {
+    fr: "Un trait oblique entre {from} et {to}",
+    es: "Una línea inclinada entre {from} y {to}",
+    it: "Una linea obliqua tra {from} e {to}",
+    pl: "Ukośna kreska między {from} i {to}",
+    uk: "Похила риска між {from} і {to}",
+    ur: "{from} اور {to} کے بیچ ترچھی لکیر",
+    tr: "{from} ile {to} arasında eğik çizgi",
+    ar: "خط مائل بين {from} و{to}"
+  },
+  "Der Ton steigt ohne Stufen an.": {
+    fr: "La note monte sans paliers.",
+    es: "La nota sube sin escalones.",
+    it: "La nota sale senza gradini.",
+    pl: "Dźwięk podnosi się płynnie, bez stopni.",
+    uk: "Звук підвищується плавно, без сходинок.",
+    ur: "سُر بغیر سیڑھیوں کے، ہموار اوپر جاتا ہے۔",
+    tr: "Ses basamaksız, kesintisiz yükselir.",
+    ar: "ترتفع النغمة بسلاسة دون درجات."
+  },
+  "{from} mit gebogenem Pfeil nach oben, darüber full": {
+    fr: "{from} avec une flèche courbe vers le haut, full au-dessus",
+    es: "{from} con una flecha curva hacia arriba y full encima",
+    it: "{from} con una freccia curva verso l’alto e full sopra",
+    pl: "{from} z zakrzywioną strzałką w górę, nad nią full",
+    uk: "{from} із вигнутою стрілкою вгору, над нею full",
+    ur: "{from} کے ساتھ اوپر مڑتا ہوا تیر، اس کے اوپر full",
+    tr: "Yukarı kıvrılan oklu {from}, üstünde full",
+    ar: "{from} مع سهم منحنٍ إلى الأعلى، وفوقه full"
+  },
+  "Ohne Zeichen": {
+    fr: "Sans signe",
+    es: "Sin signo",
+    it: "Senza segno",
+    pl: "Bez znaku",
+    uk: "Без знака",
+    ur: "بغیر علامت",
+    tr: "İşaretsiz",
+    ar: "دون علامة"
+  },
+  "Der Ton bleibt gleich hoch.": {
+    fr: "La hauteur de la note ne change pas.",
+    es: "La altura de la nota no cambia.",
+    it: "L’altezza della nota resta uguale.",
+    pl: "Wysokość dźwięku się nie zmienia.",
+    uk: "Висота звука не змінюється.",
+    ur: "سُر کی اونچائی وہی رہتی ہے۔",
+    tr: "Sesin yüksekliği değişmez.",
+    ar: "تبقى النغمة على ارتفاعها."
+  },
+  "{from} ohne Zeichen": {
+    fr: "{from} sans signe",
+    es: "{from} sin signo",
+    it: "{from} senza segno",
+    pl: "{from} bez znaku",
+    uk: "{from} без знака",
+    ur: "{from}، بغیر علامت",
+    tr: "İşaretsiz {from}",
+    ar: "{from} دون علامة"
+  },
+  "Der Ton bebt leicht.": {
+    fr: "La note ondule légèrement.",
+    es: "La nota ondula ligeramente.",
+    it: "La nota oscilla leggermente.",
+    pl: "Dźwięk lekko faluje.",
+    uk: "Звук злегка коливається.",
+    ur: "سُر ہلکا سا لہراتا ہے۔",
+    tr: "Ses hafifçe dalgalanır.",
+    ar: "تتموّج النغمة قليلًا."
+  },
+  "{from} mit einer Wellenlinie darüber": {
+    fr: "{from} avec une ligne ondulée au-dessus",
+    es: "{from} con una línea ondulada encima",
+    it: "{from} con una linea ondulata sopra",
+    pl: "{from} z falistą linią u góry",
+    uk: "{from} із хвилястою лінією вгорі",
+    ur: "{from} کے اوپر لہردار لکیر",
+    tr: "Üstünde dalgalı çizgi olan {from}",
+    ar: "{from} فوقه خط متموّج"
+  },
+  "Der Ton steigt um einen Bund.": {
+    fr: "La note monte d’une case.",
+    es: "La nota sube un traste.",
+    it: "La nota sale di un tasto.",
+    pl: "Dźwięk podnosi się o jeden próg.",
+    uk: "Звук підвищується на один лад.",
+    ur: "سُر ایک فریٹ اونچا ہوتا ہے۔",
+    tr: "Ses bir perde yükselir.",
+    ar: "ترتفع النغمة بمقدار حاجز واحد."
+  },
+  "{from} mit gebogenem Pfeil nach oben, darüber ½": {
+    fr: "{from} avec une flèche courbe vers le haut, ½ au-dessus",
+    es: "{from} con una flecha curva hacia arriba y ½ encima",
+    it: "{from} con una freccia curva verso l’alto e ½ sopra",
+    pl: "{from} z zakrzywioną strzałką w górę, nad nią ½",
+    uk: "{from} із вигнутою стрілкою вгору, над нею ½",
+    ur: "{from} کے ساتھ اوپر مڑتا ہوا تیر، اس کے اوپر ½",
+    tr: "Yukarı kıvrılan oklu {from}, üstünde ½",
+    ar: "{from} مع سهم منحنٍ إلى الأعلى، وفوقه ½"
+  },
+  "Der Ton steigt um zwei Bünde.": {
+    fr: "La note monte de deux cases.",
+    es: "La nota sube dos trastes.",
+    it: "La nota sale di due tasti.",
+    pl: "Dźwięk podnosi się o dwa progi.",
+    uk: "Звук підвищується на два лади.",
+    ur: "سُر دو فریٹ اونچا ہوتا ہے۔",
+    tr: "Ses iki perde yükselir.",
+    ar: "ترتفع النغمة بمقدار حاجزين."
+  },
+  "Nach Gehör": {
+    fr: "À l’oreille",
+    es: "De oído",
+    it: "A orecchio",
+    pl: "Ze słuchu",
+    uk: "На слух",
+    ur: "سُن کر",
+    tr: "Kulaktan",
+    ar: "بالسمع"
+  },
+  "Hören, wie gespielt wird, und das Zeichen finden": {
+    fr: "Écouter comment c’est joué et trouver le signe",
+    es: "Escuchar cómo se toca y encontrar el signo",
+    it: "Ascoltare come si suona e trovare il segno",
+    pl: "Słuchanie, jak zagrano dźwięk, i szukanie znaku",
+    uk: "Слухати, як це зіграно, і знаходити знак",
+    ur: "سنیں کہ کیسے بجایا گیا اور علامت ڈھونڈیں",
+    tr: "Nasıl çalındığını duyup işareti bulma",
+    ar: "الاستماع إلى طريقة العزف والعثور على العلامة"
+  },
+  "Achte auf den zweiten Ton: neuer Anschlag, Sprung, Stufen oder gleitend?": {
+    fr: "Écoute la seconde note : nouvelle attaque, saut, paliers ou montée continue ?",
+    es: "Fíjate en la segunda nota: ¿nueva pulsación, salto, escalones o subida continua?",
+    it: "Ascolta la seconda nota: nuova pizzicata, salto, gradini o salita continua?",
+    pl: "Posłuchaj drugiego dźwięku: nowe uderzenie, przeskok, stopnie czy płynnie?",
+    uk: "Прислухайся до другого звука: новий щипок, стрибок, сходинки чи плавно?",
+    ur: "دوسرے سُر پر توجہ دیں: نئی ضرب، چھلانگ، سیڑھیاں یا ہموار چڑھاؤ؟",
+    tr: "İkinci sese dikkat et: yeni vuruş, sıçrama, basamaklar mı, yoksa kesintisiz mi?",
+    ar: "انتبه إلى النغمة الثانية: نقرة جديدة أم قفزة أم درجات أم صعود سلس؟"
+  },
+  "Bleibt der Ton stehen, bebt er oder steigt er? Und wie weit?": {
+    fr: "La note reste-t-elle stable, ondule-t-elle ou monte-t-elle ? Et de combien ?",
+    es: "¿La nota se mantiene, ondula o sube? ¿Y cuánto?",
+    it: "La nota resta ferma, oscilla o sale? E di quanto?",
+    pl: "Czy dźwięk stoi w miejscu, faluje, czy się podnosi? I o ile?",
+    uk: "Звук стоїть на місці, коливається чи підвищується? І наскільки?",
+    ur: "کیا سُر ٹھہرا رہتا ہے، لہراتا ہے یا اوپر جاتا ہے؟ اور کتنا؟",
+    tr: "Ses sabit mi kalıyor, dalgalanıyor mu, yükseliyor mu? Ne kadar?",
+    ar: "هل تثبت النغمة أم تتموّج أم ترتفع؟ وبأي مقدار؟"
+  },
+  "Das gewählte Zeichen anhören": {
+    fr: "Écouter le signe choisi",
+    es: "Escuchar el signo elegido",
+    it: "Ascolta il segno scelto",
+    pl: "Posłuchaj wybranego znaku",
+    uk: "Прослухати вибраний знак",
+    ur: "منتخب علامت سنیں",
+    tr: "Seçtiğin işareti dinle",
+    ar: "استمع إلى العلامة التي اخترتها"
+  },
+  "Das gesuchte Zeichen anhören": {
+    fr: "Écouter le signe recherché",
+    es: "Escuchar el signo buscado",
+    it: "Ascolta il segno cercato",
+    pl: "Posłuchaj szukanego znaku",
+    uk: "Прослухати шуканий знак",
+    ur: "مطلوبہ علامت سنیں",
+    tr: "Aranan işareti dinle",
+    ar: "استمع إلى العلامة المطلوبة"
+  },
+  "Alle vier beginnen gleich: {place}.": {
+    fr: "Les quatre commencent pareil : {place}.",
+    es: "Las cuatro empiezan igual: {place}.",
+    it: "Tutte e quattro iniziano allo stesso modo: {place}.",
+    pl: "Wszystkie cztery zaczynają się tak samo: {place}.",
+    uk: "Усі чотири починаються однаково: {place}.",
+    ur: "چاروں ایک ہی جگہ سے شروع ہوتے ہیں: {place}۔",
+    tr: "Dördü de aynı başlar: {place}.",
+    ar: "تبدأ الأربع من الموضع نفسه: {place}."
+  },
+  "Spielzeichen nach Gehör": {
+    fr: "Signes de jeu à l’oreille",
+    es: "Signos de ejecución de oído",
+    it: "Segni di esecuzione a orecchio",
+    pl: "Znaki wykonawcze ze słuchu",
+    uk: "Знаки виконання на слух",
+    ur: "سُن کر بجانے کی علامتیں",
+    tr: "Kulaktan çalış işaretleri",
+    ar: "علامات العزف بالسمع"
+  },
+  "Jede Spielweise klingt anders": {
+    fr: "Chaque technique sonne différemment",
+    es: "Cada técnica suena distinta",
+    it: "Ogni tecnica suona diversa",
+    pl: "Każda technika brzmi inaczej",
+    uk: "Кожна техніка звучить по-своєму",
+    ur: "ہر تکنیک کی آواز الگ ہے",
+    tr: "Her teknik farklı duyulur",
+    ar: "لكل تقنية صوتها"
+  },
+  "Vom selben Bund aus kannst du auf viele Arten weiterspielen. Du hörst eine davon und wählst das passende Zeichen.": {
+    fr: "Depuis la même case, tu peux continuer de bien des façons. Tu en entends une et tu choisis le signe qui convient.",
+    es: "Desde el mismo traste puedes seguir tocando de muchas maneras. Oyes una de ellas y eliges el signo que encaja.",
+    it: "Dallo stesso tasto puoi continuare in molti modi. Ne ascolti uno e scegli il segno giusto.",
+    pl: "Z tego samego progu możesz grać dalej na wiele sposobów. Słyszysz jeden z nich i wybierasz pasujący znak.",
+    uk: "З того самого ладу можна грати далі по-різному. Ти чуєш один зі способів і вибираєш відповідний знак.",
+    ur: "ایک ہی فریٹ سے آپ کئی طریقوں سے آگے بجا سکتے ہیں۔ آپ ان میں سے ایک سنتے ہیں اور درست علامت چنتے ہیں۔",
+    tr: "Aynı perdeden birçok şekilde devam edebilirsin. Bunlardan birini duyar ve uyan işareti seçersin.",
+    ar: "من الحاجز نفسه يمكنك مواصلة العزف بطرق كثيرة. تسمع واحدة منها وتختار العلامة المناسبة."
+  },
+  "Alle vier Antworten beginnen auf demselben Bund. Achte also nur auf die Spielweise.": {
+    fr: "Les quatre réponses commencent sur la même case. Écoute donc seulement la façon de jouer.",
+    es: "Las cuatro respuestas empiezan en el mismo traste. Fíjate solo en cómo se toca.",
+    it: "Tutte e quattro le risposte iniziano sullo stesso tasto. Ascolta quindi solo come si suona.",
+    pl: "Wszystkie cztery odpowiedzi zaczynają się na tym samym progu. Słuchaj więc tylko sposobu gry.",
+    uk: "Усі чотири відповіді починаються на тому самому ладу. Тож слухай лише спосіб гри.",
+    ur: "چاروں جواب ایک ہی فریٹ سے شروع ہوتے ہیں۔ اس لیے صرف بجانے کے انداز پر توجہ دیں۔",
+    tr: "Dört cevap da aynı perdede başlar. Yani yalnızca çalış şekline dikkat et.",
+    ar: "تبدأ الإجابات الأربع من الحاجز نفسه، فانتبه إلى طريقة العزف فقط."
+  },
+  "Mit oder ohne Anschlag": {
+    fr: "Avec ou sans attaque",
+    es: "Con o sin pulsación",
+    it: "Con o senza pizzicata",
+    pl: "Z uderzeniem czy bez",
+    uk: "Зі щипком чи без",
+    ur: "ضرب کے ساتھ یا بغیر",
+    tr: "Vuruşlu ya da vuruşsuz",
+    ar: "بنقرة أو دونها"
+  },
+  "Tippe beide an und achte auf den zweiten Ton.": {
+    fr: "Touche les deux et écoute la seconde note.",
+    es: "Toca los dos y fíjate en la segunda nota.",
+    it: "Tocca entrambi e ascolta la seconda nota.",
+    pl: "Stuknij oba i posłuchaj drugiego dźwięku.",
+    uk: "Торкнись обох і прислухайся до другого звука.",
+    ur: "دونوں پر ٹیپ کریں اور دوسرے سُر پر توجہ دیں۔",
+    tr: "İkisine de dokun ve ikinci sese dikkat et.",
+    ar: "انقر على كليهما وانتبه إلى النغمة الثانية."
+  },
+  "Beim Hammer-on fehlt das Zupfen vor dem zweiten Ton. Er klingt weicher.": {
+    fr: "Avec le hammer-on, la seconde note n’est pas attaquée. Elle sonne plus douce.",
+    es: "En el hammer-on no se pulsa la segunda nota. Suena más suave.",
+    it: "Con l’hammer-on la seconda nota non viene pizzicata. Suona più morbida.",
+    pl: "Przy hammer-on drugi dźwięk nie jest uderzany. Brzmi łagodniej.",
+    uk: "У hammer-on другий звук не защипується. Він звучить м’якше.",
+    ur: "Hammer-on میں دوسرے سُر سے پہلے تار نہیں چھیڑا جاتا۔ وہ نرم سنائی دیتا ہے۔",
+    tr: "Hammer-on’da ikinci sesten önce tel çekilmez. Bu ses daha yumuşak duyulur.",
+    ar: "في الـ hammer-on لا تُنقر النغمة الثانية، فيكون صوتها أنعم."
+  },
+  "Darauf kannst du achten": {
+    fr: "Ce qu’il faut écouter",
+    es: "En qué fijarte",
+    it: "A che cosa fare attenzione",
+    pl: "Na co zwrócić uwagę",
+    uk: "На що звернути увагу",
+    ur: "کن باتوں پر توجہ دیں",
+    tr: "Nelere dikkat edebilirsin",
+    ar: "إلى ماذا تنتبه"
+  },
+  "Nach einem Fehler kannst du deine Wahl und das gesuchte Zeichen vergleichen.": {
+    fr: "Après une erreur, tu peux comparer ton choix et le signe recherché.",
+    es: "Después de un error puedes comparar tu elección con el signo buscado.",
+    it: "Dopo un errore puoi confrontare la tua scelta con il segno cercato.",
+    pl: "Po błędzie możesz porównać swój wybór z szukanym znakiem.",
+    uk: "Після помилки можна порівняти свій вибір і шуканий знак.",
+    ur: "غلطی کے بعد آپ اپنے انتخاب اور مطلوبہ علامت کا موازنہ کر سکتے ہیں۔",
+    tr: "Bir hatadan sonra seçimini aranan işaretle karşılaştırabilirsin.",
+    ar: "بعد الخطأ يمكنك مقارنة اختيارك بالعلامة المطلوبة."
+  },
+  "Hör genau hin": {
+    fr: "Écoute bien",
+    es: "Escucha con atención",
+    it: "Ascolta bene",
+    pl: "Słuchaj uważnie",
+    uk: "Слухай уважно",
+    ur: "غور سے سنیں",
+    tr: "Dikkatle dinle",
+    ar: "استمع جيدًا"
+  },
+  "Tippe unten auf die Karte mit {web}.": {
+    fr: "Touche la carte {web} ci-dessous.",
+    es: "Toca abajo la tarjeta con {web}.",
+    it: "Tocca in basso la scheda con {web}.",
+    pl: "Stuknij poniżej kartę z {web}.",
+    uk: "Натисни нижче картку з {web}.",
+    ur: "نیچے {web} والے کارڈ پر ٹیپ کریں۔",
+    tr: "Aşağıda {web} yazan karta dokun.",
+    ar: "انقر بالأسفل على البطاقة {web}."
   }
 });

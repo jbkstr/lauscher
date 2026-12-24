@@ -41,7 +41,7 @@ const TAB_PALM = Object.freeze({ sound: "guitar-palm", durSec: 0.06, releaseSec:
 // Drei Bünde über der Leersaite. x auf mehreren Saiten: ein Schlag über alle
 const TAB_MUTED = Object.freeze({ sound: "guitar-muted", fret: 3, durSec: 0.06, releaseSec: 0.04, gain: 1.2, strumSec: 0.006 });
 // Ein einzelnes x bleibt eine Saite. minDurSec hebt die übliche Mindestdauer auf, sonst klänge der Klick wie ein kurzer Ton.
-const TAB_MUTED_ONE = Object.freeze({ sound: "guitar-muted-one", durSec: 0.012, releaseSec: 0.1, gain: 1.2 });
+const TAB_MUTED_ONE = Object.freeze({ sound: "guitar-muted-one", durSec: 0.012, releaseSec: 0.14, gain: 1.2 });
 
 /** Gewähltes Instrument für „Tabs lesen“ und „Tab nach Gehör“. Ohne eigene Wahl entscheidet das Musiker-Profil. */
 function getTabInstrument() {
