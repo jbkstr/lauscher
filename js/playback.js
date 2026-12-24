@@ -1814,7 +1814,7 @@ function clearTransientExerciseWrongMarks() {
 }
 
 // „Nur Hören“ braucht eine Aufgabe mit fertiger Antwort zum Vorspielen; geführte Abläufe haben ihren eigenen Takt
-const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases"]);
+const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases", "tab-ear"]);
 
 function isListenOnlyUnavailable(ex = state.currentExercise) {
   return Boolean(state.exam?.active || state.dailyRound?.active || state.practiceMix?.active
@@ -3498,7 +3498,7 @@ async function playSequence(options = {}) {
   if (!ex) return;
   const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
   const reqGen = ++_playRequestGen;
-  if (isAuralMode(ex.type) || ex.type === "jazz-voicings" || ex.type === "jazz-progressions" || ex.type === "jazz-phrases" || isPhraseListeningMode(ex.type) || startsExerciseSilently(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
+  if (isAuralMode(ex.type) || ex.type === "jazz-voicings" || ex.type === "jazz-progressions" || ex.type === "jazz-phrases" || isPhraseListeningMode(ex.type) || isTabMode(ex.type) || startsExerciseSilently(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
   else await ensureAudioReady();
   if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;

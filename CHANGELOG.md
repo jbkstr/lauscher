@@ -6,6 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - New exercise "Reading tabs": see a number on a tab and name the string, or from level 2 the note on the keyboard. Four levels lead from lines and strings to frets 5 to 12, and mistakes come back a few numbers later. You find it under "Notation" in the new "Tablature" row, along with a short guide. It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
+- New exercise "Tab by ear": you hear a short guitar phrase and find the tab that matches it. Level 1 asks whether the line goes up or down, level 2 is about the exact fret, level 3 adds short riffs with rhythm, and in level 4 you find the one wrong number in a tab. All 36 phrases were written for Lauscher. After a mistake you can compare your choice with what was played, and the phrase comes back a few tasks later. You find it under "Notation" → "Tablature" → "Listen". It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
 - The fretboard and the Knowledge module "Tablature" now link straight to the new exercise.
 - The fretboard can now show the current chord or scale as guitar tablature. Turn on "As Tab" below the neck: chords appear first together and then note by note, scales as an ascending run, and a marker follows along during playback. The switch is off by default and your choice is remembered.
 - New Knowledge module "Tablature" under "Rhythm & Notes": seven short cards explain lines, numbers, rhythm, playing signs, tunings, capo and bass tabs. Five of them have audio examples with a marker that follows the sound. "Notation & Clefs" and "Plucked Strings & Guitars" link to it.
@@ -17,6 +18,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The learning paths overview now has the usual space between the introduction and the first path.
 
 **Fixed**
+- The guided practice run for level 1 of the jazz phrases now highlights the right card and accepts your tap.
 - Polish and Ukrainian now use the right word form after numbers of semitones, frets and notes, such as "3 półtony" instead of "3 półtonów". This affects the interval help, the comparison after a wrong answer, MIDI exercises, Free Play, the tuner and the interval reference.
 - Arabic now uses the right word form for 2 and for 11 or more semitones, frets and keys, such as "12 نصف نغمة" instead of "12 أنصاف نغمات". The same places use one term for semitones, in Urdu as well.
 - Practice reminders no longer praise an exam you did not pass, no longer mention a weekly goal that can't be reached any more, and stay quiet on days when you only warmed up your voice, listened to the daily pieces or practised without a level.

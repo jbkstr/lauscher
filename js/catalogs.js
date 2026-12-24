@@ -463,6 +463,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "tab-ear": Object.freeze({
+    label: "Tabulatur • Tab nach Gehör", category: "notation", kind: "mix",
+    levelSettingKey: "tabEarLevel", practiceNodeLevelKey: "tabEarLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   // Unterübungen „… treffen“ (Mikrofon, js/sing-match.js – nicht in MIX_MODE_CATALOG)
   "sing-interval": Object.freeze({
     label: "Intervalle treffen", category: "interval", kind: "sing",
@@ -2249,8 +2255,8 @@ function sanitizeDroneMix(raw) {
 // 17 = drei Hörübungen und Stimmen nachsingen.
 // 18 = Titel „Klang-Meister“ gibt es für sichere Stufen statt für 1.000 Aufgaben (achievements.keptTitles).
 // 19 = Schalter „Als Tab“ im Griffbrett (fretboardTab).
-// 20 = eigene Stufe für „Tabs lesen“.
-const PROFILE_SCHEMA_VERSION = 20;
+// 20 = eigene Stufe für „Tabs lesen“, 21 = eigene Stufe für „Tab nach Gehör“.
+const PROFILE_SCHEMA_VERSION = 21;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2424,6 +2430,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { tabReadLevel: 1, ...out.practice };
     }
     version = 20;
+  }
+  if (version < 21) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabEarLevel: 1, ...out.practice };
+    }
+    version = 21;
   }
   out.schemaVersion = version;
   return out;

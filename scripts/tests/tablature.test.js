@@ -209,8 +209,10 @@ module.exports = (t) => {
     const keep = {};
     const calls = [];
     const marks = [];
+    const clicks = [];
     let ended = 0;
     const mock = {
+      triggerPercussion: (kind, atTime) => clicks.push(Math.round((atTime - 10.1) * 100)),
       stopPlayback() { this.playbackId++; }, getAudioTime: () => 10, getScheduleLookaheadSec: () => 0.1,
       registerTimer: fn => fn(), playInstrumentSample: (sound, notes, dur, step, gain, env) => calls.push([sound, [...notes].join("+"), Math.round(dur * 100), Math.round((env.atTime - 10.1) * 100)])
     };
@@ -233,10 +235,28 @@ module.exports = (t) => {
       clock = 10;
       sb.playTab([{ notes: [{ s: 1, f: 3 }] }], { instrument: "bass" });
       assert.deepStrictEqual(calls[0].slice(0, 2), ["ebass", "C2"]);
+      // Vorzähler: vier Klicks auf den Vierteln, danach erst der erste Ton
+      calls.length = 0;
+      clicks.length = 0;
+      clock = 10;
+      assert.strictEqual(sb.playTab([{ notes: [{ s: 1, f: 0 }] }], { bpm: 60, countIn: 4 }), 5500);
+      assert.deepStrictEqual([clicks, calls[0][3]], [[0, 100, 200, 300], 400]);
     } finally {
       for (const [key, desc] of Object.entries(keep)) { if (desc) Object.defineProperty(engine, key, desc); else delete engine[key]; }
       Object.assign(sb, globals);
     }
+  });
+
+  t.test("Schlagnummern stehen unter den Linien, ein Fehler im Rhythmus bekommt einen Rahmen um die Hälse", { tier: "fast" }, () => {
+    const beats = [{ notes: [{ s: 0, f: 0 }] }, { notes: [{ s: 5, f: 3 }], dur: 6, rhythmError: true }, { notes: [{ s: 2, f: 2 }], dur: 6, rhythmError: true }];
+    const numbered = sb.buildTabSVG(beats, { numbers: true });
+    assert.deepStrictEqual([...numbered.matchAll(/tab-beat-number"[^>]*>(\d)</g)].map(m => m[1]), ["1", "2", "3"]);
+    const height = Number(numbered.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)[1]);
+    assert.ok([...numbered.matchAll(/tab-beat-number" x="[\d.]+" y="([\d.]+)"/g)].every(m => Number(m[1]) < height));
+    assert.ok(!numbered.includes("tab-ring"), "ohne Hälse gibt es keinen Rhythmusrahmen");
+    const rhythm = sb.buildTabSVG(beats, { rhythm: true });
+    assert.strictEqual((rhythm.match(/class="tab-ring"/g) || []).length, 1);
+    assert.deepStrictEqual(checkMarkup(rhythm, "Rhythmusfehler"), []);
   });
 
   t.test("Wissensmodul: sieben Karten, kein offener Platzhalter, jeder Hörknopf hat ein Beispiel, höchstens 10 kB Text je Sprache", { tier: "fast" }, (ctx) => {

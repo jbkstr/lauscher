@@ -23,6 +23,11 @@
   fill: var(--text-muted);
 }
 
+.tab-staff-svg .tab-beat-number {
+  font-weight: 700;
+  fill: var(--text-muted);
+}
+
 .tab-lines {
   stroke: var(--text-muted);
   stroke-width: 1;
@@ -219,5 +224,103 @@
 
 /* Stützräder zeigen denselben Hinweis schon in ihrer Leiste; nach einem Fehler steht hier die Erklärung */
 #viewExercise:has(.tab-read-panel) #centralStageCard.is-coach-scaffold:not(.stage-wrong):not(.stage-target):not(.stage-celebrate) > .stage-desc {
+  display: none;
+}
+
+/* ---------- Übung „Tab nach Gehör“ (js/tab-ear.js) ---------- */
+/* Zwei Fassungen je Tab wie bei „Tabs lesen“: breit und fürs flache Querformat (css/exercise-fit-touch.css) */
+.tab-ear-wide,
+.tab-ear-flat {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tab-ear-flat {
+  display: none;
+}
+
+.degrees-grid.tab-ear-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+
+.tab-ear-card .tab-staff-svg {
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+/* ✓ und ✗ stehen neben dem Buchstaben, rechts oben läge der Schlussstrich darunter */
+.tab-ear-card.entry-status-btn {
+  position: relative;
+}
+
+.tab-ear-card.entry-status-btn::after {
+  position: absolute;
+  inset-inline: 40px auto;
+  top: calc(50% - 0.5em);
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.tab-ear-card[aria-disabled="true"],
+.tab-ear-note-btn[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* Innenabstand: der Rahmen um eine Zahl ragt auf den Außensaiten über das Bild hinaus */
+#viewExercise .notation-staff-panel.tab-ear-panel {
+  padding-block: 8px;
+}
+
+.tab-ear-panel svg {
+  max-height: 136px;
+}
+
+.tab-ear-panel :is(.tab-ear-wide, .tab-ear-flat) {
+  width: 100%;
+}
+
+.degrees-grid.tab-ear-note-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Ton 2 bis 5 stehen auch auf Arabisch und Urdu in der Reihenfolge des Tabs darüber */
+[dir="rtl"] .tab-ear-note-grid {
+  direction: ltr;
+}
+
+[dir="rtl"] .tab-ear-note-btn {
+  direction: rtl;
+}
+
+#viewExercise .tab-ear-note-grid .tab-ear-note-btn {
+  width: 100%;
+  min-height: 62px;
+  padding-inline: 4px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+/* Hörpaar nach einem Fehler: „Deine Wahl“ warm, „Gesucht“ grün wie in den anderen Übungen */
+.tonic-ref-row.is-hear-pair #tonicRefBtn {
+  background-color: var(--peach-soft);
+  color: var(--peach-strong);
+  border-color: var(--peach);
+}
+
+.tonic-ref-row.is-hear-pair #repeatToneBtn {
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+  border-color: var(--sage);
+}
+
+.tonic-ref-row.is-hear-pair .tonic-dot {
+  background-color: currentColor;
+}
+
+#viewExercise:has(:is(.tab-ear-grid, .tab-ear-note-grid)) #centralStageCard.is-coach-scaffold:not(.stage-wrong):not(.stage-target):not(.stage-celebrate) > .stage-desc {
   display: none;
 }
