@@ -3309,7 +3309,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
             </div>
             <div class="notation-key-quick-group">
               <span class="notation-key-quick-label">${tr("3. Tonraum:", "3. Scale Range:")}</span>
-              <div class="notation-key-quick-row">
+              <div class="notation-key-quick-row solfege-range-row">
                 ${rangeDefs.map(r => `
                   <button type="button" class="k-filter-pill${r.id === curRange ? " active" : ""}" aria-pressed="${r.id === curRange}" data-solf-custom-range="${r.id}">${escapeHtml(r.label)}</button>
                 `).join("")}

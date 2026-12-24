@@ -337,23 +337,6 @@
       view(`category:${cat}`, "categories", () => w.openCategoryPage(cat));
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
-    view("category:cadence:aural-cadence", "categories", () => w.openCategoryPage("cadence", { sectionId: "aural-cadence" }));
-    view("category:rhythm:aural-pulse", "categories", () => w.openCategoryPage("rhythm", { sectionId: "aural-pulse" }));
-    view("category:cadence:modulation", "categories", () => w.openCategoryPage("cadence", { sectionId: "modulation" }));
-    view("category:chords:jazz-voicings", "categories", () => w.openCategoryPage("chords", { sectionId: "jazz-voicings" }));
-    view("category:cadence:jazz-progressions", "categories", () => w.openCategoryPage("cadence", { sectionId: "jazz-progressions" }));
-    view("category:cadence:cadence-dictation", "categories", () => w.openCategoryPage("cadence", { sectionId: "cadence-dictation" }));
-    for (const id of ["phrase-errors", "phrase-features", "voice-listening", "jazz-phrases", "sing-melody", "aural-features", "sing-voice"]) {
-      view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));
-    }
-    view("category:notation:melody-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-entry" }));
-    view("category:notation:rhythm-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-rhythm-entry" }));
-    view("category:notation:sing-sight", "categories", () => w.openCategoryPage("notation", { sectionId: "sing-sight" }));
-    view("category:notation:melody-dictation", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-dictation" }));
-    view("category:notation:two-voice", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-two-voice" }));
-    view("category:notation:chord-build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-chord-build" }));
-    view("category:notation:build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-build" }));
-    view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));
     for (const [mode, guide, instrument] of [["tab-read", "tablature"], ["tab-ear", "tablature-ear"], ["tab-symbols", "tablature-symbols"],
       ["tab-chords", "tablature-chords"], ["tab-read", "tablature", "bass"], ["tab-ear", "tablature-ear", "bass"]]) {
       const openPage = () => {
@@ -368,9 +351,18 @@
         w.openCategoryHelpPage("notation");
       });
     }
-    for (const id of ["tenor", "keys", "key-id", "scales", "meter"]) {
-      view(`category:notation:${id}`, "categories", () => w.openCategoryPage("notation", { sectionId: "notation-" + id }));
-    }
+    // Alle Unterseiten aus den Karten der Übersichten sammeln, dazu die nur per Dur/Moll-Umschalter erreichbaren
+    B.categories.forEach((cat) => {
+      const sectionsIn = (attr) => [...d.querySelectorAll(`#categoryPageContent [${attr}]`)].map((el) => el.getAttribute(attr));
+      w.openCategoryPage(cat);
+      const sections = new Set(sectionsIn("data-open-cat-section").filter((id) => id !== "notation-intervals" || cat === "notation"));
+      sections.forEach((sectionId) => {
+        w.openCategoryPage(cat, { sectionId });
+        sectionsIn("data-category-tonality").forEach((id) => sections.add(id));
+        const id = `category:${cat}:${sectionId.replace(/^notation-/, "")}`;
+        if (!screens.some((screen) => screen.id === id)) view(id, "categories", () => w.openCategoryPage(cat, { sectionId }));
+      });
+    });
     B.examCategories.forEach((cat) => view(`exam-setup:${cat}`, "exams", () => w.openExamSetupPage(cat)));
 
     B.accountSheets.forEach((kind) => {
