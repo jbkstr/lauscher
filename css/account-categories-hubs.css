@@ -3008,6 +3008,19 @@ button.account-row:focus-visible {
   min-height: 44px;
 }
 
+/* Stufen-Zeilen: nur lange Wörter trennen („Tonart-wechsel“ neben „Als Nächstes“), nicht „Meh-rere“ */
+#viewCategory .node-title {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 13 5 5;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 5;
+}
+
+#viewCategory .node-title:lang(de) {
+  hyphenate-limit-chars: 12 5 5; /* „Außen-stimmen“ */
+}
+
 /* Lernpfad-Zeilen: Titel neben Fortschritts-Badge – ganze Wörter umbrechen statt „Cifrad-o“;
    nur überlange Einzelwörter dürfen notfalls brechen */
 #viewCategory [data-launch-notation="notation-scales"] .node-title,
@@ -3019,9 +3032,9 @@ button.account-row:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* „Als Nächstes“ in Pfad-Zeilen: lange Übersetzungen („Prossimo passo“) zweizeilig statt die Titelspalte
+/* „Als Nächstes“ in Stufen- und Pfad-Zeilen: lange Übersetzungen („Prossimo passo“) zweizeilig statt die Titelspalte
    auf Handybreite auf ~90 px zu drücken */
-#viewPathDetail .lp-step-row .node-next-badge {
+:is(#viewCategory .subpage-node-btn, #viewPathDetail .lp-step-row) .node-next-badge {
   height: auto;
   min-height: 22px;
   max-width: 5.75rem;
@@ -3601,6 +3614,15 @@ button.account-row:focus-visible {
   background: var(--surface-white);
   color: var(--raccoon-dark);
   box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+/* Tonraum mit langen Namen („Do–Fa (Untere Hälfte)“): untereinander statt dreizeilig in schmalen Spalten */
+#viewCategory .notation-key-quick-row.solfege-range-row:has(> .k-filter-pill:nth-child(3):last-child) {
+  grid-auto-flow: row;
+}
+
+#viewCategory .notation-key-quick-row.solfege-range-row:has(> .k-filter-pill:nth-child(3):last-child) > .k-filter-pill {
+  min-height: 44px;
 }
 
 /* Desktop/Tablet: bleibt eine ruhige, zentrierte Liste statt Rückfall ins Quadrat-Raster */

@@ -129,7 +129,7 @@ Die Fast-Wächter laufen im schnellen Projektcheck bereits mit. Nur reine Fast-W
 Läuft direkt mit jedem neuen oder geänderten Bedienelement, nicht als Audit hinterher. Geprüft wird nur das Geänderte, mit Touch-Emulation und reduzierter Bewegung:
 
 - `python3 scripts/browser-check.py --a11y --mode MODUS` misst Übungen (neu, falsch, richtig; Hoch- und Querformat), `--a11y --screen ANSICHT` Ansichten und Dialoge. Alles: `--a11y --all-modes` und `--a11y --all-text`. Nach Änderungen an [scripts/a11y-smoke.js](../../scripts/a11y-smoke.js): `--a11y --self-test`.
-- **Fehler** (Exit 1): kein Name, sichtbarer Text fehlt im Namen, Zustand nur als Klasse, nur per Maus bedienbar, Fokus auf Unsichtbarem, ohne Fokusring oder nach dem Tippen verloren, Kontrast in einem der eingebauten Themes zu gering, Tippfläche unter 24 px ohne Abstand, Antwort ohne Ansage, Bewegung trotz „Bewegung reduzieren“.
+- **Fehler** (Exit 1): kein Name, sichtbarer Text fehlt im Namen, Zustand nur als Klasse, nur per Maus bedienbar, Fokus auf Unsichtbarem, ohne Fokusring oder nach dem Tippen verloren, Kontrast in einem der eingebauten Themes zu gering oder Schrift ganz durchsichtig (erlaubt nur mit sichtbarem Verlauf in der Schrift), Tippfläche unter 24 px ohne Abstand, Antwort ohne Ansage, Bewegung trotz „Bewegung reduzieren“.
 - **Tippflächen:** Unter 36 px ist eine Warnung: vergrößern oder im Bericht begründen. 36–43 px stehen als Hinweis da, Ziel bleiben 44 px.
 - Befunde beheben. `A11Y_ALLOWLIST` nur mit Begründung, wenn es einen gleichwertigen Weg gibt oder die Messung den Fall nicht versteht.
 

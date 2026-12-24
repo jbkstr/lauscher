@@ -3151,6 +3151,11 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+
+  /* Zähler in der Überschrift hat eine eigene Fläche, der Verlauf schiene dort nicht durch */
+  :root[data-theme="klangkosmos"] .account-count-chip {
+    -webkit-text-fill-color: currentcolor;
+  }
 }
 
 /* ---------- KARTEN, SPRECHBLASEN & DIALOGE ---------- */

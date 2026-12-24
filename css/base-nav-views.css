@@ -114,6 +114,10 @@ main:focus {
   word-break: break-word;
   hyphens: auto;
   -webkit-hyphens: auto;
+  /* Nur lange Wörter trennen („Akkord-umkehrungen“), nicht „saub-er“ oder „Grundt-on“ */
+  hyphenate-limit-chars: 11 5 5;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 5;
 }
 
 /* Hauptreiter: deutlich größerer, fetter Titel (Unterseiten bleiben kompakt) */

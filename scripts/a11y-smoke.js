@@ -328,6 +328,18 @@
     return at < 0 ? null : stack.slice(at).reverse().map((el) => ({ el, rect: el.getBoundingClientRect() })); // Maße gelten nur bei dieser Scrollposition
   }
 
+  // Durchsichtige Schrift ist nur lesbar, wenn ein Verlauf durch sie scheint: am Element selbst oder an einem Vorfahren,
+  // solange dazwischen keine eigene Fläche den Verlauf verdeckt
+  function hasTextGradient(el, style) {
+    for (let cur = el; cur; cur = cur.parentElement) {
+      const cs = style(cur);
+      const hasImage = cs.backgroundImage !== "none";
+      if (cs.backgroundClip.includes("text")) return hasImage || (parseColor(cs.backgroundColor)?.[3] ?? 1) > 0;
+      if (hasImage || (parseColor(cs.backgroundColor)?.[3] ?? 1) > 0) return false;
+    }
+    return false;
+  }
+
   function worstContrast(w, item, isSvgText) {
     const styles = new Map();
     const style = (el) => styles.get(el) || styles.set(el, w.getComputedStyle(el)).get(el);
@@ -344,7 +356,8 @@
     };
     const cs = style(item.el);
     const ink = isSvgText ? layerColor(cs, true) : parseColor(cs.webkitTextFillColor || cs.color);
-    if (!ink || !ink[3]) return null;
+    if (!ink) return null;
+    if (!ink[3]) return isSvgText || hasTextGradient(item.el, style) ? null : 1; // unsichtbare Schrift
     let worst = null;
     for (const point of item.points) {
       const layers = [];
@@ -553,12 +566,15 @@
     ["contrast~opacity", '<p style="color:#444;background:#fff;opacity:.5">Zu blass durch Deckkraft</p>'],
     ["contrast~gradient", '<p style="color:#fff;height:60px;background:linear-gradient(#ccc,#222)">Verlauf</p>'],
     ["contrast~svg", '<svg width="120" height="40"><rect width="120" height="40" fill="#335"/><text x="10" y="25" fill="#557">Ton</text></svg>'],
+    ["contrast~invisible", '<p style="-webkit-text-fill-color:transparent">Unsichtbar</p>'],
+    ["contrast~invisible-pill", '<h3 style="background:linear-gradient(90deg,#114,#411);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Titel <span style="display:inline-flex;background:#eee">Do · Re · Me</span></h3>'],
     ["focus-ring", '<button type="button" class="fx" style="outline:none!important;box-shadow:none!important">Ohne Ring</button>'],
     ["motion", '<div style="width:20px;height:20px;background:#333;animation:a11yFxMove 2s infinite!important"></div>'],
     ["ok-button", '<button type="button" class="fx" aria-pressed="true">Gewählt</button>'],
     ["ok-label", '<button type="button" class="fx" aria-label="Dom. 7: Dominantseptakkord">Dom. 7</button>'],
     ["ok-tap-before", '<button type="button" class="fx fx-grow" style="min-width:0;min-height:0;width:20px;height:20px;padding:0">A</button>'],
     ["ok-gradient", '<p style="color:#fff;height:60px;background:linear-gradient(#222 60%,#ccc)">Verlauf</p>'],
+    ["ok-text-gradient", '<h3 style="background:linear-gradient(90deg,#114,#411);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Verlauf in der <span>Schrift</span></h3>'],
     ["ok-large", '<p style="color:#888;background:#fff;font-size:26px">Große Schrift</p>'],
     ["ok-disabled", '<button type="button" class="fx" disabled style="color:#bbb">Gesperrt</button>'],
     ["ok-svg", '<svg width="120" height="40"><rect width="120" height="40" fill="#224"/><text x="10" y="25" fill="#fff">Ton</text></svg>'],
