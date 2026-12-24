@@ -250,8 +250,8 @@ module.exports = (t) => {
       sb.getAudibleAudioClockSec = () => clock;
       sb.requestAnimationFrame = fn => { clock += 0.25; fn(); };
       const beats = [{ notes: [{ s: 1, f: 0 }], dur: 12 }, { notes: [{ s: 2, f: "x" }], dur: 6 }, { notes: [{ s: 2, f: 2 }], dur: 6 }, { notes: [{ s: 1, f: 3 }], dur: 24 }];
-      // Das x klickt ohne Tonhöhe, samt Nachbarsaiten
-      const clicked = [["C3", 100], ["F3", 101], ["A#3", 101]].map(([note, at]) => ["guitar-muted", note, 6, at]);
+      // Ein einzelnes x klickt kurz auf seiner Saite
+      const clicked = [["guitar-muted-one", "F3", 1, 100]];
       sb.playTab(beats, { bpm: 60, onBeat: i => marks.push(i), onEnd: () => ended++ });
       assert.deepStrictEqual(calls, [["guitar", "A2", 100, 0], ...clicked, ["guitar", "E3", 50, 150], ["guitar", "C3", 250, 200]]);
       assert.deepStrictEqual([marks, ended], [[0, 1, 2, 3, -1], 1]);

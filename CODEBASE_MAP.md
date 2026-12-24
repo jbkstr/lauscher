@@ -120,7 +120,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - **`js/mascot-fx.js`** (481 Z.): `MASCOT_FX_ANCHORS` (L27), `getMascotFxPoseKey` (L456), `getMascotFxAnchor` (L460), `renderMascotFx` (L465), `renderSplashMascotFx` (L470), `playMascotFxResonance` (L475), `playMascotFxNod` (L479)
 - **`js/icons.js`** (383 Z.): `LAUSCHER_ICON_PATHS` (L22), `getLauscherIconSVG` (L348), `hydrateLauscherIcons` (L358)
-- **`audio.js`** (5272 Z.): `triRand01` (L19), `isIOSLikeDevice` (L51), `buildPitchCurve` (L109), `buildNativeReverbIR` (L215), `buildLoopedPinkNoiseBuffer` (L273), `buildWhiteNoiseBuffer` (L318), `startSamplePackBundleLoading` (L5240)
+- **`audio.js`** (5273 Z.): `triRand01` (L19), `isIOSLikeDevice` (L51), `buildPitchCurve` (L109), `buildNativeReverbIR` (L215), `buildLoopedPinkNoiseBuffer` (L273), `buildWhiteNoiseBuffer` (L318), `startSamplePackBundleLoading` (L5241)
 - **`i18n.js`** (899 Z.): `registerLanguageBundle` (L165), `registerColocatedStatic` (L202), `registerColocatedQuotes` (L221), `registerColocatedTables` (L244), `registerColocatedPhrases` (L265), `applyFrenchTypography` (L286), `applyFrenchTypographyDeep` (L300)
 - **`knowledge.js`** (2051 Z.): `registerKnowledgeBundle` (L9), `pickLocalizedKnowledgeData` (L63), `renderRelatedArticleLink` (L78), `renderMusicalFormDemo` (L85), `renderMusicalFormArticle` (L98), `renderMusicHistoryArticle` (L147), `renderMusicalGenresArticle` (L180)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
@@ -194,7 +194,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/midi-play.js`** (1783 Z.): `evaluateMidiIntervalAttempt` (L39), `evaluateMidiChordAttempt` (L66), `evaluateMidiScaleStep` (L81), `evaluateMidiScaleExamRun` (L146), `syncMidiDirChip` (L307), `playMidiPlayPrompt` (L320), `playMidiPlaySolution` (L340)
 - **`js/haptics.js`** (66 Z.): `HAPTICS_STORAGE_KEY` (L4), `cancelExerciseHaptics` (L8), `playLightImpact` (L13), `setExerciseHaptics` (L21), `initExerciseHaptics` (L31), `canPlayExerciseHaptics` (L45), `playExerciseHaptics` (L54)
 - **`js/freeplay.js`** (1384 Z.): `renderFreeplayMiniStaff` (L523), `playFreeplayNotes` (L659), `playFreeplayArpeggio` (L686), `syncFreeplayKeyboardRangeUI` (L836), `renderFreeplayKeyboard` (L889), `handleFreeplayKeyDown` (L1043), `handleFreeplayKeyUp` (L1080)
-- **`js/tablature.js`** (523 Z.): `buildTabSVG` (L80), `buildTabRhythm` (L208), `buildTabSign` (L235), `buildTabGripSVG` (L293), `buildTabBendCurve` (L349), `buildTabPitch` (L360), `playTab` (L478)
+- **`js/tablature.js`** (525 Z.): `buildTabSVG` (L81), `buildTabRhythm` (L209), `buildTabSign` (L236), `buildTabGripSVG` (L294), `buildTabBendCurve` (L350), `buildTabPitch` (L361), `playTab` (L480)
 - **`js/fretboard.js`** (1918 Z.): `stopFretboardStringVibrations` (L169), `generateGuitarChordVoicings` (L487), `playFretboardSingleNote` (L809), `playFretboardFrets` (L818), `playFretboardScaleRun` (L889), `playFretboardScaleCompanionChord` (L912), `loadFretboardChordVoicings` (L928)
 - **`js/nashville.js`** (589 Z.): `buildNnsChordNoteNames` (L201), `stopNashvillePlayback` (L219), `playNnsSingleToken` (L233), `renderNashvilleDiagramSVG` (L268), `buildNnsChevronSvg` (L369), `renderNashvilleView` (L373), `openNashvilleView` (L586)
 - **`js/capo.js`** (275 Z.): `getCapoState` (L13), `bindCapoOutsideClickCloser` (L33), `closeCapoDropdowns` (L43), `renderCapoView` (L57), `bindCapoViewEvents` (L199), `openCapoView` (L271)

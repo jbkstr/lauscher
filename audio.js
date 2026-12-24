@@ -3485,6 +3485,7 @@ class AudioEngine {
       // Spieltechniken im Tab (playTab), vom Nutzer nach Hörprobe gewählt
       "guitar-palm":     { base: "guitar",  mono: false, lowpassHz: 420, lowpassQ: 0.7, peakHz: 130, peakQ: 1, peakDb: 6, gain: 0.82, reverbSend: 0.28 },
       "guitar-muted":    { base: "guitar",  mono: false, highpassHz: 300, lowpassHz: 2200, lowpassQ: 0.7, samplesOnly: true, gain: 0.82, reverbSend: 0.28 },
+      "guitar-muted-one": { base: "guitar", mono: false, highpassHz: 300, lowpassHz: 2200, lowpassQ: 0.7, samplesOnly: true, gain: 1.06, reverbSend: 0.14 },
       "guitar-harmonic": { base: "guitar",  mono: false, halfString: true, gain: 0.9, reverbSend: 0.28 }
     };
 
@@ -3507,7 +3508,7 @@ class AudioEngine {
       }
       const isSeq = arpeggioStepMs > 0 && notes.length > 1;
       const stepSec = Math.max(0.012, arpeggioStepMs / 1000);
-      const stepDur = Math.max(0.18, durationSec);
+      const stepDur = Math.max(Number.isFinite(envOverride?.minDurSec) ? envOverride.minDurSec : 0.18, durationSec);
       const nowAt = this.getAudioTime();
       const leadAt = this.getScheduleLookaheadSec();
       const reqAt = Number.isFinite(envOverride?.atTime) ? envOverride.atTime : (nowAt + leadAt);

@@ -38,9 +38,10 @@ const TAB_BEND_SEC = 0.25;
 const TAB_VIBRATO = Object.freeze({ waitSec: 0.28, fadeSec: 0.35, hz: 5.3, semitones: 0.38 });
 const TAB_TRILL = Object.freeze({ waitSec: 0.18, stepSec: 0.075 });
 const TAB_PALM = Object.freeze({ sound: "guitar-palm", durSec: 0.06, releaseSec: 0.09, gain: 0.9 });
-// Drei Bünde über der Leersaite. Erst mehrere Saiten zusammen klingen ohne erkennbaren Ton, deshalb klickt ein einzelnes x
-// mit seinen Nachbarsaiten (leiser: singleGain).
-const TAB_MUTED = Object.freeze({ sound: "guitar-muted", fret: 3, durSec: 0.06, releaseSec: 0.04, gain: 1.2, singleGain: 0.9, strumSec: 0.006 });
+// Drei Bünde über der Leersaite. x auf mehreren Saiten: ein Schlag über alle
+const TAB_MUTED = Object.freeze({ sound: "guitar-muted", fret: 3, durSec: 0.06, releaseSec: 0.04, gain: 1.2, strumSec: 0.006 });
+// Ein einzelnes x bleibt eine Saite. minDurSec hebt die übliche Mindestdauer auf, sonst klänge der Klick wie ein kurzer Ton.
+const TAB_MUTED_ONE = Object.freeze({ sound: "guitar-muted-one", durSec: 0.012, releaseSec: 0.1, gain: 1.2 });
 
 /** Gewähltes Instrument für „Tabs lesen“ und „Tab nach Gehör“. Ohne eigene Wahl entscheidet das Musiker-Profil. */
 function getTabInstrument() {
@@ -458,11 +459,12 @@ function planTabHits(beats, starts, endSec, { strings, sound, gain, hasTechnique
     }
     if (!hasTechniqueSounds) return;
     const muted = beat.notes.filter(({ f }) => f === "x").map(({ s }) => s).sort((a, b) => a - b);
-    const lowest = Math.max(0, Math.min(muted[0] - 1, strings.length - 3));
-    (muted.length === 1 ? [lowest, lowest + 1, lowest + 2] : muted).forEach((s, k) => {
+    const isOne = muted.length === 1;
+    const { sound: mutedSound, durSec, releaseSec, gain: mutedGain } = isOne ? TAB_MUTED_ONE : TAB_MUTED;
+    muted.forEach((s, k) => {
       hits.push({
-        beat: i, atSec: starts[i] + k * TAB_MUTED.strumSec, durSec: TAB_MUTED.durSec, sound: TAB_MUTED.sound,
-        midis: [strings[s] + TAB_MUTED.fret], gain: muted.length === 1 ? TAB_MUTED.singleGain : TAB_MUTED.gain, env: { releaseSec: TAB_MUTED.releaseSec, keepSame: true }
+        beat: i, atSec: starts[i] + k * TAB_MUTED.strumSec, durSec, sound: mutedSound, midis: [strings[s] + TAB_MUTED.fret], gain: mutedGain,
+        env: { releaseSec, keepSame: true, ...(isOne ? { minDurSec: durSec } : {}) }
       });
     });
   });

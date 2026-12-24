@@ -140,8 +140,12 @@ module.exports = t => {
     assert.ok(palm.every(({ sound, durSec }) => sound === "guitar-palm" && durSec < 0.1));
     const muted = plan([{ notes: [2, 3, 4].map(s => ({ s, f: "x" })) }]);
     assert.deepEqual(muted.map(({ sound, midis }) => [sound, midis[0]]), [["guitar-muted", 53], ["guitar-muted", 58], ["guitar-muted", 62]]);
-    // Ein einzelnes x hätte eine erkennbare Tonhöhe, deshalb klicken drei Nachbarsaiten, auch am Rand
-    for (const s of [0, 3, 5]) assert.equal(plan([{ notes: [{ s, f: "x" }] }]).length, 3, `Saite ${s}`);
+    // Ein einzelnes x bleibt eine Saite und wird nicht auf die übliche Mindestdauer gestreckt
+    for (const s of [0, 3, 5]) {
+      const single = plan([{ notes: [{ s, f: "x" }] }]);
+      assert.deepEqual(single.map(({ sound, midis }) => [sound, midis.length]), [["guitar-muted-one", 1]], `Saite ${s}`);
+      assert.ok(single[0].env.minDurSec <= 0.02 && single[0].durSec + single[0].env.releaseSec <= 0.16, `Saite ${s}: zu lang`);
+    }
     const [harmonic] = plan([one(12, "nh")]);
     assert.deepEqual([harmonic.sound, [...harmonic.midis]], ["guitar-harmonic", [67]]);
     assert.equal(plan([one(7, "nh")])[0].sound, "guitar", "nur am 12. Bund klingt es eine Oktave über der Leersaite");
