@@ -26,7 +26,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Arabic now uses the right word form for 2 and for 11 or more semitones, frets and keys, such as "12 نصف نغمة" instead of "12 أنصاف نغمات". The same places use one term for semitones, in Urdu as well.
 - Practice reminders no longer praise an exam you did not pass, no longer mention a weekly goal that can't be reached any more, and stay quiet on days when you only warmed up your voice, listened to the daily pieces or practised without a level.
 - Tapping a practice reminder during a daily round or practice mix no longer ends it.
-- On screens narrower than 360 px, the suggested reminder times in the settings are no longer cut off, the plus and minus buttons of the reminder time stay inside their frame, and long sound theme names and the title of the color vision themes no longer break inside a word.
+- On screens narrower than 360 px, the suggested reminder times in the settings are no longer cut off, the plus and minus buttons of the reminder time stay inside their frame, and long sound theme names and the title of the color vision themes no longer break inside a word. The appearance buttons and the color vision samples also fit in all languages.
+- In the settings, the name of the current instrument mix no longer covers the text next to it on phones.
 - Open guitar chords and the "open" hint for half cadences were labelled "pending" or "waiting" in French, Spanish, Italian, Ukrainian and Urdu. They now use the musical word for "open".
 
 ## 0.60.0-beta (Build 79) – 2026-12-23

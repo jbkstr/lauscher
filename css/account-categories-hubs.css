@@ -2139,6 +2139,28 @@ button.account-row:focus-visible {
   color: var(--status-ok-text);
 }
 
+/* Handybreite: Name der Mischung („Solo Klavier (Standard)“) unter den Text, daneben überdeckt er ihn */
+@media (max-width: 539px) {
+  #settingsBackdrop #settingsOpenMixerBtn {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: 0.3rem;
+  }
+
+  #settingsBackdrop #settingsOpenMixerBtn :is(.settings-tile, .settings-chev) {
+    grid-row: 1 / span 2;
+  }
+
+  #settingsBackdrop #settingsOpenMixerBtn .settings-chev {
+    grid-column: 3;
+  }
+
+  #settingsBackdrop #settingsOpenMixerBtn .settings-row-val {
+    grid-area: 2 / 2;
+    white-space: normal;
+  }
+}
+
 #settingsBackdrop .settings-chev {
   flex: none;
   width: 18px;
@@ -2261,6 +2283,22 @@ button.account-row:focus-visible {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Drei Segmente unter 360 px: Platz für „Systemowy“. Passt der Link nicht neben „Farbschema“, steht er darunter */
+@media (max-width: 359px) {
+  #settingsBackdrop .settings-field-head:has(> .settings-customize-link) {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+  }
+
+  #settingsBackdrop .settings-seg-3 {
+    grid-template-columns: repeat(3, minmax(min-content, 1fr));
+  }
+
+  #settingsBackdrop .settings-seg-3 .settings-seg-btn {
+    padding-inline: 0.2rem;
+  }
 }
 
 #settingsBackdrop .settings-seg-btn .opt-btn-line-main {
@@ -2533,6 +2571,22 @@ button.account-row:focus-visible {
   color: var(--status-ok-text);
 }
 
+/* Unter 360 px: Platz für lange Wörter („Tap-Verzögerung“, „кольоросприйняття“) */
+@media (max-width: 359px) {
+  #settingsBackdrop .settings-row {
+    column-gap: 0.45rem;
+  }
+
+  #settingsBackdrop .settings-row .settings-tile {
+    width: 32px;
+    height: 32px;
+  }
+
+  #settingsBackdrop .settings-color-vision-row .settings-row-txt b {
+    font-size: 0.84rem;
+  }
+}
+
 #settingsBackdrop .settings-theme-grid.is-single {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -2580,14 +2634,17 @@ button.account-row:focus-visible {
   border-top: 0;
 }
 
+/* Gleich breit nebeneinander, untereinander nur wenn ein Wort sonst nicht passt („Неправильно“) */
 #settingsBackdrop .settings-color-vision-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 /* Farben wie .btn-correct und .btn-wrong, der gestrichelte Rand wie in css/color-vision.css */
 #settingsBackdrop .settings-color-vision-tile {
+  flex: 1 1 40%;
+  min-width: max-content;
   display: flex;
   align-items: center;
   justify-content: center;
