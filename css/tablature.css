@@ -191,9 +191,21 @@
   white-space: nowrap;
 }
 
+/* ---------- Tab-Bild in einem Artikel ---------- */
+[data-tab-figure] svg {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+
 /* ---------- Tabulatur-Seite: Auswahl „Gitarre/Bass“ unter den Teilen ---------- */
 .tab-instrument-group {
   margin-top: 10px;
+}
+
+.lp-tab-instrument .tab-instrument-group {
+  margin-top: 0;
 }
 
 .tab-instrument-tip {

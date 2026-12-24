@@ -87,9 +87,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3815–4736` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
 - `L4737–5839` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
-## `css/tablature.css` (531 Zeilen)
+## `css/tablature.css` (543 Zeilen)
 
-- `L1–531` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
+- `L1–543` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
 
 ## `css/color-vision.css` (673 Zeilen)
 
@@ -122,7 +122,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/icons.js`** (383 Z.): `LAUSCHER_ICON_PATHS` (L22), `getLauscherIconSVG` (L348), `hydrateLauscherIcons` (L358)
 - **`audio.js`** (5187 Z.): `triRand01` (L19), `isIOSLikeDevice` (L51), `setWebAudioSessionType` (L64), `buildNativeReverbIR` (L164), `buildLoopedPinkNoiseBuffer` (L222), `buildWhiteNoiseBuffer` (L267), `startSamplePackBundleLoading` (L5155)
 - **`i18n.js`** (899 Z.): `registerLanguageBundle` (L165), `registerColocatedStatic` (L202), `registerColocatedQuotes` (L221), `registerColocatedTables` (L244), `registerColocatedPhrases` (L265), `applyFrenchTypography` (L286), `applyFrenchTypographyDeep` (L300)
-- **`knowledge.js`** (2040 Z.): `registerKnowledgeBundle` (L9), `pickLocalizedKnowledgeData` (L63), `renderRelatedArticleLink` (L78), `renderMusicalFormDemo` (L85), `renderMusicalFormArticle` (L98), `renderMusicHistoryArticle` (L147), `renderMusicalGenresArticle` (L180)
+- **`knowledge.js`** (2050 Z.): `registerKnowledgeBundle` (L9), `pickLocalizedKnowledgeData` (L63), `renderRelatedArticleLink` (L78), `renderMusicalFormDemo` (L85), `renderMusicalFormArticle` (L98), `renderMusicHistoryArticle` (L147), `renderMusicalGenresArticle` (L180)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
 - **`legal.js`** (872 Z.): `LAUSCHER_LEGAL_DRAFT` (L27), `LAUSCHER_IMPRINT_URL` (L28), `LAUSCHER_PRIVACY_URL` (L29), `LAUSCHER_TERMS_URL` (L30), `LAUSCHER_LICENSES_URL` (L31), `LAUSCHER_LEGAL_URLS` (L32), `getLegalDocument` (L859)
 - **`js/music-utils.js`** (171 Z.): `normalizePitchClass` (L20), `midiToFreq` (L26), `freqToMidi` (L31), `midiToNote` (L38), `noteToMidi` (L49), `midiToGermanNote` (L63), `formatPitchClassDisplay` (L73)
@@ -143,7 +143,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/notation-terms.js`** (1342 Z.): `pickNotationTermLang` (L162), `buildNotationMiniStaffLinesSVG` (L222), `buildSegnoGlyphInner` (L231), `buildCodaGlyphInner` (L245), `buildNotationSymbolSVG` (L255), `buildNotationFlowDiagramSVG` (L607), `playNotationTermDemo` (L755)
 - **`js/navigation.js`** (2557 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L69), `openAboutHelp` (L107), `closeAboutHelp` (L119), `closeAboutSubPane` (L127), `openAboutLegal` (L139), `closeAboutLegal` (L196)
 - **`js/a11y-focus.js`** (260 Z.): `syncPageIdentity` (L58), `openPopupList` (L165), `closePopupList` (L172), `handlePopupListKeys` (L178), `closePopupListAfterTab` (L212), `initKeyShortcutsSetting` (L241), `initA11yFocus` (L254)
-- **`js/knowledge-ui.js`** (3381 Z.): `buildKnowledgeSearchSnippet` (L214), `initKnowledgeSearch` (L446), `renderKnowledgeHub` (L471), `openKnowledgeRef` (L601), `openKnowledgeArticle` (L1286), `openCircleOfFifthsView` (L1317), `renderCircleOfFifthsView` (L1322)
+- **`js/knowledge-ui.js`** (3385 Z.): `buildKnowledgeSearchSnippet` (L214), `initKnowledgeSearch` (L447), `renderKnowledgeHub` (L472), `openKnowledgeRef` (L602), `openKnowledgeArticle` (L1287), `openCircleOfFifthsView` (L1321), `renderCircleOfFifthsView` (L1326)
 - **`js/rhythm-wheel.js`** (843 Z.): `getRhythmWheelCurrentLang` (L200), `getRhythmWheelDefaultLabelMode` (L205), `buildRhythmWheelNotationSvg` (L237), `renderRhythmWheelSvg` (L376), `renderRhythmWheelInfoStrip` (L493), `startRhythmWheel` (L666), `stopRhythmWheel` (L701)
 - **`js/categories-notation.js`** (825 Z.): `getNotationIntervalMenuItem` (L7), `getTablaturePageMode` (L23), `bindTablaturePageSwitch` (L30), `bindTabInstrumentSwitch` (L42), `renderTabInstrumentSwitchHtml` (L56), `renderTablaturePageHtml` (L72), `renderNotationCategoryPage` (L145)
 - **`js/categories.js`** (4717 Z.): `renderNodeRefreshHint` (L555), `closeCategoryProgressResetPopover` (L958), `renderCategoryProgressResetDropdown` (L978), `closeCategoryProgressResetDropdown` (L1003), `renderCategoryProgressResetPopover` (L1034), `syncCategoryProgressResetButton` (L1073), `openCategoryProgressResetPopover` (L1100)
@@ -216,8 +216,8 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/welcome-music.js`** (184 Z.): `WELCOME_MUSIC_ENABLED` (L12), `WELCOME_MUSIC_STEMS` (L14), `prepareWelcomeMusic` (L161), `canPlayWelcomeMusic` (L165), `isWelcomeMusicSettled` (L170), `startWelcomeMusic` (L175), `fadeOutWelcomeMusic` (L182)
 - **`js/daily-round.js`** (1153 Z.): `pickDailyRoundPolishTarget` (L198), `pickDailyRoundRefreshTarget` (L269), `pickDailyRoundWarmupTarget` (L305), `pickDailyRoundClosingTarget` (L338), `pickDailyRoundImpulseTarget` (L364), `buildDailyRoundPlan` (L391), `applyDailyRoundBlockSettings` (L535)
 - **`js/practice-mix.js`** (1184 Z.): `applyFullExerciseConfigToState` (L45), `getExerciseModeLocalizedName` (L127), `saveExerciseToProfile` (L256), `applyPracticeMixStepSettings` (L367), `stopPracticeMixTicker` (L393), `startPracticeMixTicker` (L408), `startPracticeMix` (L505)
-- **`js/learning-paths.js`** (1487 Z.): `stopActiveLearningPath` (L957), `noteLearningPathNodeResult` (L1074), `buildLearningPathTile` (L1105), `renderWelcomePathChoices` (L1114), `buildLearningPathProgressBar` (L1144), `openLearningPathsOverview` (L1148), `openLearningPathDetail` (L1152)
+- **`js/learning-paths.js`** (1542 Z.): `stopActiveLearningPath` (L1003), `noteLearningPathNodeResult` (L1121), `buildLearningPathTile` (L1152), `renderWelcomePathChoices` (L1161), `buildLearningPathProgressBar` (L1194), `openLearningPathsOverview` (L1198), `openLearningPathDetail` (L1202)
 - **`js/reminders.js`** (1087 Z.): `noteReminderPracticeToday` (L256), `buildReminderFirstMessages` (L317), `buildReminderNextDayMessages` (L331), `buildReminderExamMessage` (L346), `buildReminderRefreshMessage` (L355), `buildReminderComebackMessages` (L364), `buildReminderFarewellMessage` (L378)
 - **`js/homework.js`** (1409 Z.): `generateQrMatrix` (L282), `renderQrCodeSvg` (L389), `buildHomeworkPayloadFromCurrentExercise` (L590), `buildHomeworkPayloadFromMix` (L629), `buildHomeworkPayloadFromSavedExercise` (L641), `buildHomeworkShareUrl` (L792), `applyHomeworkConfigAndLaunch` (L938)
 - **`js/explorer.js`** (728 Z.): `applyExplorerCategoryNodeFilter` (L183), `syncExplorerModeUI` (L244), `saveExplorerPinHash` (L456), `syncExplorerPinDots` (L474), `openExplorerPinModal` (L494), `closeExplorerPinModalToReturn` (L544), `handleExplorerPinFormSubmit` (L566)
-- **`js/knowledge-bridge.js`** (525 Z.): `buildWhySoundIntervalCard` (L118), `buildWhySoundChordCard` (L151), `buildWhySoundModeCard` (L185), `buildWhySoundCadenceCard` (L209), `buildWhySoundCadenceEndingCard` (L277), `buildWhySoundCard` (L317), `syncWhySoundButton` (L339)
+- **`js/knowledge-bridge.js`** (526 Z.): `buildWhySoundIntervalCard` (L119), `buildWhySoundChordCard` (L152), `buildWhySoundModeCard` (L186), `buildWhySoundCadenceCard` (L210), `buildWhySoundCadenceEndingCard` (L278), `buildWhySoundCard` (L318), `syncWhySoundButton` (L340)

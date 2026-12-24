@@ -114,7 +114,7 @@ module.exports = (t) => {
 
   t.test("Lernpfad-Links: Rundlauf, QR und ungültige Etappen", { tier: "standard" }, () => {
     const paths = getLex("LEARNING_PATHS");
-    assert.strictEqual(paths.length, 10);
+    assert.strictEqual(paths.length, 11);
     for (const path of paths) {
       for (const stage of [undefined, 1, path.stages.length]) {
         const payload = { kind: "path", path: path.id, stage, title: "Etappe 🎵 & Übung" };

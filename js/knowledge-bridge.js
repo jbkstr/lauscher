@@ -51,7 +51,8 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-song-tricks": "interval",
   "art-temperament": "interval",
   "art-modes-colors": "modes",
-  "art-frequency-words": "production"
+  "art-frequency-words": "production",
+  "art-check-tabs": { category: "notation", sectionId: "tab-read" }
 };
 
 // Akkordtyp einer Kadenz-Stufe → Eintrag im Akkord-Lexikon
