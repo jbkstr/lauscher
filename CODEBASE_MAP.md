@@ -87,15 +87,15 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3829–4750` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
 - `L4751–5853` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
-## `css/tablature.css` (798 Zeilen)
+## `css/tablature.css` (811 Zeilen)
 
-- `L1–798` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
+- `L1–811` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
 
 ## `css/color-vision.css` (673 Zeilen)
 
 - `L1–673` THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „T…
 
-## `css/exercise-fit-touch.css` (6661 Zeilen)
+## `css/exercise-fit-touch.css` (6662 Zeilen)
 
 - `L2–1700` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L1701–2673` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
@@ -103,7 +103,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3113–3546` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
 - `L3547–3908` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
 - `L3909–6020` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
-- `L6021–6661` DIKTATE IM FLACHEN QUERFORMAT
+- `L6021–6662` DIKTATE IM FLACHEN QUERFORMAT
 
 ## `css/forced-colors.css` (282 Zeilen)
 

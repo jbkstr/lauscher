@@ -6636,6 +6636,7 @@
   }
   body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar .dock-action-btn {
     padding-inline: 6px;
+    font-size: 0.8rem;
   }
   #viewExercise:has(.tab-place-grid) #centralStageCard .stage-sub {
     display: none;

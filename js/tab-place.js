@@ -277,7 +277,7 @@ function renderTabPlaceAnswer({ ex, btnGrid }) {
   const button = (name, className, label) => `<button type="button" class="${className}" data-tab-place="${name}">${escapeHtml(label)}</button>`;
   btnGrid.innerHTML = buildTabInputHTML(getTabPlaceBoardView(ex)) + (ex.isChord ? `<div class="tab-place-foot">
     ${button("clear", "btn-tool", tr("Leeren", "Clear"))}
-    ${button("target", "btn-tool", tr("▶ Gesucht", "▶ Target"))}
+    ${button("target", "btn-tool", tr("▶ Gesucht", "▶ Target"))}
     <button type="button" class="btn-primary-action" data-entry-check="1"></button>
   </div>` : "");
   connectTabInput(btnGrid.querySelector(".tab-input"), {
@@ -389,7 +389,7 @@ function buildTabPlaceToneBeats(ex) {
 }
 
 function getTabPlaceMainLabel(ex) {
-  return ex.isChord ? tr("▶ Griff anhören", "▶ Hear shape") : tr("▶ Ton anhören", "▶ Hear Note");
+  return ex.isChord ? tr("▶ Griff anhören", "▶ Hear shape") : tr("▶ Ton anhören", "▶ Hear Note");
 }
 
 /** Hauptknopf: der genannte Ton oder der eigene Griff, nie der gesuchte. Nach der Lösung bleibt die Aufgabe dann stehen. */

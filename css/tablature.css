@@ -210,7 +210,19 @@
   height: auto;
 }
 
-/* ---------- Tabulatur-Seite: Auswahl „Gitarre/Bass“ unter den Teilen ---------- */
+/* ---------- Tabulatur-Seite ---------- */
+/* Alle fünf Reiter in einer Zeile, auch in langen Sprachen auf schmalen Handys */
+@media (max-width: 400px) {
+  .notation-key-quick-row:has(> [data-tablature-page]) {
+    gap: 5px;
+  }
+
+  .k-filter-pill[data-tablature-page] {
+    padding-inline: 8.5px;
+  }
+}
+
+/* Auswahl „Gitarre/Bass“ unter den Teilen */
 .tab-instrument-group {
   margin-top: 10px;
 }
@@ -772,6 +784,7 @@
   background: var(--surface-white);
   box-shadow: none;
   color: var(--raccoon-dark);
+  min-width: max-content;
   white-space: nowrap;
 }
 

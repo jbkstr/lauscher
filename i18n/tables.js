@@ -232,7 +232,15 @@ registerColocatedTables({
   },
   mixModes: {
     "tab-place": {
-      en: "Tablature • Find the frets"
+      en: "Tablature • Find the frets",
+      fr: "Tablature • Placer les doigts",
+      es: "Tablatura • Colocar los dedos",
+      it: "Tablatura • Posizionare le dita",
+      pl: "Tabulatura • Ustawianie palców",
+      tr: "Tablatür • Parmak Yerleştirme",
+      uk: "Табулатура • Пошук ладів",
+      ur: "ٹیبلیچر • انگلیاں رکھنا",
+      ar: "تابلاتشر • وضع الأصابع"
     },
     "tab-chords": {
       en: "Tablature • Chords in tabs",
