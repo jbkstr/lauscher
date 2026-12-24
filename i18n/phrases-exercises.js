@@ -20274,5 +20274,45 @@ registerColocatedPhrases({
     ur: "ہر جواب کے بعد قطار آگے بڑھتی ہے۔",
     tr: "Her cevaptan sonra sıra ilerler.",
     ar: "بعد كل إجابة يتقدّم الصف."
+  },
+  "Klopfe den Rhythmus. Alle Schläge müssen sitzen.": {
+    fr: "Frappe le rythme. Tous les coups doivent être en place.",
+    es: "Toca el ritmo. Todos los golpes deben estar en su sitio.",
+    it: "Batti il ritmo. Tutti i colpi devono essere a tempo.",
+    pl: "Wystukaj rytm. Każde uderzenie musi trafić.",
+    uk: "Відстукай ритм. Кожен удар має бути точним.",
+    ur: "ردھم تھپتھپاؤ۔ ہر ضرب درست ہونی چاہیے۔",
+    tr: "Ritmi vur. Her vuruş yerine oturmalı.",
+    ar: "انقر الإيقاع. يجب أن تصيب كل النقرات."
+  },
+  "Verfehlt: {n}": {
+    fr: "Manqués : {n}",
+    es: "Fallados: {n}",
+    it: "Mancati: {n}",
+    pl: "Pominięte: {n}",
+    uk: "Пропущено: {n}",
+    ur: "چھوٹے: {n}",
+    tr: "Kaçırılan: {n}",
+    ar: "الفائتة: {n}"
+  },
+  "Zu viel: {n}": {
+    fr: "En trop : {n}",
+    es: "De más: {n}",
+    it: "In più: {n}",
+    pl: "Dodatkowe: {n}",
+    uk: "Зайві: {n}",
+    ur: "زائد: {n}",
+    tr: "Fazladan: {n}",
+    ar: "الزائدة: {n}"
+  },
+  "Alle Schläge müssen sitzen.": {
+    fr: "Tous les coups doivent être en place.",
+    es: "Todos los golpes deben estar en su sitio.",
+    it: "Tutti i colpi devono essere a tempo.",
+    pl: "Każde uderzenie musi trafić.",
+    uk: "Кожен удар має бути точним.",
+    ur: "ہر ضرب درست ہونی چاہیے۔",
+    tr: "Her vuruş yerine oturmalı.",
+    ar: "يجب أن تصيب كل النقرات."
   }
 });
