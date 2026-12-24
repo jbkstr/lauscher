@@ -231,6 +231,17 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "tab-ear": {
+      en: "Tablature • Tab by ear",
+      fr: "Tablature • Tablature à l’oreille",
+      es: "Tablatura • Tablatura de oído",
+      it: "Tablatura • Tablatura a orecchio",
+      pl: "Tabulatura • Tabulatura ze słuchu",
+      tr: "Tablatür • Kulaktan tab",
+      uk: "Табулатура • Табулатура на слух",
+      ur: "ٹیبلیچر • سُن کر ٹیب",
+      ar: "تابلاتشر • التابلاتشر بالسمع"
+    },
     "tab-read": {
       en: "Tablature • Reading tabs",
       fr: "Tablature • Lire des tablatures",

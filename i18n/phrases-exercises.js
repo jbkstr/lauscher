@@ -20275,6 +20275,636 @@ registerColocatedPhrases({
     tr: "Her cevaptan sonra sıra ilerler.",
     ar: "بعد كل إجابة يتقدّم الصف."
   },
+  "Lesen": {
+    fr: "Lire",
+    es: "Leer",
+    it: "Leggi",
+    pl: "Czytaj",
+    uk: "Читати",
+    ur: "پڑھیں",
+    tr: "Oku",
+    ar: "اقرأ"
+  },
+  "Tabs lesen oder hören": {
+    fr: "Lire ou écouter des tablatures",
+    es: "Leer u oír tablaturas",
+    it: "Leggere o ascoltare tablature",
+    pl: "Czytaj tabulatury lub słuchaj",
+    uk: "Читати чи слухати табулатури",
+    ur: "ٹیب پڑھیں یا سنیں",
+    tr: "Tab oku veya dinle",
+    ar: "قراءة التابلاتشر أو سماعه"
+  },
+  "Tab nach Gehör": {
+    fr: "Tablature à l’oreille",
+    es: "Tablatura de oído",
+    it: "Tablatura a orecchio",
+    pl: "Tabulatura ze słuchu",
+    uk: "Табулатура на слух",
+    ur: "سُن کر ٹیب",
+    tr: "Kulaktan tab",
+    ar: "التابلاتشر بالسمع"
+  },
+  "Höre eine kurze Phrase und finde den Tab, der genau passt.": {
+    fr: "Écoute une courte phrase et trouve la tablature qui correspond exactement.",
+    es: "Escucha una frase corta y encuentra la tablatura que coincide exactamente.",
+    it: "Ascolta una breve frase e trova la tablatura che corrisponde esattamente.",
+    pl: "Posłuchaj krótkiej frazy i znajdź tabulaturę, która dokładnie do niej pasuje.",
+    uk: "Послухай коротку фразу й знайди табулатуру, яка точно їй відповідає.",
+    ur: "ایک مختصر جملہ سنیں اور وہ ٹیب ڈھونڈیں جو بالکل اس کے مطابق ہو۔",
+    tr: "Kısa bir cümle dinle ve tam uyan tabı bul.",
+    ar: "استمع إلى جملة قصيرة واعثر على التابلاتشر الذي يطابقها تمامًا."
+  },
+  "Lies Zahlen auf sechs Linien oder finde nach Gehör den passenden Tab.": {
+    fr: "Lis des chiffres sur six lignes ou trouve à l’oreille la bonne tablature.",
+    es: "Lee números en seis líneas o encuentra de oído la tablatura correcta.",
+    it: "Leggi numeri su sei linee o trova a orecchio la tablatura giusta.",
+    pl: "Czytaj liczby na sześciu liniach albo znajdź ze słuchu pasującą tabulaturę.",
+    uk: "Читай цифри на шести лініях або знаходь на слух потрібну табулатуру.",
+    ur: "چھ لکیروں پر اعداد پڑھیں یا سُن کر درست ٹیب ڈھونڈیں۔",
+    tr: "Altı çizgideki sayıları oku ya da uyan tabı kulaktan bul.",
+    ar: "اقرأ الأرقام على ستة خطوط أو اعثر بالسمع على التابلاتشر المطابق."
+  },
+  "Auf oder ab": {
+    fr: "Monter ou descendre",
+    es: "Subir o bajar",
+    it: "Su o giù",
+    pl: "W górę czy w dół",
+    uk: "Угору чи вниз",
+    ur: "اوپر یا نیچے",
+    tr: "Yukarı mı, aşağı mı",
+    ar: "صعود أم هبوط"
+  },
+  "Auf den Bund genau": {
+    fr: "À la case près",
+    es: "El traste exacto",
+    it: "Il tasto esatto",
+    pl: "Co do progu",
+    uk: "Точно до ладу",
+    ur: "بالکل درست فریٹ",
+    tr: "Tam doğru perde",
+    ar: "الحاجز بدقة"
+  },
+  "Riffs mit Rhythmus": {
+    fr: "Riffs en rythme",
+    es: "Riffs con ritmo",
+    it: "Riff con il ritmo",
+    pl: "Riffy z rytmem",
+    uk: "Рифи з ритмом",
+    ur: "تال کے ساتھ رِف",
+    tr: "Ritimli riffler",
+    ar: "ألحان قصيرة مع الإيقاع"
+  },
+  "Fehler finden": {
+    fr: "Trouver l’erreur",
+    es: "Encontrar el error",
+    it: "Trovare l’errore",
+    pl: "Szukanie błędu",
+    uk: "Пошук помилки",
+    ur: "غلطی ڈھونڈنا",
+    tr: "Hatayı bulma",
+    ar: "العثور على الخطأ"
+  },
+  "Welcher Tab geht wie die Melodie?": {
+    fr: "Quelle tablature suit la mélodie ?",
+    es: "¿Qué tablatura sigue la melodía?",
+    it: "Quale tablatura segue la melodia?",
+    pl: "Która tabulatura biegnie jak melodia?",
+    uk: "Яка табулатура рухається, як мелодія?",
+    ur: "کون سا ٹیب دھن کی طرح چلتا ہے؟",
+    tr: "Hangi tab melodi gibi ilerliyor?",
+    ar: "أي تابلاتشر يسير مثل اللحن؟"
+  },
+  "Fünf Töne, die Tabs sind fast gleich": {
+    fr: "Cinq notes, des tablatures presque identiques",
+    es: "Cinco notas, tablaturas casi iguales",
+    it: "Cinque note, tablature quasi uguali",
+    pl: "Pięć dźwięków, prawie takie same tabulatury",
+    uk: "П’ять звуків, табулатури майже однакові",
+    ur: "پانچ سُر، ٹیب تقریباً ایک جیسے",
+    tr: "Beş ses, tablar neredeyse aynı",
+    ar: "خمس نغمات، والتابلاتشر متشابه جدًا"
+  },
+  "Ein Takt mit Hälsen und Balken": {
+    fr: "Une mesure avec hampes et ligatures",
+    es: "Un compás con plicas y barras",
+    it: "Una battuta con gambi e travature",
+    pl: "Jeden takt z laskami i belkami",
+    uk: "Один такт зі штилями та ребрами",
+    ur: "ڈنڈیوں اور پٹیوں والی ایک بار",
+    tr: "Saplı ve kirişli bir ölçü",
+    ar: "مازورة واحدة بسيقان وروابط"
+  },
+  "Welcher Ton passt nicht zum Tab?": {
+    fr: "Quelle note ne correspond pas à la tablature ?",
+    es: "¿Qué nota no coincide con la tablatura?",
+    it: "Quale nota non corrisponde alla tablatura?",
+    pl: "Który dźwięk nie pasuje do tabulatury?",
+    uk: "Який звук не відповідає табулатурі?",
+    ur: "کون سا سُر ٹیب سے میل نہیں کھاتا؟",
+    tr: "Hangi ses taba uymuyor?",
+    ar: "أي نغمة لا تطابق التابلاتشر؟"
+  },
+  "Tab {x}": {
+    fr: "Tablature {x}",
+    es: "Tablatura {x}",
+    it: "Tablatura {x}",
+    pl: "Tabulatura {x}",
+    uk: "Табулатура {x}",
+    ur: "ٹیب {x}",
+    tr: "Tab {x}",
+    ar: "التابلاتشر {x}"
+  },
+  "Achte auf Rhythmus und Ton {n}": {
+    fr: "Vérifie le rythme et la note {n}",
+    es: "Fíjate en el ritmo y la nota {n}",
+    it: "Controlla il ritmo e la nota {n}",
+    pl: "Zwróć uwagę na rytm i nutę {n}",
+    uk: "Зверни увагу на ритм і ноту {n}",
+    ur: "تال اور نوٹ {n} پر توجہ دیں",
+    tr: "Ritme ve {n}. sese dikkat et",
+    ar: "انتبه إلى الإيقاع والنغمة {n}"
+  },
+  "Achte auf den Rhythmus": {
+    fr: "Vérifie le rythme",
+    es: "Fíjate en el ritmo",
+    it: "Controlla il ritmo",
+    pl: "Zwróć uwagę na rytm",
+    uk: "Зверни увагу на ритм",
+    ur: "تال پر توجہ دیں",
+    tr: "Ritme dikkat et",
+    ar: "انتبه إلى الإيقاع"
+  },
+  "In Tab {x} stehen die Achtel an anderer Stelle.": {
+    fr: "Dans la tablature {x}, les croches sont à un autre endroit.",
+    es: "En la tablatura {x}, las corcheas están en otro lugar.",
+    it: "Nella tablatura {x} le crome sono in un altro punto.",
+    pl: "W tabulaturze {x} ósemki są w innym miejscu.",
+    uk: "У табулатурі {x} восьмі стоять в іншому місці.",
+    ur: "ٹیب {x} میں آٹھویں نوٹ کسی اور جگہ ہیں۔",
+    tr: "Tab {x} içinde sekizlikler başka yerde.",
+    ar: "في التابلاتشر {x} تقع ذوات السن في موضع آخر."
+  },
+  "Vergleiche Ton {n}": {
+    fr: "Compare la note {n}",
+    es: "Compara la nota {n}",
+    it: "Confronta la nota {n}",
+    pl: "Porównaj nutę {n}",
+    uk: "Порівняй ноту {n}",
+    ur: "نوٹ {n} کا موازنہ کریں",
+    tr: "{n}. sesi karşılaştır",
+    ar: "قارن النغمة {n}"
+  },
+  "Er klingt höher, als er in Tab {x} steht.": {
+    fr: "Elle sonne plus haut que dans la tablature {x}.",
+    es: "Suena más aguda que en la tablatura {x}.",
+    it: "Suona più acuta che nella tablatura {x}.",
+    pl: "Brzmi wyżej niż w tabulaturze {x}.",
+    uk: "Вона звучить вище, ніж у табулатурі {x}.",
+    ur: "یہ ٹیب {x} میں لکھے سے اونچا بجتا ہے۔",
+    tr: "Tab {x} içinde yazılandan daha tiz duyuluyor.",
+    ar: "صوتها أعلى مما هو مكتوب في التابلاتشر {x}."
+  },
+  "Er klingt tiefer, als er in Tab {x} steht.": {
+    fr: "Elle sonne plus bas que dans la tablature {x}.",
+    es: "Suena más grave que en la tablatura {x}.",
+    it: "Suona più grave che nella tablatura {x}.",
+    pl: "Brzmi niżej niż w tabulaturze {x}.",
+    uk: "Вона звучить нижче, ніж у табулатурі {x}.",
+    ur: "یہ ٹیب {x} میں لکھے سے نیچا بجتا ہے۔",
+    tr: "Tab {x} içinde yazılandan daha pes duyuluyor.",
+    ar: "صوتها أخفض مما هو مكتوب في التابلاتشر {x}."
+  },
+  "Vergleiche Ton {a} und {b}": {
+    fr: "Compare les notes {a} et {b}",
+    es: "Compara las notas {a} y {b}",
+    it: "Confronta le note {a} e {b}",
+    pl: "Porównaj nuty {a} i {b}",
+    uk: "Порівняй ноти {a} і {b}",
+    ur: "نوٹ {a} اور {b} کا موازنہ کریں",
+    tr: "{a}. ve {b}. sesi karşılaştır",
+    ar: "قارن النغمتين {a} و{b}"
+  },
+  "Vergleiche die umrahmten Töne": {
+    fr: "Compare les notes encadrées",
+    es: "Compara las notas enmarcadas",
+    it: "Confronta le note incorniciate",
+    pl: "Porównaj nuty w ramkach",
+    uk: "Порівняй ноти в рамках",
+    ur: "فریم والے سُروں کا موازنہ کریں",
+    tr: "Çerçeveli sesleri karşılaştır",
+    ar: "قارن النغمات المؤطّرة"
+  },
+  "In Tab {x} sind zwei Töne vertauscht.": {
+    fr: "Dans la tablature {x}, deux notes sont inversées.",
+    es: "En la tablatura {x} hay dos notas intercambiadas.",
+    it: "Nella tablatura {x} due note sono scambiate.",
+    pl: "W tabulaturze {x} dwa dźwięki są zamienione miejscami.",
+    uk: "У табулатурі {x} дві ноти поміняно місцями.",
+    ur: "ٹیب {x} میں دو سُروں کی جگہ آپس میں بدلی ہوئی ہے۔",
+    tr: "Tab {x} içinde iki sesin yeri değişmiş.",
+    ar: "في التابلاتشر {x} تبادلت نغمتان موضعيهما."
+  },
+  "In Tab {x} weichen mehrere Töne ab.": {
+    fr: "Dans la tablature {x}, plusieurs notes sont différentes.",
+    es: "En la tablatura {x} hay varias notas distintas.",
+    it: "Nella tablatura {x} diverse note sono differenti.",
+    pl: "W tabulaturze {x} różni się kilka dźwięków.",
+    uk: "У табулатурі {x} відрізняються кілька нот.",
+    ur: "ٹیب {x} میں کئی سُر مختلف ہیں۔",
+    tr: "Tab {x} içinde birkaç ses farklı.",
+    ar: "في التابلاتشر {x} تختلف عدة نغمات."
+  },
+  "Im Tab stand Bund {a}, gespielt wurde Bund {b}.": {
+    fr: "La tablature indiquait la case {a}, mais c’est la case {b} qui a été jouée.",
+    es: "En la tablatura ponía traste {a}, pero sonó el traste {b}.",
+    it: "La tablatura indicava il tasto {a}, ma è stato suonato il tasto {b}.",
+    pl: "W tabulaturze był próg {a}, a zagrano próg {b}.",
+    uk: "У табулатурі був лад {a}, а зіграно лад {b}.",
+    ur: "ٹیب میں فریٹ {a} لکھا تھا، مگر فریٹ {b} بجایا گیا۔",
+    tr: "Tabda {a}. perde yazıyordu, {b}. perde çalındı.",
+    ar: "في التابلاتشر كُتب الحاجز {a}، لكن عُزف الحاجز {b}."
+  },
+  "Im Tab stand die {a}-Saite, gespielt wurde die {b}-Saite.": {
+    fr: "La tablature indiquait la corde {a}, mais c’est la corde {b} qui a été jouée.",
+    es: "En la tablatura ponía cuerda {a}, pero sonó la cuerda {b}.",
+    it: "La tablatura indicava la corda {a}, ma è stata suonata la corda {b}.",
+    pl: "W tabulaturze była struna {a}, a zagrano strunę {b}.",
+    uk: "У табулатурі була струна {a}, а зіграно струну {b}.",
+    ur: "ٹیب میں {a} تار لکھا تھا، مگر {b} تار بجایا گیا۔",
+    tr: "Tabda {a} teli yazıyordu, {b} teli çalındı.",
+    ar: "في التابلاتشر كُتب وتر {a}، لكن عُزف وتر {b}."
+  },
+  "auf": {
+    fr: "monte",
+    es: "sube",
+    it: "su",
+    pl: "w górę",
+    uk: "вгору",
+    ur: "اوپر",
+    tr: "yukarı",
+    ar: "صعود"
+  },
+  "ab": {
+    fr: "descend",
+    es: "baja",
+    it: "giù",
+    pl: "w dół",
+    uk: "вниз",
+    ur: "نیچے",
+    tr: "aşağı",
+    ar: "هبوط"
+  },
+  "Jeder Bund stimmt.": {
+    fr: "Chaque case est juste.",
+    es: "Todos los trastes son correctos.",
+    it: "Ogni tasto è giusto.",
+    pl: "Każdy próg się zgadza.",
+    uk: "Кожен лад правильний.",
+    ur: "ہر فریٹ درست ہے۔",
+    tr: "Her perde doğru.",
+    ar: "كل الحواجز صحيحة."
+  },
+  "Töne und Rhythmus stimmen.": {
+    fr: "Les notes et le rythme sont justes.",
+    es: "Las notas y el ritmo son correctos.",
+    it: "Note e ritmo sono giusti.",
+    pl: "Dźwięki i rytm się zgadzają.",
+    uk: "Ноти й ритм правильні.",
+    ur: "سُر اور تال درست ہیں۔",
+    tr: "Sesler ve ritim doğru.",
+    ar: "النغمات والإيقاع صحيحة."
+  },
+  "Summe mit: Geht der nächste Ton auf oder ab?": {
+    fr: "Fredonne : la note suivante monte ou descend ?",
+    es: "Tararea: ¿la siguiente nota sube o baja?",
+    it: "Canticchia: la nota successiva sale o scende?",
+    pl: "Nuć razem: następny dźwięk idzie w górę czy w dół?",
+    uk: "Наспівуй: наступний звук іде вгору чи вниз?",
+    ur: "ساتھ گنگنائیں: اگلا سُر اوپر جاتا ہے یا نیچے؟",
+    tr: "Mırıldan: sonraki ses yukarı mı, aşağı mı gidiyor?",
+    ar: "دندِن مع اللحن: هل تصعد النغمة التالية أم تهبط؟"
+  },
+  "Vergleiche zuerst die Stelle, an der sich die Tabs unterscheiden.": {
+    fr: "Compare d’abord l’endroit où les tablatures diffèrent.",
+    es: "Compara primero el punto en que difieren las tablaturas.",
+    it: "Confronta prima il punto in cui le tablature sono diverse.",
+    pl: "Najpierw porównaj miejsce, w którym tabulatury się różnią.",
+    uk: "Спершу порівняй місце, де табулатури відрізняються.",
+    ur: "پہلے اس جگہ کا موازنہ کریں جہاں ٹیب مختلف ہیں۔",
+    tr: "Önce tabların farklı olduğu yeri karşılaştır.",
+    ar: "قارن أولًا الموضع الذي يختلف فيه التابلاتشر."
+  },
+  "Klopfe mit: Auf welchem Schlag kommen zwei schnelle Töne?": {
+    fr: "Tape en rythme : sur quel temps tombent deux notes rapides ?",
+    es: "Marca el ritmo: ¿en qué tiempo hay dos notas rápidas?",
+    it: "Batti il ritmo: su quale battito arrivano due note veloci?",
+    pl: "Stukaj w rytm: na której mierze są dwa szybkie dźwięki?",
+    uk: "Стукай у такт: на якій долі звучать дві швидкі ноти?",
+    ur: "ساتھ ٹیپ کریں: کس بیٹ پر دو تیز سُر آتے ہیں؟",
+    tr: "Ritme eşlik et: hangi vuruşta iki hızlı ses geliyor?",
+    ar: "انقر مع الإيقاع: على أي نبضة تأتي نغمتان سريعتان؟"
+  },
+  "Lies beim Hören Zahl für Zahl mit. Der erste Ton stimmt immer.": {
+    fr: "Suis chiffre par chiffre en écoutant. La première note est toujours juste.",
+    es: "Sigue número a número mientras escuchas. La primera nota siempre es correcta.",
+    it: "Segui numero per numero mentre ascolti. La prima nota è sempre giusta.",
+    pl: "Słuchając, śledź liczbę po liczbie. Pierwszy dźwięk zawsze się zgadza.",
+    uk: "Слухаючи, стеж за кожною цифрою. Перша нота завжди правильна.",
+    ur: "سنتے ہوئے ایک ایک عدد ساتھ پڑھیں۔ پہلا سُر ہمیشہ درست ہوتا ہے۔",
+    tr: "Dinlerken sayıları tek tek takip et. İlk ses her zaman doğrudur.",
+    ar: "تابع الأرقام واحدًا واحدًا أثناء الاستماع. النغمة الأولى صحيحة دائمًا."
+  },
+  "Ersten Ton anhören": {
+    fr: "Écouter la première note",
+    es: "Escuchar la primera nota",
+    it: "Ascolta la prima nota",
+    pl: "Posłuchaj pierwszego dźwięku",
+    uk: "Послухати першу ноту",
+    ur: "پہلا سُر سنیں",
+    tr: "İlk sesi dinle",
+    ar: "سماع النغمة الأولى"
+  },
+  "Phrase": {
+    fr: "Phrase",
+    es: "Frase",
+    it: "Frase",
+    pl: "Fraza",
+    uk: "Фраза",
+    ur: "جملہ",
+    tr: "Cümle",
+    ar: "الجملة"
+  },
+  "Phrase anhören": {
+    fr: "Écouter la phrase",
+    es: "Escuchar la frase",
+    it: "Ascolta la frase",
+    pl: "Posłuchaj frazy",
+    uk: "Послухати фразу",
+    ur: "جملہ سنیں",
+    tr: "Cümleyi dinle",
+    ar: "سماع الجملة"
+  },
+  "Wie im Tab": {
+    fr: "Écrit",
+    es: "Escrito",
+    it: "Scritto",
+    pl: "Zapisane",
+    uk: "Записано",
+    ur: "لکھا ہوا",
+    tr: "Yazılan",
+    ar: "المكتوب"
+  },
+  "Anhören, was im Tab steht": {
+    fr: "Écouter ce qui est écrit sur la tablature",
+    es: "Escuchar lo que pone en la tablatura",
+    it: "Ascolta ciò che è scritto nella tablatura",
+    pl: "Posłuchaj tego, co jest w tabulaturze",
+    uk: "Послухати, що записано в табулатурі",
+    ur: "ٹیب میں جو لکھا ہے وہ سنیں",
+    tr: "Tabda yazanı dinle",
+    ar: "سماع ما هو مكتوب في التابلاتشر"
+  },
+  "Gespielt": {
+    fr: "Joué",
+    es: "Tocado",
+    it: "Suonato",
+    pl: "Zagrane",
+    uk: "Зіграно",
+    ur: "بجایا ہوا",
+    tr: "Çalınan",
+    ar: "المعزوف"
+  },
+  "Anhören, was gespielt wurde": {
+    fr: "Écouter ce qui a été joué",
+    es: "Escuchar lo que se tocó",
+    it: "Ascolta ciò che è stato suonato",
+    pl: "Posłuchaj tego, co zagrano",
+    uk: "Послухати, що зіграно",
+    ur: "جو بجایا گیا وہ سنیں",
+    tr: "Çalınanı dinle",
+    ar: "سماع ما عُزف"
+  },
+  "Den gewählten Tab anhören": {
+    fr: "Écouter la tablature choisie",
+    es: "Escuchar la tablatura elegida",
+    it: "Ascolta la tablatura scelta",
+    pl: "Posłuchaj wybranej tabulatury",
+    uk: "Послухати обрану табулатуру",
+    ur: "منتخب کیا ہوا ٹیب سنیں",
+    tr: "Seçtiğin tabı dinle",
+    ar: "سماع التابلاتشر الذي اخترته"
+  },
+  "Die gesuchte Phrase anhören": {
+    fr: "Écouter la phrase recherchée",
+    es: "Escuchar la frase buscada",
+    it: "Ascolta la frase cercata",
+    pl: "Posłuchaj szukanej frazy",
+    uk: "Послухати шукану фразу",
+    ur: "مطلوبہ جملہ سنیں",
+    tr: "Aranan cümleyi dinle",
+    ar: "سماع الجملة المطلوبة"
+  },
+  "Finde den Fehler": {
+    fr: "Trouve l’erreur",
+    es: "Encuentra el error",
+    it: "Trova l’errore",
+    pl: "Znajdź błąd",
+    uk: "Знайди помилку",
+    ur: "غلطی ڈھونڈیں",
+    tr: "Hatayı bul",
+    ar: "اعثر على الخطأ"
+  },
+  "Eine Zahl passt nicht zu dem, was du hörst.": {
+    fr: "Un chiffre ne correspond pas à ce que tu entends.",
+    es: "Un número no coincide con lo que oyes.",
+    it: "Un numero non corrisponde a ciò che senti.",
+    pl: "Jedna liczba nie zgadza się z tym, co słyszysz.",
+    uk: "Одна цифра не відповідає тому, що ти чуєш.",
+    ur: "ایک عدد اس سے میل نہیں کھاتا جو آپ سنتے ہیں۔",
+    tr: "Bir sayı duyduğuna uymuyor.",
+    ar: "هناك رقم لا يطابق ما تسمعه."
+  },
+  "Welcher Tab?": {
+    fr: "Quelle tablature ?",
+    es: "¿Qué tablatura?",
+    it: "Quale tablatura?",
+    pl: "Która tabulatura?",
+    uk: "Яка табулатура?",
+    ur: "کون سا ٹیب؟",
+    tr: "Hangi tab?",
+    ar: "أي تابلاتشر؟"
+  },
+  "Alle drei beginnen gleich: {place}.": {
+    fr: "Les trois commencent pareil : {place}.",
+    es: "Las tres empiezan igual: {place}.",
+    it: "Tutte e tre iniziano uguale: {place}.",
+    pl: "Wszystkie trzy zaczynają się tak samo: {place}.",
+    uk: "Усі три починаються однаково: {place}.",
+    ur: "تینوں ایک ہی جگہ سے شروع ہوتے ہیں: {place}۔",
+    tr: "Üçü de aynı yerde başlar: {place}.",
+    ar: "تبدأ الثلاثة من الموضع نفسه: {place}."
+  },
+  "Stufe {lvl} • Mit Rhythmus": {
+    fr: "Niveau {lvl} • Avec rythme",
+    es: "Nivel {lvl} • Con ritmo",
+    it: "Livello {lvl} • Con ritmo",
+    pl: "Poziom {lvl} • Z rytmem",
+    uk: "Рівень {lvl} • З ритмом",
+    ur: "لیول {lvl} • تال کے ساتھ",
+    tr: "Seviye {lvl} • Ritimli",
+    ar: "المستوى {lvl} • مع الإيقاع"
+  },
+  "Welcher Ton klingt anders?": {
+    fr: "Quelle note sonne différemment ?",
+    es: "¿Qué nota suena distinta?",
+    it: "Quale nota suona diversa?",
+    pl: "Który dźwięk brzmi inaczej?",
+    uk: "Яка нота звучить інакше?",
+    ur: "کون سا سُر مختلف بجتا ہے؟",
+    tr: "Hangi ses farklı duyuluyor?",
+    ar: "أي نغمة صوتها مختلف؟"
+  },
+  "Passenden Tab wählen:": {
+    fr: "Choisis la bonne tablature :",
+    es: "Elige la tablatura correcta:",
+    it: "Scegli la tablatura giusta:",
+    pl: "Wybierz pasującą tabulaturę:",
+    uk: "Обери правильну табулатуру:",
+    ur: "درست ٹیب چنیں:",
+    tr: "Uyan tabı seç:",
+    ar: "اختر التابلاتشر المطابق:"
+  },
+  "Ton {n} stimmt": {
+    fr: "La note {n} est juste",
+    es: "La nota {n} es correcta",
+    it: "La nota {n} è giusta",
+    pl: "Nuta {n} się zgadza",
+    uk: "Нота {n} правильна",
+    ur: "نوٹ {n} درست ہے",
+    tr: "{n}. ses doğru",
+    ar: "النغمة {n} صحيحة"
+  },
+  "Vergleiche „Wie im Tab“ und „Gespielt“.": {
+    fr: "Compare « Écrit » et « Joué ».",
+    es: "Compara «Escrito» y «Tocado».",
+    it: "Confronta «Scritto» e «Suonato».",
+    pl: "Porównaj „Zapisane” i „Zagrane”.",
+    uk: "Порівняй «Записано» і «Зіграно».",
+    ur: "«لکھا ہوا» اور «بجایا ہوا» کا موازنہ کریں۔",
+    tr: "“Yazılan” ile “Çalınan”ı karşılaştır.",
+    ar: "قارن بين «المكتوب» و«المعزوف»."
+  },
+  "Hören, ob ein Tab stimmt": {
+    fr: "Entendre si une tablature est juste",
+    es: "Oír si una tablatura es correcta",
+    it: "Sentire se una tablatura è giusta",
+    pl: "Usłysz, czy tabulatura się zgadza",
+    uk: "Почути, чи правильна табулатура",
+    ur: "سُن کر جانیں کہ ٹیب درست ہے یا نہیں",
+    tr: "Bir tabın doğru olup olmadığını duymak",
+    ar: "اسمع إن كان التابلاتشر صحيحًا"
+  },
+  "Du hörst eine kurze Phrase. Ein Tab passt genau, die anderen weichen an wenigen Stellen ab.": {
+    fr: "Tu entends une courte phrase. Une tablature correspond exactement, les autres diffèrent à quelques endroits.",
+    es: "Oyes una frase corta. Una tablatura coincide exactamente; las demás difieren en unos pocos puntos.",
+    it: "Senti una breve frase. Una tablatura corrisponde esattamente, le altre sono diverse in pochi punti.",
+    pl: "Słyszysz krótką frazę. Jedna tabulatura pasuje dokładnie, pozostałe różnią się w kilku miejscach.",
+    uk: "Ти чуєш коротку фразу. Одна табулатура точно відповідає їй, інші відрізняються в кількох місцях.",
+    ur: "آپ ایک مختصر جملہ سنتے ہیں۔ ایک ٹیب بالکل درست ہے، باقی چند جگہوں پر مختلف ہیں۔",
+    tr: "Kısa bir cümle duyarsın. Bir tab tam uyar, diğerleri birkaç yerde farklıdır.",
+    ar: "تسمع جملة قصيرة. يطابقها تابلاتشر واحد تمامًا، أما البقية فتختلف في مواضع قليلة."
+  },
+  "So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.": {
+    fr: "Tu repères ainsi un chiffre faux, même dans une tablature trouvée sur Internet.",
+    es: "Así también notas si un número está mal en una tablatura de internet.",
+    it: "Così ti accorgi anche nelle tablature in internet se un numero è sbagliato.",
+    pl: "Dzięki temu także w tabulaturach z internetu zauważysz, że jakaś liczba się nie zgadza.",
+    uk: "Так ти помітиш хибну цифру і в табулатурах з інтернету.",
+    ur: "اس طرح آپ انٹرنیٹ کے ٹیب میں بھی غلط عدد پہچان لیتے ہیں۔",
+    tr: "Böylece internetteki tablarda da yanlış bir sayıyı fark edersin.",
+    ar: "هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت."
+  },
+  "Tippe beide an und schau dabei auf die Zahlen.": {
+    fr: "Touche les deux en regardant les chiffres.",
+    es: "Toca ambos y fíjate en los números.",
+    it: "Tocca entrambi e guarda i numeri.",
+    pl: "Stuknij oba i patrz przy tym na liczby.",
+    uk: "Торкнись обох і стеж за цифрами.",
+    ur: "دونوں پر ٹیپ کریں اور ساتھ اعداد دیکھیں۔",
+    tr: "İkisine de dokun ve sayılara bak.",
+    ar: "انقر على كليهما وانظر إلى الأرقام."
+  },
+  "Höherer Bund oder höhere Saite heißt höherer Ton.": {
+    fr: "Une case plus haute ou une corde plus aiguë donne une note plus aiguë.",
+    es: "Un traste más alto o una cuerda más aguda dan una nota más aguda.",
+    it: "Un tasto più alto o una corda più acuta danno una nota più acuta.",
+    pl: "Wyższy próg lub wyższa struna to wyższy dźwięk.",
+    uk: "Вищий лад або вища струна — вищий звук.",
+    ur: "اونچا فریٹ یا اونچا تار یعنی اونچا سُر۔",
+    tr: "Daha yüksek perde veya daha tiz tel, daha tiz ses demektir.",
+    ar: "حاجز أعلى أو وتر أكثر حدّة يعني نغمة أعلى."
+  },
+  "Endet auf der G-Saite": {
+    fr: "Finit sur la corde G",
+    es: "Termina en la cuerda G",
+    it: "Finisce sulla corda G",
+    pl: "Kończy się na strunie G",
+    uk: "Закінчується на струні G",
+    ur: "G تار پر ختم",
+    tr: "G telinde biter",
+    ar: "ينتهي على وتر G"
+  },
+  "Endet auf der D-Saite": {
+    fr: "Finit sur la corde D",
+    es: "Termina en la cuerda D",
+    it: "Finisce sulla corda D",
+    pl: "Kończy się na strunie D",
+    uk: "Закінчується на струні D",
+    ur: "D تار پر ختم",
+    tr: "D telinde biter",
+    ar: "ينتهي على وتر D"
+  },
+  "So findest du den richtigen Tab": {
+    fr: "Comment trouver la bonne tablature",
+    es: "Cómo encontrar la tablatura correcta",
+    it: "Come trovare la tablatura giusta",
+    pl: "Jak znaleźć właściwą tabulaturę",
+    uk: "Як знайти правильну табулатуру",
+    ur: "درست ٹیب کیسے ڈھونڈیں",
+    tr: "Doğru tabı nasıl bulursun?",
+    ar: "كيف تجد التابلاتشر الصحيح"
+  },
+  "Hör dir die Phrase an": {
+    fr: "Écoute la phrase",
+    es: "Escucha la frase",
+    it: "Ascolta la frase",
+    pl: "Posłuchaj frazy",
+    uk: "Послухай фразу",
+    ur: "جملہ سنیں",
+    tr: "Cümleyi dinle",
+    ar: "استمع إلى الجملة"
+  },
+  "Welcher Tab passt?": {
+    fr: "Quelle tablature correspond ?",
+    es: "¿Qué tablatura coincide?",
+    it: "Quale tablatura corrisponde?",
+    pl: "Która tabulatura pasuje?",
+    uk: "Яка табулатура підходить?",
+    ur: "کون سا ٹیب درست ہے؟",
+    tr: "Hangi tab uyuyor?",
+    ar: "أي تابلاتشر يطابق؟"
+  },
+  "Richtig gehört": {
+    fr: "Bien entendu",
+    es: "Bien oído",
+    it: "Sentito bene",
+    pl: "Dobrze słyszysz",
+    uk: "Правильно почуто",
+    ur: "درست سنا",
+    tr: "Doğru duydun",
+    ar: "سمعتَ جيدًا"
+  },
   "Klopfe den Rhythmus. Alle Schläge müssen sitzen.": {
     fr: "Frappe le rythme. Tous les coups doivent être en place.",
     es: "Toca el ritmo. Todos los golpes deben estar en su sitio.",

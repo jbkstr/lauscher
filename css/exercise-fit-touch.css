@@ -6213,3 +6213,68 @@
     padding-inline: 2.1rem 0;
   }
 }
+
+/* ---------- Tab nach Gehör (js/tab-ear.js) ---------- */
+/* Der Fehlerrahmen ragt auf den Außensaiten über das Bild hinaus, dieser Rand bleibt in allen .fit-Stufen */
+#viewExercise .degrees-grid.tab-ear-grid .tab-ear-card {
+  padding-block: 5px;
+}
+#viewExercise.fit-3 .tab-ear-card .tab-ear-wide .tab-staff-svg {
+  max-width: 264px;
+}
+/* „Vergleiche die umrahmten Töne“ umbrechen statt abschneiden */
+#viewExercise:has(.tab-ear-grid) #centralStageCard .stage-main {
+  white-space: normal;
+  text-wrap: balance;
+}
+#viewExercise.fit-1 .tab-ear-grid {
+  gap: 6px;
+}
+#viewExercise.fit-2 .tab-ear-grid {
+  gap: 5px;
+}
+#viewExercise.fit-2 .tab-ear-panel svg {
+  max-height: 116px;
+}
+#viewExercise.fit-2 .tab-ear-note-grid .tab-ear-note-btn {
+  min-height: 54px;
+}
+#viewExercise.fit-3 .tab-ear-panel svg {
+  max-height: 100px;
+}
+#viewExercise.fit-3 .tab-ear-note-grid .tab-ear-note-btn {
+  min-height: 46px;
+}
+/* Flaches Querformat: drei Tabs nebeneinander, der Buchstabe steht darüber */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .tab-ear-wide {
+    display: none;
+  }
+  #viewExercise .tab-ear-flat {
+    display: block;
+  }
+  #viewExercise .degrees-grid.tab-ear-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #viewExercise .degrees-grid.tab-ear-grid .tab-ear-card {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 4px 7px;
+  }
+  #viewExercise .tab-ear-card.entry-status-btn::after {
+    inset-inline: auto 7px;
+    top: 7px;
+  }
+  #viewExercise .tab-ear-card .tab-ear-flat {
+    flex: none;
+    width: 100%;
+    max-width: 150px;
+  }
+  #viewExercise .tab-ear-panel svg,
+  #viewExercise.fit-2 .tab-ear-panel svg,
+  #viewExercise.fit-3 .tab-ear-panel svg {
+    max-height: 78px;
+  }
+}

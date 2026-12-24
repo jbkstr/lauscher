@@ -4220,18 +4220,19 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
 
 /**
  * Baut die dedizierte Erklärseite („So funktioniert’s“) für die aktive Übungskategorie auf.
- * Die Tabulatur-Seite hat als einzige Unterseite eine eigene Anleitung.
+ * Die Tabulatur-Seite hat als einzige Unterseite eigene Anleitungen, je eine für „Lesen“ und „Hören“.
  */
 function openCategoryHelpPage(categoryKey, options = {}) {
   const container = document.getElementById("categoryHelpContent");
-  const guideKey = state.activeCategorySection === "tab-read" ? "tablature" : categoryKey;
+  const isTablature = state.activeCategorySection === "tab-read";
+  const guideKey = !isTablature ? categoryKey : getTablaturePageMode() === "tab-ear" ? "tablature-ear" : "tablature";
   const guide = typeof getLocalizedCategoryHelpGuide === "function"
     ? getLocalizedCategoryHelpGuide(guideKey)
     : (typeof CATEGORY_HELP_GUIDES !== "undefined" ? CATEGORY_HELP_GUIDES[guideKey] : null);
   if (!container || !guide) return;
 
   state.activeCategory = categoryKey;
-  const kRefInfo = getCategoryKnowledgeRefInfo(guideKey);
+  const kRefInfo = getCategoryKnowledgeRefInfo(isTablature ? "tablature" : categoryKey);
   const knowledgeRefBtnHtml = kRefInfo ? `
       <button id="openCategoryRefFromHelpBtn" class="category-help-btn" type="button">
         <span>${kRefInfo.openLabel}</span>

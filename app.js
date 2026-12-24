@@ -642,6 +642,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Transport-Steuerung in der Übung
   initSuccessEcho();
+  initTabEar();
   initStageMoments();
   syncAnswerSoundToggleUI();
   document.getElementById("answerSoundToggleBtn")?.addEventListener("click", () => {
@@ -716,6 +717,10 @@ document.addEventListener("DOMContentLoaded", () => {
       skipTabRead();
       return;
     }
+    if (state.currentExercise?.type === "tab-ear") {
+      skipTabEar();
+      return;
+    }
     if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
       skipCadenceDictation();
       return;
@@ -755,6 +760,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const ex = state.currentExercise;
       if (ex.level === 1) playJazzPhrase(ex, { isolated: true });
       else playJazzPhrase(ex, { barIndex: ex.activeBar });
+      return;
+    }
+    if (state.currentExercise?.type === "tab-ear") {
+      playTabEarButton(state.currentExercise, true);
       return;
     }
     if (state.settings.mode === "voice-listening" && state.currentExercise?.type === "voice-listening") {

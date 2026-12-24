@@ -359,6 +359,15 @@
       w.openCategoryPage("notation", { sectionId: "tab-read" });
       w.openCategoryHelpPage("notation");
     });
+    const openTabEarPage = () => {
+      w.openCategoryPage("notation", { sectionId: "tab-read" });
+      w.document.querySelector('[data-tablature-page="tab-ear"]')?.click();
+    };
+    view("category:notation:tab-ear", "categories", openTabEarPage);
+    view("category-help:tablature-ear", "categories", () => {
+      openTabEarPage();
+      w.openCategoryHelpPage("notation");
+    });
     for (const id of ["tenor", "keys", "key-id", "scales", "meter"]) {
       view(`category:notation:${id}`, "categories", () => w.openCategoryPage("notation", { sectionId: "notation-" + id }));
     }

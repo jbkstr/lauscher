@@ -1628,7 +1628,7 @@ function runExerciseTutorialAnswerPhase(ex, groupId, meta, token) {
   const targetKey = ex.targetItem?.key;
   const targetBtns = typeof findChoiceButtonsForKey === "function"
     ? findChoiceButtonsForKey(ex, targetKey)
-    : Array.from(document.querySelectorAll("#degreeButtonsGrid .degree-btn")).filter(el => el.dataset.choice === targetKey);
+    : Array.from(document.querySelectorAll("#degreeButtonsGrid [data-choice]")).filter(el => el.dataset.choice === targetKey);
   targetBtns.forEach(btn => markTutorialTargetEl(btn, ["btn-correct"]));
 
   if (groupId === "cadence-ending" && typeof revealCadenceEndingBars === "function") {
@@ -2236,8 +2236,8 @@ function enterGuidedActPhase(ex, recipe) {
   }
 
   if (grid) {
-    grid.querySelectorAll(".degree-btn").forEach(btn => {
-      if (btn.dataset.choice === targetKey) {
+    grid.querySelectorAll(".degree-btn, .vl-choice-btn").forEach(btn => {
+      if ((btn.dataset.choice ?? btn.dataset.choiceKey) === targetKey) {
         targetBtn = btn;
         markTutorialTargetEl(btn, ["tutorial-choice-target"]);
       } else {
@@ -2253,7 +2253,7 @@ function enterGuidedActPhase(ex, recipe) {
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
-      const clickedBtn = e.target?.closest?.(".degree-btn");
+      const clickedBtn = e.target?.closest?.(".degree-btn, .vl-choice-btn");
       if (clickedBtn && clickedBtn === targetBtn) {
         if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
         completeGuidedTileAct(ex, recipe, targetBtn);
