@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.61.0-beta (Build 80) – 2026-12-24
 
 **Added**
 - Four color vision themes: "Red-weak" (protan), "Green-weak" (deutan), "Blue-weak" (tritan) and "No color" (achromatopsia), each for light and dark. In the app settings, "Color vision themes" sits directly below the bonus themes. Right and wrong differ in both color and brightness, and mistakes also get a dashed outline. A small preview shows how the chosen theme looks. No milestones needed.
