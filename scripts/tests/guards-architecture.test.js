@@ -296,6 +296,10 @@ module.exports = (t) => {
       for (const key of ["space.backupTitle", "space.exportBtn", "space.resetBtn", "settings.appResetHeading"]) {
         assert.ok(privacy.includes(sb.getStaticI18nText(key).replace("&", "&amp;")), `${lang}: Menüname ${key} stimmt nicht mehr`);
       }
+      for (const key of ["space.backupTitle", "space.exportBtn", "space.resetBtn", "settings.appResetHeading"]) {
+        assert.ok(terms.includes(sb.getStaticI18nText(key).replace("&", "&amp;")), `${lang}: Menüname ${key} in den Nutzungsbedingungen stimmt nicht mehr`);
+      }
+      assert.ok(!/gesetzlich zulässig|permitted by law|Mit der Nutzung|By using/i.test(terms), `${lang}: unwirksame Klausel in den Nutzungsbedingungen (pauschaler Haftungsausschluss oder unterstellte Zustimmung)`);
       const micCloseSec = getLex("SING_MATCH_CONFIG").idleMicCloseMs / 1000;
       assert.ok(privacy.includes(`${micCloseSec} ${lang === "de" ? "Sekunden" : "seconds"}`), `${lang}: Zeitlimit des Mikrofons in den Singübungen (${micCloseSec} s) fehlt`);
       assert.ok(!/alle Daten bleiben|everything stays/i.test(sb.getStaticI18nText("about.helpLocalDesc")), `${lang}: Hilfetext verspricht mehr als die Datenschutzerklärung`);

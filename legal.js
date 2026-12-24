@@ -5,13 +5,12 @@
  * Alle vier werden in der App im Über-Fenster angezeigt (js/navigation.js → openAboutLegal) sowie auf den
  * öffentlichen Seiten imprint.html, privacy.html, terms.html und licenses.html.
  *
- * ⚠️ ENTWURF sind noch die Nutzungsbedingungen. Impressum und Datenschutz hat der Betreiber am 23.12.2026
- * freigegeben, ohne anwaltliche Prüfung. Offen und bei Änderungen zu beachten:
+ * Vom Betreiber freigegeben, ohne anwaltliche Prüfung: Impressum und Datenschutz am 23.12.2026,
+ * Nutzungsbedingungen am 24.12.2026. Offen und bei Änderungen zu beachten:
  *  - Bei Änderungen das Datum („Stand“) anpassen.
  *  - Ko-fi erst wieder beschreiben (DE + EN), wenn ABOUT_SUPPORT_ENABLED (js/navigation.js) an ist.
- *  - Nutzungsbedingungen: Haftungsklausel für unentgeltliche Überlassung (§§ 521, 523, 524 BGB)
- *    sowie Nutzungsumfang (privat / Musikunterricht) prüfen lassen; bei künftigen Spenden oder
- *    Käufen entsprechend ergänzen.
+ *  - Nutzungsbedingungen: Die Haftung (§§ 521, 523, 524 BGB) passt nur, solange Lauscher nichts kostet und
+ *    keine Nutzerdaten beim Betreiber landen. Vor Spenden, Käufen oder Datenübertragung neu fassen.
  *  - Lizenzen: Bei neuen Bibliotheken, Schriftarten, Plugins oder Klang-Samples nachpflegen.
  *  - Danach in LAUSCHER_LEGAL_DRAFT nur das geprüfte Dokument auf false setzen (Entwurfs-Hinweis aus).
  *  - Vor TestFlight, Play-Tests oder Store-Start: Absturzberichte beschreiben, mit Rechtsgrundlage und Frist.
@@ -25,7 +24,7 @@
 "use strict";
 
 // Entwurfs-Hinweis je Dokument: Eine Freigabe gilt nie für die anderen mit.
-const LAUSCHER_LEGAL_DRAFT = { imprint: false, privacy: false, terms: true };
+const LAUSCHER_LEGAL_DRAFT = { imprint: false, privacy: false, terms: false };
 const LAUSCHER_IMPRINT_URL = "https://jbkstr.github.io/lauscher/imprint.html";
 const LAUSCHER_PRIVACY_URL = "https://jbkstr.github.io/lauscher/privacy.html";
 const LAUSCHER_TERMS_URL = "https://jbkstr.github.io/lauscher/terms.html";
@@ -500,160 +499,178 @@ const LAUSCHER_LEGAL_DOCS = {
   terms: {
     de: {
       title: "Nutzungsbedingungen",
-      updated: "Stand: 23.12.2026",
+      updated: "Stand: 24.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
-<p>Diese Nutzungsbedingungen regeln die Nutzung der App <strong>Lauscher</strong>. Sie gelten für die Android-App und die iOS-App sowie für die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (einschließlich der Einzeldatei-Fassung „lauscher-mobile.html“). Mit der Nutzung von Lauscher erklärst du dich mit diesen Bedingungen einverstanden.</p>
+<p>Hier steht, wie du die App <strong>Lauscher</strong> nutzen darfst und was du von ihr erwarten kannst. Diese Nutzungsbedingungen gelten für die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (auch als Einzeldatei „lauscher-mobile.html“), die Android-App und, sobald verfügbar, die iOS-App.</p>
 
 <h3>Kurz gesagt</h3>
 <ul>
   <li>Lauscher ist <strong>kostenlos, werbefrei und ohne Benutzerkonto</strong> nutzbar.</li>
-  <li>Du darfst die App frei zum eigenen Üben und Lernen sowie im nicht-kommerziellen Musikunterricht verwenden.</li>
-  <li>Ich entwickle Lauscher als privates Hobbyprojekt und bitte dafür nicht um finanzielle Unterstützung. Die App ist derzeit eine <strong>Beta-Version</strong>. Funktionen und Inhalte können sich ändern. Es besteht kein Anspruch auf dauerhafte Verfügbarkeit.</li>
-  <li>Schütze dein <strong>Gehör und deine Stimme</strong>: Starte Audio- und Einsingübungen stets mit moderater Lautstärke.</li>
-  <li>Lauscher speichert deine Einstellungen auf deinem Gerät. Wie du dein Profil sicherst, erfährst du in Abschnitt 6.</li>
+  <li>Du darfst Lauscher zum Üben und Lernen sowie im <strong>Musikunterricht</strong> verwenden, auch wenn der Unterricht bezahlt wird.</li>
+  <li>Lauscher ist ein privates Hobbyprojekt und derzeit eine <strong>Beta-Version</strong>. Fehler sind möglich, Funktionen und Inhalte können sich ändern.</li>
+  <li>Schütze dein <strong>Gehör und deine Stimme</strong>: Beginne mit moderater Lautstärke und singe ohne Anstrengung.</li>
+  <li>Deine Daten liegen auf deinem Gerät. <strong>Sichere dein Profil</strong> regelmäßig (Abschnitt 6).</li>
 </ul>
 
-<h3>1. Anbieter und Geltungsbereich</h3>
+<h3>1. Anbieter und Bezug</h3>
 <p>Anbieter von Lauscher ist:</p>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
 <p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
-<p>Diese Bedingungen gelten für alle Funktionen der Web-Version, der Android-App und der iOS-App (bezogen über GitHub-Releases oder, sobald verfügbar, über App-Stores wie Google Play und den App Store von Apple).</p>
+<p>Die Android-App gibt es als APK-Datei auf GitHub (Abschnitt 7). In App-Stores gibt es Lauscher derzeit nicht.</p>
 
-<h3>2. Leistungsbeschreibung und Beta-Status</h3>
-<p>Lauscher bietet Übungen zur Gehörbildung (einschließlich Fehlerhören, Jazz-Voicings, Jazzverbindungen und Jazzphrasen, Modulationen, kombinierter Hörfragen, Mittippen zur Musik, Bestimmen von Schlussart und Akkorden sowie Heraushören und Nachsingen einzelner Stimmen), Musiktheorie, zum Ergänzen von Melodielücken, zu freien ein- und zweistimmigen Diktaten, zum Akkordfolgen-Diktat mit Symbolen und Außenstimmen, zum Bilden von Intervallen und Akkorden sowie zum Notenlesen (einschließlich Intervallen, Tonarten, Tonleitern und Taktarten), Einsingen und Studio-Hören (Frequenzen &amp; EQ) sowie musikalische Werkzeuge (Metronom, chromatisches Stimmgerät, Freies Spiel und Gitarren-Griffbrett). Die Bereitstellung erfolgt unentgeltlich und ohne Registrierung oder Cloud-Speicher.</p>
-<p>Die App befindet sich derzeit in der <strong>Beta-Phase</strong>. Sie wird im jeweils aktuellen Zustand („wie besehen“) bereitgestellt. Ich behalte mir vor, Funktionen, Übungsstufen, Klangbibliotheken oder das Design jederzeit zu ändern, zu ergänzen oder die App ganz oder teilweise einzustellen. Ein Anspruch auf bestimmte Funktionen, Fehlerfreiheit, Updates oder eine dauerhafte, unterbrechungsfreie Verfügbarkeit besteht nicht.</p>
+<h3>2. Was Lauscher bietet</h3>
+<p>Lauscher bietet Übungen zu Gehörbildung, Musiktheorie, Notenlesen, Rhythmus, Singen und Studio-Hören. Dazu kommen Lernpfade, Prüfungen, Wissensartikel und Werkzeuge wie Metronom, Stimmgerät und Griffbrett. Die Nutzung ist kostenlos und erfordert keine Registrierung.</p>
+<p>Lauscher ist eine <strong>Beta-Version</strong>. Übungen, Bewertungen und Texte können Fehler enthalten. Ich entwickle die App in meiner Freizeit weiter und kann dabei Funktionen, Inhalte und Klänge ändern oder entfernen. Ich kann auch das ganze Angebot einstellen. Updates, bestimmte künftige Funktionen und eine ständige Verfügbarkeit der Web-Version sage ich nicht zu. Deine gesetzlichen Rechte bleiben davon unberührt.</p>
 
-<h3>3. Nutzungsrechte und erlaubte Nutzung</h3>
-<p>Ich räume dir ein einfaches, nicht übertragbares, widerrufliches Recht ein, Lauscher kostenlos für private Zwecke sowie im nicht-kommerziellen Musikunterricht (z. B. in Schulen, Musikschulen, Chören oder im Einzelunterricht) zu nutzen.</p>
-<p>Ohne meine vorherige schriftliche Zustimmung ist es nicht gestattet:</p>
+<h3>3. Erlaubte Nutzung</h3>
+<p>Du darfst Lauscher kostenlos nutzen:</p>
 <ul>
-  <li>die App oder Teile davon zu verkaufen, zu vermieten oder als eigenes kommerzielles Produkt weiterzuverbreiten;</li>
-  <li>Urheber-, Marken- oder Lizenzhinweise zu entfernen oder zu verändern;</li>
-  <li>veränderte Installationsdateien (APKs) oder abgeänderte Fassungen unter dem Namen „Lauscher“ zu verbreiten.</li>
+  <li>zum eigenen Üben und Lernen, allein oder mit anderen;</li>
+  <li>im Musikunterricht und in Proben, zum Beispiel in Schulen, Musikschulen, Hochschulen, Chören und Ensembles oder im Einzelunterricht. Das gilt auch für bezahlten Unterricht.</li>
 </ul>
-<p>Soweit einzelne Bestandteile von Lauscher unter freien Open-Source-Lizenzen stehen (z. B. verwendete Bibliotheken oder die Schriftart Lauscher Sans auf Basis von Andika), gelten für diese Bestandteile vorrangig deren jeweilige Lizenzbedingungen (einsehbar unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>).</p>
-
-<h3>4. Urheberrecht und Inhalte</h3>
-<p>Die Gestaltung, Texte, Übungslogik, Klang-Samples, Grafiken und das Maskottchen („Lauschebär“) sind urheberrechtlich geschützt, sofern sie nicht gesonderten Open-Source-Lizenzen unterliegen. Alle Rechte daran liegen bei mir bzw. den jeweiligen Rechteinhabern.</p>
-<p>Lauscher speichert deinen Profilnamen, eigene Übe-Mixe und Farbschemata auf deinem Gerät. Sie können auch in Sicherungen enthalten sein (Abschnitt 6).</p>
-
-<h3>5. Hinweise zu Gehör, Stimme und Werkzeugen</h3>
+<p>Dieses Nutzungsrecht ist nicht ausschließlich und zeitlich nicht befristet. Verstößt du erheblich gegen diese Bedingungen, kann ich es beenden.</p>
+<p>Folgendes ist nur erlaubt, wenn ich vorher zugestimmt habe. Eine Zustimmung per E-Mail genügt:</p>
 <ul>
-  <li><strong>Gehörschutz:</strong> Lauscher erzeugt musikalische Klänge, Akkorde, reine Sinustöne und rosa Rauschen (insbesondere im Bereich Studio-Hören / Frequenzen &amp; EQ). Zwar begrenzt ein eingebauter Limiter Pegelspitzen, die tatsächliche Lautstärke hängt jedoch von deinem Gerät, deinem Betriebssystem und deinen Kopfhörern bzw. Lautsprechern ab. Prüfe vor dem Abspielen – besonders bei Kopfhörern – stets die eingestellte Lautstärke und beginne moderat.</li>
-  <li><strong>Einsing-Helfer:</strong> Die Tonspur zeigt die vorgespielten Töne. Die sieben Einsingprogramme verwenden kein Mikrofon. Die Einsing-Übungen dienen der allgemeinen musikalischen Vorbereitung und ersetzen keine professionelle Gesangspädagogik, Logopädie oder medizinische Behandlung. Singe entspannt, lege Pausen ein und brich Übungen sofort ab, wenn sich deine Stimme angestrengt oder schmerzhaft anfühlt.</li>
-  <li><strong>Stimmgerät und Metronom:</strong> Tuner und Metronom sind Übungshilfen und keine geeichten Messgeräte. Mikrofonqualität, Raumakustik, Hintergrundgeräusche und Geräte-Latenz können die Mess- und Zeitgenauigkeit beeinflussen.</li>
-  <li><strong>Lernpfade zur Prüfungsvorbereitung:</strong> Einige Lernpfade orientieren sich an verbreiteten Musikprüfungen (z. B. den Leistungsabzeichen der Musikverbände, dem Musik-Abitur oder Aufnahmeprüfungen an Musikhochschulen). Lauscher ist ein unabhängiges Angebot und steht in keiner Verbindung zu Musikverbänden, Schulbehörden, Hochschulen oder Prüfungsorganisationen; die Pfade sind nicht von ihnen geprüft oder empfohlen. Genannte Prüfungsbezeichnungen dienen nur der Orientierung. Die Anforderungen unterscheiden sich je nach Verband, Bundesland und Hochschule – maßgeblich ist allein die jeweils gültige Prüfungsordnung. Ein Prüfungserfolg wird nicht zugesichert.</li>
+  <li>die App oder Teile davon verkaufen, vermieten oder als eigenes oder kommerzielles Produkt anbieten;</li>
+  <li>Urheber-, Namens- oder Lizenzhinweise entfernen oder verändern;</li>
+  <li>veränderte Fassungen, zum Beispiel veränderte APK-Dateien, unter dem Namen „Lauscher“ verbreiten.</li>
+</ul>
+<p>Rechte, die dir das Gesetz auch ohne meine Zustimmung gibt, bleiben bestehen (zum Beispiel nach §§ 69d und 69e UrhG). Der Quellcode ist auf GitHub öffentlich einsehbar, steht aber insgesamt nicht unter einer Open-Source-Lizenz. Was du dort mit öffentlichen Repositories tun darfst, etwa sie ansehen und auf GitHub kopieren („Fork“), regeln zusätzlich die Nutzungsbedingungen von GitHub.</p>
+<p>Einige Bestandteile stehen unter freien Lizenzen, zum Beispiel die Schriftarten, die verwendeten Bibliotheken sowie die Klavier- und Gitarrenklänge. Für sie gelten die jeweiligen Lizenzbedingungen. Diese gehen den Nutzungsbedingungen vor. Du findest sie unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
+
+<h3>4. Rechte an Inhalten</h3>
+<p>Soweit Quellcode, Texte, Gestaltung, Klänge, Grafiken und das Maskottchen („Lauschebär“) rechtlich geschützt sind und nicht unter einer freien Lizenz stehen, bleiben die Rechte daran bei mir oder den jeweiligen Rechteinhabern.</p>
+<p>An deinen eigenen Eingaben, zum Beispiel deinem Profilnamen, deinen Übe-Mixen und Farbschemata, erhalte ich keine Rechte.</p>
+
+<h3>5. Hinweise zu Gehör, Stimme, Werkzeugen und Prüfungen</h3>
+<ul>
+  <li><strong>Gehör:</strong> Lauscher erzeugt Klänge, Akkorde, reine Sinustöne und rosa Rauschen (vor allem im Bereich Studio-Hören). Ein Limiter in der App dämpft Pegelspitzen. Wie laut es wirklich wird, hängt aber von deinem Gerät und deinen Kopfhörern oder Lautsprechern ab. Prüfe die Lautstärke vor dem Abspielen, besonders bei Kopfhörern, und beginne moderat.</li>
+  <li><strong>Stimme:</strong> Die Einsing- und Singübungen dienen der musikalischen Vorbereitung. Sie ersetzen keinen Gesangsunterricht, keine Logopädie und keine medizinische Behandlung. Singe entspannt, mach Pausen und hör auf, wenn sich deine Stimme angestrengt anfühlt oder schmerzt.</li>
+  <li><strong>Stimmgerät und Metronom:</strong> Beide sind Übungshilfen und keine geeichten Messgeräte. Mikrofon, Raum, Nebengeräusche und die Verzögerung deines Geräts können die Genauigkeit beeinflussen.</li>
+  <li><strong>Lernpfade zur Prüfungsvorbereitung:</strong> Einige Lernpfade orientieren sich an verbreiteten Musikprüfungen, zum Beispiel an den Leistungsabzeichen der Musikverbände, dem Musik-Abitur oder Aufnahmeprüfungen an Musikhochschulen. Lauscher ist davon unabhängig. Verbände, Behörden und Hochschulen haben die Lernpfade weder geprüft noch empfohlen. Maßgeblich ist allein die jeweils gültige Prüfungsordnung. Einen Prüfungserfolg kann ich nicht zusagen.</li>
 </ul>
 
-<h3>6. Lokale Daten und eigene Verantwortung für Sicherungen</h3>
-<p>Deine Einstellungen, Übe-Mixe, eigenen Farbschemata und Prüfungsergebnisse werden auf deinem Gerät abgelegt. Lauscher selbst sichert sie nicht in einer Cloud. Auf iPhone und iPad können sie Teil des Geräte-Backups von Apple sein, wenn du es eingeschaltet hast.</p>
-<p>Durch das Löschen von Browser-Daten, ein Zurücksetzen („App zurücksetzen“ oder „Profil zurücksetzen“), eine Deinstallation oder einen Gerätedefekt können lokale Daten verloren gehen. Für regelmäßige Sicherungen über <strong>Konto → Lokal &amp; Privat → „Profil sichern“</strong> bist du selbst verantwortlich.</p>
+<h3>6. Deine Daten und Sicherungen</h3>
+<p>Lauscher speichert Einstellungen, Übungsstand, Übe-Mixe, eigene Farbschemata und Prüfungsergebnisse auf deinem Gerät und nicht in einer eigenen Cloud. Auf iPhone und iPad können sie Teil des Geräte-Backups von Apple sein, wenn du es eingeschaltet hast.</p>
+<p>Diese Daten können verloren gehen, zum Beispiel wenn du Browser-Daten löschst, die App deinstallierst, „App zurücksetzen“ oder „Profil zurücksetzen“ verwendest oder dein Gerät kaputtgeht. Ich habe keinen Zugriff darauf und kann sie nicht wiederherstellen. Sichere dein Profil deshalb regelmäßig unter <strong>Konto → Lokal &amp; Privat → „Profil sichern“</strong>.</p>
 
-<h3>7. Bezug über GitHub-Releases und App-Stores</h3>
-<p>Wenn du die Android-App als APK über die Releases-Seite auf GitHub herunterlädst, bist du selbst dafür verantwortlich, ausschließlich offizielle, signierte Veröffentlichungen unter <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a> zu installieren und Updates bei Bedarf selbst einzuspielen.</p>
-<p>Wird Lauscher künftig zusätzlich über einen App-Store (z. B. Google Play oder den App Store von Apple) bereitgestellt, gelten für Download, Installation und Aktualisierung ergänzend die jeweiligen Nutzungsbedingungen des Store-Betreibers.</p>
+<h3>7. Download und Updates</h3>
+<p>Offizielle Android-Versionen veröffentliche ich nur unter <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a>. Installiere zu deiner Sicherheit keine APK-Dateien aus anderen Quellen. Die direkt installierte App aktualisiert sich nicht selbst. Neue Versionen lädst du dort herunter.</p>
+<p>Sollte es Lauscher später in einem App-Store geben, gelten für Download, Installation und Aktualisierung zusätzlich die Bedingungen des Store-Betreibers.</p>
 
 <h3>8. Haftung</h3>
-<p>Lauscher wird unentgeltlich zur Verfügung gestellt. Meine Haftung richtet sich nach den gesetzlichen Vorschriften:</p>
+<p>Ich stelle Lauscher unentgeltlich bereit. Deshalb gilt die gesetzliche Haftung für unentgeltliche Leistungen (insbesondere §§ 521, 523 und 524 BGB). Das bedeutet:</p>
 <ul>
-  <li>Ich hafte unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit und nach zwingenden gesetzlichen Vorschriften (insbesondere dem Produkthaftungsgesetz).</li>
-  <li>Im Übrigen ist die Haftung bei unentgeltlicher Bereitstellung – insbesondere für leichte Fahrlässigkeit, mittelbare Schäden, entgangenen Nutzen oder den Verlust lokal gespeicherter Einstellungen – im gesetzlich zulässigen Umfang ausgeschlossen (insbesondere entsprechend §§ 521, 523, 524 BGB).</li>
+  <li>Ich hafte für Vorsatz und grobe Fahrlässigkeit.</li>
+  <li>Für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit hafte ich auch bei einfacher Fahrlässigkeit.</li>
+  <li>Verschweige ich einen Mangel arglistig, hafte ich für den Schaden, der daraus entsteht.</li>
+  <li>Ansprüche nach dem Produkthaftungsgesetz und anderen zwingenden Vorschriften bleiben bestehen.</li>
+  <li>Für andere Schäden, die ich durch einfache Fahrlässigkeit verursache, hafte ich nicht.</li>
 </ul>
-<p>Für Inhalte externer Websites, auf die in der App verlinkt wird (z. B. GitHub), sind ausschließlich deren jeweilige Betreiber verantwortlich.</p>
+<p>Lauscher verlinkt auf externe Websites, zum Beispiel GitHub. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich.</p>
 
 <h3>9. Datenschutz</h3>
-<p>Informationen dazu, welche Daten anfallen und wie sie verarbeitet werden, findest du in der <a href="https://jbkstr.github.io/lauscher/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a>.</p>
+<p>Welche Daten anfallen und wie sie verarbeitet werden, steht in der <a href="https://jbkstr.github.io/lauscher/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a>.</p>
 
-<h3>10. Änderungen dieser Nutzungsbedingungen</h3>
-<p>Ich kann diese Nutzungsbedingungen anpassen, wenn sich die App, der Funktionsumfang oder die Rechtslage ändert. Bereits installierte Apps können noch eine frühere Fassung enthalten. Die aktuelle Fassung findest du unter <a href="https://jbkstr.github.io/lauscher/terms.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a>.</p>
+<h3>10. Änderungen dieser Bedingungen</h3>
+<p>Ich kann diese Nutzungsbedingungen für die Zukunft ändern, zum Beispiel wenn neue Funktionen hinzukommen oder sich die Rechtslage ändert. Für die Web-Version gilt die Fassung, die bei deiner Nutzung unter <a href="https://jbkstr.github.io/lauscher/terms.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a> steht. Für eine installierte App gilt die Fassung, die in ihr enthalten ist. Eine neue Fassung gilt dort erst, wenn du eine neuere Version installierst. Bereits entstandene Ansprüche bleiben unberührt.</p>
+<p>Die Erlaubnis für bezahlten Musikunterricht aus Abschnitt 3 gilt auch für ältere Versionen von Lauscher.</p>
 
-<h3>11. Anwendbares Recht und Schlussbestimmungen</h3>
-<p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG). Wenn du Verbraucher mit gewöhnlichem Aufenthalt in einem anderen Staat der Europäischen Union bist, bleiben zwingende Verbraucherschutzvorschriften deines Wohnsitzstaates unberührt.</p>
-<p>Sollten einzelne Bestimmungen dieser Nutzungsbedingungen ganz oder teilweise unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen davon unberührt.</p>
+<h3>11. Anwendbares Recht</h3>
+<p>Es gilt deutsches Recht. Wenn du Lauscher als Verbraucher nutzt und deinen gewöhnlichen Aufenthalt in einem anderen Staat hast, behältst du außerdem den Schutz der zwingenden Vorschriften dieses Staates.</p>
 `
     },
     en: {
       title: "Terms of Use",
-      updated: "Last updated: 23 December 2026",
+      updated: "Last updated: 24 December 2026",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
-<p>These Terms of Use govern your use of the app <strong>Lauscher</strong>, including the Android app, the iOS app and the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (including the single-file bundle “lauscher-mobile.html”). By using Lauscher, you agree to these terms.</p>
+<p>These terms explain how you may use the app <strong>Lauscher</strong> and what you can expect from it. They apply to the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (including the single-file version “lauscher-mobile.html”), the Android app and, once available, the iOS app.</p>
 
 <h3>In short</h3>
 <ul>
   <li>Lauscher is <strong>free, ad-free and requires no user account</strong>.</li>
-  <li>You may freely use the app for personal practice and learning as well as in non-commercial music education.</li>
-  <li>I develop Lauscher as a personal hobby and do not ask for financial support. The app is currently in <strong>beta</strong>. Features and content may change. Continued availability is not guaranteed.</li>
-  <li>Protect your <strong>hearing and voice</strong>: always start audio and vocal warmup exercises at a moderate volume.</li>
-  <li>Lauscher stores your settings on your device. Section 6 explains how to back up your profile.</li>
+  <li>You may use Lauscher for practice and learning and in <strong>music lessons</strong>, including paid lessons.</li>
+  <li>Lauscher is a personal hobby project and currently a <strong>beta version</strong>. It may contain errors, and features and content may change.</li>
+  <li>Protect your <strong>hearing and voice</strong>: start at a moderate volume and sing without strain.</li>
+  <li>Your data is stored on your device. <strong>Back up your profile</strong> regularly (section 6).</li>
 </ul>
 
-<h3>1. Provider and scope</h3>
+<h3>1. Provider and availability</h3>
 <p>Lauscher is provided by:</p>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
 <p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
-<p>These terms apply to all features of the web version, the Android app and the iOS app (whether obtained via GitHub Releases or, once available, via app stores such as Google Play and Apple's App Store).</p>
+<p>The Android app is available as an APK file on GitHub (section 7). Lauscher is currently not available in app stores.</p>
 
-<h3>2. Description of the app and beta status</h3>
-<p>Lauscher offers exercises for ear training (including spotting changes, recognizing jazz voicings, progressions and phrases, identifying modulations, answering paired listening questions, tapping along to music, identifying endings and chords, and picking out and singing back individual voices), music theory, filling in melody gaps, free one- and two-voice dictations, chord progression dictations with symbols and outer voices, writing intervals and chords, sight-reading (including intervals, keys, scales and meters), vocal warmup and studio listening (frequencies &amp; EQ), along with musical tools (metronome, chromatic tuner, free play and guitar fretboard). It is provided free of charge without registration or cloud storage.</p>
-<p>The app is currently in <strong>beta</strong> and is provided “as is”. I reserve the right to modify, expand or discontinue features, difficulty levels, sound libraries or the design at any time, in whole or in part. There is no entitlement to specific features, error-free operation, updates or uninterrupted availability.</p>
+<h3>2. What Lauscher offers</h3>
+<p>Lauscher offers exercises for ear training, music theory, sight-reading, rhythm, singing and studio listening. It also includes learning paths, exams, knowledge articles and tools such as a metronome, a tuner and a fretboard. It is free to use and requires no registration.</p>
+<p>Lauscher is a <strong>beta version</strong>. Exercises, scoring and texts may contain errors. I develop the app in my spare time and may change or remove features, content and sounds. I may also discontinue Lauscher altogether. I do not promise updates, specific future features or constant availability of the web version. This does not affect your statutory rights.</p>
 
-<h3>3. License and permitted use</h3>
-<p>I grant you a non-exclusive, non-transferable, revocable right to use Lauscher free of charge for personal purposes and in non-commercial music teaching (e.g. in schools, music schools, choirs or private lessons).</p>
-<p>Without my prior written consent, you may not:</p>
+<h3>3. Permitted use</h3>
+<p>You may use Lauscher free of charge:</p>
 <ul>
-  <li>sell, rent or redistribute the app or parts of it as your own commercial product;</li>
-  <li>remove or alter copyright, brand or license notices;</li>
-  <li>distribute modified installation files (APKs) or altered builds under the name “Lauscher”.</li>
+  <li>for your own practice and learning, alone or with others;</li>
+  <li>in music lessons and rehearsals, for example in schools, music schools, universities, choirs and ensembles or in private lessons. This includes paid lessons.</li>
 </ul>
-<p>Where individual components of Lauscher are provided under open-source licenses (such as third-party libraries or the Lauscher Sans font derived from Andika), their respective license terms take precedence for those components (see <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>).</p>
-
-<h3>4. Copyright and content</h3>
-<p>The design, texts, exercise logic, audio samples, graphics and mascot (“Lauschebär”) are protected by copyright unless covered by separate open-source licenses. All rights remain with me or the respective rights holders.</p>
-<p>Lauscher stores your profile name, custom practice mixes and color themes on your device. Backups can also include this information (section 6).</p>
-
-<h3>5. Hearing, voice and tool safety</h3>
+<p>This right of use is non-exclusive and has no time limit. I may end it if you seriously breach these terms.</p>
+<p>The following is only allowed with my prior consent. Consent by email is sufficient:</p>
 <ul>
-  <li><strong>Hearing protection:</strong> Lauscher generates musical tones, chords, pure sine waves and pink noise (especially in the Studio / Frequency &amp; EQ module). Although a built-in limiter caps output peaks, actual loudness depends on your device, operating system and headphones or speakers. Always check your volume before playback – especially when wearing headphones – and start at a moderate level.</li>
-  <li><strong>Vocal warmup:</strong> The pitch contour shows the notes played by the app. The seven warmup routines do not use the microphone. The warmup exercises are intended for general musical preparation and do not replace professional vocal coaching, speech therapy or medical advice. Sing comfortably, take breaks and stop immediately if your voice feels strained or painful.</li>
-  <li><strong>Tuner and metronome:</strong> The tuner and metronome are practice aids, not calibrated measuring instruments. Microphone quality, room acoustics, ambient noise and device latency can affect pitch and timing accuracy.</li>
-  <li><strong>Exam-preparation learning paths:</strong> Some learning paths are modelled on common music exams (e.g. German music association proficiency badges, upper secondary music exams or music college entrance exams). Lauscher is an independent project and is not affiliated with, reviewed or endorsed by any music association, school authority, university or examination board. Exam names are mentioned for orientation only. Requirements differ by association, region and institution – only the official, current exam regulations are authoritative. No exam success is guaranteed.</li>
+  <li>selling or renting out the app or parts of it, or offering them as your own or a commercial product;</li>
+  <li>removing or changing copyright, name or license notices;</li>
+  <li>distributing modified versions, such as modified APK files, under the name “Lauscher”.</li>
+</ul>
+<p>Rights that the law gives you without my consent remain in place (for example under Sections 69d and 69e of the German Copyright Act, UrhG). The source code is publicly visible on GitHub, but as a whole it is not under an open-source license. What you may do there with public repositories, such as viewing and forking them on GitHub, is also governed by GitHub’s terms of service.</p>
+<p>Some components are under free licenses, for example the fonts, the libraries used, and the piano and guitar sounds. Their own license terms apply and take precedence over these terms. You can find them under <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>
+
+<h3>4. Rights to content</h3>
+<p>Where source code, texts, design, sounds, artwork and the mascot (“Lauschebär”) are legally protected and not under a free license, the rights remain with me or the respective rights holders.</p>
+<p>I do not acquire any rights to what you enter yourself, such as your profile name, practice mixes and color themes.</p>
+
+<h3>5. Hearing, voice, tools and exams</h3>
+<ul>
+  <li><strong>Hearing:</strong> Lauscher generates tones, chords, pure sine waves and pink noise (mainly in the studio listening section). A limiter in the app reduces output peaks. How loud it actually gets depends on your device and your headphones or speakers. Check the volume before playback, especially with headphones, and start at a moderate level.</li>
+  <li><strong>Voice:</strong> The warmup and singing exercises are for musical preparation. They do not replace singing lessons, speech therapy or medical treatment. Sing in a relaxed way, take breaks and stop if your voice feels strained or hurts.</li>
+  <li><strong>Tuner and metronome:</strong> Both are practice aids, not calibrated measuring instruments. Your microphone, the room, background noise and device latency can affect their accuracy.</li>
+  <li><strong>Exam-preparation learning paths:</strong> Some learning paths are modelled on common music exams, for example the proficiency badges of German music associations, upper secondary music exams or music college entrance exams. Lauscher is independent of these. Associations, authorities and universities have neither reviewed nor endorsed the learning paths. Only the official exam regulations currently in force are authoritative. I cannot promise that you will pass an exam.</li>
 </ul>
 
-<h3>6. Local data and responsibility for backups</h3>
-<p>Your settings, practice mixes, custom color themes and exam results are stored on your device. Lauscher itself does not back them up to a cloud. On iPhone and iPad, they may be part of Apple's device backup if you have turned it on.</p>
-<p>Clearing browser data, performing a reset (“Reset App” or “Reset Profile”), uninstalling the app or device failure can result in the loss of local data. You are responsible for creating regular backups via <strong>Account → Local &amp; Private → “Back Up Profile”</strong>.</p>
+<h3>6. Your data and backups</h3>
+<p>Lauscher stores settings, practice progress, practice mixes, custom color themes and exam results on your device and not in a cloud of its own. On iPhone and iPad, they may be part of Apple’s device backup if you have turned it on.</p>
+<p>This data can be lost, for example if you clear browser data, uninstall the app, use “Reset App” or “Reset Profile”, or if your device breaks. I have no access to it and cannot restore it. Please back up your profile regularly via <strong>Account → Local &amp; Private → “Back Up Profile”</strong>.</p>
 
-<h3>7. Distribution via GitHub Releases and app stores</h3>
-<p>If you download the Android APK manually from GitHub Releases, you are responsible for installing only official, signed releases from <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a> and installing updates yourself when available.</p>
-<p>If Lauscher is also distributed via an app store (such as Google Play or Apple's App Store) in the future, the respective store operator's terms additionally apply to downloading, installing and updating the app.</p>
+<h3>7. Download and updates</h3>
+<p>I publish official Android versions only at <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a>. For your own safety, do not install APK files from other sources. An app installed this way does not update itself. You can download new versions from the same page.</p>
+<p>If Lauscher becomes available in an app store later, the store operator’s terms will also apply to downloading, installing and updating it.</p>
 
 <h3>8. Liability</h3>
-<p>Lauscher is provided free of charge. Liability is governed by statutory law:</p>
+<p>I provide Lauscher free of charge. The statutory liability rules for gratuitous services therefore apply (in particular Sections 521, 523 and 524 of the German Civil Code, BGB). This means:</p>
 <ul>
-  <li>I am fully liable for intent and gross negligence, for injury to life, body or health, and under mandatory statutory provisions (in particular the German Product Liability Act).</li>
-  <li>In all other respects, liability for gratuitous provision – in particular for slight negligence, indirect damages, lost utility or loss of locally stored settings – is excluded to the extent permitted by law (in particular in accordance with Sections 521, 523, 524 of the German Civil Code, BGB).</li>
+  <li>I am liable for intent and gross negligence.</li>
+  <li>For injury to life, body or health, I am also liable for ordinary negligence.</li>
+  <li>If I fraudulently conceal a defect, I am liable for the resulting damage.</li>
+  <li>Claims under the German Product Liability Act and other mandatory provisions remain in place.</li>
+  <li>I am not liable for other damage that I cause through ordinary negligence.</li>
 </ul>
-<p>The operators of external websites linked from the app (such as GitHub) are solely responsible for their content.</p>
+<p>Lauscher links to external websites such as GitHub. Their operators are responsible for the content of those sites.</p>
 
 <h3>9. Privacy</h3>
-<p>Information on what data is involved and how it is handled can be found in the <a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a>.</p>
+<p>The <a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a> explains what data is involved and how it is processed.</p>
 
 <h3>10. Changes to these terms</h3>
-<p>I may update these Terms of Use when the app, its features or the legal situation changes. Previously installed apps may still contain an older version. The current version is available at <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a>.</p>
+<p>I may change these terms for the future, for example when new features are added or the law changes. For the web version, the version published at <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a> at the time you use it applies. For an installed app, the version included in that app applies. New terms only apply there once you install a newer version. Claims that have already arisen are not affected.</p>
+<p>The permission for paid music lessons in section 3 also applies to older versions of Lauscher.</p>
 
-<h3>11. Governing law and final provisions</h3>
-<p>The laws of the Federal Republic of Germany apply, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). If you are a consumer habitually resident in another EU member state, mandatory consumer protection provisions of your country of residence remain unaffected.</p>
-<p>If any provision of these Terms of Use is or becomes invalid in whole or in part, the validity of the remaining provisions remains unaffected.</p>
+<h3>11. Governing law</h3>
+<p>German law applies. If you use Lauscher as a consumer and have your habitual residence in another country, you also keep the protection of that country’s mandatory provisions.</p>
 `
     }
   },
   licenses: {
     de: {
       title: "Lizenzen",
-      updated: "Stand: 23.12.2026",
+      updated: "Stand: 24.12.2026",
       html: `
 <p>Alle von <strong>Lauscher</strong> verwendeten Open-Source-Komponenten gehören zum App-Paket. Die Web-Version lädt sie von derselben Adresse wie die App. Hier findest du die Komponenten mit ihren Lizenzhinweisen.</p>
 
@@ -737,13 +754,13 @@ ${LAUSCHER_MIT_BODY}</div>
 </div>
 
 <h3>Lauscher – Eigene Inhalte &amp; Klang-Samples</h3>
-<p>Quellcode, Übungslogik, Texte, Übersetzungen, Gestaltung, Grafiken, das Maskottchen („Lauschebär“) sowie die übrigen eingebetteten Instrumenten- und Perkussions-Samples stammen aus dem Projekt Lauscher (© 2026 Jens Strauch). Alle Rechte vorbehalten, soweit nicht anders angegeben; die oben genannten Klavier-Samples stehen unter CC BY 3.0, die Gitarren-Samples unter CC0 1.0. Einzelheiten zur erlaubten Nutzung findest du in den <a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a>.</p>
+<p>Quellcode, Übungslogik, Texte, Übersetzungen, Gestaltung, Grafiken und das Maskottchen („Lauschebär“) stammen aus dem Projekt Lauscher (© 2026 Jens Strauch). Rechte vorbehalten, soweit diese Inhalte geschützt sind und nichts anderes angegeben ist; die oben genannten Klavier-Samples stehen unter CC BY 3.0, die Gitarren-Samples unter CC0 1.0. Einzelheiten zur erlaubten Nutzung findest du in den <a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a>.</p>
 <p>Vielen Dank an alle Entwicklerinnen, Entwickler und Gemeinschaften hinter den oben genannten freien Projekten.</p>
 `
     },
     en: {
       title: "Licenses",
-      updated: "Last updated: 23 December 2026",
+      updated: "Last updated: 24 December 2026",
       langNotice: "Original license texts of third-party components are binding in their English wording.",
       html: `
 <p>All open-source components used by <strong>Lauscher</strong> are bundled with the app. The web version loads them from the same website as the app. They are listed below with their license notices.</p>
@@ -828,7 +845,7 @@ ${LAUSCHER_MIT_BODY}</div>
 </div>
 
 <h3>Lauscher – Original content &amp; audio samples</h3>
-<p>Source code, exercise logic, texts, translations, visual design, artwork, the mascot (“Lauschebär”) and the other embedded instrument and percussion samples are part of the Lauscher project (© 2026 Jens Strauch). All rights reserved unless stated otherwise; the piano samples listed above are licensed under CC BY 3.0 and the guitar samples under CC0 1.0. For permitted uses, see the <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a>.</p>
+<p>Source code, exercise logic, texts, translations, visual design, artwork and the mascot (“Lauschebär”) are part of the Lauscher project (© 2026 Jens Strauch). Rights reserved where this content is protected and nothing else is stated; the piano samples listed above are licensed under CC BY 3.0 and the guitar samples under CC0 1.0. For permitted uses, see the <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a>.</p>
 <p>Many thanks to all developers and communities behind the free and open-source projects listed above.</p>
 `
     }
