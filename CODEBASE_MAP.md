@@ -7,14 +7,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1–66` SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
 - `L67–1130` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
 
-## `css/base-nav-views.css` (3106 Zeilen)
+## `css/base-nav-views.css` (3111 Zeilen)
 
 - `L2–38` SPRUNGLINK & FOKUS NACH DEM SEITENWECHSEL (js/a11y-focus.js)
 - `L39–409` TOP APP BAR
-- `L410–1473` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
-- `L1474–1799` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
-- `L1800–2489` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
-- `L2490–3106` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
+- `L410–1478` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
+- `L1479–1804` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
+- `L1805–2494` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
+- `L2495–3111` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
 
 ## `css/exercise-stage.css` (1720 Zeilen)
 
@@ -105,11 +105,11 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–240` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (4900 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (4903 Zeilen) – Views, Modals & Haupt-Container
 
-- **Views:** `#viewHome` (L564), `#viewCategory` (L831), `#viewPaths` (L838), `#viewPathDetail` (L841), `#viewCategoryHelp` (L848), `#viewExamSetup` (L855), `#viewTools` (L862), `#viewKnowledge` (L1011), `#viewKnowledgeDetail` (L1460), `#viewSpace` (L1467), `#viewExercise` (L1692), `#viewExamResult` (L1974), `#viewWarmup` (L1981), `#viewMetronome` (L2082), `#viewTuner` (L2217), `#viewFreeplay` (L2305), `#viewFretboard` (L2407), `#viewCircle` (L2583), `#viewCapo` (L2590), `#viewNashville` (L2597), `#viewDrone` (L2618), `#viewTranspose` (L2717), `#viewPianoGuide` (L2724)
-- **Modals:** `#exerciseTutorialBackdrop` (L1952), `#mixerBackdrop` (L2927), `#settingsBackdrop` (L3077), `#breakReminderBackdrop` (L3835), `#themeUnlockBackdrop` (L3852), `#homeworkShareBackdrop` (L3871), `#homeworkStartBackdrop` (L3915), `#whySoundBackdrop` (L3939), `#hearingComparisonBackdrop` (L3958), `#dailyRoundBackdrop` (L3999), `#explorerPinBackdrop` (L4075), `#accountSheetBackdrop` (L4115), `#profileImportBackdrop` (L4408), `#aboutBackdrop` (L4460)
-- **Kern-Anker:** `#startupSplash` (L143), `#welcomeOnboarding` (L186), `#exerciseModuleCard` (L1719), `#bottomNav` (L2857), `#a11yAnnouncer` (L4754)
+- **Views:** `#viewHome` (L565), `#viewCategory` (L832), `#viewPaths` (L839), `#viewPathDetail` (L842), `#viewCategoryHelp` (L849), `#viewExamSetup` (L856), `#viewTools` (L863), `#viewKnowledge` (L1012), `#viewKnowledgeDetail` (L1461), `#viewSpace` (L1468), `#viewExercise` (L1693), `#viewExamResult` (L1975), `#viewWarmup` (L1982), `#viewMetronome` (L2083), `#viewTuner` (L2218), `#viewFreeplay` (L2306), `#viewFretboard` (L2408), `#viewCircle` (L2584), `#viewCapo` (L2591), `#viewNashville` (L2598), `#viewDrone` (L2619), `#viewTranspose` (L2718), `#viewPianoGuide` (L2725)
+- **Modals:** `#exerciseTutorialBackdrop` (L1953), `#mixerBackdrop` (L2928), `#settingsBackdrop` (L3078), `#breakReminderBackdrop` (L3838), `#themeUnlockBackdrop` (L3855), `#homeworkShareBackdrop` (L3874), `#homeworkStartBackdrop` (L3918), `#whySoundBackdrop` (L3942), `#hearingComparisonBackdrop` (L3961), `#dailyRoundBackdrop` (L4002), `#explorerPinBackdrop` (L4078), `#accountSheetBackdrop` (L4118), `#profileImportBackdrop` (L4411), `#aboutBackdrop` (L4463)
+- **Kern-Anker:** `#startupSplash` (L143), `#welcomeOnboarding` (L186), `#exerciseModuleCard` (L1720), `#bottomNav` (L2858), `#a11yAnnouncer` (L4757)
 - **Skript-Ladeliste:** ab `L155` (129 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
@@ -126,7 +126,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/hearing-comparison-plan.js`** (107 Z.): `isHearingComparisonTopic` (L33), `getHearingComparisonTopicSpec` (L37), `isHearingComparisonVariant` (L41), `isHearingComparisonPlan` (L46), `createHearingComparisonPlan` (L58), `getHearingComparisonTask` (L74), `evaluateHearingComparison` (L98)
 - **`js/hearing-comparison-storage.js`** (145 Z.): `isHearingComparisonDay` (L6), `sanitizeHearingComparisonRun` (L11), `isHearingComparisonPair` (L19), `sanitizeHearingComparisons` (L26), `getHearingComparisonStatus` (L42), `formatHearingComparisonDay` (L49), `beginHearingComparisonAttempt` (L62)
 - **`js/catalogs.js`** (3274 Z.): `getExerciseModeSpec` (L544), `registerExerciseMode` (L576), `getExerciseModeHandlers` (L603), `getExerciseModeHandler` (L610), `getExerciseModeLevelLabel` (L624), `getExerciseModeLevelSettingKey` (L640), `getExerciseModeCurrentLevel` (L644)
-- **`js/achievements.js`** (1800 Z.): `pickAchievementLang` (L642), `playBonusThemeJingle` (L936), `openBonusThemeUnlockModal` (L947), `applyRevealedBonusTheme` (L975), `initBonusThemeUnlockModal` (L986), `evaluateAchievementUnlocks` (L1007), `syncRetroactiveAchievements` (L1139)
+- **`js/achievements.js`** (1801 Z.): `pickAchievementLang` (L642), `playBonusThemeJingle` (L936), `openBonusThemeUnlockModal` (L947), `applyRevealedBonusTheme` (L975), `initBonusThemeUnlockModal` (L986), `evaluateAchievementUnlocks` (L1007), `syncRetroactiveAchievements` (L1139)
 - **`js/practice-stats.js`** (310 Z.): `getPracticeStatsChoice` (L35), `savePracticeStatsChange` (L187), `renderPracticeStatsSettings` (L223), `renderWelcomeStatsStep` (L233), `renderPracticeStatsNotice` (L252), `openPracticeStatsSettings` (L273), `initPracticeStats` (L282)
 - **`js/tuner-dsp.js`** (959 Z.): `tunerNoteToMidi` (L293), `tunerMidiToFreq` (L300), `tunerFreqToMidiFloat` (L304), `tunerRmsToDb` (L308), `getTunerDspProfile` (L312), `getTunerTranspositionSemis` (L317), `getTunerRailsbackOffset` (L325)
 - **`js/state.js`** (1779 Z.): `applyThemeAndAppearance` (L894), `syncLanguageControls` (L1036), `syncAutoNextControls` (L1220), `syncAnswerSoundToggleUI` (L1254), `applyPracticeProgressToSettings` (L1324), `switchMixerTab` (L1407), `syncPianoSoundControls` (L1440)
@@ -208,7 +208,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/daily-round.js`** (1153 Z.): `pickDailyRoundPolishTarget` (L198), `pickDailyRoundRefreshTarget` (L269), `pickDailyRoundWarmupTarget` (L305), `pickDailyRoundClosingTarget` (L338), `pickDailyRoundImpulseTarget` (L364), `buildDailyRoundPlan` (L391), `applyDailyRoundBlockSettings` (L535)
 - **`js/practice-mix.js`** (1182 Z.): `applyFullExerciseConfigToState` (L45), `getExerciseModeLocalizedName` (L126), `saveExerciseToProfile` (L255), `applyPracticeMixStepSettings` (L366), `stopPracticeMixTicker` (L392), `startPracticeMixTicker` (L407), `startPracticeMix` (L504)
 - **`js/learning-paths.js`** (1487 Z.): `stopActiveLearningPath` (L957), `noteLearningPathNodeResult` (L1074), `buildLearningPathTile` (L1105), `renderWelcomePathChoices` (L1114), `buildLearningPathProgressBar` (L1144), `openLearningPathsOverview` (L1148), `openLearningPathDetail` (L1152)
-- **`js/reminders.js`** (1443 Z.): `applyReminderPersonalGreeting` (L437), `buildReminderRecencyMessages` (L456), `buildReminderProgressMessages` (L610), `buildReminderGeneralMessages` (L724), `pickUnusedReminderMessage` (L753), `buildLocalReminderMessageCandidates` (L767), `buildReminderUpcomingSlots` (L808)
+- **`js/reminders.js`** (1087 Z.): `noteReminderPracticeToday` (L256), `buildReminderFirstMessages` (L317), `buildReminderNextDayMessages` (L331), `buildReminderExamMessage` (L346), `buildReminderRefreshMessage` (L355), `buildReminderComebackMessages` (L364), `buildReminderFarewellMessage` (L378)
 - **`js/homework.js`** (1404 Z.): `generateQrMatrix` (L282), `renderQrCodeSvg` (L389), `buildHomeworkPayloadFromCurrentExercise` (L589), `buildHomeworkPayloadFromMix` (L627), `buildHomeworkPayloadFromSavedExercise` (L639), `buildHomeworkShareUrl` (L788), `applyHomeworkConfigAndLaunch` (L933)
 - **`js/explorer.js`** (728 Z.): `applyExplorerCategoryNodeFilter` (L183), `syncExplorerModeUI` (L244), `saveExplorerPinHash` (L456), `syncExplorerPinDots` (L474), `openExplorerPinModal` (L494), `closeExplorerPinModalToReturn` (L544), `handleExplorerPinFormSubmit` (L566)
 - **`js/knowledge-bridge.js`** (523 Z.): `buildWhySoundIntervalCard` (L117), `buildWhySoundChordCard` (L150), `buildWhySoundModeCard` (L184), `buildWhySoundCadenceCard` (L208), `buildWhySoundCadenceEndingCard` (L276), `buildWhySoundCard` (L316), `syncWhySoundButton` (L338)

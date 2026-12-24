@@ -33,12 +33,11 @@ module.exports = (t) => {
       sb.deleteProfileMix("mix_undo_test");
       assert.ok(capturedToastMsg.includes("Konzert-Mix"), `Undo-Toast muss Mix-Titel enthalten, war: ${capturedToastMsg}`);
 
-      // 3. getReminderCurrentTopicLabel liest profile.practice.mode (nicht lastMode)
+      // 3. getReminderCurrentCategory liest profile.practice.mode (nicht lastMode)
       appState.profile.hasPracticed = true;
       appState.profile.practice = { mode: "rhythm-meter" };
       appState.settings.mode = "cadence";
-      const topicLabel = sb.getReminderCurrentTopicLabel();
-      assert.ok(topicLabel && /rhyth/i.test(topicLabel), `Erinnerungsthema muss aus practice.mode kommen, war: ${topicLabel}`);
+      assert.equal(sb.getReminderCurrentCategory(), "rhythm", "Erinnerungsthema muss aus practice.mode kommen");
 
       // 4. handleAnswer darf bei btnElement === null und falscher Antwort nicht werfen
       appState.exam = null;
@@ -461,7 +460,7 @@ module.exports = (t) => {
       assert.equal(r1.skipped, true, "Überholter 1. Sync-Aufruf muss vor schedule() abbrechen");
       assert.equal(r2.skipped, true, "Überholter 2. Sync-Aufruf muss übersprungen werden");
       assert.equal(r3.ok, true);
-      assert.ok(r3.scheduled >= 12 && r3.scheduled <= 21, "Letzter Sync-Aufruf muss konkrete kommende Termine planen");
+      assert.ok(r3.scheduled >= 9 && r3.scheduled <= 21, "Letzter Sync-Aufruf muss konkrete kommende Termine planen");
       assert.equal(scheduledBatches.length, 1, "plugin.schedule() darf nur einmal für den finalen Stand laufen");
       assert.deepEqual([...scheduledBatches[0]], [1, 2, 4], "Finale Wochentage (Mo=1, Di=2, Do=4) müssen exakt passen");
     } finally {

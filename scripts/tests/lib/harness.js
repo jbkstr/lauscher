@@ -309,6 +309,7 @@ function createHarness(env) {
     "if (typeof solfegeOctaveBag !== 'undefined') solfegeOctaveBag = [];",
     "if (typeof lastSolfegeOctaveBand !== 'undefined') lastSolfegeOctaveBand = null;",
     "if (typeof _notationSymbolsRecentIds !== 'undefined') _notationSymbolsRecentIds.length = 0;",
+    "if (typeof _localReminderPracticedDay !== 'undefined') _localReminderPracticedDay = '';",
     "if (typeof stageMoment !== 'undefined') { stageMoment = null; stageComebackUntil = 0; }"
   ].join("\n");
   function resetGeneratorMemory() {

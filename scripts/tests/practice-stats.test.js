@@ -270,7 +270,7 @@ module.exports = (t) => {
     assert.match(html, /Übungstage: 0/);
   });
 
-  t.test("Erinnerungen ohne Statistik: heute geübt wird erkannt, Serie, Wochenziel und Summen fehlen", { tier: "fast" }, (ctx) => {
+  t.test("Erinnerungen ohne Statistik: heute geübt wird erkannt, das Wochenziel fehlt", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     ctx.useFakeTimers();
     seedOldStats(state.profile);
@@ -279,17 +279,17 @@ module.exports = (t) => {
     let info = sb.getCurrentReminderContext(now);
     assert.equal(info.practicedToday, false);
     assert.equal(info.hasPracticed, true, "Geübte bekommen keinen Text für die allererste Runde");
-    assert.deepEqual([info.recentDayStreak, info.totalPracticeDays, info.totalSolved, info.dailyRoundsCompleted, info.weeklyGoal, info.lastPracticeTasks], [0, 0, 0, 0, 0, 0]);
+    assert.deepEqual([info.weeklyGoal, info.weekDone], [0, 0]);
     practise(ctx, 1);
     info = sb.getCurrentReminderContext(new Date(ctx.clock.now()));
     assert.equal(info.practicedToday, true);
-    // Mit Statistik zählen Prüfungstage aus der Zeit ohne Aufzeichnung nicht zur Serie
+    // Mit Statistik zählen Prüfungstage aus der Zeit ohne Aufzeichnung nicht zum Wochenziel
     sb.storePracticeStatsChoice(true);
     state.profile.examHistory = [1, 2, 3].map(d => ({ id: `e${d}`, completedAt: ctx.clock.now() - d * 86400000, percent: 50 }));
     stats().practiceDays = [sb.getLocalDateKey(ctx.clock.now())];
     stats().practiceDayCounts = {};
     stats().practiceDayLog = {};
-    assert.equal(sb.getCurrentReminderContext(new Date(ctx.clock.now())).recentDayStreak, 1);
+    assert.equal(sb.getCurrentReminderContext(new Date(ctx.clock.now())).weekDone, 1);
   });
 
   t.test("Sicherung: Import ändert die Entscheidung nie und lädt die Statistik nur auf Wunsch", { tier: "fast" }, (ctx) => {

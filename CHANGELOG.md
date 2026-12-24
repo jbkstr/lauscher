@@ -9,10 +9,14 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - New Knowledge module "Tablature" under "Rhythm & Notes": seven short cards explain lines, numbers, rhythm, playing signs, tunings, capo and bass tabs. Five of them have audio examples with a marker that follows the sound. "Notation & Clefs" and "Plucked Strings & Guitars" link to it.
 
 **Improved**
+- Practice reminders in the Android and iOS apps are rewritten around how learning and motivation work. They invite instead of nudging: no more day streaks, task totals or raccoon ears that are waiting for you. A mastered level is mentioned on the first reminder day after it is due for a refresher, sounds you mix up only while they are still tricky, and small listening tasks work even if you don't open the app. If you don't open Lauscher for two weeks, reminders come once a week at most, and after six weeks they say goodbye and stop. Opening the app brings them back.
+- Tapping a practice reminder now opens what it talks about: the daily round, the category or the home screen. The reminder settings suggest linking practice to a fixed moment in your day and explain when reminders pause.
 - The terms of use are shorter and easier to understand. They now clearly allow Lauscher in paid music lessons, say which terms apply to which version, and explain liability in plain words. They are no longer marked as a draft.
 - The learning paths overview now has the usual space between the introduction and the first path.
 
 **Fixed**
+- Practice reminders no longer praise an exam you did not pass, no longer mention a weekly goal that can't be reached any more, and stay quiet on days when you only warmed up your voice, listened to the daily pieces or practised without a level.
+- Tapping a practice reminder during a daily round or practice mix no longer ends it.
 - Open guitar chords and the "open" hint for half cadences were labelled "pending" or "waiting" in French, Spanish, Italian, Ukrainian and Urdu. They now use the musical word for "open".
 
 ## 0.60.0-beta (Build 79) – 2026-12-23
