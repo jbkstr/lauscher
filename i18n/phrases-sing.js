@@ -1204,15 +1204,15 @@ registerColocatedPhrases({
     tr: "Sıra sende! Üç notayı da söyle!",
     ar: "دورك الآن! غنِّ النغمات الثلاث!"
   },
-  "Tippe aufs Mikrofon-Pad, sing die 3 Töne nacheinander in die grünen Bänder und tippe am Ende nochmal aufs Pad – oder geh ohne Mikro weiter.": {
-    fr: "Touche le bouton du micro, chante les 3 notes dans l’ordre en visant les bandes vertes, puis touche à nouveau le bouton. Tu peux aussi continuer sans micro.",
-    es: "Toca el botón del micro, canta las 3 notas en orden siguiendo las franjas verdes y vuelve a tocarlo al terminar. También puedes seguir sin micro.",
-    it: "Tocca il pulsante del microfono, canta le 3 note in ordine seguendo le fasce verdi e toccalo di nuovo alla fine. Puoi anche proseguire senza microfono.",
-    pl: "Dotknij przycisku mikrofonu, zaśpiewaj po kolei 3 dźwięki, celując w zielone pasma, i znów dotknij przycisku. Możesz też przejść dalej bez mikrofonu.",
-    uk: "Торкнися кнопки мікрофона, проспівай 3 ноти по черзі, орієнтуючись на зелені смуги, і торкнися кнопки ще раз. Можна продовжити й без мікрофона.",
-    ur: "مائیک کا بٹن دبائیں، سبز پٹیوں کے مطابق تینوں سُر ترتیب سے گائیں اور آخر میں دوبارہ بٹن دبائیں۔ آپ مائیک کے بغیر بھی آگے بڑھ سکتے ہیں۔",
-    tr: "Mikrofon düğmesine dokun, yeşil şeritleri hedefleyerek 3 notayı sırayla söyle ve bitince tekrar dokun. İstersen mikrofonsuz devam et.",
-    ar: "اضغط على زر الميكروفون وغنِّ النغمات الثلاث بالترتيب مستهدفًا الأشرطة الخضراء، ثم اضغط مجددًا. يمكنك أيضًا المتابعة بدون ميكروفون."
+  "Tippe aufs Mikrofon-Pad, sing die 3 Töne nacheinander in die Zielbänder und tippe am Ende nochmal aufs Pad – oder geh ohne Mikro weiter.": {
+    fr: "Touche le bouton du micro, chante les 3 notes dans l’ordre en visant les bandes cibles, puis touche à nouveau le bouton. Tu peux aussi continuer sans micro.",
+    es: "Toca el botón del micro, canta las 3 notas en orden siguiendo las franjas objetivo y vuelve a tocarlo al terminar. También puedes seguir sin micro.",
+    it: "Tocca il pulsante del microfono, canta le 3 note in ordine seguendo le fasce obiettivo e toccalo di nuovo alla fine. Puoi anche proseguire senza microfono.",
+    pl: "Dotknij przycisku mikrofonu, zaśpiewaj po kolei 3 dźwięki, celując w pasma docelowe, i znów dotknij przycisku. Możesz też przejść dalej bez mikrofonu.",
+    uk: "Торкнися кнопки мікрофона, проспівай 3 ноти по черзі, орієнтуючись на цільові смуги, і торкнися кнопки ще раз. Можна продовжити й без мікрофона.",
+    ur: "مائیک کا بٹن دبائیں، ہدف کی پٹیوں کے مطابق تینوں سُر ترتیب سے گائیں اور آخر میں دوبارہ بٹن دبائیں۔ آپ مائیک کے بغیر بھی آگے بڑھ سکتے ہیں۔",
+    tr: "Mikrofon düğmesine dokun, 3 notayı hedef şeritlerin içinde sırayla söyle ve bitince tekrar dokun. İstersen mikrofonsuz devam et.",
+    ar: "اضغط على زر الميكروفون وغنِّ النغمات الثلاث بالترتيب مستهدفًا الأشرطة المحددة، ثم اضغط مجددًا. يمكنك أيضًا المتابعة بدون ميكروفون."
   },
   "Stark! Gleich starten 2 echte Aufgaben mit kleinen Stützrädern.": {
     fr: "Bravo ! Place à 2 vrais exercices avec un peu d’aide.",

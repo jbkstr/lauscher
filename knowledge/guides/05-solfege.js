@@ -46,7 +46,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. Kontext-Kadenz:</strong> Zu Beginn erklingt im gewählten Tempo eine Referenzkadenz – in Dur <code>I – vi – IV – V</code>, in Moll <code>i – VI – iv – V</code> –, damit sich dein Gehör sicher in der Tonart einrichtet.</li>
         <li><strong>2. Gesuchter Einzelton:</strong> Nach einer deutlichen Pause hörst du genau eine Stufe aus dem aktiven Tonraum.</li>
         <li><strong>3. Antwort auf der Klaviatur:</strong> Nur die aktiven Töne der jeweiligen Übung tragen ihre Beschriftung (Dur: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, Moll: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> oder wahlweise <em>Stufenzahlen</em>), eingerahmt von je einer Randtaste; inaktive Tasten sind abgedunkelt.</li>
-        <li><strong>4. Rückmeldung &amp; Auflösung:</strong> Eine falsche Taste wird stumm rot markiert, damit deine Tonvorstellung stabil bleibt. Bei der richtigen Taste leuchtet sie grün und spielt automatisch die Auflösung zurück zur Tonika (<code>Do–Fa</code> abwärts, <code>Sol–Ti/Te</code> aufwärts).</li>
+        <li><strong>4. Rückmeldung &amp; Auflösung:</strong> Eine falsche Taste wird stumm als falsch markiert, damit deine Tonvorstellung stabil bleibt. Bei der richtigen Taste leuchtet sie auf und spielt automatisch die Auflösung zurück zur Tonika (<code>Do–Fa</code> abwärts, <code>Sol–Ti/Te</code> aufwärts).</li>
       </ul>
 
       <h3>Dur, Moll &amp; Eigene Tonart (Stufen-Aufbau)</h3>
@@ -61,7 +61,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Hilfen, Mitsingen, Schreibweise &amp; Prüfung</h4>
-        <p>Oben lädt <strong>Mitsingen</strong> (optional mit Summ-Pause) zum Nachsingen zurück zum Do ein; rechts daneben passt du das <strong>Tempo (BPM)</strong> an. Über der Klaviatur stehen der <strong>Tonarten-Button</strong> (spielt den Dur- oder Moll-Tonika-Akkord an), <strong>Tonika (Do)</strong> und <strong>Ton nochmal</strong> bereit. Unten wiederholt der lila <strong>Loop-Button</strong> den Zielton alle 3 Sekunden, <strong>Nur Hören</strong> löst automatisch mit Auflösung auf. Zwischen <strong>Silben</strong> und <strong>Stufenzahlen</strong> (<code>1–7</code> bzw. <code>b3, b6, b7</code>) sowie <strong>Auto-Weiter</strong> wechselst du in den <strong>App-Einstellungen</strong> – und die <strong>Kategorie-Prüfung</strong> testet Dur, Moll, Hälften, Dur &amp; Moll im Wechsel sowie deine Eigene Tonart.</p>
+        <p>Oben lädt <strong>Mitsingen</strong> (optional mit Summ-Pause) zum Nachsingen zurück zum Do ein; rechts daneben passt du das <strong>Tempo (BPM)</strong> an. Über der Klaviatur stehen der <strong>Tonarten-Button</strong> (spielt den Dur- oder Moll-Tonika-Akkord an), <strong>Tonika (Do)</strong> und <strong>Ton nochmal</strong> bereit. Unten wiederholt der <strong>Loop-Button</strong> den Zielton alle 3 Sekunden, <strong>Nur Hören</strong> löst automatisch mit Auflösung auf. Zwischen <strong>Silben</strong> und <strong>Stufenzahlen</strong> (<code>1–7</code> bzw. <code>b3, b6, b7</code>) sowie <strong>Auto-Weiter</strong> wechselst du in den <strong>App-Einstellungen</strong> – und die <strong>Kategorie-Prüfung</strong> testet Dur, Moll, Hälften, Dur &amp; Moll im Wechsel sowie deine Eigene Tonart.</p>
       </div>
     `,
     en: `
@@ -70,7 +70,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. Context Cadence:</strong> A short reference progression tunes your ear cleanly into the key — <code>I – vi – IV – V</code> in Major or <code>i – VI – iv – V</code> in Minor.</li>
         <li><strong>2. Target Degree:</strong> After a brief pause, you hear one isolated degree from the active scale range.</li>
         <li><strong>3. Play It on the Keyboard:</strong> Only active notes carry labels (Major: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, Minor: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em>, or optional <em>Scale Numbers</em>), framed neatly with one border key on each side; inactive keys stay dimmed.</li>
-        <li><strong>4. Silent Misses &amp; Natural Resolution:</strong> Wrong keys flash soft red silently so your tonal memory stays clean. Landing the right key highlights green and plays its functional resolution back home (<code>Do–Fa</code> downward, <code>Sol–Ti/Te</code> upward).</li>
+        <li><strong>4. Silent Misses &amp; Natural Resolution:</strong> Wrong keys are marked silently so your tonal memory stays clean. The right key lights up and plays its functional resolution back home (<code>Do–Fa</code> downward, <code>Sol–Ti/Te</code> upward).</li>
       </ul>
 
       <h3>Major, Minor &amp; Custom Key (Level Progression)</h3>
@@ -85,7 +85,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Helpers, Sing Along, Labels &amp; Exam</h4>
-        <p>At the top, the <strong>Sing along</strong> chip (with optional hum pause) invites you to sing back to Do / 1, while <strong>BPM</strong> sits right beside it. Above the keyboard sit the <strong>Key Badge</strong> (tap for the Major or Minor tonic triad), <strong>Tonic (Do)</strong>, and <strong>Replay Tone</strong>. Below, the purple <strong>Loop button</strong> repeats the target note every 3 seconds, and <strong>Listen Only</strong> reveals and resolves automatically. Switch between <strong>Syllables</strong> and <strong>Numbers</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) or <strong>Auto-Next</strong> anytime in <strong>App Settings</strong> — and take the <strong>Category Exam</strong> across Major, Minor, Halves, Major &amp; Minor mixed, or your Custom Key.</p>
+        <p>At the top, the <strong>Sing along</strong> chip (with optional hum pause) invites you to sing back to Do / 1, while <strong>BPM</strong> sits right beside it. Above the keyboard sit the <strong>Key Badge</strong> (tap for the Major or Minor tonic triad), <strong>Tonic (Do)</strong>, and <strong>Replay Tone</strong>. Below, the <strong>Loop button</strong> repeats the target note every 3 seconds, and <strong>Listen Only</strong> reveals and resolves automatically. Switch between <strong>Syllables</strong> and <strong>Numbers</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) or <strong>Auto-Next</strong> anytime in <strong>App Settings</strong> — and take the <strong>Category Exam</strong> across Major, Minor, Halves, Major &amp; Minor mixed, or your Custom Key.</p>
       </div>
     `,
     fr: `
@@ -94,7 +94,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. Cadence de contexte :</strong> Une courte progression accorde proprement votre oreille sur le centre tonal — <code>I – vi – IV – V</code> en majeur ou <code>i – VI – iv – V</code> en mineur.</li>
         <li><strong>2. Note cible :</strong> Après un instant, vous entendez un seul degré isolé issu de l’étendue active.</li>
         <li><strong>3. Répondre au clavier :</strong> Seules les touches actives affichent leur repère (majeur : <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, mineur : <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> ou les <em>chiffres</em> en option), encadrées d’une touche de marge ; les autres touches restent atténuées.</li>
-        <li><strong>4. Erreurs silencieuses &amp; Résolution naturelle :</strong> Une mauvaise touche clignote discrètement en rouge sans son afin de préserver votre mémoire tonale. La bonne touche s’illumine en vert et joue sa résolution vers la tonique (<code>Do–Fa</code> vers le bas, <code>Sol–Ti/Te</code> vers le haut).</li>
+        <li><strong>4. Erreurs silencieuses &amp; Résolution naturelle :</strong> Une mauvaise touche clignote discrètement, sans son, afin de préserver votre mémoire tonale. La bonne touche s’illumine et joue sa résolution vers la tonique (<code>Do–Fa</code> vers le bas, <code>Sol–Ti/Te</code> vers le haut).</li>
       </ul>
 
       <h3>Majeur, Mineur &amp; Tonalité libre (progression)</h3>
@@ -109,7 +109,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Aides, Chanter, Étiquettes &amp; Examen</h4>
-        <p>En haut, <strong>Chanter</strong> (avec <em>Pause fredonnée</em> en option) vous invite à chanter jusqu’au Do / 1, à côté du réglage <strong>Tempo (BPM)</strong>. Au-dessus du clavier se trouvent le <strong>badge de tonalité</strong> (joue l’accord tonique majeur ou mineur), <strong>Tonique (Do)</strong> et <strong>Réécouter</strong>. En bas, le bouton violet <strong>Boucle</strong> répète la note toutes les 3 secondes, et <strong>Écoute seule</strong> résout automatiquement. Basculez entre <strong>Syllabes</strong> et <strong>Chiffres</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) ou <strong>Suivant auto</strong> dans les <strong>Paramètres</strong> — et passez l’<strong>Examen de la catégorie</strong> (Majeur, Mineur, Moitiés, Majeur &amp; Mineur alternés ou Tonalité libre).</p>
+        <p>En haut, <strong>Chanter</strong> (avec <em>Pause fredonnée</em> en option) vous invite à chanter jusqu’au Do / 1, à côté du réglage <strong>Tempo (BPM)</strong>. Au-dessus du clavier se trouvent le <strong>badge de tonalité</strong> (joue l’accord tonique majeur ou mineur), <strong>Tonique (Do)</strong> et <strong>Réécouter</strong>. En bas, le bouton <strong>Boucle</strong> répète la note toutes les 3 secondes, et <strong>Écoute seule</strong> résout automatiquement. Basculez entre <strong>Syllabes</strong> et <strong>Chiffres</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) ou <strong>Suivant auto</strong> dans les <strong>Paramètres</strong> — et passez l’<strong>Examen de la catégorie</strong> (Majeur, Mineur, Moitiés, Majeur &amp; Mineur alternés ou Tonalité libre).</p>
       </div>
     `,
     es: `
@@ -118,7 +118,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. Cadencia de contexto:</strong> Una breve progresión afina tu oído sobre el centro tonal: <code>I – vi – IV – V</code> en mayor o <code>i – VI – iv – V</code> en menor.</li>
         <li><strong>2. Nota objetivo:</strong> Tras un instante, oyes un único grado aislado del rango activo.</li>
         <li><strong>3. Responder en el teclado:</strong> Solo las teclas activas muestran su referencia (mayor: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, menor: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> o <em>números</em> en opción), rodeadas de una tecla de margen; el resto queda atenuado.</li>
-        <li><strong>4. Errores silenciosos &amp; resolución natural:</strong> Una tecla equivocada parpadea en rojo sin sonido para preservar tu memoria tonal. La tecla correcta se ilumina en verde y toca su resolución hacia la tónica (<code>Do–Fa</code> hacia abajo, <code>Sol–Ti/Te</code> hacia arriba).</li>
+        <li><strong>4. Errores silenciosos &amp; resolución natural:</strong> Una tecla equivocada parpadea sin sonido para preservar tu memoria tonal. La tecla correcta se ilumina y toca su resolución hacia la tónica (<code>Do–Fa</code> hacia abajo, <code>Sol–Ti/Te</code> hacia arriba).</li>
       </ul>
 
       <h3>Mayor, Menor &amp; Tonalidad libre (progresión)</h3>
@@ -133,7 +133,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Ayudas, cantar, etiquetas &amp; examen</h4>
-        <p>Arriba, <strong>Cantar</strong> (con <em>pausa para tararear</em> opcional) te invita a cantar hasta el Do / 1, junto al ajuste de <strong>Tempo (BPM)</strong>. Encima del teclado están la <strong>insignia de tonalidad</strong> (toca el acorde de tónica mayor o menor), <strong>Tónica (Do)</strong> y <strong>Repetir</strong>. Abajo, el botón violeta <strong>Bucle</strong> repite la nota cada 3 segundos y <strong>Solo escucha</strong> resuelve automáticamente. Alterna entre <strong>Sílabas</strong> y <strong>Números</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) o <strong>Siguiente automático</strong> en los <strong>Ajustes</strong>, y realiza el <strong>Examen de categoría</strong> (Mayor, Menor, Mitades, Mayor y Menor alternados o Tonalidad libre).</p>
+        <p>Arriba, <strong>Cantar</strong> (con <em>pausa para tararear</em> opcional) te invita a cantar hasta el Do / 1, junto al ajuste de <strong>Tempo (BPM)</strong>. Encima del teclado están la <strong>insignia de tonalidad</strong> (toca el acorde de tónica mayor o menor), <strong>Tónica (Do)</strong> y <strong>Repetir</strong>. Abajo, el botón <strong>Bucle</strong> repite la nota cada 3 segundos y <strong>Solo escucha</strong> resuelve automáticamente. Alterna entre <strong>Sílabas</strong> y <strong>Números</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) o <strong>Siguiente automático</strong> en los <strong>Ajustes</strong>, y realiza el <strong>Examen de categoría</strong> (Mayor, Menor, Mitades, Mayor y Menor alternados o Tonalidad libre).</p>
       </div>
     `,
     it: `
@@ -142,7 +142,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. Cadenza di contesto:</strong> Una breve progressione sintonizza l’orecchio sul centro tonale: <code>I – vi – IV – V</code> in maggiore o <code>i – VI – iv – V</code> in minore.</li>
         <li><strong>2. Nota target:</strong> Dopo un istante, ascolti un singolo grado isolato dall’ambito attivo.</li>
         <li><strong>3. Rispondere sulla tastiera:</strong> Solo i tasti attivi mostrano il proprio riferimento (maggiore: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, minore: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> oppure <em>numeri</em> in opzione), circondati da un tasto di margine; il resto rimane attenuato.</li>
-        <li><strong>4. Errori silenziosi &amp; risoluzione naturale:</strong> Un tasto sbagliato lampeggia in rosso senza suono per preservare la tua memoria tonale. Il tasto corretto si illumina di verde e suona la sua risoluzione verso la tonica (<code>Do–Fa</code> verso il basso, <code>Sol–Ti/Te</code> verso l’alto).</li>
+        <li><strong>4. Errori silenziosi &amp; risoluzione naturale:</strong> Un tasto sbagliato lampeggia senza suono per preservare la tua memoria tonale. Il tasto corretto si illumina e suona la sua risoluzione verso la tonica (<code>Do–Fa</code> verso il basso, <code>Sol–Ti/Te</code> verso l’alto).</li>
       </ul>
 
       <h3>Maggiore, Minore &amp; Tonalità libera (progressione)</h3>
@@ -157,7 +157,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Aiuti, cantare, etichette &amp; esame</h4>
-        <p>In alto, <strong>Canta</strong> (con <em>pausa per canticchiare</em> opzionale) ti invita a cantare fino al Do / 1, accanto alla regolazione del <strong>Tempo (BPM)</strong>. Sopra la tastiera trovi il <strong>badge della tonalità</strong> (suona l’accordo di tonica maggiore o minore), <strong>Tonica (Do)</strong> e <strong>Ripeti</strong>. Sotto, il pulsante viola <strong>Loop</strong> ripete la nota ogni 3 secondi e <strong>Solo ascolto</strong> risolve automaticamente. Alterna tra <strong>Sillabe</strong> e <strong>Numeri</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) o <strong>Avanti automatico</strong> nelle <strong>Impostazioni</strong>, e affronta l’<strong>Esame di categoria</strong> (Maggiore, Minore, Metà, Maggiore e Minore alternati o Tonalità libera).</p>
+        <p>In alto, <strong>Canta</strong> (con <em>pausa per canticchiare</em> opzionale) ti invita a cantare fino al Do / 1, accanto alla regolazione del <strong>Tempo (BPM)</strong>. Sopra la tastiera trovi il <strong>badge della tonalità</strong> (suona l’accordo di tonica maggiore o minore), <strong>Tonica (Do)</strong> e <strong>Ripeti</strong>. Sotto, il pulsante <strong>Loop</strong> ripete la nota ogni 3 secondi e <strong>Solo ascolto</strong> risolve automaticamente. Alterna tra <strong>Sillabe</strong> e <strong>Numeri</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) o <strong>Avanti automatico</strong> nelle <strong>Impostazioni</strong>, e affronta l’<strong>Esame di categoria</strong> (Maggiore, Minore, Metà, Maggiore e Minore alternati o Tonalità libera).</p>
       </div>
     `,
     pl: `
@@ -166,7 +166,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. Kadencja kontekstowa:</strong> Krótki przebieg zakotwicza tonację — <code>I – vi – IV – V</code> w dur lub <code>i – VI – iv – V</code> w moll.</li>
         <li><strong>2. Szukany dźwięk:</strong> Po chwili ciszy wybrzmiewa jedna izolowana nuta z aktywnego zakresu.</li>
         <li><strong>3. Wybór na klawiaturze:</strong> Oznaczenia (dur: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, moll: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> lub opcjonalnie <em>cyfry stopni</em>) mają tylko aktywne klawisze w czytelnej ramce; pozostałe są wygaszone.</li>
-        <li><strong>4. Ciche błędy i naturalne rozwiązanie:</strong> Błędny klawisz podświetla się na czerwono bez dźwięku, by nie zaburzać pamięci tonacji. Trafienie świeci na zielono i gra rozwiązanie do toniki (<code>Do–Fa</code> w dół, <code>Sol–Ti/Te</code> w górę).</li>
+        <li><strong>4. Ciche błędy i naturalne rozwiązanie:</strong> Błędny klawisz zostaje oznaczony jako błąd bez dźwięku, by nie zaburzać pamięci tonacji. Trafiony klawisz się podświetla i gra rozwiązanie do toniki (<code>Do–Fa</code> w dół, <code>Sol–Ti/Te</code> w górę).</li>
       </ul>
 
       <h3>Dur, Moll i Własna tonacja (układ poziomów)</h3>
@@ -181,7 +181,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Pomoce, Śpiewanie, Etykiety i Egzamin</h4>
-        <p>U góry <strong>Śpiewaj</strong> (opcjonalnie z <em>Pauzą na nucenie</em>) zachęca do zaśpiewania powrotu do Do / 1, tuż obok regulacji <strong>Tempo (BPM)</strong>. Nad klawiaturą znajdziesz <strong>plakietkę tonacji</strong> (gra akord toniki dur lub moll), <strong>Tonika (Do)</strong> oraz <strong>Powtórz dźwięk</strong>. Fioletowa <strong>Pętla</strong> powtarza szukaną nutę co 3 sekundy, a <strong>Tylko słuchaj</strong> rozwiązuje automatycznie. Przełączaj <strong>Sylaby</strong> vs. <strong>Cyfry</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) i <strong>Autonastępne</strong> w <strong>Ustawieniach</strong> — a <strong>Egzamin kategorii</strong> sprawdza Dur, Moll, Połówki, Dur i Moll naprzemiennie oraz Własną tonację.</p>
+        <p>U góry <strong>Śpiewaj</strong> (opcjonalnie z <em>Pauzą na nucenie</em>) zachęca do zaśpiewania powrotu do Do / 1, tuż obok regulacji <strong>Tempo (BPM)</strong>. Nad klawiaturą znajdziesz <strong>plakietkę tonacji</strong> (gra akord toniki dur lub moll), <strong>Tonika (Do)</strong> oraz <strong>Powtórz dźwięk</strong>. <strong>Pętla</strong> powtarza szukaną nutę co 3 sekundy, a <strong>Tylko słuchaj</strong> rozwiązuje automatycznie. Przełączaj <strong>Sylaby</strong> vs. <strong>Cyfry</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) i <strong>Autonastępne</strong> w <strong>Ustawieniach</strong> — a <strong>Egzamin kategorii</strong> sprawdza Dur, Moll, Połówki, Dur i Moll naprzemiennie oraz Własną tonację.</p>
       </div>
     `,
     tr: `
@@ -190,7 +190,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. Bağlam kadansı:</strong> Kısa bir yürüyüş kulağını ton merkezine ayarlar: majörde <code>I – vi – IV – V</code> veya minörde <code>i – VI – iv – V</code>.</li>
         <li><strong>2. Hedef nota:</strong> Kısa bir an sonra aktif aralıktan tek bir derece yalıtılmış olarak çalar.</li>
         <li><strong>3. Klavyede yanıtlama:</strong> Yalnızca aktif tuşlar etiketini gösterir (majör: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, minör: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> veya isteğe bağlı <em>rakamlar</em>), kenarlarda birer pay tuşu bırakılır; geri kalanı soluk kalır.</li>
-        <li><strong>4. Sessiz hatalar &amp; doğal çözüm:</strong> Yanlış tuş tonal hafızanı bozmamak için sessizce kırmızı yanıp söner. Doğru tuş yeşil yanar ve toniğe doğal çözümünü çalar (<code>Do–Fa</code> aşağı, <code>Sol–Ti/Te</code> yukarı).</li>
+        <li><strong>4. Sessiz hatalar &amp; doğal çözüm:</strong> Yanlış tuş tonal hafızanı bozmamak için sessizce yanıp söner. Doğru tuş aydınlanır ve toniğe doğal çözümünü çalar (<code>Do–Fa</code> aşağı, <code>Sol–Ti/Te</code> yukarı).</li>
       </ul>
 
       <h3>Majör, Minör &amp; Serbest Ton (ilerleme)</h3>
@@ -205,7 +205,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Yardımcılar, söyleme, etiketler &amp; sınav</h4>
-        <p>Üstte <strong>Tempo (BPM)</strong> ayarının yanında <strong>Söyle</strong> (isteğe bağlı <em>mırıldanma arasıyla</em>) seni Do / 1'e kadar söylemeye davet eder. Klavyenin üstünde <strong>ton rozeti</strong> (majör veya minör tonik akorunu çalar), <strong>Tonik (Do)</strong> ve <strong>Tekrarla</strong> bulunur. Altta mor <strong>Döngü</strong> düğmesi notayı her 3 saniyede bir tekrarlar ve <strong>Yalnızca Dinle</strong> otomatik çözer. <strong>Ayarlar</strong>'dan <strong>Heceler</strong> ile <strong>Rakamlar</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) veya <strong>Otomatik İleri</strong> arasında geçiş yap ve <strong>Kategori Sınavı</strong>'na gir.</p>
+        <p>Üstte <strong>Tempo (BPM)</strong> ayarının yanında <strong>Söyle</strong> (isteğe bağlı <em>mırıldanma arasıyla</em>) seni Do / 1'e kadar söylemeye davet eder. Klavyenin üstünde <strong>ton rozeti</strong> (majör veya minör tonik akorunu çalar), <strong>Tonik (Do)</strong> ve <strong>Tekrarla</strong> bulunur. Altta <strong>Döngü</strong> düğmesi notayı her 3 saniyede bir tekrarlar ve <strong>Yalnızca Dinle</strong> otomatik çözer. <strong>Ayarlar</strong>'dan <strong>Heceler</strong> ile <strong>Rakamlar</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) veya <strong>Otomatik İleri</strong> arasında geçiş yap ve <strong>Kategori Sınavı</strong>'na gir.</p>
       </div>
     `,
     uk: `
@@ -214,7 +214,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. Контекстний каданс:</strong> Коротка послідовність надійно фіксує тональний центр — <code>I – vi – IV – V</code> у мажорі або <code>i – VI – iv – V</code> у мінорі.</li>
         <li><strong>2. Цільовий ступінь:</strong> Після паузи звучить одна ізольована нота з активного діапазону.</li>
         <li><strong>3. Натисни на клавіатурі:</strong> Підписані (мажор: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, мінор: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> або опціонально <em>цифри ступенів</em>) лише активні клавіші в зручній рамці; інші приглушено.</li>
-        <li><strong>4. Тихі помилки й природне розв’язання:</strong> Помилкове натискання підсвічується червоним без звуку, щоб не збивати ладову пам’ять. Правильна клавіша загоряється зеленим і програє розв’язання до тоніки (<code>Do–Fa</code> униз, <code>Sol–Ti/Te</code> угору).</li>
+        <li><strong>4. Тихі помилки й природне розв’язання:</strong> Помилкове натискання позначається як помилка без звуку, щоб не збивати ладову пам’ять. Правильна клавіша загоряється і програє розв’язання до тоніки (<code>Do–Fa</code> униз, <code>Sol–Ti/Te</code> угору).</li>
       </ul>
 
       <h3>Мажор, Мінор і Власна тональність (рівні)</h3>
@@ -229,7 +229,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Підказки, Спів, Позначення та Іспит</h4>
-        <p>Угорі <strong>Співай</strong> (із <em>Паузою для наспівування</em> за бажанням) пропонує проспівати ступінь до Do / 1, поруч регулюється <strong>Темп (BPM)</strong>. Над клавіатурою розташовані <strong>бейдж тональності</strong> (грає мажорний або мінорний тонічний тризвук), <strong>Тоніка (Do)</strong> і <strong>Ще раз ноту</strong>. Фіолетовий <strong>Повтор по колу</strong> повторює звук кожні 3 секунди, а <strong>Лише слухати</strong> розв’язує автоматично. Перемикай <strong>Склади</strong> vs. <strong>Цифри</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) та <strong>Авто-перехід</strong> у <strong>Налаштуваннях</strong> — а <strong>Іспит категорії</strong> перевіряє Мажор, Мінор, Половини, Мажор і Мінор по черзі та Власну тональність.</p>
+        <p>Угорі <strong>Співай</strong> (із <em>Паузою для наспівування</em> за бажанням) пропонує проспівати ступінь до Do / 1, поруч регулюється <strong>Темп (BPM)</strong>. Над клавіатурою розташовані <strong>бейдж тональності</strong> (грає мажорний або мінорний тонічний тризвук), <strong>Тоніка (Do)</strong> і <strong>Ще раз ноту</strong>. <strong>Повтор по колу</strong> повторює звук кожні 3 секунди, а <strong>Лише слухати</strong> розв’язує автоматично. Перемикай <strong>Склади</strong> vs. <strong>Цифри</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) та <strong>Авто-перехід</strong> у <strong>Налаштуваннях</strong> — а <strong>Іспит категорії</strong> перевіряє Мажор, Мінор, Половини, Мажор і Мінор по черзі та Власну тональність.</p>
       </div>
     `,
     ur: `
@@ -238,7 +238,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. سیاق کیڈینس:</strong> مختصر سلسلہ کان کو کلید میں سیٹ کرتا ہے — میجر میں <code>I – vi – IV – V</code> اور مائنر میں <code>i – VI – iv – V</code>۔</li>
         <li><strong>2. مطلوبہ درجہ:</strong> مختصر وقفے کے بعد فعال دائرے کا ایک سُر اکیلا بجتا ہے۔</li>
         <li><strong>3. کی بورڈ پر بجائیں:</strong> صرف فعال کنجیوں پر نام (میجر: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>، مائنر: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> یا <em>درجہ نمبرز</em>) لکھے ہوتے ہیں؛ غیر متعلقہ کنجیاں مدھم رہتی ہیں۔</li>
-        <li><strong>4. خاموش غلطی اور فطری حل:</strong> غلط کنجی صرف ہلکی سرخ ہوتی ہے تاکہ کان کی یادداشت خراب نہ ہو۔ صحیح کنجی سبز ہو کر ٹانک تک واپسی سناتی ہے (<code>Do–Fa</code> نیچے، <code>Sol–Ti/Te</code> اوپر)۔</li>
+        <li><strong>4. خاموش غلطی اور فطری حل:</strong> غلط کنجی بغیر آواز کے غلط نشان زد ہوتی ہے تاکہ کان کی یادداشت خراب نہ ہو۔ صحیح کنجی روشن ہو کر ٹانک تک واپسی سناتی ہے (<code>Do–Fa</code> نیچے، <code>Sol–Ti/Te</code> اوپر)۔</li>
       </ul>
 
       <h3>میجر، مائنر اور اپنی کلید (سطحوں کی ترتیب)</h3>
@@ -253,7 +253,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>مددگار بٹن، ساتھ گانا، لیبلز اور امتحان</h4>
-        <p>اوپر <strong>ساتھ گائیں</strong> (اختیاری <em>گنگنانے کا وقفہ</em>) سُر واپس Do / 1 تک گانے کی دعوت دیتا ہے اور برابر میں <strong>BPM</strong> بٹن ہے۔ کی بورڈ کے اوپر <strong>کلید بیج</strong> (میجر یا مائنر ٹانک کارڈ)، <strong>ٹانک (Do)</strong> اور <strong>سُر دوبارہ سنیں</strong> موجود ہیں۔ جامنی <strong>لوپ</strong> ہر 3 سیکنڈ بعد نوٹ دہراتا ہے اور <strong>صرف سنیں</strong> خود حل دکھاتا ہے۔ <strong>ترتیبات</strong> میں <strong>Do–Ti</strong> بمقابلہ <strong>1–7 / b3, b6, b7</strong> اور خودکار اگلا بدلیں — اور <strong>زمرہ امتحان</strong> میں میجر، مائنر، حصے، میجر و مائنر باری باری یا اپنی کلید آزمائیں۔</p>
+        <p>اوپر <strong>ساتھ گائیں</strong> (اختیاری <em>گنگنانے کا وقفہ</em>) سُر واپس Do / 1 تک گانے کی دعوت دیتا ہے اور برابر میں <strong>BPM</strong> بٹن ہے۔ کی بورڈ کے اوپر <strong>کلید بیج</strong> (میجر یا مائنر ٹانک کارڈ)، <strong>ٹانک (Do)</strong> اور <strong>سُر دوبارہ سنیں</strong> موجود ہیں۔ <strong>لوپ</strong> ہر 3 سیکنڈ بعد نوٹ دہراتا ہے اور <strong>صرف سنیں</strong> خود حل دکھاتا ہے۔ <strong>ترتیبات</strong> میں <strong>Do–Ti</strong> بمقابلہ <strong>1–7 / b3, b6, b7</strong> اور خودکار اگلا بدلیں — اور <strong>زمرہ امتحان</strong> میں میجر، مائنر، حصے، میجر و مائنر باری باری یا اپنی کلید آزمائیں۔</p>
       </div>
     `,
     ar: `
@@ -262,7 +262,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. القفلة السياقية:</strong> يضبط تتابع مرجعي قصير أذنك بصفاء داخل السلم — <code>I – vi – IV – V</code> في الكبير أو <code>i – VI – iv – V</code> في الصغير.</li>
         <li><strong>2. الدرجة المستهدفة:</strong> بعد وقفة وجيزة، تسمع درجة واحدة منفردة من نطاق السلم النشط.</li>
         <li><strong>3. اعزفها على لوحة المفاتيح:</strong> تحمل المفاتيح النشطة وحدها التسميات (الكبير: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>، الصغير: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em>، أو <em>أرقام الدرجات</em> اختيارياً)، محاطة بمفتاح حدودي واحد على كل جانب؛ وتبقى المفاتيح غير النشطة خافتة.</li>
-        <li><strong>4. أخطاء صامتة وحلّ طبيعي:</strong> تومض المفاتيح الخاطئة بالأحمر الهادئ بصمت حتى تبقى ذاكرتك النغمية صافية. وعند إصابة المفتاح الصحيح، يضيء بالأخضر ويعزف حلّه الوظيفي عائداً إلى القرار (<code>Do–Fa</code> هبوطاً، و<code>Sol–Ti/Te</code> صعوداً).</li>
+        <li><strong>4. أخطاء صامتة وحلّ طبيعي:</strong> تُميَّز المفاتيح الخاطئة بصمت حتى تبقى ذاكرتك النغمية صافية. وعند إصابة المفتاح الصحيح، يضيء ويعزف حلّه الوظيفي عائداً إلى القرار (<code>Do–Fa</code> هبوطاً، و<code>Sol–Ti/Te</code> صعوداً).</li>
       </ul>
 
       <h3>الكبير والصغير والسلم المخصص (تدرّج المستويات)</h3>
@@ -277,7 +277,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>المساعدات، الغناء مع التمرين، التسميات والاختبار</h4>
-        <p>في الأعلى تدعوك شريحة <strong>غنِّ مع التمرين</strong> (مع وقفة دندنة اختيارية) للغناء عودةً إلى Do / 1، وبجانبها مباشرةً <strong>BPM</strong>. وفوق لوحة المفاتيح تجد <strong>شارة السلم</strong> (انقرها لسماع التآلف الثلاثي الكبير أو الصغير للقرار) و<strong>القرار (Do)</strong> و<strong>إعادة النغمة</strong>. وفي الأسفل يكرر زر <strong>التكرار (Loop)</strong> البنفسجي النغمة المستهدفة كل 3 ثوانٍ، ويكشف <strong>الاستماع فقط</strong> الحلّ ويحلّه تلقائياً. بدّل بين <strong>المقاطع</strong> و<strong>الأرقام</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) أو <strong>التالي تلقائياً</strong> في أي وقت من <strong>إعدادات التطبيق</strong> — وخُض <strong>اختبار الفئة</strong> في الكبير والصغير والأنصاف والمختلط أو سلمك المخصص.</p>
+        <p>في الأعلى تدعوك شريحة <strong>غنِّ مع التمرين</strong> (مع وقفة دندنة اختيارية) للغناء عودةً إلى Do / 1، وبجانبها مباشرةً <strong>BPM</strong>. وفوق لوحة المفاتيح تجد <strong>شارة السلم</strong> (انقرها لسماع التآلف الثلاثي الكبير أو الصغير للقرار) و<strong>القرار (Do)</strong> و<strong>إعادة النغمة</strong>. وفي الأسفل يكرر زر <strong>التكرار (Loop)</strong> النغمة المستهدفة كل 3 ثوانٍ، ويكشف <strong>الاستماع فقط</strong> الحلّ ويحلّه تلقائياً. بدّل بين <strong>المقاطع</strong> و<strong>الأرقام</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) أو <strong>التالي تلقائياً</strong> في أي وقت من <strong>إعدادات التطبيق</strong> — وخُض <strong>اختبار الفئة</strong> في الكبير والصغير والأنصاف والمختلط أو سلمك المخصص.</p>
       </div>
     `
   })

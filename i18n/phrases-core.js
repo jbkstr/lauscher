@@ -7091,15 +7091,15 @@ registerColocatedPhrases({
     tr: "İki anahtarlı piyano portesi: Notalar üst ve alt porte arasında geçiş yapar – tıpkı iki elle piyano çalarken olduğu gibi.",
     ar: "مدرج البيانو بكلا المفتاحين معًا: تقفز النغمات بين المدرج العلوي والسفلي – تمامًا كالعزف على البيانو بكلتا اليدين."
   },
-  "Mehrere Noten übereinander: Tippe alle Akkordtöne auf der Klaviatur an – die Reihenfolge ist egal. Gefundene Töne färben sich grün.": {
-    fr: "Plusieurs notes superposées : touchez toutes les notes de l’accord sur le clavier – dans n’importe quel ordre. Les notes trouvées deviennent vertes.",
-    es: "Varias notas superpuestas: toca todas las notas del acorde en el teclado, en cualquier orden. Las notas encontradas se vuelven verdes.",
-    it: "Più note sovrapposte: tocca sulla tastiera tutte le note dell’accordo, in qualsiasi ordine. Le note trovate diventano verdi.",
-    pl: "Kilka nut jedna nad drugą: dotknij wszystkich dźwięków akordu na klawiaturze – w dowolnej kolejności. Znalezione dźwięki zmieniają kolor na zielony.",
-    uk: "Кілька нот одна над одною: натисни всі звуки акорду на клавіатурі – у будь-якому порядку. Знайдені звуки стають зеленими.",
-    ur: "کئی نوٹس ایک دوسرے کے اوپر: کی بورڈ پر کارڈ کے تمام نوٹس دبائیں – ترتیب ضروری نہیں۔ ملنے والے نوٹس سبز ہو جاتے ہیں۔",
-    tr: "Üst üste birden fazla nota: Tüm akor seslerine klavyede dokun – sıra fark etmez. Bulunan sesler yeşil olur.",
-    ar: "عدة نغمات متراكبة: اضغط على جميع نغمات التآلف على لوحة المفاتيح – الترتيب لا يهم. تتلوّن النغمات المكتشفة بالأخضر."
+  "Mehrere Noten übereinander: Tippe alle Akkordtöne auf der Klaviatur an – die Reihenfolge ist egal. Gefundene Töne werden markiert.": {
+    fr: "Plusieurs notes superposées : touchez toutes les notes de l’accord sur le clavier – dans n’importe quel ordre. Les notes trouvées sont marquées.",
+    es: "Varias notas superpuestas: toca todas las notas del acorde en el teclado, en cualquier orden. Las notas encontradas quedan marcadas.",
+    it: "Più note sovrapposte: tocca sulla tastiera tutte le note dell’accordo, in qualsiasi ordine. Le note trovate vengono evidenziate.",
+    pl: "Kilka nut jedna nad drugą: dotknij wszystkich dźwięków akordu na klawiaturze – w dowolnej kolejności. Znalezione dźwięki zostają zaznaczone.",
+    uk: "Кілька нот одна над одною: натисни всі звуки акорду на клавіатурі – у будь-якому порядку. Знайдені звуки позначаються.",
+    ur: "کئی نوٹس ایک دوسرے کے اوپر: کی بورڈ پر کارڈ کے تمام نوٹس دبائیں – ترتیب ضروری نہیں۔ ملنے والے نوٹس نشان زد ہو جاتے ہیں۔",
+    tr: "Üst üste birden fazla nota: Tüm akor seslerine klavyede dokun – sıra fark etmez. Bulunan sesler işaretlenir.",
+    ar: "عدة نغمات متراكبة: اضغط على جميع نغمات التآلف على لوحة المفاتيح – الترتيب لا يهم. تُميَّز النغمات المكتشفة."
   },
   "Mehrere Noten übereinander: Lies Grundton und Akkordaufbau im Notensystem und wähle das passende Akkordsymbol (z. B. E, Em, E7, Esus4).": {
     fr: "Plusieurs notes superposées : lisez la fondamentale et la structure de l’accord sur la portée et choisissez le symbole correspondant (p. ex. E, Em, E7, Esus4).",
@@ -13815,5 +13815,15 @@ registerColocatedPhrases({
     ur: "مشقوں کا دل نہیں؟ روزانہ راؤنڈ میں «آج صرف سننا» بھی موجود ہے۔",
     tr: "Canın alıştırma istemiyor mu? Günlük turda “Bugün sadece dinle” de var.",
     ar: "لا رغبة لك في التمارين؟ في جولة اليوم أيضًا «اليوم استماع فقط»."
+  },
+  "Aktiv: {name}": {
+    fr: "Actif : {name}",
+    es: "Activo: {name}",
+    it: "Attivo: {name}",
+    pl: "Aktywny: {name}",
+    uk: "Активна: {name}",
+    ur: "فعال: {name}",
+    tr: "Aktif: {name}",
+    ar: "نشطة: {name}"
   }
 });

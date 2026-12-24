@@ -9270,67 +9270,195 @@ registerColocatedStatic({
   },
   "settings.colorVisionTitle": {
     de: "Themes für Farbsehschwächen",
-    en: "Color vision themes"
+    en: "Color vision themes",
+    fr: "Thèmes pour daltoniens",
+    es: "Temas para daltonismo",
+    it: "Temi per il daltonismo",
+    pl: "Motywy dla daltonistów",
+    uk: "Теми для порушень кольоросприйняття",
+    ur: "رنگ بینی کی کمزوری کے لیے تھیمز",
+    tr: "Renk körlüğü temaları",
+    ar: "سمات لعمى الألوان"
   },
   "settings.colorVisionShortSub": {
     de: "Für Rot, Grün, Blau oder ganz ohne Farben",
-    en: "For red, green, blue or no color at all"
+    en: "For red, green, blue or no color at all",
+    fr: "Pour le rouge, le vert, le bleu ou sans aucune couleur",
+    es: "Para rojo, verde, azul o sin ningún color",
+    it: "Per rosso, verde, blu o senza alcun colore",
+    pl: "Dla czerwieni, zieleni, błękitu lub całkiem bez kolorów",
+    uk: "Для червоного, зеленого, синього або зовсім без кольорів",
+    ur: "سرخ، سبز، نیلے یا بالکل بغیر رنگ کے",
+    tr: "Kırmızı, yeşil, mavi ya da tamamen renksiz",
+    ar: "للأحمر أو الأخضر أو الأزرق أو من دون ألوان تمامًا"
   },
   "settings.colorVisionIntro": {
     de: "Jedes Theme trennt Richtig und Falsch über Farbe und Helligkeit. Fehler bekommen zusätzlich einen gestrichelten Rand.",
-    en: "Each theme separates right and wrong by both color and brightness. Mistakes also get a dashed outline."
+    en: "Each theme separates right and wrong by both color and brightness. Mistakes also get a dashed outline.",
+    fr: "Chaque thème distingue juste et faux par la couleur et la luminosité. Les erreurs ont en plus un contour en tirets.",
+    es: "Cada tema distingue lo correcto de lo incorrecto por color y brillo. Los errores llevan además un borde discontinuo.",
+    it: "Ogni tema distingue giusto e sbagliato per colore e luminosità. Gli errori hanno anche un bordo tratteggiato.",
+    pl: "Każdy motyw odróżnia dobre i złe odpowiedzi kolorem i jasnością. Błędy mają dodatkowo przerywaną ramkę.",
+    uk: "Кожна тема розрізняє правильне й неправильне кольором і яскравістю. Помилки додатково мають пунктирну рамку.",
+    ur: "ہر تھیم درست اور غلط کو رنگ اور چمک دونوں سے الگ کرتی ہے۔ غلطیوں کے گرد کٹی ہوئی لکیر بھی ہوتی ہے۔",
+    tr: "Her tema doğru ile yanlışı hem renk hem parlaklıkla ayırır. Hataların ayrıca kesik çizgili bir çerçevesi olur.",
+    ar: "تميّز كل سمة بين الصحيح والخطأ باللون والسطوع معًا. وتحصل الأخطاء أيضًا على إطار متقطع."
   },
   "settings.themeProtan": {
     de: "Rotsehschwäche",
-    en: "Red-weak"
+    en: "Red-weak",
+    fr: "Vision faible du rouge",
+    es: "Debilidad al rojo",
+    it: "Debolezza al rosso",
+    pl: "Słabe widzenie czerwieni",
+    uk: "Слабке сприйняття червоного",
+    ur: "سرخ رنگ کی کمزوری",
+    tr: "Kırmızı zayıflığı",
+    ar: "ضعف رؤية الأحمر"
   },
   "settings.themeProtanDesc": {
     de: "Rot wirkt dunkel und fast wie Grün (Protanomalie, Protanopie)",
-    en: "Red looks dark and close to green (protanomaly, protanopia)"
+    en: "Red looks dark and close to green (protanomaly, protanopia)",
+    fr: "Le rouge paraît sombre et proche du vert (protanomalie, protanopie)",
+    es: "El rojo se ve oscuro y casi como el verde (protanomalía, protanopía)",
+    it: "Il rosso appare scuro e quasi verde (protanomalia, protanopia)",
+    pl: "Czerwień wydaje się ciemna i podobna do zieleni (protanomalia, protanopia)",
+    uk: "Червоний здається темним і схожим на зелений (протаномалія, протанопія)",
+    ur: "سرخ گہرا اور تقریباً سبز جیسا لگتا ہے (پروٹانومالی، پروٹانوپیا)",
+    tr: "Kırmızı koyu ve neredeyse yeşil gibi görünür (protanomali, protanopi)",
+    ar: "يبدو الأحمر داكنًا وقريبًا من الأخضر (بروتانومالي، بروتانوبيا)"
   },
   "settings.themeDeutan": {
     de: "Grünsehschwäche",
-    en: "Green-weak"
+    en: "Green-weak",
+    fr: "Vision faible du vert",
+    es: "Debilidad al verde",
+    it: "Debolezza al verde",
+    pl: "Słabe widzenie zieleni",
+    uk: "Слабке сприйняття зеленого",
+    ur: "سبز رنگ کی کمزوری",
+    tr: "Yeşil zayıflığı",
+    ar: "ضعف رؤية الأخضر"
   },
   "settings.themeDeutanDesc": {
     de: "Grün und Rot verschwimmen, die häufigste Form (Deuteranomalie, Deuteranopie)",
-    en: "Green and red blend together, the most common type (deuteranomaly, deuteranopia)"
+    en: "Green and red blend together, the most common type (deuteranomaly, deuteranopia)",
+    fr: "Le vert et le rouge se confondent, la forme la plus fréquente (deutéranomalie, deutéranopie)",
+    es: "El verde y el rojo se confunden, la forma más frecuente (deuteranomalía, deuteranopía)",
+    it: "Verde e rosso si confondono, la forma più comune (deuteranomalia, deuteranopia)",
+    pl: "Zieleń i czerwień zlewają się, najczęstsza postać (deuteranomalia, deuteranopia)",
+    uk: "Зелений і червоний зливаються, найпоширеніша форма (дейтераномалія, дейтеранопія)",
+    ur: "سبز اور سرخ آپس میں مل جاتے ہیں، سب سے عام قسم (ڈیوٹرانومالی، ڈیوٹرانوپیا)",
+    tr: "Yeşil ile kırmızı birbirine karışır, en yaygın tür (döteranomali, döteranopi)",
+    ar: "يختلط الأخضر بالأحمر، وهو النوع الأكثر شيوعًا (ديوترانومالي، ديوترانوبيا)"
   },
   "settings.themeTritan": {
     de: "Blausehschwäche",
-    en: "Blue-weak"
+    en: "Blue-weak",
+    fr: "Vision faible du bleu",
+    es: "Debilidad al azul",
+    it: "Debolezza al blu",
+    pl: "Słabe widzenie błękitu",
+    uk: "Слабке сприйняття синього",
+    ur: "نیلے رنگ کی کمزوری",
+    tr: "Mavi zayıflığı",
+    ar: "ضعف رؤية الأزرق"
   },
   "settings.themeTritanDesc": {
     de: "Blau wirkt wie Grün, Gelb wie Rosa, oft erst im Alter (Tritanomalie, Tritanopie)",
-    en: "Blue looks like green and yellow like pink, often only later in life (tritanomaly, tritanopia)"
+    en: "Blue looks like green and yellow like pink, often only later in life (tritanomaly, tritanopia)",
+    fr: "Le bleu ressemble au vert et le jaune au rose, souvent seulement avec l’âge (tritanomalie, tritanopie)",
+    es: "El azul parece verde y el amarillo, rosa, a menudo solo con la edad (tritanomalía, tritanopía)",
+    it: "Il blu sembra verde e il giallo rosa, spesso solo con l’età (tritanomalia, tritanopia)",
+    pl: "Błękit przypomina zieleń, a żółć róż, często dopiero z wiekiem (tritanomalia, tritanopia)",
+    uk: "Синій схожий на зелений, а жовтий на рожевий, часто лише з віком (тританомалія, тританопія)",
+    ur: "نیلا سبز جیسا اور پیلا گلابی جیسا لگتا ہے، اکثر بڑی عمر میں (ٹرائٹانومالی، ٹرائٹانوپیا)",
+    tr: "Mavi yeşile, sarı pembeye benzer, çoğu zaman ileri yaşta ortaya çıkar (tritanomali, tritanopi)",
+    ar: "يشبه الأزرق الأخضر والأصفر الوردي، وغالبًا مع التقدم في العمر فقط (تريتانومالي، تريتانوبيا)"
   },
   "settings.themeAchromat": {
     de: "Ohne Farben",
-    en: "No color"
+    en: "No color",
+    fr: "Sans couleurs",
+    es: "Sin colores",
+    it: "Senza colori",
+    pl: "Bez kolorów",
+    uk: "Без кольорів",
+    ur: "بغیر رنگ",
+    tr: "Renksiz",
+    ar: "بلا ألوان"
   },
   "settings.themeAchromatDesc": {
     de: "Nur Graustufen und wenig Blendung (Achromatopsie)",
-    en: "Shades of gray with little glare (achromatopsia)"
+    en: "Shades of gray with little glare (achromatopsia)",
+    fr: "Uniquement des gris, peu d’éblouissement (achromatopsie)",
+    es: "Solo tonos grises y poco deslumbramiento (acromatopsia)",
+    it: "Solo toni di grigio e poco abbagliamento (acromatopsia)",
+    pl: "Tylko odcienie szarości i mało oślepiania (achromatopsja)",
+    uk: "Лише відтінки сірого й мінімум сліпучого світла (ахроматопсія)",
+    ur: "صرف سرمئی رنگ اور کم چکاچوند (ایکرومیٹوپسیا)",
+    tr: "Yalnızca gri tonlar ve az kamaşma (akromatopsi)",
+    ar: "درجات الرمادي فقط مع وهج أقل (عمى الألوان الكلي)"
   },
   "settings.colorVisionSampleTitle": {
     de: "So sieht es gerade aus",
-    en: "How it looks right now"
+    en: "How it looks right now",
+    fr: "Aperçu actuel",
+    es: "Así se ve ahora",
+    it: "Ecco come appare ora",
+    pl: "Tak to teraz wygląda",
+    uk: "Так це виглядає зараз",
+    ur: "ابھی ایسا نظر آتا ہے",
+    tr: "Şu anki görünüm",
+    ar: "هكذا يبدو الآن"
   },
   "settings.colorVisionSampleRight": {
     de: "Richtig",
-    en: "Right"
+    en: "Right",
+    fr: "Juste",
+    es: "Correcto",
+    it: "Giusto",
+    pl: "Dobrze",
+    uk: "Правильно",
+    ur: "درست",
+    tr: "Doğru",
+    ar: "صحيح"
   },
   "settings.colorVisionSampleWrong": {
     de: "Falsch",
-    en: "Wrong"
+    en: "Wrong",
+    fr: "Faux",
+    es: "Incorrecto",
+    it: "Sbagliato",
+    pl: "Źle",
+    uk: "Неправильно",
+    ur: "غلط",
+    tr: "Yanlış",
+    ar: "خطأ"
   },
   "settings.colorVisionSampleHint": {
     de: "Unsicher, welches passt? Tippe alle an und nimm das Theme, bei dem du die beiden Felder am leichtesten unterscheidest.",
-    en: "Not sure which one fits? Tap each of them and keep the theme that makes the two tiles easiest to tell apart."
+    en: "Not sure which one fits? Tap each of them and keep the theme that makes the two tiles easiest to tell apart.",
+    fr: "Tu ne sais pas lequel choisir ? Essaie-les tous et garde celui où tu distingues le mieux les deux cases.",
+    es: "¿No sabes cuál elegir? Tócalos todos y quédate con el tema en el que mejor distingas las dos casillas.",
+    it: "Non sai quale scegliere? Toccali tutti e tieni il tema in cui distingui meglio le due caselle.",
+    pl: "Nie wiesz, który pasuje? Wypróbuj wszystkie i zostaw ten, w którym najłatwiej odróżniasz oba pola.",
+    uk: "Не знаєш, яка підійде? Спробуй усі й залиш ту, де найлегше розрізнити обидва поля.",
+    ur: "معلوم نہیں کون سی مناسب ہے؟ سب پر ٹیپ کریں اور وہ تھیم رکھیں جس میں دونوں خانے سب سے آسانی سے الگ نظر آئیں۔",
+    tr: "Hangisinin uygun olduğundan emin değil misin? Hepsine dokun ve iki kutuyu en kolay ayırt ettiğin temayı seç.",
+    ar: "لست متأكدًا أيها يناسبك؟ جرّبها كلها واختر السمة التي تميّز فيها بين الخانتين بأكبر سهولة."
   },
   "settings.colorVisionBackHint": {
     de: "Hell und Dunkel gelten wie gewohnt. Ein anderes Farbschema wählst du in der Übersicht.",
-    en: "Light and dark work as usual. To pick a different color scheme, go back to the overview."
+    en: "Light and dark work as usual. To pick a different color scheme, go back to the overview.",
+    fr: "Les modes clair et sombre fonctionnent comme d’habitude. Pour choisir un autre thème, reviens à la vue d’ensemble.",
+    es: "Los modos claro y oscuro funcionan como siempre. Para elegir otro tema, vuelve a la vista general.",
+    it: "Chiaro e scuro funzionano come sempre. Per scegliere un altro tema, torna alla panoramica.",
+    pl: "Tryb jasny i ciemny działają jak zwykle. Inny motyw wybierzesz w przeglądzie.",
+    uk: "Світлий і темний режими працюють як завжди. Іншу тему можна вибрати в огляді.",
+    ur: "ہلکا اور گہرا موڈ معمول کے مطابق کام کرتے ہیں۔ کوئی اور تھیم چننے کے لیے پچھلے صفحے پر واپس جائیں۔",
+    tr: "Açık ve koyu mod her zamanki gibi çalışır. Başka bir temayı genel bakışta seçebilirsin.",
+    ar: "يعمل الوضعان الفاتح والداكن كالمعتاد. لاختيار سمة أخرى، ارجع إلى الصفحة السابقة."
   },
   "settings.customThemesCap": {
     de: "Eigene Themes",
