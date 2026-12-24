@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Native CoreMIDI support for iOS, iPadOS and Apple Silicon Macs ("Designed for iPad"): connect USB MIDI, Bluetooth LE MIDI and virtual MIDI keyboards directly inside the Apple app, including Local Control Off/On (`CC 122`) and Apple's native Bluetooth MIDI pairing sheet (`CoreAudioKit`).
+
 ## 0.62.0-beta (Build 81) – 2026-12-24
 
 **Added**

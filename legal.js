@@ -294,7 +294,7 @@ const LAUSCHER_LEGAL_DOCS = {
     <tr><td>Internet</td><td>Standard-Berechtigung des verwendeten App-Rahmens (Capacitor); Lauscher nutzt sie nicht, um Daten zu senden oder Inhalte nachzuladen</td><td>wird nicht abgefragt</td></tr>
   </tbody>
 </table></div>
-<p>Die iOS-App fragt bei Bedarf nach der Mikrofonfreigabe, wenn du den Tuner oder eine Singübung startest. Wenn du die Übe-Erinnerung einschaltest, fragt sie nach der Erlaubnis für Benachrichtigungen. Bluetooth und Standort nutzt sie nicht.</p>
+<p>Die iOS-App (auch auf iPad und Apple-Silicon-Macs) fragt bei Bedarf nach der Mikrofonfreigabe, wenn du den Tuner oder eine Singübung startest, nach der Erlaubnis für Benachrichtigungen, wenn du die Übe-Erinnerung einschaltest, sowie nach der Bluetooth-Freigabe, wenn du in den MIDI-Einstellungen nach einem kabellosen Bluetooth-MIDI-Instrument suchst (gespielte Töne werden nicht aufgezeichnet oder übertragen; USB-MIDI funktioniert ohne zusätzliche Abfrage). Den Standort nutzt sie nicht.</p>
 <p>Beim Üben senden die installierten Apps weder Ton noch Lernprofil an mich.</p>
 
 <h3>8. Wie Lauscher Aufgaben auswählt</h3>
@@ -459,7 +459,7 @@ const LAUSCHER_LEGAL_DOCS = {
     <tr><td>Internet</td><td>Default permission of the app framework used (Capacitor); Lauscher does not use it to send data or load content</td><td>not requested</td></tr>
   </tbody>
 </table></div>
-<p>The iOS app requests microphone access if needed when you start the tuner or a singing exercise. It asks for permission to send notifications when you turn on practice reminders. It does not use Bluetooth or location.</p>
+<p>The iOS app (including on iPad and Apple Silicon Macs) requests microphone access if needed when you start the tuner or a singing exercise, permission for notifications when you turn on practice reminders, and Bluetooth access only when you search for a wireless Bluetooth MIDI instrument in MIDI settings (played notes are never recorded or transmitted; USB MIDI works without an extra prompt). It does not use location.</p>
 <p>When you practice, the installed apps send me neither audio nor your learning profile.</p>
 
 <h3>8. How Lauscher selects tasks</h3>

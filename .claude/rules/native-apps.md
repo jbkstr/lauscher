@@ -3,7 +3,9 @@ paths:
   - "scripts/sync-android.sh"
   - "scripts/sync-ios.sh"
   - "scripts/android/**"
+  - "scripts/ios/**"
   - "Start-Android-Studio.command"
+  - "Start-Xcode.command"
   - "js/midi.js"
   - "js/midi-play.js"
   - "js/reminders.js"
@@ -16,7 +18,7 @@ Nach Web- oder Native-Änderungen Android und iOS gebündelt am Paketende synchr
 ## Projekte & Sync
 
 - Die nativen Apps sind **separate Capacitor-Projekte außerhalb des Repos** (`~/Documents/lauscher-android`, `~/Documents/lauscher-ios`, App-ID `de.jbkstr.lauscher`). Befüllt werden sie per [scripts/sync-android.sh](../../scripts/sync-android.sh) (bzw. Doppelklick auf `Start-Android-Studio.command`) und [scripts/sync-ios.sh](../../scripts/sync-ios.sh): Syntax-Check, Bundle-Build, Kopie der Web-Dateien nach `www/`, `npx cap sync android` / `ios`, IDE öffnen (mit `--no-open` nicht).
-- iOS: Capacitor 8 mit Swift Package Manager, `ios.contentInset: "never"`, `ios.scrollEnabled: false`, `Info.plist` inkl. `UIViewControllerBasedStatusBarAppearance = YES` & Mikrofon-Hinweis.
+- iOS: Capacitor 8 mit Swift Package Manager, `ios.contentInset: "never"`, `ios.scrollEnabled: false`, `Info.plist` inkl. `UIViewControllerBasedStatusBarAppearance = YES`, Mikrofon- & Bluetooth-MIDI-Hinweis (`NSBluetoothAlwaysUsageDescription`). Läuft auch direkt auf Apple-Silicon-Macs („Designed for iPad“).
 - **iOS-Audio & Stummschalter:** Mindestziel ist iOS 15 (Capacitor 8), `navigator.audioSession` gibt es im WKWebView aber erst ab iOS 17 – ohne sie folgt Web Audio dem Stummschalter. `sync-ios.sh` setzt deshalb in `AppDelegate.swift` beim Start `AVAudioSession.setCategory(.playback)` (Marker `LAUSCHER_AUDIO_SESSION v1` … `_END`; bei Änderungen an der Vorlage hochzählen, der alte Block wird ersetzt). Ab iOS 17 setzt audio.js die Kategorie zusätzlich per `setWebAudioSessionType` (`play-and-record` fürs Mikrofon).
 - **Aufruf-Schutz:** Beide Sync-Skripte brechen bei unbekannten `--…`-Optionen und mehr als einem Zielordner mit Exit 2 ab (ein Tippfehler wie `--no-opne` würde sonst zum Zielordner).
 - **Dynamische Dateiliste:** Beide Skripte lesen alle lokalen `<script src>`- und `<link rel="stylesheet">`-Dateien (inkl. `js/*.js` und `samples/*-bundle.js`) aus index.html und kopieren zusätzlich `css/fonts/LauscherSans/`, `css/fonts/LauscherDisplay/`, `css/icons/app-icon.jpg` und `icons/*.png`. Nur völlig neue Asset-Ordner (z. B. Bilder außerhalb von `icons/`) müssen in den Skripten ergänzt werden.
@@ -34,9 +36,9 @@ Nach Web- oder Native-Änderungen Android und iOS gebündelt am Paketende synchr
 
 ## MIDI (USB & Bluetooth LE)
 
-- [js/midi.js](../../js/midi.js): Eingabe über das native Android-Plugin [scripts/android/MidiInputPlugin.java](../../scripts/android/MidiInputPlugin.java) (`android.media.midi.MidiManager` + BLE-MIDI-Suche/Verbindung) oder im Browser über die Web MIDI API. Local Control Off (`CC 122 = 0`, Wiederherstellung `127` im Hintergrund/Ende), App-Klang standardmäßig an, exakte Oktave beim Notenlesen (`lauschebaer_midi_prefs_v1`, gerätespezifisch). Routing für Freies Spiel, Notenlesen (Einzelnoten & Akkorde), Solfège, Melodie, Rhythmus-Tap und Spielübungen. Texte in [i18n/phrases-midi.js](../../i18n/phrases-midi.js).
-- Der MIDI-Parser (Java & js/midi.js) überspringt Echtzeit-Bytes `0xF8–0xFF` auch zwischen Datenbytes; beide Parser gleich halten (Logik-Test nur für die JS-Seite).
-- Berechtigungen (Sync-Skript): `BLUETOOTH_SCAN` mit `neverForLocation`, `BLUETOOTH_CONNECT`, Legacy `BLUETOOTH`/`BLUETOOTH_ADMIN`/`ACCESS_FINE_LOCATION` (maxSdkVersion=30) sowie `<uses-feature android:name="android.software.midi" android:required="false" />`.
+- [js/midi.js](../../js/midi.js): Eingabe über das native Android-Plugin [scripts/android/MidiInputPlugin.java](../../scripts/android/MidiInputPlugin.java) (`android.media.midi.MidiManager` + BLE-MIDI-Suche/Verbindung), das native iOS-/iPadOS-/macOS-Plugin [scripts/ios/MidiInputPlugin.swift](../../scripts/ios/MidiInputPlugin.swift) (CoreMIDI UMP-APIs `MIDIInputPortCreateWithProtocol` / `MIDISendEventList` + `CoreAudioKit.CABTMIDICentralViewController` als Bluetooth-MIDI-Systemdialog, über `LauscherBridgeViewController` in `SceneDelegate.swift` registriert) oder im Browser über die Web MIDI API. Local Control Off (`CC 122 = 0`, Wiederherstellung `127` im Hintergrund/Ende), App-Klang standardmäßig an, exakte Oktave beim Notenlesen (`lauschebaer_midi_prefs_v1`, gerätespezifisch). Routing für Freies Spiel, Notenlesen (Einzelnoten & Akkorde), Solfège, Melodie, Rhythmus-Tap und Spielübungen. Texte in [i18n/phrases-midi.js](../../i18n/phrases-midi.js).
+- Der MIDI-Parser (Java, Swift `LauscherMidiCodec` & js/midi.js) überspringt Echtzeit-Bytes `0xF8–0xFF` auch zwischen Datenbytes; alle Parser gleich halten.
+- Berechtigungen (Sync-Skripte): Android `BLUETOOTH_SCAN` mit `neverForLocation`, `BLUETOOTH_CONNECT`, Legacy `BLUETOOTH`/`BLUETOOTH_ADMIN`/`ACCESS_FINE_LOCATION` (maxSdkVersion=30) sowie `<uses-feature android:name="android.software.midi" android:required="false" />`; iOS/macOS `NSBluetoothAlwaysUsageDescription` (Bluetooth-Prompt erscheint erst beim Öffnen des Bluetooth-MIDI-Dialogs; USB-MIDI funktioniert ohne Abfrage).
 - [js/midi-play.js](../../js/midi-play.js): Spielübungen „Intervalle spielen“ (`midi-interval`), „Akkorde greifen“ (`midi-chord`, inkl. Umkehrungs-Basston-Check), „Tonleitern & Modi spielen“ (`midi-scale`) mit `#midiPlayPadWrap`; ohne Gerät Bildschirm-Klaviatur im Antwortbereich (`#solfegeKeyboardWrap.is-midi-fallback`, `renderMidiPlayFallbackKeyboard`).
 
 ## Lokale Übe-Erinnerungen ([js/reminders.js](../../js/reminders.js))

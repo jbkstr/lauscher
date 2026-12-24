@@ -51,7 +51,7 @@ CONTEXT_TOOL_RE = re.compile(
     r"^scripts/((context|build-map|stylesheets|test-scope)\.py|tests/(test_context\.py|lib/.+|[^/]+\.test\.js)|run-tests\.js)$"
 )
 IGNORED_RE = re.compile(r"^(docs/|\.claude/|.*\.md$|LICENSE|\.gitignore$|\.github/)")
-NATIVE_RE = re.compile(r"^(android/|ios/|scripts/android/|scripts/sync-(android|ios)\.sh$|capacitor\.config)")
+NATIVE_RE = re.compile(r"^(android/|ios/|scripts/(android|ios)/|scripts/sync-(android|ios)\.sh$|capacitor\.config)")
 BUILD_SCRIPT_CHECKS = {
     "scripts/build-sw.py": "python3 scripts/build-sw.py --check",
     "scripts/build-i18n.py": "python3 scripts/build-i18n.py --check",

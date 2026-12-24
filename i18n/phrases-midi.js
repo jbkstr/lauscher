@@ -214,16 +214,6 @@ registerColocatedPhrases({
     tr: "Bu nota mevcut gama ait değil.",
     ar: "هذه النغمة لا تنتمي إلى السلم الحالي."
   },
-  "Dein aktueller Browser unterstützt kein Web MIDI (z. B. Safari/iOS). Nutze Chrome, Edge oder Firefox am Computer oder die Lauscher Android-App.": {
-    fr: "Ton navigateur actuel ne prend pas en charge Web MIDI (ex. Safari/iOS). Utilise Chrome, Edge ou Firefox sur ordinateur, ou l’app Android Lauscher.",
-    es: "Tu navegador actual no admite Web MIDI (p. ej. Safari/iOS). Usa Chrome, Edge o Firefox en el ordenador o la app de Android de Lauscher.",
-    it: "Il tuo browser attuale non supporta Web MIDI (es. Safari/iOS). Usa Chrome, Edge o Firefox su computer oppure l’app Android Lauscher.",
-    pl: "Twoja obecna przeglądarka nie obsługuje Web MIDI (np. Safari/iOS). Użyj Chrome, Edge lub Firefox na komputerze albo aplikacji Lauscher na Androida.",
-    uk: "Твій поточний браузер не підтримує Web MIDI (напр., Safari/iOS). Використовуй Chrome, Edge або Firefox на комп’ютері чи Android-застосунок Lauscher.",
-    ur: "آپ کا موجودہ براؤزر Web MIDI کی سہولت نہیں رکھتا (مثلاً Safari/iOS)۔ کمپیوٹر پر Chrome، Edge یا Firefox یا Lauscher کی Android ایپ استعمال کریں۔",
-    tr: "Mevcut tarayıcın Web MIDI desteklemiyor (ör. Safari/iOS). Bilgisayarda Chrome, Edge veya Firefox ya da Lauscher Android uygulamasını kullan.",
-    ar: "متصفحك الحالي لا يدعم Web MIDI (مثل Safari/iOS). استخدم Chrome أو Edge أو Firefox على الكمبيوتر، أو تطبيق Lauscher لنظام Android."
-  },
   "Ausgeschaltet – schalte es ein, um mit deinem Keyboard oder Digitalpiano (Kabel oder Bluetooth) zu spielen.": {
     fr: "Désactivé – active-le pour jouer avec ton clavier ou piano numérique (câble ou Bluetooth).",
     es: "Desactivado: actívalo para tocar con tu teclado o piano digital (cable o Bluetooth).",
@@ -1204,16 +1194,6 @@ registerColocatedPhrases({
     tr: "Tarayıcının bu oturumda orgunu etkinleştirmesi için kısa bir tıklama gerekiyor.",
     ar: "يحتاج متصفحك إلى نقرة سريعة لتفعيل الكيبورد لهذه الجلسة."
   },
-  "Hinweis für Firefox: Firefox macht Web MIDI leider umständlich (eigenes Berechtigungs-Add-on, kein MIDI in lokalen Dateien, oft kein Plug & Play nach Browserstart). Für reibungsloses MIDI am Computer empfehlen wir Chrome, Edge oder Brave – oder die Lauscher Android-App.": {
-    fr: "Info pour Firefox : Firefox rend Web MIDI contraignant (module d’autorisation dédié, pas de MIDI sur fichiers locaux, détection souvent absente après démarrage). Pour un MIDI fluide sur ordinateur, nous recommandons Chrome, Edge ou Brave – ou l’app Android Lauscher.",
-    es: "Aviso para Firefox: Firefox complica Web MIDI (requiere un complemento de permisos, bloquea archivos locales y a menudo no detecta teclados conectados tras abrirlo). Para MIDI sin problemas en el ordenador recomendamos Chrome, Edge o Brave, o la app Android de Lauscher.",
-    it: "Nota per Firefox: Firefox rende Web MIDI macchinoso (richiede un componente di autorizzazione, blocca i file locali e spesso non rileva le tastiere collegate dopo l’avvio). Per un MIDI fluido su computer consigliamo Chrome, Edge o Brave oppure l’app Android Lauscher.",
-    pl: "Uwaga dla Firefoksa: Firefox utrudnia korzystanie z Web MIDI (wymaga dodatku uprawnień, blokuje pliki lokalne i często nie wykrywa klawiatur podłączonych po uruchomieniu). Do bezproblemowego MIDI na komputerze polecamy Chrome, Edge lub Brave – albo aplikację Lauscher na Androida.",
-    uk: "Примітка для Firefox: Firefox ускладнює Web MIDI (вимагає додаток дозволів, блокує локальні файли й часто не бачить клавіатури, під’єднані після запуску). Для зручного MIDI на комп’ютері радимо Chrome, Edge або Brave — чи Android-застосунок Lauscher.",
-    ur: "فائرفاکس کے لیے نوٹ: فائرفاکس Web MIDI کو پیچیدہ بنا دیتا ہے (الگ اجازت ایڈ آن درکار، مقامی فائلوں میں بند، اور بعد میں لگائے گئے کی بورڈز اکثر نہیں ملتے)۔ کمپیوٹر پر بغیر رکاوٹ MIDI کے لیے ہم Chrome، Edge یا Brave – یا Lauscher Android ایپ کی تجویز دیتے ہیں۔",
-    tr: "Firefox notu: Firefox’ta Web MIDI zahmetlidir (ayrı izin eklentisi ister, yerel dosyalarda çalışmaz ve tarayıcı açıldıktan sonra takılan klavyeleri sıkça görmez). Bilgisayarda sorunsuz MIDI için Chrome, Edge veya Brave’i – ya da Lauscher Android uygulamasını öneririz.",
-    ar: "ملاحظة لـ Firefox: يجعل Firefox استخدام Web MIDI معقّدًا (يتطلب إضافة إذن خاصة، ويحظر الملفات المحلية، وغالبًا لا يكتشف لوحات المفاتيح الموصولة بعد التشغيل). لتجربة MIDI سلسة على الكمبيوتر ننصح بـ Chrome أو Edge أو Brave، أو تطبيق Lauscher لنظام Android."
-  },
   "Jetzt verbinden": {
     fr: "Connecter",
     es: "Conectar ahora",
@@ -1923,5 +1903,45 @@ registerColocatedPhrases({
     ur: "کی بورڈ",
     tr: "Org",
     ar: "كيبورد"
+  },
+  "Bluetooth-Berechtigung verweigert – erlaube Bluetooth für Lauscher in den Systemeinstellungen.": {
+    fr: "Autorisation Bluetooth refusée – autorise Bluetooth pour Lauscher dans les réglages système.",
+    es: "Permiso de Bluetooth denegado: permite Bluetooth para Lauscher en los ajustes del sistema.",
+    it: "Autorizzazione Bluetooth negata: consenti Bluetooth per Lauscher nelle impostazioni di sistema.",
+    pl: "Odmowa dostępu do Bluetooth – zezwól aplikacji Lauscher na Bluetooth w ustawieniach systemu.",
+    uk: "Доступ до Bluetooth заборонено – дозволь Bluetooth для Lauscher у системних налаштуваннях.",
+    ur: "بلوٹوتھ اجازت مسترد کر دی گئی – سسٹم ترتیبات میں Lauscher کے لیے بلوٹوتھ کی اجازت دیں۔",
+    tr: "Bluetooth izni reddedildi – sistem ayarlarında Lauscher için Bluetooth iznini ver.",
+    ar: "تم رفض إذن البلوتوث – اسمح لتطبيق Lauscher باستخدام البلوتوث في إعدادات النظام."
+  },
+  "Dein aktueller Browser unterstützt kein Web MIDI (z. B. Safari/iOS). Nutze Chrome, Edge oder Firefox am Computer oder die Lauscher App (Android/iOS).": {
+    fr: "Ton navigateur actuel ne prend pas en charge Web MIDI (ex. Safari/iOS). Utilise Chrome, Edge ou Firefox sur ordinateur, ou l’app Lauscher (Android/iOS).",
+    es: "Tu navegador actual no admite Web MIDI (p. ej. Safari/iOS). Usa Chrome, Edge o Firefox en el ordenador o la app de Lauscher (Android/iOS).",
+    it: "Il tuo browser attuale non supporta Web MIDI (es. Safari/iOS). Usa Chrome, Edge o Firefox su computer oppure l’app Lauscher (Android/iOS).",
+    pl: "Twoja obecna przeglądarka nie obsługuje Web MIDI (np. Safari/iOS). Użyj Chrome, Edge lub Firefox na komputerze albo aplikacji Lauscher (Android/iOS).",
+    uk: "Твій поточний браузер не підтримує Web MIDI (напр., Safari/iOS). Використовуй Chrome, Edge або Firefox на комп’ютері чи застосунок Lauscher (Android/iOS).",
+    ur: "آپ کا موجودہ براؤزر Web MIDI کی سہولت نہیں رکھتا (مثلاً Safari/iOS)۔ کمپیوٹر پر Chrome، Edge یا Firefox یا Lauscher ایپ (Android/iOS) استعمال کریں۔",
+    tr: "Mevcut tarayıcın Web MIDI desteklemiyor (ör. Safari/iOS). Bilgisayarda Chrome, Edge veya Firefox ya da Lauscher uygulamasını (Android/iOS) kullan.",
+    ar: "متصفحك الحالي لا يدعم Web MIDI (مثل Safari/iOS). استخدم Chrome أو Edge أو Firefox على الكمبيوتر، أو تطبيق Lauscher (Android/iOS)."
+  },
+  "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel, Bluetooth oder über Audio-MIDI-Setup.": {
+    fr: "En attente de ton clavier … Allume-le et connecte-le avec un câble USB, en Bluetooth ou via Configuration audio et MIDI.",
+    es: "Esperando tu teclado … Enciéndelo y conéctalo con un cable USB, por Bluetooth o mediante Configuración de Audio MIDI.",
+    it: "In attesa della tastiera … Accendila e collegala con un cavo USB, via Bluetooth o tramite Configurazione MIDI Audio.",
+    pl: "Czekam na keyboard … Włącz go i podłącz kablem USB, przez Bluetooth lub przez Konfigurator MIDI Audio.",
+    uk: "Очікування синтезатора … Увімкни його й підключи USB-кабелем, через Bluetooth або через Audio MIDI Setup.",
+    ur: "آپ کے کی بورڈ کا انتظار … اسے آن کریں اور USB کیبل، بلوٹوتھ یا Audio MIDI Setup کے ذریعے جوڑیں۔",
+    tr: "Orgun bekleniyor … Onu aç ve USB kablosu, Bluetooth ya da Ses MIDI Ayarları üzerinden bağla.",
+    ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB أو عبر بلوتوث أو من خلال إعداد صوت MIDI."
+  },
+  "Hinweis für Firefox: Firefox macht Web MIDI leider umständlich (eigenes Berechtigungs-Add-on, kein MIDI in lokalen Dateien, oft kein Plug & Play nach Browserstart). Für reibungsloses MIDI am Computer empfehlen wir Chrome, Edge oder Brave – oder die Lauscher App.": {
+    fr: "Info pour Firefox : Firefox rend Web MIDI contraignant (module d’autorisation dédié, pas de MIDI sur fichiers locaux, détection souvent absente après démarrage). Pour un MIDI fluide sur ordinateur, nous recommandons Chrome, Edge ou Brave – ou l’app Lauscher.",
+    es: "Aviso para Firefox: Firefox complica Web MIDI (requiere un complemento de permisos, bloquea archivos locales y a menudo no detecta teclados conectados tras abrirlo). Para MIDI sin problemas en el ordenador recomendamos Chrome, Edge o Brave, o la app de Lauscher.",
+    it: "Nota per Firefox: Firefox rende Web MIDI macchinoso (richiede un componente di autorizzazione, blocca i file locali e spesso non rileva le tastiere collegate dopo l’avvio). Per un MIDI fluido su computer consigliamo Chrome, Edge o Brave oppure l’app Lauscher.",
+    pl: "Uwaga dla Firefoksa: Firefox utrudnia korzystanie z Web MIDI (wymaga dodatku uprawnień, blokuje pliki lokalne i często nie wykrywa klawiatur podłączonych po uruchomieniu). Do bezproblemowego MIDI na komputerze polecamy Chrome, Edge lub Brave – albo aplikację Lauscher.",
+    uk: "Примітка для Firefox: Firefox ускладнює Web MIDI (вимагає додаток дозволів, блокує локальні файли й часто не бачить клавіатури, під’єднані після запуску). Для зручного MIDI на комп’ютері радимо Chrome, Edge або Brave — чи застосунок Lauscher.",
+    ur: "فائرفاکس کے لیے نوٹ: فائرفاکس Web MIDI کو پیچیدہ بنا دیتا ہے (الگ اجازت ایڈ آن درکار، مقامی فائلوں میں بند، اور بعد میں لگائے گئے کی بورڈز اکثر نہیں ملتے)۔ کمپیوٹر پر بغیر رکاوٹ MIDI کے لیے ہم Chrome، Edge یا Brave – یا Lauscher ایپ کی تجویز دیتے ہیں۔",
+    tr: "Firefox notu: Firefox’ta Web MIDI zahmetlidir (ayrı izin eklentisi ister, yerel dosyalarda çalışmaz ve tarayıcı açıldıktan sonra takılan klavyeleri sıkça görmez). Bilgisayarda sorunsuz MIDI için Chrome, Edge veya Brave’i – ya da Lauscher uygulamasını öneririz.",
+    ar: "ملاحظة لـ Firefox: يجعل Firefox استخدام Web MIDI معقّدًا (يتطلب إضافة إذن خاصة، ويحظر الملفات المحلية، وغالبًا لا يكتشف لوحات المفاتيح الموصولة بعد التشغيل). لتجربة MIDI سلسة على الكمبيوتر ننصح بـ Chrome أو Edge أو Brave، أو تطبيق Lauscher."
   }
 });
