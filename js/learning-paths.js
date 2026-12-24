@@ -23,6 +23,7 @@ const LEARNING_PATH_ICONS = Object.freeze({
   choir: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>`,
   songs: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.6"/></svg>`,
   instrument: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 11h18M3 15h18"/><circle cx="9" cy="15" r="2.2" fill="currentColor"/><path d="M11.2 15V5.5"/></svg>`,
+  tab: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LAUSCHER_ICON_PATHS["type-tab"]}</svg>`,
   practice: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>`,
   exam: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>`,
   article: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>`
@@ -170,6 +171,46 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "notation-symbols", level: 1 },
           { kind: "practice", mode: "notation-treble", level: 2 },
           { kind: "exam", category: "notation", preset: "notation_l1" }
+        ])
+      })
+    ])
+  }),
+  Object.freeze({
+    id: "reading-tabs",
+    icon: "tab",
+    accent: "peach",
+    weeks: 5,
+    welcomeInstruments: Object.freeze(["Gitarre", "Bass"]),
+    title: () => tr("Tabs lesen lernen", "Learn to Read Tabs"),
+    desc: () => tr(
+      "Tabulatur für Gitarre und Bass lesen, und hören, ob ein Tab stimmt.",
+      "Read tablature for guitar and bass, and hear whether a tab is right."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Linien und Zahlen", "Lines and numbers"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "tab-read", level: 1 },
+          { kind: "practice", mode: "tab-read", level: 2 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Hören, was da steht", "Hearing what is written"),
+        steps: Object.freeze([
+          { kind: "article", id: "art-check-tabs" },
+          { kind: "practice", mode: "tab-ear", level: 1 },
+          { kind: "practice", mode: "tab-ear", level: 2 },
+          { kind: "practice", mode: "tab-symbols", level: 1 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Riffs und Fehler", "Riffs and mistakes"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "tab-ear", level: 3 },
+          { kind: "practice", mode: "tab-ear", level: 4 },
+          { kind: "practice", mode: "tab-chords", level: 1, optional: true }, // nur Gitarre
+          { kind: "practice", mode: "tab-read", level: 3, optional: true },
+          { kind: "practice", mode: "tab-symbols", level: 2, optional: true }
         ])
       })
     ])
@@ -865,6 +906,11 @@ function countCompletedLearningPaths() {
   return LEARNING_PATHS.filter(path => getLearningPathProgress(path).complete).length;
 }
 
+/** Enthält der Pfad Schritte, die es für Gitarre und Bass gibt? */
+function hasLearningPathTabInstrument(path) {
+  return getLearningPathSteps(path).some(({ step }) => TAB_INSTRUMENT_MODES.includes(step.mode));
+}
+
 /** Im Entdecker-Modus müssen alle Pflichtübungen erlaubt sein. */
 function isLearningPathAvailable(path) {
   if (!path) return false;
@@ -1017,6 +1063,7 @@ function launchLearningPathStep(pathId, stepKey) {
   if (state.practiceMix?.active && typeof endPracticeMix === "function") endPracticeMix({ reason: "replaced" });
 
   const cfg = getLearningPathStepConfig(step);
+  if (TAB_INSTRUMENT_MODES.includes(step.mode)) cfg.tabInstrument = getTabInstrument(); // Schritte gelten für beide Instrumente
   const { applied, hasCustomBpm } = applyFullExerciseConfigToState(cfg);
   if (!applied) return false;
   if (typeof markSessionActivity === "function") markSessionActivity();
@@ -1115,9 +1162,12 @@ function renderWelcomePathChoices() {
   const wrap = document.getElementById("welcomePathWrap");
   const listEl = document.getElementById("welcomePathList");
   if (!wrap || !listEl) return;
-  const paths = getAvailableLearningPaths();
-  wrap.classList.toggle("hidden", paths.length === 0);
   const activeId = getActiveLearningPath()?.id || "";
+  const played = state.profile?.instruments || [];
+  // welcomeInstruments: nur anbieten, wenn eines davon gewählt ist. Ein schon gewählter Pfad bleibt abwählbar.
+  const paths = getAvailableLearningPaths().filter(path =>
+    !path.welcomeInstruments || path.id === activeId || path.welcomeInstruments.some(name => played.includes(name)));
+  wrap.classList.toggle("hidden", paths.length === 0);
   listEl.innerHTML = paths.map((path) => {
     const isActive = path.id === activeId;
     const meta = tf("{n} Etappen · ca. {w} Wochen", "{n} stages · about {w} weeks", { n: path.stages.length, w: path.weeks });
@@ -1234,10 +1284,13 @@ function renderLearningPathDetailView() {
 
   let ctaHtml = "";
   if (progress.complete) {
-    ctaHtml = `<p class="lp-done-note">${escapeHtml(tr(
-      "Geschafft! Alle Pflichtschritte sitzen. Sichere Stufen kommen zum Auffrischen in der Tagesrunde wieder.",
-      "Done! All required steps are mastered. Mastered levels come back for a refresher in your daily round."
-    ))}</p>`;
+    const isInDailyRound = getLearningPathSteps(path).some(({ step }) => getExerciseModeSpec(step.mode)?.dailyRoundLevels);
+    ctaHtml = `<p class="lp-done-note">${escapeHtml(isInDailyRound
+      ? tr(
+          "Geschafft! Alle Pflichtschritte sitzen. Sichere Stufen kommen zum Auffrischen in der Tagesrunde wieder.",
+          "Done! All required steps are mastered. Mastered levels come back for a refresher in your daily round."
+        )
+      : tr("Geschafft! Alle Pflichtschritte sitzen.", "Done! All required steps are mastered."))}</p>`;
   } else {
     const nextTitle = getLearningPathStepTitle(progress.next.step);
     const label = isActive
@@ -1345,6 +1398,7 @@ function renderLearningPathDetailView() {
         ${ctaHtml}
       </div>
     </div>
+    ${hasLearningPathTabInstrument(path) ? `<div class="notation-key-toolbar category-tonality-toolbar lp-tab-instrument">${renderTabInstrumentSwitchHtml()}</div>` : ""}
     ${stagesHtml}
     <div class="subpage-section">
       <div class="subpage-nodes-grid lp-footer-grid">${footerRows}</div>
@@ -1355,6 +1409,7 @@ function renderLearningPathDetailView() {
     </div>`;
 
   finishLearningPathRows(container);
+  bindTabInstrumentSwitch(container, renderLearningPathDetailView);
   container.querySelectorAll("[data-hc-topic]").forEach(btn => {
     btn.addEventListener("click", (e) => {
       if (typeof openHearingComparisonFromEntry === "function") {

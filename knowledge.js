@@ -1624,6 +1624,12 @@ const TABLATURE_EXAMPLES = (() => {
     rhythmA: { bpm: 96, rhythm: true, beats: [one(1, 0), one(1, 3), one(2, 0, eighths), one(2, 2, eighths), one(2, 0)] },
     rhythmB: { bpm: 96, rhythm: true, beats: [one(1, 0, eighths), one(1, 3, eighths), one(2, 0, eighths), one(2, 2, eighths), one(2, 0, half)] },
     dropD: { beats: bar([0, 3, 5]) },
+    // Artikel „Stimmt dieser Tab?“: Riff ear-3-01 aus js/tab-phrases.js, einmal mit falschem drittem Ton
+    checkPlayed: { rhythm: true, beats: [one(1, 0), one(2, 0, eighths), one(1, 3, eighths), one(0, 3), one(1, 0)] },
+    checkWritten: { rhythm: true, beats: [one(1, 0), one(2, 0, eighths), one(1, 2, eighths), one(0, 3), one(1, 0)] },
+    checkCapo: { beats: [one(1, 2), one(2, 2, eighths), one(1, 5, eighths), one(0, 5), one(1, 2)] },
+    checkRhythm: { beats: [one(1, 0, eighths), one(2, 0, eighths), one(1, 3), one(0, 3), one(1, 0)] },
+    checkStart: { beats: [one(1, 0)] },
     bass: { bpm: 116, instrument: "bass", beats: [one(1, 3), one(2, 2), one(2, 5), one(3, 2), one(3, 5), one(3, 2), one(2, 5), one(1, 3, half)] },
     signs: {
       hammer: [one(4, 5, 12, { tech: "h" }), one(4, 7)],
@@ -1655,19 +1661,22 @@ function renderTablatureLinkCard() {
   `;
 }
 
+/** Bild zu einem Beispiel aus TABLATURE_EXAMPLES samt Vorlesetext */
+function buildTablatureExampleSVG(key, options = {}) {
+  const { beats, instrument = "guitar", rhythm = false } = TABLATURE_EXAMPLES[key];
+  const names = options.names || getTabStringNames(instrument);
+  return buildTabSVG(beats, {
+    strings: names.length, width: 300, gap: 13, digit: 14, rhythm, ...options, names,
+    label: `${tr("Tabulatur", "Tablature")}: ${describeTab(beats, names, { rhythm })}`
+  });
+}
+
 function renderTablatureReferenceHTML() {
   const copy = getLocalizedTablatureReferenceCopy();
   const guitarNames = getTabStringNames("guitar");
   const withNames = html => html.replaceAll("{h}", guitarNames[4]);
 
-  const tab = (key, options = {}) => {
-    const { beats, instrument = "guitar", rhythm = false } = TABLATURE_EXAMPLES[key];
-    const names = options.names || getTabStringNames(instrument);
-    return buildTabSVG(beats, {
-      strings: names.length, width: 300, gap: 13, digit: 14, rhythm, ...options, names,
-      label: `${tr("Tabulatur", "Tablature")}: ${describeTab(beats, names, { rhythm })}`
-    });
-  };
+  const tab = buildTablatureExampleSVG;
   const play = (key, label, range = "") =>
     `<button type="button" class="btn-tool" data-play-tab="${key}"${range ? ` data-tab-range="${range}"` : ""}>▶ <span class="demo-action">${label}</span></button>`;
   const figure = (picture, title, text, buttons = "") => `
@@ -1735,7 +1744,8 @@ function renderTablatureReferenceHTML() {
         ${figure(tab("rhythmA"), copy.sec4ATitle, copy.sec4AText, play("rhythmA", copy.sec4ABtn))}
         ${figure(tab("rhythmB"), copy.sec4BTitle, copy.sec4BText, play("rhythmB", copy.sec4BBtn))}
       </div>
-      <div class="k-meta-box"><div>${copy.sec4Tip}</div></div>`),
+      <div class="k-meta-box"><div>${copy.sec4Tip}</div></div>
+      <div class="k-btn-row"><button type="button" class="btn-tool" data-open-article-link="art-check-tabs">${copy.sec4Article}</button></div>`),
     card(5, "sage", `
       <div class="tab-sign-grid">${signs}
       </div>

@@ -633,6 +633,10 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "ur": "<strong>مشورہ:</strong> پہلے سنیں، پھر بجائیں۔ جب آواز کان میں بیٹھ جائے تو ٹیب کو صرف یہ دکھانا ہوتا ہے کہ وہ کہاں ملے گی۔",
     "ar": "<strong>نصيحة:</strong> استمع أولًا ثم اعزف. حين يستقر الصوت في أذنك، يبقى على التابلاتشر أن يريك مكانه فقط."
   }),
+  sec4Article: text({
+    "de": "Artikel: Stimmt dieser Tab? →",
+    "en": "Article: Is This Tab Right? →"
+  }),
   sec5Tag: text({
     "de": "5. Spielzeichen",
     "en": "5. Playing Signs",

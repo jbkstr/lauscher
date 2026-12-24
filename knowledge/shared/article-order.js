@@ -8,6 +8,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-talking-about-music",
   "art-song-tricks",
   "art-mnemonics",
+  "art-check-tabs",
   "art-musical-form",
   "art-music-history",
   "art-musical-genres",
