@@ -513,11 +513,25 @@ function tr(deText, enText, extraMap = null) {
   return enText;
 }
 
+/**
+ * Zahlform für Polnisch und Ukrainisch: forms = [1, 2–4, 5+], z. B. ["półton", "półtony", "półtonów"].
+ * 12–14 zählen wie 5+. Im Ukrainischen steht auch nach 21, 31 … die erste Form, im Polnischen nur nach 1.
+ */
+function pickPluralForm(count, forms) {
+  const n = Math.abs(Number(count));
+  const tens = n % 100;
+  const ones = n % 10;
+  if (n === 1 || (ones === 1 && tens !== 11 && getAppLanguage() === "uk")) return forms[0];
+  return ones >= 2 && ones <= 4 && (tens < 12 || tens > 14) ? forms[1] : forms[2];
+}
+
+/** Setzt {name} ein. {n|półton|półtony|półtonów} wählt in Übersetzungen die Wortform zur Zahl n. */
 function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   const tpl = tr(deTemplate, enTemplate, extraMap);
-  return String(tpl).replace(/\{([a-zA-Z0-9_]+)\}/g, (_m, k) => (
-    Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : ""
-  ));
+  return String(tpl).replace(/\{([a-zA-Z0-9_]+)(?:\|([^{}]+))?\}/g, (_m, k, forms) => {
+    if (!Object.prototype.hasOwnProperty.call(vars, k)) return "";
+    return forms ? pickPluralForm(vars[k], forms.split("|")) : String(vars[k]);
+  });
 }
 
 function setElementLocalizedText(el, text) {

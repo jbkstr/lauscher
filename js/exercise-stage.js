@@ -845,7 +845,7 @@ function updateStageMascot(mood, options = null) {
 function isKeyboardAnswerExercise(ex = state.currentExercise) {
   const type = ex?.type;
   if (!type) return false;
-  return type === "solfege" || type === "melody" || (isNotationStaffMode(type) && !isNotationChordMode(type) && !isNotationIntervalMode(type) && !isNotationEntryMode(type) && !isNotationMelodyDictationMode(type));
+  return type === "solfege" || type === "melody" || Boolean(ex.isTabKeyboard) || (isNotationStaffMode(type) && !isNotationChordMode(type) && !isNotationIntervalMode(type) && !isNotationEntryMode(type) && !isNotationMelodyDictationMode(type));
 }
 
 /**
@@ -890,7 +890,7 @@ function setCentralStageMode(stageStateClass) {
   const exType = state.currentExercise?.type;
   if (isNotationSymbolsMode(exType)) {
     stage.className = `central-stage ${stageStateClass} is-notation is-notation-symbols`;
-  } else if (isNotationMode(exType)) {
+  } else if (isNotationMode(exType) || isTabMode(exType)) {
     stage.className = `central-stage ${stageStateClass} is-notation`;
   } else if (exType === "rhythm-tap") {
     stage.className = `central-stage ${stageStateClass} is-rhythm-tap`;
@@ -919,6 +919,10 @@ function resetCentralStage() {
   updateStageMascot("idle", { forceRotate: true });
   const ex = state.currentExercise;
   const mode = ex?.type;
+  if (isTabMode(mode)) {
+    renderTabReadStage(ex);
+    return;
+  }
   if (isPhraseListeningMode(mode)) {
     document.getElementById("stageSubtext").textContent = tr("Hören", "Listen");
     document.getElementById("stageMainText").textContent = phraseTopic(ex);

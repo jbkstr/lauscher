@@ -1898,7 +1898,7 @@ function initFretboardEventListeners() {
     btn.addEventListener("click", () => {
       const cat = btn.dataset.fbJump;
       stopFretboardSession();
-      if (cat) openCategoryPage(cat);
+      if (cat) openCategoryPage(cat, { sectionId: btn.dataset.fbJumpSection });
     });
   });
 }

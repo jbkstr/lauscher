@@ -1495,7 +1495,8 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "notation-melody-entry": "type-dictation", "notation-rhythm-entry": "type-notes-rhythm",
     "sing-sight": "type-mic", "notation-melody-dictation": "type-dictation", "notation-two-voice": "type-dictation",
     "notation-keys": "type-key-signature", "notation-key-id": "type-key-signature",
-    "notation-scales": "type-notes-even", "notation-meter": "type-meter", "notation-symbols": "type-symbols"
+    "notation-scales": "type-notes-even", "notation-meter": "type-meter", "notation-symbols": "type-symbols",
+    "tab-read": "type-tab"
   },
   warmup: {
     "arpeggio-focus": "type-arp-up", "scales-focus": "cat-ladder", "breath-intensive": "type-breath",
@@ -2299,11 +2300,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       pl: "Teoria: Intonacja", tr: "Teori: Entonasyon", uk: "Теорія: Інтонація",
       ur: "تھیوری: انٹونیشن", ar: "النظرية: التنغيم"
     }));
-    const intonationTheorySub = escapeHtml(tr("Theorie & Hörbeispiele", "Theory & audio examples", {
-      fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio",
-      pl: "Teoria i przykłady audio", tr: "Teori ve ses örnekleri", uk: "Теорія та аудіоприклади",
-      ur: "تھیوری اور آڈیو مثالیں", ar: "النظرية وأمثلة صوتية"
-    }));
+    const intonationTheorySub = escapeHtml(getTheoryExamplesLabel());
     container.innerHTML = `
       <div class="subpage-section">
         <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
@@ -3899,6 +3896,22 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
   });
 }
 
+// Beschriftungen der Fußkarte, auch auf Unterseiten mit eigener Fußkarte (Intonation, Tabulatur)
+function getHelpTheoryHeading() {
+  return tr("Hilfe & Theorie", "Help & Theory", {
+    fr: "Aide & théorie", es: "Ayuda y teoría", it: "Guida e teoria", pl: "Pomoc i teoria",
+    tr: "Yardım ve teori", uk: "Довідка й теорія", ur: "مدد اور تھیوری", ar: "المساعدة والنظرية"
+  });
+}
+
+function getTheoryExamplesLabel() {
+  return tr("Theorie & Hörbeispiele", "Theory & audio examples", {
+    fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio",
+    pl: "Teoria i przykłady audio", tr: "Teori ve ses örnekleri", uk: "Теорія та аудіоприклади",
+    ur: "تھیوری اور آڈیو مثالیں", ar: "النظرية وأمثلة صوتية"
+  });
+}
+
 function appendCategoryPageFooter(container, categoryKey) {
   if (typeof applyExplorerCategoryNodeFilter === "function") {
     applyExplorerCategoryNodeFilter(container, categoryKey);
@@ -3914,10 +3927,7 @@ function appendCategoryPageFooter(container, categoryKey) {
         fr: "Examen & théorie", es: "Examen y teoría", it: "Esame e teoria", pl: "Egzamin i teoria",
         tr: "Sınav ve teori", uk: "Іспит і теорія", ur: "امتحان اور تھیوری", ar: "الاختبار والنظرية"
       })
-      : tr("Hilfe & Theorie", "Help & Theory", {
-        fr: "Aide & théorie", es: "Ayuda y teoría", it: "Guida e teoria", pl: "Pomoc i teoria",
-        tr: "Yardım ve teori", uk: "Довідка й теорія", ur: "مدد اور تھیوری", ar: "المساعدة والنظرية"
-      });
+      : getHelpTheoryHeading();
 
     let examRowHtml = "";
     if (hasExam) {
@@ -3951,11 +3961,7 @@ function appendCategoryPageFooter(container, categoryKey) {
         </button>`;
     }
 
-    const theorySub = escapeHtml(tr("Theorie & Hörbeispiele", "Theory & audio examples", {
-      fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio",
-      pl: "Teoria i przykłady audio", tr: "Teori ve ses örnekleri", uk: "Теорія та аудіоприклади",
-      ur: "تھیوری اور آڈیو مثالیں", ar: "النظرية وأمثلة صوتية"
-    }));
+    const theorySub = escapeHtml(getTheoryExamplesLabel());
     const knowledgeRefRowHtml = kRefInfo ? `
         <button id="openCategoryKnowledgeRefBtn" class="category-footer-row category-help-btn" type="button">
           <span class="category-footer-tile t-lilac" aria-hidden="true">
@@ -4177,6 +4183,11 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         ur: "نوٹیشن گائیڈ کھولیں →", ar: "فتح مرجع التدوين →"
       })
     },
+    tablature: {
+      refKey: "tablature",
+      shortLabel: tr("Wissen: Tabulatur", "Theory: Tablature"),
+      openLabel: tr("Wissensmodul: Tabulatur öffnen →", "Open Tablature Reference →")
+    },
     warmup: {
       refKey: "vocals",
       shortLabel: tr("Wissen: Stimme", "Theory: Voice", {
@@ -4208,17 +4219,19 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
 }
 
 /**
- * Baut die dedizierte Erklärseite („So funktioniert’s“) für die aktive Übungskategorie auf
+ * Baut die dedizierte Erklärseite („So funktioniert’s“) für die aktive Übungskategorie auf.
+ * Die Tabulatur-Seite hat als einzige Unterseite eine eigene Anleitung.
  */
 function openCategoryHelpPage(categoryKey, options = {}) {
   const container = document.getElementById("categoryHelpContent");
+  const guideKey = state.activeCategorySection === "tab-read" ? "tablature" : categoryKey;
   const guide = typeof getLocalizedCategoryHelpGuide === "function"
-    ? getLocalizedCategoryHelpGuide(categoryKey)
-    : (typeof CATEGORY_HELP_GUIDES !== "undefined" ? CATEGORY_HELP_GUIDES[categoryKey] : null);
+    ? getLocalizedCategoryHelpGuide(guideKey)
+    : (typeof CATEGORY_HELP_GUIDES !== "undefined" ? CATEGORY_HELP_GUIDES[guideKey] : null);
   if (!container || !guide) return;
 
   state.activeCategory = categoryKey;
-  const kRefInfo = getCategoryKnowledgeRefInfo(categoryKey);
+  const kRefInfo = getCategoryKnowledgeRefInfo(guideKey);
   const knowledgeRefBtnHtml = kRefInfo ? `
       <button id="openCategoryRefFromHelpBtn" class="category-help-btn" type="button">
         <span>${kRefInfo.openLabel}</span>

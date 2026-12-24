@@ -47,6 +47,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/freeplay.js": "i18n/phrases-tools.js",
     "js/fretboard.js": "i18n/phrases-tools.js",
     "js/tablature.js": "i18n/phrases-tools.js",
+    "js/tab-read.js": "i18n/phrases-exercises.js",
     "js/piano-guide.js": "i18n/phrases-tools.js",
     "js/drone.js": "i18n/phrases-tools.js",
     "js/nashville.js": "i18n/phrases-tools.js",

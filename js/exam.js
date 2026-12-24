@@ -1365,7 +1365,7 @@ function syncExamExerciseControls() {
   syncExamPostAnswerDock();
 
   const isFreeEntry = Boolean(state.currentExercise?.isNotationEntry || state.currentExercise?.isRhythmEntry || state.currentExercise?.isMelodyDictation || state.currentExercise?.isCadenceDictation);
-  if (answerSoundBtn) answerSoundBtn.classList.toggle("hidden", isExam || !isNotationStaffMode(state?.currentExercise?.type) || Boolean(state.currentExercise?.isMelodyDictation));
+  if (answerSoundBtn) answerSoundBtn.classList.toggle("hidden", isExam || !hasAnswerSoundToggle(state?.currentExercise?.type) || Boolean(state.currentExercise?.isMelodyDictation));
   listenBtn?.classList.toggle("hidden", isListenOnlyUnavailable());
   if (loopBtn) loopBtn.classList.toggle("hidden", isExam || isFreeEntry);
 

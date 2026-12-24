@@ -181,7 +181,7 @@ function scanTrTfCalls(rel, src) {
 }
 
 module.exports = (t) => {
-  const { assert, fs, path, vm, ROOT } = t;
+  const { assert, fs, path, vm, ROOT, sb, getLex } = t;
 
   function loadI18nSources() {
     const dir = path.join(ROOT, "i18n");
@@ -208,6 +208,51 @@ module.exports = (t) => {
     .concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).sort().map(f => `js/${f}`));
 
   t.suite("guards-i18n");
+
+  t.test("Zahlformen {n|…}: nur Polnisch und Ukrainisch, genau drei Formen, Variable steht im Schlüssel", { tier: "fast", isolate: false }, () => {
+    const problems = [];
+    let found = 0;
+    for (const { rel, kind, data } of loadI18nSources()) {
+      for (const [at, text] of Object.entries(collectLeaves(data, "", {}))) {
+        for (const [, name, forms] of text.matchAll(/\{([a-zA-Z0-9_]+)\|([^{}]*)\}/g)) {
+          found++;
+          if (kind !== "phrases" || !/\.(pl|uk)$/.test(at)) problems.push(`${rel} ${at}: Zahlform nur in phrases-*.js für pl und uk`);
+          if (forms.split("|").filter(Boolean).length !== 3) problems.push(`${rel} ${at}: drei Formen nötig`);
+          // „Halbtöne“ steht neben einer Zahl, die der Aufruf selbst setzt
+          if (!at.includes(`{${name}}`) && !at.startsWith("Halbtöne.")) problems.push(`${rel} ${at}: Variable ${name} fehlt im Schlüssel`);
+        }
+      }
+    }
+    assert.ok(found >= 16, `nur ${found} Zahlformen gefunden`);
+    assert.deepEqual(problems, []);
+  });
+
+  t.test("Halbtöne und Bünde haben auf Polnisch und Ukrainisch die richtige Zahlform", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    const words = {
+      pl: { semi: { one: "półton", few: "półtony", many: "półtonów" }, fret: { one: "próg", few: "progi", many: "progów" } },
+      uk: { semi: { one: "півтон", few: "півтони", many: "півтонів" }, fret: { one: "лад", few: "лади", many: "ладів" } }
+    };
+    for (const lang of ["pl", "uk"]) {
+      state.settings.language = lang;
+      const rules = new Intl.PluralRules(lang);
+      for (let n = 1; n <= 125; n++) {
+        const form = rules.select(n);
+        assert.equal(sb.formatIntervalUnitCount(n, "semitones"), `${n} ${words[lang].semi[form]}`);
+        assert.equal(sb.formatIntervalUnitCount(n, "frets"), `${n} ${words[lang].fret[form]}`);
+        assert.equal(sb.tf("Halbtöne", "Semitones", { n }), words[lang].semi[form]);
+      }
+      assert.equal(sb.formatTabReadDistance(3), `3 ${words[lang].semi.few}`);
+    }
+    state.settings.language = "pl";
+    assert.equal(sb.tf("Etwa {n} Halbtöne zu tief", "", { n: 1 }), "Około 1 półtonu za nisko");
+    assert.equal(sb.tf("Etwa {n} Halbtöne zu tief", "", { n: 3 }), "Około 3 półtonów za nisko");
+    assert.equal(sb.tf("{n} Töne • Umfang: {span} Halbtöne", "", { n: 5, span: 22 }), "5 dźwięków • Rozpiętość: 22 półtony");
+    state.settings.language = "uk";
+    assert.equal(sb.tf("Tipp: Zähle {n} Halbtöne {dir} ab {root}.", "", { n: 4, dir: "вгору", root: "C" }), "Підказка: відрахуй 4 півтони вгору від C.");
+    state.settings.language = "fr";
+    assert.equal(sb.formatIntervalUnitCount(3, "semitones"), "3 demi-tons");
+  });
 
   t.test("Wächter-Selbsttest: Platzhalter-Fehler und verdächtige Reste werden erkannt", { tier: "fast", isolate: false }, () => {
     const sample = [

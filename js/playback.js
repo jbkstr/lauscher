@@ -2121,7 +2121,7 @@ async function startListenOnlyCycle() {
   }
 
   const targetEx = state.currentExercise;
-  if (isPhraseListeningMode(targetEx?.type) || isNotationMode(targetEx?.type)) prepareAudioNonBlocking();
+  if (isPhraseListeningMode(targetEx?.type) || startsExerciseSilently(targetEx?.type)) prepareAudioNonBlocking();
   else await ensureAudioReady();
   if (!state.listenOnly?.active || state.listenOnly.token !== token || state.currentView !== "exercise") {
     return;
@@ -3498,7 +3498,7 @@ async function playSequence(options = {}) {
   if (!ex) return;
   const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
   const reqGen = ++_playRequestGen;
-  if (isAuralMode(ex.type) || ex.type === "jazz-voicings" || ex.type === "jazz-progressions" || ex.type === "jazz-phrases" || isPhraseListeningMode(ex.type) || isNotationMode(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
+  if (isAuralMode(ex.type) || ex.type === "jazz-voicings" || ex.type === "jazz-progressions" || ex.type === "jazz-phrases" || isPhraseListeningMode(ex.type) || startsExerciseSilently(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
   else await ensureAudioReady();
   if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;
@@ -3655,7 +3655,7 @@ function updatePlayButtonUI(isPlaying) {
       }
       btn.classList.remove("btn-stop");
     }
-  } else if (isNotationStaffMode(state.currentExercise?.type)) {
+  } else if (hasAnswerSoundToggle(state.currentExercise?.type)) {
     btn.classList.remove("hidden");
     setDockActionButtonContent(btn, state.exam?.active
       ? tr("▶ Ankerton", "▶ Anchor Pitch")

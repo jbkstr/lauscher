@@ -3088,8 +3088,8 @@ registerColocatedPhrases({
     fr: "Environ {n} demi-tons trop bas",
     es: "Unos {n} semitonos demasiado grave",
     it: "Circa {n} semitoni troppo calante",
-    pl: "Około {n} półtonów za nisko",
-    uk: "Приблизно на {n} півтонів занизько",
+    pl: "Około {n} {n|półtonu|półtonów|półtonów} za nisko",
+    uk: "Приблизно на {n} {n|півтон|півтони|півтонів} занизько",
     ur: "تقریباً {n} نیم سُر نیچا",
     tr: "Yaklaşık {n} yarım ses pes",
     ar: "أخفض بنحو {n} أنصاف أبعاد"
@@ -3098,8 +3098,8 @@ registerColocatedPhrases({
     fr: "Environ {n} demi-tons trop haut",
     es: "Unos {n} semitonos demasiado agudo",
     it: "Circa {n} semitoni troppo crescente",
-    pl: "Około {n} półtonów za wysoko",
-    uk: "Приблизно на {n} півтонів зависоко",
+    pl: "Około {n} {n|półtonu|półtonów|półtonów} za wysoko",
+    uk: "Приблизно на {n} {n|півтон|півтони|півтонів} зависоко",
     ur: "تقریباً {n} نیم سُر اونچا",
     tr: "Yaklaşık {n} yarım ses tiz",
     ar: "أعلى بنحو {n} أنصاف أبعاد"
@@ -3488,8 +3488,8 @@ registerColocatedPhrases({
     fr: "{notes} • {semi} demi-tons",
     es: "{notes} • {semi} semitonos",
     it: "{notes} • {semi} semitoni",
-    pl: "{notes} • {semi} półtonów",
-    uk: "{notes} • {semi} півтонів",
+    pl: "{notes} • {semi} {semi|półton|półtony|półtonów}",
+    uk: "{notes} • {semi} {semi|півтон|півтони|півтонів}",
     ur: "{notes} • {semi} نیم سُر",
     tr: "{notes} • {semi} yarım ses",
     ar: "{notes} • {semi} أنصاف أبعاد"
@@ -3498,8 +3498,8 @@ registerColocatedPhrases({
     fr: "{n} notes • Étendue : {span} demi-tons",
     es: "{n} notas • Ámbito: {span} semitonos",
     it: "{n} note • Estensione: {span} semitoni",
-    pl: "{n} dźwięki • Rozpiętość: {span} półtonów",
-    uk: "{n} нот • Діапазон: {span} півтонів",
+    pl: "{n} {n|dźwięk|dźwięki|dźwięków} • Rozpiętość: {span} {span|półton|półtony|półtonów}",
+    uk: "{n} {n|нота|ноти|нот} • Діапазон: {span} {span|півтон|півтони|півтонів}",
     ur: "{n} سُر • وسعت: {span} نیم سُر",
     tr: "{n} ses • Genişlik: {span} yarım ses",
     ar: "{n} نغمات • المدى: {span} أنصاف أبعاد"

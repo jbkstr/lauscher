@@ -374,7 +374,7 @@
       w.finishNotationBuild(ex, false);
       return true;
     }
-    if (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading && !ex.targetItem.isChord) {
+    if (ex.isTabKeyboard || (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading && !ex.targetItem.isChord)) {
       const wrongKey = [...w.document.querySelectorAll("#solfegeKeyboardWrap button[data-pc]")]
         .find(btn => Number(btn.dataset.pc) !== ex.targetItem.pc);
       if (!wrongKey) throw new Error("Klaviatur für Notenlesen fehlt");
@@ -421,7 +421,7 @@
       return true;
     }
     if (!ex.targetItem || !Array.isArray(ex.choices) || ex.isNotationEntry || ex.isTwoVoiceDictation || ex.isCadenceDictation) return false;
-    if (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading) {
+    if (ex.isTabKeyboard || (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading)) {
       const pcs = ex.targetItem.isChord && Array.isArray(ex.targetItem.pcs) ? ex.targetItem.pcs : [ex.targetItem.pc];
       pcs.forEach((pc) => w.document.querySelector(`#solfegeKeyboardWrap button[data-pc="${pc}"]`)?.click());
       return true;

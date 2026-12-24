@@ -443,10 +443,10 @@ module.exports = (t) => {
         state.currentView = "exercise";
         sb.generateExercise();
         const ex = state.currentExercise;
-        // Nur Übungen mit einfacher Auswahl und Hörpaar (keine Diktat-/Notations-/Stereobild-Mechanik)
+        // Nur Übungen mit einfacher Auswahl und Hörpaar (keine Diktat-/Notations-/Tabulatur-/Stereobild-Mechanik)
         if (!Array.isArray(ex.choices) || ex.choices.length < 2 || ex.isNotationSymbols || ex.isChordReading
             || ex.type === "rhythm-dictation" || ex.type === "melody" || ex.type === "solfege" || ex.type === "prod-soundstage"
-            || ex.isNotationReading || String(ex.type).startsWith("notation")) continue;
+            || ex.isNotationReading || sb.isTabMode(ex.type) || String(ex.type).startsWith("notation")) continue;
         const target = ex.targetItem && ex.targetItem.key;
         const wrong = ex.choices.find(k => k !== target);
         if (!wrong) continue;

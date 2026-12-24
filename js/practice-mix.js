@@ -445,7 +445,7 @@ function tickPracticeMix() {
         completePracticeMix();
       } else {
         generateExercise();
-        if (state.currentView === "exercise" && !isNotationMode(state.settings.mode)) {
+        if (state.currentView === "exercise" && !startsExerciseSilently(state.settings.mode)) {
           playSequence();
         }
       }
@@ -558,7 +558,7 @@ function startPracticeMix(mix, returnView = state.currentView === "home" ? "home
   showPracticeMixStepToast(0);
 
   const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
-  if (!tutorialOpen && state.currentView === "exercise" && !isNotationMode(state.settings.mode)) {
+  if (!tutorialOpen && state.currentView === "exercise" && !startsExerciseSilently(state.settings.mode)) {
     playSequence();
   }
   return true;
@@ -705,7 +705,7 @@ function handlePracticeMixNotationAdvance(ex, feedbackKind) {
   }
   generateExercise();
   const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
-  if (!tutorialOpen && state.currentView === "exercise" && !isNotationMode(state.settings.mode)) {
+  if (!tutorialOpen && state.currentView === "exercise" && !startsExerciseSilently(state.settings.mode)) {
     playSequence();
   }
   return true;

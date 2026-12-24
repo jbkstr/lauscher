@@ -56,6 +56,7 @@ class AppState {
       auralCadenceLevel: 1,
       singVoiceDifficulty: 1,
       jazzPhraseLevel: 1,
+      tabReadLevel: 1,
       voiceListeningLevel: 1,
       cadenceDictationLevel: 1,
       rhythmMeterDifficulty: 1,
@@ -437,7 +438,7 @@ class AppState {
         ? `${tr("Kadenzen", "Cadences")}${minorTag} • ${diffText} • ${posShort}`
         : `${posShort} • ${diffText}${minorTag}`;
     }
-    if (isAuralMode(this.settings.mode) || isPhraseListeningMode(this.settings.mode) || this.settings.mode === "jazz-voicings" || this.settings.mode === "jazz-progressions" || this.settings.mode === "jazz-phrases" || this.settings.mode === "cadence-dictation" || this.settings.mode === "voice-listening") {
+    if (isAuralMode(this.settings.mode) || isTabMode(this.settings.mode) || isPhraseListeningMode(this.settings.mode) || this.settings.mode === "jazz-voicings" || this.settings.mode === "jazz-progressions" || this.settings.mode === "jazz-phrases" || this.settings.mode === "cadence-dictation" || this.settings.mode === "voice-listening") {
       return getLocalizedMixModeLabel(this.settings.mode) + " · " + tf("Stufe {lvl}", "Level {lvl}", { lvl: getExerciseModeCurrentLevel(this.settings.mode, this.settings) });
     }
     if (this.settings.mode === "melody") {
@@ -1251,11 +1252,16 @@ function shouldPlayCorrectAnswerAudio() {
   return state?.settings?.playCorrectAnswerAudio !== false;
 }
 
+/** Übungen mit dem Schalter „Notenton“: Note oder Zahl lesen, danach klingt der Ton */
+function hasAnswerSoundToggle(mode) {
+  return isNotationStaffMode(mode) || isTabMode(mode);
+}
+
 function syncAnswerSoundToggleUI() {
   const btn = document.getElementById("answerSoundToggleBtn");
   const lbl = document.getElementById("answerSoundBtnLabel");
   const enabled = shouldPlayCorrectAnswerAudio();
-  const isNotationPractice = isNotationStaffMode(state?.currentExercise?.type) && !state?.exam?.active;
+  const isNotationPractice = hasAnswerSoundToggle(state?.currentExercise?.type) && !state?.exam?.active;
   if (btn) {
     btn.classList.toggle("hidden", !isNotationPractice);
     btn.classList.toggle("is-muted", !enabled);

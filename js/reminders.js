@@ -163,7 +163,7 @@ function getReminderTopicCategoryKey(mode) {
   if (m === "melody") return "home.catMelodies";
   if (m.startsWith("modes-") || m === "midi-scale") return "home.catModes";
   if (m.startsWith("rhythm-")) return "home.catRhythm";
-  if (m.startsWith("notation-")) return "home.catNotation";
+  if (m.startsWith("notation-") || isTabMode(m)) return "home.catNotation";
   if (m.startsWith("sing-") || m === "warmup") return "home.catWarmup";
   if (m.startsWith("prod-")) return "home.catProduction";
   return "";

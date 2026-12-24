@@ -210,9 +210,9 @@ function getNotationMaxLevel(mode) {
 }
 
 function isNotationMode(mode = state?.settings?.mode) {
-  // Blattsingen steht unter Notation, verwendet aber den Ablauf der Singübungen.
+  // Blattsingen und Tabulatur stehen unter Notation, haben aber einen eigenen Ablauf.
   const spec = getExerciseModeSpec(mode);
-  return spec?.category === "notation" && spec.kind !== "sing";
+  return spec?.category === "notation" && spec.kind !== "sing" && !isTabMode(mode);
 }
 
 function isNotationSymbolsMode(mode = state?.settings?.mode) {

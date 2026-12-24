@@ -231,6 +231,17 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "tab-read": {
+      en: "Tablature • Reading tabs",
+      fr: "Tablature • Lire des tablatures",
+      es: "Tablatura • Leer tablaturas",
+      it: "Tablatura • Leggere le tablature",
+      pl: "Tabulatura • Czytanie tabulatury",
+      tr: "Tablatür • Tab okuma",
+      uk: "Табулатура • Читання табулатури",
+      ur: "ٹیبلیچر • ٹیب پڑھنا",
+      ar: "تابلاتشر • قراءة التابلاتشر"
+    },
     "jazz-voicings": {
       en: "Jazz voicings",
       fr: "Voicings de jazz",
