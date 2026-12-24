@@ -6561,6 +6561,12 @@
   #viewExercise:has(.tab-place-grid) > .bottom-dock {
     padding-top: 8px;
   }
+  /* Ohne Karte darüber schnitte die Kopfzeile dem Sticker die Ohren ab */
+  @container exstage (min-height: 95px) {
+    #viewExercise:has(.tab-place-grid) #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+      top: 0;
+    }
+  }
 }
 /* Flaches Querformat: Griffbrett rechts über die volle Höhe, links Bühne, Knöpfe und die untere Leiste (wie im Einsing-Helfer).
    Die Ansicht reicht dafür 48 px tiefer, bis hinter die Leiste, die dann nur unter der linken Spalte steht. */
