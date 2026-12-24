@@ -6520,3 +6520,136 @@
     padding-inline: 2.1rem 0;
   }
 }
+
+/* ---------- Griffe setzen (js/tab-place.js) ---------- */
+/* Die Felder werden nie kleiner als 44 px hoch. Reicht der Platz nicht, verdichtet sich die Bühne, danach entfällt die Kopfkarte. */
+#viewExercise:is(.fit-1, .fit-2, .fit-3) .tab-input {
+  --tab-input-row: 44px;
+}
+#viewExercise:has(.tab-place-grid) #centralStageCard .stage-main {
+  white-space: normal;
+  text-wrap: balance;
+}
+/* Unterlängen wie in „gehört“ berühren sonst die Zeile darunter */
+#viewExercise:has(.tab-place-grid) #centralStageCard .stage-desc {
+  margin-top: 3px;
+}
+:root:is([data-lang="ar"], [data-lang="ur"]) #viewExercise:has(.tab-place-grid) #centralStageCard .stage-desc {
+  margin-top: 6px;
+}
+@media (orientation: portrait) {
+  #viewExercise:has(.tab-place-grid) > .bottom-dock {
+    margin-top: 0;
+    padding-top: 6px;
+  }
+  #viewExercise:has(.tab-place-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: block;
+    white-space: normal;
+  }
+}
+@media (orientation: portrait) and (max-height: 580px) {
+  #viewExercise:has(.tab-place-grid) > #exerciseModuleCard {
+    display: none;
+  }
+  #viewExercise:has(.tab-place-grid) > .stage-wrapper {
+    padding: 6px 0 0;
+  }
+  #viewExercise:has(.tab-place-grid) #centralStageCard {
+    height: 100%;
+    min-height: 0;
+  }
+  #viewExercise:has(.tab-place-grid) > .bottom-dock {
+    padding-top: 8px;
+  }
+}
+/* Flaches Querformat: Griffbrett rechts über die volle Höhe, links Bühne, Knöpfe und die untere Leiste (wie im Einsing-Helfer).
+   Die Ansicht reicht dafür 48 px tiefer, bis hinter die Leiste, die dann nur unter der linken Spalte steht. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 540px) {
+  .views-stage:has(> #viewExercise:not(.hidden) .tab-place-grid) {
+    margin-bottom: -48px;
+  }
+  #viewExercise:has(.tab-place-grid) {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    padding-bottom: 5px;
+  }
+  #viewExercise:has(.tab-place-grid) > #exerciseModuleCard {
+    display: none;
+  }
+  /* Ohne Knöpfe endet die Bühne selbst über der Leiste */
+  #viewExercise:has(.tab-place-grid):not(:has(.tab-place-foot)) > .stage-wrapper {
+    height: calc(100% - 48px);
+  }
+  #viewExercise > .bottom-dock:has(> .tab-place-grid),
+  #viewExercise .degrees-grid.tab-place-grid {
+    display: contents;
+  }
+  #viewExercise .tab-place-grid > .tab-input {
+    grid-column: 2;
+    grid-row: 3 / -1;
+    align-self: stretch;
+    min-height: 0;
+  }
+  .tab-place-grid .tab-input-board {
+    flex: 1;
+    min-height: 0;
+  }
+  .tab-place-grid .tab-input-row {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .tab-place-grid .tab-input-numbers {
+    height: 13px;
+    line-height: 12px;
+  }
+  .tab-place-foot {
+    z-index: 2;
+    flex-wrap: wrap;
+    grid-column: 1;
+    grid-row: 5;
+    gap: 6px;
+    margin: 5px 0 48px;
+  }
+  #viewExercise .tab-place-foot button {
+    padding-inline: 4px;
+    font-size: 0.88rem;
+  }
+  /* Drei Knöpfe: „Prüfen“ in eigener Zeile */
+  #viewExercise .tab-place-foot:not(:has([hidden])) .btn-primary-action {
+    flex-basis: 100%;
+  }
+  body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar.app-bottom-bar {
+    align-self: flex-start;
+    width: 40%;
+    border-top: 0;
+    background: transparent;
+  }
+  body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar > .dock-bar {
+    column-gap: 2px;
+    padding: 0 2px;
+  }
+  body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar .dock-action-btn {
+    padding-inline: 6px;
+  }
+  #viewExercise:has(.tab-place-grid) #centralStageCard .stage-sub {
+    display: none;
+  }
+  #viewExercise:has(.tab-place-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: block;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-place-grid) #centralStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.4px;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0.3rem;
+    width: 34px;
+    height: 34px;
+    margin-block: auto;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-place-grid) #centralStageCard :is(.stage-main, .stage-desc) {
+    padding-inline: 2.1rem 0;
+  }
+}

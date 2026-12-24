@@ -338,7 +338,8 @@
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
     for (const [mode, guide, instrument] of [["tab-read", "tablature"], ["tab-ear", "tablature-ear"], ["tab-symbols", "tablature-symbols"],
-      ["tab-chords", "tablature-chords"], ["tab-read", "tablature", "bass"], ["tab-ear", "tablature-ear", "bass"]]) {
+      ["tab-chords", "tablature-chords"], ["tab-place", "tablature-place"], ["tab-read", "tablature", "bass"], ["tab-ear", "tablature-ear", "bass"],
+      ["tab-place", "tablature-place", "bass"]]) {
       const openPage = () => {
         B.state.settings.tabInstrument = instrument || "guitar";
         w.openCategoryPage("notation", { sectionId: "tab-read" });

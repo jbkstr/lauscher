@@ -923,6 +923,7 @@ function resetCentralStage() {
     if (mode === "tab-ear") renderTabEarStage(ex);
     else if (mode === "tab-symbols") renderTabSymbolsStage(ex);
     else if (mode === "tab-chords") renderTabChordsStage(ex);
+    else if (mode === "tab-place") renderTabPlaceStage(ex);
     else renderTabReadStage(ex);
     return;
   }

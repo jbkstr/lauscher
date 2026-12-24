@@ -231,6 +231,9 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "tab-place": {
+      en: "Tablature • Find the frets"
+    },
     "tab-chords": {
       en: "Tablature • Chords in tabs",
       fr: "Tablature • Accords en tablature",

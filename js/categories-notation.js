@@ -15,7 +15,7 @@ function getNotationIntervalMenuItem() {
   };
 }
 
-const TABLATURE_PAGE_MODES = Object.freeze(["tab-read", "tab-ear", "tab-symbols", "tab-chords"]);
+const TABLATURE_PAGE_MODES = Object.freeze(["tab-read", "tab-ear", "tab-symbols", "tab-chords", "tab-place"]);
 let tablaturePageMode = "tab-read";
 let tablaturePageLastMode = "";
 
@@ -38,7 +38,7 @@ function bindTablaturePageSwitch(container, render) {
   });
 }
 
-/** Auswahl „Gitarre/Bass“, gilt für „Lesen“ und „Hören“ gemeinsam und bleibt gespeichert (Übungsstand) */
+/** Auswahl „Gitarre/Bass“, gilt für „Lesen“, „Hören“ und „Setzen“ gemeinsam und bleibt gespeichert (Übungsstand) */
 function bindTabInstrumentSwitch(container, render) {
   container.querySelectorAll("[data-tab-instrument-choice]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -53,8 +53,10 @@ function bindTabInstrumentSwitch(container, render) {
 }
 
 /** Zweite Zeile der Auswahlkarte. Der Hinweis steht hier, denn Beschreibungen blendet der Schalter „Details“ aus. */
-function renderTabInstrumentSwitchHtml() {
+function renderTabInstrumentSwitchHtml(mode = "") {
   const instrument = getTabInstrument();
+  const tips = [tr("Mit Kopfhörern hörst du die tiefen Basstöne am besten.", "You hear the low bass notes best with headphones.")];
+  if (mode === "tab-place") tips.push(tr("Die Stufen 3 bis 5 gibt es nur für Gitarre.", "Levels 3 to 5 are for guitar only."));
   const choices = [["guitar", tr("Gitarre", "Guitar")], ["bass", tr("Bass", "Bass")]];
   return `
       <div class="notation-key-quick-group tab-instrument-group">
@@ -64,11 +66,11 @@ function renderTabInstrumentSwitchHtml() {
               data-tab-instrument-choice="${key}" aria-pressed="${key === instrument}">${escapeHtml(label)}</button>
           `).join("")}
         </div>
-        ${instrument === "bass" ? `<p class="tab-instrument-tip">${escapeHtml(tr("Mit Kopfhörern hörst du die tiefen Basstöne am besten.", "You hear the low bass notes best with headphones."))}</p>` : ""}
+        ${instrument === "bass" ? `<p class="tab-instrument-tip">${escapeHtml(tips.join(" "))}</p>` : ""}
       </div>`;
 }
 
-/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen/Akkorde“ mit den Stufen, darunter Anleitung und Wissensmodul */
+/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen/Akkorde/Setzen“ mit den Stufen, darunter Anleitung und Wissensmodul */
 function renderTablaturePageHtml() {
   const pageMode = getTablaturePageMode();
   const pages = {
@@ -91,6 +93,11 @@ function renderTablaturePageHtml() {
       tab: tr("Akkorde", "Chords"), title: tr("Akkorde im Tab", "Chords in tabs"),
       desc: tr("Erkenne am Zahlenbild, welcher Akkord im Tab steht.", "Recognize the chord from its pattern of numbers."),
       levelLabel: tabChordsLevelLabel, levelDesc: tabChordsLevelDesc
+    },
+    "tab-place": {
+      tab: tr("Setzen", "Frets"), title: tr("Griffe setzen", "Find the frets"),
+      desc: tr("Setze Töne und Akkorde selbst auf dem Griffbrett.", "Place notes and chords on the fretboard yourself."),
+      levelLabel: tabPlaceLevelLabel, levelDesc: tabPlaceLevelDesc
     }
   };
   const page = pages[pageMode];
@@ -114,7 +121,7 @@ function renderTablaturePageHtml() {
               data-tablature-page="${mode}" aria-pressed="${mode === pageMode}">${escapeHtml(pages[mode].tab)}</button>
           `).join("")}
         </div>
-      </div>${TAB_INSTRUMENT_MODES.includes(pageMode) ? renderTabInstrumentSwitchHtml() : ""}
+      </div>${TAB_INSTRUMENT_MODES.includes(pageMode) ? renderTabInstrumentSwitchHtml(pageMode) : ""}
     </div>
     <div class="subpage-section">
       <h3 class="subpage-section-title">${escapeHtml(page.title)}</h3>
@@ -431,7 +438,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     {
       id: "tab-read",
       title: tr("Tabulatur", "Tablature"),
-      desc: tr("Lies Zahlen und Akkorde, finde Tabs nach Gehör und lerne die Spielzeichen.", "Read numbers and chords, find tabs by ear and learn the playing signs."),
+      desc: tr("Lies Zahlen und Akkorde, finde Tabs nach Gehör, lerne die Spielzeichen und setze Griffe selbst.", "Read numbers and chords, find tabs by ear, learn the playing signs and place notes yourself."),
       meta: tf("{n} Stufen", "{n} Levels", { n: TABLATURE_PAGE_MODES.reduce((sum, mode) => sum + getExerciseModeSpec(mode).levels.length, 0) })
     }
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));

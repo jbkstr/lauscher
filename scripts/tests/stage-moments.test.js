@@ -345,8 +345,8 @@ module.exports = (t) => {
 
   t.test("Bühnen-Wartezeit: Wer eine richtige Antwort zählt, hält auch sein automatisches Weiter an", { tier: "fast" }, () => {
     // Singen, MIDI und Klopfen erreicht der Durchlauf in answers.test.js nicht. Notenlesen rückt bewusst ohne Halt weiter
-    // (drei Wege), Jazzphrasen teilen sich einen Weiter-Timer.
-    const withoutHold = { "js/exercise-notation.js": 3, "js/jazz-phrases.js": 1 };
+    // (drei Wege), Jazzphrasen teilen sich einen Weiter-Timer, „Griffe setzen“ nutzt den aus js/tab-chords.js.
+    const withoutHold = { "js/exercise-notation.js": 3, "js/jazz-phrases.js": 1, "js/tab-place.js": 1 };
     const problems = [];
     let files = 0;
     for (const file of fs.readdirSync(path.join(ROOT, "js")).filter(name => name.endsWith(".js")).map(name => `js/${name}`)) {

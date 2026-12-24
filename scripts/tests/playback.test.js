@@ -11,7 +11,8 @@ const { scanValue } = require("./lib/invariants.js");
 // „… treffen“ startet das Mikrofon (eigene Tests in der Suite sing); Notensymbole spielen bewusst nichts (Tipp statt Klang)
 const SKIP_PLAYBACK_KINDS = new Set(["sing"]);
 // „Spielzeichen“ klingen erst in Stufe 3 „Nach Gehör“
-const isSilentMode = (mode, level) => mode === "notation-symbols" || (mode === "tab-symbols" && level !== 3);
+// „Griffe setzen“ spielt bei Akkorden nur den eigenen Griff, ohne gesetzte Töne also nichts
+const isSilentMode = (mode, level) => mode === "notation-symbols" || (mode === "tab-symbols" && level !== 3) || (mode === "tab-place" && level > 2);
 // Dauerklang bis zum Stopp bzw. bis zum Auto-Stopp der echten Engine (120 s Rauschen, Stereobild-Schleife) –
 // ohne AudioContext meldet die Engine das Ende nicht, isPlaying bleibt hier also absichtlich true
 const CONTINUOUS_MODES = new Set(["prod-eq-noise", "prod-soundstage"]);

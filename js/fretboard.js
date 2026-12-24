@@ -131,8 +131,6 @@ const _fb = {
   scaleBoxes: [],
   // Runtime
   timers: [],
-  vibrations: new Map(),
-  vibeRafId: null,
   voicingCache: new Map(),
   bound: false
 };
@@ -146,6 +144,7 @@ const FB_STRING_VIBE_CFG = [
   { width: 1.5, maxAmp: 1.85, freq: 0.116, wound: false },
   { width: 1.2, maxAmp: 1.55, freq: 0.136, wound: false }
 ];
+const FB_VIBE_MIN_MS = 320;
 
 function isFretboardReducedMotion() {
   try {
@@ -155,7 +154,7 @@ function isFretboardReducedMotion() {
   }
 }
 
-function resetFretboardStringWire(row) {
+function resetStringVibrationRow(row) {
   if (!row) return;
   row.classList.remove("is-vibrating");
   const wire = row.querySelector(".fb-string-wire");
@@ -166,20 +165,10 @@ function resetFretboardStringWire(row) {
   row.querySelector(".fb-string-vibe-svg")?.remove();
 }
 
-function stopFretboardStringVibrations() {
-  if (_fb.vibeRafId !== null) {
-    cancelAnimationFrame(_fb.vibeRafId);
-    _fb.vibeRafId = null;
-  }
-  _fb.vibrations.clear();
-  document.querySelectorAll("#fbNeckHost .fb-string-row").forEach(resetFretboardStringWire);
-}
-
-function ensureFretboardVibeSvg(row, stringIdx) {
+function ensureStringVibrationSvg(row, cfg) {
   let svg = row.querySelector(".fb-string-vibe-svg");
   if (svg) return svg;
   const ns = "http://www.w3.org/2000/svg";
-  const cfg = FB_STRING_VIBE_CFG[stringIdx] || FB_STRING_VIBE_CFG[3];
   svg = document.createElementNS(ns, "svg");
   svg.setAttribute("class", `fb-string-vibe-svg${cfg.wound ? " is-wound" : ""}`);
   svg.setAttribute("aria-hidden", "true");
@@ -203,93 +192,102 @@ function ensureFretboardVibeSvg(row, stringIdx) {
   return svg;
 }
 
-function stepFretboardStringVibrations(nowMs) {
-  _fb.vibeRafId = null;
-  const host = document.getElementById("fbNeckHost");
-  if (!host || !host.isConnected || _fb.vibrations.size === 0) {
-    if (_fb.vibrations.size > 0 && (!host || !host.isConnected)) {
-      _fb.vibrations.clear();
-    }
-    return;
+/** Ein Bild der schwingenden Saite. geometry: width, height, startX (ab hier schwingt sie), bridgeX (Steg), ampScale */
+function drawStringVibration(row, vibe, elapsed, cfg, { width, height, startX, bridgeX, ampScale = 1 }) {
+  const reducedMotion = isFretboardReducedMotion();
+  const progress = Math.max(0, Math.min(1, elapsed / vibe.durationMs));
+  const env = Math.exp(-3.3 * progress) * (1 - progress * 0.25);
+  // Kurze gegriffene Saiten in hohen Bünden schwingen minimal straffer aus
+  const fretDamp = Math.max(0.58, 1 - vibe.fret * 0.025);
+  const amp = reducedMotion ? 0 : cfg.maxAmp * ampScale * fretDamp * env;
+  const dy = amp * Math.sin(elapsed * cfg.freq * (1 + vibe.fret * 0.035));
+
+  // Ruhender Saitenteil links vom gegriffenen Bund bleibt still
+  row.classList.add("is-vibrating");
+  const wire = row.querySelector(".fb-string-wire");
+  if (wire) {
+    wire.style.right = "auto";
+    wire.style.width = `${startX}px`;
   }
 
-  const reducedMotion = isFretboardReducedMotion();
-  const toDelete = [];
+  const svg = ensureStringVibrationSvg(row, cfg);
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  const midY = height / 2;
+  const ctrlX = startX + (bridgeX - startX) * 0.46;
 
-  _fb.vibrations.forEach((vibe, stringIdx) => {
-    const row = host.querySelector(`.fb-string-row[data-string-idx="${stringIdx}"]`);
-    const elapsed = nowMs - vibe.startMs;
-    if (!row || elapsed >= vibe.durationMs) {
-      resetFretboardStringWire(row);
-      toDelete.push(stringIdx);
-      return;
-    }
+  const core = svg.querySelector(".fb-string-vibe-core");
+  const halo = svg.querySelector(".fb-string-vibe-halo");
 
-    const totalW = Math.max(FB_MAX_FRET * FB_FRET_PX, row.clientWidth - 58);
-    const startX = vibe.fret > 0 ? Math.min(totalW - 12, vibe.fret * FB_FRET_PX - 4) : 0;
-    const spanW = Math.max(12, totalW - startX);
-    const progress = Math.max(0, Math.min(1, elapsed / vibe.durationMs));
-    const env = Math.exp(-3.3 * progress) * (1 - progress * 0.25);
-
-    const cfg = FB_STRING_VIBE_CFG[stringIdx] || FB_STRING_VIBE_CFG[3];
-    // Kurze gegriffene Saiten in hohen Bünden schwingen minimal straffer aus
-    const fretDamp = Math.max(0.58, 1 - vibe.fret * 0.025);
-    const amp = reducedMotion ? 0 : cfg.maxAmp * fretDamp * env;
-    const dy = amp * Math.sin(elapsed * cfg.freq * (1 + vibe.fret * 0.035));
-
-    // Ruhender Saitenteil links vom gegriffenen Bund bleibt still
-    row.classList.add("is-vibrating");
-    const wire = row.querySelector(".fb-string-wire");
-    if (wire) {
-      wire.style.right = "auto";
-      wire.style.width = `${startX}px`;
-    }
-
-    const svg = ensureFretboardVibeSvg(row, stringIdx);
-    svg.setAttribute("viewBox", `0 0 ${totalW} 34`);
-    const midY = 17;
-    // Virtueller Steg rechts außerhalb des sichtbaren 15. Bunds → natürliche Biegung ohne Knick am Rand
-    const bridgeX = totalW + 170;
-    const ctrlX = startX + (bridgeX - startX) * 0.46;
-
-    const core = svg.querySelector(".fb-string-vibe-core");
-    const halo = svg.querySelector(".fb-string-vibe-halo");
-
-    if (core) {
-      core.setAttribute("d", `M ${startX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY + dy).toFixed(2)} ${bridgeX} ${midY}`);
-      core.style.opacity = String(0.88 + 0.12 * env);
-    }
-    if (halo) {
-      const hEnv = reducedMotion ? (cfg.width * 0.6 + 1.4 * env) : (Math.max(cfg.width * 0.5, amp * 0.92 + cfg.width * 0.45));
-      halo.setAttribute(
-        "d",
-        `M ${startX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY - hEnv).toFixed(2)} ${bridgeX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY + hEnv).toFixed(2)} ${startX} ${midY} Z`
-      );
-      halo.style.opacity = String((reducedMotion ? 0.34 : 0.24) * env);
-    }
-  });
-
-  toDelete.forEach(s => _fb.vibrations.delete(s));
-
-  if (_fb.vibrations.size > 0) {
-    _fb.vibeRafId = requestAnimationFrame(stepFretboardStringVibrations);
+  if (core) {
+    core.setAttribute("d", `M ${startX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY + dy).toFixed(2)} ${bridgeX} ${midY}`);
+    core.style.opacity = String(0.88 + 0.12 * env);
+  }
+  if (halo) {
+    const hEnv = reducedMotion ? (cfg.width * 0.6 + 1.4 * env) : (Math.max(cfg.width * 0.5, amp * 0.92 + cfg.width * 0.45));
+    halo.setAttribute(
+      "d",
+      `M ${startX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY - hEnv).toFixed(2)} ${bridgeX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY + hEnv).toFixed(2)} ${startX} ${midY} Z`
+    );
+    halo.style.opacity = String((reducedMotion ? 0.34 : 0.24) * env);
   }
 }
+
+/**
+ * Schwingende Saiten eines Griffbretts, genutzt vom Werkzeug und von js/tab-input.js. Die Zeilen werden in jedem Bild neu
+ * gesucht, sie dürfen also zwischendurch neu gezeichnet werden.
+ * getRow(s) → Zeile oder null, getConfig(s) → Eintrag wie in FB_STRING_VIBE_CFG, getGeometry(row, fret) → Maße in px
+ */
+function createStringVibrations({ getRow, getConfig, getGeometry }) {
+  const active = new Map();
+  let rafId = null;
+
+  const step = nowMs => {
+    rafId = null;
+    active.forEach((vibe, s) => {
+      const row = getRow(s);
+      const elapsed = nowMs - vibe.startMs;
+      if (row && elapsed < vibe.durationMs) {
+        drawStringVibration(row, vibe, elapsed, getConfig(s), getGeometry(row, vibe.fret));
+        return;
+      }
+      resetStringVibrationRow(row);
+      active.delete(s);
+    });
+    if (active.size > 0) rafId = requestAnimationFrame(step);
+  };
+
+  return {
+    pluck(s, fret, durationMs) {
+      const startMs = (typeof performance !== "undefined" && typeof performance.now === "function") ? performance.now() : Date.now();
+      active.set(s, { fret, startMs, durationMs: Math.max(FB_VIBE_MIN_MS, durationMs) });
+      if (rafId === null) rafId = requestAnimationFrame(step);
+    },
+    stop() {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = null;
+      active.forEach((_, s) => resetStringVibrationRow(getRow(s)));
+      active.clear();
+    }
+  };
+}
+
+const fretboardVibrations = createStringVibrations({
+  getRow: s => document.querySelector(`#fbNeckHost .fb-string-row[data-string-idx="${s}"]`),
+  getConfig: s => FB_STRING_VIBE_CFG[s] || FB_STRING_VIBE_CFG[3],
+  getGeometry(row, fret) {
+    const width = Math.max(FB_MAX_FRET * FB_FRET_PX, row.clientWidth - 58);
+    return {
+      width, height: 34,
+      startX: fret > 0 ? Math.min(width - 12, fret * FB_FRET_PX - 4) : 0,
+      bridgeX: width + 170 // Steg rechts außerhalb des sichtbaren 15. Bunds → natürliche Biegung ohne Knick am Rand
+    };
+  }
+});
 
 function vibrateFretboardString(stringIdx, fret = 0, durationMs = 1050) {
   if (!Number.isInteger(stringIdx) || stringIdx < 0 || stringIdx > 5) return;
   const safeFret = Number.isFinite(fret) ? Math.max(0, Math.min(FB_MAX_FRET, Math.round(fret))) : 0;
-  const nowMs = (typeof performance !== "undefined" && typeof performance.now === "function")
-    ? performance.now()
-    : Date.now();
-  _fb.vibrations.set(stringIdx, {
-    fret: safeFret,
-    startMs: nowMs,
-    durationMs: Math.max(320, durationMs)
-  });
-  if (_fb.vibeRafId === null) {
-    _fb.vibeRafId = requestAnimationFrame(stepFretboardStringVibrations);
-  }
+  fretboardVibrations.pluck(stringIdx, safeFret, durationMs);
 }
 
 function getFretboardTuning() {
@@ -321,7 +319,7 @@ function clearFretboardTimers() {
   _fb.timers.forEach(id => clearTimeout(id));
   _fb.timers = [];
   document.querySelectorAll("#fbNeckHost .is-playing, #fbTabStrip .is-playing").forEach(el => el.classList.remove("is-playing"));
-  stopFretboardStringVibrations();
+  fretboardVibrations.stop();
 }
 
 function pulseFretboardPosition(stringIdx, fret, durationMs = 360, vibeDurationMs = null) {

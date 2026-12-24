@@ -33,7 +33,7 @@ GROUP_SECONDS = {"main": 3, "tools": 8, "knowledge": 3, "knowledge-detail": 60, 
 TOOLS = {"metronome", "tuner", "tuner-dsp", "freeplay", "fretboard", "nashville", "capo", "drone",
          "transpose", "piano-guide", "warmup"}
 EXERCISE = {"exercises", "exercise-stage", "exercise-notation", "playback", "generators", "sing-match", "sing-melody", "sing-sight",
-            "voice-dictation", "voice-listening", "tab-read", "tab-ear", "tab-phrases", "tab-symbols", "tab-chords", "notation-two-voice", "cadence-dictation", "soundstage", "intonation", "midi-play", "tutorial", "notation", "pitch-capture"}
+            "voice-dictation", "voice-listening", "tab-read", "tab-ear", "tab-phrases", "tab-symbols", "tab-chords", "tab-input", "tab-place", "notation-two-voice", "cadence-dictation", "soundstage", "intonation", "midi-play", "tutorial", "notation", "pitch-capture"}
 JS_GROUPS = {
     "categories": ["categories"],
     "exam": ["exams"],
