@@ -8672,15 +8672,15 @@ registerColocatedPhrases({
     tr: "Dinle: Sesler yukarıda sırayla akıyor.",
     ar: "استمع: تتوالى النغمات بالأعلى واحدة تلو الأخرى."
   },
-  "Jetzt wird Ton für Ton auf der Klaviatur nachgespielt – jede grüne Taste löst den nächsten Platz.": {
-    fr: "On rejoue maintenant note par note sur le clavier — chaque touche verte valide l’emplacement suivant.",
-    es: "Ahora se toca nota a nota en el teclado — cada tecla verde completa el siguiente lugar.",
-    it: "Ora si risuona nota per nota sulla tastiera – ogni tasto verde completa la posizione successiva.",
-    pl: "Teraz odtwarzamy dźwięk po dźwięku na klawiaturze — każdy zielony klawisz uzupełnia kolejne miejsce.",
-    uk: "Тепер граємо нота за нотою на клавіатурі — кожна зелена клавіша заповнює наступне місце.",
-    ur: "اب کی بورڈ پر ایک ایک سُر بجایا جا رہا ہے — ہر سبز کلید اگلی جگہ مکمل کرتی ہے۔",
-    tr: "Şimdi klavyede ses ses tekrar çalınıyor – her yeşil tuş bir sonraki yeri açar.",
-    ar: "الآن يُعزف اللحن نغمةً تلو أخرى على لوحة المفاتيح – كل مفتاح أخضر يحلّ الخانة التالية."
+  "Jetzt wird Ton für Ton auf der Klaviatur nachgespielt – jede richtige Taste löst den nächsten Platz.": {
+    fr: "On rejoue maintenant note par note sur le clavier — chaque bonne touche valide l’emplacement suivant.",
+    es: "Ahora se toca nota a nota en el teclado — cada tecla correcta completa el siguiente lugar.",
+    it: "Ora si risuona nota per nota sulla tastiera – ogni tasto giusto completa la posizione successiva.",
+    pl: "Teraz odtwarzamy dźwięk po dźwięku na klawiaturze — każdy właściwy klawisz uzupełnia kolejne miejsce.",
+    uk: "Тепер граємо нота за нотою на клавіатурі — кожна правильна клавіша заповнює наступне місце.",
+    ur: "اب کی بورڈ پر ایک ایک سُر بجایا جا رہا ہے — ہر درست کلید اگلی جگہ مکمل کرتی ہے۔",
+    tr: "Şimdi klavyede ses ses tekrar çalınıyor – her doğru tuş bir sonraki yeri açar.",
+    ar: "الآن يُعزف اللحن نغمةً تلو أخرى على لوحة المفاتيح – كل مفتاح صحيح يحلّ الخانة التالية."
   },
   "So funktioniert: Melodie-Diktat": {
     fr: "Comment ça marche : Dictée mélodique",
@@ -8792,15 +8792,15 @@ registerColocatedPhrases({
     tr: "Dinle ve pede bak: Önce ön sayım, sonra ped tam her hedef vuruşta parlar.",
     ar: "استمع وانظر إلى اللوحة: أولًا العدّ التمهيدي، ثم تومض اللوحة بالضبط عند كل نبضة مستهدفة."
   },
-  "Schau genau hin: Immer wenn das Pad grün aufblitzt, wird geklopft!": {
-    fr: "Regardez bien : on frappe le pad à chaque éclair vert !",
-    es: "¡Fíjate bien: se toca el pad cada vez que destella en verde!",
-    it: "Guarda bene: ogni volta che il pad lampeggia di verde, si batte!",
-    pl: "Patrz uważnie: uderzamy w pad za każdym razem, gdy błyśnie na zielono!",
-    uk: "Дивись уважно: натискай пед щоразу, коли він спалахує зеленим!",
-    ur: "غور سے دیکھیں: جب بھی پیڈ سبز چمکے، تبھی ٹیپ کرنا ہے!",
-    tr: "Dikkatle bak: Ped ne zaman yeşil parlarsa o an vurulur!",
-    ar: "انتبه جيدًا: في كل مرة تومض فيها اللوحة بالأخضر، حان وقت النقر!"
+  "Schau genau hin: Immer wenn das Pad aufblitzt, wird geklopft!": {
+    fr: "Regardez bien : on frappe le pad à chaque éclair !",
+    es: "¡Fíjate bien: se toca el pad cada vez que destella!",
+    it: "Guarda bene: ogni volta che il pad lampeggia, si batte!",
+    pl: "Patrz uważnie: uderzamy w pad za każdym razem, gdy błyśnie!",
+    uk: "Дивись уважно: натискай пед щоразу, коли він спалахує!",
+    ur: "غور سے دیکھیں: جب بھی پیڈ چمکے، تبھی ٹیپ کرنا ہے!",
+    tr: "Dikkatle bak: Ped ne zaman parlarsa o an vurulur!",
+    ar: "انتبه جيدًا: في كل مرة تومض فيها اللوحة، حان وقت النقر!"
   },
   "So funktioniert: Taktart & Groove": {
     fr: "Comment ça marche : Mesure & Groove",
@@ -8872,15 +8872,15 @@ registerColocatedPhrases({
     tr: "Dizekte soldaki ilk notaya bak (değiştirici işaretler dâhil).",
     ar: "انظر إلى النغمة الأولى على يسار المدرج (بما في ذلك علامات التحويل)."
   },
-  "Diese Note ist {lbl} – tippe die grün markierte Taste, dann rückt die nächste Note nach.": {
-    fr: "Cette note est {lbl} — touchez la touche verte et la note suivante avance.",
-    es: "Esta nota es {lbl} — toca la tecla verde y avanzará la siguiente nota.",
-    it: "Questa nota è {lbl} – tocca il tasto evidenziato in verde e avanza la nota successiva.",
-    pl: "Ta nuta to {lbl} — dotknij zielonego klawisza, a pojawi się kolejna nuta.",
-    uk: "Ця нота — {lbl}, натисни зелену клавішу, і з’явиться наступна нота.",
-    ur: "یہ نوٹ {lbl} ہے — سبز کلید دبائیں تو اگلا نوٹ سامنے آ جائے گا۔",
-    tr: "Bu nota {lbl} – yeşil işaretli tuşa dokun, ardından bir sonraki nota gelir.",
-    ar: "هذه النغمة هي {lbl} – انقر على المفتاح المحدد بالأخضر لتنتقل إلى النغمة التالية."
+  "Diese Note ist {lbl} – tippe die markierte Taste, dann rückt die nächste Note nach.": {
+    fr: "Cette note est {lbl} — touchez la touche marquée et la note suivante avance.",
+    es: "Esta nota es {lbl} — toca la tecla marcada y avanzará la siguiente nota.",
+    it: "Questa nota è {lbl} – tocca il tasto evidenziato e avanza la nota successiva.",
+    pl: "Ta nuta to {lbl} — dotknij zaznaczonego klawisza, a pojawi się kolejna nuta.",
+    uk: "Ця нота — {lbl}, натисни позначену клавішу, і з’явиться наступна нота.",
+    ur: "یہ نوٹ {lbl} ہے — نشان زدہ کلید دبائیں تو اگلا نوٹ سامنے آ جائے گا۔",
+    tr: "Bu nota {lbl} – işaretli tuşa dokun, ardından bir sonraki nota gelir.",
+    ar: "هذه النغمة هي {lbl} – انقر على المفتاح المحدد لتنتقل إلى النغمة التالية."
   },
   "So funktioniert: Akkorde lesen": {
     fr: "Comment ça marche : Lecture d’accords",
@@ -9122,15 +9122,15 @@ registerColocatedPhrases({
     tr: "Şimdi ölçüyle birlikte vur!",
     ar: "انقر مع الإيقاع الآن!"
   },
-  "Jedes grüne Aufblitzen = 1 Tippen": {
-    fr: "Chaque éclair vert = 1 appui",
-    es: "Cada destello verde = 1 toque",
-    it: "Ogni lampo verde = 1 tocco",
-    pl: "Każdy zielony błysk = 1 dotknięcie",
-    uk: "Кожен зелений спалах = 1 натискання",
-    ur: "ہر سبز چمک = 1 ٹیپ",
-    tr: "Her yeşil parlayış = 1 dokunuş",
-    ar: "كل وميض أخضر = نقرة واحدة"
+  "Jedes Aufblitzen = 1 Tippen": {
+    fr: "Chaque éclair = 1 appui",
+    es: "Cada destello = 1 toque",
+    it: "Ogni lampo = 1 tocco",
+    pl: "Każdy błysk = 1 dotknięcie",
+    uk: "Кожен спалах = 1 натискання",
+    ur: "ہر چمک = 1 ٹیپ",
+    tr: "Her parlayış = 1 dokunuş",
+    ar: "كل وميض = نقرة واحدة"
   },
   "Jetzt ist der EQ-Boost aktiv – hörst du, welches Frequenzband hervortritt?": {
     fr: "Le boost EQ est actif — entendez-vous quelle bande ressort ?",
@@ -11286,15 +11286,15 @@ registerColocatedPhrases({
     fr: "À toi – touche la réponse !", es: "¡Tu turno: toca la respuesta!", it: "Tocca a te: premi la risposta!", pl: "Teraz ty – stuknij odpowiedź!",
     uk: "Тепер ти — торкнись відповіді!", ur: "اب آپ کی باری – جواب پر ٹیپ کریں!", tr: "Sıra sende – cevaba dokun!", ar: "دورك الآن – انقر على الإجابة!"
   },
-  "Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.": {
-    fr: "C’était {lbl} ! Touche toi-même la tuile verte ci-dessous.",
-    es: "¡Era {lbl}! Toca tú mismo la ficha verde de abajo.",
-    it: "Era {lbl}! Tocca tu stesso la casella verde qui sotto.",
-    pl: "To było: {lbl}! Stuknij samodzielnie zielony kafelek poniżej.",
-    uk: "Це було «{lbl}»! Торкнись зеленої плитки нижче.",
-    ur: "یہ {lbl} تھا! نیچے سبز روشن ٹائل پر خود ٹیپ کریں۔",
-    tr: "Bu {lbl} idi! Aşağıda yeşil parlayan kutucuğa kendin dokun.",
-    ar: "كانت هذه {lbl}! انقر بنفسك على البطاقة الخضراء المضيئة بالأسفل."
+  "Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.": {
+    fr: "C’était {lbl} ! Touche toi-même la tuile lumineuse ci-dessous.",
+    es: "¡Era {lbl}! Toca tú mismo la ficha iluminada de abajo.",
+    it: "Era {lbl}! Tocca tu stesso la casella illuminata qui sotto.",
+    pl: "To było: {lbl}! Stuknij samodzielnie podświetlony kafelek poniżej.",
+    uk: "Це було «{lbl}»! Торкнись підсвіченої плитки нижче.",
+    ur: "یہ {lbl} تھا! نیچے روشن ٹائل پر خود ٹیپ کریں۔",
+    tr: "Bu {lbl} idi! Aşağıda parlayan kutucuğa kendin dokun.",
+    ar: "كانت هذه {lbl}! انقر بنفسك على البطاقة المضيئة بالأسفل."
   },
   "{lbl} erkannt ✓": {
     fr: "{lbl} reconnu ✓", es: "{lbl} reconocido ✓", it: "{lbl} riconosciuto ✓", pl: "Rozpoznano: {lbl} ✓",
@@ -11552,9 +11552,9 @@ registerColocatedPhrases({
     tr: "1. ölçü: sadece nabzı hisset (1 – 2 – 3 – 4)…",
     ar: "المازورة 1: اشعر بالنبض فقط (1 – 2 – 3 – 4)…"
   },
-  "Takt 2: Klopfe bei jedem grünen Punkt mit!": {
-    fr: "Mesure 2 : tape à chaque point vert !", es: "Compás 2: ¡golpea en cada punto verde!", it: "Battuta 2: batti su ogni punto verde!", pl: "Takt 2: stukaj na każdą zieloną kropkę!",
-    uk: "Такт 2: стукай на кожну зелену крапку!", ur: "بار 2: ہر سبز نقطے پر ساتھ ٹیپ کریں!", tr: "2. ölçü: her yeşil noktada eşlik et!", ar: "المازورة 2: انقر عند كل نقطة خضراء!"
+  "Takt 2: Klopfe bei jedem markierten Punkt mit!": {
+    fr: "Mesure 2 : tape à chaque point marqué !", es: "Compás 2: ¡golpea en cada punto marcado!", it: "Battuta 2: batti su ogni punto evidenziato!", pl: "Takt 2: stukaj na każdą zaznaczoną kropkę!",
+    uk: "Такт 2: стукай на кожну позначену крапку!", ur: "بار 2: ہر نشان زدہ نقطے پر ساتھ ٹیپ کریں!", tr: "2. ölçü: her işaretli noktada eşlik et!", ar: "المازورة 2: انقر عند كل نقطة مميزة!"
   },
   "Super! Genau so folgen Einzähler und Klopf-Takt aufeinander.": {
     fr: "Super ! C’est exactement ainsi que le décompte et ta mesure s’enchaînent.",
@@ -12658,9 +12658,9 @@ registerColocatedPhrases({
     fr: "À toi – touche la touche !", es: "¡Tu turno: toca la tecla!", it: "Tocca a te: premi il tasto!", pl: "Teraz ty – naciśnij klawisz!",
     uk: "Тепер ти — натисни клавішу!", ur: "اب آپ کی باری – کلید دبائیں!", tr: "Sıra sende – tuşa dokun!", ar: "دورك الآن – انقر على المفتاح!"
   },
-  "Das war {lbl}! Tippe unten auf der Klaviatur selbst auf die grün leuchtende Taste.": {
-    fr: "C’était {lbl} ! Touche toi-même la touche verte sur le clavier ci-dessous.", es: "¡Era {lbl}! Toca tú mismo la tecla verde en el teclado de abajo.", it: "Era {lbl}! Premi tu stesso il tasto verde sulla tastiera qui sotto.", pl: "To było {lbl}! Naciśnij samodzielnie zielony klawisz poniżej.",
-    uk: "Це було {lbl}! Натисни зелену клавішу на клавіатурі нижче.", ur: "یہ {lbl} تھا! نیچے کی بورڈ پر سبز روشن کلید خود دبائیں۔", tr: "Bu {lbl} idi! Aşağıdaki klavyede yeşil parlayan tuşa kendin dokun.", ar: "كانت هذه {lbl}! انقر بنفسك على المفتاح الأخضر المضيء بالأسفل."
+  "Das war {lbl}! Tippe unten auf der Klaviatur selbst auf die leuchtende Taste.": {
+    fr: "C’était {lbl} ! Touche toi-même la touche lumineuse sur le clavier ci-dessous.", es: "¡Era {lbl}! Toca tú mismo la tecla iluminada en el teclado de abajo.", it: "Era {lbl}! Premi tu stesso il tasto illuminato sulla tastiera qui sotto.", pl: "To było {lbl}! Naciśnij samodzielnie podświetlony klawisz poniżej.",
+    uk: "Це було {lbl}! Натисни підсвічену клавішу на клавіатурі нижче.", ur: "یہ {lbl} تھا! نیچے کی بورڈ پر روشن کلید خود دبائیں۔", tr: "Bu {lbl} idi! Aşağıdaki klavyede parlayan tuşa kendin dokun.", ar: "كانت هذه {lbl}! انقر بنفسك على المفتاح المضيء بالأسفل."
   },
   "{lbl} getroffen ✓": {
     fr: "{lbl} trouvé ✓", es: "{lbl} acertado ✓", it: "{lbl} centrato ✓", pl: "Trafiono {lbl} ✓",
@@ -12816,9 +12816,9 @@ registerColocatedPhrases({
     fr: "Observe la position et la clé de la note à gauche – tu vas la jouer sur le clavier.", es: "Observa la posición y la clave de la nota a la izquierda: enseguida la tocarás en el teclado.", it: "Osserva posizione e chiave della nota a sinistra: tra poco la suonerai sulla tastiera.", pl: "Przyjrzyj się pozycji i kluczowi pierwszej nuty – zaraz zagrasz ją na klawiaturze.",
     uk: "Подивись на позицію й ключ першої ноти зліва — зараз натиснеш її на клавіатурі.", ur: "بائیں پہلے نوٹ کی جگہ اور کلف دیکھیں – ابھی آپ اسے کی بورڈ پر دبائیں گے۔", tr: "Soldaki ilk notanın yerini ve anahtarını gör – birazdan klavyede basacaksın.", ar: "لاحظ موضع النغمة الأولى يسارًا ومفتاحها – ستنقرها على لوحة المفاتيح الآن."
   },
-  "Diese Note ist {lbl}! Tippe unten selbst auf die grün leuchtende Taste.": {
-    fr: "Cette note est {lbl} ! Touche toi-même la touche verte ci-dessous.", es: "¡Esta nota es {lbl}! Toca tú mismo la tecla verde abajo.", it: "Questa nota è {lbl}! Premi tu stesso il tasto verde qui sotto.", pl: "Ta nuta to {lbl}! Naciśnij samodzielnie zielony klawisz poniżej.",
-    uk: "Ця нота — {lbl}! Натисни зелену клавішу нижче.", ur: "یہ نوٹ {lbl} ہے! نیچے سبز روشن کلید خود دبائیں۔", tr: "Bu nota {lbl}! Aşağıdaki yeşil parlayan tuşa kendin dokun.", ar: "هذه النغمة هي {lbl}! انقر بنفسك على المفتاح الأخضر بالأسفل."
+  "Diese Note ist {lbl}! Tippe unten selbst auf die leuchtende Taste.": {
+    fr: "Cette note est {lbl} ! Touche toi-même la touche lumineuse ci-dessous.", es: "¡Esta nota es {lbl}! Toca tú mismo la tecla iluminada abajo.", it: "Questa nota è {lbl}! Premi tu stesso il tasto illuminato qui sotto.", pl: "Ta nuta to {lbl}! Naciśnij samodzielnie podświetlony klawisz poniżej.",
+    uk: "Ця нота — {lbl}! Натисни підсвічену клавішу нижче.", ur: "یہ نوٹ {lbl} ہے! نیچے روشن کلید خود دبائیں۔", tr: "Bu nota {lbl}! Aşağıdaki parlayan tuşa kendin dokun.", ar: "هذه النغمة هي {lbl}! انقر بنفسك على المفتاح المضيء بالأسفل."
   },
   "Note {lbl} gelesen ✓": {
     fr: "Note {lbl} lue ✓", es: "Nota {lbl} leída ✓", it: "Nota {lbl} letta ✓", pl: "Przeczytano {lbl} ✓",
@@ -13030,9 +13030,9 @@ registerColocatedPhrases({
     fr: "Observe calmement le signe ou l’indice ci-dessus – tu vas toucher la bonne réponse ci-dessous.", es: "Mira con calma el signo o la pista arriba: enseguida tocarás la respuesta abajo.", it: "Osserva con calma il segno o l’indizio sopra: tra poco sceglierai la risposta sotto.", pl: "Przyjrzyj się spokojnie znakowi lub opisowi u góry – zaraz wybierzesz odpowiedź poniżej.",
     uk: "Спокійно роздивись знак або підказку зверху — зараз обереш відповідь нижче.", ur: "اوپر نشان یا اشارے کو سکون سے دیکھیں – ابھی آپ نیچے درست جواب منتخب کریں گے۔", tr: "Yukarıdaki işarete veya ipucuna sakince bak – birazdan aşağıdan doğru cevaba dokunacaksın.", ar: "تأمّل العلامة أو الدليل بالأعلى بهدوء – ستنقر الآن على الإجابة المناسبة بالأسفل."
   },
-  "Hier passt {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.": {
-    fr: "La bonne réponse est {lbl} ! Touche toi-même la tuile verte ci-dessous.", es: "¡Aquí encaja {lbl}! Toca tú mismo la ficha verde abajo.", it: "Qui corrisponde {lbl}! Tocca tu stesso la casella verde qui sotto.", pl: "Tu pasuje {lbl}! Stuknij samodzielnie zielony kafelek poniżej.",
-    uk: "Тут підходить {lbl}! Торкнись зеленої плитки нижче.", ur: "یہاں {lbl} درست ہے! نیچے سبز روشن ٹائل پر خود ٹیپ کریں۔", tr: "Buraya {lbl} uyuyor! Aşağıda yeşil parlayan kutucuğa kendin dokun.", ar: "الإجابة المناسبة هي {lbl}! انقر بنفسك على البطاقة الخضراء بالأسفل."
+  "Hier passt {lbl}! Tippe unten selbst auf die leuchtende Kachel.": {
+    fr: "La bonne réponse est {lbl} ! Touche toi-même la tuile lumineuse ci-dessous.", es: "¡Aquí encaja {lbl}! Toca tú mismo la ficha iluminada abajo.", it: "Qui corrisponde {lbl}! Tocca tu stesso la casella illuminata qui sotto.", pl: "Tu pasuje {lbl}! Stuknij samodzielnie podświetlony kafelek poniżej.",
+    uk: "Тут підходить {lbl}! Торкнись підсвіченої плитки нижче.", ur: "یہاں {lbl} درست ہے! نیچے روشن ٹائل پر خود ٹیپ کریں۔", tr: "Buraya {lbl} uyuyor! Aşağıda parlayan kutucuğa kendin dokun.", ar: "الإجابة المناسبة هي {lbl}! انقر بنفسك على البطاقة المضيئة بالأسفل."
   },
   "Klasse! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.": {
     fr: "Super ! Tes 2 premiers exercices démarrent avec de petites aides.", es: "¡Genial! Los 2 primeros ejercicios empiezan con pequeñas ayudas.", it: "Ottimo! I primi 2 esercizi partono con un piccolo aiuto.", pl: "Świetnie! Pierwsze 2 zadania zaczną się z delikatnym wsparciem.",
@@ -13462,9 +13462,9 @@ registerColocatedPhrases({
     fr: "Note {n} sur {tot} – touche la touche !", es: "Nota {n} de {tot}: ¡toca la tecla!", it: "Nota {n} di {tot}: tocca il tasto!", pl: "Dźwięk {n} z {tot} – stuknij klawisz!",
     uk: "Нота {n} із {tot} — натисни клавішу!", ur: "سُر {n} از {tot} – کلید پر ٹیپ کریں!", tr: "Nota {n} / {tot} – tuşa dokun!", ar: "النغمة {n} من {tot} – انقر على المفتاح!"
   },
-  "Tippe unten auf die grün leuchtende Taste ({name}).": {
-    fr: "Touche la touche illuminée en vert ci-dessous ({name}).", es: "Toca abajo la tecla iluminada en verde ({name}).", it: "Tocca in basso il tasto illuminato di verde ({name}).", pl: "Stuknij podświetlony na zielono klawisz poniżej ({name}).",
-    uk: "Натисни підсвічену зеленим клавішу нижче ({name}).", ur: "نیچے سبز چمکتی ہوئی کلید ({name}) پر ٹیپ کریں۔", tr: "Aşağıda yeşil parlayan tuşa ({name}) dokun.", ar: "انقر بالأسفل على المفتاح المضيء بالأخضر ({name})."
+  "Tippe unten auf die leuchtende Taste ({name}).": {
+    fr: "Touche la touche illuminée ci-dessous ({name}).", es: "Toca abajo la tecla iluminada ({name}).", it: "Tocca in basso il tasto illuminato ({name}).", pl: "Stuknij podświetlony klawisz poniżej ({name}).",
+    uk: "Натисни підсвічену клавішу нижче ({name}).", ur: "نیچے چمکتی ہوئی کلید ({name}) پر ٹیپ کریں۔", tr: "Aşağıda parlayan tuşa ({name}) dokun.", ar: "انقر بالأسفل على المفتاح المضيء ({name})."
   },
   "Melodie nachgespielt ✓": {
     fr: "Mélodie rejouée ✓", es: "Melodía reproducida ✓", it: "Melodia risuonata ✓", pl: "Melodia zagrana ✓",
@@ -13566,13 +13566,13 @@ registerColocatedPhrases({
     fr: "Note {n}/{tot} · D’abord la touche !", es: "Nota {n}/{tot} · ¡Primero la tecla!", it: "Nota {n}/{tot} · Prima il tasto!", pl: "Dźwięk {n}/{tot} · Najpierw klawisz!",
     uk: "Нота {n}/{tot} · Спершу клавішу!", ur: "سُر {n}/{tot} · پہلے کلید!", tr: "Nota {n}/{tot} · Önce tuş!", ar: "النغمة {n}/{tot} · المفتاح أولًا!"
   },
-  "Tippe unten auf den grün leuchtenden Notenwert für diesen Ton.": {
-    fr: "Touche la durée illuminée en vert ci-dessous pour cette note.", es: "Toca abajo el valor de nota iluminado en verde para esta nota.", it: "Tocca in basso la durata illuminata di verde per questa nota.", pl: "Stuknij podświetloną na zielono wartość rytmiczną poniżej.",
-    uk: "Натисни підсвічену зеленим тривалість для цієї ноти нижче.", ur: "اس سُر کے لیے نیچے سبز چمکتے ہوئے دورانیے پر ٹیپ کریں۔", tr: "Bu nota için aşağıda yeşil parlayan nota değerine dokun.", ar: "انقر بالأسفل على القيمة الزمنية المضيئة بالأخضر لهذه النغمة."
+  "Tippe unten auf den leuchtenden Notenwert für diesen Ton.": {
+    fr: "Touche la durée illuminée ci-dessous pour cette note.", es: "Toca abajo el valor de nota iluminado para esta nota.", it: "Tocca in basso la durata illuminata per questa nota.", pl: "Stuknij podświetloną wartość rytmiczną poniżej.",
+    uk: "Натисни підсвічену тривалість для цієї ноти нижче.", ur: "اس سُر کے لیے نیچے چمکتے ہوئے دورانیے پر ٹیپ کریں۔", tr: "Bu nota için aşağıda parlayan nota değerine dokun.", ar: "انقر بالأسفل على القيمة الزمنية المضيئة لهذه النغمة."
   },
-  "Tippe zuerst auf die grün leuchtende Taste auf der Klaviatur.": {
-    fr: "Touche d’abord la touche illuminée en vert sur le clavier.", es: "Toca primero la tecla iluminada en verde en el teclado.", it: "Tocca prima il tasto illuminato di verde sulla tastiera.", pl: "Najpierw stuknij podświetlony na zielono klawisz na klawiaturze.",
-    uk: "Спершу натисни підсвічену зеленим клавішу на клавіатурі.", ur: "پہلے کی بورڈ پر سبز چمکتی ہوئی کلید پر ٹیپ کریں۔", tr: "Önce klavyede yeşil parlayan tuşa dokun.", ar: "انقر أولًا على المفتاح المضيء بالأخضر في لوحة المفاتيح."
+  "Tippe zuerst auf die leuchtende Taste auf der Klaviatur.": {
+    fr: "Touche d’abord la touche illuminée sur le clavier.", es: "Toca primero la tecla iluminada en el teclado.", it: "Tocca prima il tasto illuminato sulla tastiera.", pl: "Najpierw stuknij podświetlony klawisz na klawiaturze.",
+    uk: "Спершу натисни підсвічену клавішу на клавіатурі.", ur: "پہلے کی بورڈ پر چمکتی ہوئی کلید پر ٹیپ کریں۔", tr: "Önce klavyede parlayan tuşa dokun.", ar: "انقر أولًا على المفتاح المضيء في لوحة المفاتيح."
   },
   "Diktat gelöst ✓": {
     fr: "Dictée réussie ✓", es: "Dictado resuelto ✓", it: "Dettato risolto ✓", pl: "Dyktando rozwiązane ✓",
@@ -13786,13 +13786,13 @@ registerColocatedPhrases({
     fr: "À toi – confirme la position !", es: "¡Tu turno: confirma la posición!", it: "Tocca a te: conferma la posizione!", pl: "Teraz ty – potwierdź pozycję!",
     uk: "Тепер ти — підтвердь позицію!", ur: "اب آپ کی باری – پوزیشن کی تصدیق کریں!", tr: "Sıra sende – konumu onayla!", ar: "دورك الآن – أكّد الموقع!"
   },
-  "Die Position ist bei {lbl} eingestellt – tippe unten auf den grün leuchtenden Knopf!": {
-    fr: "La position est réglée sur {lbl} – touche le bouton illuminé en vert ci-dessous !", es: "La posición está fijada en {lbl}: ¡toca el botón iluminado en verde abajo!", it: "La posizione è impostata su {lbl}: tocca il pulsante illuminato di verde qui sotto!", pl: "Pozycja jest ustawiona na {lbl} – stuknij podświetlony na zielono przycisk poniżej!",
-    uk: "Позицію виставлено на {lbl} — натисни підсвічену зеленим кнопку нижче!", ur: "پوزیشن {lbl} پر سیٹ ہے – نیچے سبز چمکتے بٹن پر ٹیپ کریں!", tr: "Konum {lbl} olarak ayarlandı – aşağıda yeşil parlayan düğmeye dokun!", ar: "تم ضبط الموقع على {lbl} – انقر على الزر المضيء بالأخضر بالأسفل!"
+  "Die Position ist bei {lbl} eingestellt – tippe unten auf den leuchtenden Knopf!": {
+    fr: "La position est réglée sur {lbl} – touche le bouton illuminé ci-dessous !", es: "La posición está fijada en {lbl}: ¡toca el botón iluminado abajo!", it: "La posizione è impostata su {lbl}: tocca il pulsante illuminato qui sotto!", pl: "Pozycja jest ustawiona na {lbl} – stuknij podświetlony przycisk poniżej!",
+    uk: "Позицію виставлено на {lbl} — натисни підсвічену кнопку нижче!", ur: "پوزیشن {lbl} پر سیٹ ہے – نیچے چمکتے بٹن پر ٹیپ کریں!", tr: "Konum {lbl} olarak ayarlandı – aşağıda parlayan düğmeye dokun!", ar: "تم ضبط الموقع على {lbl} – انقر على الزر المضيء بالأسفل!"
   },
-  "Das Instrument sitzt bei {lbl} – tippe unten selbst auf die grün leuchtende Zone!": {
-    fr: "L’instrument se trouve à {lbl} – touche toi-même la zone illuminée en vert ci-dessous !", es: "El instrumento está en {lbl}: ¡toca tú mismo la zona iluminada en verde abajo!", it: "Lo strumento è su {lbl}: tocca tu stesso la zona illuminata di verde qui sotto!", pl: "Instrument stoi na pozycji {lbl} – stuknij podświetloną na zielono strefę poniżej!",
-    uk: "Інструмент розташований у зоні {lbl} — натисни підсвічену зеленим зону нижче!", ur: "ساز {lbl} پر ہے – نیچے سبز چمکتے ہوئے حصے پر خود ٹیپ کریں!", tr: "Enstrüman {lbl} konumunda – aşağıda yeşil parlayan bölgeye dokun!", ar: "تقع الآلة في {lbl} – انقر بنفسك على المنطقة المضيئة بالأخضر بالأسفل!"
+  "Das Instrument sitzt bei {lbl} – tippe unten selbst auf die leuchtende Zone!": {
+    fr: "L’instrument se trouve à {lbl} – touche toi-même la zone illuminée ci-dessous !", es: "El instrumento está en {lbl}: ¡toca tú mismo la zona iluminada abajo!", it: "Lo strumento è su {lbl}: tocca tu stesso la zona illuminata qui sotto!", pl: "Instrument stoi na pozycji {lbl} – stuknij podświetloną strefę poniżej!",
+    uk: "Інструмент розташований у зоні {lbl} — натисни підсвічену зону нижче!", ur: "ساز {lbl} پر ہے – نیچے چمکتے ہوئے حصے پر خود ٹیپ کریں!", tr: "Enstrüman {lbl} konumunda – aşağıda parlayan bölgeye dokun!", ar: "تقع الآلة في {lbl} – انقر بنفسك على المنطقة المضيئة بالأسفل!"
   },
   "Sauber geortet ✓": {
     fr: "Bien localisé ✓", es: "Bien ubicado ✓", it: "Localizzato bene ✓", pl: "Trafnie namierzone ✓",
@@ -14130,9 +14130,9 @@ registerColocatedPhrases({
     fr: "Écoute d’abord la note de départ.", es: "Escucha primero la nota inicial.", it: "Ascolta prima la nota iniziale.", pl: "Najpierw posłuchaj dźwięku startowego.",
     uk: "Спершу послухай початковий звук.", ur: "پہلے ابتدائی سُر سنیں۔", tr: "Önce başlangıç sesini dinle.", ar: "استمع إلى نغمة البداية أولًا."
   },
-  "Spiele {lbl} auf den grün markierten Tasten.": {
-    fr: "Joue {lbl} sur les touches marquées en vert.", es: "Toca {lbl} en las teclas marcadas en verde.", it: "Suona {lbl} sui tasti evidenziati in verde.", pl: "Zagraj {lbl} na podświetlonych na zielono klawiszach.",
-    uk: "Зіграй {lbl} на клавішах, підсвічених зеленим.", ur: "سبز نشان زدہ کلیدوں پر {lbl} بجائیں۔", tr: "Yeşil işaretli tuşlarda {lbl} çal.", ar: "اعزف {lbl} على المفاتيح المضيئة بالأخضر."
+  "Spiele {lbl} auf den markierten Tasten.": {
+    fr: "Joue {lbl} sur les touches marquées.", es: "Toca {lbl} en las teclas marcadas.", it: "Suona {lbl} sui tasti evidenziati.", pl: "Zagraj {lbl} na podświetlonych klawiszach.",
+    uk: "Зіграй {lbl} на підсвічених клавішах.", ur: "نشان زدہ کلیدوں پر {lbl} بجائیں۔", tr: "İşaretli tuşlarda {lbl} çal.", ar: "اعزف {lbl} على المفاتيح المضيئة."
   },
   "Nichts gehört – sing ruhig etwas lauter und halte den Ton 1 Sekunde (oder tippe „Ohne Mikro weiter“).": {
     fr: "Rien entendu – chante un peu plus fort pendant 1 seconde (ou touche « Continuer sans micro »).", es: "No se oyó nada: canta un poco más fuerte 1 segundo (o toca «Seguir sin micro»).", it: "Non ho sentito nulla: canta un po’ più forte per 1 secondo (o tocca «Avanti senza microfono»).", pl: "Nic nie słychać – zaśpiewaj nieco głośniej przez 1 sekundę (albo stuknij „Dalej bez mikrofonu”).",
@@ -14298,13 +14298,13 @@ registerColocatedPhrases({
     fr: "Écoute la note de départ – avec « Écouter la cible », tu peux même jeter une oreille au résultat pendant l’essai !", es: "Escucha la nota inicial: con «Escuchar objetivo» puedes incluso adelantar cómo suena tu meta.", it: "Ascolta la nota iniziale: con «Ascolta obiettivo» puoi anche sbirciare come suona la nota da cantare!", pl: "Posłuchaj dźwięku startowego – przyciskiem „Podsłuchaj cel” możesz w rundzie próbnej nawet podpatrzeć, jak brzmi cel!",
     uk: "Послухай початковий звук — кнопкою «Послухати ціль» у пробному раунді можна навіть підслухати потрібну висоту!", ur: "ابتدائی سُر سنیں – آزمائشی راؤنڈ میں «ہدف سنیں» دبا کر آپ اپنا مطلوبہ سُر بھی پہلے سن سکتے ہیں!", tr: "Başlangıç sesini dinle – deneme turunda \"Hedefi dinle\" ile hedef sesin nasıl tınladığına bile bakabilirsin!", ar: "استمع إلى نغمة البداية – ويمكنك في الجولة التجريبية النقر على «معاينة الهدف» لسماع النغمة المطلوبة مسبقًا!"
   },
-  "Jetzt du – sing ins grüne Band!": {
-    fr: "À toi – chante dans la bande verte !", es: "¡Tu turno: canta dentro de la banda verde!", it: "Tocca a te: canta nella fascia verde!", pl: "Teraz ty – zaśpiewaj w zielony pas!",
-    uk: "Тепер ти — заспівай у зелену смугу!", ur: "اب آپ کی باری – سبز پٹی میں گائیں!", tr: "Sıra sende – yeşil banda söyle!", ar: "دورك الآن – غنِّ داخل الشريط الأخضر!"
+  "Jetzt du – sing ins Zielband!": {
+    fr: "À toi – chante dans la bande cible !", es: "¡Tu turno: canta dentro de la banda objetivo!", it: "Tocca a te: canta nella fascia obiettivo!", pl: "Teraz ty – zaśpiewaj w pas docelowy!",
+    uk: "Тепер ти — заспівай у цільову смугу!", ur: "اب آپ کی باری – ہدف کی پٹی میں گائیں!", tr: "Sıra sende – hedef banda söyle!", ar: "دورك الآن – غنِّ داخل الشريط المستهدف!"
   },
-  "Tippe unten auf das Mikrofon-Pad und sing den Ton nach (das grüne Zielband hilft dir) – oder geh ohne Mikro direkt weiter.": {
-    fr: "Touche le pad micro ci-dessous et chante la note (la bande verte te guide) – ou continue sans micro.", es: "Toca el pad del micro abajo y canta la nota (la banda verde te guía), o sigue sin micrófono.", it: "Tocca il pad microfono in basso e canta la nota (la fascia verde ti guida) – oppure prosegui senza microfono.", pl: "Stuknij pad mikrofonu poniżej i zaśpiewaj dźwięk (zielony pas cię poprowadzi) – albo przejdź dalej bez mikrofonu.",
-    uk: "Натисни пед мікрофона внизу й заспівай ноту (зелена смуга підкаже висоту) — або йди далі без мікрофона.", ur: "نیچے مائیکروفون پیڈ پر ٹیپ کریں اور سُر گائیں (سبز پٹی آپ کی رہنمائی کرے گی) – یا مائیک کے بغیر آگے بڑھیں۔", tr: "Aşağıdaki mikrofon pedine dokun ve notayı söyle (yeşil hedef bandı sana rehberlik eder) – ya da mikrofonsuz devam et.", ar: "انقر على زر الميكروفون بالأسفل وغنِّ النغمة (الشريط الأخضر يوجّهك) – أو تابع مباشرة بدون ميكروفون."
+  "Tippe unten auf das Mikrofon-Pad und sing den Ton nach (das Zielband hilft dir) – oder geh ohne Mikro direkt weiter.": {
+    fr: "Touche le pad micro ci-dessous et chante la note (la bande cible te guide) – ou continue sans micro.", es: "Toca el pad del micro abajo y canta la nota (la banda objetivo te guía), o sigue sin micrófono.", it: "Tocca il pad microfono in basso e canta la nota (la fascia obiettivo ti guida) – oppure prosegui senza microfono.", pl: "Stuknij pad mikrofonu poniżej i zaśpiewaj dźwięk (pas docelowy cię poprowadzi) – albo przejdź dalej bez mikrofonu.",
+    uk: "Натисни пед мікрофона внизу й заспівай ноту (цільова смуга підкаже висоту) — або йди далі без мікрофона.", ur: "نیچے مائیکروفون پیڈ پر ٹیپ کریں اور سُر گائیں (ہدف کی پٹی آپ کی رہنمائی کرے گی) – یا مائیک کے بغیر آگے بڑھیں۔", tr: "Aşağıdaki mikrofon pedine dokun ve notayı söyle (hedef bandı sana rehberlik eder) – ya da mikrofonsuz devam et.", ar: "انقر على زر الميكروفون بالأسفل وغنِّ النغمة (الشريط المستهدف يوجّهك) – أو تابع مباشرة بدون ميكروفون."
   },
   "Proberunde geschafft ✓": {
     fr: "Essai réussi ✓", es: "Ronda de prueba completada ✓", it: "Prova completata ✓", pl: "Runda próbna zaliczona ✓",
@@ -14410,9 +14410,9 @@ registerColocatedPhrases({
     fr: "Touche les deux exemples – observe les touches au-dessus et écoute la différence !", es: "Toca ambos ejemplos: ¡mira las teclas arriba y escucha la diferencia!", it: "Tocca entrambi gli esempi: osserva i tasti sopra e ascolta la differenza!", pl: "Stuknij oba przykłady – spójrz na klawisze wyżej i posłuchaj różnicy!",
     uk: "Натисни обидва приклади — дивись на клавіші зверху й слухай різницю!", ur: "دونوں مثالوں پر ٹیپ کریں – اوپر کلیدوں کو دیکھیں اور آواز کا فرق سنیں!", tr: "İki örneğe de dokun – yukarıdaki tuşlara bak ve tını farkını dinle!", ar: "انقر على المثالين – راقب المفاتيح بالأعلى واسمع الفرق الصوتي!"
   },
-  "Klasse! Gleich drückst du dein erstes Beispiel selbst auf den grün markierten Tasten.": {
-    fr: "Super ! Juste après, tu joues toi-même ton premier exemple sur les touches vertes.", es: "¡Genial! Enseguida tocarás tú mismo tu primer ejemplo en las teclas verdes.", it: "Ottimo! Tra poco suonerai tu stesso il tuo primo esempio sui tasti verdi.", pl: "Świetnie! Zaraz sam zagrasz swój pierwszy przykład na zielonych klawiszach.",
-    uk: "Чудово! Зараз ти сам зіграєш свій перший приклад на зелених клавішах.", ur: "زبردست! ابھی آپ سبز کلیدوں پر اپنی پہلی مثال خود بجائیں گے۔", tr: "Harika! Şimdi ilk örneğini yeşil işaretli tuşlarda kendin çalacaksın.", ar: "رائع! بعد قليل ستعزف مثالك الأول بنفسك على المفاتيح المضيئة بالأخضر."
+  "Klasse! Gleich drückst du dein erstes Beispiel selbst auf den markierten Tasten.": {
+    fr: "Super ! Juste après, tu joues toi-même ton premier exemple sur les touches marquées.", es: "¡Genial! Enseguida tocarás tú mismo tu primer ejemplo en las teclas marcadas.", it: "Ottimo! Tra poco suonerai tu stesso il tuo primo esempio sui tasti evidenziati.", pl: "Świetnie! Zaraz sam zagrasz swój pierwszy przykład na zaznaczonych klawiszach.",
+    uk: "Чудово! Зараз ти сам зіграєш свій перший приклад на позначених клавішах.", ur: "زبردست! ابھی آپ نشان زدہ کلیدوں پر اپنی پہلی مثال خود بجائیں گے۔", tr: "Harika! Şimdi ilk örneğini işaretli tuşlarda kendin çalacaksın.", ar: "رائع! بعد قليل ستعزف مثالك الأول بنفسك على المفاتيح المضيئة."
   },
   "Grundstellung (C – E – G)": {
     fr: "Fondamentale (Do – Mi – Sol)", es: "Fundamental (Do – Mi – Sol)", it: "Fondamentale (Do – Mi – Sol)", pl: "Zasadnicza (C – E – G)",
@@ -14462,9 +14462,9 @@ registerColocatedPhrases({
     fr: "Note de départ (repère)", es: "Nota inicial (ancla)", it: "Nota iniziale (ancora)", pl: "Dźwięk startowy (kotwica)",
     uk: "Початковий звук (орієнтир)", ur: "ابتدائی سُر (حوالہ)", tr: "Başlangıç sesi (referans)", ar: "نغمة البداية (المرجع)"
   },
-  "lila markiert": {
-    fr: "marquée en lilas", es: "marcada en lila", it: "segnata in lilla", pl: "zaznaczony na liliowo",
-    uk: "позначено бузковим", ur: "ہلکے جامنی رنگ میں", tr: "lila işaretli", ar: "مميزة باللون الليلكي"
+  "markiert": {
+    fr: "marquée", es: "marcada", it: "evidenziata", pl: "zaznaczony",
+    uk: "позначено", ur: "نشان زدہ", tr: "işaretli", ar: "مميزة"
   },
   "Reine Quinte abwärts ↘": {
     fr: "Quinte juste descendante ↘", es: "5.ª justa descendente ↘", it: "Quinta giusta discendente ↘", pl: "Kwinta czysta w dół ↘",
@@ -14498,9 +14498,9 @@ registerColocatedPhrases({
     fr: "Retiens les demi-tons : en majeur, les petits pas sont entre les degrés 3–4 et 7–8.", es: "Recuerda los semitonos: en mayor están entre los grados 3–4 y 7–8.", it: "Ricorda i semitoni: nel maggiore i passi piccoli sono tra i gradi 3–4 e 7–8.", pl: "Zapamiętaj półtony: w dur małe kroki leżą między stopniami 3–4 i 7–8.",
     uk: "Запам’ятай півтони: у мажорі малі кроки лежать між ступенями 3–4 та 7–8.", ur: "آدھے قدم یاد رکھیں: میجر اسکیل میں چھوٹے فاصلے درجے 3–4 اور 7–8 کے درمیان ہوتے ہیں۔", tr: "Yarım adımları hatırla: majörde yarım adımlar 3–4 ve 7–8. dereceler arasındadır.", ar: "تذكّر أنصاف الدرجات: في السلم الكبير تقع بين الدرجتين 3–4 و7–8."
   },
-  "Startton als Anker nutzen: Die lila markierte Taste ist dein Ausgangspunkt – zähle oder höre von dort los.": {
-    fr: "Utilise la note de départ comme repère : la touche lilas est ton point d’appui.", es: "Usa la nota inicial como ancla: la tecla lila es tu punto de partida.", it: "Usa la nota iniziale come ancora: il tasto lilla è il tuo punto di partenza.", pl: "Traktuj dźwięk startowy jako kotwicę: liliowy klawisz to twój punkt wyjścia.",
-    uk: "Використовуй початковий звук як орієнтир: бузкова клавіша — твоя точка відліку.", ur: "ابتدائی سُر کو حوالہ بنائیں: ہلکے جامنی رنگ کی کلید آپ کا نقطہ آغاز ہے۔", tr: "Başlangıç sesini referans al: lila işaretli tuş çıkış noktan.", ar: "استخدم نغمة البداية كمرجع: المفتاح الليلكي هو نقطة انطلاقك."
+  "Startton als Anker nutzen: Die markierte Taste ist dein Ausgangspunkt – zähle oder höre von dort los.": {
+    fr: "Utilise la note de départ comme repère : la touche marquée est ton point d’appui.", es: "Usa la nota inicial como ancla: la tecla marcada es tu punto de partida.", it: "Usa la nota iniziale come ancora: il tasto evidenziato è il tuo punto di partenza.", pl: "Traktuj dźwięk startowy jako kotwicę: zaznaczony klawisz to twój punkt wyjścia.",
+    uk: "Використовуй початковий звук як орієнтир: позначена клавіша — твоя точка відліку.", ur: "ابتدائی سُر کو حوالہ بنائیں: نشان زدہ کلید آپ کا نقطہ آغاز ہے۔", tr: "Başlangıç sesini referans al: işaretli tuş çıkış noktan.", ar: "استخدم نغمة البداية كمرجع: المفتاح المميز هو نقطة انطلاقك."
   },
   "Richtung prüfen: Achte auf den Pfeil (↗ hoch nach rechts, ↘ tief nach links).": {
     fr: "Vérifie la direction : suis la flèche (↗ vers la droite, ↘ vers la gauche).", es: "Comprueba la dirección: sigue la flecha (↗ hacia la derecha, ↘ hacia la izquierda).", it: "Controlla la direzione: segui la freccia (↗ a destra in alto, ↘ a sinistra in basso).", pl: "Sprawdź kierunek: patrz na strzałkę (↗ w górę w prawo, ↘ w dół w lewo).",
@@ -14514,9 +14514,9 @@ registerColocatedPhrases({
     fr: "Écoute d’abord la note de départ", es: "Escucha primero la nota inicial", it: "Ascolta prima la nota iniziale", pl: "Najpierw posłuchaj dźwięku startowego",
     uk: "Спершу послухай початковий звук", ur: "پہلے ابتدائی سُر سنیں", tr: "Önce başlangıç sesini dinle", ar: "اسمع نغمة البداية أولًا"
   },
-  "Hör dir kurz den Ausgangston an – gleich leuchten die gesuchten Tasten grün auf und du spielst sie selbst!": {
-    fr: "Écoute brièvement la note de départ – juste après, les touches cibles s’allument en vert et c’est à toi !", es: "Escucha brevemente la nota inicial: ¡enseguida se iluminan en verde las teclas objetivo y las tocas tú!", it: "Ascolta un attimo la nota iniziale: subito dopo i tasti giusti si illuminano di verde e li suoni tu!", pl: "Posłuchaj krótko dźwięku startowego – zaraz zielone klawisze podpowiedzą cel i zagrasz go sam!",
-    uk: "Коротко послухай початковий звук — зараз потрібні клавіші засвітяться зеленим, і ти зіграєш їх сам!", ur: "مختصر طور پر ابتدائی سُر سنیں – ابھی مطلوبہ کلیدیں سبز چمکیں گی اور آپ خود بجائیں گے!", tr: "Başlangıç sesini kısaca dinle – birazdan hedef tuşlar yeşil yanacak ve kendin çalacaksın!", ar: "استمع قليلًا إلى نغمة البداية – بعد لحظات ستضيء المفاتيح المطلوبة بالأخضر لتعزفها بنفسك!"
+  "Hör dir kurz den Ausgangston an – gleich leuchten die gesuchten Tasten auf und du spielst sie selbst!": {
+    fr: "Écoute brièvement la note de départ – juste après, les touches cibles s’allument et c’est à toi !", es: "Escucha brevemente la nota inicial: ¡enseguida se iluminan las teclas objetivo y las tocas tú!", it: "Ascolta un attimo la nota iniziale: subito dopo i tasti giusti si illuminano e li suoni tu!", pl: "Posłuchaj krótko dźwięku startowego – zaraz właściwe klawisze się podświetlą i zagrasz go sam!",
+    uk: "Коротко послухай початковий звук — зараз потрібні клавіші засвітяться, і ти зіграєш їх сам!", ur: "مختصر طور پر ابتدائی سُر سنیں – ابھی مطلوبہ کلیدیں چمکیں گی اور آپ خود بجائیں گے!", tr: "Başlangıç sesini kısaca dinle – birazdan hedef tuşlar yanacak ve kendin çalacaksın!", ar: "استمع قليلًا إلى نغمة البداية – بعد لحظات ستضيء المفاتيح المطلوبة لتعزفها بنفسك!"
   },
   "Akkord greifen ({n}/{tot})!": {
     fr: "Joue l’accord ({n}/{tot}) !", es: "¡Toca el acorde ({n}/{tot})!", it: "Suona l’accordo ({n}/{tot})!", pl: "Zagraj akord ({n}/{tot})!",
@@ -14534,25 +14534,25 @@ registerColocatedPhrases({
     fr: "Joue les notes de l’accord sur ton clavier MIDI !", es: "¡Toca las notas del acorde en tu teclado MIDI!", it: "Suona le note dell’accordo sulla tua tastiera MIDI!", pl: "Naciśnij szukane dźwięki akordu na klawiaturze MIDI!",
     uk: "Натисни потрібні ноти акорду на MIDI-клавіатурі!", ur: "اپنے MIDI کی بورڈ پر مطلوبہ کارڈ کے سُر دبائیں!", tr: "MIDI klavyende hedef akor seslerine bas!", ar: "اضغط نغمات التآلف المطلوبة على لوحة MIDI!"
   },
-  "Tippe alle grün leuchtenden Akkordtöne auf der Klaviatur an!": {
-    fr: "Touche toutes les touches vertes de l’accord sur le clavier !", es: "¡Toca todas las teclas verdes del acorde en el teclado!", it: "Tocca tutti i tasti verdi dell’accordo sulla tastiera!", pl: "Stuknij wszystkie podświetlone na zielono klawisze akordu!",
-    uk: "Натисни всі підсвічені зеленим клавіші акорду на клавіатурі!", ur: "کی بورڈ پر سبز چمکتے ہوئے تمام کارڈ سُروں پر ٹیپ کریں!", tr: "Klavyede yeşil parlayan tüm akor tuşlarına dokun!", ar: "انقر على جميع مفاتيح التآلف المضيئة بالأخضر!"
+  "Tippe alle leuchtenden Akkordtöne auf der Klaviatur an!": {
+    fr: "Touche toutes les touches illuminées de l’accord sur le clavier !", es: "¡Toca todas las teclas iluminadas del acorde en el teclado!", it: "Tocca tutti i tasti illuminati dell’accordo sulla tastiera!", pl: "Stuknij wszystkie podświetlone klawisze akordu!",
+    uk: "Натисни всі підсвічені клавіші акорду на клавіатурі!", ur: "کی بورڈ پر چمکتے ہوئے تمام کارڈ سُروں پر ٹیپ کریں!", tr: "Klavyede parlayan tüm akor tuşlarına dokun!", ar: "انقر على جميع مفاتيح التآلف المضيئة!"
   },
   "Spiele als Nächstes {note} auf deinem Keyboard.": {
     fr: "Joue ensuite {note} sur ton clavier.", es: "Toca ahora {note} en tu teclado.", it: "Suona ora {note} sulla tua tastiera.", pl: "Zagraj jako następny {note} na klawiaturze.",
     uk: "Зіграй далі {note} на своїй клавіатурі.", ur: "اپنے کی بورڈ پر اگلا سُر {note} بجائیں۔", tr: "Klavyende sıradaki {note} notasını çal.", ar: "اعزف {note} تاليًا على لوحة مفاتيحك."
   },
-  "Tippe unten auf die grün leuchtende Taste ({note}).": {
-    fr: "Touche la touche illuminée en vert ci-dessous ({note}).", es: "Toca abajo la tecla iluminada en verde ({note}).", it: "Tocca in basso il tasto illuminato di verde ({note}).", pl: "Stuknij podświetlony na zielono klawisz poniżej ({note}).",
-    uk: "Натисни підсвічену зеленим клавішу нижче ({note}).", ur: "نیچے سبز چمکتی ہوئی کلید ({note}) پر ٹیپ کریں۔", tr: "Aşağıda yeşil parlayan tuşa ({note}) dokun.", ar: "انقر بالأسفل على المفتاح المضيء بالأخضر ({note})."
+  "Tippe unten auf die leuchtende Taste ({note}).": {
+    fr: "Touche la touche illuminée ci-dessous ({note}).", es: "Toca abajo la tecla iluminada ({note}).", it: "Tocca in basso il tasto illuminato ({note}).", pl: "Stuknij podświetlony klawisz poniżej ({note}).",
+    uk: "Натисни підсвічену клавішу нижче ({note}).", ur: "نیچے چمکتی ہوئی کلید ({note}) پر ٹیپ کریں۔", tr: "Aşağıda parlayan tuşa ({note}) dokun.", ar: "انقر بالأسفل على المفتاح المضيء ({note})."
   },
   "Spiele {note} auf deinem MIDI-Keyboard!": {
     fr: "Joue {note} sur ton clavier MIDI !", es: "¡Toca {note} en tu teclado MIDI!", it: "Suona {note} sulla tua tastiera MIDI!", pl: "Zagraj {note} na swojej klawiaturze MIDI!",
     uk: "Зіграй {note} на своїй MIDI-клавіатурі!", ur: "اپنے MIDI کی بورڈ پر {note} بجائیں!", tr: "MIDI klavyende {note} çal!", ar: "اعزف {note} على لوحة MIDI!"
   },
-  "Tippe unten auf die grün leuchtende Taste ({note})!": {
-    fr: "Touche la touche illuminée en vert ci-dessous ({note}) !", es: "¡Toca abajo la tecla iluminada en verde ({note})!", it: "Tocca in basso il tasto illuminato di verde ({note})!", pl: "Stuknij podświetlony na zielono klawisz poniżej ({note})!",
-    uk: "Натисни підсвічену зеленим клавішу нижче ({note})!", ur: "نیچے سبز چمکتی ہوئی کلید ({note}) پر ٹیپ کریں!", tr: "Aşağıda yeşil parlayan tuşa ({note}) dokun!", ar: "انقر بالأسفل على المفتاح المضيء بالأخضر ({note})!"
+  "Tippe unten auf die leuchtende Taste ({note})!": {
+    fr: "Touche la touche illuminée ci-dessous ({note}) !", es: "¡Toca abajo la tecla iluminada ({note})!", it: "Tocca in basso il tasto illuminato ({note})!", pl: "Stuknij podświetlony klawisz poniżej ({note})!",
+    uk: "Натисни підсвічену клавішу нижче ({note})!", ur: "نیچے چمکتی ہوئی کلید ({note}) پر ٹیپ کریں!", tr: "Aşağıda parlayan tuşa ({note}) dokun!", ar: "انقر بالأسفل على المفتاح المضيء ({note})!"
   },
   "Sauber gespielt ✓": {
     fr: "Bien joué ✓", es: "Muy bien tocado ✓", it: "Suonato bene ✓", pl: "Czysto zagrane ✓",
@@ -14566,9 +14566,9 @@ registerColocatedPhrases({
     fr: "Pars de la fondamentale et monte pas à pas.", es: "Empieza en la tónica y sube paso a paso.", it: "Parti dalla fondamentale e sali passo dopo passo.", pl: "Zacznij od prymy i idź krok po kroku w górę.",
     uk: "Почни з тоніки й рухайся крок за кроком угору.", ur: "بنیادی سُر سے شروع کریں اور قدم بہ قدم اوپر بجائیں۔", tr: "Kök sesten başla ve adım adım yukarı doğru çal.", ar: "ابدأ من النغمة الأساسية واصعد خطوة بخطوة."
   },
-  "Vom lila Startton aus in Pfeilrichtung zum Zielton!": {
-    fr: "Depuis la note lilas, va dans le sens de la flèche jusqu’à la cible !", es: "¡Desde la nota lila, ve en la dirección de la flecha hasta el objetivo!", it: "Dalla nota lilla procedi nella direzione della freccia fino alla meta!", pl: "Od liliowego startu idź zgodnie ze strzałką do dźwięku docelowego!",
-    uk: "Від бузкової початкової ноти рухайся за стрілкою до цілі!", ur: "جامنی ابتدائی سُر سے تیر کی سمت میں ہدف تک جائیں!", tr: "Lila başlangıç sesinden ok yönünde hedef notaya git!", ar: "انطلق من النغمة الليلكية باتجاه السهم نحو الهدف!"
+  "Vom markierten Startton aus in Pfeilrichtung zum Zielton!": {
+    fr: "Depuis la note de départ marquée, va dans le sens de la flèche jusqu’à la cible !", es: "¡Desde la nota inicial marcada, ve en la dirección de la flecha hasta el objetivo!", it: "Dalla nota iniziale evidenziata procedi nella direzione della freccia fino alla meta!", pl: "Od zaznaczonego dźwięku startowego idź zgodnie ze strzałką do dźwięku docelowego!",
+    uk: "Від позначеної початкової ноти рухайся за стрілкою до цілі!", ur: "نشان زدہ ابتدائی سُر سے تیر کی سمت میں ہدف تک جائیں!", tr: "İşaretli başlangıç sesinden ok yönünde hedef notaya git!", ar: "انطلق من نغمة البداية المميزة باتجاه السهم نحو الهدف!"
   },
   "Tipp: Hör dir mit ▶ nochmal den Ausgangston an.": {
     fr: "Astuce : réécoute la note de départ avec ▶.", es: "Consejo: vuelve a escuchar la nota inicial con ▶.", it: "Consiglio: riascolta la nota iniziale con ▶.", pl: "Wskazówka: posłuchaj jeszcze raz dźwięku startowego przez ▶.",

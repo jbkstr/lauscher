@@ -1576,8 +1576,8 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         "Tap both examples — watch the keys above and hear the difference!"
       ),
       contrastDoneHint: () => tr(
-        "Klasse! Gleich drückst du dein erstes Beispiel selbst auf den grün markierten Tasten.",
-        "Great! Next you’ll press your first example yourself on the glowing green keys."
+        "Klasse! Gleich drückst du dein erstes Beispiel selbst auf den markierten Tasten.",
+        "Great! Next you’ll press your first example yourself on the glowing keys."
       ),
       contrastSvg: (activeId, ex) => buildTutorialMidiPlaySvg(activeId || "overview", getMidiPlayDemoVariant(ex)),
       contrastOptions: (ex) => {
@@ -1654,7 +1654,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
             id: "root",
             tone: "lilac",
             title: tr("Startton (Anker)", "Start note (anchor)"),
-            sub: tr("lila markiert", "marked in lilac"),
+            sub: tr("markiert", "marked"),
             play: () => { if (audioEngine?.isInitialized) audioEngine.playStep([refN], 0.85, null, "interval"); }
           },
           {
@@ -1686,7 +1686,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
           ];
         }
         return [
-          tr("Startton als Anker nutzen: Die lila markierte Taste ist dein Ausgangspunkt – zähle oder höre von dort los.", "Use the root as your anchor: the lilac-marked key is your starting point."),
+          tr("Startton als Anker nutzen: Die markierte Taste ist dein Ausgangspunkt – zähle oder höre von dort los.", "Use the root as your anchor: the marked key is your starting point."),
           tr("Richtung prüfen: Achte auf den Pfeil (↗ hoch nach rechts, ↘ tief nach links).", "Check direction: follow the arrow (↗ up to the right, ↘ down to the left).")
         ];
       },
@@ -1698,8 +1698,8 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
       playPrompt: (ex) => { if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(ex); },
       listenTitle: () => tr("Erst den Ausgangston hören", "Hear the starting note first"),
       listenText: () => tr(
-        "Hör dir kurz den Ausgangston an – gleich leuchten die gesuchten Tasten grün auf und du spielst sie selbst!",
-        "Listen briefly to the starting note — next the target keys light up green and you play them yourself!"
+        "Hör dir kurz den Ausgangston an – gleich leuchten die gesuchten Tasten auf und du spielst sie selbst!",
+        "Listen briefly to the starting note — next the target keys light up and you play them yourself!"
       ),
       actTitle: (ex, ms) => {
         if (ms?.mode === "midi-chord") {
@@ -1715,19 +1715,19 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         if (ms?.mode === "midi-chord") {
           return connected
             ? tr("Drücke die gesuchten Akkordtöne auf deinem MIDI-Keyboard!", "Play the target chord tones on your MIDI keyboard!")
-            : tr("Tippe alle grün leuchtenden Akkordtöne auf der Klaviatur an!", "Tap all glowing green chord keys on the keyboard!");
+            : tr("Tippe alle leuchtenden Akkordtöne auf der Klaviatur an!", "Tap all glowing chord keys on the keyboard!");
         }
         if (ms?.mode === "midi-scale") {
           const nextMidi = ms.targetMidis?.[ms.stepIdx];
           const noteNm = Number.isFinite(nextMidi) && typeof formatMidiNoteDisplay === "function" ? formatMidiNoteDisplay(nextMidi) : "";
           return connected
             ? tf("Spiele als Nächstes {note} auf deinem Keyboard.", "Play {note} next on your keyboard.", { note: noteNm })
-            : tf("Tippe unten auf die grün leuchtende Taste ({note}).", "Tap the glowing green key below ({note}).", { note: noteNm });
+            : tf("Tippe unten auf die leuchtende Taste ({note}).", "Tap the glowing key below ({note}).", { note: noteNm });
         }
         const tgt = ex?.midiTask?.targetLabel || lbl;
         return connected
           ? tf("Spiele {note} auf deinem MIDI-Keyboard!", "Play {note} on your MIDI keyboard!", { note: tgt })
-          : tf("Tippe unten auf die grün leuchtende Taste ({note})!", "Tap the glowing green key below ({note})!", { note: tgt });
+          : tf("Tippe unten auf die leuchtende Taste ({note})!", "Tap the glowing key below ({note})!", { note: tgt });
       },
       playConfirmation: (ex) => {
         if (!ex?.midiTask || !audioEngine?.isInitialized) return;
@@ -1748,7 +1748,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         const v = getMidiPlayDemoVariant(ex);
         if (v === "chord" || v === "chord-inv") return tr("Alle Akkordtöne greifen (am Bildschirm einfach nacheinander antippen).", "Play all chord tones (on screen, tap them one by one).");
         if (v === "scale") return tr("Starte auf dem Grundton und spiele Schritt für Schritt aufwärts.", "Start on the root and step upward one note at a time.");
-        return tr("Vom lila Startton aus in Pfeilrichtung zum Zielton!", "Move from the lilac root in the arrow’s direction to the target!");
+        return tr("Vom markierten Startton aus in Pfeilrichtung zum Zielton!", "Move from the marked root in the arrow’s direction to the target!");
       },
       tipText: (ex) => {
         const task = ex?.midiTask;

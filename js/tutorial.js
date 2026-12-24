@@ -239,8 +239,8 @@ function getTutorialMeta(groupId, ex) {
           "Listen: follow the melody slots along the top."
         ),
         answerPrompt: () => tr(
-          "Jetzt wird Ton für Ton auf der Klaviatur nachgespielt – jede grüne Taste löst den nächsten Platz.",
-          "Now play back note by note on the keyboard — each green key fills the next slot."
+          "Jetzt wird Ton für Ton auf der Klaviatur nachgespielt – jede richtige Taste löst den nächsten Platz.",
+          "Now play back note by note on the keyboard — each correct key fills the next slot."
         )
       };
     case "melody-dictation":
@@ -287,8 +287,8 @@ function getTutorialMeta(groupId, ex) {
           "Listen & watch the pad: after the count-in, the pad flashes on every target beat."
         ),
         answerPrompt: () => tr(
-          "Schau genau hin: Immer wenn das Pad grün aufblitzt, wird geklopft!",
-          "Watch closely: tap the pad right whenever it flashes green!"
+          "Schau genau hin: Immer wenn das Pad aufblitzt, wird geklopft!",
+          "Watch closely: tap the pad right whenever it flashes!"
         )
       };
     case "rhythm-choice":
@@ -320,8 +320,8 @@ function getTutorialMeta(groupId, ex) {
           "Look at the leftmost note on the staff (including any key signature or accidental)."
         ),
         answerPrompt: (lbl) => tf(
-          "Diese Note ist {lbl} – tippe die grün markierte Taste, dann rückt die nächste Note nach.",
-          "This note is {lbl} — tap the green key and the next note slides in.",
+          "Diese Note ist {lbl} – tippe die markierte Taste, dann rückt die nächste Note nach.",
+          "This note is {lbl} — tap the marked key and the next note slides in.",
           { lbl }
         )
       };
@@ -454,8 +454,8 @@ function getTutorialMeta(groupId, ex) {
           "Listen to the starting note first."
         ),
         answerPrompt: (lbl) => tf(
-          "Spiele {lbl} auf den grün markierten Tasten.",
-          "Play {lbl} on the green highlighted keys.",
+          "Spiele {lbl} auf den markierten Tasten.",
+          "Play {lbl} on the highlighted keys.",
           { lbl }
         )
       };
@@ -1217,7 +1217,7 @@ function runRhythmTapTutorialDemo(ex, meta, timing, token) {
       ]
     });
     if (padTitle) padTitle.textContent = tr("Jetzt im Takt klopfen!", "Tap in time now!");
-    if (padSub) padSub.textContent = tr("Jedes grüne Aufblitzen = 1 Tippen", "Every green flash = 1 tap");
+    if (padSub) padSub.textContent = tr("Jedes Aufblitzen = 1 Tippen", "Every flash = 1 tap");
 
     // Nach dem Lese-Vorlauf für Schritt 2 spielt der Demo-Takt mit grün aufblitzendem Pad
     scheduleTutorialTimer(() => {

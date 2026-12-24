@@ -214,7 +214,7 @@ const SUITES = {
   },
   "themes": {
     title: "Themes, Hell/Dunkel & eigene Farben",
-    files: ["js/themes-mascot.js", "js/state.js", "js/profile.js", "index.html"]
+    files: ["js/themes-mascot.js", "js/state.js", "js/profile.js", "index.html", "css/color-vision.css"]
   },
   "reminders": {
     title: "Lokale Übe-Erinnerungen",

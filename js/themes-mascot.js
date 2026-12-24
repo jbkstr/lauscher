@@ -416,7 +416,15 @@ function getMascotSVG(mood = "idle", options = null) {
 const VISUAL_PREFS_STORAGE_KEY = "lauschebaer_visual_prefs_v1";
 const CUSTOM_THEMES_STORAGE_KEY = "lauschebaer_custom_themes_v1";
 const VALID_APPEARANCES = ["light", "dark", "system"];
-const VALID_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal", "konzertsaal", "mitternacht", "analogstudio", "klangkosmos"];
+/** Themes für Farbsehschwächen: Palette in css/color-vision.css, Auswahl in der Unter-Ansicht „color-vision“ der App-Einstellungen. */
+const COLOR_VISION_THEMES = [
+  { id: "cvd-protan", nameKey: "settings.themeProtan" },
+  { id: "cvd-deutan", nameKey: "settings.themeDeutan" },
+  { id: "cvd-tritan", nameKey: "settings.themeTritan" },
+  { id: "cvd-achromat", nameKey: "settings.themeAchromat" }
+];
+const VALID_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal", "konzertsaal", "mitternacht", "analogstudio", "klangkosmos",
+  "cvd-protan", "cvd-deutan", "cvd-tritan", "cvd-achromat"];
 const CUSTOM_THEME_SLOT_IDS = ["custom_1", "custom_2", "custom_3"];
 const ALL_VALID_THEMES = [...VALID_THEMES, ...CUSTOM_THEME_SLOT_IDS];
 
@@ -1303,6 +1311,110 @@ const THEME_PALETTE_META = {
       wave1: "#74F0D2",
       wave2: "#B79CFF",
       wave3: "#F7DA8F"
+    }
+  },
+  "cvd-protan": {
+    light: {
+      bg: "#F3F6FB",
+      swatches: ["#F3F6FB", "#A9CDF7", "#FFE08A", "#CBD0D9"],
+      grid: "rgba(31, 42, 60, 0.25)",
+      zeroLine: "rgba(31, 42, 60, 0.12)",
+      track1Label: "#0A55A8",
+      track2Label: "#8F3600",
+      track3Label: "#1F2A3C",
+      wave1: "#2F7FD6",
+      wave2: "#C04A00",
+      wave3: "#1F2A3C"
+    },
+    dark: {
+      bg: "#171C26",
+      swatches: ["#171C26", "#1F4F8C", "#5E4A12", "#4A5160"],
+      grid: "rgba(234, 239, 248, 0.22)",
+      zeroLine: "rgba(234, 239, 248, 0.12)",
+      track1Label: "#8FC0FF",
+      track2Label: "#FFA95E",
+      track3Label: "#EAEFF8",
+      wave1: "#6FAEFF",
+      wave2: "#FF9B45",
+      wave3: "#EAEFF8"
+    }
+  },
+  "cvd-deutan": {
+    light: {
+      bg: "#FBF7F0",
+      swatches: ["#FBF7F0", "#A6D3F2", "#FFC994", "#DCC9DA"],
+      grid: "rgba(38, 48, 62, 0.25)",
+      zeroLine: "rgba(38, 48, 62, 0.12)",
+      track1Label: "#005A92",
+      track2Label: "#9A3600",
+      track3Label: "#26303E",
+      wave1: "#0072B2",
+      wave2: "#AE3700",
+      wave3: "#26303E"
+    },
+    dark: {
+      bg: "#1D1B1A",
+      swatches: ["#1D1B1A", "#15507A", "#7A3E12", "#573A53"],
+      grid: "rgba(240, 236, 230, 0.22)",
+      zeroLine: "rgba(240, 236, 230, 0.12)",
+      track1Label: "#7CC5F0",
+      track2Label: "#FF9F60",
+      track3Label: "#F0ECE6",
+      wave1: "#56B4E9",
+      wave2: "#F27A33",
+      wave3: "#F0ECE6"
+    }
+  },
+  "cvd-tritan": {
+    light: {
+      bg: "#F6F6F5",
+      swatches: ["#F6F6F5", "#A5E3DA", "#FFC2C2", "#D3D3CF"],
+      grid: "rgba(37, 41, 43, 0.25)",
+      zeroLine: "rgba(37, 41, 43, 0.12)",
+      track1Label: "#00685D",
+      track2Label: "#AD1535",
+      track3Label: "#25292B",
+      wave1: "#008577",
+      wave2: "#D32344",
+      wave3: "#25292B"
+    },
+    dark: {
+      bg: "#191B1C",
+      swatches: ["#191B1C", "#0E5A52", "#7A2438", "#4C4F50"],
+      grid: "rgba(236, 239, 239, 0.22)",
+      zeroLine: "rgba(236, 239, 239, 0.12)",
+      track1Label: "#5AD3C2",
+      track2Label: "#FF94A2",
+      track3Label: "#ECEFEF",
+      wave1: "#35C4B1",
+      wave2: "#FF7A8C",
+      wave3: "#ECEFEF"
+    }
+  },
+  "cvd-achromat": {
+    light: {
+      bg: "#DEDDDA",
+      swatches: ["#DEDDDA", "#A09F9C", "#F9F8F6", "#C4C3C0"],
+      grid: "rgba(22, 22, 21, 0.25)",
+      zeroLine: "rgba(22, 22, 21, 0.12)",
+      track1Label: "#0E0E0D",
+      track2Label: "#3A3937",
+      track3Label: "#161615",
+      wave1: "#0E0E0D",
+      wave2: "#4A4947",
+      wave3: "#161615"
+    },
+    dark: {
+      bg: "#141414",
+      swatches: ["#141414", "#5A5958", "#0F0F0F", "#403F3E"],
+      grid: "rgba(225, 224, 221, 0.22)",
+      zeroLine: "rgba(225, 224, 221, 0.12)",
+      track1Label: "#F2F1EE",
+      track2Label: "#C9C8C5",
+      track3Label: "#E1E0DD",
+      wave1: "#F2F1EE",
+      wave2: "#B0AFAC",
+      wave3: "#E1E0DD"
     }
   }
 };

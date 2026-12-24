@@ -664,8 +664,8 @@ const TUTORIAL_RECIPES = {
       },
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
       actText: (lbl) => tf(
-        "Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.",
-        "That was {lbl}! Tap the glowing green tile below yourself.",
+        "Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.",
+        "That was {lbl}! Tap the glowing tile below yourself.",
         { lbl }
       ),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
@@ -898,7 +898,7 @@ const TUTORIAL_RECIPES = {
         "Start slow motion — follow the playhead and tap along freely in bar 2!"
       ),
       countInText: () => tr("Takt 1: Nur Puls spüren (1 – 2 – 3 – 4)…", "Bar 1: Just feel the pulse (1 – 2 – 3 – 4)…"),
-      tapText: () => tr("Takt 2: Klopfe bei jedem grünen Punkt mit!", "Bar 2: Tap along on every green dot!"),
+      tapText: () => tr("Takt 2: Klopfe bei jedem markierten Punkt mit!", "Bar 2: Tap along on every marked dot!"),
       doneText: () => tr(
         "Super! Genau so folgen Einzähler und Klopf-Takt aufeinander.",
         "Awesome! That’s exactly how count-in and tapping bar follow each other."
@@ -1656,7 +1656,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
       actText: (lbl, ex) => ex?.type === "chord-type-inversion"
         ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
-        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+        : tf("Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "That was {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Klasse! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.", "Great! Your first 2 tasks start with gentle training wheels."),
       playConfirmation: (ex) => {
@@ -1765,8 +1765,8 @@ Object.assign(TUTORIAL_RECIPES, {
       ),
       actTitle: () => tr("Jetzt du – tippe die Taste!", "Your turn — tap the key!"),
       actText: (lbl) => tf(
-        "Das war {lbl}! Tippe unten auf der Klaviatur selbst auf die grün leuchtende Taste.",
-        "That was {lbl}! Tap the glowing green key on the keyboard below yourself.",
+        "Das war {lbl}! Tippe unten auf der Klaviatur selbst auf die leuchtende Taste.",
+        "That was {lbl}! Tap the glowing key on the keyboard below yourself.",
         { lbl }
       ),
       doneTitle: (lbl) => tf("{lbl} getroffen ✓", "Hit {lbl} ✓", { lbl }),
@@ -1903,8 +1903,8 @@ Object.assign(TUTORIAL_RECIPES, {
       ),
       actTitle: () => tr("Jetzt du – tippe die Taste!", "Your turn — tap the key!"),
       actText: (lbl) => tf(
-        "Diese Note ist {lbl}! Tippe unten selbst auf die grün leuchtende Taste.",
-        "This note is {lbl}! Tap the glowing green key below yourself.",
+        "Diese Note ist {lbl}! Tippe unten selbst auf die leuchtende Taste.",
+        "This note is {lbl}! Tap the glowing key below yourself.",
         { lbl }
       ),
       doneTitle: (lbl) => tf("Note {lbl} gelesen ✓", "Read note {lbl} ✓", { lbl }),
@@ -2108,7 +2108,7 @@ Object.assign(TUTORIAL_RECIPES, {
         "Take a calm look at the symbol or clue above — next you’ll tap the matching answer below."
       ),
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
-      actText: (lbl) => tf("Hier passt {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "The match is {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+      actText: (lbl) => tf("Hier passt {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "The match is {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Klasse! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.", "Great! Your first 2 tasks start with gentle training wheels."),
       playConfirmation: () => {
@@ -2252,7 +2252,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
       actText: (lbl, ex) => ex?.type === "chord-type-inversion"
         ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
-        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+        : tf("Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "That was {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Stark! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Great! Next up are 2 tasks with gentle training wheels."),
       playConfirmation: () => {
@@ -2635,7 +2635,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actText: (lbl, ex, ms) => {
         const slot = ms?.slots?.[ms.index];
         const sName = slot ? getSolfegeDisplayLabel(slot.syllable) : "";
-        return tf("Tippe unten auf die grün leuchtende Taste ({name}).", "Tap the glowing green key below ({name}).", { name: sName });
+        return tf("Tippe unten auf die leuchtende Taste ({name}).", "Tap the glowing key below ({name}).", { name: sName });
       },
       doneTitle: () => tr("Melodie nachgespielt ✓", "Melody played back ✓"),
       doneText: () => tr("Klasse! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Great! Next up are 2 tasks with gentle training wheels.")
@@ -2716,8 +2716,8 @@ Object.assign(TUTORIAL_RECIPES, {
         ? tf("Ton {n}/{tot} · Jetzt den Notenwert!", "Note {n}/{tot} — now pick the length!", { n: (ms?.index || 0) + 1, tot: ms?.total || 4 })
         : tf("Ton {n}/{tot} · Erst die Taste!", "Note {n}/{tot} — first tap the key!", { n: (ms?.index || 0) + 1, tot: ms?.total || 4 }),
       actText: (lbl, ex, ms) => ms?.subStep === "rhythm"
-        ? tr("Tippe unten auf den grün leuchtenden Notenwert für diesen Ton.", "Tap the glowing note length button below for this note.")
-        : tr("Tippe zuerst auf die grün leuchtende Taste auf der Klaviatur.", "First tap the glowing green key on the keyboard."),
+        ? tr("Tippe unten auf den leuchtenden Notenwert für diesen Ton.", "Tap the glowing note length button below for this note.")
+        : tr("Tippe zuerst auf die leuchtende Taste auf der Klaviatur.", "First tap the glowing key on the keyboard."),
       doneTitle: () => tr("Diktat gelöst ✓", "Dictation solved ✓"),
       doneText: () => tr("Klasse! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Great! Next up are 2 tasks with gentle training wheels.")
     },
@@ -2895,7 +2895,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actTitle: () => tr("Jetzt du – tippe die Frequenz!", "Your turn — tap the frequency!"),
       actText: (lbl, ex) => ex?.type === "chord-type-inversion"
         ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
-        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+        : tf("Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "That was {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Super! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Awesome! Next up are 2 tasks with gentle training wheels."),
       playConfirmation: (ex) => {
@@ -3019,7 +3019,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actTitle: () => tr("Jetzt du – tippe den Modus!", "Your turn — tap the mode!"),
       actText: (lbl, ex) => ex?.type === "chord-type-inversion"
         ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
-        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+        : tf("Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "That was {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Super! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Awesome! Next up are 2 tasks with gentle training wheels.")
     },

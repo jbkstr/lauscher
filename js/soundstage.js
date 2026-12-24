@@ -1422,8 +1422,8 @@ const SOUNDSTAGE_TUTORIAL_RECIPE = {
       },
       actTitle: () => tr("Jetzt du – bestätige die Position!", "Your turn — confirm the position!"),
       actText: (lbl, ex) => (ex?.level || 1) >= 3
-        ? tf("Die Position ist bei {lbl} eingestellt – tippe unten auf den grün leuchtenden Knopf!", "Position is set to {lbl} — tap the glowing green button below!", { lbl })
-        : tf("Das Instrument sitzt bei {lbl} – tippe unten selbst auf die grün leuchtende Zone!", "The instrument sits at {lbl} — tap the glowing green zone below yourself!", { lbl }),
+        ? tf("Die Position ist bei {lbl} eingestellt – tippe unten auf den leuchtenden Knopf!", "Position is set to {lbl} — tap the glowing button below!", { lbl })
+        : tf("Das Instrument sitzt bei {lbl} – tippe unten selbst auf die leuchtende Zone!", "The instrument sits at {lbl} — tap the glowing zone below yourself!", { lbl }),
       doneTitle: () => tr("Sauber geortet ✓", "Located cleanly ✓"),
       doneText: () => tr("Hör es noch einmal solo! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Hear it solo once more! Next up are 2 tasks with gentle training wheels."),
       playConfirmation: (ex) => {

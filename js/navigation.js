@@ -697,7 +697,8 @@ function getSettingsSubViewTitle(subKey) {
     "local-reminder": "settings.localReminderHeading",
     "tap-latency": "settings.tapLatencyShort",
     midi: "settings.midiShort",
-    language: "settings.languageShort"
+    language: "settings.languageShort",
+    "color-vision": "settings.colorVisionTitle"
   };
   const key = keyMap[subKey];
   if (!key) return "";

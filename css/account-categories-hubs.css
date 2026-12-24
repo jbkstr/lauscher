@@ -2467,6 +2467,111 @@ button.account-row:focus-visible {
   color: var(--raccoon-muted);
 }
 
+/* Themes für Farbsehschwächen: Zeile unter den Bonus-Themes im Look der Theme-Kacheln, dahinter eine Spalte mit Erklärung */
+#settingsBackdrop .settings-color-vision-row {
+  margin-top: 0.15rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+}
+
+#settingsBackdrop .settings-color-vision-row.is-theme-active {
+  background: var(--sage-soft);
+  border-color: var(--sage-strong);
+}
+
+#settingsBackdrop .settings-color-vision-row.is-theme-active .settings-tile {
+  background: var(--surface-white);
+}
+
+#settingsBackdrop .settings-color-vision-row .settings-row-txt .hidden {
+  display: none;
+}
+
+#settingsBackdrop .settings-color-vision-row .settings-row-txt .settings-color-vision-active {
+  font-weight: 700;
+  color: var(--status-ok-text);
+}
+
+#settingsBackdrop .settings-theme-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#settingsBackdrop .settings-theme-grid.is-single .settings-theme-card:not(.active) {
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+#settingsBackdrop .settings-theme-grid.is-single .settings-theme-card:not(.active) .swatch-dot {
+  box-shadow: 0 0 0 2px var(--surface-white), inset 0 0 0 1px rgba(61, 64, 91, 0.22);
+}
+
+#settingsBackdrop .settings-theme-grid.is-single .theme-name {
+  font-size: 0.94rem;
+}
+
+#settingsBackdrop .settings-theme-desc {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--raccoon-mid);
+}
+
+#settingsBackdrop .settings-color-vision-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem 0.95rem;
+}
+
+#settingsBackdrop .settings-color-vision-sample b {
+  font-size: 0.94rem;
+  color: var(--raccoon-dark);
+}
+
+#settingsBackdrop .settings-color-vision-sample p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--raccoon-mid);
+}
+
+#settingsBackdrop .settings-card.settings-color-vision-sample > :not(.hidden) ~ :not(.hidden) {
+  border-top: 0;
+}
+
+#settingsBackdrop .settings-color-vision-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+/* Farben wie .btn-correct und .btn-wrong, der gestrichelte Rand wie in css/color-vision.css */
+#settingsBackdrop .settings-color-vision-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0.4rem 0.5rem;
+  border: 2px solid var(--sage-strong);
+  border-radius: var(--radius-md);
+  background: var(--sage);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+}
+
+#settingsBackdrop .settings-color-vision-tile.is-false {
+  border-color: var(--peach-strong);
+  background: var(--peach);
+}
+
+:root[data-theme^="cvd-"] #settingsBackdrop .settings-color-vision-tile.is-false {
+  border-style: dashed;
+}
+
 /* App-Reset Bestätigung innerhalb der Karte */
 #settingsBackdrop .settings-reset-confirm {
   margin: 0;

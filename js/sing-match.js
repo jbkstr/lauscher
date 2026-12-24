@@ -1974,10 +1974,10 @@ const SING_MATCH_TUTORIAL_RECIPE = {
         "Hör dir den Ausgangston an – mit „Zielton vorhören“ kannst du in der Proberunde sogar schon spicken, wie dein Ziel klingt!",
         "Listen to the starting note — tap “Preview target” during the practice run to peek at your target pitch!"
       ),
-      actTitle: () => tr("Jetzt du – sing ins grüne Band!", "Your turn — sing into the green band!"),
+      actTitle: () => tr("Jetzt du – sing ins Zielband!", "Your turn — sing into the target band!"),
       actText: () => tr(
-        "Tippe unten auf das Mikrofon-Pad und sing den Ton nach (das grüne Zielband hilft dir) – oder geh ohne Mikro direkt weiter.",
-        "Tap the microphone pad below and sing the note (the green target band guides you) — or continue without a mic."
+        "Tippe unten auf das Mikrofon-Pad und sing den Ton nach (das Zielband hilft dir) – oder geh ohne Mikro direkt weiter.",
+        "Tap the microphone pad below and sing the note (the target band guides you) — or continue without a mic."
       ),
       doneTitle: () => tr("Proberunde geschafft ✓", "Practice run complete ✓"),
       doneText: () => tr(

@@ -172,4 +172,37 @@ module.exports = (t) => {
       if (origApp !== null) sb.document.documentElement.setAttribute("data-appearance", origApp);
     }
   });
+
+  t.test("Themes für Farbsehschwächen: Zeile direkt unter den Bonus-Themes, vier frei wählbare Karten, Zeile nennt das aktive Theme", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const ids = [...getLex("COLOR_VISION_THEMES")].map(item => item.id);
+
+    const bonusEnd = html.indexOf("</button>\n                </div>", html.indexOf('id="bonusThemeList"'));
+    const between = html.slice(bonusEnd, html.indexOf('id="settingsColorVisionRow"')).replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, "");
+    assert.equal(between, "</button></div><button", "Zwischen Bonus-Themes und Zeile steht noch etwas");
+    const panel = html.slice(html.indexOf('data-settings-sub="color-vision"'), html.indexOf("<!-- /#settingsSubPane -->"));
+    assert.deepEqual([...panel.matchAll(/data-theme-choice="([\w-]+)"/g)].map(m => m[1]), ids);
+    assert.ok(sb.getSettingsSubViewTitle("color-vision"), "Unter-Ansicht ohne Titel");
+
+    const dom = ctx.dom();
+    const [active, sub, row] = ["settingsColorVisionActive", "settingsColorVisionSub", "settingsColorVisionRow"].map(id => dom.el(id));
+    const themeAttr = () => sb.document.documentElement.getAttribute("data-theme");
+    for (const explorerMode of [false, true]) {
+      appState.settings.explorerMode = explorerMode;
+      for (const { id, nameKey } of getLex("COLOR_VISION_THEMES")) {
+        assert.equal(sb.getBonusThemeLockInfo(id).isBonus, false, `${id} darf keine Meilensteine brauchen`);
+        for (const look of ["light", "dark"]) {
+          sb.setThemePreference(id);
+          sb.setAppearancePreference(look);
+          assert.deepEqual([themeAttr(), sb.document.documentElement.getAttribute("data-appearance")], [id, look]);
+          assert.equal(sb.loadVisualPrefs().theme, id, "Wahl übersteht den Neustart");
+        }
+        assert.equal(active.textContent, `Aktiv: ${sb.getStaticI18nText(nameKey)}`);
+        assert.deepEqual([active, sub, row].map((el, i) => el.classList.contains(i === 2 ? "is-theme-active" : "hidden")), [false, true, true]);
+      }
+    }
+    sb.setThemePreference("morgentau");
+    assert.deepEqual([active, sub, row].map((el, i) => el.classList.contains(i === 2 ? "is-theme-active" : "hidden")), [true, false, false]);
+  });
 };
