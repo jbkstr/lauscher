@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Four color vision themes: "Red-weak" (protan), "Green-weak" (deutan), "Blue-weak" (tritan) and "No color" (achromatopsia), each for light and dark. In the app settings, "Color vision themes" sits directly below the bonus themes. Right and wrong differ in both color and brightness, and mistakes also get a dashed outline. A small preview shows how the chosen theme looks. No milestones needed.
 - New exercise "Reading tabs": see a number on a tab and name the string, or from level 2 the note on the keyboard. Four levels lead from lines and strings to frets 5 to 12, and mistakes come back a few numbers later. You find it under "Notation" in the new "Tablature" row, along with a short guide. It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
 - The fretboard and the Knowledge module "Tablature" now link straight to the new exercise.
 - The fretboard can now show the current chord or scale as guitar tablature. Turn on "As Tab" below the neck: chords appear first together and then note by note, scales as an ascending run, and a marker follows along during playback. The switch is off by default and your choice is remembered.

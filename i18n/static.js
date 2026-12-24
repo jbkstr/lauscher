@@ -9268,6 +9268,70 @@ registerColocatedStatic({
     tr: "Dönüm noktaları",
     ar: "الإنجازات"
   },
+  "settings.colorVisionTitle": {
+    de: "Themes für Farbsehschwächen",
+    en: "Color vision themes"
+  },
+  "settings.colorVisionShortSub": {
+    de: "Für Rot, Grün, Blau oder ganz ohne Farben",
+    en: "For red, green, blue or no color at all"
+  },
+  "settings.colorVisionIntro": {
+    de: "Jedes Theme trennt Richtig und Falsch über Farbe und Helligkeit. Fehler bekommen zusätzlich einen gestrichelten Rand.",
+    en: "Each theme separates right and wrong by both color and brightness. Mistakes also get a dashed outline."
+  },
+  "settings.themeProtan": {
+    de: "Rotsehschwäche",
+    en: "Red-weak"
+  },
+  "settings.themeProtanDesc": {
+    de: "Rot wirkt dunkel und fast wie Grün (Protanomalie, Protanopie)",
+    en: "Red looks dark and close to green (protanomaly, protanopia)"
+  },
+  "settings.themeDeutan": {
+    de: "Grünsehschwäche",
+    en: "Green-weak"
+  },
+  "settings.themeDeutanDesc": {
+    de: "Grün und Rot verschwimmen, die häufigste Form (Deuteranomalie, Deuteranopie)",
+    en: "Green and red blend together, the most common type (deuteranomaly, deuteranopia)"
+  },
+  "settings.themeTritan": {
+    de: "Blausehschwäche",
+    en: "Blue-weak"
+  },
+  "settings.themeTritanDesc": {
+    de: "Blau wirkt wie Grün, Gelb wie Rosa, oft erst im Alter (Tritanomalie, Tritanopie)",
+    en: "Blue looks like green and yellow like pink, often only later in life (tritanomaly, tritanopia)"
+  },
+  "settings.themeAchromat": {
+    de: "Ohne Farben",
+    en: "No color"
+  },
+  "settings.themeAchromatDesc": {
+    de: "Nur Graustufen und wenig Blendung (Achromatopsie)",
+    en: "Shades of gray with little glare (achromatopsia)"
+  },
+  "settings.colorVisionSampleTitle": {
+    de: "So sieht es gerade aus",
+    en: "How it looks right now"
+  },
+  "settings.colorVisionSampleRight": {
+    de: "Richtig",
+    en: "Right"
+  },
+  "settings.colorVisionSampleWrong": {
+    de: "Falsch",
+    en: "Wrong"
+  },
+  "settings.colorVisionSampleHint": {
+    de: "Unsicher, welches passt? Tippe alle an und nimm das Theme, bei dem du die beiden Felder am leichtesten unterscheidest.",
+    en: "Not sure which one fits? Tap each of them and keep the theme that makes the two tiles easiest to tell apart."
+  },
+  "settings.colorVisionBackHint": {
+    de: "Hell und Dunkel gelten wie gewohnt. Ein anderes Farbschema wählst du in der Übersicht.",
+    en: "Light and dark work as usual. To pick a different color scheme, go back to the overview."
+  },
   "settings.customThemesCap": {
     de: "Eigene Themes",
     en: "Custom themes",
