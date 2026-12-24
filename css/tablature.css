@@ -64,6 +64,74 @@
   stroke-width: 1.6;
 }
 
+/* Rhythmus: Hälse und Balken unter den Linien, Halbe und Ganze eingekreist */
+.tab-stem,
+.tab-beam,
+.tab-long,
+.tab-sign {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 1.5;
+}
+
+.tab-beam {
+  stroke-width: 3;
+}
+
+/* Spielzeichen */
+.tab-sign {
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab-sign-dashes {
+  stroke-linecap: butt;
+  stroke-dasharray: 5 4;
+}
+
+/* Griffbild zum Vergleich */
+.tab-grip-line {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+.tab-grip-nut {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 3.4;
+}
+
+.tab-grip-dot {
+  fill: var(--raccoon-dark);
+}
+
+/* --- Wissensmodul „Tabulatur“ --- */
+.notation-knowledge-card .tab-staff-svg {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.notation-knowledge-card .tab-grip-svg {
+  max-width: 128px;
+}
+
+.tab-sign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.65rem;
+}
+
+.tab-sign-card .tab-staff-svg {
+  max-width: 180px;
+}
+
+.tab-sign-card code {
+  margin-inline-start: 0.25rem;
+  white-space: nowrap;
+}
+
 /* --- Griffbrett --- */
 .fb-neck-readouts {
   display: flex;

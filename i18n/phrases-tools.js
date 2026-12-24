@@ -5665,5 +5665,15 @@ registerColocatedPhrases({
     ur: "پہلے اکٹھے، پھر الگ الگ",
     tr: "Önce birlikte, sonra tek tek",
     ar: "معًا أولًا، ثم كلّ على حدة"
+  },
+  "Saite {n} ({name}) abgedämpft": {
+    fr: "corde {n} ({name}) étouffée",
+    es: "cuerda {n} ({name}) apagada",
+    it: "corda {n} ({name}) stoppata",
+    pl: "struna {n} ({name}) stłumiona",
+    uk: "струна {n} ({name}) приглушена",
+    ur: "تار {n} ({name}) دبا ہوا",
+    tr: "{n}. tel ({name}) susturulmuş",
+    ar: "الوتر {n} ({name}) مكتوم"
   }
 });

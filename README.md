@@ -73,7 +73,7 @@ The **Tools** tab holds standalone utilities:
 
 ## Knowledge Hub
 
-The **Knowledge** tab contains interactive theory modules with playable audio examples — including intervals, chords, cadences, **counterpoint**, **intonation**, sound physics, solfège, rhythm (with an interactive **Rhythm Wheel**), modes, keys, note names & octaves, circle of fifths and notation — plus an **Instruments** encyclopedia (8 families with pitch-range charts, A/B listening comparisons and multi-instrument ensemble demos) and a notation symbol reference, all in 10 languages. Direct *"Why does this sound like that?"* and *"Train your ear now"* bridges connect theory and exercises.
+The **Knowledge** tab contains interactive theory modules with playable audio examples — including intervals, chords, cadences, **counterpoint**, **intonation**, sound physics, solfège, rhythm (with an interactive **Rhythm Wheel**), modes, keys, note names & octaves, circle of fifths, notation and guitar and bass tablature — plus an **Instruments** encyclopedia (8 families with pitch-range charts, A/B listening comparisons and multi-instrument ensemble demos) and a notation symbol reference, all in 10 languages. Direct *"Why does this sound like that?"* and *"Train your ear now"* bridges connect theory and exercises.
 
 ---
 

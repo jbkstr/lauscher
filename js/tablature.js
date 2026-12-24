@@ -1,6 +1,6 @@
 // =====================================================
-// TABULATUR (Griffschrift für Gitarre): Zeichner & Vorlesetext
-// Genutzt vom Griffbrett (js/fretboard.js, Schalter „Als Tab“).
+// TABULATUR (Griffschrift für Gitarre und Bass): Zeichner, Vorlesetext & Abspielen
+// Genutzt vom Griffbrett (js/fretboard.js, Schalter „Als Tab“) und vom Wissensmodul „Tabulatur“ (knowledge.js).
 // Saiten wie dort: Index 0 = tiefste Saite. Gezeichnet wird die höchste oben.
 // =====================================================
 "use strict";
@@ -10,14 +10,30 @@ const TAB_DIGIT_WIDTH = Object.freeze([0.66, 1.18]);
 const TAB_DIGIT_HALF_HEIGHT = 0.36;
 const TAB_RING_HALF_WIDTH = 0.72;
 const TAB_RING_HALF_HEIGHT = 0.78;
+const TAB_LONG_RADIUS = 0.74; // Kreis um Halbe und Ganze
+
+// Dauern in Ticks wie in js/jazz-phrases.js: Achtel 6, Viertel 12, Halbe 24, Ganze 48
+const TAB_QUARTER = 12;
+
+const TAB_INSTRUMENTS = Object.freeze({
+  guitar: Object.freeze({ strings: Object.freeze([40, 45, 50, 55, 59, 64]), sound: "guitar", gain: 1.15 }),
+  bass: Object.freeze({ strings: Object.freeze([28, 33, 38, 43]), sound: "ebass", gain: 1 })
+});
+
+// Spielzeichen, die über den Linien stehen und dort Platz brauchen
+const TAB_SIGNS_ABOVE = Object.freeze(["h", "p", "b", "~", "pm"]);
 
 /**
  * Tab-Bild als SVG. Die Linien sind an den Ziffern unterbrochen, nicht übermalt. So stimmt das Bild auf jeder Fläche,
  * in allen Themes und im Hochkontrast. Farben und Zustände stehen in css/tablature.css.
  *
- * beats: [{ notes: [{ s: Saite, f: Bund }], state?: "main" | "dim" | "ok" | "err", space?: Abstand zum nächsten (1) }]
+ * beats: [{ notes: [{ s: Saite, f: Bund oder "x" (abgedämpft) }], state?: "main" | "dim" | "ok" | "err",
+ *   dur?: Dauer in Ticks (12 = Viertel), tech?: Spielzeichen, amount?: Ziehweite beim Bending,
+ *   space?: Abstand zum nächsten (1, mit Rhythmus nach Dauer) }]
  *   main = gefragt (größer), dim = noch nicht dran, ok = richtig, err = falsch (zusätzlich umrahmt)
+ *   tech: h/p = Hammer-on/Pull-off und „/“, „\“ = Slide, jeweils zum nächsten Schlag; b = Bending, ~ = Vibrato, pm = Palm Mute
  * options: strings, width, gap (Linienabstand), digit (Schriftgröße), names (Saitennamen, Index wie s), nameWidth,
+ *   rhythm (Hälse und Balken unter den Linien, Halbe und Ganze eingekreist),
  *   clef („TAB“), bar (Schlussstrich), lead/tail (Luft vor der ersten/nach der letzten Zahl),
  *   slots (Plätze je Zeile, damit mehrere Zeilen gleich weit laufen), firstBeat (Zählung über Zeilen hinweg),
  *   label (Vorlesetext; ohne ihn ist das Bild für Bildschirmleser ausgeblendet)
@@ -36,11 +52,19 @@ function buildTabSVG(beats, options = {}) {
   const slots = options.slots || 0;
   const firstBeat = options.firstBeat || 0;
   const label = options.label || "";
+  const rhythm = options.rhythm === true;
+  const ticks = beat => beat.dur || TAB_QUARTER;
+  const isLong = beat => rhythm && ticks(beat) >= 24;
   const n = v => String(Math.round(v * 10) / 10);
-  const topPad = digit * TAB_DIGIT_HALF_HEIGHT + 2;
+  const longR = digit * TAB_LONG_RADIUS;
+  const pad = beats.some(isLong) ? longR + 1.6 : digit * TAB_DIGIT_HALF_HEIGHT + 2;
+  const signRoom = beats.some(beat => TAB_SIGNS_ABOVE.includes(beat.tech)) ? digit * 0.72 + 9 : 0;
+  const topPad = pad + signRoom;
   const lineY = s => topPad + (strings - 1 - s) * gap;
   const bottom = lineY(0);
-  const height = bottom + topPad;
+  const stemTop = bottom + pad + 1;
+  const stemEnd = stemTop + digit * 0.85;
+  const height = rhythm ? stemEnd + 2 : bottom + pad;
   const x0 = names ? nameWidth : 6;
   const x1 = width - 6;
   const clefWidth = clef ? Math.max(16, digit * 1.35) : 0;
@@ -48,7 +72,7 @@ function buildTabSVG(beats, options = {}) {
   const last = x1 - (bar ? tail : tail / 2);
 
   // Waagerechte Plätze: gleichmäßig, „space“ rückt den nächsten Schlag weiter ab
-  const steps = beats.slice(0, -1).map(beat => beat.space || 1);
+  const steps = beats.slice(0, -1).map(beat => beat.space || (rhythm ? Math.sqrt(ticks(beat) / TAB_QUARTER) : 1));
   const total = Math.max(slots - 1, steps.reduce((sum, v) => sum + v, 0));
   let walked = 0;
   const xs = beats.map((beat, i) => {
@@ -66,18 +90,32 @@ function buildTabSVG(beats, options = {}) {
     let marks = "";
     let digits = "";
     let halfColumn = 0;
+    if (isLong(beat) && notes.length) {
+      // Halbe und Ganze: ein Kreis, bei mehreren Zahlen ein Langrund um alle. Er unterbricht auch die Nachbarlinien.
+      const ys = notes.map(({ s }) => lineY(s));
+      const yTop = Math.min(...ys);
+      const yBottom = Math.max(...ys);
+      marks += `<rect class="tab-long" x="${n(xs[i] - longR)}" y="${n(yTop - longR)}" width="${n(longR * 2)}" height="${n(yBottom - yTop + longR * 2)}" rx="${n(longR)}"/>`;
+      for (let s = 0; s < strings; s++) {
+        const dy = Math.max(yTop - lineY(s), lineY(s) - yBottom, 0);
+        if (dy < longR) {
+          const half = Math.sqrt(longR * longR - dy * dy);
+          cuts[s].push([xs[i] - half, xs[i] + half]);
+        }
+      }
+    }
     notes.forEach(({ s, f }) => {
       const half = TAB_DIGIT_WIDTH[String(f).length > 1 ? 1 : 0] * size / 2;
       let cut = half + 2;
       if (beat.state === "err") {
-        const ringX = Math.max(digit * TAB_RING_HALF_WIDTH, half + 2.5);
-        const ringY = digit * TAB_RING_HALF_HEIGHT;
+        const ringX = Math.max(digit * TAB_RING_HALF_WIDTH, half + 2.5, isLong(beat) ? longR + 2.5 : 0);
+        const ringY = Math.max(digit * TAB_RING_HALF_HEIGHT, isLong(beat) ? longR + 2.5 : 0);
         marks += `<rect class="tab-ring" x="${n(xs[i] - ringX)}" y="${n(lineY(s) - ringY)}" width="${n(ringX * 2)}" height="${n(ringY * 2)}" rx="5"/>`;
         cut = ringX + 1;
       }
       halfColumn = Math.max(halfColumn, half);
       cuts[s].push([xs[i] - cut, xs[i] + cut]);
-      digits += `<text class="tab-digit" x="${n(xs[i])}" y="${n(lineY(s) + size * 0.355)}" font-size="${n(size)}">${escapeHtml(f)}</text>`;
+      digits += `<text class="tab-digit" x="${n(xs[i])}" y="${n(lineY(s) + size * (f === "x" ? 0.26 : 0.355))}" font-size="${n(size)}">${escapeHtml(f)}</text>`;
     });
     if (!notes.length) return "";
     // Laufmarkierung beim Abspielen: umschließt alle Zahlen des Schlags, sichtbar nur mit .is-playing
@@ -87,6 +125,8 @@ function buildTabSVG(beats, options = {}) {
     const mark = `<rect class="tab-beat-mark" x="${n(xs[i] - markX)}" y="${n(Math.min(...ys) - markY)}" width="${n(markX * 2)}" height="${n(Math.max(...ys) - Math.min(...ys) + markY * 2)}" rx="5"/>`;
     return `<g class="tab-beat${beat.state ? ` is-${beat.state}` : ""}" data-tab-beat="${firstBeat + i}">${mark}${marks}${digits}</g>`;
   }).join("");
+  const signsHtml = beats.map((beat, i) => (beat.tech ? buildTabSign(beats, i, { xs, lineY, gap, digit, top: lineY(strings - 1), n }) : "")).join("");
+  const rhythmHtml = rhythm ? buildTabRhythm(beats, xs, stemTop, stemEnd, n) : "";
 
   let lines = "";
   for (let s = 0; s < strings; s++) {
@@ -112,15 +152,158 @@ function buildTabSVG(beats, options = {}) {
   const access = label ? `role="img" aria-label="${escapeHtml(label)}"` : `aria-hidden="true"`;
 
   return `<svg class="tab-staff-svg" viewBox="0 0 ${n(width)} ${n(height)}" width="${n(width)}" height="${n(height)}" ${access}>` +
-    `<g class="tab-lines">${lines}</g>${barHtml}${namesHtml}${clefHtml}${beatsHtml}</svg>`;
+    `<g class="tab-lines">${lines}</g>${barHtml}${namesHtml}${clefHtml}${rhythmHtml}${signsHtml}${beatsHtml}</svg>`;
 }
 
-/** Vorlesetext: Saite mit Nummer, weil Namen doppelt vorkommen (e/E, in DADGAD dreimal D). names: Index wie s */
-function describeTab(beats, names) {
-  return beats.filter(beat => beat.notes?.length).map(beat => beat.notes.map(({ s, f }) => {
-    const params = { n: names.length - s, name: names[s], f };
-    return f === 0
-      ? tf("Saite {n} ({name}) leer", "string {n} ({name}) open", params)
-      : tf("Saite {n} ({name}) Bund {f}", "string {n} ({name}) fret {f}", params);
-  }).join(", ")).join("; ");
+/** Hälse unter den Linien: Viertel und Halbe mit Hals, zwei Achtel auf einer Zählzeit mit Balken, sonst mit Fähnchen, Ganze ohne */
+function buildTabRhythm(beats, xs, top, end, n) {
+  let html = "";
+  let at = 0;
+  let beamed = false;
+  beats.forEach((beat, i) => {
+    const dur = beat.dur || TAB_QUARTER;
+    if (dur < 48) html += `<path class="tab-stem" d="M${n(xs[i])} ${n(top)}V${n(end)}"/>`;
+    if (dur < TAB_QUARTER && !beamed) {
+      const next = beats[i + 1];
+      beamed = at % TAB_QUARTER === 0 && Boolean(next) && (next.dur || TAB_QUARTER) < TAB_QUARTER;
+      html += beamed
+        ? `<path class="tab-beam" d="M${n(xs[i] - 0.75)} ${n(end)}H${n(xs[i + 1] + 0.75)}"/>`
+        : `<path class="tab-stem" d="M${n(xs[i])} ${n(end)}q1-4 5-6"/>`;
+    } else {
+      beamed = false;
+    }
+    at += dur;
+  });
+  return `<g class="tab-rhythm">${html}</g>`;
+}
+
+/** Ein Spielzeichen am Schlag i. Buchstaben, Pfeilspitze und Welle stehen über den Linien (signRoom in buildTabSVG) */
+function buildTabSign(beats, i, { xs, lineY, gap, digit, top, n }) {
+  const { tech, notes, amount } = beats[i];
+  const halfWidth = f => TAB_DIGIT_WIDTH[String(f).length > 1 ? 1 : 0] * digit / 2;
+  const { s, f } = notes[0];
+  const x = xs[i];
+  const y = lineY(s);
+  const nextX = xs[i + 1];
+  const signY = top - digit * TAB_DIGIT_HALF_HEIGHT - 9;
+  const path = d => `<path class="tab-sign" d="${d}"/>`;
+  const text = (tx, content) => `<text class="tab-sign-text" x="${n(tx)}" y="${n(signY)}" font-size="${n(digit * 0.84)}">${escapeHtml(content)}</text>`;
+  if ((tech === "h" || tech === "p") && nextX) {
+    const arcY = y - digit * TAB_DIGIT_HALF_HEIGHT - 2;
+    return path(`M${n(x + 1)} ${n(arcY)}Q${n((x + nextX) / 2)} ${n(arcY - 9)} ${n(nextX - 1)} ${n(arcY)}`) + text((x + nextX) / 2, tech.toUpperCase());
+  }
+  if ((tech === "/" || tech === "\\") && nextX) {
+    const rise = gap * 0.42 * (tech === "/" ? 1 : -1);
+    return path(`M${n(x + halfWidth(f) + 3)} ${n(y + rise)}L${n(nextX - halfWidth(beats[i + 1].notes[0].f) - 3)} ${n(y - rise)}`);
+  }
+  if (tech === "b") {
+    const from = x + halfWidth(f) + 3;
+    const to = from + digit;
+    const tip = signY + 3;
+    return path(`M${n(from)} ${n(y)}Q${n(to)} ${n(y)} ${n(to)} ${n(tip + 1)}M${n(to - 3.5)} ${n(tip + 5)}L${n(to)} ${n(tip)}L${n(to + 3.5)} ${n(tip + 5)}`) + text(to, amount || "½");
+  }
+  if (tech === "~") {
+    return path(`M${n(x - 4)} ${n(signY + 2)}${"q2.5-5 5 0t5 0".repeat(3)}`);
+  }
+  if (tech === "pm" && beats[i - 1]?.tech !== "pm") {
+    let last = i;
+    while (beats[last + 1]?.tech === "pm") last++;
+    const lineAt = n(signY - digit * 0.28);
+    const dashes = last > i ? `<path class="tab-sign tab-sign-dashes" d="M${n(x + digit * 1.15)} ${lineAt}H${n(xs[last] + halfWidth(f))}"/>` : "";
+    return text(x, "P.M.") + dashes;
+  }
+  return "";
+}
+
+/** Griffbild zum Vergleich mit dem Tab: Saiten senkrecht, tiefste links. frets: Index wie s, -1 = nicht spielen */
+function buildTabGripSVG(frets, label) {
+  const x = s => 14 + s * 16;
+  const y = f => 24 + f * 20;
+  const rows = 4;
+  const right = x(frets.length - 1);
+  let html = `<path class="tab-grip-nut" d="M${x(0) - 1} ${y(0)}H${right + 1}"/>`;
+  for (let f = 1; f <= rows; f++) html += `<path class="tab-grip-line" d="M${x(0)} ${y(f)}H${right}"/>`;
+  frets.forEach((f, s) => {
+    html += `<path class="tab-grip-line" d="M${x(s)} ${y(0)}V${y(rows)}"/>`;
+    if (f > 0) html += `<circle class="tab-grip-dot" cx="${x(s)}" cy="${y(f) - 10}" r="6.4"/>`;
+    else if (f === 0) html += `<circle class="tab-sign" cx="${x(s)}" cy="12" r="4"/>`;
+    else html += `<path class="tab-sign" d="M${x(s) - 3.6} 8.4l7.2 7.2m0-7.2l-7.2 7.2"/>`;
+  });
+  return `<svg class="tab-staff-svg tab-grip-svg" viewBox="0 0 ${right + 14} ${y(rows) + 4}" role="img" aria-label="${escapeHtml(label)}">${html}</svg>`;
+}
+
+/** Saitennamen eines Instruments aus TAB_INSTRUMENTS, Index wie s */
+function getTabStringNames(instrument = "guitar") {
+  const midis = TAB_INSTRUMENTS[instrument].strings;
+  return midis.map((_, s) => getFretboardStringLabel({ midis }, s));
+}
+
+/**
+ * Vorlesetext: Saite mit Nummer, weil Namen doppelt vorkommen (e/E, in DADGAD dreimal D). names: Index wie s.
+ * rhythm: nennt zu jedem Schlag auch die Dauer
+ */
+function describeTab(beats, names, { rhythm = false } = {}) {
+  const durations = {
+    6: tr("Achtel", "Eighth note"), 12: tr("Viertel", "Quarter note"),
+    24: tr("Halbe", "Half note"), 48: tr("Ganze", "Whole note")
+  };
+  return beats.filter(beat => beat.notes?.length).map(beat => {
+    const parts = beat.notes.map(({ s, f }) => {
+      const params = { n: names.length - s, name: names[s], f };
+      if (f === "x") return tf("Saite {n} ({name}) abgedämpft", "string {n} ({name}) muted", params);
+      return f === 0
+        ? tf("Saite {n} ({name}) leer", "string {n} ({name}) open", params)
+        : tf("Saite {n} ({name}) Bund {f}", "string {n} ({name}) fret {f}", params);
+    });
+    const duration = rhythm ? durations[beat.dur || TAB_QUARTER] : "";
+    return (duration ? [...parts, duration] : parts).join(", ");
+  }).join("; ");
+}
+
+/**
+ * Spielt Tab-Schläge direkt beim Tipp ab. onBeat(i) folgt dem hörbaren Ton, onBeat(-1) und onEnd kommen am Schluss oder
+ * bei Abbruch (audioEngine.stopPlayback). letRing: Töne klingen weiter, bis ihre Saite neu angeschlagen wird.
+ */
+function playTab(beats, { instrument = "guitar", bpm = 90, letRing = false, onBeat = null, onEnd = null } = {}) {
+  const { strings, sound, gain } = TAB_INSTRUMENTS[instrument];
+  prepareAudioNonBlocking();
+  audioEngine.stopPlayback();
+  const playbackId = audioEngine.playbackId;
+  const startAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+  const tickSec = 60 / bpm / TAB_QUARTER;
+  const starts = [];
+  let endSec = 0;
+  beats.forEach(beat => {
+    starts.push(endSec);
+    endSec += (beat.dur || TAB_QUARTER) * tickSec;
+  });
+  const tailSec = 0.5;
+
+  beats.forEach((beat, i) => {
+    const notes = beat.notes.filter(({ f }) => f !== "x");
+    if (!notes.length) return;
+    const nextHit = letRing
+      ? beats.findIndex((other, k) => k > i && other.notes.some(({ s }) => notes.some(note => note.s === s)))
+      : i + 1;
+    const stopSec = starts[nextHit] ?? endSec + tailSec;
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== playbackId) return;
+      audioEngine.playInstrumentSample(sound, notes.map(({ s, f }) => midiToNote(strings[s] + f)), stopSec - starts[i], 0, gain, { atTime: startAt + starts[i] });
+    }, Math.max(0, starts[i] * 1000 - 85));
+  });
+
+  let current = -1;
+  const follow = () => {
+    const elapsed = getAudibleAudioClockSec() - startAt;
+    const isOver = audioEngine.playbackId !== playbackId || elapsed >= endSec + tailSec;
+    let index = -1;
+    if (!isOver) starts.forEach((start, i) => { if (start <= elapsed) index = i; });
+    if (index !== current) {
+      current = index;
+      onBeat?.(index);
+    }
+    if (isOver) onEnd?.();
+    else requestAnimationFrame(follow);
+  };
+  follow();
 }

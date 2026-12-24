@@ -15,6 +15,7 @@ const dataKeys = {
   MELODY_REFERENCE_COPY: "melodyReferenceCopy",
   COUNTERPOINT_REFERENCE_COPY: "counterpointReferenceCopy",
   INTONATION_REFERENCE_COPY: "intonationReferenceCopy",
+  TABLATURE_REFERENCE_COPY: "tablatureReferenceCopy",
   SOLFEGE_STEPS: "solfegeSteps",
   SOLFEGE_STEPS_MINOR: "solfegeStepsMinor",
   KNOWLEDGE_ARTICLES: "knowledgeArticles",

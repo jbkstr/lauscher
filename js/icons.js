@@ -122,6 +122,9 @@ const LAUSCHER_ICON_PATHS = (() => {
     "type-dictation": nh(4.8, 19.5) + `<path d="M7.3 19V8.5"/><g transform="translate(8 1) scale(.66)"><path vector-effect="non-scaling-stroke" d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path vector-effect="non-scaling-stroke" d="m15 5 4 4"/></g>`,
     "type-tap": `<circle cx="12" cy="12.5" r="5.6" opacity=".7"/><circle cx="12" cy="12.5" r="9.3" opacity=".4"/>` + dot(12, 12.5, 2.6),
     "type-tap-read": nh(4.8, 18.5) + `<path d="M7.3 18V5.5"/><circle cx="16.8" cy="13" r="4.4" opacity=".7"/><circle cx="16.8" cy="13" r="6.9" opacity=".4"/>` + dot(16.8, 13, 2),
+    // Vier Linien, an den Bundzahlen unterbrochen wie im Tab-Bild (js/tablature.js)
+    "type-tab": `<path d="M2 4.5H22M2 9.5H5.2M12.4 9.5H22M2 14.5H11.6M18.8 14.5H22M2 19.5H22" stroke-width="1.2"/>` +
+      [[8.8, 13, 2], [15.2, 18, 0]].map(([x, y, t]) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="800" font-size="9.6" fill="currentColor" stroke="none">${t}</text>`).join(""),
     "type-custom": `<path d="M3.5 6.2L5.2 7.9L8.3 4.6M3.5 12.2L5.2 13.9L8.3 10.6M11.5 6.2H20.5M11.5 12.2H20.5M11.5 18.2H20.5"/><circle cx="5.6" cy="18.2" r="1.9" stroke-width="1.7"/>`,
 
     /* ---------- Singen ---------- */

@@ -128,6 +128,132 @@ module.exports = (t) => {
     assert.strictEqual(sb.describeTab(beats, ["E", "A", "D", "G", "H", "e"]), "Saite 1 (e) leer; Saite 6 (E) Bund 12");
   });
 
+  // Alle Beispiele des Wissensmoduls samt Optionen: [Name, Schläge, Beispiel]
+  const examples = () => {
+    const { signs, ...rest } = getLex("TABLATURE_EXAMPLES");
+    return [...Object.entries(rest).map(([k, ex]) => [k, ex.beats, ex]), ...Object.entries(signs).map(([k, beats]) => [`signs.${k}`, beats, {}])];
+  };
+
+  t.test("Stimmungen: Tabulatur, Griffbrett und Stimmgerät nennen dieselben Leersaiten", { tier: "fast" }, () => {
+    const instruments = getLex("TAB_INSTRUMENTS");
+    const tuner = getLex("TUNER_INSTRUMENTS");
+    const tunerMidis = id => Array.from(Object.values(tuner[id].tunings)[0].notes, n => sb.tunerNoteToMidi(n));
+    assert.deepStrictEqual(Array.from(instruments.guitar.strings), Array.from(getLex("FB_TUNINGS")[0].midis));
+    assert.deepStrictEqual(Array.from(instruments.guitar.strings), tunerMidis("guitar"));
+    assert.deepStrictEqual(Array.from(instruments.bass.strings), tunerMidis("ebass"));
+  });
+
+  t.test("Rhythmus: Viertel mit Hals, Achtelpaar mit Balken, einzelne Achtel mit Fähnchen, Halbe und Ganze eingekreist", { tier: "fast" }, () => {
+    const draw = durs => sb.buildTabSVG(durs.map(dur => ({ notes: [{ s: 2, f: 2 }], dur })), { rhythm: true });
+    const count = (svg, cls) => tags(svg, new RegExp(`<(?:path|rect) class="${cls}"[^>]*>`, "g")).length;
+    const all = draw([12, 6, 6, 24, 48]);
+    assert.deepStrictEqual([count(all, "tab-stem"), count(all, "tab-beam"), count(all, "tab-long")], [4, 1, 2]);
+    // Achtel auf der „und“: kein Balken über die Zählzeit hinweg, dafür Fähnchen (zweiter Strich)
+    const off = draw([6, 12, 6]);
+    assert.deepStrictEqual([count(off, "tab-stem"), count(off, "tab-beam")], [5, 0]);
+    // Ohne die Option bleibt das Bild wie im Griffbrett
+    const plain = sb.buildTabSVG([{ notes: [{ s: 2, f: 2 }], dur: 24 }]);
+    assert.ok(!/tab-stem|tab-long|tab-rhythm/.test(plain));
+    // Hälse liegen im Bild und unter der tiefsten Zahl
+    const low = sb.buildTabSVG([{ notes: [{ s: 0, f: 3 }], dur: 12 }], { rhythm: true });
+    const { h, digits } = readTab(low);
+    const [, from, to] = /class="tab-stem" d="M\S+ (\S+)V([\d.]+)"/.exec(low).map(Number);
+    assert.ok(from > digits[0].y + digits[0].halfH && to < h);
+  });
+
+  t.test("Halbe: Der Kreis unterbricht alle Linien, die er schneidet, und wird vom Fehlerrahmen umschlossen", { tier: "fast" }, () => {
+    const svg = sb.buildTabSVG([{ notes: [{ s: 2, f: 2 }, { s: 3, f: 0 }], dur: 24, state: "err" }], { rhythm: true, gap: 6.4, digit: 12.6 });
+    const box = cls => {
+      const tag = new RegExp(`<rect class="${cls}"[^>]+>`).exec(svg)[0];
+      return ["x", "y", "width", "height", "rx"].map(a => Number(attr(tag, a)));
+    };
+    const [x, y, w, h, r] = box("tab-long");
+    const cy = Math.max(y + r, 0);
+    for (const line of readTab(svg).lines) {
+      const dy = Math.max(cy - line.y, line.y - (y + h - r), 0);
+      if (dy >= r) continue;
+      const half = Math.sqrt(r * r - dy * dy) - 0.3;
+      assert.ok(line.x2 <= x + w / 2 - half || line.x1 >= x + w / 2 + half, `Linie ${line.y} läuft durch den Kreis`);
+    }
+    const [rx, , rw] = box("tab-ring");
+    assert.ok(rx < x && rx + rw > x + w);
+  });
+
+  t.test("Wissensmodul: jedes Beispiel ist lesbar, gültig und vorlesbar", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const instruments = getLex("TAB_INSTRUMENTS");
+    for (const [key, beats, ex] of examples()) {
+      const strings = instruments[ex.instrument || "guitar"].strings;
+      for (const { notes, dur } of beats) {
+        assert.ok(notes.every(({ s, f }) => strings[s] !== undefined && (f === "x" || (Number.isInteger(f) && f >= 0 && f <= 12))), key);
+        assert.ok(dur === undefined || [6, 12, 24, 48].includes(dur), key);
+      }
+      const options = key.startsWith("signs.") ? { width: 150, gap: 9, digit: 14, clef: false, bar: false, lead: 26, tail: 52 } : { strings: strings.length, width: 300, gap: 13, digit: 14, rhythm: ex.rhythm };
+      assertReadable(sb.buildTabSVG(beats, options), key);
+      assert.ok(sb.describeTab(beats, sb.getTabStringNames(ex.instrument)).length > 5, key);
+    }
+    const { rhythmA, rhythmB, bass } = getLex("TABLATURE_EXAMPLES");
+    const frets = ex => JSON.stringify(ex.beats.map(b => b.notes));
+    const length = ex => ex.beats.reduce((sum, b) => sum + b.dur, 0);
+    assert.strictEqual(frets(rhythmA), frets(rhythmB), "gleiche Zahlen");
+    assert.deepStrictEqual([length(rhythmA), length(rhythmB)], [48, 48], "je ein ganzer Viervierteltakt");
+    assert.match(sb.describeTab(rhythmB.beats, sb.getTabStringNames(), { rhythm: true }), /^Saite 5 \(A\) leer, Achtel;.*Halbe$/);
+    assert.strictEqual(sb.describeTab([{ notes: [{ s: 2, f: "x" }] }], sb.getTabStringNames()), "Saite 4 (D) abgedämpft");
+    assert.deepStrictEqual(Array.from(sb.getTabStringNames("bass")), ["E", "A", "D", "G"]);
+    assert.ok(bass.beats.every(b => b.notes[0].s > 0), "Bass meidet die tiefe E-Saite (Handylautsprecher)");
+  });
+
+  t.test("Abspielen: richtige Töne, Zeiten und Dauern; weiterklingende Töne enden, wenn ihre Saite neu angeschlagen wird", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const engine = getLex("audioEngine");
+    const keep = {};
+    const calls = [];
+    const marks = [];
+    let ended = 0;
+    const mock = {
+      stopPlayback() { this.playbackId++; }, getAudioTime: () => 10, getScheduleLookaheadSec: () => 0.1,
+      registerTimer: fn => fn(), playInstrumentSample: (sound, notes, dur, step, gain, env) => calls.push([sound, [...notes].join("+"), Math.round(dur * 100), Math.round((env.atTime - 10.1) * 100)])
+    };
+    for (const key of Object.keys(mock)) { keep[key] = Object.getOwnPropertyDescriptor(engine, key); engine[key] = mock[key]; }
+    const globals = { prepareAudioNonBlocking: sb.prepareAudioNonBlocking, getAudibleAudioClockSec: sb.getAudibleAudioClockSec, requestAnimationFrame: sb.requestAnimationFrame };
+    let clock = 10;
+    try {
+      sb.prepareAudioNonBlocking = () => {};
+      sb.getAudibleAudioClockSec = () => clock;
+      sb.requestAnimationFrame = fn => { clock += 0.25; fn(); };
+      const beats = [{ notes: [{ s: 1, f: 0 }], dur: 12 }, { notes: [{ s: 2, f: "x" }], dur: 6 }, { notes: [{ s: 2, f: 2 }], dur: 6 }, { notes: [{ s: 1, f: 3 }], dur: 24 }];
+      sb.playTab(beats, { bpm: 60, onBeat: i => marks.push(i), onEnd: () => ended++ });
+      assert.deepStrictEqual(calls, [["guitar", "A2", 100, 0], ["guitar", "E3", 50, 150], ["guitar", "C3", 250, 200]]);
+      assert.deepStrictEqual([marks, ended], [[0, 1, 2, 3, -1], 1]);
+      calls.length = 0;
+      clock = 10;
+      sb.playTab(beats, { bpm: 60, letRing: true });
+      assert.deepStrictEqual(calls.map(c => c[2]), [200, 300, 250]);
+      calls.length = 0;
+      clock = 10;
+      sb.playTab([{ notes: [{ s: 1, f: 3 }] }], { instrument: "bass" });
+      assert.deepStrictEqual(calls[0].slice(0, 2), ["ebass", "C2"]);
+    } finally {
+      for (const [key, desc] of Object.entries(keep)) { if (desc) Object.defineProperty(engine, key, desc); else delete engine[key]; }
+      Object.assign(sb, globals);
+    }
+  });
+
+  t.test("Wissensmodul: sieben Karten, kein offener Platzhalter, jeder Hörknopf hat ein Beispiel, höchstens 10 kB Text je Sprache", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const known = getLex("TABLATURE_EXAMPLES");
+    for (const lang of ["de", "en"]) {
+      state.settings.language = lang;
+      const html = sb.renderTablatureReferenceHTML();
+      assert.strictEqual(html.match(/<article /g).length, 7, lang);
+      assert.ok(!/undefined|\{h\}/.test(html), lang);
+      const cards = html.split("<article ").slice(1);
+      assert.strictEqual(cards.filter(c => c.includes("data-play-tab=")).length, 5, lang);
+      for (const [, key] of html.matchAll(/data-play-tab="([^"]+)"/g)) assert.ok(known[key]?.bpm, key);
+      assert.ok(Buffer.byteLength(JSON.stringify(sb.getLocalizedTablatureReferenceCopy())) <= 10000, lang);
+    }
+  });
+
   t.test("Schalter „Als Tab“: anfangs aus, nur echtes true gilt, ältere Profile bleiben aus", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     assert.strictEqual(sb.createDefaultProfile().fretboardTab, false);
