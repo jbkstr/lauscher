@@ -514,23 +514,32 @@ function tr(deText, enText, extraMap = null) {
 }
 
 /**
- * Zahlform für Polnisch und Ukrainisch: forms = [1, 2–4, 5+], z. B. ["półton", "półtony", "półtonów"].
- * 12–14 zählen wie 5+. Im Ukrainischen steht auch nach 21, 31 … die erste Form, im Polnischen nur nach 1.
+ * Wählt die Wortform zu einer Zahl.
+ * Polnisch, Ukrainisch: forms = [1, 2–4, 5+], z. B. ["półton", "półtony", "półtonów"]. 12–14 zählen wie 5+.
+ * Im Ukrainischen steht auch nach 21, 31 … die erste Form, im Polnischen nur nach 1.
+ * Arabisch: forms = [1, 2, 3–10, 0 und 11+], auch 103–110 zählen wie 3–10.
  */
 function pickPluralForm(count, forms) {
   const n = Math.abs(Number(count));
   const tens = n % 100;
+  if (forms.length === 4) {
+    if (n === 1 || n === 2) return forms[n - 1];
+    return tens >= 3 && tens <= 10 ? forms[2] : forms[3];
+  }
   const ones = n % 10;
   if (n === 1 || (ones === 1 && tens !== 11 && getAppLanguage() === "uk")) return forms[0];
   return ones >= 2 && ones <= 4 && (tens < 12 || tens > 14) ? forms[1] : forms[2];
 }
 
-/** Setzt {name} ein. {n|półton|półtony|półtonów} wählt in Übersetzungen die Wortform zur Zahl n. */
+/**
+ * Setzt {name} ein. {n|półton|półtony|półtonów} wählt in Übersetzungen die Wortform zur Zahl n.
+ * # steht darin für die Zahl selbst: Arabisch schreibt sie bei 1 und 2 nicht als Ziffer.
+ */
 function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   const tpl = tr(deTemplate, enTemplate, extraMap);
   return String(tpl).replace(/\{([a-zA-Z0-9_]+)(?:\|([^{}]+))?\}/g, (_m, k, forms) => {
     if (!Object.prototype.hasOwnProperty.call(vars, k)) return "";
-    return forms ? pickPluralForm(vars[k], forms.split("|")) : String(vars[k]);
+    return forms ? pickPluralForm(vars[k], forms.split("|")).replace("#", String(vars[k])) : String(vars[k]);
   });
 }
 

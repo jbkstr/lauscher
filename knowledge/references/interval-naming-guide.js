@@ -350,7 +350,7 @@ registerRenderers("intervalNamingGuide", {
           <li><strong>4. الترايتون (<code>TT</code>):</strong> يشطر الأوكتاف تماماً من المنتصف عند <strong>6 أنصاف أبعاد</strong>، بين <code>P4</code> و<code>P5</code> مباشرة (رابعة زائدة / خامسة ناقصة).</li>
         </ul>
         <div class="k-meta-box">
-          <div><strong>الرموز النشطة:</strong> الثانيات: <code>${m2}</code> (1 نصف بُعد) مقابل <code>${M2}</code> (2 نصف بُعد) · الثالثات: <code>${m3}</code> (3 أنصاف) مقابل <code>${M3}</code> (4 أنصاف)</div>
+          <div><strong>الرموز النشطة:</strong> الثانيات: <code>${m2}</code> (1 نصف بُعد) مقابل <code>${M2}</code> (نصفا بُعد) · الثالثات: <code>${m3}</code> (3 أنصاف) مقابل <code>${M3}</code> (4 أنصاف)</div>
           <div><strong>التخصيص:</strong> بدّل في أي وقت بين <strong>الدولي (P / M / m)</strong> و<strong>الألماني (P / G / k)</strong> من <strong>الإعدادات → التدوين الموسيقي → تسمية المسافات</strong>.</div>
         </div>
       </div>

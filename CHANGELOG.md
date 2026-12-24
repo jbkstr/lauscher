@@ -18,6 +18,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - Polish and Ukrainian now use the right word form after numbers of semitones, frets and notes, such as "3 półtony" instead of "3 półtonów". This affects the interval help, the comparison after a wrong answer, MIDI exercises, Free Play, the tuner and the interval reference.
+- Arabic now uses the right word form for 2 and for 11 or more semitones, frets and keys, such as "12 نصف نغمة" instead of "12 أنصاف نغمات". The same places use one term for semitones, in Urdu as well.
 - Practice reminders no longer praise an exam you did not pass, no longer mention a weekly goal that can't be reached any more, and stay quiet on days when you only warmed up your voice, listened to the daily pieces or practised without a level.
 - Tapping a practice reminder during a daily round or practice mix no longer ends it.
 - Open guitar chords and the "open" hint for half cadences were labelled "pending" or "waiting" in French, Spanish, Italian, Ukrainian and Urdu. They now use the musical word for "open".

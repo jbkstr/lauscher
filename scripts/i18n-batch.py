@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TARGET_LANGS = ("fr", "es", "it", "pl", "uk", "ur", "tr", "ar")
 ALL_LANGS = ("de", "en") + TARGET_LANGS
-PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)\}")
+PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}")
 SUSPICIOUS_RE = re.compile(r"\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}")
 
 # Standard-Zuordnung Quell-JS -> passende i18n/phrases-*.js Datei

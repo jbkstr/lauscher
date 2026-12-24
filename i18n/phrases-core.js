@@ -1524,26 +1524,6 @@ registerColocatedPhrases({
     tr: "Kök ses",
     ar: "النغمة الأساسية"
   },
-  "Halbton": {
-    fr: "demi-ton",
-    es: "semitono",
-    it: "semitono",
-    pl: "półton",
-    uk: "півтон",
-    ur: "سیمی ٹون",
-    tr: "Yarım ton",
-    ar: "نصف نغمة"
-  },
-  "Halbtöne": {
-    fr: "demi-tons",
-    es: "semitonos",
-    it: "semitoni",
-    pl: "{n|półton|półtony|półtonów}",
-    uk: "{n|півтон|півтони|півтонів}",
-    ur: "سیمی ٹونز",
-    tr: "Yarım ton",
-    ar: "أنصاف نغمات"
-  },
   "Hallo {name}!{inst}": {
     fr: "Bonjour {name} !{inst}",
     es: "¡Hola, {name}!{inst}",

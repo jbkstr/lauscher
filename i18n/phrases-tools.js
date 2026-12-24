@@ -3092,7 +3092,7 @@ registerColocatedPhrases({
     uk: "Приблизно на {n} {n|півтон|півтони|півтонів} занизько",
     ur: "تقریباً {n} نیم سُر نیچا",
     tr: "Yaklaşık {n} yarım ses pes",
-    ar: "أخفض بنحو {n} أنصاف أبعاد"
+    ar: "أخفض بنحو {n|نصف بُعد|نصفي بُعد|# أنصاف أبعاد|# نصف بُعد}"
   },
   "Etwa {n} Halbtöne zu hoch": {
     fr: "Environ {n} demi-tons trop haut",
@@ -3102,7 +3102,7 @@ registerColocatedPhrases({
     uk: "Приблизно на {n} {n|півтон|півтони|півтонів} зависоко",
     ur: "تقریباً {n} نیم سُر اونچا",
     tr: "Yaklaşık {n} yarım ses tiz",
-    ar: "أعلى بنحو {n} أنصاف أبعاد"
+    ar: "أعلى بنحو {n|نصف بُعد|نصفي بُعد|# أنصاف أبعاد|# نصف بُعد}"
   },
   "Chromatisch": {
     fr: "Chromatique",
@@ -3492,7 +3492,7 @@ registerColocatedPhrases({
     uk: "{notes} • {semi} {semi|півтон|півтони|півтонів}",
     ur: "{notes} • {semi} نیم سُر",
     tr: "{notes} • {semi} yarım ses",
-    ar: "{notes} • {semi} أنصاف أبعاد"
+    ar: "{notes} • {semi|نصف بُعد واحد|نصفا بُعد|# أنصاف أبعاد|# نصف بُعد}"
   },
   "{n} Töne • Umfang: {span} Halbtöne": {
     fr: "{n} notes • Étendue : {span} demi-tons",
@@ -3502,7 +3502,7 @@ registerColocatedPhrases({
     uk: "{n} {n|нота|ноти|нот} • Діапазон: {span} {span|півтон|півтони|півтонів}",
     ur: "{n} سُر • وسعت: {span} نیم سُر",
     tr: "{n} ses • Genişlik: {span} yarım ses",
-    ar: "{n} نغمات • المدى: {span} أنصاف أبعاد"
+    ar: "{n|نغمة واحدة|نغمتان|# نغمات|# نغمة} • المدى: {span|نصف بُعد واحد|نصفا بُعد|# أنصاف أبعاد|# نصف بُعد}"
   },
   "{quality} • Grundstellung": {
     fr: "{quality} • État fondamental",

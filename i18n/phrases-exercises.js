@@ -9655,7 +9655,7 @@ registerColocatedPhrases({
   },
   "{n} Tasten": {
     fr: "{n} touches", es: "{n} teclas", it: "{n} tasti", pl: "{n} klaw.",
-    uk: "{n} клав.", ur: "{n} کیز", tr: "{n} tuş", ar: "{n} مفاتيح"
+    uk: "{n} клав.", ur: "{n} کیز", tr: "{n} tuş", ar: "{n|مفتاح واحد|مفتاحان|# مفاتيح|# مفتاحًا}"
   },
   "1 Bund": {
     fr: "1 frette", es: "1 traste", it: "1 tasto", pl: "1 próg",
@@ -9663,7 +9663,7 @@ registerColocatedPhrases({
   },
   "{n} Bünde": {
     fr: "{n} frettes", es: "{n} trastes", it: "{n} tasti", pl: "{n} {n|próg|progi|progów}",
-    uk: "{n} {n|лад|лади|ладів}", ur: "{n} فریٹس", tr: "{n} perde", ar: "{n} عتبات"
+    uk: "{n} {n|лад|лади|ладів}", ur: "{n} فریٹس", tr: "{n} perde", ar: "{n|عتبة واحدة|عتبتان|# عتبات|# عتبة}"
   },
   "1 Halbton": {
     fr: "1 demi-ton", es: "1 semitono", it: "1 semitono", pl: "1 półton",
@@ -9671,7 +9671,7 @@ registerColocatedPhrases({
   },
   "{n} Halbtöne": {
     fr: "{n} demi-tons", es: "{n} semitonos", it: "{n} semitoni", pl: "{n} {n|półton|półtony|półtonów}",
-    uk: "{n} {n|півтон|півтони|півтонів}", ur: "{n} سیمی ٹونز", tr: "{n} yarım ton", ar: "{n} أنصاف نغمات"
+    uk: "{n} {n|півтон|півтони|півтонів}", ur: "{n} سیمی ٹونز", tr: "{n} yarım ton", ar: "{n|نصف نغمة|نصفا نغمة|# أنصاف نغمات|# نصف نغمة}"
   },
   "{n} HT": {
     fr: "{n} DT", es: "{n} ST", it: "{n} ST", pl: "{n} PT",
@@ -9811,7 +9811,7 @@ registerColocatedPhrases({
     uk: "{label} • {dist} між ними ({from} + {to})",
     ur: "{label} • {dist} کا فاصلہ ({from} + {to})",
     tr: "{label} • {dist} aralıkla ({from} + {to})",
-    ar: "{label} • بمسافة {dist} ({from} + {to})"
+    ar: "{label} • المسافة {dist} ({from} + {to})"
   },
   "{label} • {dist} ({from} → {to})": {
     fr: "{label} • {dist} ({from} → {to})",
@@ -14596,7 +14596,7 @@ registerColocatedPhrases({
   },
   "Tipp: Zähle {n} Halbtöne {dir} ab {root}.": {
     fr: "Astuce : compte {n} demi-tons {dir} à partir de {root}.", es: "Consejo: cuenta {n} semitonos {dir} desde {root}.", it: "Consiglio: conta {n} semitoni {dir} da {root}.", pl: "Wskazówka: policz {n} {n|półton|półtony|półtonów} {dir} od {root}.",
-    uk: "Підказка: відрахуй {n} {n|півтон|півтони|півтонів} {dir} від {root}.", ur: "مشورہ: {root} سے {dir} کی طرف {n} سیمی ٹونز گنیں۔", tr: "İpucu: {root} sesinden {dir} {n} yarım ton say.", ar: "تلميح: عُدّ {n} أنصاف درجات {dir} انطلاقًا من {root}."
+    uk: "Підказка: відрахуй {n} {n|півтон|півтони|півтонів} {dir} від {root}.", ur: "مشورہ: {root} سے {dir} کی طرف {n} سیمی ٹونز گنیں۔", tr: "İpucu: {root} sesinden {dir} {n} yarım ton say.", ar: "تلميح: عُدّ {n|نصف درجة|نصفي درجة|# أنصاف درجات|# نصف درجة} {dir} انطلاقًا من {root}."
   },
   "Tipp: Der tiefste Ton des Akkords ist {bass}.": {
     fr: "Astuce : la note la plus grave de cet accord est {bass}.", es: "Consejo: la nota más grave de este acorde es {bass}.", it: "Consiglio: la nota più bassa di questo accordo è {bass}.", pl: "Wskazówka: najniższym dźwiękiem tego akordu jest {bass}.",
