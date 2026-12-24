@@ -303,6 +303,16 @@
     Object.entries(toolOpeners).forEach(([name, fn]) => {
       view(`tool:${name}`, "tools", () => (typeof w[fn] === "function" ? w[fn]() : w.switchView(name)));
     });
+    // Griffbrett mit eingeschalteter Tab-Anzeige; der Akkord-Reiter kommt zuletzt, denn er bleibt für die nächste Sprache offen
+    [["fbTabReverseBtn", "empty"], ["fbTabScalesBtn", "scale"], ["fbTabChordsBtn", "chord"]].forEach(([tabId, name]) => {
+      view(`tool:fretboard-tab-${name}`, "tools", () => {
+        const before = B.state.profile.fretboardTab;
+        B.state.profile.fretboardTab = true;
+        w.openFretboardView("tools");
+        d.getElementById(tabId).click();
+        B.state.profile.fretboardTab = before;
+      });
+    });
     view("tool:warmup", "tools", () => w.openWarmupView("full-5min", { returnView: "tools" }));
 
     B.knowledgeTabs.forEach((tab) => view(`knowledge:${tab}`, "knowledge", () => {

@@ -2228,7 +2228,8 @@ function sanitizeDroneMix(raw) {
 // 16 = eigene Stufe für Jazzphrasen.
 // 17 = drei Hörübungen und Stimmen nachsingen.
 // 18 = Titel „Klang-Meister“ gibt es für sichere Stufen statt für 1.000 Aufgaben (achievements.keptTitles).
-const PROFILE_SCHEMA_VERSION = 18;
+// 19 = Schalter „Als Tab“ im Griffbrett (fretboardTab).
+const PROFILE_SCHEMA_VERSION = 19;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2394,6 +2395,9 @@ function migrateUserProfileSchema(raw, options = {}) {
     }
     version = 18;
   }
+  if (version < 19) {
+    version = 19;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -2464,6 +2468,7 @@ function createDefaultProfile() {
     chordRootHintSeen: false,
     cadenceKeyHintSeen: false,
     tuner: {},
+    fretboardTab: false,
     showAchievements: true,
     showProgressHints: true,
     showCategoryDetails: false,
@@ -3040,6 +3045,7 @@ function sanitizeUserProfile(raw) {
     chordRootHintSeen: Boolean(raw.chordRootHintSeen),
     cadenceKeyHintSeen: Boolean(raw.cadenceKeyHintSeen),
     tuner: sanitizeTunerPrefs(raw.tuner),
+    fretboardTab: raw.fretboardTab === true,
     showAchievements: raw.showAchievements !== false,
     showProgressHints: raw.showProgressHints !== false,
     showCategoryDetails: raw.showCategoryDetails === true,

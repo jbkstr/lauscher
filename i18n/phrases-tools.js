@@ -5615,5 +5615,55 @@ registerColocatedPhrases({
     ur: "BPM میں ٹیمپو",
     tr: "BPM cinsinden tempo",
     ar: "السرعة بوحدة BPM"
+  },
+  "Saite {n} ({name}) leer": {
+    fr: "corde {n} ({name}) à vide",
+    es: "cuerda {n} ({name}) al aire",
+    it: "corda {n} ({name}) a vuoto",
+    pl: "struna {n} ({name}) pusta",
+    uk: "струна {n} ({name}) відкрита",
+    ur: "تار {n} ({name}) کھلا",
+    tr: "{n}. tel ({name}) boş",
+    ar: "الوتر {n} ({name}) مفتوح"
+  },
+  "Saite {n} ({name}) Bund {f}": {
+    fr: "corde {n} ({name}) case {f}",
+    es: "cuerda {n} ({name}) traste {f}",
+    it: "corda {n} ({name}) tasto {f}",
+    pl: "struna {n} ({name}) próg {f}",
+    uk: "струна {n} ({name}) лад {f}",
+    ur: "تار {n} ({name}) فریٹ {f}",
+    tr: "{n}. tel ({name}) {f}. perde",
+    ar: "الوتر {n} ({name}) الحاجز {f}"
+  },
+  "Tippe Bünde oder Leersaiten an, dann steht der Griff hier als Tab.": {
+    fr: "Touche des cases ou des cordes à vide pour voir l’accord ici en tablature.",
+    es: "Toca trastes o cuerdas al aire para ver aquí el acorde en tablatura.",
+    it: "Tocca tasti o corde a vuoto per vedere qui l’accordo in tablatura.",
+    pl: "Dotknij progów lub pustych strun, aby zobaczyć tu chwyt jako tabulaturę.",
+    uk: "Торкайся ладів або відкритих струн, щоб побачити тут акорд у вигляді табулатури.",
+    ur: "فریٹس یا کھلے تار ٹیپ کریں، پھر کورڈ یہاں ٹیب کی صورت میں نظر آئے گا۔",
+    tr: "Akoru burada tab olarak görmek için perdelere veya boş tellere dokun.",
+    ar: "اضغط على الحواجز أو الأوتار المفتوحة لترى المسكة هنا على شكل تابلاتشر."
+  },
+  "Einzelner Ton": {
+    fr: "Note seule",
+    es: "Nota sola",
+    it: "Nota singola",
+    pl: "Pojedynczy dźwięk",
+    uk: "Окремий звук",
+    ur: "اکیلا سُر",
+    tr: "Tek ses",
+    ar: "نغمة مفردة"
+  },
+  "Erst zusammen, dann einzeln": {
+    fr: "D’abord ensemble, puis note par note",
+    es: "Primero juntas, luego una a una",
+    it: "Prima insieme, poi una alla volta",
+    pl: "Najpierw razem, potem osobno",
+    uk: "Спершу разом, потім окремо",
+    ur: "پہلے اکٹھے، پھر الگ الگ",
+    tr: "Önce birlikte, sonra tek tek",
+    ar: "معًا أولًا، ثم كلّ على حدة"
   }
 });

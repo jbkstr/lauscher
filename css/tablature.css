@@ -1,0 +1,105 @@
+/* ==========================================
+   TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
+   Farben stehen hier statt im SVG, damit Themes und Hochkontrast (css/forced-colors.css) greifen.
+   ========================================== */
+.tab-staff-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Rahmen und Markierung ragen auf den Außensaiten über das Bild hinaus */
+  overflow: visible;
+  direction: ltr;
+}
+
+.tab-staff-svg text {
+  font-family: "Lauscher Sans", sans-serif;
+  font-weight: 800;
+  text-anchor: middle;
+  fill: var(--raccoon-dark);
+}
+
+.tab-staff-svg .tab-string-name {
+  font-weight: 700;
+  fill: var(--text-muted);
+}
+
+.tab-lines {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+.tab-bar {
+  fill: none;
+  stroke: var(--raccoon-dark);
+}
+
+.tab-staff-svg .tab-beat.is-dim .tab-digit {
+  fill: var(--text-muted);
+}
+
+.tab-staff-svg .tab-beat.is-ok .tab-digit {
+  fill: var(--status-ok-text);
+}
+
+.tab-staff-svg .tab-beat.is-err .tab-digit {
+  fill: var(--status-err-text);
+}
+
+/* Falsch nie nur als Farbe: Die Zahl ist zusätzlich umrahmt */
+.tab-ring {
+  fill: none;
+  stroke: var(--status-err-text);
+  stroke-width: 1.8;
+}
+
+/* Laufmarkierung beim Abspielen: springt ohne Bewegungseffekt */
+.tab-beat-mark {
+  fill: none;
+  stroke: none;
+}
+
+.tab-beat.is-playing .tab-beat-mark {
+  fill: var(--sage-soft);
+  stroke: var(--sage-strong);
+  stroke-width: 1.6;
+}
+
+/* --- Griffbrett --- */
+.fb-neck-readouts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  margin-inline-start: auto;
+}
+
+/* Neben Griffangabe und Schalter bleibt der Hinweis auch bei 360 px Breite in derselben Zeile */
+.fb-neck-footer .fb-neck-hint {
+  flex-basis: 150px;
+}
+
+.fb-tab-strip {
+  padding: 0.6rem 0.7rem 0.7rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+}
+
+.fb-tab-caption {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.fb-tab-staves {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 440px;
+  margin: 0.5rem auto 0;
+}
+
+#viewFretboard .fb-tab-toggle {
+  min-height: 32px;
+  white-space: nowrap;
+}

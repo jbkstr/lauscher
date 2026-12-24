@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.60.0-beta-b79-3b0d258b3a1e";
+const CACHE_NAME = "lauscher-0.60.0-beta-b79-9b9ad2b2b2da";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -25,6 +25,7 @@ const PRECACHE_URLS = [
   "./css/tutorials-notation-themes.css",
   "./css/input-landscape-tools.css",
   "./css/account-categories-hubs.css",
+  "./css/tablature.css",
   "./css/exercise-fit-touch.css",
   "./css/forced-colors.css",
   "./samples/mascot-splash-bundle.js",
@@ -104,6 +105,7 @@ const PRECACHE_URLS = [
   "./js/midi-play.js",
   "./js/haptics.js",
   "./js/freeplay.js",
+  "./js/tablature.js",
   "./js/fretboard.js",
   "./js/nashville.js",
   "./js/capo.js",
@@ -153,14 +155,14 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=e24544cd38e8",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=682aaa15e0b0",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=56a19b90699d",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=7a0b5de17e17",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=be2a7a2051bb",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=a3e7a7bed700",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=82573bab7b76",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=c05742b9e24f",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=c3b190785f24",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=4c60897c24cc",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=99cff77d8f3e",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=0210521e35bd",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=b38222e9fdac",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=1ea195383e9f",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=6050014ac19e",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=b54efe82e81f",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=1ce38055f364",
   "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=bf2c2d7382c2",
   "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=c25b6cada8e4",

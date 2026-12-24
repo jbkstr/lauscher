@@ -54,7 +54,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 
 ## Werkzeuge (`js/`)
 
-- `warmup.js` (Einsingen), `metronome.js`, `tuner.js` + `tuner-dsp.js`, `freeplay.js` (Klang-Labor), `fretboard.js` (Griffbrett), `piano-guide.js` (Klaviatur), `drone.js` (Bordun & Stimmton), `nashville.js` (Nashville-Zahlen + Tonarten-Helfer), `capo.js` (Kapodaster), `transpose.js` (transponierende Instrumente), `rhythm-wheel.js` (Rhythmus-Rad im Wissen).
+- `warmup.js` (Einsingen), `metronome.js`, `tuner.js` + `tuner-dsp.js`, `freeplay.js` (Klang-Labor), `fretboard.js` (Griffbrett) + `tablature.js` (Tab-Zeichner `buildTabSVG`, Farben und Zustände in `css/tablature.css`), `piano-guide.js` (Klaviatur), `drone.js` (Bordun & Stimmton), `nashville.js` (Nashville-Zahlen + Tonarten-Helfer), `capo.js` (Kapodaster), `transpose.js` (transponierende Instrumente), `rhythm-wheel.js` (Rhythmus-Rad im Wissen).
 
 ## Navigation & neuer Übungsmodus
 

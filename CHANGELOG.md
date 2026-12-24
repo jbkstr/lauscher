@@ -4,8 +4,14 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- The fretboard can now show the current chord or scale as guitar tablature. Turn on "As Tab" below the neck: chords appear first together and then note by note, scales as an ascending run, and a marker follows along during playback. The switch is off by default and your choice is remembered.
+
 **Improved**
 - The terms of use are shorter and easier to understand. They now clearly allow Lauscher in paid music lessons, say which terms apply to which version, and explain liability in plain words. They are no longer marked as a draft.
+
+**Fixed**
+- Open guitar chords and the "open" hint for half cadences were labelled "pending" or "waiting" in French, Spanish, Italian, Ukrainian and Urdu. They now use the musical word for "open".
 
 ## 0.60.0-beta (Build 79) – 2026-12-23
 

@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="css/tutorials-notation-themes.css">
   <link rel="stylesheet" href="css/input-landscape-tools.css">
   <link rel="stylesheet" href="css/account-categories-hubs.css">
+  <link rel="stylesheet" href="css/tablature.css">
   <link rel="stylesheet" href="css/exercise-fit-touch.css">
   <link rel="stylesheet" href="css/forced-colors.css">
   <script>
@@ -2461,8 +2462,14 @@
 
         <div class="fb-neck-footer">
           <span id="fbNeckHint" class="fb-neck-hint">Tippe auf Bünde, Leersaiten (◯) oder ✕ zum Abwandeln.</span>
-          <span id="fbFretReadout" class="fb-fret-readout">x · 3 · 2 · 0 · 1 · 0</span>
+          <div class="fb-neck-readouts">
+            <span id="fbFretReadout" class="fb-fret-readout">x · 3 · 2 · 0 · 1 · 0</span>
+            <button id="fbTabToggleBtn" type="button" class="k-filter-pill fb-tab-toggle" aria-pressed="false" aria-controls="fbTabStrip" data-i18n="fb.asTabBtn">Als Tab</button>
+          </div>
         </div>
+
+        <!-- Aktueller Griff bzw. Tonleiter als Tabulatur (Schalter „Als Tab“) -->
+        <div id="fbTabStrip" class="fb-tab-strip hidden"></div>
 
         <!-- Schnellwahl der gefundenen Lagen im Akkord-Modus -->
         <div id="fbVoicingPills" class="fb-voicing-pills"></div>
@@ -2497,7 +2504,7 @@
         <div class="fb-param-head">
           <div>
             <h3 class="freeplay-section-title" data-i18n="fb.reverseCardTitle">Eigene Griffe entschlüsseln</h3>
-            <p class="freeplay-section-sub" data-i18n="fb.reverseCardSub">Tippe Bünde auf dem Griffbrett an – links am Sattel wechselst du zwischen Leersaite (◯) und gedämpft (✕).</p>
+            <p class="freeplay-section-sub" data-i18n="fb.reverseCardSub">Tippe Bünde auf dem Griffbrett an – links am Sattel wechselst du zwischen Leersaite (◯) und gedämpft (✕).</p>
           </div>
         </div>
         <div class="fb-param-block fb-bass-row">
@@ -4850,6 +4857,7 @@
   <script src="js/midi-play.js"></script>
   <script src="js/haptics.js"></script>
   <script src="js/freeplay.js"></script>
+  <script src="js/tablature.js"></script>
   <script src="js/fretboard.js"></script>
   <script src="js/nashville.js"></script>
   <script src="js/capo.js"></script>

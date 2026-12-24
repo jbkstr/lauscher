@@ -902,7 +902,11 @@ function getCadenceFeelHint(degreeKey) {
 function getCadenceEndingFeelHint(endingKey) {
   switch (endingKey) {
     case "authentic": return tr("Angekommen", "Arrived");
-    case "half":      return tr("Offen", "Open");
+    // Eigene Übersetzungen: Der gemeinsame Eintrag „Offen“ meint eine noch nicht gelöste Aufgabe („En attente“)
+    case "half":      return tr("Offen", "Open", {
+      fr: "Ouverte", es: "Abierta", it: "Aperta", pl: "Otwarta",
+      tr: "Açık", uk: "Відкрито", ur: "کھلا", ar: "مفتوحة"
+    });
     case "deceptive": return tr("Überraschung", "Surprise");
     case "plagal":    return tr("Amen", "Amen");
     default:          return "";
