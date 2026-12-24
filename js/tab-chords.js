@@ -1,6 +1,7 @@
 // =====================================================
 // AKKORDE IM TAB (tab-chords): einen Griff als Tab sehen und den Akkord wählen
-// Griffe der Stufen 1 bis 3 und Barré aus FB_CANONICAL_STANDARD_SHAPES (js/fretboard.js), neu sind nur Powerchords.
+// Griffe der Stufen 1 bis 3 aus FB_CANONICAL_STANDARD_SHAPES (js/fretboard.js), Stufe 4 aus verschiebbaren Formen. Wo es
+// einen Barrégriff auch in der Bibliothek gibt, sind beide gleich (geprüft in der Suite tab-chords).
 // Tab-Bild und Klang in js/tablature.js. Die Aufgabe beginnt still, der Griff klingt auf Tipp und nach der Antwort.
 // =====================================================
 "use strict";
@@ -17,7 +18,7 @@ const TAB_CHORDS_MAX_BARRE_FRET = 8;
 /** Akkorde als „Grundton:Typ“ (Typ-IDs aus FB_CHORD_QUALITIES), Reihenfolge wie auf den Kacheln */
 const TAB_CHORD_OPEN = Object.freeze(["0:maj", "2:maj", "4:maj", "7:maj", "9:maj", "9:min", "2:min", "4:min"]);
 const TAB_CHORD_SEVENTHS = Object.freeze(["9:7", "11:7", "0:7", "2:7", "4:7", "7:7", "9:m7", "4:m7"]);
-const TAB_CHORD_BARRE_ROOTS = Object.freeze([0, 2, 4, 5, 7, 9, 11]);
+const TAB_CHORD_BARRE_ROOTS = Object.freeze([0, 2, 4, 5, 6, 7, 9, 10, 11]);
 const TAB_CHORD_POWER = Object.freeze([0, 2, 4, 5, 7, 9, 10, 11].map(root => `${root}:5`));
 
 /** Sonst gilt der erste Griff der Bibliothek. Em7 als 020000: ein Fingerbreit neben E7 und in jedem Zupfmuster vollständig. */
@@ -91,12 +92,10 @@ function buildTabChordMovableGrip(key, rootString) {
   return forms[quality][rootString].map(offset => (offset < 0 ? -1 : fret + offset));
 }
 
-/** Alle Griffe eines Akkords in einer Stufe. Barré kommt aus der Bibliothek, Powerchords aus der Form. */
+/** Alle Griffe eines Akkords in einer Stufe, in Stufe 4 je einer mit Grundton auf der E- und der A-Saite */
 function getTabChordGrips(key, level) {
   if (level < 4) return [getTabChordOpenGrip(key)];
-  const isInRange = frets => Math.min(...frets.filter(f => f >= 0)) <= TAB_CHORDS_MAX_BARRE_FRET;
-  if (parseTabChord(key).quality === "5") return [0, 1].map(s => buildTabChordMovableGrip(key, s)).filter(isInRange);
-  return getTabChordLibraryShapes(key).filter(frets => !frets.includes(0) && frets.filter(f => f >= 0).length >= 5 && isInRange(frets));
+  return [0, 1].map(s => buildTabChordMovableGrip(key, s)).filter(frets => Math.min(...frets.filter(f => f >= 0)) <= TAB_CHORDS_MAX_BARRE_FRET);
 }
 
 function getTabChordKeys(level) {
@@ -256,10 +255,10 @@ function getTabChordSpokenName(key) {
   return `${getTabChordSymbol(key)}, ${getTabChordQualityName(key)}`;
 }
 
-/** Akkordton buchstabengenau: B in C7 ist die Septime, nicht Ais */
+/** Akkordton buchstabengenau: B in C7 ist die Septime, nicht Ais. In Fis-Dur ist es umgekehrt. */
 function spellTabChordTone(key, interval) {
   const { root } = parseTabChord(key);
-  const rootKey = root === 10 ? "Bb" : ["C", "", "D", "", "E", "F", "", "G", "", "A", "", "B"][root];
+  const rootKey = ["C", "", "D", "", "E", "F", "F#", "G", "", "A", "Bb", "B"][root];
   const degree = { 0: 1, 3: 3, 4: 3, 7: 5, 10: 7 }[interval];
   return spellChordToneName(60 + root + interval, 60 + root, rootKey, degree, false).replace(/^([A-G])b$/, "$1♭").replace(/^([A-G])#$/, "$1♯");
 }

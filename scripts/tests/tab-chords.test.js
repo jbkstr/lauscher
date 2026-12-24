@@ -52,7 +52,7 @@ module.exports = t => {
     }
   }
 
-  t.test("Griffe je Stufe wie freigegeben, alle außer den Powerchords aus der Griffbibliothek", { tier: "fast" }, ctx => {
+  t.test("Griffe je Stufe wie freigegeben, aus der Griffbibliothek oder als verschiebbare Form", { tier: "fast" }, ctx => {
     ctx.resetAppState();
     const list = level => Object.fromEntries(keysOf(level).map(key => [sb.getTabChordSymbol(key), gripsOf(key, level).map(show).join(" ")]));
     const open = { C: "x32010", D: "xx0232", E: "022100", G: "320003", A: "x02220", Am: "x02210", Dm: "xx0231", Em: "022000" };
@@ -61,9 +61,11 @@ module.exports = t => {
     assert.deepEqual(list(2), sevenths);
     assert.deepEqual(list(3), { ...open, ...sevenths });
     const movable = list(4);
-    assert.deepEqual(Object.keys(movable), ["C", "D", "E", "F", "G", "A", "H", "Cm", "Dm", "Em", "Fm", "Gm", "Am", "Hm", "C5", "D5", "E5", "F5", "G5", "A5", "B5", "H5"]);
+    assert.deepEqual(Object.keys(movable), ["C", "D", "E", "F", "Fis", "G", "A", "B", "H", "Cm", "Dm", "Em", "Fm", "Fism", "Gm", "Am", "Bm", "Hm", "C5", "D5", "E5", "F5", "G5", "A5", "B5", "H5"]);
     assert.equal(movable.F, "133211 x81010108");
-    assert.equal(movable.Hm, "x24432 799777");
+    assert.equal(movable.Hm, "799777 x24432");
+    assert.deepEqual([movable.Fis, movable.Fism], ["244322", "244222"], "Fis liegt auf der A-Saite erst im 9. Bund");
+    assert.deepEqual([movable.B, movable.Bm], ["688766 x13331", "688666 x13321"]);
     assert.equal(movable.F5, "133xxx x81010xx");
     const library = Object.values(getLex("FB_CANONICAL_STANDARD_SHAPES")).flat().map(show);
     for (const level of LEVELS) {
@@ -71,7 +73,8 @@ module.exports = t => {
         const grips = gripsOf(key, level);
         assert.ok(grips.length, key);
         for (const frets of grips) {
-          if (!key.endsWith(":5")) assert.ok(library.includes(show(frets)), `${key}: ${show(frets)} fehlt in der Bibliothek`);
+          // B und Fis kennt die Bibliothek nicht, das Griffbrett berechnet sie
+          if (!/:5$|^(6|10):/.test(key)) assert.ok(library.includes(show(frets)), `${key}: ${show(frets)} fehlt in der Bibliothek`);
           const played = pcsOf([{ notes: sb.getTabChordNotes(frets) }]);
           const label = `${key}: ${show(frets)}`;
           assert.ok(played.every(pc => tonesOf(key).includes(pc)), `${label} hat einen fremden Ton`);
@@ -89,13 +92,28 @@ module.exports = t => {
     }
   });
 
-  t.test("Verschiebbare Vergleichsgriffe treffen die Barrégriffe der Bibliothek", { tier: "fast" }, () => {
-    for (const key of keysOf(4)) {
+  t.test("Barrégriffe: dieselben wie in der Griffbibliothek, B und Fis haben dieselbe Form wie ihre Nachbarn", { tier: "fast" }, () => {
+    const library = getLex("FB_CANONICAL_STANDARD_SHAPES");
+    let compared = 0;
+    for (const key of keysOf(4).filter(key => !key.endsWith(":5"))) {
+      const [root, quality] = key.split(":").map((part, i) => (i ? part : Number(part)));
+      const grips = gripsOf(key, 4).map(show).sort();
+      const known = Array.from(library[`${key}:${root}`] || [], frets => Array.from(frets))
+        .filter(frets => !frets.includes(0) && frets.filter(f => f >= 0).length >= 5 && Math.min(...frets.filter(f => f >= 0)) <= 8);
+      if (known.length) {
+        assert.deepEqual(grips, known.map(show).sort(), key);
+        compared++;
+        continue;
+      }
+      assert.ok([6, 10].includes(root), `${key} fehlt in der Bibliothek`);
+      // Einen Bund tiefer liegt der Griff des Halbtons darunter
+      const lower = gripsOf(`${root - 1}:${quality}`, 4).map(show);
       for (const frets of gripsOf(key, 4)) {
-        const rootString = frets.findIndex(f => f >= 0);
-        assert.equal(show(Array.from(sb.buildTabChordMovableGrip(key, rootString))), show(frets), key);
+        const down = frets.map(f => (f < 0 ? -1 : f - 1));
+        assert.ok(down.includes(0) || lower.includes(show(down)), `${key}: ${show(frets)}`);
       }
     }
+    assert.equal(compared, 14);
   });
 
   t.test("Abnahme: Keine Aufgabe hat zwei richtige Antworten", { tier: "fast" }, ctx => {
@@ -117,7 +135,7 @@ module.exports = t => {
         }
       });
     }
-    assert.ok(counts[1] === 8 && counts[2] === 8 && counts[3] === 1440 && counts[4] === 640, JSON.stringify(counts));
+    assert.ok(counts[1] === 8 && counts[2] === 8 && counts[3] === 1440 && counts[4] === 760, JSON.stringify(counts));
   });
 
   t.test("Zupfmuster: sechs Töne, der Grundton zuerst und nur einmal im Bass, kein Akkordton fehlt, mindestens zwei Muster je Griff", { tier: "fast" }, () => {
@@ -145,6 +163,10 @@ module.exports = t => {
       const roots = q => ex.choices.filter(choice => choice.endsWith(`:${q}`)).map(choice => choice.split(":")[0]).join();
       assert.equal(roots("maj"), roots("min"));
       assert.equal(roots("maj").split(",").length, 4);
+      // Derselbe Bund auf der anderen Saite steht immer dabei, etwa B neben F
+      const rootString = ex.frets.findIndex(f => f >= 0);
+      const twin = (STRINGS[1 - rootString] + ex.frets[rootString]) % 12;
+      if (keysOf(4).includes(`${twin}:maj`)) assert.ok(roots("maj").split(",").includes(String(twin)), `${key}: ${twin} fehlt`);
     });
   });
 
@@ -320,6 +342,9 @@ module.exports = t => {
     const names = () => ["11:7", "10:5", "11:5", "11:min"].map(key => sb.getTabChordSymbol(key));
     assert.deepEqual(names(), ["H7", "B5", "H5", "Hm"]);
     assert.equal(sb.getTabChordToneNames("11:7", [-1, 2, 1, 2, 0, 2]), "H – Dis – Fis – A");
+    assert.equal(sb.getTabChordToneNames("6:maj", [2, 4, 4, 3, 2, 2]), "Fis – Ais – Cis");
+    assert.equal(sb.getTabChordToneNames("10:min", [-1, 1, 3, 3, 2, 1]), "B – Des – F");
+    assert.equal(sb.getTabChordSpokenName("6:min"), "Fism, Moll");
     state.profile.notation = "intl";
     assert.deepEqual(names(), ["B7", "B♭5", "B5", "Bm"]);
     assert.equal(sb.getTabChordToneNames("0:7", [-1, 3, 2, 3, 1, 0]), "C – E – B♭");
