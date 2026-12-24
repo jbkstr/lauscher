@@ -1912,7 +1912,8 @@ function bindKnowledgeAudioButtons(rootEl) {
         audioEngine.stopPlayback();
         return;
       }
-      const example = TABLATURE_EXAMPLES[btn.dataset.playTab];
+      // „signs.hammer“ meint TABLATURE_EXAMPLES.signs.hammer
+      const example = btn.dataset.playTab.split(".").reduce((group, key) => group[key], TABLATURE_EXAMPLES);
       const [from, to] = (btn.dataset.tabRange || `0-${example.beats.length}`).split("-").map(Number);
       const figure = btn.closest(".tab-example");
       const action = btn.querySelector(".demo-action");

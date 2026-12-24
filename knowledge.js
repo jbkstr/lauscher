@@ -1632,13 +1632,13 @@ const TABLATURE_EXAMPLES = (() => {
     checkStart: { beats: [one(1, 0)] },
     bass: { bpm: 116, instrument: "bass", beats: [one(1, 3), one(2, 2), one(2, 5), one(3, 2), one(3, 5), one(3, 2), one(2, 5), one(1, 3, half)] },
     signs: {
-      hammer: [one(4, 5, 12, { tech: "h" }), one(4, 7)],
-      pull: [one(4, 7, 12, { tech: "p" }), one(4, 5)],
-      slide: [one(4, 5, 12, { tech: "/", space: 1 }), one(4, 7, 12, { space: 0.8 }), one(4, 7, 12, { tech: "\\" }), one(4, 5)],
-      bend: [one(4, 7, 12, { tech: "b", amount: "½" })],
-      vibrato: [one(4, 7, 12, { tech: "~" })],
-      palm: [one(0, 0, 12, { tech: "pm" }), one(0, 0, 12, { tech: "pm" }), one(0, 0, 12, { tech: "pm" })],
-      mute: [{ notes: [2, 3, 4].map(s => ({ s, f: "x" })) }]
+      hammer: { bpm: 92, beats: [one(4, 5, 12, { tech: "h" }), one(4, 7)] },
+      pull: { bpm: 92, beats: [one(4, 7, 12, { tech: "p" }), one(4, 5)] },
+      slide: { bpm: 110, beats: [one(4, 5, 12, { tech: "/", space: 1 }), one(4, 7, 12, { space: 0.8 }), one(4, 7, 12, { tech: "\\" }), one(4, 5)] },
+      bend: { bpm: 50, beats: [one(4, 7, 12, { tech: "b", amount: "½" })] },
+      vibrato: { bpm: 50, beats: [one(4, 7, 12, { tech: "~" })] },
+      palm: { bpm: 222, beats: [one(0, 0, 12, { tech: "pm" }), one(0, 0, 12, { tech: "pm" }), one(0, 0, 12, { tech: "pm" })] },
+      mute: { bpm: 60, beats: [{ notes: [2, 3, 4].map(s => ({ s, f: "x" })) }] }
     }
   };
 })();
@@ -1677,8 +1677,8 @@ function renderTablatureReferenceHTML() {
   const withNames = html => html.replaceAll("{h}", guitarNames[4]);
 
   const tab = buildTablatureExampleSVG;
-  const play = (key, label, range = "") =>
-    `<button type="button" class="btn-tool" data-play-tab="${key}"${range ? ` data-tab-range="${range}"` : ""}>▶ <span class="demo-action">${label}</span></button>`;
+  const play = (key, label, range = "", hiddenName = "") =>
+    `<button type="button" class="btn-tool" data-play-tab="${key}"${range ? ` data-tab-range="${range}"` : ""}>▶ <span class="demo-action">${label}</span>${hiddenName}</button>`;
   const figure = (picture, title, text, buttons = "") => `
       <div class="notation-knowledge-card tab-example">
         ${picture}
@@ -1708,10 +1708,11 @@ function renderTablatureReferenceHTML() {
     ["palm", "Palm Mute", "PM---", copy.sec5Palm],
     ["mute", copy.sec5MuteName, "x", copy.sec5Mute]
   ].map(([key, name, ascii, text]) => `
-        <div class="notation-knowledge-card tab-sign-card">
-          ${buildTabSVG(TABLATURE_EXAMPLES.signs[key], { width: 150, gap: 9, digit: 14, clef: false, bar: false, lead: 26, tail: 52 })}
+        <div class="notation-knowledge-card tab-sign-card tab-example">
+          ${buildTabSVG(TABLATURE_EXAMPLES.signs[key].beats, { width: 150, gap: 9, digit: 14, clef: false, bar: false, lead: 26, tail: 52 })}
           <h5>${name} <code dir="ltr">${ascii}</code></h5>
           <p>${text}</p>
+          <div class="k-btn-row">${play(`signs.${key}`, tr("Anhören", "Listen"), "", `<span class="visually-hidden">: ${name}</span>`)}</div>
         </div>`).join("");
 
   // a-Moll in Noten: für Gitarre eine Oktave höher geschrieben, als es klingt (a, e', a', c'', e'')

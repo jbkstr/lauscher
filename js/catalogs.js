@@ -472,7 +472,7 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "tab-symbols": Object.freeze({
     label: "Tabulatur • Spielzeichen", category: "notation", kind: "mix",
     levelSettingKey: "tabSymbolsLevel", practiceNodeLevelKey: "tabSymbolsLevel",
-    levels: Object.freeze([1, 2]), supportsBpm: false,
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
   "tab-chords": Object.freeze({
@@ -577,8 +577,9 @@ function isTabMode(mode) {
   return TAB_MODES.includes(mode);
 }
 
-/** Leseübungen beginnen ohne Klang, der Ton kommt auf Wunsch oder nach der Antwort. */
-function startsExerciseSilently(mode) {
+/** Leseübungen beginnen ohne Klang, der Ton kommt auf Wunsch oder nach der Antwort. level zählt nur bei „Spielzeichen“ */
+function startsExerciseSilently(mode, level = getExerciseModeCurrentLevel(mode)) {
+  if (mode === "tab-symbols" && Number(level) === 3) return false; // „Nach Gehör“
   return isNotationMode(mode) || ["tab-read", "tab-symbols", "tab-chords"].includes(mode);
 }
 
@@ -672,6 +673,12 @@ function findRegisteredTutorialRecipe(groupId) {
   for (const mode of Object.keys(EXERCISE_MODE_HANDLERS)) {
     const entry = EXERCISE_MODE_HANDLERS[mode];
     if (!entry || !entry.tutorialRecipe) continue;
+    // Eine Übung mit mehreren Einführungen (je nach Stufe) gibt eine Liste, jede nennt ihre Gruppe selbst
+    if (Array.isArray(entry.tutorialRecipe)) {
+      const recipe = entry.tutorialRecipe.find(item => item.groupId === groupId);
+      if (recipe) return recipe;
+      continue;
+    }
     const grp = typeof entry.tutorialGroup === "string" ? entry.tutorialGroup : mode;
     if (grp === groupId) return entry.tutorialRecipe;
   }

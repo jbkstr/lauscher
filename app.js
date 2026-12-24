@@ -778,6 +778,10 @@ document.addEventListener("DOMContentLoaded", () => {
       playTabChordsButton(state.currentExercise, true);
       return;
     }
+    if (state.currentExercise?.type === "tab-symbols") {
+      playTabSymbolsButton(state.currentExercise, true);
+      return;
+    }
     if (state.settings.mode === "voice-listening" && state.currentExercise?.type === "voice-listening") {
       if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
       playVoiceListeningPassage(state.currentExercise, { solo: true, asHelp: !state.currentExercise.isSolved });

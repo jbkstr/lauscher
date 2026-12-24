@@ -165,7 +165,7 @@ function formatMixSubtitle(mix) {
   const lvlText = getLevelDisplayForMix(mix.mode, mix.level);
   const notKeyMode = isNotationStaffMode(mix.mode) ? normalizeNotationKeyMode(mix.notationKeyMode) : "none";
   const notKeyText = notKeyMode !== "none" ? ` • ${getLocalizedExerciseNotationKeyLabel(mix.mode, mix.level, notKeyMode, true)}` : "";
-  const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !startsExerciseSilently(mix.mode) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
+  const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !startsExerciseSilently(mix.mode, mix.level) && (!isTabMode(mix.mode) || doesExerciseModeSupportBpm(mix.mode)) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
   return `${modeLabel} • ${lvlText}${notKeyText}${bpmText}`;
 }
 

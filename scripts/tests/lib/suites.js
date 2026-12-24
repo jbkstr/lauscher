@@ -277,6 +277,10 @@ const SUITES = {
     title: "Tabulatur (Tab-Bild, Vorlesetext, Tab im Griffbrett)",
     files: ["js/tablature.js", "css/tablature.css", "js/fretboard.js"]
   },
+  "tab-techniques": {
+    title: "Technik-Klänge im Tab – Tonhöhenverlauf, gebundene Töne, Bending, Vibrato, gedämpfte Klänge",
+    files: ["audio.js", "js/tablature.js", "js/tab-phrases.js"]
+  },
   "warmup": {
     title: "Einsingen",
     files: ["js/warmup.js"]

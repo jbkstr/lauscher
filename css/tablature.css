@@ -142,6 +142,17 @@
   gap: 0.65rem;
 }
 
+/* Hörknöpfe einer Reihe stehen auf gleicher Höhe */
+.tab-sign-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-sign-card .k-btn-row {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
 .tab-sign-card .tab-staff-svg {
   max-width: 180px;
 }

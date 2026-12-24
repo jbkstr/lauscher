@@ -6400,6 +6400,33 @@
     white-space: normal;
   }
 }
+/* „Nach Gehör“ hat oben kein Bild. Ohne Titel bliebe eine leere Karte stehen. */
+#viewExercise:is(.fit-2, .fit-3):has(.tab-symbols-grid.is-by-ear) > #exerciseModuleCard {
+  display: none;
+}
+/* Flaches Querformat: Das Hörpaar steht neben „Demo“ statt darüber, sonst rutschen die Karten unter die Leiste */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise > .bottom-dock:has(> .tab-symbols-grid) > .tonic-ref-row.is-hear-pair:not(.hidden) {
+    justify-content: flex-start;
+    margin: 0;
+  }
+  #viewExercise > .bottom-dock:has(> .tab-symbols-grid):has(> .is-hear-pair:not(.hidden)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: safe center;
+    align-items: center;
+  }
+  #viewExercise > .bottom-dock:has(> .tab-symbols-grid):has(> .is-hear-pair:not(.hidden)) > :not(.is-hear-pair, .input-header) {
+    grid-column: 1 / -1;
+  }
+  #viewExercise > .bottom-dock:has(> .tab-symbols-grid) > .is-hear-pair:not(.hidden) ~ .input-header .input-prompt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
 @media (orientation: landscape) and (max-width: 640px) and (max-height: 540px) {
   #viewExercise .tab-symbols-grid .tab-symbol-btn.is-sign:not(.is-stack) {
     flex-direction: column;

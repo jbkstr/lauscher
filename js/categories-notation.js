@@ -84,7 +84,7 @@ function renderTablaturePageHtml() {
     },
     "tab-symbols": {
       tab: tr("Zeichen", "Signs"), title: tr("Spielzeichen", "Playing Signs"),
-      desc: tr("Lerne, was Bögen, Pfeile und Buchstaben im Tab bedeuten.", "Learn what arcs, arrows and letters in a tab mean."),
+      desc: tr("Lerne, was Bögen, Pfeile und Buchstaben im Tab bedeuten und wie sie klingen.", "Learn what arcs, arrows and letters in a tab mean and how they sound."),
       levelLabel: tabSymbolsLevelLabel, levelDesc: tabSymbolsLevelDesc
     },
     "tab-chords": {

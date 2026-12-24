@@ -10,7 +10,8 @@ const { scanValue } = require("./lib/invariants.js");
 
 // „… treffen“ startet das Mikrofon (eigene Tests in der Suite sing); Notensymbole spielen bewusst nichts (Tipp statt Klang)
 const SKIP_PLAYBACK_KINDS = new Set(["sing"]);
-const SILENT_MODES = new Set(["notation-symbols", "tab-symbols"]);
+// „Spielzeichen“ klingen erst in Stufe 3 „Nach Gehör“
+const isSilentMode = (mode, level) => mode === "notation-symbols" || (mode === "tab-symbols" && level !== 3);
 // Dauerklang bis zum Stopp bzw. bis zum Auto-Stopp der echten Engine (120 s Rauschen, Stereobild-Schleife) –
 // ohne AudioContext meldet die Engine das Ende nicht, isPlaying bleibt hier also absichtlich true
 const CONTINUOUS_MODES = new Set(["prod-eq-noise", "prod-soundstage"]);
@@ -404,14 +405,14 @@ module.exports = (t) => {
         await Promise.resolve();
         timers.runAll({ maxMs: 120000, maxTimers: 20000 });
         const sounds = spy.soundCalls().length;
-        if (!SILENT_MODES.has(mode) && sounds === 0) problems.push(`${label}: playSequence erzeugt keinen Klang`);
-        if (SILENT_MODES.has(mode) && sounds > 0) problems.push(`${label}: sollte stumm bleiben, spielt ${sounds}×`);
+        if (!isSilentMode(mode, level) && sounds === 0) problems.push(`${label}: playSequence erzeugt keinen Klang`);
+        if (isSilentMode(mode, level) && sounds > 0) problems.push(`${label}: sollte stumm bleiben, spielt ${sounds}×`);
         problems.push(...soundArgProblems(spy, label, noteToMidi));
         if (state.isPlaying && !CONTINUOUS_MODES.has(mode)) problems.push(`${label}: isPlaying bleibt nach Ende der Wiedergabe true (Abspielknopf hängt)`);
         played += sounds > 0 ? 1 : 0;
 
         // 2. Abspielen, mittendrin stoppen → keine Timer mehr, kein Klang mehr
-        if (SILENT_MODES.has(mode) || spec.kind === "midi") continue;
+        if (isSilentMode(mode, level) || spec.kind === "midi") continue;
         state.currentView = "exercise";
         await sb.playSequence();
         timers.advance(250);
@@ -590,7 +591,7 @@ module.exports = (t) => {
           continue;
         }
         if (!isRunning()) { problems.push(`${label}: Tutorial läuft nach dem Start nicht`); continue; }
-        if (!SILENT_MODES.has(group) && spy.soundCalls().length === 0) problems.push(`${label}: Vorspiel bleibt 10 s stumm`);
+        if (!isSilentMode(group) && spy.soundCalls().length === 0) problems.push(`${label}: Vorspiel bleibt 10 s stumm`);
         problems.push(...soundArgProblems(spy, label, noteToMidi));
         sb.stopAllAudioSessionsForBackground();
         if (isRunning()) problems.push(`${label}: Tutorial läuft nach dem Hintergrund-Stopp weiter`);

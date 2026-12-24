@@ -44,7 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>So läuft eine Runde</h3>
       <ul class="article-steps-list">
         <li><strong>1. Lesen:</strong> Mal siehst du ein Zeichen und suchst die Bedeutung, mal ist es umgekehrt. <strong>Hinweis</strong> gibt dir einen Tipp.</li>
-        <li><strong>2. Antworten:</strong> Danach steht der Name des Zeichens auf der Bühne. Vorher würde er die Lösung verraten.</li>
+        <li><strong>2. Antworten:</strong> Danach steht der Name des Zeichens auf der Bühne, und du hörst, wie es klingt. Vorher würde beides die Lösung verraten.</li>
         <li><strong>3. Fehler:</strong> Du erfährst, zu welchem Zeichen deine Wahl gehört, und kannst es noch einmal versuchen. Beide kommen später wieder.</li>
       </ul>
 
@@ -75,6 +75,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Zahl in Klammern</strong> <code>(5)</code>: Der Ton klingt nur weiter, oder du spielst ihn leise. Was gemeint ist, steht in der Legende.</li>
       </ul>
 
+      <h3>Stufe 3: Nach Gehör</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hören:</strong> Diesmal hörst du die Spielweise und suchst das passende Zeichen. Alle vier Antworten beginnen auf demselben Bund.</li>
+        <li><strong>Zwei Töne:</strong> Beim Hammer-on springt der zweite Ton ohne Anschlag hoch, beim Slide rutscht er Bund für Bund, beim Bending steigt er ohne Stufen.</li>
+        <li><strong>Ein Ton:</strong> Bleibt er stehen, bebt er, oder steigt er um einen oder zwei Bünde?</li>
+        <li><strong>Vergleichen:</strong> Nach einem Fehler spielst du mit <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Klänge ab.</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>Keine feste Norm</h4>
         <p>Tabs sind nicht einheitlich. Dasselbe Zeichen kann anders aussehen oder etwas anderes heißen. Oft steht am Anfang oder Ende eine Legende, und die gilt.</p>
@@ -84,7 +92,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>How a round works</h3>
       <ul class="article-steps-list">
         <li><strong>1. Read:</strong> Sometimes you see a sign and look for its meaning, sometimes it is the other way round. <strong>Hint</strong> gives you a tip.</li>
-        <li><strong>2. Answer:</strong> The stage then shows the name of the sign. Before that, it would give the answer away.</li>
+        <li><strong>2. Answer:</strong> The stage then shows the name of the sign, and you hear what it sounds like. Before that, both would give the answer away.</li>
         <li><strong>3. Mistakes:</strong> You find out which sign your pick belongs to and can try again. Both come back later.</li>
       </ul>
 
@@ -115,6 +123,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Number in brackets</strong> <code>(5)</code>: The note just keeps ringing, or you play it softly. The key in the tab tells you which.</li>
       </ul>
 
+      <h3>Level 3: By ear</h3>
+      <ul class="article-steps-list">
+        <li><strong>Listen:</strong> This time you hear the technique and look for the matching sign. All four answers start on the same fret.</li>
+        <li><strong>Two notes:</strong> With a hammer-on the second note jumps up without a pluck, with a slide it moves fret by fret, and with a bend it rises without steps.</li>
+        <li><strong>One note:</strong> Does it stay, does it waver, or does it rise by one fret or two?</li>
+        <li><strong>Compare:</strong> After a mistake, <strong>Your pick</strong> and <strong>Target</strong> play both sounds.</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>No fixed standard</h4>
         <p>Tabs are not consistent. The same sign can look different or mean something else. There is often a key at the beginning or end, and that is what counts.</p>
@@ -124,7 +140,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>Déroulement d’une série</h3>
       <ul class="article-steps-list">
         <li><strong>1. Lis :</strong> Tantôt tu vois un signe et tu cherches sa signification, tantôt c’est l’inverse. <strong>Indice</strong> te donne un conseil.</li>
-        <li><strong>2. Réponds :</strong> Le nom du signe apparaît ensuite sur la scène. Avant, il trahirait la réponse.</li>
+        <li><strong>2. Réponds :</strong> Le nom du signe apparaît ensuite sur la scène et tu entends comment il sonne. Avant, les deux trahiraient la réponse.</li>
         <li><strong>3. Erreurs :</strong> Tu apprends à quel signe correspond ton choix et tu peux réessayer. Les deux reviennent plus tard.</li>
       </ul>
 
@@ -155,6 +171,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Chiffre entre parenthèses</strong> <code>(5)</code> : La note continue seulement de sonner, ou tu la joues doucement. La légende te dit ce qui s’applique.</li>
       </ul>
 
+      <h3>Niveau 3 : à l’oreille</h3>
+      <ul class="article-steps-list">
+        <li><strong>Écoute :</strong> Cette fois, tu entends la technique et tu cherches le signe qui convient. Les quatre réponses commencent sur la même case.</li>
+        <li><strong>Deux notes :</strong> Avec le hammer-on, la seconde note saute vers le haut sans attaque. Avec le slide, elle glisse case par case. Avec le bend, elle monte sans paliers.</li>
+        <li><strong>Une note :</strong> Reste-t-elle stable, ondule-t-elle, ou monte-t-elle d’une ou de deux cases ?</li>
+        <li><strong>Compare :</strong> Après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> jouent les deux sons.</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>Pas de norme fixe</h4>
         <p>Les tablatures ne sont pas uniformes. Le même signe peut avoir un autre aspect ou un autre sens. On trouve souvent une légende au début ou à la fin, et c’est elle qui compte.</p>
@@ -164,7 +188,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>Cómo es una ronda</h3>
       <ul class="article-steps-list">
         <li><strong>1. Lee:</strong> Unas veces ves un signo y buscas su significado; otras, al revés. <strong>Pista</strong> te da una ayuda.</li>
-        <li><strong>2. Responde:</strong> Después aparece el nombre del signo en el escenario. Antes delataría la solución.</li>
+        <li><strong>2. Responde:</strong> Después aparece el nombre del signo en el escenario y oyes cómo suena. Antes, ambas cosas delatarían la solución.</li>
         <li><strong>3. Errores:</strong> Descubres a qué signo corresponde tu elección y puedes intentarlo otra vez. Los dos vuelven más tarde.</li>
       </ul>
 
@@ -195,6 +219,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Número entre paréntesis</strong> <code>(5)</code>: La nota solo sigue sonando, o la tocas suave. La leyenda te dice cuál de las dos vale.</li>
       </ul>
 
+      <h3>Nivel 3: de oído</h3>
+      <ul class="article-steps-list">
+        <li><strong>Escucha:</strong> Esta vez oyes la técnica y buscas el signo que encaja. Las cuatro respuestas empiezan en el mismo traste.</li>
+        <li><strong>Dos notas:</strong> En el hammer-on, la segunda nota salta hacia arriba sin pulsación. En el slide se desliza traste a traste. En el bend sube sin escalones.</li>
+        <li><strong>Una nota:</strong> ¿Se mantiene, ondula o sube uno o dos trastes?</li>
+        <li><strong>Compara:</strong> Después de un error, <strong>Tu elección</strong> y <strong>Buscada</strong> reproducen los dos sonidos.</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>Sin norma fija</h4>
         <p>Las tablaturas no son uniformes. El mismo signo puede verse distinto o significar otra cosa. A menudo hay una leyenda al principio o al final, y es la que vale.</p>
@@ -204,7 +236,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>Come si svolge un turno</h3>
       <ul class="article-steps-list">
         <li><strong>1. Leggi:</strong> A volte vedi un segno e cerchi il significato, a volte è il contrario. <strong>Indizio</strong> ti dà un suggerimento.</li>
-        <li><strong>2. Rispondi:</strong> Poi il nome del segno appare sul palco. Prima rivelerebbe la soluzione.</li>
+        <li><strong>2. Rispondi:</strong> Poi il nome del segno appare sul palco e senti come suona. Prima, entrambi rivelerebbero la soluzione.</li>
         <li><strong>3. Errori:</strong> Scopri a quale segno appartiene la tua scelta e puoi riprovare. Entrambi ritornano più avanti.</li>
       </ul>
 
@@ -235,6 +267,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Numero tra parentesi</strong> <code>(5)</code>: La nota continua soltanto a suonare, oppure la suoni piano. La legenda ti dice quale delle due vale.</li>
       </ul>
 
+      <h3>Livello 3: a orecchio</h3>
+      <ul class="article-steps-list">
+        <li><strong>Ascolta:</strong> Questa volta senti la tecnica e cerchi il segno giusto. Tutte e quattro le risposte iniziano sullo stesso tasto.</li>
+        <li><strong>Due note:</strong> Con l’hammer-on la seconda nota salta in su senza essere pizzicata. Con lo slide scivola tasto dopo tasto. Con il bend sale senza gradini.</li>
+        <li><strong>Una nota:</strong> Resta ferma, oscilla o sale di uno o due tasti?</li>
+        <li><strong>Confronta:</strong> Dopo un errore, <strong>La tua scelta</strong> e <strong>Cercato</strong> riproducono i due suoni.</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>Nessuna norma fissa</h4>
         <p>Le tablature non sono uniformi. Lo stesso segno può avere un altro aspetto o un altro significato. Spesso all’inizio o alla fine c’è una legenda, ed è quella che vale.</p>
@@ -244,7 +284,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>Jak przebiega runda</h3>
       <ul class="article-steps-list">
         <li><strong>1. Przeczytaj:</strong> Raz widzisz znak i szukasz jego znaczenia, innym razem jest odwrotnie. <strong>Podpowiedź</strong> daje ci wskazówkę.</li>
-        <li><strong>2. Odpowiedz:</strong> Potem na scenie pojawia się nazwa znaku. Wcześniej zdradziłaby rozwiązanie.</li>
+        <li><strong>2. Odpowiedz:</strong> Potem na scenie pojawia się nazwa znaku i słyszysz, jak on brzmi. Wcześniej jedno i drugie zdradziłoby rozwiązanie.</li>
         <li><strong>3. Błędy:</strong> Dowiadujesz się, do którego znaku należy twój wybór, i możesz spróbować jeszcze raz. Oba wrócą później.</li>
       </ul>
 
@@ -275,6 +315,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Liczba w nawiasie</strong> <code>(5)</code>: Dźwięk tylko brzmi dalej albo grasz go cicho. Co z tego obowiązuje, mówi legenda.</li>
       </ul>
 
+      <h3>Poziom 3: ze słuchu</h3>
+      <ul class="article-steps-list">
+        <li><strong>Słuchaj:</strong> Tym razem słyszysz technikę i szukasz pasującego znaku. Wszystkie cztery odpowiedzi zaczynają się na tym samym progu.</li>
+        <li><strong>Dwa dźwięki:</strong> Przy hammer-on drugi dźwięk przeskakuje w górę bez uderzenia. Przy slide ślizga się próg po progu. Przy bendzie podnosi się płynnie, bez stopni.</li>
+        <li><strong>Jeden dźwięk:</strong> Stoi w miejscu, faluje, czy podnosi się o jeden albo dwa progi?</li>
+        <li><strong>Porównaj:</strong> Po błędzie <strong>Twój wybór</strong> i <strong>Szukane</strong> odtwarzają oba brzmienia.</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>Brak stałej normy</h4>
         <p>Tabulatury nie są jednolite. Ten sam znak może wyglądać inaczej albo znaczyć coś innego. Na początku lub na końcu często jest legenda i to ona obowiązuje.</p>
@@ -284,7 +332,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>Bir tur nasıl ilerler?</h3>
       <ul class="article-steps-list">
         <li><strong>1. Oku:</strong> Bazen bir işaret görür ve anlamını ararsın, bazen de tam tersi olur. <strong>İpucu</strong> sana yardımcı olur.</li>
-        <li><strong>2. Cevapla:</strong> Ardından işaretin adı sahnede görünür. Daha önce görünse cevabı ele verirdi.</li>
+        <li><strong>2. Cevapla:</strong> Ardından işaretin adı sahnede görünür ve nasıl duyulduğunu işitirsin. Daha önce ikisi de cevabı ele verirdi.</li>
         <li><strong>3. Hatalar:</strong> Seçiminin hangi işarete ait olduğunu öğrenirsin ve yeniden deneyebilirsin. İkisi de daha sonra yeniden gelir.</li>
       </ul>
 
@@ -315,6 +363,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Parantez içinde sayı</strong> <code>(5)</code>: Ses yalnızca tınlamaya devam eder ya da onu hafif çalarsın. Hangisinin geçerli olduğunu işaret açıklaması söyler.</li>
       </ul>
 
+      <h3>Seviye 3: Kulaktan</h3>
+      <ul class="article-steps-list">
+        <li><strong>Dinle:</strong> Bu kez tekniği duyar ve uyan işareti ararsın. Dört cevap da aynı perdede başlar.</li>
+        <li><strong>İki ses:</strong> Hammer-on’da ikinci ses yeni bir vuruş olmadan yukarı sıçrar. Slide’da perde perde kayar. Bend’de basamaksız yükselir.</li>
+        <li><strong>Tek ses:</strong> Sabit mi kalıyor, dalgalanıyor mu, yoksa bir ya da iki perde yükseliyor mu?</li>
+        <li><strong>Karşılaştır:</strong> Bir hatadan sonra <strong>Seçimin</strong> ve <strong>Aranan</strong> iki sesi de çalar.</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>Kesin bir kural yok</h4>
         <p>Tablar tek tip değildir. Aynı işaret farklı görünebilir ya da başka bir anlama gelebilir. Çoğu zaman başta ya da sonda bir işaret açıklaması bulunur ve geçerli olan odur.</p>
@@ -324,7 +380,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>Як проходить раунд</h3>
       <ul class="article-steps-list">
         <li><strong>1. Читай:</strong> Іноді ти бачиш знак і шукаєш його значення, а іноді навпаки. <strong>Підказка</strong> дає пораду.</li>
-        <li><strong>2. Відповідай:</strong> Після цього на сцені з’являється назва знака. Раніше вона видала б відповідь.</li>
+        <li><strong>2. Відповідай:</strong> Після цього на сцені з’являється назва знака, і ти чуєш, як він звучить. Раніше і те, і те видало б відповідь.</li>
         <li><strong>3. Помилки:</strong> Ти дізнаєшся, якому знаку відповідає твій вибір, і можеш спробувати ще раз. Обидва повернуться пізніше.</li>
       </ul>
 
@@ -355,6 +411,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Цифра в дужках</strong> <code>(5)</code>: Звук лише триває далі, або ти граєш його тихо. Що саме мається на увазі, каже пояснення знаків.</li>
       </ul>
 
+      <h3>Рівень 3: на слух</h3>
+      <ul class="article-steps-list">
+        <li><strong>Слухай:</strong> Цього разу ти чуєш техніку й шукаєш відповідний знак. Усі чотири відповіді починаються на тому самому ладу.</li>
+        <li><strong>Два звуки:</strong> У hammer-on другий звук стрибає вгору без щипка. У slide він ковзає лад за ладом. У бенді підвищується плавно, без сходинок.</li>
+        <li><strong>Один звук:</strong> Він стоїть на місці, коливається чи підвищується на один або два лади?</li>
+        <li><strong>Порівнюй:</strong> Після помилки <strong>Твій вибір</strong> і <strong>Шукаємо</strong> відтворюють обидва звучання.</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>Єдиного стандарту немає</h4>
         <p>Табулатури не мають єдиного стандарту. Той самий знак може виглядати інакше або означати щось інше. На початку або в кінці часто є пояснення знаків, і діє саме воно.</p>
@@ -364,7 +428,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>ایک راؤنڈ کیسے چلتا ہے</h3>
       <ul class="article-steps-list">
         <li><strong>1. پڑھیں:</strong> کبھی آپ علامت دیکھ کر اس کا مطلب ڈھونڈتے ہیں، کبھی اس کے برعکس۔ <strong>اشارہ</strong> آپ کو مدد دیتا ہے۔</li>
-        <li><strong>2. جواب دیں:</strong> اس کے بعد علامت کا نام اسٹیج پر آتا ہے۔ پہلے آتا تو جواب ظاہر ہو جاتا۔</li>
+        <li><strong>2. جواب دیں:</strong> اس کے بعد علامت کا نام اسٹیج پر آتا ہے اور آپ سنتے ہیں کہ وہ کیسی سنائی دیتی ہے۔ پہلے دونوں سے جواب ظاہر ہو جاتا۔</li>
         <li><strong>3. غلطیاں:</strong> آپ کو معلوم ہوتا ہے کہ آپ کا انتخاب کس علامت کا ہے، اور آپ دوبارہ کوشش کر سکتے ہیں۔ دونوں بعد میں پھر آتی ہیں۔</li>
       </ul>
 
@@ -395,6 +459,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>قوسین میں عدد</strong> <code>(5)</code>: سُر صرف بجتا رہتا ہے، یا آپ اسے ہلکا بجاتے ہیں۔ کیا مراد ہے، یہ علامتوں کی وضاحت میں لکھا ہوتا ہے۔</li>
       </ul>
 
+      <h3>درجہ 3: سُن کر</h3>
+      <ul class="article-steps-list">
+        <li><strong>سنیں:</strong> اس بار آپ تکنیک سنتے ہیں اور درست علامت ڈھونڈتے ہیں۔ چاروں جواب ایک ہی فریٹ سے شروع ہوتے ہیں۔</li>
+        <li><strong>دو سُر:</strong> Hammer-on میں دوسرا سُر بغیر چھیڑے اوپر چھلانگ لگاتا ہے، slide میں فریٹ بہ فریٹ پھسلتا ہے، اور bend میں بغیر سیڑھیوں کے ہموار اوپر جاتا ہے۔</li>
+        <li><strong>ایک سُر:</strong> کیا وہ ٹھہرا رہتا ہے، لہراتا ہے، یا ایک یا دو فریٹ اونچا ہوتا ہے؟</li>
+        <li><strong>موازنہ کریں:</strong> غلطی کے بعد <strong>آپ کا انتخاب</strong> اور <strong>مطلوبہ</strong> دونوں آوازیں بجاتے ہیں۔</li>
+      </ul>
+
       <div class="article-highlight-box">
         <h4>کوئی مقررہ معیار نہیں</h4>
         <p>ٹیب یکساں نہیں ہوتے۔ ایک ہی علامت مختلف دکھ سکتی ہے یا اس کا مطلب کچھ اور ہو سکتا ہے۔ شروع یا آخر میں اکثر علامتوں کی وضاحت ہوتی ہے، اور وہی معتبر ہے۔</p>
@@ -404,7 +476,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <h3>كيف تسير الجولة</h3>
       <ul class="article-steps-list">
         <li><strong>1. اقرأ:</strong> أحيانًا ترى علامة وتبحث عن معناها، وأحيانًا يكون العكس. <strong>تلميح</strong> يعطيك إرشادًا.</li>
-        <li><strong>2. أجب:</strong> بعد ذلك يظهر اسم العلامة على المنصة. لو ظهر قبل ذلك لكشف الحل.</li>
+        <li><strong>2. أجب:</strong> بعد ذلك يظهر اسم العلامة على المنصة وتسمع صوتها. ولو حدث ذلك من قبل لانكشف الحل.</li>
         <li><strong>3. الأخطاء:</strong> تعرف إلى أي علامة ينتمي اختيارك، ويمكنك المحاولة مرة أخرى. وستعود العلامتان لاحقًا.</li>
       </ul>
 
@@ -433,6 +505,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>ضربة إلى الأسفل</strong> <code>d</code>: تضرب الوتر نحو الأسفل، باتجاه الأرض. العلامة المطبوعة مربّعة ومفتوحة من الأسفل.</li>
         <li><strong>ضربة إلى الأعلى</strong> <code>u</code>: تضرب الوتر نحو الأعلى. تشبه العلامة المطبوعة حرف V.</li>
         <li><strong>رقم بين قوسين</strong> <code>(5)</code>: تستمر النغمة في الرنين فقط، أو تعزفها بخفوت. شرح العلامات يخبرك أيّهما المقصود.</li>
+      </ul>
+
+      <h3>المستوى 3: بالسمع</h3>
+      <ul class="article-steps-list">
+        <li><strong>استمع:</strong> هذه المرة تسمع التقنية وتبحث عن العلامة المناسبة. تبدأ الإجابات الأربع من الحاجز نفسه.</li>
+        <li><strong>نغمتان:</strong> في الـ hammer-on تقفز النغمة الثانية إلى الأعلى دون نقرة، وفي الـ slide تنزلق حاجزًا بعد حاجز، وفي الـ bend ترتفع بسلاسة دون درجات.</li>
+        <li><strong>نغمة واحدة:</strong> هل تثبت أم تتموّج أم ترتفع بمقدار حاجز أو حاجزين؟</li>
+        <li><strong>قارن:</strong> بعد الخطأ يشغّل الزران <strong>اختيارك</strong> و<strong>مطلوب</strong> الصوتين.</li>
       </ul>
 
       <div class="article-highlight-box">

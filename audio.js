@@ -99,6 +99,57 @@ function shouldUseLiteReverb() {
   return isIOSLikeDevice() || isWebKitOnly || isAndroid || /CriOS|FxiOS/i.test(ua);
 }
 
+// Schrittweite des Tonhöhenverlaufs einer Stimme. Feiner als ein Rechenblock (2,7 ms) bringt nichts.
+const PITCH_CURVE_STEP_SEC = 0.0025;
+
+/**
+ * Tonhöhenverlauf einer Stimme (envOverride.pitch, z. B. Hammer-on oder Bending): points = [[Sekunden ab Einsatz, Halbtöne], …],
+ * dazwischen gerade, danach bleibt der letzte Wert. Rückgabe: Faktoren je Schritt, oder null ohne gültigen Verlauf.
+ */
+function buildPitchCurve(points) {
+  if (!Array.isArray(points)) return null;
+  const list = points.filter(p => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]) && p[0] >= 0).sort((a, b) => a[0] - b[0]);
+  if (!list.length) return null;
+  const end = list[list.length - 1];
+  const steps = Math.max(1, Math.ceil(end[0] / PITCH_CURVE_STEP_SEC));
+  const factors = new Float32Array(steps + 1);
+  let next = 0;
+  for (let i = 0; i <= steps; i++) {
+    const sec = i * PITCH_CURVE_STEP_SEC;
+    while (next < list.length && list[next][0] <= sec) next++;
+    const from = next > 0 ? list[next - 1] : [0, 0];
+    const to = list[next];
+    const semitones = to ? from[1] + (to[1] - from[1]) * (sec - from[0]) / (to[0] - from[0]) : from[1];
+    factors[i] = Math.pow(2, semitones / 12);
+  }
+  factors[steps] = Math.pow(2, end[1] / 12);
+  return { factors, durSec: steps * PITCH_CURVE_STEP_SEC, endStep: Math.round(end[1]) };
+}
+
+/** Legt den Verlauf auf playbackRate oder frequency. base: Wert ohne Verlauf, startAt liegt immer in der Zukunft */
+function schedulePitchCurve(param, base, curve, startAt) {
+  if (!curve) return;
+  try {
+    param.setValueCurveAtTime(curve.factors.map(factor => factor * base), startAt, curve.durSec);
+  } catch (_) {
+    // Lieber der Ton ohne Verlauf als gar keiner
+  }
+}
+
+/** Wie lange ein Sample von bufferSec Länge klingt. Mit Verlauf wird es unterwegs schneller oder langsamer verbraucht. */
+function getPitchedDurationSec(bufferSec, rate, curve) {
+  const base = Math.max(0.25, rate);
+  if (!curve) return bufferSec / base;
+  const { factors } = curve;
+  let used = 0;
+  for (let i = 1; i < factors.length; i++) {
+    const step = (factors[i - 1] + factors[i]) / 2 * base * PITCH_CURVE_STEP_SEC;
+    if (used + step >= bufferSec) return (i - 1 + (bufferSec - used) / step) * PITCH_CURVE_STEP_SEC;
+    used += step;
+  }
+  return curve.durSec + (bufferSec - used) / (factors[factors.length - 1] * base);
+}
+
 function connectAudioNodeToTarget(node, target) {
   if (!node || !target) return;
   if (typeof node.connect === "function") {
@@ -643,6 +694,8 @@ class EarLabSampledInstrument {
       ? this.velocityLayerStore.pick(envOverride.dynamic)
       : null;
 
+    const bend = buildPitchCurve(envOverride?.pitch);
+
     resolvedEntries.forEach(({ targetMidi }) => {
       const chosen = this.chooseSample(targetMidi, layerSamples);
       if (!chosen) return;
@@ -696,7 +749,7 @@ class EarLabSampledInstrument {
       const envGain = this.rawCtx.createGain();
       const gainParam = envGain.gain;
       const trimOff = Math.max(0, Math.min((chosen.buffer.duration || 0) - 0.12, (chosen.trimOffsetSec || 0) + extraStartSkipSec));
-      const availBufDur = Math.max(0.08, ((chosen.buffer.duration || 4.0) - trimOff) / Math.max(0.25, rate));
+      const availBufDur = Math.max(0.08, getPitchedDurationSec((chosen.buffer.duration || 4.0) - trimOff, rate, bend));
       const safeEndCeiling = voiceStartAt + Math.max(0.06, availBufDur - 0.02);
 
       const peakAt = Math.min(voiceStartAt + effAttackSec, safeEndCeiling - 0.035);
@@ -738,13 +791,14 @@ class EarLabSampledInstrument {
         gainParam.linearRampToValueAtTime(0, fadeOutEnd);
       }
 
+      schedulePitchCurve(src.playbackRate, rate, bend, voiceStartAt);
       src.connect(envGain);
       connectAudioNodeToTarget(envGain, envOverride?.outputNode || this.targetNode);
 
       const voice = {
         src,
         gain: envGain,
-        midi: targetMidi,
+        midi: targetMidi + (bend?.endStep || 0),
         startAt: voiceStartAt,
         releaseAt: relAt,
         fadeOutEnd,
@@ -886,6 +940,8 @@ class EarLabNativeSynth {
       });
     }
 
+    const bend = buildPitchCurve(envOverride?.pitch);
+
     parsed.forEach(({ freq, midi }) => {
       if (!this.monophonic) {
         while (this.activeVoices.length >= this.maxPolyphony) {
@@ -914,7 +970,12 @@ class EarLabNativeSynth {
       detunes.forEach(det => {
         const osc = this.rawCtx.createOscillator();
         osc.type = this.oscType;
-        osc.frequency.setValueAtTime(freq, startAt);
+        if (bend) {
+          osc.frequency.value = freq;
+          schedulePitchCurve(osc.frequency, freq, bend, startAt);
+        } else {
+          osc.frequency.setValueAtTime(freq, startAt);
+        }
         if (det !== 0) osc.detune.setValueAtTime(det, startAt);
         osc.connect(dest);
         oscs.push(osc);
@@ -957,7 +1018,7 @@ class EarLabNativeSynth {
         oscs,
         filter,
         gain: envGain,
-        midi,
+        midi: midi === null ? null : midi + (bend?.endStep || 0),
         startAt,
         releaseAt: relAt,
         fadeOutEnd: fadeEnd,
@@ -2688,6 +2749,18 @@ class AudioEngine {
     nodes.push(input);
     let head = input;
 
+    // Dieselbe Saite um eine halbe Schwingung versetzt dazu: Die ungeraden Teiltöne löschen sich aus, wie beim Berühren am 12. Bund
+    if (Number.isFinite(profile.halfPeriodSec)) {
+      const shift = rawCtx.createDelay(0.05);
+      shift.delayTime.value = profile.halfPeriodSec;
+      const sum = rawCtx.createGain();
+      input.connect(sum);
+      input.connect(shift);
+      shift.connect(sum);
+      head = sum;
+      nodes.push(shift, sum);
+    }
+
     if (Number.isFinite(profile.highpassHz) && profile.highpassHz > 20) {
       const hp = rawCtx.createBiquadFilter();
       hp.type = "highpass";
@@ -3408,21 +3481,34 @@ class AudioEngine {
       "sul-ponticello":  { base: "guitar",  mono: false, highpassHz: 240, highshelfHz: 2400, highshelfDb: 5.0, gain: 0.70, reverbSend: 0.20 },
       "fx-dry":          { base: "guitar",  mono: false, gain: 0.76, reverbSend: 0.0 },
       "fx-reverb":       { base: "guitar",  mono: false, gain: 0.68, reverbSend: 0.74 },
-      "fx-delay":        { base: "guitar",  mono: false, delay: true, gain: 0.68, reverbSend: 0.16 }
+      "fx-delay":        { base: "guitar",  mono: false, delay: true, gain: 0.68, reverbSend: 0.16 },
+      // Spieltechniken im Tab (playTab), vom Nutzer nach Hörprobe gewählt
+      "guitar-palm":     { base: "guitar",  mono: false, lowpassHz: 420, lowpassQ: 0.7, peakHz: 130, peakQ: 1, peakDb: 6, gain: 0.82, reverbSend: 0.28 },
+      "guitar-muted":    { base: "guitar",  mono: false, highpassHz: 300, lowpassHz: 2200, lowpassQ: 0.7, samplesOnly: true, gain: 0.82, reverbSend: 0.28 },
+      "guitar-muted-one": { base: "guitar", mono: false, highpassHz: 300, lowpassHz: 2200, lowpassQ: 0.7, samplesOnly: true, gain: 1.06, reverbSend: 0.14 },
+      "guitar-harmonic": { base: "guitar",  mono: false, halfString: true, gain: 0.9, reverbSend: 0.28 }
     };
 
-    const shapedProfile = SAMPLED_STYLE_PROFILES[style] || null;
+    let shapedProfile = SAMPLED_STYLE_PROFILES[style] || null;
     const baseStyle = shapedProfile ? shapedProfile.base : style;
     const demoSampler = this.demoSamplers[baseStyle] || (baseStyle === "piano" ? this.demoPiano : null);
     if (!demoSampler) {
       const stemKey = Object.keys(SAMPLED_STEM_CONFIG).find(k => SAMPLED_STEM_CONFIG[k].demoStyle === baseStyle);
       if (stemKey) this.prioritizeStemDecode(stemKey);
+      // Der Ersatzklang gäbe dem abgedämpften Schlag eine klare Tonhöhe
+      if (shapedProfile?.samplesOnly) return;
     }
 
     if (demoSampler) {
+      if (shapedProfile?.halfString) {
+        // Flageolett am 12. Bund: Es klingt die Leersaite, eine Oktave unter dem hörbaren Ton
+        const openMidi = EarLabSampledInstrument.noteToMidi(notes[0]) - 12;
+        notes = [midiToNote(openMidi)];
+        shapedProfile = { ...shapedProfile, halfPeriodSec: 0.5 / EarLabSampledInstrument.midiToFreq(openMidi) };
+      }
       const isSeq = arpeggioStepMs > 0 && notes.length > 1;
       const stepSec = Math.max(0.012, arpeggioStepMs / 1000);
-      const stepDur = Math.max(0.18, durationSec);
+      const stepDur = Math.max(Number.isFinite(envOverride?.minDurSec) ? envOverride.minDurSec : 0.18, durationSec);
       const nowAt = this.getAudioTime();
       const leadAt = this.getScheduleLookaheadSec();
       const reqAt = Number.isFinite(envOverride?.atTime) ? envOverride.atTime : (nowAt + leadAt);

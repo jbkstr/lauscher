@@ -1,4 +1,5 @@
-// Spielzeichen: Katalog, Antworten ohne zweite Lösung, Texte ohne Verrat, Auswertung, Hinweis, Wiederholung und Einbindung.
+// Spielzeichen: Katalog, Antworten ohne zweite Lösung, Texte ohne Verrat, Auswertung, Hinweis, Klang, Stufe „Nach Gehör“,
+// Wiederholung und Einbindung.
 "use strict";
 
 const { checkMarkup } = require("./lib/svg");
@@ -186,6 +187,211 @@ module.exports = t => {
     }
     assert.ok(foundAt >= 2 && foundAt <= 6, `nach ${foundAt}`);
     assert.equal(directions.size, 2);
+  });
+
+  // ---------- Klang nach der Antwort und Stufe 3 ----------
+
+  /** Zeichnet auf, was playInstrumentSample spielt, mit hörbarem Hauptregler */
+  function listen(state) {
+    const engine = getLex("audioEngine");
+    const calls = [];
+    engine.playInstrumentSample = (sound, notes, dur, step, gain, env) => calls.push({ sound, notes: [...notes], env });
+    sb.prepareAudioNonBlocking = () => {};
+    sb.requestAnimationFrame = () => 0;
+    state.profile.playCorrectAnswerAudio = true;
+    state.settings.playCorrectAnswerAudio = true;
+    state.master.muted = false;
+    state.master.volume = 0.8;
+    return calls;
+  }
+
+  t.test("Stufe 1 und 2: bis zur richtigen Antwort still, dann klingt das Zeichen einmal. Vier bleiben stumm", ctx => {
+    const silent = ["bracket", "down", "tapping", "up"];
+    assert.deepEqual(Object.keys(catalog()).filter(key => !getLex("TAB_SYMBOL_BPM")[key]).sort(), silent);
+    for (const level of [1, 2]) {
+      const { state, timers } = setup(ctx, level);
+      const calls = listen(state);
+      state.settings.autoNextAfterCorrect = true;
+      for (const key of keysOf(level)) {
+        for (const asksSign of [false, true]) {
+          const ex = state.currentExercise = sb.buildTabSymbolsExercise(level, key, asksSign);
+          sb.renderUI();
+          sb.playSequence();
+          sb.handleAnswer(wrongKeyOf(ex), null);
+          timers.advance(1500);
+          assert.equal(calls.length, 0, `${key}: klingt vor der Lösung`);
+          sb.handleAnswer(key, null);
+          timers.advance(1800);
+          assert.equal(calls.length > 0, !silent.includes(key), key);
+          assert.equal(state.currentExercise, ex, `${key}: geht zu früh weiter`);
+          timers.advance(2500);
+          assert.notEqual(state.currentExercise, ex, `${key}: geht nicht weiter`);
+          sb.stopPlayback();
+          calls.length = 0;
+        }
+      }
+    }
+  });
+
+  t.test("Kein Klang mit ausgeschaltetem „Klang bei richtiger Antwort“, stumm oder beim Überspringen", ctx => {
+    const { state, timers } = setup(ctx, 1);
+    const calls = listen(state);
+    const solve = answer => {
+      state.currentExercise = sb.buildTabSymbolsExercise(1, "hammer", true);
+      sb.renderUI();
+      answer();
+      timers.advance(1500);
+      return calls.length;
+    };
+    assert.equal(solve(() => sb.skipTabSymbols()), 0, "übersprungen");
+    state.master.muted = true;
+    assert.equal(solve(() => sb.handleAnswer("hammer", null)), 0, "stumm");
+    state.master.muted = false;
+    sb.shouldPlayCorrectAnswerAudio = () => false;
+    assert.equal(solve(() => sb.handleAnswer("hammer", null)), 0, "ausgeschaltet");
+    sb.shouldPlayCorrectAnswerAudio = () => true;
+    assert.equal(solve(() => sb.handleAnswer("hammer", null)), 1);
+  });
+
+  const earOptions = () => getLex("TAB_SYMBOL_EAR_OPTIONS");
+  const earKeys = () => Object.keys(earOptions());
+
+  t.test("Stufe 3: vier Antworten auf demselben Bund, jede klingt und schreibt sich anders, Bild und Klang passen zusammen", { tier: "fast" }, ctx => {
+    ctx.resetAppState();
+    for (const key of earKeys()) {
+      for (const s of getLex("TAB_SYMBOL_EAR_STRINGS")) {
+        for (const f of getLex("TAB_SYMBOL_EAR_FRETS")) {
+          const ex = sb.buildTabSymbolsEarExercise(key, { s, f });
+          assert.equal(ex.choices.length, 4);
+          assert.ok(ex.choices.includes(key));
+          const tabs = ex.choices.map(choice => earOptions()[choice].beats(ex.at));
+          assert.ok(tabs.every(beats => beats[0].notes[0].s === s && beats[0].notes[0].f === f), "gleicher Anfang");
+          assert.ok(tabs.flat().every(({ notes }) => notes[0].f <= 9), "nur einstellige Zahlen");
+          for (const unique of [tabs.map(beats => JSON.stringify(beats)), ex.choices.map(choice => earOptions()[choice].web(f)), ex.choices.map(choice => sb.describeTabSymbolEarOption(ex, choice))]) {
+            assert.equal(new Set(unique).size, 4, unique.join(" | "));
+          }
+          const strings = getLex("TAB_INSTRUMENTS").guitar;
+          const sounds = tabs.map(beats => {
+            const starts = beats.map((_, i) => i * 0.65);
+            const end = beats.reduce((sum, beat) => sum + (beat.dur || 12) / 12 * 0.65, 0);
+            return JSON.stringify(sb.planTabHits(beats, starts, end + 0.5, strings, false));
+          });
+          assert.equal(new Set(sounds).size, 4, `${key}: zwei Antworten klingen gleich`);
+          // Gleich lang, sonst verriete die Dauer die Lösung
+          assert.equal(new Set(tabs.map(beats => beats.reduce((sum, beat) => sum + (beat.dur || 12), 0))).size, 1, key);
+        }
+      }
+    }
+  });
+
+  t.test("Stufe 3: Vor der Antwort nennt nichts Namen oder Klang der Lösung, keine Markierung läuft mit", ctx => {
+    const { state, timers } = setup(ctx, 3);
+    listen(state);
+    const marked = [];
+    sb.document.querySelectorAll = selector => {
+      if (/tab-beat/.test(selector)) marked.push(selector);
+      return [];
+    };
+    for (const key of earKeys()) {
+      const ex = state.currentExercise = sb.buildTabSymbolsEarExercise(key, { s: 3, f: 5 });
+      sb.renderUI();
+      sb.playSequence();
+      timers.advance(400);
+      const cards = html("degreeButtonsGrid");
+      assert.deepEqual(checkMarkup(cards, "Karten"), []);
+      const { name, clue } = earOptions()[key];
+      const seen = [cards, text("stageSubtext"), text("stageMainText"), text("stageFunctionText"), text("inputPromptText")].join(" ").replace(/data-choice="[^"]*"/g, "").toLowerCase();
+      if (key !== "plain") assert.ok(!seen.includes(name().toLowerCase()), `${key}: Name`);
+      assert.ok(!seen.includes(clue().toLowerCase()), `${key}: Klangbeschreibung`);
+      assert.ok(!/btn-correct|btn-wrong|is-playing/.test(cards), key);
+      assert.equal(html("barsGrid"), "", "kein Tab über den Karten");
+      assert.deepEqual(marked, [], key);
+      assert.equal(ex.isSolved, false);
+      sb.stopPlayback();
+    }
+  });
+
+  t.test("Stufe 3: Abspielen, Fehler mit Hörpaar, richtige Antwort klingt nach, dann beginnt die nächste Aufgabe mit Klang", ctx => {
+    const { state, timers } = setup(ctx, 3);
+    const calls = listen(state);
+    const pitchOf = call => Math.max(0, ...Array.from(call.env.pitch || [[0, 0]], ([, v]) => v));
+    const row = sb.document.getElementById("tonicRefRow");
+    const isPair = () => row.classList.contains("is-hear-pair") && !row.classList.contains("hidden");
+    state.settings.autoNextAfterCorrect = true;
+    const ex = state.currentExercise = sb.buildTabSymbolsEarExercise("bendHalf", { s: 4, f: 7 });
+    sb.renderUI();
+    assert.equal(isPair(), false);
+    sb.playTabSymbolsButton(ex, true);
+    assert.equal(calls.length, 0, "ohne Fehler gibt es kein Hörpaar");
+    sb.playSequence();
+    timers.advance(100);
+    assert.equal(state.isPlaying, true);
+    assert.deepEqual([calls.length, calls[0].notes[0], pitchOf(calls[0])], [1, "F#4", 1]);
+    timers.advance(5000);
+    assert.deepEqual([state.isPlaying, state.currentExercise], [false, ex], "Hauptknopf spielt nur vor");
+
+    sb.handleAnswer("bendFull", null);
+    assert.ok(isPair());
+    assert.ok(text("stageMainText").includes(catalog().bendFull.name()));
+    assert.ok(![text("stageMainText"), text("stageFunctionText")].join().includes(catalog().bendHalf.name()), "Rückmeldung verrät die Lösung");
+    calls.length = 0;
+    sb.playTabSymbolsButton(ex, false);
+    timers.advance(3000);
+    sb.playTabSymbolsButton(ex, true);
+    timers.advance(3000);
+    assert.deepEqual(calls.map(pitchOf), [2, 1], "erst die eigene Wahl, dann das Gesuchte");
+
+    calls.length = 0;
+    sb.handleAnswer("bendHalf", null);
+    assert.equal(text("stageMainText"), catalog().bendHalf.name());
+    timers.advance(1700);
+    assert.deepEqual([calls.length, state.currentExercise], [1, ex]);
+    timers.advance(400);
+    assert.notEqual(state.currentExercise, ex);
+    timers.advance(300);
+    assert.ok(calls.length > 1, "nächste Aufgabe spielt sich vor");
+  });
+
+  t.test("Stufe 3: Fehler bleiben von Stufe 1 und 2 getrennt, alle acht Zeichen kommen vor, keines zweimal hintereinander", ctx => {
+    const { state } = setup(ctx, 3);
+    const seen = new Set();
+    let last = null;
+    for (let i = 0; i < 120; i++) {
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      assert.equal(ex.reviewScope, "tab-symbols:ear");
+      assert.notEqual(ex.reviewKey, last);
+      last = ex.reviewKey;
+      seen.add(last);
+    }
+    assert.deepEqual([...seen].sort(), earKeys().sort());
+    sb.handleAnswer(wrongKeyOf(state.currentExercise), null);
+    assert.deepEqual(Object.keys(state.profile.reviewWeights), ["tab-symbols:ear"]);
+    assert.deepEqual(Object.keys(sb.sanitizeReviewWeights(state.profile.reviewWeights)), ["tab-symbols:ear"]);
+    // Gelesen und gehört sind zweierlei
+    assert.equal(sb.doesPracticeNodeCover(`${mode}:3`, `${mode}:1`), false);
+    assert.equal(sb.doesPracticeNodeCover(`${mode}:3`, `${mode}:2`), false);
+    assert.equal(sb.doesPracticeNodeCover(`${mode}:2`, `${mode}:1`), true);
+  });
+
+  t.test("Stufe 3 beginnt mit Klang und hat eine eigene Einführung, Stufe 1 und 2 bleiben still", ctx => {
+    const { state } = setup(ctx, 1);
+    for (const level of [1, 2, 3]) {
+      sb.applyModeAndLevelFromConfig({ mode, level });
+      sb.generateExercise();
+      const group = sb.getTutorialGroupId(state.currentExercise);
+      assert.equal(sb.startsExerciseSilently(mode), level !== 3);
+      assert.equal(group, level === 3 ? "tab-symbols-ear" : mode);
+      const recipe = sb.getTutorialRecipe(group);
+      assert.equal(recipe.groupId, group);
+      assert.equal(Boolean(recipe.lens.isSilent), level !== 3);
+      assert.equal(recipe.buildCuratedExample(state.currentExercise).level, level);
+    }
+    // Tab-Zahlen laufen auch auf Arabisch und Urdu von links nach rechts
+    const subs = Array.from(sb.getTutorialRecipe("tab-symbols-ear").lens.contrastOptions(), ({ sub }) => sub);
+    assert.deepEqual(subs, ["\u20665 7\u2069", "\u20665h7\u2069"]);
+    // Kein Tempo im Untertitel gemerkter Übungen, die Übung kennt keines
+    assert.ok(!sb.formatMixSubtitle({ mode, level: 3, bpm: 90 }).includes("BPM"));
   });
 
   t.test("Eingebunden in Mixe, gemerkte Übungen und Hausaufgaben, aber nicht in Startseite, Tagesrunde, Prüfung und Entdecker-Modus", ctx => {

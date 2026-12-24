@@ -18,13 +18,30 @@ const TAB_LONG_RADIUS = 0.74; // Kreis um Halbe und Ganze
 const TAB_QUARTER = 12;
 
 const TAB_INSTRUMENTS = Object.freeze({
-  guitar: Object.freeze({ strings: Object.freeze([40, 45, 50, 55, 59, 64]), sound: "guitar", gain: 1.15 }),
+  guitar: Object.freeze({ strings: Object.freeze([40, 45, 50, 55, 59, 64]), sound: "guitar", gain: 1.15, hasTechniqueSounds: true }),
   bass: Object.freeze({ strings: Object.freeze([28, 33, 38, 43]), sound: "ebass", gain: 1 })
 });
 
 // Spielzeichen, die über den Linien stehen und dort Platz brauchen
 const TAB_SIGNS_ABOVE = Object.freeze(["h", "p", "b", "br", "~", "pm", "lr", "nh", "t", "tr", "down", "up"]);
 const TAB_SIGN_HARMONIC_SIZE = 1.15; // halbe Breite der Raute, Anteil der Zifferngröße
+
+// Klang der Spielzeichen, alle Werte vom Nutzer nach Hörprobe freigegeben und nur nach neuer Hörprobe zu ändern.
+// Nach diesen Zeichen klingt die Saite weiter: Der nächste Ton auf ihr wird nicht angeschlagen, nur die Tonhöhe ändert sich.
+const TAB_TIED_SIGNS = Object.freeze(["h", "p", "/", "\\", "br", "tr"]);
+const TAB_JUMP_SEC = 0.005;            // Hammer-on, Pull-off, Triller
+const TAB_SLIDE_FRET_SEC = 0.055;      // je Bund, ein Slide dauert mindestens TAB_SLIDE_MIN_SEC und kommt genau auf dem Schlag an
+const TAB_SLIDE_MIN_SEC = 0.09;
+const TAB_SLIDE_STEP_SEC = 0.012;
+const TAB_BEND_WAIT_SEC = 0.07;
+const TAB_BEND_SEC = 0.25;
+const TAB_VIBRATO = Object.freeze({ waitSec: 0.28, fadeSec: 0.35, hz: 5.3, semitones: 0.38 });
+const TAB_TRILL = Object.freeze({ waitSec: 0.18, stepSec: 0.075 });
+const TAB_PALM = Object.freeze({ sound: "guitar-palm", durSec: 0.06, releaseSec: 0.09, gain: 0.9 });
+// Drei Bünde über der Leersaite. x auf mehreren Saiten: ein Schlag über alle
+const TAB_MUTED = Object.freeze({ sound: "guitar-muted", fret: 3, durSec: 0.06, releaseSec: 0.04, gain: 1.2, strumSec: 0.006 });
+// Ein einzelnes x bleibt eine Saite. minDurSec hebt die übliche Mindestdauer auf, sonst klänge der Klick wie ein kurzer Ton.
+const TAB_MUTED_ONE = Object.freeze({ sound: "guitar-muted-one", durSec: 0.012, releaseSec: 0.14, gain: 1.2 });
 
 /** Gewähltes Instrument für „Tabs lesen“ und „Tab nach Gehör“. Ohne eigene Wahl entscheidet das Musiker-Profil. */
 function getTabInstrument() {
@@ -82,7 +99,7 @@ function buildTabSVG(beats, options = {}) {
   const n = v => String(Math.round(v * 10) / 10);
   const longR = digit * TAB_LONG_RADIUS;
   const pad = beats.some(isLong) ? longR + 1.6 : digit * TAB_DIGIT_HALF_HEIGHT + 2;
-  const signRoom = beats.some(beat => TAB_SIGNS_ABOVE.includes(beat.tech)) ? digit * 0.72 + 9 : 0;
+  const signRoom = options.signRoom || beats.some(beat => TAB_SIGNS_ABOVE.includes(beat.tech)) ? digit * 0.72 + 9 : 0;
   const topPad = pad + signRoom;
   const lineY = s => topPad + (strings - 1 - s) * gap;
   const bottom = lineY(0);
@@ -324,13 +341,143 @@ function describeTab(beats, names, { rhythm = false } = {}) {
   }).join("; ");
 }
 
+/** Bundzahl auch aus „(7)“ */
+function getTabFret(f) {
+  return typeof f === "number" ? f : parseInt(String(f).replace(/\D/g, ""), 10);
+}
+
+/** Weiche Kurve von einer Tonhöhe zur anderen: [[Sekunden, Halbtöne], …] */
+function buildTabBendCurve(fromSec, durSec, from, to) {
+  return Array.from({ length: 21 }, (_, i) => {
+    const x = i / 20;
+    return [fromSec + durSec * x, from + (to - from) * x * x * (3 - 2 * x)];
+  });
+}
+
 /**
- * Spielt Tab-Schläge direkt beim Tipp ab. onBeat(i) folgt dem hörbaren Ton, onBeat(-1) und onEnd kommen am Schluss oder
- * bei Abbruch (audioEngine.stopPlayback). letRing: Töne klingen weiter, bis ihre Saite neu angeschlagen wird.
+ * Tonhöhenverlauf ab einem Anschlag (envOverride.pitch in audio.js) und der letzte Schlag, den dieser Anschlag trägt.
+ * starts: Beginn jedes Schlags in Sekunden, stopSecOf(last): wann die Saite danach verstummt
+ */
+function buildTabPitch(beats, first, s, starts, stopSecOf) {
+  const noteAt = i => beats[i]?.notes.find(note => note.s === s && note.f !== "x");
+  const base = getTabFret(noteAt(first).f);
+  const at = i => starts[i] - starts[first];
+  const points = [[0, 0]];
+  let last = first;
+  let now = 0;
+  while (TAB_TIED_SIGNS.includes(beats[last].tech) && noteAt(last + 1)) {
+    const { tech, amount } = beats[last];
+    const fromSec = at(last);
+    const toSec = at(last + 1);
+    const target = getTabFret(noteAt(last + 1).f) - base;
+    last++;
+    if (tech === "tr") {
+      // Beide Töne im Wechsel, bis die Saite verstummt. Am Ende steht der erste.
+      const endSec = stopSecOf(last) - starts[first];
+      const count = Math.max(1, Math.floor((endSec - fromSec - TAB_TRILL.waitSec) / TAB_TRILL.stepSec / 2)) * 2;
+      for (let k = 0; k < count; k++) {
+        const sec = fromSec + TAB_TRILL.waitSec + k * TAB_TRILL.stepSec;
+        points.push([sec, k % 2 ? target : now], [sec + TAB_JUMP_SEC, k % 2 ? now : target]);
+      }
+      return { last, points };
+    }
+    if (tech === "br") {
+      // Hoch wie beim Bending, zurück genau auf dem nächsten Schlag. Kurze Schläge stauchen beides.
+      const scale = Math.min(1, (toSec - fromSec) / (TAB_BEND_WAIT_SEC + 2 * TAB_BEND_SEC));
+      const top = now + getTabBendSemitones(amount);
+      points.push([fromSec, now], ...buildTabBendCurve(fromSec + TAB_BEND_WAIT_SEC * scale, TAB_BEND_SEC * scale, now, top),
+        ...buildTabBendCurve(toSec - TAB_BEND_SEC * scale, TAB_BEND_SEC * scale, top, target));
+    } else if (tech === "/" || tech === "\\") {
+      const frets = Math.abs(target - now);
+      const step = Math.sign(target - now);
+      const slideSec = Math.min(Math.max(TAB_SLIDE_MIN_SEC, frets * TAB_SLIDE_FRET_SEC), (toSec - fromSec) * 0.8);
+      for (let k = 1; k <= frets; k++) {
+        const sec = toSec - slideSec + slideSec / frets * k;
+        points.push([sec - Math.min(TAB_SLIDE_STEP_SEC, slideSec / frets), now + step * (k - 1)], [sec, now + step * k]);
+      }
+    } else {
+      points.push([toSec, now], [toSec + TAB_JUMP_SEC, target]);
+    }
+    now = target;
+  }
+  const { tech, amount } = beats[last];
+  const fromSec = at(last);
+  if (tech === "b") {
+    points.push([fromSec, now], ...buildTabBendCurve(fromSec + TAB_BEND_WAIT_SEC, TAB_BEND_SEC, now, now + getTabBendSemitones(amount)));
+  } else if (tech === "~") {
+    const { waitSec, fadeSec, hz, semitones } = TAB_VIBRATO;
+    const endSec = stopSecOf(last) - starts[first] + 0.7; // bebt auch im Ausklang
+    points.push([fromSec + waitSec, now]);
+    for (let x = 0.01; fromSec + waitSec + x < endSec; x += 0.01) {
+      points.push([fromSec + waitSec + x, now + semitones * Math.min(1, x / fadeSec) * (1 - Math.cos(2 * Math.PI * hz * x)) / 2]);
+    }
+  }
+  return { last, points: points.length > 1 ? points : null };
+}
+
+/** „full“ ist ein Ganzton, sonst ein Halbton */
+function getTabBendSemitones(amount) {
+  return amount === "full" ? 2 : 1;
+}
+
+/**
+ * Alle Anschläge eines Tabs: [{ beat, atSec, durSec, sound, midis, gain, env }]. Zeiten ab dem ersten Schlag.
+ * Ohne Spielzeichen klingt jeder Schlag einfach neu, siehe playTab.
+ */
+function planTabHits(beats, starts, endSec, { strings, sound, gain, hasTechniqueSounds }, letRing) {
+  const hits = [];
+  const tied = new Set(); // „Schlag:Saite“, dort klingt die Saite noch vom Anschlag davor
+  beats.forEach((beat, i) => {
+    const rings = letRing || beat.tech === "lr";
+    const stopSecOf = (last, own) => {
+      const next = rings ? beats.findIndex((other, k) => k > last && other.notes.some(({ s }) => own.includes(s))) : last + 1;
+      return starts[next] ?? endSec;
+    };
+    const picked = beat.notes.filter(({ s, f }) => f !== "x" && !tied.has(`${i}:${s}`));
+    const plain = [];
+    picked.forEach(({ s, f }) => {
+      const { last, points } = buildTabPitch(beats, i, s, starts, index => stopSecOf(index, [s]));
+      for (let k = i + 1; k <= last; k++) tied.add(`${k}:${s}`);
+      if (!points) {
+        plain.push({ s, f });
+        return;
+      }
+      hits.push({
+        beat: i, atSec: starts[i], durSec: stopSecOf(last, [s]) - starts[i], sound, midis: [strings[s] + getTabFret(f)],
+        gain: gain / Math.sqrt(picked.length), env: { pitch: points }
+      });
+    });
+    if (plain.length) {
+      const midis = plain.map(({ s, f }) => strings[s] + getTabFret(f));
+      const hit = { beat: i, atSec: starts[i], durSec: stopSecOf(i, plain.map(({ s }) => s)) - starts[i], sound, midis, gain, env: {} };
+      if (hasTechniqueSounds && beat.tech === "pm") {
+        Object.assign(hit, { sound: TAB_PALM.sound, durSec: TAB_PALM.durSec, gain: TAB_PALM.gain, env: { releaseSec: TAB_PALM.releaseSec } });
+      } else if (hasTechniqueSounds && beat.tech === "nh" && plain.length === 1 && plain[0].f === 12) {
+        hit.sound = "guitar-harmonic";
+      }
+      hits.push(hit);
+    }
+    if (!hasTechniqueSounds) return;
+    const muted = beat.notes.filter(({ f }) => f === "x").map(({ s }) => s).sort((a, b) => a - b);
+    const isOne = muted.length === 1;
+    const { sound: mutedSound, durSec, releaseSec, gain: mutedGain } = isOne ? TAB_MUTED_ONE : TAB_MUTED;
+    muted.forEach((s, k) => {
+      hits.push({
+        beat: i, atSec: starts[i] + k * TAB_MUTED.strumSec, durSec, sound: mutedSound, midis: [strings[s] + TAB_MUTED.fret], gain: mutedGain,
+        env: { releaseSec, keepSame: true, ...(isOne ? { minDurSec: durSec } : {}) }
+      });
+    });
+  });
+  return hits;
+}
+
+/**
+ * Spielt Tab-Schläge direkt beim Tipp ab, samt Spielzeichen (beat.tech): Nach Hammer-on, Pull-off, Slide, Release und Triller
+ * klingt die Saite weiter, statt neu angeschlagen zu werden. onBeat(i) folgt dem hörbaren Ton, onBeat(-1) und onEnd kommen am
+ * Schluss oder bei Abbruch (audioEngine.stopPlayback). letRing: Töne klingen weiter, bis ihre Saite neu angeschlagen wird.
  * countIn: so viele leise Viertel vorab. Rückgabe: Dauer in ms samt Ausklang
  */
 function playTab(beats, { instrument = "guitar", bpm = 90, letRing = false, countIn = 0, onBeat = null, onEnd = null } = {}) {
-  const { strings, sound, gain } = TAB_INSTRUMENTS[instrument];
   prepareAudioNonBlocking();
   audioEngine.stopPlayback();
   const playbackId = audioEngine.playbackId;
@@ -353,17 +500,11 @@ function playTab(beats, { instrument = "guitar", bpm = 90, letRing = false, coun
       audioEngine.triggerPercussion("tick", countAt + clickSec, i ? 0.4 : 0.55, null, "playback");
     }, Math.max(0, clickSec * 1000 - 85));
   }
-  beats.forEach((beat, i) => {
-    const notes = beat.notes.filter(({ f }) => f !== "x");
-    if (!notes.length) return;
-    const nextHit = letRing
-      ? beats.findIndex((other, k) => k > i && other.notes.some(({ s }) => notes.some(note => note.s === s)))
-      : i + 1;
-    const stopSec = starts[nextHit] ?? endSec + tailSec;
+  planTabHits(beats, starts, endSec + tailSec, TAB_INSTRUMENTS[instrument], letRing).forEach(({ atSec, durSec, sound, midis, gain, env }) => {
     audioEngine.registerTimer(() => {
       if (audioEngine.playbackId !== playbackId) return;
-      audioEngine.playInstrumentSample(sound, notes.map(({ s, f }) => midiToNote(strings[s] + f)), stopSec - starts[i], 0, gain, { atTime: startAt + starts[i] });
-    }, Math.max(0, (countInSec + starts[i]) * 1000 - 85));
+      audioEngine.playInstrumentSample(sound, midis.map(midiToNote), durSec, 0, gain, { atTime: startAt + atSec, ...env });
+    }, Math.max(0, (countInSec + atSec) * 1000 - 85));
   });
 
   let current = -1;

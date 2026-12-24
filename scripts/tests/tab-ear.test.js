@@ -324,10 +324,10 @@ module.exports = t => {
     assert.equal(sb.isModeAllowedInExplorerMix(mode), false);
   });
 
-  t.test("Tabulatur-Seite: „Lesen“ und „Hören“ zeigen je vier Stufen, „Akkorde“ auch, „Zeichen“ zwei, offen ist die zuletzt gestartete Übung", { tier: "fast" }, ctx => {
+  t.test("Tabulatur-Seite: „Lesen“ und „Hören“ zeigen je vier Stufen, „Akkorde“ auch, „Zeichen“ drei, offen ist die zuletzt gestartete Übung", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     const launches = html => [...html.matchAll(/data-launch-notation="([^"]+)" data-notation-lvl="(\d)"/g)].map(([, m, lvl]) => `${m}:${lvl}`);
-    for (const [page, levels] of [["tab-ear", LEVELS], ["tab-read", LEVELS], ["tab-symbols", [1, 2]], ["tab-chords", LEVELS]]) {
+    for (const [page, levels] of [["tab-ear", LEVELS], ["tab-read", LEVELS], ["tab-symbols", [1, 2, 3]], ["tab-chords", LEVELS]]) {
       state.settings.mode = page;
       const html = sb.renderTablaturePageHtml();
       assert.deepEqual(launches(html), levels.map(level => `${page}:${level}`));
