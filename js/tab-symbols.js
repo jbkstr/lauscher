@@ -409,8 +409,9 @@ function renderTabSymbolsPanel(ex) {
 function renderTabSymbolsAnswer({ ex, btnGrid }) {
   // Fällt der Fokus weg, hält ihn der Antwortbereich selbst, nie die nächste Karte (gehaltenes Enter wäre eine Antwort)
   resetExerciseButtonsGridClasses(btnGrid, { focusable: true });
-  btnGrid.classList.add("tab-symbols-grid");
   const isByEar = isTabSymbolsByEar(ex);
+  btnGrid.classList.add("tab-symbols-grid");
+  btnGrid.classList.toggle("is-by-ear", isByEar);
   const restoreFocus = rememberControlFocus(btnGrid, { fallback: ["#degreeButtonsGrid"] });
   btnGrid.innerHTML = ex.choices.map(key => {
     const isWrong = ex.wrongKeys.includes(key);
