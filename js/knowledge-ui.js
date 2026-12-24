@@ -385,7 +385,8 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-functional",
       "art-review-mistakes",
       "art-song-tricks",
-      "art-mnemonics"
+      "art-mnemonics",
+      "art-check-tabs"
     ],
     getTitle: () => tr("Hören & Lernen", "Listening & Learning", {
       fr: "Écoute & Apprentissage",
@@ -1305,6 +1306,9 @@ function openKnowledgeArticle(articleId, options = {}) {
   state.knowledgeSub = art.title;
 
   container.innerHTML = art.render();
+  container.querySelectorAll("[data-tab-figure]").forEach(el => {
+    el.innerHTML = buildTablatureExampleSVG(el.dataset.tabFigure);
+  });
   bindKnowledgeAudioButtons(container);
   if (typeof appendKnowledgeTrainEarCta === "function") {
     appendKnowledgeTrainEarCta(container, { kind: "article", id: articleId });

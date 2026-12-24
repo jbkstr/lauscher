@@ -261,6 +261,10 @@ const SUITES = {
     title: "Bass im Tab – Auswahl, vier Saiten, Bassphrasen, Klang, Fehlergedächtnis, Links und Mixe",
     files: ["js/tab-read.js", "js/tab-ear.js", "js/tab-phrases.js", "js/tablature.js", "js/catalogs.js", "js/homework.js", "js/practice-mix.js", "js/categories-notation.js", "js/state.js"]
   },
+  "tab-path": {
+    title: "Artikel „Stimmt dieser Tab?“ und Lernpfad „Tabs lesen lernen“ – Beispiele, Schritte, Instrument, Grenzen",
+    files: ["js/learning-paths.js", "js/tablature.js", "js/tab-phrases.js", "js/catalogs.js", "js/practice-mix.js", "js/categories-notation.js", "js/knowledge-ui.js", "knowledge.js", "knowledge/articles/23-tablature.js"]
+  },
   "tab-symbols": {
     title: "Spielzeichen – Katalog, Antworten ohne zweite Lösung, Texte ohne Verrat, Auswertung und Einbindung",
     files: ["js/tab-symbols.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]

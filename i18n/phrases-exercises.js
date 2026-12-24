@@ -22454,5 +22454,65 @@ registerColocatedPhrases({
     ur: "بہتر ہے ہیڈ فون لگائیں۔ فون کے اسپیکر سے باس کے نیچے سُر صرف دھیمے سنائی دیتے ہیں۔",
     tr: "En iyisi kulaklık tak. Telefon hoparlörü pes bas seslerini yalnızca kısık verir.",
     ar: "يفضّل ارتداء السماعات. فسماعة الهاتف لا تُخرج نغمات الباص الغليظة إلا بصوت خافت."
+  },
+  "Tabs lesen lernen": {
+    fr: "Apprendre à lire les tablatures",
+    es: "Aprender a leer tablaturas",
+    it: "Imparare a leggere le tablature",
+    pl: "Nauka czytania tabulatury",
+    uk: "Вчимося читати табулатуру",
+    ur: "ٹیب پڑھنا سیکھیں",
+    tr: "Tab Okumayı Öğren",
+    ar: "تعلّم قراءة التابلاتشر"
+  },
+  "Tabulatur für Gitarre und Bass lesen, und hören, ob ein Tab stimmt.": {
+    fr: "Lire les tablatures de guitare et de basse, et entendre si elles sont justes.",
+    es: "Leer tablaturas de guitarra y bajo, y oír si son correctas.",
+    it: "Leggere tablature per chitarra e basso, e sentire se sono giuste.",
+    pl: "Czytaj tabulatury na gitarę i bas i słuchem sprawdzaj, czy się zgadzają.",
+    uk: "Читай табулатури для гітари й басу та чуй, чи вони правильні.",
+    ur: "گٹار اور بیس کے ٹیب پڑھیں، اور سن کر جانیں کہ ٹیب درست ہے یا نہیں۔",
+    tr: "Gitar ve bas için tab oku ve doğru olup olmadığını duy.",
+    ar: "اقرأ تابلاتشر الجيتار والباص، واعرف بالسمع هل هو صحيح."
+  },
+  "Linien und Zahlen": {
+    fr: "Lignes et chiffres",
+    es: "Líneas y números",
+    it: "Linee e numeri",
+    pl: "Linie i liczby",
+    uk: "Лінії та цифри",
+    ur: "لکیریں اور اعداد",
+    tr: "Çizgiler ve sayılar",
+    ar: "الخطوط والأرقام"
+  },
+  "Hören, was da steht": {
+    fr: "Entendre ce qui est écrit",
+    es: "Oír lo que está escrito",
+    it: "Sentire ciò che è scritto",
+    pl: "Usłyszeć to, co zapisane",
+    uk: "Чути те, що написано",
+    ur: "جو لکھا ہے اسے سننا",
+    tr: "Yazılanı duymak",
+    ar: "سماع المكتوب"
+  },
+  "Riffs und Fehler": {
+    fr: "Riffs et erreurs",
+    es: "Riffs y errores",
+    it: "Riff ed errori",
+    pl: "Riffy i błędy",
+    uk: "Рифи та помилки",
+    ur: "رِف اور غلطیاں",
+    tr: "Riffler ve hatalar",
+    ar: "ألحان وأخطاء"
+  },
+  "Geschafft! Alle Pflichtschritte sitzen.": {
+    fr: "Bravo ! Tu maîtrises toutes les étapes obligatoires.",
+    es: "¡Lo lograste! Dominas todos los pasos obligatorios.",
+    it: "Fatto! Hai acquisito tutti i passi obbligatori.",
+    pl: "Udało się! Wszystkie obowiązkowe kroki opanowane.",
+    uk: "Готово! Усі обов’язкові кроки засвоєно.",
+    ur: "ہو گیا! آپ نے تمام لازمی مراحل سیکھ لیے ہیں۔",
+    tr: "Başardın! Tüm zorunlu adımları öğrendin.",
+    ar: "أحسنت! أتقنت جميع الخطوات الإلزامية."
   }
 });

@@ -633,6 +633,18 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "ur": "<strong>مشورہ:</strong> پہلے سنیں، پھر بجائیں۔ جب آواز کان میں بیٹھ جائے تو ٹیب کو صرف یہ دکھانا ہوتا ہے کہ وہ کہاں ملے گی۔",
     "ar": "<strong>نصيحة:</strong> استمع أولًا ثم اعزف. حين يستقر الصوت في أذنك، يبقى على التابلاتشر أن يريك مكانه فقط."
   }),
+  sec4Article: text({
+    "de": "Artikel: Stimmt dieser Tab? →",
+    "en": "Article: Is This Tab Right? →",
+    "fr": "Article : Cette tablature est-elle juste ? →",
+    "es": "Artículo: ¿Es correcta esta tablatura? →",
+    "it": "Articolo: Questa tablatura è giusta? →",
+    "pl": "Artykuł: Czy ta tabulatura się zgadza? →",
+    "tr": "Makale: Bu Tab Doğru mu? →",
+    "uk": "Стаття: Чи правильна ця табулатура? →",
+    "ur": "مضمون: کیا یہ ٹیب درست ہے؟ →",
+    "ar": "مقالة: هل هذا التابلاتشر صحيح؟ →"
+  }),
   sec5Tag: text({
     "de": "5. Spielzeichen",
     "en": "5. Playing Signs",

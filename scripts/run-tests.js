@@ -1981,7 +1981,20 @@ runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Ausw
   try {
     sb.setActiveLearningPathId("");
     sb.renderWelcomePathChoices();
-    assert.equal(fakeBtns.length, sb.getAvailableLearningPaths().length);
+    // Der Tab-Pfad erscheint hier nur, wenn Gitarre oder Bass gewählt ist
+    const listed = () => fakeBtns.map(btn => btn.dataset.welcomePath);
+    for (const [instruments, offersTabs] of [[[], false], [["Klavier"], false], [["Gitarre"], true], [["Bass", "Klavier"], true]]) {
+      appState.profile.instruments = instruments;
+      sb.renderWelcomePathChoices();
+      assert.equal(listed().includes("reading-tabs"), offersTabs, instruments.join());
+      assert.equal(listed().length, sb.getAvailableLearningPaths().length - (offersTabs ? 0 : 1));
+    }
+    listeners["reading-tabs"]();
+    appState.profile.instruments = [];
+    sb.renderWelcomePathChoices();
+    assert.ok(listed().includes("reading-tabs"), "gewählter Pfad bleibt abwählbar");
+    listeners["reading-tabs"]();
+    assert.ok(!listed().includes("reading-tabs"));
     listeners["songs-by-ear"]();
     assert.equal(sb.getActiveLearningPath()?.id, "songs-by-ear");
     listeners["songs-by-ear"]();
