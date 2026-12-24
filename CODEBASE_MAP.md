@@ -40,18 +40,18 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5289–5455` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
 - `L5456–6007` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
-## `css/tools-exercise-layout.css` (6026 Zeilen)
+## `css/tools-exercise-layout.css` (6031 Zeilen)
 
 - `L2–21` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
 - `L22–927` METRONOM-ANSICHT (#viewMetronome)
 - `L928–1044` RTL-UNTERSTÜTZUNG & ARABISCH/URDU-TYPOGRAFIE ([dir="rtl"] / [data-lang="ur"] / [data-…
 - `L1045–1611` ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
-- `L1612–2360` FESTE ÜBUNGSHÖHE (vor allem mobil)
-- `L2361–2451` MELODIE IM NOTENSYSTEM
-- `L2452–3540` CHROMATISCHER TUNER (#viewTuner)
-- `L3541–4116` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
-- `L4117–5262` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
-- `L5263–6026` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
+- `L1612–2365` FESTE ÜBUNGSHÖHE (vor allem mobil)
+- `L2366–2456` MELODIE IM NOTENSYSTEM
+- `L2457–3545` CHROMATISCHER TUNER (#viewTuner)
+- `L3546–4121` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
+- `L4122–5267` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
+- `L5268–6031` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
 ## `css/tutorials-notation-themes.css` (4278 Zeilen)
 

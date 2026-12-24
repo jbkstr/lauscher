@@ -1738,6 +1738,11 @@
     margin-block: auto;
     inset-inline-start: 0.28rem;
   }
+  /* Karte hier nur 44 px hoch: Sticker muss auch gedreht und beim Posenwechsel hineinpassen */
+  #centralStageCard.is-midi-play:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+    width: 32px;
+    height: 32px;
+  }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-sub,
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-main {
     padding-inline: 2.15rem;
