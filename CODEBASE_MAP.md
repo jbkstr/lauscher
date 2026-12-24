@@ -95,7 +95,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–673` THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „T…
 
-## `css/exercise-fit-touch.css` (6491 Zeilen)
+## `css/exercise-fit-touch.css` (6495 Zeilen)
 
 - `L2–1700` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L1701–2673` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
@@ -103,7 +103,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3113–3546` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
 - `L3547–3908` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
 - `L3909–6020` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
-- `L6021–6491` DIKTATE IM FLACHEN QUERFORMAT
+- `L6021–6495` DIKTATE IM FLACHEN QUERFORMAT
 
 ## `css/forced-colors.css` (240 Zeilen)
 

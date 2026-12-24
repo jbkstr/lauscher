@@ -5,15 +5,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
   tagClass: "tag-lilac",
   tag: text({
     "de": "Anleitung • Tabulatur",
-    "en": "How It Works • Tablature"
+    "en": "How It Works • Tablature",
+    "fr": "Mode d’emploi • Tablature",
+    "es": "Instrucciones • Tablatura",
+    "it": "Istruzioni • Tablatura",
+    "pl": "Instrukcja • Tabulatura",
+    "tr": "Rehber • Tablatür",
+    "uk": "Як це працює • Табулатура",
+    "ur": "طریقہ کار • ٹیبلیچر",
+    "ar": "كيف يعمل • التابلاتشر"
   }),
   title: text({
     "de": "So funktioniert „Akkorde im Tab“",
-    "en": "How “Chords in tabs” works"
+    "en": "How “Chords in tabs” works",
+    "fr": "Comment fonctionne « Accords en tablature »",
+    "es": "Cómo funciona «Acordes en tablatura»",
+    "it": "Come funziona «Accordi in tablatura»",
+    "pl": "Jak działają „Akordy w tabulaturze”",
+    "tr": "“Tabda akorlar” nasıl işler?",
+    "uk": "Як працюють «Акорди в табулатурі»",
+    "ur": "«ٹیب میں کارڈز» کیسے کام کرتا ہے",
+    "ar": "كيف يعمل تمرين «التآلفات في التابلاتشر»"
   }),
   lead: text({
     "de": "Ein Akkord steht im Tab als Zahlenbild. Hier lernst du, dieses Bild auf einen Blick zu erkennen, statt jede Zahl einzeln zu lesen.",
-    "en": "In a tab, a chord is a pattern of numbers. Here you learn to recognize that pattern at a glance instead of reading every number."
+    "en": "In a tab, a chord is a pattern of numbers. Here you learn to recognize that pattern at a glance instead of reading every number.",
+    "fr": "Dans une tablature, un accord forme un dessin de chiffres. Ici, tu apprends à le reconnaître d’un coup d’œil, sans lire chaque chiffre un par un.",
+    "es": "En una tablatura, un acorde forma un dibujo de números. Aquí aprendes a reconocerlo de un vistazo, sin leer cada número por separado.",
+    "it": "In una tablatura un accordo forma un disegno di numeri. Qui impari a riconoscerlo a colpo d’occhio, senza leggere ogni numero da solo.",
+    "pl": "W tabulaturze akord tworzy układ liczb. Tutaj nauczysz się rozpoznawać go od razu, bez czytania każdej liczby z osobna.",
+    "tr": "Tabda bir akor, sayılardan oluşan bir şekildir. Burada her sayıyı tek tek okumak yerine bu şekli bir bakışta tanımayı öğrenirsin.",
+    "uk": "У табулатурі акорд утворює малюнок із цифр. Тут ти вчишся впізнавати його з першого погляду, а не читати кожну цифру окремо.",
+    "ur": "ٹیب میں کارڈ اعداد کی ایک شکل بناتا ہے۔ یہاں آپ ہر عدد الگ پڑھنے کے بجائے اس شکل کو ایک نظر میں پہچاننا سیکھتے ہیں۔",
+    "ar": "في التابلاتشر يرسم التآلف شكلًا من الأرقام. هنا تتعلّم التعرّف على هذا الشكل بنظرة واحدة، بدل قراءة كل رقم وحده."
   }),
   sections: html({
     de: `
@@ -72,6 +96,238 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>One chord, many shapes</h4>
         <p>You can play every chord in several places. In levels 1 to 3 you always see the same shape, in level 4 some chords appear in two places. You will find more on the fretboard under “Tools”.</p>
+      </div>
+    `,
+    fr: `
+      <h3>Déroulement d’une série</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Regarde :</strong> Des chiffres superposés se jouent ensemble, des chiffres côte à côte l’un après l’autre. Sur une ligne sans chiffre, la corde ne sonne pas.</li>
+        <li><strong>2. Écoute si tu veux :</strong> <strong>Écouter l’accord</strong> joue l’accord. Tu entends ainsi s’il sonne majeur ou mineur.</li>
+        <li><strong>3. Réponds :</strong> Touche le bon nom. La scène indique ensuite les notes de l’accord.</li>
+        <li><strong>4. Erreurs :</strong> La scène te dit à quoi tu reconnaîtrais l’accord que tu as choisi. Avec <strong>Ton choix</strong> et <strong>Recherché</strong>, tu compares les deux à l’oreille.</li>
+      </ul>
+
+      <h3>Les quatre niveaux</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, accords ouverts :</strong> Huit accords avec des cordes à vide, d’abord ensemble, puis note par note.</li>
+        <li><strong>Niveau 2, accords de septième :</strong> Huit accords ouverts avec une septième, qui met de la tension dans le son.</li>
+        <li><strong>Niveau 3, arpégés :</strong> Les accords des niveaux 1 et 2 en arpèges. Rassemble les chiffres en un seul accord dans ta tête.</li>
+        <li><strong>Niveau 4, barrés et power chords :</strong> Ces formes se déplacent, et le nom change avec elles. Un power chord n’a que la fondamentale et la quinte, il n’est donc ni majeur ni mineur.</li>
+      </ul>
+
+      <h3>À quoi faire attention</h3>
+      <ul class="article-steps-list">
+        <li><strong>Le chiffre le plus bas :</strong> Dans tous les accords de cet exercice, la note la plus grave est la fondamentale.</li>
+        <li><strong>Mêmes chiffres, autres cordes :</strong> E et Am ont presque le même dessin. Pour Am, il est une ligne plus haut.</li>
+        <li><strong>Majeur ou mineur :</strong> La différence tient à un seul chiffre, à une case d’écart.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Un accord, plusieurs positions</h4>
+        <p>Chaque accord peut se jouer à plusieurs endroits du manche. Aux niveaux 1 à 3, tu vois toujours la même position ; au niveau 4, certains accords apparaissent à deux endroits. Tu en trouveras d’autres sur le manche, dans « Outils ».</p>
+      </div>
+    `,
+    es: `
+      <h3>Cómo es una ronda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Mira:</strong> Los números uno sobre otro se tocan juntos; los que están uno al lado del otro, uno tras otro. En una línea sin número, la cuerda no suena.</li>
+        <li><strong>2. Escucha si quieres:</strong> <strong>Escuchar el acorde</strong> toca el acorde. Así también oyes si suena mayor o menor.</li>
+        <li><strong>3. Responde:</strong> Toca el nombre correcto. Después, el escenario muestra las notas del acorde.</li>
+        <li><strong>4. Errores:</strong> El escenario te dice cómo reconocerías el acorde que elegiste. Con <strong>Tu elección</strong> y <strong>Buscada</strong> comparas cómo suenan los dos.</li>
+      </ul>
+
+      <h3>Los cuatro niveles</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivel 1, acordes abiertos:</strong> Ocho acordes con cuerdas al aire, primero juntos y luego nota a nota.</li>
+        <li><strong>Nivel 2, acordes de séptima:</strong> Ocho acordes abiertos con séptima, que da tensión al sonido.</li>
+        <li><strong>Nivel 3, arpegiados:</strong> Acordes de los niveles 1 y 2 en arpegio. Vuelve a juntar los números en un solo acorde mentalmente.</li>
+        <li><strong>Nivel 4, cejilla y power chords:</strong> Estas formas se pueden mover y el nombre cambia con ellas. Un power chord solo tiene fundamental y quinta, por eso no es mayor ni menor.</li>
+      </ul>
+
+      <h3>En qué fijarte</h3>
+      <ul class="article-steps-list">
+        <li><strong>El número más bajo:</strong> En todos los acordes de este ejercicio, la nota más grave es la fundamental.</li>
+        <li><strong>Mismos números, otras cuerdas:</strong> E y Am tienen casi el mismo dibujo. En Am está una línea más arriba.</li>
+        <li><strong>Mayor o menor:</strong> La diferencia es un solo número, a un traste de distancia.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Un acorde, muchas posiciones</h4>
+        <p>Cada acorde se puede tocar en varios sitios. En los niveles 1 a 3 ves siempre la misma posición; en el nivel 4, algunos acordes aparecen en dos sitios. Encontrarás más en el mástil, en «Herramientas».</p>
+      </div>
+    `,
+    it: `
+      <h3>Come si svolge un turno</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Guarda:</strong> I numeri uno sopra l’altro si suonano insieme, quelli uno accanto all’altro in successione. Su una linea senza numero la corda non suona.</li>
+        <li><strong>2. Ascolta, se vuoi:</strong> <strong>Ascolta l’accordo</strong> suona l’accordo. Così senti anche se è maggiore o minore.</li>
+        <li><strong>3. Rispondi:</strong> Tocca il nome giusto. Poi il palco mostra le note dell’accordo.</li>
+        <li><strong>4. Errori:</strong> Il palco ti dice da cosa riconosceresti l’accordo che hai scelto. Con <strong>La tua scelta</strong> e <strong>Cercato</strong> confronti il suono dei due.</li>
+      </ul>
+
+      <h3>I quattro livelli</h3>
+      <ul class="article-steps-list">
+        <li><strong>Livello 1, accordi aperti:</strong> Otto accordi con corde a vuoto, prima insieme, poi nota per nota.</li>
+        <li><strong>Livello 2, accordi di settima:</strong> Otto accordi aperti con la settima, che porta tensione nel suono.</li>
+        <li><strong>Livello 3, arpeggiati:</strong> Accordi dei livelli 1 e 2 come arpeggi. Ricomponi mentalmente i numeri in un solo accordo.</li>
+        <li><strong>Livello 4, barré e power chord:</strong> Queste forme si possono spostare e il nome cambia con loro. Un power chord ha solo fondamentale e quinta, quindi non è né maggiore né minore.</li>
+      </ul>
+
+      <h3>A cosa fare attenzione</h3>
+      <ul class="article-steps-list">
+        <li><strong>Il numero più in basso:</strong> In tutti gli accordi di questo esercizio la nota più grave è la fondamentale.</li>
+        <li><strong>Stessi numeri, altre corde:</strong> E e Am hanno quasi lo stesso disegno. In Am sta una linea più in alto.</li>
+        <li><strong>Maggiore o minore:</strong> La differenza è un solo numero, a un tasto di distanza.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Un accordo, tante posizioni</h4>
+        <p>Ogni accordo si può suonare in più punti. Nei livelli da 1 a 3 vedi sempre la stessa posizione, nel livello 4 alcuni accordi compaiono in due punti. Ne trovi altre sulla tastiera, in «Strumenti».</p>
+      </div>
+    `,
+    pl: `
+      <h3>Jak przebiega runda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Popatrz:</strong> Liczby jedna nad drugą grasz razem, liczby obok siebie po kolei. Na linii bez liczby struna nie brzmi.</li>
+        <li><strong>2. Posłuchaj, jeśli chcesz:</strong> <strong>Posłuchaj akordu</strong> odtwarza chwyt. Usłyszysz też, czy brzmi durowo, czy mollowo.</li>
+        <li><strong>3. Odpowiedz:</strong> Dotknij pasującej nazwy. Potem scena pokaże dźwięki akordu.</li>
+        <li><strong>4. Błędy:</strong> Scena powie ci, po czym można poznać wybrany przez ciebie akord. Przyciski <strong>Twój wybór</strong> i <strong>Szukane</strong> pozwalają porównać brzmienie obu.</li>
+      </ul>
+
+      <h3>Cztery poziomy</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poziom 1, otwarte chwyty:</strong> Osiem chwytów z pustymi strunami, najpierw razem, potem dźwięk po dźwięku.</li>
+        <li><strong>Poziom 2, akordy septymowe:</strong> Osiem otwartych chwytów z septymą, która wnosi do brzmienia napięcie.</li>
+        <li><strong>Poziom 3, rozłożone:</strong> Chwyty z poziomów 1 i 2 grane arpeggio. Złóż w myślach liczby z powrotem w jeden chwyt.</li>
+        <li><strong>Poziom 4, barré i powerchordy:</strong> Te układy można przesuwać, a nazwa zmienia się razem z nimi. Powerchord ma tylko dźwięk podstawowy i kwintę, dlatego nie jest ani durowy, ani mollowy.</li>
+      </ul>
+
+      <h3>Na co zwrócić uwagę</h3>
+      <ul class="article-steps-list">
+        <li><strong>Najniższa liczba:</strong> We wszystkich chwytach w tym ćwiczeniu najniższy dźwięk to dźwięk podstawowy.</li>
+        <li><strong>Te same liczby, inne struny:</strong> E i Am mają prawie taki sam układ liczb. W Am leży on o linię wyżej.</li>
+        <li><strong>Dur czy moll:</strong> Różnica to jedna liczba, o jeden próg.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Jeden akord, wiele chwytów</h4>
+        <p>Każdy akord można zagrać w kilku miejscach. Na poziomach 1–3 widzisz zawsze ten sam chwyt, a na poziomie 4 niektóre akordy pojawiają się w dwóch miejscach. Więcej znajdziesz na gryfie w sekcji „Narzędzia”.</p>
+      </div>
+    `,
+    tr: `
+      <h3>Bir tur nasıl ilerler?</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Bak:</strong> Üst üste duran sayıları birlikte, yan yana duranları sırayla çalarsın. Sayısı olmayan çizgide tel ses vermez.</li>
+        <li><strong>2. İstersen dinle:</strong> <strong>Akoru dinle</strong> akoru çalar. Böylece majör mü minör mü olduğunu da duyarsın.</li>
+        <li><strong>3. Yanıtla:</strong> Uyan ada dokun. Ardından sahne akorun seslerini gösterir.</li>
+        <li><strong>4. Hatalar:</strong> Sahne, seçtiğin akoru neyinden tanıyacağını söyler. <strong>Seçimin</strong> ve <strong>Aranan</strong> ile ikisini dinleyip karşılaştırırsın.</li>
+      </ul>
+
+      <h3>Dört seviye</h3>
+      <ul class="article-steps-list">
+        <li><strong>Seviye 1, açık akorlar:</strong> Boş telli sekiz akor, önce birlikte, sonra ses ses.</li>
+        <li><strong>Seviye 2, yedili akorlar:</strong> Yedilisi olan sekiz açık akor. Yedili, tınıya gerilim katar.</li>
+        <li><strong>Seviye 3, kırık akorlar:</strong> Seviye 1 ve 2’deki akorlar arpej olarak. Sayıları zihninde yeniden tek bir akorda birleştir.</li>
+        <li><strong>Seviye 4, bare ve power akorlar:</strong> Bu şekilleri kaydırabilirsin, adı da onlarla birlikte değişir. Power akorda yalnızca kök ses ve beşli vardır, bu yüzden ne majör ne minördür.</li>
+      </ul>
+
+      <h3>Nelere dikkat etmelisin?</h3>
+      <ul class="article-steps-list">
+        <li><strong>En alttaki sayı:</strong> Bu alıştırmadaki bütün akorlarda en pes ses kök sestir.</li>
+        <li><strong>Aynı sayılar, farklı teller:</strong> E ile Am neredeyse aynı şekle sahiptir. Am’de şekil bir çizgi yukarıdadır.</li>
+        <li><strong>Majör mü minör mü:</strong> Fark tek bir sayıdır, bir perde kadar.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Bir akor, birçok basış</h4>
+        <p>Her akor birden fazla yerde çalınabilir. 1–3. seviyelerde hep aynı basışı görürsün, 4. seviyede bazı akorlar iki yerde çıkar. Daha fazlasını “Araçlar” altındaki gitar klavyesinde bulursun.</p>
+      </div>
+    `,
+    uk: `
+      <h3>Як проходить раунд</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Дивись:</strong> Цифри одна над одною грають разом, цифри поруч грають по черзі. На лінії без цифри струна не звучить.</li>
+        <li><strong>2. Слухай, якщо хочеш:</strong> <strong>Послухати акорд</strong> програє акорд. Так ти почуєш і те, мажорний він чи мінорний.</li>
+        <li><strong>3. Відповідай:</strong> Торкнися правильної назви. Після цього сцена покаже звуки акорду.</li>
+        <li><strong>4. Помилки:</strong> Сцена підкаже, за чим можна впізнати обраний тобою акорд. Кнопки <strong>Твій вибір</strong> і <strong>Шукаємо</strong> дають порівняти їхнє звучання.</li>
+      </ul>
+
+      <h3>Чотири рівні</h3>
+      <ul class="article-steps-list">
+        <li><strong>Рівень 1, відкриті акорди:</strong> Вісім акордів із відкритими струнами, спершу разом, потім звук за звуком.</li>
+        <li><strong>Рівень 2, септакорди:</strong> Вісім відкритих акордів із септимою, яка додає звучанню напруги.</li>
+        <li><strong>Рівень 3, перебором:</strong> Акорди з рівнів 1 і 2 перебором. Подумки збери цифри назад в один акорд.</li>
+        <li><strong>Рівень 4, баре та пауер-акорди:</strong> Ці форми можна пересувати, і назва змінюється разом із ними. Пауер-акорд має лише основний тон і квінту, тому він ні мажорний, ні мінорний.</li>
+      </ul>
+
+      <h3>На що звертати увагу</h3>
+      <ul class="article-steps-list">
+        <li><strong>Найнижча цифра:</strong> В усіх акордах цієї вправи найнижчий звук є основним тоном.</li>
+        <li><strong>Ті самі цифри, інші струни:</strong> E та Am мають майже однаковий малюнок. В Am він на лінію вище.</li>
+        <li><strong>Мажор чи мінор:</strong> Різниця лише в одній цифрі, на один лад.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Один акорд, багато позицій</h4>
+        <p>Кожен акорд можна зіграти в кількох місцях. На рівнях 1–3 ти завжди бачиш ту саму позицію, а на рівні 4 деякі акорди трапляються у двох місцях. Більше знайдеш на грифі в розділі «Інструменти».</p>
+      </div>
+    `,
+    ur: `
+      <h3>ایک راؤنڈ کیسے چلتا ہے</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. دیکھیں:</strong> اوپر نیچے لکھے اعداد ایک ساتھ بجائے جاتے ہیں، ساتھ ساتھ لکھے ایک کے بعد ایک۔ جس لکیر پر عدد نہ ہو، وہ تار نہیں بجتا۔</li>
+        <li><strong>2. چاہیں تو سنیں:</strong> <strong>کارڈ سنیں</strong> کارڈ بجاتا ہے۔ یوں آپ یہ بھی سن لیتے ہیں کہ وہ میجر ہے یا مائنر۔</li>
+        <li><strong>3. جواب دیں:</strong> درست نام پر ٹیپ کریں۔ پھر اسٹیج پر کارڈ کے سُر لکھے آتے ہیں۔</li>
+        <li><strong>4. غلطیاں:</strong> اسٹیج بتاتا ہے کہ آپ کا چنا ہوا کارڈ کس بات سے پہچانا جاتا ہے۔ <strong>آپ کا انتخاب</strong> اور <strong>مطلوبہ</strong> سے آپ دونوں کی آواز کا موازنہ کر سکتے ہیں۔</li>
+      </ul>
+
+      <h3>چار درجے</h3>
+      <ul class="article-steps-list">
+        <li><strong>درجہ 1، کھلے کارڈز:</strong> کھلے تاروں والے آٹھ کارڈز، پہلے اکٹھے، پھر ایک ایک سُر۔</li>
+        <li><strong>درجہ 2، سیونتھ کارڈز:</strong> سیونتھ والے آٹھ کھلے کارڈز۔ سیونتھ آواز میں تناؤ لاتا ہے۔</li>
+        <li><strong>درجہ 3، الگ الگ سُروں میں:</strong> درجہ 1 اور 2 کے کارڈز، ایک ایک تار چھیڑ کر۔ ذہن میں اعداد کو پھر سے ایک کارڈ میں جوڑیں۔</li>
+        <li><strong>درجہ 4، بیری اور پاور کورڈز:</strong> یہ شکلیں سرکائی جا سکتی ہیں اور نام ان کے ساتھ بدلتا ہے۔ پاور کورڈ میں صرف جڑ اور ففتھ ہوتے ہیں، اس لیے وہ نہ میجر ہے نہ مائنر۔</li>
+      </ul>
+
+      <h3>کن باتوں پر دھیان دیں</h3>
+      <ul class="article-steps-list">
+        <li><strong>سب سے نیچے کا عدد:</strong> اس مشق کے تمام کارڈز میں سب سے نیچا سُر ہی جڑ ہے۔</li>
+        <li><strong>وہی اعداد، دوسرے تار:</strong> E اور Am کی شکل تقریباً ایک جیسی ہے۔ Am میں یہ ایک لکیر اوپر ہوتی ہے۔</li>
+        <li><strong>میجر یا مائنر:</strong> فرق صرف ایک عدد کا ہے، ایک فریٹ کے فاصلے پر۔</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>ایک کارڈ، کئی جگہیں</h4>
+        <p>ہر کارڈ کئی جگہوں پر بجایا جا سکتا ہے۔ درجہ 1 سے 3 میں آپ ہمیشہ ایک ہی جگہ دیکھتے ہیں، درجہ 4 میں کچھ کارڈز دو جگہوں پر آتے ہیں۔ مزید آپ کو «اوزار» کے فریٹ بورڈ میں ملیں گے۔</p>
+      </div>
+    `,
+    ar: `
+      <h3>كيف تسير الجولة</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. انظر:</strong> الأرقام التي فوق بعضها تُعزف معًا، والمتجاورة تُعزف واحدًا تلو الآخر. وعلى الخط الخالي من رقم لا يصدر الوتر صوتًا.</li>
+        <li><strong>2. استمع إن أردت:</strong> <strong>سماع التآلف</strong> يعزف التآلف. وهكذا تسمع أيضًا إن كان كبيرًا أم صغيرًا.</li>
+        <li><strong>3. أجب:</strong> المس الاسم المطابق. بعد ذلك تعرض المنصة نغمات التآلف.</li>
+        <li><strong>4. الأخطاء:</strong> تخبرك المنصة بما يميّز التآلف الذي اخترته. وباستخدام <strong>اختيارك</strong> و<strong>مطلوب</strong> تقارن صوت الاثنين.</li>
+      </ul>
+
+      <h3>المستويات الأربعة</h3>
+      <ul class="article-steps-list">
+        <li><strong>المستوى 1، تآلفات مفتوحة:</strong> ثمانية تآلفات بأوتار مطلقة، معًا أولًا ثم نغمة تلو الأخرى.</li>
+        <li><strong>المستوى 2، تآلفات سباعية:</strong> ثمانية تآلفات مفتوحة مع السابعة التي تضيف توترًا إلى الصوت.</li>
+        <li><strong>المستوى 3، تآلفات مفرّقة:</strong> تآلفات المستويين 1 و2 بنقر الأوتار تباعًا. اجمع الأرقام في ذهنك من جديد في تآلف واحد.</li>
+        <li><strong>المستوى 4، الباريه والباور كورد:</strong> يمكنك نقل هذه الأشكال، ويتغيّر الاسم معها. لا يحتوي الباور كورد إلا على النغمة الأساسية والخامسة، لذلك ليس كبيرًا ولا صغيرًا.</li>
+      </ul>
+
+      <h3>ما الذي تنتبه إليه</h3>
+      <ul class="article-steps-list">
+        <li><strong>الرقم الأسفل:</strong> في كل تآلفات هذا التمرين، أخفض نغمة هي النغمة الأساسية.</li>
+        <li><strong>الأرقام نفسها، أوتار مختلفة:</strong> للتآلفين E وAm الشكل نفسه تقريبًا. وفي Am يكون أعلى بخط واحد.</li>
+        <li><strong>كبير أم صغير:</strong> الفرق رقم واحد فقط، بفارق حاجز واحد.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>تآلف واحد، مواضع كثيرة</h4>
+        <p>يمكن عزف كل تآلف في أكثر من موضع. في المستويات من 1 إلى 3 ترى الموضع نفسه دائمًا، وفي المستوى 4 تظهر بعض التآلفات في موضعين. وستجد المزيد على رقبة الجيتار ضمن «الأدوات».</p>
       </div>
     `
   })

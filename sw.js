@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.61.0-beta-b80-458e2a0ae1df";
+const CACHE_NAME = "lauscher-0.61.0-beta-b80-bae18c96304d";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -161,22 +161,22 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=594ee7f170a9",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=ee5c8853de05",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=5c7c5fac4b14",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=bf62b4b293c1",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=ef95a34090b3",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=d4d786ba4b16",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=95b8d40bc138",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=c61e2ef0e742",
-  "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=81b0fa67c2cc",
-  "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=a43a26d670c8",
-  "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=d81061b99fba",
-  "./knowledge/dist/knowledge-pl.js": "./knowledge/dist/knowledge-pl.js?h=7c348e11b39e",
-  "./knowledge/dist/knowledge-tr.js": "./knowledge/dist/knowledge-tr.js?h=6360c9766668",
-  "./knowledge/dist/knowledge-uk.js": "./knowledge/dist/knowledge-uk.js?h=4680d4d44891",
-  "./knowledge/dist/knowledge-ur.js": "./knowledge/dist/knowledge-ur.js?h=373bec3c0364",
-  "./knowledge/dist/knowledge-ar.js": "./knowledge/dist/knowledge-ar.js?h=332dee15af77",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=3d2490c82ff5",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=1da59d4a3195",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=5e096e0f5af8",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=981cceb82791",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=dfc1a5f2cbfe",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=0899e9a46ce0",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=fa4213e80255",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=05a7c365f612",
+  "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=819ca1348953",
+  "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=6c7b030d4245",
+  "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=b62819483e91",
+  "./knowledge/dist/knowledge-pl.js": "./knowledge/dist/knowledge-pl.js?h=d066431d0996",
+  "./knowledge/dist/knowledge-tr.js": "./knowledge/dist/knowledge-tr.js?h=015ff475f14b",
+  "./knowledge/dist/knowledge-uk.js": "./knowledge/dist/knowledge-uk.js?h=37042cec0395",
+  "./knowledge/dist/knowledge-ur.js": "./knowledge/dist/knowledge-ur.js?h=32bc65f0054e",
+  "./knowledge/dist/knowledge-ar.js": "./knowledge/dist/knowledge-ar.js?h=71eb62040e42",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
   "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",

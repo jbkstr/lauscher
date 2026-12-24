@@ -3676,7 +3676,7 @@ function updatePlayButtonUI(isPlaying) {
     }
   } else if (state.currentExercise?.type === "tab-chords") {
     btn.classList.remove("hidden", "btn-stop");
-    setDockActionButtonContent(btn, tr("▶ Akkord anhören", "▶ Hear Chord"));
+    setDockActionButtonContent(btn, tr("▶ Akkord anhören", "▶ Hear Chord"));
   } else if (hasAnswerSoundToggle(state.currentExercise?.type)) {
     btn.classList.remove("hidden");
     setDockActionButtonContent(btn, state.exam?.active

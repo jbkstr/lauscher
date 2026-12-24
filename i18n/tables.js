@@ -239,7 +239,7 @@ registerColocatedTables({
       pl: "Tabulatura • Akordy w tabulaturze",
       tr: "Tablatür • Tabda Akorlar",
       uk: "Табулатура • Акорди в табулатурі",
-      ur: "ٹیبلیچر • ٹیب میں کورڈز",
+      ur: "ٹیبلیچر • ٹیب میں کارڈز",
       ar: "تابلاتشر • التآلفات في التابلاتشر"
     },
     "tab-symbols": {

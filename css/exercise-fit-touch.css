@@ -6439,6 +6439,10 @@
   white-space: normal;
   text-wrap: balance;
 }
+/* Unterlängen wie in „مفتوح“ berühren sonst die Zeile darunter */
+:root:is([data-lang="ar"], [data-lang="ur"]) #viewExercise:has(.tab-chords-grid) #centralStageCard .stage-desc {
+  margin-top: 6px;
+}
 #viewExercise.fit-2 .tab-chords-panel svg {
   max-height: 106px;
 }
