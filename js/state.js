@@ -57,6 +57,7 @@ class AppState {
       singVoiceDifficulty: 1,
       jazzPhraseLevel: 1,
       tabReadLevel: 1,
+      tabEarLevel: 1,
       voiceListeningLevel: 1,
       cadenceDictationLevel: 1,
       rhythmMeterDifficulty: 1,
@@ -1268,7 +1269,7 @@ function shouldPlayCorrectAnswerAudio() {
 
 /** Übungen mit dem Schalter „Notenton“: Note oder Zahl lesen, danach klingt der Ton */
 function hasAnswerSoundToggle(mode) {
-  return isNotationStaffMode(mode) || isTabMode(mode);
+  return isNotationStaffMode(mode) || mode === "tab-read";
 }
 
 function syncAnswerSoundToggleUI() {

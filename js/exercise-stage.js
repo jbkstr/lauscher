@@ -920,7 +920,8 @@ function resetCentralStage() {
   const ex = state.currentExercise;
   const mode = ex?.type;
   if (isTabMode(mode)) {
-    renderTabReadStage(ex);
+    if (mode === "tab-ear") renderTabEarStage(ex);
+    else renderTabReadStage(ex);
     return;
   }
   if (isPhraseListeningMode(mode)) {

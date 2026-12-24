@@ -253,6 +253,10 @@ const SUITES = {
     title: "Tabs lesen – Griffstellen, Reihe, Auswertung, Fehler-Wiederholung und Einbindung",
     files: ["js/tab-read.js", "js/tablature.js", "js/catalogs.js", "js/notation.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
   },
+  "tab-ear": {
+    title: "Tab nach Gehör – Phrasen, falsche Antworten, Auswertung, Hörpaar und Einbindung",
+    files: ["js/tab-ear.js", "js/tab-phrases.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
   "tablature": {
     title: "Tabulatur (Tab-Bild, Vorlesetext, Tab im Griffbrett)",
     files: ["js/tablature.js", "css/tablature.css", "js/fretboard.js"]

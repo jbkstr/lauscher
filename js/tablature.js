@@ -28,12 +28,12 @@ const TAB_SIGNS_ABOVE = Object.freeze(["h", "p", "b", "~", "pm"]);
  * in allen Themes und im Hochkontrast. Farben und Zustände stehen in css/tablature.css.
  *
  * beats: [{ notes: [{ s: Saite, f: Bund oder "x" (abgedämpft) }], state?: "main" | "dim" | "ok" | "err",
- *   dur?: Dauer in Ticks (12 = Viertel), tech?: Spielzeichen, amount?: Ziehweite beim Bending,
+ *   rhythmError?: true (Hals umrahmt), dur?: Dauer in Ticks (12 = Viertel), tech?: Spielzeichen, amount?: Ziehweite beim Bending,
  *   space?: Abstand zum nächsten (1, mit Rhythmus nach Dauer) }]
  *   main = gefragt (größer), dim = noch nicht dran, ok = richtig, err = falsch (zusätzlich umrahmt)
  *   tech: h/p = Hammer-on/Pull-off und „/“, „\“ = Slide, jeweils zum nächsten Schlag; b = Bending, ~ = Vibrato, pm = Palm Mute
  * options: strings, width, gap (Linienabstand), digit (Schriftgröße), names (Saitennamen, Index wie s), nameWidth,
- *   rhythm (Hälse und Balken unter den Linien, Halbe und Ganze eingekreist),
+ *   rhythm (Hälse und Balken unter den Linien, Halbe und Ganze eingekreist), numbers (Schläge unten durchzählen),
  *   clef („TAB“), bar (Schlussstrich), lead/tail (Luft vor der ersten/nach der letzten Zahl),
  *   slots (Plätze je Zeile, damit mehrere Zeilen gleich weit laufen), firstBeat (Zählung über Zeilen hinweg),
  *   label (Vorlesetext; ohne ihn ist das Bild für Bildschirmleser ausgeblendet)
@@ -53,6 +53,7 @@ function buildTabSVG(beats, options = {}) {
   const firstBeat = options.firstBeat || 0;
   const label = options.label || "";
   const rhythm = options.rhythm === true;
+  const numbers = options.numbers === true;
   const ticks = beat => beat.dur || TAB_QUARTER;
   const isLong = beat => rhythm && ticks(beat) >= 24;
   const n = v => String(Math.round(v * 10) / 10);
@@ -64,7 +65,8 @@ function buildTabSVG(beats, options = {}) {
   const bottom = lineY(0);
   const stemTop = bottom + pad + 1;
   const stemEnd = stemTop + digit * 0.85;
-  const height = rhythm ? stemEnd + 2 : bottom + pad;
+  const numberSize = digit * 0.8;
+  const height = rhythm ? stemEnd + 2 : bottom + pad + (numbers ? numberSize + 3 : 0);
   const x0 = names ? nameWidth : 6;
   const x1 = width - 6;
   const clefWidth = clef ? Math.max(16, digit * 1.35) : 0;
@@ -127,6 +129,9 @@ function buildTabSVG(beats, options = {}) {
   }).join("");
   const signsHtml = beats.map((beat, i) => (beat.tech ? buildTabSign(beats, i, { xs, lineY, gap, digit, top: lineY(strings - 1), n }) : "")).join("");
   const rhythmHtml = rhythm ? buildTabRhythm(beats, xs, stemTop, stemEnd, n) : "";
+  const numbersHtml = numbers
+    ? beats.map((beat, i) => `<text class="tab-beat-number" x="${n(xs[i])}" y="${n(height - numberSize * 0.12)}" font-size="${n(numberSize)}">${firstBeat + i + 1}</text>`).join("")
+    : "";
 
   let lines = "";
   for (let s = 0; s < strings; s++) {
@@ -152,7 +157,7 @@ function buildTabSVG(beats, options = {}) {
   const access = label ? `role="img" aria-label="${escapeHtml(label)}"` : `aria-hidden="true"`;
 
   return `<svg class="tab-staff-svg" viewBox="0 0 ${n(width)} ${n(height)}" width="${n(width)}" height="${n(height)}" ${access}>` +
-    `<g class="tab-lines">${lines}</g>${barHtml}${namesHtml}${clefHtml}${rhythmHtml}${signsHtml}${beatsHtml}</svg>`;
+    `<g class="tab-lines">${lines}</g>${barHtml}${namesHtml}${clefHtml}${rhythmHtml}${numbersHtml}${signsHtml}${beatsHtml}</svg>`;
 }
 
 /** Hälse unter den Linien: Viertel und Halbe mit Hals, zwei Achtel auf einer Zählzeit mit Balken, sonst mit Fähnchen, Ganze ohne */
@@ -174,6 +179,11 @@ function buildTabRhythm(beats, xs, top, end, n) {
     }
     at += dur;
   });
+  // Fehler im Rhythmus: ein Rahmen um alle abweichenden Hälse
+  const wrong = beats.flatMap((beat, i) => (beat.rhythmError ? [xs[i]] : []));
+  if (wrong.length) {
+    html += `<rect class="tab-ring" x="${n(wrong[0] - 6)}" y="${n(top - 1)}" width="${n(wrong[wrong.length - 1] - wrong[0] + 12)}" height="${n(end - top + 5)}" rx="4"/>`;
+  }
   return `<g class="tab-rhythm">${html}</g>`;
 }
 
@@ -263,14 +273,17 @@ function describeTab(beats, names, { rhythm = false } = {}) {
 /**
  * Spielt Tab-Schläge direkt beim Tipp ab. onBeat(i) folgt dem hörbaren Ton, onBeat(-1) und onEnd kommen am Schluss oder
  * bei Abbruch (audioEngine.stopPlayback). letRing: Töne klingen weiter, bis ihre Saite neu angeschlagen wird.
+ * countIn: so viele leise Viertel vorab. Rückgabe: Dauer in ms samt Ausklang
  */
-function playTab(beats, { instrument = "guitar", bpm = 90, letRing = false, onBeat = null, onEnd = null } = {}) {
+function playTab(beats, { instrument = "guitar", bpm = 90, letRing = false, countIn = 0, onBeat = null, onEnd = null } = {}) {
   const { strings, sound, gain } = TAB_INSTRUMENTS[instrument];
   prepareAudioNonBlocking();
   audioEngine.stopPlayback();
   const playbackId = audioEngine.playbackId;
-  const startAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
   const tickSec = 60 / bpm / TAB_QUARTER;
+  const countInSec = countIn * TAB_QUARTER * tickSec;
+  const countAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+  const startAt = countAt + countInSec;
   const starts = [];
   let endSec = 0;
   beats.forEach(beat => {
@@ -279,6 +292,13 @@ function playTab(beats, { instrument = "guitar", bpm = 90, letRing = false, onBe
   });
   const tailSec = 0.5;
 
+  for (let i = 0; i < countIn; i++) {
+    const clickSec = i * TAB_QUARTER * tickSec;
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== playbackId) return;
+      audioEngine.triggerPercussion("tick", countAt + clickSec, i ? 0.4 : 0.55, null, "playback");
+    }, Math.max(0, clickSec * 1000 - 85));
+  }
   beats.forEach((beat, i) => {
     const notes = beat.notes.filter(({ f }) => f !== "x");
     if (!notes.length) return;
@@ -289,7 +309,7 @@ function playTab(beats, { instrument = "guitar", bpm = 90, letRing = false, onBe
     audioEngine.registerTimer(() => {
       if (audioEngine.playbackId !== playbackId) return;
       audioEngine.playInstrumentSample(sound, notes.map(({ s, f }) => midiToNote(strings[s] + f)), stopSec - starts[i], 0, gain, { atTime: startAt + starts[i] });
-    }, Math.max(0, starts[i] * 1000 - 85));
+    }, Math.max(0, (countInSec + starts[i]) * 1000 - 85));
   });
 
   let current = -1;
@@ -306,4 +326,5 @@ function playTab(beats, { instrument = "guitar", bpm = 90, letRing = false, onBe
     else requestAnimationFrame(follow);
   };
   follow();
+  return (countInSec + endSec + tailSec) * 1000;
 }

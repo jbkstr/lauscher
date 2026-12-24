@@ -15,8 +15,34 @@ function getNotationIntervalMenuItem() {
   };
 }
 
-/** Unterseite „Tabulatur“: Stufen von „Tabs lesen“, darunter Anleitung und Wissensmodul */
+const TABLATURE_PAGE_MODES = Object.freeze(["tab-read", "tab-ear"]);
+let tablaturePageMode = "tab-read";
+let tablaturePageLastMode = "";
+
+/** Offener Teil der Tabulatur-Seite: die zuletzt gestartete Tab-Übung, bis man selbst umschaltet */
+function getTablaturePageMode() {
+  const mode = state.settings.mode;
+  if (mode !== tablaturePageLastMode && isTabMode(mode)) tablaturePageMode = mode;
+  tablaturePageLastMode = mode;
+  return tablaturePageMode;
+}
+
+function bindTablaturePageSwitch(container, render) {
+  container.querySelectorAll("[data-tablature-page]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.tablaturePage === tablaturePageMode) return;
+      tablaturePageMode = btn.dataset.tablaturePage;
+      render();
+      container.querySelector(`[data-tablature-page="${tablaturePageMode}"]`)?.focus({ preventScroll: true });
+    });
+  });
+}
+
+/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören“ mit den Stufen, darunter Anleitung und Wissensmodul */
 function renderTablaturePageHtml() {
+  const pageMode = getTablaturePageMode();
+  const isEar = pageMode === "tab-ear";
+  const pageLabels = { "tab-read": tr("Lesen", "Reading"), "tab-ear": tr("Hören", "Listening") };
   const footerRow = (idAttr, tone, iconPaths, title, sub = "") => `
     <button ${idAttr} class="category-footer-row category-help-btn" type="button">
       <span class="category-footer-tile ${tone}" aria-hidden="true">
@@ -29,15 +55,27 @@ function renderTablaturePageHtml() {
       ${CATEGORY_CHEVRON_SVG}
     </button>`;
   return `
+    <div class="notation-key-toolbar category-tonality-toolbar">
+      <div class="notation-key-quick-group">
+        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Tabs lesen oder hören", "Read or hear tabs"))}">
+          ${TABLATURE_PAGE_MODES.map(mode => `
+            <button type="button" class="k-filter-pill${mode === pageMode ? " active" : ""}"
+              data-tablature-page="${mode}" aria-pressed="${mode === pageMode}">${escapeHtml(pageLabels[mode])}</button>
+          `).join("")}
+        </div>
+      </div>
+    </div>
     <div class="subpage-section">
-      <h3 class="subpage-section-title">${escapeHtml(tr("Tabs lesen", "Reading tabs"))}</h3>
-      <p class="subpage-section-desc">${escapeHtml(tr("Finde zu jeder Zahl die Saite und später den Ton.", "Find the string for each number, and later the note."))}</p>
+      <h3 class="subpage-section-title">${escapeHtml(isEar ? tr("Tab nach Gehör", "Tab by ear") : tr("Tabs lesen", "Reading tabs"))}</h3>
+      <p class="subpage-section-desc">${escapeHtml(isEar
+        ? tr("Höre eine kurze Phrase und finde den Tab, der genau passt.", "Listen to a short phrase and find the tab that matches exactly.")
+        : tr("Finde zu jeder Zahl die Saite und später den Ton.", "Find the string for each number, and later the note."))}</p>
       <div class="subpage-nodes-grid">
-        ${getExerciseModeSpec("tab-read").levels.map(lvl => `
-          <button class="subpage-node-btn" data-launch-notation="tab-read" data-notation-lvl="${lvl}">
+        ${getExerciseModeSpec(pageMode).levels.map(lvl => `
+          <button class="subpage-node-btn" data-launch-notation="${pageMode}" data-notation-lvl="${lvl}">
             <div class="node-circle"></div>
-            <span class="node-title">${escapeHtml(tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: tabReadLevelLabel(lvl) }))}</span>
-            <span class="node-sub">${escapeHtml(tabReadLevelDesc(lvl))}</span>
+            <span class="node-title">${escapeHtml(tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: isEar ? tabEarLevelLabel(lvl) : tabReadLevelLabel(lvl) }))}</span>
+            <span class="node-sub">${escapeHtml(isEar ? tabEarLevelDesc(lvl) : tabReadLevelDesc(lvl))}</span>
           </button>
         `).join("")}
       </div>
@@ -344,8 +382,8 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     {
       id: "tab-read",
       title: tr("Tabulatur", "Tablature"),
-      desc: tr("Lies Zahlen auf sechs Linien und finde Saite und Ton.", "Read numbers on six lines and find the string and the note."),
-      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("tab-read").levels.length })
+      desc: tr("Lies Zahlen auf sechs Linien oder finde nach Gehör den passenden Tab.", "Read numbers on six lines, or find the matching tab by ear."),
+      meta: tf("{n} Stufen", "{n} Levels", { n: TABLATURE_PAGE_MODES.reduce((sum, mode) => sum + getExerciseModeSpec(mode).levels.length, 0) })
     }
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));
 
@@ -530,6 +568,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
 
     if (selectedNotType.id === "tab-read") {
       container.innerHTML = renderTablaturePageHtml();
+      bindTablaturePageSwitch(container, renderNotationCategoryBody);
       document.getElementById("openTablatureHelpBtn")?.addEventListener("click", () => openCategoryHelpPage(categoryKey));
       document.getElementById("openTablatureKnowledgeRefBtn")?.addEventListener("click", () => openKnowledgeRef("tablature", { returnView: "category" }));
     } else if (selectedNotType.id === "notation-keys") {

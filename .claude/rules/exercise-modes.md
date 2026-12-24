@@ -24,6 +24,8 @@ paths:
   - "js/intonation.js"
   - "js/notation-melody-entry.js"
   - "js/tab-read.js"
+  - "js/tab-ear.js"
+  - "js/tab-phrases.js"
 ---
 
 # Übungsmodi, Generatoren & Übe-Funktionen
@@ -100,5 +102,6 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
   - **Tutorial:** Stufe 2 übt die Taktfrage gemeinsam, die reinen Tippstufen 1 und 3 zeigen die Felder (`auralTapLens`) und starten danach direkt die Übung (`lens.startsExercise`).
 - **Rhythmus nachklopfen** (js/playback.js, `rhythm-tap`, `#rhythmTapPadBtn`): gleiche Trennung wie bei „Puls und Echo“, auch in Prüfungen. `isRhythmTapStartLocked()` sperrt die Leertaste nach der Runde. Alle Schläge müssen sitzen, ein weiterer auf die nächste Eins zählt nicht als zu viel (`barMs` in `evaluateRhythmTaps`). Neue Tippfelder nie als Start- oder Weiter-Knopf nutzen.
 - **Tabs lesen** (js/tab-read.js, `tab-read`, Zeile „Tabulatur“ unter „Notation“): Jede Zahl ist eine eigene Aufgabe, `ex.tabQueue` wandert von Aufgabe zu Aufgabe. Stufe 1 fragt die Saite (Tasten), ab Stufe 2 den Ton (`ex.isTabKeyboard`, Klaviatur). Wiederholt wird je Saite (`tab-read:string`) bzw. je Griffstelle (`tab-read`). Tab-Übungen zählen nicht zu `isNotationMode()`, dafür gibt es `isTabMode()`; ohne Vorspielen starten beide (`startsExerciseSilently()`). Zusatzangebot: bewusst ohne Startseiten-Vorschlag, Tagesrunde, Prüfung und Entdecker-Modus.
+- **Tab nach Gehör** (js/tab-ear.js, `tab-ear`, auf der Tabulatur-Seite unter „Hören“): 36 eigene Phrasen in js/tab-phrases.js, keine bekannten Riffs, Klang vom Nutzer am 24.12.2026 nach Hörprobe freigegeben, Noten nur nach neuer Hörprobe ändern. Stufe 4 nutzt die Phrasen aus Stufe 2. Neue oder geänderte Phrasen müssen `validateTabPhrase` bestehen. Falsche Tabs entstehen nur nach den Regeln dort (`listTabOptionSets`) und tragen teils zwei Abweichungen, sonst fände man den richtigen durch Vergleichen der drei Bilder. Nach einem Fehler ersetzt das Hörpaar („Deine Wahl“/„Gesucht“, in Stufe 4 „Wie im Tab“/„Gespielt“) „Startton“ und „Phrase“ in derselben Zeile. Gleiche Grenzen wie „Tabs lesen“: kein Startseiten-Vorschlag, keine Tagesrunde, Prüfung oder Entdecker-Modus.
 - **MIDI-Spielübungen:** siehe [native-apps.md](native-apps.md).
 - **Tutorials** (js/tutorial.js + deklarative Rezepte in js/tutorial-recipes.js): interaktive Vormach-Tutorials pro Übungsmechanik (`#exerciseTutorialBackdrop`, `openExerciseTutorialIntro`). Ein offenes Tutorial (`inset: -4px`) erhöht `scrollHeight` um 4 px – vor Layout-Messungen schließen. Gesehene Gruppen stehen in `profile.seenTutorials` (Grenze `SEEN_TUTORIALS_MAX`, muss über der Zahl der Gruppen liegen).

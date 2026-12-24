@@ -1516,6 +1516,7 @@ function renderUI() {
   const showNotationRef = isNotationRhythmEntry || isNotationMelodyDictation;
   if (tonicRefRow) {
     tonicRefRow.classList.toggle("hidden", isNotation && !showNotationRef);
+    tonicRefRow.classList.remove("is-hear-pair");
   }
   if (tonicRefBtn) {
     tonicRefBtn.classList.toggle("hidden", isNotation && !showNotationRef);
@@ -2337,7 +2338,8 @@ const EXERCISE_BTN_GRID_MODE_CLASSES = Object.freeze([
   "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-cadence-endings", "grid-notation-symbols",
   "grid-theory", "grid-chord-combo", "has-interval-help", "is-svg-choices", "is-flow-choices",
   "voice-listening-grid", "cadence-dict-grid", "melody-dict-grid", "tv-dict-grid", "dictation-grid",
-  "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid", "tab-string-grid"
+  "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid", "tab-string-grid",
+  "tab-ear-grid", "tab-ear-note-grid"
 ]);
 
 // focusable: Der Antwortbereich selbst kann den Fokus halten (nur Modi, deren Tasten an ihm hängen)
