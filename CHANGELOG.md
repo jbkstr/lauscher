@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Fixed**
+- In the settings, the percentage of the master volume no longer touches the edge of its frame.
+
 ## 0.61.0-beta (Build 80) – 2026-12-24
 
 **Added**

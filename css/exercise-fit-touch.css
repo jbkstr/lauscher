@@ -3186,8 +3186,10 @@
   gap: 0.7rem;
 }
 
+/* „An“ schließt links mit der Pille ab, die Prozentzahl braucht rechts Abstand zur Rundung */
 #settingsBackdrop .settings-master-row {
   padding: 0;
+  padding-inline-end: 0.8rem;
   gap: 0.7rem;
 }
 
