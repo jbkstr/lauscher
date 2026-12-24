@@ -73,7 +73,8 @@ from stylesheets import stylesheet_paths
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal",
-                  "konzertsaal", "mitternacht", "analogstudio", "klangkosmos"]
+                  "konzertsaal", "mitternacht", "analogstudio", "klangkosmos",
+                  "cvd-protan", "cvd-deutan", "cvd-tritan", "cvd-achromat"]
 DEFAULT_DARK_ONLY = ["metal", "mitternacht", "klangkosmos"]
 
 AA_NORMAL = 4.5
@@ -614,16 +615,19 @@ def contrast(fg, bg):
 # ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 THEME_ATTR_RE = re.compile(r"\[data-theme=\"([\w-]+)\"\]")
+THEME_PREFIX_RE = re.compile(r"\[data-theme\^=\"([\w-]+)\"\]")   # Themen-Familie, z. B. [data-theme^="cvd-"]
 APP_ATTR_RE = re.compile(r"\[data-appearance=\"([\w-]+)\"\]")
 NOT_THEME_RE = re.compile(r":not\(\s*\[data-theme=\"([\w-]+)\"\]\s*\)")
 NOT_APP_RE = re.compile(r":not\(\s*\[data-appearance=\"([\w-]+)\"\]\s*\)")
 
 
 class SelInfo:
-    __slots__ = ("raw", "key", "themes", "not_themes", "appearance", "spec")
+    __slots__ = ("raw", "key", "themes", "prefix", "not_themes", "appearance", "spec")
 
     def applies(self, theme, appearance):
         if self.themes is not None and theme not in self.themes:
+            return False
+        if self.prefix and not theme.startswith(self.prefix):
             return False
         if theme in self.not_themes:
             return False
@@ -720,6 +724,8 @@ def sel_info(raw):
     info.themes = themes if themes else None
     if len(themes) > 1:
         info.themes = set()  # widersprüchlich → gilt nie
+    prefixes = THEME_PREFIX_RE.findall(s_wo_not)
+    info.prefix = prefixes[0] if prefixes else None
     info.not_themes = nots_theme
     app = None
     if apps:
@@ -731,7 +737,7 @@ def sel_info(raw):
             app = "dark"
     info.appearance = app
     info.spec = specificity(raw)
-    key = THEME_ATTR_RE.sub("", APP_ATTR_RE.sub("", s_wo_not))
+    key = THEME_ATTR_RE.sub("", THEME_PREFIX_RE.sub("", APP_ATTR_RE.sub("", s_wo_not)))
     key = re.sub(r"\s+", " ", key).strip()
     key = re.sub(r"^(?::root|html)\s+(?=\S)", "", key)   # :root .x ≡ .x
     key = re.sub(r"^(?::root|html)(?=[>+~])", "", key).strip()

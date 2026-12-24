@@ -254,6 +254,26 @@ module.exports = (t) => {
     assert.equal(sb.finishRhythmTapRound().passed, true);
   });
 
+  t.test("Nachklopfen: Ein Schlag auf die nächste Eins und gleichmäßig verspäteter Ton kosten nichts", () => {
+    const beat = 667;
+    const evaluate = (beats, taps, tolerance = 115) =>
+      sb.evaluateRhythmTaps(beats.map((b, i) => ({ relMs: Math.round(b * beat), beatIdx: i })), taps, tolerance, { barMs: 4 * beat });
+    const all = [0, 1, 2, 3].map(b => b * beat);
+    assert.equal(evaluate([0, 1, 2, 3], [...all, 4 * beat - 40]).passed, true);
+    assert.equal(evaluate([0, 1, 2, 3], [...all, 3.5 * beat]).passed, false);
+    // In einer Pause am Taktende bleibt der Schlag falsch
+    assert.equal(evaluate([0, 1, 2], all).extraCount, 1);
+    const late = evaluate([0, 1, 2, 3], all.map(t => t + 200));
+    assert.equal(late.passed, true);
+    assert.equal(late.closeCount, 4);
+    assert.equal(late.avgDiffMs, 200);
+    assert.equal(evaluate([0, 1, 2, 3], all.map(t => t + beat / 2)).passed, false);
+    assert.equal(evaluate([0, 1, 2, 3], all.slice(1)).missedCount, 1);
+    // Triolen: Der Ausgleich darf nie bis zur nächsten Note reichen
+    const triplet = [0, 1, 4 / 3, 5 / 3, 2, 3];
+    assert.equal(evaluate(triplet, triplet.map(b => (b + 1 / 3) * beat), 70).passed, false);
+  });
+
   t.test("Nachklopfen: Nach der Runde startet die Leertaste nicht aus Versehen neu, Abbruch setzt das Feld zurück", async (ctx) => {
     const { state } = setup(ctx);
     setModeLevel(state, "rhythm-tap", 1);

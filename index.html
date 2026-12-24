@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="css/input-landscape-tools.css">
   <link rel="stylesheet" href="css/account-categories-hubs.css">
   <link rel="stylesheet" href="css/tablature.css">
+  <link rel="stylesheet" href="css/color-vision.css">
   <link rel="stylesheet" href="css/exercise-fit-touch.css">
   <link rel="stylesheet" href="css/forced-colors.css">
   <script>
@@ -63,7 +64,7 @@
         else if (lang === "ar") document.title = "Lauscher • استمع بتركيز أكبر.";
         // Ohne gespeicherte Wahl: wie das Gerät (gleicher Standard wie loadVisualPrefs in js/catalogs.js).
         var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : "system";
-        var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos");
+        var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos" || prefs.theme === "cvd-protan" || prefs.theme === "cvd-deutan" || prefs.theme === "cvd-tritan" || prefs.theme === "cvd-achromat");
         var isCustomTheme = (prefs.theme === "custom_1" || prefs.theme === "custom_2" || prefs.theme === "custom_3");
         var theme = (isBuiltInTheme || isCustomTheme) ? prefs.theme : "waldlichtung";
         if (prefs && prefs.explorerMode === true && theme === "metal") {
@@ -122,7 +123,11 @@
             konzertsaal: { light: "#F5F1EA", dark: "#11100F" },
             mitternacht: { light: "#0A0F1F", dark: "#0A0F1F" },
             analogstudio: { light: "#E3E1DB", dark: "#111214" },
-            klangkosmos: { light: "#0A0817", dark: "#0A0817" }
+            klangkosmos: { light: "#0A0817", dark: "#0A0817" },
+            "cvd-protan": { light: "#F3F6FB", dark: "#171C26" },
+            "cvd-deutan": { light: "#FBF7F0", dark: "#1D1B1A" },
+            "cvd-tritan": { light: "#F6F6F5", dark: "#191B1C" },
+            "cvd-achromat": { light: "#DEDDDA", dark: "#141414" }
           };
           meta.setAttribute("content", appliedCustomBg || (metaColors[theme] && metaColors[theme][effective]) || "#FAF7F2");
         }
@@ -3568,6 +3573,19 @@
                   </button>
                 </div>
 
+                <!-- Themes für Farbsehschwächen: eigene Unter-Ansicht, Palette in css/color-vision.css -->
+                <button id="settingsColorVisionRow" class="settings-row settings-row-btn settings-color-vision-row" type="button" data-settings-sub-open="color-vision">
+                  <span class="settings-tile t-sage" aria-hidden="true">
+                    <svg data-icon="color-vision"></svg>
+                  </span>
+                  <span class="settings-row-txt">
+                    <b data-i18n="settings.colorVisionTitle">Themes für Farbsehschwächen</b>
+                    <span id="settingsColorVisionSub" data-i18n="settings.colorVisionShortSub">Für Rot, Grün, Blau oder ganz ohne Farben</span>
+                    <span id="settingsColorVisionActive" class="settings-color-vision-active hidden"></span>
+                  </span>
+                  <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+
                 <div id="settingsCustomThemeWrap" class="hidden">
                   <div class="settings-sub-cap">
                     <span data-i18n="settings.customThemesCap">Eigene Themes</span>
@@ -3827,6 +3845,86 @@
               <option value="ur">اردو</option>
               <option value="ar">العربية</option>
             </select>
+          </div>
+
+          <!-- Sub 7: Themes für Farbsehschwächen -->
+          <div class="settings-sub-panel hidden" data-settings-sub="color-vision">
+            <p class="settings-sub-intro" data-i18n="settings.colorVisionIntro">Jedes Theme trennt Richtig und Falsch über Farbe und Helligkeit. Fehler bekommen zusätzlich einen gestrichelten Rand.</p>
+            <div class="settings-card settings-color-vision-sample">
+              <b data-i18n="settings.colorVisionSampleTitle">So sieht es gerade aus</b>
+              <div class="settings-color-vision-tiles">
+                <span class="settings-color-vision-tile is-right"><span data-i18n="settings.colorVisionSampleRight">Richtig</span> <span aria-hidden="true">✓</span></span>
+                <span class="settings-color-vision-tile is-false"><span data-i18n="settings.colorVisionSampleWrong">Falsch</span> <span aria-hidden="true">✗</span></span>
+              </div>
+              <p data-i18n="settings.colorVisionSampleHint">Unsicher, welches passt? Tippe alle an und nimm das Theme, bei dem du die beiden Felder am leichtesten unterscheidest.</p>
+            </div>
+            <div class="settings-theme-grid is-single" id="colorVisionThemeList">
+              <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="cvd-protan">
+                <div class="settings-theme-top">
+                  <div class="theme-swatches">
+                    <span class="swatch-dot" data-swatch="0" style="background:#F3F6FB;"></span>
+                    <span class="swatch-dot" data-swatch="1" style="background:#A9CDF7;"></span>
+                    <span class="swatch-dot" data-swatch="2" style="background:#FFE08A;"></span>
+                    <span class="swatch-dot" data-swatch="3" style="background:#CBD0D9;"></span>
+                  </div>
+                  <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                </div>
+                <div class="theme-info">
+                  <span class="theme-name" data-i18n="settings.themeProtan">Rotsehschwäche</span>
+                  <span class="settings-theme-desc" data-i18n="settings.themeProtanDesc">Rot wirkt dunkel und fast wie Grün (Protanomalie, Protanopie)</span>
+                  <span class="theme-status"></span>
+                </div>
+              </button>
+              <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="cvd-deutan">
+                <div class="settings-theme-top">
+                  <div class="theme-swatches">
+                    <span class="swatch-dot" data-swatch="0" style="background:#FBF7F0;"></span>
+                    <span class="swatch-dot" data-swatch="1" style="background:#A6D3F2;"></span>
+                    <span class="swatch-dot" data-swatch="2" style="background:#FFC994;"></span>
+                    <span class="swatch-dot" data-swatch="3" style="background:#DCC9DA;"></span>
+                  </div>
+                  <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                </div>
+                <div class="theme-info">
+                  <span class="theme-name" data-i18n="settings.themeDeutan">Grünsehschwäche</span>
+                  <span class="settings-theme-desc" data-i18n="settings.themeDeutanDesc">Grün und Rot verschwimmen, die häufigste Form (Deuteranomalie, Deuteranopie)</span>
+                  <span class="theme-status"></span>
+                </div>
+              </button>
+              <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="cvd-tritan">
+                <div class="settings-theme-top">
+                  <div class="theme-swatches">
+                    <span class="swatch-dot" data-swatch="0" style="background:#F6F6F5;"></span>
+                    <span class="swatch-dot" data-swatch="1" style="background:#A5E3DA;"></span>
+                    <span class="swatch-dot" data-swatch="2" style="background:#FFC2C2;"></span>
+                    <span class="swatch-dot" data-swatch="3" style="background:#D3D3CF;"></span>
+                  </div>
+                  <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                </div>
+                <div class="theme-info">
+                  <span class="theme-name" data-i18n="settings.themeTritan">Blausehschwäche</span>
+                  <span class="settings-theme-desc" data-i18n="settings.themeTritanDesc">Blau wirkt wie Grün, Gelb wie Rosa, oft erst im Alter (Tritanomalie, Tritanopie)</span>
+                  <span class="theme-status"></span>
+                </div>
+              </button>
+              <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="cvd-achromat">
+                <div class="settings-theme-top">
+                  <div class="theme-swatches">
+                    <span class="swatch-dot" data-swatch="0" style="background:#DEDDDA;"></span>
+                    <span class="swatch-dot" data-swatch="1" style="background:#A09F9C;"></span>
+                    <span class="swatch-dot" data-swatch="2" style="background:#F9F8F6;"></span>
+                    <span class="swatch-dot" data-swatch="3" style="background:#C4C3C0;"></span>
+                  </div>
+                  <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                </div>
+                <div class="theme-info">
+                  <span class="theme-name" data-i18n="settings.themeAchromat">Ohne Farben</span>
+                  <span class="settings-theme-desc" data-i18n="settings.themeAchromatDesc">Nur Graustufen und wenig Blendung (Achromatopsie)</span>
+                  <span class="theme-status"></span>
+                </div>
+              </button>
+            </div>
+            <p class="settings-sub-intro" data-i18n="settings.colorVisionBackHint">Hell und Dunkel gelten wie gewohnt. Ein anderes Farbschema wählst du in der Übersicht.</p>
           </div>
 
         </div><!-- /#settingsSubPane -->

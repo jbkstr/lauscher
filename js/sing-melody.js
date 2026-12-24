@@ -523,8 +523,8 @@ const SING_MELODY_TUTORIAL_RECIPE = {
     ),
     actTitle: () => tr("Jetzt du – sing alle 3 Töne!", "Your turn — sing all 3 notes!"),
     actText: () => tr(
-      "Tippe aufs Mikrofon-Pad, sing die 3 Töne nacheinander in die grünen Bänder und tippe am Ende nochmal aufs Pad – oder geh ohne Mikro weiter.",
-      "Tap the mic pad, sing all 3 notes into the green bands, and tap the pad when done — or continue without a mic."
+      "Tippe aufs Mikrofon-Pad, sing die 3 Töne nacheinander in die Zielbänder und tippe am Ende nochmal aufs Pad – oder geh ohne Mikro weiter.",
+      "Tap the mic pad, sing all 3 notes into the target bands, and tap the pad when done — or continue without a mic."
     ),
     doneTitle: () => tr("Proberunde geschafft ✓", "Practice run complete ✓"),
     doneText: () => tr(

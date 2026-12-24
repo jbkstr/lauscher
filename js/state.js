@@ -893,6 +893,19 @@ function getActivePaletteMeta() {
   return entry[effective] || entry.light;
 }
 
+/** Zeile „Themes für Farbsehschwächen“ in den App-Einstellungen: nennt das aktive Theme, sonst die Kurzbeschreibung. */
+function syncColorVisionSettingsRow(theme) {
+  if (typeof document === "undefined") return;
+  const active = COLOR_VISION_THEMES.find(item => item.id === theme);
+  const activeEl = document.getElementById("settingsColorVisionActive");
+  if (activeEl) {
+    activeEl.textContent = active ? tf("Aktiv: {name}", "Active: {name}", { name: getStaticI18nText(active.nameKey) || "" }) : "";
+    activeEl.classList?.toggle("hidden", !active);
+  }
+  document.getElementById("settingsColorVisionSub")?.classList?.toggle("hidden", Boolean(active));
+  document.getElementById("settingsColorVisionRow")?.classList?.toggle("is-theme-active", Boolean(active));
+}
+
 function applyThemeAndAppearance() {
   const appearance = VALID_APPEARANCES.includes(state.settings.appearance) ? state.settings.appearance : "system";
   let theme = ALL_VALID_THEMES.includes(state.settings.theme) ? state.settings.theme : "waldlichtung";
@@ -998,6 +1011,7 @@ function applyThemeAndAppearance() {
     });
   }
 
+  syncColorVisionSettingsRow(theme);
   if (typeof renderCustomThemeSlots === "function") {
     renderCustomThemeSlots();
   }

@@ -5,6 +5,7 @@
 //  • color-mix() hat davor eine einfache Rückfallfarbe für dieselbe Eigenschaft
 //  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen sowie --*-strong auf --sage/--peach/--lilac
 //    in allen Themes (hell & dunkel); --status-ok/-warn/-err als Fläche/Symbol ≥ 3:1 auf Seitengrund & Karte
+//  • Themes für Farbsehschwächen (css/color-vision.css): Richtig und Falsch bleiben unter der jeweiligen Simulation getrennt
 //  • outline: none in :focus-Regeln nur mit sichtbarem Ersatz (Rahmen, Schatten, Fläche, SVG-Strich)
 //  • Hochkontrast (css/forced-colors.css): Farbvariablen vollständig, Zustände abgedeckt, nur Systemfarben
 //  • keine Überschriften oder verschachtelten Bedienelemente in <button> (index.html)
@@ -13,6 +14,7 @@
 "use strict";
 
 const cssLib = require("./lib/css.js");
+const { simulateColorVision, deltaE2000 } = require("./lib/color-vision.js");
 
 // ── Allowlists ────────────────────────────────────────────────────────────────────────────────────────────────
 // color-mix() ohne vorherige Rückfallfarbe. Schlüssel: Selektor (erste Zeile) + Eigenschaft. Ohne color-mix-Unterstützung
@@ -311,6 +313,61 @@ module.exports = (t) => {
     assert.deepStrictEqual(unresolved, [], "Tokens nicht auflösbar:\n  " + unresolved.join("\n  "));
     assert.ok(checked >= 300, `zu wenige Kontrastpaare geprüft (${checked})`);
     assert.deepStrictEqual(failures, [], "Kontrast unter 4,5:1:\n  " + failures.join("\n  "));
+  });
+
+  t.test("Themes für Farbsehschwächen: Richtig und Falsch bleiben mit der jeweiligen Farbsehschwäche unterscheidbar (hell & dunkel)", { tier: "fast", isolate: false }, () => {
+    const tokenSets = buildRootTokenResolver(tree());
+    // Paare, die allein eine Antwort als richtig oder falsch zeigen: Kachel, Rahmen/Schrift, Symbol, Klaviertaste
+    const PAIRS = [["--sage", "--peach"], ["--sage-strong", "--peach-strong"], ["--status-ok", "--status-err"], ["--sage", "--key-wrong-bg"]];
+    // Mindestabstand (CIEDE2000). Ohne Farben trägt allein die Helligkeit, die auch die Schrift auf der Fläche begrenzt.
+    const MIN = { protan: 30, deutan: 30, tritan: 30, achromat: 15 };
+    const smallest = (theme, appearance, kind) => {
+      const tokens = tokenSets(theme, appearance);
+      return PAIRS.map(([a, b]) => {
+        const [ca, cb] = [a, b].map(name => tokens.resolve(`var(${name})`));
+        assert.ok(ca && cb, `${theme}/${appearance}: ${a} oder ${b} nicht auflösbar`);
+        return { pair: `${a} ↔ ${b}`, distance: deltaE2000(simulateColorVision(ca, kind), simulateColorVision(cb, kind)) };
+      }).sort((x, y) => x.distance - y.distance)[0];
+    };
+
+    // Gegenprobe: Reines Rot und Grün rücken zusammen, Grau bleibt Grau, das Standard-Theme fällt durch
+    const [red, green, gray] = ["#C00000", "#7A7A00", "#808080"].map(cssLib.parseColor);
+    assert.ok(deltaE2000(simulateColorVision(red, "deutan"), simulateColorVision(green, "deutan")) < deltaE2000(red, green) / 2, "Simulation wirkungslos");
+    for (const kind of Object.keys(MIN)) assert.ok(deltaE2000(simulateColorVision(gray, kind), gray) < 1, `Grau verfärbt sich (${kind})`);
+    assert.ok(smallest("waldlichtung", "light", "protan").distance < 10, "Der Wächter erkennt Grün neben Pfirsich nicht mehr als verwechselbar");
+
+    const ids = [...getLex("COLOR_VISION_THEMES")].map(item => item.id);
+    assert.deepStrictEqual(ids, Object.keys(MIN).map(kind => `cvd-${kind}`));
+    const failures = [];
+    for (const id of ids) {
+      const kind = id.replace("cvd-", "");
+      for (const appearance of ["light", "dark"]) {
+        const { pair, distance } = smallest(id, appearance, kind);
+        if (distance < MIN[kind]) failures.push(`${id}/${appearance}: ${pair} = ${distance.toFixed(1)} (Ziel ${MIN[kind]})`);
+      }
+    }
+    assert.deepStrictEqual(failures, [], "Unter der Simulation zu ähnlich:\n  " + failures.join("\n  "));
+
+    // Heller und dunkler Block setzen dieselben Variablen, sonst bleibt im Dunkelmodus ein heller Wert stehen
+    const sheet = sheets.find(s => s.file === "css/color-vision.css").tree.children.filter(n => n.type === "rule");
+    for (const id of ids) {
+      const [light, dark] = [`:root[data-theme="${id}"]`, `:root[data-theme="${id}"][data-appearance="dark"]`]
+        .map(sel => sheet.filter(n => n.selectors.join() === sel).flatMap(n => n.decls.map(d => d.prop)).sort());
+      assert.ok(light.length > 40, `${id}: Farbblock nicht gefunden`);
+      assert.deepStrictEqual(dark, light, `${id}: heller und dunkler Block setzen verschiedene Variablen`);
+    }
+
+    // Vorschau-Tupfer und Statusleisten-Farbe (JS, Kopfskript) passen zu den Variablen im CSS
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const palette = getLex("THEME_PALETTE_META");
+    for (const id of ids) {
+      for (const appearance of ["light", "dark"]) {
+        const { tokens } = tokenSets(id, appearance);
+        const meta = palette[id][appearance];
+        assert.deepStrictEqual([meta.bg, ...meta.swatches], ["--bg-base", "--bg-base", "--sage", "--peach", "--lilac"].map(name => tokens.get(name).value), `THEME_PALETTE_META ${id}/${appearance}`);
+      }
+      assert.ok(html.includes(`"${id}": { light: "${palette[id].light.bg}", dark: "${palette[id].dark.bg}" }`), `metaColors im Kopfskript: ${id}`);
+    }
   });
 
   t.test("var(--x) ohne Rückfall verweist nur auf definierte Custom Properties (CSS oder per JS gesetzt)", { tier: "fast", isolate: false }, () => {

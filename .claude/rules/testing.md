@@ -52,6 +52,7 @@ Wann welche Prüfung läuft, regelt [scripts/finish.py](../../scripts/finish.py)
   - `svg.js`: `checkMarkup`, wohlgeformtes SVG ohne NaN.
   - `css.js`: CSS-Parser und Kontrast.
   - `audio-spy.js`.
+  - `color-vision.js`: Farbsehschwächen simulieren (Brettel 1997) und Farbabstände messen (CIEDE2000).
 
 ## Tiers & Laufzeiten (Stand Dez. 2026)
 

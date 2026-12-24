@@ -1297,6 +1297,33 @@ button.practice-cal-day {
   padding-bottom: 0.08rem;
 }
 
+/* Unter 360 px passen vier Tasten nicht nebeneinander: − und + unter die Zahl, „18 : 30“ bleibt eine Zeile */
+@media (max-width: 359px) {
+  .reminder-time-picker {
+    align-items: flex-start;
+  }
+
+  .reminder-time-unit {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+  }
+
+  .reminder-time-val {
+    grid-area: 1 / 1 / 2 / -1;
+    line-height: 1.3;
+  }
+
+  .reminder-time-step-btn {
+    grid-row: 2;
+  }
+
+  .reminder-time-colon {
+    line-height: 1.34;
+    padding-bottom: 0;
+  }
+}
+
 .reminder-time-presets {
   margin-top: 0.1rem;
 }

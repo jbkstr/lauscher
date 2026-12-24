@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Four color vision themes: "Red-weak" (protan), "Green-weak" (deutan), "Blue-weak" (tritan) and "No color" (achromatopsia), each for light and dark. In the app settings, "Color vision themes" sits directly below the bonus themes. Right and wrong differ in both color and brightness, and mistakes also get a dashed outline. A small preview shows how the chosen theme looks. No milestones needed.
 - New exercise "Reading tabs": see a number on a tab and name the string, or from level 2 the note on the keyboard. Four levels lead from lines and strings to frets 5 to 12, and mistakes come back a few numbers later. You find it under "Notation" in the new "Tablature" row, along with a short guide. It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
 - New exercise "Tab by ear": you hear a short guitar phrase and find the tab that matches it. Level 1 asks whether the line goes up or down, level 2 is about the exact fret, level 3 adds short riffs with rhythm, and in level 4 you find the one wrong number in a tab. All 36 phrases were written for Lauscher. After a mistake you can compare your choice with what was played, and the phrase comes back a few tasks later. You find it under "Notation" → "Tablature" → "Listen". It also works in practice mixes, saved exercises and homework links, and it is hidden in Explorer Mode.
 - The fretboard and the Knowledge module "Tablature" now link straight to the new exercise.
@@ -12,6 +13,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - New Knowledge module "Tablature" under "Rhythm & Notes": seven short cards explain lines, numbers, rhythm, playing signs, tunings, capo and bass tabs. Five of them have audio examples with a marker that follows the sound. "Notation & Clefs" and "Plucked Strings & Guitars" link to it.
 
 **Improved**
+- Tutorials and guides no longer name colors such as "green" or "lilac". They now speak of the marked or glowing key, so the hints are right in every theme and all ten languages.
+- "Pulse and Echo" now shows what you are aiming for. When you tap the beat, every hit fills one of eight boxes, a missed or doubled beat empties one, and the round ends with "Well done!" as soon as the row is full. You can join in whenever you feel the beat, and the stage tells you during the round whether you are in time, early or late. Echoing two bars announces your entry two beats ahead and allows one mistake. The next round now starts by itself when "Auto-advance" is on. On the levels where you only tap, the introduction now shows the boxes instead of a meter question.
+- "Rhythm Tap-Back" says before the round when it counts as done, shows how many taps are still missing, and announces your turn on the last beat of the demo.
 - Practice reminders in the Android and iOS apps are rewritten around how learning and motivation work. They invite instead of nudging: no more day streaks, task totals or raccoon ears that are waiting for you. A mastered level is mentioned on the first reminder day after it is due for a refresher, sounds you mix up only while they are still tricky, and small listening tasks work even if you don't open the app. If you don't open Lauscher for two weeks, reminders come once a week at most, and after six weeks they say goodbye and stop. Opening the app brings them back.
 - Tapping a practice reminder now opens what it talks about: the daily round, the category or the home screen. The reminder settings suggest linking practice to a fixed moment in your day and explain when reminders pause.
 - The terms of use are shorter and easier to understand. They now clearly allow Lauscher in paid music lessons, say which terms apply to which version, and explain liability in plain words. They are no longer marked as a draft.
@@ -19,10 +23,12 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - The guided practice run for level 1 of the jazz phrases now highlights the right card and accepts your tap.
+- Steady tapping was marked wrong in "Pulse and Echo" and "Rhythm Tap-Back". A single missed or extra tap failed the whole round, a first beat you could hardly catch counted as missed, and sound that arrives late, for example through Bluetooth headphones, pushed every tap out of the window. An even delay is now evened out, and one tap on the next downbeat no longer counts as extra. This also applies in exams.
 - Polish and Ukrainian now use the right word form after numbers of semitones, frets and notes, such as "3 półtony" instead of "3 półtonów". This affects the interval help, the comparison after a wrong answer, MIDI exercises, Free Play, the tuner and the interval reference.
 - Arabic now uses the right word form for 2 and for 11 or more semitones, frets and keys, such as "12 نصف نغمة" instead of "12 أنصاف نغمات". The same places use one term for semitones, in Urdu as well.
 - Practice reminders no longer praise an exam you did not pass, no longer mention a weekly goal that can't be reached any more, and stay quiet on days when you only warmed up your voice, listened to the daily pieces or practised without a level.
 - Tapping a practice reminder during a daily round or practice mix no longer ends it.
+- On screens narrower than 360 px, the suggested reminder times in the settings are no longer cut off, the plus and minus buttons of the reminder time stay inside their frame, and long sound theme names and the title of the color vision themes no longer break inside a word.
 - Open guitar chords and the "open" hint for half cadences were labelled "pending" or "waiting" in French, Spanish, Italian, Ukrainian and Urdu. They now use the musical word for "open".
 
 ## 0.60.0-beta (Build 79) – 2026-12-23

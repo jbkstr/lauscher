@@ -7091,15 +7091,15 @@ registerColocatedPhrases({
     tr: "İki anahtarlı piyano portesi: Notalar üst ve alt porte arasında geçiş yapar – tıpkı iki elle piyano çalarken olduğu gibi.",
     ar: "مدرج البيانو بكلا المفتاحين معًا: تقفز النغمات بين المدرج العلوي والسفلي – تمامًا كالعزف على البيانو بكلتا اليدين."
   },
-  "Mehrere Noten übereinander: Tippe alle Akkordtöne auf der Klaviatur an – die Reihenfolge ist egal. Gefundene Töne färben sich grün.": {
-    fr: "Plusieurs notes superposées : touchez toutes les notes de l’accord sur le clavier – dans n’importe quel ordre. Les notes trouvées deviennent vertes.",
-    es: "Varias notas superpuestas: toca todas las notas del acorde en el teclado, en cualquier orden. Las notas encontradas se vuelven verdes.",
-    it: "Più note sovrapposte: tocca sulla tastiera tutte le note dell’accordo, in qualsiasi ordine. Le note trovate diventano verdi.",
-    pl: "Kilka nut jedna nad drugą: dotknij wszystkich dźwięków akordu na klawiaturze – w dowolnej kolejności. Znalezione dźwięki zmieniają kolor na zielony.",
-    uk: "Кілька нот одна над одною: натисни всі звуки акорду на клавіатурі – у будь-якому порядку. Знайдені звуки стають зеленими.",
-    ur: "کئی نوٹس ایک دوسرے کے اوپر: کی بورڈ پر کارڈ کے تمام نوٹس دبائیں – ترتیب ضروری نہیں۔ ملنے والے نوٹس سبز ہو جاتے ہیں۔",
-    tr: "Üst üste birden fazla nota: Tüm akor seslerine klavyede dokun – sıra fark etmez. Bulunan sesler yeşil olur.",
-    ar: "عدة نغمات متراكبة: اضغط على جميع نغمات التآلف على لوحة المفاتيح – الترتيب لا يهم. تتلوّن النغمات المكتشفة بالأخضر."
+  "Mehrere Noten übereinander: Tippe alle Akkordtöne auf der Klaviatur an – die Reihenfolge ist egal. Gefundene Töne werden markiert.": {
+    fr: "Plusieurs notes superposées : touchez toutes les notes de l’accord sur le clavier – dans n’importe quel ordre. Les notes trouvées sont marquées.",
+    es: "Varias notas superpuestas: toca todas las notas del acorde en el teclado, en cualquier orden. Las notas encontradas quedan marcadas.",
+    it: "Più note sovrapposte: tocca sulla tastiera tutte le note dell’accordo, in qualsiasi ordine. Le note trovate vengono evidenziate.",
+    pl: "Kilka nut jedna nad drugą: dotknij wszystkich dźwięków akordu na klawiaturze – w dowolnej kolejności. Znalezione dźwięki zostają zaznaczone.",
+    uk: "Кілька нот одна над одною: натисни всі звуки акорду на клавіатурі – у будь-якому порядку. Знайдені звуки позначаються.",
+    ur: "کئی نوٹس ایک دوسرے کے اوپر: کی بورڈ پر کارڈ کے تمام نوٹس دبائیں – ترتیب ضروری نہیں۔ ملنے والے نوٹس نشان زد ہو جاتے ہیں۔",
+    tr: "Üst üste birden fazla nota: Tüm akor seslerine klavyede dokun – sıra fark etmez. Bulunan sesler işaretlenir.",
+    ar: "عدة نغمات متراكبة: اضغط على جميع نغمات التآلف على لوحة المفاتيح – الترتيب لا يهم. تُميَّز النغمات المكتشفة."
   },
   "Mehrere Noten übereinander: Lies Grundton und Akkordaufbau im Notensystem und wähle das passende Akkordsymbol (z. B. E, Em, E7, Esus4).": {
     fr: "Plusieurs notes superposées : lisez la fondamentale et la structure de l’accord sur la portée et choisissez le symbole correspondant (p. ex. E, Em, E7, Esus4).",
@@ -12876,26 +12876,6 @@ registerColocatedPhrases({
     tr: "Çevrimli üç akor",
     ar: "ثلاثة تآلفات مع انقلابات"
   },
-  "Höre zwei Takte. Tippe den Rhythmus danach zum tiefen Puls.": {
-    fr: "Écoute deux mesures. Reproduis ensuite le rythme sur la pulsation grave.",
-    es: "Escucha dos compases. Luego repite el ritmo sobre el pulso grave.",
-    it: "Ascolta due battute. Poi ripeti il ritmo sulla pulsazione grave.",
-    pl: "Posłuchaj dwóch taktów. Potem wystukaj rytm do pulsu basu.",
-    uk: "Послухай два такти. Потім відбий ритм під низький пульс.",
-    ur: "دو میزان سنو۔ پھر نچلی آواز کی نبض کے ساتھ تال دہراؤ۔",
-    tr: "İki ölçü dinle. Sonra bas vuruşlarına uyarak ritmi tekrarla.",
-    ar: "استمع إلى مازورتين ثم كرر الإيقاع مع النبض الغليظ."
-  },
-  "Höre einen Takt zu. Tippe dann jeden Schlag bis zum Ende mit.": {
-    fr: "Écoute une mesure, puis tape chaque temps jusqu’au bout.",
-    es: "Escucha un compás y marca cada pulso hasta el final.",
-    it: "Ascolta una battuta, poi batti ogni pulsazione fino alla fine.",
-    pl: "Posłuchaj jednego taktu, potem wystukuj każde uderzenie do końca.",
-    uk: "Послухай один такт, а потім відбивай кожну долю до кінця.",
-    ur: "ایک میزان سنو، پھر آخر تک ہر ضرب پر تھپتھپاؤ۔",
-    tr: "Bir ölçü dinle, sonra sonuna kadar her vuruşa dokun.",
-    ar: "استمع إلى مازورة ثم انقر مع كل نبضة حتى النهاية."
-  },
   "Beschreibe auch den Charakter. Vergleiche danach mit dem Beispiel.": {
     fr: "Décris aussi le caractère, puis compare avec l’exemple.",
     es: "Describe también el carácter y compáralo con el ejemplo.",
@@ -13035,16 +13015,6 @@ registerColocatedPhrases({
     ur: "تال میں!",
     tr: "Tam zamanında!",
     ar: "مع الإيقاع!"
-  },
-  "{n} Schläge": {
-    fr: "{n} temps",
-    es: "{n} pulsos",
-    it: "{n} battiti",
-    pl: "Uderzenia: {n}",
-    uk: "Ударів: {n}",
-    ur: "{n} ضربیں",
-    tr: "{n} vuruş",
-    ar: "النبضات: {n}"
   },
   "Jetzt tippen": {
     fr: "Tape maintenant",
@@ -13815,5 +13785,225 @@ registerColocatedPhrases({
     ur: "مشقوں کا دل نہیں؟ روزانہ راؤنڈ میں «آج صرف سننا» بھی موجود ہے۔",
     tr: "Canın alıştırma istemiyor mu? Günlük turda “Bugün sadece dinle” de var.",
     ar: "لا رغبة لك في التمارين؟ في جولة اليوم أيضًا «اليوم استماع فقط»."
+  },
+  "Aktiv: {name}": {
+    fr: "Actif : {name}",
+    es: "Activo: {name}",
+    it: "Attivo: {name}",
+    pl: "Aktywny: {name}",
+    uk: "Активна: {name}",
+    ur: "فعال: {name}",
+    tr: "Aktif: {name}",
+    ar: "نشطة: {name}"
+  },
+  "Tippe im Puls, bis alle 8 Felder voll sind.": {
+    fr: "Tape la pulsation jusqu’à remplir les 8 cases.",
+    es: "Marca el pulso hasta llenar las 8 casillas.",
+    it: "Batti la pulsazione finché tutte le 8 caselle sono piene.",
+    pl: "Wystukuj puls, aż zapełnisz wszystkie 8 pól.",
+    uk: "Відбивай пульс, доки не заповниш усі 8 клітинок.",
+    ur: "نبض پر تھپتھپاؤ، جب تک تمام 8 خانے بھر نہ جائیں۔",
+    tr: "8 kutunun hepsi dolana kadar nabzı tut.",
+    ar: "انقر مع النبض حتى تمتلئ الخانات الثماني."
+  },
+  "Fülle die 8 Felder im Puls, dann bestimme den Takt.": {
+    fr: "Remplis les 8 cases en rythme, puis trouve la mesure.",
+    es: "Llena las 8 casillas con el pulso y luego identifica el compás.",
+    it: "Riempi le 8 caselle a tempo, poi riconosci il metro.",
+    pl: "Zapełnij 8 pól w pulsie, potem rozpoznaj metrum.",
+    uk: "Заповни 8 клітинок у пульсі, потім визнач розмір.",
+    ur: "نبض پر 8 خانے بھرو، پھر میزان پہچانو۔",
+    tr: "Nabızla 8 kutuyu doldur, sonra ölçüyü bul.",
+    ar: "املأ الخانات الثماني مع النبض، ثم حدد الميزان."
+  },
+  "Höre zwei Takte und tippe den Rhythmus nach.": {
+    fr: "Écoute deux mesures, puis reproduis le rythme.",
+    es: "Escucha dos compases y repite el ritmo.",
+    it: "Ascolta due battute e ripeti il ritmo.",
+    pl: "Posłuchaj dwóch taktów i powtórz rytm.",
+    uk: "Послухай два такти й повтори ритм.",
+    ur: "دو میزان سنو اور ردھم دہراؤ۔",
+    tr: "İki ölçü dinle, sonra ritmi tekrarla.",
+    ar: "استمع إلى مازورتين ثم كرر الإيقاع."
+  },
+  "Gleichmäßig, aber neben dem Schlag.": {
+    fr: "Régulier, mais à côté du temps.",
+    es: "Regular, pero fuera del pulso.",
+    it: "Regolare, ma fuori dalla pulsazione.",
+    pl: "Równo, ale obok pulsu.",
+    uk: "Рівно, але повз пульс.",
+    ur: "یکساں، مگر نبض سے ہٹ کر۔",
+    tr: "Düzenli, ama vuruşun dışında.",
+    ar: "منتظم، لكن خارج النبض."
+  },
+  "Noch nicht geschafft": {
+    fr: "Pas encore réussi",
+    es: "Aún no lo lograste",
+    it: "Non ancora riuscito",
+    pl: "Jeszcze nie tym razem",
+    uk: "Ще не вдалося",
+    ur: "ابھی مکمل نہیں",
+    tr: "Henüz olmadı",
+    ar: "لم تنجح بعد"
+  },
+  "Ziel: {n} Treffer": {
+    fr: "Objectif : {n} touchés",
+    es: "Meta: {n} aciertos",
+    it: "Obiettivo: {n} centrati",
+    pl: "Cel: {n} trafień",
+    uk: "Ціль: {n} влучань",
+    ur: "ہدف: {n} درست",
+    tr: "Hedef: {n} isabet",
+    ar: "الهدف: {n} إصابات"
+  },
+  "Tippe mit": {
+    fr: "Tape avec la musique",
+    es: "Marca el pulso",
+    it: "Batti a tempo",
+    pl: "Stukaj w rytm",
+    uk: "Відбивай разом",
+    ur: "ساتھ تھپتھپاؤ",
+    tr: "Sen de vur",
+    ar: "انقر مع الموسيقى"
+  },
+  "Steig ein, sobald du den Puls spürst.": {
+    fr: "Commence dès que tu sens la pulsation.",
+    es: "Entra en cuanto sientas el pulso.",
+    it: "Entra appena senti la pulsazione.",
+    pl: "Dołącz, gdy tylko poczujesz puls.",
+    uk: "Долучайся, щойно відчуєш пульс.",
+    ur: "نبض محسوس ہوتے ہی شامل ہو جاؤ۔",
+    tr: "Nabzı hissettiğin anda katıl.",
+    ar: "ابدأ فور أن تشعر بالنبض."
+  },
+  "Gleich …": {
+    fr: "Prépare-toi …",
+    es: "Prepárate …",
+    it: "Preparati …",
+    pl: "Zaraz …",
+    uk: "Приготуйся …",
+    ur: "تیار رہو …",
+    tr: "Hazırlan …",
+    ar: "استعد …"
+  },
+  "Bluetooth-Kopfhörer? Miss die Tap-Verzögerung in den Einstellungen.": {
+    fr: "Casque Bluetooth ? Mesure la latence dans les réglages.",
+    es: "¿Auriculares Bluetooth? Mide el retraso en Ajustes.",
+    it: "Cuffie Bluetooth? Misura il ritardo nelle impostazioni.",
+    pl: "Słuchawki Bluetooth? Zmierz opóźnienie w ustawieniach.",
+    uk: "Bluetooth-навушники? Виміряй затримку в налаштуваннях.",
+    ur: "بلوٹوتھ ہیڈفون؟ ترتیبات میں ٹیپ کی تاخیر ناپو۔",
+    tr: "Bluetooth kulaklık mı? Gecikmeyi ayarlardan ölç.",
+    ar: "سماعات بلوتوث؟ قِس تأخّر النقر في الإعدادات."
+  },
+  "Noch {n} Treffer": {
+    fr: "Encore à toucher : {n}",
+    es: "Aciertos que faltan: {n}",
+    it: "Ancora da centrare: {n}",
+    pl: "Brakuje trafień: {n}",
+    uk: "Ще влучань: {n}",
+    ur: "باقی درست ضربیں: {n}",
+    tr: "Kalan isabet: {n}",
+    ar: "الإصابات المتبقية: {n}"
+  },
+  "Etwas zu früh": {
+    fr: "Un peu trop tôt",
+    es: "Un poco pronto",
+    it: "Un po’ in anticipo",
+    pl: "Trochę za wcześnie",
+    uk: "Трохи зарано",
+    ur: "تھوڑا جلدی",
+    tr: "Biraz erken",
+    ar: "مبكر قليلًا"
+  },
+  "Etwas zu spät": {
+    fr: "Un peu trop tard",
+    es: "Un poco tarde",
+    it: "Un po’ in ritardo",
+    pl: "Trochę za późno",
+    uk: "Трохи запізно",
+    ur: "تھوڑی دیر سے",
+    tr: "Biraz geç",
+    ar: "متأخر قليلًا"
+  },
+  "Schlag verpasst": {
+    fr: "Temps manqué",
+    es: "Pulso fallado",
+    it: "Battito mancato",
+    pl: "Pominięte uderzenie",
+    uk: "Пропущено удар",
+    ur: "ضرب چھوٹ گئی",
+    tr: "Vuruş kaçtı",
+    ar: "فاتتك نبضة"
+  },
+  "Jeder Ton hat ein Feld. Ein Fehler ist erlaubt.": {
+    fr: "Chaque note a sa case. Une erreur est permise.",
+    es: "Cada nota tiene su casilla. Se permite un error.",
+    it: "Ogni nota ha una casella. Un errore è concesso.",
+    pl: "Każdy dźwięk ma swoje pole. Jeden błąd jest dozwolony.",
+    uk: "Кожен звук має свою клітинку. Одна помилка дозволена.",
+    ur: "ہر سُر کا ایک خانہ ہے۔ ایک غلطی کی اجازت ہے۔",
+    tr: "Her notanın bir kutusu var. Bir hata serbest.",
+    ar: "لكل نغمة خانة. يُسمح بخطأ واحد."
+  },
+  "Steig ein, wann du willst. Ein verpasster Schlag leert ein Feld.": {
+    fr: "Commence quand tu veux. Un temps manqué vide une case.",
+    es: "Entra cuando quieras. Un pulso fallado vacía una casilla.",
+    it: "Entra quando vuoi. Un battito mancato svuota una casella.",
+    pl: "Dołącz, kiedy chcesz. Pominięte uderzenie opróżnia jedno pole.",
+    uk: "Долучайся, коли хочеш. Пропущений удар звільняє одну клітинку.",
+    ur: "جب چاہو شامل ہو جاؤ۔ چھوٹی ہوئی ضرب ایک خانہ خالی کرتی ہے۔",
+    tr: "İstediğin zaman katıl. Kaçan bir vuruş bir kutuyu boşaltır.",
+    ar: "ابدأ متى شئت. النبضة الفائتة تُفرغ خانة."
+  },
+  "Tippe jeden Ton, nicht nur den Puls.": {
+    fr: "Tape chaque note, pas seulement la pulsation.",
+    es: "Marca cada nota, no solo el pulso.",
+    it: "Batti ogni nota, non solo la pulsazione.",
+    pl: "Wystukaj każdy dźwięk, nie tylko puls.",
+    uk: "Відбивай кожен звук, а не лише пульс.",
+    ur: "ہر سُر پر تھپتھپاؤ، صرف نبض پر نہیں۔",
+    tr: "Yalnızca nabzı değil, her notayı vur.",
+    ar: "انقر كل نغمة، لا النبض فقط."
+  },
+  "Tippe genau auf die Töne, nicht dazwischen.": {
+    fr: "Tape exactement sur les notes, pas entre elles.",
+    es: "Marca justo en las notas, no entre ellas.",
+    it: "Batti proprio sulle note, non in mezzo.",
+    pl: "Stukaj dokładnie w dźwięki, nie pomiędzy nimi.",
+    uk: "Відбивай точно на звуках, а не між ними.",
+    ur: "بالکل سُروں پر تھپتھپاؤ، ان کے درمیان نہیں۔",
+    tr: "Tam notaların üzerine vur, aralarına değil.",
+    ar: "انقر على النغمات تمامًا، لا بينها."
+  },
+  "Richtig getippt": {
+    fr: "Bien tapé",
+    es: "Bien marcado",
+    it: "Battuto bene",
+    pl: "Dobrze wystukane",
+    uk: "Правильно",
+    ur: "درست تھپتھپایا",
+    tr: "Doğru vuruş",
+    ar: "نقر صحيح"
+  },
+  "Nur der Puls": {
+    fr: "Seulement la pulsation",
+    es: "Solo el pulso",
+    it: "Solo la pulsazione",
+    pl: "Tylko puls",
+    uk: "Лише пульс",
+    ur: "صرف نبض",
+    tr: "Yalnızca nabız",
+    ar: "النبض فقط"
+  },
+  "Dazwischen": {
+    fr: "Entre les notes",
+    es: "Entre las notas",
+    it: "In mezzo",
+    pl: "Pomiędzy",
+    uk: "Поміж звуками",
+    ur: "درمیان میں",
+    tr: "Arada",
+    ar: "بين النغمات"
   }
 });
