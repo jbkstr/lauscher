@@ -5,15 +5,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
   tagClass: "tag-sage",
   tag: text({
     "de": "Anleitung • Tabulatur",
-    "en": "How It Works • Tablature"
+    "en": "How It Works • Tablature",
+    "fr": "Mode d’emploi • Tablature",
+    "es": "Instrucciones • Tablatura",
+    "it": "Istruzioni • Tablatura",
+    "pl": "Instrukcja • Tabulatura",
+    "tr": "Rehber • Tablatür",
+    "uk": "Як це працює • Табулатура",
+    "ur": "طریقہ کار • ٹیبلیچر",
+    "ar": "كيف يعمل • التابلاتشر"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
-    "en": "How “Tab by ear” works"
+    "en": "How “Tab by ear” works",
+    "fr": "Comment fonctionne « Tablature à l’oreille »",
+    "es": "Cómo funciona «Tablatura de oído»",
+    "it": "Come funziona «Tablatura a orecchio»",
+    "pl": "Jak działa „Tabulatura ze słuchu”",
+    "tr": "“Kulaktan tab” nasıl işler?",
+    "uk": "Як працює «Табулатура на слух»",
+    "ur": "«سُن کر ٹیب» کیسے کام کرتا ہے",
+    "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
-    "en": "You hear a short phrase and check which tab matches it. That is also how you can tell when a number in a tab from the internet is wrong."
+    "en": "You hear a short phrase and check which tab matches it. That is also how you can tell when a number in a tab from the internet is wrong.",
+    "fr": "Tu entends une courte phrase et tu cherches la tablature qui lui correspond. Tu repères ainsi un chiffre faux, même dans une tablature trouvée sur Internet.",
+    "es": "Oyes una frase corta y compruebas qué tablatura coincide con ella. Así también notas si un número está mal en una tablatura de internet.",
+    "it": "Senti una breve frase e controlli quale tablatura le corrisponde. Così ti accorgi anche nelle tablature in internet se un numero è sbagliato.",
+    "pl": "Słyszysz krótką frazę i sprawdzasz, która tabulatura do niej pasuje. Dzięki temu także w tabulaturach z internetu zauważysz, że jakaś liczba się nie zgadza.",
+    "tr": "Kısa bir cümle duyar ve hangi tabın ona uyduğunu bulursun. Böylece internetteki tablarda da yanlış bir sayıyı fark edersin.",
+    "uk": "Ти чуєш коротку фразу й перевіряєш, яка табулатура їй відповідає. Так ти помітиш хибну цифру і в табулатурах з інтернету.",
+    "ur": "آپ ایک مختصر جملہ سنتے ہیں اور دیکھتے ہیں کہ کون سا ٹیب اس کے مطابق ہے۔ اس طرح آپ انٹرنیٹ کے ٹیب میں بھی غلط عدد پہچان لیتے ہیں۔",
+    "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت."
   }),
   sections: html({
     de: `
@@ -58,6 +82,182 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box">
         <h4>Too fast?</h4>
         <p>Turn the tempo down. Humming along helps: if you sing a note, it is easier to tell whether the next one is higher or lower.</p>
+      </div>
+    `,
+    fr: `
+      <h3>Déroulement d’une série</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Écoute :</strong> Touche <strong>Écouter</strong>. Les trois tablatures commencent au même endroit. <strong>Note de départ</strong> joue seulement la première note, <strong>Phrase</strong> rejoue tout.</li>
+        <li><strong>2. Compare :</strong> Cherche les endroits où les tablatures diffèrent et écoute bien à ce moment-là.</li>
+        <li><strong>3. Réponds :</strong> Touche la bonne tablature. La phrase sonne alors encore une fois et le repère avance avec elle. Touche l’écran pour continuer tout de suite.</li>
+        <li><strong>4. Erreurs :</strong> Le chiffre différent est encadré. Avec <strong>Ton choix</strong> et <strong>Recherché</strong>, tu compares les deux à l’écoute. La même phrase revient plus tard.</li>
+      </ul>
+
+      <h3>Les quatre niveaux</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, monter ou descendre :</strong> Trois ou quatre notes. Ce qui compte, c’est où la mélodie monte et où elle descend.</li>
+        <li><strong>Niveau 2, à la case près :</strong> Cinq notes. Un chiffre est décalé d’une ou deux cases, ou deux notes sont inversées.</li>
+        <li><strong>Niveau 3, riffs en rythme :</strong> Une mesure, précédée de quatre clics discrets. Les hampes et les ligatures montrent quelles notes sont courtes.</li>
+        <li><strong>Niveau 4, trouver l’erreur :</strong> Il n’y a plus qu’une tablature, et un de ses chiffres est faux. Trouve la note qui sonne différemment. La première est toujours juste. Après une erreur, tu compares <strong>Écrit</strong> et <strong>Joué</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Trop rapide ?</h4>
+        <p>Baisse le tempo. Fredonner aide : en chantant une note, on remarque plus facilement si la suivante est plus haute ou plus basse.</p>
+      </div>
+    `,
+    es: `
+      <h3>Cómo es una ronda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Escucha:</strong> Toca <strong>Escuchar</strong>. Las tres tablaturas empiezan en el mismo lugar. <strong>Nota inicial</strong> toca solo la primera nota; <strong>Frase</strong>, todo otra vez.</li>
+        <li><strong>2. Compara:</strong> Busca los puntos en que difieren las tablaturas y escucha con atención justo ahí.</li>
+        <li><strong>3. Responde:</strong> Toca la tablatura correcta. Después la frase suena otra vez y la marca avanza con ella. Con un toque sigues enseguida.</li>
+        <li><strong>4. Errores:</strong> El número distinto aparece enmarcado. Con <strong>Tu elección</strong> y <strong>Buscada</strong> oyes las dos versiones y las comparas. La misma frase vuelve más tarde.</li>
+      </ul>
+
+      <h3>Los cuatro niveles</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivel 1, subir o bajar:</strong> Tres o cuatro notas. Lo decisivo es dónde sube la melodía y dónde baja.</li>
+        <li><strong>Nivel 2, el traste exacto:</strong> Cinco notas. Un número se desvía uno o dos trastes, o dos notas están intercambiadas.</li>
+        <li><strong>Nivel 3, riffs con ritmo:</strong> Un compás tras cuatro clics suaves. Las plicas y las barras muestran qué notas son cortas.</li>
+        <li><strong>Nivel 4, encontrar el error:</strong> Ahora hay una sola tablatura y uno de sus números está mal. Encuentra la nota que suena distinta. La primera siempre es correcta. Tras un error comparas <strong>Escrito</strong> con <strong>Tocado</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>¿Demasiado rápido?</h4>
+        <p>Baja el tempo. Tararear ayuda: si cantas una nota, es más fácil notar si la siguiente es más aguda o más grave.</p>
+      </div>
+    `,
+    it: `
+      <h3>Come si svolge un turno</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Ascolta:</strong> Tocca <strong>Riproduci</strong>. Tutte e tre le tablature iniziano nello stesso punto. <strong>Nota iniziale</strong> suona solo la prima nota, <strong>Frase</strong> ripete tutto.</li>
+        <li><strong>2. Confronta:</strong> Cerca i punti in cui le tablature sono diverse e ascolta bene proprio lì.</li>
+        <li><strong>3. Rispondi:</strong> Tocca la tablatura giusta. Poi la frase suona ancora una volta e il segno la segue. Con un tocco prosegui subito.</li>
+        <li><strong>4. Errori:</strong> Il numero diverso viene incorniciato. Con <strong>La tua scelta</strong> e <strong>Cercato</strong> senti le due versioni a confronto. La stessa frase ritorna più avanti.</li>
+      </ul>
+
+      <h3>I quattro livelli</h3>
+      <ul class="article-steps-list">
+        <li><strong>Livello 1, su o giù:</strong> Tre o quattro note. Conta dove la melodia sale e dove scende.</li>
+        <li><strong>Livello 2, il tasto esatto:</strong> Cinque note. Un numero è spostato di uno o due tasti, oppure due note sono scambiate.</li>
+        <li><strong>Livello 3, riff con il ritmo:</strong> Una battuta dopo quattro clic leggeri. Gambi e travature mostrano quali note sono brevi.</li>
+        <li><strong>Livello 4, trovare l’errore:</strong> Ora c’è una sola tablatura e un suo numero è sbagliato. Trova la nota che suona diversa. La prima è sempre giusta. Dopo un errore confronti <strong>Scritto</strong> e <strong>Suonato</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Troppo veloce?</h4>
+        <p>Abbassa il tempo. Canticchiare aiuta: se canti una nota, senti più facilmente se la successiva è più acuta o più grave.</p>
+      </div>
+    `,
+    pl: `
+      <h3>Jak przebiega runda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Posłuchaj:</strong> Stuknij <strong>Odtwórz</strong>. Wszystkie trzy tabulatury zaczynają się w tym samym miejscu. <strong>Dźwięk startowy</strong> gra tylko pierwszy dźwięk, a <strong>Fraza</strong> wszystko jeszcze raz.</li>
+        <li><strong>2. Porównaj:</strong> Znajdź miejsca, w których tabulatury się różnią, i właśnie tam słuchaj uważnie.</li>
+        <li><strong>3. Odpowiedz:</strong> Stuknij pasującą tabulaturę. Fraza zabrzmi jeszcze raz, a znacznik będzie się przesuwał razem z nią. Stuknięcie od razu przechodzi dalej.</li>
+        <li><strong>4. Błędy:</strong> Liczba, która się różni, dostaje ramkę. Przyciski <strong>Twój wybór</strong> i <strong>Szukane</strong> pozwalają porównać obie wersje. Ta sama fraza wróci później.</li>
+      </ul>
+
+      <h3>Cztery poziomy</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poziom 1, w górę czy w dół:</strong> Trzy lub cztery dźwięki. Liczy się to, gdzie melodia się wznosi, a gdzie opada.</li>
+        <li><strong>Poziom 2, co do progu:</strong> Pięć dźwięków. Jedna liczba różni się o jeden lub dwa progi albo dwa dźwięki są zamienione miejscami.</li>
+        <li><strong>Poziom 3, riffy z rytmem:</strong> Jeden takt po czterech cichych stuknięciach. Laski i belki pokazują, które dźwięki są krótkie.</li>
+        <li><strong>Poziom 4, szukanie błędu:</strong> Teraz jest tylko jedna tabulatura, a jedna liczba w niej jest błędna. Znajdź dźwięk, który brzmi inaczej. Pierwszy zawsze się zgadza. Po błędzie porównasz <strong>Zapisane</strong> i <strong>Zagrane</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Za szybko?</h4>
+        <p>Ustaw wolniejsze tempo. Pomaga nucenie: gdy śpiewasz dźwięk, łatwiej zauważysz, czy następny jest wyższy, czy niższy.</p>
+      </div>
+    `,
+    tr: `
+      <h3>Bir tur nasıl ilerler?</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Dinle:</strong> <strong>Çal</strong> düğmesine dokun. Üç tab da aynı yerde başlar. <strong>Başlangıç sesi</strong> yalnızca ilk sesi, <strong>Cümle</strong> ise her şeyi yeniden çalar.</li>
+        <li><strong>2. Karşılaştır:</strong> Tabların farklı olduğu yerleri bul ve tam orada dikkatle dinle.</li>
+        <li><strong>3. Cevapla:</strong> Uyan taba dokun. Ardından cümle bir kez daha çalar ve işaret onunla birlikte ilerler. Bir dokunuşla hemen devam edersin.</li>
+        <li><strong>4. Hatalar:</strong> Farklı olan sayı çerçevelenir. <strong>Seçimin</strong> ve <strong>Aranan</strong> ile ikisini karşılaştırarak dinlersin. Aynı cümle daha sonra yeniden gelir.</li>
+      </ul>
+
+      <h3>Dört seviye</h3>
+      <ul class="article-steps-list">
+        <li><strong>Seviye 1, yukarı mı, aşağı mı:</strong> Üç veya dört ses. Önemli olan, melodinin nerede yükselip nerede alçaldığıdır.</li>
+        <li><strong>Seviye 2, tam doğru perde:</strong> Beş ses. Bir sayı bir veya iki perde kaymıştır ya da iki sesin yeri değişmiştir.</li>
+        <li><strong>Seviye 3, ritimli riffler:</strong> Dört hafif vuruştan sonra bir ölçü. Saplar ve kirişler hangi seslerin kısa olduğunu gösterir.</li>
+        <li><strong>Seviye 4, hatayı bulma:</strong> Artık tek bir tab var ve içindeki bir sayı yanlış. Farklı duyulan sesi bul. İlk ses her zaman doğrudur. Bir hatadan sonra <strong>Yazılan</strong> ile <strong>Çalınan</strong> seçeneklerini karşılaştırırsın.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Çok mu hızlı?</h4>
+        <p>Tempoyu düşür. Mırıldanmak yardımcı olur: Bir sesi söylersen, sonrakinin daha tiz mi daha pes mi olduğunu kolayca fark edersin.</p>
+      </div>
+    `,
+    uk: `
+      <h3>Як проходить раунд</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Слухай:</strong> Натисни <strong>Слухати</strong>. Усі три табулатури починаються з того самого місця. <strong>Початковий звук</strong> грає лише першу ноту, <strong>Фраза</strong> — усе ще раз.</li>
+        <li><strong>2. Порівнюй:</strong> Знайди місця, де табулатури відрізняються, і уважно слухай саме там.</li>
+        <li><strong>3. Відповідай:</strong> Натисни відповідну табулатуру. Після цього фраза прозвучить ще раз, а позначка рухатиметься разом із нею. Дотик одразу веде далі.</li>
+        <li><strong>4. Помилки:</strong> Цифра, що відрізняється, отримує рамку. Кнопки <strong>Твій вибір</strong> і <strong>Шукаємо</strong> дають порівняти обидва варіанти на слух. Та сама фраза повернеться пізніше.</li>
+      </ul>
+
+      <h3>Чотири рівні</h3>
+      <ul class="article-steps-list">
+        <li><strong>Рівень 1, угору чи вниз:</strong> Три або чотири ноти. Головне — де мелодія підіймається, а де опускається.</li>
+        <li><strong>Рівень 2, точно до ладу:</strong> П’ять нот. Одна цифра відхиляється на один-два лади, або дві ноти поміняно місцями.</li>
+        <li><strong>Рівень 3, рифи з ритмом:</strong> Один такт після чотирьох тихих ударів. Штилі та ребра показують, які ноти короткі.</li>
+        <li><strong>Рівень 4, пошук помилки:</strong> Тепер є лише одна табулатура, і одна цифра в ній хибна. Знайди ноту, яка звучить інакше. Перша завжди правильна. Після помилки порівняй <strong>Записано</strong> і <strong>Зіграно</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Зашвидко?</h4>
+        <p>Зменш темп. Допомагає наспівування: коли співаєш ноту, легше помітити, чи наступна вища, чи нижча.</p>
+      </div>
+    `,
+    ur: `
+      <h3>ایک راؤنڈ کیسے چلتا ہے</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. سنیں:</strong> <strong>چلائیں</strong> پر ٹیپ کریں۔ تینوں ٹیب ایک ہی جگہ سے شروع ہوتے ہیں۔ <strong>ابتدائی سُر</strong> صرف پہلا سُر بجاتا ہے، <strong>جملہ</strong> سب کچھ دوبارہ۔</li>
+        <li><strong>2. موازنہ کریں:</strong> وہ جگہیں ڈھونڈیں جہاں ٹیب مختلف ہیں، اور وہیں غور سے سنیں۔</li>
+        <li><strong>3. جواب دیں:</strong> درست ٹیب پر ٹیپ کریں۔ پھر جملہ ایک بار اور بجتا ہے اور نشان ساتھ ساتھ چلتا ہے۔ ٹیپ کرنے سے آپ فوراً آگے بڑھ جاتے ہیں۔</li>
+        <li><strong>4. غلطیاں:</strong> مختلف عدد کے گرد فریم آ جاتا ہے۔ <strong>آپ کا انتخاب</strong> اور <strong>مطلوبہ</strong> سے آپ دونوں کا سُن کر موازنہ کرتے ہیں۔ وہی جملہ بعد میں پھر آتا ہے۔</li>
+      </ul>
+
+      <h3>چار درجے</h3>
+      <ul class="article-steps-list">
+        <li><strong>درجہ 1، اوپر یا نیچے:</strong> تین یا چار سُر۔ اہم یہ ہے کہ دھن کہاں اوپر جاتی ہے اور کہاں نیچے آتی ہے۔</li>
+        <li><strong>درجہ 2، بالکل درست فریٹ:</strong> پانچ سُر۔ ایک عدد ایک یا دو فریٹ ہٹا ہوا ہے، یا دو سُروں کی جگہ آپس میں بدلی ہوئی ہے۔</li>
+        <li><strong>درجہ 3، تال کے ساتھ رِف:</strong> چار ہلکی ٹِک کے بعد ایک بار۔ ڈنڈیاں اور پٹیاں دکھاتی ہیں کہ کون سے سُر چھوٹے ہیں۔</li>
+        <li><strong>درجہ 4، غلطی ڈھونڈنا:</strong> اب صرف ایک ٹیب ہے اور اس میں ایک عدد غلط ہے۔ وہ سُر ڈھونڈیں جو مختلف بجتا ہے۔ پہلا ہمیشہ درست ہوتا ہے۔ غلطی کے بعد آپ <strong>لکھا ہوا</strong> اور <strong>بجایا ہوا</strong> کا موازنہ کرتے ہیں۔</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>بہت تیز؟</h4>
+        <p>رفتار کم کریں۔ ساتھ گنگنانا مدد دیتا ہے: سُر گانے سے آسانی سے پتا چلتا ہے کہ اگلا سُر اونچا ہے یا نیچا۔</p>
+      </div>
+    `,
+    ar: `
+      <h3>كيف تسير الجولة</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. استمع:</strong> انقر على <strong>تشغيل</strong>. تبدأ التابلاتشر الثلاثة من الموضع نفسه. زر <strong>نغمة البداية</strong> يعزف النغمة الأولى فقط، وزر <strong>الجملة</strong> يعيد كل شيء.</li>
+        <li><strong>2. قارن:</strong> ابحث عن المواضع التي يختلف فيها التابلاتشر، وأنصت جيدًا عندها تمامًا.</li>
+        <li><strong>3. أجب:</strong> انقر على التابلاتشر المطابق. بعدها تُعزف الجملة مرة أخرى وتتحرك العلامة معها. وبنقرة واحدة تنتقل فورًا إلى التالي.</li>
+        <li><strong>4. الأخطاء:</strong> يظهر إطار حول الرقم المختلف. وبزرّي <strong>اختيارك</strong> و<strong>مطلوب</strong> تسمع الاثنين وتقارن بينهما. وتعود الجملة نفسها لاحقًا.</li>
+      </ul>
+
+      <h3>المستويات الأربعة</h3>
+      <ul class="article-steps-list">
+        <li><strong>المستوى 1، صعود أم هبوط:</strong> ثلاث نغمات أو أربع. المهم أين يصعد اللحن وأين يهبط.</li>
+        <li><strong>المستوى 2، الحاجز بدقة:</strong> خمس نغمات. ينحرف رقم واحد بمقدار حاجز أو حاجزين، أو تتبادل نغمتان موضعيهما.</li>
+        <li><strong>المستوى 3، ألحان قصيرة مع الإيقاع:</strong> مازورة واحدة بعد أربع نقرات خافتة. تبيّن السيقان والروابط أي النغمات قصيرة.</li>
+        <li><strong>المستوى 4، العثور على الخطأ:</strong> الآن يوجد تابلاتشر واحد فقط، وفيه رقم خاطئ. اعثر على النغمة التي يختلف صوتها. النغمة الأولى صحيحة دائمًا. وبعد الخطأ تقارن بين <strong>المكتوب</strong> و<strong>المعزوف</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>سريع جدًا؟</h4>
+        <p>اخفض السرعة. الدندنة تساعدك: حين تغنّي نغمة، يسهل عليك أن تلاحظ إن كانت التالية أعلى أم أخفض.</p>
       </div>
     `
   })

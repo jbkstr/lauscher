@@ -542,7 +542,7 @@ const TAB_EAR_TUTORIAL = {
     ],
     trickTitle: () => tr("So findest du den richtigen Tab", "How to find the right tab"),
     tricks: () => [getTabEarHint(1), getTabEarHint(2), getTabEarHint(3)],
-    startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+    startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
   },
   buildCuratedExample(baseEx) {
     const level = baseEx?.level || 1;
