@@ -3592,9 +3592,12 @@ button.account-row:focus-visible {
   border-radius: 12px;
 }
 
-#viewPathDetail .lp-rule-note,
-#viewPaths .lp-intro {
+#viewPathDetail .lp-rule-note {
   margin: 0.15rem 0 0;
+}
+
+#viewPaths .lp-intro {
+  margin: 0.15rem 0 0.65rem;
 }
 
 #viewPathDetail .lp-footer-grid + .lp-rule-note {
