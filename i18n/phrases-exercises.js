@@ -24840,5 +24840,35 @@ registerColocatedPhrases({
     ur: "اوسط {avg}",
     tr: "Ortalama {avg}",
     ar: "المتوسط {avg}"
+  },
+  "{label}, X, nicht gespielt": {
+    fr: "{label}, X, non jouée",
+    es: "{label}, X, no se toca",
+    it: "{label}, X, non suonata",
+    pl: "{label}, X, niegrana",
+    uk: "{label}, X, не грається",
+    ur: "{label}، X، نہیں بجایا جاتا",
+    tr: "{label}, X, çalınmaz",
+    ar: "{label}، X، لا يُعزف"
+  },
+  "Nicht gespielt: {strings}": {
+    fr: "Non jouées : {strings}",
+    es: "No se tocan: {strings}",
+    it: "Non suonate: {strings}",
+    pl: "Niegrane: {strings}",
+    uk: "Не граються: {strings}",
+    ur: "نہیں بجائے جاتے: {strings}",
+    tr: "Çalınmayan: {strings}",
+    ar: "لا تُعزف: {strings}"
+  },
+  "Zweiter Tipp: X, die Saite bleibt stumm. Dritter Tipp: wieder leer. Ein anderer Bund verschiebt den Finger.": {
+    fr: "Deuxième touche : X, la corde reste muette. Troisième : la case est de nouveau vide. Une autre case déplace le doigt.",
+    es: "Segundo toque: X, la cuerda no suena. Tercer toque: vacío otra vez. Otro traste mueve el dedo.",
+    it: "Secondo tocco: X, la corda resta muta. Terzo tocco: di nuovo vuoto. Un altro tasto sposta il dito.",
+    pl: "Drugie stuknięcie: X, struna milczy. Trzecie: pole znów jest puste. Inny próg przesuwa palec.",
+    uk: "Другий дотик: X, струна мовчить. Третій: поле знову порожнє. Інший лад пересуває палець.",
+    ur: "دوسرا ٹیپ: X، تار خاموش رہتا ہے۔ تیسرا ٹیپ: جگہ پھر خالی۔ دوسرا فریٹ انگلی کو سرکا دیتا ہے۔",
+    tr: "İkinci dokunuş: X, tel sessiz kalır. Üçüncü dokunuş: yeniden boş. Başka bir perde parmağı kaydırır.",
+    ar: "النقرة الثانية: X، يبقى الوتر صامتًا. النقرة الثالثة: يفرغ الموضع من جديد. والنقر على حاجز آخر ينقل الإصبع."
   }
 });

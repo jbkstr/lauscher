@@ -108,7 +108,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <h3>Déroulement d’une série</h3>
       <ul class="article-steps-list">
         <li><strong>1. Lis :</strong> La scène nomme une note ou un accord. Le manche est orienté comme la tablature, la corde aiguë en haut.</li>
-        <li><strong>2. Place :</strong> Touche une corde et une case. Chaque touche sonne. Touche encore pour lever le doigt, ou touche une autre case de la même corde pour le déplacer.</li>
+        <li><strong>2. Place :</strong> Touche une corde et une case. Chaque note sonne. Pour les accords, une deuxième touche transforme la note en <strong>X</strong> : tu ne joues pas cette corde. La troisième vide de nouveau l’endroit. Une autre case de la même corde déplace le doigt.</li>
         <li><strong>3. Vérifie :</strong> Les notes comptent tout de suite. Pour les accords, touche <strong>Vérifier</strong> dès que ton doigté est prêt.</li>
         <li><strong>4. Erreurs :</strong> Seul ce qui ne convient pas est marqué. <strong>Recherché</strong> te fait alors entendre comment l’accord doit sonner. <strong>Suivant</strong> donne la solution.</li>
       </ul>
@@ -128,19 +128,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>Seulement les notes de l’accord :</strong> Aucune note étrangère, et aucune ne manque. Dans les accords de septième, la quinte peut manquer, comme dans le C7 habituel.</li>
         <li><strong>Fondamentale en bas :</strong> La note la plus grave est la fondamentale.</li>
         <li><strong>Jouable :</strong> Quatre doigts suffisent. Le doigté n’a pas besoin d’être le plus connu, et trois cordes suffisent souvent.</li>
-        <li><strong>Cordes non touchées :</strong> Elles restent muettes.</li>
+        <li><strong>Cordes muettes :</strong> Une corde avec un X et une corde non touchée comptent pareil, aucune ne sonne. Le X t’aide à réfléchir, mais il n’est pas obligatoire. Une corde à vide qui sonne porte le 0.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Avec le clavier</h4>
-        <p>Les flèches te déplacent sur le manche, Entrée ou Espace place une note, Suppr vide la corde. Si les raccourcis clavier sont activés, un chiffre place directement cette case sur la corde actuelle.</p>
+        <p>Les flèches te déplacent sur le manche, Entrée ou Espace touche l’endroit choisi, Suppr vide la corde. Si les raccourcis clavier sont activés, un chiffre place directement cette case sur la corde actuelle.</p>
       </div>
     `,
     es: `
       <h3>Cómo es una ronda</h3>
       <ul class="article-steps-list">
         <li><strong>1. Lee:</strong> El escenario nombra una nota o un acorde. El mástil está orientado como la tablatura, con la cuerda aguda arriba.</li>
-        <li><strong>2. Coloca:</strong> Toca una cuerda y un traste. Cada toque suena. Vuelve a tocar para levantar el dedo, o toca otro traste de la misma cuerda para moverlo.</li>
+        <li><strong>2. Coloca:</strong> Toca una cuerda y un traste. Cada nota suena. En los acordes, un segundo toque convierte la nota en una <strong>X</strong>: esa cuerda no se toca. El tercer toque vuelve a vaciar el sitio. Otro traste de la misma cuerda mueve el dedo.</li>
         <li><strong>3. Comprueba:</strong> Las notas cuentan al momento. En los acordes, toca <strong>Comprobar</strong> cuando tu posición esté lista.</li>
         <li><strong>4. Errores:</strong> Solo se marca lo que no encaja. Con <strong>Buscado</strong> oyes entonces cómo debe sonar el acorde. Con <strong>Siguiente</strong> ves la solución.</li>
       </ul>
@@ -160,19 +160,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>Solo notas del acorde:</strong> No sobra ninguna nota y no falta ninguna. En los acordes de séptima puede faltar la quinta, como en el C7 habitual.</li>
         <li><strong>Fundamental abajo:</strong> La nota más grave es la fundamental.</li>
         <li><strong>Se puede tocar:</strong> Bastan cuatro dedos. No tiene que ser la posición más conocida, y a menudo bastan tres cuerdas.</li>
-        <li><strong>Cuerdas sin tocar:</strong> No suenan.</li>
+        <li><strong>Cuerdas mudas:</strong> Una cuerda con X y una cuerda sin marcar cuentan igual, ninguna suena. La X te ayuda a pensar, pero no es obligatoria. Una cuerda al aire que suena lleva el 0.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Con el teclado</h4>
-        <p>Las flechas te mueven por el mástil, Intro o la barra espaciadora coloca una nota y Supr vacía la cuerda. Si los atajos de teclado están activados, un número coloca directamente ese traste en la cuerda actual.</p>
+        <p>Las flechas te mueven por el mástil, Intro o la barra espaciadora toca el sitio elegido y Supr vacía la cuerda. Si los atajos de teclado están activados, un número coloca directamente ese traste en la cuerda actual.</p>
       </div>
     `,
     it: `
       <h3>Come si svolge un turno</h3>
       <ul class="article-steps-list">
         <li><strong>1. Leggi:</strong> Il palco nomina una nota o un accordo. La tastiera è orientata come la tablatura, con la corda acuta in alto.</li>
-        <li><strong>2. Posiziona:</strong> Tocca una corda e un tasto. Ogni tocco suona. Tocca di nuovo per togliere il dito, oppure un altro tasto della stessa corda per spostarlo.</li>
+        <li><strong>2. Posiziona:</strong> Tocca una corda e un tasto. Ogni nota suona. Negli accordi un secondo tocco trasforma la nota in una <strong>X</strong>: questa corda non si suona. Il terzo tocco svuota di nuovo il punto. Un altro tasto della stessa corda sposta il dito.</li>
         <li><strong>3. Verifica:</strong> Le note contano subito. Con gli accordi tocca <strong>Verifica</strong> quando la tua posizione è pronta.</li>
         <li><strong>4. Errori:</strong> Viene segnato solo ciò che non va. Con <strong>Cercato</strong> senti allora come deve suonare l’accordo. Con <strong>Avanti</strong> vedi la soluzione.</li>
       </ul>
@@ -192,19 +192,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>Solo note dell’accordo:</strong> Nessuna nota è di troppo e nessuna manca. Negli accordi di settima può mancare la quinta, come nel solito C7.</li>
         <li><strong>Fondamentale in basso:</strong> La nota più grave è la fondamentale.</li>
         <li><strong>Suonabile:</strong> Bastano quattro dita. Non deve essere la posizione più nota, e spesso bastano tre corde.</li>
-        <li><strong>Corde non toccate:</strong> Restano mute.</li>
+        <li><strong>Corde mute:</strong> Una corda con la X e una corda non toccata contano allo stesso modo, nessuna delle due suona. La X ti aiuta a ragionare, ma non è obbligatoria. Una corda a vuoto che suona porta lo 0.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Con la tastiera del computer</h4>
-        <p>Le frecce ti spostano sul manico, Invio o la barra spaziatrice posiziona una nota, Canc svuota la corda. Se le scorciatoie da tastiera sono attive, una cifra imposta direttamente quel tasto sulla corda attuale.</p>
+        <p>Le frecce ti spostano sul manico, Invio o la barra spaziatrice tocca il punto scelto, Canc svuota la corda. Se le scorciatoie da tastiera sono attive, una cifra imposta direttamente quel tasto sulla corda attuale.</p>
       </div>
     `,
     pl: `
       <h3>Jak przebiega runda</h3>
       <ul class="article-steps-list">
         <li><strong>1. Przeczytaj:</strong> Scena podaje dźwięk lub akord. Gryf leży tak jak w tabulaturze, z wysoką struną na górze.</li>
-        <li><strong>2. Ustaw:</strong> Dotknij struny i progu. Każde dotknięcie brzmi. Stuknij ponownie, aby zdjąć palec, albo inny próg na tej samej strunie, aby go przesunąć.</li>
+        <li><strong>2. Ustaw:</strong> Dotknij struny i progu. Każdy dźwięk brzmi. Przy akordach drugie stuknięcie zamienia dźwięk w <strong>X</strong>: tej struny nie grasz. Trzecie stuknięcie znów opróżnia pole. Inny próg na tej samej strunie przesuwa palec.</li>
         <li><strong>3. Sprawdź:</strong> Dźwięki liczą się od razu. Przy akordach stuknij <strong>Sprawdź</strong>, gdy chwyt jest gotowy.</li>
         <li><strong>4. Błędy:</strong> Zaznaczone jest tylko to, co nie pasuje. Przycisk <strong>Szukane</strong> pozwala wtedy usłyszeć, jak akord ma brzmieć. Przycisk <strong>Dalej</strong> pokazuje rozwiązanie.</li>
       </ul>
@@ -224,19 +224,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>Tylko dźwięki akordu:</strong> Żaden dźwięk nie jest obcy i żadnego nie brakuje. W akordach septymowych może brakować kwinty, jak w typowym C7.</li>
         <li><strong>Dźwięk podstawowy na dole:</strong> Najniższy dźwięk to dźwięk podstawowy.</li>
         <li><strong>Da się zagrać:</strong> Wystarczą cztery palce. Nie musi to być najbardziej znany chwyt, a trzy struny często wystarczą.</li>
-        <li><strong>Niedotknięte struny:</strong> Pozostają nieme.</li>
+        <li><strong>Nieme struny:</strong> Struna z X i struna niedotknięta liczą się tak samo, żadna nie brzmi. X pomaga w myśleniu, ale nie jest obowiązkowy. Pusta struna, która brzmi, ma 0.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Z klawiaturą</h4>
-        <p>Strzałki przesuwają cię po gryfie, Enter lub spacja ustawia dźwięk, a Delete czyści strunę. Gdy skróty klawiszowe są włączone, cyfra od razu ustawia ten próg na bieżącej strunie.</p>
+        <p>Strzałki przesuwają cię po gryfie, Enter lub spacja stuka w wybrane pole, a Delete czyści strunę. Gdy skróty klawiszowe są włączone, cyfra od razu ustawia ten próg na bieżącej strunie.</p>
       </div>
     `,
     tr: `
       <h3>Bir tur nasıl ilerler?</h3>
       <ul class="article-steps-list">
         <li><strong>1. Oku:</strong> Sahne bir ses ya da akor söyler. Klavye tabdaki gibi durur, tiz tel üsttedir.</li>
-        <li><strong>2. Yerleştir:</strong> Bir tele ve perdeye dokun. Her dokunuş ses verir. Parmağı kaldırmak için yeniden dokun, kaydırmak için aynı telde başka bir perdeye dokun.</li>
+        <li><strong>2. Yerleştir:</strong> Bir tele ve perdeye dokun. Her nota ses verir. Akorlarda ikinci dokunuş notayı <strong>X</strong> yapar: Bu teli çalmazsın. Üçüncü dokunuş yeri yeniden boşaltır. Aynı telde başka bir perde parmağı kaydırır.</li>
         <li><strong>3. Kontrol et:</strong> Tek sesler hemen sayılır. Akorlarda basışın hazır olunca <strong>Kontrol et</strong> düğmesine dokun.</li>
         <li><strong>4. Hatalar:</strong> Yalnızca uymayan işaretlenir. <strong>Aranan</strong> ile akorun nasıl duyulması gerektiğini dinlersin. <strong>İleri</strong> sana çözümü gösterir.</li>
       </ul>
@@ -256,19 +256,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>Yalnızca akor sesleri:</strong> Yabancı ses yoktur ve hiçbiri eksik değildir. Yedili akorlarda beşli eksik olabilir, alışılmış C7’deki gibi.</li>
         <li><strong>Kök ses altta:</strong> En pes ses kök sestir.</li>
         <li><strong>Çalınabilir:</strong> Dört parmak yeter. En bilinen basış olması gerekmez ve çoğu zaman üç tel yeter.</li>
-        <li><strong>Dokunulmayan teller:</strong> Sessiz kalır.</li>
+        <li><strong>Sessiz teller:</strong> X’li tel ile dokunulmayan tel aynı sayılır, ikisi de ses vermez. X düşünmene yardım eder ama zorunlu değildir. Ses veren boş telde 0 yazar.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Bilgisayar klavyesiyle</h4>
-        <p>Ok tuşları seni gitar klavyesinde gezdirir, Enter veya boşluk tuşu sesi yerleştirir, Delete teli boşaltır. Klavye kısayolları açıksa bir rakam, o perdeyi doğrudan geçerli tele yerleştirir.</p>
+        <p>Ok tuşları seni gitar klavyesinde gezdirir, Enter veya boşluk tuşu seçili yere dokunur, Delete teli boşaltır. Klavye kısayolları açıksa bir rakam, o perdeyi doğrudan geçerli tele yerleştirir.</p>
       </div>
     `,
     uk: `
       <h3>Як проходить раунд</h3>
       <ul class="article-steps-list">
         <li><strong>1. Читай:</strong> Сцена називає ноту або акорд. Гриф розташований як у табулатурі, висока струна вгорі.</li>
-        <li><strong>2. Став:</strong> Торкнися струни й ладу. Кожен дотик звучить. Торкнися ще раз, щоб забрати палець, або іншого ладу на тій самій струні, щоб його пересунути.</li>
+        <li><strong>2. Став:</strong> Торкнися струни й ладу. Кожна нота звучить. В акордах другий дотик перетворює ноту на <strong>X</strong>: на цій струні ти не граєш. Третій дотик знову очищає поле. Інший лад на тій самій струні пересуває палець.</li>
         <li><strong>3. Перевіряй:</strong> Ноти зараховуються одразу. В акордах натисни <strong>Перевірити</strong>, щойно позиція готова.</li>
         <li><strong>4. Помилки:</strong> Позначається лише те, що не підходить. Кнопка <strong>Шукаємо</strong> тоді дає почути, як має звучати акорд. Кнопка <strong>Далі</strong> показує розв’язок.</li>
       </ul>
@@ -288,19 +288,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>Лише звуки акорду:</strong> Немає зайвих звуків, і жодного не бракує. У септакордах може бракувати квінти, як у звичному C7.</li>
         <li><strong>Основний тон унизу:</strong> Найнижчий звук є основним тоном.</li>
         <li><strong>Можна зіграти:</strong> Досить чотирьох пальців. Це не мусить бути найвідоміша позиція, і часто досить трьох струн.</li>
-        <li><strong>Незачеплені струни:</strong> Вони мовчать.</li>
+        <li><strong>Німі струни:</strong> Струна з X і незачеплена струна рахуються однаково, обидві не звучать. X допомагає міркувати, але він не обов’язковий. Відкрита струна, що звучить, має 0.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>З клавіатурою</h4>
-        <p>Стрілки пересувають тебе по грифу, Enter або пробіл ставить ноту, Delete очищає струну. Якщо клавіатурні скорочення ввімкнено, цифра одразу ставить цей лад на поточній струні.</p>
+        <p>Стрілки пересувають тебе по грифу, Enter або пробіл торкається вибраного поля, Delete очищає струну. Якщо клавіатурні скорочення ввімкнено, цифра одразу ставить цей лад на поточній струні.</p>
       </div>
     `,
     ur: `
       <h3>ایک راؤنڈ کیسے چلتا ہے</h3>
       <ul class="article-steps-list">
         <li><strong>1. پڑھیں:</strong> اسٹیج ایک سُر یا کارڈ کا نام دیتا ہے۔ فریٹ بورڈ ٹیب کی طرح رکھا ہے، اونچا تار اوپر۔</li>
-        <li><strong>2. رکھیں:</strong> تار اور فریٹ پر ٹیپ کریں۔ ہر ٹیپ بجتا ہے۔ دوبارہ ٹیپ کرنے سے انگلی ہٹ جاتی ہے، اسی تار کے دوسرے فریٹ پر ٹیپ کرنے سے وہاں سرک جاتی ہے۔</li>
+        <li><strong>2. رکھیں:</strong> تار اور فریٹ پر ٹیپ کریں۔ ہر سُر بجتا ہے۔ کارڈز میں دوسرا ٹیپ سُر کو <strong>X</strong> بنا دیتا ہے: یہ تار آپ نہیں بجاتے۔ تیسرا ٹیپ جگہ کو پھر خالی کر دیتا ہے۔ اسی تار کے دوسرے فریٹ پر ٹیپ کرنے سے انگلی وہاں سرک جاتی ہے۔</li>
         <li><strong>3. جانچیں:</strong> سُر فوراً شمار ہوتے ہیں۔ کارڈز میں جب گرفت تیار ہو تو <strong>جانچیں</strong> پر ٹیپ کریں۔</li>
         <li><strong>4. غلطیاں:</strong> صرف وہی نشان زد ہوتا ہے جو درست نہیں۔ پھر <strong>مطلوبہ</strong> سے آپ سنتے ہیں کہ کارڈ کو کیسا بجنا چاہیے۔ <strong>اگلا</strong> سے حل دکھائی دیتا ہے۔</li>
       </ul>
@@ -320,19 +320,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>صرف کارڈ کے سُر:</strong> کوئی سُر باہر کا نہیں اور کوئی کم نہیں۔ سیونتھ کارڈز میں ففتھ چھوٹ سکتا ہے، جیسے عام C7 میں۔</li>
         <li><strong>جڑ سب سے نیچے:</strong> سب سے نیچا سُر کارڈ کی جڑ ہے۔</li>
         <li><strong>بجانے کے قابل:</strong> چار انگلیاں کافی ہیں۔ سب سے مشہور گرفت ہونا ضروری نہیں، اور اکثر تین تار ہی کافی ہوتے ہیں۔</li>
-        <li><strong>جن تاروں کو نہ چھوا ہو:</strong> وہ خاموش رہتے ہیں۔</li>
+        <li><strong>خاموش تار:</strong> X والا تار اور وہ تار جسے نہ چھوا ہو برابر شمار ہوتے ہیں، دونوں نہیں بجتے۔ X سوچنے میں مدد دیتا ہے، مگر لازمی نہیں۔ جو کھلا تار بجتا ہے اس پر 0 لکھا ہوتا ہے۔</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>کی بورڈ کے ساتھ</h4>
-        <p>تیر والی کلیدیں آپ کو فریٹ بورڈ پر حرکت دیتی ہیں، Enter یا اسپیس سُر رکھتا ہے، Delete تار خالی کرتا ہے۔ اگر کی بورڈ شارٹ کٹس آن ہوں تو عدد والی کلید موجودہ تار پر سیدھا وہی فریٹ رکھ دیتی ہے۔</p>
+        <p>تیر والی کلیدیں آپ کو فریٹ بورڈ پر حرکت دیتی ہیں، Enter یا اسپیس منتخب جگہ پر ٹیپ کرتا ہے، Delete تار خالی کرتا ہے۔ اگر کی بورڈ شارٹ کٹس آن ہوں تو عدد والی کلید موجودہ تار پر سیدھا وہی فریٹ رکھ دیتی ہے۔</p>
       </div>
     `,
     ar: `
       <h3>كيف تسير الجولة</h3>
       <ul class="article-steps-list">
         <li><strong>1. اقرأ:</strong> تذكر المنصة نغمة أو تآلفًا. رقبة الجيتار مرتّبة كما في التابلاتشر، والوتر الحادّ في الأعلى.</li>
-        <li><strong>2. ضع:</strong> انقر على وتر وحاجز. كل نقرة تُسمع. انقر مرة أخرى لرفع الإصبع، أو على حاجز آخر من الوتر نفسه لنقله.</li>
+        <li><strong>2. ضع:</strong> انقر على وتر وحاجز. كل نغمة تُسمع. في التآلفات تحوّل النقرة الثانية النغمة إلى <strong>X</strong>: هذا الوتر لا تعزفه. والنقرة الثالثة تُفرغ الموضع من جديد. والنقر على حاجز آخر من الوتر نفسه ينقل الإصبع.</li>
         <li><strong>3. تحقّق:</strong> تُحتسب النغمات فورًا. أما في التآلفات فانقر على <strong>تحقّق</strong> عندما تصبح مسكتك جاهزة.</li>
         <li><strong>4. الأخطاء:</strong> لا يُعلَّم إلا ما لا يناسب. وبزر <strong>مطلوب</strong> تسمع عندها كيف يجب أن يكون صوت التآلف. وبزر <strong>التالي</strong> يظهر لك الحل.</li>
       </ul>
@@ -352,12 +352,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>نغمات التآلف فقط:</strong> لا نغمة غريبة ولا نغمة ناقصة. في التآلفات السباعية يمكن أن تغيب الخامسة، كما في C7 المعتاد.</li>
         <li><strong>النغمة الأساسية في الأسفل:</strong> أخفض نغمة هي النغمة الأساسية.</li>
         <li><strong>قابلة للعزف:</strong> تكفي أربع أصابع. ليس من الضروري أن تكون المسكة الأشهر، وغالبًا ما تكفي ثلاثة أوتار.</li>
-        <li><strong>الأوتار التي لم تلمسها:</strong> تبقى صامتة.</li>
+        <li><strong>الأوتار الصامتة:</strong> الوتر الذي عليه X والوتر الذي لم تلمسه يُحتسبان بالطريقة نفسها، فكلاهما لا يُسمع. تساعدك علامة X على التفكير، لكنها ليست إلزامية. أما الوتر المطلق الذي يُسمع فيحمل الرقم 0.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>باستخدام لوحة المفاتيح</h4>
-        <p>تنقلك الأسهم على رقبة الجيتار، ويضع Enter أو مفتاح المسافة نغمة، ويُفرغ Delete الوتر. وإذا كانت اختصارات لوحة المفاتيح مفعّلة، يضع الرقم الحاجز مباشرة على الوتر الحالي.</p>
+        <p>تنقلك الأسهم على رقبة الجيتار، وينقر Enter أو مفتاح المسافة على الموضع المحدد، ويُفرغ Delete الوتر. وإذا كانت اختصارات لوحة المفاتيح مفعّلة، يضع الرقم الحاجز مباشرة على الوتر الحالي.</p>
       </div>
     `
   })

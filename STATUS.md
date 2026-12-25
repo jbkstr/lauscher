@@ -4,23 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 25.12.2026, Account 1 · `main` bei PR 100 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 25.12.2026, Account 1 · `main` bei PR 101 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 25.12.2026 | Account 1 | „Griffe setzen“, Akkordstufen: zweiter Tipp macht ein X (nicht gespielt), dritter leert | [101](https://github.com/jbkstr/lauscher/pull/101) |
 | 25.12.2026 | Account 1 | Release `0.63.0-beta` (Build 82) | [100](https://github.com/jbkstr/lauscher/pull/100) |
 | 25.12.2026 | Account 1 | Glas-Design für Kopfzeile, Umschalter, Suchfelder und Auswahlmenüs in Übungen | [99](https://github.com/jbkstr/lauscher/pull/99) |
 | 25.12.2026 | Account 1 | Knöpfe, Regler und Schalter im Glas-Design, Kapsel unter Android höher | [98](https://github.com/jbkstr/lauscher/pull/98) |
 | 25.12.2026 | Account 1 | MIDI-Keyboard bleibt nach dem Verlassen der App still, Ergebnisse des Gerätetests | [97](https://github.com/jbkstr/lauscher/pull/97) |
-| 25.12.2026 | Account 1 | Untere Leiste als schwebende Glas-Kapsel, Schalter „Transparenz reduzieren“ | [96](https://github.com/jbkstr/lauscher/pull/96) |
 
 ## Gerade in Arbeit
 
-- **Griffe setzen: Ton, X, leer** (Account 1, Zweig `claude/project-thread-fgyreq`): In den Akkordstufen macht der zweite Tipp ein X, der dritte leert. Fertig: Code, Tests, DE+EN. Offen: acht Übersetzungen (auch Schritt 2, „Stumme Saiten“ und Tastatur in `knowledge/guides/15-tablature-place.js`, dort steht noch der alte Ablauf), Pull Request
-
-Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
