@@ -276,6 +276,28 @@ module.exports = (t) => {
     assert.equal(evaluate(triplet, triplet.map(b => (b + 1 / 3) * beat), 70).passed, false);
   });
 
+  t.test("Nachklopfen: Der Hinweis nennt zu früh, zu spät, fehlende und zu viele Schläge", () => {
+    const beat = 667;
+    const diagnose = (beats, taps) => {
+      const res = sb.evaluateRhythmTaps(beats.map(b => ({ relMs: b * beat, beatIdx: b })), taps.map(b => b * beat), 80, { barMs: 4 * beat });
+      const found = sb.diagnoseRhythmTaps(res, beat);
+      return { kind: found.kind, found, hint: found.kind && sb.getRhythmTapHint(found) };
+    };
+    const all = [0, 1, 2, 3];
+    assert.equal(diagnose(all, all).kind, null);
+    assert.equal(diagnose(all, []).kind, "empty");
+    const early = diagnose(all, [0, 1, 1.65, 3]);
+    assert.equal(early.kind, "early");
+    assert.match(early.hint, /^Zu früh bei Schlag 3\./);
+    assert.deepEqual([1, 2].map(i => sb.getRhythmTapMissLabel(early.found, i)), ["Verpasst", "Zu früh"]);
+    const late = diagnose(all, [0, 1.35, 2, 3]);
+    assert.equal(late.kind, "late");
+    assert.match(late.hint, /^Zu spät bei Schlag 2\./);
+    assert.equal(diagnose(all, [0, 1.35, 1.65, 3]).kind, "mixed");
+    assert.equal(diagnose(all, [0, 1, 2]).kind, "missing");
+    assert.equal(diagnose([0, 1, 2], all).kind, "extra");
+  });
+
   t.test("Nachklopfen: Nach der Runde startet die Leertaste nicht aus Versehen neu, Abbruch setzt das Feld zurück", async (ctx) => {
     const { state } = setup(ctx);
     setModeLevel(state, "rhythm-tap", 1);

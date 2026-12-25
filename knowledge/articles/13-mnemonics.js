@@ -233,7 +233,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Two Instant Key-Signature Reading Shortcuts</h4>
           <ul class="article-steps-list">
-            <li><strong>For Sharps (♯):</strong> The <em>last sharp on the right</em> is always the <strong>leading tone (Ti / 7th degree)</strong>. Go up <strong>one half step</strong> to name the Major key! (Example: Last sharp is <em>C♯</em> → one half step up = <strong>D Major</strong>).</li>
+            <li><strong>For Sharps (♯):</strong> The <em>last sharp on the right</em> is always the <strong>leading tone (Ti / 7th degree)</strong>. Go up <strong>one semitone</strong> to name the Major key! (Example: Last sharp is <em>C♯</em> → one semitone up = <strong>D Major</strong>).</li>
             <li><strong>For Flats (♭):</strong> The <em>second-to-last flat</em> directly names the Major key! (Example: 3 flats = B♭, <strong>E♭</strong>, A♭ → <strong>E♭ Major</strong>. Only 1♭ = <strong>F Major</strong> stands alone).</li>
             <li><strong>Relative Minor Key:</strong> Drop <strong>3 semitones (a minor 3rd) down</strong> from the Major root (C Major → A minor, G Major → E minor).</li>
           </ul>

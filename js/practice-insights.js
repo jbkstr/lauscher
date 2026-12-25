@@ -438,7 +438,7 @@ function buildFocusDrillCompletionFeedback(drill) {
     let label = "";
     try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
     if (label) {
-      return tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label });
+      return tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognized {item} on the first try both times after a mix-up.", { item: label });
     }
   }
 
@@ -641,7 +641,7 @@ function renderPracticeCalendar() {
     const level = practiced ? getPracticeDayLevel(daySeconds[key], count) : 0;
     const dateLabel = formatPracticeCalendarDate(date, { weekday: "long", day: "numeric", month: "long" });
     const detail = practiced
-      ? (count > 0 ? tf("Gelöste Aufgaben: {n}", "Solved tasks: {n}", { n: count }) : tr("Geübt", "Practised"))
+      ? (count > 0 ? tf("Gelöste Aufgaben: {n}", "Solved tasks: {n}", { n: count }) : tr("Geübt", "Practiced"))
       : (hasExam ? tr("Mit Prüfung", "With exam") : tr("Kein Eintrag", "No entry"));
     const cls = [
       "practice-cal-day",
@@ -1075,7 +1075,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
       ? `
         <section class="practice-day-section">
           <div class="exam-sec-head">
-            <h4 class="exam-sec-title">${escapeHtml(tr("Geübte Bereiche", "Practised areas"))}</h4>
+            <h4 class="exam-sec-title">${escapeHtml(tr("Geübte Bereiche", "Practiced areas"))}</h4>
           </div>
           <div class="exam-card-group">
             ${categoryRows.map(group => {

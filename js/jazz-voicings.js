@@ -226,7 +226,7 @@ const JAZZ_TUTORIAL = {
       tr("Bei einer großen Terz entscheidet die Septime zwischen 7 und maj7.", "With a major third, the seventh tells 7 and maj7 apart."),
       tr("Mit „Einzeltöne“ hörst du den Akkord zerlegt. Das zählt als Hilfe.", "Use “Single notes” to hear the chord broken up. This counts as help.")
     ],
-    startCta: () => tr("Gemeinsam üben", "Practise together")
+    startCta: () => tr("Gemeinsam üben", "Practice together")
   },
   buildCuratedExample: () => buildJazzExercise(1, "C", 0, "7"),
   guided: {

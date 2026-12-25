@@ -50,7 +50,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
 
       <div class="article-highlight-box">
         <h4>Grundton-Fläche, Anker-Quinte &amp; A/B Vergleich</h4>
-        <p>Vergleiche Modi anfangs parallel vom <strong>selben Grundton</strong> (z. B. <strong>C-Ionisch</strong> vs. <strong>C-Mixolydisch</strong>). Über den Button <strong>„Grundton-Fläche: An/Aus“</strong> unterlegst du jede Aufgabe mit einer durchgehenden Streicher-Fläche; ein Tipp auf <strong>„Anker-Quinte“</strong> (oder die linke Karte) ruft den neutralen Quintrahmen auf, und nach einem Irrtum vergleicht <strong>A/B Vergleich</strong> beide Modi direkt über demselben Grundton. Auch <strong>Loop</strong>, <strong>Nur Hören</strong> und eine 3-stufige <strong>Kategorie-Prüfung</strong> stehen bereit.</p>
+        <p>Vergleiche Modi anfangs parallel vom <strong>selben Grundton</strong> (z. B. <strong>C-Ionisch</strong> vs. <strong>C-Mixolydisch</strong>). Über den Button <strong>„Grundton-Fläche: An/Aus“</strong> unterlegst du jede Aufgabe mit einer durchgehenden Streicher-Fläche; ein Tipp auf <strong>„Anker-Quinte“</strong> (oder die linke Karte) ruft den neutralen Quintrahmen auf, und nach einem Irrtum vergleicht <strong>A/B Vergleich</strong> beide Modi direkt über demselben Grundton. Auch <strong>Loop</strong>, <strong>Nur hören</strong> und eine 3-stufige <strong>Kategorie-Prüfung</strong> stehen bereit.</p>
       </div>
     `,
     en: `

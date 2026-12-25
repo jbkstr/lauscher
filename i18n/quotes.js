@@ -161,7 +161,7 @@ registerColocatedQuotes([
     ar: { cat: "أهلاً بك", text: "«هل أحميت صوتك؟ في قسم ‹الغناء› يأخذك إحماء من خمس دقائق من الهمهمة اللطيفة حتى صوت الجوقة!»" }
   },
   {
-    de: { cat: "Willkommen", text: "„Keine Hand frei zum Tippen? Schalte einfach ‚Nur Hören‘ ein und lass dir die Übungen entspannt zum Mitdenken vorspielen!“" },
+    de: { cat: "Willkommen", text: "„Keine Hand frei zum Tippen? Schalte einfach ‚Nur hören‘ ein und lass dir die Übungen entspannt zum Mitdenken vorspielen!“" },
     en: { cat: "Welcome", text: "“Hands busy? Flip on ‘Listen Only’ and let exercises play seamlessly while you train your ear mentally!”" },
     fr: { cat: "Bienvenue", text: "« Pas les mains libres pour toucher l’écran ? Active « Écoute seule » et laisse les exercices défiler calmement pour ton oreille ! »" },
     es: { cat: "Bienvenida", text: "«¿No tienes las manos libres para tocar la pantalla? Activa «Solo escuchar» y deja que los ejercicios pasen con calma para tu oído.»" },
@@ -1362,7 +1362,7 @@ registerColocatedQuotes([
   },
   {
     de: { cat: "Willkommen", text: "„Keine Lust zu überlegen, was du heute übst? Starte oben einfach deine Tagesrunde – in 3, 5 oder 10 Minuten führt sie dich durch Aufwärmen, Feinschliff und etwas Neues.“" },
-    en: { cat: "Welcome", text: "“Don’t feel like deciding what to practise today? Just start your Daily Round above — in 3, 5 or 10 minutes it guides you through warm-up, fine-tuning and something new.”" },
+    en: { cat: "Welcome", text: "“Don’t feel like deciding what to practice today? Just start your Daily Round above — in 3, 5 or 10 minutes it guides you through warm-up, fine-tuning and something new.”" },
     fr: { cat: "Bienvenue", text: "« Pas envie de choisir quoi travailler aujourd’hui ? Lance ta séance du jour ci-dessus : en 3, 5 ou 10 minutes, elle mêle échauffement, peaufinage et nouveauté. »" },
     es: { cat: "Bienvenida", text: "«¿Sin ganas de decidir qué practicar hoy? Inicia tu Ronda diaria arriba: en 3, 5 o 10 minutos te guía por calentamiento, pulido y algo nuevo.»" },
     it: { cat: "Benvenuto", text: "«Non sai cosa esercitare oggi? Avvia il Giro del giorno qui sopra: in 3, 5 o 10 minuti ti guida tra riscaldamento, rifinitura e una novità.»" },
@@ -1410,7 +1410,7 @@ registerColocatedQuotes([
   },
   {
     de: { cat: "Tipp", text: "„Ein Häkchen auf einer Übungsstufe zeigt dir, dass sie wirklich sitzt – und wer lieber ganz ohne Fortschrittshinweise übt, schaltet sie in den Einstellungen einfach ab.“" },
-    en: { cat: "Tip", text: "“A check mark on an exercise level means it really sits firmly — and if you prefer practising with zero progress hints, you can switch them off in Settings.”" },
+    en: { cat: "Tip", text: "“A check mark on an exercise level means it really sits firmly — and if you prefer practicing with zero progress hints, you can switch them off in Settings.”" },
     fr: { cat: "Astuce", text: "« Une coche sur un niveau indique qu’il est bien acquis — et si tu préfères pratiquer sans aucun indice de progression, désactive-les dans les réglages. »" },
     es: { cat: "Consejo", text: "«Una marca de verificación en un nivel indica que ya lo dominas; y si prefieres practicar sin avisos de progreso, puedes desactivarlos en Ajustes.»" },
     it: { cat: "Consiglio", text: "«Un segno di spunta su un livello indica che è ormai saldo — e se preferisci esercitarti senza indicatori di progresso, puoi disattivarli nelle Impostazioni.»" },
@@ -1542,7 +1542,7 @@ registerColocatedQuotes([
   },
   {
     de: { cat: "Tipp", text: "„Segno, Coda, sforzato oder ritardando? Im Notenbereich trainierst du jetzt auch Symbole, Spielanweisungen und Sprungzeichen – inklusive Klangbeispielen im Wissen!“" },
-    en: { cat: "Tip", text: "“Segno, Coda, sforzato or ritardando? In Reading Music you can now practise symbols, performance markings and jump signs too — complete with audio examples in Knowledge!”" },
+    en: { cat: "Tip", text: "“Segno, Coda, sforzato or ritardando? In Reading Music you can now practice symbols, performance markings and jump signs too — complete with audio examples in Knowledge!”" },
     fr: { cat: "Astuce", text: "« Segno, Coda, sforzato ou ritardando ? Dans Lecture de notes, tu entraînes aussi symboles, nuances et signes de reprise — avec exemples sonores dans Savoir ! »" },
     es: { cat: "Consejo", text: "«¿Segno, Coda, sforzato o ritardando? En Lectura musical también practicas símbolos, indicaciones y signos de salto, ¡con ejemplos sonoros en Conocimiento!»" },
     it: { cat: "Consiglio", text: "«Segno, Coda, sforzato o ritardando? In Lettura musicale alleni anche simboli, segni espressivi e salti — con esempi audio nella sezione Conoscenza!»" },
@@ -1578,7 +1578,7 @@ registerColocatedQuotes([
   },
   {
     de: { cat: "Tipp", text: "„Lieber ganz schlicht beim Üben? In den Einstellungen warten ruhige Themes wie ‚Ambient‘ – und selbst meinen Bühnen-Sticker kannst du dort jederzeit ausblenden.“" },
-    en: { cat: "Tip", text: "“Prefer a super minimal look while practising? Settings has calm themes like ‘Ambient’ — and you can even hide my stage sticker there whenever you like.”" },
+    en: { cat: "Tip", text: "“Prefer a super minimal look while practicing? Settings has calm themes like ‘Ambient’ — and you can even hide my stage sticker there whenever you like.”" },
     fr: { cat: "Astuce", text: "« Tu préfères un style très épuré pour t’entraîner ? Les réglages proposent des thèmes sobres comme « Ambient » — et tu peux même y masquer mon autocollant de scène. »" },
     es: { cat: "Consejo", text: "«¿Prefieres un aspecto bien sobrio al practicar? En Ajustes tienes temas tranquilos como «Ambient», e incluso puedes ocultar allí mi pegatina en el escenario.»" },
     it: { cat: "Consiglio", text: "«Preferisci uno stile essenziale mentre ti eserciti? Nelle Impostazioni trovi temi pacati come «Ambient» — e puoi persino nascondere il mio sticker sul palco.»" },
@@ -1601,7 +1601,7 @@ registerColocatedQuotes([
     ar: { cat: "أهلاً بك", text: "«جديد في Lauscher أو تريد لمحة سريعة؟ من الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» تجد دليلاً بسيطاً يشرح كل أقسام التطبيق.»" }
   },
   {
-    de: { cat: "Tipp", text: "„Fragst du dich, wofür Demo, Schleife, ‚Nur Hören‘ oder die vier Symbole unten da sind? Unter Einstellungen\u00a0→ ‚Über Lauscher‘\u00a0→ ‚Hilfe‘ ist alles kurz erklärt.“" },
+    de: { cat: "Tipp", text: "„Fragst du dich, wofür Demo, Schleife, ‚Nur hören‘ oder die vier Symbole unten da sind? Unter Einstellungen\u00a0→ ‚Über Lauscher‘\u00a0→ ‚Hilfe‘ ist alles kurz erklärt.“" },
     en: { cat: "Tip", text: "“Wondering what Demo, Loop, ‘Listen Only’, or the four icons at the bottom do? Open Settings\u00a0→ ‘About Lauscher’\u00a0→ ‘Help’ for a quick plain-language overview.”" },
     fr: { cat: "Astuce", text: "« Tu te demandes à quoi servent Démo, Boucle, « Écoute seule » ou les quatre icônes en bas ? Ouvre Paramètres\u00a0→ « À propos de Lauscher »\u00a0→ « Aide » pour tout voir en un clin d’œil. »" },
     es: { cat: "Consejo", text: "«¿Te preguntas para qué sirven Demo, Bucle, «Solo escuchar» o los cuatro iconos de abajo? Abre Ajustes\u00a0→ «Acerca de Lauscher»\u00a0→ «Ayuda» para verlo explicado en un momento.»" },

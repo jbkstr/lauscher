@@ -305,7 +305,7 @@ function formatSingSequenceFeedback(ex, res) {
       ? tf("Alle {n} Zieltöne waren da, plus 1 zusätzlicher Ton – sing nur die {n} Töne.", "All {n} target notes were there, plus 1 extra note — sing only the {n} notes.", { n: total })
       : tf("Alle {n} Zieltöne waren da, plus {k} zusätzliche Töne – sing nur die {n} Töne.", "All {n} target notes were there, plus {k} extra notes — sing only the {n} notes.", { n: total, k: res.majorExtraCount });
     return {
-      sub: tr("FAST!", "ALMOST!"),
+      sub: tr("NOCH NICHT GANZ", "NOT QUITE"),
       main,
       desc,
       announce: `${main}. ${desc}`
@@ -331,7 +331,7 @@ function formatSingSequenceFeedback(ex, res) {
   }
   const allClose = res.status === "partial" && hits >= Math.max(1, total - 1);
   return {
-    sub: allClose ? tr("FAST!", "ALMOST!") : tr("NOCHMAL PROBIEREN", "TRY AGAIN"),
+    sub: allClose ? tr("NOCH NICHT GANZ", "NOT QUITE") : tr("NOCH NICHT GANZ", "NOT QUITE"),
     main: ex.singTask?.promptKind === "start-note" ? tf("{hits}/{total} getroffen", "{hits}/{total} correct", { hits, total }) : countHeadline,
     desc: detail,
     announce: `${countHeadline}. ${detail}`
@@ -525,7 +525,7 @@ const SING_MELODY_TUTORIAL_RECIPE = {
   scaffold: {
     anchorText: () => tr("Erst zuhören, dann jeden Ton kurz halten – am Ende aufs Pad tippen oder kurz pausieren.", "Listen first, hold each note briefly — tap the pad or pause briefly when done."),
     compareAction: {
-      label: () => tr("Startton", "Start note"),
+      label: () => tr("Startton", "Starting Note"),
       onClick: (ex) => {
         if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
         if (Number.isFinite(ex?.singTask?.refMidi) && audioEngine?.isInitialized) {

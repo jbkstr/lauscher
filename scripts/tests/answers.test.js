@@ -642,16 +642,17 @@ module.exports = (t) => {
       said.length = 0;
       await act();
       const last = said[said.length - 1] || ["(keine Ansage)"];
-      assert.match(last[0], pattern, label);
+      assert.match(last[0], pattern, `${label}: ${last[0]}`);
       assert.strictEqual(last[1], timing, `${label}: ${last[0]}`);
     };
 
     let mech = mechanicFor(start("solfege", 1));
-    await expectSaid("Solfège falsch", mech.wrong, /^Noch nicht ganz\. .+\? Nein\./);
+    await expectSaid("Solfège falsch", mech.wrong, /^Noch nicht ganz\. .+ ist es nicht\./);
     await expectSaid("Solfège richtig", mech.correct, /^Richtig! .+\. \S+\.$/);
 
     mech = mechanicFor(start("notation-treble", 1));
-    await expectSaid("Notenlesen falsch", mech.wrong, /^Noch nicht ganz\. .+\? Nein\./);
+    await expectSaid("Notenlesen falsch", mech.wrong, /^Noch nicht ganz\. .+ ist es nicht\./);
+    assert.match(sb.document.getElementById("stageFunctionText").textContent, /^(Genau diese Linie|Auf der \d\. Linie liegt|Beachte das )/);
     const note = state.currentExercise.targetItem.displayName;
     await expectSaid("Notenlesen richtig", mech.correct, /^Richtig gelesen! /);
     assert.ok(said[0][0].includes(note), `nennt die gelesene Note ${note}, nicht schon die nächste: ${said[0][0]}`);
@@ -676,7 +677,7 @@ module.exports = (t) => {
       state.rhythmTapSession = { expectedEvents: [{ relMs: 0, beatIdx: 0 }, { relMs: 600, beatIdx: 1 }], tapsMs, beatMs: 600, phase: "tap" };
       sb.finishRhythmTapRound();
     };
-    await expectSaid("Klopfen daneben", tap([]), /^Nochmal versuchen\. 0\/2 Treffer\./);
+    await expectSaid("Klopfen daneben", tap([]), /^Noch nicht ganz\. 0\/2/);
     await expectSaid("Klopfen getroffen", tap([0, 600]), /^Perfekt getroffen! 2\/2\.$/);
 
     const sung = (res) => () => sb.applySingMatchResult(start("sing-interval", 1), res);

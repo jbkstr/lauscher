@@ -1364,8 +1364,8 @@ function evaluateVoiceListeningAnswer(ex, selectedKey, btnElement, options = {})
     target: ex.targetItem
   };
   setVoiceListeningStageText(
-    tr("NOCHMAL HINHÖREN", "LISTEN AGAIN"),
-    tf("Nicht {letter}", "Not {letter}", { letter: chosenLetter }),
+    tr("NOCH NICHT GANZ", "NOT QUITE"),
+    wrongAnswerText(chosenLetter),
     tr(
       "Höre den Satz nochmal oder nutze „Hilfe: Stimme“.",
       "Replay the passage or use “Help: Voice”."
@@ -1466,7 +1466,7 @@ const VOICE_LISTENING_TUTORIAL_RECIPE = {
         "After solving, switch directly between the full texture and the isolated target voice."
       )
     ],
-    startCta: () => tr("Gemeinsam üben", "Practise together")
+    startCta: () => tr("Gemeinsam üben", "Practice together")
   },
   buildCuratedExample: () => buildVoiceListeningTutorialDemo(),
   guided: {

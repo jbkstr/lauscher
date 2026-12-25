@@ -207,7 +207,7 @@ registerData("SOLFEGE_STEPS", [
     }),
     desc: text({
       "de": "Fa liegt nur einen Halbton über Mi! Dadurch wirkt auf Fa eine spürbare Schwerkraft nach unten: Er fällt zunächst nach Mi und wandert weiter über Re nach Do.",
-      "en": "Fa sits just a single half step above Mi! That tight semitone creates strong downward gravity: Fa drops into Mi first and walks home through Re to Do.",
+      "en": "Fa sits just one semitone above Mi! That tight step creates strong downward gravity: Fa drops into Mi first and walks home through Re to Do.",
       "fr": "Fa n’est qu’à un seul demi-ton au-dessus de Mi ! Ce pas serré crée une forte gravité descendante : Fa tombe d’abord sur Mi puis descend par Re jusqu’à Do.",
       "es": "¡Fa está a un solo semitono por encima de Mi! Ese paso estrecho crea una fuerte gravedad descendente: Fa cae primero en Mi y luego baja por Re hasta Do.",
       "it": "Fa si trova a un solo semitono sopra Mi! Quel passo stretto crea una forte gravità discendente: Fa cade prima su Mi e poi scende per Re fino a Do.",

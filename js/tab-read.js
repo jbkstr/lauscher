@@ -384,7 +384,7 @@ function evaluateTabReadAnswer(ex, key, btn, options = {}) {
     markTabReadAnswer(ex, btn, "err");
     setTabReadStage("stage-wrong", "thinking", [
       tr("NOCH NICHT GANZ", "NOT QUITE"),
-      tf("{note}? Nein", "{note}? No", { note: isStringTask ? getTabReadStringButtonText(Number(key), ex.instrument) : getTabReadPcName(Number(key)) }),
+      wrongAnswerText(isStringTask ? getTabReadStringButtonText(Number(key), ex.instrument) : getTabReadPcName(Number(key))),
       explainTabReadPlace(ex)
     ]);
     announceStageFeedback();

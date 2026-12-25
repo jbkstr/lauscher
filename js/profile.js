@@ -3073,7 +3073,7 @@ async function saveProfileBackupLocallyNow(json = buildVerifiedProfileBackupJSON
       }
     } catch (err) {
       if (isShareCancelError(err)) {
-        setSpaceBackupStatus(tr("Sicherung abgebrochen – es wurde nichts gespeichert.", "Backup cancelled – nothing was saved."), true, { toast: false });
+        setSpaceBackupStatus(tr("Sicherung abgebrochen – es wurde nichts gespeichert.", "Backup canceled – nothing was saved."), true, { toast: false });
         return;
       }
     }
@@ -3105,7 +3105,7 @@ async function shareProfileBackupNow(json = buildVerifiedProfileBackupJSON(), fi
   const shareTitle = tr("Lauscher-Profil sichern", "Back up Lauscher profile");
   const sharedMsg = `✓ ${tf("Profil-Sicherung geteilt ({file})", "Profile backup shared ({file})", { file: fileName })}`;
   const sharedToast = `✓ ${tr("Profil-Sicherung geteilt", "Profile backup shared")}`;
-  const cancelMsg = tr("Sicherung abgebrochen – es wurde nichts gespeichert.", "Backup cancelled – nothing was saved.");
+  const cancelMsg = tr("Sicherung abgebrochen – es wurde nichts gespeichert.", "Backup canceled – nothing was saved.");
 
   const fsPlugin = getCapacitorNativePlugin("Filesystem");
   const sharePlugin = getCapacitorNativePlugin("Share");

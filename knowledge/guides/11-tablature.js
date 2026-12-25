@@ -61,7 +61,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <div class="article-highlight-box">
         <h4>Ohne Ton üben</h4>
-        <p>Mit <strong>Notenton: An/Aus</strong> über den Antworten schaltest du den Ton nach der Antwort aus. <strong>Nur Hören</strong> spielt die Zahlen nacheinander vor und nennt dir die Lösung.</p>
+        <p>Mit <strong>Notenton: An/Aus</strong> über den Antworten schaltest du den Ton nach der Antwort aus. <strong>Nur hören</strong> spielt die Zahlen nacheinander vor und nennt dir die Lösung.</p>
       </div>
     `,
     en: `
@@ -84,7 +84,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Practising without sound</h4>
+        <h4>Practicing without sound</h4>
         <p>Use <strong>Note Audio: On/Off</strong> above the answers to mute the note after each answer. <strong>Listen Only</strong> plays the numbers one after another and tells you the answer.</p>
       </div>
     `,

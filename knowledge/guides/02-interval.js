@@ -84,7 +84,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <div class="article-highlight-box">
         <h4>Mitsingen, A/B Vergleich &amp; Prüfung</h4>
-        <p>Der Chip <strong>Mitsingen</strong> oben (mit optionaler Summ-Pause) hilft deiner Stimme, den Abstand zu erspüren. Unten spielt <strong>Ausgangston</strong> jederzeit den Startton; nach einem Irrtum vergleicht <strong>A/B Vergleich</strong> deinen Tipp ab genau diesem Ausgangston und in derselben Richtung mit der Lösung. Mit <strong>Loop</strong> wiederholst du die Aufgabe endlos (<strong>Auto-Weiter</strong> in den Einstellungen wechselt nach Treffer direkt zur nächsten), mit <strong>Nur Hören</strong> läuft der Durchgang passiv mit Auflösung – und die <strong>Kategorie-Prüfung</strong> prüft alle 4 Intervalltypen gemischt (Dur, Moll, Hälften, Dur &amp; Moll gemischt, Chromatisch sowie Freie Tonart &amp; Modi).</p>
+        <p>Der Chip <strong>Mitsingen</strong> oben (mit optionaler Summ-Pause) hilft deiner Stimme, den Abstand zu erspüren. Unten spielt <strong>Ausgangston</strong> jederzeit den Startton; nach einem Irrtum vergleicht <strong>A/B Vergleich</strong> deinen Tipp ab genau diesem Ausgangston und in derselben Richtung mit der Lösung. Mit <strong>Loop</strong> wiederholst du die Aufgabe endlos (<strong>Auto-Weiter</strong> in den Einstellungen wechselt nach Treffer direkt zur nächsten), mit <strong>Nur hören</strong> läuft der Durchgang passiv mit Auflösung – und die <strong>Kategorie-Prüfung</strong> prüft alle 4 Intervalltypen gemischt (Dur, Moll, Hälften, Dur &amp; Moll gemischt, Chromatisch sowie Freie Tonart &amp; Modi).</p>
       </div>
     `,
     en: `
@@ -131,7 +131,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <div class="article-highlight-box">
         <h4>Sing Along, A/B Compare &amp; Exam</h4>
-        <p>The top <strong>Sing along</strong> chip (with optional hum pause) invites your voice to feel the distance. Below, <strong>Root Note</strong> replays the starting pitch anytime; after a miss, <strong>A/B Compare</strong> plays your guess from the exact same starting pitch and direction right against the solution. Use <strong>Loop</strong> to repeat continuously (enable <strong>Auto-Next</strong> in Settings to jump straight to the next question on a hit), try <strong>Listen Only</strong> for passive review, or take the <strong>Category Exam</strong> across all 4 interval types (Major, Minor, Scale Halves, Major &amp; Minor mixed, Chromatic, and Custom Key &amp; Modes).</p>
+        <p>The top <strong>Sing along</strong> chip (with optional hum pause) invites your voice to feel the distance. Below, <strong>Starting Note</strong> replays the starting pitch anytime; after a miss, <strong>A/B Compare</strong> plays your guess from the exact same starting pitch and direction right against the solution. Use <strong>Loop</strong> to repeat continuously (enable <strong>Auto-Next</strong> in Settings to jump straight to the next question on a hit), try <strong>Listen Only</strong> for passive review, or take the <strong>Category Exam</strong> across all 4 interval types (Major, Minor, Scale Halves, Major &amp; Minor mixed, Chromatic, and Custom Key &amp; Modes).</p>
       </div>
     `,
     fr: `

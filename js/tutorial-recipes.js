@@ -304,8 +304,8 @@ function buildCuratedIntervalDemoExercise(baseEx) {
     bars = [
       {
         symbol: refDisplayNote,
-        label: isMelodicDown ? tr("Ausgangston (Hoch)", "Root Note (High)") : tr("Ausgangston (Ton 1)", "Root Note (Note 1)"),
-        short: tr("Ausgangston", "Root Note"),
+        label: isMelodicDown ? tr("Ausgangston (Hoch)", "Starting Note (High)") : tr("Ausgangston (Ton 1)", "Starting Note (Note 1)"),
+        short: tr("Ausgangston", "Starting Note"),
         notes: [refNoteName],
         bass: null
       },
@@ -364,7 +364,7 @@ function buildCuratedIntervalDemoExercise(baseEx) {
     playHarmonicAfter: Boolean(isMelodic && baseEx?.playHarmonicAfter),
     isDrone,
     padNotes,
-    keyName: `${tr("Ausgangston", "Root")} ${refDisplayNote.replace(/[0-9]/g, "")}`,
+    keyName: `${tr("Ausgangston", "Starting note")} ${refDisplayNote.replace(/[0-9]/g, "")}`,
     targetIndex: targetIdx,
     targetItem: {
       ...targetDef,
@@ -2385,7 +2385,7 @@ function buildTutorialProductionSvg(activeKind = "overview", isEq = false) {
     const color = warmHi ? "var(--peach-strong)" : (brightHi ? "var(--lilac-strong)" : "var(--sage-strong)");
     const cap = warmHi
       ? tr("Wärme-Boost (250 Hz)", "Warmth boost (250 Hz)")
-      : (brightHi ? tr("Präsenz-Boost (4 kHz)", "Presence boost (4 kHz)") : (flatHi ? tr("Neutral (Flat)", "Neutral (Flat)") : tr("Bass · Mitten · Höhen", "Bass · Mids · Highs")));
+      : (brightHi ? tr("Präsenz-Boost (4 kHz)", "Presence boost (4 kHz)") : (flatHi ? tr("Neutral", "Neutral") : tr("Bass · Mitten · Höhen", "Bass · Mids · Highs")));
     return `
       <svg class="ex-lens-svg" viewBox="0 0 264 114" role="img" aria-hidden="true" dir="ltr">
         <line x1="20" y1="72" x2="244" y2="72" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -2504,7 +2504,7 @@ function buildCuratedProductionDemoExercise(baseEx) {
       targetIndex: 1,
       targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.symbol },
       bars: [
-        { symbol: "Flat", short: tr("Original-Noise", "Original Noise"), label: tr("Klicken für Flat-Vergleich (Bypass)", "Click for Flat A/B comparison (Bypass)"), key: "ref" },
+        { symbol: tr("Neutral", "Neutral"), short: tr("ohne EQ", "no EQ"), label: tr("Tippen für neutrales Rauschen", "Tap for neutral noise"), key: "ref" },
         { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey }
       ],
       choices,
@@ -2827,11 +2827,11 @@ Object.assign(TUTORIAL_RECIPES, {
             "Frequency (in Hertz) simply describes how low or high a tone vibrates: low numbers = deep bass, high numbers = bright, fine pitch."
           ),
       ideaMascotNote: (ex) => ex?.type === "prod-eq-noise"
-        ? tr("Der direkte Wechsel zwischen Neutral (Flat) und EQ macht die Färbung sofort hörbar!", "Switching directly between Neutral (Flat) and EQ makes the color jump right out!")
+        ? tr("Der direkte Wechsel zwischen neutral und angehoben macht die Färbung sofort hörbar!", "Switching directly between neutral and boosted makes the color jump right out!")
         : tr("Verbinde Zahlen mit Klangwörtern: 125 Hz = warmes Brummen, 1 kHz = klarer Piepton, 4 kHz = sehr hell.", "Pair numbers with words: 125 Hz = warm hum, 1 kHz = clear beep, 4 kHz = very bright."),
       ideaSvg: (ex) => buildTutorialProductionSvg("overview", ex?.type === "prod-eq-noise"),
       contrastTitle: (ex) => ex?.type === "prod-eq-noise"
-        ? tr("Flat vs. EQ-Boost hören!", "Hear Flat vs. EQ Boost!")
+        ? tr("Neutral und angehoben hören!", "Hear neutral and boosted!")
         : tr("Tief · Mitte · Hoch hören!", "Hear Low · Mid · High!"),
       contrastHint: (ex) => ex?.type === "prod-eq-noise"
         ? tr("Schalte zwischen Neutral, Wärme (250 Hz) und Präsenz (4 kHz) hin und her!", "Toggle between Neutral, Warmth (250 Hz), and Presence (4 kHz)!")
@@ -2850,7 +2850,7 @@ Object.assign(TUTORIAL_RECIPES, {
           return [
             { id: "warm", tone: "peach", title: tr("Wärme (250 Hz)", "Warmth (250 Hz)"), sub: tr("voller, dumpfer", "fuller, warmer"), play: () => playNoise(false, 250) },
             { id: "bright", tone: "lilac", title: tr("Präsenz (4 kHz)", "Presence (4 kHz)"), sub: tr("scharf, zischend", "crisp, sizzly"), play: () => playNoise(false, 4000) },
-            { id: "flat", tone: "sage", title: tr("Neutral (Flat · ohne EQ)", "Neutral (Flat · no EQ)"), sub: tr("dein Vergleichs-Anker", "your comparison anchor"), play: () => playNoise(true, 1000) }
+            { id: "flat", tone: "sage", title: tr("Neutral (ohne EQ)", "Neutral (no EQ)"), sub: tr("dein Vergleichs-Anker", "your comparison anchor"), play: () => playNoise(true, 1000) }
           ];
         }
         return [
@@ -2862,7 +2862,7 @@ Object.assign(TUTORIAL_RECIPES, {
       trickTitle: () => tr("Dein Studio-Trick", "Your studio trick"),
       tricks: (ex) => ex?.type === "prod-eq-noise"
         ? [
-            tr("Immer A/B schalten: Tippe oben auf „Flat“, um kurz mit dem Original-Rauschen zu vergleichen.", "Always A/B switch: tap “Flat” above to briefly compare with original noise."),
+            tr("Immer vergleichen: Tippe auf „Neutral hören“, um kurz das neutrale Rauschen zu hören.", "Always compare: tap “Hear Neutral” to check the neutral noise."),
             tr("Erst grob einordnen: Klingt der Boost dumpf/tief (Bass), nasal (Mitten) oder spitz/zischend (Höhen)?", "Sort broadly first: booming/warm (bass), nasal (mids), or crisp/hissy (highs)?")
           ]
         : [
@@ -2875,7 +2875,7 @@ Object.assign(TUTORIAL_RECIPES, {
     guided: {
       mode: "tiles",
       extraListenAction: {
-        label: (ex) => ex?.type === "prod-eq-noise" ? tr("Flat (Neutral) hören", "Hear Flat (Neutral)") : tr("1 kHz Anker", "1 kHz anchor"),
+        label: (ex) => ex?.type === "prod-eq-noise" ? tr("Neutral hören", "Hear Neutral") : tr("1 kHz Anker", "1 kHz anchor"),
         onClick: (ex) => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
           if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
@@ -2888,7 +2888,7 @@ Object.assign(TUTORIAL_RECIPES, {
       },
       listenTitle: () => tr("Erst gemeinsam hören", "Listen together first"),
       listenText: (ex) => ex?.type === "prod-eq-noise"
-        ? tr("Hör das Rauschen mit EQ-Boost – vergleiche gern kurz mit „Flat (Neutral)“!", "Hear the noise with EQ boost — compare briefly with “Flat (Neutral)” too!")
+        ? tr("Hör das Rauschen mit EQ-Boost – vergleiche gern kurz mit „Neutral hören“!", "Hear the noise with EQ boost — compare briefly with “Hear Neutral” too!")
         : tr("Hör den Sinuston – liegt er tief, in der Mitte oder hoch?", "Hear the sine tone — is it low, mid, or high?"),
       actTitle: () => tr("Jetzt du – tippe die Frequenz!", "Your turn — tap the frequency!"),
       actText: (lbl, ex) => ex?.type === "chord-type-inversion"
@@ -3103,7 +3103,7 @@ function getCadenceEndingScaffoldAha(ex) {
   if (key === "authentic") return tr("Ganzschluss: Die Dominante löst sich in die Tonika auf.", "Perfect cadence: the dominant resolves to the tonic.");
   if (key === "half") return tr("Halbschluss: Die Phrase endet offen auf der Dominante.", "Imperfect cadence: the phrase ends open on the dominant.");
   if (key === "deceptive") return tr("Trugschluss: Statt der Tonika kommt die Parallele.", "Interrupted cadence: the relative chord replaces the tonic.");
-  if (key === "plagal") return tr("Plagalschluss: Subdominante → Tonika, ganz ohne Leitton.", "Plagal cadence: subdominant → tonic, with no leading note.");
+  if (key === "plagal") return tr("Plagalschluss: Subdominante → Tonika, ganz ohne Leitton.", "Plagal cadence: subdominant → tonic, with no leading tone.");
   return tr("Stark! Achte beim nächsten Mal wieder auf das Ende der Phrase.", "Great! Next time, listen again to how the phrase ends.");
 }
 
@@ -3156,7 +3156,7 @@ Object.assign(TUTORIAL_RECIPES, {
       trickTitle: () => tr("Dein Hör-Trick", "Your listening trick"),
       tricks: () => [
         tr("Frag dich am Ende: Bin ich zuhause angekommen – oder geht es noch weiter?", "Ask at the end: have I arrived home – or does it carry on?"),
-        tr("Angekommen mit Zug (Ganzschluss) oder ganz ohne Leitton (Plagalschluss)? Offen auf der Spannung (Halbschluss) oder weich daneben (Trugschluss)?", "Arrived with a pull (perfect) or with no leading note at all (plagal)? Open on the tension (imperfect) or softly off-target (interrupted)?")
+        tr("Angekommen mit Zug (Ganzschluss) oder ganz ohne Leitton (Plagalschluss)? Offen auf der Spannung (Halbschluss) oder weich daneben (Trugschluss)?", "Arrived with a pull (perfect) or with no leading tone at all (plagal)? Open on the tension (imperfect) or softly off-target (interrupted)?")
       ],
       startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },

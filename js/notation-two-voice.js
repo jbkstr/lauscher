@@ -2360,7 +2360,7 @@ registerExerciseMode(TWO_VOICE_MODE_ID, {
           "“Help: Voice” plays the active voice alone (without first-try credit). After solving you can compare full texture, upper and lower voice."
         )
       ],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: twoVoiceDictationDemo,
     guided: {

@@ -153,9 +153,9 @@ module.exports = t => {
     assert.equal(sb.getHearingComparisonSummaryCopy(0, 1), "Beim zweiten Mal hast du einen Akkord mehr erkannt.");
 
     state.settings.language = "en";
-    assert.equal(sb.getHearingComparisonSummaryCopy(7, 10), "The second time you recognised 3 more chords.");
-    assert.equal(sb.getHearingComparisonSummaryCopy(7, 8), "The second time you recognised one more chord.");
-    assert.equal(sb.getHearingComparisonSummaryCopy(9, 9), "On both days you recognised 9 of 12.");
+    assert.equal(sb.getHearingComparisonSummaryCopy(7, 10), "The second time you recognized 3 more chords.");
+    assert.equal(sb.getHearingComparisonSummaryCopy(7, 8), "The second time you recognized one more chord.");
+    assert.equal(sb.getHearingComparisonSummaryCopy(9, 9), "On both days you recognized 9 of 12.");
     assert.equal(sb.getHearingComparisonSummaryCopy(0, 0), "Neither round had a correct chord yet.");
     assert.equal(sb.getHearingComparisonSummaryCopy(10, 8), "The second time it was 8 of 12.");
     assert.equal(sb.getHearingComparisonSummaryCopy(12, 12), "Both rounds were completely right.");
@@ -339,7 +339,7 @@ module.exports = t => {
       sb.answerHearingComparison("major");
     }
     assert.equal(session().phase, "result");
-    assert.match(el("spaceHearingComparisonSub").textContent, /Wiederhören ab/);
+    assert.match(el("spaceHearingComparisonSub").textContent, /Zweiter Durchgang ab/);
     sb.closeActiveModal();
     assert.ok(typeof undoFn === "function");
     undoFn();

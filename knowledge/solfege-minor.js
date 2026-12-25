@@ -45,7 +45,7 @@ registerData("SOLFEGE_STEPS_MINOR", [
     }),
     desc: text({
       "de": "Auch in Moll bleibt Do der Grundton, auf den alles zurückfällt. Der Moll-Dreiklang Do – Me – Sol färbt dieses Zuhause dunkler und ernster als in Dur.",
-      "en": "In minor, Do is still the root everything falls back to. The minor triad Do – Me – Sol colours this home darker and more serious than in major.",
+      "en": "In minor, Do is still the root everything falls back to. The minor triad Do – Me – Sol colors this home darker and more serious than in major.",
       "fr": "En mineur aussi, Do reste la tonique vers laquelle tout retombe. L’accord mineur Do – Me – Sol colore cette maison de façon plus sombre et plus grave qu’en majeur.",
       "es": "También en menor, Do sigue siendo la tónica a la que todo vuelve. El acorde menor Do – Me – Sol tiñe este hogar de un color más oscuro y serio que en mayor.",
       "it": "Anche in minore Do resta la tonica a cui tutto ritorna. L’accordo minore Do – Me – Sol colora questa casa in modo più scuro e serio che in maggiore.",
@@ -153,7 +153,7 @@ registerData("SOLFEGE_STEPS_MINOR", [
     }),
     desc: text({
       "de": "Me ist die kleine Terz und macht die Tonart zu Moll – genau einen Halbton tiefer als Mi in Dur. Dieser eine Ton färbt den ganzen Klang traurig oder nachdenklich.",
-      "en": "Me is the minor third that makes the key minor – exactly one half step below Mi in major. This single note colours the whole sound sad or reflective.",
+      "en": "Me is the minor third that makes the key minor – exactly one semitone below Mi in major. This single note colors the whole sound sad or reflective.",
       "fr": "Me est la tierce mineure qui rend la tonalité mineure – exactement un demi-ton sous le Mi du majeur. Cette seule note colore tout le son de tristesse ou de réflexion.",
       "es": "Me es la tercera menor que hace menor la tonalidad – justo un semitono por debajo del Mi de mayor. Esta sola nota tiñe todo el sonido de tristeza o reflexión.",
       "it": "Me è la terza minore che rende minore la tonalità – esattamente un semitono sotto il Mi del maggiore. Questa sola nota colora tutto il suono di tristezza o riflessione.",
@@ -315,7 +315,7 @@ registerData("SOLFEGE_STEPS_MINOR", [
     }),
     desc: text({
       "de": "Le liegt nur einen Halbton über Sol und zieht deshalb stark zurück nach unten (Le → Sol) – typisch für klagende Moll-Melodien. Hier hörst du den Weg nach oben über Te zum hohen Do.",
-      "en": "Le sits only a half step above Sol, so it pulls strongly back down (Le → Sol) – typical of mournful minor melodies. Here you hear the way up through Te to high Do.",
+      "en": "Le sits only a semitone above Sol, so it pulls strongly back down (Le → Sol) – typical of mournful minor melodies. Here you hear the way up through Te to high Do.",
       "fr": "Le n’est qu’à un demi-ton au-dessus de Sol et tire donc fortement vers le bas (Le → Sol) – typique des mélodies mineures plaintives. Ici, tu entends le chemin vers le haut par Te jusqu’au Do aigu.",
       "es": "Le está solo un semitono por encima de Sol, por eso tira con fuerza hacia abajo (Le → Sol) – típico de las melodías menores lastimeras. Aquí oyes el camino hacia arriba por Te hasta el Do agudo.",
       "it": "Le sta solo un semitono sopra Sol e perciò tira con forza verso il basso (Le → Sol) – tipico delle melodie minori lamentose. Qui senti la strada verso l’alto attraverso Te fino al Do acuto.",

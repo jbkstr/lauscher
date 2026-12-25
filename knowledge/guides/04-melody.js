@@ -41,7 +41,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
   }),
   sections: html({
     de: `
-      <h3>Hörvergleich und Merkmale</h3>
+      <h3>Melodien vergleichen und beschreiben</h3>
       <p>Vergleiche A mit B. In Stufe 3 bilden je zwei Schläge einen Takt. In Stufe 5 hörst du nur eine Fassung. Zähle die Noten von links und finde den falschen Ton.</p>
       <p>Wird die Phrase lauter oder leiser? Achte bei der Artikulation auf Lücken und beim Tempo auf die Abstände zwischen den Tonanfängen. Die Terz über dem Schlusston hilft dir, Dur und Moll zu unterscheiden.</p>
 
@@ -59,7 +59,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Stufe 2 – Sol–Do:</strong> 4–6-tönige Phrasen aus dem oberen Raum bis zur Oktave (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Stufe 3 – Ganze Tonart:</strong> Alle sieben Solfège-Stufen (<code>Do</code> bis <code>Do</code>) über 4–6 Töne.</li>
         <li><strong>Kategorie-Prüfung, Stufe 4 &amp; 5:</strong> Stufe 4 – Meister nutzt alle Töne in wechselnden Tonarten über mehrere Oktaven, Stufe 5 ist ein Kombi-Melodiediktat (Tonhöhe &amp; Rhythmus, 4–6 Töne).</li>
-        <li><strong>Tonarten, Oktaven &amp; Helfer:</strong> Trainiere fest in <code>C-Dur</code> oder in wechselnden Zufallstonarten, innerhalb 1 Oktave oder über mehrere Oktaven. Oben steuerst du <strong>Tonart</strong>, <strong>Puls: An/Aus</strong> und <strong>Tempo (BPM)</strong>; unten liegen <strong>Tonika (Do)</strong>, <strong>Auto-Weiter</strong> (links), <strong>Nur Hören</strong> sowie die 5-stufige <strong>Kategorie-Prüfung</strong>.</li>
+        <li><strong>Tonarten, Oktaven &amp; Helfer:</strong> Trainiere fest in <code>C-Dur</code> oder in wechselnden Zufallstonarten, innerhalb 1 Oktave oder über mehrere Oktaven. Oben steuerst du <strong>Tonart</strong>, <strong>Puls: An/Aus</strong> und <strong>Tempo (BPM)</strong>; unten liegen <strong>Tonika (Do)</strong>, <strong>Auto-Weiter</strong> (links), <strong>Nur hören</strong> sowie die 5-stufige <strong>Kategorie-Prüfung</strong>.</li>
       </ul>
     `,
     en: `

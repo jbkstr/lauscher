@@ -394,16 +394,6 @@ registerColocatedPhrases({
     tr: "Hedef daha pes.",
     ar: "الهدف أخفض."
   },
-  "FAST!": {
-    fr: "PRESQUE !",
-    es: "¡CASI!",
-    it: "QUASI!",
-    pl: "PRAWIE!",
-    uk: "МАЙЖЕ!",
-    ur: "تقریباً!",
-    tr: "NERDEYSE!",
-    ar: "تقريبًا!"
-  },
   "Etwas zu tief": {
     fr: "Un peu trop bas",
     es: "Un poco bajo",
@@ -993,16 +983,6 @@ registerColocatedPhrases({
     ur: "سُر نمبر {n} اونچا تھا۔ یہاں دھن کا سُر نیچا ہے۔",
     tr: "{n}. nota fazla tizdi. Melodi burada daha pes.",
     ar: "النغمة رقم {n} أعلى من المطلوب. اللحن هنا أخفض."
-  },
-  "NOCHMAL PROBIEREN": {
-    fr: "RÉESSAIE",
-    es: "INTÉNTALO DE NUEVO",
-    it: "RIPROVA",
-    pl: "SPRÓBUJ PONOWNIE",
-    uk: "СПРОБУЙ ЩЕ РАЗ",
-    ur: "دوبارہ کوشش کریں",
-    tr: "TEKRAR DENE",
-    ar: "حاول مجددًا"
   },
   "{hits}/{total} getroffen": {
     fr: "{hits}/{total} justes",

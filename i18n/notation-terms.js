@@ -908,7 +908,7 @@ const NOTATION_TERMS_I18N = {
     },
     tip: {
       de: "Wird durch „a tempo“ wieder aufgehoben.",
-      en: "Cancelled when “a tempo” appears.",
+      en: "Canceled when “a tempo” appears.",
       fr: "Annulé par l’indication « a tempo ».",
       es: "Se cancela cuando aparece «a tempo».",
       it: "Viene annullato dall’indicazione «a tempo».",
@@ -2272,7 +2272,7 @@ const NOTATION_TERMS_I18N = {
     },
     desc: {
       de: "Con sordino (con sord.): Mit Dämpfer auf Steg (Streicher) oder im Schalltrichter (Blechbläser) – weicher, samtiger Klang. Aufhebung: senza sordino.",
-      en: "Con sordino (con sord.): attach a mute to soften and color the tone (strings or brass). Cancelled by “senza sordino”.",
+      en: "Con sordino (con sord.): attach a mute to soften and color the tone (strings or brass). Canceled by “senza sordino”.",
       fr: "Con sordino : utiliser la sourdine pour adoucir et colorer le timbre. Annulé par « senza sordino ».",
       es: "Con sordino: colocar la sordina para suavizar y cambiar el timbre. Se quita con «senza sordino».",
       it: "Con sordino: applicare la sordina per velare il timbro. Si toglie con «senza sordino».",
@@ -2310,7 +2310,7 @@ const NOTATION_TERMS_I18N = {
     },
     desc: {
       de: "Solo = eine einzelne Stimme tritt hervor; Tutti = das ganze Ensemble/Orchester spielt wieder zusammen. Divisi (div.) teilt eine Gruppe auf mehrere Stimmen auf (Aufhebung: unis.).",
-      en: "Solo = one player takes the lead; Tutti = the full ensemble plays together again. Divisi (div.) splits a section into multiple parts (cancelled by unis.).",
+      en: "Solo = one player takes the lead; Tutti = the full ensemble plays together again. Divisi (div.) splits a section into multiple parts (canceled by unis.).",
       fr: "Solo = un seul musicien ; Tutti = tout l’ensemble joue. Divisi (div.) divise un pupitre en plusieurs voix (annulé par unis.).",
       es: "Solo = un intérprete; Tutti = todo el conjunto. Divisi (div.) divide una sección en varias voces (vuelve con unis.).",
       it: "Solo = un singolo esecutore; Tutti = l’intero organico. Divisi (div.) separa una sezione in più parti (annullato da unis.).",

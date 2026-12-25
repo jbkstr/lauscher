@@ -91,7 +91,7 @@ const LEARNING_PATHS = Object.freeze([
     title: () => tr("Songs nach Gehör", "Songs by Ear"),
     desc: () => tr(
       "Akkorde, Kadenzen und Melodien erkennen – damit du Lieder schneller heraushörst.",
-      "Recognise chords, progressions and melodies – so you can work out songs faster."
+      "Recognize chords, progressions and melodies – so you can work out songs faster."
     ),
     stages: Object.freeze([
       Object.freeze({
@@ -156,7 +156,7 @@ const LEARNING_PATHS = Object.freeze([
         ])
       }),
       Object.freeze({
-        title: () => tr("Puls und Takt", "Pulse and metre"),
+        title: () => tr("Puls und Takt", "Pulse and meter"),
         steps: Object.freeze([
           { kind: "practice", mode: "rhythm-meter", level: 1 },
           { kind: "practice", mode: "rhythm-tap", level: 1 }
@@ -231,11 +231,11 @@ const LEARNING_PATHS = Object.freeze([
     title: () => tr("Musiklehre & Gehör · Grundstufe", "Theory & Ear · Foundation"),
     desc: () => tr(
       "Takt, Intervalle bis zur Quinte, Noten und Fachbegriffe – angelehnt an die Theorie- und Gehörprüfung auf Bronze-Niveau (D1). Unabhängig, nicht offiziell.",
-      "Metre, intervals up to the fifth, notes and musical terms – modelled on the bronze-level (D1) theory and ear exam. Independent, not official."
+      "Meter, intervals up to the fifth, notes and musical terms – modeled on the bronze-level (D1) theory and ear exam. Independent, not official."
     ),
     stages: Object.freeze([
       Object.freeze({
-        title: () => tr("Puls und Takt", "Pulse and metre"),
+        title: () => tr("Puls und Takt", "Pulse and meter"),
         steps: Object.freeze([
           { kind: "practice", mode: "rhythm-meter", level: 1 },
           { kind: "practice", mode: "rhythm-tap", level: 1 },
@@ -288,7 +288,7 @@ const LEARNING_PATHS = Object.freeze([
     title: () => tr("Musiklehre & Gehör · Aufbaustufe", "Theory & Ear · Intermediate"),
     desc: () => tr(
       "Vier Taktarten, Intervalle bis zur Oktave, Melodien und alle Tonarten – angelehnt an die Theorie- und Gehörprüfung auf Silber-Niveau (D2). Unabhängig, nicht offiziell.",
-      "Four time signatures, intervals up to the octave, melodies and all keys – modelled on the silver-level (D2) theory and ear exam. Independent, not official."
+      "Four time signatures, intervals up to the octave, melodies and all keys – modeled on the silver-level (D2) theory and ear exam. Independent, not official."
     ),
     stages: Object.freeze([
       Object.freeze({
@@ -354,7 +354,7 @@ const LEARNING_PATHS = Object.freeze([
     title: () => tr("Musiklehre & Gehör · Oberstufe", "Theory & Ear · Advanced"),
     desc: () => tr(
       "Tritonus, Dreiklänge mit Umkehrungen, Septakkorde und Melodiediktat – angelehnt an die Theorie- und Gehörprüfung auf Gold-Niveau (D3). Unabhängig, nicht offiziell.",
-      "Tritone, triads with inversions, seventh chords and melody dictation – modelled on the gold-level (D3) theory and ear exam. Independent, not official."
+      "Tritone, triads with inversions, seventh chords and melody dictation – modeled on the gold-level (D3) theory and ear exam. Independent, not official."
     ),
     stages: Object.freeze([
       Object.freeze({

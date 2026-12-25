@@ -82,6 +82,11 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - Ohne „Fortschrittshinweise“, in Prüfungen, im Hörvergleich und im Nur-Hören-Modus entfallen die Texte (`canShowStageMoment`). Ist nur der Klang aus, bleiben sie. Ansage über `#a11yMomentAnnouncer`, damit sie „Richtig: …“ nicht verdrängt.
 - Neue Übung mit eigenen Stufennamen: `describePracticeNode` (js/categories.js) muss den Schlüssel aus `levelStats` richtig benennen.
 
+## Rückmeldung nach einem Fehler
+
+- Ein Kopf für alle Übungen: `tr("NOCH NICHT GANZ", "NOT QUITE")`, darunter `wrongAnswerText(antwort)` („Cis ist es nicht“). Keine eigenen Varianten wie „Knapp daneben“, ein Wächter in guards-i18n prüft das. Prüfungen dürfen mit Position beginnen („SCHLAG 2 VON 4 • NOCH NICHT“).
+- Die dritte Zeile nennt in einem kurzen Satz den nächsten Schritt, nie die Lösung: Notenlesen `getNotationAnchorText` (Weg von der Schlüssellinie, dazu `markedLineStep` im Notenbild), Klopfen `getRhythmTapHint(diagnoseRhythmTaps(…))`, Hörfragen und Schlüsse `auralMistakeHint`.
+
 ## Entdecker-Modus (js/explorer.js)
 
 - Für Kinder & Musik-Einsteiger: `data-explorer-mode="1"`, `data-explorer-hide="1"`, `EXPLORER_MODE_POLICY`; kurze 10-Fragen-Prüfungen mit Sofort-Feedback; optionale 4-stellige Eltern-/Lehrkraft-PIN (`#explorerPinBackdrop`, gehasht in `lauschebaer_visual_prefs_v1`).
@@ -89,7 +94,7 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 
 ## Wissen ↔ Übung (js/knowledge-bridge.js)
 
-- Knopf „Warum?“ (`#btnWhySound`) in der Feedback-Karte nach falscher Antwort öffnet `#whySoundBackdrop` mit gesuchter Antwort & eigener Wahl (Wissenstexte & Hörbeispiele über `bindKnowledgeAudioButtons`) für Intervalle, Akkordtypen, Modi & Kadenz-Stufen (`getWhySoundKind`); Kapitel-Link mit `returnView: "exercise"` (nicht in der Tagesrunde).
+- Knopf „Warum? (mit Lösung)“ (`#btnWhySound`) in der Feedback-Karte nach falscher Antwort öffnet `#whySoundBackdrop` mit gesuchter Antwort & eigener Wahl (Wissenstexte & Hörbeispiele über `bindKnowledgeAudioButtons`) für Intervalle, Akkordtypen, Modi & Kadenz-Stufen (`getWhySoundKind`); Kapitel-Link mit `returnView: "exercise"` (nicht in der Tagesrunde).
 - Umgekehrt hängt `appendKnowledgeTrainEarCta` „Jetzt im Gehör trainieren ▶“ an Wissensmodule & Artikel (`KNOWLEDGE_REF_TRAIN_CATEGORY` / `KNOWLEDGE_ARTICLE_TRAIN_CATEGORY`); Knöpfe mit `data-train-ear-category` (auch „Direkt weiterüben“ in Werkzeugen) öffnen die Kategorie.
 
 ## Hausaufgaben-Links (js/homework.js)

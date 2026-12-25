@@ -50,7 +50,7 @@ registerShared("CIRCLE_OF_FIFTHS_WHEEL", [
     "accDe": "1♯: fis (Leitton zu G)",
     "accEn": "1♯: F♯ (leading tone to G)",
     "trickDe": "Letztes Kreuz (fis) + 1 Halbton nach oben = G-Dur.",
-    "trickEn": "Last sharp (F♯) + one half step up = G Major.",
+    "trickEn": "Last sharp (F♯) + one semitone up = G Major.",
     "vibeDe": "Beliebt auf Akustikgitarre, Streichern & im Folk/Pop.",
     "vibeEn": "Open & resonant for acoustic guitar, strings & folk/pop."
   },
@@ -76,7 +76,7 @@ registerShared("CIRCLE_OF_FIFTHS_WHEEL", [
     "accDe": "2♯: fis, cis",
     "accEn": "2♯: F♯, C♯",
     "trickDe": "Das letzte Kreuz ist cis → einen Halbton höher liegt D-Dur.",
-    "trickEn": "Last sharp is C♯ → one half step higher sits D Major.",
+    "trickEn": "Last sharp is C♯ → one semitone higher sits D Major.",
     "vibeDe": "Strahlende Streicher-, Rock- & Festmusik-Tonart.",
     "vibeEn": "Bright string, rock & celebratory orchestral key."
   },
@@ -102,7 +102,7 @@ registerShared("CIRCLE_OF_FIFTHS_WHEEL", [
     "accDe": "3♯: fis, cis, gis",
     "accEn": "3♯: F♯, C♯, G♯",
     "trickDe": "Letztes Kreuz = gis → Halbton höher = A-Dur.",
-    "trickEn": "Last sharp = G♯ → half step up = A Major.",
+    "trickEn": "Last sharp = G♯ → semitone up = A Major.",
     "vibeDe": "Warm & brillant auf Gitarre, Violine und Gesangsstimmen.",
     "vibeEn": "Warm, radiant key for guitar riffs & soaring vocals."
   },
@@ -128,7 +128,7 @@ registerShared("CIRCLE_OF_FIFTHS_WHEEL", [
     "accDe": "4♯: fis, cis, gis, dis",
     "accEn": "4♯: F♯, C♯, G♯, D♯",
     "trickDe": "Letztes Kreuz = dis → Halbton höher = E-Dur.",
-    "trickEn": "Last sharp = D♯ → half step up = E Major.",
+    "trickEn": "Last sharp = D♯ → semitone up = E Major.",
     "vibeDe": "Kräftige Gitarren- & Blues/Rock-Heimat (tiefe leere E-Saite).",
     "vibeEn": "Classic electric guitar, blues & rock territory."
   },
@@ -154,7 +154,7 @@ registerShared("CIRCLE_OF_FIFTHS_WHEEL", [
     "accDe": "5♯: fis, cis, gis, dis, ais",
     "accEn": "5♯: F♯, C♯, G♯, D♯, A♯",
     "trickDe": "Letztes Kreuz = ais → Halbton höher = H-Dur (Intl: B Major).",
-    "trickEn": "Last sharp = A♯ → half step up = B Major.",
+    "trickEn": "Last sharp = A♯ → semitone up = B Major.",
     "vibeDe": "Nutzt am Klavier alle 5 schwarzen Tasten – überraschend griffig!",
     "vibeEn": "Fits the hand naturally at the piano (uses all 5 black keys)."
   },

@@ -1631,7 +1631,7 @@ function getCadenceLevelTag(level) {
     1: tr("Basis", "Basics"),
     2: tr("Diatonisch", "Diatonic"),
     3: tr("Doppeldom.", "Sec. Dom."),
-    4: tr("Jazz & Tritone", "Jazz & Tritone"),
+    4: tr("Jazz & Tritonus", "Jazz & Tritone"),
     5: tr("Umkehrungen", "Inversions")
   };
   return tags[level] || tags[1];

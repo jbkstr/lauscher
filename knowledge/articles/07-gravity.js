@@ -19,7 +19,7 @@ registerArticle({
   }),
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
-    "en": "How two half steps make your brain crave resolution",
+    "en": "How two semitones make your brain crave resolution",
     "fr": "Comment deux demi-tons donnent à votre cerveau envie de se résoudre",
     "es": "Cómo dos semitonos hacen que tu cerebro quiera resolver",
     "it": "Come due semitoni fanno venire al cervello la voglia di risolvere",
@@ -79,7 +79,7 @@ registerArticle({
         <span class="k-card-tag tag-sage">Harmonic Gravity</span>
         <h2>Why Does Music Pull Us Home Like Gravity?</h2>
         <p class="article-lead">
-          When we listen to tonal music, we don’t hear pitches as isolated dots — we feel magnetic forces between them. Two tiny half-step mechanisms do most of the heavy lifting.
+          When we listen to tonal music, we don’t hear pitches as isolated dots — we feel magnetic forces between them. Two tiny semitone mechanisms do most of the heavy lifting.
         </p>
 
         <h3>1. The Leading Tone (7 → 1)</h3>
@@ -96,8 +96,8 @@ registerArticle({
           Add the minor 7th (<strong>F</strong>) to the Dominant chord (G Major) to form <strong>G7</strong>, and suddenly two notes clash across a <strong>tritone</strong>:
         </p>
         <ul class="article-steps-list">
-          <li><strong>B</strong> (7th degree) wants to pull up a half step to <strong>C</strong>.</li>
-          <li><strong>F</strong> (4th degree) wants to melt down a half step to <strong>E</strong>.</li>
+          <li><strong>B</strong> (7th degree) wants to pull up a semitone to <strong>C</strong>.</li>
+          <li><strong>F</strong> (4th degree) wants to melt down a semitone to <strong>E</strong>.</li>
         </ul>
         <div class="article-highlight-box">
           <h4>Hear both guide tones collapse inward:</h4>

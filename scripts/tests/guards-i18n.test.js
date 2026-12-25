@@ -335,6 +335,14 @@ module.exports = (t) => {
     assert.deepEqual(pairs.filter(p => /fehlerfrei/i.test(p.de) && /no penalt|freely/i.test(p.en)), []);
   });
 
+  t.test("Fehlerkopf: überall „Noch nicht ganz“ und „… ist es nicht“ statt vieler Varianten", { isolate: false }, () => {
+    const old = /"(?:KNAPP DANEBEN|FAST!|NOCHMAL (?:HINHÖREN|VERSUCHEN|PROBIEREN)|Knapp daneben|Leider falsch)|\? Nein"/;
+    const files = ["app.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`)];
+    const hits = files.flatMap(file => fs.readFileSync(path.join(ROOT, file), "utf8").split("\n")
+      .flatMap((line, i) => old.test(line) ? [`${file}:${i + 1}`] : []));
+    assert.deepStrictEqual(hits, [], "tr(\"NOCH NICHT GANZ\", \"NOT QUITE\") und wrongAnswerText() verwenden");
+  });
+
   t.test("Kompilierte Sprachpakete (i18n/dist) tragen dieselben Platzhalter wie die Quellen", { tier: "standard", isolate: false }, () => {
     // Fängt einen vergessenen build-i18n.py-Lauf nach einer Platzhalter-Korrektur ab (check-project prüft nur den Stand als Ganzes)
     const distDir = path.join(ROOT, "i18n", "dist");

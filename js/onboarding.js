@@ -305,7 +305,7 @@ function renderWelcomeGreetStep() {
     continueBtn.textContent = getWelcomeText("welcome.continueBtn", "Los geht’s →");
   }
   if (redirectHint) {
-    redirectHint.textContent = getWelcomeText("welcome.redirectHint", "Du wirst gleich zum Homescreen weitergeleitet …");
+    redirectHint.textContent = getWelcomeText("welcome.redirectHint", "Du wirst gleich zur Startseite weitergeleitet …");
   }
   syncWelcomeBeginnerOptInUI();
 }

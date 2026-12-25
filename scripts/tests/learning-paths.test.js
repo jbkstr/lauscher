@@ -839,7 +839,7 @@ module.exports = t => {
       }
     }
     assert.deepEqual(bare, []);
-    assert.equal(sb.getLearningPathStepSub(practice("cadence", 4)), "Stufe 4 (Jazz & Tritone)");
+    assert.equal(sb.getLearningPathStepSub(practice("cadence", 4)), "Stufe 4 (Jazz & Tritonus)");
     assert.equal(sb.getLearningPathStepSub(practice("rhythm-groove", 1)), "Stufe 1 (Groove-Stile)");
     assert.equal(sb.getLearningPathStepSub(practice("sing-degree", 1)), "Stufe 1 (Do, Mi, Sol)");
 

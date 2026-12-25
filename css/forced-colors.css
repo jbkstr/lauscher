@@ -73,6 +73,13 @@
       --on-strong-accent: var(--hc-on-accent) !important;
     }
 
+    /* Hilfslinie nach einem Fehler: kräftiger als die übrigen Notenlinien */
+    .notation-marked-line {
+      stroke: var(--hc-accent) !important;
+      stroke-width: 3.5 !important;
+      opacity: 1 !important;
+    }
+
     /* Takte, Stimmen und Akkordspalten im Notenbild: aktiv = kräftiger Rand, falsch = gestrichelt, unvollständig = gepunktet */
     :is(.rhythm-entry-bar, .melody-dict-bar, .tv-staff-band):is(.is-active, .is-playing, .is-correct)
       :is(.rhythm-entry-bar-bg, .melody-dict-bar-bg, .tv-band-bg),

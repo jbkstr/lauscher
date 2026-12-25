@@ -105,7 +105,7 @@ registerData("MODES_ENCYCLOPEDIA", [
     }),
     desc: text({
       "de": "Der hellste aller sieben diatonischen Modi. Weil die ♯4 den kritischen „Avoid-Note“-Halbton über der Dur-Terz vermeidet, klingt Lydisch schwebend, traumhaft und grenzenlos – ganz ohne Erdungsschwere.",
-      "en": "Brightest of all seven diatonic modes. Lifting the 4th to ♯4 removes the classic half-step clash against the major 3rd — giving Lydian its weightless, dreamy, cinematic hover.",
+      "en": "Brightest of all seven diatonic modes. Lifting the 4th to ♯4 removes the classic semitone clash against the major 3rd — giving Lydian its weightless, dreamy, cinematic hover.",
       "fr": "Le plus lumineux des sept modes diatoniques. Hausser la 4e note en ♯4 supprime le frottement de demi-ton contre la tierce majeure — donnant au Lydien son flottement onirique, suspendu et cinématographique.",
       "es": "El más luminoso de los siete modos diatónicos. Subir la 4.ª nota a ♯4 elimina el roce de semitono contra la tercera mayor, lo que da al lidio su flotación onírica, suspendida y cinematográfica.",
       "it": "Il più luminoso dei sette modi diatonici. Alzare il 4° grado a ♯4 elimina lo sfregamento di semitono con la terza maggiore, donando al lidio la sua leggerezza onirica, sospesa e cinematografica.",
@@ -606,7 +606,7 @@ registerData("MODES_ENCYCLOPEDIA", [
     }),
     desc: text({
       "de": "Unser natürliches Moll. Durch die abgedunkelte kleine Sexte (♭6) über der Quinte entsteht sofort Weite, Pathos, Sehnsucht oder epische Nachdenklichkeit.",
-      "en": "Natural minor. Darkening the 6th to ♭6 just a half step above the 5th creates sweeping pathos, drama, and deeply tender longing.",
+      "en": "Natural minor. Darkening the 6th to ♭6 just a semitone above the 5th creates sweeping pathos, drama, and deeply tender longing.",
       "fr": "Le mineur naturel. Abaisser la 6te à un demi-ton au-dessus de la quinte (♭6) libère pathos, ampleur dramatique et nostalgie tendre.",
       "es": "El menor natural. Bajar la 6.ª a un semitono por encima de la quinta (♭6) libera patetismo, amplitud dramática y nostalgia tierna.",
       "it": "Il minore naturale. Abbassare la 6ª a un semitono sopra la quinta (♭6) sprigiona pathos, respiro drammatico e tenera nostalgia.",
@@ -734,7 +734,7 @@ registerData("MODES_ENCYCLOPEDIA", [
     }),
     desc: text({
       "de": "Ein Halbtonschritt direkt über dem Grundton sorgt für sofortige Spannung, Geheimnis und spanisch-orientalisches Temperament. Die ♭2 fällt magnetisch in den Grundton zurück.",
-      "en": "Placing a sharp half-step crunch right above the tonic produces immediate mystery and Spanish-Middle Eastern flair. That ♭2 leans straight back down onto the root.",
+      "en": "Placing a sharp semitone crunch right above the tonic produces immediate mystery and Spanish-Middle Eastern flair. That ♭2 leans straight back down onto the root.",
       "fr": "Placer un frottement d’un seul demi-ton au-dessus de la tonique engendre aussitôt mystère et couleur hispano-orientale. Cette ♭2 penche irrésistiblement vers la fondamentale.",
       "es": "Colocar un roce de un solo semitono por encima de la tónica genera al instante misterio y un color hispano-oriental. Esa ♭2 se inclina de forma irresistible hacia la fundamental.",
       "it": "Collocare una frizione di un solo semitono sopra la tonica crea all’istante mistero e una sfumatura ispano-orientale. Quella ♭2 si inclina in modo irresistibile verso la fondamentale.",
@@ -966,7 +966,7 @@ registerData("MODES_ENCYCLOPEDIA", [
     }),
     charNote: text({
       "de": "Großer Leitton (7) + Übermäßige Sekunde (♭6 → 7, 3 HS!)",
-      "en": "Major Leading Tone (7) + Augmented 2nd gap (♭6 → 7, 3 half steps!)",
+      "en": "Major Leading Tone (7) + Augmented 2nd gap (♭6 → 7, 3 semitones!)",
       "fr": "Sensible majeure (7) + Saut de seconde augmentée (♭6 → 7, 3 demi-tons !)",
       "es": "Sensible mayor (7) + salto de segunda aumentada (♭6 → 7, ¡3 semitonos!)",
       "it": "Sensibile maggiore (7) + salto di seconda aumentata (♭6 → 7, 3 semitoni!)",

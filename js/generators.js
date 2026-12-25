@@ -1164,8 +1164,8 @@ function generateIntervalExercise(rootMidi, intervalMode) {
     bars = [
       {
         symbol: refDisplayNote,
-        label: isMelodicDown ? tr("Ausgangston (Hoch)", "Root Note (High)") : tr("Ausgangston (Ton 1)", "Root Note (Note 1)"),
-        short: tr("Ausgangston", "Root Note"),
+        label: isMelodicDown ? tr("Ausgangston (Hoch)", "Starting Note (High)") : tr("Ausgangston (Ton 1)", "Starting Note (Note 1)"),
+        short: tr("Ausgangston", "Starting Note"),
         notes: [refNoteName],
         bass: null
       },
@@ -1216,7 +1216,7 @@ function generateIntervalExercise(rootMidi, intervalMode) {
     playHarmonicAfter: playHarmonicAfter,
     isDrone: isDrone,
     padNotes: padNotes,
-    keyName: `${tr("Ausgangston", "Root")} ${refDisplayNote.replace(/[0-9]/g, "")}`,
+    keyName: `${tr("Ausgangston", "Starting note")} ${refDisplayNote.replace(/[0-9]/g, "")}`,
     targetIndex: targetIdx,
     targetItem: {
       ...targetDef,
@@ -1289,7 +1289,7 @@ function generateSingIntervalExercise() {
     rootMidi,
     targetMidi,
     directionSign: sign,
-    keyName: `${tr("Ausgangston", "Root")} ${refDisplay.replace(/[0-9]/g, "")}`,
+    keyName: `${tr("Ausgangston", "Starting note")} ${refDisplay.replace(/[0-9]/g, "")}`,
     targetIndex: 1,
     targetItem: {
       ...def,
@@ -1303,7 +1303,7 @@ function generateSingIntervalExercise() {
       notes: [midiToNote(rootMidi), midiToNote(targetMidi)]
     },
     bars: [
-      { symbol: refDisplay, label: tr("Ausgangston", "Root Note"), short: "♪", notes: [midiToNote(rootMidi)], bass: null },
+      { symbol: refDisplay, label: tr("Ausgangston", "Starting Note"), short: "♪", notes: [midiToNote(rootMidi)], bass: null },
       { symbol: targetDisplay, label: def.label, short: def.short, notes: [midiToNote(targetMidi)], bass: null, key: chosenKey }
     ],
     choices: pool,
@@ -1368,7 +1368,7 @@ function generateMidiIntervalExercise() {
     rootMidi,
     targetMidi,
     directionSign: sign,
-    keyName: `${tr("Ausgangston", "Root")} ${refDisplay}`,
+    keyName: `${tr("Ausgangston", "Starting note")} ${refDisplay}`,
     targetIndex: 1,
     targetItem: {
       ...def,
@@ -1381,7 +1381,7 @@ function generateMidiIntervalExercise() {
       notes: [midiToNote(rootMidi), midiToNote(targetMidi)]
     },
     bars: [
-      { symbol: refDisplay, label: tr("Ausgangston", "Root Note"), short: "♪", notes: [midiToNote(rootMidi)], bass: null },
+      { symbol: refDisplay, label: tr("Ausgangston", "Starting Note"), short: "♪", notes: [midiToNote(rootMidi)], bass: null },
       { symbol: `${def.short} ${arrow}`, label: def.label, short: def.short, notes: [midiToNote(targetMidi)], bass: null, key: chosenKey }
     ],
     choices: pool,
@@ -1941,7 +1941,7 @@ function generateProdEqNoiseExercise() {
     targetIndex: 1,
     targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.symbol },
     bars: [
-      { symbol: "Flat", short: tr("Original-Noise", "Original Noise"), label: tr("Klicken für Flat-Vergleich (Bypass)", "Click for Flat A/B comparison (Bypass)"), key: "ref" },
+      { symbol: tr("Neutral", "Neutral"), short: tr("ohne EQ", "no EQ"), label: tr("Tippen für neutrales Rauschen", "Tap for neutral noise"), key: "ref" },
       { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey }
     ],
     choices: cfg.choices,
@@ -3774,11 +3774,11 @@ function refreshExerciseLocalization(ex) {
     if (!def) return;
     const refDisplayNote = spellMidiOnLetter(ex.effectiveRootMidi, ex.refLetter, true);
     const targetDisplayNote = spellMidiOnLetter(ex.targetMidi, ex.targetLetter, true);
-    ex.keyName = `${tr("Ausgangston", "Root")} ${refDisplayNote.replace(/[0-9]/g, "")}`;
+    ex.keyName = `${tr("Ausgangston", "Starting note")} ${refDisplayNote.replace(/[0-9]/g, "")}`;
     if (ex.isMelodic && ex.bars?.length >= 2) {
       ex.bars[0].symbol = refDisplayNote;
-      ex.bars[0].short = tr("Ausgangston", "Root Note");
-      ex.bars[0].label = ex.isMelodicDown ? tr("Ausgangston (Hoch)", "Root Note (High)") : tr("Ausgangston (Ton 1)", "Root Note (Note 1)");
+      ex.bars[0].short = tr("Ausgangston", "Starting Note");
+      ex.bars[0].label = ex.isMelodicDown ? tr("Ausgangston (Hoch)", "Starting Note (High)") : tr("Ausgangston (Ton 1)", "Starting Note (Note 1)");
       ex.bars[1].symbol = targetDisplayNote;
       ex.bars[1].short = def.short;
       ex.bars[1].label = def.label;
@@ -3838,8 +3838,8 @@ function refreshExerciseLocalization(ex) {
     ex.keyName = formatEqParamsLabel(ex.boostDb, ex.q);
     Object.assign(ex.targetItem, def, { displayMain: def.symbol });
     if (ex.bars?.[0]) {
-      ex.bars[0].short = tr("Original-Noise", "Original Noise");
-      ex.bars[0].label = tr("Klicken für Flat-Vergleich (Bypass)", "Click for Flat A/B comparison (Bypass)");
+      ex.bars[0].short = tr("ohne EQ", "no EQ");
+      ex.bars[0].label = tr("Tippen für neutrales Rauschen", "Tap for neutral noise");
     }
     if (ex.bars?.[1]) {
       ex.bars[1].symbol = def.symbol;

@@ -121,9 +121,9 @@ module.exports = (t) => {
       assert.deepStrictEqual([result.textContent, toast.textContent], ["Richtig: V", "Block geschafft"], "Ergebnis und Toast gleichzeitig");
       sb.announceForScreenReader("Richtig: V");
       assert.strictEqual(result.textContent, "", "gleiche Ansage wird erst geleert, sonst liest sie niemand erneut vor");
-      sb.announceForScreenReader("Leider falsch: IV");
+      sb.announceForScreenReader("Noch nicht: IV");
       timers.advance(60);
-      assert.strictEqual(result.textContent, "Leider falsch: IV", "die letzte Ansage gewinnt");
+      assert.strictEqual(result.textContent, "Noch nicht: IV", "die letzte Ansage gewinnt");
 
       openDialogs = [host(), dialog];
       sb.showAppToast("Kopiert");

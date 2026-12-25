@@ -125,7 +125,7 @@ registerRenderers("modes", {
       </div>
       <h4>Sorted by Brightness (Along the Circle of Fifths)</h4>
       <p>
-        Arrange the 7 church modes from brightest to darkest rather than steps 1–7, and each step swaps literally <strong>one single pitch down a half step</strong> — matching the Circle of Fifths:
+        Arrange the 7 church modes from brightest to darkest rather than steps 1–7, and each step swaps literally <strong>one single pitch down a semitone</strong> — matching the Circle of Fifths:
       </p>
       <div class="mode-spectrum-strip">
         <span class="mode-spec-chip is-bright">1. Lydian (♯4)</span>

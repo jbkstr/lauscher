@@ -202,7 +202,7 @@ function getMidiPlayModeTitle(mode) {
 function getMidiPlayRefLabel(mode) {
   if (mode === "midi-chord") return tr("Basston", "Bass Note");
   if (mode === "midi-scale") return tr("Grundton", "Root");
-  return tr("Ausgangston", "Root Note");
+  return tr("Ausgangston", "Starting Note");
 }
 
 // Eingabe-Hinweis über dem Antwortbereich – je nachdem, ob ein MIDI-Gerät verbunden ist
@@ -616,10 +616,10 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
           n: stepIdx + 1,
           tot: task.scaleIntervals.length
         });
-        document.getElementById("stageMainText").textContent = `${formatMidiPlayNote(midi)}? ${tr("Nein", "No")}`;
+        document.getElementById("stageMainText").textContent = wrongAnswerText(formatMidiPlayNote(midi));
         document.getElementById("stageFunctionText").textContent = stepIdx === 0
           ? tf("Starte auf dem Grundton {root}!", "Start on the root note {root}!", { root: task.rootName })
-          : tr("Prüfe den Halbton-/Ganztonschritt und probiere diesen Ton nochmal.", "Check the half/whole step and try this note again.");
+          : tr("Prüfe den Halbton-/Ganztonschritt und probiere diesen Ton nochmal.", "Check for a semitone or whole tone and try this note again.");
       }
       announceStageFeedback();
     }
@@ -800,7 +800,7 @@ function handleMidiPlayExamNoteOn(ex, midi, options = {}) {
       } else {
         setCentralStageMode("stage-wrong");
         updateStageMascot("thinking");
-        document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • DANEBEN", "NOTE {n} OF {tot} • OFF", {
+        document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOCH NICHT", "NOTE {n} OF {tot} • NOT QUITE", {
           n: task.currentStep,
           tot: total
         });
@@ -1444,12 +1444,12 @@ function buildTutorialMidiPlaySvg(activeKind = "overview", variant = "interval-u
   const startX = 20;
   let rootIdx = 0;
   let targetIdxs = [4];
-  let caption = tr("Startton → Zielton drücken", "Start note → press target");
+  let caption = tr("Ausgangston → Zielton drücken", "Starting note → press target");
 
   if (variant === "interval-down") {
     rootIdx = 4;
     targetIdxs = [0];
-    caption = tr("Abwärts: vom Startton nach links", "Descending: step left from root");
+    caption = tr("Abwärts: vom Ausgangston nach links", "Descending: step left from the starting note");
   } else if (variant === "chord") {
     rootIdx = -1;
     targetIdxs = activeKind === "minor" ? [0, 2, 4] : [0, 2, 4];
@@ -1564,12 +1564,12 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         }
         return v === "interval-down"
           ? tr(
-              "Oben siehst du den Startton und das gesuchte Intervall. Finde den Zielton abwärts (links vom Startton) und spiele ihn direkt auf den Tasten!",
-              "Above you see the starting note and target interval. Find the target note going down (left of the root) and play it on the keys!"
+              "Oben siehst du den Ausgangston und das gesuchte Intervall. Finde den Zielton abwärts (links vom Ausgangston) und spiele ihn direkt auf den Tasten!",
+              "Above you see the starting note and target interval. Find the target note going down (left of the starting note) and play it on the keys!"
             )
           : tr(
-              "Oben siehst du den Startton und das gesuchte Intervall. Finde den Zielton aufwärts (rechts vom Startton) und spiele ihn direkt auf den Tasten!",
-              "Above you see the starting note and target interval. Find the target note going up (right of the root) and play it on the keys!"
+              "Oben siehst du den Ausgangston und das gesuchte Intervall. Finde den Zielton aufwärts (rechts vom Ausgangston) und spiele ihn direkt auf den Tasten!",
+              "Above you see the starting note and target interval. Find the target note going up (right of the starting note) and play it on the keys!"
             );
       },
       ideaMascotNote: () => tr(
@@ -1582,7 +1582,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         if (v === "chord-inv") return tr("Grundstellung vs. 1. Umkehrung!", "Root Position vs. 1st Inversion!");
         if (v === "chord") return tr("Dur-Griff vs. Moll-Griff!", "Major Shape vs. Minor Shape!");
         if (v === "scale") return tr("Dur-Leiter vs. Moll-Leiter!", "Major Scale vs. Minor Scale!");
-        return tr("Startton vs. Ziel-Intervall!", "Start Note vs. Target Interval!");
+        return tr("Ausgangston vs. Ziel-Intervall!", "Starting Note vs. Target Interval!");
       },
       contrastHint: () => tr(
         "Tippe beide Beispiele an – schau auf die Tasten oben und hör den Klangunterschied!",
@@ -1666,7 +1666,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
           {
             id: "root",
             tone: "lilac",
-            title: tr("Startton (Anker)", "Start note (anchor)"),
+            title: tr("Ausgangston (Anker)", "Starting note (anchor)"),
             sub: tr("markiert", "marked"),
             play: () => { if (audioEngine?.isInitialized) audioEngine.playStep([refN], 0.85, null, "interval"); }
           },
@@ -1695,11 +1695,11 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         if (v === "scale") {
           return [
             tr("Auf dem markierten Grundton starten: Die Punkte oben zeigen dir bei jedem Schritt, wie weit du bist.", "Start on the marked root: the dots above show your progress at every step."),
-            tr("Halbtonschritte merken: In Dur liegen die kleinen Schritte zwischen Stufe 3–4 und 7–8.", "Remember half steps: in major, the half steps sit between degrees 3–4 and 7–8.")
+            tr("Halbtonschritte merken: In Dur liegen die kleinen Schritte zwischen Stufe 3–4 und 7–8.", "Remember the semitones: in major, they sit between degrees 3–4 and 7–8.")
           ];
         }
         return [
-          tr("Startton als Anker nutzen: Die markierte Taste ist dein Ausgangspunkt – zähle oder höre von dort los.", "Use the root as your anchor: the marked key is your starting point."),
+          tr("Ausgangston als Anker nutzen: Zähle oder höre von der markierten Taste aus los.", "Use the starting note as your anchor: count or listen from the marked key."),
           tr("Richtung prüfen: Achte auf den Pfeil (↗ hoch nach rechts, ↘ tief nach links).", "Check direction: follow the arrow (↗ up to the right, ↘ down to the left).")
         ];
       },
@@ -1761,7 +1761,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         const v = getMidiPlayDemoVariant(ex);
         if (v === "chord" || v === "chord-inv") return tr("Alle Akkordtöne greifen (am Bildschirm einfach nacheinander antippen).", "Play all chord tones (on screen, tap them one by one).");
         if (v === "scale") return tr("Starte auf dem Grundton und spiele Schritt für Schritt aufwärts.", "Start on the root and step upward one note at a time.");
-        return tr("Vom markierten Startton aus in Pfeilrichtung zum Zielton!", "Move from the marked root in the arrow’s direction to the target!");
+        return tr("Vom markierten Ausgangston aus in Pfeilrichtung zum Zielton!", "Move from the marked starting note in the arrow’s direction to the target!");
       },
       tipText: (ex) => {
         const task = ex?.midiTask;

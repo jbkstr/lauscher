@@ -754,16 +754,6 @@ registerColocatedPhrases({
     tr: "Bas",
     ar: "باص"
   },
-  "Bass / Grundton": {
-    fr: "Basse / Fondamentale",
-    es: "Bajo / fundamental",
-    it: "Basso / Fondamentale",
-    pl: "Bas / Pryma",
-    uk: "Бас / Основний тон",
-    ur: "باس / بنیادی سُر",
-    tr: "Bas / Kök ses",
-    ar: "الباص / النغمة الأساسية"
-  },
   "Bearbeiten": {
     fr: "Modifier",
     es: "Editar",
@@ -964,7 +954,7 @@ registerColocatedPhrases({
     tr: "Diyatonik",
     ar: "دياتوني (سلمي)"
   },
-  "Die fehlende Stufe steht an einer zufälligen Stelle (Takt 1–4)": {
+  "Der fehlende Akkord steht an einer zufälligen Stelle (Takt 1–4)": {
     fr: "L’accord manquant se trouve à une position aléatoire (Mesures 1–4)",
     es: "El acorde que falta está en una posición aleatoria (compases 1–4)",
     it: "Il grado mancante si trova in una posizione casuale (battute 1–4)",
@@ -1193,16 +1183,6 @@ registerColocatedPhrases({
     ur: "پہچانیں کہ باس میں سب سے نیچے کارڈ کا کون سا سُر ہے (بنیادی، 1st، 2nd یا 3rd اُلٹاؤ)",
     tr: "En altta, basta hangi akor sesinin olduğunu tanı (kök durum, 1., 2. veya 3. çevrim)",
     ar: "تعرّف على نغمة التآلف الموجودة في الأسفل في الباص (الوضع الأساسي، الانقلاب 1 أو 2 أو 3)"
-  },
-  "Erst erklingt neutrales Pink Noise („Flat“), dann hebt ein Peaking-EQ genau eine Frequenz gezielt an": {
-    fr: "Vous entendez d’abord du bruit rose neutre (« Flat »), puis un filtre en cloche accentue une fréquence précise",
-    es: "Primero oyes ruido rosa neutro («Flat») y luego un filtro de campana realza una frecuencia concreta",
-    it: "Prima ascolti del rumore rosa neutro («Flat»), poi un filtro EQ a campana esalta con precisione una singola frequenza",
-    pl: "Najpierw słyszysz równy szum różowy („Flat”), a potem filtr EQ podbija jedno wybrane pasmo",
-    uk: "Спочатку звучить рівний рожевий шум («Flat»), а потім параметричний EQ підсилює одну вибрану смугу",
-    ur: "پہلے غیر جانبدار پنک نوائز («فلیٹ») سنائی دیتا ہے، پھر ایک پیکنگ EQ عین ایک فریکوئنسی کو ابھارتا ہے",
-    tr: "Önce nötr pembe gürültü (“Flat”) çalar, ardından bir Peaking-EQ yalnızca tek bir frekansı yükseltir",
-    ar: "تسمع أولًا ضوضاء وردية محايدة («Flat»)، ثم يرفع معادل ذروة (Peaking EQ) ترددًا واحدًا بدقة"
   },
   "Erst hörst du die neutrale Anker-Quinte (ohne Terz), dann die 8-tönige Tonleiter aufwärts": {
     fr: "Vous entendez d’abord une quinte d’ancrage neutre (sans tierce), puis la gamme montante à 8 notes",
@@ -1634,7 +1614,7 @@ registerColocatedPhrases({
     tr: "Kadansı (I–vi–IV–V) dinle ve çalınan dereceyi klavyede bul",
     ar: "استمع إلى القفلة (I–vi–IV–V) وتعرّف على الدرجة المعزوفة على لوحة المفاتيح"
   },
-  "Höre drei Takte Kontext und bestimme die gesuchte 4. Stufe": {
+  "Höre drei Takte Kontext und bestimme den Akkord in Takt 4": {
     fr: "Écoutez trois mesures de contexte et identifiez le 4e accord",
     es: "Escucha tres compases de contexto e identifica el 4.º acorde",
     it: "Ascolta tre battute di contesto e identifica il 4° grado richiesto",
@@ -1804,7 +1784,7 @@ registerColocatedPhrases({
     tr: "Caz ve Gerilim Sesleri",
     ar: "الجاز والنغمات الإضافية"
   },
-  "Jazz & Tritone": {
+  "Jazz & Tritonus": {
     fr: "Jazz & Triton",
     es: "Jazz y tritono",
     it: "Jazz e tritono",
@@ -2314,7 +2294,7 @@ registerColocatedPhrases({
     tr: "Mikro Zamanlama (Trampet 2 ve 4)",
     ar: "التوقيت الدقيق (السنير على 2 و4)"
   },
-  "Mit Sekundärdominante & V7": {
+  "Mit Zwischendominante & V7": {
     fr: "Avec dominante secondaire & V7",
     es: "Con dominante secundaria y V7",
     it: "Con dominante secondaria e V7",
@@ -2514,7 +2494,7 @@ registerColocatedPhrases({
     tr: "Henüz kayıtlı çalışma karışımı yok – yukarıdan bir favori oluştur.",
     ar: "لم يتم حفظ أي مزيج مخصّص بعد – أنشئ مفضّلة في الأعلى."
   },
-  "Nur Hören": {
+  "Nur hören": {
     fr: "Écoute seule",
     es: "Solo escuchar",
     it: "Solo ascolto",
@@ -3730,7 +3710,7 @@ registerColocatedPhrases({
     tr: "Seviye 4: Kör Uçuş",
     ar: "المستوى 4: إيقاع أعمى"
   },
-  "Stufe 4: Jazz & Tritone": {
+  "Stufe 4: Jazz & Tritonus": {
     fr: "Niveau 4 : Jazz & Triton",
     es: "Nivel 4: Jazz y tritono",
     it: "Livello 4: Jazz e tritono",
@@ -4079,16 +4059,6 @@ registerColocatedPhrases({
     ur: "ٹانک (I)",
     tr: "Tonik (I)",
     ar: "درجة القرار (I)"
-  },
-  "Tonika / Grundton anspielen": {
-    fr: "Jouer la tonique / fondamentale",
-    es: "Tocar la tónica / fundamental",
-    it: "Suona la tonica / fondamentale",
-    pl: "Zagraj tonikę / prymę",
-    uk: "Програти тоніку / основний тон",
-    ur: "ٹانک / بنیادی سُر بجائیں",
-    tr: "Tonik / kök sesi çal",
-    ar: "عزف درجة القرار / النغمة الأساسية"
   },
   "Tonika / Salbei": {
     fr: "Tonique / Sauge",
@@ -4449,16 +4419,6 @@ registerColocatedPhrases({
     ur: "ہوم",
     tr: "Alıştırmalar",
     ar: "التمارين"
-  },
-  "Übungen zu Kadenzen • Ziel: Takt 4": {
-    fr: "Cadences • Cible : Mesure 4",
-    es: "Cadencias • Objetivo: compás 4",
-    it: "Cadenze • Obiettivo: battuta 4",
-    pl: "Ćwiczenia kadencji • Cel: Takt 4",
-    uk: "Вправи на каданси • Ціль: такт 4",
-    ur: "کیڈینس مشقیں • ہدف: بار 4",
-    tr: "Kadans alıştırmaları • Hedef: 4. Ölçü",
-    ar: "تمارين القفلات • الهدف: المازورة 4"
   },
   "Übungen zu Kadenzen • Zufälliger Takt": {
     fr: "Cadences • Mesure aléatoire",
@@ -7315,17 +7275,7 @@ registerColocatedPhrases({
     tr: "Minör ii–V ve triton ikamesi",
     ar: "ii–V الصغير واستبدال الترايتون"
   },
-  "Moll-Kadenzen • Ziel: Takt 4": {
-    fr: "Cadences mineures • Cible : mesure 4",
-    es: "Cadencias menores • Objetivo: compás 4",
-    it: "Cadenze minori • Obiettivo: battuta 4",
-    pl: "Kadencje molowe • Cel: takt 4",
-    uk: "Мінорні каданси • Ціль: такт 4",
-    ur: "مائنر کیڈینسز • ہدف: بار 4",
-    tr: "Minör Kadanslar • Hedef: 4. Ölçü",
-    ar: "قفلات الصغير • الهدف: المازورة 4"
-  },
-  "Dieselben Übungen in Moll-Tonarten: Höre drei Takte Kontext und bestimme die gesuchte 4. Stufe": {
+  "Dieselben Übungen in Moll-Tonarten: Höre drei Takte Kontext und bestimme den Akkord in Takt 4": {
     fr: "Les mêmes exercices en tonalités mineures : écoutez trois mesures de contexte et identifiez le 4e accord",
     es: "Los mismos ejercicios en tonalidades menores: escucha tres compases de contexto e identifica el 4.º acorde",
     it: "Gli stessi esercizi in tonalità minori: ascolta tre battute di contesto e riconosci il 4° grado",
@@ -7345,7 +7295,7 @@ registerColocatedPhrases({
     tr: "Minör Kadanslar • Rastgele Ölçü",
     ar: "قفلات الصغير • مازورة عشوائية"
   },
-  "Die fehlende Moll-Stufe steht an einer zufälligen Stelle (Takt 1–4)": {
+  "Der fehlende Moll-Akkord steht an einer zufälligen Stelle (Takt 1–4)": {
     fr: "L’accord mineur manquant se trouve à une position aléatoire (mesures 1–4)",
     es: "El acorde menor que falta está en una posición aleatoria (compases 1–4)",
     it: "Il grado minore mancante si trova in una posizione casuale (battuta 1–4)",
@@ -10610,16 +10560,6 @@ registerColocatedPhrases({
     tr: "12 akor dinle",
     ar: "الاستماع إلى 12 تآلفاً"
   },
-  "Wiederhören ab {date}": {
-    fr: "Deuxième écoute dès le {date}",
-    es: "Segunda prueba desde el {date}",
-    it: "Secondo ascolto dal {date}",
-    pl: "Drugi odsłuch od {date}",
-    uk: "Повторне прослуховування з {date}",
-    ur: "دوسرا جائزہ {date} سے",
-    tr: "İkinci dinleme {date} itibarıyla",
-    ar: "الجولة الثانية ابتداءً من {date}"
-  },
   "Erster Durchgang gespeichert · Ergebnis auf Wunsch ansehen": {
     fr: "Première série enregistrée · voir le résultat si tu veux",
     es: "Primera ronda guardada · ver resultado si quieres",
@@ -10640,7 +10580,7 @@ registerColocatedPhrases({
     tr: "İlk sonuç",
     ar: "النتيجة الأولى"
   },
-  "Bereit für die zweite Hörprobe?": {
+  "Bereit für den zweiten Durchgang?": {
     fr: "Prêt pour la deuxième écoute ?",
     es: "¿Listo para la segunda prueba auditiva?",
     it: "Pronto per il secondo ascolto?",
@@ -10659,16 +10599,6 @@ registerColocatedPhrases({
     ur: "اختیاری · پیانو پر 12 نئے کارڈز",
     tr: "İsteğe bağlı · Piyanoda 12 yeni akor",
     ar: "اختياري · 12 تآلفاً جديداً على البيانو"
-  },
-  "Zweite Hörprobe": {
-    fr: "Deuxième écoute",
-    es: "Segunda prueba",
-    it: "Secondo ascolto",
-    pl: "Drugi odsłuch",
-    uk: "Друге прослуховування",
-    ur: "دوسرا جائزہ",
-    tr: "İkinci dinleme",
-    ar: "الجولة الثانية"
   },
   "Mein Hörvergleich ansehen": {
     fr: "Voir ma comparaison d’écoute",
@@ -10700,7 +10630,7 @@ registerColocatedPhrases({
     tr: "Dinleme karşılaştırmam",
     ar: "مقارنتي السمعية"
   },
-  "Zweite Hörprobe · Dur oder Moll?": {
+  "Zweiter Durchgang · Dur oder Moll?": {
     fr: "Deuxième écoute · Majeur ou mineur ?",
     es: "Segunda prueba · ¿Mayor o menor?",
     it: "Secondo ascolto · Maggiore o minore?",
@@ -10740,7 +10670,7 @@ registerColocatedPhrases({
     tr: "Soru {n} / {total}",
     ar: "السؤال {n} من {total}"
   },
-  "Der Ton ist aus. Schalte ihn ein und starte die Hörprobe erneut.": {
+  "Der Ton ist aus. Schalte ihn ein und starte den Durchgang erneut.": {
     fr: "Le son est coupé. Active-le et relance la série d’écoute.",
     es: "El sonido está desactivado. Actívalo y reinicia la prueba auditiva.",
     it: "L’audio è disattivato. Attivalo e riavvia l’ascolto.",
@@ -11110,7 +11040,7 @@ registerColocatedPhrases({
     tr: "Çalışmaya devam et",
     ar: "متابعة التدرّب"
   },
-  "Ab {date} kannst du die zweite Hörprobe machen.": {
+  "Ab {date} kannst du den zweiten Durchgang machen.": {
     fr: "Tu pourras faire la deuxième écoute à partir du {date}.",
     es: "Podrás hacer la segunda prueba auditiva a partir del {date}.",
     it: "Potrai fare il secondo ascolto dal {date}.",
@@ -11880,7 +11810,7 @@ registerColocatedPhrases({
     tr: "Dinleme karşılaştırmam · Küçük ve büyük üçlü",
     ar: "مقارنتي السمعية · الثالثة الصغيرة والكبيرة"
   },
-  "Zweite Hörprobe · Kleine oder große Terz?": {
+  "Zweiter Durchgang · Kleine oder große Terz?": {
     fr: "Deuxième écoute · Tierce mineure ou majeure ?",
     es: "Segunda prueba · ¿Tercera menor o mayor?",
     it: "Secondo ascolto · Terza minore o maggiore?",
@@ -11970,7 +11900,7 @@ registerColocatedPhrases({
     tr: "Küçük mü büyük üçlü mü? Hemen ardından önceki seçimini ve yanıtı göreceksin.",
     ar: "ثالثة صغيرة أم كبيرة؟ سترى مباشرة بعدها اختيارك السابق والإجابة الصحيحة."
   },
-  "Vergleiche kleine und große Terz aufwärts vom selben Startton.": {
+  "Vergleiche kleine und große Terz aufwärts vom selben Ausgangston.": {
     fr: "Compare tierce mineure et tierce majeure ascendantes à partir exactement de la même note de départ.",
     es: "Compara tercera menor y mayor ascendentes desde exactamente la misma nota inicial.",
     it: "Confronta terza minore e maggiore ascendenti partendo dalla stessa identica nota iniziale.",
@@ -12020,7 +11950,7 @@ registerColocatedPhrases({
     tr: "Küçük ve büyük üçlüyü karşılaştır",
     ar: "مقارنة الثالثة الصغيرة والكبيرة"
   },
-  "Hör beide Terzen aufwärts frei vom selben Startton am Flügel.": {
+  "Hör beide Terzen aufwärts frei vom selben Ausgangston am Flügel.": {
     fr: "Écoute librement les deux tierces ascendantes depuis la même note de départ au piano.",
     es: "Escucha libremente ambas terceras ascendentes desde la misma nota inicial al piano.",
     it: "Ascolta liberamente entrambe le terze ascendenti dalla stessa nota iniziale al pianoforte.",
@@ -12080,7 +12010,7 @@ registerColocatedPhrases({
     tr: "Dinleme karşılaştırmam · Üçlüler",
     ar: "مقارنتي السمعية · الثالثات"
   },
-  "Startton: {note}": {
+  "Ausgangston: {note}": {
     fr: "Note de départ : {note}",
     es: "Nota inicial: {note}",
     it: "Nota iniziale: {note}",
@@ -12090,7 +12020,7 @@ registerColocatedPhrases({
     tr: "Başlangıç sesi: {note}",
     ar: "نغمة البداية: {note}"
   },
-  "Anderer Startton": {
+  "Anderer Ausgangston": {
     fr: "Autre note de départ",
     es: "Otra nota inicial",
     it: "Altra nota iniziale",
@@ -12130,7 +12060,7 @@ registerColocatedPhrases({
     tr: "♫ Bis dinle · Küçük ve büyük üçlü",
     ar: "♫ استمع إلى عزف إضافي · ثالثة صغيرة وكبيرة"
   },
-  "Zuerst die große, dann die kleine Terz vom selben Startton.": {
+  "Zuerst die große, dann die kleine Terz vom selben Ausgangston.": {
     fr: "D’abord la tierce majeure, puis la tierce mineure depuis la même note de départ.",
     es: "Primero la tercera mayor, luego la tercera menor desde la misma nota inicial.",
     it: "Prima la terza maggiore, poi la terza minore dalla stessa nota iniziale.",
@@ -12350,7 +12280,7 @@ registerColocatedPhrases({
     tr: "Boşluk {n} temizlendi",
     ar: "تم مسح الفراغ {n}"
   },
-  "Knapp daneben – vergleiche deine Wahl mit der Lösung.": {
+  "Noch nicht ganz – vergleiche deine Wahl mit der Lösung.": {
     fr: "Presque – compare ton choix avec la phrase cible.",
     es: "Casi: compara tu elección con la frase objetivo.",
     it: "Quasi: confronta la tua scelta con la frase obiettivo.",
@@ -12480,7 +12410,7 @@ registerColocatedPhrases({
     tr: "Çözüm gösterildi — dinlemek için aşağıda Oynat’a dokun.",
     ar: "تم عرض الحل — اضغط تشغيل بالأسفل للاستماع."
   },
-  "Knapp daneben": {
+  "Noch nicht ganz": {
     fr: "Presque",
     es: "Casi",
     it: "Quasi",
@@ -13209,16 +13139,6 @@ registerColocatedPhrases({
     ur: "آواز کی شدت اور سُروں کے وقفوں پر دھیان دو۔",
     tr: "Ses şiddetine ve notalar arasındaki boşluklara dikkat et.",
     ar: "انتبه إلى شدة الصوت والفواصل بين النغمات."
-  },
-  "Hörvergleich": {
-    fr: "Comparaison à l’oreille",
-    es: "Comparación auditiva",
-    it: "Confronto all’ascolto",
-    pl: "Porównanie słuchowe",
-    uk: "Порівняння на слух",
-    ur: "سن کر موازنہ",
-    tr: "Dinleyerek karşılaştırma",
-    ar: "مقارنة سمعية"
   },
   "Hörtipps": {
     fr: "Conseils d’écoute",
@@ -14139,5 +14059,175 @@ registerColocatedPhrases({
     ur: "ابتدائی لیول ({lbl})",
     tr: "Giriş seviyesi ({lbl})",
     ar: "المستوى التمهيدي ({lbl})"
+  },
+  "Tippe auf „▶ Abspielen“": {
+    fr: "Touche « ▶ Écouter »",
+    es: "Pulsa «▶ Reproducir»",
+    it: "Tocca «▶ Riproduci»",
+    pl: "Stuknij „▶ Odtwórz”",
+    uk: "Натисни «▶ Грати»",
+    ur: "«▶ چلائیں» پر ٹیپ کریں",
+    tr: "“▶ Çal”a dokun",
+    ar: "اضغط «▶ تشغيل»"
+  },
+  "Tippe auf das Pad": {
+    fr: "Touche le pad",
+    es: "Toca el pad",
+    it: "Tocca il pad",
+    pl: "Stuknij w pad",
+    uk: "Торкнися педа",
+    ur: "پیڈ پر ٹیپ کریں",
+    tr: "Pede dokun",
+    ar: "انقر على اللوحة"
+  },
+  "Der Basston stimmt. Höre auf die Töne darüber.": {
+    fr: "La basse est juste. Écoute les notes au-dessus.",
+    es: "El bajo es correcto. Escucha las notas de encima.",
+    it: "Il basso è giusto. Ascolta le note sopra.",
+    pl: "Dźwięk basowy się zgadza. Posłuchaj dźwięków nad nim.",
+    uk: "Басовий звук правильний. Прислухайся до звуків над ним.",
+    ur: "باس سُر درست ہے۔ اس کے اوپر کے سُر سنیں۔",
+    tr: "Bas notası doğru. Üstündeki seslere kulak ver.",
+    ar: "نغمة الباص صحيحة. استمع إلى النغمات فوقها."
+  },
+  "Der Bass liegt höher als bei {chord}.": {
+    fr: "La basse est plus haute que dans {chord}.",
+    es: "El bajo está más alto que en {chord}.",
+    it: "Il basso è più alto che in {chord}.",
+    pl: "Bas leży wyżej niż w {chord}.",
+    uk: "Бас вищий, ніж в акорді {chord}.",
+    ur: "باس {chord} کے مقابلے میں اونچا ہے۔",
+    tr: "Bas, {chord} akorundakinden daha yüksek.",
+    ar: "الباص أعلى مما هو في {chord}."
+  },
+  "Der Bass liegt tiefer als bei {chord}.": {
+    fr: "La basse est plus basse que dans {chord}.",
+    es: "El bajo está más bajo que en {chord}.",
+    it: "Il basso è più basso che in {chord}.",
+    pl: "Bas leży niżej niż w {chord}.",
+    uk: "Бас нижчий, ніж в акорді {chord}.",
+    ur: "باس {chord} کے مقابلے میں نیچا ہے۔",
+    tr: "Bas, {chord} akorundakinden daha alçak.",
+    ar: "الباص أخفض مما هو في {chord}."
+  },
+  "Beim Ganzschluss führt die Dominante zur Tonika. Hör auf die letzten beiden Akkorde.": {
+    fr: "Dans la cadence parfaite, la dominante mène à la tonique. Écoute les deux derniers accords.",
+    es: "En la cadencia auténtica, la dominante lleva a la tónica. Escucha los dos últimos acordes.",
+    it: "Nella cadenza perfetta la dominante porta alla tonica. Ascolta gli ultimi due accordi.",
+    pl: "W kadencji doskonałej dominanta prowadzi do toniki. Posłuchaj dwóch ostatnich akordów.",
+    uk: "У повному кадансі домінанта веде до тоніки. Послухай два останні акорди.",
+    ur: "مکمل کیڈنس میں ڈومیننٹ ٹانک کی طرف جاتا ہے۔ آخری دو کارڈ سنیں۔",
+    tr: "Tam kadansta dominant toniğe gider. Son iki akoru dinle.",
+    ar: "في القفلة التامة تقود المسيطرة إلى درجة القرار. استمع إلى آخر تآلفين."
+  },
+  "Der Halbschluss bleibt offen auf der Dominante stehen. Klingt das Ende so?": {
+    fr: "La demi-cadence reste en suspens sur la dominante. La fin sonne-t-elle ainsi ?",
+    es: "La semicadencia queda abierta en la dominante. ¿Suena así el final?",
+    it: "La cadenza sospesa resta aperta sulla dominante. Il finale suona così?",
+    pl: "Półkadencja zatrzymuje się otwarcie na dominancie. Czy tak brzmi zakończenie?",
+    uk: "Половинний каданс зупиняється відкрито на домінанті. Чи так звучить закінчення?",
+    ur: "نصف کیڈنس ڈومیننٹ پر کھلی رہ جاتی ہے۔ کیا اختتام ایسا لگتا ہے؟",
+    tr: "Yarım kadans dominantta açık kalır. Bitiş böyle mi duyuluyor?",
+    ar: "تتوقف نصف القفلة مفتوحةً على المسيطرة. هل تبدو النهاية هكذا؟"
+  },
+  "Beim Trugschluss weicht der letzte Akkord der Tonika aus. Klingt das Ende so?": {
+    fr: "Dans la cadence rompue, le dernier accord évite la tonique. La fin sonne-t-elle ainsi ?",
+    es: "En la cadencia rota, el último acorde evita la tónica. ¿Suena así el final?",
+    it: "Nella cadenza d’inganno l’ultimo accordo evita la tonica. Il finale suona così?",
+    pl: "W kadencji zwodniczej ostatni akord omija tonikę. Czy tak brzmi zakończenie?",
+    uk: "У перерваному кадансі останній акорд уникає тоніки. Чи так звучить закінчення?",
+    ur: "فریبی کیڈنس میں آخری کارڈ ٹانک سے بچتا ہے۔ کیا اختتام ایسا لگتا ہے؟",
+    tr: "Aldatıcı kadansta son akor tonikten kaçınır. Bitiş böyle mi duyuluyor?",
+    ar: "في القفلة الخادعة يتجنّب التآلف الأخير درجة القرار. هل تبدو النهاية هكذا؟"
+  },
+  "Beim Plagalschluss geht die Subdominante zur Tonika, ohne Leitton. Klingt das Ende so?": {
+    fr: "Dans la cadence plagale, la sous-dominante va à la tonique, sans sensible. La fin sonne-t-elle ainsi ?",
+    es: "En la cadencia plagal, la subdominante va a la tónica, sin sensible. ¿Suena así el final?",
+    it: "Nella cadenza plagale la sottodominante va alla tonica, senza sensibile. Il finale suona così?",
+    pl: "W kadencji plagalnej subdominanta idzie do toniki bez dźwięku prowadzącego. Czy tak brzmi zakończenie?",
+    uk: "У плагальному кадансі субдомінанта йде в тоніку без ввідного тону. Чи так звучить закінчення?",
+    ur: "پلیگل کیڈنس میں سب ڈومیننٹ لیڈنگ ٹون کے بغیر ٹانک کی طرف جاتا ہے۔ کیا اختتام ایسا لگتا ہے؟",
+    tr: "Plagal kadansta subdominant, yeden ses olmadan toniğe gider. Bitiş böyle mi duyuluyor?",
+    ar: "في القفلة البلاغالية تنتقل تحت المسيطرة إلى درجة القرار دون نغمة حساسة. هل تبدو النهاية هكذا؟"
+  },
+  "Vergleiche nur die Lautstärke am Anfang und am Ende.": {
+    fr: "Compare seulement le volume au début et à la fin.",
+    es: "Compara solo el volumen del principio y del final.",
+    it: "Confronta solo il volume all’inizio e alla fine.",
+    pl: "Porównaj tylko głośność na początku i na końcu.",
+    uk: "Порівняй лише гучність на початку і в кінці.",
+    ur: "صرف شروع اور آخر کی آواز کی بلندی کا موازنہ کریں۔",
+    tr: "Yalnızca baştaki ve sondaki ses düzeyini karşılaştır.",
+    ar: "قارن شدة الصوت في البداية والنهاية فقط."
+  },
+  "Achte auf die Lücken: Sind die Töne verbunden oder kurz getrennt?": {
+    fr: "Écoute les silences : les notes sont-elles liées ou brièvement séparées ?",
+    es: "Fíjate en los huecos: ¿las notas están unidas o separadas brevemente?",
+    it: "Ascolta gli spazi: le note sono unite o separate brevemente?",
+    pl: "Zwróć uwagę na przerwy: dźwięki są połączone czy krótko oddzielone?",
+    uk: "Зверни увагу на проміжки: звуки зв’язані чи коротко розділені?",
+    ur: "وقفوں پر دھیان دیں: سُر جڑے ہوئے ہیں یا مختصراً الگ؟",
+    tr: "Boşluklara dikkat et: Sesler bağlı mı, kısaca ayrık mı?",
+    ar: "انتبه إلى الفجوات: هل النغمات متصلة أم منفصلة قليلًا؟"
+  },
+  "Achte auf die Abstände: Folgen die Töne am Ende dichter oder weiter aufeinander?": {
+    fr: "Écoute les écarts : à la fin, les notes se resserrent-elles ou s’espacent-elles ?",
+    es: "Fíjate en las distancias: al final, ¿las notas se juntan o se separan?",
+    it: "Ascolta le distanze: alla fine le note si avvicinano o si allontanano?",
+    pl: "Zwróć uwagę na odstępy: czy pod koniec dźwięki następują gęściej, czy rzadziej?",
+    uk: "Зверни увагу на відстані: наприкінці звуки йдуть частіше чи рідше?",
+    ur: "فاصلوں پر دھیان دیں: آخر میں سُر قریب آتے ہیں یا دور ہوتے ہیں؟",
+    tr: "Aralıklara dikkat et: Sonda sesler sıklaşıyor mu, seyrekleşiyor mu?",
+    ar: "انتبه إلى المسافات: هل تتقارب النغمات في النهاية أم تتباعد؟"
+  },
+  "Achte auf die Terz über dem Schlusston: Klingt sie hell oder dunkel?": {
+    fr: "Écoute la tierce au-dessus de la note finale : est-elle claire ou sombre ?",
+    es: "Fíjate en la tercera sobre la nota final: ¿suena clara u oscura?",
+    it: "Ascolta la terza sopra la nota finale: suona chiara o scura?",
+    pl: "Zwróć uwagę na tercję nad dźwiękiem końcowym: brzmi jasno czy ciemno?",
+    uk: "Прислухайся до терції над останнім звуком: вона світла чи темна?",
+    ur: "آخری سُر کے اوپر والے تھرڈ پر دھیان دیں: روشن لگتا ہے یا گہرا؟",
+    tr: "Bitiş sesinin üstündeki üçlüye dikkat et: Parlak mı, koyu mu?",
+    ar: "انتبه إلى الثالثة فوق النغمة الأخيرة: هل تبدو مشرقة أم داكنة؟"
+  },
+  "Klingt unter der Melodie noch ein längerer Ton mit?": {
+    fr: "Entends-tu une note plus longue sous la mélodie ?",
+    es: "¿Suena una nota más larga debajo de la melodía?",
+    it: "Sotto la melodia risuona anche una nota più lunga?",
+    pl: "Czy pod melodią brzmi jeszcze dłuższy dźwięk?",
+    uk: "Чи звучить під мелодією ще один довший звук?",
+    ur: "کیا دھن کے نیچے کوئی لمبا سُر بھی سنائی دیتا ہے؟",
+    tr: "Melodinin altında daha uzun bir ses de duyuluyor mu?",
+    ar: "هل تُسمع نغمة أطول تحت اللحن؟"
+  },
+  "Vergleiche die Anfänge beider Hälften: Beginnt die zweite wie die erste?": {
+    fr: "Compare le début des deux moitiés : la seconde commence-t-elle comme la première ?",
+    es: "Compara el inicio de ambas mitades: ¿empieza la segunda como la primera?",
+    it: "Confronta l’inizio delle due metà: la seconda comincia come la prima?",
+    pl: "Porównaj początki obu połówek: czy druga zaczyna się jak pierwsza?",
+    uk: "Порівняй початки обох половин: чи друга починається так, як перша?",
+    ur: "دونوں حصوں کے آغاز کا موازنہ کریں: کیا دوسرا پہلے کی طرح شروع ہوتا ہے؟",
+    tr: "İki yarının başlangıcını karşılaştır: İkincisi birincisi gibi mi başlıyor?",
+    ar: "قارن بداية النصفين: هل يبدأ الثاني مثل الأول؟"
+  },
+  "Vergleich": {
+    fr: "Comparaison",
+    es: "Comparación",
+    it: "Confronto",
+    pl: "Porównanie",
+    uk: "Порівняння",
+    ur: "موازنہ",
+    tr: "Karşılaştırma",
+    ar: "مقارنة"
+  },
+  "Zweiter Durchgang ab {date}": {
+    fr: "Deuxième écoute dès le {date}",
+    es: "Segunda prueba desde el {date}",
+    it: "Secondo ascolto dal {date}",
+    pl: "Drugi odsłuch od {date}",
+    uk: "Повторне прослуховування з {date}",
+    ur: "دوسرا جائزہ {date} سے",
+    tr: "İkinci dinleme {date} itibarıyla",
+    ar: "الجولة الثانية ابتداءً من {date}"
   }
 });

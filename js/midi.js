@@ -1466,7 +1466,7 @@ function handleSolfegeMidiNoteOn(ex, midi, velocity) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tr("NICHT IN DER TONLEITER", "OUTSIDE THE SCALE");
-    document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)}? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(formatMidiNoteDisplay(midi));
     document.getElementById("stageFunctionText").textContent = tr("Dieser Ton gehört nicht zur aktuellen Tonleiter.", "That note is not in the current scale.");
     announceStageFeedback();
   }
@@ -1503,7 +1503,7 @@ function handleMelodyMidiNoteOn(ex, midi, velocity) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tr("NICHT IN DER TONLEITER", "OUTSIDE THE SCALE");
-    document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)}? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(formatMidiNoteDisplay(midi));
     document.getElementById("stageFunctionText").textContent = tr("Dieser Ton gehört nicht zur aktuellen Tonleiter.", "That note is not in the current scale.");
     announceStageFeedback();
   }

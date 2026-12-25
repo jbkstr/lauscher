@@ -497,8 +497,8 @@ function getTutorialMeta(groupId, ex) {
         title: tr("So funktioniert: Frequenz- & EQ-Training", "How it works: Frequency & EQ"),
         intro: ex?.type === "prod-eq-noise"
           ? tr(
-              "Vergleiche das neutrale Rauschen (Flat) mit dem EQ-Boost und wähle das angehobene Frequenzband.",
-              "Compare the flat noise against the EQ boost and pick the boosted frequency band."
+              "Vergleiche das neutrale Rauschen mit dem EQ-Boost und wähle das angehobene Frequenzband.",
+              "Compare the neutral noise against the EQ boost and pick the boosted frequency band."
             )
           : tr(
               "Höre die reine Tonhöhe des Sinustons und ordne sie unten der passenden Frequenz zu.",
@@ -506,8 +506,8 @@ function getTutorialMeta(groupId, ex) {
             ),
         listen: ex?.type === "prod-eq-noise"
           ? tr(
-              "Hör zu: Erst neutrales Rauschen (Flat), dann schaltet der EQ-Boost dazu.",
-              "Listen: first flat noise, then the EQ boost switches in."
+              "Hör zu: Erst neutrales Rauschen, dann schaltet der EQ-Boost dazu.",
+              "Listen: first neutral noise, then the EQ boost switches in."
             )
           : tr(
               "Hör zu: Präge dir die Höhe des Sinustons ein.",

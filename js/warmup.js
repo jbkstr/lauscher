@@ -9,11 +9,11 @@ const WARMUP_FLAT_PITCH_CLASSES = new Set([1, 3, 5, 8, 10]);
 const WARMUP_MINOR_FLAT_PITCH_CLASSES = new Set([0, 2, 3, 5, 7, 10]);
 
 const WARMUP_VOICE_RANGES = {
-  mixed:   { id: "mixed",   baseMidi: 60, de: "Chor-Mitte", en: "Choir Mid", subDe: "c¹–e²", subEn: "C4–E5" },
-  soprano: { id: "soprano", baseMidi: 62, de: "Sopran",     en: "Soprano",   subDe: "d¹–a²", subEn: "D4–A5" },
-  alto:    { id: "alto",    baseMidi: 57, de: "Alt",        en: "Alto",      subDe: "a–d²",  subEn: "A3–D5" },
-  tenor:   { id: "tenor",   baseMidi: 48, de: "Tenor",      en: "Tenor",     subDe: "c–g¹",  subEn: "C3–G4" },
-  bass:    { id: "bass",    baseMidi: 43, de: "Bass",       en: "Bass",      subDe: "G–d¹",  subEn: "G2–D4" }
+  mixed:   { id: "mixed",   baseMidi: 60, de: "Chor-Mitte", en: "Choir Mid", subDe: "c¹–e² (C4–E5)", subEn: "C4–E5" },
+  soprano: { id: "soprano", baseMidi: 62, de: "Sopran",     en: "Soprano",   subDe: "d¹–a² (D4–A5)", subEn: "D4–A5" },
+  alto:    { id: "alto",    baseMidi: 57, de: "Alt",        en: "Alto",      subDe: "a–d² (A3–D5)", subEn: "A3–D5" },
+  tenor:   { id: "tenor",   baseMidi: 48, de: "Tenor",      en: "Tenor",     subDe: "c–g¹ (C3–G4)", subEn: "C3–G4" },
+  bass:    { id: "bass",    baseMidi: 43, de: "Bass",       en: "Bass",      subDe: "G–d¹ (G2–D4)", subEn: "G2–D4" }
 };
 
 const WARMUP_SOUND_MODES = {
@@ -304,7 +304,7 @@ const WARMUP_STEP_CATALOG = {
     syllableDe: "La – la / Do – Re – Mi",
     syllableEn: "La – la / Do – Re – Mi",
     hintDe: "Gleichmäßig legato über die ganze Oktave singen – die Halbtonschritte 3–4 und 7–8 bewusst hoch denken.",
-    hintEn: "Sing smoothly legato across the full octave — keep half-steps 3–4 and 7–8 bright and lifted.",
+    hintEn: "Sing smoothly legato across the full octave — keep semitones 3–4 and 7–8 bright and lifted.",
     semitones: [0, 2, 4, 5, 7, 9, 11, 12, 11, 9, 7, 5, 4, 2, 0],
     noteBeats: [0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 1.44],
     keyOffsets: [0, 1, 2, 3, 4],
@@ -382,7 +382,7 @@ const WARMUP_STEP_CATALOG = {
     syllableDe: "Ma – Me – Mi – Mo – Mu",
     syllableEn: "Mah – Meh – Mee – Moh – Moo",
     hintDe: "Vokale auf demselben Stimmstrom verbinden, bei jedem Halbton frisch nach oben denken.",
-    hintEn: "Link vowels on one steady airflow; think gently upward as each half-step rises.",
+    hintEn: "Link vowels on one steady airflow; think gently upward as each semitone rises.",
     semitones: [0, 4, 7, 4, 0],
     noteBeats: [0.85, 0.85, 0.9, 0.85, 1.7],
     keyOffsets: [0, 1, 2, 3, 4, 5, 6, 7],

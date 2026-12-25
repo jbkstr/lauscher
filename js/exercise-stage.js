@@ -501,6 +501,11 @@ function getAnswerButtonA11yText(btn) {
   return raw.replace(/\s+/g, " ").trim().slice(0, 80);
 }
 
+/** Kopfzeile nach einem Fehler, z. B. „Cis ist es nicht“ */
+function wrongAnswerText(answer) {
+  return tf("{answer} ist es nicht", "Not {answer}", { answer });
+}
+
 // Richtig/Falsch der Antwort-Kacheln: Ein Beobachter fängt alle Auswertungswege im Training zentral ab. In der Prüfung
 // markiert eine falsche Antwort auch die richtige Kachel, dort sagt showExamPostAnswerNextBar() Ergebnis und Lösung an.
 function initAnswerFeedbackAnnouncer() {
@@ -521,8 +526,8 @@ function initAnswerFeedbackAnnouncer() {
       }
       if (el.classList.contains("btn-wrong") && !/\bbtn-wrong\b/.test(had)) {
         announceForScreenReader(answer
-          ? tf("Leider falsch: {answer}", "Not quite: {answer}", { answer })
-          : tr("Leider falsch.", "Not quite."));
+          ? tf("Noch nicht: {answer}", "Not quite: {answer}", { answer })
+          : tr("Noch nicht ganz.", "Not quite."));
         return;
       }
     }

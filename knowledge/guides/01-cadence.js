@@ -47,7 +47,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Die vier Übungsgruppen (Dur &amp; Moll)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>Dur • Ziel: Takt 4</h5>
+          <h5>Dur • Letzter Akkord gesucht</h5>
           <p>Die Takte 1–3 sind sichtbar und gründen die Dur-Tonart. Du hörst alle vier Takte und bestimmst den fehlenden Akkord für <strong>Takt 4</strong>.</p>
         </div>
         <div class="k-compare-box is-lilac">
@@ -55,7 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
           <p>Das Fragezeichen wandert zufällig auf Takt 1, 2, 3 oder 4. Auch wenn Takt 1 gesucht ist, bleibt immer eine sichtbare Tonika (<strong>I</strong>) erhalten.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>Moll • Ziel: Takt 4</h5>
+          <h5>Moll • Letzter Akkord gesucht</h5>
           <p>Dieselben Hör-Aufgaben in echten Moll-Tonarten (z. B. <code>i–iv–V</code>): Höre drei Takte Kontext und wähle die fehlende Moll-Funktion in <strong>Takt 4</strong>.</p>
         </div>
         <div class="k-compare-box is-lilac">
@@ -69,7 +69,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>Stufe 1 – Basis (I–V / i–V):</strong> Die vier Grundpfeiler: in Dur <code>I, IV, V, vi</code>, in Moll <code>i, iv, V, VI</code>.</li>
         <li><strong>Stufe 2 – Diatonisch (ii–vi / ii°–VII):</strong> Alle leitereigenen Hauptstufen (in Dur inkl. <code>ii</code> &amp; <code>iii</code>; in Moll inkl. <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Stufe 3 – Erweitert (V/V / N6):</strong> Neben <code>V7</code> und Zwischendominante <code>V/V</code> taucht in Moll der Neapolitaner <code>N6</code> auf.</li>
-        <li><strong>Stufe 4 – Jazz &amp; Tritone (♭II7 / iiø7):</strong> Voller Umfang bis hin zu Tritonussubstitution <code>♭II7</code> sowie Moll-<code>ii–V</code> (<code>iiø7</code>).</li>
+        <li><strong>Stufe 4 – Jazz &amp; Tritonus (♭II7 / iiø7):</strong> Voller Umfang bis hin zu Tritonussubstitution <code>♭II7</code> sowie Moll-<code>ii–V</code> (<code>iiø7</code>).</li>
         <li><strong>Stufe 5 – Umkehrungen (I⁶, I⁶₄–V, V⁶₅ …):</strong> Akkord <em>und</em> Stellung bestimmen: Sextakkorde (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), Quintsextakkorde (<code>ii⁶₅</code>, <code>V⁶₅</code>) und der Quartsextvorhalt <code>I⁶₄</code> vor der Dominante – im vierstimmigen Satz mit geführter Bassstimme (Moll: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
 
@@ -79,8 +79,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <p>Über der Stufenauswahl (oder in den Einstellungen unter „Akkordbezeichnung“) schaltest du zwischen römischen Stufen (<code>I – IV – V</code>) und Funktionssymbolen um (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, in Moll <code>t – s – D</code>). Eine tiefgestellte Zahl nennt den Basston (<code>T₃</code> = Terz im Bass). Dein Fortschritt bleibt dabei gleich.</p>
 
       <div class="article-highlight-box">
-        <h4>Steuerung, Nur Hören &amp; Prüfung</h4>
-        <p>Oben im Aufgabenfeld wählst du <strong>Tonart</strong> und <strong>Tempo (BPM)</strong>. Unten geben dir <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> und <strong>Stufe nochmal</strong> direkten Halt; links aktiviert der <strong>Loop-Button</strong> die Endlosschleife, rechts <strong>Nur Hören</strong> den automatischen Durchlauf. Nach einem Irrtum vergleichen <strong>A/B Vergleich</strong> und <strong>Bass / Grundton</strong> deinen Tipp mit der Lösung – und über die <strong>Kategorie-Prüfung</strong> testest du Dur und Moll unter Prüfungsbedingungen.</p>
+        <h4>Steuerung, Nur hören &amp; Prüfung</h4>
+        <p>Oben im Aufgabenfeld wählst du <strong>Tonart</strong> und <strong>Tempo (BPM)</strong>. Unten geben dir <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> und <strong>Akkord nochmal</strong> direkten Halt; links aktiviert der <strong>Loop-Button</strong> die Endlosschleife, rechts <strong>Nur hören</strong> den automatischen Durchlauf. Nach einem Irrtum vergleichen <strong>A/B Vergleich</strong> und <strong>Bass / Grundton</strong> deinen Tipp mit der Lösung – und über die <strong>Kategorie-Prüfung</strong> testest du Dur und Moll unter Prüfungsbedingungen.</p>
       </div>
     `,
     en: `
@@ -90,7 +90,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>The Four Exercise Groups (Major &amp; Minor)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>Major • Target: Bar 4</h5>
+          <h5>Major • Find the Last Chord</h5>
           <p>Bars 1–3 are shown to establish the Major key. Listen to all four bars and pick the missing chord for <strong>Bar 4</strong>.</p>
         </div>
         <div class="k-compare-box is-lilac">
@@ -98,7 +98,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
           <p>The question mark moves unpredictably across Bars 1–4. Even when Bar 1 is hidden, a visible Tonic (<strong>I</strong>) remains to ground your ear.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>Minor • Target: Bar 4</h5>
+          <h5>Minor • Find the Last Chord</h5>
           <p>The same contextual drills in true Minor keys (e.g. <code>i–iv–V</code>): hear three bars of setup and choose the missing Minor chord in <strong>Bar 4</strong>.</p>
         </div>
         <div class="k-compare-box is-lilac">
@@ -117,7 +117,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Identifying cadence endings</h3>
-      <p>In the third exercise type, bars 3 and 4 are hidden: you decide <strong>how the phrase ends</strong>. <strong>Perfect cadence</strong> (<code>V → I</code>, arrived), <strong>imperfect cadence</strong> (<code>… → V</code>, open), <strong>interrupted cadence</strong> (<code>V → vi</code> or <code>V → VI</code>, a surprise) and <strong>plagal cadence</strong> (<code>IV → I</code> or <code>iv → i</code>, like an “Amen”). Level 1 starts with perfect and imperfect, level 4 mixes all four with inversions and the cadential six-four. In minor you always hear the major dominant with its leading note.</p>
+      <p>In the third exercise type, bars 3 and 4 are hidden: you decide <strong>how the phrase ends</strong>. <strong>Perfect cadence</strong> (<code>V → I</code>, arrived), <strong>imperfect cadence</strong> (<code>… → V</code>, open), <strong>interrupted cadence</strong> (<code>V → vi</code> or <code>V → VI</code>, a surprise) and <strong>plagal cadence</strong> (<code>IV → I</code> or <code>iv → i</code>, like an “Amen”). Level 1 starts with perfect and imperfect, level 4 mixes all four with inversions and the cadential six-four. In minor you always hear the major dominant with its leading tone.</p>
       <h3>Degrees or functions?</h3>
       <p>Above the level list (or in Settings under “Chord Labels”) you can switch between Roman numerals (<code>I – IV – V</code>) and German function symbols (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, in minor <code>t – s – D</code>). A subscript number names the bass note (<code>T₃</code> = third in the bass). Your progress stays the same.</p>
 

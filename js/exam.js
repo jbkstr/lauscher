@@ -326,8 +326,8 @@ function getLauschebaerExamBadge(percent) {
       iconKey: "leaf",
       title: tr("Guter Kurs", "Solid Progress"),
       sub: tr(
-        "Gute Grundlage! Ein gezielter Übe-Fokus auf das schwächste Modul hebt dich aufs nächste Niveau.",
-        "Solid foundation! A quick focus session on your weakest module will level you right up."
+        "Gute Grundlage! Mit der schwächsten Übung kommst du jetzt am schnellsten voran.",
+        "Solid foundation! Your weakest exercise is the quickest way forward now."
       )
     };
   }
@@ -768,8 +768,8 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   container.innerHTML = `
     <p class="exam-setup-intro">
       ${escapeHtml(tr(
-        "1 Versuch pro Frage – prüfungsfest ohne Hilfsschleifen. Am Ende warten Lauscher-Bewertung, Modul-Aufschlüsselung und direkter Hör-Vergleich.",
-        "1 try per question under exam conditions — no unlimited retries. Afterwards you’ll get a Lauscher summary, module breakdown, and instant audio comparison."
+        "1 Versuch pro Frage – prüfungsfest ohne Hilfsschleifen. Am Ende warten dein Ergebnis, die Aufschlüsselung nach Übungen und der direkte Klangvergleich.",
+        "1 try per question under exam conditions — no unlimited retries. Afterwards you’ll get a Lauscher summary, breakdown by exercise, and instant audio comparison."
       ))}
     </p>
 
@@ -1891,7 +1891,7 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     state.wrongAnswerData = { chosen: chosenDef, target: ex.targetItem };
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("KNAPP DANEBEN", "NOT QUITE");
+    document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
   }
 
   if (ex.type === "prod-soundstage") {
@@ -2007,7 +2007,7 @@ function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
     targetEl?.classList.add("key-correct");
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("KNAPP DANEBEN", "NOT QUITE");
+    document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
   }
   document.getElementById("stageMainText").textContent = getSolfegeDisplayLabel(target.syllable);
   const pickedTargetLine = getExamPickedTargetLine(getSolfegeDisplayLabel(clickedKeyDef.syllable), getSolfegeDisplayLabel(target.syllable));
@@ -2650,6 +2650,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
       type: "rhythm-tap",
       activeBpm: state.activeBpm || 90,
       beatsPerBar: ex.beatsPerBar || 4,
+      targetCellKeys: (ex.tapSlots || []).map(s => s.cellKey),
       expectedOffsets: session.expectedEvents.map(ev => ev.relMs),
       tapsMs: (session.tapsMs || []).slice(0, 24)
     }
@@ -2678,6 +2679,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
     return;
   }
 
+  const diagnosis = diagnoseRhythmTaps(res, session.beatMs);
   for (let i = 0; i < ex.beatsPerBar; i++) {
     const card = document.getElementById(`barCard_${i}`);
     if (!card) continue;
@@ -2690,7 +2692,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
       if (lblEl) lblEl.textContent = hitRest ? tr("Stille!", "Rest!") : tr("✓ Pause", "✓ Rest");
     } else if (beatEvents.some(r => r.status === "missed")) {
       card.classList.add("rhythm-tap-missed");
-      if (lblEl) lblEl.textContent = tr("Daneben", "Missed");
+      if (lblEl) lblEl.textContent = getRhythmTapMissLabel(diagnosis, i);
     } else if (beatEvents.some(r => r.status === "close")) {
       card.classList.add("rhythm-tap-close");
       if (lblEl) lblEl.textContent = tr("~ Knapp", "~ Close");
@@ -2703,7 +2705,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
   if (document.getElementById("centralStageCard")) {
     setCentralStageMode(res.passed ? "stage-playing" : "stage-wrong");
     updateStageMascot(res.passed ? "happy" : "thinking");
-    document.getElementById("stageSubtext").textContent = res.passed ? tr("SAUBER IM TAKT!", "SOLID TIMING!") : tr("KNAPP DANEBEN", "NOT QUITE");
+    document.getElementById("stageSubtext").textContent = res.passed ? tr("SAUBER IM TAKT!", "SOLID TIMING!") : tr("NOCH NICHT GANZ", "NOT QUITE");
     document.getElementById("stageMainText").textContent = `${res.exactCount + res.closeCount}/${totalExpected}`;
     document.getElementById("stageFunctionText").textContent = tf("Ø {avg} • Extra: {extra}", "Avg {avg} • Extra: {extra}", { avg: avgStr, extra: res.extraCount });
   }
@@ -3033,6 +3035,7 @@ function skipCurrentExamQuestion() {
       type: "rhythm-tap",
       activeBpm: state.activeBpm || 90,
       beatsPerBar: ex.beatsPerBar || 4,
+      targetCellKeys: ex.tapSlots.map(s => s.cellKey),
       expectedOffsets: exp,
       tapsMs: null
     };
@@ -3285,6 +3288,19 @@ function openExamResultView(examId, options = {}) {
   document.getElementById("examResultTitle")?.focus?.({ preventScroll: true });
 }
 
+/** Rhythmus der Rückschau als Notenbild. Ältere Einträge ohne gespeicherte Kacheln behalten ihren Text. */
+function buildExamRhythmReviewHTML(cellKeys) {
+  if (!Array.isArray(cellKeys) || !cellKeys.length || !cellKeys.every(key => Object.hasOwn(RHYTHM_DICTATION_CELLS, key))) return "";
+  const names = cellKeys.map(key => {
+    const cell = getLocalizedRhythmCell(key);
+    return cell.values ? getRhythmBarLabel(cell) : cell.label;
+  });
+  return `<span class="exam-review-rhythm" dir="ltr" role="img" aria-label="${escapeHtml(names.join("; "))}">${cellKeys.map(key => {
+    const isBar = Boolean(RHYTHM_DICTATION_CELLS[key].values);
+    return `<span class="exam-review-rhythm-cell${isBar ? " is-bar" : ""}">${getRhythmCellSVG(key, isBar ? 62 : 38, 26)}</span>`;
+  }).join("")}</span>`;
+}
+
 function renderExamResultView() {
   const container = document.getElementById("examResultContent");
   const entry = state.activeExamResultObj ||
@@ -3350,6 +3366,10 @@ function renderExamResultView() {
       ? tr("Übersprungen", "Skipped")
       : (item.chosenLabel || getExamChoiceDisplayText(item.mode, item.chosenKey));
 
+    const isRhythmItem = ["rhythm-dictation", "rhythm-tap"].includes(item.mode);
+    const targetRhythm = isRhythmItem ? buildExamRhythmReviewHTML(snap?.targetCellKeys) : "";
+    const chosenRhythm = isRhythmItem && !isSkipped ? buildExamRhythmReviewHTML(snap?.chosenCellKeys) : "";
+
     const canPlayTarget = Boolean(snap && !snap.isVisualOnly);
     const canPlayChosen = Boolean(
       snap && !snap.isVisualOnly && !isSkipped && (
@@ -3381,12 +3401,12 @@ function renderExamResultView() {
           <div class="exam-review-answers">
             <div class="exam-review-line">
               <span class="exam-review-lbl">${escapeHtml(isMidiPlayItem ? tr("Dein Spiel:", "Your play:") : tr("Deine Wahl:", "Your pick:"))}</span>
-              <span>${escapeHtml(chosenDisplay)}${item.detailNote ? ` (${escapeHtml(item.detailNote)})` : ""}</span>
+              <span>${chosenRhythm || escapeHtml(chosenDisplay)}${item.detailNote ? ` (${escapeHtml(item.detailNote)})` : ""}</span>
             </div>
             ${!isOk ? `
               <div class="exam-review-line">
                 <span class="exam-review-lbl">${escapeHtml(tr("Richtig:", "Target:"))}</span>
-                <strong class="exam-review-target">${escapeHtml(targetDisplay)}</strong>
+                <strong class="exam-review-target">${targetRhythm || escapeHtml(targetDisplay)}</strong>
               </div>
             ` : ""}
           </div>
@@ -3455,7 +3475,7 @@ function renderExamResultView() {
     <section class="exam-result-actions">
       ${hasImprovableWeakest ? `
         <button id="examPracticeWeakestBtn" type="button" class="btn-primary-action">
-          ${escapeHtml(tf("Schwächstes Modul üben: {mod}", "Practice Weakest: {mod}", { mod: getLocalizedExamModeName(weakest.mode) }))}
+          ${escapeHtml(tf("Gezielt üben: {mod}", "Practice Next: {mod}", { mod: getLocalizedExamModeName(weakest.mode) }))}
         </button>
       ` : ""}
       <div class="exam-result-actions-row">
@@ -3467,7 +3487,7 @@ function renderExamResultView() {
     ${breakdownRows ? `
       <section class="exam-result-section">
         <div class="exam-sec-head">
-          <h3 class="exam-sec-title">${escapeHtml(tr("Aufschlüsselung nach Modulen", "Module Breakdown"))}</h3>
+          <h3 class="exam-sec-title">${escapeHtml(tr("Aufschlüsselung nach Übungen", "Breakdown by Exercise"))}</h3>
         </div>
         <div class="exam-card-group exam-breakdown-list">${breakdownRows}</div>
       </section>
@@ -3885,7 +3905,7 @@ function renderExamBestList(history) {
       <div class="account-row account-row-empty">
         <span class="account-row-tile tile-neutral" aria-hidden="true">${getExamIconSVG("trophy", 20)}</span>
         <span class="account-row-sub">${escapeHtml(tr(
-          "Noch keine Prüfung abgelegt. Öffne auf dem Startbildschirm eine Kategorie und wähle „Kategorie-Prüfung ablegen“.",
+          "Noch keine Prüfung abgelegt. Öffne auf der Startseite eine Kategorie und wähle „Kategorie-Prüfung ablegen“.",
           "No exams completed yet. Open any category on Home and tap “Take Category Exam”."
         ))}</span>
       </div>
@@ -3968,7 +3988,7 @@ function renderExamHistoryCard() {
     listEl.innerHTML = `
       <div class="exam-history-empty">
         ${escapeHtml(tr(
-          "Noch keine Prüfung abgelegt. Öffne auf dem Startbildschirm eine Kategorie und wähle „Kategorie-Prüfung ablegen“.",
+          "Noch keine Prüfung abgelegt. Öffne auf der Startseite eine Kategorie und wähle „Kategorie-Prüfung ablegen“.",
           "No exams completed yet. Open any category on Home and tap “Take Category Exam”."
         ))}
       </div>

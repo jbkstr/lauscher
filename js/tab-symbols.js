@@ -159,7 +159,7 @@ const TAB_SYMBOL_EAR_OPTIONS = Object.freeze({
     group: "run", beats: ({ s, f }) => [{ notes: [{ s, f }] }, { notes: [{ s, f: f + 2 }] }], web: f => `${f} ${f + 2}`,
     name: () => tr("Zwei Anschläge", "Two plucks"),
     clue: () => tr("Beide Töne werden angeschlagen.", "Both notes are plucked."),
-    look: params => tf("{from} und {to} ohne Zeichen", "{from} and {to} without a sign", params)
+    look: params => tf("{from} und {to} ohne Zeichen", "{from} and {to} without a symbol", params)
   },
   hammer: {
     group: "run", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "h" }, { notes: [{ s, f: f + 2 }] }], web: f => `${f}h${f + 2}`,
@@ -181,9 +181,9 @@ const TAB_SYMBOL_EAR_OPTIONS = Object.freeze({
   },
   plain: {
     group: "tone", beats: ({ s, f }) => [{ notes: [{ s, f }] }], web: f => `${f}`,
-    name: () => tr("Ohne Zeichen", "No sign"),
+    name: () => tr("Ohne Zeichen", "No symbol"),
     clue: () => tr("Der Ton bleibt gleich hoch.", "The pitch stays the same."),
-    look: params => tf("{from} ohne Zeichen", "{from} without a sign", params)
+    look: params => tf("{from} ohne Zeichen", "{from} without a symbol", params)
   },
   vibrato: {
     group: "tone", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "~" }], web: f => `${f}~`,
@@ -235,14 +235,14 @@ const TAB_SYMBOL_CONFLICTS = Object.freeze([
 let tabSymbolsKeysBound = false;
 
 function tabSymbolsLevelLabel(level) {
-  return { 1: tr("Grundzeichen", "Basic signs"), 2: tr("Weitere Zeichen", "More signs"), 3: tr("Nach Gehör", "By ear") }[level] || "";
+  return { 1: tr("Grundzeichen", "Basic symbols"), 2: tr("Weitere Zeichen", "More symbols"), 3: tr("Nach Gehör", "By ear") }[level] || "";
 }
 
 function tabSymbolsLevelDesc(level) {
   return {
     1: tr("Hammer-on, Slide, Bending und mehr", "Hammer-on, slide, bend and more"),
     2: tr("Palm Mute, Triller, Anschlag und mehr", "Palm mute, trill, strokes and more"),
-    3: tr("Hören, wie gespielt wird, und das Zeichen finden", "Hear how it is played and find the sign")
+    3: tr("Hören, wie gespielt wird, und das Zeichen finden", "Hear how it is played and find the symbol")
   }[level] || "";
 }
 
@@ -360,7 +360,7 @@ function getTabSymbolHint(ex) {
     amount: tr("Folge dem Pfeil bis zum Ende. Ein Ganzton entspricht zwei Bünden.", "Follow the arrow to its end. A whole step equals two frets."),
     words: tr("Die Strichlinie zeigt, wie lange es gilt. „Mute“ heißt dämpfen, „ring“ heißt klingen.", "The dashed line shows how long it lasts. “Mute” means damp, “ring” means keep sounding."),
     touch: tr("Raute oder spitze Klammern: Hier wird nicht bis aufs Griffbrett gedrückt.", "A diamond or angle brackets: here you don’t press down to the fretboard."),
-    hand: tr("T und tr sind zwei Zeichen. Nur bei tr gehören zwei Töne dazu.", "T and tr are two different signs. Only tr involves two notes."),
+    hand: tr("T und tr sind zwei Zeichen. Nur bei tr gehören zwei Töne dazu.", "T and tr are two different symbols. Only tr involves two notes."),
     stroke: tr("Im Internet-Tab stehen dafür d und u, vom englischen „down“ und „up“.", "Internet tabs use d and u here, short for “down” and “up”."),
     bracket: tr("Die Klammer nimmt den Ton zurück: Er wird nicht normal angeschlagen.", "The brackets hold the note back: it isn’t plucked as usual.")
   }[TAB_SYMBOL_CATALOG[ex.targetItem.key].hint];
@@ -444,9 +444,9 @@ function syncTabSymbolsButtons(ex) {
   second.classList.toggle("hidden", !isPair);
   if (!isPair) return;
   document.getElementById("tonicRefLabel").textContent = tr("Deine Wahl", "Your pick");
-  first.title = tr("Das gewählte Zeichen anhören", "Hear the sign you picked");
+  first.title = tr("Das gewählte Zeichen anhören", "Hear the symbol you picked");
   second.querySelector("span").textContent = tr("Gesucht", "Target");
-  second.title = tr("Das gesuchte Zeichen anhören", "Hear the target sign");
+  second.title = tr("Das gesuchte Zeichen anhören", "Hear the target symbol");
 }
 
 /** Bühne im Ruhezustand oder mit der letzten Rückmeldung (aus resetCentralStage) */
@@ -458,7 +458,7 @@ function renderTabSymbolsStage(ex) {
   }
   const [sub, main, desc] = texts ? texts() : [
     tr("TABULATUR", "TABLATURE"),
-    ex.asksSign ? tr("Welches Zeichen passt?", "Which sign fits?") : tr("Was heißt das Zeichen?", "What does the sign mean?"),
+    ex.asksSign ? tr("Welches Zeichen passt?", "Which symbol fits?") : tr("Was heißt das Zeichen?", "What does the symbol mean?"),
     isTabSymbolsByEar(ex)
       ? tf("Alle vier beginnen gleich: {place}.", "All four start the same: {place}.", { place: getTabReadPlaceName(ex.at, "guitar") })
       : getTabSymbolLegendNote()
@@ -479,7 +479,7 @@ function setTabSymbolsStage(ex, stage) {
 }
 
 function renderTabSymbolsExercise({ ex }) {
-  document.getElementById("moduleTitleText").textContent = tr("Spielzeichen", "Playing Signs");
+  document.getElementById("moduleTitleText").textContent = tr("Spielzeichen", "Playing Symbols");
   document.getElementById("targetBarBadge").textContent = tf("Stufe {lvl} • {lbl}", "Level {lvl} • {lbl}", { lvl: ex.level, lbl: tabSymbolsLevelLabel(ex.level) });
   document.getElementById("inputPromptText").textContent = ex.asksSign
     ? tr("Gedruckt und im Internet-Tab:", "In print and in internet tabs:")
@@ -719,15 +719,15 @@ function buildTabSymbolsDemo(activeId) {
 
 const TAB_SYMBOLS_TUTORIAL = {
   groupId: TAB_SYMBOLS,
-  title: () => tr("Spielzeichen", "Playing Signs"),
+  title: () => tr("Spielzeichen", "Playing Symbols"),
   lens: {
     isSilent: true,
-    ideaTitle: () => tr("Zeichen sagen, wie du spielst", "Signs tell you how to play"),
+    ideaTitle: () => tr("Zeichen sagen, wie du spielst", "Symbols tell you how to play"),
     ideaText: () => tr("Die Zahl nennt den Bund. Kleine Zeichen daneben sagen, ob du den Ton aufschlägst, ziehst oder dämpfst.",
-      "The number tells you the fret. Small signs beside it say whether to hammer, bend or damp the note."),
+      "The number tells you the fret. Small symbols beside it say whether to hammer, bend or damp the note."),
     ideaMascotNote: () => getTabSymbolLegendNote(),
     ideaSvg: () => buildTabSymbolsDemo("print"),
-    contrastTitle: () => tr("Ein Zeichen, zwei Formen", "One sign, two forms"),
+    contrastTitle: () => tr("Ein Zeichen, zwei Formen", "One symbol, two forms"),
     contrastHint: () => tr("Sieh dir beide Formen an.", "Look at both forms."),
     contrastDoneHint: () => tr("Beides heißt: 5 anschlagen, den Finger auf 7 aufschlagen.", "Both mean: pluck 5, then hammer a finger onto 7."),
     contrastSvg: activeId => buildTabSymbolsDemo(activeId),
@@ -735,7 +735,7 @@ const TAB_SYMBOLS_TUTORIAL = {
       { id: "print", tone: "sage", title: tr("Gedruckt", "In print"), sub: tr("Bogen mit H", "Arc with an H") },
       { id: "web", tone: "peach", title: tr("Im Internet-Tab", "In internet tabs"), sub: tr("Buchstabe zwischen den Zahlen", "A letter between the numbers") }
     ],
-    trickTitle: () => tr("So merkst du dir die Zeichen", "How to remember the signs"),
+    trickTitle: () => tr("So merkst du dir die Zeichen", "How to remember the symbols"),
     tricks: () => [
       tr("Viele Buchstaben kommen aus dem Englischen: h für hammer, p für pull, b für bend.", "Many letters are short for the technique: h for hammer, p for pull, b for bend."),
       tr("Ein Pfeil zeigt, wohin der Ton geht. Bei einer Welle schwankt er.", "An arrow shows where the note goes. With a wavy line it sways."),
@@ -752,9 +752,9 @@ const TAB_SYMBOLS_TUTORIAL = {
   guided: {
     mode: "choice",
     skipListenAudio: true,
-    listenTitle: () => tr("Schau dir das Zeichen an", "Look at the sign"),
+    listenTitle: () => tr("Schau dir das Zeichen an", "Look at the symbol"),
     listenText: () => tr("Oben steht es gedruckt, daneben so, wie es in Internet-Tabs aussieht.", "It is shown as printed, and next to it the way it looks in internet tabs."),
-    actTitle: () => tr("Was heißt das Zeichen?", "What does the sign mean?"),
+    actTitle: () => tr("Was heißt das Zeichen?", "What does the symbol mean?"),
     actText: (_, ex) => tf("Tippe unten auf „{lbl}“.", "Tap “{lbl}” below.", { lbl: ex.targetItem.label }),
     doneTitle: (_, ex) => tf("Das ist: {name}", "That is: {name}", { name: ex?.targetItem?.short || "" }),
     doneText: () => tr("Den Namen erfährst du immer nach der Antwort.", "You always learn the name after you answer.")
@@ -777,11 +777,11 @@ function buildTabSymbolsEarDemo(key) {
 /** Eigene Einführung für Stufe 3: Wer Stufe 1 kennt, hat das Hören noch nicht gesehen */
 const TAB_SYMBOLS_EAR_TUTORIAL = {
   groupId: "tab-symbols-ear",
-  title: () => tr("Spielzeichen nach Gehör", "Playing signs by ear"),
+  title: () => tr("Spielzeichen nach Gehör", "Playing symbols by ear"),
   lens: {
     ideaTitle: () => tr("Jede Spielweise klingt anders", "Every technique sounds different"),
     ideaText: () => tr("Vom selben Bund aus kannst du auf viele Arten weiterspielen. Du hörst eine davon und wählst das passende Zeichen.",
-      "From the same fret you can play on in many ways. You hear one of them and pick the matching sign."),
+      "From the same fret you can play on in many ways. You hear one of them and pick the matching symbol."),
     ideaMascotNote: () => tr("Alle vier Antworten beginnen auf demselben Bund. Achte also nur auf die Spielweise.", "All four answers start on the same fret, so just listen to how it is played."),
     ideaSvg: () => buildTabSymbolsEarDemo("hammer"),
     contrastTitle: () => tr("Mit oder ohne Anschlag", "With or without a pluck"),
@@ -797,7 +797,7 @@ const TAB_SYMBOLS_EAR_TUTORIAL = {
     tricks: () => [
       getTabSymbolsEarHint("run"),
       getTabSymbolsEarHint("tone"),
-      tr("Nach einem Fehler kannst du deine Wahl und das gesuchte Zeichen vergleichen.", "After a mistake you can compare your pick with the target sign.")
+      tr("Nach einem Fehler kannst du deine Wahl und das gesuchte Zeichen vergleichen.", "After a mistake you can compare your pick with the target symbol.")
     ],
     startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
   },
@@ -806,7 +806,7 @@ const TAB_SYMBOLS_EAR_TUTORIAL = {
     mode: "choice",
     listenTitle: () => tr("Hör genau hin", "Listen closely"),
     listenText: ex => getTabSymbolsEarHint(TAB_SYMBOL_EAR_OPTIONS[ex.targetItem.key].group),
-    actTitle: () => tr("Welches Zeichen passt?", "Which sign fits?"),
+    actTitle: () => tr("Welches Zeichen passt?", "Which symbol fits?"),
     actText: (_, ex) => tf("Tippe unten auf die Karte mit {web}.", "Tap the card with {web} below.", { web: TAB_SYMBOL_EAR_OPTIONS[ex.targetItem.key].web(ex.at.f) }),
     doneTitle: () => tr("Richtig gehört", "Well heard"),
     doneText: ex => `${ex.targetItem.short}: ${ex.targetItem.label}`,

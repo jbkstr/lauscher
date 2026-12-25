@@ -331,7 +331,7 @@ function buildReminderFirstMessages() {
 function buildReminderNextDayMessages(ctx) {
   const list = [createReminderMessage(tr(
     "Gestern geübt, heute kurz wiederholt: Mit etwas Abstand bleibt Gehörtes besser hängen.",
-    "Practised yesterday, a short repeat today: with a little space in between, sounds stick better."
+    "Practiced yesterday, a short repeat today: with a little space in between, sounds stick better."
   ))];
   if (ctx.lastPracticeCategory) {
     list.unshift(createReminderCategoryMessage(ctx.lastPracticeCategory, topic => tf(

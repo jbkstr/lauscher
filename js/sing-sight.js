@@ -127,7 +127,7 @@ const SING_SIGHT_TUTORIAL_RECIPE = {
     contrastHint: singSightHint,
     contrastSvg: () => singSightStaff(singSightExample()),
     contrastOptions: () => [
-      { id: "prompt", tone: "lilac", title: tr("Startton", "Start note"), sub: "C",
+      { id: "prompt", tone: "lilac", title: tr("Startton", "Starting Note"), sub: "C",
         play: () => playSingSightExample(singSightExample()) },
       { id: "answer", tone: "sage", title: tr("Melodie anhören", "Hear melody"), sub: "C – D – E",
         play: () => playSingSightExample(singSightExample(), true) }
@@ -136,8 +136,8 @@ const SING_SIGHT_TUTORIAL_RECIPE = {
   buildCuratedExample: singSightExample,
   guided: {
     ...SING_MELODY_TUTORIAL_RECIPE.guided,
-    extraListenAction: { label: () => tr("Startton", "Start note"), onClick: ex => playSingSightExample(ex) },
-    extraActAction: { label: () => tr("Startton", "Start note"), onClick: ex => playSingSightExample(ex) },
+    extraListenAction: { label: () => tr("Startton", "Starting Note"), onClick: ex => playSingSightExample(ex) },
+    extraActAction: { label: () => tr("Startton", "Starting Note"), onClick: ex => playSingSightExample(ex) },
     listenTitle: () => tr("Hör den Startton", "Hear the first note"),
     listenText: singSightHint, actText: singSightInstruction
   },

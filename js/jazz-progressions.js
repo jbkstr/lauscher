@@ -302,7 +302,7 @@ function renderJazzProgression({ ex }) {
   if (ex.isTutorialDemo) return;
   setCentralStageMode(ex.mixWarning || wrong ? "stage-wrong" : ex.isSolved ? "stage-playing" : "stage-idle");
   updateStageMascot(ex.isSolved ? "happy" : wrong ? "thinking" : "idle");
-  document.getElementById("stageSubtext").textContent = resolved ? ex.keyName : tr("Tonika + Folge", "Tonic + progression");
+  document.getElementById("stageSubtext").textContent = resolved ? ex.keyName : wrong ? tr("NOCH NICHT GANZ", "NOT QUITE") : tr("Tonika + Folge", "Tonic + progression");
   document.getElementById("stageMainText").textContent = ex.mixWarning || (ex.isSolved
     ? tr("Akkordfolge richtig!", "Progression correct!")
     : resolved ? tr("Übersprungen", "Skipped") : jazzProgressionLevelLabel(ex.level));
@@ -407,7 +407,7 @@ registerExerciseMode(JAZZ_PROGRESSIONS, {
         tr("Wähle ein Feld und höre den Akkord einzeln.", "Select a field to replay its chord."),
         tr("Wechsle zwischen Stufen und Akkordnamen. Deine Eingaben bleiben erhalten.", "Switch between degrees and chord names without losing your entries.")
       ],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: () => ({ ...buildJazzProgression(1, "C", false, "major-two"), isTutorialDemo: true }),
     guided: {

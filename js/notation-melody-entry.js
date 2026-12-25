@@ -240,7 +240,7 @@ registerExerciseMode("notation-melody-entry", {
         "Left and right switch gaps. Up and down change the pitch."),
         tr("Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich.",
           "An accidental applies to the same note in the same octave until the bar line.")],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: melodyEntryDemo,
     guided: {

@@ -254,7 +254,7 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
 
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("KNAPP DANEBEN", "NOT QUITE");
+    document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
     document.getElementById("stageMainText").textContent = getPersonalizedWrongStageMainText(tr("Vergleichen hilft", "Compare Both"));
     const isRhythmWrong = ex.type.startsWith("rhythm-");
     const isProdWrong = ex.type.startsWith("prod-");
@@ -509,7 +509,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = ex.byBar ? rhythmBarPosition(ex) : tf("SCHLAG {n} VON 4 • NOCH NICHT", "BEAT {n} OF 4 • NOT QUITE", { n: currentIdx + 1 });
-    document.getElementById("stageMainText").textContent = `${chosenCell?.short || cellKey}? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(chosenCell?.short || cellKey);
     document.getElementById("stageFunctionText").textContent =
       ex.byBar ? getRhythmBarPrompt() : tr("Tippe weiter oder nutze „Schlag nochmal“ (bzw. das ?-Feld).", "Keep trying or tap “Replay Beat” (or the ? card).");
     return;
@@ -922,7 +922,7 @@ function renderRhythmTapPad() {
         </svg>
       </div>
       <div id="rhythmPadTitle" class="rhythm-pad-title">${tr("Bereit zum Klopfen", "Ready to Tap")}</div>
-      <div id="rhythmPadSub" class="rhythm-pad-sub">${tr("Tippe „▶ Abspielen“ oder drücke die Leertaste", "Tap “▶ Play” or press Spacebar")}</div>
+      <div id="rhythmPadSub" class="rhythm-pad-sub">${getTapStartHint()}</div>
     </button>
   `;
 
@@ -1024,7 +1024,7 @@ async function playRhythmTapDemoOnly(options = {}) {
       document.getElementById("stageMainText").textContent = `${b + 1}`;
       document.getElementById("stageFunctionText").textContent = tr("Gleich erklingt das Muster…", "Pattern coming up…");
       if (titleEl) titleEl.textContent = tf("Vorzähler: {n}", "Count-in: {n}", { n: b + 1 });
-      if (subEl) subEl.textContent = tr("Nur anhören (ohne Eingabe)", "Listen only (no input)");
+      if (subEl) subEl.textContent = tr("Vorspielen – noch nicht klopfen", "Playing the pattern — don’t tap yet");
     }, 50 + Math.round(b * beatMs));
 
     audioEngine.registerTimer(() => {
@@ -1156,6 +1156,7 @@ function finishRhythmTapRound() {
 
   const padBtn = document.getElementById("rhythmTapPadBtn");
   padBtn?.classList.remove("is-counting", "is-ready", "is-hit");
+  const diagnosis = diagnoseRhythmTaps(res, session.beatMs);
 
   for (let i = 0; i < ex.beatsPerBar; i++) {
     const card = document.getElementById(`barCard_${i}`);
@@ -1172,7 +1173,7 @@ function finishRhythmTapRound() {
       if (lblEl) lblEl.textContent = hitDuringRest ? tr("Stille!", "Rest!") : tr("✓ Pause", "✓ Rest");
     } else if (beatEvents.some(r => r.status === "missed")) {
       card.classList.add("rhythm-tap-missed");
-      if (lblEl) lblEl.textContent = tr("Daneben", "Missed");
+      if (lblEl) lblEl.textContent = getRhythmTapMissLabel(diagnosis, i);
     } else if (beatEvents.some(r => r.status === "close")) {
       card.classList.add("rhythm-tap-close");
       const firstDiff = (beatEvents.find(r => r.status === "close") || beatEvents.find(r => r.diffMs !== null))?.diffMs ?? 0;
@@ -1227,7 +1228,7 @@ function finishRhythmTapRound() {
       document.getElementById("stageSubtext").textContent = tr("SAUBER IM TAKT!", "SOLID TIMING!");
       document.getElementById("stageMainText").textContent = `${hitCount}/${totalExpected}`;
       document.getElementById("stageFunctionText").textContent =
-        tf("{exact} exakt, {close} knapp • Avg {avg} ms", "{exact} exact, {close} close • Avg {avg} ms", {
+        tf("{exact} exakt, {close} knapp • Ø {avg} ms", "{exact} exact, {close} close • Avg {avg} ms", {
           exact: res.exactCount,
           close: res.closeCount,
           avg: `${res.avgDiffMs > 0 ? "+" : ""}${res.avgDiffMs ?? 0}`
@@ -1235,14 +1236,9 @@ function finishRhythmTapRound() {
     } else {
       setCentralStageMode("stage-wrong");
       updateStageMascot("thinking");
-      document.getElementById("stageSubtext").textContent = tr("NOCHMAL VERSUCHEN", "TRY AGAIN");
+      document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
       document.getElementById("stageMainText").textContent = tf("{hit}/{tot} Treffer", "{hit}/{tot} hits", { hit: hitCount, tot: totalExpected });
-      const misses = [
-        res.missedCount ? tf("Verfehlt: {n}", "Missed: {n}", { n: res.missedCount }) : "",
-        res.extraCount ? tf("Zu viel: {n}", "Extra: {n}", { n: res.extraCount }) : ""
-      ].filter(Boolean).join(" • ");
-      document.getElementById("stageFunctionText").textContent =
-        `${tr("Alle Schläge müssen sitzen.", "Every beat has to be in place.")} ${misses}`;
+      document.getElementById("stageFunctionText").textContent = getRhythmTapHint(diagnosis);
     }
     announceStageFeedback();
   }
@@ -1257,7 +1253,7 @@ function finishRhythmTapRound() {
   if (subEl) {
     subEl.textContent = res.passed && state.settings.rhythmTapAutoNext
       ? tr("Nächste Runde startet gleich…", "Next round starting soon…")
-      : tr("Tippe „▶ Abspielen“ oder drücke die Leertaste", "Tap “▶ Play” or press Spacebar");
+      : getTapStartHint();
   }
   document.getElementById("skipBtn")?.classList.toggle("is-next-ready", res.passed);
 
@@ -1453,7 +1449,7 @@ function applyProdEqNoiseComparisonUI(ex, isBypassed) {
   const refBtn = document.getElementById("tonicRefBtn");
   const refLbl = document.getElementById("tonicRefLabel");
   if (refBtn) refBtn.classList.toggle("btn-active", bypass);
-  if (refLbl) refLbl.textContent = bypass ? tr("Flat: AN", "Flat: ON") : tr("Flat-Bypass", "Flat Bypass");
+  if (refLbl) refLbl.textContent = bypass ? tr("Neutral: An", "Neutral: On") : tr("Neutral hören", "Hear Neutral");
 
   if (document.getElementById("centralStageCard")) {
     const isListenOnlyProd = Boolean(state.listenOnly?.active);
@@ -1462,15 +1458,15 @@ function applyProdEqNoiseComparisonUI(ex, isBypassed) {
     document.getElementById("stageSubtext").textContent = bypass
       ? tr("FLAT / BYPASS (ORIGINAL)", "FLAT / BYPASS (ORIGINAL)")
       : tf("EQ-BOOST AKTIV ({info})", "EQ BOOST ACTIVE ({info})", { info: ex.keyName });
-    document.getElementById("stageMainText").textContent = bypass ? "Flat" : "?";
+    document.getElementById("stageMainText").textContent = bypass ? tr("Neutral", "Neutral") : "?";
     if (isListenOnlyProd) {
       document.getElementById("stageFunctionText").textContent = bypass
-        ? tr("Nur Hören: Unbearbeitetes Rosa Rauschen – gleich folgt der EQ-Boost…", "Listen Only: Unprocessed pink noise — EQ boost coming up…")
-        : tr("Nur Hören: EQ-Boost aktiv – welches Band tritt hervor?", "Listen Only: EQ boost active — which band stands out?");
+        ? tr("Nur hören: Unbearbeitetes Rosa Rauschen – gleich folgt der EQ-Boost…", "Listen Only: Unprocessed pink noise — EQ boost coming up…")
+        : tr("Nur hören: EQ-Boost aktiv – welches Band tritt hervor?", "Listen Only: EQ boost active — which band stands out?");
     } else {
       document.getElementById("stageFunctionText").textContent = bypass
         ? tr("Unbearbeitetes Rosa Rauschen – schalte zurück auf Ziel-EQ für den Kontrast", "Unprocessed pink noise — switch back to Target EQ to compare")
-        : tr("Dauerbetrieb: Höre das angehobene Band heraus oder tippe „Flat-Bypass“", "Continuous playback: spot the boosted band or toggle “Flat Bypass”");
+        : tr("Das Rauschen läuft weiter: Höre das angehobene Band heraus oder tippe „Neutral hören“", "The noise keeps playing: spot the boosted band or tap “Hear Neutral”");
     }
   }
 }
@@ -1509,7 +1505,7 @@ async function triggerProdEqNoiseComparison(forceBypass = null) {
     document.getElementById("barCard_0")?.classList.remove("bar-active");
     document.getElementById("tonicRefBtn")?.classList.remove("btn-active");
     const refLbl = document.getElementById("tonicRefLabel");
-    if (refLbl) refLbl.textContent = tr("Flat-Bypass", "Flat Bypass");
+    if (refLbl) refLbl.textContent = tr("Neutral hören", "Hear Neutral");
     ex.noiseBypassed = false;
     resetCentralStage();
   }, 1450);
@@ -1883,7 +1879,7 @@ function syncListenOnlyUI() {
       : tr("Nur-Hören-Modus ein-/ausschalten", "Toggle Listen-Only Mode");
   }
   if (lbl) {
-    lbl.textContent = tr("Nur Hören", "Listen Only");
+    lbl.textContent = tr("Nur hören", "Listen Only");
   }
   syncAnswerSoundToggleUI();
   updatePlayButtonUI(state.isPlaying);
@@ -2756,7 +2752,7 @@ async function playRhythmTapSequence(ctx) {
     if (padTitle) padTitle.textContent = isReadMode
       ? (ex.blind ? tr("Blindflug: Jetzt vom Blatt tappen!", "Blind Mode: Tap from the page!") : tr("Jetzt vom Blatt tappen!", "Tap what you read!"))
       : (ex.blind ? tr("Blindflug: Jetzt klopfen!", "Blind Mode: Tap Now!") : tr("Jetzt nachklopfen!", "Tap It Back Now!"));
-    if (padSub) padSub.textContent = tr("Tippe auf das Pad oder die Leertaste", "Tap the pad or press Spacebar");
+    if (padSub) padSub.textContent = getTapPadHint();
 
     setCentralStageMode("stage-target");
     updateStageMascot("question");
@@ -3134,7 +3130,7 @@ function playSolfegeSequence(ctx) {
     updateStageMascot("question");
     document.getElementById("stageSubtext").textContent = tr("GESUCHTER TON", "TARGET NOTE");
     document.getElementById("stageMainText").textContent = "?";
-    document.getElementById("stageFunctionText").textContent = tr("Tippe die Stufe auf der Klaviatur an!", "Tap the scale degree on the keyboard!");
+    document.getElementById("stageFunctionText").textContent = tr("Tippe die Tonstufe auf der Klaviatur an!", "Tap the scale degree on the keyboard!");
 
     if (keepPromptLooping() && !state.solfegeAnswered) {
       scheduleSolfegeTargetLoopTick(ex, currentId, SOLFEGE_LOOP_INTERVAL_MS);
@@ -3598,7 +3594,7 @@ function stopPlayback(options = {}) {
     state.currentExercise.noiseBypassed = false;
     document.getElementById("tonicRefBtn")?.classList.remove("btn-active");
     const refLbl = document.getElementById("tonicRefLabel");
-    if (refLbl) refLbl.textContent = tr("Flat-Bypass", "Flat Bypass");
+    if (refLbl) refLbl.textContent = tr("Neutral hören", "Hear Neutral");
   }
 
   const padBtn = document.getElementById("rhythmTapPadBtn");
@@ -3612,7 +3608,7 @@ function stopPlayback(options = {}) {
       padTitle.textContent = tr("Bereit zum Klopfen", "Ready to Tap");
     }
     if (padSub && (tapAborted || !state.currentExercise?.tapEvaluated)) {
-      padSub.textContent = tr("Tippe „▶ Abspielen“ oder drücke die Leertaste", "Tap “▶ Play” or press Spacebar");
+      padSub.textContent = getTapStartHint();
     }
   }
 

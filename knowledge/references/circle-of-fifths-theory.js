@@ -148,7 +148,7 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-accordion-body">
         <ul class="k-physics-list">
           <li><strong>Outer Ring = Major Keys, Inner Ring = Relative Minors:</strong> Every wedge pairs a major key with its <strong>relative minor</strong> directly underneath (<code>C / Am</code>, <code>G / Em</code>, <code>D / Bm</code>…). Both share the <em>exact same 7 notes and key signature</em> — minor simply centers 3 semitones lower (scale degree 6 / <em>La</em>).</li>
-          <li><strong>The 1-Second Sharp Key Trick:</strong> Look at the <em>last sharp</em> in a key signature and move up <strong>one half step</strong> — that’s your Major tonic! (e.g., 2 sharps <code>F♯, C♯</code> → one half step above <code>C♯</code> = <strong>D Major</strong>).</li>
+          <li><strong>The 1-Second Sharp Key Trick:</strong> Look at the <em>last sharp</em> in a key signature and move up <strong>one semitone</strong> — that’s your Major tonic! (e.g., 2 sharps <code>F♯, C♯</code> → one semitone above <code>C♯</code> = <strong>D Major</strong>).</li>
           <li><strong>The 1-Second Flat Key Trick:</strong> The <em>second-to-last flat</em> in a key signature names the Major key directly! (e.g., 3 flats <code>B♭, E♭, A♭</code> → second-to-last is <strong>E♭ Major</strong>; only <code>1♭ = F Major</code> is memorized solo).</li>
           <li><strong>Read Left, Center &amp; Right Like a Traffic Map:</strong> Any wedge you pick sits at <code>I</code> (Home). Its left neighbor is always the <strong>Subdominant (IV)</strong> and its right neighbor is always the <strong>Dominant (V)</strong>!</li>
         </ul>

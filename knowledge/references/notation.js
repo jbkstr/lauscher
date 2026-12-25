@@ -422,7 +422,7 @@ registerRenderers("notation", {
       </div>
       <h4>When Accidentals Rule the Whole Staff</h4>
       <p>
-        Instead of printing a <code>♯</code> or <code>♭</code> in front of every bar, key signatures sit right <strong>next to the clef</strong> and automatically reshape those note letters across <strong>every octave</strong> unless cancelled by a natural sign (<code>♮</code>).
+        Instead of printing a <code>♯</code> or <code>♭</code> in front of every bar, key signatures sit right <strong>next to the clef</strong> and automatically reshape those note letters across <strong>every octave</strong> unless canceled by a natural sign (<code>♮</code>).
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
