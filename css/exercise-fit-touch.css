@@ -1425,9 +1425,9 @@
   z-index: -1;
   height: calc(var(--bottom-bar-h) + 14px);
   background: var(--capsule-fade);
-  opacity: 0.92;
-  -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.84) var(--capsule-gap), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
-  mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.84) var(--capsule-gap), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
+  opacity: 0.96;
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--capsule-gap) - 5px), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
+  mask-image: linear-gradient(to top, #000 calc(var(--capsule-gap) - 5px), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
   pointer-events: none;
 }
 
