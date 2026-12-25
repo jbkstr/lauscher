@@ -4,26 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 25.12.2026, Account 1 · `main` bei PR 96 · veröffentlicht ist `0.62.0-beta` (Build 81), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 25.12.2026, Account 1 · `main` bei PR 97 · veröffentlicht ist `0.62.0-beta` (Build 81), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 25.12.2026 | Account 1 | MIDI-Keyboard bleibt nach dem Verlassen der App still, Ergebnisse des Gerätetests | [97](https://github.com/jbkstr/lauscher/pull/97) |
 | 25.12.2026 | Account 1 | Untere Leiste als schwebende Glas-Kapsel, Schalter „Transparenz reduzieren“ | [96](https://github.com/jbkstr/lauscher/pull/96) |
 | 25.12.2026 | Account 1 | Audit-Paket 5: Melodien mit sechs Stufen, Moll ohne übermäßige Sekunde, Anleitungen aktualisiert | [95](https://github.com/jbkstr/lauscher/pull/95) |
 | 25.12.2026 | Account 1 | Audit-Paket 4: Willkommens-Assistent, Notationsseite, Griffbrett und Tabulatur verlinkt | [94](https://github.com/jbkstr/lauscher/pull/94) |
 | 25.12.2026 | Account 1 | Statusdatei angelegt, Regel dazu in AGENTS.md | [92](https://github.com/jbkstr/lauscher/pull/92) |
-| 25.12.2026 | Account 1 | Audit-Paket 3: einheitliche Rückmeldungen, klare Begriffe, bessere Fehlerhinweise | [91](https://github.com/jbkstr/lauscher/pull/91) |
 
 ## Gerade in Arbeit
 
-**MIDI-Ton nach dem Verlassen der App** · Account 1 · Zweig `claude/project-thread-esbf60`. Rückmeldung aus dem Gerätetest: Unter Android klang das MIDI-Keyboard nach dem Verlassen der App weiter.
-
-- Fertig: Korrektur in `js/midi.js` für alle Plattformen mit Test und Changelog.
-- Fehlt: Pull Request nach Ja des Nutzers, danach Nachtest unter Android.
-
-Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
