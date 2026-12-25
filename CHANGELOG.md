@@ -16,7 +16,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - The stage in "Two-voice dictation", "Chord Progression Dictation" and "Hear voices" now keeps its own text after the introduction and after you press Stop. It used to show the instructions for sight-reading, or only "Ready". "Jazz voicings" keeps its listening tip as well.
-- In the introductions to "Two-voice dictation", "Tab by ear", "Chords in tabs", "Tab dictation" and "Playing Signs", "Next" now becomes the main button once you have heard the example.
+- In the introductions to "Two-voice dictation", "Tab by ear", "Chords in tabs", "Tab dictation" and "Playing Signs", "Next" now becomes the main button once you have heard the example. In all introductions, keyboard focus stays on its button when the example ends.
+- Voice control now finds the bar buttons in "Two-voice dictation" by the text they show, such as "B.1".
 - In the dictations you write down (melody, rhythm, two voices and chord progressions), the marker that follows the music now disappears when you press Stop. The main button in "Free melody dictation" says "Play" instead of "Hear Note".
 - The German cadence names now match the function symbols, separately for major and minor. ii, iii and vi are the "Parallelen" of subdominant, dominant and tonic, so ii and iv no longer share a name, and in minor III, VI and VII get their function names too. Saved progress is not affected.
 - Scale degrees and chord symbols now have real ♭ and ♯ signs everywhere, in the exercises as well as in the guides and Knowledge articles: ♭VII and ♯4 instead of bVII and #4. In Urdu and Arabic the sign no longer slips behind the number, and scale formulas run from left to right.

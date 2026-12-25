@@ -1123,7 +1123,10 @@ function onExerciseTutorialPlaybackEnded(ex) {
   if (_exTutorial.phase === "guided-listen") {
     _exTutorial.guidedHeard = true;
     const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(_exTutorial.groupId) : null;
+    // Der Kasten wird neu gezeichnet. Wer dort mit der Tastatur auf einem Knopf steht, bleibt darauf
+    const restoreFocus = rememberControlFocus(document.getElementById("stageTutorialCoach"));
     if (recipe) renderGuidedStageCoach(ex, recipe);
+    restoreFocus();
     return;
   }
   if (_exTutorial.phase !== "listen") return;

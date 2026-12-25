@@ -619,6 +619,15 @@ module.exports = (t) => {
     const tutorial = getLex("_exTutorial");
     const problems = [];
     const groups = new Set();
+    // Beim Neuzeichnen muss der Tastaturfokus im Kasten bleiben: vorher merken, danach zurücksetzen
+    const coach = ctx.dom().el("stageTutorialCoach");
+    const remember = sb.rememberControlFocus;
+    let focus = [];
+    sb.rememberControlFocus = (container, options) => {
+      if (container !== coach) return remember(container, options);
+      const before = coach.innerHTML;
+      return () => focus.push(coach.innerHTML !== before);
+    };
     const heardWithin = async (sec) => {
       for (let i = 0; i < sec * 4 && !tutorial.guidedHeard; i++) {
         timers.advance(250);
@@ -640,12 +649,15 @@ module.exports = (t) => {
         await Promise.resolve();
         sb.stopPlayback({ preserveStage: true });
         if (await heardWithin(30)) problems.push(`${group}: gilt nach einem Stopp als gehört`);
+        focus = [];
         sb.playGuidedDemoAudio(state.currentExercise, recipe);
         if (!await heardWithin(60)) problems.push(`${group}: „Weiter“ bleibt nach dem Anhören Nebenknopf`);
+        else if (String(focus) !== "true") problems.push(`${group}: Tastaturfokus geht nach dem Anhören verloren`);
         sb.stopExerciseTutorial();
       }
     } finally {
       sb.stopExerciseTutorial();
+      sb.rememberControlFocus = remember;
     }
     assert.ok(groups.size > 25 && groups.has("notation-two-voice") && groups.has("tab-chords"), [...groups].join(", "));
     assert.deepEqual(problems, []);

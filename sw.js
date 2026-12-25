@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-613ea1c8e038";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-42fea3e4a9c4";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -226,7 +226,7 @@ const PRECACHE_KEYS = {
   "./js/jazz-progressions.js": "./js/jazz-progressions.js?h=64cfa5546306",
   "./js/voice-listening.js": "./js/voice-listening.js?h=5351440defa8",
   "./js/jazz-phrases.js": "./js/jazz-phrases.js?h=929719add625",
-  "./js/notation-two-voice.js": "./js/notation-two-voice.js?h=b1fc5578add0",
+  "./js/notation-two-voice.js": "./js/notation-two-voice.js?h=78ba25b60d84",
   "./js/cadence-dictation.js": "./js/cadence-dictation.js?h=b31574b50ef7",
   "./js/tab-read.js": "./js/tab-read.js?h=9e2f49843403",
   "./js/tab-phrases.js": "./js/tab-phrases.js?h=a753c643e175",
@@ -236,7 +236,7 @@ const PRECACHE_KEYS = {
   "./js/tab-input.js": "./js/tab-input.js?h=6cedcd53a0f4",
   "./js/tab-place.js": "./js/tab-place.js?h=1c7c18ed2c22",
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=cd6029c1264b",
-  "./js/tutorial.js": "./js/tutorial.js?h=93912e9718fc",
+  "./js/tutorial.js": "./js/tutorial.js?h=25ca43f237da",
   "./js/profile.js": "./js/profile.js?h=18c7c9992227",
   "./app.js": "./app.js?h=c756d4fb694c",
   "./js/warmup.js": "./js/warmup.js?h=c96ba047b921",
