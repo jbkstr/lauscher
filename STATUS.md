@@ -1,18 +1,19 @@
 # Aktueller Stand
 
-Übergabe zwischen den beiden Claude-Accounts, die an Lauscher arbeiten. Chats und Projektdateien des anderen Accounts sind nicht sichtbar, diese Datei schon.
+Übergabe zwischen allen, die an Lauscher arbeiten: Claude in Account 1 und Account 2 sowie Gemini. Chats und Projektdateien der anderen sind nicht sichtbar, diese Datei schon.
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 25.12.2026, Account 1 · `main` bei PR 91 · veröffentlicht ist `0.62.0-beta` (Build 81), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 25.12.2026, Account 1 · `main` bei PR 92 · veröffentlicht ist `0.62.0-beta` (Build 81), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
-| Wann | Account | Was | PR |
+| Wann | Wer | Was | PR |
 |---|---|---|---|
-| 25.12.2026 | 1 | Audit-Paket 3: einheitliche Rückmeldungen, klare Begriffe, bessere Fehlerhinweise | [91](https://github.com/jbkstr/lauscher/pull/91) |
-| 25.12.2026 | 1 | Audit-Paket 2: Einstieg „Dur oder Moll“, Lernpfade | [90](https://github.com/jbkstr/lauscher/pull/90) |
-| 25.12.2026 | 1 | CoreMIDI für iPhone, iPad und Mac, native Apps gehärtet | [89](https://github.com/jbkstr/lauscher/pull/89) |
+| 25.12.2026 | Account 1 | Statusdatei angelegt, Regel dazu in AGENTS.md | [92](https://github.com/jbkstr/lauscher/pull/92) |
+| 25.12.2026 | Account 1 | Audit-Paket 3: einheitliche Rückmeldungen, klare Begriffe, bessere Fehlerhinweise | [91](https://github.com/jbkstr/lauscher/pull/91) |
+| 25.12.2026 | Account 1 | Audit-Paket 2: Einstieg „Dur oder Moll“, Lernpfade | [90](https://github.com/jbkstr/lauscher/pull/90) |
+| 25.12.2026 | Account 1 | CoreMIDI für iPhone, iPad und Mac, native Apps gehärtet | [89](https://github.com/jbkstr/lauscher/pull/89) |
 
 ## Gerade in Arbeit
 
@@ -61,7 +62,9 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 ## So bleibt die Datei aktuell
 
-- Vor der Arbeit diese Datei auf `main` lesen und offene Pull Requests prüfen.
-- Jeder Pull Request ändert diese Datei gleich mit: Stand, neue Zeile unter „Zuletzt gemacht“, erledigte Punkte entfernen, neue eintragen. Kein eigener Pull Request nur dafür.
-- Unter „Zuletzt gemacht“ höchstens fünf Zeilen behalten. Alles Ältere steht im CHANGELOG.
+Die Grundregel steht in [AGENTS.md](AGENTS.md), die Claude und Gemini beide lesen. Dazu gehört:
+
+- „Stand“ anpassen, neue Zeile unter „Zuletzt gemacht“, neue Punkte mit je einer Zeile eintragen.
+- Erledigte Punkte löschen, nicht abhaken. Unter „Zuletzt gemacht“ höchstens fünf Zeilen behalten. Der Verlauf steht in Git und im CHANGELOG.
+- Höchstens 80 Zeilen. Wird es mehr, zuerst Ideen und Kleinigkeiten kürzen oder zusammenfassen.
 - Bei einem Konflikt beide Einträge behalten.
