@@ -795,7 +795,7 @@ const MIXED_EXAM_PRESETS = [
   {
     id: "mixed_d1_final", levelNumber: 1,
     title: () => tr("Kombi-Prüfung · Grundstufe", "Combined Exam · Foundation"),
-    desc: () => tr("Takt, Intervalle bis zur Quinte, Noten und Dreiklänge.", "Metre, intervals up to the fifth, notes and triads."),
+    desc: () => tr("Takt, Intervalle bis zur Quinte, Noten und Dreiklänge.", "Meter, intervals up to the fifth, notes and triads."),
     slots: [
       { mode: "rhythm-meter", apply: { rhythmMeterDifficulty: 1 }, weight: 2 },
       { mode: "interval-melodic", apply: { intervalDifficulty: 11 }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[11], weight: 3 },

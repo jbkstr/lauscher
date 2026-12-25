@@ -2543,7 +2543,7 @@ registerExerciseMode(MELODY_DICT_MODE_ID, {
           "An accidental applies to the same note in the same octave until the bar line. Errors are reported per bar for rhythm and pitch."
         )
       ],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: melodyDictationDemo,
     guided: {

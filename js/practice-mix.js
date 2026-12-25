@@ -741,7 +741,7 @@ function buildPracticeMixHighlight(r) {
     try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
     if (label) {
       return {
-        text: tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label }),
+        text: tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognized {item} on the first try both times after a mix-up.", { item: label }),
         more: [],
         perfectStepIdx: -1
       };

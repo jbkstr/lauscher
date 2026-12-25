@@ -17,7 +17,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
   }),
   title: text({
     "de": "So funktionieren „Spielzeichen“",
-    "en": "How “Playing Signs” works",
+    "en": "How “Playing Symbols” works",
     "fr": "Comment fonctionnent les « Signes de jeu »",
     "es": "Cómo funcionan los «Signos de ejecución»",
     "it": "Come funzionano i «Segni di esecuzione»",
@@ -96,7 +96,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>3. Mistakes:</strong> You find out which sign your pick belongs to and can try again. Both come back later.</li>
       </ul>
 
-      <h3>Level 1: Basic signs</h3>
+      <h3>Level 1: Basic symbols</h3>
       <ul class="article-steps-list">
         <li><strong>Open string</strong> <code>0</code>: You play the string without fretting it.</li>
         <li><strong>Muted note</strong> <code>x</code>: The fretting hand only touches the string. You hear a click, not a clear note.</li>
@@ -108,7 +108,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Vibrato</strong> <code>7~</code>: The fretting finger moves the string slightly, and the note wavers.</li>
       </ul>
 
-      <h3>Level 2: More signs</h3>
+      <h3>Level 2: More symbols</h3>
       <ul class="article-steps-list">
         <li><strong>Half-step bend</strong> <code>7b8</code>: The arrow says ½. You bend up by a half step, as far as one fret.</li>
         <li><strong>Whole-step bend</strong> <code>7b9</code>: The arrow says “full”. You bend up by a whole step, as far as two frets.</li>

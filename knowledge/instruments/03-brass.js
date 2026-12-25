@@ -397,7 +397,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       }),
       desc: text({
         "de": "Statt Ventilen verlängert ein leichtgängiger U-Zug das zylindrische Rohr in 7 Halbton-Positionen. Vorteil: Posaunisten können Mikrointervalle völlig rein nach Gehör korrigieren und echte stufenlose <strong>Glissandi</strong> (gleitende Übergänge von Ton zu Ton) spielen.",
-        "en": "Instead of valves, a smooth U-slide lengthens the cylindrical tube across 7 half-step positions. Players can micro-adjust intonation purely by ear and execute unmistakable stepless <strong>glissandi</strong>.",
+        "en": "Instead of valves, a smooth U-slide lengthens the cylindrical tube across 7 semitone positions. Players can micro-adjust intonation purely by ear and execute unmistakable stepless <strong>glissandi</strong>.",
         "fr": "Au lieu de pistons, une coulisse télescopique allonge le tube cylindrique sur 7 positions chromatiques. Le musicien règle chaque justesse finement à l’oreille et réalise d’incomparables <strong>glissandi</strong> continus.",
         "es": "En lugar de pistones, una vara telescópica alarga el tubo cilíndrico en 7 posiciones cromáticas. El músico ajusta cada afinación con precisión de oído y realiza incomparables <strong>glisandos</strong> continuos.",
         "it": "Al posto dei pistoni, una coulisse telescopica allunga il tubo cilindrico in 7 posizioni cromatiche. Il musicista rifinisce ogni intonazione a orecchio ed esegue incomparabili <strong>glissandi</strong> continui.",

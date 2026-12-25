@@ -74,10 +74,10 @@ registerArticle({
           <p>Lock onto the starting note first, then notice which chord tone the phrase settles on.</p>
         </div>
         <h3>Chromatic approach tones and syncopation</h3>
-        <p>To lead into a target tone with extra pull, players often place a non-diatonic half-step right before it — such as F♯ leading to G, or E♭ leading to E. At the same time, jazz lines love placing accents on off-beats (“and” subdivisions) and tying them across the next beat. These syncopations give the melody forward momentum.</p>
+        <p>To lead into a target tone with extra pull, players often place a non-diatonic note a semitone away right before it — such as F♯ leading to G, or E♭ leading to E. At the same time, jazz lines love placing accents on off-beats (“and” subdivisions) and tying them across the next beat. These syncopations give the melody forward momentum.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Syncopation and chromatic approach</button>
         <h3>Phrasing over ii–V–I</h3>
-        <p>Across Dm7 – G7 – Cmaj7, guide tones connect by half-step: F (the seventh of G7) resolves smoothly down to E (the third of Cmaj7). Tracking the chord changes while taking dictation makes those target notes much easier to hear.</p>
+        <p>Across Dm7 – G7 – Cmaj7, guide tones connect by semitone: F (the seventh of G7) resolves smoothly down to E (the third of Cmaj7). Tracking the chord changes while taking dictation makes those target notes much easier to hear.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Straight phrase over ii–V–I</button>
         <h3>Straight vs. swung eighths — same notation, different feel</h3>
         <p>In jazz notation, swung eighth notes are almost always written as regular straight eighths. The characteristic long–short feel happens in performance within each beat, while rests, ties, barlines and the harmonic accompaniment stay metrically steady.</p>

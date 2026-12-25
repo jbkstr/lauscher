@@ -95,7 +95,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Tipps für deine Übungsrunde</h4>
-        <p>Der Button <strong>Grundton</strong> spielt jederzeit den Grundton der aktuellen Aufgabe; nach einem Fehlversuch vergleicht <strong>A/B Vergleich</strong> deine Wahl auf derselben Basis direkt mit der Lösung, und bei Umkehrungen isoliert <strong>Basston hören</strong> zusätzlich die tiefste Stimme. Nutze außerdem <strong>Loop</strong>, <strong>Nur Hören</strong> und die 4-stufige <strong>Kategorie-Prüfung</strong>.</p>
+        <p>Der Button <strong>Grundton</strong> spielt jederzeit den Grundton der aktuellen Aufgabe; nach einem Fehlversuch vergleicht <strong>A/B Vergleich</strong> deine Wahl auf derselben Basis direkt mit der Lösung, und bei Umkehrungen isoliert <strong>Basston hören</strong> zusätzlich die tiefste Stimme. Nutze außerdem <strong>Loop</strong>, <strong>Nur hören</strong> und die 4-stufige <strong>Kategorie-Prüfung</strong>.</p>
       </div>
     `,
     en: `

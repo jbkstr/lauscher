@@ -1860,7 +1860,7 @@ registerExerciseMode(RHYTHM_ENTRY_MODE_ID, {
           "Equivalent sounding spellings (e.g. a dotted quarter or a quarter tied to an eighth) count as correct."
         )
       ],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: rhythmEntryDemo,
     guided: {

@@ -379,4 +379,16 @@ module.exports = t => {
       assert.ok(!sb.isPracticeMixActive());
     });
   }
+
+  t.test("Fehlerhinweis: nennt, worauf zu hören ist, verrät aber die Lösung nicht", ctx => {
+    for (const [mode, levels] of [["aural-features", 3], ["aural-cadence", 3]]) for (let level = 1; level <= levels; level++) {
+      const { ex } = setup(ctx, mode, level);
+      ex.options.forEach((options, i) => options.filter(key => key !== ex.answer[i]).forEach(key => {
+        ex.draft[i] = key;
+        const hint = sb.auralMistakeHint(ex, i);
+        assert.ok(hint && hint.length < 95, `${mode} ${level}: ${hint}`);
+        if (mode === "aural-cadence" && i) assert.ok(!hint.includes(` ${sb.auralLabel(ex.answer[i], ex.minor)}.`), hint);
+      }));
+    }
+  });
 };

@@ -1557,7 +1557,7 @@ registerColocatedTables({
       ar: { label: "تحت المسيطر مع السادسة المضافة" }
     },
     "V6": {
-      en: { label: "Dominant first inversion", short: "Leading note in bass" },
+      en: { label: "Dominant first inversion", short: "Leading tone in bass" },
       fr: { label: "Dominante, premier renversement", short: "Sensible à la basse" },
       es: { label: "Dominante en primera inversión", short: "Sensible en el bajo" },
       it: { label: "Dominante in primo rivolto", short: "Sensibile al basso" },

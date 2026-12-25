@@ -79,7 +79,7 @@ module.exports = t => {
     sb.handleAnswer("0", null);
     assert.equal(state.currentExercise, ex);
     assert.equal(ex.tabMark, "err");
-    assert.equal(el("stageMainText").textContent, "C? Nein");
+    assert.equal(el("stageMainText").textContent, "C ist es nicht");
     assert.equal(el("stageFunctionText").textContent, "D-Saite leer ist D, 2 Halbtöne höher liegt E.");
     sb.handleAnswer("4", null);
     assert.equal(ex.tabMark, "ok");

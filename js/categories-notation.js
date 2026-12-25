@@ -85,7 +85,7 @@ function renderTablaturePageHtml() {
       levelLabel: tabEarLevelLabel, levelDesc: tabEarLevelDesc
     },
     "tab-symbols": {
-      tab: tr("Zeichen", "Signs"), title: tr("Spielzeichen", "Playing Signs"),
+      tab: tr("Zeichen", "Symbols"), title: tr("Spielzeichen", "Playing Symbols"),
       desc: tr("Lerne, was Bögen, Pfeile und Buchstaben im Tab bedeuten und wie sie klingen.", "Learn what arcs, arrows and letters in a tab mean and how they sound."),
       levelLabel: tabSymbolsLevelLabel, levelDesc: tabSymbolsLevelDesc
     },
@@ -95,7 +95,7 @@ function renderTablaturePageHtml() {
       levelLabel: tabChordsLevelLabel, levelDesc: tabChordsLevelDesc
     },
     "tab-place": {
-      tab: tr("Setzen", "Frets"), title: tr("Griffe setzen", "Find the frets"),
+      tab: tr("Setzen", "Place"), title: tr("Griffe setzen", "Find the frets"),
       desc: tr("Setze Töne und Akkorde selbst auf dem Griffbrett.", "Place notes and chords on the fretboard yourself."),
       levelLabel: tabPlaceLevelLabel, levelDesc: tabPlaceLevelDesc
     },
@@ -444,7 +444,7 @@ function buildNotationTypeMenuItems() {
     {
       id: "tab-read",
       title: tr("Tabulatur", "Tablature"),
-      desc: tr("Lies Zahlen und Akkorde, lerne die Spielzeichen, setze Griffe und schreibe Phrasen nach Gehör auf.", "Read numbers and chords, learn the playing signs, place notes yourself and write down phrases by ear."),
+      desc: tr("Lies Zahlen und Akkorde, lerne die Spielzeichen, setze Griffe und schreibe Phrasen nach Gehör auf.", "Read numbers and chords, learn the playing symbols, place notes yourself and write down phrases by ear."),
       meta: tf("{n} Stufen", "{n} Levels", { n: TABLATURE_PAGE_MODES.reduce((sum, mode) => sum + getExerciseModeSpec(mode).levels.length, 0) })
     }
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));

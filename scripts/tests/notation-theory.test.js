@@ -95,6 +95,19 @@ module.exports = t => {
     }
   });
 
+  t.test("Notenlesen: Der Hinweis führt von der Schlüssellinie zur Note, ohne sie zu nennen", () => {
+    for (const clefId of ["treble", "bass", "alto", "tenor"]) for (let staffStep = -7; staffStep <= 15; staffStep++) {
+      const anchor = sb.getNotationAnchorLine({ clefId, staffStep, keySignatureId: "none" });
+      assert.ok(anchor.line >= 1 && anchor.line <= 5 && Number.isInteger(anchor.line), `${clefId} ${staffStep}`);
+      assert.equal(anchor.step + anchor.steps, staffStep);
+      assert.equal(anchor.name, sb.getNotationNoteFromStaffStep(clefId, anchor.step).shortName);
+    }
+    const text = (clefId, staffStep, keySignatureId = "none") => sb.getNotationAnchorText(sb.getNotationAnchorLine({ clefId, staffStep, keySignatureId }));
+    assert.equal(text("treble", 2), "Genau diese Linie zeigt dir der Schlüssel an.");
+    assert.equal(text("treble", 3), "Auf der 2. Linie liegt G. Gehe von dort 1 Schritt nach oben.");
+    assert.equal(text("bass", 4), "Auf der 4. Linie liegt F. Gehe von dort 2 Schritte nach unten.");
+  });
+
   t.test("Taktarten: Summe, eindeutige Schlaggruppen, Balken und Pausen in sämtlichen Varianten", ctx => {
     ctx.resetAppState();
     const groups = {

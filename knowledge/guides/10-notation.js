@@ -29,7 +29,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
   }),
   lead: text({
     "de": "Lies Einzelnoten, Intervalle und Akkorde in verschiedenen Schlüsseln oder übe am Doppelsystem.",
-    "en": "Read notes, intervals and chords in different clefs or practise on the grand staff.",
+    "en": "Read notes, intervals and chords in different clefs or practice on the grand staff.",
     "fr": "Lis des notes, des intervalles et des accords dans différentes clés ou sur une double portée.",
     "es": "Lee notas, intervalos y acordes en distintas claves o practica en el doble pentagrama.",
     "it": "Leggi note, intervalli e accordi in varie chiavi o esercitati sul doppio pentagramma.",
@@ -58,8 +58,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Audio-Steuerung, Nur Hören &amp; Prüfung</h4>
-        <p>Über der Eingabe schaltet <strong>Notenton: An/Aus</strong> die Klangwiedergabe stumm, wenn du ganz lautlos vom Blatt lesen willst. Unten spielt <strong>▶ Ton anhören</strong> bzw. <strong>▶ Akkord anhören</strong> die linke Zielvorgabe als optionale Hörhilfe vor – in der 7-stufigen <strong>Kategorie-Prüfung</strong> verwandelt sich der Button in <strong>▶ Ankerton</strong> (<code>g'</code> / <code>f</code> / <code>c'</code>), um die Lösung nicht zu verraten. Rechts startet <strong>Nur Hören</strong> mit dem wählbaren <strong>Tempo</strong> (<em>Sehr langsam</em> bis <em>Sehr schnell</em>) den automatischen Lesedurchlauf.</p>
+        <h4>Audio-Steuerung, Nur hören &amp; Prüfung</h4>
+        <p>Über der Eingabe schaltet <strong>Notenton: An/Aus</strong> die Klangwiedergabe stumm, wenn du ganz lautlos vom Blatt lesen willst. Unten spielt <strong>▶ Ton anhören</strong> bzw. <strong>▶ Akkord anhören</strong> die linke Zielvorgabe als optionale Hörhilfe vor – in der 7-stufigen <strong>Kategorie-Prüfung</strong> verwandelt sich der Button in <strong>▶ Ankerton</strong> (<code>g'</code> / <code>f</code> / <code>c'</code>), um die Lösung nicht zu verraten. Rechts startet <strong>Nur hören</strong> mit dem wählbaren <strong>Tempo</strong> (<em>Sehr langsam</em> bis <em>Sehr schnell</em>) den automatischen Lesedurchlauf.</p>
       </div>
     `,
     en: `
@@ -69,7 +69,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
         <li><strong>2. Chord Reading (5 Chords, Multiple Choice):</strong> Stacked triads and seventh chords appear on the staff. Instead of individual keys, pick matching <strong>chord symbol tiles</strong> (e.g., <code>E, Em, E7, Esus4</code>) across <strong>4 levels</strong>: Level 1 (Triads in Treble), Level 2 (Triads in Bass), Level 3 (Inversions in both clefs), and Level 4 (All Types &amp; 7th Chords).</li>
         <li><strong>3. Wrong Picks &amp; Skip:</strong> Wrong keys or chord tiles are marked as wrong and pause the row so you can inspect the staff position, clef, or inversion calmly. Tap <strong>Skip</strong> anytime to reveal the answer on stage and continue.</li>
         <li><strong>4. Reading intervals</strong> Melodic notes appear side by side, harmonic notes are stacked. Count both notes. From level 3, name the quality too. Random keys change after eight pairs.</li>
-        <li><strong>5. Music theory</strong> Read the key signature and check whether the question asks for major or minor. Look for half steps to identify a scale. Each bracket in a meter question marks one beat. For example, 2/2 (alla breve) has two half-note beats and 4/4 has four quarter-note beats.</li>
+        <li><strong>5. Music theory</strong> Read the key signature and check whether the question asks for major or minor. Look for semitones to identify a scale. Each bracket in a meter question marks one beat. For example, 2/2 (alla breve) has two half-note beats and 4/4 has four quarter-note beats.</li>
       </ul>
 
       <h3>Difficulty Levels &amp; Key Signatures</h3>

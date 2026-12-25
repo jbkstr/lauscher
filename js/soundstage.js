@@ -1262,8 +1262,8 @@ function handleSoundstageSliderSubmit(inputEvent = null) {
       ? tr("etwas weiter rechts", "a little further right")
       : tr("etwas weiter links", "a little further left");
     const wrongMsg = tf(
-      "Fast! Das Instrument sitzt {hint}.",
-      "Close! The instrument sits {hint}.",
+      "Das Instrument sitzt {hint}.",
+      "The instrument sits {hint}.",
       { hint: dirHint }
     );
     document.getElementById("feedbackContainer")?.classList.add("hidden");

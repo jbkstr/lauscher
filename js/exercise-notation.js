@@ -360,7 +360,7 @@ function cancelNotationTileAdvance(ex = state.currentExercise) {
   }
 }
 
-function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.getElementById("barsGrid"), hintLetter = null) {
+function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.getElementById("barsGrid"), hintLetter = null, markedLineStep = null) {
   if (!ex || !targetGrid) return;
   const target = ex.targetItem || ex.notationQueue?.[0];
   const clefId = target?.clefId || ex.baseClefId || "treble";
@@ -408,6 +408,7 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
         firstNoteX: target?.melodic ? 148 : undefined,
         noteSpacing: target?.melodic ? 64 : undefined,
         hintLetter,
+        markedLineStep,
         didShift: Boolean(didShift)
       });
 
@@ -561,7 +562,7 @@ async function handleNotationTileChoice(selectedKey, btnElement, options = {}) {
       const sameRoot = Number(chosen?.rootPc) === Number(target.rootPc);
       const activeKeySig = normalizeNotationKeySigId(ex.keySignatureId || "none");
       document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
-      document.getElementById("stageMainText").textContent = tf("{sym}? Nein", "{sym}? No", { sym: pickedSym });
+      document.getElementById("stageMainText").textContent = wrongAnswerText(pickedSym);
       if (sameRoot) {
         document.getElementById("stageFunctionText").textContent = tr(
           "Grundton stimmt! Prüfe Vorzeichen, Terz & Zusatztöne genau.",
@@ -831,8 +832,18 @@ async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
         : "?";
       const activeKeySig = normalizeNotationKeySigId(ex.keySignatureId || "none");
       document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
-      document.getElementById("stageMainText").textContent = tf("{note}? Nein", "{note}? No", { note: pickedLbl });
-      document.getElementById("stageFunctionText").textContent = activeKeySig !== "none"
+      document.getElementById("stageMainText").textContent = wrongAnswerText(pickedLbl);
+      const isRightLetter = !target.isChord && Number(target.accidental) !== 0
+        && Number(clickedKeyDef?.pc) === NOTATION_LETTER_PC[target.letter];
+      if (!target.isChord && !ex.isGrandStaff && !midiWrongOctave && !isRightLetter) {
+        const anchor = getNotationAnchorLine(target);
+        renderNotationStaffPanel(ex, false, undefined, null, anchor.step);
+        document.getElementById("stageFunctionText").textContent = getNotationAnchorText(anchor);
+      } else if (isRightLetter && target.shownAccidental) {
+        document.getElementById("stageFunctionText").textContent = tf("Beachte das {sign} vor der Note.", "Check the {sign} before the note.", {
+          sign: target.shownAccidental === 1 ? "♯" : "♭"
+        });
+      } else document.getElementById("stageFunctionText").textContent = activeKeySig !== "none"
         ? tf("Tonart {key} ({acc}) beachten – oder „Überspringen“.", "Watch {key} ({acc}) — or tap “Skip”.", {
             key: getLocalizedNotationKeySigName(activeKeySig, true),
             acc: getLocalizedNotationKeySigBadge(activeKeySig, true)
@@ -992,7 +1003,7 @@ function handleNotationSymbolChoice(selectedKey, btnElement, options = {}) {
           })
         : (target.tip || tr("Noch nicht ganz – probier eine andere Antwort oder tippe auf „Hinweis“.", "Not quite — try another answer or tap “Hint”."));
       document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
-      document.getElementById("stageMainText").textContent = tr("Fast!", "Almost!");
+      document.getElementById("stageMainText").textContent = tr("Schau nochmal hin", "Look again");
       document.getElementById("stageFunctionText").textContent = wrongHint;
     }
     return;
@@ -1223,7 +1234,7 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
-    document.getElementById("stageMainText").textContent = `${getSolfegeDisplayLabel(clickedKeyDef.syllable)}? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(getSolfegeDisplayLabel(clickedKeyDef.syllable));
     const solfegeDirInfo = typeof getSolfegeWrongDirectionInfo === "function"
       ? getSolfegeWrongDirectionInfo(clickedKeyDef.midi, target.midi, ex)
       : null;

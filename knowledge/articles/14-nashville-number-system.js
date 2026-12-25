@@ -289,7 +289,7 @@ registerArticle({
           </li>
         </ul>
 
-        <h3>4. Common Studio Colours &amp; Slash Chords</h3>
+        <h3>4. Common Studio Colors &amp; Slash Chords</h3>
         <p>
           Beyond the 7 diatonic chords, these six studio staples appear on modern country, pop, and gospel charts every day (shown in <strong>C Major</strong>):
         </p>

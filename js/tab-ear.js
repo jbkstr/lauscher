@@ -263,7 +263,7 @@ function syncTabEarButtons(ex) {
   first.classList.remove("hidden");
   second.classList.remove("hidden");
   const [firstText, firstTitle, secondText, secondTitle] = !isPair
-    ? [tr("Startton", "First note"), tr("Ersten Ton anhören", "Hear the first note"), tr("Phrase", "Phrase"), tr("Phrase anhören", "Hear the phrase")]
+    ? [tr("Startton", "Starting Note"), tr("Ersten Ton anhören", "Hear the first note"), tr("Phrase", "Phrase"), tr("Phrase anhören", "Hear the phrase")]
     : isErrorTask
       ? [tr("Wie im Tab", "As written"), tr("Anhören, was im Tab steht", "Hear what the tab says"), tr("Gespielt", "As played"), tr("Anhören, was gespielt wurde", "Hear what was played")]
       : [tr("Deine Wahl", "Your pick"), tr("Den gewählten Tab anhören", "Hear the tab you picked"), tr("Gesucht", "Target"), tr("Die gesuchte Phrase anhören", "Hear the target phrase")];
@@ -461,7 +461,7 @@ function evaluateTabEarAnswer(ex, key, btn, options = {}) {
     setTabEarStage(ex, {
       mode: "stage-wrong", mascot: "thinking",
       texts: () => [
-        tr("KNAPP DANEBEN", "NOT QUITE"),
+        tr("NOCH NICHT GANZ", "NOT QUITE"),
         ...(isTabEarErrorTask(ex)
           ? [tf("Ton {n} stimmt", "Note {n} is right", { n: key }), tr("Vergleiche „Wie im Tab“ und „Gespielt“.", "Compare “As written” and “As played”.")]
           : explainTabEarChoice(ex, getTabEarOption(ex, key)))

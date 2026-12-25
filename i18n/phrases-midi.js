@@ -1544,16 +1544,6 @@ registerColocatedPhrases({
     tr: "BASILI NOTALAR {n}/{total}",
     ar: "النغمات المضغوطة {n}/{total}"
   },
-  "TON {n} VON {tot} • DANEBEN": {
-    fr: "NOTE {n} SUR {tot} • À CÔTÉ",
-    es: "NOTA {n} DE {tot} • DESVIADA",
-    it: "NOTA {n} DI {tot} • FUORI",
-    pl: "DŹWIĘK {n} Z {tot} • BŁĄD",
-    uk: "НОТА {n} З {tot} • НЕ ТА",
-    ur: "سُر {n} از {tot} • غلط",
-    tr: "NOTA {n} / {tot} • YANLIŞ",
-    ar: "النغمة {n} من {tot} • غير دقيقة"
-  },
   "Ziel": {
     fr: "Cible",
     es: "Objetivo",

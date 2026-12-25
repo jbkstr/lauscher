@@ -607,7 +607,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
   }),
   sec3Note: text({
     "de": "<strong>Mono-Kompatibilität prüfen:</strong> Club-Anlagen, Bluetooth-Boxen und Handys mischen Links und Rechts oft zu <em>Mono</em> zusammen. Klingt ein extrem breiter Effekt in Mono plötzlich hohl oder dünn, löschen sich Phasenanteile gegenseitig aus.",
-    "en": "<strong>Check Mono Compatibility:</strong> Club PAs, Bluetooth speakers and phones often sum left and right to <em>mono</em>. If an ultra-wide effect suddenly turns hollow or thin in mono, its phase components are cancelling out.",
+    "en": "<strong>Check Mono Compatibility:</strong> Club PAs, Bluetooth speakers and phones often sum left and right to <em>mono</em>. If an ultra-wide effect suddenly turns hollow or thin in mono, its phase components are canceling out.",
     "fr": "<strong>Vérifier la compatibilité mono :</strong> Clubs, enceintes Bluetooth et téléphones somment souvent gauche et droite en <em>mono</em>. Si un effet trop large sonne soudain creux ou fin en mono, ses phases s’annulent.",
     "es": "<strong>Comprobar compatibilidad mono:</strong> Equipos de club, altavoces Bluetooth y móviles suelen sumar L+R a <em>mono</em>. Si un efecto muy abierto suena hueco o delgado en mono, hay cancelación de fase.",
     "it": "<strong>Verifica la compatibilità mono:</strong> Impianti da club, casse Bluetooth e telefoni sommano spesso L+R in <em>mono</em>. Se un effetto larghissimo suona vuoto o sottile in mono, c’è cancellazione di fase.",

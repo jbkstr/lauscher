@@ -1538,7 +1538,7 @@ function evaluateJazzPhraseChoice(ex, selectedKey, btnElement, options = {}) {
     ex.wrongChoiceKeys.push(selectedKey);
     ex.lastWrongChoiceKey = selectedKey;
     syncJazzPhraseUI(ex);
-    announceForScreenReader(tr("Knapp daneben – vergleiche deine Wahl mit der Lösung.", "Not quite — compare your pick with the target."));
+    announceForScreenReader(tr("Noch nicht ganz – vergleiche deine Wahl mit der Lösung.", "Not quite — compare your pick with the target."));
   }
 }
 
@@ -2064,7 +2064,7 @@ function renderJazzPhraseStage(ex) {
     if (sub) sub.textContent = metaLine;
     const wrongText = ex.level === 1
       ? {
-          main: tr("Knapp daneben", "Not quite"),
+          main: tr("Noch nicht ganz", "Not quite"),
           line: tr("Vergleiche deine Wahl mit der gesuchten Phrase.", "Compare your pick with the target phrase.")
         }
       : getMelodyDictWrongText(ex);
@@ -2137,7 +2137,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
         <div class="vl-lanes">
           <div class="vl-lane is-target">
             <span class="vl-lane-dot" aria-hidden="true"></span>
-            <span class="vl-lane-name">${escapeHtml(ex.keyName)} · ${escapeHtml(tr("Startton", "Start"))}: <bdi dir="ltr">${escapeHtml(startLabel)}</bdi></span>
+            <span class="vl-lane-name">${escapeHtml(ex.keyName)} · ${escapeHtml(tr("Startton", "Starting note"))}: <bdi dir="ltr">${escapeHtml(startLabel)}</bdi></span>
             <span class="vl-lane-meta" dir="ltr">${escapeHtml(chordLine)}</span>
           </div>
         </div>
@@ -2588,7 +2588,7 @@ registerExerciseMode(JAZZ_PHRASES_MODE_ID, {
         jazzPhrasesTip(2),
         jazzPhrasesTip(4)
       ],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: buildJazzPhraseTutorialDemo,
     guided: {

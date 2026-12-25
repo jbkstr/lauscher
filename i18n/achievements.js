@@ -102,7 +102,7 @@ const ACHIEVEMENTS_I18N = {
       it: "Ascolto sereno", pl: "Spokojne słuchanie", uk: "Спокійне слухання", ur: "پُرسکون سماعت", tr: "Rahat Dinleme", ar: "استماع هادئ"
     },
     desc: {
-      de: "Einmal den „Nur Hören“-Modus zum entspannten Mitlauschen genutzt.",
+      de: "Einmal den „Nur hören“-Modus zum entspannten Mitlauschen genutzt.",
       en: "Used Listen-Only mode for relaxed, pressure-free listening.",
       fr: "Tu as utilisé le mode « Écoute seule » pour écouter sans pression.",
       es: "Has usado el modo «Solo escuchar» para entrenar sin presión.",

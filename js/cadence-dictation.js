@@ -2088,7 +2088,7 @@ registerExerciseMode(CADENCE_DICT_MODE_ID, {
           "With twelve chords, numbers 1–12, drafts and feedback stay intact across all three sections. Correct fields stay saved."
         )
       ],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: cadenceDictationDemo,
     guided: {

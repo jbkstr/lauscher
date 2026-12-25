@@ -82,7 +82,7 @@ registerArticle({
 
         <h3>What Happens in IV → iv → I?</h3>
         <p>
-          In C Major, the Subdominant is an <strong>F Major triad (F – A – C)</strong>. Lower its middle note <strong>A</strong> down a half step to <strong>Ab</strong> and it turns into <strong>F Minor (iv)</strong>. That borrowed <strong>Ab</strong> comes from C parallel minor and glides seamlessly downward onto <strong>G</strong> in C Major (creating a velvety chromatic line: <strong>A → Ab → G</strong>).
+          In C Major, the Subdominant is an <strong>F Major triad (F – A – C)</strong>. Lower its middle note <strong>A</strong> down a semitone to <strong>Ab</strong> and it turns into <strong>F Minor (iv)</strong>. That borrowed <strong>Ab</strong> comes from C parallel minor and glides seamlessly downward onto <strong>G</strong> in C Major (creating a velvety chromatic line: <strong>A → Ab → G</strong>).
         </p>
 
         <div class="article-highlight-box">

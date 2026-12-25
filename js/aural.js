@@ -104,6 +104,35 @@ function auralQuestion(ex, i) {
   return phraseText(key);
 }
 
+/** Nach einem Fehler: ein Satz, worauf man hören soll, ohne die Lösung zu nennen */
+function auralMistakeHint(ex, i) {
+  if (ex.type === "aural-cadence") {
+    const chosen = ex.draft[i];
+    if (i) {
+      const bassOf = symbol => auralChord(symbol, 0, ex.minor)[0];
+      const diff = bassOf(ex.answer[i]) - bassOf(chosen);
+      const chord = auralLabel(chosen, ex.minor);
+      if (!diff) return tr("Der Basston stimmt. Höre auf die Töne darüber.", "The bass note is right. Listen to the notes above it.");
+      return diff > 0 ? tf("Der Bass liegt höher als bei {chord}.", "The bass is higher than in {chord}.", { chord })
+        : tf("Der Bass liegt tiefer als bei {chord}.", "The bass is lower than in {chord}.", { chord });
+    }
+    switch (chosen) {
+      case "authentic": return tr("Beim Ganzschluss führt die Dominante zur Tonika. Hör auf die letzten beiden Akkorde.", "In a perfect cadence the dominant leads to the tonic. Listen to the last two chords.");
+      case "half": return tr("Der Halbschluss bleibt offen auf der Dominante stehen. Klingt das Ende so?", "An imperfect cadence stops openly on the dominant. Does the ending sound like that?");
+      case "deceptive": return tr("Beim Trugschluss weicht der letzte Akkord der Tonika aus. Klingt das Ende so?", "In an interrupted cadence the last chord avoids the tonic. Does the ending sound like that?");
+      default: return tr("Beim Plagalschluss geht die Subdominante zur Tonika, ohne Leitton. Klingt das Ende so?", "In a plagal cadence the subdominant moves to the tonic with no leading tone. Does the ending sound like that?");
+    }
+  }
+  switch (AURAL_FEATURES[ex.level - 1][i]) {
+    case "dynamics": return tr("Vergleiche nur die Lautstärke am Anfang und am Ende.", "Compare only the volume at the start and at the end.");
+    case "articulation": return tr("Achte auf die Lücken: Sind die Töne verbunden oder kurz getrennt?", "Listen for gaps: are the notes connected or briefly separated?");
+    case "tempo": return tr("Achte auf die Abstände: Folgen die Töne am Ende dichter oder weiter aufeinander?", "Listen to the spacing: do the notes get closer together or further apart?");
+    case "tonality": return tr("Achte auf die Terz über dem Schlusston: Klingt sie hell oder dunkel?", "Listen to the third above the final note: does it sound bright or dark?");
+    case "texture": return tr("Klingt unter der Melodie noch ein längerer Ton mit?", "Is there a longer note sounding below the melody?");
+    default: return tr("Vergleiche die Anfänge beider Hälften: Beginnt die zweite wie die erste?", "Compare how both halves start: does the second begin like the first?");
+  }
+}
+
 function auralPool(mode, level) {
   if (mode === "aural-pulse") return level === 3 ? AURAL_ECHOES.map((_, i) => "echo" + i)
     : level === 1 ? ["4/4"] : ["2/4", "3/4", "4/4"];
@@ -316,7 +345,7 @@ function getAuralPadContent(ex) {
   if (!session) {
     return { phase: "", title: isAuralPulseMiss(ex) ? tr("Noch nicht geschafft", "Not there yet") : tr("Bereit zum Klopfen", "Ready to Tap"),
       sub: ex.tapResult === "offset" ? tr("Bluetooth-Kopfhörer? Miss die Tap-Verzögerung in den Einstellungen.", "Bluetooth headphones? Measure the tap latency in Settings.")
-        : tr("Tippe „▶ Abspielen“ oder drücke die Leertaste", "Tap “▶ Play” or press Spacebar") };
+        : getTapStartHint() };
   }
   if (!session.ready) return { phase: "is-counting",
     title: session.isNext ? tr("Gleich bist du dran.", "You’re up next.") : tr("Zuhören", "Listen"),
@@ -327,7 +356,7 @@ function getAuralPadContent(ex) {
     title: !session.taps.length ? tr("Jetzt tippen", "Tap now")
       : ex.level === 3 ? tf("{n} von {total} Taps", "{n} of {total} taps", { n: session.taps.length, total: slots.length })
       : tf("Noch {n} Treffer", "Hits to go: {n}", { n: slots.length - count }),
-    sub: tr("Tippe auf das Pad oder die Leertaste", "Tap the pad or press Spacebar")
+    sub: getTapPadHint()
   };
 }
 
@@ -630,7 +659,8 @@ function syncAural(ex, focus) {
   queueFitExerciseLayout(false);
   // Nach einer Tipprunde zählt das Ergebnis, sonst die nächste Frage
   if (ex.expected && !ex.isTutorialDemo && (ex.isSolved || isAuralPulseMiss(ex))) announceStageFeedback();
-  else announceForScreenReader(document.getElementById("inputPromptText").textContent);
+  else announceFeedbackLines([document.getElementById("inputPromptText").textContent,
+    !ex.expected && ex.errors.includes(ex.pos) ? auralMistakeHint(ex, ex.pos) : ""]);
 }
 
 function selectAural(ex, key) {
@@ -684,19 +714,20 @@ function renderAural({ ex }) {
   if (ex.isTutorialDemo) return;
   setCentralStageMode(wrong || ex.mixWarning ? "stage-wrong" : ex.isSolved ? "stage-playing" : "stage-idle");
   updateStageMascot(ex.isSolved ? "happy" : wrong ? "thinking" : "idle");
+  const mistake = ex.errors.includes(ex.pos) && !ex.expected ? auralMistakeHint(ex, ex.pos) : "";
   const pulse = ex.expected ? tapping || resolved ? getAuralPulseStage(ex) : {
     sub: tf("{hit}/{tot} Treffer", "{hit}/{tot} hits", { hit: getAuralScore(ex).count, tot: getAuralScore(ex).slots.length }),
     main: prompt, text: tr("Zähle von einem Akzent zum nächsten.", "Count from one accent to the next.")
   } : null;
   document.getElementById("stageSubtext").textContent = pulse ? pulse.sub : resolved
-    ? tr("Lösung", "Solution") : features ? label : tr("Tonika + Schluss", "Tonic + ending");
+    ? tr("Lösung", "Solution") : ex.errors.length ? tr("NOCH NICHT GANZ", "NOT QUITE") : features ? label : tr("Tonika + Schluss", "Tonic + ending");
   document.getElementById("stageMainText").textContent = ex.mixWarning
     ? tr("Mixer öffnen", "Open mixer") : pulse ? pulse.main : resolved
       ? ex.isSolved ? tr("Richtig!", "Correct!") : tr("Übersprungen", "Skipped")
       : topicTitle || prompt;
   document.getElementById("stageFunctionText").textContent = ex.mixWarning
     ? tr("Aktiviere ein Akkordinstrument im Mixer.", "Enable a chord instrument in the mixer.")
-    : pulse ? pulse.text : resolved
+    : mistake ? mistake : pulse ? pulse.text : resolved
       ? ex.targetItem.label : cadence ? tr("Zähle ab dem zweiten Klang.", "Count from the second chord.")
       : features && !isAuralDescription(ex) ? prompt : auralHint(ex.type, ex.level);
   renderStageStreakUI();
@@ -804,7 +835,7 @@ function auralTutorial(mode) {
     lens: {
       ideaTitle: ex => tapLens(ex)?.title || auralLevelLabel(level, mode), ideaText: ex => tapLens(ex)?.goal || hint(),
       ideaMascotNote: ex => tapLens(ex)?.note || tip(), ideaSvg: ex => tapLens(ex)?.row() || graphic(),
-      contrastTitle: () => tr("Hörvergleich", "Listening comparison"), contrastHint: ex => tapLens(ex)?.tip || tip(),
+      contrastTitle: () => tr("Vergleich", "Comparison"), contrastHint: ex => tapLens(ex)?.tip || tip(),
       contrastDoneHint: ex => tapLens(ex)?.goal || hint(), contrastSvg: (id, ex) => tapLens(ex)?.row(id) || graphic(id),
       contrastOptions: ex => tapLens(ex)?.options || pair.map((id, i) => ({
         id, tone: i ? "sage" : "peach", title: demo(id).targetItem.label, sub: auralLevelLabel(level, mode),
@@ -817,7 +848,7 @@ function auralTutorial(mode) {
       trickTitle: () => tr("Hörtipps", "Listening tips"),
       tricks: ex => { const lens = tapLens(ex); return lens ? [lens.tip, lens.note] : [tip(), hint()]; },
       startsExercise: ex => Boolean(tapLens(ex)),
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: () => demo(pair[0]),
     guided: {

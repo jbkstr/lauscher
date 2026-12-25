@@ -904,16 +904,6 @@ registerColocatedPhrases({
     tr: "{tot} / {tot} KAYDEDİLDİ",
     ar: "تم تسجيل {tot} / {tot}"
   },
-  "1 Versuch pro Frage – prüfungsfest ohne Hilfsschleifen. Am Ende warten Lauscher-Bewertung, Modul-Aufschlüsselung und direkter Hör-Vergleich.": {
-    fr: "1 tentative par question – sans boucle d’aide. À la fin : évaluation Lauscher, détail par module et comparaison audio directe.",
-    es: "1 intento por pregunta, sin bucle de ayuda. Al final: evaluación de Lauscher, detalle por módulo y comparación sonora directa.",
-    it: "1 tentativo per domanda, in vero stile d’esame senza aiuti. Alla fine ti aspettano la valutazione Lauscher, il dettaglio per modulo e il confronto audio diretto.",
-    pl: "1 próba na pytanie — bez pętli podpowiedzi. Na końcu czeka ocena Lauscher, podział na moduły i bezpośrednie odsłuchy porównawcze.",
-    uk: "1 спроба на питання — без підказок і зациклювань. Наприкінці: оцінка Lauscher, розбір за модулями та аудіопорівняння.",
-    ur: "امتحانی حالات میں ہر سوال پر 1 کوشش — لامحدود مدد کے بغیر۔ آخر میں Lauscher تجزیہ، ماڈیول تفصیل اور فوری آڈیو موازنہ ملے گا۔",
-    tr: "Soru başına 1 hak — ipucu olmadan gerçek sınav koşulları. Sonunda Lauscher değerlendirmesi, modül dökümü ve doğrudan dinleme karşılaştırması seni bekliyor.",
-    ar: "محاولة واحدة لكل سؤال — بأجواء اختبار حقيقية دون إعادة مساعدة. في النهاية ينتظرك تقييم Lauscher وتفصيل الوحدات والمقارنة السمعية المباشرة."
-  },
   "1× Start + {left}× nachhören": {
     fr: "1× départ + {left}× réécoute",
     es: "1× inicio + {left}× repetición",
@@ -1003,16 +993,6 @@ registerColocatedPhrases({
     ur: "تمام {n} امتحانات دکھائیں",
     tr: "Tüm {n} sınavı göster",
     ar: "عرض جميع الاختبارات ({n})"
-  },
-  "Aufschlüsselung nach Modulen": {
-    fr: "Détail par module",
-    es: "Detalle por módulo",
-    it: "Dettaglio per modulo",
-    pl: "Podział według modułów",
-    uk: "Розбір за модулями",
-    ur: "ماڈیولز کے مطابق تفصیل",
-    tr: "Modüllere göre döküm",
-    ar: "التفصيل حسب الوحدات"
   },
   "Auswertung am Ende (Blind)": {
     fr: "Bilan en fin d’épreuve (aveugle)",
@@ -1184,16 +1164,6 @@ registerColocatedPhrases({
     tr: "Groove'lar ve Mikro Zamanlama",
     ar: "الإيقاعات والتوقيت الدقيق"
   },
-  "Gute Grundlage! Ein gezielter Übe-Fokus auf das schwächste Modul hebt dich aufs nächste Niveau.": {
-    fr: "Bonne base ! Un entraînement ciblé sur le module le plus faible vous fera passer au niveau supérieur.",
-    es: "¡Buena base! Un entrenamiento centrado en el módulo más flojo te hará subir de nivel.",
-    it: "Ottima base! Un allenamento mirato sul modulo più debole ti porterà al livello successivo.",
-    pl: "Solidna baza! Skupienie na najsłabszym module szybko podniesie Twój poziom.",
-    uk: "Хороша база! Прицільне тренування найслабшого модуля підніме тебе на новий рівень.",
-    ur: "مضبوط بنیاد! کمزور ترین ماڈیول پر مختصر توجہ آپ کو اگلی سطح پر لے جائے گی۔",
-    tr: "İyi bir temel! En zayıf modüle odaklanmak seni bir üst seviyeye taşıyacaktır.",
-    ar: "أساس جيد! التركيز بالتدريب على أضعف وحدة سيرفعك إلى المستوى التالي."
-  },
   "Guter Kurs": {
     fr: "Sur la bonne voie",
     es: "Vas por buen camino",
@@ -1334,7 +1304,7 @@ registerColocatedPhrases({
     tr: "Yeni rekor!",
     ar: "رقم قياسي جديد!"
   },
-  "Noch keine Prüfung abgelegt. Öffne auf dem Startbildschirm eine Kategorie und wähle „Kategorie-Prüfung ablegen“.": {
+  "Noch keine Prüfung abgelegt. Öffne auf der Startseite eine Kategorie und wähle „Kategorie-Prüfung ablegen“.": {
     fr: "Aucun examen passé pour l’instant. Ouvrez une catégorie sur l’accueil et choisissez « Passer l’examen de la catégorie ».",
     es: "Aún no has hecho ningún examen. Abre una categoría en el inicio y elige «Hacer el examen de la categoría».",
     it: "Non hai ancora sostenuto alcun esame. Apri una categoria nella schermata Home e scegli «Sostieni esame della categoria».",
@@ -2623,16 +2593,6 @@ registerColocatedPhrases({
     ur: "امتحانی حالات میں اپنی منتخب کردہ میجر یا مائنر کلید، دائرے اور آکٹیو کا امتحان لیں",
     tr: "Kendi seçtiğin majör veya minör ton, ses alanı ve oktavı sınav koşullarında test et",
     ar: "اختبر المقام الكبير أو الصغير ونطاق الدرجات والأوكتاف الذي اخترته بنفسك في ظروف اختبار"
-  },
-  "Schwächstes Modul üben: {mod}": {
-    fr: "Travailler le module faible : {mod}",
-    es: "Practicar el módulo más flojo: {mod}",
-    it: "Allena il modulo più debole: {mod}",
-    pl: "Ćwicz najsłabszy moduł: {mod}",
-    uk: "Тренувати найслабший модуль: {mod}",
-    ur: "کمزور ترین ماڈیول مشق کریں: {mod}",
-    tr: "En zayıf modülü çalış: {mod}",
-    ar: "تدرّب على أضعف وحدة: {mod}"
   },
   "NICHT GANZ": {
     fr: "PAS TOUT À FAIT",

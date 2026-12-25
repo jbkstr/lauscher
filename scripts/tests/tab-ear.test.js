@@ -167,13 +167,13 @@ module.exports = t => {
       assert.equal(state.currentExercise, ex);
       assert.equal(ex.isSolved, false);
       assert.equal(text("tonicRefLabel"), level === 4 ? "Wie im Tab" : "Deine Wahl");
-      assert.equal(text("stageSubtext"), "KNAPP DANEBEN");
+      assert.equal(text("stageSubtext"), "NOCH NICHT GANZ");
       const grid = sb.document.getElementById("degreeButtonsGrid").innerHTML;
       if (level === 4) assert.equal(text("stageMainText"), `Ton ${wrong} stimmt`);
       else assert.ok(grid.includes('class="tab-ring"'), `Stufe ${level}: kein Rahmen`);
       assert.ok(grid.includes("falsch"), "Zustand fehlt im Namen");
       sb.stopPlayback();
-      assert.equal(text("stageSubtext"), "KNAPP DANEBEN", "Stopp löscht die Erklärung");
+      assert.equal(text("stageSubtext"), "NOCH NICHT GANZ", "Stopp löscht die Erklärung");
       sb.handleAnswer(wrong, null); // dieselbe falsche Antwort zählt nicht noch einmal
       assert.equal(ex.wrongKeys.length, 1);
       sb.handleAnswer(ex.targetItem.key, null);

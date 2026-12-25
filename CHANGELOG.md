@@ -33,10 +33,15 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Android Bluetooth LE MIDI scanning now requires Android 12 (API 31) with `BLUETOOTH_SCAN` (`neverForLocation`, `tools:targetApi="s"`) and no longer requests `ACCESS_FINE_LOCATION` (USB MIDI and system-paired BLE devices continue to work on Android 11 and earlier; privacy policy updated in DE/EN).
 - Native MIDI Local Control (`CC 122`) now sends all 16 channels as a single compact 48-byte message instead of 16 separate bridge calls.
 - All six tablature exercises now prefetch guitar or bass samples on start, and muted guitar hits (`x`) play a short unpitched percussive fallback when guitar samples are still decoding or unavailable offline.
+- After a mistake, every exercise now shows the same headline, "Not quite", followed by the answer it wasn't. There used to be seven different ones, from "Close!" to "Listen again".
+- Mistakes now tell you what to do next. Reading notes marks the line the clef points to and counts the steps from there. Tapping rhythms says whether you were early, late, missed a beat or tapped too often. "Two Listening Questions" and "Endings and Chords" say what to listen for.
+- The exam review shows rhythms as notes instead of a list of names, for exams taken from this version on.
+- One name for one thing: intervals have a "Starting Note" and chords their own replay label, "Listen Only" and "Home" are spelled the same everywhere, the studio exercises call the unprocessed sound "Neutral", and "Why?" says that it shows the answer. English texts use American spelling throughout and count semitones.
+- Hints about the space bar only appear on devices with a mouse or trackpad.
 
 **Fixed**
 - The stage in "Two-voice dictation", "Chord Progression Dictation" and "Hear voices" now keeps its own text after the introduction and after you press Stop. It used to show the instructions for sight-reading, or only "Ready". "Jazz voicings" keeps its listening tip as well.
-- In the introductions to "Two-voice dictation", "Tab by ear", "Chords in tabs", "Tab dictation" and "Playing Signs", "Next" now becomes the main button once you have heard the example.
+- In the introductions to "Two-voice dictation", "Tab by ear", "Chords in tabs", "Tab dictation" and "Playing Symbols", "Next" now becomes the main button once you have heard the example.
 - Introductions now work with the keyboard from start to finish: they receive the focus when they open, and it no longer gets lost between steps or after the example. Each new step starts at the top of its card, and after the last one the focus moves on to the exercise.
 - In high contrast mode, the small keyboard that "Help" shows now fills only the notes it is about. Before, all other white keys were filled as well.
 - Voice control now finds the bar buttons in "Two-voice dictation" by the text they show, such as "B.1".

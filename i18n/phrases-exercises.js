@@ -2671,7 +2671,7 @@ registerColocatedPhrases({
     tr: "ARPEJ {dir} • {bpm} BPM",
     ar: "أربيجيو {dir} • {bpm} BPM"
   },
-  "Abgefragte Stufe nochmal abspielen": {
+  "Gesuchten Akkord nochmal abspielen": {
     fr: "Réécouter le degré d’accord demandé",
     es: "Volver a escuchar el grado de acorde pedido",
     it: "Riascolta il grado richiesto",
@@ -2971,16 +2971,6 @@ registerColocatedPhrases({
     tr: "Iska",
     ar: "خطأ"
   },
-  "Dauerbetrieb: Höre das angehobene Band heraus oder tippe „Flat-Bypass“": {
-    fr: "Lecture continue : repérez la bande amplifiée ou touchez « Bypass Flat »",
-    es: "Reproducción continua: localiza la banda realzada o toca «Bypass flat»",
-    it: "Riproduzione continua: individua la banda enfatizzata o tocca «Bypass flat»",
-    pl: "Tryb ciągły: wyłów podbite pasmo lub dotknij „Bypass Flat”",
-    uk: "Безперервне відтворення: знайди підсилену смугу або натисни «Байпас Flat»",
-    ur: "مسلسل پلے بیک: ابھرا ہوا بینڈ پہچانیں یا «فلیٹ بائی پاس» آزمائیں",
-    tr: "Sürekli mod: Yükseltilen bandı kulaktan bul ya da \"Flat-Bypass\"a dokun",
-    ar: "تشغيل مستمر: ميّز النطاق المعزَّز أو انقر «تجاوز مسطّح»"
-  },
   "Demo: Schlag {n}": {
     fr: "Démo : Temps {n}",
     es: "Demo: tiempo {n}",
@@ -3060,36 +3050,6 @@ registerColocatedPhrases({
     ur: "رنگ ؟",
     tr: "Renk ?",
     ar: "اللون الصوتي ؟"
-  },
-  "Flat → Ziel-EQ": {
-    fr: "Flat → EQ cible",
-    es: "Flat → EQ objetivo",
-    it: "Flat → EQ obiettivo",
-    pl: "Flat → Docelowe EQ",
-    uk: "Flat → Цільовий EQ",
-    ur: "فلیٹ → ہدف EQ",
-    tr: "Flat → Hedef EQ",
-    ar: "مسطّح ← EQ المستهدف"
-  },
-  "Flat-Bypass": {
-    fr: "Bypass Flat",
-    es: "Bypass flat",
-    it: "Bypass flat",
-    pl: "Bypass Flat",
-    uk: "Байпас Flat",
-    ur: "فلیٹ بائی پاس",
-    tr: "Flat-Bypass",
-    ar: "تجاوز مسطّح"
-  },
-  "Flat: AN": {
-    fr: "Flat : OUI",
-    es: "Flat: SÍ",
-    it: "Flat: SÌ",
-    pl: "Flat: WŁ.",
-    uk: "Flat: УВІМК.",
-    ur: "فلیٹ: آن",
-    tr: "Flat: AÇIK",
-    ar: "مسطّح: مفعّل"
   },
   "Frequenz ?": {
     fr: "Fréq. ?",
@@ -3332,16 +3292,6 @@ registerColocatedPhrases({
     tr: "KİLİSE MODU",
     ar: "النمط الموسيقي"
   },
-  "KNAPP DANEBEN": {
-    fr: "PRESQUE",
-    es: "CASI",
-    it: "QUASI",
-    pl: "PRAWIE TRAFIONE",
-    uk: "МАЙЖЕ ВЛУЧИВ",
-    ur: "تقریباً قریب",
-    tr: "AZ FARKLA KAÇTI",
-    ar: "قريب جدًا"
-  },
   "KONTEXT-KADENZ ({n}/4)": {
     fr: "CADENCE CONTEXTE ({n}/4)",
     es: "CADENCIA DE CONTEXTO ({n}/4)",
@@ -3391,16 +3341,6 @@ registerColocatedPhrases({
     ur: "کلک: بلائنڈ",
     tr: "Tık: Kör",
     ar: "النقر: أعمى"
-  },
-  "Klicken für Flat-Vergleich (Bypass)": {
-    fr: "Cliquer pour comparer en Flat (Bypass)",
-    es: "Clic para comparar en flat (bypass)",
-    it: "Clicca per confronto flat (bypass)",
-    pl: "Kliknij, aby porównać z Flat (Bypass)",
-    uk: "Натисни для порівняння з Flat (байпас)",
-    ur: "فلیٹ A/B موازنے کے لیے کلک کریں (بائی پاس)",
-    tr: "Flat karşılaştırması için tıkla (Bypass)",
-    ar: "انقر للمقارنة المسطّحة (تجاوز)"
   },
   "Klopf-Raster": {
     fr: "Grille de frappe",
@@ -3592,16 +3532,6 @@ registerColocatedPhrases({
     tr: "HENÜZ TAM DEĞİL",
     ar: "ليس تمامًا بعد"
   },
-  "NOCHMAL VERSUCHEN": {
-    fr: "ON RÉESSAIE",
-    es: "VOLVEMOS A INTENTARLO",
-    it: "RIPROVIAMO",
-    pl: "SPRÓBUJ PONOWNIE",
-    uk: "СПРОБУЙМО ЩЕ РАЗ",
-    ur: "دوبارہ کوشش کریں",
-    tr: "TEKRAR DENE",
-    ar: "حاول مرة أخرى"
-  },
   "NUR ANHÖREN • VORZÄHLER": {
     fr: "ÉCOUTE SEULE • DÉCOMPTE",
     es: "SOLO ESCUCHAR • CUENTA PREVIA",
@@ -3641,16 +3571,6 @@ registerColocatedPhrases({
     ur: "کامیاب ٹیپ کے بعد اگلا دور خودکار شروع کریں",
     tr: "Başarılı tekrar vuruşundan sonra sonraki turu otomatik başlat",
     ar: "بدء الجولة التالية تلقائيًا بعد اجتياز النقر الإيقاعي"
-  },
-  "Nein": {
-    fr: "Non",
-    es: "No",
-    it: "No",
-    pl: "Nie",
-    uk: "Ні",
-    ur: "نہیں",
-    tr: "Hayır",
-    ar: "لا"
   },
   "Neutrale Grundton-Quinte (ohne Terz) anhören": {
     fr: "Écouter la quinte d’ancrage neutre (sans tierce)",
@@ -3711,26 +3631,6 @@ registerColocatedPhrases({
     ur: "دوبارہ کوشش کریں!",
     tr: "Bir daha!",
     ar: "مرة أخرى!"
-  },
-  "Nur anhören": {
-    fr: "Écoute seule",
-    es: "Solo escuchar",
-    it: "Solo ascolto",
-    pl: "Tylko odsłuch",
-    uk: "Лише слухати",
-    ur: "صرف سنیں",
-    tr: "Sadece dinle",
-    ar: "استماع فقط"
-  },
-  "Nur anhören (ohne Eingabe)": {
-    fr: "Écoute seule (sans saisie)",
-    es: "Solo escuchar (sin respuesta)",
-    it: "Solo ascolto (senza risposta)",
-    pl: "Tylko posłuchaj (bez odpowiedzi)",
-    uk: "Лише прослухати (без введення)",
-    ur: "صرف سنیں (ان پٹ کے بغیر)",
-    tr: "Sadece dinle (giriş olmadan)",
-    ar: "استماع فقط (دون إدخال)"
   },
   "Nur-Hören-Modus läuft (Tippen zum Beenden)": {
     fr: "Mode Écoute seule actif (touchez pour arrêter)",
@@ -3811,16 +3711,6 @@ registerColocatedPhrases({
     ur: "باقی",
     tr: "Açık",
     ar: "مفتوح"
-  },
-  "Original-Noise": {
-    fr: "Bruit brut",
-    es: "Ruido sin filtrar",
-    it: "Rumore originale",
-    pl: "Oryginalny szum",
-    uk: "Оригінальний шум",
-    ur: "اصل نوائز",
-    tr: "Orijinal gürültü",
-    ar: "الضوضاء الأصلية"
   },
   "PERFEKT GETROFFEN!": {
     fr: "PILE DANS LE TEMPS !",
@@ -4182,7 +4072,7 @@ registerColocatedPhrases({
     tr: "Sessizlik!",
     ar: "صمت!"
   },
-  "Stufe nochmal": {
+  "Akkord nochmal": {
     fr: "Rejouer l’accord",
     es: "Repetir el acorde",
     it: "Ripeti grado",
@@ -4312,7 +4202,7 @@ registerColocatedPhrases({
     tr: "Pede dokun veya boşluk tuşuna bas",
     ar: "انقر على اللوحة أو اضغط مفتاح المسافة"
   },
-  "Tippe die Stufe auf der Klaviatur an!": {
+  "Tippe die Tonstufe auf der Klaviatur an!": {
     fr: "Touchez le degré sur le clavier !",
     es: "¡Toca el grado en el teclado!",
     it: "Tocca il grado sulla tastiera!",
@@ -4321,16 +4211,6 @@ registerColocatedPhrases({
     ur: "کی بورڈ پر اسکیل درجہ ٹیپ کریں!",
     tr: "Klavyede dereceye dokun!",
     ar: "انقر على الدرجة في لوحة المفاتيح!"
-  },
-  "Tippe die Stufe für Takt {bar}:": {
-    fr: "Choisissez le degré pour la mesure {bar} :",
-    es: "Elige el grado para el compás {bar}:",
-    it: "Scegli il grado per la battuta {bar}:",
-    pl: "Wybierz funkcję dla taktu {bar}:",
-    uk: "Обери ступінь для такту {bar}:",
-    ur: "بار {bar} کے لیے درجہ منتخب کریں:",
-    tr: "{bar}. ölçü için dereceye dokun:",
-    ar: "انقر على الدرجة للمازورة {bar}:"
   },
   "Tippe die gehörte Stufe auf der Klaviatur:": {
     fr: "Touchez le degré entendu sur le clavier :",
@@ -4521,16 +4401,6 @@ registerColocatedPhrases({
     ur: "لوپ ؟",
     tr: "Sarkaç ?",
     ar: "تأرجح ؟"
-  },
-  "Vergleich (Klick)": {
-    fr: "Comparer (Clic)",
-    es: "Comparar (clic)",
-    it: "Confronto (clic)",
-    pl: "Porównanie (klik)",
-    uk: "Порівняння (клік)",
-    ur: "موازنہ (کلک)",
-    tr: "Karşılaştırma (Tık)",
-    ar: "مقارنة (انقر)"
   },
   "Vergleiche beide Modi über demselben Grundton:": {
     fr: "Comparez les deux modes sur la même fondamentale :",
@@ -4942,17 +4812,7 @@ registerColocatedPhrases({
     tr: "Aşağıdan cevabını seç – ya da bir kez daha dinle.",
     ar: "اختر إجابتك بالأسفل – أو استمع إليها مرة أخرى."
   },
-  "Ziel-EQ (Klick)": {
-    fr: "EQ cible (Clic)",
-    es: "EQ objetivo (clic)",
-    it: "EQ obiettivo (clic)",
-    pl: "Docelowe EQ (klik)",
-    uk: "Цільовий EQ (клік)",
-    ur: "ہدف EQ (کلک)",
-    tr: "Hedef EQ (Tık)",
-    ar: "EQ المستهدف (انقر)"
-  },
-  "Ziel: Takt 2": {
+  "Gesucht: Takt 2": {
     fr: "Cible : Mesure 2",
     es: "Objetivo: compás 2",
     it: "Obiettivo: battuta 2",
@@ -4962,7 +4822,7 @@ registerColocatedPhrases({
     tr: "Hedef: 2. ölçü",
     ar: "الهدف: المازورة 2"
   },
-  "Ziel: Takt 4": {
+  "Gesucht: Takt 4": {
     fr: "Cible : Mesure 4",
     es: "Objetivo: compás 4",
     it: "Obiettivo: battuta 4",
@@ -5032,17 +4892,7 @@ registerColocatedPhrases({
     tr: "Birlikte tını",
     ar: "عزف متزامن"
   },
-  "Zwischen EQ-Boost und neutralem Pink Noise (Bypass) fließend umschalten": {
-    fr: "Basculer en douceur entre le boost EQ et le bruit rose neutre (Bypass)",
-    es: "Alternar suavemente entre el realce de EQ y el ruido rosa neutro (bypass)",
-    it: "Alterna in modo fluido tra boost EQ e rumore rosa neutro (bypass)",
-    pl: "Przełączaj płynnie między podbiciem EQ a neutralnym szumem różowym (Bypass)",
-    uk: "Плавно перемикайся між підсиленням EQ та чистим рожевим шумом (байпас)",
-    ur: "EQ بوسٹ اور غیر جانبدار پنک نوائز (بائی پاس) کے درمیان روانی سے بدلیں",
-    tr: "EQ yükseltme ile nötr pembe gürültü (Bypass) arasında akıcı geçiş yap",
-    ar: "التبديل بسلاسة بين تعزيز EQ والضوضاء الوردية المحايدة (تجاوز)"
-  },
-  "{exact} exakt, {close} knapp • Avg {avg} ms": {
+  "{exact} exakt, {close} knapp • Ø {avg} ms": {
     fr: "{exact} exacts, {close} justes • Moy. {avg} ms",
     es: "{exact} exactos, {close} justos • Media {avg} ms",
     it: "{exact} esatti, {close} vicini • Media {avg} ms",
@@ -5732,16 +5582,6 @@ registerColocatedPhrases({
     tr: "Soldaki notayı seç:",
     ar: "اختر النغمة على اليسار:"
   },
-  "{note}? Nein": {
-    fr: "{note} ? Non",
-    es: "¿{note}? No",
-    it: "{note}? No",
-    pl: "{note}? Nie",
-    uk: "{note}? Ні",
-    ur: "{note}؟ نہیں",
-    tr: "{note}? Hayır",
-    ar: "{note}؟ لا"
-  },
   "Schau genau in den {clef} — oder tippe „Überspringen“.": {
     fr: "Observez bien la {clef} — ou touchez « Passer ».",
     es: "Observa bien la {clef}, o toca «Saltar».",
@@ -6372,16 +6212,6 @@ registerColocatedPhrases({
     tr: "Soldaki akoru seç:",
     ar: "اختر التآلف على اليسار:"
   },
-  "{sym}? Nein": {
-    fr: "{sym} ? Non",
-    es: "¿{sym}? No",
-    it: "{sym}? No",
-    pl: "{sym}? Nie",
-    uk: "{sym}? Ні",
-    ur: "{sym}؟ نہیں",
-    tr: "{sym}? Hayır",
-    ar: "{sym}؟ لا"
-  },
   "Grundton stimmt! Prüfe Vorzeichen, Terz & Zusatztöne genau.": {
     fr: "Bonne fondamentale ! Vérifiez altérations, tierce et extensions.",
     es: "¡Fundamental correcta! Revisa alteraciones, tercera y extensiones.",
@@ -6712,7 +6542,7 @@ registerColocatedPhrases({
     tr: "Kök ses zemininin üzerinde hangi aralık çalıyor?",
     ar: "أي مسافة موسيقية تُعزف فوق خلفية النغمة الأساسية؟"
   },
-  "Nur Hören: Unbearbeitetes Rosa Rauschen – gleich folgt der EQ-Boost…": {
+  "Nur hören: Unbearbeitetes Rosa Rauschen – gleich folgt der EQ-Boost…": {
     fr: "Écoute seule : bruit rose neutre — le boost EQ arrive…",
     es: "Solo escuchar: ruido rosa neutro; llega el realce de EQ…",
     it: "Solo ascolto: rumore rosa neutro — ora arriva il boost EQ…",
@@ -6722,7 +6552,7 @@ registerColocatedPhrases({
     tr: "Sadece dinle: İşlenmemiş pembe gürültü – birazdan EQ yükseltme geliyor…",
     ar: "استماع فقط: ضوضاء وردية غير معالَجة – سيتبعها تعزيز EQ حالًا…"
   },
-  "Nur Hören: EQ-Boost aktiv – welches Band tritt hervor?": {
+  "Nur hören: EQ-Boost aktiv – welches Band tritt hervor?": {
     fr: "Écoute seule : boost EQ actif — quelle bande ressort ?",
     es: "Solo escuchar: realce de EQ activo; ¿qué banda destaca?",
     it: "Solo ascolto: boost EQ attivo — quale banda emerge?",
@@ -8112,16 +7942,6 @@ registerColocatedPhrases({
     tr: "{n} seviye",
     ar: "{n} مستويات"
   },
-  "Dur • Ziel: Takt 4": {
-    fr: "Majeur • Cible : mesure 4",
-    es: "Mayor • Objetivo: compás 4",
-    it: "Maggiore • Obiettivo: battuta 4",
-    pl: "Dur • Cel: takt 4",
-    uk: "Мажор • Ціль: такт 4",
-    ur: "میجر • ہدف: بار 4",
-    tr: "Majör • Hedef: 4. ölçü",
-    ar: "كبير • الهدف: المازورة 4"
-  },
   "Dur • Zufälliger Takt": {
     fr: "Majeur • Mesure aléatoire",
     es: "Mayor • Compás aleatorio",
@@ -8131,16 +7951,6 @@ registerColocatedPhrases({
     ur: "میجر • بے ترتیب بار",
     tr: "Majör • Rastgele ölçü",
     ar: "كبير • مازورة عشوائية"
-  },
-  "Moll • Ziel: Takt 4": {
-    fr: "Mineur • Cible : mesure 4",
-    es: "Menor • Objetivo: compás 4",
-    it: "Minore • Obiettivo: battuta 4",
-    pl: "Moll • Cel: takt 4",
-    uk: "Мінор • Ціль: такт 4",
-    ur: "مائنر • ہدف: بار 4",
-    tr: "Minör • Hedef: 4. ölçü",
-    ar: "صغير • الهدف: المازورة 4"
   },
   "Moll • Zufälliger Takt": {
     fr: "Mineur • Mesure aléatoire",
@@ -8932,16 +8742,6 @@ registerColocatedPhrases({
     tr: "Nasıl çalışır: Frekans ve EQ çalışması",
     ar: "كيف يعمل تمرين: الترددات والمعادل (EQ)"
   },
-  "Vergleiche das neutrale Rauschen (Flat) mit dem EQ-Boost und wähle das angehobene Frequenzband.": {
-    fr: "Comparez le bruit neutre (Flat) au boost EQ et choisissez la bande accentuée.",
-    es: "Compara el ruido neutro (Flat) con el realce EQ y elige la banda realzada.",
-    it: "Confronta il rumore neutro (Flat) con il boost EQ e scegli la banda di frequenza enfatizzata.",
-    pl: "Porównaj neutralny szum (Flat) z podbiciem EQ i wybierz podbite pasmo.",
-    uk: "Порівняй нейтральний шум (Flat) з підсиленням EQ та обери підсилену смугу.",
-    ur: "فلیٹ شور اور EQ بوسٹ کا موازنہ کریں اور بڑھائی گئی فریکوئنسی چنیں۔",
-    tr: "Nötr gürültüyü (Flat) EQ yükseltmeyle karşılaştır ve yükseltilen frekans bandını seç.",
-    ar: "قارن الضوضاء المحايدة (مسطّح) مع تعزيز EQ واختر النطاق الترددي المعزَّز."
-  },
   "Höre die reine Tonhöhe des Sinustons und ordne sie unten der passenden Frequenz zu.": {
     fr: "Écoutez la hauteur pure de la sinusoïde et associez-la à sa fréquence en bas.",
     es: "Escucha la altura pura del tono senoidal y relaciónala con su frecuencia abajo.",
@@ -8951,16 +8751,6 @@ registerColocatedPhrases({
     ur: "خالص سائن ٹون کی پچ سنیں اور نیچے درست فریکوئنسی چنیں۔",
     tr: "Sinüs tonunun saf perdesini dinle ve alttan uygun frekansla eşleştir.",
     ar: "استمع إلى طبقة الموجة الجيبية النقية واربطها بالتردد المناسب بالأسفل."
-  },
-  "Hör zu: Erst neutrales Rauschen (Flat), dann schaltet der EQ-Boost dazu.": {
-    fr: "Écoutez : d’abord le bruit neutre (Flat), puis le boost EQ s’active.",
-    es: "Escucha: primero ruido neutro (Flat), luego se activa el realce EQ.",
-    it: "Ascolta: prima rumore neutro (Flat), poi entra il boost EQ.",
-    pl: "Posłuchaj: najpierw neutralny szum (Flat), potem włącza się podbicie EQ.",
-    uk: "Слухай: спочатку нейтральний шум (Flat), потім вмикається підсилення EQ.",
-    ur: "سنیں: پہلے فلیٹ شور، پھر EQ بوسٹ آن ہوگا۔",
-    tr: "Dinle: Önce nötr gürültü (Flat), sonra EQ yükseltme devreye girer.",
-    ar: "استمع: أولًا ضوضاء محايدة (مسطّح)، ثم يُفعَّل تعزيز EQ."
   },
   "Hör zu: Präge dir die Höhe des Sinustons ein.": {
     fr: "Écoutez : concentrez-vous sur la hauteur exacte du son pur.",
@@ -9573,16 +9363,6 @@ registerColocatedPhrases({
     tr: "Henüz tam değil – başka bir cevap dene veya \"İpucu\"na dokun.",
     ar: "ليس تمامًا بعد – جرّب إجابة أخرى أو انقر على «تلميح»."
   },
-  "Fast!": {
-    fr: "Presque !",
-    es: "¡Casi!",
-    it: "Quasi!",
-    pl: "Blisko!",
-    uk: "Майже!",
-    ur: "تقریباً!",
-    tr: "Neredeyse!",
-    ar: "قريب جدًا!"
-  },
   "AUFLÖSUNG": {
     fr: "SOLUTION",
     es: "SOLUCIÓN",
@@ -9614,14 +9394,6 @@ registerColocatedPhrases({
     fr: "Correct !", es: "¡Correcto!", it: "Giusto!", pl: "Dobrze!",
     uk: "Правильно!", ur: "درست!", tr: "Doğru!", ar: "صحيح!"
   },
-  "Leider falsch: {answer}": {
-    fr: "Pas tout à fait : {answer}", es: "No del todo: {answer}", it: "Non proprio: {answer}", pl: "Niestety źle: {answer}",
-    uk: "На жаль, ні: {answer}", ur: "افسوس، غلط: {answer}", tr: "Maalesef yanlış: {answer}", ar: "للأسف خطأ: {answer}"
-  },
-  "Leider falsch.": {
-    fr: "Pas tout à fait.", es: "No del todo.", it: "Non proprio.", pl: "Niestety źle.",
-    uk: "На жаль, ні.", ur: "افسوس، غلط۔", tr: "Maalesef yanlış.", ar: "للأسف خطأ."
-  }
 });
 
 registerColocatedPhrases({
@@ -10324,16 +10096,6 @@ registerColocatedPhrases({
   "etwas weiter links": {
     fr: "un peu plus à gauche", es: "un poco más a la izquierda", it: "un po’ più a sinistra", pl: "nieco bardziej w lewo",
     uk: "трохи лівіше", ur: "تھوڑا اور بائیں جانب", tr: "biraz daha solda", ar: "إلى اليسار قليلاً"
-  },
-  "Fast! Das Instrument sitzt {hint}.": {
-    fr: "Presque ! L’instrument se trouve {hint}.",
-    es: "¡Casi! El instrumento está {hint}.",
-    it: "Quasi! Lo strumento si trova {hint}.",
-    pl: "Blisko! Instrument znajduje się {hint}.",
-    uk: "Майже! Інструмент звучить {hint}.",
-    ur: "قریب تھے! ساز {hint} ہے۔",
-    tr: "Çok yakın! Enstrüman {hint}.",
-    ar: "قريب! الآلة تقع {hint}."
   },
   "Noch etwas daneben – korrigiere den Regler.": {
     fr: "Encore un peu à côté — ajuste le curseur.", es: "Un poco desviado — ajusta el control.", it: "Ancora leggermente fuori — regola il cursore.", pl: "Nieco obok — skoryguj suwak.",
@@ -13338,10 +13100,6 @@ registerColocatedPhrases({
     fr: "Boost présence (4 kHz)", es: "Realce de presencia (4 kHz)", it: "Boost presenza (4 kHz)", pl: "Podbicie prezencji (4 kHz)",
     uk: "Підсилення присутності (4 кГц)", ur: "پریزینس بوسٹ (4 kHz)", tr: "Parlaklık artışı (4 kHz)", ar: "تعزيز الحضور (4 kHz)"
   },
-  "Neutral (Flat)": {
-    fr: "Neutre (Flat)", es: "Neutro (Flat)", it: "Neutro (Flat)", pl: "Neutralny (Flat)",
-    uk: "Нейтрально (Flat)", ur: "نیوٹرل (Flat)", tr: "Nötr (Flat)", ar: "محايد (Flat)"
-  },
   "Bass · Mitten · Höhen": {
     fr: "Graves · Médiums · Aigus", es: "Graves · Medios · Agudos", it: "Bassi · Medi · Alti", pl: "Bas · Środek · Góra",
     uk: "Бас · Середина · Верхи", ur: "بیس · مڈز · ہائیز", tr: "Bas · Orta · Tiz", ar: "باص · وسط · حاد"
@@ -13842,17 +13600,9 @@ registerColocatedPhrases({
     fr: "La fréquence (en hertz) indique simplement si un son vibre grave ou aigu : petits chiffres = basse profonde, grands chiffres = son fin et brillant.", es: "La frecuencia (en hercios) indica cuán grave o agudo vibra un tono: números bajos = grave profundo, números altos = tono fino y brillante.", it: "La frequenza (in hertz) descrive quanto grave o acuto vibra un suono: numeri bassi = basso profondo, numeri alti = tono brillante e sottile.", pl: "Częstotliwość (w hercach) mówi, jak nisko lub wysoko drga dźwięk: małe liczby = głęboki bas, duże = jasny, wysoki ton.",
     uk: "Частота (у герцах) просто описує, наскільки низько чи високо коливається звук: малі числа = глибокий бас, великі = яскравий високий тон.", ur: "فریکوئنسی (ہرٹز میں) بس یہ بتاتی ہے کہ آواز کتنی گہری یا باریک ہے: کم نمبر = گہرا بیس، زیادہ نمبر = باریک اور روشن آواز۔", tr: "Frekans (Hertz), bir sesin ne kadar pes veya tiz titreştiğini gösterir: düşük sayılar = derin bas, yüksek sayılar = ince ve parlak ses.", ar: "التردد (بالهرتز) يصف ببساطة مدى انخفاض الصوت أو ارتفاعه: الأرقام الصغيرة = باص عميق، والأرقام الكبيرة = صوت حاد وناعم."
   },
-  "Der direkte Wechsel zwischen Neutral (Flat) und EQ macht die Färbung sofort hörbar!": {
-    fr: "Basculer directement entre Neutre (Flat) et EQ rend la coloration immédiatement audible !", es: "¡Alternar directamente entre Neutro (Flat) y EQ hace que el color salte al oído al instante!", it: "Passare subito tra Neutro (Flat) ed EQ rende la colorazione immediatamente udibile!", pl: "Bezpośrednie przełączanie między Neutralnym (Flat) a EQ od razu ujawnia zabarwienie!",
-    uk: "Пряме перемикання між Нейтральним (Flat) і EQ миттєво розкриває забарвлення звуку!", ur: "نیوٹرل (Flat) اور EQ کے درمیان براہِ راست تبدیلی سے رنگت فوراً سنائی دیتی ہے!", tr: "Nötr (Flat) ile EQ arasında doğrudan geçiş yapmak renklenmeyi hemen duyulur kılar!", ar: "التبديل المباشر بين المحايد (Flat) والـ EQ يجعل التلوين الصوتي واضحًا فورًا!"
-  },
   "Verbinde Zahlen mit Klangwörtern: 125 Hz = warmes Brummen, 1 kHz = klarer Piepton, 4 kHz = sehr hell.": {
     fr: "Associe chiffres et sensations : 125 Hz = ronronnement chaud, 1 kHz = bip clair, 4 kHz = très brillant.", es: "Asocia números con sensaciones: 125 Hz = zumbido cálido, 1 kHz = pitido claro, 4 kHz = muy brillante.", it: "Abbina i numeri ai colori sonori: 125 Hz = ronzio caldo, 1 kHz = bip chiaro, 4 kHz = molto brillante.", pl: "Łącz liczby ze skojarzeniami: 125 Hz = ciepłe buczenie, 1 kHz = czysty pisk, 4 kHz = bardzo jasno.",
     uk: "Пов’язуй числа зі словами: 125 Гц = теплий гул, 1 кГц = чіткий сигнал, 4 кГц = дуже дзвінко.", ur: "نمبروں کو آواز کے الفاظ سے جوڑیں: 125 Hz = گرم گونج، 1 kHz = صاف بیپ، 4 kHz = بہت تیز اور روشن۔", tr: "Sayıları ses tanımlarıyla eşleştir: 125 Hz = sıcak uğultu, 1 kHz = net bip sesi, 4 kHz = çok parlak.", ar: "اربط الأرقام بصفات صوتية: 125 Hz = طنين دافئ، 1 kHz = صفير واضح، 4 kHz = ساطع جدًا."
-  },
-  "Flat vs. EQ-Boost hören!": {
-    fr: "Entendre Flat vs boost EQ !", es: "¡Escucha Flat vs. realce de EQ!", it: "Ascolta Flat vs boost EQ!", pl: "Posłuchaj: Flat czy podbicie EQ!",
-    uk: "Почуй: Flat проти підсилення EQ!", ur: "Flat بنام EQ بوسٹ سنیں!", tr: "Flat ile EQ artışını dinle!", ar: "اسمع الفرق بين Flat وتعزيز EQ!"
   },
   "Tief · Mitte · Hoch hören!": {
     fr: "Entendre Grave · Médium · Aigu !", es: "¡Escucha Grave · Medio · Agudo!", it: "Ascolta Basso · Medio · Alto!", pl: "Posłuchaj: Nisko · Środek · Wysoko!",
@@ -13886,10 +13636,6 @@ registerColocatedPhrases({
     fr: "vif, sifflant", es: "nítido, sibilante", it: "nitido, sibilante", pl: "ostry, syczący",
     uk: "різкий, шиплячий", ur: "تیز، سنسناہٹ والا", tr: "keskin, tıslayan", ar: "حاد وناصع"
   },
-  "Neutral (Flat · ohne EQ)": {
-    fr: "Neutre (Flat · sans EQ)", es: "Neutro (Flat · sin EQ)", it: "Neutro (Flat · senza EQ)", pl: "Neutralny (Flat · bez EQ)",
-    uk: "Нейтрально (Flat · без EQ)", ur: "نیوٹرل (Flat · بغیر EQ)", tr: "Nötr (Flat · EQ’suz)", ar: "محايد (Flat · بدون EQ)"
-  },
   "dein Vergleichs-Anker": {
     fr: "ton repère de comparaison", es: "tu referencia de comparación", it: "il tuo riferimento di confronto", pl: "twój punkt odniesienia",
     uk: "твій орієнтир для порівняння", ur: "موازنہ کا حوالہ", tr: "karşılaştırma referansın", ar: "مرجعك للمقارنة"
@@ -13922,10 +13668,6 @@ registerColocatedPhrases({
     fr: "Ton astuce studio", es: "Tu truco de estudio", it: "Il tuo trucco da studio", pl: "Twój trik studyjny",
     uk: "Твій студійний прийом", ur: "اسٹوڈیو کی ترکیب", tr: "Stüdyo ipucun", ar: "حيلتك في الاستوديو"
   },
-  "Immer A/B schalten: Tippe oben auf „Flat“, um kurz mit dem Original-Rauschen zu vergleichen.": {
-    fr: "Fais toujours un A/B : touche « Flat » en haut pour comparer un instant avec le bruit d’origine.", es: "Haz siempre A/B: toca «Flat» arriba para comparar brevemente con el ruido original.", it: "Usa sempre l’A/B: tocca «Flat» in alto per confrontare un attimo col rumore originale.", pl: "Zawsze porównuj A/B: stuknij „Flat” u góry, aby szybko porównać z czystym szumem.",
-    uk: "Завжди роби A/B: натискай «Flat» зверху, щоб коротко порівняти з чистим шумом.", ur: "ہمیشہ A/B موازنہ کریں: اصل شور سے موازنہ کرنے کے لیے اوپر «Flat» دبائیں۔", tr: "Her zaman A/B yap: orijinal gürültüyle kısaca karşılaştırmak için yukarıda \"Flat\"e dokun.", ar: "قارن دائمًا بنظام A/B: انقر على «Flat» بالأعلى للمقارنة السريعة بالضوضاء الأصلية."
-  },
   "Erst grob einordnen: Klingt der Boost dumpf/tief (Bass), nasal (Mitten) oder spitz/zischend (Höhen)?": {
     fr: "Classe d’abord en grand : le boost sonne-t-il sourd/grave (basses), nasal (médiums) ou vif/sifflant (aigus) ?", es: "Clasifica primero a grandes rasgos: ¿suena grave/opaco (graves), nasal (medios) o brillante/sibilante (agudos)?", it: "Inquadra prima in grande: il boost suona scuro/grave (bassi), nasale (medi) o brillante/sibilante (alti)?", pl: "Najpierw określ z grubsza: brzmi ciepło/głucho (bas), nosowo (środek) czy ostro/sycząco (góra)?",
     uk: "Спершу визнач загалом: підсилення звучить глухо/низько (бас), гугняво (середина) чи різко/шипляче (верхи)?", ur: "پہلے موٹا اندازہ لگائیں: کیا بوسٹ گہرا/بھاری (بیس)، ناک جیسا (مڈز) یا تیز/سنسناتا (ہائیز) لگتا ہے؟", tr: "Önce kabaca ayır: artış boğuk/derin (bas), genizsi (orta) mı yoksa keskin/tıslayan (tiz) mı?", ar: "صنّف النطاق أولًا: هل التعزيز دافئ وعميق (باص)، أم أنفي (وسط)، أم حاد ولامع (عالٍ)؟"
@@ -13938,17 +13680,9 @@ registerColocatedPhrases({
     fr: "Chaque octave double le chiffre : 250 → 500 → 1000 → 2000 Hz montent d’octave en octave !", es: "Cada octava duplica el número: ¡250 → 500 → 1000 → 2000 Hz son una octava cada vez!", it: "Ogni ottava raddoppia il numero: 250 → 500 → 1000 → 2000 Hz sono ciascuno un’ottava!", pl: "Oktawa podwaja liczbę: 250 → 500 → 1000 → 2000 Hz to za każdym razem jedna oktawa!",
     uk: "Октава подвоює число: 250 → 500 → 1000 → 2000 Гц — це щоразу рівно октава!", ur: "ہر آکٹیو نمبر کو دگنا کر دیتا ہے: 250 → 500 → 1000 → 2000 Hz ہر قدم ایک آکٹیو ہے!", tr: "Her oktav sayıyı ikiye katlar: 250 → 500 → 1000 → 2000 Hz her adımda bir oktavdır!", ar: "كل أوكتاف يضاعف الرقم: 250 ← 500 ← 1000 ← 2000 Hz تمثّل أوكتافًا في كل خطوة!"
   },
-  "Flat (Neutral) hören": {
-    fr: "Écouter Flat (Neutre)", es: "Escuchar Flat (Neutro)", it: "Ascolta Flat (Neutro)", pl: "Posłuchaj Flat (Neutralny)",
-    uk: "Слухати Flat (Нейтрально)", ur: "Flat (نیوٹرل) سنیں", tr: "Flat (Nötr) dinle", ar: "استمع إلى Flat (محايد)"
-  },
   "1 kHz Anker": {
     fr: "Repère 1 kHz", es: "Referencia 1 kHz", it: "Riferimento 1 kHz", pl: "Wzór 1 kHz",
     uk: "Орієнтир 1 кГц", ur: "1 kHz حوالہ", tr: "1 kHz referansı", ar: "مرجع 1 kHz"
-  },
-  "Hör das Rauschen mit EQ-Boost – vergleiche gern kurz mit „Flat (Neutral)“!": {
-    fr: "Écoute le bruit avec boost EQ – compare aussi un instant avec « Flat (Neutre) » !", es: "Escucha el ruido con realce EQ – ¡compáralo brevemente con «Flat (Neutro)»!", it: "Ascolta il rumore con boost EQ – confrontalo pure un attimo con «Flat (Neutro)»!", pl: "Posłuchaj szumu z podbiciem EQ – porównaj też na chwilę z „Flat (Neutralny)”!",
-    uk: "Послухай шум із підсиленням EQ — порівняй коротко з «Flat (Нейтрально)»!", ur: "EQ بوسٹ کے ساتھ شور سنیں – «Flat (نیوٹرل)» سے بھی مختصر موازنہ کریں!", tr: "EQ artışlı gürültüyü dinle – \"Flat (Nötr)\" ile de kısaca karşılaştır!", ar: "استمع إلى الضوضاء مع تعزيز EQ – وقارنها سريعًا بـ «Flat (محايد)»!"
   },
   "Hör den Sinuston – liegt er tief, in der Mitte oder hoch?": {
     fr: "Écoute la sinusoïde – est-elle grave, médium ou aiguë ?", es: "Escucha el tono sinusoidal: ¿es grave, medio o agudo?", it: "Ascolta l’onda sinusoidale: è bassa, media o alta?", pl: "Posłuchaj tonu sinusoidalnego – jest niski, średni czy wysoki?",
@@ -14158,11 +13892,11 @@ registerColocatedPhrases({
     fr: "2. Tu chantes", es: "2. Cantas tú", it: "2. Canti tu", pl: "2. Ty śpiewasz",
     uk: "2. Співаєш ти", ur: "2. آپ گاتے ہیں", tr: "2. Sıra sende", ar: "2. أنت تغني"
   },
-  "Startton → Zielton drücken": {
+  "Ausgangston → Zielton drücken": {
     fr: "Départ → appuie sur la cible", es: "Inicio → pulsa el objetivo", it: "Partenza → premi la meta", pl: "Start → naciśnij cel",
     uk: "Старт → натисни ціль", ur: "آغاز → ہدف دبائیں", tr: "Başlangıç → hedefe bas", ar: "البداية ← اضغط الهدف"
   },
-  "Abwärts: vom Startton nach links": {
+  "Abwärts: vom Ausgangston nach links": {
     fr: "Descendant : vers la gauche depuis le départ", es: "Descendente: hacia la izquierda desde el inicio", it: "Discendente: a sinistra dalla partenza", pl: "W dół: w lewo od startu",
     uk: "Униз: ліворуч від початкового звуку", ur: "نیچے: آغاز سے بائیں طرف", tr: "İnici: başlangıçtan sola doğru", ar: "هابط: إلى اليسار من نغمة البداية"
   },
@@ -14218,7 +13952,7 @@ registerColocatedPhrases({
     fr: "Écoute l’appel et la réponse !", es: "¡Escucha la llamada y la respuesta!", it: "Ascolta chiamata e risposta!", pl: "Posłuchaj pytania i odpowiedzi!",
     uk: "Послухай виклик і відповідь!", ur: "پکار اور جواب سنیں!", tr: "Soru ve cevabı dinle!", ar: "اسمع النداء والاستجابة!"
   },
-  "Hör erst den Startton von Lauscher und danach, wie dein gesungener Zielton dazu klingt.": {
+  "Hör erst den Ausgangston von Lauscher und danach, wie dein gesungener Zielton dazu klingt.": {
     fr: "Écoute d’abord le signal de Lauscher, puis comment ta note cible sonne par-dessus.", es: "Escucha primero la referencia de Lauscher y luego cómo encaja tu nota objetivo.", it: "Ascolta prima il riferimento di Lauscher e poi come suona la tua nota di arrivo.", pl: "Posłuchaj najpierw sygnału Lauschera, a potem jak brzmi twój szukany dźwięk.",
     uk: "Послухай спершу підказку Lauscher, а потім — як до неї звучить твоя цільова нота.", ur: "پہلے Lauscher کا ابتدائی سُر سنیں اور پھر سنیں کہ آپ کا ہدف سُر اس کے ساتھ کیسا لگتا ہے۔", tr: "Önce Lauscher’ın başlangıç sesini, ardından söyleyeceğin hedef notanın buna nasıl oturduğunu dinle.", ar: "اسمع نغمة البداية أولًا، ثم اسمع كيف تنسجم معها النغمة التي ستغنيها."
   },
@@ -14285,10 +14019,6 @@ registerColocatedPhrases({
   "Ohne Mikro weiter →": {
     fr: "Continuer sans micro →", es: "Seguir sin micro →", it: "Avanti senza microfono →", pl: "Dalej bez mikrofonu →",
     uk: "Далі без мікрофона →", ur: "مائیک کے بغیر آگے →", tr: "Mikrofonsuz devam →", ar: "المتابعة بدون ميكروفون ←"
-  },
-  "Erst den Startton hören": {
-    fr: "Écoute d’abord la note de départ", es: "Escucha primero la nota inicial", it: "Ascolta prima la nota di partenza", pl: "Najpierw posłuchaj dźwięku startowego",
-    uk: "Спершу послухай початковий звук", ur: "پہلے ابتدائی سُر سنیں", tr: "Önce başlangıç sesini dinle", ar: "اسمع نغمة البداية أولًا"
   },
   "Hör dir den Ausgangston an – mit „Zielton vorhören“ kannst du in der Proberunde sogar schon spicken, wie dein Ziel klingt!": {
     fr: "Écoute la note de départ – avec « Écouter la cible », tu peux même jeter une oreille au résultat pendant l’essai !", es: "Escucha la nota inicial: con «Escuchar objetivo» puedes incluso adelantar cómo suena tu meta.", it: "Ascolta la nota iniziale: con «Ascolta obiettivo» puoi anche sbirciare come suona la nota da cantare!", pl: "Posłuchaj dźwięku startowego – przyciskiem „Podsłuchaj cel” możesz w rundzie próbnej nawet podpatrzeć, jak brzmi cel!",
@@ -14374,11 +14104,11 @@ registerColocatedPhrases({
     fr: "Commence sur la fondamentale marquée et joue toutes les notes de la gamme ou du mode demandé en montant.", es: "Empieza en la tónica marcada y toca en orden ascendente todas las notas de la escala o modo pedido.", it: "Parti dalla fondamentale evidenziata e suona in ordine ascendente tutte le note della scala o del modo richiesto.", pl: "Zacznij od zaznaczonej prymy i zagraj po kolei w górę wszystkie dźwięki szukanej gamy lub modusu.",
     uk: "Почни з позначеної тоніки й зіграй по черзі вгору всі ноти шуканої гами чи ладу.", ur: "نشان زدہ بنیادی سُر سے شروع کریں اور مطلوبہ اسکیل یا موڈ کے تمام سُر ترتیب سے اوپر کی طرف بجائیں۔", tr: "İşaretli kök sesten başla ve istenen gam veya modun tüm notalarını sırayla yukarı doğru çal.", ar: "ابدأ من النغمة الأساسية المحددة واعزف جميع نغمات السلم أو المود المطلوب صعودًا بالترتيب."
   },
-  "Oben siehst du den Startton und das gesuchte Intervall. Finde den Zielton abwärts (links vom Startton) und spiele ihn direkt auf den Tasten!": {
+  "Oben siehst du den Ausgangston und das gesuchte Intervall. Finde den Zielton abwärts (links vom Ausgangston) und spiele ihn direkt auf den Tasten!": {
     fr: "En haut, tu vois la note de départ et l’intervalle cherché. Trouve la cible en descendant (à gauche) et joue-la sur les touches !", es: "Arriba ves la nota inicial y el intervalo buscado. Encuentra la meta hacia abajo (a la izquierda) y tócala en las teclas.", it: "In alto vedi la nota di partenza e l’intervallo cercato. Trova la nota scendendo (a sinistra) e suonala sui tasti!", pl: "U góry widzisz dźwięk startowy i szukany interwał. Znajdź cel w dół (na lewo od startu) i zagraj go na klawiszach!",
     uk: "Зверху видно початковий звук і шуканий інтервал. Знайди ціль униз (ліворуч) і зіграй її на клавішах!", ur: "اوپر ابتدائی سُر اور مطلوبہ انٹرول لکھا ہے۔ نیچے کی طرف (بائیں جانب) ہدف سُر تلاش کریں اور کلیدوں پر بجائیں!", tr: "Yukarıda başlangıç sesini ve istenen aralığı görürsün. Hedef sesi aşağıda (solda) bul ve tuşlarda çal!", ar: "ترى بالأعلى نغمة البداية والمسافة المطلوبة. اعثر على الهدف هبوطًا (يسار نغمة البداية) واعزفه على المفاتيح!"
   },
-  "Oben siehst du den Startton und das gesuchte Intervall. Finde den Zielton aufwärts (rechts vom Startton) und spiele ihn direkt auf den Tasten!": {
+  "Oben siehst du den Ausgangston und das gesuchte Intervall. Finde den Zielton aufwärts (rechts vom Ausgangston) und spiele ihn direkt auf den Tasten!": {
     fr: "En haut, tu vois la note de départ et l’intervalle cherché. Trouve la cible en montant (à droite) et joue-la sur les touches !", es: "Arriba ves la nota inicial y el intervalo buscado. Encuentra la meta hacia arriba (a la derecha) y tócala en las teclas.", it: "In alto vedi la nota di partenza e l’intervallo cercato. Trova la nota salendo (a destra) e suonala sui tasti!", pl: "U góry widzisz dźwięk startowy i szukany interwał. Znajdź cel w górę (na prawo od startu) i zagraj go na klawiszach!",
     uk: "Зверху видно початковий звук і шуканий інтервал. Знайди ціль угору (праворуч) і зіграй її на клавішах!", ur: "اوپر ابتدائی سُر اور مطلوبہ انٹرول لکھا ہے۔ اوپر کی طرف (دائیں جانب) ہدف سُر تلاش کریں اور کلیدوں پر بجائیں!", tr: "Yukarıda başlangıç sesini ve istenen aralığı görürsün. Hedef sesi yukarıda (sağda) bul ve tuşlarda çal!", ar: "ترى بالأعلى نغمة البداية والمسافة المطلوبة. اعثر على الهدف صعودًا (يمين نغمة البداية) واعزفه على المفاتيح!"
   },
@@ -14398,7 +14128,7 @@ registerColocatedPhrases({
     fr: "Gamme majeure vs gamme mineure !", es: "¡Escala mayor vs. escala menor!", it: "Scala maggiore vs scala minore!", pl: "Gama durowa vs gama molowa!",
     uk: "Мажорна гама проти мінорної!", ur: "میجر اسکیل بنام مائنر اسکیل!", tr: "Majör gam vs. Minör gam!", ar: "سلم كبير مقابل سلم صغير!"
   },
-  "Startton vs. Ziel-Intervall!": {
+  "Ausgangston vs. Ziel-Intervall!": {
     fr: "Note de départ vs intervalle cible !", es: "¡Nota inicial vs. intervalo objetivo!", it: "Nota di partenza vs intervallo meta!", pl: "Dźwięk startowy vs szukany interwał!",
     uk: "Початковий звук проти цільового інтервалу!", ur: "ابتدائی سُر بنام ہدف انٹرول!", tr: "Başlangıç sesi vs. hedef aralık!", ar: "نغمة البداية مقابل المسافة المستهدفة!"
   },
@@ -14454,7 +14184,7 @@ registerColocatedPhrases({
     fr: "Mineur montant (Do–Ré–Mi♭–Fa–Sol)", es: "Menor ascendente (Do–Re–Mi♭–Fa–Sol)", it: "Minore salendo (Do–Re–Mi♭–Fa–Sol)", pl: "Moll w górę (C–D–Es–F–G)",
     uk: "Мінор угору (До–Ре–Мі♭–Фа–Соль)", ur: "مائنر اوپر (C–D–E♭–F–G)", tr: "Minör yukarı (Do–Re–Mi♭–Fa–Sol)", ar: "صغير صعودًا (C–D–E♭–F–G)"
   },
-  "Startton (Anker)": {
+  "Ausgangston (Anker)": {
     fr: "Note de départ (repère)", es: "Nota inicial (ancla)", it: "Nota iniziale (ancora)", pl: "Dźwięk startowy (kotwica)",
     uk: "Початковий звук (орієнтир)", ur: "ابتدائی سُر (حوالہ)", tr: "Başlangıç sesi (referans)", ar: "نغمة البداية (المرجع)"
   },
@@ -14494,7 +14224,7 @@ registerColocatedPhrases({
     fr: "Retiens les demi-tons : en majeur, les petits pas sont entre les degrés 3–4 et 7–8.", es: "Recuerda los semitonos: en mayor están entre los grados 3–4 y 7–8.", it: "Ricorda i semitoni: nel maggiore i passi piccoli sono tra i gradi 3–4 e 7–8.", pl: "Zapamiętaj półtony: w dur małe kroki leżą między stopniami 3–4 i 7–8.",
     uk: "Запам’ятай півтони: у мажорі малі кроки лежать між ступенями 3–4 та 7–8.", ur: "آدھے قدم یاد رکھیں: میجر اسکیل میں چھوٹے فاصلے درجے 3–4 اور 7–8 کے درمیان ہوتے ہیں۔", tr: "Yarım adımları hatırla: majörde yarım adımlar 3–4 ve 7–8. dereceler arasındadır.", ar: "تذكّر أنصاف الدرجات: في السلم الكبير تقع بين الدرجتين 3–4 و7–8."
   },
-  "Startton als Anker nutzen: Die markierte Taste ist dein Ausgangspunkt – zähle oder höre von dort los.": {
+  "Ausgangston als Anker nutzen: Zähle oder höre von der markierten Taste aus los.": {
     fr: "Utilise la note de départ comme repère : la touche marquée est ton point d’appui.", es: "Usa la nota inicial como ancla: la tecla marcada es tu punto de partida.", it: "Usa la nota iniziale come ancora: il tasto evidenziato è il tuo punto di partenza.", pl: "Traktuj dźwięk startowy jako kotwicę: zaznaczony klawisz to twój punkt wyjścia.",
     uk: "Використовуй початковий звук як орієнтир: позначена клавіша — твоя точка відліку.", ur: "ابتدائی سُر کو حوالہ بنائیں: نشان زدہ کلید آپ کا نقطہ آغاز ہے۔", tr: "Başlangıç sesini referans al: işaretli tuş çıkış noktan.", ar: "استخدم نغمة البداية كمرجع: المفتاح المميز هو نقطة انطلاقك."
   },
@@ -14562,7 +14292,7 @@ registerColocatedPhrases({
     fr: "Pars de la fondamentale et monte pas à pas.", es: "Empieza en la tónica y sube paso a paso.", it: "Parti dalla fondamentale e sali passo dopo passo.", pl: "Zacznij od prymy i idź krok po kroku w górę.",
     uk: "Почни з тоніки й рухайся крок за кроком угору.", ur: "بنیادی سُر سے شروع کریں اور قدم بہ قدم اوپر بجائیں۔", tr: "Kök sesten başla ve adım adım yukarı doğru çal.", ar: "ابدأ من النغمة الأساسية واصعد خطوة بخطوة."
   },
-  "Vom markierten Startton aus in Pfeilrichtung zum Zielton!": {
+  "Vom markierten Ausgangston aus in Pfeilrichtung zum Zielton!": {
     fr: "Depuis la note de départ marquée, va dans le sens de la flèche jusqu’à la cible !", es: "¡Desde la nota inicial marcada, ve en la dirección de la flecha hasta el objetivo!", it: "Dalla nota iniziale evidenziata procedi nella direzione della freccia fino alla meta!", pl: "Od zaznaczonego dźwięku startowego idź zgodnie ze strzałką do dźwięku docelowego!",
     uk: "Від позначеної початкової ноти рухайся за стрілкою до цілі!", ur: "نشان زدہ ابتدائی سُر سے تیر کی سمت میں ہدف تک جائیں!", tr: "İşaretli başlangıç sesinden ok yönünde hedef notaya git!", ar: "انطلق من نغمة البداية المميزة باتجاه السهم نحو الهدف!"
   },
@@ -17090,26 +16820,6 @@ registerColocatedPhrases({
     ur: "درست! انتخاب {letter}۔",
     tr: "Doğru! Seçenek {letter}.",
     ar: "صحيح! الخيار {letter}."
-  },
-  "NOCHMAL HINHÖREN": {
-    fr: "RÉÉCOUTER",
-    es: "ESCUCHA DE NUEVO",
-    it: "RIASCOLTA",
-    pl: "POSŁUCHAJ PONOWNIE",
-    uk: "ПОСЛУХАЙ ЩЕ РАЗ",
-    ur: "دوبارہ سنیں",
-    tr: "TEKRAR DİNLE",
-    ar: "استمع مجدداً"
-  },
-  "Nicht {letter}": {
-    fr: "Pas {letter}",
-    es: "No es {letter}",
-    it: "Non è {letter}",
-    pl: "Nie {letter}",
-    uk: "Не {letter}",
-    ur: "{letter} نہیں",
-    tr: "{letter} değil",
-    ar: "ليس {letter}"
   },
   "Höre den Satz nochmal oder nutze „Hilfe: Stimme“.": {
     fr: "Réécoute le passage ou utilise « Aide : Voix ».",

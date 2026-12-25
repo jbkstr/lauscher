@@ -167,7 +167,7 @@ function showNotationIntervalMistake(ex, selectedKey) {
   } else {
     hint = selectedKey === "TT" ? getNotationIntervalHint() : tr("Die Intervallzahl stimmt. Zähle jetzt die Halbtöne.", "The interval number is right. Now count the semitones.");
   }
-  const main = tf("{sym}? Nein", "{sym}? No", { sym: getNotationIntervalChoice(selectedKey).short });
+  const main = wrongAnswerText(getNotationIntervalChoice(selectedKey).short);
   document.getElementById("stageMainText").textContent = main;
   document.getElementById("stageFunctionText").textContent = hint;
   announceForScreenReader(main + " " + hint);

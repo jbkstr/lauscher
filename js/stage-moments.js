@@ -265,7 +265,7 @@ function skipStageMoment() {
 
 /** Leer, wo der Satz nicht hingehört (Fortschrittshinweise aus, Prüfung …) */
 function getStageComebackText() {
-  return canShowStageMoment() ? tr("Vorhin verwechselt, jetzt erkannt", "Mixed up earlier, recognised now") : "";
+  return canShowStageMoment() ? tr("Vorhin verwechselt, jetzt erkannt", "Mixed up earlier, recognized now") : "";
 }
 
 /** Einmal je Verwechslung, beim ersten Treffer danach (noteSessionReviewAnswer, noteNotationReviewAnswer) */

@@ -239,7 +239,7 @@ registerRenderers("singAndPlay", {
         </div>
         <div class="physics-fact-item">
           <strong>Transpose for Effortless Range</strong>
-          Straining on awkward high vocal notes wrecks hand coordination instantly. Never hesitate to slap on a <strong>capo</strong> or transpose ±2 half steps so your voice carries effortlessly.
+          Straining on awkward high vocal notes wrecks hand coordination instantly. Never hesitate to slap on a <strong>capo</strong> or transpose ±2 semitones so your voice carries effortlessly.
         </div>
         <div class="physics-fact-item">
           <strong>Schedule Your Breaths Like Notes</strong>

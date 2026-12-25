@@ -926,7 +926,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
     }),
     physics: text({
       "de": "Nur einen Halbton unter der Oktave (15:8). Allein gespielt reibt sie stark, aber eingebettet in einen Dur-Dreiklang (Cmaj7) klingt sie wie schwerelose Lounge- oder Filmmusik.",
-      "en": "Only one half step below the octave (15:8). Naked on its own it rubs sharply against the root, yet wrapped in a major triad (Cmaj7) it turns into effortless jazz warmth.",
+      "en": "Only one semitone below the octave (15:8). Naked on its own it rubs sharply against the root, yet wrapped in a major triad (Cmaj7) it turns into effortless jazz warmth.",
       "fr": "À un demi-ton sous l’octave (15:8). Jouée nue contre la basse, elle frotte vivement ; mais enveloppée dans une triade majeure (DoMaj7), elle devient toute douceur jazz.",
       "es": "A un semitono por debajo de la octava (15:8). Tocada desnuda contra el bajo, roza con viveza; pero envuelta en una tríada mayor (DoMaj7) se vuelve pura dulzura jazzística.",
       "it": "Un semitono sotto l’ottava (15:8). Suonata nuda contro il basso, sfrega con vivacità; ma avvolta in una triade maggiore (Cmaj7) diventa pura dolcezza jazzistica.",

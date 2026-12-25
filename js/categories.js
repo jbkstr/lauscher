@@ -462,10 +462,10 @@ function getNodeMasteryProgress(stats) {
   if (days < NODE_MASTERED_MIN_DAYS) frac = Math.min(frac, 0.9);
   const pct = Math.round(Math.max(0.08, Math.min(0.95, frac)) * 100);
   const label = remaining > 0
-    ? tf("Geübt · bis zum Häkchen noch mind. {n}", "Practised · at least {n} more to the checkmark", { n: remaining })
+    ? tf("Geübt · bis zum Häkchen noch mind. {n}", "Practiced · at least {n} more to the checkmark", { n: remaining })
     : (days < NODE_MASTERED_MIN_DAYS
-        ? tr("Geübt · bis zum Häkchen fehlt noch ein weiterer Übungstag", "Practised · one more practice day to the checkmark")
-        : tr("Geübt", "Practised"));
+        ? tr("Geübt · bis zum Häkchen fehlt noch ein weiterer Übungstag", "Practiced · one more practice day to the checkmark")
+        : tr("Geübt", "Practiced"));
   return { pct, remaining, label };
 }
 
@@ -1788,15 +1788,15 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
   const CADENCE_LEVELS = [
     { level: 1, title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("I, IV, V und vi", "I, IV, V & vi") },
     { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle leitereigenen Stufen", "All diatonic scale degrees") },
-    { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit Sekundärdominante & V7", "With secondary dominant & V7") },
-    { level: 4, title: tr("Stufe 4: Jazz & Tritone", "Level 4: Jazz & Tritone"), sub: tr("Inklusive Tritonussubstitution", "Including tritone substitution") }
+    { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit Zwischendominante & V7", "With secondary dominant & V7") },
+    { level: 4, title: tr("Stufe 4: Jazz & Tritonus", "Level 4: Jazz & Tritone"), sub: tr("Inklusive Tritonussubstitution", "Including tritone substitution") }
   ];
 
   const MINOR_CADENCE_LEVELS = [
     { level: 1, title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("i, iv, V und VI", "i, iv, V & VI") },
     { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle leitereigenen Stufen inkl. v und V", "All diatonic degrees incl. v & V") },
     { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit V7, V/V & Neapolitaner", "With V7, V/V & Neapolitan") },
-    { level: 4, title: tr("Stufe 4: Jazz & Tritone", "Level 4: Jazz & Tritone"), sub: tr("Moll-ii–V & Tritonussubstitution", "Minor ii–V & tritone substitution") }
+    { level: 4, title: tr("Stufe 4: Jazz & Tritonus", "Level 4: Jazz & Tritone"), sub: tr("Moll-ii–V & Tritonussubstitution", "Minor ii–V & tritone substitution") }
   ];
 
   // B6: Stufe 5 (Umkehrungen) steht als eigener Abschnitt unter den Stufen 1–4 (eigene „Als Nächstes“-Folge)
@@ -1826,40 +1826,40 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
       id: "major-last",
       posMode: "last",
       tonality: "major",
-      title: tr("Ziel: Takt 4", "Target: Bar 4"),
-      headerTitle: tr("Dur • Ziel: Takt 4", "Major • Target: Bar 4"),
-      sectionTitle: tr("Übungen zu Kadenzen • Ziel: Takt 4", "Cadence Exercises • Target: Bar 4"),
-      desc: tr("Höre drei Takte Kontext und bestimme die gesuchte 4. Stufe", "Listen to three bars of context and identify the missing 4th chord"),
+      title: tr("Letzter Akkord gesucht", "Find the Last Chord"),
+      headerTitle: tr("Dur • Letzter Akkord gesucht", "Major • Find the Last Chord"),
+      sectionTitle: tr("Übungen zu Kadenzen • Letzter Akkord gesucht", "Cadence Exercises • Find the Last Chord"),
+      desc: tr("Höre drei Takte Kontext und bestimme den Akkord in Takt 4", "Listen to three bars of context and identify the chord in bar 4"),
       meta: levelsMeta
     },
     {
       id: "major-random",
       posMode: "random",
       tonality: "major",
-      title: tr("Zufälliger Takt", "Random Measure"),
+      title: tr("Zufälliger Takt", "Random Bar"),
       headerTitle: tr("Dur • Zufälliger Takt", "Major • Random Bar"),
       sectionTitle: tr("Übungen zu Kadenzen • Zufälliger Takt", "Cadence Exercises • Random Bar"),
-      desc: tr("Die fehlende Stufe steht an einer zufälligen Stelle (Takt 1–4)", "The missing chord appears in a random position (Bars 1–4)"),
+      desc: tr("Der fehlende Akkord steht an einer zufälligen Stelle (Takt 1–4)", "The missing chord appears in a random position (Bars 1–4)"),
       meta: levelsMeta
     },
     {
       id: "minor-last",
       posMode: "last",
       tonality: "minor",
-      title: tr("Ziel: Takt 4", "Target: Bar 4"),
-      headerTitle: tr("Moll • Ziel: Takt 4", "Minor • Target: Bar 4"),
-      sectionTitle: tr("Moll-Kadenzen • Ziel: Takt 4", "Minor Cadences • Target: Bar 4"),
-      desc: tr("Dieselben Übungen in Moll-Tonarten: Höre drei Takte Kontext und bestimme die gesuchte 4. Stufe", "The same exercises in minor keys: listen to three bars of context and identify the missing 4th chord"),
+      title: tr("Letzter Akkord gesucht", "Find the Last Chord"),
+      headerTitle: tr("Moll • Letzter Akkord gesucht", "Minor • Find the Last Chord"),
+      sectionTitle: tr("Moll-Kadenzen • Letzter Akkord gesucht", "Minor Cadences • Find the Last Chord"),
+      desc: tr("Dieselben Übungen in Moll-Tonarten: Höre drei Takte Kontext und bestimme den Akkord in Takt 4", "The same exercises in minor keys: listen to three bars of context and identify the chord in bar 4"),
       meta: levelsMeta
     },
     {
       id: "minor-random",
       posMode: "random",
       tonality: "minor",
-      title: tr("Zufälliger Takt", "Random Measure"),
+      title: tr("Zufälliger Takt", "Random Bar"),
       headerTitle: tr("Moll • Zufälliger Takt", "Minor • Random Bar"),
       sectionTitle: tr("Moll-Kadenzen • Zufälliger Takt", "Minor Cadences • Random Bar"),
-      desc: tr("Die fehlende Moll-Stufe steht an einer zufälligen Stelle (Takt 1–4)", "The missing minor-key chord appears in a random position (Bars 1–4)"),
+      desc: tr("Der fehlende Moll-Akkord steht an einer zufälligen Stelle (Takt 1–4)", "The missing minor-key chord appears in a random position (Bars 1–4)"),
       meta: levelsMeta
     },
     {
@@ -1879,7 +1879,7 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
       title: tr("Schlussarten", "Cadence Endings"),
       headerTitle: tr("Moll • Schlussarten", "Minor • Cadence Endings"),
       sectionTitle: tr("Schlussarten in Moll", "Cadence Endings in Minor"),
-      desc: tr("Dieselben Schlussarten in Moll-Tonarten – immer mit Dur-Dominante und Leitton", "The same cadence endings in minor keys – always with a major dominant and leading note"),
+      desc: tr("Dieselben Schlussarten in Moll-Tonarten – immer mit Dur-Dominante und Leitton", "The same cadence endings in minor keys – always with a major dominant and leading tone"),
       meta: endingsMeta
     }
   ];
@@ -2009,7 +2009,7 @@ function buildIntervalCategoryCatalog() {
     {
       mode: "interval-melodic",
       title: tr("Melodische Intervalle (Aufwärts)", "Melodic Intervals (Ascending)"),
-      desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach oben", "Two notes played sequentially upward from the reference pitch"),
+      desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach oben", "Two notes played one after another, upward from the starting note"),
       circle: "circle-peach",
       dir: "up",
       isBeginner: true
@@ -2017,7 +2017,7 @@ function buildIntervalCategoryCatalog() {
     {
       mode: "interval-melodic-down",
       title: tr("Melodische Intervalle (Abwärts)", "Melodic Intervals (Descending)"),
-      desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach unten", "Two notes played sequentially downward from the reference pitch"),
+      desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach unten", "Two notes played one after another, downward from the starting note"),
       circle: "circle-peach",
       dir: "down",
       isBeginner: true
@@ -3664,7 +3664,7 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
       id: "prod-eq-noise",
       title: tr("EQ-Boost im Pink Noise (Fortgeschritten)", "EQ Boost in Pink Noise (Advanced)"),
       plainTitle: tr("EQ-Boost im Pink Noise", "EQ Boost in Pink Noise"),
-      desc: tr("Erst erklingt neutrales Pink Noise („Flat“), dann hebt ein Peaking-EQ genau eine Frequenz gezielt an", "First you hear neutral pink noise (“Flat”), then a peaking EQ boosts one targeted frequency"),
+      desc: tr("Erst erklingt neutrales Rauschen, dann hebt ein Equalizer genau eine Frequenz an", "First you hear neutral noise, then an equalizer boosts exactly one frequency"),
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false,
       cardsHtml: `
@@ -3897,7 +3897,7 @@ function syncWarmupCategoryOptions(container) {
 
 /** Singübungen anderer Kategorien, die sich nach dem Einsingen anbieten */
 const WARMUP_SING_LINKS = Object.freeze([
-  { category: "interval", id: "sing-interval", desc: () => tr("Ausgangston hören, dann das Intervall singen", "Hear the root note, then sing the interval") },
+  { category: "interval", id: "sing-interval", desc: () => tr("Ausgangston hören, dann das Intervall singen", "Hear the starting note, then sing the interval") },
   { category: "solfege", id: "sing-degree", desc: () => tr("Tonart hören, dann die Stufe singen", "Hear the key, then sing the degree") },
   { category: "melody", id: "sing-melody", desc: () => tr("Kurze Melodie hören und nachsingen", "Hear a short melody and sing it back") },
   { category: "melody", id: "sing-voice", desc: () => tr("Eine Stimme aus dem Zusammenklang heraushören und singen", "Pick one voice out of the texture and sing it") },

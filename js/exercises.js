@@ -1586,9 +1586,9 @@ function syncExerciseTransportButtons(ex, flags) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Groove-Puls", "Groove Pulse");
     if (tonicRefBtn) tonicRefBtn.title = tr("1 Takt neutralen 4/4-Puls anhören", "Hear 1 bar of neutral 4/4 pulse");
   } else if (isProdEqNoise) {
-    if (tonicRefLabel) tonicRefLabel.textContent = ex.noiseBypassed ? tr("Flat: AN", "Flat: ON") : tr("Flat-Bypass", "Flat Bypass");
+    if (tonicRefLabel) tonicRefLabel.textContent = ex.noiseBypassed ? tr("Neutral: An", "Neutral: On") : tr("Neutral hören", "Hear Neutral");
     if (tonicRefBtn) {
-      tonicRefBtn.title = tr("Zwischen EQ-Boost und neutralem Pink Noise (Bypass) fließend umschalten", "Switch smoothly between EQ boost and neutral pink noise (bypass)");
+      tonicRefBtn.title = tr("Zwischen angehobenem und neutralem Rauschen umschalten", "Switch between boosted and neutral noise");
       tonicRefBtn.classList.toggle("btn-active", Boolean(ex.noiseBypassed));
     }
   } else if (isProdTone) {
@@ -1604,19 +1604,19 @@ function syncExerciseTransportButtons(ex, flags) {
     if (tonicRefLabel) {
       tonicRefLabel.textContent = ex.type === "sing-degree"
         ? tr("Tonika (Do)", "Tonic (Do)")
-        : (isSingSequenceTask(ex.singTask) ? tr("Startton", "Start Note") : tr("Ausgangston", "Root Note"));
+        : (isSingSequenceTask(ex.singTask) ? tr("Startton", "Starting Note") : tr("Ausgangston", "Starting Note"));
     }
     if (tonicRefBtn) {
       tonicRefBtn.title = isSingSequenceTask(ex.singTask)
         ? tr("Startton der Melodie anspielen", "Play the melody’s starting note")
-        : tr("Tonika / Grundton anspielen", "Play tonic / root note");
+        : (ex.type === "sing-degree" ? tr("Tonika anspielen", "Play the tonic") : tr("Ausgangston anspielen", "Play the starting note"));
     }
   } else if (isMidiPlay) {
     if (tonicRefLabel) tonicRefLabel.textContent = getMidiPlayRefLabel(ex.type);
     if (tonicRefBtn) {
       tonicRefBtn.title = ex.type === "midi-chord"
         ? tr("Basston anspielen", "Play bass note")
-        : tr("Tonika / Grundton anspielen", "Play tonic / root note");
+        : (ex.type === "midi-scale" ? tr("Grundton anspielen", "Play the root note") : tr("Ausgangston anspielen", "Play the starting note"));
     }
   } else if (isModes) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Anker-Quinte", "Anchor Fifth");
@@ -1628,9 +1628,13 @@ function syncExerciseTransportButtons(ex, flags) {
           ? (ex.tonality === "minor" ? tr("Tonika (i)", "Tonic (i)") : tr("Tonika (I)", "Tonic (I)"))
           : (isChordMode(ex.type)
               ? tr("Grundton", "Chord Root")
-              : (ex.type.startsWith("interval") ? tr("Ausgangston", "Root Note") : tr("Tonika (Do)", "Tonic (Do)")));
+              : (ex.type.startsWith("interval") ? tr("Ausgangston", "Starting Note") : tr("Tonika (Do)", "Tonic (Do)")));
     }
-    if (tonicRefBtn) tonicRefBtn.title = tr("Tonika / Grundton anspielen", "Play tonic / root note");
+    if (tonicRefBtn) {
+      tonicRefBtn.title = isChordMode(ex.type)
+        ? tr("Grundton anspielen", "Play the root note")
+        : (ex.type.startsWith("interval") ? tr("Ausgangston anspielen", "Play the starting note") : tr("Tonika anspielen", "Play the tonic"));
+    }
   }
 
   // „🔊 Stufe nochmal“ / „Ton nochmal“ / „Schlag nochmal“ / „Nur anhören“
@@ -1646,13 +1650,13 @@ function syncExerciseTransportButtons(ex, flags) {
       if (repeatSpan) repeatSpan.textContent = tr("Schluss nochmal", "Replay Ending");
       repeatBtn.title = tr("Die letzten beiden Takte nochmal abspielen", "Replay the last two bars");
     } else if (isCadence) {
-      if (repeatSpan) repeatSpan.textContent = tr("Stufe nochmal", "Replay Chord");
-      repeatBtn.title = tr("Abgefragte Stufe nochmal abspielen", "Replay the queried chord degree");
+      if (repeatSpan) repeatSpan.textContent = tr("Akkord nochmal", "Replay Chord");
+      repeatBtn.title = tr("Gesuchten Akkord nochmal abspielen", "Replay the chord in question");
     } else if (isRhythmDict) {
       if (repeatSpan) repeatSpan.textContent = ex.byBar ? tr("Takt nochmal", "Replay bar") : tr("Schlag nochmal", "Replay Beat");
       repeatBtn.title = ex.byBar ? tr("Takt nochmal", "Replay bar") : tr("Aktuellen Schlag (mit Vorpuls) nochmal anhören", "Replay current beat (with lead-in pulse)");
     } else if (isRhythmTap) {
-      if (repeatSpan) repeatSpan.textContent = tr("Nur anhören", "Listen Only");
+      if (repeatSpan) repeatSpan.textContent = tr("Vorspielen", "Play Pattern");
       repeatBtn.title = tr("Muster einmal ohne Eingabefenster anhören", "Listen to the pattern once without tapping");
     } else if (isSingMatch) {
       if (repeatSpan) repeatSpan.textContent = ex.singTask.promptKind === "start-note" ? tr("Melodie anhören", "Hear melody") : tr("Ziel anhören", "Hear Target");
@@ -1754,11 +1758,11 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
     if (targetBadgeEl) {
       targetBadgeEl.textContent = isRandomPos
         ? tf("Zufall • Takt {bar}", "Random • Bar {bar}", { bar: barNum })
-        : tr("Ziel: Takt 4", "Target: Bar 4");
+        : tr("Gesucht: Takt 4", "Target: Bar 4");
     }
     document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
       ? getPlainExercisePromptText(ex)
-      : tf("Tippe die Stufe für Takt {bar}:", "Choose the chord degree for Bar {bar}:", { bar: barNum });
+      : tf("Welcher Akkord steht in Takt {bar}?", "Which chord is in bar {bar}?", { bar: barNum });
   } else if (ex.type === "cadence-ending") {
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Kadenz (Takt 1–4)", "Cadence (Bars 1–4)");
     if (targetBadgeEl) targetBadgeEl.textContent = tr("Gesucht: Schlussart", "Target: Cadence Type");
@@ -1869,7 +1873,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
       document.getElementById("inputPromptText").textContent = tr("Welchen Groove hörst du?", "Which groove do you hear?");
     } else if (ex.grooveKind === "offbeat") {
       if (moduleTitleEl) moduleTitleEl.textContent = tr("2-Takt-Groove", "2-Bar Groove");
-      if (targetBadgeEl) targetBadgeEl.textContent = tr("Ziel: Takt 2", "Target: Bar 2");
+      if (targetBadgeEl) targetBadgeEl.textContent = tr("Gesucht: Takt 2", "Target: Bar 2");
       document.getElementById("inputPromptText").textContent = tr("Wo liegt der Cowbell-Akzent?", "Where is the cowbell accent?", {
         fr: "Où est l’accent de cloche ?",
         es: "¿Dónde cae el acento de cencerro?",
@@ -1939,7 +1943,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
       ? tf("Sing die {n} Töne nach:", "Sing back the {n} notes:", { n: ex.singTask.targetMidis.length })
       : (ex.type === "sing-degree"
           ? tf("Sing {target} in der Tonart:", "Sing {target} in the key:", { target: ex.singTask.taskMain })
-          : tf("Sing {target} vom Ausgangston:", "Sing {target} from the root:", { target: ex.singTask.taskLabel }));
+          : tf("Sing {target} vom Ausgangston:", "Sing {target} from the starting note:", { target: ex.singTask.taskLabel }));
   } else if (isMidiPlay) {
     barsGrid.classList.add(ex.type === "midi-interval" ? "cols-2" : "cols-1");
     if (moduleTitleEl) moduleTitleEl.textContent = getMidiPlayModeTitle(ex.type);
@@ -2133,7 +2137,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
           const hasClose = beatEvents.some(r => r.status === "close");
           if (hasMissed) {
             statusClass = "rhythm-tap-missed";
-            statusLabel = tr("Daneben", "Missed");
+            statusLabel = getRhythmTapMissLabel(diagnoseRhythmTaps(ex.lastEvaluation, beatMs), idx);
           } else if (hasClose) {
             const firstDiff = (beatEvents.find(r => r.status === "close") || beatEvents.find(r => r.diffMs !== null))?.diffMs ?? 0;
             statusClass = "rhythm-tap-close";
@@ -2191,7 +2195,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
         : (isProdTone
             ? tr("Sinuston", "Sine Wave")
             : (isProdEqNoise
-                ? (idx === 0 ? tr("Vergleich (Klick)", "Compare (Click)") : tr("Ziel-EQ (Klick)", "Target EQ (Click)"))
+                ? (idx === 0 ? tr("Neutral (tippen)", "Neutral (tap)") : tr("Angehoben (tippen)", "Boosted (tap)"))
                 : (isModes
                     ? (idx === 0 ? tr("Ausgangs-Quinte", "Anchor Fifth") : tr("Gesuchter Modus", "Target Mode"))
                     : (isDroneCard
@@ -2207,10 +2211,10 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
         mainText.textContent = ex.isSolved ? bar.symbol : "♪";
       } else {
         mainText.textContent = isTarget ? (isSingMatch ? ex.singTask.taskMain : (isMidiPlay ? bar.symbol : "?")) : bar.symbol;
-        if (isSingMatch && !isTarget) tag.textContent = ex.type === "sing-degree" ? tr("Tonart", "Key") : tr("Ausgangston", "Root Note");
+        if (isSingMatch && !isTarget) tag.textContent = ex.type === "sing-degree" ? tr("Tonart", "Key") : tr("Ausgangston", "Starting Note");
         if (isSingMatch && isTarget) tag.textContent = tr("Dein Ton", "Your Note");
       }
-      if (isMidiPlay && !isTarget) tag.textContent = tr("Ausgangston", "Root Note");
+      if (isMidiPlay && !isTarget) tag.textContent = tr("Ausgangston", "Starting Note");
       if (isMidiPlay && isTarget) tag.textContent = tr("Spiele auf dem Keyboard", "Play on your keyboard");
       if (isIntonation) tag.textContent = idx === 0 ? getIntonationRefTag(ex) : tr("Zielton", "Target Tone");
 
@@ -3075,7 +3079,7 @@ async function handleMelodyRhythmClick(rhythmKey, btn, options = {}) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOTENWERT NOCH NICHT", "NOTE {n} OF {tot} • WRONG VALUE", { n: currentSlotIdx + 1, tot });
-    document.getElementById("stageMainText").textContent = `${rDef.short} (${rDef.label})? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(rDef.short);
     document.getElementById("stageFunctionText").textContent = tr("Hör mit dem Puls genau hin oder probiere „Ton nochmal“!", "Listen closely with the pulse or tap “Replay Tone”!");
     announceStageFeedback();
     return;
@@ -3149,7 +3153,7 @@ async function handleMelodyKeyClick(clickedKeyDef, keyBtn, options = {}) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOCH NICHT", "NOTE {n} OF {tot} • NOT QUITE", { n: currentSlotIdx + 1, tot });
-    document.getElementById("stageMainText").textContent = `${getSolfegeDisplayLabel(clickedKeyDef.syllable)}? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(getSolfegeDisplayLabel(clickedKeyDef.syllable));
     document.getElementById("stageFunctionText").textContent = tr("Tippe weiter oder nutze „Ton nochmal“!", "Keep trying or tap “Replay Tone”!");
     announceStageFeedback();
     return;
@@ -3221,13 +3225,15 @@ function getDiagBassButtonLabel(ex) {
   if (typeof registeredRefLabel === "function") return registeredRefLabel(ex);
   if (typeof registeredRefLabel === "string") return registeredRefLabel;
   if (type.startsWith("rhythm-")) return tr("Puls / Eins hören", "Hear Pulse / One");
-  if (type === "prod-eq-noise") return tr("Flat → Ziel-EQ", "Flat → Target EQ");
+  if (type === "prod-eq-noise") return tr("Neutral → angehoben", "Neutral → Boosted");
   if (type === "prod-tone") return tr("Ref: 1 kHz", "Ref: 1 kHz");
   if (type === "cadence-ending") return tr("Schluss-Bass hören", "Hear Ending Bass");
   if (type.startsWith("modes-")) return tr("Anker-Quinte", "Anchor Fifth");
   if (type === "chord-inversions" || type === "chord-type-inversion") return tr("Basston hören", "Hear Bass Note");
   if (type === "interval-drone") return tr("Fläche hören", "Hear Root Pad");
-  return tr("Bass / Grundton", "Bass / Root");
+  if (type.startsWith("interval") && type !== "interval-chords") return tr("Ausgangston", "Starting Note");
+  if (type === "cadence") return tr("Basston hören", "Hear Bass Note");
+  return tr("Grundton", "Chord Root");
 }
 
 /**

@@ -285,11 +285,11 @@ registerArticle({
       sonata: "A sonata can have several movements. Sonata form describes the shape of a single movement. Listen for the key in which a familiar theme returns.",
       stages: [
         ["Exposition", "The primary theme might begin in C major. A transition leads to the secondary theme, here in G major."],
-        ["Development", "A short motif travels through different keys. You might recognise it by its rhythm alone."],
+        ["Development", "A short motif travels through different keys. You might recognize it by its rhythm alone."],
         ["Recapitulation", "The primary theme returns. Now the secondary theme is in the home key of C major too. A coda may round off the movement."]
       ],
       tipTitle: "Map a piece by ear",
-      tip: "Write a row of letters for a favourite song. On the first listen, mark boundaries at pauses or strong cadences. Listen again to check whether each boundary brings new music. If the words change but the tune stays the same in the next verse, keep the same letter.",
+      tip: "Write a row of letters for a favorite song. On the first listen, mark boundaries at pauses or strong cadences. Listen again to check whether each boundary brings new music. If the words change but the tune stays the same in the next verse, keep the same letter.",
       more: "Melody & Song Form"
     }),
     fr: () => renderMusicalFormArticle({

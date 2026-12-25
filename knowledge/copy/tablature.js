@@ -647,7 +647,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
   }),
   sec5Tag: text({
     "de": "5. Spielzeichen",
-    "en": "5. Playing Signs",
+    "en": "5. Playing Symbols",
     "fr": "5. Signes de jeu",
     "es": "5. Signos de ejecución",
     "it": "5. Segni di esecuzione",
@@ -683,7 +683,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
   }),
   sec5Lead: text({
     "de": "Zeichen an den Zahlen verraten die Spieltechnik. Oben siehst du jeweils das gedruckte Zeichen, neben dem Namen die Schreibweise in Internet-Tabs.",
-    "en": "Signs at the numbers tell you the technique. The picture shows the printed sign, and next to the name you see how internet tabs write it.",
+    "en": "Symbols at the numbers tell you the technique. The picture shows the printed sign, and next to the name you see how internet tabs write it.",
     "fr": "Les signes près des chiffres révèlent la technique. L’image montre le signe imprimé ; à côté du nom, tu vois l’écriture des tablatures sur Internet.",
     "es": "Los signos junto a los números indican la técnica. En la imagen ves el signo impreso y, junto al nombre, cómo se escribe en las tablaturas de internet.",
     "it": "I segni accanto ai numeri indicano la tecnica. Nell’immagine vedi il segno stampato, accanto al nome la scrittura usata nelle tablature in internet.",
@@ -791,7 +791,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
   }),
   sec5Note: text({
     "de": "Internet-Tabs sind nicht einheitlich. Oft steht am Anfang oder Ende eine Zeichenerklärung.",
-    "en": "Internet tabs are not consistent. There is often a key to the signs at the beginning or end.",
+    "en": "Internet tabs are not consistent. There is often a key to the symbols at the beginning or end.",
     "fr": "Les tablatures sur Internet ne sont pas uniformes. On trouve souvent une légende au début ou à la fin.",
     "es": "Las tablaturas de internet no son uniformes. A menudo hay una leyenda al principio o al final.",
     "it": "Le tablature in internet non sono uniformi. Spesso all’inizio o alla fine c’è una legenda.",

@@ -256,7 +256,7 @@ function getCadenceEndingWhyText(endingKey) {
   switch (endingKey) {
     case "authentic":
       return tr("Die Dominante (V, oft mit Septime) löst sich in die Tonika auf: Der Leitton steigt zum Grundton, der Bass fällt eine Quinte. Die Phrase ist angekommen – wie ein Punkt am Satzende.",
-        "The dominant (V, often with a seventh) resolves to the tonic: the leading note rises to the root and the bass falls a fifth. The phrase has arrived – like a full stop.");
+        "The dominant (V, often with a seventh) resolves to the tonic: the leading tone rises to the root and the bass falls a fifth. The phrase has arrived – like a full stop.");
     case "half":
       return tr("Die Phrase bleibt auf der Dominante (V) stehen. Das klingt offen und fragend – wie ein Komma oder Doppelpunkt: Da kommt noch etwas.",
         "The phrase stops on the dominant (V). It sounds open and questioning – like a comma or colon: more is coming.");
@@ -265,7 +265,7 @@ function getCadenceEndingWhyText(endingKey) {
         "The dominant sets up the tonic but swerves to the relative chord (vi in major, VI in minor). The bass only rises a step – the music surprisingly carries on.");
     case "plagal":
       return tr("Die Subdominante (IV bzw. iv) geht direkt zur Tonika – ohne Leitton. Das klingt weich und ruhig, wie das „Amen“ am Ende eines Chorals.",
-        "The subdominant (IV or iv) moves straight to the tonic – without a leading note. It sounds soft and calm, like the “Amen” at the end of a hymn.");
+        "The subdominant (IV or iv) moves straight to the tonic – without a leading tone. It sounds soft and calm, like the “Amen” at the end of a hymn.");
     default:
       return "";
   }

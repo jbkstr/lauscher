@@ -632,7 +632,7 @@ module.exports = (t) => {
     assert.strictEqual(prompt.getAttribute("aria-labelledby"), "examCounterPill inputPromptText", "Name mit Zähler");
     const wrongKey = ex.choices.map(c => c.key || c).find(key => key !== ex.targetItem.key);
     sb.handleExamChoiceAnswer(ex, wrongKey, createStubElement());
-    assert.match(last(), /^Knapp daneben\. Gewählt: .+, Lösung: .+\.$/);
+    assert.match(last(), /^Noch nicht ganz\. Gewählt: .+, Lösung: .+\.$/);
 
     // Fokus auf einem sichtbaren Element der Übung (z. B. „Abspielen“) bleibt dort, die Frage wird angesagt
     const control = Object.assign(createStubElement(), { closest: (sel) => (sel.includes("#viewExercise") ? createStubElement() : null), getClientRects: () => [{}] });
@@ -794,5 +794,12 @@ module.exports = (t) => {
 
     const blind = play("blind");
     assert.deepStrictEqual([...blind.marked("key-correct"), ...blind.marked("key-wrong")], [], "Blind-Modus verrät nichts");
+  });
+
+  t.test("Rückschau: Rhythmen stehen als Notenbild mit gesprochenem Namen da, ältere Einträge bleiben Text", { tier: "fast" }, () => {
+    const html = sb.buildExamRhythmReviewHTML(["quarter", "rest"]);
+    assert.equal((html.match(/<svg/g) || []).length, 2);
+    assert.match(html, /role="img" aria-label="[^"]+; [^"]+"/);
+    for (const keys of [undefined, [], ["quarter", "unbekannt"]]) assert.equal(sb.buildExamRhythmReviewHTML(keys), "");
   });
 };

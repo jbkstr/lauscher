@@ -473,7 +473,7 @@ registerColocatedStatic({
     ar: "لا داعي لتجربة كل شيء دفعة واحدة. هذه الخطوات الثلاث الهادئة مثالية للبداية:"
   },
   "welcome.begTip1Title": {
-    de: "1. Intervalle (Stufe 1) & „Nur Hören“",
+    de: "1. Intervalle (Stufe 1) & „Nur hören“",
     en: "1. Intervals (Level 1) & ‘Listen Only’",
     fr: "1. Intervalles (Niveau 1) & « Écoute seule »",
     es: "1. Intervalos (nivel 1) y «Solo escuchar»",
@@ -485,7 +485,7 @@ registerColocatedStatic({
     ar: "1. المسافات (المستوى 1) و«استماع فقط»"
   },
   "welcome.begTip1Desc": {
-    de: "Starte mit „Intervalle • Stufe 1 (Einsteiger)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte ruhig zuerst „Nur Hören“ über den Antworten ein, um den Klängen ohne Abfrage-Druck zu lauschen.",
+    de: "Starte mit „Intervalle • Stufe 1 (Einsteiger)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte ruhig zuerst „Nur hören“ über den Antworten ein, um den Klängen ohne Abfrage-Druck zu lauschen.",
     en: "Start with ‘Intervals • Level 1 (Beginner)’, which uses only a few distinct note distances. Tip: Turn on ‘Listen Only’ above the answers first so you can simply absorb the sounds without quiz pressure.",
     fr: "Commencez par « Intervalles • Niveau 1 (Débutant) », avec seulement quelques écarts bien distincts. Astuce : activez d’abord « Écoute seule » au-dessus des réponses pour vous imprégner des sons sans la pression des questions.",
     es: "Empieza con «Intervalos • Nivel 1 (Principiante)», con muy pocas distancias bien diferenciadas. Consejo: activa primero «Solo escuchar» encima de las respuestas para familiarizarte con los sonidos sin la presión de las preguntas.",
@@ -641,7 +641,7 @@ registerColocatedStatic({
     ar: "السرّ هو الاستمرار بهدوء وفق وتيرتك الخاصة"
   },
   "welcome.begEncourage2Desc": {
-    de: "Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Schon 5 ruhige Minuten alle paar Tage reichen aus. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Hör-Vergleich für dein Ohr.",
+    de: "Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Schon 5 ruhige Minuten alle paar Tage reichen aus. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Vergleich für dein Ohr.",
     en: "Your musical ear grows just like learning a language — through small, steady habits. Even 5 calm minutes every few days is enough. There is zero score pressure in Lauscher: every wrong guess is simply a free listening comparison for your ear.",
     fr: "L’oreille musicale se développe comme une langue, par petites touches régulières. 5 minutes calmes tous les quelques jours suffisent. Dans Lauscher, il n’y a aucune pression de score : chaque erreur est une comparaison audio gratuite pour votre oreille.",
     es: "El oído musical se desarrolla como un idioma, con pequeños pasos regulares. Bastan 5 minutos tranquilos cada pocos días. En Lauscher no hay presión de puntuación: cada error es una comparación sonora gratuita para tu oído.",
@@ -666,7 +666,7 @@ registerColocatedStatic({
   },
   "welcome.begEncourage3Desc": {
     de: "Hör dir den „Ausgangston“ jederzeit noch einmal an und vergleiche nach einem falschen Tipp deine Wahl mit der Lösung. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!",
-    en: "Replay the ‘Root Note’ whenever you like, and after a wrong guess compare your pick with the solution. Take a break whenever your head feels full, and just keep going with curiosity — before long, you’ll be amazed by what your ear suddenly recognizes naturally!",
+    en: "Replay the ‘Starting Note’ whenever you like, and after a wrong guess compare your pick with the solution. Take a break whenever your head feels full, and just keep going with curiosity — before long, you’ll be amazed by what your ear suddenly recognizes naturally!",
     fr: "Réécoutez la « Note de départ » quand vous voulez et, après une erreur, comparez votre choix avec la solution. Faites une pause dès que votre tête est pleine et gardez votre curiosité — vous vous étonnerez bientôt de tout ce que votre oreille reconnaît d’elle-même !",
     es: "Vuelve a escuchar la «Nota inicial» cuando quieras y, tras un fallo, compara tu elección con la solución. Haz una pausa cuando tengas la cabeza llena y mantén la curiosidad: ¡pronto te sorprenderá todo lo que tu oído reconoce por sí solo!",
     it: "Riascolta la «Nota iniziale» quando vuoi e, dopo un errore, confronta la tua scelta con la soluzione. Fai una pausa appena la testa è piena e continua con curiosità: in poco tempo ti stupirai di ciò che il tuo orecchio riconosce da solo!",
@@ -737,7 +737,7 @@ registerColocatedStatic({
     ar: "هيا نبدأ ←"
   },
   "welcome.redirectHint": {
-    de: "Du wirst gleich zum Homescreen weitergeleitet …",
+    de: "Du wirst gleich zur Startseite weitergeleitet …",
     en: "Taking you to the home screen…",
     fr: "Redirection vers l’accueil…",
     es: "Volviendo al inicio…",
@@ -1350,7 +1350,7 @@ registerColocatedStatic({
   },
   "home.catModesDesc": {
     de: "Kirchentonarten & Charaktertöne",
-    en: "Church modes & colour notes",
+    en: "Church modes & color notes",
     fr: "Modes & notes caractéristiques",
     es: "Modos y notas características",
     it: "Modi e note caratteristiche",
@@ -4121,8 +4121,8 @@ registerColocatedStatic({
     ar: "مثلًا: روتين المساء"
   },
   "space.mixModuleLabel": {
-    de: "Übungsmodul",
-    en: "Exercise module",
+    de: "Übung",
+    en: "Exercise",
     fr: "Module d’exercice",
     es: "Módulo de ejercicio",
     it: "Modulo di esercizio",
@@ -4458,7 +4458,7 @@ registerColocatedStatic({
   },
   "space.privacyInfoLocalBody": {
     de: "Kein Konto, kein eigener Server, kein Tracking – Lauscher speichert Profil, Übungsstand und Einstellungen lokal auf deinem Gerät (Geräte-Backups oder eigene Sicherungen ausgenommen). Mikrofon-Eingaben werden nur live ausgewertet und nicht als Ton gespeichert.",
-    en: "No account, no own server, no tracking — Lauscher stores your profile, practice progress and settings locally on your device (excluding device backups or backups you share). Microphone input is only analysed live and never saved as audio.",
+    en: "No account, no own server, no tracking — Lauscher stores your profile, practice progress and settings locally on your device (excluding device backups or backups you share). Microphone input is only analyzed live and never saved as audio.",
     fr: "Aucun compte, aucun serveur propre, aucun pistage : Lauscher enregistre ton profil, ta progression et tes réglages localement sur ton appareil (hors sauvegardes de l’appareil ou fichiers que tu partages). Le micro est analysé en direct et n’est jamais enregistré en audio.",
     es: "Sin cuenta, sin servidor propio y sin rastreo: Lauscher guarda tu perfil, tu progreso y tus ajustes localmente en tu dispositivo (salvo copias del dispositivo o copias que compartas). El micrófono se analiza en directo y nunca se guarda como audio.",
     it: "Nessun account, nessun server proprio, nessun tracciamento: Lauscher salva profilo, progressi e impostazioni localmente sul tuo dispositivo (esclusi eventuali backup del dispositivo o copie condivise). Il microfono viene analizzato solo dal vivo e mai salvato come audio.",
@@ -5153,8 +5153,8 @@ registerColocatedStatic({
     ar: "المطلوب"
   },
   "ex.diagBass": {
-    de: "Bass / Grundton",
-    en: "Bass / Root",
+    de: "Grundton",
+    en: "Chord Root",
     fr: "Basse / Fondamentale",
     es: "Bajo / fundamental",
     it: "Basso / Fondamentale",
@@ -5177,8 +5177,8 @@ registerColocatedStatic({
     ar: "المقام الحالي (اضغط لسماع تآلف القرار)"
   },
   "ex.tonicBtnTitle": {
-    de: "Tonika / Grundton anspielen",
-    en: "Play tonic / root",
+    de: "Tonika anspielen",
+    en: "Play the tonic",
     fr: "Jouer la tonique / fondamentale",
     es: "Tocar la tónica / fundamental",
     it: "Suona la tonica / fondamentale",
@@ -5297,7 +5297,7 @@ registerColocatedStatic({
     ar: "تبديل تشغيل صوت النغمة الصحيحة (إيقاف = الانتقال بصمت للنغمة التالية)"
   },
   "ex.listenOnly": {
-    de: "Nur Hören",
+    de: "Nur hören",
     en: "Listen Only",
     fr: "Écoute seule",
     es: "Solo escuchar",
@@ -8333,7 +8333,7 @@ registerColocatedStatic({
     ar: "تحكّم بالصوت من الأسفل: «تشغيل» يعيد السؤال، ورمز التكرار يعزفه باستمرار، والسهم ينتقل إلى السؤال التالي."
   },
   "about.helpExPills": {
-    de: "Über die kleinen Pillen oben passt du Tempo, Instrument, Lernhilfen oder den Modus „Nur Hören“ an.",
+    de: "Über die kleinen Pillen oben passt du Tempo, Instrument, Lernhilfen oder den Modus „Nur hören“ an.",
     en: "Use the small pills at the top to adjust tempo, instrument, learning aids, or “Listen Only” mode.",
     fr: "Les petites pilules en haut règlent le tempo, l’instrument, les aides ou le mode « Écoute seule ».",
     es: "Con las pequeñas píldoras de arriba ajustas el tempo, el instrumento, las ayudas o el modo «Solo escuchar».",
@@ -8358,7 +8358,7 @@ registerColocatedStatic({
   },
   "about.helpLearnTitle": {
     de: "Ohne Punktedruck üben",
-    en: "Practise without score pressure",
+    en: "Practice without score pressure",
     fr: "S’entraîner sans pression de points",
     es: "Practicar sin presión de puntos",
     it: "Esercitarsi senza pressione di punteggio",
@@ -8970,7 +8970,7 @@ registerColocatedStatic({
   },
   "settings.exerciseHintsShortSub": {
     de: "Klangfarben, Wegweiser & Takt-Punkte",
-    en: "Tone colours, signposts & beat dots",
+    en: "Tone colors, signposts & beat dots",
     fr: "Couleurs, repères et points de mesure",
     es: "Colores, guías y puntos de compás",
     it: "Colori, guide e punti di battuta",
@@ -9102,7 +9102,7 @@ registerColocatedStatic({
   },
   "category.progressResetSelectAria": {
     de: "Geübte Stufe auswählen",
-    en: "Choose practised level",
+    en: "Choose practiced level",
     fr: "Choisir un niveau pratiqué",
     es: "Elegir un nivel practicado",
     it: "Scegli un livello esercitato",
@@ -9246,7 +9246,7 @@ registerColocatedStatic({
   },
   "settings.themeShort": {
     de: "Farbschema",
-    en: "Colour theme",
+    en: "Color theme",
     fr: "Thème de couleurs",
     es: "Tema de color",
     it: "Tema colori",
@@ -9510,7 +9510,7 @@ registerColocatedStatic({
   },
   "settings.manageMixesShortSub": {
     de: "Schnellstart-Favoriten im Konto",
-    en: "Quick-start favourites in Account",
+    en: "Quick-start favorites in Account",
     fr: "Favoris rapides dans Compte",
     es: "Favoritos rápidos en Cuenta",
     it: "Preferiti rapidi in Account",
@@ -9569,16 +9569,8 @@ registerColocatedStatic({
     ar: "لماذا يبدو الصوت هكذا؟"
   },
   "whySound.btn": {
-    de: "Warum?",
-    en: "Why?",
-    fr: "Pourquoi ?",
-    es: "¿Por qué?",
-    it: "Perché?",
-    pl: "Dlaczego?",
-    uk: "Чому?",
-    ur: "کیوں؟",
-    tr: "Neden?",
-    ar: "لماذا؟"
+    de: "Warum? (mit Lösung)",
+    en: "Why? (shows answer)"
   },
   "whySound.intro": {
     de: "Gesucht und gewählt im direkten Vergleich. Hör dir beide in Ruhe an:",
@@ -10495,7 +10487,7 @@ registerColocatedStatic({
   },
   "space.weeklyGoalSub": {
     de: "Optional: Wie oft möchtest du pro Woche üben? Pausentage sind ausdrücklich okay.",
-    en: "Optional: how many days per week do you want to practise? Rest days are always fine.",
+    en: "Optional: how many days per week do you want to practice? Rest days are always fine.",
     fr: "Facultatif : combien de jours par semaine souhaitez-vous pratiquer ? Les jours de pause sont bienvenus.",
     es: "Opcional: ¿cuántos días por semana quieres practicar? Los días de descanso siempre están bien.",
     it: "Facoltativo: quanti giorni a settimana vuoi esercitarti? I giorni di pausa vanno benissimo.",
@@ -10591,7 +10583,7 @@ registerColocatedStatic({
   },
   "settings.localReminderRhythmHint": {
     de: "Hast du an dem Tag schon geübt, kommt keine Erinnerung. Öffnest du Lauscher länger nicht, werden sie seltener und hören nach sechs Wochen auf.",
-    en: "If you've already practised that day, there's no reminder. If you don't open Lauscher for a while, they become less frequent and stop after six weeks.",
+    en: "If you've already practiced that day, there's no reminder. If you don't open Lauscher for a while, they become less frequent and stop after six weeks.",
     fr: "Si tu as déjà pratiqué ce jour-là, aucun rappel n’arrive. Si tu n’ouvres pas Lauscher pendant un moment, ils s’espacent, puis s’arrêtent au bout de six semaines.",
     es: "Si ese día ya has practicado, no llega ningún recordatorio. Si pasas un tiempo sin abrir Lauscher, se espacian y cesan a las seis semanas.",
     it: "Se quel giorno hai già fatto pratica, non arriva alcun promemoria. Se non apri Lauscher per un po’, si diradano e dopo sei settimane si fermano.",
@@ -10711,7 +10703,7 @@ registerColocatedStatic({
   },
   "welcome.statsSub": {
     de: "Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.",
-    en: "Would you like to see on which days and for how long you practised? Lauscher can save your practice statistics on this device for that.",
+    en: "Would you like to see on which days and for how long you practiced? Lauscher can save your practice statistics on this device for that.",
     fr: "Souhaitez-vous voir quels jours et combien de temps vous avez pratiqué ? Pour cela, Lauscher peut enregistrer vos statistiques de pratique sur cet appareil.",
     es: "¿Quieres ver qué días y cuánto tiempo has practicado? Para ello, Lauscher puede guardar tus estadísticas de práctica en este dispositivo.",
     it: "Vuoi vedere in quali giorni e per quanto tempo hai fatto pratica? Per questo Lauscher può salvare le tue statistiche di pratica su questo dispositivo.",

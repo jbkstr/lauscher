@@ -494,7 +494,7 @@ function getDailyRoundRefreshText(block) {
   const stats = getPracticeNodeStats(block.nodeKey);
   const ago = stats ? getDailyRoundToday() - stats.lastDay : 0;
   return ago >= 7
-    ? tf("Zuletzt geübt vor {n} Tagen · kurzer Check", "Last practised {n} days ago · quick check", { n: ago })
+    ? tf("Zuletzt geübt vor {n} Tagen · kurzer Check", "Last practiced {n} days ago · quick check", { n: ago })
     : tr("Kurzer Auffrisch-Check", "Quick refresher check");
 }
 
@@ -835,7 +835,7 @@ function buildDailyRoundSummary(r, { completed }) {
     const cfg = typeof getFocusScopeConfig === "function" ? getFocusScopeConfig(scope) : null;
     let label = "";
     try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
-    if (label) notes.push(tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label }));
+    if (label) notes.push(tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognized {item} on the first try both times after a mix-up.", { item: label }));
   });
   // 3. Ein Teil ganz ohne Fehlversuch. Der Ausklang ist leicht gewählt, dafür gibt es kein Lob
   r.blockStats.forEach((bs, idx) => {
@@ -851,7 +851,7 @@ function buildDailyRoundSummary(r, { completed }) {
       .filter((_, idx) => (r.blockStats[idx]?.done || 0) > 0)
       .map(block => describeDailyRoundTarget(block).title)
       .filter(Boolean))];
-    if (titles.length) notes.push(tf("Heute hast du {list} geübt.", "Today you practised {list}.", { list: titles.join(", ") }));
+    if (titles.length) notes.push(tf("Heute hast du {list} geübt.", "Today you practiced {list}.", { list: titles.join(", ") }));
   }
   const encoreTopic = r.hasEncore ? "majorMinor" : (r.hasThirdEncore ? "minorMajorThird" : null);
   return { completed, done: r.done, firstTry: r.firstTry, notes: [...new Set(notes)],
@@ -994,7 +994,7 @@ function renderDailyRoundWeekStrip() {
     host.innerHTML = week.days.map(item => {
       const narrow = formatPracticeCalendarDate(item.date, { weekday: "narrow" });
       const long = formatPracticeCalendarDate(item.date, { weekday: "long" });
-      const detail = item.isFuture ? "" : `: ${item.practiced ? tr("Geübt", "Practised") : tr("Kein Eintrag", "No entry")}`;
+      const detail = item.isFuture ? "" : `: ${item.practiced ? tr("Geübt", "Practiced") : tr("Kein Eintrag", "No entry")}`;
       const cls = ["daily-round-week-dot", item.practiced ? "is-practiced" : "", item.isToday ? "is-today" : "", item.isFuture ? "is-future" : ""]
         .filter(Boolean).join(" ");
       return `<li class="daily-round-week-day" aria-label="${escapeHtml(long + detail)}"><span class="daily-round-week-name" aria-hidden="true">${escapeHtml(narrow)}</span><span class="${cls}" aria-hidden="true"></span></li>`;

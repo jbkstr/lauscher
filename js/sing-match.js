@@ -728,7 +728,7 @@ function playSingMatchPrompt(ex, token) {
     tr("HÖR ZU", "LISTEN"),
     isSeq
       ? (ex.keyName || ex.singTask.taskMain)
-      : (ex.singTask.kind === "degree" ? (ex.keyName || "") : tr("Ausgangston", "Root Note")),
+      : (ex.singTask.kind === "degree" ? (ex.keyName || "") : tr("Ausgangston", "Starting Note")),
     ex.singTask.ensemble ? singVoiceHint() : ex.singTask.promptKind === "start-note" ? singSightHint() : isSeq
       ? tf("Hör dir die {n} Töne an – danach singst du sie nach.", "Listen to the {n} notes — then sing them back.", { n: ex.singTask.targetMidis.length })
       : (ex.singTask.kind === "degree"
@@ -812,7 +812,7 @@ function beginSingMatchListen(token) {
       ? tf("Sing alle {n} Töne der Reihe nach nach.", "Sing all {n} notes back in order.", { n: ex.singTask.targetMidis.length })
       : (ex?.singTask?.kind === "degree"
           ? tf("Sing {target} – auf der Silbe oder auf „la“.", "Sing {target} — on the syllable or on “la”.", { target: ex.singTask.taskMain })
-          : tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the root note.", { target: ex?.singTask?.taskLabel || "" }))
+          : tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the starting note.", { target: ex?.singTask?.taskLabel || "" }))
   );
   renderSingMatchPad();
 }
@@ -1081,13 +1081,13 @@ function applySingMatchResult(ex, res) {
     : tr("Das Ziel liegt tiefer.", "The target is lower.");
   if (res.nearMiss) {
     setSingMatchStageText(
-      tr("FAST!", "ALMOST!"),
+      tr("NOCH NICHT GANZ", "NOT QUITE"),
       res.deviation < 0 ? tr("Etwas zu tief", "A bit too low") : tr("Etwas zu hoch", "A bit too high"),
       tr("Das Zielband hilft dir beim nächsten Versuch.", "The target band will guide your next try.")
     );
   } else {
     setSingMatchStageText(
-      tr("KNAPP DANEBEN", "NOT QUITE"),
+      tr("NOCH NICHT GANZ", "NOT QUITE"),
       tf("Gesungen: {sung}", "You sang: {sung}", { sung: sungLabel }),
       `${tf("Gesucht: {target}.", "Target: {target}.", { target: ex.singTask.taskLabel })} ${dirText}`
     );
@@ -1885,7 +1885,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
       ideaSvg: (ex) => buildTutorialSingSvg("overview", getSingDemoVariant(ex)),
       contrastTitle: () => tr("So klingt Ruf & Antwort!", "Hear Call & Response!"),
       contrastHint: () => tr(
-        "Hör erst den Startton von Lauscher und danach, wie dein gesungener Zielton dazu klingt.",
+        "Hör erst den Ausgangston von Lauscher und danach, wie dein gesungener Zielton dazu klingt.",
         "First hear Lauscher’s prompt, then hear how your sung target pitch fits on top."
       ),
       contrastDoneHint: () => tr(
@@ -1937,7 +1937,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
           {
             id: "prompt",
             tone: "lilac",
-            title: tr("1. Lauscher: Ausgangston", "1. Lauscher: Root note"),
+            title: tr("1. Lauscher: Ausgangston", "1. Lauscher: Starting note"),
             sub: tr("kurz anhören & merken", "listen & lock it in"),
             play: () => {
               if (audioEngine?.isInitialized) audioEngine.playStep([refN], 0.95, null, "interval");
@@ -1947,7 +1947,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
             id: "answer",
             tone: "sage",
             title: isDown ? tr("2. Ziel: Quinte abwärts ↘", "2. Target: 5th down ↘") : tr("2. Ziel: Quinte aufwärts ↗", "2. Target: 5th up ↗"),
-            sub: tr("Ausgangston → dein Zielton", "root note → your target"),
+            sub: tr("Ausgangston → dein Zielton", "starting note → your target"),
             play: () => {
               if (!audioEngine?.isInitialized) return;
               audioEngine.playStep([refN], 0.52, null, "interval");
@@ -1988,7 +1988,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
       actSkipAction: {
         label: () => tr("Ohne Mikro weiter →", "Continue without mic →")
       },
-      listenTitle: () => tr("Erst den Startton hören", "Hear the starting note first"),
+      listenTitle: () => tr("Erst den Ausgangston hören", "Hear the starting note first"),
       listenText: () => tr(
         "Hör dir den Ausgangston an – mit „Zielton vorhören“ kannst du in der Proberunde sogar schon spicken, wie dein Ziel klingt!",
         "Listen to the starting note — tap “Preview target” during the practice run to peek at your target pitch!"
@@ -2007,7 +2007,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
     scaffold: {
       anchorText: () => tr("Kurz zuhören, dann den Ton ~1 Sekunde ruhig halten (Oktave egal).", "Listen first, then hold your note steadily for ~1 second (any octave)."),
       compareAction: {
-        label: () => tr("Startton", "Start note"),
+        label: () => tr("Ausgangston", "Starting Note"),
         onClick: (ex) => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
           if (Number.isFinite(ex?.singTask?.refMidi) && audioEngine?.isInitialized) {

@@ -318,6 +318,27 @@ function getNotationLedgerDescription(staffStep) {
   return tf("{n}. Hilfslinie oben", "{n} ledger line(s) above", { n });
 }
 
+/**
+ * Nächste Linie, von der aus man eine Note abzählen kann: die Schlüssellinie oder eine der beiden Außenlinien.
+ * steps zählt Linien und Zwischenräume (negativ = nach unten), 0 heißt: Die Note liegt auf der Schlüssellinie.
+ */
+function getNotationAnchorLine({ clefId, staffStep, keySignatureId }) {
+  const clefStep = (NOTATION_CLEFS[clefId] || NOTATION_CLEFS.treble).anchorStep;
+  const step = staffStep === clefStep ? clefStep
+    : [clefStep, 0, 8].filter(s => s !== staffStep).sort((a, b) => Math.abs(staffStep - a) - Math.abs(staffStep - b))[0];
+  const { letter } = getNotationNoteFromStaffStep(clefId, step);
+  const note = getNotationNoteFromStaffStep(clefId, step, getKeySignatureAccidentalForLetter(keySignatureId || "none", letter), keySignatureId || "none");
+  return { step, line: step / 2 + 1, name: note.shortName, steps: staffStep - step };
+}
+
+function getNotationAnchorText({ line, name, steps }) {
+  if (!steps) return tr("Genau diese Linie zeigt dir der Schlüssel an.", "This is the very line the clef marks.");
+  const count = Math.abs(steps) === 1 ? tr("1 Schritt", "1 step") : tf("{n} Schritte", "{n} steps", { n: Math.abs(steps) });
+  return steps > 0
+    ? tf("Auf der {line}. Linie liegt {name}. Gehe von dort {count} nach oben.", "Line {line} is {name}. Go up {count} from there.", { line, name, count })
+    : tf("Auf der {line}. Linie liegt {name}. Gehe von dort {count} nach unten.", "Line {line} is {name}. Go down {count} from there.", { line, name, count });
+}
+
 function getNotationNoteFromStaffStep(clefId = "treble", staffStep = 4, accidental = 0, keySignatureId = "none", shownAccidental = undefined) {
   const clef = NOTATION_CLEFS[clefId] || NOTATION_CLEFS.treble;
   const clampedStep = Math.max(-7, Math.min(15, Math.round(staffStep)));
@@ -751,8 +772,9 @@ function buildNotationStaffSVG(notes, options = {}) {
 
   // Optionale Anker-Linien-Betonung (z. B. für Erklärgrafiken im Wissensmodul)
   const anchorStep = (NOTATION_CLEFS[firstClef] || NOTATION_CLEFS.treble).anchorStep;
-  const anchorHighlightHtml = options.highlightAnchorLine
-    ? `<line x1="${startX}" y1="${notationStepToY(anchorStep)}" x2="${endX}" y2="${notationStepToY(anchorStep)}" stroke="var(--peach-strong)" stroke-width="2.1" opacity="0.68"/>`
+  const markedStep = Number.isFinite(options.markedLineStep) ? options.markedLineStep : options.highlightAnchorLine ? anchorStep : null;
+  const anchorHighlightHtml = markedStep !== null
+    ? `<line class="notation-marked-line" x1="${startX}" y1="${notationStepToY(markedStep)}" x2="${endX}" y2="${notationStepToY(markedStep)}" stroke="var(--peach-strong)" stroke-width="2.1" opacity="0.68"/>`
     : "";
 
   const clefMarkup = getNotationClefGlyphSVG(firstClef, startX + (isExerciseStaff ? 8 : 10), 1, 1);
@@ -2064,8 +2086,8 @@ const RHYTHM_DICTATION_CELLS = {
   rest:             { key: "rest",             symbol: "Pause", short: "Pause",         label: "Viertelpause (Stille)",             offsets: [] },
   offbeat:          { key: "offbeat",          symbol: "und",   short: "Offbeat",       label: "Achtelpause + Achtel („und“)",      offsets: [0.5] },
   triplet:          { key: "triplet",          symbol: "3×♪",   short: "Triole",        label: "Achteltriole (3 gleichmäßige)",     offsets: [0, 1 / 3, 2 / 3] },
-  eighths16:        { key: "eighths16",        symbol: "♪♬",   short: "Lang-k-k",      label: "Achtel + zwei Sechzehntel",         offsets: [0, 0.5, 0.75] },
-  sixteenths8:      { key: "sixteenths8",      symbol: "♬♪",   short: "K-k-lang",      label: "Zwei Sechzehntel + Achtel",         offsets: [0, 0.25, 0.5] },
+  eighths16:        { key: "eighths16",        symbol: "♪♬",   short: "Lang–kurz–kurz", label: "Achtel + zwei Sechzehntel",         offsets: [0, 0.5, 0.75] },
+  sixteenths8:      { key: "sixteenths8",      symbol: "♬♪",   short: "Kurz–kurz–lang", label: "Zwei Sechzehntel + Achtel",         offsets: [0, 0.25, 0.5] },
   sixteenth4:       { key: "sixteenth4",       symbol: "♬",     short: "4×16tel",       label: "Vier Sechzehntel",                  offsets: [0, 0.25, 0.5, 0.75] },
   dotEighth16:      { key: "dotEighth16",      symbol: "♩.♬",  short: "Lang–kurz",     label: "Punktierte Achtel + Sechzehntel",   offsets: [0, 0.75] },
   sixteenDotEighth: { key: "sixteenDotEighth", symbol: "♬♩.",  short: "Kurz–lang",     label: "Sechzehntel + punktierte Achtel",   offsets: [0, 0.25] },
@@ -2462,6 +2484,46 @@ function evaluateRhythmTaps(expectedEvents, actualTapsMs, toleranceMs, { barMs =
     avgDiffMs,
     passed: missedCount === 0 && extraCount === 0
   };
+}
+
+/**
+ * Was bei einer Klopfrunde nicht stimmte: "empty", "early", "late", "missing", "extra", "mixed" oder null.
+ * Ein Schlag neben dem Zeitfenster gehört zum nächsten verfehlten Ziel, solange er höchstens einen halben Schlag entfernt ist.
+ * offBeats nennt dazu die betroffenen Zählzeiten mit Abstand in ms (negativ = zu früh).
+ */
+function diagnoseRhythmTaps(res, beatMs) {
+  if (res.passed) return { kind: null, offBeats: [] };
+  if (!res.extraCount && !res.exactCount && !res.closeCount) return { kind: "empty", offBeats: [] };
+  const missed = res.expResults.filter(r => r.status === "missed");
+  const offBeats = matchRhythmTaps(missed.map(r => r.relMs), res.extraTapsMs, beatMs / 2)
+    .flatMap((match, i) => match ? [{ beatIdx: missed[i].beatIdx, diffMs: Math.round(match.diff) }] : []);
+  if (offBeats.length) {
+    const early = offBeats.filter(o => o.diffMs < 0).length;
+    return { kind: early === offBeats.length ? "early" : early ? "mixed" : "late", offBeats };
+  }
+  return { kind: res.missedCount ? "missing" : "extra", offBeats };
+}
+
+/** Beschriftung einer Zählzeit, auf der ein Schlag fehlt */
+function getRhythmTapMissLabel({ offBeats }, beatIdx) {
+  const off = offBeats.find(o => o.beatIdx === beatIdx);
+  return !off ? tr("Verpasst", "Missed") : off.diffMs < 0 ? tr("Zu früh", "Early") : tr("Zu spät", "Late");
+}
+
+function getRhythmTapHint({ kind, offBeats }) {
+  const beat = offBeats[0]?.beatIdx + 1;
+  switch (kind) {
+    case "empty": return tr("Kein Schlag angekommen. Klopfe nach dem Vorzähler mit.", "No taps received. Join in after the count-in.");
+    case "early": return offBeats.length > 1
+      ? tr("Du klopfst zu früh. Warte den Schlag ab.", "You’re tapping too early. Wait for the beat.")
+      : tf("Zu früh bei Schlag {n}. Warte ihn ab.", "Too early on beat {n}. Wait for it.", { n: beat });
+    case "late": return offBeats.length > 1
+      ? tr("Du klopfst zu spät. Zähle innerlich mit.", "You’re tapping too late. Count along in your head.")
+      : tf("Zu spät bei Schlag {n}. Zähle innerlich mit.", "Too late on beat {n}. Count along in your head.", { n: beat });
+    case "mixed": return tr("Mal zu früh, mal zu spät. Zähle gleichmäßig mit.", "Sometimes early, sometimes late. Keep a steady count.");
+    case "missing": return tr("Es fehlen Schläge.", "Some taps are missing.");
+    default: return tr("Du hast zu oft getippt.", "You tapped too many times.");
+  }
 }
 
 const PROD_FREQUENCIES = {
