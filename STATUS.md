@@ -18,7 +18,13 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+**Release `0.63.0-beta` (Build 82)**, Account 1, Zweig `claude/project-thread-0mok4s`
+
+- Fertig: Changelog für Nutzer gekürzt und sortiert, Version hochgezählt, tiefer Projekt-Check, Audio-Prüfung.
+- Wartet auf: Glas-Stil für Umschalter, Auswahlmenüs, Kopfzeile und Suchfelder. Danach `main` hereinholen, deren Einträge aus „Unreleased“ in den Abschnitt `0.63.0-beta` verschieben (Version nicht noch einmal hochzählen) und alle Prüfungen samt Layout-Smoke in zehn Sprachen wiederholen.
+- Fehlt: Freigabe durch den Nutzer, Abgleich am Mac, signierte APK, Merge, Tag und GitHub-Release (Teil B und C in [RELEASING.md](RELEASING.md)).
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
