@@ -447,12 +447,12 @@ module.exports = (t) => {
         setModeLevel(state, mode, level);
         sb.generateExercise();
         const before = stage();
-        // „STATUS / Bereit“ ist der gemeinsame Ruhetext, der Name wechselt sich dort ab
-        if (before[0] === "STATUS") continue;
-        checked.add(mode);
         // Das Schließen der Einführung und die Taste „Stopp“ rufen beide stopPlayback() auf
         sb.stopPlayback();
         const after = stage();
+        // „STATUS / Bereit“ ist der gemeinsame Ruhetext, der Name wechselt sich dort ab. Der Hinweis darunter bleibt
+        if (before[0] === "STATUS") before[1] = after[1];
+        else checked.add(mode);
         if (JSON.stringify(after) !== JSON.stringify(before)) problems.push(`${mode} Stufe ${level}: „${before.join(" | ")}“ wird zu „${after.join(" | ")}“`);
       }
     }
@@ -612,6 +612,43 @@ module.exports = (t) => {
       off();
       assert.strictEqual(canApply(), true, `${name}: danach wieder erlaubt`);
     }
+  });
+
+  t.test("Einführungen: Nach dem Beispiel gilt es als gehört und „Weiter“ wird zum Hauptknopf, nach einem Stopp nicht", async (ctx) => {
+    const { state, timers } = setup(ctx);
+    const tutorial = getLex("_exTutorial");
+    const problems = [];
+    const groups = new Set();
+    const heardWithin = async (sec) => {
+      for (let i = 0; i < sec * 4 && !tutorial.guidedHeard; i++) {
+        timers.advance(250);
+        await Promise.resolve();
+      }
+      return tutorial.guidedHeard;
+    };
+    try {
+      for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) for (const level of sb.getExerciseModeSpec(mode).levels || [1]) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const group = sb.getTutorialGroupId(state.currentExercise);
+        const recipe = sb.getTutorialRecipe(group);
+        // Ohne eigenes Beispiel zum Anhören (Notenlesen, Klopfen, Singen) gibt es hier nichts zu melden
+        if (!recipe || groups.has(group) || recipe.guided.mode === "rhythm-lupe" || recipe.guided.skipListenAudio || recipe.guided.playPrompt) continue;
+        groups.add(group);
+        sb.startGuidedTutorialStep(group, state.currentExercise);
+        timers.advance(600);
+        await Promise.resolve();
+        sb.stopPlayback({ preserveStage: true });
+        if (await heardWithin(30)) problems.push(`${group}: gilt nach einem Stopp als gehört`);
+        sb.playGuidedDemoAudio(state.currentExercise, recipe);
+        if (!await heardWithin(60)) problems.push(`${group}: „Weiter“ bleibt nach dem Anhören Nebenknopf`);
+        sb.stopExerciseTutorial();
+      }
+    } finally {
+      sb.stopExerciseTutorial();
+    }
+    assert.ok(groups.size > 25 && groups.has("notation-two-voice") && groups.has("tab-chords"), [...groups].join(", "));
+    assert.deepEqual(problems, []);
   });
 
   t.test("Tutorial-Vorspiel: jede Mechanik spielt hörbar und verstummt beim Hintergrund-Stopp sofort", { tier: "standard" }, async (ctx) => {

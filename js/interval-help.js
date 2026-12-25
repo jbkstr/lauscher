@@ -286,11 +286,6 @@ function syncIntervalHelpChipUI(ex) {
 
 // ---------- MINI-KLAVIATUR & MINI-GRIFFBRETT (SVG) ----------
 
-function getIntervalShortNoteName(midi, preferFlat = false) {
-  if (!Number.isFinite(midi)) return "";
-  return midiToGermanNote(midi, preferFlat).replace(/-?\d+$/, "");
-}
-
 function isBlackMidiPitch(midi) {
   return INTERVAL_HELP_BLACK_PCS.has(((midi % 12) + 12) % 12);
 }
@@ -1087,14 +1082,14 @@ function getSolfegeWrongDirectionHint(clickedMidi, targetMidi, ex = null) {
 
 function buildChordMiniKeyboardSVG(params) {
   const rootMidi = params.rootMidi;
-  const offsets = Array.isArray(params.offsets) && params.offsets.length > 0 ? params.offsets : [0];
-  const preferFlat = Boolean(params.preferFlat);
+  const { offsets, noteNames } = params;
   const variant = params.variant || "reveal";
   const badgeText = params.badgeText || "";
   const isCompareMystery = Boolean(params.isCompareMystery);
 
   const chordMidis = isCompareMystery ? [rootMidi] : offsets.map(off => rootMidi + off);
   const chordSet = new Set(chordMidis);
+  const nameByMidi = new Map(chordMidis.map((m, i) => [m, noteNames[i]]));
   const minMidi = Math.min(...chordMidis);
   const maxMidi = Math.max(...chordMidis);
 
@@ -1147,7 +1142,7 @@ function buildChordMiniKeyboardSVG(params) {
     );
 
     if (isRoot || isChordTone) {
-      const lbl = getIntervalShortNoteName(m, preferFlat);
+      const lbl = nameByMidi.get(m);
       whiteDecor.push(
         `<text class="ikb-key-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + whiteH - 6}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif">${escapeHtml(lbl)}</text>`
       );
@@ -1171,7 +1166,7 @@ function buildChordMiniKeyboardSVG(params) {
     );
 
     if (isRoot || isChordTone) {
-      const lbl = getIntervalShortNoteName(m, preferFlat);
+      const lbl = nameByMidi.get(m);
       blackDecor.push(
         `<text class="ikb-key-lbl is-black-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + blackH - 5}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif">${escapeHtml(lbl)}</text>`
       );
@@ -1216,9 +1211,15 @@ function renderStageChordVisual(ex, options = {}) {
   if (!Number.isFinite(rootMidi)) return false;
 
   const visualMode = options.mode || "reveal";
-  const preferFlat = typeof FLAT_KEYS !== "undefined" && FLAT_KEYS.has(ex.rootKey || state?.currentKey);
+  // Tonnamen wie auf der Karte: Jeder Akkordton steht auf dem Stammton seiner Stufe (C°7 = C · Es · Ges · Heses)
+  const rootKey = ex.rootKey || state.currentKey;
+  const spellTones = (chordKey, tones) => {
+    const degrees = getChordToneDegrees(chordKey);
+    return tones.map((o, i) => spellChordToneName(rootMidi + o, rootMidi, rootKey, degrees?.[i], false));
+  };
 
   let offsets = Array.isArray(ex.targetItem?.offsets) ? ex.targetItem.offsets : (ex.offsets || [0, 4, 7]);
+  let noteNames = spellTones(ex.targetItem.key, offsets);
   let variant = "reveal";
   let badgeText = "";
   let isCompareMystery = false;
@@ -1227,29 +1228,21 @@ function renderStageChordVisual(ex, options = {}) {
     const chosen = options.chosenDef;
     if (!chosen || !Array.isArray(chosen.offsets)) return false;
     offsets = chosen.offsets;
+    noteNames = spellTones(chosen.key, offsets);
     variant = "wrong";
-    const noteNames = offsets.map(o => getIntervalShortNoteName(rootMidi + o, preferFlat || (chosen.key === "min" || chosen.key === "dim" || chosen.key === "m7" || chosen.key === "m7b5" || chosen.key === "dim7" || chosen.key === "m6"))).join(" · ");
-    badgeText = tf("Dein Tipp: {dist}", "Your pick: {dist}", { dist: `${chosen.short || chosen.symbol} (${noteNames})` });
+    badgeText = tf("Dein Tipp: {dist}", "Your pick: {dist}", { dist: `${chosen.short || chosen.symbol} (${noteNames.join(" · ")})` });
   } else if (visualMode === "compare-b") {
     isCompareMystery = true;
     variant = "mystery";
     badgeText = tr("Gesucht (?)", "Target (?)");
   } else {
-    const targetKey = ex.targetItem?.key || "";
-    const minorish = targetKey === "min" || targetKey === "dim" || targetKey === "m7" || targetKey === "m7b5" || targetKey === "dim7" || targetKey === "7" || targetKey === "7b9" || targetKey === "m6";
-    const noteNames = offsets.map(o => getIntervalShortNoteName(rootMidi + o, preferFlat || minorish)).join(" · ");
-    badgeText = `${ex.targetItem?.short || ex.targetItem?.symbol || ""} • ${noteNames}`;
-    variant = "reveal";
+    badgeText = `${ex.targetItem?.short || ex.targetItem?.symbol || ""} • ${noteNames.join(" · ")}`;
   }
-
-  const useFlatForKeys = preferFlat || (variant === "reveal"
-    ? ["min", "dim", "m7", "m7b5", "dim7", "7", "7b9", "m6"].includes(ex.targetItem?.key)
-    : ["min", "dim", "m7", "m7b5", "dim7", "7", "7b9", "m6"].includes(options.chosenDef?.key));
 
   wrap.innerHTML = buildChordMiniKeyboardSVG({
     rootMidi,
     offsets,
-    preferFlat: useFlatForKeys,
+    noteNames,
     variant,
     badgeText,
     isCompareMystery

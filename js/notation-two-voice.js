@@ -1444,7 +1444,9 @@ function playTwoVoicePassage(ex = state.currentExercise, { mode = "full", barInd
       if (state.currentExercise !== ex) return;
       ex.playingBar = null;
       renderTwoVoiceDictationView({ ex });
-      if (!ex.isTutorialDemo && ["correct", "redundant"].includes(ex.entryResult)) {
+      if (ex.isTutorialDemo) {
+        onExerciseTutorialPlaybackEnded(ex);
+      } else if (["correct", "redundant"].includes(ex.entryResult)) {
         scheduleTwoVoiceAdvance(ex, true);
       }
     }

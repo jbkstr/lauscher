@@ -180,6 +180,72 @@ module.exports = (t) => {
     }
   });
 
+  t.test("Übungshilfe Akkorde: Die kleine Klaviatur nennt dieselben Töne wie die Karte, auch beim eigenen Tipp", (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    state.profile.exerciseHints = true;
+    const chords = getLex("HARMONIC_DATA").chords;
+    const visual = (ex, options) => {
+      assert.equal(sb.renderStageChordVisual(ex, options), true);
+      const html = sb.document.getElementById("stageIntervalVisual").innerHTML;
+      const texts = cls => [...html.matchAll(new RegExp(`<text class="${cls}[^>]*>([^<]*)<`, "g"))].map(m => m[1]);
+      return { pill: texts("ivis-pill-text")[0], keys: texts("ikb-key-lbl") };
+    };
+    for (const notation of NOTATIONS) {
+      state.profile.notation = notation;
+      for (const level of [1, 2, 3, 4, 5]) for (let root = 0; root < 12; root++) {
+        Object.assign(state.settings, { mode: "interval-chords", chordDifficulty: level, chordRoot: String(root) });
+        const seen = new Set();
+        for (let i = 0; i < 40; i++) {
+          sb.generateExercise();
+          const ex = state.currentExercise;
+          const { key, rootMidi, displayMain } = ex.targetItem;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const card = displayMain.replace(/-?\d+/g, "").split(" · ");
+          const tones = card.slice(0, chords[key].offsets.length); // Stufe 5 verdoppelt den Grundton
+          const solved = visual(ex, { mode: "reveal" });
+          assert.ok(solved.pill.endsWith(`• ${tones.join(" · ")}`), `${displayMain}: ${solved.pill}`);
+          assert.deepEqual([...solved.keys].sort(), [...tones].sort(), displayMain);
+
+          for (const other of ex.choices.filter(c => c !== key)) {
+            const { pill, keys } = visual(ex, { mode: "wrong", chosenDef: { ...sb.getLocalizedChordDef(other), key: other } });
+            const names = pill.slice(pill.lastIndexOf("(") + 1, -1).split(" · ");
+            const letter = parseName(card[0], notation).letter;
+            const degrees = sb.getChordToneDegrees(other);
+            names.forEach((name, k) => checkName(name, rootMidi + chords[other].offsets[k], letter + degrees[k] - 1, notation, `${displayMain}, Tipp ${other}`));
+            assert.deepEqual([...keys].sort(), [...names].sort(), pill);
+          }
+          // Solange die Lösung verdeckt ist, steht nur der Grundton auf der Klaviatur
+          assert.deepEqual(visual(ex, { mode: "compare-b" }).keys, [card[0]]);
+        }
+      }
+    }
+  });
+
+  t.test("Bordun: Jeder Zielton steht auf dem Stammton seiner Stufe, der Grundton heißt wie auf seinem Knopf", (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const targets = getLex("DRONE_TARGETS");
+    const names = {};
+    for (const notation of NOTATIONS) {
+      state.profile.notation = notation;
+      for (let pc = 0; pc < 12; pc++) {
+        sb.getDroneState().pc = pc;
+        sb.renderDroneTargetGrid();
+        const html = sb.document.getElementById("droneTargetGrid").innerHTML;
+        const notes = [...html.matchAll(/drone-target-note">([^<]*)</g)].map(m => m[1]);
+        const root = parseName(sb.formatDronePitchClass(pc), notation);
+        assert.equal(notes.length, targets.length);
+        notes.forEach((name, i) => checkName(name, pc + targets[i].semis, root.letter + sb.getRoleDegree(targets[i].sym) - 1, notation, `${notes[0]} ${targets[i].sym}`));
+        assert.equal(notes[0], sb.formatDronePitchClass(pc));
+        if (notation === "de") names[notes[0]] = notes.join(" ");
+      }
+    }
+    assert.equal(names.Fis, "Fis G Gis A Ais H His Cis D Dis E Eis Fis");
+    assert.equal(names.As, "As Heses B Ces C Des D Es Fes F Ges G As");
+  });
+
   t.test("Nachsingen: „Intervalle treffen“ schreibt beide Töne passend zum gezeigten Intervall, aufwärts und abwärts", (ctx) => {
     const state = ctx.resetAppState();
     const intervals = getLex("HARMONIC_DATA").intervals;
@@ -414,6 +480,37 @@ module.exports = (t) => {
     const augSvg = draw([...aug.midis], aug.letters);
     assert.equal(signs(augSvg), "♯", "Dis");
     assert.ok(/M-5 -5L5 5/.test(augSvg), "Fisis mit Doppelkreuz");
+  });
+
+  t.test("Notenbild der Tonleitern in Griffbrett und Klaviatur: Jedes Vorzeichen steht da, im Blues auch das Auflösungszeichen", (ctx) => {
+    ctx.resetAppState();
+    const box = ctx.dom().el("fbStaffBox");
+    // Zeichen und Höhe je Note in Zeichenreihenfolge, „x“ = Doppelkreuz
+    const draw = (root, scale) => {
+      const letters = sb.computePianoScaleNotes(root, scale.id).letters;
+      const midis = [...scale.intervals, 12].map(off => 48 + root + off);
+      sb.renderFreeplayMiniStaff(midis, root, letters, "fbStaffBox", { octaveShift: 12, forceTreble: true, spreadHorizontal: true });
+      const notes = [...box.innerHTML.matchAll(/(?:<text[^>]*>([♯♭♮]+)<\/text>|<g color="[^"]*">(<path)[^>]*M-5 -5L5 5[^>]*\/?>(?:<\/path>)?<\/g>)?<ellipse cx="([\d.]+)" cy="([\d.]+)"/g)]
+        .map(m => ({ sign: m[1] || (m[2] ? "x" : ""), x: Number(m[3]), y: Number(m[4]) }));
+      return { letters, midis: midis.map(m => m + 12), notes };
+    };
+    for (const scale of getLex("FB_SCALES")) for (let root = 0; root < 12; root++) {
+      const { letters, midis, notes } = draw(root, scale);
+      const id = `${scale.de} auf ${root}`;
+      assert.equal(notes.length, midis.length, id);
+      const altered = new Set();
+      midis.forEach((midi, i) => {
+        const acc = sb.getLetterAccidental(midi, letters[pcOf(midi)]);
+        const expected = { "-2": "♭♭", "-1": "♭", 0: altered.has(notes[i].y) ? "♮" : "", 1: "♯", 2: "x" }[acc];
+        assert.equal(notes[i].sign, expected, `${id}, Note ${i + 1}`);
+        if (acc) altered.add(notes[i].y); else altered.delete(notes[i].y);
+        if (i) assert.ok(notes[i].y <= notes[i - 1].y && notes[i].x - notes[i - 1].x > 10, `${id}: Note ${i + 1} zu dicht`);
+      });
+    }
+    const signs = (root, id) => draw(root, getLex("FB_SCALES").find(s => s.id === id)).notes.map(n => n.sign || "–").join(" ");
+    assert.equal(signs(3, "major"), "♭ – – ♭ ♭ – – ♭", "Es-Dur");
+    assert.equal(signs(0, "minor-blues"), "– ♭ – ♭ ♮ ♭ –", "Ges und G liegen auf einer Linie");
+    assert.equal(signs(1, "lydian"), "♯ ♯ ♯ x ♯ ♯ ♯ ♯", "Fisis");
   });
 
   t.test("Melodien in harmonisch Moll: Gelöste Töne heißen wie im Notenbild, in allen zwölf Tonarten", (ctx) => {

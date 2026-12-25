@@ -212,12 +212,12 @@ module.exports = (t) => {
 
       // Akkord-Mini-Klaviatur SVG (Reveal + A/B-Mystery)
       const chordSvg = sb.buildChordMiniKeyboardSVG({
-        rootMidi: 60, offsets: [0, 4, 7], preferFlat: false, variant: "reveal", badgeText: "Dur • C · E · G"
+        rootMidi: 60, offsets: [0, 4, 7], noteNames: ["C", "E", "G"], variant: "reveal", badgeText: "Dur • C · E · G"
       });
       assert.ok(chordSvg.includes("is-chord-kb") && chordSvg.includes("is-root") && chordSvg.includes("is-end") && chordSvg.includes("Dur • C · E · G"), "Akkord-SVG unvollständig");
 
       const mysterySvg = sb.buildChordMiniKeyboardSVG({
-        rootMidi: 60, offsets: [0, 4, 7], preferFlat: false, variant: "mystery", badgeText: "Gesucht (?)", isCompareMystery: true
+        rootMidi: 60, offsets: [0, 4, 7], noteNames: ["C", "E", "G"], variant: "mystery", badgeText: "Gesucht (?)", isCompareMystery: true
       });
       assert.ok(mysterySvg.includes("is-chord-kb") && mysterySvg.includes("is-root") && !mysterySvg.includes("is-end"), "A/B-Mystery-Akkord-SVG darf keine Zieltöne verraten");
     } finally {

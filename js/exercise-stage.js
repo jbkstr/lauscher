@@ -1030,7 +1030,9 @@ function resetCentralStage() {
   document.getElementById("stageFunctionText").textContent =
     mode === "rhythm-tap"
       ? tr("Klopfe den Rhythmus. Alle Schläge müssen sitzen.", "Tap the rhythm. Every beat has to be in place.")
-      : tr("Drücke unten auf Abspielen", "Press Play below to listen");
+      : mode === JAZZ_VOICINGS
+        ? jazzListeningTip(ex.level)
+        : tr("Drücke unten auf Abspielen", "Press Play below to listen");
   renderStageStreakUI();
   if (typeof syncExerciseTutorialStageUI === "function") {
     syncExerciseTutorialStageUI(ex);

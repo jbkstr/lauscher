@@ -569,10 +569,14 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, letters = FREEPLAY_
   const bottomLineDia = useBass ? 18 : 30;
   const lineGap = 7.4;
   const bottomY = 53;
+  // Tonleitern: breiteres Bild in derselben Box, damit vor jede Note ein Vorzeichen passt
+  const spreadHorizontal = Boolean(options?.spreadHorizontal && midis.length > 1);
+  const width = spreadHorizontal ? 122 : 104;
+  const margin = spreadHorizontal ? 4 : 8;
 
   const linesSvg = [0, 1, 2, 3, 4].map(i => {
     const y = bottomY - i * lineGap;
-    return `<line x1="8" y1="${y}" x2="96" y2="${y}" stroke="var(--raccoon-mid)" stroke-opacity="0.65" stroke-width="1"/>`;
+    return `<line x1="${margin}" y1="${y}" x2="${width - margin}" y2="${y}" stroke="var(--raccoon-mid)" stroke-opacity="0.65" stroke-width="1"/>`;
   }).join("");
 
   // Notenschlüssel-Pfade aus js/notation.js (Standard-Linienabstand 12, 1. Linie bei y = 112) exakt auf G-/F-Linie skalieren
@@ -580,18 +584,17 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, letters = FREEPLAY_
   const clefTy = (bottomY - 112 * clefScale).toFixed(2);
   let clefSvg;
   if (typeof getNotationClefGlyphSVG === "function") {
-    const clefTx = useBass ? "-0.3" : "9.6";
+    const clefTx = (margin + (useBass ? -8.3 : 1.6)).toFixed(1);
     const innerClef = useBass
       ? getNotationClefGlyphSVG("bass", 22, 1)
       : getNotationClefGlyphSVG("treble", 0, 1);
     clefSvg = `<g class="freeplay-mini-clef" transform="translate(${clefTx}, ${clefTy}) scale(${clefScale.toFixed(4)})">${innerClef}</g>`;
   } else {
     clefSvg = useBass
-      ? `<text x="12" y="45" font-size="25" font-family="serif" fill="var(--raccoon-mid)">𝄢</text>`
-      : `<text x="11" y="51" font-size="31" font-family="serif" fill="var(--raccoon-mid)">𝄞</text>`;
+      ? `<text x="${margin + 4}" y="45" font-size="25" font-family="serif" fill="var(--raccoon-mid)">𝄢</text>`
+      : `<text x="${margin + 3}" y="51" font-size="31" font-family="serif" fill="var(--raccoon-mid)">𝄞</text>`;
   }
 
-  const spreadHorizontal = Boolean(options?.spreadHorizontal && midis.length > 1);
   const placed = midis.map(m => {
     const { diatonic, acc } = getFreeplayMiniStaffStep(m, letters[normalizePitchClass(m)]);
     const step = diatonic - bottomLineDia; // 0 = 1. Linie, 8 = 5. Linie
@@ -599,11 +602,13 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, letters = FREEPLAY_
   });
 
   if (spreadHorizontal) {
-    const startX = 35;
-    const endX = 91;
-    const stepX = placed.length > 1 ? (endX - startX) / (placed.length - 1) : 0;
+    // Gleichmäßig verteilt, nur vor einem Doppel-♭ etwas mehr Abstand
+    const startX = 32;
+    const endX = 113;
+    const gaps = placed.slice(1).map(n => (n.acc === -2 ? 1.4 : 1));
+    const unit = (endX - startX) / gaps.reduce((a, b) => a + b, 0);
     placed.forEach((n, idx) => {
-      n.cx = startX + idx * stepX;
+      n.cx = idx ? placed[idx - 1].cx + gaps[idx - 1] * unit : startX;
     });
   } else {
     // Horizontales Ausweichen bei Sekunden (step-Abstand === 1)
@@ -627,12 +632,12 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, letters = FREEPLAY_
       if (clampedStep <= -2) {
         for (let s = -2; s >= clampedStep; s -= 2) {
           const y = bottomY - (s * lineGap) / 2;
-          parts.push(`<line x1="${n.cx - 5.5}" y1="${y}" x2="${n.cx + 5.5}" y2="${y}" stroke="var(--raccoon-mid)" stroke-width="1"/>`);
+          parts.push(`<line x1="${n.cx - 5}" y1="${y}" x2="${n.cx + 5}" y2="${y}" stroke="var(--raccoon-mid)" stroke-width="1"/>`);
         }
       } else if (clampedStep >= 10) {
         for (let s = 10; s <= clampedStep; s += 2) {
           const y = bottomY - (s * lineGap) / 2;
-          parts.push(`<line x1="${n.cx - 5.5}" y1="${y}" x2="${n.cx + 5.5}" y2="${y}" stroke="var(--raccoon-mid)" stroke-width="1"/>`);
+          parts.push(`<line x1="${n.cx - 5}" y1="${y}" x2="${n.cx + 5}" y2="${y}" stroke="var(--raccoon-mid)" stroke-width="1"/>`);
         }
       }
     });
@@ -654,22 +659,28 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, letters = FREEPLAY_
 
   const rx = spreadHorizontal ? 3.5 : 4.4;
   const ry = spreadHorizontal ? 2.6 : 3.2;
+  const lastAccOnStep = new Map();
   const notesSvg = placed.map(n => {
     const clampedStep = Math.max(-6, Math.min(14, n.step));
     const y = bottomY - (clampedStep * lineGap) / 2;
     const cx = n.cx;
     const fill = n.isRoot ? "var(--peach-strong)" : "var(--raccoon-dark)";
+    // Blues: Nach Ges braucht G auf derselben Linie ein Auflösungszeichen
+    const isNatural = spreadHorizontal && !n.acc && Boolean(lastAccOnStep.get(n.step));
+    lastAccOnStep.set(n.step, n.acc);
+    const accGlyph = isNatural ? "♮" : n.acc === 1 ? "♯" : "♭".repeat(Math.max(0, -n.acc));
     let accSvg = "";
-    if (n.acc === 2 && !spreadHorizontal) {
-      accSvg = `<g color="${fill}">${getNotationAccidentalGlyphSVG("double-sharp", cx - 9, y, 0.5)}</g>`;
-    } else if (n.acc && !spreadHorizontal) {
-      const accGlyph = n.acc === 1 ? "♯" : "♭".repeat(-n.acc);
-      accSvg = `<text x="${cx - (n.acc === -2 ? 16.5 : 12)}" y="${y + 3.6}" font-size="11" font-weight="800" fill="${fill}">${accGlyph}</text>`;
+    if (n.acc === 2) {
+      accSvg = `<g color="${fill}">${getNotationAccidentalGlyphSVG("double-sharp", cx - (spreadHorizontal ? 6.6 : 9), y, spreadHorizontal ? 0.42 : 0.5)}</g>`;
+    } else if (accGlyph) {
+      accSvg = spreadHorizontal
+        ? `<text x="${cx - 3.8}" y="${y + (n.acc < 0 ? 2.4 : 3.2)}" font-size="10.5" font-weight="800" text-anchor="end" fill="${fill}">${accGlyph}</text>`
+        : `<text x="${cx - (n.acc === -2 ? 16.5 : 12)}" y="${y + 3.6}" font-size="11" font-weight="800" fill="${fill}">${accGlyph}</text>`;
     }
     return `${accSvg}<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(-18 ${cx} ${y})" fill="${fill}"/>`;
   }).join("");
 
-  box.innerHTML = `<svg viewBox="0 0 104 76" aria-hidden="true">${linesSvg}${clefSvg}${ledgersSvg}${notesSvg}</svg>`;
+  box.innerHTML = `<svg viewBox="0 0 ${width} 76" direction="ltr" aria-hidden="true">${linesSvg}${clefSvg}${ledgersSvg}${notesSvg}</svg>`;
 }
 
 function getFreeplayDisplayedMidis() {

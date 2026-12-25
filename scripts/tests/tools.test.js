@@ -332,7 +332,7 @@ module.exports = (t) => {
         check(`Mini-Klaviatur ${JSON.stringify(params)}`, sb.buildIntervalMiniKeyboardSVG(params));
         check(`Mini-Griffbrett ${JSON.stringify(params)}`, sb.buildIntervalMiniFretboardSVG(params));
         const offsets = [0, ctx.rng.int(3, 4), 7, ...(ctx.rng() < 0.5 ? [ctx.rng.int(10, 11)] : [])];
-        check(`Akkord-Klaviatur ${rootMidi} ${offsets}`, sb.buildChordMiniKeyboardSVG({ rootMidi, offsets, preferFlat: ctx.rng() < 0.5, variant: ctx.rng.pick(["reveal", "compare"]), badgeText: "maj7", isCompareMystery: ctx.rng() < 0.2 }));
+        check(`Akkord-Klaviatur ${rootMidi} ${offsets}`, sb.buildChordMiniKeyboardSVG({ rootMidi, offsets, noteNames: offsets.map(o => sb.midiToGermanNote(rootMidi + o)), variant: ctx.rng.pick(["reveal", "compare"]), badgeText: "maj7", isCompareMystery: ctx.rng() < 0.2 }));
       }
       for (const text of ["#hw=abc", "x".repeat(100), "äöü€ Lauscher", "#hw=" + "A".repeat(200)]) check(`QR ${text.length}`, sb.renderQrCodeSvg(text));
       const unique = [...new Set(problems)];
