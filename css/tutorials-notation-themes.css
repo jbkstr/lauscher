@@ -2042,10 +2042,6 @@
   opacity: 1;
 }
 
-.nts-search-clear {
-  flex-shrink: 0;
-}
-
 /* Dynamik-Leiter */
 .nts-dynamics-ladder {
   display: grid;

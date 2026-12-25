@@ -139,6 +139,11 @@
       outline-offset: 0 !important;
     }
 
+    :is(.knowledge-search-input, .nts-search-input):not(:focus) {
+      outline: 1px solid var(--hc-ink) !important;
+      outline-offset: -1px !important;
+    }
+
     /* Regler: Spur als Umriss, Knopf gefüllt */
     input[type="range"]::-webkit-slider-runnable-track {
       background: var(--hc-paper) !important;

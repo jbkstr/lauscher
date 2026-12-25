@@ -1148,8 +1148,9 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
         `).join("")}
       </div>
       <div class="nts-search-wrap">
+        <svg class="knowledge-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg>
         <input type="search" id="ntsKnowledgeSearchInput" class="nts-search-input" aria-label="${esc(getNotationRefUIText("searchPlaceholder"))}" value="${esc(searchQuery || "")}" placeholder="${esc(getNotationRefUIText("searchPlaceholder"))}" autocomplete="off" spellcheck="false">
-        ${hasSearch ? `<button type="button" class="btn-tool nts-search-clear" data-nts-clear-search="1">${esc(getNotationRefUIText("searchClear"))}</button>` : ""}
+        ${hasSearch ? `<button type="button" class="knowledge-search-clear" data-nts-clear-search="1" aria-label="${esc(getNotationRefUIText("searchClear"))}">×</button>` : ""}
       </div>
     </div>
 

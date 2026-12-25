@@ -5011,7 +5011,7 @@ button.account-row:focus-visible {
 /* ---------- 2. GEMEINSAME BASIS FÜR ALLE 10 WERKZEUG-UNTERANSICHTEN ---------- */
 :is(#viewMetronome, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewCircle, #viewCapo, #viewTranspose, #viewNashville) {
   gap: 0.9rem;
-  padding-top: 0.35rem;
+  --view-pad-top: 0.35rem; /* statt padding-top: Dort steckt auch die Höhe der Kopfzeile (.has-head-fade) */
 }
 
 :is(#viewMetronome, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewCircle, #viewCapo, #viewTranspose, #viewNashville) > * {

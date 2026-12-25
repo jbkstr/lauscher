@@ -1,5 +1,6 @@
-/** Lauscher • Regler im Glas-Stil: Füllstand der Spur (--range-fill, 0…1) und Zustand beim Ziehen (.is-dragging).
- *  Aussehen: css/exercise-fit-touch.css, Abschnitt „GLAS-KNÖPFE, REGLER & SCHALTER“. */
+/** Lauscher • Bewegung der Glas-Elemente: Füllstand der Regler (--range-fill, 0…1) und Zustand beim Ziehen (.is-dragging),
+ *  Höhe der Kopfzeile für den weichen Auslauf (--head-h), gleitende Pille der Umschalter.
+ *  Aussehen: css/exercise-fit-touch.css, letzte Abschnitte. */
 "use strict";
 
 function getRangeFillRatio(min, max, value) {
@@ -55,4 +56,89 @@ function initGlassRangeDragging() {
     if (e.pointerType !== "touch") stop();
   }, { passive: true });
   window.addEventListener("blur", stop);
+}
+
+// ---------- Kopfzeile: Höhe für den weichen Auslauf der scrollenden Ansichten ----------
+
+/** Merkt am Element, ob es gescrollt ist. Auch nach dem Einblenden aufrufen, dabei kommt nicht immer ein scroll-Ereignis. */
+function syncHeadFade(viewEl) {
+  if (!viewEl?.classList?.contains("view-container")) return;
+  viewEl.classList.toggle("is-scrolled", viewEl.scrollTop > 2);
+}
+
+function initHeadFade() {
+  const shell = document.querySelector(".app-shell");
+  const bar = shell?.querySelector(".top-bar");
+  const stage = shell?.querySelector(".views-stage");
+  if (!bar || !stage || typeof ResizeObserver !== "function") return;
+  let last = 0;
+  const measure = () => {
+    const height = bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).marginBottom) || 0);
+    if (!height || Math.abs(height - last) < 0.1) return;
+    last = height;
+    shell.style.setProperty("--head-h", `${height.toFixed(2)}px`);
+    shell.classList.add("has-head-fade");
+  };
+  new ResizeObserver(measure).observe(bar);
+  window.addEventListener("resize", measure, { passive: true });
+  measure();
+  // scroll steigt nicht auf, daher in der Capture-Phase
+  stage.addEventListener("scroll", (e) => syncHeadFade(e.target), { capture: true, passive: true });
+}
+
+// ---------- Umschalter: Die Glaspille gleitet zur neuen Auswahl ----------
+
+// Gilt für jede Leiste, die in CSS --glass-seg: 1 trägt (Abschnitt „UMSCHALTER“)
+const GLASS_SEG_ACTIVE = ":scope > :is(.active, .is-active)";
+
+function isGlassSeg(el) {
+  return getComputedStyle(el).getPropertyValue("--glass-seg").trim() === "1";
+}
+
+/** Leisten, die ein Klick neu aufbaut, werden an ihrer Lage wiedererkannt. */
+function findGlassSegTray(tray, rect) {
+  if (tray.isConnected) return tray;
+  return [...document.getElementsByClassName(tray.classList[0] || "")].find(el => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && Math.abs(r.left - rect.left) < 2 && Math.abs(r.top - rect.top) < 2 && Math.abs(r.width - rect.width) < 2;
+  }) || null;
+}
+
+function slideGlassSeg(from, btn) {
+  const to = btn.getBoundingClientRect();
+  if (!to.width || Math.abs(from.top - to.top) > 2 || Math.abs(from.left - to.left) < 2) return;
+  btn.querySelector(":scope > .glass-seg-ghost")?.remove();
+  const ghost = document.createElement("span");
+  ghost.className = "glass-seg-ghost";
+  ghost.setAttribute("aria-hidden", "true");
+  btn.appendChild(ghost);
+  btn.classList.add("is-seg-sliding");
+  const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+  const ratio = from.width / to.width;
+  const done = () => {
+    ghost.remove();
+    btn.classList.remove("is-seg-sliding");
+  };
+  const anim = ghost.animate([
+    { transform: `translateX(${dx}px) scale(${ratio}, 1)` },
+    { transform: `translateX(${dx * 0.3}px) scale(${1 + (ratio - 1) * 0.3 + 0.05}, 1.12)`, offset: 0.45 },
+    { transform: "none" }
+  ], { duration: 360, easing: "cubic-bezier(0.3, 0.1, 0.2, 1)" });
+  anim.onfinish = done;
+  anim.oncancel = done;
+}
+
+function initGlassSegments() {
+  if (typeof Element === "undefined" || typeof Element.prototype.animate !== "function") return;
+  document.addEventListener("click", (e) => {
+    const tray = e.target?.closest?.("button")?.parentElement;
+    const before = tray?.querySelector(GLASS_SEG_ACTIVE);
+    if (!before || !isGlassSeg(tray) || prefersReducedMotion()) return;
+    const from = before.getBoundingClientRect();
+    const trayRect = tray.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      const after = findGlassSegTray(tray, trayRect)?.querySelector(GLASS_SEG_ACTIVE);
+      if (after && after !== before) slideGlassSeg(from, after);
+    });
+  }, true);
 }
