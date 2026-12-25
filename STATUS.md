@@ -4,12 +4,13 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 25.12.2026, Account 1 · `main` bei PR 92 · veröffentlicht ist `0.62.0-beta` (Build 81), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 25.12.2026, Account 1 · `main` bei PR 94 · veröffentlicht ist `0.62.0-beta` (Build 81), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 25.12.2026 | Account 1 | Audit-Paket 4: Willkommens-Assistent, Notationsseite, Griffbrett und Tabulatur verlinkt | [94](https://github.com/jbkstr/lauscher/pull/94) |
 | 25.12.2026 | Account 1 | Statusdatei angelegt, Regel dazu in AGENTS.md | [92](https://github.com/jbkstr/lauscher/pull/92) |
 | 25.12.2026 | Account 1 | Audit-Paket 3: einheitliche Rückmeldungen, klare Begriffe, bessere Fehlerhinweise | [91](https://github.com/jbkstr/lauscher/pull/91) |
 | 25.12.2026 | Account 1 | Audit-Paket 2: Einstieg „Dur oder Moll“, Lernpfade | [90](https://github.com/jbkstr/lauscher/pull/90) |
@@ -17,18 +18,13 @@
 
 ## Gerade in Arbeit
 
-**Audit-Paket 4 „Besser finden“** · Account 1 · Zweig `claude/project-thread-q8rnh6` · noch kein Pull Request, der kommt am Ende nach Ja des Nutzers
-
-- Fertig: B5 (Willkommens-Assistent, Schritt 3) samt neuer Prüfgruppe `welcome`, B7 (Notationsseite), A13 (Karten), A14 und B8 (Tabulatur), Bassschlüssel im Pfad „Erstes Instrumentenjahr“, „Weiterüben“ nach dem Hörvergleich
-- Geprüft: `finish.py --dev`, Textlayout aller Ansichten in zehn Sprachen und Barrierefreiheit der geänderten Ansichten ohne Fehler
-- Fehlt: Ja des Nutzers zum Pull Request. Dann diesen Abschnitt leeren und die Zeile unter „Zuletzt gemacht“ eintragen
-- Neue Texte stehen nur auf Deutsch und Englisch, die acht anderen Sprachen erst nach Rückfrage. Deshalb `finish.py --dev`
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
 - [ ] iOS und Android synchronisieren: `python3 scripts/finish.py --sync-only`
 - [ ] Apps bauen und auf echten Geräten testen, auch MIDI per USB und Bluetooth
-- [ ] VoiceOver und TalkBack, besonders in den geänderten Übungen und Einführungen
+- [ ] VoiceOver und TalkBack, besonders im Willkommens-Assistenten und in den geänderten Übungen und Einführungen
 - [ ] Mit dem Ohr prüfen: Stufe „Dur oder Moll“ und die Tonika vor den Diktaten
 
 ## Offene Punkte
@@ -50,7 +46,8 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Beim Umsetzen aufgefallen**
 
-- [ ] Lernpfad-Seite auf sehr schmalen Bildschirmen (320 px): Das Schild „Als Nächstes“ lässt langen deutschen Namen wie „Violinschlüssel“ zu wenig Platz
+- [ ] Sehr schmale Bildschirme (320 px): Auf der Lernpfad-Seite lässt das Schild „Als Nächstes“ langen deutschen Namen wie „Violinschlüssel“ zu wenig Platz. Auf der polnischen Startseite ist der Text im Startkasten unten 3 px abgeschnitten
+- [ ] Übersetzungen: In Urdu und Arabisch zeigt der Pfeil für „weiter“ auf 25 Knöpfen noch nach rechts. Im Ukrainischen steht im Hörvergleich nach dem Datum ein doppelter Punkt
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 
