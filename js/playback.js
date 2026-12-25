@@ -1212,11 +1212,10 @@ function finishRhythmTapRound() {
       });
       document.getElementById("stageSubtext").textContent = tr("PERFEKT GETROFFEN!", "NAILED IT!");
       document.getElementById("stageMainText").textContent = `${res.exactCount}/${totalExpected}`;
-      document.getElementById("stageFunctionText").textContent =
-        tf("Durchschnitt {avg} (Toleranz ±{tol} ms)", "Average {avg} (tolerance ±{tol} ms)", {
-          avg: res.avgDiffMs !== null ? `${res.avgDiffMs > 0 ? "+" : ""}${res.avgDiffMs} ms` : "0 ms",
-          tol: ex.toleranceMs
-        });
+      const avg = res.avgDiffMs !== null ? `${res.avgDiffMs > 0 ? "+" : ""}${res.avgDiffMs} ms` : "0 ms";
+      document.getElementById("stageFunctionText").textContent = isRhythmTapToleranceShown(ex)
+        ? tf("Durchschnitt {avg} (Toleranz ±{tol} ms)", "Average {avg} (tolerance ±{tol} ms)", { avg, tol: ex.toleranceMs })
+        : tf("Durchschnitt {avg}", "Average {avg}", { avg });
     } else if (res.passed) {
       setCentralStageMode("stage-playing");
       updateStageMascot("happy");
@@ -2622,7 +2621,7 @@ async function playRhythmTapSequence(ctx) {
   const isReadMode = Boolean(ex.readMode);
   const playerBarIdx = isReadMode ? 1 : 2; // Vom Blatt: kein Demo-Takt
   const badge = document.getElementById("targetBarBadge");
-  if (badge) badge.textContent = `${ex.meterKey} • ±${ex.toleranceMs} ms`;
+  if (badge) badge.textContent = getRhythmTapHeaderBadge(ex);
 
   ex.tapSlots.forEach((slot, i) => {
     const card = document.getElementById(`barCard_${i}`);

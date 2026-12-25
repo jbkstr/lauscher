@@ -46,6 +46,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - "Reading tabs" now counts in frets instead of semitones and says that each fret is one key on the keyboard.
 - In "Learn to Read Tabs", "Playing Symbols" is now optional because it shows a guitar and the path is for bass players too. The path ends with two new optional steps in which you place notes and write a short phrase yourself: "Find the frets" and "Tab dictation". Finished paths stay finished.
 - In "First Year on an Instrument", the bass clef and the exam that asks for it are now required only if your profile lists piano or bass. For everyone else, such as violin or flute, both are optional.
+- "Steady", "Rhythmic Melody" and "Full Dictation" now show six levels instead of 24 tiles. Two switches above the list choose the key (C or random keys) and the range (one or several octaves). Your progress still counts for each combination, and every level also names the other combinations you have already practiced.
+- "Rhythm Tap-Back" and "Tap Rhythms from Notation" no longer show the tolerance in milliseconds on levels 1 and 2.
+- If you turn off "Progress hints", the streak ("5 in a row") and its praise now disappear too. In the singing exercises, the button that plays the target no longer warns you about losing your streak.
+- Minor melodies and dictations are easier to sing: the melody no longer jumps between the sixth step and the raised seventh (F and G♯ in A minor). The raised leading tone is still part of the tasks. This applies to the melody exercises, "Melody gaps", "Free melody dictation" and "Two-Voice Dictation".
+- The "How it works" guides describe all exercises again, including jazz, singing, playing and dictation, and use the button names from the app. They no longer mention numbers that change with new exercises.
 
 **Fixed**
 - After the listening comparison for major and minor, "Keep practicing" now starts with "Major or minor", where only these two chords appear. It used to open level 1, which adds diminished and augmented chords. If you have already moved past the starter level, it still opens level 1.

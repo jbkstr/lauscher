@@ -237,6 +237,23 @@ module.exports = (t) => {
     assert.match(toasts[0], mastered);
   });
 
+  t.test("Serie: Anzeige und Lob folgen den Fortschrittshinweisen, gezählt wird weiter", (ctx) => {
+    ctx.resetAppState();
+    const state = getLex("state");
+    const dom = ctx.dom();
+    state.currentView = "exercise";
+    state.streakState = { count: 5, activeNoticeMilestone: 5, scopeKey: "" };
+    const visible = () => ["stageStreakPill", "stageStreakNotice"].map(id => !dom.el(id).classList.contains("hidden"));
+    sb.renderStageStreakUI();
+    assert.deepEqual(visible(), [true, true]);
+    sb.setProgressHintsEnabled(false);
+    assert.deepEqual(visible(), [false, false]);
+    assert.equal(dom.el("stageStreakNotice").textContent, "");
+    assert.equal(state.streakState.count, 5);
+    sb.setProgressHintsEnabled(true);
+    assert.equal(visible()[0], true);
+  });
+
   t.test("„Sitzt jetzt sicher“: still ohne Fortschrittshinweise, in Prüfungen, beim Nur-Hören und außerhalb der Übung", LEX, (ctx) => {
     const { state, timers, dom, toasts } = setup(ctx);
     const attempt = () => {

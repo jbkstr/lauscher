@@ -313,7 +313,7 @@ const TWO_VOICE_TEMPLATES = Object.freeze([
       lower: {
         clefId: "bass",
         bars: [
-          tvBar([tvNote(0, "q"), tvNote(-2, "q"), tvNote(-1, "h", { alt: 1 })]),
+          tvBar([tvNote(0, "q"), tvNote(-3, "q"), tvNote(-1, "h", { alt: 1 })]),
           tvBar([tvNote(0, "q"), tvNote(-3, "q"), tvNote(0, "h")])
         ]
       }
@@ -419,7 +419,7 @@ const TWO_VOICE_TEMPLATES = Object.freeze([
       lower: {
         clefId: "bass",
         bars: [
-          tvBar([tvNote(0, "h"), tvNote(-2, "q"), tvNote(-1, "q", { alt: 1 })]),
+          tvBar([tvNote(0, "h"), tvNote(-3, "q"), tvNote(-1, "q", { alt: 1 })]),
           tvBar([tvNote(0, "q"), tvNote(-3, "q"), tvNote(0, "h")])
         ]
       }
@@ -633,6 +633,9 @@ function validateTwoVoiceTemplate(template, keyCode) {
       const leap = Math.abs(spans[i].midi - spans[i - 1].midi);
       if (leap > 12 || leap === 6) {
         issues.push(`${template.id}/${keyCode}/${id}: unsingable leap ${leap} semitones at span ${i}`);
+      }
+      if (leap === 3 && Math.abs(spans[i].staffStep - spans[i - 1].staffStep) === 1) {
+        issues.push(`${template.id}/${keyCode}/${id}: augmented second at span ${i}`);
       }
     }
   }

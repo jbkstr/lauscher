@@ -568,12 +568,12 @@ function getStreakMilestoneText(count) {
 
 let streakNoticeHideTimer = 0;
 
+/** Anzeige und Lob zur Serie, abschaltbar über „Fortschrittshinweise“. Gezählt wird immer (Erfolge, Klang). */
 function renderStageStreakUI() {
-  const isExerciseView = state?.currentView === "exercise";
-  const isExam = Boolean(state?.exam?.active);
+  const isShown = state?.currentView === "exercise" && !state?.exam?.active && isProgressHintsEnabled();
   const st = state?.streakState || { count: 0, activeNoticeMilestone: 0 };
-  const count = (isExerciseView && !isExam) ? (Number(st.count) || 0) : 0;
-  const milestone = (isExerciseView && !isExam) ? (Number(st.activeNoticeMilestone) || 0) : 0;
+  const count = isShown ? (Number(st.count) || 0) : 0;
+  const milestone = isShown ? (Number(st.activeNoticeMilestone) || 0) : 0;
 
   const pillEl = document.getElementById("stageStreakPill");
   if (pillEl) {

@@ -28,236 +28,346 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "ar": "كيف يعمل تدريب الألحان"
   }),
   lead: text({
-    "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Auf eine 4-Akkord-Kadenz folgt ein 1-taktiger Einzähler und eine Phrase aus 4–6 Noten.",
-    "en": "Combine your Solfège ear with real musical phrasing directly on a 5-line musical staff: a 4-chord context cadence leads through a 1-bar count-in straight into a 4–6 note phrase.",
-    "fr": "Associez votre oreille de solfège au sens du rythme directement sur une véritable portée à 5 lignes : une cadence de 4 accords enchaîne sur 1 mesure de décompte et une phrase de 4 à 6 notes.",
-    "es": "Une tu oído de solfeo al sentido del ritmo directamente sobre un auténtico pentagrama de 5 líneas: una cadencia de 4 acordes da paso a 1 compás de cuenta previa y a una frase de 4 a 6 notas.",
-    "it": "Unisci l’orecchio del solfeggio al senso del ritmo direttamente su un vero pentagramma a 5 righe: una cadenza di 4 accordi lascia spazio a 1 battuta di conteggio iniziale e a una frase di 4–6 note.",
-    "pl": "Połącz słyszenie stopni w tonacji z pulsem rytmicznym wprost na 5-liniowej pięciolinii: kadencja wprowadzająca przechodzi w 1-taktowe odliczanie i frazę 4–6 nut.",
-    "tr": "Solfej kulağını ritim duygunla doğrudan gerçek 5 çizgili bir dizek üzerinde birleştir: 4 akorluk bir kadansın ardından 1 ölçülük ön sayım ve 4–6 notalık bir cümle gelir.",
-    "uk": "Поєднай ладовий слух із ритмом просто на 5-лінійному нотному стані: фіксований 4-акордовий каданс переходить в 1-тактовий відлік і фразу з 4–6 нот.",
-    "ur": "اپنی سولفیج سماعت کو اصل ردھم اور نبض کے ساتھ براہِ راست 5 لائن اسٹاف پر جوڑیں: 4 کارڈ کی کیڈینس کے بعد 1 بار گنتی آتی ہے اور پھر 4–6 نوٹس کی دھن بجتی ہے۔",
-    "ar": "ادمج أذن الصولفيج مع الصياغة اللحنية الحقيقية مباشرةً على مدرج موسيقي من 5 خطوط: تقودك قفلة سياقية من 4 تآلفات عبر مازورة عدّ تمهيدية مباشرةً إلى جملة من 4–6 نغمات."
+    "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Nach einer kurzen Kadenz und einem Takt Einzähler hörst du eine Phrase und löst sie Ton für Ton. Dazu kommen Übungen zum Vergleichen, zum Heraushören einzelner Stimmen und zum Singen.",
+    "en": "Combine your Solfège ear with real musical phrasing directly on a 5-line musical staff: after a short cadence and a one-bar count-in, you hear a phrase and solve it note by note. Other exercises let you compare phrases, follow single voices and sing.",
+    "fr": "Associez votre oreille de solfège au sens du rythme directement sur la portée : après une courte cadence et une mesure de décompte, vous entendez une phrase et la résolvez note par note. D’autres exercices servent à comparer, à repérer une voix et à chanter.",
+    "es": "Une tu oído de solfeo al sentido del ritmo directamente en el pentagrama: tras una cadencia breve y un compás de cuenta previa oyes una frase y la resuelves nota a nota. Otros ejercicios sirven para comparar, seguir una voz y cantar.",
+    "it": "Unisci l’orecchio del solfeggio al senso del ritmo direttamente sul pentagramma: dopo una breve cadenza e una battuta di conteggio senti una frase e la risolvi nota per nota. Altri esercizi servono a confrontare, seguire una voce e cantare.",
+    "pl": "Połącz słyszenie stopni w tonacji z pulsem rytmicznym prosto na pięciolinii: po krótkiej kadencji i takcie odliczania słyszysz frazę i rozwiązujesz ją nuta po nucie. Inne ćwiczenia uczą porównywać, śledzić pojedyncze głosy i śpiewać.",
+    "tr": "Solfej kulağını ritim duygunla doğrudan dizekte birleştir: kısa bir kadans ve bir ölçülük ön sayımdan sonra bir cümle duyar ve onu nota nota çözersin. Diğer alıştırmalarda karşılaştırır, tek sesleri takip eder ve şarkı söylersin.",
+    "uk": "Поєднай ладовий слух із ритмом просто на нотному стані: після короткого кадансу й такту відліку ти чуєш фразу та розв’язуєш її нота за нотою. Інші вправи вчать порівнювати, стежити за окремими голосами й співати.",
+    "ur": "اپنی سولفیج سماعت کو ردھم کے ساتھ براہِ راست اسٹاف پر جوڑیں: ایک مختصر کیڈنس اور ایک بار گنتی کے بعد آپ ایک فقرہ سنتے اور اسے سُر بہ سُر حل کرتے ہیں۔ دوسری مشقیں موازنہ کرنا، ایک آواز کا پیچھا کرنا اور گانا سکھاتی ہیں۔",
+    "ar": "ادمج أذن الصولفيج مع الإحساس بالإيقاع مباشرةً على المدرج: بعد قفلة قصيرة ومازورة عدّ تسمع جملة وتحلّها نغمة بعد نغمة. وفي تمارين أخرى تقارن الجمل وتتبع صوتاً واحداً وتغني."
   }),
   sections: html({
     de: `
-      <h3>Melodien vergleichen und beschreiben</h3>
-      <p>Vergleiche A mit B. In Stufe 3 bilden je zwei Schläge einen Takt. In Stufe 5 hörst du nur eine Fassung. Zähle die Noten von links und finde den falschen Ton.</p>
-      <p>Wird die Phrase lauter oder leiser? Achte bei der Artikulation auf Lücken und beim Tempo auf die Abstände zwischen den Tonanfängen. Die Terz über dem Schlusston hilft dir, Dur und Moll zu unterscheiden.</p>
-
-      <h3>Melodiediktat</h3>
+      <h3>Melodien nach Gehör lösen</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadenz, Einzähler &amp; echtes Notensystem:</strong> Eine Referenzkadenz (<code>I – vi – IV – V</code>) richtet dein Ohr auf die Tonart ein. Nach 1 Takt Einzähler im <code>4/4</code>- oder <code>3/4</code>-Takt erklingen 4–6 Noten (mit Achteln, Vierteln, punktierten Vierteln, Halben &amp; Pausen), sichtbar als Notenbild im 5-Linien-System.</li>
-        <li><strong>2. Drei wählbare Melodie-Stile:</strong> Auf der Auswahlseite wählst du zwischen <strong>Rhythmische Melodie</strong> (Notenwerte stehen bereits im System, Fokus auf Tonhöhe), <strong>Kombi-Diktat</strong> (Tonhöhe auf der Klaviatur <em>und</em> Notenwert <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> darunter in beliebiger Reihenfolge lösen) und <strong>Gleichmäßig (Basis)</strong> (4 ruhige halbe Noten zum Einstieg).</li>
+        <li><strong>1. Kadenz, Einzähler &amp; echtes Notensystem:</strong> Eine Referenzkadenz (<code>I – vi – IV – V</code>) richtet dein Ohr auf die Tonart ein. Nach 1 Takt Einzähler erklingt eine kurze Phrase, sichtbar als Notenbild im 5-Linien-System.</li>
+        <li><strong>2. Wählbare Melodie-Stile:</strong> Auf der Auswahlseite wählst du zwischen <strong>Rhythmische Melodie</strong> (Notenwerte stehen bereits im System, Fokus auf Tonhöhe), <strong>Kombi-Diktat</strong> (Tonhöhe auf der Klaviatur <em>und</em> Notenwert <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> darunter in beliebiger Reihenfolge lösen) und <strong>Gleichmäßig (Basis)</strong> (ruhige halbe Noten zum Einstieg).</li>
         <li><strong>3. Schritt für Schritt im Notenbild lösen:</strong> Sobald ein Ton gelöst ist, erscheint seine Solfège-Silbe (oder Stufenzahl <code>1–7</code>) direkt unter der Note, und der Fokus wandert zum nächsten Fragezeichen weiter.</li>
         <li><strong>4. Wiederholen &amp; einzelne Töne antippen:</strong> Mit <strong>▶ Abspielen</strong> hörst du die ganze Phrase ohne Fortschrittsverlust neu. <strong>Ton nochmal</strong> (oder das Antippen einer bereits gelösten/aktiven Note im System) spielt gezielt nur diesen Ton mit kurzem Vorpuls.</li>
       </ul>
 
       <h3>Stufen, Tonarten &amp; Steuerung</h3>
       <ul class="article-steps-list">
-        <li><strong>Stufe 1 – Do–Fa:</strong> 4–5-tönige Phrasen aus dem unteren Tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>Stufe 2 – Sol–Do:</strong> 4–6-tönige Phrasen aus dem oberen Raum bis zur Oktave (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Stufe 3 – Ganze Tonart:</strong> Alle sieben Solfège-Stufen (<code>Do</code> bis <code>Do</code>) über 4–6 Töne.</li>
-        <li><strong>Kategorie-Prüfung, Stufe 4 &amp; 5:</strong> Stufe 4 – Meister nutzt alle Töne in wechselnden Tonarten über mehrere Oktaven, Stufe 5 ist ein Kombi-Melodiediktat (Tonhöhe &amp; Rhythmus, 4–6 Töne).</li>
-        <li><strong>Tonarten, Oktaven &amp; Helfer:</strong> Trainiere fest in <code>C-Dur</code> oder in wechselnden Zufallstonarten, innerhalb 1 Oktave oder über mehrere Oktaven. Oben steuerst du <strong>Tonart</strong>, <strong>Puls: An/Aus</strong> und <strong>Tempo (BPM)</strong>; unten liegen <strong>Tonika (Do)</strong>, <strong>Auto-Weiter</strong> (links), <strong>Nur hören</strong> sowie die 5-stufige <strong>Kategorie-Prüfung</strong>.</li>
+        <li><strong>Stufe 1 – Do–Fa:</strong> Kurze Phrasen aus dem unteren Tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Stufe 2 – Sol–Do:</strong> Kurze Phrasen aus dem oberen Raum bis zur Oktave (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Stufe 3 – Ganze Tonart:</strong> Alle sieben Solfège-Stufen (<code>Do</code> bis <code>Do</code>).</li>
+        <li><strong>Stufe 4 – Harmonisch Moll:</strong> Die Tonleiter in Moll mit erhöhtem Leitton (<code>Ti</code>).</li>
+        <li><strong>Stufe 5 &amp; 6 – Lange Phrasen:</strong> Mehr Töne und Dreiklangssprünge, erst in Dur, dann in harmonisch Moll.</li>
+        <li><strong>Tonart und Umfang:</strong> Über der Stufenliste wählst du <strong>C-Dur / c-Moll</strong> oder <strong>Zufallstonarten</strong> und <strong>1 Oktave</strong> oder <strong>Mehrere Oktaven</strong>. Der Fortschritt zählt für jede Kombination einzeln. „Auch geübt“ nennt an jeder Stufe die anderen Kombinationen, die du schon kennst.</li>
+        <li><strong>Helfer:</strong> Oben steuerst du <strong>Tonart</strong>, <strong>Puls: An/Aus</strong> und <strong>Tempo (BPM)</strong>; unten liegen <strong>Tonika (Do)</strong>, <strong>Auto-Weiter</strong> (links), <strong>Nur hören</strong> und die <strong>Kategorie-Prüfung</strong>.</li>
+      </ul>
+
+      <h3>Melodien vergleichen und beschreiben</h3>
+      <p><strong>Fehlerhören:</strong> Vergleiche A mit B. In Stufe 3 bilden je zwei Schläge einen Takt. In Stufe 5 hörst du nur eine Fassung. Zähle die Noten von links und finde den falschen Ton.</p>
+      <p><strong>Musikalische Merkmale:</strong> Wird die Phrase lauter oder leiser? Achte bei der Artikulation auf Lücken und beim Tempo auf die Abstände zwischen den Tonanfängen. Die Terz über dem Schlusston hilft dir, Dur und Moll zu unterscheiden.</p>
+
+      <h3>Mehrstimmig, Jazz und Singen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Stimmen heraushören:</strong> Mehrere Stimmen erklingen zusammen. Wähle das Notenbild der angesagten Stimme.</li>
+        <li><strong>Zwei Hörfragen:</strong> Höre eine Phrase und beantworte beide Fragen, bevor du prüfst.</li>
+        <li><strong>Jazzphrasen:</strong> Kurze Jazzmotive, vom Erkennen über das Ergänzen bis zum Swing-Diktat.</li>
+        <li><strong>Eine Stimme nachsingen:</strong> Höre mehrere Stimmen und singe danach die gefragte allein. Nur die Tonfolge zählt.</li>
+        <li><strong>Melodien treffen:</strong> Lauscher spielt eine kurze Melodie vor, du singst sie nach. Über das Mikrofon bekommst du zu jedem Ton eine Rückmeldung.</li>
       </ul>
     `,
     en: `
-      <h3>Comparing phrases and identifying features</h3>
-      <p>Compare A with B. In level 3 each pair of beats forms one bar. In level 5 you hear just one version. Count from the left to find the wrong note in the score.</p>
-      <p>Is the phrase getting louder or softer? Listen for gaps to judge articulation and the time between attacks to judge tempo. The third above the final note helps you tell major from minor.</p>
-
-      <h3>Melodic dictation</h3>
+      <h3>Solving melodies by ear</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadence, Count-In &amp; Musical Staff:</strong> A fixed 4-chord progression (<code>I – vi – IV – V</code>) grounds your ear in the key, followed by a 1-bar count-in in <code>4/4</code> or <code>3/4</code> before 4–6 musical notes play with eighths, quarters, dotted quarters, half notes, and rests shown right on the staff.</li>
-        <li><strong>2. Three Selectable Styles:</strong> On the category screen, pick <strong>Rhythmic Melody</strong> (note durations appear directly on the staff while you solve pitch), <strong>Full Dictation</strong> (solve both pitch on the keyboard <em>and</em> note value — <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> — below in either order), or <strong>Steady (Basics)</strong> (4 even half notes for gentle onboarding).</li>
+        <li><strong>1. Cadence, Count-In &amp; Musical Staff:</strong> A fixed 4-chord progression (<code>I – vi – IV – V</code>) grounds your ear in the key, followed by a 1-bar count-in and a short phrase shown right on the staff.</li>
+        <li><strong>2. Selectable Styles:</strong> On the category screen, pick <strong>Rhythmic Melody</strong> (note durations appear directly on the staff while you solve pitch), <strong>Full Dictation</strong> (solve both pitch on the keyboard <em>and</em> note value — <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> — below in either order), or <strong>Steady (Basics)</strong> (even half notes for a gentle start).</li>
         <li><strong>3. Step-by-Step Staff Discovery:</strong> Once a note is fully solved, its <strong>Solfège name</strong> (or degree number <code>1–7</code>) appears below the staff and focus moves cleanly to the next question mark.</li>
         <li><strong>4. Replay &amp; Tap Notes Directly:</strong> Tap <strong>▶ Play</strong> anytime to re-hear the full phrase while solved notes stay visible. <strong>Replay Tone</strong> (or tapping a solved/current note right on the staff) isolates just that note with a short pulse reference.</li>
       </ul>
 
       <h3>Levels, Keys &amp; Controls</h3>
       <ul class="article-steps-list">
-        <li><strong>Level 1 – Do–Fa:</strong> 4–5 note phrases drawn from the lower tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>Level 2 – Sol–Do:</strong> 4–6 note phrases focused on the upper tension space (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Level 3 – Full Key:</strong> All seven Solfège degrees (<code>Do</code> through <code>Do</code>) across 4–6 notes.</li>
-        <li><strong>Category Exam, Levels 4 &amp; 5:</strong> Level 4 – Master uses the full scale in changing keys across several octaves; Level 5 is a full melody dictation (pitch &amp; rhythm, 4–6 notes).</li>
-        <li><strong>Key Modes, Octaves &amp; Helpers:</strong> Train in fixed <code>C Major</code> or random keys, and within 1 octave or across multiple registers. Above the staff, control <strong>Key</strong>, <strong>Pulse: On/Off</strong>, and <strong>Tempo (BPM)</strong>; below sit <strong>Tonic (Do)</strong>, <strong>Auto-Next</strong> (bottom left), <strong>Listen Only</strong>, plus a 5-level <strong>Category Exam</strong>.</li>
+        <li><strong>Level 1 – Do–Fa:</strong> Short phrases drawn from the lower tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Level 2 – Sol–Do:</strong> Short phrases focused on the upper tension space (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Level 3 – Full Key:</strong> All seven Solfège degrees (<code>Do</code> through <code>Do</code>).</li>
+        <li><strong>Level 4 – Harmonic Minor:</strong> The minor scale with a raised leading tone (<code>Ti</code>).</li>
+        <li><strong>Levels 5 &amp; 6 – Long Phrases:</strong> More notes and triad leaps, first in major, then in harmonic minor.</li>
+        <li><strong>Key and range:</strong> Above the level list, choose <strong>C Major / C minor</strong> or <strong>Random keys</strong>, and <strong>1 Octave</strong> or <strong>Multi-Octave</strong>. Progress counts separately for each combination. “Also practiced” on a level names the other combinations you already know.</li>
+        <li><strong>Helpers:</strong> Above the staff, control <strong>Key</strong>, <strong>Pulse: On/Off</strong>, and <strong>Tempo (BPM)</strong>; below sit <strong>Tonic (Do)</strong>, <strong>Auto-Next</strong> (bottom left), <strong>Listen Only</strong> and the <strong>Category Exam</strong>.</li>
+      </ul>
+
+      <h3>Comparing phrases and identifying features</h3>
+      <p><strong>Spot the change:</strong> Compare A with B. In level 3 each pair of beats forms one bar. In level 5 you hear just one version. Count from the left to find the wrong note in the score.</p>
+      <p><strong>Musical features:</strong> Is the phrase getting louder or softer? Listen for gaps to judge articulation and the time between attacks to judge tempo. The third above the final note helps you tell major from minor.</p>
+
+      <h3>Several voices, jazz and singing</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hear voices:</strong> Several voices sound together. Pick the notation of the voice you are asked for.</li>
+        <li><strong>Two listening questions:</strong> Listen to one phrase and answer both questions before checking.</li>
+        <li><strong>Jazz phrases:</strong> Short jazz motifs, from recognizing and completing them to swing dictation.</li>
+        <li><strong>Sing a voice back:</strong> Hear several voices, then sing the one you are asked for on your own. Only pitch order counts.</li>
+        <li><strong>Sing Melodies:</strong> Lauscher plays a short melody and you sing it back. The microphone gives you feedback on every note.</li>
       </ul>
     `,
     fr: `
-      <h3>Comparaison et caractéristiques</h3>
-      <p>Compare A et B. Au niveau 3, chaque mesure compte deux temps. Au niveau 5, tu entends une seule version. Compte depuis la gauche pour trouver la fausse note sur la partition.</p>
-      <p>Le volume augmente-t-il ou diminue-t-il ? Écoute les silences pour distinguer l’articulation et l’intervalle entre les attaques pour le tempo. La tierce au-dessus de la note finale aide à distinguer majeur et mineur.</p>
-
-      <h3>Dictée mélodique</h3>
+      <h3>Résoudre les mélodies à l’oreille</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadence, décompte &amp; vraie portée musicale :</strong> Une progression d’ancrage (<code>I – vi – IV – V</code>) fixe la tonalité, suivie d’une mesure de décompte en <code>4/4</code> ou <code>3/4</code> avant 4 à 6 notes (croches, noires, noires pointées, blanches et silences) affichées directement sur la portée.</li>
-        <li><strong>2. Trois styles au choix :</strong> Sur la page de sélection, choisissez <strong>Mélodie rythmée</strong> (les durées s’affichent déjà sur la portée pour se concentrer sur la hauteur), <strong>Dictée combinée</strong> (trouvez la hauteur au clavier <em>et</em> la valeur rythmique <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> en dessous dans n’importe quel ordre) ou <strong>Régulier (Bases)</strong> (4 blanches régulières pour démarrer).</li>
+        <li><strong>1. Cadence, décompte &amp; vraie portée musicale :</strong> Une progression d’ancrage (<code>I – vi – IV – V</code>) fixe la tonalité, suivie d’une mesure de décompte et d’une courte phrase affichée directement sur la portée.</li>
+        <li><strong>2. Styles au choix :</strong> Sur la page de sélection, choisissez <strong>Mélodie rythmée</strong> (les durées s’affichent déjà sur la portée pour se concentrer sur la hauteur), <strong>Dictée combinée</strong> (trouvez la hauteur au clavier <em>et</em> la valeur rythmique <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> en dessous dans n’importe quel ordre) ou <strong>Régulier (Bases)</strong> (des blanches régulières pour démarrer).</li>
         <li><strong>3. Résolution pas à pas sur la portée :</strong> Dès qu’une note est validée, son nom (<code>Do–Ti</code> ou chiffre de degré <code>1–7</code>) apparaît sous la portée et le curseur passe au point d’interrogation suivant.</li>
         <li><strong>4. Réécouter &amp; toucher les notes directement :</strong> Touchez <strong>▶ Écouter</strong> pour réentendre toute la phrase sans perdre votre progression. <strong>Réécouter</strong> (ou un appui direct sur une note déjà résolue ou active sur la portée) isole cette note avec un court repère rythmique.</li>
       </ul>
 
       <h3>Niveaux, tonalités &amp; commandes</h3>
       <ul class="article-steps-list">
-        <li><strong>Niveau 1 – Do–Fa :</strong> Phrases de 4 à 5 notes issues du tétracorde inférieur (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>Niveau 2 – Sol–Do :</strong> Phrases de 4 à 6 notes sur la moitié supérieure (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Niveau 3 – Tonalité complète :</strong> Les sept degrés (<code>Do</code> à <code>Do</code>) sur 4 à 6 notes.</li>
-        <li><strong>Examen de catégorie, niveaux 4 &amp; 5 :</strong> le niveau 4 – Maître utilise toute la gamme dans des tonalités changeantes sur plusieurs octaves ; le niveau 5 est une dictée mélodique combinée (hauteur &amp; rythme, 4 à 6 notes).</li>
-        <li><strong>Tonalités, octaves &amp; aides :</strong> Entraînez-vous en <code>Do majeur</code> ou dans des tonalités aléatoires, sur 1 ou plusieurs octaves. En haut, réglez <strong>Tonalité</strong>, <strong>Pulsation : Oui/Non</strong> et <strong>Tempo (BPM)</strong> ; en bas se trouvent <strong>Tonique (Do)</strong>, <strong>Suivant auto</strong> (à gauche), <strong>Écoute seule</strong> ainsi que l’<strong>Examen</strong> à 5 niveaux.</li>
+        <li><strong>Niveau 1 – Do–Fa :</strong> Phrases courtes issues du tétracorde inférieur (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Niveau 2 – Sol–Do :</strong> Phrases courtes sur la moitié supérieure (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Niveau 3 – Tonalité complète :</strong> Les sept degrés (<code>Do</code> à <code>Do</code>).</li>
+        <li><strong>Niveau 4 – Mineur harmonique :</strong> La gamme mineure avec sensible haussée (<code>Ti</code>).</li>
+        <li><strong>Niveaux 5 &amp; 6 – Phrases longues :</strong> Plus de notes et des sauts d’accord, d’abord en majeur, puis en mineur harmonique.</li>
+        <li><strong>Tonalité et étendue :</strong> Au-dessus de la liste des niveaux, choisissez <strong>Do majeur / Do mineur</strong> ou <strong>Tonalités aléatoires</strong>, puis <strong>1 octave</strong> ou <strong>Plusieurs octaves</strong>. La progression compte séparément pour chaque combinaison. « Déjà travaillé » indique à chaque niveau les autres combinaisons que vous connaissez déjà.</li>
+        <li><strong>Aides :</strong> En haut, réglez <strong>Tonalité</strong>, <strong>Pulsation : Oui/Non</strong> et <strong>Tempo (BPM)</strong> ; en bas se trouvent <strong>Tonique (Do)</strong>, <strong>Suivant auto</strong> (à gauche), <strong>Écoute seule</strong> et l’<strong>Examen de catégorie</strong>.</li>
+      </ul>
+
+      <h3>Comparaison et caractéristiques</h3>
+      <p><strong>Repérer le changement :</strong> Compare A et B. Au niveau 3, chaque mesure compte deux temps. Au niveau 5, tu entends une seule version. Compte depuis la gauche pour trouver la fausse note sur la partition.</p>
+      <p><strong>Caractéristiques musicales :</strong> Le volume augmente-t-il ou diminue-t-il ? Écoute les silences pour distinguer l’articulation et l’intervalle entre les attaques pour le tempo. La tierce au-dessus de la note finale aide à distinguer majeur et mineur.</p>
+
+      <h3>Plusieurs voix, jazz et chant</h3>
+      <ul class="article-steps-list">
+        <li><strong>Repérer une voix :</strong> Plusieurs voix résonnent ensemble. Choisissez la partition de la voix demandée.</li>
+        <li><strong>Deux questions d’écoute :</strong> Écoutez une phrase et répondez aux deux questions avant de vérifier.</li>
+        <li><strong>Phrases jazz :</strong> De courts motifs de jazz : les reconnaître, les compléter, puis les écrire en dictée swing.</li>
+        <li><strong>Rechanter une voix :</strong> Écoutez plusieurs voix, puis chantez sans accompagnement celle qui est demandée. Seule la suite des notes compte.</li>
+        <li><strong>Chanter les mélodies :</strong> Lauscher joue une courte mélodie et vous la chantez à votre tour. Le micro vous donne un retour sur chaque note.</li>
       </ul>
     `,
     es: `
-      <h3>Comparación y rasgos musicales</h3>
-      <p>Compara A con B. En el nivel 3 cada compás tiene dos pulsos. En el nivel 5 escuchas una sola versión. Cuenta desde la izquierda para localizar la nota incorrecta en la partitura.</p>
-      <p>¿Sube o baja el volumen? Escucha las pausas para reconocer la articulación y el tiempo entre ataques para el tempo. La tercera sobre la nota final ayuda a distinguir mayor y menor.</p>
-
-      <h3>Dictado melódico</h3>
+      <h3>Resolver melodías de oído</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadencia, cuenta previa &amp; pentagrama real:</strong> Una progresión de anclaje (<code>I – vi – IV – V</code>) fija la tonalidad, seguida de un compás de cuenta previa en <code>4/4</code> o <code>3/4</code> antes de 4 a 6 notas (corcheas, negras, negras con puntillo, blancas y silencios) que se muestran directamente en el pentagrama.</li>
-        <li><strong>2. Tres estilos a elegir:</strong> En la página de selección, elige <strong>Melodía rítmica</strong> (las duraciones ya se muestran en el pentagrama para concentrarte en la altura), <strong>Dictado combinado</strong> (encuentra la altura en el teclado <em>y</em> la figura rítmica <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> debajo, en cualquier orden) o <strong>Regular (bases)</strong> (4 blancas regulares para empezar).</li>
+        <li><strong>1. Cadencia, cuenta previa &amp; pentagrama real:</strong> Una progresión de anclaje (<code>I – vi – IV – V</code>) fija la tonalidad, seguida de un compás de cuenta previa y de una frase corta que se muestra directamente en el pentagrama.</li>
+        <li><strong>2. Estilos a elegir:</strong> En la página de selección, elige <strong>Melodía rítmica</strong> (las duraciones ya se muestran en el pentagrama para concentrarte en la altura), <strong>Dictado combinado</strong> (encuentra la altura en el teclado <em>y</em> la figura rítmica <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> debajo, en cualquier orden) o <strong>Regular (bases)</strong> (blancas regulares para empezar).</li>
         <li><strong>3. Resolución paso a paso en el pentagrama:</strong> En cuanto se valida una nota, su nombre (<code>Do–Ti</code> o número de grado <code>1–7</code>) aparece bajo el pentagrama y el cursor pasa al siguiente signo de interrogación.</li>
         <li><strong>4. Volver a escuchar &amp; tocar las notas directamente:</strong> Toca <strong>▶ Escuchar</strong> para oír de nuevo toda la frase sin perder tu progreso. <strong>Repetir</strong> (o tocar directamente una nota ya resuelta o activa en el pentagrama) aísla esa nota con una breve referencia rítmica.</li>
       </ul>
 
       <h3>Niveles, tonalidades &amp; controles</h3>
       <ul class="article-steps-list">
-        <li><strong>Nivel 1 – Do–Fa:</strong> Frases de 4 a 5 notas del tetracordo inferior (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>Nivel 2 – Sol–Do:</strong> Frases de 4 a 6 notas sobre la mitad superior (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Nivel 3 – Tonalidad completa:</strong> Los siete grados (<code>Do</code> a <code>Do</code>) en 4 a 6 notas.</li>
-        <li><strong>Examen de categoría, niveles 4 y 5:</strong> el nivel 4 – Maestro usa toda la escala en tonalidades cambiantes y en varias octavas; el nivel 5 es un dictado melódico combinado (altura y ritmo, 4 a 6 notas).</li>
-        <li><strong>Tonalidades, octavas &amp; ayudas:</strong> Practica en <code>Do mayor</code> o en tonalidades aleatorias, en 1 o varias octavas. Arriba, ajusta <strong>Tonalidad</strong>, <strong>Pulso: sí/no</strong> y <strong>Tempo (BPM)</strong>; abajo están <strong>Tónica (Do)</strong>, <strong>Siguiente automático</strong> (a la izquierda), <strong>Solo escucha</strong> y el <strong>Examen</strong> de 5 niveles.</li>
+        <li><strong>Nivel 1 – Do–Fa:</strong> Frases cortas del tetracordo inferior (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Nivel 2 – Sol–Do:</strong> Frases cortas sobre la mitad superior (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Nivel 3 – Tonalidad completa:</strong> Los siete grados (<code>Do</code> a <code>Do</code>).</li>
+        <li><strong>Nivel 4 – Menor armónica:</strong> La escala menor con la sensible elevada (<code>Ti</code>).</li>
+        <li><strong>Niveles 5 &amp; 6 – Frases largas:</strong> Más notas y saltos de tríada, primero en mayor y luego en menor armónica.</li>
+        <li><strong>Tonalidad y rango:</strong> Encima de la lista de niveles eliges <strong>Do mayor / Do menor</strong> o <strong>Tonalidades aleatorias</strong>, y <strong>1 octava</strong> o <strong>Varias octavas</strong>. El progreso cuenta por separado para cada combinación. «También practicado» indica en cada nivel las otras combinaciones que ya conoces.</li>
+        <li><strong>Ayudas:</strong> Arriba, ajusta <strong>Tonalidad</strong>, <strong>Pulso: sí/no</strong> y <strong>Tempo (BPM)</strong>; abajo están <strong>Tónica (Do)</strong>, <strong>Siguiente automático</strong> (a la izquierda), <strong>Solo escucha</strong> y el <strong>Examen de categoría</strong>.</li>
+      </ul>
+
+      <h3>Comparación y rasgos musicales</h3>
+      <p><strong>Detectar el cambio:</strong> Compara A con B. En el nivel 3 cada compás tiene dos pulsos. En el nivel 5 escuchas una sola versión. Cuenta desde la izquierda para localizar la nota incorrecta en la partitura.</p>
+      <p><strong>Rasgos musicales:</strong> ¿Sube o baja el volumen? Escucha las pausas para reconocer la articulación y el tiempo entre ataques para el tempo. La tercera sobre la nota final ayuda a distinguir mayor y menor.</p>
+
+      <h3>Varias voces, jazz y canto</h3>
+      <ul class="article-steps-list">
+        <li><strong>Escuchar voces:</strong> Suenan varias voces a la vez. Elige la partitura de la voz que se pide.</li>
+        <li><strong>Dos preguntas de escucha:</strong> Escucha una frase y responde a las dos preguntas antes de comprobar.</li>
+        <li><strong>Frases de jazz:</strong> Motivos breves de jazz: reconocerlos, completarlos y al final escribirlos en un dictado swing.</li>
+        <li><strong>Repetir una voz cantando:</strong> Escucha varias voces y luego canta sin acompañamiento la que se pide. Solo cuenta la sucesión de notas.</li>
+        <li><strong>Cantar melodías:</strong> Lauscher toca una melodía corta y tú la repites cantando. El micrófono te da una respuesta para cada nota.</li>
       </ul>
     `,
     it: `
-      <h3>Confronto e caratteristiche musicali</h3>
-      <p>Confronta A e B. Al livello 3 ogni battuta ha due pulsazioni. Al livello 5 ascolti una sola versione. Conta da sinistra per trovare la nota errata sullo spartito.</p>
-      <p>Il volume aumenta o diminuisce? Ascolta i silenzi per riconoscere l’articolazione e la distanza tra gli attacchi per il tempo. La terza sopra la nota finale aiuta a distinguere maggiore e minore.</p>
-
-      <h3>Dettato melodico</h3>
+      <h3>Risolvere melodie a orecchio</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadenza, conteggio iniziale &amp; vero pentagramma:</strong> Una progressione di ancoraggio (<code>I – vi – IV – V</code>) fissa la tonalità, seguita da una battuta di conteggio iniziale in <code>4/4</code> o <code>3/4</code> prima di 4–6 note (crome, semiminime, semiminime col punto, minime e pause) visualizzate direttamente sul pentagramma.</li>
-        <li><strong>2. Tre stili a scelta:</strong> Nella pagina di selezione scegli <strong>Melodia ritmica</strong> (le durate sono già visibili sul pentagramma per concentrarti sulle altezze), <strong>Dettato combinato</strong> (trova l’altezza sulla tastiera <em>e</em> la figura ritmica <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> sotto, in qualsiasi ordine) oppure <strong>Regolare (basi)</strong> (4 minime regolari per iniziare).</li>
+        <li><strong>1. Cadenza, conteggio iniziale &amp; vero pentagramma:</strong> Una progressione di ancoraggio (<code>I – vi – IV – V</code>) fissa la tonalità, seguita da una battuta di conteggio iniziale e da una breve frase visualizzata direttamente sul pentagramma.</li>
+        <li><strong>2. Stili a scelta:</strong> Nella pagina di selezione scegli <strong>Melodia ritmica</strong> (le durate sono già visibili sul pentagramma per concentrarti sulle altezze), <strong>Dettato combinato</strong> (trova l’altezza sulla tastiera <em>e</em> la figura ritmica <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> sotto, in qualsiasi ordine) oppure <strong>Regolare (basi)</strong> (minime regolari per iniziare).</li>
         <li><strong>3. Risoluzione passo dopo passo sul pentagramma:</strong> Non appena una nota è confermata, il suo nome (<code>Do–Ti</code> o numero di grado <code>1–7</code>) compare sotto il pentagramma e il cursore passa al punto interrogativo successivo.</li>
         <li><strong>4. Riascoltare &amp; toccare direttamente le note:</strong> Tocca <strong>▶ Ascolta</strong> per risentire tutta la frase senza perdere i tuoi progressi. <strong>Ripeti</strong> (oppure toccare direttamente una nota già risolta o attiva sul pentagramma) isola quella singola nota con un breve riferimento ritmico.</li>
       </ul>
 
       <h3>Livelli, tonalità &amp; comandi</h3>
       <ul class="article-steps-list">
-        <li><strong>Livello 1 – Do–Fa:</strong> Frasi di 4–5 note del tetracordo inferiore (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>Livello 2 – Sol–Do:</strong> Frasi di 4–6 note sulla metà superiore (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Livello 3 – Tonalità completa:</strong> Tutti e sette i gradi (da <code>Do</code> a <code>Do</code>) in 4–6 note.</li>
-        <li><strong>Esame di categoria, livelli 4 e 5:</strong> il livello 4 – Maestro usa tutta la scala in tonalità che cambiano su più ottave; il livello 5 è un dettato melodico combinato (altezza e ritmo, 4–6 note).</li>
-        <li><strong>Tonalità, ottave &amp; aiuti:</strong> Allenati in <code>Do maggiore</code> o in tonalità casuali, su 1 o più ottave. In alto regoli <strong>Tonalità</strong>, <strong>Battito: sì/no</strong> e <strong>Tempo (BPM)</strong>; sotto trovi <strong>Tonica (Do)</strong>, <strong>Avanti automatico</strong> (a sinistra), <strong>Solo ascolto</strong> e l’<strong>Esame</strong> su 5 livelli.</li>
+        <li><strong>Livello 1 – Do–Fa:</strong> Frasi brevi del tetracordo inferiore (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Livello 2 – Sol–Do:</strong> Frasi brevi sulla metà superiore (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Livello 3 – Tonalità completa:</strong> Tutti e sette i gradi (da <code>Do</code> a <code>Do</code>).</li>
+        <li><strong>Livello 4 – Minore armonica:</strong> La scala minore con la sensibile alzata (<code>Ti</code>).</li>
+        <li><strong>Livelli 5 &amp; 6 – Frasi lunghe:</strong> Più note e salti di triade, prima in maggiore, poi in minore armonica.</li>
+        <li><strong>Tonalità ed estensione:</strong> Sopra l’elenco dei livelli scegli <strong>Do maggiore / Do minore</strong> o <strong>Tonalità casuali</strong>, e <strong>1 ottava</strong> o <strong>Più ottave</strong>. I progressi contano separatamente per ogni combinazione. «Già esercitato» indica in ogni livello le altre combinazioni che conosci già.</li>
+        <li><strong>Aiuti:</strong> In alto regoli <strong>Tonalità</strong>, <strong>Battito: sì/no</strong> e <strong>Tempo (BPM)</strong>; sotto trovi <strong>Tonica (Do)</strong>, <strong>Avanti automatico</strong> (a sinistra), <strong>Solo ascolto</strong> e l’<strong>Esame di categoria</strong>.</li>
+      </ul>
+
+      <h3>Confronto e caratteristiche musicali</h3>
+      <p><strong>Trova la differenza:</strong> Confronta A e B. Al livello 3 ogni battuta ha due pulsazioni. Al livello 5 ascolti una sola versione. Conta da sinistra per trovare la nota errata sullo spartito.</p>
+      <p><strong>Caratteristiche musicali:</strong> Il volume aumenta o diminuisce? Ascolta i silenzi per riconoscere l’articolazione e la distanza tra gli attacchi per il tempo. La terza sopra la nota finale aiuta a distinguere maggiore e minore.</p>
+
+      <h3>Più voci, jazz e canto</h3>
+      <ul class="article-steps-list">
+        <li><strong>Riconosci le voci:</strong> Più voci suonano insieme. Scegli la notazione della voce richiesta.</li>
+        <li><strong>Due domande d’ascolto:</strong> Ascolta una frase e rispondi a entrambe le domande prima di verificare.</li>
+        <li><strong>Frasi jazz:</strong> Brevi motivi jazz: riconoscerli, completarli e infine scriverli in un dettato swing.</li>
+        <li><strong>Ripetere una voce cantando:</strong> Ascolta più voci, poi canta senza accompagnamento quella richiesta. Conta solo la successione delle note.</li>
+        <li><strong>Cantare le melodie:</strong> Lauscher suona una breve melodia e tu la ripeti cantando. Il microfono ti dà un riscontro per ogni nota.</li>
       </ul>
     `,
     pl: `
-      <h3>Porównywanie fraz i cechy muzyczne</h3>
-      <p>Porównaj A z B. Na poziomie 3 każdy takt ma dwa uderzenia. Na poziomie 5 słyszysz jedną wersję. Licz od lewej, aby znaleźć błędną nutę w zapisie.</p>
-      <p>Czy głośność rośnie, czy maleje? Przerwy między dźwiękami wskazują artykulację, a odstępy między ich początkami wskazują tempo. Tercja nad ostatnim dźwiękiem pomaga rozróżnić dur i moll.</p>
-
-      <h3>Dyktando melodyczne</h3>
+      <h3>Melodie ze słuchu</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadencja, odliczanie i prawdziwa pięciolinia:</strong> Progresja <code>I – vi – IV – V</code> osadza tonację, po czym następuje 1 takt odliczania w <code>4/4</code> lub <code>3/4</code> i melodia 4–6 nut (ósemki, ćwierćnuty, ćwierćnuty z kropką, półnuty i pauzy) zapisana na pięciolinii.</li>
-        <li><strong>2. Trzy style melodii:</strong> Na stronie kategorii wybierz <strong>Melodia rytmiczna</strong> (wartości nut są już widoczne na pięciolinii, skupiasz się na wysokości), <strong>Dyktando kombi</strong> (określasz wysokość na klawiaturze <em>i</em> długość <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> poniżej w dowolnej kolejności) albo <strong>Równomiernie (Baza)</strong> (4 równe półnuty na lekki start).</li>
+        <li><strong>1. Kadencja, odliczanie i prawdziwa pięciolinia:</strong> Progresja <code>I – vi – IV – V</code> osadza tonację, po czym następuje 1 takt odliczania i krótka fraza zapisana na pięciolinii.</li>
+        <li><strong>2. Style melodii do wyboru:</strong> Na stronie kategorii wybierz <strong>Melodia rytmiczna</strong> (wartości nut są już widoczne na pięciolinii, skupiasz się na wysokości), <strong>Dyktando kombi</strong> (określasz wysokość na klawiaturze <em>i</em> długość <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> poniżej w dowolnej kolejności) albo <strong>Równomiernie (Baza)</strong> (równe półnuty na lekki start).</li>
         <li><strong>3. Odkrywanie krok po kroku:</strong> Po odgadnięciu nuty jej nazwa (<code>Do–Ti</code> lub cyfra stopnia <code>1–7</code>) pojawia się pod pięciolinią, a uwaga przechodzi dalej.</li>
         <li><strong>4. Odsłuch i dotykanie nut na pięciolinii:</strong> Klikaj <strong>▶ Odtwórz</strong>, aby powtórzyć całą frazę bez utraty postępu. <strong>Powtórz dźwięk</strong> (lub dotknięcie odgadniętej albo aktywnej nuty bezpośrednio na pięciolinii) odtwarza ten jeden dźwięk z krótkim pulsem odniesienia.</li>
       </ul>
 
       <h3>Poziomy, tonacje i sterowanie</h3>
       <ul class="article-steps-list">
-        <li><strong>Poziom 1 — Do–Fa:</strong> Frazy 4–5-nutowe w dolnym tetrachordzie (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>Poziom 2 — Sol–Do:</strong> Frazy 4–6-nutowe w górnym rejestrze (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Poziom 3 — Cała gama:</strong> Wszystkie siedem stopni (od <code>Do</code> do <code>Do</code>) w frazach 4–6-nutowych.</li>
-        <li><strong>Egzamin kategorii, poziomy 4 i 5:</strong> poziom 4 — Mistrz obejmuje całą gamę w zmiennych tonacjach i kilku oktawach; poziom 5 to dyktando kombi (wysokość i rytm, 4–6 nut).</li>
-        <li><strong>Tonacje, oktawy i pomoce:</strong> Ćwicz w stałym <code>C-dur</code> lub losowych tonacjach, w jednej lub wielu oktawach. U góry ustawisz <strong>Tonację</strong>, <strong>Puls: Wł./Wył.</strong> i <strong>Tempo (BPM)</strong>; u dołu czekają <strong>Tonika (Do)</strong>, przycisk <strong>Autonastępne</strong> (po lewej), <strong>Tylko słuchaj</strong> oraz 5-poziomowy <strong>Egzamin kategorii</strong>.</li>
+        <li><strong>Poziom 1 — Do–Fa:</strong> Krótkie frazy w dolnym tetrachordzie (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Poziom 2 — Sol–Do:</strong> Krótkie frazy w górnym rejestrze (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Poziom 3 — Cała gama:</strong> Wszystkie siedem stopni (od <code>Do</code> do <code>Do</code>).</li>
+        <li><strong>Poziom 4 — Molowa harmoniczna:</strong> Gama molowa z podwyższonym dźwiękiem prowadzącym (<code>Ti</code>).</li>
+        <li><strong>Poziomy 5 i 6 — Długie frazy:</strong> Więcej nut i skoki po trójdźwięku, najpierw w dur, potem w moll harmonicznym.</li>
+        <li><strong>Tonacja i zakres:</strong> Nad listą poziomów wybierasz <strong>C-dur / c-moll</strong> lub <strong>Losowe tonacje</strong> oraz <strong>1 oktawa</strong> lub <strong>Wiele oktaw</strong>. Postęp liczy się osobno dla każdej kombinacji. „Ćwiczone też” pokazuje przy każdym poziomie inne kombinacje, które już znasz.</li>
+        <li><strong>Pomoce:</strong> U góry ustawisz <strong>Tonację</strong>, <strong>Puls: Wł./Wył.</strong> i <strong>Tempo (BPM)</strong>; u dołu czekają <strong>Tonika (Do)</strong>, <strong>Autonastępne</strong> (po lewej), <strong>Tylko słuchaj</strong> oraz <strong>Egzamin kategorii</strong>.</li>
+      </ul>
+
+      <h3>Porównywanie fraz i cechy muzyczne</h3>
+      <p><strong>Znajdź zmianę:</strong> Porównaj A z B. Na poziomie 3 każdy takt ma dwa uderzenia. Na poziomie 5 słyszysz jedną wersję. Licz od lewej, aby znaleźć błędną nutę w zapisie.</p>
+      <p><strong>Cechy muzyczne:</strong> Czy głośność rośnie, czy maleje? Przerwy między dźwiękami wskazują artykulację, a odstępy między ich początkami wskazują tempo. Tercja nad ostatnim dźwiękiem pomaga rozróżnić dur i moll.</p>
+
+      <h3>Kilka głosów, jazz i śpiew</h3>
+      <ul class="article-steps-list">
+        <li><strong>Wyłap głos:</strong> Kilka głosów brzmi razem. Wybierz zapis głosu, o który pyta zadanie.</li>
+        <li><strong>Dwa pytania słuchowe:</strong> Posłuchaj frazy i odpowiedz na oba pytania, zanim sprawdzisz.</li>
+        <li><strong>Frazy jazzowe:</strong> Krótkie motywy jazzowe: rozpoznawanie, uzupełnianie i na końcu dyktando swingowe.</li>
+        <li><strong>Powtórz głos śpiewem:</strong> Posłuchaj kilku głosów, a potem zaśpiewaj ten wskazany bez akompaniamentu. Liczy się tylko kolejność dźwięków.</li>
+        <li><strong>Powtarzaj melodie:</strong> Lauscher gra krótką melodię, a Ty ją powtarzasz głosem. Mikrofon ocenia każdy dźwięk.</li>
       </ul>
     `,
     tr: `
-      <h3>Karşılaştırma ve müzikal özellikler</h3>
-      <p>A ile B’yi karşılaştır. 3. seviyede her ölçü iki vuruştur. 5. seviyede tek bir yorum dinlersin. Yanlış notayı bulmak için soldan say.</p>
-      <p>Ses gürleşiyor mu, hafifliyor mu? Artikülasyon için boşlukları, tempo için ses başlangıçları arasındaki süreyi dinle. Son sesin üzerindeki üçlü, majör ve minörü ayırt etmene yardımcı olur.</p>
-
-      <h3>Melodi diktesi</h3>
+      <h3>Melodileri kulaktan çözmek</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadans, ön sayım &amp; gerçek dizek:</strong> Bir sabitleme yürüyüşü (<code>I – vi – IV – V</code>) tonu kurar; ardından <code>4/4</code> veya <code>3/4</code>'te bir ölçülük ön sayım ve doğrudan dizekte görünen 4–6 nota (sekizlik, dörtlük, noktalı dörtlük, ikilik ve suslar) gelir.</li>
-        <li><strong>2. Üç stil seçeneği:</strong> Seçim sayfasında <strong>Ritmik melodi</strong> (perdelere odaklanman için süreler dizekte hazırdır), <strong>Birleşik dikte</strong> (klavyeden perdeyi <em>ve</em> alttan ritim değerini <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> istediğin sırayla bul) veya <strong>Düzenli (temel)</strong> (başlangıç için 4 eşit ikilik nota) arasında seçim yap.</li>
+        <li><strong>1. Kadans, ön sayım &amp; gerçek dizek:</strong> Bir sabitleme yürüyüşü (<code>I – vi – IV – V</code>) tonu kurar; ardından bir ölçülük ön sayım ve doğrudan dizekte görünen kısa bir cümle gelir.</li>
+        <li><strong>2. Stil seçenekleri:</strong> Seçim sayfasında <strong>Ritmik melodi</strong> (perdelere odaklanman için süreler dizekte hazırdır), <strong>Birleşik dikte</strong> (klavyeden perdeyi <em>ve</em> alttan ritim değerini <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> istediğin sırayla bul) veya <strong>Düzenli (temel)</strong> (başlangıç için eşit ikilik notalar) arasında seçim yap.</li>
         <li><strong>3. Dizekte adım adım çözüm:</strong> Bir nota doğrulandığı anda adı (<code>Do–Ti</code> veya derece numarası <code>1–7</code>) dizeğin altında belirir ve imleç bir sonraki soru işaretine geçer.</li>
         <li><strong>4. Tekrar dinleme &amp; notalara doğrudan dokunma:</strong> İlerlemeni kaybetmeden tüm cümleyi yeniden dinlemek için <strong>▶ Dinle</strong>'ye dokun. <strong>Tekrarla</strong> (veya dizekte çözülmüş ya da aktif bir notaya doğrudan dokunmak) o tek notayı kısa bir ritmik referansla yalıtır.</li>
       </ul>
 
       <h3>Seviyeler, tonlar &amp; kontroller</h3>
       <ul class="article-steps-list">
-        <li><strong>Seviye 1 – Do–Fa:</strong> Alt dörtlüden (<code>Do, Re, Mi, Fa</code>) 4–5 notalık cümleler.</li>
-        <li><strong>Seviye 2 – Sol–Do:</strong> Üst yarıdan (<code>Sol, La, Ti, Do</code>) 4–6 notalık cümleler.</li>
-        <li><strong>Seviye 3 – Tam ton:</strong> 4–6 notada yedi derecenin tamamı (<code>Do</code>'dan <code>Do</code>'ya).</li>
-        <li><strong>Kategori sınavı, seviye 4 ve 5:</strong> Seviye 4 – Usta, değişen tonlarda ve birden fazla oktavda dizinin tamamını kullanır; seviye 5 birleşik bir melodi diktesidir (perde ve ritim, 4–6 nota).</li>
-        <li><strong>Tonlar, oktavlar &amp; yardımcılar:</strong> <code>Do majör</code> veya rastgele tonlarda, 1 ya da birden fazla oktavda çalış. Üstte <strong>Ton</strong>, <strong>Vuruş: açık/kapalı</strong> ve <strong>Tempo (BPM)</strong> ayarlanır; altta <strong>Tonik (Do)</strong>, <strong>Otomatik İleri</strong> (solda), <strong>Yalnızca Dinle</strong> ve 5 seviyeli <strong>Sınav</strong> yer alır.</li>
+        <li><strong>Seviye 1 – Do–Fa:</strong> Alt dörtlüden (<code>Do, Re, Mi, Fa</code>) kısa cümleler.</li>
+        <li><strong>Seviye 2 – Sol–Do:</strong> Üst yarıdan (<code>Sol, La, Ti, Do</code>) kısa cümleler.</li>
+        <li><strong>Seviye 3 – Tam ton:</strong> Yedi derecenin tamamı (<code>Do</code>'dan <code>Do</code>'ya).</li>
+        <li><strong>Seviye 4 – Armonik Minör:</strong> Yeden sesi yükseltilmiş minör dizi (<code>Ti</code>).</li>
+        <li><strong>Seviye 5 &amp; 6 – Uzun cümleler:</strong> Daha çok nota ve üçlü akor atlamaları, önce majörde, sonra armonik minörde.</li>
+        <li><strong>Ton ve genişlik:</strong> Seviye listesinin üstünde <strong>Do Majör / Do Minör</strong> veya <strong>Rastgele tonlar</strong> ile <strong>1 Oktav</strong> veya <strong>Birden fazla oktav</strong> seçersin. İlerleme her birleşim için ayrı sayılır. “Çalışılan diğerleri” her seviyede daha önce çalıştığın diğer birleşimleri gösterir.</li>
+        <li><strong>Yardımcılar:</strong> Üstte <strong>Ton</strong>, <strong>Vuruş: açık/kapalı</strong> ve <strong>Tempo (BPM)</strong> ayarlanır; altta <strong>Tonik (Do)</strong>, <strong>Otomatik İleri</strong> (solda), <strong>Yalnızca Dinle</strong> ve <strong>Kategori Sınavı</strong> yer alır.</li>
+      </ul>
+
+      <h3>Karşılaştırma ve müzikal özellikler</h3>
+      <p><strong>Değişikliği bul:</strong> A ile B’yi karşılaştır. 3. seviyede her ölçü iki vuruştur. 5. seviyede tek bir yorum dinlersin. Yanlış notayı bulmak için soldan say.</p>
+      <p><strong>Müzikal özellikler:</strong> Ses gürleşiyor mu, hafifliyor mu? Artikülasyon için boşlukları, tempo için ses başlangıçları arasındaki süreyi dinle. Son sesin üzerindeki üçlü, majör ve minörü ayırt etmene yardımcı olur.</p>
+
+      <h3>Çok seslilik, caz ve şarkı söyleme</h3>
+      <ul class="article-steps-list">
+        <li><strong>Sesleri ayırt et:</strong> Birkaç ses birlikte duyulur. Sorulan sesin notasını seç.</li>
+        <li><strong>İki dinleme sorusu:</strong> Bir cümle dinle ve kontrol etmeden önce iki soruyu da cevapla.</li>
+        <li><strong>Caz cümleleri:</strong> Kısa caz motifleri: tanıma, tamamlama ve en sonunda swing diktesi.</li>
+        <li><strong>Bir partiyi tekrarla:</strong> Birkaç sesi dinle, sonra sorulan sesi eşliksiz söyle. Yalnızca ses sırası sayılır.</li>
+        <li><strong>Melodiyi tekrarla:</strong> Lauscher kısa bir melodi çalar, sen de söyleyerek tekrarlarsın. Mikrofon her nota için geri bildirim verir.</li>
       </ul>
     `,
     uk: `
-      <h3>Порівняння фраз і музичні ознаки</h3>
-      <p>Порівняй A і B. На рівні 3 у кожному такті дві долі. На рівні 5 звучить один варіант. Рахуй зліва, щоб знайти хибну ноту в записі.</p>
-      <p>Гучність зростає чи спадає? Для артикуляції слухай паузи, для темпу — час між початками звуків. Терція над останнім звуком допомагає розрізнити мажор і мінор.</p>
-
-      <h3>Мелодичний диктант</h3>
+      <h3>Мелодії на слух</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Каданс, відлік і справжній нотний стан:</strong> Послідовність <code>I – vi – IV – V</code> фіксує тональність, далі йде 1 такт відліку в розмірі <code>4/4</code> або <code>3/4</code>, а потім 4–6 нот (восьмі, чверті, чверті з крапкою, половинні та паузи), видимі на нотному стані.</li>
-        <li><strong>2. Три стилі мелодій:</strong> На сторінці категорії обирай <strong>Ритмічна мелодія</strong> (тривалості вже показано на стані, фокус на висоті), <strong>Комбо-диктант</strong> (визначаєш висоту на клавіатурі <em>і</em> тривалість <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> унизу в будь-якому порядку) або <strong>Рівномірно (База)</strong> (4 рівні половинні ноти для старту).</li>
+        <li><strong>1. Каданс, відлік і справжній нотний стан:</strong> Послідовність <code>I – vi – IV – V</code> фіксує тональність, далі йде 1 такт відліку, а потім коротка фраза, яку видно на нотному стані.</li>
+        <li><strong>2. Стилі мелодій на вибір:</strong> На сторінці категорії обирай <strong>Ритмічна мелодія</strong> (тривалості вже показано на стані, фокус на висоті), <strong>Комбо-диктант</strong> (визначаєш висоту на клавіатурі <em>і</em> тривалість <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> унизу в будь-якому порядку) або <strong>Рівномірно (База)</strong> (рівні половинні ноти для старту).</li>
         <li><strong>3. Послідовне розкриття на нотоносці:</strong> Щойно нота розгадана, її назва (<code>Do–Ti</code> або цифра ступеня <code>1–7</code>) з’являється під нотним станом, а фокус іде до наступного знака питання.</li>
         <li><strong>4. Повтор і натискання на ноти:</strong> Натискай <strong>▶ Слухати</strong>, щоб почути всю фразу без втрати прогресу. <strong>Ще раз ноту</strong> (або клік по вже розгаданій чи поточній ноті на стані) програє окремо цей звук із коротким пульсом.</li>
       </ul>
 
       <h3>Рівні, тональності та керування</h3>
       <ul class="article-steps-list">
-        <li><strong>Рівень 1 — Do–Fa:</strong> Фрази з 4–5 нот у нижньому тетрахорді (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>Рівень 2 — Sol–Do:</strong> Фрази з 4–6 нот у верхньому діапазоні (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Рівень 3 — Уся тональність:</strong> Усі сім ступенів (від <code>Do</code> до <code>Do</code>) у фразах з 4–6 нот.</li>
-        <li><strong>Іспит категорії, рівні 4 і 5:</strong> рівень 4 — Майстер охоплює всю гаму в змінних тональностях і кількох октавах; рівень 5 — комбо-диктант мелодії (висота й ритм, 4–6 нот).</li>
-        <li><strong>Тональності, октави й помічники:</strong> Тренуйся в <code>до мажорі</code> чи змінних тональностях, в одній або кількох октавах. Угорі керуй <strong>Тональністю</strong>, <strong>Пульсом</strong> і <strong>Темпом (BPM)</strong>; унизу є <strong>Тоніка (Do)</strong>, кнопка <strong>Авто-переходу</strong> (ліворуч), <strong>Лише слухати</strong> та 5-рівневий <strong>Іспит категорії</strong>.</li>
+        <li><strong>Рівень 1 — Do–Fa:</strong> Короткі фрази в нижньому тетрахорді (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Рівень 2 — Sol–Do:</strong> Короткі фрази у верхньому діапазоні (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Рівень 3 — Уся тональність:</strong> Усі сім ступенів (від <code>Do</code> до <code>Do</code>).</li>
+        <li><strong>Рівень 4 — Гармонічний мінор:</strong> Мінорна гама з підвищеним ввідним тоном (<code>Ti</code>).</li>
+        <li><strong>Рівні 5 і 6 — Довгі фрази:</strong> Більше нот і стрибки по тризвуку, спершу в мажорі, потім у гармонічному мінорі.</li>
+        <li><strong>Тональність і діапазон:</strong> Над списком рівнів вибираєш <strong>До мажор / До мінор</strong> або <strong>Випадкові тональності</strong>, а також <strong>1 октава</strong> або <strong>Кілька октав</strong>. Поступ рахується окремо для кожної комбінації. «Також опрацьовано» показує біля кожного рівня інші комбінації, які ти вже знаєш.</li>
+        <li><strong>Помічники:</strong> Угорі керуй <strong>Тональністю</strong>, <strong>Пульсом</strong> і <strong>Темпом (BPM)</strong>; унизу є <strong>Тоніка (Do)</strong>, <strong>Авто-перехід</strong> (ліворуч), <strong>Лише слухати</strong> та <strong>Іспит категорії</strong>.</li>
+      </ul>
+
+      <h3>Порівняння фраз і музичні ознаки</h3>
+      <p><strong>Знайди зміну:</strong> Порівняй A і B. На рівні 3 у кожному такті дві долі. На рівні 5 звучить один варіант. Рахуй зліва, щоб знайти хибну ноту в записі.</p>
+      <p><strong>Музичні ознаки:</strong> Гучність зростає чи спадає? Для артикуляції слухай паузи, для темпу — час між початками звуків. Терція над останнім звуком допомагає розрізнити мажор і мінор.</p>
+
+      <h3>Кілька голосів, джаз і спів</h3>
+      <ul class="article-steps-list">
+        <li><strong>Вирізняй голоси:</strong> Кілька голосів звучать разом. Вибери нотний запис голосу, про який запитують.</li>
+        <li><strong>Два запитання на слух:</strong> Послухай фразу й дай відповідь на обидва запитання, перш ніж перевіряти.</li>
+        <li><strong>Джазові фрази:</strong> Короткі джазові мотиви: спершу розпізнати, потім доповнити, а наприкінці записати свінговий диктант.</li>
+        <li><strong>Проспівай один голос:</strong> Послухай кілька голосів, а потім проспівай потрібний без супроводу. Важлива лише послідовність звуків.</li>
+        <li><strong>Повторюй мелодії:</strong> Lauscher грає коротку мелодію, а ти повторюєш її голосом. Мікрофон оцінює кожен звук.</li>
       </ul>
     `,
     ur: `
-      <h3>دھنوں کا موازنہ اور خصوصیات</h3>
-      <p>A اور B کا موازنہ کریں۔ سطح 3 پر ہر میزان میں دو ضربیں ہیں۔ سطح 5 پر صرف ایک دھن سنائی دیتی ہے۔ غلط سُر تلاش کرنے کے لیے بائیں سے گنیں۔</p>
-      <p>کیا آواز بلند ہو رہی ہے یا مدھم؟ ادائیگی کے لیے وقفوں اور رفتار کے لیے سُروں کی شروعات کے درمیان وقت پر توجہ دیں۔ آخری سُر سے اوپر کا تیسرا سُر میجر اور مائنر میں فرق بتاتا ہے۔</p>
-
-      <h3>دھن کی املا</h3>
+      <h3>دھنیں سن کر حل کرنا</h3>
       <ul class="article-steps-list">
-        <li><strong>1. کیڈینس، گنتی اور اصلی میوزک اسٹاف:</strong> سلسلہ (<code>I – vi – IV – V</code>) کان کو کلید میں جماتا ہے، پھر <code>4/4</code> یا <code>3/4</code> گنتی کے بعد 4–6 نوٹس اسٹاف پر نظر آتے اور بجتے ہیں۔</li>
-        <li><strong>2. تین قابلِ انتخاب انداز:</strong> چنیں <strong>ردھمک دھن</strong> (لمبائی اسٹاف پر نظر آتی ہے، آپ سُر پہچانتے ہیں)، <strong>مکمل ڈکٹیشن</strong> (کی بورڈ پر سُر <em>اور</em> نیچے نوٹ کا دورانیہ <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> کسی بھی ترتیب میں حل کریں) یا <strong>یکساں (بنیادی)</strong> (4 سادہ ہاف نوٹس)۔</li>
+        <li><strong>1. کیڈینس، گنتی اور اصلی میوزک اسٹاف:</strong> سلسلہ (<code>I – vi – IV – V</code>) کان کو کلید میں جماتا ہے، پھر ایک بار گنتی کے بعد ایک مختصر فقرہ بجتا اور اسٹاف پر نظر آتا ہے۔</li>
+        <li><strong>2. قابلِ انتخاب انداز:</strong> چنیں <strong>ردھمک دھن</strong> (لمبائی اسٹاف پر نظر آتی ہے، آپ سُر پہچانتے ہیں)، <strong>مکمل ڈکٹیشن</strong> (کی بورڈ پر سُر <em>اور</em> نیچے نوٹ کا دورانیہ <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> کسی بھی ترتیب میں حل کریں) یا <strong>یکساں (بنیادی)</strong> (سادہ ہاف نوٹس)۔</li>
         <li><strong>3. اسٹاف پر قدم بہ قدم دریافت:</strong> ہر نوٹ حل ہونے پر اس کا نام (<code>Do–Ti</code> یا درجہ نمبر <code>1–7</code>) نیچے ظاہر ہوتا اور اگلا سوالیہ نشان فعال ہو جاتا ہے۔</li>
         <li><strong>4. دوبارہ سنیں اور نوٹس پر ٹیپ کریں:</strong> <strong>▶ چلائیں</strong> دبا کر پوری دھن سنیں، یا <strong>سُر دوبارہ سنیں</strong> (یا اسٹاف پر حل شدہ/موجودہ نوٹ پر ٹیپ) سے صرف اس ایک نوٹ کو سنیں۔</li>
       </ul>
 
       <h3>لیولز، کلیدیں اور کنٹرولز</h3>
       <ul class="article-steps-list">
-        <li><strong>لیول 1 – Do–Fa:</strong> زیریں ٹیٹرا کارڈ (<code>Do, Re, Mi, Fa</code>) سے 4–5 نوٹس۔</li>
-        <li><strong>لیول 2 – Sol–Do:</strong> بالائی حصے (<code>Sol, La, Ti, Do</code>) سے 4–6 نوٹس۔</li>
-        <li><strong>لیول 3 – مکمل کلید:</strong> تمام سات درجات (<code>Do</code> تا <code>Do</code>) پر 4–6 نوٹس۔</li>
-        <li><strong>زمرہ امتحان، لیول 4 اور 5:</strong> لیول 4 – ماسٹر بدلتی کلیدوں اور کئی آکٹیو میں پورا اسکیل استعمال کرتا ہے؛ لیول 5 مکمل دھن ڈکٹیشن ہے (سُر اور ردھم، 4–6 نوٹس)۔</li>
-        <li><strong>کلیدیں، آکٹیو اور مددگار بٹن:</strong> <code>C میجر</code> یا بدلتی کلیدوں اور ایک یا متعدد آکٹیو میں مشق کریں۔ اوپر <strong>کلید</strong>، <strong>نبض: آن/آف</strong> اور <strong>ٹیمپو (BPM)</strong> بدلیں؛ نیچے <strong>ٹانک (Do)</strong>، بائیں جانب <strong>خودکار اگلا</strong> بٹن، <strong>صرف سنیں</strong> اور 5 سطحی <strong>زمرہ امتحان</strong> موجود ہیں۔</li>
+        <li><strong>لیول 1 – Do–Fa:</strong> زیریں ٹیٹرا کارڈ (<code>Do, Re, Mi, Fa</code>) سے مختصر فقرے۔</li>
+        <li><strong>لیول 2 – Sol–Do:</strong> بالائی حصے (<code>Sol, La, Ti, Do</code>) سے مختصر فقرے۔</li>
+        <li><strong>لیول 3 – مکمل کلید:</strong> تمام سات درجات (<code>Do</code> تا <code>Do</code>)۔</li>
+        <li><strong>لیول 4 – ہارمونک مائنر:</strong> مائنر اسکیل، بلند کیے گئے لیڈنگ ٹون (<code>Ti</code>) کے ساتھ۔</li>
+        <li><strong>لیول 5 اور 6 – طویل فقرے:</strong> زیادہ سُر اور سہ سُری کورڈ کی چھلانگیں، پہلے میجر میں، پھر ہارمونک مائنر میں۔</li>
+        <li><strong>کلید اور دائرہ کار:</strong> سطحوں کی فہرست کے اوپر <strong>C میجر / C مائنر</strong> یا <strong>بے ترتیب سُر</strong> اور <strong>1 آکٹیو</strong> یا <strong>کئی آکٹیو</strong> چنیں۔ ہر امتزاج کی پیش رفت الگ گنی جاتی ہے۔ «مزید مشق شدہ» ہر سطح پر وہ دوسرے امتزاج دکھاتا ہے جن کی آپ مشق کر چکے ہیں۔</li>
+        <li><strong>مددگار بٹن:</strong> اوپر <strong>کلید</strong>، <strong>نبض: آن/آف</strong> اور <strong>ٹیمپو (BPM)</strong> بدلیں؛ نیچے <strong>ٹانک (Do)</strong>، بائیں جانب <strong>خودکار اگلا</strong>، <strong>صرف سنیں</strong> اور <strong>زمرہ امتحان</strong> موجود ہیں۔</li>
+      </ul>
+
+      <h3>دھنوں کا موازنہ اور خصوصیات</h3>
+      <p><strong>تبدیلی پہچانیں:</strong> A اور B کا موازنہ کریں۔ سطح 3 پر ہر میزان میں دو ضربیں ہیں۔ سطح 5 پر صرف ایک دھن سنائی دیتی ہے۔ غلط سُر تلاش کرنے کے لیے بائیں سے گنیں۔</p>
+      <p><strong>موسیقی کی خصوصیات:</strong> کیا آواز بلند ہو رہی ہے یا مدھم؟ ادائیگی کے لیے وقفوں اور رفتار کے لیے سُروں کی شروعات کے درمیان وقت پر توجہ دیں۔ آخری سُر سے اوپر کا تیسرا سُر میجر اور مائنر میں فرق بتاتا ہے۔</p>
+
+      <h3>کئی آوازیں، جاز اور گانا</h3>
+      <ul class="article-steps-list">
+        <li><strong>آوازیں پہچانیں:</strong> کئی آوازیں ایک ساتھ بجتی ہیں۔ پوچھی گئی آواز کی نوٹیشن چنیں۔</li>
+        <li><strong>سن کر دو سوال:</strong> ایک فقرہ سنیں اور جانچنے سے پہلے دونوں سوالوں کا جواب دیں۔</li>
+        <li><strong>جاز فقرے:</strong> جاز کے مختصر موٹیف: پہلے پہچاننا، پھر مکمل کرنا اور آخر میں سوئنگ ڈکٹیشن۔</li>
+        <li><strong>ایک آواز سن کر گاؤ:</strong> کئی آوازیں سنیں، پھر پوچھی گئی آواز اکیلے گائیں۔ صرف سُروں کی ترتیب گنی جاتی ہے۔</li>
+        <li><strong>دھنیں دہرائیں:</strong> Lauscher ایک مختصر دھن بجاتا ہے اور آپ اسے گا کر دہراتے ہیں۔ مائیکروفون ہر سُر پر رائے دیتا ہے۔</li>
       </ul>
     `,
     ar: `
-      <h3>مقارنة الجمل والسمات الموسيقية</h3>
-      <p>قارن بين A وB. في المستوى 3 تتكون كل مازورة من نبضتين. في المستوى 5 تسمع نسخة واحدة. عدّ من اليسار لتحديد النغمة الخاطئة في المدونة.</p>
-      <p>هل يزداد الصوت أم يخفت؟ انتبه إلى الفواصل الصامتة لتمييز أسلوب الأداء وإلى الوقت بين بدايات النغمات لتحديد السرعة. تساعدك الثالثة فوق النغمة الأخيرة على تمييز السلم الكبير من الصغير.</p>
-
-      <h3>الإملاء اللحني</h3>
+      <h3>حلّ الألحان بالسمع</h3>
       <ul class="article-steps-list">
-        <li><strong>1. القفلة، العدّ التمهيدي والمدرج الموسيقي:</strong> يرسّخ تتابع ثابت من 4 تآلفات (<code>I – vi – IV – V</code>) أذنك في السلم، تليه مازورة عدّ في <code>4/4</code> أو <code>3/4</code> قبل عزف 4–6 نغمات موسيقية بأثمان وأرباع وأرباع منقوطة وأنصاف وسكتات تظهر مباشرةً على المدرج.</li>
-        <li><strong>2. ثلاثة أنماط قابلة للاختيار:</strong> في صفحة الفئة، اختر <strong>لحن إيقاعي</strong> (تظهر أزمنة النغمات مباشرةً على المدرج بينما تحلّ الطبقة)، أو <strong>إملاء كامل</strong> (تحلّ الطبقة على لوحة المفاتيح <em>وكذلك</em> قيمة النغمة — <code>1/8</code>، <code>1/4</code>، <code>1/4.</code>، <code>1/2</code> — في الأسفل بأي ترتيب)، أو <strong>ثابت (الأساسيات)</strong> (4 أنصاف متساوية لبداية ميسّرة).</li>
+        <li><strong>1. القفلة، العدّ التمهيدي والمدرج الموسيقي:</strong> يرسّخ تتابع ثابت من 4 تآلفات (<code>I – vi – IV – V</code>) أذنك في السلم، تليه مازورة عدّ ثم جملة قصيرة تظهر مباشرةً على المدرج.</li>
+        <li><strong>2. أنماط قابلة للاختيار:</strong> في صفحة الفئة، اختر <strong>لحن إيقاعي</strong> (تظهر أزمنة النغمات مباشرةً على المدرج بينما تحلّ الطبقة)، أو <strong>إملاء مركّب</strong> (تحلّ الطبقة على لوحة المفاتيح <em>وكذلك</em> قيمة النغمة — <code>1/8</code>، <code>1/4</code>، <code>1/4.</code>، <code>1/2</code> — في الأسفل بأي ترتيب)، أو <strong>منتظم (أساسي)</strong> (أنصاف متساوية لبداية ميسّرة).</li>
         <li><strong>3. اكتشاف المدرج خطوةً بخطوة:</strong> ما إن تُحلّ نغمة بالكامل، يظهر <strong>اسم الصولفيج</strong> (أو رقم الدرجة <code>1–7</code>) تحت المدرج وينتقل التركيز تلقائياً إلى علامة الاستفهام التالية.</li>
         <li><strong>4. الإعادة والنقر المباشر على النغمات:</strong> انقر <strong>▶ تشغيل</strong> في أي وقت لإعادة سماع الجملة كاملة مع بقاء النغمات المحلولة ظاهرة. ويعزل <strong>إعادة النغمة</strong> (أو النقر على نغمة محلولة/حالية مباشرةً على المدرج) تلك النغمة وحدها مع مرجع نبضي قصير.</li>
       </ul>
 
       <h3>المستويات والسلالم وأدوات التحكم</h3>
       <ul class="article-steps-list">
-        <li><strong>المستوى 1 – Do–Fa:</strong> جمل من 4–5 نغمات مأخوذة من التتراكورد السفلي (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>المستوى 2 – Sol–Do:</strong> جمل من 4–6 نغمات مركّزة على فضاء التوتر العلوي (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>المستوى 3 – السلم الكامل:</strong> جميع درجات الصولفيج السبع (من <code>Do</code> إلى <code>Do</code>) عبر 4–6 نغمات.</li>
-        <li><strong>اختبار الفئة، المستويان 4 و5:</strong> يستخدم المستوى 4 – المحترف السلم كاملاً في سلالم متغيرة عبر عدة أوكتافات؛ والمستوى 5 إملاء لحني كامل (طبقة الصوت والإيقاع، 4–6 نغمات).</li>
-        <li><strong>أوضاع السلم والأوكتافات والمساعدات:</strong> تدرّب في <code>دو الكبير</code> الثابت أو في سلالم عشوائية، وضمن أوكتاف واحد أو عبر عدة طبقات. وفوق المدرج تحكّم في <strong>السلم</strong> و<strong>النبض: تشغيل/إيقاف</strong> و<strong>سرعة الإيقاع (BPM)</strong>؛ وتحته تجد <strong>القرار (Do)</strong> و<strong>التالي تلقائياً</strong> و<strong>الاستماع فقط</strong>، بالإضافة إلى <strong>اختبار الفئة</strong> ذي الـ 5 مستويات.</li>
+        <li><strong>المستوى 1 – Do–Fa:</strong> جمل قصيرة مأخوذة من التتراكورد السفلي (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>المستوى 2 – Sol–Do:</strong> جمل قصيرة مركّزة على فضاء التوتر العلوي (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>المستوى 3 – السلم الكامل:</strong> جميع درجات الصولفيج السبع (من <code>Do</code> إلى <code>Do</code>).</li>
+        <li><strong>المستوى 4 – صغير هارموني:</strong> السلم الصغير مع رفع النغمة الحساسة (<code>Ti</code>).</li>
+        <li><strong>المستويان 5 و6 – جمل طويلة:</strong> نغمات أكثر وقفزات بين نغمات التآلف الثلاثي، أولاً في الكبير ثم في الصغير الهارموني.</li>
+        <li><strong>المقام والنطاق:</strong> فوق قائمة المستويات تختار <strong>C كبير / C صغير</strong> أو <strong>مقامات عشوائية</strong>، و<strong>أوكتاف واحد</strong> أو <strong>عدة أوكتافات</strong>. يُحسب التقدم لكل تركيبة على حدة. ويعرض «تدرّبت أيضاً على» عند كل مستوى التركيبات الأخرى التي تعرفها.</li>
+        <li><strong>المساعدات:</strong> فوق المدرج تتحكم في <strong>المقام</strong> و<strong>النبض: تشغيل/إيقاف</strong> و<strong>سرعة الإيقاع (BPM)</strong>؛ وتحته تجد <strong>القرار (Do)</strong> و<strong>التالي تلقائياً</strong> و<strong>الاستماع فقط</strong> و<strong>اختبار الفئة</strong>.</li>
+      </ul>
+
+      <h3>مقارنة الجمل والسمات الموسيقية</h3>
+      <p><strong>اكتشف التغيير:</strong> قارن بين A وB. في المستوى 3 تتكون كل مازورة من نبضتين. في المستوى 5 تسمع نسخة واحدة. عدّ من اليسار لتحديد النغمة الخاطئة في المدونة.</p>
+      <p><strong>السمات الموسيقية:</strong> هل يزداد الصوت أم يخفت؟ انتبه إلى الفواصل الصامتة لتمييز أسلوب الأداء وإلى الوقت بين بدايات النغمات لتحديد السرعة. تساعدك الثالثة فوق النغمة الأخيرة على تمييز السلم الكبير من الصغير.</p>
+
+      <h3>أصوات متعددة، جاز وغناء</h3>
+      <ul class="article-steps-list">
+        <li><strong>تمييز الأصوات:</strong> تُسمع عدة أصوات معاً. اختر تدوين الصوت المطلوب.</li>
+        <li><strong>سؤالان عن المسموع:</strong> استمع إلى جملة وأجب عن السؤالين قبل التحقق.</li>
+        <li><strong>عبارات الجاز:</strong> موتيفات جاز قصيرة: تمييزها ثم إكمالها، وأخيراً إملاء السوينغ.</li>
+        <li><strong>أعد غناء صوت واحد:</strong> استمع إلى عدة أصوات، ثم غنِّ الصوت المطلوب دون مرافقة. يُحسب تتابع النغمات فقط.</li>
+        <li><strong>كرّر الألحان بصوتك:</strong> يعزف Lauscher لحناً قصيراً وتعيده غناءً. ويعطيك الميكروفون ملاحظة على كل نغمة.</li>
       </ul>
     `
   })

@@ -49,13 +49,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Rückmeldung &amp; Auflösung:</strong> Eine falsche Taste wird stumm als falsch markiert, damit deine Tonvorstellung stabil bleibt. Bei der richtigen Taste leuchtet sie auf und spielt automatisch die Auflösung zurück zur Tonika (<code>Do–Fa</code> abwärts, <code>Sol–Ti/Te</code> aufwärts).</li>
       </ul>
 
+      <h3>Stufen treffen</h3>
+      <p>Hier singst du selbst: Nach der Kadenz erscheint eine Stufe, und du triffst sie mit der Stimme. Lauscher hört über das Mikrofon zu.</p>
+
       <h3>Dur, Moll &amp; Eigene Tonart (Stufen-Aufbau)</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 &amp; 2 – Tonleiter-Hälften (je 4 Töne):</strong> Sanfter Einstieg mit nur 4 aktiven Tasten: zuerst die untere Hälfte <code>Do–Fa</code>, dann die obere Hälfte <code>Sol–Do</code> in fester Grundtonart (<code>C-Dur</code> bzw. <code>c-Moll</code>).</li>
         <li><strong>Stufe 3 &amp; 4 – Ganze Tonleiter (1 Oktave):</strong> Alle 7 Stufen in <code>C-Dur</code> / <code>c-Moll</code> (Stufe 3) bzw. in einer zufällig festgelegten anderen Tonart für die gesamte Sitzung (Stufe 4).</li>
         <li><strong>Stufe 5 &amp; 6 – Mehrere Oktaven:</strong> Der Zielton springt auch in tiefere oder höhere Oktaven – fest in <code>C-Dur</code> / <code>c-Moll</code> (Stufe 5) bzw. in einer festen Zufallstonart (Stufe 6).</li>
         <li><strong>Stufe 7 &amp; 8 – Tonartwechsel:</strong> Nach jeder richtigen Antwort wechselt die Tonart neu – erst innerhalb einer Oktave (Stufe 7), dann über mehrere Oktaven (Stufe 8).</li>
-        <li><strong>Komplett in Dur &amp; Moll:</strong> Alle 8 Stufen stehen spiegelbildlich für Dur und Natürlich Moll bereit.</li>
+        <li><strong>Komplett in Dur &amp; Moll:</strong> Alle Stufen stehen spiegelbildlich für Dur und Natürlich Moll bereit.</li>
         <li><strong>Eigene Tonart (Dur &amp; Moll):</strong> Wähle Tongeschlecht (Dur/Moll), beliebige Tonart (alle 12 oder Zufall), Tonraum (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Ganze Tonart</code>) und Oktavlage frei – vor dem Start oder jederzeit direkt über das klickbare Badge oben rechts in der Übung.</li>
       </ul>
 
@@ -65,7 +68,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     en: `
-      <h3>Every Round Follows 4 Clear Steps</h3>
+      <h3>How Every Round Works</h3>
       <ul class="article-steps-list">
         <li><strong>1. Context Cadence:</strong> A short reference progression tunes your ear cleanly into the key — <code>I – vi – IV – V</code> in Major or <code>i – VI – iv – V</code> in Minor.</li>
         <li><strong>2. Target Degree:</strong> After a brief pause, you hear one isolated degree from the active scale range.</li>
@@ -73,13 +76,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Silent Misses &amp; Natural Resolution:</strong> Wrong keys are marked silently so your tonal memory stays clean. The right key lights up and plays its functional resolution back home (<code>Do–Fa</code> downward, <code>Sol–Ti/Te</code> upward).</li>
       </ul>
 
+      <h3>Sing Degrees</h3>
+      <p>Here you sing yourself: after the cadence a scale degree appears, and you hit it with your voice. Lauscher listens through the microphone.</p>
+
       <h3>Major, Minor &amp; Custom Key (Level Progression)</h3>
       <ul class="article-steps-list">
         <li><strong>Levels 1 &amp; 2 – Scale Halves (4 Notes Each):</strong> Gentle starter stages with just 4 active keys — first the lower half <code>Do–Fa</code>, then the upper half <code>Sol–Do</code> in fixed <code>C Major</code> or <code>C Minor</code>.</li>
         <li><strong>Levels 3 &amp; 4 – Full Scale (1 Octave):</strong> All 7 degrees in fixed <code>C Major</code> / <code>C Minor</code> (Level 3) or a steady random key for the whole session (Level 4).</li>
         <li><strong>Levels 5 &amp; 6 – Multi-Octave:</strong> Target degrees jump into lower or higher octaves — in fixed <code>C Major</code> / <code>C Minor</code> (Level 5) or a fixed random key (Level 6).</li>
         <li><strong>Levels 7 &amp; 8 – Key Modulations:</strong> Every solved question modulates into a brand-new key — first within 1 octave (Level 7), then across multiple octaves (Level 8).</li>
-        <li><strong>Full Major &amp; Minor Parity:</strong> All 8 levels are available symmetrically for both Major and Natural Minor.</li>
+        <li><strong>Full Major &amp; Minor Parity:</strong> All levels are available symmetrically for both Major and Natural Minor.</li>
         <li><strong>Custom Key (Major &amp; Minor):</strong> Freely choose Major or Minor, any of the 12 keys (or Random), scale range (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Full Scale</code>), and octave register — either before starting or anytime via the clickable badge in the top right of the exercise.</li>
       </ul>
 
@@ -89,7 +95,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     fr: `
-      <h3>Chaque manche suit 4 étapes claires</h3>
+      <h3>Déroulement de chaque question</h3>
       <ul class="article-steps-list">
         <li><strong>1. Cadence de contexte :</strong> Une courte progression accorde proprement votre oreille sur le centre tonal — <code>I – vi – IV – V</code> en majeur ou <code>i – VI – iv – V</code> en mineur.</li>
         <li><strong>2. Note cible :</strong> Après un instant, vous entendez un seul degré isolé issu de l’étendue active.</li>
@@ -97,13 +103,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Erreurs silencieuses &amp; Résolution naturelle :</strong> Une mauvaise touche clignote discrètement, sans son, afin de préserver votre mémoire tonale. La bonne touche s’illumine et joue sa résolution vers la tonique (<code>Do–Fa</code> vers le bas, <code>Sol–Ti/Te</code> vers le haut).</li>
       </ul>
 
+      <h3>Chanter les degrés</h3>
+      <p>Ici, c’est vous qui chantez : après la cadence, un degré s’affiche et vous le chantez. Lauscher écoute par le micro.</p>
+
       <h3>Majeur, Mineur &amp; Tonalité libre (progression)</h3>
       <ul class="article-steps-list">
         <li><strong>Niveaux 1 &amp; 2 – Moitiés de gamme (4 notes) :</strong> Démarrage en douceur sur 4 touches actives : moitié basse <code>Do–Fa</code> puis moitié haute <code>Sol–Do</code> en <code>Do majeur</code> ou <code>Do mineur</code> fixe.</li>
         <li><strong>Niveaux 3 &amp; 4 – Gamme complète (1 octave) :</strong> Les 7 degrés en <code>Do majeur</code> / <code>Do mineur</code> (Niveau 3) ou dans une tonalité aléatoire fixe pour la session (Niveau 4).</li>
         <li><strong>Niveaux 5 &amp; 6 – Multi-octaves :</strong> Les degrés sautent dans les octaves graves ou aiguës — en <code>Do majeur</code> / <code>Do mineur</code> fixe (Niveau 5) ou dans une tonalité aléatoire fixe (Niveau 6).</li>
         <li><strong>Niveaux 7 &amp; 8 – Modulations :</strong> Chaque bonne réponse change de tonalité — d’abord sur 1 octave (Niveau 7), puis sur plusieurs octaves (Niveau 8).</li>
-        <li><strong>Majeur &amp; Mineur en miroir :</strong> Les 8 niveaux existent à l’identique en majeur et en mineur naturel.</li>
+        <li><strong>Majeur &amp; Mineur en miroir :</strong> Tous les niveaux existent à l’identique en majeur et en mineur naturel.</li>
         <li><strong>Tonalité libre (Majeur &amp; Mineur) :</strong> Choisissez mode (majeur/mineur), tonalité (les 12 ou aléatoire), étendue (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Gamme complète</code>) et octave — avant de lancer ou à tout moment via le badge cliquable en haut à droite de l’exercice.</li>
       </ul>
 
@@ -113,7 +122,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     es: `
-      <h3>Cada ronda sigue 4 pasos claros</h3>
+      <h3>Cómo funciona cada ronda</h3>
       <ul class="article-steps-list">
         <li><strong>1. Cadencia de contexto:</strong> Una breve progresión afina tu oído sobre el centro tonal: <code>I – vi – IV – V</code> en mayor o <code>i – VI – iv – V</code> en menor.</li>
         <li><strong>2. Nota objetivo:</strong> Tras un instante, oyes un único grado aislado del rango activo.</li>
@@ -121,13 +130,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Errores silenciosos &amp; resolución natural:</strong> Una tecla equivocada parpadea sin sonido para preservar tu memoria tonal. La tecla correcta se ilumina y toca su resolución hacia la tónica (<code>Do–Fa</code> hacia abajo, <code>Sol–Ti/Te</code> hacia arriba).</li>
       </ul>
 
+      <h3>Cantar grados</h3>
+      <p>Aquí cantas tú: después de la cadencia aparece un grado y lo cantas. Lauscher escucha por el micrófono.</p>
+
       <h3>Mayor, Menor &amp; Tonalidad libre (progresión)</h3>
       <ul class="article-steps-list">
         <li><strong>Niveles 1 &amp; 2 – Mitades de escala (4 notas):</strong> Entrada gradual con solo 4 teclas activas: primero la mitad inferior <code>Do–Fa</code> y luego la superior <code>Sol–Do</code> en <code>Do mayor</code> o <code>Do menor</code> fijo.</li>
         <li><strong>Niveles 3 &amp; 4 – Escala completa (1 octava):</strong> Los 7 grados en <code>Do mayor</code> / <code>Do menor</code> (nivel 3) o en una tonalidad aleatoria fija para toda la sesión (nivel 4).</li>
         <li><strong>Niveles 5 &amp; 6 – Varias octavas:</strong> Los grados saltan a octavas graves o agudas en <code>Do mayor</code> / <code>Do menor</code> fijo (nivel 5) o en una tonalidad aleatoria fija (nivel 6).</li>
         <li><strong>Niveles 7 &amp; 8 – Modulaciones:</strong> Cada respuesta correcta cambia de tonalidad: primero en 1 octava (nivel 7) y luego en varias octavas (nivel 8).</li>
-        <li><strong>Mayor y Menor completos:</strong> Los 8 niveles existen de forma simétrica para mayor y menor natural.</li>
+        <li><strong>Mayor y Menor completos:</strong> Todos los niveles existen de forma simétrica para mayor y menor natural.</li>
         <li><strong>Tonalidad libre (Mayor y Menor):</strong> Elige modo (mayor/menor), cualquiera de las 12 tonalidades (o aleatorio), rango (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Escala completa</code>) y octava antes de empezar o en cualquier momento desde la insignia superior derecha del ejercicio.</li>
       </ul>
 
@@ -137,7 +149,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     it: `
-      <h3>Ogni round segue 4 passaggi chiari</h3>
+      <h3>Come funziona ogni domanda</h3>
       <ul class="article-steps-list">
         <li><strong>1. Cadenza di contesto:</strong> Una breve progressione sintonizza l’orecchio sul centro tonale: <code>I – vi – IV – V</code> in maggiore o <code>i – VI – iv – V</code> in minore.</li>
         <li><strong>2. Nota target:</strong> Dopo un istante, ascolti un singolo grado isolato dall’ambito attivo.</li>
@@ -145,13 +157,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Errori silenziosi &amp; risoluzione naturale:</strong> Un tasto sbagliato lampeggia senza suono per preservare la tua memoria tonale. Il tasto corretto si illumina e suona la sua risoluzione verso la tonica (<code>Do–Fa</code> verso il basso, <code>Sol–Ti/Te</code> verso l’alto).</li>
       </ul>
 
+      <h3>Cantare i gradi</h3>
+      <p>Qui canti tu: dopo la cadenza compare un grado e lo canti. Lauscher ascolta dal microfono.</p>
+
       <h3>Maggiore, Minore &amp; Tonalità libera (progressione)</h3>
       <ul class="article-steps-list">
         <li><strong>Livelli 1 &amp; 2 – Metà di scala (4 note):</strong> Ingresso graduale con soli 4 tasti attivi: prima la metà inferiore <code>Do–Fa</code> e poi la superiore <code>Sol–Do</code> in <code>Do maggiore</code> o <code>Do minore</code> fisso.</li>
         <li><strong>Livelli 3 &amp; 4 – Scala completa (1 ottava):</strong> Tutti e 7 i gradi in <code>Do maggiore</code> / <code>Do minore</code> (livello 3) o in una tonalità casuale fissa per tutta la sessione (livello 4).</li>
         <li><strong>Livelli 5 &amp; 6 – Più ottave:</strong> I gradi saltano in ottave gravi o acute in <code>Do maggiore</code> / <code>Do minore</code> fisso (livello 5) o in una tonalità casuale fissa (livello 6).</li>
         <li><strong>Livelli 7 &amp; 8 – Modulazioni:</strong> Ogni risposta corretta cambia tonalità: prima in 1 ottava (livello 7) e poi su più ottave (livello 8).</li>
-        <li><strong>Maggiore e Minore completi:</strong> Tutti gli 8 livelli esistono in modo simmetrico per maggiore e minore naturale.</li>
+        <li><strong>Maggiore e Minore completi:</strong> Tutti i livelli esistono in modo simmetrico per maggiore e minore naturale.</li>
         <li><strong>Tonalità libera (Maggiore e Minore):</strong> Scegli modo (maggiore/minore), una qualsiasi delle 12 tonalità (o casuale), ambito (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Scala completa</code>) e ottava prima di iniziare o in qualsiasi momento dal badge in alto a destra dell’esercizio.</li>
       </ul>
 
@@ -161,7 +176,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     pl: `
-      <h3>Każda runda ma 4 przejrzyste kroki</h3>
+      <h3>Przebieg każdej rundy</h3>
       <ul class="article-steps-list">
         <li><strong>1. Kadencja kontekstowa:</strong> Krótki przebieg zakotwicza tonację — <code>I – vi – IV – V</code> w dur lub <code>i – VI – iv – V</code> w moll.</li>
         <li><strong>2. Szukany dźwięk:</strong> Po chwili ciszy wybrzmiewa jedna izolowana nuta z aktywnego zakresu.</li>
@@ -169,13 +184,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Ciche błędy i naturalne rozwiązanie:</strong> Błędny klawisz zostaje oznaczony jako błąd bez dźwięku, by nie zaburzać pamięci tonacji. Trafiony klawisz się podświetla i gra rozwiązanie do toniki (<code>Do–Fa</code> w dół, <code>Sol–Ti/Te</code> w górę).</li>
       </ul>
 
+      <h3>Trafiaj stopnie</h3>
+      <p>Tutaj śpiewasz: po kadencji pojawia się stopień, a Ty trafiasz w niego głosem. Lauscher słucha przez mikrofon.</p>
+
       <h3>Dur, Moll i Własna tonacja (układ poziomów)</h3>
       <ul class="article-steps-list">
         <li><strong>Poziomy 1 i 2 – Połówki gamy (po 4 dźwięki):</strong> Łagodny start na 4 aktywnych klawiszach: najpierw dolna połowa <code>Do–Fa</code>, potem górna połowa <code>Sol–Do</code> w stałym <code>C-dur</code> lub <code>c-moll</code>.</li>
         <li><strong>Poziomy 3 i 4 – Cała gama (1 oktawa):</strong> Wszystkie 7 stopni w <code>C-dur</code> / <code>c-moll</code> (poziom 3) albo w jednej losowej tonacji na całą sesję (poziom 4).</li>
         <li><strong>Poziomy 5 i 6 – Wiele oktaw:</strong> Dźwięki przeskakują w niższe lub wyższe oktawy — w stałym <code>C-dur</code> / <code>c-moll</code> (poziom 5) lub w losowej stałej tonacji (poziom 6).</li>
         <li><strong>Poziomy 7 i 8 – Modulacje:</strong> Po każdej trafnej odpowiedzi ucho przechodzi do nowej tonacji — w 1 oktawie (poziom 7) i w wielu oktawach (poziom 8).</li>
-        <li><strong>Pełna symetria Dur i Moll:</strong> Wszystkie 8 poziomów dostępne są identycznie dla dur i moll naturalnego.</li>
+        <li><strong>Pełna symetria Dur i Moll:</strong> Wszystkie poziomy są dostępne identycznie dla dur i moll naturalnego.</li>
         <li><strong>Własna tonacja (Dur i Moll):</strong> Swobodnie wybierz tryb (dur/moll), jedną z 12 tonacji (lub losowo), zakres (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Cała gama</code>) oraz oktawę — przed startem albo w każdej chwili przez klikalną plakietkę u góry po prawej stronie ćwiczenia.</li>
       </ul>
 
@@ -185,7 +203,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     tr: `
-      <h3>Her tur 4 net adımda ilerler</h3>
+      <h3>Her turun akışı</h3>
       <ul class="article-steps-list">
         <li><strong>1. Bağlam kadansı:</strong> Kısa bir yürüyüş kulağını ton merkezine ayarlar: majörde <code>I – vi – IV – V</code> veya minörde <code>i – VI – iv – V</code>.</li>
         <li><strong>2. Hedef nota:</strong> Kısa bir an sonra aktif aralıktan tek bir derece yalıtılmış olarak çalar.</li>
@@ -193,13 +211,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Sessiz hatalar &amp; doğal çözüm:</strong> Yanlış tuş tonal hafızanı bozmamak için sessizce yanıp söner. Doğru tuş aydınlanır ve toniğe doğal çözümünü çalar (<code>Do–Fa</code> aşağı, <code>Sol–Ti/Te</code> yukarı).</li>
       </ul>
 
+      <h3>Dereceleri tuttur</h3>
+      <p>Burada sen söylersin: kadanstan sonra bir derece görünür ve onu sesinle tutturursun. Lauscher mikrofondan dinler.</p>
+
       <h3>Majör, Minör &amp; Serbest Ton (ilerleme)</h3>
       <ul class="article-steps-list">
         <li><strong>Seviye 1 &amp; 2 – Dizi yarıları (4 nota):</strong> Yalnızca 4 aktif tuşla yumuşak başlangıç: sabit <code>Do majör</code> veya <code>Do minör</code> içinde önce alt yarı <code>Do–Fa</code>, sonra üst yarı <code>Sol–Do</code>.</li>
         <li><strong>Seviye 3 &amp; 4 – Tam dizi (1 oktav):</strong> Sabit <code>Do majör</code> / <code>Do minör</code> (seviye 3) veya oturum boyunca sabit rastgele bir tonda (seviye 4) 7 derecenin tamamı.</li>
         <li><strong>Seviye 5 &amp; 6 – Çoklu oktav:</strong> Dereceler sabit <code>Do majör</code> / <code>Do minör</code> (seviye 5) veya sabit rastgele bir tonda (seviye 6) pes ya da tiz oktavlara atlar.</li>
         <li><strong>Seviye 7 &amp; 8 – Modülasyonlar:</strong> Her doğru cevapta ton değişir: önce 1 oktavda (seviye 7), ardından çoklu oktavda (seviye 8).</li>
-        <li><strong>Tam Majör ve Minör:</strong> 8 seviyenin tamamı hem majör hem doğal minör için simetrik olarak mevcuttur.</li>
+        <li><strong>Tam Majör ve Minör:</strong> Tüm seviyeler hem majör hem doğal minör için simetrik olarak mevcuttur.</li>
         <li><strong>Serbest Ton (Majör &amp; Minör):</strong> Başlamadan önce veya alıştırma sırasında sağ üst rozetten modu (majör/minör), 12 tondan herhangi birini (veya rastgele), kapsamı (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Tam dizi</code>) ve oktavı seç.</li>
       </ul>
 
@@ -209,7 +230,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     uk: `
-      <h3>Кожен раунд має 4 чіткі кроки</h3>
+      <h3>Як проходить кожен раунд</h3>
       <ul class="article-steps-list">
         <li><strong>1. Контекстний каданс:</strong> Коротка послідовність надійно фіксує тональний центр — <code>I – vi – IV – V</code> у мажорі або <code>i – VI – iv – V</code> у мінорі.</li>
         <li><strong>2. Цільовий ступінь:</strong> Після паузи звучить одна ізольована нота з активного діапазону.</li>
@@ -217,13 +238,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Тихі помилки й природне розв’язання:</strong> Помилкове натискання позначається як помилка без звуку, щоб не збивати ладову пам’ять. Правильна клавіша загоряється і програє розв’язання до тоніки (<code>Do–Fa</code> униз, <code>Sol–Ti/Te</code> угору).</li>
       </ul>
 
+      <h3>Влучай у ступені</h3>
+      <p>Тут співаєш ти: після кадансу з’являється ступінь, і ти влучаєш у нього голосом. Lauscher слухає через мікрофон.</p>
+
       <h3>Мажор, Мінор і Власна тональність (рівні)</h3>
       <ul class="article-steps-list">
         <li><strong>Рівні 1 і 2 – Половини гами (по 4 ноти):</strong> М’який старт лише з 4 активними клавішами: нижня половина <code>Do–Fa</code>, потім верхня <code>Sol–Do</code> у фіксованому <code>до мажорі</code> чи <code>до мінорі</code>.</li>
         <li><strong>Рівні 3 і 4 – Повна гама (1 октава):</strong> Усі 7 ступенів у <code>до мажорі</code> / <code>до мінорі</code> (рівень 3) або в одній випадковій тональності на всю сесію (рівень 4).</li>
         <li><strong>Рівні 5 і 6 – Кілька октав:</strong> Цільові ноти стрибають у нижчу чи вищу октаву — у фіксованій <code>C</code> (рівень 5) або випадковій сталій тональності (рівень 6).</li>
         <li><strong>Рівні 7 і 8 – Модуляції:</strong> Кожне розгадане завдання переносить слух у нову тональність — спершу в 1 октаві (рівень 7), потім у кількох октавах (рівень 8).</li>
-        <li><strong>Повний набір для Мажору й Мінору:</strong> Усі 8 рівнів симетрично доступні для мажору та натурального мінору.</li>
+        <li><strong>Повний набір для Мажору й Мінору:</strong> Усі рівні симетрично доступні для мажору та натурального мінору.</li>
         <li><strong>Власна тональність (Мажор і Мінор):</strong> Обирай лад (мажор/мінор), будь-яку з 12 тональностей (або випадково), діапазон (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Повна гама</code>) та октаву — перед стартом або будь-коли через клікабельний бейдж угорі праворуч у вправі.</li>
       </ul>
 
@@ -233,7 +257,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     ur: `
-      <h3>ہر راؤنڈ کے 4 واضح مراحل</h3>
+      <h3>ہر راؤنڈ کیسے چلتا ہے</h3>
       <ul class="article-steps-list">
         <li><strong>1. سیاق کیڈینس:</strong> مختصر سلسلہ کان کو کلید میں سیٹ کرتا ہے — میجر میں <code>I – vi – IV – V</code> اور مائنر میں <code>i – VI – iv – V</code>۔</li>
         <li><strong>2. مطلوبہ درجہ:</strong> مختصر وقفے کے بعد فعال دائرے کا ایک سُر اکیلا بجتا ہے۔</li>
@@ -241,13 +265,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. خاموش غلطی اور فطری حل:</strong> غلط کنجی بغیر آواز کے غلط نشان زد ہوتی ہے تاکہ کان کی یادداشت خراب نہ ہو۔ صحیح کنجی روشن ہو کر ٹانک تک واپسی سناتی ہے (<code>Do–Fa</code> نیچے، <code>Sol–Ti/Te</code> اوپر)۔</li>
       </ul>
 
+      <h3>درجے گا کر پکڑیں</h3>
+      <p>یہاں آپ خود گاتے ہیں: کیڈنس کے بعد ایک درجہ نظر آتا ہے اور آپ اسے گا کر پکڑتے ہیں۔ Lauscher مائیکروفون سے سنتا ہے۔</p>
+
       <h3>میجر، مائنر اور اپنی کلید (سطحوں کی ترتیب)</h3>
       <ul class="article-steps-list">
         <li><strong>لیول 1 و 2 – اسکیل کے حصے (4 سُر):</strong> آسان شروعات صرف 4 فعال کنجیوں کے ساتھ: پہلے نچلا حصہ <code>Do–Fa</code> اور پھر اوپری حصہ <code>Sol–Do</code> مقررہ <code>C میجر</code> یا <code>C مائنر</code> میں۔</li>
         <li><strong>لیول 3 و 4 – مکمل اسکیل (1 آکٹیو):</strong> تمام 7 درجات <code>C میجر</code> / <code>C مائنر</code> میں (لیول 3) یا پورے سیشن کے لیے ایک بے ترتیب کلید میں (لیول 4)۔</li>
         <li><strong>لیول 5 و 6 – متعدد آکٹیو:</strong> سُر اوپری یا نچلے آکٹیو میں چھلانگ لگاتے ہیں — مقررہ <code>C</code> (لیول 5) یا مقررہ بے ترتیب کلید (لیول 6) میں۔</li>
         <li><strong>لیول 7 و 8 – کلید کی تبدیلی:</strong> ہر سوال کے بعد نئی کلید آتی ہے — 1 آکٹیو (لیول 7) پھر متعدد آکٹیو (لیول 8)۔</li>
-        <li><strong>مکمل میجر اور مائنر:</strong> تمام 8 سطحیں میجر اور نیچرل مائنر دونوں کے لیے یکساں دستیاب ہیں۔</li>
+        <li><strong>مکمل میجر اور مائنر:</strong> تمام سطحیں میجر اور نیچرل مائنر دونوں کے لیے یکساں دستیاب ہیں۔</li>
         <li><strong>اپنی کلید (میجر اور مائنر):</strong> میجر یا مائنر، تمام 12 کلیدوں (یا بے ترتیب)، دائرہ (<code>Do–Fa</code>، <code>Sol–Do</code>، <code>مکمل اسکیل</code>) اور آکٹیو اپنی مرضی سے چنیں — شروع سے پہلے یا مشق کے دوران اوپر دائیں کلک ایبل بیج سے۔</li>
       </ul>
 
@@ -257,7 +284,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     ar: `
-      <h3>كل جولة تتبع 4 خطوات واضحة</h3>
+      <h3>كيف تسير كل جولة</h3>
       <ul class="article-steps-list">
         <li><strong>1. القفلة السياقية:</strong> يضبط تتابع مرجعي قصير أذنك بصفاء داخل السلم — <code>I – vi – IV – V</code> في الكبير أو <code>i – VI – iv – V</code> في الصغير.</li>
         <li><strong>2. الدرجة المستهدفة:</strong> بعد وقفة وجيزة، تسمع درجة واحدة منفردة من نطاق السلم النشط.</li>
@@ -265,13 +292,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. أخطاء صامتة وحلّ طبيعي:</strong> تُميَّز المفاتيح الخاطئة بصمت حتى تبقى ذاكرتك النغمية صافية. وعند إصابة المفتاح الصحيح، يضيء ويعزف حلّه الوظيفي عائداً إلى القرار (<code>Do–Fa</code> هبوطاً، و<code>Sol–Ti/Te</code> صعوداً).</li>
       </ul>
 
+      <h3>أصب الدرجات بصوتك</h3>
+      <p>هنا تغني بنفسك: بعد القفلة تظهر درجة وتصيبها بصوتك. يستمع Lauscher عبر الميكروفون.</p>
+
       <h3>الكبير والصغير والسلم المخصص (تدرّج المستويات)</h3>
       <ul class="article-steps-list">
         <li><strong>المستويان 1 و 2 – أنصاف السلم (4 نغمات لكل منهما):</strong> مرحلتا بداية سلسة بـ 4 مفاتيح نشطة فقط — أولاً النصف السفلي <code>Do–Fa</code>، ثم النصف العلوي <code>Sol–Do</code> في <code>دو الكبير</code> أو <code>دو الصغير</code> الثابت.</li>
         <li><strong>المستويان 3 و 4 – السلم الكامل (أوكتاف واحد):</strong> جميع الدرجات الـ 7 في <code>دو الكبير</code> / <code>دو الصغير</code> الثابت (المستوى 3) أو سلم عشوائي ثابت طوال الجلسة (المستوى 4).</li>
         <li><strong>المستويان 5 و 6 – متعدد الأوكتافات:</strong> تقفز الدرجات المستهدفة إلى أوكتافات أدنى أو أعلى — في <code>دو الكبير</code> / <code>دو الصغير</code> الثابت (المستوى 5) أو سلم عشوائي ثابت (المستوى 6).</li>
         <li><strong>المستويان 7 و 8 – تحويلات السلم:</strong> كل سؤال محلول ينتقل إلى سلم جديد تماماً — أولاً ضمن أوكتاف واحد (المستوى 7)، ثم عبر أوكتافات متعددة (المستوى 8).</li>
-        <li><strong>تكافؤ كامل بين الكبير والصغير:</strong> جميع المستويات الـ 8 متاحة بتماثل تام لكلٍّ من الكبير والصغير الطبيعي.</li>
+        <li><strong>تكافؤ كامل بين الكبير والصغير:</strong> جميع المستويات متاحة بتماثل تام لكلٍّ من الكبير والصغير الطبيعي.</li>
         <li><strong>سلم مخصص (كبير وصغير):</strong> اختر بحرية بين الكبير والصغير، وأيّاً من السلالم الـ 12 (أو عشوائي)، ونطاق السلم (<code>Do–Fa</code>، <code>Sol–Do</code>، <code>السلم الكامل</code>)، ونطاق الأوكتاف — قبل البدء أو في أي وقت عبر الشارة القابلة للنقر أعلى التمرين.</li>
       </ul>
 

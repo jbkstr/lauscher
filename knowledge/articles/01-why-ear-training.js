@@ -92,7 +92,7 @@ registerArticle({
         <h3>So wirst du spürbar besser (Die 10-Minuten-Regel)</h3>
         <ul class="article-steps-list">
           <li><strong>Lieber oft kurz als selten lang:</strong> 5 bis 10 Minuten an vier Tagen pro Woche schlagen eine zweistündige Marathonsitzung am Sonntag deutlich.</li>
-          <li><strong>Aktiv mitgehen:</strong> Summe den gesuchten Ton leise mit, klopfe den Puls mit dem Fuß oder nutze nach einem Irrtum gezielt die <strong>A/B-Vergleichsbuttons</strong>.</li>
+          <li><strong>Aktiv mitgehen:</strong> Summe den gesuchten Ton leise mit, klopfe den Puls mit dem Fuß oder vergleiche nach einem Irrtum <strong>Deine Wahl</strong> mit <strong>Gesucht</strong>.</li>
           <li><strong>Neugier statt Druck:</strong> Jeder Fehler trainiert dein Gehirn genauso wie ein Treffer – erst durch den direkten Vergleich lernt das Ohr feine Unterschiede.</li>
         </ul>
       </div>
@@ -147,7 +147,7 @@ registerArticle({
         <h3>How to Improve Steadily (The 10-Minute Habit)</h3>
         <ul class="article-steps-list">
           <li><strong>Short and frequent wins:</strong> 5 to 10 focused minutes four times a week beats one two-hour Sunday marathon every time.</li>
-          <li><strong>Engage your body:</strong> Hum the target pitch softly, tap the pulse with your foot, and always use the <strong>A/B Compare</strong> buttons after a miss.</li>
+          <li><strong>Engage your body:</strong> Hum the target pitch softly, tap the pulse with your foot, and compare <strong>Your pick</strong> with <strong>Target</strong> after a miss.</li>
           <li><strong>Curiosity over pressure:</strong> Every wrong guess teaches just as much as a bullseye — side-by-side comparison is what rewires your ear.</li>
         </ul>
       </div>
@@ -202,7 +202,7 @@ registerArticle({
         <h3>Progresser régulièrement (la routine des 10 minutes)</h3>
         <ul class="article-steps-list">
           <li><strong>Court et fréquent gagne toujours :</strong> 5 à 10 minutes attentives quatre fois par semaine valent bien mieux qu’un marathon de deux heures le dimanche.</li>
-          <li><strong>Impliquez votre corps :</strong> Fredonnez doucement la note cible, marquez le temps au pied et utilisez toujours les boutons de <strong>comparaison A/B</strong> après une erreur.</li>
+          <li><strong>Impliquez votre corps :</strong> Fredonnez doucement la note cible, marquez le temps au pied et comparez <strong>Ton choix</strong> et <strong>Recherché</strong> après une erreur.</li>
           <li><strong>La curiosité avant la pression :</strong> Chaque erreur enseigne autant qu’une réussite — c’est précisément la comparaison côte à côte qui sculpte l’oreille.</li>
         </ul>
       </div>
@@ -257,7 +257,7 @@ registerArticle({
         <h3>Progresar con regularidad (la rutina de 10 minutos)</h3>
         <ul class="article-steps-list">
           <li><strong>Breve y frecuente siempre gana:</strong> De 5 a 10 minutos atentos cuatro veces por semana valen mucho más que un maratón de dos horas el domingo.</li>
-          <li><strong>Implica a tu cuerpo:</strong> Tararea suavemente la nota objetivo, marca el pulso con el pie y usa siempre los botones de <strong>comparación A/B</strong> tras un error.</li>
+          <li><strong>Implica a tu cuerpo:</strong> Tararea suavemente la nota objetivo, marca el pulso con el pie y compara <strong>Tu elección</strong> con <strong>Buscado</strong> tras un error.</li>
           <li><strong>Curiosidad antes que presión:</strong> Cada error enseña tanto como un acierto: justamente la comparación lado a lado es la que esculpe el oído.</li>
         </ul>
       </div>
@@ -312,7 +312,7 @@ registerArticle({
         <h3>Migliorare con costanza (la routine da 10 minuti)</h3>
         <ul class="article-steps-list">
           <li><strong>Breve e frequente vince sempre:</strong> Dai 5 ai 10 minuti concentrati quattro volte a settimana valgono molto più di una maratona di due ore la domenica.</li>
-          <li><strong>Coinvolgi il corpo:</strong> Canticchia piano la nota obiettivo, batti il tempo col piede e usa sempre i pulsanti di <strong>confronto A/B</strong> dopo un errore.</li>
+          <li><strong>Coinvolgi il corpo:</strong> Canticchia piano la nota obiettivo, batti il tempo col piede e confronta <strong>La tua scelta</strong> con <strong>Cercato</strong> dopo un errore.</li>
           <li><strong>Curiosità prima della pressione:</strong> Ogni errore insegna quanto una risposta esatta: è proprio il confronto diretto fianco a fianco a scolpire l’orecchio.</li>
         </ul>
       </div>
@@ -367,7 +367,7 @@ registerArticle({
         <h3>Jak robić stałe postępy (zasada 10 minut)</h3>
         <ul class="article-steps-list">
           <li><strong>Krótko i systematycznie:</strong> 5–10 skupionych minut cztery razy w tygodniu daje wielokrotnie więcej niż dwugodzinny maraton raz w niedzielę.</li>
-          <li><strong>Włącz głos i ciało:</strong> Podśpiewuj po cichu szukany dźwięk, wystukuj puls stopą i po każdym błędzie koniecznie klikaj przycisk <strong>Porównaj A/B</strong>.</li>
+          <li><strong>Włącz głos i ciało:</strong> Podśpiewuj po cichu szukany dźwięk, wystukuj puls stopą i po każdym błędzie porównaj <strong>Twój wybór</strong> z <strong>Szukane</strong>.</li>
           <li><strong>Ciekawość zamiast presji:</strong> Pomyłka uczy ucho równie mocno jak trafienie — to porównanie dwóch dźwięków obok siebie kalibruje percepcję.</li>
         </ul>
       </div>
@@ -422,7 +422,7 @@ registerArticle({
         <h3>Düzenli ilerlemek (10 dakikalık rutin)</h3>
         <ul class="article-steps-list">
           <li><strong>Kısa ve sık çalışma her zaman kazanır:</strong> Haftada dört kez odaklanarak yapılan 5–10 dakika, pazar günü yapılan iki saatlik maratondan çok daha etkilidir.</li>
-          <li><strong>Bedenini dahil et:</strong> Hedef notayı hafifçe mırıldan, ayağınla vuruşu tut ve bir hatadan sonra mutlaka <strong>A/B karşılaştırma</strong> düğmelerini kullan.</li>
+          <li><strong>Bedenini dahil et:</strong> Hedef notayı hafifçe mırıldan, ayağınla vuruşu tut ve bir hatadan sonra <strong>Senin seçimin</strong> ile <strong>Aranan</strong> düğmelerini karşılaştır.</li>
           <li><strong>Baskı yerine merak:</strong> Her hata en az doğru cevap kadar öğreticidir; kulağı şekillendiren şey iki sesi yan yana doğrudan karşılaştırmaktır.</li>
         </ul>
       </div>
@@ -477,7 +477,7 @@ registerArticle({
         <h3>Як стабільно прогресувати (правило 10 хвилин)</h3>
         <ul class="article-steps-list">
           <li><strong>Коротко й регулярно:</strong> 5–10 зосереджених хвилин 4 рази на тиждень приносять набагато більше користі, ніж двогодинний недільний марафон.</li>
-          <li><strong>Підключай голос і тіло:</strong> Тихо підспівуй цільовий тон, відстукуй пульс ногою й після помилки обов’язково натискай кнопку <strong>Порівняння A/B</strong>.</li>
+          <li><strong>Підключай голос і тіло:</strong> Тихо підспівуй цільовий тон, відстукуй пульс ногою й після помилки порівнюй <strong>Твій вибір</strong> і <strong>Шукане</strong>.</li>
           <li><strong>Цікавість важливіша за тиск:</strong> Кожна помилка тренує слух не гірше за влучне вгадування — саме порівняння поруч переналаштовує сприйняття.</li>
         </ul>
       </div>
@@ -532,7 +532,7 @@ registerArticle({
         <h3>مستقل بہتری کا طریقہ (10 منٹ کی عادت)</h3>
         <ul class="article-steps-list">
           <li><strong>مختصر اور باقاعدہ مشق بہتر ہے:</strong> ہفتے میں چار بار 5 سے 10 منٹ کی توجہ اتوار کی دو گھنٹے کی تھکا دینے والی مشق سے کہیں بہتر ہے۔</li>
-          <li><strong>جسم کو شامل کریں:</strong> مطلوبہ سُر ہلکے سے گنگنائیں، پاؤں سے نبض تھپتھپائیں اور غلطی کے بعد ہمیشہ <strong>A/B موازنہ</strong> استعمال کریں۔</li>
+          <li><strong>جسم کو شامل کریں:</strong> مطلوبہ سُر ہلکے سے گنگنائیں، پاؤں سے نبض تھپتھپائیں اور غلطی کے بعد <strong>آپ کا انتخاب</strong> اور <strong>مطلوب</strong> کا موازنہ کریں۔</li>
           <li><strong>دباؤ کے بجائے تجسس:</strong> ہر غلط اندازہ اتنا ہی سکھاتا ہے جتنا صحیح جواب — آمنے سامنے موازنہ ہی کان کے عصبی راستے بناتا ہے۔</li>
         </ul>
       </div>
@@ -587,7 +587,7 @@ registerArticle({
         <h3>كيف تتطور بثبات (عادة الدقائق العشر)</h3>
         <ul class="article-steps-list">
           <li><strong>القصير والمتكرر ينتصر دائماً:</strong> 5 إلى 10 دقائق مركّزة أربع مرات أسبوعياً تتفوق دائماً على جلسة ماراثونية من ساعتين مرة واحدة في الأسبوع.</li>
-          <li><strong>أشرِك جسدك:</strong> دندن النغمة المستهدفة بصوت خافت، وانقر النبضة بقدمك، واستخدم دائماً أزرار <strong>المقارنة A/B</strong> بعد كل خطأ.</li>
+          <li><strong>أشرِك جسدك:</strong> دندن النغمة المستهدفة بصوت خافت، وانقر النبضة بقدمك، وقارن <strong>اختيارك</strong> مع <strong>المطلوب</strong> بعد كل خطأ.</li>
           <li><strong>الفضول أهم من الضغط:</strong> كل إجابة خاطئة تعلّمك بقدر الإجابة الصحيحة تماماً — فالمقارنة جنباً إلى جنب هي ما يعيد تشكيل أذنك.</li>
         </ul>
       </div>

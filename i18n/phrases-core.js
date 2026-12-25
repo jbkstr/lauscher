@@ -834,26 +834,6 @@ registerColocatedPhrases({
     tr: "Geniş EQ (+10 dB)",
     ar: "معادل عريض (+10 dB)"
   },
-  "C-Dur (1 Oktave)": {
-    fr: "Do majeur (1 octave)",
-    es: "Do mayor (1 octava)",
-    it: "Do maggiore (1 ottava)",
-    pl: "C-dur (1 oktawa)",
-    uk: "До мажор (1 октава)",
-    ur: "C میجر (1 آکٹیو)",
-    tr: "Do Majör (1 Oktav)",
-    ar: "C كبير (أوكتاف واحد)"
-  },
-  "C-Dur (Mehrere Oktaven)": {
-    fr: "Do majeur (Plusieurs octaves)",
-    es: "Do mayor (varias octavas)",
-    it: "Do maggiore (più ottave)",
-    pl: "C-dur (wiele oktaw)",
-    uk: "До мажор (кілька октав)",
-    ur: "C میجر (متعدد آکٹیو)",
-    tr: "Do Majör (Birden fazla oktav)",
-    ar: "C كبير (عدة أوكتافات)"
-  },
   "C-Dur, 1 Oktave": {
     fr: "Do majeur, 1 oct.",
     es: "Do mayor, 1 oct.",
@@ -1233,26 +1213,6 @@ registerColocatedPhrases({
     ur: "ٹائمنگ کی باریک ترین تبدیلیاں صاف پہچانیں",
     tr: "En ince sapmaları güvenle duy",
     ar: "تمييز أدقّ الانحرافات بثقة"
-  },
-  "Feste Tonart C-Dur, 1 Oktave": {
-    fr: "Tonalité fixe de Do majeur, 1 octave",
-    es: "Tonalidad fija de Do mayor, 1 octava",
-    it: "Tonalità fissa di Do maggiore, 1 ottava",
-    pl: "Stała tonacja C-dur, 1 oktawa",
-    uk: "Фіксована тональність До мажор, 1 октава",
-    ur: "مقررہ کلید C میجر، 1 آکٹیو",
-    tr: "Sabit tonalite Do Majör, 1 oktav",
-    ar: "سلم ثابت C كبير، أوكتاف واحد"
-  },
-  "Feste Tonart C-Dur, Oktavsprünge": {
-    fr: "Do majeur fixe, sauts d’octave",
-    es: "Do mayor fijo, saltos de octava",
-    it: "Do maggiore fisso, salti d’ottava",
-    pl: "Stała tonacja C-dur, skoki oktawowe",
-    uk: "Фіксована тональність До мажор, стрибки на октаву",
-    ur: "مقررہ کلید C میجر، آکٹیو چھلانگیں",
-    tr: "Sabit tonalite Do Majör, oktav atlamaları",
-    ar: "سلم ثابت C كبير، قفزات أوكتاف"
   },
   "Feste Tonart C-Dur, wechselnde Oktaven": {
     fr: "Do majeur fixe, octaves variées",
@@ -4220,26 +4180,6 @@ registerColocatedPhrases({
     tr: "{ratio} ne anlama gelir?",
     ar: "ماذا تعني النسبة {ratio}؟"
   },
-  "Wechselnde Tonarten & Oktaven": {
-    fr: "Changements de tonalités & d’octaves",
-    es: "Cambios de tonalidad y de octava",
-    it: "Tonalità e ottave variabili",
-    pl: "Zmienne tonacje i oktawy",
-    uk: "Різні тональності та октави",
-    ur: "بدلتی کلیدیں اور آکٹیو",
-    tr: "Değişen tonaliteler ve oktavlar",
-    ar: "سلالم وأوكتافات متغيّرة"
-  },
-  "Wechselnde Tonarten, 1 Oktave": {
-    fr: "Tonalités changeantes, 1 octave",
-    es: "Tonalidades cambiantes, 1 octava",
-    it: "Tonalità variabili, 1 ottava",
-    pl: "Zmienne tonacje, 1 oktawa",
-    uk: "Різні тональності, 1 октава",
-    ur: "بدلتی کلیدیں، 1 آکٹیو",
-    tr: "Değişen tonaliteler, 1 oktav",
-    ar: "سلالم متغيّرة، أوكتاف واحد"
-  },
   "Wie Akkordfolgen Geschichten erzählen": {
     fr: "Comment les progressions d’accords racontent une histoire",
     es: "Cómo las progresiones de acordes cuentan una historia",
@@ -4339,26 +4279,6 @@ registerColocatedPhrases({
     ur: "بے ترتیب کلیدیں",
     tr: "Rastgele tonalite",
     ar: "سلم عشوائي"
-  },
-  "Zufallstonarten (1 Oktave)": {
-    fr: "Tonalités aléatoires (1 octave)",
-    es: "Tonalidades aleatorias (1 octava)",
-    it: "Tonalità casuali (1 ottava)",
-    pl: "Losowe tonacje (1 oktawa)",
-    uk: "Випадкові тональності (1 октава)",
-    ur: "بے ترتیب کلیدیں (1 آکٹیو)",
-    tr: "Rastgele tonaliteler (1 Oktav)",
-    ar: "سلالم عشوائية (أوكتاف واحد)"
-  },
-  "Zufallstonarten (Mehrere Okt.)": {
-    fr: "Tonalités aléatoires (Plusieurs oct.)",
-    es: "Tonalidades aleatorias (varias oct.)",
-    it: "Tonalità casuali (più ott.)",
-    pl: "Losowe tonacje (wiele okt.)",
-    uk: "Випадкові тональності (кілька октав)",
-    ur: "بے ترتیب کلیدیں (متعدد آکٹ)",
-    tr: "Rastgele tonaliteler (Birden fazla okt.)",
-    ar: "سلالم عشوائية (عدة أوكتافات)"
   },
   "Zufälliger Takt": {
     fr: "Mesure aléatoire",

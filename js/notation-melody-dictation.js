@@ -680,7 +680,7 @@ function generateWideMelodyDictationDegrees(tonicStep, count, minor) {
   const degrees = [...openings[Math.floor(Math.random() * openings.length)]];
   while (degrees.length < safeCount - 1) {
     const prev = degrees[degrees.length - 1];
-    const moves = [-2, -1, -1, 1, 1, 2].filter(m => prev + m >= low && prev + m <= high);
+    const moves = getLongMelodyMoves(degrees, low, high, minor);
     degrees.push(prev + moves[Math.floor(Math.random() * moves.length)]);
   }
   const last = degrees[degrees.length - 1];
@@ -828,8 +828,12 @@ function pickMelodyDictationExerciseData(level, keySignatureId, preferredMeter =
     baseOctaveShift = wideBuilt.baseOctaveShift;
   } else {
     const scalePool = getSolfegeScaleSteps(minor ? "minor" : "major", minor ? "harmonic-minor" : "major");
-    degrees = generateLongMelodySteps(scalePool, Math.max(3, attackCount), false)
-      .map(e => MELODY_DEGREE_INDEX[e.step.key]);
+    // In Moll zuerst Melodien suchen, die den Leitton von selbst enthalten, sonst endet fast jede mit Sol–Ti–Do
+    for (let attempt = 0; attempt < 4; attempt++) {
+      degrees = generateLongMelodySteps(scalePool, Math.max(3, attackCount), false)
+        .map(e => MELODY_DEGREE_INDEX[e.step.key]);
+      if (!minor || degrees.includes(6)) break;
+    }
 
     if (minor) {
       // Harmonisch Moll: erhöhten Leitton (7. Stufe = Index 6) zuverlässig einbauen (Kadenzwendung zum Grundton)

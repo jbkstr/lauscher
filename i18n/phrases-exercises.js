@@ -16241,16 +16241,6 @@ registerColocatedPhrases({
     tr: "Melodiyi dinle",
     ar: "اسمع اللحن"
   },
-  "Melodie anhören und anzeigen (zählt dann nicht mehr für die Serie)": {
-    fr: "Écouter et voir la mélodie (ne compte plus pour la série)",
-    es: "Escuchar y ver la melodía (ya no cuenta para la racha)",
-    it: "Ascolta e guarda la melodia (non conta più per la serie)",
-    pl: "Posłuchaj i zobacz melodię (próba nie liczy się do serii)",
-    uk: "Прослухати й побачити мелодію (спроба не ввійде до серії)",
-    ur: "دھن سنیں اور دیکھیں (یہ کوشش سلسلے میں شمار نہیں ہوگی)",
-    tr: "Melodiyi dinle ve gör (bu deneme seriye sayılmaz)",
-    ar: "اسمع اللحن وشاهده (لن تُحسب المحاولة ضمن السلسلة)"
-  },
   "Sing die {n} Töne nach:": {
     fr: "Rechante les {n} notes :",
     es: "Repite las {n} notas:",
@@ -24820,5 +24810,45 @@ registerColocatedPhrases({
     ur: "سیکھنے کے مزید راستے دیکھیں",
     tr: "Diğer öğrenme yollarını gör",
     ar: "عرض المزيد من المسارات"
+  },
+  "Auch geübt:": {
+    fr: "Déjà travaillé :",
+    es: "También practicado:",
+    it: "Già esercitato:",
+    pl: "Ćwiczone też:",
+    uk: "Також опрацьовано:",
+    ur: "مزید مشق شدہ:",
+    tr: "Çalışılan diğerleri:",
+    ar: "تدرّبت أيضاً على:"
+  },
+  "Melodie anhören und anzeigen": {
+    fr: "Écouter et afficher la mélodie",
+    es: "Escuchar y mostrar la melodía",
+    it: "Ascolta e mostra la melodia",
+    pl: "Odtwórz i pokaż melodię",
+    uk: "Послухати й показати мелодію",
+    ur: "دھن سنیں اور دکھائیں",
+    tr: "Melodiyi dinle ve göster",
+    ar: "سماع اللحن وعرضه"
+  },
+  "Zielton anhören": {
+    fr: "Écouter la note cible",
+    es: "Escuchar la nota objetivo",
+    it: "Ascolta la nota obiettivo",
+    pl: "Posłuchaj szukanego dźwięku",
+    uk: "Послухати цільовий тон",
+    ur: "مطلوبہ سُر سنیں",
+    tr: "Hedef sesi dinle",
+    ar: "سماع النغمة المطلوبة"
+  },
+  "Durchschnitt {avg}": {
+    fr: "Moyenne {avg}",
+    es: "Media {avg}",
+    it: "Media {avg}",
+    pl: "Średnia {avg}",
+    uk: "Середнє {avg}",
+    ur: "اوسط {avg}",
+    tr: "Ortalama {avg}",
+    ar: "المتوسط {avg}"
   }
 });

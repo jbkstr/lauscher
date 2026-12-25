@@ -2645,7 +2645,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
       extra: res.extraCount
     }),
     targetLabel: `${ex.meterKey} • ${patternShort}`,
-    detailNote: tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }),
+    detailNote: getRhythmTapToleranceText(ex),
     audioSnapshot: {
       type: "rhythm-tap",
       activeBpm: state.activeBpm || 90,

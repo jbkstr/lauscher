@@ -124,16 +124,6 @@ registerColocatedPhrases({
     tr: "Hedefi dinle",
     ar: "استمع إلى الهدف"
   },
-  "Zielton anhören (zählt dann nicht mehr für die Serie)": {
-    fr: "Écouter la note cible (ne compte alors plus pour la série)",
-    es: "Oír la nota objetivo (ya no cuenta para la racha)",
-    it: "Ascolta la nota bersaglio (poi non conta più per la serie)",
-    pl: "Posłuchaj dźwięku docelowego (wtedy nie liczy się do serii)",
-    uk: "Почути цільовий тон (тоді не зараховується до серії)",
-    ur: "ہدف سُر سنیں (پھر یہ سلسلے میں شمار نہیں ہوگا)",
-    tr: "Hedef sesi dinle (o zaman seriye sayılmaz)",
-    ar: "استمع إلى النغمة الهدف (لن تُحتسب بعدها ضمن السلسلة)"
-  },
   "Nach einem Treffer automatisch die nächste Aufgabe vorspielen": {
     fr: "Après une réussite, jouer automatiquement la tâche suivante",
     es: "Tras un acierto, reproducir automáticamente la siguiente tarea",

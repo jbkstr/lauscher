@@ -57,6 +57,12 @@ module.exports = t => {
       }
     }
     assert.deepEqual(allIssues, [], `Vorlagen-Audit fand Probleme:\n${allIssues.join("\n")}`);
+    // Gegenprobe: Die Prüfung erkennt die übermäßige Sekunde F–Gis
+    const tpl = templates.find(item => item.id === "tv4_min_44_leading");
+    const lower = tpl.voices.lower;
+    const [first, , third] = lower.bars[0];
+    const broken = { ...tpl, voices: { ...tpl.voices, lower: { ...lower, bars: [[first, { ...first, d: -2 }, third], lower.bars[1]] } } };
+    assert.ok([...sb.validateTwoVoiceTemplate(broken, "A")].some(issue => issue.includes("augmented second")));
   });
 
   t.test("Stufen 1–3 (festes Raster): gesperrte Vorgabe, unvollständig ohne Fehlversuch, Ersttreffer", ctx => {

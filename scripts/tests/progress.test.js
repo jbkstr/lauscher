@@ -1112,4 +1112,56 @@ module.exports = (t) => {
       appState.profile = profileBackup;
     }
   });
+
+  t.test("Melodien: sechs Stufen je Stil, jede bisherige Variante bleibt über die Umschalter erreichbar", (ctx) => {
+    ctx.resetAppState();
+    const state = getLex("state");
+    const keysFrom = html => [...html.matchAll(/data-launch-melody="([^"]+)"\s+data-melody-key="([^"]+)"\s+data-melody-octave="([^"]+)"\s+data-melody-style="([^"]+)"/g)]
+      .map(m => `melody:${m[1]}:${m[2]}:${m[3]}:${m[4]}`);
+    const render = style => {
+      const container = ctx.dom().el("categoryPageContent");
+      sb.renderMelodyCategoryPage(container, style, "melody");
+      return container.innerHTML;
+    };
+    const ranges = Object.keys(getLex("MELODY_RANGE_CONFIG"));
+    const all = new Set();
+    for (const style of ["steady", "rhythmic", "dictation"]) {
+      for (const keyMode of ["fixed", "random"]) {
+        for (const octaveMode of ["single", "multi"]) {
+          state.setMelodyConfig("do-fa", keyMode, octaveMode, style);
+          const html = render(style);
+          const keys = keysFrom(html);
+          assert.deepEqual(keys, ranges.map(range => `melody:${range}:${keyMode}:${octaveMode}:${style}`));
+          assert.ok(html.includes(`data-melody-key-mode="${keyMode}" aria-pressed="true"`));
+          assert.ok(html.includes(`data-melody-octave-mode="${octaveMode}" aria-pressed="true"`));
+          keys.forEach(key => all.add(key));
+        }
+      }
+    }
+    assert.equal(all.size, 72);
+
+    // Entdecker-Modus: nur eine Oktave, auch wenn vorher mehrere eingestellt waren
+    state.settings.explorerMode = true;
+    assert.equal(sb.isExplorerModeEnabled(), true);
+    const html = render("steady");
+    assert.ok(keysFrom(html).every(key => key.includes(":single:")));
+    assert.ok(!html.includes("data-melody-octave-mode"));
+  });
+
+  t.test("Melodien: Fortschritt in anderen Varianten steht an der Stufe", (ctx) => {
+    ctx.resetAppState();
+    const state = getLex("state");
+    const today = sb.getLevelStatsDay();
+    const btn = { dataset: { launchMelody: "harmonic-minor", melodyKey: "fixed", melodyOctave: "single", melodyStyle: "steady" } };
+    assert.equal(sb.renderMelodyVariantNote(btn), "");
+    state.profile.levelStats = {
+      "melody:harmonic-minor:fixed:single:steady": [5, 31, today, 1, 0, 0, 0, 0],
+      "melody:harmonic-minor:random:single:steady": [25, 0xFFFFF, today, 3, 1, today, 0, 0],
+      "melody:harmonic-minor:fixed:multi:steady": [3, 7, today, 1, 0, 0, 0, 0],
+      "melody:harmonic-minor:random:multi:rhythmic": [3, 7, today, 1, 0, 0, 0, 0]
+    };
+    const text = sb.renderMelodyVariantNote(btn).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    assert.equal(text, ", Auch geübt: Zufallstonarten, 1 Oktave (Sitzt sicher) c-Moll, Mehrere Oktaven");
+    assert.equal(sb.renderMelodyVariantNote({ dataset: { launchSolfege: "1" } }), "");
+  });
 };
