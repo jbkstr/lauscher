@@ -1314,6 +1314,8 @@
   }
 
   function isFixedLike(ctx, el) {
+    // Schwebende Kapsel unten: Inhalt läuft absichtlich darunter durch, muss sich aber ganz hervorscrollen lassen
+    if (el.closest?.("#appBottomBar")) return true;
     for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
       const p = ctx.style(cur).position;
       if (p === "fixed" || p === "sticky") return true;

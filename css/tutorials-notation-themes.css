@@ -2768,7 +2768,7 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), var(--shadow-card);
 }
 
-/* Weichzeichner nur am Dialog: Hinter Karten, Bühne und unterer Leiste liegt bloß die ruhige Club-Wand. Dort ist er
+/* Weichzeichner nur am Dialog: Hinter Karten und Bühne liegt bloß die ruhige Club-Wand. Dort ist er
    nicht zu sehen, kostet aber in jedem Bild Rechenzeit (der Rauch zieht ständig) und bremst den Ansichtswechsel. */
 :root[data-theme="mitternacht"] .modal-dialog {
   backdrop-filter: blur(10px);
@@ -2815,13 +2815,10 @@
     var(--shadow-card);
 }
 
-/* Schwebende Rauchglas-Navigationsleiste mit Club-Glow */
-:root[data-theme="mitternacht"] .bottom-nav {
-  background-color: rgba(15, 22, 42, 0.88);
-  border: 1px solid rgba(132, 178, 255, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 12px 32px rgba(3, 6, 16, 0.65);
+/* Glas-Kapsel unten mit kühler Lichtkante und Club-Glow */
+html:root[data-theme="mitternacht"] {
+  --capsule-rim: rgba(132, 178, 255, 0.26);
+  --capsule-shadow: 0 12px 32px rgba(3, 6, 16, 0.65);
 }
 
 :root[data-theme="mitternacht"] .nav-tab.active {
@@ -3266,20 +3263,13 @@
 
 /* ---------- UNTERE LEISTE & AKTIVER REITER ---------- */
 
-/* Konzertsaal: eine einzelne zart mittig glänzende Gold-Haarlinie oben; aktiver Reiter wie Klavierlack/Gold-Plakette */
-:root[data-theme="konzertsaal"] #appBottomBar.app-bottom-bar {
-  background: var(--surface-white);
-  border-top-color: var(--concert-rim);
+/* Konzertsaal: Glas-Kapsel mit feinem Goldrand; aktiver Reiter wie Klavierlack/Gold-Plakette */
+:root[data-theme="konzertsaal"] {
+  --capsule-fade: var(--concert-bg-bot);
 }
 
-:root[data-theme="konzertsaal"] #appBottomBar.app-bottom-bar::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  inset-inline: 0;
-  height: 1px;
-  background: var(--concert-gold-inlay);
-  pointer-events: none;
+:root[data-theme="konzertsaal"]:not([data-transparency="reduced"]) {
+  --capsule-rim: rgba(186, 145, 68, 0.42);
 }
 
 :root[data-theme="konzertsaal"] #appBottomBar #bottomNav .nav-tab.active,
@@ -3297,19 +3287,7 @@
   box-shadow: inset 0 1px 0 rgba(255, 250, 234, 0.50), 0 3px 12px rgba(0, 0, 0, 0.42);
 }
 
-/* Analog-Studio: gefräste Transportbrücke; aktiver Reiter als klarer Graphit-Wahltaster mit 4,5-px-Signal-LED darunter */
-:root[data-theme="analogstudio"] #appBottomBar.app-bottom-bar {
-  background: var(--surface-white);
-  border-top-color: var(--border-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
-}
-
-:root[data-theme="analogstudio"][data-appearance="dark"] #appBottomBar.app-bottom-bar {
-  background: var(--surface-white);
-  border-top-color: rgba(238, 237, 233, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
+/* Analog-Studio: aktiver Reiter als klarer Graphit-Wahltaster mit 4,5-px-Signal-LED darunter */
 :root[data-theme="analogstudio"] #appBottomBar #bottomNav .nav-tab.active,
 :root[data-theme="analogstudio"] #appBottomBar #bottomNav .nav-tab.active .nav-icon-pill {
   color: var(--studio-nav-active-fg);
@@ -3345,10 +3323,8 @@
   }
 }
 
-:root[data-theme="klangkosmos"] #appBottomBar.app-bottom-bar {
-  /* Fast deckend statt Weichzeichner: sieht gleich aus, die treibenden Sterne dahinter kosten so nichts */
-  background: rgba(16, 13, 34, 0.96);
-  border-top-color: rgba(198, 179, 255, 0.14);
+html:root[data-theme="klangkosmos"] {
+  --capsule-rim: rgba(198, 179, 255, 0.24);
 }
 
 :root[data-theme="klangkosmos"] .nav-tab.active,

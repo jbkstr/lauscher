@@ -130,6 +130,15 @@
       outline-offset: 3px !important;
     }
 
+    /* Glas-Kapsel unten: deckend mit Umriss */
+    #appBottomBar > :is(#bottomNav, .dock-bar) {
+      background: var(--hc-paper) !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      outline: 2px solid var(--hc-ink) !important;
+      outline-offset: 0 !important;
+    }
+
     /* Fenster, die sich sonst nur per Schatten vom Untergrund abheben */
     .ex-tutorial-card,
     .module-inline-popover:not(:focus-visible) {

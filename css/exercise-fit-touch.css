@@ -1288,17 +1288,99 @@
   box-shadow: inset 0 0 0 1.5px var(--sage-strong), var(--shadow-card);
 }
 
-/* ---------- 8. EINHEITLICHE UNTERE ABSCHLUSS-LEISTE (#appBottomBar: #bottomNav, #exerciseDockBar, #warmupDockBar) ----------
-   Liegt außerhalb von .views-stage, sodass die Leiste beim Ansichtswechsel ruhig stehen bleibt (kein Neu-Rendern,
-   kein Sprung, kein position:fixed-Snap bei Slide-Übergängen). Menüs (#bottomNav) und Übungen (.dock-bar)
-   teilen exakt dieselbe Höhe (58 px + Safe-Area; flaches Querformat 48 px + Safe-Area). */
+/* ---------- 8. SCHWEBENDE GLAS-KAPSEL UNTEN (#appBottomBar: #bottomNav, #exerciseDockBar, #warmupDockBar) ----------
+   Liegt außerhalb von .views-stage und bleibt beim Ansichtswechsel stehen. Menü und Übungen zeigen dieselbe Kapsel
+   (gleiche Lage, Größe und Fläche), nur ihr Inhalt blendet um. Die Ansichten reichen bis zum unteren Bildschirmrand:
+   Scrollende Ansichten laufen unter der Kapsel durch (Platz am Ende per ::after), Übungen und Einsingen enden darüber.
+   Maße: --bottom-bar-h = Abstand unten + Kapsel + 2 px. Ohne Safe-Area 57 px, im flachen Querformat 48 px. */
+:root {
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  /* Mit Home-Balken wächst die Kapsel um bis zu 6 px */
+  --capsule-grow: min(6px, calc(var(--safe-bottom) * 0.25));
+  --capsule-h: calc(48px + var(--capsule-grow));
+  --capsule-pad: calc(3px + var(--capsule-grow) / 3);
+  /* Über dem schmalen Home-Balken darf die Kapsel in die Safe-Area ragen, über der 48-px-Knopfleiste von Android nicht */
+  --capsule-gap: max(calc(7px + var(--safe-bottom) * 0.5), min(calc(var(--safe-bottom) + 6px), calc(var(--safe-bottom) * 3 - 92px)));
+  --bottom-bar-h: calc(var(--capsule-gap) + var(--capsule-h) + 2px);
+
+  /* Deckende Fläche als Rückfall (ältere Browser, „Transparenz reduzieren“); Glas weiter unten */
+  --capsule-bg: var(--surface-white);
+  --capsule-light: transparent;
+  --capsule-rim: var(--border-strong);
+  --capsule-shadow: 0 6px 22px rgba(20, 22, 34, 0.16);
+  --capsule-fade: var(--bg-base);
+}
+
+:root[data-appearance="dark"] {
+  --capsule-shadow: 0 8px 26px rgba(0, 0, 0, 0.44);
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  :root {
+    --capsule-grow: 0px;
+    --capsule-h: 42px;
+    --capsule-gap: max(calc(4px + var(--safe-bottom) * 0.5), min(calc(var(--safe-bottom) + 4px), calc(var(--safe-bottom) * 3 - 92px)));
+  }
+}
+
+/* Glas: Weichzeichner mit einem Hauch der Themenfarbe. Die Deckkraft (62 %) hält die Symbole in allen Themes
+   über jedem Inhalt lesbar (gemessen ≥ 3,5:1); weniger reicht nicht. */
+@supports (background: color-mix(in srgb, red 50%, blue)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-transparency="reduced"]) {
+    --capsule-bg:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 46%),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 86%, var(--sage)) 62%, transparent);
+    --capsule-light: rgba(255, 255, 255, 0.92);
+    --capsule-rim: color-mix(in srgb, var(--raccoon-dark) 16%, transparent);
+  }
+
+  :root[data-appearance="dark"]:not([data-transparency="reduced"]) {
+    --capsule-bg:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 46%),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 86%, var(--sage)) 62%, transparent);
+    --capsule-light: rgba(255, 255, 255, 0.30);
+  }
+
+  /* Feste Werte statt Variablen: Ältere Safari-Versionen lösen var() in -webkit-backdrop-filter nicht zuverlässig auf */
+  :root:not([data-transparency="reduced"]) #appBottomBar > :is(#bottomNav, .dock-bar) {
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    :root {
+      --capsule-bg: var(--surface-white) !important;
+      --capsule-light: transparent !important;
+      --capsule-rim: var(--border-strong) !important;
+    }
+    #appBottomBar > :is(#bottomNav, .dock-bar) {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+  }
+}
+
 @keyframes bottomBarSlotFadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
 .app-shell.has-bottom-bar {
+  margin-bottom: calc(-1 * var(--bottom-bar-h));
   padding-bottom: 0;
+}
+
+/* Scrollende Ansichten: Der letzte Eintrag lässt sich bis über die Kapsel schieben, Fokus und Sprungziele ebenso */
+.app-shell.has-bottom-bar .view-container {
+  scroll-padding-bottom: calc(var(--bottom-bar-h) + 0.5rem);
+}
+
+.app-shell.has-bottom-bar .view-container::after {
+  content: "";
+  flex: none;
+  grid-column: 1 / -1;
+  height: calc(var(--bottom-bar-h) - 0.4rem);
+  pointer-events: none;
 }
 
 #appBottomBar.app-bottom-bar {
@@ -1308,77 +1390,105 @@
   width: 100%;
   max-width: none;
   margin: 0;
-  height: calc(57px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
-  padding: 0 max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px))
-    max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))
-    max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  height: var(--bottom-bar-h);
+  padding: 2px calc(0.85rem + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)))
+    var(--capsule-gap)
+    calc(0.85rem + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
   box-sizing: border-box;
-  background: var(--surface-white);
-  border-top: 1px solid var(--border-soft);
+  background: transparent;
+  border: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
+}
+
+/* Weicher Auslauf: Inhalt verschwindet unter der Kapsel im Seitengrund, statt darunter hervorzuschauen */
+#appBottomBar.app-bottom-bar::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: calc(var(--bottom-bar-h) + 14px);
+  background: var(--capsule-fade);
+  opacity: 0.92;
+  -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.84) var(--capsule-gap), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
+  mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.84) var(--capsule-gap), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
+  pointer-events: none;
+}
+
+/* Übungen und Einsingen: Unter der Kapsel liegt nur der Seitengrund */
+#appBottomBar.app-bottom-bar:not(:has(> #bottomNav:not(.hidden)))::before {
+  content: none;
 }
 
 #appBottomBar.app-bottom-bar.hidden {
   display: none;
 }
 
-/* Luftiger Abstand zwischen letztem Übungselement und der 1-px-Oberkante der Abschluss-Leiste */
+/* Übungen enden über der Kapsel, mit etwas Luft zum letzten Übungselement */
 #viewExercise,
 #viewWarmup {
+  margin-bottom: var(--bottom-bar-h);
   padding-bottom: 0.55rem;
 }
 
-/* Menü-Leiste (#bottomNav) – exakt an die Höhe der Übungs-Leiste angepasst */
-#appBottomBar > #bottomNav.bottom-nav {
+/* Die Kapsel selbst: eine Fläche für Menü, Übungen und Einsingen */
+#appBottomBar > #bottomNav.bottom-nav,
+#appBottomBar > .dock-bar {
   width: 100%;
-  max-width: 520px;
-  height: 100%;
+  max-width: 440px;
+  height: var(--capsule-h);
   margin: 0;
-  padding: 0 0.85rem;
-  background: transparent;
+  padding: var(--capsule-pad);
+  box-sizing: border-box;
+  background: var(--capsule-bg);
   border: 0;
-  border-radius: 0;
-  box-shadow: none;
+  border-radius: calc(var(--capsule-h) / 2);
+  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--capsule-shadow);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  animation: bottomBarSlotFadeIn 150ms ease;
+  pointer-events: auto;
+}
+
+#appBottomBar > #bottomNav.bottom-nav {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2px;
 }
 
 #appBottomBar > #bottomNav.bottom-nav.hidden {
   display: none;
 }
 
+/* Nur der Inhalt blendet ein, die Fläche bleibt ruhig stehen */
+#appBottomBar > #bottomNav > .nav-tab,
+#appBottomBar > .dock-bar > * {
+  animation: bottomBarSlotFadeIn 150ms ease;
+}
+
 #appBottomBar #bottomNav .nav-tab {
   padding: 0;
   height: 100%;
+  border-radius: 999px;
+  color: var(--raccoon-mid);
+}
+
+#appBottomBar #bottomNav .nav-tab.active {
+  color: var(--raccoon-dark);
 }
 
 #appBottomBar #bottomNav .nav-icon-pill {
-  width: 62px;
-  height: 40px;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
 }
 
 /* Übungs- & Einsing-Transportleiste (#exerciseDockBar, #warmupDockBar)
    Symmetrisches 3-Spalten-Raster, damit der Hauptknopf (#playBtn / #warmupPlayBtn) und sein Text
    auch bei ausgeblendetem Loop-Knopf (Notenlesen, Prüfungen) exakt horizontal mittig bleiben. */
 #appBottomBar > .dock-bar {
-  width: 100%;
-  max-width: 460px;
-  height: 100%;
-  margin: 0;
-  padding: 0 0.85rem;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 42px;
-  align-items: center;
-  column-gap: 0.42rem;
-  animation: bottomBarSlotFadeIn 150ms ease;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  column-gap: 0.3rem;
 }
 
 #appBottomBar > .dock-bar > #loopToggleBtn,
@@ -1404,20 +1514,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #appBottomBar > #bottomNav.bottom-nav,
-  #appBottomBar > .dock-bar {
+  #appBottomBar > #bottomNav > .nav-tab,
+  #appBottomBar > .dock-bar > * {
     animation: none;
   }
 }
 
 /* Loop- & Weiter-Symbole: frei stehend ohne Rahmen/Kachel, exakt zentriert */
 #appBottomBar .dock-icon-btn {
-  width: 42px;
+  width: 44px;
   height: 42px;
   padding: 0;
   line-height: 1;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   background: transparent;
   color: var(--raccoon-mid);
   box-shadow: none;
@@ -1475,7 +1585,7 @@
   line-height: 1;
   gap: 0.48rem;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
   box-shadow: none;
@@ -1531,9 +1641,6 @@
 }
 
 @media (orientation: landscape) and (max-height: 540px) {
-  #appBottomBar.app-bottom-bar {
-    height: calc(48px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
-  }
   #appBottomBar > .dock-bar {
     grid-template-columns: 36px minmax(0, 1fr) 36px;
   }
@@ -1547,9 +1654,6 @@
   #viewExercise > .bottom-dock .degree-btn:not(.btn-correct):not(.btn-wrong):not(.exam-choice-recorded):not(.is-selected) {
     background-color: var(--bg-base);
     box-shadow: none;
-  }
-  #appBottomBar #bottomNav .nav-icon-pill {
-    height: 34px;
   }
   #appBottomBar .dock-action-btn,
   #appBottomBar .dock-icon-btn {
@@ -1573,14 +1677,16 @@
 #exerciseDockBar.is-exam-next #examNextQuestionBtn {
   align-items: center;
   width: 100%;
-  min-height: 44px;
+  height: 100%;
+  min-height: 42px;
   padding-block: 0.3rem;
+  border-radius: 999px;
 }
 
 /* Flache Leiste: Platz für den Fokusring lassen */
 @media (orientation: landscape) and (max-height: 540px) {
   #exerciseDockBar.is-exam-next #examNextQuestionBtn {
-    min-height: 38px;
+    min-height: 36px;
   }
 }
 
@@ -6569,13 +6675,12 @@
   }
 }
 /* Flaches Querformat: Griffbrett rechts über die volle Höhe, links Bühne, Knöpfe und die untere Leiste (wie im Einsing-Helfer).
-   Die Ansicht reicht dafür 48 px tiefer, bis hinter die Leiste, die dann nur unter der linken Spalte steht. */
+   Die Ansicht reicht dafür bis zur Safe-Area hinter die Kapsel, die dann nur unter der linken Spalte steht. */
 @media (orientation: landscape) and (min-width: 480px) and (max-height: 540px) {
-  .views-stage:has(> #viewExercise:not(.hidden) .tab-place-grid) {
-    margin-bottom: -48px;
-  }
   #viewExercise:has(.tab-place-grid) {
+    --capsule-overlap: calc(var(--bottom-bar-h) - var(--safe-bottom));
     grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    margin-bottom: var(--safe-bottom);
     padding-bottom: 5px;
   }
   #viewExercise:has(.tab-place-grid) > #exerciseModuleCard {
@@ -6583,7 +6688,7 @@
   }
   /* Ohne Knöpfe endet die Bühne selbst über der Leiste */
   #viewExercise:has(.tab-place-grid):not(:has(.tab-place-foot)) > .stage-wrapper {
-    height: calc(100% - 48px);
+    height: calc(100% - var(--capsule-overlap));
   }
   #viewExercise > .bottom-dock:has(> .tab-place-grid),
   #viewExercise .degrees-grid.tab-place-grid {
@@ -6614,7 +6719,7 @@
     grid-column: 1;
     grid-row: 5;
     gap: 6px;
-    margin: 5px 0 48px;
+    margin: 5px 0 var(--capsule-overlap);
   }
   #viewExercise .tab-place-foot button {
     padding-inline: 4px;
@@ -6628,12 +6733,9 @@
     align-self: flex-start;
     width: 40%;
     padding-inline-end: 0;
-    border-top: 0;
-    background: transparent;
   }
   body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar > .dock-bar {
     column-gap: 2px;
-    padding: 0 2px;
   }
   body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar .dock-action-btn {
     padding-inline: 6px;

@@ -574,6 +574,9 @@ function syncBreakReminderControls() {
   if (typeof syncStageStickerControls === "function") {
     syncStageStickerControls();
   }
+  if (typeof syncTransparencyControls === "function") {
+    syncTransparencyControls();
+  }
   if (typeof syncTempoDisplaySettingsUI === "function") {
     syncTempoDisplaySettingsUI();
     refreshTempoDisplays();

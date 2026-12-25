@@ -517,6 +517,25 @@ module.exports = (t) => {
     assert.ok(longest * 2 <= fallbackMs, `Animation ${longest} ms, Rückfall ${fallbackMs} ms: Auf langsamen Geräten schneidet der Rückfall sie ab`);
   });
 
+  t.test("Glas-Kapsel unten: gleiche Maße für Menü und Übungen, Übungen enden darüber, Weichzeichner abschaltbar", { tier: "fast", isolate: false }, () => {
+    const css = fs.readFileSync(path.join(ROOT, "css/exercise-fit-touch.css"), "utf8");
+    const rule = (re, what) => {
+      const m = re.exec(css);
+      assert.ok(m, `${what} fehlt oder umbenannt? Wächter anpassen`);
+      return m[1];
+    };
+    // Eine gemeinsame Regel, sonst springt die Kapsel beim Wechsel zwischen Menü und Übung
+    const shared = rule(/#appBottomBar > #bottomNav\.bottom-nav,\s*#appBottomBar > \.dock-bar \{([^}]*)\}/, "Gemeinsame Kapsel-Regel");
+    for (const prop of ["max-width", "height", "padding", "border-radius", "background"]) assert.match(shared, new RegExp(`(?:^|\\s)${prop}:`), `${prop} gehört in die gemeinsame Regel`);
+    assert.match(rule(/#viewExercise,\s*#viewWarmup \{([^}]*)\}/, "Abstand der Übungen"), /margin-bottom:\s*var\(--bottom-bar-h\)/, "Übungen müssen über der Kapsel enden");
+    assert.match(rule(/\.app-shell\.has-bottom-bar \.view-container::after \{([^}]*)\}/, "Platz am Ende scrollender Ansichten"), /var\(--bottom-bar-h\)/);
+    // Ältere Safari-Versionen lösen var() hier nicht zuverlässig auf
+    const blurs = [...css.matchAll(/^\s*(?:-webkit-)?backdrop-filter:\s*([^;]+);/gm)].map(m => m[1]);
+    assert.ok(blurs.length >= 4 && blurs.every(v => !v.includes("var(")), "backdrop-filter der Kapsel nur mit festen Werten");
+    assert.match(css, /:root:not\(\[data-transparency="reduced"\]\) #appBottomBar > :is\(#bottomNav, \.dock-bar\)/, "Schalter „Transparenz reduzieren“ muss den Weichzeichner abschalten");
+    assert.match(css, /@media \(prefers-reduced-transparency: reduce\), \(prefers-contrast: more\)/);
+  });
+
   t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js, a11y-smoke.js)", { tier: "fast", isolate: false }, () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     const state = fs.readFileSync(path.join(ROOT, "js/state.js"), "utf8");

@@ -2601,6 +2601,8 @@ function createDefaultProfile() {
     showCategoryDetails: false,
     // Lauschebär-Sticker auf der Übungsbühne (Einstellungen → Optik & Farbschema)
     showStageSticker: true,
+    // Untere Glas-Kapsel deckend zeigen (Einstellungen → Optik & Farbschema)
+    reduceTransparency: false,
     dailyRoundLength: 12,
     weeklyGoalDays: 0,
     // Aktiver Lernpfad (js/learning-paths.js); der Fortschritt selbst wird nur abgeleitet
@@ -3201,6 +3203,7 @@ function sanitizeUserProfile(raw) {
     showProgressHints: raw.showProgressHints !== false,
     showCategoryDetails: raw.showCategoryDetails === true,
     showStageSticker: raw.showStageSticker !== false,
+    reduceTransparency: raw.reduceTransparency === true,
     // Tagesrunde: Kurz 6 / Normal 12 / Lang 21 Aufgaben (gleiche Werte wie DAILY_ROUND_LENGTHS in js/daily-round.js)
     dailyRoundLength: [6, 12, 21].includes(Number(raw.dailyRoundLength)) ? Number(raw.dailyRoundLength) : 12,
     weeklyGoalDays: sanitizeWeeklyGoalDays(raw.weeklyGoalDays),
