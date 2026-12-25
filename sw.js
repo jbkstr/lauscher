@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-eae285286234";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-4d04282922b0";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -170,7 +170,7 @@ const PRECACHE_KEYS = {
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=7a79917eea65",
   "./css/tablature.css": "./css/tablature.css?h=62f3f59b539e",
   "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
-  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=c626547a7cc3",
+  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=f853342faca5",
   "./css/forced-colors.css": "./css/forced-colors.css?h=27df687f2d5b",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=4f7c738e42a5",
@@ -210,7 +210,7 @@ const PRECACHE_KEYS = {
   "./js/notation-entry.js": "./js/notation-entry.js?h=5b9ce1d5aa8b",
   "./js/notation-chord-entry.js": "./js/notation-chord-entry.js?h=77eec259edb6",
   "./js/exercises.js": "./js/exercises.js?h=930cfd204db8",
-  "./js/glass-controls.js": "./js/glass-controls.js?h=61f0068eea64",
+  "./js/glass-controls.js": "./js/glass-controls.js?h=03e480c7201b",
   "./js/exercise-stage.js": "./js/exercise-stage.js?h=e41ae24b0dab",
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=571202824fb2",
   "./js/playback.js": "./js/playback.js?h=8138e4d6573a",

@@ -3583,7 +3583,7 @@
   box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
 }
 
-:root[data-appearance="dark"] #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn.active {
+:root[data-appearance="dark"][data-theme="analogstudio"] #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn.active {
   background: var(--surface-hover);
   color: var(--raccoon-dark);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
@@ -7394,4 +7394,52 @@ input[type="range"].metro-mix-slider {
   background: var(--capsule-bg);
   box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
   pointer-events: none;
+}
+
+/* ==========================================
+   AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+   ==========================================
+   Eigenständiger Abschnitt: Ohne ihn gilt wieder die deckende Fläche aus css/exercise-stage.css. Dichter als die Kapsel,
+   weil Text darauf steht. Der Mitsing-Hinweis ist kein Menü und bleibt deckend. */
+:root {
+  --menu-glass: var(--surface-white);
+}
+
+#exerciseModuleCard > .module-inline-popover:not(.sing-along-hint),
+#viewWarmup > .warmup-header-card .module-inline-popover {
+  background: var(--menu-glass);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), 0 14px 34px rgba(20, 22, 34, 0.22);
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-transparency="reduced"]) {
+    --menu-glass:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 40%),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 88%, var(--sage)) 78%, transparent);
+  }
+
+  :root[data-appearance="dark"]:not([data-transparency="reduced"]) {
+    --menu-glass:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 40%),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 88%, var(--sage)) 78%, transparent);
+  }
+
+  :root:not([data-transparency="reduced"]) #exerciseModuleCard > .module-inline-popover:not(.sing-along-hint),
+  :root:not([data-transparency="reduced"]) #viewWarmup > .warmup-header-card .module-inline-popover {
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    :root {
+      --menu-glass: var(--surface-white) !important;
+    }
+    #exerciseModuleCard > .module-inline-popover,
+    #viewWarmup > .warmup-header-card .module-inline-popover {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+  }
 }
