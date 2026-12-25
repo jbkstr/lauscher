@@ -39,7 +39,7 @@ Every category has graded levels, listening aids (A/B comparison, root/bass reve
 
 **Category exams** for all 9 categories: 10/20/50 questions, instant or blind feedback, configurable replay limits, partial credit, audio review afterwards, spaced refresh reminders and a local exam history.
 
-**MIDI input** (USB & Bluetooth LE): play sight-reading, solfège, melodies, rhythm taps, exams and the MIDI play exercises on a digital piano (Web MIDI in Chrome/Edge/Firefox, native plugin in the Android app). Lauscher can switch off the keyboard's own sound (Local Control) while it plays its own sounds.
+**MIDI input** (USB & Bluetooth LE): play sight-reading, solfège, melodies, rhythm taps, exams and the MIDI play exercises on a digital piano (Web MIDI in Chrome/Edge/Firefox, native MIDI plugins in the Android and iOS/iPadOS/macOS apps). Lauscher can switch off the keyboard's own sound (Local Control) while it plays its own sounds.
 
 ---
 
@@ -165,5 +165,5 @@ The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mi
 
 - **GitHub Pages:** every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It runs the project check, fetches the samples with a read-only deploy key and publishes the app. Nothing goes live if the check fails.
 - **Android:** the Capacitor project lives outside this repo. [`scripts/sync-android.sh`](scripts/sync-android.sh) copies the web files, installs the native plugins (raw-audio tuner, MIDI, local reminders, file system, share) and syncs the project.
-- **iOS:** the Capacitor project also lives outside this repo. [`scripts/sync-ios.sh`](scripts/sync-ios.sh) copies the web files, installs the iOS plugins (including local reminders and audio-session integration) and syncs the Xcode project.
+- **iOS:** the Capacitor project also lives outside this repo. [`scripts/sync-ios.sh`](scripts/sync-ios.sh) copies the web files, installs the iOS plugins (including CoreMIDI for USB & Bluetooth LE MIDI on iOS/iPadOS/Apple Silicon macOS, local reminders and audio-session integration) and syncs the Xcode project.
 - **Versions:** bumped only with `python3 scripts/bump-version.py`; see [`CHANGELOG.md`](CHANGELOG.md).

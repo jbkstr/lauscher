@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Native CoreMIDI support for iOS, iPadOS and Apple Silicon Macs ("Designed for iPad"): connect USB MIDI, Bluetooth LE MIDI and virtual MIDI keyboards directly inside the Apple app, including Local Control Off/On (`CC 122`) and Apple's native Bluetooth MIDI pairing sheet (`CoreAudioKit`).
 - Free dictations ("Rhythm dictation", "Melody dictation" and "Two-voice dictation") now support cross-bar ties across barlines — including standard accidental carry-over across tied notes, continuous cross-bar playback, clean SVG tie curves on both sides of the barline, per-bar error attribution, and cross-bar tie tasks at level 5.
 
 **Improved**

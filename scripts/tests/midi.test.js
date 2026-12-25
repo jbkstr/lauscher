@@ -317,4 +317,136 @@ module.exports = (t) => {
       });
     }
   });
+
+  runAsyncTest("MIDI: Nativer Apple-CoreMIDI-Transport (Picker-Modus, Local Control, Vordergrund-Sync)", async () => {
+    const midiState = getLex("_midi");
+    const prevCapacitor = sb.window.Capacitor;
+    const prevTransport = midiState.transport;
+    const prevPlatform = midiState.nativePlatform;
+    const prevBleMode = midiState.nativeBluetoothMode;
+    const prevListenersBound = midiState.nativeListenersBound;
+    const prevDevices = midiState.devices;
+    const prevStatus = midiState.status;
+    const prevPrefs = { ...midiState.prefs };
+    const prevLocalApplied = midiState.localControlApplied;
+    const prevBleStatus = midiState.bleStatusText;
+
+    const listeners = {};
+    const sentMessages = [];
+    let pickerCalls = 0;
+    let pickerShouldDeny = false;
+    let currentDevices = [
+      { id: "dev:101", name: "Roland FP-30X", manufacturer: "Roland", type: "bluetooth", hasInput: true, hasOutput: true }
+    ];
+
+    sb.window.Capacitor = {
+      isNativePlatform: () => true,
+      getPlatform: () => "ios",
+      Plugins: {
+        MidiInput: {
+          addListener: (eventName, cb) => {
+            listeners[eventName] = cb;
+            return Promise.resolve({ remove: () => {} });
+          },
+          isSupported: async () => ({
+            supported: true,
+            bluetoothSupported: true,
+            bluetoothMode: "picker",
+            platform: "macos"
+          }),
+          start: async () => ({
+            started: true,
+            devices: currentDevices,
+            bluetoothSupported: true,
+            bluetoothMode: "picker",
+            platform: "macos"
+          }),
+          getDevices: async () => ({ devices: currentDevices }),
+          sendMessage: async (args) => {
+            sentMessages.push(args);
+            return { sent: 1 };
+          },
+          openBluetoothPicker: async () => {
+            pickerCalls++;
+            if (pickerShouldDeny) {
+              const err = new Error("Bluetooth permission denied");
+              err.code = "PERMISSION_DENIED";
+              throw err;
+            }
+            return { opened: true, scanning: false, devices: currentDevices };
+          },
+          stop: async () => ({ stopped: true })
+        }
+      }
+    };
+
+    try {
+      midiState.nativeListenersBound = false;
+      midiState.localControlApplied = false;
+      midiState.devices = [];
+      midiState.prefs = { ...getLex("DEFAULT_MIDI_PREFS"), enabled: false, appSound: true, localControlOff: true };
+
+      assert.equal(sb.detectMidiTransport(), "native");
+      const ok = await sb.enableMidiInput(true);
+      assert.equal(ok, true);
+      assert.equal(midiState.nativeBluetoothMode, "picker");
+      assert.equal(midiState.nativePlatform, "macos");
+      assert.equal(midiState.status, "connected");
+      assert.equal(midiState.devices.length, 1);
+      // Local Control Off (CC 122 = 0) wurde für alle 16 Kanäle gesendet
+      assert.equal(sentMessages.length, 16);
+      assert.deepEqual(Array.from(sentMessages[0].data), [0xB0, 122, 0]);
+
+      // Unveränderte Geräteliste über midiDevicesChanged darf kein zweites CC-122-Gewitter auslösen
+      listeners.midiDevicesChanged({ devices: currentDevices });
+      assert.equal(sentMessages.length, 16);
+
+      // Bluetooth-Picker öffnen statt Android-Scan
+      await sb.startNativeBleScan();
+      assert.equal(pickerCalls, 1);
+      assert.equal(midiState.bleScanning, false);
+
+      // Verweigerte Bluetooth-Berechtigung meldet Systemeinstellungen (nicht Android-Einstellungen)
+      pickerShouldDeny = true;
+      await sb.startNativeBleScan();
+      assert.equal(pickerCalls, 2);
+      assert.ok(/Systemeinstellungen|system settings/i.test(midiState.bleStatusText), `Unerwartete Meldung: ${midiState.bleStatusText}`);
+      assert.ok(!/Android/i.test(midiState.bleStatusText), `Android-Text unter Apple: ${midiState.bleStatusText}`);
+      pickerShouldDeny = false;
+
+      // Gerät getrennt -> localControlApplied zurückgesetzt, macOS-Hinweis enthält Audio-MIDI-Setup
+      currentDevices = [];
+      listeners.midiDevicesChanged({ devices: [] });
+      assert.equal(midiState.status, "ready");
+      assert.equal(midiState.localControlApplied, false);
+      const macWaitingText = sb.getMidiStatusSummaryText();
+      assert.ok(/Audio-MIDI-Setup|Audio MIDI Setup/i.test(macWaitingText), `macOS-Wartehinweis fehlt: ${macWaitingText}`);
+
+      // Rückkehr in den Vordergrund lädt neu angeschlossenes Gerät via getDevices() nach
+      currentDevices = [{ id: "dev:202", name: "Yamaha P-125", manufacturer: "Yamaha", type: "usb", hasInput: true, hasOutput: true }];
+      sb.onMidiAppForeground();
+      await new Promise(resolve => setTimeout(resolve, 10));
+      assert.equal(midiState.status, "connected");
+      assert.equal(midiState.devices[0].name, "Yamaha P-125");
+      assert.equal(midiState.localControlApplied, true);
+
+      // Ausschalten sendet CC 122 = 127 (Local Control On) und stoppt Plugin
+      const beforeDisable = sentMessages.length;
+      await sb.disableMidiInput();
+      assert.equal(midiState.status, "idle");
+      assert.equal(sentMessages.length - beforeDisable, 16);
+      assert.deepEqual(Array.from(sentMessages[beforeDisable].data), [0xB0, 122, 127]);
+    } finally {
+      sb.window.Capacitor = prevCapacitor;
+      midiState.transport = prevTransport;
+      midiState.nativePlatform = prevPlatform;
+      midiState.nativeBluetoothMode = prevBleMode;
+      midiState.nativeListenersBound = prevListenersBound;
+      midiState.devices = prevDevices;
+      midiState.status = prevStatus;
+      midiState.prefs = prevPrefs;
+      midiState.localControlApplied = prevLocalApplied;
+      midiState.bleStatusText = prevBleStatus;
+    }
+  });
 };
