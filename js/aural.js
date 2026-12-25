@@ -659,7 +659,7 @@ function syncAural(ex, focus) {
   queueFitExerciseLayout(false);
   // Nach einer Tipprunde zählt das Ergebnis, sonst die nächste Frage
   if (ex.expected && !ex.isTutorialDemo && (ex.isSolved || isAuralPulseMiss(ex))) announceStageFeedback();
-  else announceFeedbackLines([document.getElementById("inputPromptText").textContent,
+  else announceFeedbackLines(["", document.getElementById("inputPromptText").textContent,
     !ex.expected && ex.errors.includes(ex.pos) ? auralMistakeHint(ex, ex.pos) : ""]);
 }
 

@@ -105,9 +105,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3909–6020` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
 - `L6021–6966` DIKTATE IM FLACHEN QUERFORMAT
 
-## `css/forced-colors.css` (306 Zeilen)
+## `css/forced-colors.css` (313 Zeilen)
 
-- `L1–306` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+- `L1–313` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
 ## `index.html` (5013 Zeilen) – Views, Modals & Haupt-Container
 
