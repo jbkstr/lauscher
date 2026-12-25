@@ -1147,7 +1147,8 @@ function syncRetroactiveAchievements(options = {}) {
   for (const entry of history) {
     if (!entry || typeof entry !== "object") continue;
     const pct = Number(entry.percent) || 0;
-    if (pct >= 80) {
+    const passed = isExamPassed(pct);
+    if (passed) {
       if (entry.categoryKey) {
         if (addUniqueStatItem(stats.examCategoriesPassed, String(entry.categoryKey), 24)) dirty = true;
         if (addUniqueStatItem(stats.categoriesTried, String(entry.categoryKey), 24)) dirty = true;
@@ -1161,7 +1162,7 @@ function syncRetroactiveAchievements(options = {}) {
       stats.perfectExamDone = true;
       dirty = true;
     }
-    if (pct >= 80 && entry.levelId === "notation_l7" && !stats.notationSymbolsExamPassed) {
+    if (passed && entry.levelId === "notation_l7" && !stats.notationSymbolsExamPassed) {
       stats.notationSymbolsExamPassed = true;
       dirty = true;
     }
@@ -1263,10 +1264,11 @@ function recordAchievementEvent(event) {
       if (addPracticeDay(stats)) dirty = true;
       if (addPracticeDayCount(stats, event.questionCount)) dirty = true;
       const pct = Number(event.percent) || 0;
+      const passed = isExamPassed(pct);
       if (event.categoryKey && addUniqueStatItem(stats.categoriesTried, String(event.categoryKey), 24)) {
         dirty = true;
       }
-      if (pct >= 80) {
+      if (passed) {
         if (addPassedExamLevel(stats, getExamRefreshKey(event.categoryKey, event.levelId))) dirty = true;
         if (event.categoryKey && addUniqueStatItem(stats.examCategoriesPassed, String(event.categoryKey), 24)) {
           dirty = true;
@@ -1280,7 +1282,7 @@ function recordAchievementEvent(event) {
         stats.perfectExamDone = true;
         dirty = true;
       }
-      if (pct >= 80 && event.levelId === "notation_l7" && !stats.notationSymbolsExamPassed) {
+      if (passed && event.levelId === "notation_l7" && !stats.notationSymbolsExamPassed) {
         stats.notationSymbolsExamPassed = true;
         dirty = true;
       }

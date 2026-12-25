@@ -894,16 +894,6 @@ registerColocatedPhrases({
     tr: "Melodiler (4–6 ses)",
     ar: "ألحان (4–6 نغمات)"
   },
-  "{pts}/{tot} Pkt. ({hits} komplett)": {
-    fr: "{pts}/{tot} pts ({hits} exactes)",
-    es: "{pts}/{tot} pts ({hits} exactas)",
-    it: "{pts}/{tot} pt ({hits} complete)",
-    pl: "{pts}/{tot} pkt. ({hits} pełnych)",
-    uk: "{pts}/{tot} б. ({hits} повних)",
-    ur: "{pts}/{tot} پوائنٹس ({hits} مکمل)",
-    tr: "{pts}/{tot} puan ({hits} tam)",
-    ar: "{pts}/{tot} نقطة ({hits} مكتملة)"
-  },
   "{tot} / {tot} ERFASST": {
     fr: "{tot} / {tot} ENREGISTRÉES",
     es: "{tot} / {tot} REGISTRADAS",
@@ -1714,16 +1704,6 @@ registerColocatedPhrases({
     tr: "Önceki çalışma günü",
     ar: "يوم تدريب سابق"
   },
-  "Punkte": {
-    fr: "Points",
-    es: "Puntos",
-    it: "Punti",
-    pl: "Punkty",
-    uk: "Бали",
-    ur: "پوائنٹس",
-    tr: "Puan",
-    ar: "النقاط"
-  },
   "Rhythmus nachklopfen": {
     fr: "Reproduire le rythme",
     es: "Reproducir el ritmo",
@@ -2033,16 +2013,6 @@ registerColocatedPhrases({
     ur: "صحیح آواز",
     tr: "Doğru cevap",
     ar: "الحل الصحيح"
-  },
-  "{pts} Pkt.": {
-    fr: "{pts} pt",
-    es: "{pts} pt",
-    it: "{pts} pt",
-    pl: "{pts} pkt.",
-    uk: "{pts} б.",
-    ur: "{pts} پوائنٹس",
-    tr: "{pts} puan",
-    ar: "{pts} نقطة"
   },
   "Richtig": {
     fr: "Juste",

@@ -4,7 +4,7 @@
  * Ein Lernpfad ist eine kuratierte Reihenfolge vorhandener Bausteine – keine eigene Übungstechnik:
  * - `practice`: eine Übungsstufe (Modus + Stufe, optional `options` aus LEARNING_PATH_STEP_OPTION_KEYS, z. B.
  *   Melodie-Stil oder Generalvorzeichen), erledigt, sobald sie „sicher“ sitzt (Häkchen in profile.levelStats)
- * - `exam`: eine Prüfungs-Vorlage aus EXAM_CATEGORY_LEVELS, erledigt ab `pass` % (Bestwert bzw. Wiederholungs-Plan)
+ * - `exam`: eine Prüfungs-Vorlage aus EXAM_CATEGORY_LEVELS, erledigt, sobald sie bestanden ist (EXAM_PASS_PERCENT)
  * - `article`: ein Wissensartikel, erledigt, sobald er einmal geöffnet wurde (achievements.stats.knowledgeSeen)
  *
  * Der Fortschritt wird nur abgeleitet, nie gespeichert. Im Profil steht allein der aktive Pfad
@@ -15,8 +15,6 @@
  * Kopfzeile in der Übung (getLearningPathHeaderText) und ein Abschnitt im Konto (#spaceLearningPathWrap).
  */
 "use strict";
-
-const LEARNING_PATH_DEFAULT_PASS = 80;
 
 const LEARNING_PATH_ICONS = Object.freeze({
   route: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/></svg>`,
@@ -834,10 +832,6 @@ function getLearningPathStepKey(step) {
   return null;
 }
 
-function getLearningPathExamPass(step) {
-  return Number.isFinite(step?.pass) ? step.pass : LEARNING_PATH_DEFAULT_PASS;
-}
-
 /** Stand eines Schritts: "done", "started" oder null */
 function getLearningPathStepStatus(step) {
   if (!step) return null;
@@ -852,7 +846,7 @@ function getLearningPathStepStatus(step) {
       : null;
     const refresh = state?.profile?.examRefresh;
     const passedBefore = Boolean(refresh && typeof getExamRefreshKey === "function" && refresh[getExamRefreshKey(step.category, step.preset)]);
-    if ((best !== null && best >= getLearningPathExamPass(step)) || passedBefore) return "done";
+    if ((best !== null && isExamPassed(best)) || passedBefore) return "done";
     return best !== null ? "started" : null;
   }
   if (step.kind === "article") {
@@ -959,7 +953,7 @@ function getLearningPathStepSub(step) {
   if (step.kind === "exam") {
     const preset = typeof getExamPresetById === "function" ? getExamPresetById(step.category, step.preset) : null;
     const presetTitle = preset ? getExamPresetTitleText(preset) : "";
-    const passText = tf("bestanden ab {n} %", "passed from {n} %", { n: getLearningPathExamPass(step) });
+    const passText = tf("bestanden ab {n} %", "passed from {n} %", { n: EXAM_PASS_PERCENT });
     return presetTitle ? `${presetTitle} · ${passText}` : passText;
   }
   if (step.kind === "article") return tr("Wissen · einmal lesen", "Knowledge · read once");

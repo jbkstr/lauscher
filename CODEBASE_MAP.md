@@ -29,16 +29,16 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L918–1631` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
 - `L1632–1832` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
 
-## `css/rhythm-home-exams.css` (6007 Zeilen)
+## `css/rhythm-home-exams.css` (6020 Zeilen)
 
 - `L2–1346` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
 - `L1347–3196` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
 - `L3197–3953` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
 - `L3954–4183` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
 - `L4184–4288` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
-- `L4289–5288` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
-- `L5289–5455` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
-- `L5456–6007` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
+- `L4289–5301` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
+- `L5302–5468` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
+- `L5469–6020` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
 ## `css/tools-exercise-layout.css` (6043 Zeilen)
 
@@ -129,8 +129,8 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/themes-mascot.js`** (1673 Z.): `loadMascotMetalBundle` (L82), `loadMascotMetalHdBundle` (L132), `loadMascotHdBundle` (L161), `pickNextMascotVariantIndex` (L211), `startMascotAmbientRotation` (L348), `renderSplashMascotInto` (L391), `pickReadableInk` (L785)
 - **`js/hearing-comparison-plan.js`** (107 Z.): `isHearingComparisonTopic` (L33), `getHearingComparisonTopicSpec` (L37), `isHearingComparisonVariant` (L41), `isHearingComparisonPlan` (L46), `createHearingComparisonPlan` (L58), `getHearingComparisonTask` (L74), `evaluateHearingComparison` (L98)
 - **`js/hearing-comparison-storage.js`** (145 Z.): `isHearingComparisonDay` (L6), `sanitizeHearingComparisonRun` (L11), `isHearingComparisonPair` (L19), `sanitizeHearingComparisons` (L26), `getHearingComparisonStatus` (L42), `formatHearingComparisonDay` (L49), `beginHearingComparisonAttempt` (L62)
-- **`js/catalogs.js`** (3388 Z.): `startsExerciseSilently` (L598), `getExerciseModeSpec` (L603), `registerExerciseMode` (L635), `getExerciseModeHandlers` (L662), `getExerciseModeHandler` (L669), `getExerciseModeLevelLabel` (L683), `getExerciseModeLevelSettingKey` (L705)
-- **`js/achievements.js`** (1801 Z.): `pickAchievementLang` (L642), `playBonusThemeJingle` (L936), `openBonusThemeUnlockModal` (L947), `applyRevealedBonusTheme` (L975), `initBonusThemeUnlockModal` (L986), `evaluateAchievementUnlocks` (L1007), `syncRetroactiveAchievements` (L1139)
+- **`js/catalogs.js`** (3394 Z.): `startsExerciseSilently` (L598), `getExerciseModeSpec` (L603), `registerExerciseMode` (L635), `getExerciseModeHandlers` (L662), `getExerciseModeHandler` (L669), `getExerciseModeLevelLabel` (L683), `getExerciseModeLevelSettingKey` (L705)
+- **`js/achievements.js`** (1803 Z.): `pickAchievementLang` (L642), `playBonusThemeJingle` (L936), `openBonusThemeUnlockModal` (L947), `applyRevealedBonusTheme` (L975), `initBonusThemeUnlockModal` (L986), `evaluateAchievementUnlocks` (L1007), `syncRetroactiveAchievements` (L1139)
 - **`js/practice-stats.js`** (310 Z.): `getPracticeStatsChoice` (L35), `savePracticeStatsChange` (L187), `renderPracticeStatsSettings` (L223), `renderWelcomeStatsStep` (L233), `renderPracticeStatsNotice` (L252), `openPracticeStatsSettings` (L273), `initPracticeStats` (L282)
 - **`js/tuner-dsp.js`** (959 Z.): `tunerNoteToMidi` (L293), `tunerMidiToFreq` (L300), `tunerFreqToMidiFloat` (L304), `tunerRmsToDb` (L308), `getTunerDspProfile` (L312), `getTunerTranspositionSemis` (L317), `getTunerRailsbackOffset` (L325)
 - **`js/state.js`** (1806 Z.): `syncColorVisionSettingsRow` (L903), `applyThemeAndAppearance` (L915), `syncLanguageControls` (L1058), `syncAutoNextControls` (L1242), `syncAnswerSoundToggleUI` (L1281), `applyPracticeProgressToSettings` (L1351), `switchMixerTab` (L1434)
@@ -206,7 +206,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/transpose.js`** (634 Z.): `getTransposeInstrumentById` (L168), `getTransposeInstrumentName` (L172), `playTransposeReferencePitch` (L275), `renderTransposeModePills` (L291), `renderTransposeView` (L300), `initTransposeEventListeners` (L542), `openTransposeView` (L628)
 - **`js/piano-guide.js`** (900 Z.): `stopPianoGuideSession` (L74), `playPianoGuideNote` (L363), `playPianoGuideChord` (L377), `playPianoGuideScale` (L403), `renderPianoGuideKeyboard` (L432), `renderPianoGuideRootGrid` (L490), `renderPianoGuideQualityGrid` (L500)
 - **`js/onboarding.js`** (695 Z.): `startWelcomeGreeting` (L45), `syncWelcomeBeginnerOptInUI` (L92), `applyWelcomeBeginnerPreset` (L124), `renderWelcomeProgress` (L142), `renderWelcomeLanguageList` (L158), `renderWelcomeProfileStep` (L185), `renderWelcomeFocusStep` (L234)
-- **`js/exam.js`** (4038 Z.): `buildExamCustomIntervalScopeOptionsHtml` (L341), `buildExamCustomIntervalControlsHtml` (L347), `buildExamCustomSolfegeControlsHtml` (L390), `buildExamLevelTileHtml` (L476), `openExamSetupPage` (L505), `buildExamQuestionPlan` (L880), `buildMixedExamQuestionSpecs` (L922)
+- **`js/exam.js`** (4045 Z.): `buildExamCustomIntervalScopeOptionsHtml` (L346), `buildExamCustomIntervalControlsHtml` (L352), `buildExamCustomSolfegeControlsHtml` (L395), `buildExamLevelTileHtml` (L481), `openExamSetupPage` (L510), `buildExamQuestionPlan` (L885), `buildMixedExamQuestionSpecs` (L927)
 - **`js/hearing-comparison.js`** (1258 Z.): `syncHearingComparisonMidnightTimer` (L31), `buildLearningPathHearingComparisonHtml` (L250), `renderSpaceHearingComparison` (L267), `openHearingComparisonFromEntry` (L352), `openHearingComparison` (L403), `openHearingComparisonResult` (L424), `stopHearingComparisonPlayback` (L468)
 - **`js/practice-insights.js`** (1378 Z.): `notePracticeTimeActivity` (L58), `startFocusDrill` (L362), `pickFocusDrillKey` (L393), `noteFocusDrillSkipped` (L407), `buildFocusDrillCompletionFeedback` (L415), `noteFocusDrillSolved` (L471), `renderHomeTrickyHint` (L503)
 - **`js/musical-encore.js`** (196 Z.): `getEncorePieces` (L25), `stopMusicalEncore` (L39), `buildEncoreEvents` (L48), `playMusicalEncore` (L89), `openMusicalEncore` (L142), `renderMusicalEncore` (L148), `initMusicalEncore` (L179)
@@ -219,7 +219,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/welcome-music.js`** (184 Z.): `WELCOME_MUSIC_ENABLED` (L12), `WELCOME_MUSIC_STEMS` (L14), `prepareWelcomeMusic` (L161), `canPlayWelcomeMusic` (L165), `isWelcomeMusicSettled` (L170), `startWelcomeMusic` (L175), `fadeOutWelcomeMusic` (L182)
 - **`js/daily-round.js`** (1153 Z.): `pickDailyRoundPolishTarget` (L198), `pickDailyRoundRefreshTarget` (L269), `pickDailyRoundWarmupTarget` (L305), `pickDailyRoundClosingTarget` (L338), `pickDailyRoundImpulseTarget` (L364), `buildDailyRoundPlan` (L391), `applyDailyRoundBlockSettings` (L535)
 - **`js/practice-mix.js`** (1184 Z.): `applyFullExerciseConfigToState` (L45), `getExerciseModeLocalizedName` (L127), `saveExerciseToProfile` (L256), `applyPracticeMixStepSettings` (L367), `stopPracticeMixTicker` (L393), `startPracticeMixTicker` (L408), `startPracticeMix` (L505)
-- **`js/learning-paths.js`** (1542 Z.): `stopActiveLearningPath` (L1003), `noteLearningPathNodeResult` (L1121), `buildLearningPathTile` (L1152), `renderWelcomePathChoices` (L1161), `buildLearningPathProgressBar` (L1194), `openLearningPathsOverview` (L1198), `openLearningPathDetail` (L1202)
+- **`js/learning-paths.js`** (1536 Z.): `stopActiveLearningPath` (L997), `noteLearningPathNodeResult` (L1115), `buildLearningPathTile` (L1146), `renderWelcomePathChoices` (L1155), `buildLearningPathProgressBar` (L1188), `openLearningPathsOverview` (L1192), `openLearningPathDetail` (L1196)
 - **`js/reminders.js`** (1087 Z.): `noteReminderPracticeToday` (L256), `buildReminderFirstMessages` (L317), `buildReminderNextDayMessages` (L331), `buildReminderExamMessage` (L346), `buildReminderRefreshMessage` (L355), `buildReminderComebackMessages` (L364), `buildReminderFarewellMessage` (L378)
 - **`js/homework.js`** (1409 Z.): `generateQrMatrix` (L282), `renderQrCodeSvg` (L389), `buildHomeworkPayloadFromCurrentExercise` (L590), `buildHomeworkPayloadFromMix` (L629), `buildHomeworkPayloadFromSavedExercise` (L641), `buildHomeworkShareUrl` (L792), `applyHomeworkConfigAndLaunch` (L938)
 - **`js/explorer.js`** (728 Z.): `applyExplorerCategoryNodeFilter` (L183), `syncExplorerModeUI` (L244), `saveExplorerPinHash` (L456), `syncExplorerPinDots` (L474), `openExplorerPinModal` (L494), `closeExplorerPinModalToReturn` (L544), `handleExplorerPinFormSubmit` (L566)

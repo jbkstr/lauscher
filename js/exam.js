@@ -86,7 +86,7 @@ function getCategoryBestExamPercent(categoryKey, levelId = null) {
 }
 
 // ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Format in js/catalogs.js) ----------
-// Bestanden (ab EXAM_REFRESH_PASS_PERCENT) → nach 60 Tagen fragt die Prüfungskarte sanft nach einer Wiederholung,
+// Bestanden (isExamPassed) → nach 60 Tagen fragt die Prüfungskarte sanft nach einer Wiederholung,
 // nach bestandener Wiederholung nach 180 Tagen, danach gilt die Stufe als dauerhaft verfestigt (due === 0).
 // Eine nicht bestandene fällige Wiederholung zählt nicht als Durchfallen: Sie geht sanft eine Intervallstufe
 // zurück. Freiwillige Prüfungen vor dem Fällig-Tag verschieben den nächsten Termin (bestanden) bzw. ändern nichts.
@@ -102,7 +102,7 @@ const EXAM_COMBINED_TONALITY_PRESETS = new Set([
 function getNextExamRefreshState(prev, percent, today) {
   const intervals = EXAM_REFRESH_INTERVAL_DAYS;
   const doneStage = intervals.length;
-  const passed = Number(percent) >= EXAM_REFRESH_PASS_PERCENT;
+  const passed = isExamPassed(percent);
   if (!Array.isArray(prev)) return passed ? [0, today + intervals[0], today] : null;
   const [stage, due, passedDay] = prev;
   if (stage >= doneStage && due === 0) {
@@ -187,10 +187,10 @@ function recordExamRefreshResult(categoryKey, levelId, percent) {
   const prev = state.profile.examRefresh[key] || null;
   const next = getNextExamRefreshState(prev, percent, today);
   if (next) state.profile.examRefresh[key] = next;
-  if (Number(percent) >= EXAM_REFRESH_PASS_PERCENT && typeof markPracticeNodesFresh === "function") {
+  if (isExamPassed(percent) && typeof markPracticeNodesFresh === "function") {
     markPracticeNodesFresh(getExamPresetCoveredNodeKeys(categoryKey, levelId), today);
   }
-  return Boolean(prev && prev[1] > 0 && today >= prev[1] && Number(percent) >= EXAM_REFRESH_PASS_PERCENT);
+  return Boolean(prev && prev[1] > 0 && today >= prev[1] && isExamPassed(percent));
 }
 
 /** Fällige Wiederholungen einer Kategorie (nur sichtbare, nicht von höheren bestandenen überdeckte Stufen) */
@@ -288,6 +288,11 @@ function getExamIconSVG(kind, size = 16) {
   return "";
 }
 
+/** Farbe eines Prozentwerts: grün, sobald die Prüfung damit bestanden ist */
+function getExamPercentClass(percent) {
+  return isExamPassed(percent) ? "is-ok" : (Number(percent) >= 50 ? "is-mid" : "is-low");
+}
+
 function getLauschebaerExamBadge(percent) {
   const p = Number(percent) || 0;
   if (p >= 90) {
@@ -302,7 +307,7 @@ function getLauschebaerExamBadge(percent) {
       )
     };
   }
-  if (p >= 75) {
+  if (isExamPassed(p)) {
     return {
       tierCls: "tier-good",
       emblemCls: "is-medal",
@@ -544,7 +549,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
         { n: refreshItem.daysSincePass }
       ))}</span></span>`
       : "";
-    const pctCls = levelBest !== null ? (levelBest >= 80 ? "is-ok" : (levelBest >= 50 ? "is-mid" : "is-low")) : "";
+    const pctCls = levelBest !== null ? getExamPercentClass(levelBest) : "";
     const bestHtml = levelBest !== null
       ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
       : "";
@@ -572,7 +577,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
 
   const renderCustomCard = (preset) => {
     const levelBest = getCategoryBestExamPercent(categoryKey, preset.id);
-    const pctCls = levelBest !== null ? (levelBest >= 80 ? "is-ok" : (levelBest >= 50 ? "is-mid" : "is-low")) : "";
+    const pctCls = levelBest !== null ? getExamPercentClass(levelBest) : "";
     const bestHtml = levelBest !== null
       ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
       : "";
@@ -2370,7 +2375,7 @@ function finalizeExamMelodySlot(ex, idx) {
     chosenLabel: chosenSeqLabel,
     targetLabel: targetSeqLabel,
     detailNote: isDictation
-      ? tf("{pts}/{tot} Pkt. ({hits} komplett)", "{pts}/{tot} pts ({hits} exact)", { pts: Number(totalScoreSum.toFixed(1)), tot: totalSlots, hits: fullHits })
+      ? tf("{pts}/{tot} gelöst ({hits} komplett)", "{pts}/{tot} solved ({hits} exact)", { pts: Number(totalScoreSum.toFixed(1)), tot: totalSlots, hits: fullHits })
       : tf("{hit}/{tot} Töne richtig", "{hit}/{tot} notes right", { hit: fullHits, tot: totalSlots }),
     audioSnapshot: {
       type: "melody",
@@ -3178,7 +3183,7 @@ function completeCategoryExam() {
   });
 
   const prevBest = getCategoryBestExamPercent(exam.categoryKey, exam.levelId);
-  const isNewBest = prevBest === null || percent > prevBest;
+  const isNewBest = prevBest !== null && percent > prevBest;
 
   const entry = sanitizeExamHistoryEntry({
     id: `exam_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
@@ -3273,7 +3278,7 @@ function renderExamResultView() {
     if (!weakest || pct < weakest.pct) {
       weakest = { mode: b.mode, pct: pct };
     }
-    const barCls = pct >= 80 ? "is-ok" : (pct >= 50 ? "is-mid" : "is-low");
+    const barCls = getExamPercentClass(pct);
     return `
       <div class="exam-breakdown-row">
         <div class="exam-breakdown-meta">
@@ -3308,7 +3313,7 @@ function renderExamResultView() {
     const statusText = isOk
       ? tr("Richtig", "Correct")
       : (isPartial
-          ? tf("{pts} Pkt.", "{pts} pts", { pts: formatExamScoreVal(item.score) })
+          ? tf("Teils gelöst · {pts}", "Partly solved · {pts}", { pts: formatExamScoreVal(item.score) })
           : (isSkipped ? tr("Übersprungen", "Skipped") : tr("Falsch", "Wrong")));
 
     const targetDisplay = item.targetLabel || getExamChoiceDisplayText(item.mode, item.targetKey);
@@ -3372,9 +3377,11 @@ function renderExamResultView() {
     ? `<span class="exam-new-best-pill">${getExamIconSVG("star", 12)}<span>${escapeHtml(tr("Neuer Bestwert!", "New Best!"))}</span></span>`
     : "";
 
-  const refreshBadge = state.activeExamRefreshPassed
-    ? `<span class="exam-new-best-pill is-refresh">${getExamIconSVG("refresh", 12)}<span>${escapeHtml(tr("Wiederholung bestanden", "Repeat passed"))}</span></span>`
-    : "";
+  const passHtml = isExamPassed(entry.percent)
+    ? `<div id="examResultPass" class="exam-result-pass is-passed">${getExamIconSVG(state.activeExamRefreshPassed ? "refresh" : "check", 14)}<span>${escapeHtml(state.activeExamRefreshPassed
+        ? tr("Wiederholung bestanden", "Repeat passed")
+        : tr("Bestanden", "Passed"))}</span></div>`
+    : `<div id="examResultPass" class="exam-result-pass">${escapeHtml(tf("Noch nicht bestanden · Ziel: {n} %", "Not passed yet · Goal: {n} %", { n: EXAM_PASS_PERCENT }))}</div>`;
 
   const reviewFilterHtml = errItemsCount > 0
     ? `
@@ -3392,18 +3399,18 @@ function renderExamResultView() {
   container.innerHTML = `
     <section class="exam-result-hero ${badge.tierCls}">
       <div class="exam-result-emblem ${badge.emblemCls}" aria-hidden="true">${getExamIconSVG(badge.iconKey, 24)}</div>
-      <div id="examResultScore" class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
-      <h2 id="examResultTitle" class="exam-result-title" tabindex="-1" aria-labelledby="examResultScore examResultTitle">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelTitle}`)}</h2>
+      <div id="examResultScore" class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
+      ${passHtml}
+      <h2 id="examResultTitle" class="exam-result-title" tabindex="-1" aria-labelledby="examResultScore examResultPass examResultTitle">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelTitle}`)}</h2>
       <div class="exam-result-badge-row">
         <span class="exam-badge-pill ${badge.emblemCls}">${escapeHtml(badge.title)}</span>
         ${newBestBadge}
-        ${refreshBadge}
       </div>
       <p class="exam-result-sub">${escapeHtml(badge.sub)}</p>
       <div class="exam-metrics-strip">
         <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(`${formatExamScoreVal(entry.earnedScore)} / ${entry.totalQuestions}`)}</span>
-          <span class="exam-metric-lbl">${escapeHtml(tr("Punkte", "Points"))}</span>
+          <span class="exam-metric-lbl">${escapeHtml(tr("Gelöst", "Solved"))}</span>
         </div>
         <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(formatExamDuration(entry.durationSec))}</span>
@@ -3968,7 +3975,7 @@ function renderExamHistoryCard() {
   const rowsHtml = visible.map(entry => {
     const preset = getExamPresetById(entry.categoryKey, entry.levelId);
     const levelShort = preset ? getExamPresetTitleText(preset) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
-    const pctCls = entry.percent >= 80 ? "is-ok" : (entry.percent >= 50 ? "is-mid" : "is-low");
+    const pctCls = getExamPercentClass(entry.percent);
     const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
     return `
       <button type="button" class="exam-history-row" data-open-exam-result="${escapeHtml(entry.id)}">
