@@ -3531,8 +3531,11 @@ class AudioEngine {
     if (!demoSampler) {
       const stemKey = Object.keys(SAMPLED_STEM_CONFIG).find(k => SAMPLED_STEM_CONFIG[k].demoStyle === baseStyle);
       if (stemKey) this.prioritizeStemDecode(stemKey);
-      // Der Ersatzklang gäbe dem abgedämpften Schlag eine klare Tonhöhe
-      if (shapedProfile?.samplesOnly) return;
+      // Der Ersatzklang gäbe dem abgedämpften Schlag eine klare Tonhöhe – daher kurzer, ungestimmter perkussiver Impuls
+      if (shapedProfile?.samplesOnly) {
+        this.playMutedPercussiveFallback(shapedProfile, notes.length, durationSec, arpeggioStepMs, safeGainScale, envOverride);
+        return;
+      }
     }
 
     if (demoSampler) {
@@ -3712,6 +3715,105 @@ class AudioEngine {
       safeDisconnectAudioNode(tempGain);
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (totalWindowSec + 0.95) * 1000);
+  }
+
+  /**
+   * Kurzer, ungestimmter perkussiver Ersatzimpuls für abgedämpfte Saitenschläge (guitar-muted / guitar-muted-one),
+   * solange die Gitarren-Samples noch nicht decodiert oder offline nicht verfügbar sind.
+   */
+  playMutedPercussiveFallback(shapedProfile, hitCount = 1, durationSec = 0.048, arpeggioStepMs = 0, safeGainScale = 1, envOverride = null) {
+    const rawCtx = this.rawCtx;
+    if (!rawCtx || !this.masterGain || typeof rawCtx.createBufferSource !== "function" || typeof rawCtx.createGain !== "function") {
+      return;
+    }
+    const noiseBuf = this.getBreathNoiseBuffer();
+    if (!noiseBuf) return;
+
+    const count = Math.max(1, Number(hitCount) || 1);
+    const isSeq = arpeggioStepMs > 0 && count > 1;
+    const hits = isSeq ? count : 1;
+    const stepSec = Math.max(0.012, arpeggioStepMs / 1000);
+    const decaySec = Math.min(0.068, Math.max(0.032, Number(durationSec) || 0.048));
+    const nowAt = this.getAudioTime();
+    const leadAt = this.getScheduleLookaheadSec();
+    const reqAt = Number.isFinite(envOverride?.atTime) ? envOverride.atTime : (nowAt + leadAt);
+    const baseAt = Math.max(nowAt + 0.018, reqAt > nowAt + 30 ? (nowAt + leadAt) : reqAt);
+    const peak = Math.min(0.48, Math.max(0.05, 0.34 * (shapedProfile?.gain || 0.85) * safeGainScale));
+    const revAmt = Math.max(0, Math.min(0.35, (shapedProfile?.reverbSend ?? 0.2) * 0.6));
+
+    const sources = [];
+    const nodes = [];
+    let cleaned = false;
+    let cleanupTimer = null;
+    const cleanup = (stopSources) => {
+      if (cleaned) return;
+      cleaned = true;
+      if (cleanupTimer !== null) {
+        clearTimeout(cleanupTimer);
+        cleanupTimer = null;
+      }
+      if (stopSources) {
+        sources.forEach(src => safeStopAudioNode(src));
+      }
+      sources.forEach(src => safeDisconnectAudioNode(src));
+      nodes.forEach(node => safeDisconnectAudioNode(node));
+      this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
+    };
+
+    const entry = {
+      customDemo: true,
+      stop: () => cleanup(true)
+    };
+    this.activeDemoNodes.push(entry);
+
+    const maxOffset = Math.max(0.05, (Number(noiseBuf.duration) || 1) - decaySec - 0.05);
+    for (let i = 0; i < hits; i++) {
+      const tHit = baseAt + i * stepSec;
+      const src = rawCtx.createBufferSource();
+      src.buffer = noiseBuf;
+
+      const filter = typeof rawCtx.createBiquadFilter === "function" ? rawCtx.createBiquadFilter() : null;
+      if (filter) {
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1050, tHit);
+        filter.Q.setValueAtTime(1.3, tHit);
+      }
+
+      const env = rawCtx.createGain();
+      env.gain.setValueAtTime(0.0001, tHit);
+      env.gain.linearRampToValueAtTime(peak, tHit + 0.003);
+      env.gain.exponentialRampToValueAtTime(0.0001, tHit + decaySec);
+
+      if (filter) {
+        src.connect(filter);
+        filter.connect(env);
+        nodes.push(filter);
+      } else {
+        src.connect(env);
+      }
+      env.connect(this.masterGain);
+      nodes.push(env);
+
+      if (this.reverbSend && revAmt > 0.001) {
+        const revGain = rawCtx.createGain();
+        revGain.gain.setValueAtTime(revAmt, tHit);
+        env.connect(revGain);
+        revGain.connect(this.reverbSend);
+        nodes.push(revGain);
+      }
+
+      const offset = ((i * 0.13 + (nowAt % 1) + 1) % maxOffset);
+      try {
+        src.start(tHit, offset, decaySec + 0.02);
+      } catch (_) {
+        try { src.start(tHit); } catch (_e) {}
+        safeStopAudioNode(src, tHit + decaySec + 0.02);
+      }
+      sources.push(src);
+    }
+
+    const totalWindowSec = (hits - 1) * stepSec + decaySec;
+    cleanupTimer = setTimeout(() => cleanup(false), Math.max(120, Math.round((totalWindowSec + 0.25) * 1000)));
   }
 
   /**

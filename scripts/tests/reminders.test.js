@@ -262,6 +262,49 @@ module.exports = (t) => {
     }
     sb.getOpenModalName = () => "accountSheet";
     assert.equal(open("round"), "", "offene Fenster können Unfertiges enthalten");
+    sb.getOpenModalName = () => null;
+
+    // N-12: Laufende Mikrofon-, Audio- und Hilfs-Sitzungen nicht durch Deep-Link abbrechen
+    const tuner = getLex("_tuner");
+    const engine = getLex("audioEngine");
+    const prevTunerRunning = tuner.running;
+    const prevTunerStarting = tuner.starting;
+    const prevDroneRunning = engine.isDroneGeneratorRunning;
+    try {
+      tuner.running = true;
+      assert.equal(open("home"), "", "laufender Tuner geschützt");
+      tuner.running = false;
+
+      tuner.starting = true;
+      assert.equal(open("home"), "", "startender Tuner geschützt");
+      tuner.starting = false;
+
+      sb.isPitchCaptureRunning = () => true;
+      assert.equal(open("home"), "", "Sing-Mikrofon geschützt");
+      sb.isPitchCaptureRunning = () => false;
+
+      engine.isDroneGeneratorRunning = () => true;
+      assert.equal(open("home"), "", "Bordun geschützt");
+      engine.isDroneGeneratorRunning = () => false;
+
+      state.metronome = { running: true };
+      assert.equal(open("home"), "", "Metronom geschützt");
+      state.metronome = { running: false };
+
+      state.listenOnly = { active: true };
+      assert.equal(open("home"), "", "Nur-Hören geschützt");
+      state.listenOnly = { active: false };
+
+      sb.isExerciseTutorialActive = () => true;
+      assert.equal(open("home"), "", "Übungs-Tutorial geschützt");
+      sb.isExerciseTutorialActive = () => false;
+
+      assert.equal(open("home"), "home", "ohne aktive Sitzung öffnet das Ziel wieder normal");
+    } finally {
+      tuner.running = prevTunerRunning;
+      tuner.starting = prevTunerStarting;
+      engine.isDroneGeneratorRunning = prevDroneRunning;
+    }
     // Jedes geplante Ziel ist bekannt
     practisedState(ctx, { "interval-melodic:1": [20, true, -2] });
     for (const n of plan(EVERY_DAY)) assert.match(n.extra.target, /^(home|round|category:[a-z]+)$/);

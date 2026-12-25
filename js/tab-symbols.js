@@ -307,6 +307,7 @@ function refreshTabSymbolsLabels(ex) {
 
 function generateTabSymbolsExercise() {
   const level = Number(getExerciseModeCurrentLevel(TAB_SYMBOLS)) || 1;
+  prefetchTabInstrumentStem("guitar");
   const prev = state.currentExercise;
   const lastKey = prev?.type === TAB_SYMBOLS && isTabSymbolsByEar(prev) === (level === TAB_SYMBOLS_EAR_LEVEL) ? prev.reviewKey : null;
   if (level === TAB_SYMBOLS_EAR_LEVEL) {
@@ -487,7 +488,7 @@ function renderTabSymbolsExercise({ ex }) {
   syncTabSymbolsButtons(ex);
   bindTabSymbolsKeys();
   // Der erste Klang kommt oft erst nach der Antwort. Bis dahin sind die Gitarrentöne da.
-  if (shouldPlayCorrectAnswerAudio() || isTabSymbolsByEar(ex)) audioEngine.prefetchStem("guitar");
+  prefetchTabInstrumentStem("guitar");
 }
 
 /** Nach einer Antwort: Karten und Tab neu, ohne die Bühne anzufassen */

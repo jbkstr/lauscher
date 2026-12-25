@@ -192,6 +192,7 @@ function generateTabChordsExercise() {
   const prev = state.currentExercise;
   const lastKey = prev?.type === TAB_CHORDS ? prev.reviewKey : null;
   const keys = getTabChordKeys(level).filter(key => key !== lastKey);
+  prefetchTabInstrumentStem("guitar");
   return buildTabChordsExercise(level, pickTargetKeyWithSessionReview(getTabChordsReviewScope(level), keys, lastKey));
 }
 
@@ -401,6 +402,7 @@ function renderTabChordsExercise({ ex }) {
   renderTabChordsPanel(ex);
   syncTabChordsButtons(ex);
   bindTabChordsKeys();
+  prefetchTabInstrumentStem("guitar");
 }
 
 /** Nach einer Antwort: Kacheln, Tab und Knöpfe neu, ohne die Bühne anzufassen */

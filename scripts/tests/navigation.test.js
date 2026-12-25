@@ -6,7 +6,7 @@
 "use strict";
 
 module.exports = (t) => {
-  const { assert, sb, getLex, fs, path, ROOT, createStubElement } = t;
+  const { assert, sb, getLex, fs, path, vm, ROOT, createStubElement } = t;
 
   const NAV_SRC = () => fs.readFileSync(path.join(ROOT, "js/navigation.js"), "utf8");
 
@@ -1000,5 +1000,158 @@ module.exports = (t) => {
       if (/<[a-z][\w-]*\b[^<>]*\srole="tab(?:list)?"/.test(src)) problems.push(`js/${f}: role="tablist"/"tab" – Segmente als role="group" mit aria-pressed bauen (oder echte Reiter in index.html)`);
     }
     assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("N-03: AudioContext 'interrupted' stoppt alle Dauer- & Mikrofon-Sitzungen und re-armt Unlock-Listener; appStateChange re-armt bei gesperrtem Audio", { tier: "fast", lex: ["audioUnlockListenersBound"] }, (ctx) => {
+    const { state } = setupDom(ctx);
+    const engine = getLex("audioEngine");
+    const calls = [];
+    const spies = [
+      "interruptHearingComparison", "stopMusicalEncore", "interruptListeningPause",
+      "stopPlayback", "stopMetronome", "stopRhythmWheel", "pauseWarmupSession",
+      "stopTunerSession", "stopDroneSession", "stopSingMatchCapture", "onMidiAppBackground"
+    ];
+    for (const name of spies) sb[name] = () => calls.push(name);
+    sb.stopClosingMusic = () => () => calls.push("stopClosingMusic");
+    sb.setListenOnlyMode = (v) => { calls.push(`listenOnly:${v}`); state.listenOnly.active = v; };
+    state.listenOnly = { active: true };
+
+    const addedEvents = [];
+    sb.document.visibilityState = "visible";
+    sb.document.addEventListener = (evt) => addedEvents.push(evt);
+    sb.disarmAudioUnlockListeners();
+
+    // 1) "interrupted" stoppt alle aktiven Dauer-/Mikrofon-Sitzungen, aber kein onMidiAppBackground (Seite sichtbar)
+    sb.handleAudioSessionInterrupted("interrupted");
+    for (const expected of [
+      "interruptHearingComparison", "stopMusicalEncore", "stopClosingMusic", "interruptListeningPause",
+      "stopPlayback", "stopMetronome", "stopRhythmWheel", "pauseWarmupSession",
+      "stopTunerSession", "stopDroneSession", "stopSingMatchCapture", "listenOnly:false"
+    ]) {
+      assert.ok(calls.includes(expected), `Bei 'interrupted' fehlt Aufruf: ${expected}`);
+    }
+    assert.ok(!calls.includes("onMidiAppBackground"), "Bei sichtbarer Unterbrechung kein onMidiAppBackground()");
+    assert.ok(addedEvents.includes("touchstart") && addedEvents.includes("pointerdown"), "Unlock-Listener wurden neu scharf gestellt");
+
+    // 2) "suspended" stoppt nur Hörvergleich & Zugabe (keine Dauer-Sitzungen)
+    calls.length = 0;
+    sb.handleAudioSessionInterrupted("suspended");
+    assert.ok(calls.includes("interruptHearingComparison") && calls.includes("stopMusicalEncore"));
+    assert.ok(!calls.includes("stopMetronome") && !calls.includes("stopTunerSession"));
+
+    // 3) appStateChange({ isActive: true }) re-armt Unlock-Listener, wenn Audio gesperrt ist
+    const prevCap = sb.window.Capacitor;
+    const prevBound = sb.initCapacitorNativeBridge._bound;
+    const prevIsUnlocked = engine.isAudioUnlocked;
+    const prevMarkInt = engine.markAudioSessionInterrupted;
+    let appStateCb = null;
+    let markedInterrupted = 0;
+    try {
+      sb.initCapacitorNativeBridge._bound = false;
+      sb.window.Capacitor = {
+        isNativePlatform: () => true,
+        Plugins: {
+          App: {
+            addListener: (name, cb) => { if (name === "appStateChange") appStateCb = cb; }
+          }
+        }
+      };
+      engine.isAudioUnlocked = () => false;
+      engine.markAudioSessionInterrupted = () => { markedInterrupted++; };
+      addedEvents.length = 0;
+      sb.disarmAudioUnlockListeners();
+
+      sb.initCapacitorNativeBridge();
+      assert.ok(typeof appStateCb === "function", "appStateChange-Listener registriert");
+      appStateCb({ isActive: true });
+      assert.equal(markedInterrupted, 1, "markAudioSessionInterrupted() bei Rückkehr mit gesperrtem Audio");
+      assert.ok(addedEvents.includes("pointerdown"), "Unlock-Listener nach appStateChange({ isActive: true }) aktiv");
+    } finally {
+      sb.window.Capacitor = prevCap;
+      sb.initCapacitorNativeBridge._bound = prevBound;
+      engine.isAudioUnlocked = prevIsUnlocked;
+      engine.markAudioSessionInterrupted = prevMarkInt;
+    }
+  });
+
+  t.test("N-04: iOS-Rand-Zurück-Geste wird auf dem interaktiven Tab-Griffbrett (.tab-input / -board / -cell) blockiert", { tier: "fast" }, () => {
+    for (const cls of ["tab-input", "tab-input-board", "tab-input-cell"]) {
+      const node = createStubElement();
+      node.classList.add(cls);
+      assert.equal(sb.isIosEdgeBackBlockedTarget(node), true, `.${cls} muss Rand-Zurück blockieren`);
+    }
+    const html = sb.buildTabInputHTML({ instrument: "guitar", from: 0, label: "Griffbrett" });
+    assert.ok(html.includes('data-no-edge-back="true"'), "buildTabInputHTML muss data-no-edge-back='true' setzen");
+  });
+
+  t.test("N-11: Zurück-Taste und iOS-Rand-Zurück schließen im Konto-/Mix-Sheet zuerst offene Dropdowns statt des gesamten Sheets", { tier: "fast", lex: ["_openProfileDropdownKey"] }, (ctx) => {
+    setupDom(ctx);
+    let closedModal = 0;
+    let renderedProfile = 0;
+    let renderedMix = 0;
+    sb.getOpenModalName = () => "accountSheet";
+    sb.closeActiveModal = () => { closedModal++; };
+    sb.renderProfileAccountView = () => { renderedProfile++; };
+    sb.renderMixCreatorDropdowns = () => { renderedMix++; };
+    sb.canTriggerIosEdgeBack = () => true;
+
+    const firstProfileKey = Array.from(getLex("PROFILE_EDIT_DROPDOWN_KEYS"))[0];
+    assert.ok(firstProfileKey, "PROFILE_EDIT_DROPDOWN_KEYS darf nicht leer sein");
+
+    // 1) Android Back mit offenem Profil-Dropdown
+    vm.runInContext("_openProfileDropdownKey = " + JSON.stringify(firstProfileKey), sb);
+    assert.equal(sb.handleNativeBackButton(), true);
+    assert.equal(getLex("_openProfileDropdownKey"), null, "Profil-Dropdown muss geschlossen sein");
+    assert.equal(renderedProfile, 1, "Profil-Ansicht wurde neu gerendert");
+    assert.equal(closedModal, 0, "Sheet darf beim ersten Zurück noch nicht schließen");
+
+    // 2) Zweites Back ohne offenes Dropdown schließt dann das Sheet
+    assert.equal(sb.handleNativeBackButton(), true);
+    assert.equal(closedModal, 1);
+
+    // 3) iOS-Rand-Zurück mit offenem Mix-Dropdown
+    vm.runInContext('_openProfileDropdownKey = "mix-mode-0"', sb);
+    assert.equal(sb.handleIosEdgeBack(), true);
+    assert.equal(getLex("_openProfileDropdownKey"), null, "Mix-Dropdown muss geschlossen sein");
+    assert.equal(renderedMix, 1, "Mix-Dropdowns wurden neu gerendert");
+    assert.equal(closedModal, 1, "Sheet bleibt nach Schließen des Mix-Dropdowns offen");
+  });
+
+  t.test("N-15: stopAllAudioSessionsForBackground() stoppt Auto-Advance & Balken auf welcomeStepGreet im Hintergrund", { tier: "fast" }, (ctx) => {
+    const { dom } = setupDom(ctx);
+    const timers = ctx.useFakeTimers();
+    const onboarding = getLex("_welcomeOnboardingState");
+    const prevStep = onboarding.currentStep;
+    const prevExiting = onboarding.exiting;
+    const prevAuto = onboarding.autoTimer;
+    let completed = 0;
+    let fadedOut = 0;
+    try {
+      const overlay = dom.el("welcomeOnboarding");
+      overlay.classList.remove("hidden");
+      const fill = dom.el("welcomeAutoFill");
+      fill.classList.add("is-counting");
+
+      const steps = sb.getActiveWelcomeWizardSteps();
+      onboarding.currentStep = steps.indexOf("welcomeStepGreet");
+      onboarding.exiting = false;
+      sb.fadeOutWelcomeMusic = () => { fadedOut++; };
+      sb.completeWelcomeOnboarding = () => { completed++; };
+
+      onboarding.autoTimer = setTimeout(() => sb.completeWelcomeOnboarding(), 9000);
+      sb.stopAllAudioSessionsForBackground();
+
+      assert.equal(onboarding.autoTimer, null, "autoTimer muss im Hintergrund gelöscht werden");
+      assert.equal(fill.classList.contains("is-counting"), false, "Fortschrittsbalken-Animation muss gestoppt werden");
+      assert.equal(fadedOut, 1, "Begrüßungsmusik wird sauber ausgeblendet");
+
+      timers.advance(15000);
+      assert.equal(completed, 0, "Onboarding darf im Hintergrund nicht automatisch abschließen");
+    } finally {
+      if (onboarding.autoTimer) clearTimeout(onboarding.autoTimer);
+      onboarding.currentStep = prevStep;
+      onboarding.exiting = prevExiting;
+      onboarding.autoTimer = prevAuto;
+    }
   });
 };

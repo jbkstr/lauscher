@@ -83,6 +83,7 @@ function generateTabDictationExercise() {
   const prev = state.currentExercise;
   const lastId = prev?.type === TAB_DICTATION ? prev.phraseId : null;
   const ids = getTabDictationPhrases(level, instrument).map(phrase => phrase.id).filter(id => id !== lastId);
+  prefetchTabInstrumentStem(instrument);
   return buildTabDictationExercise(level, getTabPhrase(pickTargetKeyWithSessionReview(getTabReviewScope(TAB_DICTATION, instrument), ids, lastId)));
 }
 
@@ -385,6 +386,7 @@ function renderTabDictationExercise({ ex }) {
   document.getElementById("inputPromptText").textContent = tr("Saite und Bund antippen:", "Tap a string and fret:");
   document.getElementById("barsGrid").innerHTML = "";
   document.getElementById("tonicRefRow")?.classList.add("hidden");
+  prefetchTabInstrumentStem(ex.instrument);
 }
 
 // ---------- Klang ----------

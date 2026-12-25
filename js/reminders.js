@@ -616,9 +616,15 @@ function rotateReminderArray(arr, offset) {
 
 /** Führt nach dem Antippen dorthin, wovon die Nachricht spricht. Startet nichts von selbst. */
 function openReminderTarget(target) {
-  // Eine laufende Runde, Prüfung oder Musik nicht abbrechen
+  // Eine laufende Runde, Prüfung, Musik- oder Mikrofon-Sitzung nicht abbrechen
   if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return;
   if (isWelcomeOnboardingOpen() || isListeningPauseActive() || isClosingMusicActive()) return;
+  if (typeof _tuner !== "undefined" && (_tuner.running || _tuner.starting)) return;
+  if (typeof isPitchCaptureRunning === "function" && isPitchCaptureRunning()) return;
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.isDroneGeneratorRunning === "function" && audioEngine.isDroneGeneratorRunning()) return;
+  if (state.metronome?.running) return;
+  if (state.listenOnly?.active) return;
+  if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return;
   // Ein liegen gebliebener Rückblick darf weg, in anderen Fenstern könnte noch Unfertiges stehen
   const openModal = getOpenModalName();
   if (openModal && openModal !== "dailyRound") return;

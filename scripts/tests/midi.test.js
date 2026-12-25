@@ -401,13 +401,16 @@ module.exports = (t) => {
       assert.equal(midiState.nativePlatform, "macos");
       assert.equal(midiState.status, "connected");
       assert.equal(midiState.devices.length, 1);
-      // Local Control Off (CC 122 = 0) wurde für alle 16 Kanäle gesendet
-      assert.equal(sentMessages.length, 16);
-      assert.deepEqual(Array.from(sentMessages[0].data), [0xB0, 122, 0]);
+      // Local Control Off (CC 122 = 0) wurde auf nativem Transport kompakt als ein 48-Byte-Batch (16 Kanäle) gesendet (N-16)
+      assert.equal(sentMessages.length, 1);
+      assert.equal(sentMessages[0].data.length, 48);
+      for (let ch = 0; ch < 16; ch++) {
+        assert.deepEqual(Array.from(sentMessages[0].data.slice(ch * 3, ch * 3 + 3)), [0xB0 | ch, 122, 0]);
+      }
 
       // Unveränderte Geräteliste über midiDevicesChanged darf kein zweites CC-122-Gewitter auslösen
       listeners.midiDevicesChanged({ devices: currentDevices });
-      assert.equal(sentMessages.length, 16);
+      assert.equal(sentMessages.length, 1);
 
       // Bluetooth-Picker öffnen statt Android-Scan
       await sb.startNativeBleScan();
@@ -438,12 +441,15 @@ module.exports = (t) => {
       assert.equal(midiState.devices[0].name, "Yamaha P-125");
       assert.equal(midiState.localControlApplied, true);
 
-      // Ausschalten sendet CC 122 = 127 (Local Control On) und stoppt Plugin
+      // Ausschalten sendet CC 122 = 127 (Local Control On) als einen 48-Byte-Batch und stoppt Plugin
       const beforeDisable = sentMessages.length;
       await sb.disableMidiInput();
       assert.equal(midiState.status, "idle");
-      assert.equal(sentMessages.length - beforeDisable, 16);
-      assert.deepEqual(Array.from(sentMessages[beforeDisable].data), [0xB0, 122, 127]);
+      assert.equal(sentMessages.length - beforeDisable, 1);
+      assert.equal(sentMessages[beforeDisable].data.length, 48);
+      for (let ch = 0; ch < 16; ch++) {
+        assert.deepEqual(Array.from(sentMessages[beforeDisable].data.slice(ch * 3, ch * 3 + 3)), [0xB0 | ch, 122, 127]);
+      }
     } finally {
       sb.window.Capacitor = prevCapacitor;
       midiState.transport = prevTransport;
@@ -455,6 +461,31 @@ module.exports = (t) => {
       midiState.prefs = prevPrefs;
       midiState.localControlApplied = prevLocalApplied;
       midiState.bleStatusText = prevBleStatus;
+    }
+  });
+
+  t.test("N-16: Web MIDI sendet CC 122 weiterhin einzeln pro Kanal (16×3 Bytes), nativer Transport kompakt (1×48 Bytes)", { tier: "fast" }, () => {
+    const midiState = getLex("_midi");
+    const prevTransport = midiState.transport;
+    const prevDevices = midiState.devices;
+    const prevWebAccess = midiState.webAccess;
+    const prevApplied = midiState.localControlApplied;
+    const webSent = [];
+    try {
+      midiState.transport = "web";
+      midiState.devices = [{ id: "out-1", name: "USB Piano", hasInput: true, hasOutput: true }];
+      midiState.webAccess = {
+        outputs: new Map([["out-1", { id: "out-1", name: "USB Piano", state: "connected", connection: "open", send: (bytes) => webSent.push(Array.from(bytes)) }]])
+      };
+      sb.applyMidiLocalControl(true);
+      assert.equal(webSent.length, 16);
+      assert.deepEqual(webSent[0], [0xB0, 122, 0]);
+      assert.deepEqual(webSent[15], [0xBF, 122, 0]);
+    } finally {
+      midiState.transport = prevTransport;
+      midiState.devices = prevDevices;
+      midiState.webAccess = prevWebAccess;
+      midiState.localControlApplied = prevApplied;
     }
   });
 };

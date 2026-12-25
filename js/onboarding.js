@@ -84,6 +84,24 @@ function clearWelcomeOnboardingTimers() {
   }
 }
 
+/**
+ * Hält den 9-Sekunden-Auto-Advance und die Begrüßungsmusik auf dem letzten Onboarding-Schritt an,
+ * wenn die App in den Hintergrund geht oder Audio unterbrochen wird.
+ */
+function pauseWelcomeOnboardingForBackground() {
+  if (!isWelcomeOnboardingOpen()) return;
+  if (_welcomeOnboardingState.autoTimer) {
+    clearTimeout(_welcomeOnboardingState.autoTimer);
+    _welcomeOnboardingState.autoTimer = null;
+  }
+  const activeSteps = getActiveWelcomeWizardSteps();
+  const activeStepId = activeSteps[_welcomeOnboardingState.currentStep];
+  if (activeStepId === "welcomeStepGreet") {
+    document.getElementById("welcomeAutoFill")?.classList.remove("is-counting");
+    if (typeof fadeOutWelcomeMusic === "function") fadeOutWelcomeMusic();
+  }
+}
+
 function getWelcomeText(key, fallback) {
   const lang = state?.settings?.language || "de";
   return (typeof getStaticI18nText === "function" && getStaticI18nText(key, lang)) || fallback;
@@ -582,9 +600,15 @@ function applyRestoredNativeAppState() {
 
   if (typeof applyThemeAndAppearance === "function") applyThemeAndAppearance();
   if (typeof applyStaticDomLanguage === "function") applyStaticDomLanguage(state.settings.language);
+  if (typeof requestI18nLanguage === "function") requestI18nLanguage(state.settings.language);
+  if (typeof requestKnowledgeLanguage === "function") requestKnowledgeLanguage(state.settings.language);
   if (typeof syncLanguageControls === "function") syncLanguageControls(state.settings.language);
   if (typeof syncAutoNextControls === "function") syncAutoNextControls();
   if (typeof syncAnswerSoundToggleUI === "function") syncAnswerSoundToggleUI();
+  if (typeof reloadReminderPrefsFromStorage === "function") reloadReminderPrefsFromStorage();
+  if (typeof rescheduleLocalRemindersIfEnabled === "function") rescheduleLocalRemindersIfEnabled();
+  if (typeof refreshPracticeStatsViews === "function") refreshPracticeStatsViews();
+  else if (typeof initPracticeStats === "function") initPracticeStats();
   if (typeof renderHomeProfileGreeting === "function") renderHomeProfileGreeting();
   if (typeof renderProfileAccountView === "function") renderProfileAccountView();
   if (typeof state.updateHeaderSubtext === "function") state.updateHeaderSubtext();

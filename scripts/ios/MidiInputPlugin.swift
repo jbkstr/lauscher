@@ -255,6 +255,8 @@ public class MidiInputPlugin: CAPPlugin, CAPBridgedPlugin {
     // BLE-MIDI verschickt Pakete asynchron über Verbindungsintervalle.
     private static let localControlRestoreWaitUsbNs: UInt64 = 40_000_000
     private static let localControlRestoreWaitBleNs: UInt64 = 300_000_000
+    private static let backgroundRestoreFlushUsbMs = 60
+    private static let backgroundRestoreFlushBleMs = 350
 
     private static var isRunningOnMac: Bool {
         #if targetEnvironment(macCatalyst)
@@ -330,6 +332,15 @@ public class MidiInputPlugin: CAPPlugin, CAPBridgedPlugin {
 
     override public func load() {
         #if canImport(UIKit)
+        let bgObs = NotificationCenter.default.addObserver(
+            forName: UIApplication.didEnterBackgroundNotification,
+            object: nil,
+            queue: nil
+        ) { [weak self] _ in
+            self?.handleAppDidEnterBackground()
+        }
+        lifecycleObservers.append(bgObs)
+
         let obs = NotificationCenter.default.addObserver(
             forName: UIApplication.willTerminateNotification,
             object: nil,
@@ -456,19 +467,24 @@ public class MidiInputPlugin: CAPPlugin, CAPBridgedPlugin {
                 return
             }
 
-            // Local-Control-Zustand (CC 122) für sauberes Wiederherstellen beim Beenden merken
-            for word in umpWords {
-                let status = UInt8((word >> 16) & 0xFF)
-                if (status & 0xF0) == 0xB0 {
-                    let cc = UInt8((word >> 8) & 0x7F)
-                    let val = UInt8(word & 0x7F)
-                    if cc == 122 {
-                        self.didSendLocalControlOff = (val == 0)
+            let sentCount = self.sendUMPWordsLocked(umpWords, targetDeviceId: targetDeviceId)
+            if sentCount > 0 {
+                // Local-Control-Zustand (CC 122) für sauberes Wiederherstellen im Hintergrund/beim Beenden merken
+                for word in umpWords {
+                    let status = UInt8((word >> 16) & 0xFF)
+                    if (status & 0xF0) == 0xB0 {
+                        let cc = UInt8((word >> 8) & 0x7F)
+                        let val = UInt8(word & 0x7F)
+                        if cc == 122 {
+                            if val == 0 {
+                                self.didSendLocalControlOff = true
+                            } else if val == 127 {
+                                self.didSendLocalControlOff = false
+                            }
+                        }
                     }
                 }
             }
-
-            let sentCount = self.sendUMPWordsLocked(umpWords, targetDeviceId: targetDeviceId)
             call.resolve(["sent": sentCount])
         }
     }
@@ -794,6 +810,56 @@ public class MidiInputPlugin: CAPPlugin, CAPBridgedPlugin {
         } else {
             disposeOutputAndClient()
         }
+    }
+
+    private func handleAppDidEnterBackground() {
+        #if canImport(UIKit)
+        // WKWebView friert beim Hintergrundwechsel innerhalb von ms ein – Local Control On (CC 122 = 127)
+        // nativ über MIDISendEventList senden und den BLE-Flush mit einem kurzen BackgroundTask (≤ 400 ms) absichern.
+        var taskId: UIBackgroundTaskIdentifier = .invalid
+        let endTask: () -> Void = {
+            DispatchQueue.main.async {
+                if taskId != .invalid {
+                    let id = taskId
+                    taskId = .invalid
+                    UIApplication.shared.endBackgroundTask(id)
+                }
+            }
+        }
+        let beginTask: () -> Void = {
+            taskId = UIApplication.shared.beginBackgroundTask(withName: "LauscherMidiLocalControlRestore") {
+                endTask()
+            }
+        }
+        if Thread.isMainThread {
+            beginTask()
+        } else {
+            DispatchQueue.main.sync(execute: beginTask)
+        }
+
+        midiQueue.async { [weak self] in
+            guard let self = self else {
+                endTask()
+                return
+            }
+            guard self.started, self.didSendLocalControlOff, self.outputPort != 0 else {
+                endTask()
+                return
+            }
+            let hadBle = self.devices.contains { $0.type == "bluetooth" && $0.hasOutput }
+            let restoreWords = LauscherMidiCodec.localControlRestoreUMPWords()
+            let sent = self.sendUMPWordsLocked(restoreWords, targetDeviceId: "all")
+            self.didSendLocalControlOff = false
+            guard sent > 0 else {
+                endTask()
+                return
+            }
+            let flushMs = hadBle ? Self.backgroundRestoreFlushBleMs : Self.backgroundRestoreFlushUsbMs
+            self.midiQueue.asyncAfter(deadline: .now() + .milliseconds(flushMs)) {
+                endTask()
+            }
+        }
+        #endif
     }
 
     private func handleAppWillTerminate() {
@@ -1274,6 +1340,17 @@ private final class BluetoothPickerDismissProxy: NSObject, UIAdaptivePresentatio
 
     func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
         onDismiss()
+    }
+}
+
+/// Eigener BridgeViewController zur Registrierung lokaler nativer Plugins (CoreMIDI).
+/// Lebt direkt in MidiInputPlugin.swift (statt nur in SceneDelegate.swift), damit auch ältere
+/// lokale iOS-Projekte ohne SceneDelegate.swift (vor Capacitor 8.5, ohne --fresh) sicher starten.
+@objc(LauscherBridgeViewController)
+open class LauscherBridgeViewController: CAPBridgeViewController {
+    override open func capacitorDidLoad() {
+        super.capacitorDidLoad()
+        bridge?.registerPluginInstance(MidiInputPlugin())
     }
 }
 #endif
