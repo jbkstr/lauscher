@@ -1550,6 +1550,16 @@
   font-size: 0.75rem;
 }
 
+/* Eng gesetzt passen auch zwei Zeilen in die Kacheln der Stufen mit 50 und 44 px. Sonst rutscht 568×320 in die Notstufe mit 31 px */
+#viewExercise:is(.fit-2, .fit-3):not(.fit-4) .degrees-grid.grid-cadence .degree-btn {
+  padding-block: 3px;
+}
+
+#viewExercise:is(.fit-2, .fit-3):not(.fit-4) .degrees-grid.grid-cadence :is(.degree-roman, .degree-label) {
+  margin-top: 0;
+  line-height: 1;
+}
+
 .degree-step {
   font-size: 0.72rem;
   font-weight: 700;

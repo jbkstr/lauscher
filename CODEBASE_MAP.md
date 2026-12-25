@@ -16,11 +16,11 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1808–2497` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
 - `L2498–3114` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
 
-## `css/exercise-stage.css` (1729 Zeilen)
+## `css/exercise-stage.css` (1739 Zeilen)
 
 - `L2–974` AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
-- `L975–1676` SOLFÈGE KLAVIATUR (H bis D)
-- `L1677–1729` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
+- `L975–1686` SOLFÈGE KLAVIATUR (H bis D)
+- `L1687–1739` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
 
 ## `css/modals-onboarding.css` (1832 Zeilen)
 
