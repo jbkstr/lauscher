@@ -982,6 +982,7 @@ function renderModesPadPopover() {
       if (next) previewModesRootPad(1.6);
     });
   });
+  if (typeof initGlassRanges === "function") initGlassRanges(pop);
   const slider = pop.querySelector("#modesPadVolSlider");
   slider?.addEventListener("input", (e) => {
     const pct = parseFloat(e.target.value);

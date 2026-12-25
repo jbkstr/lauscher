@@ -815,6 +815,7 @@ function mountRhythmWheel(rootContainer) {
     </div>
   `;
 
+  if (typeof initGlassRanges === "function") initGlassRanges(mountEl);
   mountEl.querySelectorAll("[data-rw-mode]").forEach(btn => {
     btn.addEventListener("click", () => {
       _rwState.labelMode = btn.dataset.rwMode;

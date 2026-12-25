@@ -5216,7 +5216,7 @@ html.is-pinch-zoomed .view-container {
 
 .ss-pan-slider {
   width: 100%;
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
   cursor: pointer;
   height: 30px;
 }

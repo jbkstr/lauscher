@@ -322,6 +322,10 @@ document.addEventListener("DOMContentLoaded", () => {
   applyPracticeProgressToSettings();
   initExerciseFitObserver();
   initAnswerFeedbackAnnouncer();
+  if (typeof initGlassRanges === "function") {
+    initGlassRanges();
+    initGlassRangeDragging();
+  }
   if (typeof initStageStickerControls === "function") {
     initStageStickerControls();
     initTransparencyControls();

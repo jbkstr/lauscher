@@ -253,7 +253,7 @@
 }
 
 :is(#viewExercise, #viewWarmup) .module-inline-popover input[type="range"] {
-  accent-color: var(--pop-accent);
+  --range-accent: var(--pop-accent);
 }
 
 /* Zwischenüberschriften in mehrreihigen Auswahlfenstern (ohne Doppelpunkt) */
@@ -410,7 +410,7 @@
 }
 
 #viewExercise .drone-mix-control input[type="range"] {
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
 }
 
 #viewExercise .sing-along-icon {
@@ -1292,15 +1292,16 @@
    Liegt außerhalb von .views-stage und bleibt beim Ansichtswechsel stehen. Menü und Übungen zeigen dieselbe Kapsel
    (gleiche Lage, Größe und Fläche), nur ihr Inhalt blendet um. Die Ansichten reichen bis zum unteren Bildschirmrand:
    Scrollende Ansichten laufen unter der Kapsel durch (Platz am Ende per ::after), Übungen und Einsingen enden darüber.
-   Maße: --bottom-bar-h = Abstand unten + Kapsel + 2 px. Ohne Safe-Area 57 px, im flachen Querformat 48 px. */
+   Maße: --bottom-bar-h = Abstand unten + Kapsel + 2 px. Das sind 57 px + Safe-Area, im flachen Querformat 48 px + Safe-Area, auf iPhone und iPad etwas weniger. */
 :root {
   --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
   /* Mit Home-Balken wächst die Kapsel um bis zu 6 px */
   --capsule-grow: min(6px, calc(var(--safe-bottom) * 0.25));
   --capsule-h: calc(48px + var(--capsule-grow));
   --capsule-pad: calc(3px + var(--capsule-grow) / 3);
-  /* Über dem schmalen Home-Balken darf die Kapsel in die Safe-Area ragen, über der 48-px-Knopfleiste von Android nicht */
-  --capsule-gap: max(calc(7px + var(--safe-bottom) * 0.5), min(calc(var(--safe-bottom) + 6px), calc(var(--safe-bottom) * 3 - 92px)));
+  /* Die Kapsel steht ganz über Gestenstrich bzw. Knopfleiste von Android; zusammen bleiben es 57 px + Safe-Area.
+     iOS weicht unten ab. */
+  --capsule-gap: calc(7px + var(--safe-bottom) - var(--capsule-grow));
   --bottom-bar-h: calc(var(--capsule-gap) + var(--capsule-h) + 2px);
 
   /* Deckende Fläche als Rückfall (ältere Browser, „Transparenz reduzieren“); Glas weiter unten */
@@ -1319,7 +1320,20 @@
   :root {
     --capsule-grow: 0px;
     --capsule-h: 42px;
-    --capsule-gap: max(calc(4px + var(--safe-bottom) * 0.5), min(calc(var(--safe-bottom) + 4px), calc(var(--safe-bottom) * 3 - 92px)));
+    --capsule-gap: calc(4px + var(--safe-bottom));
+  }
+}
+
+/* iPhone & iPad (nur dort gibt es -webkit-touch-callout): Über dem dünnen Home-Balken ragt die Kapsel in die Safe-Area,
+   sonst stünde sie zu hoch. Übungen gewinnen die Höhe. */
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --capsule-gap: calc(7px + var(--safe-bottom) * 0.5);
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    :root {
+      --capsule-gap: calc(4px + var(--safe-bottom) * 0.5);
+    }
   }
 }
 
@@ -1411,9 +1425,9 @@
   z-index: -1;
   height: calc(var(--bottom-bar-h) + 14px);
   background: var(--capsule-fade);
-  opacity: 0.92;
-  -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.84) var(--capsule-gap), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
-  mask-image: linear-gradient(to top, #000 0, rgba(0, 0, 0, 0.84) var(--capsule-gap), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
+  opacity: 0.96;
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--capsule-gap) - 5px), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
+  mask-image: linear-gradient(to top, #000 calc(var(--capsule-gap) - 5px), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
   pointer-events: none;
 }
 
@@ -3338,7 +3352,7 @@
 
 #mixerBackdrop input[type="range"],
 #settingsBackdrop .settings-master-row input[type="range"] {
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
   cursor: pointer;
 }
 
@@ -3988,7 +4002,7 @@
 
 .rw-tempo-slider {
   width: 104px;
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
   cursor: pointer;
 }
 
@@ -7064,5 +7078,216 @@
   #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-btn-lbl,
   #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-tap-hint {
     display: none;
+  }
+}
+
+/* ==========================================
+   GLAS-KNÖPFE, REGLER & SCHALTER
+   ==========================================
+   Gleiche Fläche wie die Kapsel unten (--capsule-*). Ohne Weichzeichner, denn unter Kopfzeile und Fensterköpfen läuft
+   kein Inhalt durch. Beim Drücken wölbt sich das Glas auf und federt zurück. */
+:root {
+  --glass-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glass-shadow: 0 2px 8px rgba(20, 22, 34, 0.12);
+  --glass-knob: #FFFFFF;
+  --glass-knob-lens: rgba(255, 255, 255, 0.34);
+  --glass-knob-rim: rgba(20, 22, 34, 0.20);
+}
+
+:root[data-appearance="dark"] {
+  --glass-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
+  --glass-knob: #F4F4F6;
+  --glass-knob-lens: rgba(255, 255, 255, 0.24);
+  --glass-knob-rim: rgba(255, 255, 255, 0.36);
+}
+
+/* ---------- Knöpfe in Kopfzeile und Fensterköpfen, Zurück-Knöpfe ---------- */
+.top-bar :is(.back-btn, .icon-btn),
+:is(#settingsBackdrop, .modal-backdrop) .modal-close-btn,
+#settingsBackdrop .settings-sub-back,
+.btn-tool.welcome-back-btn,
+.btn-tool.about-legal-back-btn {
+  background: var(--capsule-bg);
+  color: var(--raccoon-dark);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
+  transition: transform 420ms var(--glass-spring), box-shadow 260ms ease, filter 260ms ease;
+}
+
+#settingsBackdrop .settings-sub-back {
+  padding: 0.36rem 0.8rem 0.36rem 0.5rem;
+}
+
+[dir="rtl"] #settingsBackdrop .settings-sub-back {
+  padding: 0.36rem 0.5rem 0.36rem 0.8rem;
+}
+
+.top-bar :is(.back-btn, .icon-btn):active,
+:is(#settingsBackdrop, .modal-backdrop) .modal-close-btn:active,
+#settingsBackdrop .settings-sub-back:active,
+.btn-tool.welcome-back-btn:active,
+.btn-tool.about-legal-back-btn:active {
+  transform: scale(1.12);
+  box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 0 14px var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--capsule-shadow);
+  transition-duration: 130ms;
+}
+
+:is(#settingsBackdrop .settings-sub-back, .btn-tool.welcome-back-btn, .btn-tool.about-legal-back-btn):active {
+  transform: scale(1.05);
+}
+
+/* Geöffnetes Fenster am Knopf (z. B. Fortschritt verwalten) */
+.top-bar .icon-btn[aria-expanded="true"] {
+  background: var(--sage);
+}
+
+/* ---------- Regler: schmale Spur, beim Ziehen wird der Knopf zur Glaslinse ----------
+   Füllstand --range-fill (0…1) und .is-dragging setzt js/glass-controls.js. Außen bleibt die gewohnte Höhe von 16 px,
+   der Rest ist Tippfläche (negativer Rand). */
+input[type="range"]:not(.cp-range) {
+  --range-knob-w: 28px;
+  --range-dir: to right;
+  --range-stop: calc(var(--range-knob-w) / 2 + var(--range-fill, 0) * (100% - var(--range-knob-w)));
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  margin-block: -6px !important;
+  padding: 0;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+[dir="rtl"] input[type="range"]:not(.cp-range) {
+  --range-dir: to left;
+}
+
+[dir="ltr"] input[type="range"]:not(.cp-range) {
+  --range-dir: to right;
+}
+
+input[type="range"]:not(.cp-range)::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(128, 132, 146, 0.32);
+  background: linear-gradient(var(--range-dir), var(--range-accent, var(--sage-strong)) var(--range-stop), var(--range-rest, rgba(128, 132, 146, 0.32)) var(--range-stop));
+}
+
+input[type="range"]:not(.cp-range)::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(var(--range-dir), var(--range-accent, var(--sage-strong)) var(--range-stop), var(--range-rest, rgba(128, 132, 146, 0.32)) var(--range-stop));
+}
+
+input[type="range"]:not(.cp-range)::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--range-knob-w);
+  height: 20px;
+  margin-top: -7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass-knob);
+  box-shadow: 0 0 0 1px var(--glass-knob-rim), 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 420ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
+}
+
+input[type="range"]:not(.cp-range)::-moz-range-thumb {
+  width: var(--range-knob-w);
+  height: 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass-knob);
+  box-shadow: 0 0 0 1px var(--glass-knob-rim), 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 420ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
+}
+
+input[type="range"]:is(:active, .is-dragging):not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.42);
+  background-color: var(--glass-knob-lens);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(255, 255, 255, 0.35), 0 0 0 0.75px var(--glass-knob-rim), 0 4px 12px rgba(0, 0, 0, 0.26);
+  transition-duration: 160ms;
+}
+
+input[type="range"]:is(:active, .is-dragging):not(:disabled)::-moz-range-thumb {
+  transform: scale(1.42);
+  background-color: var(--glass-knob-lens);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(255, 255, 255, 0.35), 0 0 0 0.75px var(--glass-knob-rim), 0 4px 12px rgba(0, 0, 0, 0.26);
+  transition-duration: 160ms;
+}
+
+input[type="range"]:disabled {
+  cursor: default;
+}
+
+/* Stereo-Position: Mitte ist der Nullpunkt, daher keine Füllung von links */
+input[type="range"].ss-pan-slider {
+  --range-accent: rgba(128, 132, 146, 0.32);
+  height: 30px;
+  margin-block: 0 !important;
+}
+
+/* Metronom & Bordun: außen 22 px hoch */
+input[type="range"].metro-mix-slider {
+  margin-block: -3px !important;
+}
+
+/* Farbdesigner: runder Knopf auf der Farbspur, die Linse zeigt beim Ziehen die Farbe darunter */
+.cp-range::-webkit-slider-thumb {
+  transition: transform 420ms var(--glass-spring), background-color 240ms ease;
+}
+
+.cp-range::-moz-range-thumb {
+  transition: transform 420ms var(--glass-spring), background-color 240ms ease;
+}
+
+/* ---------- Schalter: Knopf als Glaspille ---------- */
+.account-switch::after {
+  width: 25px;
+  border-radius: 999px;
+  transition: transform 420ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
+}
+
+.account-switch[aria-checked="true"]::after {
+  transform: translateX(13px);
+}
+
+[dir="rtl"] .account-switch[aria-checked="true"]::after {
+  transform: translateX(-13px);
+}
+
+.account-switch:active::after {
+  transform: scale(1.3);
+  background-color: var(--glass-knob-lens);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(255, 255, 255, 0.35), 0 0 0 0.75px var(--glass-knob-rim), 0 4px 12px rgba(0, 0, 0, 0.26);
+  transition-duration: 160ms;
+}
+
+.account-switch[aria-checked="true"]:active::after {
+  transform: translateX(13px) scale(1.3);
+}
+
+[dir="rtl"] .account-switch[aria-checked="true"]:active::after {
+  transform: translateX(-13px) scale(1.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-bar :is(.back-btn, .icon-btn),
+  :is(#settingsBackdrop, .modal-backdrop) .modal-close-btn,
+  #settingsBackdrop .settings-sub-back,
+  .btn-tool.welcome-back-btn,
+  .btn-tool.about-legal-back-btn,
+  .account-switch::after {
+    transition: none !important;
+  }
+  :is(.top-bar :is(.back-btn, .icon-btn), :is(#settingsBackdrop, .modal-backdrop) .modal-close-btn, #settingsBackdrop .settings-sub-back, .btn-tool.welcome-back-btn, .btn-tool.about-legal-back-btn):active {
+    transform: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    transition: none !important;
+  }
+  input[type="range"]::-moz-range-thumb {
+    transition: none !important;
   }
 }

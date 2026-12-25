@@ -2009,7 +2009,7 @@
 .mixer-master-row input[type="range"] {
   flex: 1;
   min-width: 0;
-  accent-color: var(--raccoon-dark);
+  --range-accent: var(--raccoon-dark);
 }
 
 .mixer-tabs {
@@ -2407,7 +2407,7 @@
 
 .drone-mix-control input[type="range"] {
   width: 100%;
-  accent-color: var(--raccoon-dark);
+  --range-accent: var(--raccoon-dark);
   cursor: pointer;
 }
 
@@ -2993,7 +2993,6 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   align-items: center;
   height: 14px;
   border-radius: 999px;
-  overflow: hidden;
   border: 1px solid var(--border-strong);
   background-image:
     linear-gradient(45deg, rgba(128, 134, 148, 0.28) 25%, transparent 25%),
@@ -3008,6 +3007,7 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  border-radius: inherit;
 }
 
 .cp-range-alpha {

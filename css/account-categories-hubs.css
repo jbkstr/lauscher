@@ -2240,7 +2240,7 @@ button.account-row:focus-visible {
 #settingsBackdrop .settings-slider-row input[type="range"] {
   width: 100%;
   margin: 0;
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
 }
 
 /* Segment-Leiste (Außen Radius 12, Padding 4 → Innen Radius 8) */

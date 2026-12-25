@@ -8,6 +8,17 @@ module.exports = (t) => {
 
   t.suite("layout");
 
+  t.test("Regler: Füllstand folgt Wert und Grenzen und bleibt zwischen 0 und 1", { tier: "fast" }, () => {
+    assert.equal(sb.getRangeFillRatio("0", "100", "25"), 0.25);
+    assert.equal(sb.getRangeFillRatio("40", "240", "140"), 0.5);
+    assert.equal(sb.getRangeFillRatio("-100", "100", "0"), 0.5);
+    assert.equal(sb.getRangeFillRatio("", "", "50"), 0.5, "ohne Angabe gelten 0 und 100 wie im Browser");
+    assert.equal(sb.getRangeFillRatio("0", "100", "140"), 1);
+    assert.equal(sb.getRangeFillRatio("0", "100", "-5"), 0);
+    assert.equal(sb.getRangeFillRatio("10", "10", "10"), 0);
+    assert.equal(sb.getRangeFillRatio("0", "100", "abc"), 0);
+  });
+
   t.test("Abstandshilfe: setCentralStageMode behält has-interval-visual, solange die Grafik sichtbar ist", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const dom = ctx.dom();

@@ -117,7 +117,7 @@
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  accent-color: var(--raccoon-dark);
+  --range-accent: var(--raccoon-dark);
 }
 
 .mixer-val {
@@ -140,7 +140,7 @@
 
 .tempo-control-row input[type="range"] {
   flex: 1;
-  accent-color: var(--raccoon-dark);
+  --range-accent: var(--raccoon-dark);
 }
 
 .btn-group {
