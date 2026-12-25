@@ -421,4 +421,60 @@ module.exports = t => {
       assert.equal(st.isPlaying, false);
     }
   });
+
+  t.test("Taktübergreifende Haltebögen: Spannen, lokale Fehlerzuordnung, Gesamtwiedergabe, Einzeltakt & SVG", async (ctx) => {
+    const st = ctx.resetAppState();
+    const dom = ctx.dom();
+    for (const id of ["stageSubtext", "stageMainText", "stageFunctionText", "rhythmEntryPanel"]) dom.el(id);
+    const clock = ctx.useFakeTimers();
+    const spy = installAudioSpy(getLex("audioEngine"));
+    const bar0 = sb.parseRhythmPatternTokens(["h", "q", "q~"]);
+    const bar1 = sb.parseRhythmPatternTokens(["q", "q", "h"]);
+    const barTicks = 48;
+
+    // 1. Durchgehende Spannen über die Taktgrenze (36..60 = eine halbe Note über den Taktstrich)
+    const { spans } = sb.rhythmBarsToSoundSpans([bar0, bar1], barTicks);
+    assert.deepEqual(
+      Array.from(spans, s => [s.start, s.end]),
+      [[0, 24], [24, 36], [36, 60], [60, 72], [72, 96]]
+    );
+
+    // 2. Bewertung: korrekte Bindung = correct; vergessener Bogen in Takt 0 = nur Takt 0 falsch;
+    //    Pause am Anfang von Takt 1 bei gesetztem Bogen in Takt 0 = nur Takt 1 falsch
+    assert.equal(sb.evaluateRhythmEntry([bar0, bar1], [bar0, bar1], barTicks).status, "correct");
+
+    const bar0NoTie = sb.parseRhythmPatternTokens(["h", "q", "q"]);
+    const resMissingTie = sb.evaluateRhythmEntry([bar0, bar1], [bar0NoTie, bar1], barTicks);
+    assert.equal(resMissingTie.status, "wrong");
+    assert.deepEqual([...resMissingTie.wrongBars], [0]);
+
+    const bar1Rest = sb.parseRhythmPatternTokens(["rq", "q", "h"]);
+    const resBadNext = sb.evaluateRhythmEntry([bar0, bar1], [bar0, bar1Rest], barTicks);
+    assert.equal(resBadNext.status, "wrong");
+    assert.deepEqual([...resBadNext.wrongBars], [1]);
+
+    // 3. Wiedergabe: Gesamtdiktat schlägt genau 5 Töne an (kein Neuanschlag auf Takt 2 Eins),
+    //    Einzeltakt 2 spielt den hereingehaltenen Ton weich an
+    const ex = sb.createRhythmEntryExercise({ level: 5, meterKey: "4/4", targetBars: [bar0, bar1] });
+    st.currentExercise = ex;
+    st.currentView = "exercise";
+    st.settings.rhythmDictationGuided = false;
+
+    spy.reset();
+    sb.playRhythmEntry({ ex, currentId: getLex("audioEngine").playbackId });
+    clock.advance(20000);
+    assert.equal(spy.count("playStep"), 5, "Gesamtdiktat muss den übergebundenen Ton nahtlos durchhalten");
+
+    spy.reset();
+    sb.playRhythmEntrySingleBar(1);
+    clock.advance(10000);
+    assert.equal(spy.count("playStep"), 3, "Einzeltakt 2 spielt alle 3 Töne inkl. Überhang am Taktanfang");
+
+    // 4. SVG zeigt ausgehenden und hereinkommenden Haltebogen über den Taktstrich
+    ex.entryResult = "correct";
+    const svg = sb.buildRhythmLineSVG(ex);
+    assert.ok(svg.includes("is-cross-bar\""), "Ausgehender Haltebogen am Taktende fehlt");
+    assert.ok(svg.includes("is-cross-bar-in"), "Hereinkommender Haltebogen am Taktanfang fehlt");
+    assert.deepEqual(require("./lib/svg.js").checkMarkup(svg), []);
+  });
 };

@@ -98,3 +98,9 @@ function evaluateChordEntry(tones, slots) {
   const redundant = notes.some(n => tones.find(t => t.staffStep === n.staffStep).shownAccidental !== n.shownAccidental);
   return { result: redundant ? "redundant" : "correct" };
 }
+
+registerExerciseMode("notation-chord-build", {
+  generate: ({ mode }) => generateNotationExercise(mode),
+  play: (ctx) => playNotationSequence(ctx),
+  tutorialGroup: "notation-chord-build"
+});

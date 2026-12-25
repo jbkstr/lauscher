@@ -497,6 +497,42 @@ module.exports = t => {
     }
   });
 
+  t.test("Freies Melodiediktat: Erst die Tonika, dann klingt ein Ton über den Taktstrich durch, jeder Takt beginnt leicht betont", async ctx => {
+    const st = setup(ctx, 3, "none");
+    const clock = ctx.useFakeTimers();
+    const spy = installAudioSpy(getLex("audioEngine"));
+    // E4 (halb), G4, F4 | gebundenes F4, E4, D4 (halb)
+    const targetBars = [
+      [makeNote("half", 0, { accidental: 0 }), makeNote("quarter", 2, { accidental: 0 }), makeNote("quarter", 1, { accidental: 0, tiedToNext: true })],
+      [makeNote("quarter", 1, { accidental: 0 }), makeNote("quarter", 0, { accidental: 0 }), makeNote("half", -1, { accidental: 0 })]
+    ];
+    st.currentExercise = sb.createMelodyDictationExercise({ level: 3, keySignatureId: "none", meterKey: "4/4", targetBars });
+    sb.renderUI();
+    const beatSec = 60 / (st.activeBpm || 90);
+    const lead = getLex("DICTATION_TONIC_LEAD_SEC");
+    const play = async () => {
+      spy.reset();
+      await sb.playSequence();
+      clock.advance(20000);
+      const steps = spy.calls.filter(c => c.name === "playStep");
+      const start = steps[0].args[4].atTime;
+      return steps.map(({ args: [notes, sec, , , { atTime, velocity }] }) => [notes.length > 1 ? "Tonika" : notes[0], atTime - start, sec / 0.94, velocity]);
+    };
+    const near = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < 0.002, `${label}: ${actual} statt ${expected}`);
+    // Ton, Beginn und Länge in Schlägen, Betonung. F4 reicht über den Taktstrich, in Takt 2 ist deshalb erst E4 ein neuer Anschlag
+    const melody = [["E4", 0, 2, 0.94], ["G4", 2, 1, 0.84], ["F4", 3, 2, 0.84], ["E4", 5, 1, 0.94], ["D4", 6, 2, 0.84]];
+    // Vor dem ersten Takt zählt immer ein Takt ein, beim ersten Abspielen klingt davor die Tonika
+    for (const [round, intro] of [["erstes Abspielen", lead + 4 * beatSec], ["Wiederholung", 0]]) {
+      const steps = await play();
+      if (intro) assert.equal(steps.shift()[0], "Tonika", round);
+      assert.deepEqual(steps.map(s => [s[0], s[3]]), melody.map(m => [m[0], m[3]]), round);
+      steps.forEach(([note, at, sec], i) => {
+        near(at, intro + melody[i][1] * beatSec, `${round}, ${note} beginnt`);
+        near(sec, melody[i][2] * beatSec, `${round}, ${note} klingt`);
+      });
+    }
+  });
+
   t.test("Freies Melodiediktat Stufe 6 (C1d-3): Ambitus > 1 Oktave, alle Tonarten in Dur & harmonisch Moll, Kadenz & Standard-Pool", ctx => {
     const st = setup(ctx, 6, "none");
     const defaultPool = new Set(getLex("MELODY_DICT_SELF_KEY_POOL"));
@@ -756,5 +792,78 @@ module.exports = t => {
     const svgResolved = sb.buildMelodyDictationSVG(ex);
     assert.ok(!svgResolved.includes("melody-dict-event-focus"));
     assert.ok(!svgResolved.includes("melody-dict-event-hit"));
+  });
+
+  t.test("Taktübergreifende Haltebögen: Taktvorzeichen-Regel über Taktstrich, Bewertung & SVG", (ctx) => {
+    ctx.resetAppState();
+    // C-Dur (keine Generalvorzeichen): Takt 0 endet auf F#4 (staffStep=1, accidental=1, tiedToNext=true)
+    // Takt 1 beginnt auf demselben staffStep=1 (erbt F#4 ohne neues Zeichen), danach neues F4 (staffStep=1, accidental=0)
+    const targetBars = [
+      [
+        makeNote("half", 0, { accidental: 0 }),
+        makeNote("quarter", 2, { accidental: 0 }),
+        makeNote("quarter", 1, { accidental: 1, tiedToNext: true })
+      ],
+      [
+        makeNote("quarter", 1, { accidental: 1 }),
+        makeNote("quarter", 1, { accidental: 0 }),
+        makeNote("half", 0, { accidental: 0 })
+      ]
+    ];
+
+    // 1. Zielauflösung: F#4 im Folgetakt braucht kein neues Vorzeichen; nachfolgendes ungebundenes F4 bleibt F (♮ nicht nötig)
+    const resolvedTarget = sb.resolveMelodyDictationBars("none", targetBars, { clefId: "treble", draftMode: false });
+    assert.equal(resolvedTarget[0][2].note.midi, 66);
+    assert.equal(resolvedTarget[0][2].note.shownAccidental, 1);
+    assert.equal(resolvedTarget[1][0].note.midi, 66, "Angebundene Note erbt Fis aus Takt 1");
+    assert.equal(resolvedTarget[1][0].note.shownAccidental, 0, "Angebundene Note zeigt kein erneutes Kreuz");
+    assert.equal(resolvedTarget[1][0].tiedFromPrevBar, true);
+    assert.equal(resolvedTarget[1][1].note.midi, 65, "Spätere ungebundene Note in Takt 2 folgt wieder Generalvorzeichnung");
+    assert.equal(resolvedTarget[1][1].note.shownAccidental, 0);
+
+    // 2. Spannen über beide Takte: 36..60 (F#4 gehalten über den Taktstrich)
+    const spans = sb.melodyBarsToSoundSpans(resolvedTarget, 48).spans;
+    assert.deepEqual(Array.from(spans, s => [s.start, s.end, s.midi]), [
+      [0, 24, 64], [24, 36, 67], [36, 60, 66], [60, 72, 65], [72, 96, 64]
+    ]);
+
+    // 3. Entwurf ohne wiederholtes Kreuz am Taktanfang von Takt 2 → correct
+    const draftOk = [
+      [
+        makeNote("half", 0),
+        makeNote("quarter", 2),
+        makeNote("quarter", 1, { sign: 1, tiedToNext: true })
+      ],
+      [
+        makeNote("quarter", 1, { sign: 0 }),
+        makeNote("quarter", 1, { sign: 0 }),
+        makeNote("half", 0)
+      ]
+    ];
+    assert.equal(sb.evaluateMelodyDictation("none", targetBars, draftOk, 48, "treble").status, "correct");
+
+    // 4. Wiederholtes Kreuz an der gebundenen Note am Taktanfang → redundant (danach braucht F4 ein ♮, weil das Kreuz im Takt gesetzt wurde)
+    const draftRedundant = [
+      draftOk[0],
+      [makeNote("quarter", 1, { sign: 1 }), makeNote("quarter", 1, { sign: "nat" }), makeNote("half", 0)]
+    ];
+    assert.equal(sb.evaluateMelodyDictation("none", targetBars, draftRedundant, 48, "treble").status, "redundant");
+
+    // 5. Vergessener Bogen am Ende von Takt 0 (trotz richtigem Kreuz in Takt 1) → genau Takt 0 falsch
+    const draftNoTie = [
+      [makeNote("half", 0), makeNote("quarter", 2), makeNote("quarter", 1, { sign: 1, tiedToNext: false })],
+      [makeNote("quarter", 1, { sign: 1 }), makeNote("quarter", 1, { sign: "nat" }), makeNote("half", 0)]
+    ];
+    const evalNoTie = sb.evaluateMelodyDictation("none", targetBars, draftNoTie, 48, "treble");
+    assert.equal(evalNoTie.status, "wrong");
+    assert.deepEqual([...evalNoTie.wrongBars], [0]);
+
+    // 6. SVG zeichnet ausgehenden & hereinkommenden Bogen über den Taktstrich
+    const ex = sb.createMelodyDictationExercise({ level: 3, keySignatureId: "none", meterKey: "4/4", targetBars });
+    ex.entryResult = "correct";
+    const svg = sb.buildMelodyDictationSVG(ex);
+    assert.ok(svg.includes("is-cross-bar\""), "Ausgehender Melodie-Haltebogen fehlt");
+    assert.ok(svg.includes("is-cross-bar-in"), "Hereinkommender Melodie-Haltebogen fehlt");
+    assert.deepEqual(require("./lib/svg.js").checkMarkup(svg), []);
   });
 };

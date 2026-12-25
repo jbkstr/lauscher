@@ -578,6 +578,10 @@ async function startSingMatchRound(options = {}) {
     }
     if (!res.ok) {
       _singMatch.phase = "idle";
+      if (res.reason === "cancelled") {
+        renderSingMatchPad();
+        return;
+      }
       _singMatch.micError = getSingMatchMicErrorText(res.reason);
       renderSingMatchPad();
       setSingMatchStageText(tr("MIKROFON", "MICROPHONE"), tr("Kein Zugriff", "No access"), _singMatch.micError);
@@ -2006,7 +2010,16 @@ const SING_MATCH_TUTORIAL_RECIPE = {
     }
   };
 
-registerExerciseMode(["sing-interval", "sing-degree"], {
+registerExerciseMode("sing-interval", {
+  generate: () => generateSingIntervalExercise(),
+  play: () => startSingMatchRound({ withPrompt: true }),
+  tutorialGroup: "sing-match",
+  tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
+});
+
+registerExerciseMode("sing-degree", {
+  generate: () => generateSingDegreeExercise(),
+  play: () => startSingMatchRound({ withPrompt: true }),
   tutorialGroup: "sing-match",
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });

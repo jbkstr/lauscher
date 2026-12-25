@@ -4,6 +4,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- Free dictations ("Rhythm dictation", "Melody dictation" and "Two-voice dictation") now support cross-bar ties across barlines — including standard accidental carry-over across tied notes, continuous cross-bar playback, clean SVG tie curves on both sides of the barline, per-bar error attribution, and cross-bar tie tasks at level 5.
+
 **Improved**
 - Faster startup on mobile connections and smaller PWA updates: audio sample packs now load on demand after the app opens instead of competing with startup scripts, inactive instrument samples stay unloaded on iOS and low-memory devices until needed, and failed sample downloads retry automatically once back online.
 - Knowledge bundles (including German and English), legal notices, and the Metal theme's HD mascot poses now load lazily in the background or when opened, reducing initial download size and keeping non-Metal users from downloading Metal HD graphics.
@@ -13,6 +16,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The exam result now says whether you passed: "Passed" from 80 %, otherwise "Not passed yet" with the goal, the same limit your learning path uses. The title "Sharp Listener" starts there too, "New Best!" appears from your second attempt on, and the result counts "Solved" instead of "Points".
 - "Chord Progression Dictation" (all levels) and "Free melody dictation" (levels 1 to 5) now play the tonic before the first run, so you know the key before you start writing. Repeats play only the task. The stage names the key while the tonic sounds, and the tonic button plays the same chord whenever you need it again.
 - In the cadence exercises, the second line of every tile now explains the symbol above it instead of repeating it: V/V says "Secondary dominant", ♭II7 "Tritone substitution", and inversions name the note in the bass. Longer names wrap onto two lines instead of ending in "…".
+- In the iOS app, "Back Up Profile" (and saving a damaged profile copy) now opens the device's Share menu directly (including "Save to Files") instead of offering to write into the app's private storage area, which would be deleted on uninstall. The privacy policy (DE/EN) was updated accordingly; Android and browsers remain unchanged.
+- Opening Lauscher in multiple browser tabs now syncs profile changes across tabs and merges progress non-destructively instead of overwriting another tab's progress.
+- Raised internal history and review-weight limits so progress and weak-spot tracking no longer drop entries prematurely as the exercise catalog grows, preserving mastered levels before evicting older unmastered entries.
+- Migrated all remaining legacy exercise modes into the central mode registry with full registry guard tests and broke down the largest UI, knowledge and category monolith functions into smaller helpers.
 
 **Fixed**
 - The stage in "Two-voice dictation", "Chord Progression Dictation" and "Hear voices" now keeps its own text after the introduction and after you press Stop. It used to show the instructions for sight-reading, or only "Ready". "Jazz voicings" keeps its listening tip as well.
@@ -31,6 +38,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Fretboard, piano keyboard and Sound Lab now spell chords and scales correctly in the text, on the dots and keys, and in the small staff: C7 has a B♭ and G harmonic minor ends on F♯. A root you choose yourself keeps its name, with double sharps or flats where needed, so C♯ no longer turns into D♭. The staff now shows accidentals for scales too, including the natural sign in blues scales.
 - If you skip a question in the solfège exam, the review now names the note instead of showing empty brackets.
 - In "Play Chords" and "Play Scales & Modes", the raccoon now stays inside its card on small phones, even while changing its pose.
+- Prevented delayed audio starts and rapid double-taps from playing stale cues, deducting exam replays before audio is ready, or leaving dangling MIDI solution timers.
+- Fixed immediate microphone restart right after stopping in singing exercises so cancellation no longer shows a spurious error.
+- Fixed weak-spot tracking keys in "Soundstage" and progress tracking for "MIDI Intervals", as well as homework link persistence for the guided rhythm-dictation option.
+- Knowledge search now highlights all matching terms cleanly without corrupting HTML entities or breaking nested highlight tags.
+- Fixed an orphaned checkmark (`✓`) line break on narrow screens in the Arabic version of the "Your Mistakes Are Your Plan" knowledge article.
 - Going back from "Combined Exams" (via the Back button or the back gesture/key) now returns to the previous exam overview instead of jumping straight back to the exercise overview.
 
 ## 0.62.0-beta (Build 81) – 2026-12-24

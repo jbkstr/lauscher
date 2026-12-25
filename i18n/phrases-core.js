@@ -14010,6 +14010,26 @@ registerColocatedPhrases({
     tr: "Arada",
     ar: "بين النغمات"
   },
+  "Anderer Tab hat dein Profil geändert – Fortschritt wird beim Speichern zusammengeführt.": {
+    fr: "Un autre onglet a modifié ton profil – ta progression sera fusionnée à l’enregistrement.",
+    es: "Otra pestaña actualizó tu perfil: el progreso se combinará al guardar.",
+    it: "Un’altra scheda ha aggiornato il tuo profilo: i progressi verranno uniti al salvataggio.",
+    pl: "Inna karta zmieniła twój profil – postęp zostanie scalony przy zapisie.",
+    uk: "Інша вкладка змінила твій профіль – прогрес буде об’єднано під час збереження.",
+    ur: "دوسرے ٹیب نے آپ کا پروفائل بدل دیا ہے – محفوظ کرتے وقت پیش رفت یکجا ہو جائے گی۔",
+    tr: "Başka bir sekme profilini değiştirdi – kaydederken ilerleme birleştirilecek.",
+    ar: "عدّلت علامة تبويب أخرى ملفك الشخصي – سيُدمج التقدّم عند الحفظ."
+  },
+  "Profil aus anderem Tab übernommen.": {
+    fr: "Profil synchronisé depuis un autre onglet.",
+    es: "Perfil sincronizado desde otra pestaña.",
+    it: "Profilo sincronizzato da un’altra scheda.",
+    pl: "Profil zsynchronizowany z innej karty.",
+    uk: "Профіль синхронізовано з іншої вкладки.",
+    ur: "دوسرے ٹیب سے پروفائل ہم آہنگ ہو گیا۔",
+    tr: "Profil başka bir sekmeden alındı.",
+    ar: "تمت مزامنة الملف الشخصي من علامة تبويب أخرى."
+  },
   "Merk dir diesen Klang: Das ist dein Zuhause.": {
     fr: "Retiens ce son : c’est ta maison.",
     es: "Recuerda este sonido: es tu casa.",

@@ -320,4 +320,45 @@ module.exports = t => {
     assert.equal(demo.isTutorialDemo, true);
     assert.deepEqual(checkMarkup(sb.buildTwoVoiceDictationSVG(demo)), []);
   });
+
+  t.test("Taktübergreifende Haltebögen im zweistimmigen Diktat: Vorlage, Fehlerzuordnung & SVG über beide Takte", (ctx) => {
+    ctx.resetAppState();
+    const templates = getLex("TWO_VOICE_TEMPLATES");
+    const tpl = templates.find(item => item.id === "tv5_maj_cross_bar_tie");
+    assert.ok(tpl, "Vorlage tv5_maj_cross_bar_tie muss existieren");
+    for (const keyCode of tpl.keys) {
+      assert.deepEqual([...sb.validateTwoVoiceTemplate(tpl, keyCode)], [], `${tpl.id}/${keyCode}`);
+    }
+
+    const ex = sb.createTwoVoiceDictationExercise({ level: 5, template: tpl, keyCode: "C" });
+    // SVG von Takt 0 (ausgehend) und Takt 1 (hereinkommend)
+    ex.entryResult = "correct";
+    ex.editor.bar = 0;
+    const svgBar0 = sb.buildTwoVoiceDictationSVG(ex);
+    assert.ok(svgBar0.includes("is-cross-bar\""), "Takt 0 muss ausgehenden Haltebogen über den Taktstrich zeichnen");
+    assert.deepEqual(checkMarkup(svgBar0), []);
+
+    ex.editor.bar = 1;
+    const svgBar1 = sb.buildTwoVoiceDictationSVG(ex);
+    assert.ok(svgBar1.includes("is-cross-bar-in"), "Takt 1 muss hereinkommenden Haltebogen am Taktanfang zeichnen");
+    assert.deepEqual(checkMarkup(svgBar1), []);
+
+    // Entwurf: beide Stimmen exakt richtig → correct; fehlt nur der Bogen in Takt 0 oben → genau Oberstimme Takt 0 falsch
+    const cloneDraft = (bars) => bars.map(bar => bar.map(ev => ({ ...ev, sign: 0 })));
+    const draftsOk = {
+      upper: cloneDraft(ex.score.voices.upper.bars),
+      lower: cloneDraft(ex.score.voices.lower.bars)
+    };
+    assert.equal(sb.evaluateVoiceDictation(ex.score, draftsOk).status, "correct");
+
+    const draftsNoTie = {
+      upper: cloneDraft(ex.score.voices.upper.bars),
+      lower: cloneDraft(ex.score.voices.lower.bars)
+    };
+    draftsNoTie.upper[0][3].tiedToNext = false;
+    const evalNoTie = sb.evaluateVoiceDictation(ex.score, draftsNoTie);
+    assert.equal(evalNoTie.status, "wrong");
+    assert.deepEqual([...evalNoTie.results.upper.wrongBars], [0]);
+    assert.deepEqual([...evalNoTie.results.lower.wrongBars], []);
+  });
 };

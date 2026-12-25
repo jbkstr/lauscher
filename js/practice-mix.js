@@ -102,6 +102,9 @@ function applyFullExerciseConfigToState(cfg) {
     state.settings.rhythmTapReadMode = Boolean(clean.rhythmTapReadMode);
     state.settings.rhythmTapClick = clean.rhythmTapClick !== false;
   }
+  if (RHYTHM_DICTATION_GUIDED_MODES.includes(mode)) {
+    state.settings.rhythmDictationGuided = Boolean(clean.rhythmDictationGuided);
+  }
   if (mode.startsWith("modes-")) {
     state.settings.modesRoot = clean.modesRoot || "auto";
     state.settings.modesRootPad = Boolean(clean.modesRootPad);

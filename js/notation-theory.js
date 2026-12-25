@@ -178,3 +178,9 @@ function buildNotationTheorySVG(ex) {
     level: 1, highlightAll: true, width: 102 + (notes.length - 1) * spacing, noteSpacing: spacing
   });
 }
+
+registerExerciseMode(["notation-key-id", "notation-scales", "notation-meter"], {
+  generate: ({ mode }) => generateNotationExercise(mode),
+  play: (ctx) => playNotationTheorySequence(ctx),
+  tutorialGroup: (ex) => ex?.type || "notation-key-id"
+});

@@ -2769,6 +2769,10 @@ button.practice-cal-day {
   margin: 0;
 }
 
+.k-nowrap {
+  white-space: nowrap;
+}
+
 .k-song-ref {
   background-color: var(--bg-base);
   border-inline-start: 3px solid var(--lilac);

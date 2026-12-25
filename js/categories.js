@@ -42,6 +42,7 @@ function getExerciseNodeKey(btn) {
   if (d.launchMelody) return `melody:${d.launchMelody}:${d.melodyKey}:${d.melodyOctave}`;
   if (d.launchSolfege) return `solfege:${d.launchSolfege}`;
   if (d.launchSingInt) return `sing-interval:${d.launchSingInt}`;
+  if (d.launchMidiInt) return `midi-interval:${d.launchMidiInt}`;
   if (d.launchSingDegree) return `sing-degree:${d.launchSingDegree}`;
   if (d.launchAural) return d.launchAural + ":" + d.levelNum;
   if (d.launchSingMelody) return `sing-melody:${d.launchSingMelody}`;
@@ -92,8 +93,8 @@ const PRACTICE_NODE_LEVEL_SETTING = Object.fromEntries(
 
 /**
  * Fortschritts-Schlüssel der gerade eingestellten Übung – muss zu getExerciseProgressNodeKey(btn) passen
- * (ein Logik-Test vergleicht beide). null für Übungen ohne eigenen Fortschritts-Schlüssel (eigene Intervall-Auswahl,
- * Intervalle spielen). „… treffen“ zählt je Stufe, unabhängig von der Richtung. Notenlesen mit Generalvorzeichen zählt je Tonart-Gruppe (getNotationProgressNodeKey).
+ * (ein Logik-Test vergleicht beide). null für Übungen ohne eigenen Fortschritts-Schlüssel (eigene Intervall-Auswahl).
+ * „… treffen“ und „Intervalle spielen“ zählen je Stufe, unabhängig von der Richtung. Notenlesen mit Generalvorzeichen zählt je Tonart-Gruppe (getNotationProgressNodeKey).
  */
 function getPracticeNodeKeyFromSettings(s = state?.settings) {
   if (!s) return null;
@@ -138,7 +139,9 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
   all[nodeKey] = [solved, bits, today, days, mastered ? 1 : 0, ...refresh];
   const keys = Object.keys(all);
   if (keys.length > LEVEL_STATS_MAX_ENTRIES) {
-    keys.sort((a, b) => all[a][2] - all[b][2])
+    // Niemals die gerade geübte Stufe verdrängen; sonst erst älteste unsichere, dann älteste sichere Stufen
+    keys.filter(k => k !== nodeKey)
+      .sort((a, b) => (all[a][4] - all[b][4]) || (all[a][2] - all[b][2]))
       .slice(0, keys.length - LEVEL_STATS_MAX_ENTRIES)
       .forEach(k => { delete all[k]; });
   }
@@ -820,7 +823,7 @@ function resetExerciseProgressKeys(targetKeys, options = {}) {
   const prevLevelStats = current;
   profile.levelStats = nextLevelStats;
   const saved = typeof saveUserProfile === "function"
-    ? saveUserProfile(profile, { requireWrite: true, silent: Boolean(options.silent) })
+    ? saveUserProfile(profile, { requireWrite: true, forceOverwrite: true, silent: Boolean(options.silent) })
     : false;
   if (!saved) {
     profile.levelStats = prevLevelStats;
@@ -916,7 +919,7 @@ function restoreExerciseProgressSnapshot(snapshot, options = {}) {
   const prevLevelStats = profile.levelStats;
   profile.levelStats = restoredLevelStats;
   const saved = typeof saveUserProfile === "function"
-    ? saveUserProfile(profile, { requireWrite: true, silent: Boolean(options.silent) })
+    ? saveUserProfile(profile, { requireWrite: true, forceOverwrite: true, silent: Boolean(options.silent) })
     : false;
   if (!saved) {
     profile.levelStats = prevLevelStats;
@@ -1977,7 +1980,7 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
 
 }
 
-function renderIntervalCategoryPage(container, activeSection, categoryKey) {
+function buildIntervalCategoryCatalog() {
   const INTERVAL_PLAY_SECTIONS = [
     {
       mode: "interval-melodic",
@@ -2154,412 +2157,360 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     };
   };
 
-  const selectedIntItem = activeSection ? INTERVAL_TYPE_ITEMS.find(t => t.id === activeSection) : null;
-  if (!selectedIntItem) {
-    state.activeCategorySection = null;
-    renderCategoryTypeMenu(container, categoryKey, INTERVAL_TYPE_ITEMS);
-  } else if (selectedIntItem.id === "sing-interval") {
-    state.activeCategorySectionTitle = selectedIntItem.title;
-    const renderSingIntervalSubpage = () => {
-      const curDir = ["up", "down", "mixed"].includes(state.settings.singIntervalDirection) ? state.settings.singIntervalDirection : "up";
-      const sec = { circle: "circle-sage", dir: curDir === "mixed" ? null : curDir };
-      const groups = getSectionCardGroups(sec);
-      const renderSingCards = (cards) => cards.map(card => `
-        <button class="subpage-node-btn" data-launch-sing-int="${card.lvl}">
-          <div class="node-circle"></div>
-          <span class="node-title">${card.title}</span>
-          <span class="node-sub">${card.sub}</span>
-        </button>
-      `).join("");
-      container.innerHTML = `
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
-          <p class="subpage-section-desc">${selectedIntItem.desc}</p>
-          <div class="notation-key-toolbar">
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
-              <div class="notation-key-quick-row">
-                ${["up", "down", "mixed"].map(dir => `
-                  <button type="button" class="k-filter-pill${curDir === dir ? " active" : ""}" data-sing-int-dir="${dir}" aria-pressed="${curDir === dir}">
-                    ${escapeHtml(getSingIntervalDirectionLabel(dir))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
-          <div class="subpage-nodes-grid">${renderSingCards(groups.major)}</div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
-          <div class="subpage-nodes-grid">${renderSingCards(groups.minor)}</div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
-          <div class="subpage-nodes-grid">${renderSingCards(groups.chromatic)}</div>
-        </div>
-      `;
-      container.querySelectorAll("[data-sing-int-dir]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.singIntervalDirection = btn.dataset.singIntDir;
-          renderSingIntervalSubpage();
-        });
-      });
-      container.querySelectorAll("[data-launch-sing-int]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.setMode("sing-interval");
-          state.setSingMatchLevel("sing-interval", btn.dataset.launchSingInt);
-          state.exerciseReturnView = "category";
-          switchView("exercise");
-        });
-      });
-      markBeginnerExerciseNodes(container);
-    };
-    renderSingIntervalSubpage();
-  } else if (selectedIntItem.id === "midi-interval") {
-    state.activeCategorySectionTitle = selectedIntItem.title;
-    const renderMidiIntervalSubpage = () => {
-      const curDir = ["up", "down", "mixed"].includes(state.settings.midiIntervalDirection) ? state.settings.midiIntervalDirection : "up";
-      const sec = { circle: "circle-lilac", dir: curDir === "mixed" ? null : curDir };
-      const groups = getSectionCardGroups(sec);
-      const renderMidiCards = (cards) => cards.map(card => `
-        <button class="subpage-node-btn" data-launch-midi-int="${card.lvl}">
-          <div class="node-circle"></div>
-          <span class="node-title">${card.title}</span>
-          <span class="node-sub">${card.sub}</span>
-        </button>
-      `).join("");
-      container.innerHTML = `
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
-          <p class="subpage-section-desc">${selectedIntItem.desc}</p>
-          <div class="notation-key-toolbar">
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
-              <div class="notation-key-quick-row">
-                ${["up", "down", "mixed"].map(dir => `
-                  <button type="button" class="k-filter-pill${curDir === dir ? " active" : ""}" data-midi-int-dir="${dir}" aria-pressed="${curDir === dir}">
-                    ${escapeHtml(getMidiIntervalDirectionLabel(dir))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
-          <div class="subpage-nodes-grid">${renderMidiCards(groups.major)}</div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
-          <div class="subpage-nodes-grid">${renderMidiCards(groups.minor)}</div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
-          <div class="subpage-nodes-grid">${renderMidiCards(groups.chromatic)}</div>
-        </div>
-      `;
-      container.querySelectorAll("[data-midi-int-dir]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.midiIntervalDirection = btn.dataset.midiIntDir;
-          if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
-          renderMidiIntervalSubpage();
-        });
-      });
-      container.querySelectorAll("[data-launch-midi-int]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.setMode("midi-interval");
-          state.setMidiPlayLevel("midi-interval", btn.dataset.launchMidiInt);
-          state.exerciseReturnView = "category";
-          switchView("exercise");
-        });
-      });
-      markBeginnerExerciseNodes(container);
-    };
-    renderMidiIntervalSubpage();
-  } else if (selectedIntItem.id === "intonation") {
-    state.activeCategorySectionTitle = selectedIntItem.title;
-    const intonCards = Object.keys(INTONATION_LEVELS).map(Number).map(lvl => {
-      const cfg = INTONATION_LEVELS[lvl];
-      const refText = cfg.ref === "chord"
-        ? tr("im Dur- & Moll-Akkord", "within major & minor chords")
-        : tr("über dem Bordun", "over a drone");
-      return `
-        <button class="subpage-node-btn" data-launch-inton="${lvl}">
-          <div class="node-circle circle-lilac node-circle-compact node-circle-nowrap" dir="ltr">±${cfg.cents[1]}</div>
-          <span class="node-title">${tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getIntonationLevelLabel(lvl) })}</span>
-          <span class="node-sub">${getIntonationCentsRangeLabel(lvl)} • ${refText}</span>
-        </button>
-      `;
-    }).join("");
-    const intonationTheoryHeading = escapeHtml(tr("Theorie", "Theory", {
-      fr: "Théorie", es: "Teoría", it: "Teoria", pl: "Teoria",
-      tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية"
-    }));
-    const intonationTheoryTitle = escapeHtml(tr("Wissen: Intonation", "Theory: Intonation", {
-      fr: "Théorie : Intonation", es: "Teoría: Entonación", it: "Teoria: Intonazione",
-      pl: "Teoria: Intonacja", tr: "Teori: Entonasyon", uk: "Теорія: Інтонація",
-      ur: "تھیوری: انٹونیشن", ar: "النظرية: التنغيم"
-    }));
-    const intonationTheorySub = escapeHtml(getTheoryExamplesLabel());
-    container.innerHTML = `
-      <div class="subpage-section">
-        <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
-        <p class="subpage-section-desc">${tr(
-          "„Sauber“ heißt hier rein gestimmt zum Bezug (Terz 5:4, Quinte 3:2) – so intonieren Streicher, Bläser und Chöre über einem liegenden Ton. Mit Kopfhörern hörst du die Schwebung am deutlichsten.",
-          "“In tune” means justly tuned to the reference (third 5:4, fifth 3:2) — the way strings, winds and choirs tune against a sustained tone. Headphones make the beating easiest to hear."
-        )}</p>
-        <div class="subpage-nodes-grid">${intonCards}</div>
-      </div>
-      <section class="cat-group cat-footer-group">
-        <div class="cat-sec-head"><h3>${intonationTheoryHeading}</h3></div>
-        <div class="category-types-list category-footer-card">
-          <button id="openIntonationKnowledgeRefBtn" class="category-footer-row category-help-btn" type="button">
-            <span class="category-footer-tile t-lilac" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              </svg>
-            </span>
-            <span class="category-type-body">
-              <span class="category-type-title">${intonationTheoryTitle}</span>
-              <span class="category-type-desc">${intonationTheorySub}</span>
-            </span>
-            ${CATEGORY_CHEVRON_SVG}
-          </button>
-        </div>
-      </section>
-    `;
-    container.querySelectorAll("[data-launch-inton]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.setIntonationLevel(btn.dataset.launchInton);
-        state.exerciseReturnView = "category";
-        switchView("exercise");
-      });
-    });
-    document.getElementById("openIntonationKnowledgeRefBtn")?.addEventListener("click", () => {
-      if (typeof openKnowledgeRef === "function") {
-        openKnowledgeRef("intonation", { returnView: "category" });
-      }
-    });
-  } else if (selectedIntItem.id === "interval-custom") {
-    state.activeCategorySectionTitle = selectedIntItem.title;
-    const renderCustomIntervalSubpage = () => {
-      const curRoot = String(state.settings.intervalCustomRoot ?? "random");
-      const curScale = String(state.settings.intervalCustomScale || "ionian");
-      const curScope = getEffectiveIntervalCustomScope(curScale, String(state.settings.intervalCustomScope || "full"));
-      const activePool = getActiveIntervalCustomPool();
-      const hasManualPool = Array.isArray(state.settings.intervalCustomPool)
-        && isValidIntervalCustomPoolSize(state.settings.intervalCustomPool.length);
-      const poolIsFull = activePool.length >= INTERVAL_CUSTOM_MAX_POOL;
-      const rootOptions = ["random", ...Array.from({ length: 12 }, (_, pc) => String(pc))];
-      const scaleIds = Object.keys(INTERVAL_SCALE_PRESETS);
-      const scopeIds = getIntervalCustomScopeIds(curScale);
-      const allIntervals = Object.keys(HARMONIC_DATA.intervals);
-      const summaryBadge = getIntervalCustomBadgeLabel();
+  return { INTERVAL_PLAY_SECTIONS, INTERVAL_TYPE_ITEMS, getSectionCardGroups };
+}
 
-      container.innerHTML = `
-        <div class="subpage-section">
-          <div class="subpage-section-head-row">
-            <h3 class="subpage-section-title">${tr("Freie Tonart & Modi (Eigenes Intervall-Training)", "Custom Key & Modes (Custom Interval Trainer)")}</h3>
-            <div class="subpage-section-head-trail">
-              <span class="subpage-section-key-pill">${escapeHtml(summaryBadge)}</span>
-            </div>
-          </div>
-          <p class="subpage-section-desc">${tr(
-            "Wähle deinen festen Grundton (oder Zufall), eine Tonleiter bzw. Kirchentonart und passe die abgefragten Intervalle beliebig an.",
-            "Choose a fixed root key (or random), pick any scale or church mode, and customize which intervals are tested."
-          )}</p>
-          <div class="notation-key-toolbar">
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("1. Grundton / Tonart:", "1. Root / Key:")}</span>
-              <div class="notation-key-quick-row">
-                ${rootOptions.map(opt => `
-                  <button type="button" class="k-filter-pill${curRoot === opt ? " active" : ""}" aria-pressed="${curRoot === opt}" data-int-custom-root="${opt}">
-                    ${escapeHtml(getIntervalCustomRootLabel(opt))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("2. Tonleiter / Modus:", "2. Scale / Mode:")}</span>
-              <div class="notation-key-quick-row">
-                ${scaleIds.map(sid => `
-                  <button type="button" class="k-filter-pill${curScale === sid ? " active" : ""}" aria-pressed="${curScale === sid}" data-int-custom-scale="${sid}">
-                    ${escapeHtml(getLocalizedIntervalCustomScaleLabel(sid))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("3. Umfang / Ausschnitt:", "3. Scale Range:")}</span>
-              <div class="notation-key-quick-row">
-                ${scopeIds.map(sc => `
-                  <button type="button" class="k-filter-pill${curScope === sc && !hasManualPool ? " active" : ""}" aria-pressed="${curScope === sc && !hasManualPool}" data-int-custom-scope="${sc}">
-                    ${escapeHtml(getLocalizedIntervalCustomScopeLabel(sc))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("4. Aktive Intervalle (antippen zum An-/Abwählen, 2 bis 8):", "4. Active Intervals (tap to toggle, 2 to 8):")} <span class="int-custom-pool-count">${activePool.length}/${INTERVAL_CUSTOM_MAX_POOL}</span></span>
-              <div class="notation-key-quick-row">
-                ${allIntervals.map(intKey => {
-                  const def = getLocalizedIntervalDef(intKey);
-                  const isOn = activePool.includes(intKey);
-                  const isCapped = !isOn && poolIsFull;
-                  return `
-                    <button type="button" class="k-filter-pill${isOn ? " active" : ""}${isCapped ? " is-capped" : ""}" data-int-custom-toggle="${intKey}" aria-pressed="${isOn}"${isCapped ? ' aria-disabled="true"' : ""}>
-                      ${escapeHtml(def.short)}
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          </div>
-
-          ${renderCategorySwitchCard({
-            id: "intCustomPlayCombo",
-            title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
-            sub: tr("Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen", "Ascending & descending: play melodically first, then together"),
-            checked: Boolean(state.settings.intervalMelodicThenHarmonic),
-            dataAttr: "data-int-play-combo"
-          })}
-
-          <div class="subpage-nodes-grid">
-            <button class="subpage-node-btn" data-launch-int="interval-melodic" data-int-lvl="10">
-              ${renderCategoryTypeTile("interval", "interval-melodic")}
-              <span class="node-title">${tr("Aufwärts (Eigene Auswahl)", "Ascending (Custom)")}</span>
-              <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
-            </button>
-            <button class="subpage-node-btn" data-launch-int="interval-melodic-down" data-int-lvl="10">
-              ${renderCategoryTypeTile("interval", "interval-melodic-down")}
-              <span class="node-title">${tr("Abwärts (Eigene Auswahl)", "Descending (Custom)")}</span>
-              <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
-            </button>
-            <button class="subpage-node-btn" data-launch-int="interval-harmonic" data-int-lvl="10">
-              ${renderCategoryTypeTile("interval", "interval-harmonic")}
-              <span class="node-title">${tr("Harmonisch (Eigene Auswahl)", "Harmonic (Custom)")}</span>
-              <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
-            </button>
-            <button class="subpage-node-btn" data-launch-int="interval-drone" data-int-lvl="10">
-              ${renderCategoryTypeTile("interval", "interval-drone")}
-              <span class="node-title">${tr("Grundton-Fläche (Eigene Auswahl)", "Root Pad (Custom)")}</span>
-              <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
-            </button>
-          </div>
-        </div>
-      `;
-
-      container.querySelectorAll("[data-int-custom-root]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.intervalCustomRoot = btn.dataset.intCustomRoot;
-          renderCustomIntervalSubpage();
-        });
-      });
-
-      container.querySelectorAll("[data-int-custom-scale]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.intervalCustomScale = btn.dataset.intCustomScale;
-          state.settings.intervalCustomScope = getEffectiveIntervalCustomScope(btn.dataset.intCustomScale, state.settings.intervalCustomScope);
-          state.settings.intervalCustomPool = null;
-          renderCustomIntervalSubpage();
-        });
-      });
-
-      container.querySelectorAll("[data-int-custom-scope]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.intervalCustomScope = btn.dataset.intCustomScope;
-          state.settings.intervalCustomPool = null;
-          renderCustomIntervalSubpage();
-        });
-      });
-
-      container.querySelectorAll("[data-int-custom-toggle]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.intCustomToggle;
-          const cur = getActiveIntervalCustomPool();
-          let next;
-          if (cur.includes(key)) {
-            if (cur.length <= INTERVAL_CUSTOM_MIN_POOL) return;
-            next = cur.filter(k => k !== key);
-          } else {
-            if (cur.length >= INTERVAL_CUSTOM_MAX_POOL) {
-              showAppToast(tf(
-                "Höchstens {n} Intervalle gleichzeitig – wähle erst eines ab.",
-                "At most {n} intervals at once – deselect one first.",
-                { n: INTERVAL_CUSTOM_MAX_POOL }
-              ), "error");
-              return;
-            }
-            next = Object.keys(HARMONIC_DATA.intervals).filter(k => cur.includes(k) || k === key);
-          }
-          state.settings.intervalCustomPool = next;
-          renderCustomIntervalSubpage();
-        });
-      });
-
-      bindCategorySwitchCard(container, "[data-int-play-combo]", next => {
-        state.settings.intervalMelodicThenHarmonic = next;
-        if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
-      });
-
-      container.querySelectorAll("[data-launch-int]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.setMode(btn.dataset.launchInt);
-          state.setIntervalDifficulty(btn.dataset.intLvl);
-          state.exerciseReturnView = "category";
-          switchView("exercise");
-        });
-      });
-      markBeginnerExerciseNodes(container);
-    };
-    renderCustomIntervalSubpage();
-  } else {
-    const sec = INTERVAL_PLAY_SECTIONS.find(s => s.mode === selectedIntItem.id);
-    state.activeCategorySectionTitle = sec.title;
-    const isMelodicSec = sec.mode === "interval-melodic" || sec.mode === "interval-melodic-down";
-    const showComboOption = isMelodicSec && !(typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled());
+function renderIntervalSingSubpage(container, selectedIntItem, getSectionCardGroups) {
+  state.activeCategorySectionTitle = selectedIntItem.title;
+  const renderSingIntervalSubpage = () => {
+    const curDir = ["up", "down", "mixed"].includes(state.settings.singIntervalDirection) ? state.settings.singIntervalDirection : "up";
+    const sec = { circle: "circle-sage", dir: curDir === "mixed" ? null : curDir };
     const groups = getSectionCardGroups(sec);
-    const renderIntCards = (cards) => cards.map(card => `
-      <button class="subpage-node-btn" data-launch-int="${sec.mode}" data-int-lvl="${card.lvl}"${card.tileNum ? ` data-level-num="${card.tileNum}"` : ""}>
+    const renderSingCards = (cards) => cards.map(card => `
+      <button class="subpage-node-btn" data-launch-sing-int="${card.lvl}">
         <div class="node-circle"></div>
         <span class="node-title">${card.title}</span>
         <span class="node-sub">${card.sub}</span>
       </button>
     `).join("");
-
     container.innerHTML = `
-      ${showComboOption ? renderCategorySwitchCard({
-        id: "intMelodicPlayCombo",
-        title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
-        sub: tr("Erst nacheinander, dann zusammen vorspielen", "Play melodically first, then together"),
-        checked: Boolean(state.settings.intervalMelodicThenHarmonic),
-        dataAttr: "data-int-play-combo"
-      }) : ""}
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
+        <p class="subpage-section-desc">${selectedIntItem.desc}</p>
+        <div class="notation-key-toolbar">
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
+            <div class="notation-key-quick-row">
+              ${["up", "down", "mixed"].map(dir => `
+                <button type="button" class="k-filter-pill${curDir === dir ? " active" : ""}" data-sing-int-dir="${dir}" aria-pressed="${curDir === dir}">
+                  ${escapeHtml(getSingIntervalDirectionLabel(dir))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="subpage-section">
         <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
-        <p class="subpage-section-desc">${sec.desc}</p>
-        <div class="subpage-nodes-grid">${renderIntCards(groups.major)}</div>
+        <div class="subpage-nodes-grid">${renderSingCards(groups.major)}</div>
       </div>
       <div class="subpage-section">
         <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
-        <p class="subpage-section-desc">${tr("Derselbe Aufbau in Natürlich Moll (mit kl. Terz, kl. Sexte & kl. Septime)", "The same progression in Natural Minor (with min 3rd, min 6th & min 7th)")}</p>
-        <div class="subpage-nodes-grid">${renderIntCards(groups.minor)}</div>
-      </div>
-      <div class="subpage-section">
-        <h3 class="subpage-section-title">${tr("Nach Umfang (prüfungsnah)", "By range (exam-style)")}</h3>
-        <p class="subpage-section-desc">${tr("Feste Intervallmengen ohne Prime – genau wie in den Umfangs-Prüfungen", "Fixed interval sets without unison — matching the range-based exams")}</p>
-        <div class="subpage-nodes-grid">${renderIntCards(groups.range)}</div>
+        <div class="subpage-nodes-grid">${renderSingCards(groups.minor)}</div>
       </div>
       <div class="subpage-section">
         <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
-        <p class="subpage-section-desc">${tr("Volles Spektrum inkl. kl. Sekunde, Tritonus, kl./gr. Intervalle & Nonen", "Full spectrum incl. min 2nd, tritone, minor/major intervals & ninths")}</p>
-        <div class="subpage-nodes-grid">${renderIntCards(groups.chromatic)}</div>
+        <div class="subpage-nodes-grid">${renderSingCards(groups.chromatic)}</div>
       </div>
     `;
+    container.querySelectorAll("[data-sing-int-dir]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.singIntervalDirection = btn.dataset.singIntDir;
+        if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+        renderSingIntervalSubpage();
+      });
+    });
+    container.querySelectorAll("[data-launch-sing-int]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.setMode("sing-interval");
+        state.setSingMatchLevel("sing-interval", btn.dataset.launchSingInt);
+        state.exerciseReturnView = "category";
+        switchView("exercise");
+      });
+    });
+    markBeginnerExerciseNodes(container);
+    markExerciseNodeProgress(container);
+  };
+  renderSingIntervalSubpage();
+}
+
+function renderIntervalMidiSubpage(container, selectedIntItem, getSectionCardGroups) {
+  state.activeCategorySectionTitle = selectedIntItem.title;
+  const renderMidiIntervalSubpage = () => {
+    const curDir = ["up", "down", "mixed"].includes(state.settings.midiIntervalDirection) ? state.settings.midiIntervalDirection : "up";
+    const sec = { circle: "circle-lilac", dir: curDir === "mixed" ? null : curDir };
+    const groups = getSectionCardGroups(sec);
+    const renderMidiCards = (cards) => cards.map(card => `
+      <button class="subpage-node-btn" data-launch-midi-int="${card.lvl}">
+        <div class="node-circle"></div>
+        <span class="node-title">${card.title}</span>
+        <span class="node-sub">${card.sub}</span>
+      </button>
+    `).join("");
+    container.innerHTML = `
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
+        <p class="subpage-section-desc">${selectedIntItem.desc}</p>
+        <div class="notation-key-toolbar">
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
+            <div class="notation-key-quick-row">
+              ${["up", "down", "mixed"].map(dir => `
+                <button type="button" class="k-filter-pill${curDir === dir ? " active" : ""}" data-midi-int-dir="${dir}" aria-pressed="${curDir === dir}">
+                  ${escapeHtml(getMidiIntervalDirectionLabel(dir))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
+        <div class="subpage-nodes-grid">${renderMidiCards(groups.major)}</div>
+      </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
+        <div class="subpage-nodes-grid">${renderMidiCards(groups.minor)}</div>
+      </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
+        <div class="subpage-nodes-grid">${renderMidiCards(groups.chromatic)}</div>
+      </div>
+    `;
+    container.querySelectorAll("[data-midi-int-dir]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.midiIntervalDirection = btn.dataset.midiIntDir;
+        if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+        renderMidiIntervalSubpage();
+      });
+    });
+    container.querySelectorAll("[data-launch-midi-int]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.setMode("midi-interval");
+        state.setMidiPlayLevel("midi-interval", btn.dataset.launchMidiInt);
+        state.exerciseReturnView = "category";
+        switchView("exercise");
+      });
+    });
+    markBeginnerExerciseNodes(container);
+    markExerciseNodeProgress(container);
+  };
+  renderMidiIntervalSubpage();
+}
+
+function renderIntervalIntonationSubpage(container, selectedIntItem) {
+  state.activeCategorySectionTitle = selectedIntItem.title;
+  const intonCards = Object.keys(INTONATION_LEVELS).map(Number).map(lvl => {
+    const cfg = INTONATION_LEVELS[lvl];
+    const refText = cfg.ref === "chord"
+      ? tr("im Dur- & Moll-Akkord", "within major & minor chords")
+      : tr("über dem Bordun", "over a drone");
+    return `
+      <button class="subpage-node-btn" data-launch-inton="${lvl}">
+        <div class="node-circle circle-lilac node-circle-compact node-circle-nowrap" dir="ltr">±${cfg.cents[1]}</div>
+        <span class="node-title">${tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getIntonationLevelLabel(lvl) })}</span>
+        <span class="node-sub">${getIntonationCentsRangeLabel(lvl)} • ${refText}</span>
+      </button>
+    `;
+  }).join("");
+  const intonationTheoryHeading = escapeHtml(tr("Theorie", "Theory", {
+    fr: "Théorie", es: "Teoría", it: "Teoria", pl: "Teoria",
+    tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية"
+  }));
+  const intonationTheoryTitle = escapeHtml(tr("Wissen: Intonation", "Theory: Intonation", {
+    fr: "Théorie : Intonation", es: "Teoría: Entonación", it: "Teoria: Intonazione",
+    pl: "Teoria: Intonacja", tr: "Teori: Entonasyon", uk: "Теорія: Інтонація",
+    ur: "تھیوری: انٹونیشن", ar: "النظرية: التنغيم"
+  }));
+  const intonationTheorySub = escapeHtml(getTheoryExamplesLabel());
+  container.innerHTML = `
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
+      <p class="subpage-section-desc">${tr(
+        "„Sauber“ heißt hier rein gestimmt zum Bezug (Terz 5:4, Quinte 3:2) – so intonieren Streicher, Bläser und Chöre über einem liegenden Ton. Mit Kopfhörern hörst du die Schwebung am deutlichsten.",
+        "“In tune” means justly tuned to the reference (third 5:4, fifth 3:2) — the way strings, winds and choirs tune against a sustained tone. Headphones make the beating easiest to hear."
+      )}</p>
+      <div class="subpage-nodes-grid">${intonCards}</div>
+    </div>
+    <section class="cat-group cat-footer-group">
+      <div class="cat-sec-head"><h3>${intonationTheoryHeading}</h3></div>
+      <div class="category-types-list category-footer-card">
+        <button id="openIntonationKnowledgeRefBtn" class="category-footer-row category-help-btn" type="button">
+          <span class="category-footer-tile t-lilac" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </span>
+          <span class="category-type-body">
+            <span class="category-type-title">${intonationTheoryTitle}</span>
+            <span class="category-type-desc">${intonationTheorySub}</span>
+          </span>
+          ${CATEGORY_CHEVRON_SVG}
+        </button>
+      </div>
+    </section>
+  `;
+  container.querySelectorAll("[data-launch-inton]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.setIntonationLevel(btn.dataset.launchInton);
+      state.exerciseReturnView = "category";
+      switchView("exercise");
+    });
+  });
+  document.getElementById("openIntonationKnowledgeRefBtn")?.addEventListener("click", () => {
+    if (typeof openKnowledgeRef === "function") {
+      openKnowledgeRef("intonation", { returnView: "category" });
+    }
+  });
+}
+
+function renderIntervalCustomSubpage(container, selectedIntItem) {
+  state.activeCategorySectionTitle = selectedIntItem.title;
+  const renderCustomIntervalSubpage = () => {
+    const curRoot = String(state.settings.intervalCustomRoot ?? "random");
+    const curScale = String(state.settings.intervalCustomScale || "ionian");
+    const curScope = getEffectiveIntervalCustomScope(curScale, String(state.settings.intervalCustomScope || "full"));
+    const activePool = getActiveIntervalCustomPool();
+    const hasManualPool = Array.isArray(state.settings.intervalCustomPool)
+      && isValidIntervalCustomPoolSize(state.settings.intervalCustomPool.length);
+    const poolIsFull = activePool.length >= INTERVAL_CUSTOM_MAX_POOL;
+    const rootOptions = ["random", ...Array.from({ length: 12 }, (_, pc) => String(pc))];
+    const scaleIds = Object.keys(INTERVAL_SCALE_PRESETS);
+    const scopeIds = getIntervalCustomScopeIds(curScale);
+    const allIntervals = Object.keys(HARMONIC_DATA.intervals);
+    const summaryBadge = getIntervalCustomBadgeLabel();
+
+    container.innerHTML = `
+      <div class="subpage-section">
+        <div class="subpage-section-head-row">
+          <h3 class="subpage-section-title">${tr("Freie Tonart & Modi (Eigenes Intervall-Training)", "Custom Key & Modes (Custom Interval Trainer)")}</h3>
+          <div class="subpage-section-head-trail">
+            <span class="subpage-section-key-pill">${escapeHtml(summaryBadge)}</span>
+          </div>
+        </div>
+        <p class="subpage-section-desc">${tr(
+          "Wähle deinen festen Grundton (oder Zufall), eine Tonleiter bzw. Kirchentonart und passe die abgefragten Intervalle beliebig an.",
+          "Choose a fixed root key (or random), pick any scale or church mode, and customize which intervals are tested."
+        )}</p>
+        <div class="notation-key-toolbar">
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("1. Grundton / Tonart:", "1. Root / Key:")}</span>
+            <div class="notation-key-quick-row">
+              ${rootOptions.map(opt => `
+                <button type="button" class="k-filter-pill${curRoot === opt ? " active" : ""}" aria-pressed="${curRoot === opt}" data-int-custom-root="${opt}">
+                  ${escapeHtml(getIntervalCustomRootLabel(opt))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("2. Tonleiter / Modus:", "2. Scale / Mode:")}</span>
+            <div class="notation-key-quick-row">
+              ${scaleIds.map(sid => `
+                <button type="button" class="k-filter-pill${curScale === sid ? " active" : ""}" aria-pressed="${curScale === sid}" data-int-custom-scale="${sid}">
+                  ${escapeHtml(getLocalizedIntervalCustomScaleLabel(sid))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("3. Umfang / Ausschnitt:", "3. Scale Range:")}</span>
+            <div class="notation-key-quick-row">
+              ${scopeIds.map(sc => `
+                <button type="button" class="k-filter-pill${curScope === sc && !hasManualPool ? " active" : ""}" aria-pressed="${curScope === sc && !hasManualPool}" data-int-custom-scope="${sc}">
+                  ${escapeHtml(getLocalizedIntervalCustomScopeLabel(sc))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("4. Aktive Intervalle (antippen zum An-/Abwählen, 2 bis 8):", "4. Active Intervals (tap to toggle, 2 to 8):")} <span class="int-custom-pool-count">${activePool.length}/${INTERVAL_CUSTOM_MAX_POOL}</span></span>
+            <div class="notation-key-quick-row">
+              ${allIntervals.map(intKey => {
+                const def = getLocalizedIntervalDef(intKey);
+                const isOn = activePool.includes(intKey);
+                const isCapped = !isOn && poolIsFull;
+                return `
+                  <button type="button" class="k-filter-pill${isOn ? " active" : ""}${isCapped ? " is-capped" : ""}" data-int-custom-toggle="${intKey}" aria-pressed="${isOn}"${isCapped ? ' aria-disabled="true"' : ""}>
+                    ${escapeHtml(def.short)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+
+        ${renderCategorySwitchCard({
+          id: "intCustomPlayCombo",
+          title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
+          sub: tr("Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen", "Ascending & descending: play melodically first, then together"),
+          checked: Boolean(state.settings.intervalMelodicThenHarmonic),
+          dataAttr: "data-int-play-combo"
+        })}
+
+        <div class="subpage-nodes-grid">
+          <button class="subpage-node-btn" data-launch-int="interval-melodic" data-int-lvl="10">
+            ${renderCategoryTypeTile("interval", "interval-melodic")}
+            <span class="node-title">${tr("Aufwärts (Eigene Auswahl)", "Ascending (Custom)")}</span>
+            <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-int="interval-melodic-down" data-int-lvl="10">
+            ${renderCategoryTypeTile("interval", "interval-melodic-down")}
+            <span class="node-title">${tr("Abwärts (Eigene Auswahl)", "Descending (Custom)")}</span>
+            <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-int="interval-harmonic" data-int-lvl="10">
+            ${renderCategoryTypeTile("interval", "interval-harmonic")}
+            <span class="node-title">${tr("Harmonisch (Eigene Auswahl)", "Harmonic (Custom)")}</span>
+            <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-int="interval-drone" data-int-lvl="10">
+            ${renderCategoryTypeTile("interval", "interval-drone")}
+            <span class="node-title">${tr("Grundton-Fläche (Eigene Auswahl)", "Root Pad (Custom)")}</span>
+            <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll("[data-int-custom-root]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.intervalCustomRoot = btn.dataset.intCustomRoot;
+        renderCustomIntervalSubpage();
+      });
+    });
+
+    container.querySelectorAll("[data-int-custom-scale]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.intervalCustomScale = btn.dataset.intCustomScale;
+        state.settings.intervalCustomScope = getEffectiveIntervalCustomScope(btn.dataset.intCustomScale, state.settings.intervalCustomScope);
+        state.settings.intervalCustomPool = null;
+        renderCustomIntervalSubpage();
+      });
+    });
+
+    container.querySelectorAll("[data-int-custom-scope]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.intervalCustomScope = btn.dataset.intCustomScope;
+        state.settings.intervalCustomPool = null;
+        renderCustomIntervalSubpage();
+      });
+    });
+
+    container.querySelectorAll("[data-int-custom-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.intCustomToggle;
+        const cur = getActiveIntervalCustomPool();
+        let next;
+        if (cur.includes(key)) {
+          if (cur.length <= INTERVAL_CUSTOM_MIN_POOL) return;
+          next = cur.filter(k => k !== key);
+        } else {
+          if (cur.length >= INTERVAL_CUSTOM_MAX_POOL) {
+            showAppToast(tf(
+              "Höchstens {n} Intervalle gleichzeitig – wähle erst eines ab.",
+              "At most {n} intervals at once – deselect one first.",
+              { n: INTERVAL_CUSTOM_MAX_POOL }
+            ), "error");
+            return;
+          }
+          next = Object.keys(HARMONIC_DATA.intervals).filter(k => cur.includes(k) || k === key);
+        }
+        state.settings.intervalCustomPool = next;
+        renderCustomIntervalSubpage();
+      });
+    });
 
     bindCategorySwitchCard(container, "[data-int-play-combo]", next => {
       state.settings.intervalMelodicThenHarmonic = next;
@@ -2574,8 +2525,87 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         switchView("exercise");
       });
     });
-  }
+    markBeginnerExerciseNodes(container);
+  };
+  renderCustomIntervalSubpage();
+}
 
+function renderIntervalStandardSubpage(container, selectedIntItem, INTERVAL_PLAY_SECTIONS, getSectionCardGroups) {
+  const sec = INTERVAL_PLAY_SECTIONS.find(s => s.mode === selectedIntItem.id);
+  state.activeCategorySectionTitle = sec.title;
+  const isMelodicSec = sec.mode === "interval-melodic" || sec.mode === "interval-melodic-down";
+  const showComboOption = isMelodicSec && !(typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled());
+  const groups = getSectionCardGroups(sec);
+  const renderIntCards = (cards) => cards.map(card => `
+    <button class="subpage-node-btn" data-launch-int="${sec.mode}" data-int-lvl="${card.lvl}"${card.tileNum ? ` data-level-num="${card.tileNum}"` : ""}>
+      <div class="node-circle"></div>
+      <span class="node-title">${card.title}</span>
+      <span class="node-sub">${card.sub}</span>
+    </button>
+  `).join("");
+
+  container.innerHTML = `
+    ${showComboOption ? renderCategorySwitchCard({
+      id: "intMelodicPlayCombo",
+      title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
+      sub: tr("Erst nacheinander, dann zusammen vorspielen", "Play melodically first, then together"),
+      checked: Boolean(state.settings.intervalMelodicThenHarmonic),
+      dataAttr: "data-int-play-combo"
+    }) : ""}
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
+      <p class="subpage-section-desc">${sec.desc}</p>
+      <div class="subpage-nodes-grid">${renderIntCards(groups.major)}</div>
+    </div>
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
+      <p class="subpage-section-desc">${tr("Derselbe Aufbau in Natürlich Moll (mit kl. Terz, kl. Sexte & kl. Septime)", "The same progression in Natural Minor (with min 3rd, min 6th & min 7th)")}</p>
+      <div class="subpage-nodes-grid">${renderIntCards(groups.minor)}</div>
+    </div>
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Nach Umfang (prüfungsnah)", "By range (exam-style)")}</h3>
+      <p class="subpage-section-desc">${tr("Feste Intervallmengen ohne Prime – genau wie in den Umfangs-Prüfungen", "Fixed interval sets without unison — matching the range-based exams")}</p>
+      <div class="subpage-nodes-grid">${renderIntCards(groups.range)}</div>
+    </div>
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
+      <p class="subpage-section-desc">${tr("Volles Spektrum inkl. kl. Sekunde, Tritonus, kl./gr. Intervalle & Nonen", "Full spectrum incl. min 2nd, tritone, minor/major intervals & ninths")}</p>
+      <div class="subpage-nodes-grid">${renderIntCards(groups.chromatic)}</div>
+    </div>
+  `;
+
+  bindCategorySwitchCard(container, "[data-int-play-combo]", next => {
+    state.settings.intervalMelodicThenHarmonic = next;
+    if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+  });
+
+  container.querySelectorAll("[data-launch-int]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.setMode(btn.dataset.launchInt);
+      state.setIntervalDifficulty(btn.dataset.intLvl);
+      state.exerciseReturnView = "category";
+      switchView("exercise");
+    });
+  });
+}
+
+function renderIntervalCategoryPage(container, activeSection, categoryKey) {
+  const { INTERVAL_PLAY_SECTIONS, INTERVAL_TYPE_ITEMS, getSectionCardGroups } = buildIntervalCategoryCatalog();
+  const selectedIntItem = activeSection ? INTERVAL_TYPE_ITEMS.find(t => t.id === activeSection) : null;
+  if (!selectedIntItem) {
+    state.activeCategorySection = null;
+    renderCategoryTypeMenu(container, categoryKey, INTERVAL_TYPE_ITEMS);
+  } else if (selectedIntItem.id === "sing-interval") {
+    renderIntervalSingSubpage(container, selectedIntItem, getSectionCardGroups);
+  } else if (selectedIntItem.id === "midi-interval") {
+    renderIntervalMidiSubpage(container, selectedIntItem, getSectionCardGroups);
+  } else if (selectedIntItem.id === "intonation") {
+    renderIntervalIntonationSubpage(container, selectedIntItem);
+  } else if (selectedIntItem.id === "interval-custom") {
+    renderIntervalCustomSubpage(container, selectedIntItem);
+  } else {
+    renderIntervalStandardSubpage(container, selectedIntItem, INTERVAL_PLAY_SECTIONS, getSectionCardGroups);
+  }
 }
 
 function renderChordsCategoryPage(container, activeSection, categoryKey) {

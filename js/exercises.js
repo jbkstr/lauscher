@@ -1340,10 +1340,7 @@ function startHumPause(ex) {
   }, HUM_PAUSE_MS);
 }
 
-function renderUI() {
-  const ex = state.currentExercise;
-  if (!ex) return;
-
+function buildExerciseRenderFlags(ex) {
   const isSolfege = ex.type === "solfege";
   const isMelody = ex.type === "melody";
   const isNotation = isNotationMode(ex.type) || isTabMode(ex.type) || isPhraseListeningMode(ex.type);
@@ -1365,7 +1362,24 @@ function renderUI() {
   const isCadence = isCadenceExerciseType(ex.type);
   const isSingMatch = isSingMatchMode(ex.type);
   const isMidiPlay = isMidiPlayMode(ex.type);
+  const isCustomIntervalEx = String(ex.type || "").startsWith("interval-") && ex.type !== "interval-chords" && parseInt(state.settings.intervalDifficulty, 10) === 10 && !state.exam?.active;
+  const isCustomSolfegeEx = ex.type === "solfege" && parseInt(state.settings.solfegeDifficulty, 10) === 17 && !state.exam?.active;
+  const isChordRootEx = isChordRootSelectableMode(ex.type) && !state.exam?.active;
+  return {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  };
+}
 
+function syncExerciseModuleHeaderControls(ex, flags) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   if (isProdSoundstage && !state.exam?.active && !state.listenOnly?.active && state._lastAutoLoopMode !== "prod-soundstage") {
     state.settings.loop = true;
     document.getElementById("loopToggleBtn")?.classList.add("btn-active");
@@ -1477,9 +1491,6 @@ function renderUI() {
     if (isDroneEx) syncDroneMixControls();
   }
   const badgeEl = document.getElementById("targetBarBadge");
-  const isCustomIntervalEx = String(ex.type || "").startsWith("interval-") && ex.type !== "interval-chords" && parseInt(state.settings.intervalDifficulty, 10) === 10 && !state.exam?.active;
-  const isCustomSolfegeEx = ex.type === "solfege" && parseInt(state.settings.solfegeDifficulty, 10) === 17 && !state.exam?.active;
-  const isChordRootEx = isChordRootSelectableMode(ex.type) && !state.exam?.active;
   if (badgeEl) {
     const rootSelectable = (String(ex.type || "").startsWith("modes-") && !state.exam?.active) || isCustomIntervalEx || isCustomSolfegeEx || isChordRootEx;
     badgeEl.classList.toggle("module-badge-btn", rootSelectable);
@@ -1516,6 +1527,15 @@ function renderUI() {
     solfegeKeyBtnLabel.textContent = `${baseKeyName}`;
   }
 
+}
+
+function syncExerciseTransportButtons(ex, flags) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   const tonicRefRow = document.getElementById("tonicRefRow");
   const tonicRefBtn = document.getElementById("tonicRefBtn");
   const tonicRefLabel = document.getElementById("tonicRefLabel");
@@ -1711,7 +1731,15 @@ function renderUI() {
     }
   }
 
-  const barsGrid = document.getElementById("barsGrid");
+}
+
+function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   barsGrid.className = "bars-grid";
   barsGrid.style.gridTemplateColumns = "";
 
@@ -2017,6 +2045,15 @@ function renderUI() {
       : tr("Welches Intervall erklingt?", "Which harmonic interval do you hear?");
   }
 
+}
+
+function renderExerciseBarsGridContent(ex, flags, barsGrid) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   barsGrid.innerHTML = "";
   if (isPhraseListeningMode(ex.type)) {
     barsGrid.innerHTML = buildPhrasePanel(ex);
@@ -2216,14 +2253,14 @@ function renderUI() {
         };
       } else if (isModes && idx === 0) {
         playCard = async () => {
-          await ensureAudioReady();
+          if (!(await ensureAudioReadyFor(ex))) return;
           audioEngine.playStep(ex.anchorNotes, 1.15, null, "cadence");
         };
       } else if (isIntonation && idx === 0) {
         playCard = () => playIntonationReference(ex);
       } else if (isDroneCard && idx === 0) {
         playCard = async () => {
-          await ensureAudioReady();
+          if (!(await ensureAudioReadyFor(ex))) return;
           audioEngine.playInstrumentSample("strings", ex.padNotes, 1.85, 0, audioEngine.dronePadGainScale, { attackSec: 0.14, releaseSec: 0.85 });
         };
       }
@@ -2247,6 +2284,15 @@ function renderUI() {
     });
   }
 
+}
+
+function renderExerciseAnswerSection(ex, flags) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   const btnGrid = document.getElementById("degreeButtonsGrid");
   const melodyRhythmPicker = document.getElementById("melodyRhythmPicker");
   const solfegeWrap = document.getElementById("solfegeKeyboardWrap");
@@ -2338,6 +2384,20 @@ function renderUI() {
   }
   syncExamExerciseControls();
   fitExerciseLayout();
+}
+
+function renderUI() {
+  const ex = state.currentExercise;
+  if (!ex) return;
+
+  const flags = buildExerciseRenderFlags(ex);
+  syncExerciseModuleHeaderControls(ex, flags);
+  syncExerciseTransportButtons(ex, flags);
+
+  const barsGrid = document.getElementById("barsGrid");
+  syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid);
+  renderExerciseBarsGridContent(ex, flags, barsGrid);
+  renderExerciseAnswerSection(ex, flags);
 }
 
 const EXERCISE_BTN_GRID_MODE_CLASSES = Object.freeze([

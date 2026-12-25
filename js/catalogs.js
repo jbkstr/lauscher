@@ -527,7 +527,7 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   // Aktive MIDI-Spielübungen (js/midi-play.js – nicht in MIX_MODE_CATALOG)
   "midi-interval": Object.freeze({
     label: "Intervalle spielen", category: "interval", kind: "midi",
-    levelSettingKey: "midiIntervalDifficulty", practiceNodeLevelKey: null,
+    levelSettingKey: "midiIntervalDifficulty", practiceNodeLevelKey: "midiIntervalDifficulty",
     levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9]), supportsBpm: false,
     explorerMaxLevel: 3, dailyRoundLevels: null
   }),
@@ -2614,27 +2614,40 @@ function createDefaultProfile() {
 // Bleibt lokal und wandert mit in die Profil-Sicherung.
 const REVIEW_WEIGHT_MAX = 4;
 const REVIEW_WEIGHT_MIN = 0.15;           // darunter wird ein Eintrag gelöscht
-const REVIEW_WEIGHTS_MAX_SCOPES = 48;
+const REVIEW_WEIGHTS_MAX_SCOPES = 120;
 const REVIEW_WEIGHTS_MAX_KEYS_PER_SCOPE = 32;
 
 // Gemeinsame Prüfung für abklingende Werte je Übung: { scope: { key: [wert, tag] } }
 function sanitizeDecayingScopeMap(raw, { isValidKey, maxKeysPerScope }) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
-  const out = {};
   const today = Math.floor(Date.now() / 86400000);
   // Abgeklungene Einträge (siehe getEffectiveReviewWeight, Halbwertszeit 4 Tage) beim Laden aufräumen
-  const isStillRelevant = (rec) => rec[0] * Math.pow(0.5, Math.max(0, today - rec[1]) / 4) >= REVIEW_WEIGHT_MIN;
-  Object.entries(raw).slice(0, REVIEW_WEIGHTS_MAX_SCOPES * 2).forEach(([scope, entries]) => {
-    if (Object.keys(out).length >= REVIEW_WEIGHTS_MAX_SCOPES) return;
+  const effectiveWeight = (rec) => rec[0] * Math.pow(0.5, Math.max(0, today - rec[1]) / 4);
+  const scopes = [];
+  Object.entries(raw).forEach(([scope, entries]) => {
     if (!/^[a-z0-9:-]{2,40}$/.test(scope) || !entries || typeof entries !== "object" || Array.isArray(entries)) return;
     const clean = Object.entries(entries)
       .filter(([key, rec]) => isValidKey(key) && Array.isArray(rec) && rec.length === 2 &&
-        Number.isFinite(rec[0]) && rec[0] >= REVIEW_WEIGHT_MIN && Number.isInteger(rec[1]) && rec[1] > 0 && isStillRelevant(rec))
+        Number.isFinite(rec[0]) && rec[0] >= REVIEW_WEIGHT_MIN && Number.isInteger(rec[1]) && rec[1] > 0 && effectiveWeight(rec) >= REVIEW_WEIGHT_MIN)
       .map(([key, rec]) => [key, [Math.min(REVIEW_WEIGHT_MAX, Math.round(rec[0] * 100) / 100), rec[1]]])
       .sort((a, b) => b[1][0] - a[1][0]) // bei zu vielen Einträgen die stärksten behalten
       .slice(0, maxKeysPerScope);
-    if (clean.length) out[scope] = Object.fromEntries(clean);
+    if (!clean.length) return;
+    let peak = 0;
+    let newestDay = 0;
+    clean.forEach(([, rec]) => {
+      const eff = effectiveWeight(rec);
+      if (eff > peak) peak = eff;
+      if (rec[1] > newestDay) newestDay = rec[1];
+    });
+    scopes.push({ scope, clean, peak, newestDay });
   });
+  // Bei Überlauf die aktuell wichtigsten Scopes behalten (höchstes wirksames Gewicht, dann jüngster Tag)
+  const kept = scopes.length > REVIEW_WEIGHTS_MAX_SCOPES
+    ? scopes.slice().sort((a, b) => (b.peak - a.peak) || (b.newestDay - a.newestDay)).slice(0, REVIEW_WEIGHTS_MAX_SCOPES)
+    : scopes;
+  const out = {};
+  kept.forEach(({ scope, clean }) => { out[scope] = Object.fromEntries(clean); });
   return out;
 }
 
@@ -2685,10 +2698,15 @@ const PRACTICE_PITCH_CLASS_VALUES = Array.from({ length: 12 }, (_, pc) => String
 
 // Akkordübungen mit wählbarem Grundton (state.settings.chordRoot, Standard "0" = C)
 const CHORD_ROOT_MODES = Object.freeze(["jazz-voicings", "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion"]);
+const RHYTHM_DICTATION_GUIDED_MODES = Object.freeze(["rhythm-dictation", "notation-rhythm-entry", "notation-melody-dictation"]);
+const EXERCISE_CONFIG_ALLOWED_KEY_MODES = Object.freeze(["fixed", "easy", "all"]);
+const EXERCISE_CONFIG_ALLOWED_TIME_SIGS = Object.freeze(["4/4", "3/4", "6/8", "odd", "random"]);
 
 // Optionen: Liste = erlaubte Werte, "bool" = Wahrheitswert, RegExp = Format (Feinprüfung später)
 const PRACTICE_OPTION_RULES = {
   cadencePos: ["last", "random"],
+  keyMode: EXERCISE_CONFIG_ALLOWED_KEY_MODES,
+  timeSig: EXERCISE_CONFIG_ALLOWED_TIME_SIGS,
   intervalCustomRoot: ["random", ...PRACTICE_PITCH_CLASS_VALUES],
   intervalCustomScale: ["ionian", "aeolian", "harm_minor", "mel_minor", "dorian", "phrygian", "lydian", "mixolydian", "locrian", "chromatic"],
   intervalCustomScope: ["triad", "lower", "upper", "full"],
@@ -2754,8 +2772,8 @@ function sanitizePracticeProgress(raw) {
 // ---------- STAND PRO STUFE (profile.levelStats) ----------
 // Pro Übungsstufe (Schlüssel wie getExerciseNodeKey in js/categories.js, z. B. "interval-melodic:3",
 // "cadence:2:last"): [gelöst, jüngste Ergebnisse, tag, übungstage, sicher]. „Jüngste Ergebnisse“ sind die
-// bis zu 20 zuletzt gelösten Aufgaben als Bitfeld (Bit 0 = jüngste, 1 = auf Anhieb richtig); Tag = Tage seit
-// 1970 (UTC) der letzten Aufgabe; Übungstage = an wie vielen Tagen die Stufe geübt wurde; sicher = 0/1
+// bis zu 20 zuletzt gelösten Aufgaben als Bitfeld (Bit 0 = jüngste, 1 = auf Anhieb richtig); Tag = lokaler
+// Kalendertag (Tage seit 1970, getLocalCalendarDayIndex) der letzten Aufgabe; Übungstage = an wie vielen Tagen die Stufe geübt wurde; sicher = 0/1
 // (gemerkt, damit das Häkchen erst bei echtem Rückschritt wieder verschwindet, siehe js/categories.js).
 // Ältere Einträge mit nur 3 Werten gelten als 1 Übungstag, nicht sicher. Nur beim Üben.
 // Ab Schema 3 folgt der Auffrisch-Plan sicherer Stufen (js/categories.js, Wiederholen mit wachsenden Abständen):
@@ -2763,8 +2781,8 @@ function sanitizePracticeProgress(raw) {
 // fällig-tag = Tag (wie oben), ab dem die Stufe wieder dran ist, check-aufgaben = wie viele Aufgaben des
 // laufenden Auffrisch-Checks schon gelöst sind (ihre Ergebnisse stehen in den jüngsten Bits). Nicht sichere
 // Stufen tragen [0, 0, 0].
-// Intervalllesen ergänzt 3 Varianten × 8 Stufen × 5 Vorzeichengruppen.
-const LEVEL_STATS_MAX_ENTRIES = 270;
+// Platz für alle Stufen und Varianten (inkl. Notenlesen-Vorzeichengruppen und Melodie-Stile).
+const LEVEL_STATS_MAX_ENTRIES = 1000;
 const LEVEL_STATS_WINDOW = 20;
 const LEVEL_STATS_WINDOW_MASK = (1 << LEVEL_STATS_WINDOW) - 1;
 const LEVEL_STATS_SOLVED_MAX = 1000000;
@@ -2815,14 +2833,14 @@ function sanitizeLevelStats(raw) {
       const days = Math.max(1, Math.min(LEVEL_STATS_DAYS_MAX, solved, rawDays));
       const mastered = rec[4] === 1 ? 1 : 0;
       return [key, [solved, bits, rec[2], days, mastered, ...sanitizeNodeRefreshFields(rec, mastered)]];
-    })
-    .sort((a, b) => b[1][2] - a[1][2]) // bei zu vielen Einträgen die zuletzt geübten behalten
-    .slice(0, LEVEL_STATS_MAX_ENTRIES);
+    });
+  if (clean.length > LEVEL_STATS_MAX_ENTRIES) {
+    // Sichere Stufen zuletzt verdrängen, damit lange Auffrisch-Abstände (90/180 Tage) erhalten bleiben
+    clean.sort((a, b) => (b[1][4] - a[1][4]) || (b[1][2] - a[1][2]));
+    clean.length = LEVEL_STATS_MAX_ENTRIES;
+  }
   return Object.fromEntries(clean);
 }
-
-const EXERCISE_CONFIG_ALLOWED_KEY_MODES = ["fixed", "easy", "all"];
-const EXERCISE_CONFIG_ALLOWED_TIME_SIGS = ["4/4", "3/4", "6/8", "odd", "random"];
 
 /**
  * Bereinigt eine vollständige Übungskonfiguration (Modus, Stufe, optionales Tempo & modusspezifische Optionen).
@@ -2924,6 +2942,9 @@ function sanitizeExerciseConfig(raw, options = {}) {
   if (mode === "rhythm-tap") {
     if (raw.rhythmTapReadMode === true) out.rhythmTapReadMode = true;
     if (raw.rhythmTapClick === false) out.rhythmTapClick = false;
+  }
+  if (RHYTHM_DICTATION_GUIDED_MODES.includes(mode) && raw.rhythmDictationGuided === true) {
+    out.rhythmDictationGuided = true;
   }
 
   if (mode.startsWith("modes-")) {
@@ -3251,16 +3272,113 @@ function rescueReadableProfileFields(parsed) {
   return rescued;
 }
 
+// Merkt sich den zuletzt geladenen bzw. geschriebenen Profil-String dieses Tabs,
+// um gleichzeitige Änderungen aus einem anderen Tab nicht still zu überschreiben (B-19).
+let _lastPersistedProfileJson = null;
+
+function notePersistedProfileRaw(rawJson) {
+  _lastPersistedProfileJson = typeof rawJson === "string" ? rawJson : null;
+}
+
+function getLastPersistedProfileRaw() {
+  return _lastPersistedProfileJson;
+}
+
+/**
+ * Führt Fortschritte aus einem anderen Tab (remoteProfile) nicht-destruktiv mit dem lokalen
+ * Stand (localProfile) zusammen, damit paralleles Üben in zwei Tabs keinen Fortschritt verliert.
+ */
+function mergeExternalProfileChanges(localProfile, remoteProfile) {
+  if (!localProfile || !remoteProfile || typeof remoteProfile !== "object") return localProfile;
+  const merged = sanitizeUserProfile(localProfile);
+  const remote = sanitizeUserProfile(remoteProfile);
+
+  // 1) Stufen-Fortschritt: fehlende oder deutlich weiter fortgeschrittene / sicherere Stufen retten
+  const localStats = merged.levelStats || {};
+  const remoteStats = remote.levelStats || {};
+  for (const [key, rRec] of Object.entries(remoteStats)) {
+    const lRec = localStats[key];
+    if (!lRec) {
+      localStats[key] = rRec.slice();
+    } else {
+      const rBetter = (rRec[4] > lRec[4])
+        || (rRec[4] === lRec[4] && (rRec[2] > lRec[2] || (rRec[2] === lRec[2] && rRec[0] > lRec[0])));
+      if (rBetter) localStats[key] = rRec.slice();
+    }
+  }
+  merged.levelStats = sanitizeLevelStats(localStats);
+
+  // 2) Meilensteine & Tageswerte (Vereinigungsmenge bzw. Maximum je Tag)
+  const lAch = merged.achievements || { unlocked: {}, stats: {} };
+  const rAch = remote.achievements || { unlocked: {}, stats: {} };
+  const unlocked = { ...(rAch.unlocked || {}), ...(lAch.unlocked || {}) };
+  for (const [id, rVal] of Object.entries(rAch.unlocked || {})) {
+    const lVal = lAch.unlocked?.[id];
+    if (lVal && rVal && typeof lVal === "number" && typeof rVal === "number") {
+      unlocked[id] = Math.min(lVal, rVal);
+    }
+  }
+  const lAStats = lAch.stats || {};
+  const rAStats = rAch.stats || {};
+  const daySet = new Set([
+    ...(Array.isArray(lAStats.practiceDays) ? lAStats.practiceDays : []),
+    ...(Array.isArray(rAStats.practiceDays) ? rAStats.practiceDays : [])
+  ]);
+  const mergeDayMap = (a, b) => {
+    const out = { ...(b || {}), ...(a || {}) };
+    for (const [k, v] of Object.entries(b || {})) {
+      if (Number.isFinite(v)) out[k] = Math.max(Number(out[k]) || 0, v);
+    }
+    return out;
+  };
+  merged.achievements = typeof sanitizeAchievementsData === "function"
+    ? sanitizeAchievementsData({
+        ...lAch,
+        unlocked,
+        stats: {
+          ...rAStats,
+          ...lAStats,
+          practiceDays: Array.from(daySet).sort(),
+          practiceDayCounts: mergeDayMap(lAStats.practiceDayCounts, rAStats.practiceDayCounts),
+          practiceDaySeconds: mergeDayMap(lAStats.practiceDaySeconds, rAStats.practiceDaySeconds),
+          totalSolved: Math.max(Number(lAStats.totalSolved) || 0, Number(rAStats.totalSolved) || 0),
+          bestPracticeDaySeconds: Math.max(Number(lAStats.bestPracticeDaySeconds) || 0, Number(rAStats.bestPracticeDaySeconds) || 0)
+        }
+      })
+    : lAch;
+
+  // 3) Prüfungsverlauf (fehlende Prüfungs-IDs erhalten)
+  const seenExamIds = new Set((merged.examHistory || []).map(e => e?.id).filter(Boolean));
+  const extraExams = (remote.examHistory || []).filter(e => e?.id && !seenExamIds.has(e.id));
+  if (extraExams.length) {
+    merged.examHistory = sanitizeExamHistoryArray([...(merged.examHistory || []), ...extraExams]);
+  }
+
+  // 4) Gesehene Tutorials (Vereinigungsmenge)
+  if (Array.isArray(remote.seenTutorials) && remote.seenTutorials.length) {
+    merged.seenTutorials = Array.from(new Set([...(remote.seenTutorials || []), ...(merged.seenTutorials || [])])).slice(-SEEN_TUTORIALS_MAX);
+  }
+
+  return merged;
+}
+
 function loadUserProfile() {
   let parsed = null;
   try {
-    if (typeof localStorage === "undefined") return createDefaultProfile();
+    if (typeof localStorage === "undefined") {
+      _lastPersistedProfileJson = null;
+      return createDefaultProfile();
+    }
     const raw = localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY);
     if (raw) {
       parsed = JSON.parse(raw);
-      return readStoredUserProfile(parsed);
+      const loaded = readStoredUserProfile(parsed);
+      _lastPersistedProfileJson = raw;
+      return loaded;
     }
+    _lastPersistedProfileJson = null;
   } catch (_err) {
+    _lastPersistedProfileJson = null;
     _profileDamageFound = true;
     _profileRescuePending = true;
     keepProfileRescueCopy();
@@ -3313,11 +3431,26 @@ function saveUserProfile(profile, options = null) {
   let sanitized = null;
   try {
     if (typeof localStorage === "undefined") return false;
-    const built = buildPersistedUserProfile(profile);
+    let sourceProfile = profile;
+    if (!options?.forceOverwrite && _lastPersistedProfileJson !== null) {
+      const currentRaw = localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY);
+      if (currentRaw && currentRaw !== _lastPersistedProfileJson) {
+        try {
+          const remoteProfile = readStoredUserProfile(JSON.parse(currentRaw));
+          sourceProfile = mergeExternalProfileChanges(profile, remoteProfile);
+        } catch (_mergeErr) {}
+      }
+    }
+    const built = buildPersistedUserProfile(sourceProfile);
     sanitized = built.sanitized;
     // Ein beschädigter alter Stand wird erst ersetzt, wenn seine Kopie sicher liegt
     if (!keepProfileRescueCopy()) throw new Error("profile copy missing");
-    localStorage.setItem(PERSONAL_PROFILE_STORAGE_KEY, JSON.stringify(built.persisted));
+    const serialized = JSON.stringify(built.persisted);
+    localStorage.setItem(PERSONAL_PROFILE_STORAGE_KEY, serialized);
+    _lastPersistedProfileJson = serialized;
+    if (sourceProfile !== profile && profile && typeof profile === "object") {
+      Object.assign(profile, sanitized);
+    }
   } catch (_err) {
     if (!options?.silent) notifyStorageSaveFailed();
     return false;

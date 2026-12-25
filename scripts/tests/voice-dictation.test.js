@@ -278,4 +278,40 @@ module.exports = t => {
       assert.ok(!state.isPlaying);
     }
   });
+
+  t.test("Taktübergreifende Haltebögen: durchgehende Stimme über den Taktstrich und weicher Überhang im Einzeltakt", () => {
+    const score = sb.createVoiceDictationScore({
+      upper: {
+        clefId: "treble",
+        bars: [
+          [quarter(4), quarter(5), quarter(4), { ...quarter(3), tiedToNext: true }],
+          [quarter(3), quarter(2), quarter(1), quarter(0)]
+        ]
+      },
+      lower: {
+        clefId: "bass",
+        bars: [
+          [{ kind: "note", base: "half", ticks: 24, staffStep: 2, accidental: 0 }, quarter(1), quarter(0)],
+          [{ kind: "note", base: "half", ticks: 24, staffStep: 2, accidental: 0 }, quarter(1), quarter(2)]
+        ]
+      }
+    });
+
+    // 1. Spannen über den Taktstrich: die 4. Viertel in Takt 0 verbindet sich mit der 1. Viertel in Takt 1 (36..60)
+    const upperSpans = sb.getVoiceDictationSpans(score, "upper");
+    assert.deepEqual(Array.from(upperSpans, s => [s.start, s.end]), [
+      [0, 12], [12, 24], [24, 36], [36, 60], [60, 72], [72, 84], [84, 96]
+    ]);
+
+    // 2. Gesamtwiedergabe: kein Neuanschlag der Oberstimme bei Tick 48
+    const fullSteps = sb.planVoiceDictationPlayback(score, { voiceIds: ["upper"] });
+    assert.equal(fullSteps.some(s => s.start === 48), false, "Gebundener Ton darf bei Tick 48 nicht neu anschlagen");
+    assert.ok(fullSteps.some(s => s.start === 36 && s.end === 60), "Gebundener Ton muss von 36 bis 60 durchklingen");
+
+    // 3. Einzeltakt 2 (barIndex: 1): hereingehaltene Note ab relStart 0..12 weich spielbar statt Lücke
+    const bar2Steps = sb.planVoiceDictationPlayback(score, { voiceIds: ["upper"], barIndex: 1 });
+    assert.equal(bar2Steps[0].start, 0);
+    assert.equal(bar2Steps[0].end, 12);
+    assert.equal(bar2Steps[0].velocity, 0.72);
+  });
 };

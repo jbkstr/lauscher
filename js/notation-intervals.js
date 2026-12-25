@@ -185,3 +185,9 @@ function playNotationInterval(notes, melodic) {
     audioEngine.playStep(notes, 1.05, null, "interval");
   }
 }
+
+registerExerciseMode(["notation-interval-melodic", "notation-interval-harmonic", "notation-interval-mixed"], {
+  generate: ({ mode }) => generateNotationExercise(mode),
+  play: (ctx) => playNotationSequence(ctx),
+  tutorialGroup: "notation-intervals"
+});
