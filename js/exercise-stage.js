@@ -155,8 +155,9 @@ function positionOpenModulePopovers() {
  * fitExerciseLayout() sonst zufällig eine Stufe zu stark verdichten würde. Die Transform wird nur für
  * die synchrone Messung per !important neutralisiert (kein Neuzeichnen, Animation läuft weiter).
  */
-function getStageCardOverflowPx(stageCard) {
+function getStageCardOverflowPx(stageCard, { mascotNeutralized = false } = {}) {
   if (!stageCard) return 0;
+  if (mascotNeutralized) return stageCard.scrollHeight - stageCard.clientHeight;
   const mascot = stageCard.querySelector(":scope > .stage-mascot");
   if (!mascot) return stageCard.scrollHeight - stageCard.clientHeight;
   // Transitions stehen in der Kaskade über !important – daher auch die Transition kurz abschalten
@@ -213,9 +214,20 @@ function fitExerciseLayout(reset = true) {
   const hintBubbles = Array.from(card?.querySelectorAll(".modes-root-hint-bubble") || []);
   hintBubbles.forEach(bubble => { bubble.style.position = "fixed"; });
 
+  const stageWrap = view.querySelector(".stage-wrapper");
+  const stageCard = stageWrap?.querySelector(".central-stage");
+  const stageMascot = stageCard?.querySelector(":scope > .stage-mascot") || null;
+  let savedMascotStyles = null;
+  if (stageMascot) {
+    // Einmalig für alle fit-Stufen neutralisieren statt bis zu 5× pro Durchlauf Reflows zu erzwingen
+    savedMascotStyles = ["transition", "transform"].map((prop) => [
+      prop, stageMascot.style.getPropertyValue(prop), stageMascot.style.getPropertyPriority(prop)
+    ]);
+    stageMascot.style.setProperty("transition", "none", "important");
+    stageMascot.style.setProperty("transform", "none", "important");
+  }
+
   try {
-    const stageWrap = view.querySelector(".stage-wrapper");
-    const stageCard = stageWrap?.querySelector(".central-stage");
     const dock = view.querySelector(".bottom-dock");
     const isLandscape = isExerciseLandscapeSplit(view);
     // Querformat-Doppelsystem blendet die Bühne per CSS aus – dann gilt keine Mindesthöhe für sie
@@ -235,7 +247,7 @@ function fitExerciseLayout(reset = true) {
         : (isLandscape && view.clientHeight <= 480 ? EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT : EXERCISE_MIN_STAGE_PX);
       return view.scrollHeight <= view.clientHeight + 1 &&
         (!stageWrap || isStageHidden() || stageWrap.clientHeight >= minStageH) &&
-        (!stageCard || getStageCardOverflowPx(stageCard) <= 2) &&
+        (!stageCard || getStageCardOverflowPx(stageCard, { mascotNeutralized: Boolean(stageMascot) }) <= 2) &&
         (!isLandscape || !dock || dock.scrollHeight <= dock.clientHeight + 2) &&
         (!isLandscape || !card || card.scrollHeight <= card.clientHeight + 2) &&
         grandStaffUnscaled();
@@ -289,6 +301,15 @@ function fitExerciseLayout(reset = true) {
     lastExerciseFitSnapshot = getExerciseFitSnapshot();
     lastExerciseFitViewSize = getExerciseFitViewSize();
   } finally {
+    if (stageMascot && savedMascotStyles) {
+      const restore = ([prop, value, prio]) => {
+        if (value) stageMascot.style.setProperty(prop, value, prio);
+        else stageMascot.style.removeProperty(prop);
+      };
+      restore(savedMascotStyles[1]);
+      void getComputedStyle(stageMascot).transform; // Stil festschreiben, damit die Rückkehr nicht animiert
+      restore(savedMascotStyles[0]);
+    }
     openFloatingPopovers.forEach(pop => { pop.style.display = ""; });
     hintBubbles.forEach(bubble => { bubble.style.position = ""; });
     positionOpenModulePopovers();
@@ -591,37 +612,17 @@ function renderStageStreakUI() {
   }
 }
 
-// Die Serie gilt je Übung und Stufe. Neue Übungen brauchen hier nichts, solange nur die Stufe zählt.
+// Die Serie gilt je Übung und Stufe. Sonderfälle (z. B. Kadenz-Position, Rhythmus-Lesemodus)
+// registriert jeder Modus selbst über den Hook „streakScope“ in registerExerciseMode().
 function getExerciseStreakScopeKey() {
   const s = state?.settings;
   if (!s) return "";
   const mode = String(s.mode || "cadence");
-  if (mode === "cadence" || mode === "cadence-minor") {
-    return `${mode}:${s.difficulty}:${s.cadencePos}`;
-  }
-  if (mode === "solfege") {
-    if (String(s.solfegeDifficulty) === "17") {
-      return `solfege:17:${s.solfegeCustomTonality}:${s.solfegeCustomKey}:${s.solfegeCustomRange}:${s.solfegeCustomOctave}`;
-    }
-    return `solfege:${s.solfegeDifficulty}`;
-  }
-  if (mode === "melody") {
-    return `melody:${s.melodyStyle}:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}`;
-  }
-  const level = getExerciseModeCurrentLevel(mode, s);
-  if (mode === "rhythm-tap") {
-    return `rhythm-tap:${level}:${s.rhythmTapReadMode ? "read" : "ear"}`;
-  }
   const registeredStreakScope = getExerciseModeHandler(mode, "streakScope");
   if (typeof registeredStreakScope === "function") {
     return registeredStreakScope(mode, s);
   }
-  if (mode === "interval-custom") {
-    return `interval-custom:${s.intervalCustomScale}:${s.intervalCustomPlayMode || "melodic"}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
-  }
-  if (mode === "interval-melodic" || mode === "interval-melodic-down") {
-    return `${mode}:${level}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
-  }
+  const level = getExerciseModeCurrentLevel(mode, s);
   return `${mode}:${level}`;
 }
 
@@ -958,6 +959,9 @@ function resetCentralStage() {
   }
   if (ex?.isRhythmEntry) return renderRhythmEntryStage(ex);
   if (ex?.isMelodyDictation) return renderMelodyDictationStage(ex);
+  if (ex?.isTwoVoiceDictation) return renderTwoVoiceStage(ex);
+  if (ex?.isCadenceDictation) return renderCadenceDictationStage(ex);
+  if (mode === "voice-listening") return renderVoiceListeningStage(ex);
   if (ex?.isNotationEntry) return renderNotationBuildStage(ex);
   if (ex?.isIntervalReading) {
     document.getElementById("centralStageCard").classList.add("has-interval-question");
@@ -1006,7 +1010,9 @@ function resetCentralStage() {
   document.getElementById("stageFunctionText").textContent =
     mode === "rhythm-tap"
       ? tr("Klopfe den Rhythmus. Alle Schläge müssen sitzen.", "Tap the rhythm. Every beat has to be in place.")
-      : tr("Drücke unten auf Abspielen", "Press Play below to listen");
+      : mode === JAZZ_VOICINGS
+        ? jazzListeningTip(ex.level)
+        : tr("Drücke unten auf Abspielen", "Press Play below to listen");
   renderStageStreakUI();
   if (typeof syncExerciseTutorialStageUI === "function") {
     syncExerciseTutorialStageUI(ex);

@@ -17,16 +17,24 @@ function registerKnowledgeBundle(langCode, bundle) {
   };
 }
 
-// Nachladen der Wissens-Sprachen (außer DE/EN). index.html führt sie als
+// Nachladen der Wissens-Sprachen (alle 10 Sprachen inkl. DE/EN). index.html führt sie als
 // Platzhalter auf (type="text/plain" mit data-lazy-lang und data-lazy-src); im Mobile-Bundle sind sie
 // bereits eingebettet (dann gibt es keine solchen Platzhalter und hier passiert nichts).
+// knowledge-de.js enthält neben den deutschen Texten die gemeinsamen Struktur-Kataloge (Artikel-Reihenfolge,
+// Quintenzirkel-Rad, Rhythmus-Muster, Instrumenten-Grunddaten) und wird deshalb bei Bedarf immer mitgeladen.
 const _knowledgeLazyLoads = {};
 
-/**
- * Lädt die Wissenstexte einer Sprache nach, falls nötig. Ruft onLoaded nach erfolgreichem Laden auf
- * (Ansichten neu zeichnen). Bis dahin greifen die bestehenden Fallbacks (Englisch).
- */
-function ensureKnowledgeLanguageLoaded(lang, onLoaded) {
+function isKnowledgeBaseLoaded() {
+  return Boolean(LOCALIZED_KNOWLEDGE_BY_LANG.de);
+}
+
+function isKnowledgeLanguageLoaded(lang) {
+  const code = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(lang) : (lang || "de");
+  return Boolean(LOCALIZED_KNOWLEDGE_BY_LANG[code]);
+}
+
+function loadSingleKnowledgeLangScript(lang, onLoaded) {
+  if (LOCALIZED_KNOWLEDGE_BY_LANG[lang]) return false;
   if (typeof document === "undefined" || !document.querySelector) return false;
   const placeholder = document.querySelector(`script[data-lazy-lang="${lang}"][data-lazy-src]`);
   if (!placeholder) return false;
@@ -47,12 +55,49 @@ function ensureKnowledgeLanguageLoaded(lang, onLoaded) {
     script.onerror = () => {
       // Beim nächsten Sprachwechsel bzw. Start erneut versuchen (z. B. offline ohne Cache)
       delete _knowledgeLazyLoads[lang];
-      script.remove();
+      script.remove?.();
     };
     document.head.appendChild(script);
   }
   if (typeof onLoaded === "function") _knowledgeLazyLoads[lang].callbacks.push(onLoaded);
   return true;
+}
+
+/**
+ * Lädt die Wissenstexte einer Sprache (und bei Bedarf zuerst die Basis-Struktur aus DE) nach.
+ * Ruft onLoaded auf, sobald alle benötigten Pakete geladen sind.
+ */
+function ensureKnowledgeLanguageLoaded(lang, onLoaded) {
+  if (typeof document === "undefined" || !document.querySelector) return false;
+  const code = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(lang) : (lang || "de");
+  const needBase = !isKnowledgeBaseLoaded() && Boolean(document.querySelector('script[data-lazy-lang="de"][data-lazy-src]'));
+  const needLang = code !== "de" && !isKnowledgeLanguageLoaded(code) && Boolean(document.querySelector(`script[data-lazy-lang="${code}"][data-lazy-src]`));
+  if (!needBase && !needLang) return false;
+
+  if (needBase && needLang) {
+    let remaining = 2;
+    const stepDone = () => {
+      remaining -= 1;
+      if (remaining === 0 && typeof onLoaded === "function") {
+        try { onLoaded(code); } catch (err) { console.warn("Wissens-Ansicht nach Nachladen:", err); }
+      }
+    };
+    const startedBase = loadSingleKnowledgeLangScript("de", stepDone);
+    if (!startedBase) remaining -= 1;
+    const startedLang = loadSingleKnowledgeLangScript(code, stepDone);
+    if (!startedLang) remaining -= 1;
+    if (remaining === 0 && typeof onLoaded === "function") {
+      try { onLoaded(code); } catch (err) { console.warn("Wissens-Ansicht nach Nachladen:", err); }
+    }
+    return startedBase || startedLang;
+  }
+
+  const target = needBase ? "de" : code;
+  return loadSingleKnowledgeLangScript(target, () => {
+    if (typeof onLoaded === "function") {
+      try { onLoaded(code); } catch (err) { console.warn("Wissens-Ansicht nach Nachladen:", err); }
+    }
+  });
 }
 
 // Französische Wissenstexte: geschützte Leerzeichen vor : ; ! ? » (applyFrenchTypography in i18n.js)
@@ -62,17 +107,18 @@ function frenchKnowledgeTypography(value) {
 
 function pickLocalizedKnowledgeData(dataKey) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  const value = LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.data[dataKey];
+  const value = LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.data?.[dataKey];
   if (value != null) return lang === "fr" ? frenchKnowledgeTypography(value) : value;
-  return LOCALIZED_KNOWLEDGE_BY_LANG.en?.data[dataKey] ?? LOCALIZED_KNOWLEDGE_BY_LANG.de.data[dataKey];
+  const fallback = LOCALIZED_KNOWLEDGE_BY_LANG.en?.data?.[dataKey] ?? LOCALIZED_KNOWLEDGE_BY_LANG.de?.data?.[dataKey];
+  return fallback !== undefined ? fallback : null;
 }
 
 function resolveLocalizedKnowledgeRender(renderKey, ...args) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  const render = LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.renderers[renderKey];
+  const render = LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.renderers?.[renderKey];
   if (render) return lang === "fr" ? frenchKnowledgeTypography(render(...args)) : render(...args);
-  const fallback = LOCALIZED_KNOWLEDGE_BY_LANG.en?.renderers[renderKey] || LOCALIZED_KNOWLEDGE_BY_LANG.de.renderers[renderKey];
-  return fallback(...args);
+  const fallback = LOCALIZED_KNOWLEDGE_BY_LANG.en?.renderers?.[renderKey] || LOCALIZED_KNOWLEDGE_BY_LANG.de?.renderers?.[renderKey];
+  return typeof fallback === "function" ? fallback(...args) : "";
 }
 
 function renderRelatedArticleLink(id) {
@@ -663,6 +709,7 @@ function renderSingAndPlayReferenceHTML() {
 
 function getLocalizedIntervalEncyclopedia() {
   const list = pickLocalizedKnowledgeData("intervalEncyclopedia");
+  if (!Array.isArray(list)) return [];
   if (typeof formatIntervalSymbol !== "function") return list;
   return list.map(item => ({ ...item, symbol: formatIntervalSymbol(item.symbol || item.key) }));
 }
@@ -672,20 +719,20 @@ function getLocalizedIntervalNamingGuideHTML() {
 }
 
 function getLocalizedCadenceEncyclopedia() {
-  return pickLocalizedKnowledgeData("cadenceEncyclopedia");
+  return pickLocalizedKnowledgeData("cadenceEncyclopedia") || [];
 }
 
 function getLocalizedSolfegeSteps() {
-  return pickLocalizedKnowledgeData("solfegeSteps");
+  return pickLocalizedKnowledgeData("solfegeSteps") || [];
 }
 
 function getLocalizedSolfegeMinorSteps() {
-  return pickLocalizedKnowledgeData("solfegeStepsMinor");
+  return pickLocalizedKnowledgeData("solfegeStepsMinor") || [];
 }
 
 function getLocalizedKnowledgeArticles() {
   const articles = pickLocalizedKnowledgeData("knowledgeArticles");
-  if (!Array.isArray(articles)) return [];
+  if (!Array.isArray(articles) || typeof KNOWLEDGE_ARTICLE_ORDER === "undefined") return [];
   const rankMap = new Map(KNOWLEDGE_ARTICLE_ORDER.map((id, idx) => [id, idx]));
   return articles
     .map((art, idx) => ({ art, idx }))
@@ -699,16 +746,18 @@ function getLocalizedKnowledgeArticles() {
 
 function getLocalizedPhysicsWaveExplanation(key) {
   const map = pickLocalizedKnowledgeData("physicsWaveExplanations");
-  return (map && map[key]) || PHYSICS_WAVE_EXPLANATIONS[key] || "";
+  const fallback = typeof PHYSICS_WAVE_EXPLANATIONS !== "undefined" ? PHYSICS_WAVE_EXPLANATIONS[key] : "";
+  return (map && map[key]) || fallback || "";
 }
 
 function getLocalizedPhysicsOvertones() {
-  return pickLocalizedKnowledgeData("physicsOvertones");
+  return pickLocalizedKnowledgeData("physicsOvertones") || [];
 }
 
 function getLocalizedCategoryHelpGuide(categoryKey) {
   const map = pickLocalizedKnowledgeData("categoryHelpGuides");
-  const guide = (map && map[categoryKey]) || CATEGORY_HELP_GUIDES[categoryKey] || null;
+  const fallback = typeof CATEGORY_HELP_GUIDES !== "undefined" ? CATEGORY_HELP_GUIDES[categoryKey] : null;
+  const guide = (map && map[categoryKey]) || fallback || null;
   if (!guide || categoryKey !== "interval" || typeof formatIntervalSymbol !== "function") {
     return guide;
   }
@@ -732,20 +781,21 @@ function getLocalizedCategoryHelpGuide(categoryKey) {
 }
 
 function getLocalizedRhythmInstrumentsData() {
-  return pickLocalizedKnowledgeData("rhythmInstruments");
+  return pickLocalizedKnowledgeData("rhythmInstruments") || [];
 }
 
 function getLocalizedInstrumentModule(refKey) {
   const map = pickLocalizedKnowledgeData("instrumentModules");
-  return (map && map[refKey]) || INSTRUMENT_MODULES_DATA[refKey] || null;
+  const fallback = typeof INSTRUMENT_MODULES_DATA !== "undefined" ? INSTRUMENT_MODULES_DATA[refKey] : null;
+  return (map && map[refKey]) || fallback || null;
 }
 
 function getLocalizedModesEncyclopedia() {
-  return pickLocalizedKnowledgeData("modesEncyclopedia");
+  return pickLocalizedKnowledgeData("modesEncyclopedia") || [];
 }
 
 function getLocalizedKeysCircleData() {
-  return pickLocalizedKnowledgeData("keysCircleData");
+  return pickLocalizedKnowledgeData("keysCircleData") || [];
 }
 
 /**

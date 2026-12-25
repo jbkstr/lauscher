@@ -101,7 +101,6 @@ function renderJazzExercise({ ex, btnGrid }) {
   ref.classList.remove("hidden");
   ref.title = tr("Hilfe – Töne einzeln hören", "Help – hear each note separately");
   document.getElementById("tonicRefLabel").textContent = tr("Einzeltöne", "Single notes");
-  document.getElementById("stageFunctionText").textContent = jazzListeningTip(ex.level);
   btnGrid.classList.add("grid-chords");
   btnGrid.querySelectorAll(".degree-btn").forEach(btn => {
     btn.querySelector(".degree-roman").dir = "ltr";

@@ -229,7 +229,7 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
           <p>یہی ڈمنشڈ ففتھ، ہاف ڈمنشڈ کارڈ کو نمایاں بناتا ہے۔</p>
         </div>
-        <p>maj9، 7♭9 اور 7♯9 کی مزید مشق کے لیے «کارڈز (بیک وقت)» کا لیول 4 آزمائیں۔</p>
+        <p>maj9، ⁦7♭9⁩ اور ⁦7♯9⁩ کی مزید مشق کے لیے «کارڈز (بیک وقت)» کا لیول 4 آزمائیں۔</p>
       </div>`,
     ar: `
       <div class="article-body">
@@ -250,7 +250,7 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
           <p>تلك الخامسة الناقصة هي ما يجعل التآلف نصف الناقص مسموعًا بوضوح.</p>
         </div>
-        <p>وللمزيد من التمرّن على maj9 و7♭9 و7♯9، جرّب المستوى 4 في «التآلفات (متزامنة)».</p>
+        <p>وللمزيد من التمرّن على maj9 و⁦7♭9⁩ و⁦7♯9⁩، جرّب المستوى 4 في «التآلفات (متزامنة)».</p>
       </div>`
   }))
 });

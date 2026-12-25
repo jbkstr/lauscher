@@ -36,10 +36,15 @@ module.exports = (t) => {
   const buildEcho = (ex, options) => sb.getExerciseModeHandler("interval-melodic", "successEcho")(ex, options);
   /** Feste Wahl statt Zufall: Zuhause 0 = vertraut, 1 = das zweite */
   const fixedPick = (styleId, home = 0) => key => ({ style: styleOf(styleId), context: homesOf(key)[home] });
-  const exampleOf = (key, root, sign = 1) => ({
-    type: "interval-melodic", effectiveRootMidi: root, targetMidi: root + sign * semitonesOf(key), refPreferFlat: false, targetPreferFlat: false,
-    targetItem: { key, label: key }
-  });
+  const LETTERS = "CDEFGAH"; // Stammtöne: Index = Buchstabe
+  const exampleOf = (key, root, sign = 1) => {
+    const refLetter = sb.pickIntervalRootLetter(root, [key], sign);
+    return {
+      type: "interval-melodic", effectiveRootMidi: root, targetMidi: root + sign * semitonesOf(key),
+      refLetter, targetLetter: sb.getIntervalTargetLetter(key, root, refLetter, sign),
+      targetItem: { key, label: key }
+    };
+  };
 
   function eachIntervalEcho(visit) {
     const seen = new Set();
@@ -229,32 +234,35 @@ module.exports = (t) => {
 
   t.test("Tonart im Text nur, wenn die gezeigten Notennamen dazu passen", (ctx) => {
     ctx.resetAppState();
-    const name = (root, target, tonicPc, minor, refFlat, targetFlat) =>
-      sb.getIntervalEchoKeyName({ effectiveRootMidi: root, targetMidi: target, refPreferFlat: refFlat, targetPreferFlat: targetFlat }, tonicPc, minor);
-    assert.equal(name(60, 64, 0, false, false, false), "C-Dur");
-    assert.equal(name(61, 65, 1, false, true, true), "Des-Dur");
-    assert.equal(name(64, 67, 4, true, false, true), "e-Moll");
-    assert.equal(name(61, 64, 1, true, true, true), "", "„Des“ neben cis-Moll");
-    assert.equal(name(63, 64, 4, false, true, true), "", "„Es“ neben E-Dur");
-    assert.equal(name(66, 73, 6, false, false, false), "Fis-Dur");
-    assert.equal(name(66, 70, 6, false, false, false), "", "Ais steht auf Deutsch als „B“ da, das passt nicht zu Fis-Dur");
-    assert.equal(name(61, 66, 6, false, true, true), "Ges-Dur");
-    assert.equal(name(65, 66, 6, false, true, true), "Ges-Dur", "F–Ges");
-    assert.equal(name(65, 66, 6, false, false, false), "", "F heißt in Fis-Dur Eis");
-    assert.equal(name(60, 66, 7, true, false, false), "g-Moll", "C–Fis: Der Leitton steht mit Kreuz");
-    assert.equal(name(60, 66, 7, true, false, true), "", "„Ges“ neben g-Moll");
-    assert.equal(name(68, 71, 8, true, false, false), "gis-Moll");
+    const name = (root, target, tonicPc, minor, letters) => sb.getIntervalEchoKeyName({
+      effectiveRootMidi: root, targetMidi: target, refLetter: LETTERS.indexOf(letters[0]), targetLetter: LETTERS.indexOf(letters[1])
+    }, tonicPc, minor);
+    assert.equal(name(60, 64, 0, false, "CE"), "C-Dur");
+    assert.equal(name(61, 65, 1, false, "DF"), "Des-Dur");
+    assert.equal(name(64, 67, 4, true, "EG"), "e-Moll");
+    assert.equal(name(61, 64, 1, true, "CE"), "cis-Moll");
+    assert.equal(name(61, 64, 1, true, "DF"), "", "„Des – Fes“ neben cis-Moll");
+    assert.equal(name(63, 64, 4, false, "EF"), "", "„Es – Fes“ neben E-Dur");
+    assert.equal(name(66, 73, 6, false, "FC"), "Fis-Dur");
+    assert.equal(name(66, 70, 6, false, "FA"), "Fis-Dur", "Fis – Ais");
+    assert.equal(name(61, 66, 6, false, "DG"), "Ges-Dur");
+    assert.equal(name(65, 66, 6, false, "FG"), "Ges-Dur", "F–Ges");
+    assert.equal(name(65, 66, 6, false, "FF"), "", "F heißt in Fis-Dur Eis");
+    assert.equal(name(60, 66, 7, true, "CF"), "g-Moll", "C–Fis: Der Leitton steht mit Kreuz");
+    assert.equal(name(60, 66, 7, true, "CG"), "", "„Ges“ neben g-Moll");
+    assert.equal(name(68, 71, 8, true, "GH"), "gis-Moll");
   });
 
   t.test("Text nennt die Tonart in jeder Sprache; in Urdu und Arabisch bleibt das Vorzeichen am Notennamen", (ctx) => {
     const state = ctx.resetAppState();
     state.profile.notation = "intl";
-    const caption = (key, root, target) => buildEcho({
-      type: "interval-melodic", effectiveRootMidi: root, targetMidi: target, refPreferFlat: true, targetPreferFlat: true, targetItem: { key, label: "Name" }
+    const caption = (key, root, target, letters) => buildEcho({
+      type: "interval-melodic", effectiveRootMidi: root, targetMidi: target, targetItem: { key, label: "Name" },
+      refLetter: LETTERS.indexOf(letters[0]), targetLetter: LETTERS.indexOf(letters[1])
     }, { pick: fixedPick("roll") }).caption;
     for (const lang of ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
       state.settings.language = lang;
-      const texts = [["Db", caption("M3", 61, 65)], ["Db", caption("TT", 54, 60)], ["Gb", caption("P5", 54, 61)]];
+      const texts = [["Db", caption("M3", 61, 65, "DF")], ["Db", caption("TT", 54, 60, "GC")], ["Gb", caption("P5", 54, 61, "GD")]];
       for (const [key, text] of texts) {
         const keyName = key === "Gb" ? sb.getLocalizedNotationKeySigName("Gb") : sb.getKeyDisplayName(key);
         assert.ok(text.startsWith("Name\u00a0• ") && text.includes(keyName) && !text.includes("{"), `${lang}: ${text}`);

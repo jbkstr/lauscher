@@ -26,14 +26,17 @@ function singVoiceTemplates(level) {
 function buildSingVoice(level, template, span = getSingMatchVoiceSpan(), variation = 0) {
   const score = realizeVoiceListeningScore(template, "C");
   const part = level === 1 ? "upper" : "lower";
-  const line = getVoiceDictationSpans(score, part).map(s => noteToMidi(s.noteName));
+  const names = getVoiceDictationSpans(score, part).map(s => s.noteName);
+  const line = names.map(noteToMidi);
   const lo = span[0] - Math.min(...line);
   const hi = span[1] - Math.max(...line);
   const shift = Math.max(lo, Math.min(hi, Math.round((lo + hi) / 2) + variation));
   const midis = line.map(n => n + shift);
   const tonic = 60 + shift;
   const key = getWarmupKeyNameFromMidi(tonic, template.tonality);
-  const labels = midis.map(n => formatSingMelodyNoteLabel(n, key.preferFlat));
+  // Der Satz steht in C, sein Stammton ist also schon die Stufe in jeder anderen Tonart
+  const labels = midis.map((n, i) =>
+    getKeyNoteName({ keyCode: key.keyCode, tonality: template.tonality }, n, SPELLED_NOTE_LETTERS.indexOf(names[i][0]), true));
   const ex = makeSingPhrase("sing-voice", level, singVoiceLevelLabel(level), tonic, template.tonality, key, midis, labels);
   const events = planVoiceDictationPlayback(score).map(step => ({
     atSec: step.start / score.ticksPerBeat * 0.72,

@@ -514,16 +514,6 @@ registerColocatedPhrases({
     tr: "Genişletilmiş (+ pent./harm.)",
     ar: "موسّع (+ خماسي/هارموني)"
   },
-  "Prime (gleicher Ton)": {
-    fr: "Unisson (même note)",
-    es: "Unísono (misma nota)",
-    it: "Unisono (stessa nota)",
-    pl: "Pryma (ten sam dźwięk)",
-    uk: "Прима (та сама нота)",
-    ur: "یکساں سُر (وہی نوٹ)",
-    tr: "Birli (aynı nota)",
-    ar: "أول (نفس النغمة)"
-  },
   "SAUBER GESPIELT!": {
     fr: "BIEN JOUÉ !",
     es: "¡BIEN TOCADO!",
@@ -1943,5 +1933,15 @@ registerColocatedPhrases({
     ur: "فائرفاکس کے لیے نوٹ: فائرفاکس Web MIDI کو پیچیدہ بنا دیتا ہے (الگ اجازت ایڈ آن درکار، مقامی فائلوں میں بند، اور بعد میں لگائے گئے کی بورڈز اکثر نہیں ملتے)۔ کمپیوٹر پر بغیر رکاوٹ MIDI کے لیے ہم Chrome، Edge یا Brave – یا Lauscher ایپ کی تجویز دیتے ہیں۔",
     tr: "Firefox notu: Firefox’ta Web MIDI zahmetlidir (ayrı izin eklentisi ister, yerel dosyalarda çalışmaz ve tarayıcı açıldıktan sonra takılan klavyeleri sıkça görmez). Bilgisayarda sorunsuz MIDI için Chrome, Edge veya Brave’i – ya da Lauscher uygulamasını öneririz.",
     ar: "ملاحظة لـ Firefox: يجعل Firefox استخدام Web MIDI معقّدًا (يتطلب إضافة إذن خاصة، ويحظر الملفات المحلية، وغالبًا لا يكتشف لوحات المفاتيح الموصولة بعد التشغيل). لتجربة MIDI سلسة على الكمبيوتر ننصح بـ Chrome أو Edge أو Brave، أو تطبيق Lauscher."
+  },
+  "Übermäßig": {
+    fr: "Augmenté",
+    es: "Aumentado",
+    it: "Aumentato",
+    pl: "Zwiększony",
+    uk: "Збільшений",
+    ur: "آگمینٹڈ",
+    tr: "Artık",
+    ar: "زائد"
   }
 });

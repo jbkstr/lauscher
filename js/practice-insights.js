@@ -985,7 +985,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
             const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
             const timeStr = formatPracticeCalendarDate(new Date(Number(entry.completedAt) || Date.now()), { hour: "2-digit", minute: "2-digit" });
             const durStr = typeof formatExamDuration === "function" ? formatExamDuration(entry.durationSec) : "";
-            const pctCls = pctClsOf(Number(entry.percent) || 0);
+            const pctCls = getExamPercentClass(entry.percent);
             return `
               <button type="button" class="practice-day-row" data-day-open-exam="${escapeHtml(entry.id)}">
                 ${tile}

@@ -39,13 +39,13 @@ registerRenderers("modes", {
         Ordnet man die 7 Kirchentonarten nicht nach Stufen (1–7), sondern nach ihrer <strong>Helligkeit</strong>, ändert sich von Modus zu Modus jeweils exakt <strong>ein einziger Ton um einen Halbton nach unten</strong> – genau entlang des Quintenzirkels:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lydisch (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lydisch (♯4)</span>
         <span class="mode-spec-chip">2. Ionisch</span>
-        <span class="mode-spec-chip">3. Mixolydisch (b7)</span>
-        <span class="mode-spec-chip">4. Dorisch (b3, b7)</span>
-        <span class="mode-spec-chip">5. Äolisch (+b6)</span>
-        <span class="mode-spec-chip">6. Phrygisch (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Lokrisch (+b5)</span>
+        <span class="mode-spec-chip">3. Mixolydisch (♭7)</span>
+        <span class="mode-spec-chip">4. Dorisch (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Äolisch (+♭6)</span>
+        <span class="mode-spec-chip">6. Phrygisch (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisch (+♭5)</span>
       </div>
     </article>
 
@@ -128,13 +128,13 @@ registerRenderers("modes", {
         Arrange the 7 church modes from brightest to darkest rather than steps 1–7, and each step swaps literally <strong>one single pitch down a half step</strong> — matching the Circle of Fifths:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lydian (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lydian (♯4)</span>
         <span class="mode-spec-chip">2. Ionian</span>
-        <span class="mode-spec-chip">3. Mixolydian (b7)</span>
-        <span class="mode-spec-chip">4. Dorian (b3, b7)</span>
-        <span class="mode-spec-chip">5. Aeolian (+b6)</span>
-        <span class="mode-spec-chip">6. Phrygian (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Locrian (+b5)</span>
+        <span class="mode-spec-chip">3. Mixolydian (♭7)</span>
+        <span class="mode-spec-chip">4. Dorian (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Aeolian (+♭6)</span>
+        <span class="mode-spec-chip">6. Phrygian (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrian (+♭5)</span>
       </div>
     </article>
 
@@ -215,13 +215,13 @@ registerRenderers("modes", {
         Alignez les 7 modes ecclésiastiques du plus radieux au plus ténébreux plutôt que par degrés 1–7 : à chaque étape, une <strong>seule note descend d’un demi-ton</strong> — exactement dans l’ordre du cycle des quintes :
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lydien (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lydien (♯4)</span>
         <span class="mode-spec-chip">2. Ionien</span>
-        <span class="mode-spec-chip">3. Mixolydien (b7)</span>
-        <span class="mode-spec-chip">4. Dorien (b3, b7)</span>
-        <span class="mode-spec-chip">5. Éolien (+b6)</span>
-        <span class="mode-spec-chip">6. Phrygien (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Locrien (+b5)</span>
+        <span class="mode-spec-chip">3. Mixolydien (♭7)</span>
+        <span class="mode-spec-chip">4. Dorien (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Éolien (+♭6)</span>
+        <span class="mode-spec-chip">6. Phrygien (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrien (+♭5)</span>
       </div>
     </article>
 
@@ -304,13 +304,13 @@ registerRenderers("modes", {
         Ordena los 7 modos eclesiásticos del más radiante al más tenebroso en lugar de por grados 1–7: en cada paso, <strong>una sola nota baja un semitono</strong>, exactamente en el orden del círculo de quintas:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lidio (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lidio (♯4)</span>
         <span class="mode-spec-chip">2. Jónico</span>
-        <span class="mode-spec-chip">3. Mixolidio (b7)</span>
-        <span class="mode-spec-chip">4. Dórico (b3, b7)</span>
-        <span class="mode-spec-chip">5. Eólico (+b6)</span>
-        <span class="mode-spec-chip">6. Frigio (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Locrio (+b5)</span>
+        <span class="mode-spec-chip">3. Mixolidio (♭7)</span>
+        <span class="mode-spec-chip">4. Dórico (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eólico (+♭6)</span>
+        <span class="mode-spec-chip">6. Frigio (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrio (+♭5)</span>
       </div>
     </article>
 
@@ -393,13 +393,13 @@ registerRenderers("modes", {
         Ordina i 7 modi ecclesiastici dal più radioso al più cupo anziché per gradi 1–7: a ogni passo, <strong>una sola nota scende di un semitono</strong>, esattamente nell’ordine del circolo delle quinte:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lidio (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lidio (♯4)</span>
         <span class="mode-spec-chip">2. Ionico</span>
-        <span class="mode-spec-chip">3. Misolidio (b7)</span>
-        <span class="mode-spec-chip">4. Dorico (b3, b7)</span>
-        <span class="mode-spec-chip">5. Eolio (+b6)</span>
-        <span class="mode-spec-chip">6. Frigio (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Locrio (+b5)</span>
+        <span class="mode-spec-chip">3. Misolidio (♭7)</span>
+        <span class="mode-spec-chip">4. Dorico (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolio (+♭6)</span>
+        <span class="mode-spec-chip">6. Frigio (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrio (+♭5)</span>
       </div>
     </article>
 
@@ -484,13 +484,13 @@ registerRenderers("modes", {
         Ułóż 7 trybów od najbardziej świetlistego do najciemniejszego zamiast kolejności stopni 1–7 — każdy kolejny krok obniża dokładnie <strong>jeden dźwięk o półton</strong>, krok po kroku jak koło kwintowe:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lidyjski (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lidyjski (♯4)</span>
         <span class="mode-spec-chip">2. Joński</span>
-        <span class="mode-spec-chip">3. Miksolidyjski (b7)</span>
-        <span class="mode-spec-chip">4. Dorycki (b3, b7)</span>
-        <span class="mode-spec-chip">5. Eolski (+b6)</span>
-        <span class="mode-spec-chip">6. Frygijski (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Lokrycki (+b5)</span>
+        <span class="mode-spec-chip">3. Miksolidyjski (♭7)</span>
+        <span class="mode-spec-chip">4. Dorycki (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolski (+♭6)</span>
+        <span class="mode-spec-chip">6. Frygijski (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrycki (+♭5)</span>
       </div>
     </article>
 
@@ -558,13 +558,13 @@ registerRenderers("modes", {
         7 kilise modunu 1–7 derecelerine göre değil en ışıltılıdan en karanlığa doğru sırala: her adımda <strong>yalnızca tek bir nota bir yarım ton iner</strong>, tam olarak beşliler çemberi sırasıyla:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lidyen (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lidyen (♯4)</span>
         <span class="mode-spec-chip">2. İyonik</span>
-        <span class="mode-spec-chip">3. Miksolidyen (b7)</span>
-        <span class="mode-spec-chip">4. Doryen (b3, b7)</span>
-        <span class="mode-spec-chip">5. Eolyen (+b6)</span>
-        <span class="mode-spec-chip">6. Frigyen (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Lokriyen (+b5)</span>
+        <span class="mode-spec-chip">3. Miksolidyen (♭7)</span>
+        <span class="mode-spec-chip">4. Doryen (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolyen (+♭6)</span>
+        <span class="mode-spec-chip">6. Frigyen (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokriyen (+♭5)</span>
       </div>
     </article>
 
@@ -649,13 +649,13 @@ registerRenderers("modes", {
         Розташуй 7 ладів від найсяйнішого до найтемнішого замість порядку ступенів 1–7 — і кожен крок опускатиме рівно <strong>одну ноту на півтон</strong>, точно повторюючи рух кварто-квінтовим колом:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Лідійський (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Лідійський (♯4)</span>
         <span class="mode-spec-chip">2. Іонійський</span>
-        <span class="mode-spec-chip">3. Міксолідійський (b7)</span>
-        <span class="mode-spec-chip">4. Дорійський (b3, b7)</span>
-        <span class="mode-spec-chip">5. Еолійський (+b6)</span>
-        <span class="mode-spec-chip">6. Фригійський (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Локрійський (+b5)</span>
+        <span class="mode-spec-chip">3. Міксолідійський (♭7)</span>
+        <span class="mode-spec-chip">4. Дорійський (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Еолійський (+♭6)</span>
+        <span class="mode-spec-chip">6. Фригійський (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Локрійський (+♭5)</span>
       </div>
     </article>
 
@@ -725,13 +725,13 @@ registerRenderers("modes", {
         1 سے 7 کے بجائے ساتوں موڈز کو روشن ترین سے گہرے ترین تک ترتیب دیں تو ہر قدم پر عین <strong>ایک سُر آدھا قدم نیچے</strong> اترتا ہے:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. لِڈین (#4)</span>
+        <span class="mode-spec-chip is-bright">1. لِڈین (⁦♯4⁩)</span>
         <span class="mode-spec-chip">2. آئیونین</span>
-        <span class="mode-spec-chip">3. مکسولیڈین (b7)</span>
-        <span class="mode-spec-chip">4. ڈورین (b3, b7)</span>
-        <span class="mode-spec-chip">5. ایولین (+b6)</span>
-        <span class="mode-spec-chip">6. فریجین (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. لوکرین (+b5)</span>
+        <span class="mode-spec-chip">3. مکسولیڈین (⁦♭7⁩)</span>
+        <span class="mode-spec-chip">4. ڈورین (⁦♭3, ♭7⁩)</span>
+        <span class="mode-spec-chip">5. ایولین (+⁦♭6⁩)</span>
+        <span class="mode-spec-chip">6. فریجین (+⁦♭2⁩)</span>
+        <span class="mode-spec-chip is-dark">7. لوکرین (+⁦♭5⁩)</span>
       </div>
     </article>
 
@@ -812,13 +812,13 @@ registerRenderers("modes", {
         رتّب الأنماط السبعة من الأكثر إشراقاً إلى الأكثر قتامة بدلاً من الدرجات 1–7: في كل خطوة <strong>تنخفض نغمة واحدة فقط بمقدار نصف بُعد</strong>، تماماً وفق ترتيب دائرة الخامسات:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. ليدي (#4)</span>
+        <span class="mode-spec-chip is-bright">1. ليدي (⁦♯4⁩)</span>
         <span class="mode-spec-chip">2. أيوني</span>
-        <span class="mode-spec-chip">3. ميكسوليدي (b7)</span>
-        <span class="mode-spec-chip">4. دوري (b3, b7)</span>
-        <span class="mode-spec-chip">5. إيولي (+b6)</span>
-        <span class="mode-spec-chip">6. فريجي (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. لوكري (+b5)</span>
+        <span class="mode-spec-chip">3. ميكسوليدي (⁦♭7⁩)</span>
+        <span class="mode-spec-chip">4. دوري (⁦♭3, ♭7⁩)</span>
+        <span class="mode-spec-chip">5. إيولي (+⁦♭6⁩)</span>
+        <span class="mode-spec-chip">6. فريجي (+⁦♭2⁩)</span>
+        <span class="mode-spec-chip is-dark">7. لوكري (+⁦♭5⁩)</span>
       </div>
     </article>
 

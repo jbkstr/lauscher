@@ -1562,7 +1562,7 @@ async function requestRawTunerMediaStream() {
         const altStream = await acquireRawTunerStreamWithConstraints(
           buildRawTunerConstraintCandidates(builtInId, true)
         );
-        stream.getTracks?.().forEach(t => { try { t.stop(); } catch (_) {} });
+        stream.getTracks?.().forEach(t => { safeStopAudioNode(t); });
         stream = altStream;
         track = stream.getAudioTracks?.()[0];
         isBt = isTunerTrackBluetooth(track);
@@ -1774,14 +1774,14 @@ function releaseTunerMicStream() {
   if (stream) {
     try {
       stream.getTracks?.().forEach(track => {
-        try { track.stop(); } catch (_) {}
+        safeStopAudioNode(track);
       });
     } catch (_) {}
   }
-  try { _tuner.source?.disconnect(); } catch (_) {}
-  (_tuner.filterNodes || []).forEach(node => { try { node?.disconnect(); } catch (_) {} });
-  try { _tuner.analyser?.disconnect(); } catch (_) {}
-  try { _tuner.sink?.disconnect(); } catch (_) {}
+  safeDisconnectAudioNode(_tuner.source);
+  (_tuner.filterNodes || []).forEach(node => { safeDisconnectAudioNode(node); });
+  safeDisconnectAudioNode(_tuner.analyser);
+  safeDisconnectAudioNode(_tuner.sink);
   _tuner.stream = null;
   _tuner.source = null;
   _tuner.filterNodes = [];
@@ -2353,7 +2353,7 @@ function stopTunerReference() {
     if (typeof param.cancelAndHoldAtTime === "function") param.cancelAndHoldAtTime(t);
     else param.cancelScheduledValues(t);
     nodes.gain.gain.setTargetAtTime(0, t, 0.03);
-    nodes.oscs.forEach(o => { try { o.stop(t + 0.2); } catch (_) {} });
+    nodes.oscs.forEach(o => { safeStopAudioNode(o, t + 0.2); });
   } catch (_) {}
 }
 
@@ -2535,17 +2535,27 @@ function bindTunerControls() {
     playTunerReference(getTunerReferenceMidi());
   });
   if (typeof ResizeObserver === "function") {
-    const gauge = document.getElementById("tunerGauge");
-    if (gauge) new ResizeObserver(() => updateTunerGaugeViewBox()).observe(gauge);
-    const strobe = document.getElementById("tunerStrobe");
-    if (strobe) new ResizeObserver(() => drawTunerStrobe(0)).observe(strobe);
-    // Ruhe-Spektrum neu zeichnen, wenn die Canvas ihre Größe ändert – auch beim Wiedereinblenden,
-    // nachdem die Verdichtung im flachen Hoch-/Querformat sie ausgeblendet hatte (läuft der Tuner,
-    // zeichnet die Mess-Schleife ohnehin jedes Bild neu)
-    const spectrum = document.getElementById("tunerSpectrum");
-    if (spectrum) new ResizeObserver(() => {
-      if (!_tuner.running) drawTunerSpectrum(0, null, false);
-    }).observe(spectrum);
+    if (Array.isArray(_tuner.resizeObservers)) {
+      _tuner.resizeObservers.forEach(ro => ro.disconnect());
+    }
+    _tuner.resizeObservers = [];
+    let resizeRafId = 0;
+    const scheduleTunerResizeRedraw = () => {
+      if (resizeRafId) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = 0;
+        updateTunerGaugeViewBox();
+        drawTunerStrobe(0);
+        if (!_tuner.running) drawTunerSpectrum(0, null, false);
+      });
+    };
+    // Ruhe-Spektrum, Skala & Strobe gebündelt per rAF neu zeichnen (verhindert ResizeObserver-Schleifenwarnungen)
+    const ro = new ResizeObserver(scheduleTunerResizeRedraw);
+    ["tunerGauge", "tunerStrobe", "tunerSpectrum"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) ro.observe(el);
+    });
+    _tuner.resizeObservers.push(ro);
   } else {
     window.addEventListener("resize", () => {
       updateTunerGaugeViewBox();

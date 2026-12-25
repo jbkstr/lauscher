@@ -150,6 +150,14 @@ module.exports = (t) => {
     assert.equal(m3.playedSemis, 3);
   });
 
+  runTest("MIDI: Nach einem falschen Ton nennt „Intervalle spielen“ das gespielte Intervall mit Richtung", () => {
+    const played = { 1: "Kleine Sekunde ↗", 3: "Kleine Terz ↗", [-3]: "Kleine Terz ↘", 6: "Tritonus ↗", [-10]: "Kleine Septime ↘", 12: "Reine Oktave ↗",
+      14: "Große None ↗", 16: "Große Dezime ↗", 20: "20 Halbtöne ↗", 0: "Gleicher Ton" };
+    for (const [semis, text] of Object.entries(played)) {
+      assert.equal(sb.describePlayedIntervalFromSemis(Number(semis)).replace(/\u00a0/g, " "), text);
+    }
+  });
+
   runTest("MIDI: Phase-2 Generatoren erzeugen gültige Aufgaben (Intervalle, Akkorde, Tonleitern)", () => {
     sb.renderUI = () => {};
     appState.settings.mode = "midi-interval";

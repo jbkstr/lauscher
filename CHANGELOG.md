@@ -6,6 +6,45 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Native CoreMIDI support for iOS, iPadOS and Apple Silicon Macs ("Designed for iPad"): connect USB MIDI, Bluetooth LE MIDI and virtual MIDI keyboards directly inside the Apple app, including Local Control Off/On (`CC 122`) and Apple's native Bluetooth MIDI pairing sheet (`CoreAudioKit`).
+- Free dictations ("Rhythm dictation", "Melody dictation" and "Two-voice dictation") now support cross-bar ties across barlines — including standard accidental carry-over across tied notes, continuous cross-bar playback, clean SVG tie curves on both sides of the barline, and per-bar error attribution. Level 5 of "Rhythm dictation" and "Two-voice dictation" has tasks with such ties, "Melody dictation" has none yet.
+
+**Improved**
+- Faster startup on mobile connections and smaller PWA updates: audio sample packs now load on demand after the app opens instead of competing with startup scripts, inactive instrument samples stay unloaded on iOS and low-memory devices until needed, and failed sample downloads retry automatically once back online.
+- Knowledge bundles (including German and English), legal notices, and the Metal theme's HD mascot poses now load lazily in the background or when opened, reducing initial download size and keeping non-Metal users from downloading Metal HD graphics.
+- Web app updates now reuse unchanged files from the cache instead of re-downloading the entire app shell on every patch, and wait when closing music, tutorials, popovers, Listen-Only mode, or an Undo toast are active.
+- Exercise layout fitting and tuner resize handling avoid redundant style recalculations during compact landscape fits.
+- Until your first exercise, the main button on the home page now shows and starts the first step of the learning path you chose. Without a path, it follows the focus areas from the welcome assistant, such as chords for "Chords & Harmony". It used to offer intervals to everyone. "Music college ear training" uses your focus areas for now, because it begins with clefs rather than listening.
+- The exam result now says whether you passed: "Passed" from 80 %, otherwise "Not passed yet" with the goal, the same limit your learning path uses. The title "Sharp Listener" starts there too, "New Best!" appears from your second attempt on, and the result counts "Solved" instead of "Points".
+- "Chord Progression Dictation" (all levels) and "Free melody dictation" (levels 1 to 5) now play the tonic before the first run, so you know the key before you start writing. Repeats play only the task. The stage names the key while the tonic sounds, and the tonic button plays the same chord whenever you need it again.
+- In the cadence exercises, the second line of every tile now explains the symbol above it instead of repeating it: V/V says "Secondary dominant", ♭II7 "Tritone substitution", and inversions name the note in the bass. Longer names wrap onto two lines instead of ending in "…".
+- In the iOS app, "Back Up Profile" (and saving a damaged profile copy) now opens the device's Share menu directly (including "Save to Files") instead of offering to write into the app's private storage area, which would be deleted on uninstall. The privacy policy (DE/EN) was updated accordingly; Android and browsers remain unchanged.
+- Opening Lauscher in multiple browser tabs now syncs profile changes across tabs and merges progress non-destructively instead of overwriting another tab's progress.
+- Raised internal history and review-weight limits so progress and weak-spot tracking no longer drop entries prematurely as the exercise catalog grows, preserving mastered levels before evicting older unmastered entries.
+- Migrated all remaining legacy exercise modes into the central mode registry with full registry guard tests and broke down the largest UI, knowledge and category monolith functions into smaller helpers.
+
+**Fixed**
+- The stage in "Two-voice dictation", "Chord Progression Dictation" and "Hear voices" now keeps its own text after the introduction and after you press Stop. It used to show the instructions for sight-reading, or only "Ready". "Jazz voicings" keeps its listening tip as well.
+- In the introductions to "Two-voice dictation", "Tab by ear", "Chords in tabs", "Tab dictation" and "Playing Signs", "Next" now becomes the main button once you have heard the example.
+- Introductions now work with the keyboard from start to finish: they receive the focus when they open, and it no longer gets lost between steps or after the example. Each new step starts at the top of its card, and after the last one the focus moves on to the exercise.
+- In high contrast mode, the small keyboard that "Help" shows now fills only the notes it is about. Before, all other white keys were filled as well.
+- Voice control now finds the bar buttons in "Two-voice dictation" by the text they show, such as "B.1".
+- In the dictations you write down (melody, rhythm, two voices and chord progressions), the marker that follows the music now disappears when you press Stop. The main button in "Free melody dictation" says "Play" instead of "Hear Note".
+- The German cadence names now match the function symbols, separately for major and minor. ii, iii and vi are the "Parallelen" of subdominant, dominant and tonic, so ii and iv no longer share a name, and in minor III, VI and VII get their function names too. Saved progress is not affected.
+- Scale degrees and chord symbols now have real ♭ and ♯ signs everywhere, in the exercises as well as in the guides and Knowledge articles: ♭VII and ♯4 instead of bVII and #4. In Urdu and Arabic the sign no longer slips behind the number, and scale formulas run from left to right.
+- After a wrong key, "Play Intervals" now names the interval you played and its direction, such as "Minor 3rd ↘". It used to count semitones. The "Why?" card for inversions names the bass note only once.
+- After a wrong answer, three listening exercises started their prompt with "Correct …", which sounded like praise. They now say "Try again – …" and "Check chord 1".
+- Several exam titles and descriptions (cadence types, inversions, stereo image) and a few names, such as "Augmented", appeared in English in the eight other languages. They are now translated.
+- The introduction to tapping rhythms now says in German that the practice pad is not scored ("ohne Wertung"). It used to say "fehlerfrei", which means the opposite: without mistakes.
+- Note names now follow the rules of music theory: every note of an interval, chord or scale sits on its own letter. "Play Scales & Modes" spells E Aeolian as E–F♯–G instead of E–G♭–G, "Play Chords" shows B minor as B–D–F♯, and a minor third is never written as a second. The same goes for the interval exercises and their distance help, the small keyboard that "Help" shows in the chord exercises, the target notes in the drone tool, the singing exercises (F♯–A♯, not F♯–B♭), melodies in harmonic minor and the review of the solfège exam. When Lauscher picks the key, it takes the simpler one, such as C♯ minor instead of D♭ minor.
+- Fretboard, piano keyboard and Sound Lab now spell chords and scales correctly in the text, on the dots and keys, and in the small staff: C7 has a B♭ and G harmonic minor ends on F♯. A root you choose yourself keeps its name, with double sharps or flats where needed, so C♯ no longer turns into D♭. The staff now shows accidentals for scales too, including the natural sign in blues scales.
+- If you skip a question in the solfège exam, the review now names the note instead of showing empty brackets.
+- In "Play Chords" and "Play Scales & Modes", the raccoon now stays inside its card on small phones, even while changing its pose.
+- Prevented delayed audio starts and rapid double-taps from playing stale cues, deducting exam replays before audio is ready, or leaving dangling MIDI solution timers.
+- Fixed immediate microphone restart right after stopping in singing exercises so cancellation no longer shows a spurious error.
+- Fixed weak-spot tracking keys in "Soundstage" and progress tracking for "MIDI Intervals", as well as homework link persistence for the guided rhythm-dictation option.
+- Knowledge search now highlights all matching terms cleanly without corrupting HTML entities or breaking nested highlight tags.
+- Fixed an orphaned checkmark (`✓`) line break on narrow screens in the Arabic version of the "Your Mistakes Are Your Plan" knowledge article.
+- Going back from "Combined Exams" (via the Back button or the back gesture/key) now returns to the previous exam overview instead of jumping straight back to the exercise overview.
 
 ## 0.62.0-beta (Build 81) – 2026-12-24
 

@@ -578,6 +578,10 @@ async function startSingMatchRound(options = {}) {
     }
     if (!res.ok) {
       _singMatch.phase = "idle";
+      if (res.reason === "cancelled") {
+        renderSingMatchPad();
+        return;
+      }
       _singMatch.micError = getSingMatchMicErrorText(res.reason);
       renderSingMatchPad();
       setSingMatchStageText(tr("MIKROFON", "MICROPHONE"), tr("Kein Zugriff", "No access"), _singMatch.micError);
@@ -657,14 +661,14 @@ function resetSingSequenceCards(ex = _singMatch.ex || state?.currentExercise) {
 function updateSingSequenceCards(ex, res) {
   const task = ex?.singTask;
   if (!isSingSequenceTask(task) || !res || res.status === "none") return;
-  const labels = task.targetLabels || [];
+  const labels = task.targetLabels;
   (res.notes || []).forEach(note => {
     const card = document.getElementById(`barCard_${note.index}`);
     if (!card) return;
     card.classList.remove("bar-active", "bar-target", "is-sing-note-hit", "is-sing-note-miss", "is-sing-note-missing");
     const main = card.querySelector(".bar-roman");
     const lbl = card.querySelector(".bar-label");
-    const noteName = labels[note.index] || midiToGermanNote(note.targetMidi, task.targetPreferFlat);
+    const noteName = labels[note.index];
     if (main) main.textContent = noteName;
     let statusText = "";
     let ariaStatus = "";
@@ -878,7 +882,7 @@ function getSingMatchSungLabel(ex, res) {
   if (task.kind === "degree") {
     const step = (task.scaleSteps || []).find(st => (st.semitones % 12) === relPos);
     if (step) return getSolfegeDisplayLabel(step.syllable);
-    return midiToGermanNote(Math.round(res.sungMidi), task.refPreferFlat).replace(/-?\d+$/, "");
+    return midiToGermanNote(Math.round(res.sungMidi), task.preferFlat).replace(/-?\d+$/, "");
   }
   // Intervall: Abstand in Singrichtung (oktavgefaltet)
   const dirRel = ex.directionSign < 0 ? ((12 - relPos) % 12) : relPos;
@@ -889,12 +893,11 @@ function getSingMatchSungLabel(ex, res) {
 
 function revealSingMatchTargetCard(ex) {
   if (isSingSequenceTask(ex?.singTask)) {
-    const labels = ex.singTask.targetLabels || [];
-    ex.singTask.targetMidis.forEach((midi, idx) => {
+    ex.singTask.targetLabels.forEach((label, idx) => {
       const card = document.getElementById(`barCard_${idx}`);
       if (!card) return;
       const main = card.querySelector(".bar-roman");
-      if (main) main.textContent = labels[idx] || midiToGermanNote(midi, ex.singTask.targetPreferFlat);
+      if (main) main.textContent = label;
       card.classList.remove("bar-target");
     });
     return;
@@ -905,7 +908,7 @@ function revealSingMatchTargetCard(ex) {
   const lbl = card.querySelector(".bar-label");
   if (main) main.textContent = ex.singTask.kind === "degree"
     ? ex.singTask.taskMain
-    : midiToGermanNote(ex.singTask.targetMidi, ex.singTask.targetPreferFlat);
+    : spellMidiOnLetter(ex.singTask.targetMidi, ex.singTask.targetLetter, true);
   if (lbl) lbl.textContent = ex.singTask.taskLabel;
   card.classList.remove("bar-target");
   card.classList.add("bar-active");
@@ -1221,7 +1224,7 @@ function updateSingMatchLevelMeter() {
 function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
   const task = ex.singTask;
   const targets = task.targetMidis;
-  const labels = task.targetLabels || [];
+  const labels = task.targetLabels;
   const n = targets.length;
   const minT = Math.min(...targets);
   const maxT = Math.max(...targets);
@@ -1263,7 +1266,7 @@ function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
   g.stroke();
   if (typeof g.setLineDash === "function") g.setLineDash([]);
   g.fillStyle = colors.ref;
-  const refLbl = (labels[0] || midiToGermanNote(ref, task.refPreferFlat)).replace(/-?\d+$/, "");
+  const refLbl = labels[0].replace(/-?\d+$/, "");
   g.fillText(refLbl, 2, yOf(ref));
 
   // Zielbänder je Ton (erst nach dem Versuch bzw. nach „Ziel anhören“ / Fehlversuch)
@@ -1444,7 +1447,7 @@ function drawSingMatchTrace() {
     g.lineTo(cssW - padR, yOf(target));
     g.stroke();
     g.fillStyle = colors.bandEdge;
-    g.fillText(task.kind === "degree" ? task.taskMain : midiToGermanNote(target, task.targetPreferFlat).replace(/-?\d+$/, ""), 2, yOf(target));
+    g.fillText(task.kind === "degree" ? task.taskMain : spellMidiOnLetter(target, task.targetLetter), 2, yOf(target));
   }
 
   // Ausgangston / Tonika als gestrichelte Linie
@@ -1457,7 +1460,7 @@ function drawSingMatchTrace() {
   g.stroke();
   if (typeof g.setLineDash === "function") g.setLineDash([]);
   g.fillStyle = colors.ref;
-  g.fillText(task.kind === "degree" ? getSolfegeDisplayLabel("Do") : midiToGermanNote(ref, task.refPreferFlat).replace(/-?\d+$/, ""), 2, yOf(ref));
+  g.fillText(task.kind === "degree" ? getSolfegeDisplayLabel("Do") : spellMidiOnLetter(ref, task.refLetter), 2, yOf(ref));
 
   // Eigene Stimme (oktavgefaltet zum Ziel, damit tiefe/hohe Stimmen am selben Ort erscheinen)
   const frames = _singMatch.frames;
@@ -2007,7 +2010,16 @@ const SING_MATCH_TUTORIAL_RECIPE = {
     }
   };
 
-registerExerciseMode(["sing-interval", "sing-degree"], {
+registerExerciseMode("sing-interval", {
+  generate: () => generateSingIntervalExercise(),
+  play: () => startSingMatchRound({ withPrompt: true }),
+  tutorialGroup: "sing-match",
+  tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
+});
+
+registerExerciseMode("sing-degree", {
+  generate: () => generateSingDegreeExercise(),
+  play: () => startSingMatchRound({ withPrompt: true }),
   tutorialGroup: "sing-match",
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });

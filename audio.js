@@ -20,6 +20,28 @@ function triRand01() {
   return (Math.random() + Math.random()) * 0.5;
 }
 
+/**
+ * Sichere Aufräum-Helfer für WebAudio-Knoten (beim Stoppen oder Trennen bereits
+ * beendeter Knoten wirft WebAudio erwartbar eine InvalidStateError-Ausnahme).
+ */
+function safeStopAudioNode(node, when) {
+  if (!node || typeof node.stop !== "function") return;
+  try {
+    if (when !== undefined) node.stop(when);
+    else node.stop();
+  } catch (_) {}
+}
+
+function safeDisconnectAudioNode(node) {
+  if (!node || typeof node.disconnect !== "function") return;
+  try { node.disconnect(); } catch (_) {}
+}
+
+function safeDisposeAudioNode(node, when) {
+  safeStopAudioNode(node, when);
+  safeDisconnectAudioNode(node);
+}
+
 const SAMPLED_STEM_CONFIG = {
   piano:   { demoStyle: "piano",   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.62, legatoOverlapSec: 0.025, chordCrossfadeSec: 0.16, melodyCrossfadeSec: 0.15, chordSpreadMs: 9,  noteJitterMs: 3.5, chordRollMode: "roll",     ensembleRangeMs: [0, 4],  fallbackMult: 0.72, sampledMult: 0.92, demoGain: 0.84, useReverb: true,  maxPolyphony: 16 },
   guitar:  { demoStyle: "guitar",  attackSec: 0.004, legatoAttackSec: 0.008, legatoStartSkipSec: 0.000, releaseSec: 0.58, legatoOverlapSec: 0.022, chordCrossfadeSec: 0.15, melodyCrossfadeSec: 0.14, chordSpreadMs: 14, noteJitterMs: 3.0, chordRollMode: "roll",     ensembleRangeMs: [2, 8],  fallbackMult: 0.65, sampledMult: 0.78, demoGain: 0.82, useReverb: true,  maxPolyphony: 12 },
@@ -83,8 +105,12 @@ function setWebAudioSessionType(type = "playback") {
  */
 function shouldDeferInactiveStemDecode() {
   if (isIOSLikeDevice()) return true;
-  const mem = typeof navigator !== "undefined" ? Number(navigator.deviceMemory) : NaN;
-  return Number.isFinite(mem) && mem > 0 && mem <= 3;
+  if (typeof navigator !== "undefined") {
+    const mem = Number(navigator.deviceMemory);
+    if (Number.isFinite(mem) && mem > 0 && mem <= 3) return true;
+    if (navigator.connection?.saveData === true) return true;
+  }
+  return false;
 }
 
 /**
@@ -588,7 +614,7 @@ class EarLabSampledInstrument {
         p.cancelScheduledValues(0);
         p.setValueAtTime(0, t);
         voice.released = true;
-        try { voice.src.stop(t); } catch (_) {}
+        safeStopAudioNode(voice.src, t);
         return;
       }
       const safeFade = Math.max(0.02, fadeSec);
@@ -599,7 +625,7 @@ class EarLabSampledInstrument {
         p.cancelScheduledValues(t);
       }
       p.setTargetAtTime(0, t, tau);
-      try { voice.src.stop(t + safeFade + 0.055); } catch (_) {}
+      safeStopAudioNode(voice.src, t + safeFade + 0.055);
     } catch (_) {}
   }
 
@@ -814,8 +840,8 @@ class EarLabSampledInstrument {
         const idx = this.activeVoices.indexOf(voice);
         if (idx !== -1) this.activeVoices.splice(idx, 1);
         this.onVoiceEnd?.(voice);
-        try { src.disconnect(); } catch (_) {}
-        try { envGain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(src);
+        safeDisconnectAudioNode(envGain);
       };
 
       src.start(voiceStartAt, trimOff);
@@ -872,7 +898,7 @@ class EarLabNativeSynth {
         p.cancelScheduledValues(0);
         p.setValueAtTime(0, t);
         voice.released = true;
-        voice.oscs.forEach(o => { try { o.stop(t); } catch (_) {} });
+        voice.oscs.forEach(o => { safeStopAudioNode(o, t); });
         return;
       }
       const safeFade = Math.max(0.02, fadeSec);
@@ -884,7 +910,7 @@ class EarLabNativeSynth {
       }
       p.setTargetAtTime(0, t, tau);
       const stopAt = t + safeFade + 0.055;
-      voice.oscs.forEach(o => { try { o.stop(stopAt); } catch (_) {} });
+      voice.oscs.forEach(o => { safeStopAudioNode(o, stopAt); });
     } catch (_) {}
   }
 
@@ -1035,9 +1061,9 @@ class EarLabNativeSynth {
         const idx = this.activeVoices.indexOf(voice);
         if (idx !== -1) this.activeVoices.splice(idx, 1);
         this.onVoiceEnd?.(voice);
-        oscs.forEach(o => { try { o.disconnect(); } catch (_) {} });
-        try { filter?.disconnect(); } catch (_) {}
-        try { envGain.disconnect(); } catch (_) {}
+        oscs.forEach(o => { safeDisconnectAudioNode(o); });
+        safeDisconnectAudioNode(filter);
+        safeDisconnectAudioNode(envGain);
       };
 
       const stopAt = fadeEnd + 0.03;
@@ -2042,8 +2068,8 @@ class AudioEngine {
     const cfg = SAMPLED_STEM_CONFIG[stemKey];
     if (!cfg) return;
     if (!packs?.[stemKey]) {
-      // Bundle noch unterwegs: nach dem Eintreffen einmal erneut versuchen
-      if (isSamplePackBundlePending(stemKey)) {
+      // Bundle erst bei Bedarf nachladen und nach dem Eintreffen einmal erneut versuchen
+      if (isSamplePackBundlePending(stemKey) || hasSamplePackBundlePlaceholder(stemKey)) {
         waitForSamplePackBundle(stemKey).then(ok => { if (ok) this.prioritizeStemDecode(stemKey); });
       }
       return;
@@ -2092,9 +2118,15 @@ class AudioEngine {
       const priorityEntries = allEntries.filter(([stemKey]) => prioritySet.has(stemKey));
       const wave2Entries = allEntries.filter(([stemKey]) => !prioritySet.has(stemKey));
 
-      // Welle 1 (Klavier, Perkussion & aktuell aktive Mixer-Stems) seriell pro Pack laden,
-      // damit Android- & iOS-Hardware-Decoder nie überlastet werden.
+      // Welle 1 (Klavier, Perkussion & aktuell aktive Mixer-Stems): Netz-Abrufe für diese Packs jetzt
+      // starten, aber seriell pro Pack decodieren, damit Android- & iOS-Hardware-Decoder stabil bleiben.
       const runWave1 = async () => {
+        const wave1Keys = ["piano", "percussion"];
+        for (const [stemKey] of priorityEntries) {
+          if (!wave1Keys.includes(stemKey)) wave1Keys.push(stemKey);
+        }
+        startSamplePackBundleLoading(wave1Keys);
+
         const pianoEntry = priorityEntries.find(([k]) => k === "piano");
         if (pianoEntry) {
           await waitForSamplePackBundle("piano");
@@ -2114,9 +2146,13 @@ class AudioEngine {
       });
       await this.wave1SamplesPromise;
 
-      // Welle 2 (inaktive Orchester-/Band-Stems) extrem schonend im Hintergrund (pausiert während Wiedergabe).
-      // Auf iOS & Geräten mit wenig RAM entfällt sie: Stems werden dort nur bei Bedarf geladen.
+      // Welle 2 (inaktive Orchester-/Band-Stems) erst nach dem vollständigen Seitenstart extrem schonend
+      // nacheinander laden & decodieren (pausiert während Wiedergabe). Auf iOS, Geräten mit wenig RAM
+      // oder aktivem Datensparmodus entfällt sie komplett: dort laden Stems nur noch on-demand.
       if (shouldDeferInactiveStemDecode()) return;
+      if (wave2Entries.length > 0) {
+        await waitForSampleWave2Idle();
+      }
       for (const [stemKey, cfg] of wave2Entries) {
         if (this.sampledStems[stemKey]) continue;
         await waitForSamplePackBundle(stemKey);
@@ -2261,8 +2297,8 @@ class AudioEngine {
     try {
       smoothSetAudioParam(v.envGain?.gain, 0, v.rawCtx, 0.035);
       setTimeout(() => {
-        v.stopNodes.forEach(osc => { try { osc.stop(); } catch (_) {} });
-        v.cleanupNodes.forEach(node => { try { node.disconnect(); } catch (_) {} });
+        v.stopNodes.forEach(osc => { safeStopAudioNode(osc); });
+        v.cleanupNodes.forEach(node => { safeDisconnectAudioNode(node); });
       }, 95);
     } catch (_) {}
   }
@@ -2407,7 +2443,7 @@ class AudioEngine {
     tempSynth.triggerAttackRelease([Number(freqHz) || 1000], dur, this.getAudioTime() + this.getScheduleLookaheadSec(), 1.0);
 
     setTimeout(() => {
-      try { tempGain.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(tempGain);
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (dur + 0.65) * 1000);
   }
@@ -2691,7 +2727,7 @@ class AudioEngine {
     tempSynth.triggerAttackRelease(freqs, dur, this.getAudioTime() + this.getScheduleLookaheadSec(), 1.0);
 
     setTimeout(() => {
-      try { tempGain.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(tempGain);
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (dur + 0.65) * 1000);
   }
@@ -2883,7 +2919,7 @@ class AudioEngine {
         outGain.gain.setTargetAtTime(0, now, 0.015);
       } catch (_) {}
       setTimeout(() => {
-        nodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+        nodes.forEach(n => { safeDisconnectAudioNode(n); });
       }, 95);
     };
 
@@ -3360,8 +3396,8 @@ class AudioEngine {
         busGain.gain.setTargetAtTime(0, now, 0.014);
       } catch (_) {}
       setTimeout(() => {
-        allOscs.forEach(o => { try { o.stop(); } catch (_) {} try { o.disconnect(); } catch (_) {} });
-        allNodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+        allOscs.forEach(o => { safeStopAudioNode(o); safeDisconnectAudioNode(o); });
+        allNodes.forEach(n => { safeDisconnectAudioNode(n); });
       }, 90);
     };
 
@@ -3371,8 +3407,8 @@ class AudioEngine {
     setTimeout(() => {
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
       if (!stopped) {
-        allOscs.forEach(o => { try { o.disconnect(); } catch (_) {} });
-        allNodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+        allOscs.forEach(o => { safeDisconnectAudioNode(o); });
+        allNodes.forEach(n => { safeDisconnectAudioNode(n); });
       }
     }, cleanupMs);
 
@@ -3673,7 +3709,7 @@ class AudioEngine {
     }
 
     setTimeout(() => {
-      try { tempGain.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(tempGain);
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (totalWindowSec + 0.95) * 1000);
   }
@@ -3871,7 +3907,7 @@ class AudioEngine {
     voice.cleanupTimer = setTimeout(() => {
       if (voice.stopped) return;
       voice.stopped = true;
-      voice.cleanupNodes.forEach(node => { try { node.disconnect(); } catch (_) {} });
+      voice.cleanupNodes.forEach(node => { safeDisconnectAudioNode(node); });
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (totalSec + 0.5) * 1000);
   }
@@ -4175,7 +4211,7 @@ class AudioEngine {
     breathVoice.cleanupTimer = setTimeout(() => {
       if (breathVoice.stopped) return;
       breathVoice.stopped = true;
-      cleanupNodes.forEach(node => { try { node.disconnect(); } catch (_) {} });
+      cleanupNodes.forEach(node => { safeDisconnectAudioNode(node); });
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (Math.max(0, endAt - (rawCtx.currentTime || 0)) + 0.35) * 1000);
   }
@@ -4245,7 +4281,7 @@ class AudioEngine {
       synth.triggerAttackRelease(freqs, durSec, when, 1.0);
       const cleanupMs = Math.round((when - this.getAudioTime() + durSec + (synthOpts.release || 0.5) + 0.5) * 1000);
       setTimeout(() => {
-        try { outGain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(outGain);
         this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
       }, Math.max(400, cleanupMs));
     };
@@ -4457,8 +4493,8 @@ class AudioEngine {
     const tracked = tag ? this.registerScheduledPercNode(src, gainNode, startAt, tag) : null;
     src.onended = () => {
       this.unregisterScheduledPercNode(tracked);
-      try { src.disconnect(); } catch (_) {}
-      try { gainNode.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(src);
+      safeDisconnectAudioNode(gainNode);
     };
 
     const availDur = Math.max(0.05, ((buffer.duration || 1.2) - trimOff) / Math.max(0.25, rate));
@@ -4499,8 +4535,8 @@ class AudioEngine {
       const tracked = tag ? this.registerScheduledPercNode(osc, gain, startAt, tag) : null;
       osc.onended = () => {
         this.unregisterScheduledPercNode(tracked);
-        try { osc.disconnect(); } catch (_) {}
-        try { gain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(osc);
+        safeDisconnectAudioNode(gain);
       };
       osc.start(startAt);
       osc.stop(startAt + dur + 0.025);
@@ -4526,9 +4562,9 @@ class AudioEngine {
       const tracked = tag ? this.registerScheduledPercNode(src, gain, startAt, tag, [filter]) : null;
       src.onended = () => {
         this.unregisterScheduledPercNode(tracked);
-        try { src.disconnect(); } catch (_) {}
-        try { filter.disconnect(); } catch (_) {}
-        try { gain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(src);
+        safeDisconnectAudioNode(filter);
+        safeDisconnectAudioNode(gain);
       };
       src.start(startAt);
       src.stop(startAt + decaySec + 0.025);
@@ -4549,8 +4585,8 @@ class AudioEngine {
       const tracked = tag ? this.registerScheduledPercNode(osc, gain, startAt, tag) : null;
       osc.onended = () => {
         this.unregisterScheduledPercNode(tracked);
-        try { osc.disconnect(); } catch (_) {}
-        try { gain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(osc);
+        safeDisconnectAudioNode(gain);
       };
       osc.start(startAt);
       osc.stop(startAt + dur + 0.02);
@@ -4685,10 +4721,10 @@ class AudioEngine {
       }
     } catch (_) {}
     setTimeout(() => {
-      try { entry.monoInput?.disconnect(); } catch (_) {}
-      try { entry.panner?.disconnect(); } catch (_) {}
-      try { entry.outGain?.disconnect(); } catch (_) {}
-      try { entry.revSend?.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(entry.monoInput);
+      safeDisconnectAudioNode(entry.panner);
+      safeDisconnectAudioNode(entry.outGain);
+      safeDisconnectAudioNode(entry.revSend);
     }, 80);
     this.syncReverbReturnState();
   }
@@ -5210,11 +5246,11 @@ class AudioEngine {
     } catch (_) {}
     setTimeout(() => {
       session.oscs.forEach(o => {
-        try { o.stop(); } catch (_) {}
-        try { o.disconnect(); } catch (_) {}
+        safeStopAudioNode(o);
+        safeDisconnectAudioNode(o);
       });
       session.nodes.forEach(n => {
-        try { n.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(n);
       });
       this.syncReverbReturnState();
     }, Math.round((dur + 0.06) * 1000));
@@ -5230,34 +5266,77 @@ class AudioEngine {
 const audioEngine = new AudioEngine();
 
 // ---------------------------------------------------------------------------
-// Sample-Bundles nicht-blockierend laden
+// Sample-Bundles bedarfsorientiert & nicht-blockierend laden
 // index.html führt die Instrument-Bundles als Platzhalter mit data-lazy-sample und data-lazy-src
-// auf (Platzhalter vom Typ text/plain). Sie werden hier sofort im Hintergrund geladen (Reihenfolge wie in index.html, Klavier zuerst), ohne
-// den ersten Bildaufbau zu blockieren. Die Engine wartet per waitForSamplePackBundle() auf das jeweilige Pack.
-// Im Mobile-Bundle sind die Samples eingebettet, dann gibt es keine Platzhalter.
+// auf (Typ text/plain). Sie werden NICHT mehr beim Parsen von audio.js vor den übrigen Skripten
+// geladen, sondern gezielt je Bedarf: Welle 1 (Klavier, Perkussion & aktive Mixer-Stems) startet
+// erst nach dem App-Start, inaktive Stems auf iOS/Low-RAM/Save-Data gar nicht im Hintergrund und
+// sonst erst nach window.load im Leerlauf. Bei Netzwerkfehler (z. B. offline) wird der Eintrag
+// freigegeben, damit ein späterer Versuch wieder online sauber nachlädt.
+// Im Mobile-Bundle sind alle Samples eingebettet, dann gibt es keine Platzhalter.
 // ---------------------------------------------------------------------------
 const _samplePackBundleLoads = {};
-
-function startSamplePackBundleLoading() {
-  if (typeof window === "undefined" || typeof document === "undefined" || !document.querySelectorAll) return;
+if (typeof window !== "undefined") {
   window.EARLAB_SAMPLE_PACKS = window.EARLAB_SAMPLE_PACKS || {};
+}
+
+function getSamplePackPlaceholder(key) {
+  if (!key || typeof document === "undefined" || typeof document.querySelector !== "function") return null;
+  return document.querySelector(`script[data-lazy-sample="${key}"][data-lazy-src]`);
+}
+
+function hasSamplePackBundlePlaceholder(key) {
+  return Boolean(getSamplePackPlaceholder(key));
+}
+
+function ensureSamplePackBundleLoaded(key) {
+  if (!key || typeof window === "undefined") return Promise.resolve(false);
+  window.EARLAB_SAMPLE_PACKS = window.EARLAB_SAMPLE_PACKS || {};
+  if (window.EARLAB_SAMPLE_PACKS[key]) return Promise.resolve(true);
+  if (_samplePackBundleLoads[key]) return _samplePackBundleLoads[key].promise;
+  const placeholder = getSamplePackPlaceholder(key);
+  if (!placeholder) return Promise.resolve(false);
+  const src = placeholder.getAttribute("data-lazy-src");
+  if (!src) return Promise.resolve(false);
+
+  const entry = { pending: true, promise: null };
+  entry.promise = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = () => {
+      entry.pending = false;
+      const ok = Boolean(window.EARLAB_SAMPLE_PACKS[key]);
+      if (!ok) {
+        delete _samplePackBundleLoads[key];
+        script.remove?.();
+      }
+      resolve(ok);
+    };
+    script.onerror = () => {
+      entry.pending = false;
+      delete _samplePackBundleLoads[key];
+      script.remove?.();
+      console.warn(`Sample-Bundle "${key}" konnte nicht geladen werden, nutze Synth-Fallback.`);
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  _samplePackBundleLoads[key] = entry;
+  return entry.promise;
+}
+
+function startSamplePackBundleLoading(keys = null) {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  window.EARLAB_SAMPLE_PACKS = window.EARLAB_SAMPLE_PACKS || {};
+  if (Array.isArray(keys)) {
+    keys.forEach(key => { ensureSamplePackBundleLoaded(key); });
+    return;
+  }
+  if (!document.querySelectorAll) return;
   document.querySelectorAll("script[data-lazy-sample][data-lazy-src]").forEach(placeholder => {
     const key = placeholder.getAttribute("data-lazy-sample");
-    if (!key || _samplePackBundleLoads[key] || window.EARLAB_SAMPLE_PACKS[key]) return;
-    const entry = { pending: true, promise: null };
-    entry.promise = new Promise(resolve => {
-      const script = document.createElement("script");
-      script.src = placeholder.getAttribute("data-lazy-src");
-      script.async = false; // parallel laden, aber in fester Reihenfolge ausführen
-      script.onload = () => { entry.pending = false; resolve(Boolean(window.EARLAB_SAMPLE_PACKS[key])); };
-      script.onerror = () => {
-        entry.pending = false;
-        console.warn(`Sample-Bundle "${key}" konnte nicht geladen werden, nutze Synth-Fallback.`);
-        resolve(false);
-      };
-      document.head.appendChild(script);
-    });
-    _samplePackBundleLoads[key] = entry;
+    if (key) ensureSamplePackBundleLoaded(key);
   });
 }
 
@@ -5267,7 +5346,31 @@ function isSamplePackBundlePending(key) {
 
 function waitForSamplePackBundle(key) {
   if (typeof window !== "undefined" && window.EARLAB_SAMPLE_PACKS?.[key]) return Promise.resolve(true);
-  return _samplePackBundleLoads[key]?.promise || Promise.resolve(false);
+  if (_samplePackBundleLoads[key]) return _samplePackBundleLoads[key].promise;
+  return ensureSamplePackBundleLoaded(key);
 }
 
-startSamplePackBundleLoading();
+function waitForSampleWave2Idle(delayMs = 800) {
+  if (typeof window === "undefined" || typeof document === "undefined") return Promise.resolve();
+  const waitAfterLoad = () => new Promise(resolve => {
+    const finish = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(() => resolve(), { timeout: 2500 });
+      } else {
+        resolve();
+      }
+    };
+    setTimeout(finish, delayMs);
+  });
+  if (document.readyState === "complete") return waitAfterLoad();
+  return new Promise(resolve => {
+    let settled = false;
+    const go = () => {
+      if (settled) return;
+      settled = true;
+      waitAfterLoad().then(resolve);
+    };
+    window.addEventListener("load", go, { once: true });
+    setTimeout(go, 4000);
+  });
+}

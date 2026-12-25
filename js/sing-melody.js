@@ -92,10 +92,6 @@ function getSingMelodyLevelDesc(level) {
   return descs[lvl] || descs[1];
 }
 
-function formatSingMelodyNoteLabel(midi, preferFlat, isRaisedLeading = false) {
-  return midiToGermanNote(midi, isRaisedLeading ? false : preferFlat);
-}
-
 /**
  * Erzeugt eine musikalische, gut singbare Stufenfolge ohne unmittelbare Tonwiederholungen.
  * Gibt Indizes 0..scaleMaxIdx in der gewählten Skala zurück.
@@ -205,10 +201,8 @@ function generateSingMelodyExercise() {
     : { keyCode: "C", keyName: tonality === "minor" ? tr("c-Moll", "C Minor") : tr("C-Dur", "C Major"), preferFlat: false };
 
   const targetMidis = degreeIndices.map(i => tonicMidi + scale[i]);
-  const targetLabels = degreeIndices.map((degIdx, pos) => {
-    const isRaisedLeading = scaleKind === "harmonicMinor" && degIdx === 6;
-    return formatSingMelodyNoteLabel(targetMidis[pos], keyInfo.preferFlat, isRaisedLeading);
-  });
+  const targetLabels = degreeIndices.map((degIdx, pos) =>
+    getKeyNoteName({ keyCode: keyInfo.keyCode, tonality }, targetMidis[pos], degIdx, true));
 
   state.currentKey = keyInfo.keyCode;
 
@@ -259,8 +253,6 @@ function makeSingPhrase(type, lvl, levelLabel, tonicMidi, scaleKind, keyInfo, ta
       targetMidi: targetMidis[targetMidis.length - 1],
       targetMidis,
       targetLabels,
-      refPreferFlat: keyInfo.preferFlat,
-      targetPreferFlat: keyInfo.preferFlat,
       allowImmediateRepeats: false,
       taskMain: countLabel,
       taskLabel: levelLabel
@@ -385,7 +377,7 @@ function buildCuratedSingMelodyDemoExercise() {
   const keyInfo = typeof getWarmupKeyNameFromMidi === "function"
     ? getWarmupKeyNameFromMidi(baseMidi, "major")
     : { keyCode: "C", keyName: tr("C-Dur", "C Major"), preferFlat: false };
-  const targetLabels = targetMidis.map(m => formatSingMelodyNoteLabel(m, keyInfo.preferFlat));
+  const targetLabels = targetMidis.map((m, degIdx) => getKeyNoteName({ keyCode: keyInfo.keyCode, tonality: "major" }, m, degIdx, true));
   const bars = targetMidis.map((midi, idx) => ({
     symbol: targetLabels[idx],
     label: tf("Ton {n}", "Note {n}", { n: idx + 1 }),
@@ -427,8 +419,6 @@ function buildCuratedSingMelodyDemoExercise() {
       targetMidi: targetMidis[2],
       targetMidis,
       targetLabels,
-      refPreferFlat: keyInfo.preferFlat,
-      targetPreferFlat: keyInfo.preferFlat,
       allowImmediateRepeats: false,
       taskMain: tf("{n} Töne", "{n} Notes", { n: 3 }),
       taskLabel: getSingMelodyLevelLabel(1)

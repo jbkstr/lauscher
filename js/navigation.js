@@ -136,8 +136,60 @@ function closeAboutSubPane() {
   return false;
 }
 
+let _legalLazyLoad = null;
+
+function ensureLegalScriptLoaded(onLoaded) {
+  if (typeof getLegalDocument === "function") {
+    if (typeof onLoaded === "function") onLoaded();
+    return Promise.resolve(true);
+  }
+  if (_legalLazyLoad) {
+    if (typeof onLoaded === "function") _legalLazyLoad.callbacks.push(onLoaded);
+    return _legalLazyLoad.promise;
+  }
+  const placeholder = typeof document !== "undefined"
+    ? document.querySelector('script[data-lazy-module="legal"][data-lazy-src]')
+    : null;
+  if (!placeholder) return Promise.resolve(false);
+  const src = placeholder.getAttribute("data-lazy-src");
+  if (!src) return Promise.resolve(false);
+
+  const record = { callbacks: typeof onLoaded === "function" ? [onLoaded] : [], promise: null };
+  record.promise = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = () => {
+      const ok = typeof getLegalDocument === "function";
+      if (!ok) {
+        _legalLazyLoad = null;
+        script.remove?.();
+      }
+      record.callbacks.splice(0).forEach(fn => {
+        try { fn(); } catch (err) { console.warn("Rechtstext nach Nachladen:", err); }
+      });
+      resolve(ok);
+    };
+    script.onerror = () => {
+      _legalLazyLoad = null;
+      script.remove?.();
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  _legalLazyLoad = record;
+  return record.promise;
+}
+
 function openAboutLegal(kind = "privacy") {
-  if (typeof getLegalDocument !== "function") return;
+  if (typeof getLegalDocument !== "function") {
+    ensureLegalScriptLoaded(() => {
+      if (getOpenModalName() === "about" || document.getElementById("aboutBackdrop") && !document.getElementById("aboutBackdrop").classList.contains("modal-hidden")) {
+        openAboutLegal(kind);
+      }
+    });
+    return;
+  }
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const doc = getLegalDocument(kind, lang);
   if (!doc) return;
@@ -538,6 +590,7 @@ function openWebVersionPage() {
 }
 
 function openAboutModal(legalKind = null) {
+  ensureLegalScriptLoaded();
   const prevModal = getOpenModalName();
   if (prevModal !== "about") {
     renderAboutModalContent();
@@ -1037,6 +1090,7 @@ function captureHistorySnapshot(modalName = getOpenModalName()) {
     activeCategorySection: state.activeCategorySection || null,
     learningPathViewId: state.learningPathViewId || null,
     examSetupCategory: state.examSetupCategory,
+    examSetupReturnCategory: state.examSetupReturnCategory || null,
     examResultReturnView: state.examResultReturnView,
     activeExamResultId: state.activeExamResultId,
     knowledgeTab: state.activeKnowledgeTab,
@@ -1121,11 +1175,17 @@ function applyHistorySnapshot(snapshot) {
     if (snapshot.nashvilleReturnView) {
       state.nashvilleReturnView = snapshot.nashvilleReturnView;
     }
+    const prevActiveCategory = state.activeCategory;
+    const prevActiveCategorySection = state.activeCategorySection || null;
+    const prevExamSetupCategory = state.examSetupCategory;
     if (snapshot.activeCategory) {
       state.activeCategory = snapshot.activeCategory;
     }
     if (snapshot.examSetupCategory) {
       state.examSetupCategory = snapshot.examSetupCategory;
+    }
+    if ("examSetupReturnCategory" in snapshot) {
+      state.examSetupReturnCategory = snapshot.examSetupReturnCategory || null;
     }
     const prevLearningPathViewId = state.learningPathViewId;
     if (snapshot.learningPathViewId) {
@@ -1147,8 +1207,12 @@ function applyHistorySnapshot(snapshot) {
     const targetView = snapshot.view || "home";
     const viewChanged = targetView !== state.currentView;
     const targetSection = snapshot.activeCategorySection || null;
-    const categoryStateChanged = (targetView === "category" &&
-      (snapshot.activeCategory !== state.activeCategory || targetSection !== (state.activeCategorySection || null))) ||
+    const targetExamCategory = snapshot.examSetupCategory || snapshot.activeCategory;
+    const categoryStateChanged =
+      (targetView === "category" && state.currentView === "category" &&
+        (snapshot.activeCategory !== prevActiveCategory || targetSection !== prevActiveCategorySection)) ||
+      (targetView === "exam-setup" && state.currentView === "exam-setup" &&
+        Boolean(targetExamCategory) && targetExamCategory !== prevExamSetupCategory) ||
       (targetView === "path-detail" && state.currentView === "path-detail" &&
         Boolean(snapshot.learningPathViewId) && snapshot.learningPathViewId !== prevLearningPathViewId);
     const swipeDir = pendingSwipeDir;
@@ -1160,8 +1224,12 @@ function applyHistorySnapshot(snapshot) {
       } else if (targetView === "category-help" && snapshot.activeCategory) {
         state.activeCategorySection = targetSection;
         openCategoryHelpPage(snapshot.activeCategory);
-      } else if (targetView === "exam-setup" && (snapshot.examSetupCategory || snapshot.activeCategory)) {
-        openExamSetupPage(snapshot.examSetupCategory || snapshot.activeCategory, { fromHistory: true });
+      } else if (targetView === "exam-setup" && targetExamCategory) {
+        if (targetExamCategory === "mixed" && typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled()) {
+          switchView("home", { skipHistoryPush: true, fromHistory: true, swipeDir });
+        } else {
+          openExamSetupPage(targetExamCategory, { fromHistory: true });
+        }
       } else if (targetView === "exam-result") {
         openExamResultView(snapshot.activeExamResultId, { fromHistory: true, returnView: snapshot.examResultReturnView });
       } else if (targetView === "knowledge-detail" && snapshot.knowledgeDetail) {
@@ -1241,8 +1309,15 @@ function navigateBackFromUI() {
   } else if (state.currentView === "exam-result") {
     switchView(state.examResultReturnView || "exam-setup", { skipHistoryPush: true });
   } else if (state.currentView === "exam-setup") {
-    if (state.examSetupCategory === "mixed") switchView("home", { skipHistoryPush: true });
-    else openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
+    if (state.examSetupCategory === "mixed") {
+      if (state.examSetupReturnCategory && state.examSetupReturnCategory !== "mixed" && typeof EXAM_CATEGORY_LEVELS === "object" && EXAM_CATEGORY_LEVELS[state.examSetupReturnCategory]) {
+        openExamSetupPage(state.examSetupReturnCategory, { skipHistoryPush: true });
+      } else {
+        switchView("home", { skipHistoryPush: true });
+      }
+    } else {
+      openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
+    }
   } else if (state.currentView === "knowledge-detail") {
     // Beim Rückweg aus „Warum klingt das so?“ die laufende Aufgabe und ihr Tempo behalten.
     switchView(state.knowledgeReturnView || "knowledge", {
@@ -2365,7 +2440,16 @@ function switchView(targetView, options = {}) {
     refreshCategoryNodeProgress();
   } else if (targetView === "paths" && typeof renderLearningPathsView === "function") {
     renderLearningPathsView();
+  } else if (targetView === "knowledge") {
+    if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof requestKnowledgeLanguage === "function") {
+      requestKnowledgeLanguage(state.settings.language);
+    } else if (typeof renderKnowledgeHub === "function" && !document.getElementById("articlesNavList")?.children?.length) {
+      renderKnowledgeHub();
+    }
   } else if (targetView === "path-detail" && typeof renderLearningPathDetailView === "function") {
+    if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof requestKnowledgeLanguage === "function") {
+      requestKnowledgeLanguage(state.settings.language);
+    }
     renderLearningPathDetailView();
   } else if (targetView === "exam-result" && typeof renderExamResultView === "function") {
     renderExamResultView();

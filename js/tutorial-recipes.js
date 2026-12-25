@@ -293,12 +293,10 @@ function buildCuratedIntervalDemoExercise(baseEx) {
   const targetNoteName = midiToNote(targetMidi);
   const padNotes = [midiToNote(effectiveRootMidi - 12), refNoteName];
 
-  const refPreferFlat = false;
-  const targetPreferFlat = isMelodicDown
-    ? DOWNWARD_FLAT_INTERVAL_KEYS.has(chosenKey)
-    : MINOR_INTERVAL_KEYS.has(chosenKey);
-  const refDisplayNote = midiToGermanNote(effectiveRootMidi, refPreferFlat);
-  const targetDisplayNote = midiToGermanNote(targetMidi, targetPreferFlat);
+  const refLetter = pickIntervalRootLetter(effectiveRootMidi, pool, directionSign);
+  const targetLetter = getIntervalTargetLetter(chosenKey, effectiveRootMidi, refLetter, directionSign);
+  const refDisplayNote = spellMidiOnLetter(effectiveRootMidi, refLetter, true);
+  const targetDisplayNote = spellMidiOnLetter(targetMidi, targetLetter, true);
 
   let bars = [];
   let targetIdx = 0;
@@ -359,8 +357,8 @@ function buildCuratedIntervalDemoExercise(baseEx) {
     isTutorialDemo: true,
     effectiveRootMidi,
     targetMidi,
-    refPreferFlat,
-    targetPreferFlat,
+    refLetter,
+    targetLetter,
     isMelodic,
     isMelodicDown,
     playHarmonicAfter: Boolean(isMelodic && baseEx?.playHarmonicAfter),
@@ -884,7 +882,7 @@ const TUTORIAL_RECIPES = {
       trickTitle: () => tr("Dein Rhythmus-Trick", "Your rhythm trick"),
       tricks: () => [
         tr("Leise mitzählen: 1 – 2 – 3 – 4 gibt dir den festen Rahmen.", "Count softly: 1 – 2 – 3 – 4 gives you a steady frame."),
-        tr("Erst in Zeitlupe schauen & direkt fehlerfrei auf dem Pad mitklopfen!", "Watch in slow motion first & tap along on the pad with no penalties!")
+        tr("Erst in Zeitlupe schauen und ohne Wertung auf dem Pad mitklopfen!", "Watch in slow motion first & tap along on the pad with no penalties!")
       ],
       startCta: () => tr("▶ Klang-Lupe starten", "▶ Start Rhythm Loupe")
     },
@@ -894,7 +892,7 @@ const TUTORIAL_RECIPES = {
       slowBpm: 68,
       title: () => tr("Klang-Lupe · 2-Takt-Ablauf", "Rhythm Loupe · 2-Bar Flow"),
       idleText: () => tr(
-        "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach fehlerfrei mit!",
+        "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach ohne Wertung mit!",
         "Start slow motion — follow the playhead and tap along freely in bar 2!"
       ),
       countInText: () => tr("Takt 1: Nur Puls spüren (1 – 2 – 3 – 4)…", "Bar 1: Just feel the pulse (1 – 2 – 3 – 4)…"),
@@ -2995,7 +2993,7 @@ Object.assign(TUTORIAL_RECIPES, {
           {
             id: "lydian",
             tone: "peach",
-            title: isCad ? tr("Dorisch (Moll + helles IV)", "Dorian (Minor + bright IV)") : tr("Lydisch (Dur mit #4)", "Lydian (Major with #4)"),
+            title: isCad ? tr("Dorisch (Moll + helles IV)", "Dorian (Minor + bright IV)") : tr("Lydisch (Dur mit ♯4)", "Lydian (Major with ♯4)"),
             sub: isCad ? tr("cool & hoffnungsvoll", "cool & hopeful") : tr("schwebend & magisch (Filmmusik)", "dreamy & magical (film score)"),
             play: () => isCad ? playPendel(["C4", "Eb4", "G4"], ["F4", "A4", "C5"]) : playScale(["C4", "D4", "E4", "F#4", "G4", "A4", "B4", "C5"])
           }
@@ -3004,7 +3002,7 @@ Object.assign(TUTORIAL_RECIPES, {
       trickTitle: () => tr("Dein Modus-Trick", "Your mode trick"),
       tricks: () => [
         tr("Erst Dur oder Moll trennen: Klingt die Basis hell (Dur-Familie) oder weich/dunkel (Moll-Familie)?", "Split major vs. minor first: is the base bright or soft/dark?"),
-        tr("Dann den Farbton hören: z. B. schwebende #4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).", "Then spot the color tone: dreamy #4 (Lydian), bluesy ♭7 (Mixolydian), or bright 6 (Dorian).")
+        tr("Dann den Farbton hören: z. B. schwebende ♯4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).", "Then spot the color tone: dreamy ♯4 (Lydian), bluesy ♭7 (Mixolydian), or bright 6 (Dorian).")
       ],
       startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },

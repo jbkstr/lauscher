@@ -50,6 +50,7 @@ const FOCUS_OUTLINE_ALLOWLIST = new Map([
   ['.welcome-onboarding [tabindex="-1"]:focus', "Schritt-Überschriften bekommen den Fokus nur programmatisch (focusWelcomeStep)"],
   [".input-prompt:focus", "Prüfungsfrage bekommt den Fokus nur programmatisch beim Fragewechsel (focusExamQuestion), kein Bedienelement"],
   ["main:focus", "Ansicht bekommt den Fokus nur programmatisch beim Seitenwechsel (focusViewStart); sichtbar wird er am unterstrichenen Titel der Kopfzeile"],
+  ["#exerciseTutorialCard:focus", "Karte der Einführung bekommt den Fokus nur programmatisch zu Beginn eines Schritts (focusViewStart); sichtbar wird er am unterstrichenen Titel"],
   [".exam-result-title:focus", "Überschrift der Ergebnisseite bekommt den Fokus nur programmatisch (openExamResultView), kein Bedienelement"],
 ]);
 
@@ -417,6 +418,19 @@ module.exports = (t) => {
     const root = sheets.find(s => s.file === "css/tokens-themes.css").tree.children.find(n => n.type === "rule" && n.selectors.join() === ":root");
     const missing = root.decls.filter(d => d.prop.startsWith("--") && !HC_NON_COLOR_TOKENS.test(d.prop) && !palette.has(d.prop)).map(d => d.prop);
     assert.deepStrictEqual([...new Set(missing)], [], "Farbvariablen fehlen im Abschnitt „SVG & Canvas“ von css/forced-colors.css: " + missing.join(", "));
+
+    // Kleine Klaviatur der Übungshilfe: gefüllt sind nur Grundton und Zieltöne, alle anderen Tasten bleiben leer
+    const colors = new Map(rules.filter(n => n.selectors.join() === "svg,canvas").flatMap(n => n.decls.map(d => [d.prop, d.value])));
+    const fills = new Map();
+    cssLib.walk(sheets.find(s => s.file === "css/input-landscape-tools.css").tree, (node) => {
+      if (node.type !== "rule") return;
+      for (const sel of node.selectors.filter(s => s.startsWith(".ikb-"))) fills.set(sel, colors.get((node.decls.find(d => d.prop === "fill")?.value || "").slice(4, -1)));
+    });
+    for (const sel of [".ikb-white", ".ikb-black"]) {
+      assert.equal(fills.get(sel), "var(--hc-paper)", sel);
+      assert.equal(fills.get(`${sel}.is-root`), "var(--hc-accent)", `${sel}.is-root`);
+      assert.equal(fills.get(`${sel}.is-end.is-reveal`), "var(--hc-accent)", `${sel}.is-end`);
+    }
 
     const all = rules.flatMap(n => n.selectors).join("\n");
     for (const state of ['[aria-pressed="true"]', '[aria-checked="true"]', '[aria-selected="true"]', "[aria-current]", '[aria-invalid="true"]',

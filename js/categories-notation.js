@@ -154,9 +154,7 @@ function renderTablaturePageHtml() {
     </section>`;
 }
 
-function renderNotationCategoryPage(container, activeSection, categoryKey) {
-  const variants = activeSection === "notation-build" ? NOTATION_BUILD_MODES : NOTATION_INTERVAL_MODES;
-  let intervalMode = variants.includes(state.settings.mode) ? state.settings.mode : variants[0];
+function buildNotationSectionsCatalog() {
   const NOTATION_SECTIONS = [
     {
       mode: "notation-treble",
@@ -298,7 +296,10 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       ]
     }
   ];
+  return NOTATION_SECTIONS;
+}
 
+function buildNotationTypeMenuItems() {
   const KEY_POOL_CHIPS = [
     { id: "none",   label: tr("Ohne (C-Dur)", "None (C Major)") },
     { id: "easy",   label: tr("Leicht (1–2 ♯/♭)", "Easy (1–2 ♯/♭)") },
@@ -447,6 +448,378 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       meta: tf("{n} Stufen", "{n} Levels", { n: TABLATURE_PAGE_MODES.reduce((sum, mode) => sum + getExerciseModeSpec(mode).levels.length, 0) })
     }
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));
+  return { KEY_POOL_CHIPS, TRAINER_CLEFS, TRAINER_RANGES, NOTATION_TYPE_ITEMS };
+}
+
+function buildNotationKeyToolbarContext({ selectedNotType, KEY_POOL_CHIPS, TRAINER_CLEFS }) {
+  const selectedKeyMode = normalizeNotationKeyMode(state.settings.notationKeyMode);
+  const hasSelectedKey = selectedKeyMode !== "none";
+  const trainerClefMode = TRAINER_CLEFS.some(item => item.mode === state.settings.notationKeyTrainerClef)
+    ? state.settings.notationKeyTrainerClef
+    : "notation-treble";
+  const trainerRangeLvl = Math.max(1, Math.min(3, parseInt(state.settings.notationKeyTrainerLevel, 10) || 2));
+  const effectiveClefForPreview = selectedNotType.id === "notation-keys" ? trainerClefMode : selectedNotType.id;
+  const previewClefId = (effectiveClefForPreview === "notation-mixed" || effectiveClefForPreview === "notation-grand" || effectiveClefForPreview === "notation-chords")
+    ? "treble"
+    : getNotationClefFromMode(effectiveClefForPreview);
+
+  const previewKeySigId = isNotationKeyPoolMode(selectedKeyMode)
+    ? (selectedKeyMode === "easy" ? "D" : selectedKeyMode === "medium" ? "Eb" : selectedKeyMode === "hard" ? "B" : "A")
+    : selectedKeyMode;
+  // Breite passend zur Zahl der Vorzeichen, damit kein leerer Linienrest übrig bleibt
+  const previewSigCount = getNotationKeySignatureSteps(previewClefId, normalizeNotationKeySigId(previewKeySigId)).length;
+  const previewSvg = buildNotationStaffSVG([], {
+    clefId: previewClefId,
+    keySignatureId: previewKeySigId,
+    width: Math.max(140, 118 + previewSigCount * 10),
+    compact: true
+  });
+  // Bei Tonart-Gruppen: Schwierigkeitsgrad in der ersten Zeile, das Beispiel immer in einer eigenen Zeile darunter
+  const previewExample = isNotationKeyPoolMode(selectedKeyMode)
+    ? tf("Beispiel: {ex}", "Example: {ex}", {
+        ex: `${getLocalizedNotationKeySigName(previewKeySigId)} (${getLocalizedNotationKeySigBadge(previewKeySigId, true)})`
+      })
+    : "";
+  const previewTitle = isNotationKeyPoolMode(selectedKeyMode)
+    ? getLocalizedNotationKeyModeLabel(selectedKeyMode, false)
+    : (selectedKeyMode === "none"
+        ? tr("Keine Generalvorzeichen (C-Dur)", "No key signature (C Major)")
+        : `${getLocalizedNotationKeySigName(selectedKeyMode)} • ${getLocalizedNotationKeySigBadge(selectedKeyMode, true)}`);
+  const previewDesc = (selectedNotType.id === "notation-melody-entry" || selectedNotType.id === "notation-melody-dictation") ? melodyEntryKeyHint()
+    : selectedNotType.id === "notation-chord-build"
+    ? (isNotationKeyPoolMode(selectedKeyMode)
+        ? tr("Im Zufallsmodus wechselt die Tonart nach acht Akkorden.", "In random mode the key changes after eight chords.")
+        : tr("Prüfe das Vorzeichen.", "Check the accidental."))
+    : ["notation-intervals", "notation-build"].includes(selectedNotType.id)
+    ? (isNotationKeyPoolMode(selectedKeyMode)
+        ? tr("Im Zufallsmodus wechselt die Tonart nach acht Notenpaaren.", "In random mode the key changes after eight pairs of notes.")
+        : tr("Ab Stufe 4 kommen zusätzliche Versetzungszeichen hinzu.", "From level 4, individual notes can also have accidentals."))
+    : selectedKeyMode === "none"
+    ? tr(
+        "Alle Noten gelten zunächst als Stammtöne (bei Stufe 4 mit ♯/♭ direkt vor einzelnen Noten).",
+        "All notes read as naturals unless Level 4 places an accidental right before the note."
+      )
+    : tr(
+        "Das Generalvorzeichen gilt für das ganze System: Achte bei betroffenen Stammlinien &amp; Räumen automatisch auf die schwarzen Tasten!",
+        "This key signature applies across the whole staff: play sharps/flats automatically on altered letters!"
+      );
+
+  const renderSigChip = (sigId) => {
+    const badge = getLocalizedNotationKeySigBadge(sigId, false);
+    const shortName = getLocalizedNotationKeySigName(sigId, true).replace(/-Dur$| Major$| majeur$| мажор$/i, "");
+    const activeCls = selectedKeyMode === sigId ? " active" : "";
+    return `
+      <button type="button" class="notation-key-sig-btn${activeCls}" aria-pressed="${selectedKeyMode === sigId}" data-notation-keymode="${sigId}">
+        <span class="notation-key-sig-name">${escapeHtml(shortName)}</span>
+        <span class="notation-key-sig-badge">${escapeHtml(badge)}</span>
+      </button>
+    `;
+  };
+
+  const NOTATION_DIFFICULTY_CARDS = [
+    {
+      lvl: 1,
+      title: tr("Stufe 1: Im System", "Level 1: On Staff"),
+      sub: hasSelectedKey
+        ? tf("5 Linien • {key}", "5 lines • {key}", { key: getLocalizedNotationKeyModeLabel(selectedKeyMode, true) })
+        : tr("5 Linien &amp; 4 Räume (Stammtöne)", "5 lines &amp; 4 spaces (naturals)")
+    },
+    {
+      lvl: 2,
+      title: tr("Stufe 2: ±1–2 Hilfslinien", "Level 2: ±1–2 Ledgers"),
+      sub: hasSelectedKey
+        ? tf("±2 Hilfslinien • {key}", "±2 ledgers • {key}", { key: getLocalizedNotationKeyModeLabel(selectedKeyMode, true) })
+        : tr("Erweiterter Umfang ohne Vorzeichen", "Extended range without accidentals")
+    },
+    {
+      lvl: 3,
+      title: tr("Stufe 3: Bis 3 Hilfslinien", "Level 3: Up to 3 Ledgers"),
+      sub: hasSelectedKey
+        ? tf("±3 Hilfslinien • {key}", "±3 ledgers • {key}", { key: getLocalizedNotationKeyModeLabel(selectedKeyMode, true) })
+        : tr("Voller Bereich nach oben &amp; unten", "Up to 3 ledger lines above &amp; below")
+    },
+    {
+      lvl: 4,
+      title: hasSelectedKey
+        ? tr("Stufe 4: + Auflösungszeichen (♮)", "Level 4: + Naturals (♮)")
+        : tr("Stufe 4: 3 Hilfsl. + Vorzeichen", "Level 4: 3 Ledgers + ♯/♭"),
+      sub: hasSelectedKey
+        ? tr("Tonart inkl. ♮ &amp; extra Vorzeichen", "Key sig. plus ♮ &amp; accidentals")
+        : tr("Voller Umfang mit ♯ und ♭", "Full 3-ledger range with sharps &amp; flats")
+    }
+  ];
+
+  const KEY_SIGNATURE_CARDS = [
+    {
+      id: "key_easy",
+      keyMode: "easy",
+      lvl: trainerRangeLvl,
+      title: tr("Leichte Tonarten (1–2 ♯/♭)", "Easy Keys (1–2 ♯/♭)"),
+      sub: tr("G-, D-, F- &amp; B-Dur am Systemanfang", "G, D, F &amp; Bb Major key signatures")
+    },
+    {
+      id: "key_medium",
+      keyMode: "medium",
+      lvl: trainerRangeLvl,
+      title: tr("Mittlere Tonarten (3–4 ♯/♭)", "Medium Keys (3–4 ♯/♭)"),
+      sub: tr("A-, E-, Es- &amp; As-Dur im Wechsel", "A, E, Eb &amp; Ab Major rotating")
+    },
+    {
+      id: "key_all",
+      keyMode: "all",
+      lvl: trainerRangeLvl,
+      title: tr("Alle 12 Tonarten (1–6 ♯/♭)", "All 12 Keys (1–6 ♯/♭)"),
+      sub: tr("Kompletter Quintenzirkel bis Fis/Ges", "Full circle of fifths up to F♯ / G♭")
+    },
+    {
+      id: "key_nat",
+      keyMode: "all",
+      lvl: 4,
+      title: tr("Tonarten + Auflösungszeichen", "Key Signatures + Naturals (♮)"),
+      sub: tr("Blattspiel-Profi mit ♮ &amp; Wechselvorzeichen", "Pro sight-reading with ♮ &amp; accidentals")
+    }
+  ];
+
+  const keyToolbarHtml = `
+    <div class="notation-key-toolbar">
+      <div class="notation-key-pool-row">
+        ${KEY_POOL_CHIPS.map(ch => `
+          <button type="button" class="k-filter-pill${selectedKeyMode === ch.id ? " active" : ""}" aria-pressed="${selectedKeyMode === ch.id}" data-notation-keymode="${ch.id}">
+            ${escapeHtml(ch.label)}
+          </button>
+        `).join("")}
+      </div>
+      <div class="notation-key-groups">
+        <div class="notation-key-group-row">
+          ${NOTATION_SHARP_KEY_ORDER.map(renderSigChip).join("")}
+        </div>
+        <div class="notation-key-group-row">
+          ${NOTATION_FLAT_KEY_ORDER.map(renderSigChip).join("")}
+        </div>
+      </div>
+      <div class="notation-key-preview-box">
+        <div class="notation-key-preview-svg">${previewSvg}</div>
+        <div class="notation-key-preview-copy">
+          <span class="notation-key-preview-title">${escapeHtml(previewTitle)}</span>
+          ${previewExample ? `<span class="notation-key-preview-example">${escapeHtml(previewExample)}</span>` : ""}
+          <span class="notation-key-preview-desc">${previewDesc}</span>
+        </div>
+      </div>
+    </div>
+  `;
+  return { selectedKeyMode, trainerClefMode, trainerRangeLvl, NOTATION_DIFFICULTY_CARDS, KEY_SIGNATURE_CARDS, keyToolbarHtml };
+}
+
+function renderNotationKeyTrainerSubpage(container, { TRAINER_CLEFS, TRAINER_RANGES, trainerClefMode, trainerRangeLvl, KEY_SIGNATURE_CARDS, keyToolbarHtml }) {
+  container.innerHTML = `
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${formatStackedParenTitle(tr("Tonarten-Blattspiel (Generalvorzeichen)", "Key-Signature Sight-Reading"))}</h3>
+      <p class="subpage-section-desc">${tr(
+        "Lies ganze 8-Noten-Phrasen mit vorgegebener Tonart im Notensystem und beachte die Vorzeichen vom Blatt!",
+        "Read 8-note phrases with an active key signature on the staff and remember the sharps &amp; flats while playing!"
+      )}</p>
+      <div class="notation-key-quick-group">
+        <span class="notation-key-quick-label">${tr("Schlüssel &amp; Umfang für diesen Direktstart:", "Clef &amp; range for quick-start cards:")}</span>
+        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Schlüssel-Mix", "Mixed Clefs"))}">
+          ${TRAINER_CLEFS.map(tc => `
+            <button type="button" class="k-filter-pill${trainerClefMode === tc.mode ? " active" : ""}" data-notation-trainer-clef="${tc.mode}" aria-pressed="${trainerClefMode === tc.mode}">
+              ${escapeHtml(tc.label)}
+            </button>
+          `).join("")}
+        </div>
+        <div class="notation-range-row" role="group" aria-label="${escapeHtml(tr("Notensystem", "Musical staff"))}">
+          ${TRAINER_RANGES.map(trng => `
+            <button type="button" class="k-filter-pill${trainerRangeLvl === trng.lvl ? " active" : ""}" data-notation-trainer-lvl="${trng.lvl}" aria-pressed="${trainerRangeLvl === trng.lvl}">
+              ${escapeHtml(trng.label)}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+      <div class="subpage-nodes-grid">
+        ${KEY_SIGNATURE_CARDS.map(kc => `
+          <button class="subpage-node-btn" data-launch-notation-key="${kc.id}" data-notation-keymode-launch="${kc.keyMode}" data-notation-mode="${trainerClefMode}" data-notation-lvl="${kc.lvl}">
+            <div class="node-circle"></div>
+            <span class="node-title">${kc.title}</span>
+            <span class="node-sub">${kc.sub}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Tonart / Generalvorzeichen wählen", "Choose Key Signature")}</h3>
+      <p class="subpage-section-desc">${tr(
+        "Lege fest, ob Tonarten mit Vorzeichen am Notenanfang stehen sollen – gilt auch für alle Schlüssel-Übungen.",
+        "Set a key signature at the start of the staff — also applies to all clef exercises."
+      )}</p>
+      ${keyToolbarHtml}
+    </div>
+  `;
+}
+
+function renderNotationDetailSubpage(container, ctx) {
+  const { selectedNotType, variants, NOTATION_SECTIONS, NOTATION_DIFFICULTY_CARDS, selectedKeyMode, keyToolbarHtml, getIntervalMode, setIntervalMode, getKeyDrawerOpen, setKeyDrawerOpen, rerender } = ctx;
+  const intervalMode = getIntervalMode();
+  const notationKeyDrawerOpen = getKeyDrawerOpen();
+  const intervalSection = ["notation-intervals", "notation-build"].includes(selectedNotType.id);
+  const sec = intervalSection ? {
+    ...selectedNotType, mode: intervalMode,
+    levels: getExerciseModeSpec(intervalMode).levels.map(lvl => ({
+      lvl,
+      title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getNotationIntervalLevelLabel(lvl) }),
+      sub: lvl <= 2 && !isNotationBuildMode(intervalMode) ? tr("Nur die Intervallzahl", "Interval number only")
+        : lvl <= 3 ? tr("Nur leitereigene Töne", "Only notes in the key")
+        : lvl <= 5 ? getLocalizedNotationClefName(lvl === 5 ? "bass" : "treble") + " • ♯ ♭ ♮"
+        : tr("Violin-, Bass- und Altschlüssel", "Treble, bass and alto clefs")
+    }))
+  } : NOTATION_SECTIONS.find(s => s.mode === selectedNotType.id);
+  const isSymbolsSec = sec.mode === "notation-symbols";
+  // Marker der Stufen zeigen den Stand der gerade gewählten Tonart-Gruppe
+  const progressKeyGroup = !isNotationStaffMode(sec.mode) ? "none" : getNotationKeyProgressGroup(selectedKeyMode);
+  const keyGroupAttr = progressKeyGroup === "none" ? "" : ` data-notation-keygroup="${progressKeyGroup}"`;
+  // Einzeltonart gewählt: kurz sagen, zu welcher Gruppe ihr Fortschritt zählt
+  const progressGroupNoteHtml = (progressKeyGroup !== "none" && !isNotationKeyPoolMode(selectedKeyMode))
+    ? `<p class="subpage-section-desc notation-progress-group-note">${escapeHtml(tf(
+        "Fortschritt zählt für: {group}",
+        "Progress counts toward: {group}",
+        { group: getLocalizedNotationKeyModeLabel(progressKeyGroup, false) }
+      ))}</p>`
+    : "";
+  const sectionHeadHtml = !isNotationStaffMode(sec.mode)
+    ? `<h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>`
+    : `<div class="subpage-section-head-row">
+        <h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>
+        <div class="subpage-section-head-trail">
+          <span class="subpage-section-key-pill">${escapeHtml(getLocalizedNotationKeyModeLabel(selectedKeyMode, true))}</span>
+        </div>
+      </div>`;
+  // Melodisch/Harmonisch/Gemischt wie die Dur/Moll-Leiste (renderCategoryTonalitySegment) oben als Segment-Karte
+  const intervalVariantSegmentHtml = intervalSection ? `
+    <div class="notation-key-toolbar category-tonality-toolbar">
+      <div class="notation-key-quick-group">
+        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Anordnung der Noten", "Note arrangement"))}">
+          ${variants.map(mode => `
+            <button type="button" class="k-filter-pill${intervalMode === mode ? " active" : ""}"
+              data-read-interval="${mode}" aria-pressed="${intervalMode === mode}">${escapeHtml(getNotationIntervalVariant(mode))}</button>
+          `).join("")}
+        </div>
+      </div>
+    </div>` : "";
+  container.innerHTML = `
+    ${intervalVariantSegmentHtml}
+    <div class="subpage-section">
+      ${sectionHeadHtml}
+      <p class="subpage-section-desc">${sec.desc}</p>
+      ${progressGroupNoteHtml}
+      ${(sec.mode === "notation-rhythm-entry" || sec.mode === "notation-melody-dictation") && !isExplorerModeEnabled() ? renderCategorySwitchCard({
+        id: sec.mode === "notation-rhythm-entry" ? "notationRhythmGuidedDictation" : "notationMelodyGuidedDictation",
+        title: tr("Geführtes Vorspielen", "Guided playback"),
+        sub: tr("Erst alles, dann Takt für Takt, dann wieder alles abspielen", "Play the whole phrase, then each bar, then the whole phrase again"),
+        checked: Boolean(state.settings.rhythmDictationGuided),
+        dataAttr: "data-guided-dictation"
+      }) : ""}
+      <div class="subpage-nodes-grid">
+        ${(sec.levels || NOTATION_DIFFICULTY_CARDS).map(lv => `
+          <button class="subpage-node-btn" data-launch-notation="${sec.mode}" data-notation-lvl="${lv.lvl}"${keyGroupAttr}>
+            <div class="node-circle"></div>
+            <span class="node-title">${lv.title}</span>
+            <span class="node-sub">${lv.sub}</span>
+          </button>
+        `).join("")}
+      </div>
+      ${isSymbolsSec ? `
+        <div class="nts-category-ref-row">
+          <button type="button" class="btn-tool nts-category-ref-btn" data-open-nts-ref="1">
+            ${escapeHtml(tr("Im Wissens-Hub nachschlagen: Vortragszeichen & Symbole →", "Look up in Knowledge Hub: Expression Marks & Symbols →"))}
+          </button>
+        </div>
+      ` : ""}
+    </div>
+
+    ${!isNotationStaffMode(sec.mode) ? "" : `
+      <details class="notation-key-collapse"${notationKeyDrawerOpen ? " open" : ""}>
+        <summary class="notation-key-collapse-summary">
+          <span>${escapeHtml(tr("Tonart / Generalvorzeichen anpassen", "Customize Key Signature"))}</span>
+          <span class="subpage-section-key-pill">${escapeHtml(getLocalizedNotationKeyModeLabel(selectedKeyMode, true))}</span>
+        </summary>
+        <div class="notation-key-collapse-body">${keyToolbarHtml}</div>
+      </details>
+    `}
+  `;
+
+  container.querySelectorAll("[data-read-interval]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setIntervalMode(btn.dataset.readInterval);
+      rerender();
+      container.querySelector(`[data-read-interval="${getIntervalMode()}"]`)?.focus({ preventScroll: true });
+    });
+  });
+  const detailsEl = container.querySelector(".notation-key-collapse");
+  detailsEl?.addEventListener("toggle", () => {
+    setKeyDrawerOpen(Boolean(detailsEl.open));
+  });
+  container.querySelectorAll("[data-open-nts-ref]").forEach(btn => {
+    btn.addEventListener("click", () => openKnowledgeRef("notation-symbols", { returnView: "category" }));
+  });
+  bindCategorySwitchCard(container, "[data-guided-dictation]", next => {
+    state.settings.rhythmDictationGuided = next;
+    rememberPracticeProgress();
+  });
+}
+
+function bindNotationCategoryCommonEvents(container, { TRAINER_CLEFS, rerender }) {
+  container.querySelectorAll("[data-notation-keymode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.setNotationKeyMode(btn.dataset.notationKeymode);
+      rerender();
+    });
+  });
+
+  container.querySelectorAll("[data-notation-trainer-clef]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.settings.notationKeyTrainerClef = TRAINER_CLEFS.some(item => item.mode === btn.dataset.notationTrainerClef)
+        ? btn.dataset.notationTrainerClef
+        : "notation-treble";
+      rerender();
+    });
+  });
+
+  container.querySelectorAll("[data-notation-trainer-lvl]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.settings.notationKeyTrainerLevel = Math.max(1, Math.min(3, parseInt(btn.dataset.notationTrainerLvl, 10) || 2));
+      rerender();
+    });
+  });
+
+  container.querySelectorAll("[data-launch-notation-key]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.setNotationLevel(btn.dataset.notationMode, btn.dataset.notationLvl, btn.dataset.notationKeymodeLaunch);
+      state.exerciseReturnView = "category";
+      switchView("exercise");
+    });
+  });
+
+  container.querySelectorAll("[data-launch-notation]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const { launchNotation, notationLvl } = btn.dataset;
+      if (isSingMatchMode(launchNotation)) {
+        state.setMode(launchNotation);
+        state.setSingMatchLevel(launchNotation, notationLvl);
+      } else if (isTabMode(launchNotation)) applyModeAndLevelFromConfig({ mode: launchNotation, level: notationLvl });
+      else state.setNotationLevel(launchNotation, notationLvl);
+      state.exerciseReturnView = "category";
+      switchView("exercise");
+    });
+  });
+
+  markBeginnerExerciseNodes(container);
+}
+
+function renderNotationCategoryPage(container, activeSection, categoryKey) {
+  const variants = activeSection === "notation-build" ? NOTATION_BUILD_MODES : NOTATION_INTERVAL_MODES;
+  let intervalMode = variants.includes(state.settings.mode) ? state.settings.mode : variants[0];
+  const NOTATION_SECTIONS = buildNotationSectionsCatalog();
+  const { KEY_POOL_CHIPS, TRAINER_CLEFS, TRAINER_RANGES, NOTATION_TYPE_ITEMS } = buildNotationTypeMenuItems();
 
   const selectedNotType = activeSection ? NOTATION_TYPE_ITEMS.find(t => t.id === activeSection) : null;
   let notationKeyDrawerOpen = false;
@@ -470,162 +843,9 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       renderCategoryTypeMenu(container, categoryKey, groupedNotation);
       return;
     }
+
     state.activeCategorySectionTitle = selectedNotType.title.replace(/&amp;/g, "&");
-    const selectedKeyMode = normalizeNotationKeyMode(state.settings.notationKeyMode);
-    const hasSelectedKey = selectedKeyMode !== "none";
-    const trainerClefMode = TRAINER_CLEFS.some(item => item.mode === state.settings.notationKeyTrainerClef)
-      ? state.settings.notationKeyTrainerClef
-      : "notation-treble";
-    const trainerRangeLvl = Math.max(1, Math.min(3, parseInt(state.settings.notationKeyTrainerLevel, 10) || 2));
-    const effectiveClefForPreview = selectedNotType.id === "notation-keys" ? trainerClefMode : selectedNotType.id;
-    const previewClefId = (effectiveClefForPreview === "notation-mixed" || effectiveClefForPreview === "notation-grand" || effectiveClefForPreview === "notation-chords")
-      ? "treble"
-      : getNotationClefFromMode(effectiveClefForPreview);
-
-    const previewKeySigId = isNotationKeyPoolMode(selectedKeyMode)
-      ? (selectedKeyMode === "easy" ? "D" : selectedKeyMode === "medium" ? "Eb" : selectedKeyMode === "hard" ? "B" : "A")
-      : selectedKeyMode;
-    // Breite passend zur Zahl der Vorzeichen, damit kein leerer Linienrest übrig bleibt
-    const previewSigCount = getNotationKeySignatureSteps(previewClefId, normalizeNotationKeySigId(previewKeySigId)).length;
-    const previewSvg = buildNotationStaffSVG([], {
-      clefId: previewClefId,
-      keySignatureId: previewKeySigId,
-      width: Math.max(140, 118 + previewSigCount * 10),
-      compact: true
-    });
-    // Bei Tonart-Gruppen: Schwierigkeitsgrad in der ersten Zeile, das Beispiel immer in einer eigenen Zeile darunter
-    const previewExample = isNotationKeyPoolMode(selectedKeyMode)
-      ? tf("Beispiel: {ex}", "Example: {ex}", {
-          ex: `${getLocalizedNotationKeySigName(previewKeySigId)} (${getLocalizedNotationKeySigBadge(previewKeySigId, true)})`
-        })
-      : "";
-    const previewTitle = isNotationKeyPoolMode(selectedKeyMode)
-      ? getLocalizedNotationKeyModeLabel(selectedKeyMode, false)
-      : (selectedKeyMode === "none"
-          ? tr("Keine Generalvorzeichen (C-Dur)", "No key signature (C Major)")
-          : `${getLocalizedNotationKeySigName(selectedKeyMode)} • ${getLocalizedNotationKeySigBadge(selectedKeyMode, true)}`);
-    const previewDesc = (selectedNotType.id === "notation-melody-entry" || selectedNotType.id === "notation-melody-dictation") ? melodyEntryKeyHint()
-      : selectedNotType.id === "notation-chord-build"
-      ? (isNotationKeyPoolMode(selectedKeyMode)
-          ? tr("Im Zufallsmodus wechselt die Tonart nach acht Akkorden.", "In random mode the key changes after eight chords.")
-          : tr("Prüfe das Vorzeichen.", "Check the accidental."))
-      : ["notation-intervals", "notation-build"].includes(selectedNotType.id)
-      ? (isNotationKeyPoolMode(selectedKeyMode)
-          ? tr("Im Zufallsmodus wechselt die Tonart nach acht Notenpaaren.", "In random mode the key changes after eight pairs of notes.")
-          : tr("Ab Stufe 4 kommen zusätzliche Versetzungszeichen hinzu.", "From level 4, individual notes can also have accidentals."))
-      : selectedKeyMode === "none"
-      ? tr(
-          "Alle Noten gelten zunächst als Stammtöne (bei Stufe 4 mit ♯/♭ direkt vor einzelnen Noten).",
-          "All notes read as naturals unless Level 4 places an accidental right before the note."
-        )
-      : tr(
-          "Das Generalvorzeichen gilt für das ganze System: Achte bei betroffenen Stammlinien &amp; Räumen automatisch auf die schwarzen Tasten!",
-          "This key signature applies across the whole staff: play sharps/flats automatically on altered letters!"
-        );
-
-    const renderSigChip = (sigId) => {
-      const badge = getLocalizedNotationKeySigBadge(sigId, false);
-      const shortName = getLocalizedNotationKeySigName(sigId, true).replace(/-Dur$| Major$| majeur$| мажор$/i, "");
-      const activeCls = selectedKeyMode === sigId ? " active" : "";
-      return `
-        <button type="button" class="notation-key-sig-btn${activeCls}" aria-pressed="${selectedKeyMode === sigId}" data-notation-keymode="${sigId}">
-          <span class="notation-key-sig-name">${escapeHtml(shortName)}</span>
-          <span class="notation-key-sig-badge">${escapeHtml(badge)}</span>
-        </button>
-      `;
-    };
-
-    const NOTATION_DIFFICULTY_CARDS = [
-      {
-        lvl: 1,
-        title: tr("Stufe 1: Im System", "Level 1: On Staff"),
-        sub: hasSelectedKey
-          ? tf("5 Linien • {key}", "5 lines • {key}", { key: getLocalizedNotationKeyModeLabel(selectedKeyMode, true) })
-          : tr("5 Linien &amp; 4 Räume (Stammtöne)", "5 lines &amp; 4 spaces (naturals)")
-      },
-      {
-        lvl: 2,
-        title: tr("Stufe 2: ±1–2 Hilfslinien", "Level 2: ±1–2 Ledgers"),
-        sub: hasSelectedKey
-          ? tf("±2 Hilfslinien • {key}", "±2 ledgers • {key}", { key: getLocalizedNotationKeyModeLabel(selectedKeyMode, true) })
-          : tr("Erweiterter Umfang ohne Vorzeichen", "Extended range without accidentals")
-      },
-      {
-        lvl: 3,
-        title: tr("Stufe 3: Bis 3 Hilfslinien", "Level 3: Up to 3 Ledgers"),
-        sub: hasSelectedKey
-          ? tf("±3 Hilfslinien • {key}", "±3 ledgers • {key}", { key: getLocalizedNotationKeyModeLabel(selectedKeyMode, true) })
-          : tr("Voller Bereich nach oben &amp; unten", "Up to 3 ledger lines above &amp; below")
-      },
-      {
-        lvl: 4,
-        title: hasSelectedKey
-          ? tr("Stufe 4: + Auflösungszeichen (♮)", "Level 4: + Naturals (♮)")
-          : tr("Stufe 4: 3 Hilfsl. + Vorzeichen", "Level 4: 3 Ledgers + ♯/♭"),
-        sub: hasSelectedKey
-          ? tr("Tonart inkl. ♮ &amp; extra Vorzeichen", "Key sig. plus ♮ &amp; accidentals")
-          : tr("Voller Umfang mit ♯ und ♭", "Full 3-ledger range with sharps &amp; flats")
-      }
-    ];
-
-    const KEY_SIGNATURE_CARDS = [
-      {
-        id: "key_easy",
-        keyMode: "easy",
-        lvl: trainerRangeLvl,
-        title: tr("Leichte Tonarten (1–2 ♯/♭)", "Easy Keys (1–2 ♯/♭)"),
-        sub: tr("G-, D-, F- &amp; B-Dur am Systemanfang", "G, D, F &amp; Bb Major key signatures")
-      },
-      {
-        id: "key_medium",
-        keyMode: "medium",
-        lvl: trainerRangeLvl,
-        title: tr("Mittlere Tonarten (3–4 ♯/♭)", "Medium Keys (3–4 ♯/♭)"),
-        sub: tr("A-, E-, Es- &amp; As-Dur im Wechsel", "A, E, Eb &amp; Ab Major rotating")
-      },
-      {
-        id: "key_all",
-        keyMode: "all",
-        lvl: trainerRangeLvl,
-        title: tr("Alle 12 Tonarten (1–6 ♯/♭)", "All 12 Keys (1–6 ♯/♭)"),
-        sub: tr("Kompletter Quintenzirkel bis Fis/Ges", "Full circle of fifths up to F♯ / G♭")
-      },
-      {
-        id: "key_nat",
-        keyMode: "all",
-        lvl: 4,
-        title: tr("Tonarten + Auflösungszeichen", "Key Signatures + Naturals (♮)"),
-        sub: tr("Blattspiel-Profi mit ♮ &amp; Wechselvorzeichen", "Pro sight-reading with ♮ &amp; accidentals")
-      }
-    ];
-
-    const keyToolbarHtml = `
-      <div class="notation-key-toolbar">
-        <div class="notation-key-pool-row">
-          ${KEY_POOL_CHIPS.map(ch => `
-            <button type="button" class="k-filter-pill${selectedKeyMode === ch.id ? " active" : ""}" aria-pressed="${selectedKeyMode === ch.id}" data-notation-keymode="${ch.id}">
-              ${escapeHtml(ch.label)}
-            </button>
-          `).join("")}
-        </div>
-        <div class="notation-key-groups">
-          <div class="notation-key-group-row">
-            ${NOTATION_SHARP_KEY_ORDER.map(renderSigChip).join("")}
-          </div>
-          <div class="notation-key-group-row">
-            ${NOTATION_FLAT_KEY_ORDER.map(renderSigChip).join("")}
-          </div>
-        </div>
-        <div class="notation-key-preview-box">
-          <div class="notation-key-preview-svg">${previewSvg}</div>
-          <div class="notation-key-preview-copy">
-            <span class="notation-key-preview-title">${escapeHtml(previewTitle)}</span>
-            ${previewExample ? `<span class="notation-key-preview-example">${escapeHtml(previewExample)}</span>` : ""}
-            <span class="notation-key-preview-desc">${previewDesc}</span>
-          </div>
-        </div>
-      </div>
-    `;
+    const toolbarCtx = buildNotationKeyToolbarContext({ selectedNotType, KEY_POOL_CHIPS, TRAINER_CLEFS });
 
     if (selectedNotType.id === "tab-read") {
       container.innerHTML = renderTablaturePageHtml();
@@ -634,204 +854,23 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       document.getElementById("openTablatureHelpBtn")?.addEventListener("click", () => openCategoryHelpPage(categoryKey));
       document.getElementById("openTablatureKnowledgeRefBtn")?.addEventListener("click", () => openKnowledgeRef("tablature", { returnView: "category" }));
     } else if (selectedNotType.id === "notation-keys") {
-      container.innerHTML = `
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${formatStackedParenTitle(tr("Tonarten-Blattspiel (Generalvorzeichen)", "Key-Signature Sight-Reading"))}</h3>
-          <p class="subpage-section-desc">${tr(
-            "Lies ganze 8-Noten-Phrasen mit vorgegebener Tonart im Notensystem und beachte die Vorzeichen vom Blatt!",
-            "Read 8-note phrases with an active key signature on the staff and remember the sharps &amp; flats while playing!"
-          )}</p>
-          <div class="notation-key-quick-group">
-            <span class="notation-key-quick-label">${tr("Schlüssel &amp; Umfang für diesen Direktstart:", "Clef &amp; range for quick-start cards:")}</span>
-            <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Schlüssel-Mix", "Mixed Clefs"))}">
-              ${TRAINER_CLEFS.map(tc => `
-                <button type="button" class="k-filter-pill${trainerClefMode === tc.mode ? " active" : ""}" data-notation-trainer-clef="${tc.mode}" aria-pressed="${trainerClefMode === tc.mode}">
-                  ${escapeHtml(tc.label)}
-                </button>
-              `).join("")}
-            </div>
-            <div class="notation-range-row" role="group" aria-label="${escapeHtml(tr("Notensystem", "Musical staff"))}">
-              ${TRAINER_RANGES.map(trng => `
-                <button type="button" class="k-filter-pill${trainerRangeLvl === trng.lvl ? " active" : ""}" data-notation-trainer-lvl="${trng.lvl}" aria-pressed="${trainerRangeLvl === trng.lvl}">
-                  ${escapeHtml(trng.label)}
-                </button>
-              `).join("")}
-            </div>
-          </div>
-          <div class="subpage-nodes-grid">
-            ${KEY_SIGNATURE_CARDS.map(kc => `
-              <button class="subpage-node-btn" data-launch-notation-key="${kc.id}" data-notation-keymode-launch="${kc.keyMode}" data-notation-mode="${trainerClefMode}" data-notation-lvl="${kc.lvl}">
-                <div class="node-circle"></div>
-                <span class="node-title">${kc.title}</span>
-                <span class="node-sub">${kc.sub}</span>
-              </button>
-            `).join("")}
-          </div>
-        </div>
-
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Tonart / Generalvorzeichen wählen", "Choose Key Signature")}</h3>
-          <p class="subpage-section-desc">${tr(
-            "Lege fest, ob Tonarten mit Vorzeichen am Notenanfang stehen sollen – gilt auch für alle Schlüssel-Übungen.",
-            "Set a key signature at the start of the staff — also applies to all clef exercises."
-          )}</p>
-          ${keyToolbarHtml}
-        </div>
-      `;
+      renderNotationKeyTrainerSubpage(container, { ...toolbarCtx, TRAINER_CLEFS, TRAINER_RANGES });
     } else {
-      const intervalSection = ["notation-intervals", "notation-build"].includes(selectedNotType.id);
-      const sec = intervalSection ? {
-        ...selectedNotType, mode: intervalMode,
-        levels: getExerciseModeSpec(intervalMode).levels.map(lvl => ({
-          lvl,
-          title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getNotationIntervalLevelLabel(lvl) }),
-          sub: lvl <= 2 && !isNotationBuildMode(intervalMode) ? tr("Nur die Intervallzahl", "Interval number only")
-            : lvl <= 3 ? tr("Nur leitereigene Töne", "Only notes in the key")
-            : lvl <= 5 ? getLocalizedNotationClefName(lvl === 5 ? "bass" : "treble") + " • ♯ ♭ ♮"
-            : tr("Violin-, Bass- und Altschlüssel", "Treble, bass and alto clefs")
-        }))
-      } : NOTATION_SECTIONS.find(s => s.mode === selectedNotType.id);
-      const isSymbolsSec = sec.mode === "notation-symbols";
-      // Marker der Stufen zeigen den Stand der gerade gewählten Tonart-Gruppe
-      const progressKeyGroup = !isNotationStaffMode(sec.mode) ? "none" : getNotationKeyProgressGroup(selectedKeyMode);
-      const keyGroupAttr = progressKeyGroup === "none" ? "" : ` data-notation-keygroup="${progressKeyGroup}"`;
-      // Einzeltonart gewählt: kurz sagen, zu welcher Gruppe ihr Fortschritt zählt
-      const progressGroupNoteHtml = (progressKeyGroup !== "none" && !isNotationKeyPoolMode(selectedKeyMode))
-        ? `<p class="subpage-section-desc notation-progress-group-note">${escapeHtml(tf(
-            "Fortschritt zählt für: {group}",
-            "Progress counts toward: {group}",
-            { group: getLocalizedNotationKeyModeLabel(progressKeyGroup, false) }
-          ))}</p>`
-        : "";
-      const sectionHeadHtml = !isNotationStaffMode(sec.mode)
-        ? `<h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>`
-        : `<div class="subpage-section-head-row">
-            <h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>
-            <div class="subpage-section-head-trail">
-              <span class="subpage-section-key-pill">${escapeHtml(getLocalizedNotationKeyModeLabel(selectedKeyMode, true))}</span>
-            </div>
-          </div>`;
-      // Melodisch/Harmonisch/Gemischt wie die Dur/Moll-Leiste (renderCategoryTonalitySegment) oben als Segment-Karte
-      const intervalVariantSegmentHtml = intervalSection ? `
-        <div class="notation-key-toolbar category-tonality-toolbar">
-          <div class="notation-key-quick-group">
-            <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Anordnung der Noten", "Note arrangement"))}">
-              ${variants.map(mode => `
-                <button type="button" class="k-filter-pill${intervalMode === mode ? " active" : ""}"
-                  data-read-interval="${mode}" aria-pressed="${intervalMode === mode}">${escapeHtml(getNotationIntervalVariant(mode))}</button>
-              `).join("")}
-            </div>
-          </div>
-        </div>` : "";
-      container.innerHTML = `
-        ${intervalVariantSegmentHtml}
-        <div class="subpage-section">
-          ${sectionHeadHtml}
-          <p class="subpage-section-desc">${sec.desc}</p>
-          ${progressGroupNoteHtml}
-          ${(sec.mode === "notation-rhythm-entry" || sec.mode === "notation-melody-dictation") && !isExplorerModeEnabled() ? renderCategorySwitchCard({
-            id: sec.mode === "notation-rhythm-entry" ? "notationRhythmGuidedDictation" : "notationMelodyGuidedDictation",
-            title: tr("Geführtes Vorspielen", "Guided playback"),
-            sub: tr("Erst alles, dann Takt für Takt, dann wieder alles abspielen", "Play the whole phrase, then each bar, then the whole phrase again"),
-            checked: Boolean(state.settings.rhythmDictationGuided),
-            dataAttr: "data-guided-dictation"
-          }) : ""}
-          <div class="subpage-nodes-grid">
-            ${(sec.levels || NOTATION_DIFFICULTY_CARDS).map(lv => `
-              <button class="subpage-node-btn" data-launch-notation="${sec.mode}" data-notation-lvl="${lv.lvl}"${keyGroupAttr}>
-                <div class="node-circle"></div>
-                <span class="node-title">${lv.title}</span>
-                <span class="node-sub">${lv.sub}</span>
-              </button>
-            `).join("")}
-          </div>
-          ${isSymbolsSec ? `
-            <div class="nts-category-ref-row">
-              <button type="button" class="btn-tool nts-category-ref-btn" data-open-nts-ref="1">
-                ${escapeHtml(tr("Im Wissens-Hub nachschlagen: Vortragszeichen & Symbole →", "Look up in Knowledge Hub: Expression Marks & Symbols →"))}
-              </button>
-            </div>
-          ` : ""}
-        </div>
-
-        ${!isNotationStaffMode(sec.mode) ? "" : `
-          <details class="notation-key-collapse"${notationKeyDrawerOpen ? " open" : ""}>
-            <summary class="notation-key-collapse-summary">
-              <span>${escapeHtml(tr("Tonart / Generalvorzeichen anpassen", "Customize Key Signature"))}</span>
-              <span class="subpage-section-key-pill">${escapeHtml(getLocalizedNotationKeyModeLabel(selectedKeyMode, true))}</span>
-            </summary>
-            <div class="notation-key-collapse-body">${keyToolbarHtml}</div>
-          </details>
-        `}
-      `;
-
-      container.querySelectorAll("[data-read-interval]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          intervalMode = btn.dataset.readInterval;
-          renderNotationCategoryBody();
-          container.querySelector(`[data-read-interval="${intervalMode}"]`)?.focus({ preventScroll: true });
-        });
-      });
-      const detailsEl = container.querySelector(".notation-key-collapse");
-      detailsEl?.addEventListener("toggle", () => {
-        notationKeyDrawerOpen = Boolean(detailsEl.open);
-      });
-      container.querySelectorAll("[data-open-nts-ref]").forEach(btn => {
-        btn.addEventListener("click", () => openKnowledgeRef("notation-symbols", { returnView: "category" }));
-      });
-      bindCategorySwitchCard(container, "[data-guided-dictation]", next => {
-        state.settings.rhythmDictationGuided = next;
-        rememberPracticeProgress();
+      renderNotationDetailSubpage(container, {
+        ...toolbarCtx,
+        selectedNotType,
+        variants,
+        NOTATION_SECTIONS,
+        getIntervalMode: () => intervalMode,
+        setIntervalMode: (next) => { intervalMode = next; },
+        getKeyDrawerOpen: () => notationKeyDrawerOpen,
+        setKeyDrawerOpen: (next) => { notationKeyDrawerOpen = next; },
+        rerender: renderNotationCategoryBody
       });
     }
 
-    container.querySelectorAll("[data-notation-keymode]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.setNotationKeyMode(btn.dataset.notationKeymode);
-        renderNotationCategoryBody();
-      });
-    });
-
-    container.querySelectorAll("[data-notation-trainer-clef]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.settings.notationKeyTrainerClef = TRAINER_CLEFS.some(item => item.mode === btn.dataset.notationTrainerClef)
-          ? btn.dataset.notationTrainerClef
-          : "notation-treble";
-        renderNotationCategoryBody();
-      });
-    });
-
-    container.querySelectorAll("[data-notation-trainer-lvl]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.settings.notationKeyTrainerLevel = Math.max(1, Math.min(3, parseInt(btn.dataset.notationTrainerLvl, 10) || 2));
-        renderNotationCategoryBody();
-      });
-    });
-
-    container.querySelectorAll("[data-launch-notation-key]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.setNotationLevel(btn.dataset.notationMode, btn.dataset.notationLvl, btn.dataset.notationKeymodeLaunch);
-        state.exerciseReturnView = "category";
-        switchView("exercise");
-      });
-    });
-
-    container.querySelectorAll("[data-launch-notation]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const { launchNotation, notationLvl } = btn.dataset;
-        if (isSingMatchMode(launchNotation)) {
-          state.setMode(launchNotation);
-          state.setSingMatchLevel(launchNotation, notationLvl);
-        } else if (isTabMode(launchNotation)) applyModeAndLevelFromConfig({ mode: launchNotation, level: notationLvl });
-        else state.setNotationLevel(launchNotation, notationLvl);
-        state.exerciseReturnView = "category";
-        switchView("exercise");
-      });
-    });
-
-    markBeginnerExerciseNodes(container);
+    bindNotationCategoryCommonEvents(container, { TRAINER_CLEFS, rerender: renderNotationCategoryBody });
   };
 
   renderNotationCategoryBody();
-
 }

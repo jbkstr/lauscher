@@ -407,6 +407,7 @@ function renderHomeQuickMixBar() {
 function markPracticeStarted() {
   if (!state.profile || state.profile.hasPracticed !== false) return;
   state.profile.hasPracticed = true;
+  rememberPracticeProgress();
   saveUserProfile(state.profile);
   state.updateQuickStartLabel();
 }
@@ -506,7 +507,8 @@ function syncHomeFocusHighlights() {
   }
 }
 
-// Einstieg für neue Nutzer: Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
+// Einstieg für neue Nutzer ohne Lernpfad (mit Pfad: getHomeFirstPathStep in js/learning-paths.js):
+// Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
 // mit Stufe 1 des ersten Schwerpunkts statt mit dem App-Standard (Kadenzen). Allround → Intervalle aufwärts,
 // wie der empfohlene Startpunkt im Onboarding.
 const HOME_FRESH_START_BY_CATEGORY = {
@@ -522,11 +524,11 @@ const HOME_FRESH_START_BY_CATEGORY = {
 
 function applyHomeFreshStartSuggestion() {
   const profile = state?.profile;
-  if (!profile || profile.hasPracticed !== false || state.exam?.active) return;
-  // Vor der ersten Übung lässt sich eine Übung nur im Onboarding bewusst wählen („Empfohlener Startpunkt“).
-  // Der App-Standard „cadence“ wird beim Start automatisch als Übungsstand gemerkt und zählt nicht als Wahl.
+  if (!profile || state.exam?.active) return;
+  // Gemerkt wird eine Übung erst, wenn sie geöffnet, in den Kategorien eingestellt oder im Onboarding als
+  // „Empfohlener Startpunkt“ gewählt wurde. Ältere Versionen merkten sich schon beim Start den App-Standard „cadence“.
   const savedMode = profile.practice?.mode;
-  if (savedMode && savedMode !== "cadence") return;
+  if (savedMode && (savedMode !== "cadence" || profile.hasPracticed !== false)) return;
   const explorerHidden = (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled())
     ? EXPLORER_MODE_POLICY.hiddenCategories
     : [];
@@ -2844,6 +2846,8 @@ function applyImportedDisplayPrefs(display) {
 }
 
 // ---------- Profil-Sicherung (Export) ----------
+// iOS-App: „Profil sichern“ (und beschädigte Profilkopien) öffnen direkt das System-Teilen-Menü
+// (z. B. „In Dateien sichern“), ohne in den privaten App-Ordner (DOCUMENTS) zu schreiben.
 // Android-App & mobile Browser mit Web Share: Auswahl zwischen lokalem Speichern
 // (Android: Dokumente/Lauscher/…, Browser: Download) und System-Teilen-Menü.
 // Desktop: direkter lokaler Download mit In-App-Bestätigung.
@@ -2852,6 +2856,13 @@ function getCapacitorNativePlugin(name) {
   const cap = window.Capacitor;
   if (!cap || typeof cap.isNativePlatform !== "function" || !cap.isNativePlatform()) return null;
   return cap.Plugins?.[name] || null;
+}
+
+function isNativeIOSProfileApp() {
+  if (typeof window === "undefined") return false;
+  const cap = window.Capacitor;
+  if (!cap || typeof cap.isNativePlatform !== "function" || !cap.isNativePlatform()) return false;
+  return typeof cap.getPlatform === "function" && cap.getPlatform() === "ios";
 }
 
 // ---------- Speicher-Persistenz (Safari/iOS) ----------
@@ -2988,6 +2999,9 @@ function saveProfileBackupLocally() {
 }
 
 async function saveProfileBackupLocallyNow(json = buildVerifiedProfileBackupJSON(), fileName = getProfileBackupFileName()) {
+  if (isNativeIOSProfileApp()) {
+    return shareProfileBackupNow(json, fileName);
+  }
   hideProfileExportChooser();
   const failMsg = tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again.");
   if (!json) {
@@ -3072,22 +3086,20 @@ async function saveProfileBackupLocallyNow(json = buildVerifiedProfileBackupJSON
 }
 
 function shareProfileBackup() {
-  return runProfileBackupOnce(shareProfileBackupNow);
+  return runProfileBackupOnce(() => shareProfileBackupNow());
 }
 
-async function shareProfileBackupNow() {
+async function shareProfileBackupNow(json = buildVerifiedProfileBackupJSON(), fileName = getProfileBackupFileName()) {
   hideProfileExportChooser();
-  const json = buildVerifiedProfileBackupJSON();
+  const failMsg = tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again.");
   if (!json) {
-    setSpaceBackupStatus(tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again."), true);
+    setSpaceBackupStatus(failMsg, true);
     return;
   }
-  const fileName = getProfileBackupFileName();
   const shareTitle = tr("Lauscher-Profil sichern", "Back up Lauscher profile");
   const sharedMsg = `✓ ${tf("Profil-Sicherung geteilt ({file})", "Profile backup shared ({file})", { file: fileName })}`;
   const sharedToast = `✓ ${tr("Profil-Sicherung geteilt", "Profile backup shared")}`;
   const cancelMsg = tr("Sicherung abgebrochen – es wurde nichts gespeichert.", "Backup cancelled – nothing was saved.");
-  const failMsg = tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again.");
 
   const fsPlugin = getCapacitorNativePlugin("Filesystem");
   const sharePlugin = getCapacitorNativePlugin("Share");
@@ -3103,6 +3115,11 @@ async function shareProfileBackupNow() {
         setSpaceBackupStatus(failMsg, true);
       }
     }
+    return;
+  }
+
+  if (isNativeIOSProfileApp()) {
+    setSpaceBackupStatus(failMsg, true);
     return;
   }
 
@@ -3123,10 +3140,15 @@ async function shareProfileBackupNow() {
   }
 
   // Teilen nicht möglich: lokal speichern (läuft noch im selben Doppeltipp-Schutz)
-  await saveProfileBackupLocallyNow();
+  await saveProfileBackupLocallyNow(json, fileName);
 }
 
 async function exportUserProfileBackup() {
+  if (isNativeIOSProfileApp()) {
+    hideProfileExportChooser();
+    await shareProfileBackup();
+    return;
+  }
   if (canShareProfileBackup()) {
     const chooser = document.getElementById("spaceBackupExportChooser");
     const btn = document.getElementById("exportProfileBtn");
@@ -3331,6 +3353,9 @@ function commitProfileImport(prepared) {
 
     for (const [key, serialized] of writes) {
       localStorage.setItem(key, serialized);
+    }
+    if (typeof notePersistedProfileRaw === "function") {
+      notePersistedProfileRaw(writes[0][1]);
     }
     // Ein beschädigter alter Stand ist damit bewusst ersetzt, es steht keine Kopie mehr aus
     _profileRescuePending = false;
@@ -3602,7 +3627,7 @@ function deleteProfileRescueCopy() {
   if (!copy) return;
   clearProfileRescueCopy();
   // Übernommenen Stand gleich speichern, sonst fiele das beschädigte Profil beim nächsten Start erneut auf
-  saveUserProfile(state.profile);
+  saveUserProfile(state.profile, { forceOverwrite: true });
   renderProfileRescueHint();
   showUndoToast(tr("Kopie gelöscht.", "Copy deleted."), () => {
     try { localStorage.setItem(PROFILE_RESCUE_STORAGE_KEY, copy); } catch (_err) {}
@@ -3742,7 +3767,7 @@ function resetUserProfile() {
   clearProfileRescueCopy();
   const hadStatsOn = isPracticeStatsEnabled();
   storePracticeStatsChoice(false);
-  saveUserProfile(state.profile);
+  saveUserProfile(state.profile, { forceOverwrite: true });
   if (state.customThemeEditor) state.customThemeEditor.open = false;
   if (CUSTOM_THEME_SLOT_IDS.includes(state.settings.theme)) {
     state.settings.theme = "waldlichtung";
@@ -3873,9 +3898,13 @@ function disarmAppResetConfirm() {
 function performFullAppReset() {
   if (isHearingComparisonActive()) setModalVisibility(null);
   if (typeof stopMetronome === "function") stopMetronome();
-  audioEngine?.stopPlayback?.();
-  state.isPlaying = false;
-  updatePlayButtonUI?.(false);
+  if (typeof stopPlayback === "function") {
+    stopPlayback();
+  } else {
+    audioEngine?.stopPlayback?.();
+    state.isPlaying = false;
+    updatePlayButtonUI?.(false);
+  }
 
   state.appResetConfirmArmed = false;
   state.resetConfirmArmed = false;
@@ -3961,12 +3990,76 @@ function performFullAppReset() {
   renderKnowledgeHub();
   pickRandomQuote();
   generateExercise();
-  // generateExercise() legt das Profil neu an – damit ein Neustart mitten im Onboarding
-  // es nicht überspringt, „Onboarding offen“ ausdrücklich speichern
+  // Damit ein Neustart mitten im Onboarding es nicht überspringt, „Onboarding offen“ ausdrücklich speichern
   saveVisualPrefs(state.settings.appearance, state.settings.theme, "de", true, true, false);
 
   setModalVisibility(null);
   switchView("home", { animate: false, skipHistoryPush: true });
   replaceAppHistory(null);
   openFirstRunOnboarding();
+}
+
+// ---------- MULTI-TAB-SCHUTZ (storage-Event, B-19) ----------
+let _crossTabSyncBound = false;
+let _lastCrossTabToastAt = 0;
+
+/**
+ * Verarbeitet Profil-Änderungen aus einem anderen Browser-Tab, damit paralleles Üben
+ * in mehreren Tabs keinen Fortschritt still überschreibt.
+ */
+function handleExternalProfileStorageChange(rawValue) {
+  if (typeof rawValue !== "string" || !rawValue) return false;
+  if (typeof getLastPersistedProfileRaw === "function" && rawValue === getLastPersistedProfileRaw()) {
+    return false;
+  }
+  let incoming = null;
+  try {
+    incoming = readStoredUserProfile(JSON.parse(rawValue));
+  } catch (_err) {
+    return false;
+  }
+  const now = Date.now();
+  const canToast = now - _lastCrossTabToastAt > 4000;
+  const busyInSession = Boolean(state?.exam?.active || state?.customThemeEditor?.open);
+  if (busyInSession) {
+    // Laufende Prüfung oder Theme-Bearbeitung nicht unterbrechen: _lastPersistedProfileJson bleibt bewusst
+    // auf dem eigenen Stand, sodass saveUserProfile() beim nächsten Speichern beide Stände zusammenführt.
+    if (canToast && typeof showAppToast === "function") {
+      _lastCrossTabToastAt = now;
+      showAppToast(tr(
+        "Anderer Tab hat dein Profil geändert – Fortschritt wird beim Speichern zusammengeführt.",
+        "Another tab updated your profile — progress will be merged when saving."
+      ));
+    }
+    return false;
+  }
+  state.profile = incoming;
+  if (typeof notePersistedProfileRaw === "function") notePersistedProfileRaw(rawValue);
+  if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
+  try {
+    if (typeof renderHomeProfileGreeting === "function") renderHomeProfileGreeting();
+    if (typeof renderHomeQuickMixBar === "function") renderHomeQuickMixBar();
+    if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
+    if (state.currentView === "space" && typeof renderProfileAccountView === "function") {
+      renderProfileAccountView();
+    }
+    if (state.currentView === "category" && typeof markExerciseNodeProgress === "function") {
+      const catContent = document.getElementById("categoryPageContent");
+      if (catContent) markExerciseNodeProgress(catContent);
+    }
+  } catch (_syncErr) {}
+  if (canToast && typeof showAppToast === "function") {
+    _lastCrossTabToastAt = now;
+    showAppToast(tr("Profil aus anderem Tab übernommen.", "Profile synced from another tab."));
+  }
+  return true;
+}
+
+function initCrossTabProfileSync() {
+  if (_crossTabSyncBound || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+  _crossTabSyncBound = true;
+  window.addEventListener("storage", (event) => {
+    if (!event || event.key !== PERSONAL_PROFILE_STORAGE_KEY) return;
+    handleExternalProfileStorageChange(event.newValue);
+  });
 }

@@ -596,6 +596,9 @@
   width: 100%;
   position: relative;
   z-index: 4;
+  /* Fokusrahmen zu Beginn eines Schritts, nur bei Bedienung mit der Tastatur (rememberTutorialFocus) */
+  border-radius: var(--radius-sm);
+  outline-offset: 2px;
 }
 
 #centralStageCard.has-tutorial-coach.is-coach-guided > #stageSubtext,

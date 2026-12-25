@@ -450,6 +450,32 @@ const TWO_VOICE_TEMPLATES = Object.freeze([
         ]
       }
     }
+  },
+  {
+    id: "tv5_maj_cross_bar_tie",
+    level: 5,
+    tonality: "major",
+    meterKey: "4/4",
+    keys: ["C", "G", "F", "D", "Bb"],
+    inputMode: "free",
+    requiredVoices: ["upper", "lower"],
+    visibleVoices: [],
+    voices: {
+      upper: {
+        clefId: "treble",
+        bars: [
+          tvBar([tvNote(4, "q"), tvNote(5, "q"), tvNote(4, "q"), tvNote(3, "q", { tie: true })]),
+          tvBar([tvNote(3, "q"), tvNote(2, "q"), tvNote(1, "q"), tvNote(0, "q")])
+        ]
+      },
+      lower: {
+        clefId: "bass",
+        bars: [
+          tvBar([tvNote(0, "h"), tvNote(-1, "q"), tvNote(-2, "q")]),
+          tvBar([tvNote(0, "h"), tvNote(-1, "q"), tvNote(0, "q")])
+        ]
+      }
+    }
   }
 ]);
 
@@ -583,8 +609,8 @@ function validateTwoVoiceTemplate(template, keyCode) {
     const spans = getVoiceDictationSpans(score, id);
     spansByVoice[id] = spans;
 
-    bars.forEach((bar, barIdx) => {
-      const resolved = resolveMelodyDictationBar(score.keySig, bar, { clefId, draftMode: false });
+    const resolvedBars = resolveMelodyDictationBars(score.keySig, bars, { clefId, draftMode: false });
+    resolvedBars.forEach((resolved, barIdx) => {
       resolved.forEach((ev, evIdx) => {
         if (ev.kind === "rest") return;
         const step = ev.note.staffStep;
@@ -595,9 +621,9 @@ function validateTwoVoiceTemplate(template, keyCode) {
           issues.push(`${template.id}/${keyCode}/${id} b${barIdx}n${evIdx}: double accidental ${ev.note.accidental}`);
         }
         if (ev.tiedToNext) {
-          const next = resolved[evIdx + 1];
+          const next = evIdx + 1 < resolved.length ? resolved[evIdx + 1] : resolvedBars[barIdx + 1]?.[0];
           if (!next || next.kind !== "note" || next.note.midi !== ev.note.midi || next.note.staffStep !== ev.note.staffStep) {
-            issues.push(`${template.id}/${keyCode}/${id} b${barIdx}n${evIdx}: invalid intra-bar tie`);
+            issues.push(`${template.id}/${keyCode}/${id} b${barIdx}n${evIdx}: invalid tie`);
           }
         }
       });
@@ -1164,13 +1190,25 @@ function toggleTwoVoiceDot(ex) {
 // Auflösung, Bewertung & gezielte Fehlerführung
 // =====================================================================
 
+function resolveTwoVoiceDraftBars(ex, voiceId, { showSolution = false } = {}) {
+  const { clefId, bars: targetBars } = ex.score.voices[voiceId];
+  const isLocked = isTwoVoiceLocked(ex, voiceId);
+  const rawBars = (showSolution || isLocked) ? targetBars : (ex.editor.drafts[voiceId] || []);
+  const draftMode = !showSolution && !isLocked;
+  if (!rawBars.some(bar => Array.isArray(bar) && bar.some(ev => ev?.kind === "empty"))) {
+    return resolveMelodyDictationBars(ex.keySignatureId, rawBars, { clefId, draftMode });
+  }
+  return rawBars.map((_, idx) => resolveTwoVoiceDraftBar(ex, voiceId, idx, { showSolution }));
+}
+
 function resolveTwoVoiceDraftBar(ex, voiceId, barIdx, { showSolution = false } = {}) {
   const { clefId, bars: targetBars } = ex.score.voices[voiceId];
   const isLocked = isTwoVoiceLocked(ex, voiceId);
-  const rawBar = (showSolution || isLocked) ? targetBars[barIdx] : (ex.editor.drafts[voiceId]?.[barIdx] || []);
+  const rawBars = (showSolution || isLocked) ? targetBars : (ex.editor.drafts[voiceId] || []);
+  const rawBar = rawBars[barIdx] || [];
   const draftMode = !showSolution && !isLocked;
-  if (!rawBar.some(ev => ev?.kind === "empty")) {
-    return resolveMelodyDictationBar(ex.keySignatureId, rawBar, { clefId, draftMode });
+  if (!rawBar.some(ev => ev?.kind === "empty") && !rawBars.some(bar => Array.isArray(bar) && bar.some(ev => ev?.kind === "empty"))) {
+    return resolveMelodyDictationBars(ex.keySignatureId, rawBars, { clefId, draftMode })[barIdx] || [];
   }
   // Taktvorzeichen werden über alle gesetzten Noten des Takts geführt; leere Raster-Slots bleiben neutral.
   const alterations = new Map();
@@ -1192,7 +1230,8 @@ function resolveTwoVoiceDraftBar(ex, voiceId, barIdx, { showSolution = false } =
 
 function detectTwoVoiceOctaveMismatch(score, voiceId, barIdx, draftBar) {
   const { clefId, bars } = score.voices[voiceId];
-  const tSpans = melodyBarToSoundSpans(resolveMelodyDictationBar(score.keySig, bars[barIdx], { clefId, draftMode: false })).spans;
+  const resolvedTargets = resolveMelodyDictationBars(score.keySig, bars, { clefId, draftMode: false });
+  const tSpans = melodyBarToSoundSpans(resolvedTargets[barIdx] || []).spans;
   const dSpans = melodyBarToSoundSpans(resolveMelodyDictationBar(score.keySig, draftBar, { clefId, draftMode: true })).spans;
   if (tSpans.length !== dSpans.length) return false;
   for (let i = 0; i < tSpans.length; i++) {
@@ -1444,7 +1483,9 @@ function playTwoVoicePassage(ex = state.currentExercise, { mode = "full", barInd
       if (state.currentExercise !== ex) return;
       ex.playingBar = null;
       renderTwoVoiceDictationView({ ex });
-      if (!ex.isTutorialDemo && ["correct", "redundant"].includes(ex.entryResult)) {
+      if (ex.isTutorialDemo) {
+        onExerciseTutorialPlaybackEnded(ex);
+      } else if (["correct", "redundant"].includes(ex.entryResult)) {
         scheduleTwoVoiceAdvance(ex, true);
       }
     }
@@ -1564,7 +1605,16 @@ function buildTwoVoiceStaffBand(ex, voiceId, { barIdx, yShift, bandTop, bandHeig
   const { clefId } = ex.score.voices[voiceId];
   const isLocked = isTwoVoiceLocked(ex, voiceId);
   const isActive = !showSolution && ex.editor.activeId === voiceId;
-  const resolved = resolveTwoVoiceDraftBar(ex, voiceId, barIdx, { showSolution });
+  const resolvedAll = resolveTwoVoiceDraftBars(ex, voiceId, { showSolution });
+  const resolved = resolvedAll[barIdx] || [];
+  const lastEv = resolved[resolved.length - 1];
+  const nextFirst = barIdx + 1 < resolvedAll.length ? resolvedAll[barIdx + 1]?.[0] : null;
+  const crossBarTieOut = Boolean(
+    lastEv?.kind === "note" && lastEv.tiedToNext && nextFirst?.kind === "note"
+    && lastEv.note && nextFirst.note
+    && lastEv.note.midi === nextFirst.note.midi && lastEv.note.staffStep === nextFirst.note.staffStep
+  );
+  const crossBarTieIn = Boolean(resolved[0]?.tiedFromPrevBar);
   const sigItems = getNotationKeySignatureSteps(clefId, ex.keySignatureId);
   const sigStartX = startX + 42;
   const sigPitch = sigItems.length > 3 ? 9.2 : 10.2;
@@ -1618,7 +1668,11 @@ function buildTwoVoiceStaffBand(ex, voiceId, { barIdx, yShift, bandTop, bandHeig
       clefId,
       barIdx,
       selectedIndex,
-      interactive: isActive
+      interactive: isActive,
+      crossBarTieIn,
+      crossBarTieOut,
+      barLeftX: headerW,
+      barRightX: headerW + barW
     });
   }
 
@@ -2044,7 +2098,7 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
         btn.dataset.tvBarBtn = String(b);
         btn.textContent = tf("T.{n}", "B.{n}", { n: b + 1 });
         btn.setAttribute("aria-pressed", String(ex.editor.bar === b));
-        btn.setAttribute("aria-label", getTwoVoiceBarLabel(ex, voiceId, b));
+        btn.setAttribute("aria-label", nameWithVisibleText(btn.textContent, getTwoVoiceBarLabel(ex, voiceId, b)));
         btn.addEventListener("click", () => selectTwoVoiceBar(ex, b));
         barGroup.appendChild(btn);
       }

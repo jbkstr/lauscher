@@ -1038,7 +1038,8 @@
 }
 
 [dir="rtl"] .bars-grid .bar-label,
-[dir="rtl"] .metro-beat-state-lbl {
+[dir="rtl"] .metro-beat-state-lbl,
+[dir="rtl"] .k-ratio-chip {
   unicode-bidi: plaintext;
 }
 
@@ -1737,6 +1738,11 @@
     bottom: 0;
     margin-block: auto;
     inset-inline-start: 0.28rem;
+  }
+  /* Karte hier nur 44 px hoch: Sticker muss auch gedreht und beim Posenwechsel hineinpassen */
+  #centralStageCard.is-midi-play:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+    width: 32px;
+    height: 32px;
   }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-sub,
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-main {
@@ -4791,6 +4797,11 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
 }
 
+/* Neben dem Saitennamen ist kein Platz für einen breiteren Kreis */
+.fb-nut-btn.is-wide {
+  font-size: 0.52rem;
+}
+
 /* Töne außerhalb der gewählten Lage: hohl statt durchsichtig, damit der Tonname lesbar bleibt */
 .fb-nut-btn.is-dimmed {
   background-color: var(--fb-nut-bg);
@@ -4860,6 +4871,13 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
   pointer-events: none;
   transition: transform 0.12s ease, opacity 0.14s ease, box-shadow 0.12s ease;
+}
+
+/* Lange Namen wie „Heses“: Der Punkt wird breiter statt die Schrift kleiner */
+.fb-dot.is-wide {
+  width: auto;
+  padding: 0 3px;
+  border-radius: 13px;
 }
 
 .fb-dot.is-root {

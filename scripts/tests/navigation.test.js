@@ -349,6 +349,114 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
 
+  t.test("Kombi-Prüfungen: Zurück (Knopf, Geste/Verlauf & ohne Verlauf) führt erst zur vorherigen Prüfungsübersicht, dann zur Kategorie",
+    { tier: "fast" }, (ctx) => {
+      const { state, dom } = setupDom(ctx);
+      const histState = getLex("appHistoryState");
+      const savedHist = { idx: histState.idx, isApplying: histState.isApplying };
+      try {
+      const historyStack = [];
+      let historyPos = -1;
+      const pushOrReplace = (snap, replace) => {
+        if (replace && historyPos >= 0) historyStack[historyPos] = snap;
+        else {
+          historyStack.splice(historyPos + 1);
+          historyStack.push(snap);
+          historyPos = historyStack.length - 1;
+        }
+        sb.window.history.state = historyStack[historyPos];
+      };
+      sb.window.history = {
+        state: null,
+        pushState(snap) { pushOrReplace(snap, false); },
+        replaceState(snap) { pushOrReplace(snap, true); },
+        back() {
+          if (historyPos <= 0) return;
+          historyPos -= 1;
+          sb.window.history.state = historyStack[historyPos];
+          sb.applyHistorySnapshot(historyStack[historyPos]);
+        },
+        forward() {
+          if (historyPos >= historyStack.length - 1) return;
+          historyPos += 1;
+          sb.window.history.state = historyStack[historyPos];
+          sb.applyHistorySnapshot(historyStack[historyPos]);
+        }
+      };
+      histState.idx = 0;
+      histState.isApplying = false;
+      sb.replaceAppHistory(null);
+
+      // Echter Weg: Startseite → Kategorie (Intervalle) → Prüfungsübersicht (Intervalle) → Kombi-Prüfungen
+      const catCalls = spy("openCategoryPage", (cat) => {
+        state.activeCategory = cat;
+        state.activeCategorySection = null;
+        sb.switchView("category", { skipHistoryPush: true });
+      });
+      state.activeCategory = "interval";
+      sb.switchView("category");
+      sb.openExamSetupPage("interval");
+      const viewExam = dom.el("viewExamSetup");
+      viewExam.scrollTop = 340;
+      sb.openExamSetupPage("mixed");
+
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "mixed");
+      assert.strictEqual(state.examSetupReturnCategory, "interval");
+      assert.strictEqual(viewExam.scrollTop, 0, "Wechsel zu Kombi-Prüfungen beginnt oben");
+      assert.strictEqual(historyStack.length, 4, "Kombi-Prüfungen legt eigenen Verlaufseintrag an");
+      assert.strictEqual(historyStack[2].examSetupCategory, "interval");
+      assert.strictEqual(historyStack[3].examSetupCategory, "mixed");
+      assert.strictEqual(historyStack[3].examSetupReturnCategory, "interval");
+
+      // 1. Zurück (Kopfzeilen-Knopf / Android-Zurück-Taste) → vorherige Prüfungsübersicht (Intervalle), nicht Kategorie
+      assert.strictEqual(sb.handleNativeBackButton(), true);
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "interval");
+      assert.strictEqual(state.examSetupReturnCategory, null);
+      assert.strictEqual(catCalls.length, 0, "erster Schritt zurück darf nicht direkt in die Übungsübersicht springen");
+
+      // Vorwärts im Browserverlauf → wieder Kombi-Prüfungen
+      sb.window.history.forward();
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "mixed");
+      assert.strictEqual(state.examSetupReturnCategory, "interval");
+
+      // Zurück über navigateBackFromUI → wieder Prüfungsübersicht (Intervalle), zweites Zurück → Kategorie
+      sb.navigateBackFromUI();
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "interval");
+      sb.navigateBackFromUI();
+      assert.strictEqual(catCalls.length, 1);
+      assert.strictEqual(catCalls[0][0], "interval");
+
+      // Rückfall ohne History-API: erst zur gemerkten Prüfungsübersicht, ohne Herkunft auf die Startseite
+      sb.window.history = null;
+      histState.idx = 0;
+      catCalls.length = 0;
+      sb.openExamSetupPage("chords");
+      sb.openExamSetupPage("mixed");
+      assert.strictEqual(state.examSetupReturnCategory, "chords");
+      sb.navigateBackFromUI();
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "chords");
+      assert.strictEqual(state.examSetupReturnCategory, null);
+      sb.navigateBackFromUI();
+      assert.strictEqual(catCalls.length, 1);
+      assert.strictEqual(catCalls[0][0], "chords");
+
+      // Direkt ohne vorherige Prüfungsübersicht geöffnete Kombi-Prüfungen fallen ohne Verlauf weiter auf Startseite zurück
+      sb.switchView("home", { skipHistoryPush: true });
+      sb.openExamSetupPage("mixed");
+      assert.strictEqual(state.examSetupReturnCategory, null);
+      sb.navigateBackFromUI();
+      assert.strictEqual(state.currentView, "home");
+      } finally {
+        histState.idx = savedHist.idx;
+        histState.isApplying = savedHist.isApplying;
+      }
+    });
+
   t.test("switchView: jede Ansicht exklusiv sichtbar; Verlassen stoppt die Sitzung der Ansicht genau einmal, Neuzeichnen nicht",
     { tier: "standard" }, (ctx) => {
       const body = functionBody(NAV_SRC(), "switchView");

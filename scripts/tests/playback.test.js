@@ -430,6 +430,59 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems.slice(0, 40), [], problems.slice(0, 40).join("\n"));
   });
 
+  t.test("Bühne: Wer einen eigenen Text zeigt, behält ihn nach einem Stopp (Diktate nach der Einführung)", (ctx) => {
+    const { state } = setup(ctx);
+    const stage = () => ["stageSubtext", "stageMainText", "stageFunctionText"].map(id => sb.document.getElementById(id).textContent);
+    // Reihenfolge wie in renderUI(): erst die gemeinsame Bühne, dann die Ansicht der Übung
+    sb.renderUI = () => {
+      const ex = state.currentExercise;
+      sb.resetCentralStage();
+      sb.getExerciseModeHandler(ex.type, "render")?.({ ex, btnGrid: sb.document.getElementById("degreeButtonsGrid") });
+    };
+    const problems = [];
+    const checked = new Set();
+    for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) {
+      const levels = sb.getExerciseModeSpec(mode).levels || [1];
+      for (const level of levels) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const before = stage();
+        // Das Schließen der Einführung und die Taste „Stopp“ rufen beide stopPlayback() auf
+        sb.stopPlayback();
+        const after = stage();
+        // „STATUS / Bereit“ ist der gemeinsame Ruhetext, der Name wechselt sich dort ab. Der Hinweis darunter bleibt
+        if (before[0] === "STATUS") before[1] = after[1];
+        else checked.add(mode);
+        if (JSON.stringify(after) !== JSON.stringify(before)) problems.push(`${mode} Stufe ${level}: „${before.join(" | ")}“ wird zu „${after.join(" | ")}“`);
+      }
+    }
+    for (const mode of ["notation-two-voice", "cadence-dictation", "voice-listening", "notation-melody-dictation"]) {
+      assert.ok(checked.has(mode), `${mode} zeigt vor dem Abspielen nur „Bereit“`);
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  t.test("Notendiktate: Nach einem Stopp ist kein Takt mehr als laufend markiert", async (ctx) => {
+    const { state, timers } = setup(ctx);
+    // Der Test-DOM kennt keine Selektoren, die markierten Takte stehen deshalb hier
+    const marked = new Set();
+    const query = sb.document.querySelectorAll;
+    sb.document.querySelectorAll = sel => (sel === "#barsGrid .is-playing" ? [...marked].map(el => ({ classList: { remove: () => marked.delete(el) } })) : query.call(sb.document, sel));
+    for (const mode of ["notation-melody-dictation", "notation-rhythm-entry", "notation-two-voice"]) {
+      for (const level of sb.getExerciseModeSpec(mode).levels) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const ex = state.currentExercise;
+        await sb.playSequence();
+        for (let i = 0; i < 200 && ex.playingBar == null; i++) timers.advance(100);
+        assert.equal(ex.playingBar, 0, `${mode} Stufe ${level}: Takt 1 läuft`);
+        marked.add("bar");
+        sb.stopPlayback();
+        assert.deepEqual([ex.playingBar, marked.size], [null, 0], `${mode} Stufe ${level}: nach Stopp`);
+      }
+    }
+  });
+
   t.test("Regression: Nur-Hören mit EQ-Rauschen schaltet Flat → Boost und läuft weiter (listenOnlyCycleToken)", { tier: "standard" }, async (ctx) => {
     // Fehler bis Dez. 2026: playProdEqNoiseSequence nutzte listenOnlyCycleToken, ohne es aus ctx zu lesen →
     // ReferenceError im Timer: Boost wurde nie hörbar, der Nur-Hören-Ablauf blieb stehen.
@@ -559,6 +612,56 @@ module.exports = (t) => {
       off();
       assert.strictEqual(canApply(), true, `${name}: danach wieder erlaubt`);
     }
+  });
+
+  t.test("Einführungen: Nach dem Beispiel gilt es als gehört und „Weiter“ wird zum Hauptknopf, nach einem Stopp nicht", async (ctx) => {
+    const { state, timers } = setup(ctx);
+    const tutorial = getLex("_exTutorial");
+    const problems = [];
+    const groups = new Set();
+    // Beim Neuzeichnen muss der Tastaturfokus im Kasten bleiben: vorher merken, danach zurücksetzen
+    const coach = ctx.dom().el("stageTutorialCoach");
+    const remember = sb.rememberTutorialFocus;
+    let focus = [];
+    sb.rememberTutorialFocus = () => {
+      coach.innerHTML = "";
+      return () => focus.push(coach.innerHTML !== "");
+    };
+    const heardWithin = async (sec) => {
+      for (let i = 0; i < sec * 4 && !tutorial.guidedHeard; i++) {
+        timers.advance(250);
+        await Promise.resolve();
+      }
+      return tutorial.guidedHeard;
+    };
+    try {
+      for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) for (const level of sb.getExerciseModeSpec(mode).levels || [1]) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const group = sb.getTutorialGroupId(state.currentExercise);
+        const recipe = sb.getTutorialRecipe(group);
+        if (!recipe || groups.has(group) || recipe.guided.mode === "rhythm-lupe" || recipe.guided.skipListenAudio) continue;
+        groups.add(group);
+        sb.startGuidedTutorialStep(group, state.currentExercise);
+        // Notenlesen, Singen und MIDI warten nicht auf das Ende, dort steht „Weiter“ gleich bereit
+        if (!recipe.guided.playPrompt) {
+          timers.advance(600);
+          await Promise.resolve();
+          sb.stopPlayback({ preserveStage: true });
+          if (await heardWithin(30)) problems.push(`${group}: gilt nach einem Stopp als gehört`);
+        }
+        focus = [];
+        sb.playGuidedDemoAudio(state.currentExercise, recipe);
+        if (!await heardWithin(60)) problems.push(`${group}: „Weiter“ bleibt nach dem Anhören Nebenknopf`);
+        else if (!focus.length || focus.includes(false)) problems.push(`${group}: Tastaturfokus geht nach dem Anhören verloren`);
+        sb.stopExerciseTutorial();
+      }
+    } finally {
+      sb.stopExerciseTutorial();
+      sb.rememberTutorialFocus = remember;
+    }
+    assert.ok(groups.size > 25 && groups.has("notation-two-voice") && groups.has("tab-chords"), [...groups].join(", "));
+    assert.deepEqual(problems, []);
   });
 
   t.test("Tutorial-Vorspiel: jede Mechanik spielt hörbar und verstummt beim Hintergrund-Stopp sofort", { tier: "standard" }, async (ctx) => {
