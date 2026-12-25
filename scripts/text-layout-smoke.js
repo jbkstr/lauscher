@@ -1313,9 +1313,12 @@
       .sort((a, b) => b.clientHeight - a.clientHeight)[0] || null;
   }
 
+  const FLOATING_BARS = "#appBottomBar, .app-shell > .top-bar";
+
   function isFixedLike(ctx, el) {
     // Schwebende Kapsel unten: Inhalt läuft absichtlich darunter durch, muss sich aber ganz hervorscrollen lassen
-    if (el.closest?.("#appBottomBar")) return true;
+    // (ebenso die Kopfzeile oben, unter der scrollende Ansichten ausblenden)
+    if (el.closest?.(FLOATING_BARS)) return true;
     for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
       const p = ctx.style(cur).position;
       if (p === "fixed" || p === "sticky") return true;
@@ -1358,7 +1361,9 @@
       if (!opaque && !textHit) continue;
       // Fixe/sticky Leiste oben zählt nur ganz oben, unten nur ganz unten im Scrollbereich –
       // sonst lässt sich der Text darunter hervorscrollen.
-      if (scrolling && isFixedLike(ctx, el) && !isFixedLike(ctx, owner)) {
+      // Unter Kopfzeile und Kapsel gilt das auch für Text, der nur seitlich haftet (Saitennamen am Griffbrett).
+      const bar = el.closest(FLOATING_BARS);
+      if (scrolling && (bar ? !bar.contains(owner) : isFixedLike(ctx, el) && !isFixedLike(ctx, owner))) {
         const upper = (r.top + r.bottom) / 2 < ctx.vh / 2;
         if (upper ? !atTop : !atBottom) continue;
       }

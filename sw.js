@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-4d04282922b0";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-b657c001476a";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -165,13 +165,13 @@ const PRECACHE_KEYS = {
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=59e8958884aa",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=09bff5a7e020",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=62f60cadd365",
-  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=031c67220bcf",
+  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=fe531e5b721d",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=5563cd9b994e",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=7a79917eea65",
   "./css/tablature.css": "./css/tablature.css?h=62f3f59b539e",
   "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
-  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=f853342faca5",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=27df687f2d5b",
+  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=84e8b40431d9",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=519c9d8d1e75",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=4f7c738e42a5",
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
@@ -197,7 +197,7 @@ const PRECACHE_KEYS = {
   "./js/phrase-listening.js": "./js/phrase-listening.js?h=eea40943af67",
   "./js/interval-help.js": "./js/interval-help.js?h=2d0c8c3f2bca",
   "./js/tempo-display.js": "./js/tempo-display.js?h=003599b1fb99",
-  "./js/notation-terms.js": "./js/notation-terms.js?h=731222e9da1b",
+  "./js/notation-terms.js": "./js/notation-terms.js?h=2031b53d3887",
   "./js/navigation.js": "./js/navigation.js?h=346a3b39a827",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=72413ca1a8aa",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=8f03b469e122",

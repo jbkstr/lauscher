@@ -7397,6 +7397,70 @@ input[type="range"].metro-mix-slider {
 }
 
 /* ==========================================
+   SUCHFELDER: GLASPILLE MIT LUPE
+   ==========================================
+   Wissen und Notationsseite sehen gleich aus. Rand nach innen,
+   weil die Ansicht seitlich abschneidet. Neue Suchfelder hier ergänzen, Lupe und × aus .knowledge-search-*. */
+.nts-search-wrap {
+  position: relative;
+}
+
+:is(#viewKnowledge, #viewKnowledgeDetail) .knowledge-search-icon {
+  inset-inline-start: 1rem;
+  z-index: 1;
+  color: var(--raccoon-mid);
+}
+
+#viewKnowledge .knowledge-search-input,
+#viewKnowledgeDetail .nts-search-input {
+  border: 0;
+  border-radius: 999px;
+  background: var(--capsule-bg);
+  box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
+  padding: 0.7rem 2.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: transform 420ms var(--glass-spring), box-shadow 200ms ease;
+}
+
+:is(#viewKnowledge .knowledge-search-input, #viewKnowledgeDetail .nts-search-input)::placeholder {
+  color: var(--raccoon-mid);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+:is(#viewKnowledge .knowledge-search-input, #viewKnowledgeDetail .nts-search-input)::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#viewKnowledge .knowledge-search-input:active,
+#viewKnowledgeDetail .nts-search-input:active {
+  transform: scale(1.015);
+  transition-duration: 130ms;
+}
+
+#viewKnowledge .knowledge-search-input:focus,
+#viewKnowledgeDetail .nts-search-input:focus {
+  box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 0 0 2px var(--sage-strong), var(--glass-shadow);
+}
+
+:is(#viewKnowledge, #viewKnowledgeDetail) .knowledge-search-clear {
+  inset-inline-end: 0.5rem;
+  width: 28px;
+  height: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#viewKnowledge .knowledge-search-input, #viewKnowledgeDetail .nts-search-input),
+  :is(#viewKnowledge .knowledge-search-input, #viewKnowledgeDetail .nts-search-input):active {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================
    AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
    ==========================================
    Eigenständiger Abschnitt: Ohne ihn gilt wieder die deckende Fläche aus css/exercise-stage.css. Dichter als die Kapsel,

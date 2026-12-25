@@ -18,7 +18,12 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+**Glas-Design für Kopfzeile, Umschalter, Suchfelder und Auswahlmenüs** (Account 1, Zweig `claude/project-thread-4hrnco`)
+
+- Fertig: alle vier Teile, geprüft. Die Auswahlmenüs sind ein eigener Commit und Abschnitt, falls sie zu viel sind
+- Fehlt: Blick des Nutzers und Ja zum Pull Request. Der nächste Release wartet darauf
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
