@@ -46,6 +46,7 @@ const _midi = {
   nativePlatform: "",        // "android" | "ios" | "macos" | ""
   chipPulseTimer: 0,
   localControlApplied: false,
+  inBackground: false,       // App verlassen bzw. Seite verdeckt: Anschläge ignorieren
   notationChordHeld: new Set()
 };
 
@@ -449,6 +450,8 @@ function clearMidiHeldNotes() {
 // ---------- Local Control (CC 122 = 0 Aus / 127 Ein) ----------
 
 function shouldSilenceExternalKeyboard() {
+  // Im Hintergrund klingt die App nicht mit, das Keyboard muss dann selbst klingen (auch bei neu erkannten Geräten)
+  if (isMidiPausedInBackground()) return false;
   return Boolean(_midi.prefs.enabled && _midi.prefs.appSound && _midi.prefs.localControlOff);
 }
 
@@ -1054,6 +1057,10 @@ async function connectNativeBleDevice(address, name) {
 
 function handleParsedMidiEvent(msg, deviceId, deviceName) {
   if (!msg) return;
+  // Android und Desktop-Browser liefern MIDI auch nach dem Verlassen der App weiter. Neue Anschläge dann verwerfen;
+  // Loslassen (Taste/Pedal) weiter verarbeiten, damit nach der Rückkehr keine Taste als gedrückt hängen bleibt.
+  if (isMidiPausedInBackground() &&
+      (msg.type === "noteon" || (msg.type === "cc" && msg.value >= 64))) return;
   const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
 
   if (msg.type === "cc") {
@@ -1959,7 +1966,12 @@ function syncAllMidiUI(options = {}) {
 
 // ---------- App-Lebenszyklus (Hintergrund / Vordergrund / Start) ----------
 
+function isMidiPausedInBackground() {
+  return _midi.inBackground || (typeof document !== "undefined" && document.visibilityState === "hidden");
+}
+
 function onMidiAppBackground() {
+  _midi.inBackground = true;
   stopNativeBleScan();
   stopWebMidiPollTimer();
   clearMidiHeldNotes();
@@ -1969,6 +1981,7 @@ function onMidiAppBackground() {
 }
 
 function onMidiAppForeground() {
+  _midi.inBackground = false;
   if (!_midi.prefs.enabled) return;
   if (_midi.transport === "native") {
     const plugin = getNativeMidiPlugin();
@@ -2093,6 +2106,10 @@ function initMidiModule() {
   if (typeof window !== "undefined") {
     window.addEventListener("pagehide", () => {
       onMidiAppBackground();
+    });
+    // Aus dem Zurück/Vor-Cache des Browsers wiederhergestellte Seite
+    window.addEventListener("pageshow", (ev) => {
+      if (ev?.persisted) onMidiAppForeground();
     });
     window.addEventListener("focus", () => {
       if (_midi.prefs.enabled && _midi.transport === "web" && _midi.devices.length === 0 &&
