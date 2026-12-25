@@ -256,6 +256,19 @@ module.exports = (t) => {
     assert.equal(sb.finishRhythmTapRound().passed, true);
   });
 
+  t.test("Nachklopfen: Die Toleranz in Millisekunden steht erst ab Stufe 3", (ctx) => {
+    const { state } = setup(ctx);
+    for (const level of [1, 2, 3, 4]) {
+      setModeLevel(state, "rhythm-tap", level);
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      const shown = level >= 3;
+      assert.equal(/±\d+\u00a0ms/.test(sb.getRhythmTapHeaderBadge(ex)), shown, `Kopfzeile Stufe ${level}`);
+      assert.equal(sb.getRhythmTapHeaderBadge(ex).startsWith(ex.meterKey), true);
+      assert.equal(sb.getRhythmTapToleranceText(ex) !== "", shown, `Zeitstrahl Stufe ${level}`);
+    }
+  });
+
   t.test("Nachklopfen: Ein Schlag auf die nächste Eins und gleichmäßig verspäteter Ton kosten nichts", () => {
     const beat = 667;
     const evaluate = (beats, taps, tolerance = 115) =>

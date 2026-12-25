@@ -16241,16 +16241,6 @@ registerColocatedPhrases({
     tr: "Melodiyi dinle",
     ar: "اسمع اللحن"
   },
-  "Melodie anhören und anzeigen (zählt dann nicht mehr für die Serie)": {
-    fr: "Écouter et voir la mélodie (ne compte plus pour la série)",
-    es: "Escuchar y ver la melodía (ya no cuenta para la racha)",
-    it: "Ascolta e guarda la melodia (non conta più per la serie)",
-    pl: "Posłuchaj i zobacz melodię (próba nie liczy się do serii)",
-    uk: "Прослухати й побачити мелодію (спроба не ввійде до серії)",
-    ur: "دھن سنیں اور دیکھیں (یہ کوشش سلسلے میں شمار نہیں ہوگی)",
-    tr: "Melodiyi dinle ve gör (bu deneme seriye sayılmaz)",
-    ar: "اسمع اللحن وشاهده (لن تُحسب المحاولة ضمن السلسلة)"
-  },
   "Sing die {n} Töne nach:": {
     fr: "Rechante les {n} notes :",
     es: "Repite las {n} notas:",

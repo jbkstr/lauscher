@@ -9017,8 +9017,8 @@ registerColocatedStatic({
     ar: "ألوان صوتية وإشارات ونقاط إيقاع"
   },
   "settings.progressHintsShortSub": {
-    de: "Knifflige Paare & Stand auf Kacheln",
-    en: "Tricky pairs & tile progress",
+    de: "Knifflige Paare, Serie & Stand auf Kacheln",
+    en: "Tricky pairs, streak & tile progress",
     fr: "Paires délicates et progrès sur les tuiles",
     es: "Pares difíciles y avance en fichas",
     it: "Coppie difficili e stato sui riquadri",

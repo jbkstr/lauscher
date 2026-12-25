@@ -1077,12 +1077,13 @@ function renderRhythmTapTimeline(ex, res, beatMs) {
     marks += `<path d="M ${x - 4} 14 L ${x + 4} 22 M ${x + 4} 14 L ${x - 4} 22" stroke="var(--status-err)" stroke-width="2.2" stroke-linecap="round"/>`;
   });
 
+  const toleranceText = getRhythmTapToleranceText(ex);
   const legend = `
     <span style="color:var(--sage-strong)">● ${escapeHtml(tr("exakt", "exact"))}</span>
     <span style="color:var(--peach-strong)">● ${escapeHtml(tr("knapp", "close"))}</span>
     <span style="color:var(--status-err-text)">○ ${escapeHtml(tr("verpasst", "missed"))}</span>
     <span style="color:var(--status-err-text)">× ${escapeHtml(tr("zu viel", "extra"))}</span>
-    <span>• ${escapeHtml(tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }))}</span>`;
+    ${toleranceText ? `<span>• ${escapeHtml(toleranceText)}</span>` : ""}`;
   const row = document.createElement("div");
   row.id = "rhythmTapTimeline";
   row.className = "rhythm-tap-timeline";
@@ -1661,8 +1662,8 @@ function syncExerciseTransportButtons(ex, flags) {
     } else if (isSingMatch) {
       if (repeatSpan) repeatSpan.textContent = ex.singTask.promptKind === "start-note" ? tr("Melodie anhören", "Hear melody") : tr("Ziel anhören", "Hear Target");
       repeatBtn.title = isSingSequenceTask(ex.singTask)
-        ? tr("Melodie anhören und anzeigen (zählt dann nicht mehr für die Serie)", "Hear and show the melody (then it no longer counts for your streak)")
-        : tr("Zielton anhören (zählt dann nicht mehr für die Serie)", "Hear the target note (then it no longer counts for your streak)");
+        ? tr("Melodie anhören und anzeigen", "Hear and show the melody")
+        : tr("Zielton anhören", "Hear the target note");
     } else {
       if (repeatSpan) repeatSpan.textContent = tr("Ton nochmal", "Replay Tone");
       repeatBtn.title = tr("Gerade abgefragten Ton nochmal abspielen", "Replay the current target note");
@@ -1818,7 +1819,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
     if (targetBadgeEl) {
       targetBadgeEl.textContent = ex.tapEvaluated
         ? (ex.lastEvaluation?.passed ? tr("Treffer ✓", "Hit ✓") : tr("Nochmal!", "Try Again!"))
-        : `${ex.meterKey} • ±${ex.toleranceMs} ms`;
+        : getRhythmTapHeaderBadge(ex);
     }
     document.getElementById("inputPromptText").textContent = ex.readMode
       ? (ex.blind

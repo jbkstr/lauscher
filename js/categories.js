@@ -507,7 +507,7 @@ function markExerciseNodeProgress(container) {
   if (!container) return;
   enhanceCategoryLevelRows(container);
   if (state.activeCategory === "warmup") syncWarmupCategoryOptions(container);
-  container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge, .node-refresh-chip, .node-refresh-hint").forEach(el => el.remove());
+  container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge, .node-refresh-chip, .node-refresh-hint, .node-variant-note").forEach(el => el.remove());
   container.querySelectorAll(".subpage-node-btn").forEach(btn => btn.classList.remove("is-started", "is-mastered", "is-refresh", "is-next"));
   syncCategoryProgressResetButton(container);
   if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return;
@@ -545,6 +545,8 @@ function markExerciseNodeProgress(container) {
   gridsData.forEach(({ nodes }) => {
     let lastMastered = -1;
     nodes.forEach(({ btn, status, stats }, idx) => {
+      const variantNote = renderMelodyVariantNote(btn);
+      if (variantNote) btn.querySelector(".node-row-body")?.insertAdjacentHTML("beforeend", variantNote);
       if (!status) return;
       if (status === "mastered") lastMastered = idx;
       const refresh = Boolean(primaryRefresh && primaryRefresh.btn === btn);
@@ -671,6 +673,10 @@ function getCategoryProgressResetScopeTitle(container, options = {}) {
       }
       return parts.filter(Boolean).join(" · ");
     }
+  }
+  if (category === "melody" && firstBtn?.dataset?.launchMelody) {
+    const { melodyKey, melodyOctave } = firstBtn.dataset;
+    return [baseTitle, getMelodyKeyModeLabel(melodyKey), getMelodyOctaveModeLabel(melodyOctave)].join(" · ");
   }
   return baseTitle;
 }
@@ -2896,6 +2902,90 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
 
 }
 
+// ---------- MELODIEN: Tonart und Umfang als Umschalter über den sechs Stufen ----------
+// Der Fortschritt zählt je Variante (melody:Tonraum:Tonart:Umfang:Stil). Was in den ausgeblendeten Varianten
+// schon geübt ist, steht deshalb als Zeile an der Stufe (renderMelodyVariantNote).
+
+function getMelodyVariants() {
+  const octaveModes = isExplorerModeEnabled() ? ["single"] : ["single", "multi"];
+  return octaveModes.flatMap(octaveMode => ["fixed", "random"].map(keyMode => ({ keyMode, octaveMode })));
+}
+
+/** Zuletzt gewählte Variante. Mehrere Oktaven gibt es im Entdecker-Modus nicht. */
+function getSelectedMelodyVariant() {
+  return {
+    keyMode: state.settings.melodyKeyMode === "random" ? "random" : "fixed",
+    octaveMode: state.settings.melodyOctaveMode === "multi" && !isExplorerModeEnabled() ? "multi" : "single"
+  };
+}
+
+/** Ohne tonality für alle Stufen zugleich („C-Dur / c-Moll“) */
+function getMelodyKeyModeLabel(keyMode, tonality = null) {
+  if (keyMode === "random") return tr("Zufallstonarten", "Random keys");
+  return (tonality ? [tonality] : ["major", "minor"]).map(t => getKeyDisplayName("C", t)).join(" / ");
+}
+
+function getMelodyOctaveModeLabel(octaveMode) {
+  return octaveMode === "multi" ? tr("Mehrere Oktaven", "Multi-Octave") : tr("1 Oktave", "1 Octave");
+}
+
+function renderMelodyVariantToolbar(variant) {
+  const renderRow = (label, attr, options, current) => `
+    <div class="notation-key-quick-group">
+      <span class="notation-key-quick-label" aria-hidden="true">${escapeHtml(label)}</span>
+      <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(label)}">
+        ${options.map(([id, text]) => `
+          <button type="button" class="k-filter-pill${id === current ? " active" : ""}" ${attr}="${id}" aria-pressed="${id === current}">${escapeHtml(text)}</button>
+        `).join("")}
+      </div>
+    </div>`;
+  const variants = getMelodyVariants();
+  const keyModes = [...new Set(variants.map(v => v.keyMode))];
+  const octaveModes = [...new Set(variants.map(v => v.octaveMode))];
+  return `
+    <div class="notation-key-toolbar melody-variant-toolbar">
+      ${renderRow(tr("Tonart", "Key"), "data-melody-key-mode", keyModes.map(id => [id, getMelodyKeyModeLabel(id)]), variant.keyMode)}
+      ${octaveModes.length > 1
+        ? renderRow(tr("Umfang", "Range"), "data-melody-octave-mode", octaveModes.map(id => [id, getMelodyOctaveModeLabel(id)]), variant.octaveMode)
+        : ""}
+    </div>`;
+}
+
+function bindMelodyVariantToolbar(container, categoryKey, sectionId) {
+  const bindRow = (attr, apply) => {
+    container.querySelectorAll(`[${attr}]`).forEach(btn => {
+      btn.addEventListener("click", () => {
+        const value = btn.getAttribute(attr);
+        const { keyMode, octaveMode } = { ...getSelectedMelodyVariant(), ...apply(value) };
+        state.setMelodyConfig(state.settings.melodyRange, keyMode, octaveMode);
+        openCategoryPage(categoryKey, { sectionId, skipHistoryPush: true });
+        container.querySelector(`[${attr}="${value}"]`)?.focus({ preventScroll: true });
+      });
+    });
+  };
+  bindRow("data-melody-key-mode", keyMode => ({ keyMode }));
+  bindRow("data-melody-octave-mode", octaveMode => ({ octaveMode }));
+}
+
+/** Zeile „Auch geübt: …“ an einer Melodie-Stufe, leer ohne Fortschritt in einer anderen Variante */
+function renderMelodyVariantNote(btn) {
+  const { launchMelody: range, melodyKey, melodyOctave, melodyStyle } = btn?.dataset || {};
+  if (!range) return "";
+  const tonality = MELODY_RANGE_CONFIG[range]?.tonality || "major";
+  const chips = getMelodyVariants()
+    .filter(v => v.keyMode !== melodyKey || v.octaveMode !== melodyOctave)
+    .map(v => ({ ...v, status: getPracticeNodeStatus(`melody:${range}:${v.keyMode}:${v.octaveMode}:${melodyStyle}`) }))
+    .filter(v => v.status)
+    .map(({ keyMode, octaveMode, status }) => {
+      const label = `${getMelodyKeyModeLabel(keyMode, tonality)}, ${getMelodyOctaveModeLabel(octaveMode)}`;
+      return status === "mastered"
+        ? `<span class="node-variant-chip is-mastered">${NODE_MASTERED_CHECK_SVG}${escapeHtml(label)}<span class="visually-hidden"> (${escapeHtml(tr("Sitzt sicher", "Mastered"))})</span></span>`
+        : `<span class="node-variant-chip">${escapeHtml(label)}</span>`;
+    });
+  if (!chips.length) return "";
+  return `<span class="node-variant-note"><span class="visually-hidden">, </span>${escapeHtml(tr("Auch geübt:", "Also practiced:"))} ${chips.join(" ")}</span>`;
+}
+
 function renderMelodyCategoryPage(container, activeSection, categoryKey) {
   const levelsMeta = `${tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("melody").levels.length })} • ${tr("Dur & Moll", "Major & Minor")}`;
   const MELODY_TYPE_ITEMS = [
@@ -2989,23 +3079,6 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     }))
   ];
 
-  const MELODY_VARIANTS = [
-    { keyMode: "fixed",  octave: "single", circle: "circle-sage",  badge: "C • 1", title: tr("C-Dur (1 Oktave)", "C Major (1 Octave)"),              sub: tr("Feste Tonart C-Dur, 1 Oktave", "Fixed key C Major, 1 octave") },
-    { keyMode: "random", octave: "single", circle: "circle-sage",  badge: "? • 1", title: tr("Zufallstonarten (1 Oktave)", "Random Keys (1 Octave)"),  sub: tr("Wechselnde Tonarten, 1 Oktave", "Changing keys, 1 octave") },
-    { keyMode: "fixed",  octave: "multi",  circle: "circle-peach", badge: "C • ∞", title: tr("C-Dur (Mehrere Oktaven)", "C Major (Multi-Octave)"),     sub: tr("Feste Tonart C-Dur, Oktavsprünge", "Fixed key C Major, octave leaps") },
-    { keyMode: "random", octave: "multi",  circle: "circle-lilac", badge: "? • ∞", title: tr("Zufallstonarten (Mehrere Okt.)", "Random Keys (Multi-Octave)"), sub: tr("Wechselnde Tonarten & Oktaven", "Changing keys & octaves") }
-  ];
-
-  function melodyVariantsForRange(range) {
-    if (MELODY_RANGE_CONFIG[range]?.tonality !== "minor") return MELODY_VARIANTS;
-    return MELODY_VARIANTS.map(v => v.keyMode === "random" ? v : {
-      ...v,
-      badge: v.octave === "single" ? "c • 1" : "c • ∞",
-      title: getKeyDisplayName("C", "minor"),
-      sub: v.octave === "single" ? tr("1 Oktave", "1 Octave") : tr("Mehrere Okt.", "Multi-Octave")
-    });
-  }
-
   const selectedMelType = activeSection ? MELODY_TYPE_ITEMS.find(t => t.id === activeSection) : null;
   if (!selectedMelType) {
     state.activeCategorySection = null;
@@ -3057,25 +3130,28 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     }
     state.settings.melodyStyle = selectedMelType.id;
     state.activeCategorySectionTitle = selectedMelType.title;
-    container.innerHTML = MELODY_SECTIONS.map(sec => `
+    const variant = getSelectedMelodyVariant();
+    container.innerHTML = `
+      ${renderMelodyVariantToolbar(variant)}
       <div class="subpage-section">
-        <h3 class="subpage-section-title">${sec.title}</h3>
-        <p class="subpage-section-desc">${getMelodyRangeDesc(sec.range, selectedMelType.id)}</p>
+        <h3 class="subpage-section-title">${escapeHtml(selectedMelType.title)}</h3>
+        <p class="subpage-section-desc">${selectedMelType.desc}</p>
         <div class="subpage-nodes-grid">
-          ${melodyVariantsForRange(sec.range).map(v => `
+          ${MELODY_SECTIONS.map(sec => `
             <button class="subpage-node-btn"
               data-launch-melody="${sec.range}"
-              data-melody-key="${v.keyMode}"
-              data-melody-octave="${v.octave}"
+              data-melody-key="${variant.keyMode}"
+              data-melody-octave="${variant.octaveMode}"
               data-melody-style="${selectedMelType.id}">
-              <div class="node-circle ${v.circle}">${v.badge}</div>
-              <span class="node-title">${v.title}</span>
-              <span class="node-sub">${v.sub}</span>
+              <div class="node-circle"></div>
+              <span class="node-title">${sec.title}</span>
+              <span class="node-sub">${getMelodyRangeDesc(sec.range, selectedMelType.id)}</span>
             </button>
           `).join("")}
         </div>
       </div>
-    `).join("");
+    `;
+    bindMelodyVariantToolbar(container, categoryKey, activeSection);
 
     container.querySelectorAll("[data-launch-melody]").forEach(btn => {
       btn.addEventListener("click", () => {

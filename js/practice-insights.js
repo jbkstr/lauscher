@@ -6,7 +6,7 @@
  *   (Startseite #homeTrickyHint, Konto #spaceTrickyList)
  * - Vergleichs-Drill (state.focusDrill): FOCUS_DRILL_TASKS Aufgaben, in denen die beiden Elemente
  *   bevorzugt drankommen. Greift über pickSessionReviewKey() (js/generators.js) in allen Übungen mit Review-Pool.
- * - Schalter „Fortschrittshinweise“ (profile.showProgressHints) blendet die Knifflig-Hinweise aus.
+ * - Schalter „Fortschrittshinweise“ (profile.showProgressHints) blendet Knifflig-Hinweise, Stufen-Marker und Serie aus.
  */
 "use strict";
 
@@ -1347,6 +1347,7 @@ function setProgressHintsEnabled(enabled) {
   syncProgressHintsSettingsUI();
   renderHomeTrickyHint();
   renderSpaceTrickyList();
+  renderStageStreakUI();
   if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
   if (typeof refreshCategoryNodeProgress === "function") refreshCategoryNodeProgress();
 }

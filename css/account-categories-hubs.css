@@ -3237,6 +3237,39 @@ button.account-row:focus-visible {
   mask: radial-gradient(farthest-side, transparent 48%, #000 50%);
 }
 
+/* Melodien: Fortschritt in den Varianten, die der Umschalter gerade nicht zeigt (auch ohne „Details“) */
+#viewCategory .node-variant-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.55rem;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--raccoon-muted);
+  text-align: start;
+}
+
+#viewCategory .node-variant-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-weight: 700;
+}
+
+#viewCategory .node-variant-chip.is-mastered {
+  color: var(--status-ok-text);
+}
+
+#viewCategory .node-variant-chip svg {
+  flex: none;
+}
+
+#viewCategory .melody-variant-toolbar .notation-key-quick-group:last-child {
+  margin-bottom: 0;
+}
+
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-refresh-hint {
   margin: 0 0 0.6rem;
   padding: 0.6rem 0.85rem;

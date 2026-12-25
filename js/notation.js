@@ -2446,6 +2446,20 @@ function findRhythmTapShift(expectedMs, tapsMs, windowMs, earlyMs, lateMs) {
   return best;
 }
 
+/** Auf Stufe 1 und 2 geht es um den Puls, die Zahl in Millisekunden erscheint erst ab Stufe 3 */
+function isRhythmTapToleranceShown(ex) {
+  return Number(ex?.level) >= 3;
+}
+
+function getRhythmTapToleranceText(ex) {
+  return isRhythmTapToleranceShown(ex) ? tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }) : "";
+}
+
+/** Kopfzeile über dem Klopf-Raster: Taktart, ab Stufe 3 mit Toleranz */
+function getRhythmTapHeaderBadge(ex) {
+  return isRhythmTapToleranceShown(ex) ? `${ex.meterKey} • ±${ex.toleranceMs} ms` : ex.meterKey;
+}
+
 /**
  * Bewertet angetippte Zeitpunkte (ms relativ zum Start der Spieler-Zählzeit) gegen erwartete Zielzeitpunkte.
  * Minimum-Distance-Matching, damit ein leicht verschobener Schlag keine Nachbarn verdrängt.
