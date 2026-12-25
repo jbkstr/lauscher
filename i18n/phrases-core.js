@@ -1184,15 +1184,15 @@ registerColocatedPhrases({
     tr: "Sonsuz döngüyü aç/kapat",
     ar: "تبديل التكرار اللانهائي"
   },
-  "Erkenne den Modus direkt an seiner charakteristischen Reibung (#4, b7, ♮6, b2, b5 oder #7)": {
-    fr: "Reconnaissez chaque mode immédiatement à sa note typique (#4, b7, ♮6, b2, b5 ou #7)",
-    es: "Reconoce cada modo al instante por su nota típica (#4, b7, ♮6, b2, b5 o #7)",
-    it: "Riconosci subito il modo dalla sua nota caratteristica (#4, b7, ♮6, b2, b5 o #7)",
-    pl: "Rozpoznaj tryb bezpośrednio po jego charakterystycznej nucie (#4, b7, ♮6, b2, b5 lub #7)",
-    uk: "Упізнай лад одразу за його характерним звуком (#4, b7, ♮6, b2, b5 або #7)",
-    ur: "ہر موڈ کو اس کے مخصوص امتیازی سُر (#4, b7, ♮6, b2, b5 یا #7) سے فوراً پہچانیں",
-    tr: "Modu doğrudan karakteristik tınısından tanı (#4, b7, ♮6, b2, b5 veya #7)",
-    ar: "تعرّف على النمط مباشرة من احتكاكه المميِّز (#4 أو b7 أو ♮6 أو b2 أو b5 أو #7)"
+  "Erkenne den Modus direkt an seiner charakteristischen Reibung (♯4, ♭7, ♮6, ♭2, ♭5 oder ♯7)": {
+    fr: "Reconnaissez chaque mode immédiatement à sa note typique (♯4, ♭7, ♮6, ♭2, ♭5 ou ♯7)",
+    es: "Reconoce cada modo al instante por su nota típica (♯4, ♭7, ♮6, ♭2, ♭5 o ♯7)",
+    it: "Riconosci subito il modo dalla sua nota caratteristica (♯4, ♭7, ♮6, ♭2, ♭5 o ♯7)",
+    pl: "Rozpoznaj tryb bezpośrednio po jego charakterystycznej nucie (♯4, ♭7, ♮6, ♭2, ♭5 lub ♯7)",
+    uk: "Упізнай лад одразу за його характерним звуком (♯4, ♭7, ♮6, ♭2, ♭5 або ♯7)",
+    ur: "ہر موڈ کو اس کے مخصوص امتیازی سُر (⁦♯4⁩, ⁦♭7⁩, ⁦♮6⁩, ⁦♭2⁩, ⁦♭5⁩ یا ⁦♯7⁩) سے فوراً پہچانیں",
+    tr: "Modu doğrudan karakteristik tınısından tanı (♯4, ♭7, ♮6, ♭2, ♭5 veya ♯7)",
+    ar: "تعرّف على النمط مباشرة من احتكاكه المميِّز (⁦♯4⁩ أو ⁦♭7⁩ أو ⁦♮6⁩ أو ⁦♭2⁩ أو ⁦♭5⁩ أو ⁦♯7⁩)"
   },
   "Erkenne, welcher Akkordton ganz unten im Bass liegt (Grundstellung, 1., 2. oder 3. Umkehrung)": {
     fr: "Identifiez quelle note de l’accord est à la basse (État fondamental, 1er, 2e ou 3e renversement)",
@@ -1684,15 +1684,15 @@ registerColocatedPhrases({
     tr: "I, IV, V ve vi",
     ar: "I وIV وV وvi"
   },
-  "Inkl. Lydisch (I–II) &amp; Phrygisch (i–bII)": {
-    fr: "Incl. Lydien (I–II) &amp; Phrygien (i–bII)",
-    es: "Incl. lidio (I–II) &amp; frigio (i–bII)",
-    it: "Incl. Lidio (I–II) &amp; Frigio (i–bII)",
-    pl: "Wraz z lidyjskim (I–II) i frygijskim (i–bII)",
-    uk: "Включно з лідійським (I–II) та фригійським (i–bII)",
-    ur: "بشمول لِڈین (I–II) اور فریجین (i–bII)",
-    tr: "Lidyen (I–II) &amp; Frigyen (i–bII) dahil",
-    ar: "يشمل الليدي (I–II) &amp; الفريجي (i–bII)"
+  "Inkl. Lydisch (I–II) &amp; Phrygisch (i–♭II)": {
+    fr: "Incl. Lydien (I–II) &amp; Phrygien (i–♭II)",
+    es: "Incl. lidio (I–II) &amp; frigio (i–♭II)",
+    it: "Incl. Lidio (I–II) &amp; Frigio (i–♭II)",
+    pl: "Wraz z lidyjskim (I–II) i frygijskim (i–♭II)",
+    uk: "Включно з лідійським (I–II) та фригійським (i–♭II)",
+    ur: "بشمول لِڈین (I–II) اور فریجین (⁦i–♭II⁩)",
+    tr: "Lidyen (I–II) &amp; Frigyen (i–♭II) dahil",
+    ar: "يشمل الليدي (I–II) &amp; الفريجي (⁦i–♭II⁩)"
   },
   "Inklusive 5/4 (3+2) &amp; 7/8": {
     fr: "Avec 5/4 (3+2) &amp; 7/8",
@@ -4150,15 +4150,15 @@ registerColocatedPhrases({
     tr: "Sub-bastan (63 Hz) parlak tizlere (12 kHz) kadar mutlak frekans hissini geliştir",
     ar: "درّب إحساسك المطلق بالترددات من تحت-الباص (63 Hz) حتى الترددات الهوائية العليا (12 kHz)"
   },
-  "Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–bVII, I–II oder i–bII).": {
-    fr: "Boucles d’accords : deux accords alternent encore et encore et font entendre la couleur d’un mode (p. ex. i–IV, I–bVII, I–II ou i–bII).",
-    es: "Bucles de acordes: dos acordes se alternan una y otra vez y hacen audible el color de un modo (p. ej., i–IV, I–bVII, I–II o i–bII).",
-    it: "Loop di accordi: due accordi si alternano continuamente rendendo udibile il colore di un modo (es. i–IV, I–bVII, I–II o i–bII).",
-    pl: "Zwroty akordowe: dwa akordy wymieniają się raz po raz i pokazują barwę trybu (np. i–IV, I–bVII, I–II lub i–bII).",
-    uk: "Акордові звороти: два акорди чергуються знову й знову та роблять чутним забарвлення ладу (напр. i–IV, I–bVII, I–II або i–bII).",
-    ur: "کارڈ لوپس: دو کارڈز بار بار باری باری بجتے ہیں اور کسی موڈ کا رنگ سنائی دیتا ہے (مثلاً i–IV، I–bVII، I–II یا i–bII)۔",
-    tr: "Akor salınımı: İki akor sürekli dönüşümlü çalarak bir modun rengini duyulur kılar (örn. i–IV, I–bVII, I–II veya i–bII).",
-    ar: "حلقة التآلفات: يتناوب تآلفان باستمرار فيجعلا لون النمط مسموعًا بوضوح (مثل i–IV أو I–bVII أو I–II أو i–bII)."
+  "Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).": {
+    fr: "Boucles d’accords : deux accords alternent encore et encore et font entendre la couleur d’un mode (p. ex. i–IV, I–♭VII, I–II ou i–♭II).",
+    es: "Bucles de acordes: dos acordes se alternan una y otra vez y hacen audible el color de un modo (p. ej., i–IV, I–♭VII, I–II o i–♭II).",
+    it: "Loop di accordi: due accordi si alternano continuamente rendendo udibile il colore di un modo (es. i–IV, I–♭VII, I–II o i–♭II).",
+    pl: "Zwroty akordowe: dwa akordy wymieniają się raz po raz i pokazują barwę trybu (np. i–IV, I–♭VII, I–II lub i–♭II).",
+    uk: "Акордові звороти: два акорди чергуються знову й знову та роблять чутним забарвлення ладу (напр. i–IV, I–♭VII, I–II або i–♭II).",
+    ur: "کارڈ لوپس: دو کارڈز بار بار باری باری بجتے ہیں اور کسی موڈ کا رنگ سنائی دیتا ہے (مثلاً i–IV، ⁦I–♭VII⁩، I–II یا ⁦i–♭II⁩)۔",
+    tr: "Akor salınımı: İki akor sürekli dönüşümlü çalarak bir modun rengini duyulur kılar (örn. i–IV, I–♭VII, I–II veya i–♭II).",
+    ar: "حلقة التآلفات: يتناوب تآلفان باستمرار فيجعلا لون النمط مسموعًا بوضوح (مثل i–IV أو ⁦I–♭VII⁩ أو I–II أو ⁦i–♭II⁩)."
   },
   "Umkehrungen": {
     fr: "Renversements",
@@ -7441,15 +7441,15 @@ registerColocatedPhrases({
     tr: "Değişen hedef ölçüyle (1–4) V7, V/V ve N6 dahil 8 derece",
     ar: "8 درجات تشمل V7 وV/V وN6 مع مازورة هدف متغيّرة (1–4)"
   },
-  "Moll-ii–V (iiø7), bII7, zufälliger Takt & alle 12 Tonarten": {
-    fr: "ii–V mineur (iiø7), bII7, mesure aléatoire et les 12 tonalités",
-    es: "ii–V menor (iiø7), bII7, compás aleatorio y las 12 tonalidades",
-    it: "ii–V minore (iiø7), bII7, battuta casuale e tutte le 12 tonalità",
-    pl: "Molowe ii–V (iiø7), bII7, losowy takt i wszystkie 12 tonacji",
-    uk: "Мінорне ii–V (iiø7), bII7, випадковий такт і всі 12 тональностей",
-    ur: "مائنر ii–V (iiø7)، bII7، بے ترتیب بار اور تمام 12 اسکیلز",
-    tr: "Minör ii–V (iiø7), bII7, rastgele ölçü ve tüm 12 tonalite",
-    ar: "ii–V الصغير (iiø7)، bII7، مازورة عشوائية وجميع السلالم الـ 12"
+  "Moll-ii–V (iiø7), ♭II7, zufälliger Takt & alle 12 Tonarten": {
+    fr: "ii–V mineur (iiø7), ♭II7, mesure aléatoire et les 12 tonalités",
+    es: "ii–V menor (iiø7), ♭II7, compás aleatorio y las 12 tonalidades",
+    it: "ii–V minore (iiø7), ♭II7, battuta casuale e tutte le 12 tonalità",
+    pl: "Molowe ii–V (iiø7), ♭II7, losowy takt i wszystkie 12 tonacji",
+    uk: "Мінорне ii–V (iiø7), ♭II7, випадковий такт і всі 12 тональностей",
+    ur: "مائنر ii–V (iiø7)، ⁦♭II7⁩، بے ترتیب بار اور تمام 12 اسکیلز",
+    tr: "Minör ii–V (iiø7), ♭II7, rastgele ölçü ve tüm 12 tonalite",
+    ar: "ii–V الصغير (iiø7)، ⁦♭II7⁩، مازورة عشوائية وجميع السلالم الـ 12"
   },
   "Intervalle über Grundton-Fläche": {
     fr: "Intervalles sur nappe de fondamentale",

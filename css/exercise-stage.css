@@ -1541,6 +1541,15 @@
   max-width: 100%;
 }
 
+/* Kadenzen: Namen wie „Doppeldominante“ und „Leitton im Bass“ stehen in schmalen Kacheln zweizeilig statt mit „…“ */
+.degrees-grid.grid-cadence .degree-label {
+  white-space: normal;
+  text-overflow: clip;
+  text-align: center;
+  line-height: 1.1;
+  font-size: 0.75rem;
+}
+
 .degree-step {
   font-size: 0.72rem;
   font-weight: 700;

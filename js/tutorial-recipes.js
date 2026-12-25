@@ -2993,7 +2993,7 @@ Object.assign(TUTORIAL_RECIPES, {
           {
             id: "lydian",
             tone: "peach",
-            title: isCad ? tr("Dorisch (Moll + helles IV)", "Dorian (Minor + bright IV)") : tr("Lydisch (Dur mit #4)", "Lydian (Major with #4)"),
+            title: isCad ? tr("Dorisch (Moll + helles IV)", "Dorian (Minor + bright IV)") : tr("Lydisch (Dur mit ♯4)", "Lydian (Major with ♯4)"),
             sub: isCad ? tr("cool & hoffnungsvoll", "cool & hopeful") : tr("schwebend & magisch (Filmmusik)", "dreamy & magical (film score)"),
             play: () => isCad ? playPendel(["C4", "Eb4", "G4"], ["F4", "A4", "C5"]) : playScale(["C4", "D4", "E4", "F#4", "G4", "A4", "B4", "C5"])
           }
@@ -3002,7 +3002,7 @@ Object.assign(TUTORIAL_RECIPES, {
       trickTitle: () => tr("Dein Modus-Trick", "Your mode trick"),
       tricks: () => [
         tr("Erst Dur oder Moll trennen: Klingt die Basis hell (Dur-Familie) oder weich/dunkel (Moll-Familie)?", "Split major vs. minor first: is the base bright or soft/dark?"),
-        tr("Dann den Farbton hören: z. B. schwebende #4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).", "Then spot the color tone: dreamy #4 (Lydian), bluesy ♭7 (Mixolydian), or bright 6 (Dorian).")
+        tr("Dann den Farbton hören: z. B. schwebende ♯4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).", "Then spot the color tone: dreamy ♯4 (Lydian), bluesy ♭7 (Mixolydian), or bright 6 (Dorian).")
       ],
       startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },

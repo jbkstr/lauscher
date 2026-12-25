@@ -940,11 +940,11 @@ const SOLFEGE_SCALE_STEPS = [
 const SOLFEGE_MINOR_SCALE_STEPS = [
   { key: "Do_low",  syllable: "Do",  label: "Grundton (Do)",        semitones: 0,  resolveOffsets: [0] },
   { key: "Re",      syllable: "Re",  label: "2. Stufe (Re → Do)",   semitones: 2,  resolveOffsets: [2, 0] },
-  { key: "Me",      syllable: "Me",  label: "b3. Stufe (Me → Do)",  semitones: 3,  resolveOffsets: [3, 2, 0] },
+  { key: "Me",      syllable: "Me",  label: "♭3. Stufe (Me → Do)",  semitones: 3,  resolveOffsets: [3, 2, 0] },
   { key: "Fa",      syllable: "Fa",  label: "4. Stufe (Fa → Do)",   semitones: 5,  resolveOffsets: [5, 3, 2, 0] },
   { key: "Sol",     syllable: "Sol", label: "5. Stufe (Sol → Do)",  semitones: 7,  resolveOffsets: [7, 8, 10, 12] },
-  { key: "Le",      syllable: "Le",  label: "b6. Stufe (Le → Do)",  semitones: 8,  resolveOffsets: [8, 10, 12] },
-  { key: "Te",      syllable: "Te",  label: "b7. Stufe (Te → Do)",  semitones: 10, resolveOffsets: [10, 12] },
+  { key: "Le",      syllable: "Le",  label: "♭6. Stufe (Le → Do)",  semitones: 8,  resolveOffsets: [8, 10, 12] },
+  { key: "Te",      syllable: "Te",  label: "♭7. Stufe (Te → Do)",  semitones: 10, resolveOffsets: [10, 12] },
   { key: "Do_high", syllable: "Do",  label: "Obere Tonika (Do)",    semitones: 12, resolveOffsets: [12] }
 ];
 
@@ -1362,44 +1362,44 @@ const HARMONIC_DATA = {
     "I":     { roman: "I",     label: "Tonika",           short: "Tonika",     semitones: 0,  type: "maj",  bassOffset: 0 },
     "I7":    { roman: "I7",    label: "Tonika-Dom.7",     short: "I7",         semitones: 0,  type: "dom7", bassOffset: 0 },
     "Imaj7": { roman: "Imaj7", label: "Tonika-Maj7",      short: "Imaj7",      semitones: 0,  type: "maj7", bassOffset: 0 },
-    "ii":    { roman: "ii",    label: "Moll-Subdom.",     short: "ii (Moll)",  semitones: 2,  type: "min",  bassOffset: 2 },
-    "iii":   { roman: "iii",   label: "Moll-Mediante",    short: "iii (Moll)", semitones: 4,  type: "min",  bassOffset: 4 },
+    "ii":    { roman: "ii",    label: "Subdominant-Parallele", semitones: 2,  type: "min",  bassOffset: 2 },
+    "iii":   { roman: "iii",   label: "Dominant-Parallele", semitones: 4,  type: "min",  bassOffset: 4 },
     "III7":  { roman: "III7",  label: "Zwischendom. III", short: "III7",       semitones: 4,  type: "dom7", bassOffset: 4 },
     "IV":    { roman: "IV",    label: "Subdominante",     short: "Subdom.",    semitones: 5,  type: "maj",  bassOffset: 5 },
     "IV7":   { roman: "IV7",   label: "Subdom.-Dom.7",    short: "IV7",        semitones: 5,  type: "dom7", bassOffset: 5 },
-    "iv":    { roman: "iv",    label: "Moll-Subdom.",     short: "iv (Moll)",  semitones: 5,  type: "min",  bassOffset: 5 },
+    "iv":    { roman: "iv",    label: "Moll-Subdominante", semitones: 5,  type: "min",  bassOffset: 5 },
     "V":     { roman: "V",     label: "Dominante",        short: "Dominante",  semitones: 7,  type: "maj",  bassOffset: 7 },
     "V7":    { roman: "V7",    label: "Dominant-7",       short: "Dom. 7",     semitones: 7,  type: "dom7", bassOffset: 7 },
     "Vsus4": { roman: "Vsus4", label: "Dom.-Vorhalt",     short: "Vsus4",      semitones: 7,  type: "sus4", bassOffset: 7 },
-    "vi":    { roman: "vi",    label: "Moll-Parallele",   short: "Moll-Par.",  semitones: 9,  type: "min",  bassOffset: 9 },
-    "bVI":   { roman: "bVI",   label: "Modal-bVI",        short: "bVI",        semitones: 8,  type: "maj",  bassOffset: 8 },
-    "bVII":  { roman: "bVII",  label: "Modal-bVII",       short: "bVII",       semitones: 10, type: "maj",  bassOffset: 10 },
-    "V/V":   { roman: "V/V",   label: "Doppeldom.",       short: "V/V",        semitones: 2,  type: "maj",  bassOffset: 2 },
-    "bII7":  { roman: "bII7",  label: "Tritonussub.",     short: "bII7 (Sub)", semitones: 1,  type: "dom7", bassOffset: 1 },
+    "vi":    { roman: "vi",    label: "Tonika-Parallele", semitones: 9,  type: "min",  bassOffset: 9 },
+    "bVI":   { roman: "♭VI",   label: "Modal-♭VI",        short: "♭VI",        semitones: 8,  type: "maj",  bassOffset: 8 },
+    "bVII":  { roman: "♭VII",  label: "Modal-♭VII",       short: "♭VII",       semitones: 10, type: "maj",  bassOffset: 10 },
+    "V/V":   { roman: "V/V",   label: "Doppeldominante", semitones: 2,  type: "maj",  bassOffset: 2 },
+    "bII7":  { roman: "♭II7",  label: "Tritonussubstitution", semitones: 1,  type: "dom7", bassOffset: 1 },
 
     // Stufen für Moll-Kadenzen (Funktionsbezeichnungen bezogen auf die Moll-Tonika)
     "i":     { roman: "i",     label: "Moll-Tonika",      short: "Tonika",     semitones: 0,  type: "min",  bassOffset: 0 },
-    "iio":   { roman: "ii°",   label: "Verminderte II",   short: "ii° (verm.)", semitones: 2, type: "dim",  bassOffset: 2 },
-    "ii7b5": { roman: "iiø7",  label: "Halbverminderte II", short: "iiø7",     semitones: 2,  type: "m7b5", bassOffset: 2 },
-    "III":   { roman: "III",   label: "Dur-Parallele",    short: "Dur-Par.",   semitones: 3,  type: "maj",  bassOffset: 3 },
-    "v":     { roman: "v",     label: "Moll-Dominante",   short: "v (Moll)",   semitones: 7,  type: "min",  bassOffset: 7 },
-    "VI":    { roman: "VI",    label: "VI. Stufe (Dur)",  short: "VI",         semitones: 8,  type: "maj",  bassOffset: 8 },
-    "VII":   { roman: "VII",   label: "VII. Stufe (Dur)", short: "VII",        semitones: 10, type: "maj",  bassOffset: 10 },
-    "N6":    { roman: "N6",    label: "Neapolitaner (♭II⁶)", short: "N6",      semitones: 1,  type: "maj",  bassOffset: 5 },
+    "iio":   { roman: "ii°",   label: "Verminderte II", semitones: 2, type: "dim",  bassOffset: 2 },
+    "ii7b5": { roman: "iiø7",  label: "Halbverminderte II", semitones: 2,  type: "m7b5", bassOffset: 2 },
+    "III":   { roman: "III",   label: "Tonika-Parallele", semitones: 3,  type: "maj",  bassOffset: 3 },
+    "v":     { roman: "v",     label: "Moll-Dominante", semitones: 7,  type: "min",  bassOffset: 7 },
+    "VI":    { roman: "VI",    label: "Tonika-Gegenklang", semitones: 8,  type: "maj",  bassOffset: 8 },
+    "VII":   { roman: "VII",   label: "Dominant-Parallele", semitones: 10, type: "maj",  bassOffset: 10 },
+    "N6":    { roman: "N6",    label: "Neapolitaner (♭II⁶)", semitones: 1,  type: "maj",  bassOffset: 5 },
 
     // B6: Kadenz-Umkehrungen (Stufe 5 und Schlussarten). bassOffset = Basston über der Tonika,
     // upper = Oberstimmen über dem Akkordgrundton (Grundlage für den Satz: keine Leitton- oder
     // Terzverdopplung im Sextakkord, im Quartsextvorhalt die Quinte verdoppelt).
     "I6":    { roman: "I⁶",    label: "Tonika-Sextakkord", short: "Terz im Bass",  semitones: 0,  type: "maj",  bassOffset: 4,  upper: [0, 7, 12], upperAlt: [0, 7, 19] },
     "I64":   { roman: "I⁶₄",   label: "Quartsextvorhalt",  short: "Quinte im Bass", semitones: 0, type: "maj",  bassOffset: 7,  upper: [0, 4, 7] },
-    "ii6":   { roman: "ii⁶",   label: "Subdominant-Sextakkord", short: "ii⁶",      semitones: 2,  type: "min",  bassOffset: 5,  upper: [0, 3, 7] },
-    "ii65":  { roman: "ii⁶₅",  label: "Subdominante mit Sixte ajoutée", short: "ii⁶₅", semitones: 2, type: "m7", bassOffset: 5, upper: [0, 7, 10] },
+    "ii6":   { roman: "ii⁶",   label: "Subdominant-Sextakkord", semitones: 2,  type: "min",  bassOffset: 5,  upper: [0, 3, 7] },
+    "ii65":  { roman: "ii⁶₅",  label: "Subdominante mit Sixte ajoutée", semitones: 2, type: "m7", bassOffset: 5, upper: [0, 7, 10] },
     "V6":    { roman: "V⁶",    label: "Dominant-Sextakkord", short: "Leitton im Bass", semitones: 7, type: "maj", bassOffset: 11, upper: [0, 7, 12], upperAlt: [0, 7, 19] },
-    "V65":   { roman: "V⁶₅",   label: "Dominant-Quintsextakkord", short: "V⁶₅",    semitones: 7,  type: "dom7", bassOffset: 11, upper: [0, 7, 10] },
+    "V65":   { roman: "V⁶₅",   label: "Dominant-Quintsextakkord", semitones: 7,  type: "dom7", bassOffset: 11, upper: [0, 7, 10] },
     "i6":    { roman: "i⁶",    label: "Moll-Tonika-Sextakkord", short: "Terz im Bass", semitones: 0, type: "min", bassOffset: 3, upper: [0, 7, 12], upperAlt: [0, 7, 19] },
     "i64":   { roman: "i⁶₄",   label: "Quartsextvorhalt (Moll)", short: "Quinte im Bass", semitones: 0, type: "min", bassOffset: 7, upper: [0, 3, 7] },
-    "iio6":  { roman: "ii°⁶",  label: "Verminderter Sextakkord", short: "ii°⁶",    semitones: 2,  type: "dim",  bassOffset: 5,  upper: [0, 3, 6] },
-    "ii7b5_65": { roman: "iiø⁶₅", label: "Halbverminderter Quintsextakkord", short: "iiø⁶₅", semitones: 2, type: "m7b5", bassOffset: 5, upper: [0, 6, 10] }
+    "iio6":  { roman: "ii°⁶",  label: "Verminderter Sextakkord", semitones: 2,  type: "dim",  bassOffset: 5,  upper: [0, 3, 6] },
+    "ii7b5_65": { roman: "iiø⁶₅", label: "Halbverminderter Quintsextakkord", semitones: 2, type: "m7b5", bassOffset: 5, upper: [0, 6, 10] }
   },
 
   intervals: {
@@ -2501,49 +2501,49 @@ const MODES_TRAINING_DATA = {
   },
   "dorian": {
     key: "dorian", degree: 2, roman: "Dorisch", short: "Moll mit ♮6",
-    label: "Dorisch (1 2 b3 4 5 6 b7)",
+    label: "Dorisch (1 2 ♭3 4 5 6 ♭7)",
     intervals: [0, 2, 3, 5, 7, 9, 10, 12],
     charTurn: [0, 3, 7, 9, 10, 7],
     vampOffsets: [[0, 3, 7, 10], [5, 9, 12]]
   },
   "phrygian": {
-    key: "phrygian", degree: 3, roman: "Phrygisch", short: "Moll mit b2",
-    label: "Phrygisch (1 b2 b3 4 5 b6 b7)",
+    key: "phrygian", degree: 3, roman: "Phrygisch", short: "Moll mit ♭2",
+    label: "Phrygisch (1 ♭2 ♭3 4 5 ♭6 ♭7)",
     intervals: [0, 1, 3, 5, 7, 8, 10, 12],
     charTurn: [0, 3, 7, 8, 1, 0],
     vampOffsets: [[0, 3, 7], [1, 5, 8]]
   },
   "lydian": {
-    key: "lydian", degree: 4, roman: "Lydisch", short: "Dur mit #4",
-    label: "Lydisch (1 2 3 #4 5 6 7)",
+    key: "lydian", degree: 4, roman: "Lydisch", short: "Dur mit ♯4",
+    label: "Lydisch (1 2 3 ♯4 5 6 7)",
     intervals: [0, 2, 4, 6, 7, 9, 11, 12],
     charTurn: [0, 4, 7, 6, 7, 11],
     vampOffsets: [[0, 4, 7, 11], [2, 6, 9]]
   },
   "mixolydian": {
-    key: "mixolydian", degree: 5, roman: "Mixolydisch", short: "Dur mit b7",
-    label: "Mixolydisch (1 2 3 4 5 6 b7)",
+    key: "mixolydian", degree: 5, roman: "Mixolydisch", short: "Dur mit ♭7",
+    label: "Mixolydisch (1 2 3 4 5 6 ♭7)",
     intervals: [0, 2, 4, 5, 7, 9, 10, 12],
     charTurn: [0, 4, 7, 10, 9, 7],
     vampOffsets: [[0, 4, 7], [-2, 2, 5]]
   },
   "aeolian": {
-    key: "aeolian", degree: 6, roman: "Äolisch", short: "Natürliches Moll (b6, b7)",
-    label: "Äolisch (1 2 b3 4 5 b6 b7)",
+    key: "aeolian", degree: 6, roman: "Äolisch", short: "Natürliches Moll (♭6, ♭7)",
+    label: "Äolisch (1 2 ♭3 4 5 ♭6 ♭7)",
     intervals: [0, 2, 3, 5, 7, 8, 10, 12],
     charTurn: [0, 3, 7, 8, 7, 10],
     vampOffsets: [[0, 3, 7], [-4, 0, 3]]
   },
   "locrian": {
-    key: "locrian", degree: 7, roman: "Lokrisch", short: "Moll mit b2 & b5",
-    label: "Lokrisch (1 b2 b3 4 b5 b6 b7)",
+    key: "locrian", degree: 7, roman: "Lokrisch", short: "Moll mit ♭2 & ♭5",
+    label: "Lokrisch (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)",
     intervals: [0, 1, 3, 5, 6, 8, 10, 12],
     charTurn: [0, 3, 6, 1, 0],
     vampOffsets: [[0, 3, 6, 10], [1, 5, 8]]
   },
   "harm_minor": {
-    key: "harm_minor", roman: "Harm. Moll", short: "Moll mit #7",
-    label: "Harmonisch Moll (b6 & Leitton 7)",
+    key: "harm_minor", roman: "Harm. Moll", short: "Moll mit ♯7",
+    label: "Harmonisch Moll (♭6 & Leitton 7)",
     intervals: [0, 2, 3, 5, 7, 8, 11, 12],
     charTurn: [0, 3, 7, 8, 11, 12],
     vampOffsets: [[0, 3, 7], [7, 11, 14, 17]]
@@ -2606,6 +2606,41 @@ const DEGREE_FUNCTION_SYMBOLS = Object.freeze({
   "i6": "t₃", "i64": "D⁶₄", "iio6": "s⁶", "ii7b5_65": "s⁶₅"
 });
 
+/**
+ * Zweite Zeile unter dem Symbol einer Kadenz-Stufe: Sie erklärt es, statt es zu wiederholen („V/V“ → „Doppeldominante“).
+ * Dur und Moll getrennt: Die Tonika-Parallele ist in Dur vi (Tp), in Moll III (tP). Namen wie im Nashville-Werkzeug und
+ * passend zu den Symbolen oben.
+ */
+function getDegreeCaption(degKey) {
+  switch (degKey) {
+    case "ii":    return tr("Subdom.-Parallele", "Supertonic");
+    case "iii":   return tr("Dominant-Parallele", "Mediant");
+    case "vi":    return tr("Tonika-Parallele", "Relative minor");
+    case "iv":    return tr("Moll-Subdom.", "Minor subdom.");
+    case "V/V":   return tr("Doppeldominante", "Secondary dominant");
+    case "bII7":  return tr("Tritonussubstitution", "Tritone substitution");
+    case "iio":   return tr("Vermindert", "Diminished");
+    case "ii7b5": return tr("Halbvermindert", "Half-diminished");
+    case "III":   return tr("Tonika-Parallele", "Relative major");
+    case "v":     return tr("Moll-Dominante", "Minor dominant");
+    case "VI":    return tr("Tonika-Gegenklang", "Submediant");
+    case "VII":   return tr("Dominant-Parallele", "Subtonic");
+    case "N6":    return tr("Neapolitaner", "Neapolitan");
+    // Umkehrungen nennen wie I⁶ und V⁶ den Ton im Bass
+    case "ii6":
+    case "ii65":
+    case "iio6":
+    case "ii7b5_65": return getLocalizedDegreeDef("I6").short;
+    case "V65":      return getLocalizedDegreeDef("V6").short;
+    default:         return "";
+  }
+}
+
+/** Weicher Trennstrich für lange Zusammensetzungen: „Doppel-dominante“ steht in schmalen Kacheln zweizeilig. */
+function addCaptionBreak(caption) {
+  return caption.replace(/^(Doppel|Tritonus|Halb|Neapo)(?=[a-z])/, "$1\u00ad");
+}
+
 const HARMONY_LABEL_MODES = Object.freeze(["roman", "functions"]);
 
 function isHarmonyFunctionLabelsActive() {
@@ -2615,8 +2650,9 @@ function isHarmonyFunctionLabelsActive() {
 /** Anzeige-Symbol einer Kadenz-Stufe gemäß Einstellung (römisch oder Funktion); Schlüssel bleibt intern. */
 function formatDegreeDisplaySymbol(degKey, romanFallback = null) {
   const roman = romanFallback || HARMONIC_DATA.degrees[degKey]?.roman || String(degKey || "");
-  if (!isHarmonyFunctionLabelsActive()) return roman;
-  return DEGREE_FUNCTION_SYMBOLS[degKey] || roman;
+  if (isHarmonyFunctionLabelsActive() && DEGREE_FUNCTION_SYMBOLS[degKey]) return DEGREE_FUNCTION_SYMBOLS[degKey];
+  // In Urdu/Arabisch rückte ein führendes ♭ sonst hinter die Stufe
+  return roman.startsWith("♭") && ["ur", "ar"].includes(getAppLanguage()) ? `\u2066${roman}\u2069` : roman;
 }
 
 // ---------- B6: Schlussarten ----------

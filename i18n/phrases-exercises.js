@@ -14050,9 +14050,9 @@ registerColocatedPhrases({
     fr: "Dorien (Mineur + IV lumineux)", es: "Dórico (Menor + IV luminoso)", it: "Dorico (Minore + IV luminoso)", pl: "Dorycka (Moll + jasne IV)",
     uk: "Дорійський (Мінор + світлий IV)", ur: "ڈورین (مائنر + روشن IV)", tr: "Doryen (Minör + parlak IV)", ar: "دوري (صغير + IV مشرق)"
   },
-  "Lydisch (Dur mit #4)": {
-    fr: "Lydien (Majeur avec #4)", es: "Lidio (Mayor con #4)", it: "Lidio (Maggiore con #4)", pl: "Lidyjska (Dur z #4)",
-    uk: "Лідійський (Мажор із #4)", ur: "لیڈین (#4 کے ساتھ میجر)", tr: "Lidyen (#4’lü Majör)", ar: "ليدي (كبير مع #4)"
+  "Lydisch (Dur mit ♯4)": {
+    fr: "Lydien (Majeur avec ♯4)", es: "Lidio (Mayor con ♯4)", it: "Lidio (Maggiore con ♯4)", pl: "Lidyjska (Dur z ♯4)",
+    uk: "Лідійський (Мажор із ♯4)", ur: "لیڈین (⁦♯4⁩ کے ساتھ میجر)", tr: "Lidyen (♯4’lü Majör)", ar: "ليدي (كبير مع ⁦♯4⁩)"
   },
   "cool & hoffnungsvoll": {
     fr: "cool & plein d’espoir", es: "cool y esperanzador", it: "cool e pieno di speranza", pl: "stylowa i pełna nadziei",
@@ -14070,9 +14070,9 @@ registerColocatedPhrases({
     fr: "Sépare d’abord majeur et mineur : la base est-elle lumineuse (famille majeure) ou douce/sombre (famille mineure) ?", es: "Separa primero mayor y menor: ¿la base suena brillante (familia mayor) o suave/oscura (familia menor)?", it: "Separa prima maggiore e minore: la base è luminosa (famiglia maggiore) o morbida/scura (famiglia minore)?", pl: "Najpierw oddziel dur od moll: baza brzmi jasno (rodzina dur) czy miękko/ciemno (rodzina moll)?",
     uk: "Спершу відокрем мажор від мінору: основа звучить світло (мажорна родина) чи м’яко/темно (мінорна)?", ur: "پہلے میجر اور مائنر الگ کریں: کیا بنیاد روشن (میجر) ہے یا نرم/گہری (مائنر)؟", tr: "Önce majör ve minörü ayır: temel parlak (majör ailesi) mı yoksa yumuşak/koyu (minör ailesi) mu?", ar: "افصل أولًا بين الكبير والصغير: هل القاعدة مشرقة (عائلة الكبير) أم ناعمة/داكنة (عائلة الصغير)؟"
   },
-  "Dann den Farbton hören: z. B. schwebende #4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).": {
-    fr: "Puis repère la note de couleur : par ex. #4 flottante (Lydien), ♭7 bluesy (Mixolydien) ou 6 lumineuse (Dorien).", es: "Luego busca la nota de color: p. ej. #4 flotante (Lidio), ♭7 blusera (Mixolidio) o 6 brillante (Dórico).", it: "Poi ascolta la nota di colore: es. #4 sospesa (Lidio), ♭7 blues (Misolidio) o 6 luminosa (Dorico).", pl: "Potem wsłuchaj się w barwę: np. unoszące się #4 (Lidyjska), bluesowe ♭7 (Miksolidyjska) lub jasną 6 (Dorycka).",
-    uk: "Потім почуй характерну ноту: напр. летючу #4 (Лідійський), блюзову ♭7 (Міксолідійський) або світлу 6 (Дорійський).", ur: "پھر رنگین سُر سنیں: جیسے تیرتی ہوئی #4 (لیڈین)، بلوزی ♭7 (مکسولیڈین) یا روشن 6 (ڈورین)۔", tr: "Sonra renk notasını duy: örn. süzülen #4 (Lidyen), blues tınılı ♭7 (Miksolidyen) veya parlak 6 (Doryen).", ar: "ثم التقط النغمة اللونية: مثل #4 الحالمة (الليدي)، أو ♭7 البلوزية (الميكسوليدي)، أو 6 المشرقة (الدوري)."
+  "Dann den Farbton hören: z. B. schwebende ♯4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).": {
+    fr: "Puis repère la note de couleur : par ex. ♯4 flottante (Lydien), ♭7 bluesy (Mixolydien) ou 6 lumineuse (Dorien).", es: "Luego busca la nota de color: p. ej. ♯4 flotante (Lidio), ♭7 blusera (Mixolidio) o 6 brillante (Dórico).", it: "Poi ascolta la nota di colore: es. ♯4 sospesa (Lidio), ♭7 blues (Misolidio) o 6 luminosa (Dorico).", pl: "Potem wsłuchaj się w barwę: np. unoszące się ♯4 (Lidyjska), bluesowe ♭7 (Miksolidyjska) lub jasną 6 (Dorycka).",
+    uk: "Потім почуй характерну ноту: напр. летючу ♯4 (Лідійський), блюзову ♭7 (Міксолідійський) або світлу 6 (Дорійський).", ur: "پھر رنگین سُر سنیں: جیسے تیرتی ہوئی ⁦♯4⁩ (لیڈین)، بلوزی ⁦♭7⁩ (مکسولیڈین) یا روشن 6 (ڈورین)۔", tr: "Sonra renk notasını duy: örn. süzülen ♯4 (Lidyen), blues tınılı ♭7 (Miksolidyen) veya parlak 6 (Doryen).", ar: "ثم التقط النغمة اللونية: مثل ⁦♯4⁩ الحالمة (الليدي)، أو ⁦♭7⁩ البلوزية (الميكسوليدي)، أو 6 المشرقة (الدوري)."
   },
   "Erst die Klangfarbe spüren": {
     fr: "Ressens d’abord la couleur sonore", es: "Siente primero el color sonoro", it: "Senti prima il colore sonoro", pl: "Najpierw poczuj barwę",

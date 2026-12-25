@@ -1270,8 +1270,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 4,
         title: { de: "Moll • Meister-Harmonik", en: "Minor • Master Harmony" },
         desc: {
-          de: "Moll-ii–V (iiø7), bII7, zufälliger Takt & alle 12 Tonarten",
-          en: "Minor ii–V (iiø7), bII7, random bar & all 12 keys"
+          de: "Moll-ii–V (iiø7), ♭II7, zufälliger Takt & alle 12 Tonarten",
+          en: "Minor ii–V (iiø7), ♭II7, random bar & all 12 keys"
         },
         modes: ["cadence-minor"],
         apply: { difficulty: 4, cadencePos: "random", keyMode: "all" }

@@ -545,16 +545,16 @@ registerColocatedQuotes([
     ar: { cat: "نصيحة", text: "«أدِر دائرة الخامسات التفاعلية في ‹الأدوات›: المقامات المتجاورة تتشارك 6 من أصل 7 نغمات، فتبدو الانتقالات بينها سلسة للغاية!»" }
   },
   {
-    de: { cat: "Tipp", text: "„Bei ‚Tonleitern & Modi‘ musst du nicht alle sieben Töne prüfen – such zuerst nur nach dem einen Charakterton wie der #4 bei Lydisch!“" },
-    en: { cat: "Tip", text: "“In ‘Scales & Modes’, you don’t need to inspect all seven notes — hunt for the single signature color tone, like the bright #4 in Lydian!”" },
-    fr: { cat: "Astuce", text: "« Dans « Gammes & Modes », inutile d’analyser les sept degrés : repère vite la note caractéristique unique, comme la quarte augmentée (#4) du mode lydien ! »" },
-    es: { cat: "Consejo", text: "«En «Escalas y modos» no hace falta analizar los siete grados: localiza rápido la nota característica única, como la cuarta aumentada (#4) del modo lidio.»" },
-    it: { cat: "Consiglio", text: "«In “Scale e modi” non serve analizzare tutte e sette le note: cerca subito l’unica nota caratteristica, come la #4 brillante nel modo Lidio!»" },
-    pl: { cat: "Wskazówka", text: "„W „Skalach i trybach” nie musisz sprawdzać wszystkich siedmiu dźwięków — złap jeden ton charakterystyczny, jak świetliste #4 skali lidyjskiej!”" },
-    uk: { cat: "Порада", text: "«У «Гамах та ладах» не обов’язково звіряти всі сім звуків — упіймай один характерний тон, наприклад сяючий #4 у лідійському!»" },
-    ur: { cat: "مشورہ", text: "«‹اسکیلز اور موڈز› میں ساتوں نوٹس کا جائزہ لینا ضروری نہیں — بس وہ ایک خاص رنگدار سُر پکڑیں، جیسے لڈین کا روشن #4!»" },
-    tr: { cat: "İpucu", text: "“‘Gamlar ve Modlar’da yedi sesin hepsini tek tek aramana gerek yok — önce Lidyen'deki parlak #4 gibi tek karakteristik sese odaklan!”" },
-    ar: { cat: "نصيحة", text: "«في «السلالم والأنماط» لا تحتاج لفحص النغمات السبع كلها — ابحث أولاً عن النغمة المميزة الوحيدة مثل #4 المشرقة في النمط الليدي!»" }
+    de: { cat: "Tipp", text: "„Bei ‚Tonleitern & Modi‘ musst du nicht alle sieben Töne prüfen – such zuerst nur nach dem einen Charakterton wie der ♯4 bei Lydisch!“" },
+    en: { cat: "Tip", text: "“In ‘Scales & Modes’, you don’t need to inspect all seven notes — hunt for the single signature color tone, like the bright ♯4 in Lydian!”" },
+    fr: { cat: "Astuce", text: "« Dans « Gammes & Modes », inutile d’analyser les sept degrés : repère vite la note caractéristique unique, comme la quarte augmentée (♯4) du mode lydien ! »" },
+    es: { cat: "Consejo", text: "«En «Escalas y modos» no hace falta analizar los siete grados: localiza rápido la nota característica única, como la cuarta aumentada (♯4) del modo lidio.»" },
+    it: { cat: "Consiglio", text: "«In “Scale e modi” non serve analizzare tutte e sette le note: cerca subito l’unica nota caratteristica, come la ♯4 brillante nel modo Lidio!»" },
+    pl: { cat: "Wskazówka", text: "„W „Skalach i trybach” nie musisz sprawdzać wszystkich siedmiu dźwięków — złap jeden ton charakterystyczny, jak świetliste ♯4 skali lidyjskiej!”" },
+    uk: { cat: "Порада", text: "«У «Гамах та ладах» не обов’язково звіряти всі сім звуків — упіймай один характерний тон, наприклад сяючий ♯4 у лідійському!»" },
+    ur: { cat: "مشورہ", text: "«‹اسکیلز اور موڈز› میں ساتوں نوٹس کا جائزہ لینا ضروری نہیں — بس وہ ایک خاص رنگدار سُر پکڑیں، جیسے لڈین کا روشن ⁦♯4⁩!»" },
+    tr: { cat: "İpucu", text: "“‘Gamlar ve Modlar’da yedi sesin hepsini tek tek aramana gerek yok — önce Lidyen'deki parlak ♯4 gibi tek karakteristik sese odaklan!”" },
+    ar: { cat: "نصيحة", text: "«في «السلالم والأنماط» لا تحتاج لفحص النغمات السبع كلها — ابحث أولاً عن النغمة المميزة الوحيدة مثل ⁦♯4⁩ المشرقة في النمط الليدي!»" }
   },
   {
     de: { cat: "Tipp", text: "„Lust auf deinen ganz persönlichen Look? Im Farbdesigner unter deinem Konto mischst du bis zu drei eigene Farbthemes inklusive Wunsch-Akzenten!“" },
