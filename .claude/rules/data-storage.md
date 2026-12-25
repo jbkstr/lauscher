@@ -42,7 +42,7 @@ paths:
 
 ## Übungsstand (`profile.practice`)
 
-- Zuletzt gestartete Übung plus Stufe & Optionen je Übung. `generateExercise()` merkt ihn per `rememberPracticeProgress()` (nicht während Prüfungen), `applyPracticeProgressToSettings()` (js/state.js) übernimmt ihn beim Start, nach Profil-Import und – mit `resetMissing` – beim Konto-Zurücksetzen.
+- Zuletzt gestartete Übung plus Stufe & Optionen je Übung. `generateExercise()` merkt ihn per `rememberPracticeProgress()` (nicht während Prüfungen und erst ab der ersten geöffneten Übung, `markPracticeStarted()`), `applyPracticeProgressToSettings()` (js/state.js) übernimmt ihn beim Start, nach Profil-Import und – mit `resetMissing` – beim Konto-Zurücksetzen.
 - Erlaubte Schlüssel und Werte stehen in `PRACTICE_LEVEL_KEYS` / `PRACTICE_OPTION_RULES` (js/catalogs.js, Stufen-Obergrenzen aus `MIX_MODE_CATALOG`). Neue Übungs-Einstellungen, die einen Neustart überdauern sollen, dort eintragen.
 
 ## Fortschritt & Statistik

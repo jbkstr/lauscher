@@ -524,7 +524,8 @@ function generateExercise() {
   markSingAlongIntroForExercise(state.currentExercise);
   renderUI();
   if (typeof onExerciseGeneratedForScaffold === "function") onExerciseGeneratedForScaffold(state.currentExercise);
-  if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+  // Die beim Start vorbereitete Aufgabe ist noch keine Wahl: Bis zur ersten Übung folgt der Einstieg den Schwerpunkten
+  if (state.profile?.hasPracticed !== false) rememberPracticeProgress();
   if (typeof afterDailyRoundExerciseGenerated === "function") afterDailyRoundExerciseGenerated(state.currentExercise);
   if (typeof afterPracticeMixExerciseGenerated === "function") afterPracticeMixExerciseGenerated(state.currentExercise);
 }

@@ -626,6 +626,61 @@ module.exports = t => {
     assert.equal(sb.launchHomeFirstPathStep(), false);
   });
 
+  t.test("Startseite ohne Pfad: Bis zur ersten Übung folgt der Hauptknopf den Schwerpunkten, auch nach einem Neustart", ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const title = () => sb.document.getElementById("quickStartTitle").textContent;
+    const defaults = { ...state.settings };
+    // Wie beim Start der App: Übungsstand laden, Startseite zeichnen, eine Aufgabe vorbereiten
+    const start = () => {
+      Object.assign(state.settings, defaults);
+      sb.applyPracticeProgressToSettings();
+      sb.renderHomeProfileGreeting();
+      sb.generateExercise();
+    };
+    const choose = focuses => {
+      Object.assign(state.profile, { focuses, focus: focuses[0] });
+      sb.renderHomeProfileGreeting();
+    };
+    state.currentView = "home";
+    Object.assign(state.profile, { hasPracticed: false, practice: {} });
+    start();
+    assert.equal(title(), "Intervalle", "ohne Schwerpunkt");
+    for (const [focuses, mode, label] of [[["harmony"], "chord-arp-up", "Akkorde"], [["rhythm", "notation"], "rhythm-meter", "Rhythmus"],
+      [["production"], "prod-tone", "Produktion"], [["allround"], "interval-melodic", "Intervalle"], [["modes"], "modes-scale", "Tonleitern & Modi"]]) {
+      choose(focuses);
+      assert.deepEqual([state.settings.mode, title()], [mode, label]);
+      start();
+      assert.deepEqual([state.settings.mode, title()], [mode, label], "nach einem Neustart");
+      assert.deepEqual(state.profile.practice, {}, `${label}: Die vorbereitete Aufgabe ist noch keine Wahl`);
+    }
+    // Im Entdecker-Modus ausgeblendet: der nächste erlaubte Schwerpunkt, sonst Intervalle
+    state.settings.explorerMode = true;
+    sb.renderHomeProfileGreeting();
+    assert.equal(title(), "Intervalle");
+    choose(["harmony", "modes"]);
+    assert.equal(title(), "Akkorde");
+    state.settings.explorerMode = false;
+
+    // „Empfohlener Startpunkt“ im Onboarding ist eine Wahl und gilt weiter
+    sb.applyWelcomeBeginnerPreset();
+    start();
+    assert.deepEqual([state.profile.practice.mode, title()], ["interval-melodic", "Intervalle"]);
+    // Übungsstände älterer Versionen: Der App-Standard „cadence“ war nie eine Wahl
+    state.profile.practice = { mode: "cadence" };
+    start();
+    assert.equal(title(), "Akkorde");
+
+    // Mit der ersten Übung wird gemerkt, wo es weitergeht. Danach ändern Schwerpunkte nichts mehr
+    sb.markPracticeStarted();
+    assert.equal(state.profile.practice.mode, "chord-arp-up");
+    Object.assign(state.settings, { mode: "cadence", difficulty: 3 });
+    sb.generateExercise();
+    start();
+    choose(["rhythm"]);
+    assert.deepEqual([state.settings.mode, state.settings.difficulty, title()], ["cadence", 3, "Kadenzen"]);
+  });
+
   t.test("Startseite im Entdecker-Modus: Ein dort gesperrter Pfad führt nicht, ein erlaubter schon", ctx => {
     const state = ctx.resetAppState();
     ctx.dom();

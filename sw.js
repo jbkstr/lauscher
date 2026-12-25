@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-3bcdd7c9f7dc";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-c32228cad687";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -203,7 +203,7 @@ const PRECACHE_KEYS = {
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=dc949bb8c270",
   "./js/categories-notation.js": "./js/categories-notation.js?h=297f222cbb70",
   "./js/categories.js": "./js/categories.js?h=b6b94682d159",
-  "./js/generators.js": "./js/generators.js?h=76f404172f8f",
+  "./js/generators.js": "./js/generators.js?h=cfe5946b20d1",
   "./js/notation-intervals.js": "./js/notation-intervals.js?h=80c60ad440f9",
   "./js/entry-editor.js": "./js/entry-editor.js?h=9012f6f36337",
   "./js/notation-entry.js": "./js/notation-entry.js?h=3e0daa022149",
@@ -237,7 +237,7 @@ const PRECACHE_KEYS = {
   "./js/tab-place.js": "./js/tab-place.js?h=1c7c18ed2c22",
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=bd6b8728798d",
   "./js/tutorial.js": "./js/tutorial.js?h=93912e9718fc",
-  "./js/profile.js": "./js/profile.js?h=e3e8c023c767",
+  "./js/profile.js": "./js/profile.js?h=18c7c9992227",
   "./app.js": "./app.js?h=c756d4fb694c",
   "./js/warmup.js": "./js/warmup.js?h=c96ba047b921",
   "./js/metronome.js": "./js/metronome.js?h=abef6754cca4",
@@ -278,7 +278,7 @@ const PRECACHE_KEYS = {
   "./js/learning-paths.js": "./js/learning-paths.js?h=9b048cbdc6b9",
   "./js/reminders.js": "./js/reminders.js?h=b52dc070678b",
   "./js/homework.js": "./js/homework.js?h=aab85b038444",
-  "./js/explorer.js": "./js/explorer.js?h=84d5b0fd1179",
+  "./js/explorer.js": "./js/explorer.js?h=e4c4ee4e45d7",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=ce7283743411",
   "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2": "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2?h=64453dedce3e",
   "./css/fonts/LauscherSans/LauscherSans-Bold.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold.woff2?h=2c06d943a745",
