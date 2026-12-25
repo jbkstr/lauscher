@@ -19611,36 +19611,6 @@ registerColocatedPhrases({
     tr: "{name} teli, {n}. perde",
     ar: "وتر {name}، الحاجز {n}"
   },
-  "2 Halbtöne": {
-    fr: "2 demi-tons",
-    es: "2 semitonos",
-    it: "2 semitoni",
-    pl: "2 półtony",
-    uk: "2 півтони",
-    ur: "2 سیمی ٹونز",
-    tr: "2 yarım ton",
-    ar: "نصفي نغمة"
-  },
-  "3 Halbtöne": {
-    fr: "3 demi-tons",
-    es: "3 semitonos",
-    it: "3 semitoni",
-    pl: "3 półtony",
-    uk: "3 півтони",
-    ur: "3 سیمی ٹونز",
-    tr: "3 yarım ton",
-    ar: "3 أنصاف نغمات"
-  },
-  "4 Halbtöne": {
-    fr: "4 demi-tons",
-    es: "4 semitonos",
-    it: "4 semitoni",
-    pl: "4 półtony",
-    uk: "4 півтони",
-    ur: "4 سیمی ٹونز",
-    tr: "4 yarım ton",
-    ar: "4 أنصاف نغمات"
-  },
   "Oben liegt die höchste Saite.": {
     fr: "La corde la plus aiguë est en haut.",
     es: "La cuerda más aguda está arriba.",
@@ -19660,16 +19630,6 @@ registerColocatedPhrases({
     ur: "کھلا تار وہی سُر دیتا ہے جو اس کا نام ہے۔",
     tr: "Boş tel, adını taşıdığı notayı verir.",
     ar: "الوتر المفتوح يعطي النغمة التي يحمل اسمها."
-  },
-  "Zähle von der leeren Saite aufwärts: {dist}.": {
-    fr: "Compte en montant depuis la corde à vide : {dist}.",
-    es: "Cuenta hacia arriba desde la cuerda al aire: {dist}.",
-    it: "Conta a salire dalla corda a vuoto: {dist}.",
-    pl: "Licz w górę od pustej struny: {dist}.",
-    uk: "Рахуй угору від відкритої струни: {dist}.",
-    ur: "کھلے تار سے اوپر کی طرف گنیں: {dist}۔",
-    tr: "Boş telden yukarı say: {dist}.",
-    ar: "عُدّ صعودًا من الوتر المفتوح بمقدار {dist}."
   },
   "Im 12. Bund beginnt der Name der Saite von vorn.": {
     fr: "À la case 12, on retrouve le nom de la corde.",
@@ -20000,16 +19960,6 @@ registerColocatedPhrases({
     ur: "سُن کر ٹیب",
     tr: "Kulaktan tab",
     ar: "التابلاتشر بالسمع"
-  },
-  "Höre eine kurze Phrase und finde den Tab, der genau passt.": {
-    fr: "Écoute une courte phrase et trouve la tablature qui correspond exactement.",
-    es: "Escucha una frase corta y encuentra la tablatura que coincide exactamente.",
-    it: "Ascolta una breve frase e trova la tablatura che corrisponde esattamente.",
-    pl: "Posłuchaj krótkiej frazy i znajdź tabulaturę, która dokładnie do niej pasuje.",
-    uk: "Послухай коротку фразу й знайди табулатуру, яка точно їй відповідає.",
-    ur: "ایک مختصر جملہ سنیں اور وہ ٹیب ڈھونڈیں جو بالکل اس کے مطابق ہو۔",
-    tr: "Kısa bir cümle dinle ve tam uyan tabı bul.",
-    ar: "استمع إلى جملة قصيرة واعثر على التابلاتشر الذي يطابقها تمامًا."
   },
   "Lies Zahlen auf sechs Linien oder finde nach Gehör den passenden Tab.": {
     fr: "Lis des chiffres sur six lignes ou trouve à l’oreille la bonne tablature.",
@@ -22591,16 +22541,6 @@ registerColocatedPhrases({
     tr: "Parmak yerleştirme",
     ar: "وضع الأصابع"
   },
-  "Setze Töne und Akkorde selbst auf dem Griffbrett.": {
-    fr: "Place toi-même des notes et des accords sur le manche.",
-    es: "Coloca tú las notas y los acordes en el mástil.",
-    it: "Metti tu note e accordi sulla tastiera.",
-    pl: "Samodzielnie ustawiaj dźwięki i akordy na gryfie.",
-    uk: "Став ноти й акорди на грифі самостійно.",
-    ur: "فریٹ بورڈ پر سُر اور کارڈز خود رکھیں۔",
-    tr: "Notaları ve akorları klavyeye kendin yerleştir.",
-    ar: "ضع النغمات والتآلفات بنفسك على رقبة الجيتار."
-  },
   "Saite {n} ({name}), Bund 0, leer": {
     fr: "Corde {n} ({name}), case 0, à vide",
     es: "Cuerda {n} ({name}), traste 0, al aire",
@@ -23340,16 +23280,6 @@ registerColocatedPhrases({
     ur: "دوبارہ ٹیپ کرنے سے انگلی ہٹ جاتی ہے، اسی تار کے دوسرے فریٹ پر ٹیپ کرنے سے وہاں سرک جاتی ہے۔",
     tr: "Parmağı kaldırmak için yeniden dokun, kaydırmak için aynı telde başka bir perdeye dokun.",
     ar: "انقر مرة أخرى لرفع الإصبع، أو على حاجز آخر من الوتر نفسه لنقله."
-  },
-  "Höre eine kurze Phrase und schreibe sie selbst als Tab auf.": {
-    fr: "Écoute une courte phrase et écris-la toi-même en tablature.",
-    es: "Escucha una frase corta y escríbela tú en tablatura.",
-    it: "Ascolta una breve frase e scrivila tu in tablatura.",
-    pl: "Posłuchaj krótkiej frazy i samodzielnie zapisz ją w tabulaturze.",
-    uk: "Послухай коротку фразу й самостійно запиши її табулатурою.",
-    ur: "ایک مختصر جملہ سنیں اور اسے خود ٹیب میں لکھیں۔",
-    tr: "Kısa bir cümle dinle ve onu kendin tab olarak yaz.",
-    ar: "استمع إلى جملة قصيرة واكتبها بنفسك في التابلاتشر."
   },
   "Lies Zahlen und Akkorde, lerne die Spielzeichen, setze Griffe und schreibe Phrasen nach Gehör auf.": {
     fr: "Lis des chiffres et des accords, apprends les signes de jeu, place les doigts et écris des phrases à l’oreille.",
@@ -24700,5 +24630,195 @@ registerColocatedPhrases({
     ur: "مشقوں کے مطابق تفصیل",
     tr: "Alıştırmalara göre döküm",
     ar: "التفصيل حسب التمارين"
+  },
+  "Hier siehst und hörst du eine Gitarre.": {
+    fr: "Ici, tu vois et tu entends une guitare.",
+    es: "Aquí ves y oyes una guitarra.",
+    it: "Qui vedi e senti una chitarra.",
+    pl: "Tutaj widzisz i słyszysz gitarę.",
+    uk: "Тут ти бачиш і чуєш гітару.",
+    ur: "یہاں آپ گٹار دیکھتے اور سنتے ہیں۔",
+    tr: "Burada bir gitar görür ve duyarsın.",
+    ar: "هنا ترى جيتارًا وتسمعه."
+  },
+  "„{a}“ und „{b}“ zeigen eine Gitarre.": {
+    fr: "« {a} » et « {b} » montrent une guitare.",
+    es: "«{a}» y «{b}» muestran una guitarra.",
+    it: "«{a}» e «{b}» mostrano una chitarra.",
+    pl: "„{a}” i „{b}” pokazują gitarę.",
+    uk: "У розділах «{a}» і «{b}» показано гітару.",
+    ur: "«{a}» اور «{b}» میں گٹار دکھایا گیا ہے۔",
+    tr: "“{a}” ve “{b}” bir gitar gösterir.",
+    ar: "في «{a}» و«{b}» يظهر جيتار."
+  },
+  "Die meisten Zeichen gelten auch für den Bass.": {
+    fr: "La plupart des signes valent aussi pour la basse.",
+    es: "La mayoría de los signos también sirven para el bajo.",
+    it: "La maggior parte dei segni vale anche per il basso.",
+    pl: "Większość znaków stosuje się też na basie.",
+    uk: "Більшість знаків підходить і для баса.",
+    ur: "زیادہ تر علامتیں باس پر بھی لاگو ہوتی ہیں۔",
+    tr: "İşaretlerin çoğu bas için de geçerlidir.",
+    ar: "تنطبق معظم العلامات على الباص أيضًا."
+  },
+  "Auf dem Bass spielt man meist einzelne Töne.": {
+    fr: "À la basse, on joue le plus souvent une note à la fois.",
+    es: "En el bajo se tocan sobre todo notas sueltas.",
+    it: "Sul basso si suonano per lo più note singole.",
+    pl: "Na basie gra się zwykle pojedyncze dźwięki.",
+    uk: "На басі зазвичай грають по одній ноті.",
+    ur: "باس پر زیادہ تر ایک وقت میں ایک ہی سُر بجایا جاتا ہے۔",
+    tr: "Bas gitarda çoğunlukla tek tek sesler çalınır.",
+    ar: "على الباص تُعزف غالبًا نغمات مفردة."
+  },
+  "Höre eine kurze Phrase und wähle den Tab, der genau passt. Selbst schreiben kannst du unter „{part}“.": {
+    fr: "Écoute une courte phrase et choisis la tablature qui correspond exactement. Pour en écrire une toi-même, choisis « {part} ».",
+    es: "Escucha una frase corta y elige la tablatura que coincide exactamente. Para escribirla tú, elige «{part}».",
+    it: "Ascolta una breve frase e scegli la tablatura che corrisponde esattamente. Per scriverla tu, scegli «{part}».",
+    pl: "Posłuchaj krótkiej frazy i wybierz tabulaturę, która dokładnie do niej pasuje. Samodzielnie zapiszesz ją w części „{part}”.",
+    uk: "Послухай коротку фразу й вибери табулатуру, яка точно їй відповідає. Записати фразу самостійно можна в розділі «{part}».",
+    ur: "ایک مختصر جملہ سنیں اور وہ ٹیب چنیں جو بالکل اس کے مطابق ہو۔ خود لکھنے کے لیے «{part}» چنیں۔",
+    tr: "Kısa bir cümle dinle ve tam uyan tabı seç. Kendin yazmak istersen “{part}” bölümüne geç.",
+    ar: "استمع إلى جملة قصيرة واختر التابلاتشر الذي يطابقها تمامًا. ولكتابتها بنفسك اختر «{part}»."
+  },
+  "Setze Töne und Akkorde selbst. Zum Nachschlagen gibt es unten das Griffbrett.": {
+    fr: "Place toi-même des notes et des accords. Au besoin, consulte le manche ci-dessous.",
+    es: "Coloca tú las notas y los acordes. Para consultarlos, abajo tienes el mástil.",
+    it: "Metti tu note e accordi. Per consultarli, qui sotto trovi la tastiera.",
+    pl: "Samodzielnie ustawiaj dźwięki i akordy. Jeśli chcesz coś sprawdzić, poniżej jest gryf.",
+    uk: "Став ноти й акорди самостійно. Щоб щось перевірити, відкрий гриф унизу.",
+    ur: "سُر اور کارڈز خود رکھیں۔ دیکھنے کے لیے نیچے فریٹ بورڈ موجود ہے۔",
+    tr: "Notaları ve akorları kendin yerleştir. Bakmak istersen gitar klavyesi aşağıda.",
+    ar: "ضع النغمات والتآلفات بنفسك. وللرجوع إليها تجد رقبة الجيتار في الأسفل."
+  },
+  "Setze Töne selbst auf dem Griffbrett.": {
+    fr: "Place toi-même des notes sur le manche.",
+    es: "Coloca tú las notas en el mástil.",
+    it: "Metti tu le note sulla tastiera.",
+    pl: "Samodzielnie ustawiaj dźwięki na gryfie.",
+    uk: "Став ноти на грифі самостійно.",
+    ur: "فریٹ بورڈ پر سُر خود رکھیں۔",
+    tr: "Notaları klavyeye kendin yerleştir.",
+    ar: "ضع النغمات بنفسك على رقبة الباص."
+  },
+  "Höre eine kurze Phrase und schreibe sie selbst als Tab auf. Leichter ist „{part}“, dort wählst du nur aus.": {
+    fr: "Écoute une courte phrase et écris-la toi-même en tablature. « {part} » est plus facile : tu n’as qu’à choisir.",
+    es: "Escucha una frase corta y escríbela tú en tablatura. «{part}» es más fácil: ahí solo tienes que elegir.",
+    it: "Ascolta una breve frase e scrivila tu in tablatura. «{part}» è più facile: lì devi solo scegliere.",
+    pl: "Posłuchaj krótkiej frazy i samodzielnie zapisz ją w tabulaturze. Łatwiejsza jest część „{part}”, tam tylko wybierasz.",
+    uk: "Послухай коротку фразу й самостійно запиши її табулатурою. Легший розділ — «{part}»: там потрібно лише вибрати.",
+    ur: "ایک مختصر جملہ سنیں اور اسے خود ٹیب میں لکھیں۔ «{part}» زیادہ آسان ہے، وہاں صرف چننا ہوتا ہے۔",
+    tr: "Kısa bir cümle dinle ve onu kendin tab olarak yaz. “{part}” daha kolaydır, orada yalnızca seçim yaparsın.",
+    ar: "استمع إلى جملة قصيرة واكتبها بنفسك في التابلاتشر. «{part}» أسهل، فهناك تكتفي بالاختيار."
+  },
+  "Griffbrett zum Nachschlagen": {
+    fr: "Consulter le manche",
+    es: "Consultar el mástil",
+    it: "Consulta la tastiera",
+    pl: "Sprawdź na gryfie",
+    uk: "Переглянути гриф",
+    ur: "فریٹ بورڈ دیکھیں",
+    tr: "Gitar klavyesine göz at",
+    ar: "استعراض رقبة الجيتار"
+  },
+  "Noten lesen": {
+    fr: "Lire sur la portée",
+    es: "Leer en el pentagrama",
+    it: "Leggere le note",
+    pl: "Czytanie z pięciolinii",
+    uk: "Читання нот",
+    ur: "نوٹس پڑھنا",
+    tr: "Dizekten okuma",
+    ar: "قراءة النوتات"
+  },
+  "Selbst bilden": {
+    fr: "Écrire sur la portée",
+    es: "Escribir en el pentagrama",
+    it: "Scrivere le note",
+    pl: "Samodzielne budowanie",
+    uk: "Самостійна побудова",
+    ur: "خود بنانا",
+    tr: "Dizeğe yazma",
+    ar: "كتابة النوتات"
+  },
+  "Diktate": {
+    fr: "Dictées",
+    es: "Dictados",
+    it: "Dettati",
+    pl: "Dyktanda",
+    uk: "Диктанти",
+    ur: "ڈکٹیشن",
+    tr: "Dikteler",
+    ar: "إملاءات"
+  },
+  "Diktate in anderen Kategorien": {
+    fr: "Dictées dans d’autres catégories",
+    es: "Dictados en otras categorías",
+    it: "Dettati in altre categorie",
+    pl: "Dyktanda w innych kategoriach",
+    uk: "Диктанти в інших категоріях",
+    ur: "دوسرے زمروں میں ڈکٹیشن",
+    tr: "Diğer kategorilerdeki dikteler",
+    ar: "إملاءات في فئات أخرى"
+  },
+  "2 Bünde": {
+    fr: "2 frettes",
+    es: "2 trastes",
+    it: "2 tasti",
+    pl: "2 progi",
+    uk: "2 лади",
+    ur: "2 فریٹس",
+    tr: "2 perde",
+    ar: "عتبتين"
+  },
+  "3 Bünde": {
+    fr: "3 frettes",
+    es: "3 trastes",
+    it: "3 tasti",
+    pl: "3 progi",
+    uk: "3 лади",
+    ur: "3 فریٹس",
+    tr: "3 perde",
+    ar: "3 عتبات"
+  },
+  "4 Bünde": {
+    fr: "4 frettes",
+    es: "4 trastes",
+    it: "4 tasti",
+    pl: "4 progi",
+    uk: "4 лади",
+    ur: "4 فریٹس",
+    tr: "4 perde",
+    ar: "4 عتبات"
+  },
+  "Zähle ab {note} für jeden Bund eine Taste, auch die schwarzen.": {
+    fr: "Depuis {note}, compte une touche par frette, noires comprises.",
+    es: "Desde {note}, cuenta una tecla por traste, también las negras.",
+    it: "Da {note}, ogni tasto del manico è un tasto del piano, anche nero.",
+    pl: "Od {note} licz po jednym klawiszu na próg, także czarne.",
+    uk: "Від {note} рахуй по одній клавіші на кожен лад, чорні теж.",
+    ur: "{note} سے ہر فریٹ کے لیے ایک کلید گنیں، کالی کلیدیں بھی۔",
+    tr: "{note} sesinden başla: her perdeye bir tuş, siyahlar da dahil.",
+    ar: "عُدّ من {note} مفتاحًا واحدًا لكل عتبة، والمفاتيح السوداء أيضًا."
+  },
+  "In diesem Ausschnitt gibt es nur eine Stelle.": {
+    fr: "Dans cette zone, il n’y a qu’un seul endroit.",
+    es: "En esta zona solo hay un sitio.",
+    it: "In questa zona c’è un solo punto.",
+    pl: "W tym fragmencie jest tylko jedno miejsce.",
+    uk: "На цій ділянці є лише одне місце.",
+    ur: "اس حصے میں صرف ایک جگہ ہے۔",
+    tr: "Bu bölümde yalnızca bir yer var.",
+    ar: "في هذا الجزء موضع واحد فقط."
+  },
+  "Weitere Lernpfade ansehen": {
+    fr: "Voir d’autres parcours",
+    es: "Ver más rutas",
+    it: "Vedi altri percorsi",
+    pl: "Zobacz więcej ścieżek",
+    uk: "Переглянути інші шляхи",
+    ur: "سیکھنے کے مزید راستے دیکھیں",
+    tr: "Diğer öğrenme yollarını gör",
+    ar: "عرض المزيد من المسارات"
   }
 });

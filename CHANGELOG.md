@@ -38,8 +38,19 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The exam review shows rhythms as notes instead of a list of names, for exams taken from this version on.
 - One name for one thing: intervals have a "Starting Note" and chords their own replay label, "Listen Only" and "Home" are spelled the same everywhere, the studio exercises call the unprocessed sound "Neutral", and "Why?" says that it shows the answer. English texts use American spelling throughout and count semitones.
 - Hints about the space bar only appear on devices with a mouse or trackpad.
+- The third step of the welcome assistant now asks just one question first: "How would you like to start?" "I'm just starting out" leads to the Beginner Tour and easy learning paths, "I know what I want to practice" to your focus and matching paths. You see up to three paths that fit your instrument and focus instead of the whole list, the others are one tap away. The tour can now be skipped on its first page.
+- The "Notation" page is now sorted by what you do: reading music, writing notes, dictation, music theory, and guitar and bass. Below the dictations, links lead to the ones in other categories: "Rhythm Dictation", "Full Dictation", "Swing dictation" and "Chord Progression Dictation".
+- Two cards now say what is behind them: "Notation" on the home page names dictation and tablature, and "Fretboard" under "Tools" says that it also writes chords and scales as a tab.
+- The "Tablature" page now explains each of its six exercises in one sentence, even with "Details" turned off, and tells similar ones apart: "Listening" is about choosing, "Dictation" about writing. If you chose bass, "Symbols" and "Chords" say that they show a guitar.
+- Exercises, fretboard and Knowledge now lead to each other: the "Tablature" page links to the fretboard for looking things up, and the fretboard links to "Find the frets" and, next to the tab, to the Knowledge page about tablature.
+- "Reading tabs" now counts in frets instead of semitones and says that each fret is one key on the keyboard.
+- In "Learn to Read Tabs", "Playing Symbols" is now optional because it shows a guitar and the path is for bass players too. The path ends with two new optional steps in which you place notes and write a short phrase yourself: "Find the frets" and "Tab dictation". Finished paths stay finished.
+- In "First Year on an Instrument", the bass clef and the exam that asks for it are now required only if your profile lists piano or bass. For everyone else, such as violin or flute, both are optional.
 
 **Fixed**
+- After the listening comparison for major and minor, "Keep practicing" now starts with "Major or minor", where only these two chords appear. It used to open level 1, which adds diminished and augmented chords. If you have already moved past the starter level, it still opens level 1.
+- "Find the frets" (level 2) no longer asks for "every D" when the section has only one spot for it, which happened with a third of the notes on bass.
+- Screen readers now announce the languages in the welcome assistant as buttons. They used to read them as plain list items.
 - The stage in "Two-voice dictation", "Chord Progression Dictation" and "Hear voices" now keeps its own text after the introduction and after you press Stop. It used to show the instructions for sight-reading, or only "Ready". "Jazz voicings" keeps its listening tip as well.
 - In the introductions to "Two-voice dictation", "Tab by ear", "Chords in tabs", "Tab dictation" and "Playing Symbols", "Next" now becomes the main button once you have heard the example.
 - Introductions now work with the keyboard from start to finish: they receive the focus when they open, and it no longer gets lost between steps or after the example. Each new step starts at the top of its card, and after the last one the focus moves on to the exercise.

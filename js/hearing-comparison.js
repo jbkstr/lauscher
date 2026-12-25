@@ -781,22 +781,32 @@ function backToHearingComparisonResult() {
   renderHearingComparison(session);
 }
 
+/**
+ * Übung hinter „Weiterüben“, auf der passenden Pfadseite als Schritt des Pfads (`pathId`). Dur und Moll beginnen beim
+ * Einstieg „Dur oder Moll“, im Pfad mit dessen erstem Schritt. Wer darüber hinaus ist, übt „Akkorde gleichzeitig“ Stufe 1.
+ */
+function getHearingComparisonPracticeTarget(topic) {
+  const isThirds = normalizeHearingComparisonTopic(topic) === "minorMajorThird";
+  const id = isThirds ? "theory-ear-1" : "songs-by-ear";
+  const pathId = state.currentView === "path-detail" && state.learningPathViewId === id ? id : null;
+  if (isThirds) return { mode: "interval-melodic", level: 11, pathId };
+  const mode = pathId ? "chord-arp-up" : "interval-chords";
+  const entryKey = `${mode}:${CHORD_ENTRY_LEVEL}`;
+  const isEntryDone = getPracticeNodeStatus(entryKey) === "mastered" || isEntryLevelOutgrown(entryKey);
+  return isEntryDone ? { mode: "interval-chords", level: 1, pathId } : { mode, level: CHORD_ENTRY_LEVEL, pathId };
+}
+
 function continuePracticeFromHearingComparison() {
   if (!isHearingComparisonActive()) return false;
   if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
-  const topic = normalizeHearingComparisonTopic(hearingComparisonSession?.topic);
-  const isThirds = topic === "minorMajorThird";
-  const targetPathId = isThirds ? "theory-ear-1" : "songs-by-ear";
-  const targetStepKey = isThirds ? "interval-melodic:11" : "interval-chords:1";
-  const targetConfig = isThirds ? { mode: "interval-melodic", level: 11 } : { mode: "interval-chords", level: 1 };
-  const fromMatchingPath = state.currentView === "path-detail" && state.learningPathViewId === targetPathId;
+  const { pathId, ...targetConfig } = getHearingComparisonPracticeTarget(hearingComparisonSession?.topic);
   const returnView = state.currentView === "space" ? "space" : (state.currentView || "home");
   setModalVisibility(null);
   if (typeof replaceAppHistory === "function" && window.history?.state?.modal === "hearingComparison") {
     replaceAppHistory(null);
   }
-  if (fromMatchingPath && typeof launchLearningPathStep === "function") {
-    return launchLearningPathStep(targetPathId, targetStepKey);
+  if (pathId && typeof launchLearningPathStep === "function") {
+    return launchLearningPathStep(pathId, `${targetConfig.mode}:${targetConfig.level}`);
   }
   if (typeof applyFullExerciseConfigToState === "function") {
     if (state.exam?.active && typeof cleanupActiveExamState === "function") {
@@ -860,6 +870,7 @@ function renderHearingComparison(session) {
   const count = session.answers.length;
   const today = getLocalCalendarDayIndex();
   const series = getActiveHearingComparisonSeries(session);
+  const opensEntryLevel = getHearingComparisonPracticeTarget(topic).level === CHORD_ENTRY_LEVEL;
 
   const testPlaying = phase === "loading" || phase === "playing";
   const testWaiting = phase === "answer";
@@ -1056,10 +1067,12 @@ function renderHearingComparison(session) {
             "„Weiterüben“ öffnet „Intervalle nacheinander“ (Bis zur Quinte) – dort kommen auch Sekunden, Quarte und Quinte vor.",
             "“Keep practicing” opens “Melodic Intervals” (Up to the 5th) — it also includes seconds, fourth and fifth."
           )
-        : tr(
-            "„Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) – dort kommen auch andere Dreiklänge vor.",
-            "“Keep practicing” opens “Block Chords” (Level 1) — it also includes other triads."
-          );
+        : opensEntryLevel
+          ? tr("„Weiterüben“ öffnet den Einstieg „Dur oder Moll“.", "“Keep practicing” opens the starter level “Major or minor”.")
+          : tr(
+              "„Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) – dort kommen auch andere Dreiklänge vor.",
+              "“Keep practicing” opens “Block Chords” (Level 1) — it also includes other triads."
+            );
       action = ev1.mistakes.length > 0
         ? (isThirds ? tr("Früheres Intervall noch einmal hören", "Hear an earlier interval again") : tr("Früheren Akkord noch einmal hören", "Hear an earlier chord again"))
         : (isThirds ? tr("Kleine und große Terz frei vergleichen", "Compare minor and major third freely") : tr("Dur und Moll frei vergleichen", "Compare major and minor freely"));
@@ -1086,10 +1099,15 @@ function renderHearingComparison(session) {
             "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Intervalle nacheinander“ (Bis zur Quinte) mit weiteren Intervallen.",
             "A snapshot with no effect on your practice progress. “Keep practicing” opens “Melodic Intervals” (Up to the 5th), which also includes other intervals."
           )
-        : tr(
-            "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) mit weiteren Dreiklängen.",
-            "A snapshot with no effect on your practice progress. “Keep practicing” opens “Block Chords” (Level 1), which also includes other triads."
-          );
+        : opensEntryLevel
+          ? tr(
+              "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet den Einstieg „Dur oder Moll“.",
+              "A snapshot with no effect on your practice progress. “Keep practicing” opens the starter level “Major or minor”."
+            )
+          : tr(
+              "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) mit weiteren Dreiklängen.",
+              "A snapshot with no effect on your practice progress. “Keep practicing” opens “Block Chords” (Level 1), which also includes other triads."
+            );
       practiceLabel = tr("Weiterüben", "Keep practicing");
       restartLabel = tr("Neu beginnen", "Start over");
     }

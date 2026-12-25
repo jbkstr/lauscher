@@ -196,6 +196,78 @@ registerColocatedStatic({
     tr: "Yedeği yükle",
     ar: "تحميل النسخة"
   },
+  "welcome.startTitle": {
+    de: "Wie möchtest du anfangen?",
+    en: "How would you like to start?",
+    fr: "Comment commencer ?",
+    es: "¿Cómo quieres empezar?",
+    it: "Come vuoi iniziare?",
+    pl: "Jak chcesz zacząć?",
+    uk: "Як хочеш почати?",
+    ur: "آپ کیسے شروع کرنا چاہتے ہیں؟",
+    tr: "Nasıl başlamak istersin?",
+    ar: "كيف تودّ أن تبدأ؟"
+  },
+  "welcome.startSub": {
+    de: "Die Auswahl ist freiwillig. Du kannst sie später ändern.",
+    en: "This is optional. You can change it later.",
+    fr: "Ce choix est facultatif. Il peut être modifié plus tard.",
+    es: "Es opcional. Puedes cambiarlo más tarde.",
+    it: "La scelta è facoltativa. Puoi cambiarla più tardi.",
+    pl: "Wybór jest dobrowolny. Możesz go później zmienić.",
+    uk: "Вибір необов’язковий. Його можна змінити пізніше.",
+    ur: "یہ انتخاب اختیاری ہے۔ آپ اسے بعد میں بدل سکتے ہیں۔",
+    tr: "Bu seçim isteğe bağlı. Daha sonra değiştirebilirsin.",
+    ar: "هذه الخطوة اختيارية. يمكنك تغيير اختيارك لاحقًا."
+  },
+  "welcome.startNewTitle": {
+    de: "Ich fange gerade erst an",
+    en: "I’m just starting out",
+    fr: "Je débute tout juste",
+    es: "Estoy empezando",
+    it: "Sto appena iniziando",
+    pl: "Dopiero zaczynam",
+    uk: "Я тільки починаю",
+    ur: "میری ابھی شروعات ہے",
+    tr: "Daha yeni başlıyorum",
+    ar: "ما زلت في البداية"
+  },
+  "welcome.startNewDesc": {
+    de: "Kurze Einsteiger-Tour und leichte Lernpfade",
+    en: "A short Beginner Tour and easy learning paths",
+    fr: "Courte visite pour débutants et parcours faciles",
+    es: "Breve tour para principiantes y rutas de aprendizaje fáciles",
+    it: "Breve tour per principianti e percorsi facili",
+    pl: "Krótkie wprowadzenie i łatwe ścieżki nauki",
+    uk: "Короткий вступ і легкі навчальні шляхи",
+    ur: "مختصر تعارف اور سیکھنے کے آسان راستے",
+    tr: "Kısa Başlangıç Turu ve kolay öğrenme yolları",
+    ar: "جولة قصيرة للمبتدئين ومسارات تعلّم سهلة"
+  },
+  "welcome.startKnownTitle": {
+    de: "Ich weiß, was ich üben will",
+    en: "I know what I want to practice",
+    fr: "Je sais ce que je veux travailler",
+    es: "Sé lo que quiero practicar",
+    it: "So su cosa voglio esercitarmi",
+    pl: "Wiem, co chcę ćwiczyć",
+    uk: "Я знаю, що хочу тренувати",
+    ur: "مجھے معلوم ہے کہ کیا مشق کرنی ہے",
+    tr: "Ne çalışmak istediğimi biliyorum",
+    ar: "أعرف ما أريد التدرّب عليه"
+  },
+  "welcome.startKnownDesc": {
+    de: "Eigener Schwerpunkt und passende Lernpfade",
+    en: "Your own focus and matching learning paths",
+    fr: "Objectif personnel et parcours adaptés",
+    es: "Tu propio objetivo y rutas de aprendizaje adecuadas",
+    it: "Obiettivo personale e percorsi adatti",
+    pl: "Własny cel i dopasowane ścieżki nauki",
+    uk: "Власний фокус і відповідні навчальні шляхи",
+    ur: "اپنا ہدف اور سیکھنے کے مناسب راستے",
+    tr: "Kendi odağın ve uygun öğrenme yolları",
+    ar: "تركيزك الخاص ومسارات تعلّم مناسبة"
+  },
   "welcome.focusTitle": {
     de: "Dein Lernschwerpunkt",
     en: "Your Learning Focus",
@@ -244,65 +316,17 @@ registerColocatedStatic({
     tr: "Bir öğrenme yolu seni oraya aşama aşama götürür. Daha sonra onu ana sayfada bulursun ve istediğin zaman değiştirebilirsin.",
     ar: "يقودك مسار التعلّم إلى هناك على مراحل. ستجده لاحقًا في الصفحة الرئيسية ويمكنك تغييره في أي وقت."
   },
-  "welcome.beginnerOptInBadge": {
-    de: "Einsteiger-Tour",
-    en: "Beginner Tour",
-    fr: "Visite pour débutants",
-    es: "Tour para principiantes",
-    it: "Tour principianti",
-    pl: "Wprowadzenie dla początkujących",
-    uk: "Вступ для новачків",
-    ur: "نئے سیکھنے والوں کے لیے تعارف",
-    tr: "Başlangıç Turu",
-    ar: "جولة المبتدئين"
-  },
-  "welcome.beginnerOptInTitle": {
-    de: "Komplett neu in der Musikwelt?",
-    en: "Brand new to the world of music?",
-    fr: "Tout nouveau dans le monde de la musique ?",
-    es: "¿Eres nuevo en el mundo de la música?",
-    it: "Muovi i primi passi nella musica?",
-    pl: "Stawiasz pierwsze kroki w świecie muzyki?",
-    uk: "Зовсім нові у світі музики?",
-    ur: "موسیقی کی دنیا میں بالکل نئے ہیں؟",
-    tr: "Müzik dünyasına yepyeni misin?",
-    ar: "هل أنت جديد تمامًا في عالم الموسيقى؟"
-  },
-  "welcome.beginnerOptInDesc": {
-    de: "Möchtest du vor dem Start in 3 kurzen Schritten erfahren, was Intervalle, Akkorde & Kadenzen sind und womit du am besten anfängst?",
-    en: "Would you like a short 3-step tour before you start? It explains intervals, chords & cadences and what to practice first.",
-    fr: "Souhaitez-vous une courte introduction en 3 étapes avant de commencer (intervalles, accords, cadences et par quoi débuter) ?",
-    es: "¿Quieres una breve introducción en 3 pasos antes de empezar (intervalos, acordes, cadencias y por dónde empezar)?",
-    it: "Prima di iniziare, vuoi scoprire in 3 brevi passaggi cosa sono intervalli, accordi e cadenze e da dove conviene partire?",
-    pl: "Czy przed startem chcesz zobaczyć krótkie, 3-etapowe wprowadzenie wyjaśniające interwały, akordy i kadencje oraz od czego najlepiej zacząć?",
-    uk: "Бажаєте перед стартом переглянути короткий вступ із 3 кроків (що таке інтервали, акорди, каденції та з чого найкраще почати)?",
-    ur: "کیا آپ شروع کرنے سے پہلے 3 مختصر مراحل میں جاننا چاہیں گے کہ انٹرولز، کارڈز اور کیڈینسز کیا ہیں اور آغاز کہاں سے کرنا بہتر ہے؟",
-    tr: "Başlamadan önce aralıkları, akorları, kadansları ve ilk ne çalışman gerektiğini açıklayan 3 adımlık kısa bir tanıtım ister misin?",
-    ar: "هل ترغب في مقدّمة قصيرة من 3 خطوات قبل البدء تشرح المسافات والتآلفات والقفلات الموسيقية وبماذا تبدأ التدرّب؟"
-  },
-  "welcome.beginnerOptInNo": {
-    de: "Direkt starten",
-    en: "Start directly",
-    fr: "Démarrer directement",
-    es: "Empezar directamente",
-    it: "Inizia subito",
-    pl: "Zacznij od razu",
-    uk: "Почати одразу",
-    ur: "براہِ راست شروع کریں",
-    tr: "Doğrudan başla",
-    ar: "ابدأ مباشرة"
-  },
-  "welcome.beginnerOptInYes": {
-    de: "Ja, Tour starten",
-    en: "Yes, start tour",
-    fr: "Oui, lancer la visite",
-    es: "Sí, empezar el tour",
-    it: "Sì, avvia il tour",
-    pl: "Tak, uruchom wprowadzenie",
-    uk: "Так, відкрити вступ",
-    ur: "جی ہاں، تعارف شروع کریں",
-    tr: "Evet, turu başlat",
-    ar: "نعم، ابدأ الجولة"
+  "welcome.skipTourBtn": {
+    de: "Tour überspringen",
+    en: "Skip the tour",
+    fr: "Ignorer la visite",
+    es: "Saltar el tour",
+    it: "Salta il tour",
+    pl: "Pomiń wprowadzenie",
+    uk: "Пропустити вступ",
+    ur: "تعارف چھوڑیں",
+    tr: "Turu atla",
+    ar: "تخطّي الجولة"
   },
   "welcome.begStep1Tag": {
     de: "Einsteiger-Tour • 1 / 3",
@@ -1421,16 +1445,16 @@ registerColocatedStatic({
     ar: "التدوين الموسيقي"
   },
   "home.catNotationDesc": {
-    de: "Violin-, Bass- & Altschlüssel",
-    en: "Treble, bass & alto clefs",
-    fr: "Clés de sol, fa & ut",
-    es: "Claves de sol, fa y do",
-    it: "Chiavi di violino, basso e contralto",
-    pl: "Klucz wiolinowy, basowy i altowy",
-    uk: "Скрипковий, басовий та альтовий ключі",
-    ur: "ٹریبل، باس اور آلٹو کلیف",
-    tr: "Sol, Fa ve Alto anahtarları",
-    ar: "مفاتيح صول وفا وألتو"
+    de: "Noten lesen, Diktate & Tabulatur",
+    en: "Reading music, dictation & tablature",
+    fr: "Clés, dictées & tablature",
+    es: "Claves, dictados y tablatura",
+    it: "Leggere le note, dettati e tablatura",
+    pl: "Klucze, dyktanda i tabulatura",
+    uk: "Читання нот, диктанти й табулатура",
+    ur: "کلیفس، ڈکٹیشن اور ٹیبلیچر",
+    tr: "Anahtarlar, dikteler ve tablatür",
+    ar: "قراءة النوتات والإملاء والتابلاتشر"
   },
   "home.catNotationDescExplorer": {
     de: "Violin- & Bassschlüssel",
@@ -1589,16 +1613,16 @@ registerColocatedStatic({
     ar: "رقبة الجيتار"
   },
   "tools.fretboardSub": {
-    de: "Gitarren-Akkorde in allen Lagen, Umkehrsuche & Tonleitern",
-    en: "Guitar chords in all positions, reverse chord finder & scales",
-    fr: "Accords dans toutes les positions, recherche inversée & gammes",
-    es: "Acordes en todas las posiciones, búsqueda inversa y escalas",
-    it: "Accordi in tutte le posizioni, ricerca inversa e scale",
-    pl: "Akordy w każdej pozycji, rozpoznawanie chwytów i skale",
-    uk: "Акорди в усіх позиціях, зворотний пошук і гами",
-    ur: "تمام پوزیشنز میں کورڈز، ریورس کورڈ فائنڈر اور اسکیلز",
-    tr: "Tüm pozisyonlarda gitar akorları, ters akor bulucu ve gamlar",
-    ar: "تآلفات الجيتار بجميع الوضعيات، الباحث العكسي والسلالم"
+    de: "Gitarren-Akkorde, Umkehrsuche & Tonleitern, auch als Tab",
+    en: "Guitar chords, reverse chord finder & scales, also as tab",
+    fr: "Accords, recherche inversée & gammes, aussi en tablature",
+    es: "Acordes, búsqueda inversa y escalas, también en tablatura",
+    it: "Accordi, ricerca inversa e scale, anche in tablatura",
+    pl: "Akordy, wyszukiwanie wsteczne i skale, także w tabulaturze",
+    uk: "Акорди, зворотний пошук і гами, також у табулатурі",
+    ur: "کورڈز، ریورس فائنڈر اور اسکیلز، ٹیب میں بھی",
+    tr: "Akorlar, ters arama ve gamlar, tab olarak da",
+    ar: "التآلفات والبحث العكسي والسلالم، وأيضًا على شكل تابلاتشر"
   },
   "tools.circleTitle": {
     de: "Quintenzirkel",
@@ -3040,6 +3064,18 @@ registerColocatedStatic({
     tr: "Klavye Pozisyonu (CAGED Kutuları)",
     ar: "وضعية الرقبة (مربعات CAGED)"
   },
+  "fb.jumpTabPlace": {
+    de: "Griffe setzen →",
+    en: "Find the frets →",
+    fr: "Placer les doigts →",
+    es: "Colocar los dedos →",
+    it: "Posizionare le dita →",
+    pl: "Ustawianie palców →",
+    uk: "Пошук ладів →",
+    ur: "انگلیاں رکھنا ←",
+    tr: "Parmak yerleştirme →",
+    ar: "وضع الأصابع ←"
+  },
   "fb.jumpTablature": {
     de: "Tabulatur →",
     en: "Tablature →",
@@ -3048,9 +3084,9 @@ registerColocatedStatic({
     it: "Tablatura →",
     pl: "Tabulatura →",
     uk: "Табулатура →",
-    ur: "ٹیبلیچر →",
+    ur: "ٹیبلیچر ←",
     tr: "Tablatür →",
-    ar: "التابلاتشر →"
+    ar: "التابلاتشر ←"
   },
   "fb.jumpModes": {
     de: "Tonleitern & Modi →",
@@ -3642,7 +3678,7 @@ registerColocatedStatic({
   },
   "knowledge.refTablatureSub": {
     de: "Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen",
-    en: "Reading tabs: lines, numbers, rhythm & playing signs",
+    en: "Reading tabs: lines, numbers, rhythm & playing symbols",
     fr: "Lire les tablatures : lignes, chiffres, rythme et signes de jeu",
     es: "Leer tablaturas: líneas, números, ritmo y signos",
     it: "Leggere le tablature: linee, numeri, ritmo e segni",

@@ -27,6 +27,15 @@ function getTablaturePageMode() {
   return tablaturePageMode;
 }
 
+/** Tabulatur-Seite direkt bei einem ihrer Teile öffnen, z. B. „Griffe setzen“ vom Griffbrett aus */
+function openTablaturePage(mode) {
+  if (TABLATURE_PAGE_MODES.includes(mode)) {
+    tablaturePageMode = mode;
+    tablaturePageLastMode = state.settings.mode;
+  }
+  openCategoryPage("notation", { sectionId: "tab-read" });
+}
+
 function bindTablaturePageSwitch(container, render) {
   container.querySelectorAll("[data-tablature-page]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -52,27 +61,48 @@ function bindTabInstrumentSwitch(container, render) {
   });
 }
 
-/** Zweite Zeile der Auswahlkarte. Der Hinweis steht hier, denn Beschreibungen blendet der Schalter „Details“ aus. */
+/** Hinweise für Bass. Ohne mode (Lernpfad) gilt die Auswahl für mehrere Übungen zugleich. */
+function getTabBassTips(mode = "") {
+  const headphones = tr("Mit Kopfhörern hörst du die tiefen Basstöne am besten.", "You hear the low bass notes best with headphones.");
+  const guitarShown = tr("Hier siehst und hörst du eine Gitarre.", "Here you see and hear a guitar.");
+  return {
+    "": [headphones, tf("„{a}“ und „{b}“ zeigen eine Gitarre.", "“{a}” and “{b}” show a guitar.", {
+      a: tr("Spielzeichen", "Playing Symbols"), b: tr("Akkorde im Tab", "Chords in tabs")
+    })],
+    "tab-place": [headphones, tr("Die Stufen 3 bis 5 gibt es nur für Gitarre.", "Levels 3 to 5 are for guitar only.")],
+    "tab-symbols": [guitarShown, tr("Die meisten Zeichen gelten auch für den Bass.", "Most of the symbols work for bass, too.")],
+    "tab-chords": [guitarShown, tr("Auf dem Bass spielt man meist einzelne Töne.", "On bass, you mostly play single notes.")]
+  }[mode] || [headphones];
+}
+
+/**
+ * Zweite Zeile der Auswahlkarte: „Gitarre/Bass“, dazu Hinweise für Bass. Sie stehen hier, denn Beschreibungen blendet der
+ * Schalter „Details“ aus. Übungen nur für Gitarre haben keine Auswahl, wer Bass gewählt hat, liest dort den Grund.
+ */
 function renderTabInstrumentSwitchHtml(mode = "") {
   const instrument = getTabInstrument();
-  const tips = [tr("Mit Kopfhörern hörst du die tiefen Basstöne am besten.", "You hear the low bass notes best with headphones.")];
-  if (mode === "tab-place") tips.push(tr("Die Stufen 3 bis 5 gibt es nur für Gitarre.", "Levels 3 to 5 are for guitar only."));
+  const hasChoice = !mode || TAB_INSTRUMENT_MODES.includes(mode);
+  if (!hasChoice && instrument !== "bass") return "";
   const choices = [["guitar", tr("Gitarre", "Guitar")], ["bass", tr("Bass", "Bass")]];
   return `
       <div class="notation-key-quick-group tab-instrument-group">
-        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Instrument wählen", "Choose an instrument"))}">
+        ${hasChoice ? `<div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Instrument wählen", "Choose an instrument"))}">
           ${choices.map(([key, label]) => `
             <button type="button" class="k-filter-pill${key === instrument ? " active" : ""}"
               data-tab-instrument-choice="${key}" aria-pressed="${key === instrument}">${escapeHtml(label)}</button>
           `).join("")}
-        </div>
-        ${instrument === "bass" ? `<p class="tab-instrument-tip">${escapeHtml(tips.join(" "))}</p>` : ""}
+        </div>` : ""}
+        ${instrument === "bass" ? `<p class="tab-instrument-tip">${escapeHtml(getTabBassTips(mode).join(" "))}</p>` : ""}
       </div>`;
 }
 
-/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen/Akkorde/Setzen/Diktat“ mit den Stufen, darunter Anleitung und Wissensmodul */
+/** Unterseite „Tabulatur“: Umschalter „Lesen/Hören/Zeichen/Akkorde/Setzen/Diktat“ mit den Stufen, darunter Anleitung, Wissensmodul und Griffbrett */
 function renderTablaturePageHtml() {
   const pageMode = getTablaturePageMode();
+  // Das Griffbrett unter „Werkzeuge“ kennt nur Gitarrenstimmungen
+  const showsGuitar = !TAB_INSTRUMENT_MODES.includes(pageMode) || getTabInstrument() === "guitar";
+  const [listening, dictation] = [tr("Hören", "Listening"), tr("Diktat", "Dictation")];
+  // Der Umschalter nennt nur ein Wort je Übung. Diese Sätze erklären sie und grenzen ähnliche voneinander ab.
   const pages = {
     "tab-read": {
       tab: tr("Lesen", "Reading"), title: tr("Tabs lesen", "Reading tabs"),
@@ -80,8 +110,9 @@ function renderTablaturePageHtml() {
       levelLabel: tabReadLevelLabel, levelDesc: tabReadLevelDesc
     },
     "tab-ear": {
-      tab: tr("Hören", "Listening"), title: tr("Tab nach Gehör", "Tab by ear"),
-      desc: tr("Höre eine kurze Phrase und finde den Tab, der genau passt.", "Listen to a short phrase and find the tab that matches exactly."),
+      tab: listening, title: tr("Tab nach Gehör", "Tab by ear"),
+      desc: tf("Höre eine kurze Phrase und wähle den Tab, der genau passt. Selbst schreiben kannst du unter „{part}“.",
+        "Listen to a short phrase and choose the tab that matches exactly. To write one yourself, go to “{part}”.", { part: dictation }),
       levelLabel: tabEarLevelLabel, levelDesc: tabEarLevelDesc
     },
     "tab-symbols": {
@@ -96,12 +127,15 @@ function renderTablaturePageHtml() {
     },
     "tab-place": {
       tab: tr("Setzen", "Place"), title: tr("Griffe setzen", "Find the frets"),
-      desc: tr("Setze Töne und Akkorde selbst auf dem Griffbrett.", "Place notes and chords on the fretboard yourself."),
+      desc: showsGuitar
+        ? tr("Setze Töne und Akkorde selbst. Zum Nachschlagen gibt es unten das Griffbrett.", "Place notes and chords yourself. To look them up, use the fretboard below.")
+        : tr("Setze Töne selbst auf dem Griffbrett.", "Place notes on the fretboard yourself."),
       levelLabel: tabPlaceLevelLabel, levelDesc: tabPlaceLevelDesc
     },
     "tab-dictation": {
-      tab: tr("Diktat", "Dictation"), title: tabDictationTitle(),
-      desc: tr("Höre eine kurze Phrase und schreibe sie selbst als Tab auf.", "Listen to a short phrase and write it down as a tab yourself."),
+      tab: dictation, title: tabDictationTitle(),
+      desc: tf("Höre eine kurze Phrase und schreibe sie selbst als Tab auf. Leichter ist „{part}“, dort wählst du nur aus.",
+        "Listen to a short phrase and write it down as a tab yourself. “{part}” is easier, since you only choose there.", { part: listening }),
       levelLabel: tabDictationLevelLabel, levelDesc: tabDictationLevelDesc
     }
   };
@@ -126,11 +160,11 @@ function renderTablaturePageHtml() {
               data-tablature-page="${mode}" aria-pressed="${mode === pageMode}">${escapeHtml(pages[mode].tab)}</button>
           `).join("")}
         </div>
-      </div>${TAB_INSTRUMENT_MODES.includes(pageMode) ? renderTabInstrumentSwitchHtml(pageMode) : ""}
+      </div>${renderTabInstrumentSwitchHtml(pageMode)}
     </div>
     <div class="subpage-section">
       <h3 class="subpage-section-title">${escapeHtml(page.title)}</h3>
-      <p class="subpage-section-desc">${escapeHtml(page.desc)}</p>
+      <p class="subpage-section-desc is-always-shown">${escapeHtml(page.desc)}</p>
       <div class="subpage-nodes-grid">
         ${getExerciseModeSpec(pageMode).levels.map(lvl => `
           <button class="subpage-node-btn" data-launch-notation="${pageMode}" data-notation-lvl="${lvl}">
@@ -150,6 +184,8 @@ function renderTablaturePageHtml() {
         ${footerRow('id="openTablatureKnowledgeRefBtn"', "t-lilac",
           '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
           getCategoryKnowledgeRefInfo("tablature").shortLabel, getTheoryExamplesLabel())}
+        ${showsGuitar ? footerRow('id="openTablatureFretboardBtn"', "t-peach", LAUSCHER_ICON_PATHS["tool-fretboard"],
+          tr("Griffbrett zum Nachschlagen", "Fretboard Reference"), getStaticI18nText("tools.fretboardSub")) : ""}
       </div>
     </section>`;
 }
@@ -297,6 +333,52 @@ function buildNotationSectionsCatalog() {
     }
   ];
   return NOTATION_SECTIONS;
+}
+
+// Gliederung der Notationsseite. Jede Übung aus buildNotationTypeMenuItems() steht in genau einer Gruppe
+const NOTATION_MENU_GROUPS = Object.freeze([
+  {
+    id: "read", label: () => tr("Noten lesen", "Reading Music"),
+    items: ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-mixed", "notation-grand",
+      "notation-keys", "notation-intervals", "notation-chords", "sing-sight"]
+  },
+  { id: "write", label: () => tr("Selbst bilden", "Writing Notes"), items: ["notation-build", "notation-chord-build"] },
+  {
+    id: "dictation", label: () => tr("Diktate", "Dictation"),
+    items: ["notation-melody-entry", "notation-rhythm-entry", "notation-melody-dictation", "notation-two-voice"]
+  },
+  { id: "theory", label: () => tr("Musiklehre", "Music theory"), items: ["notation-key-id", "notation-scales", "notation-meter", "notation-symbols"] },
+  { id: "tabs", label: () => tr("Gitarre & Bass", "Guitar & Bass"), items: ["tab-read"] }
+]);
+
+// Diktate mit anderem Schwerpunkt stehen in ihrer eigenen Kategorie. Wer sie hier sucht, soll sie trotzdem finden
+const NOTATION_DICTATION_LINKS = Object.freeze([
+  { category: "rhythm", id: "rhythm-dictation", label: () => tr("Rhythmus-Diktat", "Rhythm Dictation") },
+  { category: "melody", id: "dictation", label: () => tr("Kombi-Diktat", "Full Dictation") },
+  { category: "melody", id: "jazz-phrases", label: () => jazzPhrasesLevelLabel(4) },
+  { category: "cadence", id: "cadence-dictation", label: () => cadenceDictationTitle() }
+]);
+
+function renderNotationDictationLinksHtml() {
+  return `
+    <div class="cat-cross-links" role="group" aria-labelledby="notationDictationLinksLabel">
+      <span id="notationDictationLinksLabel" class="cat-cross-links-label">${escapeHtml(tr("Diktate in anderen Kategorien", "Dictation in other categories"))}</span>
+      ${NOTATION_DICTATION_LINKS.map(link => `<button type="button" class="k-filter-pill" data-notation-dictation-link="${link.id}">${escapeHtml(link.label())}${CATEGORY_CHEVRON_SVG}</button>`).join("")}
+    </div>`;
+}
+
+function renderNotationTypeMenu(container, categoryKey, items) {
+  const groups = NOTATION_MENU_GROUPS.map(group => ({ ...group, label: group.label() }));
+  const sorted = groups.flatMap(group => group.items.map(id => ({ ...items.find(item => item.id === id), group: group.label })));
+  renderCategoryTypeMenu(container, categoryKey, sorted, {
+    groupEndHtml: { [groups.find(group => group.id === "dictation").label]: renderNotationDictationLinksHtml() }
+  });
+  container.querySelectorAll("[data-notation-dictation-link]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const link = NOTATION_DICTATION_LINKS.find(entry => entry.id === btn.dataset.notationDictationLink);
+      openCategoryPage(link.category, { sectionId: link.id });
+    });
+  });
 }
 
 function buildNotationTypeMenuItems() {
@@ -827,20 +909,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
   const renderNotationCategoryBody = () => {
     if (!selectedNotType) {
       state.activeCategorySection = null;
-      const groupNotes = tr("Noten & Schlüssel", "Notes & Clefs", {
-        fr: "Notes & clés", es: "Notas y claves", it: "Note e chiavi", pl: "Nuty i klucze",
-        tr: "Notalar ve anahtarlar", uk: "Ноти й ключі", ur: "نوٹس اور کلیفس", ar: "النوتات والمفاتيح"
-      });
-      const groupKeysSymbols = tr("Tonarten & Symbole", "Keys & Symbols", {
-        fr: "Tonalités & symboles", es: "Tonalidades y símbolos", it: "Tonalità e simboli", pl: "Tonacje i symbole",
-        tr: "Tonlar ve semboller", uk: "Тональності й символи", ur: "ٹونز اور علامات", ar: "المقامات والرموز"
-      });
-      const groupedNotation = NOTATION_TYPE_ITEMS.map(item => ({
-        ...item,
-        group: item.id === "tab-read" ? tr("Gitarre & Bass", "Guitar & Bass")
-          : (item.id === "notation-keys" || isNotationSymbolsMode(item.id) || isNotationTheoryMode(item.id)) ? groupKeysSymbols : groupNotes
-      }));
-      renderCategoryTypeMenu(container, categoryKey, groupedNotation);
+      renderNotationTypeMenu(container, categoryKey, NOTATION_TYPE_ITEMS);
       return;
     }
 
@@ -853,6 +922,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       bindTabInstrumentSwitch(container, renderNotationCategoryBody);
       document.getElementById("openTablatureHelpBtn")?.addEventListener("click", () => openCategoryHelpPage(categoryKey));
       document.getElementById("openTablatureKnowledgeRefBtn")?.addEventListener("click", () => openKnowledgeRef("tablature", { returnView: "category" }));
+      document.getElementById("openTablatureFretboardBtn")?.addEventListener("click", () => openFretboardView("category"));
     } else if (selectedNotType.id === "notation-keys") {
       renderNotationKeyTrainerSubpage(container, { ...toolbarCtx, TRAINER_CLEFS, TRAINER_RANGES });
     } else {

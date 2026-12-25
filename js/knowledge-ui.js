@@ -1091,7 +1091,7 @@ function renderKnowledgeRefNotationSymbols(container) {
 
 function renderKnowledgeRefTablature(container) {
   state.knowledgeTitle = tr("Tabulatur", "Tablature");
-  state.knowledgeSub = tr("Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen", "Reading tabs: lines, numbers, rhythm & playing signs");
+  state.knowledgeSub = tr("Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen", "Reading tabs: lines, numbers, rhythm & playing symbols");
   // Samples vorab laden, damit das erste Hörbeispiel auch auf iOS sofort echt klingt
   ["guitar", "bass"].forEach(stem => audioEngine?.prefetchStem?.(stem));
 

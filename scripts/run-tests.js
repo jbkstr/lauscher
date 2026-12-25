@@ -1966,7 +1966,7 @@ runTest("Wissensmodul Intonation: Renderer, direkter Übungs-Link & Entdecker-Mo
 });
 
 suite("onboarding");
-runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Auswahl", () => {
+runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache", () => {
   // Die Sprachwahl zeigt Mottos, bevor die Sprachpakete geladen sind – sie stehen deshalb in
   // APP_LANGUAGES und müssen exakt "app.tagline" aus i18n/static.js entsprechen.
   let staticSource = null;
@@ -1977,53 +1977,6 @@ runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Ausw
   Object.values(vm.runInContext("APP_LANGUAGES", sb)).filter((cfg) => cfg.available !== false && !cfg.placeholder).forEach((cfg) => {
     assert.equal(cfg.tagline, staticSource["app.tagline"][cfg.code], `Motto für ${cfg.code} weicht von app.tagline ab`);
   });
-
-  // Lernpfad-Auswahl: Klick wählt, zweiter Klick wählt ab
-  const appState = getLex("state");
-  const prevProfile = JSON.parse(JSON.stringify(appState.profile));
-  const origSave = sb.saveUserProfile;
-  sb.saveUserProfile = () => {};
-  const listeners = {};
-  const fakeBtns = [];
-  const listEl = {
-    set innerHTML(html) {
-      fakeBtns.length = 0;
-      for (const m of html.matchAll(/data-welcome-path="([^"]+)"/g)) {
-        const id = m[1];
-        fakeBtns.push({ dataset: { welcomePath: id }, addEventListener: (_t, fn) => { listeners[id] = fn; } });
-      }
-    },
-    querySelectorAll: () => fakeBtns
-  };
-  const wrap = { classList: { toggle() {} } };
-  const origGet = sb.document.getElementById;
-  sb.document.getElementById = (id) => (id === "welcomePathList" ? listEl : id === "welcomePathWrap" ? wrap : origGet.call(sb.document, id));
-  try {
-    sb.setActiveLearningPathId("");
-    sb.renderWelcomePathChoices();
-    // Der Tab-Pfad erscheint hier nur, wenn Gitarre oder Bass gewählt ist
-    const listed = () => fakeBtns.map(btn => btn.dataset.welcomePath);
-    for (const [instruments, offersTabs] of [[[], false], [["Klavier"], false], [["Gitarre"], true], [["Bass", "Klavier"], true]]) {
-      appState.profile.instruments = instruments;
-      sb.renderWelcomePathChoices();
-      assert.equal(listed().includes("reading-tabs"), offersTabs, instruments.join());
-      assert.equal(listed().length, sb.getAvailableLearningPaths().length - (offersTabs ? 0 : 1));
-    }
-    listeners["reading-tabs"]();
-    appState.profile.instruments = [];
-    sb.renderWelcomePathChoices();
-    assert.ok(listed().includes("reading-tabs"), "gewählter Pfad bleibt abwählbar");
-    listeners["reading-tabs"]();
-    assert.ok(!listed().includes("reading-tabs"));
-    listeners["songs-by-ear"]();
-    assert.equal(sb.getActiveLearningPath()?.id, "songs-by-ear");
-    listeners["songs-by-ear"]();
-    assert.equal(sb.getActiveLearningPath(), null);
-  } finally {
-    sb.document.getElementById = origGet;
-    sb.saveUserProfile = origSave;
-    appState.profile = prevProfile;
-  }
 });
 
 suite("exercise-ui");

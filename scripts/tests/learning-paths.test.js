@@ -786,6 +786,69 @@ module.exports = t => {
     }
   });
 
+  t.test("Erstes Instrumentenjahr: Bassschlüssel samt Prüfung nur für Klavier und Bass Pflicht", ctx => {
+    const state = ctx.resetAppState();
+    const { profile } = state;
+    const path = sb.getLearningPathById("first-year");
+    const bassClef = "notation-bass:1";
+    const exam = "exam:notation:notation_l1";
+    const optionalKeys = () => Array.from(sb.getLearningPathProgress(path).entries)
+      .filter(entry => entry.optional).map(entry => sb.getLearningPathStepKey(entry.step));
+    const play = (...instruments) => { profile.instruments = instruments; };
+
+    for (const played of [["Klavier"], ["Bass"], ["Gitarre", "Klavier"]]) {
+      play(...played);
+      assert.deepEqual(optionalKeys(), ["chord-arp-up:1"], played.join());
+    }
+    for (const played of [["Streicher"], ["Bläser", "Gesang"], []]) {
+      play(...played);
+      assert.deepEqual(optionalKeys(), [bassClef, "chord-arp-up:1", exam], played.join() || "ohne Instrument");
+    }
+
+    // Geige: ohne Bassschlüssel fertig, wer ihn trotzdem übt, bekommt nicht noch einmal „Lernpfad geschafft“
+    play("Streicher");
+    for (const step of steps(path.id)) {
+      if (![bassClef, exam].includes(sb.getLearningPathStepKey(step)) && !step.optional) seedStep(profile, step);
+    }
+    assert.equal(sb.getLearningPathProgress(path).complete, true);
+    const toasts = [];
+    sb.switchView = () => {};
+    sb.showAppToast = text => { toasts.push(text); };
+    assert.equal(sb.launchLearningPathStep(path.id, bassClef), true);
+    assert.match(sb.getLearningPathHeaderText(), /Etappe 1 • Optional$/);
+    seedStep(profile, practice("notation-bass", 1));
+    sb.noteLearningPathNodeResult(bassClef, false, true);
+    assert.deepEqual(toasts, ["Schritt geschafft – sitzt sicher."]);
+
+    // Kommt das Klavier dazu, gehört die Prüfung wieder zur Pflicht
+    play("Streicher", "Klavier");
+    assert.equal(sb.getLearningPathStepKey(sb.getLearningPathProgress(path).next.step), exam);
+    seedStep(profile, { kind: "exam", category: "notation", preset: "notation_l1" });
+    assert.equal(sb.getLearningPathProgress(path).complete, true);
+  });
+
+  t.test("Pflichtprüfungen fragen nur, was im Pfad für dieselben Instrumente Pflicht ist", ctx => {
+    const { profile } = ctx.resetAppState();
+    const options = Array.from(getLex("PROFILE_INSTRUMENT_OPTIONS"));
+    for (const path of getLex("LEARNING_PATHS")) {
+      for (const step of steps(path.id)) {
+        if (step.requiredFor) assert.ok(step.requiredFor.every(name => options.includes(name)), sb.getLearningPathStepKey(step));
+        assert.ok(!(step.requiredFor && step.optional), "entweder optional oder requiredFor");
+      }
+      for (const instrument of options) {
+        profile.instruments = [instrument];
+        const { entries } = sb.getLearningPathProgress(path);
+        for (const { step } of entries.filter(entry => !entry.optional && entry.step.kind === "exam")) {
+          const preset = getLex("EXAM_CATEGORY_LEVELS")[step.category].presets.find(item => item.id === step.preset);
+          for (const mode of preset.modes || []) {
+            const practiced = entries.filter(entry => entry.step.mode === mode);
+            assert.ok(!practiced.length || practiced.some(entry => !entry.optional), `${path.id} · ${instrument}: ${step.preset} fragt ${mode}`);
+          }
+        }
+      }
+    }
+  });
+
   t.test("Hochschul-Gehörbildung: beginnt mit Hören, Melodiediktat ist Pflicht, fertige Pfade bleiben fertig", ctx => {
     const state = ctx.resetAppState();
     const { profile } = state;

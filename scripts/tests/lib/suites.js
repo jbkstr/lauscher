@@ -266,8 +266,8 @@ const SUITES = {
     files: ["js/tab-read.js", "js/tab-ear.js", "js/tab-phrases.js", "js/tablature.js", "js/catalogs.js", "js/homework.js", "js/practice-mix.js", "js/categories-notation.js", "js/state.js"]
   },
   "tab-path": {
-    title: "Artikel „Stimmt dieser Tab?“ und Lernpfad „Tabs lesen lernen“ – Beispiele, Schritte, Instrument, Grenzen",
-    files: ["js/learning-paths.js", "js/tablature.js", "js/tab-phrases.js", "js/catalogs.js", "js/practice-mix.js", "js/categories-notation.js", "js/knowledge-ui.js", "knowledge.js", "knowledge/articles/23-tablature.js"]
+    title: "Artikel „Stimmt dieser Tab?“, Lernpfad „Tabs lesen lernen“ und Wege zu Griffbrett und Wissen – Beispiele, Schritte, Instrument, Grenzen",
+    files: ["js/learning-paths.js", "js/tablature.js", "js/tab-phrases.js", "js/catalogs.js", "js/practice-mix.js", "js/categories-notation.js", "js/fretboard.js", "js/knowledge-ui.js", "knowledge.js", "knowledge/articles/23-tablature.js"]
   },
   "tab-symbols": {
     title: "Spielzeichen – Katalog, Antworten ohne zweite Lösung, Texte ohne Verrat, Auswertung und Einbindung",

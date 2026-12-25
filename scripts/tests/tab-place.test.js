@@ -215,8 +215,10 @@ module.exports = t => {
 
   t.test("Alle Stellen: die Zahl steht da, gelöst ist erst mit der letzten", ctx => {
     for (const instrument of ["guitar", "bass"]) {
-      const { ex } = setup(ctx, 2, { instrument });
+      const { state } = setup(ctx, 2, { instrument });
+      const ex = use(state, sb.buildTabPlaceExercise(2, "9", { instrument }));
       const spots = Array.from(ex.spots, ({ s, f }) => `${s}-${f}`);
+      assert.equal(text("stageMainText"), "Setze alle A");
       spots.forEach((spot, i) => {
         assert.equal(text("stageFunctionText"), `Gefunden: ${i} von ${spots.length}`);
         assert.equal(ex.isSolved, false);
@@ -226,6 +228,33 @@ module.exports = t => {
       assert.equal(ex.instrument, instrument);
       assert.ok(Object.values(sb.getTabPlaceMarks(ex)).every(mark => mark.kind === "ok"));
     }
+  });
+
+  t.test("Alle Stellen: gibt es nur eine, sagen Frage, Hinweis und Auflösung das auch", ctx => {
+    const single = { guitar: 0, bass: 0 };
+    for (const instrument of Object.keys(single)) {
+      const { state } = setup(ctx, 2, { instrument });
+      for (const from of windowsOf(2)) {
+        for (let pc = 0; pc < 12; pc++) {
+          const ex = use(state, sb.buildTabPlaceExercise(2, String(pc), { instrument, from }));
+          if (ex.spots.length > 1) {
+            assert.equal(text("stageMainText"), `Setze alle ${ex.targetItem.short}`);
+            assert.equal(sb.getTabPlaceHint(ex), "Derselbe Ton liegt auf mehreren Saiten.");
+            continue;
+          }
+          single[instrument]++;
+          assert.equal(text("stageMainText"), `Setze ein ${ex.targetItem.short}`);
+          assert.equal(text("stageFunctionText"), "In diesem Ausschnitt gibt es nur eine Stelle.");
+          assert.equal(sb.getTabPlaceHint(ex), text("stageFunctionText"));
+          assert.equal(sb.getTabPlaceSolvedText({ ...ex, isSkipped: true }), "Hier ist das die einzige Stelle.");
+          sb.handleAnswer(`${ex.spots[0].s}-${ex.spots[0].f}`, null);
+          assert.equal(ex.isSolved, true);
+          assert.equal(text("stageFunctionText"), "Hier ist das die einzige Stelle.");
+        }
+      }
+    }
+    // Auf vier Saiten liegen in fünf Bünden 20 Felder, also für vier der zwölf Töne nur eins
+    assert.deepEqual(single, { guitar: 0, bass: 12 });
   });
 
   t.test("Akkorde: setzen, verschieben, entfernen und leeren, gewertet wird erst mit „Prüfen“", ctx => {

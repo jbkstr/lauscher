@@ -27,6 +27,9 @@ const LEARNING_PATH_ICONS = Object.freeze({
   article: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>`
 });
 
+/** Instrumente, die im Bassschlüssel notiert sind. Wer nur andere spielt, lernt ihn freiwillig (`requiredFor`). */
+const BASS_CLEF_INSTRUMENTS = Object.freeze(["Klavier", "Bass"]);
+
 /**
  * Pfad-Katalog. Texte als Funktionen, damit sie in der aktuellen Sprache entstehen.
  * Jeder Verweis (Modus/Stufe, Prüfungs-Vorlage, Artikel) wird von einem Logik-Test geprüft.
@@ -152,7 +155,7 @@ const LEARNING_PATHS = Object.freeze([
         title: () => tr("Noten im System", "Notes on the staff"),
         steps: Object.freeze([
           { kind: "practice", mode: "notation-treble", level: 1 },
-          { kind: "practice", mode: "notation-bass", level: 1 }
+          { kind: "practice", mode: "notation-bass", level: 1, requiredFor: BASS_CLEF_INSTRUMENTS }
         ])
       }),
       Object.freeze({
@@ -176,7 +179,7 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "notation-symbols", level: 1 },
           { kind: "practice", mode: "notation-treble", level: 2 },
-          { kind: "exam", category: "notation", preset: "notation_l1" }
+          { kind: "exam", category: "notation", preset: "notation_l1", requiredFor: BASS_CLEF_INSTRUMENTS } // fragt beide Schlüssel
         ])
       })
     ])
@@ -206,7 +209,7 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "article", id: "art-check-tabs" },
           { kind: "practice", mode: "tab-ear", level: 1 },
           { kind: "practice", mode: "tab-ear", level: 2 },
-          { kind: "practice", mode: "tab-symbols", level: 1 }
+          { kind: "practice", mode: "tab-symbols", level: 1, optional: true } // zeigt nur Gitarre
         ])
       }),
       Object.freeze({
@@ -214,9 +217,12 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "tab-ear", level: 3 },
           { kind: "practice", mode: "tab-ear", level: 4 },
-          { kind: "practice", mode: "tab-chords", level: 1, optional: true }, // nur Gitarre
           { kind: "practice", mode: "tab-read", level: 3, optional: true },
-          { kind: "practice", mode: "tab-symbols", level: 2, optional: true }
+          { kind: "practice", mode: "tab-symbols", level: 2, optional: true },
+          { kind: "practice", mode: "tab-chords", level: 1, optional: true }, // zeigt nur Gitarre
+          // Zum Schluss vom Lesen und Hören zum Selbermachen
+          { kind: "practice", mode: "tab-place", level: 1, optional: true },
+          { kind: "practice", mode: "tab-dictation", level: 1, optional: true }
         ])
       })
     ])
@@ -866,20 +872,30 @@ function getLearningPathStepStatus(step) {
   return null;
 }
 
+/** Freiwillig ist ein Schritt auch, wenn er nur für Instrumente Pflicht ist, die man nicht spielt (`requiredFor`). */
+function isLearningPathStepOptional(step) {
+  if (!step.requiredFor) return Boolean(step.optional);
+  const played = state?.profile?.instruments || [];
+  return !step.requiredFor.some(name => played.includes(name));
+}
+
 /**
- * Fortschritt eines Pfads: Pflichtschritte führen durch die Etappen, Vertiefungen zählen separat.
+ * Fortschritt eines Pfads: Pflichtschritte führen durch die Etappen, Vertiefungen zählen separat (`entry.optional`).
  * `addedLater` macht einen Schritt nachträglich zur Pflicht. Wer alle übrigen Pflichtschritte schon geschafft hat,
- * behält den fertigen Pfad: Dann zählt der neue Schritt als Vertiefung (`entry.optional`).
+ * behält den fertigen Pfad: Dann zählt der neue Schritt als Vertiefung.
  */
 function getLearningPathProgress(path) {
   const entries = getLearningPathSteps(path).filter(({ step }) =>
     !step.optional || (step.kind === "practice" ? isStepAllowedInExplorer(step) :
       step.kind !== "exam" || step.category !== "mixed" || !isExplorerModeEnabled())
   );
-  for (const entry of entries) entry.status = getLearningPathStepStatus(entry.step);
-  const keepsFinish = entries.every(({ step, status }) => step.optional || step.addedLater || status === "done");
   for (const entry of entries) {
-    entry.optional = Boolean(entry.step.optional || (entry.step.addedLater && keepsFinish && entry.status !== "done"));
+    entry.status = getLearningPathStepStatus(entry.step);
+    entry.optional = isLearningPathStepOptional(entry.step);
+  }
+  const keepsFinish = entries.every(({ step, status, optional }) => optional || step.addedLater || status === "done");
+  for (const entry of entries) {
+    if (entry.step.addedLater && keepsFinish && entry.status !== "done") entry.optional = true;
   }
   const required = entries.filter(entry => !entry.optional);
   const optional = entries.filter(entry => entry.optional);
@@ -1155,7 +1171,7 @@ function noteLearningPathNodeResult(nodeKey, wasMastered, mastered, isOnStage = 
   const pathId = hit.path.id;
   if (typeof refreshLearningPathSurfaces === "function") refreshLearningPathSurfaces();
   if (typeof showAppToast !== "function") return;
-  if (progress.complete && !hit.entry.step.optional) {
+  if (progress.complete && !progress.entries.find(entry => entry.step === hit.entry.step)?.optional) {
     showAppToast(
       tf("Lernpfad „{title}“ geschafft!", "Learning path “{title}” complete!", { title: hit.path.title() }),
       "success",
@@ -1183,21 +1199,53 @@ function buildLearningPathTile(path, size = "node") {
   return `<span class="${cls}" aria-hidden="true">${LEARNING_PATH_ICONS[path.icon] || LEARNING_PATH_ICONS.route}</span>`;
 }
 
+// Wozu ein Pfad passt, für die Vorschläge im Willkommens-Assistenten. `start`: auch für den Anfang geeignet.
+// Pfade ohne Eintrag (Prüfungsvorbereitung) stehen dort nur unter „Weitere Lernpfade ansehen“.
+const WELCOME_PATH_FIT = Object.freeze({
+  "choir-fit": { start: true, instruments: ["Gesang"], focuses: ["melody"] },
+  "songs-by-ear": { start: true, instruments: ["Klavier", "Gitarre", "Gesang", "Bass", "Produktion"], focuses: ["harmony", "melody", "production"] },
+  "first-year": { start: true, instruments: ["Klavier", "Gitarre", "Bass", "Percussion", "Streicher", "Bläser"], focuses: ["rhythm", "notation"] },
+  "reading-tabs": { start: true, instruments: ["Gitarre", "Bass"], focuses: ["notation"] },
+  "theory-ear-1": { start: true, instruments: ["Klavier", "Percussion", "Streicher", "Bläser"], focuses: ["rhythm", "notation", "modes"] },
+  "theory-ear-2": { instruments: ["Klavier", "Streicher", "Bläser"], focuses: ["notation", "modes"] },
+  "theory-ear-3": { instruments: [], focuses: ["harmony", "modes"] },
+  "jazz-ear": { instruments: ["Klavier", "Gitarre", "Bass", "Bläser"], focuses: ["harmony"] },
+  "aural-skills": { start: true, instruments: ["Gesang", "Percussion", "Streicher", "Bläser", "Produktion"], focuses: ["melody", "rhythm"] }
+});
+const WELCOME_PATH_LIMIT = 3;
+
 /**
- * Willkommens-Assistent, Schritt „Lernschwerpunkt“: optional gleich einen Lernpfad wählen.
+ * Lernpfade für den Willkommens-Assistenten: { suggested, all }, passende zuerst. Ein Schwerpunkt zählt mehr als das
+ * Instrument, ohne Instrument bleibt die Stimme. Ein schon gewählter Pfad ist immer dabei, damit man ihn abwählen kann.
+ */
+function getWelcomePathOffer({ isBeginner = false } = {}) {
+  const active = getActiveLearningPath();
+  const played = state.profile?.instruments?.length ? state.profile.instruments : ["Gesang"];
+  const focuses = isBeginner ? [] : getResolvedProfileFocuses(state.profile);
+  // welcomeInstruments: nur anbieten, wenn eines davon gewählt ist
+  const offered = getAvailableLearningPaths().filter(path =>
+    !path.welcomeInstruments || path === active || path.welcomeInstruments.some(name => played.includes(name)));
+  const getScore = (path) => {
+    const fit = WELCOME_PATH_FIT[path.id];
+    if (!fit || (isBeginner && !fit.start)) return 0;
+    return 2 * fit.focuses.filter(key => focuses.includes(key)).length + (fit.instruments.some(name => played.includes(name)) ? 1 : 0);
+  };
+  const fitting = offered.filter(path => getScore(path) > 0).sort((a, b) => getScore(b) - getScore(a));
+  const best = (fitting.length ? fitting : offered).slice(0, WELCOME_PATH_LIMIT);
+  const suggested = !active || best.includes(active) ? best : [...best.slice(0, WELCOME_PATH_LIMIT - 1), active];
+  return { suggested, all: [...best, ...offered.filter(path => !best.includes(path))] };
+}
+
+/**
+ * Willkommens-Assistent, Schritt „Wie möchtest du anfangen?“: optional gleich einen Lernpfad wählen.
  * Einfachauswahl zum An-/Abwählen; nutzt dieselbe Speicherung wie die Pfad-Seite (kein Toast).
  */
-function renderWelcomePathChoices() {
-  const wrap = document.getElementById("welcomePathWrap");
+function renderWelcomePathChoices({ isBeginner = false, showAll = false } = {}) {
   const listEl = document.getElementById("welcomePathList");
-  if (!wrap || !listEl) return;
+  if (!listEl) return;
   const activeId = getActiveLearningPath()?.id || "";
-  const played = state.profile?.instruments || [];
-  // welcomeInstruments: nur anbieten, wenn eines davon gewählt ist. Ein schon gewählter Pfad bleibt abwählbar.
-  const paths = getAvailableLearningPaths().filter(path =>
-    !path.welcomeInstruments || path.id === activeId || path.welcomeInstruments.some(name => played.includes(name)));
-  wrap.classList.toggle("hidden", paths.length === 0);
-  listEl.innerHTML = paths.map((path) => {
+  const { suggested, all } = getWelcomePathOffer({ isBeginner });
+  listEl.innerHTML = (showAll ? all : suggested).map((path) => {
     const isActive = path.id === activeId;
     const meta = tf("{n} Etappen · ca. {w} Wochen", "{n} stages · about {w} weeks", { n: path.stages.length, w: path.weeks });
     return `
@@ -1215,9 +1263,13 @@ function renderWelcomePathChoices() {
       const id = btn.dataset.welcomePath;
       const current = getActiveLearningPath()?.id || "";
       setActiveLearningPathId(current === id ? "" : id);
-      renderWelcomePathChoices();
+      renderWelcomePathChoices({ isBeginner, showAll });
     });
   });
+  const moreBtn = document.getElementById("welcomePathMoreBtn");
+  if (!moreBtn) return;
+  moreBtn.classList.toggle("hidden", all.length <= suggested.length);
+  moreBtn.textContent = showAll ? tr("Weniger anzeigen", "Show less") : tr("Weitere Lernpfade ansehen", "See more learning paths");
 }
 
 function buildLearningPathProgressBar(pct, label) {

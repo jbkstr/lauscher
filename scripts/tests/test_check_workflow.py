@@ -61,7 +61,7 @@ class WorkflowTest(unittest.TestCase):
         with patch.object(check.scope, "changed_files", return_value=("base", ["js/learning-paths.js"])):
             _, langs, groups, _ = check.scope.plan()
         self.assertCountEqual(langs, check.scope.STRESS_LANGS)
-        self.assertEqual(set(groups), {"paths", "main", "account"})
+        self.assertEqual(set(groups), {"paths", "welcome", "main", "account"})
 
     def test_skipped_and_incomplete(self):
         report = dict(status="done", done=1, total=1, plan={"screens": ["space"], "groups": ["main"]},

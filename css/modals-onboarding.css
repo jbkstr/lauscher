@@ -1145,13 +1145,14 @@
   text-align: start;
 }
 
-/* Übungsstatistik: Hinweis direkt unter der Auswahl, beide Knöpfe gleich groß */
+/* Übungsstatistik: Hinweis direkt unter der Auswahl */
 #welcomeStepStats .settings-hint {
   margin: 0;
 }
 
-#welcomeStepStats .opt-btn {
+.welcome-panel .opt-btn {
   min-height: 44px;
+  padding-inline: 0.2rem;
 }
 
 .welcome-field {
@@ -1161,10 +1162,19 @@
 }
 
 .welcome-pills-wrap {
-  justify-content: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.welcome-pills-wrap .k-filter-pill {
+  min-height: 44px;
+  padding-inline: 0.92rem;
+  font-size: 0.8rem;
 }
 
 .welcome-choice-card {
+  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -1179,6 +1189,7 @@
 }
 
 .welcome-choice-card strong {
+  padding-inline-end: 1.5rem;
   font-size: 0.88rem;
   font-weight: 800;
   color: var(--raccoon-dark);
@@ -1196,6 +1207,19 @@
   background-color: var(--sage-soft);
 }
 
+/* Häkchen, damit die Wahl nicht nur an der Farbe hängt */
+.welcome-choice-card.active::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.84rem;
+  inset-inline-end: 1.02rem;
+  width: 0.4rem;
+  height: 0.72rem;
+  border: solid var(--sage-strong);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
 .welcome-focus-grid {
   display: flex;
   flex-direction: column;
@@ -1203,32 +1227,28 @@
   width: 100%;
 }
 
-.welcome-focus-card {
-  padding: 0.66rem 0.84rem;
-}
-
-/* Lernpfad-Auswahl im Schwerpunkt-Schritt (optional, js/learning-paths.js: renderWelcomePathChoices) */
-.welcome-path-wrap {
+/* Entdecker-Modus, Schwerpunkt und Lernpfade unter „Wie möchtest du anfangen?“ */
+.welcome-block {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
-  margin-top: 0.9rem;
+  margin-top: 0.2rem;
 }
 
-.welcome-path-head {
+.welcome-block-head {
   display: flex;
   flex-direction: column;
   gap: 0.18rem;
 }
 
-.welcome-path-head strong {
+.welcome-block-head strong {
   font-size: 0.92rem;
   font-weight: 800;
   color: var(--raccoon-dark);
 }
 
-.welcome-path-head span {
+.welcome-block-head span {
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--raccoon-mid);
@@ -1282,40 +1302,24 @@
   color: var(--raccoon-muted);
 }
 
-.welcome-beginner-optin-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.46rem;
-  padding: 0.82rem 0.88rem;
-  border-radius: var(--radius-md);
-  background-color: var(--sage-soft);
-  border: 1px solid var(--sage-strong);
-}
-
-.welcome-beginner-optin-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.welcome-beginner-optin-head strong {
-  font-size: 0.86rem;
-  font-weight: 800;
+.welcome-path-more-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
   color: var(--raccoon-dark);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.welcome-beginner-optin-desc {
-  margin: 0;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--raccoon-mid);
-  line-height: 1.4;
-}
-
-.welcome-beginner-optin-group .opt-btn {
-  font-size: 0.75rem;
-  padding: 0.5rem 0.64rem;
+.welcome-skip-tour-btn {
+  min-height: 44px;
+  margin-top: 0.3rem;
+  padding-inline: 0.9rem;
 }
 
 .welcome-beginner-step-pill {

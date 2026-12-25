@@ -157,10 +157,15 @@ function getTabPlaceWindowText(from) {
   return from === 0 ? tr("Leersaite bis Bund 4", "Open to fret 4") : tf("Bund {from}–{to}", "Frets {from}–{to}", { from, to: from + TAB_INPUT_COLUMNS - 1 });
 }
 
+/** Stufe 2 fragt nach allen Stellen. Auf dem Bass hat ein Ausschnitt für manche Töne nur eine, dann passt die Mehrzahl nicht. */
+function hasTabPlaceSeveralSpots(ex) {
+  return Boolean(getTabPlaceConfig(ex.level).isEvery) && ex.spots.length > 1;
+}
+
 function getTabPlaceQuestion(ex) {
   const { short } = ex.targetItem;
   if (ex.isChord) return [tf("Setze den Akkord {chord}", "Place the chord {chord}", { chord: short }), getTabPlaceHint(ex)];
-  return getTabPlaceConfig(ex.level).isEvery
+  return hasTabPlaceSeveralSpots(ex)
     ? [tf("Setze alle {note}", "Find every {note}", { note: short }), getTabPlaceFoundText(ex)]
     : [tf("Setze ein {note}", "Find {note}", { note: short }), getTabPlaceHint(ex)];
 }
@@ -172,9 +177,10 @@ function getTabPlaceFoundText(ex) {
 /** Nennt nie eine Stelle */
 function getTabPlaceHint(ex) {
   if (ex.isChord) return tr("Der tiefste Ton ist der Grundton.", "The lowest note is the root note.");
-  return getTabPlaceConfig(ex.level).isEvery
+  if (!getTabPlaceConfig(ex.level).isEvery) return tr("Jede passende Stelle zählt.", "Any matching spot counts.");
+  return hasTabPlaceSeveralSpots(ex)
     ? tr("Derselbe Ton liegt auf mehreren Saiten.", "The same note sits on several strings.")
-    : tr("Jede passende Stelle zählt.", "Any matching spot counts.");
+    : tr("In diesem Ausschnitt gibt es nur eine Stelle.", "There is only one spot in this section.");
 }
 
 /** [groß, darunter]: was am gesetzten Griff nicht passt. Welche Stelle fehlt, bleibt offen. */
@@ -214,14 +220,14 @@ function getTabPlaceSolvedText(ex) {
     const text = getTabChordSolvedText(ex.isSkipped ? { ...ex, frets: ex.grip } : ex);
     return listTabPlaceExtraNotes(ex).length ? `${text}. ${tr("Die Ringe passen auch dazu.", "The rings fit too.")}` : text;
   }
-  if (getTabPlaceConfig(ex.level).isEvery) {
+  if (ex.spots.length === 1) return tr("Hier ist das die einzige Stelle.", "It is the only spot here.");
+  if (hasTabPlaceSeveralSpots(ex)) {
     return ex.isSkipped ? tr("Hier liegt der Ton überall.", "These are all the spots.") : tr("Alle Stellen gefunden.", "Every spot found.");
   }
   if (ex.isSkipped) return tr("Jede dieser Stellen wäre richtig.", "Any of these spots would be right.");
-  return {
-    1: tr("Hier ist das die einzige Stelle.", "It is the only spot here."),
-    2: tr("Der Ring zeigt, wo der Ton noch liegt.", "The ring shows where else the note is.")
-  }[ex.spots.length] || tr("Die Ringe zeigen, wo der Ton noch liegt.", "The rings show where else the note is.");
+  return ex.spots.length === 2
+    ? tr("Der Ring zeigt, wo der Ton noch liegt.", "The ring shows where else the note is.")
+    : tr("Die Ringe zeigen, wo der Ton noch liegt.", "The rings show where else the note is.");
 }
 
 /** Vorlesetext des Griffbretts: Ausschnitt und gesetzte Bünde, nie ein Tonname */
