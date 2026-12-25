@@ -14129,5 +14129,15 @@ registerColocatedPhrases({
     ur: "مکمل اسٹوڈیو مکسز میں سازوں کو 7 اسٹیریو زونز میں پہچانیں",
     tr: "Tam stüdyo mikslerinde enstrümanları 7 stereo bölgede konumlandır",
     ar: "حدّد مواقع الآلات في 7 مناطق ستيريو ضمن مكسات استوديو كاملة"
+  },
+  "Einstieg ({lbl})": {
+    fr: "Initiation ({lbl})",
+    es: "Nivel inicial ({lbl})",
+    it: "Livello iniziale ({lbl})",
+    pl: "Poziom wstępny ({lbl})",
+    uk: "Вступний рівень ({lbl})",
+    ur: "ابتدائی لیول ({lbl})",
+    tr: "Giriş seviyesi ({lbl})",
+    ar: "المستوى التمهيدي ({lbl})"
   }
 });

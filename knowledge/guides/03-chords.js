@@ -181,8 +181,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>Difficulté – Nature des accords (5 niveaux)</h3>
+      <h3>Difficulté – Nature des accords (initiation + 5 niveaux)</h3>
       <ul class="article-steps-list">
+        <li><strong>Initiation – Majeur ou mineur :</strong> Seulement ces deux couleurs, claire ou douce. Idéal avant l’arrivée du diminué et de l’augmenté.</li>
         <li><strong>Niveau 1 – Triades de base :</strong> Les quatre triades essentielles : Majeur (<code>maj</code>), Mineur (<code>m</code>), Diminué (<code>dim</code>) et Augmenté (<code>aug</code>).</li>
         <li><strong>Niveau 2 – 7es &amp; Sus :</strong> Ajoute Quarte suspendue (<code>sus4</code>), Septième de dominante (<code>7</code>), Septième majeure (<code>maj7</code>) et Mineure 7 (<code>m7</code>).</li>
         <li><strong>Niveau 3 – 7es enrichies :</strong> Ajoute <code>sus2</code>, Demi-diminué (<code>m7♭5</code>), Diminué 7 (<code>°7</code>) et Mineur-Majeur 7 (<code>m(maj7)</code>).</li>
@@ -238,8 +239,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>Dificultad – tipos de acorde (5 niveles)</h3>
+      <h3>Dificultad – tipos de acorde (nivel inicial + 5 niveles)</h3>
       <ul class="article-steps-list">
+        <li><strong>Nivel inicial – Mayor o menor:</strong> Solo estos dos colores, brillante o suave. Ideal antes de que se sumen el disminuido y el aumentado.</li>
         <li><strong>Nivel 1 – Tríadas básicas:</strong> Las cuatro tríadas esenciales: mayor (<code>maj</code>), menor (<code>m</code>), disminuida (<code>dim</code>) y aumentada (<code>aug</code>).</li>
         <li><strong>Nivel 2 – 7.as &amp; sus:</strong> Añade cuarta suspendida (<code>sus4</code>), séptima de dominante (<code>7</code>), séptima mayor (<code>maj7</code>) y menor 7 (<code>m7</code>).</li>
         <li><strong>Nivel 3 – 7.as ampliadas:</strong> Añade <code>sus2</code>, semidisminuido (<code>m7♭5</code>), disminuido 7 (<code>°7</code>) y menor-mayor 7 (<code>m(maj7)</code>).</li>
@@ -295,8 +297,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>Difficoltà – tipi di accordo (5 livelli)</h3>
+      <h3>Difficoltà – tipi di accordo (livello iniziale + 5 livelli)</h3>
       <ul class="article-steps-list">
+        <li><strong>Livello iniziale – Maggiore o minore:</strong> Solo questi due colori, luminoso o morbido. Ideale prima che si aggiungano diminuito e aumentato.</li>
         <li><strong>Livello 1 – Triadi di base:</strong> Le quattro triadi essenziali: maggiore (<code>maj</code>), minore (<code>m</code>), diminuita (<code>dim</code>) e aumentata (<code>aug</code>).</li>
         <li><strong>Livello 2 – Settime &amp; sus:</strong> Aggiunge quarta sospesa (<code>sus4</code>), settima di dominante (<code>7</code>), settima maggiore (<code>maj7</code>) e minore settima (<code>m7</code>).</li>
         <li><strong>Livello 3 – Settime estese:</strong> Aggiunge <code>sus2</code>, semidiminuito (<code>m7♭5</code>), settima diminuita (<code>°7</code>) e minore-maggiore settima (<code>m(maj7)</code>).</li>
@@ -352,8 +355,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>Trudność typów akordów (5 poziomów)</h3>
+      <h3>Trudność typów akordów (poziom wstępny + 5 poziomów)</h3>
       <ul class="article-steps-list">
+        <li><strong>Poziom wstępny — Dur czy moll:</strong> Tylko te dwie barwy, jasna lub miękka. Idealny, zanim dojdą akordy zmniejszone i zwiększone.</li>
         <li><strong>Poziom 1 — Podstawowe trójdźwięki:</strong> Cztery fundamenty: durowy (<code>maj</code>), molowy (<code>m</code>), zmniejszony (<code>dim</code>) i zwiększony (<code>aug</code>).</li>
         <li><strong>Poziom 2 — Septymowe i Sus:</strong> Dochodzą zawieszony <code>sus4</code>, dominanta septymowa (<code>7</code>), wielki durowy (<code>maj7</code>) i mały molowy (<code>m7</code>).</li>
         <li><strong>Poziom 3 — Rozszerzone czterodźwięki:</strong> Dochodzą <code>sus2</code>, półzmniejszony (<code>m7♭5</code>), zmniejszony (<code>°7</code>) oraz molowo-wielki (<code>m(maj7)</code>).</li>
@@ -409,8 +413,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>Zorluk – akor türleri (5 seviye)</h3>
+      <h3>Zorluk – akor türleri (giriş seviyesi + 5 seviye)</h3>
       <ul class="article-steps-list">
+        <li><strong>Giriş seviyesi – Majör veya minör:</strong> Yalnızca bu iki renk, parlak veya yumuşak. Eksik ve artık akorlar eklenmeden önce idealdir.</li>
         <li><strong>Seviye 1 – Temel üçlüler:</strong> Dört temel üçlü akor: majör (<code>maj</code>), minör (<code>m</code>), eksik (<code>dim</code>) ve artık (<code>aug</code>).</li>
         <li><strong>Seviye 2 – Yedililer &amp; sus:</strong> Askılı dörtlü (<code>sus4</code>), dominant yedili (<code>7</code>), majör yedili (<code>maj7</code>) ve minör yedili (<code>m7</code>) eklenir.</li>
         <li><strong>Seviye 3 – Genişletilmiş yedililer:</strong> <code>sus2</code>, yarı eksik (<code>m7♭5</code>), tam eksik yedili (<code>°7</code>) ve minör-majör yedili (<code>m(maj7)</code>) eklenir.</li>
@@ -466,8 +471,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>Складність типів акордів (5 рівнів)</h3>
+      <h3>Складність типів акордів (вступний рівень + 5 рівнів)</h3>
       <ul class="article-steps-list">
+        <li><strong>Вступний рівень — Мажор чи мінор:</strong> Лише ці дві барви, світла або м’яка. Ідеально, перш ніж додадуться зменшені та збільшені акорди.</li>
         <li><strong>Рівень 1 — Основні тризвуки:</strong> Чотири фундаменти: мажорний (<code>maj</code>), мінорний (<code>m</code>), зменшений (<code>dim</code>) і збільшений (<code>aug</code>).</li>
         <li><strong>Рівень 2 — Септакорди й Sus:</strong> Додаються затриманий <code>sus4</code>, домінантсептакорд (<code>7</code>), великий мажорний (<code>maj7</code>) і малий мінорний (<code>m7</code>).</li>
         <li><strong>Рівень 3 — Розширені септакорди:</strong> Додаються <code>sus2</code>, напівзменшений (<code>m7♭5</code>), зменшений (<code>°7</code>) і мінорно-великий (<code>m(maj7)</code>).</li>
@@ -523,8 +529,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>کارڈ اقسام کی 5 سطحیں</h3>
+      <h3>کارڈ اقسام کی سطحیں (ابتدائی لیول + 5 لیول)</h3>
       <ul class="article-steps-list">
+        <li><strong>ابتدائی لیول – میجر یا مائنر:</strong> صرف یہ دو رنگ، روشن یا نرم۔ ڈِمنشڈ اور آگمینٹڈ شامل ہونے سے پہلے بہترین۔</li>
         <li><strong>لیول 1 – بنیادی ٹرائڈز:</strong> میجر (<code>maj</code>)، مائنر (<code>m</code>)، ڈِمنشڈ (<code>dim</code>) اور آگمینٹڈ (<code>aug</code>)۔</li>
         <li><strong>لیول 2 – 7th اور Sus:</strong> <code>sus4</code>، ڈومیننٹ <code>7</code>، <code>maj7</code> اور <code>m7</code> کا اضافہ۔</li>
         <li><strong>لیول 3 – توسیعی سیونتھ:</strong> <code>sus2</code>، ہاف ڈِمنشڈ (<code>m7♭5</code>)، فل ڈِمنشڈ (<code>°7</code>) اور <code>m(maj7)</code>۔</li>
@@ -580,8 +587,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>صعوبة صفات التآلفات (5 مستويات)</h3>
+      <h3>صعوبة صفات التآلفات (المستوى التمهيدي + 5 مستويات)</h3>
       <ul class="article-steps-list">
+        <li><strong>المستوى التمهيدي – كبير أم صغير:</strong> هذان اللونان فقط، مشرق أو ناعم. مثالي قبل إضافة الناقص والزائد.</li>
         <li><strong>المستوى 1 – التآلفات الثلاثية الأساسية:</strong> التآلفات الثلاثية الأربعة الجوهرية: الكبير (<code>maj</code>)، الصغير (<code>m</code>)، الناقص (<code>dim</code>)، والزائد (<code>aug</code>).</li>
         <li><strong>المستوى 2 – السباعية والمعلّقة (Sus):</strong> يضيف المعلّق الرابع (<code>sus4</code>)، الدومينانت السباعي (<code>7</code>)، السابع الكبير (<code>maj7</code>)، والسابع الصغير (<code>m7</code>).</li>
         <li><strong>المستوى 3 – السباعية الموسّعة:</strong> يضيف <code>sus2</code>، نصف الناقص (<code>m7♭5</code>)، الناقص الكامل (<code>°7</code>)، والصغير ذو السابعة الكبيرة (<code>m(maj7)</code>).</li>

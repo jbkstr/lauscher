@@ -247,8 +247,8 @@ registerColocatedStatic({
   "welcome.beginnerOptInBadge": {
     de: "Einsteiger-Tour",
     en: "Beginner Tour",
-    fr: "Parcours débutant",
-    es: "Ruta para principiantes",
+    fr: "Visite pour débutants",
+    es: "Tour para principiantes",
     it: "Tour principianti",
     pl: "Wprowadzenie dla początkujących",
     uk: "Вступ для новачків",
@@ -294,11 +294,27 @@ registerColocatedStatic({
   },
   "welcome.beginnerOptInYes": {
     de: "Ja, Tour starten",
-    en: "Yes, start tour"
+    en: "Yes, start tour",
+    fr: "Oui, lancer la visite",
+    es: "Sí, empezar el tour",
+    it: "Sì, avvia il tour",
+    pl: "Tak, uruchom wprowadzenie",
+    uk: "Так, відкрити вступ",
+    ur: "جی ہاں، تعارف شروع کریں",
+    tr: "Evet, turu başlat",
+    ar: "نعم، ابدأ الجولة"
   },
   "welcome.begStep1Tag": {
     de: "Einsteiger-Tour • 1 / 3",
-    en: "Beginner Tour • 1 / 3"
+    en: "Beginner Tour • 1 / 3",
+    fr: "Visite pour débutants • 1 / 3",
+    es: "Tour para principiantes • 1 / 3",
+    it: "Tour principianti • 1 / 3",
+    pl: "Wprowadzenie dla początkujących • 1 / 3",
+    uk: "Вступ для новачків • 1 / 3",
+    ur: "نئے سیکھنے والوں کے لیے تعارف • 1 / 3",
+    tr: "Başlangıç Turu • 1 / 3",
+    ar: "جولة المبتدئين • 1 / 3"
   },
   "welcome.begStep1Title": {
     de: "Die Bausteine der Musik – leicht erklärt",
@@ -422,7 +438,15 @@ registerColocatedStatic({
   },
   "welcome.begStep2Tag": {
     de: "Einsteiger-Tour • 2 / 3",
-    en: "Beginner Tour • 2 / 3"
+    en: "Beginner Tour • 2 / 3",
+    fr: "Visite pour débutants • 2 / 3",
+    es: "Tour para principiantes • 2 / 3",
+    it: "Tour principianti • 2 / 3",
+    pl: "Wprowadzenie dla początkujących • 2 / 3",
+    uk: "Вступ для новачків • 2 / 3",
+    ur: "نئے سیکھنے والوں کے لیے تعارف • 2 / 3",
+    tr: "Başlangıç Turu • 2 / 3",
+    ar: "جولة المبتدئين • 2 / 3"
   },
   "welcome.begStep2Title": {
     de: "Was ist am Anfang sinnvoll zu üben?",
@@ -450,11 +474,27 @@ registerColocatedStatic({
   },
   "welcome.begTip1Title": {
     de: "1. Intervalle (Stufe 1) & „Nur Hören“",
-    en: "1. Intervals (Level 1) & ‘Listen Only’"
+    en: "1. Intervals (Level 1) & ‘Listen Only’",
+    fr: "1. Intervalles (Niveau 1) & « Écoute seule »",
+    es: "1. Intervalos (nivel 1) y «Solo escuchar»",
+    it: "1. Intervalli (Livello 1) e «Solo ascolto»",
+    pl: "1. Interwały (Poziom 1) i „Tylko słuchaj”",
+    uk: "1. Інтервали (Рівень 1) і «Лише слухати»",
+    ur: "1. انٹرولز (لیول 1) اور ’صرف سنیں‘",
+    tr: "1. Aralıklar (Seviye 1) ve «Sadece Dinle»",
+    ar: "1. المسافات (المستوى 1) و«استماع فقط»"
   },
   "welcome.begTip1Desc": {
     de: "Starte mit „Intervalle • Stufe 1 (Einsteiger)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte ruhig zuerst „Nur Hören“ über den Antworten ein, um den Klängen ohne Abfrage-Druck zu lauschen.",
-    en: "Start with ‘Intervals • Level 1 (Beginner)’, which uses only a few distinct note distances. Tip: Turn on ‘Listen Only’ above the answers first so you can simply absorb the sounds without quiz pressure."
+    en: "Start with ‘Intervals • Level 1 (Beginner)’, which uses only a few distinct note distances. Tip: Turn on ‘Listen Only’ above the answers first so you can simply absorb the sounds without quiz pressure.",
+    fr: "Commencez par « Intervalles • Niveau 1 (Débutant) », avec seulement quelques écarts bien distincts. Astuce : activez d’abord « Écoute seule » au-dessus des réponses pour vous imprégner des sons sans la pression des questions.",
+    es: "Empieza con «Intervalos • Nivel 1 (Principiante)», con muy pocas distancias bien diferenciadas. Consejo: activa primero «Solo escuchar» encima de las respuestas para familiarizarte con los sonidos sin la presión de las preguntas.",
+    it: "Inizia con «Intervalli • Livello 1 (Principiante)»: ci sono solo poche distanze ben distinguibili. Consiglio: attiva prima «Solo ascolto» sopra le risposte per assorbire i suoni senza la pressione delle domande.",
+    pl: "Zacznij od „Interwały • Poziom 1 (Początkujący)” z kilkoma wyraźnie różnymi odległościami. Wskazówka: najpierw włącz „Tylko słuchaj” nad odpowiedziami, by spokojnie osłuchać się z brzmieniem bez presji zgadywania.",
+    uk: "Почніть із «Інтервали • Рівень 1 (Початківець)» з кількома виразними відстанями. Порада: спершу ввімкніть «Лише слухати» над відповідями, щоб спокійно познайомитися зі звучанням без перевірок.",
+    ur: "’انٹرولز • لیول 1 (ابتدائی)‘ سے شروع کریں جہاں صرف چند واضح فاصلے ہوتے ہیں۔ مشورہ: پہلے جوابات کے اوپر ’صرف سنیں‘ آن کریں تاکہ سوالوں کے دباؤ کے بغیر آوازوں کو محسوس کر سکیں۔",
+    tr: "Yalnızca birkaç belirgin ses mesafesi kullanan «Aralıklar • Seviye 1 (Başlangıç)» ile başla. İpucu: Önce yanıtların üstündeki «Sadece Dinle» seçeneğini aç, böylece sesleri soru baskısı olmadan tanırsın.",
+    ar: "ابدأ بـ «المسافات • المستوى 1 (مبتدئ)»، حيث توجد مسافات قليلة وواضحة التمييز. نصيحة: فعّل أولًا «استماع فقط» فوق الإجابات لتتشبّع بالأصوات دون ضغط الأسئلة."
   },
   "welcome.begTip2Title": {
     de: "2. Akkorde (Dur vs. Moll) & Rhythmus-Puls",
@@ -470,15 +510,39 @@ registerColocatedStatic({
   },
   "welcome.begTip2Desc": {
     de: "Im Einstieg „Dur oder Moll“ bei den Akkorden zählt nur dein Bauchgefühl: Klingt es eher hell (Dur) oder weich und nachdenklich (Moll)? Unter „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.",
-    en: "In the chord starter level ‘Major or minor’, just trust your gut feeling: does it sound bright (Major) or soft and reflective (Minor)? Under ‘Rhythm’, you can also tap simple bars back on the tap pad."
+    en: "In the chord starter level ‘Major or minor’, just trust your gut feeling: does it sound bright (Major) or soft and reflective (Minor)? Under ‘Rhythm’, you can also tap simple bars back on the tap pad.",
+    fr: "Dans les accords, « Initiation : Majeur ou mineur » ne demande que votre ressenti : le son est-il plutôt clair (majeur) ou doux et pensif (mineur) ? Dans « Rythme », vous pouvez aussi reproduire des mesures simples sur le pad.",
+    es: "En los acordes, «Nivel inicial: Mayor o menor» solo te pide intuición: ¿suena más bien brillante (mayor) o suave y pensativo (menor)? En «Ritmo» también puedes reproducir compases sencillos en el pad.",
+    it: "Negli accordi, in «Livello iniziale: Maggiore o minore» conta solo l’istinto: suona piuttosto luminoso (maggiore) o morbido e riflessivo (minore)? In «Ritmo» puoi anche battere semplici misure sul tap-pad.",
+    pl: "W akordach „Poziom wstępny: Dur czy moll” wymaga tylko intuicji: brzmi raczej jasno (dur) czy miękko i refleksyjnie (moll)? W dziale „Rytm” możesz też wystukiwać proste takty na tap-padzie.",
+    uk: "В акордах «Вступний рівень: Мажор чи мінор» досить довіряти відчуттям: звучить радше світло (мажор) чи м’яко й задумливо (мінор)? А в розділі «Ритм» можна відстукувати прості такти на Tap-педі.",
+    ur: "کارڈز کے ’ابتدائی لیول: میجر یا مائنر‘ میں صرف اپنے احساس پر بھروسہ کریں: کیا آواز روشن ہے (میجر) یا نرم اور سنجیدہ (مائنر)؟ ’تال اور ردھم‘ میں آپ سادہ تال ٹیپ پیڈ پر دہرا بھی سکتے ہیں۔",
+    tr: "Akorlarda «Giriş seviyesi: Majör veya minör» için yalnızca içgüdüne güven: daha çok parlak mı (majör), yoksa yumuşak ve düşünceli mi (minör) tınlıyor? «Ritim» bölümünde ayrıca basit ölçüleri tap pedinde vurarak tekrarlayabilirsin.",
+    ar: "في «المستوى التمهيدي: كبير أم صغير» ضمن التآلفات، اعتمد على إحساسك فقط: هل يبدو الصوت مشرقًا (كبير) أم ناعمًا وتأمّليًا (صغير)؟ وفي «الإيقاع» يمكنك أيضًا تقليد موازير بسيطة على لوحة النقر."
   },
   "welcome.begTip3Title": {
     de: "3. Kurze Melodien (Do – Fa) & „Wissen“",
-    en: "3. Short Melodies (Do – Fa) & ‘Knowledge’"
+    en: "3. Short Melodies (Do – Fa) & ‘Knowledge’",
+    fr: "3. Courtes mélodies (Do – Fa) & « Savoir »",
+    es: "3. Melodías cortas (Do – Fa) y «Saber»",
+    it: "3. Brevi melodie (Do – Fa) e «Sapere»",
+    pl: "3. Krótkie melodie (Do – Fa) i „Wiedza”",
+    uk: "3. Короткі мелодії (Do – Fa) та «Знання»",
+    ur: "3. مختصر دھنیں (Do – Fa) اور ’علم و معلومات‘",
+    tr: "3. Kısa melodiler (Do – Fa) ve «Bilgi»",
+    ar: "3. ألحان قصيرة (Do – Fa) و«المعرفة»"
   },
   "welcome.begTip3Desc": {
     de: "Unter „Melodien“ baust du auf „Stufe 1: Do – Fa“ kleine Tonfolgen aus nur 4 Tönen nach. Und wann immer dir ein Begriff neu ist, tippe unten in der Leiste auf das Buch-Symbol („Wissen“) – dort ist alles mit Klangbeispielen zum Antippen erklärt.",
-    en: "Under ‘Melodies’, ‘Level 1: Do – Fa’ has you rebuild short phrases using just 4 notes. Whenever a term feels unfamiliar, tap the book icon (‘Knowledge’) in the bottom bar to explore interactive audio explanations."
+    en: "Under ‘Melodies’, ‘Level 1: Do – Fa’ has you rebuild short phrases using just 4 notes. Whenever a term feels unfamiliar, tap the book icon (‘Knowledge’) in the bottom bar to explore interactive audio explanations.",
+    fr: "Dans « Mélodies », « Niveau 1 : Do – Fa » vous fait reconstruire de petites phrases avec 4 notes seulement. Et si un terme vous est inconnu, touchez l’icône du livre (« Savoir ») dans la barre du bas : tout y est expliqué avec des exemples sonores à toucher.",
+    es: "En «Melodías», con «Nivel 1: Do – Fa» reconstruyes frases cortas usando solo 4 notas. Y si un término te resulta nuevo, toca el icono del libro («Saber») en la barra inferior: allí se explica todo con ejemplos sonoros interactivos.",
+    it: "In «Melodie», con «Livello 1: Do – Fa» ricostruisci brevi frasi usando solo 4 note. E quando incontri un termine nuovo, tocca l’icona del libro («Sapere») nella barra in basso: lì è tutto spiegato con esempi audio interattivi.",
+    pl: "Wybierz „Melodie” i „Poziom 1: Do – Fa”, by układać krótkie motywy z zaledwie 4 dźwięków. A gdy jakieś pojęcie jest nowe, dotknij ikony książki („Wiedza”) na dolnym pasku — wszystko jest tam wyjaśnione z przykładami dźwiękowymi.",
+    uk: "Оберіть «Мелодії» та «Рівень 1: Do – Fa», щоб складати короткі фрази всього з 4 нот. А якщо якийсь термін незнайомий, натисніть іконку книги («Знання») на нижній панелі — там усе пояснено з аудіоприкладами.",
+    ur: "’دھنیں‘ میں ’لیول 1: Do – Fa‘ پر صرف 4 سُروں سے چھوٹے جملے دوبارہ بنائیں۔ اور جب کوئی لفظ نیا لگے تو نیچے کی پٹی میں کتاب کا آئیکن (’علم و معلومات‘) دبائیں — وہاں سب کچھ صوتی مثالوں کے ساتھ سمجھایا گیا ہے۔",
+    tr: "«Melodiler» bölümündeki «Seviye 1: Do – Fa» ile yalnızca 4 ses kullanarak kısa ezgileri yeniden kurarsın. Bir terim yabancı geldiğinde alt çubuktaki kitap simgesine («Bilgi») dokun: orada her şey sesli örneklerle açıklanır.",
+    ar: "في «الألحان»، يتيح لك «المستوى 1: Do – Fa» إعادة بناء جمل قصيرة من 4 نغمات فقط. ومتى ما صادفك مصطلح جديد، اضغط على أيقونة الكتاب («المعرفة») في الشريط السفلي — فهناك كل شيء مشروح مع أمثلة صوتية تفاعلية."
   },
   "welcome.begApplyPresetBtn": {
     de: "Empfohlenen Startpunkt (Intervalle • Stufe 1) auswählen",
@@ -506,7 +570,15 @@ registerColocatedStatic({
   },
   "welcome.begStep3Tag": {
     de: "Einsteiger-Tour • 3 / 3",
-    en: "Beginner Tour • 3 / 3"
+    en: "Beginner Tour • 3 / 3",
+    fr: "Visite pour débutants • 3 / 3",
+    es: "Tour para principiantes • 3 / 3",
+    it: "Tour principianti • 3 / 3",
+    pl: "Wprowadzenie dla początkujących • 3 / 3",
+    uk: "Вступ для новачків • 3 / 3",
+    ur: "نئے سیکھنے والوں کے لیے تعارف • 3 / 3",
+    tr: "Başlangıç Turu • 3 / 3",
+    ar: "جولة المبتدئين • 3 / 3"
   },
   "welcome.begStep3Title": {
     de: "Lass dich am Anfang nicht erschlagen!",
@@ -594,11 +666,27 @@ registerColocatedStatic({
   },
   "welcome.begEncourage3Desc": {
     de: "Hör dir den „Ausgangston“ jederzeit noch einmal an und vergleiche nach einem falschen Tipp deine Wahl mit der Lösung. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!",
-    en: "Replay the ‘Root Note’ whenever you like, and after a wrong guess compare your pick with the solution. Take a break whenever your head feels full, and just keep going with curiosity — before long, you’ll be amazed by what your ear suddenly recognizes naturally!"
+    en: "Replay the ‘Root Note’ whenever you like, and after a wrong guess compare your pick with the solution. Take a break whenever your head feels full, and just keep going with curiosity — before long, you’ll be amazed by what your ear suddenly recognizes naturally!",
+    fr: "Réécoutez la « Note de départ » quand vous voulez et, après une erreur, comparez votre choix avec la solution. Faites une pause dès que votre tête est pleine et gardez votre curiosité — vous vous étonnerez bientôt de tout ce que votre oreille reconnaît d’elle-même !",
+    es: "Vuelve a escuchar la «Nota inicial» cuando quieras y, tras un fallo, compara tu elección con la solución. Haz una pausa cuando tengas la cabeza llena y mantén la curiosidad: ¡pronto te sorprenderá todo lo que tu oído reconoce por sí solo!",
+    it: "Riascolta la «Nota iniziale» quando vuoi e, dopo un errore, confronta la tua scelta con la soluzione. Fai una pausa appena la testa è piena e continua con curiosità: in poco tempo ti stupirai di ciò che il tuo orecchio riconosce da solo!",
+    pl: "Odtwarzaj „Dźwięk wyjściowy” tak często, jak chcesz, a po błędnej odpowiedzi porównaj swój wybór z rozwiązaniem. Zrób przerwę, gdy głowa jest pełna, i ćwicz dalej z ciekawością — szybko zaskoczy Cię, jak wiele Twoje ucho zacznie samo rozpoznawać!",
+    uk: "Повторюйте «Початковий тон», коли захочете, а після помилки порівнюйте свій вибір із правильною відповіддю. Робіть паузу, коли голова втомлюється, і просто зберігайте цікавість — дуже скоро ви здивуєтеся, як багато ваше вухо почне впізнавати самостійно!",
+    ur: "’بنیادی سُر‘ جب چاہیں دوبارہ سنیں اور غلط جواب کے بعد اپنے انتخاب کا درست جواب سے موازنہ کریں۔ جب ذہن تھک جائے تو وقفہ لیں اور بس شوق سے جڑے رہیں — جلد ہی آپ حیران رہ جائیں گے کہ آپ کا کان خود بخود کتنی باریکیاں پہچاننے لگا ہے!",
+    tr: "«Başlangıç sesi»ni istediğin zaman yeniden dinle ve yanlış bir tahminden sonra seçimini doğru yanıtla karşılaştır. Kafan dolduğunda mola ver ve merakla devam et — çok geçmeden kulağının kendiliğinden neler tanıdığına şaşıracaksın!",
+    ar: "أعد سماع «نغمة البداية» متى شئت، وبعد كل إجابة خاطئة قارن اختيارك بالحل. خذ استراحة متى شعرت بالتعب، وواصل بفضول — وسرعان ما ستندهش مما باتت أذنك تميّزه تلقائيًا!"
   },
   "welcome.greetBeginnerBtn": {
     de: "Komplett neu in der Musik? Einsteiger-Tour starten",
-    en: "Brand new to music? Start the Beginner Tour"
+    en: "Brand new to music? Start the Beginner Tour",
+    fr: "Vous débutez en musique ? Lancer la visite pour débutants",
+    es: "¿Empiezas de cero con la música? Iniciar el tour para principiantes",
+    it: "Parti da zero con la musica? Avvia il tour principianti",
+    pl: "Zaczynasz od zera? Uruchom wprowadzenie dla początkujących",
+    uk: "Зовсім нові в музиці? Відкрити вступ для новачків",
+    ur: "موسیقی میں بالکل نئے ہیں؟ نئے سیکھنے والوں کے لیے تعارف شروع کریں",
+    tr: "Müziğe yepyeni misin? Başlangıç Turu’nu aç",
+    ar: "جديد تمامًا في الموسيقى؟ ابدأ جولة المبتدئين"
   },
   "welcome.greetTitle": {
     de: "Hallo! Schön, dass du da bist.",
@@ -1190,7 +1278,15 @@ registerColocatedStatic({
   },
   "home.catChordsDescExplorer": {
     de: "Arpeggios & Vollklänge",
-    en: "Arpeggios & block chords"
+    en: "Arpeggios & block chords",
+    fr: "Arpèges et accords plaqués",
+    es: "Arpegios y acordes",
+    it: "Arpeggi e accordi pieni",
+    pl: "Arpeggia i akordy",
+    uk: "Арпеджіо та співзвуччя",
+    ur: "آرپیجیو اور کارڈز",
+    tr: "Arpejler ve blok akorlar",
+    ar: "أربيجيو وتآلفات"
   },
   "home.catCadences": {
     de: "Kadenzen",
@@ -1338,7 +1434,15 @@ registerColocatedStatic({
   },
   "home.catNotationDescExplorer": {
     de: "Violin- & Bassschlüssel",
-    en: "Treble & bass clefs"
+    en: "Treble & bass clefs",
+    fr: "Clés de sol & fa",
+    es: "Claves de sol y fa",
+    it: "Chiavi di violino e basso",
+    pl: "Klucz wiolinowy i basowy",
+    uk: "Скрипковий і басовий ключі",
+    ur: "ٹریبل اور باس کلیف",
+    tr: "Sol ve Fa anahtarları",
+    ar: "مفتاحا صول وفا"
   },
   "home.catProduction": {
     de: "Produktion",
@@ -10223,7 +10327,15 @@ registerColocatedStatic({
   },
   "home.pathsEntryDescExplorer": {
     de: "Ein geführter Weg in Etappen: Erstes Instrumentenjahr",
-    en: "A guided route in stages: First Year on an Instrument"
+    en: "A guided route in stages: First Year on an Instrument",
+    fr: "Un chemin guidé par étapes : Première année d’instrument",
+    es: "Un camino guiado por etapas: Primer año con el instrumento",
+    it: "Un percorso guidato a tappe: Primo anno di strumento",
+    pl: "Prowadzona droga etapami: Pierwszy rok na instrumencie",
+    uk: "Скерований шлях етапами: Перший рік з інструментом",
+    ur: "مرحلہ وار رہنمائی والا راستہ: ساز کے ساتھ پہلا سال",
+    tr: "Aşama aşama rehberli bir yol: Çalgıyla ilk yıl",
+    ar: "طريق موجَّه على مراحل: السنة الأولى مع الآلة"
   },
   "home.dailyRoundTitle": {
     de: "Tagesrunde",
