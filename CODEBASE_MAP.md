@@ -87,9 +87,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3899–4820` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
 - `L4821–5923` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
-## `css/tablature.css` (908 Zeilen)
+## `css/tablature.css` (927 Zeilen)
 
-- `L1–908` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
+- `L1–927` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
 
 ## `css/color-vision.css` (673 Zeilen)
 
@@ -110,9 +110,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L7399–7462` SUCHFELDER: GLASPILLE MIT LUPE
 - `L7463–7509` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
-## `css/forced-colors.css` (345 Zeilen)
+## `css/forced-colors.css` (348 Zeilen)
 
-- `L1–345` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+- `L1–348` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
 ## `index.html` (5030 Zeilen) – Views, Modals & Haupt-Container
 
@@ -183,8 +183,8 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/tab-ear.js`** (596 Z.): `pickTabEarMistake` (L49), `buildTabEarExercise` (L56), `generateTabEarExercise` (L87), `buildTabEarPicture` (L176), `renderTabEarCards` (L187), `renderTabEarNoteButtons` (L208), `renderTabEarAnswer` (L219)
 - **`js/tab-symbols.js`** (837 Z.): `pickTabSymbolChoices` (L260), `buildTabSymbolsExercise` (L273), `buildTabSymbolsEarExercise` (L287), `generateTabSymbolsExercise` (L308), `buildTabSymbolPicture` (L377), `buildTabSymbolCode` (L386), `renderTabSymbolsPanel` (L392)
 - **`js/tab-chords.js`** (635 Z.): `buildTabChordMovableGrip` (L84), `pickTabChordBrokenChoices` (L134), `pickTabChordBarreChoices` (L147), `pickTabChordChoices` (L159), `pickRandomTabChordItem` (L170), `buildTabChordsExercise` (L174), `generateTabChordsExercise` (L190)
-- **`js/tab-input.js`** (205 Z.): `getTabInputFrets` (L26), `getTabInputStringConfig` (L30), `getTabInputKey` (L34), `buildTabInputDot` (L62), `buildTabInputHTML` (L81), `syncTabInput` (L106), `handleTabInputKey` (L132)
-- **`js/tab-place.js`** (718 Z.): `buildTabPlaceExercise` (L110), `generateTabPlaceExercise` (L130), `renderTabPlaceAnswer` (L280), `syncTabPlaceFoot` (L305), `renderTabPlaceStage` (L334), `renderTabPlaceExercise` (L348), `playTabPlaceBeats` (L371)
+- **`js/tab-input.js`** (220 Z.): `getTabInputFrets` (L27), `getTabInputStringConfig` (L31), `getTabInputKey` (L35), `buildTabInputDot` (L64), `buildTabInputHTML` (L89), `syncTabInput` (L114), `handleTabInputKey` (L141)
+- **`js/tab-place.js`** (745 Z.): `buildTabPlaceExercise` (L111), `generateTabPlaceExercise` (L131), `renderTabPlaceAnswer` (L294), `syncTabPlaceFoot` (L319), `renderTabPlaceStage` (L348), `renderTabPlaceExercise` (L362), `playTabPlaceBeats` (L385)
 - **`js/tab-dictation.js`** (696 Z.): `buildTabDictationExercise` (L58), `generateTabDictationExercise` (L80), `buildTabDictationSheet` (L227), `syncTabDictationSheet` (L274), `renderTabDictationAnswer` (L306), `syncTabDictationFoot` (L331), `renderTabDictationStage` (L368)
 - **`js/tutorial.js`** (3247 Z.): `pickNextGraduatedScaffoldText` (L42), `syncTutorialSettingsControls` (L103), `syncSingAlongForTutorial` (L671), `renderTutorialCardActions` (L717), `syncExerciseDemoButtonUI` (L807), `stopExerciseTutorial` (L815), `openExerciseTutorialIntro` (L918)
 - **`js/profile.js`** (4074 Z.): `renderVolumePercent` (L8), `syncMixerSliders` (L16), `applyModeAndLevelFromConfig` (L178), `openQuickMixSettingsFromHome` (L292), `renderHomeQuickMixBar` (L299), `syncHomeQuickMixToggle` (L421), `syncHomeFocusHighlights` (L448)

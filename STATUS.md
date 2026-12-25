@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 25.12.2026, Account 1 · `main` bei PR 100 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 25.12.2026, Account 1 · `main` bei PR 101 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 25.12.2026 | Account 1 | „Griffe setzen“, Akkordstufen: zweiter Tipp macht ein X (nicht gespielt), dritter leert | [101](https://github.com/jbkstr/lauscher/pull/101) |
 | 25.12.2026 | Account 1 | Release `0.63.0-beta` (Build 82) | [100](https://github.com/jbkstr/lauscher/pull/100) |
 | 25.12.2026 | Account 1 | Glas-Design für Kopfzeile, Umschalter, Suchfelder und Auswahlmenüs in Übungen | [99](https://github.com/jbkstr/lauscher/pull/99) |
 | 25.12.2026 | Account 1 | Knöpfe, Regler und Schalter im Glas-Design, Kapsel unter Android höher | [98](https://github.com/jbkstr/lauscher/pull/98) |
 | 25.12.2026 | Account 1 | MIDI-Keyboard bleibt nach dem Verlassen der App still, Ergebnisse des Gerätetests | [97](https://github.com/jbkstr/lauscher/pull/97) |
-| 25.12.2026 | Account 1 | Untere Leiste als schwebende Glas-Kapsel, Schalter „Transparenz reduzieren“ | [96](https://github.com/jbkstr/lauscher/pull/96) |
 
 ## Gerade in Arbeit
 
@@ -22,7 +22,6 @@ Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests]
 
 ## Offen am Mac
 
-- [ ] Android: Beim Spielen auf dem MIDI-Keyboard die App verlassen. Sie bleibt still, nach der Rückkehr klingt sie wieder. MIDI per USB und Bluetooth ist sonst geprüft. Ob das Keyboard den Eigenklang abschaltet, hängt vom Gerät ab (ein Casio tut es nicht)
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] Glas-Design auf echten Geräten ansehen: Scrollen mit der weich auslaufenden Kopfzeile, Ziehen der Regler, Umschalter, Aussehen in Safari und auf dem iPhone

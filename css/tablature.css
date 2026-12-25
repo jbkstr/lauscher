@@ -728,6 +728,25 @@
   color: var(--fb-tone-bg);
 }
 
+/* X: Saite nicht gespielt. Ohne Kreis, damit es nicht wie ein Ton oder ein Fehler aussieht. */
+.tab-input-dot.is-mute {
+  background: var(--fb-board-bg);
+  color: var(--raccoon-dark);
+}
+
+.tab-input-cell.is-open .tab-input-dot.is-mute {
+  background: var(--fb-nut-bg);
+}
+
+.tab-input-dot.is-mute svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tab-input-row.is-muted .fb-string-wire {
+  opacity: 0.35;
+}
+
 .tab-input-dot.is-playing {
   box-shadow: 0 0 0 4px var(--peach);
   transform: scale(1.14);

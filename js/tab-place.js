@@ -2,6 +2,7 @@
 // GRIFFE SETZEN (tab-place): Ton oder Akkord lesen und selbst auf dem Griffbrett setzen
 // Stufe 1 und 2 fragen Töne (Gitarre und Bass, sofort gewertet), Stufe 3 bis 5 Akkorde (nur Gitarre, gewertet über „Prüfen“).
 // Eingabe und Saitenanimation in js/tab-input.js, Akkorde und Namen in js/tab-chords.js, Klang in js/tablature.js.
+// Akkorde: erster Tipp setzt, zweiter macht ein X (Saite nicht gespielt), dritter leert. Fürs Werten ist ein X dasselbe wie eine unberührte Saite.
 // Bei Akkorden zählt jeder spielbare Griff (checkTabPlaceGrip), nicht nur der aus der Bibliothek.
 // =====================================================
 "use strict";
@@ -114,7 +115,7 @@ function buildTabPlaceExercise(level, key, { instrument = "guitar", from = 0, gr
     reviewScope: getTabPlaceReviewScope(level, instrument), reviewKey: key,
     isSolved: false, isSkipped: false, hasMissed: false
   };
-  if (isChord) Object.assign(ex, { grip, frets: grip.map(() => -1), wrongStrings: [] });
+  if (isChord) Object.assign(ex, { grip, frets: grip.map(() => -1), mutes: grip.map(() => -1), wrongStrings: [] });
   else Object.assign(ex, { spots: getTabPlaceSpots(Number(key), from, instrument), found: [], wrongSpots: [] });
   refreshTabPlaceLabels(ex);
   return ex;
@@ -230,11 +231,21 @@ function getTabPlaceSolvedText(ex) {
     : tr("Die Ringe zeigen, wo der Ton noch liegt.", "The rings show where else the note is.");
 }
 
-/** Vorlesetext des Griffbretts: Ausschnitt und gesetzte Bünde, nie ein Tonname */
+/** Saiten mit X und das Feld, auf dem es steht: [{ s, f }] */
+function listTabPlaceMutes(ex) {
+  return ex.isChord ? ex.mutes.flatMap((f, s) => (f < 0 ? [] : [{ s, f }])) : [];
+}
+
+/** Vorlesetext des Griffbretts: Ausschnitt, gesetzte Bünde und Saiten mit X, nie ein Tonname */
 function describeTabPlaceBoard(ex) {
   const notes = ex.isChord && !ex.isSolved ? getTabChordNotes(ex.frets) : [];
-  const board = `${tr("Griffbrett", "Fretboard")}, ${getTabPlaceWindowText(ex.from)}`;
-  return notes.length ? `${board}. ${tf("Gesetzt: {notes}", "Placed: {notes}", { notes: describeTab([{ notes }], getTabStringNames(ex.instrument)) })}` : board;
+  const names = getTabStringNames(ex.instrument);
+  const mutes = ex.isSolved ? [] : listTabPlaceMutes(ex);
+  return [
+    `${tr("Griffbrett", "Fretboard")}, ${getTabPlaceWindowText(ex.from)}`,
+    notes.length && tf("Gesetzt: {notes}", "Placed: {notes}", { notes: describeTab([{ notes }], names) }),
+    mutes.length && tf("Nicht gespielt: {strings}", "Not played: {strings}", { strings: mutes.map(({ s }) => names[s]).join(", ") })
+  ].filter(Boolean).join(". ");
 }
 
 // ---------- Anzeige ----------
@@ -255,7 +266,10 @@ function getTabPlaceMarks(ex) {
     const placed = getTabChordNotes(ex.frets);
     add(placed.filter(({ s }) => !ex.wrongStrings.includes(s)), ex.isSolved ? "ok" : "set");
     add(placed.filter(({ s }) => ex.wrongStrings.includes(s)), "err");
-    add(listTabPlaceExtraNotes(ex), "more");
+    const extra = listTabPlaceExtraNotes(ex);
+    // Wo nach der Lösung ein Ring liegt, macht das X Platz
+    add(listTabPlaceMutes(ex).filter(({ s }) => !extra.some(note => note.s === s)), "mute");
+    add(extra, "more");
   } else {
     if (ex.isSolved) add(ex.spots, "more");
     add(ex.wrongSpots.map(parseTabInputKey), "err");
@@ -310,7 +324,7 @@ function syncTabPlaceFoot(ex) {
   const isEmpty = ex.frets.every(f => f < 0);
   const clear = grid.querySelector('[data-tab-place="clear"]');
   clear.hidden = ex.isSolved;
-  clear.disabled = isEmpty;
+  clear.disabled = isEmpty && !listTabPlaceMutes(ex).length;
   grid.querySelector('[data-tab-place="target"]').hidden = ex.isSolved || !ex.hasMissed;
   check.textContent = ex.isSolved ? tr("Weiter", "Next") : tr("Prüfen", "Check");
   check.disabled = ex.isTutorialDemo ? ex.isSolved || isEmpty : isEmpty && !ex.isSolved;
@@ -507,20 +521,32 @@ function updateTabPlaceGrip(ex) {
   if (ex.stage && !ex.wrongStrings.length) setTabPlaceStage(ex, null);
 }
 
-/** Stufe 3 bis 5: nochmal tippen entfernt, ein anderer Bund auf derselben Saite verschiebt */
-function toggleTabPlaceNote(ex, place) {
+/** Stufe 3 bis 5: Ton, X, leer. Ein anderer Bund auf derselben Saite setzt dort neu. */
+function cycleTabPlaceNote(ex, place) {
   const { s, f } = place;
-  const isRemoved = ex.frets[s] === f;
-  ex.frets[s] = isRemoved ? -1 : f;
+  const isMuting = ex.frets[s] === f;
+  const isClearing = ex.mutes[s] === f;
+  ex.frets[s] = isMuting || isClearing ? -1 : f;
+  ex.mutes[s] = isMuting ? f : -1;
   updateTabPlaceGrip(ex);
-  if (!isRemoved) soundTabPlaceTap(ex, place);
+  if (isClearing) return;
+  if (!isMuting) {
+    soundTabPlaceTap(ex, place);
+    return;
+  }
+  silenceTabPlace();
+  dampTabInput();
+  // Ein X klingt nicht, ohne Ansage bliebe es ohne Bild unbemerkt
+  announceForScreenReader(getTabInputCellLabel(place, ex.instrument, { kind: "mute" }));
 }
 
 /** „Leeren“ und Entf */
 function clearTabPlaceStrings(ex, strings = null) {
   if (state.currentExercise !== ex || !ex.isChord || ex.isSolved || isExerciseTutorialRunning()) return;
   silenceTabPlace();
-  ex.frets = ex.frets.map((f, s) => (!strings || strings.includes(s) ? -1 : f));
+  const clear = values => values.map((f, s) => (!strings || strings.includes(s) ? -1 : f));
+  ex.frets = clear(ex.frets);
+  ex.mutes = clear(ex.mutes);
   updateTabPlaceGrip(ex);
 }
 
@@ -555,7 +581,7 @@ function evaluateTabPlaceAnswer(ex, key, btn, options = {}) {
     soundTabPlaceTap(ex, place);
     return;
   }
-  if (ex.isChord) toggleTabPlaceNote(ex, place);
+  if (ex.isChord) cycleTabPlaceNote(ex, place);
   else answerTabPlaceNote(ex, place, btn, options);
 }
 
@@ -689,7 +715,8 @@ const TAB_PLACE_CHORDS_TUTORIAL = {
     tricks: () => [
       tr("Setze zuerst den Grundton auf eine tiefe Saite.", "Place the root note on a low string first."),
       tr("Drei Saiten genügen oft schon.", "Three strings are often enough."),
-      tr("Nochmal tippen nimmt den Finger weg, ein anderer Bund auf derselben Saite verschiebt ihn.", "Tap again to lift the finger, or tap another fret on the same string to move it.")
+      tr("Zweiter Tipp: X, die Saite bleibt stumm. Dritter Tipp: wieder leer. Ein anderer Bund verschiebt den Finger.",
+        "Second tap: X, the string stays silent. Third tap: empty again. Another fret moves the finger.")
     ],
     startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
   },

@@ -386,6 +386,8 @@
       const miss = [...w.document.querySelectorAll("#degreeButtonsGrid [data-tab-cell]")].map((cell) => w.parseTabInputKey(cell.dataset.tabCell))
         .filter(({ s, f }) => (ex.isChord ? ex.grip[s] >= 0 && f === (ex.grip[s] === ex.from ? ex.from + 1 : ex.from) : !ex.spots.some((spot) => spot.s === s && spot.f === f) && f === ex.from + 1));
       miss.forEach((place) => pressTabCell(w, place));
+      // Saiten, die der Griff nicht braucht, bekommen ein X: Es bleibt bis nach der Lösung stehen
+      if (ex.isChord) ex.grip.forEach((f, s) => { if (f < 0) for (let i = 0; i < 2; i++) pressTabCell(w, { s, f: ex.from + 2 }); });
       if (ex.isChord) w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
       return true;
     }
