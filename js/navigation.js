@@ -1090,6 +1090,7 @@ function captureHistorySnapshot(modalName = getOpenModalName()) {
     activeCategorySection: state.activeCategorySection || null,
     learningPathViewId: state.learningPathViewId || null,
     examSetupCategory: state.examSetupCategory,
+    examSetupReturnCategory: state.examSetupReturnCategory || null,
     examResultReturnView: state.examResultReturnView,
     activeExamResultId: state.activeExamResultId,
     knowledgeTab: state.activeKnowledgeTab,
@@ -1174,11 +1175,17 @@ function applyHistorySnapshot(snapshot) {
     if (snapshot.nashvilleReturnView) {
       state.nashvilleReturnView = snapshot.nashvilleReturnView;
     }
+    const prevActiveCategory = state.activeCategory;
+    const prevActiveCategorySection = state.activeCategorySection || null;
+    const prevExamSetupCategory = state.examSetupCategory;
     if (snapshot.activeCategory) {
       state.activeCategory = snapshot.activeCategory;
     }
     if (snapshot.examSetupCategory) {
       state.examSetupCategory = snapshot.examSetupCategory;
+    }
+    if ("examSetupReturnCategory" in snapshot) {
+      state.examSetupReturnCategory = snapshot.examSetupReturnCategory || null;
     }
     const prevLearningPathViewId = state.learningPathViewId;
     if (snapshot.learningPathViewId) {
@@ -1200,8 +1207,12 @@ function applyHistorySnapshot(snapshot) {
     const targetView = snapshot.view || "home";
     const viewChanged = targetView !== state.currentView;
     const targetSection = snapshot.activeCategorySection || null;
-    const categoryStateChanged = (targetView === "category" &&
-      (snapshot.activeCategory !== state.activeCategory || targetSection !== (state.activeCategorySection || null))) ||
+    const targetExamCategory = snapshot.examSetupCategory || snapshot.activeCategory;
+    const categoryStateChanged =
+      (targetView === "category" && state.currentView === "category" &&
+        (snapshot.activeCategory !== prevActiveCategory || targetSection !== prevActiveCategorySection)) ||
+      (targetView === "exam-setup" && state.currentView === "exam-setup" &&
+        Boolean(targetExamCategory) && targetExamCategory !== prevExamSetupCategory) ||
       (targetView === "path-detail" && state.currentView === "path-detail" &&
         Boolean(snapshot.learningPathViewId) && snapshot.learningPathViewId !== prevLearningPathViewId);
     const swipeDir = pendingSwipeDir;
@@ -1213,8 +1224,12 @@ function applyHistorySnapshot(snapshot) {
       } else if (targetView === "category-help" && snapshot.activeCategory) {
         state.activeCategorySection = targetSection;
         openCategoryHelpPage(snapshot.activeCategory);
-      } else if (targetView === "exam-setup" && (snapshot.examSetupCategory || snapshot.activeCategory)) {
-        openExamSetupPage(snapshot.examSetupCategory || snapshot.activeCategory, { fromHistory: true });
+      } else if (targetView === "exam-setup" && targetExamCategory) {
+        if (targetExamCategory === "mixed" && typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled()) {
+          switchView("home", { skipHistoryPush: true, fromHistory: true, swipeDir });
+        } else {
+          openExamSetupPage(targetExamCategory, { fromHistory: true });
+        }
       } else if (targetView === "exam-result") {
         openExamResultView(snapshot.activeExamResultId, { fromHistory: true, returnView: snapshot.examResultReturnView });
       } else if (targetView === "knowledge-detail" && snapshot.knowledgeDetail) {
@@ -1294,8 +1309,15 @@ function navigateBackFromUI() {
   } else if (state.currentView === "exam-result") {
     switchView(state.examResultReturnView || "exam-setup", { skipHistoryPush: true });
   } else if (state.currentView === "exam-setup") {
-    if (state.examSetupCategory === "mixed") switchView("home", { skipHistoryPush: true });
-    else openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
+    if (state.examSetupCategory === "mixed") {
+      if (state.examSetupReturnCategory && state.examSetupReturnCategory !== "mixed" && typeof EXAM_CATEGORY_LEVELS === "object" && EXAM_CATEGORY_LEVELS[state.examSetupReturnCategory]) {
+        openExamSetupPage(state.examSetupReturnCategory, { skipHistoryPush: true });
+      } else {
+        switchView("home", { skipHistoryPush: true });
+      }
+    } else {
+      openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
+    }
   } else if (state.currentView === "knowledge-detail") {
     // Beim Rückweg aus „Warum klingt das so?“ die laufende Aufgabe und ihr Tempo behalten.
     switchView(state.knowledgeReturnView || "knowledge", {

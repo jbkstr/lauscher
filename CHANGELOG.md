@@ -29,6 +29,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Fretboard, piano keyboard and Sound Lab now spell chords and scales correctly in the text, on the dots and keys, and in the small staff: C7 has a B♭ and G harmonic minor ends on F♯. A root you choose yourself keeps its name, with double sharps or flats where needed, so C♯ no longer turns into D♭. The staff now shows accidentals for scales too, including the natural sign in blues scales.
 - If you skip a question in the solfège exam, the review now names the note instead of showing empty brackets.
 - In "Play Chords" and "Play Scales & Modes", the raccoon now stays inside its card on small phones, even while changing its pose.
+- Going back from "Combined Exams" (via the Back button or the back gesture/key) now returns to the previous exam overview instead of jumping straight back to the exercise overview.
 
 ## 0.62.0-beta (Build 81) – 2026-12-24
 
