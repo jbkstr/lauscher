@@ -435,6 +435,7 @@ main:focus,
   overflow-x: hidden;
   /* pan-y: waagrechte Wischgesten gehören der Reiter-Navigation; Pinch-Zoom bleibt erlaubt (Barrierefreiheit) */
   touch-action: pan-y pinch-zoom;
+  padding-top: var(--view-pad-top, 0px);
   padding-bottom: 0.8rem;
   display: flex;
   flex-direction: column;

@@ -2409,6 +2409,7 @@ function switchView(targetView, options = {}) {
       if (targetView !== prevView && !options.fromHistory && typeof el.scrollTop === "number") {
         el.scrollTop = 0;
       }
+      if (typeof syncHeadFade === "function") syncHeadFade(el);
       return;
     }
     if (shouldAnimateLeave && key === prevView) {
