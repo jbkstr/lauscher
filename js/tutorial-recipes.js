@@ -293,12 +293,10 @@ function buildCuratedIntervalDemoExercise(baseEx) {
   const targetNoteName = midiToNote(targetMidi);
   const padNotes = [midiToNote(effectiveRootMidi - 12), refNoteName];
 
-  const refPreferFlat = false;
-  const targetPreferFlat = isMelodicDown
-    ? DOWNWARD_FLAT_INTERVAL_KEYS.has(chosenKey)
-    : MINOR_INTERVAL_KEYS.has(chosenKey);
-  const refDisplayNote = midiToGermanNote(effectiveRootMidi, refPreferFlat);
-  const targetDisplayNote = midiToGermanNote(targetMidi, targetPreferFlat);
+  const refLetter = pickIntervalRootLetter(effectiveRootMidi, pool, directionSign);
+  const targetLetter = getIntervalTargetLetter(chosenKey, effectiveRootMidi, refLetter, directionSign);
+  const refDisplayNote = spellMidiOnLetter(effectiveRootMidi, refLetter, true);
+  const targetDisplayNote = spellMidiOnLetter(targetMidi, targetLetter, true);
 
   let bars = [];
   let targetIdx = 0;
@@ -359,8 +357,8 @@ function buildCuratedIntervalDemoExercise(baseEx) {
     isTutorialDemo: true,
     effectiveRootMidi,
     targetMidi,
-    refPreferFlat,
-    targetPreferFlat,
+    refLetter,
+    targetLetter,
     isMelodic,
     isMelodicDown,
     playHarmonicAfter: Boolean(isMelodic && baseEx?.playHarmonicAfter),

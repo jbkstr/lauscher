@@ -11,6 +11,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Exercise layout fitting and tuner resize handling avoid redundant style recalculations during compact landscape fits.
 
 **Fixed**
+- Note names now follow the rules of music theory: every note of an interval, chord or scale sits on its own letter. "Play Scales & Modes" spells E Aeolian as E–F♯–G instead of E–G♭–G, "Play Chords" shows B minor as B–D–F♯, and a minor third is never written as a second. The same goes for the interval exercises and their distance help, melodies in harmonic minor and the review of the solfège exam. When Lauscher picks the key, it takes the simpler one, such as C♯ minor instead of D♭ minor.
+- Fretboard, piano keyboard and Sound Lab now spell chords and scales correctly in the text, on the dots and keys, and in the small staff: C7 has a B♭ and G harmonic minor ends on F♯. A root you choose yourself keeps its name, with double sharps or flats where needed, so C♯ no longer turns into D♭.
+- If you skip a question in the solfège exam, the review now names the note instead of showing empty brackets.
 - In "Play Chords" and "Play Scales & Modes", the raccoon now stays inside its card on small phones, even while changing its pose.
 
 ## 0.62.0-beta (Build 81) – 2026-12-24

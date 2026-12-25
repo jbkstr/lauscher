@@ -337,8 +337,8 @@ function syncMelodyHeaderAndPromptUI(ex = state.currentExercise) {
 // Ungelöste Töne verraten keine Tonhöhe: Sie stehen als Rhythmus-Notenköpfe (Schrägstrich) auf der
 // Mittellinie – im Diktat sogar ohne Hals, bis der Notenwert gelöst ist. Erst gelöste Töne rücken an
 // ihre echte Position, darunter erscheint die Solfège-Silbe.
-const MELODY_DEGREE_INDEX = { Do_low: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, La: 5, Le: 5, Ti: 6, Do_high: 7 };
-const MELODY_SYLLABLE_DEGREE = { Do: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, So: 4, La: 5, Le: 5, Ti: 6, Si: 6 };
+const MELODY_DEGREE_INDEX = { Do_low: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, La: 5, Le: 5, Ti: 6, Te: 6, Do_high: 7 };
+const MELODY_SYLLABLE_DEGREE = { Do: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, So: 4, La: 5, Le: 5, Ti: 6, Te: 6, Si: 6 };
 const MELODY_STAFF_WIDTH = 360;
 
 // Generalvorzeichen der Dur-Parallele. Die Grundtöne Db/Ab heißen in Moll cis/gis.
@@ -381,6 +381,12 @@ function spellMelodyPitch(midi, degreeIdx, notationKey, clefId = "treble") {
   const keyAcc = getKeySignatureAccidentalForLetter(keySig, letter);
   const shownAccidental = acc === keyAcc ? 0 : acc === 2 ? "double-sharp" : acc || "nat";
   return { staffStep, letter, octave, accidental: acc, shownAccidental, ledgerCount: getLedgerLinesForStep(staffStep).length };
+}
+
+/** Tonname in der Tonart der Aufgabe, geschrieben wie im Notensystem: Re in h-Moll ist Cis, der Leitton in gis-Moll Fisis. */
+function getKeyNoteName(ex, midi, degreeIdx, withOctave = false) {
+  const { letter } = spellMelodyPitch(midi, degreeIdx, getMelodyNotationKey(ex));
+  return spellMidiOnLetter(midi, SPELLED_NOTE_LETTERS.indexOf(letter), withOctave);
 }
 
 // Violin- oder Bassschlüssel – je nachdem, wo die Melodie mit weniger Hilfslinien auskommt

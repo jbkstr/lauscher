@@ -172,12 +172,8 @@ function formatIntervalRevealDescription(ex, helpMode = getEffectiveIntervalDist
   const n = Math.max(0, Math.round(Number(target.semitones) || 0));
   const rootMidi = Number.isFinite(ex.effectiveRootMidi) ? ex.effectiveRootMidi : target.rootMidi;
   const targetMidi = Number.isFinite(ex.targetMidi) ? ex.targetMidi : (rootMidi + (target.directionSign || 1) * n);
-  const fromNote = Number.isFinite(rootMidi)
-    ? midiToGermanNote(rootMidi, Boolean(ex.refPreferFlat))
-    : "";
-  const toNote = Number.isFinite(targetMidi)
-    ? midiToGermanNote(targetMidi, Boolean(ex.targetPreferFlat))
-    : "";
+  const fromNote = spellMidiOnLetter(rootMidi, ex.refLetter, true) || "";
+  const toNote = spellMidiOnLetter(targetMidi, ex.targetLetter, true) || "";
   const label = target.label || target.short || "";
 
   if (n === 0) {
@@ -356,8 +352,6 @@ function buildIntervalMiniKeyboardSVG(params) {
   const rootMidi = params.rootMidi;
   const endMidi = params.endMidi !== undefined ? params.endMidi : null;
   const directionSign = params.directionSign !== undefined ? params.directionSign : 1;
-  const refPreferFlat = Boolean(params.refPreferFlat);
-  const targetPreferFlat = Boolean(params.targetPreferFlat);
   const variant = params.variant || "reveal";
   const badgeText = params.badgeText || "";
   const showArrow = params.showArrow !== false;
@@ -432,8 +426,8 @@ function buildIntervalMiniKeyboardSVG(params) {
 
   const showStepNumbers = hasEnd && semitones > 1 && semitones <= 6;
   const isSameTone = hasEnd && semitones === 0;
-  const rootLabel = getIntervalShortNoteName(rootMidi, refPreferFlat);
-  const endLabel = hasEnd ? getIntervalShortNoteName(endMidi, targetPreferFlat) : "";
+  const rootLabel = params.rootLabel || "";
+  const endLabel = hasEnd ? params.endLabel || "" : "";
 
   const whiteRects = [];
   const whiteDecor = [];
@@ -534,8 +528,6 @@ function buildIntervalMiniFretboardSVG(params) {
   const rootMidi = params.rootMidi;
   const endMidi = params.endMidi !== undefined ? params.endMidi : null;
   const directionSign = params.directionSign !== undefined ? params.directionSign : 1;
-  const refPreferFlat = Boolean(params.refPreferFlat);
-  const targetPreferFlat = Boolean(params.targetPreferFlat);
   const variant = params.variant || "reveal";
   const badgeText = params.badgeText || "";
   const showArrow = params.showArrow !== false;
@@ -610,8 +602,8 @@ function buildIntervalMiniFretboardSVG(params) {
   }
 
   // Start- und Ziel-Punkt
-  const rootLabel = getIntervalShortNoteName(rootMidi, refPreferFlat);
-  const endLabel = hasEnd ? getIntervalShortNoteName(endMidi, targetPreferFlat) : "";
+  const rootLabel = params.rootLabel || "";
+  const endLabel = hasEnd ? params.endLabel || "" : "";
   const isSameTone = hasEnd && semitones === 0;
 
   if (isSameTone) {
@@ -694,8 +686,9 @@ function renderStageIntervalVisual(ex, options = {}) {
 
   const directionSign = ex.type === "interval-melodic-down" ? -1 : 1;
   const showArrow = ex.type !== "interval-harmonic";
+  const rootLabel = spellMidiOnLetter(rootMidi, ex.refLetter) || "";
   let endMidi = null;
-  let targetPreferFlat = Boolean(ex.targetPreferFlat);
+  let endLetter = ex.targetLetter;
   let variant = "reveal";
   let badgeText = "";
   let isAnchorOnly = false;
@@ -704,8 +697,7 @@ function renderStageIntervalVisual(ex, options = {}) {
   if (visualMode === "anchor") {
     isAnchorOnly = true;
     variant = "anchor";
-    const startName = getIntervalShortNoteName(rootMidi, Boolean(ex.refPreferFlat));
-    badgeText = `${tr("Start", "Start")}: ${startName}`;
+    badgeText = `${tr("Start", "Start")}: ${rootLabel}`;
   } else if (visualMode === "wrong" || visualMode === "compare-a") {
     const chosen = options.chosenDef;
     if (!chosen || !Number.isFinite(Number(chosen.semitones))) {
@@ -714,7 +706,7 @@ function renderStageIntervalVisual(ex, options = {}) {
     }
     const chosenSemi = Math.max(0, Math.round(Number(chosen.semitones)));
     endMidi = rootMidi + directionSign * chosenSemi;
-    targetPreferFlat = Boolean(ex.refPreferFlat || (typeof MINOR_INTERVAL_KEYS !== "undefined" && MINOR_INTERVAL_KEYS.has(chosen.key)));
+    endLetter = getIntervalTargetLetter(chosen.key, rootMidi, ex.refLetter, directionSign);
     variant = "wrong";
     const signPrefix = chosenSemi === 0 ? "" : (directionSign < 0 ? "−" : "+");
     const distStr = `${signPrefix}${formatIntervalUnitCount(chosenSemi, helpMode, { compact: helpMode === "semitones" })}`;
@@ -740,8 +732,8 @@ function renderStageIntervalVisual(ex, options = {}) {
     rootMidi,
     endMidi,
     directionSign,
-    refPreferFlat: Boolean(ex.refPreferFlat),
-    targetPreferFlat,
+    rootLabel,
+    endLabel: Number.isFinite(endMidi) ? spellMidiOnLetter(endMidi, endLetter) : "",
     variant,
     badgeText,
     showArrow,

@@ -188,12 +188,12 @@ module.exports = (t) => {
   t.test("Klaviatur & Werkzeug-Notennamen: deutsch (H, B, Cis, Es) vs. international (B, B♭, C♯, E♭) folgen der Einstellung", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     const problems = [];
-    const label = (pc, flat) => sb.pgFormatPc(pc, flat);
+    const label = pc => sb.formatFreeplayNote(pc);
     state.settings.language = "de";
     state.profile.notation = "de";
-    const de = { b: label(11, true), bb: label(10, true), cs: label(1, false), eb: label(3, true) };
+    const de = { b: label(11), bb: label(10), cs: label(1), eb: label(3) };
     state.profile.notation = "intl";
-    const intl = { b: label(11, true), bb: label(10, true), cs: label(1, false), eb: label(3, true) };
+    const intl = { b: label(11), bb: label(10), cs: label(1), eb: label(3) };
     if (de.b !== "H") problems.push(`deutsch: pc 11 = ${de.b}`);
     if (de.bb !== "B") problems.push(`deutsch: pc 10 (♭) = ${de.bb}`);
     if (intl.b !== "B") problems.push(`international: pc 11 = ${intl.b}`);
@@ -213,8 +213,8 @@ module.exports = (t) => {
     // Deutsche Oberfläche mit deutscher Schreibweise: Klaviatur und Nashville-Werkzeug nennen H/B gleich
     state.settings.language = "de";
     state.profile.notation = "de";
-    if (sb.formatNnsPitch("B") !== label(11, true) || sb.formatNnsPitch("B♭") !== label(10, true)) {
-      problems.push(`Nashville (${sb.formatNnsPitch("B")}/${sb.formatNnsPitch("B♭")}) ≠ Klaviatur (${label(11, true)}/${label(10, true)})`);
+    if (sb.formatNnsPitch("B") !== label(11) || sb.formatNnsPitch("B♭") !== label(10)) {
+      problems.push(`Nashville (${sb.formatNnsPitch("B")}/${sb.formatNnsPitch("B♭")}) ≠ Klaviatur (${label(11)}/${label(10)})`);
     }
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
@@ -325,7 +325,7 @@ module.exports = (t) => {
         const directionSign = ctx.rng() < 0.5 ? 1 : -1;
         const params = {
           rootMidi, endMidi: rootMidi + directionSign * semis, directionSign,
-          refPreferFlat: ctx.rng() < 0.5, targetPreferFlat: ctx.rng() < 0.5,
+          rootLabel: ctx.rng.pick(["C", "Fis", "E♭"]), endLabel: ctx.rng.pick(["Ces", "Heses", "A♯"]),
           variant: ctx.rng.pick(["reveal", "anchor", "compare"]), badgeText: "M3 · 4",
           showArrow: ctx.rng() < 0.7, isAnchorOnly: ctx.rng() < 0.15, isCompareMystery: ctx.rng() < 0.15
         };

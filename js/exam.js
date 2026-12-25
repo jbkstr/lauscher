@@ -1906,6 +1906,11 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     : getExamPickedTargetLine(getSpokenName(selectedKey), getSpokenName(targetKey)));
 }
 
+/** Stufe samt Ton für die Rückschau, z. B. „Re (Cis4)“ in h-Moll. */
+function getExamSolfegeLabel(ex, { syllable, midi }) {
+  return `${getSolfegeDisplayLabel(syllable)} (${getKeyNoteName(ex, midi, MELODY_SYLLABLE_DEGREE[syllable], true)})`;
+}
+
 function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
   const exam = state?.exam;
   if (!exam || !exam.active || exam.currentAnswered || state.solfegeAnswered) return;
@@ -1922,7 +1927,6 @@ function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
   const isCorrect = clickedKeyDef.midi === target.midi ||
     (target.syllable === "Do" && clickedKeyDef.syllable === "Do");
   const chosenNoteName = midiToNote(clickedKeyDef.midi);
-  const preferFlat = FLAT_KEYS.has(state.currentKey) || ex.tonality === "minor";
 
   recordExamQuestionEntry({
     mode: "solfege",
@@ -1930,8 +1934,8 @@ function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
     score: isCorrect ? 1 : 0,
     chosenKey: clickedKeyDef.syllable,
     targetKey: target.syllable,
-    chosenLabel: `${getSolfegeDisplayLabel(clickedKeyDef.syllable)} (${midiToGermanNote(clickedKeyDef.midi, preferFlat)})`,
-    targetLabel: `${getSolfegeDisplayLabel(target.syllable)} (${target.germanNote || midiToGermanNote(target.midi, preferFlat)})`,
+    chosenLabel: getExamSolfegeLabel(ex, clickedKeyDef),
+    targetLabel: getExamSolfegeLabel(ex, target),
     audioSnapshot: {
       type: "solfege",
       rootMidi: ex.rootMidi || HARMONIC_DATA.roots[state.currentKey]?.midi || 60,
@@ -2687,7 +2691,7 @@ function handleExamMidiIntervalAnswer(ex, playedMidi, res, options = {}) {
   const isCorrect = Boolean(res?.ok);
   const rootLbl = task.rootLabel || formatMidiNoteDisplay(task.rootMidi);
   const targetLbl = task.targetLabel || formatMidiNoteDisplay(task.targetMidi);
-  const playedLbl = formatMidiNoteDisplay(playedMidi);
+  const playedLbl = formatMidiPlayNote(playedMidi);
 
   let detailNote = "";
   if (!isCorrect) {
@@ -2705,7 +2709,7 @@ function handleExamMidiIntervalAnswer(ex, playedMidi, res, options = {}) {
     score: isCorrect ? 1 : 0,
     chosenKey: String(playedMidi),
     targetKey: String(task.targetMidi),
-    chosenLabel: `${rootLbl} → ${playedLbl}`,
+    chosenLabel: `${rootLbl} → ${formatMidiPlayNote(playedMidi, { reveal: true })}`,
     targetLabel: `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`,
     detailNote,
     audioSnapshot: {
@@ -2775,9 +2779,7 @@ function handleExamMidiChordAnswer(ex, heldMidis, res) {
   const task = ex.midiTask;
   const sortedHeld = Array.isArray(heldMidis) ? [...heldMidis].sort((a, b) => a - b) : [];
   const isCorrect = Boolean(res?.ok);
-  const chosenDisplay = sortedHeld.length > 0
-    ? sortedHeld.map(formatMidiNoteDisplay).join(" · ")
-    : "–";
+  const formatHeld = options => sortedHeld.map(m => formatMidiPlayNote(m, options)).join(" · ") || "–";
   const targetDisplay = `${task.chordLabel} (${task.toneNamesDisplay})`;
 
   let detailNote = "";
@@ -2791,7 +2793,7 @@ function handleExamMidiChordAnswer(ex, heldMidis, res) {
     score: isCorrect ? 1 : 0,
     chosenKey: sortedHeld.join(","),
     targetKey: (task.targetMidis || []).join(","),
-    chosenLabel: chosenDisplay,
+    chosenLabel: formatHeld({ reveal: true }),
     targetLabel: targetDisplay,
     detailNote,
     audioSnapshot: {
@@ -2808,7 +2810,7 @@ function handleExamMidiChordAnswer(ex, heldMidis, res) {
       setCentralStageMode("stage-playing");
       updateStageMascot("listening");
       document.getElementById("stageSubtext").textContent = tr("ANTWORT ERFASST", "ANSWER RECORDED");
-      document.getElementById("stageMainText").textContent = chosenDisplay;
+      document.getElementById("stageMainText").textContent = formatHeld();
       document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
     }
     scheduleExamAutoAdvance(320);
@@ -2868,13 +2870,13 @@ function handleExamMidiScaleFinished(ex, runRes) {
   if (Number.isFinite(runRes?.anchorMidi)) task.anchorMidi = runRes.anchorMidi; // Oktave der Auswertung auch für die Tasten
 
   const playedDisplay = steps
-    .map(s => (Number.isFinite(s.playedMidi) ? formatMidiNoteDisplay(s.playedMidi) : "?"))
+    .map(s => formatMidiPlayNote(s.playedMidi, { reveal: true }))
     .join(" – ");
   const targetDisplay = `${task.scaleTitle} (${task.scaleNoteNames.join(" – ")})`;
   const errorDetail = wrongSteps.length > 0
     ? wrongSteps.slice(0, 4).map(s => {
-        const got = Number.isFinite(s.playedMidi) ? formatMidiNoteDisplay(s.playedMidi) : "?";
-        const exp = Number.isFinite(s.expectedMidi) ? formatMidiNoteDisplay(s.expectedMidi) : "?";
+        const got = formatMidiPlayNote(s.playedMidi, { reveal: true });
+        const exp = formatMidiPlayNote(s.expectedMidi, { reveal: true });
         return tf("Ton {n}: {got} statt {exp}", "Note {n}: {got} instead of {exp}", { n: s.stepNumber, got, exp });
       }).join(" · ")
     : "";
@@ -2945,7 +2947,7 @@ function skipCurrentExamQuestion() {
   let snapshot = null;
 
   if (curMode === "solfege" && ex?.targetItem) {
-    targetLabel = `${getSolfegeDisplayLabel(ex.targetItem.syllable)} (${ex.targetItem.germanNote || ""})`;
+    targetLabel = getExamSolfegeLabel(ex, ex.targetItem);
     snapshot = {
       type: "solfege",
       rootMidi: HARMONIC_DATA.roots[state.currentKey]?.midi || 60,

@@ -102,11 +102,25 @@ const INTL_SPELLED_ACCIDENTALS = Object.freeze(["bb", "b", "", "#", "##"]);
 
 /** Tonname aus Stammbuchstabe (Index in SPELLED_NOTE_LETTERS) und Vorzeichen −2 … +2, ohne Oktave. */
 function formatSpelledPitchName(letterIdx, accidental = 0) {
-  const idx = ((Math.round(Number(letterIdx)) % 7) + 7) % 7;
   const acc = Math.max(-2, Math.min(2, Math.round(Number(accidental)) || 0));
-  const letter = SPELLED_NOTE_LETTERS[idx];
+  const letter = SPELLED_NOTE_LETTERS[normalizeLetter(letterIdx)];
   const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
   return useIntl ? `${letter}${INTL_SPELLED_ACCIDENTALS[acc + 2]}` : GERMAN_SPELLED_NOTE_NAMES[letter][acc + 2];
+}
+
+/** Stammbuchstabe als Index 0 … 6, auch wenn beim Weiterzählen die Oktave überschritten ist. */
+function normalizeLetter(letterIdx) {
+  return ((Math.round(Number(letterIdx)) % 7) + 7) % 7;
+}
+
+/** Vorzeichen, mit dem ein Stammbuchstabe die Note trifft (−2 … +2). null, wenn es mehr als zwei bräuchte. */
+function getLetterAccidental(midi, letterIdx) {
+  const m = Math.round(Number(midi));
+  if (!Number.isFinite(m)) return null;
+  let acc = normalizePitchClass(m) - SPELLED_LETTER_PCS[normalizeLetter(letterIdx)];
+  if (acc > 6) acc -= 12;
+  if (acc < -6) acc += 12;
+  return Math.abs(acc) > 2 ? null : acc;
 }
 
 /**
@@ -115,15 +129,46 @@ function formatSpelledPitchName(letterIdx, accidental = 0) {
  * Mit `withOctave` folgt die wissenschaftliche Oktavzahl des Stammbuchstabens (His3 = C4, Ces4 = H3).
  */
 function spellMidiOnLetter(midi, letterIdx, withOctave = false) {
-  const m = Math.round(Number(midi));
-  if (!Number.isFinite(m)) return null;
-  const idx = ((Math.round(Number(letterIdx)) % 7) + 7) % 7;
-  let acc = normalizePitchClass(m) - SPELLED_LETTER_PCS[idx];
-  if (acc > 6) acc -= 12;
-  if (acc < -6) acc += 12;
-  if (Math.abs(acc) > 2) return null;
-  const name = formatSpelledPitchName(idx, acc);
-  return withOctave ? `${name}${Math.floor((m - acc) / 12) - 1}` : name;
+  const acc = getLetterAccidental(midi, letterIdx);
+  if (acc === null) return null;
+  const name = formatSpelledPitchName(letterIdx, acc);
+  return withOctave ? `${name}${Math.floor((Math.round(Number(midi)) - acc) / 12) - 1}` : name;
+}
+
+/** Internationale Namen mit echten Vorzeichen (C#4 → C♯4, Bbb → B♭♭). Deutsche Namen wie „Es“ oder „B“ bleiben unverändert. */
+function withAccidentalSigns(name) {
+  return String(name ?? "").replace(/^([A-G])(#{1,2}|b{1,2})/, (_, letter, acc) => letter + acc.replace(/#/g, "♯").replace(/b/g, "♭"));
+}
+
+// ---------- Die passende Schreibung wählen ----------
+// Übliche Stammbuchstaben je Tonklasse wie in den Dur-Tonarten der App (Des, Es, Fis, As, B)
+const USUAL_ROOT_LETTERS = Object.freeze([0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6]);
+const DOUBLE_ACCIDENTAL_EFFORT = 20; // Ein Doppelvorzeichen wiegt schwerer als alle einfachen einer Leiter
+
+/** Wie mühsam sich eine Note auf einem Stammbuchstaben liest: 0 ohne Vorzeichen, 1 mit einem. */
+function getSpellingEffort(midi, letterIdx) {
+  const acc = getLetterAccidental(midi, letterIdx);
+  if (acc === null) return 2 * DOUBLE_ACCIDENTAL_EFFORT;
+  return Math.abs(acc) === 2 ? DOUBLE_ACCIDENTAL_EFFORT : Math.abs(acc);
+}
+
+/**
+ * Stammbuchstabe für einen Grundton, dessen Schreibung die App selbst wählt: der mit dem kleineren Aufwand,
+ * also cis- statt des-Moll und Des- statt Cis-Dur. Bei Gleichstand gilt der übliche Name, weiße Tasten behalten ihren.
+ * `getEffort(letterIdx)` bewertet alle Töne, die mit dem Grundton zusammen erscheinen.
+ */
+function pickRootLetter(rootMidi, getEffort, usualLetters = USUAL_ROOT_LETTERS) {
+  const usual = usualLetters[normalizePitchClass(rootMidi)];
+  const accidental = getLetterAccidental(rootMidi, usual);
+  if (!accidental) return usual;
+  const other = normalizeLetter(usual + accidental);
+  return getEffort(other) < getEffort(usual) ? other : usual;
+}
+
+/** Wie pickRootLetter für einen Akkord oder eine Leiter: `degrees` nennt zu jedem Halbton-Abstand die Tonstufe (1 = Grundton). */
+function pickRootLetterForTones(rootMidi, offsets, degrees, usualLetters = USUAL_ROOT_LETTERS) {
+  return pickRootLetter(rootMidi, letterIdx =>
+    offsets.reduce((sum, offset, i) => sum + getSpellingEffort(rootMidi + offset, letterIdx + degrees[i] - 1), 0), usualLetters);
 }
 
 /** Zerlegt einen Tonart-/Grundton-Schlüssel wie „C“, „Bb“, „F#“, „Db“ in Stammbuchstabe und Vorzeichen. */

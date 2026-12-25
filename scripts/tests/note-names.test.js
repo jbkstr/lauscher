@@ -1,0 +1,399 @@
+// Tonnamen: Jeder Ton steht auf dem Stammton, den Intervall, Akkord oder Leiter verlangen (kleine Terz über As = Ces, nicht H).
+// Geprüft wird nur, was auf dem Bildschirm steht, in deutscher und internationaler Schreibweise.
+"use strict";
+
+module.exports = (t) => {
+  const { assert, sb, getLex } = t;
+
+  const PCS = [0, 2, 4, 5, 7, 9, 11]; // C D E F G A H
+  const NOTATIONS = ["de", "intl"];
+  const GERMAN_ACCIDENTALS = { "": 0, is: 1, isis: 2, es: -1, s: -1, eses: -2, ses: -2, sas: -2 };
+  const pcOf = midi => ((midi % 12) + 12) % 12;
+
+  /** „Fisis4“, „B♭♭“ oder „Ab3“ → { letter: 0 … 6, acc, pc, octave } */
+  function parseName(name, notation) {
+    const m = /^([A-H])([a-z♯♭#]*)(-?\d+)?$/.exec(name);
+    assert.ok(m, `Tonname „${name}“`);
+    let letter = "CDEFGAB".indexOf(m[1]);
+    let acc;
+    if (notation === "de") {
+      if (m[1] === "H") letter = 6;
+      acc = name.startsWith("B") ? -1 : GERMAN_ACCIDENTALS[m[2]];
+    } else {
+      acc = /[♯#]/.test(m[2]) ? m[2].length : 0 - m[2].length;
+    }
+    assert.ok(letter >= 0 && Number.isInteger(acc), `Tonname „${name}“ (${notation})`);
+    return { letter, acc, pc: pcOf(PCS[letter] + acc), octave: m[3] === undefined ? null : Number(m[3]) };
+  }
+
+  /** Name trifft die Tonhöhe (samt Oktave, falls angegeben) und den verlangten Stammton. */
+  function checkName(name, midi, letter, notation, id) {
+    const p = parseName(name, notation);
+    assert.equal(p.pc, pcOf(midi), `${id}: „${name}“ trifft die Tonhöhe nicht`);
+    if (p.octave !== null) assert.equal((p.octave + 1) * 12 + PCS[p.letter] + p.acc, midi, `${id}: Oktave von „${name}“`);
+    if (letter !== null) assert.equal(p.letter, ((letter % 7) + 7) % 7, `${id}: „${name}“ steht auf dem falschen Stammton`);
+    return p;
+  }
+
+  /** Alle Aufgaben einer Stufe: so lange erzeugen, bis `count` verschiedene da waren. */
+  function collect(state, count, keyOf) {
+    const seen = new Map();
+    for (let i = 0; i < 20000 && seen.size < count; i++) {
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      const key = keyOf(ex);
+      if (!seen.has(key)) seen.set(key, ex);
+    }
+    assert.equal(seen.size, count, `${state.settings.mode}: nicht alle Aufgaben gesehen`);
+    return seen;
+  }
+
+  t.suite("note-names");
+
+  t.test("„Tonleitern & Modi spielen“: Jede siebentönige Leiter nutzt sieben verschiedene Stammtöne", (ctx) => {
+    const state = ctx.resetAppState();
+    state.settings.mode = "midi-scale";
+    for (const notation of NOTATIONS) {
+      state.profile.notation = notation;
+      for (const [level, count] of [[1, 12], [2, 42], [3, 132]]) {
+        state.settings.midiScaleDifficulty = level;
+        for (const [title, ex] of collect(state, count, e => e.midiTask.scaleTitle)) {
+          const task = ex.midiTask;
+          const root = parseName(task.rootName, notation);
+          const degrees = { 8: [1, 2, 3, 4, 5, 6, 7, 8], 6: task.scaleKey === "pent_major" ? [1, 2, 3, 5, 6, 8] : [1, 3, 4, 5, 7, 8] }[task.scaleNoteNames.length];
+          const letters = task.scaleNoteNames.map((name, i) =>
+            checkName(name, task.scaleMidis[i], root.letter + degrees[i] - 1, notation, `${title}, Ton ${i + 1}`).letter);
+          assert.equal(new Set(letters).size, degrees.length - 1, `${title}: Stammtöne doppelt`);
+          // Gespielte Töne heißen genauso wie in der Lösung
+          task.scaleMidis.forEach((midi, i) => {
+            assert.equal(sb.formatMidiPlayNote(midi, { task, reveal: true }).replace(/-?\d+$/, ""), task.scaleNoteNames[i], title);
+          });
+        }
+      }
+    }
+  });
+
+  t.test("Wählt die App den Grundton, nimmt sie die einfachere Tonart (cis- statt des-Moll)", (ctx) => {
+    const state = ctx.resetAppState();
+    state.settings.mode = "midi-scale";
+    state.settings.midiScaleDifficulty = 3;
+    const scales = [...collect(state, 132, e => e.midiTask.scaleTitle).values()].map(ex => ex.midiTask);
+    const nameOf = (pc, scaleKey) => scales.find(task => task.rootPc === pc && task.scaleKey === scaleKey).scaleNoteNames.join(" ");
+    assert.equal(nameOf(1, "aeolian"), "Cis Dis E Fis Gis A H Cis");
+    assert.equal(nameOf(1, "ionian"), "Des Es F Ges As B C Des");
+    assert.equal(nameOf(3, "aeolian"), "Es F Ges As B Ces Des Es", "Gleichstand: es-Moll wie im Rest der App");
+    assert.equal(nameOf(4, "aeolian"), "E Fis G A H C D E");
+    assert.equal(nameOf(6, "lydian"), "Ges As B C Des Es F Ges");
+    assert.equal(nameOf(7, "harm_minor"), "G A B C D Es Fis G");
+    assert.equal(nameOf(8, "harm_minor"), "Gis Ais H Cis Dis E Fisis Gis", "heißt wie die Tonart gis-Moll");
+    // Doppelvorzeichen nur dort, wo die Tonart selbst eines hat: der Leitton in gis-Moll
+    const doubles = scales.filter(task => task.scaleNoteNames.some(n => Math.abs(parseName(n, "de").acc) > 1)).map(task => task.scaleTitle);
+    assert.deepEqual(doubles.sort(), ["Gis Harm. Moll", "Gis Melodisch Moll"]);
+  });
+
+  t.test("„Akkorde greifen“: Terz, Quinte und Septime je zwei Stammtöne höher, Kachel, Text und gespielte Töne gleich", (ctx) => {
+    const state = ctx.resetAppState();
+    state.settings.mode = "midi-chord";
+    const definitions = getLex("MIDI_CHORD_DEFINITIONS");
+    for (const notation of NOTATIONS) {
+      state.profile.notation = notation;
+      for (const [level, count] of [[1, 14], [2, 48], [3, 42], [4, 48]]) {
+        state.settings.midiChordDifficulty = level;
+        for (const [title, ex] of collect(state, count, e => e.midiTask.chordLabel)) {
+          const task = ex.midiTask;
+          const def = definitions[task.qualityKey];
+          const names = task.toneNamesDisplay.split(" – ");
+          const rootIdx = task.targetMidis.findIndex(m => def.intervals.every(iv => task.targetMidis.some(x => pcOf(x - m) === iv)));
+          const root = parseName(names[rootIdx], notation);
+          assert.ok(title.startsWith(names[rootIdx]), `${title}: Grundton ${names[rootIdx]}`);
+          names.forEach((name, i) => {
+            const midi = task.targetMidis[i];
+            const third = def.intervals.indexOf(pcOf(midi - task.targetMidis[rootIdx]));
+            checkName(name, midi, root.letter + 2 * third, notation, `${title}: ${task.toneNamesDisplay}`);
+            assert.equal(sb.formatMidiPlayNote(midi, { task, reveal: true }).replace(/-?\d+$/, ""), name, `${title}: Kachel`);
+          });
+          assert.ok(names.every(n => Math.abs(parseName(n, notation).acc) < 2) || task.qualityKey === "aug", `${title}: unnötiges Doppelvorzeichen`);
+        }
+      }
+    }
+  });
+
+  t.test("Gespielte Töne in Prüfungen: Vor der Auswertung verrät die Schreibweise nicht, ob ein Ton dazugehört", (ctx) => {
+    const state = ctx.resetAppState();
+    state.currentExercise = { type: "midi-chord", midiTask: { noteLetters: { 4: 2, 8: 4, 11: 6 } } }; // E-Dur
+    const gis = () => sb.formatMidiPlayNote(68);
+    assert.equal(gis(), "Gis4", "beim Üben wie in der Lösung");
+    state.exam = { active: true, currentAnswered: false, feedbackMode: "instant" };
+    assert.equal(gis(), "As4", "wie auf der Taste");
+    state.exam.currentAnswered = true;
+    assert.equal(gis(), "Gis4");
+    state.exam.feedbackMode = "blind";
+    assert.equal(gis(), "As4", "Auswertung erst am Ende");
+    assert.equal(sb.formatMidiPlayNote(68, { reveal: true }), "Gis4", "Rückschau");
+    assert.equal(sb.formatMidiPlayNote(null), "?", "nicht gespielt");
+    assert.equal(sb.formatMidiPlayNote(70, { reveal: true }), "B4", "fremder Ton wie auf der Taste");
+  });
+
+  t.test("Intervalle hören und spielen: Die Zahl zählt die Stammtöne, der Ausgangston verrät das gesuchte Intervall nicht", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const intervals = getLex("HARMONIC_DATA").intervals;
+    const numbersOf = key => (key === "TT" ? [4, 5] : [Number(key.slice(1))]);
+    const check = (a, b, key, sign, root, notation, id) => {
+      const from = checkName(a, root, null, notation, id);
+      const to = checkName(b, root + sign * intervals[key].semitones, null, notation, id);
+      const steps = (((to.letter - from.letter) * sign) % 7 + 7) % 7;
+      assert.ok(numbersOf(key).some(n => (n - 1) % 7 === steps), `${id}: ${a} → ${b} ist kein Intervall „${key}“`);
+    };
+    for (const notation of NOTATIONS) {
+      state.profile.notation = notation;
+      for (const mode of ["interval-melodic", "interval-melodic-down", "interval-drone", "interval-harmonic"]) {
+        const sign = mode === "interval-melodic-down" ? -1 : 1;
+        for (const level of [1, 2, 3, 4, 5, 6, 9, 13]) {
+          state.settings.mode = mode;
+          state.settings.intervalDifficulty = level;
+          state.settings.keyMode = "all";
+          const rootNames = new Map();
+          for (let i = 0; i < ctx.iterations({ fast: 40, standard: 120, deep: 600 }); i++) {
+            sb.generateExercise();
+            const ex = state.currentExercise;
+            const [a, b] = ex.bars.length === 2 ? ex.bars.map(bar => bar.symbol) : ex.bars[0].symbol.split(" + ");
+            const id = `${mode} Stufe ${level} (${notation})`;
+            check(a, b, ex.targetItem.key, sign, ex.effectiveRootMidi, notation, id);
+            const known = rootNames.get(ex.effectiveRootMidi) || a;
+            assert.equal(a, known, `${id}: Der Ausgangston heißt je nach Lösung ${a} oder ${known}`);
+            rootNames.set(ex.effectiveRootMidi, a);
+          }
+        }
+      }
+      for (const direction of ["up", "down"]) {
+        state.settings.mode = "midi-interval";
+        state.settings.midiIntervalDirection = direction;
+        for (const level of [1, 5, 9]) {
+          state.settings.midiIntervalDifficulty = level;
+          for (let i = 0; i < ctx.iterations({ fast: 40, standard: 150, deep: 600 }); i++) {
+            sb.generateExercise();
+            const { rootLabel, targetLabel, intervalKey, rootMidi, directionSign } = state.currentExercise.midiTask;
+            check(rootLabel, targetLabel, intervalKey, directionSign, rootMidi, notation, `Intervalle spielen ${level} ${direction}`);
+          }
+        }
+      }
+    }
+  });
+
+  t.test("Eigenes Intervall-Training: Der selbst gewählte Grundton behält seinen Namen, die Töne folgen ihm", (ctx) => {
+    const state = ctx.resetAppState();
+    Object.assign(state.settings, { mode: "interval-melodic", intervalDifficulty: 10, intervalCustomPool: ["m2", "m3", "m6", "M7"] });
+    const expected = { 1: ["Des", "Eses", "Fes", "Heses", "C"], 6: ["Fis", "G", "A", "D", "Eis"], 8: ["As", "Heses", "Ces", "Fes", "G"] };
+    for (const [pc, [root, ...targets]] of Object.entries(expected)) {
+      state.settings.intervalCustomRoot = pc;
+      assert.equal(sb.getIntervalCustomRootLabel(), root);
+      const seen = {};
+      for (let i = 0; i < 80; i++) {
+        sb.generateExercise();
+        const { bars, targetItem } = state.currentExercise;
+        assert.equal(bars[0].symbol.replace(/\d/, ""), root);
+        seen[targetItem.key] = bars[1].symbol.replace(/\d/, "");
+      }
+      assert.deepEqual(seen, { m2: targets[0], m3: targets[1], m6: targets[2], M7: targets[3] });
+    }
+  });
+
+  t.test("Sprach- und Notationswechsel, Abstandshilfe und Einführung nennen dieselben Töne", (ctx) => {
+    const state = ctx.resetAppState();
+    state.settings.mode = "interval-melodic";
+    state.settings.intervalDifficulty = 9;
+    for (let i = 0; i < 60; i++) {
+      state.profile.notation = "de";
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      const german = ex.bars.map(bar => bar.symbol);
+      const text = sb.formatIntervalRevealDescription(ex, "keys");
+      if (ex.targetItem.key !== "P1") assert.ok(german.every(name => text.includes(name)), `${text} ohne ${german.join(" und ")}`);
+      state.profile.notation = "intl";
+      sb.refreshExerciseLocalization(ex);
+      ex.bars.forEach((bar, k) => {
+        assert.equal(parseName(bar.symbol, "intl").letter, parseName(german[k], "de").letter, `${german[k]} → ${bar.symbol}`);
+      });
+    }
+    state.profile.notation = "de";
+    for (const mode of ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"]) {
+      const demo = sb.buildCuratedIntervalDemoExercise({ type: mode, choices: ["P1", "m3", "P5", "P8"] });
+      const before = demo.bars.map(bar => bar.symbol);
+      sb.refreshExerciseLocalization(demo);
+      assert.deepEqual([...demo.bars].map(bar => bar.symbol), [...before], mode);
+    }
+  });
+
+  t.test("Griffbrett und Klaviatur: 14 Leitern und 24 Akkordtypen auf allen Grundtönen, Buchstabe passend zur Stufe am Ton", (ctx) => {
+    const state = ctx.resetAppState();
+    const fb = getLex("_fb");
+    const saved = { ...fb };
+    const buttons = ["C", "Cis", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"];
+    const degreeOf = role => Number(/\d+$/.exec(role)[0]);
+    try {
+      for (const notation of NOTATIONS) {
+        state.profile.notation = notation;
+        for (let root = 0; root < 12; root++) {
+          for (const scale of getLex("FB_SCALES")) {
+            Object.assign(fb, { scaleRoot: root, scaleId: scale.id });
+            const letters = sb.getFretboardScaleLetters(scale);
+            const piano = sb.computePianoScaleNotes(root, scale.id);
+            const rootName = sb.formatFreeplayNote(root, letters);
+            assert.equal(piano.rootLabel, rootName);
+            if (notation === "de") assert.equal(rootName, buttons[root], "Der getippte Grundton behält seinen Namen");
+            const rootLetter = parseName(rootName, notation).letter;
+            const used = scale.intervals.map((off, i) => {
+              const name = sb.formatFreeplayNote(root + off, letters);
+              const id = `${rootName} ${scale.de}: ${scale.degrees[i]}`;
+              assert.equal(piano.pcMap.get((root + off) % 12).noteName, name, `${id}: Griffbrett und Klaviatur`);
+              return checkName(name, root + off, rootLetter + degreeOf(scale.degrees[i]) - 1, notation, id).letter;
+            });
+            if (scale.intervals.length === 7) assert.equal(new Set(used).size, 7, `${rootName} ${scale.de}: Stammtöne doppelt`);
+          }
+          for (const quality of getLex("FB_CHORD_QUALITIES")) {
+            Object.assign(fb, { chordRoot: root, chordRootLetter: null, chordQuality: quality.id, chordBass: "root" });
+            const letters = sb.getFretboardChordLetters(quality);
+            const rootLetter = parseName(sb.formatFreeplayNote(root, letters), notation).letter;
+            const piano = sb.computePianoChordVoicing(root, quality.id, 0);
+            for (const tone of piano.tones) {
+              const id = `${piano.symbol} ${tone.intervalLabel}`;
+              checkName(tone.noteName, tone.midi, rootLetter + degreeOf(tone.intervalLabel) - 1, notation, id);
+              assert.equal(sb.formatFreeplayNote(tone.midi, letters), tone.noteName, `${id}: Griffbrett und Klaviatur`);
+            }
+          }
+        }
+      }
+      state.profile.notation = "de";
+      const chord = (root, id, inversion = 0, letter = null) => [...sb.computePianoChordVoicing(root, id, inversion, letter).tones].map(tone => tone.noteName).join(" ");
+      assert.equal(chord(0, "7"), "C E G B");
+      assert.equal(chord(8, "min"), "As Ces Es");
+      assert.equal(chord(1, "aug"), "Cis Eis Gisis", "notfalls mit Doppelvorzeichen");
+      assert.equal(chord(0, "dim7"), "C Es Ges Heses");
+      assert.equal(chord(1, "maj7", 0, 1), "Des F As C", "aus „Akkord finden“ übernommen: Des bleibt Des");
+    } finally {
+      Object.assign(fb, saved);
+    }
+  });
+
+  t.test("„Akkord finden“ und Klang-Labor: einfachste Schreibweise, fremder Basston passend zum Akkord", (ctx) => {
+    const state = ctx.resetAppState();
+    const read = midis => {
+      const a = sb.analyzeFreeplayMidis(midis);
+      return `${a.title}: ${[...a.noteRoles].map(n => n.label.replace(/-?\d+$/, "")).join(" ")}`;
+    };
+    assert.equal(read([48, 52, 55, 58]), "C7: C E G B");
+    assert.equal(read([49, 52, 56]), "Cism: Cis E Gis");
+    assert.equal(read([49, 53, 56]), "Des: Des F As");
+    assert.equal(read([56, 59, 63]), "Gism: Gis H Dis");
+    assert.equal(read([54, 58, 61, 65]), "Gesmaj7: Ges B Des F");
+    assert.equal(read([49, 62, 66, 69]), "Dmaj7/Cis: Cis D Fis A");
+    assert.equal(read([54, 60, 64, 67]), "C/Fis: Fis C E G");
+    assert.equal(read([49, 60, 64, 67]), "C/Des: Des C E G");
+    assert.equal(read([66, 70]), "Große Terz: Fis Ais");
+    assert.equal(read([54, 65]), "Große Septime: Ges F");
+    assert.equal(read([68, 71]), "Kleine Terz: Gis H");
+    state.profile.notation = "intl";
+    assert.equal(read([48, 52, 55, 58]), "C7: C E G B♭");
+    assert.equal(read([56, 59, 62, 65]), "G♯°7: G♯ B D F");
+    // Beide Rückwärtssuchen nennen denselben Akkord gleich und geben die Schreibweise des Grundtons weiter
+    for (const midis of [[49, 52, 56], [49, 53, 56, 60], [56, 59, 63, 66], [54, 58, 61, 64]]) {
+      const [piano] = sb.identifyPianoChordsFromMidis(midis);
+      const analysis = sb.analyzeFreeplayMidis(midis);
+      assert.equal(piano.slashSymbol, analysis.title);
+      assert.equal(piano.rootLetter, analysis.rootLetter);
+      assert.ok(sb.computePianoChordVoicing(piano.rootPc, piano.qualityId, 0, piano.rootLetter).symbol === piano.symbol, piano.symbol);
+    }
+  });
+
+  t.test("Kleines Notenbild: C7 mit ♭ auf der H-Linie statt ♯ vor A, Doppelvorzeichen eingeschlossen", (ctx) => {
+    ctx.resetAppState();
+    const box = ctx.dom().el("fbStaffBox");
+    const draw = (midis, letters) => {
+      sb.renderFreeplayMiniStaff(midis, null, letters, "fbStaffBox", { forceTreble: true });
+      return box.innerHTML;
+    };
+    const signs = svg => [...svg.matchAll(/<text[^>]*>([♯♭]+)<\/text>/g)].map(m => m[1]).join(" ");
+    const c7 = sb.computePianoChordVoicing(0, "7", 0);
+    const svg = draw([...c7.midis].map(m => m + 12), c7.letters);
+    assert.equal(signs(svg), "♭");
+    const noteY = [...svg.matchAll(/<ellipse[^>]* cy="([\d.]+)"/g)].map(m => Number(m[1]));
+    assert.equal(noteY.length, 4);
+    // Terzschichtung: gleicher Abstand zwischen allen vier Noten
+    const gaps = noteY.slice(1).map((y, i) => (noteY[i] - y).toFixed(2));
+    assert.equal(new Set(gaps).size, 1, `Abstände ${gaps}`);
+    const dim7 = sb.computePianoChordVoicing(0, "dim7", 0);
+    assert.equal(signs(draw([...dim7.midis].map(m => m + 12), dim7.letters)), "♭ ♭ ♭♭", "Es, Ges, Heses");
+    const aug = sb.computePianoChordVoicing(11, "aug", 0);
+    const augSvg = draw([...aug.midis], aug.letters);
+    assert.equal(signs(augSvg), "♯", "Dis");
+    assert.ok(/M-5 -5L5 5/.test(augSvg), "Fisis mit Doppelkreuz");
+  });
+
+  t.test("Melodien in harmonisch Moll: Gelöste Töne heißen wie im Notenbild, in allen zwölf Tonarten", (ctx) => {
+    const state = ctx.resetAppState();
+    Object.assign(state.settings, { mode: "melody", melodyRange: "harmonic-minor", melodyKeyMode: "random" });
+    const degrees = { Do_low: 0, Re: 1, Me: 2, Fa: 3, Sol: 4, Le: 5, Ti: 6, Do_high: 7 };
+    const seen = new Set();
+    for (let i = 0; i < 4000 && seen.size < 12 * 7; i++) {
+      state.profile.notation = i % 2 ? "de" : "intl";
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      assert.equal(ex.tonality, "minor");
+      for (const slot of ex.melodySlots) {
+        const { letter, accidental } = sb.spellMelodyPitch(slot.playedMidi, degrees[slot.key], sb.getMelodyNotationKey(ex));
+        const name = parseName(slot.germanNote, state.profile.notation);
+        assert.equal("CDEFGAB"[name.letter], letter, `${ex.keyName}: ${slot.key} heißt ${slot.germanNote}`);
+        assert.equal(name.acc, accidental, `${ex.keyName}: ${slot.key} heißt ${slot.germanNote}`);
+        seen.add(`${ex.keyCode}:${degrees[slot.key] % 7}`);
+      }
+    }
+    assert.equal(seen.size, 12 * 7, "alle Stufen aller Tonarten");
+    state.profile.notation = "de";
+    assert.equal(sb.getKeyNoteName({ keyCode: "C", tonality: "minor" }, 68, 5), "As", "c-Moll: Le ist As, nicht Gis");
+    assert.equal(sb.getKeyNoteName({ keyCode: "Ab", tonality: "minor" }, 67, 6), "Fisis", "Leitton in gis-Moll");
+  });
+
+  t.test("Solfège-Prüfung: Rückschau nennt Stufe und Ton richtig, auch nach dem Überspringen", (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    ctx.useFakeTimers();
+    const recorded = [];
+    sb.recordExamQuestionEntry = entry => recorded.push(entry);
+    sb.advanceExamQuestion = () => {};
+    const start = () => {
+      state.exam = { active: true, currentAnswered: false, feedbackMode: "instant", plan: ["solfege"], currentIdx: 0, entries: [], history: [] };
+      state.solfegeAnswered = false;
+      recorded.length = 0;
+    };
+    for (const notation of NOTATIONS) {
+      state.profile.notation = notation;
+      for (const keyCode of Object.keys(getLex("HARMONIC_DATA").roots)) for (const [tonality, scale] of [["major"], ["minor"], ["minor", "harmonic-minor"]]) {
+        state.currentKey = keyCode;
+        const rootMidi = getLex("HARMONIC_DATA").roots[keyCode].midi;
+        const steps = [...sb.getSolfegeScaleSteps(tonality, scale)];
+        const tonic = parseName(sb.getKeyNoteName({ keyCode, tonality }, rootMidi, 0), notation);
+        steps.forEach((step, i) => {
+          const wrong = steps[(i + 1) % steps.length];
+          const ex = { type: "solfege", rootMidi, keyCode, tonality, scale, targetItem: { ...step, midi: rootMidi + step.semitones, noteName: "C4" } };
+          const id = `${sb.getKeyDisplayName(keyCode, tonality)} ${step.syllable}`;
+          const noteIn = label => /^\S+ \((.+)\)$/.exec(label)?.[1] || "";
+
+          start();
+          state.currentExercise = ex;
+          sb.handleExamSolfegeAnswer(ex, { midi: rootMidi + wrong.semitones, syllable: wrong.syllable }, null);
+          checkName(noteIn(recorded[0].targetLabel), rootMidi + step.semitones, tonic.letter + i, notation, id);
+          checkName(noteIn(recorded[0].chosenLabel), rootMidi + wrong.semitones, tonic.letter + steps.indexOf(wrong), notation, `${id}, gewählt`);
+          const answered = recorded[0].targetLabel;
+
+          start();
+          state.currentExercise = ex;
+          sb.skipCurrentExamQuestion();
+          assert.equal(recorded[0].status, "skipped");
+          assert.equal(recorded[0].targetLabel, answered, `${id}: übersprungen`);
+        });
+      }
+    }
+    state.profile.notation = "de";
+    assert.equal(sb.getExamSolfegeLabel({ keyCode: "B", tonality: "minor" }, { syllable: "Re", midi: 61 }), "Re (Cis4)", "h-Moll");
+  });
+};

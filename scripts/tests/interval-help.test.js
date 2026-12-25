@@ -78,8 +78,8 @@ module.exports = (t) => {
         type: "interval-melodic",
         effectiveRootMidi: 60,
         targetMidi: 64,
-        refPreferFlat: false,
-        targetPreferFlat: false,
+        refLetter: 0,
+        targetLetter: 2,
         targetItem: { key: "M3", symbol: "G3", label: "Große Terz", short: "gr. Terz", semitones: 4, rootMidi: 60, directionSign: 1 }
       };
       const revealTxt = sb.formatIntervalRevealDescription(sampleEx, "keys");
