@@ -8,6 +8,24 @@ module.exports = (t) => {
 
   t.suite("layout");
 
+  t.test("Kopfzeile: Nur gescrollte Ansichten blenden oben aus, oben angekommen nicht mehr", { tier: "fast" }, () => {
+    const classes = new Set(["view-container"]);
+    const view = {
+      scrollTop: 40,
+      classList: { contains: (c) => classes.has(c), toggle: (c, on) => { if (on) classes.add(c); else classes.delete(c); } }
+    };
+    sb.syncHeadFade(view);
+    assert.equal(classes.has("is-scrolled"), true);
+    view.scrollTop = 0;
+    sb.syncHeadFade(view);
+    assert.equal(classes.has("is-scrolled"), false);
+    classes.delete("view-container");
+    view.scrollTop = 40;
+    sb.syncHeadFade(view);
+    assert.equal(classes.has("is-scrolled"), false, "Übungen scrollen nicht und bleiben unberührt");
+    sb.syncHeadFade(null);
+  });
+
   t.test("Regler: Füllstand folgt Wert und Grenzen und bleibt zwischen 0 und 1", { tier: "fast" }, () => {
     assert.equal(sb.getRangeFillRatio("0", "100", "25"), 0.25);
     assert.equal(sb.getRangeFillRatio("40", "240", "140"), 0.5);

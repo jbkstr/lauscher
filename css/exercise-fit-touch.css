@@ -7291,3 +7291,107 @@ input[type="range"].metro-mix-slider {
     transition: none !important;
   }
 }
+
+/* ==========================================
+   KOPFZEILE: INHALT LÄUFT WEICH AUS
+   ==========================================
+   Scrollende Ansichten reichen bis unter die Kopfzeile und blenden dort aus, wie unten an der Kapsel. Maske statt
+   Farbverlauf, damit Raster, Ziegel und Sterne der Themes durchgehen. --head-h (Kopfzeile samt Abstand), .has-head-fade
+   und .is-scrolled setzt js/glass-controls.js. Ohne sie bleibt die harte Kante. Übungen und Einsingen scrollen nicht
+   und behalten ihre Lage. */
+@property --head-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.app-shell.has-head-fade .views-stage {
+  margin-top: calc(-2px - var(--head-h));
+  padding-top: calc(2px + var(--head-h));
+}
+
+.app-shell.has-head-fade .view-leaving {
+  top: calc(2px + var(--head-h));
+}
+
+.app-shell.has-head-fade .view-container {
+  margin-top: calc(-1 * var(--head-h));
+  padding-top: calc(var(--head-h) + var(--view-pad-top, 0px));
+  scroll-padding-top: calc(var(--head-h) + 0.5rem);
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--head-h) - var(--head-fade) * 0.4), rgba(0, 0, 0, 0.28) calc(var(--head-h) + var(--head-fade) * 0.3), #000 calc(var(--head-h) + var(--head-fade) * 1.2));
+  mask-image: linear-gradient(to bottom, transparent calc(var(--head-h) - var(--head-fade) * 0.4), rgba(0, 0, 0, 0.28) calc(var(--head-h) + var(--head-fade) * 0.3), #000 calc(var(--head-h) + var(--head-fade) * 1.2));
+  transition: --head-fade 180ms ease;
+}
+
+/* Ganz oben bleibt der erste Eintrag unberührt, erst beim Scrollen wächst der Auslauf */
+.app-shell.has-head-fade .view-container.is-scrolled {
+  --head-fade: 16px;
+}
+
+:root[data-transparency="reduced"] .app-shell.has-head-fade .view-container.is-scrolled {
+  --head-fade: 0px;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .app-shell.has-head-fade .view-container.is-scrolled {
+    --head-fade: 0px;
+  }
+}
+
+/* ==========================================
+   UMSCHALTER: AUSWAHL ALS GLASPILLE
+   ==========================================
+   Alle Segment-Leisten. Beim Wechsel gleitet die Pille zur neuen Auswahl: js/glass-controls.js legt sie für
+   den Moment als .glass-seg-ghost in den Knopf, überall wo --glass-seg gilt. Analog-Studio behält seine Tastenkappen. Höchstens 22 px Rundung:
+   einzeilig eine Pille, mehrzeilig ein weiches Rechteck. */
+:root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
+  #viewWarmup .warmup-phase-pills, #viewExercise .ss-reveal-compare, :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))),
+  :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs, :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group, #viewTuner .tuner-view-toggle, #viewTuner .tuner-mode-toggle,
+  #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
+  #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
+  #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) {
+  --glass-seg: 1;
+  border-radius: 26px;
+}
+
+:root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
+  #viewWarmup .warmup-phase-pills, #viewExercise .ss-reveal-compare, :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))),
+  :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs, :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group, #viewTuner .tuner-view-toggle, #viewTuner .tuner-mode-toggle,
+  #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
+  #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
+  #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) > button {
+  border-radius: 22px;
+}
+
+:root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
+  #viewWarmup .warmup-phase-pills, #viewExercise .ss-reveal-compare, :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))),
+  :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs, :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group, #viewTuner .tuner-view-toggle, #viewTuner .tuner-mode-toggle,
+  #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
+  #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
+  #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) > button:is(.active, .is-active) {
+  background: var(--capsule-bg);
+  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
+}
+
+:root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
+  #viewWarmup .warmup-phase-pills, #viewExercise .ss-reveal-compare, :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))),
+  :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs, :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group, #viewTuner .tuner-view-toggle, #viewTuner .tuner-mode-toggle,
+  #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
+  #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
+  #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) > button.is-seg-sliding {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
+.glass-seg-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 22px;
+  background: var(--capsule-bg);
+  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
+  pointer-events: none;
+}

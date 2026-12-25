@@ -325,6 +325,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initGlassRanges === "function") {
     initGlassRanges();
     initGlassRangeDragging();
+    initHeadFade();
+    initGlassSegments();
   }
   if (typeof initStageStickerControls === "function") {
     initStageStickerControls();
