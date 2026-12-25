@@ -18485,16 +18485,6 @@ registerColocatedPhrases({
     tr: "Konum {p} seç",
     ar: "اختر الموضع {p}"
   },
-  "Höre zuerst Grundton und vollständige Folge, dann fülle alle Positionen.": {
-    fr: "Écoute d'abord la tonique et toute la suite, puis remplis chaque position.",
-    es: "Escucha primero la tónica y la progresión completa, luego completa todas las posiciones.",
-    it: "Ascolta prima la tonica e l'intera progressione, poi compila tutte le posizioni.",
-    pl: "Posłuchaj najpierw toniki i całego pochodu, a potem uzupełnij wszystkie pozycje.",
-    uk: "Спочатку прослухай тоніку та всю послідовність, а потім заповни всі позиції.",
-    ur: "پہلے ٹانک اور پوری ترتیب سنیں، پھر تمام مقامات پُر کریں۔",
-    tr: "Önce toniği ve tüm diziyi dinle, ardından tüm konumları doldur.",
-    ar: "استمع أولاً إلى النغمة الأساسية والتتابع الكامل، ثم املأ جميع المواضع."
-  },
   "Akkord und Stellung für die aktive Position wählen.": {
     fr: "Choisis l'accord et le renversement pour la position active.",
     es: "Elige el acorde y la inversión para la posición activa.",
@@ -18755,7 +18745,7 @@ registerColocatedPhrases({
     tr: "Çevrimler ve dış seslerle akor dizileri yaz",
     ar: "دوّن تتابعات الكوردات مع الانقلابات والصوتين الخارجيين"
   },
-  "Höre erst den Grundton und die ganze Folge. Danach arbeitest du Position für Position ab.": {
+  "Höre erst die Tonika und die ganze Folge. Danach arbeitest du Position für Position ab.": {
     fr: "Écoute d'abord la tonique et tout l'enchaînement, puis avance position par position.",
     es: "Escucha primero la tónica y la progresión completa, y luego avanza posición por posición.",
     it: "Ascolta prima la tonica e l'intera progressione, poi procedi posizione per posizione.",
@@ -18805,7 +18795,7 @@ registerColocatedPhrases({
     tr: "Kadansı dinle",
     ar: "استمع إلى القفلة"
   },
-  "Höre erst den Grundton und dann die beiden Schlussakkorde in C-Dur (Dominante → Tonika).": {
+  "Höre erst die Tonika und dann die beiden Schlussakkorde in C-Dur (Dominante → Tonika).": {
     fr: "Écoute d'abord la tonique puis les deux accords de cadence en do majeur (dominante → tonique).",
     es: "Escucha primero la tónica y luego los dos acordes de cadencia en do mayor (dominante → tónica).",
     it: "Ascolta prima la tonica e poi i due accordi di cadenza in do maggiore (dominante → tonica).",
@@ -18845,7 +18835,7 @@ registerColocatedPhrases({
     tr: "Doğru duydun!",
     ar: "أحسنت السماع!"
   },
-  "Erst Grundton und ganze Folge hören, dann Position für Position eintragen.": {
+  "Erst Tonika und ganze Folge hören, dann Position für Position eintragen.": {
     fr: "Écoute d'abord la tonique et toute la suite, puis note position par position.",
     es: "Escucha primero la tónica y toda la secuencia, luego anota posición por posición.",
     it: "Ascolta prima la tonica e l'intera sequenza, poi inserisci posizione per posizione.",

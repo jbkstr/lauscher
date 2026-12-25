@@ -7,6 +7,26 @@ const VOICE_DICT_EXTRA_METERS = Object.freeze({
 
 const VOICE_DICT_DEFAULT_SWING_RATIO = 2 / 3;
 
+// Tonika vor dem ersten Abspielen (Akkordfolgen- und Melodiediktat): Klangdauer und Beginn der Aufgabe.
+// Die Stille dazwischen trennt den Bezug vom ersten Klang der Aufgabe.
+const DICTATION_TONIC_SEC = 1.2;
+const DICTATION_TONIC_LEAD_SEC = 2;
+
+/** Merkt sich, dass gerade die Tonika klingt, und lässt ihren Knopf leuchten. */
+function setDictationTonicPlaying(ex, playing) {
+  ex.playingTonic = playing;
+  document.getElementById("tonicRefBtn")?.classList.toggle("btn-active", playing);
+}
+
+function showDictationTonicStage(ex) {
+  setCentralStageMode("stage-playing");
+  updateStageMascot("listening");
+  document.getElementById("stageSubtext").textContent = tr("Tonika", "Tonic");
+  document.getElementById("stageMainText").textContent = ex.keyName;
+  document.getElementById("stageFunctionText").textContent = tr("Merk dir diesen Klang: Das ist dein Zuhause.", "Remember this sound: this is home.");
+  renderStageStreakUI();
+}
+
 function getVoiceDictationMeter(meterKey) {
   return MELODY_DICT_METERS[meterKey] || VOICE_DICT_EXTRA_METERS[meterKey] || null;
 }
@@ -355,7 +375,8 @@ function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null, i
 
 // Aufruf synchron aus der Nutzeraktion. Ausschließlich die vorhandene Playback-Sitzung
 // nutzen, damit auch Hintergrundwechsel und PWA-Updates den üblichen Regeln folgen.
-function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null, includeAccompaniment = true, feel = null, swingRatio = null, onBarChange = null, onStepChange = null, onEnded = null } = {}) {
+// tonic ({ notes, bass }) klingt vorab, die Aufgabe samt Markierung beginnt entsprechend später.
+function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null, tonic = null, includeAccompaniment = true, feel = null, swingRatio = null, onBarChange = null, onStepChange = null, onEnded = null } = {}) {
   if (!Number.isFinite(bpm) || bpm <= 0) throw new RangeError("Invalid tempo");
   const singleBar = Number.isInteger(barIndex) && barIndex >= 0 && barIndex < score.barCount ? barIndex : null;
   stopPlayback({ preserveStage: true });
@@ -369,10 +390,18 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null,
   const secondsPerTick = 60 / bpm / score.ticksPerBeat;
   const steps = planVoiceDictationPlayback(score, { voiceIds, barIndex: singleBar, includeAccompaniment, feel, swingRatio });
   const totalBars = singleBar != null ? 1 : score.barCount;
-  const lead = Math.max(0.05, audioEngine.getScheduleLookaheadSec());
-  const base = audioEngine.getAudioTime() + lead;
+  const lookahead = Math.max(0.05, audioEngine.getScheduleLookaheadSec());
+  const tonicSec = tonic ? DICTATION_TONIC_LEAD_SEC : 0;
+  const lead = lookahead + tonicSec;
+  const now = audioEngine.getAudioTime();
+  const base = now + lead;
   state.isPlaying = true;
   updatePlayButtonUI(true);
+  if (tonic) {
+    audioEngine.playStep(tonic.notes, DICTATION_TONIC_SEC, tonic.bass, "cadence", {
+      atTime: now + lookahead, exactVoices: true, guitarVoicing: false, legato: false
+    });
+  }
   if (typeof onBarChange === "function") {
     for (let i = 0; i < totalBars; i++) {
       const targetBar = singleBar != null ? singleBar : i;
@@ -434,7 +463,7 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null,
       }
       audioEngine.playStep(step.notes, (step.end - step.start) * secondsPerTick * gate,
         step.bass, stepMode, playOpts);
-    }, Math.max(0, offset * 1000 - 100));
+    }, Math.max(0, (tonicSec + offset) * 1000 - 100));
   }
   audioEngine.registerTimer(() => {
     if (audioEngine.playbackId !== id) return;

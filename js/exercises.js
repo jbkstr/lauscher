@@ -1539,7 +1539,7 @@ function renderUI() {
       if (tonicRefBtn) tonicRefBtn.title = `${tr("Einleitende Kadenz anhören", "Hear intro cadence")} · ${ex.keyName}`;
     } else {
       if (tonicRefLabel) tonicRefLabel.textContent = tr("Tonika", "Tonic");
-      if (tonicRefBtn) tonicRefBtn.title = `${tr("Grundton anhören", "Hear tonic")} · ${ex.keyName}`;
+      if (tonicRefBtn) tonicRefBtn.title = `${tr("Tonika abspielen", "Play tonic chord")} · ${ex.keyName}`;
     }
   } else if (isRhythmMeter) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Viertel-Puls", "Quarter Pulse");
