@@ -14229,5 +14229,25 @@ registerColocatedPhrases({
     ur: "دوسرا جائزہ {date} سے",
     tr: "İkinci dinleme {date} itibarıyla",
     ar: "الجولة الثانية ابتداءً من {date}"
+  },
+  "„Weiterüben“ öffnet den Einstieg „Dur oder Moll“.": {
+    fr: "« Continuer » ouvre « Initiation : Majeur ou mineur ».",
+    es: "«Seguir practicando» abre «Nivel inicial: Mayor o menor».",
+    it: "«Continua» apre «Livello iniziale: Maggiore o minore».",
+    pl: "„Ćwicz dalej” otwiera „Poziom wstępny: Dur czy moll”.",
+    uk: "«Продовжити» відкриває «Вступний рівень: Мажор чи мінор».",
+    ur: "«مشق جاری رکھیں» «ابتدائی لیول: میجر یا مائنر» کھولتا ہے۔",
+    tr: "“Çalışmaya devam et”, “Giriş seviyesi: Majör veya minör” alıştırmasını açar.",
+    ar: "يفتح «متابعة التدرّب» تمرين «المستوى التمهيدي: كبير أم صغير»."
+  },
+  "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet den Einstieg „Dur oder Moll“.": {
+    fr: "Un instantané sans effet sur ta progression. « Continuer » ouvre « Initiation : Majeur ou mineur ».",
+    es: "Una instantánea sin efecto en tu progreso. «Seguir practicando» abre «Nivel inicial: Mayor o menor».",
+    it: "Un’istantanea senza effetto sui tuoi progressi. «Continua» apre «Livello iniziale: Maggiore o minore».",
+    pl: "Migawka bez wpływu na postępy w ćwiczeniach. „Ćwicz dalej” otwiera „Poziom wstępny: Dur czy moll”.",
+    uk: "Зріз моменту без впливу на твій прогрес. «Продовжити» відкриває «Вступний рівень: Мажор чи мінор».",
+    ur: "ایک وقتی جھلک جس کا تمہاری مشق کی پیش رفت پر کوئی اثر نہیں۔ «مشق جاری رکھیں» «ابتدائی لیول: میجر یا مائنر» کھولتا ہے۔",
+    tr: "Çalışma ilerlemeni etkilemeyen anlık bir görünüm. “Çalışmaya devam et”, “Giriş seviyesi: Majör veya minör” alıştırmasını açar.",
+    ar: "لقطة لحظية لا تؤثر على تقدّمك في التدريب. يفتح «متابعة التدرّب» تمرين «المستوى التمهيدي: كبير أم صغير»."
   }
 });

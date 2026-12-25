@@ -198,27 +198,75 @@ registerColocatedStatic({
   },
   "welcome.startTitle": {
     de: "Wie möchtest du anfangen?",
-    en: "How would you like to start?"
+    en: "How would you like to start?",
+    fr: "Comment commencer ?",
+    es: "¿Cómo quieres empezar?",
+    it: "Come vuoi iniziare?",
+    pl: "Jak chcesz zacząć?",
+    uk: "Як хочеш почати?",
+    ur: "آپ کیسے شروع کرنا چاہتے ہیں؟",
+    tr: "Nasıl başlamak istersin?",
+    ar: "كيف تودّ أن تبدأ؟"
   },
   "welcome.startSub": {
     de: "Die Auswahl ist freiwillig. Du kannst sie später ändern.",
-    en: "This is optional. You can change it later."
+    en: "This is optional. You can change it later.",
+    fr: "Ce choix est facultatif. Il peut être modifié plus tard.",
+    es: "Es opcional. Puedes cambiarlo más tarde.",
+    it: "La scelta è facoltativa. Puoi cambiarla più tardi.",
+    pl: "Wybór jest dobrowolny. Możesz go później zmienić.",
+    uk: "Вибір необов’язковий. Його можна змінити пізніше.",
+    ur: "یہ انتخاب اختیاری ہے۔ آپ اسے بعد میں بدل سکتے ہیں۔",
+    tr: "Bu seçim isteğe bağlı. Daha sonra değiştirebilirsin.",
+    ar: "هذه الخطوة اختيارية. يمكنك تغيير اختيارك لاحقًا."
   },
   "welcome.startNewTitle": {
     de: "Ich fange gerade erst an",
-    en: "I’m just starting out"
+    en: "I’m just starting out",
+    fr: "Je débute tout juste",
+    es: "Estoy empezando",
+    it: "Sto appena iniziando",
+    pl: "Dopiero zaczynam",
+    uk: "Я тільки починаю",
+    ur: "میری ابھی شروعات ہے",
+    tr: "Daha yeni başlıyorum",
+    ar: "ما زلت في البداية"
   },
   "welcome.startNewDesc": {
     de: "Kurze Einsteiger-Tour und leichte Lernpfade",
-    en: "A short Beginner Tour and easy learning paths"
+    en: "A short Beginner Tour and easy learning paths",
+    fr: "Courte visite pour débutants et parcours faciles",
+    es: "Breve tour para principiantes y rutas de aprendizaje fáciles",
+    it: "Breve tour per principianti e percorsi facili",
+    pl: "Krótkie wprowadzenie i łatwe ścieżki nauki",
+    uk: "Короткий вступ і легкі навчальні шляхи",
+    ur: "مختصر تعارف اور سیکھنے کے آسان راستے",
+    tr: "Kısa Başlangıç Turu ve kolay öğrenme yolları",
+    ar: "جولة قصيرة للمبتدئين ومسارات تعلّم سهلة"
   },
   "welcome.startKnownTitle": {
     de: "Ich weiß, was ich üben will",
-    en: "I know what I want to practice"
+    en: "I know what I want to practice",
+    fr: "Je sais ce que je veux travailler",
+    es: "Sé lo que quiero practicar",
+    it: "So su cosa voglio esercitarmi",
+    pl: "Wiem, co chcę ćwiczyć",
+    uk: "Я знаю, що хочу тренувати",
+    ur: "مجھے معلوم ہے کہ کیا مشق کرنی ہے",
+    tr: "Ne çalışmak istediğimi biliyorum",
+    ar: "أعرف ما أريد التدرّب عليه"
   },
   "welcome.startKnownDesc": {
     de: "Eigener Schwerpunkt und passende Lernpfade",
-    en: "Your own focus and matching learning paths"
+    en: "Your own focus and matching learning paths",
+    fr: "Objectif personnel et parcours adaptés",
+    es: "Tu propio objetivo y rutas de aprendizaje adecuadas",
+    it: "Obiettivo personale e percorsi adatti",
+    pl: "Własny cel i dopasowane ścieżki nauki",
+    uk: "Власний фокус і відповідні навчальні шляхи",
+    ur: "اپنا ہدف اور سیکھنے کے مناسب راستے",
+    tr: "Kendi odağın ve uygun öğrenme yolları",
+    ar: "تركيزك الخاص ومسارات تعلّم مناسبة"
   },
   "welcome.focusTitle": {
     de: "Dein Lernschwerpunkt",
@@ -270,7 +318,15 @@ registerColocatedStatic({
   },
   "welcome.skipTourBtn": {
     de: "Tour überspringen",
-    en: "Skip the tour"
+    en: "Skip the tour",
+    fr: "Passer la visite",
+    es: "Saltar el tour",
+    it: "Salta il tour",
+    pl: "Pomiń wprowadzenie",
+    uk: "Пропустити вступ",
+    ur: "تعارف چھوڑیں",
+    tr: "Turu atla",
+    ar: "تخطّي الجولة"
   },
   "welcome.begStep1Tag": {
     de: "Einsteiger-Tour • 1 / 3",
@@ -1390,7 +1446,15 @@ registerColocatedStatic({
   },
   "home.catNotationDesc": {
     de: "Noten lesen, Diktate & Tabulatur",
-    en: "Reading music, dictation & tablature"
+    en: "Reading music, dictation & tablature",
+    fr: "Clés, dictées & tablature",
+    es: "Claves, dictados y tablatura",
+    it: "Leggere le note, dettati e tablatura",
+    pl: "Klucze, dyktanda i tabulatura",
+    uk: "Читання нот, диктанти й табулатура",
+    ur: "کلیفس، ڈکٹیشن اور ٹیبلیچر",
+    tr: "Anahtarlar, dikteler ve tablatür",
+    ar: "قراءة النوتات والإملاء والتابلاتشر"
   },
   "home.catNotationDescExplorer": {
     de: "Violin- & Bassschlüssel",
@@ -1550,7 +1614,15 @@ registerColocatedStatic({
   },
   "tools.fretboardSub": {
     de: "Gitarren-Akkorde, Umkehrsuche & Tonleitern, auch als Tab",
-    en: "Guitar chords, reverse chord finder & scales, also as tab"
+    en: "Guitar chords, reverse chord finder & scales, also as tab",
+    fr: "Accords guitare, recherche inversée & gammes, aussi en tablature",
+    es: "Acordes de guitarra, búsqueda inversa y escalas, también en tablatura",
+    it: "Accordi per chitarra, ricerca inversa e scale, anche in tablatura",
+    pl: "Akordy gitarowe, wyszukiwanie wsteczne i skale, także w tabulaturze",
+    uk: "Гітарні акорди, зворотний пошук і гами, також у табулатурі",
+    ur: "گٹار کورڈز، ریورس فائنڈر اور اسکیلز، ٹیب میں بھی",
+    tr: "Gitar akorları, ters arama ve gamlar, tab olarak da",
+    ar: "تآلفات الجيتار والبحث العكسي والسلالم، وأيضًا على شكل تابلاتشر"
   },
   "tools.circleTitle": {
     de: "Quintenzirkel",
@@ -2994,7 +3066,15 @@ registerColocatedStatic({
   },
   "fb.jumpTabPlace": {
     de: "Griffe setzen →",
-    en: "Find the frets →"
+    en: "Find the frets →",
+    fr: "Placer les doigts →",
+    es: "Colocar los dedos →",
+    it: "Posizionare le dita →",
+    pl: "Ustawianie palców →",
+    uk: "Пошук ладів →",
+    ur: "انگلیاں رکھنا ←",
+    tr: "Parmak yerleştirme →",
+    ar: "وضع الأصابع ←"
   },
   "fb.jumpTablature": {
     de: "Tabulatur →",
@@ -3004,9 +3084,9 @@ registerColocatedStatic({
     it: "Tablatura →",
     pl: "Tabulatura →",
     uk: "Табулатура →",
-    ur: "ٹیبلیچر →",
+    ur: "ٹیبلیچر ←",
     tr: "Tablatür →",
-    ar: "التابلاتشر →"
+    ar: "التابلاتشر ←"
   },
   "fb.jumpModes": {
     de: "Tonleitern & Modi →",

@@ -245,6 +245,7 @@ module.exports = (t) => {
         assert.equal(sb.formatIntervalUnitCount(n, "semitones"), `${n} ${words[lang].semi[form]}`);
         assert.equal(sb.formatIntervalUnitCount(n, "frets"), `${n} ${words[lang].fret[form]}`);
       }
+      assert.equal(sb.formatTabReadDistance(3), `3 ${words[lang].fret.few}`);
     }
     state.settings.language = "pl";
     assert.equal(sb.tf("Etwa {n} Halbtöne zu tief", "", { n: 1 }), "Około 1 półtonu za nisko");
