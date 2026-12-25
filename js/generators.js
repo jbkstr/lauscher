@@ -3838,7 +3838,7 @@ function refreshExerciseLocalization(ex) {
     ex.keyName = formatEqParamsLabel(ex.boostDb, ex.q);
     Object.assign(ex.targetItem, def, { displayMain: def.symbol });
     if (ex.bars?.[0]) {
-      ex.bars[0].short = tr("Original-Noise", "Original Noise");
+      ex.bars[0].short = tr("ohne EQ", "no EQ");
       ex.bars[0].label = tr("Tippen für neutrales Rauschen", "Tap for neutral noise");
     }
     if (ex.bars?.[1]) {

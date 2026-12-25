@@ -333,10 +333,13 @@ function getNotationAnchorLine({ clefId, staffStep, keySignatureId }) {
 
 function getNotationAnchorText({ line, name, steps }) {
   if (!steps) return tr("Genau diese Linie zeigt dir der Schlüssel an.", "This is the very line the clef marks.");
-  const count = Math.abs(steps) === 1 ? tr("1 Schritt", "1 step") : tf("{n} Schritte", "{n} steps", { n: Math.abs(steps) });
+  const vars = { line, name, n: Math.abs(steps) };
+  if (vars.n === 1) return steps > 0
+    ? tf("Auf der {line}. Linie liegt {name}. Gehe von dort 1 Schritt nach oben.", "Line {line} is {name}. Go up 1 step from there.", vars)
+    : tf("Auf der {line}. Linie liegt {name}. Gehe von dort 1 Schritt nach unten.", "Line {line} is {name}. Go down 1 step from there.", vars);
   return steps > 0
-    ? tf("Auf der {line}. Linie liegt {name}. Gehe von dort {count} nach oben.", "Line {line} is {name}. Go up {count} from there.", { line, name, count })
-    : tf("Auf der {line}. Linie liegt {name}. Gehe von dort {count} nach unten.", "Line {line} is {name}. Go down {count} from there.", { line, name, count });
+    ? tf("Auf der {line}. Linie liegt {name}. Gehe von dort {n} Schritte nach oben.", "Line {line} is {name}. Go up {n} steps from there.", vars)
+    : tf("Auf der {line}. Linie liegt {name}. Gehe von dort {n} Schritte nach unten.", "Line {line} is {name}. Go down {n} steps from there.", vars);
 }
 
 function getNotationNoteFromStaffStep(clefId = "treble", staffStep = 4, accidental = 0, keySignatureId = "none", shownAccidental = undefined) {

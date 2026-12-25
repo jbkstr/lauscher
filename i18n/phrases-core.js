@@ -14059,5 +14059,175 @@ registerColocatedPhrases({
     ur: "ابتدائی لیول ({lbl})",
     tr: "Giriş seviyesi ({lbl})",
     ar: "المستوى التمهيدي ({lbl})"
+  },
+  "Tippe auf „▶ Abspielen“": {
+    fr: "Touche « ▶ Écouter »",
+    es: "Pulsa «▶ Reproducir»",
+    it: "Tocca «▶ Riproduci»",
+    pl: "Stuknij „▶ Odtwórz”",
+    uk: "Натисни «▶ Грати»",
+    ur: "«▶ چلائیں» پر ٹیپ کریں",
+    tr: "“▶ Çal”a dokun",
+    ar: "اضغط «▶ تشغيل»"
+  },
+  "Tippe auf das Pad": {
+    fr: "Touche le pad",
+    es: "Toca el pad",
+    it: "Tocca il pad",
+    pl: "Stuknij w pad",
+    uk: "Торкнися педа",
+    ur: "پیڈ پر ٹیپ کریں",
+    tr: "Pede dokun",
+    ar: "انقر على اللوحة"
+  },
+  "Der Basston stimmt. Höre auf die Töne darüber.": {
+    fr: "La basse est juste. Écoute les notes au-dessus.",
+    es: "El bajo es correcto. Escucha las notas de encima.",
+    it: "Il basso è giusto. Ascolta le note sopra.",
+    pl: "Dźwięk basowy się zgadza. Posłuchaj dźwięków nad nim.",
+    uk: "Басовий звук правильний. Прислухайся до звуків над ним.",
+    ur: "باس سُر درست ہے۔ اس کے اوپر کے سُر سنیں۔",
+    tr: "Bas notası doğru. Üstündeki seslere kulak ver.",
+    ar: "نغمة الباص صحيحة. استمع إلى النغمات فوقها."
+  },
+  "Der Bass liegt höher als bei {chord}.": {
+    fr: "La basse est plus haute que dans {chord}.",
+    es: "El bajo está más alto que en {chord}.",
+    it: "Il basso è più alto che in {chord}.",
+    pl: "Bas leży wyżej niż w {chord}.",
+    uk: "Бас вищий, ніж в акорді {chord}.",
+    ur: "باس {chord} کے مقابلے میں اونچا ہے۔",
+    tr: "Bas, {chord} akorundakinden daha yüksek.",
+    ar: "الباص أعلى مما هو في {chord}."
+  },
+  "Der Bass liegt tiefer als bei {chord}.": {
+    fr: "La basse est plus basse que dans {chord}.",
+    es: "El bajo está más bajo que en {chord}.",
+    it: "Il basso è più basso che in {chord}.",
+    pl: "Bas leży niżej niż w {chord}.",
+    uk: "Бас нижчий, ніж в акорді {chord}.",
+    ur: "باس {chord} کے مقابلے میں نیچا ہے۔",
+    tr: "Bas, {chord} akorundakinden daha alçak.",
+    ar: "الباص أخفض مما هو في {chord}."
+  },
+  "Beim Ganzschluss führt die Dominante zur Tonika. Hör auf die letzten beiden Akkorde.": {
+    fr: "Dans la cadence parfaite, la dominante mène à la tonique. Écoute les deux derniers accords.",
+    es: "En la cadencia auténtica, la dominante lleva a la tónica. Escucha los dos últimos acordes.",
+    it: "Nella cadenza perfetta la dominante porta alla tonica. Ascolta gli ultimi due accordi.",
+    pl: "W kadencji doskonałej dominanta prowadzi do toniki. Posłuchaj dwóch ostatnich akordów.",
+    uk: "У повному кадансі домінанта веде до тоніки. Послухай два останні акорди.",
+    ur: "مکمل کیڈنس میں ڈومیننٹ ٹانک کی طرف جاتا ہے۔ آخری دو کارڈ سنیں۔",
+    tr: "Tam kadansta dominant toniğe gider. Son iki akoru dinle.",
+    ar: "في القفلة التامة تقود المسيطرة إلى درجة القرار. استمع إلى آخر تآلفين."
+  },
+  "Der Halbschluss bleibt offen auf der Dominante stehen. Klingt das Ende so?": {
+    fr: "La demi-cadence reste en suspens sur la dominante. La fin sonne-t-elle ainsi ?",
+    es: "La semicadencia queda abierta en la dominante. ¿Suena así el final?",
+    it: "La cadenza sospesa resta aperta sulla dominante. Il finale suona così?",
+    pl: "Półkadencja zatrzymuje się otwarcie na dominancie. Czy tak brzmi zakończenie?",
+    uk: "Половинний каданс зупиняється відкрито на домінанті. Чи так звучить закінчення?",
+    ur: "نصف کیڈنس ڈومیننٹ پر کھلی رہ جاتی ہے۔ کیا اختتام ایسا لگتا ہے؟",
+    tr: "Yarım kadans dominantta açık kalır. Bitiş böyle mi duyuluyor?",
+    ar: "تتوقف نصف القفلة مفتوحةً على المسيطرة. هل تبدو النهاية هكذا؟"
+  },
+  "Beim Trugschluss weicht der letzte Akkord der Tonika aus. Klingt das Ende so?": {
+    fr: "Dans la cadence rompue, le dernier accord évite la tonique. La fin sonne-t-elle ainsi ?",
+    es: "En la cadencia rota, el último acorde evita la tónica. ¿Suena así el final?",
+    it: "Nella cadenza d’inganno l’ultimo accordo evita la tonica. Il finale suona così?",
+    pl: "W kadencji zwodniczej ostatni akord omija tonikę. Czy tak brzmi zakończenie?",
+    uk: "У перерваному кадансі останній акорд уникає тоніки. Чи так звучить закінчення?",
+    ur: "فریبی کیڈنس میں آخری کارڈ ٹانک سے بچتا ہے۔ کیا اختتام ایسا لگتا ہے؟",
+    tr: "Aldatıcı kadansta son akor tonikten kaçınır. Bitiş böyle mi duyuluyor?",
+    ar: "في القفلة الخادعة يتجنّب التآلف الأخير درجة القرار. هل تبدو النهاية هكذا؟"
+  },
+  "Beim Plagalschluss geht die Subdominante zur Tonika, ohne Leitton. Klingt das Ende so?": {
+    fr: "Dans la cadence plagale, la sous-dominante va à la tonique, sans sensible. La fin sonne-t-elle ainsi ?",
+    es: "En la cadencia plagal, la subdominante va a la tónica, sin sensible. ¿Suena así el final?",
+    it: "Nella cadenza plagale la sottodominante va alla tonica, senza sensibile. Il finale suona così?",
+    pl: "W kadencji plagalnej subdominanta idzie do toniki bez dźwięku prowadzącego. Czy tak brzmi zakończenie?",
+    uk: "У плагальному кадансі субдомінанта йде в тоніку без ввідного тону. Чи так звучить закінчення?",
+    ur: "پلیگل کیڈنس میں سب ڈومیننٹ لیڈنگ ٹون کے بغیر ٹانک کی طرف جاتا ہے۔ کیا اختتام ایسا لگتا ہے؟",
+    tr: "Plagal kadansta subdominant, yeden ses olmadan toniğe gider. Bitiş böyle mi duyuluyor?",
+    ar: "في القفلة البلاغالية تنتقل تحت المسيطرة إلى درجة القرار دون نغمة حساسة. هل تبدو النهاية هكذا؟"
+  },
+  "Vergleiche nur die Lautstärke am Anfang und am Ende.": {
+    fr: "Compare seulement le volume au début et à la fin.",
+    es: "Compara solo el volumen del principio y del final.",
+    it: "Confronta solo il volume all’inizio e alla fine.",
+    pl: "Porównaj tylko głośność na początku i na końcu.",
+    uk: "Порівняй лише гучність на початку і в кінці.",
+    ur: "صرف شروع اور آخر کی آواز کی بلندی کا موازنہ کریں۔",
+    tr: "Yalnızca baştaki ve sondaki ses düzeyini karşılaştır.",
+    ar: "قارن شدة الصوت في البداية والنهاية فقط."
+  },
+  "Achte auf die Lücken: Sind die Töne verbunden oder kurz getrennt?": {
+    fr: "Écoute les silences : les notes sont-elles liées ou brièvement séparées ?",
+    es: "Fíjate en los huecos: ¿las notas están unidas o separadas brevemente?",
+    it: "Ascolta gli spazi: le note sono unite o separate brevemente?",
+    pl: "Zwróć uwagę na przerwy: dźwięki są połączone czy krótko oddzielone?",
+    uk: "Зверни увагу на проміжки: звуки зв’язані чи коротко розділені?",
+    ur: "وقفوں پر دھیان دیں: سُر جڑے ہوئے ہیں یا مختصراً الگ؟",
+    tr: "Boşluklara dikkat et: Sesler bağlı mı, kısaca ayrık mı?",
+    ar: "انتبه إلى الفجوات: هل النغمات متصلة أم منفصلة قليلًا؟"
+  },
+  "Achte auf die Abstände: Folgen die Töne am Ende dichter oder weiter aufeinander?": {
+    fr: "Écoute les écarts : à la fin, les notes se resserrent-elles ou s’espacent-elles ?",
+    es: "Fíjate en las distancias: al final, ¿las notas se juntan o se separan?",
+    it: "Ascolta le distanze: alla fine le note si avvicinano o si allontanano?",
+    pl: "Zwróć uwagę na odstępy: czy pod koniec dźwięki następują gęściej, czy rzadziej?",
+    uk: "Зверни увагу на відстані: наприкінці звуки йдуть частіше чи рідше?",
+    ur: "فاصلوں پر دھیان دیں: آخر میں سُر قریب آتے ہیں یا دور ہوتے ہیں؟",
+    tr: "Aralıklara dikkat et: Sonda sesler sıklaşıyor mu, seyrekleşiyor mu?",
+    ar: "انتبه إلى المسافات: هل تتقارب النغمات في النهاية أم تتباعد؟"
+  },
+  "Achte auf die Terz über dem Schlusston: Klingt sie hell oder dunkel?": {
+    fr: "Écoute la tierce au-dessus de la note finale : est-elle claire ou sombre ?",
+    es: "Fíjate en la tercera sobre la nota final: ¿suena clara u oscura?",
+    it: "Ascolta la terza sopra la nota finale: suona chiara o scura?",
+    pl: "Zwróć uwagę na tercję nad dźwiękiem końcowym: brzmi jasno czy ciemno?",
+    uk: "Прислухайся до терції над останнім звуком: вона світла чи темна?",
+    ur: "آخری سُر کے اوپر والے تھرڈ پر دھیان دیں: روشن لگتا ہے یا گہرا؟",
+    tr: "Bitiş sesinin üstündeki üçlüye dikkat et: Parlak mı, koyu mu?",
+    ar: "انتبه إلى الثالثة فوق النغمة الأخيرة: هل تبدو مشرقة أم داكنة؟"
+  },
+  "Klingt unter der Melodie noch ein längerer Ton mit?": {
+    fr: "Entends-tu une note plus longue sous la mélodie ?",
+    es: "¿Suena una nota más larga debajo de la melodía?",
+    it: "Sotto la melodia risuona anche una nota più lunga?",
+    pl: "Czy pod melodią brzmi jeszcze dłuższy dźwięk?",
+    uk: "Чи звучить під мелодією ще один довший звук?",
+    ur: "کیا دھن کے نیچے کوئی لمبا سُر بھی سنائی دیتا ہے؟",
+    tr: "Melodinin altında daha uzun bir ses de duyuluyor mu?",
+    ar: "هل تُسمع نغمة أطول تحت اللحن؟"
+  },
+  "Vergleiche die Anfänge beider Hälften: Beginnt die zweite wie die erste?": {
+    fr: "Compare le début des deux moitiés : la seconde commence-t-elle comme la première ?",
+    es: "Compara el inicio de ambas mitades: ¿empieza la segunda como la primera?",
+    it: "Confronta l’inizio delle due metà: la seconda comincia come la prima?",
+    pl: "Porównaj początki obu połówek: czy druga zaczyna się jak pierwsza?",
+    uk: "Порівняй початки обох половин: чи друга починається так, як перша?",
+    ur: "دونوں حصوں کے آغاز کا موازنہ کریں: کیا دوسرا پہلے کی طرح شروع ہوتا ہے؟",
+    tr: "İki yarının başlangıcını karşılaştır: İkincisi birincisi gibi mi başlıyor?",
+    ar: "قارن بداية النصفين: هل يبدأ الثاني مثل الأول؟"
+  },
+  "Vergleich": {
+    fr: "Comparaison",
+    es: "Comparación",
+    it: "Confronto",
+    pl: "Porównanie",
+    uk: "Порівняння",
+    ur: "موازنہ",
+    tr: "Karşılaştırma",
+    ar: "مقارنة"
+  },
+  "Zweiter Durchgang ab {date}": {
+    fr: "Deuxième écoute dès le {date}",
+    es: "Segunda prueba desde el {date}",
+    it: "Secondo ascolto dal {date}",
+    pl: "Drugi odsłuch od {date}",
+    uk: "Повторне прослуховування з {date}",
+    ur: "دوسرا جائزہ {date} سے",
+    tr: "İkinci dinleme {date} itibarıyla",
+    ar: "الجولة الثانية ابتداءً من {date}"
   }
 });

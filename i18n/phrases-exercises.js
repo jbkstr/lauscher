@@ -24180,5 +24180,525 @@ registerColocatedPhrases({
     ur: "1 سطح",
     tr: "1 seviye",
     ar: "مستوى واحد"
+  },
+  "Genau diese Linie zeigt dir der Schlüssel an.": {
+    fr: "C’est justement la ligne que la clé indique.",
+    es: "Es justo la línea que marca la clave.",
+    it: "È proprio la linea indicata dalla chiave.",
+    pl: "To właśnie tę linię wskazuje klucz.",
+    uk: "Саме на цю лінію вказує ключ.",
+    ur: "کلید بالکل اسی لکیر کی نشاندہی کرتی ہے۔",
+    tr: "Anahtarın gösterdiği çizgi tam olarak bu.",
+    ar: "هذا هو الخط الذي يشير إليه المفتاح تمامًا."
+  },
+  "Auf der {line}. Linie liegt {name}. Gehe von dort 1 Schritt nach oben.": {
+    fr: "Ligne {line} : {name}. À partir de là, monte de 1 degré.",
+    es: "En la línea {line} está {name}. Desde ahí, sube 1 paso.",
+    it: "Linea {line}: {name}. Da lì sali di 1 grado.",
+    pl: "Linia {line}: {name}. Idź stamtąd 1 krok w górę.",
+    uk: "Лінія {line}: {name}. Звідти 1 крок вгору.",
+    ur: "لکیر {line} پر {name} ہے۔ وہاں سے 1 قدم اوپر جائیں۔",
+    tr: "{line}. çizgide {name} var. Oradan 1 adım yukarı çık.",
+    ar: "على الخط {line} تقع {name}. اصعد من هناك خطوة واحدة."
+  },
+  "Auf der {line}. Linie liegt {name}. Gehe von dort 1 Schritt nach unten.": {
+    fr: "Ligne {line} : {name}. À partir de là, descends de 1 degré.",
+    es: "En la línea {line} está {name}. Desde ahí, baja 1 paso.",
+    it: "Linea {line}: {name}. Da lì scendi di 1 grado.",
+    pl: "Linia {line}: {name}. Idź stamtąd 1 krok w dół.",
+    uk: "Лінія {line}: {name}. Звідти 1 крок вниз.",
+    ur: "لکیر {line} پر {name} ہے۔ وہاں سے 1 قدم نیچے جائیں۔",
+    tr: "{line}. çizgide {name} var. Oradan 1 adım aşağı in.",
+    ar: "على الخط {line} تقع {name}. انزل من هناك خطوة واحدة."
+  },
+  "Auf der {line}. Linie liegt {name}. Gehe von dort {n} Schritte nach oben.": {
+    fr: "Ligne {line} : {name}. À partir de là, monte de {n} degrés.",
+    es: "En la línea {line} está {name}. Desde ahí, sube {n} pasos.",
+    it: "Linea {line}: {name}. Da lì sali di {n} gradi.",
+    pl: "Linia {line}: {name}. Idź stamtąd {n} {n|krok|kroki|kroków} w górę.",
+    uk: "Лінія {line}: {name}. Звідти {n} {n|крок|кроки|кроків} вгору.",
+    ur: "لکیر {line} پر {name} ہے۔ وہاں سے {n} قدم اوپر جائیں۔",
+    tr: "{line}. çizgide {name} var. Oradan {n} adım yukarı çık.",
+    ar: "على الخط {line} تقع {name}. اصعد من هناك {n|خطوة واحدة|خطوتين|# خطوات|# خطوة}."
+  },
+  "Auf der {line}. Linie liegt {name}. Gehe von dort {n} Schritte nach unten.": {
+    fr: "Ligne {line} : {name}. À partir de là, descends de {n} degrés.",
+    es: "En la línea {line} está {name}. Desde ahí, baja {n} pasos.",
+    it: "Linea {line}: {name}. Da lì scendi di {n} gradi.",
+    pl: "Linia {line}: {name}. Idź stamtąd {n} {n|krok|kroki|kroków} w dół.",
+    uk: "Лінія {line}: {name}. Звідти {n} {n|крок|кроки|кроків} вниз.",
+    ur: "لکیر {line} پر {name} ہے۔ وہاں سے {n} قدم نیچے جائیں۔",
+    tr: "{line}. çizgide {name} var. Oradan {n} adım aşağı in.",
+    ar: "على الخط {line} تقع {name}. انزل من هناك {n|خطوة واحدة|خطوتين|# خطوات|# خطوة}."
+  },
+  "Verpasst": {
+    fr: "Manqué",
+    es: "Fallado",
+    it: "Mancato",
+    pl: "Pominięte",
+    uk: "Пропущено",
+    ur: "چھوٹ گیا",
+    tr: "Kaçtı",
+    ar: "فاتتك"
+  },
+  "Zu früh": {
+    fr: "Trop tôt",
+    es: "Pronto",
+    it: "In anticipo",
+    pl: "Za wcześnie",
+    uk: "Зарано",
+    ur: "جلدی",
+    tr: "Erken",
+    ar: "مبكر"
+  },
+  "Zu spät": {
+    fr: "Trop tard",
+    es: "Tarde",
+    it: "In ritardo",
+    pl: "Za późno",
+    uk: "Запізно",
+    ur: "دیر سے",
+    tr: "Geç",
+    ar: "متأخر"
+  },
+  "Kein Schlag angekommen. Klopfe nach dem Vorzähler mit.": {
+    fr: "Aucune frappe reçue. Frappe après le décompte.",
+    es: "No ha llegado ningún toque. Toca después de la cuenta previa.",
+    it: "Nessun colpo ricevuto. Batti dopo il conteggio.",
+    pl: "Brak uderzeń. Stukaj po odliczaniu.",
+    uk: "Не надійшло жодного удару. Стукай після відліку.",
+    ur: "کوئی ٹیپ موصول نہیں ہوئی۔ گنتی کے بعد ٹیپ کریں۔",
+    tr: "Hiç vuruş gelmedi. Ön sayımdan sonra vur.",
+    ar: "لم تصل أي نقرة. انقر بعد العدّ التمهيدي."
+  },
+  "Du klopfst zu früh. Warte den Schlag ab.": {
+    fr: "Tu frappes trop tôt. Attends le temps.",
+    es: "Tocas demasiado pronto. Espera al pulso.",
+    it: "Batti in anticipo. Aspetta il battito.",
+    pl: "Stukasz za wcześnie. Poczekaj na miarę.",
+    uk: "Ти стукаєш зарано. Дочекайся долі.",
+    ur: "آپ جلدی ٹیپ کر رہے ہیں۔ بیٹ کا انتظار کریں۔",
+    tr: "Erken vuruyorsun. Vuruşu bekle.",
+    ar: "تنقر مبكرًا. انتظر النبضة."
+  },
+  "Zu früh bei Schlag {n}. Warte ihn ab.": {
+    fr: "Trop tôt au temps {n}. Attends-le.",
+    es: "Demasiado pronto en el tiempo {n}. Espéralo.",
+    it: "In anticipo sul battito {n}. Aspettalo.",
+    pl: "Za wcześnie na mierze {n}. Poczekaj na nią.",
+    uk: "Зарано на долі {n}. Дочекайся її.",
+    ur: "بیٹ {n} پر جلدی۔ اس کا انتظار کریں۔",
+    tr: "{n}. vuruşta erken. Vuruşu bekle.",
+    ar: "مبكر عند النبضة {n}. انتظرها."
+  },
+  "Du klopfst zu spät. Zähle innerlich mit.": {
+    fr: "Tu frappes trop tard. Compte dans ta tête.",
+    es: "Tocas demasiado tarde. Cuenta mentalmente.",
+    it: "Batti in ritardo. Conta mentalmente.",
+    pl: "Stukasz za późno. Licz w myślach.",
+    uk: "Ти стукаєш запізно. Рахуй подумки.",
+    ur: "آپ دیر سے ٹیپ کر رہے ہیں۔ دل میں گنتے رہیں۔",
+    tr: "Geç vuruyorsun. İçinden say.",
+    ar: "تنقر متأخرًا. عُدّ في ذهنك."
+  },
+  "Zu spät bei Schlag {n}. Zähle innerlich mit.": {
+    fr: "Trop tard au temps {n}. Compte dans ta tête.",
+    es: "Demasiado tarde en el tiempo {n}. Cuenta mentalmente.",
+    it: "In ritardo sul battito {n}. Conta mentalmente.",
+    pl: "Za późno na mierze {n}. Licz w myślach.",
+    uk: "Запізно на долі {n}. Рахуй подумки.",
+    ur: "بیٹ {n} پر دیر۔ دل میں گنتے رہیں۔",
+    tr: "{n}. vuruşta geç. İçinden say.",
+    ar: "متأخر عند النبضة {n}. عُدّ في ذهنك."
+  },
+  "Mal zu früh, mal zu spät. Zähle gleichmäßig mit.": {
+    fr: "Tantôt trop tôt, tantôt trop tard. Compte régulièrement.",
+    es: "Unas veces pronto y otras tarde. Cuenta con regularidad.",
+    it: "A volte in anticipo, a volte in ritardo. Conta in modo regolare.",
+    pl: "Raz za wcześnie, raz za późno. Licz równo.",
+    uk: "То зарано, то запізно. Рахуй рівномірно.",
+    ur: "کبھی جلدی، کبھی دیر سے۔ یکساں رفتار سے گنیں۔",
+    tr: "Bazen erken, bazen geç. Düzenli say.",
+    ar: "تارة مبكر وتارة متأخر. عُدّ بانتظام."
+  },
+  "Letzter Akkord gesucht": {
+    fr: "Trouve le dernier accord",
+    es: "Busca el último acorde",
+    it: "Trova l’ultimo accordo",
+    pl: "Znajdź ostatni akord",
+    uk: "Знайди останній акорд",
+    ur: "آخری کارڈ پہچانیں",
+    tr: "Son akoru bul",
+    ar: "اكتشف التآلف الأخير"
+  },
+  "Dur • Letzter Akkord gesucht": {
+    fr: "Majeur • Trouve le dernier accord",
+    es: "Mayor • Busca el último acorde",
+    it: "Maggiore • Trova l’ultimo accordo",
+    pl: "Dur • Znajdź ostatni akord",
+    uk: "Мажор • Знайди останній акорд",
+    ur: "میجر • آخری کارڈ پہچانیں",
+    tr: "Majör • Son akoru bul",
+    ar: "كبير • اكتشف التآلف الأخير"
+  },
+  "Übungen zu Kadenzen • Letzter Akkord gesucht": {
+    fr: "Cadences • Trouve le dernier accord",
+    es: "Cadencias • Busca el último acorde",
+    it: "Cadenze • Trova l’ultimo accordo",
+    pl: "Ćwiczenia kadencji • Znajdź ostatni akord",
+    uk: "Вправи на каданси • Знайди останній акорд",
+    ur: "کیڈینس مشقیں • آخری کارڈ پہچانیں",
+    tr: "Kadans alıştırmaları • Son akoru bul",
+    ar: "تمارين القفلات • اكتشف التآلف الأخير"
+  },
+  "Moll • Letzter Akkord gesucht": {
+    fr: "Mineur • Trouve le dernier accord",
+    es: "Menor • Busca el último acorde",
+    it: "Minore • Trova l’ultimo accordo",
+    pl: "Moll • Znajdź ostatni akord",
+    uk: "Мінор • Знайди останній акорд",
+    ur: "مائنر • آخری کارڈ پہچانیں",
+    tr: "Minör • Son akoru bul",
+    ar: "الصغير • اكتشف التآلف الأخير"
+  },
+  "Moll-Kadenzen • Letzter Akkord gesucht": {
+    fr: "Cadences mineures • Trouve le dernier accord",
+    es: "Cadencias menores • Busca el último acorde",
+    it: "Cadenze minori • Trova l’ultimo accordo",
+    pl: "Kadencje molowe • Znajdź ostatni akord",
+    uk: "Мінорні каданси • Знайди останній акорд",
+    ur: "مائنر کیڈینسز • آخری کارڈ پہچانیں",
+    tr: "Minör Kadanslar • Son akoru bul",
+    ar: "قفلات الصغير • اكتشف التآلف الأخير"
+  },
+  "Erst erklingt neutrales Rauschen, dann hebt ein Equalizer genau eine Frequenz an": {
+    fr: "D’abord un bruit neutre, puis un égaliseur amplifie une seule fréquence",
+    es: "Primero suena un ruido neutro y luego un ecualizador realza una sola frecuencia",
+    it: "Prima senti un rumore neutro, poi un equalizzatore esalta una sola frequenza",
+    pl: "Najpierw słychać neutralny szum, potem korektor podbija dokładnie jedną częstotliwość",
+    uk: "Спершу звучить нейтральний шум, потім еквалайзер підсилює лише одну частоту",
+    ur: "پہلے غیر جانبدار شور سنائی دیتا ہے، پھر ایکولائزر صرف ایک فریکوئنسی بڑھاتا ہے",
+    tr: "Önce nötr gürültü duyulur, sonra ekolayzer tek bir frekansı yükseltir",
+    ar: "تسمع أولًا ضجيجًا محايدًا، ثم يعزّز المعادل ترددًا واحدًا فقط"
+  },
+  "Neutral": {
+    fr: "Neutre",
+    es: "Neutro",
+    it: "Neutro",
+    pl: "Neutralny",
+    uk: "Нейтральний",
+    ur: "غیر جانبدار",
+    tr: "Nötr",
+    ar: "محايد"
+  },
+  "ohne EQ": {
+    fr: "sans EQ",
+    es: "sin EQ",
+    it: "senza EQ",
+    pl: "bez EQ",
+    uk: "без EQ",
+    ur: "بغیر EQ",
+    tr: "EQ yok",
+    ar: "دون EQ"
+  },
+  "Tippen für neutrales Rauschen": {
+    fr: "Touche pour le bruit neutre",
+    es: "Toca para oír el ruido neutro",
+    it: "Tocca per il rumore neutro",
+    pl: "Stuknij, by włączyć neutralny szum",
+    uk: "Торкнися, щоб почути нейтральний шум",
+    ur: "غیر جانبدار شور کے لیے ٹیپ کریں",
+    tr: "Nötr gürültü için dokun",
+    ar: "انقر لسماع الضجيج المحايد"
+  },
+  "Neutral: An": {
+    fr: "Neutre : oui",
+    es: "Neutro: sí",
+    it: "Neutro: sì",
+    pl: "Neutralny: wł.",
+    uk: "Нейтральний: увімк.",
+    ur: "غیر جانبدار: آن",
+    tr: "Nötr: Açık",
+    ar: "محايد: مفعّل"
+  },
+  "Neutral hören": {
+    fr: "Écouter neutre",
+    es: "Oír neutro",
+    it: "Ascolta neutro",
+    pl: "Posłuchaj neutralnego",
+    uk: "Слухати нейтральний",
+    ur: "غیر جانبدار سنیں",
+    tr: "Nötrü dinle",
+    ar: "سماع المحايد"
+  },
+  "Zwischen angehobenem und neutralem Rauschen umschalten": {
+    fr: "Basculer entre le bruit amplifié et le bruit neutre",
+    es: "Alternar entre el ruido realzado y el neutro",
+    it: "Alterna tra rumore esaltato e rumore neutro",
+    pl: "Przełączaj między podbitym a neutralnym szumem",
+    uk: "Перемикатися між підсиленим і нейтральним шумом",
+    ur: "بڑھائے گئے اور غیر جانبدار شور کے درمیان بدلیں",
+    tr: "Yükseltilmiş ve nötr gürültü arasında geçiş yap",
+    ar: "التبديل بين الضجيج المعزَّز والمحايد"
+  },
+  "Tonika anspielen": {
+    fr: "Jouer la tonique",
+    es: "Tocar la tónica",
+    it: "Suona la tonica",
+    pl: "Zagraj tonikę",
+    uk: "Програти тоніку",
+    ur: "ٹانک بجائیں",
+    tr: "Toniği çal",
+    ar: "عزف درجة القرار"
+  },
+  "Ausgangston anspielen": {
+    fr: "Jouer la note de départ",
+    es: "Tocar la nota inicial",
+    it: "Suona la nota iniziale",
+    pl: "Zagraj dźwięk wyjściowy",
+    uk: "Програти початковий тон",
+    ur: "ابتدائی سُر بجائیں",
+    tr: "Başlangıç sesini çal",
+    ar: "عزف نغمة البداية"
+  },
+  "Grundton anspielen": {
+    fr: "Jouer la fondamentale",
+    es: "Tocar la fundamental",
+    it: "Suona la fondamentale",
+    pl: "Zagraj prymę",
+    uk: "Програти основний тон",
+    ur: "بنیادی سُر بجائیں",
+    tr: "Kök sesi çal",
+    ar: "عزف النغمة الأساسية"
+  },
+  "Vorspielen": {
+    fr: "Écouter le rythme",
+    es: "Oír el ritmo",
+    it: "Ascolta il ritmo",
+    pl: "Posłuchaj rytmu",
+    uk: "Послухати ритм",
+    ur: "ردھم سنیں",
+    tr: "Ritmi dinle",
+    ar: "سماع الإيقاع"
+  },
+  "Welcher Akkord steht in Takt {bar}?": {
+    fr: "Quel accord est à la mesure {bar} ?",
+    es: "¿Qué acorde hay en el compás {bar}?",
+    it: "Quale accordo c’è nella battuta {bar}?",
+    pl: "Jaki akord jest w takcie {bar}?",
+    uk: "Який акорд у такті {bar}?",
+    ur: "بار {bar} میں کون سا کارڈ ہے؟",
+    tr: "{bar}. ölçüde hangi akor var?",
+    ar: "أيّ تآلف في المازورة {bar}؟"
+  },
+  "Neutral (tippen)": {
+    fr: "Neutre (toucher)",
+    es: "Neutro (tocar)",
+    it: "Neutro (tocca)",
+    pl: "Neutralny (stuknij)",
+    uk: "Нейтральний (торкнися)",
+    ur: "غیر جانبدار (ٹیپ کریں)",
+    tr: "Nötr (dokun)",
+    ar: "محايد (انقر)"
+  },
+  "Angehoben (tippen)": {
+    fr: "Amplifié (toucher)",
+    es: "Realzado (tocar)",
+    it: "Esaltato (tocca)",
+    pl: "Podbity (stuknij)",
+    uk: "Підсилений (торкнися)",
+    ur: "بڑھایا ہوا (ٹیپ کریں)",
+    tr: "Yükseltilmiş (dokun)",
+    ar: "معزَّز (انقر)"
+  },
+  "Neutral → angehoben": {
+    fr: "Neutre → amplifié",
+    es: "Neutro → realzado",
+    it: "Neutro → esaltato",
+    pl: "Neutralny → podbity",
+    uk: "Нейтральний → підсилений",
+    ur: "غیر جانبدار → بڑھایا ہوا",
+    tr: "Nötr → yükseltilmiş",
+    ar: "محايد → معزَّز"
+  },
+  "{answer} ist es nicht": {
+    fr: "Ce n’est pas {answer}",
+    es: "No es {answer}",
+    it: "Non è {answer}",
+    pl: "To nie {answer}",
+    uk: "Це не {answer}",
+    ur: "{answer} نہیں ہے",
+    tr: "{answer} değil",
+    ar: "ليس {answer}"
+  },
+  "Noch nicht: {answer}": {
+    fr: "Pas tout à fait : {answer}",
+    es: "No del todo: {answer}",
+    it: "Non ancora: {answer}",
+    pl: "Jeszcze nie: {answer}",
+    uk: "Ще не зовсім: {answer}",
+    ur: "ابھی نہیں: {answer}",
+    tr: "Henüz değil: {answer}",
+    ar: "ليس تمامًا بعد: {answer}"
+  },
+  "Noch nicht ganz.": {
+    fr: "Pas tout à fait.",
+    es: "No del todo.",
+    it: "Non ancora.",
+    pl: "Jeszcze nie.",
+    uk: "Ще не зовсім.",
+    ur: "ابھی بالکل نہیں۔",
+    tr: "Henüz değil.",
+    ar: "ليس تمامًا بعد."
+  },
+  "Schau nochmal hin": {
+    fr: "Regarde encore",
+    es: "Míralo otra vez",
+    it: "Guarda di nuovo",
+    pl: "Spójrz jeszcze raz",
+    uk: "Поглянь ще раз",
+    ur: "دوبارہ دیکھیں",
+    tr: "Bir daha bak",
+    ar: "انظر مرة أخرى"
+  },
+  "Vorspielen – noch nicht klopfen": {
+    fr: "Écoute d’abord, ne frappe pas encore",
+    es: "Escucha primero, no toques aún",
+    it: "Prima ascolta, non battere ancora",
+    pl: "Najpierw słuchaj, jeszcze nie stukaj",
+    uk: "Спершу слухай, ще не стукай",
+    ur: "پہلے سنیں، ابھی ٹیپ نہ کریں",
+    tr: "Önce dinle, henüz vurma",
+    ar: "استمع أولًا، لا تنقر بعد"
+  },
+  "Das Rauschen läuft weiter: Höre das angehobene Band heraus oder tippe „Neutral hören“": {
+    fr: "Le bruit continue : repère la bande amplifiée ou touche « Écouter neutre »",
+    es: "El ruido sigue sonando: localiza la banda realzada o pulsa «Oír neutro»",
+    it: "Il rumore continua: individua la banda esaltata o tocca «Ascolta neutro»",
+    pl: "Szum gra dalej: wyłów podbite pasmo lub stuknij „Posłuchaj neutralnego”",
+    uk: "Шум звучить далі: знайди підсилену смугу або натисни «Слухати нейтральний»",
+    ur: "شور جاری ہے: بڑھایا گیا بینڈ پہچانیں یا «غیر جانبدار سنیں» پر ٹیپ کریں",
+    tr: "Gürültü sürüyor: Yükseltilen bandı bul ya da “Nötrü dinle”ye dokun",
+    ar: "الضجيج مستمر: اكتشف النطاق المعزَّز أو اضغط «سماع المحايد»"
+  },
+  "Der direkte Wechsel zwischen neutral und angehoben macht die Färbung sofort hörbar!": {
+    fr: "Passer directement du neutre à l’amplifié fait tout de suite entendre la couleur !",
+    es: "¡Al alternar entre neutro y realzado, la coloración se oye al instante!",
+    it: "Passando direttamente da neutro a esaltato senti subito la colorazione!",
+    pl: "Bezpośrednie przełączanie między neutralnym a podbitym od razu ujawnia zabarwienie!",
+    uk: "Прямий перехід між нейтральним і підсиленим одразу виявляє забарвлення!",
+    ur: "غیر جانبدار اور بڑھائے ہوئے کے درمیان فوری تبدیلی سے رنگ فوراً سنائی دیتا ہے!",
+    tr: "Nötr ile yükseltilmiş arasında doğrudan geçiş, renklenmeyi hemen duyurur!",
+    ar: "التبديل المباشر بين المحايد والمعزَّز يُظهر اللون الصوتي فورًا!"
+  },
+  "Neutral und angehoben hören!": {
+    fr: "Écoute le neutre et l’amplifié !",
+    es: "¡Escucha el neutro y el realzado!",
+    it: "Ascolta neutro ed esaltato!",
+    pl: "Posłuchaj neutralnego i podbitego!",
+    uk: "Послухай нейтральний і підсилений!",
+    ur: "غیر جانبدار اور بڑھایا ہوا سنیں!",
+    tr: "Nötr ve yükseltilmişi dinle!",
+    ar: "استمع إلى المحايد والمعزَّز!"
+  },
+  "Neutral (ohne EQ)": {
+    fr: "Neutre (sans EQ)",
+    es: "Neutro (sin EQ)",
+    it: "Neutro (senza EQ)",
+    pl: "Neutralny (bez EQ)",
+    uk: "Нейтральний (без EQ)",
+    ur: "غیر جانبدار (بغیر EQ)",
+    tr: "Nötr (EQ yok)",
+    ar: "محايد (دون EQ)"
+  },
+  "Immer vergleichen: Tippe auf „Neutral hören“, um kurz das neutrale Rauschen zu hören.": {
+    fr: "Compare toujours : touche « Écouter neutre » pour entendre brièvement le bruit neutre.",
+    es: "Compara siempre: pulsa «Oír neutro» para oír un momento el ruido neutro.",
+    it: "Confronta sempre: tocca «Ascolta neutro» per sentire brevemente il rumore neutro.",
+    pl: "Zawsze porównuj: stuknij „Posłuchaj neutralnego”, by na chwilę usłyszeć neutralny szum.",
+    uk: "Завжди порівнюй: натисни «Слухати нейтральний», щоб ненадовго почути нейтральний шум.",
+    ur: "ہمیشہ موازنہ کریں: غیر جانبدار شور مختصراً سننے کے لیے «غیر جانبدار سنیں» پر ٹیپ کریں۔",
+    tr: "Hep karşılaştır: Nötr gürültüyü kısaca duymak için “Nötrü dinle”ye dokun.",
+    ar: "قارن دائمًا: اضغط «سماع المحايد» لسماع الضجيج المحايد لحظة."
+  },
+  "Hör das Rauschen mit EQ-Boost – vergleiche gern kurz mit „Neutral hören“!": {
+    fr: "Écoute le bruit avec boost EQ et compare brièvement avec « Écouter neutre » !",
+    es: "Escucha el ruido con realce de EQ y compáralo un momento con «Oír neutro».",
+    it: "Ascolta il rumore con boost EQ e confrontalo brevemente con «Ascolta neutro»!",
+    pl: "Posłuchaj szumu z podbiciem EQ i porównaj krótko przez „Posłuchaj neutralnego”!",
+    uk: "Послухай шум із підсиленням EQ і коротко порівняй через «Слухати нейтральний»!",
+    ur: "EQ بوسٹ والا شور سنیں اور «غیر جانبدار سنیں» سے مختصر موازنہ کریں!",
+    tr: "EQ artışlı gürültüyü dinle ve “Nötrü dinle” ile kısaca karşılaştır!",
+    ar: "استمع إلى الضجيج مع تعزيز EQ وقارنه سريعًا عبر «سماع المحايد»!"
+  },
+  "Vergleiche das neutrale Rauschen mit dem EQ-Boost und wähle das angehobene Frequenzband.": {
+    fr: "Compare le bruit neutre au boost EQ et choisis la bande de fréquences amplifiée.",
+    es: "Compara el ruido neutro con el realce de EQ y elige la banda de frecuencias realzada.",
+    it: "Confronta il rumore neutro con il boost EQ e scegli la banda di frequenza esaltata.",
+    pl: "Porównaj neutralny szum z podbiciem EQ i wybierz podbite pasmo częstotliwości.",
+    uk: "Порівняй нейтральний шум із підсиленням EQ і вибери підсилену смугу частот.",
+    ur: "غیر جانبدار شور کا EQ بوسٹ سے موازنہ کریں اور بڑھایا گیا فریکوئنسی بینڈ چنیں۔",
+    tr: "Nötr gürültüyü EQ artışıyla karşılaştır ve yükseltilen frekans bandını seç.",
+    ar: "قارن الضجيج المحايد بتعزيز EQ واختر نطاق التردد المعزَّز."
+  },
+  "Hör zu: Erst neutrales Rauschen, dann schaltet der EQ-Boost dazu.": {
+    fr: "Écoute : d’abord le bruit neutre, puis le boost EQ s’ajoute.",
+    es: "Escucha: primero el ruido neutro, luego se activa el realce de EQ.",
+    it: "Ascolta: prima il rumore neutro, poi si aggiunge il boost EQ.",
+    pl: "Posłuchaj: najpierw neutralny szum, potem włącza się podbicie EQ.",
+    uk: "Слухай: спершу нейтральний шум, потім вмикається підсилення EQ.",
+    ur: "سنیں: پہلے غیر جانبدار شور، پھر EQ بوسٹ شامل ہوتا ہے۔",
+    tr: "Dinle: Önce nötr gürültü, sonra EQ artışı devreye girer.",
+    ar: "استمع: ضجيج محايد أولًا، ثم يُضاف تعزيز EQ."
+  },
+  "Das Instrument sitzt {hint}.": {
+    fr: "L’instrument se trouve {hint}.",
+    es: "El instrumento está {hint}.",
+    it: "Lo strumento si trova {hint}.",
+    pl: "Instrument znajduje się {hint}.",
+    uk: "Інструмент звучить {hint}.",
+    ur: "ساز {hint} ہے۔",
+    tr: "Enstrüman {hint}.",
+    ar: "الآلة تقع {hint}."
+  },
+  "Gute Grundlage! Mit der schwächsten Übung kommst du jetzt am schnellsten voran.": {
+    fr: "Bonne base ! C’est avec ton exercice le plus faible que tu progresseras le plus vite.",
+    es: "¡Buena base! Con tu ejercicio más flojo avanzarás ahora más rápido.",
+    it: "Buona base! Con l’esercizio più debole ora progredisci più in fretta.",
+    pl: "Dobra podstawa! Teraz najszybciej pomoże ci najsłabsze ćwiczenie.",
+    uk: "Гарна основа! Найшвидше тебе просуне вперед найслабша вправа.",
+    ur: "اچھی بنیاد! اب سب سے کمزور مشق سے آپ سب سے تیزی سے آگے بڑھیں گے۔",
+    tr: "İyi bir temel! Şimdi en hızlı ilerlemeyi en zayıf alıştırmanla yaparsın.",
+    ar: "أساس جيد! أضعف تمرين لديك هو أسرع طريق للتقدم الآن."
+  },
+  "1 Versuch pro Frage – prüfungsfest ohne Hilfsschleifen. Am Ende warten dein Ergebnis, die Aufschlüsselung nach Übungen und der direkte Klangvergleich.": {
+    fr: "1 tentative par question, sans boucle d’aide. À la fin : ton résultat, le détail par exercice et la comparaison audio directe.",
+    es: "1 intento por pregunta, sin bucle de ayuda. Al final: tu resultado, el detalle por ejercicio y la comparación sonora directa.",
+    it: "1 tentativo per domanda, in vero stile d’esame senza aiuti. Alla fine ti aspettano il risultato, il dettaglio per esercizio e il confronto audio diretto.",
+    pl: "1 próba na pytanie — bez pętli podpowiedzi. Na końcu czeka wynik, podział na ćwiczenia i bezpośrednie porównanie dźwięków.",
+    uk: "1 спроба на питання — без підказок і зациклювань. Наприкінці: твій результат, розбір за вправами та пряме порівняння звуків.",
+    ur: "امتحانی حالات میں ہر سوال پر 1 کوشش — لامحدود مدد کے بغیر۔ آخر میں آپ کا نتیجہ، مشقوں کے مطابق تفصیل اور فوری آواز کا موازنہ ملے گا۔",
+    tr: "Soru başına 1 hak — ipucu olmadan gerçek sınav koşulları. Sonunda sonucun, alıştırma dökümü ve doğrudan ses karşılaştırması seni bekliyor.",
+    ar: "محاولة واحدة لكل سؤال — بأجواء اختبار حقيقية دون إعادة مساعدة. في النهاية تنتظرك نتيجتك والتفصيل حسب التمارين والمقارنة الصوتية المباشرة."
+  },
+  "Gezielt üben: {mod}": {
+    fr: "À travailler : {mod}",
+    es: "Practica ahora: {mod}",
+    it: "Allena ora: {mod}",
+    pl: "Poćwicz teraz: {mod}",
+    uk: "Потренуй зараз: {mod}",
+    ur: "اب مشق کریں: {mod}",
+    tr: "Şimdi çalış: {mod}",
+    ar: "تدرّب الآن: {mod}"
+  },
+  "Aufschlüsselung nach Übungen": {
+    fr: "Détail par exercice",
+    es: "Detalle por ejercicio",
+    it: "Dettaglio per esercizio",
+    pl: "Podział według ćwiczeń",
+    uk: "Розбір за вправами",
+    ur: "مشقوں کے مطابق تفصیل",
+    tr: "Alıştırmalara göre döküm",
+    ar: "التفصيل حسب التمارين"
   }
 });
