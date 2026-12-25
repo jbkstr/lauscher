@@ -49,4 +49,19 @@ module.exports = (t) => {
     assert.deepEqual(explorer.map(group => group.label), ["Noten lesen", "Musiklehre"], "Entdecker-Modus: keine leeren Gruppen");
     assert.ok(explorer.every(group => group.links.length === 0));
   });
+
+  t.test("Karten: Startseite nennt Diktate und Tabulatur, Werkzeuge nennen den Tab am Griffbrett", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const expected = {
+      de: { "home.catNotationDesc": [/Diktat/, /Tabulatur/], "tools.fretboardSub": [/Tab/] },
+      en: { "home.catNotationDesc": [/dictation/, /tablature/], "tools.fretboardSub": [/tab/] }
+    };
+    for (const [lang, texts] of Object.entries(expected)) {
+      state.settings.language = lang;
+      for (const [key, words] of Object.entries(texts)) {
+        const text = sb.getStaticI18nText(key);
+        for (const word of words) assert.match(text, word, `${lang} ${key}`);
+      }
+    }
+  });
 };

@@ -40,6 +40,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Hints about the space bar only appear on devices with a mouse or trackpad.
 - The third step of the welcome assistant now asks just one question first: "How would you like to start?" "I'm just starting out" leads to the Beginner Tour and easy learning paths, "I know what I want to practice" to your focus and matching paths. You see up to three paths that fit your instrument and focus instead of the whole list, the others are one tap away. The tour can now be skipped on its first page.
 - The "Notation" page is now sorted by what you do: reading music, writing notes, dictation, music theory, and guitar and bass. Below the dictations, links lead to the ones in other categories: "Rhythm Dictation", "Full Dictation", "Swing dictation" and "Chord Progression Dictation".
+- Two cards now say what is behind them: "Notation" on the home page names dictation and tablature, and "Fretboard" under "Tools" says that it also writes chords and scales as a tab.
 
 **Fixed**
 - Screen readers now announce the languages in the welcome assistant as buttons. They used to read them as plain list items.

@@ -1389,16 +1389,8 @@ registerColocatedStatic({
     ar: "التدوين الموسيقي"
   },
   "home.catNotationDesc": {
-    de: "Violin-, Bass- & Altschlüssel",
-    en: "Treble, bass & alto clefs",
-    fr: "Clés de sol, fa & ut",
-    es: "Claves de sol, fa y do",
-    it: "Chiavi di violino, basso e contralto",
-    pl: "Klucz wiolinowy, basowy i altowy",
-    uk: "Скрипковий, басовий та альтовий ключі",
-    ur: "ٹریبل، باس اور آلٹو کلیف",
-    tr: "Sol, Fa ve Alto anahtarları",
-    ar: "مفاتيح صول وفا وألتو"
+    de: "Noten lesen, Diktate & Tabulatur",
+    en: "Reading music, dictation & tablature"
   },
   "home.catNotationDescExplorer": {
     de: "Violin- & Bassschlüssel",
@@ -1557,16 +1549,8 @@ registerColocatedStatic({
     ar: "رقبة الجيتار"
   },
   "tools.fretboardSub": {
-    de: "Gitarren-Akkorde in allen Lagen, Umkehrsuche & Tonleitern",
-    en: "Guitar chords in all positions, reverse chord finder & scales",
-    fr: "Accords dans toutes les positions, recherche inversée & gammes",
-    es: "Acordes en todas las posiciones, búsqueda inversa y escalas",
-    it: "Accordi in tutte le posizioni, ricerca inversa e scale",
-    pl: "Akordy w każdej pozycji, rozpoznawanie chwytów i skale",
-    uk: "Акорди в усіх позиціях, зворотний пошук і гами",
-    ur: "تمام پوزیشنز میں کورڈز، ریورس کورڈ فائنڈر اور اسکیلز",
-    tr: "Tüm pozisyonlarda gitar akorları, ters akor bulucu ve gamlar",
-    ar: "تآلفات الجيتار بجميع الوضعيات، الباحث العكسي والسلالم"
+    de: "Gitarren-Akkorde, Umkehrsuche & Tonleitern, auch als Tab",
+    en: "Guitar chords, reverse chord finder & scales, also as tab"
   },
   "tools.circleTitle": {
     de: "Quintenzirkel",
