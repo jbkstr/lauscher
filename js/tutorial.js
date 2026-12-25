@@ -1123,10 +1123,7 @@ function onExerciseTutorialPlaybackEnded(ex) {
   if (_exTutorial.phase === "guided-listen") {
     _exTutorial.guidedHeard = true;
     const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(_exTutorial.groupId) : null;
-    // Der Kasten wird neu gezeichnet. Wer dort mit der Tastatur auf einem Knopf steht, bleibt darauf
-    const restoreFocus = rememberControlFocus(document.getElementById("stageTutorialCoach"));
-    if (recipe) renderGuidedStageCoach(ex, recipe);
-    restoreFocus();
+    if (recipe) refreshGuidedStageCoach(ex, recipe);
     return;
   }
   if (_exTutorial.phase !== "listen") return;
@@ -1952,7 +1949,7 @@ function playGuidedDemoAudio(ex, recipe) {
   if (typeof recipe?.guided?.playPrompt === "function") {
     recipe.guided.playPrompt(ex);
     _exTutorial.guidedHeard = true;
-    renderGuidedStageCoach(ex, recipe);
+    refreshGuidedStageCoach(ex, recipe);
     return;
   }
   // Nach dem Abspielen bleibt der Coach ruhig in der Bühne
@@ -1965,6 +1962,13 @@ function coachIconBtnInnerHtml(text) {
   const m = /^([▶↻↺])\s*(.+)$/u.exec(String(text || ""));
   if (!m) return escapeHtml(text);
   return `<span aria-hidden="true">${m[1]}</span><span class="coach-btn-lbl" aria-hidden="true"> ${escapeHtml(m[2])}</span><span class="visually-hidden">${escapeHtml(m[2])}</span>`;
+}
+
+// Im selben Schritt neu zeichnen: Wer im Kasten mit der Tastatur auf einem Knopf steht, bleibt darauf
+function refreshGuidedStageCoach(ex, recipe) {
+  const restoreFocus = rememberControlFocus(document.getElementById("stageTutorialCoach"));
+  renderGuidedStageCoach(ex, recipe);
+  restoreFocus();
 }
 
 function renderGuidedStageCoach(ex, recipe) {

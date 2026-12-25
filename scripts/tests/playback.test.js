@@ -625,8 +625,8 @@ module.exports = (t) => {
     let focus = [];
     sb.rememberControlFocus = (container, options) => {
       if (container !== coach) return remember(container, options);
-      const before = coach.innerHTML;
-      return () => focus.push(coach.innerHTML !== before);
+      coach.innerHTML = "";
+      return () => focus.push(coach.innerHTML !== "");
     };
     const heardWithin = async (sec) => {
       for (let i = 0; i < sec * 4 && !tutorial.guidedHeard; i++) {
@@ -641,14 +641,16 @@ module.exports = (t) => {
         sb.generateExercise();
         const group = sb.getTutorialGroupId(state.currentExercise);
         const recipe = sb.getTutorialRecipe(group);
-        // Ohne eigenes Beispiel zum Anhören (Notenlesen, Klopfen, Singen) gibt es hier nichts zu melden
-        if (!recipe || groups.has(group) || recipe.guided.mode === "rhythm-lupe" || recipe.guided.skipListenAudio || recipe.guided.playPrompt) continue;
+        if (!recipe || groups.has(group) || recipe.guided.mode === "rhythm-lupe" || recipe.guided.skipListenAudio) continue;
         groups.add(group);
         sb.startGuidedTutorialStep(group, state.currentExercise);
-        timers.advance(600);
-        await Promise.resolve();
-        sb.stopPlayback({ preserveStage: true });
-        if (await heardWithin(30)) problems.push(`${group}: gilt nach einem Stopp als gehört`);
+        // Notenlesen, Singen und MIDI warten nicht auf das Ende, dort steht „Weiter“ gleich bereit
+        if (!recipe.guided.playPrompt) {
+          timers.advance(600);
+          await Promise.resolve();
+          sb.stopPlayback({ preserveStage: true });
+          if (await heardWithin(30)) problems.push(`${group}: gilt nach einem Stopp als gehört`);
+        }
         focus = [];
         sb.playGuidedDemoAudio(state.currentExercise, recipe);
         if (!await heardWithin(60)) problems.push(`${group}: „Weiter“ bleibt nach dem Anhören Nebenknopf`);
