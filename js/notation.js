@@ -1650,6 +1650,7 @@ function voiceCadenceProgression(degKeys, rootMidi, { previousChord = null, reso
 }
 
 const CHORD_LEVEL_POOLS = {
+  [CHORD_ENTRY_LEVEL]: ["maj", "min"],
   1: ["maj", "min", "dim", "aug"],
   2: ["maj", "min", "dim", "aug", "sus4", "7", "maj7", "m7"],
   3: ["maj", "min", "dim", "aug", "sus4", "7", "maj7", "m7", "sus2", "m7b5", "dim7", "mMaj7"],
@@ -1784,7 +1785,8 @@ function getChordQualityLevelShortLabels() {
     2: tr("Sept & Sus", "7th & Sus"),
     3: tr("Erweitert", "Extended"),
     4: tr("Jazz & Optionstöne", "Jazz Tensions"),
-    5: tr("Prüfungsnah vierstimmig", "Exam-style four-part")
+    5: tr("Prüfungsnah vierstimmig", "Exam-style four-part"),
+    [CHORD_ENTRY_LEVEL]: tr("Dur oder Moll", "Major or minor")
   };
 }
 

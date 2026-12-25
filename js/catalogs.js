@@ -96,6 +96,10 @@ const INTERVAL_RANGE_LEVEL_POOLS = Object.freeze({
   13: Object.freeze(["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"])
 });
 
+// Einstieg vor Stufe 1 der Akkordtypen: nur Dur und Moll. Die Nummer ist angehängt statt vorangestellt, damit
+// gespeicherter Fortschritt, Mixe und Hausaufgaben-Links ihre Stufe behalten. Angezeigt wird sie nie als „Stufe 6“.
+const CHORD_ENTRY_LEVEL = 6;
+
 const EXERCISE_MODE_REGISTRY = Object.freeze({
   // Stufe 5 (B6): Umkehrungen & Quartsextvorhalt – in Tagesrunde und Entdecker-Modus bewusst nicht enthalten
   "cadence": Object.freeze({
@@ -174,20 +178,20 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "chord-arp-up": Object.freeze({
     label: "Akkorde (Arpeggio ↗)", category: "chords", kind: "mix",
     levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
-    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+    entryLevel: CHORD_ENTRY_LEVEL, levels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4, 5]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4])
   }),
   "chord-arp-down": Object.freeze({
     label: "Akkorde (Arpeggio ↘)", category: "chords", kind: "mix",
     levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
-    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+    entryLevel: CHORD_ENTRY_LEVEL, levels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4, 5]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4])
   }),
   "interval-chords": Object.freeze({
     label: "Akkorde (Gleichz.)", category: "chords", kind: "mix",
     levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
-    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+    entryLevel: CHORD_ENTRY_LEVEL, levels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4])
   }),
   "jazz-voicings": Object.freeze({
     label: "Jazz-Voicings", category: "chords", kind: "mix",
@@ -712,6 +716,12 @@ function getExerciseModeCurrentLevel(mode, settings = (typeof state !== "undefin
   if (!spec.levelSettingKey) return spec.levels[0] ?? 1;
   const val = settings[spec.levelSettingKey];
   return val != null ? val : (spec.levels[0] ?? 1);
+}
+
+/** Ist das die Einstiegsstufe, die im Lernweg vor Stufe 1 liegt (Registry-Feld `entryLevel`)? */
+function isExerciseEntryLevel(mode, level) {
+  const entry = getExerciseModeSpec(mode)?.entryLevel;
+  return entry !== undefined && Number(level) === entry;
 }
 
 function doesExerciseModeSupportBpm(mode) {

@@ -417,7 +417,7 @@ module.exports = (t) => {
       const max = policy.maxLevelsByMode[mode];
       if (typeof max !== "number") return false;
       if (policy.hiddenCategories.includes(categoryOf(mode))) return false;
-      return Number(level) <= max;
+      return Number(level) <= max || level === getLex("EXERCISE_MODE_REGISTRY")[mode].entryLevel;
     };
     const baseSettings = JSON.parse(JSON.stringify(state.settings));
     const registry = getLex("EXERCISE_MODE_REGISTRY");

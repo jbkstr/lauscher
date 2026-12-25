@@ -744,16 +744,6 @@ registerColocatedPhrases({
     tr: "Temel &amp; Klasik",
     ar: "أساسي &amp; كلاسيكي"
   },
-  "Basis (4/4 & 3/4)": {
-    fr: "Bases (4/4 & 3/4)",
-    es: "Bases (4/4 y 3/4)",
-    it: "Base (4/4 e 3/4)",
-    pl: "Podstawowe (4/4 i 3/4)",
-    uk: "Базові (4/4 і 3/4)",
-    ur: "بنیادی (4/4 اور 3/4)",
-    tr: "Temel (4/4 ve 3/4)",
-    ar: "أساسي (4/4 و3/4)"
-  },
   "Bass": {
     fr: "Basse",
     es: "Bajo",
@@ -10050,16 +10040,6 @@ registerColocatedPhrases({
     ur: "تمام سیکھنے کے راستے",
     ar: "كل المسارات"
   },
-  "So zählt der Fortschritt: Eine Übung ist erledigt, sobald ihre Stufe das Häkchen hat. Prüfungen zählen ab 80 %, Artikel nach dem ersten Lesen.": {
-    fr: "Comment la progression compte : un exercice est fait dès que son niveau a la coche. Les examens comptent à partir de 80 %, les articles après la première lecture.",
-    es: "Así cuenta el progreso: un ejercicio está hecho en cuanto su nivel tiene la marca. Los exámenes cuentan desde el 80 %, los artículos tras leerlos una vez.",
-    it: "Come contano i progressi: un esercizio è fatto quando il suo livello ha la spunta. Gli esami contano dall’80%, gli articoli dopo la prima lettura.",
-    pl: "Jak liczą się postępy: ćwiczenie jest zrobione, gdy jego poziom ma znaczek. Egzaminy liczą się od 80%, artykuły po pierwszym przeczytaniu.",
-    tr: "İlerleme şöyle sayılır: Bir alıştırma, seviyesi onay işaretini alınca tamamlanır. Sınavlar %80’den itibaren, makaleler ilk okumadan sonra sayılır.",
-    uk: "Як рахується поступ: вправу виконано, щойно її рівень має позначку. Іспити зараховуються від 80%, статті – після першого прочитання.",
-    ur: "پیش رفت یوں شمار ہوتی ہے: مشق تب مکمل ہے جب اس کے لیول پر نشان لگ جائے۔ امتحان 80% سے، مضامین پہلی بار پڑھنے کے بعد۔",
-    ar: "هكذا يُحتسب التقدّم: يكتمل التمرين عندما يحصل مستواه على علامة الصح. تُحتسب الاختبارات من 80%، والمقالات بعد قراءتها أول مرة."
-  },
   "Lernpfade": {
     fr: "Parcours",
     es: "Rutas de aprendizaje",
@@ -14149,5 +14129,15 @@ registerColocatedPhrases({
     ur: "مکمل اسٹوڈیو مکسز میں سازوں کو 7 اسٹیریو زونز میں پہچانیں",
     tr: "Tam stüdyo mikslerinde enstrümanları 7 stereo bölgede konumlandır",
     ar: "حدّد مواقع الآلات في 7 مناطق ستيريو ضمن مكسات استوديو كاملة"
+  },
+  "Einstieg ({lbl})": {
+    fr: "Initiation ({lbl})",
+    es: "Nivel inicial ({lbl})",
+    it: "Livello iniziale ({lbl})",
+    pl: "Poziom wstępny ({lbl})",
+    uk: "Вступний рівень ({lbl})",
+    ur: "ابتدائی لیول ({lbl})",
+    tr: "Giriş seviyesi ({lbl})",
+    ar: "المستوى التمهيدي ({lbl})"
   }
 });

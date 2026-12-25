@@ -2027,6 +2027,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
   };
 
 registerExerciseMode("sing-interval", {
+  levelLabel: getSingIntervalLevelLabel,
   generate: () => generateSingIntervalExercise(),
   play: () => startSingMatchRound({ withPrompt: true }),
   tutorialGroup: "sing-match",
@@ -2034,6 +2035,7 @@ registerExerciseMode("sing-interval", {
 });
 
 registerExerciseMode("sing-degree", {
+  levelLabel: getSingDegreeLevelLabel,
   generate: () => generateSingDegreeExercise(),
   play: () => startSingMatchRound({ withPrompt: true }),
   tutorialGroup: "sing-match",

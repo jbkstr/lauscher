@@ -107,6 +107,12 @@ function getExplorerMaxLevelForSection(categoryKey, sectionId) {
   return EXPLORER_MODE_POLICY.maxLevelsByMode[sectionId] || null;
 }
 
+/** Stufe im Entdecker-Modus erlaubt? Die Einstiegsstufe liegt im Lernweg vor Stufe 1 und ist immer dabei. */
+function isLevelWithinExplorerLimit(mode, level) {
+  const maxLvl = EXPLORER_MODE_POLICY.maxLevelsByMode[mode];
+  return typeof maxLvl === "number" && (isExerciseEntryLevel(mode, level) || Number(level) <= maxLvl);
+}
+
 function filterExplorerCategoryItems(categoryKey, items) {
   if (!isExplorerModeEnabled() || !Array.isArray(items)) return items;
   const allowed = EXPLORER_MODE_POLICY.allowedSections[categoryKey];
@@ -116,10 +122,9 @@ function filterExplorerCategoryItems(categoryKey, items) {
     .map(item => {
       const maxLvl = getExplorerMaxLevelForSection(categoryKey, item.id);
       if (!maxLvl || !item.meta) return item;
-      const metaLabel = categoryKey === "melody"
-        ? tf("{n} Bereiche", "{n} Ranges", { n: maxLvl })
-        : tf("{n} Stufen", "{n} Levels", { n: maxLvl });
-      return { ...item, meta: metaLabel };
+      if (categoryKey === "melody") return { ...item, meta: tf("{n} Bereiche", "{n} Ranges", { n: maxLvl }) };
+      const count = maxLvl + (getExerciseModeSpec(item.id)?.entryLevel ? 1 : 0);
+      return { ...item, meta: count === 1 ? tr("1 Stufe", "1 Level") : tf("{n} Stufen", "{n} Levels", { n: count }) };
     });
 }
 
@@ -147,8 +152,7 @@ function isExplorerCategoryNodeAllowed(btn, categoryKey) {
     return parseInt(d.launchMidiInt, 10) <= (maxMap["midi-interval"] || 3);
   }
   if (d.launchChord) {
-    const maxLvl = maxMap[d.launchChord];
-    return typeof maxLvl === "number" && parseInt(d.chordLvl, 10) <= maxLvl;
+    return isLevelWithinExplorerLimit(d.launchChord, d.chordLvl);
   }
   if (d.launchMelody) {
     return EXPLORER_MODE_POLICY.allowedMelodyRanges.includes(d.launchMelody) && d.melodyOctave !== "multi";
@@ -235,15 +239,34 @@ function getExplorerAllowedLevelsForMix(mode, levels) {
   }
   const maxLvl = EXPLORER_MODE_POLICY.maxLevelsByMode[mode];
   if (typeof maxLvl !== "number") return levels;
-  const filtered = levels.filter(l => Number(l) <= maxLvl);
+  const filtered = levels.filter(l => isLevelWithinExplorerLimit(mode, l));
   return filtered.length > 0 ? filtered : levels.slice(0, 1);
 }
 
 // ---------- 3. ZUSTANDS-SYNC & UMSCHALTUNG ----------
 
+/** Kartentexte der Startseite nennen im Entdecker-Modus nur, was es dort gibt (Schlüssel in i18n/static.js) */
+const EXPLORER_HOME_CARD_TEXTS = [
+  ['[data-open-category="chords"] .cat-desc', "home.catChordsDesc"],
+  ['[data-open-category="notation"] .cat-desc', "home.catNotationDesc"],
+  ["#homePathsEntryBtn .cat-desc", "home.pathsEntryDesc"]
+];
+
+function syncExplorerHomeCardTexts(enabled) {
+  EXPLORER_HOME_CARD_TEXTS.forEach(([selector, baseKey]) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    const key = enabled ? `${baseKey}Explorer` : baseKey;
+    el.setAttribute("data-i18n", key);
+    const text = getStaticI18nText(key);
+    if (text) el.textContent = text;
+  });
+}
+
 function syncExplorerModeUI() {
   const enabled = isExplorerModeEnabled();
   const pinned = hasExplorerPin();
+  syncExplorerHomeCardTexts(enabled);
 
   if (typeof document !== "undefined" && document.documentElement) {
     if (enabled) {

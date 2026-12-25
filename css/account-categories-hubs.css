@@ -3440,6 +3440,8 @@ button.account-row:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* Kürzel statt Zahl (Einstiegsstufe „D/m“) */
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-level-num.is-abbr { font-size: 0.88rem; }
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-level-num.tier-1 { background: var(--sage-soft); color: var(--sage-strong); }
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-level-num.tier-2 { background: var(--peach-soft); color: var(--peach-strong); }
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-level-num.tier-3 { background: var(--lilac-soft); color: var(--lilac-strong); }
@@ -3460,6 +3462,8 @@ button.account-row:focus-visible {
 #viewCategory:not(.show-category-details) .node-circle.node-level-num {
   font-size: 1rem;
 }
+
+#viewCategory:not(.show-category-details) .node-circle.node-level-num.is-abbr { font-size: 0.78rem; }
 
 @media (max-width: 360px) {
   :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-meta-compact {

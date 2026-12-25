@@ -89,6 +89,7 @@ function getLevelDisplayForMix(mode, level) {
   }
   if (isChordQualityMode(mode)) {
     const lbl = getChordQualityLevelShortLabels()[level];
+    if (isExerciseEntryLevel(mode, level)) return tf("Einstieg ({lbl})", "Starter level ({lbl})", { lbl });
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
   if (mode === "chord-inversions") {
@@ -99,10 +100,15 @@ function getLevelDisplayForMix(mode, level) {
     const lbl = getChordTypeInversionLevelShortLabels()[level];
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
+  if (isCadenceMode(mode)) {
+    return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: getCadenceLevelTag(level) });
+  }
   if (isCadenceEndingMode(mode)) {
     const lbl = getCadenceEndingLevelShortLabels()[level];
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
+  const rhythmLevelTag = getRhythmLevelTag(mode, level);
+  if (rhythmLevelTag) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: rhythmLevelTag });
   const registeredLevelLabel = typeof getExerciseModeLevelLabel === "function"
     ? getExerciseModeLevelLabel(mode, level)
     : "";
@@ -509,11 +515,11 @@ function syncHomeFocusHighlights() {
 
 // Einstieg für neue Nutzer ohne Lernpfad (mit Pfad: getHomeFirstPathStep in js/learning-paths.js):
 // Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
-// mit Stufe 1 des ersten Schwerpunkts statt mit dem App-Standard (Kadenzen). Allround → Intervalle aufwärts,
+// mit der Einstiegsstufe des ersten Schwerpunkts statt mit dem App-Standard (Kadenzen). Allround → Intervalle aufwärts,
 // wie der empfohlene Startpunkt im Onboarding.
 const HOME_FRESH_START_BY_CATEGORY = {
   interval:   s => { s.setMode("interval-melodic"); s.setIntervalDifficulty(1); },
-  chords:     s => { s.setMode("chord-arp-up"); s.setChordDifficulty(1); },
+  chords:     s => { s.setMode("chord-arp-up"); s.setChordDifficulty(CHORD_ENTRY_LEVEL); },
   cadence:    s => { s.setMode("cadence"); s.setDifficulty(1); s.setCadencePos("last"); },
   solfege:    s => { s.setMode("solfege"); s.setSolfegeDifficulty(1); },
   rhythm:     s => s.setRhythmLevel("rhythm-meter", 1, false),

@@ -24350,5 +24350,125 @@ registerColocatedPhrases({
     ur: "حل شدہ",
     tr: "Çözülen",
     ar: "تم حلها"
+  },
+  "Dur oder Moll": {
+    fr: "Majeur ou mineur",
+    es: "Mayor o menor",
+    it: "Maggiore o minore",
+    pl: "Dur czy moll",
+    uk: "Мажор чи мінор",
+    ur: "میجر یا مائنر",
+    tr: "Majör veya minör",
+    ar: "كبير أم صغير"
+  },
+  "Einstieg: Dur oder Moll": {
+    fr: "Initiation : Majeur ou mineur",
+    es: "Nivel inicial: Mayor o menor",
+    it: "Livello iniziale: Maggiore o minore",
+    pl: "Poziom wstępny: Dur czy moll",
+    uk: "Вступний рівень: Мажор чи мінор",
+    ur: "ابتدائی لیول: میجر یا مائنر",
+    tr: "Giriş seviyesi: Majör veya minör",
+    ar: "المستوى التمهيدي: كبير أم صغير"
+  },
+  "Nur zwei Klangfarben: hell oder weich?": {
+    fr: "Deux couleurs seulement : claire ou douce ?",
+    es: "Solo dos colores: ¿brillante o suave?",
+    it: "Solo due colori: luminoso o morbido?",
+    pl: "Tylko dwie barwy: jasna czy miękka?",
+    uk: "Лише дві барви: світла чи м’яка?",
+    ur: "صرف دو رنگ: روشن یا نرم؟",
+    tr: "Yalnızca iki renk: parlak mı, yumuşak mı?",
+    ar: "لونان فقط: مشرق أم ناعم؟"
+  },
+  "Ausgangston hören, dann das Intervall singen": {
+    fr: "Écoute la note de départ, puis chante l’intervalle",
+    es: "Escucha la nota inicial y canta el intervalo",
+    it: "Ascolta la nota iniziale, poi canta l’intervallo",
+    pl: "Posłuchaj dźwięku wyjściowego, potem zaśpiewaj interwał",
+    uk: "Послухай початковий тон, потім заспівай інтервал",
+    ur: "بنیادی سُر سنیں، پھر وقفہ گائیں",
+    tr: "Başlangıç sesini dinle, sonra aralığı söyle",
+    ar: "استمع إلى نغمة البداية، ثم غنِّ الفاصل"
+  },
+  "Tonart hören, dann die Stufe singen": {
+    fr: "Écoute la tonalité, puis chante le degré",
+    es: "Escucha la tonalidad y canta el grado",
+    it: "Ascolta la tonalità, poi canta il grado",
+    pl: "Posłuchaj tonacji, potem zaśpiewaj stopień",
+    uk: "Послухай тональність, потім заспівай ступінь",
+    ur: "پہلے سُر کا پیمانہ سنیں، پھر درجہ گائیں",
+    tr: "Tonu dinle, sonra dereceyi söyle",
+    ar: "استمع إلى المقام، ثم غنِّ الدرجة"
+  },
+  "Kurze Melodie hören und nachsingen": {
+    fr: "Écoute une courte mélodie et rechante-la",
+    es: "Escucha una melodía corta y repítela cantando",
+    it: "Ascolta una breve melodia e ripetila cantando",
+    pl: "Posłuchaj krótkiej melodii i zaśpiewaj ją",
+    uk: "Послухай коротку мелодію та повтори її голосом",
+    ur: "مختصر دھن سنیں اور گا کر دہرائیں",
+    tr: "Kısa bir melodi dinle ve söyleyerek tekrarla",
+    ar: "استمع إلى لحن قصير ثم كرّره بصوتك"
+  },
+  "Eine Stimme aus dem Zusammenklang heraushören und singen": {
+    fr: "Repère une voix dans l’ensemble et chante-la",
+    es: "Distingue una voz dentro del conjunto y cántala",
+    it: "Riconosci una voce nell’insieme e cantala",
+    pl: "Wychwyć jeden głos ze współbrzmienia i zaśpiewaj go",
+    uk: "Виокрем один голос зі співзвуччя і заспівай його",
+    ur: "اکٹھے بجتے سُروں میں سے ایک آواز پہچانیں اور گائیں",
+    tr: "Birlikte tınlayan seslerden bir partiyi ayırt et ve söyle",
+    ar: "ميّز صوتًا واحدًا من بين الأصوات المتزامنة وغنِّه"
+  },
+  "Noten sehen und ohne Vorspielen singen": {
+    fr: "Lis les notes et chante-les sans les entendre avant",
+    es: "Lee las notas y cántalas sin oírlas antes",
+    it: "Leggi le note e cantale senza ascoltarle prima",
+    pl: "Przeczytaj nuty i zaśpiewaj je bez wcześniejszego odsłuchu",
+    uk: "Прочитай ноти й заспівай їх без попереднього прослуховування",
+    ur: "نوٹ دیکھیں اور پہلے سنے بغیر گائیں",
+    tr: "Notalara bak ve önceden duymadan söyle",
+    ar: "انظر إلى النوتة وغنِّها دون سماعها أولًا"
+  },
+  "Weiter mit Singübungen": {
+    fr: "Continuer avec des exercices de chant",
+    es: "Continuar con ejercicios de canto",
+    it: "Continua con gli esercizi di canto",
+    pl: "Dalej: ćwiczenia śpiewu",
+    uk: "Далі – вправи зі співу",
+    ur: "گانے کی مشقوں کے ساتھ جاری رکھیں",
+    tr: "Söyleme alıştırmalarıyla devam et",
+    ar: "تابع مع تمارين الغناء"
+  },
+  "Lauscher hört über das Mikrofon zu und sagt dir, ob du triffst.": {
+    fr: "Lauscher écoute par le micro et te dit si tu chantes juste.",
+    es: "Lauscher escucha por el micrófono y te dice si aciertas.",
+    it: "Lauscher ascolta dal microfono e ti dice se hai preso la nota.",
+    pl: "Lauscher słucha przez mikrofon i mówi, czy trafiasz w dźwięk.",
+    uk: "Lauscher слухає через мікрофон і каже, чи ти влучаєш.",
+    ur: "Lauscher مائیکروفون سے سنتا ہے اور بتاتا ہے کہ آپ نے سُر درست پکڑا یا نہیں۔",
+    tr: "Lauscher mikrofonla dinler ve sesi tutturup tutturmadığını söyler.",
+    ar: "يستمع Lauscher عبر الميكروفون ويخبرك إن أصبت."
+  },
+  "So zählt der Fortschritt: Eine Übung bekommt ihr Häkchen nach mindestens {solved} Aufgaben an {days} verschiedenen Tagen, wenn von den letzten {window} mindestens {first} auf Anhieb richtig waren. Sind es später weniger als {keep} von {window}, verschwindet es wieder. Prüfungen zählen ab {pass} %, Artikel nach dem ersten Lesen.": {
+    fr: "Comment la progression compte : un exercice reçoit sa coche après au moins {solved} questions sur {days} jours différents, si au moins {first} des {window} dernières étaient justes du premier coup. Si ce nombre passe ensuite sous {keep} sur {window}, la coche disparaît. Les examens comptent à partir de {pass} %, les articles après la première lecture.",
+    es: "Así cuenta el progreso: un ejercicio recibe su marca tras al menos {solved} tareas en {days} días distintos, si al menos {first} de las últimas {window} salieron bien a la primera. Si después bajan de {keep} de {window}, la marca desaparece. Los exámenes cuentan desde el {pass} %, los artículos tras leerlos una vez.",
+    it: "Come contano i progressi: un esercizio riceve la spunta dopo almeno {solved} prove in {days} giorni diversi, se almeno {first} delle ultime {window} erano giuste al primo tentativo. Se poi scendono sotto {keep} su {window}, la spunta scompare. Gli esami contano da {pass}% in su, gli articoli dopo la prima lettura.",
+    pl: "Jak liczą się postępy: ćwiczenie dostaje znaczek po co najmniej {solved} zadaniach w {days} różnych dniach, jeśli z ostatnich {window} co najmniej {first} udało się za pierwszym razem. Gdy później jest ich mniej niż {keep} z {window}, znaczek znika. Egzaminy liczą się od {pass}%, artykuły po pierwszym przeczytaniu.",
+    uk: "Як рахується поступ: вправа отримує позначку після щонайменше {solved} завдань протягом {days} різних днів, якщо з останніх {window} щонайменше {first} були правильними з першої спроби. Якщо згодом їх стає менше ніж {keep} з {window}, позначка зникає. Іспити зараховуються від {pass}%, статті – після першого прочитання.",
+    ur: "پیش رفت یوں شمار ہوتی ہے: کسی مشق پر نشان تب لگتا ہے جب {days} مختلف دنوں میں کم از کم {solved} سوالات ہو جائیں اور آخری {window} میں سے کم از کم {first} پہلی کوشش میں درست ہوں۔ اگر بعد میں یہ {window} میں سے {keep} سے کم رہ جائیں تو نشان ہٹ جاتا ہے۔ امتحان {pass}% سے شمار ہوتے ہیں، مضامین پہلی بار پڑھنے کے بعد۔",
+    tr: "İlerleme şöyle sayılır: Bir alıştırma, {days} farklı günde en az {solved} soru çözüldüğünde ve son {window} sorunun en az {first} tanesi ilk denemede doğru olduğunda onay işaretini alır. Doğru sayısı sonradan {window} soruda {keep} altına düşerse işaret kaybolur. Sınavlar en az %{pass} ile, makaleler ilk okumadan sonra sayılır.",
+    ar: "هكذا يُحتسب التقدّم: يحصل التمرين على علامة الصح بعد {solved} مهمة على الأقل في {days|يوم واحد|يومين مختلفين|# أيام مختلفة|# يومًا مختلفًا}، إذا كانت {first} على الأقل من آخر {window} صحيحة من المحاولة الأولى. وإذا انخفض العدد لاحقًا إلى أقل من {keep} من {window}، تختفي العلامة من جديد. تُحتسب الاختبارات من {pass}%، والمقالات بعد قراءتها أول مرة."
+  },
+  "1 Stufe": {
+    fr: "1 niveau",
+    es: "1 nivel",
+    it: "1 livello",
+    pl: "1 poziom",
+    uk: "1 рівень",
+    ur: "1 سطح",
+    tr: "1 seviye",
+    ar: "مستوى واحد"
   }
 });

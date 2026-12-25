@@ -18,9 +18,9 @@ const BEGINNER_EXERCISES = new Set([
   "interval-melodic-down:6",
   "interval-harmonic:6",
   "interval-drone:6",
-  "chord-arp-up:1",
-  "chord-arp-down:1",
-  "interval-chords:1",
+  `chord-arp-up:${CHORD_ENTRY_LEVEL}`,
+  `chord-arp-down:${CHORD_ENTRY_LEVEL}`,
+  `interval-chords:${CHORD_ENTRY_LEVEL}`,
   "melody:do-fa:fixed:single",
   "solfege:1",
   "solfege:2",
@@ -284,6 +284,9 @@ function doesPracticeNodeCover(higherKey, lowerKey) {
   if (mode === "tab-symbols" && hParts[1] === "3") return false;
 
   if (hParts.length === 2 && lParts.length === 2 && /^\d+$/.test(hParts[1]) && /^\d+$/.test(lParts[1])) {
+    // Die Einstiegsstufe trägt eine angehängte Nummer, liegt aber vor Stufe 1
+    if (isExerciseEntryLevel(mode, hParts[1])) return false;
+    if (isExerciseEntryLevel(mode, lParts[1])) return true;
     return parseInt(hParts[1], 10) > parseInt(lParts[1], 10);
   }
   return false;
@@ -305,6 +308,22 @@ function isPracticeNodeSuperseded(nodeKey, allStats = state?.profile?.levelStats
     if (otherMastered || otherActive) return true;
   }
   return false;
+}
+
+/**
+ * Ist die Einstiegsstufe schon überholt? Ja, sobald eine höhere Stufe derselben Übung sicher ist oder nur höhere
+ * Stufen geübt sind. So schickt eine nachträglich ergänzte Einstiegsstufe niemanden zurück.
+ */
+function isEntryLevelOutgrown(nodeKey) {
+  const higher = getHigherPracticeNodeStatuses(nodeKey);
+  return higher.includes("mastered") || (getPracticeNodeStatus(nodeKey) === null && higher.includes("started"));
+}
+
+/** Stand aller geübten Stufen, die nodeKey inhaltlich mit abdecken */
+function getHigherPracticeNodeStatuses(nodeKey) {
+  return Object.keys(state?.profile?.levelStats || {})
+    .filter(key => doesPracticeNodeCover(key, nodeKey))
+    .map(getPracticeNodeStatus);
 }
 
 /** Neue Auffrisch-Felder [stufe, fällig-tag, check-aufgaben] nach einer gelösten Aufgabe (bits inkl. dieser) */
@@ -1539,20 +1558,25 @@ function renderCategoryLevelTiles(container) {
     [...grid.querySelectorAll(".subpage-node-btn")].forEach((btn, idx) => {
       const tile = btn.querySelector(".node-circle");
       if (!tile || tile.classList.contains("node-type-icon")) return;
+      // Die Einstiegsstufe steht vor Stufe 1 und behält ihr Kürzel
+      if (isExerciseEntryLevel(btn.dataset.launchChord, btn.dataset.chordLvl)) {
+        entries.push({ tile, num: 1, text: tile.textContent });
+        return;
+      }
       const title = btn.querySelector(".node-title")?.textContent || "";
       const match = title.match(/(\d+)\s*[:：]/);
       const num = Number(btn.dataset.levelNum) || (match ? Number(match[1]) : idx + 1);
-      entries.push({ tile, num });
+      entries.push({ tile, num, text: String(num) });
     });
   });
   if (!entries.length) return;
   const maxNum = Math.max(...entries.map(e => e.num));
-  entries.forEach(({ tile, num }) => {
+  entries.forEach(({ tile, num, text }) => {
     const tier = maxNum <= 1 ? 0 : Math.min(2, Math.floor((num - 1) * 3 / maxNum));
-    const cls = `node-circle node-level-num ${LEVEL_TILE_TIERS[tier]}`;
-    if (tile.className === cls && tile.textContent === String(num)) return;
+    const cls = `node-circle node-level-num ${LEVEL_TILE_TIERS[tier]}${text === String(num) ? "" : " is-abbr"}`;
+    if (tile.className === cls && tile.textContent === text) return;
     tile.className = cls;
-    tile.textContent = String(num);
+    tile.textContent = text;
     tile.setAttribute("aria-hidden", "true");
     delete tile.dataset.autoFit;
   });
@@ -2633,6 +2657,7 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     }
   ];
   const CHORD_QUALITY_LEVELS = [
+    { lvl: CHORD_ENTRY_LEVEL, badge: tr("D/m", "M/m"), title: tr("Einstieg: Dur oder Moll", "Starter level: Major or minor"), sub: tr("Nur zwei Klangfarben: hell oder weich?", "Just two colors: bright or soft?") },
     { lvl: 1, badge: "Δ",   title: tr("Stufe 1: Dreiklänge", "Level 1: Triads"),                            sub: tr("Dur, Moll, Vermindert &amp; Übermäßig", "Major, Minor, Diminished &amp; Augmented") },
     { lvl: 2, badge: "7",   title: tr("Stufe 2: Sept &amp; Sus", "Level 2: 7ths &amp; Sus"),                 sub: "+ sus4, Dom. 7, maj7 &amp; m7" },
     { lvl: 3, badge: "7♭5", title: tr("Stufe 3: Erweitert", "Level 3: Extended"),                            sub: tr("+ sus2, Halb- &amp; Vollverm., m(maj7)", "+ sus2, Half- &amp; Full-Dim, m(maj7)") },
@@ -3870,6 +3895,34 @@ function syncWarmupCategoryOptions(container) {
   });
 }
 
+/** Singübungen anderer Kategorien, die sich nach dem Einsingen anbieten */
+const WARMUP_SING_LINKS = Object.freeze([
+  { category: "interval", id: "sing-interval", desc: () => tr("Ausgangston hören, dann das Intervall singen", "Hear the root note, then sing the interval") },
+  { category: "solfege", id: "sing-degree", desc: () => tr("Tonart hören, dann die Stufe singen", "Hear the key, then sing the degree") },
+  { category: "melody", id: "sing-melody", desc: () => tr("Kurze Melodie hören und nachsingen", "Hear a short melody and sing it back") },
+  { category: "melody", id: "sing-voice", desc: () => tr("Eine Stimme aus dem Zusammenklang heraushören und singen", "Pick one voice out of the texture and sing it") },
+  { category: "notation", id: "sing-sight", desc: () => tr("Noten sehen und ohne Vorspielen singen", "See the notes and sing them without hearing them first") }
+]);
+
+function renderWarmupSingLinksHtml() {
+  const links = WARMUP_SING_LINKS.filter(link => filterExplorerCategoryItems(link.category, [link]).length > 0);
+  if (links.length === 0) return "";
+  return `
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Weiter mit Singübungen", "Continue with singing exercises")}</h3>
+      <p class="subpage-section-desc">${tr("Lauscher hört über das Mikrofon zu und sagt dir, ob du triffst.", "Lauscher listens through the microphone and tells you whether you hit the note.")}</p>
+      <div class="subpage-nodes-grid">
+        ${links.map(link => `
+          <button class="subpage-node-btn" type="button" data-warmup-sing-link="${link.id}">
+            ${renderCategoryTypeTile(link.category, link.id)}
+            <span class="node-title">${escapeHtml(getSingMatchModeTitle(link.id))}</span>
+            <span class="node-sub">${escapeHtml(link.desc())}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>`;
+}
+
 function renderWarmupCategoryPage(container, activeSection, categoryKey) {
   const voiceButtonsHtml = Object.values(WARMUP_VOICE_RANGES).map(vr => `
     <button class="warmup-range-btn ${vr.id === "mixed" ? "is-wide" : ""}" type="button" data-select-warmup-voice="${vr.id}">
@@ -3898,6 +3951,7 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
         `).join("")}
       </div>
     </div>
+    ${renderWarmupSingLinksHtml()}
   `;
 
   container.querySelectorAll("[data-select-warmup-voice]").forEach(btn => {
@@ -3913,6 +3967,13 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
   container.querySelectorAll("[data-launch-warmup]").forEach(btn => {
     btn.addEventListener("click", () => {
       openWarmupView(btn.dataset.launchWarmup, { returnView: "category" });
+    });
+  });
+
+  container.querySelectorAll("[data-warmup-sing-link]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const link = WARMUP_SING_LINKS.find(l => l.id === btn.dataset.warmupSingLink);
+      openCategoryPage(link.category, { sectionId: link.id });
     });
   });
 }
@@ -4340,7 +4401,7 @@ function buildAutoQuickMixSequences() {
 
   // Akkorde
   ["chord-arp-up", "chord-arp-down", "interval-chords"].forEach(mode => {
-    pushLevels("chords", mode, mode, [1, 2, 3, 4]);
+    pushLevels("chords", mode, mode, [CHORD_ENTRY_LEVEL, 1, 2, 3, 4]);
     pushLevels("chords", mode, mode, [5]);
   });
   pushLevels("chords", "chord-inversions", "chord-inversions", [1, 2, 3]);
@@ -4443,7 +4504,7 @@ const AUTO_QUICK_MIX_SEQUENCES = buildAutoQuickMixSequences();
 // Einsteiger-Startpunkte (je Kategorie die primäre „Start“-Übung aus BEGINNER_EXERCISES)
 const AUTO_QUICK_MIX_STARTERS = [
   { category: "interval",   sectionId: "interval-melodic", key: "interval-melodic:1", baseKey: "interval-melodic:1", mode: "interval-melodic", level: 1 },
-  { category: "chords",     sectionId: "chord-arp-up",     key: "chord-arp-up:1",     baseKey: "chord-arp-up:1",     mode: "chord-arp-up",     level: 1 },
+  { category: "chords",     sectionId: "chord-arp-up",     key: `chord-arp-up:${CHORD_ENTRY_LEVEL}`, baseKey: `chord-arp-up:${CHORD_ENTRY_LEVEL}`, mode: "chord-arp-up", level: CHORD_ENTRY_LEVEL },
   { category: "cadence",    sectionId: "major-last",       key: "cadence:1:last",     baseKey: "cadence:1:last",     mode: "cadence",          level: 1, cadencePos: "last" },
   { category: "rhythm",     sectionId: "rhythm-meter",     key: "rhythm-meter:1",     baseKey: "rhythm-meter:1",     mode: "rhythm-meter",     level: 1 },
   { category: "solfege",    sectionId: "major",            key: "solfege:1",          baseKey: "solfege:1",          mode: "solfege",          level: 1 },
@@ -4464,11 +4525,7 @@ function isAutoQuickMixAllowedInExplorer(category, sectionId, node) {
     return EXPLORER_MODE_POLICY.allowedMelodyRanges?.includes(node.melodyRange || node.level)
       && node.melodyOctaveMode !== "multi";
   }
-  const maxLvl = EXPLORER_MODE_POLICY.maxLevelsByMode?.[node.mode];
-  if (typeof maxLvl === "number") {
-    return Number(node.level) <= maxLvl;
-  }
-  return false;
+  return isLevelWithinExplorerLimit(node.mode, node.level);
 }
 
 function getCategoryForPracticeNodeKey(nodeKey) {
@@ -4701,12 +4758,8 @@ function describePracticeNode(nodeKey) {
     return { title, level: `${subtitle} • ${getMelodyStyleLabel(melodyStyle)}` };
   }
   const lvl = parseInt(rawLevel, 10) || 1;
-  // Kadenzen haben Stufennamen, die getLevelDisplayForMix nicht kennt
-  const isCadence = isCadenceMode(mode);
-  const level = isCadence
-    ? tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl, lbl: getCadenceLevelTag(lvl) })
-    : formatAutoQuickMixDisplay({ mode, level: lvl, rhythmRead }).subtitle;
-  const detail = isCadence
+  const level = formatAutoQuickMixDisplay({ mode, level: lvl, rhythmRead }).subtitle;
+  const detail = isCadenceMode(mode)
     ? (options[0] === "random" ? tr("Zufallstakt", "Random Bar") : "")
     : (options[0] ? getLocalizedExerciseNotationKeyLabel(mode, lvl, options[0], true) : "");
   return { title, level: [level, detail].filter(Boolean).join(" • ") };
