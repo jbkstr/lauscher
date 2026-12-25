@@ -610,14 +610,20 @@ def validate_payload(payload: dict, allow_partial: bool = False) -> list[str]:
 
 
 def find_top_level_entry_block(src: str, key: str) -> tuple[int, int] | None:
-    """Findet im äußeren Objekt von registerColocated*({ ... }) den Bereich { ... } für `key`.
+    """Findet in den äußeren Objekten aller registerColocated*({ ... }) den Bereich { ... } für `key`.
 
     Gibt (open_brace_idx, close_brace_idx) zurück oder None, falls der Schlüssel noch nicht existiert.
     """
-    m = re.search(r"registerColocated(?:Phrases|Static)\s*\(\s*\{", src)
-    if not m:
-        return None
-    i = m.end()
+    for m in re.finditer(r"registerColocated(?:Phrases|Static)\s*\(\s*\{", src):
+        span = find_entry_in_object(src, key, m.end())
+        if span is not None:
+            return span
+    return None
+
+
+def find_entry_in_object(src: str, key: str, start: int) -> tuple[int, int] | None:
+    """Sucht `key` im Objekt, dessen Inhalt bei `start` beginnt."""
+    i = start
     n = len(src)
     depth = 1
     in_line = False

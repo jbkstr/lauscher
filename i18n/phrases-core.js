@@ -6869,7 +6869,11 @@ registerColocatedPhrases({
     it: "Canto",
     ur: "گائیکی",
     tr: "Şan",
-    ar: "غناء"
+    ar: "غناء",
+    fr: "Chant",
+    es: "Canto",
+    pl: "Śpiew",
+    uk: "Вокал"
   },
   "Halbton tiefer": {
     fr: "Un demi-ton plus bas",
@@ -14005,5 +14009,125 @@ registerColocatedPhrases({
     ur: "درمیان میں",
     tr: "Arada",
     ar: "بين النغمات"
+  },
+  "Merk dir diesen Klang: Das ist dein Zuhause.": {
+    fr: "Retiens ce son : c’est ta maison.",
+    es: "Recuerda este sonido: es tu casa.",
+    it: "Ricorda questo suono: è la tua casa.",
+    pl: "Zapamiętaj to brzmienie: to twój dom.",
+    uk: "Запам’ятай це звучання: це твій дім.",
+    ur: "یہ آواز یاد رکھیں: یہی آپ کا گھر ہے۔",
+    tr: "Bu tınıyı aklında tut: Burası senin evin.",
+    ar: "تذكّر هذا الصوت: هذا هو بيتك."
+  },
+  "Prime, gr. Terz, Quinte & Oktave (Aufwärts, Abwärts, Harmonisch & Grundton-Fläche)": {
+    fr: "Unisson, 3ce maj., quinte & octave (ascendant, descendant, harmonique & nappe de fondamentale)",
+    es: "Unísono, 3.ª may., quinta y octava (ascendente, descendente, armónico y colchón de fundamental)",
+    it: "Unisono, 3ª magg., quinta e ottava (ascendente, discendente, armonico e tappeto di fondamentale)",
+    pl: "Pryma, tercja wielka, kwinta i oktawa (w górę, w dół, harmonicznie i nad plamą dźwięku podstawowego)",
+    uk: "Прима, в. терція, квінта й октава (висхідні, низхідні, гармонічні та над підкладкою основного тону)",
+    ur: "یونی سن، میجر 3rd، ففتھ اور آکٹیو (چڑھتے، اترتے، ہارمونک اور بنیادی سُر کے پیڈ پر)",
+    tr: "Birli, büyük üçlü, beşli ve oktav (Çıkıcı, İnici, Armonik ve Kök Ses Zemini)",
+    ar: "تطابق، ثالثة كبيرة، خامسة وأوكتاف (صاعد، هابط، هارموني وفوق بساط النغمة الأساسية)"
+  },
+  "Ganz- oder Halbschluss": {
+    fr: "Cadence parfaite ou demi-cadence",
+    es: "Cadencia auténtica o semicadencia",
+    it: "Cadenza perfetta o sospesa",
+    pl: "Kadencja doskonała czy półkadencja",
+    uk: "Повний чи половинний каданс",
+    ur: "مکمل یا نصف کیڈنس",
+    tr: "Tam ya da yarım kadans",
+    ar: "قفلة تامة أم نصف قفلة"
+  },
+  "Schluss auf der Tonika oder offen auf der Dominante – Grundstellung, Dur und Moll": {
+    fr: "Fin sur la tonique ou en suspens sur la dominante – état fondamental, majeur et mineur",
+    es: "Final en la tónica o abierto en la dominante – estado fundamental, mayor y menor",
+    it: "Chiusura sulla tonica o in sospeso sulla dominante – stato fondamentale, maggiore e minore",
+    pl: "Zakończenie na tonice lub otwarte na dominancie – postać zasadnicza, dur i moll",
+    uk: "Завершення на тоніці чи відкрите на домінанті – основний вид, мажор і мінор",
+    ur: "ٹانک پر اختتام یا ڈومیننٹ پر کھلا – بنیادی حالت، میجر اور مائنر",
+    tr: "Tonikte bitiş ya da dominantta açık kalış – kök durum, majör ve minör",
+    ar: "نهاية على القرار أو مفتوحة على المسيطر – الوضع الأساسي، كبير وصغير"
+  },
+  "Ganz-, Halb- oder Trugschluss": {
+    fr: "Parfaite, demi-cadence ou rompue",
+    es: "Auténtica, semicadencia o rota",
+    it: "Perfetta, sospesa o d’inganno",
+    pl: "Doskonała, półkadencja czy zwodnicza",
+    uk: "Повний, половинний чи перерваний",
+    ur: "مکمل، نصف یا فریبی کیڈنس",
+    tr: "Tam, yarım ya da aldatıcı kadans",
+    ar: "تامة أم نصف أم خادعة"
+  },
+  "Drei Schlussarten in Grundstellung, Dur und Moll in leichten Tonarten": {
+    fr: "Trois types de cadences à l’état fondamental, majeur et mineur en tonalités simples",
+    es: "Tres tipos de cadencia en estado fundamental, mayor y menor en tonalidades sencillas",
+    it: "Tre tipi di cadenza allo stato fondamentale, maggiore e minore in tonalità semplici",
+    pl: "Trzy rodzaje kadencji w postaci zasadniczej, dur i moll w łatwych tonacjach",
+    uk: "Три види кадансів в основному виді, мажор і мінор у простих тональностях",
+    ur: "بنیادی حالت میں کیڈنس کی تین اقسام، آسان کلیدوں میں میجر اور مائنر",
+    tr: "Kök durumda üç kadans türü, kolay tonalitelerde majör ve minör",
+    ar: "ثلاثة أنواع من القفلات في الوضع الأساسي، كبير وصغير في سلالم سهلة"
+  },
+  "Alle vier Schlussarten mit Umkehrungen": {
+    fr: "Les quatre cadences avec renversements",
+    es: "Las cuatro cadencias con inversiones",
+    it: "Tutte e quattro le cadenze con rivolti",
+    pl: "Wszystkie cztery kadencje z przewrotami",
+    uk: "Усі чотири каданси з оберненнями",
+    ur: "اُلٹاؤ کے ساتھ چاروں کیڈنس",
+    tr: "Çevrimlerle dört kadans türü",
+    ar: "القفلات الأربع مع الانقلابات"
+  },
+  "Ganz-, Halb-, Trug- und Plagalschluss mit I⁶, ii⁶, Quartsextvorhalt und V⁷ – alle 12 Tonarten": {
+    fr: "Parfaite, demi-cadence, rompue et plagale avec I⁶, ii⁶, quarte et sixte de cadence et V⁷ – les 12 tonalités",
+    es: "Auténtica, semicadencia, rota y plagal con I⁶, ii⁶, seis-cuatro cadencial y V⁷ – las 12 tonalidades",
+    it: "Perfetta, sospesa, d’inganno e plagale con I⁶, ii⁶, quarta e sesta di cadenza e V⁷ – tutte le 12 tonalità",
+    pl: "Doskonała, półkadencja, zwodnicza i plagalna z I⁶, ii⁶, kwartsekstakordem kadencyjnym i V⁷ – wszystkie 12 tonacji",
+    uk: "Повний, половинний, перерваний і плагальний із I⁶, ii⁶, кадансовим квартсекстакордом і V⁷ – усі 12 тональностей",
+    ur: "مکمل، نصف، فریبی اور پلیگل، I⁶، ii⁶، کیڈنشل سکس-فور اور V⁷ کے ساتھ – تمام 12 کلیدیں",
+    tr: "I⁶, ii⁶, kadans altı-dörtlüsü ve V⁷ ile tam, yarım, aldatıcı ve plagal kadans – tüm 12 tonalite",
+    ar: "تامة ونصف وخادعة وبلاغالية مع I⁶ وii⁶ والسادسة والرابعة القفلية وV⁷ – جميع السلالم الـ 12"
+  },
+  "Kadenzakkorde mit Stellung": {
+    fr: "Accords de cadence et renversements",
+    es: "Acordes de cadencia e inversiones",
+    it: "Accordi di cadenza e rivolti",
+    pl: "Akordy kadencji i przewroty",
+    uk: "Акорди кадансу та обернення",
+    ur: "کیڈنس کارڈز اور اُلٹاؤ",
+    tr: "Kadans akorları ve çevrimleri",
+    ar: "تآلفات القفلة وانقلاباتها"
+  },
+  "Akkord und Umkehrung bestimmen: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ u. a. an zufälliger Stelle, Dur und Moll": {
+    fr: "Identifier l’accord et le renversement : I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅, etc. dans une mesure aléatoire, majeur et mineur",
+    es: "Identifica el acorde y la inversión: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅, etc. en un compás aleatorio, mayor y menor",
+    it: "Riconosci accordo e rivolto: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ e altri in una battuta casuale, maggiore e minore",
+    pl: "Określ akord i przewrót: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ i inne w losowym takcie, dur i moll",
+    uk: "Визнач акорд і обернення: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ та інші у випадковому такті, мажор і мінор",
+    ur: "کارڈ اور اُلٹاؤ پہچانیں: I⁶، I⁶₄، ii⁶، ii⁶₅، V⁶، V⁶₅ وغیرہ بے ترتیب بار میں، میجر اور مائنر",
+    tr: "Akoru ve çevrimi belirle: rastgele ölçüde I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ ve diğerleri, majör ve minör",
+    ar: "حدّد التآلف والانقلاب: I⁶ وI⁶₄ وii⁶ وii⁶₅ وV⁶ وV⁶₅ وغيرها في مازورة عشوائية، كبير وصغير"
+  },
+  "Stufe 4 • Stereobild & Panorama": {
+    fr: "Niveau 4 • Image stéréo & panorama",
+    es: "Nivel 4 • Imagen estéreo y panorama",
+    it: "Livello 4 • Immagine stereo e panorama",
+    pl: "Poziom 4 • Scena stereo i panorama",
+    uk: "Рівень 4 • Стереопанорама",
+    ur: "لیول 4 • ساؤنڈ اسٹیج اور پینوراما",
+    tr: "Seviye 4 • Ses Sahnesi ve Panorama",
+    ar: "المستوى 4 • المجال الستيريو والبانوراما"
+  },
+  "Instrumente im 7-Zonen-Stereobild voller Studio-Mixes orten": {
+    fr: "Situer les instruments dans les 7 zones stéréo de mixages studio complets",
+    es: "Ubica los instrumentos en las 7 zonas estéreo de mezclas de estudio completas",
+    it: "Individua gli strumenti nelle 7 zone stereo di mix da studio completi",
+    pl: "Umiejsców instrumenty w 7 strefach stereo pełnych miksów studyjnych",
+    uk: "Визнач місце інструментів у 7 стереозонах повних студійних міксів",
+    ur: "مکمل اسٹوڈیو مکسز میں سازوں کو 7 اسٹیریو زونز میں پہچانیں",
+    tr: "Tam stüdyo mikslerinde enstrümanları 7 stereo bölgede konumlandır",
+    ar: "حدّد مواقع الآلات في 7 مناطق ستيريو ضمن مكسات استوديو كاملة"
   }
 });

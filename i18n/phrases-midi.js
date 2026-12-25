@@ -1913,5 +1913,15 @@ registerColocatedPhrases({
     ur: "کی بورڈ",
     tr: "Org",
     ar: "كيبورد"
+  },
+  "Übermäßig": {
+    fr: "Augmenté",
+    es: "Aumentado",
+    it: "Aumentato",
+    pl: "Zwiększony",
+    uk: "Збільшений",
+    ur: "آگمینٹڈ",
+    tr: "Artık",
+    ar: "زائد"
   }
 });
