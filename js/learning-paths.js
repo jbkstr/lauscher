@@ -493,6 +493,8 @@ const LEARNING_PATHS = Object.freeze([
     icon: "route",
     accent: "peach",
     weeks: 12,
+    // Beginnt mit Schlüsseln und Notenlesen statt mit Hören: So lange führt der Hauptknopf der Startseite nicht hierher
+    leadsHomeStart: false,
     title: () => tr("Hochschul-Gehörbildung · Grundlagen", "Music college ear training · Foundations"),
     desc: () => tr(
       "Intervalle, Akkordlagen und Modulationen für die Aufnahmeprüfung. Die Anforderungen variieren je nach Hochschule. Unabhängig, nicht offiziell.",
@@ -993,6 +995,23 @@ function setActiveLearningPathId(pathId, options = {}) {
   return prev;
 }
 
+/**
+ * Vor der allerersten Übung zeigt und startet der Hauptknopf der Startseite den ersten offenen Pflichtschritt des
+ * aktiven Pfads. Nur abgeleitet: Übungsstand und Einstellungen bleiben unberührt, bis der Schritt startet.
+ */
+function getHomeFirstPathStep() {
+  if (state?.profile?.hasPracticed !== false || state.exam?.active) return null;
+  const path = getActiveLearningPath();
+  if (!path || path.leadsHomeStart === false) return null;
+  const { next } = getLearningPathProgress(path);
+  return next ? { path, step: next.step } : null;
+}
+
+function launchHomeFirstPathStep() {
+  const first = getHomeFirstPathStep();
+  return Boolean(first) && launchLearningPathStep(first.path.id, getLearningPathStepKey(first.step), { returnView: "home" });
+}
+
 /** Pfad beenden (Rückgängig per Toast) */
 function stopActiveLearningPath() {
   const path = getActiveLearningPath();
@@ -1023,7 +1042,7 @@ function chooseLearningPath(pathId) {
 
 // ---------- 4. SCHRITTE STARTEN ----------
 
-function launchLearningPathStep(pathId, stepKey) {
+function launchLearningPathStep(pathId, stepKey, { returnView = "path-detail" } = {}) {
   const path = getLearningPathById(pathId);
   const entry = getLearningPathSteps(path).find(e => getLearningPathStepKey(e.step) === stepKey);
   if (!entry) return false;
@@ -1031,7 +1050,7 @@ function launchLearningPathStep(pathId, stepKey) {
 
   if (step.kind === "article") {
     if (typeof openKnowledgeArticle === "function") {
-      openKnowledgeArticle(step.id, { returnView: "path-detail" });
+      openKnowledgeArticle(step.id, { returnView });
     }
     return true;
   }
@@ -1062,7 +1081,7 @@ function launchLearningPathStep(pathId, stepKey) {
   if (!applied) return false;
   if (typeof markSessionActivity === "function") markSessionActivity();
   state.learningPathRun = { pathId: path.id, stepKey };
-  state.exerciseReturnView = "path-detail";
+  state.exerciseReturnView = returnView;
   state.learningPathViewId = path.id;
   switchView("exercise", { preserveBpm: hasCustomBpm });
   return true;
@@ -1520,6 +1539,7 @@ function renderSpaceLearningPathSection() {
 /** Alle Stellen neu zeichnen, die den Pfad-Stand zeigen */
 function refreshLearningPathSurfaces() {
   renderHomeLearningPathRow();
+  state.updateQuickStartLabel();
   renderSpaceLearningPathSection();
   if (state.currentView === "paths") renderLearningPathsView();
   else if (state.currentView === "path-detail") renderLearningPathDetailView();

@@ -506,7 +506,8 @@ function syncHomeFocusHighlights() {
   }
 }
 
-// Einstieg für neue Nutzer: Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
+// Einstieg für neue Nutzer ohne Lernpfad (mit Pfad: getHomeFirstPathStep in js/learning-paths.js):
+// Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
 // mit Stufe 1 des ersten Schwerpunkts statt mit dem App-Standard (Kadenzen). Allround → Intervalle aufwärts,
 // wie der empfohlene Startpunkt im Onboarding.
 const HOME_FRESH_START_BY_CATEGORY = {

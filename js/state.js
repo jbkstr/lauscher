@@ -841,7 +841,8 @@ class AppState {
   }
 
   // Weiterüben-Zeile der Startseite (#quickStartBtn): nennt die Übung, mit der es weitergeht.
-  // Vor der ersten Übung heißt sie „Dein Einstieg“ (Startpunkt: applyHomeFreshStartSuggestion in js/profile.js).
+  // Vor der ersten Übung heißt sie „Dein Einstieg“ und zeigt den ersten Schritt des aktiven Lernpfads (getHomeFirstPathStep
+  // in js/learning-paths.js), ohne Pfad den Startpunkt aus applyHomeFreshStartSuggestion (js/profile.js).
   updateQuickStartLabel() {
     if (typeof document === "undefined") return;
     const isFirstStart = this.profile?.hasPracticed === false;
@@ -861,8 +862,9 @@ class AppState {
     let title = "";
     let sub = "";
     try {
-      title = getCategoryTitle(getCategoryForMode(this.settings.mode));
-      sub = this.getModeSummaryText(false);
+      const pathStep = getHomeFirstPathStep()?.step;
+      title = pathStep ? getLearningPathStepTitle(pathStep) : getCategoryTitle(getCategoryForMode(this.settings.mode));
+      sub = pathStep ? getLearningPathStepSub(pathStep) : this.getModeSummaryText(false);
     } catch (_) {
       // Übungs-Kataloge noch nicht geladen: Zeile bleibt bis zum nächsten Aufruf unverändert
       return;
