@@ -32,10 +32,16 @@ const _pwaUpdateState = {
 function canApplyPwaUpdateNow() {
   if (isHearingComparisonActive()) return false;
   if (typeof isMusicalEncorePlaying === "function" && isMusicalEncorePlaying()) return false;
+  if (typeof isClosingMusicActive === "function" && isClosingMusicActive()) return false;
   if (typeof isListeningPauseActive === "function" && isListeningPauseActive()) return false;
+  if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return false;
+  if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) return false;
+  if (typeof _openMixMenuId !== "undefined" && _openMixMenuId) return false;
+  if (typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey) return false;
   if (typeof state !== "undefined" && state) {
     if (state.currentView && state.currentView !== "home") return false;
     if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
+    if (state.listenOnly?.active) return false;
     if (state.isPlaying || state.currentExercise?.pulseSession || state.metronome?.running) return false;
   }
   if (typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting)) return false;
@@ -45,6 +51,8 @@ function canApplyPwaUpdateNow() {
   if (typeof document !== "undefined") {
     const onboarding = document.getElementById("welcomeOnboarding");
     if (onboarding && !onboarding.classList.contains("hidden")) return false;
+    const toast = document.getElementById("appToast");
+    if (toast && toast.classList.contains("is-visible") && toast.classList.contains("has-action")) return false;
     if (typeof document.querySelector === "function" && document.querySelector(".modal-backdrop:not(.modal-hidden)")) {
       return false;
     }
@@ -188,6 +196,19 @@ function initPwaServiceWorker() {
       });
 
       reg.update().catch(() => {});
+
+      // Aktives Wissenspaket & Rechtstexte nach SW-Aktivierung im Runtime-Cache sichern, damit auch
+      // schon nach dem allerersten Online-Besuch der komplette Wissens-Hub offline bereitsteht.
+      if (navigator.serviceWorker.ready && typeof navigator.serviceWorker.ready.then === "function") {
+        navigator.serviceWorker.ready.then((readyReg) => {
+          const worker = readyReg?.active;
+          if (!worker || typeof worker.postMessage !== "function") return;
+          const lang = typeof state !== "undefined" && state?.settings?.language ? state.settings.language : "de";
+          const urls = ["./knowledge/dist/knowledge-de.js", "./legal.js"];
+          if (lang && lang !== "de") urls.push(`./knowledge/dist/knowledge-${lang}.js`);
+          try { worker.postMessage({ type: "WARM_RUNTIME", urls }); } catch (_) {}
+        }).catch(() => {});
+      }
     }).catch(() => {});
   };
   if (document.readyState === "complete") {
@@ -250,14 +271,11 @@ document.addEventListener("DOMContentLoaded", () => {
   bindGlobalPointerInputTracker();
   hydrateMascotStaticSlots();
   startMascotAmbientRotation();
-  // Scharfe HD-Posen für große Maskottchen (Startseite, Konto, Fenster) im Hintergrund nachladen
-  loadMascotHdBundle();
   if (typeof applyStaticDomLanguage === "function") {
     applyStaticDomLanguage(state.settings.language);
   }
-  // Wissenstexte der aktiven Sprache (außer DE/EN) nachladen; bis dahin gilt der englische Fallback
+  // Sprachpaket (außer DE/EN) sofort laden; Wissens- und HD-Maskottchen-Bundles erst nach dem Start (window.load)
   requestI18nLanguage(state.settings.language);
-  requestKnowledgeLanguage(state.settings.language);
   syncLanguageControls(state.settings.language);
   // Kopfzeilen-Titel steht statisch in index.html – beim Start passend zur Ansicht & Sprache setzen.
   state.updateHeaderSubtext();
@@ -267,7 +285,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   pickRandomQuote();
   state.updateQuickStartLabel();
-  renderKnowledgeHub();
+  if (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded()) {
+    renderKnowledgeHub();
+  }
   // Start-Aufgabe nur vorbereiten, nicht speichern (sonst wird beim Erststart der Willkommens-Assistent übersprungen)
   runWithoutProfilePersist(() => generateExercise());
 
@@ -636,6 +656,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Weiterüben-Zeile in der Hero-Karte der Startseite
   document.getElementById("quickStartBtn")?.addEventListener("click", () => {
+    if (launchHomeFirstPathStep()) return;
     state.exerciseReturnView = "home";
     switchView("exercise");
   });
@@ -1592,8 +1613,50 @@ document.addEventListener("DOMContentLoaded", () => {
   const initDroneMix = getActiveDroneMixSettings();
   audioEngine?.setPianoSoundProfile?.(initPianoPrefs.character, initPianoPrefs.instruments, initPianoPrefs.tone);
   audioEngine?.setDroneIntervalMix?.(initDroneMix.pad, initDroneMix.tone);
-  if (typeof audioEngine?.preload === "function") {
-    Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
+  // AudioContext + Faltungshall nicht synchron in DOMContentLoaded anlegen (~370 ms Freeze):
+  // Erst direkt nach dem ersten Frame vorbereiten; ein früher Nutzer-Tipp entsperrt weiterhin synchron.
+  const scheduleAudioPreload = () => {
+    if (typeof audioEngine?.preload === "function" && !audioEngine.preparePromise) {
+      Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
+    }
+  };
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(() => setTimeout(scheduleAudioPreload, 0));
+  } else {
+    setTimeout(scheduleAudioPreload, 0);
+  }
+  // Nach dem vollständigen Seitenstart (window.load) Wissenspaket der aktiven Sprache sowie HD-Maskottchen
+  // gestaffelt nachladen, damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen.
+  const schedulePostLoadEnhancements = () => {
+    setTimeout(() => {
+      requestKnowledgeLanguage(state.settings.language);
+    }, 0);
+    const startHdMascot = () => {
+      const runHd = () => {
+        if (typeof loadMascotHdBundle === "function") loadMascotHdBundle();
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(runHd, { timeout: 2500 });
+      } else {
+        setTimeout(runHd, 400);
+      }
+    };
+    setTimeout(() => {
+      const wave1 = audioEngine?.wave1SamplesPromise;
+      if (wave1 && typeof wave1.then === "function") {
+        Promise.race([
+          wave1.catch(() => {}),
+          new Promise(resolve => setTimeout(resolve, 2500))
+        ]).then(startHdMascot);
+      } else {
+        startHdMascot();
+      }
+    }, 900);
+  };
+  if (document.readyState === "complete") {
+    schedulePostLoadEnhancements();
+  } else {
+    window.addEventListener("load", schedulePostLoadEnhancements, { once: true });
   }
   // iOS Safari / WKWebView Audio-Unlock: aktiv bleiben bis AudioContext wirklich "running"
   // und AudioSession entsperrt sind (touchstart/pointerdown allein genügen auf iOS oft nicht).

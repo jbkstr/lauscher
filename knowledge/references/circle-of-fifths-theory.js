@@ -204,7 +204,7 @@ registerRenderers("circleOfFifthsTheory", {
           <li><strong>Break the “Only C &amp; G” Habit:</strong> Take any new lick, scale, or chord turnaround and move clockwise one step per day (<code>C → G → D → A</code>) or counter-clockwise through the horn-friendly flat keys (<code>F → B♭ → E♭ → A♭</code>). Within 12 days you’ve touched the entire keyboard or fretboard.</li>
           <li><strong>Listen to Circle-of-Fifths Sequences (<code>vi–ii–V–I</code>):</strong> Count backward toward 12 o’clock: each chord acts like a miniature dominant pulling into the next wedge! Hit play below to hear this magnetic gravity in C Major.</li>
           <li><strong>Borrow One Neighbor Color (Secondary Dominants):</strong> Playing in C Major and want extra lift before <code>G (V)</code>? Step one notch clockwise to pick up <code>F♯</code>, turning minor <code>ii (Dm)</code> into a bright <strong>D7 (V/V)</strong> pointing straight at G!</li>
-          <li><strong>Contrast Warm vs. Bright Pulls in Songs:</strong> Moving left around the wheel (<code>I → IV → bVII</code>) sounds grounded, soulful, and laid-back; climbing right (<code>I → V → V/V</code>) drives excitement and brightness forward.</li>
+          <li><strong>Contrast Warm vs. Bright Pulls in Songs:</strong> Moving left around the wheel (<code>I → IV → ♭VII</code>) sounds grounded, soulful, and laid-back; climbing right (<code>I → V → V/V</code>) drives excitement and brightness forward.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Hear Circle Gravity (Am–Dm–G7–C)</button>
@@ -310,7 +310,7 @@ registerRenderers("circleOfFifthsTheory", {
           <li><strong>Sortir du duo « Do &amp; Sol » :</strong> Prenez n’importe quelle phrase, gamme ou grille et décalez-la d’un cran horaire par jour (<code>Do → Sol → Ré → La</code>) ou dans les tonalités de vents (<code>Fa → Si♭ → Mi♭ → La♭</code>). En 12 jours, vous couvrez tout le manche ou tout le clavier.</li>
           <li><strong>Écouter les marches de quintes (<code>vi–ii–V–I</code>) :</strong> Comptez en reculant vers midi : chaque accord agit comme une mini-dominante attirée par la part suivante ! Lancez l’écoute ci-dessous pour ressentir cette gravité magnétique en Do majeur.</li>
           <li><strong>Emprunter une couleur voisine (Dominantes secondaires) :</strong> En Do majeur, vous voulez plus d’élan avant <code>Sol (V)</code> ? Empruntez le <code>Fa♯</code> du voisin de droite pour transformer le mineur <code>ii (Rém)</code> en un lumineux <strong>Ré7 (V/V)</strong> pointé droit vers Sol !</li>
-          <li><strong>Opposer appel chaleureux et envol lumineux :</strong> Tourner à gauche sur la roue (<code>I → IV → bVII</code>) donne une assise soul et posée ; grimper à droite (<code>I → V → V/V</code>) insuffle élan et luminosité.</li>
+          <li><strong>Opposer appel chaleureux et envol lumineux :</strong> Tourner à gauche sur la roue (<code>I → IV → ♭VII</code>) donne une assise soul et posée ; grimper à droite (<code>I → V → V/V</code>) insuffle élan et luminosité.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Écouter la gravité du cycle (Lam–Rém–Sol7–Do)</button>
@@ -416,7 +416,7 @@ registerRenderers("circleOfFifthsTheory", {
           <li><strong>Salir del dúo «Do &amp; Sol»:</strong> Toma cualquier frase, escala o progresión y desplázala un paso en sentido horario cada día (<code>Do → Sol → Re → La</code>) o por las tonalidades de viento (<code>Fa → Si♭ → Mi♭ → La♭</code>). En 12 días habrás recorrido todo el mástil o todo el teclado.</li>
           <li><strong>Escuchar las progresiones por quintas (<code>vi–ii–V–I</code>):</strong> Cuenta retrocediendo hacia las 12: ¡cada acorde actúa como una minidominante atraída por la porción siguiente! Pulsa el botón de abajo para sentir esa gravedad magnética en Do mayor.</li>
           <li><strong>Tomar prestado un color vecino (dominantes secundarias):</strong> En Do mayor, ¿quieres más impulso antes de <code>Sol (V)</code>? Toma prestado el <code>Fa♯</code> de la vecina de la derecha para convertir el menor <code>ii (Rem)</code> en un luminoso <strong>Re7 (V/V)</strong> que apunta directo a Sol.</li>
-          <li><strong>Contraponer llamada cálida y vuelo luminoso:</strong> Girar a la izquierda en la rueda (<code>I → IV → bVII</code>) da una base soul y asentada; subir a la derecha (<code>I → V → V/V</code>) insufla impulso y luminosidad.</li>
+          <li><strong>Contraponer llamada cálida y vuelo luminoso:</strong> Girar a la izquierda en la rueda (<code>I → IV → ♭VII</code>) da una base soul y asentada; subir a la derecha (<code>I → V → V/V</code>) insufla impulso y luminosidad.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Escuchar la gravedad del círculo (Lam–Rem–Sol7–Do)</button>
@@ -522,7 +522,7 @@ registerRenderers("circleOfFifthsTheory", {
           <li><strong>Uscire dal duo «Do &amp; Sol»:</strong> Prendi qualsiasi frase, scala o progressione e spostala di un passo in senso orario ogni giorno (<code>Do → Sol → Re → La</code>) oppure lungo le tonalità dei fiati (<code>Fa → Si♭ → Mi♭ → La♭</code>). In 12 giorni avrai esplorato l’intero manico o tutta la tastiera.</li>
           <li><strong>Ascoltare le progressioni per quinte (<code>vi–ii–V–I</code>):</strong> Torna indietro passo passo verso ore 12: ogni accordo agisce come una mini-dominante attratta dallo spicchio successivo! Premi il pulsante qui sotto per sentire questa gravità magnetica in Do maggiore.</li>
           <li><strong>Prendere in prestito un colore vicino (dominanti secondarie):</strong> In Do maggiore vuoi più slancio prima di <code>Sol (V)</code>? Prendi in prestito il <code>Fa♯</code> dalla vicina di destra per trasformare il minore <code>ii (Rem)</code> in un luminoso <strong>Re7 (V/V)</strong> che punta dritto a Sol.</li>
-          <li><strong>Mettere a confronto calore e slancio luminoso:</strong> Girare a sinistra sulla ruota (<code>I → IV → bVII</code>) dona una base soul e ben piantata; salire a destra (<code>I → V → V/V</code>) infonde slancio e luminosità.</li>
+          <li><strong>Mettere a confronto calore e slancio luminoso:</strong> Girare a sinistra sulla ruota (<code>I → IV → ♭VII</code>) dona una base soul e ben piantata; salire a destra (<code>I → V → V/V</code>) infonde slancio e luminosità.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Ascolta la gravità del circolo (Lam–Rem–Sol7–Do)</button>
@@ -628,7 +628,7 @@ registerRenderers("circleOfFifthsTheory", {
           <li><strong>Wyjdź poza „tylko C i G”:</strong> Weź dowolny nowy riff, skalę czy kadencję i przesuwaj ją każdego dnia o jeden sektor w prawo (<code>C → G → D → A</code>) albo w lewo przez dęte bemole (<code>F → B → Es → As</code>). W 12 dni opanujesz cały gryf lub klawiaturę.</li>
           <li><strong>Słuchaj sekwencji po kole (<code>vi–ii–V–I</code>):</strong> Odliczaj wstecz do godziny 12: każdy akord staje się małą dominantą ciągnącą do kolejnego sektora! Kliknij poniżej, by poczuć tę grawitację w C-dur.</li>
           <li><strong>Pożyczaj sąsiednią barwę (dominanty wtrącone):</strong> Grając w C-dur przed <code>G (V)</code>, zajrzyj krok w prawo po <code>Fis</code> i zmień molowe <code>ii (Dm)</code> w jasne <strong>D7 (V/V)</strong> prowadzące prosto w G!</li>
-          <li><strong>Kontrast ciepłych i jasnych kroków:</strong> Skok w lewo (<code>I → IV → bVII</code>) daje ciepły, soulowy, rozluźniony klimat; krok w prawo (<code>I → V → V/V</code>) wnosi blask i napęd.</li>
+          <li><strong>Kontrast ciepłych i jasnych kroków:</strong> Skok w lewo (<code>I → IV → ♭VII</code>) daje ciepły, soulowy, rozluźniony klimat; krok w prawo (<code>I → V → V/V</code>) wnosi blask i napęd.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Opadanie kwintowe (Am–Dm–G7–C)</button>
@@ -734,7 +734,7 @@ registerRenderers("circleOfFifthsTheory", {
           <li><strong>«Do &amp; Sol» ikilisinden kurtul:</strong> Herhangi bir cümleyi, diziyi veya yürüyüşü al ve her gün saat yönünde bir adım (<code>Do → Sol → Re → La</code>) ya da üflemeli tonları boyunca (<code>Fa → Si♭ → Mi♭ → La♭</code>) kaydır. 12 günde tüm klavyeyi veya gitar sapını keşfetmiş olursun.</li>
           <li><strong>Beşli yürüyüşlerini dinle (<code>vi–ii–V–I</code>):</strong> Saat 12'ye doğru adım adım geri gel: her akor bir sonraki dilime çekilen küçük bir dominant gibi davranır! Do majördeki bu manyetik çekimi duymak için aşağıdaki düğmeye bas.</li>
           <li><strong>Komşu bir renk ödünç al (ikincil dominantlar):</strong> Do majörde <code>Sol (V)</code> öncesinde daha fazla itiş mi istiyorsun? Sağ komşudan <code>Fa♯</code> ödünç alarak minör <code>ii (Rem)</code> akorunu doğrudan Sol'e bakan parlak bir <strong>Re7 (V/V)</strong> akoruna dönüştür.</li>
-          <li><strong>Sıcaklık ile parlak ivmeyi karşılaştır:</strong> Çarkta sola dönmek (<code>I → IV → bVII</code>) ayakları yere basan soul bir temel verir; sağa tırmanmak (<code>I → V → V/V</code>) ise enerji ve parlaklık katar.</li>
+          <li><strong>Sıcaklık ile parlak ivmeyi karşılaştır:</strong> Çarkta sola dönmek (<code>I → IV → ♭VII</code>) ayakları yere basan soul bir temel verir; sağa tırmanmak (<code>I → V → V/V</code>) ise enerji ve parlaklık katar.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Çember çekimini dinle (Lam–Rem–Sol7–Do)</button>
@@ -840,7 +840,7 @@ registerRenderers("circleOfFifthsTheory", {
           <li><strong>Вийди за межі «лише C і G»:</strong> Візьми будь-який новий риф, гаму або каданс і рухайся щодня на один сектор за стрілкою (<code>C → G → D → A</code>) або проти стрілки крізь духові бемолі (<code>F → B♭ → E♭ → A♭</code>). За 12 днів опануєш весь гриф або клавіатуру.</li>
           <li><strong>Слухай секвенції по колу (<code>vi–ii–V–I</code>):</strong> Рахуй назад до 12 години: кожен акорд стає маленькою домінантою, що тягне в наступний сектор! Натисни нижче, щоб відчути цю гравітацію в до мажорі.</li>
           <li><strong>Позичай сусідню барву (побічні домінанти):</strong> Граючи в C і бажаючи яскравішого підйому перед <code>G (V)</code>, загляни на крок за стрілкою по <code>F♯</code> і перетвори мінорний <code>ii (Dm)</code> на сяючий <strong>D7 (V/V)</strong> просто в G!</li>
-          <li><strong>Контраст теплих і яскравих зсувів:</strong> Крок ліворуч (<code>I → IV → bVII</code>) дає теплий, соуловий, розслаблений ґрув; крок праворуч (<code>I → V → V/V</code>) заряджає драйвом і світлом.</li>
+          <li><strong>Контраст теплих і яскравих зсувів:</strong> Крок ліворуч (<code>I → IV → ♭VII</code>) дає теплий, соуловий, розслаблений ґрув; крок праворуч (<code>I → V → V/V</code>) заряджає драйвом і світлом.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Тяжіння колом (Am–Dm–G7–C)</button>
@@ -946,7 +946,7 @@ registerRenderers("circleOfFifthsTheory", {
           <li><strong>«صرف C اور G» کی عادت توڑیں:</strong> کوئی بھی نئی دھن روزانہ ایک قدم آگے (<code>C → G → D → A</code>) یا فلیٹ سمت (<code>F → B♭ → E♭</code>) منتقل کریں۔</li>
           <li><strong>دائرے کی کشش (<code>vi–ii–V–I</code>) سنیں:</strong> ہر کارڈ اگلے خانے کے لیے ڈومیننٹ بن کر گھر کھینچتا ہے۔</li>
           <li><strong>پڑوسی رنگ ادھار لیں (سیکنڈری ڈومیننٹ):</strong> C میجر میں G سے پہلے ایک قدم دائیں سے F♯ لیں تو Dm روشن <strong>D7 (V/V)</strong> بن جاتا ہے!</li>
-          <li><strong>گرم بمقابلہ روشن رخ:</strong> بائیں جانب سفر (<code>I → IV → bVII</code>) سول فل اور پُرسکون، جبکہ دائیں چڑھاؤ (<code>I → V → V/V</code>) روشن اور جوش بھرا لگتا ہے۔</li>
+          <li><strong>گرم بمقابلہ روشن رخ:</strong> بائیں جانب سفر (<code>I → IV → ♭VII</code>) سول فل اور پُرسکون، جبکہ دائیں چڑھاؤ (<code>I → V → V/V</code>) روشن اور جوش بھرا لگتا ہے۔</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ دائرے کی کشش سنیں (Am–Dm–G7–C)</button>
@@ -1052,7 +1052,7 @@ registerRenderers("circleOfFifthsTheory", {
           <li><strong>تحرر من عادة «C وG فقط»:</strong> خذ أي جملة أو سلم أو تتابع وحرّكه يومياً خطوة واحدة مع عقارب الساعة (<code>C → G → D → A</code>) أو عكسها عبر مقامات النفخ (<code>F → B♭ → E♭ → A♭</code>). خلال 12 يوماً تكون قد أتقنت لوحة المفاتيح أو رقبة الجيتار كاملة.</li>
           <li><strong>استمع لتتابعات الخامسات (<code>vi–ii–V–I</code>):</strong> عُد تدريجياً نحو الساعة 12: يتصرف كل تآلف كمسيطرة صغيرة تجذبك إلى القطاع التالي! اضغط أدناه لسماع هذه الجاذبية المغناطيسية في C كبير.</li>
           <li><strong>استعر لوناً من الجار (المسيطرات الثانوية):</strong> هل تريد دفعاً أقوى قبل <code>G (V)</code> في C كبير؟ استعر <code>F♯</code> من الجار الأيمن لتحويل <code>ii (Dm)</code> الصغير إلى <strong>D7 (V/V)</strong> مشرق يشير مباشرة نحو G.</li>
-          <li><strong>قارن بين الدفء والاندفاع المشرق:</strong> التحرك يساراً في الدائرة (<code>I → IV → bVII</code>) يمنح أساساً دافئاً وراسخاً؛ أما الصعود يميناً (<code>I → V → V/V</code>) فيضاعف الحماس والإشراق.</li>
+          <li><strong>قارن بين الدفء والاندفاع المشرق:</strong> التحرك يساراً في الدائرة (<code>I → IV → ♭VII</code>) يمنح أساساً دافئاً وراسخاً؛ أما الصعود يميناً (<code>I → V → V/V</code>) فيضاعف الحماس والإشراق.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ استمع لجاذبية الدائرة (Am–Dm–G7–C)</button>

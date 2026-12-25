@@ -563,6 +563,7 @@ function playTabSymbolsEarExercise(ex, keepPromptLooping) {
   }
   const play = () => playTabSymbolEarTarget(ex, {
     onEnd: () => {
+      if (isExerciseTutorialRunning()) return onExerciseTutorialPlaybackEnded(ex);
       if (!keepPromptLooping?.() || ex.isSolved) return;
       const { playbackId } = audioEngine;
       audioEngine.registerTimer(() => {

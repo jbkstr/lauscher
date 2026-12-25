@@ -775,7 +775,7 @@ function getLocalizedDegreeDef(degKey) {
   // romanNumeral behält die Stufenbezeichnung für Erklärtexte.
   if (def && typeof formatDegreeDisplaySymbol === "function") {
     const shown = formatDegreeDisplaySymbol(degKey, def.roman);
-    return { ...def, romanNumeral: def.roman, roman: shown };
+    return { ...def, short: addCaptionBreak(getDegreeCaption(degKey) || def.short), romanNumeral: def.roman, roman: shown };
   }
   return def;
 }

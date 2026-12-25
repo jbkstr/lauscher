@@ -133,6 +133,10 @@ const SUITES = {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
     files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js"]
   },
+  "note-names": {
+    title: "Tonnamen: richtiger Stammton in Intervallen, Akkorden, Leitern, Melodien, Werkzeugen und Rückschau",
+    files: ["js/music-utils.js", "js/generators.js", "js/midi-play.js", "js/freeplay.js", "js/fretboard.js", "js/piano-guide.js", "js/exercises.js", "js/exam.js", "js/interval-help.js"]
+  },
   "cadence": {
     title: "Kadenzen: Schlussarten, Umkehrungen & Funktionssymbole",
     files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]

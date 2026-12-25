@@ -432,7 +432,7 @@ function bindTabChordsKeys() {
 // ---------- Klang ----------
 
 /** follow: Die Markierung läuft im Tab mit. Rückgabe: Dauer in ms */
-function playTabChordsBeats(beats, { follow = false } = {}) {
+function playTabChordsBeats(beats, { follow = false, onEnd = null } = {}) {
   state.isPlaying = true;
   updatePlayButtonUI(true);
   const showBeat = index => {
@@ -445,6 +445,7 @@ function playTabChordsBeats(beats, { follow = false } = {}) {
     if (audioEngine.playbackId !== playbackId) return;
     state.isPlaying = false;
     updatePlayButtonUI(false);
+    onEnd?.();
   }, durationMs);
   return durationMs;
 }
@@ -452,7 +453,7 @@ function playTabChordsBeats(beats, { follow = false } = {}) {
 /** Hauptknopf „Akkord anhören“: der Tab, wie er dasteht. Nach der Lösung bleibt die Aufgabe dann stehen. */
 function playTabChordsExercise({ ex }) {
   if (ex.isSolved) holdTabExercise(ex);
-  playTabChordsBeats(getTabChordsBeats(ex), { follow: true });
+  playTabChordsBeats(getTabChordsBeats(ex), { follow: true, onEnd: () => onExerciseTutorialPlaybackEnded(ex) });
 }
 
 /** „Deine Wahl“ und „Gesucht“ */

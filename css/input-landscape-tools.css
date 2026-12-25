@@ -6168,6 +6168,11 @@ html.is-pinch-zoomed .view-container {
   font-size: 0.66rem;
 }
 
+/* „Heses“ und „Gisis“ mit etwas Luft zum Tastenrand */
+.pg-kb .freeplay-kb-white-label.is-long {
+  font-size: 0.58rem;
+}
+
 /* Rollenfarben (auch im Dark Mode eindeutig): Grundton Pfirsich, Akkord-/Leiterton Salbei, Charakterton Flieder */
 .pg-kb .freeplay-kb-white.is-active {
   background: linear-gradient(180deg, var(--sage) 0%, var(--sage-soft) 100%);

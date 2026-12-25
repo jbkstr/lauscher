@@ -337,8 +337,8 @@ function syncMelodyHeaderAndPromptUI(ex = state.currentExercise) {
 // Ungelöste Töne verraten keine Tonhöhe: Sie stehen als Rhythmus-Notenköpfe (Schrägstrich) auf der
 // Mittellinie – im Diktat sogar ohne Hals, bis der Notenwert gelöst ist. Erst gelöste Töne rücken an
 // ihre echte Position, darunter erscheint die Solfège-Silbe.
-const MELODY_DEGREE_INDEX = { Do_low: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, La: 5, Le: 5, Ti: 6, Do_high: 7 };
-const MELODY_SYLLABLE_DEGREE = { Do: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, So: 4, La: 5, Le: 5, Ti: 6, Si: 6 };
+const MELODY_DEGREE_INDEX = { Do_low: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, La: 5, Le: 5, Ti: 6, Te: 6, Do_high: 7 };
+const MELODY_SYLLABLE_DEGREE = { Do: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, So: 4, La: 5, Le: 5, Ti: 6, Te: 6, Si: 6 };
 const MELODY_STAFF_WIDTH = 360;
 
 // Generalvorzeichen der Dur-Parallele. Die Grundtöne Db/Ab heißen in Moll cis/gis.
@@ -381,6 +381,12 @@ function spellMelodyPitch(midi, degreeIdx, notationKey, clefId = "treble") {
   const keyAcc = getKeySignatureAccidentalForLetter(keySig, letter);
   const shownAccidental = acc === keyAcc ? 0 : acc === 2 ? "double-sharp" : acc || "nat";
   return { staffStep, letter, octave, accidental: acc, shownAccidental, ledgerCount: getLedgerLinesForStep(staffStep).length };
+}
+
+/** Tonname in der Tonart der Aufgabe, geschrieben wie im Notensystem: Re in h-Moll ist Cis, der Leitton in gis-Moll Fisis. */
+function getKeyNoteName(ex, midi, degreeIdx, withOctave = false) {
+  const { letter } = spellMelodyPitch(midi, degreeIdx, getMelodyNotationKey(ex));
+  return spellMidiOnLetter(midi, SPELLED_NOTE_LETTERS.indexOf(letter), withOctave);
 }
 
 // Violin- oder Bassschlüssel – je nachdem, wo die Melodie mit weniger Hilfslinien auskommt
@@ -1553,7 +1559,7 @@ function syncExerciseTransportButtons(ex, flags) {
       if (tonicRefBtn) tonicRefBtn.title = `${tr("Einleitende Kadenz anhören", "Hear intro cadence")} · ${ex.keyName}`;
     } else {
       if (tonicRefLabel) tonicRefLabel.textContent = tr("Tonika", "Tonic");
-      if (tonicRefBtn) tonicRefBtn.title = `${tr("Grundton anhören", "Hear tonic")} · ${ex.keyName}`;
+      if (tonicRefBtn) tonicRefBtn.title = `${tr("Tonika abspielen", "Play tonic chord")} · ${ex.keyName}`;
     }
   } else if (isRhythmMeter) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Viertel-Puls", "Quarter Pulse");
@@ -2395,7 +2401,7 @@ function renderUI() {
 }
 
 const EXERCISE_BTN_GRID_MODE_CLASSES = Object.freeze([
-  "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-cadence-endings", "grid-notation-symbols",
+  "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-cadence", "grid-cadence-endings", "grid-notation-symbols",
   "grid-theory", "grid-chord-combo", "has-interval-help", "is-svg-choices", "is-flow-choices",
   "voice-listening-grid", "cadence-dict-grid", "melody-dict-grid", "tv-dict-grid", "dictation-grid",
   "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid", "tab-string-grid",
@@ -2431,6 +2437,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   const isChoiceGridMode = isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type);
   btnGrid.classList.toggle("grid-intervals", isInterval && !isChoiceGridMode);
   btnGrid.classList.toggle("grid-chords", isChordMode(ex.type) || isNotationChordChoice || isRhythmGroove || isProd || isModes);
+  btnGrid.classList.toggle("grid-cadence", isCadence && !isCadenceEnding);
   btnGrid.classList.toggle("grid-cadence-endings", isCadenceEnding);
   btnGrid.classList.toggle("grid-notation-symbols", isChoiceGridMode);
   btnGrid.classList.toggle("is-svg-choices", isNotationSymbols && ex.promptKind === "meaning-to-symbol");

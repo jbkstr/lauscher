@@ -69,7 +69,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>Stufe 1 – Basis (I–V / i–V):</strong> Die vier Grundpfeiler: in Dur <code>I, IV, V, vi</code>, in Moll <code>i, iv, V, VI</code>.</li>
         <li><strong>Stufe 2 – Diatonisch (ii–vi / ii°–VII):</strong> Alle leitereigenen Hauptstufen (in Dur inkl. <code>ii</code> &amp; <code>iii</code>; in Moll inkl. <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Stufe 3 – Erweitert (V/V / N6):</strong> Neben <code>V7</code> und Zwischendominante <code>V/V</code> taucht in Moll der Neapolitaner <code>N6</code> auf.</li>
-        <li><strong>Stufe 4 – Jazz &amp; Tritone (bII7 / iiø7):</strong> Voller Umfang bis hin zu Tritonussubstitution <code>bII7</code> sowie Moll-<code>ii–V</code> (<code>iiø7</code>).</li>
+        <li><strong>Stufe 4 – Jazz &amp; Tritone (♭II7 / iiø7):</strong> Voller Umfang bis hin zu Tritonussubstitution <code>♭II7</code> sowie Moll-<code>ii–V</code> (<code>iiø7</code>).</li>
         <li><strong>Stufe 5 – Umkehrungen (I⁶, I⁶₄–V, V⁶₅ …):</strong> Akkord <em>und</em> Stellung bestimmen: Sextakkorde (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), Quintsextakkorde (<code>ii⁶₅</code>, <code>V⁶₅</code>) und der Quartsextvorhalt <code>I⁶₄</code> vor der Dominante – im vierstimmigen Satz mit geführter Bassstimme (Moll: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
 
@@ -112,7 +112,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>Level 1 – Basics (I–V / i–V):</strong> The four core pillars: <code>I, IV, V, vi</code> in Major, or <code>i, iv, V, VI</code> in Minor.</li>
         <li><strong>Level 2 – Diatonic (ii–vi / ii°–VII):</strong> All diatonic scale degrees (Major adds <code>ii</code> &amp; <code>iii</code>; Minor includes <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Level 3 – Extended (V/V / N6):</strong> Adds Dominant 7th (<code>V7</code>) and secondary dominant <code>V/V</code>, plus the Neapolitan chord <code>N6</code> in Minor.</li>
-        <li><strong>Level 4 – Jazz &amp; Tritone (bII7 / iiø7):</strong> Full harmonic palette up to tritone substitution <code>bII7</code> and Minor <code>ii–V</code> (<code>iiø7</code>).</li>
+        <li><strong>Level 4 – Jazz &amp; Tritone (♭II7 / iiø7):</strong> Full harmonic palette up to tritone substitution <code>♭II7</code> and Minor <code>ii–V</code> (<code>iiø7</code>).</li>
         <li><strong>Level 5 – Inversions (I⁶, I⁶₄–V, V⁶₅ …):</strong> Name the chord <em>and</em> its position: first inversions (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), six-five chords (<code>ii⁶₅</code>, <code>V⁶₅</code>) and the cadential six-four <code>I⁶₄</code> before the dominant – in four-part writing with a moving bass line (minor: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
 
@@ -155,7 +155,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>Niveau 1 – Bases (I–V / i–V) :</strong> Les quatre piliers essentiels : <code>I, IV, V, vi</code> en majeur ou <code>i, iv, V, VI</code> en mineur.</li>
         <li><strong>Niveau 2 – Diatonique (ii–vi / ii°–VII) :</strong> Tous les degrés diatoniques principaux (majeur avec <code>ii</code> &amp; <code>iii</code> ; mineur avec <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Niveau 3 – Enrichi (V/V / N6) :</strong> Introduit <code>V7</code>, la dominante secondaire <code>V/V</code> ainsi que l’accord napolitain <code>N6</code> en mineur.</li>
-        <li><strong>Niveau 4 – Jazz &amp; Triton (bII7 / iiø7) :</strong> Vocabulaire complet jusqu’à la substitution tritonique <code>bII7</code> et le <code>ii–V</code> mineur (<code>iiø7</code>).</li>
+        <li><strong>Niveau 4 – Jazz &amp; Triton (♭II7 / iiø7) :</strong> Vocabulaire complet jusqu’à la substitution tritonique <code>♭II7</code> et le <code>ii–V</code> mineur (<code>iiø7</code>).</li>
         <li><strong>Niveau 5 – Renversements (I⁶, I⁶₄–V, V⁶₅ …) :</strong> nommer l’accord <em>et</em> sa position : accords de sixte (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), accords de quinte et sixte (<code>ii⁶₅</code>, <code>V⁶₅</code>) et la quarte et sixte de cadence <code>I⁶₄</code> avant la dominante – à quatre voix avec une basse conduite (mineur : <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
 
@@ -198,7 +198,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>Nivel 1 – Bases (I–V / i–V):</strong> Los cuatro pilares esenciales: <code>I, IV, V, vi</code> en mayor o <code>i, iv, V, VI</code> en menor.</li>
         <li><strong>Nivel 2 – Diatónico (ii–vi / ii°–VII):</strong> Todos los grados diatónicos principales (mayor con <code>ii</code> &amp; <code>iii</code>; menor con <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Nivel 3 – Ampliado (V/V / N6):</strong> Introduce <code>V7</code>, la dominante secundaria <code>V/V</code> y el acorde napolitano <code>N6</code> en menor.</li>
-        <li><strong>Nivel 4 – Jazz &amp; tritono (bII7 / iiø7):</strong> Vocabulario completo hasta la sustitución tritonal <code>bII7</code> y el <code>ii–V</code> menor (<code>iiø7</code>).</li>
+        <li><strong>Nivel 4 – Jazz &amp; tritono (♭II7 / iiø7):</strong> Vocabulario completo hasta la sustitución tritonal <code>♭II7</code> y el <code>ii–V</code> menor (<code>iiø7</code>).</li>
         <li><strong>Nivel 5 – Inversiones (I⁶, I⁶₄–V, V⁶₅ …):</strong> nombra el acorde <em>y</em> su posición: acordes de sexta (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), de quinta y sexta (<code>ii⁶₅</code>, <code>V⁶₅</code>) y el seis-cuatro cadencial <code>I⁶₄</code> antes de la dominante, a cuatro voces con línea de bajo conducida (menor: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
 
@@ -241,7 +241,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>Livello 1 – Basi (I–V / i–V):</strong> I quattro pilastri essenziali: <code>I, IV, V, vi</code> in maggiore oppure <code>i, iv, V, VI</code> in minore.</li>
         <li><strong>Livello 2 – Diatonico (ii–vi / ii°–VII):</strong> Tutti i gradi diatonici principali (maggiore con <code>ii</code> &amp; <code>iii</code>; minore con <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Livello 3 – Esteso (V/V / N6):</strong> Introduce <code>V7</code>, la dominante secondaria <code>V/V</code> e l’accordo napoletano <code>N6</code> in minore.</li>
-        <li><strong>Livello 4 – Jazz &amp; tritono (bII7 / iiø7):</strong> Vocabolario completo fino alla sostituzione di tritono <code>bII7</code> e al <code>ii–V</code> minore (<code>iiø7</code>).</li>
+        <li><strong>Livello 4 – Jazz &amp; tritono (♭II7 / iiø7):</strong> Vocabolario completo fino alla sostituzione di tritono <code>♭II7</code> e al <code>ii–V</code> minore (<code>iiø7</code>).</li>
         <li><strong>Livello 5 – Rivolti (I⁶, I⁶₄–V, V⁶₅ …):</strong> riconosci l’accordo <em>e</em> la posizione: accordi di sesta (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), di quinta e sesta (<code>ii⁶₅</code>, <code>V⁶₅</code>) e la quarta e sesta di cadenza <code>I⁶₄</code> prima della dominante – a quattro voci con basso condotto (minore: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
 
@@ -284,7 +284,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>Poziom 1 — Podstawy (I–V / i–V):</strong> Cztery filary: w dur <code>I, IV, V, vi</code>, w moll <code>i, iv, V, VI</code>.</li>
         <li><strong>Poziom 2 — Diatonika (ii–vi / ii°–VII):</strong> Wszystkie główne stopnie skali (w dur także <code>ii</code> i <code>iii</code>; w moll <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Poziom 3 — Rozszerzony (V/V / N6):</strong> Dochodzą <code>V7</code>, dominanta wtrącona <code>V/V</code> oraz w moll akord neapolitański <code>N6</code>.</li>
-        <li><strong>Poziom 4 — Jazz i tryton (bII7 / iiø7):</strong> Pełny zakres aż po substytut trytonowy <code>bII7</code> oraz molowe <code>ii–V</code> (<code>iiø7</code>).</li>
+        <li><strong>Poziom 4 — Jazz i tryton (♭II7 / iiø7):</strong> Pełny zakres aż po substytut trytonowy <code>♭II7</code> oraz molowe <code>ii–V</code> (<code>iiø7</code>).</li>
         <li><strong>Poziom 5 — Przewroty (I⁶, I⁶₄–V, V⁶₅ …):</strong> rozpoznaj akord <em>i</em> jego przewrót: akordy sekstowe (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), kwintsekstowe (<code>ii⁶₅</code>, <code>V⁶₅</code>) i kwartsekstakord kadencyjny <code>I⁶₄</code> przed dominantą – czterogłosowo z prowadzoną linią basu (moll: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
 
@@ -327,7 +327,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>Seviye 1 – Temeller (I–V / i–V):</strong> Dört temel dayanak: majörde <code>I, IV, V, vi</code> veya minörde <code>i, iv, V, VI</code>.</li>
         <li><strong>Seviye 2 – Diyatonik (ii–vi / ii°–VII):</strong> Tüm ana diyatonik dereceler (majörde <code>ii</code> &amp; <code>iii</code>; minörde <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Seviye 3 – Genişletilmiş (V/V / N6):</strong> <code>V7</code>, ikincil dominant <code>V/V</code> ve minörde Napoliten akor <code>N6</code> eklenir.</li>
-        <li><strong>Seviye 4 – Caz &amp; triton (bII7 / iiø7):</strong> Triton ikamesi <code>bII7</code> ve minör <code>ii–V</code> (<code>iiø7</code>) dahil tam sözlük.</li>
+        <li><strong>Seviye 4 – Caz &amp; triton (♭II7 / iiø7):</strong> Triton ikamesi <code>♭II7</code> ve minör <code>ii–V</code> (<code>iiø7</code>) dahil tam sözlük.</li>
         <li><strong>Seviye 5 – Çevrimler (I⁶, I⁶₄–V, V⁶₅ …):</strong> Akoru <em>ve</em> pozisyonunu bul: altılı akorlar (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), beşli-altılı akorlar (<code>ii⁶₅</code>, <code>V⁶₅</code>) ve dominanttan önce kadans altı-dörtlüsü <code>I⁶₄</code> – yönlendirilmiş bas hattıyla dört sesli yazı (minör: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
 
@@ -370,7 +370,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>Рівень 1 — Основа (I–V / i–V):</strong> Чотири головні опори: у мажорі <code>I, IV, V, vi</code>, у мінорі <code>i, iv, V, VI</code>.</li>
         <li><strong>Рівень 2 — Діатоніка (ii–vi / ii°–VII):</strong> Усі основні діатонічні ступені (у мажорі також <code>ii</code> та <code>iii</code>; у мінорі <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Рівень 3 — Розширені (V/V / N6):</strong> Додаються <code>V7</code>, побічна домінанта <code>V/V</code> та неаполітанський акорд <code>N6</code> у мінорі.</li>
-        <li><strong>Рівень 4 — Джаз і тритонова заміна (bII7 / iiø7):</strong> Повний арсенал до тритонової заміни <code>bII7</code> і мінорного <code>ii–V</code> (<code>iiø7</code>).</li>
+        <li><strong>Рівень 4 — Джаз і тритонова заміна (♭II7 / iiø7):</strong> Повний арсенал до тритонової заміни <code>♭II7</code> і мінорного <code>ii–V</code> (<code>iiø7</code>).</li>
         <li><strong>Рівень 5 — Обернення (I⁶, I⁶₄–V, V⁶₅ …):</strong> визнач акорд <em>і</em> його обернення: секстакорди (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), квінтсекстакорди (<code>ii⁶₅</code>, <code>V⁶₅</code>) і кадансовий квартсекстакорд <code>I⁶₄</code> перед домінантою – чотириголосно з ведучою басовою лінією (мінор: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
 
@@ -413,7 +413,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>لیول 1 – بنیادی ستون (I–V / i–V):</strong> چار کلیدی ستون: میجر میں <code>I, IV, V, vi</code> اور مائنر میں <code>i, iv, V, VI</code>۔</li>
         <li><strong>لیول 2 – ڈایاٹونک (ii–vi / ii°–VII):</strong> تمام ڈایاٹونک درجات (میجر میں <code>ii</code> اور <code>iii</code>؛ مائنر میں <code>ii°, III, v, V, VII</code>)۔</li>
         <li><strong>لیول 3 – توسیعی (V/V / N6):</strong> <code>V7</code>، سیکنڈری ڈومیننٹ <code>V/V</code> اور مائنر میں نیپولٹن <code>N6</code> شامل۔</li>
-        <li><strong>لیول 4 – جاز اور ٹرائی ٹون (bII7 / iiø7):</strong> ٹرائی ٹون متبادل <code>bII7</code> اور مائنر <code>ii–V</code> (<code>iiø7</code>) تک مکمل ذخیرہ۔</li>
+        <li><strong>لیول 4 – جاز اور ٹرائی ٹون (⁦♭II7 / iiø7⁩):</strong> ٹرائی ٹون متبادل <code>♭II7</code> اور مائنر <code>ii–V</code> (<code>iiø7</code>) تک مکمل ذخیرہ۔</li>
         <li><strong>لیول 5 – اُلٹاؤ (I⁶، I⁶₄–V، V⁶₅ …):</strong> کارڈ <em>اور</em> اس کی پوزیشن پہچانیں: سکستھ کارڈز (<code>I⁶</code>، <code>ii⁶</code>، <code>V⁶</code>)، فِفتھ-سکستھ کارڈز (<code>ii⁶₅</code>، <code>V⁶₅</code>) اور ڈومیننٹ سے پہلے کیڈنشل سکس-فور <code>I⁶₄</code> – رواں باس لائن کے ساتھ چار آوازی ترتیب میں (مائنر: <code>i⁶</code>، <code>ii°⁶</code>، <code>iiø⁶₅</code> …)۔</li>
       </ul>
 
@@ -456,7 +456,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>المستوى 1 – الأساسيات (I–V / i–V):</strong> الركائز الأربع الأساسية: <code>I, IV, V, vi</code> في الكبير، أو <code>i, iv, V, VI</code> في الصغير.</li>
         <li><strong>المستوى 2 – الدياتوني (ii–vi / ii°–VII):</strong> جميع درجات السلم الدياتونية (يضيف الكبير <code>ii</code> و <code>iii</code>؛ ويشمل الصغير <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>المستوى 3 – الموسّع (V/V / N6):</strong> يضيف الدومينانت السباعي (<code>V7</code>) والدومينانت الثانوي <code>V/V</code>، إضافةً إلى التآلف النابولي <code>N6</code> في الصغير.</li>
-        <li><strong>المستوى 4 – الجاز والترايتون (bII7 / iiø7):</strong> اللوحة الهارمونية الكاملة وصولاً إلى استبدال الترايتون <code>bII7</code> وتتابع <code>ii–V</code> الصغير (<code>iiø7</code>).</li>
+        <li><strong>المستوى 4 – الجاز والترايتون (⁦♭II7 / iiø7⁩):</strong> اللوحة الهارمونية الكاملة وصولاً إلى استبدال الترايتون <code>♭II7</code> وتتابع <code>ii–V</code> الصغير (<code>iiø7</code>).</li>
         <li><strong>المستوى 5 – الانقلابات (I⁶ وI⁶₄–V وV⁶₅ …):</strong> حدّد التآلف <em>و</em>وضعه: تآلفات السادسة (<code>I⁶</code>، <code>ii⁶</code>، <code>V⁶</code>)، وتآلفات الخامسة والسادسة (<code>ii⁶₅</code>، <code>V⁶₅</code>)، والسادسة والرابعة القفلية <code>I⁶₄</code> قبل المسيطر – بكتابة رباعية الأصوات مع خط باص متحرك (في الصغير: <code>i⁶</code>، <code>ii°⁶</code>، <code>iiø⁶₅</code> …).</li>
       </ul>
 

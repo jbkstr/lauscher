@@ -267,7 +267,7 @@ function renderJazzProgression({ ex }) {
   document.getElementById("targetBarBadge").textContent = tf("{n} Akkorde", "{n} chords", { n: ex.degrees.length });
   document.getElementById("moduleKeyBtn").classList.toggle("hidden", Boolean(ex.isTutorialDemo));
   document.getElementById("inputPromptText").textContent = resolved ? tr("Lösung", "Solution")
-    : wrong ? tf("Korrigiere Akkord {n}", "Correct chord {n}", { n: pos + 1 })
+    : wrong ? tf("Korrigiere Akkord {n}", "Check chord {n}", { n: pos + 1 })
     : tf("Welcher Akkord an Stelle {n}?", "Which chord at position {n}?", { n: pos + 1 });
   document.getElementById("tonicRefRow").classList.remove("hidden");
   const tonic = document.getElementById("tonicRefBtn");

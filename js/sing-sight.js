@@ -49,7 +49,7 @@ function buildSingSightPhrase(level, key, degrees, voice) {
     }
   }
   const { tonic, notes } = candidates.sort((a, b) => a.cost - b.cost)[0];
-  const info = { keyCode: root, keyName: notationKeyLabel(sig, minor), preferFlat: sig === "F" };
+  const info = { keyCode: root, keyName: notationKeyLabel(sig, minor) };
   const ex = makeSingPhrase("sing-sight", level, getSingSightLevelLabel(level), tonic.midi,
     minor ? "naturalMinor" : "major", info, notes.map(n => n.midi), notes.map(n => n.shortName));
   ex.singTask.promptKind = "start-note";

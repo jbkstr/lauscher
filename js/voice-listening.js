@@ -1266,9 +1266,22 @@ function renderVoiceListeningExercise({ ex = state.currentExercise } = {}) {
 
   syncVoiceListeningActionButtons(ex);
   renderVoiceListeningModulePanel(ex);
+  if (!state.isPlaying) renderVoiceListeningStage(ex);
 
-  if (!ex.isSolved && !state.isPlaying) {
-    const voiceName = getVoiceListeningVoiceName(ex.targetVoiceId);
+  bindVoiceListeningKeyboardShortcuts();
+}
+
+/** Bühne, solange nichts klingt: vor dem Abspielen und nach einem Stopp (aus resetCentralStage) */
+function renderVoiceListeningStage(ex) {
+  const voiceName = getVoiceListeningVoiceName(ex.targetVoiceId);
+  setCentralStageMode("stage-idle");
+  if (ex.isSolved) {
+    setVoiceListeningStageText(
+      `${tr("ZIELSTIMME", "TARGET VOICE")} · ${ex.keyName}`,
+      `${voiceName} · ${ex.targetItem.symbol}`,
+      tr("Vergleiche jetzt den ganzen Satz mit der Zielstimme.", "Now compare the full texture with the target voice.")
+    );
+  } else {
     setVoiceListeningStageText(
       `${tr("ZIELSTIMME", "TARGET VOICE")} · ${ex.keyName}`,
       voiceName,
@@ -1277,8 +1290,7 @@ function renderVoiceListeningExercise({ ex = state.currentExercise } = {}) {
         : tr("Höre zuerst den ganzen Satz und wähle dann A, B oder C.", "Listen to the full texture first, then choose A, B, or C.")
     );
   }
-
-  bindVoiceListeningKeyboardShortcuts();
+  renderStageStreakUI();
 }
 
 function evaluateVoiceListeningAnswer(ex, selectedKey, btnElement, options = {}) {

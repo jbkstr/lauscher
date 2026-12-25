@@ -323,6 +323,18 @@ module.exports = (t) => {
     assert.deepStrictEqual(issues, [], "tr()/tf()-Probleme:\n  " + issues.join("\n  "));
   });
 
+  t.test("Wortwahl: „Korrigiere“ heißt nie „Correct …“, unbewertetes Üben nie „fehlerfrei“", { tier: "fast", isolate: false }, () => {
+    const pairs = [];
+    for (const rel of fs.readdirSync(path.join(ROOT, "js")).filter(name => name.endsWith(".js"))) {
+      const src = fs.readFileSync(path.join(ROOT, "js", rel), "utf8");
+      for (const m of src.matchAll(/\bt[rf]\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"/g)) pairs.push({ rel, de: m[1], en: m[2] });
+    }
+    assert.ok(pairs.length > 3000, `nur ${pairs.length} Texte gefunden`);
+    // Nach einem Fehler liest sich „Correct chord 1“ wie ein Lob
+    assert.deepEqual(pairs.filter(p => /^Korrigier/.test(p.de) && /^Correct\b/.test(p.en)), []);
+    assert.deepEqual(pairs.filter(p => /fehlerfrei/i.test(p.de) && /no penalt|freely/i.test(p.en)), []);
+  });
+
   t.test("Kompilierte Sprachpakete (i18n/dist) tragen dieselben Platzhalter wie die Quellen", { tier: "standard", isolate: false }, () => {
     // Fängt einen vergessenen build-i18n.py-Lauf nach einer Platzhalter-Korrektur ab (check-project prüft nur den Stand als Ganzes)
     const distDir = path.join(ROOT, "i18n", "dist");

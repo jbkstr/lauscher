@@ -2535,17 +2535,27 @@ function bindTunerControls() {
     playTunerReference(getTunerReferenceMidi());
   });
   if (typeof ResizeObserver === "function") {
-    const gauge = document.getElementById("tunerGauge");
-    if (gauge) new ResizeObserver(() => updateTunerGaugeViewBox()).observe(gauge);
-    const strobe = document.getElementById("tunerStrobe");
-    if (strobe) new ResizeObserver(() => drawTunerStrobe(0)).observe(strobe);
-    // Ruhe-Spektrum neu zeichnen, wenn die Canvas ihre Größe ändert – auch beim Wiedereinblenden,
-    // nachdem die Verdichtung im flachen Hoch-/Querformat sie ausgeblendet hatte (läuft der Tuner,
-    // zeichnet die Mess-Schleife ohnehin jedes Bild neu)
-    const spectrum = document.getElementById("tunerSpectrum");
-    if (spectrum) new ResizeObserver(() => {
-      if (!_tuner.running) drawTunerSpectrum(0, null, false);
-    }).observe(spectrum);
+    if (Array.isArray(_tuner.resizeObservers)) {
+      _tuner.resizeObservers.forEach(ro => ro.disconnect());
+    }
+    _tuner.resizeObservers = [];
+    let resizeRafId = 0;
+    const scheduleTunerResizeRedraw = () => {
+      if (resizeRafId) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = 0;
+        updateTunerGaugeViewBox();
+        drawTunerStrobe(0);
+        if (!_tuner.running) drawTunerSpectrum(0, null, false);
+      });
+    };
+    // Ruhe-Spektrum, Skala & Strobe gebündelt per rAF neu zeichnen (verhindert ResizeObserver-Schleifenwarnungen)
+    const ro = new ResizeObserver(scheduleTunerResizeRedraw);
+    ["tunerGauge", "tunerStrobe", "tunerSpectrum"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) ro.observe(el);
+    });
+    _tuner.resizeObservers.push(ro);
   } else {
     window.addEventListener("resize", () => {
       updateTunerGaugeViewBox();

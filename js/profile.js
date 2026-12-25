@@ -407,6 +407,7 @@ function renderHomeQuickMixBar() {
 function markPracticeStarted() {
   if (!state.profile || state.profile.hasPracticed !== false) return;
   state.profile.hasPracticed = true;
+  rememberPracticeProgress();
   saveUserProfile(state.profile);
   state.updateQuickStartLabel();
 }
@@ -506,7 +507,8 @@ function syncHomeFocusHighlights() {
   }
 }
 
-// Einstieg für neue Nutzer: Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
+// Einstieg für neue Nutzer ohne Lernpfad (mit Pfad: getHomeFirstPathStep in js/learning-paths.js):
+// Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
 // mit Stufe 1 des ersten Schwerpunkts statt mit dem App-Standard (Kadenzen). Allround → Intervalle aufwärts,
 // wie der empfohlene Startpunkt im Onboarding.
 const HOME_FRESH_START_BY_CATEGORY = {
@@ -522,11 +524,11 @@ const HOME_FRESH_START_BY_CATEGORY = {
 
 function applyHomeFreshStartSuggestion() {
   const profile = state?.profile;
-  if (!profile || profile.hasPracticed !== false || state.exam?.active) return;
-  // Vor der ersten Übung lässt sich eine Übung nur im Onboarding bewusst wählen („Empfohlener Startpunkt“).
-  // Der App-Standard „cadence“ wird beim Start automatisch als Übungsstand gemerkt und zählt nicht als Wahl.
+  if (!profile || state.exam?.active) return;
+  // Gemerkt wird eine Übung erst, wenn sie geöffnet, in den Kategorien eingestellt oder im Onboarding als
+  // „Empfohlener Startpunkt“ gewählt wurde. Ältere Versionen merkten sich schon beim Start den App-Standard „cadence“.
   const savedMode = profile.practice?.mode;
-  if (savedMode && savedMode !== "cadence") return;
+  if (savedMode && (savedMode !== "cadence" || profile.hasPracticed !== false)) return;
   const explorerHidden = (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled())
     ? EXPLORER_MODE_POLICY.hiddenCategories
     : [];
@@ -3988,8 +3990,7 @@ function performFullAppReset() {
   renderKnowledgeHub();
   pickRandomQuote();
   generateExercise();
-  // generateExercise() legt das Profil neu an – damit ein Neustart mitten im Onboarding
-  // es nicht überspringt, „Onboarding offen“ ausdrücklich speichern
+  // Damit ein Neustart mitten im Onboarding es nicht überspringt, „Onboarding offen“ ausdrücklich speichern
   saveVisualPrefs(state.settings.appearance, state.settings.theme, "de", true, true, false);
 
   setModalVisibility(null);

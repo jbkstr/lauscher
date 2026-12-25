@@ -17,6 +17,36 @@ module.exports = t => {
     }
   }
 
+  /** Aufgabe mit virtueller Uhr und mitgeschriebenen Klängen */
+  function setupPlayback(ctx, template, keyCode) {
+    const state = ctx.resetAppState();
+    state.currentView = "exercise";
+    state.master.muted = false;
+    state.master.volume = 0.8;
+    const dom = ctx.dom();
+    const timers = ctx.useFakeTimers();
+    const engine = getLex("audioEngine");
+    sb.prepareAudioNonBlocking = () => {};
+    engine.isInitialized = true;
+    engine.rawCtx = { state: "running", currentTime: 1 };
+    engine.stemLevels = { piano: 1, bass: 1 };
+    const spy = installAudioSpy(engine);
+    state.settings.mode = "cadence-dictation";
+    state.settings.cadenceDictationLevel = template.level;
+    state.activeBpm = 60; // ein Akkord je Sekunde
+    const ex = sb.createCadenceDictationExercise({ level: template.level, template, keyCode });
+    state.currentExercise = ex;
+    sb.resetCentralStage();
+    const steps = () => spy.calls.filter(c => c.name === "playStep");
+    steps.reset = () => spy.reset();
+    return {
+      state, engine, timers, ex, steps,
+      play: () => sb.playCadenceDictationPassage(state.currentExercise, { mode: "full" }),
+      stage: () => ["stageSubtext", "stageMainText", "stageFunctionText"].map(id => dom.el(id).textContent),
+      tonicLit: () => dom.el("tonicRefBtn").classList.contains("btn-active")
+    };
+  }
+
   t.test("Alle Vorlagen (Stufen 1–5) × alle Tonarten: Stimmführung, Parallelen, 4→5/8→9, Tonraum & SVG", ctx => {
     ctx.resetAppState();
     const templates = getLex("CADENCE_DICT_TEMPLATES");
@@ -319,7 +349,7 @@ module.exports = t => {
     appState.currentExercise = ex;
 
     // Alle unterstützten Mischungen liefern exakt tiefste (Bass) und höchste (Oberstimme) MIDI-Note
-    for (const mix of [{ piano: 1 }, { guitar: 1 }, { strings: 1 }, { piano: 1, bass: 1 }]) {
+    for (const [round, mix] of [{ piano: 1 }, { guitar: 1 }, { strings: 1 }, { piano: 1, bass: 1 }].entries()) {
       engine.stemLevels = { ...mix };
       spy.reset();
       calls.length = 0;
@@ -327,10 +357,11 @@ module.exports = t => {
       assert.equal(st, "playing");
       timers.runAll({ maxMs: 30000 });
       const steps = spy.calls.filter(c => c.name === "playStep");
-      assert.equal(steps.length, 12, "Alle 12 Akkorde gespielt");
+      const lead = round === 0 ? 1 : 0; // vor dem ersten Abspielen klingt die Tonika
+      assert.equal(steps.length, 12 + lead, "Alle 12 Akkorde gespielt");
       assert.ok(steps.every(s => s.args[4]?.guitarVoicing === false && s.args[4]?.exactVoices === true),
         "guitarVoicing:false und exactVoices:true aktiv");
-      const times = [...new Set(calls.map(c => c.at))];
+      const times = [...new Set(calls.map(c => c.at))].slice(lead);
       assert.equal(times.length, 12);
       ex.score.chords.forEach((ch, idx) => {
         const sounding = calls.filter(c => c.at === times[idx]).flatMap(c => c.notes).map(sb.noteToMidi);
@@ -377,6 +408,126 @@ module.exports = t => {
     timers.runAll({ maxMs: 15000 });
     assert.equal(ex.usedHelp, true);
     assert.equal(ex.hadWrongAttempt, true);
+  });
+
+  t.test("Tonika: klingt nur vor dem ersten Abspielen, getrennt von der Folge, die Markierung beginnt beim ersten Akkord", ctx => {
+    for (const tpl of getLex("CADENCE_DICT_TEMPLATES")) {
+      const keyCode = tpl.keys[tpl.keys.length - 1];
+      const label = `${tpl.id} in ${keyCode}`;
+      const { ex, timers, steps, play, stage, tonicLit } = setupPlayback(ctx, tpl, keyCode);
+      assert.match(stage()[2], /^Abspielen: erst die Tonika/, label);
+
+      assert.equal(play(), "playing");
+      assert.deepEqual([stage()[0], stage()[1], tonicLit()], ["Tonika", ex.keyName, true], label);
+      timers.advance(1700);
+      assert.equal(steps().length, 1, `${label}: Die Folge beginnt zu früh`);
+      assert.deepEqual([ex.playingStep, ex.playingSection, ex.hasPlayedFull], [null, null, false], label);
+      timers.advance(400);
+      assert.deepEqual([ex.playingStep, ex.playingSection, ex.hasPlayedFull, tonicLit()], [0, 0, true, false], label);
+      timers.runAll({ maxMs: 40000 });
+
+      const [tonic, ...chords] = steps();
+      assert.equal(chords.length, tpl.degrees.length, label);
+      // Grundakkord der Tonart, Grundton im Bass
+      const root = getLex("HARMONIC_DATA").roots[keyCode].midi % 12;
+      const pcs = new Set([...tonic.args[0], tonic.args[2]].map(n => (sb.noteToMidi(n) - root + 120) % 12));
+      assert.deepEqual([...pcs].sort((a, b) => a - b), [0, tpl.tonality === "minor" ? 3 : 4, 7], label);
+      assert.equal((sb.noteToMidi(tonic.args[2]) - root + 120) % 12, 0, label);
+      assert.ok(Math.abs(chords[0].args[4].atTime - tonic.args[4].atTime - 2) < 1e-6, `${label}: Abstand zur Folge`);
+      // Zwischen Ausklang und erstem Akkord bleibt es länger still als zwischen zwei Akkorden
+      assert.ok(tonic.args[4].atTime + tonic.args[1] + 0.5 < chords[0].args[4].atTime, label);
+      assert.deepEqual([ex.playingStep, ex.playingSection, ex.playingTonic], [null, null, false], label);
+
+      // Derselbe Akkord wie über den Knopf, Wiederholung nur noch mit der Folge
+      steps.reset();
+      assert.equal(sb.playCadenceDictationTonic(ex), "playing");
+      assert.equal(tonicLit(), true);
+      assert.deepEqual([...steps()[0].args[0], steps()[0].args[2]], [...tonic.args[0], tonic.args[2]], label);
+      timers.runAll({ maxMs: 5000 });
+      assert.equal(tonicLit(), false);
+      steps.reset();
+      play();
+      assert.equal(tonicLit(), false);
+      timers.runAll({ maxMs: 40000 });
+      assert.equal(steps().length, tpl.degrees.length, `${label}: Wiederholung`);
+    }
+  });
+
+  t.test("Tonika: Stopp, stummer Ton, Hilfe und Abschnitt vor dem ersten Abspielen, danach Lösung ohne Tonika", ctx => {
+    const templates = getLex("CADENCE_DICT_TEMPLATES");
+    const { ex, state, engine, timers, steps, play, stage, tonicLit } = setupPlayback(ctx, templates.find(x => x.id === "cd5_maj_period1"), "F");
+    const isTonicFirst = () => steps().length > 0 && steps()[0].args[1] === getLex("DICTATION_TONIC_SEC");
+
+    // Kein Ton: Die Tonika gilt nicht als gehört
+    state.master.muted = true;
+    assert.equal(play(), "muted");
+    assert.deepEqual([ex.playingTonic, ex.hasPlayedFull, tonicLit()], [false, false, false]);
+    state.master.muted = false;
+
+    // Hilfe (Außenstimmen) kommt ohne Tonika aus und zählt nicht als erstes Abspielen
+    sb.playCadenceDictationHelp(ex);
+    timers.runAll({ maxMs: 40000 });
+    assert.equal(isTonicFirst(), false);
+    assert.equal(ex.hasPlayedFull, false);
+
+    // Stopp während der Tonika: Ruhe, alte Bühne, beim nächsten Mal wieder mit Tonika
+    steps.reset();
+    play();
+    timers.advance(600);
+    sb.stopPlayback();
+    timers.advance(20000);
+    assert.equal(steps().length, 1);
+    assert.deepEqual([ex.playingTonic, ex.hasPlayedFull, tonicLit()], [false, false, false]);
+    assert.match(stage()[2], /^Abspielen: erst/);
+
+    // Der Abschnittsknopf spielt beim ersten Mal die ganze Folge, also auch mit Tonika
+    steps.reset();
+    sb.playCadenceDictationSection(ex);
+    timers.advance(2100 + 5 * 1000);
+    assert.equal(isTonicFirst(), true);
+    assert.equal(ex.playingStep, 5);
+    assert.equal(ex.playingSection, 1);
+
+    // Stopp in der Folge: keine Markierung bleibt stehen, danach ohne Tonika
+    sb.stopPlayback();
+    assert.deepEqual([ex.playingStep, ex.playingSection], [null, null]);
+    assert.doesNotMatch(sb.document.getElementById("barsGrid").innerHTML, /is-playing/);
+    steps.reset();
+    play();
+    timers.advance(300);
+    assert.equal(isTonicFirst(), false);
+    assert.equal(ex.playingStep, 0);
+    sb.stopPlayback();
+
+    // Neue Aufgabe, richtig gelöst, ohne sie je gespielt zu haben: Die Lösung klingt ohne Tonika
+    state.settings.playCorrectAnswerAudio = true;
+    const next = sb.createCadenceDictationExercise({ level: 1, template: templates[0], keyCode: "G" });
+    state.currentExercise = next;
+    fillCorrectDraft(next);
+    steps.reset();
+    assert.equal(sb.finishCadenceDictation(next, false).status, "correct");
+    timers.advance(2100);
+    assert.equal(steps().length, 2);
+    assert.equal(isTonicFirst(), false);
+    engine.stemLevels = { piano: 1 };
+  });
+
+  t.test("Tonika in der Einführung: Das Beispiel beginnt mit ihr, danach meldet es sich als gehört", ctx => {
+    const { state, timers, steps, play, tonicLit } = setupPlayback(ctx, getLex("CADENCE_DICT_TEMPLATES")[0], "C");
+    const demo = getLex("getTutorialRecipe")("cadence-dictation").buildCuratedExample();
+    const tutorial = getLex("_exTutorial");
+    const before = { ...tutorial };
+    try {
+      Object.assign(tutorial, { active: true, phase: "guided-listen", groupId: "cadence-dictation", demoEx: demo, guidedHeard: false });
+      state.currentExercise = demo;
+      play();
+      assert.equal(tonicLit(), true);
+      timers.runAll({ maxMs: 10000 });
+      assert.equal(steps().length, 3, "Tonika und zwei Schlussakkorde");
+      assert.equal(tutorial.guidedHeard, true, "„Weiter“ wird erst nach dem Hören zum Hauptknopf");
+    } finally {
+      Object.assign(tutorial, before);
+    }
   });
 
   t.test("Richtige Lösung ohne Ton: Erfolg statt Mixer-Hinweis, „Automatisch weiter“ läuft; Abspielen danach warnt weiter", ctx => {

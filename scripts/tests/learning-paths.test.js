@@ -2,7 +2,7 @@
 "use strict";
 
 module.exports = t => {
-  const { assert, sb } = t;
+  const { assert, sb, getLex } = t;
   t.suite("learning-paths");
   const steps = id => Array.from(sb.getLearningPathSteps(sb.getLearningPathById(id)), e => e.step);
   const levels = (id, mode) => steps(id).filter(s => s.mode === mode).map(s => s.level);
@@ -570,6 +570,133 @@ module.exports = t => {
     }
   });
 
+  t.test("Startseite: Bis zur ersten Übung zeigt und startet der Hauptknopf den ersten offenen Pflichtschritt des Pfads", ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const text = id => sb.document.getElementById(id).textContent;
+    const button = () => [text("quickStartKicker"), text("quickStartTitle"), text("quickStartSub")];
+    const views = [];
+    sb.switchView = view => { views.push([view, state.exerciseReturnView]); };
+    sb.prepareAudioNonBlocking = () => {};
+    state.currentView = "home";
+    state.profile.hasPracticed = false;
+    state.profile.practice = {};
+    sb.renderHomeProfileGreeting();
+    const plain = button();
+    assert.deepEqual(plain, ["Dein Einstieg", "Intervalle", "Melodisch (Aufwärts) • Stufe 1 (Einsteiger)"]);
+    assert.equal(sb.launchHomeFirstPathStep(), false, "ohne Pfad startet der gewohnte Einstieg");
+
+    const settings = JSON.stringify(state.settings);
+    for (const path of getLex("LEARNING_PATHS")) {
+      const first = steps(path.id).find(step => !step.optional);
+      sb.setActiveLearningPathId(path.id);
+      // Hochschul-Gehörbildung beginnt noch mit Schlüsseln statt mit Hören
+      const expected = path.id === "entrance-ear" ? plain : ["Dein Einstieg", sb.getLearningPathStepTitle(first), sb.getLearningPathStepSub(first)];
+      assert.deepEqual(button(), expected, path.id);
+      assert.equal(JSON.stringify(state.settings), settings, `${path.id}: Ansehen ändert keine Einstellungen`);
+      assert.deepEqual(state.profile.practice, {}, `${path.id}: Ansehen ändert keinen Übungsstand`);
+    }
+
+    // Pfadwechsel, erledigter Schritt, laufende Prüfung und beendeter Pfad wirken sofort
+    sb.setActiveLearningPathId("choir-fit");
+    assert.equal(button()[2], "Stufe 1 (Do–Fa, C-Dur)");
+    seedStep(state.profile, steps("choir-fit")[0]);
+    sb.renderHomeProfileGreeting();
+    assert.match(button()[2], /^Stufe 2 /);
+    state.exam = { active: true };
+    assert.equal(sb.getHomeFirstPathStep(), null);
+    state.exam = null;
+    sb.setActiveLearningPathId("");
+    assert.deepEqual(button(), plain);
+
+    // Tipp: startet den Schritt als Teil des Pfads, „Zurück“ führt zur Startseite
+    sb.setActiveLearningPathId("choir-fit");
+    assert.equal(sb.launchHomeFirstPathStep(), true);
+    assert.deepEqual(views.at(-1), ["exercise", "home"]);
+    assert.deepEqual([state.settings.mode, state.settings.solfegeDifficulty], ["solfege", 2]);
+    assert.deepEqual({ ...state.learningPathRun }, { pathId: "choir-fit", stepKey: "solfege:2" });
+
+    // Nach der ersten Übung geht es wieder dort weiter, wo man aufgehört hat
+    sb.markPracticeStarted();
+    state.settings.mode = "cadence";
+    state.settings.difficulty = 3;
+    state.updateQuickStartLabel();
+    assert.deepEqual(button().slice(0, 2), ["Weiter mit", "Kadenzen"]);
+    assert.equal(sb.getHomeFirstPathStep(), null);
+    assert.equal(sb.launchHomeFirstPathStep(), false);
+  });
+
+  t.test("Startseite ohne Pfad: Bis zur ersten Übung folgt der Hauptknopf den Schwerpunkten, auch nach einem Neustart", ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const title = () => sb.document.getElementById("quickStartTitle").textContent;
+    const defaults = { ...state.settings };
+    // Wie beim Start der App: Übungsstand laden, Startseite zeichnen, eine Aufgabe vorbereiten
+    const start = () => {
+      Object.assign(state.settings, defaults);
+      sb.applyPracticeProgressToSettings();
+      sb.renderHomeProfileGreeting();
+      sb.generateExercise();
+    };
+    const choose = focuses => {
+      Object.assign(state.profile, { focuses, focus: focuses[0] });
+      sb.renderHomeProfileGreeting();
+    };
+    state.currentView = "home";
+    Object.assign(state.profile, { hasPracticed: false, practice: {} });
+    start();
+    assert.equal(title(), "Intervalle", "ohne Schwerpunkt");
+    for (const [focuses, mode, label] of [[["harmony"], "chord-arp-up", "Akkorde"], [["rhythm", "notation"], "rhythm-meter", "Rhythmus"],
+      [["production"], "prod-tone", "Produktion"], [["allround"], "interval-melodic", "Intervalle"], [["modes"], "modes-scale", "Tonleitern & Modi"]]) {
+      choose(focuses);
+      assert.deepEqual([state.settings.mode, title()], [mode, label]);
+      start();
+      assert.deepEqual([state.settings.mode, title()], [mode, label], "nach einem Neustart");
+      assert.deepEqual(state.profile.practice, {}, `${label}: Die vorbereitete Aufgabe ist noch keine Wahl`);
+    }
+    // Im Entdecker-Modus ausgeblendet: der nächste erlaubte Schwerpunkt, sonst Intervalle
+    state.settings.explorerMode = true;
+    sb.renderHomeProfileGreeting();
+    assert.equal(title(), "Intervalle");
+    choose(["harmony", "modes"]);
+    assert.equal(title(), "Akkorde");
+    state.settings.explorerMode = false;
+
+    // „Empfohlener Startpunkt“ im Onboarding ist eine Wahl und gilt weiter
+    sb.applyWelcomeBeginnerPreset();
+    start();
+    assert.deepEqual([state.profile.practice.mode, title()], ["interval-melodic", "Intervalle"]);
+    // Übungsstände älterer Versionen: Der App-Standard „cadence“ war nie eine Wahl
+    state.profile.practice = { mode: "cadence" };
+    start();
+    assert.equal(title(), "Akkorde");
+
+    // Mit der ersten Übung wird gemerkt, wo es weitergeht. Danach ändern Schwerpunkte nichts mehr
+    sb.markPracticeStarted();
+    assert.equal(state.profile.practice.mode, "chord-arp-up");
+    Object.assign(state.settings, { mode: "cadence", difficulty: 3 });
+    sb.generateExercise();
+    start();
+    choose(["rhythm"]);
+    assert.deepEqual([state.settings.mode, state.settings.difficulty, title()], ["cadence", 3, "Kadenzen"]);
+  });
+
+  t.test("Startseite im Entdecker-Modus: Ein dort gesperrter Pfad führt nicht, ein erlaubter schon", ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    state.profile.hasPracticed = false;
+    sb.isExplorerModeEnabled = () => true;
+    const paths = getLex("LEARNING_PATHS").filter(path => path.leadsHomeStart !== false);
+    const allowed = paths.filter(path => sb.isLearningPathAvailable(path));
+    assert.ok(allowed.length > 0 && allowed.length < paths.length, "beide Fälle kommen vor");
+    for (const path of paths) {
+      sb.setActiveLearningPathId(path.id);
+      const first = sb.getHomeFirstPathStep();
+      assert.equal(Boolean(first), allowed.includes(path), path.id);
+      if (first) assert.equal(sb.isStepAllowedInExplorer(first.step), true, path.id);
+    }
+  });
+
   t.test("Entdecker: unzulässige Vertiefung sperrt den Pfad nicht und zählt nicht", ctx => {
     const state = ctx.resetAppState();
     const optional = steps("theory-ear-1").find(step => step.optional);
@@ -642,7 +769,7 @@ module.exports = t => {
   });
 
   // ---------- Überführte Bestandstests (ehemals scripts/run-tests.js) ----------
-  const { getLex, fs, path, vm, ROOT, createStubElement, loadAppSandbox } = t;
+  const { fs, path, vm, ROOT, createStubElement, loadAppSandbox } = t;
   const appState = getLex("state");
   const runTest = (name, fn) => t.test(name, { isolate: false, realTime: true }, fn);
   const runAsyncTest = (name, fn) => t.test(name, { isolate: false, realTime: true }, fn);

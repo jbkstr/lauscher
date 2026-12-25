@@ -11514,15 +11514,15 @@ registerColocatedPhrases({
     tr: "İçinden say: 1 – 2 – 3 – 4 sana sağlam bir çerçeve verir.",
     ar: "عدّ بهدوء: 1 – 2 – 3 – 4 يمنحك إطارًا ثابتًا."
   },
-  "Erst in Zeitlupe schauen & direkt fehlerfrei auf dem Pad mitklopfen!": {
+  "Erst in Zeitlupe schauen und ohne Wertung auf dem Pad mitklopfen!": {
     fr: "Regarde d’abord au ralenti et tape librement sur le pad sans pénalité !",
     es: "¡Mira primero a cámara lenta y golpea libremente el pad sin penalizaciones!",
-    it: "Guarda prima al rallentatore e batti liberamente sul pad senza errori!",
     pl: "Najpierw zobacz w zwolnionym tempie i swobodnie postukaj na padzie!",
-    uk: "Спершу подивись у сповільненні й вільно простукуй на педі без помилок!",
-    ur: "پہلے سست رفتار میں دیکھیں اور پیڈ پر بغیر کسی غلطی کے ساتھ ٹیپ کریں!",
-    tr: "Önce ağır çekimde izle ve pad üzerinde hatasızca eşlik et!",
-    ar: "شاهد أولًا بالحركة البطيئة وانقر بحرية على اللوحة دون أخطاء!"
+    it: "Guarda prima al rallentatore e batti liberamente sul pad senza penalità!",
+    uk: "Спершу подивись у сповільненні й вільно простукуй на педі, без оцінювання!",
+    ur: "پہلے سست رفتار میں دیکھیں اور پیڈ پر آرام سے ساتھ ٹیپ کریں، کوئی غلطی شمار نہیں ہوتی!",
+    tr: "Önce ağır çekimde izle ve pad üzerinde özgürce eşlik et, puanlama yok!",
+    ar: "شاهد أولًا بالحركة البطيئة وانقر بحرية على اللوحة دون تقييم!"
   },
   "▶ Klang-Lupe starten": {
     fr: "▶ Lancer la loupe rythmique", es: "▶ Iniciar lupa rítmica", it: "▶ Avvia lente ritmica", pl: "▶ Uruchom lupę rytmu",
@@ -11532,7 +11532,7 @@ registerColocatedPhrases({
     fr: "Loupe · 2 mesures", es: "Lupa · 2 compases", it: "Lente · 2 battute", pl: "Lupa · 2 takty",
     uk: "Лупа · 2 такти", ur: "لوپ · 2 بار", tr: "Mercek · 2 ölçü", ar: "العدسة · مازورتان"
   },
-  "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach fehlerfrei mit!": {
+  "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach ohne Wertung mit!": {
     fr: "Lance le ralenti – suis la barre et tape librement à la mesure 2 !",
     es: "Inicia la cámara lenta: sigue la barra y golpea libremente en el compás 2.",
     it: "Avvia il rallentatore: segui il cursore e batti liberamente nella battuta 2!",
@@ -11831,10 +11831,6 @@ registerColocatedPhrases({
   "↺ Nochmal": {
     fr: "↺ Revoir", es: "↺ Repetir", it: "↺ Di nuovo", pl: "↺ Jeszcze raz",
     uk: "↺ Ще раз", ur: "↺ دوبارہ", tr: "↺ Tekrar", ar: "↺ مجددًا"
-  },
-  "Übungs-Pad (fehlerfrei)": {
-    fr: "Pad d’essai (sans erreur)", es: "Pad de práctica (sin errores)", it: "Pad di prova (senza errori)", pl: "Pad ćwiczebny (bez błędów)",
-    uk: "Тренувальний пед (без помилок)", ur: "مشقی پیڈ (بغیر غلطی)", tr: "Alıştırma padi (hatasız)", ar: "لوحة تدريب (بلا أخطاء)"
   },
   "Klopfe in Takt 2 einfach mit!": {
     fr: "Tape librement à la mesure 2 !", es: "¡Golpea libremente en el compás 2!", it: "Batti liberamente nella battuta 2!", pl: "Po prostu stukaj w takcie 2!",
@@ -14050,9 +14046,9 @@ registerColocatedPhrases({
     fr: "Dorien (Mineur + IV lumineux)", es: "Dórico (Menor + IV luminoso)", it: "Dorico (Minore + IV luminoso)", pl: "Dorycka (Moll + jasne IV)",
     uk: "Дорійський (Мінор + світлий IV)", ur: "ڈورین (مائنر + روشن IV)", tr: "Doryen (Minör + parlak IV)", ar: "دوري (صغير + IV مشرق)"
   },
-  "Lydisch (Dur mit #4)": {
-    fr: "Lydien (Majeur avec #4)", es: "Lidio (Mayor con #4)", it: "Lidio (Maggiore con #4)", pl: "Lidyjska (Dur z #4)",
-    uk: "Лідійський (Мажор із #4)", ur: "لیڈین (#4 کے ساتھ میجر)", tr: "Lidyen (#4’lü Majör)", ar: "ليدي (كبير مع #4)"
+  "Lydisch (Dur mit ♯4)": {
+    fr: "Lydien (Majeur avec ♯4)", es: "Lidio (Mayor con ♯4)", it: "Lidio (Maggiore con ♯4)", pl: "Lidyjska (Dur z ♯4)",
+    uk: "Лідійський (Мажор із ♯4)", ur: "لیڈین (⁦♯4⁩ کے ساتھ میجر)", tr: "Lidyen (♯4’lü Majör)", ar: "ليدي (كبير مع ⁦♯4⁩)"
   },
   "cool & hoffnungsvoll": {
     fr: "cool & plein d’espoir", es: "cool y esperanzador", it: "cool e pieno di speranza", pl: "stylowa i pełna nadziei",
@@ -14070,9 +14066,9 @@ registerColocatedPhrases({
     fr: "Sépare d’abord majeur et mineur : la base est-elle lumineuse (famille majeure) ou douce/sombre (famille mineure) ?", es: "Separa primero mayor y menor: ¿la base suena brillante (familia mayor) o suave/oscura (familia menor)?", it: "Separa prima maggiore e minore: la base è luminosa (famiglia maggiore) o morbida/scura (famiglia minore)?", pl: "Najpierw oddziel dur od moll: baza brzmi jasno (rodzina dur) czy miękko/ciemno (rodzina moll)?",
     uk: "Спершу відокрем мажор від мінору: основа звучить світло (мажорна родина) чи м’яко/темно (мінорна)?", ur: "پہلے میجر اور مائنر الگ کریں: کیا بنیاد روشن (میجر) ہے یا نرم/گہری (مائنر)؟", tr: "Önce majör ve minörü ayır: temel parlak (majör ailesi) mı yoksa yumuşak/koyu (minör ailesi) mu?", ar: "افصل أولًا بين الكبير والصغير: هل القاعدة مشرقة (عائلة الكبير) أم ناعمة/داكنة (عائلة الصغير)؟"
   },
-  "Dann den Farbton hören: z. B. schwebende #4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).": {
-    fr: "Puis repère la note de couleur : par ex. #4 flottante (Lydien), ♭7 bluesy (Mixolydien) ou 6 lumineuse (Dorien).", es: "Luego busca la nota de color: p. ej. #4 flotante (Lidio), ♭7 blusera (Mixolidio) o 6 brillante (Dórico).", it: "Poi ascolta la nota di colore: es. #4 sospesa (Lidio), ♭7 blues (Misolidio) o 6 luminosa (Dorico).", pl: "Potem wsłuchaj się w barwę: np. unoszące się #4 (Lidyjska), bluesowe ♭7 (Miksolidyjska) lub jasną 6 (Dorycka).",
-    uk: "Потім почуй характерну ноту: напр. летючу #4 (Лідійський), блюзову ♭7 (Міксолідійський) або світлу 6 (Дорійський).", ur: "پھر رنگین سُر سنیں: جیسے تیرتی ہوئی #4 (لیڈین)، بلوزی ♭7 (مکسولیڈین) یا روشن 6 (ڈورین)۔", tr: "Sonra renk notasını duy: örn. süzülen #4 (Lidyen), blues tınılı ♭7 (Miksolidyen) veya parlak 6 (Doryen).", ar: "ثم التقط النغمة اللونية: مثل #4 الحالمة (الليدي)، أو ♭7 البلوزية (الميكسوليدي)، أو 6 المشرقة (الدوري)."
+  "Dann den Farbton hören: z. B. schwebende ♯4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).": {
+    fr: "Puis repère la note de couleur : par ex. ♯4 flottante (Lydien), ♭7 bluesy (Mixolydien) ou 6 lumineuse (Dorien).", es: "Luego busca la nota de color: p. ej. ♯4 flotante (Lidio), ♭7 blusera (Mixolidio) o 6 brillante (Dórico).", it: "Poi ascolta la nota di colore: es. ♯4 sospesa (Lidio), ♭7 blues (Misolidio) o 6 luminosa (Dorico).", pl: "Potem wsłuchaj się w barwę: np. unoszące się ♯4 (Lidyjska), bluesowe ♭7 (Miksolidyjska) lub jasną 6 (Dorycka).",
+    uk: "Потім почуй характерну ноту: напр. летючу ♯4 (Лідійський), блюзову ♭7 (Міксолідійський) або світлу 6 (Дорійський).", ur: "پھر رنگین سُر سنیں: جیسے تیرتی ہوئی ⁦♯4⁩ (لیڈین)، بلوزی ⁦♭7⁩ (مکسولیڈین) یا روشن 6 (ڈورین)۔", tr: "Sonra renk notasını duy: örn. süzülen ♯4 (Lidyen), blues tınılı ♭7 (Miksolidyen) veya parlak 6 (Doryen).", ar: "ثم التقط النغمة اللونية: مثل ⁦♯4⁩ الحالمة (الليدي)، أو ⁦♭7⁩ البلوزية (الميكسوليدي)، أو 6 المشرقة (الدوري)."
   },
   "Erst die Klangfarbe spüren": {
     fr: "Ressens d’abord la couleur sonore", es: "Siente primero el color sonoro", it: "Senti prima il colore sonoro", pl: "Najpierw poczuj barwę",
@@ -18485,16 +18481,6 @@ registerColocatedPhrases({
     tr: "Konum {p} seç",
     ar: "اختر الموضع {p}"
   },
-  "Höre zuerst Grundton und vollständige Folge, dann fülle alle Positionen.": {
-    fr: "Écoute d'abord la tonique et toute la suite, puis remplis chaque position.",
-    es: "Escucha primero la tónica y la progresión completa, luego completa todas las posiciones.",
-    it: "Ascolta prima la tonica e l'intera progressione, poi compila tutte le posizioni.",
-    pl: "Posłuchaj najpierw toniki i całego pochodu, a potem uzupełnij wszystkie pozycje.",
-    uk: "Спочатку прослухай тоніку та всю послідовність, а потім заповни всі позиції.",
-    ur: "پہلے ٹانک اور پوری ترتیب سنیں، پھر تمام مقامات پُر کریں۔",
-    tr: "Önce toniği ve tüm diziyi dinle, ardından tüm konumları doldur.",
-    ar: "استمع أولاً إلى النغمة الأساسية والتتابع الكامل، ثم املأ جميع المواضع."
-  },
   "Akkord und Stellung für die aktive Position wählen.": {
     fr: "Choisis l'accord et le renversement pour la position active.",
     es: "Elige el acorde y la inversión para la posición activa.",
@@ -18755,7 +18741,7 @@ registerColocatedPhrases({
     tr: "Çevrimler ve dış seslerle akor dizileri yaz",
     ar: "دوّن تتابعات الكوردات مع الانقلابات والصوتين الخارجيين"
   },
-  "Höre erst den Grundton und die ganze Folge. Danach arbeitest du Position für Position ab.": {
+  "Höre erst die Tonika und die ganze Folge. Danach arbeitest du Position für Position ab.": {
     fr: "Écoute d'abord la tonique et tout l'enchaînement, puis avance position par position.",
     es: "Escucha primero la tónica y la progresión completa, y luego avanza posición por posición.",
     it: "Ascolta prima la tonica e l'intera progressione, poi procedi posizione per posizione.",
@@ -18805,7 +18791,7 @@ registerColocatedPhrases({
     tr: "Kadansı dinle",
     ar: "استمع إلى القفلة"
   },
-  "Höre erst den Grundton und dann die beiden Schlussakkorde in C-Dur (Dominante → Tonika).": {
+  "Höre erst die Tonika und dann die beiden Schlussakkorde in C-Dur (Dominante → Tonika).": {
     fr: "Écoute d'abord la tonique puis les deux accords de cadence en do majeur (dominante → tonique).",
     es: "Escucha primero la tónica y luego los dos acordes de cadencia en do mayor (dominante → tónica).",
     it: "Ascolta prima la tonica e poi i due accordi di cadenza in do maggiore (dominante → tonica).",
@@ -18845,7 +18831,7 @@ registerColocatedPhrases({
     tr: "Doğru duydun!",
     ar: "أحسنت السماع!"
   },
-  "Erst Grundton und ganze Folge hören, dann Position für Position eintragen.": {
+  "Erst Tonika und ganze Folge hören, dann Position für Position eintragen.": {
     fr: "Écoute d'abord la tonique et toute la suite, puis note position par position.",
     es: "Escucha primero la tónica y toda la secuencia, luego anota posición por posición.",
     it: "Ascolta prima la tonica e l'intera sequenza, poi inserisci posizione per posizione.",
@@ -24214,5 +24200,155 @@ registerColocatedPhrases({
     ur: "نشان زدہ جگہ پر ٹیپ کرتے رہیں جب تک سب لکھ نہ لیا جائے، پھر «جانچیں» پر۔",
     tr: "Hepsi yazılana kadar işaretli yere, ardından “Kontrol et” düğmesine dokun.",
     ar: "انقر على الموضع المحدد حتى يكتمل كل شيء، ثم على «تحقّق»."
+  },
+  "Moll-Subdom.": {
+    fr: "Sous-dom. mineure",
+    es: "Subdom. menor",
+    it: "Sottodom. minore",
+    pl: "Subdom. molowa",
+    uk: "Мінорна субдом.",
+    ur: "مائنر سب ڈوم۔",
+    tr: "Minör Subdom.",
+    ar: "تحت المسيطر الصغير"
+  },
+  "Doppeldominante": {
+    fr: "Dominante secondaire",
+    es: "Dominante secundaria",
+    it: "Dominante secondaria",
+    pl: "Dominanta wtrącona",
+    uk: "Побічна домінанта",
+    ur: "سیکنڈری ڈومیننٹ",
+    tr: "İkincil Dominant",
+    ar: "المسيطر الثانوي"
+  },
+  "Vermindert": {
+    fr: "Diminué",
+    es: "Disminuido",
+    it: "Diminuito",
+    pl: "Zmniejszony",
+    uk: "Зменшений",
+    ur: "ڈِمنشڈ",
+    tr: "Eksik",
+    ar: "ناقص"
+  },
+  "Halbvermindert": {
+    fr: "Demi-diminué",
+    es: "Semidisminuido",
+    it: "Semidiminuito",
+    pl: "Półzmniejszony",
+    uk: "Напівзменшений",
+    ur: "ہاف ڈِمنشڈ",
+    tr: "Yarı Eksik",
+    ar: "نصف ناقص"
+  },
+  "Tonika-Gegenklang": {
+    fr: "Sus-dominante",
+    es: "Superdominante",
+    it: "Sopradominante",
+    pl: "Submedianta",
+    uk: "Субмедіанта",
+    ur: "سب میڈینٹ",
+    tr: "Alt Mediyant",
+    ar: "الدرجة السادسة"
+  },
+  "Neapolitaner": {
+    fr: "Napolitaine",
+    es: "Napolitana",
+    it: "Sesta napoletana",
+    pl: "Neapolitański",
+    uk: "Неаполітанський",
+    ur: "نیپولیٹن",
+    tr: "Napoliten",
+    ar: "التآلف النابولي"
+  },
+  "Abspielen: erst die Tonika, dann die Melodie.": {
+    fr: "Écouter : d’abord la tonique, puis la mélodie.",
+    es: "Escuchar: primero la tónica, luego la melodía.",
+    it: "Ascolta: prima la tonica, poi la melodia.",
+    pl: "Odtwórz: najpierw tonika, potem melodia.",
+    uk: "Слухати: спершу тоніка, потім мелодія.",
+    ur: "چلائیں: پہلے ٹانک، پھر دھن۔",
+    tr: "Çal: Önce tonik, sonra melodi.",
+    ar: "تشغيل: أولًا القرار، ثم اللحن."
+  },
+  "Zuerst klingt die Tonika, dann folgen zwei Takte in C-Dur.": {
+    fr: "Tu entends d’abord la tonique, puis deux mesures en do majeur.",
+    es: "Primero suena la tónica y luego siguen dos compases en do mayor.",
+    it: "Prima senti la tonica, poi seguono due battute in do maggiore.",
+    pl: "Najpierw zabrzmi tonika, potem dwa takty w C-dur.",
+    uk: "Спершу звучить тоніка, потім два такти в до мажорі.",
+    ur: "پہلے ٹانک سنائی دیتا ہے، پھر سی میجر میں دو بارز آتے ہیں۔",
+    tr: "Önce tonik duyulur, ardından Do majörde iki ölçü gelir.",
+    ar: "تسمع أولًا القرار، ثم مازورتين في سلم دو الكبير."
+  },
+  "Abspielen: erst die Tonika, dann die ganze Folge.": {
+    fr: "Écouter : d’abord la tonique, puis tout l’enchaînement.",
+    es: "Escuchar: primero la tónica, luego toda la progresión.",
+    it: "Ascolta: prima la tonica, poi l’intera progressione.",
+    pl: "Odtwórz: najpierw tonika, potem cały pochód.",
+    uk: "Слухати: спершу тоніка, потім уся послідовність.",
+    ur: "چلائیں: پہلے ٹانک، پھر پوری ترتیب۔",
+    tr: "Çal: Önce tonik, sonra tüm dizi.",
+    ar: "تشغيل: أولًا القرار، ثم التتابع كاملًا."
+  },
+  "Übungs-Pad (ohne Wertung)": {
+    fr: "Pad d’essai (sans pénalité)",
+    es: "Pad de práctica (sin penalizaciones)",
+    it: "Pad di prova (senza penalità)",
+    pl: "Pad ćwiczebny (bez oceny)",
+    uk: "Тренувальний пед (без оцінювання)",
+    ur: "مشقی پیڈ (بغیر اسکور)",
+    tr: "Alıştırma padi (puanlama yok)",
+    ar: "لوحة تدريب (دون تقييم)"
+  },
+  "{pts}/{tot} gelöst ({hits} komplett)": {
+    fr: "{pts}/{tot} résolues ({hits} exactes)",
+    es: "{pts}/{tot} resueltas ({hits} exactas)",
+    it: "{pts}/{tot} risolte ({hits} complete)",
+    pl: "{pts}/{tot} rozwiązanych ({hits} w pełni)",
+    uk: "{pts}/{tot} розв’язано ({hits} повністю)",
+    ur: "{pts}/{tot} حل شدہ ({hits} مکمل)",
+    tr: "{pts}/{tot} çözüldü ({hits} tam)",
+    ar: "تم حل {pts}/{tot} ({hits} بالكامل)"
+  },
+  "Teils gelöst · {pts}": {
+    fr: "En partie résolu · {pts}",
+    es: "Resuelto en parte · {pts}",
+    it: "Risolto in parte · {pts}",
+    pl: "Częściowo rozwiązane · {pts}",
+    uk: "Частково розв’язано · {pts}",
+    ur: "جزوی طور پر حل · {pts}",
+    tr: "Kısmen çözüldü · {pts}",
+    ar: "محلول جزئيًا · {pts}"
+  },
+  "Bestanden": {
+    fr: "Réussi",
+    es: "Aprobado",
+    it: "Superato",
+    pl: "Zdane",
+    uk: "Складено",
+    ur: "کامیاب",
+    tr: "Geçtin",
+    ar: "نجحت"
+  },
+  "Noch nicht bestanden · Ziel: {n} %": {
+    fr: "Pas encore réussi · Objectif : {n} %",
+    es: "Aún no aprobado · Meta: {n} %",
+    it: "Non ancora superato · Obiettivo: {n}%",
+    pl: "Jeszcze niezdane · Cel: {n}%",
+    uk: "Ще не складено · Ціль: {n}%",
+    ur: "ابھی کامیاب نہیں · ہدف: {n}%",
+    tr: "Henüz geçmedin · Hedef: %{n}",
+    ar: "لم تنجح بعد · الهدف: {n}%"
+  },
+  "Gelöst": {
+    fr: "Résolues",
+    es: "Resueltas",
+    it: "Risolte",
+    pl: "Rozwiązane",
+    uk: "Розв’язано",
+    ur: "حل شدہ",
+    tr: "Çözülen",
+    ar: "تم حلها"
   }
 });

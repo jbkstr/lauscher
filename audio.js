@@ -105,8 +105,12 @@ function setWebAudioSessionType(type = "playback") {
  */
 function shouldDeferInactiveStemDecode() {
   if (isIOSLikeDevice()) return true;
-  const mem = typeof navigator !== "undefined" ? Number(navigator.deviceMemory) : NaN;
-  return Number.isFinite(mem) && mem > 0 && mem <= 3;
+  if (typeof navigator !== "undefined") {
+    const mem = Number(navigator.deviceMemory);
+    if (Number.isFinite(mem) && mem > 0 && mem <= 3) return true;
+    if (navigator.connection?.saveData === true) return true;
+  }
+  return false;
 }
 
 /**
@@ -2064,8 +2068,8 @@ class AudioEngine {
     const cfg = SAMPLED_STEM_CONFIG[stemKey];
     if (!cfg) return;
     if (!packs?.[stemKey]) {
-      // Bundle noch unterwegs: nach dem Eintreffen einmal erneut versuchen
-      if (isSamplePackBundlePending(stemKey)) {
+      // Bundle erst bei Bedarf nachladen und nach dem Eintreffen einmal erneut versuchen
+      if (isSamplePackBundlePending(stemKey) || hasSamplePackBundlePlaceholder(stemKey)) {
         waitForSamplePackBundle(stemKey).then(ok => { if (ok) this.prioritizeStemDecode(stemKey); });
       }
       return;
@@ -2114,9 +2118,15 @@ class AudioEngine {
       const priorityEntries = allEntries.filter(([stemKey]) => prioritySet.has(stemKey));
       const wave2Entries = allEntries.filter(([stemKey]) => !prioritySet.has(stemKey));
 
-      // Welle 1 (Klavier, Perkussion & aktuell aktive Mixer-Stems) seriell pro Pack laden,
-      // damit Android- & iOS-Hardware-Decoder nie überlastet werden.
+      // Welle 1 (Klavier, Perkussion & aktuell aktive Mixer-Stems): Netz-Abrufe für diese Packs jetzt
+      // starten, aber seriell pro Pack decodieren, damit Android- & iOS-Hardware-Decoder stabil bleiben.
       const runWave1 = async () => {
+        const wave1Keys = ["piano", "percussion"];
+        for (const [stemKey] of priorityEntries) {
+          if (!wave1Keys.includes(stemKey)) wave1Keys.push(stemKey);
+        }
+        startSamplePackBundleLoading(wave1Keys);
+
         const pianoEntry = priorityEntries.find(([k]) => k === "piano");
         if (pianoEntry) {
           await waitForSamplePackBundle("piano");
@@ -2136,9 +2146,13 @@ class AudioEngine {
       });
       await this.wave1SamplesPromise;
 
-      // Welle 2 (inaktive Orchester-/Band-Stems) extrem schonend im Hintergrund (pausiert während Wiedergabe).
-      // Auf iOS & Geräten mit wenig RAM entfällt sie: Stems werden dort nur bei Bedarf geladen.
+      // Welle 2 (inaktive Orchester-/Band-Stems) erst nach dem vollständigen Seitenstart extrem schonend
+      // nacheinander laden & decodieren (pausiert während Wiedergabe). Auf iOS, Geräten mit wenig RAM
+      // oder aktivem Datensparmodus entfällt sie komplett: dort laden Stems nur noch on-demand.
       if (shouldDeferInactiveStemDecode()) return;
+      if (wave2Entries.length > 0) {
+        await waitForSampleWave2Idle();
+      }
       for (const [stemKey, cfg] of wave2Entries) {
         if (this.sampledStems[stemKey]) continue;
         await waitForSamplePackBundle(stemKey);
@@ -5252,34 +5266,77 @@ class AudioEngine {
 const audioEngine = new AudioEngine();
 
 // ---------------------------------------------------------------------------
-// Sample-Bundles nicht-blockierend laden
+// Sample-Bundles bedarfsorientiert & nicht-blockierend laden
 // index.html führt die Instrument-Bundles als Platzhalter mit data-lazy-sample und data-lazy-src
-// auf (Platzhalter vom Typ text/plain). Sie werden hier sofort im Hintergrund geladen (Reihenfolge wie in index.html, Klavier zuerst), ohne
-// den ersten Bildaufbau zu blockieren. Die Engine wartet per waitForSamplePackBundle() auf das jeweilige Pack.
-// Im Mobile-Bundle sind die Samples eingebettet, dann gibt es keine Platzhalter.
+// auf (Typ text/plain). Sie werden NICHT mehr beim Parsen von audio.js vor den übrigen Skripten
+// geladen, sondern gezielt je Bedarf: Welle 1 (Klavier, Perkussion & aktive Mixer-Stems) startet
+// erst nach dem App-Start, inaktive Stems auf iOS/Low-RAM/Save-Data gar nicht im Hintergrund und
+// sonst erst nach window.load im Leerlauf. Bei Netzwerkfehler (z. B. offline) wird der Eintrag
+// freigegeben, damit ein späterer Versuch wieder online sauber nachlädt.
+// Im Mobile-Bundle sind alle Samples eingebettet, dann gibt es keine Platzhalter.
 // ---------------------------------------------------------------------------
 const _samplePackBundleLoads = {};
-
-function startSamplePackBundleLoading() {
-  if (typeof window === "undefined" || typeof document === "undefined" || !document.querySelectorAll) return;
+if (typeof window !== "undefined") {
   window.EARLAB_SAMPLE_PACKS = window.EARLAB_SAMPLE_PACKS || {};
+}
+
+function getSamplePackPlaceholder(key) {
+  if (!key || typeof document === "undefined" || typeof document.querySelector !== "function") return null;
+  return document.querySelector(`script[data-lazy-sample="${key}"][data-lazy-src]`);
+}
+
+function hasSamplePackBundlePlaceholder(key) {
+  return Boolean(getSamplePackPlaceholder(key));
+}
+
+function ensureSamplePackBundleLoaded(key) {
+  if (!key || typeof window === "undefined") return Promise.resolve(false);
+  window.EARLAB_SAMPLE_PACKS = window.EARLAB_SAMPLE_PACKS || {};
+  if (window.EARLAB_SAMPLE_PACKS[key]) return Promise.resolve(true);
+  if (_samplePackBundleLoads[key]) return _samplePackBundleLoads[key].promise;
+  const placeholder = getSamplePackPlaceholder(key);
+  if (!placeholder) return Promise.resolve(false);
+  const src = placeholder.getAttribute("data-lazy-src");
+  if (!src) return Promise.resolve(false);
+
+  const entry = { pending: true, promise: null };
+  entry.promise = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = () => {
+      entry.pending = false;
+      const ok = Boolean(window.EARLAB_SAMPLE_PACKS[key]);
+      if (!ok) {
+        delete _samplePackBundleLoads[key];
+        script.remove?.();
+      }
+      resolve(ok);
+    };
+    script.onerror = () => {
+      entry.pending = false;
+      delete _samplePackBundleLoads[key];
+      script.remove?.();
+      console.warn(`Sample-Bundle "${key}" konnte nicht geladen werden, nutze Synth-Fallback.`);
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  _samplePackBundleLoads[key] = entry;
+  return entry.promise;
+}
+
+function startSamplePackBundleLoading(keys = null) {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  window.EARLAB_SAMPLE_PACKS = window.EARLAB_SAMPLE_PACKS || {};
+  if (Array.isArray(keys)) {
+    keys.forEach(key => { ensureSamplePackBundleLoaded(key); });
+    return;
+  }
+  if (!document.querySelectorAll) return;
   document.querySelectorAll("script[data-lazy-sample][data-lazy-src]").forEach(placeholder => {
     const key = placeholder.getAttribute("data-lazy-sample");
-    if (!key || _samplePackBundleLoads[key] || window.EARLAB_SAMPLE_PACKS[key]) return;
-    const entry = { pending: true, promise: null };
-    entry.promise = new Promise(resolve => {
-      const script = document.createElement("script");
-      script.src = placeholder.getAttribute("data-lazy-src");
-      script.async = false; // parallel laden, aber in fester Reihenfolge ausführen
-      script.onload = () => { entry.pending = false; resolve(Boolean(window.EARLAB_SAMPLE_PACKS[key])); };
-      script.onerror = () => {
-        entry.pending = false;
-        console.warn(`Sample-Bundle "${key}" konnte nicht geladen werden, nutze Synth-Fallback.`);
-        resolve(false);
-      };
-      document.head.appendChild(script);
-    });
-    _samplePackBundleLoads[key] = entry;
+    if (key) ensureSamplePackBundleLoaded(key);
   });
 }
 
@@ -5289,7 +5346,31 @@ function isSamplePackBundlePending(key) {
 
 function waitForSamplePackBundle(key) {
   if (typeof window !== "undefined" && window.EARLAB_SAMPLE_PACKS?.[key]) return Promise.resolve(true);
-  return _samplePackBundleLoads[key]?.promise || Promise.resolve(false);
+  if (_samplePackBundleLoads[key]) return _samplePackBundleLoads[key].promise;
+  return ensureSamplePackBundleLoaded(key);
 }
 
-startSamplePackBundleLoading();
+function waitForSampleWave2Idle(delayMs = 800) {
+  if (typeof window === "undefined" || typeof document === "undefined") return Promise.resolve();
+  const waitAfterLoad = () => new Promise(resolve => {
+    const finish = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(() => resolve(), { timeout: 2500 });
+      } else {
+        resolve();
+      }
+    };
+    setTimeout(finish, delayMs);
+  });
+  if (document.readyState === "complete") return waitAfterLoad();
+  return new Promise(resolve => {
+    let settled = false;
+    const go = () => {
+      if (settled) return;
+      settled = true;
+      waitAfterLoad().then(resolve);
+    };
+    window.addEventListener("load", go, { once: true });
+    setTimeout(go, 4000);
+  });
+}

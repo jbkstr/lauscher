@@ -634,4 +634,67 @@ module.exports = (t) => {
     }
     assert.ok(checked >= 60, `nur ${checked} Gitarren-Griffe gefunden`);
   });
+
+  t.test("Stufennamen: in Dur und Moll passend zum Funktionssymbol, die zweite Kachelzeile erklärt statt zu wiederholen", (ctx) => {
+    const state = ctx.resetAppState();
+    state.settings.language = "de";
+    const symbols = getLex("DEGREE_FUNCTION_SYMBOLS");
+    const nameOf = key => sb.getLocalizedDegreeDef(key).label;
+    // Parallelen und Gegenklang: Name und Symbol sagen dasselbe
+    const expected = {
+      ii: ["Sp", "Subdominant-Parallele"], iii: ["Dp", "Dominant-Parallele"], vi: ["Tp", "Tonika-Parallele"],
+      III: ["tP", "Tonika-Parallele"], VII: ["dP", "Dominant-Parallele"], VI: ["tG", "Tonika-Gegenklang"],
+      iv: ["s", "Moll-Subdominante"], v: ["d", "Moll-Dominante"], "V/V": ["DD", "Doppeldominante"]
+    };
+    for (const [key, [symbol, label]] of Object.entries(expected)) {
+      assert.equal(symbols[key], symbol, key);
+      assert.equal(nameOf(key), label, key);
+    }
+    const plain = text => text.replace(/[\u00ad\u2066\u2069]/g, "").toLowerCase();
+    for (const isMinor of [false, true]) {
+      const keys = new Set([1, 2, 3, 4, 5].flatMap(lvl => [...sb.getCadencePoolForLevel(lvl, isMinor)]));
+      assert.equal(new Set([...keys].filter(k => !getLex("HARMONIC_DATA").degrees[k].upper).map(nameOf)).size,
+        [...keys].filter(k => !getLex("HARMONIC_DATA").degrees[k].upper).length, "kein Name doppelt");
+      for (const lang of ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+        state.settings.language = lang;
+        for (const key of keys) {
+          const { short, romanNumeral } = sb.getLocalizedDegreeDef(key);
+          assert.ok(short, `${lang} ${key}: keine zweite Zeile`);
+          // „Dom. 7“ zu V7 erklärt, „ii (Moll)“ oder „bII7 (Sub)“ nicht
+          assert.ok(!plain(short).startsWith(plain(romanNumeral)), `${lang} ${key}: „${short}“ wiederholt das Symbol`);
+        }
+      }
+      state.settings.language = "de";
+    }
+    assert.equal(sb.getLocalizedDegreeDef("ii65").short, "Terz im Bass", "Umkehrungen nennen den Basston");
+    assert.equal(sb.getLocalizedDegreeDef("V65").short, "Leitton im Bass");
+  });
+
+  t.test("Vorzeichen in Stufen, Modi und Übungstexten stehen als ♭ und ♯, Schlüssel bleiben unverändert", (ctx) => {
+    const state = ctx.resetAppState();
+    const ascii = /(?:^|[^A-Za-z0-9])[b#](?:[2-7](?!\d)|(?:II7|III|II|VII|VI)(?![A-Za-z0-9]))/;
+    const problems = [];
+    for (const lang of ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+      state.settings.language = lang;
+      for (const key of Object.keys(getLex("HARMONIC_DATA").degrees)) {
+        const def = sb.getLocalizedDegreeDef(key);
+        for (const field of ["roman", "label", "short"]) if (ascii.test(def[field])) problems.push(`${lang} ${key}.${field}: ${def[field]}`);
+      }
+      for (const key of Object.keys(getLex("MODES_TRAINING_DATA"))) {
+        const def = sb.getLocalizedModeDef(key);
+        for (const field of ["roman", "label", "short"]) if (ascii.test(def[field])) problems.push(`${lang} ${key}.${field}: ${def[field]}`);
+      }
+      for (const tonality of ["major", "minor"]) for (const step of sb.getSolfegeScaleSteps(tonality)) {
+        const label = sb.getLocalizedSolfegeStepLabel(step.key, step.label);
+        if (ascii.test(label)) problems.push(`${lang} ${step.key}: ${label}`);
+      }
+    }
+    assert.deepEqual(problems, []);
+    state.settings.language = "ar";
+    assert.equal(sb.formatDegreeDisplaySymbol("bII7"), "\u2066♭II7\u2069", "♭ bleibt vor der Stufe");
+    state.settings.language = "de";
+    assert.equal(sb.formatDegreeDisplaySymbol("bII7"), "♭II7");
+    // Gespeicherte Schlüssel: Antworten, Verwechslungen und Fortschritt hängen daran
+    for (const key of ["bII7", "bVI", "bVII"]) assert.ok(getLex("HARMONIC_DATA").degrees[key], key);
+  });
 };

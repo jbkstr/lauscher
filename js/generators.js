@@ -480,7 +480,8 @@ function generateExercise() {
   markSingAlongIntroForExercise(state.currentExercise);
   renderUI();
   if (typeof onExerciseGeneratedForScaffold === "function") onExerciseGeneratedForScaffold(state.currentExercise);
-  if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+  // Die beim Start vorbereitete Aufgabe ist noch keine Wahl: Bis zur ersten Übung folgt der Einstieg den Schwerpunkten
+  if (state.profile?.hasPracticed !== false) rememberPracticeProgress();
   if (typeof afterDailyRoundExerciseGenerated === "function") afterDailyRoundExerciseGenerated(state.currentExercise);
   if (typeof afterPracticeMixExerciseGenerated === "function") afterPracticeMixExerciseGenerated(state.currentExercise);
 }
@@ -888,8 +889,23 @@ function generateCadenceEndingExercise(rootMidi, tonality = "major") {
 }
 
 let lastMelodicRootMidi = null;
-const MELODIC_FLAT_KEY_PCS = new Set([1, 3, 5, 8, 10]);
-const DOWNWARD_FLAT_INTERVAL_KEYS = new Set(["M2", "M3", "TT", "M6", "M7", "M9", "M10"]);
+
+/** Stammbuchstabe des zweiten Tons. Die Zahl im Intervall zählt die Stammtöne mit: kleine Terz über As ist Ces, nicht H. */
+function getIntervalTargetLetter(key, rootMidi, rootLetter, directionSign = 1) {
+  const letterFor = number => normalizeLetter(rootLetter + directionSign * (number - 1));
+  if (key !== "TT") return letterFor(Number(key.slice(1)));
+  // Der Tritonus ist übermäßige Quarte oder verminderte Quinte, hier steht die leichter lesbare
+  const targetMidi = rootMidi + directionSign * HARMONIC_DATA.intervals.TT.semitones;
+  return getSpellingEffort(targetMidi, letterFor(5)) < getSpellingEffort(targetMidi, letterFor(4)) ? letterFor(5) : letterFor(4);
+}
+
+/** Stammbuchstabe des Ausgangstons, passend zu allen Intervallen der Auswahl. Nur nach dem gesuchten gewählt, verriete er die Antwort. */
+function pickIntervalRootLetter(rootMidi, keys, directionSign = 1) {
+  return pickRootLetter(rootMidi, letter => keys.reduce((sum, key) => sum + getSpellingEffort(
+    rootMidi + directionSign * HARMONIC_DATA.intervals[key].semitones,
+    getIntervalTargetLetter(key, rootMidi, letter, directionSign)
+  ), 0));
+}
 
 function pickMelodicRootMidi(isDown) {
   // Sinnvoller mittlerer Tonraum (auf dem Handy & im Ensemble klar hörbar, max. None innerhalb E3–Fis5):
@@ -1114,11 +1130,13 @@ function generateIntervalExercise(rootMidi, intervalMode) {
   const playHarmonicAfter = Boolean(isMelodic && state.settings.intervalMelodicThenHarmonic && !isExplorer);
 
   let effectiveRootMidi = (isMelodic || isDrone) ? pickMelodicRootMidi(isMelodicDown) : rootMidi;
+  let refLetter = null;
   if (lvl === 10 && (!state.exam?.active || state.exam?.useCustomIntervalRoot)) {
     const customRoot = String(state.settings.intervalCustomRoot ?? "random");
     if (/^(?:[0-9]|1[01])$/.test(customRoot)) {
       const baseMidi = MODES_ROOT_MIDI_BY_PC[Number(customRoot)] || 60;
       effectiveRootMidi = isMelodicDown && baseMidi < 64 ? baseMidi + 12 : baseMidi;
+      refLetter = USUAL_ROOT_LETTERS[Number(customRoot)]; // selbst gewählt: heißt wie in der Auswahl
     } else if (!isMelodic && !isDrone) {
       effectiveRootMidi = MODES_ROOT_MIDI_BY_PC[Math.floor(Math.random() * 12)];
     }
@@ -1131,16 +1149,10 @@ function generateIntervalExercise(rootMidi, intervalMode) {
   const padLowNoteName = midiToNote(effectiveRootMidi - 12);
   const padNotes = [padLowNoteName, refNoteName];
 
-  const rootPc = ((effectiveRootMidi % 12) + 12) % 12;
-  const refPreferFlat = (isMelodic || isDrone)
-    ? MELODIC_FLAT_KEY_PCS.has(rootPc)
-    : FLAT_KEYS.has(state.currentKey);
-  const targetPreferFlat = isMelodicDown
-    ? (refPreferFlat || DOWNWARD_FLAT_INTERVAL_KEYS.has(chosenKey))
-    : (refPreferFlat || MINOR_INTERVAL_KEYS.has(chosenKey));
-
-  const refDisplayNote = midiToGermanNote(effectiveRootMidi, refPreferFlat);
-  const targetDisplayNote = midiToGermanNote(targetMidi, targetPreferFlat);
+  refLetter ??= pickIntervalRootLetter(effectiveRootMidi, pool, directionSign);
+  const targetLetter = getIntervalTargetLetter(chosenKey, effectiveRootMidi, refLetter, directionSign);
+  const refDisplayNote = spellMidiOnLetter(effectiveRootMidi, refLetter, true);
+  const targetDisplayNote = spellMidiOnLetter(targetMidi, targetLetter, true);
 
   let bars = [];
   let targetIdx = 0;
@@ -1194,8 +1206,8 @@ function generateIntervalExercise(rootMidi, intervalMode) {
     type: intervalMode,
     effectiveRootMidi: effectiveRootMidi,
     targetMidi: targetMidi,
-    refPreferFlat: refPreferFlat,
-    targetPreferFlat: targetPreferFlat,
+    refLetter,
+    targetLetter,
     isMelodic: isMelodic,
     isMelodicDown: isMelodicDown,
     playHarmonicAfter: playHarmonicAfter,
@@ -1260,12 +1272,11 @@ function generateSingIntervalExercise() {
   const targetMidi = rootMidi + sign * semis;
 
   const rootPc = ((rootMidi % 12) + 12) % 12;
-  const refPreferFlat = MELODIC_FLAT_KEY_PCS.has(rootPc);
-  const targetPreferFlat = isDown
-    ? (refPreferFlat || DOWNWARD_FLAT_INTERVAL_KEYS.has(chosenKey))
-    : (refPreferFlat || MINOR_INTERVAL_KEYS.has(chosenKey));
-  const refDisplay = midiToGermanNote(rootMidi, refPreferFlat);
-  const targetDisplay = midiToGermanNote(targetMidi, targetPreferFlat);
+  // Das Intervall steht wie bei „Intervalle spielen“ in der Aufgabe, der Ausgangston richtet sich nach ihm
+  const refLetter = pickIntervalRootLetter(rootMidi, [chosenKey], sign);
+  const targetLetter = getIntervalTargetLetter(chosenKey, rootMidi, refLetter, sign);
+  const refDisplay = spellMidiOnLetter(rootMidi, refLetter, true);
+  const targetDisplay = spellMidiOnLetter(targetMidi, targetLetter, true);
   const arrow = isDown ? "↘" : "↗";
   state.currentKey = WARMUP_KEY_CODES_BY_PC[rootPc] || "C";
 
@@ -1299,8 +1310,8 @@ function generateSingIntervalExercise() {
       kind: "interval",
       refMidi: rootMidi,
       targetMidi,
-      refPreferFlat,
-      targetPreferFlat,
+      refLetter,
+      targetLetter,
       taskMain: `${def.short} ${arrow}`,
       taskLabel: def.label
     }
@@ -1310,6 +1321,16 @@ function generateSingIntervalExercise() {
 // ---------- Phase-2 MIDI-Spielübungen ----------
 
 let _lastMidiPlayKey = null;
+
+/** Tonname in den Spielübungen, international mit ♯/♭ wie auf der Bildschirm-Klaviatur. */
+function spellMidiPlayNote(midi, letterIdx, withOctave = true) {
+  return withAccidentalSigns(spellMidiOnLetter(midi, letterIdx, withOctave));
+}
+
+/** Stammbuchstabe je Tonklasse einer Spielaufgabe, damit gespielte Töne genauso heißen wie in der Lösung. */
+function getMidiTaskNoteLetters(midis, letters) {
+  return Object.fromEntries(midis.map((midi, i) => [normalizePitchClass(midi), letters[i]]));
+}
 
 function generateMidiIntervalExercise() {
   const levels = MIDI_PLAY_MODE_CATALOG["midi-interval"].levels;
@@ -1329,9 +1350,11 @@ function generateMidiIntervalExercise() {
   const rootMidi = lo + Math.floor(Math.random() * Math.max(1, hi - lo + 1));
   const targetMidi = rootMidi + sign * semis;
   const rootPc = ((rootMidi % 12) + 12) % 12;
-  const refPreferFlat = MELODIC_FLAT_KEY_PCS.has(rootPc);
-  const refDisplay = midiToGermanNote(rootMidi, refPreferFlat);
-  const targetDisplay = midiToGermanNote(targetMidi, refPreferFlat);
+  // Das Intervall steht in der Aufgabe, der Ausgangston darf sich deshalb nach ihm richten (Fis–Ais, aber Ges–F)
+  const rootLetter = pickIntervalRootLetter(rootMidi, [chosenKey], sign);
+  const targetLetter = getIntervalTargetLetter(chosenKey, rootMidi, rootLetter, sign);
+  const refDisplay = spellMidiPlayNote(rootMidi, rootLetter);
+  const targetDisplay = spellMidiPlayNote(targetMidi, targetLetter);
   const arrow = isDown ? "↘" : "↗";
   state.currentKey = WARMUP_KEY_CODES_BY_PC[rootPc] || "C";
 
@@ -1369,6 +1392,7 @@ function generateMidiIntervalExercise() {
       directionArrow: arrow,
       rootLabel: refDisplay,
       targetLabel: targetDisplay,
+      noteLetters: getMidiTaskNoteLetters([rootMidi, targetMidi], [rootLetter, targetLetter]),
       intervalKey: chosenKey,
       intervalName: def.label,
       intervalShort: def.short
@@ -1429,11 +1453,14 @@ function generateMidiChordExercise() {
     midis.sort((a, b) => a - b);
   }
 
-  const preferFlat = MELODIC_FLAT_KEY_PCS.has(rootPc) || qKey === "min" || qKey === "dim" || qKey === "m7b5";
-  const rootName = midiToGermanNote(rootMidi, preferFlat).replace(/[0-9]/g, "");
+  // Terzschichtung: Terz, Quinte und Septime stehen je zwei Stammtöne höher, auch in Umkehrungen
+  const rootLetter = pickRootLetterForTones(rootMidi, qDef.intervals, [1, 3, 5, 7]);
+  const letterOf = midi => normalizeLetter(rootLetter + 2 * qDef.intervals.indexOf(normalizePitchClass(midi - rootMidi)));
+  const nameOf = midi => spellMidiPlayNote(midi, letterOf(midi), false);
+  const rootName = nameOf(rootMidi);
   const bassMidi = midis[0];
   const bassPc = ((bassMidi % 12) + 12) % 12;
-  const bassName = midiToGermanNote(bassMidi, preferFlat).replace(/[0-9]/g, "");
+  const bassName = nameOf(bassMidi);
   const chordSym = `${rootName}${qDef.suffix}`;
   const invLabels = [
     tr("Grundstellung", "Root Position"),
@@ -1442,7 +1469,7 @@ function generateMidiChordExercise() {
   ];
   const invLabel = allowInversions ? invLabels[inversion] : "";
   const chordLabel = allowInversions && inversion > 0 ? `${chordSym}/${bassName}` : chordSym;
-  const toneNamesDisplay = midis.map(m => midiToGermanNote(m, preferFlat).replace(/[0-9]/g, "")).join(" – ");
+  const toneNamesDisplay = midis.map(nameOf).join(" – ");
   state.currentKey = WARMUP_KEY_CODES_BY_PC[rootPc] || "C";
 
   state.currentExercise = {
@@ -1456,10 +1483,10 @@ function generateMidiChordExercise() {
       key: comboKey,
       label: `${rootName}-${tr(qDef.labelDe, qDef.labelEn)}`,
       displayMain: chordLabel,
-      notes: midis.map(m => midiToNote(m, preferFlat))
+      notes: midis.map(m => midiToNote(m))
     },
     bars: [
-      { symbol: chordLabel, label: invLabel || tr(qDef.labelDe, qDef.labelEn), short: chordSym, notes: midis.map(m => midiToNote(m, preferFlat)), bass: null, key: comboKey }
+      { symbol: chordLabel, label: invLabel || tr(qDef.labelDe, qDef.labelEn), short: chordSym, notes: midis.map(m => midiToNote(m)), bass: null, key: comboKey }
     ],
     choices: [],
     reviewScope: "midi-chord",
@@ -1475,15 +1502,16 @@ function generateMidiChordExercise() {
       inversionDesc: allowInversions ? `${invLabel} (${tr("Bass", "Bass")}: ${bassName})` : "",
       requireBassPc: allowInversions ? bassPc : null,
       expectedBassName: bassName,
-      toneNamesDisplay
+      toneNamesDisplay,
+      noteLetters: getMidiTaskNoteLetters(midis, midis.map(letterOf))
     }
   };
 }
 
 const MIDI_EXTRA_SCALES = {
   mel_minor:  { intervals: [0, 2, 3, 5, 7, 9, 11, 12], labelDe: "Melodisch Moll",  labelEn: "Melodic Minor" },
-  pent_major: { intervals: [0, 2, 4, 7, 9, 12],        labelDe: "Dur-Pentatonik",  labelEn: "Major Pentatonic" },
-  pent_minor: { intervals: [0, 3, 5, 7, 10, 12],       labelDe: "Moll-Pentatonik", labelEn: "Minor Pentatonic" }
+  pent_major: { intervals: [0, 2, 4, 7, 9, 12],        degrees: [1, 2, 3, 5, 6, 8], labelDe: "Dur-Pentatonik",  labelEn: "Major Pentatonic" },
+  pent_minor: { intervals: [0, 3, 5, 7, 10, 12],       degrees: [1, 3, 4, 5, 7, 8], labelDe: "Moll-Pentatonik", labelEn: "Minor Pentatonic" }
 };
 
 function generateMidiScaleExercise() {
@@ -1518,11 +1546,14 @@ function generateMidiScaleExercise() {
   const scaleName = extra ? tr(extra.labelDe, extra.labelEn) : (modeDef.baseRoman || modeDef.roman || modeDef.short || scaleKey);
 
   const rootMidi = 60 + rootPc - (rootPc >= 9 ? 12 : 0); // A3 (57) bis G#4 (68)
-  const preferFlat = ["dorian", "phrygian", "mixolydian", "aeolian", "locrian", "harm_minor", "pent_minor"].includes(scaleKey)
-    || MELODIC_FLAT_KEY_PCS.has(rootPc);
-  const rootName = midiToGermanNote(rootMidi, preferFlat).replace(/[0-9]/g, "");
+  // Jeder Schritt ein neuer Stammton. Harmonisch und melodisch Moll heißen wie ihre Tonart: gis-Moll (5 ♯), nicht as-Moll (7 ♭)
+  const degrees = extra?.degrees || [1, 2, 3, 4, 5, 6, 7, 8];
+  const keyIntervals = ["harm_minor", "mel_minor"].includes(scaleKey) ? MODES_TRAINING_DATA.aeolian.intervals : intervals;
+  const rootLetter = pickRootLetterForTones(rootMidi, keyIntervals, degrees);
+  const rootName = spellMidiPlayNote(rootMidi, rootLetter, false);
   const scaleMidis = intervals.map(semi => rootMidi + semi);
-  const scaleNoteNames = scaleMidis.map(m => midiToGermanNote(m, preferFlat).replace(/[0-9]/g, ""));
+  const scaleLetters = scaleMidis.map((_, i) => normalizeLetter(rootLetter + degrees[i] - 1));
+  const scaleNoteNames = scaleMidis.map((m, i) => spellMidiPlayNote(m, scaleLetters[i], false));
   const scaleTitle = `${rootName} ${scaleName}`;
   state.currentKey = WARMUP_KEY_CODES_BY_PC[rootPc] || "C";
 
@@ -1537,10 +1568,10 @@ function generateMidiScaleExercise() {
       key: comboKey,
       label: scaleTitle,
       displayMain: scaleTitle,
-      notes: scaleMidis.map(m => midiToNote(m, preferFlat))
+      notes: scaleMidis.map(m => midiToNote(m))
     },
     bars: [
-      { symbol: scaleTitle, label: tr("Tonleiter aufwärts", "Ascending Scale"), short: scaleName, notes: scaleMidis.map(m => midiToNote(m, preferFlat)), bass: null, key: comboKey }
+      { symbol: scaleTitle, label: tr("Tonleiter aufwärts", "Ascending Scale"), short: scaleName, notes: scaleMidis.map(m => midiToNote(m)), bass: null, key: comboKey }
     ],
     choices: [],
     reviewScope: "midi-scale",
@@ -1556,6 +1587,7 @@ function generateMidiScaleExercise() {
       scaleIntervals: intervals,
       scaleMidis,
       scaleNoteNames,
+      noteLetters: getMidiTaskNoteLetters(scaleMidis, scaleLetters),
       currentStep: 0,
       anchorMidi: null
     }
@@ -1646,8 +1678,7 @@ function generateSingDegreeExercise() {
       kind: "degree",
       refMidi: tonicMidi,
       targetMidi,
-      refPreferFlat: keyInfo.preferFlat,
-      targetPreferFlat: keyInfo.preferFlat,
+      preferFlat: keyInfo.preferFlat,
       taskMain: stepLabel,
       taskLabel: getLocalizedSolfegeStepLabel(step.key, step.label),
       scaleSteps: steps
@@ -2587,7 +2618,6 @@ function generateMelodyExercise(rootMidi) {
   const template = pickMelodyPhraseTemplate(range, melodyStyle);
   const generatedSteps = generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi);
 
-  const preferFlat = FLAT_KEYS.has(state.currentKey);
   const beatsPerBar = template.beatsPerBar || 4;
 
   const melodySlots = generatedSteps.map((entry, idx) => {
@@ -2615,7 +2645,7 @@ function generateMelodyExercise(rootMidi) {
       midi: keyboardMidi,
       playedMidi: playedMidi,
       noteName: midiToNote(playedMidi),
-      germanNote: midiToGermanNote(playedMidi, preferFlat).replace(/[0-9]/g, ""),
+      germanNote: getKeyNoteName({ keyCode: state.currentKey, tonality }, playedMidi, MELODY_DEGREE_INDEX[step.key]),
       beatOffset: beatOffset,
       durationBeats: durationBeats,
       rhythmKey: rhythmKey,
@@ -3739,10 +3769,8 @@ function refreshExerciseLocalization(ex) {
   if (String(ex.type || "").startsWith("interval-")) {
     const def = getLocalizedIntervalDef(ex.targetItem?.key);
     if (!def) return;
-    const refDisplayNote = midiToGermanNote(ex.effectiveRootMidi ?? ex.targetItem.rootMidi, Boolean(ex.refPreferFlat));
-    const targetDisplayNote = ex.targetMidi != null
-      ? midiToGermanNote(ex.targetMidi, Boolean(ex.targetPreferFlat))
-      : ex.targetItem.displayMain;
+    const refDisplayNote = spellMidiOnLetter(ex.effectiveRootMidi, ex.refLetter, true);
+    const targetDisplayNote = spellMidiOnLetter(ex.targetMidi, ex.targetLetter, true);
     ex.keyName = `${tr("Ausgangston", "Root")} ${refDisplayNote.replace(/[0-9]/g, "")}`;
     if (ex.isMelodic && ex.bars?.length >= 2) {
       ex.bars[0].symbol = refDisplayNote;
@@ -3930,7 +3958,6 @@ function refreshExerciseLocalization(ex) {
   if (ex.type === "melody") {
     const keyCode = ex.keyCode || state.currentKey;
     const rangeCfg = getLocalizedMelodyRange(ex.range) || getLocalizedMelodyRange("do-fa");
-    const preferFlat = FLAT_KEYS.has(keyCode);
     const { firstWhite: leftFrameMidi, lastWhite: rightFrameMidi } = getSolfegeKeyboardBounds(ex.rootMidi);
     const leftFrameName = getWhiteNoteLabel(((leftFrameMidi % 12) + 12) % 12);
     const rightFrameName = getWhiteNoteLabel(((rightFrameMidi % 12) + 12) % 12);
@@ -3940,7 +3967,7 @@ function refreshExerciseLocalization(ex) {
     (ex.melodySlots || []).forEach(slot => {
       const baseStep = getSolfegeScaleSteps(ex.tonality, ex.scale).find(s => s.key === slot.key);
       slot.label = getLocalizedSolfegeStepLabel(slot.key, baseStep?.label || slot.label);
-      slot.germanNote = midiToGermanNote(slot.playedMidi, preferFlat).replace(/[0-9]/g, "");
+      slot.germanNote = getKeyNoteName(ex, slot.playedMidi, MELODY_DEGREE_INDEX[slot.key]);
     });
     return;
   }

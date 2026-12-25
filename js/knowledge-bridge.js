@@ -240,13 +240,9 @@ function buildWhySoundCadenceCard(key, ex) {
   if (prefix) {
     card.body = prefix + card.body.replace(/^<p class="why-sound-char">[\s\S]*?<\/p>/, "");
   }
-  // Umkehrungen (B6): welcher Akkordton im Bass liegt, entscheidet über den Klang
+  // Umkehrungen (B6): welcher Akkordton im Bass liegt, entscheidet über den Klang („Terz im Bass“)
   if (Array.isArray(HARMONIC_DATA.degrees[key]?.upper)) {
-    const bassLine = `<p class="why-sound-meta"><strong>${tr("Im Bass:", "In the bass:", {
-      fr: "À la basse :", es: "En el bajo:", it: "Al basso:", pl: "W basie:",
-      tr: "Basta:", uk: "У басу:", ur: "باس میں:", ar: "في الباص:"
-    })}</strong> ${escapeHtml(def.short || "")}</p>`;
-    card.body = bassLine + card.body;
+    card.body = `<p class="why-sound-meta"><strong>${escapeHtml(def.short || "")}</strong></p>${card.body}`;
     if (ex?.voiceLed && Number.isInteger(ex.targetIndex) && Array.isArray(ex.bars)) {
       // Hörbeispiel im Satz der Aufgabe (geführter Bass) statt Grundstellung
       card.play = `<button type="button" class="btn-tool" data-play-cadence-degree="${escapeHtml(key)}">${getWhySoundPlayLabel()}</button>`;
@@ -360,6 +356,15 @@ function renderWhySoundCardHtml(card, role) {
 function openWhySoundModal() {
   const ex = state.currentExercise;
   if (!canShowWhySound(ex)) return;
+  if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof ensureKnowledgeLanguageLoaded === "function") {
+    const reqEx = ex;
+    ensureKnowledgeLanguageLoaded(state?.settings?.language || "de", () => {
+      if (state.currentView === "exercise" && state.currentExercise === reqEx) {
+        openWhySoundModal();
+      }
+    });
+    return;
+  }
   const kind = getWhySoundKind(ex);
   const targetKey = ex.targetItem.key;
   const chosenKey = state.wrongAnswerData.chosen.key;

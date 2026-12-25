@@ -1118,7 +1118,7 @@ registerArticle({
           <div class="song-cheat-row"><div><strong>1/3 (C/E) — تیسرے باس پر پہلا درجہ</strong><span><strong>1 → 1/3 → 4</strong> (C → C/E → F) کو رواں باس لائن سے جوڑتا ہے۔</span></div></div>
           <div class="song-cheat-row"><div><strong>4/5 (F/G) — گوسپل/پاپ سسپنشن</strong><span><strong>1</strong> پر ختم ہونے سے پہلے خوبصورت اور گرم تناؤ پیدا کرتا ہے۔</span></div></div>
           <div class="song-cheat-row"><div><strong>5/7 (G/B) — 1 کی طرف لیڈنگ ٹون باس</strong><span>اکثر 7° کی جگہ <strong>1 → 5/7 → 6-</strong> میں استعمال ہوتا ہے۔</span></div></div>
-          <div class="song-cheat-row"><div><strong>♭7 (B♭) — راک اور کنٹری رنگ</strong><span>مکسولیڈین انداز (<strong>1 – ♭7 – 4 – 1</strong>) کے لیے مشہور۔</span></div></div>
+          <div class="song-cheat-row"><div><strong>⁦♭7⁩ (B♭) — راک اور کنٹری رنگ</strong><span>مکسولیڈین انداز (<strong>1 – ⁦♭7⁩ – 4 – 1</strong>) کے لیے مشہور۔</span></div></div>
           <div class="song-cheat-row"><div><strong>4- (Fm) — مائنر سب ڈومیننٹ</strong><span><strong>4 → 4- → 1</strong> فوری جذباتی گہرائی لاتا ہے۔</span></div></div>
           <div class="song-cheat-row"><div><strong>2 (D میجر) — ثانوی ڈومیننٹ → 5</strong><span>مائنس کے بغیر میجر 2 سیدھا <strong>5</strong> کی طرف کھینچتا ہے (D → G → C)۔</span></div></div>
         </div>
@@ -1255,8 +1255,8 @@ registerArticle({
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>♭7 (B♭) — تآلف مستعار من الروك والكانتري الجنوبي</strong>
-              <span>مستعار من النمط الميكسوليدي (<strong>1 – ♭7 – 4 – 1</strong>)، يمنح ثقة واندفاعاً فورياً.</span>
+              <strong>⁦♭7⁩ (B♭) — تآلف مستعار من الروك والكانتري الجنوبي</strong>
+              <span>مستعار من النمط الميكسوليدي (<strong>1 – ⁦♭7⁩ – 4 – 1</strong>)، يمنح ثقة واندفاعاً فورياً.</span>
             </div>
           </div>
           <div class="song-cheat-row">

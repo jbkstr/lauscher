@@ -166,8 +166,8 @@ function getIntervalEchoKeyName(ex, tonicPc, isMinor) {
   const keyCode = CHORD_ROOT_KEY_BY_PC[tonicPc];
   const fits = tonicName => {
     const { letterIdx } = parseSpelledRootKey(tonicName);
-    return [[ex.effectiveRootMidi, ex.refPreferFlat], [ex.targetMidi, ex.targetPreferFlat]].every(([midi, flat]) =>
-      spellMidiOnLetter(midi, letterIdx + ECHO_LETTER_STEPS[normalizePitchClass(midi - tonicPc)], true) === midiToGermanNote(midi, Boolean(flat)));
+    return [[ex.effectiveRootMidi, ex.refLetter], [ex.targetMidi, ex.targetLetter]].every(([midi, letter]) =>
+      normalizeLetter(letterIdx + ECHO_LETTER_STEPS[normalizePitchClass(midi - tonicPc)]) === letter);
   };
   if (isMinor) return fits({ Db: "C#", Ab: "G#" }[keyCode] || keyCode) ? getKeyDisplayName(keyCode, "minor") : "";
   if (fits(keyCode)) return getKeyDisplayName(keyCode);

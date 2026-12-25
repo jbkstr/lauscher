@@ -1,15 +1,15 @@
 // Lauscher • Service Worker (automatisch erzeugt von scripts/build-sw.py – nicht von Hand bearbeiten)
 //
-// Zwei Caches:
-// - App-Shell (CACHE_NAME): Core-Code, Styles, aktive Fonts, Standard-Maskottchen & Icons – beim Install precacht.
-// - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, optionale Sprachen & Zusatz-Fonts –
-//   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
-//   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
+// Zwei hash-versionierte Caches:
+// - App-Shell (PRECACHE_CACHE_NAME): Core-Code, Styles, aktive Fonts, Standard-Maskottchen & Icons – beim Install
+//   nur geänderte/fehlende Hashes nachladen (Delta-Update statt Komplett-Download) und beim Activate aufräumen.
+// - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
+//   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-e39f5de711ea";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-1a057ee5143d";
+const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
-  "./",
   "./index.html",
   "./manifest.webmanifest",
   "./imprint.html",
@@ -38,10 +38,7 @@ const PRECACHE_URLS = [
   "./i18n/dist/lang-de.js",
   "./i18n/dist/lang-en.js",
   "./knowledge.js",
-  "./knowledge/dist/knowledge-de.js",
-  "./knowledge/dist/knowledge-en.js",
   "./version.js",
-  "./legal.js",
   "./js/music-utils.js",
   "./js/themes-mascot.js",
   "./js/hearing-comparison-plan.js",
@@ -153,10 +150,153 @@ const PRECACHE_URLS = [
   "./icons/icon-512.png",
   "./css/icons/app-icon.jpg"
 ];
+// Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
+const PRECACHE_KEYS = {
+  "./index.html": "./index.html?h=c132382cdb19",
+  "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
+  "./imprint.html": "./imprint.html?h=1541f83b89dc",
+  "./privacy.html": "./privacy.html?h=b80a3133aa72",
+  "./terms.html": "./terms.html?h=db038c85757f",
+  "./licenses.html": "./licenses.html?h=564777bd7874",
+  "./css/tokens-themes.css": "./css/tokens-themes.css?h=71dd3dc5ed89",
+  "./css/base-nav-views.css": "./css/base-nav-views.css?h=daf916dd71aa",
+  "./css/exercise-stage.css": "./css/exercise-stage.css?h=4e00f504f08b",
+  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=46c6c95b0d8f",
+  "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=3d05379172fb",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=b3b8bce1cb97",
+  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=c88fc5d53e60",
+  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=35679881f27d",
+  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=bf59c4ad19cd",
+  "./css/tablature.css": "./css/tablature.css?h=6fe2f9f2996a",
+  "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
+  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=7e46fe08c0d7",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=673db7f6c405",
+  "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
+  "./js/mascot-fx.js": "./js/mascot-fx.js?h=4f7c738e42a5",
+  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
+  "./js/icons.js": "./js/icons.js?h=2d4be35ea265",
+  "./audio.js": "./audio.js?h=41bf98932416",
+  "./i18n.js": "./i18n.js?h=86ee48eadf59",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=261ebee4dcc6",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=0944bdae5fbe",
+  "./knowledge.js": "./knowledge.js?h=bb692fbb6e58",
+  "./version.js": "./version.js?h=a1e31656798a",
+  "./js/music-utils.js": "./js/music-utils.js?h=c101ce48c416",
+  "./js/themes-mascot.js": "./js/themes-mascot.js?h=47a0e0ffdfae",
+  "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
+  "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
+  "./js/catalogs.js": "./js/catalogs.js?h=c143b156c023",
+  "./js/achievements.js": "./js/achievements.js?h=6101965183a2",
+  "./js/practice-stats.js": "./js/practice-stats.js?h=ed6f48db2b9c",
+  "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=4d5976be23f7",
+  "./js/state.js": "./js/state.js?h=178412277260",
+  "./js/notation.js": "./js/notation.js?h=8447dd94e4a0",
+  "./js/notation-theory.js": "./js/notation-theory.js?h=67f2ec2b60e0",
+  "./js/modulation.js": "./js/modulation.js?h=f8ffa0078ee0",
+  "./js/phrase-listening.js": "./js/phrase-listening.js?h=eea40943af67",
+  "./js/interval-help.js": "./js/interval-help.js?h=2d0c8c3f2bca",
+  "./js/tempo-display.js": "./js/tempo-display.js?h=003599b1fb99",
+  "./js/notation-terms.js": "./js/notation-terms.js?h=731222e9da1b",
+  "./js/navigation.js": "./js/navigation.js?h=a9cab84cc056",
+  "./js/a11y-focus.js": "./js/a11y-focus.js?h=22a3c9e8b1e4",
+  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=667c30578093",
+  "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=dc949bb8c270",
+  "./js/categories-notation.js": "./js/categories-notation.js?h=4f724a060ce8",
+  "./js/categories.js": "./js/categories.js?h=75959089dd26",
+  "./js/generators.js": "./js/generators.js?h=426071e15f3f",
+  "./js/notation-intervals.js": "./js/notation-intervals.js?h=579d29269e54",
+  "./js/entry-editor.js": "./js/entry-editor.js?h=9012f6f36337",
+  "./js/notation-entry.js": "./js/notation-entry.js?h=5b9ce1d5aa8b",
+  "./js/notation-chord-entry.js": "./js/notation-chord-entry.js?h=77eec259edb6",
+  "./js/exercises.js": "./js/exercises.js?h=a3bc878ffe82",
+  "./js/exercise-stage.js": "./js/exercise-stage.js?h=a4718c36f047",
+  "./js/exercise-notation.js": "./js/exercise-notation.js?h=989366e84c49",
+  "./js/playback.js": "./js/playback.js?h=9191b4af5c01",
+  "./js/musical-moments.js": "./js/musical-moments.js?h=c51bd72c668e",
+  "./js/musical-moments-harmony.js": "./js/musical-moments-harmony.js?h=230c5e8d301d",
+  "./js/stage-moments.js": "./js/stage-moments.js?h=62b7ad0314c0",
+  "./js/musical-moments-mastery.js": "./js/musical-moments-mastery.js?h=765883ae7c56",
+  "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=ca456950b2a5",
+  "./js/notation-melody-entry.js": "./js/notation-melody-entry.js?h=4b05ea5080c8",
+  "./js/notation-rhythm-entry.js": "./js/notation-rhythm-entry.js?h=3dc5b228285f",
+  "./js/notation-melody-dictation.js": "./js/notation-melody-dictation.js?h=8166dc5fd352",
+  "./js/voice-dictation.js": "./js/voice-dictation.js?h=2c043cbba173",
+  "./js/jazz-harmony.js": "./js/jazz-harmony.js?h=819ad52789d3",
+  "./js/jazz-voicings.js": "./js/jazz-voicings.js?h=696551ff46a3",
+  "./js/jazz-progressions.js": "./js/jazz-progressions.js?h=64cfa5546306",
+  "./js/voice-listening.js": "./js/voice-listening.js?h=5351440defa8",
+  "./js/jazz-phrases.js": "./js/jazz-phrases.js?h=929719add625",
+  "./js/notation-two-voice.js": "./js/notation-two-voice.js?h=d9b3705b5803",
+  "./js/cadence-dictation.js": "./js/cadence-dictation.js?h=b31574b50ef7",
+  "./js/tab-read.js": "./js/tab-read.js?h=9e2f49843403",
+  "./js/tab-phrases.js": "./js/tab-phrases.js?h=a753c643e175",
+  "./js/tab-ear.js": "./js/tab-ear.js?h=5f7477669cf3",
+  "./js/tab-symbols.js": "./js/tab-symbols.js?h=5e1f503277db",
+  "./js/tab-chords.js": "./js/tab-chords.js?h=99189f94cfc4",
+  "./js/tab-input.js": "./js/tab-input.js?h=6cedcd53a0f4",
+  "./js/tab-place.js": "./js/tab-place.js?h=1c7c18ed2c22",
+  "./js/tab-dictation.js": "./js/tab-dictation.js?h=cd6029c1264b",
+  "./js/tutorial.js": "./js/tutorial.js?h=64ec65265b87",
+  "./js/profile.js": "./js/profile.js?h=d1653abbf85b",
+  "./app.js": "./app.js?h=2328c540e6fe",
+  "./js/warmup.js": "./js/warmup.js?h=c96ba047b921",
+  "./js/metronome.js": "./js/metronome.js?h=abef6754cca4",
+  "./js/tuner.js": "./js/tuner.js?h=3e42dabafee4",
+  "./js/pitch-capture.js": "./js/pitch-capture.js?h=0b31baa19a4e",
+  "./js/sing-match.js": "./js/sing-match.js?h=e0726bdf0178",
+  "./js/sing-melody.js": "./js/sing-melody.js?h=4398d70ca8c8",
+  "./js/aural.js": "./js/aural.js?h=24e7af803b08",
+  "./js/sing-voice.js": "./js/sing-voice.js?h=1a3e4fb9c2aa",
+  "./js/sing-sight.js": "./js/sing-sight.js?h=f9e7eda6d244",
+  "./js/soundstage.js": "./js/soundstage.js?h=d7a27fbbc477",
+  "./js/midi.js": "./js/midi.js?h=68b1446a453e",
+  "./js/midi-play.js": "./js/midi-play.js?h=e09858afe54f",
+  "./js/haptics.js": "./js/haptics.js?h=d496b8fae876",
+  "./js/freeplay.js": "./js/freeplay.js?h=93bd816904dc",
+  "./js/tablature.js": "./js/tablature.js?h=799ed186f455",
+  "./js/fretboard.js": "./js/fretboard.js?h=97240c184f20",
+  "./js/nashville.js": "./js/nashville.js?h=288de30c235d",
+  "./js/capo.js": "./js/capo.js?h=f5c603cea504",
+  "./js/drone.js": "./js/drone.js?h=842194b36b05",
+  "./js/intonation.js": "./js/intonation.js?h=3574d57307ce",
+  "./js/transpose.js": "./js/transpose.js?h=beb63e5d46c6",
+  "./js/piano-guide.js": "./js/piano-guide.js?h=05d5fc73315a",
+  "./js/onboarding.js": "./js/onboarding.js?h=183ad0cd8c82",
+  "./js/exam.js": "./js/exam.js?h=7e335ea2b075",
+  "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=480e545eaf0a",
+  "./js/practice-insights.js": "./js/practice-insights.js?h=286754f564e8",
+  "./js/musical-encore.js": "./js/musical-encore.js?h=007ae31716ec",
+  "./js/closing-music-score.js": "./js/closing-music-score.js?h=3d041f2bdf56",
+  "./js/closing-music-performance.js": "./js/closing-music-performance.js?h=72fee5fcabd2",
+  "./js/closing-music.js": "./js/closing-music.js?h=9fbd4c406adb",
+  "./js/listening-pause-score.js": "./js/listening-pause-score.js?h=f584adc7d304",
+  "./js/listening-pause-performance.js": "./js/listening-pause-performance.js?h=a049d590c88d",
+  "./js/listening-pause.js": "./js/listening-pause.js?h=52a02ff4aecd",
+  "./js/welcome-music.js": "./js/welcome-music.js?h=db7ec09c4ae4",
+  "./js/daily-round.js": "./js/daily-round.js?h=168f440fc5d3",
+  "./js/practice-mix.js": "./js/practice-mix.js?h=07aaddad3e03",
+  "./js/learning-paths.js": "./js/learning-paths.js?h=9b048cbdc6b9",
+  "./js/reminders.js": "./js/reminders.js?h=b52dc070678b",
+  "./js/homework.js": "./js/homework.js?h=c5fb1b7d2b30",
+  "./js/explorer.js": "./js/explorer.js?h=e4c4ee4e45d7",
+  "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=ce7283743411",
+  "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2": "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2?h=64453dedce3e",
+  "./css/fonts/LauscherSans/LauscherSans-Bold.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold.woff2?h=2c06d943a745",
+  "./css/fonts/LauscherSans/LauscherSans-Medium.woff2": "./css/fonts/LauscherSans/LauscherSans-Medium.woff2?h=62368201a9fb",
+  "./css/fonts/LauscherSans/LauscherSans-Regular.woff2": "./css/fonts/LauscherSans/LauscherSans-Regular.woff2?h=67798f85f1c6",
+  "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2?h=2dc100f15875",
+  "./icons/apple-touch-icon.png": "./icons/apple-touch-icon.png?h=71242a908b27",
+  "./icons/favicon-32.png": "./icons/favicon-32.png?h=1363a5cddb17",
+  "./icons/favicon-64.png": "./icons/favicon-64.png?h=6908ade21bb7",
+  "./icons/icon-192.png": "./icons/icon-192.png?h=c3c5d1bd9acb",
+  "./icons/icon-512.png": "./icons/icon-512.png?h=55ed5eeb46a7",
+  "./css/icons/app-icon.jpg": "./css/icons/app-icon.jpg?h=68aae3184005"
+};
 // Lazy-Asset → inhalts-versionierter Cache-Schlüssel
 const RUNTIME_CACHE_KEYS = {
   "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=0a5da5bed804",
-  "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=c1316539d912",
+  "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=279afc3161c9",
+  "./samples/mascot-metal-hd-bundle.js": "./samples/mascot-metal-hd-bundle.js?h=e148bbcc74dd",
   "./samples/piano-bundle.js": "./samples/piano-bundle.js?h=af6fe2445048",
   "./samples/percussion-bundle.js": "./samples/percussion-bundle.js?h=330c2f47200a",
   "./samples/guitar-bundle.js": "./samples/guitar-bundle.js?h=6aedc8876231",
@@ -164,27 +304,37 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=c8f4bf3a6e8c",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=dbec1a4fe821",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=545866341123",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=db2544b50207",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=2d13168bab1b",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=0bc4ce3453c4",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=d38668e1a120",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=bc8a478a43a9",
-  "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=47bdd752ce8e",
-  "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=4fe0b1795692",
-  "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=7ecf970606f4",
-  "./knowledge/dist/knowledge-pl.js": "./knowledge/dist/knowledge-pl.js?h=1646fe9bc565",
-  "./knowledge/dist/knowledge-tr.js": "./knowledge/dist/knowledge-tr.js?h=d97a1e7cd814",
-  "./knowledge/dist/knowledge-uk.js": "./knowledge/dist/knowledge-uk.js?h=3d81c9970504",
-  "./knowledge/dist/knowledge-ur.js": "./knowledge/dist/knowledge-ur.js?h=438c26d3fdf8",
-  "./knowledge/dist/knowledge-ar.js": "./knowledge/dist/knowledge-ar.js?h=f3f21ac5aa60",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=4d19f9ede28e",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=8ea760e5a73e",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=91781bdc8277",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=f235d02dbce5",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=9bc917325dca",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=5a2f419ac6fe",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=b7c5210fc02f",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=0bf055358f3b",
+  "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=cbe5ad137eac",
+  "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=5b6069f80f7f",
+  "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=daab980cf635",
+  "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=d62043d63e2f",
+  "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=9ce37c976763",
+  "./knowledge/dist/knowledge-pl.js": "./knowledge/dist/knowledge-pl.js?h=78ad8ee1cfed",
+  "./knowledge/dist/knowledge-tr.js": "./knowledge/dist/knowledge-tr.js?h=58d4b9bd5f59",
+  "./knowledge/dist/knowledge-uk.js": "./knowledge/dist/knowledge-uk.js?h=29fd1bc9634c",
+  "./knowledge/dist/knowledge-ur.js": "./knowledge/dist/knowledge-ur.js?h=26bf1febf66f",
+  "./knowledge/dist/knowledge-ar.js": "./knowledge/dist/knowledge-ar.js?h=cb25241079a3",
+  "./legal.js": "./legal.js?h=d80e0b0a508c",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
   "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",
   "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2?h=a14d16642419"
 };
+
+const PRECACHE_KEY_BY_HREF = new Map(
+  Object.entries(PRECACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
+);
+if (PRECACHE_KEYS["./index.html"]) {
+  PRECACHE_KEY_BY_HREF.set(new URL("./", self.location).href, PRECACHE_KEYS["./index.html"]);
+}
 
 const RUNTIME_KEY_BY_HREF = new Map(
   Object.entries(RUNTIME_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
@@ -206,9 +356,12 @@ async function fetchForCache(url) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
-    const shell = await caches.open(CACHE_NAME);
-    await runQueue(PRECACHE_URLS, 6, async (url) => {
-      await shell.put(url, await fetchForCache(url));
+    const precache = await caches.open(PRECACHE_CACHE_NAME);
+    const entries = Object.entries(PRECACHE_KEYS);
+    await runQueue(entries, 6, async ([url, versionedKey]) => {
+      const existing = await precache.match(versionedKey);
+      if (existing) return;
+      await precache.put(versionedKey, await fetchForCache(url));
     });
     // Version-Skew vermeiden: nur sofort aktivieren, wenn keine offenen Fenster auf einer älteren Version laufen
     const openClients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
@@ -219,8 +372,26 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
+  if (!event.data) return;
+  if (event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
+    return;
+  }
+  if (event.data.type === "WARM_RUNTIME" && Array.isArray(event.data.urls)) {
+    const urls = event.data.urls.slice(0, 8);
+    event.waitUntil((async () => {
+      const runtime = await caches.open(RUNTIME_CACHE_NAME);
+      for (const rel of urls) {
+        if (typeof rel !== "string") continue;
+        const runtimeKey = RUNTIME_CACHE_KEYS[rel];
+        if (!runtimeKey) continue;
+        if (await runtime.match(runtimeKey)) continue;
+        try {
+          const response = await fetch(rel);
+          if (response && response.ok) await runtime.put(runtimeKey, response);
+        } catch (_) {}
+      }
+    })());
   }
 });
 
@@ -229,14 +400,24 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== RUNTIME_CACHE_NAME)
+        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== PRECACHE_CACHE_NAME && key !== RUNTIME_CACHE_NAME)
         .map((key) => caches.delete(key))
     );
-    // Veraltete Runtime-Asset-Versionen entfernen
-    const runtime = await caches.open(RUNTIME_CACHE_NAME);
-    const wanted = new Set(Object.values(RUNTIME_CACHE_KEYS).map((key) => new URL(key, self.location).href));
-    const entries = await runtime.keys();
-    await Promise.all(entries.filter((req) => !wanted.has(req.url)).map((req) => runtime.delete(req)));
+    // Veraltete Precache- und Runtime-Asset-Versionen entfernen
+    const pruneCache = async (cacheName, keyMap) => {
+      const cache = await caches.open(cacheName);
+      const wanted = new Set(Object.values(keyMap).map((key) => new URL(key, self.location).href));
+      const entries = await cache.keys();
+      await Promise.all(
+        entries
+          .filter((req) => !wanted.has(new URL(req.url, self.location).href))
+          .map((req) => cache.delete(req))
+      );
+    };
+    await Promise.all([
+      pruneCache(PRECACHE_CACHE_NAME, PRECACHE_KEYS),
+      pruneCache(RUNTIME_CACHE_NAME, RUNTIME_CACHE_KEYS)
+    ]);
   })());
 });
 
@@ -247,19 +428,34 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const hrefNoQuery = url.origin + url.pathname;
+
   if (request.mode === "navigate") {
+    const navKey = PRECACHE_KEY_BY_HREF.get(hrefNoQuery) || PRECACHE_KEYS["./index.html"];
     event.respondWith(
-      caches.open(CACHE_NAME).then((shell) =>
-        shell.match(request, { ignoreSearch: true }).then((cached) => {
+      caches.open(PRECACHE_CACHE_NAME).then((precache) =>
+        (navKey ? precache.match(navKey) : Promise.resolve(null)).then((cached) => {
           if (cached) return cached;
-          return shell.match("./index.html").then((indexCached) => indexCached || fetch(request));
+          const indexKey = PRECACHE_KEYS["./index.html"];
+          return (indexKey ? precache.match(indexKey) : Promise.resolve(null))
+            .then((indexCached) => indexCached || fetch(request));
         })
       )
     );
     return;
   }
 
-  const runtimeKey = RUNTIME_KEY_BY_HREF.get(url.origin + url.pathname);
+  const precacheKey = PRECACHE_KEY_BY_HREF.get(hrefNoQuery);
+  if (precacheKey) {
+    event.respondWith(
+      caches.open(PRECACHE_CACHE_NAME).then((precache) =>
+        precache.match(precacheKey).then((cached) => cached || fetch(request))
+      )
+    );
+    return;
+  }
+
+  const runtimeKey = RUNTIME_KEY_BY_HREF.get(hrefNoQuery);
   if (runtimeKey) {
     event.respondWith((async () => {
       const runtime = await caches.open(RUNTIME_CACHE_NAME);
@@ -274,9 +470,5 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.open(CACHE_NAME).then((shell) =>
-      shell.match(request, { ignoreSearch: true }).then((cached) => cached || fetch(request))
-    )
-  );
+  event.respondWith(fetch(request));
 });
