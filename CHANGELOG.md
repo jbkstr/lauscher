@@ -12,6 +12,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - In "Play Chords" and "Play Scales & Modes", the raccoon now stays inside its card on small phones, even while changing its pose.
+- Going back from "Combined Exams" (via the Back button or the back gesture/key) now returns to the previous exam overview instead of jumping straight back to the exercise overview.
 
 ## 0.62.0-beta (Build 81) – 2026-12-24
 

@@ -504,6 +504,23 @@ function getSharedExamGroupModes(presets) {
 
 function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   if (!categoryKey || !EXAM_CATEGORY_LEVELS[categoryKey] || (categoryKey === "mixed" && isExplorerModeEnabled())) return;
+  const wasSameView = state.currentView === "exam-setup";
+  const prevExamCategory = state.examSetupCategory;
+  const isHistoryNav = Boolean(options.fromHistory);
+  const skipHistory = Boolean(options.skipHistoryPush || isHistoryNav);
+  if (!options.refreshOnly && !isHistoryNav) {
+    if (categoryKey === "mixed") {
+      if (Object.prototype.hasOwnProperty.call(options, "returnCategory")) {
+        state.examSetupReturnCategory = options.returnCategory || null;
+      } else if (wasSameView && prevExamCategory && prevExamCategory !== "mixed") {
+        state.examSetupReturnCategory = prevExamCategory;
+      } else if (!wasSameView && !options.preserveReturnCategory) {
+        state.examSetupReturnCategory = null;
+      }
+    } else {
+      state.examSetupReturnCategory = null;
+    }
+  }
   state.activeCategory = categoryKey;
   state.examSetupCategory = categoryKey;
 
@@ -873,7 +890,19 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   });
 
   if (!options.refreshOnly) {
-    switchView("exam-setup", { skipHistoryPush: Boolean(options.fromHistory) });
+    if (wasSameView) {
+      state.updateHeaderSubtext();
+      if (!skipHistory && typeof appHistoryState !== "undefined" && !appHistoryState.isApplying && prevExamCategory !== categoryKey && typeof pushAppHistory === "function") {
+        pushAppHistory(null);
+      }
+      const viewEl = document.getElementById("viewExamSetup");
+      if (viewEl) viewEl.scrollTop = 0;
+      window.scrollTo?.(0, 0);
+    } else {
+      switchView("exam-setup", { skipHistoryPush: skipHistory, fromHistory: isHistoryNav });
+    }
+  } else {
+    state.updateHeaderSubtext();
   }
 }
 
@@ -3145,7 +3174,7 @@ function abortCategoryExam() {
     state.learningPathViewId = returnPathId;
     switchView("path-detail", { skipHistoryPush: true });
   } else {
-    openExamSetupPage(cat, { skipHistoryPush: true });
+    openExamSetupPage(cat, { skipHistoryPush: true, preserveReturnCategory: true });
   }
 }
 

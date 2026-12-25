@@ -238,6 +238,7 @@ class AppState {
     this.appResetConfirmArmed = false;
 
     this.examSetupCategory = "interval";
+    this.examSetupReturnCategory = null;
     this.examResultReturnView = "exam-setup";
     this.activeExamResultId = null;
     this.activeExamResultObj = null;

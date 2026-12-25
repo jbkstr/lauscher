@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-5ba36c920312";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-7b668fc23741";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -189,7 +189,7 @@ const PRECACHE_KEYS = {
   "./js/achievements.js": "./js/achievements.js?h=b39fb0d3022e",
   "./js/practice-stats.js": "./js/practice-stats.js?h=ed6f48db2b9c",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=4d5976be23f7",
-  "./js/state.js": "./js/state.js?h=7f6d0de0ed21",
+  "./js/state.js": "./js/state.js?h=fb66e2cd5df2",
   "./js/notation.js": "./js/notation.js?h=10ac84a1cd6a",
   "./js/notation-theory.js": "./js/notation-theory.js?h=e2b225409f0c",
   "./js/modulation.js": "./js/modulation.js?h=f8ffa0078ee0",
@@ -197,7 +197,7 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=30576b36e264",
   "./js/tempo-display.js": "./js/tempo-display.js?h=003599b1fb99",
   "./js/notation-terms.js": "./js/notation-terms.js?h=a569421d44a2",
-  "./js/navigation.js": "./js/navigation.js?h=1284e8553522",
+  "./js/navigation.js": "./js/navigation.js?h=a9cab84cc056",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=22a3c9e8b1e4",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=58686e16a19d",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=dc949bb8c270",
@@ -262,7 +262,7 @@ const PRECACHE_KEYS = {
   "./js/transpose.js": "./js/transpose.js?h=beb63e5d46c6",
   "./js/piano-guide.js": "./js/piano-guide.js?h=b2fe577685f7",
   "./js/onboarding.js": "./js/onboarding.js?h=183ad0cd8c82",
-  "./js/exam.js": "./js/exam.js?h=2a5abc28d30c",
+  "./js/exam.js": "./js/exam.js?h=54b177405789",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=480e545eaf0a",
   "./js/practice-insights.js": "./js/practice-insights.js?h=ee69eed8bcf6",
   "./js/musical-encore.js": "./js/musical-encore.js?h=007ae31716ec",
