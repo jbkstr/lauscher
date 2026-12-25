@@ -292,29 +292,57 @@ PYEOF
     echo "  → Berechtigung WRITE_EXTERNAL_STORAGE (maxSdkVersion=29) im AndroidManifest ergänzt"
   fi
 
-  # Bluetooth-LE-MIDI (Android 12+ nutzt BLUETOOTH_SCAN mit neverForLocation + BLUETOOTH_CONNECT;
-  # Android <= 11 nutzt BLUETOOTH/BLUETOOTH_ADMIN + ACCESS_FINE_LOCATION nur für die BLE-Gerätesuche)
+  # Bluetooth-LE-MIDI (In-App-BLE-Suche erst ab Android 12 / API 31 mit BLUETOOTH_SCAN neverForLocation
+  # + BLUETOOTH_CONNECT, ohne ACCESS_FINE_LOCATION; USB-MIDI und über Android-Systemeinstellungen
+  # gekoppelte BLE-Geräte laufen auf Android <= 11 weiter)
   python3 - "$MANIFEST" <<'PYEOF'
-import sys
+import re, sys
 path = sys.argv[1]
 s = open(path, encoding="utf-8").read()
+changed = False
+
+if "xmlns:tools=" not in s:
+    s = s.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+    changed = True
+
+# Eventuelle Alt-Einträge aus früheren Syncs entfernen (Google-Play-Konformität, keine Standortberechtigung)
+for legacy_perm in ("ACCESS_FINE_LOCATION", "BLUETOOTH_ADMIN"):
+    cleaned = re.sub(
+        rf'^[ \t]*<uses-permission\b[^>]*android:name="android\.permission\.{legacy_perm}"[^>]*/>\r?\n?',
+        "",
+        s,
+        flags=re.MULTILINE,
+    )
+    if cleaned != s:
+        s = cleaned
+        changed = True
+
+# Bestehenden BLUETOOTH_SCAN-Eintrag ohne tools:targetApi="s" auf das Zielformat heben
+scan_line = '    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />\n'
+if 'android.permission.BLUETOOTH_SCAN"' in s and 'tools:targetApi="s"' not in s:
+    s = re.sub(
+        r'^[ \t]*<uses-permission\b[^>]*android:name="android\.permission\.BLUETOOTH_SCAN"[^>]*/>\r?\n?',
+        scan_line,
+        s,
+        count=1,
+        flags=re.MULTILINE,
+    )
+    changed = True
+
 additions = [
     ('android.permission.BLUETOOTH"', '    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />\n'),
-    ('android.permission.BLUETOOTH_ADMIN"', '    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />\n'),
-    ('android.permission.ACCESS_FINE_LOCATION"', '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />\n'),
-    ('android.permission.BLUETOOTH_SCAN"', '    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />\n'),
+    ('android.permission.BLUETOOTH_SCAN"', scan_line),
     ('android.permission.BLUETOOTH_CONNECT"', '    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />\n'),
     ('android.software.midi"', '    <uses-feature android:name="android.software.midi" android:required="false" />\n'),
     ('android.hardware.bluetooth_le"', '    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />\n'),
 ]
-changed = False
 for needle, line in additions:
     if needle not in s:
         s = s.replace("</manifest>", line + "</manifest>", 1)
         changed = True
 if changed:
     open(path, "w", encoding="utf-8").write(s)
-    print("  → MIDI- & Bluetooth-LE-Berechtigungen im AndroidManifest ergänzt")
+    print("  → MIDI- & Bluetooth-LE-Berechtigungen im AndroidManifest aktualisiert")
 PYEOF
 
   # @capacitor/local-notifications bringt SCHEDULE_EXACT_ALARM mit. Die Übe-Erinnerungen kommen mit

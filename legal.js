@@ -284,8 +284,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <thead><tr><th>Berechtigung</th><th>Wofür</th><th>Wann</th></tr></thead>
   <tbody>
     <tr><td>Mikrofon</td><td>Tonhöhenerkennung im Tuner und in den Singübungen</td><td>nur bei freigegebenem Mikrofon, wenn du die Funktion startest</td></tr>
-    <tr><td>MIDI &amp;&nbsp;Bluetooth (Geräte in der Nähe)</td><td>Verbindung mit einem USB- oder Bluetooth-MIDI-Instrument (Digitalpiano/Keyboard) für lokale Eingaben</td><td>nur wenn du MIDI in den Einstellungen einschaltest bzw. nach Bluetooth-MIDI-Instrumenten suchst; Spielsignale werden nicht aufgezeichnet oder übertragen</td></tr>
-    <tr><td>Standort (nur bis Android 11)</td><td>Von Android vorgeschrieben, um Bluetooth-Geräte in der Nähe zu suchen; Lauscher ermittelt und speichert keinen Standort</td><td>nur bei der Bluetooth-MIDI-Suche. Ohne Freigabe kannst du die übrigen Funktionen weiter nutzen.</td></tr>
+    <tr><td>MIDI &amp;&nbsp;Bluetooth (Geräte in der Nähe, Suche ab Android&nbsp;12)</td><td>Verbindung mit einem USB- oder Bluetooth-MIDI-Instrument (Digitalpiano/Keyboard) für lokale Eingaben (ohne Standortzugriff)</td><td>nur wenn du MIDI in den Einstellungen einschaltest bzw. ab Android&nbsp;12 nach Bluetooth-MIDI-Instrumenten suchst; Spielsignale werden nicht aufgezeichnet oder übertragen</td></tr>
     <tr><td>Vibration</td><td>Kurze Impulse als Rückmeldung auf Antworten</td><td>nur bei eingeschalteter Vibration in den App-Einstellungen, ohne zusätzliche Abfrage</td></tr>
     <tr><td>Benachrichtigungen (ab Android 13)</td><td>Freundliche Übe-Erinnerungen an deinen gewählten Tagen und Uhrzeiten – rein lokal auf dem Gerät geplant, ohne Server oder Push-Dienst</td><td>nur nach deiner Zustimmung, wenn du die Übe-Erinnerung in den Einstellungen einschaltest</td></tr>
     <tr><td>Start nach dem Einschalten des Geräts, Gerät kurz aktiv halten</td><td>Geplante Übe-Erinnerungen nach einem Neustart des Geräts wieder einrichten und anzeigen</td><td>wird nicht abgefragt; nur für die Übe-Erinnerung</td></tr>
@@ -449,8 +448,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <thead><tr><th>Permission</th><th>Purpose</th><th>When</th></tr></thead>
   <tbody>
     <tr><td>Microphone</td><td>Pitch detection in the tuner and singing exercises</td><td>only when you start the feature and microphone access is enabled</td></tr>
-    <tr><td>MIDI &amp;&nbsp;Bluetooth (Nearby devices)</td><td>Connecting a USB or Bluetooth MIDI instrument (digital piano/keyboard) for local input</td><td>only when you enable MIDI in settings or scan for Bluetooth MIDI instruments; played notes are never recorded or transmitted</td></tr>
-    <tr><td>Location (up to Android 11 only)</td><td>Required by Android to search for nearby Bluetooth devices; Lauscher does not determine or store your location</td><td>only when scanning for Bluetooth MIDI instruments. Other features work without this permission.</td></tr>
+    <tr><td>MIDI &amp;&nbsp;Bluetooth (Nearby devices, scan from Android&nbsp;12)</td><td>Connecting a USB or Bluetooth MIDI instrument (digital piano/keyboard) for local input (without location access)</td><td>only when you enable MIDI in settings or scan for Bluetooth MIDI instruments on Android&nbsp;12 and later; played notes are never recorded or transmitted</td></tr>
     <tr><td>Vibration</td><td>Short pulses to give feedback on answers</td><td>only when you enable vibration in the app settings, without a separate prompt</td></tr>
     <tr><td>Notifications (Android 13+)</td><td>Gentle practice reminders on your chosen weekdays and time — scheduled locally on your device only, with no server or push service</td><td>only after your consent when you turn on practice reminders in settings</td></tr>
     <tr><td>Run at startup, keep device awake briefly</td><td>Setting up scheduled practice reminders again after the device restarts, and showing them</td><td>not requested; only for the practice reminder</td></tr>

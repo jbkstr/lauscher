@@ -531,3 +531,11 @@ function playTab(beats, { instrument = "guitar", bpm = 90, letRing = false, coun
   follow();
   return (countInSec + endSec + tailSec) * 1000;
 }
+
+/** Lädt die Samples für Gitarre oder Bass schon beim Start/Generieren einer Tabulatur-Übung vorab. */
+function prefetchTabInstrumentStem(instrument = "guitar") {
+  const stem = instrument === "bass" ? "bass" : "guitar";
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+    try { audioEngine.prefetchStem(stem); } catch (_) {}
+  }
+}

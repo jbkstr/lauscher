@@ -360,8 +360,93 @@ print("  → AppDelegate.swift: AVAudioSession-Kategorie .playback gesetzt (Stum
 PYEOF
 fi
 
-# Natives CoreMIDI-Plugin (iOS/iPadOS/macOS) kopieren & im Xcode-Projekt sowie BridgeViewController registrieren
+# App Privacy Manifest (PrivacyInfo.xcprivacy) anlegen & in project.pbxproj als Resource einbinden,
+# falls es noch nicht existiert (App-Store-/TestFlight-Konformität, ITMS-91053).
 IOS_APP_DIR="$TARGET_DIR/ios/App/App"
+PBXPROJ_APP="$TARGET_DIR/ios/App/App.xcodeproj/project.pbxproj"
+PRIVACY_MANIFEST="$IOS_APP_DIR/PrivacyInfo.xcprivacy"
+if [ -d "$IOS_APP_DIR" ]; then
+  if [ ! -f "$PRIVACY_MANIFEST" ]; then
+    cat > "$PRIVACY_MANIFEST" <<'PLISTEOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>
+PLISTEOF
+    if command -v plutil >/dev/null 2>&1; then
+      plutil -lint "$PRIVACY_MANIFEST" >/dev/null || { echo "Fehler: PrivacyInfo.xcprivacy ungültig" >&2; rm -f "$PRIVACY_MANIFEST"; exit 1; }
+    fi
+    echo "  → PrivacyInfo.xcprivacy neu angelegt"
+  fi
+
+  if [ -f "$PRIVACY_MANIFEST" ] && [ -f "$PBXPROJ_APP" ]; then
+    python3 - "$PBXPROJ_APP" <<'PYEOF'
+import re, shutil, subprocess, sys
+from pathlib import Path
+
+pbx_path = Path(sys.argv[1])
+s = pbx_path.read_text(encoding="utf-8")
+if "PrivacyInfo.xcprivacy" in s:
+    sys.exit(0)
+
+FILE_REF_ID = "4C4155534348455200020001"
+BUILD_FILE_ID = "4C4155534348455200020002"
+
+s_new = s
+
+# PBXBuildFile
+build_line = f'\t\t{BUILD_FILE_ID} /* PrivacyInfo.xcprivacy in Resources */ = {{isa = PBXBuildFile; fileRef = {FILE_REF_ID} /* PrivacyInfo.xcprivacy */; }};\n'
+if "/* End PBXBuildFile section */" not in s_new:
+    sys.exit("Fehler: PBXBuildFile-Abschnitt in project.pbxproj nicht gefunden")
+s_new = s_new.replace("/* End PBXBuildFile section */", build_line + "/* End PBXBuildFile section */", 1)
+
+# PBXFileReference
+ref_line = f'\t\t{FILE_REF_ID} /* PrivacyInfo.xcprivacy */ = {{isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; }};\n'
+if "/* End PBXFileReference section */" not in s_new:
+    sys.exit("Fehler: PBXFileReference-Abschnitt in project.pbxproj nicht gefunden")
+s_new = s_new.replace("/* End PBXFileReference section */", ref_line + "/* End PBXFileReference section */", 1)
+
+# App-PBXGroup (direkt nach Info.plist oder AppDelegate.swift)
+group_pat = re.compile(r'([ \t]*[0-9A-F]{24} /\* Info\.plist \*/,\n)')
+if not group_pat.search(s_new):
+    group_pat = re.compile(r'([ \t]*[0-9A-F]{24} /\* AppDelegate\.swift \*/,\n)')
+if not group_pat.search(s_new):
+    sys.exit("Fehler: Info.plist/AppDelegate.swift in PBXGroup nicht gefunden")
+s_new = group_pat.sub(rf'\1\t\t\t\t{FILE_REF_ID} /* PrivacyInfo.xcprivacy */,\n', s_new, count=1)
+
+# PBXResourcesBuildPhase (in die erste files = (...) Liste innerhalb des Resources-Abschnitts)
+res_sec = re.search(
+    r'(/\* Begin PBXResourcesBuildPhase section \*/.*?files = \(\n)',
+    s_new,
+    flags=re.S,
+)
+if not res_sec:
+    sys.exit("Fehler: PBXResourcesBuildPhase in project.pbxproj nicht gefunden")
+insert_pos = res_sec.end()
+s_new = s_new[:insert_pos] + f'\t\t\t\t{BUILD_FILE_ID} /* PrivacyInfo.xcprivacy in Resources */,\n' + s_new[insert_pos:]
+
+pbx_path.write_text(s_new, encoding="utf-8")
+if shutil.which("plutil"):
+    res = subprocess.run(["plutil", "-lint", str(pbx_path)], capture_output=True, text=True)
+    if res.returncode != 0:
+        pbx_path.write_text(s, encoding="utf-8")
+        sys.exit(f"Fehler: project.pbxproj nach PrivacyInfo.xcprivacy-Eintrag ungültig: {res.stderr or res.stdout}")
+print("  → PrivacyInfo.xcprivacy in project.pbxproj eingetragen")
+PYEOF
+  fi
+fi
+
+# Natives CoreMIDI-Plugin (iOS/iPadOS/macOS) kopieren & im Xcode-Projekt sowie BridgeViewController registrieren
 MIDI_SWIFT_SRC="$REPO_ROOT/scripts/ios/MidiInputPlugin.swift"
 if [ -d "$IOS_APP_DIR" ] && [ -f "$MIDI_SWIFT_SRC" ]; then
   cp "$MIDI_SWIFT_SRC" "$IOS_APP_DIR/MidiInputPlugin.swift"
@@ -417,8 +502,9 @@ print("  → MidiInputPlugin.swift in project.pbxproj eingetragen")
 PYEOF
   fi
 
-  # 2) SceneDelegate.swift: LauscherBridgeViewController registriert MidiInputPlugin() in capacitorDidLoad()
-  # Marker LAUSCHER_MIDI_BRIDGE: bei Änderungen an der Vorlage hochzählen, damit bestehende Projekte neu geschrieben werden.
+  # 2) SceneDelegate.swift: CAPBridgeViewController() auf LauscherBridgeViewController() umstellen.
+  # Die Klasse LauscherBridgeViewController lebt direkt in MidiInputPlugin.swift (funktioniert damit auch
+  # in älteren Projekten ohne SceneDelegate.swift). Eventuelle Alt-Definitionen (v1) hier entfernen.
   SCENE_DELEGATE="$IOS_APP_DIR/SceneDelegate.swift"
   if [ -f "$SCENE_DELEGATE" ]; then
     python3 - "$SCENE_DELEGATE" <<'PYEOF'
@@ -427,32 +513,23 @@ from pathlib import Path
 
 path = Path(sys.argv[1])
 s = path.read_text(encoding="utf-8")
-marker = "LAUSCHER_MIDI_BRIDGE v1"
-if marker in s:
-    sys.exit(0)
+s_orig = s
 
-# Ältere Fassung des Blocks entfernen
+# Eventuelle frühere Klassendefinition aus v1 entfernen (lebt jetzt in MidiInputPlugin.swift)
 s = re.sub(r"\n?// LAUSCHER_MIDI_BRIDGE v\d+.*?// LAUSCHER_MIDI_BRIDGE_END[^\n]*\n?", "\n", s, flags=re.S)
 
 if "CAPBridgeViewController()" in s:
     s = s.replace("CAPBridgeViewController()", "LauscherBridgeViewController()", 1)
 elif "LauscherBridgeViewController()" not in s:
     print("  ⚠ SceneDelegate.swift: CAPBridgeViewController() nicht gefunden – MidiInputPlugin nicht automatisch registriert", file=sys.stderr)
+    if s != s_orig:
+        path.write_text(s.rstrip() + "\n", encoding="utf-8")
     sys.exit(0)
 
-bridge_block = '''
-// LAUSCHER_MIDI_BRIDGE v1 (gesetzt von scripts/sync-ios.sh): Lokale native Plugins registrieren
-class LauscherBridgeViewController: CAPBridgeViewController {
-    override open func capacitorDidLoad() {
-        super.capacitorDidLoad()
-        bridge?.registerPluginInstance(MidiInputPlugin())
-    }
-}
-// LAUSCHER_MIDI_BRIDGE_END
-'''
-s = s.rstrip() + "\n" + bridge_block
-path.write_text(s, encoding="utf-8")
-print("  → SceneDelegate.swift: LauscherBridgeViewController registriert MidiInputPlugin (CoreMIDI)")
+s = s.rstrip() + "\n"
+if s != s_orig:
+    path.write_text(s, encoding="utf-8")
+    print("  → SceneDelegate.swift: nutzt LauscherBridgeViewController aus MidiInputPlugin.swift")
 PYEOF
   fi
 

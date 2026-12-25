@@ -254,6 +254,69 @@ function initKeyboardFocusVisibility() {
   vv.addEventListener("resize", ensureFieldVisible);
 }
 
+// iOS Safari / WKWebView Audio-Unlock: aktiv bleiben bis AudioContext wirklich "running"
+// und AudioSession entsperrt sind (touchstart/pointerdown allein genügen auf iOS oft nicht).
+const AUDIO_UNLOCK_EVENTS = ["pointerdown", "touchstart", "touchend", "click", "keydown"];
+let audioUnlockListenersBound = false;
+
+function disarmAudioUnlockListeners() {
+  if (!audioUnlockListenersBound) return;
+  audioUnlockListenersBound = false;
+  AUDIO_UNLOCK_EVENTS.forEach((evt) => {
+    document.removeEventListener?.(evt, onAudioUnlockGesture, true);
+  });
+}
+
+function onAudioUnlockGesture() {
+  unlockWebAudioSync();
+  if (typeof audioEngine?.preload === "function" && !audioEngine.preparePromise) {
+    Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
+  }
+  if (typeof audioEngine?.isAudioUnlocked === "function" && audioEngine.isAudioUnlocked()) {
+    disarmAudioUnlockListeners();
+  }
+}
+
+function armAudioUnlockListeners() {
+  if (audioUnlockListenersBound) return;
+  audioUnlockListenersBound = true;
+  AUDIO_UNLOCK_EVENTS.forEach((evt) => {
+    document.addEventListener(evt, onAudioUnlockGesture, true);
+  });
+}
+
+/**
+ * Reagiert auf AudioContext-Zustandswechsel ("interrupted" / "suspended"), z. B. durch Siri,
+ * Wecker, CallKit-Anrufbanner oder Bluetooth-Wechsel bei sichtbarer Seite. Bei "interrupted"
+ * werden laufende Dauer- und Mikrofon-Sitzungen sauber gestoppt, damit die UI nicht „aktiv aber
+ * stumm/taub“ hängen bleibt.
+ */
+function handleAudioSessionInterrupted(ctxState) {
+  if (ctxState === "interrupted") {
+    if (typeof stopAllAudioSessionsForBackground === "function") {
+      stopAllAudioSessionsForBackground({ reason: "interrupted" });
+    } else {
+      interruptHearingComparison();
+      if (typeof stopMusicalEncore === "function") stopMusicalEncore();
+      stopClosingMusic()?.();
+      interruptListeningPause();
+      cancelExerciseHaptics();
+      stopPlayback();
+      if (typeof stopMetronome === "function") stopMetronome();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+      if (typeof pauseWarmupSession === "function") pauseWarmupSession({ keepPlayback: false });
+      if (typeof stopTunerSession === "function") stopTunerSession();
+      if (typeof stopDroneSession === "function") stopDroneSession();
+      if (typeof stopSingMatchCapture === "function") stopSingMatchCapture();
+      if (state.listenOnly?.active && typeof setListenOnlyMode === "function") setListenOnlyMode(false);
+    }
+  } else {
+    interruptHearingComparison();
+    if (typeof stopMusicalEncore === "function") stopMusicalEncore();
+  }
+  if (document.visibilityState === "visible") armAudioUnlockListeners();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // Gemerkten Übungsstand (Übung, Stufen, Optionen) übernehmen – erst hier sind alle Kataloge geladen
   applyPracticeProgressToSettings();
@@ -1657,33 +1720,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     window.addEventListener("load", schedulePostLoadEnhancements, { once: true });
   }
-  // iOS Safari / WKWebView Audio-Unlock: aktiv bleiben bis AudioContext wirklich "running"
-  // und AudioSession entsperrt sind (touchstart/pointerdown allein genügen auf iOS oft nicht).
-  const audioUnlockEvents = ["pointerdown", "touchstart", "touchend", "click", "keydown"];
-  let audioUnlockListenersBound = false;
-  const disarmAudioUnlockListeners = () => {
-    if (!audioUnlockListenersBound) return;
-    audioUnlockListenersBound = false;
-    audioUnlockEvents.forEach((evt) => {
-      document.removeEventListener?.(evt, onAudioUnlockGesture, true);
-    });
-  };
-  const onAudioUnlockGesture = () => {
-    unlockWebAudioSync();
-    if (typeof audioEngine?.preload === "function" && !audioEngine.preparePromise) {
-      Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
-    }
-    if (typeof audioEngine?.isAudioUnlocked === "function" && audioEngine.isAudioUnlocked()) {
-      disarmAudioUnlockListeners();
-    }
-  };
-  const armAudioUnlockListeners = () => {
-    if (audioUnlockListenersBound) return;
-    audioUnlockListenersBound = true;
-    audioUnlockEvents.forEach((evt) => {
-      document.addEventListener(evt, onAudioUnlockGesture, true);
-    });
-  };
   armAudioUnlockListeners();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
@@ -1708,14 +1744,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
-  // Unterbrechung bei sichtbarer Seite (Siri, Wecker, Anruf-Banner): Unlock-Listener neu scharf stellen,
+  // Unterbrechung bei sichtbarer Seite (Siri, Wecker, Anruf-Banner): Sitzungen anhalten und Unlock-Listener neu scharf stellen,
   // damit schon der nächste beliebige Tipp die Ausgabe wieder freigibt
   if (audioEngine) {
-    audioEngine.onSessionInterrupted = () => {
-      interruptHearingComparison();
-      stopMusicalEncore();
-      if (document.visibilityState === "visible") armAudioUnlockListeners();
-    };
+    audioEngine.onSessionInterrupted = handleAudioSessionInterrupted;
   }
   initTabSwipeNavigation();
   initCapacitorNativeBridge();

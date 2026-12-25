@@ -494,8 +494,18 @@ function applyMidiLocalControl(silenceKeyboard) {
   // Kanal 0 (MIDI-Kanal 1) ist Standard bei fast allen Digitalpianos;
   // zusätzlich senden wir es kompakt auf allen 16 Kanälen bei Local Control Off/On,
   // falls ein Keyboard auf einem anderen Sendekanal steht.
-  for (let ch = 0; ch < 16; ch++) {
-    sendMidiRawMessage([0xB0 | ch, 122, value]);
+  if (_midi.transport === "native") {
+    const batch = new Array(48);
+    for (let ch = 0; ch < 16; ch++) {
+      batch[ch * 3] = 0xB0 | ch;
+      batch[ch * 3 + 1] = 122;
+      batch[ch * 3 + 2] = value;
+    }
+    sendMidiRawMessage(batch);
+  } else {
+    for (let ch = 0; ch < 16; ch++) {
+      sendMidiRawMessage([0xB0 | ch, 122, value]);
+    }
   }
   _midi.localControlApplied = Boolean(silenceKeyboard);
 }

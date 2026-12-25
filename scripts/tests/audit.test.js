@@ -993,5 +993,87 @@ module.exports = (t) => {
     assert.ok(html2.includes("Hören &amp; Verstehen (<mark>Amp</mark>-Simulation)"), `amp in &amp; darf nicht markiert werden: ${html2}`);
   });
 
+  t.test("Audit N-10: applyRestoredNativeAppState() zieht Sprache, Wissen, Erinnerungen und Übungsstatistik nach", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const called = [];
+    sb.loadVisualPrefs = () => ({
+      appearance: "light", theme: "forest", language: "fr",
+      autoNextAfterCorrect: true, playCorrectAnswerAudio: true,
+      onboardingDone: true, explorerMode: false, explorerPinHash: ""
+    });
+    sb.requestI18nLanguage = (lang) => called.push(`i18n:${lang}`);
+    sb.requestKnowledgeLanguage = (lang) => called.push(`knowledge:${lang}`);
+    sb.reloadReminderPrefsFromStorage = () => called.push("reloadReminders");
+    sb.rescheduleLocalRemindersIfEnabled = () => called.push("rescheduleReminders");
+    sb.refreshPracticeStatsViews = () => called.push("refreshStats");
+
+    sb.applyRestoredNativeAppState();
+
+    assert.equal(state.settings.language, "fr");
+    assert.ok(called.includes("i18n:fr"), "Sprachpaket nach Spiegel-Restore laden");
+    assert.ok(called.includes("knowledge:fr"), "Wissenspaket nach Spiegel-Restore laden");
+    assert.ok(called.includes("reloadReminders"), "Erinnerungseinstellungen neu laden");
+    assert.ok(called.includes("rescheduleReminders"), "Erinnerungen nach Spiegel-Restore neu planen");
+    assert.ok(called.includes("refreshStats"), "Übungsstatistik-UI nach Spiegel-Restore aktualisieren");
+  });
+
+  t.test("Audit Native-Verträge (N-02, N-04, N-05, N-08, N-09, N-13, N-18): Manifeste, Plugins und CSS abgesichert", { tier: "fast", isolate: false }, () => {
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+
+    // N-02: Kein ACCESS_FINE_LOCATION / bluetoothLegacy, BLUETOOTH_SCAN mit tools:targetApi="s", legal.js aktualisiert
+    const syncAndroid = read("scripts/sync-android.sh");
+    assert.ok(syncAndroid.includes('tools:targetApi="s"'), "sync-android.sh muss tools:targetApi='s' an BLUETOOTH_SCAN setzen");
+    assert.ok(!syncAndroid.includes('android:maxSdkVersion="30" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"') &&
+      !syncAndroid.includes('<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"'),
+      "sync-android.sh darf ACCESS_FINE_LOCATION nicht mehr ins Manifest eintragen");
+    const midiJava = read("scripts/android/MidiInputPlugin.java");
+    assert.ok(!midiJava.includes("ACCESS_FINE_LOCATION") && !midiJava.includes("bluetoothLegacy"),
+      "MidiInputPlugin.java darf kein ACCESS_FINE_LOCATION oder bluetoothLegacy mehr enthalten");
+    const legalJs = read("legal.js");
+    assert.ok(!legalJs.includes("Standort (nur bis Android 11)") && !legalJs.includes("Location (up to Android 11 only)"),
+      "legal.js Abschnitt 7 darf keine Standort-Zeile in der Android-Tabelle mehr führen");
+
+    // N-04 & N-05: Tab-Touch-Action & Querformat-Safe-Area
+    const tabCss = read("css/tablature.css");
+    assert.match(tabCss, /\.tab-input\s*\{[^}]*touch-action:\s*pan-x pan-y;/);
+    assert.match(tabCss, /\.tab-input-cell\s*\{[^}]*touch-action:\s*pan-x pan-y;/);
+    const fitCss = read("css/exercise-fit-touch.css");
+    assert.match(fitCss, /body:has\(#viewExercise:not\(\.hidden\) \.tab-place-grid\) #appBottomBar\.app-bottom-bar\s*\{[^}]*padding-inline-end:\s*0;/);
+    assert.match(fitCss, /body:has\(#viewExercise:not\(\.hidden\) \.tab-dict-grid\) #appBottomBar\.app-bottom-bar\s*\{[^}]*padding-inline-end:\s*0;/);
+
+    // N-08: RawAudioTunerPlugin.java non-blocking handleOnPause + API 29 AudioRecordingCallback + Busy-Spin-Schutz
+    const rawTunerJava = read("scripts/android/RawAudioTunerPlugin.java");
+    assert.ok(rawTunerJava.includes("AudioRecordingCallback") && rawTunerJava.includes("isClientSilenced"),
+      "RawAudioTunerPlugin.java braucht AudioRecordingCallback + isClientSilenced");
+    assert.ok(rawTunerJava.includes("newSingleThreadExecutor") && rawTunerJava.includes("MAX_ZERO_READ_STREAK"),
+      "RawAudioTunerPlugin.java braucht asynchronen Lifecycle-Executor und Busy-Spin-Schutz");
+    const pauseIdx = rawTunerJava.indexOf("protected void handleOnPause()");
+    const pauseBody = rawTunerJava.slice(pauseIdx, pauseIdx + 350);
+    assert.ok(pauseBody.includes("activeSessionGen.set(0)") && !pauseBody.includes("stopCaptureInternal()"),
+      "handleOnPause() darf nicht synchron auf lifecycleLock/join blockieren");
+
+    // N-09: MidiInputPlugin.java Pro-Port-Framer, handleOnPause, didSendLocalControlOff, non-daemon, startScan try/catch, Identitätscheck
+    assert.ok(midiJava.includes("class MidiPortFramer") && midiJava.includes("pendingData1") && midiJava.includes("inSysEx"),
+      "MidiInputPlugin.java braucht Pro-Port-Framer");
+    assert.ok(midiJava.includes("protected void handleOnPause()") && midiJava.includes("didSendLocalControlOff"),
+      "MidiInputPlugin.java braucht handleOnPause() und didSendLocalControlOff-Tracking");
+    assert.ok(midiJava.includes("closer.setDaemon(false)"), "closeConnections() darf keinen Daemon-Thread für den BLE-Flush nutzen");
+    assert.ok(midiJava.includes("connections.get(id) == conn"), "openMidiDeviceInfo() braucht Identitätscheck beim remove");
+    assert.match(midiJava, /try\s*\{\s*scanner\.startScan\(/, "scanner.startScan() muss in try/catch stehen");
+
+    // N-13 & N-18: PrivacyInfo.xcprivacy & CoreMIDI-Härtung
+    const syncIos = read("scripts/sync-ios.sh");
+    assert.ok(syncIos.includes("PrivacyInfo.xcprivacy") && syncIos.includes("NSPrivacyTracking") && syncIos.includes("PBXResourcesBuildPhase"),
+      "sync-ios.sh muss PrivacyInfo.xcprivacy erzeugen und in project.pbxproj (Resources) einbinden");
+    const midiSwift = read("scripts/ios/MidiInputPlugin.swift");
+    assert.ok(midiSwift.includes("didEnterBackgroundNotification") && midiSwift.includes("beginBackgroundTask"),
+      "MidiInputPlugin.swift braucht didEnterBackgroundNotification + beginBackgroundTask für CC-122-Restore");
+    assert.ok(midiSwift.includes("class LauscherBridgeViewController: CAPBridgeViewController"),
+      "LauscherBridgeViewController muss direkt in MidiInputPlugin.swift definiert sein");
+    assert.ok(!syncIos.includes("class LauscherBridgeViewController: CAPBridgeViewController"),
+      "sync-ios.sh darf LauscherBridgeViewController nicht doppelt in SceneDelegate.swift definieren");
+  });
+
   // =====================================================
 };
