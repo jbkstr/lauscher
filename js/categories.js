@@ -1672,6 +1672,7 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
           `;
           }).join("")}
         </div>
+        ${options.groupEndHtml?.[grp.label] || ""}
       </section>
     `).join("")}
   `;

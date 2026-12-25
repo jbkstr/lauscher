@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-d17261b49b23";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-5852a1bea7db";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -166,7 +166,7 @@ const PRECACHE_KEYS = {
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=fa8f89407e0e",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=c88fc5d53e60",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=3dc02cfcd67b",
-  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=b726c43fad9c",
+  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=32bbe6b6a32e",
   "./css/tablature.css": "./css/tablature.css?h=9df15e2ad5fd",
   "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=071a5814cb14",
@@ -201,8 +201,8 @@ const PRECACHE_KEYS = {
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=72413ca1a8aa",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=667c30578093",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=dc949bb8c270",
-  "./js/categories-notation.js": "./js/categories-notation.js?h=83e1c65b1b8a",
-  "./js/categories.js": "./js/categories.js?h=81b4a6e4405c",
+  "./js/categories-notation.js": "./js/categories-notation.js?h=5ac30b54f6bf",
+  "./js/categories.js": "./js/categories.js?h=379552c2380d",
   "./js/generators.js": "./js/generators.js?h=e2ec820f288d",
   "./js/notation-intervals.js": "./js/notation-intervals.js?h=afd5f47aec80",
   "./js/entry-editor.js": "./js/entry-editor.js?h=9012f6f36337",

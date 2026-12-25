@@ -299,6 +299,52 @@ function buildNotationSectionsCatalog() {
   return NOTATION_SECTIONS;
 }
 
+// Gliederung der Notationsseite. Jede Übung aus buildNotationTypeMenuItems() steht in genau einer Gruppe
+const NOTATION_MENU_GROUPS = Object.freeze([
+  {
+    id: "read", label: () => tr("Noten lesen", "Reading Music"),
+    items: ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-mixed", "notation-grand",
+      "notation-keys", "notation-intervals", "notation-chords", "sing-sight"]
+  },
+  { id: "write", label: () => tr("Selbst bilden", "Writing Notes"), items: ["notation-build", "notation-chord-build"] },
+  {
+    id: "dictation", label: () => tr("Diktate", "Dictation"),
+    items: ["notation-melody-entry", "notation-rhythm-entry", "notation-melody-dictation", "notation-two-voice"]
+  },
+  { id: "theory", label: () => tr("Musiklehre", "Music theory"), items: ["notation-key-id", "notation-scales", "notation-meter", "notation-symbols"] },
+  { id: "tabs", label: () => tr("Gitarre & Bass", "Guitar & Bass"), items: ["tab-read"] }
+]);
+
+// Diktate mit anderem Schwerpunkt stehen in ihrer eigenen Kategorie. Wer sie hier sucht, soll sie trotzdem finden
+const NOTATION_DICTATION_LINKS = Object.freeze([
+  { category: "rhythm", id: "rhythm-dictation", label: () => tr("Rhythmus-Diktat", "Rhythm Dictation") },
+  { category: "melody", id: "dictation", label: () => tr("Kombi-Diktat", "Full Dictation") },
+  { category: "melody", id: "jazz-phrases", label: () => jazzPhrasesLevelLabel(4) },
+  { category: "cadence", id: "cadence-dictation", label: () => cadenceDictationTitle() }
+]);
+
+function renderNotationDictationLinksHtml() {
+  return `
+    <div class="cat-cross-links" role="group" aria-labelledby="notationDictationLinksLabel">
+      <span id="notationDictationLinksLabel" class="cat-cross-links-label">${escapeHtml(tr("Diktate in anderen Kategorien", "Dictation in other categories"))}</span>
+      ${NOTATION_DICTATION_LINKS.map(link => `<button type="button" class="k-filter-pill" data-notation-dictation-link="${link.id}">${escapeHtml(link.label())}${CATEGORY_CHEVRON_SVG}</button>`).join("")}
+    </div>`;
+}
+
+function renderNotationTypeMenu(container, categoryKey, items) {
+  const groups = NOTATION_MENU_GROUPS.map(group => ({ ...group, label: group.label() }));
+  const sorted = groups.flatMap(group => group.items.map(id => ({ ...items.find(item => item.id === id), group: group.label })));
+  renderCategoryTypeMenu(container, categoryKey, sorted, {
+    groupEndHtml: { [groups.find(group => group.id === "dictation").label]: renderNotationDictationLinksHtml() }
+  });
+  container.querySelectorAll("[data-notation-dictation-link]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const link = NOTATION_DICTATION_LINKS.find(entry => entry.id === btn.dataset.notationDictationLink);
+      openCategoryPage(link.category, { sectionId: link.id });
+    });
+  });
+}
+
 function buildNotationTypeMenuItems() {
   const KEY_POOL_CHIPS = [
     { id: "none",   label: tr("Ohne (C-Dur)", "None (C Major)") },
@@ -827,20 +873,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
   const renderNotationCategoryBody = () => {
     if (!selectedNotType) {
       state.activeCategorySection = null;
-      const groupNotes = tr("Noten & Schlüssel", "Notes & Clefs", {
-        fr: "Notes & clés", es: "Notas y claves", it: "Note e chiavi", pl: "Nuty i klucze",
-        tr: "Notalar ve anahtarlar", uk: "Ноти й ключі", ur: "نوٹس اور کلیفس", ar: "النوتات والمفاتيح"
-      });
-      const groupKeysSymbols = tr("Tonarten & Symbole", "Keys & Symbols", {
-        fr: "Tonalités & symboles", es: "Tonalidades y símbolos", it: "Tonalità e simboli", pl: "Tonacje i symbole",
-        tr: "Tonlar ve semboller", uk: "Тональності й символи", ur: "ٹونز اور علامات", ar: "المقامات والرموز"
-      });
-      const groupedNotation = NOTATION_TYPE_ITEMS.map(item => ({
-        ...item,
-        group: item.id === "tab-read" ? tr("Gitarre & Bass", "Guitar & Bass")
-          : (item.id === "notation-keys" || isNotationSymbolsMode(item.id) || isNotationTheoryMode(item.id)) ? groupKeysSymbols : groupNotes
-      }));
-      renderCategoryTypeMenu(container, categoryKey, groupedNotation);
+      renderNotationTypeMenu(container, categoryKey, NOTATION_TYPE_ITEMS);
       return;
     }
 

@@ -12,6 +12,7 @@ paths:
 ## Übungsauswahl (`#viewCategory`)
 
 - **Übungsauswahl (`#viewCategory`, js/categories.js):** Aufgabentyp-Menü und Stufen-Auswahl als gruppierte weiße Karten (`.category-types-list`, `.subpage-nodes-grid`) mit linksbündigen Überschriften (`.cat-sec-head`, `.subpage-section-title`), Kacheln `.node-circle` und Listen-Zeilen (`.category-type-card`, `.subpage-node-btn` via `enhanceCategoryLevelRows`). Fortschritts-Signale (`Start`, Ring, Häkchen, `Auffrischen`, `Als Nächstes`) stehen rechts in `.node-row-trail` vor dem Chevron; Prüfung, „So funktioniert’s“ und Theorie-Link teilen sich eine Abschluss-Karte (`appendCategoryPageFooter`). Je Kategorie eine Builder-Funktion in `CATEGORY_PAGE_BUILDERS`; `openCategoryPage` verteilt nur. 2er-/3er-Filterreihen (`.notation-key-quick-row`) erscheinen automatisch als Segment-Leisten.
+- **Gliederung und Querverweise:** `renderCategoryTypeMenu` fasst aufeinanderfolgende Einträge mit gleichem `group` zusammen. Die Notationsseite ordnet nach Tätigkeit (`NOTATION_MENU_GROUPS`: lesen, bilden, Diktate, Musiklehre, Gitarre & Bass), neue Übungen dort eintragen. Steht Ähnliches in einer anderen Kategorie, führt ein Knopf unter der Gruppe hin (`groupEndHtml`, `.cat-cross-links`, z. B. `NOTATION_DICTATION_LINKS`), keine zweite Zeile in der Liste.
 
 ## Lernpfade (`#viewPaths`, `#viewPathDetail`)
 
