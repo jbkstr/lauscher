@@ -346,12 +346,56 @@ module.exports = t => {
     assert.deepStrictEqual(JSON.parse(JSON.stringify(state.profile.hearingComparisons)), JSON.parse(beforeReplace));
     assert.equal(el("spaceHearingComparisonSub").textContent, sb.getHearingComparisonEntryState().spaceSub);
 
-    // Weiterüben startet reguläre Übung „Akkorde gleichzeitig“ (Stufe 1)
+    // Weiterüben startet eine reguläre Übung
     assert.ok(sb.openHearingComparisonResult());
     assert.ok(sb.continuePracticeFromHearingComparison());
     assert.equal(state.currentView, "exercise");
     assert.equal(state.settings.mode, "interval-chords");
-    assert.equal(Number(state.settings.chordDifficulty), 1);
+    sb.switchView("home");
+  });
+
+  t.test("Dur/Moll: „Weiterüben“ beginnt beim Einstieg „Dur oder Moll“, wer weiter ist, übt Stufe 1", opts, ctx => {
+    const { state, el } = setup(ctx);
+    state.settings.language = "de";
+    const today = sb.getLocalCalendarDayIndex();
+    const mastered = [30, 0xFFFFF, sb.getLevelStatsDay(), 3, 1, 0, 0, 0];
+    const started = [5, 0b11111, sb.getLevelStatsDay(), 1, 0, 0, 0, 0];
+    /** Öffnet das Ergebnis in dieser Ansicht und tippt „Weiterüben“ → [Hinweistext, gestartete Übung, Stufe] */
+    const goOn = (view, levelStats, series) => {
+      state.profile.levelStats = levelStats;
+      state.profile.hearingComparisons = { majorMinor: series };
+      state.learningPathRun = null;
+      state.currentView = view;
+      state.learningPathViewId = "songs-by-ear";
+      assert.ok(sb.openHearingComparisonResult());
+      const note = el("hearingComparisonNote").textContent;
+      assert.ok(sb.continuePracticeFromHearingComparison());
+      assert.equal(state.currentView, "exercise");
+      return [note, state.settings.mode, Number(state.settings.chordDifficulty)];
+    };
+    const entryNote = /„Weiterüben“ öffnet den Einstieg „Dur oder Moll“\.$/;
+    const levelNote = /„Weiterüben“ öffnet „Akkorde gleichzeitig“ \(Stufe 1\)/;
+    const check = ([note, mode, level], expectedNote, expectedMode, expectedLevel) => {
+      assert.match(note, expectedNote);
+      assert.deepEqual([mode, level], [expectedMode, expectedLevel]);
+    };
+
+    const afterFirst = { baseline: makeRun("A", today, 7), followUp: null };
+    const afterSecond = { baseline: makeRun("A", today - 10, 7), followUp: makeRun("B", today, 10) };
+    for (const series of [afterFirst, afterSecond]) {
+      // Aus dem Konto: gleichzeitiger Klang wie im Hörvergleich
+      check(goOn("space", {}, series), entryNote, "interval-chords", 6);
+      assert.equal(state.exerciseReturnView, "space");
+      check(goOn("space", { "interval-chords:6": started }, series), entryNote, "interval-chords", 6);
+      check(goOn("space", { "interval-chords:6": mastered }, series), levelNote, "interval-chords", 1);
+      check(goOn("space", { "interval-chords:1": started }, series), levelNote, "interval-chords", 1);
+
+      // Aus dem Lernpfad: sein erster Schritt, danach der mit gleichzeitigem Klang
+      check(goOn("path-detail", {}, series), entryNote, "chord-arp-up", 6);
+      assert.equal(state.learningPathRun.stepKey, "chord-arp-up:6");
+      check(goOn("path-detail", { "chord-arp-up:6": mastered }, series), levelNote, "interval-chords", 1);
+      assert.equal(state.learningPathRun.stepKey, "interval-chords:1");
+    }
     sb.switchView("home");
   });
 

@@ -45,8 +45,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Exercises, fretboard and Knowledge now lead to each other: the "Tablature" page links to the fretboard for looking things up, and the fretboard links to "Find the frets" and, next to the tab, to the Knowledge page about tablature.
 - "Reading tabs" now counts in frets instead of semitones and says that each fret is one key on the keyboard.
 - In "Learn to Read Tabs", "Playing Symbols" is now optional because it shows a guitar and the path is for bass players too. The path ends with two new optional steps in which you place notes and write a short phrase yourself: "Find the frets" and "Tab dictation". Finished paths stay finished.
+- In "First Year on an Instrument", the bass clef and the exam that asks for it are now required only if your profile lists piano or bass. For everyone else, such as violin or flute, both are optional.
 
 **Fixed**
+- After the listening comparison for major and minor, "Keep practicing" now starts with "Major or minor", where only these two chords appear. It used to open level 1, which adds diminished and augmented chords. If you have already moved past the starter level, it still opens level 1.
 - "Find the frets" (level 2) no longer asks for "every D" when the section has only one spot for it, which happened with a third of the notes on bass.
 - Screen readers now announce the languages in the welcome assistant as buttons. They used to read them as plain list items.
 - The stage in "Two-voice dictation", "Chord Progression Dictation" and "Hear voices" now keeps its own text after the introduction and after you press Stop. It used to show the instructions for sight-reading, or only "Ready". "Jazz voicings" keeps its listening tip as well.

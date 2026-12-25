@@ -27,6 +27,9 @@ const LEARNING_PATH_ICONS = Object.freeze({
   article: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>`
 });
 
+/** Instrumente, die im Bassschlüssel notiert sind. Wer nur andere spielt, lernt ihn freiwillig (`requiredFor`). */
+const BASS_CLEF_INSTRUMENTS = Object.freeze(["Klavier", "Bass"]);
+
 /**
  * Pfad-Katalog. Texte als Funktionen, damit sie in der aktuellen Sprache entstehen.
  * Jeder Verweis (Modus/Stufe, Prüfungs-Vorlage, Artikel) wird von einem Logik-Test geprüft.
@@ -152,7 +155,7 @@ const LEARNING_PATHS = Object.freeze([
         title: () => tr("Noten im System", "Notes on the staff"),
         steps: Object.freeze([
           { kind: "practice", mode: "notation-treble", level: 1 },
-          { kind: "practice", mode: "notation-bass", level: 1 }
+          { kind: "practice", mode: "notation-bass", level: 1, requiredFor: BASS_CLEF_INSTRUMENTS }
         ])
       }),
       Object.freeze({
@@ -176,7 +179,7 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "notation-symbols", level: 1 },
           { kind: "practice", mode: "notation-treble", level: 2 },
-          { kind: "exam", category: "notation", preset: "notation_l1" }
+          { kind: "exam", category: "notation", preset: "notation_l1", requiredFor: BASS_CLEF_INSTRUMENTS } // fragt beide Schlüssel
         ])
       })
     ])
@@ -869,20 +872,30 @@ function getLearningPathStepStatus(step) {
   return null;
 }
 
+/** Freiwillig ist ein Schritt auch, wenn er nur für Instrumente Pflicht ist, die man nicht spielt (`requiredFor`). */
+function isLearningPathStepOptional(step) {
+  if (!step.requiredFor) return Boolean(step.optional);
+  const played = state?.profile?.instruments || [];
+  return !step.requiredFor.some(name => played.includes(name));
+}
+
 /**
- * Fortschritt eines Pfads: Pflichtschritte führen durch die Etappen, Vertiefungen zählen separat.
+ * Fortschritt eines Pfads: Pflichtschritte führen durch die Etappen, Vertiefungen zählen separat (`entry.optional`).
  * `addedLater` macht einen Schritt nachträglich zur Pflicht. Wer alle übrigen Pflichtschritte schon geschafft hat,
- * behält den fertigen Pfad: Dann zählt der neue Schritt als Vertiefung (`entry.optional`).
+ * behält den fertigen Pfad: Dann zählt der neue Schritt als Vertiefung.
  */
 function getLearningPathProgress(path) {
   const entries = getLearningPathSteps(path).filter(({ step }) =>
     !step.optional || (step.kind === "practice" ? isStepAllowedInExplorer(step) :
       step.kind !== "exam" || step.category !== "mixed" || !isExplorerModeEnabled())
   );
-  for (const entry of entries) entry.status = getLearningPathStepStatus(entry.step);
-  const keepsFinish = entries.every(({ step, status }) => step.optional || step.addedLater || status === "done");
   for (const entry of entries) {
-    entry.optional = Boolean(entry.step.optional || (entry.step.addedLater && keepsFinish && entry.status !== "done"));
+    entry.status = getLearningPathStepStatus(entry.step);
+    entry.optional = isLearningPathStepOptional(entry.step);
+  }
+  const keepsFinish = entries.every(({ step, status, optional }) => optional || step.addedLater || status === "done");
+  for (const entry of entries) {
+    if (entry.step.addedLater && keepsFinish && entry.status !== "done") entry.optional = true;
   }
   const required = entries.filter(entry => !entry.optional);
   const optional = entries.filter(entry => entry.optional);
@@ -1158,7 +1171,7 @@ function noteLearningPathNodeResult(nodeKey, wasMastered, mastered, isOnStage = 
   const pathId = hit.path.id;
   if (typeof refreshLearningPathSurfaces === "function") refreshLearningPathSurfaces();
   if (typeof showAppToast !== "function") return;
-  if (progress.complete && !hit.entry.step.optional) {
+  if (progress.complete && !progress.entries.find(entry => entry.step === hit.entry.step)?.optional) {
     showAppToast(
       tf("Lernpfad „{title}“ geschafft!", "Learning path “{title}” complete!", { title: hit.path.title() }),
       "success",

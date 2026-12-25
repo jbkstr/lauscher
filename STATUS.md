@@ -19,8 +19,8 @@
 
 **Audit-Paket 4 „Besser finden“** · Account 1 · Zweig `claude/project-thread-q8rnh6` · noch kein Pull Request, der kommt am Ende nach Ja des Nutzers
 
-- Fertig: B5 (Willkommens-Assistent, Schritt 3) samt neuer Prüfgruppe `welcome`, B7 (Notationsseite), A13 (Karten), A14 und B8 (Tabulatur)
-- Fehlt: die beiden Punkte unter „Beim Umsetzen aufgefallen“, danach volle Prüfung
+- Fertig: B5 (Willkommens-Assistent, Schritt 3) samt neuer Prüfgruppe `welcome`, B7 (Notationsseite), A13 (Karten), A14 und B8 (Tabulatur), Bassschlüssel im Pfad „Erstes Instrumentenjahr“, „Weiterüben“ nach dem Hörvergleich
+- Fehlt: volle Prüfung mit Browser, Barrierefreiheit und Layout
 - Neue Texte stehen nur auf Deutsch und Englisch, die acht anderen Sprachen erst nach Rückfrage. Deshalb `finish.py --dev`
 
 ## Offen am Mac
@@ -32,30 +32,20 @@
 
 ## Offene Punkte
 
-Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A15, A16, B1 bis B4, B6 und B9.
+Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A13 bis A16 und B1 bis B9.
 
 **Kleine Änderungen**
 
-- [ ] A13 · Startseite und Werkzeuge: Karte „Notation“ nennt Diktate und Tabulatur, „Griffbrett“ nennt „Als Tab“
-- [ ] A14 · Tabulatur-Seite: Erklärsätze immer zeigen, Hinweise für Bass, „Spielzeichen“ im Lernpfad optional
 - [ ] A17 · Zwei gleich aussehende Zeilen „c-Moll“ unterscheidbar machen (entfällt mit B12)
 - [ ] A18 · Serie „In Folge“ an den Schalter „Fortschrittshinweise“ koppeln
 - [ ] A19 · „±115 ms“ beim Rhythmus auf Stufe 1 und 2 ausblenden
 
 **Größere Änderungen**
 
-- [ ] B5 · Willkommens-Assistent, Schritt 3: weniger Auswahl auf einmal
-- [ ] B7 · Notationsseite gliedern: Lesen, Bilden, Diktate, Musiklehre, Tabulatur
-- [ ] B8 · Tab-Übungen, Griffbrett und Wissen miteinander verlinken
 - [ ] B10 · Anleitungen aktualisieren, ohne Zahlen, die veralten
 - [ ] B11 · Übermäßige Sekunde in Moll-Diktaten vermeiden (vorher Hörprobe)
 - [ ] B12 · Melodien: 6 statt 24 Kacheln
 - [ ] N-07 · Nicht mehr gebrauchte Instrumentenklänge auf dem iPhone aus dem Speicher nehmen, falls der Gerätetest Abstürze zeigt
-
-**Beim Umsetzen aufgefallen**
-
-- [ ] „Erstes Instrumentenjahr“: Bassschlüssel ist optional, die Pflichtprüfung fragt ihn trotzdem ab
-- [ ] Hörvergleich Dur/Moll: „Weiterüben“ führt zu Stufe 1 statt zum Einstieg „Dur oder Moll“
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 
