@@ -9280,6 +9280,14 @@ registerColocatedStatic({
     tr: "Alıştırma sahnesinde çıkartma olarak",
     ar: "يظهر كملصق على منصة التدريب"
   },
+  "settings.transparencyShort": {
+    de: "Transparenz reduzieren",
+    en: "Reduce transparency"
+  },
+  "settings.transparencyShortSub": {
+    de: "Untere Leiste deckend statt aus Glas",
+    en: "Solid bottom bar instead of glass"
+  },
   "settings.themeShort": {
     de: "Farbschema",
     en: "Color theme",

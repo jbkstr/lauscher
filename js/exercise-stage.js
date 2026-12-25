@@ -1223,6 +1223,30 @@ function completePromptPlayback(ex = state.currentExercise) {
   }
 }
 
+// ---------- TRANSPARENZ REDUZIEREN (GLAS-KAPSEL UNTEN) ----------
+// Eigener Schalter, weil Safari „Transparenz reduzieren“ des Systems nicht an Webseiten weitergibt
+// (prefers-reduced-transparency fehlt dort). <html data-transparency="reduced"> macht die Kapsel deckend.
+function syncTransparencyControls() {
+  const reduced = state?.profile?.reduceTransparency === true;
+  if (reduced) document.documentElement.setAttribute("data-transparency", "reduced");
+  else document.documentElement.removeAttribute("data-transparency");
+  document.querySelectorAll("[data-transparency-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(reduced));
+  });
+}
+
+function initTransparencyControls() {
+  document.querySelectorAll("[data-transparency-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!state.profile) state.profile = createDefaultProfile();
+      state.profile.reduceTransparency = state.profile.reduceTransparency !== true;
+      saveUserProfile(state.profile);
+      syncTransparencyControls();
+    });
+  });
+  syncTransparencyControls();
+}
+
 // ---------- LAUSCHEBÄR-STICKER AUF DER ÜBUNGSBÜHNE ----------
 // Schalter in den Einstellungen (Optik & Farbschema), gespeichert in profile.showStageSticker.
 // Aus: <html data-stage-sticker="off"> blendet #stageMascotWrap aus (Bühne & Querformat-Referenzleiste).

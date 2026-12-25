@@ -324,6 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAnswerFeedbackAnnouncer();
   if (typeof initStageStickerControls === "function") {
     initStageStickerControls();
+    initTransparencyControls();
   }
   if (typeof initTempoDisplayControls === "function") {
     initTempoDisplayControls();
