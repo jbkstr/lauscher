@@ -1561,7 +1561,7 @@ registerColocatedTables({
       fr: { label: "Dominante, premier renversement", short: "Sensible à la basse" },
       es: { label: "Dominante en primera inversión", short: "Sensible en el bajo" },
       it: { label: "Dominante in primo rivolto", short: "Sensibile al basso" },
-      pl: { label: "Dominanta w pierwszym przewrocie", short: "Dźwięk prowadzący w basie" },
+      pl: { label: "Dominanta w pierwszym przewrocie", short: "Prowadzący w basie" },
       uk: { label: "Домінантовий секстакорд", short: "Вступний тон у басу" },
       ur: { label: "ڈومیننٹ پہلا اُلٹاؤ", short: "باس میں لیڈنگ ٹون" },
       tr: { label: "Dominant birinci çevrim", short: "Basta yeden" },
