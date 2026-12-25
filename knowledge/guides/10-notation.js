@@ -30,14 +30,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
   lead: text({
     "de": "Lies Noten, Intervalle und Akkorde in verschiedenen Schlüsseln, bilde sie selbst und schreibe nach Gehör auf, was du hörst.",
     "en": "Read notes, intervals and chords in different clefs, write them yourself and notate what you hear.",
-    "fr": "Lis des notes, des intervalles et des accords dans différentes clés ou sur une double portée.",
-    "es": "Lee notas, intervalos y acordes en distintas claves o practica en el doble pentagrama.",
-    "it": "Leggi note, intervalli e accordi in varie chiavi o esercitati sul doppio pentagramma.",
-    "pl": "Czytaj nuty, interwały i akordy w różnych kluczach lub ćwicz na dwóch pięcioliniach.",
-    "tr": "Farklı anahtarlarda nota, aralık ve akor oku veya çift dizekte çalış.",
-    "uk": "Читай ноти, інтервали й акорди в різних ключах або тренуйся на подвійному нотному стані.",
-    "ur": "مختلف کلیف میں سُر، وقفے اور کارڈز پڑھیں یا گرینڈ اسٹاف پر مشق کریں۔",
-    "ar": "اقرأ النغمات والمسافات والتآلفات في مفاتيح مختلفة أو تمرّن على المدرج المزدوج."
+    "fr": "Lis des notes, des intervalles et des accords dans différentes clés, écris-les toi-même et note ce que tu entends.",
+    "es": "Lee notas, intervalos y acordes en distintas claves, escríbelos tú y anota lo que oyes.",
+    "it": "Leggi note, intervalli e accordi in varie chiavi, scrivili tu e annota ciò che senti.",
+    "pl": "Czytaj nuty, interwały i akordy w różnych kluczach, zapisuj je samodzielnie i notuj to, co słyszysz.",
+    "tr": "Farklı anahtarlarda nota, aralık ve akor oku, bunları kendin yaz ve duyduklarını notaya dök.",
+    "uk": "Читай ноти, інтервали й акорди в різних ключах, записуй їх самостійно й нотуй те, що чуєш.",
+    "ur": "مختلف کلیف میں سُر، وقفے اور کارڈز پڑھیں، انہیں خود لکھیں اور جو سنیں اسے نوٹ کریں۔",
+    "ar": "اقرأ النغمات والمسافات والتآلفات في مفاتيح مختلفة، واكتبها بنفسك، ودوّن ما تسمعه."
   }),
   sections: html({
     de: `
@@ -131,171 +131,363 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       </div>
     `,
     fr: `
-      <h3>Les modes &amp; la saisie</h3>
+      <h3>Lire les notes</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Lecture de notes isolées (flux de 6 notes) :</strong> En clés de <strong>Sol</strong>, <strong>Fa</strong>, <strong>Ut 3</strong>, <strong>Ut 4</strong>, en <strong>Mix de clés</strong> (alterne toutes les 3 notes avec annonce) ou sur la <strong>Grand portée</strong> (Sol + Fa réunies par une accolade), la bande colorée à gauche indique la note à jouer sur le clavier pour faire avancer la file.</li>
-        <li><strong>2. Lire des accords (5 accords, QCM) :</strong> Des triades et accords de septième empilés s’affichent sur la portée. Choisissez la bonne <strong>tuile de symbole</strong> (ex. <code>E, Em, E7, Esus4</code>) sur <strong>4 niveaux</strong> : Niveau 1 (triades en Sol), Niveau 2 (triades en Fa), Niveau 3 (renversements sur les deux clés) et Niveau 4 (tous types &amp; septièmes).</li>
-        <li><strong>3. Erreurs &amp; bouton Passer :</strong> Une mauvaise touche ou tuile est signalée comme fausse et met la file en pause pour vérifier tranquillement clé, altération ou renversement. Touchez <strong>Passer</strong> pour voir la réponse et continuer.</li>
-        <li><strong>4. Lire les intervalles</strong> Les notes se suivent pour un intervalle mélodique et se superposent pour un intervalle harmonique. Compte les deux notes. Dès le niveau 3, précise aussi la qualité. En mode aléatoire, la tonalité change après huit paires.</li>
-        <li><strong>5. Théorie musicale</strong> Lis l’armure et vérifie si on demande le majeur ou le mineur. Pour identifier une gamme, repère les demi-tons. Chaque crochet indique un temps. Le 2/2 (alla breve) se bat à deux temps à la blanche, le 4/4 à quatre temps à la noire.</li>
+        <li><strong>Notes seules :</strong> En clés de <strong>Sol</strong>, <strong>Fa</strong>, <strong>Ut 3</strong>, <strong>Ut 4</strong>, en <strong>Mix de clés</strong> (alterne toutes les 3 notes avec annonce) ou sur la <strong>Grand portée</strong> (Sol + Fa réunies par une accolade), la bande colorée à gauche indique la note à jouer sur le clavier pour faire avancer la file.</li>
+        <li><strong>Lire des accords :</strong> Des triades et accords de septième empilés s’affichent sur la portée. Choisissez la bonne <strong>tuile de symbole</strong> (ex. <code>E, Em, E7, Esus4</code>) : Niveau 1 (triades en Sol), Niveau 2 (triades en Fa), Niveau 3 (renversements sur les deux clés) et Niveau 4 (tous types &amp; septièmes).</li>
+        <li><strong>Lire les intervalles :</strong> Les notes se suivent pour un intervalle mélodique et se superposent pour un intervalle harmonique. Compte les deux notes. Dès le niveau 3, précise aussi la qualité. En mode aléatoire, la tonalité change après huit paires.</li>
+        <li><strong>Lecture avec armures :</strong> Lisez des phrases entières avec l’armure en début de portée.</li>
+        <li><strong>Chant à vue :</strong> Vous entendez la première note, puis vous chantez à votre propre tempo. Le micro vérifie les hauteurs.</li>
+        <li><strong>Erreurs &amp; Passer :</strong> Une mauvaise touche ou tuile est signalée comme fausse et met la file en pause, pour vérifier tranquillement la position, la clé ou le renversement. Touchez <strong>Passer</strong> pour voir la réponse et continuer.</li>
+      </ul>
+
+      <h3>Écrire soi-même</h3>
+      <ul class="article-steps-list">
+        <li><strong>Former un intervalle :</strong> Touchez la portée pour placer la deuxième note, choisissez son altération et vérifiez.</li>
+        <li><strong>Former un accord :</strong> Placez les notes manquantes au-dessus de la basse, en position serrée. Pour modifier une note, sélectionnez-la en bas.</li>
+      </ul>
+
+      <h3>Dictées</h3>
+      <ul class="article-steps-list">
+        <li><strong>Mélodie à trous :</strong> Écoutez toute la mélodie, choisissez un trou et placez la hauteur sur la portée. Le rythme est donné.</li>
+        <li><strong>Noter le rythme :</strong> Écrivez librement chaque mesure sur la ligne rythmique, avec valeurs, silences, points, liaisons et triolets.</li>
+        <li><strong>Dictée mélodique (libre) :</strong> Choisissez la valeur et placez la hauteur sur la portée. Ici, vous écrivez vous-même le rythme et les notes.</li>
+        <li><strong>Dictée à deux voix :</strong> Deux voix résonnent ensemble. Au début, vous en notez une, plus tard les deux.</li>
+      </ul>
+
+      <h3>Théorie musicale et tablature</h3>
+      <ul class="article-steps-list">
+        <li><strong>Identifier la tonalité :</strong> Lisez la tonalité d’après l’armure. Une même armure peut correspondre au majeur ou au mineur.</li>
+        <li><strong>Identifier la gamme :</strong> Les demi-tons révèlent le type.</li>
+        <li><strong>Lire la mesure :</strong> Chaque crochet indique un temps. Le 2/2 (alla breve) se bat à deux temps à la blanche, le 4/4 à quatre temps à la noire.</li>
+        <li><strong>Symboles &amp; indications :</strong> Nuances, tempo, articulation, ornements et signes de parcours comme <strong>Segno</strong> et <strong>Coda</strong>. Pour les retrouver, ouvrez <strong>Signes &amp; indications</strong> dans l’espace Savoir, avec exemples sonores.</li>
+        <li><strong>Tablature :</strong> Lisez chiffres et accords pour guitare et basse, placez des doigtés et notez des phrases à l’oreille. La tablature a ses propres modes d’emploi.</li>
       </ul>
 
       <h3>Niveaux &amp; Armures</h3>
       <ul class="article-steps-list">
-        <li><strong>Notes isolées Niveaux 1–4 :</strong> Niveau 1 (5 lignes &amp; 4 interlignes), Niveau 2 (<code>±2 lignes suppl.</code>), Niveau 3 (<code>±3 lignes suppl.</code>) et Niveau 4 avec dièses/bémols (<code>♯</code>/<code>♭</code>) ou <strong>bécarres (<code>♮</code>)</strong> lorsqu’une armure est active — en notation internationale ou allemande.</li>
-        <li><strong>Lecture avec armures (1–6 ♯/♭) :</strong> Sélectionnez une tonalité précise ou un groupe tournant (Facile, Intermédiaire, Toutes) sur la page Notation ou via <strong>Tonalité</strong> en cours d’exercice.</li>
+        <li><strong>Notes seules :</strong> Niveau 1 (5 lignes &amp; 4 interlignes), Niveau 2 (<code>±2 lignes suppl.</code>), Niveau 3 (<code>±3 lignes suppl.</code>) et Niveau 4 avec dièses/bémols (<code>♯</code>/<code>♭</code>) ou <strong>bécarres (<code>♮</code>)</strong> lorsqu’une armure est active — en notation internationale ou allemande.</li>
+        <li><strong>Armures (1–6 ♯/♭) :</strong> Sélectionnez une tonalité précise ou un groupe tournant (Facile, Intermédiaire, Toutes) sur la page Notation ou via <strong>Tonalité</strong> en cours d’exercice.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Commandes audio, Écoute seule &amp; Examen</h4>
-        <p>Au-dessus des réponses, <strong>Son note : Oui/Non</strong> coupe entièrement l’audio pour lire à vue en silence. En bas, <strong>▶ Écouter la note</strong> / <strong>▶ Écouter l’accord</strong> donne un repère optionnel en jeu libre — alors que dans l’<strong>Examen de catégorie</strong> (6 niveaux), le bouton devient <strong>▶ Repère</strong> (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) afin de ne pas révéler la solution. À droite, <strong>Écoute seule</strong> déroule la lecture automatique selon le <strong>Tempo</strong> choisi (<em>Très lent</em> à <em>Très rapide</em>).</p>
+        <p>Au-dessus des réponses, <strong>Son note : Oui/Non</strong> coupe entièrement l’audio pour lire à vue en silence. En bas, <strong>▶ Écouter la note</strong> / <strong>▶ Écouter l’accord</strong> donne un repère optionnel en jeu libre — alors que dans l’<strong>Examen de catégorie</strong>, le bouton devient <strong>▶ Repère</strong> (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) afin de ne pas révéler la solution. À droite, <strong>Écoute seule</strong> déroule la lecture automatique selon le <strong>Tempo</strong> choisi (<em>Très lent</em> à <em>Très rapide</em>).</p>
       </div>
     `,
     es: `
-      <h3>Los modos &amp; la entrada</h3>
+      <h3>Leer notas</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Lectura de notas sueltas (flujo de 6 notas):</strong> En clave de <strong>Sol</strong>, <strong>Fa</strong>, <strong>Do en 3.ª</strong>, <strong>Do en 4.ª</strong>, en <strong>mezcla de claves</strong> (alterna cada 3 notas con aviso) o en el <strong>gran pentagrama</strong> (Sol + Fa unidos por una llave), la franja de color de la izquierda indica la nota que hay que tocar en el teclado para que avance la fila.</li>
-        <li><strong>2. Leer acordes (5 acordes, opción múltiple):</strong> Se muestran en el pentagrama tríadas y acordes de séptima apilados. Elige la <strong>ficha de símbolo</strong> correcta (p. ej., <code>E, Em, E7, Esus4</code>) en <strong>4 niveles</strong>: nivel 1 (tríadas en Sol), nivel 2 (tríadas en Fa), nivel 3 (inversiones en ambas claves) y nivel 4 (todos los tipos &amp; séptimas).</li>
-        <li><strong>3. Errores &amp; botón Saltar:</strong> Una tecla o ficha equivocada se marca como error y pausa la fila para comprobar con calma la clave, la alteración o la inversión. Toca <strong>Saltar</strong> para ver la respuesta y continuar.</li>
-        <li><strong>4. Leer intervalos</strong> Las notas se suceden en un intervalo melódico y se superponen en uno armónico. Cuenta ambas. Desde el nivel 3, indica también la calidad. La tonalidad aleatoria cambia cada ocho pares.</li>
-        <li><strong>5. Teoría musical</strong> Lee la armadura y fíjate si se pide mayor o menor. Para identificar la escala, busca los semitonos. Cada corchete marca un pulso. El 2/2 (alla breve) tiene dos pulsos de blanca y el 4/4, cuatro de negra.</li>
+        <li><strong>Notas sueltas:</strong> En clave de <strong>Sol</strong>, <strong>Fa</strong>, <strong>Do en 3.ª</strong>, <strong>Do en 4.ª</strong>, en <strong>mezcla de claves</strong> (alterna cada 3 notas con aviso) o en el <strong>gran pentagrama</strong> (Sol + Fa unidos por una llave), la franja de color de la izquierda indica la nota que hay que tocar en el teclado para que avance la fila.</li>
+        <li><strong>Leer acordes:</strong> Se muestran en el pentagrama tríadas y acordes de séptima apilados. Elige la <strong>ficha de símbolo</strong> correcta (p. ej., <code>E, Em, E7, Esus4</code>): nivel 1 (tríadas en Sol), nivel 2 (tríadas en Fa), nivel 3 (inversiones en ambas claves) y nivel 4 (todos los tipos &amp; séptimas).</li>
+        <li><strong>Leer intervalos:</strong> Las notas se suceden en un intervalo melódico y se superponen en uno armónico. Cuenta ambas. Desde el nivel 3, indica también la calidad. La tonalidad aleatoria cambia cada ocho pares.</li>
+        <li><strong>Lectura con armaduras:</strong> Lee frases enteras con la armadura al principio del pentagrama.</li>
+        <li><strong>Canto a primera vista:</strong> Oyes la primera nota y cantas a tu propio ritmo. El micrófono comprueba las alturas.</li>
+        <li><strong>Errores &amp; Saltar:</strong> Una tecla o ficha equivocada se marca como error y pausa la fila para comprobar con calma la posición, la clave o la inversión. Toca <strong>Saltar</strong> para ver la respuesta y continuar.</li>
+      </ul>
+
+      <h3>Escribir notas</h3>
+      <ul class="article-steps-list">
+        <li><strong>Escribir intervalos:</strong> Coloca la segunda nota en el pentagrama, elige su alteración y compruébala.</li>
+        <li><strong>Escribir acordes:</strong> Añade las notas que faltan sobre el bajo en posición cerrada. Para cambiar una nota, selecciónala abajo.</li>
+      </ul>
+
+      <h3>Dictados</h3>
+      <ul class="article-steps-list">
+        <li><strong>Huecos melódicos:</strong> Escucha toda la melodía, elige un hueco y coloca la altura en el pentagrama. El ritmo ya está dado.</li>
+        <li><strong>Notación rítmica:</strong> Escribe cada compás libremente en la línea rítmica, con figuras, silencios, puntillos, ligaduras y tresillos.</li>
+        <li><strong>Dictado melódico (libre):</strong> Elige la figura y coloca la altura en el pentagrama. Aquí escribes tú el ritmo y las notas.</li>
+        <li><strong>Dictado a dos voces:</strong> Suenan dos voces a la vez. Al principio escribes una, después las dos.</li>
+      </ul>
+
+      <h3>Teoría musical y tablatura</h3>
+      <ul class="article-steps-list">
+        <li><strong>Identificar la tonalidad:</strong> Reconoce la tonalidad por la armadura. La misma armadura puede ser mayor o menor.</li>
+        <li><strong>Identificar la escala:</strong> Los semitonos revelan el tipo.</li>
+        <li><strong>Leer el compás:</strong> Cada corchete marca un pulso. El 2/2 (alla breve) tiene dos pulsos de blanca y el 4/4, cuatro de negra.</li>
+        <li><strong>Símbolos e indicaciones:</strong> Dinámica, tempo, articulación, adornos y signos de recorrido como <strong>Segno</strong> y <strong>Coda</strong>. Para consultarlos, abre <strong>Símbolos e indicaciones</strong> en la sección Saber, con ejemplos sonoros.</li>
+        <li><strong>Tablatura:</strong> Lee números y acordes para guitarra y bajo, coloca digitaciones y escribe frases de oído. La tablatura tiene sus propias instrucciones.</li>
       </ul>
 
       <h3>Niveles &amp; armaduras</h3>
       <ul class="article-steps-list">
-        <li><strong>Notas sueltas, niveles 1–4:</strong> Nivel 1 (5 líneas &amp; 4 espacios), nivel 2 (<code>±2 líneas adicionales</code>), nivel 3 (<code>±3 líneas adicionales</code>) y nivel 4 con sostenidos/bemoles (<code>♯</code>/<code>♭</code>) o <strong>becuadros (<code>♮</code>)</strong> cuando hay una armadura activa, en notación internacional o alemana.</li>
-        <li><strong>Lectura con armaduras (1–6 ♯/♭):</strong> Selecciona una tonalidad concreta o un grupo rotativo (fácil, intermedio, todas) en la página de notación o mediante <strong>Tonalidad</strong> durante el ejercicio.</li>
+        <li><strong>Notas sueltas:</strong> Nivel 1 (5 líneas &amp; 4 espacios), nivel 2 (<code>±2 líneas adicionales</code>), nivel 3 (<code>±3 líneas adicionales</code>) y nivel 4 con sostenidos/bemoles (<code>♯</code>/<code>♭</code>) o <strong>becuadros (<code>♮</code>)</strong> cuando hay una armadura activa, en notación internacional o alemana.</li>
+        <li><strong>Armaduras (1–6 ♯/♭):</strong> Selecciona una tonalidad concreta o un grupo rotativo (fácil, intermedio, todas) en la página de notación o mediante <strong>Tonalidad</strong> durante el ejercicio.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Controles de audio, solo escucha &amp; examen</h4>
-        <p>Encima de las respuestas, <strong>Sonido de nota: sí/no</strong> silencia por completo el audio para leer a primera vista en silencio. Abajo, <strong>▶ Escuchar la nota</strong> / <strong>▶ Escuchar el acorde</strong> da una referencia opcional en la práctica libre, mientras que en el <strong>Examen de categoría</strong> (6 niveles) el botón pasa a ser <strong>▶ Referencia</strong> (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) para no revelar la solución. A la derecha, <strong>Solo escucha</strong> avanza con lectura automática según el <strong>Tempo</strong> elegido (de <em>muy lento</em> a <em>muy rápido</em>).</p>
+        <p>Encima de las respuestas, <strong>Sonido de nota: sí/no</strong> silencia por completo el audio para leer a primera vista en silencio. Abajo, <strong>▶ Escuchar la nota</strong> / <strong>▶ Escuchar el acorde</strong> da una referencia opcional en la práctica libre, mientras que en el <strong>Examen de categoría</strong> el botón pasa a ser <strong>▶ Referencia</strong> (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) para no revelar la solución. A la derecha, <strong>Solo escucha</strong> avanza con lectura automática según el <strong>Tempo</strong> elegido (de <em>muy lento</em> a <em>muy rápido</em>).</p>
       </div>
     `,
     it: `
-      <h3>Modalità &amp; l’inserimento</h3>
+      <h3>Leggere le note</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Lettura di note singole (flusso di 6 note):</strong> In chiave di <strong>violino</strong>, <strong>basso</strong>, <strong>contralto</strong>, <strong>tenore</strong>, in <strong>mix di chiavi</strong> (alterna ogni 3 note con avviso) o sul <strong>doppio pentagramma</strong> (Sol + Fa uniti da una graffa), la fascia colorata a sinistra indica la nota da suonare sulla tastiera per far avanzare la fila.</li>
-        <li><strong>2. Leggere gli accordi (5 accordi, scelta multipla):</strong> Sul pentagramma compaiono triadi e accordi di settima sovrapposti. Scegli la <strong>scheda simbolo</strong> corretta (es. <code>E, Em, E7, Esus4</code>) su <strong>4 livelli</strong>: livello 1 (triadi in Sol), livello 2 (triadi in Fa), livello 3 (rivolti in entrambe le chiavi) e livello 4 (tutti i tipi &amp; settime).</li>
-        <li><strong>3. Errori &amp; pulsante Salta:</strong> Un tasto o una scheda sbagliati vengono segnati come errore e mettono in pausa la fila per verificare con calma chiave, alterazione o rivolto. Tocca <strong>Salta</strong> per vedere la risposta e proseguire.</li>
-        <li><strong>4. Leggere gli intervalli</strong> Le note sono affiancate negli intervalli melodici e sovrapposte in quelli armonici. Contale entrambe. Dal livello 3 indica anche la qualità. La tonalità casuale cambia ogni otto coppie.</li>
-        <li><strong>5. Teoria musicale</strong> Leggi l’armatura e controlla se si chiede maggiore o minore. Cerca i semitoni per riconoscere la scala. Ogni parentesi indica un battito. Il 2/2 (alla breve) ha due battiti di minima, il 4/4 quattro di semiminima.</li>
+        <li><strong>Note singole:</strong> In chiave di <strong>violino</strong>, <strong>basso</strong>, <strong>contralto</strong>, <strong>tenore</strong>, in <strong>mix di chiavi</strong> (alterna ogni 3 note con avviso) o sul <strong>doppio pentagramma</strong> (Sol + Fa uniti da una graffa), la fascia colorata a sinistra indica la nota da suonare sulla tastiera per far avanzare la fila.</li>
+        <li><strong>Leggere gli accordi:</strong> Sul pentagramma compaiono triadi e accordi di settima sovrapposti. Scegli la <strong>scheda simbolo</strong> corretta (es. <code>E, Em, E7, Esus4</code>): livello 1 (triadi in Sol), livello 2 (triadi in Fa), livello 3 (rivolti in entrambe le chiavi) e livello 4 (tutti i tipi &amp; settime).</li>
+        <li><strong>Leggere gli intervalli:</strong> Le note sono affiancate negli intervalli melodici e sovrapposte in quelli armonici. Contale entrambe. Dal livello 3 indica anche la qualità. La tonalità casuale cambia ogni otto coppie.</li>
+        <li><strong>Lettura con armature:</strong> Leggi frasi intere con l’armatura all’inizio del rigo.</li>
+        <li><strong>Canto a prima vista:</strong> Senti la prima nota e canti al tuo ritmo. Il microfono controlla le altezze.</li>
+        <li><strong>Errori &amp; Salta:</strong> Un tasto o una scheda sbagliati vengono segnati come errore e mettono in pausa la fila per verificare con calma posizione, chiave o rivolto. Tocca <strong>Salta</strong> per vedere la risposta e proseguire.</li>
+      </ul>
+
+      <h3>Scrivere le note</h3>
+      <ul class="article-steps-list">
+        <li><strong>Scrivere intervalli:</strong> Tocca il pentagramma per inserire la seconda nota, scegli la sua alterazione e verifica.</li>
+        <li><strong>Scrivere accordi:</strong> Aggiungi le note mancanti sopra il basso in posizione stretta. Per cambiare una nota, selezionala in basso.</li>
+      </ul>
+
+      <h3>Dettati</h3>
+      <ul class="article-steps-list">
+        <li><strong>Melodia con lacune:</strong> Ascolta tutta la melodia, scegli una lacuna e inserisci l’altezza sul pentagramma. Il ritmo è già dato.</li>
+        <li><strong>Notazione ritmica:</strong> Scrivi liberamente ogni battuta sulla linea ritmica, con figure, pause, punti, legature e terzine.</li>
+        <li><strong>Dettato melodico (libero):</strong> Scegli la figura e inserisci l’altezza sul pentagramma. Qui scrivi tu sia il ritmo sia le note.</li>
+        <li><strong>Dettato a due voci:</strong> Due voci suonano insieme. All’inizio ne scrivi una, poi entrambe.</li>
+      </ul>
+
+      <h3>Teoria musicale e tablatura</h3>
+      <ul class="article-steps-list">
+        <li><strong>Riconosci la tonalità:</strong> Riconosci la tonalità dall’armatura. La stessa armatura può indicare maggiore o minore.</li>
+        <li><strong>Riconosci la scala:</strong> I semitoni rivelano il tipo.</li>
+        <li><strong>Leggi il metro:</strong> Ogni parentesi indica un battito. Il 2/2 (alla breve) ha due battiti di minima, il 4/4 quattro di semiminima.</li>
+        <li><strong>Simboli e indicazioni:</strong> Dinamica, tempo, articolazione, abbellimenti e segni di percorso come <strong>Segno</strong> e <strong>Coda</strong>. Per consultarli, apri <strong>Segni e indicazioni</strong> nella sezione Sapere, con esempi sonori.</li>
+        <li><strong>Tablatura:</strong> Leggi numeri e accordi per chitarra e basso, posiziona le dita e scrivi frasi a orecchio. La tablatura ha istruzioni proprie.</li>
       </ul>
 
       <h3>Livelli &amp; armature di chiave</h3>
       <ul class="article-steps-list">
-        <li><strong>Note singole, livelli 1–4:</strong> Livello 1 (5 righe &amp; 4 spazi), livello 2 (<code>±2 tagli addizionali</code>), livello 3 (<code>±3 tagli addizionali</code>) e livello 4 con diesis/bemolli (<code>♯</code>/<code>♭</code>) o <strong>bequadri (<code>♮</code>)</strong> quando è attiva un’armatura di chiave, in notazione internazionale o tedesca.</li>
-        <li><strong>Lettura con armature di chiave (1–6 ♯/♭):</strong> Seleziona una tonalità precisa o un gruppo a rotazione (facile, intermedio, tutte) nella pagina di notazione oppure tramite <strong>Tonalità</strong> durante l’esercizio.</li>
+        <li><strong>Note singole:</strong> Livello 1 (5 righe &amp; 4 spazi), livello 2 (<code>±2 tagli addizionali</code>), livello 3 (<code>±3 tagli addizionali</code>) e livello 4 con diesis/bemolli (<code>♯</code>/<code>♭</code>) o <strong>bequadri (<code>♮</code>)</strong> quando è attiva un’armatura di chiave, in notazione internazionale o tedesca.</li>
+        <li><strong>Armature (1–6 ♯/♭):</strong> Seleziona una tonalità precisa o un gruppo a rotazione (facile, intermedio, tutte) nella pagina di notazione oppure tramite <strong>Tonalità</strong> durante l’esercizio.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Comandi audio, solo ascolto &amp; esame</h4>
-        <p>Sopra le risposte, <strong>Suono della nota: sì/no</strong> silenzia del tutto l’audio per leggere a prima vista in silenzio. Sotto, <strong>▶ Ascolta la nota</strong> / <strong>▶ Ascolta l’accordo</strong> offre un riferimento opzionale nella pratica libera, mentre nell’<strong>Esame di categoria</strong> (6 livelli) il pulsante diventa <strong>▶ Riferimento</strong> (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) per non svelare la soluzione. A destra, <strong>Solo ascolto</strong> avanza con lettura automatica secondo il <strong>Tempo</strong> scelto (da <em>molto lento</em> a <em>molto veloce</em>).</p>
+        <p>Sopra le risposte, <strong>Suono della nota: sì/no</strong> silenzia del tutto l’audio per leggere a prima vista in silenzio. Sotto, <strong>▶ Ascolta la nota</strong> / <strong>▶ Ascolta l’accordo</strong> offre un riferimento opzionale nella pratica libera, mentre nell’<strong>Esame di categoria</strong> il pulsante diventa <strong>▶ Riferimento</strong> (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) per non svelare la soluzione. A destra, <strong>Solo ascolto</strong> avanza con lettura automatica secondo il <strong>Tempo</strong> scelto (da <em>molto lento</em> a <em>molto veloce</em>).</p>
       </div>
     `,
     pl: `
-      <h3>Wszystkie trybów i sposób odpowiedzi</h3>
+      <h3>Czytanie nut</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Pojedyncze nuty (potok 6 nut):</strong> W kluczu <strong>wiolinowym</strong>, <strong>basowym</strong>, <strong>altowym</strong>, <strong>tenorowym</strong>, w <strong>Miksie kluczy</strong> (zmiana co 3 nuty z podpowiedzią klucza) oraz na <strong>Systemie fortepianowym</strong> (klucz wiolinowy + basowy z klamrą) kolorowe wyróżnienie po lewej wskazuje nutę do zagrania na klawiaturze.</li>
-        <li><strong>2. Czytanie akordów (5 akordów, wybór wielokrotny):</strong> Trójdźwięki i czterodźwięki zapisane pionowo na pięciolinii. Zamiast klawiszy wybierasz pasujące <strong>kafelki symboli</strong> (np. <code>E, Em, E7, Esus4</code>) na <strong>4 poziomach</strong>: Poziom 1 (trójdźwięki w wiolinowym), Poziom 2 (trójdźwięki w basowym), Poziom 3 (przewroty w obu kluczach) oraz Poziom 4 (wszystkie typy i septymowe).</li>
-        <li><strong>3. Pomyłki i „Pomiń”:</strong> Błędny klawisz lub kafelek zostaje oznaczony jako błąd bez przesuwania kolejki, by spokojnie sprawdzić klucz, znaki lub przewrót. Kliknij <strong>Pomiń</strong>, aby odsłonić rozwiązanie i przejść dalej.</li>
-        <li><strong>4. Czytanie interwałów</strong> W interwale melodycznym nuty są obok siebie, w harmonicznym jedna nad drugą. Wlicz obie nuty. Od poziomu 3 podaj również jakość interwału. Losowa tonacja zmienia się co osiem par.</li>
-        <li><strong>5. Teoria muzyki</strong> Odczytaj znaki przykluczowe i sprawdź, czy chodzi o dur czy moll. Rozpoznaj skalę po położeniu półtonów. Każdy nawias oznacza jedno uderzenie. W 2/2 (alla breve) są dwa uderzenia półnutowe, a w 4/4 cztery ćwierćnutowe.</li>
+        <li><strong>Pojedyncze nuty:</strong> W kluczu <strong>wiolinowym</strong>, <strong>basowym</strong>, <strong>altowym</strong>, <strong>tenorowym</strong>, w <strong>Miksie kluczy</strong> (zmiana co 3 nuty z podpowiedzią klucza) oraz na <strong>Systemie fortepianowym</strong> (klucz wiolinowy + basowy z klamrą) kolorowe wyróżnienie po lewej wskazuje nutę do zagrania na klawiaturze.</li>
+        <li><strong>Czytanie akordów:</strong> Trójdźwięki i czterodźwięki zapisane pionowo na pięciolinii. Zamiast klawiszy wybierasz pasujące <strong>kafelki symboli</strong> (np. <code>E, Em, E7, Esus4</code>): Poziom 1 (trójdźwięki w wiolinowym), Poziom 2 (trójdźwięki w basowym), Poziom 3 (przewroty w obu kluczach) oraz Poziom 4 (wszystkie typy i septymowe).</li>
+        <li><strong>Czytanie interwałów:</strong> W interwale melodycznym nuty są obok siebie, w harmonicznym jedna nad drugą. Wlicz obie nuty. Od poziomu 3 podaj również jakość interwału. Losowa tonacja zmienia się co osiem par.</li>
+        <li><strong>Czytanie ze znakami przykluczowymi:</strong> Czytaj całe frazy ze znakami przykluczowymi na początku pięciolinii.</li>
+        <li><strong>Śpiewanie z nut:</strong> Słyszysz pierwszy dźwięk i śpiewasz nuty we własnym tempie. Mikrofon sprawdza wysokości.</li>
+        <li><strong>Pomyłki i „Pomiń”:</strong> Błędny klawisz lub kafelek zostaje oznaczony jako błąd i zatrzymuje kolejkę, by spokojnie sprawdzić położenie, klucz lub przewrót. Kliknij <strong>Pomiń</strong>, aby zobaczyć rozwiązanie i przejść dalej.</li>
+      </ul>
+
+      <h3>Samodzielne zapisywanie</h3>
+      <ul class="article-steps-list">
+        <li><strong>Budowanie interwałów:</strong> Wstaw drugą nutę na pięciolinię, wybierz jej znak i sprawdź.</li>
+        <li><strong>Budowanie akordów:</strong> Uzupełnij brakujące dźwięki nad basem w układzie skupionym. Aby zmienić nutę, wybierz ją na dole.</li>
+      </ul>
+
+      <h3>Dyktanda</h3>
+      <ul class="article-steps-list">
+        <li><strong>Luki w melodii:</strong> Posłuchaj całej melodii, wybierz lukę i wstaw wysokość na pięciolinię. Rytm jest podany.</li>
+        <li><strong>Zapis rytmu:</strong> Zapisz każdy takt swobodnie na linii rytmicznej: wartości, pauzy, kropki, łuki i triole.</li>
+        <li><strong>Dyktando melodyczne (swobodne):</strong> Wybierz wartość nuty i wstaw wysokość na pięciolinię. Tutaj samodzielnie zapisujesz rytm i dźwięki.</li>
+        <li><strong>Dyktando dwugłosowe:</strong> Dwa głosy brzmią razem. Na początku zapisujesz jeden z nich, później oba.</li>
+      </ul>
+
+      <h3>Teoria muzyki i tabulatura</h3>
+      <ul class="article-steps-list">
+        <li><strong>Rozpoznaj tonację:</strong> Rozpoznaj tonację po znakach przykluczowych. Te same znaki mogą oznaczać dur lub moll.</li>
+        <li><strong>Rozpoznaj skalę:</strong> Rodzaj zdradzają półtony.</li>
+        <li><strong>Odczytaj metrum:</strong> Każdy nawias oznacza jedno uderzenie. W 2/2 (alla breve) są dwa uderzenia półnutowe, a w 4/4 cztery ćwierćnutowe.</li>
+        <li><strong>Symbole i oznaczenia:</strong> Dynamika, tempo, artykulacja, ozdobniki i znaki przebiegu, takie jak <strong>Segno</strong> i <strong>Coda</strong>. Znajdziesz je w dziale Wiedza pod hasłem <strong>Symbole i oznaczenia</strong>, z przykładami dźwiękowymi.</li>
+        <li><strong>Tabulatura:</strong> Czytaj liczby i akordy na gitarę i bas, ustawiaj chwyty i zapisuj frazy ze słuchu. Tabulatura ma własne instrukcje.</li>
       </ul>
 
       <h3>Poziomy trudności i znaki przykluczowe</h3>
       <ul class="article-steps-list">
-        <li><strong>Pojedyncze nuty Poziomy 1–4:</strong> Poziom 1 (5 linii i 4 pola), Poziom 2 (<code>±2 linie dodane</code>), Poziom 3 (<code>±3 linie dodane</code>) oraz Poziom 4 z przygodnymi znakami (<code>♯</code>/<code>♭</code>) lub <strong>kasownikami (<code>♮</code>)</strong> przy aktywnej tonacji — w notacji tradycyjnej PL/DE (<code>H / B / Fis</code>) lub międzynarodowej (<code>B / B♭ / F♯</code>).</li>
-        <li><strong>Czytanie z przykluczowymi (1–6 ♯/♭):</strong> Wybierz tonację albo rotacyjny zestaw (Łatwe, Średnie, Wszystkie 12) na stronie Czytania nut lub przyciskiem <strong>Tonacja</strong> w trakcie gry.</li>
+        <li><strong>Pojedyncze nuty:</strong> Poziom 1 (5 linii i 4 pola), Poziom 2 (<code>±2 linie dodane</code>), Poziom 3 (<code>±3 linie dodane</code>) oraz Poziom 4 z przygodnymi znakami (<code>♯</code>/<code>♭</code>) lub <strong>kasownikami (<code>♮</code>)</strong> przy aktywnej tonacji — w notacji tradycyjnej PL/DE (<code>H / B / Fis</code>) lub międzynarodowej (<code>B / B♭ / F♯</code>).</li>
+        <li><strong>Znaki przykluczowe (1–6 ♯/♭):</strong> Wybierz tonację albo rotacyjny zestaw (Łatwe, Średnie, Wszystkie 12) na stronie Czytania nut lub przyciskiem <strong>Tonacja</strong> w trakcie gry.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Audio, Tylko słuchaj i Egzamin</h4>
-        <p>Nad klawiaturą przełącznik <strong>Dźwięk nuty: Wł./Wył.</strong> pozwala czytać nuty zupełnie bezgłośnie. Na dole <strong>▶ Posłuchaj nuty</strong> / <strong>▶ Posłuchaj akordu</strong> służy za opcjonalną podpowiedź w treningu — natomiast w 6-poziomowym <strong>Egzaminie kategorii</strong> zmienia się w <strong>▶ Dźwięk oparcia</strong> (<code>g¹</code> / <code>f</code> / <code>c¹</code>), by nie zdradzać odpowiedzi. Po prawej <strong>Tylko słuchaj</strong> uruchamia automatyczne czytanie w wybranym <strong>Tempie</strong> (<em>Bardzo wolno</em> do <em>Bardzo szybko</em>).</p>
+        <p>Nad klawiaturą przełącznik <strong>Dźwięk nuty: Wł./Wył.</strong> pozwala czytać nuty zupełnie bezgłośnie. Na dole <strong>▶ Posłuchaj nuty</strong> / <strong>▶ Posłuchaj akordu</strong> służy za opcjonalną podpowiedź w treningu — natomiast w <strong>Egzaminie kategorii</strong> zmienia się w <strong>▶ Dźwięk oparcia</strong> (<code>g¹</code> / <code>f</code> / <code>c¹</code>), by nie zdradzać odpowiedzi. Po prawej <strong>Tylko słuchaj</strong> uruchamia automatyczne czytanie w wybranym <strong>Tempie</strong> (<em>Bardzo wolno</em> do <em>Bardzo szybko</em>).</p>
       </div>
     `,
     tr: `
-      <h3>mod &amp; yanıt girişi</h3>
+      <h3>Nota okuma</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Tek nota okuma (6 notalık akış):</strong> <strong>Sol</strong>, <strong>Fa</strong>, <strong>Alto</strong> ve <strong>Tenor</strong> anahtarında, <strong>karışık anahtarda</strong> (uyarıyla her 3 notada bir değişir) veya <strong>çift dizekte</strong> (akoladla birleşik Sol + Fa), soldaki renkli şerit diziyi ilerletmek için klavyede basman gereken notayı işaretler.</li>
-        <li><strong>2. Akor okuma (5 akor, çoktan seçmeli):</strong> Dizekte üst üste dizilmiş üçlü ve yedili akorlar görünür. <strong>4 seviyede</strong> doğru <strong>sembol kartını</strong> (ör. <code>E, Em, E7, Esus4</code>) seç: seviye 1 (Sol anahtarında üçlüler), seviye 2 (Fa anahtarında üçlüler), seviye 3 (her iki anahtarda çevrimler) ve seviye 4 (tüm türler &amp; yedililer).</li>
-        <li><strong>3. Hatalar &amp; Atla düğmesi:</strong> Yanlış tuş veya kart yanlış olarak işaretlenir ve anahtarı, değiştirici işareti ya da çevrimi sakince kontrol edebilmen için akışı duraklatır. Cevabı görüp devam etmek için <strong>Atla</strong>'ya dokun.</li>
-        <li><strong>4. Aralık okuma</strong> Melodik aralıkta notalar yan yana, armonik aralıkta üst üstedir. İki notayı da say. 3. seviyeden itibaren aralığın niteliğini de belirt. Rastgele ton her sekiz çiftten sonra değişir.</li>
-        <li><strong>5. Müzik teorisi</strong> Donanımı oku ve majör mü minör mü sorulduğuna bak. Diziyi tanımak için yarım sesleri bul. Her ayraç bir vuruşu gösterir. 2/2 (alla breve) iki ikilik, 4/4 ise dört dörtlük vuruştan oluşur.</li>
+        <li><strong>Tek notalar:</strong> <strong>Sol</strong>, <strong>Fa</strong>, <strong>Alto</strong> ve <strong>Tenor</strong> anahtarında, <strong>karışık anahtarda</strong> (uyarıyla her 3 notada bir değişir) veya <strong>çift dizekte</strong> (akoladla birleşik Sol + Fa), soldaki renkli şerit diziyi ilerletmek için klavyede basman gereken notayı işaretler.</li>
+        <li><strong>Akor okuma:</strong> Dizekte üst üste dizilmiş üçlü ve yedili akorlar görünür. Doğru <strong>sembol kartını</strong> (ör. <code>E, Em, E7, Esus4</code>) seç: seviye 1 (Sol anahtarında üçlüler), seviye 2 (Fa anahtarında üçlüler), seviye 3 (her iki anahtarda çevrimler) ve seviye 4 (tüm türler &amp; yedililer).</li>
+        <li><strong>Aralık okuma:</strong> Melodik aralıkta notalar yan yana, armonik aralıkta üst üstedir. İki notayı da say. 3. seviyeden itibaren aralığın niteliğini de belirt. Rastgele ton her sekiz çiftten sonra değişir.</li>
+        <li><strong>Tonlarla deşifre:</strong> Donanımı dizeğin başında verilen cümleleri baştan sona oku.</li>
+        <li><strong>Deşifre söyleme:</strong> İlk notayı duyar ve kendi temponda söylersin. Mikrofon ses yüksekliklerini kontrol eder.</li>
+        <li><strong>Hatalar &amp; Atla:</strong> Yanlış tuş veya kart yanlış olarak işaretlenir ve konumu, anahtarı ya da çevrimi sakince kontrol edebilmen için akışı duraklatır. Cevabı görüp devam etmek için <strong>Atla</strong>'ya dokun.</li>
+      </ul>
+
+      <h3>Kendin yazmak</h3>
+      <ul class="article-steps-list">
+        <li><strong>Aralık kurma:</strong> İkinci notayı dizeğe yerleştir, değiştirici işaretini seç ve kontrol et.</li>
+        <li><strong>Akor kurma:</strong> Eksik sesleri basın üzerine dar konumda ekle. Bir notayı değiştirmek için onu altta seç.</li>
+      </ul>
+
+      <h3>Dikteler</h3>
+      <ul class="article-steps-list">
+        <li><strong>Melodi boşlukları:</strong> Melodinin tamamını dinle, bir boşluk seç ve ses yüksekliğini dizeğe yerleştir. Ritim verilmiştir.</li>
+        <li><strong>Ritim yazımı:</strong> Her ölçüyü ritim çizgisine serbestçe yaz: nota değerleri, suslar, noktalar, bağlar ve üçlemeler.</li>
+        <li><strong>Melodi diktesi (serbest):</strong> Nota değerini seç ve ses yüksekliğini dizeğe yerleştir. Burada hem ritmi hem notaları kendin yazarsın.</li>
+        <li><strong>İki sesli dikte:</strong> İki ses birlikte duyulur. Başta birini, sonra ikisini de yazarsın.</li>
+      </ul>
+
+      <h3>Müzik teorisi ve tablatür</h3>
+      <ul class="article-steps-list">
+        <li><strong>Tonu bul:</strong> Tonu donanımdan oku. Aynı donanım majör veya minör olabilir.</li>
+        <li><strong>Diziyi bul:</strong> Türü yarım sesler ele verir.</li>
+        <li><strong>Ölçüyü oku:</strong> Her ayraç bir vuruşu gösterir. 2/2 (alla breve) iki ikilik, 4/4 ise dört dörtlük vuruştan oluşur.</li>
+        <li><strong>Semboller ve çalım yönergeleri:</strong> Dinamikler, tempo, artikülasyon, süslemeler ve <strong>Segno</strong> ile <strong>Coda</strong> gibi akış işaretleri. Bakmak için Bilgi bölümünde ses örnekli <strong>İfade işaretleri ve semboller</strong> sayfasını aç.</li>
+        <li><strong>Tablatür:</strong> Gitar ve bas için sayıları ve akorları oku, parmakları yerleştir ve cümleleri kulaktan yaz. Tablatürün kendi rehberleri vardır.</li>
       </ul>
 
       <h3>Seviyeler &amp; donanımlar</h3>
       <ul class="article-steps-list">
-        <li><strong>Tek notalar, seviye 1–4:</strong> Seviye 1 (5 çizgi &amp; 4 aralık), seviye 2 (<code>±2 ek çizgi</code>), seviye 3 (<code>±3 ek çizgi</code>) ve seviye 4 diyez/bemollerle (<code>♯</code>/<code>♭</code>) ya da donanım aktifken <strong>natürel (<code>♮</code>)</strong> işaretleriyle, uluslararası veya Almanca gösterimde.</li>
-        <li><strong>Donanımlı okuma (1–6 ♯/♭):</strong> Notasyon sayfasından veya alıştırma sırasında <strong>Ton</strong> seçeneğinden belirli bir tonu ya da dönüşümlü bir grubu (kolay, orta, tümü) seç.</li>
+        <li><strong>Tek notalar:</strong> Seviye 1 (5 çizgi &amp; 4 aralık), seviye 2 (<code>±2 ek çizgi</code>), seviye 3 (<code>±3 ek çizgi</code>) ve seviye 4 diyez/bemollerle (<code>♯</code>/<code>♭</code>) ya da donanım aktifken <strong>natürel (<code>♮</code>)</strong> işaretleriyle, uluslararası veya Almanca gösterimde.</li>
+        <li><strong>Donanımlar (1–6 ♯/♭):</strong> Notasyon sayfasından veya alıştırma sırasında <strong>Ton</strong> seçeneğinden belirli bir tonu ya da dönüşümlü bir grubu (kolay, orta, tümü) seç.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Ses kontrolleri, yalnızca dinleme &amp; sınav</h4>
-        <p>Yanıtların üstündeki <strong>Nota sesi: açık/kapalı</strong> sessiz deşifre için sesi tamamen kapatır. Altta <strong>▶ Notayı dinle</strong> / <strong>▶ Akoru dinle</strong> serbest çalışmada isteğe bağlı referans sunar; <strong>Kategori Sınavı</strong>'nda (6 seviye) ise çözümü ele vermemek için düğme <strong>▶ Referans</strong>'a (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) dönüşür. Sağda <strong>Yalnızca Dinle</strong> seçilen <strong>Tempo</strong>'ya göre (<em>çok yavaş</em>tan <em>çok hızlı</em>ya) otomatik ilerler.</p>
+        <p>Yanıtların üstündeki <strong>Nota sesi: açık/kapalı</strong> sessiz deşifre için sesi tamamen kapatır. Altta <strong>▶ Notayı dinle</strong> / <strong>▶ Akoru dinle</strong> serbest çalışmada isteğe bağlı referans sunar; <strong>Kategori Sınavı</strong>'nda ise çözümü ele vermemek için düğme <strong>▶ Referans</strong>'a (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) dönüşür. Sağda <strong>Yalnızca Dinle</strong> seçilen <strong>Tempo</strong>'ya göre (<em>çok yavaş</em>tan <em>çok hızlı</em>ya) otomatik ilerler.</p>
       </div>
     `,
     uk: `
-      <h3>Усі режимів і введення</h3>
+      <h3>Читання нот</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Одиночні ноти (потік із 6 нот):</strong> У <strong>скрипковому</strong>, <strong>басовому</strong>, <strong>альтовому</strong> і <strong>теноровому</strong> ключах, у <strong>Міксі ключів</strong> (зміна кожні 3 ноти з підказкою) і на <strong>Подвійному нотному стані</strong> (скрипковий + басовий з фігурною дужкою) крайня ліва підсвічена нота грається на клавіатурі внизу.</li>
-        <li><strong>2. Читання акордів (5 акордів, тести з вибором):</strong> Тризвуки й септакорди записані вертикально на стані. Замість клавіш ти обираєш відповідну <strong>картку символу</strong> (напр. <code>E, Em, E7, Esus4</code>) на <strong>4 рівнях</strong>: Рівень 1 (тризвуки у скрипковому), Рівень 2 (тризвуки в басовому), Рівень 3 (обернення в обох ключах) і Рівень 4 (усі типи й септакорди).</li>
-        <li><strong>3. Помилки та «Пропустити»:</strong> Хибна клавіша чи картка позначається як помилка і ставить стрічку на паузу, щоб спокійно перевірити ключ, знаки чи обернення. Кнопка <strong>Пропустити</strong> відкриває правильну назву та рухає далі.</li>
-        <li><strong>4. Читання інтервалів</strong> У мелодичному інтервалі ноти стоять поруч, у гармонічному — одна над одною. Рахуй обидві ноти. З рівня 3 визначай і якість інтервалу. Випадкова тональність змінюється кожні вісім пар.</li>
-        <li><strong>5. Теорія музики</strong> Прочитай знаки при ключі й перевір, чи запитують про мажор чи мінор. Щоб визначити гаму, знайди півтони. Кожна дужка позначає одну долю. У розмірі 2/2 (alla breve) дві половинні долі, а в 4/4 чотири чвертні.</li>
+        <li><strong>Окремі ноти:</strong> У <strong>скрипковому</strong>, <strong>басовому</strong>, <strong>альтовому</strong> і <strong>теноровому</strong> ключах, у <strong>Міксі ключів</strong> (зміна кожні 3 ноти з підказкою) і на <strong>Подвійному нотному стані</strong> (скрипковий + басовий з фігурною дужкою) крайня ліва підсвічена нота грається на клавіатурі внизу.</li>
+        <li><strong>Читання акордів:</strong> Тризвуки й септакорди записані вертикально на стані. Замість клавіш ти обираєш відповідну <strong>картку символу</strong> (напр. <code>E, Em, E7, Esus4</code>): Рівень 1 (тризвуки у скрипковому), Рівень 2 (тризвуки в басовому), Рівень 3 (обернення в обох ключах) і Рівень 4 (усі типи й септакорди).</li>
+        <li><strong>Читання інтервалів:</strong> У мелодичному інтервалі ноти стоять поруч, у гармонічному — одна над одною. Рахуй обидві ноти. З рівня 3 визначай і якість інтервалу. Випадкова тональність змінюється кожні вісім пар.</li>
+        <li><strong>Читання з ключовими знаками:</strong> Читай цілі фрази з ключовими знаками на початку стану.</li>
+        <li><strong>Спів з аркуша:</strong> Ти чуєш перший звук і співаєш ноти у власному темпі. Мікрофон перевіряє висоту.</li>
+        <li><strong>Помилки та «Пропустити»:</strong> Хибна клавіша чи картка позначається як помилка і ставить стрічку на паузу, щоб спокійно перевірити розташування, ключ чи обернення. Кнопка <strong>Пропустити</strong> показує відповідь і рухає далі.</li>
+      </ul>
+
+      <h3>Пиши самостійно</h3>
+      <ul class="article-steps-list">
+        <li><strong>Побудова інтервалів:</strong> Постав другу ноту на стан, вибери її знак і перевір.</li>
+        <li><strong>Побудова акордів:</strong> Додай пропущені звуки над басом у тісному розташуванні. Щоб змінити ноту, вибери її внизу.</li>
+      </ul>
+
+      <h3>Диктанти</h3>
+      <ul class="article-steps-list">
+        <li><strong>Пропуски в мелодії:</strong> Послухай усю мелодію, вибери пропуск і постав висоту на стан. Ритм уже дано.</li>
+        <li><strong>Запис ритму:</strong> Вільно записуй кожен такт на ритмічній лінії: тривалості, паузи, крапки, ліги й тріолі.</li>
+        <li><strong>Мелодичний диктант (вільний):</strong> Вибери тривалість і постав висоту на стан. Тут ти самостійно записуєш і ритм, і ноти.</li>
+        <li><strong>Двоголосий диктант:</strong> Два голоси звучать разом. Спочатку записуєш один із них, згодом обидва.</li>
+      </ul>
+
+      <h3>Теорія музики й табулатура</h3>
+      <ul class="article-steps-list">
+        <li><strong>Визнач тональність:</strong> Визнач тональність за ключовими знаками. Однакові знаки можуть означати мажор або мінор.</li>
+        <li><strong>Визнач гаму:</strong> Тип видають півтони.</li>
+        <li><strong>Прочитай розмір:</strong> Кожна дужка позначає одну долю. У розмірі 2/2 (alla breve) дві половинні долі, а в 4/4 чотири чвертні.</li>
+        <li><strong>Символи й позначення:</strong> Динаміка, темп, артикуляція, прикраси та знаки порядку виконання, як-от <strong>Segno</strong> і <strong>Coda</strong>. Довідник зі звуковими прикладами є в розділі «Знання»: <strong>Символи й позначення</strong>.</li>
+        <li><strong>Табулатура:</strong> Читай цифри й акорди для гітари та баса, став аплікатури й записуй фрази на слух. Табулатура має власні інструкції.</li>
       </ul>
 
       <h3>Рівні та ключові знаки</h3>
       <ul class="article-steps-list">
-        <li><strong>Одиночні ноти Рівні 1–4:</strong> Рівень 1 (5 лінійок і 4 проміжки), Рівень 2 (<code>±2 додаткові</code>), Рівень 3 (<code>±3 додаткові</code>) та Рівень 4 з випадковими знаками (<code>♯</code>/<code>♭</code>) чи <strong>бекарами (<code>♮</code>)</strong> за активної тональності — у міжнародній або німецькій нотації.</li>
-        <li><strong>Читання з ключовими знаками (1–6 ♯/♭):</strong> Обери конкретну тональність або змінну добірку (Легкі, Середні, Усі 12) на сторінці нотації чи кнопкою <strong>Тональність</strong> угорі вправи.</li>
+        <li><strong>Окремі ноти:</strong> Рівень 1 (5 лінійок і 4 проміжки), Рівень 2 (<code>±2 додаткові</code>), Рівень 3 (<code>±3 додаткові</code>) та Рівень 4 з випадковими знаками (<code>♯</code>/<code>♭</code>) чи <strong>бекарами (<code>♮</code>)</strong> за активної тональності — у міжнародній або німецькій нотації.</li>
+        <li><strong>Ключові знаки (1–6 ♯/♭):</strong> Обери конкретну тональність або змінну добірку (Легкі, Середні, Усі 12) на сторінці нотації чи кнопкою <strong>Тональність</strong> угорі вправи.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Керування звуком, Лише слухати та Іспит</h4>
-        <p>Над відповідями кнопка <strong>Звук ноти: Так/Ні</strong> вимикає звук для абсолютно тихого читання з листа. Унизу <strong>▶ Послухати ноту</strong> / <strong>▶ Послухати акорд</strong> дає опціональну аудіопідказку у вільному режимі — а в 7-рівневому <strong>Іспиті категорії</strong> перетворюється на <strong>▶ Опорний звук</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>), щоб не підказувати відповідь. Праворуч <strong>Лише слухати</strong> запускає автоматичний потік у вибраному <strong>Темпі</strong> (від <em>Дуже повільно</em> до <em>Дуже швидко</em>).</p>
+        <p>Над відповідями кнопка <strong>Звук ноти: Так/Ні</strong> вимикає звук для абсолютно тихого читання з листа. Унизу <strong>▶ Послухати ноту</strong> / <strong>▶ Послухати акорд</strong> дає опціональну аудіопідказку у вільному режимі — а в <strong>Іспиті категорії</strong> перетворюється на <strong>▶ Опорний звук</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>), щоб не підказувати відповідь. Праворуч <strong>Лише слухати</strong> запускає автоматичний потік у вибраному <strong>Темпі</strong> (від <em>Дуже повільно</em> до <em>Дуже швидко</em>).</p>
       </div>
     `,
     ur: `
-      <h3>تمام مشقیں اور جواب دینے کا طریقہ</h3>
+      <h3>نوٹس پڑھنا</h3>
       <ul class="article-steps-list">
-        <li><strong>1. سنگل نوٹ کلیف (بائیں سے دائیں 6 نوٹس):</strong> اسٹاف ہمیشہ بائیں سے دائیں رہتا ہے! <strong>ٹریبل</strong>، <strong>باس</strong>، <strong>آلٹو</strong>، <strong>ٹینر</strong>، <strong>کلیف مکس</strong> (ہر 3 نوٹس بعد کلیف بدلتا ہے) اور <strong>گرینڈ اسٹاف</strong> (ٹریبل + باس) میں بائیں جانب چمکتا نوٹ کی بورڈ پر دبائیں۔</li>
-        <li><strong>2. کارڈز پڑھنا (5 کارڈز، کثیر الانتخاب):</strong> اوپر تلے لکھے کارڈز پڑھ کر نیچے درست <strong>کارڈ علامت ٹائل</strong> (جیسے <code>E, Em, E7, Esus4</code>) چنیں — <strong>4 سطحوں</strong> میں: لیول 1 (ٹریبل ٹرائڈز)، لیول 2 (باس ٹرائڈز)، لیول 3 (دونوں کلیف میں انورژنز) اور لیول 4 (تمام اقسام و سیونتھ کارڈز)۔</li>
-        <li><strong>3. غلطی اور چھوڑیں:</strong> غلط کنجی یا ٹائل غلط نشان زد ہو کر قطار روک دیتی ہے تاکہ آپ آرام سے کلیف یا اُلٹاؤ جانچ سکیں۔ <strong>چھوڑیں</strong> دبا کر صحیح جواب دیکھیں۔</li>
-        <li><strong>4. وقفے پڑھیں</strong> میلَوڈک وقفے میں سُر ساتھ ساتھ اور ہارمونک وقفے میں اوپر نیچے ہوتے ہیں۔ دونوں کو گنیں۔ تیسرے درجے سے وقفے کی قسم بھی بتائیں۔ بے ترتیب انتخاب میں ہر آٹھ جوڑوں کے بعد اسکیل بدلتا ہے۔</li>
-        <li><strong>5. موسیقی کا نظریہ</strong> علامتیں پڑھیں اور دیکھیں کہ میجر پوچھا گیا ہے یا مائنر۔ اسکیل پہچاننے کے لیے نصف سُر تلاش کریں۔ ہر قوس ایک ضرب دکھاتی ہے۔ 2/2 (الا بریوے) میں دو نصف نوٹ کی ضربیں ہیں اور 4/4 میں چار چوتھائی نوٹ کی۔</li>
+        <li><strong>اکیلے نوٹس:</strong> اسٹاف ہمیشہ بائیں سے دائیں رہتا ہے! <strong>ٹریبل</strong>، <strong>باس</strong>، <strong>آلٹو</strong>، <strong>ٹینر</strong>، <strong>کلیف مکس</strong> (ہر 3 نوٹس بعد کلیف بدلتا ہے) اور <strong>گرینڈ اسٹاف</strong> (ٹریبل + باس) میں بائیں جانب چمکتا نوٹ کی بورڈ پر دبائیں۔</li>
+        <li><strong>کارڈز پڑھنا:</strong> اوپر تلے لکھے کارڈز پڑھ کر نیچے درست <strong>کارڈ علامت ٹائل</strong> (جیسے <code>E, Em, E7, Esus4</code>) چنیں: لیول 1 (ٹریبل ٹرائڈز)، لیول 2 (باس ٹرائڈز)، لیول 3 (دونوں کلیف میں انورژنز) اور لیول 4 (تمام اقسام و سیونتھ کارڈز)۔</li>
+        <li><strong>وقفے پڑھیں:</strong> میلَوڈک وقفے میں سُر ساتھ ساتھ اور ہارمونک وقفے میں اوپر نیچے ہوتے ہیں۔ دونوں کو گنیں۔ تیسرے درجے سے وقفے کی قسم بھی بتائیں۔ بے ترتیب انتخاب میں ہر آٹھ جوڑوں کے بعد اسکیل بدلتا ہے۔</li>
+        <li><strong>کی سگنیچر کے ساتھ ریڈنگ:</strong> اسٹاف کے شروع میں دی گئی کی سگنیچر کے ساتھ پورے فقرے پڑھیں۔</li>
+        <li><strong>نوٹ دیکھ کر گائیں:</strong> آپ پہلا سُر سنتے ہیں اور اپنی رفتار سے نوٹس گاتے ہیں۔ مائیکروفون سُروں کی اونچائی جانچتا ہے۔</li>
+        <li><strong>غلطی اور چھوڑیں:</strong> غلط کنجی یا ٹائل غلط نشان زد ہو کر قطار روک دیتی ہے تاکہ آپ آرام سے جگہ، کلیف یا اُلٹاؤ جانچ سکیں۔ <strong>چھوڑیں</strong> دبا کر جواب دیکھیں اور آگے بڑھیں۔</li>
+      </ul>
+
+      <h3>خود لکھنا</h3>
+      <ul class="article-steps-list">
+        <li><strong>وقفے بنائیں:</strong> دوسرا نوٹ اسٹاف پر رکھیں، اس کی علامت چنیں اور جانچیں۔</li>
+        <li><strong>کورڈ بنائیں:</strong> باس کے اوپر غائب سُر قریبی ترتیب میں لگائیں۔ کسی نوٹ کو بدلنے کے لیے اسے نیچے چنیں۔</li>
+      </ul>
+
+      <h3>املا</h3>
+      <ul class="article-steps-list">
+        <li><strong>دُھن کے خلا:</strong> پوری دھن سنیں، ایک خلا چنیں اور سُر کو اسٹاف پر رکھیں۔ ردھم پہلے سے دیا گیا ہے۔</li>
+        <li><strong>تال لکھیں:</strong> ہر بار کو ردھم کی لکیر پر آزادانہ لکھیں: نوٹ کے دورانیے، وقفے، نقطے، ٹائی اور ٹرپلٹ۔</li>
+        <li><strong>دھن ڈکٹیشن (آزاد):</strong> نوٹ کا دورانیہ چنیں اور سُر کو اسٹاف پر رکھیں۔ یہاں ردھم اور سُر دونوں آپ خود لکھتے ہیں۔</li>
+        <li><strong>دو آوازوں کا املا:</strong> دو آوازیں ایک ساتھ بجتی ہیں۔ شروع میں آپ ایک لکھتے ہیں، بعد میں دونوں۔</li>
+      </ul>
+
+      <h3>موسیقی کا نظریہ اور ٹیبلیچر</h3>
+      <ul class="article-steps-list">
+        <li><strong>کی پہچانیں:</strong> کی سگنیچر سے کلید پہچانیں۔ ایک ہی سگنیچر میجر یا مائنر دونوں کی ہو سکتی ہے۔</li>
+        <li><strong>اسکیل پہچانیں:</strong> نصف سُر قسم ظاہر کرتے ہیں۔</li>
+        <li><strong>میزان پڑھیں:</strong> ہر قوس ایک ضرب دکھاتی ہے۔ 2/2 (الا بریوے) میں دو نصف نوٹ کی ضربیں ہیں اور 4/4 میں چار چوتھائی نوٹ کی۔</li>
+        <li><strong>علامات اور ہدایات:</strong> ڈائنامکس، ٹیمپو، آرٹیکولیشن، آرائشیں اور <strong>Segno</strong> اور <strong>Coda</strong> جیسے ترتیب کے نشان۔ دیکھنے کے لیے علم کے حصے میں <strong>علامات اور ہدایات</strong> کھولیں، آواز کی مثالوں کے ساتھ۔</li>
+        <li><strong>ٹیبلیچر:</strong> گٹار اور باس کے نمبر اور کارڈز پڑھیں، انگلیوں کی جگہ لگائیں اور فقرے سن کر لکھیں۔ ٹیبلیچر کی اپنی ہدایات ہیں۔</li>
       </ul>
 
       <h3>سطحیں اور کی سگنیچرز (Key Signatures)</h3>
       <ul class="article-steps-list">
-        <li><strong>سنگل نوٹس لیول 1–4:</strong> لیول 1 (5 لائنیں و 4 خانے)، لیول 2 (<code>±2 لیجرز</code>)، لیول 3 (<code>±3 لیجرز</code>) اور لیول 4 میں <code>♯</code>/<code>♭</code> یا فعال کلید پر <strong>نیچرل (<code>♮</code>)</strong> شامل ہیں — عالمی یا جرمن تحریر میں۔</li>
-        <li><strong>کی سگنیچر ریڈنگ (1–6 ♯/♭):</strong> نوٹیشن صفحے یا اوپر <strong>کلید</strong> چِپ سے کوئی کلید یا گروپ چنیں؛ شروعاتی نشان پورے اسٹاف پر نافذ رہتے ہیں۔</li>
+        <li><strong>اکیلے نوٹس:</strong> لیول 1 (5 لائنیں و 4 خانے)، لیول 2 (<code>±2 لیجرز</code>)، لیول 3 (<code>±3 لیجرز</code>) اور لیول 4 میں <code>♯</code>/<code>♭</code> یا فعال کلید پر <strong>نیچرل (<code>♮</code>)</strong> شامل ہیں — عالمی یا جرمن تحریر میں۔</li>
+        <li><strong>کی سگنیچرز (1–6 ♯/♭):</strong> نوٹیشن صفحے یا اوپر <strong>کلید</strong> چِپ سے کوئی کلید یا گروپ چنیں؛ شروعاتی نشان پورے اسٹاف پر نافذ رہتے ہیں۔</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>آڈیو کنٹرولز، صرف سنیں اور امتحان</h4>
-        <p><strong>نوٹ آواز: آن/آف</strong> سے بالکل خاموش سائٹ ریڈنگ کریں۔ نیچے <strong>▶ نوٹ سنیں</strong> / <strong>▶ کارڈ سنیں</strong> عام مشق میں آواز سنانے کی مدد دیتا ہے — مگر 6 سطحی <strong>زمرہ امتحان</strong> میں یہ <strong>▶ لنگر سُر</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) بن جاتا ہے تاکہ جواب ظاہر نہ ہو۔ دائیں جانب <strong>صرف سنیں</strong> منتخب <strong>ٹیمپو</strong> (<em>بہت آہستہ</em> تا <em>بہت تیز</em>) پر خودکار چلتا ہے۔</p>
+        <p><strong>نوٹ آواز: آن/آف</strong> سے بالکل خاموش سائٹ ریڈنگ کریں۔ نیچے <strong>▶ نوٹ سنیں</strong> / <strong>▶ کارڈ سنیں</strong> عام مشق میں آواز سنانے کی مدد دیتا ہے — مگر <strong>زمرہ امتحان</strong> میں یہ <strong>▶ لنگر سُر</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) بن جاتا ہے تاکہ جواب ظاہر نہ ہو۔ دائیں جانب <strong>صرف سنیں</strong> منتخب <strong>ٹیمپو</strong> (<em>بہت آہستہ</em> تا <em>بہت تیز</em>) پر خودکار چلتا ہے۔</p>
       </div>
     `,
     ar: `
-      <h3>أوضاع التمرين وطريقة الإدخال</h3>
+      <h3>قراءة النوتات</h3>
       <ul class="article-steps-list">
-        <li><strong>1. مفاتيح النغمة الواحدة (تدفق من 6 نغمات):</strong> في <strong>مفتاح صول</strong> و<strong>مفتاح فا</strong> و<strong>مفتاح ألتو</strong> و<strong>مفتاح التينور</strong> و<strong>مزيج المفاتيح</strong> (يتبدل كل 3 نغمات مع معاينة صغيرة للمفتاح) و<strong>المدرج المزدوج</strong> (صول + فا مرتبطين بقوس البيانو)، يحدد الشريط الأيسر النغمة المستهدفة. اعزفها على لوحة المفاتيح أدناه لسماع أوكتافها الحقيقي والتقدم في التدفق.</li>
-        <li><strong>2. قراءة التآلفات (5 تآلفات، اختيار من متعدد):</strong> تظهر تآلفات ثلاثية وسباعية متراكبة على المدرج. وبدلاً من المفاتيح الفردية، اختر <strong>بطاقات رموز التآلف</strong> المطابقة (مثل <code>E, Em, E7, Esus4</code>) عبر <strong>4 مستويات</strong>: المستوى 1 (ثلاثية في مفتاح صول)، المستوى 2 (ثلاثية في مفتاح فا)، المستوى 3 (انقلابات في المفتاحين)، والمستوى 4 (جميع الأنواع والسباعية).</li>
-        <li><strong>3. الاختيارات الخاطئة والتخطي:</strong> تُميَّز المفاتيح أو بطاقات التآلف الخاطئة كأخطاء وتوقف الصف مؤقتاً لتتفحص موضع المدرج أو المفتاح أو الانقلاب بهدوء. انقر <strong>تخطي</strong> في أي وقت لكشف الإجابة على المنصة والمتابعة.</li>
-        <li><strong>4. قراءة المسافات</strong> تتجاور النغمتان في المسافة اللحنية وتتراكبان في المسافة الهارمونية. احسب النغمتين. بدءًا من المستوى الثالث حدّد نوع المسافة أيضًا. يتغير السلم العشوائي بعد كل ثمانية أزواج.</li>
-        <li><strong>5. نظرية الموسيقى</strong> اقرأ علامات التحويل وانتبه إلى المطلوب، سلم كبير أم صغير. حدّد السلم من مواضع أنصاف الأبعاد. يشير كل قوس إلى نبضة واحدة. في ميزان 2/2 (ألا بريفي) نبضتان بقيمة نصف نغمة، وفي 4/4 أربع نبضات بقيمة ربع نغمة.</li>
+        <li><strong>نغمات مفردة:</strong> في <strong>مفتاح صول</strong> و<strong>مفتاح فا</strong> و<strong>مفتاح ألتو</strong> و<strong>مفتاح التينور</strong> و<strong>مزيج المفاتيح</strong> (يتبدل كل 3 نغمات مع معاينة صغيرة للمفتاح) و<strong>المدرج المزدوج</strong> (صول + فا مرتبطين بقوس البيانو)، يحدد الشريط الأيسر النغمة المستهدفة. اعزفها على لوحة المفاتيح أدناه لسماع أوكتافها الحقيقي والتقدم في التدفق.</li>
+        <li><strong>قراءة التآلفات:</strong> تظهر تآلفات ثلاثية وسباعية متراكبة على المدرج. وبدلاً من المفاتيح الفردية، اختر <strong>بطاقات رموز التآلف</strong> المطابقة (مثل <code>E, Em, E7, Esus4</code>): المستوى 1 (ثلاثية في مفتاح صول)، المستوى 2 (ثلاثية في مفتاح فا)، المستوى 3 (انقلابات في المفتاحين)، والمستوى 4 (جميع الأنواع والسباعية).</li>
+        <li><strong>قراءة المسافات:</strong> تتجاور النغمتان في المسافة اللحنية وتتراكبان في المسافة الهارمونية. احسب النغمتين. بدءًا من المستوى الثالث حدّد نوع المسافة أيضًا. يتغير السلم العشوائي بعد كل ثمانية أزواج.</li>
+        <li><strong>قراءة المقامات:</strong> اقرأ جملاً كاملة مع دليل المقام في بداية المدرج.</li>
+        <li><strong>الغناء من النوتة:</strong> تسمع النغمة الأولى ثم تغني النوتات بسرعتك الخاصة. ويتحقق الميكروفون من طبقات النغمات.</li>
+        <li><strong>الأخطاء والتخطي:</strong> تُميَّز المفاتيح أو البطاقات الخاطئة كأخطاء وتوقف الصف مؤقتاً لتتفحص الموضع أو المفتاح أو الانقلاب بهدوء. انقر <strong>تخطّي</strong> لرؤية الإجابة والمتابعة.</li>
+      </ul>
+
+      <h3>الكتابة بنفسك</h3>
+      <ul class="article-steps-list">
+        <li><strong>كتابة المسافات:</strong> ضع النغمة الثانية على المدرج، واختر علامة تحويلها ثم تحقق منها.</li>
+        <li><strong>كتابة التآلفات:</strong> أضف النغمات الناقصة فوق الباص في وضع متقارب. ولتغيير نغمة، حدّدها في الأسفل.</li>
+      </ul>
+
+      <h3>الإملاءات</h3>
+      <ul class="article-steps-list">
+        <li><strong>فجوات اللحن:</strong> استمع إلى اللحن كاملاً، واختر فجوة وضع طبقة النغمة على المدرج. الإيقاع معطى.</li>
+        <li><strong>تدوين الإيقاع:</strong> اكتب كل مازورة بحرية على خط الإيقاع: القيم والسكتات والنقاط والأربطة والثلاثيات.</li>
+        <li><strong>إملاء لحني (حر):</strong> اختر قيمة النغمة وضع طبقتها على المدرج. هنا تكتب الإيقاع والنغمات بنفسك.</li>
+        <li><strong>إملاء بصوتين:</strong> يُسمع صوتان معاً. في البداية تدوّن أحدهما، ثم كليهما.</li>
+      </ul>
+
+      <h3>نظرية الموسيقى والتابلاتشر</h3>
+      <ul class="article-steps-list">
+        <li><strong>تحديد السلم:</strong> حدّد السلم من دليل المقام. قد يدل الدليل نفسه على سلم كبير أو صغير.</li>
+        <li><strong>تمييز السلم:</strong> تكشف أنصاف الأبعاد النوع.</li>
+        <li><strong>قراءة الميزان:</strong> يشير كل قوس إلى نبضة واحدة. في ميزان 2/2 (ألا بريفي) نبضتان بقيمة نصف نغمة، وفي 4/4 أربع نبضات بقيمة ربع نغمة.</li>
+        <li><strong>الرموز وتعليمات الأداء:</strong> الديناميكية والسرعة والنطق الموسيقي والزخارف وعلامات المسار مثل <strong>Segno</strong> و<strong>Coda</strong>. للرجوع إليها افتح <strong>علامات الأداء والرموز</strong> في قسم المعرفة، مع أمثلة صوتية.</li>
+        <li><strong>تابلاتشر:</strong> اقرأ الأرقام والتآلفات للغيتار والباص، وضع الأصابع، ودوّن الجمل بالسمع. وللتابلاتشر إرشاداته الخاصة.</li>
       </ul>
 
       <h3>مستويات الصعوبة ودليل المقام</h3>
       <ul class="article-steps-list">
-        <li><strong>مستويات النغمة الواحدة 1–4:</strong> المستوى 1 (5 خطوط و 4 فراغات)، المستوى 2 (<code>±2 خط إضافي</code>)، المستوى 3 (<code>±3 خطوط إضافية</code>)، والمستوى 4 مع علامات تحويل محلية (<code>♯</code>/<code>♭</code>) أو <strong>علامات البيكار الملغية (<code>♮</code>)</strong> عند تفعيل دليل المقام — بالتسمية الدولية (<code>B / B♭ / F♯</code>) أو الألمانية (<code>H / B / Fis</code>).</li>
-        <li><strong>قراءة النوتة مع دليل المقام (1–6 ♯/♭):</strong> اختر أي سلم فردي أو مجموعة متناوبة (سهل، متوسط، الكل 12) في صفحة التدوين أو عبر شريحة <strong>السلم</strong> الحية في الأعلى. وتظهر علامات الدييز والبيمول عند المفتاح فقط تماماً كالنوتة الحقيقية.</li>
+        <li><strong>نغمات مفردة:</strong> المستوى 1 (5 خطوط و 4 فراغات)، المستوى 2 (<code>±2 خط إضافي</code>)، المستوى 3 (<code>±3 خطوط إضافية</code>)، والمستوى 4 مع علامات تحويل محلية (<code>♯</code>/<code>♭</code>) أو <strong>علامات البيكار الملغية (<code>♮</code>)</strong> عند تفعيل دليل المقام — بالتسمية الدولية (<code>B / B♭ / F♯</code>) أو الألمانية (<code>H / B / Fis</code>).</li>
+        <li><strong>دليل المقام (1–6 ♯/♭):</strong> اختر أي سلم فردي أو مجموعة متناوبة (سهل، متوسط، الكل 12) في صفحة التدوين أو عبر شريحة <strong>السلم</strong> الحية في الأعلى. وتظهر علامات الدييز والبيمول عند المفتاح فقط تماماً كالنوتة الحقيقية.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>التحكم بالصوت، الاستماع فقط والاختبار</h4>
-        <p>فوق منطقة الإدخال، يتيح لك <strong>صوت النغمات: تشغيل/إيقاف</strong> كتم التشغيل تماماً للتدرب الصامت على قراءة النوتة. وفي الأسفل، يمنح <strong>▶ سماع النغمة</strong> / <strong>▶ سماع التآلف</strong> تلميحاً صوتياً اختيارياً في التمرين الحر — بينما يتحول داخل <strong>اختبار الفئة</strong> ذي الـ 6 مستويات إلى <strong>▶ نغمة الارتكاز</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) حتى لا يكشف الإجابة. وعلى الجانب، يشغّل <strong>الاستماع فقط</strong> قراءة تلقائية بالسرعة التي تختارها (من <em>بطيء جداً</em> إلى <em>سريع جداً</em>).</p>
+        <p>فوق منطقة الإدخال، يتيح لك <strong>صوت النغمات: تشغيل/إيقاف</strong> كتم التشغيل تماماً للتدرب الصامت على قراءة النوتة. وفي الأسفل، يمنح <strong>▶ سماع النغمة</strong> / <strong>▶ سماع التآلف</strong> تلميحاً صوتياً اختيارياً في التمرين الحر — بينما يتحول داخل <strong>اختبار الفئة</strong> إلى <strong>▶ نغمة الارتكاز</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) حتى لا يكشف الإجابة. وعلى الجانب، يشغّل <strong>الاستماع فقط</strong> قراءة تلقائية بالسرعة التي تختارها (من <em>بطيء جداً</em> إلى <em>سريع جداً</em>).</p>
       </div>
     `
   })

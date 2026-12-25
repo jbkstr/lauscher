@@ -4,32 +4,27 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 25.12.2026, Account 1 · `main` bei PR 94 · veröffentlicht ist `0.62.0-beta` (Build 81), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 25.12.2026, Account 1 · `main` bei PR 95 · veröffentlicht ist `0.62.0-beta` (Build 81), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 25.12.2026 | Account 1 | Audit-Paket 5: Melodien mit sechs Stufen, Moll ohne übermäßige Sekunde, Anleitungen aktualisiert | [95](https://github.com/jbkstr/lauscher/pull/95) |
 | 25.12.2026 | Account 1 | Audit-Paket 4: Willkommens-Assistent, Notationsseite, Griffbrett und Tabulatur verlinkt | [94](https://github.com/jbkstr/lauscher/pull/94) |
 | 25.12.2026 | Account 1 | Statusdatei angelegt, Regel dazu in AGENTS.md | [92](https://github.com/jbkstr/lauscher/pull/92) |
 | 25.12.2026 | Account 1 | Audit-Paket 3: einheitliche Rückmeldungen, klare Begriffe, bessere Fehlerhinweise | [91](https://github.com/jbkstr/lauscher/pull/91) |
 | 25.12.2026 | Account 1 | Audit-Paket 2: Einstieg „Dur oder Moll“, Lernpfade | [90](https://github.com/jbkstr/lauscher/pull/90) |
-| 25.12.2026 | Account 1 | CoreMIDI für iPhone, iPad und Mac, native Apps gehärtet | [89](https://github.com/jbkstr/lauscher/pull/89) |
 
 ## Gerade in Arbeit
 
-**Audit-Paket 5** (Account 1), Zweig `claude/project-thread-xzts0z`
-
-- Fertig: A18, A19, B12 (damit auch A17), B11, B10
-- Fehlt: Pull Request. Neue Texte gibt es erst auf Deutsch und Englisch: vier kurze App-Texte, der Untertitel `settings.progressHintsShortSub`, neun Anleitungen und ein Satz in „Warum Gehörbildung“. In den acht anderen Sprachen steht bei Untertitel, Anleitungen und Artikel noch der alte Text, die Batch-Skripte melden das nicht
-
-Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
 - [ ] iOS und Android synchronisieren: `python3 scripts/finish.py --sync-only`
 - [ ] Apps bauen und auf echten Geräten testen, auch MIDI per USB und Bluetooth
-- [ ] VoiceOver und TalkBack, besonders im Willkommens-Assistenten auf der Melodien-Seite und in den geänderten Übungen und Einführungen
+- [ ] VoiceOver und TalkBack, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
 - [ ] Mit dem Ohr prüfen: Stufe „Dur oder Moll“, die Tonika vor den Diktaten und die Moll-Melodien ohne übermäßige Sekunde
 
 ## Offene Punkte

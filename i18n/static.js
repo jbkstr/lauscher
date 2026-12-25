@@ -9019,14 +9019,14 @@ registerColocatedStatic({
   "settings.progressHintsShortSub": {
     de: "Knifflige Paare, Serie & Stand auf Kacheln",
     en: "Tricky pairs, streak & tile progress",
-    fr: "Paires délicates et progrès sur les tuiles",
-    es: "Pares difíciles y avance en fichas",
-    it: "Coppie difficili e stato sui riquadri",
-    pl: "Trudne pary i postęp na kafelkach",
-    uk: "Складні пари й прогрес на плитках",
-    ur: "مشکل جوڑے اور ٹائلوں پر پیش رفت",
-    tr: "Zor çiftler ve kutucuklardaki durum",
-    ar: "الأزواج الصعبة والتقدم على البطاقات"
+    fr: "Paires délicates, série et progrès",
+    es: "Pares difíciles, racha y avance",
+    it: "Coppie difficili, serie e progressi",
+    pl: "Trudne pary, seria i postęp",
+    uk: "Складні пари, серія та прогрес",
+    ur: "مشکل جوڑے، تسلسل اور پیش رفت",
+    tr: "Zor çiftler, seri ve ilerleme",
+    ar: "الأزواج الصعبة والسلسلة والتقدم"
   },
   "settings.categoryDetails": {
     de: "Beschreibungen auf Auswahlseiten",

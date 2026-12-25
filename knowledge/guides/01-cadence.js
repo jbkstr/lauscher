@@ -30,14 +30,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
   lead: text({
     "de": "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen. Dazu kommen Schlussarten, Modulationen, Jazzverbindungen und Diktate.",
     "en": "Instead of guessing chords in isolation, you hear a complete four-bar progression in context — in both <strong>Major</strong> and <strong>Minor</strong> — and identify the missing harmonic function at the question mark. You also practice cadence endings, modulations, jazz progressions and dictation.",
-    "fr": "Au lieu de deviner des accords hors contexte, vous écoutez une progression complète sur quatre mesures — en <strong>Majeur</strong> et en <strong>Mineur</strong> — et identifiez la fonction manquante au point d’interrogation.",
-    "es": "En lugar de adivinar acordes fuera de contexto, escuchas una progresión completa de cuatro compases, en <strong>mayor</strong> y en <strong>menor</strong>, e identificas la función que falta en el signo de interrogación.",
-    "it": "Invece di indovinare accordi fuori contesto, ascolti un’intera progressione di quattro battute — in <strong>maggiore</strong> e in <strong>minore</strong> — e riconosci la funzione mancante sul punto interrogativo.",
-    "pl": "Zamiast zgadywać pojedyncze akordy w próżni, słyszysz pełny czterotaktowy przebieg ustanawiający tonację — w <strong>dur</strong> i w <strong>moll</strong> — i rozpoznajesz funkcję pod znakiem zapytania.",
-    "tr": "Akorları bağlamından kopuk tahmin etmek yerine, hem <strong>majör</strong> hem <strong>minör</strong> tonlarda dört ölçülük tam bir yürüyüş dinler ve soru işareti olan yerdeki eksik işlevi tanırsın.",
-    "uk": "Замість вгадування ізольованих акордів ти чуєш цілий чотиритактовий зворот у контексті — в <strong>мажорі</strong> та <strong>мінорі</strong> — і визначаєш функцію під знаком питання.",
-    "ur": "بغیر سیاق کے کارڈز کا اندازہ لگانے کے بجائے آپ چار بار کا پورا سلسلہ سنتے ہیں — <strong>میجر</strong> اور <strong>مائنر</strong> دونوں میں — اور سوالیہ نشان پر غائب درجہ پہچانتے ہیں۔",
-    "ar": "بدلاً من تخمين تآلفات معزولة، تسمع تتابعاً كاملاً من أربع موازير في سياقه — في كلٍّ من <strong>الكبير</strong> و<strong>الصغير</strong> — وتحدد الوظيفة الهارمونية الناقصة عند علامة الاستفهام."
+    "fr": "Au lieu de deviner des accords hors contexte, vous écoutez une progression complète sur quatre mesures — en <strong>Majeur</strong> et en <strong>Mineur</strong> — et identifiez la fonction manquante au point d’interrogation. Vous travaillez aussi les types de cadences, les modulations, les progressions jazz et les dictées.",
+    "es": "En lugar de adivinar acordes fuera de contexto, escuchas una progresión completa de cuatro compases, en <strong>mayor</strong> y en <strong>menor</strong>, e identificas la función que falta en el signo de interrogación. También practicas tipos de cadencia, modulaciones, progresiones de jazz y dictados.",
+    "it": "Invece di indovinare accordi fuori contesto, ascolti un’intera progressione di quattro battute — in <strong>maggiore</strong> e in <strong>minore</strong> — e riconosci la funzione mancante sul punto interrogativo. Ti eserciti anche con tipi di cadenza, modulazioni, progressioni jazz e dettati.",
+    "pl": "Zamiast zgadywać pojedyncze akordy w próżni, słyszysz pełny czterotaktowy przebieg ustanawiający tonację — w <strong>dur</strong> i w <strong>moll</strong> — i rozpoznajesz funkcję pod znakiem zapytania. Ćwiczysz też rodzaje kadencji, modulacje, progresje jazzowe i dyktanda.",
+    "tr": "Akorları bağlamından kopuk tahmin etmek yerine, hem <strong>majör</strong> hem <strong>minör</strong> tonlarda dört ölçülük tam bir yürüyüş dinler ve soru işareti olan yerdeki eksik işlevi tanırsın. Kadans türlerini, modülasyonları, caz yürüyüşlerini ve dikteleri de çalışırsın.",
+    "uk": "Замість вгадування ізольованих акордів ти чуєш цілий чотиритактовий зворот у контексті — в <strong>мажорі</strong> та <strong>мінорі</strong> — і визначаєш функцію під знаком питання. Також вправляєш види кадансів, модуляції, джазові послідовності й диктанти.",
+    "ur": "بغیر سیاق کے کارڈز کا اندازہ لگانے کے بجائے آپ چار بار کا پورا سلسلہ سنتے ہیں — <strong>میجر</strong> اور <strong>مائنر</strong> دونوں میں — اور سوالیہ نشان پر غائب درجہ پہچانتے ہیں۔ آپ کیڈنس کی اقسام، سُر کی تبدیلی، جاز پروگریشنز اور املا کی مشق بھی کرتے ہیں۔",
+    "ar": "بدلاً من تخمين تآلفات معزولة، تسمع تتابعاً كاملاً من أربع موازير في سياقه — في كلٍّ من <strong>الكبير</strong> و<strong>الصغير</strong> — وتحدد الوظيفة الهارمونية الناقصة عند علامة الاستفهام. وتتدرّب أيضاً على أنواع القفلات والانتقال المقامي وتتابعات الجاز والإملاءات."
   }),
   sections: html({
     de: `
@@ -143,10 +143,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </div>
     `,
     fr: `
-      <h3>Reconnaître la modulation</h3>
-      <p>Quatre accords établissent la tonalité de départ. Quatre autres mènent à la nouvelle tonalité. En do majeur, la dominante mène à sol majeur, la sous-dominante à fa majeur et la relative à la mineur. En la mineur, les destinations sont mi mineur, ré mineur et do majeur. Les deux derniers accords confirment la nouvelle tonique.</p>
-
-      <h3>Les quatre groupes d’exercices (Majeur &amp; Mineur)</h3>
+      <h3>Trouver l’accord manquant (majeur &amp; mineur)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Majeur • Cible : Mesure 4</h5>
@@ -166,7 +163,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>Les 5 niveaux de difficulté (Majeur &amp; Mineur)</h3>
+      <h3>Niveaux de difficulté (majeur &amp; mineur)</h3>
       <ul class="article-steps-list">
         <li><strong>Niveau 1 – Bases (I–V / i–V) :</strong> Les quatre piliers essentiels : <code>I, IV, V, vi</code> en majeur ou <code>i, iv, V, VI</code> en mineur.</li>
         <li><strong>Niveau 2 – Diatonique (ii–vi / ii°–VII) :</strong> Tous les degrés diatoniques principaux (majeur avec <code>ii</code> &amp; <code>iii</code> ; mineur avec <code>ii°, III, v, V, VII</code>).</li>
@@ -176,20 +173,28 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Reconnaître les cadences</h3>
-      <p>Dans le troisième type d’exercice, les mesures 3 et 4 sont masquées : tu détermines <strong>comment finit la phrase</strong>. <strong>Cadence parfaite</strong> (<code>V → I</code>, arrivée), <strong>demi-cadence</strong> (<code>… → V</code>, ouverte), <strong>cadence rompue</strong> (<code>V → vi</code> ou <code>V → VI</code>, surprise) et <strong>cadence plagale</strong> (<code>IV → I</code> ou <code>iv → i</code>, comme un « Amen »). Le niveau 1 commence par parfaite et demi-cadence, le niveau 4 mélange les quatre avec renversements et quarte et sixte de cadence. En mineur, on entend toujours la dominante majeure avec sa sensible.</p>
+      <p>Ici, les mesures 3 et 4 sont masquées. Vous déterminez <strong>comment finit la phrase</strong>. <strong>Cadence parfaite</strong> (<code>V → I</code>, arrivée), <strong>demi-cadence</strong> (<code>… → V</code>, ouverte), <strong>cadence rompue</strong> (<code>V → vi</code> ou <code>V → VI</code>, surprise) et <strong>cadence plagale</strong> (<code>IV → I</code> ou <code>iv → i</code>, comme un « Amen »). Le niveau 1 commence par parfaite et demi-cadence, le niveau 4 mélange les quatre avec renversements et quarte et sixte de cadence. En mineur, on entend toujours la dominante majeure avec sa sensible.</p>
+
+      <h3>Reconnaître la modulation</h3>
+      <p>Quatre accords établissent la tonalité de départ. Quatre autres mènent à la nouvelle tonalité. En do majeur, la dominante mène à sol majeur, la sous-dominante à fa majeur et la relative à la mineur. En la mineur, les destinations sont mi mineur, ré mineur et do majeur. Les deux derniers accords confirment la nouvelle tonique.</p>
+
+      <h3>Autres exercices</h3>
+      <ul class="article-steps-list">
+        <li><strong>Cadences et accords :</strong> Vous entendez la tonique, puis la cadence. Trouvez d’abord le type de cadence, puis les accords.</li>
+        <li><strong>Progressions jazz :</strong> Écoutez la tonique, puis la progression. Complétez les accords manquants, de <code>ii–V–I</code> à la substitution tritonique.</li>
+        <li><strong>Dictée d’enchaînements d’accords :</strong> Notez des enchaînements à quatre voix. Au début, les symboles suffisent. Plus tard s’ajoutent le renversement, la basse et la voix supérieure.</li>
+      </ul>
+
       <h3>Degrés ou fonctions ?</h3>
       <p>Au-dessus de la liste des niveaux (ou dans les réglages sous « Notation des accords »), tu passes des chiffres romains (<code>I – IV – V</code>) aux symboles de fonction allemands (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, en mineur <code>t – s – D</code>). Un chiffre en indice indique la basse (<code>T₃</code> = tierce à la basse). Ta progression reste la même.</p>
 
       <div class="article-highlight-box">
         <h4>Commandes, Écoute seule &amp; Examen</h4>
-        <p>En haut de la scène, réglez <strong>Tonalité</strong> et <strong>Tempo (BPM)</strong>. En dessous, <strong>Tonique (I)</strong> / <strong>Tonique (i)</strong> et <strong>Réécouter l’accord</strong> ancrent votre oreille ; le bouton <strong>Boucle</strong> répète en continu et <strong>Écoute seule</strong> déroule les exercices avec révélation automatique. Après une erreur, <strong>Comparaison A/B</strong> et <strong>Basse / Fondamentale</strong> comparent votre choix et la solution — et l’<strong>Examen de catégorie</strong> teste majeur et mineur ensemble.</p>
+        <p>En haut de la scène, réglez <strong>Tonalité</strong> et <strong>Tempo (BPM)</strong>. En dessous, <strong>Tonique (I)</strong> / <strong>Tonique (i)</strong> et <strong>Réécouter l’accord</strong> ancrent votre oreille ; le bouton <strong>Boucle</strong> répète en continu et <strong>Écoute seule</strong> déroule les exercices avec révélation automatique. Après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> font entendre les deux accords, et <strong>Écouter la basse</strong> ne joue que la basse. À l’<strong>Examen de catégorie</strong>, vous avez un seul essai par question.</p>
       </div>
     `,
     es: `
-      <h3>Reconocer la modulación</h3>
-      <p>Cuatro acordes establecen la tonalidad inicial y otros cuatro conducen a la nueva. Desde do mayor, la dominante lleva a sol mayor, la subdominante a fa mayor y la relativa a la menor. Desde la menor se llega a mi menor, re menor y do mayor. Los dos últimos acordes confirman la nueva tónica.</p>
-
-      <h3>Los cuatro grupos de ejercicios (mayor &amp; menor)</h3>
+      <h3>Encontrar el acorde que falta (mayor &amp; menor)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Mayor • Objetivo: compás 4</h5>
@@ -209,7 +214,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>Los 5 niveles de dificultad (mayor &amp; menor)</h3>
+      <h3>Niveles de dificultad (mayor &amp; menor)</h3>
       <ul class="article-steps-list">
         <li><strong>Nivel 1 – Bases (I–V / i–V):</strong> Los cuatro pilares esenciales: <code>I, IV, V, vi</code> en mayor o <code>i, iv, V, VI</code> en menor.</li>
         <li><strong>Nivel 2 – Diatónico (ii–vi / ii°–VII):</strong> Todos los grados diatónicos principales (mayor con <code>ii</code> &amp; <code>iii</code>; menor con <code>ii°, III, v, V, VII</code>).</li>
@@ -219,20 +224,28 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Reconocer las cadencias</h3>
-      <p>En el tercer tipo de ejercicio, los compases 3 y 4 están ocultos: decides <strong>cómo termina la frase</strong>. <strong>Cadencia auténtica</strong> (<code>V → I</code>, llegada), <strong>semicadencia</strong> (<code>… → V</code>, abierta), <strong>cadencia rota</strong> (<code>V → vi</code> o <code>V → VI</code>, sorpresa) y <strong>cadencia plagal</strong> (<code>IV → I</code> o <code>iv → i</code>, como un «Amén»). El nivel 1 empieza con auténtica y semicadencia; el nivel 4 mezcla las cuatro con inversiones y seis-cuatro cadencial. En menor siempre suena la dominante mayor con su sensible.</p>
+      <p>Aquí los compases 3 y 4 están ocultos. Tú decides <strong>cómo termina la frase</strong>. <strong>Cadencia auténtica</strong> (<code>V → I</code>, llegada), <strong>semicadencia</strong> (<code>… → V</code>, abierta), <strong>cadencia rota</strong> (<code>V → vi</code> o <code>V → VI</code>, sorpresa) y <strong>cadencia plagal</strong> (<code>IV → I</code> o <code>iv → i</code>, como un «Amén»). El nivel 1 empieza con auténtica y semicadencia; el nivel 4 mezcla las cuatro con inversiones y seis-cuatro cadencial. En menor siempre suena la dominante mayor con su sensible.</p>
+
+      <h3>Reconocer la modulación</h3>
+      <p>Cuatro acordes establecen la tonalidad inicial y otros cuatro conducen a la nueva. Desde do mayor, la dominante lleva a sol mayor, la subdominante a fa mayor y la relativa a la menor. Desde la menor se llega a mi menor, re menor y do mayor. Los dos últimos acordes confirman la nueva tónica.</p>
+
+      <h3>Más ejercicios</h3>
+      <ul class="article-steps-list">
+        <li><strong>Cadencias y acordes:</strong> Oyes la tónica y después la cadencia. Elige primero el tipo de cadencia y luego los acordes.</li>
+        <li><strong>Progresiones de jazz:</strong> Escucha la tónica y después la progresión. Completa los acordes que faltan, desde <code>ii–V–I</code> hasta la sustitución tritonal.</li>
+        <li><strong>Dictado de progresiones:</strong> Escribe progresiones a cuatro voces. Al principio bastan los símbolos, después se añaden la inversión, el bajo y la voz superior.</li>
+      </ul>
+
       <h3>¿Grados o funciones?</h3>
       <p>Encima de la lista de niveles (o en Ajustes, en «Notación de acordes») cambias entre números romanos (<code>I – IV – V</code>) y símbolos funcionales alemanes (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, en menor <code>t – s – D</code>). Un número en subíndice indica el bajo (<code>T₃</code> = tercera en el bajo). Tu progreso no cambia.</p>
 
       <div class="article-highlight-box">
         <h4>Controles, solo escucha &amp; examen</h4>
-        <p>En la parte superior de la escena, ajusta <strong>Tonalidad</strong> y <strong>Tempo (BPM)</strong>. Debajo, <strong>Tónica (I)</strong> / <strong>Tónica (i)</strong> y <strong>Volver a escuchar el acorde</strong> anclan tu oído; el botón <strong>Bucle</strong> repite de forma continua y <strong>Solo escucha</strong> pasa los ejercicios con revelación automática. Tras un error, <strong>Comparación A/B</strong> y <strong>Bajo / fundamental</strong> comparan tu elección con la solución, y el <strong>Examen de categoría</strong> pone a prueba mayor y menor juntos.</p>
+        <p>En la parte superior de la escena, ajusta <strong>Tonalidad</strong> y <strong>Tempo (BPM)</strong>. Debajo, <strong>Tónica (I)</strong> / <strong>Tónica (i)</strong> y <strong>Volver a escuchar el acorde</strong> anclan tu oído; el botón <strong>Bucle</strong> repite de forma continua y <strong>Solo escucha</strong> pasa los ejercicios con revelación automática. Tras un error, <strong>Tu elección</strong> y <strong>Buscado</strong> reproducen los dos acordes, y <strong>Escuchar el bajo</strong> toca solo el bajo. En el <strong>Examen de categoría</strong> tienes un intento por pregunta.</p>
       </div>
     `,
     it: `
-      <h3>Riconosci la modulazione</h3>
-      <p>Quattro accordi stabiliscono la tonalità iniziale e altri quattro portano alla nuova. Da do maggiore, la dominante porta a sol maggiore, la sottodominante a fa maggiore e la relativa a la minore. Da la minore si passa a mi minore, re minore e do maggiore. Gli ultimi due accordi confermano la nuova tonica.</p>
-
-      <h3>I quattro gruppi di esercizi (maggiore &amp; minore)</h3>
+      <h3>Trovare l’accordo mancante (maggiore &amp; minore)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Maggiore • Obiettivo: battuta 4</h5>
@@ -252,7 +265,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>I 5 livelli di difficoltà (maggiore &amp; minore)</h3>
+      <h3>Livelli di difficoltà (maggiore &amp; minore)</h3>
       <ul class="article-steps-list">
         <li><strong>Livello 1 – Basi (I–V / i–V):</strong> I quattro pilastri essenziali: <code>I, IV, V, vi</code> in maggiore oppure <code>i, iv, V, VI</code> in minore.</li>
         <li><strong>Livello 2 – Diatonico (ii–vi / ii°–VII):</strong> Tutti i gradi diatonici principali (maggiore con <code>ii</code> &amp; <code>iii</code>; minore con <code>ii°, III, v, V, VII</code>).</li>
@@ -262,20 +275,28 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Riconoscere le cadenze</h3>
-      <p>Nel terzo tipo di esercizio le battute 3 e 4 sono nascoste: stabilisci <strong>come finisce la frase</strong>. <strong>Cadenza perfetta</strong> (<code>V → I</code>, arrivo), <strong>cadenza sospesa</strong> (<code>… → V</code>, aperta), <strong>cadenza d’inganno</strong> (<code>V → vi</code> o <code>V → VI</code>, sorpresa) e <strong>cadenza plagale</strong> (<code>IV → I</code> o <code>iv → i</code>, come un «Amen»). Il livello 1 inizia con perfetta e sospesa, il livello 4 mescola tutte e quattro con rivolti e quarta e sesta di cadenza. In minore si sente sempre la dominante maggiore con la sensibile.</p>
+      <p>Qui le battute 3 e 4 sono nascoste. Stabilisci <strong>come finisce la frase</strong>. <strong>Cadenza perfetta</strong> (<code>V → I</code>, arrivo), <strong>cadenza sospesa</strong> (<code>… → V</code>, aperta), <strong>cadenza d’inganno</strong> (<code>V → vi</code> o <code>V → VI</code>, sorpresa) e <strong>cadenza plagale</strong> (<code>IV → I</code> o <code>iv → i</code>, come un «Amen»). Il livello 1 inizia con perfetta e sospesa, il livello 4 mescola tutte e quattro con rivolti e quarta e sesta di cadenza. In minore si sente sempre la dominante maggiore con la sensibile.</p>
+
+      <h3>Riconosci la modulazione</h3>
+      <p>Quattro accordi stabiliscono la tonalità iniziale e altri quattro portano alla nuova. Da do maggiore, la dominante porta a sol maggiore, la sottodominante a fa maggiore e la relativa a la minore. Da la minore si passa a mi minore, re minore e do maggiore. Gli ultimi due accordi confermano la nuova tonica.</p>
+
+      <h3>Altri esercizi</h3>
+      <ul class="article-steps-list">
+        <li><strong>Cadenze e accordi:</strong> Senti la tonica e poi la cadenza. Scegli prima il tipo di cadenza, poi gli accordi.</li>
+        <li><strong>Progressioni jazz:</strong> Ascolta la tonica e poi la progressione. Completa gli accordi mancanti, da <code>ii–V–I</code> alla sostituzione di tritono.</li>
+        <li><strong>Dettato di progressioni:</strong> Scrivi progressioni a quattro voci. All’inizio bastano i simboli, poi si aggiungono rivolto, basso e voce superiore.</li>
+      </ul>
+
       <h3>Gradi o funzioni?</h3>
       <p>Sopra l’elenco dei livelli (o nelle impostazioni, alla voce «Notazione degli accordi») passi dai numeri romani (<code>I – IV – V</code>) ai simboli funzionali tedeschi (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, in minore <code>t – s – D</code>). Un numero in pedice indica il basso (<code>T₃</code> = terza al basso). I tuoi progressi restano invariati.</p>
 
       <div class="article-highlight-box">
         <h4>Comandi, solo ascolto &amp; esame</h4>
-        <p>In alto nella schermata puoi regolare <strong>Tonalità</strong> e <strong>Tempo (BPM)</strong>. Sotto, <strong>Tonica (I)</strong> / <strong>Tonica (i)</strong> e <strong>Riascolta l’accordo</strong> ancorano il tuo orecchio; il pulsante <strong>Loop</strong> ripete in modo continuo e <strong>Solo ascolto</strong> fa scorrere gli esercizi con rivelazione automatica. Dopo un errore, <strong>Confronto A/B</strong> e <strong>Basso / fondamentale</strong> mettono a confronto la tua scelta con la soluzione, mentre l’<strong>Esame di categoria</strong> mette alla prova maggiore e minore insieme.</p>
+        <p>In alto nella schermata puoi regolare <strong>Tonalità</strong> e <strong>Tempo (BPM)</strong>. Sotto, <strong>Tonica (I)</strong> / <strong>Tonica (i)</strong> e <strong>Riascolta l’accordo</strong> ancorano il tuo orecchio; il pulsante <strong>Loop</strong> ripete in modo continuo e <strong>Solo ascolto</strong> fa scorrere gli esercizi con rivelazione automatica. Dopo un errore, <strong>La tua scelta</strong> e <strong>Cercato</strong> fanno sentire i due accordi, e <strong>Ascolta il basso</strong> suona solo il basso. Nell’<strong>Esame di categoria</strong> hai un tentativo per domanda.</p>
       </div>
     `,
     pl: `
-      <h3>Rozpoznaj modulację</h3>
-      <p>Cztery akordy ustalają tonację początkową, a kolejne cztery prowadzą do nowej. Z C-dur dominanta prowadzi do G-dur, subdominanta do F-dur, a tonacja równoległa to a-moll. Z a-moll celami są e-moll, d-moll i C-dur. Ostatnie dwa akordy potwierdzają nową tonikę.</p>
-
-      <h3>Cztery grupy ćwiczeń (Dur i Moll)</h3>
+      <h3>Szukanie brakującego akordu (dur i moll)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Dur • Cel: Takt 4</h5>
@@ -295,7 +316,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>5 poziomów trudności (Dur i Moll)</h3>
+      <h3>Poziomy trudności (dur i moll)</h3>
       <ul class="article-steps-list">
         <li><strong>Poziom 1 — Podstawy (I–V / i–V):</strong> Cztery filary: w dur <code>I, IV, V, vi</code>, w moll <code>i, iv, V, VI</code>.</li>
         <li><strong>Poziom 2 — Diatonika (ii–vi / ii°–VII):</strong> Wszystkie główne stopnie skali (w dur także <code>ii</code> i <code>iii</code>; w moll <code>ii°, III, v, V, VII</code>).</li>
@@ -305,20 +326,28 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Rozpoznawanie kadencji</h3>
-      <p>W trzecim typie ćwiczeń takty 3 i 4 są zakryte: ustalasz, <strong>jak kończy się fraza</strong>. <strong>Kadencja doskonała</strong> (<code>V → I</code>, na miejscu), <strong>półkadencja</strong> (<code>… → V</code>, otwarta), <strong>kadencja zwodnicza</strong> (<code>V → vi</code> lub <code>V → VI</code>, niespodzianka) i <strong>kadencja plagalna</strong> (<code>IV → I</code> lub <code>iv → i</code>, jak „Amen”). Poziom 1 zaczyna się od doskonałej i półkadencji, poziom 4 łączy wszystkie cztery z przewrotami i kwartsekstakordem kadencyjnym. W moll zawsze brzmi dominanta durowa z dźwiękiem prowadzącym.</p>
+      <p>Tutaj takty 3 i 4 są zakryte. Ustalasz, <strong>jak kończy się fraza</strong>. <strong>Kadencja doskonała</strong> (<code>V → I</code>, na miejscu), <strong>półkadencja</strong> (<code>… → V</code>, otwarta), <strong>kadencja zwodnicza</strong> (<code>V → vi</code> lub <code>V → VI</code>, niespodzianka) i <strong>kadencja plagalna</strong> (<code>IV → I</code> lub <code>iv → i</code>, jak „Amen”). Poziom 1 zaczyna się od doskonałej i półkadencji, poziom 4 łączy wszystkie cztery z przewrotami i kwartsekstakordem kadencyjnym. W moll zawsze brzmi dominanta durowa z dźwiękiem prowadzącym.</p>
+
+      <h3>Rozpoznaj modulację</h3>
+      <p>Cztery akordy ustalają tonację początkową, a kolejne cztery prowadzą do nowej. Z C-dur dominanta prowadzi do G-dur, subdominanta do F-dur, a tonacja równoległa to a-moll. Z a-moll celami są e-moll, d-moll i C-dur. Ostatnie dwa akordy potwierdzają nową tonikę.</p>
+
+      <h3>Inne ćwiczenia</h3>
+      <ul class="article-steps-list">
+        <li><strong>Kadencje i akordy:</strong> Słyszysz tonikę, a potem kadencję. Najpierw wybierz rodzaj kadencji, potem akordy.</li>
+        <li><strong>Progresje jazzowe:</strong> Posłuchaj toniki, a potem progresji. Uzupełnij brakujące akordy, od <code>ii–V–I</code> po substytucję trytonową.</li>
+        <li><strong>Dyktando pochodów akordów:</strong> Zapisuj czterogłosowe pochody akordów. Na początku wystarczą symbole, później dochodzą przewrót, bas i głos górny.</li>
+      </ul>
+
       <h3>Stopnie czy funkcje?</h3>
       <p>Nad listą poziomów (albo w ustawieniach w punkcie „Oznaczenia akordów”) przełączasz między cyframi rzymskimi (<code>I – IV – V</code>) a symbolami funkcji (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, w moll <code>t – s – D</code>). Liczba w indeksie dolnym oznacza bas (<code>T₃</code> = tercja w basie). Twoje postępy pozostają bez zmian.</p>
 
       <div class="article-highlight-box">
         <h4>Sterowanie, Tryb słuchania i Egzamin</h4>
-        <p>U góry zmienisz <strong>Tonację</strong> i <strong>Tempo (BPM)</strong>. Poniżej przyciski <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> oraz <strong>Powtórz akord</strong> dają bezpośrednie oparcie; <strong>Pętla</strong> zapętla odsłuch, a <strong>Tylko słuchaj</strong> prowadzi serię z automatycznym odkryciem odpowiedzi. Po błędzie <strong>Porównanie A/B</strong> i <strong>Bas / Pryma</strong> porównują Twój typ z rozwiązaniem — a <strong>Egzamin kategorii</strong> sprawdza dur i moll pod presją egzaminu.</p>
+        <p>U góry zmienisz <strong>Tonację</strong> i <strong>Tempo (BPM)</strong>. Poniżej przyciski <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> oraz <strong>Powtórz akord</strong> dają bezpośrednie oparcie; <strong>Pętla</strong> zapętla odsłuch, a <strong>Tylko słuchaj</strong> prowadzi serię z automatycznym odkryciem odpowiedzi. Po błędzie <strong>Twój wybór</strong> i <strong>Szukane</strong> odtwarzają oba akordy, a <strong>Posłuchaj basu</strong> gra sam bas. W <strong>Egzaminie kategorii</strong> masz jedną próbę na pytanie.</p>
       </div>
     `,
     tr: `
-      <h3>Modülasyonu tanı</h3>
-      <p>İlk dört akor başlangıç tonunu belirler. Sonraki dört akor yeni tona götürür. Do majörde dominant Sol majöre, subdominant Fa majöre, ilgili minör ise La minöre götürür. La minörden hedefler Mi minör, Re minör ve Do majördür. Son iki akor yeni toniği doğrular.</p>
-
-      <h3>Dört alıştırma grubu (majör &amp; minör)</h3>
+      <h3>Eksik akoru bul (majör &amp; minör)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Majör • Hedef: 4. ölçü</h5>
@@ -338,7 +367,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>5 zorluk seviyesi (majör &amp; minör)</h3>
+      <h3>Zorluk seviyeleri (majör &amp; minör)</h3>
       <ul class="article-steps-list">
         <li><strong>Seviye 1 – Temeller (I–V / i–V):</strong> Dört temel dayanak: majörde <code>I, IV, V, vi</code> veya minörde <code>i, iv, V, VI</code>.</li>
         <li><strong>Seviye 2 – Diyatonik (ii–vi / ii°–VII):</strong> Tüm ana diyatonik dereceler (majörde <code>ii</code> &amp; <code>iii</code>; minörde <code>ii°, III, v, V, VII</code>).</li>
@@ -348,20 +377,28 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Kadans türlerini tanımak</h3>
-      <p>Üçüncü alıştırma türünde 3. ve 4. ölçü gizlidir: <strong>cümlenin nasıl bittiğini</strong> belirlersin. <strong>Tam kadans</strong> (<code>V → I</code>, vardı), <strong>yarım kadans</strong> (<code>… → V</code>, açık), <strong>aldatıcı kadans</strong> (<code>V → vi</code> ya da <code>V → VI</code>, sürpriz) ve <strong>plagal kadans</strong> (<code>IV → I</code> ya da <code>iv → i</code>, bir “Amin” gibi). Seviye 1 tam ve yarım kadansla başlar, seviye 4 dördünü çevrimler ve kadans altı-dörtlüsüyle karıştırır. Minörde her zaman yedenli majör dominant duyulur.</p>
+      <p>Burada 3. ve 4. ölçü gizlidir. <strong>cümlenin nasıl bittiğini</strong> belirlersin. <strong>Tam kadans</strong> (<code>V → I</code>, vardı), <strong>yarım kadans</strong> (<code>… → V</code>, açık), <strong>aldatıcı kadans</strong> (<code>V → vi</code> ya da <code>V → VI</code>, sürpriz) ve <strong>plagal kadans</strong> (<code>IV → I</code> ya da <code>iv → i</code>, bir “Amin” gibi). Seviye 1 tam ve yarım kadansla başlar, seviye 4 dördünü çevrimler ve kadans altı-dörtlüsüyle karıştırır. Minörde her zaman yedenli majör dominant duyulur.</p>
+
+      <h3>Modülasyonu tanı</h3>
+      <p>İlk dört akor başlangıç tonunu belirler. Sonraki dört akor yeni tona götürür. Do majörde dominant Sol majöre, subdominant Fa majöre, ilgili minör ise La minöre götürür. La minörden hedefler Mi minör, Re minör ve Do majördür. Son iki akor yeni toniği doğrular.</p>
+
+      <h3>Diğer alıştırmalar</h3>
+      <ul class="article-steps-list">
+        <li><strong>Kadanslar ve akorlar:</strong> Önce toniği, sonra kadansı duyarsın. Önce kadans türünü, sonra akorları seç.</li>
+        <li><strong>Caz yürüyüşleri:</strong> Önce toniği, sonra yürüyüşü dinle. <code>ii–V–I</code>’den triton ikamesine kadar eksik akorları tamamla.</li>
+        <li><strong>Akor dizisi diktesi:</strong> Dört sesli akor dizilerini yaz. Başta semboller yeterlidir, sonra çevrim, bas ve üst ses eklenir.</li>
+      </ul>
+
       <h3>Dereceler mi, işlevler mi?</h3>
       <p>Seviye listesinin üstünde (ya da Ayarlar’da “Akor Gösterimi” altında) Roma rakamları (<code>I – IV – V</code>) ile Alman işlev sembolleri (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, minörde <code>t – s – D</code>) arasında geçiş yaparsın. Alt simge sayı bas sesini gösterir (<code>T₃</code> = basta üçlü). İlerlemen aynı kalır.</p>
 
       <div class="article-highlight-box">
         <h4>Kontroller, yalnızca dinleme &amp; sınav</h4>
-        <p>Ekranın üstünde <strong>Ton</strong> ve <strong>Tempo (BPM)</strong> ayarlarını yapabilirsin. Altta <strong>Tonik (I)</strong> / <strong>Tonik (i)</strong> ve <strong>Akoru tekrar çal</strong> kulağını sabitler; <strong>Döngü</strong> kesintisiz tekrarlar, <strong>Yalnızca Dinle</strong> ise çözümleri otomatik göstererek ilerler. Bir hatadan sonra <strong>A/B Karşılaştırma</strong> ve <strong>Bas / kök ses</strong> seçimini doğru cevapla kıyaslar; <strong>Kategori Sınavı</strong> ise majör ve minörü birlikte sınar.</p>
+        <p>Ekranın üstünde <strong>Ton</strong> ve <strong>Tempo (BPM)</strong> ayarlarını yapabilirsin. Altta <strong>Tonik (I)</strong> / <strong>Tonik (i)</strong> ve <strong>Akoru tekrar çal</strong> kulağını sabitler; <strong>Döngü</strong> kesintisiz tekrarlar, <strong>Yalnızca Dinle</strong> ise çözümleri otomatik göstererek ilerler. Bir hatadan sonra <strong>Senin seçimin</strong> ve <strong>Aranan</strong> iki akoru da çalar, <strong>Bas sesini dinle</strong> ise yalnızca bası çalar. <strong>Kategori Sınavı</strong>’nda her soru için tek hakkın vardır.</p>
       </div>
     `,
     uk: `
-      <h3>Розпізнай модуляцію</h3>
-      <p>Перші чотири акорди утверджують початкову тональність, наступні чотири ведуть до нової. З до мажору домінанта веде в соль мажор, субдомінанта — у фа мажор, а паралельна тональність — ля мінор. З ля мінору цілі — мі мінор, ре мінор і до мажор. Останні два акорди підтверджують нову тоніку.</p>
-
-      <h3>Чотири групи вправ (Мажор і Мінор)</h3>
+      <h3>Знайти пропущений акорд (мажор і мінор)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Мажор • Ціль: такт 4</h5>
@@ -381,7 +418,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>5 рівнів складності (Мажор і Мінор)</h3>
+      <h3>Рівні складності (мажор і мінор)</h3>
       <ul class="article-steps-list">
         <li><strong>Рівень 1 — Основа (I–V / i–V):</strong> Чотири головні опори: у мажорі <code>I, IV, V, vi</code>, у мінорі <code>i, iv, V, VI</code>.</li>
         <li><strong>Рівень 2 — Діатоніка (ii–vi / ii°–VII):</strong> Усі основні діатонічні ступені (у мажорі також <code>ii</code> та <code>iii</code>; у мінорі <code>ii°, III, v, V, VII</code>).</li>
@@ -391,20 +428,28 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Розпізнавання кадансів</h3>
-      <p>У третьому типі вправ такти 3 і 4 приховані: ти визначаєш, <strong>як закінчується фраза</strong>. <strong>Повний каданс</strong> (<code>V → I</code>, прибули), <strong>половинний каданс</strong> (<code>… → V</code>, відкрито), <strong>перерваний каданс</strong> (<code>V → vi</code> або <code>V → VI</code>, несподіванка) і <strong>плагальний каданс</strong> (<code>IV → I</code> або <code>iv → i</code>, як «Амінь»). Рівень 1 починається з повного й половинного, рівень 4 поєднує всі чотири з оберненнями та кадансовим квартсекстакордом. У мінорі завжди звучить мажорна домінанта зі вступним тоном.</p>
+      <p>Тут такти 3 і 4 приховані. Ти визначаєш, <strong>як закінчується фраза</strong>. <strong>Повний каданс</strong> (<code>V → I</code>, прибули), <strong>половинний каданс</strong> (<code>… → V</code>, відкрито), <strong>перерваний каданс</strong> (<code>V → vi</code> або <code>V → VI</code>, несподіванка) і <strong>плагальний каданс</strong> (<code>IV → I</code> або <code>iv → i</code>, як «Амінь»). Рівень 1 починається з повного й половинного, рівень 4 поєднує всі чотири з оберненнями та кадансовим квартсекстакордом. У мінорі завжди звучить мажорна домінанта зі вступним тоном.</p>
+
+      <h3>Розпізнай модуляцію</h3>
+      <p>Перші чотири акорди утверджують початкову тональність, наступні чотири ведуть до нової. З до мажору домінанта веде в соль мажор, субдомінанта — у фа мажор, а паралельна тональність — ля мінор. З ля мінору цілі — мі мінор, ре мінор і до мажор. Останні два акорди підтверджують нову тоніку.</p>
+
+      <h3>Інші вправи</h3>
+      <ul class="article-steps-list">
+        <li><strong>Каданси й акорди:</strong> Ти чуєш тоніку, а потім каданс. Спершу вибери вид кадансу, потім акорди.</li>
+        <li><strong>Джазові послідовності:</strong> Послухай тоніку, а потім послідовність. Доповни пропущені акорди, від <code>ii–V–I</code> до тритонової заміни.</li>
+        <li><strong>Диктант акордових послідовностей:</strong> Записуй чотириголосі послідовності. Спочатку досить символів, згодом додаються обернення, бас і верхній голос.</li>
+      </ul>
+
       <h3>Ступені чи функції?</h3>
       <p>Над списком рівнів (або в налаштуваннях у пункті «Позначення акордів») ти перемикаєшся між римськими цифрами (<code>I – IV – V</code>) і німецькими функційними символами (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, у мінорі <code>t – s – D</code>). Нижній індекс показує бас (<code>T₃</code> = терція в басу). Твій поступ не змінюється.</p>
 
       <div class="article-highlight-box">
         <h4>Керування, Режим слухання та Іспит</h4>
-        <p>Над сценою обирай <strong>Тональність</strong> і <strong>Темп (BPM)</strong>. Унизу <strong>Тоніка (I)</strong> / <strong>Тоніка (i)</strong> та <strong>Ще раз акорд</strong> тримають опору; <strong>Повтор по колу</strong> зациклює зворот, а <strong>Лише слухати</strong> веде пасивний прогін із підказкою. Після помилки <strong>Порівняння A/B</strong> і <strong>Бас / Основний тон</strong> звіряють відповідь — а <strong>Іспит за категорією</strong> перевіряє мажор і мінор разом.</p>
+        <p>Над сценою обирай <strong>Тональність</strong> і <strong>Темп (BPM)</strong>. Унизу <strong>Тоніка (I)</strong> / <strong>Тоніка (i)</strong> та <strong>Ще раз акорд</strong> тримають опору; <strong>Повтор по колу</strong> зациклює зворот, а <strong>Лише слухати</strong> веде пасивний прогін із підказкою. Після помилки <strong>Твій вибір</strong> і <strong>Шукане</strong> відтворюють обидва акорди, а <strong>Почути басову ноту</strong> грає лише бас. В <strong>Іспиті категорії</strong> маєш одну спробу на запитання.</p>
       </div>
     `,
     ur: `
-      <h3>سُر کی تبدیلی پہچانیں</h3>
-      <p>پہلے چار کورڈ ابتدائی کی قائم کرتے ہیں اور اگلے چار نئی کی تک لے جاتے ہیں۔ سی میجر سے ڈومیننٹ جی میجر، سب ڈومیننٹ ایف میجر اور متعلقہ مائنر اے مائنر ہے۔ اے مائنر سے یہ ای مائنر، ڈی مائنر اور سی میجر ہیں۔ آخری دو کورڈ نئے بنیادی سُر کی تصدیق کرتے ہیں۔</p>
-
-      <h3>مشق کے چار انداز (میجر اور مائنر)</h3>
+      <h3>غائب کارڈ تلاش کرنا (میجر اور مائنر)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>میجر • ہدف: بار 4</h5>
@@ -424,7 +469,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>مشکل کی 5 سطحیں (میجر اور مائنر)</h3>
+      <h3>مشکل کی سطحیں (میجر اور مائنر)</h3>
       <ul class="article-steps-list">
         <li><strong>لیول 1 – بنیادی ستون (I–V / i–V):</strong> چار کلیدی ستون: میجر میں <code>I, IV, V, vi</code> اور مائنر میں <code>i, iv, V, VI</code>۔</li>
         <li><strong>لیول 2 – ڈایاٹونک (ii–vi / ii°–VII):</strong> تمام ڈایاٹونک درجات (میجر میں <code>ii</code> اور <code>iii</code>؛ مائنر میں <code>ii°, III, v, V, VII</code>)۔</li>
@@ -434,20 +479,28 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>کیڈنس کی اقسام پہچانیں</h3>
-      <p>تیسری قسم کی مشق میں بار 3 اور 4 چھپے ہوتے ہیں: آپ طے کرتے ہیں کہ <strong>جملہ کیسے ختم ہوتا ہے</strong>۔ <strong>مکمل کیڈنس</strong> (<code>V → I</code>، پہنچ گئے)، <strong>نصف کیڈنس</strong> (<code>… → V</code>، کھلا)، <strong>فریبی کیڈنس</strong> (<code>V → vi</code> یا <code>V → VI</code>، حیرت) اور <strong>پلیگل کیڈنس</strong> (<code>IV → I</code> یا <code>iv → i</code>، ”آمین“ کی طرح)۔ لیول 1 مکمل اور نصف کیڈنس سے شروع ہوتا ہے، لیول 4 چاروں کو اُلٹاؤ اور کیڈنشل سکس-فور کے ساتھ ملاتا ہے۔ مائنر میں ہمیشہ لیڈنگ ٹون والا میجر ڈومیننٹ سنائی دیتا ہے۔</p>
+      <p>یہاں بار 3 اور 4 چھپے ہوتے ہیں۔ آپ طے کرتے ہیں کہ <strong>جملہ کیسے ختم ہوتا ہے</strong>۔ <strong>مکمل کیڈنس</strong> (<code>V → I</code>، پہنچ گئے)، <strong>نصف کیڈنس</strong> (<code>… → V</code>، کھلا)، <strong>فریبی کیڈنس</strong> (<code>V → vi</code> یا <code>V → VI</code>، حیرت) اور <strong>پلیگل کیڈنس</strong> (<code>IV → I</code> یا <code>iv → i</code>، ”آمین“ کی طرح)۔ لیول 1 مکمل اور نصف کیڈنس سے شروع ہوتا ہے، لیول 4 چاروں کو اُلٹاؤ اور کیڈنشل سکس-فور کے ساتھ ملاتا ہے۔ مائنر میں ہمیشہ لیڈنگ ٹون والا میجر ڈومیننٹ سنائی دیتا ہے۔</p>
+
+      <h3>سُر کی تبدیلی پہچانیں</h3>
+      <p>پہلے چار کورڈ ابتدائی کی قائم کرتے ہیں اور اگلے چار نئی کی تک لے جاتے ہیں۔ سی میجر سے ڈومیننٹ جی میجر، سب ڈومیننٹ ایف میجر اور متعلقہ مائنر اے مائنر ہے۔ اے مائنر سے یہ ای مائنر، ڈی مائنر اور سی میجر ہیں۔ آخری دو کورڈ نئے بنیادی سُر کی تصدیق کرتے ہیں۔</p>
+
+      <h3>مزید مشقیں</h3>
+      <ul class="article-steps-list">
+        <li><strong>اختتام اور کورڈ:</strong> آپ پہلے ٹانک اور پھر اختتام سنتے ہیں۔ پہلے کیڈنس کی قسم چنیں، پھر کارڈز۔</li>
+        <li><strong>جاز پروگریشنز:</strong> پہلے ٹانک اور پھر پروگریشن سنیں۔ غائب کارڈز مکمل کریں، <code>ii–V–I</code> سے لے کر ٹرائی ٹون سبسٹی ٹیوشن تک۔</li>
+        <li><strong>کورڈ پروگریشن املا:</strong> چار آوازوں کی پروگریشنز لکھیں۔ شروع میں علامتیں کافی ہیں، بعد میں اُلٹاؤ، باس اور اوپری آواز بھی شامل ہوتی ہیں۔</li>
+      </ul>
+
       <h3>درجات یا فنکشنز؟</h3>
       <p>لیولز کی فہرست کے اوپر (یا سیٹنگز میں ”کارڈ کی علامات“ کے تحت) آپ رومن اعداد (<code>I – IV – V</code>) اور جرمن فنکشن علامات (<code>T – S – D</code>، <code>Tp</code>، <code>DD</code>، <code>D⁷</code>، <code>S⁶₅</code>، مائنر میں <code>t – s – D</code>) کے درمیان بدل سکتے ہیں۔ نیچے لکھا عدد باس کا سُر بتاتا ہے (<code>T₃</code> = باس میں تیسرا)۔ آپ کی پیش رفت وہی رہتی ہے۔</p>
 
       <div class="article-highlight-box">
         <h4>کنٹرولز، صرف سنیں اور امتحان</h4>
-        <p>اوپر چِپس سے <strong>کلید</strong> اور <strong>ٹیمپو (BPM)</strong> بدلیں۔ نیچے <strong>ٹانک (I)</strong> / <strong>ٹانک (i)</strong> اور <strong>کارڈ دوبارہ سنیں</strong> سہارا دیتے ہیں؛ <strong>لوپ</strong> مسلسل بجاتا ہے اور <strong>صرف سنیں</strong> خودکار جواب دکھاتا ہے۔ غلطی کے بعد <strong>A/B موازنہ</strong> و <strong>باس / بنیادی سُر</strong> فرق دکھاتے ہیں اور <strong>زمرہ امتحان</strong> میجر و مائنر کا امتحان لیتا ہے۔</p>
+        <p>اوپر چِپس سے <strong>کلید</strong> اور <strong>ٹیمپو (BPM)</strong> بدلیں۔ نیچے <strong>ٹانک (I)</strong> / <strong>ٹانک (i)</strong> اور <strong>کارڈ دوبارہ سنیں</strong> سہارا دیتے ہیں؛ <strong>لوپ</strong> مسلسل بجاتا ہے اور <strong>صرف سنیں</strong> خودکار جواب دکھاتا ہے۔ غلطی کے بعد <strong>آپ کا انتخاب</strong> اور <strong>مطلوب</strong> دونوں کارڈز سناتے ہیں اور <strong>باس نوٹ سنیں</strong> صرف باس بجاتا ہے۔ <strong>زمرہ امتحان</strong> میں ہر سوال کے لیے ایک کوشش ملتی ہے۔</p>
       </div>
     `,
     ar: `
-      <h3>تعرّف على الانتقال المقامي</h3>
-      <p>تحدّد التآلفات الأربعة الأولى السلم الأصلي، وتقود الأربعة التالية إلى سلم جديد. من دو الكبير تقود المسيطرة إلى صول الكبير، وتحت المسيطرة إلى فا الكبير، والسلم القريب هو لا الصغير. من لا الصغير تكون الوجهات مي الصغير وري الصغير ودو الكبير. يؤكد التآلفان الأخيران درجة الأساس الجديدة.</p>
-
-      <h3>مجموعات التمرين الأربع (كبير وصغير)</h3>
+      <h3>إيجاد التآلف الناقص (كبير وصغير)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>كبير • الهدف: المازورة 4</h5>
@@ -467,7 +520,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>مستويات الصعوبة الخمسة (كبير وصغير)</h3>
+      <h3>مستويات الصعوبة (كبير وصغير)</h3>
       <ul class="article-steps-list">
         <li><strong>المستوى 1 – الأساسيات (I–V / i–V):</strong> الركائز الأربع الأساسية: <code>I, IV, V, vi</code> في الكبير، أو <code>i, iv, V, VI</code> في الصغير.</li>
         <li><strong>المستوى 2 – الدياتوني (ii–vi / ii°–VII):</strong> جميع درجات السلم الدياتونية (يضيف الكبير <code>ii</code> و <code>iii</code>؛ ويشمل الصغير <code>ii°, III, v, V, VII</code>).</li>
@@ -477,13 +530,24 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>تمييز أنواع القفلات</h3>
-      <p>في نوع التمرين الثالث تكون المازورتان 3 و4 مخفيتين: تحدد <strong>كيف تنتهي الجملة</strong>. <strong>القفلة التامة</strong> (<code>V → I</code>، وصول)، <strong>نصف القفلة</strong> (<code>… → V</code>، مفتوحة)، <strong>القفلة الخادعة</strong> (<code>V → vi</code> أو <code>V → VI</code>، مفاجأة) و<strong>القفلة البلاغالية</strong> (<code>IV → I</code> أو <code>iv → i</code>، مثل «آمين»). يبدأ المستوى 1 بالتامة ونصف القفلة، ويمزج المستوى 4 الأربع مع الانقلابات والسادسة والرابعة القفلية. في السلم الصغير يُسمع دائمًا المسيطر الكبير مع الحساسة.</p>
+      <p>هنا تكون المازورتان 3 و4 مخفيتين. تحدد <strong>كيف تنتهي الجملة</strong>. <strong>القفلة التامة</strong> (<code>V → I</code>، وصول)، <strong>نصف القفلة</strong> (<code>… → V</code>، مفتوحة)، <strong>القفلة الخادعة</strong> (<code>V → vi</code> أو <code>V → VI</code>، مفاجأة) و<strong>القفلة البلاغالية</strong> (<code>IV → I</code> أو <code>iv → i</code>، مثل «آمين»). يبدأ المستوى 1 بالتامة ونصف القفلة، ويمزج المستوى 4 الأربع مع الانقلابات والسادسة والرابعة القفلية. في السلم الصغير يُسمع دائمًا المسيطر الكبير مع الحساسة.</p>
+
+      <h3>تعرّف على الانتقال المقامي</h3>
+      <p>تحدّد التآلفات الأربعة الأولى السلم الأصلي، وتقود الأربعة التالية إلى سلم جديد. من دو الكبير تقود المسيطرة إلى صول الكبير، وتحت المسيطرة إلى فا الكبير، والسلم القريب هو لا الصغير. من لا الصغير تكون الوجهات مي الصغير وري الصغير ودو الكبير. يؤكد التآلفان الأخيران درجة الأساس الجديدة.</p>
+
+      <h3>تمارين أخرى</h3>
+      <ul class="article-steps-list">
+        <li><strong>القفلات والتآلفات:</strong> تسمع القرار ثم القفلة. حدّد نوع القفلة أولاً، ثم التآلفات.</li>
+        <li><strong>تتابعات الجاز:</strong> استمع إلى القرار ثم إلى التتابع. أكمل التآلفات الناقصة، من <code>ii–V–I</code> إلى استبدال التريتون.</li>
+        <li><strong>إملاء تتابعات الكوردات:</strong> دوّن تتابعات من أربعة أصوات. في البداية تكفي الرموز، ثم يُضاف الانقلاب والباص والصوت الأعلى.</li>
+      </ul>
+
       <h3>درجات أم وظائف؟</h3>
       <p>فوق قائمة المستويات (أو في الإعدادات تحت «تسمية التآلفات») تنتقل بين الأرقام الرومانية (<code>I – IV – V</code>) والرموز الوظيفية الألمانية (<code>T – S – D</code>، <code>Tp</code>، <code>DD</code>، <code>D⁷</code>، <code>S⁶₅</code>، وفي الصغير <code>t – s – D</code>). يدل الرقم السفلي على الباص (<code>T₃</code> = الثالثة في الباص). يبقى تقدمك كما هو.</p>
 
       <div class="article-highlight-box">
         <h4>أدوات التحكم، الاستماع فقط والاختبار</h4>
-        <p>فوق المنصة، اضبط <strong>السلم</strong> و<strong>سرعة الإيقاع (BPM)</strong> في أي وقت. وفي الأسفل، يرسّخ <strong>القرار (I)</strong> / <strong>القرار (i)</strong> و<strong>إعادة التآلف</strong> أذنك؛ وفي القاع يكرر <strong>التكرار (Loop)</strong> باستمرار بينما يشغّل <strong>الاستماع فقط</strong> الحلول ويكشفها تلقائياً. وبعد الخطأ، تقارن <strong>المقارنة A/B</strong> و<strong>الباس / الأساس</strong> اختيارك بالإجابة الصحيحة — ويختبرك <strong>اختبار الفئة</strong> في الكبير والصغير بظروف الاختبار.</p>
+        <p>فوق المنصة، اضبط <strong>السلم</strong> و<strong>سرعة الإيقاع (BPM)</strong> في أي وقت. وفي الأسفل، يرسّخ <strong>القرار (I)</strong> / <strong>القرار (i)</strong> و<strong>إعادة التآلف</strong> أذنك؛ وفي القاع يكرر <strong>التكرار (Loop)</strong> باستمرار بينما يشغّل <strong>الاستماع فقط</strong> الحلول ويكشفها تلقائياً. وبعد الخطأ، يُسمعك <strong>اختيارك</strong> و<strong>المطلوب</strong> التآلفين للمقارنة، ويعزف <strong>سماع نغمة الباص</strong> الباص وحده. وفي <strong>اختبار الفئة</strong> لديك محاولة واحدة لكل سؤال.</p>
       </div>
     `
   })
