@@ -7,14 +7,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1–66` SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
 - `L67–1130` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
 
-## `css/base-nav-views.css` (3114 Zeilen)
+## `css/base-nav-views.css` (3116 Zeilen)
 
-- `L2–38` SPRUNGLINK & FOKUS NACH DEM SEITENWECHSEL (js/a11y-focus.js)
-- `L39–413` TOP APP BAR
-- `L414–1509` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
-- `L1510–1807` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
-- `L1808–2497` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
-- `L2498–3114` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
+- `L2–40` SPRUNGLINK & FOKUS NACH DEM SEITENWECHSEL (js/a11y-focus.js)
+- `L41–415` TOP APP BAR
+- `L416–1511` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
+- `L1512–1809` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
+- `L1810–2499` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
+- `L2500–3116` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
 
 ## `css/exercise-stage.css` (1739 Zeilen)
 
@@ -53,15 +53,15 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4123–5280` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
 - `L5281–6044` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
-## `css/tutorials-notation-themes.css` (4278 Zeilen)
+## `css/tutorials-notation-themes.css` (4281 Zeilen)
 
-- `L2–1560` VORMACHEN-DEMO / INTERAKTIVES ÜBUNGS-TUTORIAL
-- `L1561–1989` NOTATION: SYMBOLE, SPIELANWEISUNGEN & ABLAUF (Übung + Wissensmodul)
-- `L1990–2382` WISSENSMODUL: VORTRAGSZEICHEN, BEGRIFFE & SYMBOLE
-- `L2383–2689` Meilensteine (lokal, optional & unaufdringlich im Konto) + Bonus-Themes
-- `L2690–2733` MEILENSTEIN-THEMES: VEREDELTE AUSWAHLKARTEN
-- `L2734–3005` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
-- `L3006–4278` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
+- `L2–1563` VORMACHEN-DEMO / INTERAKTIVES ÜBUNGS-TUTORIAL
+- `L1564–1992` NOTATION: SYMBOLE, SPIELANWEISUNGEN & ABLAUF (Übung + Wissensmodul)
+- `L1993–2385` WISSENSMODUL: VORTRAGSZEICHEN, BEGRIFFE & SYMBOLE
+- `L2386–2692` Meilensteine (lokal, optional & unaufdringlich im Konto) + Bonus-Themes
+- `L2693–2736` MEILENSTEIN-THEMES: VEREDELTE AUSWAHLKARTEN
+- `L2737–3008` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
+- `L3009–4281` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
 ## `css/input-landscape-tools.css` (6281 Zeilen)
 
@@ -105,9 +105,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3909–6020` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
 - `L6021–6964` DIKTATE IM FLACHEN QUERFORMAT
 
-## `css/forced-colors.css` (301 Zeilen)
+## `css/forced-colors.css` (306 Zeilen)
 
-- `L1–301` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+- `L1–306` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
 ## `index.html` (5013 Zeilen) – Views, Modals & Haupt-Container
 
@@ -180,7 +180,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/tab-input.js`** (205 Z.): `getTabInputFrets` (L26), `getTabInputStringConfig` (L30), `getTabInputKey` (L34), `buildTabInputDot` (L62), `buildTabInputHTML` (L81), `syncTabInput` (L106), `handleTabInputKey` (L132)
 - **`js/tab-place.js`** (710 Z.): `buildTabPlaceExercise` (L110), `generateTabPlaceExercise` (L130), `renderTabPlaceAnswer` (L273), `syncTabPlaceFoot` (L298), `renderTabPlaceStage` (L327), `renderTabPlaceExercise` (L341), `playTabPlaceBeats` (L363)
 - **`js/tab-dictation.js`** (694 Z.): `buildTabDictationExercise` (L58), `generateTabDictationExercise` (L80), `buildTabDictationSheet` (L226), `syncTabDictationSheet` (L273), `renderTabDictationAnswer` (L305), `syncTabDictationFoot` (L330), `renderTabDictationStage` (L367)
-- **`js/tutorial.js`** (3229 Z.): `pickNextGraduatedScaffoldText` (L42), `syncTutorialSettingsControls` (L103), `syncSingAlongForTutorial` (L664), `renderTutorialCardActions` (L710), `syncExerciseDemoButtonUI` (L798), `stopExerciseTutorial` (L806), `openExerciseTutorialIntro` (L907)
+- **`js/tutorial.js`** (3264 Z.): `pickNextGraduatedScaffoldText` (L42), `syncTutorialSettingsControls` (L103), `syncSingAlongForTutorial` (L688), `renderTutorialCardActions` (L734), `syncExerciseDemoButtonUI` (L824), `stopExerciseTutorial` (L832), `openExerciseTutorialIntro` (L935)
 - **`js/profile.js`** (3973 Z.): `renderVolumePercent` (L8), `syncMixerSliders` (L16), `applyModeAndLevelFromConfig` (L172), `openQuickMixSettingsFromHome` (L286), `renderHomeQuickMixBar` (L293), `syncHomeQuickMixToggle` (L415), `syncHomeFocusHighlights` (L442)
 - **`app.js`** (1991 Z.): `PWA_UPDATE_TOAST_ENABLED` (L17), `PWA_UPDATE_TOAST_KEY` (L18), `canApplyPwaUpdateNow` (L32), `tryActivatePendingPwaUpdate` (L71), `showPendingPwaUpdatedNotice` (L93), `initPwaServiceWorker` (L130), `initKeyboardFocusVisibility` (L226)
 - **`js/warmup.js`** (1993 Z.): `syncWarmupBreathLegendActive` (L777), `renderWarmupBreathLegend` (L785), `stopWarmupBreathPhaseTimer` (L865), `startWarmupBreathPhaseTimer` (L872), `stopWarmupSirenAnimation` (L892), `renderWarmupSirenStage` (L915), `startWarmupSirenAnimation` (L972)

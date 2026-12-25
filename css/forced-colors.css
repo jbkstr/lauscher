@@ -55,6 +55,8 @@
       --status-ok-text: var(--hc-ink) !important;
       --status-warn-text: var(--hc-ink) !important;
       --status-err-text: var(--hc-ink) !important;
+      --piano-white-active-bg: var(--hc-paper) !important;
+      --piano-white-active-ink: var(--hc-ink) !important;
       --piano-black-bg-top: var(--hc-paper) !important;
       --piano-black-bg-bottom: var(--hc-paper) !important;
       --piano-black-border: var(--hc-ink) !important;
@@ -68,8 +70,6 @@
       --lilac: var(--hc-accent) !important;
       --lilac-strong: var(--hc-accent) !important;
       --status-ok: var(--hc-accent) !important;
-      --piano-white-active-bg: var(--hc-accent) !important;
-      --piano-white-active-ink: var(--hc-on-accent) !important;
       --on-strong-accent: var(--hc-on-accent) !important;
     }
 
@@ -99,6 +99,10 @@
       opacity: 1 !important;
       fill: none !important;
     }
+    /* Kleine Klaviatur: gefüllt sind nur Grundton und Ziel, auf den Tasten dazwischen steht der Punkt */
+    .ikb-black.is-step {
+      fill: var(--hc-paper) !important;
+    }
 
     /* Vollbild mit Verlauf als Grund: Ohne eigene Fläche schiene die Startseite durch */
     .welcome-onboarding {
@@ -120,7 +124,8 @@
     }
 
     /* Fenster, die sich sonst nur per Schatten vom Untergrund abheben */
-    :is(.module-inline-popover, .ex-tutorial-card):not(:focus-visible) {
+    .ex-tutorial-card,
+    .module-inline-popover:not(:focus-visible) {
       outline: 2px solid CanvasText !important;
       outline-offset: -1px !important;
     }

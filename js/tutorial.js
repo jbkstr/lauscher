@@ -656,6 +656,30 @@ function getTutorialTimingProfile(groupId, ex) {
   }
 }
 
+// Fokus: Karte (Stufe 1) und Kasten in der Bühne (ab Stufe 2) entstehen bei jedem Schritt neu. Wer sie neu zeichnet oder schließt,
+// ruft vorher const restoreFocus = rememberTutorialFocus() auf und danach restoreFocus(). Im selben Schritt bleibt der Fokus auf
+// seinem Knopf. Ist der Knopf weg, geht er an den Anfang des neuen Schritts, nach der Einführung an den Anfang der Übung.
+// Nie auf einen anderen Knopf: Gehaltenes Enter löste ihn gleich mit aus.
+function rememberTutorialFocus() {
+  const active = document.activeElement;
+  const box = active?.closest?.("#exerciseTutorialCard, #stageTutorialCoach");
+  if (!box) return () => {};
+  const selector = active === box ? null : getControlSelector(active);
+  const showRing = active.matches(":focus-visible");
+  return () => {
+    if (!isControlFocusLost()) return;
+    const next = ["exerciseTutorialCard", "stageTutorialCoach"].map(id => document.getElementById(id)).find(el => el?.getClientRects().length);
+    const button = selector && next?.querySelector(selector);
+    if (button) button.focus(showRing ? { preventScroll: true } : { preventScroll: true, focusVisible: false });
+    else focusViewStart(next, { showRing });
+  };
+}
+
+// Die Karte liegt über der Übung. Ohne eigenen Fokus führte Tab erst durch alles, was sie verdeckt
+function focusTutorialCard() {
+  focusViewStart(document.getElementById("exerciseTutorialCard"), { showRing: Boolean(document.activeElement?.matches?.(":focus-visible")) });
+}
+
 function setTutorialBackdropVisible(visible) {
   document.getElementById("exerciseTutorialBackdrop")?.classList.toggle("hidden", !visible);
 }
@@ -747,6 +771,7 @@ function renderTutorialCardActions(actionsEl, actions = []) {
 function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = false, position = "center", actions = [], lensMode = false, dots = null, richHtml = "" }) {
   const card = document.getElementById("exerciseTutorialCard");
   if (!card) return;
+  const restoreFocus = rememberTutorialFocus();
   setTutorialBackdropVisible(true);
   card.classList.remove("hidden", "is-compact", "is-pos-top", "is-pos-bottom", "is-pos-center", "is-lens-mode");
   if (compact) card.classList.add("is-compact");
@@ -793,6 +818,7 @@ function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = fal
   }
 
   renderTutorialCardActions(actionsEl, actions);
+  restoreFocus();
 }
 
 function syncExerciseDemoButtonUI() {
@@ -804,6 +830,7 @@ function syncExerciseDemoButtonUI() {
 }
 
 function stopExerciseTutorial(options = {}) {
+  const restoreFocus = rememberTutorialFocus();
   const wasRunning = isExerciseTutorialRunning();
   const hadCard = _exTutorial.active;
   const wasCuratedDemo = Boolean(_exTutorial.demoEx?.isTutorialDemo || state.currentExercise?.isTutorialDemo);
@@ -872,6 +899,7 @@ function stopExerciseTutorial(options = {}) {
   } else if (_exScaffold.active && state.currentView === "exercise") {
     syncExerciseTutorialStageUI(state.currentExercise);
   }
+  restoreFocus();
 }
 
 /**
@@ -958,6 +986,7 @@ function openExerciseTutorialIntro(ex = state?.currentExercise, explicitGroupId 
       }
     ]
   });
+  focusTutorialCard();
 }
 
 async function startExerciseTutorialManually() {
@@ -1123,7 +1152,7 @@ function onExerciseTutorialPlaybackEnded(ex) {
   if (_exTutorial.phase === "guided-listen") {
     _exTutorial.guidedHeard = true;
     const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(_exTutorial.groupId) : null;
-    if (recipe) refreshGuidedStageCoach(ex, recipe);
+    if (recipe) renderGuidedStageCoach(ex, recipe);
     return;
   }
   if (_exTutorial.phase !== "listen") return;
@@ -1697,6 +1726,7 @@ function openExerciseTutorialLens(ex, groupId, step = 0, options = {}) {
   syncExerciseDemoButtonUI();
   syncSingAlongForTutorial(true);
   renderTutorialLensStep();
+  focusTutorialCard();
 }
 
 function renderTutorialLensStep() {
@@ -1893,6 +1923,7 @@ function startGuidedTutorialStep(groupId, baseEx) {
   const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(groupId) : null;
   if (!recipe || state.currentView !== "exercise" || state.exam?.active) return;
 
+  const restoreFocus = rememberTutorialFocus();
   clearTutorialTimers();
   clearTutorialSpotlights();
   detachTutorialCaptureListeners();
@@ -1926,6 +1957,7 @@ function startGuidedTutorialStep(groupId, baseEx) {
 
   if (recipe.guided.mode === "rhythm-lupe") {
     startGuidedRhythmLupe(demoEx, recipe, token);
+    restoreFocus();
     return;
   }
 
@@ -1933,6 +1965,7 @@ function startGuidedTutorialStep(groupId, baseEx) {
   _exTutorial.guidedHeard = Boolean(recipe.guided.skipListenAudio || typeof recipe.guided.playPrompt === "function");
   document.getElementById("viewExercise")?.classList.add("is-tutorial-running");
   renderGuidedStageCoach(demoEx, recipe);
+  restoreFocus();
 
   // Nach kurzem, ruhigem Atemzug einmal automatisch anspielen (Audio ist durch Klick bereits entsperrt)
   if (!recipe.guided.skipListenAudio) {
@@ -1949,7 +1982,7 @@ function playGuidedDemoAudio(ex, recipe) {
   if (typeof recipe?.guided?.playPrompt === "function") {
     recipe.guided.playPrompt(ex);
     _exTutorial.guidedHeard = true;
-    refreshGuidedStageCoach(ex, recipe);
+    renderGuidedStageCoach(ex, recipe);
     return;
   }
   // Nach dem Abspielen bleibt der Coach ruhig in der Bühne
@@ -1964,18 +1997,12 @@ function coachIconBtnInnerHtml(text) {
   return `<span aria-hidden="true">${m[1]}</span><span class="coach-btn-lbl" aria-hidden="true"> ${escapeHtml(m[2])}</span><span class="visually-hidden">${escapeHtml(m[2])}</span>`;
 }
 
-// Im selben Schritt neu zeichnen: Wer im Kasten mit der Tastatur auf einem Knopf steht, bleibt darauf
-function refreshGuidedStageCoach(ex, recipe) {
-  const restoreFocus = rememberControlFocus(document.getElementById("stageTutorialCoach"));
-  renderGuidedStageCoach(ex, recipe);
-  restoreFocus();
-}
-
 function renderGuidedStageCoach(ex, recipe) {
   const coach = document.getElementById("stageTutorialCoach");
   const stage = document.getElementById("centralStageCard");
   if (!coach || !stage || !recipe) return;
 
+  const restoreFocus = rememberTutorialFocus();
   const phase = _exTutorial.phase;
   const lbl = getTutorialTargetDisplayLabel(ex, recipe.groupId);
   stage.classList.add("has-tutorial-coach", "is-coach-guided");
@@ -2094,6 +2121,7 @@ function renderGuidedStageCoach(ex, recipe) {
     startGuidedTutorialStep(recipe.groupId, ex);
   });
 
+  restoreFocus();
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 
@@ -2779,6 +2807,7 @@ function renderRhythmLupeCoach(ex, recipe) {
   const stage = document.getElementById("centralStageCard");
   if (!coach || !stage || !_exTutorial.lupeState) return;
 
+  const restoreFocus = rememberTutorialFocus();
   const ls = _exTutorial.lupeState;
   const beatsPerBar = ex.beatsPerBar || 4;
   const normalBpm = Math.max(76, Number(state.activeBpm || state.settings?.bpm || 90));
@@ -2869,6 +2898,7 @@ function renderRhythmLupeCoach(ex, recipe) {
     });
   });
 
+  restoreFocus();
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 
@@ -3020,7 +3050,9 @@ function clearExerciseScaffold() {
   _exScaffold.solvedEx = null;
   _exScaffold.graduated = false;
   if (wasActive && !_exTutorial.active) {
+    const restoreFocus = rememberTutorialFocus();
     hideStageTutorialCoach();
+    restoreFocus();
   }
 }
 
@@ -3131,6 +3163,7 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
   const stage = document.getElementById("centralStageCard");
   if (!coach || !stage) return;
 
+  const restoreFocus = rememberTutorialFocus();
   stage.classList.add("has-tutorial-coach", "is-coach-scaffold");
   stage.classList.remove("is-coach-guided", "is-coach-lupe", "is-coach-done");
   coach.classList.remove("hidden");
@@ -3149,6 +3182,7 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
       e.stopPropagation();
       clearExerciseScaffold();
     });
+    restoreFocus();
     if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
     return;
   }
@@ -3200,6 +3234,7 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
     });
   }
 
+  restoreFocus();
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 
