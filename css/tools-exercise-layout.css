@@ -2305,7 +2305,7 @@
 }
 /* Notreserve fit-4: Fehler-Karte einzeilig – Hörpaar ohne Beschriftung („▶ P5 · Quinte“ / „▶ ?“),
    daneben Bass & „Warum?“. Die Hinweiszeile entfällt; die gewählte Kachel trägt ihr ✗, die Bühne
-   sagt „Knapp daneben“ und #a11yAnnouncer liest die Antwort vor. */
+   sagt „Noch nicht ganz“ und #a11yAnnouncer liest die Antwort vor. */
 #viewExercise.fit-3.fit-4 #feedbackContainer {
   padding: 0.2rem 0.3rem;
 }
@@ -2337,6 +2337,10 @@
   gap: 0.3rem;
   padding: 0.1rem 0.4rem;
 }
+/* Neben „?“ braucht nur die eigene Wahl Platz für lange Namen */
+#viewExercise.fit-3.fit-4 .feedback-pair-btn.is-chosen {
+  flex-grow: 1.6;
+}
 #viewExercise.fit-3.fit-4 .feedback-pair-label {
   font-size: 0.68rem;
   line-height: 1.1;
@@ -2355,6 +2359,14 @@
   min-height: 28px;
   padding: 0.1rem 0.36rem;
   font-size: 0.63rem;
+}
+/* Bass & „Warum? (mit Lösung)“ brechen hier auf zwei Zeilen um, sonst bleibt dem Hörpaar daneben kein Platz */
+#viewExercise.fit-3.fit-4 #feedbackContainer .feedback-tools .btn-tool {
+  max-width: 4.8rem;
+  padding-inline: 0.2rem;
+}
+#viewExercise.fit-3.fit-4 #feedbackContainer .feedback-tools .btn-tool.btn-why-sound {
+  white-space: normal;
 }
 
 /* Allerletzte Reserve (sollte praktisch nie greifen): lieber scrollen als Antworten abschneiden */

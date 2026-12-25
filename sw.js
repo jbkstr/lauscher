@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-2eba4d0ae8ed";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-877357eebb0d";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -163,7 +163,7 @@ const PRECACHE_KEYS = {
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=4e00f504f08b",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=46c6c95b0d8f",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=f7d9708a37d7",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=b3b8bce1cb97",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=fa8f89407e0e",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=c88fc5d53e60",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=35679881f27d",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=b726c43fad9c",
@@ -304,11 +304,11 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=faa0ff50b134",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=7bbc53dbb4de",
   "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=77753396f2a4",
   "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=7695f2816005",
   "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=87cfbd121399",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=9f8d59a750fc",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=0983dddca169",
   "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=8e07f6ce286c",
   "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=cf91e7f6229a",
   "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=24201151abba",

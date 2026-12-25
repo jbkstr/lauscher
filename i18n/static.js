@@ -9571,13 +9571,13 @@ registerColocatedStatic({
   "whySound.btn": {
     de: "Warum? (mit Lösung)",
     en: "Why? (shows answer)",
-    fr: "Pourquoi ? (avec la réponse)",
+    fr: "Pourquoi ? (avec solution)",
     es: "¿Por qué? (con solución)",
     it: "Perché? (con soluzione)",
     pl: "Dlaczego? (z odpowiedzią)",
     uk: "Чому? (з відповіддю)",
     ur: "کیوں؟ (جواب کے ساتھ)",
-    tr: "Neden? (yanıtla birlikte)",
+    tr: "Neden? (yanıtlı)",
     ar: "لماذا؟ (مع الإجابة)"
   },
   "whySound.intro": {
