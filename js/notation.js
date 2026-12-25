@@ -1208,6 +1208,35 @@ function pickMelodyPhraseTemplate(range, style) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
+/**
+ * Übermäßige Sekunde in harmonisch Moll (Le–Ti, z. B. As–H in c-Moll). In Diktaten und beim Nachsingen unüblich,
+ * deshalb führen Melodien den Leitton über den Grundton oder die Quinte. Stufen ab Do = 0, auch negativ oder über der Oktave.
+ */
+function isAugmentedSecondMove(from, to) {
+  const a = ((from % 7) + 7) % 7;
+  const b = ((to % 7) + 7) % 7;
+  return (a === 5 && b === 6) || (a === 6 && b === 5);
+}
+
+function isHarmonicMinorPool(pool) {
+  return pool.some(step => step.key === "Le") && pool.some(step => step.key === "Ti");
+}
+
+/**
+ * Mögliche Schritte und Terzsprünge vom letzten Ton aus. In harmonisch Moll ohne übermäßige Sekunde. Weil der Leitton
+ * dadurch fast nur noch zum Grundton führt, bleibt dort auch das Pendeln (Ti–Do–Ti–Do) aus.
+ */
+function getLongMelodyMoves(degrees, low, high, isHarmonicMinor) {
+  const prev = degrees[degrees.length - 1];
+  const isSwinging = degrees.length >= 3 && degrees[degrees.length - 3] === prev;
+  return [-2, -1, -1, 1, 1, 2].filter(move => {
+    const next = prev + move;
+    if (next < low || next > high) return false;
+    if (!isHarmonicMinor) return true;
+    return !isAugmentedSecondMove(prev, next) && !(isSwinging && next === degrees[degrees.length - 2]);
+  });
+}
+
 // Diatonische Stufen ab Do = 0. Die Dreiklangsbrechung legt den Tonraum
 // fest, danach führen Schritte und kleine Sprünge zur nächsten Tonika.
 function generateLongMelodySteps(pool, count, wide) {
@@ -1217,9 +1246,10 @@ function generateLongMelodySteps(pool, count, wide) {
   const degrees = [...openings[Math.floor(Math.random() * openings.length)]];
   const low = Math.min(0, ...degrees);
   const high = Math.max(7, ...degrees);
+  const isHarmonicMinor = isHarmonicMinorPool(pool);
   while (degrees.length < count - 1) {
     const prev = degrees[degrees.length - 1];
-    const moves = [-2, -1, -1, 1, 1, 2].filter(move => prev + move >= low && prev + move <= high);
+    const moves = getLongMelodyMoves(degrees, low, high, isHarmonicMinor);
     degrees.push(prev + moves[Math.floor(Math.random() * moves.length)]);
   }
   const last = degrees[degrees.length - 1];
@@ -1252,6 +1282,7 @@ function generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi) {
     w: anchorKeys.has(st.key) ? 3.2 : 1.0
   }));
   const indices = [pickWeightedIdx(startCandidates)];
+  const isHarmonicMinor = isHarmonicMinorPool(pool);
   let lastMove = 0;
 
   for (let i = 1; i < count; i++) {
@@ -1262,6 +1293,7 @@ function generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi) {
     const candidates = [];
 
     for (let cIdx = 0; cIdx <= maxIdx; cIdx++) {
+      if (isHarmonicMinor && isAugmentedSecondMove(prevIdx, cIdx)) continue;
       const diff = cIdx - prevIdx;
       const absDiff = Math.abs(diff);
       let w = 0.3;

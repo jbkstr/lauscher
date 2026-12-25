@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-27152d1c5399";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-f6e00374c072";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -190,7 +190,7 @@ const PRECACHE_KEYS = {
   "./js/practice-stats.js": "./js/practice-stats.js?h=ed6f48db2b9c",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=4d5976be23f7",
   "./js/state.js": "./js/state.js?h=734dc41bedc5",
-  "./js/notation.js": "./js/notation.js?h=0defc41637e5",
+  "./js/notation.js": "./js/notation.js?h=20003ea54495",
   "./js/notation-theory.js": "./js/notation-theory.js?h=05e36df80da5",
   "./js/modulation.js": "./js/modulation.js?h=f8ffa0078ee0",
   "./js/phrase-listening.js": "./js/phrase-listening.js?h=eea40943af67",
@@ -219,14 +219,14 @@ const PRECACHE_KEYS = {
   "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=f61e56b87f0d",
   "./js/notation-melody-entry.js": "./js/notation-melody-entry.js?h=eeabb67e760e",
   "./js/notation-rhythm-entry.js": "./js/notation-rhythm-entry.js?h=ee2312582df3",
-  "./js/notation-melody-dictation.js": "./js/notation-melody-dictation.js?h=4ce13ee6e943",
+  "./js/notation-melody-dictation.js": "./js/notation-melody-dictation.js?h=35445028e0b6",
   "./js/voice-dictation.js": "./js/voice-dictation.js?h=2c043cbba173",
   "./js/jazz-harmony.js": "./js/jazz-harmony.js?h=819ad52789d3",
   "./js/jazz-voicings.js": "./js/jazz-voicings.js?h=7434bc48c2a6",
   "./js/jazz-progressions.js": "./js/jazz-progressions.js?h=0de669310815",
   "./js/voice-listening.js": "./js/voice-listening.js?h=e7b68b275c59",
   "./js/jazz-phrases.js": "./js/jazz-phrases.js?h=ea87428c5110",
-  "./js/notation-two-voice.js": "./js/notation-two-voice.js?h=5f5a4fc8afe3",
+  "./js/notation-two-voice.js": "./js/notation-two-voice.js?h=359e258838e6",
   "./js/cadence-dictation.js": "./js/cadence-dictation.js?h=9ea7ad6e99bd",
   "./js/tab-read.js": "./js/tab-read.js?h=9d66d8c29680",
   "./js/tab-phrases.js": "./js/tab-phrases.js?h=a753c643e175",

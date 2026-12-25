@@ -20,8 +20,8 @@
 
 **Audit-Paket 5** (Account 1), Zweig `claude/project-thread-xzts0z`
 
-- Fertig: A18, A19, B12 (damit auch A17)
-- Fehlt: B11 (Hörprobe ist freigegeben), danach B10, dann Übersetzungen in acht Sprachen und Pull Request
+- Fertig: A18, A19, B12 (damit auch A17), B11
+- Fehlt: B10, dann Übersetzungen in acht Sprachen und Pull Request
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
