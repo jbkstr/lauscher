@@ -2221,9 +2221,11 @@ runTest("Klang-Labor (freeplay.js): Einzelton, Intervalle, Akkorde, Umkehrungen,
     assert.equal(sb.getFreeplayDegreeRole(2, "sus2"), "2");
     assert.equal(sb.getFreeplayDegreeRole(8, "aug"), "♯5");
 
-    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(60, false) }, { diatonic: 28, acc: 0 });
-    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, false) }, { diatonic: 31, acc: 1 });
-    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, true) }, { diatonic: 32, acc: -1 });
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(60, 0) }, { diatonic: 28, acc: 0 }, "C4");
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, 3) }, { diatonic: 31, acc: 1 }, "Fis4");
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, 4) }, { diatonic: 32, acc: -1 }, "Ges4");
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(71, 0) }, { diatonic: 35, acc: -1 }, "Ces5 klingt wie H4, steht aber eine Stufe höher");
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(69, 6) }, { diatonic: 34, acc: -2 }, "Heses4");
   } finally {
     st.profile.notation = prevNot;
     st.profile.language = prevLang;

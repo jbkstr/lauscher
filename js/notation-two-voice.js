@@ -1444,7 +1444,9 @@ function playTwoVoicePassage(ex = state.currentExercise, { mode = "full", barInd
       if (state.currentExercise !== ex) return;
       ex.playingBar = null;
       renderTwoVoiceDictationView({ ex });
-      if (!ex.isTutorialDemo && ["correct", "redundant"].includes(ex.entryResult)) {
+      if (ex.isTutorialDemo) {
+        onExerciseTutorialPlaybackEnded(ex);
+      } else if (["correct", "redundant"].includes(ex.entryResult)) {
         scheduleTwoVoiceAdvance(ex, true);
       }
     }
@@ -2044,7 +2046,7 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
         btn.dataset.tvBarBtn = String(b);
         btn.textContent = tf("T.{n}", "B.{n}", { n: b + 1 });
         btn.setAttribute("aria-pressed", String(ex.editor.bar === b));
-        btn.setAttribute("aria-label", getTwoVoiceBarLabel(ex, voiceId, b));
+        btn.setAttribute("aria-label", nameWithVisibleText(btn.textContent, getTwoVoiceBarLabel(ex, voiceId, b)));
         btn.addEventListener("click", () => selectTwoVoiceBar(ex, b));
         barGroup.appendChild(btn);
       }

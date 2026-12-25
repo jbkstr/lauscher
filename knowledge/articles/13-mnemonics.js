@@ -176,10 +176,10 @@ registerArticle({
               <strong><u>I</u>onisch – <u>D</u>orisch – <u>P</u>hrygisch – <u>L</u>ydisch – <u>M</u>ixolydisch – <u>Ä</u>olisch – <u>L</u>okrisch</strong><br>
               Merkspruch: <em>„<strong>I</strong>n <strong>D</strong>eutschland <strong>P</strong>assieren <strong>L</strong>eider <strong>M</strong>anchmal <strong>Ä</strong>rgerliche <strong>L</strong>ügen“</em>.<br>
               <strong>Hör-Abkürzung über den Charakterton:</strong><br>
-              • Dur + hohe <strong>#4</strong> (schwebend) = <strong>Lydisch</strong><br>
-              • Dur + tiefe <strong>b7</strong> (bluesig-rockig) = <strong>Mixolydisch</strong><br>
+              • Dur + hohe <strong>♯4</strong> (schwebend) = <strong>Lydisch</strong><br>
+              • Dur + tiefe <strong>♭7</strong> (bluesig-rockig) = <strong>Mixolydisch</strong><br>
               • Moll + helle <strong>♮6</strong> = <strong>Dorisch</strong><br>
-              • Moll + dunkle <strong>b2</strong> (Flamenco) = <strong>Phrygisch</strong>
+              • Moll + dunkle <strong>♭2</strong> (Flamenco) = <strong>Phrygisch</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">
@@ -332,10 +332,10 @@ registerArticle({
               <strong><u>I</u>onian – <u>D</u>orian – <u>P</u>hrygian – <u>L</u>ydian – <u>M</u>ixolydian – <u>A</u>eolian – <u>L</u>ocrian</strong><br>
               Phrase: <em>“<strong>I</strong> <strong>D</strong>on’t <strong>P</strong>articularly <strong>L</strong>ike <strong>M</strong>odes <strong>A</strong> <strong>L</strong>ot”</em>.<br>
               <strong>Color-Note Ear Shortcuts:</strong><br>
-              • Major + bright <strong>#4</strong> = <strong>Lydian</strong><br>
-              • Major + bluesy <strong>b7</strong> = <strong>Mixolydian</strong><br>
+              • Major + bright <strong>♯4</strong> = <strong>Lydian</strong><br>
+              • Major + bluesy <strong>♭7</strong> = <strong>Mixolydian</strong><br>
               • Minor + bright <strong>♮6</strong> = <strong>Dorian</strong><br>
-              • Minor + exotic <strong>b2</strong> = <strong>Phrygian</strong>
+              • Minor + exotic <strong>♭2</strong> = <strong>Phrygian</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">
@@ -470,10 +470,10 @@ registerArticle({
               Sur les touches blanches de <strong>Do à Si</strong> :<br>
               <strong>Ionien (Do) – Dorien (Ré) – Phrygien (Mi) – Lydien (Fa) – Mixolydien (Sol) – Éolien (La) – Locrien (Si)</strong>.<br>
               <strong>Repères auditifs immédiats :</strong><br>
-              • Majeur + <strong>#4</strong> lumineuse = <strong>Lydien</strong><br>
-              • Majeur + <strong>b7</strong> blues/rock = <strong>Mixolydien</strong><br>
+              • Majeur + <strong>♯4</strong> lumineuse = <strong>Lydien</strong><br>
+              • Majeur + <strong>♭7</strong> blues/rock = <strong>Mixolydien</strong><br>
               • Mineur + <strong>♮6</strong> claire = <strong>Dorien</strong><br>
-              • Mineur + <strong>b2</strong> espagnole = <strong>Phrygien</strong>
+              • Mineur + <strong>♭2</strong> espagnole = <strong>Phrygien</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">
@@ -608,10 +608,10 @@ registerArticle({
               Sobre las teclas blancas de <strong>Do a Si</strong>:<br>
               <strong>Jónico (Do) – Dórico (Re) – Frigio (Mi) – Lidio (Fa) – Mixolidio (Sol) – Eólico (La) – Locrio (Si)</strong>.<br>
               <strong>Referencias auditivas inmediatas:</strong><br>
-              • Mayor + <strong>#4</strong> luminosa = <strong>Lidio</strong><br>
-              • Mayor + <strong>b7</strong> blues/rock = <strong>Mixolidio</strong><br>
+              • Mayor + <strong>♯4</strong> luminosa = <strong>Lidio</strong><br>
+              • Mayor + <strong>♭7</strong> blues/rock = <strong>Mixolidio</strong><br>
               • Menor + <strong>♮6</strong> clara = <strong>Dórico</strong><br>
-              • Menor + <strong>b2</strong> flamenca = <strong>Frigio</strong>
+              • Menor + <strong>♭2</strong> flamenca = <strong>Frigio</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">
@@ -746,10 +746,10 @@ registerArticle({
               Sui tasti bianchi da <strong>Do a Si</strong>:<br>
               <strong>Ionico (Do) – Dorico (Re) – Frigio (Mi) – Lidio (Fa) – Misolidio (Sol) – Eolio (La) – Locrio (Si)</strong>.<br>
               <strong>Riferimenti uditivi immediati:</strong><br>
-              • Maggiore + <strong>#4</strong> luminosa = <strong>Lidio</strong><br>
-              • Maggiore + <strong>b7</strong> blues/rock = <strong>Misolidio</strong><br>
+              • Maggiore + <strong>♯4</strong> luminosa = <strong>Lidio</strong><br>
+              • Maggiore + <strong>♭7</strong> blues/rock = <strong>Misolidio</strong><br>
               • Minore + <strong>♮6</strong> chiara = <strong>Dorico</strong><br>
-              • Minore + <strong>b2</strong> flamenca = <strong>Frigio</strong>
+              • Minore + <strong>♭2</strong> flamenca = <strong>Frigio</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">
@@ -894,10 +894,10 @@ registerArticle({
               <strong><u>J</u>ońska – <u>D</u>orycka – <u>F</u>rygijska – <u>L</u>idyjska – <u>M</u>iksolidyjska – <u>E</u>olska – <u>L</u>okrycka</strong><br>
               Zdanie: <em>„<strong>J</strong>ak <strong>D</strong>obrze <strong>F</strong>ilozofować <strong>L</strong>atem <strong>M</strong>iędzy <strong>E</strong>fektownymi <strong>L</strong>asami”</em>.<br>
               <strong>Szybki skrót słuchowy (dźwięk charakterystyczny):</strong><br>
-              • Dur + wysoka <strong>#4</strong> = <strong>Lidyjska</strong><br>
-              • Dur + niska <strong>b7</strong> = <strong>Miksolidyjska</strong><br>
+              • Dur + wysoka <strong>♯4</strong> = <strong>Lidyjska</strong><br>
+              • Dur + niska <strong>♭7</strong> = <strong>Miksolidyjska</strong><br>
               • Moll + jasna <strong>♮6</strong> = <strong>Dorycka</strong><br>
-              • Moll + ciemna <strong>b2</strong> = <strong>Frygijska</strong>
+              • Moll + ciemna <strong>♭2</strong> = <strong>Frygijska</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">
@@ -1032,10 +1032,10 @@ registerArticle({
               <strong>Do'dan Si'ye</strong> beyaz tuşlar üzerinde:<br>
               <strong>İyonik (Do) – Doryen (Re) – Frigyen (Mi) – Lidyen (Fa) – Miksolidyen (Sol) – Eolyen (La) – Lokriyen (Si)</strong>.<br>
               <strong>Anında işitsel ipuçları:</strong><br>
-              • Majör + parlak <strong>#4</strong> = <strong>Lidyen</strong><br>
-              • Majör + blues/rock <strong>b7</strong> = <strong>Miksolidyen</strong><br>
+              • Majör + parlak <strong>♯4</strong> = <strong>Lidyen</strong><br>
+              • Majör + blues/rock <strong>♭7</strong> = <strong>Miksolidyen</strong><br>
               • Minör + açık <strong>♮6</strong> = <strong>Doryen</strong><br>
-              • Minör + flamenko <strong>b2</strong> = <strong>Frigyen</strong>
+              • Minör + flamenko <strong>♭2</strong> = <strong>Frigyen</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">
@@ -1169,10 +1169,10 @@ registerArticle({
               Від білих клавіш <strong>До – Ре – Мі – Фа – Соль – Ля – Сі</strong>:<br>
               <strong>Іонійський – Дорійський – Фригійський – Лідійський – Міксолідійський – Еолійський – Локрійський</strong>.<br>
               <strong>Як упізнати лад за одну секунду:</strong><br>
-              • Мажор + висока <strong>#4</strong> = <strong>Лідійський</strong><br>
-              • Мажор + низька <strong>b7</strong> = <strong>Міксолідійський</strong><br>
+              • Мажор + висока <strong>♯4</strong> = <strong>Лідійський</strong><br>
+              • Мажор + низька <strong>♭7</strong> = <strong>Міксолідійський</strong><br>
               • Мінор + світла <strong>♮6</strong> = <strong>Дорійський</strong><br>
-              • Мінор + темна <strong>b2</strong> = <strong>Фригійський</strong>
+              • Мінор + темна <strong>♭2</strong> = <strong>Фригійський</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">
@@ -1324,10 +1324,10 @@ registerArticle({
               <strong><u>I</u>onian – <u>D</u>orian – <u>P</u>hrygian – <u>L</u>ydian – <u>M</u>ixolydian – <u>A</u>eolian – <u>L</u>ocrian</strong><br>
               جملہ: <em>“<strong>I</strong> <strong>D</strong>on’t <strong>P</strong>articularly <strong>L</strong>ike <strong>M</strong>odes <strong>A</strong> <strong>L</strong>ot”</em>۔<br>
               <strong>رنگین سُر سے فوری پہچان:</strong><br>
-              • میجر + چمکدار <strong>#4</strong> = <strong>لڈین (Lydian)</strong><br>
-              • میجر + بلوزی <strong>b7</strong> = <strong>مکسولڈین (Mixolydian)</strong><br>
-              • مائنر + روشن <strong>♮6</strong> = <strong>ڈورین (Dorian)</strong><br>
-              • مائنر + پراسرار <strong>b2</strong> = <strong>فریجین (Phrygian)</strong>
+              • میجر + چمکدار <strong>⁦♯4⁩</strong> = <strong>لڈین (Lydian)</strong><br>
+              • میجر + بلوزی <strong>⁦♭7⁩</strong> = <strong>مکسولڈین (Mixolydian)</strong><br>
+              • مائنر + روشن <strong>⁦♮6⁩</strong> = <strong>ڈورین (Dorian)</strong><br>
+              • مائنر + پراسرار <strong>⁦♭2⁩</strong> = <strong>فریجین (Phrygian)</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">
@@ -1479,10 +1479,10 @@ registerArticle({
               <strong><u>I</u>onian (أيوني) – <u>D</u>orian (دوري) – <u>P</u>hrygian (فريجي) – <u>L</u>ydian (ليدي) – <u>M</u>ixolydian (ميكسوليدي) – <u>A</u>eolian (إيولي) – <u>L</u>ocrian (لوكري)</strong><br>
               العبارة: <em>«<strong>I</strong> <strong>D</strong>on’t <strong>P</strong>articularly <strong>L</strong>ike <strong>M</strong>odes <strong>A</strong> <strong>L</strong>ot»</em>.<br>
               <strong>اختصارات الأذن للنغمة الملوِّنة:</strong><br>
-              • كبير + <strong>#4</strong> مشرقة = <strong>ليدي (Lydian)</strong><br>
-              • كبير + <strong>b7</strong> بلوزية = <strong>ميكسوليدي (Mixolydian)</strong><br>
-              • صغير + <strong>♮6</strong> مشرقة = <strong>دوري (Dorian)</strong><br>
-              • صغير + <strong>b2</strong> غرائبية = <strong>فريجي (Phrygian)</strong>
+              • كبير + <strong>⁦♯4⁩</strong> مشرقة = <strong>ليدي (Lydian)</strong><br>
+              • كبير + <strong>⁦♭7⁩</strong> بلوزية = <strong>ميكسوليدي (Mixolydian)</strong><br>
+              • صغير + <strong>⁦♮6⁩</strong> مشرقة = <strong>دوري (Dorian)</strong><br>
+              • صغير + <strong>⁦♭2⁩</strong> غرائبية = <strong>فريجي (Phrygian)</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">

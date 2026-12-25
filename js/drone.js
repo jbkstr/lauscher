@@ -237,16 +237,14 @@ function renderDroneTargetGrid() {
   const host = document.getElementById("droneTargetGrid");
   if (!host) return;
   const ds = getDroneState();
-  const preferFlat = getDronePreferFlat(ds.pc);
   host.innerHTML = DRONE_TARGETS.map(t => {
-    const pc = (ds.pc + t.semis) % 12;
-    // Vermindertes/übermäßiges Intervall bekommt passende Vorzeichen (♭-Stufen → b, ♯4 → Kreuz)
-    const notePf = t.sym.startsWith("♭") ? true : (t.sym.startsWith("♯") ? false : preferFlat);
+    // Die Stufe bestimmt den Stammton: 3 über Fis ist Ais, ♭3 über As ist Ces
+    const note = withAccidentalSigns(spellMidiOnLetter(ds.pc + t.semis, FREEPLAY_ROOT_LETTERS[ds.pc] + getRoleDegree(t.sym) - 1));
     const isAnchor = t.semis === 0 || t.semis === 7 || t.semis === 12;
     return `
       <button type="button" class="drone-target-btn${isAnchor ? " is-anchor" : ""}" data-drone-target="${t.semis}">
         <span class="drone-target-sym">${escapeHtml(t.sym)}</span>
-        <span class="drone-target-note">${escapeHtml(formatDronePitchClass(pc, notePf))}</span>
+        <span class="drone-target-note">${escapeHtml(note)}</span>
       </button>`;
   }).join("");
 }

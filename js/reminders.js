@@ -275,7 +275,7 @@ function getCurrentReminderContext(nowDate = new Date()) {
   ].sort().pop();
   // Nur bestandene Prüfungen nennen: Lob ohne Grundlage hilft nicht. Kombi-Prüfungen haben kein eigenes Thema.
   const passedExam = examHistory.find(entry => entry?.completedAt && getLocalDateKey(entry.completedAt) === lastPracticeDay
-    && Number(entry.percent) >= EXAM_REFRESH_PASS_PERCENT && entry.categoryKey !== "mixed");
+    && isExamPassed(entry.percent) && entry.categoryKey !== "mixed");
 
   const week = getCurrentWeekPracticeStats(nowDate, practiceDays);
   return {

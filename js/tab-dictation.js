@@ -435,6 +435,7 @@ function playTabDictationExercise({ ex, keepPromptLooping }) {
   const play = () => playTabDictationBeats(ex, ex.beats, {
     isShown: ex.isSolved, countIn: ex.hasRhythm && !ex.isSolved ? TAB_DICTATION_COUNT_IN : 0,
     onEnd: () => {
+      if (isExerciseTutorialRunning()) return onExerciseTutorialPlaybackEnded(ex);
       if (!keepPromptLooping?.() || ex.isSolved) return;
       const playbackId = audioEngine.playbackId;
       audioEngine.registerTimer(() => {

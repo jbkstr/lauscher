@@ -524,16 +524,6 @@ registerColocatedPhrases({
     tr: "Genişletilmiş (+ pent./harm.)",
     ar: "موسّع (+ خماسي/هارموني)"
   },
-  "Prime (gleicher Ton)": {
-    fr: "Unisson (même note)",
-    es: "Unísono (misma nota)",
-    it: "Unisono (stessa nota)",
-    pl: "Pryma (ten sam dźwięk)",
-    uk: "Прима (та сама нота)",
-    ur: "یکساں سُر (وہی نوٹ)",
-    tr: "Birli (aynı nota)",
-    ar: "أول (نفس النغمة)"
-  },
   "SAUBER GESPIELT!": {
     fr: "BIEN JOUÉ !",
     es: "¡BIEN TOCADO!",
@@ -1923,5 +1913,15 @@ registerColocatedPhrases({
     ur: "کی بورڈ",
     tr: "Org",
     ar: "كيبورد"
+  },
+  "Übermäßig": {
+    fr: "Augmenté",
+    es: "Aumentado",
+    it: "Aumentato",
+    pl: "Zwiększony",
+    uk: "Збільшений",
+    ur: "آگمینٹڈ",
+    tr: "Artık",
+    ar: "زائد"
   }
 });

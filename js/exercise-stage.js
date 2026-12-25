@@ -979,6 +979,9 @@ function resetCentralStage() {
   }
   if (ex?.isRhythmEntry) return renderRhythmEntryStage(ex);
   if (ex?.isMelodyDictation) return renderMelodyDictationStage(ex);
+  if (ex?.isTwoVoiceDictation) return renderTwoVoiceStage(ex);
+  if (ex?.isCadenceDictation) return renderCadenceDictationStage(ex);
+  if (mode === "voice-listening") return renderVoiceListeningStage(ex);
   if (ex?.isNotationEntry) return renderNotationBuildStage(ex);
   if (ex?.isIntervalReading) {
     document.getElementById("centralStageCard").classList.add("has-interval-question");
@@ -1027,7 +1030,9 @@ function resetCentralStage() {
   document.getElementById("stageFunctionText").textContent =
     mode === "rhythm-tap"
       ? tr("Klopfe den Rhythmus. Alle Schläge müssen sitzen.", "Tap the rhythm. Every beat has to be in place.")
-      : tr("Drücke unten auf Abspielen", "Press Play below to listen");
+      : mode === JAZZ_VOICINGS
+        ? jazzListeningTip(ex.level)
+        : tr("Drücke unten auf Abspielen", "Press Play below to listen");
   renderStageStreakUI();
   if (typeof syncExerciseTutorialStageUI === "function") {
     syncExerciseTutorialStageUI(ex);

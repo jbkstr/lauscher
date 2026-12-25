@@ -3719,17 +3719,17 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       id: "modes-char",
       title: tr("2. Charakterton &amp; Klangfarbe", "2. Characteristic Note &amp; Color"),
       plainTitle: tr("Charakterton & Klangfarbe", "Characteristic Note & Color"),
-      desc: tr("Erkenne den Modus direkt an seiner charakteristischen Reibung (#4, b7, ♮6, b2, b5 oder #7)", "Recognize each mode immediately by its color tone (#4, b7, ♮6, b2, b5, or #7)"),
+      desc: tr("Erkenne den Modus direkt an seiner charakteristischen Reibung (♯4, ♭7, ♮6, ♭2, ♭5 oder ♯7)", "Recognize each mode immediately by its color tone (♯4, ♭7, ♮6, ♭2, ♭5, or ♯7)"),
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false,
       cardsHtml: `
         <button class="subpage-node-btn" data-launch-modes="modes-char" data-modes-lvl="1">
-          <div class="node-circle circle-sage node-circle-compact node-circle-nowrap">#4/b7</div>
+          <div class="node-circle circle-sage node-circle-compact node-circle-nowrap">♯4/♭7</div>
           <span class="node-title">${tr("Stufe 1: Dur-Modi", "Level 1: Major Modes")}</span>
           <span class="node-sub">${tr("Ionisch vs. Lydisch vs. Mixolydisch", "Ionian vs. Lydian vs. Mixolydian")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-modes="modes-char" data-modes-lvl="2">
-          <div class="node-circle circle-sage node-circle-compact node-circle-nowrap">♮6/b2</div>
+          <div class="node-circle circle-sage node-circle-compact node-circle-nowrap">♮6/♭2</div>
           <span class="node-title">${tr("Stufe 2: Moll-Modi", "Level 2: Minor Modes")}</span>
           <span class="node-sub">${tr("Äolisch, Dorisch, Phrygisch &amp; Lokrisch", "Aeolian, Dorian, Phrygian &amp; Locrian")}</span>
         </button>
@@ -3744,7 +3744,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       id: "modes-cadence",
       title: tr("3. Modale Kadenzen &amp; Akkordpendel", "3. Modal Cadences &amp; Chord Loops"),
       plainTitle: tr("Modale Kadenzen & Akkordpendel", "Modal Cadences & Chord Loops"),
-      desc: tr("Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–bVII, I–II oder i–bII).", "Chord loops: two chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–bVII, I–II or i–bII)."),
+      desc: tr("Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).", "Chord loops: two chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–♭VII, I–II or i–♭II)."),
       meta: tf("{n} Stufen", "{n} Levels", { n: 2 }),
       isBeginner: false,
       cardsHtml: `
@@ -3756,7 +3756,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
         <button class="subpage-node-btn" data-launch-modes="modes-cadence" data-modes-lvl="2">
           <div class="node-circle circle-lilac node-circle-stack"><span>6×</span><span class="node-stack-sub">${tr("Pendel", "Loop")}</span></div>
           <span class="node-title">${tr("Stufe 2: Alle 6 modalen Akkordpendel", "Level 2: All 6 Modal Chord Loops")}</span>
-          <span class="node-sub">${tr("Inkl. Lydisch (I–II) &amp; Phrygisch (i–bII)", "Incl. Lydian (I–II) &amp; Phrygian (i–bII)")}</span>
+          <span class="node-sub">${tr("Inkl. Lydisch (I–II) &amp; Phrygisch (i–♭II)", "Incl. Lydian (I–II) &amp; Phrygian (i–♭II)")}</span>
         </button>
       `
     },

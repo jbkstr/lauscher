@@ -130,9 +130,56 @@ function formatFreeplayBlackKeyLabel(pc) {
   return { 1: "Cis", 3: "Es", 6: "Fis", 8: "As", 10: "B" }[norm] || "";
 }
 
-function formatFreeplayMidiLabel(midi, preferFlat = false) {
-  const oct = Math.floor(midi / 12) - 1;
-  return `${formatFreeplayPitchClass(midi % 12, preferFlat)}${oct}`;
+// ---------- Schreibweise: jeder Ton auf seinem Stammbuchstaben ----------
+// `letters` ordnet jeder Tonklasse ihren Buchstaben zu (Index in SPELLED_NOTE_LETTERS). Griffbrett und Klaviatur nutzen dieselben Helfer.
+
+// So heißen die schwarzen Tasten auf den Grundton-Knöpfen (Cis, Es, Fis, As, B) und überall dort, wo kein Zusammenhang sie festlegt
+const FREEPLAY_ROOT_LETTERS = Object.freeze([0, 0, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6]);
+// Freie Klänge ohne erkannten Akkord: eine Richtung für alle schwarzen Tasten
+const FREEPLAY_SHARP_LETTERS = Object.freeze([0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 6, 6]);
+const FREEPLAY_FLAT_LETTERS = Object.freeze([0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6]);
+
+/** Tonname wie „Heses“ bzw. „B♭♭“, mit `withOctave` samt Oktave. */
+function formatFreeplayNote(midi, letters, withOctave = false) {
+  const pc = normalizePitchClass(midi);
+  return withAccidentalSigns(spellMidiOnLetter(midi, letters?.[pc] ?? FREEPLAY_ROOT_LETTERS[pc], withOctave));
+}
+
+/** Tonstufe aus der Angabe am Ton: „♭3“ → 3, „♭♭7“ → 7, „♯9“ → 9. */
+function getRoleDegree(role) {
+  return Number(/\d+$/.exec(role)[0]);
+}
+
+/** Fremder Basston: weiße Tasten behalten ihren Namen, schwarze heißen nach ihrer Stufe über dem Grundton (D/Cis, F/Es, C/Fis). */
+function getFreeplayBassLetter(bassPc, rootPc, rootLetter) {
+  const usual = FREEPLAY_ROOT_LETTERS[bassPc];
+  if (!getLetterAccidental(bassPc, usual)) return usual;
+  const offset = normalizePitchClass(bassPc - rootPc);
+  const letter = normalizeLetter(rootLetter + (offset === 6 ? 4 : getRoleDegree(getFreeplayDegreeRole(offset))) - 1);
+  return Math.abs(getLetterAccidental(bassPc, letter)) === 1 ? letter : usual;
+}
+
+/**
+ * Buchstaben für Akkord oder Leiter ab `rootLetter`. Maßgeblich ist die Stufe, die am Ton steht: Die ♭7 über C liegt auf
+ * dem Stammton H und heißt deshalb B, nie Ais.
+ */
+function getFreeplayNoteLetters(rootPc, rootLetter, offsets, roles, bassPc = null) {
+  const letters = {};
+  offsets.forEach((offset, i) => {
+    letters[normalizePitchClass(rootPc + offset)] = normalizeLetter(rootLetter + getRoleDegree(roles[i]) - 1);
+  });
+  if (bassPc !== null) letters[bassPc] ??= getFreeplayBassLetter(bassPc, rootPc, rootLetter);
+  return letters;
+}
+
+/** Schreibweise eines erkannten Akkords. Den Grundton benennt die App, also „Cism“ statt „Desm“, aber „Des“ statt „Cis“. */
+function getFreeplayChordSpelling(rootPc, chord, bassPc) {
+  const roles = chord.intervals.map(offset => getFreeplayDegreeRole(offset, chord.id));
+  const rootLetter = pickRootLetterForTones(rootPc, chord.intervals, roles.map(getRoleDegree), FREEPLAY_ROOT_LETTERS);
+  const letters = getFreeplayNoteLetters(rootPc, rootLetter, chord.intervals, roles, bassPc);
+  const bassName = formatFreeplayNote(bassPc, letters);
+  const symbol = `${formatFreeplayNote(rootPc, letters)}${chord.suffix || ""}`;
+  return { rootLetter, letters, bassName, symbol, slashSymbol: `${symbol}/${bassName}` };
 }
 
 function getFreeplayTemplateLabel(tpl) {
@@ -225,16 +272,15 @@ function findAllFreeplayChordMatches(rawMidis) {
   const seen = new Set([primary.title]);
 
   const addCandidate = (rootPc, tpl, forceSlash = false) => {
-    const preferFlat = getFreeplayPreferFlatForRoot(rootPc, tpl.id);
-    const rootName = formatFreeplayPitchClass(rootPc, preferFlat);
-    const bassName = formatFreeplayPitchClass(bassPc, preferFlat);
+    const spelling = getFreeplayChordSpelling(rootPc, tpl, bassPc);
     const isRootPos = !forceSlash && rootPc === bassPc;
-    const symbol = isRootPos ? `${rootName}${tpl.suffix}` : `${rootName}${tpl.suffix}/${bassName}`;
+    const symbol = isRootPos ? spelling.symbol : spelling.slashSymbol;
     if (seen.has(symbol)) return;
     seen.add(symbol);
     alternatives.push({
       symbol,
       rootPc,
+      rootLetter: spelling.rootLetter,
       qualityId: normalizeFreeplayTemplateToQualityId(tpl.id),
       bassPc,
       label: getFreeplayTemplateLabel(tpl)
@@ -271,7 +317,7 @@ function analyzeFreeplayMidis(rawMidis) {
       title: tr("Tippe auf Tasten", "Tap keys to play"),
       sub: tr("Greife Töne oder baue Akkorde – hier siehst du Name, Töne und Umkehrung.", "Play notes or build chords — see the chord name, tones, and inversion live."),
       rootPc: null,
-      preferFlat: false,
+      letters: FREEPLAY_ROOT_LETTERS,
       midis: [],
       noteRoles: []
     };
@@ -280,8 +326,8 @@ function analyzeFreeplayMidis(rawMidis) {
   if (sorted.length === 1) {
     const m = sorted[0];
     const pc = ((m % 12) + 12) % 12;
-    const preferFlat = [3, 8, 10].includes(pc);
-    const label = formatFreeplayMidiLabel(m, preferFlat);
+    const letters = FREEPLAY_ROOT_LETTERS;
+    const label = formatFreeplayNote(m, letters, true);
     const freqNum = midiToFreq(m);
     const freqStr = (typeof getAppLanguage === "function" && ["en", "ur", "ar"].includes(getAppLanguage()))
       ? freqNum.toFixed(1)
@@ -293,7 +339,7 @@ function analyzeFreeplayMidis(rawMidis) {
       title: label,
       sub: tf("{freq} Hz • Grundton", "{freq} Hz • Pitch", { freq: freqStr }),
       rootPc: pc,
-      preferFlat,
+      letters,
       midis: sorted,
       noteRoles: [{ midi: m, label, role: "1", isRoot: true }]
     };
@@ -304,23 +350,23 @@ function analyzeFreeplayMidis(rawMidis) {
   const pcs = [...new Set(sorted.map(m => ((m % 12) + 12) % 12))];
 
   if (pcs.length === 1) {
-    const preferFlat = [3, 8, 10].includes(bassPc);
-    const rootName = formatFreeplayPitchClass(bassPc, preferFlat);
+    const letters = FREEPLAY_ROOT_LETTERS;
+    const rootName = formatFreeplayNote(bassPc, letters);
     return {
       kind: "interval",
       badge: tr("Intervall", "Interval"),
       badgeClass: "tag-lilac",
       title: `${rootName} • ${tr("Oktave", "Octave")}`,
       sub: tf("{notes} • {semi} Halbtöne", "{notes} • {semi} semitones", {
-        notes: sorted.map(m => formatFreeplayMidiLabel(m, preferFlat)).join(" → "),
+        notes: sorted.map(m => formatFreeplayNote(m, letters, true)).join(" → "),
         semi: sorted[sorted.length - 1] - sorted[0]
       }),
       rootPc: bassPc,
-      preferFlat,
+      letters,
       midis: sorted,
       noteRoles: sorted.map((m, idx) => ({
         midi: m,
-        label: formatFreeplayMidiLabel(m, preferFlat),
+        label: formatFreeplayNote(m, letters, true),
         role: idx === 0 ? "1" : "8",
         isRoot: idx === 0
       }))
@@ -331,8 +377,9 @@ function analyzeFreeplayMidis(rawMidis) {
     const diff = sorted[1] - sorted[0];
     const intervalKey = FREEPLAY_SEMITONE_TO_INTERVAL_KEY[diff] || FREEPLAY_SEMITONE_TO_INTERVAL_KEY[diff % 12] || "P5";
     const intDef = typeof getLocalizedIntervalDef === "function" ? getLocalizedIntervalDef(intervalKey) : null;
-    const preferFlat = [3, 5, 8, 10].includes(bassPc);
-    const notesTxt = `${formatFreeplayMidiLabel(sorted[0], preferFlat)} → ${formatFreeplayMidiLabel(sorted[1], preferFlat)}`;
+    const rootLetter = pickIntervalRootLetter(bassMidi, [intervalKey]);
+    const letters = { [bassPc]: rootLetter, [normalizePitchClass(sorted[1])]: getIntervalTargetLetter(intervalKey, bassMidi, rootLetter) };
+    const notesTxt = sorted.map(m => formatFreeplayNote(m, letters, true)).join("\u00a0→ ");
     const sub = diff === 1
       ? tf("{notes} • 1 Halbton", "{notes} • 1 semitone", { notes: notesTxt })
       : tf("{notes} • {semi} Halbtöne", "{notes} • {semi} semitones", { notes: notesTxt, semi: diff });
@@ -343,11 +390,11 @@ function analyzeFreeplayMidis(rawMidis) {
       title: intDef?.label || intervalKey,
       sub,
       rootPc: bassPc,
-      preferFlat,
+      letters,
       midis: sorted,
       noteRoles: [
-        { midi: sorted[0], label: formatFreeplayMidiLabel(sorted[0], preferFlat), role: "1", isRoot: true },
-        { midi: sorted[1], label: formatFreeplayMidiLabel(sorted[1], preferFlat), role: intDef?.symbol || String(diff), isRoot: false }
+        { midi: sorted[0], label: formatFreeplayNote(sorted[0], letters, true), role: "1", isRoot: true },
+        { midi: sorted[1], label: formatFreeplayNote(sorted[1], letters, true), role: intDef?.symbol || String(diff), isRoot: false }
       ]
     };
   }
@@ -358,8 +405,8 @@ function analyzeFreeplayMidis(rawMidis) {
     const otherPc = rel === 0 ? pcs[0] : pcs[1];
     const diffPc = ((otherPc - bassPc) % 12 + 12) % 12;
     if (diffPc === 7) {
-      const preferFlat = [3, 5, 8, 10].includes(bassPc);
-      const rootName = formatFreeplayPitchClass(bassPc, preferFlat);
+      const letters = getFreeplayNoteLetters(bassPc, FREEPLAY_ROOT_LETTERS[bassPc], [0, 7], ["1", "5"]);
+      const rootName = formatFreeplayNote(bassPc, letters);
       return {
         kind: "chord",
         badge: tr("Akkord", "Chord"),
@@ -369,13 +416,13 @@ function analyzeFreeplayMidis(rawMidis) {
         rootPc: bassPc,
         bassPc,
         tplId: "5",
-        preferFlat,
+        letters,
         midis: sorted,
         noteRoles: sorted.map(m => {
           const pc = ((m % 12) + 12) % 12;
           return {
             midi: m,
-            label: formatFreeplayMidiLabel(m, preferFlat),
+            label: formatFreeplayNote(m, letters, true),
             role: pc === bassPc ? "1" : "5",
             isRoot: pc === bassPc
           };
@@ -389,12 +436,11 @@ function analyzeFreeplayMidis(rawMidis) {
   const match = matchFreeplayChordTemplate(pcs, bassPc);
   if (match) {
     const { rootPc, tpl } = match;
-    const preferFlat = getFreeplayPreferFlatForRoot(rootPc, tpl.id);
-    const rootName = formatFreeplayPitchClass(rootPc, preferFlat);
-    const bassName = formatFreeplayPitchClass(bassPc, preferFlat);
+    const spelling = getFreeplayChordSpelling(rootPc, tpl, bassPc);
+    const { letters, bassName } = spelling;
     const qualityLabel = getFreeplayTemplateLabel(tpl);
     const isRootPos = rootPc === bassPc;
-    const symbol = isRootPos ? `${rootName}${tpl.suffix}` : `${rootName}${tpl.suffix}/${bassName}`;
+    const symbol = isRootPos ? spelling.symbol : spelling.slashSymbol;
 
     let sub = tf("{quality} • Grundstellung", "{quality} • Root Position", { quality: qualityLabel });
     let badge = tr("Akkord", "Chord");
@@ -428,15 +474,16 @@ function analyzeFreeplayMidis(rawMidis) {
       title: symbol,
       sub,
       rootPc,
+      rootLetter: spelling.rootLetter,
       bassPc,
       tplId: normalizeFreeplayTemplateToQualityId(tpl.id),
-      preferFlat,
+      letters,
       midis: sorted,
       noteRoles: sorted.map(m => {
         const pc = ((m % 12) + 12) % 12;
         return {
           midi: m,
-          label: formatFreeplayMidiLabel(m, preferFlat),
+          label: formatFreeplayNote(m, letters, true),
           role: getFreeplayDegreeRole(pc - rootPc, tpl.id),
           isRoot: pc === rootPc
         };
@@ -451,29 +498,28 @@ function analyzeFreeplayMidis(rawMidis) {
     const upperMatch = matchFreeplayChordTemplate(upperPcs, upperBassPc);
     if (upperMatch && upperMatch.tpl.score >= 90) {
       const { rootPc, tpl } = upperMatch;
-      const preferFlat = getFreeplayPreferFlatForRoot(rootPc, tpl.id);
-      const rootName = formatFreeplayPitchClass(rootPc, preferFlat);
-      const bassName = formatFreeplayPitchClass(bassPc, preferFlat);
+      const { rootLetter, letters, bassName, slashSymbol } = getFreeplayChordSpelling(rootPc, tpl, bassPc);
       const qualityLabel = getFreeplayTemplateLabel(tpl);
       return {
         kind: "chord",
         badge: tr("Slash-Akkord", "Slash Chord"),
         badgeClass: "tag-lilac",
-        title: `${rootName}${tpl.suffix}/${bassName}`,
+        title: slashSymbol,
         sub: tf("{quality} über Bass {bass}", "{quality} over Bass {bass}", {
           quality: qualityLabel,
           bass: bassName
         }),
         rootPc,
+        rootLetter,
         bassPc,
         tplId: normalizeFreeplayTemplateToQualityId(tpl.id),
-        preferFlat,
+        letters,
         midis: sorted,
         noteRoles: sorted.map((m, idx) => {
           const pc = ((m % 12) + 12) % 12;
           return {
             midi: m,
-            label: formatFreeplayMidiLabel(m, preferFlat),
+            label: formatFreeplayNote(m, letters, true),
             role: idx === 0 ? "Bass" : getFreeplayDegreeRole(pc - rootPc, tpl.id),
             isRoot: pc === rootPc
           };
@@ -483,44 +529,35 @@ function analyzeFreeplayMidis(rawMidis) {
   }
 
   // Freier Cluster / eigener Klang
-  const preferFlat = [3, 5, 8, 10].includes(bassPc);
+  const letters = [3, 5, 8, 10].includes(bassPc) ? FREEPLAY_FLAT_LETTERS : FREEPLAY_SHARP_LETTERS;
   return {
     kind: "custom",
     badge: tr("Freier Klang", "Custom Voicing"),
     badgeClass: "tag-sage",
-    title: sorted.map(m => formatFreeplayPitchClass(m % 12, preferFlat)).filter((v, i, arr) => arr.indexOf(v) === i).slice(0, 5).join(" · "),
+    title: sorted.map(m => formatFreeplayNote(m, letters)).filter((v, i, arr) => arr.indexOf(v) === i).slice(0, 5).join(" · "),
     sub: tf("{n} Töne • Umfang: {span} Halbtöne", "{n} notes • Span: {span} semitones", {
       n: sorted.length,
       span: sorted[sorted.length - 1] - sorted[0]
     }),
     rootPc: bassPc,
-    preferFlat,
+    letters,
     midis: sorted,
     noteRoles: sorted.map((m, idx) => ({
       midi: m,
-      label: formatFreeplayMidiLabel(m, preferFlat),
+      label: formatFreeplayNote(m, letters, true),
       role: idx === 0 ? "Bass" : `+${m - bassMidi}`,
       isRoot: idx === 0
     }))
   };
 }
 
-function getFreeplayMiniStaffStep(midi, preferFlat = false) {
-  const oct = Math.floor(midi / 12) - 1;
-  const pc = ((midi % 12) + 12) % 12;
-  const sharpMap = [
-    [0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [3, 0],
-    [3, 1], [4, 0], [4, 1], [5, 0], [5, 1], [6, 0]
-  ];
-  const flatMap = [
-    [0, 0], [1, -1], [1, 0], [2, -1], [2, 0], [3, 0],
-    [4, -1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]
-  ];
-  const [deg, acc] = (preferFlat ? flatMap : sharpMap)[pc];
-  return { diatonic: oct * 7 + deg, acc };
+/** Lage im Notensystem (Oktave × 7 + Stammton) und Vorzeichen −2 … +2. */
+function getFreeplayMiniStaffStep(midi, letterIdx) {
+  const acc = getLetterAccidental(midi, letterIdx) || 0;
+  return { diatonic: (Math.floor((midi - acc) / 12) - 1) * 7 + normalizeLetter(letterIdx), acc };
 }
 
-function renderFreeplayMiniStaff(sortedMidis, rootPc = null, preferFlat = false, targetElOrId = "freeplayStaffBox", options = null) {
+function renderFreeplayMiniStaff(sortedMidis, rootPc = null, letters = FREEPLAY_ROOT_LETTERS, targetElOrId = "freeplayStaffBox", options = null) {
   const box = typeof targetElOrId === "string" ? document.getElementById(targetElOrId) : targetElOrId;
   if (!box) return;
   const octaveShift = Number(options?.octaveShift) || 0;
@@ -532,10 +569,14 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, preferFlat = false,
   const bottomLineDia = useBass ? 18 : 30;
   const lineGap = 7.4;
   const bottomY = 53;
+  // Tonleitern: breiteres Bild in derselben Box, damit vor jede Note ein Vorzeichen passt
+  const spreadHorizontal = Boolean(options?.spreadHorizontal && midis.length > 1);
+  const width = spreadHorizontal ? 122 : 104;
+  const margin = spreadHorizontal ? 4 : 8;
 
   const linesSvg = [0, 1, 2, 3, 4].map(i => {
     const y = bottomY - i * lineGap;
-    return `<line x1="8" y1="${y}" x2="96" y2="${y}" stroke="var(--raccoon-mid)" stroke-opacity="0.65" stroke-width="1"/>`;
+    return `<line x1="${margin}" y1="${y}" x2="${width - margin}" y2="${y}" stroke="var(--raccoon-mid)" stroke-opacity="0.65" stroke-width="1"/>`;
   }).join("");
 
   // Notenschlüssel-Pfade aus js/notation.js (Standard-Linienabstand 12, 1. Linie bei y = 112) exakt auf G-/F-Linie skalieren
@@ -543,32 +584,31 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, preferFlat = false,
   const clefTy = (bottomY - 112 * clefScale).toFixed(2);
   let clefSvg;
   if (typeof getNotationClefGlyphSVG === "function") {
-    const clefTx = useBass ? "-0.3" : "9.6";
+    const clefTx = (margin + (useBass ? -8.3 : 1.6)).toFixed(1);
     const innerClef = useBass
       ? getNotationClefGlyphSVG("bass", 22, 1)
       : getNotationClefGlyphSVG("treble", 0, 1);
     clefSvg = `<g class="freeplay-mini-clef" transform="translate(${clefTx}, ${clefTy}) scale(${clefScale.toFixed(4)})">${innerClef}</g>`;
   } else {
     clefSvg = useBass
-      ? `<text x="12" y="45" font-size="25" font-family="serif" fill="var(--raccoon-mid)">𝄢</text>`
-      : `<text x="11" y="51" font-size="31" font-family="serif" fill="var(--raccoon-mid)">𝄞</text>`;
+      ? `<text x="${margin + 4}" y="45" font-size="25" font-family="serif" fill="var(--raccoon-mid)">𝄢</text>`
+      : `<text x="${margin + 3}" y="51" font-size="31" font-family="serif" fill="var(--raccoon-mid)">𝄞</text>`;
   }
 
-  const spreadHorizontal = Boolean(options?.spreadHorizontal && midis.length > 1);
-  const perNoteFlats = Array.isArray(options?.perNotePreferFlat) ? options.perNotePreferFlat : null;
-  const placed = midis.map((m, idx) => {
-    const pf = perNoteFlats && perNoteFlats[idx] !== undefined ? perNoteFlats[idx] : preferFlat;
-    const { diatonic, acc } = getFreeplayMiniStaffStep(m, pf);
+  const placed = midis.map(m => {
+    const { diatonic, acc } = getFreeplayMiniStaffStep(m, letters[normalizePitchClass(m)]);
     const step = diatonic - bottomLineDia; // 0 = 1. Linie, 8 = 5. Linie
     return { midi: m, step, acc, isRoot: rootPc !== null && (((m % 12) + 12) % 12) === rootPc };
   });
 
   if (spreadHorizontal) {
-    const startX = 35;
-    const endX = 91;
-    const stepX = placed.length > 1 ? (endX - startX) / (placed.length - 1) : 0;
+    // Gleichmäßig verteilt, nur vor einem Doppel-♭ etwas mehr Abstand
+    const startX = 32;
+    const endX = 113;
+    const gaps = placed.slice(1).map(n => (n.acc === -2 ? 1.4 : 1));
+    const unit = (endX - startX) / gaps.reduce((a, b) => a + b, 0);
     placed.forEach((n, idx) => {
-      n.cx = startX + idx * stepX;
+      n.cx = idx ? placed[idx - 1].cx + gaps[idx - 1] * unit : startX;
     });
   } else {
     // Horizontales Ausweichen bei Sekunden (step-Abstand === 1)
@@ -592,12 +632,12 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, preferFlat = false,
       if (clampedStep <= -2) {
         for (let s = -2; s >= clampedStep; s -= 2) {
           const y = bottomY - (s * lineGap) / 2;
-          parts.push(`<line x1="${n.cx - 5.5}" y1="${y}" x2="${n.cx + 5.5}" y2="${y}" stroke="var(--raccoon-mid)" stroke-width="1"/>`);
+          parts.push(`<line x1="${n.cx - 5}" y1="${y}" x2="${n.cx + 5}" y2="${y}" stroke="var(--raccoon-mid)" stroke-width="1"/>`);
         }
       } else if (clampedStep >= 10) {
         for (let s = 10; s <= clampedStep; s += 2) {
           const y = bottomY - (s * lineGap) / 2;
-          parts.push(`<line x1="${n.cx - 5.5}" y1="${y}" x2="${n.cx + 5.5}" y2="${y}" stroke="var(--raccoon-mid)" stroke-width="1"/>`);
+          parts.push(`<line x1="${n.cx - 5}" y1="${y}" x2="${n.cx + 5}" y2="${y}" stroke="var(--raccoon-mid)" stroke-width="1"/>`);
         }
       }
     });
@@ -619,19 +659,28 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, preferFlat = false,
 
   const rx = spreadHorizontal ? 3.5 : 4.4;
   const ry = spreadHorizontal ? 2.6 : 3.2;
+  const lastAccOnStep = new Map();
   const notesSvg = placed.map(n => {
     const clampedStep = Math.max(-6, Math.min(14, n.step));
     const y = bottomY - (clampedStep * lineGap) / 2;
     const cx = n.cx;
     const fill = n.isRoot ? "var(--peach-strong)" : "var(--raccoon-dark)";
-    const accGlyph = n.acc === 1 ? "♯" : (n.acc === -1 ? "♭" : "");
-    const accSvg = (accGlyph && !spreadHorizontal)
-      ? `<text x="${cx - 12}" y="${y + 3.6}" font-size="11" font-weight="800" fill="${fill}">${accGlyph}</text>`
-      : "";
+    // Blues: Nach Ges braucht G auf derselben Linie ein Auflösungszeichen
+    const isNatural = spreadHorizontal && !n.acc && Boolean(lastAccOnStep.get(n.step));
+    lastAccOnStep.set(n.step, n.acc);
+    const accGlyph = isNatural ? "♮" : n.acc === 1 ? "♯" : "♭".repeat(Math.max(0, -n.acc));
+    let accSvg = "";
+    if (n.acc === 2) {
+      accSvg = `<g color="${fill}">${getNotationAccidentalGlyphSVG("double-sharp", cx - (spreadHorizontal ? 6.6 : 9), y, spreadHorizontal ? 0.42 : 0.5)}</g>`;
+    } else if (accGlyph) {
+      accSvg = spreadHorizontal
+        ? `<text x="${cx - 3.8}" y="${y + (n.acc < 0 ? 2.4 : 3.2)}" font-size="10.5" font-weight="800" text-anchor="end" fill="${fill}">${accGlyph}</text>`
+        : `<text x="${cx - (n.acc === -2 ? 16.5 : 12)}" y="${y + 3.6}" font-size="11" font-weight="800" fill="${fill}">${accGlyph}</text>`;
+    }
     return `${accSvg}<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(-18 ${cx} ${y})" fill="${fill}"/>`;
   }).join("");
 
-  box.innerHTML = `<svg viewBox="0 0 104 76" aria-hidden="true">${linesSvg}${clefSvg}${ledgersSvg}${notesSvg}</svg>`;
+  box.innerHTML = `<svg viewBox="0 0 ${width} 76" direction="ltr" aria-hidden="true">${linesSvg}${clefSvg}${ledgersSvg}${notesSvg}</svg>`;
 }
 
 function getFreeplayDisplayedMidis() {
@@ -749,7 +798,7 @@ function updateFreeplayAnalyzerUI() {
   if (playArpBtn) playArpBtn.disabled = midis.length < 2;
   if (clearBtn) clearBtn.disabled = !hasNotes;
 
-  renderFreeplayMiniStaff(midis, analysis.rootPc, analysis.preferFlat);
+  renderFreeplayMiniStaff(midis, analysis.rootPc, analysis.letters);
 
   // Tasten-Hervorhebung aktualisieren
   const activeSet = new Set(midis);
@@ -849,7 +898,7 @@ function syncFreeplayKeyboardRangeUI() {
 
   const octLabel = document.getElementById("freeplayOctLabel");
   if (octLabel) {
-    octLabel.textContent = `${formatFreeplayMidiLabel(getFreeplayMidiForWhiteIndex(firstIdx), false)}–${formatFreeplayMidiLabel(getFreeplayMidiForWhiteIndex(lastIdx), false)}`;
+    octLabel.textContent = [firstIdx, lastIdx].map(idx => formatFreeplayNote(getFreeplayMidiForWhiteIndex(idx), FREEPLAY_ROOT_LETTERS, true)).join("–");
   }
   const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
   const octDownBtn = document.getElementById("freeplayOctDownBtn");
@@ -919,7 +968,7 @@ function renderFreeplayKeyboard() {
     // Schwarze Tasten mit beiden Namen: Beschriftet sind sie mal mit Dis, mal mit Es
     btn.setAttribute("aria-label", FREEPLAY_BLACK_PCS.has(pc)
       ? `${formatFreeplayPitchClass(pc, false)}/${formatFreeplayPitchClass(pc, true)} ${oct}`
-      : formatFreeplayMidiLabel(midi, false));
+      : formatFreeplayNote(midi, FREEPLAY_ROOT_LETTERS, true));
     const lbl = document.createElement("span");
 
     if (!FREEPLAY_BLACK_PCS.has(pc)) {

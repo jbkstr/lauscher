@@ -374,11 +374,12 @@ module.exports = t => {
     st.currentExercise = ex;
     sb.renderUI();
 
-    // 1. Gesamtwiedergabe: genau 4 klingende Töne (C4, D4, E4, C4), kein zweiter Anschlag auf gebundener D4
+    // 1. Gesamtwiedergabe: vorab die Tonika, dann genau 4 klingende Töne (C4, D4, E4, C4), kein zweiter Anschlag auf gebundener D4
     await sb.playSequence();
     clock.advance(20000);
-    const playedNotes = spy.calls.filter(c => c.name === "playStep").map(c => c.args[0][0]);
-    assert.deepEqual(playedNotes, ["C4", "D4", "E4", "C4"]);
+    const [tonic, ...melody] = spy.calls.filter(c => c.name === "playStep");
+    assert.deepEqual([[...tonic.args[0]], tonic.args[2], tonic.args[3]], [["C4", "E4", "G4"], "C3", "cadence"]);
+    assert.deepEqual(melody.map(c => c.args[0][0]), ["C4", "D4", "E4", "C4"]);
     assert.equal(st.isPlaying, false);
 
     // 2. Diktiermodus (gesamt – Takt für Takt – gesamt): 4 × 3 = 12 Töne
@@ -397,10 +398,12 @@ module.exports = t => {
     assert.deepEqual(spy.calls.filter(c => c.name === "playStep").map(c => c.args[0][0]), ["C4"]);
     assert.equal(st.isPlaying, false);
 
-    // 4. Tonika-Referenz
+    // 4. Tonika-Referenz: derselbe Akkord wie vor dem ersten Abspielen
     spy.reset();
     sb.playMelodyDictationTonic();
-    assert.deepEqual(spy.calls.filter(c => c.name === "playStep").map(c => c.args[0][0]), ["C4"]);
+    const [reference, ...rest] = spy.calls.filter(c => c.name === "playStep");
+    assert.deepEqual([[...reference.args[0]], reference.args[2]], [[...tonic.args[0]], tonic.args[2]]);
+    assert.equal(rest.length, 0);
 
     // 5. Sauberer Abbruch bei stopPlayback, stopAllAudioSessionsForBackground und Tonartwechsel
     st.setNotationLevel(mode, 3, "easy");
@@ -415,6 +418,82 @@ module.exports = t => {
       clock.advance(30000);
       assert.equal(spy.count("playStep"), before);
       assert.equal(st.isPlaying, false);
+    }
+  });
+
+  t.test("Freies Melodiediktat: Tonika nur vor dem ersten Abspielen der Stufen 1–5, Stopp, Einzeltakt, Markierung und Bühne", async ctx => {
+    const clock = ctx.useFakeTimers();
+    const spy = installAudioSpy(getLex("audioEngine"));
+    const steps = () => spy.calls.filter(c => c.name === "playStep");
+    const stage = () => ["stageSubtext", "stageMainText", "stageFunctionText"].map(id => sb.document.getElementById(id).textContent);
+    const tonicLit = () => sb.document.getElementById("tonicRefBtn").classList.contains("btn-active");
+    const play = async () => { spy.reset(); await sb.playSequence(); };
+
+    for (let level = 1; level <= 6; level++) {
+      for (const sig of ["none", "G", "Bb"]) {
+        const label = `Stufe ${level} (${sig})`;
+        const st = setup(ctx, level, "none");
+        st.activeBpm = 90;
+        st.settings.rhythmDictationGuided = false;
+        const ex = sb.createMelodyDictationExercise({ level, keySignatureId: sig });
+        st.currentExercise = ex;
+        sb.resetCentralStage();
+        sb.updatePlayButtonUI(false);
+        // Die Bühne verweist auf den Knopf, er spielt eine Melodie und keinen einzelnen Ton
+        assert.match(sb.document.getElementById("playBtn").innerHTML, />Abspielen</, label);
+        const notes = ex.targetBars.length && sb.resolveMelodyDictationBars(ex.keySignatureId, ex.targetBars, { clefId: "treble", draftMode: false })
+          .reduce((sum, bar) => sum + sb.melodyBarToSoundSpans(bar).spans.length, 0);
+        const chordCount = () => steps().filter(c => c.args[3] === "cadence").length;
+
+        // Stufe 6 behält ihre Kadenz bei jedem Abspielen
+        if (level === 6) {
+          for (let round = 0; round < 2; round++) {
+            await play();
+            clock.advance(40000);
+            assert.deepEqual([chordCount(), steps().length], [4, 4 + notes], label);
+          }
+          continue;
+        }
+
+        assert.match(stage()[2], /^Abspielen: erst die Tonika/, label);
+        // Ein einzelner Takt braucht keine Tonika und zählt nicht als erstes Abspielen
+        spy.reset();
+        sb.playMelodyDictationSingleBar(0);
+        clock.advance(20000);
+        assert.deepEqual([chordCount(), ex.hasPlayedFull], [0, false], label);
+
+        // Stopp während der Tonika: Ruhe, beim nächsten Mal wieder mit Tonika
+        await play();
+        assert.deepEqual([stage()[0], stage()[1], tonicLit()], ["Tonika", ex.keyName, true], label);
+        clock.advance(900);
+        sb.stopPlayback();
+        clock.advance(20000);
+        assert.deepEqual([steps().length, ex.hasPlayedFull, ex.playingTonic, tonicLit()], [1, false, false, false], label);
+        assert.match(stage()[2], /^Abspielen: erst/, label);
+
+        // Erstes Abspielen: Grundakkord der Tonart, dann Vorzähler und Melodie
+        await play();
+        clock.advance(1900);
+        assert.deepEqual([steps().length, spy.count("playRhythmSequence"), ex.playingBar], [1, 1, null], label);
+        const [tonic] = steps();
+        const root = sb.noteToMidi(tonic.args[2]) % 12;
+        assert.equal(root, ex.rootMidi % 12, label);
+        assert.deepEqual([...tonic.args[0]].map(n => (sb.noteToMidi(n) - root + 120) % 12), [0, level === 5 ? 3 : 4, 7], label);
+        const pulses = spy.calls.find(c => c.name === "playRhythmSequence");
+        assert.ok(Math.abs(pulses.args[1] - tonic.args[4].atTime - 2) < 1e-6, `${label}: Der Vorzähler beginnt nach der Tonika`);
+        clock.advance(200);
+        assert.deepEqual([stage()[1], tonicLit(), ex.hasPlayedFull], [`1 / ${ex.beatsPerBar}`, false, true], label);
+        clock.advance(ex.beatsPerBar * 60000 / 90);
+        assert.equal(ex.playingBar, 0, label);
+
+        // Stopp in der Melodie löscht die Markierung, danach klingt nur noch die Melodie
+        sb.stopPlayback();
+        assert.equal(ex.playingBar, null, label);
+        assert.doesNotMatch(stage()[2], /^Abspielen: erst/, label);
+        await play();
+        clock.advance(40000);
+        assert.deepEqual([chordCount(), steps().length], [0, notes], label);
+      }
     }
   });
 

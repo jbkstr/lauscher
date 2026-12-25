@@ -201,7 +201,7 @@ class AppState {
     this.droneReturnView = "tools";
     this.transposeState = { instrumentId: "bb-trumpet", concertKeyIdx: 0, mode: "major", keyInputSide: "concert", selectedNotePc: 0, noteDirection: "concert-to-written" };
     this.transposeReturnView = "tools";
-    this.pianoGuideState = { tab: "chords", rootPc: 0, qualityId: "maj", inversion: 0, scaleId: "major", labelMode: "notes", reverseMidis: [] };
+    this.pianoGuideState = { tab: "chords", rootPc: 0, rootLetter: null, qualityId: "maj", inversion: 0, scaleId: "major", labelMode: "notes", reverseMidis: [] };
     this.pianoGuideReturnView = "tools";
     this.nashvilleState = { keyIdx: 0, mode: "major" };
     this.nashvilleReturnView = "tools";
@@ -842,7 +842,8 @@ class AppState {
   }
 
   // Weiterüben-Zeile der Startseite (#quickStartBtn): nennt die Übung, mit der es weitergeht.
-  // Vor der ersten Übung heißt sie „Dein Einstieg“ (Startpunkt: applyHomeFreshStartSuggestion in js/profile.js).
+  // Vor der ersten Übung heißt sie „Dein Einstieg“ und zeigt den ersten Schritt des aktiven Lernpfads (getHomeFirstPathStep
+  // in js/learning-paths.js), ohne Pfad den Startpunkt aus applyHomeFreshStartSuggestion (js/profile.js).
   updateQuickStartLabel() {
     if (typeof document === "undefined") return;
     const isFirstStart = this.profile?.hasPracticed === false;
@@ -862,8 +863,9 @@ class AppState {
     let title = "";
     let sub = "";
     try {
-      title = getCategoryTitle(getCategoryForMode(this.settings.mode));
-      sub = this.getModeSummaryText(false);
+      const pathStep = getHomeFirstPathStep()?.step;
+      title = pathStep ? getLearningPathStepTitle(pathStep) : getCategoryTitle(getCategoryForMode(this.settings.mode));
+      sub = pathStep ? getLearningPathStepSub(pathStep) : this.getModeSummaryText(false);
     } catch (_) {
       // Übungs-Kataloge noch nicht geladen: Zeile bleibt bis zum nächsten Aufruf unverändert
       return;
@@ -1582,11 +1584,11 @@ const INTL_KEY_NAMES = {
 const SOLFEGE_DEGREE_NUMBERS = {
   "Do": "1", "Do_low": "1", "Do_high": "1",
   "Re": "2",
-  "Mi": "3", "Me": "b3",
+  "Mi": "3", "Me": "♭3",
   "Fa": "4",
   "Sol": "5",
-  "La": "6", "Le": "b6",
-  "Ti": "7", "Te": "b7"
+  "La": "6", "Le": "♭6",
+  "Ti": "7", "Te": "♭7"
 };
 
 function getSolfegeLevelConfig(level = state?.settings?.solfegeDifficulty || 1) {
@@ -1711,7 +1713,7 @@ const MINOR_KEY_NAMES_INTL = {
 
 /** Urdu/Arabisch: Note samt Vorzeichen als links-nach-rechts isolieren, sonst steht dort „♯F“ statt „F♯“. */
 function isolateKeyNameNote(name) {
-  return ["ur", "ar"].includes(getAppLanguage()) ? name.replace(/^[A-G][♯♭]/, note => `\u2066${note}\u2069`) : name;
+  return ["ur", "ar"].includes(getAppLanguage()) ? name.replace(/^(?:[A-G][♯♭]|♭\d)/, note => `\u2066${note}\u2069`) : name;
 }
 
 function getKeyDisplayName(keyCode, tonality = "major") {
@@ -1737,7 +1739,8 @@ function getKeyDisplayName(keyCode, tonality = "major") {
 function getSolfegeDisplayLabel(syllableOrStep) {
   const useNums = typeof state !== "undefined" && state?.profile?.solfegeLabels === "numbers";
   if (useNums) {
-    return SOLFEGE_DEGREE_NUMBERS[syllableOrStep] || syllableOrStep;
+    const number = SOLFEGE_DEGREE_NUMBERS[syllableOrStep];
+    return number ? isolateKeyNameNote(number) : syllableOrStep;
   }
   return syllableOrStep;
 }

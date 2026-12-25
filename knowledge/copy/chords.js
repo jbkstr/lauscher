@@ -1211,8 +1211,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         "pl": "Trójdźwięk molowy (1–♭3–5)",
         "tr": "Minör üçlü (1–♭3–5)",
         "uk": "Мінорний тризвук (1–♭3–5)",
-        "ur": "مائنر ٹرائی ایڈ <span dir=\"ltr\">(1–♭3–5)</span>",
-        "ar": "ثلاثي صغير <span dir=\"ltr\">(1–♭3–5)</span>"
+        "ur": "مائنر ٹرائی ایڈ <span dir=\"ltr\">(⁦1–♭3–5⁩)</span>",
+        "ar": "ثلاثي صغير <span dir=\"ltr\">(⁦1–♭3–5⁩)</span>"
       })
     },
     {
@@ -1226,8 +1226,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         "pl": "Dominanta 7 (dur + septyma mała: 1–3–5–♭7)",
         "tr": "Dominant 7’li (majör + küçük 7: 1–3–5–♭7)",
         "uk": "Домінантсептакорд (1–3–5–♭7)",
-        "ur": "ڈومیننٹ سیونتھ <span dir=\"ltr\">(1–3–5–♭7)</span>",
-        "ar": "مسيطر سابعة <span dir=\"ltr\">(1–3–5–♭7)</span>"
+        "ur": "ڈومیننٹ سیونتھ <span dir=\"ltr\">(⁦1–3–5–♭7⁩)</span>",
+        "ar": "مسيطر سابعة <span dir=\"ltr\">(⁦1–3–5–♭7⁩)</span>"
       })
     },
     {
@@ -1256,8 +1256,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         "pl": "Molowy 7 (moll + septyma mała: 1–♭3–5–♭7)",
         "tr": "Minör 7’li (minör + küçük 7: 1–♭3–5–♭7)",
         "uk": "Малий мінорний септакорд (1–♭3–5–♭7)",
-        "ur": "مائنر سیونتھ <span dir=\"ltr\">(1–♭3–5–♭7)</span>",
-        "ar": "صغير سابعة <span dir=\"ltr\">(1–♭3–5–♭7)</span>"
+        "ur": "مائنر سیونتھ <span dir=\"ltr\">(⁦1–♭3–5–♭7⁩)</span>",
+        "ar": "صغير سابعة <span dir=\"ltr\">(⁦1–♭3–5–♭7⁩)</span>"
       })
     },
     {
@@ -1286,8 +1286,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         "pl": "Półzmniejszony (1–♭3–♭5–♭7)",
         "tr": "Yarı eksik 7’li (1–♭3–♭5–♭7)",
         "uk": "Напівзменшений септакорд (1–♭3–♭5–♭7)",
-        "ur": "ہاف ڈمنشڈ سیونتھ <span dir=\"ltr\">(1–♭3–♭5–♭7)</span>",
-        "ar": "نصف ناقص سابعة <span dir=\"ltr\">(1–♭3–♭5–♭7)</span>"
+        "ur": "ہاف ڈمنشڈ سیونتھ <span dir=\"ltr\">(⁦1–♭3–♭5–♭7⁩)</span>",
+        "ar": "نصف ناقص سابعة <span dir=\"ltr\">(⁦1–♭3–♭5–♭7⁩)</span>"
       })
     },
     {
@@ -1301,8 +1301,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         "pl": "Trójdźwięk zwiększony (1–3–♯5)",
         "tr": "Artık üçlü (1–3–♯5)",
         "uk": "Збільшений тризвук (1–3–♯5)",
-        "ur": "آگمینٹڈ ٹرائی ایڈ <span dir=\"ltr\">(1–3–♯5)</span>",
-        "ar": "ثلاثي زائد <span dir=\"ltr\">(1–3–♯5)</span>"
+        "ur": "آگمینٹڈ ٹرائی ایڈ <span dir=\"ltr\">(⁦1–3–♯5⁩)</span>",
+        "ar": "ثلاثي زائد <span dir=\"ltr\">(⁦1–3–♯5⁩)</span>"
       })
     },
     {
@@ -1406,8 +1406,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       "pl": "<strong>2. Sprawdź kwintę:</strong> Czy rama jest stabilna (kwinta czysta), ściśnięta (♭5 → zmniejszony / półzmniejszony) czy rozciągnięta i senna (♯5 → zwiększony)?",
       "tr": "<strong>2. Beşliyi kontrol et:</strong> Çerçeve sağlam (tam 5’li), sıkışık (♭5 → eksik / yarı eksik) yoksa gerilmiş-düşsel (♯5 → artık) mi?",
       "uk": "<strong>2. Перевірте квінту:</strong> Каркас стійкий (чиста 5), стиснутий (♭5 → зменшений / напівзменшений) чи розтягнутий і мрійливий (♯5 → збільшений)?",
-      "ur": "<strong>2. ففتھ چیک کریں:</strong> کیا ڈھانچہ مضبوط (خالص 5)، سُکڑا ہوا (♭5 → ڈمنشڈ / ہاف ڈمنشڈ) یا پھیلا ہوا خوابناک (♯5 → آگمینٹڈ) ہے؟",
-      "ar": "<strong>2. اختبر الخامسة:</strong> هل الإطار متين (خامسة تامة)، مضغوط (♭5 ← ناقص / نصف ناقص) أم ممدود وحالم (♯5 ← زائد)؟"
+      "ur": "<strong>2. ففتھ چیک کریں:</strong> کیا ڈھانچہ مضبوط (خالص 5)، سُکڑا ہوا (⁦♭5⁩ → ڈمنشڈ / ہاف ڈمنشڈ) یا پھیلا ہوا خوابناک (⁦♯5⁩ → آگمینٹڈ) ہے؟",
+      "ar": "<strong>2. اختبر الخامسة:</strong> هل الإطار متين (خامسة تامة)، مضغوط (⁦♭5⁩ ← ناقص / نصف ناقص) أم ممدود وحالم (⁦♯5⁩ ← زائد)؟"
     }),
     text({
       "de": "<strong>3. Die Septime heraushören:</strong> Schwebt ein edler Glanz oben mit (<code>maj7</code>), drängt es stark vorwärts (<code>7</code>), oder klingt es weich-rund (<code>m7</code>)?",

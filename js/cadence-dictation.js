@@ -631,6 +631,7 @@ function createCadenceDictationExercise({ level = 1, template = null, keyCode = 
     hasPlayedFull: false,
     playingStep: null,
     playingSection: null,
+    playingTonic: false,
     activePlaybackView: "full",
     isSolved: false,
     isTutorialDemo: Boolean(isTutorialDemo),
@@ -1001,7 +1002,7 @@ function skipCadenceDictation() {
 }
 
 // =====================================================================
-// Wiedergabe (Gesamtfolge, Abschnitt, Grundton, Hilfe & Vergleich)
+// Wiedergabe (Gesamtfolge, Abschnitt, Tonika, Hilfe & Vergleich)
 // =====================================================================
 
 function getCadenceDictationBpm() {
@@ -1048,11 +1049,17 @@ function playCadenceDictationPassage(ex = state.currentExercise, { mode = "full"
     ex.hadWrongAttempt = true;
   }
 
+  const isFull = effectiveSection == null && !voiceIds;
+  const withTonic = isFull && !ex.hasPlayedFull && !ex.entryResult;
   const status = playVoiceDictation(ex.score, getCadenceDictationBpm(), {
     voiceIds,
     barIndex: effectiveSection,
+    tonic: withTonic ? getCadenceDictationTonic(ex) : null,
     onBarChange: activeBar => {
       if (state.currentExercise !== ex) return;
+      // Gehört ist die Aufgabe erst ab hier: Wer schon während der Tonika stoppt, bekommt sie noch einmal
+      if (ex.playingTonic) setDictationTonicPlaying(ex, false);
+      if (isFull) ex.hasPlayedFull = true;
       ex.playingSection = activeBar;
       renderCadenceDictationView({ ex });
     },
@@ -1065,16 +1072,15 @@ function playCadenceDictationPassage(ex = state.currentExercise, { mode = "full"
       if (state.currentExercise !== ex) return;
       ex.playingStep = null;
       ex.playingSection = null;
-      if (effectiveSection == null && !voiceIds) ex.hasPlayedFull = true;
       renderCadenceDictationView({ ex });
-      if (!ex.isTutorialDemo && ["correct", "redundant"].includes(ex.entryResult)) {
+      if (ex.isTutorialDemo) {
+        onExerciseTutorialPlaybackEnded(ex);
+      } else if (["correct", "redundant"].includes(ex.entryResult)) {
         scheduleCadenceDictationAdvance(ex, true);
       }
     }
   });
-  if (status === "playing" && effectiveSection == null && !voiceIds) {
-    ex.hasPlayedFull = true;
-  }
+  if (withTonic && status === "playing") setDictationTonicPlaying(ex, true);
   // Kann die Lösung nicht klingen (stumm, nur Bass), bleibt der Erfolg auf der Bühne statt eines Mixer-Hinweises
   if (asSolution && status !== "playing") return status;
   handleCadenceDictationPlaybackStatus(ex, status, mode);
@@ -1096,6 +1102,24 @@ function playCadenceDictationHelp(ex = state.currentExercise) {
   return playCadenceDictationPassage(ex, { mode: helpMode, sectionIndex: sec, asHelp: !ex.entryResult });
 }
 
+/** Grundakkord im Satz der Aufgabe, für den Knopf und vor dem ersten Abspielen */
+function getCadenceDictationTonic(ex) {
+  const rootMidi = HARMONIC_DATA.roots[ex.keyCode]?.midi || 60;
+  const voiced = voiceCadenceProgression([ex.tonality === "minor" ? "i" : "I"], rootMidi)[0];
+  return voiced
+    ? { notes: voiced.midis.map(midiToNote), bass: midiToNote(voiced.bassMidi) }
+    : { notes: [midiToNote(rootMidi)], bass: midiToNote(rootMidi - 12) };
+}
+
+/** Wiedergabe beendet oder gestoppt: Markierung und Tonika-Anzeige löschen (aus updatePlayButtonUI) */
+function clearCadenceDictationMarks(ex) {
+  if (ex.playingStep == null && ex.playingSection == null && !ex.playingTonic) return;
+  ex.playingStep = null;
+  ex.playingSection = null;
+  setDictationTonicPlaying(ex, false);
+  renderCadenceDictationView({ ex });
+}
+
 function playCadenceDictationTonic(ex = state.currentExercise) {
   if (!ex || !ex.isCadenceDictation) return "invalid";
   stopPlayback({ preserveStage: true });
@@ -1110,20 +1134,17 @@ function playCadenceDictationTonic(ex = state.currentExercise) {
     return mix;
   }
   ex.mixWarning = null;
-  const rootMidi = HARMONIC_DATA.roots[ex.keyCode]?.midi || 60;
-  const tonicKey = ex.tonality === "minor" ? "i" : "I";
-  const voiced = voiceCadenceProgression([tonicKey], rootMidi)[0];
-  const notes = voiced ? voiced.midis.map(midiToNote) : [midiToNote(rootMidi)];
-  const bass = voiced ? midiToNote(voiced.bassMidi) : midiToNote(rootMidi - 12);
+  const { notes, bass } = getCadenceDictationTonic(ex);
   const id = audioEngine.playbackId;
   state.isPlaying = true;
   updatePlayButtonUI(true);
-  audioEngine.playStep(notes, 1.15, bass, "cadence", { exactVoices: true, guitarVoicing: false, legato: false });
+  audioEngine.playStep(notes, DICTATION_TONIC_SEC, bass, "cadence", { exactVoices: true, guitarVoicing: false, legato: false });
   audioEngine.registerTimer(() => {
     if (audioEngine.playbackId !== id) return;
     state.isPlaying = false;
     updatePlayButtonUI(false);
-  }, 1200);
+  }, DICTATION_TONIC_SEC * 1000);
+  setDictationTonicPlaying(ex, true);
   renderCadenceDictationStage(ex);
   return "playing";
 }
@@ -1423,6 +1444,8 @@ function renderCadenceDictationStage(ex) {
     return;
   }
 
+  if (ex.playingTonic) return showDictationTonicStage(ex);
+
   setCentralStageMode(state.isPlaying ? "stage-playing" : "stage-idle");
   updateStageMascot(state.isPlaying ? "listening" : "idle");
   if (sub) sub.textContent = metaSub;
@@ -1433,7 +1456,7 @@ function renderCadenceDictationStage(ex) {
   }
   if (desc) {
     desc.textContent = !ex.hasPlayedFull
-      ? tr("Höre zuerst Grundton und vollständige Folge, dann fülle alle Positionen.", "Listen to tonic and full sequence first, then fill all positions.")
+      ? tr("Abspielen: erst die Tonika, dann die ganze Folge.", "Play: first the tonic, then the whole progression.")
       : ex.activeField === "symbol"
         ? (ex.askInversion
           ? tr("Akkord und Stellung für die aktive Position wählen.", "Pick chord and inversion for the active position.")
@@ -1617,10 +1640,10 @@ function renderCadenceDictationView({ ex = state.currentExercise } = {}) {
         : tf("Position {p} wählen:", "Choose position {p}:", { p: ex.activePos + 1 });
   }
   if (tonicRow) tonicRow.classList.remove("hidden");
-  if (tonicLabel) tonicLabel.textContent = tr("Grundton", "Tonic");
+  if (tonicLabel) tonicLabel.textContent = tr("Tonika", "Tonic");
   if (tonicBtn) {
     tonicBtn.classList.remove("hidden");
-    tonicBtn.title = tr("Grundton abspielen", "Play tonic reference");
+    tonicBtn.title = tr("Tonika abspielen", "Play tonic chord");
   }
   if (repeatBtn) {
     const showSecBtn = ex.sectionCount > 1;
@@ -2050,7 +2073,7 @@ registerExerciseMode(CADENCE_DICT_MODE_ID, {
       ideaTitle: () => tr("Akkordfolgen mit Stellung & Außenstimmen notieren", "Notate progressions with inversions & outer voices"),
       ideaText: cadenceDictationHint,
       ideaMascotNote: () => tr(
-        "Höre erst den Grundton und die ganze Folge. Danach arbeitest du Position für Position ab.",
+        "Höre erst die Tonika und die ganze Folge. Danach arbeitest du Position für Position ab.",
         "Listen to the tonic and full progression first, then work through position by position."
       ),
       ideaSvg: buildCadenceDictationTutorialSvg,
@@ -2072,7 +2095,7 @@ registerExerciseMode(CADENCE_DICT_MODE_ID, {
       mode: "entry",
       listenTitle: () => tr("Schlusswendung anhören", "Listen to the cadence"),
       listenText: () => tr(
-        "Höre erst den Grundton und dann die beiden Schlussakkorde in C-Dur (Dominante → Tonika).",
+        "Höre erst die Tonika und dann die beiden Schlussakkorde in C-Dur (Dominante → Tonika).",
         "Listen to the tonic first, then the two cadence chords in C major (dominant → tonic)."
       ),
       actTitle: () => tr("Beide Symbole eintragen", "Enter both symbols"),
@@ -2085,7 +2108,7 @@ registerExerciseMode(CADENCE_DICT_MODE_ID, {
       playConfirmation: ex => playCadenceDictationPassage(ex, { mode: "full" })
     },
     scaffold: {
-      anchorText: () => tr("Erst Grundton und ganze Folge hören, dann Position für Position eintragen.", "Listen to tonic and full sequence first, then enter position by position."),
+      anchorText: () => tr("Erst Tonika und ganze Folge hören, dann Position für Position eintragen.", "Listen to tonic and full sequence first, then enter position by position."),
       tipText: () => tr("Nutze bei Bedarf die Hilfe für Bass oder Außenstimmen.", "Use the bass or outer-voices help if needed."),
       ahaText: () => tr("Stark! Vergleiche jetzt Satz, Bass und Oberstimme direkt miteinander.", "Great! Now compare full texture, bass and soprano directly.")
     }

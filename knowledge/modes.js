@@ -66,7 +66,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "میجر اسکیل کا چوتھا موڈ (گویا C میجر کو F سے شروع کرنا)",
       "ar": "النمط الرابع للسلم الكبير (مثل C كبير بدءاً من F)"
     }),
-    formula: "1 · 2 · 3 · #4 · 5 · 6 · 7",
+    formula: "1 · 2 · 3 · ♯4 · 5 · 6 · 7",
     steps: text({
       "de": "G – G – G – H – G – G – H",
       "en": "W – W – W – H – W – W – H",
@@ -80,16 +80,16 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "W – W – W – H – W – W – H"
     }),
     charNote: text({
-      "de": "Übermäßige Quarte (#4, z. B. fis über C)",
-      "en": "Augmented 4th (#4, e.g. F# over C)",
-      "fr": "Quarte augmentée (#4, ex. Fa♯ sur Do)",
-      "es": "Cuarta aumentada (#4, p. ej., Fa♯ sobre Do)",
-      "it": "Quarta aumentata (#4, es. Fa♯ su Do)",
-      "pl": "Podwyższona (zwiększona) kwarta (#4, np. Fis w C)",
-      "tr": "Artık dörtlü (#4, ör. Do üzerinde Fa♯)",
-      "uk": "Підвищена (збільшена) кварта (#4, напр. F# від C)",
-      "ur": "تیور ما / آگمینٹڈ 4th (#4، مثلاً C پر F#)",
-      "ar": "رابعة زائدة (#4، مثل F♯ فوق C)"
+      "de": "Übermäßige Quarte (♯4, z. B. fis über C)",
+      "en": "Augmented 4th (♯4, e.g. F# over C)",
+      "fr": "Quarte augmentée (♯4, ex. Fa♯ sur Do)",
+      "es": "Cuarta aumentada (♯4, p. ej., Fa♯ sobre Do)",
+      "it": "Quarta aumentata (♯4, es. Fa♯ su Do)",
+      "pl": "Podwyższona (zwiększona) kwarta (♯4, np. Fis w C)",
+      "tr": "Artık dörtlü (♯4, ör. Do üzerinde Fa♯)",
+      "uk": "Підвищена (збільшена) кварта (♯4, напр. F# від C)",
+      "ur": "تیور ما / آگمینٹڈ 4th (⁦♯4⁩، مثلاً C پر F#)",
+      "ar": "رابعة زائدة (⁦♯4⁩، مثل F♯ فوق C)"
     }),
     vamp: text({
       "de": "I – II (C – D)",
@@ -104,28 +104,28 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "I – II (C – D)"
     }),
     desc: text({
-      "de": "Der hellste aller sieben diatonischen Modi. Weil die #4 den kritischen „Avoid-Note“-Halbton über der Dur-Terz vermeidet, klingt Lydisch schwebend, traumhaft und grenzenlos – ganz ohne Erdungsschwere.",
-      "en": "Brightest of all seven diatonic modes. Lifting the 4th to #4 removes the classic half-step clash against the major 3rd — giving Lydian its weightless, dreamy, cinematic hover.",
-      "fr": "Le plus lumineux des sept modes diatoniques. Hausser la 4e note en #4 supprime le frottement de demi-ton contre la tierce majeure — donnant au Lydien son flottement onirique, suspendu et cinématographique.",
-      "es": "El más luminoso de los siete modos diatónicos. Subir la 4.ª nota a #4 elimina el roce de semitono contra la tercera mayor, lo que da al lidio su flotación onírica, suspendida y cinematográfica.",
-      "it": "Il più luminoso dei sette modi diatonici. Alzare il 4° grado a #4 elimina lo sfregamento di semitono con la terza maggiore, donando al lidio la sua leggerezza onirica, sospesa e cinematografica.",
-      "pl": "Najjaśniejszy ze wszystkich siedmiu trybów diatonicznych. Podwyższenie 4. stopnia na #4 znosi klasyczne półtonowe tarcie z tercją wielką — dając lidyjskiemu brzmieniu unoszący się, marzycielski i filmowy charakter.",
-      "tr": "Yedi diyatonik modun en parlağı. 4. dereceyi #4'e yükseltmek büyük üçlüyle yarım tonluk sürtünmeyi ortadan kaldırır; lidyene o düşsel, süzülen ve sinematik hafifliğini verir.",
-      "uk": "Найсвітліший із усіх семи діатонічних ладів. Підвищення 4-го ступеня до #4 знімає класичне півтонове зіткнення з великою терцією — даруючи лідійському ладу крилате, мрійливе, космічне ширяння.",
-      "ur": "ساتوں ڈایاٹونک موڈز میں سب سے روشن۔ فورتھ کو #4 پر اٹھانے سے تیسرے سُر کی قریبی ٹکر ختم ہو جاتی ہے — جو اسے خواب ناک اور فلمی بلندی دیتی ہے (جنوبی ایشیائی <em>کلیان</em> ٹھاٹ سے عین ہم آہنگ)۔",
-      "ar": "أكثر الأنماط الدياتونية السبعة إشراقاً. رفع الدرجة الرابعة إلى #4 يزيل الاحتكاك بنصف البُعد مع الثالثة الكبيرة، فيمنح النمط الليدي خفته الحالمة والطافية والسينمائية."
+      "de": "Der hellste aller sieben diatonischen Modi. Weil die ♯4 den kritischen „Avoid-Note“-Halbton über der Dur-Terz vermeidet, klingt Lydisch schwebend, traumhaft und grenzenlos – ganz ohne Erdungsschwere.",
+      "en": "Brightest of all seven diatonic modes. Lifting the 4th to ♯4 removes the classic half-step clash against the major 3rd — giving Lydian its weightless, dreamy, cinematic hover.",
+      "fr": "Le plus lumineux des sept modes diatoniques. Hausser la 4e note en ♯4 supprime le frottement de demi-ton contre la tierce majeure — donnant au Lydien son flottement onirique, suspendu et cinématographique.",
+      "es": "El más luminoso de los siete modos diatónicos. Subir la 4.ª nota a ♯4 elimina el roce de semitono contra la tercera mayor, lo que da al lidio su flotación onírica, suspendida y cinematográfica.",
+      "it": "Il più luminoso dei sette modi diatonici. Alzare il 4° grado a ♯4 elimina lo sfregamento di semitono con la terza maggiore, donando al lidio la sua leggerezza onirica, sospesa e cinematografica.",
+      "pl": "Najjaśniejszy ze wszystkich siedmiu trybów diatonicznych. Podwyższenie 4. stopnia na ♯4 znosi klasyczne półtonowe tarcie z tercją wielką — dając lidyjskiemu brzmieniu unoszący się, marzycielski i filmowy charakter.",
+      "tr": "Yedi diyatonik modun en parlağı. 4. dereceyi ♯4'e yükseltmek büyük üçlüyle yarım tonluk sürtünmeyi ortadan kaldırır; lidyene o düşsel, süzülen ve sinematik hafifliğini verir.",
+      "uk": "Найсвітліший із усіх семи діатонічних ладів. Підвищення 4-го ступеня до ♯4 знімає класичне півтонове зіткнення з великою терцією — даруючи лідійському ладу крилате, мрійливе, космічне ширяння.",
+      "ur": "ساتوں ڈایاٹونک موڈز میں سب سے روشن۔ فورتھ کو ⁦♯4⁩ پر اٹھانے سے تیسرے سُر کی قریبی ٹکر ختم ہو جاتی ہے — جو اسے خواب ناک اور فلمی بلندی دیتی ہے (جنوبی ایشیائی <em>کلیان</em> ٹھاٹ سے عین ہم آہنگ)۔",
+      "ar": "أكثر الأنماط الدياتونية السبعة إشراقاً. رفع الدرجة الرابعة إلى ⁦♯4⁩ يزيل الاحتكاك بنصف البُعد مع الثالثة الكبيرة، فيمنح النمط الليدي خفته الحالمة والطافية والسينمائية."
     }),
     usage: text({
-      "de": "<strong>Musikalische Funktion:</strong> Ideal für Filmmusik, Staunen und Sci-Fi (John Williams <em>E.T.</em>, <em>Die Simpsons</em>-Titelthema, Danny Elfman), virtuosen Rock (Joe Satriani, Steve Vai) sowie im Jazz über stehende Maj7(#11)-Akkorde.",
-      "en": "<strong>Musical Use:</strong> Huge favorite for wonder, sci-fi &amp; film scores (John Williams <em>E.T.</em>, <em>The Simpsons</em> theme, Danny Elfman), expressive shred guitar (Joe Satriani, Steve Vai), and hovering Maj7(#11) chords in jazz.",
-      "fr": "<strong>Usage musical :</strong> Très prisé pour l’émerveillement et la science-fiction au cinéma (John Williams <em>E.T.</em>, thème des <em>Simpson</em>, Danny Elfman), le rock instrumental (Joe Satriani, Steve Vai) et les accords flottants Maj7(#11) en jazz.",
-      "es": "<strong>Uso musical:</strong> Muy apreciado en el cine para el asombro y la ciencia ficción (John Williams <em>E.T.</em>, tema de <em>Los Simpson</em>, Danny Elfman), en el rock instrumental (Joe Satriani, Steve Vai) y en los acordes flotantes Maj7(#11) del jazz.",
-      "it": "<strong>Uso musicale:</strong> Amatissimo al cinema per stupore e fantascienza (John Williams <em>E.T.</em>, sigla de <em>I Simpson</em>, Danny Elfman), nel rock strumentale (Joe Satriani, Steve Vai) e sugli accordi sospesi Maj7(#11) del jazz.",
-      "pl": "<strong>W muzyce:</strong> Ulubieniec kompozytorów filmowych dla scen zachwytu i fantastyki (John Williams <em>E.T.</em>, temat <em>Simpsonów</em>, Danny Elfman), wirtuozów gitary (Joe Satriani, Steve Vai) oraz jazzmanów nad akordami Maj7(#11).",
-      "tr": "<strong>Müzikal kullanım:</strong> Sinemada hayranlık ve bilimkurgu için çok sevilir (John Williams <em>E.T.</em>, <em>The Simpsons</em> jeneriği, Danny Elfman), enstrümantal rock'ta (Joe Satriani, Steve Vai) ve cazdaki askılı Maj7(#11) akorlarında.",
-      "uk": "<strong>У музиці:</strong> Обожнюють кінокомпозитори для атмосфери дива й фантастики (Джон Вільямс <em>E.T.</em>, тема <em>Сімпсонів</em>, Денні Ельфман), гітаристи-віртуози (Джо Сатріані, Стів Вай) та джазмени над акордами Maj7(#11).",
-      "ur": "<strong>استعمال:</strong> حیرت، خلا اور فلم اسکورز (<em>E.T.</em>، <em>The Simpsons</em>)، راگ یمن/کلیان اور جاز Maj7(#11) کارڈز میں بے حد مقبول۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> مفضل بشدة في موسيقى الأفلام للدهشة والخيال العلمي (جون ويليامز <em>E.T.</em>، شارة <em>The Simpsons</em>، داني إلفمان)، وفي روك الجيتار التعبيري (جو ساترياني، ستيف فاي)، وفي تآلفات الجاز المعلقة Maj7(#11)."
+      "de": "<strong>Musikalische Funktion:</strong> Ideal für Filmmusik, Staunen und Sci-Fi (John Williams <em>E.T.</em>, <em>Die Simpsons</em>-Titelthema, Danny Elfman), virtuosen Rock (Joe Satriani, Steve Vai) sowie im Jazz über stehende Maj7(♯11)-Akkorde.",
+      "en": "<strong>Musical Use:</strong> Huge favorite for wonder, sci-fi &amp; film scores (John Williams <em>E.T.</em>, <em>The Simpsons</em> theme, Danny Elfman), expressive shred guitar (Joe Satriani, Steve Vai), and hovering Maj7(♯11) chords in jazz.",
+      "fr": "<strong>Usage musical :</strong> Très prisé pour l’émerveillement et la science-fiction au cinéma (John Williams <em>E.T.</em>, thème des <em>Simpson</em>, Danny Elfman), le rock instrumental (Joe Satriani, Steve Vai) et les accords flottants Maj7(♯11) en jazz.",
+      "es": "<strong>Uso musical:</strong> Muy apreciado en el cine para el asombro y la ciencia ficción (John Williams <em>E.T.</em>, tema de <em>Los Simpson</em>, Danny Elfman), en el rock instrumental (Joe Satriani, Steve Vai) y en los acordes flotantes Maj7(♯11) del jazz.",
+      "it": "<strong>Uso musicale:</strong> Amatissimo al cinema per stupore e fantascienza (John Williams <em>E.T.</em>, sigla de <em>I Simpson</em>, Danny Elfman), nel rock strumentale (Joe Satriani, Steve Vai) e sugli accordi sospesi Maj7(♯11) del jazz.",
+      "pl": "<strong>W muzyce:</strong> Ulubieniec kompozytorów filmowych dla scen zachwytu i fantastyki (John Williams <em>E.T.</em>, temat <em>Simpsonów</em>, Danny Elfman), wirtuozów gitary (Joe Satriani, Steve Vai) oraz jazzmanów nad akordami Maj7(♯11).",
+      "tr": "<strong>Müzikal kullanım:</strong> Sinemada hayranlık ve bilimkurgu için çok sevilir (John Williams <em>E.T.</em>, <em>The Simpsons</em> jeneriği, Danny Elfman), enstrümantal rock'ta (Joe Satriani, Steve Vai) ve cazdaki askılı Maj7(♯11) akorlarında.",
+      "uk": "<strong>У музиці:</strong> Обожнюють кінокомпозитори для атмосфери дива й фантастики (Джон Вільямс <em>E.T.</em>, тема <em>Сімпсонів</em>, Денні Ельфман), гітаристи-віртуози (Джо Сатріані, Стів Вай) та джазмени над акордами Maj7(♯11).",
+      "ur": "<strong>استعمال:</strong> حیرت، خلا اور فلم اسکورز (<em>E.T.</em>، <em>The Simpsons</em>)، راگ یمن/کلیان اور جاز Maj7(♯11) کارڈز میں بے حد مقبول۔",
+      "ar": "<strong>الاستخدام الموسيقي:</strong> مفضل بشدة في موسيقى الأفلام للدهشة والخيال العلمي (جون ويليامز <em>E.T.</em>، شارة <em>The Simpsons</em>، داني إلفمان)، وفي روك الجيتار التعبيري (جو ساترياني، ستيف فاي)، وفي تآلفات الجاز المعلقة Maj7(♯11)."
     }),
     notes: "C4,D4,E4,F#4,G4,A4,B4,C5",
     vampChords: [["C3", "E4", "G4", "B4"], ["D3", "F#4", "A4", "C5"]]
@@ -311,7 +311,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "میجر اسکیل کا پانچواں موڈ (گویا C میجر کو G سے شروع کرنا)",
       "ar": "النمط الخامس للسلم الكبير (مثل C كبير بدءاً من G)"
     }),
-    formula: "1 · 2 · 3 · 4 · 5 · 6 · b7",
+    formula: "1 · 2 · 3 · 4 · 5 · 6 · ♭7",
     steps: text({
       "de": "G – G – H – G – G – H – G",
       "en": "W – W – H – W – W – H – W",
@@ -325,40 +325,40 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "W – W – H – W – W – H – W"
     }),
     charNote: text({
-      "de": "Kleine Septime (b7, z. B. b über C)",
-      "en": "Flat 7th (b7, e.g. Bb over C)",
-      "fr": "Septième mineure (b7, ex. Si♭ sur Do)",
-      "es": "Séptima menor (b7, p. ej., Si♭ sobre Do)",
-      "it": "Settima minore (b7, es. Si♭ su Do)",
-      "pl": "Obniżona (mała) septyma (b7, np. B w skali od C)",
-      "tr": "Küçük yedili (b7, ör. Do üzerinde Si♭)",
-      "uk": "Низька (мала) септима (b7, напр. Bb від C)",
-      "ur": "کومل نی / فلیٹ سیونتھ (b7، مثلاً C پر Bb)",
-      "ar": "سابعة صغيرة (b7، مثل Bb فوق C)"
+      "de": "Kleine Septime (♭7, z. B. b über C)",
+      "en": "Flat 7th (♭7, e.g. Bb over C)",
+      "fr": "Septième mineure (♭7, ex. Si♭ sur Do)",
+      "es": "Séptima menor (♭7, p. ej., Si♭ sobre Do)",
+      "it": "Settima minore (♭7, es. Si♭ su Do)",
+      "pl": "Obniżona (mała) septyma (♭7, np. B w skali od C)",
+      "tr": "Küçük yedili (♭7, ör. Do üzerinde Si♭)",
+      "uk": "Низька (мала) септима (♭7, напр. Bb від C)",
+      "ur": "کومل نی / فلیٹ سیونتھ (⁦♭7⁩، مثلاً C پر Bb)",
+      "ar": "سابعة صغيرة (⁦♭7⁩، مثل Bb فوق C)"
     }),
     vamp: text({
-      "de": "I – bVII (C – Bb)",
-      "en": "I – bVII (C – Bb)",
-      "fr": "I – bVII (Do – Si♭)",
-      "es": "I – bVII (Do – Si♭)",
-      "it": "I – bVII (Do – Si♭)",
-      "pl": "I – bVII (C – B)",
-      "tr": "I – bVII (Do – Si♭)",
-      "uk": "I – bVII (C – Bb)",
-      "ur": "I – bVII (C – Bb)",
-      "ar": "I – bVII (C – Bb)"
+      "de": "I – ♭VII (C – Bb)",
+      "en": "I – ♭VII (C – Bb)",
+      "fr": "I – ♭VII (Do – Si♭)",
+      "es": "I – ♭VII (Do – Si♭)",
+      "it": "I – ♭VII (Do – Si♭)",
+      "pl": "I – ♭VII (C – B)",
+      "tr": "I – ♭VII (Do – Si♭)",
+      "uk": "I – ♭VII (C – Bb)",
+      "ur": "I – ♭VII (C – Bb)",
+      "ar": "I – ♭VII (C – Bb)"
     }),
     desc: text({
-      "de": "Ein Dur-Modus, dem der klassische aufwärts ziehende Leitton fehlt. Stattdessen bringt die kleine Septime b7 entspannten Blues-, Rock- und Groove-Charakter mit Vorwärtsdrang.",
-      "en": "A major mode that trades away the stiff classical leading tone for a relaxed b7 — bringing an immediate bluesy, swaggering rock groove.",
-      "fr": "Un mode majeur qui troque la sensible classique contre une b7 décontractée — insufflant aussitôt une couleur bluesy, rock et assurée.",
-      "es": "Un modo mayor que cambia la sensible clásica por una b7 relajada, lo que le da al instante un color bluesero, rockero y seguro de sí.",
-      "it": "Un modo maggiore che scambia la sensibile classica con una b7 rilassata, regalandogli all’istante una tinta blues, rock e sicura di sé.",
-      "pl": "Skala durowa, która zamieniła akademicki dźwięk prowadzący na swobodną b7 — od razu dodając bluesowego, zbuntowanego rockowego groovu.",
-      "tr": "Klasik yeden sesi rahat bir b7 ile değiştiren majör mod; bu dokunuş ona anında blues, rock ve özgüvenli bir hava kazandırır.",
-      "uk": "Мажорний лад, який проміняв строгий класичний ввідний тон на розслаблену b7 — миттєво додавши блюзового, зухвалого рокового качу.",
-      "ur": "ایسا میجر موڈ جو سخت کلاسیکی لیڈنگ ٹون چھوڑ کر آرام دہ b7 اپناتا ہے — جو فوری بلوز، صوفی لوک، کھماج ٹھاٹ اور راک گروو بناتا ہے۔",
-      "ar": "نمط كبير يستبدل النغمة الحساسة الكلاسيكية بسابعة صغيرة مريحة (b7)، فتضفي عليه فوراً روح البلوز والروك الواثق."
+      "de": "Ein Dur-Modus, dem der klassische aufwärts ziehende Leitton fehlt. Stattdessen bringt die kleine Septime ♭7 entspannten Blues-, Rock- und Groove-Charakter mit Vorwärtsdrang.",
+      "en": "A major mode that trades away the stiff classical leading tone for a relaxed ♭7 — bringing an immediate bluesy, swaggering rock groove.",
+      "fr": "Un mode majeur qui troque la sensible classique contre une ♭7 décontractée — insufflant aussitôt une couleur bluesy, rock et assurée.",
+      "es": "Un modo mayor que cambia la sensible clásica por una ♭7 relajada, lo que le da al instante un color bluesero, rockero y seguro de sí.",
+      "it": "Un modo maggiore che scambia la sensibile classica con una ♭7 rilassata, regalandogli all’istante una tinta blues, rock e sicura di sé.",
+      "pl": "Skala durowa, która zamieniła akademicki dźwięk prowadzący na swobodną ♭7 — od razu dodając bluesowego, zbuntowanego rockowego groovu.",
+      "tr": "Klasik yeden sesi rahat bir ♭7 ile değiştiren majör mod; bu dokunuş ona anında blues, rock ve özgüvenli bir hava kazandırır.",
+      "uk": "Мажорний лад, який проміняв строгий класичний ввідний тон на розслаблену ♭7 — миттєво додавши блюзового, зухвалого рокового качу.",
+      "ur": "ایسا میجر موڈ جو سخت کلاسیکی لیڈنگ ٹون چھوڑ کر آرام دہ ⁦♭7⁩ اپناتا ہے — جو فوری بلوز، صوفی لوک، کھماج ٹھاٹ اور راک گروو بناتا ہے۔",
+      "ar": "نمط كبير يستبدل النغمة الحساسة الكلاسيكية بسابعة صغيرة مريحة (⁦♭7⁩)، فتضفي عليه فوراً روح البلوز والروك الواثق."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Dominierender Modus in Classic Rock, Funk, Folk und Reggae (Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) und Pflicht-Skala im Jazz über Dominantseptakkorde (V7).",
@@ -439,7 +439,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "میجر اسکیل کا دوسرا موڈ (گویا C میجر کو D سے شروع کرنا)",
       "ar": "النمط الثاني للسلم الكبير (مثل C كبير بدءاً من D)"
     }),
-    formula: "1 · 2 · b3 · 4 · 5 · 6 · b7",
+    formula: "1 · 2 · ♭3 · 4 · 5 · 6 · ♭7",
     steps: text({
       "de": "G – H – G – G – G – H – G",
       "en": "W – H – W – W – W – H – W",
@@ -461,8 +461,8 @@ registerData("MODES_ENCYCLOPEDIA", [
       "pl": "Podwyższony wielki VI stopień w molu (♮6, np. A w C-doryckiej)",
       "tr": "Minörde doğal büyük altılı (♮6, ör. Do üzerinde La)",
       "uk": "Підвищений великий VI ступінь у мінорі (♮6, напр. A від C)",
-      "ur": "مائنر کے اندر شدھ دھا / میجر 6th (♮6، مثلاً C پر A)",
-      "ar": "سادسة كبيرة طبيعية داخل الصغير (♮6، مثل A فوق C)"
+      "ur": "مائنر کے اندر شدھ دھا / میجر 6th (⁦♮6⁩، مثلاً C پر A)",
+      "ar": "سادسة كبيرة طبيعية داخل الصغير (⁦♮6⁩، مثل A فوق C)"
     }),
     vamp: text({
       "de": "i – IV (Cm – F)",
@@ -485,8 +485,8 @@ registerData("MODES_ENCYCLOPEDIA", [
       "pl": "Dokładnie pośrodku skali jasności: tercja mała i mała septyma rozjaśnione ciepłą wielką sekstą (♮6). Stylowy, elegancki, bez ciężkiego patosu — czysty ruch naprzód.",
       "tr": "Parlaklık spektrumunun tam ortasında: ruh dolu bir büyük altılıyla (♮6) aydınlanan küçük üçlü ve küçük yedili. Zarif, akıcı, asla ağlak değil: saf hareket.",
       "uk": "Рівно посередині шкали яскравості: мала терція й низька септима, осяяні теплою великою секстою (♮6). Стильний, прохолодний, без зайвого трагізму — чистий рух уперед.",
-      "ur": "چمک کے بالکل وسط میں: کومل گا (b3) اور کومل نی (b7) کو روح پرور شدھ دھا (♮6) روشن کر دیتا ہے۔ پُرخلوص، اسٹائلش اور آگے بڑھنے والا (پاکستانی کافی و صوفی رنگ کے نہایت قریب)۔",
-      "ar": "في منتصف طيف الإشراق تماماً: ثالثة صغيرة وسابعة صغيرة تضيئهما سادسة كبيرة مفعمة بالروح (♮6). أنيق ومتدفق دون مأساوية مفرطة: حركة خالصة للأمام."
+      "ur": "چمک کے بالکل وسط میں: کومل گا (⁦♭3⁩) اور کومل نی (⁦♭7⁩) کو روح پرور شدھ دھا (⁦♮6⁩) روشن کر دیتا ہے۔ پُرخلوص، اسٹائلش اور آگے بڑھنے والا (پاکستانی کافی و صوفی رنگ کے نہایت قریب)۔",
+      "ar": "في منتصف طيف الإشراق تماماً: ثالثة صغيرة وسابعة صغيرة تضيئهما سادسة كبيرة مفعمة بالروح (⁦♮6⁩). أنيق ومتدفق دون مأساوية مفرطة: حركة خالصة للأمام."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Der unangefochtene Favorit für Funk, Soul, Modal-Jazz und Progressive Rock (Miles Davis <em>So What</em>, Santana <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) sowie keltische Folk-Balladen.",
@@ -567,7 +567,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "میجر اسکیل کا چھٹا موڈ (گویا C میجر کو A سے شروع کرنا)",
       "ar": "النمط السادس للسلم الكبير (مثل C كبير بدءاً من A)"
     }),
-    formula: "1 · 2 · b3 · 4 · 5 · b6 · b7",
+    formula: "1 · 2 · ♭3 · 4 · 5 · ♭6 · ♭7",
     steps: text({
       "de": "G – H – G – G – H – G – G",
       "en": "W – H – W – W – H – W – W",
@@ -581,52 +581,52 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "W – H – W – W – H – W – W"
     }),
     charNote: text({
-      "de": "Kleine Sexte (b6, z. B. as) + kleine Septime (b7)",
-      "en": "Minor 6th (b6, e.g. Ab) + minor 7th (b7)",
-      "fr": "Sixte mineure (b6, ex. La♭) + Septième mineure (b7)",
-      "es": "Sexta menor (b6, p. ej., La♭) + séptima menor (b7)",
-      "it": "Sesta minore (b6, es. La♭) + settima minore (b7)",
-      "pl": "Seksta mała (b6, np. As) + septyma mała (b7)",
-      "tr": "Küçük altılı (b6, ör. La♭) + küçük yedili (b7)",
-      "uk": "Мала секста (b6, напр. Ab) + мала септима (b7)",
-      "ur": "کومل دھا / مائنر 6th (b6، مثلاً Ab) + b7",
-      "ar": "سادسة صغيرة (b6، مثل Ab) + سابعة صغيرة (b7)"
+      "de": "Kleine Sexte (♭6, z. B. as) + kleine Septime (♭7)",
+      "en": "Minor 6th (♭6, e.g. Ab) + minor 7th (♭7)",
+      "fr": "Sixte mineure (♭6, ex. La♭) + Septième mineure (♭7)",
+      "es": "Sexta menor (♭6, p. ej., La♭) + séptima menor (♭7)",
+      "it": "Sesta minore (♭6, es. La♭) + settima minore (♭7)",
+      "pl": "Seksta mała (♭6, np. As) + septyma mała (♭7)",
+      "tr": "Küçük altılı (♭6, ör. La♭) + küçük yedili (♭7)",
+      "uk": "Мала секста (♭6, напр. Ab) + мала септима (♭7)",
+      "ur": "کومل دھا / مائنر 6th (⁦♭6⁩، مثلاً Ab) + ⁦♭7⁩",
+      "ar": "سادسة صغيرة (⁦♭6⁩، مثل Ab) + سابعة صغيرة (⁦♭7⁩)"
     }),
     vamp: text({
-      "de": "i – bVI – bVII (Cm – Ab – Bb)",
-      "en": "i – bVI – bVII (Cm – Ab – Bb)",
-      "fr": "i – bVI – bVII (Dom – La♭ – Si♭)",
-      "es": "i – bVI – bVII (Dom – La♭ – Si♭)",
-      "it": "i – bVI – bVII (Do m – La♭ – Si♭)",
-      "pl": "i – bVI – bVII (Cm – As – B)",
-      "tr": "i – bVI – bVII (Dom – La♭ – Si♭)",
-      "uk": "i – bVI – bVII (Cm – Ab – Bb)",
-      "ur": "i – bVI – bVII (Cm – Ab – Bb)",
-      "ar": "i – bVI – bVII (Cm – Ab – Bb)"
+      "de": "i – ♭VI – ♭VII (Cm – Ab – Bb)",
+      "en": "i – ♭VI – ♭VII (Cm – Ab – Bb)",
+      "fr": "i – ♭VI – ♭VII (Dom – La♭ – Si♭)",
+      "es": "i – ♭VI – ♭VII (Dom – La♭ – Si♭)",
+      "it": "i – ♭VI – ♭VII (Do m – La♭ – Si♭)",
+      "pl": "i – ♭VI – ♭VII (Cm – As – B)",
+      "tr": "i – ♭VI – ♭VII (Dom – La♭ – Si♭)",
+      "uk": "i – ♭VI – ♭VII (Cm – Ab – Bb)",
+      "ur": "i – ♭VI – ♭VII (Cm – Ab – Bb)",
+      "ar": "i – ♭VI – ♭VII (Cm – Ab – Bb)"
     }),
     desc: text({
-      "de": "Unser natürliches Moll. Durch die abgedunkelte kleine Sexte (b6) über der Quinte entsteht sofort Weite, Pathos, Sehnsucht oder epische Nachdenklichkeit.",
-      "en": "Natural minor. Darkening the 6th to b6 just a half step above the 5th creates sweeping pathos, drama, and deeply tender longing.",
-      "fr": "Le mineur naturel. Abaisser la 6te à un demi-ton au-dessus de la quinte (b6) libère pathos, ampleur dramatique et nostalgie tendre.",
-      "es": "El menor natural. Bajar la 6.ª a un semitono por encima de la quinta (b6) libera patetismo, amplitud dramática y nostalgia tierna.",
-      "it": "Il minore naturale. Abbassare la 6ª a un semitono sopra la quinta (b6) sprigiona pathos, respiro drammatico e tenera nostalgia.",
-      "pl": "Naturalna skala molowa. Obniżenie VI stopnia do b6 zaledwie o półton nad kwintą daje szlachetną głębię, dramatyzm i szczerą liryczną zadumę.",
-      "tr": "Doğal minör. 6. dereceyi beşlinin bir yarım ton üstüne indirmek (b6) duygu yoğunluğu, dramatik nefes ve yumuşak bir nostalji uyandırır.",
-      "uk": "Природний мінор. Пониження VI ступеня до b6 усього на півтон над квінтою народжує благородний пафос, драматизм і щиру ліричну тугу.",
-      "ur": "فطری مائنر اسکیل۔ 5ویں سے صرف آدھا قدم اوپر کومل دھا (b6) گہرا سوز، المیہ اور تڑپ پیدا کرتا ہے۔",
-      "ar": "السلم الصغير الطبيعي. خفض الدرجة السادسة إلى b6 فوق الخامسة بنصف بُعد يولّد كثافة عاطفية ونفساً درامياً وحنيناً رقيقاً."
+      "de": "Unser natürliches Moll. Durch die abgedunkelte kleine Sexte (♭6) über der Quinte entsteht sofort Weite, Pathos, Sehnsucht oder epische Nachdenklichkeit.",
+      "en": "Natural minor. Darkening the 6th to ♭6 just a half step above the 5th creates sweeping pathos, drama, and deeply tender longing.",
+      "fr": "Le mineur naturel. Abaisser la 6te à un demi-ton au-dessus de la quinte (♭6) libère pathos, ampleur dramatique et nostalgie tendre.",
+      "es": "El menor natural. Bajar la 6.ª a un semitono por encima de la quinta (♭6) libera patetismo, amplitud dramática y nostalgia tierna.",
+      "it": "Il minore naturale. Abbassare la 6ª a un semitono sopra la quinta (♭6) sprigiona pathos, respiro drammatico e tenera nostalgia.",
+      "pl": "Naturalna skala molowa. Obniżenie VI stopnia do ♭6 zaledwie o półton nad kwintą daje szlachetną głębię, dramatyzm i szczerą liryczną zadumę.",
+      "tr": "Doğal minör. 6. dereceyi beşlinin bir yarım ton üstüne indirmek (♭6) duygu yoğunluğu, dramatik nefes ve yumuşak bir nostalji uyandırır.",
+      "uk": "Природний мінор. Пониження VI ступеня до ♭6 усього на півтон над квінтою народжує благородний пафос, драматизм і щиру ліричну тугу.",
+      "ur": "فطری مائنر اسکیل۔ 5ویں سے صرف آدھا قدم اوپر کومل دھا (⁦♭6⁩) گہرا سوز، المیہ اور تڑپ پیدا کرتا ہے۔",
+      "ar": "السلم الصغير الطبيعي. خفض الدرجة السادسة إلى ⁦♭6⁩ فوق الخامسة بنصف بُعد يولّد كثافة عاطفية ونفساً درامياً وحنيناً رقيقاً."
     }),
     usage: text({
-      "de": "<strong>Musikalische Funktion:</strong> Allgegenwärtig in Rockballaden, Pop-Mollstücken (Adele, <em>All Along the Watchtower</em>), R&B und dramatischer Filmmusik. Im Gegensatz zu Dorisch zieht b6 gefühlvoll abwärts zur Quinte.",
-      "en": "<strong>Musical Use:</strong> Everywhere in rock ballads, pop minor anthems (Adele, <em>All Along the Watchtower</em>), R&amp;B, and epic movie trailers. Unlike Dorian’s bright ♮6, b6 sighs gently down into the 5th.",
-      "fr": "<strong>Usage musical :</strong> Omniprésent dans les ballades rock, la pop en mineur (Adele, <em>All Along the Watchtower</em>), le R&amp;B et les bandes-annonces épiques. Contrairement à la ♮6 dorienne, la b6 soupire doucement vers la quinte.",
-      "es": "<strong>Uso musical:</strong> Omnipresente en las baladas de rock, el pop en menor (Adele, <em>All Along the Watchtower</em>), el R&amp;B y los tráileres épicos. A diferencia de la ♮6 dórica, la b6 suspira suavemente hacia la quinta.",
-      "it": "<strong>Uso musicale:</strong> Onnipresente nelle ballate rock, nel pop in minore (Adele, <em>All Along the Watchtower</em>), nell’R&amp;B e nei trailer epici. A differenza della ♮6 dorica, la b6 sospira dolcemente verso la quinta.",
-      "pl": "<strong>W muzyce:</strong> Wszechobecna w balladach rockowych, hitach pop (Adele, <em>All Along the Watchtower</em>), R&B i zwiastunach filmowych. W przeciwieństwie do jasnej doryckiej ♮6, eolska b6 miękko opada wzdychając do kwinty.",
-      "tr": "<strong>Müzikal kullanım:</strong> Rock baladlarında, minör popta (Adele, <em>All Along the Watchtower</em>), R&amp;B'de ve epik fragmanlarda her yerde. Doryen ♮6'nın aksine b6 yumuşakça beşliye doğru iç çeker.",
-      "uk": "<strong>У музиці:</strong> Скрізь у рок-баладах, поп-хітах (Адель, <em>All Along the Watchtower</em>), R&B та епічних трейлерах. На відміну від ясної дорійської ♮6, мінорна b6 ніжно зітхає вниз у квінту.",
+      "de": "<strong>Musikalische Funktion:</strong> Allgegenwärtig in Rockballaden, Pop-Mollstücken (Adele, <em>All Along the Watchtower</em>), R&B und dramatischer Filmmusik. Im Gegensatz zu Dorisch zieht ♭6 gefühlvoll abwärts zur Quinte.",
+      "en": "<strong>Musical Use:</strong> Everywhere in rock ballads, pop minor anthems (Adele, <em>All Along the Watchtower</em>), R&amp;B, and epic movie trailers. Unlike Dorian’s bright ♮6, ♭6 sighs gently down into the 5th.",
+      "fr": "<strong>Usage musical :</strong> Omniprésent dans les ballades rock, la pop en mineur (Adele, <em>All Along the Watchtower</em>), le R&amp;B et les bandes-annonces épiques. Contrairement à la ♮6 dorienne, la ♭6 soupire doucement vers la quinte.",
+      "es": "<strong>Uso musical:</strong> Omnipresente en las baladas de rock, el pop en menor (Adele, <em>All Along the Watchtower</em>), el R&amp;B y los tráileres épicos. A diferencia de la ♮6 dórica, la ♭6 suspira suavemente hacia la quinta.",
+      "it": "<strong>Uso musicale:</strong> Onnipresente nelle ballate rock, nel pop in minore (Adele, <em>All Along the Watchtower</em>), nell’R&amp;B e nei trailer epici. A differenza della ♮6 dorica, la ♭6 sospira dolcemente verso la quinta.",
+      "pl": "<strong>W muzyce:</strong> Wszechobecna w balladach rockowych, hitach pop (Adele, <em>All Along the Watchtower</em>), R&B i zwiastunach filmowych. W przeciwieństwie do jasnej doryckiej ♮6, eolska ♭6 miękko opada wzdychając do kwinty.",
+      "tr": "<strong>Müzikal kullanım:</strong> Rock baladlarında, minör popta (Adele, <em>All Along the Watchtower</em>), R&amp;B'de ve epik fragmanlarda her yerde. Doryen ♮6'nın aksine ♭6 yumuşakça beşliye doğru iç çeker.",
+      "uk": "<strong>У музиці:</strong> Скрізь у рок-баладах, поп-хітах (Адель, <em>All Along the Watchtower</em>), R&B та епічних трейлерах. На відміну від ясної дорійської ♮6, мінорна ♭6 ніжно зітхає вниз у квінту.",
       "ur": "<strong>استعمال:</strong> راک بیلڈز، پاپ مائنر گیت (ایڈیل)، R&B اور غزلیہ/فلمی جذباتی دھنیں۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> حاضر في كل مكان في بالادات الروك وأغاني البوب الصغيرة (أديل، <em>All Along the Watchtower</em>) والـ R&amp;B ومقاطع الأفلام الملحمية. بخلاف ♮6 المشرقة في الدوري، تتنهد b6 برقة نحو الخامسة."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> حاضر في كل مكان في بالادات الروك وأغاني البوب الصغيرة (أديل، <em>All Along the Watchtower</em>) والـ R&amp;B ومقاطع الأفلام الملحمية. بخلاف ⁦♮6⁩ المشرقة في الدوري، تتنهد ⁦♭6⁩ برقة نحو الخامسة."
     }),
     notes: "C4,D4,Eb4,F4,G4,Ab4,Bb4,C5",
     vampChords: [["C3", "Eb4", "G4"], ["Ab3", "C4", "Eb4"], ["Bb3", "D4", "F4"]]
@@ -695,7 +695,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "میجر اسکیل کا تیسرا موڈ (گویا C میجر کو E سے شروع کرنا)",
       "ar": "النمط الثالث للسلم الكبير (مثل C كبير بدءاً من E)"
     }),
-    formula: "1 · b2 · b3 · 4 · 5 · b6 · b7",
+    formula: "1 · ♭2 · ♭3 · 4 · 5 · ♭6 · ♭7",
     steps: text({
       "de": "H – G – G – G – H – G – G",
       "en": "H – W – W – W – H – W – W",
@@ -709,40 +709,40 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "H – W – W – W – H – W – W"
     }),
     charNote: text({
-      "de": "Kleine Sekunde direkt am Anfang (b2, z. B. des → c)",
-      "en": "Minor 2nd right above the root (b2, e.g. Db → C)",
-      "fr": "Seconde mineure juste au-dessus du tonique (b2, ex. Ré♭ → Do)",
-      "es": "Segunda menor justo por encima de la tónica (b2, p. ej., Re♭ → Do)",
-      "it": "Seconda minore subito sopra la tonica (b2, es. Re♭ → Do)",
-      "pl": "Sekunda mała zaraz nad toniką (b2, np. Des → C)",
-      "tr": "Toniğin hemen üstündeki küçük ikili (b2, ör. Re♭ → Do)",
-      "uk": "Мала секунда одразу над тонікою (b2, напр. Db → C)",
-      "ur": "جڑ کے عین اوپر کومل رے / مائنر 2nd (b2، مثلاً Db → C)",
-      "ar": "ثانية صغيرة فوق القرار مباشرة (b2، مثل Db → C)"
+      "de": "Kleine Sekunde direkt am Anfang (♭2, z. B. des → c)",
+      "en": "Minor 2nd right above the root (♭2, e.g. Db → C)",
+      "fr": "Seconde mineure juste au-dessus du tonique (♭2, ex. Ré♭ → Do)",
+      "es": "Segunda menor justo por encima de la tónica (♭2, p. ej., Re♭ → Do)",
+      "it": "Seconda minore subito sopra la tonica (♭2, es. Re♭ → Do)",
+      "pl": "Sekunda mała zaraz nad toniką (♭2, np. Des → C)",
+      "tr": "Toniğin hemen üstündeki küçük ikili (♭2, ör. Re♭ → Do)",
+      "uk": "Мала секунда одразу над тонікою (♭2, напр. Db → C)",
+      "ur": "جڑ کے عین اوپر کومل رے / مائنر 2nd (⁦♭2⁩، مثلاً Db → C)",
+      "ar": "ثانية صغيرة فوق القرار مباشرة (⁦♭2⁩، مثل Db → C)"
     }),
     vamp: text({
-      "de": "i – bII (Cm – Db)",
-      "en": "i – bII (Cm – Db)",
-      "fr": "i – bII (Dom – Ré♭)",
-      "es": "i – bII (Dom – Re♭)",
-      "it": "i – bII (Do m – Re♭)",
-      "pl": "i – bII (Cm – Des)",
-      "tr": "i – bII (Dom – Re♭)",
-      "uk": "i – bII (Cm – Db)",
-      "ur": "i – bII (Cm – Db)",
-      "ar": "i – bII (Cm – Db)"
+      "de": "i – ♭II (Cm – Db)",
+      "en": "i – ♭II (Cm – Db)",
+      "fr": "i – ♭II (Dom – Ré♭)",
+      "es": "i – ♭II (Dom – Re♭)",
+      "it": "i – ♭II (Do m – Re♭)",
+      "pl": "i – ♭II (Cm – Des)",
+      "tr": "i – ♭II (Dom – Re♭)",
+      "uk": "i – ♭II (Cm – Db)",
+      "ur": "i – ♭II (Cm – Db)",
+      "ar": "i – ♭II (Cm – Db)"
     }),
     desc: text({
-      "de": "Ein Halbtonschritt direkt über dem Grundton sorgt für sofortige Spannung, Geheimnis und spanisch-orientalisches Temperament. Die b2 fällt magnetisch in den Grundton zurück.",
-      "en": "Placing a sharp half-step crunch right above the tonic produces immediate mystery and Spanish-Middle Eastern flair. That b2 leans straight back down onto the root.",
-      "fr": "Placer un frottement d’un seul demi-ton au-dessus de la tonique engendre aussitôt mystère et couleur hispano-orientale. Cette b2 penche irrésistiblement vers la fondamentale.",
-      "es": "Colocar un roce de un solo semitono por encima de la tónica genera al instante misterio y un color hispano-oriental. Esa b2 se inclina de forma irresistible hacia la fundamental.",
-      "it": "Collocare una frizione di un solo semitono sopra la tonica crea all’istante mistero e una sfumatura ispano-orientale. Quella b2 si inclina in modo irresistibile verso la fondamentale.",
-      "pl": "Ostry półton położony tuż nad dźwiękiem podstawowym błyskawicznie wprowadza klimat tajemnicy i hiszpańsko-bliskowschodniego żaru. Ta b2 przyciąga jak magnes z powrotem do toniki.",
-      "tr": "Toniğin hemen bir yarım ton üstüne sürtünme koymak anında gizem ve İspanyol-Doğu esintisi yaratır. O b2 karşı konulmaz biçimde kök sese doğru eğilir.",
-      "uk": "Гострий півтон одразу над основним тоном миттєво дає атмосферу таємниці та іспансько-близькосхідного колориту. Ця b2 наче магнітом тягне назад у тоніку.",
+      "de": "Ein Halbtonschritt direkt über dem Grundton sorgt für sofortige Spannung, Geheimnis und spanisch-orientalisches Temperament. Die ♭2 fällt magnetisch in den Grundton zurück.",
+      "en": "Placing a sharp half-step crunch right above the tonic produces immediate mystery and Spanish-Middle Eastern flair. That ♭2 leans straight back down onto the root.",
+      "fr": "Placer un frottement d’un seul demi-ton au-dessus de la tonique engendre aussitôt mystère et couleur hispano-orientale. Cette ♭2 penche irrésistiblement vers la fondamentale.",
+      "es": "Colocar un roce de un solo semitono por encima de la tónica genera al instante misterio y un color hispano-oriental. Esa ♭2 se inclina de forma irresistible hacia la fundamental.",
+      "it": "Collocare una frizione di un solo semitono sopra la tonica crea all’istante mistero e una sfumatura ispano-orientale. Quella ♭2 si inclina in modo irresistibile verso la fondamentale.",
+      "pl": "Ostry półton położony tuż nad dźwiękiem podstawowym błyskawicznie wprowadza klimat tajemnicy i hiszpańsko-bliskowschodniego żaru. Ta ♭2 przyciąga jak magnes z powrotem do toniki.",
+      "tr": "Toniğin hemen bir yarım ton üstüne sürtünme koymak anında gizem ve İspanyol-Doğu esintisi yaratır. O ♭2 karşı konulmaz biçimde kök sese doğru eğilir.",
+      "uk": "Гострий півтон одразу над основним тоном миттєво дає атмосферу таємниці та іспансько-близькосхідного колориту. Ця ♭2 наче магнітом тягне назад у тоніку.",
       "ur": "ٹانک کے عین اوپر آدھے قدم کا کھنچاؤ فوری مشرقی، اندلسی اور بھیرویں جیسا پُراسرار جادو پیدا کرتا ہے جو سیدھا گھر (C) پر اترتا ہے۔",
-      "ar": "وضع احتكاك نصف بُعد مباشرة فوق درجة القرار يخلق فوراً غموضاً ونكهة إسبانية-شرقية. وتميل تلك الـ b2 بقوة لا تقاوم للهبوط نحو النغمة الأساسية."
+      "ar": "وضع احتكاك نصف بُعد مباشرة فوق درجة القرار يخلق فوراً غموضاً ونكهة إسبانية-شرقية. وتميل تلك الـ ⁦♭2⁩ بقوة لا تقاوم للهبوط نحو النغمة الأساسية."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Herzstück von Flamenco (dort oft mit Dur-Terz als <em>Phrygisch-Dominant</em>), Heavy Metal / Djent (Metallica), Dark-Trap-Beats und spannungsreichen Film-Thrillern.",
@@ -823,7 +823,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "میجر اسکیل کا ساتواں موڈ (گویا C میجر کو B سے شروع کرنا)",
       "ar": "النمط السابع للسلم الكبير (مثل C كبير بدءاً من B)"
     }),
-    formula: "1 · b2 · b3 · 4 · b5 · b6 · b7",
+    formula: "1 · ♭2 · ♭3 · 4 · ♭5 · ♭6 · ♭7",
     steps: text({
       "de": "H – G – G – H – G – G – G",
       "en": "H – W – W – H – W – W – W",
@@ -837,40 +837,40 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "H – W – W – H – W – W – W"
     }),
     charNote: text({
-      "de": "Verminderte Quinte (b5, z. B. ges) + b2",
-      "en": "Diminished 5th (b5, e.g. Gb) + b2",
-      "fr": "Quinte diminuée (b5, ex. Sol♭) + b2",
-      "es": "Quinta disminuida (b5, p. ej., Sol♭) + b2",
-      "it": "Quinta diminuita (b5, es. Sol♭) + b2",
-      "pl": "Kwinta zmniejszona (b5, np. Ges) + b2",
-      "tr": "Eksik beşli (b5, ör. Sol♭) + b2",
-      "uk": "Зменшена квінта (b5, напр. Gb) + b2",
-      "ur": "ڈِمنشڈ ففتھ (b5، مثلاً Gb) + کومل رے (b2)",
-      "ar": "خامسة ناقصة (b5، مثل Gb) + b2"
+      "de": "Verminderte Quinte (♭5, z. B. ges) + ♭2",
+      "en": "Diminished 5th (♭5, e.g. Gb) + ♭2",
+      "fr": "Quinte diminuée (♭5, ex. Sol♭) + ♭2",
+      "es": "Quinta disminuida (♭5, p. ej., Sol♭) + ♭2",
+      "it": "Quinta diminuita (♭5, es. Sol♭) + ♭2",
+      "pl": "Kwinta zmniejszona (♭5, np. Ges) + ♭2",
+      "tr": "Eksik beşli (♭5, ör. Sol♭) + ♭2",
+      "uk": "Зменшена квінта (♭5, напр. Gb) + ♭2",
+      "ur": "ڈِمنشڈ ففتھ (⁦♭5⁩، مثلاً Gb) + کومل رے (⁦♭2⁩)",
+      "ar": "خامسة ناقصة (⁦♭5⁩، مثل Gb) + ⁦♭2⁩"
     }),
     vamp: text({
-      "de": "iø7 – bII (Cm7b5 – Db)",
-      "en": "iø7 – bII (Cm7b5 – Db)",
-      "fr": "iø7 – bII (Dom7b5 – Ré♭)",
-      "es": "iø7 – bII (Dom7b5 – Re♭)",
-      "it": "iø7 – bII (Do m7b5 – Re♭)",
-      "pl": "iø7 – bII (Cm7b5 – Des)",
-      "tr": "iø7 – bII (Dom7b5 – Re♭)",
-      "uk": "iø7 – bII (Cm7b5 – Db)",
-      "ur": "iø7 – bII (Cm7b5 – Db)",
-      "ar": "iø7 – bII (Cm7b5 – Db)"
+      "de": "iø7 – ♭II (Cm7♭5 – Db)",
+      "en": "iø7 – ♭II (Cm7♭5 – Db)",
+      "fr": "iø7 – ♭II (Dom7♭5 – Ré♭)",
+      "es": "iø7 – ♭II (Dom7♭5 – Re♭)",
+      "it": "iø7 – ♭II (Do m7♭5 – Re♭)",
+      "pl": "iø7 – ♭II (Cm7♭5 – Des)",
+      "tr": "iø7 – ♭II (Dom7♭5 – Re♭)",
+      "uk": "iø7 – ♭II (Cm7♭5 – Db)",
+      "ur": "iø7 – ♭II (Cm7♭5 – Db)",
+      "ar": "iø7 – ♭II (Cm7♭5 – Db)"
     }),
     desc: text({
-      "de": "Der einzige diatonische Modus ohne reine Quinte über dem Grundton. Statt Ruhe bildet der Grundakkord einen verminderten Dreiklang / halbverminderten m7b5-Klang voller Reibung.",
-      "en": "The sole diatonic mode lacking a stable Perfect 5th above its root. Instead, the tonic triad itself is diminished / half-diminished (m7b5), brimming with restlessness.",
-      "fr": "Le seul mode diatonique privé d’une quinte juste stable sur sa fondamentale. À la place, la triade tonique elle-même est diminuée / demi-diminuée (m7b5), chargée de fébrilité.",
-      "es": "El único modo diatónico sin una quinta justa estable sobre su fundamental. En su lugar, la propia tríada de tónica es disminuida / semidisminuida (m7b5), cargada de inquietud.",
-      "it": "L’unico modo diatonico privo di una quinta giusta stabile sulla propria fondamentale. Al suo posto, la stessa triade di tonica è diminuita / semidiminuita (m7b5), carica di inquietudine.",
-      "pl": "Jedyna skala diatoniczna pozbawiona stabilnej kwinty czystej nad toniką. Sam akord toniki jest zmniejszony lub półzmniejszony (m7b5), dając wrażenie braku gruntu pod stopami.",
-      "tr": "Kendi kök sesi üzerinde kararlı bir tam beşlisi bulunmayan tek diyatonik mod. Bunun yerine tonik akorunun kendisi eksik / yarı eksiktir (m7b5) ve tedirginlikle yüklüdür.",
-      "uk": "Єдиний діатонічний лад без стійкої чистої квінти над тонікою. Сам тонічний акорд виходить зменшеним або напівзменшеним (m7b5), сповненим тривожної невагомості.",
-      "ur": "واحد ڈایاٹونک موڈ جس میں جڑ سے خالص پرفیکٹ ففتھ نہیں ہوتا۔ خود ٹانک کارڈ بھی ہاف ڈِمنشڈ (m7b5) ہوتا ہے، جو مسلسل بے چینی رکھتا ہے۔",
-      "ar": "النمط الدياتوني الوحيد الذي يفتقر إلى خامسة تامة مستقرة فوق نغمته الأساسية. بدلاً من ذلك يكون تآلف القرار نفسه ناقصاً أو نصف ناقص (m7b5) ومشحوناً بالقلق."
+      "de": "Der einzige diatonische Modus ohne reine Quinte über dem Grundton. Statt Ruhe bildet der Grundakkord einen verminderten Dreiklang / halbverminderten m7♭5-Klang voller Reibung.",
+      "en": "The sole diatonic mode lacking a stable Perfect 5th above its root. Instead, the tonic triad itself is diminished / half-diminished (m7♭5), brimming with restlessness.",
+      "fr": "Le seul mode diatonique privé d’une quinte juste stable sur sa fondamentale. À la place, la triade tonique elle-même est diminuée / demi-diminuée (m7♭5), chargée de fébrilité.",
+      "es": "El único modo diatónico sin una quinta justa estable sobre su fundamental. En su lugar, la propia tríada de tónica es disminuida / semidisminuida (m7♭5), cargada de inquietud.",
+      "it": "L’unico modo diatonico privo di una quinta giusta stabile sulla propria fondamentale. Al suo posto, la stessa triade di tonica è diminuita / semidiminuita (m7♭5), carica di inquietudine.",
+      "pl": "Jedyna skala diatoniczna pozbawiona stabilnej kwinty czystej nad toniką. Sam akord toniki jest zmniejszony lub półzmniejszony (m7♭5), dając wrażenie braku gruntu pod stopami.",
+      "tr": "Kendi kök sesi üzerinde kararlı bir tam beşlisi bulunmayan tek diyatonik mod. Bunun yerine tonik akorunun kendisi eksik / yarı eksiktir (m7♭5) ve tedirginlikle yüklüdür.",
+      "uk": "Єдиний діатонічний лад без стійкої чистої квінти над тонікою. Сам тонічний акорд виходить зменшеним або напівзменшеним (m7♭5), сповненим тривожної невагомості.",
+      "ur": "واحد ڈایاٹونک موڈ جس میں جڑ سے خالص پرفیکٹ ففتھ نہیں ہوتا۔ خود ٹانک کارڈ بھی ہاف ڈِمنشڈ (m7♭5) ہوتا ہے، جو مسلسل بے چینی رکھتا ہے۔",
+      "ar": "النمط الدياتوني الوحيد الذي يفتقر إلى خامسة تامة مستقرة فوق نغمته الأساسية. بدلاً من ذلك يكون تآلف القرار نفسه ناقصاً أو نصف ناقص (m7♭5) ومشحوناً بالقلق."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Selten als komplettes Song-Fundament (z. B. Björk <em>Army of Me</em>-Anklänge, Prog-Metal), dafür im Jazz das unverzichtbare Werkzeug über Halbvermindert (iiø7 in Moll-II-V-I-Kadenzen) und in Horror-/Suspense-Scores.",
@@ -941,17 +941,17 @@ registerData("MODES_ENCYCLOPEDIA", [
     }),
     stammton: text({
       "de": "Abgeleitet von Äolisch mit erhöhter 7. Stufe",
-      "en": "Natural minor with a raised 7th leading tone (#7)",
-      "fr": "Mineur naturel avec 7e degré rehaussé en sensible (#7)",
-      "es": "Menor natural con el 7.º grado elevado a sensible (#7)",
-      "it": "Minore naturale con il 7° grado alterato a sensibile (#7)",
-      "pl": "Moll naturalny z podwyższonym VII stopniem prowadzącym (#7)",
-      "tr": "7. derecesi yeden sese yükseltilmiş (#7) doğal minör",
-      "uk": "Натуральний мінор із підвищеним VII ввідним ступенем (#7)",
-      "ur": "نیچرل مائنر میں اٹھایا ہوا 7واں لیڈنگ ٹون (#7)",
-      "ar": "صغير طبيعي مع رفع الدرجة السابعة إلى نغمة حساسة (#7)"
+      "en": "Natural minor with a raised 7th leading tone (♯7)",
+      "fr": "Mineur naturel avec 7e degré rehaussé en sensible (♯7)",
+      "es": "Menor natural con el 7.º grado elevado a sensible (♯7)",
+      "it": "Minore naturale con il 7° grado alterato a sensibile (♯7)",
+      "pl": "Moll naturalny z podwyższonym VII stopniem prowadzącym (♯7)",
+      "tr": "7. derecesi yeden sese yükseltilmiş (♯7) doğal minör",
+      "uk": "Натуральний мінор із підвищеним VII ввідним ступенем (♯7)",
+      "ur": "نیچرل مائنر میں اٹھایا ہوا 7واں لیڈنگ ٹون (⁦♯7⁩)",
+      "ar": "صغير طبيعي مع رفع الدرجة السابعة إلى نغمة حساسة (⁦♯7⁩)"
     }),
-    formula: "1 · 2 · b3 · 4 · 5 · b6 · #7",
+    formula: "1 · 2 · ♭3 · 4 · 5 · ♭6 · ♯7",
     steps: text({
       "de": "G – H – G – G – H – 1½ – H",
       "en": "W – H – W – W – H – 1½ – H",
@@ -965,16 +965,16 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "W – H – W – W – H – 1½ – H"
     }),
     charNote: text({
-      "de": "Großer Leitton (7) + Übermäßige Sekunde (b6 → 7, 3 HS!)",
-      "en": "Major Leading Tone (7) + Augmented 2nd gap (b6 → 7, 3 half steps!)",
-      "fr": "Sensible majeure (7) + Saut de seconde augmentée (b6 → 7, 3 demi-tons !)",
-      "es": "Sensible mayor (7) + salto de segunda aumentada (b6 → 7, ¡3 semitonos!)",
-      "it": "Sensibile maggiore (7) + salto di seconda aumentata (b6 → 7, 3 semitoni!)",
-      "pl": "Durowy dźwięk prowadzący (7) + sekunda zwiększona (b6 → 7, aż 3 półtony!)",
-      "tr": "Büyük yeden ses (7) + artık ikili atlayışı (b6 → 7, 3 yarım ton!)",
-      "uk": "Мажорний ввідний тон (7) + збільшена секунда (b6 → 7, 3 півтони!)",
-      "ur": "تیز لیڈنگ ٹون (7) + 3 سیمی ٹون کی آگمینٹڈ 2nd چھلانگ (b6 → 7)",
-      "ar": "نغمة حساسة كبيرة (7) + قفزة ثانية زائدة (b6 → 7، 3 أنصاف أبعاد!)"
+      "de": "Großer Leitton (7) + Übermäßige Sekunde (♭6 → 7, 3 HS!)",
+      "en": "Major Leading Tone (7) + Augmented 2nd gap (♭6 → 7, 3 half steps!)",
+      "fr": "Sensible majeure (7) + Saut de seconde augmentée (♭6 → 7, 3 demi-tons !)",
+      "es": "Sensible mayor (7) + salto de segunda aumentada (♭6 → 7, ¡3 semitonos!)",
+      "it": "Sensibile maggiore (7) + salto di seconda aumentata (♭6 → 7, 3 semitoni!)",
+      "pl": "Durowy dźwięk prowadzący (7) + sekunda zwiększona (♭6 → 7, aż 3 półtony!)",
+      "tr": "Büyük yeden ses (7) + artık ikili atlayışı (♭6 → 7, 3 yarım ton!)",
+      "uk": "Мажорний ввідний тон (7) + збільшена секунда (♭6 → 7, 3 півтони!)",
+      "ur": "تیز لیڈنگ ٹون (7) + 3 سیمی ٹون کی آگمینٹڈ 2nd چھلانگ (⁦♭6 → 7⁩)",
+      "ar": "نغمة حساسة كبيرة (7) + قفزة ثانية زائدة (⁦♭6 → 7⁩، 3 أنصاف أبعاد!)"
     }),
     vamp: text({
       "de": "i – V7 (Cm – G7)",
@@ -989,16 +989,16 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "i – V7 (Cm – G7)"
     }),
     desc: text({
-      "de": "Verbindet die ernste b6 von Äolisch mit dem echten Dur-Leitton (7). Dazwischen klafft der berühmte anderthalb-Ton-Schritt (Hiatus b6–7), der sofort dramatisch oder barock-orientalisch klingt.",
-      "en": "Pairs the moody b6 of Aeolian with a bright major leading tone (7). Between them opens an expressive 3-semitone leap (b6 to 7) that instantly evokes Baroque drama, tango, or Middle Eastern ornament.",
-      "fr": "Associe la b6 sombre de l’Éolien à une sensible majeure brillante (7). Entre les deux s’ouvre un saut expressif de 3 demi-tons qui évoque aussitôt le drame baroque, le tango ou l’ornement oriental.",
-      "es": "Une la oscura b6 del eólico a una brillante sensible mayor (7). Entre ambas se abre un salto expresivo de 3 semitonos que evoca al instante el drama barroco, el tango o el adorno oriental.",
-      "it": "Unisce la cupa b6 dell’eolio a una brillante sensibile maggiore (7). Tra le due si apre un salto espressivo di 3 semitoni che evoca subito il dramma barocco, il tango o la fioritura orientale.",
-      "pl": "Łączy tęskną b6 mola naturalnego z ostrym dźwiękiem prowadzącym (7). Między nimi otwiera się dramatyczny skok półtoratonowy (b6 → 7), od razu budząc skojarzenia z barokiem, tangiem czy muzyką Bliskiego Wschodu.",
-      "tr": "Eolyenin karanlık b6'sını parlak bir büyük yeden sesle (7) birleştirir. İkisi arasında açılan 3 yarım tonluk ifadeli atlayış anında barok dramı, tangoyu veya Doğu süslemelerini çağrıştırır.",
-      "uk": "Поєднує тужливий b6 еолійського ладу з гострим ввідним тоном (7). Між ними відкривається виразний стрибок на півтора тона (b6 → 7), що миттєво навіює драму бароко, танго або східні орнаменти.",
-      "ur": "ایولین کے گہرے b6 کو روشن لیڈنگ ٹون (7) سے جوڑتا ہے۔ بیچ کی ڈیڑھ قدم کی چھلانگ مشرقی، غزل، ٹینگو اور باروک ڈرامہ پیدا کرتی ہے۔",
-      "ar": "يجمع بين b6 الداكنة في الإيولي والنغمة الحساسة الكبيرة اللامعة (7). وتفتح بينهما قفزة تعبيرية من 3 أنصاف أبعاد تستحضر فوراً دراما الباروك والتانغو والزخارف الشرقية."
+      "de": "Verbindet die ernste ♭6 von Äolisch mit dem echten Dur-Leitton (7). Dazwischen klafft der berühmte anderthalb-Ton-Schritt (Hiatus ♭6–7), der sofort dramatisch oder barock-orientalisch klingt.",
+      "en": "Pairs the moody ♭6 of Aeolian with a bright major leading tone (7). Between them opens an expressive 3-semitone leap (♭6 to 7) that instantly evokes Baroque drama, tango, or Middle Eastern ornament.",
+      "fr": "Associe la ♭6 sombre de l’Éolien à une sensible majeure brillante (7). Entre les deux s’ouvre un saut expressif de 3 demi-tons qui évoque aussitôt le drame baroque, le tango ou l’ornement oriental.",
+      "es": "Une la oscura ♭6 del eólico a una brillante sensible mayor (7). Entre ambas se abre un salto expresivo de 3 semitonos que evoca al instante el drama barroco, el tango o el adorno oriental.",
+      "it": "Unisce la cupa ♭6 dell’eolio a una brillante sensibile maggiore (7). Tra le due si apre un salto espressivo di 3 semitoni che evoca subito il dramma barocco, il tango o la fioritura orientale.",
+      "pl": "Łączy tęskną ♭6 mola naturalnego z ostrym dźwiękiem prowadzącym (7). Między nimi otwiera się dramatyczny skok półtoratonowy (♭6 → 7), od razu budząc skojarzenia z barokiem, tangiem czy muzyką Bliskiego Wschodu.",
+      "tr": "Eolyenin karanlık ♭6'sını parlak bir büyük yeden sesle (7) birleştirir. İkisi arasında açılan 3 yarım tonluk ifadeli atlayış anında barok dramı, tangoyu veya Doğu süslemelerini çağrıştırır.",
+      "uk": "Поєднує тужливий ♭6 еолійського ладу з гострим ввідним тоном (7). Між ними відкривається виразний стрибок на півтора тона (♭6 → 7), що миттєво навіює драму бароко, танго або східні орнаменти.",
+      "ur": "ایولین کے گہرے ⁦♭6⁩ کو روشن لیڈنگ ٹون (7) سے جوڑتا ہے۔ بیچ کی ڈیڑھ قدم کی چھلانگ مشرقی، غزل، ٹینگو اور باروک ڈرامہ پیدا کرتی ہے۔",
+      "ar": "يجمع بين ⁦♭6⁩ الداكنة في الإيولي والنغمة الحساسة الكبيرة اللامعة (7). وتفتح بينهما قفزة تعبيرية من 3 أنصاف أبعاد تستحضر فوراً دراما الباروك والتانغو والزخارف الشرقية."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Schafft erst die echte Dur-Dominante V7 in Moll-Tonarten (Bach, Mozart, Tango, Neo-Classical Shredding wie Yngwie Malmsteen). Ihre 5. Stufe ergibt <em>Phrygisch-Dominant</em>.",
@@ -1068,18 +1068,18 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "C"
     }),
     stammton: text({
-      "de": "Wie Dur, nur mit kleiner Terz (b3) statt großer",
-      "en": "Just like Major, only with a flat 3rd (b3)",
-      "fr": "Identique au Majeur, avec seulement la tierce bémolisée (b3)",
-      "es": "Idéntica a la mayor, con solo la tercera bemolizada (b3)",
-      "it": "Identica alla maggiore, con la sola terza abbassata (b3)",
-      "pl": "Prawie jak dur, tylko z obniżoną tercją (b3)",
-      "tr": "Yalnızca üçlüsü indirilmiş (b3) majör diziyle aynı",
-      "uk": "Майже як мажор, лише з низькою терцією (b3)",
-      "ur": "بالکل میجر جیسا، بس تیسرے سُر پر کومل (b3)",
-      "ar": "مطابق للسلم الكبير مع خفض الثالثة فقط (b3)"
+      "de": "Wie Dur, nur mit kleiner Terz (♭3) statt großer",
+      "en": "Just like Major, only with a flat 3rd (♭3)",
+      "fr": "Identique au Majeur, avec seulement la tierce bémolisée (♭3)",
+      "es": "Idéntica a la mayor, con solo la tercera bemolizada (♭3)",
+      "it": "Identica alla maggiore, con la sola terza abbassata (♭3)",
+      "pl": "Prawie jak dur, tylko z obniżoną tercją (♭3)",
+      "tr": "Yalnızca üçlüsü indirilmiş (♭3) majör diziyle aynı",
+      "uk": "Майже як мажор, лише з низькою терцією (♭3)",
+      "ur": "بالکل میجر جیسا، بس تیسرے سُر پر کومل (⁦♭3⁩)",
+      "ar": "مطابق للسلم الكبير مع خفض الثالثة فقط (⁦♭3⁩)"
     }),
-    formula: "1 · 2 · b3 · 4 · 5 · 6 · 7",
+    formula: "1 · 2 · ♭3 · 4 · 5 · 6 · 7",
     steps: text({
       "de": "G – H – G – G – G – G – H",
       "en": "W – H – W – W – W – W – H",
@@ -1093,16 +1093,16 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "W – H – W – W – W – W – H"
     }),
     charNote: text({
-      "de": "b3 kombiniert mit aufgehellter ♮6 und Leitton 7",
-      "en": "b3 paired with lifted ♮6 and leading tone 7",
-      "fr": "b3 mariée à la 6te majeure (♮6) et à la sensible (7)",
-      "es": "b3 unida a la 6.ª mayor (♮6) y a la sensible (7)",
-      "it": "b3 unita alla 6ª maggiore (♮6) e alla sensibile (7)",
-      "pl": "Mała tercja b3 zestawiona z wysokimi ♮6 i 7",
-      "tr": "Büyük altılı (♮6) ve yeden sesle (7) birleşen b3",
-      "uk": "Низька терція b3 у поєднанні з високими ♮6 і ввідним 7",
-      "ur": "b3 کے ساتھ بلند شدھ دھا (♮6) اور شدھ نی (7)",
-      "ar": "b3 مقترنة بسادسة كبيرة طبيعية (♮6) ونغمة حساسة (7)"
+      "de": "♭3 kombiniert mit aufgehellter ♮6 und Leitton 7",
+      "en": "♭3 paired with lifted ♮6 and leading tone 7",
+      "fr": "♭3 mariée à la 6te majeure (♮6) et à la sensible (7)",
+      "es": "♭3 unida a la 6.ª mayor (♮6) y a la sensible (7)",
+      "it": "♭3 unita alla 6ª maggiore (♮6) e alla sensibile (7)",
+      "pl": "Mała tercja ♭3 zestawiona z wysokimi ♮6 i 7",
+      "tr": "Büyük altılı (♮6) ve yeden sesle (7) birleşen ♭3",
+      "uk": "Низька терція ♭3 у поєднанні з високими ♮6 і ввідним 7",
+      "ur": "⁦♭3⁩ کے ساتھ بلند شدھ دھا (⁦♮6⁩) اور شدھ نی (7)",
+      "ar": "⁦♭3⁩ مقترنة بسادسة كبيرة طبيعية (⁦♮6⁩) ونغمة حساسة (7)"
     }),
     vamp: text({
       "de": "imMaj7 – IV7 (CmMaj7 – F7)",

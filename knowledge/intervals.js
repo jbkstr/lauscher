@@ -1095,16 +1095,16 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "أوكتاف مضاف إليه نصف نغمة. المسافة الأوسع تُخفف قليلاً من الاحتكاك القريب مقارنةً بالثانية الصغيرة، لكنها تحافظ على حدّتها الداكنة."
     }),
     songsAsc: text({
-      "de": "Verzierte Jazz-Dominanten (V7b9) und Flamenco-Gitarrenläufe",
-      "en": "Altered jazz dominant voicings (V7b9) and Spanish flamenco guitar runs",
-      "fr": "Accords de dominante altérés en jazz (V7b9) et traits de guitare flamenco",
-      "es": "Acordes de dominante alterados en jazz (V7b9) y pasajes de guitarra flamenca",
+      "de": "Verzierte Jazz-Dominanten (V7♭9) und Flamenco-Gitarrenläufe",
+      "en": "Altered jazz dominant voicings (V7♭9) and Spanish flamenco guitar runs",
+      "fr": "Accords de dominante altérés en jazz (V7♭9) et traits de guitare flamenco",
+      "es": "Acordes de dominante alterados en jazz (V7♭9) y pasajes de guitarra flamenca",
       "it": "Accordi di dominante alterati nel jazz (V7♭9) e passaggi di chitarra flamenca",
-      "pl": "Alterowane voicingi dominantowe w jazzie (V7b9) oraz frazy hiszpańskiego flamenco",
+      "pl": "Alterowane voicingi dominantowe w jazzie (V7♭9) oraz frazy hiszpańskiego flamenco",
       "tr": "Cazda altere dominant akorları (V7♭9) ve flamenko gitar pasajları",
-      "uk": "Альтеровані домінант-войсинги в джазі (V7b9) та іспанські пасажі фламенко",
-      "ur": "الٹرڈ جاز ڈومیننٹ کارڈز (V7b9) اور ہسپانوی فلیمنکو گٹار رنز",
-      "ar": "تآلفات دومينانت الجاز المعدّلة (V7b9) ومقاطع جيتار الفلامنكو الإسباني"
+      "uk": "Альтеровані домінант-войсинги в джазі (V7♭9) та іспанські пасажі фламенко",
+      "ur": "الٹرڈ جاز ڈومیننٹ کارڈز (V7♭9) اور ہسپانوی فلیمنکو گٹار رنز",
+      "ar": "تآلفات دومينانت الجاز المعدّلة (V7♭9) ومقاطع جيتار الفلامنكو الإسباني"
     }),
     songsDesc: text({
       "de": "Dramatische Filmmusik-Akzente",

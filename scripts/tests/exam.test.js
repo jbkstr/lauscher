@@ -452,6 +452,91 @@ module.exports = (t) => {
     assert.strictEqual(state.settings.mode, "cadence-minor", "„Schwächstes Modul üben“ startet Moll-Kadenzen");
   });
 
+  t.test("Bestehensgrenze: Ergebnis, Titel, Lernpfad, Wiederholung und Meilensteine richten sich nach derselben Zahl", { tier: "fast" }, (ctx) => {
+    const { state } = setup(ctx);
+    const limit = getLex("EXAM_PASS_PERCENT");
+    assert.equal(limit, 80);
+    assert.deepEqual([limit - 1, limit, "80", null, undefined, NaN].map(p => sb.isExamPassed(p)), [false, true, true, false, false, false]);
+    assert.deepEqual([49, 50, limit - 1, limit, 89, 90].map(p => sb.getLauschebaerExamBadge(p).title),
+      ["Dranbleiben lohnt sich", "Guter Kurs", "Guter Kurs", "Starker Lauscher", "Starker Lauscher", "Lauscher-Meister"]);
+    assert.deepEqual([49, 50, limit - 1, limit].map(p => sb.getExamPercentClass(p)), ["is-low", "is-mid", "is-mid", "is-ok"]);
+
+    // Jeder Prüfungsschritt in jedem Lernpfad, keiner mit einer eigenen Grenze
+    const steps = getLex("LEARNING_PATHS").flatMap(path => [...sb.getLearningPathSteps(path)].map(entry => entry.step)).filter(step => step.kind === "exam");
+    assert.ok(steps.length >= 20);
+    for (const step of steps) {
+      const label = `${step.category}/${step.preset}`;
+      const statusAt = percent => {
+        state.profile.examRefresh = {};
+        state.profile.examHistory = [{ categoryKey: step.category, levelId: step.preset, percent }];
+        return sb.getLearningPathStepStatus(step);
+      };
+      assert.deepEqual([statusAt(limit - 1), statusAt(limit)], ["started", "done"], label);
+      assert.match(sb.getLearningPathStepSub(step), /bestanden ab 80\u00a0%$/, label);
+      assert.equal(sb.getNextExamRefreshState(null, limit - 1, 100), null, label);
+      assert.ok(sb.getNextExamRefreshState(null, limit, 100), label);
+    }
+
+    const passedAt = percent => {
+      ctx.resetAppState();
+      state.profile.examHistory = [];
+      sb.recordAchievementEvent({ type: "exam-completed", categoryKey: "interval", levelId: "interval_l1", questionCount: 10, percent, feedbackMode: "blind", maxReplays: 2 });
+      const { examCategoriesPassed, strictExamPassed } = state.profile.achievements.stats;
+      return [examCategoriesPassed.length, Boolean(strictExamPassed)];
+    };
+    assert.deepEqual([passedAt(limit - 1), passedAt(limit)], [[0, false], [1, true]]);
+  });
+
+  t.test("Ergebnisseite: bestanden oder noch nicht, „Neuer Bestwert“ erst ab dem zweiten Versuch, „Gelöst“ statt „Punkte“", { tier: "fast" }, (ctx) => {
+    const openResultView = sb.openExamResultView; // setup() ersetzt sie
+    const { state } = setup(ctx);
+    sb.openExamResultView = openResultView;
+    const box = sb.document.getElementById("examResultContent");
+    // Prüfung mit dem gewünschten Ergebnis abschließen, sonst über den echten Weg
+    const finish = percent => {
+      sb.startCategoryExam("interval", "interval_l2");
+      const total = state.exam.totalQuestions;
+      assert.equal(total, 10);
+      const right = percent / 10;
+      state.exam.questions = Array.from({ length: total }, (_, i) => {
+        const score = Math.max(0, Math.min(1, Math.round((right - i) * 100) / 100));
+        return { qIndex: i + 1, mode: "interval-melodic", targetKey: "P5", chosenKey: "P4", score, status: score === 1 ? "correct" : score > 0 ? "partial" : "wrong" };
+      });
+      sb.completeCategoryExam();
+      return box.innerHTML;
+    };
+    const passText = html => (/id="examResultPass"[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] || "").replace(/<[^>]+>/g, "").trim();
+    const isBest = html => html.includes("Neuer Bestwert!");
+
+    const first = finish(0);
+    assert.equal(passText(first), "Noch nicht bestanden · Ziel: 80\u00a0%");
+    assert.equal(isBest(first), false, "Der erste Versuch ist kein neuer Bestwert, erst recht nicht mit 0 %");
+    assert.match(first, /aria-labelledby="examResultScore examResultPass examResultTitle"/, "Der Fokus liest das Ergebnis mit");
+
+    const better = finish(75);
+    assert.equal(passText(better), "Noch nicht bestanden · Ziel: 80\u00a0%");
+    assert.deepEqual([isBest(better), better.includes("Guter Kurs"), better.includes("Starker Lauscher")], [true, true, false]);
+    assert.match(better, /7\.5 \/ 10<\/span>\s*<span class="exam-metric-lbl">Gelöst</);
+    assert.match(better, /Teils gelöst · 0\.5/);
+    assert.doesNotMatch(better, /Punkte|Pkt\./);
+
+    assert.equal(isBest(finish(70)), false, "schlechter als zuvor");
+    const passed = finish(80);
+    assert.deepEqual([passText(passed), isBest(passed), passed.includes("Starker Lauscher")], ["Bestanden", true, true]);
+    assert.equal(isBest(finish(80)), false, "gleich gut ist kein neuer Bestwert");
+
+    // Fällige Wiederholung: eine Aussage statt zwei
+    state.profile.examRefresh["interval:interval_l2"][1] = sb.getLevelStatsDay();
+    const repeated = finish(90);
+    assert.equal(passText(repeated), "Wiederholung bestanden");
+    assert.equal(repeated.split("bestanden").length, 2);
+
+    // Aus dem Verlauf geöffnet: derselbe Befund, kein nachträglicher Bestwert
+    const oldEntry = state.profile.examHistory.find(entry => entry.percent === 75);
+    sb.openExamResultView(oldEntry.id);
+    assert.deepEqual([passText(box.innerHTML), isBest(box.innerHTML)], ["Noch nicht bestanden · Ziel: 80\u00a0%", false]);
+  });
+
   t.test("Barrierefreiheit: Abbruch-Banner hat einen Namen, fokussiert „Weiterprüfen“ und gibt den Fokus zurück; Tutorial-Karte liest nur den Text vor",
     { tier: "fast", lex: ["_examAbortReturnFocusEl"] }, (ctx) => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");

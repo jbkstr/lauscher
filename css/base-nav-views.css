@@ -25,12 +25,14 @@
   pointer-events: none;
 }
 
-/* Statt eines Rings um die ganze Ansicht wird ihr Titel in der Kopfzeile unterstrichen */
-main:focus {
+/* Statt eines Rings um die ganze Ansicht wird ihr Titel in der Kopfzeile unterstrichen, ebenso der Titel der Einführungskarte */
+main:focus,
+#exerciseTutorialCard:focus {
   outline: none;
 }
 
-.app-shell:has(main:focus-visible) #headerMainTitle {
+.app-shell:has(main:focus-visible) #headerMainTitle,
+#exerciseTutorialCard:focus-visible .ex-tutorial-title {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.1em;

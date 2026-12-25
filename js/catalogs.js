@@ -1076,8 +1076,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 3,
         title: { de: "Stufe 3 • Alle Vierklänge", en: "Level 3 • All Seventh Chords" },
         desc: {
-          de: "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7b5 & 3. Umkehrung)",
-          en: "Full chord quality & inversion spectrum (incl. m7, m7b5 & 3rd inversion)"
+          de: "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7♭5 & 3. Umkehrung)",
+          en: "Full chord quality & inversion spectrum (incl. m7, m7♭5 & 3rd inversion)"
         },
         modes: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"],
         apply: { chordDifficulty: 3, chordInversionDifficulty: 3, keyMode: "easy" }
@@ -1270,8 +1270,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 4,
         title: { de: "Moll • Meister-Harmonik", en: "Minor • Master Harmony" },
         desc: {
-          de: "Moll-ii–V (iiø7), bII7, zufälliger Takt & alle 12 Tonarten",
-          en: "Minor ii–V (iiø7), bII7, random bar & all 12 keys"
+          de: "Moll-ii–V (iiø7), ♭II7, zufälliger Takt & alle 12 Tonarten",
+          en: "Minor ii–V (iiø7), ♭II7, random bar & all 12 keys"
         },
         modes: ["cadence-minor"],
         apply: { difficulty: 4, cadencePos: "random", keyMode: "all" }
@@ -1915,14 +1915,20 @@ function sanitizeExamHistoryArray(arr) {
 }
 
 // ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Logik in js/exam.js) ----------
-// Bestandene Prüfungen (ab EXAM_REFRESH_PASS_PERCENT) bekommen einen eigenen, vom 25er-Verlauf unabhängigen
+// Bestandene Prüfungen (isExamPassed) bekommen einen eigenen, vom 25er-Verlauf unabhängigen
 // Eintrag je Kategorie & Stufe: { "kategorie:stufen-id": [stufe, fällig-tag, bestanden-tag] }. Stufe = Index in
 // EXAM_REFRESH_INTERVAL_DAYS (oder EXAM_REFRESH_INTERVAL_DAYS.length mit fällig-tag = 0 für dauerhaft verfestigt),
 // Tage wie in profile.levelStats (lokale Kalendertage seit 1970). Ab dem Fällig-Tag fragt die Prüfungskarte
 // freiwillig nach einer Wiederholung. Eigene Auswahl-Prüfungen (Intervalle/Solfège) zählen nicht, weil ihr Inhalt
 // jedes Mal ein anderer sein kann.
 const EXAM_REFRESH_INTERVAL_DAYS = [60, 180];
-const EXAM_REFRESH_PASS_PERCENT = 80;
+
+// Einzige Bestehensgrenze: gilt für das Ergebnis, die Lernpfade, die Wiederholungen, Meilensteine und Erinnerungen
+const EXAM_PASS_PERCENT = 80;
+
+function isExamPassed(percent) {
+  return Number(percent) >= EXAM_PASS_PERCENT;
+}
 
 function getExamRefreshKey(categoryKey, levelId) {
   return `${categoryKey}:${levelId}`;
@@ -1989,7 +1995,7 @@ function deriveExamRefreshFromHistory(history, today = getLocalCalendarDayIndex(
     const key = getExamRefreshKey(entry.categoryKey, entry.levelId);
     const pct = Number(entry.percent);
     const at = Number(entry.completedAt);
-    if (!getExamRefreshPreset(key) || !(pct >= EXAM_REFRESH_PASS_PERCENT) || !(at > 0)) return;
+    if (!getExamRefreshPreset(key) || !isExamPassed(pct) || !(at > 0)) return;
     const day = getLocalCalendarDayIndex(at);
     if (!lastPass[key] || day > lastPass[key]) lastPass[key] = day;
   });

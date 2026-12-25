@@ -139,16 +139,16 @@ registerData("CADENCE_ENCYCLOPEDIA", [
     }),
     songs: [
       text({
-        "de": "„Hey Jude“ – The Beatles (langes „Na-na-na“-Outro mit bVII–IV–I)",
-        "en": "“Hey Jude” – The Beatles (long “Na-na-na” outro with bVII–IV–I)",
-        "fr": "« Hey Jude » – The Beatles (longue coda « Na-na-na » sur bVII–IV–I)",
-        "es": "«Hey Jude» – The Beatles (larga coda «Na-na-na» sobre bVII–IV–I)",
+        "de": "„Hey Jude“ – The Beatles (langes „Na-na-na“-Outro mit ♭VII–IV–I)",
+        "en": "“Hey Jude” – The Beatles (long “Na-na-na” outro with ♭VII–IV–I)",
+        "fr": "« Hey Jude » – The Beatles (longue coda « Na-na-na » sur ♭VII–IV–I)",
+        "es": "«Hey Jude» – The Beatles (larga coda «Na-na-na» sobre ♭VII–IV–I)",
         "it": "«Hey Jude» – The Beatles (lunga coda «Na-na-na» su ♭VII–IV–I)",
-        "pl": "„Hey Jude” — The Beatles (długie „Na-na-na” bVII–IV–I)",
+        "pl": "„Hey Jude” — The Beatles (długie „Na-na-na” ♭VII–IV–I)",
         "tr": "«Hey Jude» – The Beatles (♭VII–IV–I üzerine uzun «Na-na-na» bitişi)",
-        "uk": "«Hey Jude» — The Beatles (довге «На-на-на» bVII–IV–I)",
-        "ur": "«Hey Jude» – دی بیٹلز (طویل اختتامی حصہ bVII–IV–I کے ساتھ)",
-        "ar": "«Hey Jude» – The Beatles (الخاتمة الطويلة «Na-na-na» مع bVII–IV–I)"
+        "uk": "«Hey Jude» — The Beatles (довге «На-на-на» ♭VII–IV–I)",
+        "ur": "«Hey Jude» – دی بیٹلز (طویل اختتامی حصہ ⁦♭VII–IV–I⁩ کے ساتھ)",
+        "ar": "«Hey Jude» – The Beatles (الخاتمة الطويلة «Na-na-na» مع ⁦♭VII–IV–I⁩)"
       }),
       text({
         "de": "„Let It Be“ – The Beatles (Zwischenspiel F–C)",
@@ -1075,7 +1075,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "ur": "«ماریو کیڈینس» (فتح کی گونج)",
       "ar": "«قفلة ماريو» (نغمة الانتصار)"
     }),
-    formula: "I – bVI – bVII – I",
+    formula: "I – ♭VI – ♭VII – I",
     tag: text({
       "de": "Videospiel & Fanfare",
       "en": "Video Game Fanfare",
@@ -1091,16 +1091,16 @@ registerData("CADENCE_ENCYCLOPEDIA", [
     tagClass: "tag-peach",
     bars: ["I", "bVI", "bVII", "I"],
     whyItWorks: text({
-      "de": "Hier tauchen mit **bVI (As-Dur)** und **bVII (B-Dur)** plötzlich zwei kräftige Dur-Akkorde aus der Moll-Welt auf. Wenn der Bass heroisch in Ganztonschritten aufwärts marschiert (**As → B → C**), entsteht sofort dieses triumphale Gefühl von Sieg, Abenteuer und Level-geschafft!",
-      "en": "Two bold major chords borrowed straight from parallel minor — **bVI (Ab Major)** and **bVII (Bb Major)** — stride upward in whole steps (**Ab → Bb → C**), delivering an immediate rush of victory, adventure, and level-cleared triumph!",
-      "fr": "Deux accords majeurs empruntés directement au mineur parallèle — **bVI (Lab majeur)** et **bVII (Sib majeur)** — gravissent deux tons entiers (**Lab → Sib → Do**), déclenchant aussitôt une sensation d’aventure et de niveau gagné !",
-      "es": "Dos acordes mayores tomados directamente del menor paralelo, **bVI (Lab mayor)** y **bVII (Sib mayor)**, suben dos tonos enteros (**Lab → Sib → Do**) y desatan al instante una sensación de aventura y de nivel superado.",
+      "de": "Hier tauchen mit **♭VI (As-Dur)** und **♭VII (B-Dur)** plötzlich zwei kräftige Dur-Akkorde aus der Moll-Welt auf. Wenn der Bass heroisch in Ganztonschritten aufwärts marschiert (**As → B → C**), entsteht sofort dieses triumphale Gefühl von Sieg, Abenteuer und Level-geschafft!",
+      "en": "Two bold major chords borrowed straight from parallel minor — **♭VI (Ab Major)** and **♭VII (Bb Major)** — stride upward in whole steps (**Ab → Bb → C**), delivering an immediate rush of victory, adventure, and level-cleared triumph!",
+      "fr": "Deux accords majeurs empruntés directement au mineur parallèle — **♭VI (Lab majeur)** et **♭VII (Sib majeur)** — gravissent deux tons entiers (**Lab → Sib → Do**), déclenchant aussitôt une sensation d’aventure et de niveau gagné !",
+      "es": "Dos acordes mayores tomados directamente del menor paralelo, **♭VI (Lab mayor)** y **♭VII (Sib mayor)**, suben dos tonos enteros (**Lab → Sib → Do**) y desatan al instante una sensación de aventura y de nivel superado.",
       "it": "Due accordi maggiori presi direttamente dal minore parallelo, **♭VI (La♭ maggiore)** e **♭VII (Si♭ maggiore)**, salgono di due toni interi (**La♭ → Si♭ → Do**) scatenando subito una sensazione di avventura e di livello completato.",
-      "pl": "Dwa mocne trójdźwięki durowe pożyczone z jednoimiennego mola — **bVI (As-dur)** i **bVII (B-dur)** — wspinają się pewnymi krokami całotonowymi w górę (**As → B → C**), wywołując czysty triumf ukończonego etapu!",
+      "pl": "Dwa mocne trójdźwięki durowe pożyczone z jednoimiennego mola — **♭VI (As-dur)** i **♭VII (B-dur)** — wspinają się pewnymi krokami całotonowymi w górę (**As → B → C**), wywołując czysty triumf ukończonego etapu!",
       "tr": "Paralel minörden ödünç alınan iki majör akor, **♭VI (La♭ majör)** ve **♭VII (Si♭ majör)**, iki tam ton basamakla tırmanarak (**La♭ → Si♭ → Do**) anında macera ve bölüm geçme hissi uyandırır.",
-      "uk": "Два яскраві мажорні тризвуки з однойменного мінору — **bVI (ля♭ мажор)** і **bVII (сі♭ мажор)** — впевнено крокують цілими тонами вгору (**Ab → Bb → C**), даруючи чистий тріумф і завершення рівня!",
-      "ur": "متوازی مائنر سے لیے گئے دو نڈر میجر کارڈز — **bVI (Ab میجر)** اور **bVII (Bb میجر)** — پورے قدموں سے چڑھتے ہوئے (**Ab → Bb → C**) فتح، مہم جوئی اور لیول مکمل ہونے کی خوشی بکھیرتے ہیں!",
-      "ar": "تآلفان كبيران جريئان مستعاران مباشرةً من السلم الصغير الموازي — **bVI (لا بيمول كبير)** و **bVII (سي بيمول كبير)** — يصعدان بخطوات كاملة (**Ab → Bb → C**)، ليمنحا دفعة فورية من الانتصار والمغامرة وإتمام المرحلة!"
+      "uk": "Два яскраві мажорні тризвуки з однойменного мінору — **♭VI (ля♭ мажор)** і **♭VII (сі♭ мажор)** — впевнено крокують цілими тонами вгору (**Ab → Bb → C**), даруючи чистий тріумф і завершення рівня!",
+      "ur": "متوازی مائنر سے لیے گئے دو نڈر میجر کارڈز — **⁦♭VI⁩ (Ab میجر)** اور **⁦♭VII⁩ (Bb میجر)** — پورے قدموں سے چڑھتے ہوئے (**Ab → Bb → C**) فتح، مہم جوئی اور لیول مکمل ہونے کی خوشی بکھیرتے ہیں!",
+      "ar": "تآلفان كبيران جريئان مستعاران مباشرةً من السلم الصغير الموازي — **⁦♭VI⁩ (لا بيمول كبير)** و **⁦♭VII⁩ (سي بيمول كبير)** — يصعدان بخطوات كاملة (**Ab → Bb → C**)، ليمنحا دفعة فورية من الانتصار والمغامرة وإتمام المرحلة!"
     }),
     songs: [
       text({
@@ -1156,7 +1156,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "ur": "اسٹیڈیم راک کیڈینس (مکسولیڈین)",
       "ar": "قفلة روك الملاعب (الميكسوليدي)"
     }),
-    formula: "I – bVII – IV – I",
+    formula: "I – ♭VII – IV – I",
     tag: text({
       "de": "Rock & Groove",
       "en": "Rock & Swagger",
@@ -1172,16 +1172,16 @@ registerData("CADENCE_ENCYCLOPEDIA", [
     tagClass: "tag-sage",
     bars: ["I", "bVII", "IV", "I"],
     whyItWorks: text({
-      "de": "Kein spitzer Leitton, kein steifer Schulbuch-Schluss: Durch die **bVII (B-Dur – mit b statt dem Leitton h)** bekommt C-Dur einen erdigen, rebellischen Rock-Charakter (mixolydische Skala). Von der **I** fällt man lässig einen Ganzton tiefer auf die **bVII** und rollt über die **IV** wuchtig nach Hause.",
-      "en": "No classical leading tone, no textbook stiffness: swapping V for **bVII (Bb Major in C)** gives the tonic an earthy, rebellious Mixolydian rock strut. You drop effortlessly a whole step from **I** to **bVII** and roll powerfully home through **IV**.",
-      "fr": "Sans sensible académique : remplacer V par **bVII (Sib majeur en Do)** confère à la tonique une démarche rock mixolydienne terrienne et rebelle. On descend d’un ton entier de **I** à **bVII**, puis on roule avec puissance sur **IV** vers **I**.",
-      "es": "Sin sensible académica: sustituir V por **bVII (Sib mayor en Do)** da a la tónica un andar rockero mixolidio, terrenal y rebelde. Se baja un tono entero de **I** a **bVII** y luego se rueda con fuerza por **IV** hasta **I**.",
+      "de": "Kein spitzer Leitton, kein steifer Schulbuch-Schluss: Durch die **♭VII (B-Dur – mit b statt dem Leitton h)** bekommt C-Dur einen erdigen, rebellischen Rock-Charakter (mixolydische Skala). Von der **I** fällt man lässig einen Ganzton tiefer auf die **♭VII** und rollt über die **IV** wuchtig nach Hause.",
+      "en": "No classical leading tone, no textbook stiffness: swapping V for **♭VII (Bb Major in C)** gives the tonic an earthy, rebellious Mixolydian rock strut. You drop effortlessly a whole step from **I** to **♭VII** and roll powerfully home through **IV**.",
+      "fr": "Sans sensible académique : remplacer V par **♭VII (Sib majeur en Do)** confère à la tonique une démarche rock mixolydienne terrienne et rebelle. On descend d’un ton entier de **I** à **♭VII**, puis on roule avec puissance sur **IV** vers **I**.",
+      "es": "Sin sensible académica: sustituir V por **♭VII (Sib mayor en Do)** da a la tónica un andar rockero mixolidio, terrenal y rebelde. Se baja un tono entero de **I** a **♭VII** y luego se rueda con fuerza por **IV** hasta **I**.",
       "it": "Niente sensibile accademica: sostituire V con **♭VII (Si♭ maggiore in Do)** dona alla tonica un incedere rock misolidio, terreno e ribelle. Si scende di un tono intero da **I** a **♭VII** per poi rotolare con forza attraverso **IV** fino a **I**.",
-      "pl": "Bez akademickiego dźwięku prowadzącego: zastąpienie V akordem **bVII (B w tonacji C)** nadaje tonice zuchwały, miksolidyjski bunt. Z **I** schodzi się lekko o cały ton do **bVII**, by z impetem wrócić przez **IV**.",
+      "pl": "Bez akademickiego dźwięku prowadzącego: zastąpienie V akordem **♭VII (B w tonacji C)** nadaje tonice zuchwały, miksolidyjski bunt. Z **I** schodzi się lekko o cały ton do **♭VII**, by z impetem wrócić przez **IV**.",
       "tr": "Akademik yeden ses yok: V yerine **♭VII (Do tonunda Si♭ majör)** kullanmak toniğe ayakları yere basan, asi bir miksolidyen rock yürüyüşü verir. **I**'den **♭VII**'ye bir tam ton inilir ve **IV** üzerinden güçlüce **I**'e yuvarlanılır.",
-      "uk": "Жодного книжного ввідного тону: заміна V на **bVII (Bb у тональності C)** надає тоніці земної міксолідійської зухвалості. Від **I** легко падаєш на тон нижче до **bVII** і могутньо повертаєшся крізь **IV**.",
-      "ur": "نہ کوئی کلاسیکی لیڈنگ ٹون، نہ نصابی سختی: V کی جگہ **bVII (C میں Bb میجر)** لانے سے بے باک مکسولیڈین راک چال پیدا ہوتی ہے اور **IV** سے ہوتے ہوئے طاقت سے گھر واپسی ہوتی ہے۔",
-      "ar": "بلا نغمة حساسة كلاسيكية وبلا رسمية أكاديمية: استبدال V بـ **bVII (سي بيمول كبير في دو)** يمنح درجة القرار خطوة روك ميكسوليدية متمردة وأصيلة. تهبط بسلاسة خطوة كاملة من **I** إلى **bVII** وتعود بقوة إلى البيت عبر **IV**."
+      "uk": "Жодного книжного ввідного тону: заміна V на **♭VII (Bb у тональності C)** надає тоніці земної міксолідійської зухвалості. Від **I** легко падаєш на тон нижче до **♭VII** і могутньо повертаєшся крізь **IV**.",
+      "ur": "نہ کوئی کلاسیکی لیڈنگ ٹون، نہ نصابی سختی: V کی جگہ **⁦♭VII⁩ (C میں Bb میجر)** لانے سے بے باک مکسولیڈین راک چال پیدا ہوتی ہے اور **IV** سے ہوتے ہوئے طاقت سے گھر واپسی ہوتی ہے۔",
+      "ar": "بلا نغمة حساسة كلاسيكية وبلا رسمية أكاديمية: استبدال V بـ **⁦♭VII⁩ (سي بيمول كبير في دو)** يمنح درجة القرار خطوة روك ميكسوليدية متمردة وأصيلة. تهبط بسلاسة خطوة كاملة من **I** إلى **⁦♭VII⁩** وتعود بقوة إلى البيت عبر **IV**."
     }),
     songs: [
       text({
@@ -1501,10 +1501,10 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Substytut trytonowy",
       "tr": "Triton ikamesi",
       "uk": "Тритонова заміна",
-      "ur": "ٹرائی ٹون متبادل (bII7)",
+      "ur": "ٹرائی ٹون متبادل (⁦♭II7⁩)",
       "ar": "استبدال الترايتون"
     }),
-    formula: "ii – bII7 – I – I",
+    formula: "ii – ♭II7 – I – I",
     tag: text({
       "de": "Jazz-Geheimwaffe",
       "en": "Jazz Secret Weapon",
@@ -1520,16 +1520,16 @@ registerData("CADENCE_ENCYCLOPEDIA", [
     tagClass: "tag-peach",
     bars: ["ii", "bII7", "I", "I"],
     whyItWorks: text({
-      "de": "Warum darf man in C-Dur statt **G7 (V7)** einfach **Des7 (bII7)** spielen? Weil beide Akkorde exakt denselben **Tritonus (F und H / Ces)** im Bauch tragen! Gleichzeitig gleitet der Bass nun butterweich in Halbtonschritten abwärts: **D → Des → C**.",
-      "en": "How can **Db7 (bII7)** replace **G7 (V7)** in C Major? Because both chords share the exact same **tritone** guide tones (**F and B/Cb**)! Meanwhile, the bass slides chromatically straight down to home: **D → Db → C**.",
-      "fr": "Comment **Réb7 (bII7)** peut-il remplacer **Sol7 (V7)** en Do majeur ? Parce que les deux partagent exactement le même **triton** directeur (**Fa et Si/Dob**) ! Pendant ce temps, la basse glisse chromatiquement vers la maison : **Ré → Réb → Do**.",
-      "es": "¿Cómo puede **Reb7 (bII7)** sustituir a **Sol7 (V7)** en Do mayor? ¡Porque ambos comparten exactamente el mismo **tritono** director (**Fa y Si/Dob**)! Mientras tanto, el bajo se desliza cromáticamente hacia casa: **Re → Reb → Do**.",
+      "de": "Warum darf man in C-Dur statt **G7 (V7)** einfach **Des7 (♭II7)** spielen? Weil beide Akkorde exakt denselben **Tritonus (F und H / Ces)** im Bauch tragen! Gleichzeitig gleitet der Bass nun butterweich in Halbtonschritten abwärts: **D → Des → C**.",
+      "en": "How can **Db7 (♭II7)** replace **G7 (V7)** in C Major? Because both chords share the exact same **tritone** guide tones (**F and B/Cb**)! Meanwhile, the bass slides chromatically straight down to home: **D → Db → C**.",
+      "fr": "Comment **Réb7 (♭II7)** peut-il remplacer **Sol7 (V7)** en Do majeur ? Parce que les deux partagent exactement le même **triton** directeur (**Fa et Si/Dob**) ! Pendant ce temps, la basse glisse chromatiquement vers la maison : **Ré → Réb → Do**.",
+      "es": "¿Cómo puede **Reb7 (♭II7)** sustituir a **Sol7 (V7)** en Do mayor? ¡Porque ambos comparten exactamente el mismo **tritono** director (**Fa y Si/Dob**)! Mientras tanto, el bajo se desliza cromáticamente hacia casa: **Re → Reb → Do**.",
       "it": "Come può **D♭7 (♭II7)** sostituire **G7 (V7)** in Do maggiore? Perché entrambi condividono esattamente lo stesso **tritono** guida (**Fa e Si/Do♭**)! Intanto il basso scivola cromaticamente verso casa: **Re → Re♭ → Do**.",
-      "pl": "Dlaczego **Des7 (bII7)** bez trudu zastępuje **G7 (V7)** w C-dur? Ponieważ oba czterodźwięki dzielą ten sam **tryton** dźwięków prowadzących (**F i H/Ces**)! Bas schodzi wtedy gładko chromatyką: **D → Des → C**.",
+      "pl": "Dlaczego **Des7 (♭II7)** bez trudu zastępuje **G7 (V7)** w C-dur? Ponieważ oba czterodźwięki dzielą ten sam **tryton** dźwięków prowadzących (**F i H/Ces**)! Bas schodzi wtedy gładko chromatyką: **D → Des → C**.",
       "tr": "Do majörde **D♭7 (♭II7)** nasıl olur da **G7 (V7)** yerine geçebilir? Çünkü ikisi de birebir aynı yönlendirici **tritonu** (**Fa ve Si/Do♭**) paylaşır! Bu sırada bas eve kromatik olarak kayar: **Re → Re♭ → Do**.",
-      "uk": "Чому **Db7 (bII7)** легко підміняє **G7 (V7)** у до мажорі? Тому що обидва септакорди містять точно той самий **тритон** напрямних звуків (**F і B/Cb**)! Водночас бас спускається бездоганною хроматичною лінією: **D → Db → C**.",
-      "ur": "C میجر میں **Db7 (bII7)** کیسے **G7 (V7)** کی جگہ لے سکتا ہے؟ کیونکہ دونوں میں عین ایک جیسے **ٹرائی ٹون** رہنما سُر (**F اور B/Cb**) موجود ہوتے ہیں! اس دوران باس کرومیٹک انداز میں سیدھا اترتا ہے: **D → Db → C**۔",
-      "ar": "كيف يمكن لـ **Db7 (bII7)** أن يحلّ محل **G7 (V7)** في دو الكبير؟ لأن التآلفين يشتركان في نغمتَي **الترايتون** الدليليتين نفسيهما (**F و B/Cb**)! وفي الأثناء، ينزلق الباس كروماتياً مباشرةً نحو القرار: **D → Db → C**."
+      "uk": "Чому **Db7 (♭II7)** легко підміняє **G7 (V7)** у до мажорі? Тому що обидва септакорди містять точно той самий **тритон** напрямних звуків (**F і B/Cb**)! Водночас бас спускається бездоганною хроматичною лінією: **D → Db → C**.",
+      "ur": "C میجر میں **Db7 (⁦♭II7⁩)** کیسے **G7 (V7)** کی جگہ لے سکتا ہے؟ کیونکہ دونوں میں عین ایک جیسے **ٹرائی ٹون** رہنما سُر (**F اور B/Cb**) موجود ہوتے ہیں! اس دوران باس کرومیٹک انداز میں سیدھا اترتا ہے: **D → Db → C**۔",
+      "ar": "كيف يمكن لـ **Db7 (⁦♭II7⁩)** أن يحلّ محل **G7 (V7)** في دو الكبير؟ لأن التآلفين يشتركان في نغمتَي **الترايتون** الدليليتين نفسيهما (**F و B/Cb**)! وفي الأثناء، ينزلق الباس كروماتياً مباشرةً نحو القرار: **D → Db → C**."
     }),
     songs: [
       text({

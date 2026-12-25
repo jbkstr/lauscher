@@ -378,7 +378,7 @@ function setExplorerMode(enabled, options = {}) {
     if (!isModeAllowedInExplorerMix(curMode)) {
       state.settings.mode = "interval-melodic";
       state.settings.intervalDifficulty = 1;
-      if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+      if (state.profile?.hasPracticed !== false) rememberPracticeProgress();
     }
     if (typeof resetTempoBpmDisplayToModeDefault === "function") resetTempoBpmDisplayToModeDefault();
     if (typeof syncAutoNextControls === "function") syncAutoNextControls();

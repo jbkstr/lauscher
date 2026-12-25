@@ -382,6 +382,7 @@ function playTabEarExercise({ ex, keepPromptLooping }) {
   }
   const play = () => playTabEarPhrase(ex, {
     onEnd: () => {
+      if (isExerciseTutorialRunning()) return onExerciseTutorialPlaybackEnded(ex);
       if (!keepPromptLooping?.() || ex.isSolved) return;
       const playbackId = audioEngine.playbackId;
       audioEngine.registerTimer(() => {

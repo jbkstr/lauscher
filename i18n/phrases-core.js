@@ -1184,15 +1184,15 @@ registerColocatedPhrases({
     tr: "Sonsuz döngüyü aç/kapat",
     ar: "تبديل التكرار اللانهائي"
   },
-  "Erkenne den Modus direkt an seiner charakteristischen Reibung (#4, b7, ♮6, b2, b5 oder #7)": {
-    fr: "Reconnaissez chaque mode immédiatement à sa note typique (#4, b7, ♮6, b2, b5 ou #7)",
-    es: "Reconoce cada modo al instante por su nota típica (#4, b7, ♮6, b2, b5 o #7)",
-    it: "Riconosci subito il modo dalla sua nota caratteristica (#4, b7, ♮6, b2, b5 o #7)",
-    pl: "Rozpoznaj tryb bezpośrednio po jego charakterystycznej nucie (#4, b7, ♮6, b2, b5 lub #7)",
-    uk: "Упізнай лад одразу за його характерним звуком (#4, b7, ♮6, b2, b5 або #7)",
-    ur: "ہر موڈ کو اس کے مخصوص امتیازی سُر (#4, b7, ♮6, b2, b5 یا #7) سے فوراً پہچانیں",
-    tr: "Modu doğrudan karakteristik tınısından tanı (#4, b7, ♮6, b2, b5 veya #7)",
-    ar: "تعرّف على النمط مباشرة من احتكاكه المميِّز (#4 أو b7 أو ♮6 أو b2 أو b5 أو #7)"
+  "Erkenne den Modus direkt an seiner charakteristischen Reibung (♯4, ♭7, ♮6, ♭2, ♭5 oder ♯7)": {
+    fr: "Reconnaissez chaque mode immédiatement à sa note typique (♯4, ♭7, ♮6, ♭2, ♭5 ou ♯7)",
+    es: "Reconoce cada modo al instante por su nota típica (♯4, ♭7, ♮6, ♭2, ♭5 o ♯7)",
+    it: "Riconosci subito il modo dalla sua nota caratteristica (♯4, ♭7, ♮6, ♭2, ♭5 o ♯7)",
+    pl: "Rozpoznaj tryb bezpośrednio po jego charakterystycznej nucie (♯4, ♭7, ♮6, ♭2, ♭5 lub ♯7)",
+    uk: "Упізнай лад одразу за його характерним звуком (♯4, ♭7, ♮6, ♭2, ♭5 або ♯7)",
+    ur: "ہر موڈ کو اس کے مخصوص امتیازی سُر (⁦♯4⁩, ⁦♭7⁩, ⁦♮6⁩, ⁦♭2⁩, ⁦♭5⁩ یا ⁦♯7⁩) سے فوراً پہچانیں",
+    tr: "Modu doğrudan karakteristik tınısından tanı (♯4, ♭7, ♮6, ♭2, ♭5 veya ♯7)",
+    ar: "تعرّف على النمط مباشرة من احتكاكه المميِّز (⁦♯4⁩ أو ⁦♭7⁩ أو ⁦♮6⁩ أو ⁦♭2⁩ أو ⁦♭5⁩ أو ⁦♯7⁩)"
   },
   "Erkenne, welcher Akkordton ganz unten im Bass liegt (Grundstellung, 1., 2. oder 3. Umkehrung)": {
     fr: "Identifiez quelle note de l’accord est à la basse (État fondamental, 1er, 2e ou 3e renversement)",
@@ -1684,15 +1684,15 @@ registerColocatedPhrases({
     tr: "I, IV, V ve vi",
     ar: "I وIV وV وvi"
   },
-  "Inkl. Lydisch (I–II) &amp; Phrygisch (i–bII)": {
-    fr: "Incl. Lydien (I–II) &amp; Phrygien (i–bII)",
-    es: "Incl. lidio (I–II) &amp; frigio (i–bII)",
-    it: "Incl. Lidio (I–II) &amp; Frigio (i–bII)",
-    pl: "Wraz z lidyjskim (I–II) i frygijskim (i–bII)",
-    uk: "Включно з лідійським (I–II) та фригійським (i–bII)",
-    ur: "بشمول لِڈین (I–II) اور فریجین (i–bII)",
-    tr: "Lidyen (I–II) &amp; Frigyen (i–bII) dahil",
-    ar: "يشمل الليدي (I–II) &amp; الفريجي (i–bII)"
+  "Inkl. Lydisch (I–II) &amp; Phrygisch (i–♭II)": {
+    fr: "Incl. Lydien (I–II) &amp; Phrygien (i–♭II)",
+    es: "Incl. lidio (I–II) &amp; frigio (i–♭II)",
+    it: "Incl. Lidio (I–II) &amp; Frigio (i–♭II)",
+    pl: "Wraz z lidyjskim (I–II) i frygijskim (i–♭II)",
+    uk: "Включно з лідійським (I–II) та фригійським (i–♭II)",
+    ur: "بشمول لِڈین (I–II) اور فریجین (⁦i–♭II⁩)",
+    tr: "Lidyen (I–II) &amp; Frigyen (i–♭II) dahil",
+    ar: "يشمل الليدي (I–II) &amp; الفريجي (⁦i–♭II⁩)"
   },
   "Inklusive 5/4 (3+2) &amp; 7/8": {
     fr: "Avec 5/4 (3+2) &amp; 7/8",
@@ -4150,15 +4150,15 @@ registerColocatedPhrases({
     tr: "Sub-bastan (63 Hz) parlak tizlere (12 kHz) kadar mutlak frekans hissini geliştir",
     ar: "درّب إحساسك المطلق بالترددات من تحت-الباص (63 Hz) حتى الترددات الهوائية العليا (12 kHz)"
   },
-  "Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–bVII, I–II oder i–bII).": {
-    fr: "Boucles d’accords : deux accords alternent encore et encore et font entendre la couleur d’un mode (p. ex. i–IV, I–bVII, I–II ou i–bII).",
-    es: "Bucles de acordes: dos acordes se alternan una y otra vez y hacen audible el color de un modo (p. ej., i–IV, I–bVII, I–II o i–bII).",
-    it: "Loop di accordi: due accordi si alternano continuamente rendendo udibile il colore di un modo (es. i–IV, I–bVII, I–II o i–bII).",
-    pl: "Zwroty akordowe: dwa akordy wymieniają się raz po raz i pokazują barwę trybu (np. i–IV, I–bVII, I–II lub i–bII).",
-    uk: "Акордові звороти: два акорди чергуються знову й знову та роблять чутним забарвлення ладу (напр. i–IV, I–bVII, I–II або i–bII).",
-    ur: "کارڈ لوپس: دو کارڈز بار بار باری باری بجتے ہیں اور کسی موڈ کا رنگ سنائی دیتا ہے (مثلاً i–IV، I–bVII، I–II یا i–bII)۔",
-    tr: "Akor salınımı: İki akor sürekli dönüşümlü çalarak bir modun rengini duyulur kılar (örn. i–IV, I–bVII, I–II veya i–bII).",
-    ar: "حلقة التآلفات: يتناوب تآلفان باستمرار فيجعلا لون النمط مسموعًا بوضوح (مثل i–IV أو I–bVII أو I–II أو i–bII)."
+  "Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).": {
+    fr: "Boucles d’accords : deux accords alternent encore et encore et font entendre la couleur d’un mode (p. ex. i–IV, I–♭VII, I–II ou i–♭II).",
+    es: "Bucles de acordes: dos acordes se alternan una y otra vez y hacen audible el color de un modo (p. ej., i–IV, I–♭VII, I–II o i–♭II).",
+    it: "Loop di accordi: due accordi si alternano continuamente rendendo udibile il colore di un modo (es. i–IV, I–♭VII, I–II o i–♭II).",
+    pl: "Zwroty akordowe: dwa akordy wymieniają się raz po raz i pokazują barwę trybu (np. i–IV, I–♭VII, I–II lub i–♭II).",
+    uk: "Акордові звороти: два акорди чергуються знову й знову та роблять чутним забарвлення ладу (напр. i–IV, I–♭VII, I–II або i–♭II).",
+    ur: "کارڈ لوپس: دو کارڈز بار بار باری باری بجتے ہیں اور کسی موڈ کا رنگ سنائی دیتا ہے (مثلاً i–IV، ⁦I–♭VII⁩، I–II یا ⁦i–♭II⁩)۔",
+    tr: "Akor salınımı: İki akor sürekli dönüşümlü çalarak bir modun rengini duyulur kılar (örn. i–IV, I–♭VII, I–II veya i–♭II).",
+    ar: "حلقة التآلفات: يتناوب تآلفان باستمرار فيجعلا لون النمط مسموعًا بوضوح (مثل i–IV أو ⁦I–♭VII⁩ أو I–II أو ⁦i–♭II⁩)."
   },
   "Umkehrungen": {
     fr: "Renversements",
@@ -5915,15 +5915,15 @@ registerColocatedPhrases({
     tr: "Değişen tonalitelerle tam Do–Do aralığı (1 oktav)",
     ar: "المدى الكامل Do–Do بسلالم متغيّرة (أوكتاف واحد)"
   },
-  "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7b5 & 3. Umkehrung)": {
+  "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7♭5 & 3. Umkehrung)": {
     fr: "Spectre complet d’accords & renversements (incl. m7, m7♭5 & 3e renv.)",
     es: "Espectro completo de acordes e inversiones (incl. m7, m7♭5 y 3.ª inv.)",
     it: "Spettro completo di accordi e rivolti (incl. m7, m7♭5 e 3° rivolto)",
-    pl: "Pełna paleta akordów i przewrotów (z m7, m7b5 i 3. przewrotem)",
-    uk: "Повний спектр акордів і обернень (включно з m7, m7b5 та 3-м оберненням)",
-    ur: "کارڈز اور انورژنز کا مکمل دائرہ (بشمول m7، m7b5 اور 3rd اُلٹاؤ)",
-    tr: "Tam akor ve çevrim yelpazesi (m7, m7b5 ve 3. çevrim dahil)",
-    ar: "طيف التآلفات والانقلابات الكامل (يشمل m7 وm7b5 والانقلاب 3)"
+    pl: "Pełna paleta akordów i przewrotów (z m7, m7♭5 i 3. przewrotem)",
+    uk: "Повний спектр акордів і обернень (включно з m7, m7♭5 та 3-м оберненням)",
+    ur: "کارڈز اور انورژنز کا مکمل دائرہ (بشمول m7، m7♭5 اور 3rd اُلٹاؤ)",
+    tr: "Tam akor ve çevrim yelpazesi (m7, m7♭5 ve 3. çevrim dahil)",
+    ar: "طيف التآلفات والانقلابات الكامل (يشمل m7 وm7♭5 والانقلاب 3)"
   },
   "Wirklich löschen?": {
     fr: "Confirmer la suppression ?",
@@ -6869,7 +6869,11 @@ registerColocatedPhrases({
     it: "Canto",
     ur: "گائیکی",
     tr: "Şan",
-    ar: "غناء"
+    ar: "غناء",
+    fr: "Chant",
+    es: "Canto",
+    pl: "Śpiew",
+    uk: "Вокал"
   },
   "Halbton tiefer": {
     fr: "Un demi-ton plus bas",
@@ -7441,15 +7445,15 @@ registerColocatedPhrases({
     tr: "Değişen hedef ölçüyle (1–4) V7, V/V ve N6 dahil 8 derece",
     ar: "8 درجات تشمل V7 وV/V وN6 مع مازورة هدف متغيّرة (1–4)"
   },
-  "Moll-ii–V (iiø7), bII7, zufälliger Takt & alle 12 Tonarten": {
-    fr: "ii–V mineur (iiø7), bII7, mesure aléatoire et les 12 tonalités",
-    es: "ii–V menor (iiø7), bII7, compás aleatorio y las 12 tonalidades",
-    it: "ii–V minore (iiø7), bII7, battuta casuale e tutte le 12 tonalità",
-    pl: "Molowe ii–V (iiø7), bII7, losowy takt i wszystkie 12 tonacji",
-    uk: "Мінорне ii–V (iiø7), bII7, випадковий такт і всі 12 тональностей",
-    ur: "مائنر ii–V (iiø7)، bII7، بے ترتیب بار اور تمام 12 اسکیلز",
-    tr: "Minör ii–V (iiø7), bII7, rastgele ölçü ve tüm 12 tonalite",
-    ar: "ii–V الصغير (iiø7)، bII7، مازورة عشوائية وجميع السلالم الـ 12"
+  "Moll-ii–V (iiø7), ♭II7, zufälliger Takt & alle 12 Tonarten": {
+    fr: "ii–V mineur (iiø7), ♭II7, mesure aléatoire et les 12 tonalités",
+    es: "ii–V menor (iiø7), ♭II7, compás aleatorio y las 12 tonalidades",
+    it: "ii–V minore (iiø7), ♭II7, battuta casuale e tutte le 12 tonalità",
+    pl: "Molowe ii–V (iiø7), ♭II7, losowy takt i wszystkie 12 tonacji",
+    uk: "Мінорне ii–V (iiø7), ♭II7, випадковий такт і всі 12 тональностей",
+    ur: "مائنر ii–V (iiø7)، ⁦♭II7⁩، بے ترتیب بار اور تمام 12 اسکیلز",
+    tr: "Minör ii–V (iiø7), ♭II7, rastgele ölçü ve tüm 12 tonalite",
+    ar: "ii–V الصغير (iiø7)، ⁦♭II7⁩، مازورة عشوائية وجميع السلالم الـ 12"
   },
   "Intervalle über Grundton-Fläche": {
     fr: "Intervalles sur nappe de fondamentale",
@@ -14005,5 +14009,125 @@ registerColocatedPhrases({
     ur: "درمیان میں",
     tr: "Arada",
     ar: "بين النغمات"
+  },
+  "Merk dir diesen Klang: Das ist dein Zuhause.": {
+    fr: "Retiens ce son : c’est ta maison.",
+    es: "Recuerda este sonido: es tu casa.",
+    it: "Ricorda questo suono: è la tua casa.",
+    pl: "Zapamiętaj to brzmienie: to twój dom.",
+    uk: "Запам’ятай це звучання: це твій дім.",
+    ur: "یہ آواز یاد رکھیں: یہی آپ کا گھر ہے۔",
+    tr: "Bu tınıyı aklında tut: Burası senin evin.",
+    ar: "تذكّر هذا الصوت: هذا هو بيتك."
+  },
+  "Prime, gr. Terz, Quinte & Oktave (Aufwärts, Abwärts, Harmonisch & Grundton-Fläche)": {
+    fr: "Unisson, 3ce maj., quinte & octave (ascendant, descendant, harmonique & nappe de fondamentale)",
+    es: "Unísono, 3.ª may., quinta y octava (ascendente, descendente, armónico y colchón de fundamental)",
+    it: "Unisono, 3ª magg., quinta e ottava (ascendente, discendente, armonico e tappeto di fondamentale)",
+    pl: "Pryma, tercja wielka, kwinta i oktawa (w górę, w dół, harmonicznie i nad plamą dźwięku podstawowego)",
+    uk: "Прима, в. терція, квінта й октава (висхідні, низхідні, гармонічні та над підкладкою основного тону)",
+    ur: "یونی سن، میجر 3rd، ففتھ اور آکٹیو (چڑھتے، اترتے، ہارمونک اور بنیادی سُر کے پیڈ پر)",
+    tr: "Birli, büyük üçlü, beşli ve oktav (Çıkıcı, İnici, Armonik ve Kök Ses Zemini)",
+    ar: "تطابق، ثالثة كبيرة، خامسة وأوكتاف (صاعد، هابط، هارموني وفوق بساط النغمة الأساسية)"
+  },
+  "Ganz- oder Halbschluss": {
+    fr: "Cadence parfaite ou demi-cadence",
+    es: "Cadencia auténtica o semicadencia",
+    it: "Cadenza perfetta o sospesa",
+    pl: "Kadencja doskonała czy półkadencja",
+    uk: "Повний чи половинний каданс",
+    ur: "مکمل یا نصف کیڈنس",
+    tr: "Tam ya da yarım kadans",
+    ar: "قفلة تامة أم نصف قفلة"
+  },
+  "Schluss auf der Tonika oder offen auf der Dominante – Grundstellung, Dur und Moll": {
+    fr: "Fin sur la tonique ou en suspens sur la dominante – état fondamental, majeur et mineur",
+    es: "Final en la tónica o abierto en la dominante – estado fundamental, mayor y menor",
+    it: "Chiusura sulla tonica o in sospeso sulla dominante – stato fondamentale, maggiore e minore",
+    pl: "Zakończenie na tonice lub otwarte na dominancie – postać zasadnicza, dur i moll",
+    uk: "Завершення на тоніці чи відкрите на домінанті – основний вид, мажор і мінор",
+    ur: "ٹانک پر اختتام یا ڈومیننٹ پر کھلا – بنیادی حالت، میجر اور مائنر",
+    tr: "Tonikte bitiş ya da dominantta açık kalış – kök durum, majör ve minör",
+    ar: "نهاية على القرار أو مفتوحة على المسيطر – الوضع الأساسي، كبير وصغير"
+  },
+  "Ganz-, Halb- oder Trugschluss": {
+    fr: "Parfaite, demi-cadence ou rompue",
+    es: "Auténtica, semicadencia o rota",
+    it: "Perfetta, sospesa o d’inganno",
+    pl: "Doskonała, półkadencja czy zwodnicza",
+    uk: "Повний, половинний чи перерваний",
+    ur: "مکمل، نصف یا فریبی کیڈنس",
+    tr: "Tam, yarım ya da aldatıcı kadans",
+    ar: "تامة أم نصف أم خادعة"
+  },
+  "Drei Schlussarten in Grundstellung, Dur und Moll in leichten Tonarten": {
+    fr: "Trois types de cadences à l’état fondamental, majeur et mineur en tonalités simples",
+    es: "Tres tipos de cadencia en estado fundamental, mayor y menor en tonalidades sencillas",
+    it: "Tre tipi di cadenza allo stato fondamentale, maggiore e minore in tonalità semplici",
+    pl: "Trzy rodzaje kadencji w postaci zasadniczej, dur i moll w łatwych tonacjach",
+    uk: "Три види кадансів в основному виді, мажор і мінор у простих тональностях",
+    ur: "بنیادی حالت میں کیڈنس کی تین اقسام، آسان کلیدوں میں میجر اور مائنر",
+    tr: "Kök durumda üç kadans türü, kolay tonalitelerde majör ve minör",
+    ar: "ثلاثة أنواع من القفلات في الوضع الأساسي، كبير وصغير في سلالم سهلة"
+  },
+  "Alle vier Schlussarten mit Umkehrungen": {
+    fr: "Les quatre cadences avec renversements",
+    es: "Las cuatro cadencias con inversiones",
+    it: "Tutte e quattro le cadenze con rivolti",
+    pl: "Wszystkie cztery kadencje z przewrotami",
+    uk: "Усі чотири каданси з оберненнями",
+    ur: "اُلٹاؤ کے ساتھ چاروں کیڈنس",
+    tr: "Çevrimlerle dört kadans türü",
+    ar: "القفلات الأربع مع الانقلابات"
+  },
+  "Ganz-, Halb-, Trug- und Plagalschluss mit I⁶, ii⁶, Quartsextvorhalt und V⁷ – alle 12 Tonarten": {
+    fr: "Parfaite, demi-cadence, rompue et plagale avec I⁶, ii⁶, quarte et sixte de cadence et V⁷ – les 12 tonalités",
+    es: "Auténtica, semicadencia, rota y plagal con I⁶, ii⁶, seis-cuatro cadencial y V⁷ – las 12 tonalidades",
+    it: "Perfetta, sospesa, d’inganno e plagale con I⁶, ii⁶, quarta e sesta di cadenza e V⁷ – tutte le 12 tonalità",
+    pl: "Doskonała, półkadencja, zwodnicza i plagalna z I⁶, ii⁶, kwartsekstakordem kadencyjnym i V⁷ – wszystkie 12 tonacji",
+    uk: "Повний, половинний, перерваний і плагальний із I⁶, ii⁶, кадансовим квартсекстакордом і V⁷ – усі 12 тональностей",
+    ur: "مکمل، نصف، فریبی اور پلیگل، I⁶، ii⁶، کیڈنشل سکس-فور اور V⁷ کے ساتھ – تمام 12 کلیدیں",
+    tr: "I⁶, ii⁶, kadans altı-dörtlüsü ve V⁷ ile tam, yarım, aldatıcı ve plagal kadans – tüm 12 tonalite",
+    ar: "تامة ونصف وخادعة وبلاغالية مع I⁶ وii⁶ والسادسة والرابعة القفلية وV⁷ – جميع السلالم الـ 12"
+  },
+  "Kadenzakkorde mit Stellung": {
+    fr: "Accords de cadence et renversements",
+    es: "Acordes de cadencia e inversiones",
+    it: "Accordi di cadenza e rivolti",
+    pl: "Akordy kadencji i przewroty",
+    uk: "Акорди кадансу та обернення",
+    ur: "کیڈنس کارڈز اور اُلٹاؤ",
+    tr: "Kadans akorları ve çevrimleri",
+    ar: "تآلفات القفلة وانقلاباتها"
+  },
+  "Akkord und Umkehrung bestimmen: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ u. a. an zufälliger Stelle, Dur und Moll": {
+    fr: "Identifier l’accord et le renversement : I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅, etc. dans une mesure aléatoire, majeur et mineur",
+    es: "Identifica el acorde y la inversión: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅, etc. en un compás aleatorio, mayor y menor",
+    it: "Riconosci accordo e rivolto: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ e altri in una battuta casuale, maggiore e minore",
+    pl: "Określ akord i przewrót: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ i inne w losowym takcie, dur i moll",
+    uk: "Визнач акорд і обернення: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ та інші у випадковому такті, мажор і мінор",
+    ur: "کارڈ اور اُلٹاؤ پہچانیں: I⁶، I⁶₄، ii⁶، ii⁶₅، V⁶، V⁶₅ وغیرہ بے ترتیب بار میں، میجر اور مائنر",
+    tr: "Akoru ve çevrimi belirle: rastgele ölçüde I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ ve diğerleri, majör ve minör",
+    ar: "حدّد التآلف والانقلاب: I⁶ وI⁶₄ وii⁶ وii⁶₅ وV⁶ وV⁶₅ وغيرها في مازورة عشوائية، كبير وصغير"
+  },
+  "Stufe 4 • Stereobild & Panorama": {
+    fr: "Niveau 4 • Image stéréo & panorama",
+    es: "Nivel 4 • Imagen estéreo y panorama",
+    it: "Livello 4 • Immagine stereo e panorama",
+    pl: "Poziom 4 • Scena stereo i panorama",
+    uk: "Рівень 4 • Стереопанорама",
+    ur: "لیول 4 • ساؤنڈ اسٹیج اور پینوراما",
+    tr: "Seviye 4 • Ses Sahnesi ve Panorama",
+    ar: "المستوى 4 • المجال الستيريو والبانوراما"
+  },
+  "Instrumente im 7-Zonen-Stereobild voller Studio-Mixes orten": {
+    fr: "Situer les instruments dans les 7 zones stéréo de mixages studio complets",
+    es: "Ubica los instrumentos en las 7 zonas estéreo de mezclas de estudio completas",
+    it: "Individua gli strumenti nelle 7 zone stereo di mix da studio completi",
+    pl: "Umiejsców instrumenty w 7 strefach stereo pełnych miksów studyjnych",
+    uk: "Визнач місце інструментів у 7 стереозонах повних студійних міксів",
+    ur: "مکمل اسٹوڈیو مکسز میں سازوں کو 7 اسٹیریو زونز میں پہچانیں",
+    tr: "Tam stüdyo mikslerinde enstrümanları 7 stereo bölgede konumlandır",
+    ar: "حدّد مواقع الآلات في 7 مناطق ستيريو ضمن مكسات استوديو كاملة"
   }
 });

@@ -742,7 +742,6 @@ function createMelodyDictationExercise({
     notationKeyMode: keyMode,
     keyName: notationKeyLabel(built.sig, built.minor),
     rootMidi: tonic.midi,
-    tonicNoteName: midiToNote(tonic.midi),
     tonicStaffStep: tonicStep,
     melodyClef: "treble",
     meterKey: built.meter.meterKey,
@@ -760,6 +759,8 @@ function createMelodyDictationExercise({
     activeBar: 0,
     selectedEventIndex: null,
     playingBar: null,
+    playingTonic: false,
+    hasPlayedFull: false,
     selectedValue: "quarter",
     dottedMode: false,
     cursorStep: tonicStep,
@@ -1392,7 +1393,9 @@ function skipMelodyDictation() {
 // Wiedergabe mit planRhythmBars, Melodie-Spannen & Tonika-Referenz
 // =====================================================================
 
-function scheduleMelodyDictationBars(plan, targetSpanBars, beats, ticksPerBeat, beatMs, base, currentId) {
+// base: Beginn der Wiedergabe, introMs: Vorspann (Tonika oder Kadenz) bis zum ersten Takt
+function scheduleMelodyDictationBars(plan, targetSpanBars, beats, ticksPerBeat, beatMs, base, currentId, introMs = 0) {
+  const startsAt = base + introMs / 1000;
   const pulses = [];
   for (const { index, start } of plan.bars) {
     pulses.push(...getDictationPulse(beats, beatMs, start, index === null));
@@ -1405,14 +1408,14 @@ function scheduleMelodyDictationBars(plan, targetSpanBars, beats, ticksPerBeat, 
       audioEngine.registerTimer(() => {
         if (audioEngine.playbackId !== currentId) return;
         audioEngine.playStep([sp.noteName], durPulse * beatMs / 1000 * 0.94, null, "melody-note", {
-          atTime: base + ms / 1000,
+          atTime: startsAt + ms / 1000,
           legato: "melody",
           velocity: i === 0 ? 0.94 : 0.84
         });
-      }, Math.max(0, ms - 110));
+      }, Math.max(0, introMs + ms - 110));
     });
   }
-  audioEngine.playRhythmSequence(pulses, base);
+  audioEngine.playRhythmSequence(pulses, startsAt);
 }
 
 function scheduleMelodyDictationIntroCadence(cadenceBars, beatMs, base, currentId, chordBeats = 1.2) {
@@ -1430,6 +1433,11 @@ function scheduleMelodyDictationIntroCadence(cadenceBars, beatMs, base, currentI
   });
 }
 
+/** Grundakkord in derselben Lage wie die Kadenz der Stufe 6 */
+function getMelodyDictationTonic(ex) {
+  return buildMelodyDictationIntroCadence(ex.rootMidi, ex.tonality === "minor")[0];
+}
+
 function playMelodyDictation({ ex = state.currentExercise, currentId = audioEngine.playbackId, singleIndex = null, forceSimple = false } = {}) {
   if (!ex || !ex.isMelodyDictation) return;
   const target = ex.targetItem;
@@ -1437,6 +1445,7 @@ function playMelodyDictation({ ex = state.currentExercise, currentId = audioEngi
   const beats = ex.beatsPerBar;
   const guided = !forceSimple && singleIndex === null && Boolean(state.settings.rhythmDictationGuided) && !state.exam?.active && !ex.isTutorialDemo && !ex.entryResult;
   const playCadence = !forceSimple && singleIndex === null && Boolean(ex.hasIntroCadence) && Array.isArray(ex.cadenceBars) && ex.cadenceBars.length > 0 && !ex.isTutorialDemo && !ex.entryResult;
+  const withTonic = !forceSimple && singleIndex === null && !ex.hasIntroCadence && !ex.hasPlayedFull && !ex.entryResult;
   const plan = planRhythmBars(ex.targetBars.length, beats, guided, singleIndex);
   const resolvedBars = resolveMelodyDictationBars(ex.keySignatureId, ex.targetBars, { clefId: ex.melodyClef, draftMode: false });
   const spanBars = resolvedBars.map(bar => melodyBarToSoundSpans(bar).spans);
@@ -1459,12 +1468,18 @@ function playMelodyDictation({ ex = state.currentExercise, currentId = audioEngi
   const base = getAudioClockSec() + 0.04;
   const chordBeats = 1.2;
   const cadenceGapBeats = 0.8;
-  const cadenceOffsetBeats = playCadence ? ex.cadenceBars.length * chordBeats + cadenceGapBeats : 0;
+  const introBeats = playCadence ? ex.cadenceBars.length * chordBeats + cadenceGapBeats
+    : withTonic ? DICTATION_TONIC_LEAD_SEC * 1000 / beatMs : 0;
 
   if (playCadence) {
     scheduleMelodyDictationIntroCadence(ex.cadenceBars, beatMs, base, currentId, chordBeats);
   }
-  scheduleMelodyDictationBars(plan, spanBars, beats, ex.ticksPerBeat, beatMs, base + (cadenceOffsetBeats * beatMs) / 1000, currentId);
+  setDictationTonicPlaying(ex, withTonic);
+  if (withTonic) {
+    playMelodyDictationTonicChord(ex, base);
+    renderMelodyDictationStage(ex);
+  }
+  scheduleMelodyDictationBars(plan, spanBars, beats, ex.ticksPerBeat, beatMs, base, currentId, introBeats * beatMs);
 
   const at = (beat, fn) => audioEngine.registerTimer(() => {
     if (valid()) fn();
@@ -1483,8 +1498,16 @@ function playMelodyDictation({ ex = state.currentExercise, currentId = audioEngi
     });
   }
 
+  if (singleIndex === null) {
+    // Gehört ist die Aufgabe erst ab hier: Wer schon während der Tonika stoppt, bekommt sie noch einmal
+    at(introBeats, () => {
+      setDictationTonicPlaying(ex, false);
+      ex.hasPlayedFull = true;
+    });
+  }
+
   for (const { index, start } of plan.bars) {
-    const shiftedStart = cadenceOffsetBeats + start;
+    const shiftedStart = introBeats + start;
     if (index === null) {
       for (let b = 0; b < beats; b++) {
         at(shiftedStart + b, () => {
@@ -1512,7 +1535,7 @@ function playMelodyDictation({ ex = state.currentExercise, currentId = audioEngi
     at(shiftedStart + beats, () => setPlayingBar(null));
   }
 
-  at(cadenceOffsetBeats + plan.totalBeats, () => {
+  at(introBeats + plan.totalBeats, () => {
     setPlayingBar(null);
     state.isPlaying = false;
     updatePlayButtonUI(false);
@@ -1581,11 +1604,29 @@ function playMelodyDictationSingleBar(barIdx = null) {
   playMelodyDictation({ ex, currentId: audioEngine.playbackId, singleIndex: idx });
 }
 
+function playMelodyDictationTonicChord(ex, atTime = null) {
+  const { notes, bass } = getMelodyDictationTonic(ex);
+  audioEngine.playStep(notes, DICTATION_TONIC_SEC, bass, "cadence", { atTime, legato: "chord" });
+}
+
+/** Knopf „Tonika“: derselbe Akkord wie vor dem ersten Abspielen */
 function playMelodyDictationTonic() {
   const ex = state.currentExercise;
   if (!ex || !ex.isMelodyDictation) return;
+  stopPlayback({ preserveStage: true });
   prepareAudioNonBlocking();
-  audioEngine.playStep([ex.tonicNoteName], 1.05, null, "interval");
+  const currentId = audioEngine.playbackId;
+  state.isPlaying = true;
+  updatePlayButtonUI(true);
+  playMelodyDictationTonicChord(ex);
+  setDictationTonicPlaying(ex, true);
+  renderMelodyDictationStage(ex);
+  audioEngine.registerTimer(() => {
+    if (audioEngine.playbackId !== currentId) return;
+    state.isPlaying = false;
+    updatePlayButtonUI(false);
+    if (state.currentExercise === ex) renderMelodyDictationStage(ex);
+  }, DICTATION_TONIC_SEC * 1000);
 }
 
 // =====================================================================
@@ -1916,15 +1957,19 @@ function renderMelodyDictationStage(ex) {
     return;
   }
 
+  if (ex.playingTonic) return showDictationTonicStage(ex);
+
   setCentralStageMode("stage-idle");
   updateStageMascot("idle");
   if (sub) sub.textContent = `${ex.keyName} · ${ex.meterKey} · ${tf("Takt {n}", "Bar {n}", { n: ex.activeBar + 1 })}/${ex.targetBars.length}`;
   if (main) main.textContent = getRhythmBarStatusText(ex, ex.activeBar);
   if (desc) desc.textContent = ex.selfKeySignature
     ? tr("Generalvorzeichen für die Tonart setzen, Kadenz hören und 4 Takte notieren.", "Set the key signature, listen to the cadence and notate 4 bars.")
-    : ex.tonality === "minor"
-      ? melodyEntryKeyHint()
-      : tr("Notenwert wählen und direkt ins System tippen.", "Pick a note value and tap directly on the staff.");
+    : !ex.hasPlayedFull
+      ? tr("Abspielen: erst die Tonika, dann die Melodie.", "Play: first the tonic, then the melody.")
+      : ex.tonality === "minor"
+        ? melodyEntryKeyHint()
+        : tr("Notenwert wählen und direkt ins System tippen.", "Pick a note value and tap directly on the staff.");
   renderStageStreakUI();
 }
 
@@ -2273,7 +2318,7 @@ registerExerciseMode(MELODY_DICT_MODE_ID, {
     guided: {
       mode: "entry",
       listenTitle: melodyDictationTitle,
-      listenText: melodyDictationHint,
+      listenText: () => tr("Zuerst klingt die Tonika, dann folgen zwei Takte in C-Dur.", "First you hear the tonic, then two bars in C major."),
       actTitle: melodyDictationPrompt,
       actText: () => tr(
         "Notiere Takt 1 (c'–d'–e' als Viertel, Viertel, Halbe) und Takt 2 (d'–c' als Halbe, Halbe). Dann drücke „Prüfen“.",
