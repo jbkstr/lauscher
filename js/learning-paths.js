@@ -206,7 +206,7 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "article", id: "art-check-tabs" },
           { kind: "practice", mode: "tab-ear", level: 1 },
           { kind: "practice", mode: "tab-ear", level: 2 },
-          { kind: "practice", mode: "tab-symbols", level: 1 }
+          { kind: "practice", mode: "tab-symbols", level: 1, optional: true } // zeigt nur Gitarre
         ])
       }),
       Object.freeze({
@@ -214,9 +214,12 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "tab-ear", level: 3 },
           { kind: "practice", mode: "tab-ear", level: 4 },
-          { kind: "practice", mode: "tab-chords", level: 1, optional: true }, // nur Gitarre
           { kind: "practice", mode: "tab-read", level: 3, optional: true },
-          { kind: "practice", mode: "tab-symbols", level: 2, optional: true }
+          { kind: "practice", mode: "tab-symbols", level: 2, optional: true },
+          { kind: "practice", mode: "tab-chords", level: 1, optional: true }, // zeigt nur Gitarre
+          // Zum Schluss vom Lesen und Hören zum Selbermachen
+          { kind: "practice", mode: "tab-place", level: 1, optional: true },
+          { kind: "practice", mode: "tab-dictation", level: 1, optional: true }
         ])
       })
     ])

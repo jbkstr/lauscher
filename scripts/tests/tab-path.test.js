@@ -70,14 +70,18 @@ module.exports = t => {
     }
   });
 
-  t.test("Pfad: drei Etappen, Akkorde freiwillig, ohne freiwillige Schritte zu schaffen", { tier: "fast" }, ctx => {
+  t.test("Pfad: drei Etappen, Pflicht nur für beide Instrumente, ohne freiwillige Schritte zu schaffen", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     assert.equal(path().stages.length, 3);
     const required = steps().filter(step => !step.optional);
     assert.deepEqual(required.map(step => (step.kind === "article" ? step.id : `${step.mode}:${step.level}`)),
-      ["tab-read:1", "tab-read:2", ARTICLE, "tab-ear:1", "tab-ear:2", "tab-symbols:1", "tab-ear:3", "tab-ear:4"]);
-    // Pflicht ist nur, was auch mit Bass geht: Akkorde gibt es nur für Gitarre
-    assert.ok(steps().find(step => step.mode === "tab-chords").optional);
+      ["tab-read:1", "tab-read:2", ARTICLE, "tab-ear:1", "tab-ear:2", "tab-ear:3", "tab-ear:4"]);
+    // Pflicht ist nur, was auch mit Bass geht: Spielzeichen und Akkorde zeigen eine Gitarre
+    assert.ok(required.every(step => step.kind === "article" || sb.hasTabInstrumentChoice(step.mode, step.level)));
+    // Der Pfad endet freiwillig mit den beiden Übungen, in denen man selbst setzt und schreibt, ebenfalls für beide Instrumente
+    const closing = steps().slice(-2);
+    assert.deepEqual(closing.map(step => [step.mode, step.level, step.optional]), [["tab-place", 1, true], ["tab-dictation", 1, true]]);
+    assert.ok(closing.every(step => sb.hasTabInstrumentChoice(step.mode, step.level)));
 
     state.profile.levelStats = {};
     state.profile.achievements.stats.knowledgeSeen = [];

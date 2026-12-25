@@ -265,7 +265,7 @@ registerColocatedTables({
       ar: "تابلاتشر • التآلفات في التابلاتشر"
     },
     "tab-symbols": {
-      en: "Tablature • Playing Signs",
+      en: "Tablature • Playing Symbols",
       fr: "Tablature • Signes de jeu",
       es: "Tablatura • Signos de ejecución",
       it: "Tablatura • Segni di esecuzione",

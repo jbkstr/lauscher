@@ -44,6 +44,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The "Tablature" page now explains each of its six exercises in one sentence, even with "Details" turned off, and tells similar ones apart: "Listening" is about choosing, "Dictation" about writing. If you chose bass, "Symbols" and "Chords" say that they show a guitar.
 - Exercises, fretboard and Knowledge now lead to each other: the "Tablature" page links to the fretboard for looking things up, and the fretboard links to "Find the frets" and, next to the tab, to the Knowledge page about tablature.
 - "Reading tabs" now counts in frets instead of semitones and says that each fret is one key on the keyboard.
+- In "Learn to Read Tabs", "Playing Symbols" is now optional because it shows a guitar and the path is for bass players too. The path ends with two new optional steps in which you place notes and write a short phrase yourself: "Find the frets" and "Tab dictation". Finished paths stay finished.
 
 **Fixed**
 - "Find the frets" (level 2) no longer asks for "every D" when the section has only one spot for it, which happened with a third of the notes on bass.

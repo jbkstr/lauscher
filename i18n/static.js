@@ -3598,7 +3598,7 @@ registerColocatedStatic({
   },
   "knowledge.refTablatureSub": {
     de: "Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen",
-    en: "Reading tabs: lines, numbers, rhythm & playing signs",
+    en: "Reading tabs: lines, numbers, rhythm & playing symbols",
     fr: "Lire les tablatures : lignes, chiffres, rythme et signes de jeu",
     es: "Leer tablaturas: líneas, números, ritmo y signos",
     it: "Leggere le tablature: linee, numeri, ritmo e segni",

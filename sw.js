@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-599cf1362140";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-7319664c3f07";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -178,7 +178,7 @@ const PRECACHE_KEYS = {
   "./audio.js": "./audio.js?h=856efbf4f2f8",
   "./i18n.js": "./i18n.js?h=86ee48eadf59",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=80fc3e0738be",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=1e9b1a7ed303",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=10d7272787d7",
   "./knowledge.js": "./knowledge.js?h=bb692fbb6e58",
   "./version.js": "./version.js?h=a1e31656798a",
   "./js/music-utils.js": "./js/music-utils.js?h=c101ce48c416",
@@ -199,7 +199,7 @@ const PRECACHE_KEYS = {
   "./js/notation-terms.js": "./js/notation-terms.js?h=731222e9da1b",
   "./js/navigation.js": "./js/navigation.js?h=9113861b3441",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=72413ca1a8aa",
-  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=667c30578093",
+  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=8f03b469e122",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=dc949bb8c270",
   "./js/categories-notation.js": "./js/categories-notation.js?h=b3c7151f7678",
   "./js/categories.js": "./js/categories.js?h=379552c2380d",
@@ -275,7 +275,7 @@ const PRECACHE_KEYS = {
   "./js/welcome-music.js": "./js/welcome-music.js?h=db7ec09c4ae4",
   "./js/daily-round.js": "./js/daily-round.js?h=5b65079f1508",
   "./js/practice-mix.js": "./js/practice-mix.js?h=f2c6ed4f2ca6",
-  "./js/learning-paths.js": "./js/learning-paths.js?h=0e1b5960ba9c",
+  "./js/learning-paths.js": "./js/learning-paths.js?h=3ff243fc5421",
   "./js/reminders.js": "./js/reminders.js?h=e813b89d0049",
   "./js/homework.js": "./js/homework.js?h=c5fb1b7d2b30",
   "./js/explorer.js": "./js/explorer.js?h=77c4877e5338",
