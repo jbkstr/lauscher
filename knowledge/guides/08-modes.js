@@ -41,29 +41,31 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
   }),
   sections: html({
     de: `
-      <h3>Die 3 Modi-Module im Überblick</h3>
+      <h3>Die Übungen im Überblick</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Modus / Tonleiter erkennen (3 Stufen):</strong> Nach der neutralen <strong>Anker-Quinte</strong> (Grundton + Quinte ohne Terz) erklingt die 8-tönige Tonleiter aufwärts: Stufe 1 prüft die 4 Grund-Modi (<code>Ionisch, Äolisch, Dorisch, Mixolydisch</code>), Stufe 2 alle 7 Kirchentonarten in <code>C</code> und Stufe 3 alle 7 mit wechselndem Grundton.</li>
-        <li><strong>2. Charakterton &amp; Klangfarbe (3 Stufen):</strong> Nach der Anker-Quinte fokussiert eine kurze Wendung den Charakterton (<code>♯4</code> Lydisch, <code>♭7</code> Mixolydisch, <code>♮6</code> Dorisch, <code>♭2</code> Phrygisch oder den Leitton <code>♯7</code> in <strong>Harmonisch Moll</strong>) – getrennt in Stufe 1 (Dur-Modi), Stufe 2 (Moll-Modi) und Stufe 3 (Alle 7 + Harmonisch Moll auf freien Grundtönen).</li>
-        <li><strong>3. Modale Kadenzen &amp; Akkordpendel (2 Stufen):</strong> Zweitaktige Pendel-Akkorde (z. B. <code>i – IV</code> Dorisch, <code>I – ♭VII</code> Mixolydisch, <code>I – II</code> Lydisch, <code>i – ♭II</code> Phrygisch) erst über 4 Standard-Akkordpendel in <code>C</code> (Stufe 1) und dann als alle 6 modalen Akkordpendel transponiert (Stufe 2). Ein Akkordpendel sind zwei Akkorde, die sich immer wieder abwechseln, so wird die Farbe des Modus hörbar.</li>
+        <li><strong>Modus / Tonleiter erkennen:</strong> Nach der neutralen <strong>Anker-Quinte</strong> (Grundton + Quinte ohne Terz) erklingt die 8-tönige Tonleiter aufwärts: Stufe 1 prüft die 4 Grund-Modi (<code>Ionisch, Äolisch, Dorisch, Mixolydisch</code>), Stufe 2 alle 7 Kirchentonarten in <code>C</code> und Stufe 3 alle 7 mit wechselndem Grundton.</li>
+        <li><strong>Charakterton &amp; Klangfarbe:</strong> Nach der Anker-Quinte fokussiert eine kurze Wendung den Charakterton (<code>♯4</code> Lydisch, <code>♭7</code> Mixolydisch, <code>♮6</code> Dorisch, <code>♭2</code> Phrygisch oder den Leitton <code>♯7</code> in <strong>Harmonisch Moll</strong>) – getrennt in Stufe 1 (Dur-Modi), Stufe 2 (Moll-Modi) und Stufe 3 (Alle 7 + Harmonisch Moll auf freien Grundtönen).</li>
+        <li><strong>Modale Kadenzen &amp; Akkordpendel:</strong> Zweitaktige Pendel-Akkorde (z. B. <code>i – IV</code> Dorisch, <code>I – ♭VII</code> Mixolydisch, <code>I – II</code> Lydisch, <code>i – ♭II</code> Phrygisch) erst über 4 Standard-Akkordpendel in <code>C</code> (Stufe 1) und dann als alle 6 modalen Akkordpendel transponiert (Stufe 2). Ein Akkordpendel sind zwei Akkorde, die sich immer wieder abwechseln, so wird die Farbe des Modus hörbar.</li>
+        <li><strong>Tonleitern &amp; Modi spielen:</strong> Spiele die angezeigte Tonleiter Schritt für Schritt aufwärts, auf deinem Keyboard oder auf der Bildschirm-Klaviatur. Nach Dur und Moll kommen die Kirchentonarten, danach harmonisch und melodisch Moll und die Pentatonik.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Grundton-Fläche, Anker-Quinte &amp; A/B Vergleich</h4>
-        <p>Vergleiche Modi anfangs parallel vom <strong>selben Grundton</strong> (z. B. <strong>C-Ionisch</strong> vs. <strong>C-Mixolydisch</strong>). Über den Button <strong>„Grundton-Fläche: An/Aus“</strong> unterlegst du jede Aufgabe mit einer durchgehenden Streicher-Fläche; ein Tipp auf <strong>„Anker-Quinte“</strong> (oder die linke Karte) ruft den neutralen Quintrahmen auf, und nach einem Irrtum vergleicht <strong>A/B Vergleich</strong> beide Modi direkt über demselben Grundton. Auch <strong>Loop</strong>, <strong>Nur hören</strong> und eine 3-stufige <strong>Kategorie-Prüfung</strong> stehen bereit.</p>
+        <h4>Grundton-Fläche, Anker-Quinte &amp; Vergleichen</h4>
+        <p>Vergleiche Modi anfangs parallel vom <strong>selben Grundton</strong> (z. B. <strong>C-Ionisch</strong> vs. <strong>C-Mixolydisch</strong>). Über den Button <strong>„Grundton-Fläche: An/Aus“</strong> unterlegst du jede Aufgabe mit einer durchgehenden Streicher-Fläche; ein Tipp auf <strong>„Anker-Quinte“</strong> (oder die linke Karte) ruft den neutralen Quintrahmen auf, und nach einem Irrtum hörst du mit <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Modi über demselben Grundton. Auch <strong>Loop</strong>, <strong>Nur hören</strong> und die <strong>Kategorie-Prüfung</strong> stehen bereit.</p>
       </div>
     `,
     en: `
-      <h3>The 3 Mode Modules</h3>
+      <h3>The Exercises at a Glance</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Identify Scale / Mode (3 Levels):</strong> A neutral <strong>Anchor Fifth</strong> rings out first (root + 5th, intentionally without a 3rd), followed by the ascending 8-note scale: Level 1 teaches 4 core modes (<code>Ionian, Aeolian, Dorian, Mixolydian</code>), Level 2 covers all 7 in <code>C</code>, and Level 3 rotates root pitches.</li>
-        <li><strong>2. Characteristic Note &amp; Color (3 Levels):</strong> After the anchor fifth, a melodic turn highlights each mode’s signature tone (<code>♯4</code> Lydian, <code>♭7</code> Mixolydian, <code>♮6</code> Dorian, <code>♭2</code> Phrygian, or leading <code>♯7</code> in <strong>Harmonic Minor</strong>) across Major modes (Level 1), Minor modes (Level 2), and All 7 + Harmonic Minor on random roots (Level 3).</li>
-        <li><strong>3. Modal Cadences &amp; Chord Loops (2 Levels):</strong> Hear signature two-chord modal loops (<code>i – IV</code> Dorian, <code>I – ♭VII</code> Mixolydian, <code>I – II</code> Lydian, <code>i – ♭II</code> Phrygian) — starting with 4 standard chord loops in <code>C</code> (Level 1) up to all 6 transposed modal chord loops (Level 2). A chord loop is two chords alternating again and again, revealing the color of the mode.</li>
+        <li><strong>Mode / Scale Recognition:</strong> A neutral <strong>Anchor Fifth</strong> rings out first (root + 5th, intentionally without a 3rd), followed by the ascending 8-note scale: Level 1 teaches 4 core modes (<code>Ionian, Aeolian, Dorian, Mixolydian</code>), Level 2 covers all 7 in <code>C</code>, and Level 3 rotates root pitches.</li>
+        <li><strong>Characteristic Note &amp; Color:</strong> After the anchor fifth, a melodic turn highlights each mode’s signature tone (<code>♯4</code> Lydian, <code>♭7</code> Mixolydian, <code>♮6</code> Dorian, <code>♭2</code> Phrygian, or leading <code>♯7</code> in <strong>Harmonic Minor</strong>) across Major modes (Level 1), Minor modes (Level 2), and All 7 + Harmonic Minor on random roots (Level 3).</li>
+        <li><strong>Modal Cadences &amp; Chord Loops:</strong> Hear signature two-chord modal loops (<code>i – IV</code> Dorian, <code>I – ♭VII</code> Mixolydian, <code>I – II</code> Lydian, <code>i – ♭II</code> Phrygian) — starting with 4 standard chord loops in <code>C</code> (Level 1) up to all 6 transposed modal chord loops (Level 2). A chord loop is two chords alternating again and again, revealing the color of the mode.</li>
+        <li><strong>Play Scales &amp; Modes:</strong> Play the scale shown step by step upward, on your keyboard or on the on-screen keyboard. Major and minor come first, then the church modes, then harmonic and melodic minor and the pentatonic scales.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Root Pad, Anchor Fifth &amp; A/B Compare</h4>
-        <p>Think parallel, not relative: compare modes starting on the <strong>same root</strong> (e.g., <strong>C Ionian</strong> vs. <strong>C Mixolydian</strong>). Toggle <strong>“Root Pad: On/Off”</strong> at the top of the stage to sustain a warm strings drone under any task; tap <strong>“Anchor Fifth”</strong> (or the left card) anytime, and after a miss use <strong>A/B Compare</strong> over that exact root. <strong>Loop</strong>, <strong>Listen Only</strong>, and a 3-level <strong>Category Exam</strong> are ready too.</p>
+        <h4>Root Pad, Anchor Fifth &amp; Comparing</h4>
+        <p>Think parallel, not relative: compare modes starting on the <strong>same root</strong> (e.g., <strong>C Ionian</strong> vs. <strong>C Mixolydian</strong>). Toggle <strong>“Root Pad: On/Off”</strong> at the top of the stage to sustain a warm strings drone under any task; tap <strong>“Anchor Fifth”</strong> (or the left card) anytime, and after a miss use <strong>Your pick</strong> and <strong>Target</strong> to hear both modes over that exact root. <strong>Loop</strong>, <strong>Listen Only</strong>, and the <strong>Category Exam</strong> are ready too.</p>
       </div>
     `,
     fr: `

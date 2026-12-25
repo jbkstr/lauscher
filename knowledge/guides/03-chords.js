@@ -41,7 +41,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
   }),
   sections: html({
     de: `
-      <h3>Die 5 Übungstypen</h3>
+      <h3>Die Übungen</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Akkord-Arpeggio (Aufwärts ↗)</h5>
@@ -63,9 +63,17 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>Akkordtyp + Stellung</h5>
           <p>Bestimme beides zugleich: Tippe den Akkordtyp und die Stellung in beliebiger Reihenfolge – gewertet wird, sobald beides gewählt ist. Unmögliche Paare wie Dreiklang + 3. Umkehrung sind gesperrt; nach einem Fehler bleibt der richtige Teil gewählt.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazz-Voicings</h5>
+          <p>Höre Terz, Septime und Optionstöne in wechselnden Lagen und bestimme den Akkordtyp.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkorde greifen</h5>
+          <p>Greife den angezeigten Akkord auf deinem Keyboard oder auf der Bildschirm-Klaviatur, später auch mit Umkehrungen und Septakkorden.</p>
+        </div>
       </div>
 
-      <h3>Schwierigkeitsstufen: Akkordtypen (Einstieg + 5 Stufen)</h3>
+      <h3>Schwierigkeitsstufen: Akkordtypen</h3>
       <ul class="article-steps-list">
         <li><strong>Einstieg – Dur oder Moll:</strong> Nur diese beiden Klangfarben, hell oder weich. Ideal, bevor Vermindert und Übermäßig dazukommen.</li>
         <li><strong>Stufe 1 – Einfache Dreiklänge:</strong> Die vier Grundfarben Dur (<code>maj</code>), Moll (<code>m</code>), Vermindert (<code>dim</code>) und Übermäßig (<code>aug</code>).</li>
@@ -75,7 +83,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Stufe 5 – Prüfungsnah vierstimmig:</strong> Dur, Moll, Übermäßig, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> sowie Dur und Moll mit großer Sexte (<code>6</code>, <code>m6</code>, Sixte ajoutée) – in Grundstellung, vierstimmig in enger Lage zwischen g und c³.</li>
       </ul>
 
-      <h3>Schwierigkeitsstufen: Akkordumkehrungen (6 Stufen)</h3>
+      <h3>Schwierigkeitsstufen: Akkordumkehrungen</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 – Dur-Dreiklang (3):</strong> Grundstellung (<code>Bass: 1</code>), Sextakkord / 1. Umkehrung (<code>Bass: 3</code>) und Quartsextakkord / 2. Umkehrung (<code>Bass: 5</code>).</li>
         <li><strong>Stufe 2 – Dur &amp; Moll (3):</strong> Alle drei Lagen sowohl mit hellen Dur- als auch mit weichen Moll-Dreiklängen.</li>
@@ -85,7 +93,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Stufe 6 – Vierstimmig, weite Lage:</strong> Die Oberstimmen sind über mehr als eine Oktave gespreizt – wie im Chorsatz.</li>
       </ul>
 
-      <h3>Schwierigkeitsstufen: Akkordtyp + Stellung (4 Stufen)</h3>
+      <h3>Schwierigkeitsstufen: Akkordtyp + Stellung</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 – Dreiklänge:</strong> Dur, Moll und vermindert in Grundstellung, 1. oder 2. Umkehrung.</li>
         <li><strong>Stufe 2 – Dreiklänge vierstimmig:</strong> Dieselben Akkorde in enger und weiter Lage.</li>
@@ -95,11 +103,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Tipps für deine Übungsrunde</h4>
-        <p>Der Button <strong>Grundton</strong> spielt jederzeit den Grundton der aktuellen Aufgabe; nach einem Fehlversuch vergleicht <strong>A/B Vergleich</strong> deine Wahl auf derselben Basis direkt mit der Lösung, und bei Umkehrungen isoliert <strong>Basston hören</strong> zusätzlich die tiefste Stimme. Nutze außerdem <strong>Loop</strong>, <strong>Nur hören</strong> und die 4-stufige <strong>Kategorie-Prüfung</strong>.</p>
+        <p>Der Button <strong>Grundton</strong> spielt jederzeit den Grundton der aktuellen Aufgabe; nach einem Fehlversuch hörst du mit <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Akkorde auf derselben Basis, und bei Umkehrungen isoliert <strong>Basston hören</strong> zusätzlich die tiefste Stimme. Nutze außerdem <strong>Loop</strong>, <strong>Nur hören</strong> und die <strong>Kategorie-Prüfung</strong>.</p>
       </div>
     `,
     en: `
-      <h3>The 5 Exercise Types</h3>
+      <h3>The Exercises</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Chord Arpeggio (Ascending ↗)</h5>
@@ -121,9 +129,17 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>Chord Quality + Inversion</h5>
           <p>Name both at once: tap the chord quality and the inversion in any order – it is checked as soon as both are chosen. Impossible pairs such as a triad in 3rd inversion are locked; after a miss, the correct part stays selected.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazz voicings</h5>
+          <p>Listen for thirds, sevenths and tensions in changing voicings and name the chord quality.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Play Chords</h5>
+          <p>Play the chord shown on your keyboard or on the on-screen keyboard, later with inversions and seventh chords too.</p>
+        </div>
       </div>
 
-      <h3>Chord Quality Difficulty (Starter Level + 5 Levels)</h3>
+      <h3>Chord Quality Difficulty</h3>
       <ul class="article-steps-list">
         <li><strong>Starter level – Major or minor:</strong> Just these two colors, bright or soft. Ideal before diminished and augmented join in.</li>
         <li><strong>Level 1 – Basic Triads:</strong> The four core triads: Major (<code>maj</code>), Minor (<code>m</code>), Diminished (<code>dim</code>), and Augmented (<code>aug</code>).</li>
@@ -133,7 +149,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Level 5 – Exam-style four-part:</strong> Major, Minor, Augmented, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> plus major and minor with an added sixth (<code>6</code>, <code>m6</code>) – root position, four-part close voicing between G3 and C6.</li>
       </ul>
 
-      <h3>Inversion Difficulty (6 Levels)</h3>
+      <h3>Inversion Difficulty</h3>
       <ul class="article-steps-list">
         <li><strong>Level 1 – Major Triad (3):</strong> Root position (<code>Bass: 1</code>), 1st inversion (<code>Bass: 3</code>), and 2nd inversion (<code>Bass: 5</code>).</li>
         <li><strong>Level 2 – Major &amp; Minor (3):</strong> All three triad positions mixed across bright Major and warm Minor chords.</li>
@@ -143,7 +159,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Level 6 – Four-part, open voicing:</strong> The upper voices spread over more than an octave – as in choral writing.</li>
       </ul>
 
-      <h3>Chord Quality + Inversion Difficulty (4 Levels)</h3>
+      <h3>Chord Quality + Inversion Difficulty</h3>
       <ul class="article-steps-list">
         <li><strong>Level 1 – Triads:</strong> Major, minor and diminished in root position, 1st or 2nd inversion.</li>
         <li><strong>Level 2 – Four-part triads:</strong> The same chords in close and open voicing.</li>
@@ -153,7 +169,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Practice Tips</h4>
-        <p><strong>Chord Root</strong> replays the chord root pitch anytime; after a miss, <strong>A/B Compare</strong> plays your pick on the exact same root right before the true answer, and in inversions <strong>Hear Bass Note</strong> isolates the lowest voice cleanly. You can also toggle <strong>Loop</strong>, <strong>Listen Only</strong>, and the 4-level <strong>Category Exam</strong>.</p>
+        <p><strong>Chord Root</strong> replays the chord root pitch anytime; after a miss, <strong>Your pick</strong> and <strong>Target</strong> play both chords on the exact same root, and in inversions <strong>Hear Bass Note</strong> isolates the lowest voice cleanly. You can also toggle <strong>Loop</strong>, <strong>Listen Only</strong>, and the <strong>Category Exam</strong>.</p>
       </div>
     `,
     fr: `

@@ -41,7 +41,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
   }),
   sections: html({
     de: `
-      <h3>Die 4 Übungstypen</h3>
+      <h3>Intervalle hören</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Melodische Intervalle (Aufwärts)</h5>
@@ -61,12 +61,21 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         </div>
       </div>
 
-      <h3>Stufenaufbau: Dur, Moll, Chromatisch &amp; Freie Auswahl</h3>
+      <h3>Weitere Übungen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intonation:</strong> Über einem gehaltenen Ton erklingt ein zweiter. Ist er zu tief, sauber oder zu hoch?</li>
+        <li><strong>Intervalle lesen:</strong> Zwei Noten stehen im Notensystem. Wähle das passende Intervall.</li>
+        <li><strong>Intervalle treffen:</strong> Der Ausgangston erklingt, du singst das angezeigte Intervall. Lauscher hört über das Mikrofon zu.</li>
+        <li><strong>Intervalle spielen:</strong> Spiele das angezeigte Intervall auf deinem Keyboard oder auf der Bildschirm-Klaviatur.</li>
+      </ul>
+
+      <h3>Stufenaufbau: Dur, Moll, Umfang, Chromatisch &amp; Freie Auswahl</h3>
       <ul class="article-steps-list">
         <li><strong>Einsteiger (Stufe 1 in Dur / Moll 1):</strong> Vier markante Dreiklangs-Anker (aufwärts, abwärts, gleichzeitig oder über Fläche): Prime (<code>P1</code>), große Terz (<code>M3</code> in Dur) bzw. kleine Terz (<code>m3</code> in Moll), reine Quinte (<code>P5</code>) und Oktave (<code>P8</code>).</li>
         <li><strong>Untere Hälfte 1–4 (Stufe 2 in Dur / Moll 2):</strong> Der untere Tetrachord mit 4 Intervallen: Prime (<code>P1</code>), große Sekunde (<code>M2</code>), große bzw. kleine Terz (<code>M3</code> / <code>m3</code>) und reine Quarte (<code>P4</code>).</li>
         <li><strong>Obere Hälfte 5–8 (Stufe 3 in Dur / Moll 3):</strong> Der obere Tetrachord mit 4 Intervallen: reine Quinte (<code>P5</code>), große bzw. kleine Sexte (<code>M6</code> / <code>m6</code>), große bzw. kleine Septime (<code>M7</code> / <code>m7</code>) und Oktave (<code>P8</code>).</li>
         <li><strong>Ganze Tonleiter (Stufe 4 Dur-Tonleiter / Moll 4 Moll-Tonleiter):</strong> Alle 8 diatonischen Intervalle vom Ausgangston bis zur Oktave in Dur bzw. natürlichem Moll.</li>
+        <li><strong>Nach Umfang:</strong> Feste Auswahl ohne Prime, wie in vielen Prüfungen: erst bis zur Quinte, dann bis zur Oktave, zuletzt mit Tritonus.</li>
         <li><strong>Stufe 5 – Chromatisch:</strong> Alle 15 Intervalle von der Prime bis zur großen None (<code>M9</code>) inklusive sämtlicher kleiner/großer Intervalle und Tritonus (<code>TT</code>).</li>
         <li><strong>Freie Tonart &amp; Modi (Eigenes Intervall-Training):</strong> Wähle einen festen <strong>Grundton</strong> (<code>C</code> bis <code>H</code>) oder <strong>Zufall</strong>, eine <strong>Tonleiter bzw. Kirchentonart</strong> (<em>Dur/Ionisch</em>, <em>Natürlich/Harmonisch/Melodisch Moll</em>, <em>Dorisch</em>, <em>Phrygisch</em>, <em>Lydisch</em>, <em>Mixolydisch</em>, <em>Lokrisch</em>, <em>Chromatisch</em>), den <strong>Umfang</strong> (<em>Einsteiger</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>) oder stelle dir 2 bis 8 Intervalle selbst zusammen – von der Prime bis zur großen Dezime (<code>M10</code>). Grundton, Tonleiter und Umfang lassen sich auch live in der Übung über das Badge oben rechts wechseln.</li>
       </ul>
@@ -83,12 +92,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <p><em>Schreibweise wechseln:</em> In den <strong>App-Einstellungen → Musikalische Schreibweise → Intervall-Namensgebung</strong> kannst du jederzeit zwischen <strong>Deutsch (P / G / k)</strong> und <strong>International (P / M / m)</strong> wählen.</p>
 
       <div class="article-highlight-box">
-        <h4>Mitsingen, A/B Vergleich &amp; Prüfung</h4>
-        <p>Der Chip <strong>Mitsingen</strong> oben (mit optionaler Summ-Pause) hilft deiner Stimme, den Abstand zu erspüren. Unten spielt <strong>Ausgangston</strong> jederzeit den Startton; nach einem Irrtum vergleicht <strong>A/B Vergleich</strong> deinen Tipp ab genau diesem Ausgangston und in derselben Richtung mit der Lösung. Mit <strong>Loop</strong> wiederholst du die Aufgabe endlos (<strong>Auto-Weiter</strong> in den Einstellungen wechselt nach Treffer direkt zur nächsten), mit <strong>Nur hören</strong> läuft der Durchgang passiv mit Auflösung – und die <strong>Kategorie-Prüfung</strong> prüft alle 4 Intervalltypen gemischt (Dur, Moll, Hälften, Dur &amp; Moll gemischt, Chromatisch sowie Freie Tonart &amp; Modi).</p>
+        <h4>Mitsingen, Vergleichen &amp; Prüfung</h4>
+        <p>Der Chip <strong>Mitsingen</strong> oben (mit optionaler Summ-Pause) hilft deiner Stimme, den Abstand zu erspüren. Unten spielt <strong>Ausgangston</strong> jederzeit den Startton; nach einem Irrtum spielen <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Intervalle ab genau diesem Ausgangston und in derselben Richtung. Mit <strong>Loop</strong> wiederholst du die Aufgabe endlos (<strong>Auto-Weiter</strong> in den Einstellungen wechselt nach Treffer direkt zur nächsten), mit <strong>Nur hören</strong> läuft der Durchgang passiv mit Auflösung – und die <strong>Kategorie-Prüfung</strong> gibt es für Dur, Moll, beide gemischt, Chromatisch, nach Umfang und für deine freie Tonart.</p>
       </div>
     `,
     en: `
-      <h3>The 4 Exercise Types</h3>
+      <h3>Hearing Intervals</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Melodic Intervals (Ascending)</h5>
@@ -108,12 +117,21 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         </div>
       </div>
 
-      <h3>Levels: Major, Minor, Chromatic &amp; Custom Mode</h3>
+      <h3>More exercises</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intonation:</strong> A second note sounds above a sustained one. Is it flat, in tune or sharp?</li>
+        <li><strong>Reading intervals:</strong> Two notes appear on the staff. Choose the matching interval.</li>
+        <li><strong>Sing Intervals:</strong> The starting note plays, you sing the interval shown. Lauscher listens through the microphone.</li>
+        <li><strong>Play Intervals:</strong> Play the interval shown on your keyboard or on the on-screen keyboard.</li>
+      </ul>
+
+      <h3>Levels: Major, Minor, Range, Chromatic &amp; Custom Mode</h3>
       <ul class="article-steps-list">
         <li><strong>Beginner (Level 1 in Major / Minor 1):</strong> Four cornerstone triad intervals: Unison (<code>P1</code>), Major 3rd (<code>M3</code> in Major) or Minor 3rd (<code>m3</code> in Minor), Perfect 5th (<code>P5</code>), and Octave (<code>P8</code>).</li>
         <li><strong>Lower Half 1–4 (Level 2 in Major / Minor 2):</strong> The lower tetrachord (4 intervals): Unison (<code>P1</code>), Major 2nd (<code>M2</code>), Major or Minor 3rd (<code>M3</code> / <code>m3</code>), and Perfect 4th (<code>P4</code>).</li>
         <li><strong>Upper Half 5–8 (Level 3 in Major / Minor 3):</strong> The upper tetrachord (4 intervals): Perfect 5th (<code>P5</code>), Major or Minor 6th (<code>M6</code> / <code>m6</code>), Major or Minor 7th (<code>M7</code> / <code>m7</code>), and Octave (<code>P8</code>).</li>
         <li><strong>Full Scale (Level 4 Major Scale / Minor 4 Minor Scale):</strong> All 8 diatonic intervals from Unison up to Octave in Major or Natural Minor.</li>
+        <li><strong>By range:</strong> Fixed sets without the unison, as in many exams: first up to the fifth, then up to the octave, finally with the tritone.</li>
         <li><strong>Level 5 – Chromatic:</strong> All 15 intervals from Unison up to Major 9th (<code>M9</code>), including all minor/major intervals and the Tritone (<code>TT</code>).</li>
         <li><strong>Custom Key &amp; Modes (Custom Interval Trainer):</strong> Pick a fixed <strong>Root Key</strong> (<code>C</code> through <code>B</code>) or <strong>Random</strong>, choose any <strong>Scale or Church Mode</strong> (<em>Major/Ionian</em>, <em>Natural/Harmonic/Melodic Minor</em>, <em>Dorian</em>, <em>Phrygian</em>, <em>Lydian</em>, <em>Mixolydian</em>, <em>Locrian</em>, <em>Chromatic</em>), select a <strong>Range</strong> (<em>Beginner</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>), or build your own set of 2 to 8 intervals — from the unison up to the major 10th (<code>M10</code>). Root, scale and range can also be changed live inside the exercise via the top-right badge.</li>
       </ul>
@@ -130,8 +148,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <p><em>Switch Notation:</em> You can toggle between <strong>International (P / M / m)</strong> and <strong>German (P / G / k)</strong> anytime under <strong>App Settings → Musical Notation → Interval Naming</strong>.</p>
 
       <div class="article-highlight-box">
-        <h4>Sing Along, A/B Compare &amp; Exam</h4>
-        <p>The top <strong>Sing along</strong> chip (with optional hum pause) invites your voice to feel the distance. Below, <strong>Starting Note</strong> replays the starting pitch anytime; after a miss, <strong>A/B Compare</strong> plays your guess from the exact same starting pitch and direction right against the solution. Use <strong>Loop</strong> to repeat continuously (enable <strong>Auto-Next</strong> in Settings to jump straight to the next question on a hit), try <strong>Listen Only</strong> for passive review, or take the <strong>Category Exam</strong> across all 4 interval types (Major, Minor, Scale Halves, Major &amp; Minor mixed, Chromatic, and Custom Key &amp; Modes).</p>
+        <h4>Sing Along, Comparing &amp; Exam</h4>
+        <p>The top <strong>Sing along</strong> chip (with optional hum pause) invites your voice to feel the distance. Below, <strong>Starting Note</strong> replays the starting pitch anytime; after a miss, <strong>Your pick</strong> and <strong>Target</strong> play both intervals from the exact same starting pitch and in the same direction. Use <strong>Loop</strong> to repeat continuously (enable <strong>Auto-Next</strong> in Settings to jump straight to the next question on a hit), try <strong>Listen Only</strong> for passive review, or take the <strong>Category Exam</strong> for major, minor, both mixed, chromatic, by range, or your custom key.</p>
       </div>
     `,
     fr: `

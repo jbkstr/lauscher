@@ -28,8 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "ar": "كيف يعمل تدريب قراءة النوتة الفورية"
   }),
   lead: text({
-    "de": "Lies Einzelnoten, Intervalle und Akkorde in verschiedenen Schlüsseln oder übe am Doppelsystem.",
-    "en": "Read notes, intervals and chords in different clefs or practice on the grand staff.",
+    "de": "Lies Noten, Intervalle und Akkorde in verschiedenen Schlüsseln, bilde sie selbst und schreibe nach Gehör auf, was du hörst.",
+    "en": "Read notes, intervals and chords in different clefs, write them yourself and notate what you hear.",
     "fr": "Lis des notes, des intervalles et des accords dans différentes clés ou sur une double portée.",
     "es": "Lee notas, intervalos y acordes en distintas claves o practica en el doble pentagrama.",
     "it": "Leggi note, intervalli e accordi in varie chiavi o esercitati sul doppio pentagramma.",
@@ -41,46 +41,93 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
   }),
   sections: html({
     de: `
-      <h3>Übungsmodi &amp; Eingabe</h3>
+      <h3>Noten lesen</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Einzelnoten-Schlüssel (6 Noten im Fluss):</strong> Im <strong>Violin-</strong>, <strong>Bass-</strong>, <strong>Altschlüssel</strong>, <strong>Tenorschlüssel</strong> und im <strong>Schlüssel-Mix</strong> (wechselt alle 3 Noten mit kleinem Schlüsselsignal) sowie im zweizeiligen <strong>Doppelsystem</strong> (Violin- &amp; Bassschlüssel gemeinsam) leuchtet links die aktuelle Zielnote. Du tippst sie unten auf der Klaviatur an – bei Treffer rückt die Reihe flüssig weiter.</li>
-        <li><strong>2. Akkorde lesen (5 Akkorde, Multiple Choice):</strong> Gestapelte Dreiklänge &amp; Septakkorde erscheinen direkt im Notensystem. Statt Einzeltasten wählst du unten aus <strong>Akkordsymbol-Kacheln</strong> (z. B. <code>E, Em, E7, Esus4</code>): Stufe 1 im Violinschlüssel, Stufe 2 im Bassschlüssel, Stufe 3 mit Umkehrungen in beiden Schlüsseln und Stufe 4 mit allen Typen &amp; Septakkorden.</li>
-        <li><strong>3. Symbole &amp; Spielanweisungen (5 Stufen):</strong> Trainiere über 60 musikalische Begriffe, Vortragszeichen und Ablaufregeln in 5 Stufen – von Dynamik (<code>ppp</code>–<code>fff</code>, <code>sfz</code>, <code>fp</code>) und Tempo/Ausdruck über Artikulation &amp; Verzierungen bis zu Wiederholungen, Voltenklammern, <strong>Segno</strong> &amp; <strong>Coda</strong> inkl. Spielreihenfolge-Partituren. Im Wissens-Hub findest du dazu das ausführliche Nachschlagewerk <strong>Vortragszeichen &amp; Symbole</strong> (mit Hörbeispielen).</li>
-        <li><strong>4. Irrtümer &amp; Überspringen:</strong> Falsche Tasten oder Kacheln werden als falsch markiert und stoppen die Reihe, damit du Position, Schlüssel, Umkehrung oder Symbol ruhig prüfen kannst. Mit <strong>Überspringen</strong> siehst du die Lösung auf der Bühne und rückst sofort weiter.</li>
-        <li><strong>5. Intervalle lesen</strong> Melodisch stehen die Noten nebeneinander, harmonisch übereinander. Zähle beide Noten mit. Ab Stufe 3 zählt auch die Qualität. Im Zufallsmodus wechselt die Tonart nach acht Notenpaaren.</li>
-        <li><strong>6. Musiklehre</strong> Lies die Tonart aus den Vorzeichen ab. Dieselbe Vorzeichnung kann für Dur oder Moll stehen. Bei Tonleitern verraten die Halbtonschritte den Typ. Bei Taktarten markiert jede Klammer einen Schlag. So erkennst du etwa zwei halbe Schläge im 2/2-Takt (alla breve) und vier Viertelschläge im 4/4-Takt.</li>
+        <li><strong>Einzelne Noten:</strong> Im <strong>Violin-</strong>, <strong>Bass-</strong>, <strong>Altschlüssel</strong>, <strong>Tenorschlüssel</strong> und bei <strong>Alle Schlüssel gemischt</strong> (wechselt alle 3 Noten mit kleinem Schlüsselsignal) sowie im zweizeiligen <strong>Doppelsystem</strong> (Violin- &amp; Bassschlüssel gemeinsam) leuchtet links die aktuelle Zielnote. Du tippst sie unten auf der Klaviatur an – bei Treffer rückt die Reihe flüssig weiter.</li>
+        <li><strong>Akkorde lesen:</strong> Gestapelte Dreiklänge &amp; Septakkorde erscheinen direkt im Notensystem. Statt Einzeltasten wählst du unten aus <strong>Akkordsymbol-Kacheln</strong> (z. B. <code>E, Em, E7, Esus4</code>): Stufe 1 im Violinschlüssel, Stufe 2 im Bassschlüssel, Stufe 3 mit Umkehrungen in beiden Schlüsseln und Stufe 4 mit allen Typen &amp; Septakkorden.</li>
+        <li><strong>Intervalle lesen:</strong> Melodisch stehen die Noten nebeneinander, harmonisch übereinander. Zähle beide Noten mit. Ab Stufe 3 zählt auch die Qualität. Im Zufallsmodus wechselt die Tonart nach acht Notenpaaren.</li>
+        <li><strong>Tonarten-Blattspiel:</strong> Lies ganze Phrasen mit Vorzeichen am Systemanfang.</li>
+        <li><strong>Vom Blatt singen:</strong> Du hörst den Startton und singst die Noten im eigenen Tempo. Das Mikrofon prüft die Tonhöhen.</li>
+        <li><strong>Irrtümer &amp; Überspringen:</strong> Falsche Tasten oder Kacheln werden als falsch markiert und stoppen die Reihe, damit du Position, Schlüssel oder Umkehrung ruhig prüfen kannst. Mit <strong>Überspringen</strong> siehst du die Lösung und rückst weiter.</li>
+      </ul>
+
+      <h3>Selbst bilden</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intervalle bilden:</strong> Tippe die zweite Note ins System, wähle ihr Vorzeichen und prüfe sie.</li>
+        <li><strong>Akkorde bilden:</strong> Setze die fehlenden Töne in enger Lage über den Bass. Zum Ändern wählst du unten einen Ton aus.</li>
+      </ul>
+
+      <h3>Diktate</h3>
+      <ul class="article-steps-list">
+        <li><strong>Melodielücken:</strong> Höre die ganze Melodie, wähle eine Lücke und tippe die Tonhöhe ins System. Der Rhythmus ist vorgegeben.</li>
+        <li><strong>Rhythmus notieren:</strong> Schreibe jeden Takt frei auf die Rhythmuszeile, mit Notenwerten, Pausen, Punktierungen, Haltebögen und Triolen.</li>
+        <li><strong>Melodiediktat (frei):</strong> Wähle den Notenwert und tippe die Tonhöhe ins Notensystem. Hier schreibst du Rhythmus und Töne selbst.</li>
+        <li><strong>Zweistimmiges Diktat:</strong> Zwei Stimmen erklingen zusammen. Am Anfang notierst du eine davon, später beide.</li>
+      </ul>
+
+      <h3>Musiklehre und Tabulatur</h3>
+      <ul class="article-steps-list">
+        <li><strong>Tonart bestimmen:</strong> Lies die Tonart aus den Vorzeichen ab. Dieselbe Vorzeichnung kann für Dur oder Moll stehen.</li>
+        <li><strong>Tonleiter erkennen:</strong> Die Halbtonschritte verraten den Typ.</li>
+        <li><strong>Taktart lesen:</strong> Jede Klammer markiert einen Schlag. So erkennst du etwa zwei halbe Schläge im 2/2-Takt (alla breve) und vier Viertelschläge im 4/4-Takt.</li>
+        <li><strong>Symbole &amp; Spielanweisungen:</strong> Dynamik, Tempo, Artikulation, Verzierungen und Ablaufzeichen wie <strong>Segno</strong> und <strong>Coda</strong>. Zum Nachschlagen gibt es im Wissens-Hub <strong>Vortragszeichen &amp; Symbole</strong> mit Hörbeispielen.</li>
+        <li><strong>Tabulatur:</strong> Lies Zahlen und Akkorde für Gitarre und Bass, setze Griffe und schreibe Phrasen nach Gehör auf. Dazu gibt es eigene Anleitungen.</li>
       </ul>
 
       <h3>Schwierigkeitsstufen &amp; Generalvorzeichen</h3>
       <ul class="article-steps-list">
-        <li><strong>Einzelnoten Stufen 1–4:</strong> Stufe 1 (5 Linien &amp; 4 Zwischenräume), Stufe 2 (<code>±2 Hilfslinien</code>), Stufe 3 (<code>±3 Hilfslinien</code>) und Stufe 4 mit Versetzungszeichen (<code>♯</code>/<code>♭</code> bzw. Auflösungszeichen <code>♮</code> bei aktiver Tonart) – in deutscher (<code>H / B / Fis</code>) oder internationaler Schreibweise (<code>B / B♭ / F♯</code>).</li>
-        <li><strong>Tonarten-Blattspiel (Generalvorzeichen 1–6 ♯/♭):</strong> Wähle oben auf der Auswahlseite oder live über den Button <strong>Tonart</strong> im Aufgabenkopf einzelne Tonarten oder rotierende Pools (Leicht, Mittel, Alle 12). Die Vorzeichen stehen wie im echten Notenheft am Systemanfang.</li>
+        <li><strong>Einzelne Noten:</strong> Stufe 1 (5 Linien &amp; 4 Zwischenräume), Stufe 2 (<code>±2 Hilfslinien</code>), Stufe 3 (<code>±3 Hilfslinien</code>) und Stufe 4 mit Versetzungszeichen (<code>♯</code>/<code>♭</code> bzw. Auflösungszeichen <code>♮</code> bei aktiver Tonart) – in deutscher (<code>H / B / Fis</code>) oder internationaler Schreibweise (<code>B / B♭ / F♯</code>).</li>
+        <li><strong>Generalvorzeichen (1–6 ♯/♭):</strong> Wähle oben auf der Auswahlseite oder live über den Button <strong>Tonart</strong> im Aufgabenkopf einzelne Tonarten oder rotierende Pools (Leicht, Mittel, Alle 12). Die Vorzeichen stehen wie im echten Notenheft am Systemanfang.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Audio-Steuerung, Nur hören &amp; Prüfung</h4>
-        <p>Über der Eingabe schaltet <strong>Notenton: An/Aus</strong> die Klangwiedergabe stumm, wenn du ganz lautlos vom Blatt lesen willst. Unten spielt <strong>▶ Ton anhören</strong> bzw. <strong>▶ Akkord anhören</strong> die linke Zielvorgabe als optionale Hörhilfe vor – in der 7-stufigen <strong>Kategorie-Prüfung</strong> verwandelt sich der Button in <strong>▶ Ankerton</strong> (<code>g'</code> / <code>f</code> / <code>c'</code>), um die Lösung nicht zu verraten. Rechts startet <strong>Nur hören</strong> mit dem wählbaren <strong>Tempo</strong> (<em>Sehr langsam</em> bis <em>Sehr schnell</em>) den automatischen Lesedurchlauf.</p>
+        <p>Über der Eingabe schaltet <strong>Notenton: An/Aus</strong> die Klangwiedergabe stumm, wenn du ganz lautlos vom Blatt lesen willst. Unten spielt <strong>▶ Ton anhören</strong> bzw. <strong>▶ Akkord anhören</strong> die linke Zielvorgabe als optionale Hörhilfe vor – in der <strong>Kategorie-Prüfung</strong> verwandelt sich der Button in <strong>▶ Ankerton</strong> (<code>g'</code> / <code>f</code> / <code>c'</code>), um die Lösung nicht zu verraten. Rechts startet <strong>Nur hören</strong> mit dem wählbaren <strong>Tempo</strong> (<em>Sehr langsam</em> bis <em>Sehr schnell</em>) den automatischen Lesedurchlauf.</p>
       </div>
     `,
     en: `
-      <h3>All Exercise Modes &amp; Input</h3>
+      <h3>Reading notes</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Single-Note Clefs (6-Note Flow):</strong> In <strong>Treble</strong>, <strong>Bass</strong>, <strong>Alto</strong>, <strong>Tenor</strong>, <strong>Mixed Clefs</strong> (switches every 3 notes with a small clef preview), and two-line <strong>Grand Staff</strong> (Treble + Bass joined by a piano brace), the leftmost band marks the target note. Play it on the keyboard below to hear its true octave and advance the flow.</li>
-        <li><strong>2. Chord Reading (5 Chords, Multiple Choice):</strong> Stacked triads and seventh chords appear on the staff. Instead of individual keys, pick matching <strong>chord symbol tiles</strong> (e.g., <code>E, Em, E7, Esus4</code>) across <strong>4 levels</strong>: Level 1 (Triads in Treble), Level 2 (Triads in Bass), Level 3 (Inversions in both clefs), and Level 4 (All Types &amp; 7th Chords).</li>
-        <li><strong>3. Wrong Picks &amp; Skip:</strong> Wrong keys or chord tiles are marked as wrong and pause the row so you can inspect the staff position, clef, or inversion calmly. Tap <strong>Skip</strong> anytime to reveal the answer on stage and continue.</li>
-        <li><strong>4. Reading intervals</strong> Melodic notes appear side by side, harmonic notes are stacked. Count both notes. From level 3, name the quality too. Random keys change after eight pairs.</li>
-        <li><strong>5. Music theory</strong> Read the key signature and check whether the question asks for major or minor. Look for semitones to identify a scale. Each bracket in a meter question marks one beat. For example, 2/2 (alla breve) has two half-note beats and 4/4 has four quarter-note beats.</li>
+        <li><strong>Single notes:</strong> In <strong>Treble</strong>, <strong>Bass</strong>, <strong>Alto</strong>, <strong>Tenor</strong>, <strong>Mixed Clefs</strong> (switches every 3 notes with a small clef preview), and two-line <strong>Grand Staff</strong> (Treble + Bass joined by a piano brace), the leftmost band marks the target note. Play it on the keyboard below to hear its true octave and advance the flow.</li>
+        <li><strong>Chord Reading:</strong> Stacked triads and seventh chords appear on the staff. Instead of individual keys, pick matching <strong>chord symbol tiles</strong> (e.g., <code>E, Em, E7, Esus4</code>): Level 1 (Triads in Treble), Level 2 (Triads in Bass), Level 3 (Inversions in both clefs), and Level 4 (All Types &amp; 7th Chords).</li>
+        <li><strong>Reading intervals:</strong> Melodic notes appear side by side, harmonic notes are stacked. Count both notes. From level 3, name the quality too. Random keys change after eight pairs.</li>
+        <li><strong>Key-Signature Sight-Reading:</strong> Read whole phrases with sharps or flats at the start of the staff.</li>
+        <li><strong>Sight-Singing:</strong> You hear the first note and sing the notes at your own pace. The microphone checks the pitches.</li>
+        <li><strong>Wrong Picks &amp; Skip:</strong> Wrong keys or tiles are marked as wrong and pause the row so you can check the staff position, clef or inversion calmly. Tap <strong>Skip</strong> to see the answer and continue.</li>
+      </ul>
+
+      <h3>Writing notes</h3>
+      <ul class="article-steps-list">
+        <li><strong>Writing intervals:</strong> Tap the second note onto the staff, choose its accidental and check it.</li>
+        <li><strong>Writing chords:</strong> Add the missing notes in close position above the bass. To change a note, select it below.</li>
+      </ul>
+
+      <h3>Dictation</h3>
+      <ul class="article-steps-list">
+        <li><strong>Melody gaps:</strong> Listen to the whole melody, select a gap and tap its pitch on the staff. The rhythm is given.</li>
+        <li><strong>Rhythm notation:</strong> Write each bar freely on the rhythm line, with note values, rests, dots, ties and triplets.</li>
+        <li><strong>Free melody dictation:</strong> Pick a note value and tap the pitch on the staff. Here you write both rhythm and notes yourself.</li>
+        <li><strong>Two-Voice Dictation:</strong> Two voices sound together. At first you notate one of them, later both.</li>
+      </ul>
+
+      <h3>Music theory and tablature</h3>
+      <ul class="article-steps-list">
+        <li><strong>Identify the key:</strong> Read the key from its signature. The same signature can stand for major or minor.</li>
+        <li><strong>Identify the scale:</strong> The semitones reveal the type.</li>
+        <li><strong>Read the meter:</strong> Each bracket marks one beat. For example, 2/2 (alla breve) has two half-note beats and 4/4 has four quarter-note beats.</li>
+        <li><strong>Symbols &amp; Markings:</strong> Dynamics, tempo, articulation, ornaments and roadmap signs such as <strong>Segno</strong> and <strong>Coda</strong>. To look them up, open <strong>Expression Marks &amp; Symbols</strong> in the Knowledge hub, with audio examples.</li>
+        <li><strong>Tablature:</strong> Read numbers and chords for guitar and bass, place fingerings and write down phrases by ear. It has its own guides.</li>
       </ul>
 
       <h3>Difficulty Levels &amp; Key Signatures</h3>
       <ul class="article-steps-list">
-        <li><strong>Single-Note Levels 1–4:</strong> Level 1 (5 staff lines &amp; 4 spaces), Level 2 (<code>±2 Ledger Lines</code>), Level 3 (<code>±3 Ledger Lines</code>), and Level 4 with local sharps/flats (<code>♯</code>/<code>♭</code>) or <strong>natural cancellations (<code>♮</code>)</strong> when a key signature is active — in International (<code>B / B♭ / F♯</code>) or German spelling (<code>H / B / Fis</code>).</li>
-        <li><strong>Key Signature Sight-Reading (1–6 ♯/♭):</strong> Pick any individual key or rotating pool (Easy, Medium, All 12) on the Notation page or via the live <strong>Key</strong> chip in the header. Sharps and flats appear only at the clef like real sheet music.</li>
+        <li><strong>Single notes:</strong> Level 1 (5 staff lines &amp; 4 spaces), Level 2 (<code>±2 Ledger Lines</code>), Level 3 (<code>±3 Ledger Lines</code>), and Level 4 with local sharps/flats (<code>♯</code>/<code>♭</code>) or <strong>natural cancellations (<code>♮</code>)</strong> when a key signature is active — in International (<code>B / B♭ / F♯</code>) or German spelling (<code>H / B / Fis</code>).</li>
+        <li><strong>Key signatures (1–6 ♯/♭):</strong> Pick any individual key or rotating pool (Easy, Medium, All 12) on the Notation page or via the live <strong>Key</strong> chip in the header. Sharps and flats appear only at the clef like real sheet music.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Audio Controls, Listen Only &amp; Exam</h4>
-        <p>Above the input area, <strong>Note Audio: On/Off</strong> lets you mute playback completely for silent sheet-reading practice. Below, <strong>▶ Hear Note</strong> / <strong>▶ Hear Chord</strong> gives an optional audio hint in free practice — while inside the 7-level <strong>Category Exam</strong> it switches to <strong>▶ Anchor Pitch</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) so answers aren’t given away. On the right, <strong>Listen Only</strong> drives automatic sight-reading at your chosen <strong>Pace</strong> (<em>Very slow</em> to <em>Very fast</em>).</p>
+        <p>Above the input area, <strong>Note Audio: On/Off</strong> lets you mute playback completely for silent sheet-reading practice. Below, <strong>▶ Hear Note</strong> / <strong>▶ Hear Chord</strong> gives an optional audio hint in free practice — while inside the <strong>Category Exam</strong> it switches to <strong>▶ Anchor Pitch</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) so answers aren’t given away. On the right, <strong>Listen Only</strong> drives automatic sight-reading at your chosen <strong>Pace</strong> (<em>Very slow</em> to <em>Very fast</em>).</p>
       </div>
     `,
     fr: `

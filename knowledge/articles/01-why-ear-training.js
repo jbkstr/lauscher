@@ -92,7 +92,7 @@ registerArticle({
         <h3>So wirst du spürbar besser (Die 10-Minuten-Regel)</h3>
         <ul class="article-steps-list">
           <li><strong>Lieber oft kurz als selten lang:</strong> 5 bis 10 Minuten an vier Tagen pro Woche schlagen eine zweistündige Marathonsitzung am Sonntag deutlich.</li>
-          <li><strong>Aktiv mitgehen:</strong> Summe den gesuchten Ton leise mit, klopfe den Puls mit dem Fuß oder nutze nach einem Irrtum gezielt die <strong>A/B-Vergleichsbuttons</strong>.</li>
+          <li><strong>Aktiv mitgehen:</strong> Summe den gesuchten Ton leise mit, klopfe den Puls mit dem Fuß oder vergleiche nach einem Irrtum <strong>Deine Wahl</strong> mit <strong>Gesucht</strong>.</li>
           <li><strong>Neugier statt Druck:</strong> Jeder Fehler trainiert dein Gehirn genauso wie ein Treffer – erst durch den direkten Vergleich lernt das Ohr feine Unterschiede.</li>
         </ul>
       </div>
@@ -147,7 +147,7 @@ registerArticle({
         <h3>How to Improve Steadily (The 10-Minute Habit)</h3>
         <ul class="article-steps-list">
           <li><strong>Short and frequent wins:</strong> 5 to 10 focused minutes four times a week beats one two-hour Sunday marathon every time.</li>
-          <li><strong>Engage your body:</strong> Hum the target pitch softly, tap the pulse with your foot, and always use the <strong>A/B Compare</strong> buttons after a miss.</li>
+          <li><strong>Engage your body:</strong> Hum the target pitch softly, tap the pulse with your foot, and compare <strong>Your pick</strong> with <strong>Target</strong> after a miss.</li>
           <li><strong>Curiosity over pressure:</strong> Every wrong guess teaches just as much as a bullseye — side-by-side comparison is what rewires your ear.</li>
         </ul>
       </div>

@@ -28,8 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "ar": "كيف يعمل تدريب الألحان"
   }),
   lead: text({
-    "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Auf eine 4-Akkord-Kadenz folgt ein 1-taktiger Einzähler und eine Phrase aus 4–6 Noten.",
-    "en": "Combine your Solfège ear with real musical phrasing directly on a 5-line musical staff: a 4-chord context cadence leads through a 1-bar count-in straight into a 4–6 note phrase.",
+    "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Nach einer kurzen Kadenz und einem Takt Einzähler hörst du eine Phrase und löst sie Ton für Ton. Dazu kommen Übungen zum Vergleichen, zum Heraushören einzelner Stimmen und zum Singen.",
+    "en": "Combine your Solfège ear with real musical phrasing directly on a 5-line musical staff: after a short cadence and a one-bar count-in, you hear a phrase and solve it note by note. Other exercises let you compare phrases, follow single voices and sing.",
     "fr": "Associez votre oreille de solfège au sens du rythme directement sur une véritable portée à 5 lignes : une cadence de 4 accords enchaîne sur 1 mesure de décompte et une phrase de 4 à 6 notes.",
     "es": "Une tu oído de solfeo al sentido del ritmo directamente sobre un auténtico pentagrama de 5 líneas: una cadencia de 4 acordes da paso a 1 compás de cuenta previa y a una frase de 4 a 6 notas.",
     "it": "Unisci l’orecchio del solfeggio al senso del ritmo direttamente su un vero pentagramma a 5 righe: una cadenza di 4 accordi lascia spazio a 1 battuta di conteggio iniziale e a una frase di 4–6 note.",
@@ -41,47 +41,69 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
   }),
   sections: html({
     de: `
-      <h3>Melodien vergleichen und beschreiben</h3>
-      <p>Vergleiche A mit B. In Stufe 3 bilden je zwei Schläge einen Takt. In Stufe 5 hörst du nur eine Fassung. Zähle die Noten von links und finde den falschen Ton.</p>
-      <p>Wird die Phrase lauter oder leiser? Achte bei der Artikulation auf Lücken und beim Tempo auf die Abstände zwischen den Tonanfängen. Die Terz über dem Schlusston hilft dir, Dur und Moll zu unterscheiden.</p>
-
-      <h3>Melodiediktat</h3>
+      <h3>Melodien nach Gehör lösen</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadenz, Einzähler &amp; echtes Notensystem:</strong> Eine Referenzkadenz (<code>I – vi – IV – V</code>) richtet dein Ohr auf die Tonart ein. Nach 1 Takt Einzähler im <code>4/4</code>- oder <code>3/4</code>-Takt erklingen 4–6 Noten (mit Achteln, Vierteln, punktierten Vierteln, Halben &amp; Pausen), sichtbar als Notenbild im 5-Linien-System.</li>
-        <li><strong>2. Drei wählbare Melodie-Stile:</strong> Auf der Auswahlseite wählst du zwischen <strong>Rhythmische Melodie</strong> (Notenwerte stehen bereits im System, Fokus auf Tonhöhe), <strong>Kombi-Diktat</strong> (Tonhöhe auf der Klaviatur <em>und</em> Notenwert <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> darunter in beliebiger Reihenfolge lösen) und <strong>Gleichmäßig (Basis)</strong> (4 ruhige halbe Noten zum Einstieg).</li>
+        <li><strong>1. Kadenz, Einzähler &amp; echtes Notensystem:</strong> Eine Referenzkadenz (<code>I – vi – IV – V</code>) richtet dein Ohr auf die Tonart ein. Nach 1 Takt Einzähler erklingt eine kurze Phrase, sichtbar als Notenbild im 5-Linien-System.</li>
+        <li><strong>2. Wählbare Melodie-Stile:</strong> Auf der Auswahlseite wählst du zwischen <strong>Rhythmische Melodie</strong> (Notenwerte stehen bereits im System, Fokus auf Tonhöhe), <strong>Kombi-Diktat</strong> (Tonhöhe auf der Klaviatur <em>und</em> Notenwert <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> darunter in beliebiger Reihenfolge lösen) und <strong>Gleichmäßig (Basis)</strong> (ruhige halbe Noten zum Einstieg).</li>
         <li><strong>3. Schritt für Schritt im Notenbild lösen:</strong> Sobald ein Ton gelöst ist, erscheint seine Solfège-Silbe (oder Stufenzahl <code>1–7</code>) direkt unter der Note, und der Fokus wandert zum nächsten Fragezeichen weiter.</li>
         <li><strong>4. Wiederholen &amp; einzelne Töne antippen:</strong> Mit <strong>▶ Abspielen</strong> hörst du die ganze Phrase ohne Fortschrittsverlust neu. <strong>Ton nochmal</strong> (oder das Antippen einer bereits gelösten/aktiven Note im System) spielt gezielt nur diesen Ton mit kurzem Vorpuls.</li>
       </ul>
 
       <h3>Stufen, Tonarten &amp; Steuerung</h3>
       <ul class="article-steps-list">
-        <li><strong>Stufe 1 – Do–Fa:</strong> 4–5-tönige Phrasen aus dem unteren Tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>Stufe 2 – Sol–Do:</strong> 4–6-tönige Phrasen aus dem oberen Raum bis zur Oktave (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Stufe 3 – Ganze Tonart:</strong> Alle sieben Solfège-Stufen (<code>Do</code> bis <code>Do</code>) über 4–6 Töne.</li>
-        <li><strong>Kategorie-Prüfung, Stufe 4 &amp; 5:</strong> Stufe 4 – Meister nutzt alle Töne in wechselnden Tonarten über mehrere Oktaven, Stufe 5 ist ein Kombi-Melodiediktat (Tonhöhe &amp; Rhythmus, 4–6 Töne).</li>
-        <li><strong>Tonarten, Oktaven &amp; Helfer:</strong> Trainiere fest in <code>C-Dur</code> oder in wechselnden Zufallstonarten, innerhalb 1 Oktave oder über mehrere Oktaven. Oben steuerst du <strong>Tonart</strong>, <strong>Puls: An/Aus</strong> und <strong>Tempo (BPM)</strong>; unten liegen <strong>Tonika (Do)</strong>, <strong>Auto-Weiter</strong> (links), <strong>Nur hören</strong> sowie die 5-stufige <strong>Kategorie-Prüfung</strong>.</li>
+        <li><strong>Stufe 1 – Do–Fa:</strong> Kurze Phrasen aus dem unteren Tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Stufe 2 – Sol–Do:</strong> Kurze Phrasen aus dem oberen Raum bis zur Oktave (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Stufe 3 – Ganze Tonart:</strong> Alle sieben Solfège-Stufen (<code>Do</code> bis <code>Do</code>).</li>
+        <li><strong>Stufe 4 – Harmonisch Moll:</strong> Die Tonleiter in Moll mit erhöhtem Leitton (<code>Ti</code>).</li>
+        <li><strong>Stufe 5 &amp; 6 – Lange Phrasen:</strong> Mehr Töne und Dreiklangssprünge, erst in Dur, dann in harmonisch Moll.</li>
+        <li><strong>Tonart und Umfang:</strong> Über der Stufenliste wählst du <strong>C-Dur / c-Moll</strong> oder <strong>Zufallstonarten</strong> und <strong>1 Oktave</strong> oder <strong>Mehrere Oktaven</strong>. Der Fortschritt zählt für jede Kombination einzeln. „Auch geübt“ nennt an jeder Stufe die anderen Kombinationen, die du schon kennst.</li>
+        <li><strong>Helfer:</strong> Oben steuerst du <strong>Tonart</strong>, <strong>Puls: An/Aus</strong> und <strong>Tempo (BPM)</strong>; unten liegen <strong>Tonika (Do)</strong>, <strong>Auto-Weiter</strong> (links), <strong>Nur hören</strong> und die <strong>Kategorie-Prüfung</strong>.</li>
+      </ul>
+
+      <h3>Melodien vergleichen und beschreiben</h3>
+      <p><strong>Fehlerhören:</strong> Vergleiche A mit B. In Stufe 3 bilden je zwei Schläge einen Takt. In Stufe 5 hörst du nur eine Fassung. Zähle die Noten von links und finde den falschen Ton.</p>
+      <p><strong>Musikalische Merkmale:</strong> Wird die Phrase lauter oder leiser? Achte bei der Artikulation auf Lücken und beim Tempo auf die Abstände zwischen den Tonanfängen. Die Terz über dem Schlusston hilft dir, Dur und Moll zu unterscheiden.</p>
+
+      <h3>Mehrstimmig, Jazz und Singen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Stimmen heraushören:</strong> Mehrere Stimmen erklingen zusammen. Wähle das Notenbild der angesagten Stimme.</li>
+        <li><strong>Zwei Hörfragen:</strong> Höre eine Phrase und beantworte beide Fragen, bevor du prüfst.</li>
+        <li><strong>Jazzphrasen:</strong> Kurze Jazzmotive, vom Erkennen über das Ergänzen bis zum Swing-Diktat.</li>
+        <li><strong>Eine Stimme nachsingen:</strong> Höre mehrere Stimmen und singe danach die gefragte allein. Nur die Tonfolge zählt.</li>
+        <li><strong>Melodien treffen:</strong> Lauscher spielt eine kurze Melodie vor, du singst sie nach. Über das Mikrofon bekommst du zu jedem Ton eine Rückmeldung.</li>
       </ul>
     `,
     en: `
-      <h3>Comparing phrases and identifying features</h3>
-      <p>Compare A with B. In level 3 each pair of beats forms one bar. In level 5 you hear just one version. Count from the left to find the wrong note in the score.</p>
-      <p>Is the phrase getting louder or softer? Listen for gaps to judge articulation and the time between attacks to judge tempo. The third above the final note helps you tell major from minor.</p>
-
-      <h3>Melodic dictation</h3>
+      <h3>Solving melodies by ear</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadence, Count-In &amp; Musical Staff:</strong> A fixed 4-chord progression (<code>I – vi – IV – V</code>) grounds your ear in the key, followed by a 1-bar count-in in <code>4/4</code> or <code>3/4</code> before 4–6 musical notes play with eighths, quarters, dotted quarters, half notes, and rests shown right on the staff.</li>
-        <li><strong>2. Three Selectable Styles:</strong> On the category screen, pick <strong>Rhythmic Melody</strong> (note durations appear directly on the staff while you solve pitch), <strong>Full Dictation</strong> (solve both pitch on the keyboard <em>and</em> note value — <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> — below in either order), or <strong>Steady (Basics)</strong> (4 even half notes for gentle onboarding).</li>
+        <li><strong>1. Cadence, Count-In &amp; Musical Staff:</strong> A fixed 4-chord progression (<code>I – vi – IV – V</code>) grounds your ear in the key, followed by a 1-bar count-in and a short phrase shown right on the staff.</li>
+        <li><strong>2. Selectable Styles:</strong> On the category screen, pick <strong>Rhythmic Melody</strong> (note durations appear directly on the staff while you solve pitch), <strong>Full Dictation</strong> (solve both pitch on the keyboard <em>and</em> note value — <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> — below in either order), or <strong>Steady (Basics)</strong> (even half notes for a gentle start).</li>
         <li><strong>3. Step-by-Step Staff Discovery:</strong> Once a note is fully solved, its <strong>Solfège name</strong> (or degree number <code>1–7</code>) appears below the staff and focus moves cleanly to the next question mark.</li>
         <li><strong>4. Replay &amp; Tap Notes Directly:</strong> Tap <strong>▶ Play</strong> anytime to re-hear the full phrase while solved notes stay visible. <strong>Replay Tone</strong> (or tapping a solved/current note right on the staff) isolates just that note with a short pulse reference.</li>
       </ul>
 
       <h3>Levels, Keys &amp; Controls</h3>
       <ul class="article-steps-list">
-        <li><strong>Level 1 – Do–Fa:</strong> 4–5 note phrases drawn from the lower tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
-        <li><strong>Level 2 – Sol–Do:</strong> 4–6 note phrases focused on the upper tension space (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Level 3 – Full Key:</strong> All seven Solfège degrees (<code>Do</code> through <code>Do</code>) across 4–6 notes.</li>
-        <li><strong>Category Exam, Levels 4 &amp; 5:</strong> Level 4 – Master uses the full scale in changing keys across several octaves; Level 5 is a full melody dictation (pitch &amp; rhythm, 4–6 notes).</li>
-        <li><strong>Key Modes, Octaves &amp; Helpers:</strong> Train in fixed <code>C Major</code> or random keys, and within 1 octave or across multiple registers. Above the staff, control <strong>Key</strong>, <strong>Pulse: On/Off</strong>, and <strong>Tempo (BPM)</strong>; below sit <strong>Tonic (Do)</strong>, <strong>Auto-Next</strong> (bottom left), <strong>Listen Only</strong>, plus a 5-level <strong>Category Exam</strong>.</li>
+        <li><strong>Level 1 – Do–Fa:</strong> Short phrases drawn from the lower tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Level 2 – Sol–Do:</strong> Short phrases focused on the upper tension space (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Level 3 – Full Key:</strong> All seven Solfège degrees (<code>Do</code> through <code>Do</code>).</li>
+        <li><strong>Level 4 – Harmonic Minor:</strong> The minor scale with a raised leading tone (<code>Ti</code>).</li>
+        <li><strong>Levels 5 &amp; 6 – Long Phrases:</strong> More notes and triad leaps, first in major, then in harmonic minor.</li>
+        <li><strong>Key and range:</strong> Above the level list, choose <strong>C Major / C minor</strong> or <strong>Random keys</strong>, and <strong>1 Octave</strong> or <strong>Multi-Octave</strong>. Progress counts separately for each combination. “Also practiced” on a level names the other combinations you already know.</li>
+        <li><strong>Helpers:</strong> Above the staff, control <strong>Key</strong>, <strong>Pulse: On/Off</strong>, and <strong>Tempo (BPM)</strong>; below sit <strong>Tonic (Do)</strong>, <strong>Auto-Next</strong> (bottom left), <strong>Listen Only</strong> and the <strong>Category Exam</strong>.</li>
+      </ul>
+
+      <h3>Comparing phrases and identifying features</h3>
+      <p><strong>Spot the change:</strong> Compare A with B. In level 3 each pair of beats forms one bar. In level 5 you hear just one version. Count from the left to find the wrong note in the score.</p>
+      <p><strong>Musical features:</strong> Is the phrase getting louder or softer? Listen for gaps to judge articulation and the time between attacks to judge tempo. The third above the final note helps you tell major from minor.</p>
+
+      <h3>Several voices, jazz and singing</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hear voices:</strong> Several voices sound together. Pick the notation of the voice you are asked for.</li>
+        <li><strong>Two listening questions:</strong> Listen to one phrase and answer both questions before checking.</li>
+        <li><strong>Jazz phrases:</strong> Short jazz motifs, from recognizing and completing them to swing dictation.</li>
+        <li><strong>Sing a voice back:</strong> Hear several voices, then sing the one you are asked for on your own. Only pitch order counts.</li>
+        <li><strong>Sing Melodies:</strong> Lauscher plays a short melody and you sing it back. The microphone gives you feedback on every note.</li>
       </ul>
     `,
     fr: `

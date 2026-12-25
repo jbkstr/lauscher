@@ -20,8 +20,8 @@
 
 **Audit-Paket 5** (Account 1), Zweig `claude/project-thread-xzts0z`
 
-- Fertig: A18, A19, B12 (damit auch A17), B11
-- Fehlt: B10, dann Übersetzungen in acht Sprachen und Pull Request
+- Fertig: A18, A19, B12 (damit auch A17), B11, B10
+- Fehlt: Pull Request. Neue Texte gibt es erst auf Deutsch und Englisch: vier kurze App-Texte, der Untertitel `settings.progressHintsShortSub`, neun Anleitungen und ein Satz in „Warum Gehörbildung“. In den acht anderen Sprachen steht bei Untertitel, Anleitungen und Artikel noch der alte Text, die Batch-Skripte melden das nicht
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -29,24 +29,15 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 - [ ] iOS und Android synchronisieren: `python3 scripts/finish.py --sync-only`
 - [ ] Apps bauen und auf echten Geräten testen, auch MIDI per USB und Bluetooth
-- [ ] VoiceOver und TalkBack, besonders im Willkommens-Assistenten und in den geänderten Übungen und Einführungen
-- [ ] Mit dem Ohr prüfen: Stufe „Dur oder Moll“ und die Tonika vor den Diktaten
+- [ ] VoiceOver und TalkBack, besonders im Willkommens-Assistenten auf der Melodien-Seite und in den geänderten Übungen und Einführungen
+- [ ] Mit dem Ohr prüfen: Stufe „Dur oder Moll“, die Tonika vor den Diktaten und die Moll-Melodien ohne übermäßige Sekunde
 
 ## Offene Punkte
 
-Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A13 bis A16 und B1 bis B9.
-
-**Kleine Änderungen**
-
-- [ ] A17 · Zwei gleich aussehende Zeilen „c-Moll“ unterscheidbar machen (entfällt mit B12)
-- [ ] A18 · Serie „In Folge“ an den Schalter „Fortschrittshinweise“ koppeln
-- [ ] A19 · „±115 ms“ beim Rhythmus auf Stufe 1 und 2 ausblenden
+Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A13 bis A19 und B1 bis B12.
 
 **Größere Änderungen**
 
-- [ ] B10 · Anleitungen aktualisieren, ohne Zahlen, die veralten
-- [ ] B11 · Übermäßige Sekunde in Moll-Diktaten vermeiden (vorher Hörprobe)
-- [ ] B12 · Melodien: 6 statt 24 Kacheln
 - [ ] N-07 · Nicht mehr gebrauchte Instrumentenklänge auf dem iPhone aus dem Speicher nehmen, falls der Gerätetest Abstürze zeigt
 
 **Beim Umsetzen aufgefallen**

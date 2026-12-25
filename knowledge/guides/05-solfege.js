@@ -49,13 +49,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Rückmeldung &amp; Auflösung:</strong> Eine falsche Taste wird stumm als falsch markiert, damit deine Tonvorstellung stabil bleibt. Bei der richtigen Taste leuchtet sie auf und spielt automatisch die Auflösung zurück zur Tonika (<code>Do–Fa</code> abwärts, <code>Sol–Ti/Te</code> aufwärts).</li>
       </ul>
 
+      <h3>Stufen treffen</h3>
+      <p>Hier singst du selbst: Nach der Kadenz erscheint eine Stufe, und du triffst sie mit der Stimme. Lauscher hört über das Mikrofon zu.</p>
+
       <h3>Dur, Moll &amp; Eigene Tonart (Stufen-Aufbau)</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 &amp; 2 – Tonleiter-Hälften (je 4 Töne):</strong> Sanfter Einstieg mit nur 4 aktiven Tasten: zuerst die untere Hälfte <code>Do–Fa</code>, dann die obere Hälfte <code>Sol–Do</code> in fester Grundtonart (<code>C-Dur</code> bzw. <code>c-Moll</code>).</li>
         <li><strong>Stufe 3 &amp; 4 – Ganze Tonleiter (1 Oktave):</strong> Alle 7 Stufen in <code>C-Dur</code> / <code>c-Moll</code> (Stufe 3) bzw. in einer zufällig festgelegten anderen Tonart für die gesamte Sitzung (Stufe 4).</li>
         <li><strong>Stufe 5 &amp; 6 – Mehrere Oktaven:</strong> Der Zielton springt auch in tiefere oder höhere Oktaven – fest in <code>C-Dur</code> / <code>c-Moll</code> (Stufe 5) bzw. in einer festen Zufallstonart (Stufe 6).</li>
         <li><strong>Stufe 7 &amp; 8 – Tonartwechsel:</strong> Nach jeder richtigen Antwort wechselt die Tonart neu – erst innerhalb einer Oktave (Stufe 7), dann über mehrere Oktaven (Stufe 8).</li>
-        <li><strong>Komplett in Dur &amp; Moll:</strong> Alle 8 Stufen stehen spiegelbildlich für Dur und Natürlich Moll bereit.</li>
+        <li><strong>Komplett in Dur &amp; Moll:</strong> Alle Stufen stehen spiegelbildlich für Dur und Natürlich Moll bereit.</li>
         <li><strong>Eigene Tonart (Dur &amp; Moll):</strong> Wähle Tongeschlecht (Dur/Moll), beliebige Tonart (alle 12 oder Zufall), Tonraum (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Ganze Tonart</code>) und Oktavlage frei – vor dem Start oder jederzeit direkt über das klickbare Badge oben rechts in der Übung.</li>
       </ul>
 
@@ -65,7 +68,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       </div>
     `,
     en: `
-      <h3>Every Round Follows 4 Clear Steps</h3>
+      <h3>How Every Round Works</h3>
       <ul class="article-steps-list">
         <li><strong>1. Context Cadence:</strong> A short reference progression tunes your ear cleanly into the key — <code>I – vi – IV – V</code> in Major or <code>i – VI – iv – V</code> in Minor.</li>
         <li><strong>2. Target Degree:</strong> After a brief pause, you hear one isolated degree from the active scale range.</li>
@@ -73,13 +76,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Silent Misses &amp; Natural Resolution:</strong> Wrong keys are marked silently so your tonal memory stays clean. The right key lights up and plays its functional resolution back home (<code>Do–Fa</code> downward, <code>Sol–Ti/Te</code> upward).</li>
       </ul>
 
+      <h3>Sing Degrees</h3>
+      <p>Here you sing yourself: after the cadence a scale degree appears, and you hit it with your voice. Lauscher listens through the microphone.</p>
+
       <h3>Major, Minor &amp; Custom Key (Level Progression)</h3>
       <ul class="article-steps-list">
         <li><strong>Levels 1 &amp; 2 – Scale Halves (4 Notes Each):</strong> Gentle starter stages with just 4 active keys — first the lower half <code>Do–Fa</code>, then the upper half <code>Sol–Do</code> in fixed <code>C Major</code> or <code>C Minor</code>.</li>
         <li><strong>Levels 3 &amp; 4 – Full Scale (1 Octave):</strong> All 7 degrees in fixed <code>C Major</code> / <code>C Minor</code> (Level 3) or a steady random key for the whole session (Level 4).</li>
         <li><strong>Levels 5 &amp; 6 – Multi-Octave:</strong> Target degrees jump into lower or higher octaves — in fixed <code>C Major</code> / <code>C Minor</code> (Level 5) or a fixed random key (Level 6).</li>
         <li><strong>Levels 7 &amp; 8 – Key Modulations:</strong> Every solved question modulates into a brand-new key — first within 1 octave (Level 7), then across multiple octaves (Level 8).</li>
-        <li><strong>Full Major &amp; Minor Parity:</strong> All 8 levels are available symmetrically for both Major and Natural Minor.</li>
+        <li><strong>Full Major &amp; Minor Parity:</strong> All levels are available symmetrically for both Major and Natural Minor.</li>
         <li><strong>Custom Key (Major &amp; Minor):</strong> Freely choose Major or Minor, any of the 12 keys (or Random), scale range (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Full Scale</code>), and octave register — either before starting or anytime via the clickable badge in the top right of the exercise.</li>
       </ul>
 

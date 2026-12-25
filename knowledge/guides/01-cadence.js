@@ -28,8 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "ar": "كيف يعمل تدريب القفلات الموسيقية"
   }),
   lead: text({
-    "de": "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen.",
-    "en": "Instead of guessing chords in isolation, you hear a complete four-bar progression in context — in both <strong>Major</strong> and <strong>Minor</strong> — and identify the missing harmonic function at the question mark.",
+    "de": "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen. Dazu kommen Schlussarten, Modulationen, Jazzverbindungen und Diktate.",
+    "en": "Instead of guessing chords in isolation, you hear a complete four-bar progression in context — in both <strong>Major</strong> and <strong>Minor</strong> — and identify the missing harmonic function at the question mark. You also practice cadence endings, modulations, jazz progressions and dictation.",
     "fr": "Au lieu de deviner des accords hors contexte, vous écoutez une progression complète sur quatre mesures — en <strong>Majeur</strong> et en <strong>Mineur</strong> — et identifiez la fonction manquante au point d’interrogation.",
     "es": "En lugar de adivinar acordes fuera de contexto, escuchas una progresión completa de cuatro compases, en <strong>mayor</strong> y en <strong>menor</strong>, e identificas la función que falta en el signo de interrogación.",
     "it": "Invece di indovinare accordi fuori contesto, ascolti un’intera progressione di quattro battute — in <strong>maggiore</strong> e in <strong>minore</strong> — e riconosci la funzione mancante sul punto interrogativo.",
@@ -41,10 +41,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
   }),
   sections: html({
     de: `
-      <h3>Modulation erkennen</h3>
-      <p>Vier Akkorde festigen die Ausgangstonart. Vier weitere führen in eine neue Tonart. Von C-Dur aus führt die Dominante nach G-Dur, die Subdominante nach F-Dur und die Parallele nach a-Moll. Von a-Moll aus sind die Ziele e-Moll, d-Moll und C-Dur. Die letzten beiden Akkorde bestätigen die neue Tonika.</p>
-
-      <h3>Die vier Übungsgruppen (Dur &amp; Moll)</h3>
+      <h3>Den fehlenden Akkord finden (Dur &amp; Moll)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Dur • Letzter Akkord gesucht</h5>
@@ -64,7 +61,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>Die 5 Schwierigkeitsstufen (Dur &amp; Moll)</h3>
+      <h3>Schwierigkeitsstufen (Dur &amp; Moll)</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 – Basis (I–V / i–V):</strong> Die vier Grundpfeiler: in Dur <code>I, IV, V, vi</code>, in Moll <code>i, iv, V, VI</code>.</li>
         <li><strong>Stufe 2 – Diatonisch (ii–vi / ii°–VII):</strong> Alle leitereigenen Hauptstufen (in Dur inkl. <code>ii</code> &amp; <code>iii</code>; in Moll inkl. <code>ii°, III, v, V, VII</code>).</li>
@@ -74,20 +71,28 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Schlussarten erkennen</h3>
-      <p>Im dritten Übungstyp sind Takt 3 und 4 verdeckt: Du bestimmst, <strong>wie die Phrase endet</strong>. <strong>Ganzschluss</strong> (<code>V → I</code>, angekommen), <strong>Halbschluss</strong> (<code>… → V</code>, offen), <strong>Trugschluss</strong> (<code>V → vi</code> bzw. <code>V → VI</code>, überraschend) und <strong>Plagalschluss</strong> (<code>IV → I</code> bzw. <code>iv → i</code>, wie ein „Amen“). Stufe 1 beginnt mit Ganz- und Halbschluss, Stufe 4 mischt alle vier mit Umkehrungen und Quartsextvorhalt. In Moll erklingt immer die Dur-Dominante mit Leitton.</p>
+      <p>Hier sind Takt 3 und 4 verdeckt. Du bestimmst, <strong>wie die Phrase endet</strong>. <strong>Ganzschluss</strong> (<code>V → I</code>, angekommen), <strong>Halbschluss</strong> (<code>… → V</code>, offen), <strong>Trugschluss</strong> (<code>V → vi</code> bzw. <code>V → VI</code>, überraschend) und <strong>Plagalschluss</strong> (<code>IV → I</code> bzw. <code>iv → i</code>, wie ein „Amen“). Stufe 1 beginnt mit Ganz- und Halbschluss, Stufe 4 mischt alle vier mit Umkehrungen und Quartsextvorhalt. In Moll erklingt immer die Dur-Dominante mit Leitton.</p>
+
+      <h3>Modulation erkennen</h3>
+      <p>Vier Akkorde festigen die Ausgangstonart. Vier weitere führen in eine neue Tonart. Von C-Dur aus führt die Dominante nach G-Dur, die Subdominante nach F-Dur und die Parallele nach a-Moll. Von a-Moll aus sind die Ziele e-Moll, d-Moll und C-Dur. Die letzten beiden Akkorde bestätigen die neue Tonika.</p>
+
+      <h3>Weitere Übungen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Schluss und Akkorde:</strong> Nach der Tonika hörst du den Schluss. Bestimme erst die Schlussart, dann die Akkorde.</li>
+        <li><strong>Jazzverbindungen:</strong> Höre die Tonika und dann die Folge. Trage die fehlenden Akkorde ein, von <code>ii–V–I</code> bis zur Tritonussubstitution.</li>
+        <li><strong>Akkordfolgen-Diktat:</strong> Notiere vierstimmige Akkordfolgen. Am Anfang genügen die Symbole, später kommen Stellung, Bass und Oberstimme dazu.</li>
+      </ul>
+
       <h3>Stufen oder Funktionen?</h3>
       <p>Über der Stufenauswahl (oder in den Einstellungen unter „Akkordbezeichnung“) schaltest du zwischen römischen Stufen (<code>I – IV – V</code>) und Funktionssymbolen um (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, in Moll <code>t – s – D</code>). Eine tiefgestellte Zahl nennt den Basston (<code>T₃</code> = Terz im Bass). Dein Fortschritt bleibt dabei gleich.</p>
 
       <div class="article-highlight-box">
         <h4>Steuerung, Nur hören &amp; Prüfung</h4>
-        <p>Oben im Aufgabenfeld wählst du <strong>Tonart</strong> und <strong>Tempo (BPM)</strong>. Unten geben dir <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> und <strong>Akkord nochmal</strong> direkten Halt; links aktiviert der <strong>Loop-Button</strong> die Endlosschleife, rechts <strong>Nur hören</strong> den automatischen Durchlauf. Nach einem Irrtum vergleichen <strong>A/B Vergleich</strong> und <strong>Bass / Grundton</strong> deinen Tipp mit der Lösung – und über die <strong>Kategorie-Prüfung</strong> testest du Dur und Moll unter Prüfungsbedingungen.</p>
+        <p>Oben im Aufgabenfeld wählst du <strong>Tonart</strong> und <strong>Tempo (BPM)</strong>. Unten geben dir <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> und <strong>Akkord nochmal</strong> direkten Halt; links aktiviert der <strong>Loop-Button</strong> die Endlosschleife, rechts <strong>Nur hören</strong> den automatischen Durchlauf. Nach einem Irrtum hörst du mit <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Akkorde im Vergleich, und <strong>Basston hören</strong> spielt nur den Bass. In der <strong>Kategorie-Prüfung</strong> hast du einen Versuch pro Frage.</p>
       </div>
     `,
     en: `
-      <h3>Identify the modulation</h3>
-      <p>Four chords establish the starting key. Four more lead to a new key. From C major, the dominant key is G major, the subdominant F major and the relative A minor. From A minor the destinations are E minor, D minor and C major. The last two chords confirm the new tonic.</p>
-
-      <h3>The Four Exercise Groups (Major &amp; Minor)</h3>
+      <h3>Finding the Missing Chord (Major &amp; Minor)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Major • Find the Last Chord</h5>
@@ -107,7 +112,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
       </div>
 
-      <h3>The 5 Difficulty Levels (Major &amp; Minor)</h3>
+      <h3>Difficulty Levels (Major &amp; Minor)</h3>
       <ul class="article-steps-list">
         <li><strong>Level 1 – Basics (I–V / i–V):</strong> The four core pillars: <code>I, IV, V, vi</code> in Major, or <code>i, iv, V, VI</code> in Minor.</li>
         <li><strong>Level 2 – Diatonic (ii–vi / ii°–VII):</strong> All diatonic scale degrees (Major adds <code>ii</code> &amp; <code>iii</code>; Minor includes <code>ii°, III, v, V, VII</code>).</li>
@@ -117,13 +122,24 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Identifying cadence endings</h3>
-      <p>In the third exercise type, bars 3 and 4 are hidden: you decide <strong>how the phrase ends</strong>. <strong>Perfect cadence</strong> (<code>V → I</code>, arrived), <strong>imperfect cadence</strong> (<code>… → V</code>, open), <strong>interrupted cadence</strong> (<code>V → vi</code> or <code>V → VI</code>, a surprise) and <strong>plagal cadence</strong> (<code>IV → I</code> or <code>iv → i</code>, like an “Amen”). Level 1 starts with perfect and imperfect, level 4 mixes all four with inversions and the cadential six-four. In minor you always hear the major dominant with its leading tone.</p>
+      <p>Here, bars 3 and 4 are hidden. You decide <strong>how the phrase ends</strong>. <strong>Perfect cadence</strong> (<code>V → I</code>, arrived), <strong>imperfect cadence</strong> (<code>… → V</code>, open), <strong>interrupted cadence</strong> (<code>V → vi</code> or <code>V → VI</code>, a surprise) and <strong>plagal cadence</strong> (<code>IV → I</code> or <code>iv → i</code>, like an “Amen”). Level 1 starts with perfect and imperfect, level 4 mixes all four with inversions and the cadential six-four. In minor you always hear the major dominant with its leading tone.</p>
+
+      <h3>Identify the modulation</h3>
+      <p>Four chords establish the starting key. Four more lead to a new key. From C major, the dominant key is G major, the subdominant F major and the relative A minor. From A minor the destinations are E minor, D minor and C major. The last two chords confirm the new tonic.</p>
+
+      <h3>More exercises</h3>
+      <ul class="article-steps-list">
+        <li><strong>Endings and chords:</strong> You hear the tonic, then the ending. Name the cadence type first, then the chords.</li>
+        <li><strong>Jazz progressions:</strong> Listen to the tonic, then the progression. Fill in the missing chords, from <code>ii–V–I</code> to the tritone substitution.</li>
+        <li><strong>Chord Progression Dictation:</strong> Notate four-part chord progressions. At first the symbols are enough, later you add inversion, bass and soprano.</li>
+      </ul>
+
       <h3>Degrees or functions?</h3>
       <p>Above the level list (or in Settings under “Chord Labels”) you can switch between Roman numerals (<code>I – IV – V</code>) and German function symbols (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, in minor <code>t – s – D</code>). A subscript number names the bass note (<code>T₃</code> = third in the bass). Your progress stays the same.</p>
 
       <div class="article-highlight-box">
         <h4>Controls, Listen Only &amp; Exam</h4>
-        <p>Above the stage, adjust <strong>Key</strong> and <strong>Tempo (BPM)</strong> anytime. Below, <strong>Tonic (I)</strong> / <strong>Tonic (i)</strong> and <strong>Replay Chord</strong> anchor your ear; at the bottom, <strong>Loop</strong> repeats continuously and <strong>Listen Only</strong> plays and reveals solutions automatically. After a miss, <strong>A/B Compare</strong> and <strong>Bass / Root</strong> contrast your choice with the answer — and the <strong>Category Exam</strong> tests Major and Minor under exam conditions.</p>
+        <p>Above the stage, adjust <strong>Key</strong> and <strong>Tempo (BPM)</strong> anytime. Below, <strong>Tonic (I)</strong> / <strong>Tonic (i)</strong> and <strong>Replay Chord</strong> anchor your ear; at the bottom, <strong>Loop</strong> repeats continuously and <strong>Listen Only</strong> plays and reveals solutions automatically. After a miss, <strong>Your pick</strong> and <strong>Target</strong> play both chords for comparison, and <strong>Hear Bass Note</strong> plays just the bass. The <strong>Category Exam</strong> gives you one try per question.</p>
       </div>
     `,
     fr: `

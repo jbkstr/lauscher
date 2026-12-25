@@ -28,8 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ar": "كيف يعمل تدريب الإيقاع"
   }),
   lead: text({
-    "de": "Vier vielseitige Bereiche schulen Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
-    "en": "Four varied modules sharpen meter sensing, rhythmic dictation, ear tap-back &amp; sight-tapping, and pocket groove feel — cleanly drawn on a single-line percussion staff and adjustable in real time by tempo (BPM).",
+    "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
+    "en": "Train pulse and meter, rhythmic dictation, tap-back &amp; sight-tapping, and groove feel — cleanly drawn on a single-line percussion staff and adjustable in real time by tempo (BPM).",
     "fr": "Quatre modules complémentaires travaillent chiffrage, dictée rythmique, frappe d’oreille &amp; lecture rythmique à vue, et micro-timing de groove — affichés sur une portée à une ligne et ajustables par Tempo (BPM).",
     "es": "Cuatro módulos complementarios trabajan compases, dictado rítmico, toque de oído &amp; lectura rítmica a primera vista, y microtiming de groove, mostrados en un pentagrama de una línea y ajustables por tempo (BPM).",
     "it": "Quattro moduli complementari allenano indicazioni di tempo, dettato ritmico, riproduzione a orecchio &amp; lettura ritmica a prima vista e microtiming di groove — mostrati su un rigo ritmico a una linea e regolabili per tempo (BPM).",
@@ -41,31 +41,37 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
   }),
   sections: html({
     de: `
-      <h3>Die 4 Rhythmus-Module im Überblick</h3>
+      <h3>Die Übungen im Überblick</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Taktart &amp; Metrum erkennen (3 Stufen):</strong> Höre zwei Takte Percussion (mit betonter <code>1</code>) und unterscheide <code>4/4</code> &amp; <code>3/4</code> (Stufe 1), <code>2/4</code> &amp; <code>6/8</code> (Stufe 2) sowie ungerade Takte <code>5/4</code> &amp; <code>7/8</code> (Stufe 3). Unten gibt <strong>Viertel-Puls</strong> jederzeit das Grundmetrum.</li>
-        <li><strong>2. Rhythmus-Diktat (4 Zählzeiten, 4 Stufen):</strong> Auf dem Einlinien-Notensystem erklingt nach 1 Takt Vorzähler ein 4-Schlag-Muster auf der Clave. Enthülle Schritt für Schritt alle vier Fragezeichen (von Vierteln, Achteln &amp; Pausen über Offbeats &amp; Triolen bis zu Sechzehnteln und 16tel-Synkopen) – mit <strong>Metronom (1–4)</strong>, <strong>Schlag nochmal</strong> (oder Antippen der Schläge) und <strong>Auto-Weiter</strong>.</li>
-        <li><strong>3. Tap-Pad: Nachklopfen &amp; Vom Blatt tappen (je 4 Stufen):</strong> Im Modus <strong>Nachklopfen</strong> hörst du Vorzähler + Demo und klopfst auf dem <strong>Tap-Pad</strong> (oder der <code>Leertaste</code>) nach – inklusive <strong>Klick: An/Aus</strong>, <strong>Vorspielen</strong> und Stufe 4 <em>Blindflug</em>. Im Modus <strong>Vom Blatt tappen</strong> entfällt das Vorspielen: Du liest den Rhythmus direkt vom Notensystem ab und tappst nach 1 Takt Vorzähler zum Metronom (Stufe 4: <em>Ohne Metronom</em>). Ein <strong>Zeitstrahl</strong> zeigt anschließend <code>exakt</code>, <code>knapp (±ms)</code>, <code>verpasst</code> und <code>zu viel</code>.</li>
-        <li><strong>4. Groove, Akzente &amp; Mikro-Timing (4 Stufen):</strong> Stufe 1 unterscheidet <em>Groove-Stile</em> (Marsch, Backbeat, Synkope, Swing, 3 vs. 2), Stufe 2 sucht den Cowbell-<em>Offbeat-Akzent</em> (<code>1</code>–<code>4+</code>), Stufe 3 trainiert <em>Mikro-Timing (±55 ms)</em> und Stufe 4 <em>Profi-Timing (±28 ms)</em> (zu früh, exakt „In the Pocket“ oder laid-back).</li>
+        <li><strong>Taktart &amp; Metrum erkennen:</strong> Höre zwei Takte Percussion (mit betonter <code>1</code>) und unterscheide <code>4/4</code> &amp; <code>3/4</code> (Stufe 1), <code>2/4</code> &amp; <code>6/8</code> (Stufe 2) sowie ungerade Takte <code>5/4</code> &amp; <code>7/8</code> (Stufe 3). Unten gibt <strong>Viertel-Puls</strong> jederzeit das Grundmetrum.</li>
+        <li><strong>Rhythmus-Diktat:</strong> Nach 1 Takt Vorzähler erklingt ein Rhythmus auf der Clave. Bis Stufe 4 löst du ein Muster Schlag für Schlag, von Vierteln, Achteln &amp; Pausen über Offbeats &amp; Triolen bis zu Sechzehnteln und Synkopen. Ab Stufe 5 hörst du mehrere Takte und wählst für jeden das passende Notenbild. Dabei helfen <strong>Metronom (1–4)</strong>, <strong>Schlag nochmal</strong> oder <strong>Takt nochmal</strong> und <strong>Auto-Weiter</strong>.</li>
+        <li><strong>Puls und Echo:</strong> Tippe im Puls mit, bis alle Felder voll sind. Später bestimmst du dazu den Takt oder tippst zwei Takte nach.</li>
+        <li><strong>Rhythmus nachklopfen:</strong> Du hörst Vorzähler und Vorgabe und klopfst den Rhythmus auf dem <strong>Tap-Pad</strong> (oder der <code>Leertaste</code>) nach. <strong>Klick: An/Aus</strong> und <strong>Vorspielen</strong> helfen dir, auf Stufe 4 (<em>Blindflug</em>) verstummt der Klick während deiner Runde.</li>
+        <li><strong>Rhythmus vom Blatt tappen:</strong> Hier entfällt das Vorspielen. Du liest den Rhythmus direkt vom Notensystem ab und tippst ihn nach 1 Takt Vorzähler zum Metronom (Stufe 4: <em>Ohne Metronom</em>).</li>
+        <li><strong>Zeitstrahl:</strong> Nach dem Klopfen und Tappen siehst du für jeden Schlag, ob er <code>exakt</code>, <code>knapp</code>, <code>verpasst</code> oder <code>zu viel</code> war.</li>
+        <li><strong>Groove, Akzente &amp; Mikro-Timing:</strong> Stufe 1 unterscheidet <em>Groove-Stile</em> (Marsch, Backbeat, Synkope, Swing, 3 vs. 2), Stufe 2 sucht den Cowbell-<em>Offbeat-Akzent</em> (<code>1</code>–<code>4+</code>), Stufe 3 trainiert <em>Mikro-Timing (±55 ms)</em> und Stufe 4 <em>Profi-Timing (±28 ms)</em> (zu früh, exakt „In the Pocket“ oder laid-back).</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Tipps zum Üben &amp; Kategorie-Prüfung</h4>
-        <p>Starte beim <strong>Tap-Pad</strong> mit eingeschaltetem <strong>Klick</strong> bei 80–95 BPM und schalte links unten bei Bedarf <strong>Auto-Weiter</strong> zu. Wenn dein innerer Puls sitzt, prüfe dich im <strong>Blindflug</strong>, beim <strong>Vom-Blatt-Tappen ohne Metronom</strong>, im <strong>Nur-Hören-Modus</strong> oder in der 4-stufigen <strong>Kategorie-Prüfung</strong>.</p>
+        <p>Starte beim <strong>Tap-Pad</strong> mit eingeschaltetem <strong>Klick</strong> bei 80–95 BPM und schalte links unten bei Bedarf <strong>Auto-Weiter</strong> zu. Wenn dein innerer Puls sitzt, prüfe dich im <strong>Blindflug</strong>, beim <strong>Vom-Blatt-Tappen ohne Metronom</strong>, im <strong>Nur-Hören-Modus</strong> oder in der <strong>Kategorie-Prüfung</strong>.</p>
       </div>
     `,
     en: `
-      <h3>The 4 Rhythm Modules</h3>
+      <h3>The Exercises at a Glance</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Time Signature &amp; Meter (3 Levels):</strong> Listen to two bars of percussion (with an accented Beat <code>1</code>) and distinguish <code>4/4</code> &amp; <code>3/4</code> (Level 1), <code>2/4</code> &amp; <code>6/8</code> (Level 2), and odd meters <code>5/4</code> &amp; <code>7/8</code> (Level 3). Use <strong>Quarter Pulse</strong> anytime as a neutral reference.</li>
-        <li><strong>2. Rhythm Dictation (4 Beats, 4 Levels):</strong> After one count-in bar, a four-beat pattern plays on clave over the single-line staff. Fill in all four beats step by step (from quarters &amp; rests through offbeats &amp; triplets to 16th notes and dotted syncopations) using <strong>Metronome (1–4)</strong>, <strong>Replay Beat</strong> (or tapping a beat), and <strong>Auto-Next</strong>.</li>
-        <li><strong>3. Rhythm Tap: Tap-Back &amp; Tap from Notation (4 Levels each):</strong> In <strong>Tap-Back</strong>, Lauscher counts in, demonstrates one bar, and hands it straight to you on the <strong>Tap Pad</strong> (or <code>Spacebar</code>) — including <strong>Click: On/Off</strong>, <strong>Play Pattern</strong>, and Level 4 <em>Blind Mode</em>. In <strong>Tap from Notation</strong>, there is no audio demo: read the pattern straight off the staff and tap to the metronome after 1 bar of count-in (Level 4: <em>No Metronome</em>). Afterward, a visual <strong>timeline</strong> scores every hit as <code>exact</code>, <code>close (±ms)</code>, <code>missed</code>, or <code>extra</code>.</li>
-        <li><strong>4. Groove, Offbeats &amp; Micro-Timing (4 Levels):</strong> Level 1 spots <em>Groove Styles</em> (march, backbeat, syncopation, swing, 3-against-2), Level 2 finds the <em>Offbeat Cowbell Accent</em> (<code>1</code>–<code>4+</code>), Level 3 trains <em>Micro-Timing (±55 ms)</em> and Level 4 <em>Pro Timing (±28 ms)</em> (rushing / early, in the pocket, or laid-back).</li>
+        <li><strong>Time Signature &amp; Meter:</strong> Listen to two bars of percussion (with an accented Beat <code>1</code>) and distinguish <code>4/4</code> &amp; <code>3/4</code> (Level 1), <code>2/4</code> &amp; <code>6/8</code> (Level 2), and odd meters <code>5/4</code> &amp; <code>7/8</code> (Level 3). Use <strong>Quarter Pulse</strong> anytime as a neutral reference.</li>
+        <li><strong>Rhythm Dictation:</strong> After one count-in bar, a rhythm plays on clave. Up to level 4 you solve one pattern beat by beat, from quarters, eighths &amp; rests through offbeats &amp; triplets to 16th notes and syncopations. From level 5 you hear several bars and choose the matching notation for each one. <strong>Metronome (1–4)</strong>, <strong>Replay Beat</strong> or <strong>Replay bar</strong>, and <strong>Auto-Next</strong> help you along.</li>
+        <li><strong>Pulse and echo:</strong> Tap along with the beat until all boxes are full. Later you also name the meter or echo two bars.</li>
+        <li><strong>Rhythm Tap-Back:</strong> Lauscher counts in and plays the pattern, then you tap it back on the <strong>Tap Pad</strong> (or <code>Spacebar</code>). <strong>Click: On/Off</strong> and <strong>Play Pattern</strong> help you; on level 4 (<em>Blind Mode</em>) the click drops out during your turn.</li>
+        <li><strong>Tap Rhythms from Notation:</strong> There is no audio demo here. Read the rhythm straight off the staff and tap it to the metronome after 1 bar of count-in (level 4: <em>No Metronome</em>).</li>
+        <li><strong>Timeline:</strong> After tapping, you see for every beat whether it was <code>exact</code>, <code>close</code>, <code>missed</code>, or <code>extra</code>.</li>
+        <li><strong>Groove, Accents &amp; Micro-Timing:</strong> Level 1 spots <em>Groove Styles</em> (march, backbeat, syncopation, swing, 3-against-2), Level 2 finds the <em>Offbeat Cowbell Accent</em> (<code>1</code>–<code>4+</code>), Level 3 trains <em>Micro-Timing (±55 ms)</em> and Level 4 <em>Pro Timing (±28 ms)</em> (rushing / early, in the pocket, or laid-back).</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Practice Tips &amp; Category Exam</h4>
-        <p>Start <strong>Rhythm Tap</strong> with the <strong>Click helper ON</strong> around 80–95 BPM and toggle <strong>Auto-Next</strong> bottom-left if desired. Once your clock feels solid, tackle <strong>Blind Mode</strong>, <strong>Tap from Notation without Metronome</strong>, <strong>Listen Only</strong>, or the 4-level <strong>Category Exam</strong>.</p>
+        <p>Start <strong>Rhythm Tap-Back</strong> with the <strong>Click helper ON</strong> around 80–95 BPM and toggle <strong>Auto-Next</strong> bottom-left if desired. Once your clock feels solid, tackle <strong>Blind Mode</strong>, <strong>Tap Rhythms from Notation without a metronome</strong>, <strong>Listen Only</strong>, or the <strong>Category Exam</strong>.</p>
       </div>
     `,
     fr: `
