@@ -19611,36 +19611,6 @@ registerColocatedPhrases({
     tr: "{name} teli, {n}. perde",
     ar: "وتر {name}، الحاجز {n}"
   },
-  "2 Halbtöne": {
-    fr: "2 demi-tons",
-    es: "2 semitonos",
-    it: "2 semitoni",
-    pl: "2 półtony",
-    uk: "2 півтони",
-    ur: "2 سیمی ٹونز",
-    tr: "2 yarım ton",
-    ar: "نصفي نغمة"
-  },
-  "3 Halbtöne": {
-    fr: "3 demi-tons",
-    es: "3 semitonos",
-    it: "3 semitoni",
-    pl: "3 półtony",
-    uk: "3 півтони",
-    ur: "3 سیمی ٹونز",
-    tr: "3 yarım ton",
-    ar: "3 أنصاف نغمات"
-  },
-  "4 Halbtöne": {
-    fr: "4 demi-tons",
-    es: "4 semitonos",
-    it: "4 semitoni",
-    pl: "4 półtony",
-    uk: "4 півтони",
-    ur: "4 سیمی ٹونز",
-    tr: "4 yarım ton",
-    ar: "4 أنصاف نغمات"
-  },
   "Oben liegt die höchste Saite.": {
     fr: "La corde la plus aiguë est en haut.",
     es: "La cuerda más aguda está arriba.",
@@ -19660,16 +19630,6 @@ registerColocatedPhrases({
     ur: "کھلا تار وہی سُر دیتا ہے جو اس کا نام ہے۔",
     tr: "Boş tel, adını taşıdığı notayı verir.",
     ar: "الوتر المفتوح يعطي النغمة التي يحمل اسمها."
-  },
-  "Zähle von der leeren Saite aufwärts: {dist}.": {
-    fr: "Compte en montant depuis la corde à vide : {dist}.",
-    es: "Cuenta hacia arriba desde la cuerda al aire: {dist}.",
-    it: "Conta a salire dalla corda a vuoto: {dist}.",
-    pl: "Licz w górę od pustej struny: {dist}.",
-    uk: "Рахуй угору від відкритої струни: {dist}.",
-    ur: "کھلے تار سے اوپر کی طرف گنیں: {dist}۔",
-    tr: "Boş telden yukarı say: {dist}.",
-    ar: "عُدّ صعودًا من الوتر المفتوح بمقدار {dist}."
   },
   "Im 12. Bund beginnt der Name der Saite von vorn.": {
     fr: "À la case 12, on retrouve le nom de la corde.",
@@ -20000,16 +19960,6 @@ registerColocatedPhrases({
     ur: "سُن کر ٹیب",
     tr: "Kulaktan tab",
     ar: "التابلاتشر بالسمع"
-  },
-  "Höre eine kurze Phrase und finde den Tab, der genau passt.": {
-    fr: "Écoute une courte phrase et trouve la tablature qui correspond exactement.",
-    es: "Escucha una frase corta y encuentra la tablatura que coincide exactamente.",
-    it: "Ascolta una breve frase e trova la tablatura che corrisponde esattamente.",
-    pl: "Posłuchaj krótkiej frazy i znajdź tabulaturę, która dokładnie do niej pasuje.",
-    uk: "Послухай коротку фразу й знайди табулатуру, яка точно їй відповідає.",
-    ur: "ایک مختصر جملہ سنیں اور وہ ٹیب ڈھونڈیں جو بالکل اس کے مطابق ہو۔",
-    tr: "Kısa bir cümle dinle ve tam uyan tabı bul.",
-    ar: "استمع إلى جملة قصيرة واعثر على التابلاتشر الذي يطابقها تمامًا."
   },
   "Lies Zahlen auf sechs Linien oder finde nach Gehör den passenden Tab.": {
     fr: "Lis des chiffres sur six lignes ou trouve à l’oreille la bonne tablature.",
@@ -22591,16 +22541,6 @@ registerColocatedPhrases({
     tr: "Parmak yerleştirme",
     ar: "وضع الأصابع"
   },
-  "Setze Töne und Akkorde selbst auf dem Griffbrett.": {
-    fr: "Place toi-même des notes et des accords sur le manche.",
-    es: "Coloca tú las notas y los acordes en el mástil.",
-    it: "Metti tu note e accordi sulla tastiera.",
-    pl: "Samodzielnie ustawiaj dźwięki i akordy na gryfie.",
-    uk: "Став ноти й акорди на грифі самостійно.",
-    ur: "فریٹ بورڈ پر سُر اور کارڈز خود رکھیں۔",
-    tr: "Notaları ve akorları klavyeye kendin yerleştir.",
-    ar: "ضع النغمات والتآلفات بنفسك على رقبة الجيتار."
-  },
   "Saite {n} ({name}), Bund 0, leer": {
     fr: "Corde {n} ({name}), case 0, à vide",
     es: "Cuerda {n} ({name}), traste 0, al aire",
@@ -23340,16 +23280,6 @@ registerColocatedPhrases({
     ur: "دوبارہ ٹیپ کرنے سے انگلی ہٹ جاتی ہے، اسی تار کے دوسرے فریٹ پر ٹیپ کرنے سے وہاں سرک جاتی ہے۔",
     tr: "Parmağı kaldırmak için yeniden dokun, kaydırmak için aynı telde başka bir perdeye dokun.",
     ar: "انقر مرة أخرى لرفع الإصبع، أو على حاجز آخر من الوتر نفسه لنقله."
-  },
-  "Höre eine kurze Phrase und schreibe sie selbst als Tab auf.": {
-    fr: "Écoute une courte phrase et écris-la toi-même en tablature.",
-    es: "Escucha una frase corta y escríbela tú en tablatura.",
-    it: "Ascolta una breve frase e scrivila tu in tablatura.",
-    pl: "Posłuchaj krótkiej frazy i samodzielnie zapisz ją w tabulaturze.",
-    uk: "Послухай коротку фразу й самостійно запиши її табулатурою.",
-    ur: "ایک مختصر جملہ سنیں اور اسے خود ٹیب میں لکھیں۔",
-    tr: "Kısa bir cümle dinle ve onu kendin tab olarak yaz.",
-    ar: "استمع إلى جملة قصيرة واكتبها بنفسك في التابلاتشر."
   },
   "Lies Zahlen und Akkorde, lerne die Spielzeichen, setze Griffe und schreibe Phrasen nach Gehör auf.": {
     fr: "Lis des chiffres et des accords, apprends les signes de jeu, place les doigts et écris des phrases à l’oreille.",

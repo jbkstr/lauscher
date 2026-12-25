@@ -177,20 +177,26 @@ function getTabReadPlaceName({ s, f }, instrument) {
     : tf("{name}-Saite, {n}. Bund", "{name} string, fret {n}", { name, n: f });
 }
 
-/** 1 bis 4 Halbtöne als ganze Texte: Arabisch braucht für zwei eine eigene Form ohne Ziffer */
+/** 1 bis 4 Bünde als ganze Texte: Arabisch braucht für zwei eine eigene Form ohne Ziffer */
 function formatTabReadDistance(n) {
-  if (n === 2) return tr("2 Halbtöne", "2 semitones");
-  if (n === 3) return tr("3 Halbtöne", "3 semitones");
-  if (n === 4) return tr("4 Halbtöne", "4 semitones");
-  return formatIntervalUnitCount(n);
+  return {
+    1: tr("1 Bund", "1 fret"),
+    2: tr("2 Bünde", "2 frets"),
+    3: tr("3 Bünde", "3 frets"),
+    4: tr("4 Bünde", "4 frets")
+  }[n];
 }
 
-/** Zählhilfe vor der Antwort, ohne den Ton zu nennen */
+/** Zählhilfe vor der Antwort, ohne den Ton zu nennen. Gezählt wird in Bünden, geantwortet auf der Klaviatur. */
 function getTabReadHint({ level, instrument, tabQueue: [place] }) {
   const { s, f } = place;
   if (getTabReadConfig(level).asks === "string") return tr("Oben liegt die höchste Saite.", "The highest string is at the top.");
   if (f === 0) return tr("Eine leere Saite klingt so, wie sie heißt.", "An open string sounds the note it is named after.");
-  if (level < 4) return tf("Zähle von der leeren Saite aufwärts: {dist}.", "Count up from the open string: {dist}.", { dist: formatTabReadDistance(f) });
+  if (level < 4) {
+    return tf("Zähle ab {note} für jeden Bund eine Taste, auch die schwarzen.", "From {note}, count one key per fret, black keys included.", {
+      note: getTabReadNoteName({ s, f: 0 }, instrument)
+    });
+  }
   const { strings } = TAB_INSTRUMENTS[instrument];
   if (s === strings.length - 1) return tr("Im 12. Bund beginnt der Name der Saite von vorn.", "At fret 12 the string’s own name comes round again.");
   // Meist im 5. Bund, auf der G-Saite der Gitarre schon im 4.

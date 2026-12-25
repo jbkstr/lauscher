@@ -247,6 +247,20 @@ module.exports = t => {
     }
   });
 
+  t.test("Tabulatur-Seite: „Zeichen“ und „Akkorde“ zeigen nur Gitarre und sagen das, sobald Bass gewählt ist", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    for (const [page, rest] of [["tab-symbols", "Die meisten Zeichen gelten auch für den Bass."], ["tab-chords", "Auf dem Bass spielt man meist einzelne Töne."]]) {
+      state.settings.mode = page;
+      state.settings.tabInstrument = "bass";
+      assert.ok(sb.renderTablaturePageHtml().includes(`<p class="tab-instrument-tip">Hier siehst und hörst du eine Gitarre. ${rest}</p>`), page);
+      state.settings.tabInstrument = "guitar";
+      assert.ok(!sb.renderTablaturePageHtml().includes("tab-instrument-"), page);
+    }
+    // Im Lernpfad gilt die Auswahl für alle Schritte, dort nennt der Hinweis die beiden Übungen
+    state.settings.tabInstrument = "bass";
+    assert.ok(sb.renderTabInstrumentSwitchHtml().includes("„Spielzeichen“ und „Akkorde im Tab“ zeigen eine Gitarre."));
+  });
+
   t.test("Einführung: Bild, Text und Klang folgen dem Instrument", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     const played = [];

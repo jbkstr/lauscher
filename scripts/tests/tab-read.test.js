@@ -80,7 +80,7 @@ module.exports = t => {
     assert.equal(state.currentExercise, ex);
     assert.equal(ex.tabMark, "err");
     assert.equal(el("stageMainText").textContent, "C ist es nicht");
-    assert.equal(el("stageFunctionText").textContent, "D-Saite leer ist D, 2 Halbtöne höher liegt E.");
+    assert.equal(el("stageFunctionText").textContent, "D-Saite leer ist D, 2 Bünde höher liegt E.");
     sb.handleAnswer("4", null);
     assert.equal(ex.tabMark, "ok");
     assert.equal(el("stageMainText").textContent, "E");
@@ -148,6 +148,39 @@ module.exports = t => {
     assert.deepEqual(checkMarkup(panel, "Reihe"), []);
     assert.equal((panel.match(/class="tab-digit"/g) || []).length, 6 + 4);
     assert.ok(state.currentExercise.isTabKeyboard);
+  });
+
+  t.test("Hinweise zählen in Bünden, beginnen bei der leeren Saite und führen genau zum gesuchten Ton", { tier: "fast" }, ctx => {
+    ctx.resetAppState();
+    const NAMES = { guitar: ["E", "A", "D", "G", "H", "e"], bass: ["E", "A", "D", "G"] };
+    const pcOf = name => CHROMATIC.findIndex((_, pc) => sb.getTabReadPcName(pc) === name);
+    for (const [instrument, names] of Object.entries(NAMES)) {
+      let counted = 0;
+      for (const level of [2, 3, 4]) {
+        for (const place of Array.from(sb.getTabReadPlaces(level, instrument))) {
+          const ex = sb.buildTabReadExercise(level, sb.fillTabReadQueue([place], level, instrument), instrument);
+          const [hint, text] = [sb.getTabReadHint(ex), sb.explainTabReadPlace(ex)];
+          const [open, target] = [CHROMATIC.indexOf(OPEN[place.s]), CHROMATIC.indexOf(noteOf(place))];
+          assert.ok(!/Halbt/.test(hint + text), hint + text);
+          if (level < 4 && place.f > 0) {
+            assert.equal(hint, `Zähle ab ${names[place.s].toUpperCase()} für jeden Bund eine Taste, auch die schwarzen.`);
+            assert.notEqual(open, target, "der Hinweis nennt den gesuchten Ton");
+          }
+          const steps = /^(?:.-Saite leer ist|Im (\d+)\. Bund liegt) (.+), (\d) (Bund|Bünde) (höher|tiefer)(?: liegt)? (.+)\.$/.exec(text);
+          if (!steps) {
+            assert.ok([0, 5, 12].includes(place.f), text);
+            continue;
+          }
+          const [, fret = "0", start, n, unit, direction, note] = steps;
+          assert.equal(unit, n === "1" ? "Bund" : "Bünde");
+          assert.equal(pcOf(start), (open + Number(fret)) % 12, text);
+          assert.equal(pcOf(note), target, text);
+          assert.equal((pcOf(start) + (direction === "höher" ? 1 : -1) * Number(n) + 12) % 12, target, text);
+          counted++;
+        }
+      }
+      assert.ok(counted > 25, `${instrument}: nur ${counted} Zählwege`);
+    }
   });
 
   t.test("Urdu und Arabisch: Doppelnamen wie „F♯ / G♭“ sind links nach rechts isoliert", { tier: "fast" }, ctx => {

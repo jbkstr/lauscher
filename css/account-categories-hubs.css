@@ -3389,7 +3389,7 @@ button.account-row:focus-visible {
 
 #viewCategory:not(.show-category-details) .category-type-desc,
 #viewCategory:not(.show-category-details) .category-type-meta,
-#viewCategory:not(.show-category-details) .subpage-section-desc,
+#viewCategory:not(.show-category-details) .subpage-section-desc:not(.is-always-shown),
 #viewCategory:not(.show-category-details) .node-sub {
   display: none;
 }

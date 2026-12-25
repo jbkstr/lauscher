@@ -19,8 +19,8 @@
 
 **Audit-Paket 4 „Besser finden“** · Account 1 · Zweig `claude/project-thread-q8rnh6` · noch kein Pull Request, der kommt am Ende nach Ja des Nutzers
 
-- Fertig: B5 (Willkommens-Assistent, Schritt 3) samt neuer Prüfgruppe `welcome`, B7 (Notationsseite), A13 (Karten)
-- Fehlt: A14, B8 und die beiden Punkte unter „Beim Umsetzen aufgefallen“, danach volle Prüfung
+- Fertig: B5 (Willkommens-Assistent, Schritt 3) samt neuer Prüfgruppe `welcome`, B7 (Notationsseite), A13 (Karten), A14 und B8 ohne den Lernpfad
+- Fehlt: Lernpfad „Tabs lesen lernen“ (A14: „Spielzeichen“ optional, B8: „Griffe setzen“ und „Tab-Diktat“ als freiwilliger Abschluss) und die beiden Punkte unter „Beim Umsetzen aufgefallen“, danach volle Prüfung
 - Neue Texte stehen nur auf Deutsch und Englisch, die acht anderen Sprachen erst nach Rückfrage. Deshalb `finish.py --dev`
 
 ## Offen am Mac

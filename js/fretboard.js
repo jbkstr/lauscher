@@ -1424,7 +1424,10 @@ function renderFretboardTab() {
       firstBeat: from
     }));
   }
-  strip.innerHTML = `<p class="fb-tab-caption">${escapeHtml(caption)}</p>` +
+  strip.innerHTML = `<div class="fb-tab-head">
+      <p class="fb-tab-caption">${escapeHtml(caption)}</p>
+      <button type="button" class="account-text-link" data-fb-tab-theory>${escapeHtml(getCategoryKnowledgeRefInfo("tablature").shortLabel)}</button>
+    </div>` +
     (rows.length ? `<div class="fb-tab-staves" role="img" aria-label="${escapeHtml(label)}">${rows.join("")}</div>` : "");
 }
 
@@ -1807,6 +1810,10 @@ function initFretboardEventListeners() {
     saveUserProfile(state.profile);
     renderFretboardTab();
   });
+  // Der Streifen wird bei jeder Änderung neu gezeichnet, deshalb hört er selbst auf seinen Link
+  document.getElementById("fbTabStrip")?.addEventListener("click", event => {
+    if (event.target.closest("[data-fb-tab-theory]")) openKnowledgeRef("tablature", { returnView: "fretboard" });
+  });
 
   // Lagen-Navigation im Akkord-Modus
   document.getElementById("fbPosPrevBtn")?.addEventListener("click", () => {
@@ -1897,12 +1904,13 @@ function initFretboardEventListeners() {
     if (_fb.voicings.length > 0) playFretboardFrets(_fb.workingFrets, 28);
   });
 
-  // Direkt weiterüben
+  // Direkt weiterüben. data-fb-jump-tab öffnet die Tabulatur-Seite gleich bei dieser Übung.
   document.querySelectorAll("#viewFretboard [data-fb-jump]").forEach(btn => {
     btn.addEventListener("click", () => {
-      const cat = btn.dataset.fbJump;
+      const { fbJump: cat, fbJumpSection: sectionId, fbJumpTab: tabMode } = btn.dataset;
       stopFretboardSession();
-      if (cat) openCategoryPage(cat, { sectionId: btn.dataset.fbJumpSection });
+      if (tabMode) openTablaturePage(tabMode);
+      else if (cat) openCategoryPage(cat, { sectionId });
     });
   });
 }

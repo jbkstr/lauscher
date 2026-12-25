@@ -2992,6 +2992,10 @@ registerColocatedStatic({
     tr: "Klavye Pozisyonu (CAGED Kutuları)",
     ar: "وضعية الرقبة (مربعات CAGED)"
   },
+  "fb.jumpTabPlace": {
+    de: "Griffe setzen →",
+    en: "Find the frets →"
+  },
   "fb.jumpTablature": {
     de: "Tabulatur →",
     en: "Tablature →",

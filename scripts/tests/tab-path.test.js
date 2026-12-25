@@ -1,5 +1,8 @@
-// Artikel „Stimmt dieser Tab?“ und Lernpfad „Tabs lesen lernen“
+// Artikel „Stimmt dieser Tab?“, Lernpfad „Tabs lesen lernen“ und die Wege zwischen Tabulatur-Seite, Griffbrett und Wissen
 "use strict";
+
+const fs = require("fs");
+const nodePath = require("path");
 
 const { checkMarkup } = require("./lib/svg");
 
@@ -127,6 +130,59 @@ module.exports = t => {
     state.profile.achievements.stats.knowledgeSeen = [];
     master(state, steps());
     assert.match(render("reading-tabs"), /Geschafft! Alle Pflichtschritte sitzen\.</);
+  });
+
+  t.test("Tabulatur-Seite: jede Übung hat ihren Satz auch ohne „Details“, ähnliche Übungen verweisen aufeinander", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    const read = mode => {
+      state.settings.mode = mode;
+      const html = sb.renderTablaturePageHtml();
+      const sentences = [...html.matchAll(/<p class="subpage-section-desc is-always-shown">([^<]+)<\/p>/g)].map(match => match[1]);
+      assert.equal(sentences.length, 1, mode);
+      return { sentence: sentences[0], tab: new RegExp(`data-tablature-page="${mode}"[^>]*>([^<]+)<`).exec(html)[1] };
+    };
+    for (const lang of LANGS) {
+      state.settings.language = lang;
+      state.profile.language = lang;
+      const pages = Object.fromEntries(Array.from(getLex("TABLATURE_PAGE_MODES"), mode => [mode, read(mode)]));
+      assert.equal(new Set(Object.values(pages).map(page => page.sentence)).size, 6, lang);
+      // Der Verweis nennt den Reiter genau so, wie er oben steht
+      assert.ok(pages["tab-ear"].sentence.includes(pages["tab-dictation"].tab), `${lang}: ${pages["tab-ear"].sentence}`);
+      assert.ok(pages["tab-dictation"].sentence.includes(pages["tab-ear"].tab), `${lang}: ${pages["tab-dictation"].sentence}`);
+    }
+    const css = fs.readFileSync(nodePath.join(__dirname, "../../css/account-categories-hubs.css"), "utf8");
+    assert.ok(css.includes("#viewCategory:not(.show-category-details) .subpage-section-desc:not(.is-always-shown)"), "„Details“ aus darf den Satz nicht ausblenden");
+  });
+
+  t.test("Griffbrett: von der Tabulatur-Seite erreichbar, solange sie Gitarre zeigt, und mit Wegen zu „Griffe setzen“ und ins Wissen", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const hasLink = (mode, instrument) => {
+      Object.assign(state.settings, { mode, tabInstrument: instrument });
+      return sb.renderTablaturePageHtml().includes('id="openTablatureFretboardBtn"');
+    };
+    // Das Griffbrett kennt nur Gitarrenstimmungen
+    for (const mode of getLex("TABLATURE_PAGE_MODES")) {
+      assert.equal(hasLink(mode, "guitar"), true, mode);
+      assert.equal(hasLink(mode, "bass"), !getLex("TAB_INSTRUMENT_MODES").includes(mode), mode);
+    }
+
+    const markup = fs.readFileSync(nodePath.join(__dirname, "../../index.html"), "utf8");
+    const jumps = [...markup.matchAll(/data-fb-jump-tab="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(jumps, ["tab-place"]);
+    const opened = [];
+    sb.openCategoryPage = (category, options) => opened.push(`${category}/${options.sectionId}`);
+    state.settings.mode = "tab-ear"; // zuletzt geübt, der Sprung gewinnt trotzdem
+    sb.openTablaturePage(jumps[0]);
+    assert.deepEqual(opened, ["notation/tab-read"]);
+    assert.equal(sb.getTablaturePageMode(), "tab-place");
+
+    const strip = sb.document.getElementById("fbTabStrip");
+    for (const isOn of [true, false]) {
+      state.profile.fretboardTab = isOn;
+      sb.renderFretboardTab();
+      assert.equal(strip.innerHTML.includes("data-fb-tab-theory>Wissen: Tabulatur<"), isOn);
+    }
   });
 
   t.test("Tabs bleiben aus Tagesrunde und Entdecker-Modus draußen, auch mit aktivem Pfad", { tier: "fast" }, ctx => {

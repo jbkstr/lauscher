@@ -13,6 +13,7 @@ paths:
 
 - **Übungsauswahl (`#viewCategory`, js/categories.js):** Aufgabentyp-Menü und Stufen-Auswahl als gruppierte weiße Karten (`.category-types-list`, `.subpage-nodes-grid`) mit linksbündigen Überschriften (`.cat-sec-head`, `.subpage-section-title`), Kacheln `.node-circle` und Listen-Zeilen (`.category-type-card`, `.subpage-node-btn` via `enhanceCategoryLevelRows`). Fortschritts-Signale (`Start`, Ring, Häkchen, `Auffrischen`, `Als Nächstes`) stehen rechts in `.node-row-trail` vor dem Chevron; Prüfung, „So funktioniert’s“ und Theorie-Link teilen sich eine Abschluss-Karte (`appendCategoryPageFooter`). Je Kategorie eine Builder-Funktion in `CATEGORY_PAGE_BUILDERS`; `openCategoryPage` verteilt nur. 2er-/3er-Filterreihen (`.notation-key-quick-row`) erscheinen automatisch als Segment-Leisten.
 - **Gliederung und Querverweise:** `renderCategoryTypeMenu` fasst aufeinanderfolgende Einträge mit gleichem `group` zusammen. Die Notationsseite ordnet nach Tätigkeit (`NOTATION_MENU_GROUPS`: lesen, bilden, Diktate, Musiklehre, Gitarre & Bass), neue Übungen dort eintragen. Steht Ähnliches in einer anderen Kategorie, führt ein Knopf unter der Gruppe hin (`groupEndHtml`, `.cat-cross-links`, z. B. `NOTATION_DICTATION_LINKS`), keine zweite Zeile in der Liste.
+- **Tabulatur-Seite** (`renderTablaturePageHtml`): Die Reiter nennen nur ein Wort, deshalb steht der Satz zur Übung auch ohne „Details“ da (`.is-always-shown`) und grenzt Ähnliches ab: „Hören“ wählt aus, „Diktat“ schreibt, „Setzen“ ist eine Aufgabe, das Griffbrett ein Nachschlagewerk. Die Zeile zum Griffbrett erscheint nur, wenn eine Gitarre zu sehen ist, denn es kennt keine Bass-Stimmung. `openTablaturePage(mode)` öffnet die Seite gleich beim passenden Teil.
 
 ## Lernpfade (`#viewPaths`, `#viewPathDetail`)
 
@@ -24,7 +25,7 @@ paths:
 
 ## Werkzeuge (`#viewTools`)
 
-- **Werkzeuge (`#viewTools` + 10 Unteransichten):** Hub mit 0,75-rem-Header-Abstand (max. 720 px zentriert), 3 thematische Listen-Karten (`.tools-hub-section`, `.tools-card-group`, `.tool-hub-row`: Üben & Stimmen in Salbei, Instrumente in Pfirsich, Theorie & Umrechnen in Flieder – letzteres im Entdecker-Modus ausgeblendet). Unteransichten: Flächenkontrast-Innenboxen, Salbei-Hörknöpfe, flacher Primär-Startknopf (Pfirsich-Soft im laufenden Zustand), einheitliche „Direkt weiterüben“-Abschlusskarte (`.tool-train-bridge-wrap`). Das Griffbrett behält seine themen-spezifische Oberfläche (`--fb-board-bg`) mit feiner Tiefen-Schattierung.
+- **Werkzeuge (`#viewTools` + 10 Unteransichten):** Hub mit 0,75-rem-Header-Abstand (max. 720 px zentriert), 3 thematische Listen-Karten (`.tools-hub-section`, `.tools-card-group`, `.tool-hub-row`: Üben & Stimmen in Salbei, Instrumente in Pfirsich, Theorie & Umrechnen in Flieder – letzteres im Entdecker-Modus ausgeblendet). Unteransichten: Flächenkontrast-Innenboxen, Salbei-Hörknöpfe, flacher Primär-Startknopf (Pfirsich-Soft im laufenden Zustand), einheitliche „Direkt weiterüben“-Abschlusskarte (`.tool-train-bridge-wrap`). Das Griffbrett behält seine themen-spezifische Oberfläche (`--fb-board-bg`) mit feiner Tiefen-Schattierung. Von dort führen „Griffe setzen“ und „Tabulatur“ in die Übungen und der Link im Streifen „Als Tab“ ins Wissen.
 
 ## Prüfungen (`#viewExamSetup`, `#viewExamResult`)
 
