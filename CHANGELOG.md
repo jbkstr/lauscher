@@ -55,6 +55,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The "How it works" guides describe all exercises again, including jazz, singing, playing and dictation, and use the button names from the app. They no longer mention numbers that change with new exercises.
 
 **Fixed**
+- MIDI keyboards no longer play through Lauscher after you leave the Android app or switch to another browser tab, and keys pressed meanwhile no longer count as answers or practice time. The keyboard's own sound comes back on while you are away, also for a keyboard you connect during that time. When you return, everything plays as before.
 - After the listening comparison for major and minor, "Keep practicing" now starts with "Major or minor", where only these two chords appear. It used to open level 1, which adds diminished and augmented chords. If you have already moved past the starter level, it still opens level 1.
 - "Find the frets" (level 2) no longer asks for "every D" when the section has only one spot for it, which happened with a third of the notes on bass.
 - Screen readers now announce the languages in the welcome assistant as buttons. They used to read them as plain list items.
