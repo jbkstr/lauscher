@@ -462,6 +462,27 @@ module.exports = (t) => {
     assert.deepEqual(problems, []);
   });
 
+  t.test("Notendiktate: Nach einem Stopp ist kein Takt mehr als laufend markiert", async (ctx) => {
+    const { state, timers } = setup(ctx);
+    // Der Test-DOM kennt keine Selektoren, die markierten Takte stehen deshalb hier
+    const marked = new Set();
+    const query = sb.document.querySelectorAll;
+    sb.document.querySelectorAll = sel => (sel === "#barsGrid .is-playing" ? [...marked].map(el => ({ classList: { remove: () => marked.delete(el) } })) : query.call(sb.document, sel));
+    for (const mode of ["notation-melody-dictation", "notation-rhythm-entry", "notation-two-voice"]) {
+      for (const level of sb.getExerciseModeSpec(mode).levels) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const ex = state.currentExercise;
+        await sb.playSequence();
+        for (let i = 0; i < 200 && ex.playingBar == null; i++) timers.advance(100);
+        assert.equal(ex.playingBar, 0, `${mode} Stufe ${level}: Takt 1 läuft`);
+        marked.add("bar");
+        sb.stopPlayback();
+        assert.deepEqual([ex.playingBar, marked.size], [null, 0], `${mode} Stufe ${level}: nach Stopp`);
+      }
+    }
+  });
+
   t.test("Regression: Nur-Hören mit EQ-Rauschen schaltet Flat → Boost und läuft weiter (listenOnlyCycleToken)", { tier: "standard" }, async (ctx) => {
     // Fehler bis Dez. 2026: playProdEqNoiseSequence nutzte listenOnlyCycleToken, ohne es aus ctx zu lesen →
     // ReferenceError im Timer: Boost wurde nie hörbar, der Nur-Hören-Ablauf blieb stehen.

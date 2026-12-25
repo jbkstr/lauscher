@@ -180,6 +180,93 @@ module.exports = (t) => {
     }
   });
 
+  t.test("Nachsingen: „Intervalle treffen“ schreibt beide Töne passend zum gezeigten Intervall, aufwärts und abwärts", (ctx) => {
+    const state = ctx.resetAppState();
+    const intervals = getLex("HARMONIC_DATA").intervals;
+    const names = {};
+    for (const notation of NOTATIONS) {
+      state.profile.notation = notation;
+      state.settings.mode = "sing-interval";
+      for (const voice of ["high", "low", "mixed"]) for (const direction of ["up", "down"]) for (const level of [1, 5, 9]) {
+        state.profile.singVoiceRange = voice;
+        state.settings.singIntervalDirection = direction;
+        state.settings.singIntervalDifficulty = level;
+        for (let i = 0; i < ctx.iterations({ fast: 40, standard: 120, deep: 600 }); i++) {
+          sb.generateExercise();
+          const { singTask: task, targetItem, bars, directionSign: sign, keyName } = state.currentExercise;
+          const id = `Intervalle treffen ${level} ${direction} (${notation})`;
+          const key = targetItem.key;
+          assert.equal(task.targetMidi, task.refMidi + sign * intervals[key].semitones, id);
+          const from = checkName(bars[0].symbol, task.refMidi, null, notation, id);
+          const to = checkName(bars[1].symbol, task.targetMidi, null, notation, id);
+          const steps = (((to.letter - from.letter) * sign) % 7 + 7) % 7;
+          const numbers = key === "TT" ? [4, 5] : [Number(key.slice(1))];
+          assert.ok(numbers.some(n => (n - 1) % 7 === steps), `${id}: ${bars[0].symbol} → ${bars[1].symbol} ist kein Intervall „${key}“`);
+          assert.ok(Math.abs(from.acc) < 2 && Math.abs(to.acc) < 2, `${id}: unnötiges Doppelvorzeichen ${bars[0].symbol} → ${bars[1].symbol}`);
+          // Tonspur und aufgedeckte Karte rechnen den Namen neu, er muss derselbe sein
+          assert.deepEqual([sb.spellMidiOnLetter(task.refMidi, task.refLetter, true), sb.spellMidiOnLetter(task.targetMidi, task.targetLetter, true),
+            targetItem.displayMain], [bars[0].symbol, bars[1].symbol, bars[1].symbol], id);
+          assert.ok(keyName.endsWith(` ${bars[0].symbol.replace(/\d/, "")}`), `${id}: ${keyName}`);
+          if (notation === "de") names[`${key} ${direction} ${pcOf(task.refMidi)}`] = bars.map(bar => bar.symbol.replace(/\d/, "")).join("–");
+        }
+      }
+    }
+    assert.equal(names["M3 up 6"], "Fis–Ais", "nicht Fis–B");
+  });
+
+  t.test("Nachsingen: Melodien, Stimmen, Blattsingen und Stufen heißen wie in ihrer Tonart, auch der Leitton in Moll", (ctx) => {
+    const state = ctx.resetAppState();
+    const signatures = new Set();
+    const seen = {};
+    for (const notation of NOTATIONS) {
+      state.profile.notation = notation;
+      for (const [mode, setting, levels] of [["sing-melody", "singMelodyDifficulty", [1, 2, 3, 4, 5]], ["sing-voice", "singVoiceDifficulty", [1, 2, 3]],
+        ["sing-sight", "singSightDifficulty", [1, 2, 3, 4, 5]]]) {
+        state.settings.mode = mode;
+        for (const voice of ["high", "low", "mixed"]) for (const level of levels) {
+          state.profile.singVoiceRange = voice;
+          state.settings[setting] = level;
+          for (let i = 0; i < ctx.iterations({ fast: 40, standard: 120, deep: 600 }); i++) {
+            sb.generateExercise();
+            const ex = state.currentExercise;
+            const id = `${mode} Stufe ${level}, ${ex.keyName}: ${ex.singTask.targetLabels.join(" ")}`;
+            assert.equal(ex.level, level, `${mode}: Stufe eingestellt`);
+            const minor = ex.tonality === "minor";
+            const tonic = parseName(sb.getKeyNoteName({ keyCode: ex.keyCode, tonality: ex.tonality }, ex.rootMidi, 0), notation);
+            // Halbtöne über dem Grundton → Stammton in der Tonart. Moll kennt beide Septimen
+            const degreeOf = minor ? { 0: 0, 2: 1, 3: 2, 5: 3, 7: 4, 8: 5, 9: 5, 10: 6, 11: 6 } : { 0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6 };
+            ex.singTask.targetMidis.forEach((midi, k) => {
+              const degree = degreeOf[pcOf(midi - ex.rootMidi)];
+              assert.ok(degree !== undefined, `${id}: Ton ${k + 1} liegt außerhalb der Tonart`);
+              checkName(ex.singTask.targetLabels[k], midi, tonic.letter + degree, notation, id);
+              if (notation === "de" && degree === 6 && minor) (seen[ex.keyName] ??= new Set()).add(ex.singTask.targetLabels[k].replace(/\d/, ""));
+            });
+            signatures.add(`${mode} ${ex.keyName}`);
+          }
+        }
+      }
+    }
+    // „Stufen treffen“ zeigt neben der Tonart „Do = …“
+    state.settings.mode = "sing-degree";
+    for (const notation of NOTATIONS) for (const [level, tonality] of [[4, "major"], [5, "minor"], [6, "minor"]]) {
+      state.profile.notation = notation;
+      state.settings.singDegreeDifficulty = level;
+      for (let i = 0; i < 40; i++) {
+        state.singDegreeSessionTonic = null; // sonst bleibt die Tonart über die Sitzung gleich
+        sb.generateExercise();
+        const ex = state.currentExercise;
+        assert.equal(ex.tonality, tonality);
+        const tonic = sb.getKeyNoteName({ keyCode: ex.keyCode, tonality }, ex.rootMidi, 0);
+        assert.ok(ex.bars[0].short.endsWith(` = ${tonic}`), `${ex.keyName}: ${ex.bars[0].short}`);
+        signatures.add(`sing-degree ${ex.keyName}`);
+      }
+    }
+    assert.ok(signatures.size > 30, "viele Tonarten gesehen");
+    assert.ok(seen["h-Moll"].has("Ais"), "Leitton in h-Moll");
+    assert.ok(seen["cis-Moll"].has("His"), "Leitton in cis-Moll");
+    assert.ok(seen["f-Moll"].has("E") && seen["f-Moll"].has("Es"));
+  });
+
   t.test("Eigenes Intervall-Training: Der selbst gewählte Grundton behält seinen Namen, die Töne folgen ihm", (ctx) => {
     const state = ctx.resetAppState();
     Object.assign(state.settings, { mode: "interval-melodic", intervalDifficulty: 10, intervalCustomPool: ["m2", "m3", "m6", "M7"] });

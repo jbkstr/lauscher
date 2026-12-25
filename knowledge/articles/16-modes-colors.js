@@ -57,7 +57,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>Lydisch = Dur mit #4</h5>
+            <h5>Lydisch = Dur mit ♯4</h5>
             <p>Die erhöhte Quarte nimmt Dur die Bodenhaftung: schwebend, staunend, filmisch. Typisch für John Williams’ Filmmusik, das Titelthema der <em>Simpsons</em> und Joe Satriani.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Charakter-Wendung</button>
@@ -65,11 +65,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>Mixolydisch = Dur mit b7</h5>
+            <h5>Mixolydisch = Dur mit ♭7</h5>
             <p>Die tiefe Septime macht Dur erdig, entspannt und rockig – ohne den drängenden Leitton. Zu hören in <em>„Sweet Home Alabama“</em>, <em>„Norwegian Wood“</em> und unzähligen Rock- und Folk-Riffs.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Charakter-Wendung</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendel I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendel I – ♭VII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
@@ -81,11 +81,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>Phrygisch = Moll mit b2</h5>
+            <h5>Phrygisch = Moll mit ♭2</h5>
             <p>Die tiefe Sekunde direkt über dem Grundton klingt dunkel, spanisch und bedrohlich – Flamenco und Metal-Riffs lieben sie.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Charakter-Wendung</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendel i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendel i – ♭II</button>
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>Lydian = major with #4</h5>
+            <h5>Lydian = major with ♯4</h5>
             <p>The raised fourth lifts major off the ground: floating, full of wonder, cinematic. Typical of John Williams’ film scores, <em>The Simpsons</em> theme and Joe Satriani.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Characteristic turn</button>
@@ -154,11 +154,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>Mixolydian = major with b7</h5>
+            <h5>Mixolydian = major with ♭7</h5>
             <p>The lowered seventh makes major earthy, relaxed and rocking – without the pushy leading tone. Hear it in <em>“Sweet Home Alabama”</em>, <em>“Norwegian Wood”</em> and countless rock and folk riffs.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Characteristic turn</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Vamp I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Vamp I – ♭VII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
@@ -170,11 +170,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>Phrygian = minor with b2</h5>
+            <h5>Phrygian = minor with ♭2</h5>
             <p>The lowered second right above the root sounds dark, Spanish and menacing – flamenco and metal riffs love it.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Characteristic turn</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Vamp i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Vamp i – ♭II</button>
             </div>
           </div>
         </div>
@@ -235,7 +235,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>Lydien = majeur avec #4</h5>
+            <h5>Lydien = majeur avec ♯4</h5>
             <p>La quarte augmentée décolle le majeur du sol : flottant, émerveillé, cinématographique. Typique des musiques de film de John Williams, du générique des <em>Simpson</em> et de Joe Satriani.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Tournure caractéristique</button>
@@ -243,11 +243,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>Mixolydien = majeur avec b7</h5>
+            <h5>Mixolydien = majeur avec ♭7</h5>
             <p>La septième abaissée rend le majeur terreux, détendu et rock – sans la sensible qui pousse. À écouter dans <em>« Sweet Home Alabama »</em>, <em>« Norwegian Wood »</em> et d’innombrables riffs rock et folk.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Tournure caractéristique</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Balancement I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Balancement I – ♭VII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
@@ -259,11 +259,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>Phrygien = mineur avec b2</h5>
+            <h5>Phrygien = mineur avec ♭2</h5>
             <p>La seconde abaissée juste au-dessus de la tonique sonne sombre, espagnole et menaçante – le flamenco et les riffs metal l’adorent.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Tournure caractéristique</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Balancement i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Balancement i – ♭II</button>
             </div>
           </div>
         </div>
@@ -324,7 +324,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>Lidio = mayor con #4</h5>
+            <h5>Lidio = mayor con ♯4</h5>
             <p>La cuarta aumentada despega al mayor del suelo: flotante, asombrado, cinematográfico. Típico de la música de cine de John Williams, la sintonía de <em>Los Simpson</em> y Joe Satriani.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Giro característico</button>
@@ -332,11 +332,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>Mixolidio = mayor con b7</h5>
+            <h5>Mixolidio = mayor con ♭7</h5>
             <p>La séptima rebajada hace al mayor terrenal, relajado y rockero – sin la sensible que empuja. Se oye en <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> e innumerables riffs de rock y folk.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Giro característico</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Vaivén I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Vaivén I – ♭VII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
@@ -348,11 +348,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>Frigio = menor con b2</h5>
+            <h5>Frigio = menor con ♭2</h5>
             <p>La segunda rebajada justo encima de la tónica suena oscura, española y amenazante – el flamenco y los riffs de metal la adoran.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Giro característico</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Vaivén i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Vaivén i – ♭II</button>
             </div>
           </div>
         </div>
@@ -413,7 +413,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>Lidio = maggiore con #4</h5>
+            <h5>Lidio = maggiore con ♯4</h5>
             <p>La quarta aumentata stacca il maggiore da terra: fluttuante, meravigliato, cinematografico. Tipico delle colonne sonore di John Williams, della sigla dei <em>Simpson</em> e di Joe Satriani.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Giro caratteristico</button>
@@ -421,11 +421,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>Misolidio = maggiore con b7</h5>
+            <h5>Misolidio = maggiore con ♭7</h5>
             <p>La settima abbassata rende il maggiore terroso, rilassato e rock – senza la sensibile che spinge. Lo senti in <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> e in innumerevoli riff rock e folk.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Giro caratteristico</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendolo I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendolo I – ♭VII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
@@ -437,11 +437,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>Frigio = minore con b2</h5>
+            <h5>Frigio = minore con ♭2</h5>
             <p>La seconda abbassata subito sopra la tonica suona scura, spagnola e minacciosa – il flamenco e i riff metal la adorano.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Giro caratteristico</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendolo i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendolo i – ♭II</button>
             </div>
           </div>
         </div>
@@ -502,7 +502,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>Lidyjska = dur z #4</h5>
+            <h5>Lidyjska = dur z ♯4</h5>
             <p>Zwiększona kwarta odrywa dur od ziemi: unoszący się, pełen zachwytu, filmowy. Typowa dla muzyki filmowej Johna Williamsa, czołówki <em>Simpsonów</em> i Joego Satrianiego.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Zwrot charakterystyczny</button>
@@ -510,11 +510,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>Miksolidyjska = dur z b7</h5>
+            <h5>Miksolidyjska = dur z ♭7</h5>
             <p>Obniżona septyma czyni dur ziemistym, swobodnym i rockowym – bez naglącego dźwięku prowadzącego. Usłyszysz ją w <em>„Sweet Home Alabama”</em>, <em>„Norwegian Wood”</em> i niezliczonych riffach rockowych i folkowych.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Zwrot charakterystyczny</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Wahadło I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Wahadło I – ♭VII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
@@ -526,11 +526,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>Frygijska = mol z b2</h5>
+            <h5>Frygijska = mol z ♭2</h5>
             <p>Obniżona sekunda tuż nad toniką brzmi mrocznie, hiszpańsko i groźnie – kochają ją flamenco i metalowe riffy.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Zwrot charakterystyczny</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Wahadło i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Wahadło i – ♭II</button>
             </div>
           </div>
         </div>
@@ -591,7 +591,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>Lidyen = #4'lü majör</h5>
+            <h5>Lidyen = ♯4'lü majör</h5>
             <p>Artık dörtlü majörü yerden kaldırır: süzülen, büyülenmiş, sinematik. John Williams'ın film müziklerinde, <em>Simpsonlar</em>'ın jeneriğinde ve Joe Satriani'de tipiktir.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Karakteristik dönüş</button>
@@ -599,11 +599,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>Miksolidyen = b7'li majör</h5>
+            <h5>Miksolidyen = ♭7'li majör</h5>
             <p>Küçük yedili majörü topraksı, rahat ve rock'çı yapar – acele eden yeden ses olmadan. <em>„Sweet Home Alabama”</em>, <em>„Norwegian Wood”</em> ve sayısız rock ve folk riffinde duyarsın.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Karakteristik dönüş</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Sarkaç I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Sarkaç I – ♭VII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
@@ -615,11 +615,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>Frigyen = b2'li minör</h5>
+            <h5>Frigyen = ♭2'li minör</h5>
             <p>Ana sesin hemen üstündeki küçük ikili karanlık, İspanyol ve tehditkâr tınlar – flamenko ve metal riffleri onu sever.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karakteristik dönüş</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Sarkaç i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Sarkaç i – ♭II</button>
             </div>
           </div>
         </div>
@@ -680,7 +680,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>Лідійський = мажор із #4</h5>
+            <h5>Лідійський = мажор із ♯4</h5>
             <p>Збільшена кварта відриває мажор від землі: ширяючий, зачарований, кінематографічний. Типовий для кіномузики Джона Вільямса, заставки <em>«Сімпсонів»</em> і Джо Сатріані.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Характерний зворот</button>
@@ -688,11 +688,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>Міксолідійський = мажор із b7</h5>
+            <h5>Міксолідійський = мажор із ♭7</h5>
             <p>Мала септима робить мажор земним, невимушеним і роковим – без нетерплячого вступного тону. Його чути в <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> і незліченних рок- і фолк-рифах.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Характерний зворот</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Маятник I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Маятник I – ♭VII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
@@ -704,11 +704,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>Фригійський = мінор із b2</h5>
+            <h5>Фригійський = мінор із ♭2</h5>
             <p>Мала секунда одразу над тонікою звучить темно, по-іспанськи й загрозливо – її люблять фламенко й метал-рифи.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Характерний зворот</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Маятник i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Маятник i – ♭II</button>
             </div>
           </div>
         </div>
@@ -769,7 +769,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>لِڈین = میجر مع #4</h5>
+            <h5>لِڈین = میجر مع ⁦♯4⁩</h5>
             <p>بڑھا ہوا فورتھ میجر کو زمین سے اٹھا دیتا ہے: تیرتا ہوا، مسحور، فلمی۔ جان ولیمز کی فلمی موسیقی، <em>دی سمپسنز</em> کے آغاز اور جو سیٹریانی میں عام ہے۔</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ خاص موڑ</button>
@@ -777,15 +777,15 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>مکسولیڈین = میجر مع b7</h5>
+            <h5>مکسولیڈین = میجر مع ⁦♭7⁩</h5>
             <p>چھوٹا سیونتھ میجر کو زمینی، بے فکر اور راک جیسا بناتا ہے – بے چین لیڈنگ ٹون کے بغیر۔ آپ اسے <em>«Sweet Home Alabama»</em>، <em>«Norwegian Wood»</em> اور بے شمار راک و فوک رفز میں سنتے ہیں۔</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ خاص موڑ</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ جھولا I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ جھولا ⁦I – ♭VII⁩</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
-            <h5>ڈورین = مائنر مع ♮6</h5>
+            <h5>ڈورین = مائنر مع ⁦♮6⁩</h5>
             <p>بڑا سکستھ مائنر کو روشن کرتا ہے: پُرسکون، گروووی، تھوڑا امید بھرا۔ <em>«Oye Como Va»</em>، مائلز ڈیوس کا <em>«So What»</em> اور <em>«Scarborough Fair»</em> اسی سے زندہ ہیں۔</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="dorian">▶ خاص موڑ</button>
@@ -793,11 +793,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>فریجین = مائنر مع b2</h5>
+            <h5>فریجین = مائنر مع ⁦♭2⁩</h5>
             <p>ٹانک کے بالکل اوپر چھوٹا سیکنڈ تاریک، ہسپانوی اور خطرناک لگتا ہے – فلامینکو اور میٹل رفز اسے پسند کرتے ہیں۔</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ خاص موڑ</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ جھولا i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ جھولا ⁦i – ♭II⁩</button>
             </div>
           </div>
         </div>
@@ -858,7 +858,7 @@ registerArticle({
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
-            <h5>الليدي = كبير مع #4</h5>
+            <h5>الليدي = كبير مع ⁦♯4⁩</h5>
             <p>الرابعة الزائدة ترفع السلّم الكبير عن الأرض: محلّق، مسحور، سينمائي. نموذجي في موسيقى أفلام جون ويليامز، وشارة <em>عائلة سيمبسون</em>، وجو ساترياني.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ الانعطافة المميّزة</button>
@@ -866,15 +866,15 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>الميكسوليدي = كبير مع b7</h5>
+            <h5>الميكسوليدي = كبير مع ⁦♭7⁩</h5>
             <p>السابعة الصغيرة تجعل السلّم الكبير ترابياً ومسترخياً وروكياً – بلا نغمة حسّاسة ملحّة. تسمعه في <em>«Sweet Home Alabama»</em> و<em>«Norwegian Wood»</em> وعدد لا يُحصى من مقاطع الروك والفولك.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ الانعطافة المميّزة</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ تأرجح I – bVII</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ تأرجح ⁦I – ♭VII⁩</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
-            <h5>الدوري = صغير مع ♮6</h5>
+            <h5>الدوري = صغير مع ⁦♮6⁩</h5>
             <p>السادسة الكبيرة تضيء السلّم الصغير: مسترخٍ، ذو إيقاع راقص، ومفعم ببعض الأمل. <em>«Oye Como Va»</em> و<em>«So What»</em> لمايلز ديفيس و<em>«Scarborough Fair»</em> تعيش به.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="dorian">▶ الانعطافة المميّزة</button>
@@ -882,11 +882,11 @@ registerArticle({
             </div>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>الفريجي = صغير مع b2</h5>
+            <h5>الفريجي = صغير مع ⁦♭2⁩</h5>
             <p>الثانية الصغيرة فوق القرار مباشرة تبدو مظلمة وإسبانية ومهدِّدة – يحبّها الفلامنكو ومقاطع الميتال.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ الانعطافة المميّزة</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ تأرجح i – bII</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ تأرجح ⁦i – ♭II⁩</button>
             </div>
           </div>
         </div>

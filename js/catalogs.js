@@ -1076,8 +1076,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 3,
         title: { de: "Stufe 3 • Alle Vierklänge", en: "Level 3 • All Seventh Chords" },
         desc: {
-          de: "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7b5 & 3. Umkehrung)",
-          en: "Full chord quality & inversion spectrum (incl. m7, m7b5 & 3rd inversion)"
+          de: "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7♭5 & 3. Umkehrung)",
+          en: "Full chord quality & inversion spectrum (incl. m7, m7♭5 & 3rd inversion)"
         },
         modes: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"],
         apply: { chordDifficulty: 3, chordInversionDifficulty: 3, keyMode: "easy" }

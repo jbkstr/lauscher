@@ -375,19 +375,13 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
 
 // ---------- Eingabe-Verarbeitung (MIDI & Bildschirm-Rückfall) ----------
 
+/** Gespieltes Intervall mit Richtung, z. B. „Kleine Terz ↘“. Über die Dezime hinaus zählt es Halbtöne. */
 function describePlayedIntervalFromSemis(semis) {
   const abs = Math.abs(Math.round(semis));
-  if (abs === 0) return tr("Prime (gleicher Ton)", "Unison (same note)");
-  const map = {
-    1: "m2", 2: "M2", 3: "m3", 4: "M3", 5: "P4", 6: "TT",
-    7: "P5", 8: "m6", 9: "M6", 10: "m7", 11: "M7", 12: "P8"
-  };
-  const key = map[abs];
-  if (key && typeof getLocalizedIntervalDef === "function") {
-    const def = getLocalizedIntervalDef(key);
-    if (def?.name) return def.name;
-  }
-  return tf("{n} Halbtöne", "{n} semitones", { n: abs });
+  if (abs === 0) return tr("Gleicher Ton", "Same note");
+  const key = Object.keys(HARMONIC_DATA.intervals).find(k => HARMONIC_DATA.intervals[k].semitones === abs);
+  const name = key ? getLocalizedIntervalDef(key).label : tf("{n} Halbtöne", "{n} semitones", { n: abs });
+  return `${name}\u00a0${semis < 0 ? "↘" : "↗"}`;
 }
 
 function handleMidiPlaySolved(ex, headline, subline) {

@@ -1340,7 +1340,6 @@ function getValidOctaveShifts(keyboardMidi, minMidi = 45, maxMidi = 84) {
 
 // Tonnamen-Tabellen, midiToNote & midiToGermanNote liegen zentral in js/music-utils.js
 const FLAT_KEYS = new Set(["F", "Bb", "Eb", "Ab", "Db"]);
-const MINOR_INTERVAL_KEYS = new Set(["m2", "m3", "m6", "m7", "m9", "m10"]);
 
 const HARMONIC_DATA = {
   roots: {

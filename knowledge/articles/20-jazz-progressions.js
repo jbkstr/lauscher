@@ -236,7 +236,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>ٹرائٹون متبادل</h3>
-        <p>G7 کی جگہ D♭7 (♭II7) رکھیں۔ ان کے بنیادی سُر G اور D♭ ایک ٹرائٹون کے فاصلے پر ہیں۔ G7 کے دونوں گائیڈ ٹونز، B اور F، اب بھی سنائی دیتے ہیں۔ D♭7 میں ہم B کو C♭ لکھتے ہیں۔ تھرڈ اور سیونتھ اپنے کردار بدل لیتے ہیں۔ باس دو سیمی ٹون نیچے اتر کر D سے D♭ کے راستے C پر آتا ہے۔</p>
+        <p>G7 کی جگہ D♭7 (⁦♭II7⁩) رکھیں۔ ان کے بنیادی سُر G اور D♭ ایک ٹرائٹون کے فاصلے پر ہیں۔ G7 کے دونوں گائیڈ ٹونز، B اور F، اب بھی سنائی دیتے ہیں۔ D♭7 میں ہم B کو C♭ لکھتے ہیں۔ تھرڈ اور سیونتھ اپنے کردار بدل لیتے ہیں۔ باس دو سیمی ٹون نیچے اتر کر D سے D♭ کے راستے C پر آتا ہے۔</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`,
@@ -258,7 +258,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>استبدال الترايتون</h3>
-        <p>استبدل G7 بـ D♭7 (♭II7). يفصل بين أساسيْهما G وD♭ بُعد ترايتون. ولا تزال نغمتا التوجيه في G7، وهما B وF، مسموعتين في الصوت. في D♭7 نكتب B بصيغة C♭، وتتبادل الثالثة والسابعة أدوارهما. يهبط الباس نصفي درجة من D مروراً بـ D♭ إلى C.</p>
+        <p>استبدل G7 بـ D♭7 (⁦♭II7⁩). يفصل بين أساسيْهما G وD♭ بُعد ترايتون. ولا تزال نغمتا التوجيه في G7، وهما B وF، مسموعتين في الصوت. في D♭7 نكتب B بصيغة C♭، وتتبادل الثالثة والسابعة أدوارهما. يهبط الباس نصفي درجة من D مروراً بـ D♭ إلى C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`

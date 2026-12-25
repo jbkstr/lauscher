@@ -5915,15 +5915,15 @@ registerColocatedPhrases({
     tr: "Değişen tonalitelerle tam Do–Do aralığı (1 oktav)",
     ar: "المدى الكامل Do–Do بسلالم متغيّرة (أوكتاف واحد)"
   },
-  "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7b5 & 3. Umkehrung)": {
+  "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7♭5 & 3. Umkehrung)": {
     fr: "Spectre complet d’accords & renversements (incl. m7, m7♭5 & 3e renv.)",
     es: "Espectro completo de acordes e inversiones (incl. m7, m7♭5 y 3.ª inv.)",
     it: "Spettro completo di accordi e rivolti (incl. m7, m7♭5 e 3° rivolto)",
-    pl: "Pełna paleta akordów i przewrotów (z m7, m7b5 i 3. przewrotem)",
-    uk: "Повний спектр акордів і обернень (включно з m7, m7b5 та 3-м оберненням)",
-    ur: "کارڈز اور انورژنز کا مکمل دائرہ (بشمول m7، m7b5 اور 3rd اُلٹاؤ)",
-    tr: "Tam akor ve çevrim yelpazesi (m7, m7b5 ve 3. çevrim dahil)",
-    ar: "طيف التآلفات والانقلابات الكامل (يشمل m7 وm7b5 والانقلاب 3)"
+    pl: "Pełna paleta akordów i przewrotów (z m7, m7♭5 i 3. przewrotem)",
+    uk: "Повний спектр акордів і обернень (включно з m7, m7♭5 та 3-м оберненням)",
+    ur: "کارڈز اور انورژنز کا مکمل دائرہ (بشمول m7، m7♭5 اور 3rd اُلٹاؤ)",
+    tr: "Tam akor ve çevrim yelpazesi (m7, m7♭5 ve 3. çevrim dahil)",
+    ar: "طيف التآلفات والانقلابات الكامل (يشمل m7 وm7♭5 والانقلاب 3)"
   },
   "Wirklich löschen?": {
     fr: "Confirmer la suppression ?",

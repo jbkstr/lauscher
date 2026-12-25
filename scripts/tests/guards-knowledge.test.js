@@ -34,6 +34,17 @@ module.exports = (t) => {
 
   t.suite("guards-knowledge");
 
+  t.test("Wissenstexte: Vorzeichen vor Stufen stehen als ♭/♯ (♭VII, ♯4) wie auf den Kacheln, nicht als b/#", { tier: "fast", isolate: false }, () => {
+    const plain = /(?<![A-Za-zÀ-ÿ0-9&;#'_\-/♭♯\\=])(?:b(?:II7?|III|IV|VII?|V|[2-7]|9|1[13])|#(?:[4579]|11))(?![A-Za-z0-9])/g;
+    for (const rel of bundles) {
+      const src = read(rel);
+      const found = [...src.matchAll(plain)]
+        .filter(m => !(src[m.index - 1] === '"' && src[m.index + m[0].length] === '"')) // Schlüssel der Hörbeispiele: "bVII"
+        .map(m => src.slice(Math.max(0, m.index - 20), m.index + 12));
+      assert.deepEqual(found, [], rel);
+    }
+  });
+
   t.test("Wissenspakete: alle zehn Sprachen lazy, Basis-DE + EN-Fallback, Typografie & RTL", { tier: "fast", isolate: false }, () => {
     const vm = require("node:vm");
     const html = read("index.html");

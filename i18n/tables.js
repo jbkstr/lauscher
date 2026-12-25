@@ -2869,9 +2869,9 @@ registerColocatedTables({
       it: { roman: "Dorico", short: "Minore con ♮6", label: "Dorico (1 2 ♭3 4 5 6 ♭7)" },
       pl: { roman: "Dorycki", short: "Moll z ♮6", label: "Dorycki (1 2 ♭3 4 5 6 ♭7)" },
       uk: { roman: "Дорійський", short: "Мінор з ♮6", label: "Дорійський (1 2 ♭3 4 5 6 ♭7)" },
-      ur: { roman: "ڈورین", short: "مائنر مع ♮6", label: "ڈورین (⁦1 2 ♭3 4 5 6 ♭7⁩ / کافی)" },
+      ur: { roman: "ڈورین", short: "مائنر مع ⁦♮6⁩", label: "ڈورین (⁦1 2 ♭3 4 5 6 ♭7⁩ / کافی)" },
       tr: { roman: "Doryen", short: "♮6'lı Minör", label: "Doryen (1 2 ♭3 4 5 6 ♭7)" },
-      ar: { roman: "دوري", short: "صغير مع ♮6", label: "دوري (⁦1 2 ♭3 4 5 6 ♭7⁩)" }
+      ar: { roman: "دوري", short: "صغير مع ⁦♮6⁩", label: "دوري (⁦1 2 ♭3 4 5 6 ♭7⁩)" }
     },
     "phrygian": {
       en: { roman: "Phrygian", short: "Minor w/ ♭2", label: "Phrygian (1 ♭2 ♭3 4 5 ♭6 ♭7)" },

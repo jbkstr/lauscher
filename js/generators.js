@@ -932,8 +932,6 @@ function generateCadenceEndingExercise(rootMidi, tonality = "major") {
 }
 
 let lastMelodicRootMidi = null;
-const MELODIC_FLAT_KEY_PCS = new Set([1, 3, 5, 8, 10]);
-const DOWNWARD_FLAT_INTERVAL_KEYS = new Set(["M2", "M3", "TT", "M6", "M7", "M9", "M10"]);
 
 /** Stammbuchstabe des zweiten Tons. Die Zahl im Intervall zählt die Stammtöne mit: kleine Terz über As ist Ces, nicht H. */
 function getIntervalTargetLetter(key, rootMidi, rootLetter, directionSign = 1) {
@@ -1317,12 +1315,11 @@ function generateSingIntervalExercise() {
   const targetMidi = rootMidi + sign * semis;
 
   const rootPc = ((rootMidi % 12) + 12) % 12;
-  const refPreferFlat = MELODIC_FLAT_KEY_PCS.has(rootPc);
-  const targetPreferFlat = isDown
-    ? (refPreferFlat || DOWNWARD_FLAT_INTERVAL_KEYS.has(chosenKey))
-    : (refPreferFlat || MINOR_INTERVAL_KEYS.has(chosenKey));
-  const refDisplay = midiToGermanNote(rootMidi, refPreferFlat);
-  const targetDisplay = midiToGermanNote(targetMidi, targetPreferFlat);
+  // Das Intervall steht wie bei „Intervalle spielen“ in der Aufgabe, der Ausgangston richtet sich nach ihm
+  const refLetter = pickIntervalRootLetter(rootMidi, [chosenKey], sign);
+  const targetLetter = getIntervalTargetLetter(chosenKey, rootMidi, refLetter, sign);
+  const refDisplay = spellMidiOnLetter(rootMidi, refLetter, true);
+  const targetDisplay = spellMidiOnLetter(targetMidi, targetLetter, true);
   const arrow = isDown ? "↘" : "↗";
   state.currentKey = WARMUP_KEY_CODES_BY_PC[rootPc] || "C";
 
@@ -1356,8 +1353,8 @@ function generateSingIntervalExercise() {
       kind: "interval",
       refMidi: rootMidi,
       targetMidi,
-      refPreferFlat,
-      targetPreferFlat,
+      refLetter,
+      targetLetter,
       taskMain: `${def.short} ${arrow}`,
       taskLabel: def.label
     }
@@ -1724,8 +1721,7 @@ function generateSingDegreeExercise() {
       kind: "degree",
       refMidi: tonicMidi,
       targetMidi,
-      refPreferFlat: keyInfo.preferFlat,
-      targetPreferFlat: keyInfo.preferFlat,
+      preferFlat: keyInfo.preferFlat,
       taskMain: stepLabel,
       taskLabel: getLocalizedSolfegeStepLabel(step.key, step.label),
       scaleSteps: steps

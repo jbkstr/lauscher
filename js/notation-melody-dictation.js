@@ -1438,14 +1438,6 @@ function getMelodyDictationTonic(ex) {
   return buildMelodyDictationIntroCadence(ex.rootMidi, ex.tonality === "minor")[0];
 }
 
-/** Wiedergabe beendet oder gestoppt: Markierung und Tonika-Anzeige löschen (aus updatePlayButtonUI) */
-function clearMelodyDictationMarks(ex) {
-  if (ex.playingBar == null && !ex.playingTonic) return;
-  ex.playingBar = null;
-  setDictationTonicPlaying(ex, false);
-  document.querySelectorAll("#melodyDictPanel .is-playing").forEach(el => el.classList.remove("is-playing"));
-}
-
 function playMelodyDictation({ ex = state.currentExercise, currentId = audioEngine.playbackId, singleIndex = null, forceSimple = false } = {}) {
   if (!ex || !ex.isMelodyDictation) return;
   const target = ex.targetItem;

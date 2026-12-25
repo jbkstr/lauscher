@@ -1583,11 +1583,11 @@ const INTL_KEY_NAMES = {
 const SOLFEGE_DEGREE_NUMBERS = {
   "Do": "1", "Do_low": "1", "Do_high": "1",
   "Re": "2",
-  "Mi": "3", "Me": "b3",
+  "Mi": "3", "Me": "♭3",
   "Fa": "4",
   "Sol": "5",
-  "La": "6", "Le": "b6",
-  "Ti": "7", "Te": "b7"
+  "La": "6", "Le": "♭6",
+  "Ti": "7", "Te": "♭7"
 };
 
 function getSolfegeLevelConfig(level = state?.settings?.solfegeDifficulty || 1) {
@@ -1712,7 +1712,7 @@ const MINOR_KEY_NAMES_INTL = {
 
 /** Urdu/Arabisch: Note samt Vorzeichen als links-nach-rechts isolieren, sonst steht dort „♯F“ statt „F♯“. */
 function isolateKeyNameNote(name) {
-  return ["ur", "ar"].includes(getAppLanguage()) ? name.replace(/^[A-G][♯♭]/, note => `\u2066${note}\u2069`) : name;
+  return ["ur", "ar"].includes(getAppLanguage()) ? name.replace(/^(?:[A-G][♯♭]|♭\d)/, note => `\u2066${note}\u2069`) : name;
 }
 
 function getKeyDisplayName(keyCode, tonality = "major") {
@@ -1738,7 +1738,8 @@ function getKeyDisplayName(keyCode, tonality = "major") {
 function getSolfegeDisplayLabel(syllableOrStep) {
   const useNums = typeof state !== "undefined" && state?.profile?.solfegeLabels === "numbers";
   if (useNums) {
-    return SOLFEGE_DEGREE_NUMBERS[syllableOrStep] || syllableOrStep;
+    const number = SOLFEGE_DEGREE_NUMBERS[syllableOrStep];
+    return number ? isolateKeyNameNote(number) : syllableOrStep;
   }
   return syllableOrStep;
 }

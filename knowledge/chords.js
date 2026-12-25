@@ -224,8 +224,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Ciasny, napięty, niespokojny i tajemniczy. Między prymą a ♭5 powstaje tryton (6 PT), który pilnie domaga się rozwiązania.",
       "tr": "Sıkışık, gergin, huzursuz ve gizemli. Kök ile ♭5 arasındaki triton (6 YT) acil bir çözülme ister.",
       "uk": "Тісний, напружений, неспокійний і загадковий. Між основним тоном і ♭5 виникає гострий тритон (6 ПТ), який прагне розв’язання.",
-      "ur": "تنگ، تناؤ سے بھرپور، بے چین اور پراسرار۔ روٹ اور ♭5 کے درمیان ٹرائی ٹون (6 سیمی ٹون) فوری سکون کی طرف کھینچتا ہے۔",
-      "ar": "ضيق ومتوتر وقلق وغامض. بين الأساس و♭5 تنشأ مسافة الترايتون المتوترة (6 أنصاف أبعاد) التي تتطلب حلاً فورياً."
+      "ur": "تنگ، تناؤ سے بھرپور، بے چین اور پراسرار۔ روٹ اور ⁦♭5⁩ کے درمیان ٹرائی ٹون (6 سیمی ٹون) فوری سکون کی طرف کھینچتا ہے۔",
+      "ar": "ضيق ومتوتر وقلق وغامض. بين الأساس و⁦♭5⁩ تنشأ مسافة الترايتون المتوترة (6 أنصاف أبعاد) التي تتطلب حلاً فورياً."
     }),
     usage: text({
       "de": "Leitton-Akkord auf der 7. Stufe in Dur (vii°) und 2. Stufe in Moll (ii°) sowie als dramatischer Durchgangsakkord.",
@@ -1388,8 +1388,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Dominanta 7♭9 (C7♭9)",
       "tr": "Dominant 7♭9 (C7♭9)",
       "uk": "Домінанта 7♭9 (C7♭9)",
-      "ur": "ڈومیننٹ 7♭9 (C7♭9)",
-      "ar": "تآلف مسيطر 7♭9 (C7♭9)"
+      "ur": "ڈومیننٹ ⁦7♭9⁩ (C7♭9)",
+      "ar": "تآلف مسيطر ⁦7♭9⁩ (C7♭9)"
     }),
     notesC: text({
       "de": "C · E · G · B · Des",
@@ -1468,8 +1468,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Dominanta 7♯9 • „Akord Hendriksa” (C7♯9)",
       "tr": "Dominant 7♯9 • “Hendrix Akoru” (C7♯9)",
       "uk": "Домінанта 7♯9 • «Акорд Гендрікса» (C7♯9)",
-      "ur": "ڈومیننٹ 7♯9 • «ہینڈرکس کارڈ» (C7♯9)",
-      "ar": "تآلف مسيطر 7♯9 • «تآلف هندريكس» (C7♯9)"
+      "ur": "ڈومیننٹ ⁦7♯9⁩ • «ہینڈرکس کارڈ» (C7♯9)",
+      "ar": "تآلف مسيطر ⁦7♯9⁩ • «تآلف هندريكس» (C7♯9)"
     }),
     notesC: text({
       "de": "C · E · G · B · Dis",
@@ -1504,8 +1504,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Szorstki, funkowy, zadziorny i elektryzujący! Brzmi jak dur i moll naraz, bo na dole tercja wielka (E) zderza się z ♯9 (brzmiącą jak Es) na górze.",
       "tr": "Sert, funk, ısırgan ve elektrikli! Altta büyük 3’lü (E) ile üstte küçük 3’lü gibi tınlayan ♯9 (D♯/E♭) çarpıştığı için hem majör hem minör duyulur.",
       "uk": "Терпкий, фанковий, гострий і електризуючий! Звучить одночасно як мажор і мінор, бо велика терція (E) знизу зіштовхується з ♯9 (звучить як E♭) угорі.",
-      "ur": "کھردرا، فنکی، تیز اور برق رفتار! بیک وقت میجر اور مائنر لگتا ہے کیونکہ نیچے بڑا تھرڈ (E) اور اوپر ♯9 (جو مائنر تھرڈ E♭ جیسا سنائی دیتا ہے) ٹکراتے ہیں۔",
-      "ar": "خشن وفانكي وحادّ ومكهرب! يبدو كبيراً وصغيراً في آنٍ واحد لأن الثالثة الكبيرة (E) أسفل تصطدم مع ♯9 (التي تُسمع كثالثة صغيرة E♭) في الأعلى."
+      "ur": "کھردرا، فنکی، تیز اور برق رفتار! بیک وقت میجر اور مائنر لگتا ہے کیونکہ نیچے بڑا تھرڈ (E) اور اوپر ⁦♯9⁩ (جو مائنر تھرڈ E♭ جیسا سنائی دیتا ہے) ٹکراتے ہیں۔",
+      "ar": "خشن وفانكي وحادّ ومكهرب! يبدو كبيراً وصغيراً في آنٍ واحد لأن الثالثة الكبيرة (E) أسفل تصطدم مع ⁦♯9⁩ (التي تُسمع كثالثة صغيرة E♭) في الأعلى."
     }),
     usage: text({
       "de": "Unsterblich gemacht durch Jimi Hendrix („Purple Haze“), Funk, Blues-Rock, Soul und moderne Jazz-Dominanten.",

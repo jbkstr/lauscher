@@ -3624,6 +3624,12 @@ function setDockActionButtonContent(btn, rawLabel, options = null) {
   btn.innerHTML = `${leadingIcon}<span class="dock-btn-label">${escapeHtml(text.trim())}</span>${trailingIcon}`;
 }
 
+/** Wiedergabe beendet oder gestoppt: Der mitlaufende Takt im Melodie-, Rhythmus- und zweistimmigen Diktat ist nicht mehr markiert. */
+function clearDictationBarMark(ex) {
+  ex.playingBar = null;
+  document.querySelectorAll("#barsGrid .is-playing").forEach(el => el.classList.remove("is-playing"));
+}
+
 function updatePlayButtonUI(isPlaying) {
   if (!isPlaying && state.currentExercise?.type === "jazz-phrases" && state.currentExercise.playingBar != null) {
     state.currentExercise.playingBar = null;
@@ -3636,7 +3642,8 @@ function updatePlayButtonUI(isPlaying) {
     document.querySelectorAll("[data-jazz-pos].is-playing").forEach(el => el.classList.remove("is-playing"));
   }
   if (!isPlaying && state.currentExercise?.isCadenceDictation) clearCadenceDictationMarks(state.currentExercise);
-  if (!isPlaying && state.currentExercise?.isMelodyDictation) clearMelodyDictationMarks(state.currentExercise);
+  if (!isPlaying && state.currentExercise?.isMelodyDictation) setDictationTonicPlaying(state.currentExercise, false);
+  if (!isPlaying && state.currentExercise?.playingBar != null) clearDictationBarMark(state.currentExercise);
   if (!isPlaying && isPhraseListeningMode(state.currentExercise?.type)) {
     document.querySelectorAll("#barsGrid .phrase-pulse.active").forEach(el => el.classList.remove("active"));
   }

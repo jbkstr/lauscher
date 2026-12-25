@@ -1038,7 +1038,8 @@
 }
 
 [dir="rtl"] .bars-grid .bar-label,
-[dir="rtl"] .metro-beat-state-lbl {
+[dir="rtl"] .metro-beat-state-lbl,
+[dir="rtl"] .k-ratio-chip {
   unicode-bidi: plaintext;
 }
 
