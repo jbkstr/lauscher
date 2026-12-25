@@ -284,6 +284,67 @@ function rhythmBarToSoundSpans(events) {
   return { spans, totalTicks: cursor };
 }
 
+/**
+ * Wandelt mehrere aufeinanderfolgende Takte in klangliche Zeitspannen [start, end)
+ * über die gesamte Taktfolge hinweg um. Haltebögen am Taktende verbinden sich
+ * nahtlos mit der ersten Note des Folgetakts (taktübergreifende Bindung).
+ */
+function rhythmBarsToSoundSpans(bars, barTicks) {
+  const spans = [];
+  let tiedFromPrev = false;
+  const list = Array.from(bars || []);
+  for (let b = 0; b < list.length; b++) {
+    const barStart = b * barTicks;
+    let cursor = barStart;
+    const events = Array.from(list[b] || []);
+    for (const ev of events) {
+      const dur = Number(ev?.ticks) || 0;
+      if (ev?.kind === "note") {
+        const prev = spans[spans.length - 1];
+        if (tiedFromPrev && prev && prev.end === cursor) {
+          prev.end += dur;
+        } else {
+          spans.push({ start: cursor, end: cursor + dur });
+        }
+        tiedFromPrev = Boolean(ev.tiedToNext);
+      } else {
+        tiedFromPrev = false;
+      }
+      cursor += dur;
+    }
+    // Bindung in den Folgetakt nur fortsetzen, wenn der Takt bis zum Taktstrich ausgefüllt war
+    if (cursor !== barStart + barTicks) tiedFromPrev = false;
+  }
+  return { spans, totalTicks: list.length * barTicks };
+}
+
+/** Schneidet taktenübergreifende Rhythmusspannen auf das Fenster eines einzelnen Takts zu. */
+function sliceRhythmSpansForBar(allSpans, barIdx, barTicks) {
+  const bStart = barIdx * barTicks;
+  const bEnd = bStart + barTicks;
+  const segs = [];
+  for (const sp of Array.from(allSpans || [])) {
+    if (sp.end <= bStart || sp.start >= bEnd) continue;
+    segs.push({
+      start: Math.max(0, sp.start - bStart),
+      end: Math.min(barTicks, sp.end - bStart),
+      tiedIn: sp.start < bStart,
+      tiedOut: sp.end > bEnd
+    });
+  }
+  return segs;
+}
+
+function rhythmBarSegmentsEqual(aSegs, bSegs, { checkTiedIn = true, checkTiedOut = true } = {}) {
+  if (!aSegs || !bSegs || aSegs.length !== bSegs.length) return false;
+  for (let i = 0; i < aSegs.length; i++) {
+    if (aSegs[i].start !== bSegs[i].start || aSegs[i].end !== bSegs[i].end) return false;
+    if (checkTiedIn && Boolean(aSegs[i].tiedIn) !== Boolean(bSegs[i].tiedIn)) return false;
+    if (checkTiedOut && Boolean(aSegs[i].tiedOut) !== Boolean(bSegs[i].tiedOut)) return false;
+  }
+  return true;
+}
+
 function rhythmSoundSpansEqual(aSpans, bSpans) {
   if (!aSpans || !bSpans || aSpans.length !== bSpans.length) return false;
   for (let i = 0; i < aSpans.length; i++) {
@@ -308,7 +369,7 @@ function rhythmBarToPlaybackCell(events, ticksPerBeat) {
  * Reine Bewertungsfunktion für das freie Rhythmusdiktat.
  * 1. Prüft zuerst taktweise Unter-/Überfüllung & unvollständige Triolen als Eingabeproblem
  *    (status: "invalid", ohne Fehlwertung).
- * 2. Vergleicht dann jeden Takt isoliert über seine klanglichen Zeitspannen.
+ * 2. Vergleicht dann über taktübergreifende Klangspannen und ordnet Fehler lokal je Takt zu.
  */
 function evaluateRhythmEntry(targetBars, draftBars, barTicks) {
   const count = targetBars?.length || 0;
@@ -336,14 +397,42 @@ function evaluateRhythmEntry(targetBars, draftBars, barTicks) {
       })
     };
   }
+  const targetAll = rhythmBarsToSoundSpans(targetBars, barTicks).spans;
+  const draftAll = rhythmBarsToSoundSpans(draftBars, barTicks).spans;
+  const tSlices = Array.from({ length: count }, (_, i) => sliceRhythmSpansForBar(targetAll, i, barTicks));
+  const dSlices = Array.from({ length: count }, (_, i) => sliceRhythmSpansForBar(draftAll, i, barTicks));
+  const coreOk = Array.from({ length: count }, (_, i) =>
+    rhythmBarSegmentsEqual(tSlices[i], dSlices[i], { checkTiedIn: false, checkTiedOut: false })
+  );
   const wrongBars = [];
   const barResults = [];
   for (let i = 0; i < count; i++) {
-    const targetSpans = rhythmBarToSoundSpans(targetBars[i]).spans;
-    const draftSpans = rhythmBarToSoundSpans(draftBars[i]).spans;
-    const ok = rhythmSoundSpansEqual(targetSpans, draftSpans);
+    let ok = rhythmBarSegmentsEqual(tSlices[i], dSlices[i]);
+    if (!ok && coreOk[i]) {
+      const onlyTiedOutMismatch = rhythmBarSegmentsEqual(tSlices[i], dSlices[i], { checkTiedIn: true, checkTiedOut: false });
+      const onlyTiedInMismatch = rhythmBarSegmentsEqual(tSlices[i], dSlices[i], { checkTiedIn: false, checkTiedOut: true });
+      const draftLast = draftBars[i]?.[draftBars[i].length - 1];
+      const targetLast = targetBars[i]?.[targetBars[i].length - 1];
+      // Wenn Takt i selbst korrekt gebunden ist, aber Takt i+1 falsch anfängt (z. B. Pause), liegt der Fehler in Takt i+1
+      if (onlyTiedOutMismatch && Boolean(draftLast?.tiedToNext) === Boolean(targetLast?.tiedToNext) && i + 1 < count && !coreOk[i + 1]) {
+        ok = true;
+      }
+      // Wenn nur der hereinkommende Bogen fehlt, weil in Takt i-1 der Haltebogen am Taktende vergessen wurde, liegt der Fehler in Takt i-1
+      const prevDraftLast = i > 0 ? draftBars[i - 1]?.[draftBars[i - 1].length - 1] : null;
+      const prevTargetLast = i > 0 ? targetBars[i - 1]?.[targetBars[i - 1].length - 1] : null;
+      if (onlyTiedInMismatch && i > 0 && Boolean(prevDraftLast?.tiedToNext) !== Boolean(prevTargetLast?.tiedToNext)) {
+        ok = true;
+      }
+    }
     barResults.push(ok ? "correct" : "wrong");
     if (!ok) wrongBars.push(i);
+  }
+  // Sicherheitsnetz: abweichende Gesamtspannen dürfen nie als „correct“ durchgehen
+  if (wrongBars.length === 0 && !rhythmSoundSpansEqual(targetAll, draftAll)) {
+    const firstDiff = tSlices.findIndex((ts, i) => !rhythmBarSegmentsEqual(ts, dSlices[i]));
+    const idx = firstDiff >= 0 ? firstDiff : 0;
+    barResults[idx] = "wrong";
+    wrongBars.push(idx);
   }
   return {
     status: wrongBars.length === 0 ? "correct" : "wrong",
@@ -381,6 +470,21 @@ function pickRhythmEntryLevelBars(level, preferredMeter = null) {
     }
   }
   const targetBars = chosen.map(p => parseRhythmPatternTokens(p.tokens));
+  // Stufe 5 (Prüfungs-Vorbereitung): gelegentlich eine Synkope über den Taktstrich einbauen
+  if (lvl === 5 && targetBars.length >= 2 && Math.random() < 0.45) {
+    const candidates = [];
+    for (let i = 0; i < targetBars.length - 1; i++) {
+      const last = targetBars[i][targetBars[i].length - 1];
+      const nextFirst = targetBars[i + 1][0];
+      if (last?.kind === "note" && (last.base === "eighth" || last.base === "quarter") && nextFirst?.kind === "note") {
+        candidates.push(i);
+      }
+    }
+    if (candidates.length) {
+      const idx = candidates[Math.floor(Math.random() * candidates.length)];
+      targetBars[idx][targetBars[idx].length - 1].tiedToNext = true;
+    }
+  }
   return { level: lvl, meter, noRests: cfg.noRests, patternIds: chosen.map(p => p.id), targetBars };
 }
 
@@ -900,6 +1004,54 @@ function getRhythmEntryPlaybackCells(ex) {
   return ex.targetBars.map(bar => rhythmBarToPlaybackCell(bar, ex.ticksPerBeat));
 }
 
+/**
+ * Plant die Wiedergabe eines Rhythmusdiktats inkl. taktübergreifender Haltebögen:
+ * zusammenhängende Takt-Läufe spielen übergebundene Noten ohne Neuanschlag durch,
+ * isolierte Einzeltakte setzen einen aus dem Vortakt hereingehaltenen Ton weich am Taktanfang an.
+ */
+function scheduleRhythmEntryPlan(plan, targetBars, barTicks, beats, ticksPerBeat, beatMs, base, currentId) {
+  const pulses = [];
+  const runs = [];
+  let curRun = null;
+  for (const entry of plan.bars) {
+    pulses.push(...getDictationPulse(beats, beatMs, entry.start, entry.index === null));
+    if (entry.index === null) {
+      curRun = null;
+      continue;
+    }
+    const isContiguous = curRun
+      && entry.index === curRun.bars[curRun.bars.length - 1].index + 1
+      && Math.abs(entry.start - (curRun.bars[curRun.bars.length - 1].start + beats)) < 1e-6;
+    if (isContiguous) {
+      curRun.bars.push(entry);
+    } else {
+      curRun = { bars: [entry] };
+      runs.push(curRun);
+    }
+  }
+  for (const run of runs) {
+    const startBeat = run.bars[0].start;
+    const firstBarIdx = run.bars[0].index;
+    const runBars = run.bars.map(item => targetBars[item.index] || []);
+    const { spans } = rhythmBarsToSoundSpans(runBars, barTicks);
+    const prevBar = firstBarIdx > 0 ? targetBars[firstBarIdx - 1] : null;
+    const prevLast = prevBar?.[prevBar.length - 1];
+    const startsTiedFromPrevBar = Boolean(prevLast?.kind === "note" && prevLast.tiedToNext && runBars[0]?.[0]?.kind === "note");
+    spans.forEach((sp, spIdx) => {
+      const offsetBeats = sp.start / ticksPerBeat;
+      const durBeats = (sp.end - sp.start) / ticksPerBeat;
+      const ms = (startBeat + offsetBeats) * beatMs;
+      const velocity = (spIdx === 0 && sp.start === 0 && startsTiedFromPrevBar) ? 0.72 : 0.88;
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== currentId) return;
+        audioEngine.playStep(["C5"], durBeats * beatMs / 1000 * 0.92, null, "melody-note",
+          { atTime: base + ms / 1000, velocity });
+      }, Math.max(0, ms - 110));
+    });
+  }
+  audioEngine.playRhythmSequence(pulses, base);
+}
+
 function playRhythmEntry({ ex = state.currentExercise, currentId = audioEngine.playbackId, singleIndex = null, forceSimple = false } = {}) {
   if (!ex || !ex.isRhythmEntry) return;
   const target = ex.targetItem;
@@ -907,7 +1059,6 @@ function playRhythmEntry({ ex = state.currentExercise, currentId = audioEngine.p
   const beats = ex.beatsPerBar;
   const guided = !forceSimple && singleIndex === null && Boolean(state.settings.rhythmDictationGuided) && !state.exam?.active && !ex.isTutorialDemo && !ex.entryResult;
   const plan = planRhythmBars(ex.targetBars.length, beats, guided, singleIndex);
-  const cells = getRhythmEntryPlaybackCells(ex);
 
   state.isPlaying = true;
   updatePlayButtonUI(true);
@@ -924,7 +1075,7 @@ function playRhythmEntry({ ex = state.currentExercise, currentId = audioEngine.p
   };
 
   setPlayingBar(null);
-  scheduleRhythmBars(plan, cells, beats, beatMs, getAudioClockSec() + 0.04, currentId);
+  scheduleRhythmEntryPlan(plan, ex.targetBars, ex.barTicks, beats, ex.ticksPerBeat, beatMs, getAudioClockSec() + 0.04, currentId);
 
   const at = (beat, fn) => audioEngine.registerTimer(() => {
     if (valid()) fn();
@@ -1048,7 +1199,7 @@ function buildRhythmRestSvg(ev, cx, lineY) {
 }
 
 // selectedIndex: markiertes Element (-1 = Einfügestelle am Taktanfang, null = nichts). interactive: Elemente einzeln antippbar
-function buildRhythmBarEventsSvg(events, { ticksPerBeat, barTicks, xStart, xEnd, lineY, selectedIndex = null, interactive = false }) {
+function buildRhythmBarEventsSvg(events, { ticksPerBeat, barTicks, xStart, xEnd, lineY, selectedIndex = null, interactive = false, crossBarTieIn = false, crossBarTieOut = false, barLeftX = null, barRightX = null }) {
   if (!events.length) return "";
   const xs = computeRhythmBarEventPositions(events, barTicks, xStart, xEnd);
   const stemTopY = lineY - 27;
@@ -1133,6 +1284,11 @@ function buildRhythmBarEventsSvg(events, { ticksPerBeat, barTicks, xStart, xEnd,
     if (ev.dotted) {
       parts.push(`<circle cx="${(cx + 7.2).toFixed(1)}" cy="${(lineY - 4.2).toFixed(1)}" r="1.5" fill="currentColor"/>`);
     }
+    if (idx === 0 && crossBarTieIn) {
+      const lx = barLeftX != null ? barLeftX : (xStart - 10);
+      const midX = (lx + cx) / 2;
+      parts.push(`<path class="rhythm-entry-tie is-cross-bar-in" d="M${lx.toFixed(1)} ${(lineY + 7.2).toFixed(1)} Q${midX.toFixed(1)} ${(lineY + 11.2).toFixed(1)} ${(cx - 1.5).toFixed(1)} ${(lineY + 4.8).toFixed(1)}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" fill="none"/>`);
+    }
     if (ev.tiedToNext) {
       const next = events[idx + 1];
       if (next && next.kind === "note") {
@@ -1140,6 +1296,10 @@ function buildRhythmBarEventsSvg(events, { ticksPerBeat, barTicks, xStart, xEnd,
         const midX = (cx + nx) / 2;
         const arcY = lineY + 11.5;
         parts.push(`<path class="rhythm-entry-tie" d="M${(cx + 1.5).toFixed(1)} ${(lineY + 4.8).toFixed(1)} Q${midX.toFixed(1)} ${arcY.toFixed(1)} ${(nx - 1.5).toFixed(1)} ${(lineY + 4.8).toFixed(1)}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" fill="none"/>`);
+      } else if (idx === events.length - 1 && crossBarTieOut) {
+        const rxEnd = barRightX != null ? barRightX : (xEnd + 9);
+        const midX = (cx + rxEnd) / 2;
+        parts.push(`<path class="rhythm-entry-tie is-cross-bar" d="M${(cx + 1.5).toFixed(1)} ${(lineY + 4.8).toFixed(1)} Q${midX.toFixed(1)} ${(lineY + 11.2).toFixed(1)} ${rxEnd.toFixed(1)} ${(lineY + 7.2).toFixed(1)}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" fill="none"/>`);
       } else {
         // Offener Haltebogen-Ansatz für die nächste einzugebende Note
         parts.push(`<path class="rhythm-entry-tie is-pending" d="M${(cx + 1.8).toFixed(1)} ${(lineY + 4.8).toFixed(1)} Q${(cx + 8).toFixed(1)} ${(lineY + 10).toFixed(1)} ${(cx + 13).toFixed(1)} ${(lineY + 6.5).toFixed(1)}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2" stroke-linecap="round" fill="none"/>`);
@@ -1254,7 +1414,13 @@ function buildRhythmLineSVG(ex) {
       svgParts.push(`<line x1="${endX}" y1="${lineY - 12}" x2="${endX}" y2="${lineY + 12}" stroke="currentColor" stroke-width="1.45" opacity="0.8"/>`);
     }
 
-    // Ereignisse im Takt
+    // Ereignisse im Takt (inkl. taktübergreifender Haltebögen zu Nachbartakten)
+    const prevLast = b > 0 ? bars[b - 1]?.[bars[b - 1].length - 1] : null;
+    const curFirst = bars[b]?.[0];
+    const curLast = bars[b]?.[bars[b].length - 1];
+    const nextFirst = b + 1 < count ? bars[b + 1]?.[0] : null;
+    const crossBarTieIn = Boolean(prevLast?.kind === "note" && prevLast.tiedToNext && curFirst?.kind === "note");
+    const crossBarTieOut = Boolean(curLast?.kind === "note" && curLast.tiedToNext && nextFirst?.kind === "note");
     const evSvg = buildRhythmBarEventsSvg(bars[b], {
       ticksPerBeat: ex.ticksPerBeat,
       barTicks: ex.barTicks,
@@ -1262,7 +1428,11 @@ function buildRhythmLineSVG(ex) {
       xEnd: bx + barW - (b === count - 1 ? 13 : 9),
       lineY,
       selectedIndex: isActive ? getRhythmEntrySelectedIndex(ex) : null,
-      interactive: isActive
+      interactive: isActive,
+      crossBarTieIn,
+      crossBarTieOut,
+      barLeftX: bx,
+      barRightX: endX
     });
     svgParts.push(evSvg);
 

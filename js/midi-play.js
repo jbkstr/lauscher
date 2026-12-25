@@ -341,6 +341,7 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
   if (!ex || !ex.midiTask || !isMidiPlayMode(ex.type)) return;
   if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
   audioEngine.stopPlayback();
+  const playId = audioEngine.playbackId;
   const task = ex.midiTask;
   _midiPlay.showSolutionHint = true;
 
@@ -351,10 +352,9 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
   if (ex.type === "midi-interval") {
     const notes = [midiToNote(task.rootMidi), midiToNote(task.targetMidi)];
     audioEngine.playStep([notes[0]], 0.55, null, "interval", { velocity: 0.75 });
-    setTimeout(() => {
-      if (state.currentExercise === ex && state.currentView === "exercise") {
-        audioEngine.playStep([notes[1]], 0.9, null, "interval", { velocity: 0.82 });
-      }
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== playId || state.currentExercise !== ex || state.currentView !== "exercise") return;
+      audioEngine.playStep([notes[1]], 0.9, null, "interval", { velocity: 0.82 });
     }, 520);
   } else if (ex.type === "midi-chord") {
     const notes = task.targetMidis.map(m => midiToNote(m));
@@ -362,11 +362,12 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
   } else if (ex.type === "midi-scale") {
     const stepMs = 240;
     task.scaleMidis.forEach((m, idx) => {
-      setTimeout(() => {
-        if (state.currentExercise === ex && state.currentView === "exercise") {
-          audioEngine.playStep([midiToNote(m)], 0.35, null, "interval", { velocity: 0.76 });
-        }
-      }, idx * stepMs);
+      const fire = () => {
+        if (audioEngine.playbackId !== playId || state.currentExercise !== ex || state.currentView !== "exercise") return;
+        audioEngine.playStep([midiToNote(m)], 0.35, null, "interval", { velocity: 0.76 });
+      };
+      if (idx === 0) fire();
+      else audioEngine.registerTimer(fire, idx * stepMs);
     });
   }
 
@@ -1777,7 +1778,23 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
     }
   };
 
-registerExerciseMode(["midi-interval", "midi-chord", "midi-scale"], {
+registerExerciseMode("midi-interval", {
+  generate: () => generateMidiIntervalExercise(),
+  play: ({ ex }) => playMidiPlayPrompt(ex),
+  tutorialGroup: "midi-play",
+  tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
+});
+
+registerExerciseMode("midi-chord", {
+  generate: () => generateMidiChordExercise(),
+  play: ({ ex }) => playMidiPlayPrompt(ex),
+  tutorialGroup: "midi-play",
+  tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
+});
+
+registerExerciseMode("midi-scale", {
+  generate: () => generateMidiScaleExercise(),
+  play: ({ ex }) => playMidiPlayPrompt(ex),
   tutorialGroup: "midi-play",
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });

@@ -415,8 +415,8 @@ function renderQrCodeSvg(text, options = {}) {
 
 // ---------- 2. HAUSAUFGABEN-DATENFORMAT & URL-ENCODING ----------
 
-const HOMEWORK_ALLOWED_KEY_MODES = ["fixed", "easy", "all"];
-const HOMEWORK_ALLOWED_TIME_SIGS = ["4/4", "3/4", "6/8", "odd", "random"];
+const HOMEWORK_ALLOWED_KEY_MODES = EXERCISE_CONFIG_ALLOWED_KEY_MODES;
+const HOMEWORK_ALLOWED_TIME_SIGS = EXERCISE_CONFIG_ALLOWED_TIME_SIGS;
 
 let _pendingHomeworkFromUrl = null;
 let _activeHomeworkShareData = null;
@@ -457,134 +457,13 @@ function sanitizeHomeworkPayload(raw) {
     if (title) out.title = title;
     return out;
   }
-  const validModes = getPracticeValidModes();
-  const mode = typeof raw.mode === "string" && validModes.includes(raw.mode) ? raw.mode : null;
-  if (!mode) return null;
-
-  const validLevels = getHomeworkValidLevelsForMode(mode);
-  let level = validLevels[0] ?? 1;
-  if (mode === "melody") {
-    const mr = raw.melodyRange || raw.level;
-    level = validLevels.includes(mr) ? mr : "do-fa";
-  } else if (mode === "interval-custom") {
-    level = 1;
-  } else {
-    const parsed = parseInt(raw.level, 10);
-    level = validLevels.includes(parsed) ? parsed : (validLevels[0] ?? 1);
-  }
-
-  const out = { mode, level };
-
-  // Auf 32 UTF-16-Einheiten kürzen, ohne ein Emoji zu halbieren (Mix-Titel dürfen 36 lang sein; ein halbes
-  // Ersatzzeichen-Paar würde im geteilten Link zu „�“)
+  // Gemeinsame Prüfung aller Übungsoptionen in js/catalogs.js (einzige Quelle für Hausaufgaben, Mixe & gemerkte Übungen)
+  const clean = sanitizeExerciseConfig(raw);
+  if (!clean) return null;
+  if (!clean.bpm) delete clean.bpm;
   const title = sanitizeHomeworkTitle(raw);
-  if (title) out.title = title;
-
-  const bpm = parseInt(raw.bpm, 10);
-  if (homeworkModeSupportsBpm(mode) && Number.isFinite(bpm) && bpm >= 55 && bpm <= 160) {
-    out.bpm = bpm;
-  }
-
-  if (isCadenceEndingMode(mode)) {
-    if (HOMEWORK_ALLOWED_KEY_MODES.includes(raw.keyMode) && raw.keyMode !== "fixed") {
-      out.keyMode = raw.keyMode;
-    }
-  }
-
-  if (isCadenceMode(mode)) {
-    if (raw.cadencePos === "random") out.cadencePos = "random";
-    if (HOMEWORK_ALLOWED_KEY_MODES.includes(raw.keyMode) && raw.keyMode !== "fixed") {
-      out.keyMode = raw.keyMode;
-    }
-    if (HOMEWORK_ALLOWED_TIME_SIGS.includes(raw.timeSignature) && raw.timeSignature !== "4/4") {
-      out.timeSignature = raw.timeSignature;
-    }
-  }
-
-  if (mode === "interval-melodic" || mode === "interval-melodic-down" || mode === "interval-custom") {
-    if (raw.intervalMelodicThenHarmonic === true) out.intervalMelodicThenHarmonic = true;
-  }
-
-  if (mode === "interval-custom") {
-    if (PRACTICE_OPTION_RULES.intervalCustomRoot.includes(raw.intervalCustomRoot)) {
-      out.intervalCustomRoot = raw.intervalCustomRoot;
-    }
-    if (PRACTICE_OPTION_RULES.intervalCustomScale.includes(raw.intervalCustomScale)) {
-      out.intervalCustomScale = raw.intervalCustomScale;
-    }
-    if (PRACTICE_OPTION_RULES.intervalCustomScope.includes(raw.intervalCustomScope)) {
-      out.intervalCustomScope = raw.intervalCustomScope;
-    }
-    if (Array.isArray(raw.intervalCustomPool)) {
-      const pool = Array.from(new Set(raw.intervalCustomPool
-        .filter(k => typeof k === "string" && /^[A-Za-z0-9]{2,4}$/.test(k))));
-      if (pool.length >= 2 && pool.length <= 8) out.intervalCustomPool = pool;
-    }
-  }
-
-  if (mode === "solfege" && level === 17) {
-    if (PRACTICE_OPTION_RULES.solfegeCustomKey.includes(raw.solfegeCustomKey)) {
-      out.solfegeCustomKey = raw.solfegeCustomKey;
-    }
-    if (PRACTICE_OPTION_RULES.solfegeCustomTonality.includes(raw.solfegeCustomTonality)) {
-      out.solfegeCustomTonality = raw.solfegeCustomTonality;
-    }
-    if (PRACTICE_OPTION_RULES.solfegeCustomRange.includes(raw.solfegeCustomRange)) {
-      out.solfegeCustomRange = raw.solfegeCustomRange;
-    }
-    if (PRACTICE_OPTION_RULES.solfegeCustomOctave.includes(raw.solfegeCustomOctave)) {
-      out.solfegeCustomOctave = raw.solfegeCustomOctave;
-    }
-  }
-
-  if (mode === "melody") {
-    out.melodyRange = level;
-    if (PRACTICE_OPTION_RULES.melodyKeyMode.includes(raw.melodyKeyMode) && raw.melodyKeyMode !== "fixed") {
-      out.melodyKeyMode = raw.melodyKeyMode;
-    }
-    if (PRACTICE_OPTION_RULES.melodyOctaveMode.includes(raw.melodyOctaveMode) && raw.melodyOctaveMode !== "single") {
-      out.melodyOctaveMode = raw.melodyOctaveMode;
-    }
-    if (PRACTICE_OPTION_RULES.melodyStyle.includes(raw.melodyStyle) && raw.melodyStyle !== "steady") {
-      out.melodyStyle = raw.melodyStyle;
-    }
-    if (typeof raw.melodyPulse === "boolean" && raw.melodyPulse === false) {
-      out.melodyPulse = false;
-    }
-  }
-
-  if (mode === "rhythm-tap") {
-    if (raw.rhythmTapReadMode === true) out.rhythmTapReadMode = true;
-    if (raw.rhythmTapClick === false) out.rhythmTapClick = false;
-  }
-
-  if (mode.startsWith("modes-")) {
-    if (PRACTICE_OPTION_RULES.modesRoot.includes(raw.modesRoot) && raw.modesRoot !== "auto") {
-      out.modesRoot = raw.modesRoot;
-    }
-    if (raw.modesRootPad === true) out.modesRootPad = true;
-  }
-
-  if (CHORD_ROOT_MODES.includes(mode) && PRACTICE_OPTION_RULES.chordRoot.includes(raw.chordRoot) && raw.chordRoot !== "0") {
-    out.chordRoot = raw.chordRoot;
-  }
-
-  if (isNotationStaffMode(mode) && raw.notationKeyMode) {
-    const nkm = typeof normalizeNotationKeyMode === "function"
-      ? normalizeNotationKeyMode(raw.notationKeyMode)
-      : "none";
-    if (nkm && nkm !== "none") out.notationKeyMode = nkm;
-  }
-
-  if (mode === "sing-interval" && PRACTICE_OPTION_RULES.singIntervalDirection.includes(raw.singIntervalDirection) && raw.singIntervalDirection !== "up") {
-    out.singIntervalDirection = raw.singIntervalDirection;
-  }
-  if (mode === "midi-interval" && PRACTICE_OPTION_RULES.midiIntervalDirection.includes(raw.midiIntervalDirection) && raw.midiIntervalDirection !== "up") {
-    out.midiIntervalDirection = raw.midiIntervalDirection;
-  }
-  if (hasTabInstrumentChoice(mode, out.level) && raw.tabInstrument === "bass") out.tabInstrument = "bass";
-
-  return out;
+  if (title) clean.title = title;
+  return clean;
 }
 
 function buildHomeworkPayloadFromCurrentExercise() {
@@ -615,6 +494,7 @@ function buildHomeworkPayloadFromCurrentExercise() {
     melodyPulse: s.melodyPulse,
     rhythmTapReadMode: s.rhythmTapReadMode,
     rhythmTapClick: s.rhythmTapClick,
+    rhythmDictationGuided: Boolean(s.rhythmDictationGuided),
     modesRoot: s.modesRoot,
     modesRootPad: s.modesRootPad,
     chordRoot: s.chordRoot,
@@ -684,6 +564,7 @@ function encodeHomeworkHash(payload) {
   if (clean.melodyPulse === false) params.set("mp", "0");
   if (clean.rhythmTapReadMode) params.set("rtr", "1");
   if (clean.rhythmTapClick === false) params.set("rtc", "0");
+  if (clean.rhythmDictationGuided) params.set("rdg", "1");
   if (clean.modesRoot) params.set("mr", clean.modesRoot);
   if (clean.modesRootPad) params.set("mpd", "1");
   if (clean.chordRoot) params.set("cr", clean.chordRoot);
@@ -763,6 +644,7 @@ function parseHomeworkHash(hashStr) {
     melodyPulse: params.has("mp") ? params.get("mp") !== "0" : undefined,
     rhythmTapReadMode: params.get("rtr") === "1" ? true : undefined,
     rhythmTapClick: params.has("rtc") ? params.get("rtc") !== "0" : undefined,
+    rhythmDictationGuided: params.get("rdg") === "1" ? true : undefined,
     modesRoot: params.get("mr") || undefined,
     modesRootPad: params.get("mpd") === "1" ? true : undefined,
     chordRoot: params.get("cr") || undefined,

@@ -14,7 +14,7 @@ function getVoiceDictationMeter(meterKey) {
 // Trennt geschriebene Notation von der gespielten Zeitachse.
 // Im Swing werden nur ungebundene Achtelpaare innerhalb desselben Schlags lang–kurz verteilt.
 // Taktgrenzen, Pausen, Bindungen, echte Triolen und die Gesamtdauer bleiben unverändert.
-function interpretMelodyBarForPlayback(resolvedEvents, { ticksPerBeat = 12, barTicks = 48, feel = "straight", swingRatio = VOICE_DICT_DEFAULT_SWING_RATIO } = {}) {
+function interpretMelodyBarForPlayback(resolvedEvents, { ticksPerBeat = 12, barTicks = 48, feel = "straight", swingRatio = VOICE_DICT_DEFAULT_SWING_RATIO, initialTiedFromPrev = false } = {}) {
   const events = Array.from(resolvedEvents || []);
   const isSwing = feel === "swing" && Number.isInteger(ticksPerBeat) && ticksPerBeat >= 2 && ticksPerBeat % 2 === 0;
   const ratio = Number.isFinite(swingRatio) && swingRatio > 0.5 && swingRatio < 0.85 ? swingRatio : VOICE_DICT_DEFAULT_SWING_RATIO;
@@ -23,7 +23,7 @@ function interpretMelodyBarForPlayback(resolvedEvents, { ticksPerBeat = 12, barT
   const shortDur = ticksPerBeat - longDur;
   const spans = [];
   let cursor = 0;
-  let tiedFromPrev = false;
+  let tiedFromPrev = Boolean(initialTiedFromPrev);
   let i = 0;
   while (i < events.length) {
     const ev = events[i];
@@ -148,25 +148,44 @@ function createVoiceCadenceScore(degreeKeys, keyCode = "C", tonality = "major", 
 }
 
 // Der Taktanfang ist absolut, auch wenn im Entwurf noch ein ganzer Takt fehlt.
+// Haltebögen am Taktende verbinden sich bei gleicher Tonhöhe nahtlos mit dem Folgetakt.
 function getVoiceDictationSpans(score, id, draftBars = null, options = null) {
   const { clefId, bars } = score.voices[id];
   const feel = options?.feel ?? score.feel ?? "straight";
   const swingRatio = options?.swingRatio ?? score.swingRatio ?? VOICE_DICT_DEFAULT_SWING_RATIO;
-  return (draftBars || bars).flatMap((bar, index) => {
-    const notes = resolveMelodyDictationBar(score.keySig, bar, { clefId, draftMode: draftBars !== null });
+  const sourceBars = draftBars || bars;
+  const resolvedBars = resolveMelodyDictationBars(score.keySig, sourceBars, { clefId, draftMode: draftBars !== null });
+  const spans = [];
+  let prevBarTiedOut = false;
+  resolvedBars.forEach((notes, index) => {
     const offset = index * score.barTicks;
     const interpreted = feel === "swing" || notes.some(ev => ev?.articulation)
       ? interpretMelodyBarForPlayback(notes, {
           ticksPerBeat: score.ticksPerBeat,
           barTicks: score.barTicks,
           feel,
-          swingRatio
+          swingRatio,
+          initialTiedFromPrev: prevBarTiedOut
         })
       : melodyBarToSoundSpans(notes);
-    return interpreted.spans.map(span => ({
-      ...span, start: offset + span.start, end: offset + span.end
-    }));
+    interpreted.spans.forEach((span, spIdx) => {
+      const absStart = offset + span.start;
+      const absEnd = offset + span.end;
+      const prev = spans[spans.length - 1];
+      if (spIdx === 0 && prevBarTiedOut && prev && prev.end === absStart
+        && prev.midi === span.midi && prev.staffStep === span.staffStep) {
+        prev.end = absEnd;
+        if (span.redundantAccidental) prev.redundantAccidental = true;
+      } else {
+        spans.push({ ...span, start: absStart, end: absEnd });
+      }
+    });
+    const lastEv = notes[notes.length - 1];
+    prevBarTiedOut = Boolean(
+      interpreted.totalTicks === score.barTicks && lastEv?.kind === "note" && lastEv.note && lastEv.tiedToNext
+    );
   });
+  return spans;
 }
 
 function createVoiceDictationEditor(score) {
@@ -316,15 +335,20 @@ function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null, i
   for (const id of ids) {
     for (const span of getVoiceDictationSpans(score, id, null, spanOpts)) {
       const { start, end, noteName, articulation, swung, swingPos } = span;
-      if (start < barStart || start >= barEnd) continue;
-      const relStart = start - barStart;
+      if (end <= barStart || start >= barEnd) continue;
+      // Bei Einzeltakt-Wiedergabe einen über den linken Taktstrich hereingehaltenen Ton weich anspielen,
+      // damit keine vermeintliche Pause am Taktanfang entsteht.
+      const isTiedInClip = singleBar != null && start < barStart;
+      const relStart = isTiedInClip ? 0 : (start - barStart);
       const relEnd = Math.min(end, barEnd) - barStart;
-      const key = `${relStart}:${relEnd}:${articulation || ""}:${swingPos || ""}`;
+      if (relEnd <= relStart) continue;
+      const key = `${relStart}:${relEnd}:${articulation || ""}:${swingPos || ""}:${isTiedInClip ? "in" : ""}`;
       if (!groups.has(key)) {
         groups.set(key, {
           start: relStart, end: relEnd, notes: [], bass: null,
           ...(articulation ? { articulation } : {}),
-          ...(swung ? { swung: true, swingPos } : {})
+          ...(swung ? { swung: true, swingPos } : {}),
+          ...(isTiedInClip ? { velocity: 0.72 } : {})
         });
       }
       groups.get(key).notes.push(noteName);

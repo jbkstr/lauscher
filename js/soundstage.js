@@ -504,7 +504,7 @@ function generateProdSoundstageExercise() {
   if (lvl === 1 || lvl === 2) {
     const zones = getSoundstageZonesForLevel(lvl);
     const zoneKeys = zones.map(z => z.key);
-    const scope = `prod-soundstage|L${lvl}`;
+    const scope = `prod-soundstage:${lvl}`;
     const prevKey = state.currentExercise?.type === "prod-soundstage" ? state.currentExercise.reviewKey : null;
     const chosenZoneKey = typeof pickTargetKeyWithSessionReview === "function"
       ? pickTargetKeyWithSessionReview(scope, zoneKeys, prevKey)

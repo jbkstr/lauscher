@@ -16,11 +16,7 @@ module.exports = (t) => {
 
   // Gültige Ziele, direkt aus dem Code gelesen (keine handgepflegte Kopie)
   function validRefKeys() {
-    const ui = read("js/knowledge-ui.js");
-    const start = ui.indexOf("function openKnowledgeRef(");
-    const end = ui.indexOf("\nfunction ", start + 10);
-    const body = ui.slice(start, end > start ? end : undefined);
-    const keys = new Set([...body.matchAll(/refKey === "([a-z0-9-]+)"/g)].map(m => m[1]));
+    const keys = new Set(Object.keys(getLex("KNOWLEDGE_REF_RENDERERS")));
     for (const k of Object.keys(getLex("INSTRUMENT_MODULES_DATA"))) keys.add(k);
     return keys;
   }
@@ -251,11 +247,12 @@ module.exports = (t) => {
     const noteListAttrs = ["data-notes", "data-play-solo-note"];
     const numberListAttrs = ["data-play-freqs", "data-wave-ratio", "data-wave-semi", "data-play-int-asc", "data-play-int-desc", "data-play-chord-offsets"];
     const intervalKeys = new Set(Object.keys(getLex("HARMONIC_DATA").intervals));
-    // data-play-custom="name": jeder Name braucht einen Zweig im Klick-Handler (sonst bleibt der Knopf stumm)
+    // data-play-custom="name": jeder Name braucht einen Zweig in playKnowledgeHarmonicCustomDemo / playKnowledgeCultureCustomDemo
     const ui = read("js/knowledge-ui.js");
-    const hStart = ui.indexOf("const type = btn.dataset.playCustom;");
+    const hStart = ui.indexOf("function playKnowledgeCultureCustomDemo(");
     assert.ok(hStart > 0, "Handler für data-play-custom nicht gefunden");
-    const hEnd = ui.indexOf("rootEl.querySelectorAll(", hStart);
+    const hEnd = ui.indexOf("function bindKnowledgeCustomDemoButtons(", hStart);
+    assert.ok(hEnd > hStart, "Ende der Custom-Demo-Handler nicht gefunden");
     const customTypes = new Set([...ui.slice(hStart, hEnd).matchAll(/type === "([\w-]+)"/g)].map(m => m[1]));
     for (const rel of files) {
       const text = read(rel).replaceAll('\\"', '"');

@@ -154,5 +154,75 @@ module.exports = (t) => {
     assert.equal(countAfter(() => state.setRhythmLevel("rhythm-tap", 3, true)), 0, "nächste Stufe");
   });
 
+  t.test("Registry-Wächter (B-18): Alle 70+ Modi generieren gültig, Review-Scopes überstehen Sanitizer, Obergrenzen & Fortschrittsschlüssel passen", (ctx) => {
+    const state = ctx.resetAppState();
+    const reg = getLex("EXERCISE_MODE_REGISTRY");
+    const today = Math.floor(Date.now() / 86400000);
+    const seenGroups = new Set();
+    let totalModeLevels = 0;
+
+    for (const [mode, spec] of Object.entries(reg)) {
+      totalModeLevels += spec.levels.length;
+      for (const level of spec.levels) {
+        state.settings.mode = mode;
+        if (spec.levelSettingKey) state.settings[spec.levelSettingKey] = level;
+        // B-13: Jeder Modus mit mehreren Stufen hat einen gültigen Fortschritts-Schlüssel
+        if (spec.levels.length > 1) {
+          const nodeKey = sb.getPracticeNodeKeyFromSettings(state.settings);
+          assert.ok(typeof nodeKey === "string" && nodeKey.length >= 3, `${mode} L${level}: fehlender Fortschritts-Schlüssel`);
+        }
+        sb.generateExercise();
+        const ex = state.currentExercise;
+        assert.ok(ex && typeof ex === "object" && typeof ex.type === "string" && ex.type.length > 0, `${mode} L${level}: ungültige Aufgabe`);
+
+        // B-14: Jeder gesetzte reviewScope muss sanitizeReviewWeights überstehen
+        if (ex.reviewScope) {
+          const sampleKey = String(ex.reviewKey || "sample");
+          const sanitized = sb.sanitizeReviewWeights({ [ex.reviewScope]: { [sampleKey]: [2.5, today] } });
+          assert.ok(
+            sanitized[ex.reviewScope] && sanitized[ex.reviewScope][sampleKey],
+            `${mode} L${level}: reviewScope "${ex.reviewScope}" wird von sanitizeReviewWeights verworfen`
+          );
+        }
+
+        // Jede Aufgabe hat eine gültige Tutorial-Gruppe
+        const groupId = sb.getTutorialGroupId(ex);
+        assert.ok(
+          typeof groupId === "string" && /^[a-z0-9-]{2,32}$/.test(groupId),
+          `${mode} L${level}: ungültige Tutorial-Gruppe "${groupId}"`
+        );
+        seenGroups.add(groupId);
+      }
+    }
+
+    // B-04, B-15, B-16: Obergrenzen müssen die tatsächliche Anzahl Modi/Gruppen/Stufen abdecken
+    assert.ok(getLex("SEEN_TUTORIALS_MAX") >= seenGroups.size, `SEEN_TUTORIALS_MAX (${getLex("SEEN_TUTORIALS_MAX")}) < Tutorial-Gruppen (${seenGroups.size})`);
+    assert.ok(getLex("REVIEW_WEIGHTS_MAX_SCOPES") >= Object.keys(reg).length, `REVIEW_WEIGHTS_MAX_SCOPES < Modi (${Object.keys(reg).length})`);
+    assert.ok(getLex("LEVEL_STATS_MAX_ENTRIES") >= totalModeLevels * 2, `LEVEL_STATS_MAX_ENTRIES (${getLex("LEVEL_STATS_MAX_ENTRIES")}) zu knapp für ${totalModeLevels} Stufen`);
+
+    // B-13: midi-interval Fortschritts-Schlüssel passt zwischen Settings und Knopf
+    for (const lvl of reg["midi-interval"].levels) {
+      state.settings.mode = "midi-interval";
+      state.settings.midiIntervalDifficulty = lvl;
+      assert.equal(sb.getPracticeNodeKeyFromSettings(state.settings), `midi-interval:${lvl}`);
+      assert.equal(sb.getExerciseProgressNodeKey({ dataset: { launchMidiInt: String(lvl) } }), `midi-interval:${lvl}`);
+    }
+
+    // B-23: rhythmDictationGuided in Hausaufgaben-Links & keyMode/timeSig im Übungsstand
+    for (const guidedMode of getLex("RHYTHM_DICTATION_GUIDED_MODES")) {
+      const hash = sb.encodeHomeworkHash({ mode: guidedMode, level: 1, rhythmDictationGuided: true });
+      const parsed = sb.parseHomeworkHash(hash);
+      assert.equal(parsed?.rhythmDictationGuided, true, `${guidedMode}: rhythmDictationGuided fehlt nach Hash-Roundtrip`);
+      state.settings.rhythmDictationGuided = false;
+      sb.applyFullExerciseConfigToState(parsed);
+      assert.equal(state.settings.rhythmDictationGuided, true, `${guidedMode}: rhythmDictationGuided nach Start nicht gesetzt`);
+    }
+    state.settings.keyMode = "easy";
+    state.settings.timeSig = "6/8";
+    const snap = sb.snapshotPracticeSettings(state.settings);
+    assert.equal(snap.keyMode, "easy");
+    assert.equal(snap.timeSig, "6/8");
+  });
+
   // =====================================================
 };

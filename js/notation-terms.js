@@ -1027,8 +1027,11 @@ function playNotationTermDemo(demoId) {
 
   if (audioEngine.isInitialized) {
     runDemo();
-  } else if (typeof ensureAudioReady === "function") {
-    ensureAudioReady().then(runDemo).catch(() => {});
+  } else if (typeof ensureAudioReadyFor === "function") {
+    const startView = state?.currentView;
+    ensureAudioReadyFor({ view: startView }).then(ok => {
+      if (ok) runDemo();
+    }).catch(() => {});
   }
 }
 
@@ -1340,3 +1343,9 @@ function buildNotationSymbolReviewHTML(snap) {
   }
   return "";
 }
+
+registerExerciseMode("notation-symbols", {
+  generate: () => generateNotationSymbolsExercise(),
+  play: ({ ex }) => showNotationSymbolHint(ex),
+  tutorialGroup: "notation-symbols"
+});

@@ -814,4 +814,79 @@ module.exports = (t) => {
       assert.ok(line().includes(` · ${label} · `), line());
     }
   });
+
+  t.test("Profil-Sicherung iOS-App: direkt über Teilen-Menü ohne Auswahl und ohne DOCUMENTS (auch für Notfallkopie); Android unverändert", { tier: "fast" }, async (ctx) => {
+    ctx.resetAppState();
+    ctx.dom();
+    const chooser = sb.document.getElementById("spaceBackupExportChooser");
+    const exportBtn = sb.document.getElementById("exportProfileBtn");
+    const origCapacitor = sb.window.Capacitor;
+    const writes = [];
+    const shares = [];
+
+    const makeCap = (platform, { withShare = true } = {}) => ({
+      isNativePlatform: () => true,
+      getPlatform: () => platform,
+      Plugins: {
+        Filesystem: {
+          writeFile: async (opts) => {
+            writes.push({ platform, path: opts.path, directory: opts.directory, data: opts.data });
+            return { uri: `file:///cache/${opts.path}` };
+          }
+        },
+        ...(withShare ? { Share: { share: async (opts) => { shares.push({ platform, ...opts }); } } } : {})
+      }
+    });
+
+    try {
+      // 1. iOS-App: exportUserProfileBackup öffnet direkt Teilen über CACHE, niemals DOCUMENTS, Chooser bleibt zu
+      chooser.classList.add("hidden");
+      sb.window.Capacitor = makeCap("ios");
+      await sb.exportUserProfileBackup();
+      assert.ok(chooser.classList.contains("hidden"), "iOS-App darf #spaceBackupExportChooser nicht öffnen");
+      assert.strictEqual(exportBtn.getAttribute("aria-expanded"), "false");
+      assert.strictEqual(writes.length, 1);
+      assert.strictEqual(writes[0].directory, "CACHE");
+      assert.strictEqual(shares.length, 1);
+      assert.ok(shares[0].files[0].endsWith(".json"));
+      assert.strictEqual(writes.some(w => w.directory === "DOCUMENTS" || w.directory === "EXTERNAL"), false);
+
+      // 2. iOS-App: Beschädigte Profilkopie (useProfileRescueCopy) geht ebenfalls über CACHE + Share
+      writes.length = 0;
+      shares.length = 0;
+      const rescueKey = getLex("PROFILE_RESCUE_STORAGE_KEY");
+      sb.localStorage.setItem(rescueKey, "{broken-json");
+      await sb.useProfileRescueCopy();
+      assert.strictEqual(writes.length, 1);
+      assert.strictEqual(writes[0].directory, "CACHE");
+      assert.ok(writes[0].path.startsWith("lauscher-profil-kopie-"), writes[0].path);
+      assert.strictEqual(writes[0].data, "{broken-json");
+      assert.strictEqual(shares.length, 1);
+      sb.localStorage.removeItem(rescueKey);
+
+      // 3. iOS-App ohne Share-Plugin: fällt NICHT auf DOCUMENTS zurück und läuft in keine Endlosschleife
+      writes.length = 0;
+      shares.length = 0;
+      sb.window.Capacitor = makeCap("ios", { withShare: false });
+      await sb.saveProfileBackupLocally();
+      assert.strictEqual(writes.length, 0, "iOS-App darf auch im Fehlerfall nicht nach DOCUMENTS schreiben");
+
+      // 4. Android-App: zeigt weiterhin den Chooser und darf lokal nach DOCUMENTS schreiben
+      writes.length = 0;
+      shares.length = 0;
+      chooser.classList.add("hidden");
+      sb.window.Capacitor = makeCap("android");
+      await sb.exportUserProfileBackup();
+      assert.strictEqual(chooser.classList.contains("hidden"), false, "Android-App öffnet weiterhin den Chooser");
+      assert.strictEqual(exportBtn.getAttribute("aria-expanded"), "true");
+      assert.strictEqual(writes.length, 0);
+      await sb.saveProfileBackupLocally();
+      assert.strictEqual(writes.length, 1);
+      assert.strictEqual(writes[0].directory, "DOCUMENTS");
+      assert.ok(writes[0].path.startsWith("Lauscher/lauscher-profil-"));
+    } finally {
+      sb.window.Capacitor = origCapacitor;
+      chooser.classList.add("hidden");
+    }
+  });
 };
