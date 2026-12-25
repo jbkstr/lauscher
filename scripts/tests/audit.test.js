@@ -700,6 +700,16 @@ module.exports = (t) => {
       assert.equal(fallbackVariants[0], "data:image/png;base64,STD", "Ohne geladenes Metal-Bundle muss Standard-Pose als Fallback dienen");
       sb.loadMascotMetalBundle();
       assert.deepEqual(appendedSrcs, ["samples/mascot-metal-bundle.js"], "loadMascotMetalBundle muss gezielt das Metal-Bundle laden");
+
+      // Metal-HD ist vom Standard-HD-Bundle getrennt und lädt nur im Metal-Theme
+      assert.ok(
+        indexHtml.includes('data-lazy-mascot="metal-hd" data-lazy-src="samples/mascot-metal-hd-bundle.js"'),
+        "mascot-metal-hd-bundle.js muss als lazy Platzhalter in index.html stehen"
+      );
+      assert.ok(
+        indexHtml.includes('data-lazy-module="legal" data-lazy-src="legal.js"'),
+        "legal.js muss als lazy Platzhalter in index.html stehen"
+      );
     } finally {
       sb.document.querySelector = origQuery;
       sb.document.createElement = origCreate;
@@ -710,7 +720,93 @@ module.exports = (t) => {
       else sb.document.documentElement.setAttribute("data-theme", prevDataTheme);
       Object.assign(appState.settings, prevSettings);
       // Promise-Cache zurücksetzen
-      vm.runInContext("_mascotMetalBundleLoad = null; _mascotHdBundleLoad = null;", sb);
+      vm.runInContext("_mascotMetalBundleLoad = null; _mascotHdBundleLoad = null; _mascotMetalHdBundleLoad = null;", sb);
+    }
+  });
+
+  runTest("Performance-Audit 2026-12-25: Sample-Retry, Metal-HD-Split & PWA-Update-Sperren", async () => {
+    const origQuery = sb.document.querySelector;
+    const origCreate = sb.document.createElement;
+    const origAppend = sb.document.head.appendChild;
+    const origGetById = sb.document.getElementById;
+    const prevTheme = sb.document.documentElement.getAttribute("data-theme");
+    const prevView = appState.currentView;
+    const prevListenOnly = appState.listenOnly ? { ...appState.listenOnly } : null;
+    const created = [];
+
+    try {
+      // 1. Sample-Bundle-Loader gibt bei Netzwerkfehler (offline) den Cache frei, sodass ein zweiter Versuch lädt
+      vm.runInContext('delete window.EARLAB_SAMPLE_PACKS.guitar; delete _samplePackBundleLoads.guitar;', sb);
+      sb.document.querySelector = (sel) => {
+        if (sel === 'script[data-lazy-sample="guitar"][data-lazy-src]') {
+          return { getAttribute: (k) => (k === "data-lazy-src" ? "samples/guitar-bundle.js" : null) };
+        }
+        if (sel === 'script[data-lazy-mascot="hd"][data-lazy-src]') {
+          return { getAttribute: (k) => (k === "data-lazy-src" ? "samples/mascot-hd-bundle.js" : null) };
+        }
+        if (sel === 'script[data-lazy-mascot="metal-hd"][data-lazy-src]') {
+          return { getAttribute: (k) => (k === "data-lazy-src" ? "samples/mascot-metal-hd-bundle.js" : null) };
+        }
+        return null;
+      };
+      sb.document.createElement = () => {
+        const el = { src: "", async: false, onload: null, onerror: null, removed: false, remove() { this.removed = true; } };
+        created.push(el);
+        return el;
+      };
+      sb.document.head.appendChild = (el) => el;
+
+      const p1 = sb.ensureSamplePackBundleLoaded("guitar");
+      assert.equal(created.length, 1);
+      assert.equal(created[0].src, "samples/guitar-bundle.js");
+      created[0].onerror();
+      assert.equal(await p1, false, "Fehlgeschlagener Sample-Load liefert false");
+      assert.equal(created[0].removed, true, "Fehlgeschlagenes <script> wird entfernt");
+
+      const p2 = sb.ensureSamplePackBundleLoaded("guitar");
+      assert.equal(created.length, 2, "Nach onerror muss ein erneuter Abruf starten");
+      vm.runInContext('window.EARLAB_SAMPLE_PACKS.guitar = { notes: {} };', sb);
+      created[1].onload();
+      assert.equal(await p2, true, "Zweiter Versuch nach Wiederherstellung liefert true");
+
+      // 2. Metal-HD-Split: Standard-Theme lädt nur Standard-HD, Metal-Theme nur Metal-HD
+      created.length = 0;
+      vm.runInContext("_mascotHdBundleLoad = null; _mascotMetalHdBundleLoad = null;", sb);
+      sb.document.documentElement.setAttribute("data-theme", "waldlichtung");
+      sb.loadMascotHdBundle();
+      assert.deepEqual(created.map(s => s.src), ["samples/mascot-hd-bundle.js"], "Standard-Theme lädt nur mascot-hd-bundle.js");
+
+      created.length = 0;
+      sb.document.documentElement.setAttribute("data-theme", "metal");
+      sb.loadMascotHdBundle();
+      assert.deepEqual(created.map(s => s.src), ["samples/mascot-metal-hd-bundle.js"], "Metal-Theme lädt mascot-metal-hd-bundle.js");
+
+      // 3. canApplyPwaUpdateNow() sperrt bei aktivem Undo-Toast und Nur-Hören-Modus
+      appState.currentView = "home";
+      sb.document.querySelector = () => null;
+      sb.document.getElementById = (id) => {
+        if (id === "appToast") {
+          return { classList: { contains: (c) => c === "is-visible" || c === "has-action" } };
+        }
+        return null;
+      };
+      assert.equal(sb.canApplyPwaUpdateNow(), false, "Aktiver Rückgängig-Toast muss PWA-Update sperren");
+
+      sb.document.getElementById = () => null;
+      if (appState.listenOnly) appState.listenOnly.active = true;
+      assert.equal(sb.canApplyPwaUpdateNow(), false, "Nur-Hören-Modus muss PWA-Update sperren");
+      if (appState.listenOnly) appState.listenOnly.active = false;
+      assert.equal(sb.canApplyPwaUpdateNow(), true, "Auf ruhiger Startseite darf PWA-Update laufen");
+    } finally {
+      sb.document.querySelector = origQuery;
+      sb.document.createElement = origCreate;
+      sb.document.head.appendChild = origAppend;
+      sb.document.getElementById = origGetById;
+      if (prevTheme === null) sb.document.documentElement.removeAttribute("data-theme");
+      else sb.document.documentElement.setAttribute("data-theme", prevTheme);
+      appState.currentView = prevView;
+      if (appState.listenOnly && prevListenOnly) Object.assign(appState.listenOnly, prevListenOnly);
+      vm.runInContext('delete window.EARLAB_SAMPLE_PACKS.guitar; delete _samplePackBundleLoads.guitar; _mascotHdBundleLoad = null; _mascotMetalHdBundleLoad = null;', sb);
     }
   });
 

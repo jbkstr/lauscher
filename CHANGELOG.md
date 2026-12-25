@@ -4,6 +4,12 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Improved**
+- Faster startup on mobile connections and smaller PWA updates: audio sample packs now load on demand after the app opens instead of competing with startup scripts, inactive instrument samples stay unloaded on iOS and low-memory devices until needed, and failed sample downloads retry automatically once back online.
+- Knowledge bundles (including German and English), legal notices, and the Metal theme's HD mascot poses now load lazily in the background or when opened, reducing initial download size and keeping non-Metal users from downloading Metal HD graphics.
+- Web app updates now reuse unchanged files from the cache instead of re-downloading the entire app shell on every patch, and wait when closing music, tutorials, popovers, Listen-Only mode, or an Undo toast are active.
+- Exercise layout fitting and tuner resize handling avoid redundant style recalculations during compact landscape fits.
+
 **Fixed**
 - In "Play Chords" and "Play Scales & Modes", the raccoon now stays inside its card on small phones, even while changing its pose.
 

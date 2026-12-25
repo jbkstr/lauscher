@@ -71,6 +71,7 @@ function getMascotVariantsForMood(mood = "idle") {
 const MASCOT_HD_SLOTS = new Set(["hero", "space", "stage", "warmup", "break", "welcomeGreet", "dailyRound", "homework"]);
 let _mascotHdBundleLoad = null;
 let _mascotMetalBundleLoad = null;
+let _mascotMetalHdBundleLoad = null;
 
 function isMascotMetalBundleReady() {
   return typeof LAUSCHER_MASCOT_METAL_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_VARIANTS);
@@ -110,11 +111,15 @@ function isMascotHdBundleReady() {
   return typeof LAUSCHER_MASCOT_HD_VARIANTS !== "undefined";
 }
 
+function isMascotMetalHdBundleReady() {
+  return typeof LAUSCHER_MASCOT_METAL_HD_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_HD_VARIANTS);
+}
+
 function getMascotHdVariantsForMood(key) {
-  if (key === "logo" || !isMascotHdBundleReady()) return [];
+  if (key === "logo") return [];
   const map = isMetalMascotThemeActive()
-    ? (typeof LAUSCHER_MASCOT_METAL_HD_VARIANTS !== "undefined" ? LAUSCHER_MASCOT_METAL_HD_VARIANTS : null)
-    : LAUSCHER_MASCOT_HD_VARIANTS;
+    ? (isMascotMetalHdBundleReady() ? LAUSCHER_MASCOT_METAL_HD_VARIANTS : null)
+    : (isMascotHdBundleReady() ? LAUSCHER_MASCOT_HD_VARIANTS : null);
   return map && Array.isArray(map[key]) ? map[key].filter(Boolean) : [];
 }
 
@@ -122,9 +127,41 @@ function wantsMascotHd(options) {
   return Boolean(options?.hd || (options?.slot && MASCOT_HD_SLOTS.has(options.slot)));
 }
 
-// Lädt das HD-Bundle im Hintergrund nach (im Mobile-Bundle ist es schon eingebettet) und tauscht danach
-// die sichtbaren großen Maskottchen gegen HD-Posen derselben Stimmung.
+// Lädt die Metal-HD-Posen (~1,88 MB) nur nach, wenn das Metal-Theme aktiv ist oder gewählt wird
+// (im Mobile-Bundle sind sie bereits eingebettet).
+function loadMascotMetalHdBundle() {
+  if (isMascotMetalHdBundleReady()) return Promise.resolve(true);
+  if (_mascotMetalHdBundleLoad) return _mascotMetalHdBundleLoad;
+  const placeholder = typeof document !== "undefined"
+    ? document.querySelector('script[data-lazy-mascot="metal-hd"][data-lazy-src]')
+    : null;
+  if (!placeholder) return Promise.resolve(false);
+  _mascotMetalHdBundleLoad = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = placeholder.getAttribute("data-lazy-src");
+    script.async = true;
+    script.onload = () => {
+      const ok = isMascotMetalHdBundleReady();
+      if (!ok) _mascotMetalHdBundleLoad = null;
+      if (ok && isMetalMascotThemeActive()) refreshVisibleHdMascots();
+      resolve(ok);
+    };
+    script.onerror = () => {
+      _mascotMetalHdBundleLoad = null;
+      script.remove?.();
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  return _mascotMetalHdBundleLoad;
+}
+
+// Lädt das Standard-HD-Bundle im Hintergrund nach (im Mobile-Bundle ist es schon eingebettet) und tauscht danach
+// die sichtbaren großen Maskottchen gegen HD-Posen derselben Stimmung. Im Metal-Theme wird gezielt das Metal-HD-Bundle geladen.
 function loadMascotHdBundle() {
+  if (isMetalMascotThemeActive()) {
+    return loadMascotMetalHdBundle();
+  }
   if (isMascotHdBundleReady()) return Promise.resolve(true);
   if (_mascotHdBundleLoad) return _mascotHdBundleLoad;
   const placeholder = typeof document !== "undefined"
@@ -143,6 +180,7 @@ function loadMascotHdBundle() {
     };
     script.onerror = () => {
       _mascotHdBundleLoad = null;
+      script.remove?.();
       resolve(false);
     };
     document.head.appendChild(script);
@@ -242,8 +280,12 @@ function getMascotAssetUri(mood = "idle", options = null) {
 
 function refreshAllVisibleMascotsForTheme(force = false) {
   const nextMetal = isMetalMascotThemeActive();
-  if (nextMetal && !isMascotMetalBundleReady()) {
-    loadMascotMetalBundle();
+  if (nextMetal) {
+    if (!isMascotMetalBundleReady()) loadMascotMetalBundle();
+    if (!isMascotMetalHdBundleReady()) loadMascotMetalHdBundle();
+  } else if (_mascotMetalHdBundleLoad && !isMascotHdBundleReady()) {
+    // Nutzer kam aus Metal zurück zu einem Standard-Theme: Standard-HD jetzt nachladen
+    loadMascotHdBundle();
   }
   if (!force && _mascotRotationState.lastMetalMode === nextMetal) return;
   _mascotRotationState.lastMetalMode = nextMetal;

@@ -155,8 +155,9 @@ function positionOpenModulePopovers() {
  * fitExerciseLayout() sonst zufällig eine Stufe zu stark verdichten würde. Die Transform wird nur für
  * die synchrone Messung per !important neutralisiert (kein Neuzeichnen, Animation läuft weiter).
  */
-function getStageCardOverflowPx(stageCard) {
+function getStageCardOverflowPx(stageCard, { mascotNeutralized = false } = {}) {
   if (!stageCard) return 0;
+  if (mascotNeutralized) return stageCard.scrollHeight - stageCard.clientHeight;
   const mascot = stageCard.querySelector(":scope > .stage-mascot");
   if (!mascot) return stageCard.scrollHeight - stageCard.clientHeight;
   // Transitions stehen in der Kaskade über !important – daher auch die Transition kurz abschalten
@@ -213,9 +214,20 @@ function fitExerciseLayout(reset = true) {
   const hintBubbles = Array.from(card?.querySelectorAll(".modes-root-hint-bubble") || []);
   hintBubbles.forEach(bubble => { bubble.style.position = "fixed"; });
 
+  const stageWrap = view.querySelector(".stage-wrapper");
+  const stageCard = stageWrap?.querySelector(".central-stage");
+  const stageMascot = stageCard?.querySelector(":scope > .stage-mascot") || null;
+  let savedMascotStyles = null;
+  if (stageMascot) {
+    // Einmalig für alle fit-Stufen neutralisieren statt bis zu 5× pro Durchlauf Reflows zu erzwingen
+    savedMascotStyles = ["transition", "transform"].map((prop) => [
+      prop, stageMascot.style.getPropertyValue(prop), stageMascot.style.getPropertyPriority(prop)
+    ]);
+    stageMascot.style.setProperty("transition", "none", "important");
+    stageMascot.style.setProperty("transform", "none", "important");
+  }
+
   try {
-    const stageWrap = view.querySelector(".stage-wrapper");
-    const stageCard = stageWrap?.querySelector(".central-stage");
     const dock = view.querySelector(".bottom-dock");
     const isLandscape = isExerciseLandscapeSplit(view);
     // Querformat-Doppelsystem blendet die Bühne per CSS aus – dann gilt keine Mindesthöhe für sie
@@ -235,7 +247,7 @@ function fitExerciseLayout(reset = true) {
         : (isLandscape && view.clientHeight <= 480 ? EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT : EXERCISE_MIN_STAGE_PX);
       return view.scrollHeight <= view.clientHeight + 1 &&
         (!stageWrap || isStageHidden() || stageWrap.clientHeight >= minStageH) &&
-        (!stageCard || getStageCardOverflowPx(stageCard) <= 2) &&
+        (!stageCard || getStageCardOverflowPx(stageCard, { mascotNeutralized: Boolean(stageMascot) }) <= 2) &&
         (!isLandscape || !dock || dock.scrollHeight <= dock.clientHeight + 2) &&
         (!isLandscape || !card || card.scrollHeight <= card.clientHeight + 2) &&
         grandStaffUnscaled();
@@ -289,6 +301,15 @@ function fitExerciseLayout(reset = true) {
     lastExerciseFitSnapshot = getExerciseFitSnapshot();
     lastExerciseFitViewSize = getExerciseFitViewSize();
   } finally {
+    if (stageMascot && savedMascotStyles) {
+      const restore = ([prop, value, prio]) => {
+        if (value) stageMascot.style.setProperty(prop, value, prio);
+        else stageMascot.style.removeProperty(prop);
+      };
+      restore(savedMascotStyles[1]);
+      void getComputedStyle(stageMascot).transform; // Stil festschreiben, damit die Rückkehr nicht animiert
+      restore(savedMascotStyles[0]);
+    }
     openFloatingPopovers.forEach(pop => { pop.style.display = ""; });
     hintBubbles.forEach(bubble => { bubble.style.position = ""; });
     positionOpenModulePopovers();

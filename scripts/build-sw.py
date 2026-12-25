@@ -133,17 +133,27 @@ def file_hash(root: Path, rel: str) -> str:
 
 SW_TEMPLATE = r"""// Lauscher • Service Worker (automatisch erzeugt von scripts/build-sw.py – nicht von Hand bearbeiten)
 //
-// Zwei Caches:
-// - App-Shell (CACHE_NAME): Core-Code, Styles, aktive Fonts, Standard-Maskottchen & Icons – beim Install precacht.
-// - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, optionale Sprachen & Zusatz-Fonts –
-//   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
-//   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
+// Zwei hash-versionierte Caches:
+// - App-Shell (PRECACHE_CACHE_NAME): Core-Code, Styles, aktive Fonts, Standard-Maskottchen & Icons – beim Install
+//   nur geänderte/fehlende Hashes nachladen (Delta-Update statt Komplett-Download) und beim Activate aufräumen.
+// - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
+//   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
 const CACHE_NAME = __CACHE_NAME__;
+const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = __PRECACHE_URLS__;
+// Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
+const PRECACHE_KEYS = __PRECACHE_KEYS__;
 // Lazy-Asset → inhalts-versionierter Cache-Schlüssel
 const RUNTIME_CACHE_KEYS = __RUNTIME_CACHE_KEYS__;
+
+const PRECACHE_KEY_BY_HREF = new Map(
+  Object.entries(PRECACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
+);
+if (PRECACHE_KEYS["./index.html"]) {
+  PRECACHE_KEY_BY_HREF.set(new URL("./", self.location).href, PRECACHE_KEYS["./index.html"]);
+}
 
 const RUNTIME_KEY_BY_HREF = new Map(
   Object.entries(RUNTIME_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
@@ -165,9 +175,12 @@ async function fetchForCache(url) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
-    const shell = await caches.open(CACHE_NAME);
-    await runQueue(PRECACHE_URLS, 6, async (url) => {
-      await shell.put(url, await fetchForCache(url));
+    const precache = await caches.open(PRECACHE_CACHE_NAME);
+    const entries = Object.entries(PRECACHE_KEYS);
+    await runQueue(entries, 6, async ([url, versionedKey]) => {
+      const existing = await precache.match(versionedKey);
+      if (existing) return;
+      await precache.put(versionedKey, await fetchForCache(url));
     });
     // Version-Skew vermeiden: nur sofort aktivieren, wenn keine offenen Fenster auf einer älteren Version laufen
     const openClients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
@@ -178,8 +191,26 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
+  if (!event.data) return;
+  if (event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
+    return;
+  }
+  if (event.data.type === "WARM_RUNTIME" && Array.isArray(event.data.urls)) {
+    const urls = event.data.urls.slice(0, 8);
+    event.waitUntil((async () => {
+      const runtime = await caches.open(RUNTIME_CACHE_NAME);
+      for (const rel of urls) {
+        if (typeof rel !== "string") continue;
+        const runtimeKey = RUNTIME_CACHE_KEYS[rel];
+        if (!runtimeKey) continue;
+        if (await runtime.match(runtimeKey)) continue;
+        try {
+          const response = await fetch(rel);
+          if (response && response.ok) await runtime.put(runtimeKey, response);
+        } catch (_) {}
+      }
+    })());
   }
 });
 
@@ -188,14 +219,24 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== RUNTIME_CACHE_NAME)
+        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== PRECACHE_CACHE_NAME && key !== RUNTIME_CACHE_NAME)
         .map((key) => caches.delete(key))
     );
-    // Veraltete Runtime-Asset-Versionen entfernen
-    const runtime = await caches.open(RUNTIME_CACHE_NAME);
-    const wanted = new Set(Object.values(RUNTIME_CACHE_KEYS).map((key) => new URL(key, self.location).href));
-    const entries = await runtime.keys();
-    await Promise.all(entries.filter((req) => !wanted.has(req.url)).map((req) => runtime.delete(req)));
+    // Veraltete Precache- und Runtime-Asset-Versionen entfernen
+    const pruneCache = async (cacheName, keyMap) => {
+      const cache = await caches.open(cacheName);
+      const wanted = new Set(Object.values(keyMap).map((key) => new URL(key, self.location).href));
+      const entries = await cache.keys();
+      await Promise.all(
+        entries
+          .filter((req) => !wanted.has(new URL(req.url, self.location).href))
+          .map((req) => cache.delete(req))
+      );
+    };
+    await Promise.all([
+      pruneCache(PRECACHE_CACHE_NAME, PRECACHE_KEYS),
+      pruneCache(RUNTIME_CACHE_NAME, RUNTIME_CACHE_KEYS)
+    ]);
   })());
 });
 
@@ -206,19 +247,34 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const hrefNoQuery = url.origin + url.pathname;
+
   if (request.mode === "navigate") {
+    const navKey = PRECACHE_KEY_BY_HREF.get(hrefNoQuery) || PRECACHE_KEYS["./index.html"];
     event.respondWith(
-      caches.open(CACHE_NAME).then((shell) =>
-        shell.match(request, { ignoreSearch: true }).then((cached) => {
+      caches.open(PRECACHE_CACHE_NAME).then((precache) =>
+        (navKey ? precache.match(navKey) : Promise.resolve(null)).then((cached) => {
           if (cached) return cached;
-          return shell.match("./index.html").then((indexCached) => indexCached || fetch(request));
+          const indexKey = PRECACHE_KEYS["./index.html"];
+          return (indexKey ? precache.match(indexKey) : Promise.resolve(null))
+            .then((indexCached) => indexCached || fetch(request));
         })
       )
     );
     return;
   }
 
-  const runtimeKey = RUNTIME_KEY_BY_HREF.get(url.origin + url.pathname);
+  const precacheKey = PRECACHE_KEY_BY_HREF.get(hrefNoQuery);
+  if (precacheKey) {
+    event.respondWith(
+      caches.open(PRECACHE_CACHE_NAME).then((precache) =>
+        precache.match(precacheKey).then((cached) => cached || fetch(request))
+      )
+    );
+    return;
+  }
+
+  const runtimeKey = RUNTIME_KEY_BY_HREF.get(hrefNoQuery);
   if (runtimeKey) {
     event.respondWith((async () => {
       const runtime = await caches.open(RUNTIME_CACHE_NAME);
@@ -233,20 +289,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.open(CACHE_NAME).then((shell) =>
-      shell.match(request, { ignoreSearch: true }).then((cached) => cached || fetch(request))
-    )
-  );
+  event.respondWith(fetch(request));
 });
 """
 
 
-def render_sw(cache_name: str, core_rels: list[str], runtime_keys: dict[str, str]) -> str:
-    urls = ["./"] + [f"./{rel}" for rel in core_rels]
+def render_sw(cache_name: str, core_rels: list[str], precache_keys: dict[str, str], runtime_keys: dict[str, str]) -> str:
+    urls = [f"./{rel}" for rel in core_rels]
     return (SW_TEMPLATE
             .replace("__CACHE_NAME__", json.dumps(cache_name))
             .replace("__PRECACHE_URLS__", json.dumps(urls, indent=2, ensure_ascii=False))
+            .replace("__PRECACHE_KEYS__", json.dumps(precache_keys, indent=2, ensure_ascii=False))
             .replace("__RUNTIME_CACHE_KEYS__", json.dumps(runtime_keys, indent=2, ensure_ascii=False)))
 
 
@@ -262,22 +315,23 @@ def main() -> int:
     out = root / "sw.js"
     rels = collect_assets(root)
     core_rels, runtime_rels = split_sw_assets(root, rels)
+    precache_keys = {f"./{rel}": f"./{rel}?h={file_hash(root, rel)}" for rel in core_rels}
     runtime_keys = {f"./{rel}": f"./{rel}?h={file_hash(root, rel)}" for rel in runtime_rels}
     version_tag = read_version_tag(root)
     digest = compute_content_hash(root, core_rels)
     cache_name = f"lauscher-{version_tag}-{digest}"
-    result = render_sw(cache_name, core_rels, runtime_keys)
+    result = render_sw(cache_name, core_rels, precache_keys, runtime_keys)
 
     if args.check:
         current = out.read_text(encoding="utf-8") if out.is_file() else None
         if current == result:
-            print(f"✓ sw.js ist aktuell ({len(core_rels) + 1} Core + {len(runtime_rels)} Runtime, {cache_name}).")
+            print(f"✓ sw.js ist aktuell ({len(core_rels)} Core + {len(runtime_rels)} Runtime, {cache_name}).")
             return 0
         print("✗ sw.js ist veraltet. Neu erzeugen mit: python3 scripts/build-sw.py")
         return 1
 
     out.write_text(result, encoding="utf-8")
-    print(f"✓ sw.js erzeugt ({len(core_rels) + 1} Core + {len(runtime_rels)} Runtime, {cache_name}).")
+    print(f"✓ sw.js erzeugt ({len(core_rels)} Core + {len(runtime_rels)} Runtime, {cache_name}).")
     return 0
 
 

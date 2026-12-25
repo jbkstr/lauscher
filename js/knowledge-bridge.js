@@ -360,6 +360,15 @@ function renderWhySoundCardHtml(card, role) {
 function openWhySoundModal() {
   const ex = state.currentExercise;
   if (!canShowWhySound(ex)) return;
+  if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof ensureKnowledgeLanguageLoaded === "function") {
+    const reqEx = ex;
+    ensureKnowledgeLanguageLoaded(state?.settings?.language || "de", () => {
+      if (state.currentView === "exercise" && state.currentExercise === reqEx) {
+        openWhySoundModal();
+      }
+    });
+    return;
+  }
   const kind = getWhySoundKind(ex);
   const targetKey = ex.targetItem.key;
   const chosenKey = state.wrongAnswerData.chosen.key;

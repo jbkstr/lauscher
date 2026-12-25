@@ -473,6 +473,10 @@ function renderKnowledgeHub() {
   initKnowledgeSearch();
   // Cache beim Sprach-/Moduswechsel leeren
   Object.keys(_knowledgeSearchIndexCache).forEach(k => delete _knowledgeSearchIndexCache[k]);
+  if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded()) {
+    if (typeof requestKnowledgeLanguage === "function") requestKnowledgeLanguage(state?.settings?.language || "de");
+    return;
+  }
   const listEl = document.getElementById("articlesNavList");
   if (!listEl || typeof getLocalizedKnowledgeArticles !== "function") return;
   const rawArticles = getLocalizedKnowledgeArticles();
@@ -602,6 +606,20 @@ let knowledgeSolfegeTonality = "major";
 function openKnowledgeRef(refKey, options = {}) {
   const container = document.getElementById("knowledgeDetailContent");
   if (!container) return;
+  if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded()) {
+    if (!options.refreshOnly) {
+      state.knowledgeReturnView = options.returnView || (state.currentView === "circle" ? "circle" : "knowledge");
+    }
+    state.activeKnowledgeDetail = { kind: "ref", key: refKey };
+    if (typeof ensureKnowledgeLanguageLoaded === "function") {
+      ensureKnowledgeLanguageLoaded(state?.settings?.language || "de", () => {
+        if (state.activeKnowledgeDetail?.kind === "ref" && state.activeKnowledgeDetail.key === refKey) {
+          openKnowledgeRef(refKey, options);
+        }
+      });
+    }
+    return;
+  }
   // Querverweise wechseln die Seite ohne Ansichtswechsel – laufende Wellen-Animation & Rhythmus-Rad hier beenden
   stopWaveAnimation();
   if (typeof stopRhythmWheel === "function") stopRhythmWheel();
@@ -1285,6 +1303,20 @@ function openKnowledgeRef(refKey, options = {}) {
 }
 
 function openKnowledgeArticle(articleId, options = {}) {
+  if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded()) {
+    if (!options.refreshOnly) {
+      state.knowledgeReturnView = options.returnView || "knowledge";
+    }
+    state.activeKnowledgeDetail = { kind: "article", id: articleId };
+    if (typeof ensureKnowledgeLanguageLoaded === "function") {
+      ensureKnowledgeLanguageLoaded(state?.settings?.language || "de", () => {
+        if (state.activeKnowledgeDetail?.kind === "article" && state.activeKnowledgeDetail.id === articleId) {
+          openKnowledgeArticle(articleId, options);
+        }
+      });
+    }
+    return;
+  }
   const articles = getLocalizedKnowledgeArticles();
   const art = articles.find(a => a.id === articleId);
   const container = document.getElementById("knowledgeDetailContent");
@@ -1326,6 +1358,10 @@ function openCircleOfFifthsView(returnView = "tools") {
 function renderCircleOfFifthsView() {
   const container = document.getElementById("circleToolContent");
   if (!container || typeof renderCircleOfFifthsToolHTML !== "function") return;
+  if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded()) {
+    if (typeof requestKnowledgeLanguage === "function") requestKnowledgeLanguage(state?.settings?.language || "de");
+    return;
+  }
   const cof = state.circleOfFifthsState || { idx: 0, ringMode: "major", tab: "chords" };
   container.innerHTML = renderCircleOfFifthsToolHTML(cof.idx, cof.ringMode, cof.tab);
   bindKnowledgeAudioButtons(container);

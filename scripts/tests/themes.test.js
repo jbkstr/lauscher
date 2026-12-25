@@ -86,7 +86,7 @@ module.exports = (t) => {
   runTest("Maskottchen-Effekte: jede Lausch- & Frage-Pose hat einen Anker (js/mascot-fx.js)", () => {
     const ctx = { console, Object, Array, Math, Number, String, JSON };
     vm.createContext(ctx);
-    for (const rel of ["samples/mascot-bundle.js", "samples/mascot-hd-bundle.js", "samples/mascot-metal-bundle.js"]) {
+    for (const rel of ["samples/mascot-bundle.js", "samples/mascot-hd-bundle.js", "samples/mascot-metal-bundle.js", "samples/mascot-metal-hd-bundle.js"]) {
       // const → var, damit die Bundles als Eigenschaften des Kontexts lesbar sind
       vm.runInContext(fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/^const /gm, "var "), ctx, { filename: rel });
     }

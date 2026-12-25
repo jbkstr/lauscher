@@ -38,6 +38,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "samples" / "mascot-hd-bundle.js"
+METAL_HD_OUT = ROOT / "samples" / "mascot-metal-hd-bundle.js"
 SPLASH_OUT = ROOT / "samples" / "mascot-splash-bundle.js"
 HD_SIZE = 384          # Kantenlänge: reicht für ~128 CSS-px auf 3×-Displays
 WEBP_QUALITY = 86
@@ -461,10 +462,46 @@ def match_originals(src: Path, poses):
     return best, skipped
 
 
+def split_existing_hd_bundle():
+    """Teilt ein bestehendes Kombibundle samples/mascot-hd-bundle.js verlustfrei in Standard-HD + Metal-HD."""
+    src = OUT.read_text(encoding="utf-8")
+    std_m = re.search(r"(const LAUSCHER_MASCOT_HD_VARIANTS = \{.*?\n\};)", src, re.S)
+    metal_m = re.search(r"(const LAUSCHER_MASCOT_METAL_HD_VARIANTS = \{.*?\n\};)", src, re.S)
+    if not std_m or not metal_m:
+        sys.exit("Fehler: Bestehendes mascot-hd-bundle.js enthält nicht beide Varianten-Blöcke.")
+    std_block, metal_block = std_m.group(1), metal_m.group(1)
+    std_count = len(re.findall(r'"data:image/', std_block))
+    metal_count = len(re.findall(r'"data:image/', metal_block))
+    std_js = "\n".join([
+        f"// Lauscher • Maskottchen in HD – Standard ({std_count} Posen, {HD_SIZE} px WebP, transparent) für große Anzeigen.",
+        "// Erzeugt von scripts/build-mascot-hd.py aus den Gemini-Originalen – nicht von Hand bearbeiten.",
+        "// Wird nach dem Start im Hintergrund nachgeladen (loadMascotHdBundle in js/themes-mascot.js).",
+        std_block,
+        "",
+    ])
+    metal_js = "\n".join([
+        f"// Lauscher • Maskottchen in HD – Metal ({metal_count} Posen, {HD_SIZE} px WebP, transparent) für große Anzeigen.",
+        "// Erzeugt von scripts/build-mascot-hd.py aus den Gemini-Originalen – nicht von Hand bearbeiten.",
+        "// Wird nur im Metal-Theme nachgeladen (loadMascotMetalHdBundle in js/themes-mascot.js).",
+        metal_block,
+        "",
+    ])
+    OUT.write_text(std_js, encoding="utf-8")
+    METAL_HD_OUT.write_text(metal_js, encoding="utf-8")
+    print(
+        f"✓ Aufgeteilt: {OUT.relative_to(ROOT)} ({std_count} Posen, {OUT.stat().st_size / 1024:.0f} KB) + "
+        f"{METAL_HD_OUT.relative_to(ROOT)} ({metal_count} Posen, {METAL_HD_OUT.stat().st_size / 1024:.0f} KB)."
+    )
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src", type=Path, default=ROOT / "design" / "gemini-output", help="Ordner mit Gemini-Originalen")
+    ap.add_argument("--split-existing", action="store_true", help="Bestehendes Kombibundle verlustfrei in Standard + Metal-HD aufteilen")
     args = ap.parse_args()
+    if args.split_existing:
+        split_existing_hd_bundle()
+        return
     if not features.check("webp"):
         sys.exit("Fehler: Pillow wurde ohne WebP-Unterstützung gebaut.")
     if not args.src.is_dir():
@@ -501,24 +538,34 @@ def main():
         lines.append("};")
         return "\n".join(lines)
 
-    count = sum(len(v) for d in out.values() for v in d.values())
-    js = "\n".join([
-        f"// Lauscher • Maskottchen in HD ({count} Posen, {HD_SIZE} px WebP, transparent) für große Anzeigen.",
+    std_count = sum(len(v) for v in out["std"].values())
+    metal_count = sum(len(v) for v in out["metal"].values())
+    std_js = "\n".join([
+        f"// Lauscher • Maskottchen in HD – Standard ({std_count} Posen, {HD_SIZE} px WebP, transparent) für große Anzeigen.",
         "// Erzeugt von scripts/build-mascot-hd.py aus den Gemini-Originalen – nicht von Hand bearbeiten.",
-        "// Wird nach dem Start im Hintergrund nachgeladen (loadMascotHdBundle in js/catalogs.js).",
+        "// Wird nach dem Start im Hintergrund nachgeladen (loadMascotHdBundle in js/themes-mascot.js).",
         js_map("LAUSCHER_MASCOT_HD_VARIANTS", out["std"]),
         "",
+    ])
+    metal_js = "\n".join([
+        f"// Lauscher • Maskottchen in HD – Metal ({metal_count} Posen, {HD_SIZE} px WebP, transparent) für große Anzeigen.",
+        "// Erzeugt von scripts/build-mascot-hd.py aus den Gemini-Originalen – nicht von Hand bearbeiten.",
+        "// Wird nur im Metal-Theme nachgeladen (loadMascotMetalHdBundle in js/themes-mascot.js).",
         js_map("LAUSCHER_MASCOT_METAL_HD_VARIANTS", out["metal"]),
         "",
     ])
-    OUT.write_text(js, encoding="utf-8")
+    OUT.write_text(std_js, encoding="utf-8")
+    METAL_HD_OUT.write_text(metal_js, encoding="utf-8")
     write_splash_bundle(splash)
 
     for pool in ("std", "metal"):
         print(f"{pool:5}: " + ", ".join(f"{m} {len(out[pool][m])}" for m in MOODS))
     for f, why in skipped:
         print(f"  übersprungen: {f.name} ({why})")
-    print(f"✓ {OUT.relative_to(ROOT)} erzeugt: {count} Posen, {total / 1024:.0f} KB WebP, Datei {OUT.stat().st_size / 1024:.0f} KB.")
+    print(
+        f"✓ {OUT.relative_to(ROOT)} ({std_count} Posen, {OUT.stat().st_size / 1024:.0f} KB) + "
+        f"{METAL_HD_OUT.relative_to(ROOT)} ({metal_count} Posen, {METAL_HD_OUT.stat().st_size / 1024:.0f} KB) erzeugt."
+    )
 
 
 def write_splash_bundle(splash):

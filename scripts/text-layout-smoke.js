@@ -76,9 +76,12 @@
         ? Object.keys(APP_LANGUAGES).filter((k) => APP_LANGUAGES[k].available !== false && !APP_LANGUAGES[k].placeholder)
         : ["de", "en"],
       knowledgeLoaded(lang) {
-        if (lang === "de" || lang === "en") return true;
         if (!document.querySelector(`script[data-lazy-lang="${lang}"][data-lazy-src]`)) return true;
-        return typeof _knowledgeLazyLoads !== "undefined" && Boolean(_knowledgeLazyLoads[lang]?.done);
+        const baseOk = typeof isKnowledgeBaseLoaded === "function" ? isKnowledgeBaseLoaded() : true;
+        const langOk = typeof isKnowledgeLanguageLoaded === "function"
+          ? isKnowledgeLanguageLoaded(lang)
+          : (typeof _knowledgeLazyLoads !== "undefined" && Boolean(_knowledgeLazyLoads[lang]?.done));
+        return baseOk && langOk;
       }
     };
     return;
@@ -288,7 +291,7 @@
     const B = w.__lauscherTextSmokeBridge;
     const screens = [];
     const view = (id, group, fn) => screens.push({ id, group, async open() { fn(); return shellRoots(d); } });
-    const modal = (id, group, backdropId, fn) => screens.push({ id, group, async open() { fn(); return modalRoots(d, backdropId); } });
+    const modal = (id, group, backdropId, fn) => screens.push({ id, group, async open() { await fn(); return modalRoots(d, backdropId); } });
 
     view("home", "main", () => w.switchView("home"));
     view("tools", "main", () => w.switchView("tools"));
@@ -469,7 +472,8 @@
       w.openAboutModal();
       w.openAboutHelp();
     });
-    ["imprint", "privacy", "terms", "licenses"].forEach((kind) => modal(`about-legal:${kind}`, "legal", "aboutBackdrop", () => {
+    ["imprint", "privacy", "terms", "licenses"].forEach((kind) => modal(`about-legal:${kind}`, "legal", "aboutBackdrop", async () => {
+      if (typeof w.ensureLegalScriptLoaded === "function") await w.ensureLegalScriptLoaded();
       w.openAboutModal();
       w.openAboutLegal(kind);
     }));
@@ -1595,6 +1599,12 @@
           dismissOverlays(w);
           const B = w.__lauscherTextSmokeBridge;
           langs = opts.langs === "all" ? B.languages : opts.langs;
+          // Basis-Wissenspaket (DE) vor buildScreens sicherstellen, damit alle Artikel- und Referenz-Ansichten gefunden werden
+          if (!B.knowledgeLoaded("de")) {
+            w.requestKnowledgeLanguage?.("de");
+            const kt0 = Date.now();
+            while (Date.now() - kt0 < 8000 && !B.knowledgeLoaded("de")) await sleep(60);
+          }
           screens = buildScreens(w, opts);
           report.plan = { langs, groups: [...new Set(screens.map((s) => s.group))], viewports: opts.viewports.map((v) => v.join("×")), screens: screens.map((s) => s.id) };
           report.total = opts.viewports.length * langs.length * screens.length;

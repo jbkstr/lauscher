@@ -34,7 +34,7 @@ module.exports = (t) => {
 
   t.suite("guards-knowledge");
 
-  t.test("Wissenspakete: DE/EN synchron, acht Lazy-Sprachen, Fallback, Typografie & RTL", { tier: "fast", isolate: false }, () => {
+  t.test("Wissenspakete: alle zehn Sprachen lazy, Basis-DE + EN-Fallback, Typografie & RTL", { tier: "fast", isolate: false }, () => {
     const vm = require("node:vm");
     const html = read("index.html");
     const tags = [...html.matchAll(/<script [^>]*src="(knowledge[^"]*\.js)"[^>]*><\/script>/g)];
@@ -54,16 +54,39 @@ module.exports = (t) => {
     const ctx = vm.createContext({ document, state: { settings: { language: "de" } } });
     const load = rel => vm.runInContext(read(rel), ctx, { filename: rel });
     load("i18n.js");
-    for (const tag of tags.slice(0, 3)) {
-      assert.equal(tag[0], `<script src="${tag[1]}"></script>`);
-      load(tag[1]);
-    }
-    const packs = vm.runInContext("LOCALIZED_KNOWLEDGE_BY_LANG", ctx);
-    assert.deepStrictEqual(Object.keys(packs), ["de", "en"]);
-    const done = [];
-    for (const lang of KNOWLEDGE_LANG_FILES.slice(1)) {
+    assert.equal(tags[0][0], '<script src="knowledge.js"></script>');
+    load("knowledge.js");
+
+    // Vor dem Nachladen sind alle getter null-sicher und alle 10 Sprachen stehen als data-lazy-lang in index.html
+    assert.equal(ctx.getLocalizedKnowledgeArticles().length, 0);
+    assert.equal(ctx.isKnowledgeBaseLoaded(), false);
+    for (const lang of ["de", ...KNOWLEDGE_LANG_FILES]) {
       const file = `knowledge/dist/knowledge-${lang}.js`;
       assert.ok(html.includes(`<script type="text/plain" data-lazy-lang="${lang}" data-lazy-src="${file}"></script>`));
+    }
+
+    // DE (Basis) + EN nachladen, danach die 8 weiteren Sprachen inkl. EN-Fallback, Typografie & RTL prüfen
+    const done = [];
+    assert.equal(ctx.ensureKnowledgeLanguageLoaded("de", l => done.push(l)), true);
+    assert.equal(requested.length, 1);
+    const deScript = requested.pop();
+    assert.equal(deScript.src, "knowledge/dist/knowledge-de.js");
+    load(deScript.src);
+    deScript.onload();
+    assert.equal(ctx.isKnowledgeBaseLoaded(), true);
+    assert.equal(done.pop(), "de");
+
+    assert.equal(ctx.ensureKnowledgeLanguageLoaded("en", l => done.push(l)), true);
+    const enScript = requested.pop();
+    assert.equal(enScript.src, "knowledge/dist/knowledge-en.js");
+    load(enScript.src);
+    enScript.onload();
+    assert.equal(done.pop(), "en");
+
+    const packs = vm.runInContext("LOCALIZED_KNOWLEDGE_BY_LANG", ctx);
+    assert.deepStrictEqual(Object.keys(packs), ["de", "en"]);
+    for (const lang of KNOWLEDGE_LANG_FILES.slice(1)) {
+      const file = `knowledge/dist/knowledge-${lang}.js`;
       ctx.state.settings.language = lang;
       assert.equal(ctx.getLocalizedKnowledgeArticles()[0].title, packs.en.data.knowledgeArticles[0].title);
       assert.equal(ctx.renderVocalsReferenceHTML(), packs.en.renderers.vocals());

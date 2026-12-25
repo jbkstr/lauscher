@@ -1307,24 +1307,26 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   vm.runInContext(swCode, swCtx);
 
   const precacheUrls = vm.runInContext("PRECACHE_URLS", swCtx);
+  const precacheKeys = vm.runInContext("PRECACHE_KEYS", swCtx);
   const runtimeKeys = vm.runInContext("RUNTIME_CACHE_KEYS", swCtx);
 
-  // Core-Shell enthält Startdateien, aber KEINE großen Lazy-/Sample-/Sprach-Bundles
+  // Core-Shell enthält Startdateien (hash-versioniert für Delta-Updates), aber KEINE großen Lazy-/Sample-/Sprach-/Wissens-Bundles
   assert.ok(precacheUrls.includes("./index.html"), "index.html muss im Core-Precache sein");
+  assert.ok(!precacheUrls.includes("./"), "./ darf nicht doppelt neben ./index.html precacht werden");
+  assert.ok(typeof precacheKeys["./index.html"] === "string" && precacheKeys["./index.html"].includes("?h="), "index.html braucht einen Inhalts-Hash im Precache");
   assert.ok(precacheUrls.includes("./samples/mascot-bundle.js"), "Standard-Maskottchen muss im Core-Precache sein");
   for (const file of [...stylesheetPaths(ROOT), "css/icons/app-icon.jpg"]) {
     assert.ok(precacheUrls.includes("./" + file), `${file} fehlt im Core-Precache`);
   }
   assert.ok(precacheUrls.includes("./css/fonts/LauscherSans/LauscherSans-Regular.woff2"), "Aktive Schrift Regular muss im Core-Precache sein");
   assert.ok(precacheUrls.includes("./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2"), "Überschriften-Schrift Display muss im Core-Precache sein");
-  for (const lang of ["de", "en"]) {
-    assert.ok(precacheUrls.includes(`./knowledge/dist/knowledge-${lang}.js`), `Wissen ${lang} fehlt im Core-Precache`);
-  }
   for (const lazyRel of [
+    "./legal.js",
     "./samples/piano-bundle.js",
     "./samples/mascot-hd-bundle.js",
     "./samples/mascot-metal-bundle.js",
-    ...["fr", "es", "it", "pl", "tr", "uk", "ur", "ar"].map(l => `./knowledge/dist/knowledge-${l}.js`),
+    "./samples/mascot-metal-hd-bundle.js",
+    ...["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"].map(l => `./knowledge/dist/knowledge-${l}.js`),
     "./css/fonts/LauscherSans/LauscherSans-Italic.woff2"
   ]) {
     assert.ok(!precacheUrls.includes(lazyRel), `${lazyRel} darf nicht im blockierenden Core-Precache liegen`);
@@ -1336,6 +1338,24 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   listeners.install({ waitUntil(p) { installPromise = p; } });
   await installPromise;
   assert.equal(skipWaitingCalls, 0, "Bei offenen Tabs darf install kein skipWaiting() erzwingen");
+  const fetchesAfterInitialInstall = fetchCalls;
+  assert.equal(fetchesAfterInitialInstall, precacheUrls.length, "Erst-Install muss genau alle Core-Dateien laden");
+
+  // Delta-Update: erneutes Install bei unveränderten Hashes darf 0 Netz-Abrufe auslösen
+  let deltaInstallPromise = null;
+  listeners.install({ waitUntil(p) { deltaInstallPromise = p; } });
+  await deltaInstallPromise;
+  assert.equal(fetchCalls, fetchesAfterInitialInstall, "Delta-Precache darf unveränderte Core-Dateien nicht neu laden");
+
+  // Navigation auf "/" liefert gecachtes index.html ohne Netz-Abruf
+  let navResp = null;
+  listeners.fetch({
+    request: { method: "GET", mode: "navigate", url: "https://example.test/" },
+    respondWith(p) { navResp = p; }
+  });
+  const nr = await navResp;
+  assert.equal(nr.body, "resp:./index.html", "Navigation auf ./ muss gecachtes index.html liefern");
+  assert.equal(fetchCalls, fetchesAfterInitialInstall, "Navigation auf ./ darf aus dem Precache-Pool kommen");
 
   // Runtime-Cache: 1. Abruf lädt vom Netz & cacht unter Hash-Key; 2. Abruf kommt direkt aus dem Cache
   const beforeFetches = fetchCalls;

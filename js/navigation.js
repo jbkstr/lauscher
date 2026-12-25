@@ -136,8 +136,60 @@ function closeAboutSubPane() {
   return false;
 }
 
+let _legalLazyLoad = null;
+
+function ensureLegalScriptLoaded(onLoaded) {
+  if (typeof getLegalDocument === "function") {
+    if (typeof onLoaded === "function") onLoaded();
+    return Promise.resolve(true);
+  }
+  if (_legalLazyLoad) {
+    if (typeof onLoaded === "function") _legalLazyLoad.callbacks.push(onLoaded);
+    return _legalLazyLoad.promise;
+  }
+  const placeholder = typeof document !== "undefined"
+    ? document.querySelector('script[data-lazy-module="legal"][data-lazy-src]')
+    : null;
+  if (!placeholder) return Promise.resolve(false);
+  const src = placeholder.getAttribute("data-lazy-src");
+  if (!src) return Promise.resolve(false);
+
+  const record = { callbacks: typeof onLoaded === "function" ? [onLoaded] : [], promise: null };
+  record.promise = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = () => {
+      const ok = typeof getLegalDocument === "function";
+      if (!ok) {
+        _legalLazyLoad = null;
+        script.remove?.();
+      }
+      record.callbacks.splice(0).forEach(fn => {
+        try { fn(); } catch (err) { console.warn("Rechtstext nach Nachladen:", err); }
+      });
+      resolve(ok);
+    };
+    script.onerror = () => {
+      _legalLazyLoad = null;
+      script.remove?.();
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  _legalLazyLoad = record;
+  return record.promise;
+}
+
 function openAboutLegal(kind = "privacy") {
-  if (typeof getLegalDocument !== "function") return;
+  if (typeof getLegalDocument !== "function") {
+    ensureLegalScriptLoaded(() => {
+      if (getOpenModalName() === "about" || document.getElementById("aboutBackdrop") && !document.getElementById("aboutBackdrop").classList.contains("modal-hidden")) {
+        openAboutLegal(kind);
+      }
+    });
+    return;
+  }
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const doc = getLegalDocument(kind, lang);
   if (!doc) return;
@@ -538,6 +590,7 @@ function openWebVersionPage() {
 }
 
 function openAboutModal(legalKind = null) {
+  ensureLegalScriptLoaded();
   const prevModal = getOpenModalName();
   if (prevModal !== "about") {
     renderAboutModalContent();
@@ -2365,7 +2418,16 @@ function switchView(targetView, options = {}) {
     refreshCategoryNodeProgress();
   } else if (targetView === "paths" && typeof renderLearningPathsView === "function") {
     renderLearningPathsView();
+  } else if (targetView === "knowledge") {
+    if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof requestKnowledgeLanguage === "function") {
+      requestKnowledgeLanguage(state.settings.language);
+    } else if (typeof renderKnowledgeHub === "function" && !document.getElementById("articlesNavList")?.children?.length) {
+      renderKnowledgeHub();
+    }
   } else if (targetView === "path-detail" && typeof renderLearningPathDetailView === "function") {
+    if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof requestKnowledgeLanguage === "function") {
+      requestKnowledgeLanguage(state.settings.language);
+    }
     renderLearningPathDetailView();
   } else if (targetView === "exam-result" && typeof renderExamResultView === "function") {
     renderExamResultView();

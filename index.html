@@ -177,15 +177,11 @@
     })();
   </script>
 
-  <!-- Maskottchen-Grafiken früh laden, damit Startseite & Assistent sofort den aktuellen Lauschebär zeigen
-       (nicht erst, wenn alle Klang-Bundles und app.js geladen sind) -->
-  <script src="samples/mascot-bundle.js"></script>
-  <!-- Metal-Posen (~720 KB): erst nachladen, wenn das Metal-Theme aktiv ist oder gewählt wird (loadMascotMetalBundle).
-       Build-, Sync-, SW- und Prüfskripte finden die Datei über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
+  <!-- Metal-Posen (~704 KB) & HD-Posen (Standard ~2,4 MB, Metal ~1,9 MB) laden nur nach Bedarf bzw. nach dem Start.
+       Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
   <script type="text/plain" data-lazy-mascot="metal" data-lazy-src="samples/mascot-metal-bundle.js"></script>
-  <!-- HD-Posen (~2,4 MB) für große Anzeigen: lädt loadMascotHdBundle (js/catalogs.js) nach dem Start im Hintergrund.
-       Build-, Sync-, SW- und Prüfskripte finden die Datei über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
   <script type="text/plain" data-lazy-mascot="hd" data-lazy-src="samples/mascot-hd-bundle.js"></script>
+  <script type="text/plain" data-lazy-mascot="metal-hd" data-lazy-src="samples/mascot-metal-hd-bundle.js"></script>
 
   <!-- Erststart-Einrichtung: Schritt-für-Schritt-Assistent (Sprache, Look, Profil, Schwerpunkt & Begrüßung) -->
   <div id="welcomeOnboarding" class="welcome-onboarding hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeLangTitle">
@@ -4867,9 +4863,12 @@
     </svg>
   </div>
 
-  <!-- Instrument-Samples (~12 MB) blockieren den Start nicht: audio.js lädt sie sofort im Hintergrund nach
-       (startSamplePackBundleLoading). Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src;
-       das Mobile-Bundle bettet sie normal ein. -->
+  <!-- Maskottchen-Kleinposen (~858 KB) erst am Body-Ende laden, damit das HTML-Parsing und der Startbildschirm
+       (samples/mascot-splash-bundle.js) sofort frei laufen; vor DOMContentLoaded steht alles für die Startseite bereit. -->
+  <script src="samples/mascot-bundle.js"></script>
+  <!-- Instrument-Samples (~12 MB) blockieren den Start nicht: audio.js lädt Welle 1 erst nach dem ersten Paint
+       und inaktive Stems auf iOS/Low-RAM nur noch bei Bedarf. Build-, Sync-, SW- und Prüfskripte finden sie über
+       data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
   <script type="text/plain" data-lazy-sample="piano" data-lazy-src="samples/piano-bundle.js"></script>
   <script type="text/plain" data-lazy-sample="percussion" data-lazy-src="samples/percussion-bundle.js"></script>
   <script type="text/plain" data-lazy-sample="guitar" data-lazy-src="samples/guitar-bundle.js"></script>
@@ -4894,10 +4893,11 @@
   <script type="text/plain" data-lazy-i18n="ur" data-lazy-src="i18n/dist/lang-ur.js"></script>
   <script type="text/plain" data-lazy-i18n="ar" data-lazy-src="i18n/dist/lang-ar.js"></script>
   <script src="knowledge.js"></script>
-  <script src="knowledge/dist/knowledge-de.js"></script>
-  <script src="knowledge/dist/knowledge-en.js"></script>
-  <!-- Wissens-Sprachen außer DE/EN werden nur bei Bedarf geladen (ensureKnowledgeLanguageLoaded in knowledge.js).
-       Build-, Sync-, SW- und Prüfskripte finden die Dateien trotzdem über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
+  <!-- Alle zehn Wissens-Sprachen (inkl. DE/EN) laden erst nach dem Start im Hintergrund bzw. beim Öffnen von
+       Wissen/Hilfe (ensureKnowledgeLanguageLoaded in knowledge.js). So lädt ein DE-Nutzer kein EN-Wissen und der
+       Kaltstart bleibt schlank. Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src; das Mobile-Bundle bettet sie ein. -->
+  <script type="text/plain" data-lazy-lang="de" data-lazy-src="knowledge/dist/knowledge-de.js"></script>
+  <script type="text/plain" data-lazy-lang="en" data-lazy-src="knowledge/dist/knowledge-en.js"></script>
   <script type="text/plain" data-lazy-lang="fr" data-lazy-src="knowledge/dist/knowledge-fr.js"></script>
   <script type="text/plain" data-lazy-lang="es" data-lazy-src="knowledge/dist/knowledge-es.js"></script>
   <script type="text/plain" data-lazy-lang="it" data-lazy-src="knowledge/dist/knowledge-it.js"></script>
@@ -4907,7 +4907,8 @@
   <script type="text/plain" data-lazy-lang="ur" data-lazy-src="knowledge/dist/knowledge-ur.js"></script>
   <script type="text/plain" data-lazy-lang="ar" data-lazy-src="knowledge/dist/knowledge-ar.js"></script>
   <script src="version.js"></script>
-  <script src="legal.js"></script>
+  <!-- Rechtstexte (~107 KB) erst beim Öffnen von „Über Lauscher“ / Rechtliches nachladen (ensureLegalScriptLoaded) -->
+  <script type="text/plain" data-lazy-module="legal" data-lazy-src="legal.js"></script>
   <script src="js/music-utils.js"></script>
   <script src="js/themes-mascot.js"></script>
   <script src="js/hearing-comparison-plan.js"></script>

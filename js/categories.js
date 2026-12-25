@@ -4215,6 +4215,14 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
  */
 function openCategoryHelpPage(categoryKey, options = {}) {
   const container = document.getElementById("categoryHelpContent");
+  if (!container) return;
+  if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof ensureKnowledgeLanguageLoaded === "function") {
+    state.activeCategory = categoryKey;
+    ensureKnowledgeLanguageLoaded(state?.settings?.language || "de", () => {
+      openCategoryHelpPage(categoryKey, options);
+    });
+    return;
+  }
   const isTablature = state.activeCategorySection === "tab-read";
   const tablatureGuides = { "tab-read": "tablature", "tab-ear": "tablature-ear", "tab-symbols": "tablature-symbols", "tab-chords": "tablature-chords", "tab-place": "tablature-place", "tab-dictation": "tablature-dictation" };
   const guideKey = isTablature ? tablatureGuides[getTablaturePageMode()] : categoryKey;
