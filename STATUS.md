@@ -18,11 +18,12 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Griffe setzen: Ton, X, leer** (Account 1, Zweig `claude/project-thread-fgyreq`): In den Akkordstufen macht der zweite Tipp ein X, der dritte leert. Fertig: Code, Tests, DE+EN. Offen: acht Übersetzungen (auch Schritt 2, „Stumme Saiten“ und Tastatur in `knowledge/guides/15-tablature-place.js`, dort steht noch der alte Ablauf), Pull Request
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
-- [ ] Android: Beim Spielen auf dem MIDI-Keyboard die App verlassen. Sie bleibt still, nach der Rückkehr klingt sie wieder. MIDI per USB und Bluetooth ist sonst geprüft. Ob das Keyboard den Eigenklang abschaltet, hängt vom Gerät ab (ein Casio tut es nicht)
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] Glas-Design auf echten Geräten ansehen: Scrollen mit der weich auslaufenden Kopfzeile, Ziehen der Regler, Umschalter, Aussehen in Safari und auf dem iPhone

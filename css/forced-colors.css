@@ -296,6 +296,9 @@
     #viewExercise .tab-input .tab-input-dot.is-err {
       border-style: dashed !important;
     }
+    #viewExercise .tab-input .tab-input-dot.is-mute {
+      border-color: Canvas !important;
+    }
     /* Tab-Diktat: Rahmen statt Füllung, sonst verschwänden Linien und Zahlen darüber */
     #viewExercise .tab-dict-sheet button.tab-dict-slot {
       forced-color-adjust: none !important;

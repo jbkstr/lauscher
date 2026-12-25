@@ -14,6 +14,7 @@ const TAB_INPUT_BRIDGE_PX = 70;    // Steg rechts außerhalb, damit auch die Sai
 const TAB_INPUT_PULSE_MS = 360;
 const TAB_INPUT_VIBE_MS = 1300;
 const TAB_INPUT_ROW_PX = 34;       // Zeilenhöhe des großen Griffbretts, für die gleiche Schwingung
+const TAB_INPUT_MUTE_ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12m0-12L4 16"/></svg>';
 
 // Vier umsponnene Saiten, dicker und langsamer als auf der Gitarre
 const TAB_INPUT_BASS_VIBE_CFG = Object.freeze([
@@ -53,6 +54,7 @@ function getTabInputPlaceName({ s, f }, instrument) {
 function getTabInputCellLabel(place, instrument, mark) {
   const name = getTabInputPlaceName(place, instrument);
   if (!mark || mark.kind === "set") return name;
+  if (mark.kind === "mute") return tf("{label}, X, nicht gespielt", "{label}, X, not played", { label: name });
   const label = mark.text ? `${name}, ${mark.text}` : name;
   if (mark.kind === "ok") return formatEntryStatusLabel(label, "correct");
   if (mark.kind === "err") return formatEntryStatusLabel(label, "wrong");
@@ -61,8 +63,14 @@ function getTabInputCellLabel(place, instrument, mark) {
 
 function buildTabInputDot({ f }, mark) {
   if (!mark) return "";
+  if (mark.kind === "mute") return `<span class="tab-input-dot is-mute">${TAB_INPUT_MUTE_ICON}</span>`;
   const sign = { ok: "✓", err: "✗" }[mark.kind];
   return `<span class="tab-input-dot is-${mark.kind}">${escapeHtml(mark.kind === "set" || !mark.text ? String(f) : mark.text)}${sign ? `<small aria-hidden="true">${sign}</small>` : ""}</span>`;
+}
+
+/** Trägt die Saite ein X? Dann tritt sie auf ganzer Länge zurück. */
+function isTabInputStringMuted(marks, s) {
+  return Object.entries(marks).some(([key, { kind }]) => kind === "mute" && parseTabInputKey(key).s === s);
 }
 
 /** Lagepunkte zwischen den Saiten: 3, 5, 7 und 9 in der Mitte, der 12. Bund doppelt */
@@ -74,7 +82,7 @@ function hasTabInputInlay({ s, f }, stringCount) {
 
 /**
  * marks: { "Saite-Bund": { kind, text } }
- *   set = gesetzt (zeigt die Bundzahl), ok und err = gewertet, more = passt auch (Ring), show = aufgelöst
+ *   set = gesetzt (zeigt die Bundzahl), mute = X, diese Saite wird nicht gespielt, ok und err = gewertet, more = passt auch (Ring), show = aufgelöst
  *   text = Tonname. Ohne ihn steht auch auf gewerteten Punkten die Bundzahl.
  * hints: Felder, die die Einführung hervorhebt
  */
@@ -91,7 +99,7 @@ function buildTabInputHTML({ instrument = "guitar", from = 0, marks = {}, hints 
       return `<button type="button" class="${classes.filter(Boolean).join(" ")}" data-tab-cell="${key}" tabindex="${s === names.length - 1 && i === 0 ? 0 : -1}"
         aria-pressed="${Boolean(mark) && mark.kind !== "more"}" aria-label="${escapeHtml(getTabInputCellLabel(place, instrument, mark))}">${buildTabInputDot(place, mark)}</button>`;
     }).join("");
-    return `<div class="tab-input-row${wound ? " is-wound" : ""}" data-tab-input-string="${s}">
+    return `<div class="tab-input-row${wound ? " is-wound" : ""}${isTabInputStringMuted(marks, s) ? " is-muted" : ""}" data-tab-input-string="${s}">
       <div class="fb-string-wire" style="height:${width}px" aria-hidden="true"></div>
       <span class="tab-input-name" aria-hidden="true">${escapeHtml(name)}</span>${cells}</div>`;
   }).reverse().join("");
@@ -107,6 +115,7 @@ function syncTabInput(board, { marks = {}, hints = [], label = "" }) {
   if (!board) return;
   const instrument = board.dataset.tabInput;
   board.setAttribute("aria-label", label);
+  board.querySelectorAll("[data-tab-input-string]").forEach(row => row.classList.toggle("is-muted", isTabInputStringMuted(marks, Number(row.dataset.tabInputString))));
   board.querySelectorAll("[data-tab-cell]").forEach(cell => {
     const key = cell.dataset.tabCell;
     const place = parseTabInputKey(key);
@@ -202,4 +211,10 @@ function pluckTabInput({ s, f }, durationMs = TAB_INPUT_VIBE_MS) {
   if (!dot) return;
   dot.classList.add("is-playing");
   setTimeout(() => dot.classList.remove("is-playing"), TAB_INPUT_PULSE_MS);
+}
+
+/** Alle Saiten sofort still, etwa wenn eine ein X bekommt */
+function dampTabInput() {
+  audioEngine.stopPlayback();
+  _tabInputVibrations?.stop();
 }

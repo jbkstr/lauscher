@@ -44,7 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <h3>So läuft eine Runde</h3>
       <ul class="article-steps-list">
         <li><strong>1. Lesen:</strong> Die Bühne nennt einen Ton oder Akkord. Das Griffbrett liegt wie im Tab, die hohe Saite oben.</li>
-        <li><strong>2. Setzen:</strong> Tippe auf Saite und Bund. Jeder Tipp klingt. Nochmal tippen nimmt den Finger wieder weg, ein anderer Bund auf derselben Saite verschiebt ihn.</li>
+        <li><strong>2. Setzen:</strong> Tippe auf Saite und Bund. Jeder Ton klingt. Bei Akkorden macht ein zweiter Tipp aus dem Ton ein <strong>X</strong>: Diese Saite spielst du nicht. Der dritte Tipp leert das Feld wieder. Ein anderer Bund auf derselben Saite verschiebt den Finger.</li>
         <li><strong>3. Werten:</strong> Töne zählen sofort. Bei Akkorden tippst du auf <strong>Prüfen</strong>, sobald dein Griff steht.</li>
         <li><strong>4. Fehler:</strong> Markiert wird nur, was nicht passt. Mit <strong>Gesucht</strong> hörst du dann, wie der Akkord klingen soll. Mit <strong>Weiter</strong> löst du die Aufgabe auf.</li>
       </ul>
@@ -64,19 +64,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>Nur Akkordtöne:</strong> Kein Ton gehört woandershin, und keiner fehlt. Bei Septakkorden darf die Quinte fehlen, wie im üblichen C7.</li>
         <li><strong>Grundton unten:</strong> Der tiefste Ton ist der Grundton.</li>
         <li><strong>Spielbar:</strong> Vier Finger reichen aus. Es muss nicht der bekannteste Griff sein, und drei Saiten genügen oft.</li>
-        <li><strong>Unberührte Saiten:</strong> Sie bleiben stumm.</li>
+        <li><strong>Stumme Saiten:</strong> Eine Saite mit X und eine unberührte Saite zählen gleich, beide klingen nicht. Das X hilft dir beim Überlegen, Pflicht ist es nicht. Eine leere Saite, die mitklingt, trägt die 0.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Mit der Tastatur</h4>
-        <p>Die Pfeiltasten bewegen dich über das Griffbrett, Enter oder die Leertaste setzt, Entf leert die Saite. Sind Tastaturkürzel eingeschaltet, setzt eine Ziffer direkt den Bund auf der aktuellen Saite.</p>
+        <p>Die Pfeiltasten bewegen dich über das Griffbrett, Enter oder die Leertaste tippt auf das Feld, Entf leert die Saite. Sind Tastaturkürzel eingeschaltet, setzt eine Ziffer direkt den Bund auf der aktuellen Saite.</p>
       </div>
     `,
     en: `
       <h3>How a round works</h3>
       <ul class="article-steps-list">
         <li><strong>1. Read:</strong> The stage names a note or chord. The fretboard is laid out like a tab, with the high string at the top.</li>
-        <li><strong>2. Place:</strong> Tap a string and fret. Every tap sounds. Tap again to lift the finger, or tap another fret on the same string to move it.</li>
+        <li><strong>2. Place:</strong> Tap a string and fret. Every note sounds. For chords, a second tap turns the note into an <strong>X</strong>: you don’t play this string. The third tap clears the spot again. Tap another fret on the same string to move the finger.</li>
         <li><strong>3. Check:</strong> Notes count right away. For chords, tap <strong>Check</strong> once your shape is ready.</li>
         <li><strong>4. Mistakes:</strong> Only what doesn’t fit is marked. <strong>Target</strong> then lets you hear how the chord should sound. <strong>Next</strong> shows you the answer.</li>
       </ul>
@@ -96,12 +96,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>Chord notes only:</strong> No note is out of place and none is missing. In seventh chords the fifth may be left out, as in the usual C7.</li>
         <li><strong>Root at the bottom:</strong> The lowest note is the root note.</li>
         <li><strong>Playable:</strong> Four fingers are enough. It doesn’t have to be the best-known shape, and three strings are often enough.</li>
-        <li><strong>Untouched strings:</strong> They stay silent.</li>
+        <li><strong>Silent strings:</strong> A string with an X and an untouched string count the same, neither one sounds. The X helps you think it through, but it isn’t required. An open string that rings carries the 0.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Using a keyboard</h4>
-        <p>The arrow keys move you around the fretboard, Enter or Space places a note, and Delete clears the string. With keyboard shortcuts turned on, a number key places that fret on the current string.</p>
+        <p>The arrow keys move you around the fretboard, Enter or Space taps the spot, and Delete clears the string. With keyboard shortcuts turned on, a number key places that fret on the current string.</p>
       </div>
     `,
     fr: `

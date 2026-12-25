@@ -23261,16 +23261,6 @@ registerColocatedPhrases({
     tr: "Çoğu zaman üç tel yeter.",
     ar: "غالبًا ما تكفي ثلاثة أوتار."
   },
-  "Nochmal tippen nimmt den Finger weg, ein anderer Bund auf derselben Saite verschiebt ihn.": {
-    fr: "Touche encore pour lever le doigt, ou touche une autre case de la même corde pour le déplacer.",
-    es: "Vuelve a tocar para levantar el dedo, o toca otro traste de la misma cuerda para moverlo.",
-    it: "Tocca di nuovo per togliere il dito, oppure un altro tasto della stessa corda per spostarlo.",
-    pl: "Stuknij ponownie, aby zdjąć palec, albo inny próg na tej samej strunie, aby go przesunąć.",
-    uk: "Торкнися ще раз, щоб забрати палець, або іншого ладу на тій самій струні, щоб його пересунути.",
-    ur: "دوبارہ ٹیپ کرنے سے انگلی ہٹ جاتی ہے، اسی تار کے دوسرے فریٹ پر ٹیپ کرنے سے وہاں سرک جاتی ہے۔",
-    tr: "Parmağı kaldırmak için yeniden dokun, kaydırmak için aynı telde başka bir perdeye dokun.",
-    ar: "انقر مرة أخرى لرفع الإصبع، أو على حاجز آخر من الوتر نفسه لنقله."
-  },
   "Lies Zahlen und Akkorde, lerne die Spielzeichen, setze Griffe und schreibe Phrasen nach Gehör auf.": {
     fr: "Lis des chiffres et des accords, apprends les signes de jeu, place les doigts et écris des phrases à l’oreille.",
     es: "Lee números y acordes, aprende los signos de ejecución, coloca los dedos y escribe frases de oído.",

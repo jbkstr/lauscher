@@ -266,15 +266,45 @@ module.exports = t => {
     sb.handleAnswer("1-3", null);
     assert.deepEqual(Array.from(ex.frets), [-1, 3, -1, -1, -1, -1], "ein anderer Bund verschiebt");
     const before = played.length;
+    const kindAt = key => sb.getTabPlaceMarks(ex)[key]?.kind;
     sb.handleAnswer("1-3", null);
     assert.deepEqual(Array.from(ex.frets), [-1, -1, -1, -1, -1, -1]);
-    assert.equal(played.length, before, "Entfernen klingt nicht");
+    assert.equal(kindAt("1-3"), "mute", "der zweite Tipp macht ein X");
+    sb.handleAnswer("check", null);
+    assert.ok(!ex.hasMissed, "nur X zählt wie ein leerer Griff");
+    sb.handleAnswer("1-3", null);
+    assert.equal(kindAt("1-3"), undefined, "der dritte Tipp leert das Feld");
+    assert.equal(played.length, before, "X und Entfernen klingen nicht");
+    ["1-3", "1-3", "1-2"].forEach(key => sb.handleAnswer(key, null));
+    assert.deepEqual([kindAt("1-3"), kindAt("1-2")], [undefined, "set"], "ein anderer Bund ersetzt das X");
+    sb.handleAnswer("1-2", null);
+    sb.clearTabPlaceStrings(ex, [1]);
+    assert.equal(kindAt("1-2"), undefined, "Entf nimmt auch das X weg");
     placeGrip([-1, 3, 2, 3, 1, 0]);
     assert.equal(ex.hasMissed, false);
     sb.clearTabPlaceStrings(ex, [5]);
     assert.equal(ex.frets[5], -1);
     sb.clearTabPlaceStrings(ex);
     assert.ok(ex.frets.every(f => f < 0));
+  });
+
+  t.test("X heißt nicht gespielt: zählt wie eine unberührte Saite, bleibt von der leeren Saite unterscheidbar", ctx => {
+    const { state } = setup(ctx, 3);
+    const ex = use(state, sb.buildTabPlaceExercise(3, "0:maj", { grip: [-1, 3, 2, 0, 1, 0] }));
+    placeGrip([0, 3, 2, 0, 1, -1]);
+    const board = () => sb.buildTabInputHTML(sb.getTabPlaceBoardView(ex));
+    const labelOf = key => board().match(new RegExp(`data-tab-cell="${key}"[\\s\\S]*?aria-label="([^"]+)"`))[1];
+    assert.equal(labelOf("0-0"), "Saite 6 (E), Bund 0, leer");
+    sb.handleAnswer("0-0", null);
+    assert.equal(labelOf("0-0"), "Saite 6 (E), Bund 0, leer, X, nicht gespielt");
+    assert.match(sb.describeTabPlaceBoard(ex), /Nicht gespielt: E$/);
+    assert.equal((board().match(/tab-input-row[^"]* is-muted/g) || []).length, 1);
+    // Auch auf die hohe e-Saite ein X: Der übliche Griff spielt sie, dort liegt nach der Lösung der Ring
+    ["5-3", "5-3"].forEach(key => sb.handleAnswer(key, null));
+    sb.handleAnswer("check", null);
+    assert.equal(ex.isSolved, true);
+    const kinds = Object.fromEntries(Object.entries(sb.getTabPlaceMarks(ex)).map(([key, mark]) => [key, mark.kind]));
+    assert.deepEqual(kinds, { "0-0": "mute", "1-3": "ok", "2-2": "ok", "3-0": "ok", "4-1": "ok", "5-0": "more" });
   });
 
   t.test("Akkorde: Fehler markiert nur, was nicht passt, C7 statt C kommt später zum Vergleich, der eigene Griff klingt", ctx => {
