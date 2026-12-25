@@ -150,6 +150,8 @@ function pickSessionReviewKey(scope, pool, lastKey = null) {
   // Vergleichs-Drill („Gerade knifflig“, js/practice-insights.js) hat Vorrang vor dem Sitzungs-Gedächtnis
   const drillKey = typeof pickFocusDrillKey === "function" ? pickFocusDrillKey(scope, pool, lastKey) : null;
   if (drillKey != null) return drillKey;
+  // Bei zwei Antworten kommt jede ohnehin ständig; „fällig, aber nicht die vorige“ würde die Lösung verraten
+  if (pool.length === 2) return null;
   const entry = pickDueSessionReviewEntry(scope, e => pool.includes(e.key) && e.key !== lastKey);
   if (!entry) return null;
   entry.pending = true;
@@ -159,7 +161,8 @@ function pickSessionReviewKey(scope, pool, lastKey = null) {
 // Während der Wartezeit soll ein verwechseltes Element nicht zufällig sofort wieder kommen
 function filterCoolingSessionReviewKeys(scope, pool, lastKey = null) {
   const bucket = getSessionReviewBucket(scope);
-  if (!bucket || state.exam?.active) return pool;
+  // Bei nur zwei Antworten bliebe eine übrig, die nächste Lösung wäre vorhersehbar
+  if (!bucket || state.exam?.active || pool.length <= 2) return pool;
   const free = pool.filter(k => !bucket.has(k) || (bucket.get(k).wait <= 0 && k !== lastKey));
   if (free.length) return free;
   // Kleiner Pool, alles wartet: nie die vorige Aufgabe, und frische Fehler (noch kein Treffer)

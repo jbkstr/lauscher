@@ -270,7 +270,7 @@ registerColocatedStatic({
   },
   "welcome.beginnerOptInDesc": {
     de: "Möchtest du vor dem Start in 3 kurzen Schritten erfahren, was Intervalle, Akkorde & Kadenzen sind und womit du am besten anfängst?",
-    en: "Would you like a short 3-step introduction before starting that explains intervals, chords & cadences and what to practice first?",
+    en: "Would you like a short 3-step tour before you start? It explains intervals, chords & cadences and what to practice first.",
     fr: "Souhaitez-vous une courte introduction en 3 étapes avant de commencer (intervalles, accords, cadences et par quoi débuter) ?",
     es: "¿Quieres una breve introducción en 3 pasos antes de empezar (intervalos, acordes, cadencias y por dónde empezar)?",
     it: "Prima di iniziare, vuoi scoprire in 3 brevi passaggi cosa sono intervalli, accordi e cadenze e da dove conviene partire?",
@@ -293,28 +293,12 @@ registerColocatedStatic({
     ar: "ابدأ مباشرة"
   },
   "welcome.beginnerOptInYes": {
-    de: "Ja, Einführung starten",
-    en: "Yes, start intro",
-    fr: "Oui, lancer l’introduction",
-    es: "Sí, iniciar la introducción",
-    it: "Sì, avvia l’introduzione",
-    pl: "Tak, uruchom wprowadzenie",
-    uk: "Так, відкрити вступ",
-    ur: "جی ہاں، تعارف شروع کریں",
-    tr: "Evet, tanıtımı başlat",
-    ar: "نعم، ابدأ المقدّمة"
+    de: "Ja, Tour starten",
+    en: "Yes, start tour"
   },
   "welcome.begStep1Tag": {
-    de: "Einsteiger-Einführung • 1 / 3",
-    en: "Beginner Intro • 1 / 3",
-    fr: "Introduction débutant • 1 / 3",
-    es: "Introducción para principiantes • 1 / 3",
-    it: "Introduzione principianti • 1 / 3",
-    pl: "Wprowadzenie • 1 / 3",
-    uk: "Вступ для новачків • 1 / 3",
-    ur: "بنیادی تعارف • 1 / 3",
-    tr: "Başlangıç Tanıtımı • 1 / 3",
-    ar: "مقدّمة المبتدئين • 1 / 3"
+    de: "Einsteiger-Tour • 1 / 3",
+    en: "Beginner Tour • 1 / 3"
   },
   "welcome.begStep1Title": {
     de: "Die Bausteine der Musik – leicht erklärt",
@@ -437,16 +421,8 @@ registerColocatedStatic({
     ar: "السلم هو مجموعة النغمات التي تستخدمها المقطوعة. والصولفيج (Do–Re–Mi) يمنح كل درجة اسمًا مألوفًا في أذنك، بينما يمنح الإيقاع النبض الثابت الذي تتفاعل معه."
   },
   "welcome.begStep2Tag": {
-    de: "Einsteiger-Einführung • 2 / 3",
-    en: "Beginner Intro • 2 / 3",
-    fr: "Introduction débutant • 2 / 3",
-    es: "Introducción para principiantes • 2 / 3",
-    it: "Introduzione principianti • 2 / 3",
-    pl: "Wprowadzenie • 2 / 3",
-    uk: "Вступ для новачків • 2 / 3",
-    ur: "بنیادی تعارف • 2 / 3",
-    tr: "Başlangıç Tanıtımı • 2 / 3",
-    ar: "مقدّمة المبتدئين • 2 / 3"
+    de: "Einsteiger-Tour • 2 / 3",
+    en: "Beginner Tour • 2 / 3"
   },
   "welcome.begStep2Title": {
     de: "Was ist am Anfang sinnvoll zu üben?",
@@ -473,28 +449,12 @@ registerColocatedStatic({
     ar: "لا داعي لتجربة كل شيء دفعة واحدة. هذه الخطوات الثلاث الهادئة مثالية للبداية:"
   },
   "welcome.begTip1Title": {
-    de: "1. Intervalle (Stufe 1) & der „Nur hören“-Modus",
-    en: "1. Intervals (Level 1) & Listen-Only Mode",
-    fr: "1. Intervalles (Niveau 1) & mode « Écoute seule »",
-    es: "1. Intervalos (nivel 1) y modo «Solo escuchar»",
-    it: "1. Intervalli (Livello 1) e modalità «Solo ascolto»",
-    pl: "1. Interwały (Poziom 1) i tryb „Tylko słuchanie”",
-    uk: "1. Інтервали (Рівень 1) і режим «Тільки слухати»",
-    ur: "1. انٹرولز (لیول 1) اور ’صرف سنیں‘ موڈ",
-    tr: "1. Aralıklar (Seviye 1) ve Sadece Dinle Modu",
-    ar: "1. المسافات (المستوى 1) ووضع «الاستماع فقط»"
+    de: "1. Intervalle (Stufe 1) & „Nur Hören“",
+    en: "1. Intervals (Level 1) & ‘Listen Only’"
   },
   "welcome.begTip1Desc": {
-    de: "Starte mit „Intervalle • Stufe 1 (Grundlagen)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte oben im Modul ruhig zuerst den „Nur hören“-Modus ein, um den Klängen ohne Abfrage-Druck zu lauschen.",
-    en: "Start with ‘Intervals • Level 1 (Foundations)’, which uses only a few distinct note distances. Tip: Turn on ‘Listen-Only’ mode at the top of the module first so you can simply absorb the sounds without quiz pressure.",
-    fr: "Commencez par « Intervalles • Niveau 1 (Bases) » avec très peu d’écarts bien distincts. Astuce : activez d’abord le mode « Écoute seule » en haut du module pour écouter sans pression.",
-    es: "Empieza con «Intervalos • Nivel 1 (Bases)», con muy pocas distancias bien diferenciadas. Consejo: activa primero el modo «Solo escuchar» arriba en el módulo para escuchar sin presión.",
-    it: "Inizia con «Intervalli • Livello 1 (Basi)»: ci sono solo poche distanze ben distinguibili. Consiglio: attiva prima la modalità «Solo ascolto» in alto nel modulo per assorbire i suoni senza pressione.",
-    pl: "Zacznij od „Interwały • Poziom 1 (Podstawy)” z kilkoma wyraźnymi odległościami. Wskazówka: włącz najpierw na górze tryb „Tylko słuchanie”, by spokojnie osłuchać się z brzmieniem bez presji zgadywania.",
-    uk: "Почніть із «Інтервали • Рівень 1 (Основи)» з кількома виразними відстанями. Порада: спершу увімкніть угорі режим «Тільки слухати», щоб спокійно познайомитися зі звучанням без перевірок.",
-    ur: "’انٹرولز • لیول 1 (بنیادی)‘ سے شروع کریں جہاں صرف چند واضح فاصلے ہوتے ہیں۔ مشورہ: پہلے اوپر ’صرف سنیں‘ موڈ آن کریں تاکہ بغیر کسی دباؤ کے آوازوں کو محسوس کر سکیں۔",
-    tr: "Yalnızca birkaç belirgin ses mesafesi kullanan «Aralıklar • Seviye 1 (Temeller)» ile başla. İpucu: Önce modülün üst kısmından «Sadece Dinle» modunu açarak test baskısı olmadan sesleri zihnine sindirebilirsin.",
-    ar: "ابدأ بـ «المسافات • المستوى 1 (الأساسيات)»، حيث توجد مسافات قليلة وواضحة التمييز. نصيحة: فعّل وضع «الاستماع فقط» أعلى التمرين أولًا لتتشبّع بالأصوات دون ضغط الاختبار."
+    de: "Starte mit „Intervalle • Stufe 1 (Einsteiger)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte ruhig zuerst „Nur Hören“ über den Antworten ein, um den Klängen ohne Abfrage-Druck zu lauschen.",
+    en: "Start with ‘Intervals • Level 1 (Beginner)’, which uses only a few distinct note distances. Tip: Turn on ‘Listen Only’ above the answers first so you can simply absorb the sounds without quiz pressure."
   },
   "welcome.begTip2Title": {
     de: "2. Akkorde (Dur vs. Moll) & Rhythmus-Puls",
@@ -509,40 +469,16 @@ registerColocatedStatic({
     ar: "2. التآلفات (الكبير مقابل الصغير) ونبض الإيقاع"
   },
   "welcome.begTip2Desc": {
-    de: "Achte bei „Akkorde • Stufe 1“ nur auf dein Bauchgefühl: Klingt der Akkord eher hell (Dur) oder weich und nachdenklich (Moll)? Im Modul „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.",
-    en: "In ‘Chords • Level 1’, just trust your gut feeling: does the chord sound bright (Major) or soft and reflective (Minor)? In the ‘Rhythm’ module, you can also tap simple bars back on the live pad.",
-    fr: "Dans « Accords • Niveau 1 », écoutez simplement votre ressenti : l’accord sonne-t-il lumineux (Majeur) ou doux et mélancolique (Mineur) ? Dans « Rythme », frappez des mesures simples sur le pad.",
-    es: "En «Acordes • Nivel 1», escucha simplemente lo que sientes: ¿el acorde suena luminoso (mayor) o suave y melancólico (menor)? En «Ritmo», toca compases sencillos en el pad.",
-    it: "In «Accordi • Livello 1» affidati solo al tuo istinto: l’accordo suona luminoso (maggiore) o morbido e riflessivo (minore)? Nel modulo «Ritmo» puoi anche battere semplici misure sul tap-pad.",
-    pl: "W „Akordy • Poziom 1” zaufaj intuicji: czy akord brzmi jasno (Dur), czy miękko i zadumanie (Moll)? W module „Rytm” możesz też wystukiwać proste takty na żywym padzie.",
-    uk: "В «Акорди • Рівень 1» довіряйте відчуттям: акорд звучить світло (Мажор) чи м’яко й задумливо (Мінор)? А в модулі «Ритм» відстукуйте прості такти на педі.",
-    ur: "’کارڈز • لیول 1‘ میں صرف اپنے احساس پر بھروسہ کریں: کیا آواز روشن ہے (میجر) یا نرم اور سنجیدہ (مائنر)؟ ’ردھم‘ ماڈیول میں آپ سادہ تال پیڈ پر بجا سکتے ہیں۔",
-    tr: "«Akorlar • Seviye 1»de sadece içgüdüne güven: akor parlak (Majör) mı yoksa yumuşak ve hüzünlü (Minör) mü geliyor? «Ritim» modülünde ayrıca basit ölçüleri canlı pad üzerinde tekrar vurabilirsin.",
-    ar: "في «التآلفات • المستوى 1»، اعتمد على إحساسك فقط: هل يبدو التآلف مشرقًا (كبير) أم ناعمًا وتأمّليًا (صغير)؟ وفي وحدة «الإيقاع» يمكنك أيضًا النقر على موازير بسيطة مباشرة."
+    de: "Im Einstieg „Dur oder Moll“ bei den Akkorden zählt nur dein Bauchgefühl: Klingt es eher hell (Dur) oder weich und nachdenklich (Moll)? Unter „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.",
+    en: "In the chord starter level ‘Major or minor’, just trust your gut feeling: does it sound bright (Major) or soft and reflective (Minor)? Under ‘Rhythm’, you can also tap simple bars back on the tap pad."
   },
   "welcome.begTip3Title": {
-    de: "3. Kurze Melodien (Do – Fa) & der Wissens-Hub",
-    en: "3. Short Melodies (Do – Fa) & the Knowledge Hub",
-    fr: "3. Courtes mélodies (Do – Fa) & l’espace Savoir",
-    es: "3. Melodías cortas (Do – Fa) y el área de Saber",
-    it: "3. Brevi melodie (Do – Fa) e l’area Sapere",
-    pl: "3. Krótkie melodie (Do – Fa) i dział Wiedza",
-    uk: "3. Короткі мелодії (До – Фа) та розділ «Знання»",
-    ur: "3. مختصر دھنیں (Do – Fa) اور علم (Knowledge) حب",
-    tr: "3. Kısa Melodiler (Do – Fa) ve Bilgi Merkezi",
-    ar: "3. ألحان قصيرة (Do – Fa) ومركز المعرفة"
+    de: "3. Kurze Melodien (Do – Fa) & „Wissen“",
+    en: "3. Short Melodies (Do – Fa) & ‘Knowledge’"
   },
   "welcome.begTip3Desc": {
-    de: "In „Melodien • Stufe 1“ baust du kleine Tonfolgen aus nur 4 Tönen nach. Und wann immer dir ein Begriff neu ist, tippe unten in der Leiste auf das Buch-Symbol (Wissen) – dort ist alles mit Klangbeispielen zum Antippen erklärt.",
-    en: "In ‘Melodies • Level 1’, you rebuild short phrases using just 4 notes. Whenever a term feels unfamiliar, tap the book icon (Knowledge) in the bottom bar to explore interactive audio explanations.",
-    fr: "Dans « Mélodies • Niveau 1 », reconstruisez de petites phrases sur 4 notes. Et si un terme vous est inconnu, touchez l’icône livre (Savoir) en bas pour écouter des exemples interactifs.",
-    es: "En «Melodías • Nivel 1», reconstruye pequeñas frases de 4 notas. Y si no conoces un término, toca el icono del libro (Saber) abajo para escuchar ejemplos interactivos.",
-    it: "In «Melodie • Livello 1» ricostruisci brevi frasi di sole 4 note. E quando incontri un termine nuovo, tocca l’icona del libro (Sapere) nella barra in basso: lì è tutto spiegato con esempi audio interattivi.",
-    pl: "W „Melodie • Poziom 1” układasz krótkie motywy z zaledwie 4 dźwięków. A gdy jakieś pojęcie jest nowe, dotknij ikony książki (Wiedza) na dole — wszystko ma tam przykłady dźwiękowe.",
-    uk: "У «Мелодії • Рівень 1» ви складаєте короткі фрази всього з 4 нот. А якщо якийсь термін незнайомий, натисніть іконку книги (Знання) внизу — там усе пояснено з аудіоприкладами.",
-    ur: "’دھنیں • لیول 1‘ میں صرف 4 سُروں سے چھوٹے جملے بنائیں۔ اور جب کوئی لفظ نیا لگے تو نیچے کتاب کے آئیکن (علم) کو دبائیں جہاں ہر موضوع صوتی مثالوں کے ساتھ موجود ہے۔",
-    tr: "«Melodiler • Seviye 1»de sadece 4 ses kullanarak kısa ezgileri yeniden kurarsın. Bir terim yabancı geldiğinde alt çubuktaki kitap simgesine (Bilgi) dokunarak etkileşimli sesli açıklamaları keşfet.",
-    ar: "في «الألحان • المستوى 1»، تعيد بناء جمل قصيرة من 4 نغمات فقط. ومتى ما صادفك مصطلح جديد، اضغط على أيقونة الكتاب (المعرفة) في الشريط السفلي لاستكشاف شروحات تفاعلية مع أمثلة صوتية."
+    de: "Unter „Melodien“ baust du auf „Stufe 1: Do – Fa“ kleine Tonfolgen aus nur 4 Tönen nach. Und wann immer dir ein Begriff neu ist, tippe unten in der Leiste auf das Buch-Symbol („Wissen“) – dort ist alles mit Klangbeispielen zum Antippen erklärt.",
+    en: "Under ‘Melodies’, ‘Level 1: Do – Fa’ has you rebuild short phrases using just 4 notes. Whenever a term feels unfamiliar, tap the book icon (‘Knowledge’) in the bottom bar to explore interactive audio explanations."
   },
   "welcome.begApplyPresetBtn": {
     de: "Empfohlenen Startpunkt (Intervalle • Stufe 1) auswählen",
@@ -569,16 +505,8 @@ registerColocatedStatic({
     ar: "✓ تم اختيار نقطة البداية الموصى بها (المسافات • المستوى 1)"
   },
   "welcome.begStep3Tag": {
-    de: "Einsteiger-Einführung • 3 / 3",
-    en: "Beginner Intro • 3 / 3",
-    fr: "Introduction débutant • 3 / 3",
-    es: "Introducción para principiantes • 3 / 3",
-    it: "Introduzione principianti • 3 / 3",
-    pl: "Wprowadzenie • 3 / 3",
-    uk: "Вступ для новачків • 3 / 3",
-    ur: "بنیادی تعارف • 3 / 3",
-    tr: "Başlangıç Tanıtımı • 3 / 3",
-    ar: "مقدّمة المبتدئين • 3 / 3"
+    de: "Einsteiger-Tour • 3 / 3",
+    en: "Beginner Tour • 3 / 3"
   },
   "welcome.begStep3Title": {
     de: "Lass dich am Anfang nicht erschlagen!",
@@ -665,28 +593,12 @@ registerColocatedStatic({
     ar: "خذ وقتك واستفد من أدوات المساعدة السمعية"
   },
   "welcome.begEncourage3Desc": {
-    de: "Nutze jederzeit „Grundton hören“, „Ton nochmal“ oder die A/B-Vergleiche. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!",
-    en: "Use ‘Hear Root’, ‘Replay Note’, or the A/B comparisons anytime. Take a break whenever your head feels full, and just keep going with curiosity — before long, you’ll be amazed by what your ear suddenly recognizes naturally!",
-    fr: "Utilisez à tout moment « Écouter la fondamentale », « Rejouer la note » ou les comparaisons A/B. Faites une pause dès que nécessaire et restez simplement curieux — vous serez vite surpris par vos progrès !",
-    es: "Usa en cualquier momento «Escuchar la fundamental», «Repetir la nota» o las comparaciones A/B. Haz una pausa cuando la necesites y mantén la curiosidad: ¡pronto te sorprenderán tus progresos!",
-    it: "Usa quando vuoi «Ascolta la tonica», «Ripeti la nota» o i confronti A/B. Fai una pausa appena la testa è piena e resta curioso: in poco tempo ti stupirai di ciò che il tuo orecchio riconosce da solo!",
-    pl: "Używaj śmiało przycisków „Posłuchaj prymy”, „Powtórz dźwięk” i porównań A/B. Zrób przerwę, gdy głowa jest pełna, i po prostu bądź ciekawy — szybko zaskoczy Cię, jak wiele Twoje ucho zacznie samo rozpoznawać!",
-    uk: "Сміливо вмикайте «Слухати тоніку», «Повторити ноту» або A/B-порівняння. Робіть паузу, коли голова втомлюється, і просто зберігайте цікавість — дуже скоро ви здивуєтеся, як багато ваше вухо почне впізнавати самостійно!",
-    ur: "جب چاہیں ’بنیادی سُر سنیں‘، ’سُر دہرائیں‘ یا A/B موازنہ استعمال کریں۔ جب ذہن تھک جائے تو وقفہ لیں اور بس شوق سے جڑے رہیں — جلد ہی آپ حیران رہ جائیں گے کہ آپ کا کان خود بخود کتنی باریکیاں پہچاننے لگا ہے!",
-    tr: "İstediğin zaman «Kök Sesi Duy», «Sesi Tekrarla» veya A/B karşılaştırmalarını kullan. Kafan dolduğunda mola ver ve merakla devam et — çok geçmeden kulağının kendiliğinden neler tanıdığına şaşıracaksın!",
-    ar: "استخدم «سماع النغمة الأساسية» أو «إعادة النغمة» أو مقارنات A/B في أي وقت. خذ استراحة متى شعرت بالتعب، وواصل بفضول — وسرعان ما ستندهش مما باتت أذنك تميّزه تلقائيًا!"
+    de: "Hör dir den „Ausgangston“ jederzeit noch einmal an und vergleiche nach einem falschen Tipp deine Wahl mit der Lösung. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!",
+    en: "Replay the ‘Root Note’ whenever you like, and after a wrong guess compare your pick with the solution. Take a break whenever your head feels full, and just keep going with curiosity — before long, you’ll be amazed by what your ear suddenly recognizes naturally!"
   },
   "welcome.greetBeginnerBtn": {
-    de: "Komplett neu in der Musik? Kurze Einführung starten",
-    en: "Brand new to music? Start short beginner intro",
-    fr: "Nouveau en musique ? Lancer la courte introduction",
-    es: "¿Nuevo en la música? Iniciar la breve introducción",
-    it: "Nuovo nella musica? Avvia la breve introduzione",
-    pl: "Nowy w muzyce? Uruchom krótkie wprowadzenie",
-    uk: "Новачок у музиці? Відкрити короткий вступ",
-    ur: "موسیقی میں نئے ہیں؟ مختصر تعارف شروع کریں",
-    tr: "Müziğe yepyeni misin? Kısa başlangıç tanıtımını aç",
-    ar: "جديد تمامًا في الموسيقى؟ ابدأ مقدّمة قصيرة للمبتدئين"
+    de: "Komplett neu in der Musik? Einsteiger-Tour starten",
+    en: "Brand new to music? Start the Beginner Tour"
   },
   "welcome.greetTitle": {
     de: "Hallo! Schön, dass du da bist.",
@@ -1276,6 +1188,10 @@ registerColocatedStatic({
     tr: "Arpejler, blok akorlar, çevrimler",
     ar: "أربيجيو وتآلفات وانقلابات"
   },
+  "home.catChordsDescExplorer": {
+    de: "Arpeggios & Vollklänge",
+    en: "Arpeggios & block chords"
+  },
   "home.catCadences": {
     de: "Kadenzen",
     en: "Cadences",
@@ -1419,6 +1335,10 @@ registerColocatedStatic({
     ur: "ٹریبل، باس اور آلٹو کلیف",
     tr: "Sol, Fa ve Alto anahtarları",
     ar: "مفاتيح صول وفا وألتو"
+  },
+  "home.catNotationDescExplorer": {
+    de: "Violin- & Bassschlüssel",
+    en: "Treble & bass clefs"
   },
   "home.catProduction": {
     de: "Produktion",
@@ -10300,6 +10220,10 @@ registerColocatedStatic({
     ur: "مرحلہ وار رہنمائی والے راستے – مثلاً کوئر کے لیے تیار یا کان سے گانے",
     tr: "Aşama aşama rehberli yollar – örn. Koroya hazır veya Kulaktan şarkılar",
     ar: "طرق موجَّهة على مراحل – مثل «جاهز للكورال» أو «أغانٍ بالسمع»"
+  },
+  "home.pathsEntryDescExplorer": {
+    de: "Ein geführter Weg in Etappen: Erstes Instrumentenjahr",
+    en: "A guided route in stages: First Year on an Instrument"
   },
   "home.dailyRoundTitle": {
     de: "Tagesrunde",

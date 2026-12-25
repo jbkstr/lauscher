@@ -151,7 +151,7 @@ module.exports = (t) => {
       for (const block of plan.blocks) {
         assert.equal(sb.isModeAllowedInExplorerMix(block.mode), true, `Block-Modus ${block.mode} im Entdecker-Modus nicht erlaubt`);
         const maxLvl = policy.maxLevelsByMode[block.mode];
-        assert.ok(typeof maxLvl === "number" && block.level <= maxLvl, `Block ${block.mode}:${block.level} überschreitet Entdecker-Limit ${maxLvl}`);
+        assert.ok(typeof maxLvl === "number" && (block.level <= maxLvl || sb.isExerciseEntryLevel(block.mode, block.level)), `Block ${block.mode}:${block.level} überschreitet Entdecker-Limit ${maxLvl}`);
       }
 
       // 5. Bei deaktiviertem Entdecker-Modus sind Profi-Stufen wieder normal verfügbar

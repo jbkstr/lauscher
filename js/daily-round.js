@@ -142,7 +142,7 @@ function getDailyRoundAllowedLevels(mode) {
       ? EXPLORER_MODE_POLICY.maxLevelsByMode?.[mode]
       : null;
     if (typeof maxLvl !== "number") return [];
-    return filtered.filter(lvl => Number(lvl) <= maxLvl);
+    return filtered.filter(lvl => isLevelWithinExplorerLimit(mode, lvl));
   }
   return raw;
 }
@@ -156,7 +156,8 @@ function getDailyRoundCurrentLevel(mode, settings = state?.settings) {
 
 /** Erste noch nicht sichere Stufe einer Übung in Lern-Reihenfolge (null = alles sicher) */
 function getDailyRoundNextLevel(mode) {
-  const levels = getDailyRoundAllowedLevels(mode);
+  const levels = getDailyRoundAllowedLevels(mode).filter(lvl =>
+    !isExerciseEntryLevel(mode, lvl) || !isEntryLevelOutgrown(getDailyRoundNodeKey(mode, lvl)));
   return levels.find(lvl => getPracticeNodeStatus(getDailyRoundNodeKey(mode, lvl)) !== "mastered") ?? null;
 }
 
@@ -188,7 +189,7 @@ function getActiveLearningPathDailyCandidates() {
   const current = entries.filter(entry => entry.stageIdx === progress.stageIdx);
   if (!current.length) return null;
   const open = current.filter(entry => entry.status !== "done")
-    .sort((a, b) => Number(Boolean(a.step.optional)) - Number(Boolean(b.step.optional)))
+    .sort((a, b) => Number(a.optional) - Number(b.optional))
     .map(entry => entry.target);
   return { open, reached: new Map(entries.map(({ target }) => [target.nodeKey, target])) };
 }

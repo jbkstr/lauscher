@@ -122,7 +122,7 @@ function makeChordFocusConfig(mode) {
   return {
     mode,
     setting: "chordDifficulty",
-    levels: [1, 2, 3, 4, 5],
+    levels: getExerciseModeSpec(mode).levels,
     pool: lvl => CHORD_LEVEL_POOLS[lvl] || [],
     label: key => getLocalizedChordDef(key)?.label
   };
@@ -254,7 +254,7 @@ function getFocusScopeAllowedLevels(cfg) {
     const filtered = typeof getExplorerAllowedLevelsForMix === "function"
       ? getExplorerAllowedLevelsForMix(cfg.mode, cfg.levels)
       : cfg.levels;
-    return filtered.filter(lvl => Number(lvl) <= maxLvl);
+    return filtered.filter(lvl => isLevelWithinExplorerLimit(cfg.mode, lvl));
   }
   return cfg.levels;
 }
@@ -397,7 +397,8 @@ function pickFocusDrillKey(scope, pool, lastKey = null) {
   if (!present.length) return null;
   if (Math.random() >= FOCUS_DRILL_PICK_CHANCE) return null;
   const fresh = present.filter(k => k !== lastKey);
-  const options = fresh.length ? fresh : present;
+  // Kennt die Stufe nur zwei Antworten, wäre „nie die vorige“ schon die Lösung
+  const options = fresh.length && pool.length > 2 ? fresh : present;
   const key = options[Math.floor(Math.random() * options.length)];
   drill.lastKey = key;
   return key;

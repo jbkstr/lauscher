@@ -63,7 +63,7 @@ module.exports = t => {
       assert.ok(progress().complete);
       assert.equal(progress().optionalDone, 0);
     }
-    assert.equal(sb.getLearningPathProgress(sb.getLearningPathById("entrance-ear")).total, 40);
+    assert.equal(sb.getLearningPathProgress(sb.getLearningPathById("entrance-ear")).total, 41);
   });
 
   t.test("Alle Stufen in Kategorie, Profil, Hausaufgabe und Tutorial", ctx => {

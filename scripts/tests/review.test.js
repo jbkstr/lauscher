@@ -177,6 +177,12 @@ module.exports = (t) => {
     sb.rememberSessionMistake(scope, "V");
     const freeKeys = Array.from(sb.filterCoolingSessionReviewKeys(scope, ["I", "IV", "V"], "I"));
     assert.equal(freeKeys.includes("I"), false);
+    // Nur zwei Antworten: Beide bleiben möglich, sonst wäre die nächste Lösung vorhersehbar
+    assert.deepEqual(Array.from(sb.filterCoolingSessionReviewKeys(scope, ["I", "IV"], "I")), ["I", "IV"]);
+    const waiting = sb.getSessionReviewBucket(scope, false);
+    waiting.forEach(entry => { entry.wait = -9; });
+    assert.equal(sb.pickSessionReviewKey(scope, ["I", "IV"], "I"), null, "nichts erzwungen einstreuen");
+    assert.notEqual(sb.pickSessionReviewKey(scope, ["I", "IV", "V"], "I"), null, "ab drei Antworten wie gewohnt");
     sb.clearSessionReviewMemory();
   });
 
@@ -338,6 +344,7 @@ module.exports = (t) => {
       const pool = ["P1", "M3", "M6", "m6", "P5"];
       Math.random = () => 0;
       assert.equal(sb.pickFocusDrillKey(scope, pool, "M6"), "m6");
+      assert.equal(sb.pickFocusDrillKey(scope, ["M6", "m6"], "M6"), "M6", "bei nur zwei Antworten auch die vorige");
       assert.equal(sb.pickFocusDrillKey("interval-harmonic", pool, null), null, "anderer Scope");
       assert.equal(sb.pickFocusDrillKey(scope, ["P1", "P5"], null), null, "nicht im Pool");
       assert.ok(["M6", "m6"].includes(sb.pickSessionReviewKey(scope, pool, null)), "greift über pickSessionReviewKey");

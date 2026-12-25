@@ -473,26 +473,14 @@ class AppState {
       return includeCategory ? `Solfège • ${lvlText}` : lvlText;
     }
     if (this.settings.mode === "rhythm-meter") {
-      const names = {
-        1: tr("Basis (4/4 & 3/4)", "Basics (4/4 & 3/4)"),
-        2: "2/4, 3/4, 4/4, 6/8",
-        3: tr("Ungerade Takte", "Odd Meters")
-      };
       const lvl = this.settings.rhythmMeterDifficulty || 1;
       const prefix = includeCategory ? tr("Rhythmus: Taktart", "Rhythm: Meter") : tr("Taktart", "Meter");
-      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("Basis", "Basics")})`;
+      return `${prefix} • ${lvlWord} ${lvl} (${getRhythmLevelTag("rhythm-meter", lvl) || tr("Basis", "Basics")})`;
     }
     if (this.settings.mode === "rhythm-dictation") {
-      const names = {
-        1: tr("Puls & Pausen", "Pulse & Rests"),
-        2: tr("Achtel & Triolen", "Eighths & Triplets"),
-        3: tr("Sechzehntel", "16th Notes"),
-        4: tr("Punkt. & Synkopen", "Dotted & Syncopation")
-      };
       const lvl = getExerciseModeCurrentLevel("rhythm-dictation", this.settings);
-      if (RHYTHM_BAR_LEVELS[lvl]) names[lvl] = getRhythmBarLevelLabel(lvl);
       const prefix = includeCategory ? tr("Rhythmus: Diktat", "Rhythm: Dictation") : tr("Diktat", "Dictation");
-      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("Basis", "Basics")})`;
+      return `${prefix} • ${lvlWord} ${lvl} (${getRhythmLevelTag("rhythm-dictation", lvl) || tr("Basis", "Basics")})`;
     }
     if (this.settings.mode === "rhythm-tap") {
       const lvl = this.settings.rhythmTapDifficulty || 1;
@@ -504,15 +492,9 @@ class AppState {
       return `${prefix} • ${lvlWord} ${lvl} (${lvlObj?.label || tr("Puls-Anker", "Pulse Anchor")})`;
     }
     if (this.settings.mode === "rhythm-groove") {
-      const names = {
-        1: tr("Groove-Stile", "Groove Styles"),
-        2: tr("Offbeat-Akzent", "Offbeat Accent"),
-        3: tr("Mikro-Timing (Mittel)", "Micro-Timing (Mid)"),
-        4: tr("Mikro-Timing (Profi)", "Micro-Timing (Pro)")
-      };
       const lvl = this.settings.rhythmGrooveDifficulty || 1;
       const prefix = includeCategory ? tr("Rhythmus: Groove & Timing", "Rhythm: Groove & Timing") : tr("Groove & Timing", "Groove & Timing");
-      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("Basis", "Basics")})`;
+      return `${prefix} • ${lvlWord} ${lvl} (${getRhythmLevelTag("rhythm-groove", lvl) || tr("Basis", "Basics")})`;
     }
     if (this.settings.mode === "prod-tone") {
       const lvl = this.settings.prodToneDifficulty || 1;
@@ -616,7 +598,9 @@ class AppState {
             "interval-chords": tr("Gleichzeitiger Klang", "Simultaneous")
           };
       const lvl = this.settings.chordDifficulty || 1;
-      return `${chordTypeLabels[this.settings.mode] || tr("Akkorde", "Chords")} • ${lvlWord} ${lvl} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
+      const chordTypeLabel = chordTypeLabels[this.settings.mode] || tr("Akkorde", "Chords");
+      if (isExerciseEntryLevel(this.settings.mode, lvl)) return `${chordTypeLabel} • ${getLevelDisplayForMix(this.settings.mode, lvl)}`;
+      return `${chordTypeLabel} • ${lvlWord} ${lvl} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
     }
     if (this.settings.mode === "chord-inversions") {
       const invDiffNames = getChordInversionLevelShortLabels();
@@ -1651,6 +1635,31 @@ function getCadenceLevelTag(level) {
     5: tr("Umkehrungen", "Inversions")
   };
   return tags[level] || tags[1];
+}
+
+/** Kurzer Stufenname für Taktart, Rhythmus-Diktat und Groove; leer, wenn die Übung hier keinen hat */
+function getRhythmLevelTag(mode, level) {
+  if (mode === "rhythm-dictation" && RHYTHM_BAR_LEVELS[level]) return getRhythmBarLevelLabel(level);
+  const tags = {
+    "rhythm-meter": {
+      1: "3/4, 4/4",
+      2: "2/4, 3/4, 4/4, 6/8",
+      3: tr("Ungerade Takte", "Odd Meters")
+    },
+    "rhythm-dictation": {
+      1: tr("Puls & Pausen", "Pulse & Rests"),
+      2: tr("Achtel & Triolen", "Eighths & Triplets"),
+      3: tr("Sechzehntel", "16th Notes"),
+      4: tr("Punkt. & Synkopen", "Dotted & Syncopation")
+    },
+    "rhythm-groove": {
+      1: tr("Groove-Stile", "Groove Styles"),
+      2: tr("Offbeat-Akzent", "Offbeat Accent"),
+      3: tr("Mikro-Timing (Mittel)", "Micro-Timing (Mid)"),
+      4: tr("Mikro-Timing (Profi)", "Micro-Timing (Pro)")
+    }
+  };
+  return tags[mode]?.[level] || "";
 }
 
 function getMelodyStyleLabel(style) {

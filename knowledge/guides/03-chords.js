@@ -65,8 +65,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>Schwierigkeitsstufen: Akkordtypen (5 Stufen)</h3>
+      <h3>Schwierigkeitsstufen: Akkordtypen (Einstieg + 5 Stufen)</h3>
       <ul class="article-steps-list">
+        <li><strong>Einstieg – Dur oder Moll:</strong> Nur diese beiden Klangfarben, hell oder weich. Ideal, bevor Vermindert und Übermäßig dazukommen.</li>
         <li><strong>Stufe 1 – Einfache Dreiklänge:</strong> Die vier Grundfarben Dur (<code>maj</code>), Moll (<code>m</code>), Vermindert (<code>dim</code>) und Übermäßig (<code>aug</code>).</li>
         <li><strong>Stufe 2 – Sept &amp; Sus:</strong> Zusätzlich Quartvorhalt (<code>sus4</code>), Dominantseptakkord (<code>7</code>), Großer Septakkord (<code>maj7</code>) und Moll-Septakkord (<code>m7</code>).</li>
         <li><strong>Stufe 3 – Erweiterte Vierklänge:</strong> Mit <code>sus2</code>, Halbvermindert (<code>m7♭5</code>), Vollvermindert (<code>°7</code>) und Moll-Major-7 (<code>m(maj7)</code>).</li>
@@ -122,8 +123,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
       </div>
 
-      <h3>Chord Quality Difficulty (5 Levels)</h3>
+      <h3>Chord Quality Difficulty (Starter Level + 5 Levels)</h3>
       <ul class="article-steps-list">
+        <li><strong>Starter level – Major or minor:</strong> Just these two colors, bright or soft. Ideal before diminished and augmented join in.</li>
         <li><strong>Level 1 – Basic Triads:</strong> The four core triads: Major (<code>maj</code>), Minor (<code>m</code>), Diminished (<code>dim</code>), and Augmented (<code>aug</code>).</li>
         <li><strong>Level 2 – 7ths &amp; Sus:</strong> Adds Suspended 4th (<code>sus4</code>), Dominant 7th (<code>7</code>), Major 7th (<code>maj7</code>), and Minor 7th (<code>m7</code>).</li>
         <li><strong>Level 3 – Extended 7ths:</strong> Adds <code>sus2</code>, Half-Diminished (<code>m7♭5</code>), Fully Diminished (<code>°7</code>), and Minor-Major 7th (<code>m(maj7)</code>).</li>
