@@ -18,15 +18,21 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+**MIDI-Ton nach dem Verlassen der App** · Account 1 · Zweig `claude/project-thread-esbf60`. Rückmeldung aus dem Gerätetest: Unter Android klang das MIDI-Keyboard nach dem Verlassen der App weiter.
+
+- Fertig: Korrektur in `js/midi.js` für alle Plattformen mit Test und Changelog.
+- Fehlt: Pull Request nach Ja des Nutzers, danach Nachtest unter Android.
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
 - [ ] iOS und Android synchronisieren: `python3 scripts/finish.py --sync-only`
-- [ ] Apps bauen und auf echten Geräten testen, auch MIDI per USB und Bluetooth
+- [ ] Android: Beim Spielen auf dem MIDI-Keyboard die App verlassen. Sie bleibt still, nach der Rückkehr klingt sie wieder. MIDI per USB und Bluetooth ist sonst geprüft. Ob das Keyboard den Eigenklang abschaltet, hängt vom Gerät ab (ein Casio tut es nicht)
+- [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
+- [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] Glas-Kapsel unten auf echten Geräten ansehen: Tempo beim Scrollen auf einem älteren Android-Handy, vor allem in Mitternachts-Jazz und Klangkosmos, und Aussehen in Safari und auf dem iPhone
-- [ ] VoiceOver und TalkBack, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
-- [ ] Mit dem Ohr prüfen: Stufe „Dur oder Moll“, die Tonika vor den Diktaten und die Moll-Melodien ohne übermäßige Sekunde
+- [ ] VoiceOver auf einem echten iPhone, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
 
 ## Offene Punkte
 

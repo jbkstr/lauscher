@@ -392,6 +392,7 @@ module.exports = (t) => {
       midiState.nativeListenersBound = false;
       midiState.localControlApplied = false;
       midiState.devices = [];
+      midiState.inBackground = false; // andere Suiten schicken die App in den Hintergrund
       midiState.prefs = { ...getLex("DEFAULT_MIDI_PREFS"), enabled: false, appSound: true, localControlOff: true };
 
       assert.equal(sb.detectMidiTransport(), "native");
@@ -486,6 +487,71 @@ module.exports = (t) => {
       midiState.devices = prevDevices;
       midiState.webAccess = prevWebAccess;
       midiState.localControlApplied = prevApplied;
+    }
+  });
+
+  t.test("Hintergrund: MIDI-Anschläge bleiben nach dem Verlassen der App still, nach der Rückkehr klingt alles wieder", { tier: "fast" }, () => {
+    const midiState = getLex("_midi");
+    const prevVisibility = sb.document.visibilityState;
+    const prevView = appState.currentView;
+    const engine = getLex("audioEngine");
+    const prevPlayStep = engine.playStep;
+    const sent = [];
+    let tones = 0;
+    const device = { id: "dev:1", name: "Casio", type: "usb", hasInput: true, hasOutput: true };
+    const localControlValues = () => [...new Set(sent.splice(0).map(m => m.data[2]))];
+    const strike = (midi) => {
+      midiState.lastNoteAt.clear();
+      sb.handleParsedMidiEvent({ type: "noteon", midi, velocity: 90 }, "dev:1", "Casio");
+    };
+    const release = (midi) => sb.handleParsedMidiEvent({ type: "noteoff", midi }, "dev:1", "Casio");
+    const prevCapacitor = sb.window.Capacitor;
+    try {
+      sb.window.Capacitor = {
+        isNativePlatform: () => true, getPlatform: () => "android",
+        Plugins: { MidiInput: { start: async () => ({ devices: [device] }), sendMessage: async (m) => { sent.push(m); }, getDevices: async () => ({ devices: [device] }) } }
+      };
+      sb.document.visibilityState = "visible";
+      engine.playStep = () => { tones++; };
+      Object.assign(midiState, { transport: "native", status: "connected", devices: [device], inBackground: false, localControlApplied: true });
+      midiState.prefs = { ...getLex("DEFAULT_MIDI_PREFS"), enabled: true };
+      appState.currentView = "home";
+
+      strike(60);
+      assert.equal(tones, 1, "Im Vordergrund klingt die Taste");
+
+      // App verlassen (Android: appStateChange, die Seite selbst gilt evtl. noch als sichtbar)
+      sb.onMidiAppBackground();
+      assert.deepEqual(localControlValues(), [127], "Eigenklang des Keyboards wieder an");
+      strike(62);
+      sb.handleParsedMidiEvent({ type: "cc", cc: 64, value: 127 }, "dev:1", "Casio");
+      assert.equal(tones, 1, "Im Hintergrund kein App-Ton");
+      assert.deepEqual([...sb.getMidiHeldNotesArray()], []);
+      assert.equal(midiState.sustainDown, false);
+
+      // Ein im Hintergrund neu erkanntes Gerät darf nicht stummgeschaltet werden
+      sb.updateNativeDeviceList([device, { ...device, id: "dev:2" }]);
+      assert.deepEqual(localControlValues(), [], "Kein Local Control Off im Hintergrund");
+      release(62);
+
+      sb.onMidiAppForeground();
+      assert.deepEqual(localControlValues(), [0], "Nach der Rückkehr Eigenklang wieder aus");
+      strike(64);
+      assert.equal(tones, 2, "Nach der Rückkehr klingt die Taste wieder");
+      release(64);
+
+      // Verdeckter Browser-Tab, auch wenn die Seite schon verdeckt geladen wurde
+      sb.document.visibilityState = "hidden";
+      strike(65);
+      assert.equal(tones, 2, "Verdeckter Tab bleibt still");
+      sb.document.visibilityState = "visible";
+      strike(65);
+      assert.equal(tones, 3);
+    } finally {
+      sb.window.Capacitor = prevCapacitor;
+      sb.document.visibilityState = prevVisibility;
+      engine.playStep = prevPlayStep;
+      appState.currentView = prevView;
     }
   });
 };
