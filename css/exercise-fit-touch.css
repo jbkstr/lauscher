@@ -6627,6 +6627,7 @@
   body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar.app-bottom-bar {
     align-self: flex-start;
     width: 40%;
+    padding-inline-end: 0;
     border-top: 0;
     background: transparent;
   }
@@ -6792,6 +6793,7 @@
   }
   body:has(#viewExercise:not(.hidden) .tab-dict-grid) #appBottomBar.app-bottom-bar {
     width: 47%;
+    padding-inline-end: 0;
   }
   #viewExercise:has(.tab-dict-grid) #centralStageCard {
     padding: 4px 3px;

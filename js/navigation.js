@@ -1361,6 +1361,29 @@ function minimizeOrExitNativeApp() {
   return false;
 }
 
+function closeOpenModalDropdown(modalName) {
+  if (typeof _openProfileDropdownKey === "undefined" || !_openProfileDropdownKey) return false;
+  const openKey = String(_openProfileDropdownKey);
+  if (modalName === "settings" && (openKey === "settings-language" || openKey === "settings-midi-device")) {
+    _openProfileDropdownKey = null;
+    if (openKey === "settings-language" && typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
+    if (openKey === "settings-midi-device" && typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
+    return true;
+  }
+  if (modalName === "accountSheet" &&
+      ((typeof PROFILE_EDIT_DROPDOWN_KEYS !== "undefined" && PROFILE_EDIT_DROPDOWN_KEYS.has(openKey)) ||
+       openKey.startsWith("mix-"))) {
+    _openProfileDropdownKey = null;
+    if (openKey.startsWith("mix-")) {
+      if (typeof renderMixCreatorDropdowns === "function") renderMixCreatorDropdowns();
+    } else if (typeof renderProfileAccountView === "function") {
+      renderProfileAccountView({ keepMascot: true });
+    }
+    return true;
+  }
+  return false;
+}
+
 function handleNativeBackButton() {
   const welcome = document.getElementById("welcomeOnboarding");
   if (welcome && !welcome.classList.contains("hidden")) {
@@ -1376,19 +1399,14 @@ function handleNativeBackButton() {
     return minimizeOrExitNativeApp();
   }
 
-  if (getOpenModalName()) {
-    if (getOpenModalName() === "settings" && typeof _openProfileDropdownKey !== "undefined" && (_openProfileDropdownKey === "settings-language" || _openProfileDropdownKey === "settings-midi-device")) {
-      const prevKey = _openProfileDropdownKey;
-      _openProfileDropdownKey = null;
-      if (prevKey === "settings-language" && typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
-      if (prevKey === "settings-midi-device" && typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
-      return true;
-    }
-    if (getOpenModalName() === "settings" && isSettingsSubViewOpen()) {
+  const openModal = getOpenModalName();
+  if (openModal) {
+    if (closeOpenModalDropdown(openModal)) return true;
+    if (openModal === "settings" && isSettingsSubViewOpen()) {
       closeSettingsSubView();
       return true;
     }
-    if (getOpenModalName() === "about" && isAboutSubPaneOpen()) {
+    if (openModal === "about" && isAboutSubPaneOpen()) {
       closeAboutSubPane();
       return true;
     }
@@ -1460,6 +1478,14 @@ function initCapacitorNativeBridge() {
     } else if (isActive === true) {
       syncNativeSystemBars();
       cleanupSharedProfileBackups();
+      // Rückkehr nach Kontrollzentrum/Siri/System-Banner (oft ohne visibilitychange auf iOS)
+      if (typeof setWebAudioSessionType === "function" && !audioEngine?.captureSessionActive) {
+        setWebAudioSessionType("playback");
+      }
+      if (typeof audioEngine?.isAudioUnlocked !== "function" || !audioEngine.isAudioUnlocked()) {
+        audioEngine?.markAudioSessionInterrupted?.();
+        if (typeof armAudioUnlockListeners === "function") armAudioUnlockListeners();
+      }
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
       if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
       if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
@@ -1476,7 +1502,8 @@ function initCapacitorNativeBridge() {
  * appStateChange, iOS-Safari/Home-Bildschirm-App über visibilitychange). iOS unterbricht WebAudio im
  * Hintergrund ohnehin; ohne Stopp blieben Metronom & Co. als „läuft“ markiert, aber stumm.
  */
-function stopAllAudioSessionsForBackground() {
+function stopAllAudioSessionsForBackground(options = {}) {
+  const isInterrupted = options?.reason === "interrupted";
   interruptHearingComparison();
   if (typeof stopMusicalEncore === "function") stopMusicalEncore();
   stopClosingMusic()?.();
@@ -1490,7 +1517,7 @@ function stopAllAudioSessionsForBackground() {
   if (typeof stopDroneSession === "function") stopDroneSession();
   if (typeof stopSingMatchCapture === "function") stopSingMatchCapture();
   if (typeof cancelMidiPlayTimers === "function") cancelMidiPlayTimers();
-  if (typeof onMidiAppBackground === "function") onMidiAppBackground();
+  if (!isInterrupted && typeof onMidiAppBackground === "function") onMidiAppBackground();
   if (typeof stopFreeplaySession === "function") stopFreeplaySession();
   if (typeof stopFretboardSession === "function") stopFretboardSession();
   if (typeof stopPianoGuideSession === "function") stopPianoGuideSession();
@@ -1500,6 +1527,9 @@ function stopAllAudioSessionsForBackground() {
   if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning() &&
       typeof stopExerciseTutorial === "function") {
     stopExerciseTutorial();
+  }
+  if (typeof pauseWelcomeOnboardingForBackground === "function") {
+    pauseWelcomeOnboardingForBackground();
   }
 }
 
@@ -1889,6 +1919,9 @@ const IOS_EDGE_BACK_BLOCKED_CLASSES = [
   "fb-neck-host",
   "fb-nut-cell",
   "fb-board",
+  "tab-input",
+  "tab-input-board",
+  "tab-input-cell",
   "rhythm-tap-wrap",
   "rhythm-tap-pad",
   "metro-tap-circle",
@@ -2038,19 +2071,14 @@ function handleIosEdgeBack() {
     return false;
   }
 
-  if (getOpenModalName()) {
-    if (getOpenModalName() === "settings" && typeof _openProfileDropdownKey !== "undefined" && (_openProfileDropdownKey === "settings-language" || _openProfileDropdownKey === "settings-midi-device")) {
-      const prevKey = _openProfileDropdownKey;
-      _openProfileDropdownKey = null;
-      if (prevKey === "settings-language" && typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
-      if (prevKey === "settings-midi-device" && typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
-      return true;
-    }
-    if (getOpenModalName() === "settings" && isSettingsSubViewOpen()) {
+  const openModal = getOpenModalName();
+  if (openModal) {
+    if (closeOpenModalDropdown(openModal)) return true;
+    if (openModal === "settings" && isSettingsSubViewOpen()) {
       closeSettingsSubView();
       return true;
     }
-    if (getOpenModalName() === "about" && isAboutSubPaneOpen()) {
+    if (openModal === "about" && isAboutSubPaneOpen()) {
       closeAboutSubPane();
       return true;
     }

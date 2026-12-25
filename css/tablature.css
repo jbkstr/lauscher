@@ -581,6 +581,7 @@
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   background: var(--fb-board-bg);
+  touch-action: pan-x pan-y; /* kein Pinch-Zoom beim Akkordgreifen */
 }
 
 .tab-input-board {
@@ -635,7 +636,7 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: pan-x pan-y; /* kein Pinch-Zoom beim Akkordgreifen */
 }
 
 /* Sattel */

@@ -499,9 +499,24 @@ function stopSingMatchCapture() {
   abortSingMatchRound();
   clearSingMatchIdleTimer();
   setPitchCaptureListener(null);
+  if (typeof setPitchCaptureStoppedListener === "function") setPitchCaptureStoppedListener(null);
   stopPitchCapture();
   stopSingMatchTraceLoop();
   renderSingMatchPad();
+}
+
+/** Reagiert auf unerwarteten Stopp des nativen Rohmikrofon-Captures (z. B. Anruf/Assistent unter Android). */
+function onSingMatchCaptureStopped() {
+  clearSingMatchIdleTimer();
+  setPitchCaptureListener(null);
+  if (typeof setPitchCaptureStoppedListener === "function") setPitchCaptureStoppedListener(null);
+  stopSingMatchTraceLoop();
+  if (_singMatch.phase !== "idle" && _singMatch.phase !== "result") {
+    if (state.isPlaying) stopPlayback({ preserveStage: true });
+    abortSingMatchRound();
+  } else {
+    renderSingMatchPad();
+  }
 }
 
 /** Laufendes Zuhören abbrechen (Mikrofon bleibt für die nächste Runde offen, bis das Zeitlimit abläuft). */
@@ -590,6 +605,7 @@ async function startSingMatchRound(options = {}) {
   }
   armSingMatchIdleTimer();
   setPitchCaptureListener(onSingMatchFrame);
+  if (typeof setPitchCaptureStoppedListener === "function") setPitchCaptureStoppedListener(onSingMatchCaptureStopped);
   startSingMatchTraceLoop();
 
   if (withPrompt) {

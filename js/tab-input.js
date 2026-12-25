@@ -96,7 +96,7 @@ function buildTabInputHTML({ instrument = "guitar", from = 0, marks = {}, hints 
       <span class="tab-input-name" aria-hidden="true">${escapeHtml(name)}</span>${cells}</div>`;
   }).reverse().join("");
   const numbers = frets.map((f, i) => `<span${i === 0 && f > 0 ? ' class="is-first"' : ""}>${f}</span>`).join("");
-  return `<div class="tab-input" dir="ltr" role="group" aria-label="${escapeHtml(label)}" data-tab-input="${instrument}" data-tab-input-from="${from}">
+  return `<div class="tab-input" dir="ltr" role="group" aria-label="${escapeHtml(label)}" data-tab-input="${instrument}" data-tab-input-from="${from}" data-no-edge-back="true">
     <div class="tab-input-board">${rows}</div>
     <div class="tab-input-numbers" aria-hidden="true"><span></span>${numbers}</div>
   </div>`;

@@ -130,6 +130,7 @@ function refreshTabPlaceLabels(ex) {
 function generateTabPlaceExercise() {
   const level = Number(getExerciseModeCurrentLevel(TAB_PLACE)) || 1;
   const instrument = hasTabInstrumentChoice(TAB_PLACE, level) ? getTabInstrument() : "guitar";
+  prefetchTabInstrumentStem(instrument);
   const scope = getTabPlaceReviewScope(level, instrument);
   const { chords, windows } = getTabPlaceConfig(level);
   const prev = state.currentExercise;
@@ -344,6 +345,7 @@ function renderTabPlaceExercise({ ex }) {
   document.getElementById("inputPromptText").textContent = tr("Saite und Bund antippen:", "Tap a string and fret:");
   document.getElementById("barsGrid").innerHTML = "";
   document.getElementById("tonicRefRow")?.classList.add("hidden");
+  prefetchTabInstrumentStem(ex.instrument);
 }
 
 // ---------- Klang ----------

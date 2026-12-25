@@ -5,6 +5,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Native CoreMIDI support for iOS, iPadOS and Apple Silicon Macs ("Designed for iPad"): connect USB MIDI, Bluetooth LE MIDI and virtual MIDI keyboards directly inside the Apple app, including Local Control Off/On (`CC 122`) with native background restore (`didEnterBackgroundNotification` / short background task), Apple's native Bluetooth MIDI pairing sheet (`CoreAudioKit`), and compatibility with existing iOS projects without `SceneDelegate.swift`.
+- Added a minimal iOS `PrivacyInfo.xcprivacy` app privacy manifest in `scripts/sync-ios.sh` (automatically linked into `project.pbxproj` if not yet present).
 - Free dictations ("Rhythm dictation", "Melody dictation" and "Two-voice dictation") now support cross-bar ties across barlines — including standard accidental carry-over across tied notes, continuous cross-bar playback, clean SVG tie curves on both sides of the barline, and per-bar error attribution. Level 5 of "Rhythm dictation" and "Two-voice dictation" has tasks with such ties, "Melody dictation" has none yet.
 
 **Improved**
@@ -20,6 +22,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Opening Lauscher in multiple browser tabs now syncs profile changes across tabs and merges progress non-destructively instead of overwriting another tab's progress.
 - Raised internal history and review-weight limits so progress and weak-spot tracking no longer drop entries prematurely as the exercise catalog grows, preserving mastered levels before evicting older unmastered entries.
 - Migrated all remaining legacy exercise modes into the central mode registry with full registry guard tests and broke down the largest UI, knowledge and category monolith functions into smaller helpers.
+- Android Bluetooth LE MIDI scanning now requires Android 12 (API 31) with `BLUETOOTH_SCAN` (`neverForLocation`, `tools:targetApi="s"`) and no longer requests `ACCESS_FINE_LOCATION` (USB MIDI and system-paired BLE devices continue to work on Android 11 and earlier; privacy policy updated in DE/EN).
+- Native MIDI Local Control (`CC 122`) now sends all 16 channels as a single compact 48-byte message instead of 16 separate bridge calls.
+- All six tablature exercises now prefetch guitar or bass samples on start, and muted guitar hits (`x`) play a short unpitched percussive fallback when guitar samples are still decoding or unavailable offline.
 
 **Fixed**
 - The stage in "Two-voice dictation", "Chord Progression Dictation" and "Hear voices" now keeps its own text after the introduction and after you press Stop. It used to show the instructions for sight-reading, or only "Ready". "Jazz voicings" keeps its listening tip as well.
@@ -44,6 +49,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Knowledge search now highlights all matching terms cleanly without corrupting HTML entities or breaking nested highlight tags.
 - Fixed an orphaned checkmark (`✓`) line break on narrow screens in the Arabic version of the "Your Mistakes Are Your Plan" knowledge article.
 - Going back from "Combined Exams" (via the Back button or the back gesture/key) now returns to the previous exam overview instead of jumping straight back to the exercise overview.
+- On iOS, `AudioContext` interruptions while the app is visible (Siri, alarms, call banners) now cleanly stop running continuous and microphone sessions (metronome, drone, tuner, singing mic, warmup, closing music, listening pauses, rhythm wheel, Listen-Only) and re-arm audio unlock listeners on foreground return (`appStateChange`).
+- Blocked the iOS edge-back swipe gesture and accidental pinch-zoom on the interactive tablature fretboard (`.tab-input`), and removed redundant landscape `safe-area-inset` end padding on `#appBottomBar` in "Find the frets" and "Tab dictation".
+- Hardened Android native plugins: `RawAudioTunerPlugin` now stops asynchronously off the UI thread on pause, handles API 29+ microphone silencing (`AudioRecordingCallback`) with busy-spin protection, and notifies singing exercises immediately on unexpected native stop; `MidiInputPlugin` now frames split MIDI packets per port, tracks Local Control state for pause/destroy restore with a non-daemon flush thread, guards `startScan`, and validates connection identity on open failure.
+- Restoring state from the native storage mirror now also reloads lazy language/knowledge packs, local reminder preferences/schedules, and practice statistics views.
+- Pressing Back or using the iOS edge-back gesture inside the account/mix sheet now closes an open dropdown first before closing the sheet; tapping a local practice reminder no longer interrupts active tuner, singing mic, drone, metronome, Listen-Only, or tutorial sessions; and backgrounding during the final welcome onboarding greeting pauses auto-advance cleanly.
 
 ## 0.62.0-beta (Build 81) – 2026-12-24
 

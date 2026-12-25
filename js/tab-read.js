@@ -138,6 +138,7 @@ function generateTabReadExercise() {
   const continues = prev?.type === TAB_READ && prev.level === level && prev.instrument === instrument && !prev.isTutorialDemo;
   const queue = fillTabReadQueue(continues ? prev.tabQueue.slice(1) : [], level, instrument);
   injectTabReadReview(queue, level, instrument);
+  prefetchTabInstrumentStem(instrument);
   return buildTabReadExercise(level, queue, instrument);
 }
 
@@ -276,6 +277,7 @@ function renderTabReadExercise({ ex }) {
     : tr("Ton der ersten Zahl:", "Note of the first number:");
   renderTabReadPanel(ex);
   bindTabReadKeys();
+  prefetchTabInstrumentStem(ex.instrument);
 }
 
 function renderTabReadAnswer({ ex, btnGrid }) {

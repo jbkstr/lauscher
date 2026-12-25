@@ -47,7 +47,8 @@ const _pitchCapture = {
   gateOpen: false,
   medianRing: [],
   bluetoothMic: false,
-  listener: null
+  listener: null,
+  onStopped: null
 };
 
 function isPitchCaptureRunning() {
@@ -61,6 +62,11 @@ function isPitchCaptureBluetooth() {
 /** Einen einzigen Empfänger für Messpunkte setzen (null = keiner). */
 function setPitchCaptureListener(fn) {
   _pitchCapture.listener = typeof fn === "function" ? fn : null;
+}
+
+/** Rückruf für unerwartetes Beenden des nativen Rohmikrofon-Captures (z. B. Anruf/System-Unterbrechung). */
+function setPitchCaptureStoppedListener(fn) {
+  _pitchCapture.onStopped = typeof fn === "function" ? fn : null;
 }
 
 /**
@@ -288,7 +294,11 @@ function pollPitchCaptureNativeFrame() {
     _pitchCapture.nativePending = false;
     if (!_pitchCapture.running || !_pitchCapture.native) return;
     if (frame && frame.running === false) {
+      const onStopped = _pitchCapture.onStopped;
       stopPitchCapture();
+      if (typeof onStopped === "function") {
+        try { onStopped("native-stopped"); } catch (err) { console.error(err); }
+      }
       return;
     }
     if (!frame || frame.unchanged || !frame.pcm16Base64) return;

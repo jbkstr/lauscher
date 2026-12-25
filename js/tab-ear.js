@@ -90,6 +90,7 @@ function generateTabEarExercise() {
   const prev = state.currentExercise;
   const lastId = prev?.type === TAB_EAR ? prev.phraseId : null;
   const ids = getTabPhrasesForLevel(level, instrument).map(phrase => phrase.id).filter(id => id !== lastId);
+  prefetchTabInstrumentStem(instrument);
   return buildTabEarExercise(level, getTabPhrase(pickTargetKeyWithSessionReview(getTabEarReviewScope(level, instrument), ids, lastId)));
 }
 
@@ -307,6 +308,7 @@ function renderTabEarExercise({ ex }) {
   renderTabEarPanel(ex);
   syncTabEarButtons(ex);
   bindTabEarKeys();
+  prefetchTabInstrumentStem(ex.instrument);
 }
 
 /** Nach einer Antwort: Karten, Tab und Knöpfe neu, ohne die Bühne anzufassen */

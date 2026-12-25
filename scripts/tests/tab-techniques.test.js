@@ -167,4 +167,123 @@ module.exports = t => {
       }
     }
   });
+
+  t.test("N-06: Alle 6 Tabulatur-Übungen laden Gitarren-/Bass-Samples vorab per prefetchStem", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const engine = getLex("audioEngine");
+    const prevPrefetch = engine.prefetchStem;
+    const prefetched = [];
+    engine.prefetchStem = (stem) => prefetched.push(stem);
+    const handlers = getLex("EXERCISE_MODE_HANDLERS");
+    try {
+      const guitarModes = ["tab-read", "tab-ear", "tab-symbols", "tab-chords", "tab-place", "tab-dictation"];
+      state.settings.tabInstrument = "guitar";
+      for (const mode of guitarModes) {
+        prefetched.length = 0;
+        state.settings.mode = mode;
+        const ex = handlers[mode].generate();
+        assert.ok(prefetched.includes("guitar"), `${mode} (generate) ruft prefetchStem("guitar") auf`);
+        prefetched.length = 0;
+        handlers[mode].render({ ex });
+        assert.ok(prefetched.includes("guitar"), `${mode} (render) ruft prefetchStem("guitar") auf`);
+      }
+
+      const bassModes = ["tab-read", "tab-ear", "tab-place", "tab-dictation"];
+      state.settings.tabInstrument = "bass";
+      for (const mode of bassModes) {
+        prefetched.length = 0;
+        state.settings.mode = mode;
+        state.settings.level = 1;
+        const ex = handlers[mode].generate();
+        assert.ok(prefetched.includes("bass"), `${mode} (Bass generate) ruft prefetchStem("bass") auf`);
+        prefetched.length = 0;
+        handlers[mode].render({ ex });
+        assert.ok(prefetched.includes("bass"), `${mode} (Bass render) ruft prefetchStem("bass") auf`);
+      }
+    } finally {
+      engine.prefetchStem = prevPrefetch;
+    }
+  });
+
+  t.test("N-06: guitar-muted / guitar-muted-one spielen ohne Gitarren-Samples einen kurzen perkussiven Ersatzimpuls", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const engine = getLex("audioEngine");
+    const prevInit = engine.isInitialized;
+    const prevRawCtx = engine.rawCtx;
+    const prevMaster = engine.masterGain;
+    const prevReverb = engine.reverbSend;
+    const prevDemoSamplers = engine.demoSamplers;
+    const prevNoiseBuf = engine._breathNoiseBuffer;
+    const prevPrioritize = engine.prioritizeStemDecode;
+    const prevActive = engine.activeDemoNodes;
+
+    let startedSources = 0;
+    let stoppedSources = 0;
+    let bandpassCount = 0;
+    const prioritized = [];
+    const makeParam = () => ({
+      value: 0,
+      setValueAtTime: () => {},
+      linearRampToValueAtTime: () => {},
+      exponentialRampToValueAtTime: () => {}
+    });
+    const fakeCtx = {
+      sampleRate: 48000,
+      currentTime: 1.0,
+      createBuffer: (ch, len, sr) => ({
+        sampleRate: sr,
+        duration: len / sr,
+        getChannelData: () => new Float32Array(len)
+      }),
+      createBufferSource: () => ({
+        buffer: null,
+        connect: () => {},
+        disconnect: () => {},
+        start: () => { startedSources++; },
+        stop: () => { stoppedSources++; }
+      }),
+      createBiquadFilter: () => {
+        const f = { type: "", frequency: makeParam(), Q: makeParam(), connect: () => {}, disconnect: () => {} };
+        Object.defineProperty(f, "type", {
+          get() { return this._t || ""; },
+          set(v) { this._t = v; if (v === "bandpass") bandpassCount++; }
+        });
+        return f;
+      },
+      createGain: () => ({ gain: makeParam(), connect: () => {}, disconnect: () => {} })
+    };
+
+    try {
+      engine.isInitialized = true;
+      engine.rawCtx = fakeCtx;
+      engine.masterGain = { connect: () => {}, disconnect: () => {} };
+      engine.reverbSend = { connect: () => {}, disconnect: () => {} };
+      engine.demoSamplers = {};
+      engine._breathNoiseBuffer = null;
+      engine.activeDemoNodes = [];
+      engine.prioritizeStemDecode = (stem) => prioritized.push(stem);
+
+      engine.playInstrumentSample("guitar-muted", ["E3"], 0.04, 0, 0.8);
+      engine.playInstrumentSample("guitar-muted-one", ["E3"], 0.04, 0, 1.0);
+
+      assert.equal(startedSources, 2, "Beide abgedämpften Schläge müssen einen Ersatzimpuls starten");
+      assert.equal(bandpassCount, 2, "Ersatzimpuls nutzt ein Bandpass-Filter statt tonaler Synthese");
+      assert.ok(prioritized.includes("guitar"), "Gitarren-Decode wird weiterhin priorisiert");
+      assert.equal(engine.activeDemoNodes.length, 2, "Ersatzimpulse sind für stopPlayback() registriert");
+
+      engine.stopPlayback();
+      assert.equal(stoppedSources, 2, "stopPlayback() stoppt aktive Ersatzimpulse sauber");
+      assert.equal(engine.activeDemoNodes.length, 0);
+    } finally {
+      engine.isInitialized = prevInit;
+      engine.rawCtx = prevRawCtx;
+      engine.masterGain = prevMaster;
+      engine.reverbSend = prevReverb;
+      engine.demoSamplers = prevDemoSamplers;
+      engine._breathNoiseBuffer = prevNoiseBuf;
+      engine.prioritizeStemDecode = prevPrioritize;
+      engine.activeDemoNodes = prevActive;
+    }
+  });
 };
