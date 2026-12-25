@@ -219,7 +219,7 @@
       .btn-active, .btn-correct, .key-correct, .key-exam-recorded, .exam-choice-recorded, .bar-active, .is-correct, .is-ok, .is-done, .is-recorded,
       .rhythm-tap-exact) :not(svg, svg *, .tonic-dot, .listen-only-dot, .meter-dot, .cd-dot, .midi-dot, .practice-cal-exam-dot, .ss-cast-dot, .category-details-mini-switch, .theme-swatches,
       .theme-swatches *),
-    :is(button, .bar-card):not(svg *):is(.btn-correct, .key-correct, .is-correct, .is-ok)::after {
+    :is(button, .bar-card):not(svg *):is(.btn-correct, .key-correct, .is-correct, .is-ok, .welcome-choice-card.active)::after {
       background: transparent !important;
       color: inherit !important;
       border-color: currentColor !important;

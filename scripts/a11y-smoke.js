@@ -53,7 +53,7 @@
   const STATE_ATTRS = ["aria-pressed", "aria-selected", "aria-checked", "aria-current", "aria-expanded"];
   // Umschalter lassen sich gefahrlos auslösen; andere Knöpfe öffnen Seiten oder löschen etwas
   const TOGGLE_SELECTOR = "[aria-pressed], [role='switch'], [role='tab'], [aria-haspopup], [aria-expanded]";
-  const TOGGLE_EXEMPT = "[data-theme-choice], [data-appearance], #settingsLanguageDropdown *, [aria-haspopup='dialog']";
+  const TOGGLE_EXEMPT = "[data-theme-choice], [data-appearance], #settingsLanguageDropdown *, #welcomeLangList *, [aria-haspopup='dialog']";
   const MAX_FOCUS_CLICKS = 14;
   const FOCUS_SETTLE_MS = 420; // guardViewFocus (js/a11y-focus.js) prüft zuletzt nach 350 ms
   const MOTION_MIN_MS = 400; // kürzere Übergänge (Knopf drücken) sind Rückmeldung, keine Bewegung

@@ -3994,7 +3994,7 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   box-shadow: 0 2px 0 var(--tactile-edge);
 }
 
-:root:not([data-theme="analogstudio"]) :is(#welcomeInstrumentsGroup .k-filter-pill, .daily-round-length-group .opt-btn):not(:active) {
+:root:not([data-theme="analogstudio"]) :is(.welcome-pills-wrap .k-filter-pill, .daily-round-length-group .opt-btn):not(:active) {
   box-shadow: none;
 }
 

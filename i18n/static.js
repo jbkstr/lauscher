@@ -196,6 +196,30 @@ registerColocatedStatic({
     tr: "Yedeği yükle",
     ar: "تحميل النسخة"
   },
+  "welcome.startTitle": {
+    de: "Wie möchtest du anfangen?",
+    en: "How would you like to start?"
+  },
+  "welcome.startSub": {
+    de: "Die Auswahl ist freiwillig. Du kannst sie später ändern.",
+    en: "This is optional. You can change it later."
+  },
+  "welcome.startNewTitle": {
+    de: "Ich fange gerade erst an",
+    en: "I’m just starting out"
+  },
+  "welcome.startNewDesc": {
+    de: "Kurze Einsteiger-Tour und leichte Lernpfade",
+    en: "A short Beginner Tour and easy learning paths"
+  },
+  "welcome.startKnownTitle": {
+    de: "Ich weiß, was ich üben will",
+    en: "I know what I want to practice"
+  },
+  "welcome.startKnownDesc": {
+    de: "Eigener Schwerpunkt und passende Lernpfade",
+    en: "Your own focus and matching learning paths"
+  },
   "welcome.focusTitle": {
     de: "Dein Lernschwerpunkt",
     en: "Your Learning Focus",
@@ -244,65 +268,9 @@ registerColocatedStatic({
     tr: "Bir öğrenme yolu seni oraya aşama aşama götürür. Daha sonra onu ana sayfada bulursun ve istediğin zaman değiştirebilirsin.",
     ar: "يقودك مسار التعلّم إلى هناك على مراحل. ستجده لاحقًا في الصفحة الرئيسية ويمكنك تغييره في أي وقت."
   },
-  "welcome.beginnerOptInBadge": {
-    de: "Einsteiger-Tour",
-    en: "Beginner Tour",
-    fr: "Visite pour débutants",
-    es: "Tour para principiantes",
-    it: "Tour principianti",
-    pl: "Wprowadzenie dla początkujących",
-    uk: "Вступ для новачків",
-    ur: "نئے سیکھنے والوں کے لیے تعارف",
-    tr: "Başlangıç Turu",
-    ar: "جولة المبتدئين"
-  },
-  "welcome.beginnerOptInTitle": {
-    de: "Komplett neu in der Musikwelt?",
-    en: "Brand new to the world of music?",
-    fr: "Tout nouveau dans le monde de la musique ?",
-    es: "¿Eres nuevo en el mundo de la música?",
-    it: "Muovi i primi passi nella musica?",
-    pl: "Stawiasz pierwsze kroki w świecie muzyki?",
-    uk: "Зовсім нові у світі музики?",
-    ur: "موسیقی کی دنیا میں بالکل نئے ہیں؟",
-    tr: "Müzik dünyasına yepyeni misin?",
-    ar: "هل أنت جديد تمامًا في عالم الموسيقى؟"
-  },
-  "welcome.beginnerOptInDesc": {
-    de: "Möchtest du vor dem Start in 3 kurzen Schritten erfahren, was Intervalle, Akkorde & Kadenzen sind und womit du am besten anfängst?",
-    en: "Would you like a short 3-step tour before you start? It explains intervals, chords & cadences and what to practice first.",
-    fr: "Souhaitez-vous une courte introduction en 3 étapes avant de commencer (intervalles, accords, cadences et par quoi débuter) ?",
-    es: "¿Quieres una breve introducción en 3 pasos antes de empezar (intervalos, acordes, cadencias y por dónde empezar)?",
-    it: "Prima di iniziare, vuoi scoprire in 3 brevi passaggi cosa sono intervalli, accordi e cadenze e da dove conviene partire?",
-    pl: "Czy przed startem chcesz zobaczyć krótkie, 3-etapowe wprowadzenie wyjaśniające interwały, akordy i kadencje oraz od czego najlepiej zacząć?",
-    uk: "Бажаєте перед стартом переглянути короткий вступ із 3 кроків (що таке інтервали, акорди, каденції та з чого найкраще почати)?",
-    ur: "کیا آپ شروع کرنے سے پہلے 3 مختصر مراحل میں جاننا چاہیں گے کہ انٹرولز، کارڈز اور کیڈینسز کیا ہیں اور آغاز کہاں سے کرنا بہتر ہے؟",
-    tr: "Başlamadan önce aralıkları, akorları, kadansları ve ilk ne çalışman gerektiğini açıklayan 3 adımlık kısa bir tanıtım ister misin?",
-    ar: "هل ترغب في مقدّمة قصيرة من 3 خطوات قبل البدء تشرح المسافات والتآلفات والقفلات الموسيقية وبماذا تبدأ التدرّب؟"
-  },
-  "welcome.beginnerOptInNo": {
-    de: "Direkt starten",
-    en: "Start directly",
-    fr: "Démarrer directement",
-    es: "Empezar directamente",
-    it: "Inizia subito",
-    pl: "Zacznij od razu",
-    uk: "Почати одразу",
-    ur: "براہِ راست شروع کریں",
-    tr: "Doğrudan başla",
-    ar: "ابدأ مباشرة"
-  },
-  "welcome.beginnerOptInYes": {
-    de: "Ja, Tour starten",
-    en: "Yes, start tour",
-    fr: "Oui, lancer la visite",
-    es: "Sí, empezar el tour",
-    it: "Sì, avvia il tour",
-    pl: "Tak, uruchom wprowadzenie",
-    uk: "Так, відкрити вступ",
-    ur: "جی ہاں، تعارف شروع کریں",
-    tr: "Evet, turu başlat",
-    ar: "نعم، ابدأ الجولة"
+  "welcome.skipTourBtn": {
+    de: "Tour überspringen",
+    en: "Skip the tour"
   },
   "welcome.begStep1Tag": {
     de: "Einsteiger-Tour • 1 / 3",

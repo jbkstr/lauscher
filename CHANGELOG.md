@@ -38,8 +38,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The exam review shows rhythms as notes instead of a list of names, for exams taken from this version on.
 - One name for one thing: intervals have a "Starting Note" and chords their own replay label, "Listen Only" and "Home" are spelled the same everywhere, the studio exercises call the unprocessed sound "Neutral", and "Why?" says that it shows the answer. English texts use American spelling throughout and count semitones.
 - Hints about the space bar only appear on devices with a mouse or trackpad.
+- The third step of the welcome assistant now asks just one question first: "How would you like to start?" "I'm just starting out" leads to the Beginner Tour and easy learning paths, "I know what I want to practice" to your focus and matching paths. You see up to three paths that fit your instrument and focus instead of the whole list, the others are one tap away. The tour can now be skipped on its first page.
 
 **Fixed**
+- Screen readers now announce the languages in the welcome assistant as buttons. They used to read them as plain list items.
 - The stage in "Two-voice dictation", "Chord Progression Dictation" and "Hear voices" now keeps its own text after the introduction and after you press Stop. It used to show the instructions for sight-reading, or only "Ready". "Jazz voicings" keeps its listening tip as well.
 - In the introductions to "Two-voice dictation", "Tab by ear", "Chords in tabs", "Tab dictation" and "Playing Symbols", "Next" now becomes the main button once you have heard the example.
 - Introductions now work with the keyboard from start to finish: they receive the focus when they open, and it no longer gets lost between steps or after the example. Each new step starts at the top of its card, and after the last one the focus moves on to the exercise.

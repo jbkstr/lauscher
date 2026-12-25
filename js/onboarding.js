@@ -29,6 +29,10 @@ const ALL_WELCOME_WIZARD_STEPS = [
 
 const _welcomeOnboardingState = {
   currentStep: 0,
+  start: null,                 // Antwort auf „Wie möchtest du anfangen?“: "new", "known" oder noch keine
+  keptFocuses: null,           // Schwerpunkte und Entdecker-Modus der anderen Antwort (chooseWelcomeStart)
+  keptExplorer: false,
+  showAllPaths: false,
   beginnerIntroOptIn: false,
   beginnerPresetApplied: false,
   selecting: false,
@@ -107,18 +111,7 @@ function getWelcomeText(key, fallback) {
   return (typeof getStaticI18nText === "function" && getStaticI18nText(key, lang)) || fallback;
 }
 
-function syncWelcomeBeginnerOptInUI() {
-  const optIn = Boolean(_welcomeOnboardingState.beginnerIntroOptIn);
-  const noBtn = document.getElementById("welcomeBeginnerOptInNoBtn");
-  const yesBtn = document.getElementById("welcomeBeginnerOptInYesBtn");
-  if (noBtn) {
-    noBtn.classList.toggle("active", !optIn);
-    noBtn.setAttribute?.("aria-pressed", String(!optIn));
-  }
-  if (yesBtn) {
-    yesBtn.classList.toggle("active", optIn);
-    yesBtn.setAttribute?.("aria-pressed", String(optIn));
-  }
+function syncWelcomeBeginnerUI() {
   const presetBtn = document.getElementById("welcomeApplyBeginnerSetupBtn");
   if (presetBtn) {
     const applied = Boolean(_welcomeOnboardingState.beginnerPresetApplied);
@@ -129,14 +122,45 @@ function syncWelcomeBeginnerOptInUI() {
   }
   const greetBegBtn = document.getElementById("welcomeGreetBeginnerBtn");
   if (greetBegBtn) {
-    greetBegBtn.classList.toggle("hidden", optIn);
+    greetBegBtn.classList.toggle("hidden", _welcomeOnboardingState.beginnerIntroOptIn);
   }
 }
 
 function setWelcomeBeginnerIntroOptIn(enabled) {
   _welcomeOnboardingState.beginnerIntroOptIn = Boolean(enabled);
-  syncWelcomeBeginnerOptInUI();
+  syncWelcomeBeginnerUI();
   renderWelcomeProgress(_welcomeOnboardingState.currentStep);
+}
+
+/**
+ * Antwort auf „Wie möchtest du anfangen?“. Jede Antwort zeigt nur ihre eigenen Fragen. Was die andere gefragt hat, gilt
+ * dann nicht mehr und kommt beim Zurückwechseln wieder. Sonst bliebe eine Wahl in Kraft, die niemand mehr sieht.
+ */
+function chooseWelcomeStart(start) {
+  const wizard = _welcomeOnboardingState;
+  if (start === wizard.start) return;
+  if (start === "new") {
+    wizard.keptFocuses = getResolvedProfileFocuses(state.profile);
+    setWelcomeFocuses(["allround"]);
+    if (wizard.keptExplorer) setExplorerMode(true, { toast: false });
+  } else {
+    wizard.keptExplorer = isExplorerModeEnabled();
+    if (wizard.keptExplorer) setExplorerMode(false, { toast: false });
+    if (wizard.keptFocuses) setWelcomeFocuses(wizard.keptFocuses);
+  }
+  wizard.start = start;
+  wizard.showAllPaths = false;
+  setWelcomeBeginnerIntroOptIn(start === "new");
+  renderWelcomeFocusStep();
+}
+
+function setWelcomeFocuses(focuses) {
+  if (!state.profile) state.profile = createDefaultProfile();
+  state.profile.focuses = [...focuses];
+  state.profile.focus = focuses[0] || "allround";
+  saveUserProfile(state.profile);
+  renderProfileAccountView();
+  renderHomeProfileGreeting();
 }
 
 function applyWelcomeBeginnerPreset() {
@@ -154,7 +178,7 @@ function applyWelcomeBeginnerPreset() {
   renderProfileAccountView();
   renderHomeProfileGreeting();
   state.updateQuickStartLabel?.();
-  syncWelcomeBeginnerOptInUI();
+  syncWelcomeBeginnerUI();
 }
 
 function renderWelcomeProgress(stepIdx = _welcomeOnboardingState.currentStep) {
@@ -193,7 +217,6 @@ function renderWelcomeLanguageList() {
     btn.type = "button";
     btn.className = "welcome-lang-btn";
     btn.dataset.welcomeLang = code;
-    btn.setAttribute?.("role", "listitem");
     btn.innerHTML = `<span class="welcome-lang-text"${langAttr}><span class="welcome-lang-name"><bdi>${escapeHtml(nativeName)}</bdi></span>${tagline ? `<span class="welcome-lang-tagline"><bdi>${escapeHtml(tagline)}</bdi></span>` : ""}</span><span class="welcome-lang-arrow" aria-hidden="true">→</span>`;
     btn.addEventListener("click", () => selectWelcomeLanguage(code, btn));
     listEl.appendChild(btn);
@@ -250,36 +273,30 @@ function renderWelcomeProfileStep() {
 }
 
 function renderWelcomeFocusStep() {
-  const p = state.profile || createDefaultProfile();
+  const { start, showAllPaths } = _welcomeOnboardingState;
+  setToggleActive(document.getElementById("welcomeStartNewBtn"), start === "new");
+  setToggleActive(document.getElementById("welcomeStartKnownBtn"), start === "known");
+  document.getElementById("welcomeExplorerCard")?.classList.toggle("hidden", start !== "new");
+  document.getElementById("welcomeFocusWrap")?.classList.toggle("hidden", start !== "known");
+  document.getElementById("welcomePathWrap")?.classList.toggle("hidden", !start);
+  if (start === "known") renderWelcomeFocusChoices();
+  if (start) renderWelcomePathChoices({ isBeginner: start === "new", showAll: showAllPaths });
+}
+
+function renderWelcomeFocusChoices() {
   const listEl = document.getElementById("welcomeFocusList");
-  if (!listEl || typeof document.createElement !== "function") return;
-  const activeFocuses = getResolvedProfileFocuses(p);
-  listEl.innerHTML = "";
-  Object.values(PROFILE_FOCUS_OPTIONS).forEach(opt => {
-    const def = getLocalizedProfileFocus(opt.key);
-    const isActive = activeFocuses.includes(opt.key);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `welcome-choice-card welcome-focus-card${isActive ? " active" : ""}`;
-    btn.dataset.welcomeFocus = opt.key;
-    if (opt.key === "production" || opt.key === "modes") {
-      btn.setAttribute?.("data-explorer-hide", "1");
-    }
-    btn.setAttribute?.("aria-pressed", String(isActive));
-    btn.innerHTML = `<strong>${escapeHtml(def.label)}</strong><span>${escapeHtml(def.hint)}</span>`;
+  if (!listEl) return;
+  const activeFocuses = getResolvedProfileFocuses(state.profile);
+  listEl.innerHTML = Object.keys(PROFILE_FOCUS_OPTIONS).map(key => {
+    const isActive = activeFocuses.includes(key);
+    return `<button type="button" class="k-filter-pill${isActive ? " active" : ""}" data-welcome-focus="${key}" aria-pressed="${isActive}">${escapeHtml(getLocalizedProfileFocus(key).label)}</button>`;
+  }).join("");
+  listEl.querySelectorAll("[data-welcome-focus]").forEach(btn => {
     btn.addEventListener("click", () => {
-      if (!state.profile) state.profile = createDefaultProfile();
-      const nextList = toggleProfileFocusValue(getResolvedProfileFocuses(state.profile), opt.key);
-      state.profile.focuses = nextList;
-      state.profile.focus = nextList[0] || "allround";
-      saveUserProfile(state.profile);
-      renderProfileAccountView();
-      renderHomeProfileGreeting();
+      setWelcomeFocuses(toggleProfileFocusValue(getResolvedProfileFocuses(state.profile), btn.dataset.welcomeFocus));
       renderWelcomeFocusStep();
     });
-    listEl.appendChild(btn);
   });
-  if (typeof renderWelcomePathChoices === "function") renderWelcomePathChoices();
 }
 
 function renderWelcomeGreetStep() {
@@ -307,7 +324,7 @@ function renderWelcomeGreetStep() {
   if (redirectHint) {
     redirectHint.textContent = getWelcomeText("welcome.redirectHint", "Du wirst gleich zur Startseite weitergeleitet …");
   }
-  syncWelcomeBeginnerOptInUI();
+  syncWelcomeBeginnerUI();
 }
 
 function bindWelcomeOnboardingControls() {
@@ -319,11 +336,17 @@ function bindWelcomeOnboardingControls() {
     setWelcomeRestoreStatus("");
     if (typeof openProfileBackupFilePicker === "function") openProfileBackupFilePicker();
   });
-  document.getElementById("welcomeBeginnerOptInNoBtn")?.addEventListener("click", () => {
-    setWelcomeBeginnerIntroOptIn(false);
+  ["welcomeStartNewBtn", "welcomeStartKnownBtn"].forEach(id => {
+    const btn = document.getElementById(id);
+    btn?.addEventListener("click", () => chooseWelcomeStart(btn.dataset.welcomeStart));
   });
-  document.getElementById("welcomeBeginnerOptInYesBtn")?.addEventListener("click", () => {
-    setWelcomeBeginnerIntroOptIn(true);
+  document.getElementById("welcomePathMoreBtn")?.addEventListener("click", () => {
+    _welcomeOnboardingState.showAllPaths = !_welcomeOnboardingState.showAllPaths;
+    renderWelcomeFocusStep();
+  });
+  document.getElementById("welcomeSkipTourBtn")?.addEventListener("click", () => {
+    setWelcomeBeginnerIntroOptIn(false);
+    goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepStats"));
   });
   document.getElementById("welcomeApplyBeginnerSetupBtn")?.addEventListener("click", () => {
     applyWelcomeBeginnerPreset();
@@ -419,10 +442,9 @@ function goToWelcomeStep(targetIdx, options = {}) {
   if (nextStepId === "welcomeStepProfile") renderWelcomeProfileStep();
   if (nextStepId === "welcomeStepFocus") {
     renderWelcomeFocusStep();
-    syncWelcomeBeginnerOptInUI();
     if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   }
-  if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerOptInUI();
+  if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerUI();
   if (nextStepId === "welcomeStepStats") renderWelcomeStatsStep();
   if (nextStepId === "welcomeStepReminder" && typeof renderLocalReminderSettingsUI === "function") {
     renderLocalReminderSettingsUI();
@@ -560,6 +582,10 @@ function openFirstRunOnboarding() {
   if (!overlay) return false;
   clearWelcomeOnboardingTimers();
   _welcomeOnboardingState.currentStep = 0;
+  _welcomeOnboardingState.start = null;
+  _welcomeOnboardingState.keptFocuses = null;
+  _welcomeOnboardingState.keptExplorer = false;
+  _welcomeOnboardingState.showAllPaths = false;
   _welcomeOnboardingState.beginnerIntroOptIn = false;
   _welcomeOnboardingState.beginnerPresetApplied = false;
   _welcomeOnboardingState.selecting = false;

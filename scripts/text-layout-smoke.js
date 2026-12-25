@@ -50,7 +50,7 @@
  *   3. Fortschritt & Ergebnis: window.__lauscherTextSmoke ({ status, done, total, findings, raw, summary })
  *      findings = zusammengefasste Befunde (gleicher Typ & gleiches Element über Sprachen/Größen/Ansichten),
  *      sortiert nach Schwere; am Ende steht eine Tabelle in der Konsole.
- * Gruppen: main, tools, knowledge, knowledge-detail, legal, categories, exams, paths, account, settings, modals, exercise.
+ * Gruppen: main, welcome, tools, knowledge, knowledge-detail, legal, categories, exams, paths, account, settings, modals, exercise.
  * Im Claude-Browser-Pane den Lauf ohne await starten und window.__lauscherTextSmoke.summary abfragen
  * (javascript_tool hat ein 45-s-Limit). Den Pane dabei sichtbar lassen: versteckte Seiten drosseln Timer.
  * localStorage wird vorher gesichert und danach exakt zurückgeschrieben.
@@ -92,7 +92,7 @@
   // Vorfahren), optional langs / screens (RegExp auf die Ansichts-ID) und immer eine Begründung.
   // ------------------------------------------------------------------------------------------------
   const TEXT_SMOKE_ALLOWLIST = [
-    { types: ["german-residue", "english-fallback"], selector: "#settingsLanguageDropdown .settings-row-txt b, #welcomeOnboarding",
+    { types: ["german-residue", "english-fallback"], selector: "#settingsLanguageDropdown .settings-row-txt b, #welcomeLangList",
       reason: "Sprachnamen stehen bewusst in der eigenen Sprache (Türkçe, Deutsch …)" },
     { types: ["row-wrap", "widow"], selector: ".solfege-key-box",
       reason: "Schwarze Tasten zeigen beide enharmonischen Namen bewusst übereinander (Cis / Des)" },
@@ -249,9 +249,20 @@
     d.head.append(st);
   }
 
+  // Der Willkommens-Assistent bleibt für die Gruppe „welcome“ im Dokument, darf aber sonst nichts verdecken oder sperren
+  function closeWelcome(w) {
+    const overlay = w.document.getElementById("welcomeOnboarding");
+    if (!overlay) return;
+    w.clearWelcomeOnboardingTimers();
+    overlay.classList.add("hidden");
+    w.document.documentElement.removeAttribute("data-first-run");
+    w.setWelcomeOnboardingBackgroundInert(false);
+  }
+
   function dismissOverlays(w) {
     const d = w.document;
-    ["welcomeOnboarding", "startupSplash"].forEach((id) => d.getElementById(id)?.remove());
+    d.getElementById("startupSplash")?.remove();
+    closeWelcome(w);
     const st = w.__lauscherTextSmokeBridge.state;
     if (st?.profile) st.profile.exerciseTutorials = false;
     d.getElementById("exerciseTutorialBackdrop")?.classList.add("hidden");
@@ -296,6 +307,38 @@
     view("home", "main", () => w.switchView("home"));
     view("tools", "main", () => w.switchView("tools"));
     view("space", "main", () => w.switchView("space"));
+
+    // Willkommens-Assistent: jeder Schritt, „Wie möchtest du anfangen?“ mit beiden Antworten. Auswahl gilt nur für die Messung
+    const welcome = (id, stepId, prepare) => screens.push({ id: `welcome:${id}`, group: "welcome",
+      async open() {
+        this._prev = { profile: B.state.profile, settings: { ...B.state.settings } };
+        B.state.profile = JSON.parse(JSON.stringify(B.state.profile));
+        w.openFirstRunOnboarding();
+        prepare?.();
+        w.goToWelcomeStep(w.getActiveWelcomeWizardSteps().indexOf(stepId), { immediate: true });
+        w.clearWelcomeOnboardingTimers(); // sonst geht es während der Messung zur Startseite weiter
+        return modalRoots(d, "welcomeOnboarding");
+      },
+      cleanup() {
+        if (!this._prev) return;
+        if (w.isExplorerModeEnabled() !== Boolean(this._prev.settings.explorerMode)) w.setExplorerMode(this._prev.settings.explorerMode, { toast: false });
+        Object.assign(B.state.settings, this._prev.settings);
+        B.state.profile = this._prev.profile;
+        closeWelcome(w);
+      } });
+    welcome("language", "welcomeStepLang");
+    welcome("profile", "welcomeStepProfile");
+    welcome("start", "welcomeStepFocus");
+    welcome("start-new", "welcomeStepFocus", () => w.chooseWelcomeStart("new"));
+    welcome("start-known", "welcomeStepFocus", () => w.chooseWelcomeStart("known"));
+    welcome("start-all-paths", "welcomeStepFocus", () => {
+      B.state.profile.instruments = ["Gitarre"];
+      w.chooseWelcomeStart("known");
+      d.getElementById("welcomePathMoreBtn").click();
+    });
+    for (const n of [1, 2, 3]) welcome(`tour-${n}`, `welcomeStepBeginner${n}`, () => w.setWelcomeBeginnerIntroOptIn(true));
+    welcome("stats", "welcomeStepStats");
+    welcome("greet", "welcomeStepGreet");
 
     const toolOpeners = {
       metronome: "openMetronomeView", tuner: "openTunerView", freeplay: "openFreeplayView",
@@ -1261,7 +1304,7 @@
   function findScroller(ctx, roots) {
     const { d } = ctx;
     const cands = [d.scrollingElement];
-    roots.forEach((root) => root.querySelectorAll("*").forEach((el) => {
+    roots.forEach((root) => [root, ...root.querySelectorAll("*")].forEach((el) => {
       if (el.clientHeight < 150) return;
       const s = ctx.style(el);
       if ((s.overflowY === "auto" || s.overflowY === "scroll") && el.scrollHeight > el.clientHeight + 1) cands.push(el);

@@ -17,7 +17,11 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+**Audit-Paket 4 „Besser finden“** · Account 1 · Zweig `claude/project-thread-q8rnh6` · noch kein Pull Request, der kommt am Ende nach Ja des Nutzers
+
+- Fertig: B5 (Willkommens-Assistent, Schritt 3), neue Prüfgruppe `welcome`
+- Fehlt: B7, A13, A14, B8 und die beiden Punkte unter „Beim Umsetzen aufgefallen“, danach volle Prüfung
+- Neue Texte stehen nur auf Deutsch und Englisch, die acht anderen Sprachen erst nach Rückfrage. Deshalb `finish.py --dev`
 
 ## Offen am Mac
 

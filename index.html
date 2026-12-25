@@ -200,8 +200,8 @@
           <div id="welcomeLangMascot" class="splash-mascot"></div>
         </div>
         <h1 id="welcomeLangTitle" class="welcome-brand-title">Lauscher</h1>
-        <p class="welcome-lang-sub">Sprache wählen · Language · Langue · Мова</p>
-        <div id="welcomeLangList" class="welcome-lang-list" role="list"></div>
+        <p id="welcomeLangSub" class="welcome-lang-sub">Sprache wählen · Language · Langue · Мова</p>
+        <div id="welcomeLangList" class="welcome-lang-list" role="group" aria-labelledby="welcomeLangSub"></div>
       </div>
 
       <!-- Seite 2: Eigenes Musiker-Profil -->
@@ -238,44 +238,50 @@
         </div>
       </div>
 
-      <!-- Seite 4: Lernschwerpunkt -->
+      <!-- Seite 3: Einstieg. Erst nur die Frage, darunter erscheint, was zur Antwort passt (js/onboarding.js: chooseWelcomeStart) -->
       <div id="welcomeStepFocus" class="welcome-step hidden">
-        <h2 id="welcomeFocusTitle" class="welcome-step-title" data-i18n="welcome.focusTitle">Dein Lernschwerpunkt</h2>
-        <p id="welcomeFocusSub" class="welcome-step-sub" data-i18n="welcome.focusSub">Worauf möchtest du dich zuerst konzentrieren?</p>
+        <h2 id="welcomeFocusTitle" class="welcome-step-title" data-i18n="welcome.startTitle">Wie möchtest du anfangen?</h2>
+        <p id="welcomeFocusSub" class="welcome-step-sub" data-i18n="welcome.startSub">Die Auswahl ist freiwillig. Du kannst sie später ändern.</p>
 
         <div class="welcome-panel">
-          <div id="welcomeBeginnerOptInCard" class="welcome-beginner-optin-card">
-            <div class="welcome-beginner-optin-head">
-              <span class="k-card-tag tag-sage" data-i18n="welcome.beginnerOptInBadge">Einsteiger-Tour</span>
-              <strong data-i18n="welcome.beginnerOptInTitle">Komplett neu in der Musikwelt?</strong>
-            </div>
-            <p class="welcome-beginner-optin-desc" data-i18n="welcome.beginnerOptInDesc">Möchtest du vor dem Start in 3 kurzen Schritten erfahren, was Intervalle, Akkorde &amp; Kadenzen sind und womit du am besten anfängst?</p>
-            <div class="btn-group welcome-beginner-optin-group" role="group" aria-label="Einsteiger-Tour" data-i18n-aria="welcome.beginnerOptInBadge">
-              <button type="button" id="welcomeBeginnerOptInNoBtn" class="opt-btn active" data-welcome-beginner-optin="no" aria-pressed="true" data-i18n="welcome.beginnerOptInNo">Direkt starten</button>
-              <button type="button" id="welcomeBeginnerOptInYesBtn" class="opt-btn" data-welcome-beginner-optin="yes" aria-pressed="false" data-i18n="welcome.beginnerOptInYes">Ja, Tour starten</button>
-            </div>
+          <div class="welcome-focus-grid" role="group" aria-labelledby="welcomeFocusTitle">
+            <button type="button" id="welcomeStartNewBtn" class="welcome-choice-card" data-welcome-start="new" aria-pressed="false">
+              <strong data-i18n="welcome.startNewTitle">Ich fange gerade erst an</strong>
+              <span data-i18n="welcome.startNewDesc">Kurze Einsteiger-Tour und leichte Lernpfade</span>
+            </button>
+            <button type="button" id="welcomeStartKnownBtn" class="welcome-choice-card" data-welcome-start="known" aria-pressed="false">
+              <strong data-i18n="welcome.startKnownTitle">Ich weiß, was ich üben will</strong>
+              <span data-i18n="welcome.startKnownDesc">Eigener Schwerpunkt und passende Lernpfade</span>
+            </button>
           </div>
 
-          <div id="welcomeExplorerCard" class="welcome-explorer-card">
-            <div class="welcome-beginner-optin-head">
-              <span class="k-card-tag tag-peach" data-i18n="explorer.badge">Entdecker-Modus</span>
-              <strong data-i18n="explorer.welcomeTitle">Für Kinder &amp; Musik-Einsteiger</strong>
+          <div id="welcomeExplorerCard" class="welcome-block hidden">
+            <div class="welcome-block-head">
+              <strong data-i18n="explorer.badge">Entdecker-Modus</strong>
+              <span data-i18n="explorer.welcomeTitle">Für Kinder &amp; Musik-Einsteiger</span>
+              <span data-i18n="explorer.welcomeDesc">Zeigt nur die wichtigsten Übungen und leichte Prüfungen. Eine Eltern-PIN kannst du später in den Einstellungen festlegen.</span>
             </div>
-            <p class="welcome-beginner-optin-desc" data-i18n="explorer.welcomeDesc">Zeigt nur die wichtigsten Übungen und leichte Prüfungen. Eine Eltern-PIN kannst du später in den Einstellungen festlegen.</p>
-            <div class="btn-group welcome-beginner-optin-group" role="group" aria-label="Entdecker-Modus" data-i18n-aria="explorer.badge">
+            <div class="btn-group" role="group" aria-label="Entdecker-Modus" data-i18n-aria="explorer.badge">
               <button type="button" id="welcomeExplorerOffBtn" class="opt-btn active" aria-pressed="true" data-i18n="explorer.optAll">Alle Inhalte</button>
               <button type="button" id="welcomeExplorerOnBtn" class="opt-btn" aria-pressed="false" data-i18n="explorer.optOn">Entdecker-Modus</button>
             </div>
           </div>
 
-          <div id="welcomeFocusList" class="welcome-focus-grid" role="group" aria-labelledby="welcomeFocusTitle"></div>
+          <div id="welcomeFocusWrap" class="welcome-block hidden">
+            <div class="welcome-block-head">
+              <strong id="welcomeFocusListTitle" data-i18n="welcome.focusTitle">Dein Lernschwerpunkt</strong>
+              <span data-i18n="welcome.focusSub">Worauf möchtest du dich zuerst konzentrieren?</span>
+            </div>
+            <div id="welcomeFocusList" class="profile-pills-wrap welcome-pills-wrap" role="group" aria-labelledby="welcomeFocusListTitle"></div>
+          </div>
 
-          <div id="welcomePathWrap" class="welcome-path-wrap">
-            <div class="welcome-path-head">
+          <div id="welcomePathWrap" class="welcome-block hidden">
+            <div class="welcome-block-head">
               <strong data-i18n="welcome.pathsTitle">Ein konkretes Ziel? (optional)</strong>
               <span data-i18n="welcome.pathsSub">Ein Lernpfad führt dich in Etappen dorthin. Du findest ihn später auf der Startseite und kannst jederzeit wechseln.</span>
             </div>
             <div id="welcomePathList" class="welcome-focus-grid welcome-path-grid" role="group" aria-label="Lernpfade" data-i18n-aria="home.pathsHeading"></div>
+            <button type="button" id="welcomePathMoreBtn" class="welcome-path-more-btn hidden" aria-controls="welcomePathList"></button>
           </div>
         </div>
 
@@ -314,6 +320,7 @@
           <button type="button" id="welcomeBeginner1BackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
           <button type="button" id="welcomeBeginner1NextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
         </div>
+        <button type="button" id="welcomeSkipTourBtn" class="welcome-legal-link welcome-skip-tour-btn" data-i18n="welcome.skipTourBtn">Tour überspringen</button>
       </div>
 
       <!-- Optionaler Einsteiger-Step 2: Sinnvolle Übungen für den Anfang -->
