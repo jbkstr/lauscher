@@ -430,6 +430,38 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems.slice(0, 40), [], problems.slice(0, 40).join("\n"));
   });
 
+  t.test("Bühne: Wer einen eigenen Text zeigt, behält ihn nach einem Stopp (Diktate nach der Einführung)", (ctx) => {
+    const { state } = setup(ctx);
+    const stage = () => ["stageSubtext", "stageMainText", "stageFunctionText"].map(id => sb.document.getElementById(id).textContent);
+    // Reihenfolge wie in renderUI(): erst die gemeinsame Bühne, dann die Ansicht der Übung
+    sb.renderUI = () => {
+      const ex = state.currentExercise;
+      sb.resetCentralStage();
+      sb.getExerciseModeHandler(ex.type, "render")?.({ ex, btnGrid: sb.document.getElementById("degreeButtonsGrid") });
+    };
+    const problems = [];
+    const checked = new Set();
+    for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) {
+      const levels = sb.getExerciseModeSpec(mode).levels || [1];
+      for (const level of levels) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const before = stage();
+        // „STATUS / Bereit“ ist der gemeinsame Ruhetext, der Name wechselt sich dort ab
+        if (before[0] === "STATUS") continue;
+        checked.add(mode);
+        // Das Schließen der Einführung und die Taste „Stopp“ rufen beide stopPlayback() auf
+        sb.stopPlayback();
+        const after = stage();
+        if (JSON.stringify(after) !== JSON.stringify(before)) problems.push(`${mode} Stufe ${level}: „${before.join(" | ")}“ wird zu „${after.join(" | ")}“`);
+      }
+    }
+    for (const mode of ["notation-two-voice", "cadence-dictation", "voice-listening", "notation-melody-dictation"]) {
+      assert.ok(checked.has(mode), `${mode} zeigt vor dem Abspielen nur „Bereit“`);
+    }
+    assert.deepEqual(problems, []);
+  });
+
   t.test("Regression: Nur-Hören mit EQ-Rauschen schaltet Flat → Boost und läuft weiter (listenOnlyCycleToken)", { tier: "standard" }, async (ctx) => {
     // Fehler bis Dez. 2026: playProdEqNoiseSequence nutzte listenOnlyCycleToken, ohne es aus ctx zu lesen →
     // ReferenceError im Timer: Boost wurde nie hörbar, der Nur-Hören-Ablauf blieb stehen.

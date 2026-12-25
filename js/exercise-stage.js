@@ -979,6 +979,9 @@ function resetCentralStage() {
   }
   if (ex?.isRhythmEntry) return renderRhythmEntryStage(ex);
   if (ex?.isMelodyDictation) return renderMelodyDictationStage(ex);
+  if (ex?.isTwoVoiceDictation) return renderTwoVoiceStage(ex);
+  if (ex?.isCadenceDictation) return renderCadenceDictationStage(ex);
+  if (mode === "voice-listening") return renderVoiceListeningStage(ex);
   if (ex?.isNotationEntry) return renderNotationBuildStage(ex);
   if (ex?.isIntervalReading) {
     document.getElementById("centralStageCard").classList.add("has-interval-question");

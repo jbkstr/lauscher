@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.62.0-beta-b81-8d92a651977b";
+const CACHE_NAME = "lauscher-0.62.0-beta-b81-6e4645fe812f";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -209,7 +209,7 @@ const PRECACHE_KEYS = {
   "./js/notation-entry.js": "./js/notation-entry.js?h=3e0daa022149",
   "./js/notation-chord-entry.js": "./js/notation-chord-entry.js?h=3b91a017d993",
   "./js/exercises.js": "./js/exercises.js?h=8d919acc6207",
-  "./js/exercise-stage.js": "./js/exercise-stage.js?h=e330b7b8bf9a",
+  "./js/exercise-stage.js": "./js/exercise-stage.js?h=4e16ec1669d2",
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=989366e84c49",
   "./js/playback.js": "./js/playback.js?h=e07f76381572",
   "./js/musical-moments.js": "./js/musical-moments.js?h=c51bd72c668e",
@@ -224,7 +224,7 @@ const PRECACHE_KEYS = {
   "./js/jazz-harmony.js": "./js/jazz-harmony.js?h=819ad52789d3",
   "./js/jazz-voicings.js": "./js/jazz-voicings.js?h=81e8b2449bf9",
   "./js/jazz-progressions.js": "./js/jazz-progressions.js?h=cea4d0bd5106",
-  "./js/voice-listening.js": "./js/voice-listening.js?h=c4096a07897a",
+  "./js/voice-listening.js": "./js/voice-listening.js?h=5351440defa8",
   "./js/jazz-phrases.js": "./js/jazz-phrases.js?h=929719add625",
   "./js/notation-two-voice.js": "./js/notation-two-voice.js?h=31bbac326373",
   "./js/cadence-dictation.js": "./js/cadence-dictation.js?h=5ebb2a9a43c1",
