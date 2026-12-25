@@ -5,7 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
-- Free dictations ("Rhythm dictation", "Melody dictation" and "Two-voice dictation") now support cross-bar ties across barlines — including standard accidental carry-over across tied notes, continuous cross-bar playback, clean SVG tie curves on both sides of the barline, per-bar error attribution, and cross-bar tie tasks at level 5.
+- Free dictations ("Rhythm dictation", "Melody dictation" and "Two-voice dictation") now support cross-bar ties across barlines — including standard accidental carry-over across tied notes, continuous cross-bar playback, clean SVG tie curves on both sides of the barline, and per-bar error attribution. Level 5 of "Rhythm dictation" and "Two-voice dictation" has tasks with such ties, "Melody dictation" has none yet.
 
 **Improved**
 - Faster startup on mobile connections and smaller PWA updates: audio sample packs now load on demand after the app opens instead of competing with startup scripts, inactive instrument samples stay unloaded on iOS and low-memory devices until needed, and failed sample downloads retry automatically once back online.
