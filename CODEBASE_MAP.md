@@ -95,15 +95,15 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–673` THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „T…
 
-## `css/exercise-fit-touch.css` (7068 Zeilen)
+## `css/exercise-fit-touch.css` (7082 Zeilen)
 
-- `L2–1806` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
-- `L1807–2779` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
-- `L2780–3218` ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
-- `L3219–3652` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
-- `L3653–4014` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
-- `L4015–6126` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
-- `L6127–7068` DIKTATE IM FLACHEN QUERFORMAT
+- `L2–1820` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
+- `L1821–2793` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
+- `L2794–3232` ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
+- `L3233–3666` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
+- `L3667–4028` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
+- `L4029–6140` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
+- `L6141–7082` DIKTATE IM FLACHEN QUERFORMAT
 
 ## `css/forced-colors.css` (322 Zeilen)
 

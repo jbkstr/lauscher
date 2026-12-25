@@ -18,13 +18,18 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+**Glas-Kapsel unter Android höher** (Account 1, Zweig `claude/project-thread-4hrnco`)
+
+- Fertig: Kapsel steht über dem Gestenstrich, die Leiste belegt wieder genau so viel Höhe wie vor PR 96
+- Fehlt: Ja des Nutzers zum Pull Request, Blick auf das Gerät
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
 - [ ] iOS und Android synchronisieren: `python3 scripts/finish.py --sync-only`
 - [ ] Apps bauen und auf echten Geräten testen, auch MIDI per USB und Bluetooth
-- [ ] Glas-Kapsel unten auf echten Geräten ansehen: Tempo beim Scrollen auf einem älteren Android-Handy, vor allem in Mitternachts-Jazz und Klangkosmos, und Aussehen in Safari und auf dem iPhone
+- [ ] Glas-Kapsel unten auf echten Geräten ansehen: Höhe über dem Gestenstrich unter Android, Aussehen in Safari und auf dem iPhone (Scrollen unter Android ist geprüft und flüssig)
 - [ ] VoiceOver und TalkBack, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
 - [ ] Mit dem Ohr prüfen: Stufe „Dur oder Moll“, die Tonika vor den Diktaten und die Moll-Melodien ohne übermäßige Sekunde
 

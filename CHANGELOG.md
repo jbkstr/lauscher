@@ -12,7 +12,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - New switch "Reduce transparency" under "Appearance & Themes" in the settings makes the new glass bar at the bottom solid. Lauscher also follows your system settings for reduced transparency and higher contrast where the browser reports them.
 
 **Improved**
-- The bottom bar is now a floating glass capsule in the colors of your theme, and pages scroll beneath it. In exercises and warm-ups the same capsule stays exactly in place and only its buttons change. On phones with a home indicator, exercises gain a little height.
+- The bottom bar is now a floating glass capsule in the colors of your theme, and pages scroll beneath it. In exercises and warm-ups the same capsule stays exactly in place and only its buttons change. On Android it sits clear of the system navigation. On iPhones with a home indicator, exercises gain a little height.
 - Faster startup on mobile connections and smaller PWA updates: audio sample packs now load on demand after the app opens instead of competing with startup scripts, inactive instrument samples stay unloaded on iOS and low-memory devices until needed, and failed sample downloads retry automatically once back online.
 - Knowledge bundles (including German and English), legal notices, and the Metal theme's HD mascot poses now load lazily in the background or when opened, reducing initial download size and keeping non-Metal users from downloading Metal HD graphics.
 - Web app updates now reuse unchanged files from the cache instead of re-downloading the entire app shell on every patch, and wait when closing music, tutorials, popovers, Listen-Only mode, or an Undo toast are active.

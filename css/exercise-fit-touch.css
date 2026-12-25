@@ -1292,15 +1292,16 @@
    Liegt außerhalb von .views-stage und bleibt beim Ansichtswechsel stehen. Menü und Übungen zeigen dieselbe Kapsel
    (gleiche Lage, Größe und Fläche), nur ihr Inhalt blendet um. Die Ansichten reichen bis zum unteren Bildschirmrand:
    Scrollende Ansichten laufen unter der Kapsel durch (Platz am Ende per ::after), Übungen und Einsingen enden darüber.
-   Maße: --bottom-bar-h = Abstand unten + Kapsel + 2 px. Ohne Safe-Area 57 px, im flachen Querformat 48 px. */
+   Maße: --bottom-bar-h = Abstand unten + Kapsel + 2 px. Das sind 57 px + Safe-Area, im flachen Querformat 48 px + Safe-Area, auf iPhone und iPad etwas weniger. */
 :root {
   --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
   /* Mit Home-Balken wächst die Kapsel um bis zu 6 px */
   --capsule-grow: min(6px, calc(var(--safe-bottom) * 0.25));
   --capsule-h: calc(48px + var(--capsule-grow));
   --capsule-pad: calc(3px + var(--capsule-grow) / 3);
-  /* Über dem schmalen Home-Balken darf die Kapsel in die Safe-Area ragen, über der 48-px-Knopfleiste von Android nicht */
-  --capsule-gap: max(calc(7px + var(--safe-bottom) * 0.5), min(calc(var(--safe-bottom) + 6px), calc(var(--safe-bottom) * 3 - 92px)));
+  /* Die Kapsel steht ganz über Gestenstrich bzw. Knopfleiste von Android; zusammen bleiben es 57 px + Safe-Area.
+     iOS weicht unten ab. */
+  --capsule-gap: calc(7px + var(--safe-bottom) - var(--capsule-grow));
   --bottom-bar-h: calc(var(--capsule-gap) + var(--capsule-h) + 2px);
 
   /* Deckende Fläche als Rückfall (ältere Browser, „Transparenz reduzieren“); Glas weiter unten */
@@ -1319,7 +1320,20 @@
   :root {
     --capsule-grow: 0px;
     --capsule-h: 42px;
-    --capsule-gap: max(calc(4px + var(--safe-bottom) * 0.5), min(calc(var(--safe-bottom) + 4px), calc(var(--safe-bottom) * 3 - 92px)));
+    --capsule-gap: calc(4px + var(--safe-bottom));
+  }
+}
+
+/* iPhone & iPad (nur dort gibt es -webkit-touch-callout): Über dem dünnen Home-Balken ragt die Kapsel in die Safe-Area,
+   sonst stünde sie zu hoch. Übungen gewinnen die Höhe. */
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --capsule-gap: calc(7px + var(--safe-bottom) * 0.5);
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    :root {
+      --capsule-gap: calc(4px + var(--safe-bottom) * 0.5);
+    }
   }
 }
 
