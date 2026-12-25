@@ -2730,11 +2730,11 @@ function startGuidedRhythmLupe(ex, recipe, token) {
     playedOnce: false
   };
 
-  // Pad bleibt für fehlerfreies Mitklopfen aktiv (ohne echte Auswertung)
+  // Pad bleibt zum Mitklopfen aktiv, gewertet wird hier nichts
   const padBtn = document.getElementById("rhythmTapPadBtn");
   const padTitle = document.getElementById("rhythmPadTitle");
   const padSub = document.getElementById("rhythmPadSub");
-  if (padTitle) padTitle.textContent = tr("Übungs-Pad (fehlerfrei)", "Practice pad (no penalties)");
+  if (padTitle) padTitle.textContent = tr("Übungs-Pad (ohne Wertung)", "Practice pad (no penalties)");
   if (padSub) padSub.textContent = tr("Klopfe in Takt 2 einfach mit!", "Just tap along in bar 2!");
 
   if (padBtn) {

@@ -882,7 +882,7 @@ const TUTORIAL_RECIPES = {
       trickTitle: () => tr("Dein Rhythmus-Trick", "Your rhythm trick"),
       tricks: () => [
         tr("Leise mitzählen: 1 – 2 – 3 – 4 gibt dir den festen Rahmen.", "Count softly: 1 – 2 – 3 – 4 gives you a steady frame."),
-        tr("Erst in Zeitlupe schauen & direkt fehlerfrei auf dem Pad mitklopfen!", "Watch in slow motion first & tap along on the pad with no penalties!")
+        tr("Erst in Zeitlupe schauen und ohne Wertung auf dem Pad mitklopfen!", "Watch in slow motion first & tap along on the pad with no penalties!")
       ],
       startCta: () => tr("▶ Klang-Lupe starten", "▶ Start Rhythm Loupe")
     },
@@ -892,7 +892,7 @@ const TUTORIAL_RECIPES = {
       slowBpm: 68,
       title: () => tr("Klang-Lupe · 2-Takt-Ablauf", "Rhythm Loupe · 2-Bar Flow"),
       idleText: () => tr(
-        "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach fehlerfrei mit!",
+        "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach ohne Wertung mit!",
         "Start slow motion — follow the playhead and tap along freely in bar 2!"
       ),
       countInText: () => tr("Takt 1: Nur Puls spüren (1 – 2 – 3 – 4)…", "Bar 1: Just feel the pulse (1 – 2 – 3 – 4)…"),

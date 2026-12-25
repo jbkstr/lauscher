@@ -658,7 +658,7 @@ function renderAural({ ex }) {
   document.getElementById("targetBarBadge").textContent = ex.type === "aural-cadence"
     ? phraseText(ex.minor ? "minor" : "major") : tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level });
   document.getElementById("inputPromptText").textContent = wrong && !tapping
-    ? tf("Korrigiere – {field}", "Correct – {field}", { field: prompt }) : prompt;
+    ? tf("Korrigiere – {field}", "Try again – {field}", { field: prompt }) : prompt;
   document.getElementById("tonicRefRow").classList.add("hidden");
   const grid = document.getElementById("barsGrid");
   grid.className = "bars-grid is-cadence-dictation is-symbols-only";

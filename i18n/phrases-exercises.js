@@ -11514,15 +11514,10 @@ registerColocatedPhrases({
     tr: "İçinden say: 1 – 2 – 3 – 4 sana sağlam bir çerçeve verir.",
     ar: "عدّ بهدوء: 1 – 2 – 3 – 4 يمنحك إطارًا ثابتًا."
   },
-  "Erst in Zeitlupe schauen & direkt fehlerfrei auf dem Pad mitklopfen!": {
+  "Erst in Zeitlupe schauen und ohne Wertung auf dem Pad mitklopfen!": {
     fr: "Regarde d’abord au ralenti et tape librement sur le pad sans pénalité !",
     es: "¡Mira primero a cámara lenta y golpea libremente el pad sin penalizaciones!",
-    it: "Guarda prima al rallentatore e batti liberamente sul pad senza errori!",
-    pl: "Najpierw zobacz w zwolnionym tempie i swobodnie postukaj na padzie!",
-    uk: "Спершу подивись у сповільненні й вільно простукуй на педі без помилок!",
-    ur: "پہلے سست رفتار میں دیکھیں اور پیڈ پر بغیر کسی غلطی کے ساتھ ٹیپ کریں!",
-    tr: "Önce ağır çekimde izle ve pad üzerinde hatasızca eşlik et!",
-    ar: "شاهد أولًا بالحركة البطيئة وانقر بحرية على اللوحة دون أخطاء!"
+    pl: "Najpierw zobacz w zwolnionym tempie i swobodnie postukaj na padzie!"
   },
   "▶ Klang-Lupe starten": {
     fr: "▶ Lancer la loupe rythmique", es: "▶ Iniciar lupa rítmica", it: "▶ Avvia lente ritmica", pl: "▶ Uruchom lupę rytmu",
@@ -11532,7 +11527,7 @@ registerColocatedPhrases({
     fr: "Loupe · 2 mesures", es: "Lupa · 2 compases", it: "Lente · 2 battute", pl: "Lupa · 2 takty",
     uk: "Лупа · 2 такти", ur: "لوپ · 2 بار", tr: "Mercek · 2 ölçü", ar: "العدسة · مازورتان"
   },
-  "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach fehlerfrei mit!": {
+  "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach ohne Wertung mit!": {
     fr: "Lance le ralenti – suis la barre et tape librement à la mesure 2 !",
     es: "Inicia la cámara lenta: sigue la barra y golpea libremente en el compás 2.",
     it: "Avvia il rallentatore: segui il cursore e batti liberamente nella battuta 2!",
@@ -11831,10 +11826,6 @@ registerColocatedPhrases({
   "↺ Nochmal": {
     fr: "↺ Revoir", es: "↺ Repetir", it: "↺ Di nuovo", pl: "↺ Jeszcze raz",
     uk: "↺ Ще раз", ur: "↺ دوبارہ", tr: "↺ Tekrar", ar: "↺ مجددًا"
-  },
-  "Übungs-Pad (fehlerfrei)": {
-    fr: "Pad d’essai (sans erreur)", es: "Pad de práctica (sin errores)", it: "Pad di prova (senza errori)", pl: "Pad ćwiczebny (bez błędów)",
-    uk: "Тренувальний пед (без помилок)", ur: "مشقی پیڈ (بغیر غلطی)", tr: "Alıştırma padi (hatasız)", ar: "لوحة تدريب (بلا أخطاء)"
   },
   "Klopfe in Takt 2 einfach mit!": {
     fr: "Tape librement à la mesure 2 !", es: "¡Golpea libremente en el compás 2!", it: "Batti liberamente nella battuta 2!", pl: "Po prostu stukaj w takcie 2!",
