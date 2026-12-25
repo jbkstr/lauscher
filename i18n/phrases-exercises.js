@@ -24794,11 +24794,11 @@ registerColocatedPhrases({
   "Zähle ab {note} für jeden Bund eine Taste, auch die schwarzen.": {
     fr: "Depuis {note}, compte une touche par frette, noires comprises.",
     es: "Desde {note}, cuenta una tecla por traste, también las negras.",
-    it: "Per ogni tasto del manico conta da {note} un tasto del pianoforte, neri compresi.",
-    pl: "Od {note} licz jeden klawisz na każdy próg, czarne też.",
+    it: "Da {note}, ogni tasto del manico è un tasto del piano, anche nero.",
+    pl: "Od {note} licz po jednym klawiszu na próg, także czarne.",
     uk: "Від {note} рахуй по одній клавіші на кожен лад, чорні теж.",
     ur: "{note} سے ہر فریٹ کے لیے ایک کلید گنیں، کالی کلیدیں بھی۔",
-    tr: "{note} sesinden başla, her perde için bir tuş say, siyahlar da dahil.",
+    tr: "{note} sesinden başla: her perdeye bir tuş, siyahlar da dahil.",
     ar: "عُدّ من {note} مفتاحًا واحدًا لكل عتبة، والمفاتيح السوداء أيضًا."
   },
   "In diesem Ausschnitt gibt es nur eine Stelle.": {

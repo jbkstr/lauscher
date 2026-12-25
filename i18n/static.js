@@ -319,7 +319,7 @@ registerColocatedStatic({
   "welcome.skipTourBtn": {
     de: "Tour überspringen",
     en: "Skip the tour",
-    fr: "Passer la visite",
+    fr: "Ignorer la visite",
     es: "Saltar el tour",
     it: "Salta il tour",
     pl: "Pomiń wprowadzenie",
@@ -1615,14 +1615,14 @@ registerColocatedStatic({
   "tools.fretboardSub": {
     de: "Gitarren-Akkorde, Umkehrsuche & Tonleitern, auch als Tab",
     en: "Guitar chords, reverse chord finder & scales, also as tab",
-    fr: "Accords guitare, recherche inversée & gammes, aussi en tablature",
-    es: "Acordes de guitarra, búsqueda inversa y escalas, también en tablatura",
-    it: "Accordi per chitarra, ricerca inversa e scale, anche in tablatura",
-    pl: "Akordy gitarowe, wyszukiwanie wsteczne i skale, także w tabulaturze",
-    uk: "Гітарні акорди, зворотний пошук і гами, також у табулатурі",
-    ur: "گٹار کورڈز، ریورس فائنڈر اور اسکیلز، ٹیب میں بھی",
-    tr: "Gitar akorları, ters arama ve gamlar, tab olarak da",
-    ar: "تآلفات الجيتار والبحث العكسي والسلالم، وأيضًا على شكل تابلاتشر"
+    fr: "Accords, recherche inversée & gammes, aussi en tablature",
+    es: "Acordes, búsqueda inversa y escalas, también en tablatura",
+    it: "Accordi, ricerca inversa e scale, anche in tablatura",
+    pl: "Akordy, wyszukiwanie wsteczne i skale, także w tabulaturze",
+    uk: "Акорди, зворотний пошук і гами, також у табулатурі",
+    ur: "کورڈز، ریورس فائنڈر اور اسکیلز، ٹیب میں بھی",
+    tr: "Akorlar, ters arama ve gamlar, tab olarak da",
+    ar: "التآلفات والبحث العكسي والسلالم، وأيضًا على شكل تابلاتشر"
   },
   "tools.circleTitle": {
     de: "Quintenzirkel",
