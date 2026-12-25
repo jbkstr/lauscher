@@ -191,7 +191,7 @@ const SUITES = {
   },
   "layout": {
     title: "Feste Übungshöhe (fitExerciseLayout) & Querformat",
-    files: ["js/exercise-stage.js", "manifest.webmanifest"]
+    files: ["js/exercise-stage.js", "js/glass-controls.js", "manifest.webmanifest"]
   },
   "navigation": {
     title: "Routing, Modals, Popovers, Zurück & Hintergrund-Stopp",

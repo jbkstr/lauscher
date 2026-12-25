@@ -301,7 +301,7 @@
 .metro-bpm-slider {
   flex: 1;
   min-width: 0;
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
   cursor: pointer;
 }
 
@@ -401,15 +401,15 @@
   min-width: 0;
   height: 22px;
   cursor: pointer;
-  accent-color: var(--raccoon-dark);
+  --range-accent: var(--raccoon-dark);
 }
 
 .metro-mix-slider--accent {
-  accent-color: var(--peach-strong);
+  --range-accent: var(--peach-strong);
 }
 
 .metro-mix-slider--normal {
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
 }
 
 .metro-mix-val {

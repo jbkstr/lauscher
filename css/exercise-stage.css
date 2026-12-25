@@ -242,7 +242,7 @@
 .module-inline-popover input[type="range"] {
   flex: 1;
   min-width: 110px;
-  accent-color: var(--pop-accent);
+  --range-accent: var(--pop-accent);
   cursor: pointer;
 }
 

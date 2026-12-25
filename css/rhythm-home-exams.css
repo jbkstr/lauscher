@@ -2009,7 +2009,7 @@
 .mixer-master-row input[type="range"] {
   flex: 1;
   min-width: 0;
-  accent-color: var(--raccoon-dark);
+  --range-accent: var(--raccoon-dark);
 }
 
 .mixer-tabs {
@@ -2407,7 +2407,7 @@
 
 .drone-mix-control input[type="range"] {
   width: 100%;
-  accent-color: var(--raccoon-dark);
+  --range-accent: var(--raccoon-dark);
   cursor: pointer;
 }
 

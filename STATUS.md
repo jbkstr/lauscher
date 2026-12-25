@@ -18,9 +18,9 @@
 
 ## Gerade in Arbeit
 
-**Glas-Kapsel unter Android höher** (Account 1, Zweig `claude/project-thread-4hrnco`)
+**Glas-Design für Kapsel, Knöpfe und Regler** (Account 1, Zweig `claude/project-thread-4hrnco`)
 
-- Fertig: Kapsel steht über dem Gestenstrich, die Leiste belegt wieder genau so viel Höhe wie vor PR 96
+- Fertig: Kapsel steht unter Android über dem Gestenstrich bei gleicher Leistenhöhe wie vor PR 96. Kopfzeilen-, Zurück- und Schließen-Knöpfe, Regler und Schalter im Glas-Stil
 - Fehlt: Ja des Nutzers zum Pull Request, Blick auf das Gerät
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
