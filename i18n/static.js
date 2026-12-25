@@ -9282,11 +9282,27 @@ registerColocatedStatic({
   },
   "settings.transparencyShort": {
     de: "Transparenz reduzieren",
-    en: "Reduce transparency"
+    en: "Reduce transparency",
+    fr: "Réduire la transparence",
+    es: "Reducir transparencia",
+    it: "Riduci trasparenza",
+    pl: "Zmniejsz przezroczystość",
+    uk: "Зменшити прозорість",
+    ur: "شفافیت کم کریں",
+    tr: "Saydamlığı azalt",
+    ar: "تقليل الشفافية"
   },
   "settings.transparencyShortSub": {
     de: "Untere Leiste deckend statt aus Glas",
-    en: "Solid bottom bar instead of glass"
+    en: "Solid bottom bar instead of glass",
+    fr: "Barre du bas opaque au lieu de l’effet verre",
+    es: "Barra inferior opaca en lugar de cristal",
+    it: "Barra in basso opaca invece dell’effetto vetro",
+    pl: "Dolny pasek kryjący zamiast szklanego",
+    uk: "Непрозора нижня панель замість скляної",
+    ur: "نیچے کی پٹی شیشے کے بجائے ٹھوس",
+    tr: "Alt çubuk cam yerine opak",
+    ar: "شريط سفلي معتم بدلًا من الزجاجي"
   },
   "settings.themeShort": {
     de: "Farbschema",

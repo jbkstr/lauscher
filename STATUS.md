@@ -20,8 +20,8 @@
 
 **Schwebende Glas-Kapsel unten** (Account 1, Zweig `claude/project-thread-4hrnco`)
 
-- Fertig: Kapsel für Menü, Übungen und Einsingen, alle Themes, Schalter „Transparenz reduzieren“, Texte auf Deutsch und Englisch
-- Fehlt: Übersetzungen der zwei neuen Texte in acht Sprachen, Test auf echten Geräten (Tempo auf älterem Android, Safari), Ja des Nutzers zum Pull Request
+- Fertig: Kapsel für Menü, Übungen und Einsingen, alle Themes, Schalter „Transparenz reduzieren“, Texte in allen zehn Sprachen
+- Fehlt: Test auf echten Geräten (Tempo auf älterem Android, Safari), Ja des Nutzers zum Pull Request
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
