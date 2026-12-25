@@ -47,6 +47,10 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 - [ ] B12 · Melodien: 6 statt 24 Kacheln
 - [ ] N-07 · Nicht mehr gebrauchte Instrumentenklänge auf dem iPhone aus dem Speicher nehmen, falls der Gerätetest Abstürze zeigt
 
+**Beim Umsetzen aufgefallen**
+
+- [ ] Lernpfad-Seite auf sehr schmalen Bildschirmen (320 px): Das Schild „Als Nächstes“ lässt langen deutschen Namen wie „Violinschlüssel“ zu wenig Platz
+
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 
 ## Fahrplan und Ideen

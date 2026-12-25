@@ -34,7 +34,7 @@ Every category has graded levels, listening aids (A/B comparison, root/bass reve
 5. **Scales & Modes** – church modes, harmonic/melodic minor and pentatonics, characteristic colour tones, modal vamps, plus **Play Scales & Modes**.
 6. **Melodies** – from short tetrachords to full dictation of pitch and rhythm, shown on a real staff.
 7. **Rhythm** – meters, rhythm dictation, tap-back and tap-from-notation (latency-compensated), groove, accents and micro-timing.
-8. **Notation & Sight-Reading** – treble, bass and alto clef, ledger lines, key signatures, chord reading, grand staff and notation symbols, plus reading guitar and bass tablature, matching tabs by ear, learning the playing signs, recognizing chords, placing notes and chords on a fretboard and writing down phrases you hear as a tab.
+8. **Notation & Sight-Reading** – treble, bass and alto clef, ledger lines, key signatures, chord reading, grand staff and notation symbols, plus reading guitar and bass tablature, matching tabs by ear, learning the playing symbols, recognizing chords, placing notes and chords on a fretboard and writing down phrases you hear as a tab.
 9. **Production** – sine frequency recognition, pink-noise EQ boosts with loudness matching and A/B bypass, plus **Soundstage & Stereo Panorama** with multi-instrument band arrangements.
 
 **Category exams** for all 9 categories: 10/20/50 questions, instant or blind feedback, configurable replay limits, partial credit, audio review afterwards, spaced refresh reminders and a local exam history.
