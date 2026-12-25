@@ -78,6 +78,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - In the singing exercises, restarting the microphone right after stopping it no longer shows an error.
 - "Soundstage" now remembers your weak spots correctly, "MIDI Intervals" records your progress, and homework links keep the guided option of "Rhythm dictation".
 - Search in Knowledge now highlights all matching words correctly.
+- On narrow phones, the title "Color vision themes" in the settings no longer breaks in the middle of a word in German and Ukrainian.
 - In the Arabic version of "Your Mistakes Are Your Plan", a check mark no longer stands alone on its own line.
 - Going back from "Combined Exams" now returns to the exam overview you came from instead of the exercise overview.
 - In the iOS app, Siri, alarms and calls now stop everything that is running cleanly, such as the metronome, drone, tuner, singing microphone and warm-ups. When you return, sound works again.

@@ -1870,8 +1870,8 @@ button.account-row:focus-visible {
   height: 16px;
 }
 
-/* Unter 360 px: Platz für lange Titelwörter („Farbsehschwächen“), sonst brechen sie mitten im Wort */
-@media (max-width: 359px) {
+/* Unter 375 px: Platz für lange Titelwörter („Farbsehschwächen“), sonst brechen sie mitten im Wort */
+@media (max-width: 374px) {
   #settingsBackdrop .settings-modal-header {
     gap: 0.4rem;
     padding-inline: 0.75rem;

@@ -20,7 +20,7 @@
 
 **Release `0.63.0-beta` (Build 82)**, Account 1, Zweig `claude/project-thread-0mok4s`
 
-- Fertig: Stand von `main` mit PR 99 übernommen, Changelog für Nutzer gekürzt und sortiert, Version hochgezählt, tiefer Projekt-Check, Audio-Prüfung.
+- Fertig: Stand von `main` mit PR 99 übernommen, Changelog für Nutzer gekürzt und sortiert, Version hochgezählt, tiefer Projekt-Check, Audio-Prüfung, Layout aller Übungen und Texte in zehn Sprachen.
 - Fehlt: Freigabe durch den Nutzer, Abgleich am Mac, signierte APK, Merge, Tag und GitHub-Release (Teil B und C in [RELEASING.md](RELEASING.md)).
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
