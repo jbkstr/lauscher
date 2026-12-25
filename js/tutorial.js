@@ -118,25 +118,8 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   const registeredGroup = getExerciseModeHandler(type, "tutorialGroup");
   if (typeof registeredGroup === "function") return registeredGroup(ex);
   if (typeof registeredGroup === "string") return registeredGroup;
-  if (type === "cadence") return "cadence";
+  // Alias: cadence-endings / cadence-endings-minor erzeugen Aufgaben mit ex.type === "cadence-ending"
   if (type === "cadence-ending") return "cadence-ending";
-  if (type === "solfege") return "solfege";
-  if (type === "melody") return ex.melodyStyle === "dictation" ? "melody-dictation" : "melody";
-  if (type === "rhythm-dictation") return "rhythm-dictation";
-  if (type === "rhythm-tap") return "rhythm-tap";
-  if (type === "rhythm-meter" || type === "rhythm-groove") return "rhythm-choice";
-  if (isNotationMode(type)) {
-    if (isNotationTheoryMode(type)) return type;
-    if (isNotationSymbolsMode(type)) return "notation-symbols";
-    if (type === "notation-chord-build") return type;
-    if (isNotationBuildMode(type)) return "notation-build";
-    if (isNotationIntervalMode(type)) return "notation-intervals";
-    return ex.isChordReading ? "notation-chords" : "notation-keys";
-  }
-  if (type === "prod-tone" || type === "prod-eq-noise") return "production";
-  if (type.startsWith("modes-")) return "modes";
-  if (type === "interval-chords" || type === "chord-inversions" || type === "chord-type-inversion" || isChordArpeggioMode(type)) return "chord";
-  if (type.startsWith("interval-")) return "interval";
   return null;
 }
 

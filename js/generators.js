@@ -457,50 +457,6 @@ function generateExercise() {
     if (generated && typeof generated === "object") {
       state.currentExercise = generated;
     }
-  } else if (isCadenceMode(state.settings.mode)) {
-    generateCadenceExercise(rootMidi, isMinorCadenceMode(state.settings.mode) ? "minor" : "major");
-  } else if (isCadenceEndingMode(state.settings.mode)) {
-    generateCadenceEndingExercise(rootMidi, isMinorCadenceEndingMode(state.settings.mode) ? "minor" : "major");
-  } else if (state.settings.mode === "solfege") {
-    generateSolfegeExercise(rootMidi);
-  } else if (state.settings.mode === "melody") {
-    generateMelodyExercise(rootMidi);
-  } else if (state.settings.mode === "rhythm-meter") {
-    generateRhythmMeterExercise();
-  } else if (state.settings.mode === "rhythm-dictation") {
-    generateRhythmDictationExercise();
-  } else if (state.settings.mode === "rhythm-tap") {
-    generateRhythmTapExercise();
-  } else if (state.settings.mode === "rhythm-groove") {
-    generateRhythmGrooveExercise();
-  } else if (state.settings.mode === "prod-tone") {
-    generateProdToneExercise();
-  } else if (state.settings.mode === "prod-eq-noise") {
-    generateProdEqNoiseExercise();
-  } else if (state.settings.mode === "modes-scale") {
-    generateModesScaleExercise();
-  } else if (state.settings.mode === "modes-char") {
-    generateModesCharExercise();
-  } else if (state.settings.mode === "modes-cadence") {
-    generateModesCadenceExercise();
-  } else if (isNotationMode(state.settings.mode)) {
-    generateNotationExercise(state.settings.mode);
-  } else if (isChordQualityMode(state.settings.mode)) {
-    generateChordExercise(rootMidi, state.settings.mode);
-  } else if (state.settings.mode === "chord-inversions") {
-    generateChordInversionExercise(rootMidi);
-  } else if (state.settings.mode === "chord-type-inversion") {
-    generateChordTypeInversionExercise(rootMidi);
-  } else if (state.settings.mode === "sing-interval") {
-    generateSingIntervalExercise();
-  } else if (state.settings.mode === "sing-degree") {
-    generateSingDegreeExercise();
-  } else if (state.settings.mode === "midi-interval") {
-    generateMidiIntervalExercise();
-  } else if (state.settings.mode === "midi-chord") {
-    generateMidiChordExercise();
-  } else if (state.settings.mode === "midi-scale") {
-    generateMidiScaleExercise();
   } else {
     generateIntervalExercise(rootMidi, state.settings.mode);
   }

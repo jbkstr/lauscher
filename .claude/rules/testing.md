@@ -70,7 +70,7 @@ Wann welche Prüfung läuft, regelt [scripts/finish.py](../../scripts/finish.py)
 Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nicht stumm ignoriert. Jeder Wächter meldet auch **veraltete** Einträge, die nicht mehr nötig sind. Die Listen stehen am Dateianfang:
 
 - `guards-css.test.js`: `COLOR_MIX_FALLBACK_ALLOWLIST`, `FONT_FAMILY_JS_ALLOWLIST`, `CONTRAST_ALLOWLIST`
-- `guards-architecture.test.js`: `BACKGROUND_STOP_ALLOWLIST`, `DEAD_POPOVER_ID_ALLOWLIST`, `UTC_DAY_ALLOWLIST` (`/ 86400000` nur für bewusste UTC-Tageszählung), `LEGACY_UNREGISTERED_MODES` (Altmodi vor `registerExerciseMode()`)
+- `guards-architecture.test.js`: `BACKGROUND_STOP_ALLOWLIST`, `DEAD_POPOVER_ID_ALLOWLIST`, `UTC_DAY_ALLOWLIST` (`/ 86400000` nur für bewusste UTC-Tageszählung), `LEGACY_UNREGISTERED_MODES` (leer — alle Modi sind per `registerExerciseMode()` registriert)
 - `deep.test.js`: `TZ_KNOWN_FAILURES` (zeitzonenabhängige Bestandstests)
 - `check-css-contrast.py`: `ICON_ONLY_SELECTORS`, `NO_TEXT_SELECTORS`, `OPACITY_EXEMPT`, `OPACITY_TEXT_CASES` (veraltete Einträge sind ein Fehler)
 - `a11y-smoke.js`: `A11Y_ALLOWLIST` (gleichwertiger anderer Bedienweg oder Messgrenze; veraltete Einträge fallen hier nicht auf)

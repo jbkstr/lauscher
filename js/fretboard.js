@@ -805,7 +805,7 @@ function scrollFretboardToRange(minFret, maxFret) {
 }
 
 async function playFretboardSingleNote(midi, stringIdx = null, fret = null) {
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "fretboard", trackGen: false }))) return;
   const noteName = midiToNote(midi);
   audioEngine.playInstrumentSample("guitar", [noteName], 1.15, 0, 1.0 * FB_GUITAR_GAIN_BOOST);
   if (stringIdx !== null && fret !== null) {
@@ -819,7 +819,7 @@ async function playFretboardFrets(frets, stepMs = 30) {
   const sounding = fretsToSoundingNotes(frets, tuning.midis);
   if (sounding.length === 0) return;
 
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "fretboard" }))) return;
   stopPlayback();
 
   const noteNames = sounding.map(n => midiToNote(n.midi));
@@ -891,7 +891,7 @@ async function playFretboardScaleRun() {
   const desc = asc.length > 2 ? asc.slice(0, -1).reverse() : [];
   const sequence = asc.concat(desc);
 
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "fretboard" }))) return;
   stopPlayback();
 
   const stepMs = 195;
@@ -916,7 +916,7 @@ async function playFretboardScaleCompanionChord() {
     return;
   }
   // Fallback: Grundton + Terz + Quinte spielen
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "fretboard" }))) return;
   const base = 48 + _fb.scaleRoot;
   const q = getFretboardQualityDef(scale.companion || "maj");
   const notes = q.intervals.map(i => midiToNote(base + i));

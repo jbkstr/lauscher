@@ -867,8 +867,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Tonart-Button links neben Tonika (spielt in Solfège den Tonika-Dreiklang der aktuellen Tonart an)
   document.getElementById("solfegeKeyBtn")?.addEventListener("click", async () => {
-    await ensureAudioReady();
     const ex = state.currentExercise;
+    if (!(await ensureAudioReadyFor({ view: "exercise", exercise: ex }))) return;
     const rootMidi = ex?.rootMidi || HARMONIC_DATA.roots[state.currentKey].midi;
     const tonicKey = ex?.tonality === "minor" ? "i" : "I";
     const tonicNotes = buildChordNotes(rootMidi, HARMONIC_DATA.degrees[tonicKey]);
@@ -935,7 +935,7 @@ document.addEventListener("DOMContentLoaded", () => {
       playCadenceDictationTonic(ex);
       return;
     }
-    await ensureAudioReady();
+    if (!(await ensureAudioReadyFor({ view: "exercise", exercise: ex }))) return;
 
     if (mode === "rhythm-tap") {
       if (ex?.blind) return;
@@ -1037,6 +1037,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initHomeworkControls === "function") initHomeworkControls();
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
   if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();
+  if (typeof initCrossTabProfileSync === "function") initCrossTabProfileSync();
 
   document.getElementById("openAboutBtn")?.addEventListener("click", () => {
     openAboutModal();
@@ -1498,8 +1499,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Diagnose-Werkzeuge bei Fehlern
   document.getElementById("btnDiagBass")?.addEventListener("click", async () => {
     if (!state.wrongAnswerData) return;
-    await ensureAudioReady();
     const ex = state.currentExercise;
+    if (!(await ensureAudioReadyFor({ view: "exercise", exercise: ex, requireWrongAnswer: true }))) return;
     if (ex.type === "cadence") {
       audioEngine.playStep([], 1.2, state.wrongAnswerData.target.bass, "cadence");
     } else if (ex.type === "cadence-ending") {

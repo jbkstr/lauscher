@@ -234,15 +234,17 @@ function buildKnowledgeSearchSnippet(entry, terms) {
     const end = Math.min(source.length, bestIdx + 95);
     snippet = (start > 0 ? "… " : "") + source.slice(start, end).trim() + (end < source.length ? " …" : "");
   }
-  let safe = escapeHtml(snippet);
-  terms.forEach(t => {
-    if (t.length < 2) return;
-    const escapedTerm = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    try {
-      safe = safe.replace(new RegExp(`(${escapedTerm})`, "gi"), "<mark>$1</mark>");
-    } catch (_) {}
-  });
-  return safe;
+  const uniqueTerms = Array.from(new Set(terms.filter(t => typeof t === "string" && t.length >= 2)))
+    .sort((a, b) => b.length - a.length);
+  if (!uniqueTerms.length) return escapeHtml(snippet);
+  try {
+    const pattern = new RegExp(`(${uniqueTerms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+    return snippet.split(pattern).map((part, idx) => (
+      idx % 2 === 1 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)
+    )).join("");
+  } catch (_) {
+    return escapeHtml(snippet);
+  }
 }
 
 function runKnowledgeSearch(rawQuery) {
@@ -599,6 +601,705 @@ function setKnowledgeTab(tabKey) {
 // Solfège & Tonstufen: zuletzt gewählte Tonart (Dur/Moll) für diese Sitzung
 let knowledgeSolfegeTonality = "major";
 
+// ---------- Detail-Renderer für openKnowledgeRef (je Wissensmodul eine eigene Funktion) ----------
+function renderKnowledgeRefIntervals(container) {
+  state.knowledgeTitle = tr("Intervalle", "Intervals");
+  state.knowledgeSub = tr(
+    "Tippe auf „Frequenz“, um das Verhältnis einfach zu erklären",
+    "Tap any ratio badge to see how the frequency proportion works"
+  );
+
+  container.innerHTML = `
+    ${typeof getLocalizedIntervalNamingGuideHTML === "function" ? getLocalizedIntervalNamingGuideHTML() : ""}
+    <div class="k-filter-row" id="intervalRefFilterRow">
+      <button class="k-filter-pill active" data-ifilter="all" aria-pressed="true">${tr("Alle (15)", "All (15)")}</button>
+      <button class="k-filter-pill" data-ifilter="pure" aria-pressed="false">${tr("Rein & Stabil", "Pure & Stable")}</button>
+      <button class="k-filter-pill" data-ifilter="major" aria-pressed="false">${tr("Dur & Hell", "Major & Bright")}</button>
+      <button class="k-filter-pill" data-ifilter="minor" aria-pressed="false">${tr("Moll & Warm", "Minor & Warm")}</button>
+      <button class="k-filter-pill" data-ifilter="tension" aria-pressed="false">${tr("Spannung & Reibung", "Tension & Grit")}</button>
+    </div>
+    <div class="knowledge-list" id="intervalRefCards"></div>
+  `;
+
+  function renderIntervalCards(filterCat) {
+    const list = document.getElementById("intervalRefCards");
+    if (!list) return;
+    const items = getLocalizedIntervalEncyclopedia();
+    const filtered = filterCat === "all"
+      ? items
+      : items.filter(item => item.category === filterCat);
+
+    list.innerHTML = filtered.map((item, idx) => {
+      const tagClass = item.category === "pure" ? "tag-sage"
+        : (item.category === "minor" ? "tag-lilac" : "tag-peach");
+      const semiText = item.semitones === 1 ? tr("1 Halbton", "1 Semitone") : tf("{n} Halbtöne", "{n} Semitones", { n: item.semitones });
+      const symLabel = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(item.symbol) : item.symbol;
+      return `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag is-interval-tag ${tagClass}">${symLabel} • ${semiText}</span>
+            <button class="k-ratio-btn" data-toggle-ratio="${idx}" aria-expanded="false" title="${item.ratioExplain}">
+              <span>ⓘ ${tr("Frequenz", "Ratio")} ${item.ratio}</span>
+            </button>
+          </div>
+          <div id="ratioExplainBox_${idx}" class="k-ratio-explain-box hidden">
+            <strong>${tf("Was bedeutet {ratio}?", "What does {ratio} mean?", { ratio: item.ratio })}</strong><br>
+            ${item.ratioExplain}
+          </div>
+          <h4>${item.name}</h4>
+          <p><strong>${tr("Stimmung & Charakter:", "Character & Feel:")}</strong> ${item.mood}</p>
+          <p><strong>${tr("Physik:", "Acoustics:")}</strong> ${item.physics}</p>
+          <div class="k-meta-box">
+            <div><strong>${tr("Aufwärts:", "Ascending:")}</strong> ${item.songsAsc}</div>
+            <div><strong>${tr("Abwärts:", "Descending:")}</strong> ${item.songsDesc}</div>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="${item.semitones}">▶ ${tr("Aufwärts", "Ascending")}</button>
+            <button class="btn-tool" data-play-int-desc="${item.semitones}">▶ ${tr("Abwärts", "Descending")}</button>
+            <button class="btn-tool" data-play-int-harm="${item.semitones}">▶ ${tr("Gleichzeitig", "Harmonic")}</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    list.querySelectorAll("[data-toggle-ratio]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const box = document.getElementById(`ratioExplainBox_${btn.dataset.toggleRatio}`);
+        if (box) {
+          const isHidden = box.classList.toggle("hidden");
+          btn.classList.toggle("active", !isHidden);
+          btn.setAttribute("aria-expanded", String(!isHidden));
+        }
+      });
+    });
+
+    bindKnowledgeAudioButtons(list);
+  }
+
+  renderIntervalCards("all");
+
+  container.querySelectorAll("[data-ifilter]").forEach(pill => {
+    pill.addEventListener("click", () => {
+      container.querySelectorAll("[data-ifilter]").forEach(p => setToggleActive(p, p === pill));
+      renderIntervalCards(pill.dataset.ifilter);
+    });
+  });
+}
+
+function renderKnowledgeRefChords(container) {
+  state.knowledgeTitle = tr("Akkorde", "Chords", {
+    fr: "Accords",
+    es: "Acordes",
+    it: "Accordi",
+    pl: "Akordy",
+    tr: "Akorlar",
+    uk: "Акорди",
+    ur: "کارڈز",
+    ar: "التآلفات"
+  });
+  state.knowledgeSub = tr(
+    "Aufbau, Typen, Umkehrungen, Stufenakkorde & Symbole",
+    "Structure, chord types, inversions, diatonic chords & symbols",
+    {
+      fr: "Construction, types, renversements, degrés & symboles",
+      es: "Estructura, tipos, inversiones, grados y símbolos",
+      it: "Struttura, tipi, rivolti, gradi e simboli",
+      pl: "Budowa, typy, przewroty, stopnie i symbole",
+      tr: "Yapı, türler, çevrimler, derece akorları ve semboller",
+      uk: "Будова, типи, обернення, акорди ступенів і символи",
+      ur: "ساخت، اقسام، اُلٹ، اسکیل کارڈز اور علامات",
+      ar: "البنية، الأنواع، الانقلابات، تآلفات الدرجات والرموز"
+    }
+  );
+
+  container.innerHTML = typeof renderChordsReferenceHTML === "function" ? renderChordsReferenceHTML("all") : "";
+  bindKnowledgeAudioButtons(container);
+
+  container.querySelectorAll("[data-chfilter]").forEach(pill => {
+    pill.addEventListener("click", () => {
+      container.querySelectorAll("[data-chfilter]").forEach(p => setToggleActive(p, p === pill));
+      const listEl = document.getElementById("chordsRefCards");
+      if (listEl && typeof renderChordLexiconCardsHTML === "function") {
+        listEl.innerHTML = renderChordLexiconCardsHTML(pill.dataset.chfilter || "all");
+        bindKnowledgeAudioButtons(listEl);
+      }
+    });
+  });
+}
+
+function renderKnowledgeRefCadences(container) {
+  const cadList = getLocalizedCadenceEncyclopedia();
+  state.knowledgeTitle = tr("Kadenzen & Harmonien", "Cadences & Harmonies");
+  state.knowledgeSub = tr("Wie Akkordfolgen Geschichten erzählen", "How chord progressions tell musical stories");
+
+  container.innerHTML = `
+    <div class="k-filter-row">
+      <button class="k-filter-pill active" data-cfilter="all" aria-pressed="true">${tr("Alle", "All")} (${cadList.length})</button>
+      <button class="k-filter-pill" data-cfilter="classic" aria-pressed="false">${tr("Basis &amp; Klassisch", "Core &amp; Classic")}</button>
+      <button class="k-filter-pill" data-cfilter="pop" aria-pressed="false">${tr("Pop &amp; Evergreen", "Pop &amp; Classics")}</button>
+      <button class="k-filter-pill" data-cfilter="epic" aria-pressed="false">${tr("Film &amp; Epik", "Film &amp; Cinematic")}</button>
+      <button class="k-filter-pill" data-cfilter="jazz" aria-pressed="false">${tr("Jazz &amp; Blues", "Jazz &amp; Blues")}</button>
+    </div>
+    <div class="knowledge-list" id="cadenceRefCards"></div>
+  `;
+
+  function renderCadenceCards(filterCat) {
+    const list = document.getElementById("cadenceRefCards");
+    if (!list) return;
+    const items = getLocalizedCadenceEncyclopedia();
+    const filtered = filterCat === "all"
+      ? items
+      : items.filter(c => c.category === filterCat);
+
+    list.innerHTML = filtered.map(cad => {
+      const formattedText = cad.whyItWorks
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>");
+      const stepAttr = cad.stepMs ? ` data-step-ms="${cad.stepMs}"` : "";
+      const durAttr = cad.chordDur ? ` data-chord-dur="${cad.chordDur}"` : "";
+      return `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${cad.tagClass}">${cad.tag}</span>
+            <span class="k-ratio-chip">${cad.formula}</span>
+          </div>
+          <h4>${cad.name}</h4>
+          <p>${formattedText}</p>
+          <div class="k-song-ref">
+            <strong>${tr("Bekannte Song-Beispiele:", "Classic Song Examples:")}</strong>
+            <ul class="k-physics-list" style="margin-top:0.25rem;">
+              ${cad.songs.map(s => `<li>${s}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="${cad.bars.join(",")}"${stepAttr}${durAttr}>▶ ${tf("{f} in C-Dur anhören", "Hear {f} in C Major", { f: cad.formula })}</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    bindKnowledgeAudioButtons(list);
+  }
+
+  renderCadenceCards("all");
+
+  container.querySelectorAll("[data-cfilter]").forEach(pill => {
+    pill.addEventListener("click", () => {
+      container.querySelectorAll("[data-cfilter]").forEach(p => setToggleActive(p, p === pill));
+      renderCadenceCards(pill.dataset.cfilter);
+    });
+  });
+}
+
+function renderKnowledgeRefPhysics(container) {
+  state.knowledgeTitle = tr("Physik & Klang", "Physics & Sound");
+  state.knowledgeSub = tr("Schall, Obertöne, Schwebung & Stimmung", "Sound waves, overtones, beating & tuning");
+
+  container.innerHTML = renderPhysicsReferenceHTML();
+
+  bindKnowledgeAudioButtons(container);
+  initPhysicsSpectrumExplorer(container);
+  state.wavePaused = false;
+  // Wellen-Labor startet erst nach dem Ansichtswechsel (siehe Ende der Funktion)
+
+  const pauseBtn = document.getElementById("toggleWavePauseBtn");
+  if (pauseBtn && typeof setDockActionButtonContent === "function") {
+    setDockActionButtonContent(pauseBtn, pauseBtn.textContent);
+  }
+  pauseBtn?.addEventListener("click", () => {
+    state.wavePaused = !state.wavePaused;
+    const label = state.wavePaused
+      ? tr("▶ Welle bewegen", "▶ Animate Wave")
+      : tr("⏸ Welle anhalten", "⏸ Pause Wave");
+    if (typeof setDockActionButtonContent === "function") {
+      setDockActionButtonContent(pauseBtn, label);
+    } else {
+      pauseBtn.textContent = label;
+    }
+    if (!state.wavePaused && typeof state.waveResume === "function") state.waveResume();
+  });
+
+  container.querySelectorAll("[data-wave-ratio]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      container.querySelectorAll("[data-wave-ratio]").forEach(b => setToggleActive(b, b === btn));
+      const key = btn.dataset.waveRatio;
+      const [num, den] = key.split(",").map(Number);
+      const semi = parseInt(btn.dataset.waveSemi, 10);
+      const banner = document.getElementById("waveExplainBanner");
+      const expText = getLocalizedPhysicsWaveExplanation(key);
+      if (banner && expText) {
+        banner.innerHTML = expText;
+      }
+      initWaveVisualizer(num, den);
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      audioEngine.playStep(["C4", midiToNote(60 + semi)], 1.3, null, "interval-harmonic");
+    });
+  });
+}
+
+function renderKnowledgeRefSolfege(container) {
+  state.knowledgeTitle = tr("Solfège & Tonstufen", "Solfège & Scale Degrees");
+
+  // Dur & Moll: Moll nutzt wie die Solfège-Übungen Do-basiertes Solfège (Me, Le, Te) und die Moll-Kadenz i – VI – iv – V
+  const renderSolfegeCards = (tonality = "major") => {
+    const isMinor = tonality === "minor";
+    state.knowledgeSub = isMinor
+      ? tr("Moll-Kadenz (i–VI–iv–V) + Stufe + Auflösung zur Tonika", "Minor cadence (i–VI–iv–V) + scale degree + resolution to tonic", {
+        fr: "Cadence mineure (i–VI–iv–V) + degré + résolution vers la tonique",
+        es: "Cadencia menor (i–VI–iv–V) + grado + resolución a la tónica",
+        it: "Cadenza minore (i–VI–iv–V) + grado + risoluzione alla tonica",
+        pl: "Kadencja molowa (i–VI–iv–V) + stopień + rozwiązanie do toniki",
+        tr: "Minör kadans (i–VI–iv–V) + derece + toniğe çözülme",
+        uk: "Мінорна каденція (i–VI–iv–V) + ступінь + розв’язання до тоніки",
+        ur: "مائنر کیڈینس (i–VI–iv–V) + درجہ + ٹانک کی طرف حل",
+        ar: "قفلة صغيرة (i–VI–iv–V) + درجة + حلّ إلى القرار"
+      })
+      : tr("Kadenz (I–vi–IV–V) + Stufe + Auflösung zur Tonika", "Cadence (I–vi–IV–V) + scale degree + resolution to tonic");
+    knowledgeSolfegeTonality = isMinor ? "minor" : "major";
+    if (state.currentView === "knowledge-detail") state.updateHeaderSubtext();
+
+    const steps = isMinor ? getLocalizedSolfegeMinorSteps() : getLocalizedSolfegeSteps();
+    const introHtml = isMinor
+      ? `
+        <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38;">
+          ${tr(
+            "Jedes Beispiel spielt zuerst eine Moll-Kadenz (<strong>i – VI – iv – V</strong>), damit dein Ohr das Moll-Zuhause kennt. Nach einer Pause hörst du die jeweilige Stufe – und danach ihre <strong>Auflösung zur Tonika (Do)</strong>: Von <em>Do bis Fa</em> abwärts, ab <em>Sol</em> aufwärts über Le und Te!",
+            "Each example opens with a minor cadence (<strong>i – VI – iv – V</strong>) so your ear knows its minor home. After a short pause, you hear the scale degree followed by its <strong>resolution back to Do</strong> — downward from <em>Do–Fa</em> and upward from <em>Sol</em> through Le and Te!",
+            {
+              fr: "Chaque exemple commence par une cadence mineure (<strong>i – VI – iv – V</strong>) pour que ton oreille connaisse sa maison mineure. Après une pause, tu entends le degré puis sa <strong>résolution vers la tonique (Do)</strong> : vers le bas de <em>Do à Fa</em>, vers le haut à partir de <em>Sol</em> par Le et Te !",
+              es: "Cada ejemplo empieza con una cadencia menor (<strong>i – VI – iv – V</strong>) para que tu oído conozca su hogar menor. Tras una pausa oyes el grado y después su <strong>resolución a la tónica (Do)</strong>: hacia abajo de <em>Do a Fa</em>, hacia arriba desde <em>Sol</em> pasando por Le y Te.",
+              it: "Ogni esempio inizia con una cadenza minore (<strong>i – VI – iv – V</strong>), così il tuo orecchio conosce la sua casa minore. Dopo una pausa senti il grado e poi la sua <strong>risoluzione alla tonica (Do)</strong>: verso il basso da <em>Do a Fa</em>, verso l’alto da <em>Sol</em> passando per Le e Te!",
+              pl: "Każdy przykład zaczyna się kadencją molową (<strong>i – VI – iv – V</strong>), aby twoje ucho poznało molowy dom. Po pauzie słyszysz dany stopień, a potem jego <strong>rozwiązanie do toniki (Do)</strong>: w dół od <em>Do do Fa</em>, w górę od <em>Sol</em> przez Le i Te!",
+              tr: "Her örnek önce bir minör kadansla (<strong>i – VI – iv – V</strong>) başlar; böylece kulağın minör yuvasını tanır. Kısa bir aradan sonra dereceyi ve ardından <strong>toniğe (Do) çözülmesini</strong> duyarsın: <em>Do–Fa</em> arası aşağı, <em>Sol</em>’den itibaren Le ve Te üzerinden yukarı!",
+              uk: "Кожен приклад починається з мінорної каденції (<strong>i – VI – iv – V</strong>), щоб твій слух знав мінорний дім. Після паузи ти чуєш ступінь, а потім його <strong>розв’язання до тоніки (Do)</strong>: униз від <em>Do до Fa</em>, угору від <em>Sol</em> через Le і Te!",
+              ur: "ہر مثال پہلے ایک مائنر کیڈینس (<strong>i – VI – iv – V</strong>) بجاتی ہے تاکہ آپ کا کان مائنر گھر کو پہچان لے۔ وقفے کے بعد آپ متعلقہ درجہ اور پھر اس کا <strong>ٹانک (Do) کی طرف حل</strong> سنتے ہیں: <em>Do سے Fa</em> تک نیچے، <em>Sol</em> سے Le اور Te کے راستے اوپر!",
+              ar: "يبدأ كل مثال بقفلة صغيرة (<strong>i – VI – iv – V</strong>) لتتعرّف أذنك على البيت الصغير. بعد وقفة تسمع الدرجة ثم <strong>حلّها إلى القرار (Do)</strong>: هبوطًا من <em>Do إلى Fa</em>، وصعودًا من <em>Sol</em> عبر Le وTe!"
+            }
+          )}
+        </p>
+        <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38; margin-top:0.35rem;">
+          ${tr(
+            "Wie in den Solfège-Übungen nutzt Lauscher in Moll <strong>Do-basiertes Solfège</strong>: Der Grundton heißt immer Do, die drei erniedrigten Stufen heißen <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) und <strong>Te</strong> (♭7).",
+            "Just like the solfège exercises, Lauscher uses <strong>Do-based solfège</strong> in minor: the root is always Do, and the three lowered degrees are called <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) and <strong>Te</strong> (♭7).",
+            {
+              fr: "Comme dans les exercices de solfège, Lauscher utilise en mineur un <strong>solfège basé sur Do</strong> : la tonique s’appelle toujours Do, et les trois degrés abaissés s’appellent <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) et <strong>Te</strong> (♭7).",
+              es: "Igual que en los ejercicios de solfeo, Lauscher usa en menor un <strong>solfeo basado en Do</strong>: la tónica siempre se llama Do, y los tres grados rebajados se llaman <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) y <strong>Te</strong> (♭7).",
+              it: "Come negli esercizi di solfeggio, in minore Lauscher usa un <strong>solfeggio basato su Do</strong>: la tonica si chiama sempre Do e i tre gradi abbassati si chiamano <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) e <strong>Te</strong> (♭7).",
+              pl: "Tak jak w ćwiczeniach solfeżowych, Lauscher używa w molu <strong>solfeżu opartego na Do</strong>: tonika zawsze nazywa się Do, a trzy obniżone stopnie to <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) i <strong>Te</strong> (♭7).",
+              tr: "Solfej alıştırmalarında olduğu gibi Lauscher minörde <strong>Do tabanlı solfej</strong> kullanır: Tonik her zaman Do’dur, pesleştirilmiş üç derece ise <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) ve <strong>Te</strong> (♭7) adını alır.",
+              uk: "Як і у вправах сольфеджіо, Lauscher у мінорі використовує <strong>сольфеджіо від Do</strong>: тоніка завжди називається Do, а три знижені ступені — <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) і <strong>Te</strong> (♭7).",
+              ur: "سولفیج مشقوں کی طرح Lauscher مائنر میں <strong>Do پر مبنی سولفیج</strong> استعمال کرتا ہے: بنیادی سُر ہمیشہ Do کہلاتا ہے، اور تین نیچے کیے گئے درجے <strong>Me</strong> (♭3)، <strong>Le</strong> (♭6) اور <strong>Te</strong> (♭7) کہلاتے ہیں۔",
+              ar: "كما في تمارين الصولفيج، يستخدم Lauscher في السلم الصغير <strong>صولفيج قائمًا على Do</strong>: يُسمّى القرار دائمًا Do، وتُسمّى الدرجات الثلاث المخفّضة <strong>Me</strong> (♭3) و<strong>Le</strong> (♭6) و<strong>Te</strong> (♭7)."
+            }
+          )}
+        </p>`
+      : `
+        <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38;">
+          ${tr(
+            "Jedes Beispiel spielt zuerst eine Kadenz (<strong>I – vi – IV – V</strong>), damit dein Ohr weiß, wo „zu Hause“ ist. Nach einer Pause hörst du die jeweilige Stufe – und danach ihre natürliche <strong>Auflösung zur Tonika (Do)</strong>: Von <em>Do bis Fa</em> abwärts, ab <em>Sol</em> aufwärts!",
+            "Each example opens with a cadence (<strong>I – vi – IV – V</strong>) to anchor your ear in the key. After a short pause, you hear the scale degree followed by its natural <strong>resolution back to Do</strong> — downward from <em>Do–Fa</em> and upward from <em>Sol–Ti</em>!"
+          )}
+        </p>`;
+
+    container.innerHTML = `
+      <div class="k-filter-row" role="group" aria-label="${escapeHtml(tr("Dur", "Major"))} / ${escapeHtml(tr("Moll", "Minor"))}">
+        <button type="button" class="k-filter-pill ${isMinor ? "" : "active"}" data-solf-tonality="major" aria-pressed="${!isMinor}">${escapeHtml(tr("Dur", "Major"))} <span dir="ltr">(Do – Ti)</span></button>
+        <button type="button" class="k-filter-pill ${isMinor ? "active" : ""}" data-solf-tonality="minor" aria-pressed="${isMinor}">${escapeHtml(tr("Moll", "Minor"))} <span dir="ltr">(Do – Te)</span></button>
+      </div>
+      <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+        <h4>${tr("So funktionieren die Hörbeispiele hier:", "How these audio examples work:")}</h4>
+        ${introHtml}
+      </div>
+      <div class="knowledge-list">
+        ${steps.map(step => `
+          <article class="knowledge-card">
+            <div class="k-card-top-row">
+              <span class="k-card-tag tag-${step.color}">${step.degree}</span>
+              <span class="k-ratio-chip">${step.syllable}</span>
+            </div>
+            <h4>${step.syllable} – ${step.character}</h4>
+            <p>${step.desc}</p>
+            <div class="k-song-ref">
+              <strong>${tr("Auflösungsweg:", "Resolution path:")}</strong> ${step.resolveDesc}
+            </div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-solfege-functional="${step.semitones}" data-resolve-path="${step.resolvePath.join(",")}" data-solfege-tonality="${isMinor ? "minor" : "major"}">
+                ▶ ${tf("Kadenz + „{s}“ + Auflösung hören", "Cadence + “{s}” + Resolution", { s: step.syllable })}
+              </button>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+
+    bindKnowledgeAudioButtons(container);
+    container.querySelectorAll("[data-solf-tonality]").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const next = pill.dataset.solfTonality === "minor" ? "minor" : "major";
+        if (next === tonality) return;
+        if (typeof stopPlayback === "function") stopPlayback();
+        renderSolfegeCards(next);
+      });
+    });
+  };
+  renderSolfegeCards(knowledgeSolfegeTonality);
+}
+
+function renderKnowledgeRefRhythm(container) {
+  state.knowledgeTitle = tr("Rhythmus & Takte", "Rhythm & Meter");
+  state.knowledgeSub = tr("Puls, Notenwerte, Taktarten & Grooves", "Pulse, note values, time signatures & grooves");
+
+  container.innerHTML = `<div class="knowledge-list">${renderRhythmReferenceHTML()}</div>`;
+  bindKnowledgeAudioButtons(container);
+  if (typeof mountRhythmWheel === "function") mountRhythmWheel(container);
+}
+
+function renderKnowledgeRefRhythmInstruments(container) {
+  const rInstList = getLocalizedRhythmInstrumentsData();
+  state.knowledgeTitle = tr("Rhythmus-Instrumente", "Percussion & Drums");
+  state.knowledgeSub = tr("Schlagzeug, Percussion & ihr Zusammenspiel", "Drum kit, world percussion & groove roles");
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+    ["bass", "guitar"].forEach(stem => { try { audioEngine.prefetchStem(stem); } catch (_) {} });
+  }
+
+  container.innerHTML = `
+    <div class="k-filter-row">
+      <button class="k-filter-pill active" data-rfilter="all" aria-pressed="true">${tr("Alle", "All")} (${rInstList.length})</button>
+      <button class="k-filter-pill" data-rfilter="drumset" aria-pressed="false">${tr("Schlagzeug-Set", "Drum Kit")}</button>
+      <button class="k-filter-pill" data-rfilter="world" aria-pressed="false">${tr("Hand- &amp; Weltpercussion", "Hand &amp; World Percussion")}</button>
+      <button class="k-filter-pill" data-rfilter="small" aria-pressed="false">${tr("Kleinpercussion &amp; Taktgeber", "Aux Percussion &amp; Clocks")}</button>
+    </div>
+    <div class="knowledge-list" id="rhythmInstCards"></div>
+  `;
+
+  function renderInstCards(filterCat) {
+    const list = document.getElementById("rhythmInstCards");
+    if (!list) return;
+    list.innerHTML = renderRhythmInstrumentsHTML(filterCat);
+    bindKnowledgeAudioButtons(list);
+  }
+
+  renderInstCards("all");
+
+  container.querySelectorAll("[data-rfilter]").forEach(pill => {
+    pill.addEventListener("click", () => {
+      container.querySelectorAll("[data-rfilter]").forEach(p => setToggleActive(p, p === pill));
+      renderInstCards(pill.dataset.rfilter);
+    });
+  });
+}
+
+function renderKnowledgeRefVocals(container) {
+  state.knowledgeTitle = tr("Gesang & Stimme", "Voice & Singing");
+  state.knowledgeSub = tr("Anatomie, Register, Stimmfächer & Chorsatz", "Anatomy, vocal registers, voice types & SATB choir");
+
+  container.innerHTML = `<div class="knowledge-list">${renderVocalsReferenceHTML()}</div>`;
+  bindKnowledgeAudioButtons(container);
+}
+
+function renderKnowledgeRefModes(container) {
+  state.knowledgeTitle = tr("Modi & Tonleitern", "Modes & Scales");
+  state.knowledgeSub = tr("Kirchentonarten, Charaktertöne & musikalische Funktion", "Church modes, color notes & musical function");
+
+  const renderModeCards = (filter = "all") => {
+    container.innerHTML = renderModesReferenceHTML(filter);
+    bindKnowledgeAudioButtons(container);
+    container.querySelectorAll("[data-mfilter]").forEach(pill => {
+      pill.addEventListener("click", () => {
+        renderModeCards(pill.dataset.mfilter);
+      });
+    });
+  };
+  renderModeCards("all");
+}
+
+function renderKnowledgeRefKeys(container) {
+  state.knowledgeTitle = tr("Tonarten & Vorzeichen", "Keys & Signatures");
+  state.knowledgeSub = tr("12 Tonarten, Vorzeichen, Parallelen & Moll-Varianten", "12 keys, key signatures, parallel/relative minor & minor forms");
+
+  const renderKeyCards = (filter = "all") => {
+    container.innerHTML = renderKeysReferenceHTML(filter);
+    bindKnowledgeAudioButtons(container);
+    container.querySelectorAll("[data-kfilter]").forEach(pill => {
+      pill.addEventListener("click", () => {
+        renderKeyCards(pill.dataset.kfilter);
+      });
+    });
+  };
+  renderKeyCards("all");
+}
+
+function renderKnowledgeRefCircleOfFifths(container) {
+  state.knowledgeTitle = tr("Quintenzirkel", "Circle of Fifths");
+  state.knowledgeSub = tr(
+    "Grundidee, Leselogik, Nutzen & Praxis-Übungen",
+    "Core idea, reading logic, benefits & practical drills"
+  );
+
+  container.innerHTML = renderCircleOfFifthsReferenceHTML();
+  bindKnowledgeAudioButtons(container);
+}
+
+function renderKnowledgeRefSingAndPlay(container) {
+  state.knowledgeTitle = tr("Singen & Spielen", "Sing & Play");
+  state.knowledgeSub = tr("Koordination, Unabhängigkeit & effektive Praxis-Übungen", "Coordination, hand-voice independence & practical drills");
+
+  container.innerHTML = `<div class="knowledge-list">${renderSingAndPlayReferenceHTML()}</div>`;
+  bindKnowledgeAudioButtons(container);
+}
+
+function renderKnowledgeRefNotation(container) {
+  state.knowledgeTitle = tr("Notation & Schlüssel", "Notation & Clefs");
+  state.knowledgeSub = tr("Notensystem, Notennamen & Oktaven, Schlüssel, Hilfslinien & Vorzeichen sicher beherrschen", "Master the staff, note names & octaves, clefs, ledger lines & accidentals");
+
+  const html = typeof renderNotationReferenceHTML === "function" ? renderNotationReferenceHTML() : "";
+  const crosslinkHtml = `
+    <article class="knowledge-card nts-crosslink-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">${escapeHtml(tr("Vortragszeichen & Symbole", "Expression Marks & Symbols"))}</span>
+        <span class="k-ratio-chip" dir="ltr">pp • ff • rit. • Coda</span>
+      </div>
+      <h4>${escapeHtml(tr("Dynamik, Tempo, Artikulation & Ablauf nachschlagen", "Look up dynamics, tempo, articulation & score roadmaps"))}</h4>
+      <p>${escapeHtml(tr("Alle wichtigen Spielanweisungen, Verzierungen und Sprungzeichen (Segno, Coda, Volten) mit Erklärungen und Hörbeispielen.", "All essential performance markings, ornaments and jump signs (Segno, Coda, voltas) with explanations and audio demos."))}</p>
+      <div class="k-btn-row">
+        <button type="button" class="btn-primary-action" data-open-ref-inline="notation-symbols">${escapeHtml(tr("Vortragszeichen & Symbole öffnen →", "Open Expression Marks & Symbols →"))}</button>
+      </div>
+    </article>
+  `;
+  container.innerHTML = `<div class="knowledge-list">${html}${crosslinkHtml}${renderTablatureLinkCard()}</div>`;
+  container.querySelectorAll("[data-open-ref-inline]").forEach(btn => {
+    btn.addEventListener("click", () => openKnowledgeRef(btn.dataset.openRefInline));
+  });
+  bindKnowledgeAudioButtons(container);
+}
+
+function renderKnowledgeRefNotationSymbols(container) {
+  state.knowledgeTitle = tr("Vortragszeichen & Symbole", "Expression Marks & Symbols");
+  state.knowledgeSub = tr("Dynamik, Tempo, Artikulation, Verzierungen, Coda & Ablauf", "Dynamics, tempo, articulation, ornaments, Coda & roadmaps");
+
+  const html = typeof renderNotationSymbolsReferenceHTML === "function" ? renderNotationSymbolsReferenceHTML() : "";
+  container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+  if (typeof bindNotationSymbolsKnowledgeHandlers === "function") {
+    bindNotationSymbolsKnowledgeHandlers(container);
+  }
+}
+
+function renderKnowledgeRefTablature(container) {
+  state.knowledgeTitle = tr("Tabulatur", "Tablature");
+  state.knowledgeSub = tr("Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen", "Reading tabs: lines, numbers, rhythm & playing signs");
+  // Samples vorab laden, damit das erste Hörbeispiel auch auf iOS sofort echt klingt
+  ["guitar", "bass"].forEach(stem => audioEngine?.prefetchStem?.(stem));
+
+  container.innerHTML = `<div class="knowledge-list">${renderTablatureReferenceHTML()}</div>`;
+  bindKnowledgeAudioButtons(container);
+}
+
+function renderKnowledgeRefMelody(container) {
+  state.knowledgeTitle = tr("Melodie & Songform", "Melody & Song Form", {
+    fr: "Mélodie & Forme",
+    es: "Melodía y Forma",
+    it: "Melodia e Forma",
+    pl: "Melodia i Forma",
+    tr: "Melodi ve Form",
+    uk: "Мелодія та Форма",
+    ur: "میلوڈی اور ساخت",
+    ar: "اللحن والصيغة"
+  });
+  state.knowledgeSub = tr(
+    "Motiv, Kontur, Frage–Antwort, Durchgangstöne & Song-Aufbau",
+    "Motifs, contour, question–answer, passing tones & song structure",
+    {
+      fr: "Motifs, contour, question-réponse, notes de passage & forme",
+      es: "Motivos, contorno, pregunta-respuesta, notas de paso y forma",
+      it: "Motivi, profilo, domanda-risposta, note di passaggio e forma",
+      pl: "Motywy, kontur, pytanie–odpowiedź, dźwięki przejściowe i forma",
+      tr: "Motifler, kontur, soru-cevap, geçit sesleri ve şarkı yapısı",
+      uk: "Мотиви, контур, питання–відповідь, прохідні звуки й форма",
+      ur: "موٹف، خاکہ، سوال و جواب، عبوری سُر اور گانے کی ساخت",
+      ar: "الزخرفة اللحنية، المنحنى، السؤال والجواب، نغمات العبور والبنية"
+    }
+  );
+
+  const html = typeof renderMelodyReferenceHTML === "function" ? renderMelodyReferenceHTML() : "";
+  container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+  bindKnowledgeAudioButtons(container);
+}
+
+function renderKnowledgeRefCounterpoint(container) {
+  state.knowledgeTitle = tr("Kontrapunkt", "Counterpoint", {
+    fr: "Contrepoint",
+    es: "Contrapunto",
+    it: "Contrappunto",
+    pl: "Kontrapunkt",
+    tr: "Kontrpuan",
+    uk: "Контрапункт",
+    ur: "کاؤنٹرپوائنٹ",
+    ar: "الكونترابنط"
+  });
+  state.knowledgeSub = tr(
+    "Stimmführung, Gegenbewegung, Gattungen, Kanon & Fuge",
+    "Voice leading, contrary motion, species, canon & fugue",
+    {
+      fr: "Conduite des voix, mouvement contraire, espèces, canon & fugue",
+      es: "Conducción de voces, movimiento contrario, especies, canon y fuga",
+      it: "Condotta delle voci, moto contrario, specie, canone e fuga",
+      pl: "Prowadzenie głosów, ruch przeciwny, gatunki, kanon i fuga",
+      tr: "Ses yürüyüşü, ters hareket, türler, kanon ve füg",
+      uk: "Голосоведення, протилежний рух, види, канон і фуга",
+      ur: "آوازوں کی ہم آہنگی، مخالف حرکت، اقسام، کینن اور فیوگ",
+      ar: "قيادة الأصوات، الحركة العكسية، الأنواع، الكانون والفوجا"
+    }
+  );
+
+  const html = typeof renderCounterpointReferenceHTML === "function" ? renderCounterpointReferenceHTML() : "";
+  container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+  bindKnowledgeAudioButtons(container);
+}
+
+function renderKnowledgeRefIntonation(container) {
+  state.knowledgeTitle = tr("Intonation", "Intonation", {
+    fr: "Intonation",
+    es: "Entonación",
+    it: "Intonazione",
+    pl: "Intonacja",
+    tr: "Entonasyon",
+    uk: "Інтонація",
+    ur: "انٹونیشن (سُر کی صفائی)",
+    ar: "التنغيم وضبط الطبقة"
+  });
+  state.knowledgeSub = tr(
+    "Cent, Schwebungen, reine Stimmung & sauberes Zusammenspiel",
+    "Cents, beating, just intonation & tuning in ensembles",
+    {
+      fr: "Cents, battements, intonation juste & jeu d’ensemble",
+      es: "Cents, batimientos, afinación justa y precisión en conjunto",
+      it: "Cent, battimenti, intonazione giusta e precisione d’insieme",
+      pl: "Centy, dudnienia, strój czysty i precyzja w zespole",
+      tr: "Cent, vurumlar, doğal akort ve toplulukta temiz entonasyon",
+      uk: "Центи, биття, чистий стрій і точність в ансамблі",
+      ur: "سینٹس، دھڑکنیں، خالص سُر اور گروپ میں درست ادائیگی",
+      ar: "السنت، النبضات، الضبط الخالص والدقة في العزف الجماعي"
+    }
+  );
+
+  const html = typeof renderIntonationReferenceHTML === "function" ? renderIntonationReferenceHTML() : "";
+  container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+  bindKnowledgeAudioButtons(container);
+}
+
+function renderKnowledgeRefProduction(container) {
+  state.knowledgeTitle = tr("Produktion & Mixing", "Production & Mixing", {
+    fr: "Production & Mixage",
+    es: "Producción y Mezcla",
+    it: "Produzione e Mixing",
+    pl: "Produkcja i Miks",
+    tr: "Prodüksiyon ve Miks",
+    uk: "Продакшн і Міксування",
+    ur: "پروڈکشن اور مکسنگ",
+    ar: "الإنتاج والمكساج"
+  });
+  state.knowledgeSub = tr(
+    "Frequenzen, EQ, Stereobild, Hall, Dynamik & Gehörschutz",
+    "Frequencies, EQ, stereo image, reverb, dynamics & ear care",
+    {
+      fr: "Fréquences, EQ, stéréo, réverbe, dynamique & écoute",
+      es: "Frecuencias, EQ, estéreo, reverb, dinámica y cuidado auditivo",
+      it: "Frequenze, EQ, stereo, riverbero, dinamica e ascolto",
+      pl: "Częstotliwości, EQ, stereo, pogłos, dynamika i słuch",
+      tr: "Frekanslar, EQ, stereo alan, yankı, dinamik ve kulak sağlığı",
+      uk: "Частоти, EQ, стерео, реверберація, динаміка й захист слуху",
+      ur: "فریکوئنسیز، ای کیو، اسٹیریو، ریورب، ڈائنامکس اور کان کی حفاظت",
+      ar: "الترددات، المعادل، الستيريو، الصدى، الديناميكية وحماية السمع"
+    }
+  );
+
+  const html = typeof renderProductionReferenceHTML === "function" ? renderProductionReferenceHTML() : "";
+  container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+  bindKnowledgeAudioButtons(container);
+  if (typeof audioEngine?.prefetchSoundstageStems === "function") {
+    audioEngine.prefetchSoundstageStems(["piano", "guitar", "bass"]);
+  }
+}
+
+function renderKnowledgeRefArranging(container) {
+  state.knowledgeTitle = tr("Arrangieren", "Arranging", {
+    fr: "Arrangement",
+    es: "Arreglo",
+    it: "Arrangiamento",
+    pl: "Aranżacja",
+    tr: "Aranjman",
+    uk: "Аранжування",
+    ur: "ارینجنگ (ترتیبِ موسیقی)",
+    ar: "التوزيع الموسيقي"
+  });
+  state.knowledgeSub = tr(
+    "Wie aus einer Skizze ein lebendiges Gesamtwerk für Band, Chor oder Orchester wird",
+    "How a simple sketch turns into a living piece for band, choir, or orchestra",
+    {
+      fr: "Comment transformer une esquisse en œuvre vivante pour groupe, chœur ou orchestre",
+      es: "Cómo un simple boceto se convierte en una obra viva para grupo, coro u orquesta",
+      it: "Come un semplice schizzo diventa un brano vivo per band, coro o orchestra",
+      pl: "Jak zamienić prosty szkic w żywe brzmienie dla zespołu, chóru lub orkiestry",
+      tr: "Basit bir taslağın grup, koro veya orkestra için canlı bir esere dönüşmesi",
+      uk: "Як перетворити простий ескіз на живе звучання для гурту, хору чи оркестру",
+      ur: "ایک سادہ خاکے کو بینڈ، کوائر یا آرکسٹرا کے لیے جاندار موسیقی میں کیسے بدلا جائے",
+      ar: "كيف تتحوّل فكرة موسيقية بسيطة إلى عمل حيّ لفرقة أو جوقة أو أوركسترا"
+    }
+  );
+
+  const html = typeof renderArrangingReferenceHTML === "function" ? renderArrangingReferenceHTML() : "";
+  container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+  bindKnowledgeAudioButtons(container);
+}
+
+function renderKnowledgeRefInstrumentModule(container, refKey) {
+  const mod = getLocalizedInstrumentModule(refKey);
+  state.knowledgeTitle = mod.title;
+  state.knowledgeSub = mod.subtitle;
+
+  // Passende Sample-Packs im Hintergrund vorladen, damit Hörbeispiele auch auf iOS direkt echt klingen
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+    const prefetchMap = {
+      strings: ["strings"],
+      brass: ["brass"],
+      keyboards: ["piano"],
+      plucked: ["guitar", "bass"],
+      electronic: ["guitar", "bass"],
+      ensembles: ["strings", "brass", "bass", "piano", "voice"]
+    };
+    (prefetchMap[refKey] || []).forEach(stem => {
+      try { audioEngine.prefetchStem(stem); } catch (_) {}
+    });
+  }
+
+  container.innerHTML = `<div class="knowledge-list">${renderInstrumentModuleHTML(refKey)}</div>`;
+  bindKnowledgeAudioButtons(container);
+}
+
+const KNOWLEDGE_REF_RENDERERS = Object.freeze({
+  "intervals": renderKnowledgeRefIntervals,
+  "chords": renderKnowledgeRefChords,
+  "cadences": renderKnowledgeRefCadences,
+  "physics": renderKnowledgeRefPhysics,
+  "solfege": renderKnowledgeRefSolfege,
+  "rhythm": renderKnowledgeRefRhythm,
+  "rhythm-instruments": renderKnowledgeRefRhythmInstruments,
+  "vocals": renderKnowledgeRefVocals,
+  "modes": renderKnowledgeRefModes,
+  "keys": renderKnowledgeRefKeys,
+  "circle-of-fifths": renderKnowledgeRefCircleOfFifths,
+  "sing-and-play": renderKnowledgeRefSingAndPlay,
+  "notation": renderKnowledgeRefNotation,
+  "notation-symbols": renderKnowledgeRefNotationSymbols,
+  "tablature": renderKnowledgeRefTablature,
+  "melody": renderKnowledgeRefMelody,
+  "counterpoint": renderKnowledgeRefCounterpoint,
+  "intonation": renderKnowledgeRefIntonation,
+  "production": renderKnowledgeRefProduction,
+  "arranging": renderKnowledgeRefArranging
+});
+
 function openKnowledgeRef(refKey, options = {}) {
   const container = document.getElementById("knowledgeDetailContent");
   if (!container) return;
@@ -614,659 +1315,12 @@ function openKnowledgeRef(refKey, options = {}) {
     recordAchievementEvent({ type: "knowledge-seen", key: `ref:${refKey}` });
   }
 
-  if (refKey === "intervals") {
-    state.knowledgeTitle = tr("Intervalle", "Intervals");
-    state.knowledgeSub = tr(
-      "Tippe auf „Frequenz“, um das Verhältnis einfach zu erklären",
-      "Tap any ratio badge to see how the frequency proportion works"
-    );
 
-    container.innerHTML = `
-      ${typeof getLocalizedIntervalNamingGuideHTML === "function" ? getLocalizedIntervalNamingGuideHTML() : ""}
-      <div class="k-filter-row" id="intervalRefFilterRow">
-        <button class="k-filter-pill active" data-ifilter="all" aria-pressed="true">${tr("Alle (15)", "All (15)")}</button>
-        <button class="k-filter-pill" data-ifilter="pure" aria-pressed="false">${tr("Rein & Stabil", "Pure & Stable")}</button>
-        <button class="k-filter-pill" data-ifilter="major" aria-pressed="false">${tr("Dur & Hell", "Major & Bright")}</button>
-        <button class="k-filter-pill" data-ifilter="minor" aria-pressed="false">${tr("Moll & Warm", "Minor & Warm")}</button>
-        <button class="k-filter-pill" data-ifilter="tension" aria-pressed="false">${tr("Spannung & Reibung", "Tension & Grit")}</button>
-      </div>
-      <div class="knowledge-list" id="intervalRefCards"></div>
-    `;
-
-    function renderIntervalCards(filterCat) {
-      const list = document.getElementById("intervalRefCards");
-      if (!list) return;
-      const items = getLocalizedIntervalEncyclopedia();
-      const filtered = filterCat === "all"
-        ? items
-        : items.filter(item => item.category === filterCat);
-
-      list.innerHTML = filtered.map((item, idx) => {
-        const tagClass = item.category === "pure" ? "tag-sage"
-          : (item.category === "minor" ? "tag-lilac" : "tag-peach");
-        const semiText = item.semitones === 1 ? tr("1 Halbton", "1 Semitone") : tf("{n} Halbtöne", "{n} Semitones", { n: item.semitones });
-        const symLabel = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(item.symbol) : item.symbol;
-        return `
-          <article class="knowledge-card">
-            <div class="k-card-top-row">
-              <span class="k-card-tag is-interval-tag ${tagClass}">${symLabel} • ${semiText}</span>
-              <button class="k-ratio-btn" data-toggle-ratio="${idx}" aria-expanded="false" title="${item.ratioExplain}">
-                <span>ⓘ ${tr("Frequenz", "Ratio")} ${item.ratio}</span>
-              </button>
-            </div>
-            <div id="ratioExplainBox_${idx}" class="k-ratio-explain-box hidden">
-              <strong>${tf("Was bedeutet {ratio}?", "What does {ratio} mean?", { ratio: item.ratio })}</strong><br>
-              ${item.ratioExplain}
-            </div>
-            <h4>${item.name}</h4>
-            <p><strong>${tr("Stimmung & Charakter:", "Character & Feel:")}</strong> ${item.mood}</p>
-            <p><strong>${tr("Physik:", "Acoustics:")}</strong> ${item.physics}</p>
-            <div class="k-meta-box">
-              <div><strong>${tr("Aufwärts:", "Ascending:")}</strong> ${item.songsAsc}</div>
-              <div><strong>${tr("Abwärts:", "Descending:")}</strong> ${item.songsDesc}</div>
-            </div>
-            <div class="k-btn-row">
-              <button class="btn-tool" data-play-int-asc="${item.semitones}">▶ ${tr("Aufwärts", "Ascending")}</button>
-              <button class="btn-tool" data-play-int-desc="${item.semitones}">▶ ${tr("Abwärts", "Descending")}</button>
-              <button class="btn-tool" data-play-int-harm="${item.semitones}">▶ ${tr("Gleichzeitig", "Harmonic")}</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      list.querySelectorAll("[data-toggle-ratio]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const box = document.getElementById(`ratioExplainBox_${btn.dataset.toggleRatio}`);
-          if (box) {
-            const isHidden = box.classList.toggle("hidden");
-            btn.classList.toggle("active", !isHidden);
-            btn.setAttribute("aria-expanded", String(!isHidden));
-          }
-        });
-      });
-
-      bindKnowledgeAudioButtons(list);
-    }
-
-    renderIntervalCards("all");
-
-    container.querySelectorAll("[data-ifilter]").forEach(pill => {
-      pill.addEventListener("click", () => {
-        container.querySelectorAll("[data-ifilter]").forEach(p => setToggleActive(p, p === pill));
-        renderIntervalCards(pill.dataset.ifilter);
-      });
-    });
-
-  } else if (refKey === "chords") {
-    state.knowledgeTitle = tr("Akkorde", "Chords", {
-      fr: "Accords",
-      es: "Acordes",
-      it: "Accordi",
-      pl: "Akordy",
-      tr: "Akorlar",
-      uk: "Акорди",
-      ur: "کارڈز",
-      ar: "التآلفات"
-    });
-    state.knowledgeSub = tr(
-      "Aufbau, Typen, Umkehrungen, Stufenakkorde & Symbole",
-      "Structure, chord types, inversions, diatonic chords & symbols",
-      {
-        fr: "Construction, types, renversements, degrés & symboles",
-        es: "Estructura, tipos, inversiones, grados y símbolos",
-        it: "Struttura, tipi, rivolti, gradi e simboli",
-        pl: "Budowa, typy, przewroty, stopnie i symbole",
-        tr: "Yapı, türler, çevrimler, derece akorları ve semboller",
-        uk: "Будова, типи, обернення, акорди ступенів і символи",
-        ur: "ساخت، اقسام، اُلٹ، اسکیل کارڈز اور علامات",
-        ar: "البنية، الأنواع، الانقلابات، تآلفات الدرجات والرموز"
-      }
-    );
-
-    container.innerHTML = typeof renderChordsReferenceHTML === "function" ? renderChordsReferenceHTML("all") : "";
-    bindKnowledgeAudioButtons(container);
-
-    container.querySelectorAll("[data-chfilter]").forEach(pill => {
-      pill.addEventListener("click", () => {
-        container.querySelectorAll("[data-chfilter]").forEach(p => setToggleActive(p, p === pill));
-        const listEl = document.getElementById("chordsRefCards");
-        if (listEl && typeof renderChordLexiconCardsHTML === "function") {
-          listEl.innerHTML = renderChordLexiconCardsHTML(pill.dataset.chfilter || "all");
-          bindKnowledgeAudioButtons(listEl);
-        }
-      });
-    });
-
-  } else if (refKey === "cadences") {
-    const cadList = getLocalizedCadenceEncyclopedia();
-    state.knowledgeTitle = tr("Kadenzen & Harmonien", "Cadences & Harmonies");
-    state.knowledgeSub = tr("Wie Akkordfolgen Geschichten erzählen", "How chord progressions tell musical stories");
-
-    container.innerHTML = `
-      <div class="k-filter-row">
-        <button class="k-filter-pill active" data-cfilter="all" aria-pressed="true">${tr("Alle", "All")} (${cadList.length})</button>
-        <button class="k-filter-pill" data-cfilter="classic" aria-pressed="false">${tr("Basis &amp; Klassisch", "Core &amp; Classic")}</button>
-        <button class="k-filter-pill" data-cfilter="pop" aria-pressed="false">${tr("Pop &amp; Evergreen", "Pop &amp; Classics")}</button>
-        <button class="k-filter-pill" data-cfilter="epic" aria-pressed="false">${tr("Film &amp; Epik", "Film &amp; Cinematic")}</button>
-        <button class="k-filter-pill" data-cfilter="jazz" aria-pressed="false">${tr("Jazz &amp; Blues", "Jazz &amp; Blues")}</button>
-      </div>
-      <div class="knowledge-list" id="cadenceRefCards"></div>
-    `;
-
-    function renderCadenceCards(filterCat) {
-      const list = document.getElementById("cadenceRefCards");
-      if (!list) return;
-      const items = getLocalizedCadenceEncyclopedia();
-      const filtered = filterCat === "all"
-        ? items
-        : items.filter(c => c.category === filterCat);
-
-      list.innerHTML = filtered.map(cad => {
-        const formattedText = cad.whyItWorks
-          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-          .replace(/\*(.*?)\*/g, "<em>$1</em>");
-        const stepAttr = cad.stepMs ? ` data-step-ms="${cad.stepMs}"` : "";
-        const durAttr = cad.chordDur ? ` data-chord-dur="${cad.chordDur}"` : "";
-        return `
-          <article class="knowledge-card">
-            <div class="k-card-top-row">
-              <span class="k-card-tag ${cad.tagClass}">${cad.tag}</span>
-              <span class="k-ratio-chip">${cad.formula}</span>
-            </div>
-            <h4>${cad.name}</h4>
-            <p>${formattedText}</p>
-            <div class="k-song-ref">
-              <strong>${tr("Bekannte Song-Beispiele:", "Classic Song Examples:")}</strong>
-              <ul class="k-physics-list" style="margin-top:0.25rem;">
-                ${cad.songs.map(s => `<li>${s}</li>`).join("")}
-              </ul>
-            </div>
-            <div class="k-btn-row">
-              <button class="btn-tool" data-play-progression="${cad.bars.join(",")}"${stepAttr}${durAttr}>▶ ${tf("{f} in C-Dur anhören", "Hear {f} in C Major", { f: cad.formula })}</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      bindKnowledgeAudioButtons(list);
-    }
-
-    renderCadenceCards("all");
-
-    container.querySelectorAll("[data-cfilter]").forEach(pill => {
-      pill.addEventListener("click", () => {
-        container.querySelectorAll("[data-cfilter]").forEach(p => setToggleActive(p, p === pill));
-        renderCadenceCards(pill.dataset.cfilter);
-      });
-    });
-
-  } else if (refKey === "physics") {
-    state.knowledgeTitle = tr("Physik & Klang", "Physics & Sound");
-    state.knowledgeSub = tr("Schall, Obertöne, Schwebung & Stimmung", "Sound waves, overtones, beating & tuning");
-
-    container.innerHTML = renderPhysicsReferenceHTML();
-
-    bindKnowledgeAudioButtons(container);
-    initPhysicsSpectrumExplorer(container);
-    state.wavePaused = false;
-    // Wellen-Labor startet erst nach dem Ansichtswechsel (siehe Ende der Funktion)
-
-    const pauseBtn = document.getElementById("toggleWavePauseBtn");
-    if (pauseBtn && typeof setDockActionButtonContent === "function") {
-      setDockActionButtonContent(pauseBtn, pauseBtn.textContent);
-    }
-    pauseBtn?.addEventListener("click", () => {
-      state.wavePaused = !state.wavePaused;
-      const label = state.wavePaused
-        ? tr("▶ Welle bewegen", "▶ Animate Wave")
-        : tr("⏸ Welle anhalten", "⏸ Pause Wave");
-      if (typeof setDockActionButtonContent === "function") {
-        setDockActionButtonContent(pauseBtn, label);
-      } else {
-        pauseBtn.textContent = label;
-      }
-      if (!state.wavePaused && typeof state.waveResume === "function") state.waveResume();
-    });
-
-    container.querySelectorAll("[data-wave-ratio]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        container.querySelectorAll("[data-wave-ratio]").forEach(b => setToggleActive(b, b === btn));
-        const key = btn.dataset.waveRatio;
-        const [num, den] = key.split(",").map(Number);
-        const semi = parseInt(btn.dataset.waveSemi, 10);
-        const banner = document.getElementById("waveExplainBanner");
-        const expText = getLocalizedPhysicsWaveExplanation(key);
-        if (banner && expText) {
-          banner.innerHTML = expText;
-        }
-        initWaveVisualizer(num, den);
-        prepareAudioNonBlocking();
-        audioEngine.stopPlayback();
-        audioEngine.playStep(["C4", midiToNote(60 + semi)], 1.3, null, "interval-harmonic");
-      });
-    });
-
-  } else if (refKey === "solfege") {
-    state.knowledgeTitle = tr("Solfège & Tonstufen", "Solfège & Scale Degrees");
-
-    // Dur & Moll: Moll nutzt wie die Solfège-Übungen Do-basiertes Solfège (Me, Le, Te) und die Moll-Kadenz i – VI – iv – V
-    const renderSolfegeCards = (tonality = "major") => {
-      const isMinor = tonality === "minor";
-      state.knowledgeSub = isMinor
-        ? tr("Moll-Kadenz (i–VI–iv–V) + Stufe + Auflösung zur Tonika", "Minor cadence (i–VI–iv–V) + scale degree + resolution to tonic", {
-          fr: "Cadence mineure (i–VI–iv–V) + degré + résolution vers la tonique",
-          es: "Cadencia menor (i–VI–iv–V) + grado + resolución a la tónica",
-          it: "Cadenza minore (i–VI–iv–V) + grado + risoluzione alla tonica",
-          pl: "Kadencja molowa (i–VI–iv–V) + stopień + rozwiązanie do toniki",
-          tr: "Minör kadans (i–VI–iv–V) + derece + toniğe çözülme",
-          uk: "Мінорна каденція (i–VI–iv–V) + ступінь + розв’язання до тоніки",
-          ur: "مائنر کیڈینس (i–VI–iv–V) + درجہ + ٹانک کی طرف حل",
-          ar: "قفلة صغيرة (i–VI–iv–V) + درجة + حلّ إلى القرار"
-        })
-        : tr("Kadenz (I–vi–IV–V) + Stufe + Auflösung zur Tonika", "Cadence (I–vi–IV–V) + scale degree + resolution to tonic");
-      knowledgeSolfegeTonality = isMinor ? "minor" : "major";
-      if (state.currentView === "knowledge-detail") state.updateHeaderSubtext();
-
-      const steps = isMinor ? getLocalizedSolfegeMinorSteps() : getLocalizedSolfegeSteps();
-      const introHtml = isMinor
-        ? `
-          <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38;">
-            ${tr(
-              "Jedes Beispiel spielt zuerst eine Moll-Kadenz (<strong>i – VI – iv – V</strong>), damit dein Ohr das Moll-Zuhause kennt. Nach einer Pause hörst du die jeweilige Stufe – und danach ihre <strong>Auflösung zur Tonika (Do)</strong>: Von <em>Do bis Fa</em> abwärts, ab <em>Sol</em> aufwärts über Le und Te!",
-              "Each example opens with a minor cadence (<strong>i – VI – iv – V</strong>) so your ear knows its minor home. After a short pause, you hear the scale degree followed by its <strong>resolution back to Do</strong> — downward from <em>Do–Fa</em> and upward from <em>Sol</em> through Le and Te!",
-              {
-                fr: "Chaque exemple commence par une cadence mineure (<strong>i – VI – iv – V</strong>) pour que ton oreille connaisse sa maison mineure. Après une pause, tu entends le degré puis sa <strong>résolution vers la tonique (Do)</strong> : vers le bas de <em>Do à Fa</em>, vers le haut à partir de <em>Sol</em> par Le et Te !",
-                es: "Cada ejemplo empieza con una cadencia menor (<strong>i – VI – iv – V</strong>) para que tu oído conozca su hogar menor. Tras una pausa oyes el grado y después su <strong>resolución a la tónica (Do)</strong>: hacia abajo de <em>Do a Fa</em>, hacia arriba desde <em>Sol</em> pasando por Le y Te.",
-                it: "Ogni esempio inizia con una cadenza minore (<strong>i – VI – iv – V</strong>), così il tuo orecchio conosce la sua casa minore. Dopo una pausa senti il grado e poi la sua <strong>risoluzione alla tonica (Do)</strong>: verso il basso da <em>Do a Fa</em>, verso l’alto da <em>Sol</em> passando per Le e Te!",
-                pl: "Każdy przykład zaczyna się kadencją molową (<strong>i – VI – iv – V</strong>), aby twoje ucho poznało molowy dom. Po pauzie słyszysz dany stopień, a potem jego <strong>rozwiązanie do toniki (Do)</strong>: w dół od <em>Do do Fa</em>, w górę od <em>Sol</em> przez Le i Te!",
-                tr: "Her örnek önce bir minör kadansla (<strong>i – VI – iv – V</strong>) başlar; böylece kulağın minör yuvasını tanır. Kısa bir aradan sonra dereceyi ve ardından <strong>toniğe (Do) çözülmesini</strong> duyarsın: <em>Do–Fa</em> arası aşağı, <em>Sol</em>’den itibaren Le ve Te üzerinden yukarı!",
-                uk: "Кожен приклад починається з мінорної каденції (<strong>i – VI – iv – V</strong>), щоб твій слух знав мінорний дім. Після паузи ти чуєш ступінь, а потім його <strong>розв’язання до тоніки (Do)</strong>: униз від <em>Do до Fa</em>, угору від <em>Sol</em> через Le і Te!",
-                ur: "ہر مثال پہلے ایک مائنر کیڈینس (<strong>i – VI – iv – V</strong>) بجاتی ہے تاکہ آپ کا کان مائنر گھر کو پہچان لے۔ وقفے کے بعد آپ متعلقہ درجہ اور پھر اس کا <strong>ٹانک (Do) کی طرف حل</strong> سنتے ہیں: <em>Do سے Fa</em> تک نیچے، <em>Sol</em> سے Le اور Te کے راستے اوپر!",
-                ar: "يبدأ كل مثال بقفلة صغيرة (<strong>i – VI – iv – V</strong>) لتتعرّف أذنك على البيت الصغير. بعد وقفة تسمع الدرجة ثم <strong>حلّها إلى القرار (Do)</strong>: هبوطًا من <em>Do إلى Fa</em>، وصعودًا من <em>Sol</em> عبر Le وTe!"
-              }
-            )}
-          </p>
-          <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38; margin-top:0.35rem;">
-            ${tr(
-              "Wie in den Solfège-Übungen nutzt Lauscher in Moll <strong>Do-basiertes Solfège</strong>: Der Grundton heißt immer Do, die drei erniedrigten Stufen heißen <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) und <strong>Te</strong> (♭7).",
-              "Just like the solfège exercises, Lauscher uses <strong>Do-based solfège</strong> in minor: the root is always Do, and the three lowered degrees are called <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) and <strong>Te</strong> (♭7).",
-              {
-                fr: "Comme dans les exercices de solfège, Lauscher utilise en mineur un <strong>solfège basé sur Do</strong> : la tonique s’appelle toujours Do, et les trois degrés abaissés s’appellent <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) et <strong>Te</strong> (♭7).",
-                es: "Igual que en los ejercicios de solfeo, Lauscher usa en menor un <strong>solfeo basado en Do</strong>: la tónica siempre se llama Do, y los tres grados rebajados se llaman <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) y <strong>Te</strong> (♭7).",
-                it: "Come negli esercizi di solfeggio, in minore Lauscher usa un <strong>solfeggio basato su Do</strong>: la tonica si chiama sempre Do e i tre gradi abbassati si chiamano <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) e <strong>Te</strong> (♭7).",
-                pl: "Tak jak w ćwiczeniach solfeżowych, Lauscher używa w molu <strong>solfeżu opartego na Do</strong>: tonika zawsze nazywa się Do, a trzy obniżone stopnie to <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) i <strong>Te</strong> (♭7).",
-                tr: "Solfej alıştırmalarında olduğu gibi Lauscher minörde <strong>Do tabanlı solfej</strong> kullanır: Tonik her zaman Do’dur, pesleştirilmiş üç derece ise <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) ve <strong>Te</strong> (♭7) adını alır.",
-                uk: "Як і у вправах сольфеджіо, Lauscher у мінорі використовує <strong>сольфеджіо від Do</strong>: тоніка завжди називається Do, а три знижені ступені — <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) і <strong>Te</strong> (♭7).",
-                ur: "سولفیج مشقوں کی طرح Lauscher مائنر میں <strong>Do پر مبنی سولفیج</strong> استعمال کرتا ہے: بنیادی سُر ہمیشہ Do کہلاتا ہے، اور تین نیچے کیے گئے درجے <strong>Me</strong> (♭3)، <strong>Le</strong> (♭6) اور <strong>Te</strong> (♭7) کہلاتے ہیں۔",
-                ar: "كما في تمارين الصولفيج، يستخدم Lauscher في السلم الصغير <strong>صولفيج قائمًا على Do</strong>: يُسمّى القرار دائمًا Do، وتُسمّى الدرجات الثلاث المخفّضة <strong>Me</strong> (♭3) و<strong>Le</strong> (♭6) و<strong>Te</strong> (♭7)."
-              }
-            )}
-          </p>`
-        : `
-          <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38;">
-            ${tr(
-              "Jedes Beispiel spielt zuerst eine Kadenz (<strong>I – vi – IV – V</strong>), damit dein Ohr weiß, wo „zu Hause“ ist. Nach einer Pause hörst du die jeweilige Stufe – und danach ihre natürliche <strong>Auflösung zur Tonika (Do)</strong>: Von <em>Do bis Fa</em> abwärts, ab <em>Sol</em> aufwärts!",
-              "Each example opens with a cadence (<strong>I – vi – IV – V</strong>) to anchor your ear in the key. After a short pause, you hear the scale degree followed by its natural <strong>resolution back to Do</strong> — downward from <em>Do–Fa</em> and upward from <em>Sol–Ti</em>!"
-            )}
-          </p>`;
-
-      container.innerHTML = `
-        <div class="k-filter-row" role="group" aria-label="${escapeHtml(tr("Dur", "Major"))} / ${escapeHtml(tr("Moll", "Minor"))}">
-          <button type="button" class="k-filter-pill ${isMinor ? "" : "active"}" data-solf-tonality="major" aria-pressed="${!isMinor}">${escapeHtml(tr("Dur", "Major"))} <span dir="ltr">(Do – Ti)</span></button>
-          <button type="button" class="k-filter-pill ${isMinor ? "active" : ""}" data-solf-tonality="minor" aria-pressed="${isMinor}">${escapeHtml(tr("Moll", "Minor"))} <span dir="ltr">(Do – Te)</span></button>
-        </div>
-        <div class="article-highlight-box" style="margin-bottom:0.2rem;">
-          <h4>${tr("So funktionieren die Hörbeispiele hier:", "How these audio examples work:")}</h4>
-          ${introHtml}
-        </div>
-        <div class="knowledge-list">
-          ${steps.map(step => `
-            <article class="knowledge-card">
-              <div class="k-card-top-row">
-                <span class="k-card-tag tag-${step.color}">${step.degree}</span>
-                <span class="k-ratio-chip">${step.syllable}</span>
-              </div>
-              <h4>${step.syllable} – ${step.character}</h4>
-              <p>${step.desc}</p>
-              <div class="k-song-ref">
-                <strong>${tr("Auflösungsweg:", "Resolution path:")}</strong> ${step.resolveDesc}
-              </div>
-              <div class="k-btn-row">
-                <button class="btn-tool" data-play-solfege-functional="${step.semitones}" data-resolve-path="${step.resolvePath.join(",")}" data-solfege-tonality="${isMinor ? "minor" : "major"}">
-                  ▶ ${tf("Kadenz + „{s}“ + Auflösung hören", "Cadence + “{s}” + Resolution", { s: step.syllable })}
-                </button>
-              </div>
-            </article>
-          `).join("")}
-        </div>
-      `;
-
-      bindKnowledgeAudioButtons(container);
-      container.querySelectorAll("[data-solf-tonality]").forEach(pill => {
-        pill.addEventListener("click", () => {
-          const next = pill.dataset.solfTonality === "minor" ? "minor" : "major";
-          if (next === tonality) return;
-          if (typeof stopPlayback === "function") stopPlayback();
-          renderSolfegeCards(next);
-        });
-      });
-    };
-    renderSolfegeCards(knowledgeSolfegeTonality);
-
-  } else if (refKey === "rhythm") {
-    state.knowledgeTitle = tr("Rhythmus & Takte", "Rhythm & Meter");
-    state.knowledgeSub = tr("Puls, Notenwerte, Taktarten & Grooves", "Pulse, note values, time signatures & grooves");
-
-    container.innerHTML = `<div class="knowledge-list">${renderRhythmReferenceHTML()}</div>`;
-    bindKnowledgeAudioButtons(container);
-    if (typeof mountRhythmWheel === "function") mountRhythmWheel(container);
-
-  } else if (refKey === "rhythm-instruments") {
-    const rInstList = getLocalizedRhythmInstrumentsData();
-    state.knowledgeTitle = tr("Rhythmus-Instrumente", "Percussion & Drums");
-    state.knowledgeSub = tr("Schlagzeug, Percussion & ihr Zusammenspiel", "Drum kit, world percussion & groove roles");
-    if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
-      ["bass", "guitar"].forEach(stem => { try { audioEngine.prefetchStem(stem); } catch (_) {} });
-    }
-
-    container.innerHTML = `
-      <div class="k-filter-row">
-        <button class="k-filter-pill active" data-rfilter="all" aria-pressed="true">${tr("Alle", "All")} (${rInstList.length})</button>
-        <button class="k-filter-pill" data-rfilter="drumset" aria-pressed="false">${tr("Schlagzeug-Set", "Drum Kit")}</button>
-        <button class="k-filter-pill" data-rfilter="world" aria-pressed="false">${tr("Hand- &amp; Weltpercussion", "Hand &amp; World Percussion")}</button>
-        <button class="k-filter-pill" data-rfilter="small" aria-pressed="false">${tr("Kleinpercussion &amp; Taktgeber", "Aux Percussion &amp; Clocks")}</button>
-      </div>
-      <div class="knowledge-list" id="rhythmInstCards"></div>
-    `;
-
-    function renderInstCards(filterCat) {
-      const list = document.getElementById("rhythmInstCards");
-      if (!list) return;
-      list.innerHTML = renderRhythmInstrumentsHTML(filterCat);
-      bindKnowledgeAudioButtons(list);
-    }
-
-    renderInstCards("all");
-
-    container.querySelectorAll("[data-rfilter]").forEach(pill => {
-      pill.addEventListener("click", () => {
-        container.querySelectorAll("[data-rfilter]").forEach(p => setToggleActive(p, p === pill));
-        renderInstCards(pill.dataset.rfilter);
-      });
-    });
-
-  } else if (refKey === "vocals") {
-    state.knowledgeTitle = tr("Gesang & Stimme", "Voice & Singing");
-    state.knowledgeSub = tr("Anatomie, Register, Stimmfächer & Chorsatz", "Anatomy, vocal registers, voice types & SATB choir");
-
-    container.innerHTML = `<div class="knowledge-list">${renderVocalsReferenceHTML()}</div>`;
-    bindKnowledgeAudioButtons(container);
-
-  } else if (refKey === "modes") {
-    state.knowledgeTitle = tr("Modi & Tonleitern", "Modes & Scales");
-    state.knowledgeSub = tr("Kirchentonarten, Charaktertöne & musikalische Funktion", "Church modes, color notes & musical function");
-
-    const renderModeCards = (filter = "all") => {
-      container.innerHTML = renderModesReferenceHTML(filter);
-      bindKnowledgeAudioButtons(container);
-      container.querySelectorAll("[data-mfilter]").forEach(pill => {
-        pill.addEventListener("click", () => {
-          renderModeCards(pill.dataset.mfilter);
-        });
-      });
-    };
-    renderModeCards("all");
-
-  } else if (refKey === "keys") {
-    state.knowledgeTitle = tr("Tonarten & Vorzeichen", "Keys & Signatures");
-    state.knowledgeSub = tr("12 Tonarten, Vorzeichen, Parallelen & Moll-Varianten", "12 keys, key signatures, parallel/relative minor & minor forms");
-
-    const renderKeyCards = (filter = "all") => {
-      container.innerHTML = renderKeysReferenceHTML(filter);
-      bindKnowledgeAudioButtons(container);
-      container.querySelectorAll("[data-kfilter]").forEach(pill => {
-        pill.addEventListener("click", () => {
-          renderKeyCards(pill.dataset.kfilter);
-        });
-      });
-    };
-    renderKeyCards("all");
-
-  } else if (refKey === "circle-of-fifths") {
-    state.knowledgeTitle = tr("Quintenzirkel", "Circle of Fifths");
-    state.knowledgeSub = tr(
-      "Grundidee, Leselogik, Nutzen & Praxis-Übungen",
-      "Core idea, reading logic, benefits & practical drills"
-    );
-
-    container.innerHTML = renderCircleOfFifthsReferenceHTML();
-    bindKnowledgeAudioButtons(container);
-
-  } else if (refKey === "sing-and-play") {
-    state.knowledgeTitle = tr("Singen & Spielen", "Sing & Play");
-    state.knowledgeSub = tr("Koordination, Unabhängigkeit & effektive Praxis-Übungen", "Coordination, hand-voice independence & practical drills");
-
-    container.innerHTML = `<div class="knowledge-list">${renderSingAndPlayReferenceHTML()}</div>`;
-    bindKnowledgeAudioButtons(container);
-
-  } else if (refKey === "notation") {
-    state.knowledgeTitle = tr("Notation & Schlüssel", "Notation & Clefs");
-    state.knowledgeSub = tr("Notensystem, Notennamen & Oktaven, Schlüssel, Hilfslinien & Vorzeichen sicher beherrschen", "Master the staff, note names & octaves, clefs, ledger lines & accidentals");
-
-    const html = typeof renderNotationReferenceHTML === "function" ? renderNotationReferenceHTML() : "";
-    const crosslinkHtml = `
-      <article class="knowledge-card nts-crosslink-card">
-        <div class="k-card-top-row">
-          <span class="k-card-tag tag-lilac">${escapeHtml(tr("Vortragszeichen & Symbole", "Expression Marks & Symbols"))}</span>
-          <span class="k-ratio-chip" dir="ltr">pp • ff • rit. • Coda</span>
-        </div>
-        <h4>${escapeHtml(tr("Dynamik, Tempo, Artikulation & Ablauf nachschlagen", "Look up dynamics, tempo, articulation & score roadmaps"))}</h4>
-        <p>${escapeHtml(tr("Alle wichtigen Spielanweisungen, Verzierungen und Sprungzeichen (Segno, Coda, Volten) mit Erklärungen und Hörbeispielen.", "All essential performance markings, ornaments and jump signs (Segno, Coda, voltas) with explanations and audio demos."))}</p>
-        <div class="k-btn-row">
-          <button type="button" class="btn-primary-action" data-open-ref-inline="notation-symbols">${escapeHtml(tr("Vortragszeichen & Symbole öffnen →", "Open Expression Marks & Symbols →"))}</button>
-        </div>
-      </article>
-    `;
-    container.innerHTML = `<div class="knowledge-list">${html}${crosslinkHtml}${renderTablatureLinkCard()}</div>`;
-    container.querySelectorAll("[data-open-ref-inline]").forEach(btn => {
-      btn.addEventListener("click", () => openKnowledgeRef(btn.dataset.openRefInline));
-    });
-    bindKnowledgeAudioButtons(container);
-
-  } else if (refKey === "notation-symbols") {
-    state.knowledgeTitle = tr("Vortragszeichen & Symbole", "Expression Marks & Symbols");
-    state.knowledgeSub = tr("Dynamik, Tempo, Artikulation, Verzierungen, Coda & Ablauf", "Dynamics, tempo, articulation, ornaments, Coda & roadmaps");
-
-    const html = typeof renderNotationSymbolsReferenceHTML === "function" ? renderNotationSymbolsReferenceHTML() : "";
-    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
-    if (typeof bindNotationSymbolsKnowledgeHandlers === "function") {
-      bindNotationSymbolsKnowledgeHandlers(container);
-    }
-
-  } else if (refKey === "tablature") {
-    state.knowledgeTitle = tr("Tabulatur", "Tablature");
-    state.knowledgeSub = tr("Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen", "Reading tabs: lines, numbers, rhythm & playing signs");
-    // Samples vorab laden, damit das erste Hörbeispiel auch auf iOS sofort echt klingt
-    ["guitar", "bass"].forEach(stem => audioEngine?.prefetchStem?.(stem));
-
-    container.innerHTML = `<div class="knowledge-list">${renderTablatureReferenceHTML()}</div>`;
-    bindKnowledgeAudioButtons(container);
-
-  } else if (refKey === "melody") {
-    state.knowledgeTitle = tr("Melodie & Songform", "Melody & Song Form", {
-      fr: "Mélodie & Forme",
-      es: "Melodía y Forma",
-      it: "Melodia e Forma",
-      pl: "Melodia i Forma",
-      tr: "Melodi ve Form",
-      uk: "Мелодія та Форма",
-      ur: "میلوڈی اور ساخت",
-      ar: "اللحن والصيغة"
-    });
-    state.knowledgeSub = tr(
-      "Motiv, Kontur, Frage–Antwort, Durchgangstöne & Song-Aufbau",
-      "Motifs, contour, question–answer, passing tones & song structure",
-      {
-        fr: "Motifs, contour, question-réponse, notes de passage & forme",
-        es: "Motivos, contorno, pregunta-respuesta, notas de paso y forma",
-        it: "Motivi, profilo, domanda-risposta, note di passaggio e forma",
-        pl: "Motywy, kontur, pytanie–odpowiedź, dźwięki przejściowe i forma",
-        tr: "Motifler, kontur, soru-cevap, geçit sesleri ve şarkı yapısı",
-        uk: "Мотиви, контур, питання–відповідь, прохідні звуки й форма",
-        ur: "موٹف، خاکہ، سوال و جواب، عبوری سُر اور گانے کی ساخت",
-        ar: "الزخرفة اللحنية، المنحنى، السؤال والجواب، نغمات العبور والبنية"
-      }
-    );
-
-    const html = typeof renderMelodyReferenceHTML === "function" ? renderMelodyReferenceHTML() : "";
-    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
-    bindKnowledgeAudioButtons(container);
-
-  } else if (refKey === "counterpoint") {
-    state.knowledgeTitle = tr("Kontrapunkt", "Counterpoint", {
-      fr: "Contrepoint",
-      es: "Contrapunto",
-      it: "Contrappunto",
-      pl: "Kontrapunkt",
-      tr: "Kontrpuan",
-      uk: "Контрапункт",
-      ur: "کاؤنٹرپوائنٹ",
-      ar: "الكونترابنط"
-    });
-    state.knowledgeSub = tr(
-      "Stimmführung, Gegenbewegung, Gattungen, Kanon & Fuge",
-      "Voice leading, contrary motion, species, canon & fugue",
-      {
-        fr: "Conduite des voix, mouvement contraire, espèces, canon & fugue",
-        es: "Conducción de voces, movimiento contrario, especies, canon y fuga",
-        it: "Condotta delle voci, moto contrario, specie, canone e fuga",
-        pl: "Prowadzenie głosów, ruch przeciwny, gatunki, kanon i fuga",
-        tr: "Ses yürüyüşü, ters hareket, türler, kanon ve füg",
-        uk: "Голосоведення, протилежний рух, види, канон і фуга",
-        ur: "آوازوں کی ہم آہنگی، مخالف حرکت، اقسام، کینن اور فیوگ",
-        ar: "قيادة الأصوات، الحركة العكسية، الأنواع، الكانون والفوجا"
-      }
-    );
-
-    const html = typeof renderCounterpointReferenceHTML === "function" ? renderCounterpointReferenceHTML() : "";
-    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
-    bindKnowledgeAudioButtons(container);
-
-  } else if (refKey === "intonation") {
-    state.knowledgeTitle = tr("Intonation", "Intonation", {
-      fr: "Intonation",
-      es: "Entonación",
-      it: "Intonazione",
-      pl: "Intonacja",
-      tr: "Entonasyon",
-      uk: "Інтонація",
-      ur: "انٹونیشن (سُر کی صفائی)",
-      ar: "التنغيم وضبط الطبقة"
-    });
-    state.knowledgeSub = tr(
-      "Cent, Schwebungen, reine Stimmung & sauberes Zusammenspiel",
-      "Cents, beating, just intonation & tuning in ensembles",
-      {
-        fr: "Cents, battements, intonation juste & jeu d’ensemble",
-        es: "Cents, batimientos, afinación justa y precisión en conjunto",
-        it: "Cent, battimenti, intonazione giusta e precisione d’insieme",
-        pl: "Centy, dudnienia, strój czysty i precyzja w zespole",
-        tr: "Cent, vurumlar, doğal akort ve toplulukta temiz entonasyon",
-        uk: "Центи, биття, чистий стрій і точність в ансамблі",
-        ur: "سینٹس، دھڑکنیں، خالص سُر اور گروپ میں درست ادائیگی",
-        ar: "السنت، النبضات، الضبط الخالص والدقة في العزف الجماعي"
-      }
-    );
-
-    const html = typeof renderIntonationReferenceHTML === "function" ? renderIntonationReferenceHTML() : "";
-    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
-    bindKnowledgeAudioButtons(container);
-
-  } else if (refKey === "production") {
-    state.knowledgeTitle = tr("Produktion & Mixing", "Production & Mixing", {
-      fr: "Production & Mixage",
-      es: "Producción y Mezcla",
-      it: "Produzione e Mixing",
-      pl: "Produkcja i Miks",
-      tr: "Prodüksiyon ve Miks",
-      uk: "Продакшн і Міксування",
-      ur: "پروڈکشن اور مکسنگ",
-      ar: "الإنتاج والمكساج"
-    });
-    state.knowledgeSub = tr(
-      "Frequenzen, EQ, Stereobild, Hall, Dynamik & Gehörschutz",
-      "Frequencies, EQ, stereo image, reverb, dynamics & ear care",
-      {
-        fr: "Fréquences, EQ, stéréo, réverbe, dynamique & écoute",
-        es: "Frecuencias, EQ, estéreo, reverb, dinámica y cuidado auditivo",
-        it: "Frequenze, EQ, stereo, riverbero, dinamica e ascolto",
-        pl: "Częstotliwości, EQ, stereo, pogłos, dynamika i słuch",
-        tr: "Frekanslar, EQ, stereo alan, yankı, dinamik ve kulak sağlığı",
-        uk: "Частоти, EQ, стерео, реверберація, динаміка й захист слуху",
-        ur: "فریکوئنسیز، ای کیو، اسٹیریو، ریورب، ڈائنامکس اور کان کی حفاظت",
-        ar: "الترددات، المعادل، الستيريو، الصدى، الديناميكية وحماية السمع"
-      }
-    );
-
-    const html = typeof renderProductionReferenceHTML === "function" ? renderProductionReferenceHTML() : "";
-    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
-    bindKnowledgeAudioButtons(container);
-    if (typeof audioEngine?.prefetchSoundstageStems === "function") {
-      audioEngine.prefetchSoundstageStems(["piano", "guitar", "bass"]);
-    }
-
-  } else if (refKey === "arranging") {
-    state.knowledgeTitle = tr("Arrangieren", "Arranging", {
-      fr: "Arrangement",
-      es: "Arreglo",
-      it: "Arrangiamento",
-      pl: "Aranżacja",
-      tr: "Aranjman",
-      uk: "Аранжування",
-      ur: "ارینجنگ (ترتیبِ موسیقی)",
-      ar: "التوزيع الموسيقي"
-    });
-    state.knowledgeSub = tr(
-      "Wie aus einer Skizze ein lebendiges Gesamtwerk für Band, Chor oder Orchester wird",
-      "How a simple sketch turns into a living piece for band, choir, or orchestra",
-      {
-        fr: "Comment transformer une esquisse en œuvre vivante pour groupe, chœur ou orchestre",
-        es: "Cómo un simple boceto se convierte en una obra viva para grupo, coro u orquesta",
-        it: "Come un semplice schizzo diventa un brano vivo per band, coro o orchestra",
-        pl: "Jak zamienić prosty szkic w żywe brzmienie dla zespołu, chóru lub orkiestry",
-        tr: "Basit bir taslağın grup, koro veya orkestra için canlı bir esere dönüşmesi",
-        uk: "Як перетворити простий ескіз на живе звучання для гурту, хору чи оркестру",
-        ur: "ایک سادہ خاکے کو بینڈ، کوائر یا آرکسٹرا کے لیے جاندار موسیقی میں کیسے بدلا جائے",
-        ar: "كيف تتحوّل فكرة موسيقية بسيطة إلى عمل حيّ لفرقة أو جوقة أو أوركسترا"
-      }
-    );
-
-    const html = typeof renderArrangingReferenceHTML === "function" ? renderArrangingReferenceHTML() : "";
-    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
-    bindKnowledgeAudioButtons(container);
-
+  const renderer = KNOWLEDGE_REF_RENDERERS[refKey];
+  if (typeof renderer === "function") {
+    renderer(container);
   } else if (typeof getLocalizedInstrumentModule === "function" && getLocalizedInstrumentModule(refKey)) {
-    const mod = getLocalizedInstrumentModule(refKey);
-    state.knowledgeTitle = mod.title;
-    state.knowledgeSub = mod.subtitle;
-
-    // Passende Sample-Packs im Hintergrund vorladen, damit Hörbeispiele auch auf iOS direkt echt klingen
-    if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
-      const prefetchMap = {
-        strings: ["strings"],
-        brass: ["brass"],
-        keyboards: ["piano"],
-        plucked: ["guitar", "bass"],
-        electronic: ["guitar", "bass"],
-        ensembles: ["strings", "brass", "bass", "piano", "voice"]
-      };
-      (prefetchMap[refKey] || []).forEach(stem => {
-        try { audioEngine.prefetchStem(stem); } catch (_) {}
-      });
-    }
-
-    container.innerHTML = `<div class="knowledge-list">${renderInstrumentModuleHTML(refKey)}</div>`;
-    bindKnowledgeAudioButtons(container);
+    renderKnowledgeRefInstrumentModule(container, refKey);
   }
 
   // „Jetzt im Gehör trainieren ▶“ (js/knowledge-bridge.js)
@@ -1795,7 +1849,7 @@ function followKnowledgeDemo(btn, currentId, baseAt, durationMs, partMs = 8 * FO
 }
 
 /** Verbindet alle interaktiven Audio-Buttons im Wissens-Bereich. */
-function bindKnowledgeAudioButtons(rootEl) {
+function bindKnowledgeNavAndToolButtons(rootEl) {
   // Der ursprüngliche Zeichenraum hält Breite und Grundlinie in allen Übersetzungen.
   rootEl.querySelectorAll("button.btn-tool").forEach(btn => {
     if (!btn.getAttributeNames().some(name => name.startsWith("data-play-"))) return;
@@ -1852,6 +1906,27 @@ function bindKnowledgeAudioButtons(rootEl) {
     });
   });
 
+  rootEl.querySelectorAll("[data-jump-ref]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const refKey = btn.dataset.jumpRef;
+      if (!refKey) return;
+      const detailEl = document.getElementById("viewKnowledgeDetail");
+      if (detailEl && typeof detailEl.scrollTop === "number") detailEl.scrollTop = 0;
+      openKnowledgeRef(refKey);
+    });
+  });
+
+  rootEl.querySelectorAll("[data-open-tool]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.openTool;
+      if (!target) return;
+      if (typeof audioEngine !== "undefined") audioEngine.stopPlayback();
+      if (typeof switchView === "function") switchView(target);
+    });
+  });
+}
+
+function bindKnowledgeProductionAudioButtons(rootEl) {
   // Rosa Rauschen erst neutral, dann mit EQ-Anhebung im Band (wie im Produktions-Training)
   rootEl.querySelectorAll("[data-play-eq-noise]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1904,6 +1979,164 @@ function bindKnowledgeAudioButtons(rootEl) {
     });
   });
 
+  // Intonations-Hörbeispiele im Wissensmodul Intonation (exakte Frequenzen ohne Chorus)
+  rootEl.querySelectorAll("[data-play-intonation-demo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+      audioEngine.stopPlayback();
+      const kind = btn.dataset.playIntonationDemo;
+      const currentId = audioEngine.playbackId;
+      // Bezugs-Grundton C3 nach aktuellem Kammerton (Standard A4 = 440 Hz → C3 ≈ 130,81 Hz)
+      const a4 = typeof getIntonationA4Hz === "function" ? getIntonationA4Hz() : 440;
+      const root = a4 * Math.pow(2, (48 - 69) / 12);
+      const oct = root * 2;
+      const fifth = root * 1.5;
+      const drone = [root, fifth, oct];
+      const shift = (hz, cents) => hz * Math.pow(2, cents / 1200);
+
+      if (kind === "flat-25") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct, -25), refDurSec: 2.7, targetDelaySec: 0.45, targetDurSec: 2.0 });
+      } else if (kind === "clean-unison") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct, refDurSec: 2.7, targetDelaySec: 0.45, targetDurSec: 2.0 });
+      } else if (kind === "sharp-25") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct, 25), refDurSec: 2.7, targetDelaySec: 0.45, targetDurSec: 2.0 });
+      } else if (kind === "beat-30") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct * 1.5, 30), refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
+      } else if (kind === "beat-10") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct * 1.5, 10), refDurSec: 3.1, targetDelaySec: 0.35, targetDurSec: 2.5 });
+      } else if (kind === "beat-0") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct * 1.5, refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
+      } else if (kind === "m3-et") {
+        audioEngine.playIntonationCue({ refFreqs: [root, oct], targetHz: oct * Math.pow(2, 4 / 12), refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
+      } else if (kind === "m3-just") {
+        audioEngine.playIntonationCue({ refFreqs: [root, oct], targetHz: oct * (5 / 4), refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
+      } else if (kind === "chord-compare") {
+        // Erst gleichstufiger Dur-Akkord (Terz +13,7 ct), dann rein gestimmter Dur-Akkord (5:4)
+        const etChord = [root, root * Math.pow(2, 7 / 12), oct, oct * Math.pow(2, 4 / 12)];
+        const justChord = [root, fifth, oct, oct * (5 / 4)];
+        audioEngine.playIntonationCue({ refFreqs: etChord, refDurSec: 1.9 });
+        audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== currentId) return;
+          audioEngine.playIntonationCue({ refFreqs: justChord, refDurSec: 2.3 });
+        }, 2150);
+      } else if (kind === "chord-sharp") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct * (5 / 4), 18), refDurSec: 2.8, targetDelaySec: 0.4, targetDurSec: 2.1 });
+      } else if (kind === "chord-just") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct * (5 / 4), refDurSec: 2.8, targetDelaySec: 0.4, targetDurSec: 2.1 });
+      } else if (kind === "minor-chord-just") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct * (6 / 5), refDurSec: 2.8, targetDelaySec: 0.4, targetDurSec: 2.1 });
+      }
+    });
+  });
+
+  // Stereo-, Panorama- und Tiefenstaffelungs-Demos im Wissensmodul Produktion
+  rootEl.querySelectorAll("[data-play-prod-demo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+      audioEngine.stopPlayback();
+      const kind = btn.dataset.playProdDemo;
+      if (typeof audioEngine.playSoundstageMix !== "function") return;
+
+      const buildBandMix = (guitarPan, pianoPan) => ({
+        bpm: 104,
+        durationSec: 3.4,
+        tracks: [
+          {
+            id: "kick", stem: "percussion", pan: 0, gain: 0.82, reverbSend: 0.02,
+            events: [
+              { beat: 0, durBeats: 0.5, percKind: "kick", vel: 0.9 },
+              { beat: 1, durBeats: 0.4, percKind: "hat", vel: 0.45 },
+              { beat: 2, durBeats: 0.5, percKind: "snare", vel: 0.8 },
+              { beat: 3, durBeats: 0.4, percKind: "hat", vel: 0.45 },
+              { beat: 4, durBeats: 0.5, percKind: "kick", vel: 0.9 },
+              { beat: 5, durBeats: 0.4, percKind: "hat", vel: 0.45 },
+              { beat: 6, durBeats: 0.5, percKind: "snare", vel: 0.82 }
+            ]
+          },
+          {
+            id: "bass", stem: "bass", pan: 0, gain: 0.88, reverbSend: 0.03,
+            events: [
+              { beat: 0, durBeats: 1.9, notes: ["C2"], vel: 0.86 },
+              { beat: 2, durBeats: 1.9, notes: ["G2"], vel: 0.84 },
+              { beat: 4, durBeats: 1.9, notes: ["A2"], vel: 0.86 },
+              { beat: 6, durBeats: 1.6, notes: ["F2"], vel: 0.86 }
+            ]
+          },
+          {
+            id: "guitar", stem: "guitar", pan: guitarPan, gain: 0.86, reverbSend: 0.14,
+            events: [
+              { beat: 0, durBeats: 1.8, notes: ["C4", "E4", "G4"], bassNote: "C3", guitarVoicing: true, vel: 0.78 },
+              { beat: 2, durBeats: 1.8, notes: ["G3", "B3", "D4"], bassNote: "G2", guitarVoicing: true, vel: 0.76 },
+              { beat: 4, durBeats: 1.8, notes: ["A3", "C4", "E4"], bassNote: "A2", guitarVoicing: true, vel: 0.78 },
+              { beat: 6, durBeats: 1.6, notes: ["F3", "A3", "C4"], bassNote: "F2", guitarVoicing: true, vel: 0.78 }
+            ]
+          },
+          {
+            id: "piano", stem: "piano", pan: pianoPan, gain: 0.82, reverbSend: 0.16,
+            events: [
+              { beat: 0.5, durBeats: 0.8, notes: ["E5"], vel: 0.78 },
+              { beat: 1.5, durBeats: 0.8, notes: ["G5"], vel: 0.8 },
+              { beat: 2.5, durBeats: 1.2, notes: ["D5"], vel: 0.76 },
+              { beat: 4.5, durBeats: 0.8, notes: ["E5"], vel: 0.8 },
+              { beat: 5.5, durBeats: 0.8, notes: ["C5"], vel: 0.78 },
+              { beat: 6.5, durBeats: 1.1, notes: ["A4"], vel: 0.76 }
+            ]
+          }
+        ]
+      });
+
+      if (kind === "mono-mix") {
+        audioEngine.playSoundstageMix(buildBandMix(0, 0));
+      } else if (kind === "stereo-mix") {
+        audioEngine.playSoundstageMix(buildBandMix(-0.78, 0.76));
+      } else if (kind === "pan-sweep") {
+        audioEngine.playSoundstageMix({
+          bpm: 100,
+          durationSec: 2.8,
+          tracks: [
+            { id: "pL", stem: "piano", pan: -0.9, gain: 0.92, reverbSend: 0.1, events: [{ beat: 0, durBeats: 1.15, notes: ["C4", "E4", "G4"], vel: 0.84 }] },
+            { id: "pC", stem: "piano", pan: 0,    gain: 0.92, reverbSend: 0.1, events: [{ beat: 1.4, durBeats: 1.15, notes: ["C4", "E4", "G4"], vel: 0.84 }] },
+            { id: "pR", stem: "piano", pan: 0.9,  gain: 0.92, reverbSend: 0.1, events: [{ beat: 2.8, durBeats: 1.35, notes: ["C4", "E4", "G4"], vel: 0.84 }] }
+          ]
+        });
+      } else if (kind === "depth-dry") {
+        audioEngine.playSoundstageMix({
+          bpm: 96,
+          durationSec: 2.6,
+          tracks: [
+            {
+              id: "dryLead", stem: "piano", pan: 0, gain: 1.05, reverbSend: 0,
+              events: [
+                { beat: 0, durBeats: 0.65, notes: ["C4", "E4", "G4"], vel: 0.9 },
+                { beat: 1.0, durBeats: 0.65, notes: ["D4", "G4", "B4"], vel: 0.9 },
+                { beat: 2.0, durBeats: 1.1, notes: ["E4", "G4", "C5"], vel: 0.92 }
+              ]
+            }
+          ]
+        });
+      } else if (kind === "depth-wet") {
+        audioEngine.playSoundstageMix({
+          bpm: 96,
+          durationSec: 3.1,
+          tracks: [
+            {
+              id: "wetLead", stem: "piano", pan: 0, gain: 0.52, reverbSend: 0.85,
+              events: [
+                { beat: 0, durBeats: 0.75, notes: ["C4", "E4", "G4"], vel: 0.65 },
+                { beat: 1.0, durBeats: 0.75, notes: ["D4", "G4", "B4"], vel: 0.65 },
+                { beat: 2.0, durBeats: 1.25, notes: ["E4", "G4", "C5"], vel: 0.68 }
+              ]
+            }
+          ]
+        });
+      }
+    });
+  });
+}
+
+function bindKnowledgeTabAndMelodyButtons(rootEl) {
   // Tab-Beispiele: Die Markierung folgt dem Ton, ein zweiter Tipp hält an
   rootEl.querySelectorAll("[data-play-tab]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -2116,7 +2349,9 @@ function bindKnowledgeAudioButtons(rootEl) {
       }
     });
   });
+}
 
+function bindKnowledgeCounterpointButtons(rootEl) {
   // Kontrapunkt- & Stimmführungs-Hörbeispiele im Wissensmodul Kontrapunkt
   rootEl.querySelectorAll("[data-play-counterpoint-demo]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -2317,200 +2552,9 @@ function bindKnowledgeAudioButtons(rootEl) {
       }
     });
   });
+}
 
-  // Intonations-Hörbeispiele im Wissensmodul Intonation (exakte Frequenzen ohne Chorus)
-  rootEl.querySelectorAll("[data-play-intonation-demo]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const kind = btn.dataset.playIntonationDemo;
-      const currentId = audioEngine.playbackId;
-      // Bezugs-Grundton C3 nach aktuellem Kammerton (Standard A4 = 440 Hz → C3 ≈ 130,81 Hz)
-      const a4 = typeof getIntonationA4Hz === "function" ? getIntonationA4Hz() : 440;
-      const root = a4 * Math.pow(2, (48 - 69) / 12);
-      const oct = root * 2;
-      const fifth = root * 1.5;
-      const drone = [root, fifth, oct];
-      const shift = (hz, cents) => hz * Math.pow(2, cents / 1200);
-
-      if (kind === "flat-25") {
-        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct, -25), refDurSec: 2.7, targetDelaySec: 0.45, targetDurSec: 2.0 });
-      } else if (kind === "clean-unison") {
-        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct, refDurSec: 2.7, targetDelaySec: 0.45, targetDurSec: 2.0 });
-      } else if (kind === "sharp-25") {
-        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct, 25), refDurSec: 2.7, targetDelaySec: 0.45, targetDurSec: 2.0 });
-      } else if (kind === "beat-30") {
-        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct * 1.5, 30), refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
-      } else if (kind === "beat-10") {
-        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct * 1.5, 10), refDurSec: 3.1, targetDelaySec: 0.35, targetDurSec: 2.5 });
-      } else if (kind === "beat-0") {
-        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct * 1.5, refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
-      } else if (kind === "m3-et") {
-        audioEngine.playIntonationCue({ refFreqs: [root, oct], targetHz: oct * Math.pow(2, 4 / 12), refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
-      } else if (kind === "m3-just") {
-        audioEngine.playIntonationCue({ refFreqs: [root, oct], targetHz: oct * (5 / 4), refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
-      } else if (kind === "chord-compare") {
-        // Erst gleichstufiger Dur-Akkord (Terz +13,7 ct), dann rein gestimmter Dur-Akkord (5:4)
-        const etChord = [root, root * Math.pow(2, 7 / 12), oct, oct * Math.pow(2, 4 / 12)];
-        const justChord = [root, fifth, oct, oct * (5 / 4)];
-        audioEngine.playIntonationCue({ refFreqs: etChord, refDurSec: 1.9 });
-        audioEngine.registerTimer(() => {
-          if (audioEngine.playbackId !== currentId) return;
-          audioEngine.playIntonationCue({ refFreqs: justChord, refDurSec: 2.3 });
-        }, 2150);
-      } else if (kind === "chord-sharp") {
-        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct * (5 / 4), 18), refDurSec: 2.8, targetDelaySec: 0.4, targetDurSec: 2.1 });
-      } else if (kind === "chord-just") {
-        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct * (5 / 4), refDurSec: 2.8, targetDelaySec: 0.4, targetDurSec: 2.1 });
-      } else if (kind === "minor-chord-just") {
-        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct * (6 / 5), refDurSec: 2.8, targetDelaySec: 0.4, targetDurSec: 2.1 });
-      }
-    });
-  });
-
-  // Stereo-, Panorama- und Tiefenstaffelungs-Demos im Wissensmodul Produktion
-  rootEl.querySelectorAll("[data-play-prod-demo]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const kind = btn.dataset.playProdDemo;
-      if (typeof audioEngine.playSoundstageMix !== "function") return;
-
-      const buildBandMix = (guitarPan, pianoPan) => ({
-        bpm: 104,
-        durationSec: 3.4,
-        tracks: [
-          {
-            id: "kick", stem: "percussion", pan: 0, gain: 0.82, reverbSend: 0.02,
-            events: [
-              { beat: 0, durBeats: 0.5, percKind: "kick", vel: 0.9 },
-              { beat: 1, durBeats: 0.4, percKind: "hat", vel: 0.45 },
-              { beat: 2, durBeats: 0.5, percKind: "snare", vel: 0.8 },
-              { beat: 3, durBeats: 0.4, percKind: "hat", vel: 0.45 },
-              { beat: 4, durBeats: 0.5, percKind: "kick", vel: 0.9 },
-              { beat: 5, durBeats: 0.4, percKind: "hat", vel: 0.45 },
-              { beat: 6, durBeats: 0.5, percKind: "snare", vel: 0.82 }
-            ]
-          },
-          {
-            id: "bass", stem: "bass", pan: 0, gain: 0.88, reverbSend: 0.03,
-            events: [
-              { beat: 0, durBeats: 1.9, notes: ["C2"], vel: 0.86 },
-              { beat: 2, durBeats: 1.9, notes: ["G2"], vel: 0.84 },
-              { beat: 4, durBeats: 1.9, notes: ["A2"], vel: 0.86 },
-              { beat: 6, durBeats: 1.6, notes: ["F2"], vel: 0.86 }
-            ]
-          },
-          {
-            id: "guitar", stem: "guitar", pan: guitarPan, gain: 0.86, reverbSend: 0.14,
-            events: [
-              { beat: 0, durBeats: 1.8, notes: ["C4", "E4", "G4"], bassNote: "C3", guitarVoicing: true, vel: 0.78 },
-              { beat: 2, durBeats: 1.8, notes: ["G3", "B3", "D4"], bassNote: "G2", guitarVoicing: true, vel: 0.76 },
-              { beat: 4, durBeats: 1.8, notes: ["A3", "C4", "E4"], bassNote: "A2", guitarVoicing: true, vel: 0.78 },
-              { beat: 6, durBeats: 1.6, notes: ["F3", "A3", "C4"], bassNote: "F2", guitarVoicing: true, vel: 0.78 }
-            ]
-          },
-          {
-            id: "piano", stem: "piano", pan: pianoPan, gain: 0.82, reverbSend: 0.16,
-            events: [
-              { beat: 0.5, durBeats: 0.8, notes: ["E5"], vel: 0.78 },
-              { beat: 1.5, durBeats: 0.8, notes: ["G5"], vel: 0.8 },
-              { beat: 2.5, durBeats: 1.2, notes: ["D5"], vel: 0.76 },
-              { beat: 4.5, durBeats: 0.8, notes: ["E5"], vel: 0.8 },
-              { beat: 5.5, durBeats: 0.8, notes: ["C5"], vel: 0.78 },
-              { beat: 6.5, durBeats: 1.1, notes: ["A4"], vel: 0.76 }
-            ]
-          }
-        ]
-      });
-
-      if (kind === "mono-mix") {
-        audioEngine.playSoundstageMix(buildBandMix(0, 0));
-      } else if (kind === "stereo-mix") {
-        audioEngine.playSoundstageMix(buildBandMix(-0.78, 0.76));
-      } else if (kind === "pan-sweep") {
-        audioEngine.playSoundstageMix({
-          bpm: 100,
-          durationSec: 2.8,
-          tracks: [
-            { id: "pL", stem: "piano", pan: -0.9, gain: 0.92, reverbSend: 0.1, events: [{ beat: 0, durBeats: 1.15, notes: ["C4", "E4", "G4"], vel: 0.84 }] },
-            { id: "pC", stem: "piano", pan: 0,    gain: 0.92, reverbSend: 0.1, events: [{ beat: 1.4, durBeats: 1.15, notes: ["C4", "E4", "G4"], vel: 0.84 }] },
-            { id: "pR", stem: "piano", pan: 0.9,  gain: 0.92, reverbSend: 0.1, events: [{ beat: 2.8, durBeats: 1.35, notes: ["C4", "E4", "G4"], vel: 0.84 }] }
-          ]
-        });
-      } else if (kind === "depth-dry") {
-        audioEngine.playSoundstageMix({
-          bpm: 96,
-          durationSec: 2.6,
-          tracks: [
-            {
-              id: "dryLead", stem: "piano", pan: 0, gain: 1.05, reverbSend: 0,
-              events: [
-                { beat: 0, durBeats: 0.65, notes: ["C4", "E4", "G4"], vel: 0.9 },
-                { beat: 1.0, durBeats: 0.65, notes: ["D4", "G4", "B4"], vel: 0.9 },
-                { beat: 2.0, durBeats: 1.1, notes: ["E4", "G4", "C5"], vel: 0.92 }
-              ]
-            }
-          ]
-        });
-      } else if (kind === "depth-wet") {
-        audioEngine.playSoundstageMix({
-          bpm: 96,
-          durationSec: 3.1,
-          tracks: [
-            {
-              id: "wetLead", stem: "piano", pan: 0, gain: 0.52, reverbSend: 0.85,
-              events: [
-                { beat: 0, durBeats: 0.75, notes: ["C4", "E4", "G4"], vel: 0.65 },
-                { beat: 1.0, durBeats: 0.75, notes: ["D4", "G4", "B4"], vel: 0.65 },
-                { beat: 2.0, durBeats: 1.25, notes: ["E4", "G4", "C5"], vel: 0.68 }
-              ]
-            }
-          ]
-        });
-      }
-    });
-  });
-
-  // Charakter-Wendung eines Modus über liegendem Grundton (wie „Charakterton & Klangfarbe“)
-  rootEl.querySelectorAll("[data-play-mode-turn]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const modeDef = typeof MODES_TRAINING_DATA !== "undefined" ? MODES_TRAINING_DATA[btn.dataset.playModeTurn] : null;
-      const offsets = modeDef?.charTurn || modeDef?.intervals;
-      if (!offsets?.length) return;
-      const currentId = audioEngine.playbackId;
-      const stepMs = 420;
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      audioEngine.playStep([], (offsets.length * stepMs + 900) / 1000, "C3", "cadence", { atTime: baseAt, legato: false });
-      offsets.forEach((semi, idx) => {
-        const delayMs = idx * stepMs;
-        const isLast = idx === offsets.length - 1;
-        audioEngine.registerTimer(() => {
-          if (audioEngine.playbackId !== currentId) return;
-          audioEngine.playStep([midiToNote(60 + semi)], isLast ? 1.0 : (stepMs / 1000) * 1.08, null, "interval", {
-            atTime: baseAt + delayMs / 1000,
-            legato: "melody"
-          });
-        }, Math.max(0, delayMs - 85));
-      });
-    });
-  });
-
-  rootEl.querySelectorAll("[data-jump-ref]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const refKey = btn.dataset.jumpRef;
-      if (!refKey) return;
-      const detailEl = document.getElementById("viewKnowledgeDetail");
-      if (detailEl && typeof detailEl.scrollTop === "number") detailEl.scrollTop = 0;
-      openKnowledgeRef(refKey);
-    });
-  });
-
+function bindKnowledgeIntervalAndNoteButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-int-asc]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
@@ -2721,352 +2765,392 @@ function bindKnowledgeAudioButtons(rootEl) {
       });
     });
   });
+}
 
+function playKnowledgeCultureCustomDemo(type) {
+  const playMicroSteps = (steps, oscType = "triangle", lvl = 0.24) => {
+    steps.forEach(s => {
+      audioEngine.registerTimer(() => {
+        audioEngine.playFrequencies(
+          Array.isArray(s.f) ? s.f : [s.f],
+          s.dur || 0.52,
+          s.osc || oscType,
+          s.lvl || lvl
+        );
+      }, s.ms);
+    });
+  };
+  if (type === "culture-maqam-rast") {
+    // Grundton-Bordun C3 + Maqam Rast auf C mit echten 3/4-Tönen (Eb+ ~350 ct = 320.24 Hz, Bb+ ~1050 ct = 479.82 Hz)
+    audioEngine.playFrequencies([130.81], 5.6, "triangle", 0.12);
+    playMicroSteps([
+      { ms: 0,    f: 261.63, dur: 0.55 }, // C4 (Rast)
+      { ms: 380,  f: 293.66, dur: 0.42 }, // D4 (Dukah)
+      { ms: 760,  f: 320.24, dur: 0.62 }, // Eb+ (Sikah ~350 ct)
+      { ms: 1220, f: 349.23, dur: 0.42 }, // F4 (Jaharkah)
+      { ms: 1600, f: 392.00, dur: 0.45 }, // G4 (Nawa)
+      { ms: 1980, f: 440.00, dur: 0.42 }, // A4 (Husayni)
+      { ms: 2360, f: 479.82, dur: 0.55 }, // Bb+ (~1050 ct)
+      { ms: 2780, f: 523.25, dur: 0.68 }, // C5 (Kardan)
+      { ms: 3400, f: 392.00, dur: 0.36 }, // G4
+      { ms: 3740, f: 349.23, dur: 0.36 }, // F4
+      { ms: 4080, f: 320.24, dur: 0.55 }, // Eb+ (neutral 3rd)
+      { ms: 4540, f: 293.66, dur: 0.38 }, // D4
+      { ms: 4920, f: 261.63, dur: 0.95 }  // C4
+    ], "triangle", 0.25);
+  } else if (type === "culture-maqam-contrast") {
+    // Direkter Vergleich über C: 1) Westliche Durterz (400 ct), 2) Arabische neutrale Terz Eb+ (350 ct), 3) Westliche Mollterz (300 ct)
+    playMicroSteps([
+      { ms: 0,    f: [130.81, 261.63, 329.63], dur: 1.05, lvl: 0.26 },
+      { ms: 1350, f: [130.81, 261.63, 320.24], dur: 1.15, lvl: 0.26 },
+      { ms: 2800, f: [130.81, 261.63, 311.13], dur: 1.05, lvl: 0.26 }
+    ], "triangle", 0.26);
+  } else if (type === "culture-maqam-bayati") {
+    // Maqam Bayati auf D4 mit ~150-ct-Sekunde Eb+ (320.24 Hz über 293.66 Hz)
+    audioEngine.playFrequencies([146.83], 3.9, "triangle", 0.12);
+    playMicroSteps([
+      { ms: 0,    f: 293.66, dur: 0.48 },
+      { ms: 380,  f: 320.24, dur: 0.55 },
+      { ms: 820,  f: 349.23, dur: 0.42 },
+      { ms: 1220, f: 392.00, dur: 0.58 },
+      { ms: 1760, f: 349.23, dur: 0.38 },
+      { ms: 2140, f: 320.24, dur: 0.62 },
+      { ms: 2680, f: 293.66, dur: 0.95 }
+    ], "triangle", 0.25);
+  } else if (type === "culture-raga-bhairav") {
+    // Tanpura-Drone C3 + G3 unter Raga Bhairav in reiner 22-Shruti-Intonation (Ati-Komal Re 275.62 Hz, Ga 5:4, Ma 4:3, Pa 3:2, Komal Dha 413.43 Hz, Ni 15:8)
+    audioEngine.playFrequencies([130.81, 196.22], 5.9, "triangle", 0.14);
+    playMicroSteps([
+      { ms: 250,  f: 261.63, dur: 0.45 }, // Sa
+      { ms: 650,  f: 275.62, dur: 0.55 }, // Komal Re (256:243)
+      { ms: 1120, f: 327.03, dur: 0.45 }, // Shuddha Ga (5:4)
+      { ms: 1520, f: 348.83, dur: 0.42 }, // Shuddha Ma (4:3)
+      { ms: 1920, f: 392.44, dur: 0.52 }, // Pa (3:2)
+      { ms: 2400, f: 413.43, dur: 0.52 }, // Komal Dha
+      { ms: 2860, f: 490.55, dur: 0.42 }, // Shuddha Ni (15:8)
+      { ms: 3260, f: 523.25, dur: 0.65 }, // Tar Sa
+      { ms: 3880, f: 413.43, dur: 0.42 }, // Komal Dha
+      { ms: 4280, f: 392.44, dur: 0.42 }, // Pa
+      { ms: 4680, f: 327.03, dur: 0.42 }, // Ga
+      { ms: 5060, f: 275.62, dur: 0.48 }, // Komal Re
+      { ms: 5480, f: 261.63, dur: 0.95 }  // Sa
+    ], "triangle", 0.24);
+  } else if (type === "culture-gamelan-slendro") {
+    // Indonesisches Slendro: ~5 gleichmäßige 240-Cent-Stufen pro Oktave
+    playMicroSteps([
+      { ms: 0,    f: 261.63, dur: 0.55 },
+      { ms: 400,  f: 300.53, dur: 0.55 },
+      { ms: 800,  f: 345.21, dur: 0.55 },
+      { ms: 1200, f: 396.54, dur: 0.55 },
+      { ms: 1600, f: 455.50, dur: 0.55 },
+      { ms: 2000, f: 523.25, dur: 0.65 },
+      { ms: 2560, f: 455.50, dur: 0.45 },
+      { ms: 2940, f: 396.54, dur: 0.45 },
+      { ms: 3320, f: 345.21, dur: 0.50 },
+      { ms: 3740, f: 261.63, dur: 0.85 }
+    ], "sine", 0.26);
+  } else if (type === "culture-gamelan-ombak") {
+    // Gamelan Ombak ("Welle"): paarweise ~7 Hz verstimmte Bronzeklänge erzeugen Schwebung
+    playMicroSteps([
+      { ms: 0,    f: [392.00, 399.00], dur: 1.55, osc: "sine", lvl: 0.27 },
+      { ms: 1450, f: [440.00, 447.00], dur: 1.55, osc: "sine", lvl: 0.27 },
+      { ms: 2900, f: [523.25, 530.25], dur: 1.85, osc: "sine", lvl: 0.27 }
+    ], "sine", 0.27);
+  } else if (type === "culture-westafrica-poly") {
+    // 12/8 Standard-Glocken-Timeline (0,2,4,5,7,9,11) + 4-Beat-Fuss-Puls (0,3,6,9) + 3-Cross-Claps (0,4,8)
+    const stepMs = 175;
+    const evts = [];
+    for (let bar = 0; bar < 2; bar++) {
+      const offset = bar * 12 * stepMs;
+      [0, 2, 4, 5, 7, 9, 11].forEach(p => evts.push([offset + p * stepMs, "cowbell", p === 0 ? 0.82 : 0.62]));
+      [0, 3, 6, 9].forEach(p => evts.push([offset + p * stepMs, "kick", p === 0 ? 0.92 : 0.72]));
+      [0, 4, 8].forEach(p => evts.push([offset + p * stepMs, "snare", 0.58]));
+    }
+    audioEngine.playRhythmSequence(evts);
+    [
+      { ms: 0,              n: ["C4"] },
+      { ms: 4 * stepMs,     n: ["E4"] },
+      { ms: 7 * stepMs,     n: ["G4"] },
+      { ms: 12 * stepMs,    n: ["A4"] },
+      { ms: 16 * stepMs,    n: ["G4"] },
+      { ms: 19 * stepMs,    n: ["E4"] },
+      { ms: 21 * stepMs,    n: ["C4", "G4"] }
+    ].forEach(m => {
+      audioEngine.registerTimer(() => {
+        audioEngine.playStep(m.n, 0.34, null, "interval");
+      }, m.ms);
+    });
+  }
+}
+
+function playKnowledgeHarmonicCustomDemo(type) {
+  if (type === "scale-unresolved") {
+    const notes = ["C4", "D4", "E4", "F4", "G4", "A4", "B4"];
+    const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+    notes.forEach((n, i) => {
+      const delayMs = i * 380;
+      audioEngine.registerTimer(() => {
+        audioEngine.playStep([n], i === 6 ? 1.3 : 0.41, null, "interval", {
+          atTime: baseAt + delayMs / 1000,
+          legato: "melody"
+        });
+      }, Math.max(0, delayMs - 85));
+    });
+  } else if (type === "leading-tone") {
+    audioEngine.playStep(["B4"], 0.7, "G2", "cadence");
+    audioEngine.registerTimer(() => {
+      audioEngine.playStep(["C5"], 1.2, "C3", "cadence");
+    }, 750);
+  } else if (type === "tritone-collapse") {
+    audioEngine.playStep(["F4", "B4"], 0.95, "G2", "cadence");
+    audioEngine.registerTimer(() => {
+      audioEngine.playStep(["E4", "C5"], 1.3, "C3", "cadence");
+    }, 1000);
+  } else if (type === "plagal-major") {
+    const seq = [
+      { notes: ["C4", "E4", "G4"], bass: "C3" },
+      { notes: ["F4", "A4", "C5"], bass: "F2" },
+      { notes: ["C4", "E4", "G4"], bass: "C3" }
+    ];
+    seq.forEach((s, i) => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, 1.0, s.bass, "cadence"), i * 1050);
+    });
+  } else if (type === "plagal-minor") {
+    const seq = [
+      { notes: ["C4", "E4", "G4"], bass: "C3" },
+      { notes: ["F4", "A4", "C5"], bass: "F2" },
+      { notes: ["F4", "G#4", "C5"], bass: "F2" },
+      { notes: ["C4", "E4", "G4"], bass: "C3" }
+    ];
+    seq.forEach((s, i) => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, 1.0, s.bass, "cadence"), i * 1050);
+    });
+  } else if (type === "overtone-series") {
+    const overtones = ["C2", "C3", "G3", "C4", "E4", "G4", "A#4", "C5"];
+    overtones.forEach((n, i) => {
+      audioEngine.registerTimer(() => {
+        audioEngine.playStep([n], 0.55, i === 0 ? "C2" : null, "interval");
+      }, i * 480);
+    });
+  } else if (type === "context-c") {
+    const cMaj = buildChordNotes(60, HARMONIC_DATA.degrees["I"]);
+    audioEngine.playStep(cMaj.chordNotes, 0.9, cMaj.bassNote, "cadence");
+    audioEngine.registerTimer(() => audioEngine.playStep(["E4"], 1.2, null, "interval"), 1000);
+  } else if (type === "context-f") {
+    const fMaj = buildChordNotes(65, HARMONIC_DATA.degrees["I"]);
+    audioEngine.playStep(fMaj.chordNotes, 0.9, fMaj.bassNote, "cadence");
+    audioEngine.registerTimer(() => audioEngine.playStep(["E4"], 1.2, null, "interval"), 1000);
+  } else if (type === "isol-maj7") {
+    audioEngine.playStep(["C4", "B4"], 1.45, null, "interval");
+  } else if (type === "chord-maj7") {
+    audioEngine.playStep(["C4", "E4", "G4", "B4"], 1.75, "C3", "cadence");
+  } else if (type === "key-variant") {
+    const seq = [
+      { notes: ["C4", "E4", "G4"], bass: "C3" },
+      { notes: ["G3", "B3", "D4"], bass: "G2" },
+      { notes: ["C4", "Eb4", "G4"], bass: "C3" },
+      { notes: ["G3", "B3", "D4"], bass: "G2" }
+    ];
+    seq.forEach((s, i) => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, 0.9, s.bass, "cadence"), i * 850);
+    });
+  } else if (type === "key-mediant") {
+    const seq = [
+      { notes: ["C4", "E4", "G4"], bass: "C3" },
+      { notes: ["Ab3", "C4", "Eb4"], bass: "Ab2" },
+      { notes: ["C4", "E4", "G4"], bass: "C3" }
+    ];
+    seq.forEach((s, i) => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, 1.0, s.bass, "cadence"), i * 950);
+    });
+  } else if (type === "sp-drone") {
+    audioEngine.playStep(["C3", "G3"], 3.8, "C2", "cadence");
+    const mel = ["E4", "G4", "A4", "G4", "E4", "C4"];
+    mel.forEach((n, idx) => {
+      audioEngine.registerTimer(() => {
+        audioEngine.playStep([n], idx === mel.length - 1 ? 1.0 : 0.45, null, "cadence");
+      }, 500 + idx * 520);
+    });
+  } else if (type === "sp-syncopation") {
+    const beatMs = 620;
+    const clickEvts = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [
+      i * beatMs,
+      i % 4 === 0 ? "accent" : "tick",
+      i % 4 === 0 ? 0.9 : 0.65
+    ]);
+    audioEngine.playRhythmSequence(clickEvts);
+    // Gesangseinsatz bewusst vorgezogen auf "und" (zwischen den Schlägen)
+    [
+      { ms: Math.round(beatMs * 3.5), notes: ["E4"], dur: 0.35 },
+      { ms: Math.round(beatMs * 4.5), notes: ["G4"], dur: 0.45 },
+      { ms: Math.round(beatMs * 5.5), notes: ["F4"], dur: 0.35 },
+      { ms: Math.round(beatMs * 6.0), notes: ["E4"], dur: 0.65 }
+    ].forEach(step => {
+      audioEngine.registerTimer(() => {
+        audioEngine.playStep(step.notes, step.dur, null, "cadence");
+      }, step.ms);
+    });
+  } else if (type === "sp-poly") {
+    const prog = [
+      { bass: "C2", top: ["G4"] },
+      { bass: "F2", top: ["G4"] },
+      { bass: "G2", top: ["G4"] },
+      { bass: "C2", top: ["G4"] }
+    ];
+    prog.forEach((s, idx) => {
+      audioEngine.registerTimer(() => {
+        audioEngine.playStep(s.top, 0.85, s.bass, "cadence");
+      }, idx * 920);
+    });
+  } else if (type === "talk-dense") {
+    audioEngine.playStep(["C3", "D3", "E3", "G3", "A3"], 1.55, "C3", "cadence");
+  } else if (type === "talk-open") {
+    audioEngine.playStep(["C3", "G3", "D4", "A4", "E5"], 1.85, "C2", "cadence");
+  } else if (type === "talk-warm") {
+    audioEngine.playStep(["F3", "A3", "C4", "E4"], 2.0, "F2", "cadence");
+  } else if (type === "talk-sharp") {
+    ["E5", "B5", "F5", "C6"].forEach((n, idx) => {
+      audioEngine.registerTimer(() => {
+        audioEngine.playStep([n], 0.16, null, "interval");
+      }, idx * 170);
+    });
+  } else if (type === "talk-drive") {
+    const driveEvts = [
+      [0, "kick", 0.92], [180, "hat", 0.55], [360, "snare", 0.85], [540, "hat", 0.55],
+      [720, "kick", 0.92], [900, "hat", 0.58], [1080, "snare", 0.88], [1260, "kick", 0.72], [1440, "hat", 0.65]
+    ];
+    audioEngine.playRhythmSequence(driveEvts);
+    [
+      { ms: 0, n: "C3" }, { ms: 360, n: "Eb3" }, { ms: 720, n: "G3" }, { ms: 1080, n: "Bb3" }, { ms: 1440, n: "C4" }
+    ].forEach(p => {
+      audioEngine.registerTimer(() => {
+        audioEngine.playStep([p.n], 0.22, null, "interval");
+      }, p.ms);
+    });
+  } else if (type === "talk-float") {
+    audioEngine.playStep(["D4", "A4", "E5"], 1.75, null, "cadence");
+    audioEngine.registerTimer(() => {
+      audioEngine.playStep(["C4", "G4", "D5"], 1.95, null, "cadence");
+    }, 1250);
+  } else if (type === "arr-sketch") {
+    // Nackte Skizze: nur einzelne Melodie + trockener Grundton
+    const steps = [
+      { ms: 0,    notes: ["E4"], bass: "C2", dur: 0.75 },
+      { ms: 850,  notes: ["G4"], bass: null, dur: 0.75 },
+      { ms: 1700, notes: ["A4"], bass: "F2", dur: 0.75 },
+      { ms: 2550, notes: ["G4"], bass: "G2", dur: 1.15 }
+    ];
+    steps.forEach(s => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "interval"), s.ms);
+    });
+  } else if (type === "arr-full-layers") {
+    // Volles 4-Schichten-Arrangement: Groove + Bass + Harmonie-Polster + Melodie & Antwort-Fill
+    const grooveEvts = [
+      [0, "kick", 0.85], [425, "hat", 0.45], [850, "snare", 0.78], [1275, "hat", 0.45],
+      [1700, "kick", 0.85], [2125, "hat", 0.45], [2550, "snare", 0.8], [2975, "hat", 0.5]
+    ];
+    audioEngine.playRhythmSequence(grooveEvts);
+    const steps = [
+      { ms: 0,    notes: ["G3", "C4", "E4", "E5"], bass: "C2", dur: 0.82 },
+      { ms: 850,  notes: ["G3", "B3", "D4", "G5"], bass: "E2", dur: 0.82 },
+      { ms: 1700, notes: ["A3", "C4", "F4", "A5"], bass: "F2", dur: 0.82 },
+      { ms: 2550, notes: ["G3", "C4", "D4", "G5"], bass: "G2", dur: 0.52 },
+      { ms: 3000, notes: ["G3", "B3", "D4", "F5"], bass: null, dur: 0.65 }
+    ];
+    steps.forEach(s => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
+    });
+  } else if (type === "arr-voicing-muddy") {
+    // Matschiges Voicing: enge Terzen tief im Bassregister (C2-E2-G2-B2-C3)
+    audioEngine.playStep(["C2", "E2", "G2", "B2", "C3"], 1.9, "C2", "cadence");
+  } else if (type === "arr-voicing-open") {
+    // Offenes Studio-Voicing: Oktave/Quinte unten, warme Terz & Septime luftig oben (C2-G2-E3-B3-D4-G4)
+    audioEngine.playStep(["G3", "E4", "B4", "D5", "G5"], 2.1, "C2", "cadence");
+  } else if (type === "arr-call-response") {
+    // Call & Response: Melodie ruft (Takt 1), Begleit-Lick antwortet in der Gesangspause (Takt 2)
+    [
+      { ms: 0,    notes: ["E5"], bass: "C3", dur: 0.42 },
+      { ms: 440,  notes: ["G5"], bass: null, dur: 0.42 },
+      { ms: 880,  notes: ["A5"], bass: "F2", dur: 0.85 },
+      // Antwort-Lick in der tieferen Lage während die Hauptstimme pausiert:
+      { ms: 1850, notes: ["C4", "E4"], bass: null, dur: 0.32 },
+      { ms: 2200, notes: ["D4", "F4"], bass: null, dur: 0.32 },
+      { ms: 2550, notes: ["E4", "G4"], bass: "C3", dur: 0.95 }
+    ].forEach(s => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
+    });
+  } else if (type === "arr-counterpoint") {
+    // Gegenläufiger Kontrapunkt: Obere Melodie steigt (C5 -> D5 -> E5 -> G5), untere Gegenstimme fällt (E4 -> D4 -> C4 -> B3)
+    [
+      { ms: 0,    notes: ["E4", "C5"], bass: "C3", dur: 0.72 },
+      { ms: 780,  notes: ["D4", "D5"], bass: "B2", dur: 0.72 },
+      { ms: 1560, notes: ["C4", "E5"], bass: "A2", dur: 0.72 },
+      { ms: 2340, notes: ["B3", "G5"], bass: "G2", dur: 1.15 }
+    ].forEach(s => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
+    });
+  } else if (type === "arr-reharm-plain") {
+    // Dieselbe Melodie (E5 - D5 - C5) über schlichten Grunddreiklängen (C - G - C)
+    [
+      { ms: 0,    notes: ["G3", "C4", "E5"], bass: "C3", dur: 0.9 },
+      { ms: 980,  notes: ["G3", "B3", "D5"], bass: "G2", dur: 0.9 },
+      { ms: 1960, notes: ["E3", "G3", "C5"], bass: "C3", dur: 1.35 }
+    ].forEach(s => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
+    });
+  } else if (type === "arr-reharm-cinema") {
+    // Exakt dieselbe Melodie (E5 - D5 - C5) über cineastischer Reharmonisation (Fmaj7 - Fm6 - Am9)
+    [
+      { ms: 0,    notes: ["A3", "C4", "E4", "E5"], bass: "F2", dur: 0.95 },
+      { ms: 1020, notes: ["Ab3", "C4", "D4", "D5"], bass: "F2", dur: 0.95 },
+      { ms: 2040, notes: ["G3", "B3", "E4", "C5"], bass: "A2", dur: 1.45 }
+    ].forEach(s => {
+      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
+    });
+  }
+}
+
+function bindKnowledgeCustomDemoButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-custom]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
       if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const type = btn.dataset.playCustom;
-
-      if (type === "scale-unresolved") {
-        const notes = ["C4", "D4", "E4", "F4", "G4", "A4", "B4"];
-        const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-        notes.forEach((n, i) => {
-          const delayMs = i * 380;
-          audioEngine.registerTimer(() => {
-            audioEngine.playStep([n], i === 6 ? 1.3 : 0.41, null, "interval", {
-              atTime: baseAt + delayMs / 1000,
-              legato: "melody"
-            });
-          }, Math.max(0, delayMs - 85));
-        });
-      } else if (type === "leading-tone") {
-        audioEngine.playStep(["B4"], 0.7, "G2", "cadence");
-        audioEngine.registerTimer(() => {
-          audioEngine.playStep(["C5"], 1.2, "C3", "cadence");
-        }, 750);
-      } else if (type === "tritone-collapse") {
-        audioEngine.playStep(["F4", "B4"], 0.95, "G2", "cadence");
-        audioEngine.registerTimer(() => {
-          audioEngine.playStep(["E4", "C5"], 1.3, "C3", "cadence");
-        }, 1000);
-      } else if (type === "plagal-major") {
-        const seq = [
-          { notes: ["C4", "E4", "G4"], bass: "C3" },
-          { notes: ["F4", "A4", "C5"], bass: "F2" },
-          { notes: ["C4", "E4", "G4"], bass: "C3" }
-        ];
-        seq.forEach((s, i) => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, 1.0, s.bass, "cadence"), i * 1050);
-        });
-      } else if (type === "plagal-minor") {
-        const seq = [
-          { notes: ["C4", "E4", "G4"], bass: "C3" },
-          { notes: ["F4", "A4", "C5"], bass: "F2" },
-          { notes: ["F4", "G#4", "C5"], bass: "F2" },
-          { notes: ["C4", "E4", "G4"], bass: "C3" }
-        ];
-        seq.forEach((s, i) => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, 1.0, s.bass, "cadence"), i * 1050);
-        });
-      } else if (type === "overtone-series") {
-        const overtones = ["C2", "C3", "G3", "C4", "E4", "G4", "A#4", "C5"];
-        overtones.forEach((n, i) => {
-          audioEngine.registerTimer(() => {
-            audioEngine.playStep([n], 0.55, i === 0 ? "C2" : null, "interval");
-          }, i * 480);
-        });
-      } else if (type === "context-c") {
-        const cMaj = buildChordNotes(60, HARMONIC_DATA.degrees["I"]);
-        audioEngine.playStep(cMaj.chordNotes, 0.9, cMaj.bassNote, "cadence");
-        audioEngine.registerTimer(() => audioEngine.playStep(["E4"], 1.2, null, "interval"), 1000);
-      } else if (type === "context-f") {
-        const fMaj = buildChordNotes(65, HARMONIC_DATA.degrees["I"]);
-        audioEngine.playStep(fMaj.chordNotes, 0.9, fMaj.bassNote, "cadence");
-        audioEngine.registerTimer(() => audioEngine.playStep(["E4"], 1.2, null, "interval"), 1000);
-      } else if (type === "isol-maj7") {
-        audioEngine.playStep(["C4", "B4"], 1.45, null, "interval");
-      } else if (type === "chord-maj7") {
-        audioEngine.playStep(["C4", "E4", "G4", "B4"], 1.75, "C3", "cadence");
-      } else if (type === "key-variant") {
-        const seq = [
-          { notes: ["C4", "E4", "G4"], bass: "C3" },
-          { notes: ["G3", "B3", "D4"], bass: "G2" },
-          { notes: ["C4", "Eb4", "G4"], bass: "C3" },
-          { notes: ["G3", "B3", "D4"], bass: "G2" }
-        ];
-        seq.forEach((s, i) => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, 0.9, s.bass, "cadence"), i * 850);
-        });
-      } else if (type === "key-mediant") {
-        const seq = [
-          { notes: ["C4", "E4", "G4"], bass: "C3" },
-          { notes: ["Ab3", "C4", "Eb4"], bass: "Ab2" },
-          { notes: ["C4", "E4", "G4"], bass: "C3" }
-        ];
-        seq.forEach((s, i) => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, 1.0, s.bass, "cadence"), i * 950);
-        });
-      } else if (type === "sp-drone") {
-        audioEngine.playStep(["C3", "G3"], 3.8, "C2", "cadence");
-        const mel = ["E4", "G4", "A4", "G4", "E4", "C4"];
-        mel.forEach((n, idx) => {
-          audioEngine.registerTimer(() => {
-            audioEngine.playStep([n], idx === mel.length - 1 ? 1.0 : 0.45, null, "cadence");
-          }, 500 + idx * 520);
-        });
-      } else if (type === "sp-syncopation") {
-        const beatMs = 620;
-        const clickEvts = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [
-          i * beatMs,
-          i % 4 === 0 ? "accent" : "tick",
-          i % 4 === 0 ? 0.9 : 0.65
-        ]);
-        audioEngine.playRhythmSequence(clickEvts);
-        // Gesangseinsatz bewusst vorgezogen auf "und" (zwischen den Schlägen)
-        [
-          { ms: Math.round(beatMs * 3.5), notes: ["E4"], dur: 0.35 },
-          { ms: Math.round(beatMs * 4.5), notes: ["G4"], dur: 0.45 },
-          { ms: Math.round(beatMs * 5.5), notes: ["F4"], dur: 0.35 },
-          { ms: Math.round(beatMs * 6.0), notes: ["E4"], dur: 0.65 }
-        ].forEach(step => {
-          audioEngine.registerTimer(() => {
-            audioEngine.playStep(step.notes, step.dur, null, "cadence");
-          }, step.ms);
-        });
-      } else if (type === "sp-poly") {
-        const prog = [
-          { bass: "C2", top: ["G4"] },
-          { bass: "F2", top: ["G4"] },
-          { bass: "G2", top: ["G4"] },
-          { bass: "C2", top: ["G4"] }
-        ];
-        prog.forEach((s, idx) => {
-          audioEngine.registerTimer(() => {
-            audioEngine.playStep(s.top, 0.85, s.bass, "cadence");
-          }, idx * 920);
-        });
-      } else if (type === "talk-dense") {
-        audioEngine.playStep(["C3", "D3", "E3", "G3", "A3"], 1.55, "C3", "cadence");
-      } else if (type === "talk-open") {
-        audioEngine.playStep(["C3", "G3", "D4", "A4", "E5"], 1.85, "C2", "cadence");
-      } else if (type === "talk-warm") {
-        audioEngine.playStep(["F3", "A3", "C4", "E4"], 2.0, "F2", "cadence");
-      } else if (type === "talk-sharp") {
-        ["E5", "B5", "F5", "C6"].forEach((n, idx) => {
-          audioEngine.registerTimer(() => {
-            audioEngine.playStep([n], 0.16, null, "interval");
-          }, idx * 170);
-        });
-      } else if (type === "talk-drive") {
-        const driveEvts = [
-          [0, "kick", 0.92], [180, "hat", 0.55], [360, "snare", 0.85], [540, "hat", 0.55],
-          [720, "kick", 0.92], [900, "hat", 0.58], [1080, "snare", 0.88], [1260, "kick", 0.72], [1440, "hat", 0.65]
-        ];
-        audioEngine.playRhythmSequence(driveEvts);
-        [
-          { ms: 0, n: "C3" }, { ms: 360, n: "Eb3" }, { ms: 720, n: "G3" }, { ms: 1080, n: "Bb3" }, { ms: 1440, n: "C4" }
-        ].forEach(p => {
-          audioEngine.registerTimer(() => {
-            audioEngine.playStep([p.n], 0.22, null, "interval");
-          }, p.ms);
-        });
-      } else if (type === "talk-float") {
-        audioEngine.playStep(["D4", "A4", "E5"], 1.75, null, "cadence");
-        audioEngine.registerTimer(() => {
-          audioEngine.playStep(["C4", "G4", "D5"], 1.95, null, "cadence");
-        }, 1250);
-      } else if (type === "arr-sketch") {
-        // Nackte Skizze: nur einzelne Melodie + trockener Grundton
-        const steps = [
-          { ms: 0,    notes: ["E4"], bass: "C2", dur: 0.75 },
-          { ms: 850,  notes: ["G4"], bass: null, dur: 0.75 },
-          { ms: 1700, notes: ["A4"], bass: "F2", dur: 0.75 },
-          { ms: 2550, notes: ["G4"], bass: "G2", dur: 1.15 }
-        ];
-        steps.forEach(s => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "interval"), s.ms);
-        });
-      } else if (type === "arr-full-layers") {
-        // Volles 4-Schichten-Arrangement: Groove + Bass + Harmonie-Polster + Melodie & Antwort-Fill
-        const grooveEvts = [
-          [0, "kick", 0.85], [425, "hat", 0.45], [850, "snare", 0.78], [1275, "hat", 0.45],
-          [1700, "kick", 0.85], [2125, "hat", 0.45], [2550, "snare", 0.8], [2975, "hat", 0.5]
-        ];
-        audioEngine.playRhythmSequence(grooveEvts);
-        const steps = [
-          { ms: 0,    notes: ["G3", "C4", "E4", "E5"], bass: "C2", dur: 0.82 },
-          { ms: 850,  notes: ["G3", "B3", "D4", "G5"], bass: "E2", dur: 0.82 },
-          { ms: 1700, notes: ["A3", "C4", "F4", "A5"], bass: "F2", dur: 0.82 },
-          { ms: 2550, notes: ["G3", "C4", "D4", "G5"], bass: "G2", dur: 0.52 },
-          { ms: 3000, notes: ["G3", "B3", "D4", "F5"], bass: null, dur: 0.65 }
-        ];
-        steps.forEach(s => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-        });
-      } else if (type === "arr-voicing-muddy") {
-        // Matschiges Voicing: enge Terzen tief im Bassregister (C2-E2-G2-B2-C3)
-        audioEngine.playStep(["C2", "E2", "G2", "B2", "C3"], 1.9, "C2", "cadence");
-      } else if (type === "arr-voicing-open") {
-        // Offenes Studio-Voicing: Oktave/Quinte unten, warme Terz & Septime luftig oben (C2-G2-E3-B3-D4-G4)
-        audioEngine.playStep(["G3", "E4", "B4", "D5", "G5"], 2.1, "C2", "cadence");
-      } else if (type === "arr-call-response") {
-        // Call & Response: Melodie ruft (Takt 1), Begleit-Lick antwortet in der Gesangspause (Takt 2)
-        [
-          { ms: 0,    notes: ["E5"], bass: "C3", dur: 0.42 },
-          { ms: 440,  notes: ["G5"], bass: null, dur: 0.42 },
-          { ms: 880,  notes: ["A5"], bass: "F2", dur: 0.85 },
-          // Antwort-Lick in der tieferen Lage während die Hauptstimme pausiert:
-          { ms: 1850, notes: ["C4", "E4"], bass: null, dur: 0.32 },
-          { ms: 2200, notes: ["D4", "F4"], bass: null, dur: 0.32 },
-          { ms: 2550, notes: ["E4", "G4"], bass: "C3", dur: 0.95 }
-        ].forEach(s => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-        });
-      } else if (type === "arr-counterpoint") {
-        // Gegenläufiger Kontrapunkt: Obere Melodie steigt (C5 -> D5 -> E5 -> G5), untere Gegenstimme fällt (E4 -> D4 -> C4 -> B3)
-        [
-          { ms: 0,    notes: ["E4", "C5"], bass: "C3", dur: 0.72 },
-          { ms: 780,  notes: ["D4", "D5"], bass: "B2", dur: 0.72 },
-          { ms: 1560, notes: ["C4", "E5"], bass: "A2", dur: 0.72 },
-          { ms: 2340, notes: ["B3", "G5"], bass: "G2", dur: 1.15 }
-        ].forEach(s => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-        });
-      } else if (type === "arr-reharm-plain") {
-        // Dieselbe Melodie (E5 - D5 - C5) über schlichten Grunddreiklängen (C - G - C)
-        [
-          { ms: 0,    notes: ["G3", "C4", "E5"], bass: "C3", dur: 0.9 },
-          { ms: 980,  notes: ["G3", "B3", "D5"], bass: "G2", dur: 0.9 },
-          { ms: 1960, notes: ["E3", "G3", "C5"], bass: "C3", dur: 1.35 }
-        ].forEach(s => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-        });
-      } else if (type === "arr-reharm-cinema") {
-        // Exakt dieselbe Melodie (E5 - D5 - C5) über cineastischer Reharmonisation (Fmaj7 - Fm6 - Am9)
-        [
-          { ms: 0,    notes: ["A3", "C4", "E4", "E5"], bass: "F2", dur: 0.95 },
-          { ms: 1020, notes: ["Ab3", "C4", "D4", "D5"], bass: "F2", dur: 0.95 },
-          { ms: 2040, notes: ["G3", "B3", "E4", "C5"], bass: "A2", dur: 1.45 }
-        ].forEach(s => {
-          audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-        });
-      } else if (type.startsWith("culture-")) {
-        const playMicroSteps = (steps, oscType = "triangle", lvl = 0.24) => {
-          steps.forEach(s => {
-            audioEngine.registerTimer(() => {
-              audioEngine.playFrequencies(
-                Array.isArray(s.f) ? s.f : [s.f],
-                s.dur || 0.52,
-                s.osc || oscType,
-                s.lvl || lvl
-              );
-            }, s.ms);
-          });
-        };
-        if (type === "culture-maqam-rast") {
-          // Grundton-Bordun C3 + Maqam Rast auf C mit echten 3/4-Tönen (Eb+ ~350 ct = 320.24 Hz, Bb+ ~1050 ct = 479.82 Hz)
-          audioEngine.playFrequencies([130.81], 5.6, "triangle", 0.12);
-          playMicroSteps([
-            { ms: 0,    f: 261.63, dur: 0.55 }, // C4 (Rast)
-            { ms: 380,  f: 293.66, dur: 0.42 }, // D4 (Dukah)
-            { ms: 760,  f: 320.24, dur: 0.62 }, // Eb+ (Sikah ~350 ct)
-            { ms: 1220, f: 349.23, dur: 0.42 }, // F4 (Jaharkah)
-            { ms: 1600, f: 392.00, dur: 0.45 }, // G4 (Nawa)
-            { ms: 1980, f: 440.00, dur: 0.42 }, // A4 (Husayni)
-            { ms: 2360, f: 479.82, dur: 0.55 }, // Bb+ (~1050 ct)
-            { ms: 2780, f: 523.25, dur: 0.68 }, // C5 (Kardan)
-            { ms: 3400, f: 392.00, dur: 0.36 }, // G4
-            { ms: 3740, f: 349.23, dur: 0.36 }, // F4
-            { ms: 4080, f: 320.24, dur: 0.55 }, // Eb+ (neutral 3rd)
-            { ms: 4540, f: 293.66, dur: 0.38 }, // D4
-            { ms: 4920, f: 261.63, dur: 0.95 }  // C4
-          ], "triangle", 0.25);
-        } else if (type === "culture-maqam-contrast") {
-          // Direkter Vergleich über C: 1) Westliche Durterz (400 ct), 2) Arabische neutrale Terz Eb+ (350 ct), 3) Westliche Mollterz (300 ct)
-          playMicroSteps([
-            { ms: 0,    f: [130.81, 261.63, 329.63], dur: 1.05, lvl: 0.26 },
-            { ms: 1350, f: [130.81, 261.63, 320.24], dur: 1.15, lvl: 0.26 },
-            { ms: 2800, f: [130.81, 261.63, 311.13], dur: 1.05, lvl: 0.26 }
-          ], "triangle", 0.26);
-        } else if (type === "culture-maqam-bayati") {
-          // Maqam Bayati auf D4 mit ~150-ct-Sekunde Eb+ (320.24 Hz über 293.66 Hz)
-          audioEngine.playFrequencies([146.83], 3.9, "triangle", 0.12);
-          playMicroSteps([
-            { ms: 0,    f: 293.66, dur: 0.48 },
-            { ms: 380,  f: 320.24, dur: 0.55 },
-            { ms: 820,  f: 349.23, dur: 0.42 },
-            { ms: 1220, f: 392.00, dur: 0.58 },
-            { ms: 1760, f: 349.23, dur: 0.38 },
-            { ms: 2140, f: 320.24, dur: 0.62 },
-            { ms: 2680, f: 293.66, dur: 0.95 }
-          ], "triangle", 0.25);
-        } else if (type === "culture-raga-bhairav") {
-          // Tanpura-Drone C3 + G3 unter Raga Bhairav in reiner 22-Shruti-Intonation (Ati-Komal Re 275.62 Hz, Ga 5:4, Ma 4:3, Pa 3:2, Komal Dha 413.43 Hz, Ni 15:8)
-          audioEngine.playFrequencies([130.81, 196.22], 5.9, "triangle", 0.14);
-          playMicroSteps([
-            { ms: 250,  f: 261.63, dur: 0.45 }, // Sa
-            { ms: 650,  f: 275.62, dur: 0.55 }, // Komal Re (256:243)
-            { ms: 1120, f: 327.03, dur: 0.45 }, // Shuddha Ga (5:4)
-            { ms: 1520, f: 348.83, dur: 0.42 }, // Shuddha Ma (4:3)
-            { ms: 1920, f: 392.44, dur: 0.52 }, // Pa (3:2)
-            { ms: 2400, f: 413.43, dur: 0.52 }, // Komal Dha
-            { ms: 2860, f: 490.55, dur: 0.42 }, // Shuddha Ni (15:8)
-            { ms: 3260, f: 523.25, dur: 0.65 }, // Tar Sa
-            { ms: 3880, f: 413.43, dur: 0.42 }, // Komal Dha
-            { ms: 4280, f: 392.44, dur: 0.42 }, // Pa
-            { ms: 4680, f: 327.03, dur: 0.42 }, // Ga
-            { ms: 5060, f: 275.62, dur: 0.48 }, // Komal Re
-            { ms: 5480, f: 261.63, dur: 0.95 }  // Sa
-          ], "triangle", 0.24);
-        } else if (type === "culture-gamelan-slendro") {
-          // Indonesisches Slendro: ~5 gleichmäßige 240-Cent-Stufen pro Oktave
-          playMicroSteps([
-            { ms: 0,    f: 261.63, dur: 0.55 },
-            { ms: 400,  f: 300.53, dur: 0.55 },
-            { ms: 800,  f: 345.21, dur: 0.55 },
-            { ms: 1200, f: 396.54, dur: 0.55 },
-            { ms: 1600, f: 455.50, dur: 0.55 },
-            { ms: 2000, f: 523.25, dur: 0.65 },
-            { ms: 2560, f: 455.50, dur: 0.45 },
-            { ms: 2940, f: 396.54, dur: 0.45 },
-            { ms: 3320, f: 345.21, dur: 0.50 },
-            { ms: 3740, f: 261.63, dur: 0.85 }
-          ], "sine", 0.26);
-        } else if (type === "culture-gamelan-ombak") {
-          // Gamelan Ombak ("Welle"): paarweise ~7 Hz verstimmte Bronzeklänge erzeugen Schwebung
-          playMicroSteps([
-            { ms: 0,    f: [392.00, 399.00], dur: 1.55, osc: "sine", lvl: 0.27 },
-            { ms: 1450, f: [440.00, 447.00], dur: 1.55, osc: "sine", lvl: 0.27 },
-            { ms: 2900, f: [523.25, 530.25], dur: 1.85, osc: "sine", lvl: 0.27 }
-          ], "sine", 0.27);
-        } else if (type === "culture-westafrica-poly") {
-          // 12/8 Standard-Glocken-Timeline (0,2,4,5,7,9,11) + 4-Beat-Fuss-Puls (0,3,6,9) + 3-Cross-Claps (0,4,8)
-          const stepMs = 175;
-          const evts = [];
-          for (let bar = 0; bar < 2; bar++) {
-            const offset = bar * 12 * stepMs;
-            [0, 2, 4, 5, 7, 9, 11].forEach(p => evts.push([offset + p * stepMs, "cowbell", p === 0 ? 0.82 : 0.62]));
-            [0, 3, 6, 9].forEach(p => evts.push([offset + p * stepMs, "kick", p === 0 ? 0.92 : 0.72]));
-            [0, 4, 8].forEach(p => evts.push([offset + p * stepMs, "snare", 0.58]));
-          }
-          audioEngine.playRhythmSequence(evts);
-          [
-            { ms: 0,              n: ["C4"] },
-            { ms: 4 * stepMs,     n: ["E4"] },
-            { ms: 7 * stepMs,     n: ["G4"] },
-            { ms: 12 * stepMs,    n: ["A4"] },
-            { ms: 16 * stepMs,    n: ["G4"] },
-            { ms: 19 * stepMs,    n: ["E4"] },
-            { ms: 21 * stepMs,    n: ["C4", "G4"] }
-          ].forEach(m => {
-            audioEngine.registerTimer(() => {
-              audioEngine.playStep(m.n, 0.34, null, "interval");
-            }, m.ms);
-          });
-        }
+      if (type && type.startsWith("culture-")) {
+        playKnowledgeCultureCustomDemo(type);
+      } else {
+        playKnowledgeHarmonicCustomDemo(type);
       }
+    });
+  });
+}
+
+function bindKnowledgeHarmonyAndModeButtons(rootEl) {
+  // Charakter-Wendung eines Modus über liegendem Grundton (wie „Charakterton & Klangfarbe“)
+  rootEl.querySelectorAll("[data-play-mode-turn]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+      audioEngine.stopPlayback();
+      const modeDef = typeof MODES_TRAINING_DATA !== "undefined" ? MODES_TRAINING_DATA[btn.dataset.playModeTurn] : null;
+      const offsets = modeDef?.charTurn || modeDef?.intervals;
+      if (!offsets?.length) return;
+      const currentId = audioEngine.playbackId;
+      const stepMs = 420;
+      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+      audioEngine.playStep([], (offsets.length * stepMs + 900) / 1000, "C3", "cadence", { atTime: baseAt, legato: false });
+      offsets.forEach((semi, idx) => {
+        const delayMs = idx * stepMs;
+        const isLast = idx === offsets.length - 1;
+        audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== currentId) return;
+          audioEngine.playStep([midiToNote(60 + semi)], isLast ? 1.0 : (stepMs / 1000) * 1.08, null, "interval", {
+            atTime: baseAt + delayMs / 1000,
+            legato: "melody"
+          });
+        }, Math.max(0, delayMs - 85));
+      });
     });
   });
 
@@ -3092,15 +3176,6 @@ function bindKnowledgeAudioButtons(rootEl) {
       if (typeof audioEngine.playInstrumentEnsembleDemo === "function") {
         audioEngine.playInstrumentEnsembleDemo(btn.dataset.playEnsemble);
       }
-    });
-  });
-
-  rootEl.querySelectorAll("[data-open-tool]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.openTool;
-      if (!target) return;
-      if (typeof audioEngine !== "undefined") audioEngine.stopPlayback();
-      if (typeof switchView === "function") switchView(target);
     });
   });
 
@@ -3308,7 +3383,9 @@ function bindKnowledgeAudioButtons(rootEl) {
       });
     });
   });
+}
 
+function bindKnowledgeCircleAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-cof-chord]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
@@ -3383,4 +3460,16 @@ function bindKnowledgeAudioButtons(rootEl) {
       });
     });
   });
+}
+
+/** Verbindet alle interaktiven Audio-Buttons im Wissens-Bereich. */
+function bindKnowledgeAudioButtons(rootEl) {
+  bindKnowledgeNavAndToolButtons(rootEl);
+  bindKnowledgeProductionAudioButtons(rootEl);
+  bindKnowledgeTabAndMelodyButtons(rootEl);
+  bindKnowledgeCounterpointButtons(rootEl);
+  bindKnowledgeIntervalAndNoteButtons(rootEl);
+  bindKnowledgeCustomDemoButtons(rootEl);
+  bindKnowledgeHarmonyAndModeButtons(rootEl);
+  bindKnowledgeCircleAudioButtons(rootEl);
 }

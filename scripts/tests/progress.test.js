@@ -1038,11 +1038,19 @@ module.exports = (t) => {
       assert.deepEqual(Array.from(dupModel.allKeys), ["solfege:1", "solfege:2"]);
       assert.equal(dupModel.totalCount, 2);
 
-      // Übungen ohne Schlüssel (z. B. MIDI-Intervalle / Warmup) → nicht unterstützt
-      const unsupportedModel = sb.collectCategoryProgressResetModel(makeContainer([
-        makeBtn({ dataset: { launchMidiInt: "1" }, title: "Stufe 1: Einsteiger" }),
-        makeBtn({ dataset: { launchWarmup: "breath" }, title: "Atmung" })
+      // MIDI-Intervalle zählen jetzt wie Sing-Intervalle je Stufe
+      appState.profile.levelStats["midi-interval:1"] = [4, 0b1111, today, 1, 0, 0, 0, 0];
+      const midiIntModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchMidiInt: "1" }, title: "Stufe 1: Einsteiger" })
       ]), { category: "interval", sectionId: "midi-interval", sectionTitle: "Intervalle spielen" });
+      assert.equal(midiIntModel.supported, true);
+      assert.equal(midiIntModel.totalCount, 1);
+      assert.equal(midiIntModel.practicedCount, 1);
+
+      // Übungen ohne Schlüssel (z. B. Einsingen) → nicht unterstützt
+      const unsupportedModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchWarmup: "breath" }, title: "Atmung" })
+      ]), { category: "warmup", sectionId: "warmup", sectionTitle: "Einsingen" });
       assert.equal(unsupportedModel.supported, false);
       assert.equal(unsupportedModel.totalCount, 0);
 

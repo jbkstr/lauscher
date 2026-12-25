@@ -661,7 +661,7 @@ async function playFreeplayNotes(rawMidis, options = {}) {
   if (sorted.length === 0) return;
   markSessionActivity();
   ensureAtLeastOneMixerInstrument();
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "freeplay", trackGen: false }))) return;
   audioEngine.setMixerGains(state.mixer);
 
   const upperSum = (state.mixer.piano || 0) + (state.mixer.guitar || 0) + (state.mixer.strings || 0)
@@ -689,7 +689,7 @@ async function playFreeplayArpeggio(rawMidis) {
   clearFreeplayArpTimers();
   markSessionActivity();
   ensureAtLeastOneMixerInstrument();
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "freeplay" }))) return;
   audioEngine.setMixerGains(state.mixer);
 
   sorted.forEach((midi, idx) => {
@@ -1209,8 +1209,9 @@ function renderFreeplayInstrumentGrid() {
       state.activePreset = "custom";
       document.querySelectorAll("[data-preset]").forEach(b => setToggleActive(b, b.dataset.preset === "custom"));
       syncMixerSliders();
-      await ensureAudioReady();
+      const stillInFreeplay = await ensureAudioReadyFor({ view: "freeplay", trackGen: false });
       audioEngine.setMixerGains(state.mixer);
+      if (!stillInFreeplay) return;
       const activeMidis = getFreeplayDisplayedMidis();
       if (activeMidis.length > 0) {
         playFreeplayNotes(activeMidis, { durSec: 1.25 });
@@ -1328,8 +1329,9 @@ function initFreeplayEventListeners() {
       state.mixer = { voice: 0, ...preset };
       document.querySelectorAll("[data-preset]").forEach(b => setToggleActive(b, b.dataset.preset === key));
       syncMixerSliders();
-      await ensureAudioReady();
+      const stillInFreeplay = await ensureAudioReadyFor({ view: "freeplay", trackGen: false });
       audioEngine.setMixerGains(state.mixer);
+      if (!stillInFreeplay) return;
       const midis = getFreeplayDisplayedMidis();
       if (midis.length > 0) playFreeplayNotes(midis, { durSec: 1.35 });
     });

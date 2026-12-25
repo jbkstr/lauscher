@@ -591,37 +591,17 @@ function renderStageStreakUI() {
   }
 }
 
-// Die Serie gilt je Übung und Stufe. Neue Übungen brauchen hier nichts, solange nur die Stufe zählt.
+// Die Serie gilt je Übung und Stufe. Sonderfälle (z. B. Kadenz-Position, Rhythmus-Lesemodus)
+// registriert jeder Modus selbst über den Hook „streakScope“ in registerExerciseMode().
 function getExerciseStreakScopeKey() {
   const s = state?.settings;
   if (!s) return "";
   const mode = String(s.mode || "cadence");
-  if (mode === "cadence" || mode === "cadence-minor") {
-    return `${mode}:${s.difficulty}:${s.cadencePos}`;
-  }
-  if (mode === "solfege") {
-    if (String(s.solfegeDifficulty) === "17") {
-      return `solfege:17:${s.solfegeCustomTonality}:${s.solfegeCustomKey}:${s.solfegeCustomRange}:${s.solfegeCustomOctave}`;
-    }
-    return `solfege:${s.solfegeDifficulty}`;
-  }
-  if (mode === "melody") {
-    return `melody:${s.melodyStyle}:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}`;
-  }
-  const level = getExerciseModeCurrentLevel(mode, s);
-  if (mode === "rhythm-tap") {
-    return `rhythm-tap:${level}:${s.rhythmTapReadMode ? "read" : "ear"}`;
-  }
   const registeredStreakScope = getExerciseModeHandler(mode, "streakScope");
   if (typeof registeredStreakScope === "function") {
     return registeredStreakScope(mode, s);
   }
-  if (mode === "interval-custom") {
-    return `interval-custom:${s.intervalCustomScale}:${s.intervalCustomPlayMode || "melodic"}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
-  }
-  if (mode === "interval-melodic" || mode === "interval-melodic-down") {
-    return `${mode}:${level}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
-  }
+  const level = getExerciseModeCurrentLevel(mode, s);
   return `${mode}:${level}`;
 }
 

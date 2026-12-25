@@ -307,36 +307,147 @@ function cloneMelodyDictBars(bars) {
  * Im draftMode werden die vom Nutzer gesetzten Zeichen (`ev.sign`) angewendet;
  * im Zielmodus (`draftMode = false`) werden objektiv nötige Vorzeichen aus `ev.accidental` bestimmt.
  */
-function resolveMelodyDictationBar(sig, barEvents, { clefId = "treble", draftMode = true } = {}) {
+function resolveMelodyDictationBar(sig, barEvents, { clefId = "treble", draftMode = true, incomingTie = null } = {}) {
   const alterations = new Map();
-  return Array.from(barEvents || []).map(ev => {
+  let activeIncomingTie = incomingTie && Number.isFinite(incomingTie.staffStep) ? incomingTie : null;
+  return Array.from(barEvents || []).map((ev, idx) => {
     if (ev.kind === "rest") {
-      return { ...ev, note: null, redundantAccidental: false };
+      activeIncomingTie = null;
+      return { ...ev, note: null, redundantAccidental: false, tiedFromPrevBar: false };
     }
     const step = Number(ev.staffStep);
     const baseNote = getNotationNoteFromStaffStep(clefId, step, 0, sig);
     const prior = alterations.has(step) ? alterations.get(step) : baseNote.keySigAccidental;
+    const matchesIncoming = Boolean(activeIncomingTie && step === activeIncomingTie.staffStep);
     let acc;
     let shown;
     let redundantAccidental = false;
+    let keepUnalteredAfterTie = false;
     if (draftMode) {
       const s = ev.sign ?? 0;
-      acc = s === "nat" ? 0 : s === "double-sharp" ? 2 : (s || prior);
-      shown = s;
-      // Warnvorzeichen: Zeichen wurde explizit gesetzt, obwohl der Ton schon diesen Wert hatte.
-      if (s !== 0 && acc === prior) redundantAccidental = true;
+      if (matchesIncoming) {
+        if (s === 0) {
+          // Über den Taktstrich gebundene Note übernimmt das Vorzeichen aus dem Vortakt,
+          // ohne dass ein neues Versetzungszeichen für spätere ungebundene Noten im Takt gilt.
+          acc = activeIncomingTie.accidental;
+          shown = 0;
+          keepUnalteredAfterTie = !alterations.has(step);
+        } else {
+          acc = s === "nat" ? 0 : s === "double-sharp" ? 2 : s;
+          shown = s;
+          if (acc === activeIncomingTie.accidental) redundantAccidental = true;
+        }
+      } else {
+        acc = s === "nat" ? 0 : s === "double-sharp" ? 2 : (s || prior);
+        shown = s;
+        // Warnvorzeichen: Zeichen wurde explizit gesetzt, obwohl der Ton schon diesen Wert hatte.
+        if (s !== 0 && acc === prior) redundantAccidental = true;
+      }
     } else {
-      acc = ev.accidental != null ? Number(ev.accidental) : prior;
-      shown = acc === prior ? 0 : acc === 2 ? "double-sharp" : (acc || "nat");
+      if (matchesIncoming) {
+        acc = ev.accidental != null ? Number(ev.accidental) : activeIncomingTie.accidental;
+        if (acc === activeIncomingTie.accidental) {
+          shown = 0;
+          keepUnalteredAfterTie = !alterations.has(step);
+        } else {
+          shown = acc === prior ? 0 : acc === 2 ? "double-sharp" : (acc || "nat");
+        }
+      } else {
+        acc = ev.accidental != null ? Number(ev.accidental) : prior;
+        shown = acc === prior ? 0 : acc === 2 ? "double-sharp" : (acc || "nat");
+      }
     }
-    alterations.set(step, acc);
+    if (!keepUnalteredAfterTie) alterations.set(step, acc);
     const note = getNotationNoteFromStaffStep(clefId, step, acc, sig, shown);
-    return { ...ev, note, redundantAccidental };
+    const tiedFromPrevBar = Boolean(idx === 0 && matchesIncoming && note.midi === activeIncomingTie.midi);
+    // Geerbtes Taktstrich-Vorzeichen gilt weiter, solange die Bindungskette ungebrochen anhält
+    if (!(matchesIncoming && ev.tiedToNext && note.midi === activeIncomingTie.midi)) {
+      activeIncomingTie = null;
+    }
+    return { ...ev, note, redundantAccidental, tiedFromPrevBar };
   });
 }
 
 function resolveMelodyDictationBars(sig, bars, options = {}) {
-  return Array.from(bars || [], bar => resolveMelodyDictationBar(sig, bar, options));
+  const out = [];
+  let incomingTie = null;
+  for (const bar of Array.from(bars || [])) {
+    const resolved = resolveMelodyDictationBar(sig, bar, { ...options, incomingTie });
+    out.push(resolved);
+    const last = resolved[resolved.length - 1];
+    if (last?.kind === "note" && last.note && last.tiedToNext) {
+      incomingTie = {
+        staffStep: last.note.staffStep,
+        accidental: last.note.accidental,
+        midi: last.note.midi
+      };
+    } else {
+      incomingTie = null;
+    }
+  }
+  return out;
+}
+
+/**
+ * Wandelt mehrere aufgelöste Melodietakte in durchgehende klangliche Zeitspannen [start, end)
+ * über alle Takte um. Haltebögen am Taktende verbinden sich bei gleicher Tonhöhe nahtlos
+ * mit der ersten Note des Folgetakts.
+ */
+function melodyBarsToSoundSpans(resolvedBars, barTicks) {
+  const spans = [];
+  let tiedFromPrev = false;
+  const list = Array.from(resolvedBars || []);
+  for (let b = 0; b < list.length; b++) {
+    const barStart = b * barTicks;
+    let cursor = barStart;
+    const events = Array.from(list[b] || []);
+    for (const ev of events) {
+      const dur = Number(ev?.ticks) || 0;
+      if (ev?.kind === "note" && ev.note) {
+        const prev = spans[spans.length - 1];
+        if (tiedFromPrev && prev && prev.end === cursor && prev.midi === ev.note.midi && prev.staffStep === ev.note.staffStep) {
+          prev.end += dur;
+          if (ev.redundantAccidental) prev.redundantAccidental = true;
+        } else {
+          spans.push({
+            start: cursor,
+            end: cursor + dur,
+            midi: ev.note.midi,
+            staffStep: ev.note.staffStep,
+            accidental: ev.note.accidental,
+            shownAccidental: ev.note.shownAccidental,
+            noteName: ev.note.noteName,
+            displayName: ev.note.displayName,
+            redundantAccidental: Boolean(ev.redundantAccidental)
+          });
+        }
+        tiedFromPrev = Boolean(ev.tiedToNext);
+      } else {
+        tiedFromPrev = false;
+      }
+      cursor += dur;
+    }
+    if (cursor !== barStart + barTicks) tiedFromPrev = false;
+  }
+  return { spans, totalTicks: list.length * barTicks };
+}
+
+/** Schneidet taktenübergreifende Melodiespannen auf das Fenster eines einzelnen Takts zu. */
+function sliceMelodySpansForBar(allSpans, barIdx, barTicks) {
+  const bStart = barIdx * barTicks;
+  const bEnd = bStart + barTicks;
+  const segs = [];
+  for (const sp of Array.from(allSpans || [])) {
+    if (sp.end <= bStart || sp.start >= bEnd) continue;
+    segs.push({
+      ...sp,
+      start: Math.max(0, sp.start - bStart),
+      end: Math.min(barTicks, sp.end - bStart),
+      tiedIn: sp.start < bStart,
+      tiedOut: sp.end > bEnd
+    });
+  }
+  return segs;
 }
 
 /**
@@ -428,19 +539,51 @@ function evaluateMelodyDictation(sig, targetBars, draftBars, barTicks, clefId = 
     else keySigDetail = "wrong-count";
   }
 
+  const resolvedTargetBars = resolveMelodyDictationBars(targetSig, targetBars, { clefId, draftMode: false });
+  const resolvedDraftBars = resolveMelodyDictationBars(draftSig, draftBars, { clefId, draftMode: true });
+  const targetAllSpans = melodyBarsToSoundSpans(resolvedTargetBars, barTicks).spans;
+  const draftAllSpans = melodyBarsToSoundSpans(resolvedDraftBars, barTicks).spans;
+
+  const tSlices = Array.from({ length: count }, (_, i) => sliceMelodySpansForBar(targetAllSpans, i, barTicks));
+  const dSlices = Array.from({ length: count }, (_, i) => sliceMelodySpansForBar(draftAllSpans, i, barTicks));
+  const sameTiming = (a, b, { checkIn = true, checkOut = true } = {}) => a.length === b.length && a.every((ts, k) =>
+    ts.start === b[k].start && ts.end === b[k].end
+    && (!checkIn || Boolean(ts.tiedIn) === Boolean(b[k].tiedIn))
+    && (!checkOut || Boolean(ts.tiedOut) === Boolean(b[k].tiedOut))
+  );
+  const samePitchList = (a, b) => a.length === b.length && a.every((ts, k) =>
+    ts.midi === b[k].midi && ts.staffStep === b[k].staffStep
+  );
+  const coreBarOk = Array.from({ length: count }, (_, i) =>
+    sameTiming(tSlices[i], dSlices[i], { checkIn: false, checkOut: false }) && samePitchList(tSlices[i], dSlices[i])
+  );
+
   const wrongBars = [];
   const barDetails = [];
   let anyRedundant = false;
 
   for (let i = 0; i < count; i++) {
-    const resolvedTarget = resolveMelodyDictationBar(targetSig, targetBars[i], { clefId, draftMode: false });
-    const resolvedDraft = resolveMelodyDictationBar(draftSig, draftBars[i], { clefId, draftMode: true });
-    const tSpans = melodyBarToSoundSpans(resolvedTarget).spans;
-    const dSpans = melodyBarToSoundSpans(resolvedDraft).spans;
+    const resolvedDraft = resolvedDraftBars[i];
+    const tSpans = tSlices[i];
+    const dSpans = dSlices[i];
 
-    const rhythmOk = tSpans.length === dSpans.length && tSpans.every((ts, k) =>
-      ts.start === dSpans[k].start && ts.end === dSpans[k].end
-    );
+    let rhythmOk = sameTiming(tSpans, dSpans);
+    if (!rhythmOk && sameTiming(tSpans, dSpans, { checkIn: false, checkOut: false })) {
+      const onlyOut = sameTiming(tSpans, dSpans, { checkIn: true, checkOut: false });
+      const onlyIn = sameTiming(tSpans, dSpans, { checkIn: false, checkOut: true });
+      const draftLast = resolvedDraft?.[resolvedDraft.length - 1];
+      const targetLast = resolvedTargetBars[i]?.[resolvedTargetBars[i].length - 1];
+      // Takt i trägt bereits den richtigen ausgehenden Bogen, aber Takt i+1 schließt nicht passend an → Fehler liegt in Takt i+1
+      if (onlyOut && Boolean(draftLast?.tiedToNext) === Boolean(targetLast?.tiedToNext) && i + 1 < count && !coreBarOk[i + 1]) {
+        rhythmOk = true;
+      }
+      // Nur der hereinkommende Bogen fehlt, weil in Takt i-1 der Haltebogen am Taktende vergessen wurde → Fehler liegt in Takt i-1
+      const prevDraftLast = i > 0 ? resolvedDraftBars[i - 1]?.[resolvedDraftBars[i - 1].length - 1] : null;
+      const prevTargetLast = i > 0 ? resolvedTargetBars[i - 1]?.[resolvedTargetBars[i - 1].length - 1] : null;
+      if (onlyIn && i > 0 && Boolean(prevDraftLast?.tiedToNext) !== Boolean(prevTargetLast?.tiedToNext)) {
+        rhythmOk = true;
+      }
+    }
 
     let pitchOk = true;
     let pitchDetail = "";
@@ -469,8 +612,7 @@ function evaluateMelodyDictation(sig, targetBars, draftBars, barTicks, clefId = 
       }
     } else {
       // Grober Tonhöhenvergleich, damit bei kombiniertem Fehler „Rhythmus und Tonhöhe prüfen“ erscheint
-      const samePitchSeq = tSpans.length === dSpans.length
-        && tSpans.every((ts, k) => ts.midi === dSpans[k].midi && ts.staffStep === dSpans[k].staffStep);
+      const samePitchSeq = samePitchList(tSpans, dSpans);
       if (!samePitchSeq) {
         pitchOk = false;
         pitchDetail = "pitch";
@@ -481,6 +623,18 @@ function evaluateMelodyDictation(sig, targetBars, draftBars, barTicks, clefId = 
     if (!ok) wrongBars.push(i);
     else if (redundant) anyRedundant = true;
     barDetails.push({ ok, invalidKind: null, rhythmOk, pitchOk, pitchDetail, redundant: ok && redundant });
+  }
+
+  // Sicherheitsnetz: abweichende Gesamtspannen dürfen nie als „correct“ durchgehen
+  const globalMatch = targetAllSpans.length === draftAllSpans.length && targetAllSpans.every((ts, k) =>
+    ts.start === draftAllSpans[k].start && ts.end === draftAllSpans[k].end
+    && ts.midi === draftAllSpans[k].midi && ts.staffStep === draftAllSpans[k].staffStep
+  );
+  if (wrongBars.length === 0 && !globalMatch) {
+    const firstDiff = tSlices.findIndex((ts, i) => !sameTiming(ts, dSlices[i]) || !samePitchList(ts, dSlices[i]));
+    const idx = firstDiff >= 0 ? firstDiff : 0;
+    barDetails[idx] = { ...barDetails[idx], ok: false, rhythmOk: false };
+    wrongBars.push(idx);
   }
 
   return {
@@ -1140,10 +1294,11 @@ function deleteLastMelodyDictationEvent(ex) {
   pushMelodyDictUndo(ex);
   clearMelodyDictTransientFeedback(ex);
   bar.splice(index, 1);
-  if (bar.length > 0 && bar[bar.length - 1].tiedToNext) {
+  // Im allerletzten Takt hat ein ausgehender Haltebogen am Taktende kein Ziel mehr
+  if (ex.activeBar === ex.draftBars.length - 1 && bar.length > 0 && bar[bar.length - 1].tiedToNext) {
     bar[bar.length - 1].tiedToNext = false;
   }
-  if (index > 0 && bar[index - 1]?.tiedToNext && (!bar[index] || bar[index].kind !== "note")) {
+  if (index > 0 && bar[index - 1]?.tiedToNext && bar[index] && bar[index].kind !== "note") {
     bar[index - 1].tiedToNext = false;
   }
   ex.selectedEventIndex = bar.length > 0 ? Math.max(0, Math.min(index - 1, bar.length - 1)) : null;
@@ -1392,25 +1547,66 @@ function skipMelodyDictation() {
 // Wiedergabe mit planRhythmBars, Melodie-Spannen & Tonika-Referenz
 // =====================================================================
 
-function scheduleMelodyDictationBars(plan, targetSpanBars, beats, ticksPerBeat, beatMs, base, currentId) {
+function scheduleMelodyDictationBars(plan, targetSpanBars, beats, ticksPerBeat, beatMs, base, currentId, options = null) {
   const pulses = [];
-  for (const { index, start } of plan.bars) {
-    pulses.push(...getDictationPulse(beats, beatMs, start, index === null));
-    if (index === null) continue;
-    const spans = targetSpanBars[index] || [];
-    spans.forEach((sp, i) => {
-      const startPulse = start + sp.start / ticksPerBeat;
-      const durPulse = (sp.end - sp.start) / ticksPerBeat;
-      const ms = startPulse * beatMs;
-      audioEngine.registerTimer(() => {
-        if (audioEngine.playbackId !== currentId) return;
-        audioEngine.playStep([sp.noteName], durPulse * beatMs / 1000 * 0.94, null, "melody-note", {
-          atTime: base + ms / 1000,
-          legato: "melody",
-          velocity: i === 0 ? 0.94 : 0.84
-        });
-      }, Math.max(0, ms - 110));
-    });
+  const resolvedBars = options?.resolvedBars || null;
+  const barTicks = options?.barTicks || (beats * ticksPerBeat);
+  const runs = [];
+  let curRun = null;
+  for (const entry of plan.bars) {
+    pulses.push(...getDictationPulse(beats, beatMs, entry.start, entry.index === null));
+    if (entry.index === null) {
+      curRun = null;
+      continue;
+    }
+    const isContiguous = curRun
+      && entry.index === curRun.bars[curRun.bars.length - 1].index + 1
+      && Math.abs(entry.start - (curRun.bars[curRun.bars.length - 1].start + beats)) < 1e-6;
+    if (isContiguous) curRun.bars.push(entry);
+    else {
+      curRun = { bars: [entry] };
+      runs.push(curRun);
+    }
+  }
+  if (resolvedBars) {
+    for (const run of runs) {
+      const startBeat = run.bars[0].start;
+      const runResolved = run.bars.map(item => resolvedBars[item.index] || []);
+      const { spans } = melodyBarsToSoundSpans(runResolved, barTicks);
+      const startsTiedIn = Boolean(runResolved[0]?.[0]?.tiedFromPrevBar);
+      spans.forEach((sp, i) => {
+        const startPulse = startBeat + sp.start / ticksPerBeat;
+        const durPulse = (sp.end - sp.start) / ticksPerBeat;
+        const ms = startPulse * beatMs;
+        const velocity = (i === 0 && sp.start === 0 && startsTiedIn) ? 0.72 : (i === 0 ? 0.94 : 0.84);
+        audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== currentId) return;
+          audioEngine.playStep([sp.noteName], durPulse * beatMs / 1000 * 0.94, null, "melody-note", {
+            atTime: base + ms / 1000,
+            legato: "melody",
+            velocity
+          });
+        }, Math.max(0, ms - 110));
+      });
+    }
+  } else {
+    for (const { index, start } of plan.bars) {
+      if (index === null) continue;
+      const spans = targetSpanBars[index] || [];
+      spans.forEach((sp, i) => {
+        const startPulse = start + sp.start / ticksPerBeat;
+        const durPulse = (sp.end - sp.start) / ticksPerBeat;
+        const ms = startPulse * beatMs;
+        audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== currentId) return;
+          audioEngine.playStep([sp.noteName], durPulse * beatMs / 1000 * 0.94, null, "melody-note", {
+            atTime: base + ms / 1000,
+            legato: "melody",
+            velocity: i === 0 ? 0.94 : 0.84
+          });
+        }, Math.max(0, ms - 110));
+      });
+    }
   }
   audioEngine.playRhythmSequence(pulses, base);
 }
@@ -1464,7 +1660,10 @@ function playMelodyDictation({ ex = state.currentExercise, currentId = audioEngi
   if (playCadence) {
     scheduleMelodyDictationIntroCadence(ex.cadenceBars, beatMs, base, currentId, chordBeats);
   }
-  scheduleMelodyDictationBars(plan, spanBars, beats, ex.ticksPerBeat, beatMs, base + (cadenceOffsetBeats * beatMs) / 1000, currentId);
+  scheduleMelodyDictationBars(plan, spanBars, beats, ex.ticksPerBeat, beatMs, base + (cadenceOffsetBeats * beatMs) / 1000, currentId, {
+    resolvedBars,
+    barTicks: ex.barTicks
+  });
 
   const at = (beat, fn) => audioEngine.registerTimer(() => {
     if (valid()) fn();
@@ -1592,7 +1791,7 @@ function playMelodyDictationTonic() {
 // 5-Linien-Notensystem-SVG für freies Melodiediktat
 // =====================================================================
 
-function buildMelodyDictationBarSvg(resolvedEvents, { ticksPerBeat, barTicks, xStart, xEnd, clefId, barIdx = 0, selectedIndex = null, interactive = false }) {
+function buildMelodyDictationBarSvg(resolvedEvents, { ticksPerBeat, barTicks, xStart, xEnd, clefId, barIdx = 0, selectedIndex = null, interactive = false, crossBarTieIn = false, crossBarTieOut = false, barLeftX = null, barRightX = null }) {
   if (!resolvedEvents.length) return "";
   const xs = computeRhythmBarEventPositions(resolvedEvents, barTicks, xStart, xEnd);
   const parts = [];
@@ -1701,7 +1900,15 @@ function buildMelodyDictationBarSvg(resolvedEvents, { ticksPerBeat, barTicks, xS
       const dotY = step % 2 === 0 ? y - 3 : y;
       evParts.push(`<circle cx="${(cx + 10.2).toFixed(1)}" cy="${dotY.toFixed(1)}" r="2.0" fill="currentColor"/>`);
     }
-    // Haltebogen
+    // Haltebogen (taktintern sowie taktübergreifend herein/hinaus)
+    if (idx === 0 && (crossBarTieIn || ev.tiedFromPrevBar)) {
+      const dir = stemUp ? 1 : -1;
+      const lx = barLeftX != null ? barLeftX : (xStart - 16);
+      const startY = y + dir * 6;
+      const ctrlY = y + dir * 13.5;
+      const midX = (lx + cx) / 2;
+      evParts.push(`<path class="melody-dict-tie is-cross-bar-in" d="M${lx.toFixed(1)} ${(startY + dir * 2).toFixed(1)} Q${midX.toFixed(1)} ${ctrlY.toFixed(1)} ${(cx - 2).toFixed(1)} ${startY.toFixed(1)}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>`);
+    }
     if (ev.tiedToNext) {
       const dir = stemUp ? 1 : -1;
       const next = resolvedEvents[idx + 1];
@@ -1711,6 +1918,12 @@ function buildMelodyDictationBarSvg(resolvedEvents, { ticksPerBeat, barTicks, xS
         const startY = y + dir * 6;
         const ctrlY = y + dir * 15;
         evParts.push(`<path class="melody-dict-tie" d="M${(cx + 2).toFixed(1)} ${startY.toFixed(1)} Q${midX.toFixed(1)} ${ctrlY.toFixed(1)} ${(nx - 2).toFixed(1)} ${startY.toFixed(1)}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>`);
+      } else if (idx === resolvedEvents.length - 1 && crossBarTieOut) {
+        const rxEnd = barRightX != null ? barRightX : (xEnd + 11);
+        const midX = (cx + rxEnd) / 2;
+        const startY = y + dir * 6;
+        const ctrlY = y + dir * 13.5;
+        evParts.push(`<path class="melody-dict-tie is-cross-bar" d="M${(cx + 2).toFixed(1)} ${startY.toFixed(1)} Q${midX.toFixed(1)} ${ctrlY.toFixed(1)} ${rxEnd.toFixed(1)} ${(startY + dir * 2).toFixed(1)}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>`);
       } else {
         const startY = y + dir * 6;
         const ctrlY = y + dir * 13;
@@ -1803,6 +2016,14 @@ function buildMelodyDictationSVG(ex) {
       barParts.push(`<line class="melody-barline" x1="${barEndX.toFixed(1)}" y1="64" x2="${barEndX.toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.4"/>`);
     }
 
+    const curLast = resolvedBars[b]?.[resolvedBars[b].length - 1];
+    const nextFirst = b + 1 < count ? resolvedBars[b + 1]?.[0] : null;
+    const crossBarTieOut = Boolean(
+      curLast?.kind === "note" && curLast.tiedToNext && nextFirst?.kind === "note"
+      && curLast.note && nextFirst.note
+      && curLast.note.midi === nextFirst.note.midi && curLast.note.staffStep === nextFirst.note.staffStep
+    );
+    const crossBarTieIn = Boolean(resolvedBars[b]?.[0]?.tiedFromPrevBar);
     barParts.push(buildMelodyDictationBarSvg(resolvedBars[b], {
       ticksPerBeat: ex.ticksPerBeat,
       barTicks: ex.barTicks,
@@ -1811,7 +2032,11 @@ function buildMelodyDictationSVG(ex) {
       clefId,
       barIdx: b,
       selectedIndex: isActive ? getMelodyDictSelectedEventIndex(ex) : null,
-      interactive: !showSolution
+      interactive: !showSolution,
+      crossBarTieIn,
+      crossBarTieOut,
+      barLeftX: bx,
+      barRightX: barEndX
     }));
 
     const trackX = bx + 10;

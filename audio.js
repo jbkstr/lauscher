@@ -20,6 +20,28 @@ function triRand01() {
   return (Math.random() + Math.random()) * 0.5;
 }
 
+/**
+ * Sichere Aufräum-Helfer für WebAudio-Knoten (beim Stoppen oder Trennen bereits
+ * beendeter Knoten wirft WebAudio erwartbar eine InvalidStateError-Ausnahme).
+ */
+function safeStopAudioNode(node, when) {
+  if (!node || typeof node.stop !== "function") return;
+  try {
+    if (when !== undefined) node.stop(when);
+    else node.stop();
+  } catch (_) {}
+}
+
+function safeDisconnectAudioNode(node) {
+  if (!node || typeof node.disconnect !== "function") return;
+  try { node.disconnect(); } catch (_) {}
+}
+
+function safeDisposeAudioNode(node, when) {
+  safeStopAudioNode(node, when);
+  safeDisconnectAudioNode(node);
+}
+
 const SAMPLED_STEM_CONFIG = {
   piano:   { demoStyle: "piano",   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.62, legatoOverlapSec: 0.025, chordCrossfadeSec: 0.16, melodyCrossfadeSec: 0.15, chordSpreadMs: 9,  noteJitterMs: 3.5, chordRollMode: "roll",     ensembleRangeMs: [0, 4],  fallbackMult: 0.72, sampledMult: 0.92, demoGain: 0.84, useReverb: true,  maxPolyphony: 16 },
   guitar:  { demoStyle: "guitar",  attackSec: 0.004, legatoAttackSec: 0.008, legatoStartSkipSec: 0.000, releaseSec: 0.58, legatoOverlapSec: 0.022, chordCrossfadeSec: 0.15, melodyCrossfadeSec: 0.14, chordSpreadMs: 14, noteJitterMs: 3.0, chordRollMode: "roll",     ensembleRangeMs: [2, 8],  fallbackMult: 0.65, sampledMult: 0.78, demoGain: 0.82, useReverb: true,  maxPolyphony: 12 },
@@ -588,7 +610,7 @@ class EarLabSampledInstrument {
         p.cancelScheduledValues(0);
         p.setValueAtTime(0, t);
         voice.released = true;
-        try { voice.src.stop(t); } catch (_) {}
+        safeStopAudioNode(voice.src, t);
         return;
       }
       const safeFade = Math.max(0.02, fadeSec);
@@ -599,7 +621,7 @@ class EarLabSampledInstrument {
         p.cancelScheduledValues(t);
       }
       p.setTargetAtTime(0, t, tau);
-      try { voice.src.stop(t + safeFade + 0.055); } catch (_) {}
+      safeStopAudioNode(voice.src, t + safeFade + 0.055);
     } catch (_) {}
   }
 
@@ -814,8 +836,8 @@ class EarLabSampledInstrument {
         const idx = this.activeVoices.indexOf(voice);
         if (idx !== -1) this.activeVoices.splice(idx, 1);
         this.onVoiceEnd?.(voice);
-        try { src.disconnect(); } catch (_) {}
-        try { envGain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(src);
+        safeDisconnectAudioNode(envGain);
       };
 
       src.start(voiceStartAt, trimOff);
@@ -872,7 +894,7 @@ class EarLabNativeSynth {
         p.cancelScheduledValues(0);
         p.setValueAtTime(0, t);
         voice.released = true;
-        voice.oscs.forEach(o => { try { o.stop(t); } catch (_) {} });
+        voice.oscs.forEach(o => { safeStopAudioNode(o, t); });
         return;
       }
       const safeFade = Math.max(0.02, fadeSec);
@@ -884,7 +906,7 @@ class EarLabNativeSynth {
       }
       p.setTargetAtTime(0, t, tau);
       const stopAt = t + safeFade + 0.055;
-      voice.oscs.forEach(o => { try { o.stop(stopAt); } catch (_) {} });
+      voice.oscs.forEach(o => { safeStopAudioNode(o, stopAt); });
     } catch (_) {}
   }
 
@@ -1035,9 +1057,9 @@ class EarLabNativeSynth {
         const idx = this.activeVoices.indexOf(voice);
         if (idx !== -1) this.activeVoices.splice(idx, 1);
         this.onVoiceEnd?.(voice);
-        oscs.forEach(o => { try { o.disconnect(); } catch (_) {} });
-        try { filter?.disconnect(); } catch (_) {}
-        try { envGain.disconnect(); } catch (_) {}
+        oscs.forEach(o => { safeDisconnectAudioNode(o); });
+        safeDisconnectAudioNode(filter);
+        safeDisconnectAudioNode(envGain);
       };
 
       const stopAt = fadeEnd + 0.03;
@@ -2261,8 +2283,8 @@ class AudioEngine {
     try {
       smoothSetAudioParam(v.envGain?.gain, 0, v.rawCtx, 0.035);
       setTimeout(() => {
-        v.stopNodes.forEach(osc => { try { osc.stop(); } catch (_) {} });
-        v.cleanupNodes.forEach(node => { try { node.disconnect(); } catch (_) {} });
+        v.stopNodes.forEach(osc => { safeStopAudioNode(osc); });
+        v.cleanupNodes.forEach(node => { safeDisconnectAudioNode(node); });
       }, 95);
     } catch (_) {}
   }
@@ -2407,7 +2429,7 @@ class AudioEngine {
     tempSynth.triggerAttackRelease([Number(freqHz) || 1000], dur, this.getAudioTime() + this.getScheduleLookaheadSec(), 1.0);
 
     setTimeout(() => {
-      try { tempGain.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(tempGain);
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (dur + 0.65) * 1000);
   }
@@ -2691,7 +2713,7 @@ class AudioEngine {
     tempSynth.triggerAttackRelease(freqs, dur, this.getAudioTime() + this.getScheduleLookaheadSec(), 1.0);
 
     setTimeout(() => {
-      try { tempGain.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(tempGain);
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (dur + 0.65) * 1000);
   }
@@ -2883,7 +2905,7 @@ class AudioEngine {
         outGain.gain.setTargetAtTime(0, now, 0.015);
       } catch (_) {}
       setTimeout(() => {
-        nodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+        nodes.forEach(n => { safeDisconnectAudioNode(n); });
       }, 95);
     };
 
@@ -3360,8 +3382,8 @@ class AudioEngine {
         busGain.gain.setTargetAtTime(0, now, 0.014);
       } catch (_) {}
       setTimeout(() => {
-        allOscs.forEach(o => { try { o.stop(); } catch (_) {} try { o.disconnect(); } catch (_) {} });
-        allNodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+        allOscs.forEach(o => { safeStopAudioNode(o); safeDisconnectAudioNode(o); });
+        allNodes.forEach(n => { safeDisconnectAudioNode(n); });
       }, 90);
     };
 
@@ -3371,8 +3393,8 @@ class AudioEngine {
     setTimeout(() => {
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
       if (!stopped) {
-        allOscs.forEach(o => { try { o.disconnect(); } catch (_) {} });
-        allNodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+        allOscs.forEach(o => { safeDisconnectAudioNode(o); });
+        allNodes.forEach(n => { safeDisconnectAudioNode(n); });
       }
     }, cleanupMs);
 
@@ -3673,7 +3695,7 @@ class AudioEngine {
     }
 
     setTimeout(() => {
-      try { tempGain.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(tempGain);
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (totalWindowSec + 0.95) * 1000);
   }
@@ -3871,7 +3893,7 @@ class AudioEngine {
     voice.cleanupTimer = setTimeout(() => {
       if (voice.stopped) return;
       voice.stopped = true;
-      voice.cleanupNodes.forEach(node => { try { node.disconnect(); } catch (_) {} });
+      voice.cleanupNodes.forEach(node => { safeDisconnectAudioNode(node); });
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (totalSec + 0.5) * 1000);
   }
@@ -4175,7 +4197,7 @@ class AudioEngine {
     breathVoice.cleanupTimer = setTimeout(() => {
       if (breathVoice.stopped) return;
       breathVoice.stopped = true;
-      cleanupNodes.forEach(node => { try { node.disconnect(); } catch (_) {} });
+      cleanupNodes.forEach(node => { safeDisconnectAudioNode(node); });
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     }, (Math.max(0, endAt - (rawCtx.currentTime || 0)) + 0.35) * 1000);
   }
@@ -4245,7 +4267,7 @@ class AudioEngine {
       synth.triggerAttackRelease(freqs, durSec, when, 1.0);
       const cleanupMs = Math.round((when - this.getAudioTime() + durSec + (synthOpts.release || 0.5) + 0.5) * 1000);
       setTimeout(() => {
-        try { outGain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(outGain);
         this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
       }, Math.max(400, cleanupMs));
     };
@@ -4457,8 +4479,8 @@ class AudioEngine {
     const tracked = tag ? this.registerScheduledPercNode(src, gainNode, startAt, tag) : null;
     src.onended = () => {
       this.unregisterScheduledPercNode(tracked);
-      try { src.disconnect(); } catch (_) {}
-      try { gainNode.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(src);
+      safeDisconnectAudioNode(gainNode);
     };
 
     const availDur = Math.max(0.05, ((buffer.duration || 1.2) - trimOff) / Math.max(0.25, rate));
@@ -4499,8 +4521,8 @@ class AudioEngine {
       const tracked = tag ? this.registerScheduledPercNode(osc, gain, startAt, tag) : null;
       osc.onended = () => {
         this.unregisterScheduledPercNode(tracked);
-        try { osc.disconnect(); } catch (_) {}
-        try { gain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(osc);
+        safeDisconnectAudioNode(gain);
       };
       osc.start(startAt);
       osc.stop(startAt + dur + 0.025);
@@ -4526,9 +4548,9 @@ class AudioEngine {
       const tracked = tag ? this.registerScheduledPercNode(src, gain, startAt, tag, [filter]) : null;
       src.onended = () => {
         this.unregisterScheduledPercNode(tracked);
-        try { src.disconnect(); } catch (_) {}
-        try { filter.disconnect(); } catch (_) {}
-        try { gain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(src);
+        safeDisconnectAudioNode(filter);
+        safeDisconnectAudioNode(gain);
       };
       src.start(startAt);
       src.stop(startAt + decaySec + 0.025);
@@ -4549,8 +4571,8 @@ class AudioEngine {
       const tracked = tag ? this.registerScheduledPercNode(osc, gain, startAt, tag) : null;
       osc.onended = () => {
         this.unregisterScheduledPercNode(tracked);
-        try { osc.disconnect(); } catch (_) {}
-        try { gain.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(osc);
+        safeDisconnectAudioNode(gain);
       };
       osc.start(startAt);
       osc.stop(startAt + dur + 0.02);
@@ -4685,10 +4707,10 @@ class AudioEngine {
       }
     } catch (_) {}
     setTimeout(() => {
-      try { entry.monoInput?.disconnect(); } catch (_) {}
-      try { entry.panner?.disconnect(); } catch (_) {}
-      try { entry.outGain?.disconnect(); } catch (_) {}
-      try { entry.revSend?.disconnect(); } catch (_) {}
+      safeDisconnectAudioNode(entry.monoInput);
+      safeDisconnectAudioNode(entry.panner);
+      safeDisconnectAudioNode(entry.outGain);
+      safeDisconnectAudioNode(entry.revSend);
     }, 80);
     this.syncReverbReturnState();
   }
@@ -5210,11 +5232,11 @@ class AudioEngine {
     } catch (_) {}
     setTimeout(() => {
       session.oscs.forEach(o => {
-        try { o.stop(); } catch (_) {}
-        try { o.disconnect(); } catch (_) {}
+        safeStopAudioNode(o);
+        safeDisconnectAudioNode(o);
       });
       session.nodes.forEach(n => {
-        try { n.disconnect(); } catch (_) {}
+        safeDisconnectAudioNode(n);
       });
       this.syncReverbReturnState();
     }, Math.round((dur + 0.06) * 1000));

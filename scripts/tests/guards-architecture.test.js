@@ -32,21 +32,22 @@ const UTC_DAY_ALLOWLIST = new Map([
 // Generierte/externe Dateien, die keine eigene Suite brauchen (ihre Quellen sind abgedeckt)
 const COVERAGE_EXEMPT = [/^samples\//];
 
-// Bestandsmodi vor Einführung der verbindlichen registerExerciseMode()-Architektur.
-// Neue Modi in EXERCISE_MODE_REGISTRY gehören NICHT hier hinein, sondern registrieren mindestens
-// generate, play & tutorialGroup über registerExerciseMode() in ihrer eigenen Datei.
-const LEGACY_UNREGISTERED_MODES = new Set([
-  "cadence", "cadence-minor", "cadence-endings", "cadence-endings-minor",
-  "interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone",
-  "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion",
-  "solfege", "melody", "rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove",
-  "prod-tone", "prod-eq-noise", "modes-scale", "modes-char", "modes-cadence",
-  "notation-treble", "notation-bass", "notation-alto", "notation-tenor",
-  "notation-key-id", "notation-scales", "notation-meter", "notation-mixed", "notation-grand",
-  "notation-interval-melodic", "notation-interval-harmonic", "notation-interval-mixed",
-  "notation-build-melodic", "notation-build-harmonic", "notation-build-mixed",
-  "notation-chord-build", "notation-chords", "notation-symbols",
-  "sing-interval", "sing-degree", "midi-interval", "midi-chord", "midi-scale", "interval-custom"
+// Alle Übungsmodi in EXERCISE_MODE_REGISTRY sind inzwischen per registerExerciseMode() registriert.
+// Diese Menge bleibt dauerhaft leer; neue Modi dürfen nicht hier eingetragen werden.
+const LEGACY_UNREGISTERED_MODES = new Set([]);
+
+// Bewusst erlaubte direkte ensureAudioReady()-Aufrufe ohne ensureAudioReadyFor() (z. B. globale Regler
+// ohne Ansicht/Aufgabe oder eigene interne Token-Wachen). Neue Abspiel-Handler nutzen ensureAudioReadyFor().
+const RAW_ENSURE_AUDIO_ALLOWLIST = new Map([
+  ["app.js", "Master-Lautstärke, Mute und Mixer-Slider/Presets wirken global unabhängig von Ansicht und Aufgabe"],
+  ["js/playback.js", "Definiert ensureAudioReady(), ensureAudioReadyFor() sowie prepareAudioNonBlocking() und eigene Token-Helfer"],
+  ["js/pitch-capture.js", "Eigener startGen-Abbruchwächter beim Mikrofonstart"],
+  ["js/warmup.js", "Eigene Warmup-Sitzungs-Wachen (_warmup.sessionGen)"],
+  ["js/metronome.js", "Eigene Metronom-Start-Wache"],
+  ["js/rhythm-wheel.js", "Eigene Rhythmusrad-Token-Wache"],
+  ["js/tutorial.js", "Eigene Tutorial-Token-Wache"],
+  ["js/musical-encore.js", "Eigene Zugaben-Sitzungs-Wache"],
+  ["js/exercise-notation.js", "Eigene Noten-Demo-Token-Wache"],
 ]);
 
 module.exports = (t) => {
@@ -269,11 +270,39 @@ module.exports = (t) => {
       [],
       `Neue Übungsmodi müssen per registerExerciseMode() registriert werden (js/catalogs.js):\n${missing.join("\n")}`
     );
+    assert.strictEqual(LEGACY_UNREGISTERED_MODES.size, 0, "LEGACY_UNREGISTERED_MODES muss dauerhaft leer bleiben");
     assert.deepStrictEqual(
       staleLegacy,
       [],
       `veraltete Einträge in LEGACY_UNREGISTERED_MODES (bereits entkoppelt/entfernt): ${staleLegacy.join(", ")}`
     );
+  });
+
+  t.test("Audio-Wartefenster: neue Klick-/Abspielpfade nutzen ensureAudioReadyFor() statt rohem ensureAudioReady()", { tier: "fast", isolate: false }, () => {
+    const files = ["app.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`)];
+    const unexpected = [];
+    const usedAllow = new Set();
+    for (const rel of files) {
+      const lines = read(rel).split("\n");
+      let hasRaw = false;
+      lines.forEach((line, i) => {
+        if (/^\s*(?:\/\/|\*)/.test(line)) return;
+        if (/\bensureAudioReady\s*\(/.test(line) && !/function\s+ensureAudioReady\s*\(/.test(line)) {
+          hasRaw = true;
+          if (!RAW_ENSURE_AUDIO_ALLOWLIST.has(rel)) {
+            unexpected.push(`${rel}:${i + 1}: ${line.trim()}`);
+          }
+        }
+      });
+      if (hasRaw && RAW_ENSURE_AUDIO_ALLOWLIST.has(rel)) usedAllow.add(rel);
+    }
+    assert.deepStrictEqual(
+      unexpected,
+      [],
+      `Direktes ensureAudioReady() außerhalb der Allowlist – ensureAudioReadyFor() verwenden (B-08/B-10):\n${unexpected.join("\n")}`
+    );
+    const stale = [...RAW_ENSURE_AUDIO_ALLOWLIST.keys()].filter(k => !usedAllow.has(k));
+    assert.deepStrictEqual(stale, [], `Veraltete Einträge in RAW_ENSURE_AUDIO_ALLOWLIST: ${stale.join(", ")}`);
   });
 
   t.test("Rechtstexte passen zum Code: Singübungen, Ko-fi-Schalter, Menünamen, keine Platzhalter", { tier: "fast" }, (ctx) => {
