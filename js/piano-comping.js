@@ -9,7 +9,7 @@
 // =====================================================
 "use strict";
 
-// Töne je Akkord (MIDI). close: enge Dreiklänge wie vom Blatt. thumb + upper: offene Lage, in der das G in allen Akkorden liegen bleibt.
+// Töne je Akkord (MIDI). close: enge Dreiklänge wie vom Blatt. thumb + upper: offener Klang, in der das G in allen Akkorden liegen bleibt.
 // line: Basston der Linie C–H–A–F, root: Grundton, big/octave: Refrain mit vier Tönen rechts und Oktaven links
 const PIANO_COMPING_CHORDS = Object.freeze([
   { name: "C", close: [60, 64, 67], root: 48, line: 48, thumb: 64, upper: [67, 72], big: [60, 64, 67, 72], octave: [36, 48] },

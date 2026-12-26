@@ -3106,12 +3106,12 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
           <li><strong>The top note matters most.</strong> People hear it as a small melody, here C, D, C, C. If it clashes with the vocals, find another position.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Triads or open voicing?</h4>
+          <h4>Triads or an open sound?</h4>
           <p>The bass line is the same. On the right, only the notes that have to move still move.</p>
           <div data-comping-figure="voicing"></div>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Triads</span></button>
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Open voicing</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Open sound</span></button>
           </div>
         </div>
         <h3>4. Both hands play one groove</h3>
@@ -3154,7 +3154,7 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
           <li><strong>Intro:</strong> the riff, or just the upper notes.</li>
           <li><strong>Verse:</strong> long bass notes, few notes on top, plenty of room for the words.</li>
           <li><strong>Before the chorus:</strong> the groove comes in and gets louder. Or you leave one beat of silence.</li>
-          <li><strong>Chorus:</strong> octaves on the left, full chords on the right, accents on 2 and 4.</li>
+          <li><strong>Chorus:</strong> octaves on the left (single bass notes if your hand is small), full chords on the right, accents on 2 and 4.</li>
           <li><strong>Last verse or bridge:</strong> almost nothing once more. That makes the final chorus count.</li>
         </ul>
         <div class="article-highlight-box comping-example">
@@ -3212,7 +3212,7 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
           <li><strong>It’s too much at once:</strong> take layers away in this order: fills, early changes, thumb. The bass stays.</li>
           <li><strong>The groove stumbles at the change:</strong> practice only the seam, the last beat of one bar and the first beat of the next.</li>
           <li><strong>It sounds stiff:</strong> check your volumes. The bass and upper notes carry the sound, and the thumb is barely there.</li>
-          <li><strong>It sounds muddy:</strong> change the pedal with every new bass note, right after you play it. And leave out the third on the left.</li>
+          <li><strong>It sounds muddy:</strong> lift the pedal with every new bass note and press it again right after. And low down in the left hand, play single notes, fifths or octaves instead of close triads.</li>
           <li><strong>It all falls apart when you sing:</strong> go back one layer until both work together.</li>
           <li><strong>Nobody is singing:</strong> play the melody on top in your right hand, with one or two chord notes below it on the beats. Your left hand takes over the notes in between.</li>
           <li><strong>It still sounds wrong:</strong> trust your ear more than the sheet. Chord sheets from the internet often leave out bass notes and quick changes.</li>

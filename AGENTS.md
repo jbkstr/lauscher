@@ -29,4 +29,4 @@ Mit dem Nutzer Deutsch sprechen. Gehörbildung und Musiktheorie mit Waschbär �
 3. Neue oder geänderte Bedienelemente und Ansichten sind erst fertig, wenn `python3 scripts/browser-check.py --a11y` für sie ohne Fehler läuft und die Hand-Checkliste (`--topic testing#a11y-pruefung`) durch ist. Ergebnis in den Abschlussbericht.
 4. Web/Native gebündelt am Paketende und vor Gerätetests oder Releases synchronisieren: `python3 scripts/finish.py --sync-only` nach Build. IDEs öffnet der Nutzer.
 
-CHANGELOG.md englisch unter Unreleased. Version nur bei Releases per scripts/bump-version.py (version.js, Build nie senken) gemäß [RELEASING.md](RELEASING.md) erhöhen. Rückfragen zu Version und LAUSCHER_LEGAL_DRAFT, alle zehn Sprachen, Deep-Check und ggf. Audio-Audit sind Pflicht.
+CHANGELOG.md englisch unter Unreleased. Version nur bei Releases per scripts/bump-version.py (version.js, Build nie senken) gemäß [RELEASING.md](RELEASING.md) erhöhen. Rückfragen zu Version und LAUSCHER_LEGAL_DRAFT, alle zwölf Sprachen, Deep-Check und ggf. Audio-Audit sind Pflicht.

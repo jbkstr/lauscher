@@ -13,7 +13,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
     "tr": "Bakır üflemeliler",
     "uk": "Мідні духові",
     "ur": "پیتل کے پھونک ساز (Brass)",
-    "ar": "آلات النفخ النحاسية"
+    "ar": "آلات النفخ النحاسية",
+    sv: "Bleckblåsinstrument"
   }),
   subtitle: text({
     "de": "Naturtonreihe, Ventile, Züge & Dämpfer im Hörvergleich",
@@ -26,7 +27,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
     "tr": "Doğuşkanlar serisi, pistonlar, kulis ve karşılaştırmalı susturucular",
     "uk": "Натуральні обертони, вентилі, куліса та сурдини у порівнянні",
     "ur": "اوورٹون سلسلہ، والوز، سلائیڈز اور میوٹس کا سماعتی موازنہ",
-    "ar": "سلسلة التوافقيات، الصمامات، المنزلقة ومقارنة كواتم الصوت"
+    "ar": "سلسلة التوافقيات، الصمامات، المنزلقة ومقارنة كواتم الصوت",
+    sv: "Naturtoner, ventiler, drag & sordiner i direkt jämförelse"
   }),
   icon: variants({de: "inst-brass"}),
   familyChart: variants({de: true}),
@@ -42,7 +44,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       "tr": "Dudak titreşimi",
       "uk": "Вібрація губ",
       "ur": "ہونٹوں کی تھرتھراہٹ",
-      "ar": "اهتزاز الشفتين"
+      "ar": "اهتزاز الشفتين",
+      sv: "Läpparnas svängning"
     }),
     tagClass: "tag-lilac",
     chip: text({
@@ -56,7 +59,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       "tr": "Doğuşkanlar + boru uzunluğu",
       "uk": "Обертони + довжина трубки",
       "ur": "اوورٹونز + نلیاں",
-      "ar": "التوافقيات + طول الأنبوب"
+      "ar": "التوافقيات + طول الأنبوب",
+      sv: "Naturtoner + mekanik"
     }),
     heading: text({
       "de": "Nicht das Metall erzeugt den Ton – sondern die Lippen!",
@@ -69,7 +73,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       "tr": "Titreşen metal değil, dudaklarındır!",
       "uk": "Звучить не метал — вібрують твої губи!",
       "ur": "دھات نہیں — آپ کے ہونٹ تھرتھراتے ہیں!",
-      "ar": "المعدن لا يهتز — بل شفتاك هما مصدر الاهتزاز!"
+      "ar": "المعدن لا يهتز — بل شفتاك هما مصدر الاهتزاز!",
+      sv: "Det är inte metallen som svänger, utan läpparna!"
     }),
     body: text({
       "de": "Bei Trompete, Horn, Posaune oder Tuba schwingen die zusammengepressten Lippen des Spielers direkt im Kessel- oder Trichtermundstück als schwingende Membran. Ohne Ventile kann ein Blechblasinstrument nur die jeweilige <strong>Naturtonreihe</strong> seiner Rohrlänge spielen (wie eine alte Signaltrompete). <strong>Ventile</strong> (Dreh- oder Pumpventile) oder ein <strong>Zug</strong> schalten in Sekundenbruchteilen zusätzliche Rohrschleifen zu und machen so alle 12 Halbtöne spielbar.",
@@ -82,7 +87,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       "tr": "Trompet, korno, trombon veya tubada çalıcının dudakları ağızlığa karşı canlı bir zar gibi çalışır. Hiçbir pistona basmadan bir bakır üflemeli yalnızca borusunun <strong>doğal doğuşkanlarını</strong> (borazan gibi) çalar. <strong>Pistonlar, valfler</strong> veya <strong>kulis</strong>, 12 kromatik notanın tamamını elde etmek için anında hassas boru parçaları ekler.",
       "uk": "На трубі, валторні, тромбоні чи тубі саме напружені губи музиканта працюють живою мембраною в мундштуці. Без натиснутих вентилів мідний інструмент бере лише натуральний <strong>обертоновий звукоряд</strong> своєї трубки (як мисливський ріг). <strong>Вентилі</strong> або висувна <strong>куліса</strong> миттєво додають відрізки труби, відкриваючи всі 12 хроматичних нот.",
       "ur": "ٹرمپٹ، ہارن، ٹرامبون یا ٹیوبا میں نوازندے کے بند ہونٹ جھلّی کا کام کرتے ہیں۔ بغیر والو دبائے ساز صرف قدرتی <strong>ہارمونک اوورٹون سلسلہ</strong> بجا سکتا ہے۔ <strong>والوز</strong> یا <strong>سلائیڈ</strong> نلی کی لمبائی بڑھا کر تمام 12 سیمی ٹونز کھول دیتے ہیں۔",
-      "ar": "في الترومبيت والهورن والترومبون والتوبا، تعمل شفتا العازف كغشاء حي مضغوط على المبسم. ودون الضغط على أي صمام، تعزف الآلة النحاسية <strong>سلسلة التوافقيات الطبيعية</strong> لطول أنبوبها فقط (مثل البوق العسكري). وتضيف <strong>الصمامات</strong> أو <strong>المنزلقة</strong> فوراً أطوالاً دقيقة من الأنبوب لإتاحة جميع النغمات الكروماتية الاثنتي عشرة."
+      "ar": "في الترومبيت والهورن والترومبون والتوبا، تعمل شفتا العازف كغشاء حي مضغوط على المبسم. ودون الضغط على أي صمام، تعزف الآلة النحاسية <strong>سلسلة التوافقيات الطبيعية</strong> لطول أنبوبها فقط (مثل البوق العسكري). وتضيف <strong>الصمامات</strong> أو <strong>المنزلقة</strong> فوراً أطوالاً دقيقة من الأنبوب لإتاحة جميع النغمات الكروماتية الاثنتي عشرة.",
+      sv: "I trumpet, horn, trombon och tuba är de surrande läpparna ett levande membran mot ett skål- eller trattformat munstycke. Utan nedtryckta ventiler ger instrumentet bara rörets naturliga <strong>övertonsserie</strong> (som ett signalhorn). <strong>Ventiler</strong> eller ett <strong>drag</strong> förlänger röret blixtsnabbt och öppnar för alla 12 kromatiska toner."
     })
   },
   items: [
@@ -98,7 +104,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Trompet & flügelhorn",
         "uk": "Труба і флюгельгорн",
         "ur": "ٹرمپٹ اور فلوگل ہارن",
-        "ar": "الترومبيت والفلوغلهورن (Trumpet & Flugelhorn)"
+        "ar": "الترومبيت والفلوغلهورن (Trumpet & Flugelhorn)",
+        sv: "Trumpet & flygelhorn"
       }),
       icon: variants({de: "inst-trumpet"}),
       tag: text({
@@ -112,7 +119,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Tiz bakırlar (silindirik vs. konik)",
         "uk": "Висока мідь (циліндр vs. конус)",
         "ur": "اونچا براس",
-        "ar": "نحاسيات حادة (أسطواني مقابل مخروطي)"
+        "ar": "نحاسيات حادة (أسطواني مقابل مخروطي)",
+        sv: "Högt bleck (cylindriskt eller koniskt)"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -126,7 +134,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Mi3 – Do6 (gerçek ses)",
         "uk": "E3 – C6 (реальне звучання)",
         "ur": "E3 – C6",
-        "ar": "E3 – C6 (الصوت الفعلي)"
+        "ar": "E3 – C6 (الصوت الفعلي)",
+        sv: "e – c³ (klingande)"
       }),
       rangeMidi: variants({de: [52, 84]}),
       tuning: text({
@@ -140,7 +149,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Çoğunlukla Si♭ veya Do",
         "uk": "Найчастіше в Bb або C",
         "ur": "عموماً Bb یا C میں",
-        "ar": "غالباً في Bb أو C"
+        "ar": "غالباً في Bb أو C",
+        sv: "Oftast i B♭ eller C"
       }),
       role: text({
         "de": "Fanfaren, Bigband-Lead & glanzvolle Melodien",
@@ -153,7 +163,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Fanfar ihtişamı, big band liderliği ve kahramanlık temaları",
         "uk": "Блиск фанфар, лід у біг-бенді та яскраві мелодії",
         "ur": "فین فیئر چمک، بگ بینڈ لیڈ اور روشن دھنیں",
-        "ar": "بريق الفانفار، قيادة البيغ باند، والألحان البطولية"
+        "ar": "بريق الفانفار، قيادة البيغ باند، والألحان البطولية",
+        sv: "Fanfarglans, storbandsledare & strålande melodier"
       }),
       earTip: text({
         "de": "Die Trompete strahlt hell, scharf und signalhaft; das Flügelhorn klingt bei denselben Tönen spürbar weicher, dunkler und samtiger.",
@@ -166,7 +177,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Trompet parlak, keskin ve işaret verir gibi çınlar; flügelhorn aynı notalarda belirgin biçimde daha yumuşak, koyu ve kadifemsidir.",
         "uk": "Труба сяє яскраво, гостро й сигнально; флюгельгорн на тих самих нотах звучить помітно м’якше, темніше й оксамитовіше.",
         "ur": "ٹرمپٹ تیز، چمکدار اور بگل کی طرح گونجتا ہے؛ فلوگل ہارن انہی سُروں پر نمایاں طور پر نرم، گہرا اور مخملی لگتا ہے۔",
-        "ar": "يشعّ الترومبيت بحدة ساطعة وإشارية؛ بينما يبدو الفلوغلهورن على النغمات نفسها أنعم وأكثر دكنة ومخملية."
+        "ar": "يشعّ الترومبيت بحدة ساطعة وإشارية؛ بينما يبدو الفلوغلهورن على النغمات نفسها أنعم وأكثر دكنة ومخملية.",
+        sv: "Trumpeten strålar ljust, skarpt och fanfarlikt. På samma tonhöjd låter flygelhornet märkbart mjukare, mörkare och mer sammetslent."
       }),
       desc: text({
         "de": "Die Trompete hat auf fast 2/3 ihrer Länge ein eng-zylindrisches Rohr: Das macht den Klang bei Lautstärke scharf, strahlend und trompetend durchsetzungsfähig. Das verwandte <em>Flügelhorn</em> (weit-konisch) hat bei gleichem Tonumfang einen deutlich weicheren, dunkleren Jazz-Balladen-Klang.",
@@ -179,7 +191,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Trompet borusunun yaklaşık üçte ikisi kalaktan önce dar ve silindiriktir; bu da forte sesleri parlak, keskin ve elektrikli kılar. Kuzeni <em>flügelhorn</em> baştan sona konik olarak genişler ve aynı notaları caz baladları için ideal koyu bir kadifeye sarar.",
         "uk": "Майже дві третини трубки у труби вузькі й циліндричні перед розтрубом — тому форте звучить сліпуче, гостро й електрично. Близнюк <em>флюгельгорн</em> плавно розширюється конусом від початку до кінця, огортаючи ті самі ноти теплим джазовим оксамитом.",
         "ur": "ٹرمپٹ کی دو تہائی نلی تنگ سلنڈر رہتی ہے جو تیز آواز کو برقی اور چمکدار بناتی ہے۔ اس کا جڑواں <em>فلوگل ہارن</em> شروع ہی سے چوڑا کھلتا ہے اور جاز بیلڈز کو مخملی نرمی دیتا ہے۔",
-        "ar": "يبقى نحو ثلثي أنبوب الترومبيت ضيقاً وأسطوانياً قبل الجرس، مما يجعل النغمات القوية لامعة وحادة ومكهربة. أما شقيقه <em>الفلوغلهورن</em> فيتسع بشكل مخروطي من البداية للنهاية، فيغلف نفس النغمات بمخمل داكن مثالي لمقطوعات الجاز الهادئة."
+        "ar": "يبقى نحو ثلثي أنبوب الترومبيت ضيقاً وأسطوانياً قبل الجرس، مما يجعل النغمات القوية لامعة وحادة ومكهربة. أما شقيقه <em>الفلوغلهورن</em> فيتسع بشكل مخروطي من البداية للنهاية، فيغلف نفس النغمات بمخمل داكن مثالي لمقطوعات الجاز الهادئة.",
+        sv: "Ungefär två tredjedelar av trumpetens rör är smalt cylindriskt innan det vidgas. Därför blir starka toner ljusa, bitska och strålande. Syskonet <em>flygelhorn</em> vidgas hela vägen och klär samma toner i mörk, varm balladsammet från jazzen."
       }),
       demos: [
         {
@@ -194,7 +207,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             "tr": "Trompet fanfarı (parlak)",
             "uk": "Фанфара труби (сяюча)",
             "ur": "ٹرمپٹ فین فیئر (روشن)",
-            "ar": "فانفار ترومبيت (ساطع)"
+            "ar": "فانفار ترومبيت (ساطع)",
+            sv: "Trumpetfanfar (strålande)"
           }),
           style: "trumpet",
           notes: "C4,G4,C5,E5",
@@ -214,7 +228,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             "tr": "Flügelhorn (yumuşak & koyu)",
             "uk": "Флюгельгорн (м’який і темний)",
             "ur": "فلوگل ہارن (نرم اور گہرا)",
-            "ar": "فلوغلهورن (ناعم وداكن)"
+            "ar": "فلوغلهورن (ناعم وداكن)",
+            sv: "Flygelhorn (mjukt & mörkt)"
           }),
           style: "flugelhorn",
           notes: "C4,G4,C5,E5",
@@ -236,7 +251,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Korno (Fa / Si♭ çift korno)",
         "uk": "Валторна (подвійна F / Bb)",
         "ur": "فرنچ ہارن (F / Bb ڈبل ہارن)",
-        "ar": "الهورن الفرنسي (هورن مزدوج F / Bb)"
+        "ar": "الهورن الفرنسي (هورن مزدوج F / Bb)",
+        sv: "Valthorn (F-horn / dubbelhorn)"
       }),
       icon: variants({de: "inst-french-horn"}),
       tag: text({
@@ -250,7 +266,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Dar konik + kalakta el",
         "uk": "Вузький конус + рука в розтрубі",
         "ur": "گول نلی + گھنٹی میں ہاتھ",
-        "ar": "مخروطي ضيق + اليد داخل الجرس"
+        "ar": "مخروطي ضيق + اليد داخل الجرس",
+        sv: "Smalt koniskt + hand i klockstycket"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -264,7 +281,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Si1 – Fa5 (gerçek ses)",
         "uk": "B1 – F5 (реальне звучання)",
         "ur": "B1 – F5",
-        "ar": "B1 – F5 (الصوت الفعلي)"
+        "ar": "B1 – F5 (الصوت الفعلي)",
+        sv: "B₁ – f² (klingande)"
       }),
       rangeMidi: variants({de: [35, 77]}),
       tuning: text({
@@ -278,7 +296,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Çift korno Fa / Si♭",
         "uk": "Подвійна валторна F / Bb",
         "ur": "F / Bb ڈبل ہارن",
-        "ar": "هورن مزدوج F / Bb"
+        "ar": "هورن مزدوج F / Bb",
+        sv: "F/B♭-dubbelhorn"
       }),
       role: text({
         "de": "Epische Filmmusik-Melodien & warme Klangbrücke",
@@ -291,7 +310,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Epik film temaları ve orkestranın doğal tutkalı",
         "uk": "Епічні кінотеми й благородний клей оркестру",
         "ur": "عظیم فلمی تھیمز اور آرکسٹرا کا جوڑ",
-        "ar": "ألحان الأفلام الملحمية والرابط الطبيعي للأوركسترا"
+        "ar": "ألحان الأفلام الملحمية والرابط الطبيعي للأوركسترا",
+        sv: "Episka filmteman & orkesterns bindemedel"
       }),
       earTip: text({
         "de": "Weit, edel und rund mit weichem Einschwingen – wirkt wie ein goldener Glanz zwischen Holz- und Blechbläsern.",
@@ -304,7 +324,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Yumuşak başlangıçlı, geniş, asil ve yuvarlak — tahta ve bakır üflemeliler arasında altın bir parıltı gibi durur.",
         "uk": "Широкий, шляхетний і округлий звук із м’якою атакою — немов золотий місток між дерев’яними й мідними.",
         "ur": "وسیع، شاہانہ اور گول آواز جس کا آغاز نرم ہو — لکڑی اور پیتل کے سازوں کے درمیان سنہری چمک کی طرح۔",
-        "ar": "واسع ونبيل ومستدير ببداية ناعمة — يلمع كجسر ذهبي بين الخشبيات والنحاسيات."
+        "ar": "واسع ونبيل ومستدير ببداية ناعمة — يلمع كجسر ذهبي بين الخشبيات والنحاسيات.",
+        sv: "Vidsträckt, ädelt och runt med mjuk ansats. Glöder som guld mellan träblås och bleck."
       }),
       desc: text({
         "de": "Entwickelt aus dem rund 3,7 Meter langen Jagdhorn und gewunden aufgewickelt. Weil es überwiegend eng-konisch in den hohen Naturtönen spielt, klingt es edel, weit und rund – es bildet die perfekte klangliche Brücke zwischen Holzbläsern und tiefem Blech. Mit der rechten Hand tief im Schalltrichter lassen sich die Höhen abrunden oder schmetternd <em>stopfen</em> (Cuivré).",
@@ -317,7 +338,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Sarmal sarılmış uzun av kornolarından (~3,7 m boru) türemiştir. Doğuşkan serisinin üst bölgesinde gezinmesi ona tahta üflemelilerle pes bakırları kaynaştıran asil bir yuvarlaklık verir. Sağ eli kalağa sokmak tınıyı koyulaştırır veya <em>kapalı (bouché)</em> seslerin metalik keskinliğini doğurur.",
         "uk": "Походить від закрученого 3,7 м мисливського рога. Гра високо в обертоновому ряді надає валторні шляхетної округлості, що безшовно з’єднує дерев’яні та важку мідь. Права долоня в розтрубі затемнює тембр або при сильному закритті (<em>cuivré</em>) народжує мідний рик.",
         "ur": "تقریباً 3.7 میٹر لمبی مڑی شکار کی نلی سے ارتقا پذیر۔ ہارمونک سلسلے میں اونچا بجنے سے شاہانہ گولائی ملتی ہے جو لکڑی اور پیتل کے سازوں کو آپس میں جوڑ دیتی ہے۔",
-        "ar": "تطور من أبواق الصيد الطويلة الملفوفة (~3.7 متر من الأنبوب). ويمنحه العزف في المنطقة العليا من سلسلة التوافقيات استدارةً نبيلةً تدمج الخشبيات مع النحاسيات الجهيرة. كما أن إدخال اليد اليمنى في الجرس يعمّق اللون أو يطلق الحدة المعدنية للصوت <em>المكتوم (Stopped / Bouché)</em>."
+        "ar": "تطور من أبواق الصيد الطويلة الملفوفة (~3.7 متر من الأنبوب). ويمنحه العزف في المنطقة العليا من سلسلة التوافقيات استدارةً نبيلةً تدمج الخشبيات مع النحاسيات الجهيرة. كما أن إدخال اليد اليمنى في الجرس يعمّق اللون أو يطلق الحدة المعدنية للصوت <em>المكتوم (Stopped / Bouché)</em>.",
+        sv: "Utvecklat ur hoprullade jakthorn på ungefär 3,7 m. Eftersom hornet spelar högt upp i sin övertonsserie får det en ädel, glödande rundhet som binder ihop träblås och tungt bleck. Högerhanden i klockstycket gör tonen mörkare eller lockar fram ett metalliskt morrande (<em>stopptoner/cuivré</em>)."
       }),
       demos: [
         {
@@ -332,7 +354,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             "tr": "Korno çağrısı (beşli & üçlü)",
             "uk": "Заклик валторни (квінта й терція)",
             "ur": "ہارن کی پکار (ففتھ اور تھرڈ)",
-            "ar": "نداء الهورن (خامسة وثالثة)"
+            "ar": "نداء الهورن (خامسة وثالثة)",
+            sv: "Hornsignal (kvint & ters)"
           }),
           style: "horn",
           notes: "F3,C4,F4,A4",
@@ -354,7 +377,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Trombon (tenor & bas)",
         "uk": "Тромбон (тенор і бас)",
         "ur": "ٹرامبون (ٹینر اور باس)",
-        "ar": "الترومبون (تينور وباص)"
+        "ar": "الترومبون (تينور وباص)",
+        sv: "Trombon (tenor- & bastrombon)"
       }),
       icon: variants({de: "inst-trombone"}),
       tag: text({
@@ -368,7 +392,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Sürekli kulis (7 pozisyon)",
         "uk": "Безступенева куліса (7 позицій)",
         "ur": "بے درجہ سلائیڈ (7 پوزیشنز)",
-        "ar": "منزلقة متصلة (7 مواضع)"
+        "ar": "منزلقة متصلة (7 مواضع)",
+        sv: "Steglöst drag (7 lägen)"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -382,7 +407,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Mi2 – Fa5 (Fa valfiyle Si1'e kadar)",
         "uk": "E2 – F5 (до B1 з квартвентилем)",
         "ur": "E2 – F5 (F-ٹریگر کے ساتھ B1 تک)",
-        "ar": "E2 – F5 (حتى B1 بصمام F)"
+        "ar": "E2 – F5 (حتى B1 بصمام F)",
+        sv: "E – f² (med kvartventil ner till B₁)"
       }),
       rangeMidi: variants({de: [40, 77]}),
       tuning: text({
@@ -396,7 +422,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Transpoze değil, Do (kök ses Si♭)",
         "uk": "Нетранспонуючий стрій у C (основа Bb)",
         "ur": "کنسرٹ پِچ (Bb بنیادی سُر)",
-        "ar": "غير ناقل بدرجة C (الأساس Bb)"
+        "ar": "غير ناقل بدرجة C (الأساس Bb)",
+        sv: "Grundstämning Bess, noteras klingande (inte transponerande)"
       }),
       role: text({
         "de": "Satter Akkordsatz, Glissando & Jazz-Soli",
@@ -409,7 +436,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Dolgun akor halıları, akıcı glissandolar ve caz enerjisi",
         "uk": "Насичені педали, плавне глісандо й джазова міць",
         "ur": "گہرے کارڈ پیڈز، ہموار گلسانڈو اور جاز پنچ",
-        "ar": "بساط تآلفات غني، غليساندو سلس وطاقة الجاز"
+        "ar": "بساط تآلفات غني، غليساندو سلس وطاقة الجاز",
+        sv: "Fylliga ackordmattor, mjukt glissando & jazztryck"
       }),
       earTip: text({
         "de": "Kraftvolle, klare tiefe Mitten – und unverwechselbar, sobald ein stufenloses Zug-Glissando von Ton zu Ton gleitet.",
@@ -422,7 +450,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Güçlü ve net orta-pesler — kulis bir notadan diğerine kesintisiz kaydığı anda hiç şaşılmaz.",
         "uk": "Потужна, чітка низька середина — і безпомилкова впізнаваність, щойно куліса плавно ковзає в глісандо.",
         "ur": "طاقتور، واضح نچلی درمیانی آواز — اور جب سلائیڈ ایک سُر سے دوسرے پر پھسلتی ہے تو گلسانڈو فوراً پہچان لیا جاتا ہے۔",
-        "ar": "منطقة وسطى-جهيرة قوية وواضحة — ويُعرف فوراً حين ينزلق الصوت بسلاسة في غليساندو متصل."
+        "ar": "منطقة وسطى-جهيرة قوية وواضحة — ويُعرف فوراً حين ينزلق الصوت بسلاسة في غليساندو متصل.",
+        sv: "Kraftigt, klart bleck i mellanregistret. Omisskännligt så fort draget glider steglöst från ton till ton."
       }),
       desc: text({
         "de": "Statt Ventilen verlängert ein leichtgängiger U-Zug das zylindrische Rohr in 7 Halbton-Positionen. Vorteil: Posaunisten können Mikrointervalle völlig rein nach Gehör korrigieren und echte stufenlose <strong>Glissandi</strong> (gleitende Übergänge von Ton zu Ton) spielen.",
@@ -435,7 +464,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Pistonlar yerine teleskopik bir kulis silindirik boruyu 7 kromatik pozisyonda uzatır. Çalıcı her entonasyonu kulaktan incelikle ayarlar ve benzersiz kesintisiz <strong>glissandolar</strong> yapar.",
         "uk": "Замість вентилів U-подібна куліса подовжує трубку на 7 півтонових позицій. Музикант мікроскопічно підправляє інтонацію просто на слух і виконує фірмове неперервне <strong>глісандо</strong>.",
         "ur": "والوز کے بجائے U-شکل سلائیڈ 7 سیمی ٹون پوزیشنز میں نلی لمبی کرتی ہے۔ نوازندے کان سے پِچ بالکل درست رکھ سکتے اور بے مثال <strong>گلسانڈو</strong> پھسلن بجا سکتے ہیں۔",
-        "ar": "بدلاً من الصمامات، تطيل منزلقة تلسكوبية الأنبوب الأسطواني عبر 7 مواضع كروماتية. يضبط العازف كل نغمة بدقة متناهية عبر أذنه، ويؤدي انتقالات <strong>غليساندو (Glissando)</strong> متصلة لا تضاهى."
+        "ar": "بدلاً من الصمامات، تطيل منزلقة تلسكوبية الأنبوب الأسطواني عبر 7 مواضع كروماتية. يضبط العازف كل نغمة بدقة متناهية عبر أذنه، ويؤدي انتقالات <strong>غليساندو (Glissando)</strong> متصلة لا تضاهى.",
+        sv: "I stället för ventiler förlänger ett U-format drag det cylindriska röret i 7 lägen, ett per halvton. Trombonister kan finjustera intonationen helt på gehör och spela omisskännliga steglösa <strong>glissandon</strong>."
       }),
       demos: [
         {
@@ -450,7 +480,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             "tr": "Trombon (orta-pesler)",
             "uk": "Тромбон (низька середина)",
             "ur": "ٹرامبون (نچلی درمیانی آواز)",
-            "ar": "ترومبون (المنطقة الوسطى الجهيرة)"
+            "ar": "ترومبون (المنطقة الوسطى الجهيرة)",
+            sv: "Trombon (lågt mellanregister)"
           }),
           style: "trombone",
           notes: "Bb2,F3,Bb3,D4",
@@ -470,7 +501,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             "tr": "Trombon glissandosu (kulis)",
             "uk": "Глісандо тромбона (куліса)",
             "ur": "ٹرامبون گلسانڈو (سلائیڈ)",
-            "ar": "غليساندو الترومبون (بالمنزلقة)"
+            "ar": "غليساندو الترومبون (بالمنزلقة)",
+            sv: "Trombonglissando (drag)"
           }),
           style: "trombone-gliss",
           notes: "F3,Bb3",
@@ -491,7 +523,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Tuba & öfonyum",
         "uk": "Туба та еуфоніум",
         "ur": "ٹیوبا اور یوفونیم",
-        "ar": "التوبا والإيوفونيوم (Tuba & Euphonium)"
+        "ar": "التوبا والإيوفونيوم (Tuba & Euphonium)",
+        sv: "Tuba & eufonium"
       }),
       icon: variants({de: "inst-tuba"}),
       tag: text({
@@ -505,7 +538,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Geniş konik pesler",
         "uk": "Широкий конічний бас",
         "ur": "چوڑا مخروطی باس",
-        "ar": "باص مخروطي واسع"
+        "ar": "باص مخروطي واسع",
+        sv: "Vid konisk bas"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -519,7 +553,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Re1 – Fa4 (kontrbas tuba Si♭0'a kadar)",
         "uk": "D1 – F4 (контрабас-туба до Bb0)",
         "ur": "D1 – F4 (کانٹرا باس تا Bb0)",
-        "ar": "D1 – F4 (كونتراباص توبا حتى Bb0)"
+        "ar": "D1 – F4 (كونتراباص توبا حتى Bb0)",
+        sv: "D₁ – f¹ (kontrabastuba från Bess₂)"
       }),
       rangeMidi: variants({de: [26, 65]}),
       tuning: text({
@@ -533,7 +568,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Fa, Mi♭, Do veya Si♭",
         "uk": "Строї в F, Eb, C або Bb",
         "ur": "F, Eb, C یا Bb میں",
-        "ar": "في F أو Eb أو C أو Bb"
+        "ar": "في F أو Eb أو C أو Bb",
+        sv: "I F, Ess, C eller Bess"
       }),
       role: text({
         "de": "Majestätisches Bassfundament & weicher Tiefenklang",
@@ -546,7 +582,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Görkemli derinlik ve ipeksi armonik baslar",
         "uk": "Величний суб-бас і м’яка опора гармонії",
         "ur": "شاندار نچلا وزن اور مکھن جیسی گہری ہارمونی",
-        "ar": "عمق مهيب وهارمونيات جهيرة حريرية"
+        "ar": "عمق مهيب وهارمونيات جهيرة حريرية",
+        sv: "Majestätisk tyngd & mjuka låga harmonier"
       }),
       earTip: text({
         "de": "Satt, rund und samtig-tief ohne scharfes Schnarren – trägt das gesamte Blech wie ein weiches Fundament.",
@@ -559,7 +596,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "Sert cızırtı olmadan dolgun, yuvarlak ve kadifemsi derinlik — tüm bakır grubunu yumuşak bir temel gibi taşır.",
         "uk": "Соковитий, округлий і оксамитово-глибокий тон без різкого брязкоту — м’яко підтримує всю мідну групу.",
         "ur": "بھرپور، گول اور مخملی گہرائی بغیر کسی کھردری جھنکار کے — پورے براس سیکشن کو نرم بنیاد فراہم کرتا ہے۔",
-        "ar": "غني ومستدير وعميق بلا خشونة معدنية — يحمل قسم النحاسيات كله كأساس مخملي ناعم."
+        "ar": "غني ومستدير وعميق بلا خشونة معدنية — يحمل قسم النحاسيات كله كأساس مخملي ناعم.",
+        sv: "Fyllig, rund och sammetsdjup utan vass klang. Bär hela blecksektionen som en mjuk kudde."
       }),
       desc: text({
         "de": "Rund 3,7 m (F-Tuba) bis 5,5 m (B-Tuba) weit-konisches Messingrohr sorgen für einen erstaunlich warmen, runden und fülligen Bass – völlig ohne das schneidende Scheppern engerer Blechinstrumente. Im Blasorchester liefert die Tuba (oft zusammen mit dem sanft-singenden <em>Euphonium</em>) das tragende Fundament.",
@@ -572,7 +610,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "tr": "3,7 m (Fa tuba) ile 5,5 m (Si♭ tuba) arası geniş konik pirinç boru, hiçbir metalik sertlik olmadan şaşırtıcı derecede yumuşak, yuvarlak ve cömert bir temel üretir. Bandoda tuba ve şarkısal <em>öfonyum</em> kadifemsi bir taban kurar.",
         "uk": "Від 3,7 м (туба in F) до 5,5 м (туба in B♭) широкої конічної латуні дарують напрочуд круглий, теплий і плюшевий бас без різкого металевого брязкоту. У духових оркестрах туба й співучий <em>еуфоніум</em> будують глибоке дно.",
         "ur": "3.7 سے 5.5 میٹر لمبی چوڑی نلی بغیر کسی کھردری دھاتی جھنجھناہٹ کے حیران کن طور پر گرم، گول اور گہری بنیاد بناتی ہے۔",
-        "ar": "من 3.7 إلى 5.5 متر من الأنبوب النحاسي المخروطي الواسع تنتج أساساً ناعماً ومستديراً وسخياً على نحو مدهش دون أي قسوة معدنية. وفي فرق النفخ، يشكل التوبا و<em>الإيوفونيوم</em> الغنائي قاعدة مخملية متينة."
+        "ar": "من 3.7 إلى 5.5 متر من الأنبوب النحاسي المخروطي الواسع تنتج أساساً ناعماً ومستديراً وسخياً على نحو مدهش دون أي قسوة معدنية. وفي فرق النفخ، يشكل التوبا و<em>الإيوفونيوم</em> الغنائي قاعدة مخملية متينة.",
+        sv: "Mellan ungefär 3,7 m (F-tuba) och 5,5 m (B♭-tuba) vidgat koniskt rör ger en förbluffande varm, rund och mjuk grund utan metallisk skärpa. I blåsorkestern bildar tuban och det sjungande <em>eufoniet</em> det sammetslena fundamentet."
       }),
       demos: [
         {
@@ -587,7 +626,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             "tr": "Tuba temeli (oktav + beşli)",
             "uk": "Фундамент туби (октава + квінта)",
             "ur": "ٹیوبا بنیاد (آکٹیو + ففتھ)",
-            "ar": "أساس التوبا (أوكتاف + خامسة)"
+            "ar": "أساس التوبا (أوكتاف + خامسة)",
+            sv: "Tubafundament (oktav + kvint)"
           }),
           style: "tuba",
           notes: "F1,C2,F2",
@@ -610,7 +650,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       "tr": "Susturucularla (sordino) tını dönüşümü — karşılaştırmalı dinle",
       "uk": "Як змінюють тембр сурдини (у слуховому порівнянні)",
       "ur": "میوٹس (Mutes) سے براس کے رنگ بدلنے کا سماعتی موازنہ",
-      "ar": "تحويل لون النحاسيات بكواتم الصوت (Mutes) في مقارنة سمعية"
+      "ar": "تحويل لون النحاسيات بكواتم الصوت (Mutes) في مقارنة سمعية",
+      sv: "Sordiner förvandlar blecket: direkt jämförelse"
     }),
     facts: [
       {
@@ -625,7 +666,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           "tr": "Düz susturucu (straight mute)",
           "uk": "Straight Mute (пряма сурдина)",
           "ur": "اسٹریٹ میوٹ",
-          "ar": "الكاتم المستقيم (Straight Mute)"
+          "ar": "الكاتم المستقيم (Straight Mute)",
+          sv: "Straight mute (rak sordin)"
         }),
         text: text({
           "de": "Aus Metall oder Fiberglas: filtert die tiefen Anteile heraus und macht Trompete/Posaune metallisch-spitz und scharf (oft im Jazz & bei Schostakowitsch).",
@@ -638,7 +680,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           "tr": "Alüminyum veya fiber koni: pesleri kurutur; trompet veya trombonu delici, metalik ve keskin hale getirir (caz ve film müziği).",
           "uk": "Конусна алюмінієва чи фіброва насадка: підрізає низи й робить трубу чи тромбон яскравими, металевими й колючими (джаз і кіномузика).",
           "ur": "ایلومینیم یا فائبر مخروط جو نچلی فریکوئنسی کم کر کے ٹرمپٹ کو تیز، دھاتی اور نوکیلا بناتا ہے۔",
-          "ar": "مخروط من الألمنيوم أو الألياف: يقلل الترددات الجهيرة ويحول الترومبيت أو الترومبون إلى صوت نافذ ومعدني وحاد (الجاز وموسيقى الأفلام)."
+          "ar": "مخروط من الألمنيوم أو الألياف: يقلل الترددات الجهيرة ويحول الترومبيت أو الترومبون إلى صوت نافذ ومعدني وحاد (الجاز وموسيقى الأفلام).",
+          sv: "Konformad sordin av aluminium eller fiber. Tar bort djupet och gör trumpet/trombon ljus, metallisk och skarp (jazz & filmmusik)."
         })
       },
       {
@@ -653,7 +696,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           "tr": "Harmon susturucu (wah-wah)",
           "uk": "Harmon (Wah-Wah) Mute",
           "ur": "ہارمون (Wah-Wah) میوٹ",
-          "ar": "كاتم هارمون (Wah-Wah Mute)"
+          "ar": "كاتم هارمون (Wah-Wah Mute)",
+          sv: "Harmon- / wah-wah-sordin"
         }),
         text: text({
           "de": "Berühmt durch Miles Davis: verschließt den Schallbecher komplett und lässt den Klang nur durch eine kleine Röhre austreten – intim, näselnd und durch Öffnen/Schließen mit der Hand entsteht der „Wah-Wah“-Effekt.",
@@ -666,7 +710,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           "tr": "Miles Davis ile efsaneleşti: kalağı kapatıp ortada yalnızca ince bir boru bırakarak samimi ve genizden bir ses verir; borunun önünde eli açıp kapatmak ünlü «wah-wah» efektini yaratır.",
           "uk": "Уславлена Майлзом Девісом: щільно закриває розтруб, лишаючи вузьку центральну трубочку — звук камерний, дзижчастий, а прикриття рукою дає знамените вокальне «вау-вау».",
           "ur": "مائلس ڈیوس کا مشہور کردہ: گھنٹی کو بند کر کے درمیان باریک نلی چھوڑتا ہے جس پر ہاتھ ہلانے سے «واہ-واہ» آواز نکلتی ہے۔",
-          "ar": "اشتهر به مايلز ديفيس: يغلق الجرس تاركاً أنبوباً رفيعاً في المنتصف، فيمنح صوتاً حميمياً وأنفيّاً، وتحريك اليد أمام الفتحة يخلق تأثير «واه-واه» الشهير."
+          "ar": "اشتهر به مايلز ديفيس: يغلق الجرس تاركاً أنبوباً رفيعاً في المنتصف، فيمنح صوتاً حميمياً وأنفيّاً، وتحريك اليد أمام الفتحة يخلق تأثير «واه-واه» الشهير.",
+          sv: "Berömd genom Miles Davis: tätar klockstycket och lämnar bara ett litet rör öppet i mitten. Intimt och surrande, och när handen rör sig över röret uppstår det klassiska ”wah-wah”."
         })
       },
       {
@@ -681,7 +726,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           "tr": "Cup & plunger susturucu",
           "uk": "Cup Mute та Plunger",
           "ur": "کپ میوٹ اور پلنجر",
-          "ar": "كاتم الكوب والمكبس (Cup & Plunger)"
+          "ar": "كاتم الكوب والمكبس (Cup & Plunger)",
+          sv: "Cup mute & plunger"
         }),
         text: text({
           "de": "Ein Becherdämpfer rundet schrille Höhen samtig ab; mit dem <em>Plunger</em> (einfache Gummisaugglocke!) „spricht“ ein Bigband-Bläser förmlich über das Instrument.",
@@ -694,7 +740,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           "tr": "Cup susturucu parlaklığı boğuk bir kadifeye yumuşatır; big band'de ise kalağın önünde lastik bir pompa (<em>plunger</em>) sallayarak bakırlar adeta «konuşturulur».",
           "uk": "Чашкова сурдина (cup) пом’якшує блиск у димчасте тепло; у біг-бендах музиканти буквально змушують мідь «говорити», відкриваючи розтруб гумовим <em>вантузом (plunger)</em>.",
           "ur": "کپ میوٹ چمک کو مدھم اور دھوئیں دار بناتا ہے؛ بگ بینڈ نوازندے ربڑ کا پلنجر کھول بند کر کے ساز سے باتیں کرواتے ہیں۔",
-          "ar": "ينعّم كاتم الكوب الحدة إلى مخمل خافت؛ وفي البيغ باند، يجعل العازفون الآلات النحاسية «تتكلم» بتحريك مكبس مطاطي (<em>Plunger</em>) أمام الجرس."
+          "ar": "ينعّم كاتم الكوب الحدة إلى مخمل خافت؛ وفي البيغ باند، يجعل العازفون الآلات النحاسية «تتكلم» بتحريك مكبس مطاطي (<em>Plunger</em>) أمام الجرس.",
+          sv: "En cup mute rundar av glansen till rökig mjukhet. Storbandsmusiker får bokstavligen blecket att ”prata” genom att öppna och stänga klockstycket med en <em>plunger</em> av gummi."
         })
       }
     ],
@@ -711,7 +758,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           "tr": "Açık trompet",
           "uk": "Відкрита труба",
           "ur": "کھلا ٹرمپٹ",
-          "ar": "ترومبيت مفتوح"
+          "ar": "ترومبيت مفتوح",
+          sv: "Öppen trumpet"
         }),
         style: "trumpet",
         notes: "G4,C5,E5,G5",
@@ -731,7 +779,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           "tr": "Straight mute (keskin)",
           "uk": "Straight Mute (колюча)",
           "ur": "اسٹریٹ میوٹ (تیکھا)",
-          "ar": "كاتم مستقيم (حاد)"
+          "ar": "كاتم مستقيم (حاد)",
+          sv: "Straight mute (rak)"
         }),
         style: "brass-mute",
         notes: "G4,C5,E5,G5",
@@ -751,7 +800,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           "tr": "Harmon / wah-wah mute",
           "uk": "Harmon / Wah-Wah Mute",
           "ur": "ہارمون / واہ-واہ میوٹ",
-          "ar": "كاتم هارمون / واه-واه"
+          "ar": "كاتم هارمون / واه-واه",
+          sv: "Harmon- / wah-wah-sordin"
         }),
         style: "brass-wah",
         notes: "G4,Bb4,C5,G4",

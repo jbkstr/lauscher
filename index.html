@@ -49,7 +49,7 @@
         if (prefs && prefs.explorerMode === true) {
           document.documentElement.setAttribute("data-explorer-mode", "1");
         }
-        var lang = (prefs.language === "ar" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "nl" || prefs.language === "pl" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
+        var lang = (prefs.language === "ar" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "nl" || prefs.language === "pl" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
         document.documentElement.lang = lang;
         document.documentElement.dir = (lang === "ur" || lang === "ar") ? "rtl" : "ltr";
         document.documentElement.setAttribute("data-lang", lang);
@@ -63,6 +63,7 @@
         else if (lang === "uk") document.title = "Lauscher • Прислухайся трохи уважніше.";
         else if (lang === "ur") document.title = "Lauscher • ذرا غور سے سنیں۔";
         else if (lang === "ar") document.title = "Lauscher • استمع بتركيز أكبر.";
+        else if (lang === "sv") document.title = "Lauscher • Lyssna lite noggrannare.";
         // Ohne gespeicherte Wahl: wie das Gerät (gleicher Standard wie loadVisualPrefs in js/catalogs.js).
         var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : "system";
         var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos" || prefs.theme === "cvd-protan" || prefs.theme === "cvd-deutan" || prefs.theme === "cvd-tritan" || prefs.theme === "cvd-achromat");
@@ -3853,7 +3854,7 @@
               <option value="nl">Nederlands</option>
               <option value="no" disabled>Norsk (demnächst)</option>
               <option value="pl">Polski</option>
-              <option value="sv" disabled>Svenska (demnächst)</option>
+              <option value="sv">Svenska</option>
               <option value="tr">Türkçe</option>
               <option value="el" disabled>Ελληνικά (demnächst)</option>
               <option value="uk">Українська</option>
@@ -4910,8 +4911,9 @@
   <script type="text/plain" data-lazy-i18n="uk" data-lazy-src="i18n/dist/lang-uk.js"></script>
   <script type="text/plain" data-lazy-i18n="ur" data-lazy-src="i18n/dist/lang-ur.js"></script>
   <script type="text/plain" data-lazy-i18n="ar" data-lazy-src="i18n/dist/lang-ar.js"></script>
+  <script type="text/plain" data-lazy-i18n="sv" data-lazy-src="i18n/dist/lang-sv.js"></script>
   <script src="knowledge.js"></script>
-  <!-- Alle zehn Wissens-Sprachen (inkl. DE/EN) laden erst nach dem Start im Hintergrund bzw. beim Öffnen von
+  <!-- Alle zwölf Wissens-Sprachen (inkl. DE/EN) laden erst nach dem Start im Hintergrund bzw. beim Öffnen von
        Wissen/Hilfe (ensureKnowledgeLanguageLoaded in knowledge.js). So lädt ein DE-Nutzer kein EN-Wissen und der
        Kaltstart bleibt schlank. Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src; das Mobile-Bundle bettet sie ein. -->
   <script type="text/plain" data-lazy-lang="de" data-lazy-src="knowledge/dist/knowledge-de.js"></script>
@@ -4925,6 +4927,7 @@
   <script type="text/plain" data-lazy-lang="uk" data-lazy-src="knowledge/dist/knowledge-uk.js"></script>
   <script type="text/plain" data-lazy-lang="ur" data-lazy-src="knowledge/dist/knowledge-ur.js"></script>
   <script type="text/plain" data-lazy-lang="ar" data-lazy-src="knowledge/dist/knowledge-ar.js"></script>
+  <script type="text/plain" data-lazy-lang="sv" data-lazy-src="knowledge/dist/knowledge-sv.js"></script>
   <script src="version.js"></script>
   <!-- Rechtstexte (~107 KB) erst beim Öffnen von „Über Lauscher“ / Rechtliches nachladen (ensureLegalScriptLoaded) -->
   <script type="text/plain" data-lazy-module="legal" data-lazy-src="legal.js"></script>

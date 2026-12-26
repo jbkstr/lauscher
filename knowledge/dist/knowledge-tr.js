@@ -2967,171 +2967,171 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Teori: Tablatür →</button>
         </div>
       </div>
-    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano: from chord sheet to song","subtitle":"Why bass on the left and triads on the right don’t sound like the song yet","tag":"Piano practice","render":() => `
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piyano: akor kâğıdından şarkıya","subtitle":"Solda bas ve sağda üçlü akor neden henüz şarkı gibi duyulmaz?","tag":"Piyano uygulaması","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-peach">Practice</span>
-        <h2>From chord sheet to song</h2>
-        <p class="article-lead">You know the chords. You play the bass on the left and the triad on the right, and it still doesn’t sound like the song. Your chord shapes are not the problem. The chord sheet leaves out most of what you hear on the recording.</p>
-        <p>What’s missing is where the bass is heading, how the notes are spread, the rhythm, the fills and the build-up. Here they are added one after another, layer by layer, always over the same four chords.</p>
+        <span class="k-card-tag tag-peach">Uygulama</span>
+        <h2>Akor kâğıdından şarkıya</h2>
+        <p class="article-lead">Akorları biliyorsun. Solda bası, sağda üçlü akoru çalıyorsun ama yine de şarkı gibi duyulmuyor. Sorun akor tutuşlarında değil. Kayıtta duyduklarının çoğu akor kâğıdında yazmaz.</p>
+        <p>Eksik olanlar basın gittiği yol, seslerin dizilişi, ritim, dolgular ve şarkının kuruluşu. Burada hepsi sırayla, katman katman ekleniyor, hep aynı dört akorun üzerinde.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Both times the sheet says C, G, Am, F</h4>
-          <p>Listen to both versions first. In the chart, each row is one key, from high to low, and the boxes show when it sounds. Tap a chord to hear just that bar.</p>
+          <h4>İki seferinde de kâğıtta C, G, Am, F yazıyor</h4>
+          <p>Önce iki sürümü de dinle. Şemada her satır bir tuştur, tizden pese doğru sıralanır. Kutular tuşun ne zaman duyulduğunu gösterir. Yalnızca o ölçüyü duymak için bir akora dokun.</p>
           <div data-comping-figure="sheet"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">As on the sheet</span></button>
-            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">As in a song</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Kâğıttaki gibi</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Şarkıdaki gibi</span></button>
           </div>
         </div>
-        <h3>1. Listen first: who plays what?</h3>
-        <p>On the recording, there is usually a whole band. You have two hands. So don’t try to copy everything. Translate what matters most.</p>
+        <h3>1. Önce dinle: Kim ne çalıyor?</h3>
+        <p>Kayıtta çoğunlukla koca bir grup çalar, senin ise iki elin var. Bu yüzden her şeyi taklit etme, en önemli olanı aktar.</p>
         <ul class="article-steps-list">
-          <li><strong>Bass and kick drum</strong> become your left hand.</li>
-          <li><strong>Snare or claps</strong> become right-hand accents, usually on 2 and 4.</li>
-          <li><strong>Hi-hat or guitar</strong> become soft notes in between, often played with the thumb.</li>
-          <li><strong>Strings and pads</strong> become held notes and pedal.</li>
-          <li><strong>The riff everyone recognizes</strong> goes on top in your right hand.</li>
-          <li><strong>The vocals</strong> are not yours to play. You leave room for them.</li>
+          <li><strong>Bas ve bas davul</strong> sol eline geçer.</li>
+          <li><strong>Trampet veya alkış</strong> sağ elde vurguya dönüşür, genellikle 2 ve 4’te.</li>
+          <li><strong>Hi-hat veya gitar</strong> aradaki hafif seslere dönüşür, çoğu zaman başparmakla çalınır.</li>
+          <li><strong>Yaylılar ve ped sesleri</strong> uzun seslere ve pedala dönüşür.</li>
+          <li><strong>Herkesin tanıdığı riff</strong> sağ elde en üste gelir.</li>
+          <li><strong>Vokali</strong> sen çalmazsın. Ona yer bırakırsın.</li>
         </ul>
-        <p>Listen to the chorus three times: once for the bass only, once for the drums only, and once for whatever you would hum along to. From that, pick <strong>one bass line, one rhythm and one signature element</strong>. You rarely need more.</p>
-        <h3>2. Left hand: the bass is going somewhere</h3>
-        <p>If you only put the root on beat 1, you get four separate chords. In a song, the bass plays a line that connects them. There are three ways to do that:</p>
+        <p>Nakaratı üç kez dinle: bir kez yalnızca bası, bir kez yalnızca davulu, bir kez de mırıldanacağın şeyi. Bunlardan <strong>bir bas çizgisi, bir ritim ve bir tanıtıcı öge</strong> seç. Daha fazlası nadiren gerekir.</p>
+        <h3>2. Sol el: Bas bir yere gidiyor</h3>
+        <p>Kök sesi yalnızca 1’e koyarsan ortaya dört ayrı akor çıkar. Şarkıda ise bas, onları birbirine bağlayan bir çizgi çalar. Bunun üç yolu var:</p>
         <ul class="article-steps-list">
-          <li><strong>Borrow the rhythm of the kick drum.</strong> A very common one is 1, the “and” of 2, and 3.</li>
-          <li><strong>Walk instead of jumping.</strong> Put a B in the bass under the G chord, and the line runs C, B, A. On a chord sheet, that is written G/B.</li>
-          <li><strong>Play a connecting note just before the change.</strong> Here, a G leads from A to F, and later from F back to C.</li>
+          <li><strong>Bas davulun ritmini al.</strong> Çok yaygın olanı 1, “2 ve”, 3’tür.</li>
+          <li><strong>Atlamak yerine adım adım yürü.</strong> G akorunda basa B (Si) sesini koy, çizgi C, B, A diye iner. Akor kâğıdında bu G/B diye yazılır.</li>
+          <li><strong>Değişimden hemen önce bağlayıcı bir ses çal.</strong> Burada G sesi A’dan F’ye, daha sonra da F’den C’ye götürür.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>From roots to a line</h4>
-          <p>The right hand stays the same. Only the left hand changes.</p>
+          <h4>Kök sesten çizgiye</h4>
+          <p>Sağ el aynı kalır. Yalnızca sol el değişir.</p>
           <div data-comping-figure="bass" data-comping-start="2"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Roots only</span></button>
-            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Bass line</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Yalnızca kök sesler</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Bas çizgisi</span></button>
           </div>
         </div>
-        <h3>3. Right hand: sound, not triads</h3>
-        <p>In pop songs, you hear plain triads less often than the sheet suggests. Three things make the difference:</p>
+        <h3>3. Sağ el: Üçlü akor yerine tını</h3>
+        <p>Pop şarkılarında yalın üçlü akoru, kâğıdın düşündürdüğünden daha az duyarsın. Farkı üç şey yaratır:</p>
         <ul class="article-steps-list">
-          <li><strong>One note stays put.</strong> Here, the G fits all four chords. It turns Am into Am7, and without its third, A, the F sounds open and wide (Fsus2).</li>
-          <li><strong>Doubled notes are dropped.</strong> If the B is already in the bass, you don’t need it again on the right.</li>
-          <li><strong>The top note matters most.</strong> People hear it as a small melody, here C, D, C, C. If it clashes with the vocals, find another position.</li>
+          <li><strong>Bir ses yerinde kalır.</strong> Burada G sesi dört akorun hepsine uyar. Am’yi Am7 yapar, F ise üçlüsü A olmadan açık ve geniş duyulur (Fsus2).</li>
+          <li><strong>Çift sesler çıkar.</strong> B zaten bastaysa sağ elde tekrar çalman gerekmez.</li>
+          <li><strong>En üstteki ses en önemlisidir.</strong> Küçük bir melodi gibi duyulur, burada C, D, C, C. Vokalle çakışıyorsa başka bir konum ara.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Triads or open voicing?</h4>
-          <p>The bass line is the same. On the right, only the notes that have to move still move.</p>
+          <h4>Üçlü akor mu, açık tını mı?</h4>
+          <p>Bas çizgisi aynı. Sağ elde yalnızca hareket etmesi gereken sesler hareket eder.</p>
           <div data-comping-figure="voicing"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Triads</span></button>
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Open voicing</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Üçlü akorlar</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Açık tını</span></button>
           </div>
         </div>
-        <h3>4. Both hands play one groove</h3>
-        <p>This is often the hardest part. Many people practice right and left separately and then put them together. But the groove only happens <strong>between</strong> the hands. So split your right hand: the upper notes go on the beats, and the thumb plays softly in between. Together with the bass, that gives you steady eighth notes, like a hi-hat.</p>
-        <p>Tap it on a table first and say: “both, thumb, top, both, both, thumb, top, thumb.” Add the keys only once that feels smooth.</p>
+        <h3>4. İki el tek bir groove çalar</h3>
+        <p>Genellikle en çok burada takılınır. Birçok kişi sağ ve sol eli ayrı ayrı çalışır, sonra birleştirir. Oysa groove ancak ellerin <strong>arasında</strong> doğar. Bu yüzden sağ elini böl: Üst sesler vuruşlara gelir, başparmak aralarda hafifçe çalar. Bas ile birlikte bu, hi-hat gibi kesintisiz sekizlikler verir.</p>
+        <p>Önce masaya vurarak çalış ve şöyle say: “birlikte, başparmak, üst, birlikte, birlikte, başparmak, üst, başparmak”. Tuşları ancak bu akıcı hâle gelince ekle.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Held or in the groove?</h4>
-          <p>The same notes, just spread differently across the bar.</p>
+          <h4>Uzun mu, groove’lu mu?</h4>
+          <p>Sesler aynı, yalnızca ölçüye farklı dağılmış.</p>
           <div data-comping-figure="groove"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Chords held</span></button>
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">With groove</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Uzun akorlar</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Groove ile</span></button>
           </div>
         </div>
-        <h3>5. The chord arrives earlier than you think</h3>
-        <p>In many pop songs, the chord doesn’t change on beat 1 but already on the “and” of 4. The bass still lands on 1. This small shift pushes the music forward, and without it a song can sound stiff. In the chart, a dashed outline marks a note that is still held from the bar before.</p>
+        <h3>5. Akor sandığından erken gelir</h3>
+        <p>Birçok pop şarkısında akor 1’de değil, daha “4 ve”de değişir. Bas ise yine 1’de gelir. Bu küçük kayma müziği ileri iter, onsuz bir şarkı kolayca katı duyulabilir. Şemadaki kesik çizgili çerçeve, önceki ölçüden hâlâ süren bir sesi gösterir.</p>
         <div class="article-highlight-box comping-example">
-          <h4>On beat 1 or early?</h4>
-          <p>Listen to the moment between two bars. Practice the early change in just one place at first, for example before the F.</p>
+          <h4>1’de mi, erken mi?</h4>
+          <p>Ölçüler arasındaki geçişe kulak ver. Erken değişimi önce tek bir yerde çalış, örneğin F’den önce.</p>
           <div data-comping-figure="push" data-comping-start="1"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Change on beat 1</span></button>
-            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Early change</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">1’de değişim</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Erken değişim</span></button>
           </div>
         </div>
-        <h3>6. Play into the gaps</h3>
-        <p>When nobody is singing, the piano can answer. Three to five notes are enough, and the last one leads into the next chord. In C major, <strong>C, D, E, G and A</strong> fit over all four chords. If the song has a well-known riff, use that instead of a fill of your own. It tells people which song this is faster than any beautiful chord.</p>
+        <h3>6. Boşluklara çal</h3>
+        <p>Kimse şarkı söylemiyorsa piyano yanıt verebilir. Üç ila beş ses yeter, sonuncusu da bir sonraki akora götürür. Do majörde <strong>C, D, E, G ve A</strong> dört akorun hepsine uyar. Şarkının bilinen bir riff’i varsa kendi dolgun yerine onu çal. Hangi şarkı olduğunu en güzel akordan bile daha çabuk belli eder.</p>
         <div class="article-highlight-box comping-example">
-          <h4>The fourth bar answers</h4>
-          <p>The chart shows the bar with the fill.</p>
+          <h4>Dördüncü ölçü yanıt verir</h4>
+          <p>Şema, dolgunun olduğu ölçüyü gösterir.</p>
           <div data-comping-figure="song" data-comping-start="3"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Without fill</span></button>
-            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">With fill</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Dolgusuz</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Dolgulu</span></button>
           </div>
         </div>
-        <h3>7. Verse and chorus are not the same</h3>
-        <p>Often the same few chords come around for the whole song. It still goes somewhere because of four controls: how many notes, how high, how loud, and how busy the bass is.</p>
+        <h3>7. Kıta ve nakarat aynı değildir</h3>
+        <p>Çoğu zaman şarkı boyunca aynı birkaç akor döner. Yine de bir şeylerin gelişmesi dört ayara bağlıdır: kaç ses çaldığın, ne kadar tiz ve ne kadar güçlü çaldığın, basın ne kadar hareketli olduğu.</p>
         <ul class="article-steps-list">
-          <li><strong>Intro:</strong> the riff, or just the upper notes.</li>
-          <li><strong>Verse:</strong> long bass notes, few notes on top, plenty of room for the words.</li>
-          <li><strong>Before the chorus:</strong> the groove comes in and gets louder. Or you leave one beat of silence.</li>
-          <li><strong>Chorus:</strong> octaves on the left, full chords on the right, accents on 2 and 4.</li>
-          <li><strong>Last verse or bridge:</strong> almost nothing once more. That makes the final chorus count.</li>
+          <li><strong>Giriş:</strong> riff ya da yalnızca üst sesler.</li>
+          <li><strong>Kıta:</strong> uzun bas, az ses, sözler için bolca yer.</li>
+          <li><strong>Nakarattan önce:</strong> groove başlar ve güçlenir. Ya da bir vuruş sessizlik bırakırsın.</li>
+          <li><strong>Nakarat:</strong> solda oktavlar (elin küçükse tek bas sesleri), sağda dolu akorlar, 2 ve 4’te vurgu.</li>
+          <li><strong>Son kıta veya köprü:</strong> bir kez daha neredeyse hiçbir şey. Böylece son nakarat etkisini gösterir.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Four bars of verse, four bars of chorus</h4>
-          <p>Both parts use the same chords and the same tempo.</p>
+          <h4>Dört ölçü kıta, dört ölçü nakarat</h4>
+          <p>İki bölümün akorları ve temposu aynı.</p>
           <div data-comping-figure="verse"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Verse, then chorus</span></button>
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Önce kıta, sonra nakarat</span></button>
           </div>
         </div>
-        <h3>8. What type is your song?</h3>
-        <p>Not every song rocks along in eighth notes. Keep the bass line and the voicing, and just change the rhythm. The songs named here stand for a way of playing. The examples are small patterns of our own.</p>
+        <h3>8. Senin şarkın hangi türden?</h3>
+        <p>Her şarkı sekizliklerle salınmaz. Bas çizgisini ve konumu koru, yalnızca ritmi değiştir. Adı geçen şarkılar bir çalış biçimini temsil eder. Örnekler ise bize ait küçük kalıplardır.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Broken sixteenths</h4>
-          <p>You hear an even ripple, as in “Someone Like You” by Adele. The right hand alternates bottom, top, middle, top over a long bass note. Only the first note of each group of four is stressed.</p>
+          <h4>Kırık onaltılıklar</h4>
+          <p>Adele’in “Someone Like You” şarkısındaki gibi eşit bir akış duyarsın. Sağ el, uzun bir basın üzerinde alt, üst, orta, üst diye gidip gelir. Her dörtlü grubun yalnızca ilk sesi vurgulanır.</p>
           <div data-comping-figure="broken"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Broken sixteenths</span></button>
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Kırık onaltılıklar</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Three, three, two</h4>
-          <p>You hear a circling pattern that pulls against the beat, as in “Clocks” by Coldplay. Divide eight eighth notes into 3 + 3 + 2 and stress the top note each time. Your foot keeps tapping steady quarter notes.</p>
+          <h4>Üç, üç, iki</h4>
+          <p>Coldplay’in “Clocks” şarkısındaki gibi dönüp duran ve vuruşa karşı çeken bir kalıp duyarsın. Sekiz sekizliği 3 + 3 + 2 diye böl ve her seferinde en üst sesi vurgula. Ayağın bu sırada eşit dörtlükler vurmaya devam eder.</p>
           <div data-comping-figure="tresillo"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Three, three, two</span></button>
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Üç, üç, iki</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Ballad in six-eight</h4>
-          <p>You can count “1 2 3 4 5 6” and sway on 1 and 4, as in “Hallelujah” by Leonard Cohen. The bass comes on 1 and 4, and the right hand runs up the chord and back down.</p>
+          <h4>Altı sekizlik balad</h4>
+          <p>“1 2 3 4 5 6” diye sayabilir, 1 ve 4’te salınırsın, Leonard Cohen’in “Hallelujah” şarkısındaki gibi. Bas 1 ve 4’te gelir, sağ el akoru yukarı çıkıp tekrar iner.</p>
           <div data-comping-figure="six"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballad in six-eight</span></button>
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Altı sekizlik balad</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Guitar song</h4>
-          <p>The original is mostly a guitar. Transfer its strumming pattern instead of holding triads. A very common one is “down, down up, up down up”: right hand on 1, 2, the “and” of 2, the “and” of 3, 4, and the “and” of 4. There is no strum on 3, so your left hand fills in.</p>
+          <h4>Gitar şarkısı</h4>
+          <p>Orijinalde ağırlıklı olarak bir gitar çalar. Üçlü akorları uzatmak yerine gitarın vuruş kalıbını aktar. Çok yaygın bir kalıp “aşağı, aşağı yukarı, yukarı aşağı yukarı”dır: sağ el 1, 2, “2 ve”, “3 ve”, 4, “4 ve”de çalar. 3’te vuruş yoktur, oraya sol el girer.</p>
           <div data-comping-figure="strum"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Guitar song</span></button>
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Gitar şarkısı</span></button>
           </div>
         </div>
-        <h3>How to approach a new song</h3>
+        <h3>Yeni bir şarkıya nasıl başlarsın?</h3>
         <ol class="article-steps-list">
-          <li><strong>Listen:</strong> the chorus three times, as above. Mark on the sheet where the bass plays and whether the chord changes on beat 1 or earlier.</li>
-          <li><strong>Bass:</strong> play only the bass line and hum the melody.</li>
-          <li><strong>Voicing:</strong> find the note that can stay put, and write down the top notes.</li>
-          <li><strong>Groove:</strong> loop it over just two chords, slowly, until you can talk while playing.</li>
-          <li><strong>Song:</strong> play it all the way through. Then thin out the verse, and add the riff and fills last.</li>
+          <li><strong>Dinle:</strong> yukarıdaki gibi nakaratı üç kez. Basın nerede çaldığını ve akorun 1’de mi, daha erken mi değiştiğini kâğıda işaretle.</li>
+          <li><strong>Bas:</strong> yalnızca bas çizgisini çal ve melodiyi mırıldan.</li>
+          <li><strong>Konum:</strong> yerinde kalabilecek sesi bul ve en üst sesleri yaz.</li>
+          <li><strong>Groove:</strong> yalnızca iki akorla, yavaşça döndür, ta ki çalarken konuşabilene kadar.</li>
+          <li><strong>Şarkı:</strong> baştan sona durmadan çal. Sonra kıtayı sadeleştir, en son riff’i ve dolguları ekle.</li>
         </ol>
-        <h3>When you get stuck</h3>
+        <h3>Takıldığında</h3>
         <ul class="article-steps-list">
-          <li><strong>It’s too much at once:</strong> take layers away in this order: fills, early changes, thumb. The bass stays.</li>
-          <li><strong>The groove stumbles at the change:</strong> practice only the seam, the last beat of one bar and the first beat of the next.</li>
-          <li><strong>It sounds stiff:</strong> check your volumes. The bass and upper notes carry the sound, and the thumb is barely there.</li>
-          <li><strong>It sounds muddy:</strong> change the pedal with every new bass note, right after you play it. And leave out the third on the left.</li>
-          <li><strong>It all falls apart when you sing:</strong> go back one layer until both work together.</li>
-          <li><strong>Nobody is singing:</strong> play the melody on top in your right hand, with one or two chord notes below it on the beats. Your left hand takes over the notes in between.</li>
-          <li><strong>It still sounds wrong:</strong> trust your ear more than the sheet. Chord sheets from the internet often leave out bass notes and quick changes.</li>
+          <li><strong>Hepsi birden çok geliyor:</strong> katmanları şu sırayla çıkar: dolgular, erken değişimler, başparmak. Bas kalır.</li>
+          <li><strong>Groove değişimde tökezliyor:</strong> yalnızca birleşme yerini çalış, yani bir ölçünün son vuruşunu ve sonrakinin ilk vuruşunu.</li>
+          <li><strong>Katı duyuluyor:</strong> ses düzeylerini kontrol et. Tınıyı bas ve üst sesler taşır, başparmak zar zor duyulur.</li>
+          <li><strong>Bulanık duyuluyor:</strong> her yeni bas sesinde pedalı kısaca kaldır ve hemen ardından yeniden bas. Sol elde pes bölgede sıkışık üçlü akorlar yerine tek sesler, beşliler veya oktavlar çal.</li>
+          <li><strong>Şarkı söyleyince her şey dağılıyor:</strong> ikisi birlikte yürüyene kadar bir katman geri dön.</li>
+          <li><strong>Kimse şarkı söylemiyor:</strong> melodiyi sağ elde en üstte çal, altına vuruşlarda bir iki akor sesi koy. Aradaki sesleri sol el üstlenir.</li>
+          <li><strong>Her şeye rağmen yanlış duyuluyor:</strong> kâğıttan çok kulağına güven. İnternetteki akor kâğıtlarında bas sesleri ve hızlı değişimler çoğu zaman eksiktir.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-open-tool="piano-guide">Tool: Piano Guide →</button>
-          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Knowledge: Sing &amp; Play →</button>
-          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article: The 4-Chord Phenomenon →</button>
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Araç: Klavye Rehberi →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Teori: Çal ve Söyle →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Makale: 4 akor fenomeni →</button>
         </div>
       </div>
     `}];

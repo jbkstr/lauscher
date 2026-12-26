@@ -39,7 +39,7 @@ def parse_args():
     parser.add_argument("--lang", action="append", choices=scope.ALL_LANGS, help="Wiederholbar, Standard de")
     parser.add_argument("--viewport", action="append", type=viewport, help="Wiederholbar, z. B. 375x667")
     parser.add_argument("--base", default="main")
-    parser.add_argument("--all-langs", action="store_true", help="Alle zehn Sprachen")
+    parser.add_argument("--all-langs", action="store_true", help="Alle zwölf Sprachen")
     parser.add_argument("--timeout", type=int, default=3600, help="Zeitlimit für den Smoke in Sekunden")
     parser.add_argument("--chrome", help="Pfad zu Chrome/Chromium")
     args = parser.parse_args()

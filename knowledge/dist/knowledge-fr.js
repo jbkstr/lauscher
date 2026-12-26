@@ -2967,171 +2967,171 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Théorie : Tablature →</button>
         </div>
       </div>
-    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano: from chord sheet to song","subtitle":"Why bass on the left and triads on the right don’t sound like the song yet","tag":"Piano practice","render":() => `
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano : de la grille d’accords à la chanson","subtitle":"Pourquoi la basse à gauche et la triade à droite ne sonnent pas encore comme la chanson","tag":"Pratique du piano","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-peach">Practice</span>
-        <h2>From chord sheet to song</h2>
-        <p class="article-lead">You know the chords. You play the bass on the left and the triad on the right, and it still doesn’t sound like the song. Your chord shapes are not the problem. The chord sheet leaves out most of what you hear on the recording.</p>
-        <p>What’s missing is where the bass is heading, how the notes are spread, the rhythm, the fills and the build-up. Here they are added one after another, layer by layer, always over the same four chords.</p>
+        <span class="k-card-tag tag-peach">Pratique</span>
+        <h2>De la grille d’accords à la chanson</h2>
+        <p class="article-lead">Tu connais les accords. Tu joues la basse à gauche et la triade à droite, et pourtant ça ne sonne pas comme la chanson. Tes positions ne sont pas en cause. La grille d’accords laisse de côté presque tout ce que tu entends sur l’enregistrement.</p>
+        <p>Il manque le chemin de la basse, la disposition des notes, le rythme, les petites réponses et la construction du morceau. Ici, tu les ajoutes l’un après l’autre, couche par couche, toujours sur les quatre mêmes accords.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Both times the sheet says C, G, Am, F</h4>
-          <p>Listen to both versions first. In the chart, each row is one key, from high to low, and the boxes show when it sounds. Tap a chord to hear just that bar.</p>
+          <h4>Les deux fois, la grille indique C, G, Am, F</h4>
+          <p>Écoute d’abord les deux versions. Dans le schéma, chaque ligne est une touche, de l’aigu au grave, et les cases montrent quand elle sonne. Touche un accord pour n’entendre que cette mesure.</p>
           <div data-comping-figure="sheet"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">As on the sheet</span></button>
-            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">As in a song</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Comme sur la grille</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Comme dans la chanson</span></button>
           </div>
         </div>
-        <h3>1. Listen first: who plays what?</h3>
-        <p>On the recording, there is usually a whole band. You have two hands. So don’t try to copy everything. Translate what matters most.</p>
+        <h3>1. Écoute d’abord : qui joue quoi ?</h3>
+        <p>Sur l’enregistrement, il y a le plus souvent tout un groupe. Toi, tu as deux mains. N’essaie donc pas de tout reproduire, traduis l’essentiel.</p>
         <ul class="article-steps-list">
-          <li><strong>Bass and kick drum</strong> become your left hand.</li>
-          <li><strong>Snare or claps</strong> become right-hand accents, usually on 2 and 4.</li>
-          <li><strong>Hi-hat or guitar</strong> become soft notes in between, often played with the thumb.</li>
-          <li><strong>Strings and pads</strong> become held notes and pedal.</li>
-          <li><strong>The riff everyone recognizes</strong> goes on top in your right hand.</li>
-          <li><strong>The vocals</strong> are not yours to play. You leave room for them.</li>
+          <li><strong>La basse et la grosse caisse</strong> passent à la main gauche.</li>
+          <li><strong>La caisse claire ou les claps</strong> deviennent des accents à la main droite, en général sur 2 et 4.</li>
+          <li><strong>Le charleston ou la guitare</strong> deviennent des notes douces entre les temps, souvent jouées au pouce.</li>
+          <li><strong>Les cordes et les nappes</strong> deviennent des notes tenues et de la pédale.</li>
+          <li><strong>Le riff que tout le monde reconnaît</strong> se place en haut, à la main droite.</li>
+          <li><strong>Le chant,</strong> tu ne le joues pas. Tu lui laisses de la place.</li>
         </ul>
-        <p>Listen to the chorus three times: once for the bass only, once for the drums only, and once for whatever you would hum along to. From that, pick <strong>one bass line, one rhythm and one signature element</strong>. You rarely need more.</p>
-        <h3>2. Left hand: the bass is going somewhere</h3>
-        <p>If you only put the root on beat 1, you get four separate chords. In a song, the bass plays a line that connects them. There are three ways to do that:</p>
+        <p>Écoute le refrain trois fois : une fois seulement la basse, une fois seulement la batterie, une fois ce que tu fredonnerais. Choisis-y <strong>une ligne de basse, un rythme et un signe distinctif</strong>. Il en faut rarement plus.</p>
+        <h3>2. À gauche : la basse va quelque part</h3>
+        <p>Si tu poses seulement la fondamentale sur le premier temps, tu obtiens quatre accords isolés. Dans une chanson, la basse joue une ligne qui les relie. Il y a trois moyens pour cela :</p>
         <ul class="article-steps-list">
-          <li><strong>Borrow the rhythm of the kick drum.</strong> A very common one is 1, the “and” of 2, and 3.</li>
-          <li><strong>Walk instead of jumping.</strong> Put a B in the bass under the G chord, and the line runs C, B, A. On a chord sheet, that is written G/B.</li>
-          <li><strong>Play a connecting note just before the change.</strong> Here, a G leads from A to F, and later from F back to C.</li>
+          <li><strong>Reprendre le rythme de la grosse caisse.</strong> Très souvent, c’est 1, « 2 et », 3.</li>
+          <li><strong>Marcher au lieu de sauter.</strong> Mets un Si (B) à la basse sous l’accord de G, et la ligne descend Do, Si, La. Sur la grille, cela s’écrit G/B.</li>
+          <li><strong>Jouer une note de liaison juste avant le changement.</strong> Ici, un Sol (G) mène de La à Fa, puis plus tard de Fa à Do.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>From roots to a line</h4>
-          <p>The right hand stays the same. Only the left hand changes.</p>
+          <h4>De la fondamentale à la ligne</h4>
+          <p>La main droite ne change pas. Seule la main gauche change.</p>
           <div data-comping-figure="bass" data-comping-start="2"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Roots only</span></button>
-            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Bass line</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Fondamentales seules</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Ligne de basse</span></button>
           </div>
         </div>
-        <h3>3. Right hand: sound, not triads</h3>
-        <p>In pop songs, you hear plain triads less often than the sheet suggests. Three things make the difference:</p>
+        <h3>3. À droite : une couleur plutôt qu’une triade</h3>
+        <p>Dans les chansons pop, la triade toute simple est plus rare que la grille ne le laisse penser. Trois choses font la différence :</p>
         <ul class="article-steps-list">
-          <li><strong>One note stays put.</strong> Here, the G fits all four chords. It turns Am into Am7, and without its third, A, the F sounds open and wide (Fsus2).</li>
-          <li><strong>Doubled notes are dropped.</strong> If the B is already in the bass, you don’t need it again on the right.</li>
-          <li><strong>The top note matters most.</strong> People hear it as a small melody, here C, D, C, C. If it clashes with the vocals, find another position.</li>
+          <li><strong>Une note reste en place.</strong> Ici, le Sol (G) convient aux quatre accords. Il transforme Am en Am7, et sans sa tierce, La, l’accord de F sonne ouvert et large (Fsus2).</li>
+          <li><strong>Les notes doublées disparaissent.</strong> Si le Si est déjà à la basse, pas besoin de le rejouer à droite.</li>
+          <li><strong>La note du haut compte le plus.</strong> On l’entend comme une petite mélodie, ici Do, Ré, Do, Do. Si elle frotte avec le chant, cherche une autre position.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Triads or open voicing?</h4>
-          <p>The bass line is the same. On the right, only the notes that have to move still move.</p>
+          <h4>Triade ou son ouvert ?</h4>
+          <p>La ligne de basse est la même. À droite, seules bougent les notes qui doivent bouger.</p>
           <div data-comping-figure="voicing"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Triads</span></button>
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Open voicing</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Triades</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Son ouvert</span></button>
           </div>
         </div>
-        <h3>4. Both hands play one groove</h3>
-        <p>This is often the hardest part. Many people practice right and left separately and then put them together. But the groove only happens <strong>between</strong> the hands. So split your right hand: the upper notes go on the beats, and the thumb plays softly in between. Together with the bass, that gives you steady eighth notes, like a hi-hat.</p>
-        <p>Tap it on a table first and say: “both, thumb, top, both, both, thumb, top, thumb.” Add the keys only once that feels smooth.</p>
+        <h3>4. Les deux mains jouent un seul groove</h3>
+        <p>C’est souvent là que ça coince le plus. Beaucoup travaillent la droite et la gauche séparément, puis les assemblent. Mais le groove ne naît qu’<strong>entre</strong> les mains. Partage donc ta main droite : les notes du haut tombent sur les temps, le pouce joue doucement entre les deux. Avec la basse, cela donne des croches régulières, comme un charleston.</p>
+        <p>Tape-le d’abord sur la table en disant : « ensemble, pouce, haut, ensemble, ensemble, pouce, haut, pouce ». N’ajoute les touches que lorsque ça tourne bien.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Held or in the groove?</h4>
-          <p>The same notes, just spread differently across the bar.</p>
+          <h4>Tenu ou dans le groove ?</h4>
+          <p>Les mêmes notes, simplement réparties autrement dans la mesure.</p>
           <div data-comping-figure="groove"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Chords held</span></button>
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">With groove</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Accords tenus</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Avec groove</span></button>
           </div>
         </div>
-        <h3>5. The chord arrives earlier than you think</h3>
-        <p>In many pop songs, the chord doesn’t change on beat 1 but already on the “and” of 4. The bass still lands on 1. This small shift pushes the music forward, and without it a song can sound stiff. In the chart, a dashed outline marks a note that is still held from the bar before.</p>
+        <h3>5. L’accord arrive plus tôt que tu ne le crois</h3>
+        <p>Dans beaucoup de chansons pop, l’accord ne change pas sur le 1, mais déjà sur « 4 et ». La basse, elle, tombe quand même sur le 1. Ce petit décalage pousse la musique vers l’avant, et sans lui une chanson peut vite sembler raide. Dans le schéma, un contour en pointillé marque une note encore tenue de la mesure précédente.</p>
         <div class="article-highlight-box comping-example">
-          <h4>On beat 1 or early?</h4>
-          <p>Listen to the moment between two bars. Practice the early change in just one place at first, for example before the F.</p>
+          <h4>Sur le 1 ou en avance ?</h4>
+          <p>Écoute le passage d’une mesure à l’autre. Travaille d’abord l’anticipation à un seul endroit, par exemple avant le F.</p>
           <div data-comping-figure="push" data-comping-start="1"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Change on beat 1</span></button>
-            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Early change</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Changement sur le 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">En avance</span></button>
           </div>
         </div>
-        <h3>6. Play into the gaps</h3>
-        <p>When nobody is singing, the piano can answer. Three to five notes are enough, and the last one leads into the next chord. In C major, <strong>C, D, E, G and A</strong> fit over all four chords. If the song has a well-known riff, use that instead of a fill of your own. It tells people which song this is faster than any beautiful chord.</p>
+        <h3>6. Jouer dans les silences</h3>
+        <p>Quand personne ne chante, le piano peut répondre. Trois à cinq notes suffisent, et la dernière mène à l’accord suivant. En Do majeur, <strong>Do, Ré, Mi, Sol et La</strong> vont sur les quatre accords. Si la chanson a un riff connu, joue-le plutôt qu’une réponse à toi. Il fait reconnaître la chanson plus vite que n’importe quel bel accord.</p>
         <div class="article-highlight-box comping-example">
-          <h4>The fourth bar answers</h4>
-          <p>The chart shows the bar with the fill.</p>
+          <h4>La quatrième mesure répond</h4>
+          <p>Le schéma montre la mesure avec la réponse.</p>
           <div data-comping-figure="song" data-comping-start="3"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Without fill</span></button>
-            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">With fill</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Sans réponse</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Avec réponse</span></button>
           </div>
         </div>
-        <h3>7. Verse and chorus are not the same</h3>
-        <p>Often the same few chords come around for the whole song. It still goes somewhere because of four controls: how many notes, how high, how loud, and how busy the bass is.</p>
+        <h3>7. Couplet et refrain ne se jouent pas pareil</h3>
+        <p>Souvent, les mêmes accords reviennent pendant toute la chanson. Si elle évolue quand même, c’est grâce à quatre réglages : le nombre de notes, leur hauteur, le volume et l’activité de la basse.</p>
         <ul class="article-steps-list">
-          <li><strong>Intro:</strong> the riff, or just the upper notes.</li>
-          <li><strong>Verse:</strong> long bass notes, few notes on top, plenty of room for the words.</li>
-          <li><strong>Before the chorus:</strong> the groove comes in and gets louder. Or you leave one beat of silence.</li>
-          <li><strong>Chorus:</strong> octaves on the left, full chords on the right, accents on 2 and 4.</li>
-          <li><strong>Last verse or bridge:</strong> almost nothing once more. That makes the final chorus count.</li>
+          <li><strong>Intro :</strong> le riff, ou seulement les notes du haut.</li>
+          <li><strong>Couplet :</strong> basses longues, peu de notes, beaucoup de place pour le texte.</li>
+          <li><strong>Avant le refrain :</strong> le groove démarre et monte en volume. Ou bien tu laisses un temps de silence.</li>
+          <li><strong>Refrain :</strong> octaves à gauche (une seule note de basse si ta main est petite), accords pleins à droite, accents sur 2 et 4.</li>
+          <li><strong>Dernier couplet ou pont :</strong> encore une fois presque rien. Le dernier refrain n’en aura que plus d’effet.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Four bars of verse, four bars of chorus</h4>
-          <p>Both parts use the same chords and the same tempo.</p>
+          <h4>Quatre mesures de couplet, quatre mesures de refrain</h4>
+          <p>Les deux parties ont les mêmes accords et le même tempo.</p>
           <div data-comping-figure="verse"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Verse, then chorus</span></button>
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Couplet, puis refrain</span></button>
           </div>
         </div>
-        <h3>8. What type is your song?</h3>
-        <p>Not every song rocks along in eighth notes. Keep the bass line and the voicing, and just change the rhythm. The songs named here stand for a way of playing. The examples are small patterns of our own.</p>
+        <h3>8. De quel type est ta chanson ?</h3>
+        <p>Toutes les chansons ne se balancent pas en croches. Garde la ligne de basse et la position, change seulement le rythme. Les chansons citées illustrent une façon de jouer. Les exemples sont de petits motifs à nous.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Broken sixteenths</h4>
-          <p>You hear an even ripple, as in “Someone Like You” by Adele. The right hand alternates bottom, top, middle, top over a long bass note. Only the first note of each group of four is stressed.</p>
+          <h4>Doubles croches arpégées</h4>
+          <p>Tu entends un ruissellement régulier, comme dans « Someone Like You » d’Adele. La main droite alterne bas, haut, milieu, haut sur une longue basse. Seule la première note de chaque groupe de quatre est accentuée.</p>
           <div data-comping-figure="broken"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Broken sixteenths</span></button>
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Doubles croches arpégées</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Three, three, two</h4>
-          <p>You hear a circling pattern that pulls against the beat, as in “Clocks” by Coldplay. Divide eight eighth notes into 3 + 3 + 2 and stress the top note each time. Your foot keeps tapping steady quarter notes.</p>
+          <h4>Trois, trois, deux</h4>
+          <p>Tu entends un motif qui tourne et tire contre le temps, comme dans « Clocks » de Coldplay. Partage huit croches en 3 + 3 + 2 et accentue à chaque fois la note du haut. Ton pied continue à battre des noires régulières.</p>
           <div data-comping-figure="tresillo"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Three, three, two</span></button>
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Trois, trois, deux</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Ballad in six-eight</h4>
-          <p>You can count “1 2 3 4 5 6” and sway on 1 and 4, as in “Hallelujah” by Leonard Cohen. The bass comes on 1 and 4, and the right hand runs up the chord and back down.</p>
+          <h4>Ballade à six-huit</h4>
+          <p>Tu peux compter « 1 2 3 4 5 6 » et tu te balances sur 1 et 4, comme dans « Hallelujah » de Leonard Cohen. La basse vient sur 1 et 4, la main droite monte l’accord puis le redescend.</p>
           <div data-comping-figure="six"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballad in six-eight</span></button>
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballade à six-huit</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Guitar song</h4>
-          <p>The original is mostly a guitar. Transfer its strumming pattern instead of holding triads. A very common one is “down, down up, up down up”: right hand on 1, 2, the “and” of 2, the “and” of 3, 4, and the “and” of 4. There is no strum on 3, so your left hand fills in.</p>
+          <h4>Chanson à la guitare</h4>
+          <p>Dans l’original, c’est surtout une guitare. Reprends sa rythmique au lieu de tenir des accords. Un motif très répandu est « bas, bas haut, haut bas haut » : main droite sur 1, 2, « 2 et », « 3 et », 4, « 4 et ». Il n’y a pas de coup sur le 3, c’est donc la main gauche qui le joue.</p>
           <div data-comping-figure="strum"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Guitar song</span></button>
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Chanson à la guitare</span></button>
           </div>
         </div>
-        <h3>How to approach a new song</h3>
+        <h3>Comment aborder une nouvelle chanson</h3>
         <ol class="article-steps-list">
-          <li><strong>Listen:</strong> the chorus three times, as above. Mark on the sheet where the bass plays and whether the chord changes on beat 1 or earlier.</li>
-          <li><strong>Bass:</strong> play only the bass line and hum the melody.</li>
-          <li><strong>Voicing:</strong> find the note that can stay put, and write down the top notes.</li>
-          <li><strong>Groove:</strong> loop it over just two chords, slowly, until you can talk while playing.</li>
-          <li><strong>Song:</strong> play it all the way through. Then thin out the verse, and add the riff and fills last.</li>
+          <li><strong>Écouter :</strong> le refrain trois fois, comme plus haut. Note sur la grille où joue la basse et si l’accord change sur le 1 ou plus tôt.</li>
+          <li><strong>Basse :</strong> joue seulement la ligne de basse et fredonne la mélodie.</li>
+          <li><strong>Position :</strong> cherche la note qui peut rester en place et écris les notes du haut.</li>
+          <li><strong>Groove :</strong> fais-le tourner sur deux accords seulement, lentement, jusqu’à pouvoir parler en jouant.</li>
+          <li><strong>Chanson :</strong> joue-la d’un bout à l’autre. Allège ensuite le couplet et ajoute le riff et les réponses en dernier.</li>
         </ol>
-        <h3>When you get stuck</h3>
+        <h3>Quand ça coince</h3>
         <ul class="article-steps-list">
-          <li><strong>It’s too much at once:</strong> take layers away in this order: fills, early changes, thumb. The bass stays.</li>
-          <li><strong>The groove stumbles at the change:</strong> practice only the seam, the last beat of one bar and the first beat of the next.</li>
-          <li><strong>It sounds stiff:</strong> check your volumes. The bass and upper notes carry the sound, and the thumb is barely there.</li>
-          <li><strong>It sounds muddy:</strong> change the pedal with every new bass note, right after you play it. And leave out the third on the left.</li>
-          <li><strong>It all falls apart when you sing:</strong> go back one layer until both work together.</li>
-          <li><strong>Nobody is singing:</strong> play the melody on top in your right hand, with one or two chord notes below it on the beats. Your left hand takes over the notes in between.</li>
-          <li><strong>It still sounds wrong:</strong> trust your ear more than the sheet. Chord sheets from the internet often leave out bass notes and quick changes.</li>
+          <li><strong>C’est trop à la fois :</strong> enlève des couches dans cet ordre : réponses, anticipations, pouce. La basse reste.</li>
+          <li><strong>Le groove accroche au changement :</strong> ne travaille que la jointure, le dernier temps d’une mesure et le premier de la suivante.</li>
+          <li><strong>Ça sonne raide :</strong> vérifie les volumes. La basse et les notes du haut portent le son, le pouce se devine à peine.</li>
+          <li><strong>Ça sonne brouillon :</strong> relève la pédale à chaque nouvelle note de basse et remets-la juste après. Et dans le grave, joue à gauche des notes seules, des quintes ou des octaves plutôt que des triades serrées.</li>
+          <li><strong>Tout s’écroule quand tu chantes :</strong> reviens une couche en arrière, jusqu’à ce que les deux tiennent ensemble.</li>
+          <li><strong>Personne ne chante :</strong> joue la mélodie en haut à la main droite, avec une ou deux notes de l’accord en dessous sur les temps. La main gauche prend en charge les notes intermédiaires.</li>
+          <li><strong>Ça sonne faux malgré tout :</strong> fie-toi à ton oreille plus qu’à la grille. Les grilles trouvées sur Internet oublient souvent des notes de basse et des changements rapides.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-open-tool="piano-guide">Tool: Piano Guide →</button>
-          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Knowledge: Sing &amp; Play →</button>
-          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article: The 4-Chord Phenomenon →</button>
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Outil : Clavier →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Théorie : Chanter &amp; Jouer →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article : Le phénomène des 4 accords →</button>
         </div>
       </div>
     `}];

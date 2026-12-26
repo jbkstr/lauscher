@@ -1340,5 +1340,121 @@ registerRenderers("singAndPlay", {
       <p class="k-tip"><strong>نصيحة إضافية من Lauscher:</strong> في وحدتي <strong>الصولفيج</strong> و<strong>الألحان</strong> داخل Lauscher، جرّب غناء النغمة المطلوبة بصوت عالٍ <em>قبل</em> الضغط على المفتاح: هكذا تربط الأذن والصوت والأصابع في رد فعل واحد.</p>
     </article>
   `;
+},
+  sv: function renderSingAndPlayReferenceHTML_SV() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. Principen bakom koordinationen</span>
+        <span class="k-ratio-chip">Autopilot &amp; fokus</span>
+      </div>
+      <h4>Varför man snubblar i början när man sjunger &amp; spelar samtidigt</h4>
+      <p>
+        När du spelar och sjunger delar två helt olika system på samma takt: dina <strong>händer</strong> (finmotorik, greppbyten, anslag) och din <strong>röst</strong> (andning, tonhöjd, text). Men arbetsminnet kan inte styra två <em>nya</em> förlopp medvetet på samma gång.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Minst ett system på autopilot</strong> Så länge de två krockar tänker hjärnan fortfarande aktivt på båda. Lösningen: öva först in kompet (eller först sången) tills det går av sig självt, som att gå i trappor.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Skilj på rytm och tonhöjd</strong> De flesta missar är rytmiska, inte fel toner! Så fort en stavelse ligger mellan två anslag stannar handen upp, om inte timingen har övats in för sig.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Nynna först på ”la” eller ”du”</strong> Texten tar enormt mycket av hjärnans språkkapacitet. Nynnar du först en passage på en enda stavelse har du all uppmärksamhet kvar till intonation och groove.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Gemensam puls i kroppen</strong> En fot som gungar mjukt eller en inre metronom är den gemensamma dirigenten. Rösten rättar sig inte efter handen eller tvärtom, utan <em>båda</em> rättar sig efter pulsen.
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Öva effektivt i 5 steg</span>
+        <span class="k-ratio-chip">Övningsmetod</span>
+      </div>
+      <h4>Den beprövade 5-stegsmetoden för varje låt</h4>
+      <p>
+        I stället för att börja om hela låten gång på gång och snubbla på samma ställe varje gång kan du dela upp samspelet i fem tydliga steg:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Samtalstestet (gör handen automatisk):</strong> Spela bara kompmönstret i 1–2 minuter i sträck, tills du avslappnat kan räkna till 20 eller föra ett kort samtal samtidigt. Hakar handen upp sig när du pratar behöver instrumentet först 5 minuter till för sig självt.
+        </li>
+        <li>
+          <strong>2. Säg rytmen i stället för att sjunga:</strong> Spela igenom ackorden och <strong>säg texten i exakt rytm</strong> i ett bekvämt talläge. Utan melodin att tänka på känner du direkt vilka stavelser som ligger på slagen och vilka som ligger mellan dem.
+        </li>
+        <li>
+          <strong>3. Markera ankarpunkter (”stavelse möter slag”):</strong> Skriv eller tänk ut tydliga kopplingspunkter: <em>”På ’natt’ tar jag bastonen”</em> eller <em>”Stavelsen ’fri’ kommer precis på uppslaget mellan 2 och 3”</em>. Hjärnan lär sig genom exakta mötesplatser!
+        </li>
+        <li>
+          <strong>4. Förenkla kompet radikalt &amp; bygg slingor på 1 takt:</strong> Spela först bara <strong>ett enda ackord på slag 1</strong> och sjung hela frasen över det. Först när det går lätt tillkommer slag 3, och senare hela anslags- eller plockmönstret. Öva alltid bara 1–2 takter i en slinga!
+        </li>
+        <li>
+          <strong>5. Slow motion (60 %) &amp; ”ghost singing”:</strong> Sänk tempot rejält. Vid knepiga sånginsatser tänker du först bara melodin tyst i huvudet ett varv, nynnar den svagt nästa varv och sjunger sedan fritt över kompet.
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. Konkreta övningar för vardagen</span>
+        <span class="k-ratio-chip">Gör direkt</span>
+      </div>
+      <h4>6 riktade övningar för koordination &amp; oberoende</h4>
+      <p>
+        Redan 5 till 8 minuter med en eller två av de här övningarna före själva låten ger märkbart snabbare resultat än att bara upprepa:
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>Övning 1 – prat- &amp; räknetestet:</strong> Spela en enkel kadens (<code>I – V – vi – IV</code>) i ett jämnt anslags- eller pianomönster och läs samtidigt några rader högt eller räkna baklänges från 20 till 1. Mål: groovet får inte rubbas en millimeter.
+        </li>
+        <li>
+          <strong>Övning 2 – ett ankare per ackord:</strong> Slå an varje ackord exakt en gång på slag 1 (som helnot) och sjung versen fritt över den liggande klangen. Det ger utrymme för uttryck, andning och exakta ackordbyten utan tidspress.
+        </li>
+        <li>
+          <strong>Övning 3 – liggande grundton (bordunträning):</strong> Håll bara den öppna grundtonen och kvinten (<code>C3 + G3</code>) på ditt instrument och sjung en liten melodi eller intervall över. Perfekt för att få rösten säker utan att greppbyten stör.
+        </li>
+        <li>
+          <strong>Övning 4 – övningen med förtida insatser &amp; offbeat (”4-och”-fällan):</strong> I pop och soul kommer rösten ofta in ett halvt slag <em>före</em> ettan (på <code>4-och</code>), medan gitarren eller pianot byter precis på 1. Knacka raka fjärdedelar och säg eller sjung bara fraser som börjar på ”och”.
+        </li>
+        <li>
+          <strong>Övning 5 – vandrande bas mot liggande sångton:</strong> Spela en lugn följd i basen (t.ex. <code>C – F – G – C</code>) medan rösten hela tiden håller samma ankarton (<code>G</code>) stadigt. Över F skaver den kort som nona, och det är just den spänningen du ska hålla ut. Eller gör tvärtom: håll ett enda ackord och sjung skaltoner upp och ner.
+        </li>
+        <li>
+          <strong>Övning 6 – 20 sekunder med mobilen:</strong> Spela in en enda kort slinga med mobilen. När du lyssnar avslöjar du direkt ställen där ett slag försvinner i smyg eller en insats hamnar snett.
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Övning 1: kadens att prata till</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Övning 3: bordun + melodi</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Övning 4: puls mot förtida insats</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Övning 5: basen vandrar, tonen ligger</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Instrumenttips &amp; fallgropar</span>
+        <span class="k-ratio-chip">Gitarr, piano &amp; röst</span>
+      </div>
+      <h4>Vad som är särskilt viktigt för varje instrument</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Gitarr: pendellagen</strong> Din anslagshand är en mekanisk pendel (<em>ner – upp – ner – upp</em>). Även i sångpauser och synkoper svänger underarmen jämnt vidare. Du hoppar bara över strängar med avsikt i stället för att stanna.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Piano: bygg upp lager för lager</strong> Börja med bara <em>vänsterhanden (grundton på 1) + sång</em>. Lägg sedan till lugna treklanger i högerhanden på 1 och 3. Komplexa åttondelsgroove och motmelodier kommer allra sist.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Välj rätt tonart</strong> Måste du kämpa om höga toner bryter handens koordination ihop direkt. Tveka aldrig att använda ett <strong>capo</strong> eller transponera ±2 halvtoner, så att rösten bär avslappnat.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Planera in andningspauser</strong> Ofta snubblar man inte <em>inne i</em> en rad, utan före insatsen på nästa. Planera en medveten andningspaus på en fjärdedel före refrängen, medan instrumentet tryggt bär vidare.
+        </div>
+      </div>
+      <p class="k-tip"><strong>Lauscher-tips för mellanstunderna:</strong> Använd övningen <strong>Solfège</strong> eller <strong>Melodifraser</strong> i Lauscher till att först sjunga måltonen högt innan du trycker. Då kopplas öra, röst och grepp ihop direkt i vardagen.</p>
+    </article>
+  `;
 }
 });

@@ -172,7 +172,7 @@ function getLocalizedNotationKeySigName(keySigId = "none", shortZero = false) {
   }
   if (safeId === "Gb") {
     const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
-    return isolateKeyNameNote(tr(useIntl ? "G♭-Dur" : "Ges-Dur", "G♭ Major", { fr: "Sol♭ majeur", es: "Sol♭ mayor", it: "Sol♭ maggiore", nl: "G♭ majeur", pl: useIntl ? "G♭-dur" : "Ges-dur", tr: "G♭ Majör", uk: "Соль♭ мажор", ur: useIntl ? "G♭ میجر" : "Ges میجر", ar: useIntl ? "G♭ كبير" : "Ges كبير" }));
+    return isolateKeyNameNote(tr(useIntl ? "G♭-Dur" : "Ges-Dur", "G♭ Major", { fr: "Sol♭ majeur", es: "Sol♭ mayor", it: "Sol♭ maggiore", nl: "G♭ majeur", pl: useIntl ? "G♭-dur" : "Ges-dur", tr: "G♭ Majör", uk: "Соль♭ мажор", ur: useIntl ? "G♭ میجر" : "Ges میجر", ar: useIntl ? "G♭ كبير" : "Ges كبير", sv: useIntl ? "G♭-dur" : "Gess-dur" }));
   }
   return getKeyDisplayName(safeId);
 }
@@ -275,6 +275,7 @@ function formatSpelledNotationNote(letter, accidental = 0, octave = 4, includeOc
     base = (NOTATION_GERMAN_SPELLED[safeLetter] && NOTATION_GERMAN_SPELLED[safeLetter][String(safeAcc)]) || safeLetter;
   }
   if (accidental === 2) base += useIntl ? "♯" : "is";
+  if (!useIntl) base = localizeGermanNoteName(base);
   return includeOctave ? `${base}${octave}` : base;
 }
 

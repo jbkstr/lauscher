@@ -2959,171 +2959,171 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Теорія: Табулатура →</button>
         </div>
       </div>
-    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano: from chord sheet to song","subtitle":"Why bass on the left and triads on the right don’t sound like the song yet","tag":"Piano practice","render":() => `
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Фортепіано: від аркуша з акордами до пісні","subtitle":"Чому бас у лівій і тризвук у правій ще не звучать як пісня","tag":"Фортепіанна практика","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-peach">Practice</span>
-        <h2>From chord sheet to song</h2>
-        <p class="article-lead">You know the chords. You play the bass on the left and the triad on the right, and it still doesn’t sound like the song. Your chord shapes are not the problem. The chord sheet leaves out most of what you hear on the recording.</p>
-        <p>What’s missing is where the bass is heading, how the notes are spread, the rhythm, the fills and the build-up. Here they are added one after another, layer by layer, always over the same four chords.</p>
+        <span class="k-card-tag tag-peach">Практика</span>
+        <h2>Від аркуша з акордами до пісні</h2>
+        <p class="article-lead">Акорди ти знаєш. Лівою граєш бас, правою тризвук, а все одно звучить не як пісня. Справа не в твоїх акордах. На аркуші з акордами бракує більшості того, що ти чуєш у записі.</p>
+        <p>Бракує руху баса, розташування звуків, ритму, вставок і розвитку. Тут вони додаються одне за одним, шар за шаром, завжди на тих самих чотирьох акордах.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Both times the sheet says C, G, Am, F</h4>
-          <p>Listen to both versions first. In the chart, each row is one key, from high to low, and the boxes show when it sounds. Tap a chord to hear just that bar.</p>
+          <h4>Обидва рази на аркуші стоїть C, G, Am, F</h4>
+          <p>Спершу послухай обидві версії. На схемі кожен рядок — це одна клавіша, від високої до низької, а поля показують, коли вона звучить. Торкнися акорду, щоб почути лише цей такт.</p>
           <div data-comping-figure="sheet"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">As on the sheet</span></button>
-            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">As in a song</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Як на аркуші</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Як у пісні</span></button>
           </div>
         </div>
-        <h3>1. Listen first: who plays what?</h3>
-        <p>On the recording, there is usually a whole band. You have two hands. So don’t try to copy everything. Translate what matters most.</p>
+        <h3>1. Спершу слухай: хто що грає?</h3>
+        <p>У записі зазвичай грає цілий гурт, а в тебе дві руки. Тож не відтворюй усе, а перенеси найважливіше.</p>
         <ul class="article-steps-list">
-          <li><strong>Bass and kick drum</strong> become your left hand.</li>
-          <li><strong>Snare or claps</strong> become right-hand accents, usually on 2 and 4.</li>
-          <li><strong>Hi-hat or guitar</strong> become soft notes in between, often played with the thumb.</li>
-          <li><strong>Strings and pads</strong> become held notes and pedal.</li>
-          <li><strong>The riff everyone recognizes</strong> goes on top in your right hand.</li>
-          <li><strong>The vocals</strong> are not yours to play. You leave room for them.</li>
+          <li><strong>Бас і бочка</strong> переходять до лівої руки.</li>
+          <li><strong>Малий барабан або плескання</strong> стають акцентами в правій, зазвичай на 2 і 4.</li>
+          <li><strong>Хай-хет або гітара</strong> стають тихими звуками між долями, часто великим пальцем.</li>
+          <li><strong>Струнні та педи</strong> стають витриманими звуками й педаллю.</li>
+          <li><strong>Риф, який усі впізнають,</strong> іде нагору в праву руку.</li>
+          <li><strong>Спів</strong> ти не граєш. Ти залишаєш йому місце.</li>
         </ul>
-        <p>Listen to the chorus three times: once for the bass only, once for the drums only, and once for whatever you would hum along to. From that, pick <strong>one bass line, one rhythm and one signature element</strong>. You rarely need more.</p>
-        <h3>2. Left hand: the bass is going somewhere</h3>
-        <p>If you only put the root on beat 1, you get four separate chords. In a song, the bass plays a line that connects them. There are three ways to do that:</p>
+        <p>Послухай приспів тричі: раз лише бас, раз лише ударні й раз те, що хочеться наспівувати. Вибери з цього <strong>одну басову лінію, один ритм і одну впізнавану деталь</strong>. Більше потрібно рідко.</p>
+        <h3>2. Ліва рука: бас кудись прямує</h3>
+        <p>Якщо ставити на 1 лише основний тон, виходять чотири окремі акорди. У пісні бас грає лінію, яка їх поєднує. Для цього є три способи:</p>
         <ul class="article-steps-list">
-          <li><strong>Borrow the rhythm of the kick drum.</strong> A very common one is 1, the “and” of 2, and 3.</li>
-          <li><strong>Walk instead of jumping.</strong> Put a B in the bass under the G chord, and the line runs C, B, A. On a chord sheet, that is written G/B.</li>
-          <li><strong>Play a connecting note just before the change.</strong> Here, a G leads from A to F, and later from F back to C.</li>
+          <li><strong>Взяти ритм бочки.</strong> Дуже поширений — 1, «2 і», 3.</li>
+          <li><strong>Іти кроками, а не стрибати.</strong> В акорді G візьми в басу B (сі), і лінія піде C, B, A. На аркуші це записують як G/B.</li>
+          <li><strong>Зіграти з’єднувальний звук просто перед зміною.</strong> Тут G веде від A до F, а потім від F назад до C.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>From roots to a line</h4>
-          <p>The right hand stays the same. Only the left hand changes.</p>
+          <h4>Від основного тону до лінії</h4>
+          <p>Права рука не змінюється. Змінюється лише ліва.</p>
           <div data-comping-figure="bass" data-comping-start="2"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Roots only</span></button>
-            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Bass line</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Лише основні тони</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Басова лінія</span></button>
           </div>
         </div>
-        <h3>3. Right hand: sound, not triads</h3>
-        <p>In pop songs, you hear plain triads less often than the sheet suggests. Three things make the difference:</p>
+        <h3>3. Права рука: барва замість тризвуку</h3>
+        <p>У поппіснях простий тризвук чути рідше, ніж здається з аркуша. Різницю роблять три речі:</p>
         <ul class="article-steps-list">
-          <li><strong>One note stays put.</strong> Here, the G fits all four chords. It turns Am into Am7, and without its third, A, the F sounds open and wide (Fsus2).</li>
-          <li><strong>Doubled notes are dropped.</strong> If the B is already in the bass, you don’t need it again on the right.</li>
-          <li><strong>The top note matters most.</strong> People hear it as a small melody, here C, D, C, C. If it clashes with the vocals, find another position.</li>
+          <li><strong>Один звук лишається на місці.</strong> Тут G пасує до всіх чотирьох акордів. Am стає Am7, а F без своєї терції A звучить відкрито й широко (Fsus2).</li>
+          <li><strong>Подвоєні звуки зникають.</strong> Якщо B уже в басу, у правій руці він не потрібен.</li>
+          <li><strong>Найвищий звук важить найбільше.</strong> Його чути як маленьку мелодію, тут C, D, C, C. Якщо він сперечається зі співом, пошукай інше розташування.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Triads or open voicing?</h4>
-          <p>The bass line is the same. On the right, only the notes that have to move still move.</p>
+          <h4>Тризвук чи відкрите звучання?</h4>
+          <p>Басова лінія та сама. У правій руці рухається лише те, що мусить рухатися.</p>
           <div data-comping-figure="voicing"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Triads</span></button>
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Open voicing</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Тризвуки</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Відкрите звучання</span></button>
           </div>
         </div>
-        <h3>4. Both hands play one groove</h3>
-        <p>This is often the hardest part. Many people practice right and left separately and then put them together. But the groove only happens <strong>between</strong> the hands. So split your right hand: the upper notes go on the beats, and the thumb plays softly in between. Together with the bass, that gives you steady eighth notes, like a hi-hat.</p>
-        <p>Tap it on a table first and say: “both, thumb, top, both, both, thumb, top, thumb.” Add the keys only once that feels smooth.</p>
+        <h3>4. Обидві руки грають один ґрув</h3>
+        <p>Саме тут найчастіше виникають труднощі. Багато хто вчить праву й ліву окремо, а потім поєднує. Але ґрув народжується лише <strong>між</strong> руками. Тому розділи праву руку: верхні звуки припадають на долі, а великий палець тихо грає між ними. Разом із басом це дає рівні вісімки, як на хай-хеті.</p>
+        <p>Спершу простукай це на столі й промовляй: «разом, палець, верх, разом, разом, палець, верх, палець». Клавіші додавай лише тоді, коли все йде плавно.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Held or in the groove?</h4>
-          <p>The same notes, just spread differently across the bar.</p>
+          <h4>Витримано чи з ґрувом?</h4>
+          <p>Ті самі звуки, лише інакше розподілені в такті.</p>
           <div data-comping-figure="groove"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Chords held</span></button>
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">With groove</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Витримані акорди</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">З ґрувом</span></button>
           </div>
         </div>
-        <h3>5. The chord arrives earlier than you think</h3>
-        <p>In many pop songs, the chord doesn’t change on beat 1 but already on the “and” of 4. The bass still lands on 1. This small shift pushes the music forward, and without it a song can sound stiff. In the chart, a dashed outline marks a note that is still held from the bar before.</p>
+        <h3>5. Акорд приходить раніше, ніж здається</h3>
+        <p>У багатьох поппіснях акорд змінюється не на 1, а вже на «4 і». Бас усе одно вступає на 1. Цей маленький зсув додає руху, а без нього пісня може звучати скуто. Пунктирна рамка на схемі позначає звук, який ще тягнеться з попереднього такту.</p>
         <div class="article-highlight-box comping-example">
-          <h4>On beat 1 or early?</h4>
-          <p>Listen to the moment between two bars. Practice the early change in just one place at first, for example before the F.</p>
+          <h4>На 1 чи раніше?</h4>
+          <p>Прислухайся до переходу між тактами. Ранню зміну спершу вчи лише в одному місці, наприклад перед F.</p>
           <div data-comping-figure="push" data-comping-start="1"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Change on beat 1</span></button>
-            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Early change</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Зміна на 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Раніше</span></button>
           </div>
         </div>
-        <h3>6. Play into the gaps</h3>
-        <p>When nobody is singing, the piano can answer. Three to five notes are enough, and the last one leads into the next chord. In C major, <strong>C, D, E, G and A</strong> fit over all four chords. If the song has a well-known riff, use that instead of a fill of your own. It tells people which song this is faster than any beautiful chord.</p>
+        <h3>6. Грай у паузах</h3>
+        <p>Коли ніхто не співає, фортепіано може відповісти. Достатньо трьох-п’яти звуків, і останній веде до наступного акорду. У до мажорі <strong>C, D, E, G і A</strong> пасують до всіх чотирьох акордів. Якщо в пісні є відомий риф, грай його замість власної вставки. Він швидше за будь-який гарний акорд підкаже, що це за пісня.</p>
         <div class="article-highlight-box comping-example">
-          <h4>The fourth bar answers</h4>
-          <p>The chart shows the bar with the fill.</p>
+          <h4>Четвертий такт відповідає</h4>
+          <p>На схемі показано такт зі вставкою.</p>
           <div data-comping-figure="song" data-comping-start="3"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Without fill</span></button>
-            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">With fill</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Без вставки</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Зі вставкою</span></button>
           </div>
         </div>
-        <h3>7. Verse and chorus are not the same</h3>
-        <p>Often the same few chords come around for the whole song. It still goes somewhere because of four controls: how many notes, how high, how loud, and how busy the bass is.</p>
+        <h3>7. Куплет і приспів — не одне й те саме</h3>
+        <p>Часто всю пісню повертаються ті самі кілька акордів. Розвиток тримається на чотирьох речах: скільки звуків, як високо, як гучно й наскільки рухливий бас.</p>
         <ul class="article-steps-list">
-          <li><strong>Intro:</strong> the riff, or just the upper notes.</li>
-          <li><strong>Verse:</strong> long bass notes, few notes on top, plenty of room for the words.</li>
-          <li><strong>Before the chorus:</strong> the groove comes in and gets louder. Or you leave one beat of silence.</li>
-          <li><strong>Chorus:</strong> octaves on the left, full chords on the right, accents on 2 and 4.</li>
-          <li><strong>Last verse or bridge:</strong> almost nothing once more. That makes the final chorus count.</li>
+          <li><strong>Вступ:</strong> риф або лише верхні звуки.</li>
+          <li><strong>Куплет:</strong> довгий бас, мало звуків, багато місця для тексту.</li>
+          <li><strong>Перед приспівом:</strong> вступає ґрув і стає гучнішим. Або ти залишаєш одну долю тиші.</li>
+          <li><strong>Приспів:</strong> октави в лівій (якщо рука мала, окремі басові звуки), повні акорди в правій, акценти на 2 і 4.</li>
+          <li><strong>Останній куплет або бридж:</strong> ще раз майже нічого. Тоді останній приспів справить враження.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Four bars of verse, four bars of chorus</h4>
-          <p>Both parts use the same chords and the same tempo.</p>
+          <h4>Чотири такти куплету, чотири такти приспіву</h4>
+          <p>В обох частинах ті самі акорди й той самий темп.</p>
           <div data-comping-figure="verse"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Verse, then chorus</span></button>
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Куплет, потім приспів</span></button>
           </div>
         </div>
-        <h3>8. What type is your song?</h3>
-        <p>Not every song rocks along in eighth notes. Keep the bass line and the voicing, and just change the rhythm. The songs named here stand for a way of playing. The examples are small patterns of our own.</p>
+        <h3>8. Якого типу твоя пісня?</h3>
+        <p>Не кожна пісня гойдається вісімками. Басову лінію й розташування залишай, змінюй лише ритм. Названі пісні показують манеру гри. Приклади — це наші власні маленькі малюнки.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Broken sixteenths</h4>
-          <p>You hear an even ripple, as in “Someone Like You” by Adele. The right hand alternates bottom, top, middle, top over a long bass note. Only the first note of each group of four is stressed.</p>
+          <h4>Розкладені шістнадцяті</h4>
+          <p>Ти чуєш рівне перебирання, як у «Someone Like You» Адель. Права рука чергує низ, верх, середину, верх над довгим басом. Акцент падає лише на перший звук кожної четвірки.</p>
           <div data-comping-figure="broken"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Broken sixteenths</span></button>
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Розкладені шістнадцяті</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Three, three, two</h4>
-          <p>You hear a circling pattern that pulls against the beat, as in “Clocks” by Coldplay. Divide eight eighth notes into 3 + 3 + 2 and stress the top note each time. Your foot keeps tapping steady quarter notes.</p>
+          <h4>Три, три, два</h4>
+          <p>Ти чуєш малюнок, що кружляє і тягне проти долі, як у «Clocks» гурту Coldplay. Поділи вісім вісімок на 3 + 3 + 2 і щоразу акцентуй найвищий звук. Нога при цьому рівно відбиває чверті.</p>
           <div data-comping-figure="tresillo"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Three, three, two</span></button>
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Три, три, два</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Ballad in six-eight</h4>
-          <p>You can count “1 2 3 4 5 6” and sway on 1 and 4, as in “Hallelujah” by Leonard Cohen. The bass comes on 1 and 4, and the right hand runs up the chord and back down.</p>
+          <h4>Балада на шість восьмих</h4>
+          <p>Можна рахувати «1 2 3 4 5 6» і погойдуватися на 1 і 4, як у «Hallelujah» Леонарда Коена. Бас вступає на 1 і 4, а права рука йде акордом угору й назад униз.</p>
           <div data-comping-figure="six"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballad in six-eight</span></button>
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Балада на шість восьмих</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Guitar song</h4>
-          <p>The original is mostly a guitar. Transfer its strumming pattern instead of holding triads. A very common one is “down, down up, up down up”: right hand on 1, 2, the “and” of 2, the “and” of 3, 4, and the “and” of 4. There is no strum on 3, so your left hand fills in.</p>
+          <h4>Гітарна пісня</h4>
+          <p>В оригіналі звучить переважно гітара. Перенеси її бій, а не тримай тризвуки. Дуже поширений — «вниз, вниз вгору, вгору вниз вгору»: права на 1, 2, «2 і», «3 і», 4, «4 і». На 3 удару немає, тому там вступає ліва рука.</p>
           <div data-comping-figure="strum"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Guitar song</span></button>
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Гітарна пісня</span></button>
           </div>
         </div>
-        <h3>How to approach a new song</h3>
+        <h3>Як братися за нову пісню</h3>
         <ol class="article-steps-list">
-          <li><strong>Listen:</strong> the chorus three times, as above. Mark on the sheet where the bass plays and whether the chord changes on beat 1 or earlier.</li>
-          <li><strong>Bass:</strong> play only the bass line and hum the melody.</li>
-          <li><strong>Voicing:</strong> find the note that can stay put, and write down the top notes.</li>
-          <li><strong>Groove:</strong> loop it over just two chords, slowly, until you can talk while playing.</li>
-          <li><strong>Song:</strong> play it all the way through. Then thin out the verse, and add the riff and fills last.</li>
+          <li><strong>Слухати:</strong> приспів тричі, як вище. Познач на аркуші, де грає бас і чи змінюється акорд на 1, чи раніше.</li>
+          <li><strong>Бас:</strong> грай лише басову лінію й наспівуй мелодію.</li>
+          <li><strong>Розташування:</strong> знайди звук, який може лишатися на місці, і запиши найвищі звуки.</li>
+          <li><strong>Ґрув:</strong> повторюй його по колу лише на двох акордах, повільно, доки зможеш при цьому розмовляти.</li>
+          <li><strong>Пісня:</strong> зіграй усе від початку до кінця. Потім розрідь куплет, а риф і вставки додай наостанок.</li>
         </ol>
-        <h3>When you get stuck</h3>
+        <h3>Коли не виходить</h3>
         <ul class="article-steps-list">
-          <li><strong>It’s too much at once:</strong> take layers away in this order: fills, early changes, thumb. The bass stays.</li>
-          <li><strong>The groove stumbles at the change:</strong> practice only the seam, the last beat of one bar and the first beat of the next.</li>
-          <li><strong>It sounds stiff:</strong> check your volumes. The bass and upper notes carry the sound, and the thumb is barely there.</li>
-          <li><strong>It sounds muddy:</strong> change the pedal with every new bass note, right after you play it. And leave out the third on the left.</li>
-          <li><strong>It all falls apart when you sing:</strong> go back one layer until both work together.</li>
-          <li><strong>Nobody is singing:</strong> play the melody on top in your right hand, with one or two chord notes below it on the beats. Your left hand takes over the notes in between.</li>
-          <li><strong>It still sounds wrong:</strong> trust your ear more than the sheet. Chord sheets from the internet often leave out bass notes and quick changes.</li>
+          <li><strong>Забагато всього одразу:</strong> прибирай шари в такому порядку: вставки, ранні зміни, великий палець. Бас залишається.</li>
+          <li><strong>Ґрув спотикається на зміні:</strong> вчи лише стик, тобто останню долю такту й першу наступного.</li>
+          <li><strong>Звучить скуто:</strong> перевір гучність. Звук тримають бас і верхні звуки, а великий палець ледь чути.</li>
+          <li><strong>Звучить каламутно:</strong> на кожному новому басовому звуці піднімай педаль і одразу натискай знову. А внизу лівою рукою грай окремі звуки, квінти чи октави замість тісних тризвуків.</li>
+          <li><strong>Під час співу все розсипається:</strong> повернися на шар назад, доки одне й друге піде разом.</li>
+          <li><strong>Ніхто не співає:</strong> грай мелодію вгорі правою рукою, а під нею на долях один чи два звуки акорду. Звуки між ними бере на себе ліва рука.</li>
+          <li><strong>Усе одно звучить неправильно:</strong> довіряй вуху більше, ніж аркушу. В акордах з інтернету часто бракує басових звуків і швидких змін.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-open-tool="piano-guide">Tool: Piano Guide →</button>
-          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Knowledge: Sing &amp; Play →</button>
-          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article: The 4-Chord Phenomenon →</button>
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Інструмент: Клавіатура →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Теорія: Співай і грай →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Стаття: Феномен 4 акордів →</button>
         </div>
       </div>
     `}];

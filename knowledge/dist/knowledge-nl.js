@@ -3056,171 +3056,171 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Theorie: Tabulatuur →</button>
         </div>
       </div>
-    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano: from chord sheet to song","subtitle":"Why bass on the left and triads on the right don’t sound like the song yet","tag":"Piano practice","render":() => `
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano: van akkoordenblad naar song","subtitle":"Waarom bas links en drieklank rechts nog niet als de song klinken","tag":"Pianopraktijk","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-peach">Practice</span>
-        <h2>From chord sheet to song</h2>
-        <p class="article-lead">You know the chords. You play the bass on the left and the triad on the right, and it still doesn’t sound like the song. Your chord shapes are not the problem. The chord sheet leaves out most of what you hear on the recording.</p>
-        <p>What’s missing is where the bass is heading, how the notes are spread, the rhythm, the fills and the build-up. Here they are added one after another, layer by layer, always over the same four chords.</p>
+        <span class="k-card-tag tag-peach">Praktijk</span>
+        <h2>Van akkoordenblad naar song</h2>
+        <p class="article-lead">Je kent de akkoorden. Links speel je de bas, rechts de drieklank, en toch klinkt het niet als de song. Dat ligt niet aan je grepen. Op het akkoordenblad ontbreekt het meeste van wat je op de opname hoort.</p>
+        <p>Wat ontbreekt, is de weg van de bas, de ligging van de tonen, het ritme, de fills en de opbouw. Hier komen ze er een voor een bij, laag voor laag, steeds met dezelfde vier akkoorden.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Both times the sheet says C, G, Am, F</h4>
-          <p>Listen to both versions first. In the chart, each row is one key, from high to low, and the boxes show when it sounds. Tap a chord to hear just that bar.</p>
+          <h4>Beide keren staat er C, G, Am, F op het blad</h4>
+          <p>Luister eerst naar beide versies. In het schema is elke rij een toets, van hoog naar laag, en de blokjes laten zien wanneer die klinkt. Tik op een akkoord om alleen die maat te horen.</p>
           <div data-comping-figure="sheet"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">As on the sheet</span></button>
-            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">As in a song</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Zoals op het blad</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Zoals in de song</span></button>
           </div>
         </div>
-        <h3>1. Listen first: who plays what?</h3>
-        <p>On the recording, there is usually a whole band. You have two hands. So don’t try to copy everything. Translate what matters most.</p>
+        <h3>1. Eerst luisteren: wie speelt wat?</h3>
+        <p>Op de opname speelt meestal een hele band, jij hebt twee handen. Speel dus niet alles na, maar vertaal het belangrijkste.</p>
         <ul class="article-steps-list">
-          <li><strong>Bass and kick drum</strong> become your left hand.</li>
-          <li><strong>Snare or claps</strong> become right-hand accents, usually on 2 and 4.</li>
-          <li><strong>Hi-hat or guitar</strong> become soft notes in between, often played with the thumb.</li>
-          <li><strong>Strings and pads</strong> become held notes and pedal.</li>
-          <li><strong>The riff everyone recognizes</strong> goes on top in your right hand.</li>
-          <li><strong>The vocals</strong> are not yours to play. You leave room for them.</li>
+          <li><strong>Bas en basdrum</strong> worden je linkerhand.</li>
+          <li><strong>Snare of handgeklap</strong> worden accenten rechts, meestal op 2 en 4.</li>
+          <li><strong>Hi-hat of gitaar</strong> worden zachte tonen ertussen, vaak met de duim.</li>
+          <li><strong>Strijkers en pads</strong> worden liggende tonen en pedaal.</li>
+          <li><strong>De riff die iedereen herkent</strong> komt bovenaan in je rechterhand.</li>
+          <li><strong>De zang</strong> speel je niet mee. Je geeft die de ruimte.</li>
         </ul>
-        <p>Listen to the chorus three times: once for the bass only, once for the drums only, and once for whatever you would hum along to. From that, pick <strong>one bass line, one rhythm and one signature element</strong>. You rarely need more.</p>
-        <h3>2. Left hand: the bass is going somewhere</h3>
-        <p>If you only put the root on beat 1, you get four separate chords. In a song, the bass plays a line that connects them. There are three ways to do that:</p>
+        <p>Luister drie keer naar het refrein: één keer alleen naar de bas, één keer alleen naar de drums en één keer naar wat je zou meeneuriën. Kies daaruit <strong>één baslijn, één ritme en één herkenningsteken</strong>. Meer heb je zelden nodig.</p>
+        <h3>2. Links: de bas wil ergens heen</h3>
+        <p>Zet je alleen de grondtoon op de 1, dan staan er vier losse akkoorden naast elkaar. In een song speelt de bas een lijn die ze verbindt. Daar zijn drie manieren voor:</p>
         <ul class="article-steps-list">
-          <li><strong>Borrow the rhythm of the kick drum.</strong> A very common one is 1, the “and” of 2, and 3.</li>
-          <li><strong>Walk instead of jumping.</strong> Put a B in the bass under the G chord, and the line runs C, B, A. On a chord sheet, that is written G/B.</li>
-          <li><strong>Play a connecting note just before the change.</strong> Here, a G leads from A to F, and later from F back to C.</li>
+          <li><strong>Neem het ritme van de basdrum over.</strong> Heel gebruikelijk is 1, “2 en”, 3.</li>
+          <li><strong>Loop in stappen in plaats van te springen.</strong> Neem bij het G-akkoord de B in de bas, dan loopt de lijn C, B, A. Op het blad heet dat G/B.</li>
+          <li><strong>Speel vlak voor de wissel een verbindende toon.</strong> Hier leidt een G van A naar F en later van F terug naar C.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>From roots to a line</h4>
-          <p>The right hand stays the same. Only the left hand changes.</p>
+          <h4>Van grondtoon naar lijn</h4>
+          <p>Rechts blijft alles gelijk. Alleen de linkerhand verandert.</p>
           <div data-comping-figure="bass" data-comping-start="2"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Roots only</span></button>
-            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Bass line</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Alleen grondtonen</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Baslijn</span></button>
           </div>
         </div>
-        <h3>3. Right hand: sound, not triads</h3>
-        <p>In pop songs, you hear plain triads less often than the sheet suggests. Three things make the difference:</p>
+        <h3>3. Rechts: klank in plaats van drieklank</h3>
+        <p>In popsongs hoor je de kale drieklank minder vaak dan het blad doet vermoeden. Drie dingen maken het verschil:</p>
         <ul class="article-steps-list">
-          <li><strong>One note stays put.</strong> Here, the G fits all four chords. It turns Am into Am7, and without its third, A, the F sounds open and wide (Fsus2).</li>
-          <li><strong>Doubled notes are dropped.</strong> If the B is already in the bass, you don’t need it again on the right.</li>
-          <li><strong>The top note matters most.</strong> People hear it as a small melody, here C, D, C, C. If it clashes with the vocals, find another position.</li>
+          <li><strong>Eén toon blijft liggen.</strong> De G past hier bij alle vier de akkoorden. Am wordt daardoor Am7, en zonder zijn terts A klinkt de F open en wijd (Fsus2).</li>
+          <li><strong>Dubbele tonen vallen weg.</strong> Ligt de B al in de bas, dan heb je die rechts niet nog eens nodig.</li>
+          <li><strong>De bovenste toon telt het meest.</strong> Je hoort hem als een kleine melodie, hier C, D, C, C. Botst hij met de zang, zoek dan een andere ligging.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Triads or open voicing?</h4>
-          <p>The bass line is the same. On the right, only the notes that have to move still move.</p>
+          <h4>Drieklank of open klank?</h4>
+          <p>De baslijn is dezelfde. Rechts beweegt alleen nog wat moet bewegen.</p>
           <div data-comping-figure="voicing"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Triads</span></button>
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Open voicing</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Drieklanken</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Open klank</span></button>
           </div>
         </div>
-        <h3>4. Both hands play one groove</h3>
-        <p>This is often the hardest part. Many people practice right and left separately and then put them together. But the groove only happens <strong>between</strong> the hands. So split your right hand: the upper notes go on the beats, and the thumb plays softly in between. Together with the bass, that gives you steady eighth notes, like a hi-hat.</p>
-        <p>Tap it on a table first and say: “both, thumb, top, both, both, thumb, top, thumb.” Add the keys only once that feels smooth.</p>
+        <h3>4. Beide handen spelen één groove</h3>
+        <p>Hier loopt het vaak het meest vast. Velen oefenen rechts en links apart en zetten ze daarna samen. Maar de groove ontstaat pas <strong>tussen</strong> de handen. Verdeel daarom je rechterhand: de bovenste tonen komen op de tellen, de duim speelt er zacht tussen. Samen met de bas geeft dat doorlopende achtsten, zoals bij een hi-hat.</p>
+        <p>Tik het eerst op tafel en zeg erbij: “samen, duim, boven, samen, samen, duim, boven, duim”. Pas als dat soepel loopt, komen de toetsen erbij.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Held or in the groove?</h4>
-          <p>The same notes, just spread differently across the bar.</p>
+          <h4>Aangehouden of in de groove?</h4>
+          <p>Dezelfde tonen, alleen anders over de maat verdeeld.</p>
           <div data-comping-figure="groove"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Chords held</span></button>
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">With groove</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Akkoorden aangehouden</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Met groove</span></button>
           </div>
         </div>
-        <h3>5. The chord arrives earlier than you think</h3>
-        <p>In many pop songs, the chord doesn’t change on beat 1 but already on the “and” of 4. The bass still lands on 1. This small shift pushes the music forward, and without it a song can sound stiff. In the chart, a dashed outline marks a note that is still held from the bar before.</p>
+        <h3>5. Het akkoord komt eerder dan je denkt</h3>
+        <p>In veel popsongs wisselt het akkoord niet op de 1, maar al op “4 en”. De bas komt toch op de 1. Die kleine verschuiving geeft vaart, en zonder klinkt een song al snel braaf. In het schema laat het gestippelde kader een toon zien die nog doorklinkt uit de vorige maat.</p>
         <div class="article-highlight-box comping-example">
-          <h4>On beat 1 or early?</h4>
-          <p>Listen to the moment between two bars. Practice the early change in just one place at first, for example before the F.</p>
+          <h4>Op de 1 of vervroegd?</h4>
+          <p>Let op de overgang tussen de maten. Oefen het vervroegen eerst op één plek, bijvoorbeeld vóór de F.</p>
           <div data-comping-figure="push" data-comping-start="1"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Change on beat 1</span></button>
-            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Early change</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Wissel op de 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Vervroegd</span></button>
           </div>
         </div>
-        <h3>6. Play into the gaps</h3>
-        <p>When nobody is singing, the piano can answer. Three to five notes are enough, and the last one leads into the next chord. In C major, <strong>C, D, E, G and A</strong> fit over all four chords. If the song has a well-known riff, use that instead of a fill of your own. It tells people which song this is faster than any beautiful chord.</p>
+        <h3>6. In de gaten spelen</h3>
+        <p>Als er niemand zingt, mag de piano antwoorden. Drie tot vijf tonen zijn genoeg, en de laatste leidt naar het volgende akkoord. In C-majeur passen <strong>C, D, E, G en A</strong> over alle vier de akkoorden. Heeft de song een bekende riff, neem die dan in plaats van een eigen fill. Daaraan hoor je sneller welke song het is dan aan welk mooi akkoord ook.</p>
         <div class="article-highlight-box comping-example">
-          <h4>The fourth bar answers</h4>
-          <p>The chart shows the bar with the fill.</p>
+          <h4>De vierde maat antwoordt</h4>
+          <p>Het schema toont de maat met de fill.</p>
           <div data-comping-figure="song" data-comping-start="3"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Without fill</span></button>
-            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">With fill</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Zonder fill</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Met fill</span></button>
           </div>
         </div>
-        <h3>7. Verse and chorus are not the same</h3>
-        <p>Often the same few chords come around for the whole song. It still goes somewhere because of four controls: how many notes, how high, how loud, and how busy the bass is.</p>
+        <h3>7. Couplet en refrein zijn niet hetzelfde</h3>
+        <p>Vaak komen de hele song dezelfde paar akkoorden terug. Dat er toch iets gebeurt, ligt aan vier regelaars: hoeveel tonen, hoe hoog, hoe luid en hoe beweeglijk de bas is.</p>
         <ul class="article-steps-list">
-          <li><strong>Intro:</strong> the riff, or just the upper notes.</li>
-          <li><strong>Verse:</strong> long bass notes, few notes on top, plenty of room for the words.</li>
-          <li><strong>Before the chorus:</strong> the groove comes in and gets louder. Or you leave one beat of silence.</li>
-          <li><strong>Chorus:</strong> octaves on the left, full chords on the right, accents on 2 and 4.</li>
-          <li><strong>Last verse or bridge:</strong> almost nothing once more. That makes the final chorus count.</li>
+          <li><strong>Intro:</strong> de riff of alleen de bovenste tonen.</li>
+          <li><strong>Couplet:</strong> lange bas, weinig tonen, veel ruimte voor de tekst.</li>
+          <li><strong>Voor het refrein:</strong> de groove begint en wordt luider. Of je laat één tel stilte.</li>
+          <li><strong>Refrein:</strong> octaven links (losse bastonen als je hand klein is), volle akkoorden rechts, accenten op 2 en 4.</li>
+          <li><strong>Laatste couplet of bridge:</strong> nog één keer bijna niets. Dan komt het laatste refrein echt binnen.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Four bars of verse, four bars of chorus</h4>
-          <p>Both parts use the same chords and the same tempo.</p>
+          <h4>Vier maten couplet, vier maten refrein</h4>
+          <p>Beide delen hebben dezelfde akkoorden en hetzelfde tempo.</p>
           <div data-comping-figure="verse"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Verse, then chorus</span></button>
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Couplet, dan refrein</span></button>
           </div>
         </div>
-        <h3>8. What type is your song?</h3>
-        <p>Not every song rocks along in eighth notes. Keep the bass line and the voicing, and just change the rhythm. The songs named here stand for a way of playing. The examples are small patterns of our own.</p>
+        <h3>8. Welk type is jouw song?</h3>
+        <p>Niet elke song wiegt in achtsten. De baslijn en de ligging neem je mee, alleen het ritme verandert. De genoemde songs staan voor een manier van spelen. De voorbeelden zijn eigen kleine patronen.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Broken sixteenths</h4>
-          <p>You hear an even ripple, as in “Someone Like You” by Adele. The right hand alternates bottom, top, middle, top over a long bass note. Only the first note of each group of four is stressed.</p>
+          <h4>Gebroken zestienden</h4>
+          <p>Je hoort een gelijkmatig parelen, zoals in “Someone Like You” van Adele. Rechts wissel je tussen onder, boven, midden, boven, links ligt een lange bas. Alleen de eerste toon van elk groepje van vier krijgt een accent.</p>
           <div data-comping-figure="broken"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Broken sixteenths</span></button>
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Gebroken zestienden</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Three, three, two</h4>
-          <p>You hear a circling pattern that pulls against the beat, as in “Clocks” by Coldplay. Divide eight eighth notes into 3 + 3 + 2 and stress the top note each time. Your foot keeps tapping steady quarter notes.</p>
+          <h4>Drie, drie, twee</h4>
+          <p>Je hoort een rondgaand patroon dat tegen de maat in trekt, zoals in “Clocks” van Coldplay. Verdeel acht achtsten in 3 + 3 + 2 en geef telkens de bovenste toon een accent. Je voet tikt gewoon gelijkmatige kwarten.</p>
           <div data-comping-figure="tresillo"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Three, three, two</span></button>
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Drie, drie, twee</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Ballad in six-eight</h4>
-          <p>You can count “1 2 3 4 5 6” and sway on 1 and 4, as in “Hallelujah” by Leonard Cohen. The bass comes on 1 and 4, and the right hand runs up the chord and back down.</p>
+          <h4>Ballade in zes achtste</h4>
+          <p>Je kunt “1 2 3 4 5 6” meetellen en wiegt op 1 en 4, zoals in “Hallelujah” van Leonard Cohen. Links komt de bas op 1 en 4, rechts loopt het akkoord omhoog en weer omlaag.</p>
           <div data-comping-figure="six"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballad in six-eight</span></button>
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballade in zes achtste</span></button>
           </div>
         </div>
         <div class="article-highlight-box comping-example">
-          <h4>Guitar song</h4>
-          <p>The original is mostly a guitar. Transfer its strumming pattern instead of holding triads. A very common one is “down, down up, up down up”: right hand on 1, 2, the “and” of 2, the “and” of 3, 4, and the “and” of 4. There is no strum on 3, so your left hand fills in.</p>
+          <h4>Gitaarsong</h4>
+          <p>In het origineel speelt vooral een gitaar. Neem het slagpatroon over in plaats van drieklanken aan te houden. Heel gangbaar is “neer, neer op, op neer op”: rechts op 1, 2, “2 en”, “3 en”, 4, “4 en”. Op de 3 ontbreekt de slag, daar springt de linkerhand in.</p>
           <div data-comping-figure="strum"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Guitar song</span></button>
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Gitaarsong</span></button>
           </div>
         </div>
-        <h3>How to approach a new song</h3>
+        <h3>Zo pak je een nieuwe song aan</h3>
         <ol class="article-steps-list">
-          <li><strong>Listen:</strong> the chorus three times, as above. Mark on the sheet where the bass plays and whether the chord changes on beat 1 or earlier.</li>
-          <li><strong>Bass:</strong> play only the bass line and hum the melody.</li>
-          <li><strong>Voicing:</strong> find the note that can stay put, and write down the top notes.</li>
-          <li><strong>Groove:</strong> loop it over just two chords, slowly, until you can talk while playing.</li>
-          <li><strong>Song:</strong> play it all the way through. Then thin out the verse, and add the riff and fills last.</li>
+          <li><strong>Luisteren:</strong> drie keer het refrein, zoals hierboven. Noteer op het blad waar de bas speelt en of het akkoord op de 1 of eerder wisselt.</li>
+          <li><strong>Bas:</strong> speel alleen de baslijn en neurie de melodie erbij.</li>
+          <li><strong>Ligging:</strong> zoek de toon die kan blijven liggen en schrijf de bovenste tonen op.</li>
+          <li><strong>Groove:</strong> oefen hem met maar twee akkoorden in een kringetje, langzaam, tot je erbij kunt praten.</li>
+          <li><strong>Song:</strong> speel alles in één keer door. Dun daarna het couplet uit en voeg als laatste riff en fills toe.</li>
         </ol>
-        <h3>When you get stuck</h3>
+        <h3>Als het hapert</h3>
         <ul class="article-steps-list">
-          <li><strong>It’s too much at once:</strong> take layers away in this order: fills, early changes, thumb. The bass stays.</li>
-          <li><strong>The groove stumbles at the change:</strong> practice only the seam, the last beat of one bar and the first beat of the next.</li>
-          <li><strong>It sounds stiff:</strong> check your volumes. The bass and upper notes carry the sound, and the thumb is barely there.</li>
-          <li><strong>It sounds muddy:</strong> change the pedal with every new bass note, right after you play it. And leave out the third on the left.</li>
-          <li><strong>It all falls apart when you sing:</strong> go back one layer until both work together.</li>
-          <li><strong>Nobody is singing:</strong> play the melody on top in your right hand, with one or two chord notes below it on the beats. Your left hand takes over the notes in between.</li>
-          <li><strong>It still sounds wrong:</strong> trust your ear more than the sheet. Chord sheets from the internet often leave out bass notes and quick changes.</li>
+          <li><strong>Het is te veel tegelijk:</strong> laat lagen weg, in deze volgorde: fills, vervroegen, duim. De bas blijft.</li>
+          <li><strong>De groove hapert bij de wissel:</strong> oefen alleen de naad, dus de laatste tel van een maat en de eerste van de volgende.</li>
+          <li><strong>Het klinkt stijf:</strong> controleer het volume. De bas en de bovenste tonen dragen de klank, de duim hoor je nauwelijks.</li>
+          <li><strong>Het klinkt modderig:</strong> laat het pedaal bij elke nieuwe bastoon even los en trap het direct daarna weer in. En speel links in de laagte losse tonen, kwinten of octaven in plaats van nauwe drieklanken.</li>
+          <li><strong>Bij het zingen stort alles in:</strong> ga een laag terug, tot beide samen lopen.</li>
+          <li><strong>Er zingt niemand:</strong> speel rechts bovenaan de melodie, met daaronder een of twee akkoordtonen op de tellen. De tonen ertussen neemt de linkerhand over.</li>
+          <li><strong>Het klinkt ondanks alles verkeerd:</strong> vertrouw je oor meer dan het blad. Akkoordenbladen van internet laten bastonen en snelle wissels vaak weg.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-open-tool="piano-guide">Tool: Piano Guide →</button>
-          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Knowledge: Sing &amp; Play →</button>
-          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article: The 4-Chord Phenomenon →</button>
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Hulpmiddel: Klavier →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Theorie: Zingen &amp; spelen →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikel: Het 4-akkoordenfenomeen →</button>
         </div>
       </div>
     `}];

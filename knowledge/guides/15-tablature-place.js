@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Griffe setzen“",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "tr": "“Parmak yerleştirme” nasıl işler?",
     "uk": "Як працює «Пошук ладів»",
     "ur": "«انگلیاں رکھنا» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «وضع الأصابع»"
+    "ar": "كيف يعمل تمرين «وضع الأصابع»",
+    sv: "Så fungerar ”Sätt greppen”"
   }),
   lead: text({
     "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "tr": "Burada yerleştiren sensin: Bir ses ya da akor okur, klavyede tele ve perdeye dokunursun.",
     "uk": "Тут ти ставиш усе самостійно: читаєш ноту або акорд і торкаєшся струни та ладу на грифі.",
     "ur": "یہاں آپ خود رکھتے ہیں: ایک سُر یا کارڈ پڑھیں اور فریٹ بورڈ پر تار اور فریٹ پر ٹیپ کریں۔",
-    "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار."
+    "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار.",
+    sv: "Här är det du som placerar: du läser en ton eller ett ackord och trycker på sträng och band på greppbrädan."
   }),
   sections: html({
     de: `
@@ -393,6 +396,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>باستخدام لوحة المفاتيح</h4>
         <p>تنقلك الأسهم على رقبة الجيتار، وينقر Enter أو مفتاح المسافة على الموضع المحدد، ويُفرغ Delete الوتر. وإذا كانت اختصارات لوحة المفاتيح مفعّلة، يضع الرقم الحاجز مباشرة على الوتر الحالي.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Så går en omgång till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Läs:</strong> Du får en ton eller ett ackord. Greppbrädan ligger som i tabben, med den höga strängen överst.</li>
+        <li><strong>2. Sätt:</strong> Tryck på sträng och band. Varje ton klingar. Vid ackord gör ett andra tryck tonen till ett <strong>X</strong>: den strängen spelar du inte. Ett tredje tryck tömmer fältet igen. Ett annat band på samma sträng flyttar fingret.</li>
+        <li><strong>3. Rättning:</strong> Toner räknas direkt. Vid ackord trycker du på <strong>Kontrollera</strong> när greppet är klart.</li>
+        <li><strong>4. Fel:</strong> Bara det som inte stämmer markeras. Med <strong>Rätt svar</strong> hör du sedan hur ackordet ska låta. Med <strong>Nästa</strong> visar du lösningen.</li>
+      </ul>
+
+      <h3>De fem nivåerna</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1, en ton:</strong> Stamtoner till och med 4:e bandet. Ett rätt ställe räcker, ringarna visar sedan de andra.</li>
+        <li><strong>Nivå 2, alla ställen:</strong> Alla tolv toner i utsnitt upp till 12:e bandet. Här letar du upp varje ställe där tonen finns.</li>
+        <li><strong>Nivå 3, öppna grepp:</strong> Åtta ackord med lösa strängar.</li>
+        <li><strong>Nivå 4, septimackord:</strong> Åtta öppna grepp med septima.</li>
+        <li><strong>Nivå 5, barré och powerackord:</strong> Flyttbara former upp till 9:e bandet, utan lösa strängar.</li>
+      </ul>
+      <p>Nivå 1 och 2 finns även för bas, ackordnivåerna bara för gitarr.</p>
+
+      <h3>När ett grepp räknas</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bara ackordtoner:</strong> Ingen ton hör hemma någon annanstans, och ingen saknas. I septimackord får kvinten saknas, som i det vanliga C7.</li>
+        <li><strong>Grundtonen underst:</strong> Den lägsta tonen är grundtonen.</li>
+        <li><strong>Spelbart:</strong> Fyra fingrar räcker. Det behöver inte vara det vanligaste greppet, och ofta räcker tre strängar.</li>
+        <li><strong>Tysta strängar:</strong> En sträng med X och en orörd sträng räknas lika, ingen av dem klingar. X:et hjälper dig att tänka men är inget krav. En lös sträng som klingar med har en 0:a.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Med tangentbordet</h4>
+        <p>Med piltangenterna rör du dig över greppbrädan, Enter eller mellanslag trycker på fältet och Delete tömmer strängen. Är kortkommandon påslagna sätter en siffra bandet direkt på den aktuella strängen.</p>
       </div>
     `
   })

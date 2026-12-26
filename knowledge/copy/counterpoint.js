@@ -13,7 +13,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "1. Kontrpuan nedir?",
     "uk": "1. Що таке контрапункт?",
     "ur": "1. کاؤنٹرپوائنٹ کیا ہے؟",
-    "ar": "1. ما هو الكونترابنط؟"
+    "ar": "1. ما هو الكونترابنط؟",
+    sv: "1. Vad är kontrapunkt?"
   }),
   sec1Chip: "Punctus contra punctum",
   sec1Title: text({
@@ -27,7 +28,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "İki melodi eşit bir sohbete girdiğinde",
     "uk": "Коли дві мелодії ведуть рівноправний діалог",
     "ur": "جب دو دھنیں برابر کی گفتگو کرتی ہیں",
-    "ar": "عندما يتحاور لحنان على قدم المساواة"
+    "ar": "عندما يتحاور لحنان على قدم المساواة",
+    sv: "När två melodier samtalar på lika villkor"
   }),
   sec1Lead: text({
     "de": "Der Begriff <strong>Kontrapunkt</strong> stammt vom lateinischen <em>punctus contra punctum</em> – wörtlich „Punkt gegen Punkt“ (Punkt = Note). Statt einer Melodie mit stummer Akkordbegleitung webt der Kontrapunkt <strong>zwei oder mehr eigenständige Melodielinien</strong> so ineinander, dass jede Stimme für sich singbar bleibt und alle gemeinsam schlüssige Harmonien ergeben:",
@@ -40,7 +42,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "<strong>Kontrpuan</strong> sözcüğü Latince <em>punctus contra punctum</em> — yani „noktaya karşı nokta“ (nokta = nota) ifadesinden gelir. Sabit akorlarla eşlik edilen tek bir ezgi yerine, kontrpuan <strong>iki veya daha fazla bağımsız melodik çizgiyi</strong> her biri tek başına söylenebilir, birlikteyse uyumlu bir armoni kuracak biçimde örer:",
     "uk": "Слово <strong>контрапункт</strong> походить із латини <em>punctus contra punctum</em> — буквально «точка проти точки» (точка = нота). Замість однієї мелодії з акордовим фоном контрапункт сплітає <strong>дві або більше самостійних мелодичних ліній</strong> так, щоб кожна легко співалася окремо, а разом вони утворювали гармонійну єдність:",
     "ur": "لفظ <strong>کاؤنٹرپوائنٹ</strong> لاطینی عبارت <em>punctus contra punctum</em> سے نکلا ہے — یعنی ’’نقطے کے مقابل نقطہ‘‘ (نقطہ = سُر)۔ محض ایک دھن اور اس کے نیچے ساکن کورڈز کے بجائے، کاؤنٹرپوائنٹ <strong>دو یا زیادہ خود مختار دھنوں</strong> کو اس طرح بُنتا ہے کہ ہر آواز اکیلے بھی گانے کے قابل رہے اور مل کر بھرپور ہم آہنگی بنائے:",
-    "ar": "يأتي مصطلح <strong>الكونترابنط</strong> من العبارة اللاتينية <em>punctus contra punctum</em> — أي حرفيًا «نقطة مقابل نقطة» (النقطة = النغمة). وبدلًا من لحن واحد ترافقه كوردات ثابتة، ينسج الكونترابنط <strong>خطّين لحنيّين مستقلّين أو أكثر</strong> بحيث يبقى كل صوت قابلًا للغناء بمفرده ويشكّل مع غيره هارمونيًا متماسكًا:"
+    "ar": "يأتي مصطلح <strong>الكونترابنط</strong> من العبارة اللاتينية <em>punctus contra punctum</em> — أي حرفيًا «نقطة مقابل نقطة» (النقطة = النغمة). وبدلًا من لحن واحد ترافقه كوردات ثابتة، ينسج الكونترابنط <strong>خطّين لحنيّين مستقلّين أو أكثر</strong> بحيث يبقى كل صوت قابلًا للغناء بمفرده ويشكّل مع غيره هارمونيًا متماسكًا:",
+    sv: "Ordet <strong>kontrapunkt</strong> kommer från latinets <em>punctus contra punctum</em>, bokstavligen ”punkt mot punkt” (punkt = not). I stället för en enda melodi med stillastående ackord under väver kontrapunkten samman <strong>två eller flera självständiga melodilinjer</strong>, så att varje stämma går att sjunga för sig och de ändå tillsammans ger en meningsfull harmonik:"
   }),
   sec1LeftTitle: text({
     "de": "Homophonie (Vertikal)",
@@ -53,7 +56,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Homofoni (Dikey)",
     "uk": "Гомофонія (Вертикаль)",
     "ur": "ہوموفونی (عمودی انداز)",
-    "ar": "الهوموفونية (رأسي)"
+    "ar": "الهوموفونية (رأسي)",
+    sv: "Homofoni (vertikal)"
   }),
   sec1LeftText: text({
     "de": "Eine klare Hauptmelodie führt, während die übrigen Stimmen als geschlossener Akkord-Teppich darunter folgen. Ideal für Songs mit Text im Fokus.",
@@ -66,7 +70,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Bir ana melodi önde gider, diğer sesler altta kapalı bir akor zemini oluşturur. Sözlerin ve tek bir vokal hattının öne çıktığı şarkılar için idealdir.",
     "uk": "Одна головна мелодія веде, а інші голоси рухаються під нею як суцільна акордова подушка. Ідеально, коли в центрі уваги текст і сольний голос.",
     "ur": "ایک مرکزی دھن آگے چلتی ہے جبکہ باقی آوازیں نیچے ایک ساتھ کورڈز کا سہارا بنتی ہیں۔ جب بول اور ایک مرکزی آواز پر توجہ ہو تو یہ بہترین ہے۔",
-    "ar": "يقود لحن رئيسي واحد بينما تتحرك الأصوات الأخرى تحته كسجادة كوردات متماسكة. مثالية حين يكون التركيز على الكلمات وصوت واحد."
+    "ar": "يقود لحن رئيسي واحد بينما تتحرك الأصوات الأخرى تحته كسجادة كوردات متماسكة. مثالية حين يكون التركيز على الكلمات وصوت واحد.",
+    sv: "En huvudmelodi leder och de andra stämmorna följer med som en ackordbädd under. Perfekt när texten och en enda sångstämma står i centrum."
   }),
   sec1RightTitle: text({
     "de": "Polyphonie / Kontrapunkt (Horizontal)",
@@ -79,7 +84,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Polifoni / Kontrpuan (Yatay)",
     "uk": "Поліфонія / Контрапункт (Горизонталь)",
     "ur": "پولی فونی / کاؤنٹرپوائنٹ (افقی انداز)",
-    "ar": "البوليفونية / الكونترابنط (أفقي)"
+    "ar": "البوليفونية / الكونترابنط (أفقي)",
+    sv: "Polyfoni / kontrapunkt (horisontell)"
   }),
   sec1RightText: text({
     "de": "Mehrere gleichberechtigte Linien bewegen sich mit eigener Kontur und eigenem Rhythmus. Das Ohr kann jeder Stimme einzeln folgen oder ihr Zusammenspiel genießen.",
@@ -92,7 +98,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Birden çok eşit çizgi kendi konturu ve ritmiyle ilerler. Kulak her sesi tek başına izleyebilir ya da birlikte örülüşlerinin tadını çıkarabilir.",
     "uk": "Кілька рівноправних ліній рухаються зі своїм контуром і ритмом. Слух може стежити за кожним голосом окремо або насолоджуватися їхнім переплетінням.",
     "ur": "متعدد برابر کی لائنیں اپنے الگ خاکے اور تال کے ساتھ چلتی ہیں۔ کان ہر آواز کو الگ بھی سن سکتا ہے اور ان کے ملاپ سے بھی لطف اٹھا سکتا ہے۔",
-    "ar": "تتحرك عدة خطوط متكافئة لكل منها منحناه وإيقاعه الخاص. تستطيع الأذن متابعة كل صوت وحده أو الاستمتاع بتشابكها معًا."
+    "ar": "تتحرك عدة خطوط متكافئة لكل منها منحناه وإيقاعه الخاص. تستطيع الأذن متابعة كل صوت وحده أو الاستمتاع بتشابكها معًا.",
+    sv: "Flera likvärdiga linjer rör sig med egen kontur och egen rytm. Örat kan följa en enskild stämma eller njuta av hur de griper in i varandra."
   }),
   sec1BtnHomo: text({
     "de": "▶ Homophonie (Melodie + Akkordblöcke)",
@@ -105,7 +112,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ Homofoni (melodi + blok akorlar)",
     "uk": "▶ Гомофонія (мелодія + акордові блоки)",
     "ur": "▶ ہوموفونی (دھن + کورڈ بلاکس)",
-    "ar": "▶ هوموفونية (لحن + كتل كوردات)"
+    "ar": "▶ هوموفونية (لحن + كتل كوردات)",
+    sv: "▶ Homofoni (melodi + ackordblock)"
   }),
   sec1BtnPoly: text({
     "de": "▶ Kontrapunkt (zwei selbstständige Stimmen)",
@@ -118,7 +126,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ Kontrpuan (iki bağımsız ses)",
     "uk": "▶ Контрапункт (два самостійні голоси)",
     "ur": "▶ کاؤنٹرپوائنٹ (دو آزاد آوازیں)",
-    "ar": "▶ كونترابنط (صوتان مستقلّان)"
+    "ar": "▶ كونترابنط (صوتان مستقلّان)",
+    sv: "▶ Kontrapunkt (två självständiga stämmor)"
   }),
   sec2Tag: text({
     "de": "2. Die 4 Stimmbewegungen",
@@ -131,7 +140,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "2. 4 ses hareketi türü",
     "uk": "2. 4 види руху голосів",
     "ur": "2. آوازوں کی 4 حرکات",
-    "ar": "2. حركات الأصوات الأربع"
+    "ar": "2. حركات الأصوات الأربع",
+    sv: "2. De 4 stämrörelserna"
   }),
   sec2Chip: text({
     "de": "Das Bewegungs-ABC",
@@ -144,7 +154,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Ses yürüyüşünün ABC’si",
     "uk": "Абетка голосоведення",
     "ur": "آوازوں کی رہنمائی کی بنیادی باتیں",
-    "ar": "أبجدية قيادة الأصوات"
+    "ar": "أبجدية قيادة الأصوات",
+    sv: "Stämföringens ABC"
   }),
   sec2Title: text({
     "de": "Wie sich zwei Stimmen zueinander bewegen können",
@@ -157,7 +168,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "İki ses birbirine göre nasıl hareket edebilir?",
     "uk": "Як два голоси можуть рухатися відносно один одного",
     "ur": "دو آوازیں ایک دوسرے کے مقابل کیسے حرکت کرتی ہیں",
-    "ar": "كيف يمكن لصوتين أن يتحركا بالنسبة لبعضهما"
+    "ar": "كيف يمكن لصوتين أن يتحركا بالنسبة لبعضهما",
+    sv: "Så kan två stämmor röra sig i förhållande till varandra"
   }),
   sec2Lead: text({
     "de": "Sobald zwei Stimmen von einem Ton zum nächsten schreiten, entstehen genau <strong>vier mögliche Bewegungsarten</strong> – sie entscheiden darüber, ob Stimmen verschmelzen oder eigenständig leuchten:",
@@ -170,7 +182,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "İki ses bir notadan diğerine geçtiğinde tam olarak <strong>dört olası hareket türü</strong> vardır — seslerin kaynaşmasını mı yoksa bağımsız parlamasını mı onlar belirler:",
     "uk": "Коли два голоси переходять від одного звуку до іншого, можливі рівно <strong>чотири типи руху</strong> — саме вони визначають, чи голоси зливаються, чи звучать самостійно:",
     "ur": "جب بھی دو آوازیں ایک سُر سے اگلے سُر پر جاتی ہیں تو حرکت کی ٹھیک <strong>چار صورتیں</strong> بنتی ہیں — یہی طے کرتی ہیں کہ آوازیں آپس میں ضم ہوں گی یا الگ چمکیں گی:",
-    "ar": "عندما ينتقل صوتان من نغمة إلى التالية توجد بالضبط <strong>أربع حركات ممكنة</strong> — وهي التي تقرر إن كان الصوتان يندمجان أم يبرزان باستقلالية:"
+    "ar": "عندما ينتقل صوتان من نغمة إلى التالية توجد بالضبط <strong>أربع حركات ممكنة</strong> — وهي التي تقرر إن كان الصوتان يندمجان أم يبرزان باستقلالية:",
+    sv: "När två stämmor går från en ton till nästa finns det exakt <strong>fyra möjliga rörelser</strong>. De avgör om stämmorna smälter ihop eller lyser var för sig:"
   }),
   sec2Motions: [
     {
@@ -185,7 +198,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Ters hareket (Motus contrarius)",
         "uk": "Протилежний рух (Motus contrarius)",
         "ur": "مخالف حرکت (Motus contrarius)",
-        "ar": "الحركة العكسية (Motus contrarius)"
+        "ar": "الحركة العكسية (Motus contrarius)",
+        sv: "Motrörelse (motus contrarius)"
       }),
       desc: text({
         "de": "Eine Stimme steigt, die andere fällt. Das Herzstück des Kontrapunkts: Sie erzeugt die größte Unabhängigkeit und räumliche Weite.",
@@ -198,7 +212,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Bir ses yükselirken diğeri iner. Kontrpuanın kalbidir: en yüksek bağımsızlığı ve açık ses genişliğini verir.",
         "uk": "Один голос піднімається, а інший опускається. Серце контрапункту: дає найбільшу незалежність і просторову широту.",
         "ur": "ایک آواز اوپر جائے اور دوسری نیچے۔ کاؤنٹرپوائنٹ کی جان: یہ سب سے زیادہ آزادی اور کھلا پن پیدا کرتی ہے۔",
-        "ar": "يصعد صوت بينما يهبط الآخر. جوهر الكونترابنط: تمنح أعلى قدر من الاستقلالية والاتساع الصوتي."
+        "ar": "يصعد صوت بينما يهبط الآخر. جوهر الكونترابنط: تمنح أعلى قدر من الاستقلالية والاتساع الصوتي.",
+        sv: "En stämma stiger medan den andra faller. Kontrapunktens guldstandard: den ger störst självständighet och en vid, öppen klang."
       })
     },
     {
@@ -213,7 +228,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Eğik hareket (Motus obliquus)",
         "uk": "Косий рух (Motus obliquus)",
         "ur": "ترچھی حرکت (Motus obliquus)",
-        "ar": "الحركة المائلة (Motus obliquus)"
+        "ar": "الحركة المائلة (Motus obliquus)",
+        sv: "Sidorörelse (motus obliquus)"
       }),
       desc: text({
         "de": "Eine Stimme bleibt liegen, während die andere sich bewegt. Schafft Ruhe, klare Orientierung und bildet die Basis für ausdrucksstarke Vorhalte.",
@@ -226,7 +242,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Bir ses sabit kalırken diğeri hareket eder. Sakinlik, net bir referans ve etkileyici geciktirmeler (süspansiyon) için zemin hazırlar.",
         "uk": "Один голос стоїть на місці, поки інший рухається. Створює спокій, чіткий орієнтир і основу для виразних затримань.",
         "ur": "ایک آواز اپنی جگہ ٹھہری رہے جبکہ دوسری حرکت کرے۔ اس سے ٹھہراؤ، واضح سہارا اور پُراثر سسپینشن بنتے ہیں۔",
-        "ar": "يبقى صوت ثابتًا بينما يتحرك الآخر. تمنح هدوءًا ومرجعًا واضحًا وتشكّل أساس التعليقات اللحنية المعبرة."
+        "ar": "يبقى صوت ثابتًا بينما يتحرك الآخر. تمنح هدوءًا ومرجعًا واضحًا وتشكّل أساس التعليقات اللحنية المعبرة.",
+        sv: "En stämma ligger stilla medan den andra rör sig. Ger lugn, tydligt fokus och grunden för uttrycksfulla förhållningar."
       })
     },
     {
@@ -241,7 +258,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Paralel hareket (Motus parallelus)",
         "uk": "Паралельний рух (Motus parallelus)",
         "ur": "متوازی حرکت (Motus parallelus)",
-        "ar": "الحركة المتوازية (Motus parallelus)"
+        "ar": "الحركة المتوازية (Motus parallelus)",
+        sv: "Parallellrörelse (motus parallelus)"
       }),
       desc: text({
         "de": "Beide Stimmen bewegen sich im selben Abstand in dieselbe Richtung. In Terzen und Sexten klingt das warm und voll – bei Quinten und Oktaven verschmelzen die Stimmen zu stark.",
@@ -254,7 +272,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "İki ses aynı aralıkla aynı yöne gider. Üçlü ve altılılarda sıcak tınlar — ancak beşli ve oktavlarda sesler fazla kaynaşır.",
         "uk": "Обидва голоси рухаються в один бік на однаковий інтервал. У терціях і секстах звучить тепло, а ось квінти й октави зливаються надто сильно.",
         "ur": "دونوں آوازیں یکساں فاصلے کے ساتھ ایک ہی سمت چلیں۔ تھرڈز اور سکستھز میں یہ گرم لگتی ہے، لیکن ففتھ اور آکٹیو میں آوازیں زیادہ ضم ہو جاتی ہیں۔",
-        "ar": "يتحرك الصوتان بالمسافة نفسها في الاتجاه نفسه. دافئة في الثالثات والسادسات، لكن الخامسات والأوكتافات تندمج أكثر من اللازم."
+        "ar": "يتحرك الصوتان بالمسافة نفسها في الاتجاه نفسه. دافئة في الثالثات والسادسات، لكن الخامسات والأوكتافات تندمج أكثر من اللازم.",
+        sv: "Båda stämmorna rör sig åt samma håll med samma intervall. Varmt och fylligt i terser och sexter, men kvinter och oktaver smälter ihop för mycket."
       })
     },
     {
@@ -269,7 +288,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Benzer hareket (Motus rectus)",
         "uk": "Прямий рух (Motus rectus)",
         "ur": "مشابہ حرکت (Motus rectus)",
-        "ar": "الحركة المشابهة (Motus rectus)"
+        "ar": "الحركة المشابهة (Motus rectus)",
+        sv: "Likriktad rörelse (motus rectus)"
       }),
       desc: text({
         "de": "Beide Stimmen gehen in dieselbe Richtung, aber mit wechselndem Intervall (z. B. Terz → Sexte). Sparsam eingesetzt hält sie die Balance.",
@@ -282,7 +302,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "İki ses aynı yöne gider ama aralık değişir (örn. üçlü → altılı). Ölçülü kullanıldığında dengeyi korur.",
         "uk": "Обидва голоси йдуть в одному напрямку, але інтервал змінюється (напр., терція → секста). Помірне вживання зберігає рівновагу.",
         "ur": "دونوں آوازیں ایک سمت چلیں مگر ان کا درمیانی فاصلہ بدل جائے (جیسے تھرڈ → سکستھ)۔ اعتدال سے استعمال کرنے پر توازن برقرار رہتا ہے۔",
-        "ar": "يتجه الصوتان في الاتجاه نفسه لكن مع تغيّر المسافة (مثل ثالثة → سادسة). استخدامها باعتدال يحفظ التوازن."
+        "ar": "يتجه الصوتان في الاتجاه نفسه لكن مع تغيّر المسافة (مثل ثالثة → سادسة). استخدامها باعتدال يحفظ التوازن.",
+        sv: "Båda stämmorna rör sig åt samma håll men med olika intervall (t.ex. ters → sext). Använd den sparsamt, då håller den flödet i balans."
       })
     }
   ],
@@ -297,7 +318,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ Ters hareket (açılma ve kapanma)",
     "uk": "▶ Протилежний рух (розкриття й зближення)",
     "ur": "▶ مخالف حرکت (کھلنا اور سمٹنا)",
-    "ar": "▶ حركة عكسية (انفتاح وإغلاق)"
+    "ar": "▶ حركة عكسية (انفتاح وإغلاق)",
+    sv: "▶ Motrörelse (öppnar & sluter sig)"
   }),
   sec2BtnOblique: text({
     "de": "▶ Seitenbewegung (eine Stimme ruht)",
@@ -310,7 +332,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ Eğik hareket (bir ses sabit)",
     "uk": "▶ Косий рух (один голос тримає тон)",
     "ur": "▶ ترچھی حرکت (ایک آواز ساکن)",
-    "ar": "▶ حركة مائلة (صوت واحد ثابت)"
+    "ar": "▶ حركة مائلة (صوت واحد ثابت)",
+    sv: "▶ Sidorörelse (en stämma vilar)"
   }),
   sec2BtnParallel: text({
     "de": "▶ Parallelbewegung (warme Terzen)",
@@ -323,7 +346,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ Paralel hareket (sıcak üçlüler)",
     "uk": "▶ Паралельний рух (теплі терції)",
     "ur": "▶ متوازی حرکت (نرم تھرڈز)",
-    "ar": "▶ حركة متوازية (ثالثات دافئة)"
+    "ar": "▶ حركة متوازية (ثالثات دافئة)",
+    sv: "▶ Parallellrörelse (varma terser)"
   }),
   sec2BtnSimilar: text({
     "de": "▶ Gerade Bewegung (gleiche Richtung, neuer Abstand)",
@@ -336,7 +360,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ Benzer hareket (aynı yön, yeni aralık)",
     "uk": "▶ Прямий рух (один напрямок, інший інтервал)",
     "ur": "▶ مشابہ حرکت (ایک سمت، نیا فاصلہ)",
-    "ar": "▶ حركة مشابهة (نفس الاتجاه، مسافة جديدة)"
+    "ar": "▶ حركة مشابهة (نفس الاتجاه، مسافة جديدة)",
+    sv: "▶ Likriktad rörelse (samma håll, nytt intervall)"
   }),
   sec3Tag: text({
     "de": "3. Konsonanz & Parallelen-Verbot",
@@ -349,7 +374,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "3. Uyum ve paralel beşli yasağı",
     "uk": "3. Консонанс і заборона паралелей",
     "ur": "3. ہم آہنگی اور متوازی ففتھ کی ممانعت",
-    "ar": "3. التآلف ومنع الخامسات المتوازية"
+    "ar": "3. التآلف ومنع الخامسات المتوازية",
+    sv: "3. Konsonans & parallellförbud"
   }),
   sec3Chip: text({
     "de": "Hörpsychologie statt Bürokratie",
@@ -362,7 +388,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Bürokrasi değil, akustik",
     "uk": "Акустика, а не бюрократія",
     "ur": "قواعد نہیں بلکہ صوتی سائنس",
-    "ar": "فيزياء سمعية لا قيود جافة"
+    "ar": "فيزياء سمعية لا قيود جافة",
+    sv: "Hörselpsykologi i stället för byråkrati"
   }),
   sec3Title: text({
     "de": "Warum parallele Quinten und Oktaven im Kontrapunkt verboten sind",
@@ -375,7 +402,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Kontrpuanda paralel beşli ve oktavlardan neden kaçınılır?",
     "uk": "Чому в контрапункті уникають паралельних квінт і октав",
     "ur": "کاؤنٹرپوائنٹ میں متوازی ففتھ اور آکٹیو سے کیوں بچا جاتا ہے؟",
-    "ar": "لماذا تُتجنّب الخامسات والأوكتافات المتوازية في الكونترابنط"
+    "ar": "لماذا تُتجنّب الخامسات والأوكتافات المتوازية في الكونترابنط",
+    sv: "Varför parallella kvinter och oktaver undviks i kontrapunkt"
   }),
   sec3Lead: text({
     "de": "Die berühmten Regeln des Kontrapunkts sind keine trockene Pflicht, sondern angewandte Akustik – ihr einziges Ziel ist es, <strong>jede Stimme klar hörbar und selbstständig zu halten</strong>:",
@@ -388,7 +416,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Kontrpuanın ünlü kuralları kuru bir zorunluluk değil, tek bir amacı olan uygulamalı akustiktir: <strong>her sesi net ve bağımsız tutmak</strong>:",
     "uk": "Відомі правила контрапункту — це не сухі приписи, а прикладна акустика з однією метою: <strong>зберегти кожен голос чітким і незалежним</strong>:",
     "ur": "کاؤنٹرپوائنٹ کے مشہور اصول خشک پابندیاں نہیں بلکہ عملی صوتیات ہیں جن کا ایک ہی مقصد ہے: <strong>ہر آواز کو واضح اور آزاد رکھنا</strong>:",
-    "ar": "قواعد الكونترابنط الشهيرة ليست بيروقراطية موسيقية، بل صوتيات تطبيقية هدفها واحد: <strong>إبقاء كل صوت واضحًا ومستقلًا</strong>:"
+    "ar": "قواعد الكونترابنط الشهيرة ليست بيروقراطية موسيقية، بل صوتيات تطبيقية هدفها واحد: <strong>إبقاء كل صوت واضحًا ومستقلًا</strong>:",
+    sv: "Kontrapunktens berömda regler är inga godtyckliga förbud utan tillämpad hörselpsykologi med ett enkelt mål: <strong>varje stämma ska höras tydligt och självständigt</strong>:"
   }),
   sec3Items: [
     text({
@@ -402,7 +431,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>Tam konsonanslar (<code>1, 5, 8</code>):</strong> Ünison, beşli ve oktavın titreşim oranları o kadar basittir ki doğuşkanları neredeyse örtüşür. İki ses paralel beşli veya oktavla ilerlediğinde kulak onları kısa süreliğine tek sese birleştirir — çokseslilik bozulur!",
       "uk": "<strong>Досконалі консонанси (<code>1, 5, 8</code>):</strong> Унісон, квінта й октава мають настільки прості співвідношення частот, що їхні обертони майже збігаються. У паралельних квінтах чи октавах слух на мить зливає два голоси в один — багатоголосся зникає!",
       "ur": "<strong>کامل ہم آہنگی (<code>1, 5, 8</code>):</strong> یونی سن، ففتھ اور آکٹیو کے تناسب اتنے سادہ ہوتے ہیں کہ ان کی اوورٹونز تقریباً مل جاتی ہیں۔ متوازی ففتھ یا آکٹیو میں دو آوازیں کان کو ایک ہی آواز لگنے لگتی ہیں — یوں کثیرالآواز اثر ختم ہو جاتا ہے!",
-      "ar": "<strong>التآلفات التامة (<code>1, 5, 8</code>):</strong> المماثل والخامسة والأوكتاف نسبها الترددية بسيطة جدًا فتتطابق توافقياتها تقريبًا. وعندما يسير صوتان في خامسات أو أوكتافات متوازية تدمجهما الأذن لحظيًا في صوت واحد — فتنهار تعددية الأصوات!"
+      "ar": "<strong>التآلفات التامة (<code>1, 5, 8</code>):</strong> المماثل والخامسة والأوكتاف نسبها الترددية بسيطة جدًا فتتطابق توافقياتها تقريبًا. وعندما يسير صوتان في خامسات أو أوكتافات متوازية تدمجهما الأذن لحظيًا في صوت واحد — فتنهار تعددية الأصوات!",
+      sv: "<strong>Perfekta konsonanser (<code>1, 5, 8</code>):</strong> Prim, kvint och oktav har så enkla frekvensförhållanden att övertonerna nästan täcker varandra. Rör sig två stämmor i parallella kvinter eller oktaver smälter örat snabbt ihop dem till en enda stämma, och flerstämmigheten faller ihop!"
     }),
     text({
       "de": "<strong>Unvollkommene Konsonanzen (<code>3, 6</code>):</strong> Terzen und Sexten sind das Rückgrat des Kontrapunkts: Sie klingen warm und farbig, ohne die Eigenständigkeit der Stimmen aufzulösen.",
@@ -415,7 +445,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>Eksik konsonanslar (<code>3, 6</code>):</strong> Üçlüler ve altılılar kontrpuanın omurgasıdır: sıcak ve renkli tınlarken her iki sesin kimliğini korur.",
       "uk": "<strong>Недосконалі консонанси (<code>3, 6</code>):</strong> Терції й сексти — опора контрапункту: вони звучать тепло й насичено, але залишають обидві лінії виразними.",
       "ur": "<strong>غیر کامل ہم آہنگی (<code>3, 6</code>):</strong> تھرڈز اور سکستھز کاؤنٹرپوائنٹ کی ریڑھ کی ہڈی ہیں: یہ بھرپور اور رنگین لگتی ہیں اور دونوں آوازوں کی شناخت قائم رکھتی ہیں۔",
-      "ar": "<strong>التآلفات غير التامة (<code>3, 6</code>):</strong> الثالثات والسادسات هي العمود الفقري للكونترابنط: غنية ودافئة مع الحفاظ على استقلال كل خط."
+      "ar": "<strong>التآلفات غير التامة (<code>3, 6</code>):</strong> الثالثات والسادسات هي العمود الفقري للكونترابنط: غنية ودافئة مع الحفاظ على استقلال كل خط.",
+      sv: "<strong>Imperfekta konsonanser (<code>3, 6</code>):</strong> Terser och sexter är kontrapunktens hjärta: de låter varmt och fylligt men håller ändå isär båda stämmorna tydligt."
     }),
     text({
       "de": "<strong>Dissonanzen (<code>2, 4, 7, Tritonus</code>):</strong> Reibung sorgt für Leben und Vorwärtsdrang. Im strengen Satz platzt eine Dissonanz nicht unvorbereitet hinein, sondern erscheint fließend als Durchgang oder gebundener Vorhalt und löst sich stufenweise auf. Die Quarte zählt dabei nur über dem tiefsten Ton als Dissonanz – akustisch ist 4:3 eine Konsonanz.",
@@ -428,7 +459,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>Disonanslar (<code>2, 4, 7, triton</code>):</strong> Sürtünme canlılık ve ileri itki katar. Katı üslupta disonans hazırlıksız girmez; geçit sesi veya bağlı geciktirme olarak yumuşakça belirir ve yanaşık adımla çözülür. Dörtlü yalnızca en pes sesin üzerinde disonans sayılır; akustik olarak 4:3 bir konsonanstır.",
       "uk": "<strong>Дисонанси (<code>2, 4, 7, тритон</code>):</strong> Тертя додає життя й руху вперед. У строгому стилі дисонанс не з’являється раптово: він входить плавно як прохідний тон або зв’язане затримання й розв’язується поступенево. Кварта вважається дисонансом лише над найнижчим голосом – акустично 4:3 є консонансом.",
       "ur": "<strong>تناؤ والے فاصلے (<code>2, 4, 7, tritone</code>):</strong> ہلکی رگڑ موسیقی میں جان اور روانی لاتی ہے۔ کلاسیکی انداز میں یہ اچانک نہیں آتے بلکہ عبوری سُر یا بندھے ہوئے سسپینشن کے طور پر آ کر ایک قدم پر حل ہو جاتے ہیں۔ فورتھ صرف سب سے نچلی آواز کے اوپر تناؤ والا فاصلہ مانا جاتا ہے – صوتی لحاظ سے 4:3 ہم آہنگ ہے۔",
-      "ar": "<strong>التنافرات (<code>2, 4, 7, التريتون</code>):</strong> الاحتكاك يمنح حيوية ودفعًا للأمام. في الأسلوب الصارم لا يدخل التنافر فجأة بل يظهر بسلاسة كنغمة عبور أو تعليق مربوط ثم ينحل بخطوة سُلّمية. ولا تُعدّ الرابعة تنافراً إلا فوق أخفض صوت – أما صوتياً فالنسبة 4:3 توافق."
+      "ar": "<strong>التنافرات (<code>2, 4, 7, التريتون</code>):</strong> الاحتكاك يمنح حيوية ودفعًا للأمام. في الأسلوب الصارم لا يدخل التنافر فجأة بل يظهر بسلاسة كنغمة عبور أو تعليق مربوط ثم ينحل بخطوة سُلّمية. ولا تُعدّ الرابعة تنافراً إلا فوق أخفض صوت – أما صوتياً فالنسبة 4:3 توافق.",
+      sv: "<strong>Dissonanser (<code>2, 4, 7, tritonus</code>):</strong> Friktion ger liv och framåtdrag. I sträng stil hoppar dissonanserna inte in oförberedda. De kommer mjukt som genomgångstoner eller överbundna förhållningar och löses upp stegvis. Kvarten räknas som dissonans bara mot den lägsta stämman, för akustiskt är 4:3 en konsonans."
     }),
     text({
       "de": "<strong>Rhythmische Arbeitsteilung &amp; eigene Höhepunkte:</strong> Ruht die obere Stimme auf einem langen Ton, darf die untere aufblühen – und jede Linie hat ihren eigenen höchsten Punkt zu einer anderen Zeit.",
@@ -441,7 +473,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>Ritmik paylaşım ve ayrı doruklar:</strong> Üst ses uzun bir notada dinlenirken alt ses çiçek açabilir — her çizginin kendi en yüksek noktası farklı bir andadır.",
       "uk": "<strong>Ритмічний розподіл і різні вершини:</strong> Коли верхній голос відпочиває на довгій ноті, нижній оживає — і кожна лінія досягає своєї кульмінації в інший момент.",
       "ur": "<strong>تال کی تقسیم اور الگ عروج:</strong> جب اوپری آواز لمبے سُر پر ٹھہرے تو نچلی آواز کھل سکتی ہے — اور ہر لائن کا بلند ترین مقام الگ وقت پر آتا ہے۔",
-      "ar": "<strong>توزيع إيقاعي وقمم مستقلة:</strong> عندما يرتاح الصوت العلوي على نغمة طويلة يزدهر الصوت السفلي، ويصل كل خط إلى ذروته في لحظة مختلفة."
+      "ar": "<strong>توزيع إيقاعي وقمم مستقلة:</strong> عندما يرتاح الصوت العلوي على نغمة طويلة يزدهر الصوت السفلي، ويصل كل خط إلى ذروته في لحظة مختلفة.",
+      sv: "<strong>Rytmiskt samspel &amp; egna höjdpunkter:</strong> När överstämman vilar på en lång ton blommar understämman upp, och varje linje når sin egen höjdpunkt vid olika tillfällen."
     })
   ],
   sec3BtnParFifths: text({
@@ -455,7 +488,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ Paralel beşliler (sesler içi boş biçimde birleşir)",
     "uk": "▶ Паралельні квінти (голоси порожньо зливаються)",
     "ur": "▶ متوازی ففتھز (آوازیں کھوکھلے پن میں ضم)",
-    "ar": "▶ خامسات متوازية (يندمج الصوتان بفراغ)"
+    "ar": "▶ خامسات متوازية (يندمج الصوتان بفراغ)",
+    sv: "▶ Parallella kvinter (smälter ihop till ett tomt block)"
   }),
   sec3BtnContraryThirds: text({
     "de": "▶ Gegenbewegung mit Terzen & Sexten (klar & lebendig)",
@@ -468,7 +502,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ Üçlü ve altılılarla ters hareket (net ve canlı)",
     "uk": "▶ Протилежний рух із терціями й секстами (чітко й живо)",
     "ur": "▶ تھرڈز اور سکستھز کے ساتھ مخالف حرکت (واضح اور جاندار)",
-    "ar": "▶ حركة عكسية بالثالثات والسادسات (واضحة وحيّة)"
+    "ar": "▶ حركة عكسية بالثالثات والسادسات (واضحة وحيّة)",
+    sv: "▶ Motrörelse med terser & sexter (klar & levande)"
   }),
   sec4Tag: text({
     "de": "4. Die 5 Gattungen nach Fux",
@@ -481,7 +516,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "4. Fux’un 5 türü",
     "uk": "4. 5 видів контрапункту за Фуксом",
     "ur": "4. فُکس کی 5 اقسام (Species)",
-    "ar": "4. الأنواع الخمسة عند فوكس"
+    "ar": "4. الأنواع الخمسة عند فوكس",
+    sv: "4. De 5 arterna enligt Fux"
   }),
   sec4Chip: "Gradus ad Parnassum (1725)",
   sec4Title: text({
@@ -495,7 +531,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Adım adım özgür kontrpuana",
     "uk": "Крок за кроком до вільного контрапункту",
     "ur": "قدم بہ قدم آزاد کاؤنٹرپوائنٹ کی طرف",
-    "ar": "خطوة بخطوة نحو الكونترابنط الحر"
+    "ar": "خطوة بخطوة نحو الكونترابنط الحر",
+    sv: "Steg för steg mot fri kontrapunkt"
   }),
   sec4Lead: text({
     "de": "Der Komponist Johann Joseph Fux entwickelte ein Trainingsprogramm, nach dem schon Mozart, Haydn und Beethoven lernten. Über einer ruhigen Grundmelodie – dem <strong>Cantus firmus</strong> – übt man fünf aufeinander aufbauende Stufen (<em>Gattungen</em>):",
@@ -508,7 +545,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Besteci Johann Joseph Fux’un geliştirdiği bu eğitim sisteminden Mozart, Haydn ve Beethoven da geçti. Sakin bir temel melodi — <strong>cantus firmus</strong> — üzerine beş aşamalı düzey (<em>tür</em>) çalışılır:",
     "uk": "Композитор Йоганн Йозеф Фукс створив систему навчання, за якою вчилися Моцарт, Гайдн і Бетховен. Над спокійною заданою мелодією — <strong>cantus firmus</strong> — опановують п’ять послідовних ступенів (<em>видів</em>):",
     "ur": "موسیقار یوہان جوزف فُکس نے ایک مشقی نظام بنایا جس سے موزارٹ، ہائیڈن اور بیتھوون نے بھی سیکھا۔ ایک سادہ بنیادی دھن — <strong>کینٹس فرمس (Cantus firmus)</strong> — پر پانچ تدریجی درجوں (<em>اقسام</em>) کی مشق کی جاتی ہے:",
-    "ar": "وضع المؤلف يوهان جوزيف فوكس منهجًا تدريبيًا درس عليه موزارت وهايدن وبيتهوفن. فوق لحن أساسي هادئ — يُسمّى <strong>كانتوس فيرموس (Cantus firmus)</strong> — يُتدرّب على خمس مراحل متدرجة (<em>أنواع</em>):"
+    "ar": "وضع المؤلف يوهان جوزيف فوكس منهجًا تدريبيًا درس عليه موزارت وهايدن وبيتهوفن. فوق لحن أساسي هادئ — يُسمّى <strong>كانتوس فيرموس (Cantus firmus)</strong> — يُتدرّب على خمس مراحل متدرجة (<em>أنواع</em>):",
+    sv: "Tonsättaren Johann Joseph Fux tog fram ett övningssystem som även Mozart, Haydn och Beethoven studerade. Över en lugn given melodi, <strong>cantus firmus</strong>, övar man i fem stigande nivåer (<em>arter</em>):"
   }),
   sec4Species: [
     {
@@ -523,7 +561,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "1. Tür",
         "uk": "1-й вид",
         "ur": "پہلی قسم",
-        "ar": "النوع الأول"
+        "ar": "النوع الأول",
+        sv: "1:a arten"
       }),
       role: text({
         "de": "1 : 1 • Note gegen Note",
@@ -536,7 +575,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "1 : 1 • Notaya karşı nota",
         "uk": "1 : 1 • Нота проти ноти",
         "ur": "1 : 1 • سُر کے مقابل سُر",
-        "ar": "1 : 1 • نغمة مقابل نغمة"
+        "ar": "1 : 1 • نغمة مقابل نغمة",
+        sv: "1 : 1 • not mot not"
       }),
       desc: text({
         "de": "Auf jeden Ton des Cantus firmus genau ein konsonanter Ton. Schärft den Blick für Gegenbewegung und saubere Zielintervalle.",
@@ -549,7 +589,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Cantus firmustaki her notaya tek bir konsonant nota. Ters hareket ve temiz aralık seçimini keskinleştirir.",
         "uk": "Одна консонантна нота на кожен звук cantus firmus. Тренує відчуття протилежного руху й чистих інтервалів.",
         "ur": "بنیادی دھن کے ہر سُر کے مقابل ایک ہم آہنگ سُر۔ مخالف حرکت اور صاف فاصلوں کی سمجھ پختہ کرتا ہے۔",
-        "ar": "نغمة متآلفة واحدة مقابل كل نغمة من اللحن الأساسي. يصقل الإحساس بالحركة العكسية والمسافات النقية."
+        "ar": "نغمة متآلفة واحدة مقابل كل نغمة من اللحن الأساسي. يصقل الإحساس بالحركة العكسية والمسافات النقية.",
+        sv: "En konsonant ton mot varje ton i cantus firmus. Skärper känslan för motrörelse och rena intervall."
       })
     },
     {
@@ -564,7 +605,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "2. Tür",
         "uk": "2-й вид",
         "ur": "دوسری قسم",
-        "ar": "النوع الثاني"
+        "ar": "النوع الثاني",
+        sv: "2:a arten"
       }),
       role: text({
         "de": "2 : 1 • Zwei gegen eine",
@@ -577,7 +619,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "2 : 1 • Bire karşı iki",
         "uk": "2 : 1 • Дві проти однієї",
         "ur": "2 : 1 • ایک کے مقابل دو",
-        "ar": "2 : 1 • نغمتان مقابل واحدة"
+        "ar": "2 : 1 • نغمتان مقابل واحدة",
+        sv: "2 : 1 • två mot en"
       }),
       desc: text({
         "de": "Zwei halbe Noten pro Ton des Cantus firmus. Erstmals kommen fließende, unbetonte Durchgangsdissonanzen ins Spiel.",
@@ -590,7 +633,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Her temel notaya iki ikilik nota. Akıcı ritim ve zayıf vuruşta geçit disonansları ilk kez devreye girer.",
         "uk": "Дві половинні на кожен базовий тон. Уперше з’являються плавний ритм і слабкі прохідні дисонанси.",
         "ur": "ہر بنیادی سُر پر دو آدھے سُر۔ پہلی بار رواں تال اور ہلکے عبوری سُر شامل ہوتے ہیں۔",
-        "ar": "نغمتان بيضاوان مقابل كل نغمة أساسية. يُدخل سلاسة الإيقاع ونغمات العبور المتنافرة على النبض الضعيف."
+        "ar": "نغمتان بيضاوان مقابل كل نغمة أساسية. يُدخل سلاسة الإيقاع ونغمات العبور المتنافرة على النبض الضعيف.",
+        sv: "Två halvnoter per cantuston. Här kommer flytande rytm och mjuka genomgångsdissonanser på obetonade taktdelar."
       })
     },
     {
@@ -605,7 +649,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "3. Tür",
         "uk": "3-й вид",
         "ur": "تیسری قسم",
-        "ar": "النوع الثالث"
+        "ar": "النوع الثالث",
+        sv: "3:e arten"
       }),
       role: text({
         "de": "4 : 1 • Vier gegen eine",
@@ -618,7 +663,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "4 : 1 • Bire karşı dört",
         "uk": "4 : 1 • Чотири проти однієї",
         "ur": "4 : 1 • ایک کے مقابل چار",
-        "ar": "4 : 1 • أربع مقابل واحدة"
+        "ar": "4 : 1 • أربع مقابل واحدة",
+        sv: "4 : 1 • fyra mot en"
       }),
       desc: text({
         "de": "Vier Viertel pro Ton des Cantus firmus. Lebendige Melodiebögen mit Durchgangs- und Wechselnoten entstehen.",
@@ -631,7 +677,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Her temel notaya dört dörtlük nota. Geçit ve işleme notalarıyla canlı melodik yaylar doğar.",
         "uk": "Чотири чверті на базовий тон. Формуються жваві мелодичні дуги з прохідними й допоміжними звуками.",
         "ur": "ہر بنیادی سُر پر چار کوارٹر سُر۔ عبوری اور ہمسایہ سُروں سے جاندار قوسیں بنتی ہیں۔",
-        "ar": "أربع نغمات سوداء مقابل كل نغمة أساسية. ينسج أقواسًا لحنية حيوية بنغمات عبور ومجاورة."
+        "ar": "أربع نغمات سوداء مقابل كل نغمة أساسية. ينسج أقواسًا لحنية حيوية بنغمات عبور ومجاورة.",
+        sv: "Fyra fjärdedelar per cantuston. Bygger livliga melodibågar med genomgångs- och växeltoner."
       })
     },
     {
@@ -646,7 +693,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "4. Tür",
         "uk": "4-й вид",
         "ur": "چوتھی قسم",
-        "ar": "النوع الرابع"
+        "ar": "النوع الرابع",
+        sv: "4:e arten"
       }),
       role: text({
         "de": "Synkopen & Vorhalte",
@@ -659,7 +707,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Senkop ve geciktirmeler",
         "uk": "Синкопи й затримання",
         "ur": "سنکوپیشن اور سسپینشن",
-        "ar": "السنكوب والتعليقات"
+        "ar": "السنكوب والتعليقات",
+        sv: "Synkoper & förhållningar"
       }),
       desc: text({
         "de": "Ein konsonanter Ton wird über den Taktstrich gehalten, reibt sich kurz als Dissonanz (z. B. 7–6 oder 4–3) und löst sich sanft abwärts auf.",
@@ -672,7 +721,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Ölçü çizgisini aşan bağlı bir konsonans kısa bir disonans sürtünmesi yaratır (örn. 7–6 veya 4–3) ve yumuşakça aşağı çözülür.",
         "uk": "Залигований консонанс переходить через тактову риску, створює коротке тертя (напр., 7–6 або 4–3) і м’яко розв’язується вниз.",
         "ur": "ایک ہم آہنگ سُر اگلے بار تک کھنچ کر لمحے بھر کے لیے تناؤ (جیسے 7–6 یا 4–3) پیدا کرتا ہے اور نرمی سے نیچے حل ہوتا ہے۔",
-        "ar": "تُربط نغمة متآلفة عبر خط المازورة فتحدث احتكاكًا وجيزًا (مثل 7–6 أو 4–3) ثم تنحل بنعومة خطوةً إلى الأسفل."
+        "ar": "تُربط نغمة متآلفة عبر خط المازورة فتحدث احتكاكًا وجيزًا (مثل 7–6 أو 4–3) ثم تنحل بنعومة خطوةً إلى الأسفل.",
+        sv: "En konsonant ton binds över taktstrecket, skaver kort som dissonans (t.ex. 7–6 eller 4–3) och löses mjukt ett steg nedåt."
       })
     },
     {
@@ -687,7 +737,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "5. Tür",
         "uk": "5-й вид",
         "ur": "پانچویں قسم",
-        "ar": "النوع الخامس"
+        "ar": "النوع الخامس",
+        sv: "5:e arten"
       }),
       role: text({
         "de": "Floridus • Blühend",
@@ -700,7 +751,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Floridus • Çiçekli üslup",
         "uk": "Floridus • Квітучий",
         "ur": "فلوریڈس • پُربہار انداز",
-        "ar": "المزهر (Floridus)"
+        "ar": "المزهر (Floridus)",
+        sv: "Floridus • blommande"
       }),
       desc: text({
         "de": "Verbindet alle vier Gattungen frei zu einer ausdrucksstarken, geschmeidigen Gegenmelodie – echte Musik!",
@@ -713,7 +765,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "tr": "Önceki dört türü özgürce birleştirerek akıcı, etkileyici bir karşı melodi kurar — gerçek müzik!",
         "uk": "Вільно поєднує всі чотири види у виразну, гнучку контрмелодію — справжню музику!",
         "ur": "پچھلی چاروں اقسام کو آزادانہ ملا کر ایک لچکدار اور پُراثر جوابی دھن بناتا ہے — اصل موسیقی!",
-        "ar": "يمزج الأنواع الأربعة بحرية في لحن مضاد مرن ومعبّر — موسيقى حيّة متكاملة!"
+        "ar": "يمزج الأنواع الأربعة بحرية في لحن مضاد مرن ومعبّر — موسيقى حيّة متكاملة!",
+        sv: "Blandar fritt alla fyra arterna till en uttrycksfull och smidig motstämma. Riktigt levande musik!"
       })
     }
   ],
@@ -728,7 +781,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "<strong>4. Tür için dinleme ipucu:</strong> Üçüncü örnekte her yeni bas notasında oluşan kısa sürtünmeye kulak ver — Palestrina ve Bach’tan modern film müziklerine kadar tüyleri diken diken eden ünlü <strong>geciktirme</strong> (<em>süspansiyon</em>) etkisi budur.",
     "uk": "<strong>Порада для слухання 4-го виду:</strong> У третьому прикладі прислухайся до короткого тертя точно на кожній новій ноті баса — це знаменитий ефект <strong>затримання</strong> (<em>суспензії</em>), що зачаровує від Палестріни й Баха до сучасної кіномузики.",
     "ur": "<strong>چوتھی قسم سننے کا اشارہ:</strong> تیسرے آڈیو نمونے میں ہر نئے باس سُر پر پیدا ہونے والی ہلکی سی رگڑ پر غور کریں — یہی مشہور <strong>سسپینشن</strong> کا اثر ہے جو باخ سے جدید فلمی موسیقی تک دل کو چھو لیتا ہے۔",
-    "ar": "<strong>نصيحة استماع للنوع الرابع:</strong> في المثال الثالث انتبه للاحتكاك القصير عند كل نغمة باص جديدة — هذا هو تأثير <strong>التعليق</strong> (<em>Suspension</em>) الشهير الذي يثير القشعريرة من باليسترينا وباخ حتى موسيقى الأفلام الحديثة."
+    "ar": "<strong>نصيحة استماع للنوع الرابع:</strong> في المثال الثالث انتبه للاحتكاك القصير عند كل نغمة باص جديدة — هذا هو تأثير <strong>التعليق</strong> (<em>Suspension</em>) الشهير الذي يثير القشعريرة من باليسترينا وباخ حتى موسيقى الأفلام الحديثة.",
+    sv: "<strong>Lyssningstips för 4:e arten:</strong> Lyssna i det tredje exemplet på den korta friktionen precis på varje ny baston. Det är den klassiska <strong>förhållningen</strong>, som ger gåshud från Palestrina och Bach till modern filmmusik."
   }),
   sec4BtnSp1: text({
     "de": "▶ 1. Gattung (Note gegen Note)",
@@ -741,7 +795,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ 1. Tür (notaya karşı nota)",
     "uk": "▶ 1-й вид (нота проти ноти)",
     "ur": "▶ پہلی قسم (سُر کے مقابل سُر)",
-    "ar": "▶ النوع الأول (نغمة مقابل نغمة)"
+    "ar": "▶ النوع الأول (نغمة مقابل نغمة)",
+    sv: "▶ 1:a arten (not mot not)"
   }),
   sec4BtnSp2: text({
     "de": "▶ 2. Gattung (2 : 1 mit Durchgangstönen)",
@@ -754,7 +809,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ 2. Tür (geçit sesleriyle 2 : 1)",
     "uk": "▶ 2-й вид (2 : 1 із прохідними звуками)",
     "ur": "▶ دوسری قسم (عبوری سُروں کے ساتھ 2 : 1)",
-    "ar": "▶ النوع الثاني (2 : 1 مع نغمات عبور)"
+    "ar": "▶ النوع الثاني (2 : 1 مع نغمات عبور)",
+    sv: "▶ 2:a arten (2 : 1 med genomgångstoner)"
   }),
   sec4BtnSp4: text({
     "de": "▶ 4. Gattung (7–6-Vorhaltskette mit Synkopen)",
@@ -767,7 +823,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ 4. Tür (senkoplu 7–6 geciktirme zinciri)",
     "uk": "▶ 4-й вид (ланцюг затримань 7–6 із синкопами)",
     "ur": "▶ چوتھی قسم (سنکوپیشن کے ساتھ 7–6 سسپینشن)",
-    "ar": "▶ النوع الرابع (سلسلة تعليقات 7–6 بالسنكوب)"
+    "ar": "▶ النوع الرابع (سلسلة تعليقات 7–6 بالسنكوب)",
+    sv: "▶ 4:e arten (kedja av 7–6-förhållningar)"
   }),
   sec5Tag: text({
     "de": "5. Imitation, Kanon & Fuge",
@@ -780,7 +837,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "5. Taklit, Kanon ve Füg",
     "uk": "5. Імітація, Канон і Фуга",
     "ur": "5. تقلید، کینن اور فیوگ",
-    "ar": "5. التقليد والكانون والفوجا"
+    "ar": "5. التقليد والكانون والفوجا",
+    sv: "5. Imitation, kanon & fuga"
   }),
   sec5Chip: text({
     "de": "Eine Idee, viele Stimmen",
@@ -793,7 +851,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Tek fikir, çok ses",
     "uk": "Одна ідея — багато голосів",
     "ur": "ایک خیال، کئی آوازیں",
-    "ar": "فكرة واحدة، أصوات متعددة"
+    "ar": "فكرة واحدة، أصوات متعددة",
+    sv: "En idé, många stämmor"
   }),
   sec5Title: text({
     "de": "Wenn Stimmen sich gegenseitig nachahmen und spiegeln",
@@ -806,7 +865,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Sesler birbirini taklit edip aynaladığında",
     "uk": "Коли голоси перегукуються й віддзеркалюють один одного",
     "ur": "جب آوازیں ایک دوسرے کی نقل اور عکاسی کرتی ہیں",
-    "ar": "عندما تحاكي الأصوات بعضها وتعكس لحنها كالمرآة"
+    "ar": "عندما تحاكي الأصوات بعضها وتعكس لحنها كالمرآة",
+    sv: "När stämmor ekar och speglar varandra"
   }),
   sec5Lead: text({
     "de": "Kontrapunkt wird besonders faszinierend, wenn die Stimmen nicht nur irgendwie zusammenpassen, sondern <strong>dasselbe musikalische Thema</strong> untereinander weiterreichen:",
@@ -819,7 +879,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Kontrpuan, sesler yalnızca birbirine uymakla kalmayıp <strong>aynı müzik temasını</strong> elden ele devrettiğinde büyüleyici bir hâl alır:",
     "uk": "Контрапункт стає особливо захопливим, коли голоси не просто пасують одне до одного, а <strong>передають ту саму музичну тему</strong> між собою:",
     "ur": "کاؤنٹرپوائنٹ اس وقت مزید دلکش ہو جاتا ہے جب آوازیں صرف ساتھ نہ چلیں بلکہ <strong>ایک ہی موسیقی کا موضوع</strong> آپس میں بانٹیں:",
-    "ar": "يصبح الكونترابنط أكثر سحرًا حين لا تكتفي الأصوات بالتوافق، بل <strong>تتناقل نفس الثيمة الموسيقية</strong> فيما بينها:"
+    "ar": "يصبح الكونترابنط أكثر سحرًا حين لا تكتفي الأصوات بالتوافق، بل <strong>تتناقل نفس الثيمة الموسيقية</strong> فيما بينها:",
+    sv: "Kontrapunkten blir riktigt magisk när stämmorna inte bara passar ihop utan <strong>lämnar över samma musikaliska tema</strong> till varandra:"
   }),
   sec5Items: [
     text({
@@ -833,7 +894,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>Taklit (İmitasyon):</strong> 2. ses, 1. sesten hemen sonra aynı motifi devralır — genellikle aynı perdede, bir oktav aşağıda veya bir beşli yukarıda.",
       "uk": "<strong>Імітація:</strong> Другий голос підхоплює той самий мотив одразу після першого — часто на тій самій висоті, на октаву нижче або на квінту вище.",
       "ur": "<strong>تقلید (Imitation):</strong> دوسری آواز پہلی آواز کے فوراً بعد وہی موٹف دہراتی ہے — اکثر اسی پچ پر، ایک آکٹیو نیچے یا ایک ففتھ اوپر۔",
-      "ar": "<strong>التقليد (Imitation):</strong> يلتقط الصوت الثاني نفس الموتيف مباشرة بعد الصوت الأول — غالبًا على نفس الطبقة أو أوكتاف أدنى أو خامسة أعلى."
+      "ar": "<strong>التقليد (Imitation):</strong> يلتقط الصوت الثاني نفس الموتيف مباشرة بعد الصوت الأول — غالبًا على نفس الطبقة أو أوكتاف أدنى أو خامسة أعلى.",
+      sv: "<strong>Imitation:</strong> Stämma 2 tar upp exakt samma motiv strax efter stämma 1, ofta på samma tonhöjd, en oktav lägre eller en kvint högre."
     }),
     text({
       "de": "<strong>Kanon:</strong> Die strengste Form der Imitation. Alle Stimmen spielen oder singen über das ganze Stück genau dieselbe Melodie, nur zeitversetzt (wie bei „Bruder Jakob“; in Pachelbels Kanon bilden drei Violinen den Kanon über einem wiederholten Bass).",
@@ -846,7 +908,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>Kanon:</strong> Taklidin en katı biçimidir. Tüm sesler baştan sona aynı melodiyi zaman kaymalı olarak söyler ya da çalar („Frère Jacques“ gibi; Pachelbel’in Kanonu’nda üç keman, tekrarlanan bir bas üzerinde kanon kurar).",
       "uk": "<strong>Канон:</strong> Найсуворіша форма імітації. Усі голоси співають або грають однакову мелодію зі зміщенням у часі (як «Брате Якове» чи Канон Пахельбеля).",
       "ur": "<strong>کینن (Canon):</strong> تقلید کی سب سے پابند صورت۔ تمام آوازیں وقت کے فرق کے ساتھ بالکل ایک ہی دھن گاتی یا بجاتی ہیں (جیسے پاخلبیل کا کینن)۔",
-      "ar": "<strong>الكانون (Canon):</strong> أشد صور التقليد صرامة. تعزف جميع الأصوات أو تغني نفس اللحن تمامًا بفارق زمني (مثل كانون باخلبل)."
+      "ar": "<strong>الكانون (Canon):</strong> أشد صور التقليد صرامة. تعزف جميع الأصوات أو تغني نفس اللحن تمامًا بفارق زمني (مثل كانون باخلبل).",
+      sv: "<strong>Kanon:</strong> Den strängaste formen av imitation. Alla stämmor spelar eller sjunger exakt samma melodi från början till slut, förskjutet i tid (som ”Broder Jakob”; i Pachelbels kanon bildar tre violiner kanon över en bas som upprepas)."
     }),
     text({
       "de": "<strong>Fuge:</strong> Die Königsdisziplin (meisterhaft bei Johann Sebastian Bach). Eine Stimme stellt das Thema (<em>Dux</em>) allein vor, die nächste antwortet auf der Quinte (<em>Comes</em>), während Stimme 1 eine eigene Gegenmelodie (<em>Kontrasubjekt</em>) weiterspinnt.",
@@ -859,7 +922,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>Füg:</strong> Sanatın zirvesi (Johann Sebastian Bach’ın ustalık alanı). Bir ses temayı (<em>Dux</em>) tek başına sunar, sonraki ses beşlide yanıtlar (<em>Comes</em>), ilk ses ise karşı bir <em>kontrsuje</em> örer.",
       "uk": "<strong>Фуга:</strong> Вершина поліфонії (майстерність Йоганна Себастьяна Баха). Один голос представляє тему (<em>Dux</em>), наступний відповідає в квінті (<em>Comes</em>), поки перший плете <em>протискладження</em>.",
       "ur": "<strong>فیوگ (Fugue):</strong> اس فن کا عروج (یوہان سیباسٹین باخ کا شاہکار)۔ ایک آواز اکیلے موضوع (<em>Dux</em>) پیش کرتی ہے، دوسری ففتھ پر جواب (<em>Comes</em>) دیتی ہے جبکہ پہلی ایک <em>جوابی موضوع</em> بُنتی ہے۔",
-      "ar": "<strong>الفوجا (Fugue):</strong> ذروة هذا الفن (التي أبدعها يوهان سيباستيان باخ). يعرض صوت واحد الموضوع (<em>Dux</em>) منفردًا، فيرد الثاني على الخامسة (<em>Comes</em>) بينما ينسج الأول <em>موضوعًا مضادًا</em>."
+      "ar": "<strong>الفوجا (Fugue):</strong> ذروة هذا الفن (التي أبدعها يوهان سيباستيان باخ). يعرض صوت واحد الموضوع (<em>Dux</em>) منفردًا، فيرد الثاني على الخامسة (<em>Comes</em>) بينما ينسج الأول <em>موضوعًا مضادًا</em>.",
+      sv: "<strong>Fuga:</strong> Kronan på verket (fulländad av Johann Sebastian Bach). En stämma presenterar temat (<em>dux</em>) ensam, nästa svarar på kvintavstånd (<em>comes</em>), medan stämma 1 spinner vidare på en kontrasterande <em>motstämma</em>."
     }),
     text({
       "de": "<strong>Spiegel &amp; Verwandlung:</strong> Komponisten drehen ein Thema auf den Kopf (<em>Umkehrung</em> – jeder Schritt aufwärts wird zum Schritt abwärts), dehnen es in Zeitlupe (<em>Augmentation</em>) oder spielen es rückwärts (<em>Krebs</em>).",
@@ -872,7 +936,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>Ayna ve dönüşümler:</strong> Besteciler temayı baş aşağı çevirir (<em>çevirme / inversiyon</em> — her çıkış inişe döner), ağır çekimde uzatır (<em>büyütme</em>) veya tersten okur (<em>yengeç / retrograd</em>).",
       "uk": "<strong>Дзеркала й перетворення:</strong> Композитори перевертають тему догори дриґом (<em>обернення</em> — кожен крок угору йде вниз), розтягують її (<em>аугментація</em>) або грають задом наперед (<em>ракохід</em>).",
       "ur": "<strong>آئینہ اور تبدیلیاں:</strong> موسیقار موضوع کو الٹ دیتے ہیں (<em>انورژن</em> — ہر اوپری قدم نیچے جاتا ہے)، اسے دھیمی رفتار میں پھیلاتے ہیں (<em>آگمینٹیشن</em>) یا الٹا چلاتے ہیں (<em>ریٹروگریڈ</em>)۔",
-      "ar": "<strong>المرآة والتحويلات:</strong> يقلب المؤلفون الثيمة رأسًا على عقب (<em>الانقلاب</em> — كل خطوة صاعدة تهبط)، أو يمطّونها (<em>التوسيع</em>) أو يعزفونها عكسيًا (<em>التراجع</em>)."
+      "ar": "<strong>المرآة والتحويلات:</strong> يقلب المؤلفون الثيمة رأسًا على عقب (<em>الانقلاب</em> — كل خطوة صاعدة تهبط)، أو يمطّونها (<em>التوسيع</em>) أو يعزفونها عكسيًا (<em>التراجع</em>).",
+      sv: "<strong>Spegling &amp; förvandling:</strong> Tonsättare vänder temat upp och ner (<em>omvändning</em>, varje steg uppåt blir ett steg nedåt), tänjer ut det i slow motion (<em>augmentation</em>) eller låter det gå baklänges (<em>kräftgång</em>)."
     })
   ],
   sec5BtnCanon: text({
@@ -886,7 +951,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ İki sesli kanon (zaman kaymalı taklit)",
     "uk": "▶ Двоголосний канон (імітація зі зміщенням)",
     "ur": "▶ دو آوازوں کا کینن (وقفے کے ساتھ تقلید)",
-    "ar": "▶ كانون من صوتين (تقليد متأخر زمنيًا)"
+    "ar": "▶ كانون من صوتين (تقليد متأخر زمنيًا)",
+    sv: "▶ Tvåstämmig kanon (förskjuten imitation)"
   }),
   sec5BtnInversion: text({
     "de": "▶ Thema & Umkehrung (Spiegelbild im Kontrapunkt)",
@@ -899,7 +965,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "▶ Tema ve ters çevirme (ayna kontrpuan)",
     "uk": "▶ Тема й обернення (дзеркальний контрапункт)",
     "ur": "▶ موضوع اور انورژن (آئینہ دار کاؤنٹرپوائنٹ)",
-    "ar": "▶ الثيمة وانقلابها (مرآة كونترابنطية)"
+    "ar": "▶ الثيمة وانقلابها (مرآة كونترابنطية)",
+    sv: "▶ Tema & omvändning (speglad kontrapunkt)"
   }),
   sec6Tag: text({
     "de": "6. Kontrapunkt heute & Hör-Kompass",
@@ -912,7 +979,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "6. Bugün kontrpuan ve dinleme pusulası",
     "uk": "6. Контрапункт сьогодні й слуховий компас",
     "ur": "6. آج کا کاؤنٹرپوائنٹ اور سننے کا قطب نما",
-    "ar": "6. الكونترابنط اليوم وبوصلة الاستماع"
+    "ar": "6. الكونترابنط اليوم وبوصلة الاستماع",
+    sv: "6. Kontrapunkt i dag & lyssningskompass"
   }),
   sec6Chip: text({
     "de": "Von Bach bis Pop & Film",
@@ -925,7 +993,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Bach’tan pop ve sinemaya",
     "uk": "Від Баха до попу й кіно",
     "ur": "باخ سے پاپ اور فلم تک",
-    "ar": "من باخ إلى البوب والسينما"
+    "ar": "من باخ إلى البوب والسينما",
+    sv: "Från Bach till pop & film"
   }),
   sec6Title: text({
     "de": "Wo dir Kontrapunkt jeden Tag begegnet – und wie du ihn hörst",
@@ -938,7 +1007,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Kontrpuanla her gün nerede karşılaşırsın — ve onu nasıl dinlersin?",
     "uk": "Де ти чуєш контрапункт щодня — і як його відстежувати",
     "ur": "آپ روزمرہ موسیقی میں کاؤنٹرپوائنٹ کہاں سنتے ہیں — اور اسے کیسے پہچانیں",
-    "ar": "أين تسمع الكونترابنط كل يوم — وكيف تتبّعه بأذنك"
+    "ar": "أين تسمع الكونترابنط كل يوم — وكيف تتبّعه بأذنك",
+    sv: "Var du hör kontrapunkt varje dag, och hur du följer den"
   }),
   sec6Lead: text({
     "de": "Kontrapunkt klingt nicht nur nach Barock-Orgel oder Renaissance-Chor: Ein <strong>Walking Bass</strong> im Jazz, Paul McCartneys melodiöse Basslinien bei den Beatles, zwei sich antwortende E-Gitarren im Rock, Gegenmelodien im Pop-Refrain oder epische Filmmusik-Themen nutzen exakt dieselben Prinzipien.",
@@ -951,7 +1021,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Kontrpuan yalnızca Barok org müziği değildir: cazdaki <strong>walking bass</strong>, Beatles’ta Paul McCartney’nin ezgisel bas yürüyüşleri, rockta atışan iki elektro gitar, pop nakaratlarındaki karşı melodiler ve film müzikleri hep aynı ilkeleri kullanır.",
     "uk": "Контрапункт звучить не лише на бароковому органі: джазовий <strong>walking bass</strong>, мелодійні басові партії Пола Маккартні в The Beatles, діалог двох гітар у року, контрмелодії у поп-приспівах і кіномузика використовують ті самі принципи.",
     "ur": "کاؤنٹرپوائنٹ صرف باروک آرگن تک محدود نہیں: جاز کا <strong>واکنگ باس</strong>، بیٹلز میں پال میکارٹنی کی سریلی باس لائنز، راک میں دو گٹاروں کا مکالمہ، پاپ کورس کی جوابی دھنیں اور فلمی تھیمز انہی اصولوں پر چلتے ہیں۔",
-    "ar": "لا يقتصر الكونترابنط على الأورغن الباروكي: خط <strong>الباص الماشي (Walking Bass)</strong> في الجاز، وخطوط باص بول مكارتني اللحنية في البيتلز، وحوار غيتارين في الروك، والألحان المضادة في لازمة البوب وموسيقى الأفلام كلها تعتمد المبادئ نفسها."
+    "ar": "لا يقتصر الكونترابنط على الأورغن الباروكي: خط <strong>الباص الماشي (Walking Bass)</strong> في الجاز، وخطوط باص بول مكارتني اللحنية في البيتلز، وحوار غيتارين في الروك، والألحان المضادة في لازمة البوب وموسيقى الأفلام كلها تعتمد المبادئ نفسها.",
+    sv: "Kontrapunkt finns inte bara i barockorglar och renässanskörer: en <strong>walking bass</strong> i jazz, Paul McCartneys sångbara baslinjer hos The Beatles, dubbla gitarrer som svarar varandra i rock, motmelodier i poprefränger och filmmusikens stora teman bygger på precis de här principerna."
   }),
   sec6Steps: [
     text({
@@ -965,7 +1036,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>1. Sesleri tek tek izle:</strong> Bir pasajı iki kez dinle — ilkinde içinden en üst melodiyi söyle, ikincisinde yalnızca en alttaki basa odaklan.",
       "uk": "<strong>1. Слухай голоси по черзі:</strong> Прослухай уривок двічі — спочатку подумки підспівуй верхній лінії, а потім стеж лише за басом.",
       "ur": "<strong>1. ایک وقت میں ایک آواز سنیں:</strong> کسی حصے کو دو بار سنیں — پہلے ذہن میں سب سے اوپری دھن گنگنائیں، پھر صرف نچلی باس لائن پر توجہ دیں۔",
-      "ar": "<strong>1. تتبّع صوتًا واحدًا في كل مرة:</strong> استمع للمقطع مرتين — في الأولى دندن الخط الأعلى ذهنيًا، وفي الثانية ركّز على الباص وحده."
+      "ar": "<strong>1. تتبّع صوتًا واحدًا في كل مرة:</strong> استمع للمقطع مرتين — في الأولى دندن الخط الأعلى ذهنيًا، وفي الثانية ركّز على الباص وحده.",
+      sv: "<strong>1. Följ en stämma i taget:</strong> Lyssna två gånger på ett avsnitt. Sjung först med i överstämman i huvudet, och koncentrera dig sedan bara på den lägsta baslinjen."
     }),
     text({
       "de": "<strong>2. Auf Öffnen und Schließen achten:</strong> Wenn die obere Linie steigt und der Bass fällt, hörst du sofort das typische Aufblühen der Gegenbewegung.",
@@ -978,7 +1050,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>2. Açılma ve kapanmayı hisset:</strong> Üst çizgi yükselirken bas aşağı indiğinde ters hareketin yarattığı ferahlığı anında duyarsın.",
       "uk": "<strong>2. Відчуй розкриття й зближення:</strong> Коли верхня лінія піднімається, а бас опускається, ти одразу чуєш простір протилежного руху.",
       "ur": "<strong>2. کھلنے اور سمٹنے کو محسوس کریں:</strong> جب اوپری لائن اوپر جائے اور باس نیچے اترے تو مخالف حرکت کی وسعت فوراً سنائی دیتی ہے۔",
-      "ar": "<strong>2. اشعر بالانفتاح والإغلاق:</strong> حين يصعد الخط العلوي ويهبط الباص تسمع فورًا اتساع الحركة العكسية."
+      "ar": "<strong>2. اشعر بالانفتاح والإغلاق:</strong> حين يصعد الخط العلوي ويهبط الباص تسمع فورًا اتساع الحركة العكسية.",
+      sv: "<strong>2. Känn hur det öppnas och sluts:</strong> När överstämman stiger och basen sjunker hör du direkt hur motrörelsen öppnar rummet."
     }),
     text({
       "de": "<strong>3. Vorhalte als Reibung spüren:</strong> Achte auf kurze Spannungsmomente auf betonten Schlägen, die sich sofort einen Schritt tiefer entspannen.",
@@ -991,7 +1064,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>3. Geciktirmeleri sürtünme olarak yakala:</strong> Güçlü vuruşlardaki kısa gerilim anlarının bir adım aşağıda nasıl rahatladığına dikkat et.",
       "uk": "<strong>3. Лови затримання як тертя:</strong> Звертай увагу на коротку напругу на сильній долі, яка одразу спадає на крок униз.",
       "ur": "<strong>3. سسپینشن کی رگڑ پہچانیں:</strong> مضبوط بیٹ پر آنے والے مختصر تناؤ کو سنیں جو فوراً ایک قدم نیچے اتر کر پرسکون ہو جاتا ہے۔",
-      "ar": "<strong>3. التقط التعليقات كاحتكاك عذب:</strong> انتبه للحظات التوتر القصيرة على النبض القوي التي تسترخي فورًا خطوةً أدنى."
+      "ar": "<strong>3. التقط التعليقات كاحتكاك عذب:</strong> انتبه للحظات التوتر القصيرة على النبض القوي التي تسترخي فورًا خطوةً أدنى.",
+      sv: "<strong>3. Upptäck förhållningar som ljuv friktion:</strong> Lyssna efter korta krockar på betonade taktslag som mjukt slappnar av ett steg nedåt."
     }),
     text({
       "de": "<strong>4. Selbst im Arrangement nutzen:</strong> Halte eine Stimme ruhig, wenn die Hauptmelodie viel los hat – und lass die Gegenstimme in den Atemlöchern antworten.",
@@ -1004,7 +1078,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       "tr": "<strong>4. Kendi aranjmanında kullan:</strong> Ana melodi yoğunken diğer sesi sakin tut; karşı melodiyi nefes boşluklarında yanıt olarak devreye sok.",
       "uk": "<strong>4. Застосовуй в аранжуванні:</strong> Тримай один голос спокійним, коли головна мелодія активна — і впускай контрмелодію у паузах.",
       "ur": "<strong>4. اپنے ارینجمنٹ میں آزمائیں:</strong> جب مرکزی دھن مصروف ہو تو دوسری آواز کو پرسکون رکھیں اور وقفوں میں جوابی دھن داخل کریں۔",
-      "ar": "<strong>4. وظّفه في توزيعك:</strong> اجعل أحد الصوتين هادئًا حين يكون اللحن الرئيسي نشطًا، ودع اللحن المضاد يرد في فراغات التنفس."
+      "ar": "<strong>4. وظّفه في توزيعك:</strong> اجعل أحد الصوتين هادئًا حين يكون اللحن الرئيسي نشطًا، ودع اللحن المضاد يرد في فراغات التنفس.",
+      sv: "<strong>4. Använd det i egna arrangemang:</strong> Håll en stämma lugn när huvudmelodin är livlig, och låt motstämman svara i andningspauserna."
     })
   ],
   sec6JumpMelody: text({
@@ -1018,7 +1093,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Melodi ve Forma Git →",
     "uk": "До Мелодії та Форми →",
     "ur": "میلوڈی اور ساخت کی طرف →",
-    "ar": "إلى اللحن والصيغة →"
+    "ar": "إلى اللحن والصيغة →",
+    sv: "Till melodi & sångform →"
   }),
   sec6JumpIntervals: text({
     "de": "Zu Intervallen →",
@@ -1031,7 +1107,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Aralıklara Git →",
     "uk": "До Інтервалів →",
     "ur": "انٹرولز کی طرف →",
-    "ar": "إلى المسافات الموسيقية →"
+    "ar": "إلى المسافات الموسيقية →",
+    sv: "Till intervallen →"
   }),
   sec6JumpChords: text({
     "de": "Zu Akkorden →",
@@ -1044,7 +1121,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Akorlara Git →",
     "uk": "До Акордів →",
     "ur": "کورڈز کی طرف →",
-    "ar": "إلى الكوردات →"
+    "ar": "إلى الكوردات →",
+    sv: "Till ackorden →"
   }),
   sec6JumpArranging: text({
     "de": "Zu Arrangieren →",
@@ -1057,6 +1135,7 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "tr": "Aranjmana Git →",
     "uk": "До Аранжування →",
     "ur": "ارینجنگ کی طرف →",
-    "ar": "إلى التوزيع الموسيقي →"
+    "ar": "إلى التوزيع الموسيقي →",
+    sv: "Till arrangering →"
   })
 });

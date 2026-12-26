@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "tr": "“Kulaktan tab” nasıl işler?",
     "uk": "Як працює «Табулатура на слух»",
     "ur": "«سُن کر ٹیب» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»"
+    "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»",
+    sv: "Så fungerar ”Tabb på gehör”"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "tr": "Kısa bir cümle duyar ve hangi tabın ona uyduğunu bulursun. Böylece internetteki tablarda da yanlış bir sayıyı fark edersin.",
     "uk": "Ти чуєш коротку фразу й перевіряєш, яка табулатура їй відповідає. Так ти помітиш хибну цифру і в табулатурах з інтернету.",
     "ur": "آپ ایک مختصر جملہ سنتے ہیں اور دیکھتے ہیں کہ کون سا ٹیب اس کے مطابق ہے۔ اس طرح آپ انٹرنیٹ کے ٹیب میں بھی غلط عدد پہچان لیتے ہیں۔",
-    "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت."
+    "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت.",
+    sv: "Du hör en kort fras och kontrollerar vilken tabb som passar. Så märker du också när en siffra i en tabb från nätet inte stämmer."
   }),
   sections: html({
     de: `
@@ -338,6 +341,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>سماع النغمات الغليظة جيدًا</h4>
         <p>يفضّل ارتداء السماعات. فسماعة الهاتف لا تُخرج نغمات الباص الغليظة إلا بصوت خافت.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Så går en omgång till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lyssna:</strong> Tryck på <strong>Spela</strong>. Alla tre tabbarna börjar på samma ställe. <strong>Startton</strong> spelar bara första tonen, <strong>Fras</strong> hela frasen igen.</li>
+        <li><strong>2. Jämför:</strong> Leta upp ställena där tabbarna skiljer sig åt och lyssna extra noga just där.</li>
+        <li><strong>3. Svara:</strong> Tryck på tabben som passar. Sedan spelas frasen igen, och markeringen följer med. Ett tryck går direkt vidare.</li>
+        <li><strong>4. Fel:</strong> Siffran som avviker ramas in. Med <strong>Ditt val</strong> och <strong>Rätt svar</strong> jämför du båda. Samma fras kommer tillbaka senare.</li>
+      </ul>
+
+      <h3>De fyra nivåerna</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1, upp eller ner:</strong> Tre eller fyra toner. Det avgörande är var melodin stiger och var den faller.</li>
+        <li><strong>Nivå 2, exakt på bandet:</strong> Fem toner. En siffra ligger ett eller två band fel, eller så har två toner bytt plats.</li>
+        <li><strong>Nivå 3, riff med rytm:</strong> En takt med fyra svaga inräkningsslag. Skaft och balkar visar vilka toner som är korta.</li>
+        <li><strong>Nivå 4, hitta felet:</strong> Nu finns bara en tabb, och en siffra i den är fel. Hitta tonen som låter annorlunda. Den första stämmer alltid. Efter ett fel jämför du <strong>Som i tabben</strong> med <strong>Spelat</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>För snabbt?</h4>
+        <p>Sänk tempot. Det hjälper att nynna med: den som sjunger en ton märker lättare om nästa ligger högre eller lägre.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Hör låga toner bra</h4>
+        <p>Använd helst hörlurar. Ur mobilens högtalare hörs låga bastoner bara svagt.</p>
       </div>
     `
   })

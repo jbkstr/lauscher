@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Müzik tarihi ve dönemler",
     "uk": "Історія музики та епохи",
     "ur": "موسیقی کی تاریخ اور ادوار",
-    "ar": "تاريخ الموسيقى وعصورها"
+    "ar": "تاريخ الموسيقى وعصورها",
+    sv: "Musikhistoria & epoker"
   }),
   subtitle: text({
     "de": "Sieben Stationen vom Mittelalter bis heute mit Hörbeispielen und Werktipps",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Orta Çağ’dan bugüne yedi dönemi örneklerle dinle, yeni eserler keşfet",
     "uk": "Сім етапів від Середньовіччя до сьогодення з прикладами й творами для слухання",
     "ur": "قرونِ وسطیٰ سے آج تک سات ادوار، سننے کی مثالیں اور منتخب فن پارے",
-    "ar": "سبع محطات من العصور الوسطى إلى اليوم مع أمثلة وأعمال للاستماع"
+    "ar": "سبع محطات من العصور الوسطى إلى اليوم مع أمثلة وأعمال للاستماع",
+    sv: "Sju stationer från medeltiden till i dag, med lyssningsexempel och verk att upptäcka"
   }),
   tag: text({
     "de": "Hören & Lernen",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Dinleme ve öğrenme",
     "uk": "Слух і навчання",
     "ur": "سننا اور سیکھنا",
-    "ar": "الاستماع والتعلّم"
+    "ar": "الاستماع والتعلّم",
+    sv: "Lyssna och lära"
   }),
   render: variants({
     de: () => renderMusicHistoryArticle({
@@ -231,6 +234,23 @@ registerArticle({
       tipTitle: "نادرًا ما تكفي إشارة واحدة",
       tip: "قارن بين الباروك وموسيقى الحدّ الأدنى. في المثالين تكرار. هل ينتقل اللحن إلى طبقة أخرى أم يزداد طولًا؟ صِف ما تسمعه أولًا ثم حاول تحديد العصر.",
       world: "الأنظمة الموسيقية في العالم"
+    }),
+    sv: () => renderMusicHistoryArticle({
+      heading: "Hur många stämmor hör du?",
+      lead: "Lyssna på de två första exemplen direkt efter varandra. Melodin är densamma. Vad ändras när en andra stämma kommer in?",
+      examples: "Årtalen ger dig en grov orientering i den västerländska konstmusiken. Stilarna överlappar varandra. Lyssningsknapparna spelar korta exempel som vi har skrivit själva. Verken som nämns kan du sedan upptäcka på egen hand.",
+      since: "sedan 1945",
+      listen: "Lyssningstips",
+      medieval: ["Medeltiden", "I klostret komponerade Hildegard av Bingen sånger för gudstjänsten. Även om många sjunger samma melodi hör du bara en stämma. Det kallas enstämmighet. Under medeltiden utvecklades också flerstämmigheten.", "En melodi"],
+      renaissance: ["Renässansen", "Nottrycket hjälpte musiken att spridas över långa avstånd. I Josquin des Prez motetter tar en stämma över den andras melodi. Hör i exemplet hur den lägre stämman härmar början av den högre. Det kallas imitation.", "Två stämmor"],
+      baroque: ["Barocken", "I Venedig öppnade de första offentliga operahusen. Från Vivaldi till Bach var generalbasen ofta grunden. Över en baslinje spelade till exempel en cembalo eller en luta ackord. Här vandrar samma lilla figur stegvis nedåt över basen. Det är en sekvens.", "Sekvens"],
+      classical: ["Wienklassicismen", "Haydn, Mozart och Beethoven präglade konsertlivet i Wien. Lyssna på ackompanjemanget av brutna ackord. Ovanför börjar melodin likadant två gånger. Vilket slut låter som en fråga och vilket som ett svar?", "Fråga och svar"],
+      romantic: ["Romantiken", "I salonger och konsertsalar fick pianot melodierna att sjunga. Clara Schumann och Frédéric Chopin uppträdde själva som pianister. Följ överstämman. Den sjunker i halvtonssteg innan den stiger igen på slutet.", "Kromatisk linje"],
+      modern: ["Tidig modernism", "I Paris experimenterade tonsättare med klangfärger och rytm. I Stravinskys balett ”Le Sacre du printemps” (”Våroffer”) överraskar accenterna. Räkna åtta jämna slag här. Betoningarna delar in dem i två grupper om tre och en grupp om två.", "Accenter 3 + 3 + 2"],
+      contemporary: ["Efterkrigstiden till i dag", "Elektronisk musik, minimalism och många andra stilar finns sida vid sida. Steve Reich arbetar med mönster som upprepas. Caroline Shaw förenar sång, tal och viskningar i sin ”Partita for 8 Voices”. Här tillkommer en ton vid varje upprepning.", "Växande mönster"],
+      tipTitle: "Ett kännetecken räcker sällan",
+      tip: "Jämför barock och minimalism. I båda exemplen hör du upprepningar. Flyttar figuren till en annan tonhöjd, eller blir den längre? Beskriv först vad du hör och placera det sedan i en epok.",
+      world: "Världens musiksystem"
     })
   })
 });

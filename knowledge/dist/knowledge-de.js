@@ -1642,7 +1642,7 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
         <ul class="article-steps-list">
           <li><strong>Den Rhythmus der Bassdrum übernehmen.</strong> Sehr häufig ist 1, „2 und“, 3.</li>
           <li><strong>In Schritten gehen statt zu springen.</strong> Nimm beim G-Akkord das H in den Bass, dann läuft er C, H, A. Auf dem Blatt heißt das G/H, international G/B.</li>
-          <li><strong>Kurz vor dem Wechsel einen Zwischenton spielen.</strong> Hier führt ein G von A nach F und später von F zurück nach C.</li>
+          <li><strong>Kurz vor dem Wechsel einen verbindenden Ton spielen.</strong> Hier führt ein G von A nach F und später von F zurück nach C.</li>
         </ul>
         <div class="article-highlight-box comping-example">
           <h4>Vom Grundton zur Linie</h4>
@@ -1661,12 +1661,12 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
           <li><strong>Der oberste Ton zählt am meisten.</strong> Man hört ihn als kleine Melodie, hier C, D, C, C. Reibt er sich mit dem Gesang, such eine andere Lage.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Dreiklang oder offene Lage?</h4>
+          <h4>Dreiklang oder offener Klang?</h4>
           <p>Die Basslinie ist dieselbe. Rechts bewegt sich nur noch, was sich bewegen muss.</p>
           <div data-comping-figure="voicing"></div>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Dreiklänge</span></button>
-            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Offene Lage</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Offener Klang</span></button>
           </div>
         </div>
         <h3>4. Beide Hände spielen einen Groove</h3>
@@ -1709,7 +1709,7 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
           <li><strong>Intro:</strong> das Riff oder die oberen Töne allein.</li>
           <li><strong>Strophe:</strong> langer Bass, wenige Töne, viel Platz für den Text.</li>
           <li><strong>Vor dem Refrain:</strong> der Groove setzt ein und wird lauter. Oder du lässt einen Schlag Stille.</li>
-          <li><strong>Refrain:</strong> Oktaven links, volle Akkorde rechts, Akzente auf 2 und 4.</li>
+          <li><strong>Refrain:</strong> Oktaven links (bei kleinen Händen einzelne Basstöne), volle Akkorde rechts, Akzente auf 2 und 4.</li>
           <li><strong>Letzte Strophe oder Bridge:</strong> noch einmal fast nichts. Dann wirkt der letzte Refrain.</li>
         </ul>
         <div class="article-highlight-box comping-example">
@@ -1767,7 +1767,7 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
           <li><strong>Es ist zu viel auf einmal:</strong> Lass Schichten weg, und zwar in dieser Reihenfolge: Einwürfe, Vorziehen, Daumen. Der Bass bleibt.</li>
           <li><strong>Der Groove stockt beim Wechsel:</strong> Üb nur die Nahtstelle, also den letzten Schlag eines Takts und den ersten des nächsten.</li>
           <li><strong>Es klingt steif:</strong> Prüf die Lautstärken. Bass und obere Töne tragen, der Daumen ist fast nur zu ahnen.</li>
-          <li><strong>Es klingt matschig:</strong> Wechsle das Pedal mit jedem neuen Basston, direkt nach dem Anschlag. Und lass links die Terz weg.</li>
+          <li><strong>Es klingt matschig:</strong> Nimm das Pedal bei jedem neuen Basston kurz hoch und tritt es direkt danach wieder. Und spiel links in der Tiefe einzelne Töne, Quinten oder Oktaven statt enger Dreiklänge.</li>
           <li><strong>Beim Singen bricht alles zusammen:</strong> Geh eine Schicht zurück, bis beides zusammen läuft.</li>
           <li><strong>Niemand singt:</strong> Dann spielt rechts oben die Melodie, darunter ein oder zwei Akkordtöne auf den Schlägen. Die Töne dazwischen übernimmt die linke Hand.</li>
           <li><strong>Es klingt trotz allem falsch:</strong> Trau deinem Ohr mehr als dem Blatt. Akkordblätter aus dem Internet lassen Basstöne und schnelle Wechsel oft weg.</li>

@@ -1167,5 +1167,107 @@ registerRenderers("circleOfFifthsTheory", {
       </div>
     </details>
   `;
+},
+  sv: function renderCircleOfFifthsTheoryHTML_SV() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Grundidén</span>
+        <span class="k-ratio-chip">Kvint 3:2 • 12 centrum</span>
+      </div>
+      <h4>Vad är kvintcirkeln, och varför sluts den till en cirkel?</h4>
+      <p>
+        Efter oktaven (<code>2:1</code>) är den <strong>rena kvinten (3:2)</strong> det närmaste akustiska släktskapet i musiken. Går man från <strong>C</strong> steg för steg en kvint uppåt (<code>C → G → D → A → E → B → Fiss…</code>) höjs varje gång exakt en ton med en halvton för att bilda den nya ledtonen. Medurs tillkommer alltså ett <strong>kors (♯)</strong> i taget. Går man åt andra hållet i kvinter nedåt (samma sak som kvarter uppåt: <code>C → F → Bess → Ess → Ass → Dess → Gess</code>) sänks en ton för varje steg, och det tillkommer ett <strong>b (♭)</strong> i taget.
+      </p>
+      <p>
+        Efter 6 steg åt vardera hållet möts kors- och b-sidan vid <strong>klockan 6 (Fiss / Gess)</strong>, eftersom 6♯ och 6♭ i vår liksvävande stämning träffar exakt samma tangenter. Efter 12 kvinter är du tillbaka på C (<strong>enharmonisk förväxling</strong>). I stället för att lära dig 12 isolerade skalor utantill får du en enda musikalisk kompass!
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Åt höger (+1 ♯) • kvintsteg uppåt</h5>
+          <p><code>C → G → D → A → E → B → Fiss</code><br>Klangen öppnar sig och ljusnar. Minnesramsa för dur: <em>”Gustav Drog Alltid Efter Busiga Fiskar”</em>. Ordningen för ♯: <code>fiss – ciss – giss – diss – aiss – eiss</code>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Åt vänster (+1 ♭) • kvartsteg uppåt</h5>
+          <p><code>C → F → Bess → Ess → Ass → Dess → Gess</code><br>Färgen blir mjukare och mer avspänd. Minnesramsa för dur: <em>”Fru Bess Essenser Assisterar Dessertens Gester”</em>. Ordningen för ♭: <code>bess – ess – ass – dess – gess – cess</code>.</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-peach">2. Så används den &amp; så läser du den</span>
+            <span class="k-ratio-chip">Lär dig läsa den på 20 sekunder</span>
+          </div>
+          <h4>Hur läser och använder man kvintcirkeln i vardagen?</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Yttre ringen = dur, inre ringen = parallelltonarten i moll:</strong> Varje tårtbit parar ihop en durtonart ytterst med dess <strong>parallelltonart i moll</strong> innerst (<code>C / a</code>, <code>G / e</code>, <code>D / b</code>…). Båda delar <em>exakt samma 7 toner och förtecken</em>. Moll vilar bara 3 halvtoner lägre (6:e steget / <em>La</em>).</li>
+          <li><strong>Kors-tricket på 1 sekund (♯):</strong> Ta det <em>sista korset</em> i noterna och gå <strong>en halvton upp</strong> → där har du durtonartens grundton (t.ex. 2♯: <code>fiss, ciss</code> → en halvton över <code>ciss</code> ligger <strong>D-dur</strong>).</li>
+          <li><strong>♭-tricket på 1 sekund (♭):</strong> Det <em>näst sista b:t</em> avslöjar durtonarten direkt! (t.ex. 3♭: <code>bess, ess, ass</code> → näst sista ♭ = <strong>Ess-dur</strong>; bara <code>1♭ = F-dur</code> får man lära sig separat).</li>
+          <li><strong>Läs vänster, mitten och höger som en vägkarta:</strong> Din valda utgångspunkt är <code>I</code> (tonika). Grannen till vänster är alltid <strong>subdominanten (IV)</strong>, och grannen till höger är alltid <strong>dominanten (V)</strong>!</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-lilac">3. Vad du konkret har för nytta av den</span>
+            <span class="k-ratio-chip">Aha-upplevelsen i praktiken</span>
+          </div>
+          <h4>Varför det lönar sig direkt att förstå kvintcirkeln</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>1. Alla 6 låtackord i en blick</strong> Titta på det markerade blocket med 3 grannar högst upp i hjulet: din tonika plus grannen till vänster och till höger ger direkt <strong>tonartens 6 huvudackord</strong> (ytterst <code>IV – I – V</code>, innerst <code>ii – vi – iii</code>)! Oräkneliga pop-, rock-, folk- och filmlåtar rör sig just i det blocket.
+          </div>
+          <div class="physics-fact-item">
+            <strong>2. Transponera &amp; använd capo utan möda</strong> Är en låt för hög att sjunga? Skjut hela ackordpaketet ett eller två fält vidare i tanken. De inre förhållandena är desamma (<code>C–G–Am–F</code> blir ett steg åt höger <code>G–D–Em–C</code>, två åt vänster <code>B–F–Gm–Ess</code>).
+          </div>
+          <div class="physics-fact-item">
+            <strong>3. Naturliga tonartsbyten (modulation)</strong> Direkta grannar i cirkeln delar <strong>6 av 7 toner</strong>, idealiskt för diskreta, flytande övergångar till refrängen eller sticket. Ett språng till motsatta sidan av cirkeln (6 steg / tritonuspolen) ger däremot största möjliga kontrast.
+          </div>
+          <div class="physics-fact-item">
+            <strong>4. Gehörsträning &amp; känsla för nästa ackord</strong> Kända jazz- och popkedjor som <code>iii – vi – ii – V – I</code> (<strong>kvintfallssekvens</strong>) vandrar exakt ett fält i taget <em>moturs</em> mot tonikan! Örat lär sig på så sätt ackordföljdernas geometriska tyngdkraft.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">4. Övningar &amp; knep</span>
+            <span class="k-ratio-chip">Testa direkt</span>
+          </div>
+          <h4>4 effektiva övningar med kvintcirkeln</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Spräng komfortzonen ”bara C &amp; G”:</strong> Öva ett nytt lick, en skala eller en kadens varje dag ett fält längre medurs (<code>C → G → D → A…</code>) eller genom de varma b-tonarterna (<code>F → Bess → Ess → Ass</code>). Efter 12 pass behärskar du hela greppbrädan eller alla tangenter.</li>
+          <li><strong>Hör kvintfallets sug (<code>vi – ii – V7 – I</code>):</strong> Räkna moturs tillbaka till klockan 12. Varje ackord löser upp sig en kvint nedåt till nästa, ett av de starkaste mönstren i musikhistorien.</li>
+          <li><strong>Förstå mellandominanten (V/V):</strong> Vill du dra lite ljusare åt höger före <code>G (V)</code> i C-dur? En avstickare till fältet till höger hämtar in <code>fiss</code> och gör det lugna <code>Dm (ii)</code> till ett drivande <code>D-dur / D7</code> på väg mot G!</li>
+          <li><strong>Stämningskompass när du skriver låtar:</strong> Steg åt <strong>vänster (♭-hållet)</strong> känns mjukare, lugnare och mer jordade (subdominant / IV), steg åt <strong>höger (♯-hållet)</strong> ger drag, ljus och rörelse framåt.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Hör kvintfallet (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Hör skjutsen åt höger (C–D (V/V)–G–C)</button>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

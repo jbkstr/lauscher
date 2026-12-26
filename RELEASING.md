@@ -30,7 +30,7 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    - Formulierung für Nutzer, nicht für Entwickler (siehe frühere Abschnitte als Vorbild).
 4. **Release-Schalter & Übersetzungen prüfen**
    - `LAUSCHER_LEGAL_DRAFT` in [legal.js](legal.js): den Nutzer je Dokument (`imprint`, `privacy`, `terms`) fragen, ob es `true` bleiben soll.
-   - `python3 scripts/i18n-batch.py status` und `python3 scripts/knowledge-batch.py status` ausführen: Falls noch Übersetzungen in den 8 Zielsprachen (`fr`…`ar`) fehlen, **den Nutzer fragen**, ob sie jetzt per `scripts/i18n-batch.py` bzw. `scripts/knowledge-batch.py` (idealerweise über ein Flash-Modell) ergänzt werden sollen. Für ein Release müssen alle 10 Sprachen komplett sein (`check-project.py --strict` blockiert Lücken).
+   - `python3 scripts/i18n-batch.py status` und `python3 scripts/knowledge-batch.py status` ausführen: Falls noch Übersetzungen in den 10 Zielsprachen (`fr`…`sv`) fehlen, **den Nutzer fragen**, ob sie jetzt per `scripts/i18n-batch.py` bzw. `scripts/knowledge-batch.py` (idealerweise über ein Flash-Modell) ergänzt werden sollen. Für ein Release müssen alle 12 Sprachen komplett sein (`check-project.py --strict` blockiert Lücken).
 5. **Version hochzählen** (nur per Skript, nie von Hand in `version.js`):
    ```bash
    python3 scripts/bump-version.py --name 0.20.0-beta

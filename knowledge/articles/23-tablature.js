@@ -17,7 +17,8 @@ registerArticle({
     "tr": "Bu Tab Doğru mu?",
     "uk": "Чи правильна ця табулатура?",
     "ur": "کیا یہ ٹیب درست ہے؟",
-    "ar": "هل هذا التابلاتشر صحيح؟"
+    "ar": "هل هذا التابلاتشر صحيح؟",
+    sv: "Stämmer den här tabben?"
   }),
   subtitle: text({
     "de": "In fünf Schritten mit den Ohren prüfen, ob die Zahlen richtig sind",
@@ -30,7 +31,8 @@ registerArticle({
     "tr": "Sayıların doğru olup olmadığını kulakla kontrol etmek için beş adım",
     "uk": "П’ять кроків, щоб перевірити на слух, чи правильні цифри",
     "ur": "سن کر جانچنے کے پانچ قدم کہ اعداد درست ہیں یا نہیں",
-    "ar": "خمس خطوات لتتحقق بأذنك من صحة الأرقام"
+    "ar": "خمس خطوات لتتحقق بأذنك من صحة الأرقام",
+    sv: "Fem steg för att kontrollera med örat om siffrorna är rätt"
   }),
   tag: text({
     "de": "Praxis",
@@ -43,7 +45,8 @@ registerArticle({
     "tr": "Pratik",
     "uk": "Практика",
     "ur": "مشق",
-    "ar": "تطبيق"
+    "ar": "تطبيق",
+    sv: "Praktik"
   }),
   render: articleBody(html({
     de: `
@@ -824,6 +827,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">النظرية: التابلاتشر →</button>
+        </div>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Praktik</span>
+        <h2>Stämmer den här tabben?</h2>
+        <p class="article-lead">Tabbar på nätet skrivs ofta av fans på gehör. En del är väldigt exakta, i andra står det fel siffror. Med fem steg tar du reda på om du kan lita på en tabb.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>Vårt exempel</h4>
+          <p>Så står riffet i tabben. När det spelas låter det annorlunda på ett ställe. Hittar du det innan du läser vidare?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som i tabben</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Spelat</span></button>
+          </div>
+        </div>
+
+        <h3>1. Ta reda på stämning och capo</h3>
+        <p>Titta först i början av tabben. Där står oftast stämningen och på vilket band capot sitter. Låter allt hos dig <strong>lika mycket</strong> för högt eller för lågt är siffrorna troligen rätt, och det är bara capo eller stämning som saknas.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Samma grepp, med och utan capo</h4>
+          <p>Med capo på band 2 låter hela riffet en helton högre.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Utan capo</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Capo på band 2</span></button>
+          </div>
+        </div>
+
+        <h3>2. Jämför första tonen</h3>
+        <p>Spela bara den första tonen och sjung efter. Lyssna sedan på början av inspelningen. Är det samma ton? Först när starten stämmer är det värt att gå vidare.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">Första tonen</span></button>
+        </div>
+
+        <h3>3. Följ melodins väg</h3>
+        <p>Nynna melodin och följ tabben med fingret. Går fingret till en ljusare sträng eller ett högre band går melodin oftast uppåt. Se upp vid strängbyten: band 5 på A-strängen låter precis som den lösa D-strängen.</p>
+
+        <h3>4. Klappa med i rytmen</h3>
+        <p>I många tabbar på nätet saknas rytmen. Klappa den till inspelningen och säg siffrorna samtidigt. Då märker du vilka toner som är korta.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Samma siffror, annan rytm</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Vårt riff</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">Annan rytm</span></button>
+          </div>
+        </div>
+
+        <h3>5. Kontrollera misstänkta ställen ett i taget</h3>
+        <p>Låter något skevt, spela bara den tonen och den före. Prova sedan ett band högre och ett lägre. Ofta är det bara ett band fel eller strängen bredvid.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>Lösning</h4>
+          <p>Den tredje tonen var fel: i tabben stod band 2 på A-strängen, men det är band 3 som spelas.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som i tabben</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Spelat</span></button>
+          </div>
+        </div>
+
+        <h3>Även ditt grepp får vara annorlunda</h3>
+        <p>Samma ton finns ofta på flera ställen. Greppar någon i en video på ett annat ställe än i tabben kan ändå båda ha rätt. Det avgörande är vad du hör.</p>
+
+        <div class="article-highlight-box">
+          <h4>Tabbar är äldre än du tror</h4>
+          <p>Redan för över 500 år sedan skrev lutspelare i tabulatur. 1507 kom de första tryckta lutböckerna ut i Venedig, av Francesco Spinacino. I Italien låg den ljusaste strängen då oftast <strong>underst</strong>. I Frankrike använde man <strong>bokstäver</strong> i stället för siffror: a för lös sträng, b för band 1. Spanjoren Luis de Milán skrev siffror 1536 och satte den ljusaste strängen överst, precis som i dag.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Kunskap: Tabulatur →</button>
         </div>
       </div>
     `

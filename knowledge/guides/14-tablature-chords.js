@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Akkorde im Tab“",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "tr": "“Tabda akorlar” nasıl işler?",
     "uk": "Як працюють «Акорди в табулатурі»",
     "ur": "«ٹیب میں کارڈز» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «التآلفات في التابلاتشر»"
+    "ar": "كيف يعمل تمرين «التآلفات في التابلاتشر»",
+    sv: "Så fungerar ”Ackord i tabb”"
   }),
   lead: text({
     "de": "Ein Akkord steht im Tab als Zahlenbild. Hier lernst du, dieses Bild auf einen Blick zu erkennen, statt jede Zahl einzeln zu lesen.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "tr": "Tabda bir akor, sayılardan oluşan bir şekildir. Burada her sayıyı tek tek okumak yerine bu şekli bir bakışta tanımayı öğrenirsin.",
     "uk": "У табулатурі акорд утворює малюнок із цифр. Тут ти вчишся впізнавати його з першого погляду, а не читати кожну цифру окремо.",
     "ur": "ٹیب میں کارڈ اعداد کی ایک شکل بناتا ہے۔ یہاں آپ ہر عدد الگ پڑھنے کے بجائے اس شکل کو ایک نظر میں پہچاننا سیکھتے ہیں۔",
-    "ar": "في التابلاتشر يرسم التآلف شكلًا من الأرقام. هنا تتعلّم التعرّف على هذا الشكل بنظرة واحدة، بدل قراءة كل رقم وحده."
+    "ar": "في التابلاتشر يرسم التآلف شكلًا من الأرقام. هنا تتعلّم التعرّف على هذا الشكل بنظرة واحدة، بدل قراءة كل رقم وحده.",
+    sv: "I en tabb är ett ackord ett mönster av siffror. Här lär du dig känna igen mönstret med en enda blick i stället för att läsa varje siffra."
   }),
   sections: html({
     de: `
@@ -360,6 +363,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>تآلف واحد، مواضع كثيرة</h4>
         <p>يمكن عزف كل تآلف في أكثر من موضع. في المستويات من 1 إلى 3 ترى الموضع نفسه دائمًا، وفي المستوى 4 تظهر بعض التآلفات في موضعين. وستجد المزيد على رقبة الجيتار ضمن «الأدوات».</p>
+      </div>
+    `,
+    sv: `
+      <h3>Så går en omgång till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Titta:</strong> Siffror ovanpå varandra slår du an tillsammans, siffror bredvid varandra efter varandra. På en linje utan siffra klingar strängen inte med.</li>
+        <li><strong>2. Lyssna om du vill:</strong> <strong>Lyssna på ackordet</strong> spelar greppet. Då hör du också om det låter som dur eller moll.</li>
+        <li><strong>3. Svara:</strong> Tryck på namnet som passar. Sedan visas tonerna i greppet.</li>
+        <li><strong>4. Fel:</strong> Du får veta hur du skulle känna igen ackordet du valde. Med <strong>Ditt val</strong> och <strong>Rätt svar</strong> jämför du hur båda låter.</li>
+      </ul>
+
+      <h3>De fyra nivåerna</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1, öppna grepp:</strong> Åtta grepp med lösa strängar, först tillsammans, sedan ton för ton.</li>
+        <li><strong>Nivå 2, septimackord:</strong> Åtta öppna grepp med septima. Den ger klangen spänning.</li>
+        <li><strong>Nivå 3, brutna:</strong> Grepp från nivå 1 och 2 som plockmönster. Sätt ihop siffrorna till ett grepp igen i huvudet.</li>
+        <li><strong>Nivå 4, barré och powerackord:</strong> Här kan du flytta formen, och namnet följer med. Ett powerackord har bara grundton och kvint, därför är det varken dur eller moll.</li>
+      </ul>
+
+      <h3>Det här kan du titta efter</h3>
+      <ul class="article-steps-list">
+        <li><strong>Den understa siffran:</strong> I alla grepp i den här övningen är den lägsta tonen grundton.</li>
+        <li><strong>Samma siffror, andra strängar:</strong> E-dur och a-moll har nästan samma sifferbild. I a-moll ligger den en linje högre.</li>
+        <li><strong>Dur eller moll:</strong> Skillnaden är en enda siffra, ett band ifrån.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ett ackord, många grepp</h4>
+        <p>Varje ackord går att ta på flera ställen. På nivå 1 till 3 ser du alltid samma grepp, på nivå 4 vissa ackord på två ställen. Fler hittar du på greppbrädan under ”Verktyg”.</p>
       </div>
     `
   })
