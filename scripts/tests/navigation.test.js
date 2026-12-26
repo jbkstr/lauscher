@@ -1117,6 +1117,28 @@ module.exports = (t) => {
     assert.equal(closedModal, 1, "Sheet bleibt nach Schließen des Mix-Dropdowns offen");
   });
 
+  t.test("Griffbrett: Dropdowns im App-Stil statt <select>, „Zurück“ schließt zuerst die offene Liste", { tier: "fast", lex: ["_openProfileDropdownKey"] }, (ctx) => {
+    const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
+    const view = html.slice(html.indexOf('id="viewFretboard"')).split("</main>")[0];
+    assert.ok(!/<select/.test(view), "#viewFretboard enthält wieder ein natives <select>");
+    for (const id of ["fbTuning", "fbReverseTuning", "fbScaleTuning", "fbBass"]) {
+      assert.ok(view.includes(`id="${id}Dropdown"`) && view.includes(`id="${id}Label"`), `#${id}Dropdown oder #${id}Label fehlt`);
+    }
+
+    setupDom(ctx);
+    let redrawn = 0;
+    let renderedProfile = 0;
+    sb.getOpenModalName = () => null;
+    sb.renderFieldDropdowns = () => { redrawn++; };
+    sb.renderProfileAccountView = () => { renderedProfile++; };
+    vm.runInContext('_openProfileDropdownKey = "field-fbTuning"', sb);
+    assert.equal(sb.handleNativeBackButton(), true);
+    assert.equal(getLex("_openProfileDropdownKey"), null, "Liste muss geschlossen sein");
+    assert.equal(redrawn, 1, "Auswahlfelder wurden neu gezeichnet");
+    assert.equal(renderedProfile, 0, "Das Konto wird dafür nicht neu gezeichnet");
+    assert.equal(sb.closeFieldDropdown(), false, "Ohne offene Liste gibt es nichts zu schließen");
+  });
+
   t.test("N-15: stopAllAudioSessionsForBackground() stoppt Auto-Advance & Balken auf welcomeStepGreet im Hintergrund", { tier: "fast" }, (ctx) => {
     const { dom } = setupDom(ctx);
     const timers = ctx.useFakeTimers();

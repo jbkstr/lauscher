@@ -5678,18 +5678,9 @@ button.account-row:focus-visible {
   box-shadow: none;
 }
 
-#viewFretboard .fb-mini-select,
-#viewFretboard .fb-bass-select {
+#viewFretboard .field-dropdown-host .multi-dropdown-trigger:not(.is-open) {
   background: var(--bg-base);
-  border: 0;
-  border-radius: var(--radius-md);
-  box-shadow: none;
-}
-
-#viewFretboard .fb-mini-select:focus,
-#viewFretboard .fb-bass-select:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--sage-strong);
+  border-color: transparent;
 }
 
 /* ---------- 10. THEORIE-TOOLS: QUINTENZIRKEL, KAPODASTER, TRANSPONIEREN, NASHVILLE ---------- */

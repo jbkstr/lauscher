@@ -18,10 +18,10 @@
 
 ## Gerade in Arbeit
 
-**Account 1 · Artikel „Klavier: vom Akkordblatt zum Song“** · Zweig `claude/project-thread-pd6dyt`
+**Account 1 · Griffbrett-Dropdowns im App-Design** · Zweig `claude/project-thread-m5055j`
 
-- Fertig: Artikel auf Deutsch und Englisch (`knowledge/articles/24-piano-comping.js`), Hörbeispiele mit Klaviatur und Taktraster (`js/piano-comping.js`), Tests
-- Fehlt: Durchsicht und Hörprobe durch den Nutzer, Übersetzung in die übrigen Sprachen, Pull Request
+- Fertig: Stimmung (alle drei Reiter) und Basston nutzen `renderFieldDropdown` (`js/profile.js`) statt der Systemliste, im Browser geprüft
+- Fehlt: Durchsicht durch den Nutzer, Pull Request
 
 Ob inzwischen noch etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -44,6 +44,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 - [ ] Sehr schmale Bildschirme (320 px): Auf der Lernpfad-Seite lässt das Schild „Als Nächstes“ langen Namen wie „Violinschlüssel“ zu wenig Platz, auch auf Französisch, Spanisch und Italienisch. Auf der polnischen Startseite ist der Text im Startkasten unten 3 px abgeschnitten
 - [ ] Übersetzungen: In Urdu und Arabisch zeigt der Pfeil für „weiter“ auf 25 Knöpfen noch nach rechts. Im Ukrainischen steht im Hörvergleich nach dem Datum ein doppelter Punkt
+- [ ] Systemlisten gibt es noch bei „Eigene Auswahl“ in den Prüfungen (7 Felder) und bei der Basis-Vorlage im Farbdesigner. `renderFieldDropdown` passt auch dort
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 
