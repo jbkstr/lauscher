@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Por qué educar el oído?",
     "it": "Perché allenare l’orecchio?",
     "nl": "Waarom je gehoor trainen?",
+    "no": "Hvorfor trene gehøret?",
     "pl": "Po co ćwiczyć słuch muzyczny?",
     "tr": "Neden kulak eğitimi?",
     "uk": "Навіщо розвивати музичний слух?",
@@ -26,6 +27,7 @@ registerArticle({
     "es": "Lo que desbloquea un oído entrenado, a quién le sirve y cómo empezar",
     "it": "Cosa sblocca un orecchio allenato, a chi serve e come iniziare",
     "nl": "Wat getrainde oren je opleveren, voor wie het bedoeld is en hoe je begint",
+    "no": "Hva trente ører gir deg, hvem det passer for, og hvordan du kommer i gang",
     "pl": "Co otwiera wyćwiczone ucho, komu służy i jak zacząć mądrze",
     "tr": "Eğitilmiş bir kulak neleri mümkün kılar, kimin işine yarar ve nasıl başlanır?",
     "uk": "Що відкриває натренований слух, кому це корисно й з чого почати",
@@ -40,6 +42,7 @@ registerArticle({
     "es": "Bases & motivación",
     "it": "Basi & motivazione",
     "nl": "Basis & motivatie",
+    "no": "Grunnlag og motivasjon",
     "pl": "Podstawy i motywacja",
     "tr": "Temeller & motivasyon",
     "uk": "Основи й мотивація",
@@ -375,6 +378,61 @@ registerArticle({
           <li><strong>Kort en vaak werkt het best:</strong> 5 tot 10 geconcentreerde minuten vier keer per week wint het altijd van een zondagsmarathon van twee uur.</li>
           <li><strong>Doe actief mee:</strong> Neurie de gezochte toon zachtjes mee, tik de puls mee met je voet en vergelijk na een misser <strong>Jouw keuze</strong> met <strong>Gezocht</strong>.</li>
           <li><strong>Nieuwsgierigheid boven druk:</strong> Elke fout leert je net zoveel als een voltreffer — juist door direct te vergelijken traint je oor zich opnieuw.</li>
+        </ul>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Hvorfor hørelære?</span>
+        <h2>Broen mellom hodet ditt og musikken</h2>
+        <p class="article-lead">
+          Kanskje kjenner du deg igjen: Du har en melodi i hodet eller hører en favorittlåt – men på instrumentet må du lete lenge før du treffer de riktige tonene. <strong>Hørelære</strong> trener opp akkurat denne forbindelsen: Det øret oppfatter, forstår du umiddelbart som mønstre, spenning og rytme.
+        </p>
+
+        <h3>Hva gir hørelære deg helt konkret?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Plukke melodier og låter raskere på gehør:</strong> I stedet for å gjette én og én tone gjenkjenner du straks sprang (<em>«Det er en ren kvint opp!»</em>) og typiske akkordrekker (<em>«Det er I–V–vi–IV!»</em>).</li>
+          <li><strong>Spille friere, improvisere og komponere:</strong> Når du vet hvordan en subdominante, en leietone eller en synkope føles, finner du treffsikkert neste riktige klang når du jammer, skriver låter eller jobber i DAW-en.</li>
+          <li><strong>Synge renere og spille tryggere sammen med andre:</strong> Øret ditt merker tidligere om en tone faktisk stemmer, hvordan to stemmer klinger sammen, og hvor den felles pulsen ligger i et band.</li>
+          <li><strong>Høre noter og akkordskjemaer inni deg:</strong> Et noteark eller et akkordskjema er ikke lenger taus tekst – du hører i hodet hva som kommer før du slår an en eneste tone.</li>
+        </ul>
+
+        <h3>Hvem passer denne treningen for?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Nybegynnere og nysgjerrige (fra ca. 8 år)</h5>
+            <p>Du trenger verken årevis med spilletimer eller å kunne lese noter flytende. Du lærer lekende lett gjennom å lytte og sammenligne – og bygger ekte musikalsk forståelse fra første dag.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentalister og sangere</h5>
+            <p>Ideelt hvis du spiller gitar, piano, blåseinstrumenter eller synger, vil bli mindre avhengig av noter og kjenne harmoniske sammenhenger tydeligere i band eller kor.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Låtskrivere, beatmakere og produsenter</h5>
+            <p>I DAW-en hjelper et trent øre deg med å gjenkjenne kadenser, basslinjer, grooves og frekvensroller for basstromme, skarptromme og perkusjon.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Viderekomne og eksamensforberedelse</h5>
+            <p>Med akkordtrinn helt opp til tritonussubstitusjon, alle kromatiske intervaller, skjeve taktarter, presise EQ-bånd med rosa støy og toneartskifter i solfège får du også krevende utfordringer.</p>
+          </div>
+        </div>
+
+        <h3>Den største myten: Trenger man «absolutt gehør»?</h3>
+        <p>
+          <strong>Nei!</strong> Absolutt gehør (å navngi en enkelt tone helt uten referanse) er det svært få som har – og i musikalsk hverdag trenger man det knapt. Nesten all musikk lever av <strong>relativt (funksjonelt) gehør</strong>: Hvordan oppfører toner og akkorder seg <em>i forhold til hverandre</em>?
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Umiddelbart bevis: Øret ditt gjenkjenner sammenhenger automatisk</h4>
+          <p>Enten det er i C-dur eller F-dur: Så snart du hører en musikalsk sammenheng, kjenner øret spenningen i dominanten (<strong>V</strong>) og lettelsen ved å komme hjem til tonika (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Hør helkadens (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Slik blir du merkbart bedre (10-minuttersregelen)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Hellere ofte og kort enn sjelden og lenge:</strong> 5 til 10 fokuserte minutter fire dager i uka slår alltid én to timers maratonøkt på søndag.</li>
+          <li><strong>Vær aktivt med:</strong> Nynn tonen du leter etter stille for deg selv, tramp pulsen med foten, og sammenlign <strong>Ditt valg</strong> med <strong>Mål</strong> etter en feil.</li>
+          <li><strong>Nysgjerrighet fremfor press:</strong> Hver feil lærer hjernen din like mye som et treff – det er nettopp gjennom direkte sammenligning øret lærer fine nyanser.</li>
         </ul>
       </div>
     `,

@@ -269,6 +269,95 @@ registerRenderers("modes", {
     </article>
   `;
 },
+  no: function renderModesReferenceHTML_NO(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_NO
+    : MODES_ENCYCLOPEDIA_NO.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Kjerneprinsipp</span>
+        <span class="k-ratio-chip">Relativ vs. parallell</span>
+      </div>
+      <h4>Hva er egentlig modi (kirketonearter)?</h4>
+      <p>
+        En <strong>modus</strong> oppstår når du bruker nøyaktig det samme toneforrådet, men velger en annen tone som hvilepunkt og <strong>hjem (tonika)</strong>. Holder du deg utelukkende til de hvite pianotangentene (tonene i C-dur), gir hver starttone sitt eget mønster av hel- og halvtoner: start på <code>D</code> for <em>dorisk</em>, <code>E</code> for <em>frygisk</em>, <code>F</code> for <em>lydisk</em>, <code>G</code> for <em>miksolydisk</em>, <code>A</code> for <em>eolisk</em> eller <code>H</code> for <em>lokrisk</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relativ (samme tangenter)</h5>
+          <p>Nyttig for oversikt på klaviaturet: «D-dorisk bruker nøyaktig de samme tangentene som C-dur.» For øret kan det være vrient i starten, fordi C hele tiden prøver å høres ut som hjemme.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Parallell (samme grunntone!)</h5>
+          <p><strong>Nøkkelen til hørelære:</strong> Spill alle 7 modi fra <code>C</code>! Da avslører én karaktertone stemningen med én gang (f.eks. <code>C → Fiss</code> = lydisk, <code>C → B</code> = miksolydisk).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Det modale lyshetsspekteret</span>
+        <span class="k-ratio-chip">Lys → Mørk</span>
+      </div>
+      <h4>Sortert etter lyshet (langs kvintsirkelen)</h4>
+      <p>
+        Ordner du de 7 kirketoneartene fra lysest til mørkest i stedet for trinn 1–7, synker bokstavelig talt <strong>én enkelt tone én halvtone ned</strong> på hvert steg – nøyaktig langs kvintsirkelen:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydisk (♯4)</span>
+        <span class="mode-spec-chip">2. Jonisk</span>
+        <span class="mode-spec-chip">3. Miksolydisk (♭7)</span>
+        <span class="mode-spec-chip">4. Dorisk (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolisk (+♭6)</span>
+        <span class="mode-spec-chip">6. Frygisk (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisk (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtrer modi">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA_NO.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Durfamilien (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Mollfamilien (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mollvarianter (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (eksempel på ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Karaktertone:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Trinnformel:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Skala (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Akkordrekke: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Låtskriving &amp; modal harmoni</span>
+        <span class="k-ratio-chip">Holde fast i det modale sentrum</span>
+      </div>
+      <h4>Komponere modalt uten å gli tilbake til dur</h4>
+      <ul class="k-physics-list">
+        <li><strong>Unngå hovedtoneartens tritonus:</strong> Innenfor tonene i C-dur danner <code>F</code> og <code>H</code> tritonusen i G7, som straks trekker øret tilbake til C. Skriver du i D-dorisk eller G-miksolydisk? Unngå å hvile på G7 → C, så forblir den valgte modusen i sentrum.</li>
+        <li><strong>Støtt deg på modale to-akkordsrekker:</strong> I stedet for lange firerrekker pendler modale groover rolig mellom tonikaakkorden og naboakkorden som fremhever <strong>karaktertonen</strong> (f.eks. løfter <code>Cm – F</code> i C-dorisk fram den lyse <code>A</code>-en).</li>
+        <li><strong>Forankre med en borduntone (orgelpunkt):</strong> En liggende åpen grunntone + kvint i bassen låser straks det modale hjemmet – så hver melodisk farge over trer krystallklart fram.</li>
+      </ul>
+    </article>
+  `;
+},
   fr: function renderModesReferenceHTML_FR(familyFilter = "all") {
   const list = MODES_ENCYCLOPEDIA_FR.filter(m => familyFilter === "all" || m.family === familyFilter);
 

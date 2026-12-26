@@ -8,7 +8,7 @@
 // Die Prüfung der Schlüssel-Vollständigkeit macht check-project.py; hier geht es um den Inhalt.
 "use strict";
 
-const LANGS = ["de", "en", "fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar", "sv"];
+const LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"];
 // Exakt die Platzhalter-Syntax von tf() (i18n.js)
 const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}/g;
 const SUSPICIOUS_RE = /\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}/;

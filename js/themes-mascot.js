@@ -1052,6 +1052,7 @@ function notifyStorageSaveFailed() {
       fr: "Impossible d’enregistrer les réglages – le stockage est plein ou bloqué. Sauvegarde ton profil via « Sauvegarder le profil ».",
       es: "No se pudieron guardar los ajustes: el almacenamiento está lleno o bloqueado. Haz una copia de tu perfil con «Guardar perfil».",
       it: "Impossibile salvare le impostazioni: lo spazio di archiviazione è pieno o bloccato. Salva il tuo profilo tramite «Salva profilo».", nl: "Instellingen konden niet worden opgeslagen – de opslag is vol of geblokkeerd. Maak een back-up van je profiel via “Profiel back-uppen”.",
+      no: "Kunne ikke lagre innstillingene – lagringsplassen er full eller blokkert. Ta sikkerhetskopi av profilen din via «Lagre profil».",
       pl: "Nie udało się zapisać ustawień – pamięć jest pełna lub zablokowana. Zapisz profil przez „Zapisz profil”.",
       tr: "Ayarlar kaydedilemedi – depolama alanı dolu veya engelli. Profilini “Profili yedekle” ile yedekle.",
       uk: "Не вдалося зберегти налаштування – сховище заповнене або заблоковане. Збережи профіль через «Зберегти профіль».",

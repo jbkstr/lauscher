@@ -13,6 +13,7 @@ registerArticle({
     "es": "¿Es correcta esta tablatura?",
     "it": "Questa tablatura è giusta?",
     "nl": "Klopt deze tab?",
+    "no": "Stemmer denne taben?",
     "pl": "Czy ta tabulatura się zgadza?",
     "tr": "Bu Tab Doğru mu?",
     "uk": "Чи правильна ця табулатура?",
@@ -27,6 +28,7 @@ registerArticle({
     "es": "Cinco pasos para comprobar de oído si los números son correctos",
     "it": "Cinque passi per controllare a orecchio se i numeri sono giusti",
     "nl": "In vijf stappen op het gehoor controleren of de cijfers kloppen",
+    "no": "Fem steg for å sjekke med ørene om tallene er riktige",
     "pl": "Pięć kroków, by sprawdzić ze słuchu, czy liczby są poprawne",
     "tr": "Sayıların doğru olup olmadığını kulakla kontrol etmek için beş adım",
     "uk": "П’ять кроків, щоб перевірити на слух, чи правильні цифри",
@@ -41,6 +43,7 @@ registerArticle({
     "es": "Práctica",
     "it": "Pratica",
     "nl": "Praktijk",
+    "no": "Praksis",
     "pl": "Praktyka",
     "tr": "Pratik",
     "uk": "Практика",
@@ -472,6 +475,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">Theorie: Tabulatuur →</button>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Praksis</span>
+        <h2>Stemmer denne taben?</h2>
+        <p class="article-lead">Tabs på internett er ofte skrevet ned av fans etter øret. Noen er svært nøyaktige, mens andre har feil tall. Med fem steg finner du ut om du kan stole på en tab.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>Vårt eksempel</h4>
+          <p>Slik står riffet i taben. Når det spilles, klinger det annerledes på ett sted. Finner du det før du leser videre?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som i taben</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Spilt</span></button>
+          </div>
+        </div>
+
+        <h3>1. Avklar stemming og Kapo</h3>
+        <p>Se først på starten av taben. Der står vanligvis stemmingen og hvilket bånd Kapoen sitter på. Klinger <strong>alt like langt</strong> for lyst eller for mørkt hos deg, er tallene trolig riktige og bare Kapo eller stemming mangler.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Samme grep, med og uten Kapo</h4>
+          <p>Med Kapo i 2. bånd klinger hele riffet én heltone lysere.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Uten Kapo</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Kapo i 2. bånd</span></button>
+          </div>
+        </div>
+
+        <h3>2. Sammenlign starttonen</h3>
+        <p>Spill bare den første tonen og syng den etter. Lytt så til starten av innspillingen. Er det samme tone? Først når starten stemmer, lønner det seg å sjekke resten.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">Starttone</span></button>
+        </div>
+
+        <h3>3. Lytt med på forløpet</h3>
+        <p>Nynn melodien og følg taben med fingeren. Flytter fingeren seg til en lysere streng eller et høyere bånd, går melodien som regel oppover. Pass på ved strengeskifte: 5. bånd på A-strengen klinger nøyaktig likt som den åpne D-strengen.</p>
+
+        <h3>4. Klapp rytmen</h3>
+        <p>I mange internett-tabs mangler rytmen. Klapp den med til innspillingen og si tallene høyt samtidig. Slik merker du hvilke toner som er korte.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Samme tall, annen rytme</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Vårt riff</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">Annen rytme</span></button>
+          </div>
+        </div>
+
+        <h3>5. Sjekk mistenkelige steder enkeltvis</h3>
+        <p>Klinger noe surt, spill bare denne tonen og den rett før. Prøv deretter ett bånd høyere og ett bånd lavere. Ofte er det bare snakk om ett bånd feil eller nabostrengen.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>Løsningen</h4>
+          <p>Den tredje tonen var feil: I taben sto 2. bånd på A-strengen, men det er 3. bånd som spilles.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som i taben</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Spilt</span></button>
+          </div>
+        </div>
+
+        <h3>Grepet ditt kan også være annerledes</h3>
+        <p>Den samme tonen finnes ofte flere steder. Tar noen et annet grep i en video enn det som står i taben, kan begge likevel ha rett. Det avgjørende er hva du hører.</p>
+
+        <div class="article-highlight-box">
+          <h4>Tabs er eldre enn du tror</h4>
+          <p>Allerede for over 500 år siden skrev luttspillere i tabulatur. I 1507 kom de første trykte luttbøkene ut i Venezia, laget av Francesco Spinacino. I Italia sto den lyseste strengen den gang vanligvis <strong>nederst</strong>. I Frankrike brukte man <strong>bokstaver</strong> i stedet for tall: a for den åpne strengen, b for 1. bånd. Spanjolen Luis de Milán skrev tall i 1536 og satte den lyseste strengen øverst, slik vi gjør i dag.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Kunnskap: Tabulatur →</button>
         </div>
       </div>
     `,

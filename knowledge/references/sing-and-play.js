@@ -374,6 +374,130 @@ registerRenderers("singAndPlay", {
     </article>
   `;
 },
+  no: function renderSingAndPlayReferenceHTML_NO() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. Hvorfor koordinering får deg til å snuble</span>
+        <span class="k-ratio-chip">Autopilot &amp; fokus</span>
+      </div>
+      <h4>Hvorfor det kjennes så vrient å synge og spille samtidig i starten</h4>
+      <p>
+        I det øyeblikket du spiller og synger samtidig, deler to helt ulike systemer nøyaktig den samme pulsen: <strong>hendene</strong> dine (muskelminne, akkordgrep, anslag) og <strong>stemmen</strong> din (pust, tonehøyde, tekst). Arbeidsminnet kan rett og slett ikke styre to <em>helt nye</em> mønstre samtidig.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sett minst én hånd på autopilot</strong>
+          Hver gang stemme og hender kolliderer, styrer hjernen begge aktivt ennå. Løsning: øv akkompagnementet (eller sanglinjen) til det går av seg selv, som å gå i en trapp.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Lås rytmen først, deretter tonehøyden</strong>
+          De fleste stopp er rytmiske, ikke sure toner! Så snart en stavelse faller mellom to slag eller tangentanslag, stanser hendene – med mindre begge rytmene først er samkjørt.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Nynn først på «La» eller «Du»</strong>
+          Å huske sangtekst tar enorm hjernekapasitet. Ved å nynne melodien på én nøytral stavelse først frigjør du oppmerksomhet til ren tonehøyde og groove.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Én felles indre puls</strong>
+          La en rolig tikkende fot eller en metronom være sjefen – stemmen jager ikke hånden, og hånden venter ikke på stemmen; <em>begge</em> hekter seg på slaget.
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Effektiv øving i 5 steg</span>
+        <span class="k-ratio-chip">Fremgangsmåte</span>
+      </div>
+      <h4>Den utprøvde 5-stegsmetoden for enhver låt</h4>
+      <p>
+        I stedet for alltid å starte fra takt 1 og snuble over den samme overgangen hver gang, deler du koordineringen kort opp i fem målrettede steg:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Pratetesten (automatiser hendene):</strong> Spill bare grooven eller akkordmønsteret i loop i 1–2 minutter, til du kan telle høyt til 20 eller småprate rolig samtidig. Hakker hånden mens du snakker, gi instrumentet 5 minutter alene først.
+        </li>
+        <li>
+          <strong>2. Snakk teksten i rytmen:</strong> Slå an akkordene mens du <strong>sier teksten stramt i takt</strong> på én behagelig taletone. Når sangmelodien er borte, kjenner du straks hvilke stavelser som faller på slaget og hvilke som ligger imellom.
+        </li>
+        <li>
+          <strong>3. Marker fysiske ankerpunkter:</strong> Finn nøyaktige møtepunkter: <em>«Basstommelen treffer på ordet ‘natt’»</em> eller <em>«‘fri’ faller akkurat på oppslaget mellom 2 og 3.»</em> Hjernen koordinerer uanstrengt rundt konkrete anker!
+        </li>
+        <li>
+          <strong>4. Ribb ned akkordene &amp; loop 1–2 takter:</strong> Begynn bokstavelig talt med <strong>ett akkordslag på slag 1</strong> og syng fritt over. Når det sitter støtt, legg til slag 3 og hent så tilbake hele slag- eller klimpremønsteret – alltid i stramme looper på 1–2 takter!
+        </li>
+        <li>
+          <strong>5. Sakte film (60 %) &amp; «spøkelsessang»:</strong> Halver nesten tempoet. Ved vriene innsatser former du melodien lydløst med munnen én runde mens du spiller, nynner den lavt i neste runde og synger deretter ut for fullt.
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. Daglige uavhengighetsøvelser</span>
+        <span class="k-ratio-chip">Prøv nå</span>
+      </div>
+      <h4>6 målrettede koordinerings- &amp; uavhengighetsøvelser</h4>
+      <p>
+        Bare 5–8 minutter med én eller to av disse øvelsene før du starter på repertoaret, bygger raskt uavhengighet – langt raskere enn endeløs gjentakelse:
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>Øvelse 1 – Prate- &amp; tellesjekk:</strong> Spill en myk fireakkordsprogresjon (<code>I – V – vi – IV</code>) med jevnt gitar- eller pianomønster mens du leser høyt et avsnitt eller teller baklengs fra 20 til 1. Regel: grooven får ikke vingle en millimeter.
+        </li>
+        <li>
+          <strong>Øvelse 2 – Slag-1-anker:</strong> Spill hver akkord én gang på slag 1 (som holdt helnote) og syng hele verset over den åpne klangen. Slik trener du frasering, pustekontroll og myke akkordskifter uten hastverk.
+        </li>
+        <li>
+          <strong>Øvelse 3 – Bordun-intonasjon:</strong> Hold en åpen grunntone + kvint som bordun (<code>C3 + G3</code>) på instrumentet mens du synger melodier eller intervaller over. Trener renhet uten forstyrrelse fra akkordskifter.
+        </li>
+        <li>
+          <strong>Øvelse 4 – Foregripelse &amp; «4-og»-fellen:</strong> Pop- og soulvokal kommer ofte inn et halvt slag <em>tidligere</em> (på <code>4-og</code>) mens gitar eller piano skifter stramt på slag 1. Klapp jevne fjerdedeler og syng fraser som starter nøyaktig på «og».
+        </li>
+        <li>
+          <strong>Øvelse 5 – Bevegelig bass vs. holdt sangtone:</strong> Loop en enkel basslinje (f.eks. <code>C – F – G – C</code>) mens stemmen holder én stødig tone (<code>G</code>, kort en none over F) – eller snu det: hold én fast akkord og syng skalaer mykt opp og ned.
+        </li>
+        <li>
+          <strong>Øvelse 6 – 20-sekunders mobilsjekk:</strong> Ta opp én kort loop på mobilen og lytt rett tilbake. Å lytte uten å spille selv avslører straks tapte slag eller jagende tempo.
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Øvelse 1: Groove å prate over</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Øvelse 3: Bordun + melodi</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Øvelse 4: Puls vs. foregripelse</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Øvelse 5: Bevegelig bass, fast tone</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Instrumenttips &amp; vanlige feil</span>
+        <span class="k-ratio-chip">Gitar, piano &amp; stemme</span>
+      </div>
+      <h4>Instrumentspesifikke tips som sparer deg for uker med frustrasjon</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Gitar: hold pendelen i gang</strong>
+          Slaghånden fungerer som en uavbrutt metronompendel (<em>Ned – Opp – Ned – Opp</em>). Stopp aldri underarmen, heller ikke ved pauser eller synkoperte sangopptakter – bare hopp over strengene i luften.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Piano: bygg én rytme av gangen</strong>
+          Start rent med <em>grunntoner i venstre hånd på slag 1 + sang</em>. Legg så til rolige treklanger i høyre hånd på 1 og 3. Travle åttendedelskomp eller motmelodier kommer helt til slutt.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Transponer til et behagelig leie</strong>
+          Å presse seg opp til ubehagelig høye sangtoner ødelegger håndkoordineringen umiddelbart. Ikke nøl med å sette på en <strong>kapo</strong> eller transponere ±2 halvtoner så stemmen bærer avspent.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Planlegg pusten som noter</strong>
+          Man snubler ofte akkurat mellom setninger i stedet for midt i en takt! Sett bevisst av ett fjerdedelsslag til å puste før refrenget begynner, mens instrumentet går rolig videre.
+        </div>
+      </div>
+      <p class="k-tip"><strong>Lauscher-bonustips:</strong> Prøv i øvelsene <strong>Solfège</strong> og <strong>Melodier</strong> i Lauscher å synge måltonen høyt <em>før</em> du trykker på tangenten – slik kobler du øre, stemme og hender til én direkte refleks.</p>
+    </article>
+  `;
+},
   fr: function renderSingAndPlayReferenceHTML_FR() {
   return `
     <article class="knowledge-card">

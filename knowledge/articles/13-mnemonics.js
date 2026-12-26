@@ -12,6 +12,7 @@ registerArticle({
     "es": "Reglas mnemotécnicas en música",
     "it": "Regole mnemoniche in musica",
     "nl": "Muzikale ezelsbruggetjes & geheugensteuntjes",
+    "no": "Huskeregler og musikalske triks",
     "pl": "Muzyczne mnemotechniki i wierszyki",
     "tr": "Müzikte hafıza ipuçları",
     "uk": "Музичні мнемоніки та підказки",
@@ -26,6 +27,7 @@ registerArticle({
     "es": "Las fórmulas clásicas del solfeo para la armadura, las claves, las cuerdas, los intervalos y el ritmo",
     "it": "Le formule classiche della teoria musicale per armature di chiave, chiavi, corde, intervalli e ritmo",
     "nl": "Bekende ezelsbruggetjes voor kwintencirkel, notensleutels, losse snaren, intervallen & ritme",
+    "no": "Klassiske huskeregler for kvintsirkelen, notelesing, løse strenger, intervaller og rytme",
     "pl": "Najlepsze polskie wierszyki do koła kwintowego, kluczy, strun, interwałów i rytmu",
     "tr": "Donanım, anahtarlar, boş teller, aralıklar ve ritim için klasik kolaylaştırıcılar",
     "uk": "Улюблені віршики й правила для квінтового кола, ключів, струн, інтервалів і ритму",
@@ -40,6 +42,7 @@ registerArticle({
     "es": "Trucos & memoria",
     "it": "Trucchi & memoria",
     "nl": "Geheugensteuntjes & praktijk",
+    "no": "Huskeregler og praksis",
     "pl": "Wierszyki & Praktyka",
     "tr": "İpuçları & hafıza",
     "uk": "Мнемоніки & Практика",
@@ -924,6 +927,161 @@ registerArticle({
               <strong>Drieklank-recept in halve tonen:</strong><br>
               • <strong>Majeur = 4 + 3</strong> • <strong>Mineur = 3 + 4</strong><br>
               • <strong>Verminderd = 3 + 3</strong> • <strong>Overmatig = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Huskeregler &amp; praksis</span>
+        <h2>Musikalske huskeregler som sitter livet ut</h2>
+        <p class="article-lead">
+          Hvorfor husker vi en morsom setning om kyr og hunder på ti sekunder – mens nakne lister med tonenavn forsvinner på fem minutter? Hjernen vår er bygget for <strong>levende bilder, historier, rim og rytme</strong>. Her finner du de beste norske og internasjonale huskereglene i musikkopplæringen samlet på ett sted.
+        </p>
+
+        <h3>1. Kvintsirkelen &amp; rekkefølgen på kryss og b-er</h3>
+        <p>
+          Kryss (<strong>♯</strong>) og b-er (<strong>♭</strong>) dukker alltid opp i nøyaktig samme rekkefølge i notebildet – og de to rekkene er speilbilder av hverandre:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Rekkefølgen på kryss (♯): F – C – G – D – A – E – H</h5>
+            <p>
+              <strong>«<u>F</u>erske <u>C</u>itroner <u>G</u>ir <u>D</u>eilig <u>A</u>roma <u>E</u>tter <u>H</u>verandre»</strong><br>
+              <em>Alternativ:</em> «<strong>F</strong>linke <strong>C</strong>ellister <strong>G</strong>jør <strong>D</strong>et <strong>A</strong>lltid <strong>E</strong>kstra <strong>H</strong>elt».<br>
+              Durtonearter med klokken fra C (0): <strong>G</strong> (1♯), <strong>D</strong> (2♯), <strong>A</strong> (3♯), <strong>E</strong> (4♯), <strong>H</strong> (5♯), <strong>Fiss</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Rekkefølgen på b-er (♭): H/B – E – A – D – G – C – F</h5>
+            <p>
+              <strong>«<u>B</u>are <u>E</u>n <u>A</u>pe <u>D</u>anser <u>G</u>jerne <u>C</u>ha-cha <u>F</u>reidig»</strong><br>
+              <em>Kort huskeregel:</em> Ordet <strong><u>BEAD</u></strong> + <strong><u>G</u></strong>ode <strong><u>C</u></strong>elloer <strong><u>F</u></strong>lyter!<br>
+              Durtonearter mot klokken: <strong>F</strong> (1♭), <strong>B</strong> (2♭), <strong>Ess</strong> (3♭), <strong>Ass</strong> (4♭), <strong>Dess</strong> (5♭), <strong>Gess</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>To lynraske snarveier for å lese fortegn</h4>
+          <ul class="article-steps-list">
+            <li><strong>Ved kryss (♯):</strong> Det <em>siste krysset til høyre</em> er alltid <strong>leietonen (Ti / 7. trinn)</strong>. Gå <strong>én halvtone</strong> opp for å finne durtonearten! (Eksempel: Siste kryss er <em>Ciss</em> → én halvtone opp = <strong>D-dur</strong>).</li>
+            <li><strong>Ved b-er (♭):</strong> Den <em>nest siste b-en</em> gir deg durtonearten direkte! (Eksempel: 3 b-er = B, <strong>Ess</strong>, Ass → <strong>Ess-dur</strong>. Bare 1♭ = <strong>F-dur</strong> står alene).</li>
+            <li><strong>Parallellmoll:</strong> Gå <strong>3 halvtoner (en liten ters) ned</strong> fra durgrunntonen (C-dur → a-moll, G-dur → e-moll).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Åpne den interaktive kvintsirkelen</button>
+        </div>
+
+        <h3>2. Notelinjer &amp; mellomrom (diskant-, bass- og altnøkkel)</h3>
+        <p>
+          Les alltid huskereglene for notelinjene <strong>nedenfra og opp</strong>:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Diskantnøkkel • 4 mellomrom: F – A – C – E</strong>
+              <span>Danner rett og slett det engelske ordet <strong>«FACE»</strong> i mellomrommene («Face in the space!»).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Diskantnøkkel • 5 linjer: E – G – H – D – F</strong>
+              <span><em>«<strong>E</strong>n <strong>G</strong>od <strong>H</strong>und <strong>D</strong>rikker <strong>F</strong>riskt»</em> (eller internasjonalt med B: <em>«<strong>E</strong>very <strong>G</strong>ood <strong>B</strong>oy <strong>D</strong>oes <strong>F</strong>ine»</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Bassnøkkel • 5 linjer: G – H – D – F – A</strong>
+              <span><em>«<strong>G</strong>ode <strong>H</strong>under <strong>D</strong>anser <strong>F</strong>or <strong>A</strong>lle»</em> (eller <em>«<strong>G</strong>amle <strong>H</strong>ester <strong>D</strong>rømmer <strong>F</strong>int <strong>A</strong>lltid»</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Bassnøkkel • 4 mellomrom: A – C – E – G</strong>
+              <span><em>«<strong>A</strong>lle <strong>C</strong>ellister <strong>E</strong>lsker <strong>G</strong>røt»</em> (eller engelsk: <em>«<strong>A</strong>ll <strong>C</strong>ows <strong>E</strong>at <strong>G</strong>rass»</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>De 3 nøkkelmerkene (G-, F- &amp; C-nøkkel)</strong>
+              <span>• <strong>Diskant = G-nøkkel:</strong> Spiralen slynger seg rundt 2. linje (<strong>g' / G4</strong>).<br>• <strong>Bass = F-nøkkel:</strong> De to prikkene rammer inn 4. linje (<strong>f / F3</strong>).<br>• <strong>Alt = C-nøkkel:</strong> Midtspissen peker rett på 3. linje = <strong>nøkkel-C (c' / C4)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Løse strenger på gitar, bass, strykere &amp; ukulele</h3>
+        <p>
+          Alle strengereglene leses <strong>fra dypeste (tykkeste) til lyseste (tynneste) streng</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Gitar (6 strenger: E – A – D – G – H – E):</strong> <em>«<strong>E</strong>n <strong>A</strong>nnen <strong>D</strong>ag <strong>G</strong>år <strong>H</strong>unden <strong>E</strong>tter»</em> (eller <em>«<strong>E</strong>n <strong>A</strong>pe <strong>D</strong>anser <strong>G</strong>jerne <strong>H</strong>os <strong>E</strong>lg»</em>).</li>
+          <li><strong>Elbass &amp; kontrabass (4 strenger: E – A – D – G):</strong> <em>«<strong>E</strong>n <strong>A</strong>nnen <strong>D</strong>ag <strong>G</strong>år»</em> – identisk med de fire dypeste gitarstrengene, stemt i rene kvarter.</li>
+          <li><strong>Fiolin (4 strenger: G – D – A – E):</strong> <em>«<strong>G</strong>ode <strong>D</strong>ager <strong>A</strong>lltid <strong>E</strong>nder»</em> – stemt i stigende rene kvinter!</li>
+          <li><strong>Bratsj &amp; cello (4 strenger: C – G – D – A):</strong> <em>«<strong>C</strong>arl <strong>G</strong>ikk <strong>D</strong>er <strong>A</strong>lene»</em> – stigende rene kvinter fra C.</li>
+          <li><strong>Ukulele (G – C – E – A):</strong> <em>«<strong>G</strong>ode <strong>C</strong>elloer <strong>E</strong>lsker <strong>A</strong>kkorder»</em> – sjekkes tradisjonelt på gehør med melodien <em>«My Dog Has Fleas»</em>!</li>
+        </ul>
+
+        <h3>4. Sangankere for intervaller (med lyd)</h3>
+        <p>
+          Koble hvert intervallsprang til de to første tonene i en melodi du allerede kan utenat:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten sekund (1 HT) &amp; stor sekund (2 HT)</strong>
+              <span>• <strong>Liten sekund:</strong> <em>Haisommer (tema)</em> oppover / <em>Til Elise</em> nedover.<br>• <strong>Stor sekund:</strong> <em>Happy Birthday</em> (tone 2→3) eller <em>Fader Jakob</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ l2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten ters (3 HT) &amp; stor ters (4 HT)</strong>
+              <span>• <strong>Liten ters:</strong> <em>Greensleeves</em> oppover / <em>Hey Jude</em> nedover.<br>• <strong>Stor ters:</strong> <em>Oh When the Saints</em> oppover / <em>Summertime</em> nedover.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ st3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvart (5 HT) &amp; tritonus (6 HT)</strong>
+              <span>• <strong>Ren kvart:</strong> <em>Brudekoret (Wagner)</em> eller <em>Amazing Grace</em>.<br>• <strong>Tritonus (forst. 4 / form. 5):</strong> <em>The Simpsons («The Simp-sons»)</em> eller <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritonus</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvint (7 HT), stor sekst (9 HT) &amp; oktav (12 HT)</strong>
+              <span>• <strong>Ren kvint:</strong> <em>Star Wars (hovedtema)</em> eller <em>Blinke, blinke stjernelill</em>.<br>• <strong>Stor sekst:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ r5</button>
+          </div>
+        </div>
+
+        <h3>5. Modi, treklanger &amp; rytmeord</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>De 7 modi i rekkefølge (hvite tangenter C til H)</h5>
+            <p>
+              <strong><u>J</u>onisk – <u>D</u>orisk – <u>F</u>rygisk – <u>L</u>ydisk – <u>M</u>iksolydisk – <u>E</u>olisk – <u>L</u>okrisk</strong><br>
+              Huskeregel: <em>«<strong>J</strong>eg <strong>D</strong>rikker <strong>F</strong>risk <strong>L</strong>imonade <strong>M</strong>ed <strong>E</strong>n <strong>L</strong>emon»</em>.<br>
+              <strong>Snarveier for karaktertoner på gehør:</strong><br>
+              • Dur + lys <strong>♯4</strong> = <strong>Lydisk</strong><br>
+              • Dur + bluespreget <strong>♭7</strong> = <strong>Miksolydisk</strong><br>
+              • Moll + lys <strong>♮6</strong> = <strong>Dorisk</strong><br>
+              • Moll + eksotisk <strong>♭2</strong> = <strong>Frygisk</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Rytmeord &amp; treklangsformler</h5>
+            <p>
+              <strong>Si underdelingene høyt:</strong><br>
+              • Fjerdedel (♩): <em>«Brød»</em> / <em>«Gå»</em><br>
+              • To åttendedeler (♪♪): <em>«Ep-le»</em> / <em>«Lø-pe»</em><br>
+              • Åttendedelstriol (3 på slaget): <em>«A-na-nas»</em> / <em>«Tri-o-len»</em><br>
+              • Fire sekstendedeler (4 på slaget): <em>«Sjo-ko-la-de»</em> / <em>«A-vo-ka-do»</em><br>
+              <strong>Treklangens halvtoneoppskrift:</strong><br>
+              • <strong>Dur = 4 + 3</strong> • <strong>Moll = 3 + 4</strong><br>
+              • <strong>Forminsket = 3 + 3</strong> • <strong>Forstørret = 4 + 4</strong>
             </p>
           </div>
         </div>

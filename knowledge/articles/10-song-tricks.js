@@ -12,6 +12,7 @@ registerArticle({
     "es": "Las mejores canciones de referencia para los intervalos",
     "it": "Le migliori canzoni di riferimento per gli intervalli",
     "nl": "De beste nummers als ezelsbruggetje voor het herkennen van intervallen",
+    "no": "De beste låt-huskereglene for intervaller",
     "pl": "Ściągawka melodii do interwałów",
     "tr": "Aralıklar için en iyi referans şarkılar",
     "uk": "Шпаргалка мелодій для інтервалів",
@@ -26,6 +27,7 @@ registerArticle({
     "es": "De «Tiburón» a Star Wars, «Martinillo» y Los Simpson",
     "it": "Da «Lo squalo» a Star Wars, «Fra Martino» e I Simpson",
     "nl": "Van het Jaws-motief tot Star Wars en The Simpsons",
+    "no": "Fra gjøken og Haisommer til Star Wars og The Simpsons",
     "pl": "Znane początki utworów — skojarzenia w górę i w dół od pierwszej nuty",
     "tr": "«Jaws»tan Star Wars'a, «Ali Baba'nın Çiftliği» ve The Simpsons'a",
     "uk": "Відомі початки пісень — висхідні й низхідні підказки з першого тону",
@@ -40,6 +42,7 @@ registerArticle({
     "es": "Método práctico",
     "it": "Metodo pratico",
     "nl": "Praktijkgids",
+    "no": "Praksisguide",
     "pl": "Skojarzenia",
     "tr": "Pratik yöntem",
     "uk": "Пам’ятки",
@@ -269,6 +272,81 @@ registerArticle({
               <span>Somewhere Over the Rainbow</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P8">▶ Luister</button>
+          </div>
+        </div>
+      </div>
+    `,
+    no: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Huskeregler</span>
+        <h2>Kjenn igjen intervaller straks på kjente sangåpninger</h2>
+        <p class="article-lead">
+          Den raskeste mentale snarveien for å gjenkjenne ethvert tonesprang er å koble det til de to første tonene i en uforglemmelig melodi. Her er jukselappen din for oppadgående intervaller:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten sekund (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Haisommer-temaet / Den rosa panteren</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Stor sekund (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Fader Jakob</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten ters (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Stor ters (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvart (P4)</strong>
+              <span>Harry Potter / Brudekoret</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritonus (TT)</strong>
+              <span>The Simpsons («The Simp-sons») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvint (P5)</strong>
+              <span>Star Wars / Blinke, blinke stjernelill</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Stor sekst (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren oktav (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Lytt</button>
           </div>
         </div>
       </div>

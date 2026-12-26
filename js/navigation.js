@@ -197,7 +197,7 @@ function openAboutLegal(kind = "privacy") {
     const el = document.getElementById(id);
     if (el) el.textContent = text || "";
   };
-  setText("aboutLegalBackBtn", `← ${tr("Zurück", "Back", { fr: "Retour", es: "Volver", it: "Indietro", nl: "Terug", pl: "Wstecz", tr: "Geri", uk: "Назад", ur: "واپس", ar: "رجوع", sv: "Tillbaka" })}`);
+  setText("aboutLegalBackBtn", `← ${tr("Zurück", "Back", { fr: "Retour", es: "Volver", it: "Indietro", nl: "Terug", no: "Tilbake", pl: "Wstecz", tr: "Geri", uk: "Назад", ur: "واپس", ar: "رجوع", sv: "Tillbaka" })}`);
   setText("aboutLegalTitle", doc.title);
   setText("aboutLegalMeta", doc.updated);
   const draftEl = document.getElementById("aboutLegalDraft");
@@ -229,7 +229,7 @@ function openAboutLegal(kind = "privacy") {
   const baseUrl = doc.onlineUrl || (kind === "privacy" && typeof LAUSCHER_PRIVACY_URL === "string" ? LAUSCHER_PRIVACY_URL : "");
   if (onlineLink && baseUrl) {
     onlineLink.href = doc.lang === "en" ? `${baseUrl}?lang=en` : baseUrl;
-    onlineLink.textContent = `${tr("Online-Fassung öffnen", "Open online version", { fr: "Ouvrir la version en ligne", es: "Abrir la versión en línea", it: "Apri la versione online", nl: "Online versie openen", pl: "Otwórz wersję online", tr: "Çevrimiçi sürümü aç", uk: "Відкрити онлайн-версію", ur: "آن لائن ورژن کھولیں", ar: "فتح النسخة عبر الإنترنت", sv: "Öppna onlineversionen" })} ↗`;
+    onlineLink.textContent = `${tr("Online-Fassung öffnen", "Open online version", { fr: "Ouvrir la version en ligne", es: "Abrir la versión en línea", it: "Apri la versione online", nl: "Online versie openen", no: "Åpne nettversjon", pl: "Otwórz wersję online", tr: "Çevrimiçi sürümü aç", uk: "Відкрити онлайн-версію", ur: "آن لائن ورژن کھولیں", ar: "فتح النسخة عبر الإنترنت", sv: "Öppna onlineversionen" })} ↗`;
     onlineRow?.classList.remove("hidden");
   } else {
     onlineRow?.classList.add("hidden");
@@ -335,6 +335,7 @@ function buildContactMailUrl() {
     fr: "Lauscher – Message",
     es: "Lauscher – Mensaje",
     it: "Lauscher – Messaggio", nl: "Lauscher – Bericht",
+    no: "Lauscher – Melding",
     pl: "Lauscher – Wiadomość",
     tr: "Lauscher – Mesaj",
     uk: "Lauscher – Повідомлення",
@@ -342,14 +343,14 @@ function buildContactMailUrl() {
     ar: "Lauscher – رسالة",
     sv: "Lauscher – Meddelande"
   });
-  const greeting = tr("Hallo,", "Hi,", { fr: "Bonjour,", es: "Hola:", it: "Ciao,", nl: "Hallo,", pl: "Cześć,", tr: "Merhaba,", uk: "Привіт,", ur: "السلام علیکم،", ar: "مرحباً،", sv: "Hej," });
+  const greeting = tr("Hallo,", "Hi,", { fr: "Bonjour,", es: "Hola:", it: "Ciao,", nl: "Hallo,", no: "Hei,", pl: "Cześć,", tr: "Merhaba,", uk: "Привіт,", ur: "السلام علیکم،", ar: "مرحباً،", sv: "Hej," });
   const isNativeApp = Boolean(getCapacitorNativePlugin("App"));
   const isIosApp = isNativeApp && window.Capacitor?.getPlatform?.() === "ios";
   const platform = isIosApp
-    ? tr("iOS-App", "iOS app", { fr: "Application iOS", es: "App de iOS", it: "App iOS", nl: "iOS-app", pl: "Aplikacja iOS", tr: "iOS uygulaması", uk: "iOS-застосунок", ur: "iOS ایپ", ar: "تطبيق iOS", sv: "iOS-app" })
+    ? tr("iOS-App", "iOS app", { fr: "Application iOS", es: "App de iOS", it: "App iOS", nl: "iOS-app", no: "iOS-app", pl: "Aplikacja iOS", tr: "iOS uygulaması", uk: "iOS-застосунок", ur: "iOS ایپ", ar: "تطبيق iOS", sv: "iOS-app" })
     : isNativeApp
-    ? tr("Android-App", "Android app", { fr: "Application Android", es: "App de Android", it: "App Android", nl: "Android-app", pl: "Aplikacja Android", tr: "Android uygulaması", uk: "Android-застосунок", ur: "اینڈرائیڈ ایپ", ar: "تطبيق أندرويد", sv: "Android-app" })
-    : tr("Browser", "Browser", { fr: "Navigateur", es: "Navegador", it: "Browser", nl: "Browser", pl: "Przeglądarka", tr: "Tarayıcı", uk: "Браузер", ur: "براؤزر", ar: "المتصفح", sv: "Webbläsare" });
+    ? tr("Android-App", "Android app", { fr: "Application Android", es: "App de Android", it: "App Android", nl: "Android-app", no: "Android-app", pl: "Aplikacja Android", tr: "Android uygulaması", uk: "Android-застосунок", ur: "اینڈرائیڈ ایپ", ar: "تطبيق أندرويد", sv: "Android-app" })
+    : tr("Browser", "Browser", { fr: "Navigateur", es: "Navegador", it: "Browser", nl: "Browser", no: "Nettleser", pl: "Przeglądarka", tr: "Tarayıcı", uk: "Браузер", ur: "براؤزر", ar: "المتصفح", sv: "Webbläsare" });
   const version = getAppVersionLabel();
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const infoLine = [version ? `Lauscher ${version}` : "Lauscher", platform, lang.toUpperCase()].join(" · ");
@@ -378,6 +379,7 @@ function showContactFallback() {
         fr: "Si aucune application de messagerie ne s’est ouverte, écris simplement à :",
         es: "Si no se ha abierto ninguna app de correo, escribe a:",
         it: "Se non si è aperta nessuna app di posta, scrivi semplicemente a:", nl: "Als er geen e-mailapp is geopend, schrijf dan gewoon naar:",
+        no: "Hvis ingen e-postapp åpnet seg, skriv bare til:",
         pl: "Jeśli nie otworzyła się aplikacja pocztowa, napisz po prostu na:",
         tr: "E-posta uygulaması açılmadıysa doğrudan şu adrese yaz:",
         uk: "Якщо поштовий застосунок не відкрився, просто напиши на:",
@@ -409,11 +411,11 @@ function showAboutCopyFallback({ message = "", value = "", kind = "address" } = 
 
 function getCopyContactLabel(copied, kind = "address") {
   if (copied) {
-    return tr("✓ Kopiert", "✓ Copied", { fr: "✓ Copié", es: "✓ Copiado", it: "✓ Copiato", nl: "✓ Gekopieerd", pl: "✓ Skopiowano", tr: "✓ Kopyalandı", uk: "✓ Скопійовано", ur: "✓ کاپی ہو گیا", ar: "✓ تم النسخ", sv: "✓ Kopierat" });
+    return tr("✓ Kopiert", "✓ Copied", { fr: "✓ Copié", es: "✓ Copiado", it: "✓ Copiato", nl: "✓ Gekopieerd", no: "✓ Kopiert", pl: "✓ Skopiowano", tr: "✓ Kopyalandı", uk: "✓ Скопійовано", ur: "✓ کاپی ہو گیا", ar: "✓ تم النسخ", sv: "✓ Kopierat" });
   }
   return kind === "link"
-    ? tr("Link kopieren", "Copy link", { fr: "Copier le lien", es: "Copiar enlace", it: "Copia link", nl: "Link kopiëren", pl: "Kopiuj link", tr: "Bağlantıyı kopyala", uk: "Копіювати посилання", ur: "لنک کاپی کریں", ar: "نسخ الرابط", sv: "Kopiera länk" })
-    : tr("Adresse kopieren", "Copy address", { fr: "Copier l’adresse", es: "Copiar dirección", it: "Copia indirizzo", nl: "Adres kopiëren", pl: "Kopiuj adres", tr: "Adresi kopyala", uk: "Копіювати адресу", ur: "پتہ کاپی کریں", ar: "نسخ العنوان", sv: "Kopiera adressen" });
+    ? tr("Link kopieren", "Copy link", { fr: "Copier le lien", es: "Copiar enlace", it: "Copia link", nl: "Link kopiëren", no: "Kopier lenke", pl: "Kopiuj link", tr: "Bağlantıyı kopyala", uk: "Копіювати посилання", ur: "لنک کاپی کریں", ar: "نسخ الرابط", sv: "Kopiera länk" })
+    : tr("Adresse kopieren", "Copy address", { fr: "Copier l’adresse", es: "Copiar dirección", it: "Copia indirizzo", nl: "Adres kopiëren", no: "Kopier adresse", pl: "Kopiuj adres", tr: "Adresi kopyala", uk: "Копіювати адресу", ur: "پتہ کاپی کریں", ar: "نسخ العنوان", sv: "Kopiera adressen" });
 }
 
 async function copyTextToClipboard(value, selectEl = null) {
@@ -463,6 +465,7 @@ function getShareLauscherText() {
       fr: "Lauscher – un entraînement de l’oreille au calme, sans pub ni pistage. L’application Android est ici :",
       es: "Lauscher: entrenamiento auditivo tranquilo, sin anuncios ni rastreo. Aquí tienes la app para Android:",
       it: "Lauscher – allenamento dell’orecchio in tranquillità, senza pubblicità né tracciamento. Ecco l’app Android:", nl: "Lauscher – rustige gehoortraining zonder reclame en tracking. Hier vind je de Android-app:",
+      no: "Lauscher – rolig hørelære uten reklame og sporing. Her finner du Android-appen:",
       pl: "Lauscher – spokojny trening słuchu bez reklam i śledzenia. Aplikacja na Androida jest tutaj:",
       tr: "Lauscher – reklamsız ve izlemesiz, sakin kulak eğitimi. Android uygulamasını burada bulabilirsin:",
       uk: "Lauscher – спокійне тренування слуху без реклами й стеження. Застосунок для Android тут:",
@@ -480,7 +483,7 @@ function renderAboutShareTargets(text, url) {
   const message = `${text} ${url}`;
   const mail = document.getElementById("aboutShareMail");
   if (mail) {
-    mail.textContent = tr("E-Mail", "Email", { fr: "E-mail", es: "Correo", it: "E-mail", nl: "E-mail", pl: "E-mail", tr: "E-posta", uk: "Ел. пошта", ur: "ای میل", ar: "البريد الإلكتروني", sv: "E-post" });
+    mail.textContent = tr("E-Mail", "Email", { fr: "E-mail", es: "Correo", it: "E-mail", nl: "E-mail", no: "E-post", pl: "E-mail", tr: "E-posta", uk: "Ел. пошта", ur: "ای میل", ar: "البريد الإلكتروني", sv: "E-post" });
     mail.href = `mailto:?subject=${encodeURIComponent("Lauscher")}&body=${encodeURIComponent(message)}`;
     mail.removeAttribute("target");
   }
@@ -497,7 +500,7 @@ async function shareLauscherApp() {
   const sharePlugin = getCapacitorNativePlugin("Share");
   try {
     if (sharePlugin) {
-      await sharePlugin.share({ title, text, url: LAUSCHER_SHARE_URL, dialogTitle: tr("Lauscher teilen", "Share Lauscher", { fr: "Partager Lauscher", es: "Compartir Lauscher", it: "Condividi Lauscher", nl: "Lauscher delen", pl: "Udostępnij Lauscher", tr: "Lauscher'ı paylaş", uk: "Поділитися Lauscher", ur: "Lauscher شیئر کریں", ar: "مشاركة Lauscher", sv: "Dela Lauscher" }) });
+      await sharePlugin.share({ title, text, url: LAUSCHER_SHARE_URL, dialogTitle: tr("Lauscher teilen", "Share Lauscher", { fr: "Partager Lauscher", es: "Compartir Lauscher", it: "Condividi Lauscher", nl: "Lauscher delen", no: "Del Lauscher", pl: "Udostępnij Lauscher", tr: "Lauscher'ı paylaş", uk: "Поділитися Lauscher", ur: "Lauscher شیئر کریں", ar: "مشاركة Lauscher", sv: "Dela Lauscher" }) });
       return;
     }
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
@@ -510,7 +513,7 @@ async function shareLauscherApp() {
   // Kein Teilen-Menü (z. B. Desktop-Browser): Link kopieren und anzeigen
   const copied = await copyTextToClipboard(LAUSCHER_SHARE_URL);
   if (copied) {
-    showAppToast(`✓ ${tr("Link zu Lauscher kopiert", "Link to Lauscher copied", { fr: "Lien vers Lauscher copié", es: "Enlace a Lauscher copiado", it: "Link di Lauscher copiato", nl: "Link naar Lauscher gekopieerd", pl: "Skopiowano link do Lauscher", tr: "Lauscher bağlantısı kopyalandı", uk: "Посилання на Lauscher скопійовано", ur: "Lauscher کا لنک کاپی ہو گیا", ar: "تم نسخ رابط Lauscher", sv: "Länken till Lauscher har kopierats" })}`, "success");
+    showAppToast(`✓ ${tr("Link zu Lauscher kopiert", "Link to Lauscher copied", { fr: "Lien vers Lauscher copié", es: "Enlace a Lauscher copiado", it: "Link di Lauscher copiato", nl: "Link naar Lauscher gekopieerd", no: "Lenke til Lauscher kopiert", pl: "Skopiowano link do Lauscher", tr: "Lauscher bağlantısı kopyalandı", uk: "Посилання на Lauscher скопійовано", ur: "Lauscher کا لنک کاپی ہو گیا", ar: "تم نسخ رابط Lauscher", sv: "Länken till Lauscher har kopierats" })}`, "success");
   }
   showAboutCopyFallback({
     message: tr(
@@ -520,6 +523,7 @@ async function shareLauscherApp() {
         fr: "Ton appareil ne propose pas de fenêtre de partage ici. Envoie le lien directement ou copie-le :",
         es: "Tu dispositivo no ofrece aquí una ventana para compartir. Envía el enlace directamente o cópialo:",
         it: "Il tuo dispositivo non offre qui una finestra di condivisione. Invia direttamente il link o copialo:", nl: "Je apparaat ondersteunt hier geen deelvenster. Stuur de link rechtstreeks door of kopieer hem:",
+        no: "Enheten din støtter ikke delingsmeny her. Send lenken direkte eller kopier den:",
         pl: "Twoje urządzenie nie oferuje tu okna udostępniania. Wyślij link bezpośrednio albo go skopiuj:",
         tr: "Cihazın burada bir paylaşım penceresi sunmuyor. Bağlantıyı doğrudan gönder veya kopyala:",
         uk: "Твій пристрій тут не пропонує вікна «Поділитися». Надішли посилання напряму або скопіюй його:",
@@ -551,6 +555,7 @@ function openSupportPage() {
         fr: "Si la page de soutien ne s’est pas ouverte automatiquement, tu la trouveras ici :",
         es: "Si la página de apoyo no se abrió automáticamente, la encontrarás aquí:",
         it: "Se la pagina di supporto non si è aperta automaticamente, la trovi qui:", nl: "Als de supportpagina niet automatisch is geopend, vind je die hier:",
+        no: "Hvis støttesiden ikke åpnet seg automatisk, finner du den her:",
         pl: "Jeśli strona wsparcia nie otworzyła się automatycznie, znajdziesz ją tutaj:",
         tr: "Destek sayfası otomatik olarak açılmadıysa burada bulabilirsin:",
         uk: "Якщо сторінка підтримки не відкрилася автоматично, її можна знайти тут:",
@@ -582,6 +587,7 @@ function openWebVersionPage() {
         fr: "Si la version web ne s’est pas ouverte automatiquement, tu la trouveras ici :",
         es: "Si la versión web no se abrió automáticamente, la encontrarás aquí:",
         it: "Se la versione web non si è aperta automaticamente, la trovi qui:", nl: "Als de webversie niet automatisch is geopend, vind je die hier:",
+        no: "Hvis nettversjonen ikke åpnet seg automatisk, finner du den her:",
         pl: "Jeśli wersja przeglądarkowa nie otworzyła się automatycznie, znajdziesz ją tutaj:",
         tr: "Web sürümü otomatik olarak açılmadıysa burada bulabilirsin:",
         uk: "Якщо вебверсія не відкрилася автоматично, її можна знайти тут:",

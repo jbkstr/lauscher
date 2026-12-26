@@ -389,6 +389,135 @@ registerRenderers("vocals", {
     </article>
   `;
 },
+  no: function renderVocalsReferenceHTML_NO() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Menneskestemmen</span>
+        <span class="k-ratio-chip">Det første instrumentet</span>
+      </div>
+      <h4>Hvordan menneskestemmen lager lyd</h4>
+      <p>Stemmen din samler tre mekanisk-akustiske systemer i ett levende instrument. I motsetning til en gitar eller fløyte endrer «resonanskassen» form på millisekunder – og former samtidig tonehøyde, volum, overtonerikdom samt vokaler og konsonanter.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Kraftkilden (pust &amp; pustestøtte)</strong>
+          Når du puster inn, senker <em>mellomgulvet</em> seg mykt for å gi plass til lungene. Under sang styrer mage- og ribbeinsmusklene et jevnt <em>subglottisk lufttrykk</em> («pustestøtte») i stedet for å klemme igjen halsen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Svingningskilden (strupehode &amp; stemmebånd)</strong>
+          Inni strupehodet spennes to elastiske <em>stemmebånd</em>. Luftstrømmen trekker dem mykt sammen og åpner dem i pulser (100–1 000 ganger i sekundet via <em>Bernoulli-effekten</em>), noe som skaper en rå, overtonerik grunnklang.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Resonatoren (ansatsrør &amp; formanter)</strong>
+          Svelg, munn- og nesehule filtrerer denne grunnklangen. Ved å flytte tunge, kjeve, lepper og bløt gane forskyves akustiske resonanstopper kalt <em>formanter</em> – slik blir en varm «O» til en lys «I».
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Sangerformanten (~3 000 Hz)</strong>
+          Ved å utvide nedre del av svelget samler skolerte klassiske sangere ekstra akustisk energi rundt 2,8–3,2 kHz – akkurat der et orkesters spekter faller – så én uforsterket operastemme bærer uanstrengt over 80 instrumenter!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Hør korakkord på vokaler</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registre &amp; teknikker</span>
+        <span class="k-ratio-chip">Stemmefarger</span>
+      </div>
+      <h4>Stemmeregistre &amp; sangteknikker</h4>
+      <p>Avhengig av hvilke muskler i strupehodet som jobber, og om hele stemmebåndsmassen svinger eller bare de tynne ytterkantene, forvandler stemmen seg fullstendig:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Bryststemme (modalt register, M1)</strong>
+          Hele muskelmassen i stemmebåndene svinger med. Det gir en varm, kraftfull, overtonerik klang – vårt naturlige taleregister og den stødige basen i dypt og midtre leie.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Hodestemme &amp; falsett (M2)</strong>
+          Stemmebåndene strekkes og blir tynnere, så mest de fine ytterkantene svinger. Det gir en lettere, fløyteaktig, svevende klang (en sammenhengende lyrisk hodestemme eller en tydelig luftig <em>falsett</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Blandingsstemme (Mix / Voix mixte)</strong>
+          Bygger en smidig bro over den vokale <em>passaggio</em> (registerovergangen). Balansert muskelbruk holder klangfargen sammenhengende fra bunn til topp uten brått knekk.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, musikal, gospel)</strong>
+          Tar med seg bryststemmens kraftfulle fylde opp i høyden med energisk pustestøtte og klar vokalforming – en direkte, sterk klang, vanligvis opp til rundt D5–F5 (kvinner) eller A4–C5 (menn).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          En avspent, naturlig periodisk svingning i tonehøyde og volum rundt 5–7 Hz. Gir varme til lange toner og hjelper en solostemme å skille seg klart ut i et ensemble.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; overtonesang</strong>
+          Jazz-<em>scat</em> etterligner blåsersoloer med rytmiske stavelser («shoo-be-doo»). I <em>overtonesang (strupesang)</em> forsterker en presis tungeposisjon én enkelt overtone over en grunntone, så to toner klinger samtidig!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Korsats (SATB)</span>
+        <span class="k-ratio-chip">Stemmegrupper &amp; stemmeomfang</span>
+      </div>
+      <h4>I koret: SATB-stemmegrupper &amp; stemmeomfang</h4>
+      <p>Blandede kor verden over følger <strong>SATB</strong>-inndelingen – oppkalt ovenfra og ned etter de fire hovedstemmene. Store symfoniske kor deler ofte hver stemme videre i Divisi I (høyere) og II (lavere), som gir åtte stemmer: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sopran (S) • Vanlig omfang C4–C6</strong>
+          Den lyseste kvinne- eller barnestemmen. Bærer oftest hovedmelodien, de øverste harmoniene og gir akkordene krystallklar glans.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • Vanlig omfang F3–E5</strong>
+          Den dypere kvinnestemmen (eller kontratenorstemme). Skaper varme mellomstemmer (terser, septimer, rike forholdninger) tett under melodien.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • Vanlig omfang C3–A4</strong>
+          Den lyse mannsstemmen (ofte notert i diskantnøkkel, klingende én oktav lavere!). Binder over- og understemmer sammen med lyriske motmelodier eller strålende høye toner.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bass (B) • Vanlig omfang E2–E4</strong>
+          Den dypeste mannsstemmen og det akustiske fundamentet i koret. Bassene legger den harmoniske grunntonen – når bassene sitter rent, faller resten av akkorden på plass av seg selv.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosopran, baryton &amp; kontratenor</strong>
+          Tre viktige mellomstemmer: <em>mezzo</em> (A3–A5, rik bro mellom sopran og alt), <em>baryton</em> (G2–G4, den vanligste mannsstemmen) og <em>kontratenor</em> (mannlig altleie med skolert falsett-/hoderesonans).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Andre ensembleformer</strong>
+          <em>Dame- og barnekor (SSAA)</em> og <em>mannskor (TTBB / barbershop)</em> stabler stemmer i tette harmonier fulle av overtoneklang. Moderne <em>a cappella-grupper</em> legger til vokalperkusjon (beatboxing) i stedet for trommesett.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Omfang sopran</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Omfang alt</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Omfang tenor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fundament bass</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonasjon &amp; lytting</span>
+        <span class="k-ratio-chip">Ren stemming</span>
+      </div>
+      <h4>Hvorfor et a cappella-kor kan låte renere enn et piano</h4>
+      <p>Pianoer er stemt i <strong>12-toners likesvevende stemming</strong>: de store tersene ligger omtrent 14 cent for høyt (nesten en sjuendedels halvtone) for at alle tolv tonearter skal fungere. Sangere er ikke låst til faste bånd eller hammere.</p>
+      <p>Uten akkompagnement tilpasser gode korstemmer seg intuitivt til rene <strong>naturstemte frekvensforhold</strong> (2:1 ren oktav, 3:2 ren kvint, 5:4 stor ters). Så snart en stor ters klikker på plass uten sveving, forsterker felles overtoner hverandre – og hele akkorden blomstrer plutselig fyldigere og klarere opp («barbershop ring»).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Bygg opp stemme for stemme (bass → sop)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Fullt SATB-korakkord</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Åpne 5-min. stemmeoppvarming</button>
+      </div>
+    </article>
+  `;
+},
   fr: function renderVocalsReferenceHTML_FR() {
   return `
     <article class="knowledge-card">

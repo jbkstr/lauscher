@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "es": "Instrucciones • Cadencias",
     "it": "Istruzioni • Cadenze",
     "nl": "Uitleg • Cadensen",
+    "no": "Slik fungerer det • Kadenser",
     "pl": "Instrukcja • Kadencje",
     "tr": "Rehber • Kadanslar",
     "uk": "Як це працює • Каданси",
@@ -24,6 +25,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "es": "Cómo funciona el entrenamiento de cadencias",
     "it": "Come funziona l’allenamento sulle cadenze",
     "nl": "Zo werkt de cadenstraining",
+    "no": "Slik fungerer kadenstreningen",
     "pl": "Jak działają ćwiczenia z kadencji",
     "tr": "Kadans çalışması nasıl işler?",
     "uk": "Як влаштовані вправи на каданси",
@@ -38,6 +40,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "es": "En lugar de adivinar acordes fuera de contexto, escuchas una progresión completa de cuatro compases, en <strong>mayor</strong> y en <strong>menor</strong>, e identificas la función que falta en el signo de interrogación. También practicas tipos de cadencia, modulaciones, progresiones de jazz y dictados.",
     "it": "Invece di indovinare accordi fuori contesto, ascolti un’intera progressione di quattro battute — in <strong>maggiore</strong> e in <strong>minore</strong> — e riconosci la funzione mancante sul punto interrogativo. Ti eserciti anche con tipi di cadenza, modulazioni, progressioni jazz e dettati.",
     "nl": "In plaats van losse akkoorden te raden, hoor je hier een complete akkoordprogressie van vier maten in context — zowel in <strong>majeur</strong> als in <strong>mineur</strong> — en bepaal je de ontbrekende harmonische functie bij het vraagteken. Daarnaast oefen je cadenssluitingen, modulaties, jazzprogressies en dictees.",
+    "no": "I stedet for å gjette isolerte akkorder hører du en hel firetakters progresjon i sammenheng – i både <strong>dur</strong> og <strong>moll</strong> – og kjenner igjen den manglende harmoniske funksjonen ved spørsmålstegnet. Du øver også kadensavslutninger, modulasjoner, jazzprogresjoner og diktat.",
     "pl": "Zamiast zgadywać pojedyncze akordy w próżni, słyszysz pełny czterotaktowy przebieg ustanawiający tonację — w <strong>dur</strong> i w <strong>moll</strong> — i rozpoznajesz funkcję pod znakiem zapytania. Ćwiczysz też rodzaje kadencji, modulacje, progresje jazzowe i dyktanda.",
     "tr": "Akorları bağlamından kopuk tahmin etmek yerine, hem <strong>majör</strong> hem <strong>minör</strong> tonlarda dört ölçülük tam bir yürüyüş dinler ve soru işareti olan yerdeki eksik işlevi tanırsın. Kadans türlerini, modülasyonları, caz yürüyüşlerini ve dikteleri de çalışırsın.",
     "uk": "Замість вгадування ізольованих акордів ти чуєш цілий чотиритактовий зворот у контексті — в <strong>мажорі</strong> та <strong>мінорі</strong> — і визначаєш функцію під знаком питання. Також вправляєш види кадансів, модуляції, джазові послідовності й диктанти.",
@@ -350,6 +353,57 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <div class="article-highlight-box">
         <h4>Bediening, Alleen luisteren &amp; toets</h4>
         <p>Boven het oefenveld pas je altijd <strong>Toonsoort</strong> en <strong>Tempo (BPM)</strong> aan. Daaronder geven <strong>Tonica (I)</strong> / <strong>Tonica (i)</strong> en <strong>Akkoord opnieuw</strong> je gehoor houvast; onderaan herhaalt <strong>Loop</strong> doorlopend en speelt en toont <strong>Alleen luisteren</strong> de oplossingen automatisch. Na een fout spelen <strong>Jouw keuze</strong> en <strong>Gezocht</strong> beide akkoorden ter vergelijking, en speelt <strong>Basnoot horen</strong> alleen de bas. Het <strong>Categorie-examen</strong> geeft je één poging per vraag.</p>
+      </div>
+    `,
+    no: `
+      <h3>Finne den manglende akkorden (dur og moll)</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Dur • Siste akkord mangler</h5>
+          <p>Takt 1–3 er synlige og etablerer durtonearten. Du hører alle fire taktene og bestemmer den manglende akkorden for <strong>takt 4</strong>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Dur • Tilfeldig takt (1–4)</h5>
+          <p>Spørsmålstegnet flytter seg tilfeldig til takt 1, 2, 3 eller 4. Selv når takt 1 er skjult, blir det alltid stående en synlig tonika (<strong>I</strong>) som støtte.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Moll • Siste akkord mangler</h5>
+          <p>De samme lytteoppgavene i ekte molltonearter (f.eks. <code>i–iv–V</code>): Hør tre takter med kontekst og velg den manglende mollfunksjonen i <strong>takt 4</strong>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Moll • Tilfeldig takt (1–4)</h5>
+          <p>Spørsmålstegnet står et sted i takt 1–4; for trygg orientering blir det alltid minst én synlig molltonika (<strong>i</strong>) stående i notesystemet.</p>
+        </div>
+      </div>
+
+      <h3>Vanskelighetsgrader (dur og moll)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – Grunnleggende (I–V / i–V):</strong> De fire grunnpilarene: i dur <code>I, IV, V, vi</code>, i moll <code>i, iv, V, VI</code>.</li>
+        <li><strong>Nivå 2 – Diatonisk (ii–vi / ii°–VII):</strong> Alle skalaegne trinn (i dur inkludert <code>ii</code> og <code>iii</code>; i moll inkludert <code>ii°, III, v, V, VII</code>).</li>
+        <li><strong>Nivå 3 – Utvidet (V/V / N6):</strong> I tillegg til <code>V7</code> og bidominanten <code>V/V</code> dukker neapolitaneren <code>N6</code> opp i moll.</li>
+        <li><strong>Nivå 4 – Jazz og tritonus (♭II7 / iiø7):</strong> Fullt omfang helt opp til tritonussubstitusjon <code>♭II7</code> samt moll-<code>ii–V</code> (<code>iiø7</code>).</li>
+        <li><strong>Nivå 5 – Omvendinger (I⁶, I⁶₄–V, V⁶₅ …):</strong> Bestem akkord <em>og</em> stilling: sekstakkorder (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), kvintsekstakkorder (<code>ii⁶₅</code>, <code>V⁶₅</code>) og kvartsekstforholdningen <code>I⁶₄</code> før dominanten – i firstemmig sats med ført basstemme (moll: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
+      </ul>
+
+      <h3>Gjenkjenne kadenser (slutninger)</h3>
+      <p>Her er takt 3 og 4 skjult. Du bestemmer <strong>hvordan frasen slutter</strong>. <strong>Helkadens</strong> (<code>V → I</code>, fremme i mål), <strong>halvkadens</strong> (<code>… → V</code>, åpen), <strong>skuffende kadens</strong> (<code>V → vi</code> eller <code>V → VI</code>, overraskende) og <strong>plagalkadens</strong> (<code>IV → I</code> eller <code>iv → i</code>, som et «amen»). Nivå 1 starter med hel- og halvkadens, mens nivå 4 blander alle fire med omvendinger og kvartsekstforholdning. I moll klinger alltid durdominanten med leietone.</p>
+
+      <h3>Gjenkjenne modulasjon</h3>
+      <p>Fire akkorder befester utgangstonearten. Fire til fører til en ny toneart. Fra C-dur fører dominanten til G-dur, subdominanten til F-dur og parallellen til a-moll. Fra a-moll er målene e-moll, d-moll og C-dur. De to siste akkordene bekrefter den nye tonikaen.</p>
+
+      <h3>Flere øvelser</h3>
+      <ul class="article-steps-list">
+        <li><strong>Kadens og akkorder:</strong> Etter tonika hører du slutningen. Bestem først kadenstypen, deretter akkordene.</li>
+        <li><strong>Jazzprogresjoner:</strong> Hør tonika og deretter akkordrekken. Fyll inn de manglende akkordene, fra <code>ii–V–I</code> til tritonussubstitusjon.</li>
+        <li><strong>Akkordrekke-diktat:</strong> Noter firstemmige akkordrekker. I starten holder det med symbolene, senere kommer stilling, bass og overstemme i tillegg.</li>
+      </ul>
+
+      <h3>Trinn eller funksjoner?</h3>
+      <p>Over nivålisten (eller i innstillingene under «Akkordbetegnelse») veksler du mellom romertallstrinn (<code>I – IV – V</code>) og funksjonssymboler (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, i moll <code>t – s – D</code>). Et senket tall angir basstonen (<code>T₃</code> = ters i bassen). Fremgangen din forblir uendret.</p>
+
+      <div class="article-highlight-box">
+        <h4>Styring, Bare lytt og prøve</h4>
+        <p>Øverst i oppgavefeltet velger du <strong>Toneart</strong> og <strong>Tempo (BPM)</strong>. Nedenfor gir <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> og <strong>Akkord på nytt</strong> deg trygg støtte; til venstre slår <strong>Loop-knappen</strong> på gjentakelse, og til høyre starter <strong>Bare lytt</strong> automatisk gjennomspilling. Etter en feil kan du med <strong>Ditt valg</strong> og <strong>Fasit</strong> høre begge akkordene sammenlignet, og <strong>Hør basstone</strong> spiller bare bassen. I <strong>kategoriprøven</strong> har du ett forsøk per spørsmål.</p>
       </div>
     `,
     pl: `

@@ -14,7 +14,8 @@ registerColocatedPhrases({
     tr: "Aralıkları tuttur",
     ar: "أصب الفواصل بصوتك",
     nl: "Intervallen zingen",
-    sv: "Träffa intervall"
+    sv: "Träffa intervall",
+    no: "Syng intervaller"
   },
   "Stufen treffen": {
     fr: "Chanter les degrés",
@@ -26,7 +27,8 @@ registerColocatedPhrases({
     tr: "Dereceleri tuttur",
     ar: "أصب الدرجات بصوتك",
     nl: "Trappen zingen",
-    sv: "Träffa skalsteg"
+    sv: "Träffa skalsteg",
+    no: "Syng trinn"
   },
   "Der Ausgangston erklingt, du singst das angezeigte Intervall – Lauscher hört über das Mikrofon zu und sagt dir, ob du getroffen hast.": {
     fr: "La note de départ retentit, tu chantes l'intervalle affiché – Lauscher écoute par le micro et te dit si tu l'as atteint.",
@@ -38,7 +40,8 @@ registerColocatedPhrases({
     tr: "Başlangıç sesi çalar, gösterilen aralığı söylersin – Lauscher mikrofonla dinler ve tutturup tutturmadığını söyler.",
     ar: "تُعزف النغمة الابتدائية، ثم تغني الفاصل المعروض – يستمع Lauscher عبر الميكروفون ويخبرك إن أصبت.",
     nl: "De begintoon klinkt, jij zingt het getoonde interval – Lauscher luistert via de microfoon mee en vertelt of je goed zit.",
-    sv: "Grundtonen klingar och du sjunger det visade intervallet. Lauscher lyssnar via mikrofonen och visar om du träffade."
+    sv: "Grundtonen klingar och du sjunger det visade intervallet. Lauscher lyssnar via mikrofonen och visar om du träffade.",
+    no: "Utgangstonen klinger, du synger det viste intervallet – Lauscher lytter gjennom mikrofonen og forteller deg om du traff."
   },
   "9 Stufen • mit Mikrofon": {
     fr: "9 niveaux • avec micro",
@@ -50,7 +53,8 @@ registerColocatedPhrases({
     tr: "9 seviye • mikrofonla",
     ar: "9 مستويات • مع الميكروفون",
     nl: "9 niveaus • met microfoon",
-    sv: "9 nivåer • med mikrofon"
+    sv: "9 nivåer • med mikrofon",
+    no: "9 trinn • med mikrofon"
   },
   "6 Stufen • mit Mikrofon": {
     fr: "6 niveaux • avec micro",
@@ -62,7 +66,8 @@ registerColocatedPhrases({
     tr: "6 seviye • mikrofonla",
     ar: "6 مستويات • مع الميكروفون",
     nl: "6 niveaus • met microfoon",
-    sv: "6 nivåer • med mikrofon"
+    sv: "6 nivåer • med mikrofon",
+    no: "6 trinn • med mikrofon"
   },
   "Richtung:": {
     fr: "Direction :",
@@ -74,7 +79,8 @@ registerColocatedPhrases({
     tr: "Yön:",
     ar: "الاتجاه:",
     nl: "Richting:",
-    sv: "Riktning:"
+    sv: "Riktning:",
+    no: "Retning:"
   },
   "Eine Kadenz stellt die Tonart ein, dann singst du die angezeigte Stufe – Lauscher hört über das Mikrofon zu.": {
     fr: "Une cadence installe la tonalité, puis tu chantes le degré affiché – Lauscher écoute par le micro.",
@@ -86,7 +92,8 @@ registerColocatedPhrases({
     tr: "Bir kadans tonu belirler, sonra gösterilen dereceyi söylersin – Lauscher mikrofonla dinler.",
     ar: "تحدد القفلة المقام، ثم تغني الدرجة المعروضة – يستمع Lauscher عبر الميكروفون.",
     nl: "Een cadens bepaalt de toonsoort, daarna zing je de getoonde trap – Lauscher luistert via de microfoon mee.",
-    sv: "En kadens anger tonarten och sedan sjunger du det visade skalsteget. Lauscher lyssnar via mikrofonen."
+    sv: "En kadens anger tonarten och sedan sjunger du det visade skalsteget. Lauscher lyssnar via mikrofonen.",
+    no: "En kadens setter tonearten, så synger du det viste trinnet – Lauscher lytter gjennom mikrofonen."
   },
   "Stufe 1: Dreiklang": {
     fr: "Niveau 1 : accord parfait",
@@ -98,7 +105,8 @@ registerColocatedPhrases({
     tr: "Seviye 1: Üçlü akor",
     ar: "المستوى 1: الثلاثي",
     nl: "Niveau 1: Drieklank",
-    sv: "Nivå 1: Treklang"
+    sv: "Nivå 1: Treklang",
+    no: "Trinn 1: Treklang"
   },
   "Stufe 2: Untere Hälfte": {
     fr: "Niveau 2 : moitié inférieure",
@@ -110,7 +118,8 @@ registerColocatedPhrases({
     tr: "Seviye 2: Alt yarı",
     ar: "المستوى 2: النصف السفلي",
     nl: "Niveau 2: Onderste helft",
-    sv: "Nivå 2: Nedre halvan"
+    sv: "Nivå 2: Nedre halvan",
+    no: "Trinn 2: Nedre halvdel"
   },
   "Stufe 3: Obere Hälfte": {
     fr: "Niveau 3 : moitié supérieure",
@@ -122,7 +131,8 @@ registerColocatedPhrases({
     tr: "Seviye 3: Üst yarı",
     ar: "المستوى 3: النصف العلوي",
     nl: "Niveau 3: Bovenste helft",
-    sv: "Nivå 3: Övre halvan"
+    sv: "Nivå 3: Övre halvan",
+    no: "Trinn 3: Øvre halvdel"
   },
   "Stufe 5: Moll-Tonleiter": {
     fr: "Niveau 5 : gamme mineure",
@@ -134,7 +144,8 @@ registerColocatedPhrases({
     tr: "Seviye 5: Minör gam",
     ar: "المستوى 5: السلم الصغير",
     nl: "Niveau 5: Mineurtoonladder",
-    sv: "Nivå 5: Mollskala"
+    sv: "Nivå 5: Mollskala",
+    no: "Trinn 5: Mollskala"
   },
   "Ziel anhören": {
     fr: "Écouter la cible",
@@ -146,7 +157,8 @@ registerColocatedPhrases({
     tr: "Hedefi dinle",
     ar: "استمع إلى الهدف",
     nl: "Doel beluisteren",
-    sv: "Lyssna på måltonen"
+    sv: "Lyssna på måltonen",
+    no: "Hør mål"
   },
   "Nach einem Treffer automatisch die nächste Aufgabe vorspielen": {
     fr: "Après une réussite, jouer automatiquement la tâche suivante",
@@ -158,7 +170,8 @@ registerColocatedPhrases({
     tr: "İsabetten sonra sonraki görevi otomatik çal",
     ar: "بعد الإصابة، اعزف المهمة التالية تلقائيًا",
     nl: "Na een treffer automatisch de volgende opgave voorspelen",
-    sv: "Spela nästa uppgift automatiskt efter en träff"
+    sv: "Spela nästa uppgift automatiskt efter en träff",
+    no: "Spill av neste oppgave automatisk etter et treff"
   },
   "Nächste Aufgabe automatisch vorspielen": {
     fr: "Jouer automatiquement la tâche suivante",
@@ -170,7 +183,8 @@ registerColocatedPhrases({
     tr: "Sonraki görevi otomatik çal",
     ar: "اعزف المهمة التالية تلقائيًا",
     nl: "Volgende opgave automatisch voorspelen",
-    sv: "Spela nästa uppgift automatiskt"
+    sv: "Spela nästa uppgift automatiskt",
+    no: "Spill av neste oppgave automatisk"
   },
   "Sing {target} in der Tonart:": {
     fr: "Chante {target} dans la tonalité :",
@@ -182,7 +196,8 @@ registerColocatedPhrases({
     tr: "Tonda {target} söyle:",
     ar: "غنِّ {target} في المقام:",
     nl: "Zing {target} in de toonsoort:",
-    sv: "Sjung {target} i tonarten:"
+    sv: "Sjung {target} i tonarten:",
+    no: "Syng {target} i tonearten:"
   },
   "Sing {target} vom Ausgangston:": {
     fr: "Chante {target} depuis la note de départ :",
@@ -194,7 +209,8 @@ registerColocatedPhrases({
     tr: "Başlangıç sesinden {target} söyle:",
     ar: "غنِّ {target} من النغمة الابتدائية:",
     nl: "Zing {target} vanaf de begintoon:",
-    sv: "Sjung {target} från starttonen:"
+    sv: "Sjung {target} från starttonen:",
+    no: "Syng {target} fra utgangstonen:"
   },
   "Dein Ton": {
     fr: "Ta note",
@@ -206,7 +222,8 @@ registerColocatedPhrases({
     tr: "Senin sesin",
     ar: "نغمتك",
     nl: "Jouw toon",
-    sv: "Din ton"
+    sv: "Din ton",
+    no: "Din tone"
   },
   "Sing es!": {
     fr: "Chante-la !",
@@ -218,7 +235,8 @@ registerColocatedPhrases({
     tr: "Söyle!",
     ar: "غنِّها!",
     nl: "Zing het!",
-    sv: "Sjung den!"
+    sv: "Sjung den!",
+    no: "Syng den!"
   },
   "Ganze Dur-Tonleiter": {
     fr: "Gamme majeure complète",
@@ -230,7 +248,8 @@ registerColocatedPhrases({
     tr: "Tüm majör gam",
     ar: "السلم الكبير كاملًا",
     nl: "Volledige majeurtoonladder",
-    sv: "Hela durskalan"
+    sv: "Hela durskalan",
+    no: "Hel durskala"
   },
   "Ganze Moll-Tonleiter": {
     fr: "Gamme mineure complète",
@@ -242,7 +261,8 @@ registerColocatedPhrases({
     tr: "Tüm minör gam",
     ar: "السلم الصغير كاملًا",
     nl: "Volledige mineurtoonladder",
-    sv: "Hela mollskalan"
+    sv: "Hela mollskalan",
+    no: "Hel mollskala"
   },
   "Gemischt": {
     fr: "Mélangé",
@@ -254,7 +274,8 @@ registerColocatedPhrases({
     tr: "Karışık",
     ar: "مختلط",
     nl: "Gemengd",
-    sv: "Blandat"
+    sv: "Blandat",
+    no: "Blandet"
   },
   "MIKROFON": {
     fr: "MICRO",
@@ -266,7 +287,8 @@ registerColocatedPhrases({
     tr: "MİKROFON",
     ar: "الميكروفون",
     nl: "MICROFOON",
-    sv: "MIKROFON"
+    sv: "MIKROFON",
+    no: "MIKROFON"
   },
   "Kein Zugriff": {
     fr: "Pas d'accès",
@@ -278,7 +300,8 @@ registerColocatedPhrases({
     tr: "Erişim yok",
     ar: "لا يوجد وصول",
     nl: "Geen toegang",
-    sv: "Ingen åtkomst"
+    sv: "Ingen åtkomst",
+    no: "Ingen tilgang"
   },
   "HÖR ZU": {
     fr: "ÉCOUTE",
@@ -290,7 +313,8 @@ registerColocatedPhrases({
     tr: "DİNLE",
     ar: "استمع",
     nl: "LUISTER",
-    sv: "LYSSNA"
+    sv: "LYSSNA",
+    no: "LYTT"
   },
   "Die Kadenz legt die Tonart fest – danach erklingt Do.": {
     fr: "La cadence fixe la tonalité – ensuite, Do retentit.",
@@ -302,7 +326,8 @@ registerColocatedPhrases({
     tr: "Kadans tonu belirler – ardından Do çalar.",
     ar: "تحدد القفلة المقام – ثم تُعزف Do.",
     nl: "De cadens bepaalt de toonsoort – daarna klinkt Do.",
-    sv: "Kadensen anger tonarten – sedan hör du Do."
+    sv: "Kadensen anger tonarten – sedan hör du Do.",
+    no: "Kadensen fastsetter tonearten – deretter klinger Do."
   },
   "Merk dir den Ton – gleich bist du dran.": {
     fr: "Retiens la note – c'est bientôt ton tour.",
@@ -314,7 +339,8 @@ registerColocatedPhrases({
     tr: "Sesi aklında tut – birazdan sıra sende.",
     ar: "تذكّر النغمة – سيأتي دورك حالًا.",
     nl: "Onthoud de toon – zo meteen ben jij.",
-    sv: "Lägg tonen på minnet – snart är det din tur."
+    sv: "Lägg tonen på minnet – snart är det din tur.",
+    no: "Legg merke til tonen – straks er det din tur."
   },
   "JETZT DU": {
     fr: "À TOI",
@@ -326,7 +352,8 @@ registerColocatedPhrases({
     tr: "ŞİMDİ SEN",
     ar: "دورك الآن",
     nl: "NU JIJ",
-    sv: "DIN TUR"
+    sv: "DIN TUR",
+    no: "DIN TUR"
   },
   "Sing {target} – auf der Silbe oder auf „la“.": {
     fr: "Chante {target} – sur la syllabe ou sur « la ».",
@@ -338,7 +365,8 @@ registerColocatedPhrases({
     tr: "{target} söyle – hecesiyle ya da “la” diye.",
     ar: "غنِّ {target} – بالمقطع نفسه أو بـ«لا».",
     nl: "Zing {target} – op de lettergreep of op “la”.",
-    sv: "Sjung {target} – på stavelsen eller på ”la”."
+    sv: "Sjung {target} – på stavelsen eller på ”la”.",
+    no: "Syng {target} – på stavelsen eller på «la»."
   },
   "Sing {target} vom Ausgangston aus.": {
     fr: "Chante {target} à partir de la note de départ.",
@@ -350,7 +378,8 @@ registerColocatedPhrases({
     tr: "Başlangıç sesinden {target} söyle.",
     ar: "غنِّ {target} انطلاقًا من النغمة الابتدائية.",
     nl: "Zing {target} vanaf de begintoon.",
-    sv: "Sjung {target} från starttonen."
+    sv: "Sjung {target} från starttonen.",
+    no: "Syng {target} fra utgangstonen."
   },
   "Getroffen – ein Hauch zu hoch.": {
     fr: "Réussi – un soupçon trop haut.",
@@ -362,7 +391,8 @@ registerColocatedPhrases({
     tr: "Tuttu – bir tık tiz.",
     ar: "أصبت – أعلى بقليل جدًا.",
     nl: "Raak – een fractie te hoog.",
-    sv: "Träff – en aning för högt."
+    sv: "Träff – en aning för högt.",
+    no: "Truffet – en tanke for høyt."
   },
   "Getroffen – ein Hauch zu tief.": {
     fr: "Réussi – un soupçon trop bas.",
@@ -374,7 +404,8 @@ registerColocatedPhrases({
     tr: "Tuttu – bir tık pes.",
     ar: "أصبت – أخفض بقليل جدًا.",
     nl: "Raak – een fractie te laag.",
-    sv: "Träff – en aning för lågt."
+    sv: "Träff – en aning för lågt.",
+    no: "Truffet – en tanke for lavt."
   },
   "Genau in der Mitte.": {
     fr: "Pile au centre.",
@@ -386,7 +417,8 @@ registerColocatedPhrases({
     tr: "Tam ortada.",
     ar: "في المنتصف تمامًا.",
     nl: "Precies in het midden.",
-    sv: "Mitt i prick."
+    sv: "Mitt i prick.",
+    no: "Akkurat midt på."
   },
   "GETROFFEN!": {
     fr: "RÉUSSI !",
@@ -398,7 +430,8 @@ registerColocatedPhrases({
     tr: "TUTTU!",
     ar: "أصبت!",
     nl: "RAAK!",
-    sv: "TRÄFF!"
+    sv: "TRÄFF!",
+    no: "TRUFFET!"
   },
   "NICHTS GEHÖRT": {
     fr: "RIEN ENTENDU",
@@ -410,7 +443,8 @@ registerColocatedPhrases({
     tr: "HİÇBİR ŞEY DUYULMADI",
     ar: "لم يُسمع شيء",
     nl: "NIETS GEHOORD",
-    sv: "INGET HÖRDES"
+    sv: "INGET HÖRDES",
+    no: "INGENTING HØRT"
   },
   "Ich habe dich nicht gehört": {
     fr: "Je ne t'ai pas entendu",
@@ -422,7 +456,8 @@ registerColocatedPhrases({
     tr: "Seni duyamadım",
     ar: "لم أسمعك",
     nl: "Ik heb je niet gehoord",
-    sv: "Jag hörde dig inte"
+    sv: "Jag hörde dig inte",
+    no: "Jeg hørte deg ikke"
   },
   "Sing etwas lauter oder näher am Gerät – und halte den Ton kurz.": {
     fr: "Chante un peu plus fort ou plus près de l'appareil – et tiens la note un instant.",
@@ -434,7 +469,8 @@ registerColocatedPhrases({
     tr: "Biraz daha yüksek sesle ya da cihaza daha yakın söyle – ve sesi kısa bir süre tut.",
     ar: "غنِّ بصوت أعلى قليلًا أو أقرب إلى الجهاز – وأطل النغمة قليلًا.",
     nl: "Zing iets luider of dichter bij het apparaat – en houd de toon even aan.",
-    sv: "Sjung lite starkare eller närmare enheten – och håll tonen en kort stund."
+    sv: "Sjung lite starkare eller närmare enheten – och håll tonen en kort stund.",
+    no: "Syng litt høyere eller nærmere enheten – og hold tonen kort."
   },
   "Das Ziel liegt höher.": {
     fr: "La cible est plus haute.",
@@ -446,7 +482,8 @@ registerColocatedPhrases({
     tr: "Hedef daha tiz.",
     ar: "الهدف أعلى.",
     nl: "Het doel ligt hoger.",
-    sv: "Måltonen ligger högre."
+    sv: "Måltonen ligger högre.",
+    no: "Målet ligger høyere."
   },
   "Das Ziel liegt tiefer.": {
     fr: "La cible est plus basse.",
@@ -458,7 +495,8 @@ registerColocatedPhrases({
     tr: "Hedef daha pes.",
     ar: "الهدف أخفض.",
     nl: "Het doel ligt lager.",
-    sv: "Måltonen ligger lägre."
+    sv: "Måltonen ligger lägre.",
+    no: "Målet ligger lavere."
   },
   "Etwas zu tief": {
     fr: "Un peu trop bas",
@@ -470,7 +508,8 @@ registerColocatedPhrases({
     tr: "Biraz pes",
     ar: "منخفض قليلًا",
     nl: "Iets te laag",
-    sv: "Lite för lågt"
+    sv: "Lite för lågt",
+    no: "Litt for lavt"
   },
   "Etwas zu hoch": {
     fr: "Un peu trop haut",
@@ -482,7 +521,8 @@ registerColocatedPhrases({
     tr: "Biraz tiz",
     ar: "مرتفع قليلًا",
     nl: "Iets te hoog",
-    sv: "Lite för högt"
+    sv: "Lite för högt",
+    no: "Litt for høyt"
   },
   "Das Zielband hilft dir beim nächsten Versuch.": {
     fr: "La bande cible t'aide pour le prochain essai.",
@@ -494,7 +534,8 @@ registerColocatedPhrases({
     tr: "Hedef bandı bir sonraki denemede sana yardım eder.",
     ar: "سيساعدك شريط الهدف في المحاولة التالية.",
     nl: "De doelband helpt je bij de volgende poging.",
-    sv: "Målbandet hjälper dig vid nästa försök."
+    sv: "Målbandet hjälper dig vid nästa försök.",
+    no: "Målbåndet hjelper deg ved neste forsøk."
   },
   "Gesungen: {sung}": {
     fr: "Chanté : {sung}",
@@ -506,7 +547,8 @@ registerColocatedPhrases({
     tr: "Söylenen: {sung}",
     ar: "غنيت: {sung}",
     nl: "Gezongen: {sung}",
-    sv: "Du sjöng: {sung}"
+    sv: "Du sjöng: {sung}",
+    no: "Sunget: {sung}"
   },
   "Gesucht: {target}.": {
     fr: "Cherché : {target}.",
@@ -518,7 +560,8 @@ registerColocatedPhrases({
     tr: "Aranan: {target}.",
     ar: "المطلوب: {target}.",
     nl: "Doel: {target}.",
-    sv: "Sökt: {target}."
+    sv: "Sökt: {target}.",
+    no: "Mål: {target}."
   },
   "Drück ▶ – Lauscher spielt vor, dann singst du.": {
     fr: "Appuie sur ▶ – Lauscher joue d'abord, puis tu chantes.",
@@ -530,7 +573,8 @@ registerColocatedPhrases({
     tr: "▶'a bas – Lauscher önce çalar, sonra sen söylersin.",
     ar: "اضغط ▶ – يعزف Lauscher أولًا، ثم تغني أنت.",
     nl: "Druk op ▶ – Lauscher speelt voor, daarna zing jij.",
-    sv: "Tryck på ▶ – Lauscher spelar först och sedan sjunger du."
+    sv: "Tryck på ▶ – Lauscher spelar först och sedan sjunger du.",
+    no: "Trykk ▶ – Lauscher spiller først, deretter synger du."
   },
   "Hör zu …": {
     fr: "Écoute …",
@@ -542,7 +586,8 @@ registerColocatedPhrases({
     tr: "Dinle …",
     ar: "استمع …",
     nl: "Luister …",
-    sv: "Lyssna …"
+    sv: "Lyssna …",
+    no: "Lytt …"
   },
   "Gleich bist du dran.": {
     fr: "C'est bientôt ton tour.",
@@ -554,7 +599,8 @@ registerColocatedPhrases({
     tr: "Birazdan sıra sende.",
     ar: "سيأتي دورك حالًا.",
     nl: "Zo meteen ben jij aan de beurt.",
-    sv: "Snart är det din tur."
+    sv: "Snart är det din tur.",
+    no: "Straks din tur."
   },
   "Gleich …": {
     fr: "Un instant …",
@@ -566,7 +612,8 @@ registerColocatedPhrases({
     tr: "Birazdan …",
     ar: "لحظة …",
     nl: "Maak je klaar …",
-    sv: "Strax …"
+    sv: "Strax …",
+    no: "Gjør deg klar …"
   },
   "Warte, bis der Klang verklungen ist.": {
     fr: "Attends que le son se soit éteint.",
@@ -578,7 +625,8 @@ registerColocatedPhrases({
     tr: "Ses sönene kadar bekle.",
     ar: "انتظر حتى يتلاشى الصوت.",
     nl: "Wacht tot de klank is weggestorven.",
-    sv: "Vänta tills klangen har tystnat."
+    sv: "Vänta tills klangen har tystnat.",
+    no: "Vent til klangen har dødd ut."
   },
   "Jetzt singen!": {
     fr: "Chante maintenant !",
@@ -590,7 +638,8 @@ registerColocatedPhrases({
     tr: "Şimdi söyle!",
     ar: "غنِّ الآن!",
     nl: "Nu zingen!",
-    sv: "Sjung nu!"
+    sv: "Sjung nu!",
+    no: "Syng nå!"
   },
   "Tippe hier, wenn du fertig bist.": {
     fr: "Touche ici quand tu as fini.",
@@ -602,7 +651,8 @@ registerColocatedPhrases({
     tr: "Bitirince buraya dokun.",
     ar: "اضغط هنا عندما تنتهي.",
     nl: "Tik hier als je klaar bent.",
-    sv: "Tryck här när du är klar."
+    sv: "Tryck här när du är klar.",
+    no: "Trykk her når du er ferdig."
   },
   "Getroffen!": {
     fr: "Réussi !",
@@ -614,7 +664,8 @@ registerColocatedPhrases({
     tr: "Tuttu!",
     ar: "أصبت!",
     nl: "Raak!",
-    sv: "Träff!"
+    sv: "Träff!",
+    no: "Truffet!"
   },
   "Die nächste Aufgabe kommt gleich …": {
     fr: "La tâche suivante arrive …",
@@ -626,7 +677,8 @@ registerColocatedPhrases({
     tr: "Sonraki görev geliyor …",
     ar: "المهمة التالية قادمة …",
     nl: "De volgende opdracht komt eraan …",
-    sv: "Nästa uppgift kommer strax …"
+    sv: "Nästa uppgift kommer strax …",
+    no: "Neste oppgave kommer straks …"
   },
   "Tippe für die nächste Aufgabe.": {
     fr: "Touche pour la tâche suivante.",
@@ -638,7 +690,8 @@ registerColocatedPhrases({
     tr: "Sonraki görev için dokun.",
     ar: "اضغط للمهمة التالية.",
     nl: "Tik voor de volgende opdracht.",
-    sv: "Tryck för nästa uppgift."
+    sv: "Tryck för nästa uppgift.",
+    no: "Trykk for neste oppgave."
   },
   "Tippe hier – oder ▶, um nochmal zu hören.": {
     fr: "Touche ici – ou ▶ pour réécouter.",
@@ -650,7 +703,8 @@ registerColocatedPhrases({
     tr: "Buraya dokun – ya da tekrar dinlemek için ▶.",
     ar: "اضغط هنا – أو ▶ للاستماع مرة أخرى.",
     nl: "Tik hier – of op ▶ om opnieuw te luisteren.",
-    sv: "Tryck här – eller på ▶ för att lyssna igen."
+    sv: "Tryck här – eller på ▶ för att lyssna igen.",
+    no: "Trykk her – eller ▶ for å lytte en gang til."
   },
   "Mikrofon nicht verfügbar": {
     fr: "Micro indisponible",
@@ -662,7 +716,8 @@ registerColocatedPhrases({
     tr: "Mikrofon kullanılamıyor",
     ar: "الميكروفون غير متاح",
     nl: "Microfoon niet beschikbaar",
-    sv: "Mikrofonen är inte tillgänglig"
+    sv: "Mikrofonen är inte tillgänglig",
+    no: "Mikrofon utilgjengelig"
   },
   "Tippen und singen": {
     fr: "Touche et chante",
@@ -674,7 +729,8 @@ registerColocatedPhrases({
     tr: "Dokun ve söyle",
     ar: "اضغط وغنِّ",
     nl: "Tik en zing",
-    sv: "Tryck och sjung"
+    sv: "Tryck och sjung",
+    no: "Trykk og syng"
   },
   "Lauscher hört nur zu, solange die Übung läuft.": {
     fr: "Lauscher n'écoute que pendant l'exercice.",
@@ -686,7 +742,8 @@ registerColocatedPhrases({
     tr: "Lauscher yalnızca alıştırma sürerken dinler.",
     ar: "يستمع Lauscher فقط أثناء التمرين.",
     nl: "Lauscher luistert alleen zolang de oefening loopt.",
-    sv: "Lauscher lyssnar bara medan övningen pågår."
+    sv: "Lauscher lyssnar bara medan övningen pågår.",
+    no: "Lauscher lytter bare så lenge øvelsen pågår."
   },
   "Lauscher hört dir per Mikrofon zu. Nichts wird aufgenommen.": {
     fr: "Lauscher t'écoute par le micro. Rien n'est enregistré.",
@@ -698,7 +755,8 @@ registerColocatedPhrases({
     tr: "Lauscher seni mikrofonla dinler. Hiçbir şey kaydedilmez.",
     ar: "يستمع إليك Lauscher عبر الميكروفون. لا يُسجَّل شيء.",
     nl: "Lauscher luistert mee via de microfoon. Er wordt niets opgenomen.",
-    sv: "Lauscher lyssnar via mikrofonen. Inget spelas in."
+    sv: "Lauscher lyssnar via mikrofonen. Inget spelas in.",
+    no: "Lauscher lytter til deg via mikrofonen. Ingenting blir tatt opp."
   },
   "Bluetooth-Mikrofon aktiv – das eingebaute Mikrofon ist genauer.": {
     fr: "Micro Bluetooth actif – le micro intégré est plus précis.",
@@ -710,7 +768,8 @@ registerColocatedPhrases({
     tr: "Bluetooth mikrofon etkin – dahili mikrofon daha hassastır.",
     ar: "ميكروفون البلوتوث نشط – الميكروفون المدمج أدق.",
     nl: "Bluetooth-microfoon actief – de ingebouwde microfoon is nauwkeuriger.",
-    sv: "Bluetooth-mikrofon aktiv – den inbyggda mikrofonen är noggrannare."
+    sv: "Bluetooth-mikrofon aktiv – den inbyggda mikrofonen är noggrannare.",
+    no: "Bluetooth-mikrofon er aktiv – den innebygde mikrofonen er mer nøyaktig."
   },
   "ZIEL": {
     fr: "CIBLE",
@@ -722,7 +781,8 @@ registerColocatedPhrases({
     tr: "HEDEF",
     ar: "الهدف",
     nl: "DOEL",
-    sv: "MÅL"
+    sv: "MÅL",
+    no: "MÅL"
   },
   "Jetzt du: Tippe aufs Mikrofon und sing den Zielton.": {
     fr: "À toi : touche le micro et chante la note cible.",
@@ -734,7 +794,8 @@ registerColocatedPhrases({
     tr: "Şimdi sen: mikrofona dokun ve hedef sesi söyle.",
     ar: "دورك: اضغط على الميكروفون وغنِّ النغمة الهدف.",
     nl: "Nu jij: tik op de microfoon en zing de doeltoon.",
-    sv: "Din tur: tryck på mikrofonen och sjung måltonen."
+    sv: "Din tur: tryck på mikrofonen och sjung måltonen.",
+    no: "Din tur: Trykk på mikrofonen og syng måltonen."
   },
   "Stimmlage wählen": {
     fr: "Choisir la tessiture",
@@ -746,7 +807,8 @@ registerColocatedPhrases({
     tr: "Ses aralığını seç",
     ar: "اختر طبقة الصوت",
     nl: "Kies je stembereik",
-    sv: "Välj röstläge"
+    sv: "Välj röstläge",
+    no: "Velg stemmeleie"
   },
   "Richtung umschalten": {
     fr: "Changer de direction",
@@ -758,7 +820,8 @@ registerColocatedPhrases({
     tr: "Yönü değiştir",
     ar: "تبديل الاتجاه",
     nl: "Richting wisselen",
-    sv: "Byt riktning"
+    sv: "Byt riktning",
+    no: "Bytt retning"
   },
   "Deine Stimmlage:": {
     fr: "Ta tessiture :",
@@ -770,7 +833,8 @@ registerColocatedPhrases({
     tr: "Ses aralığın:",
     ar: "طبقة صوتك:",
     nl: "Jouw stembereik:",
-    sv: "Ditt röstläge:"
+    sv: "Ditt röstläge:",
+    no: "Ditt stemmeleie:"
   },
   "Die Aufgaben liegen dann bequem in deiner Lage. Oktaven zählen gleich.": {
     fr: "Les tâches seront alors confortables pour ta voix. Les octaves comptent pareil.",
@@ -782,7 +846,8 @@ registerColocatedPhrases({
     tr: "Görevler böylece sesine rahat oturur. Oktavlar aynı sayılır.",
     ar: "ستكون المهام مريحة لطبقة صوتك. الأوكتافات تُحتسب بالتساوي.",
     nl: "De opdrachten liggen dan prettig in jouw stembereik. Octaven tellen hetzelfde.",
-    sv: "Då ligger uppgifterna bekvämt för dig. Oktaver räknas lika."
+    sv: "Då ligger uppgifterna bekvämt för dig. Oktaver räknas lika.",
+    no: "Da ligger oppgavene behagelig i ditt stemmeleie. Oktaver teller likt."
   },
   "getroffen": {
     fr: "juste",
@@ -794,7 +859,8 @@ registerColocatedPhrases({
     tr: "doğru",
     ar: "صحيحة",
     nl: "raak",
-    sv: "träffad"
+    sv: "träffad",
+    no: "truffet"
   },
   "fehlt": {
     fr: "absente",
@@ -806,7 +872,8 @@ registerColocatedPhrases({
     tr: "eksik",
     ar: "ناقصة",
     nl: "gemist",
-    sv: "saknas"
+    sv: "saknas",
+    no: "mangler"
   },
   "Hör dir die {n} Töne an – danach singst du sie nach.": {
     fr: "Écoute les {n} notes, puis rechante-les.",
@@ -818,7 +885,8 @@ registerColocatedPhrases({
     tr: "{n} notayı dinle, sonra sesinle tekrarla.",
     ar: "اسمع النغمات الـ{n} ثم كرّرها بصوتك.",
     nl: "Luister naar de {n} tonen – daarna zing je ze na.",
-    sv: "Lyssna på de {n} tonerna – sjung dem sedan."
+    sv: "Lyssna på de {n} tonerna – sjung dem sedan.",
+    no: "Lytt til de {n} tonene – deretter synger du dem etter."
   },
   "Sing alle {n} Töne der Reihe nach nach.": {
     fr: "Rechante les {n} notes dans l’ordre.",
@@ -830,7 +898,8 @@ registerColocatedPhrases({
     tr: "{n} notanın hepsini sırayla söyle.",
     ar: "غنِّ النغمات الـ{n} كلها بالترتيب.",
     nl: "Zing alle {n} tonen op volgorde na.",
-    sv: "Sjung alla {n} toner i ordning."
+    sv: "Sjung alla {n} toner i ordning.",
+    no: "Syng alle de {n} tonene etter tur."
   },
   "Drück ▶ – Lauscher spielt {n} Töne vor, dann singst du sie nach.": {
     fr: "Appuie sur ▶. Lauscher joue {n} notes, puis tu les rechantes.",
@@ -842,7 +911,8 @@ registerColocatedPhrases({
     tr: "▶ düğmesine bas. Lauscher {n} nota çalar, sen de sesinle tekrarlarsın.",
     ar: "اضغط على ▶. يعزف Lauscher عددًا من النغمات ({n}) ثم تكرّرها بصوتك.",
     nl: "Druk op ▶ – Lauscher speelt {n} tonen voor, daarna zing je ze na.",
-    sv: "Tryck på ▶ – Lauscher spelar {n} toner och sedan sjunger du dem."
+    sv: "Tryck på ▶ – Lauscher spelar {n} toner och sedan sjunger du dem.",
+    no: "Trykk ▶ – Lauscher spiller {n} toner først, deretter synger du dem etter."
   },
   "Sing alle {n} Töne – tippe hier, wenn du fertig bist.": {
     fr: "Chante les {n} notes et touche ici pour finir.",
@@ -854,7 +924,8 @@ registerColocatedPhrases({
     tr: "{n} notayı söyle, bitince buraya dokun.",
     ar: "غنِّ النغمات الـ{n} واضغط هنا عند الانتهاء.",
     nl: "Zing alle {n} tonen – tik hier als je klaar bent.",
-    sv: "Sjung alla {n} toner – tryck här när du är klar."
+    sv: "Sjung alla {n} toner – tryck här när du är klar.",
+    no: "Syng alle de {n} tonene – trykk her når du er ferdig."
   },
   "Jetzt du: Tippe aufs Mikrofon und sing die Melodie nach.": {
     fr: "À toi ! Touche le micro et rechante la mélodie.",
@@ -866,7 +937,8 @@ registerColocatedPhrases({
     tr: "Sıra sende! Mikrofona dokun ve melodiyi tekrarla.",
     ar: "دورك الآن! اضغط على الميكروفون وكرّر اللحن بصوتك.",
     nl: "Nu jij: tik op de microfoon en zing de melodie na.",
-    sv: "Din tur: tryck på mikrofonen och sjung melodin."
+    sv: "Din tur: tryck på mikrofonen och sjung melodin.",
+    no: "Din tur: Trykk på mikrofonen og syng melodien etter."
   },
   "3 Töne · Dur-Schritte": {
     fr: "3 notes · Degrés conjoints en majeur",
@@ -878,7 +950,8 @@ registerColocatedPhrases({
     tr: "3 nota · Majörde adımlar",
     ar: "3 نغمات · خطوات في السلم الكبير",
     nl: "3 noten · Majeurstappen",
-    sv: "3 toner · steg i dur"
+    sv: "3 toner · steg i dur",
+    no: "3 toner · Dur-trinn"
   },
   "4 Töne · Dur-Schritte": {
     fr: "4 notes · Degrés conjoints en majeur",
@@ -890,7 +963,8 @@ registerColocatedPhrases({
     tr: "4 nota · Majörde adımlar",
     ar: "4 نغمات · خطوات في السلم الكبير",
     nl: "4 noten · Majeurstappen",
-    sv: "4 toner · steg i dur"
+    sv: "4 toner · steg i dur",
+    no: "4 toner · Dur-trinn"
   },
   "4 Töne · Dur mit Sprüngen": {
     fr: "4 notes · Sauts en majeur",
@@ -902,7 +976,8 @@ registerColocatedPhrases({
     tr: "4 nota · Majörde atlamalar",
     ar: "4 نغمات · قفزات في السلم الكبير",
     nl: "4 noten · Majeur met sprongen",
-    sv: "4 toner · dur med språng"
+    sv: "4 toner · dur med språng",
+    no: "4 toner · Dur med sprang"
   },
   "4 Töne · Moll": {
     fr: "4 notes · Mineur",
@@ -914,7 +989,8 @@ registerColocatedPhrases({
     tr: "4 nota · Minör",
     ar: "4 نغمات · السلم الصغير",
     nl: "4 noten · Mineur",
-    sv: "4 toner · moll"
+    sv: "4 toner · moll",
+    no: "4 toner · Moll"
   },
   "5 Töne · Dur & Moll": {
     fr: "5 notes · Majeur et mineur",
@@ -926,7 +1002,8 @@ registerColocatedPhrases({
     tr: "5 nota · Majör ve minör",
     ar: "5 نغمات · الكبير والصغير",
     nl: "5 noten · Majeur & mineur",
-    sv: "5 toner · dur och moll"
+    sv: "5 toner · dur och moll",
+    no: "5 toner · Dur og moll"
   },
   "3 langsame Töne in kleinen Dur-Schritten (Do–Sol)": {
     fr: "3 notes lentes par degrés conjoints en majeur (do–sol)",
@@ -938,7 +1015,8 @@ registerColocatedPhrases({
     tr: "Majörde komşu derecelerde 3 yavaş nota (do–sol)",
     ar: "3 نغمات بطيئة على درجات متجاورة في السلم الكبير (دو–صول)",
     nl: "3 langzame noten in rustige majeurstappen (Do–Sol)",
-    sv: "3 långsamma toner i mjuka dursteg (Do–Sol)"
+    sv: "3 långsamma toner i mjuka dursteg (Do–Sol)",
+    no: "3 langsomme toner i små dur-trinn (Do–Sol)"
   },
   "4 Töne in Dur, vorwiegend in kleinen Schritten": {
     fr: "4 notes en majeur, surtout par degrés conjoints",
@@ -950,7 +1028,8 @@ registerColocatedPhrases({
     tr: "Majörde çoğunlukla komşu derecelerde 4 nota",
     ar: "4 نغمات في السلم الكبير، غالبًا على درجات متجاورة",
     nl: "4 noten in majeur, vooral in kleine stappen",
-    sv: "4 toner i dur, mest stegvis"
+    sv: "4 toner i dur, mest stegvis",
+    no: "4 toner i dur, hovedsakelig i små trinn"
   },
   "4 Töne in Dur mit Dreiklangs- und Quartsprüngen": {
     fr: "4 notes en majeur avec des sauts dans la triade et des quartes",
@@ -962,7 +1041,8 @@ registerColocatedPhrases({
     tr: "Majörde üçlü akor sesleri arasında ve dörtlü aralıklarla atlayan 4 nota",
     ar: "4 نغمات في السلم الكبير مع قفزات بين نغمات التآلف الثلاثي وقفزات رابعة",
     nl: "4 noten in majeur met drieklank- en kwartsprongen",
-    sv: "4 toner i dur med treklangs- och kvartsprång"
+    sv: "4 toner i dur med treklangs- och kvartsprång",
+    no: "4 toner i dur med treklangs- og kvartsprang"
   },
   "4 Töne in Natürlich und Harmonisch Moll": {
     fr: "4 notes en mineur naturel et harmonique",
@@ -974,7 +1054,8 @@ registerColocatedPhrases({
     tr: "Doğal ve armonik minörde 4 nota",
     ar: "4 نغمات في السلم الصغير الطبيعي والهارموني",
     nl: "4 noten in natuurlijk en harmonisch mineur",
-    sv: "4 toner i naturlig och harmonisk moll"
+    sv: "4 toner i naturlig och harmonisk moll",
+    no: "4 toner i naturlig og harmonisk moll"
   },
   "5 Töne in Dur und Moll mit Schritten und Sprüngen": {
     fr: "5 notes en majeur et en mineur, par pas et par sauts",
@@ -986,7 +1067,8 @@ registerColocatedPhrases({
     tr: "Majör ve minörde adım ve atlamalarla 5 nota",
     ar: "5 نغمات في السلمين الكبير والصغير بخطوات وقفزات",
     nl: "5 noten in majeur en mineur met stappen en sprongen",
-    sv: "5 toner i dur och moll med steg och språng"
+    sv: "5 toner i dur och moll med steg och språng",
+    no: "5 toner i dur og moll med trinn og sprang"
   },
   "c-Moll": {
     fr: "Do mineur",
@@ -998,7 +1080,8 @@ registerColocatedPhrases({
     tr: "Do minör",
     ar: "دو صغير",
     nl: "c-mineur",
-    sv: "c-moll"
+    sv: "c-moll",
+    no: "c-moll"
   },
   "Ton {n} war ein Hauch zu hoch – insgesamt sauber!": {
     fr: "La note {n} était un peu haute. L’ensemble est juste !",
@@ -1010,7 +1093,8 @@ registerColocatedPhrases({
     tr: "{n}. nota biraz tizdi. Genel olarak çok temiz!",
     ar: "النغمة رقم {n} أعلى قليلًا من المطلوب. الأداء متقن إجمالًا!",
     nl: "Noot {n} was een fractie te hoog – over het geheel zuiver!",
-    sv: "Ton {n} var en aning för hög – på det stora hela en träff!"
+    sv: "Ton {n} var en aning för hög – på det stora hela en träff!",
+    no: "Tone {n} var en tanke for høy – alt i alt rent!"
   },
   "Ton {n} war ein Hauch zu tief – insgesamt sauber!": {
     fr: "La note {n} était un peu basse. L’ensemble est juste !",
@@ -1022,7 +1106,8 @@ registerColocatedPhrases({
     tr: "{n}. nota biraz pesti. Genel olarak çok temiz!",
     ar: "النغمة رقم {n} أخفض قليلًا من المطلوب. الأداء متقن إجمالًا!",
     nl: "Noot {n} was een fractie te laag – over het geheel zuiver!",
-    sv: "Ton {n} var en aning för låg – på det stora hela en träff!"
+    sv: "Ton {n} var en aning för låg – på det stora hela en träff!",
+    no: "Tone {n} var en tanke for lav – alt i alt rent!"
   },
   "Alle Töne sauber getroffen!": {
     fr: "Toutes les notes sont justes !",
@@ -1034,7 +1119,8 @@ registerColocatedPhrases({
     tr: "Tüm notalar tertemiz!",
     ar: "كل النغمات مضبوطة!",
     nl: "Alle noten zuiver geraakt!",
-    sv: "Alla toner rent träffade!"
+    sv: "Alla toner rent träffade!",
+    no: "Alle tonene ble truffet rent!"
   },
   "Sing etwas lauter oder näher am Gerät – und halte jeden Ton kurz.": {
     fr: "Chante un peu plus fort ou plus près de l’appareil et tiens chaque note un instant.",
@@ -1046,7 +1132,8 @@ registerColocatedPhrases({
     tr: "Biraz daha güçlü veya cihaza daha yakın söyle ve her notayı kısa süre tut.",
     ar: "غنِّ بصوت أعلى قليلًا أو اقترب من الجهاز وثبّت كل نغمة لحظة.",
     nl: "Zing iets luider of dichter bij het apparaat – en houd elke noot even aan.",
-    sv: "Sjung lite starkare eller närmare enheten – och håll varje ton en kort stund."
+    sv: "Sjung lite starkare eller närmare enheten – och håll varje ton en kort stund.",
+    no: "Syng litt høyere eller nærmere enheten – og hold hver tone kort."
   },
   "Zusätzlicher Ton gehört": {
     fr: "Une note en trop",
@@ -1058,7 +1145,8 @@ registerColocatedPhrases({
     tr: "Fazladan bir nota",
     ar: "نغمة زائدة",
     nl: "Extra noot gehoord",
-    sv: "En extra ton hördes"
+    sv: "En extra ton hördes",
+    no: "Ekstra tone hørt"
   },
   "Alle {n} Zieltöne waren da, plus 1 zusätzlicher Ton – sing nur die {n} Töne.": {
     fr: "Les {n} notes y étaient, plus une. Chante seulement les {n} notes.",
@@ -1070,7 +1158,8 @@ registerColocatedPhrases({
     tr: "{n} notanın hepsi doğru, ama bir nota fazla. Yalnızca bu {n} notayı söyle.",
     ar: "سمعت النغمات الـ{n} كلها ونغمة زائدة. غنِّ النغمات الـ{n} فقط.",
     nl: "Alle {n} doelnoten zaten erbij, plus 1 extra noot – zing alleen de {n} noten.",
-    sv: "Alla {n} måltoner fanns med, plus 1 extra ton – sjung bara de {n} tonerna."
+    sv: "Alla {n} måltoner fanns med, plus 1 extra ton – sjung bara de {n} tonerna.",
+    no: "Alle de {n} måltonene var med, pluss 1 ekstra tone – syng bare de {n} tonene."
   },
   "Alle {n} Zieltöne waren da, plus {k} zusätzliche Töne – sing nur die {n} Töne.": {
     fr: "Les {n} notes y étaient, plus {k} autres. Chante seulement les {n} notes.",
@@ -1082,7 +1171,8 @@ registerColocatedPhrases({
     tr: "{n} notanın hepsi doğru, ama {k} nota fazla. Yalnızca bu {n} notayı söyle.",
     ar: "سمعت النغمات الـ{n} كلها ومعها نغمات زائدة ({k}). غنِّ النغمات الـ{n} فقط.",
     nl: "Alle {n} doelnoten zaten erbij, plus {k} extra noten – zing alleen de {n} noten.",
-    sv: "Alla {n} måltoner fanns med, plus {k} extra toner – sjung bara de {n} tonerna."
+    sv: "Alla {n} måltoner fanns med, plus {k} extra toner – sjung bara de {n} tonerna.",
+    no: "Alle de {n} måltonene var med, pluss {k} ekstra toner – syng bare de {n} tonene."
   },
   "{hits} von {total} Tönen getroffen": {
     fr: "{hits} sur {total} justes",
@@ -1094,7 +1184,8 @@ registerColocatedPhrases({
     tr: "{total} notadan {hits} doğru",
     ar: "الصحيح: {hits} من {total}",
     nl: "{hits} van {total} noten geraakt",
-    sv: "{hits} av {total} toner träffade"
+    sv: "{hits} av {total} toner träffade",
+    no: "{hits} av {total} toner truffet"
   },
   "Die Zielbänder helfen dir beim nächsten Versuch.": {
     fr: "Les bandes cibles te guideront au prochain essai.",
@@ -1106,7 +1197,8 @@ registerColocatedPhrases({
     tr: "Hedef şeritleri sonraki denemende sana yol gösterecek.",
     ar: "ستساعدك أشرطة النغمات المطلوبة في المحاولة التالية.",
     nl: "De doelbanden helpen je bij de volgende poging.",
-    sv: "Målbanden hjälper dig vid nästa försök."
+    sv: "Målbanden hjälper dig vid nästa försök.",
+    no: "Målbåndene hjelper deg ved neste forsøk."
   },
   "Ton {n} wurde ausgelassen – sing alle {total} Töne der Reihe nach.": {
     fr: "Il manque la note {n}. Chante les {total} notes dans l’ordre.",
@@ -1118,7 +1210,8 @@ registerColocatedPhrases({
     tr: "{n}. nota eksik. {total} notanın hepsini sırayla söyle.",
     ar: "فاتتك النغمة رقم {n}. غنِّ النغمات الـ{total} كلها بالترتيب.",
     nl: "Noot {n} is overgeslagen – zing alle {total} noten op volgorde.",
-    sv: "Ton {n} missades – sjung alla {total} toner i ordning."
+    sv: "Ton {n} missades – sjung alla {total} toner i ordning.",
+    no: "Tone {n} ble hoppet over – syng alle de {total} tonene etter tur."
   },
   "Ton {n} war knapp zu tief – ziele dort etwas höher.": {
     fr: "La note {n} était un peu basse. Vise un peu plus haut.",
@@ -1130,7 +1223,8 @@ registerColocatedPhrases({
     tr: "{n}. nota biraz pesti. Biraz daha tiz söyle.",
     ar: "النغمة رقم {n} أخفض قليلًا من المطلوب. ارفعها قليلًا.",
     nl: "Noot {n} was net te laag – mik daar iets hoger.",
-    sv: "Ton {n} var lite för låg – sikta lite högre där."
+    sv: "Ton {n} var lite för låg – sikta lite högre där.",
+    no: "Tone {n} var litt for lav – sikt litt høyere der."
   },
   "Ton {n} war knapp zu hoch – ziele dort etwas tiefer.": {
     fr: "La note {n} était un peu haute. Vise un peu plus bas.",
@@ -1142,7 +1236,8 @@ registerColocatedPhrases({
     tr: "{n}. nota biraz tizdi. Biraz daha pes söyle.",
     ar: "النغمة رقم {n} أعلى قليلًا من المطلوب. اخفضها قليلًا.",
     nl: "Noot {n} was net te hoog – mik daar iets lager.",
-    sv: "Ton {n} var lite för hög – sikta lite lägre där."
+    sv: "Ton {n} var lite för hög – sikta lite lägre där.",
+    no: "Tone {n} var litt for høy – sikt litt lavere der."
   },
   "Ton {n} war zu tief – die Melodie liegt dort höher.": {
     fr: "La note {n} était trop basse. La mélodie monte plus haut ici.",
@@ -1154,7 +1249,8 @@ registerColocatedPhrases({
     tr: "{n}. nota fazla pesti. Melodi burada daha tiz.",
     ar: "النغمة رقم {n} أخفض من المطلوب. اللحن هنا أعلى.",
     nl: "Noot {n} was te laag – de melodie ligt daar hoger.",
-    sv: "Ton {n} var för låg – melodin ligger högre där."
+    sv: "Ton {n} var för låg – melodin ligger högre där.",
+    no: "Tone {n} var for lav – melodien ligger høyere der."
   },
   "Ton {n} war zu hoch – die Melodie liegt dort tiefer.": {
     fr: "La note {n} était trop haute. La mélodie est plus basse ici.",
@@ -1166,7 +1262,8 @@ registerColocatedPhrases({
     tr: "{n}. nota fazla tizdi. Melodi burada daha pes.",
     ar: "النغمة رقم {n} أعلى من المطلوب. اللحن هنا أخفض.",
     nl: "Noot {n} was te hoog – de melodie ligt daar lager.",
-    sv: "Ton {n} var för hög – melodin ligger lägre där."
+    sv: "Ton {n} var för hög – melodin ligger lägre där.",
+    no: "Tone {n} var for høy – melodien ligger lavere der."
   },
   "{hits}/{total} getroffen": {
     fr: "{hits}/{total} justes",
@@ -1178,7 +1275,8 @@ registerColocatedPhrases({
     tr: "{hits}/{total} doğru",
     ar: "الصحيح: {hits}/{total}",
     nl: "{hits}/{total} geraakt",
-    sv: "{hits}/{total} träffade"
+    sv: "{hits}/{total} träffade",
+    no: "{hits}/{total} truffet"
   },
   "1. Lauscher: 3 Töne": {
     fr: "1. Lauscher : 3 notes",
@@ -1190,7 +1288,8 @@ registerColocatedPhrases({
     tr: "1. Lauscher: 3 nota",
     ar: "1. Lauscher: 3 نغمات",
     nl: "1. Lauscher: 3 noten",
-    sv: "1. Lauscher: 3 toner"
+    sv: "1. Lauscher: 3 toner",
+    no: "1. Lauscher: 3 toner"
   },
   "2. Du singst alle 3 nach": {
     fr: "2. Rechante les 3 notes",
@@ -1202,7 +1301,8 @@ registerColocatedPhrases({
     tr: "2. Üçünü de söyle",
     ar: "2. غنِّ النغمات الثلاث",
     nl: "2. Jij zingt ze alle 3 na",
-    sv: "2. Du sjunger alla 3"
+    sv: "2. Du sjunger alla 3",
+    no: "2. Du synger alle 3 etter"
   },
   "Melodien treffen verstehen": {
     fr: "Apprendre à chanter les mélodies",
@@ -1214,7 +1314,8 @@ registerColocatedPhrases({
     tr: "Melodiyi tekrarlamayı öğren",
     ar: "تعلّم تكرار الألحان بصوتك",
     nl: "Melodieën zingen begrijpen",
-    sv: "Förstå Träffa melodier"
+    sv: "Förstå Träffa melodier",
+    no: "Forstå «Syng melodier»"
   },
   "Erst die Melodie hören – dann nachsingen!": {
     fr: "Écoute la mélodie, puis rechante-la !",
@@ -1226,7 +1327,8 @@ registerColocatedPhrases({
     tr: "Önce melodiyi dinle, sonra sen söyle!",
     ar: "اسمع اللحن أولًا ثم كرّره بصوتك!",
     nl: "Eerst de melodie horen – dan nazingen!",
-    sv: "Lyssna först på melodin – sjung den sedan!"
+    sv: "Lyssna först på melodin – sjung den sedan!",
+    no: "Hør melodien først – syng den etterpå!"
   },
   "Lauscher spielt dir 3 bis 5 langsame Töne vor. Danach hört das Mikrofon zu, während du die ganze Tonfolge der Reihe nach nachsingst oder summst.": {
     fr: "Lauscher joue lentement 3 à 5 notes. Le micro t’écoute ensuite chanter ou fredonner toutes les notes dans l’ordre.",
@@ -1238,7 +1340,8 @@ registerColocatedPhrases({
     tr: "Lauscher yavaşça 3 ila 5 nota çalar. Sonra sen tüm notaları sırayla söylerken veya mırıldanırken mikrofon seni dinler.",
     ar: "يعزف Lauscher من 3 إلى 5 نغمات ببطء. ثم يلتقط الميكروفون صوتك وأنت تغنّي النغمات كلها بالترتيب أو تدندنها.",
     nl: "Lauscher speelt 3 tot 5 langzame noten voor. Daarna luistert de microfoon terwijl jij de hele reeks op volgorde nazingt of neuriet.",
-    sv: "Lauscher spelar 3 till 5 långsamma toner. Sedan lyssnar mikrofonen medan du sjunger eller nynnar hela frasen i ordning."
+    sv: "Lauscher spelar 3 till 5 långsamma toner. Sedan lyssnar mikrofonen medan du sjunger eller nynnar hela frasen i ordning.",
+    no: "Lauscher spiller 3 til 5 langsomme toner for deg. Deretter lytter mikrofonen mens du synger eller nynner hele tonefølgen i riktig rekkefølge."
   },
   "Deine Stimmlage darf gern eine Oktave tiefer oder höher sein – wichtig ist, dass du die ganze Melodie in derselben Oktave singst.": {
     fr: "Tu peux chanter une octave plus bas ou plus haut. Garde le même décalage pour toute la mélodie.",
@@ -1250,7 +1353,8 @@ registerColocatedPhrases({
     tr: "Bir oktav aşağıdan veya yukarıdan söyleyebilirsin. Tüm melodide aynı oktav farkını koru.",
     ar: "يمكنك الغناء أوكتافًا أخفض أو أعلى. حافظ على فرق الأوكتاف نفسه طوال اللحن.",
     nl: "Je stembereik mag gerust een octaaf lager of hoger liggen – belangrijk is dat je de hele melodie in hetzelfde octaaf zingt.",
-    sv: "Din röst får ligga en oktav lägre eller högre – håll bara hela melodin i samma oktav."
+    sv: "Din röst får ligga en oktav lägre eller högre – håll bara hela melodin i samma oktav.",
+    no: "Stemmeleiet ditt kan gjerne være en oktav lavere eller høyere – det viktige er at du synger hele melodien i samme oktav."
   },
   "So klingt das Echo!": {
     fr: "Voilà l’écho !",
@@ -1262,7 +1366,8 @@ registerColocatedPhrases({
     tr: "Yankı böyle duyulur!",
     ar: "هكذا يبدو الصدى!",
     nl: "Zo klinkt de echo!",
-    sv: "Så låter ekot!"
+    sv: "Så låter ekot!",
+    no: "Slik høres ekkoet ut!"
   },
   "Hör zuerst die drei Töne von Lauscher und danach, wie dein Echo Schritt für Schritt folgt.": {
     fr: "Écoute d’abord les trois notes de Lauscher, puis ton écho qui les reprend pas à pas.",
@@ -1274,7 +1379,8 @@ registerColocatedPhrases({
     tr: "Önce Lauscher’ın çaldığı üç notayı dinle, sonra yankının onları adım adım nasıl tekrarladığını duy.",
     ar: "اسمع أولًا النغمات الثلاث التي يعزفها Lauscher، ثم اسمع كيف يكرّرها صداك واحدة تلو الأخرى.",
     nl: "Luister eerst naar de drie noten van Lauscher en hoor daarna hoe jouw echo stap voor stap volgt.",
-    sv: "Först hör du Lauschers tre toner, sedan hör du hur ditt eko följer steg för steg."
+    sv: "Först hör du Lauschers tre toner, sedan hör du hur ditt eko följer steg för steg.",
+    no: "Hør først de tre tonene fra Lauscher, og deretter hvordan ekkoet ditt følger trinn for trinn."
   },
   "Genau so! Halte jeden Ton kurz und ruhig – am Ende tippst du aufs Pad oder wartest einen Moment.": {
     fr: "C’est ça ! Tiens chaque note un instant sans trembler. À la fin, touche le bouton ou attends un peu.",
@@ -1286,7 +1392,8 @@ registerColocatedPhrases({
     tr: "İşte böyle! Her notayı kısa süre sabit tut. Bitince düğmeye dokun veya biraz bekle.",
     ar: "هكذا تمامًا! ثبّت كل نغمة لحظة، ثم اضغط على الزر في النهاية أو انتظر قليلًا.",
     nl: "Precies zo! Houd elke noot kort en rustig aan – tik aan het eind op de knop of wacht heel even.",
-    sv: "Precis så! Håll varje ton kort och lugnt – tryck på plattan eller gör en kort paus när du är klar."
+    sv: "Precis så! Håll varje ton kort och lugnt – tryck på plattan eller gör en kort paus när du är klar.",
+    no: "Akkurat slik! Hold hver tone kort og rolig – til slutt trykker du på feltet eller venter et øyeblikk."
   },
   "ruhig zuhören & merken": {
     fr: "écoute et retiens",
@@ -1298,7 +1405,8 @@ registerColocatedPhrases({
     tr: "sakince dinle ve hatırla",
     ar: "استمع بهدوء وتذكّر",
     nl: "rustig luisteren & onthouden",
-    sv: "lyssna lugnt och lägg på minnet"
+    sv: "lyssna lugnt och lägg på minnet",
+    no: "lytt rolig og legg merke til"
   },
   "2. Dein Echo: 1 – 2 – 3": {
     fr: "2. Ton écho : 1 – 2 – 3",
@@ -1310,7 +1418,8 @@ registerColocatedPhrases({
     tr: "2. Yankın: 1 – 2 – 3",
     ar: "2. صداك: 1 – 2 – 3",
     nl: "2. Jouw echo: 1 – 2 – 3",
-    sv: "2. Ditt eko: 1 – 2 – 3"
+    sv: "2. Ditt eko: 1 – 2 – 3",
+    no: "2. Ditt ekko: 1 – 2 – 3"
   },
   "jeden Ton kurz halten": {
     fr: "tiens chaque note un instant",
@@ -1322,7 +1431,8 @@ registerColocatedPhrases({
     tr: "her notayı kısa süre tut",
     ar: "ثبّت كل نغمة لحظة",
     nl: "elke noot kort aanhouden",
-    sv: "håll varje ton en kort stund"
+    sv: "håll varje ton en kort stund",
+    no: "hold hver tone kort"
   },
   "Keine Eile beim Atmen: Kurze Atempausen beenden die Aufnahme nicht – tippe aufs Mikrofon-Feld, sobald du fertig bist.": {
     fr: "Respire tranquillement. Une courte pause ne coupe pas l’écoute. Touche le bouton du micro quand tu as fini.",
@@ -1334,7 +1444,8 @@ registerColocatedPhrases({
     tr: "Rahatça nefes al. Kısa nefes araları dinlemeyi sonlandırmaz. Bitirince mikrofon düğmesine dokun.",
     ar: "تنفّس على مهل. لن يتوقف الاستماع إذا أخذت نفسًا قصيرًا. اضغط على زر الميكروفون عند الانتهاء.",
     nl: "Geen haast bij het ademen: korte adempauzes stoppen de opname niet – tik op de microfoonknop zodra je klaar bent.",
-    sv: "Ingen stress med andningen: korta andetag avbryter dig inte – tryck på mikrofonplattan när du är klar."
+    sv: "Ingen stress med andningen: korta andetag avbryter dig inte – tryck på mikrofonplattan när du är klar.",
+    no: "Ingen hast med å puste: Korte pustepauser avslutter ikke opptaket – trykk på mikrofonfeltet så snart du er ferdig."
   },
   "Jeder Ton zählt einzeln: Nach dem Versuch zeigt dir Lauscher direkt pro Ton, ob er saß oder höher bzw. tiefer liegt.": {
     fr: "Chaque note compte. Après ton essai, Lauscher indique pour chaque note si elle était juste, trop haute ou trop basse.",
@@ -1346,7 +1457,8 @@ registerColocatedPhrases({
     tr: "Her nota ayrı değerlendirilir. Denemenden sonra Lauscher her notanın doğru, fazla tiz veya fazla pes olduğunu gösterir.",
     ar: "لكل نغمة تقييم مستقل. بعد المحاولة يبيّن لك Lauscher إن كانت كل نغمة مضبوطة أو أعلى أو أخفض من المطلوب.",
     nl: "Elke noot telt apart: na je poging laat Lauscher direct per noot zien of die klopte of juist hoger of lager ligt.",
-    sv: "Varje ton får återkoppling: efter försöket visar Lauscher ton för ton om den träffade eller låg högre/lägre."
+    sv: "Varje ton får återkoppling: efter försöket visar Lauscher ton för ton om den träffade eller låg högre/lägre.",
+    no: "Hver tone teller for seg: Etter forsøket viser Lauscher deg direkte for hver tone om den satt, eller om den ligger høyere eller lavere."
   },
   "Melodie nochmal": {
     fr: "Réécouter",
@@ -1358,7 +1470,8 @@ registerColocatedPhrases({
     tr: "Tekrar dinle",
     ar: "أعد سماع اللحن",
     nl: "Melodie opnieuw",
-    sv: "Melodin igen"
+    sv: "Melodin igen",
+    no: "Melodi på nytt"
   },
   "Melodie vorhören": {
     fr: "Aperçu de la mélodie",
@@ -1370,7 +1483,8 @@ registerColocatedPhrases({
     tr: "Melodiyi önceden dinle",
     ar: "معاينة اللحن",
     nl: "Melodie alvast horen",
-    sv: "Lyssna på melodin"
+    sv: "Lyssna på melodin",
+    no: "Forhåndslytt melodien"
   },
   "Erst die 3 Töne anhören": {
     fr: "Écoute d’abord les 3 notes",
@@ -1382,7 +1496,8 @@ registerColocatedPhrases({
     tr: "Önce 3 notayı dinle",
     ar: "اسمع النغمات الثلاث أولًا",
     nl: "Eerst de 3 noten beluisteren",
-    sv: "Hör först de 3 tonerna"
+    sv: "Hör först de 3 tonerna",
+    no: "Hør de 3 tonene først"
   },
   "Merk dir die kleine Aufwärtsbewegung der drei Töne – gleich singst du sie Schritt für Schritt nach.": {
     fr: "Retiens la petite montée des trois notes. Tu vas la rechanter pas à pas.",
@@ -1394,7 +1509,8 @@ registerColocatedPhrases({
     tr: "Üç notanın nasıl adım adım yükseldiğini hatırla. Birazdan sırayla sen söyleyeceksin.",
     ar: "تذكّر كيف تصعد النغمات الثلاث تدريجيًا. بعد قليل ستغنّيها خطوة بخطوة.",
     nl: "Onthoud de rustige stijgende beweging van de drie noten – zo meteen zing je ze stap voor stap na.",
-    sv: "Lägg de tre tonernas mjuka rörelse uppåt på minnet – strax sjunger du dem steg för steg."
+    sv: "Lägg de tre tonernas mjuka rörelse uppåt på minnet – strax sjunger du dem steg för steg.",
+    no: "Legg merke til den lille bevegelsen oppover i de tre tonene – straks synger du dem trinn for trinn etter."
   },
   "Jetzt du – sing alle 3 Töne!": {
     fr: "À toi de chanter les 3 notes !",
@@ -1406,7 +1522,8 @@ registerColocatedPhrases({
     tr: "Sıra sende! Üç notayı da söyle!",
     ar: "دورك الآن! غنِّ النغمات الثلاث!",
     nl: "Nu jij – zing alle 3 noten!",
-    sv: "Din tur – sjung alla 3 toner!"
+    sv: "Din tur – sjung alla 3 toner!",
+    no: "Din tur – syng alle de 3 tonene!"
   },
   "Tippe aufs Mikrofon-Pad, sing die 3 Töne nacheinander in die Zielbänder und tippe am Ende nochmal aufs Pad – oder geh ohne Mikro weiter.": {
     fr: "Touche le bouton du micro, chante les 3 notes dans l’ordre en visant les bandes cibles, puis touche à nouveau le bouton. Tu peux aussi continuer sans micro.",
@@ -1418,7 +1535,8 @@ registerColocatedPhrases({
     tr: "Mikrofon düğmesine dokun, 3 notayı hedef şeritlerin içinde sırayla söyle ve bitince tekrar dokun. İstersen mikrofonsuz devam et.",
     ar: "اضغط على زر الميكروفون وغنِّ النغمات الثلاث بالترتيب مستهدفًا الأشرطة المحددة، ثم اضغط مجددًا. يمكنك أيضًا المتابعة بدون ميكروفون.",
     nl: "Tik op de microfoonknop, zing de 3 noten na elkaar in de doelbanden en tik aan het eind nog eens op de knop – of ga verder zonder mic.",
-    sv: "Tryck på mikrofonplattan, sjung alla 3 toner in i målbanden och tryck på plattan när du är klar – eller fortsätt utan mikrofon."
+    sv: "Tryck på mikrofonplattan, sjung alla 3 toner in i målbanden och tryck på plattan när du är klar – eller fortsätt utan mikrofon.",
+    no: "Trykk på mikrofonfeltet, syng de 3 tonene etter tur inn i målbåndene, og trykk på feltet igjen når du er ferdig – eller fortsett uten mikrofon."
   },
   "Stark! Gleich starten 2 echte Aufgaben mit kleinen Stützrädern.": {
     fr: "Bravo ! Place à 2 vrais exercices avec un peu d’aide.",
@@ -1430,7 +1548,8 @@ registerColocatedPhrases({
     tr: "Harika! Şimdi küçük ipuçlarıyla 2 gerçek alıştırma başlıyor.",
     ar: "أحسنت! الآن تمرينان فعليان مع بعض التلميحات.",
     nl: "Top! Zo meteen beginnen 2 echte opdrachten met zijwieltjes.",
-    sv: "Toppen! Nu följer 2 riktiga uppgifter med lite extra stöd."
+    sv: "Toppen! Nu följer 2 riktiga uppgifter med lite extra stöd.",
+    no: "Sterkt! Straks starter 2 ekte oppgaver med små støttehjul."
   },
   "Erst zuhören, dann jeden Ton kurz halten – am Ende aufs Pad tippen oder kurz pausieren.": {
     fr: "Écoute, puis tiens chaque note un instant. À la fin, touche le bouton ou fais une courte pause.",
@@ -1442,7 +1561,8 @@ registerColocatedPhrases({
     tr: "Önce dinle, sonra her notayı kısa süre tut. Bitince düğmeye dokun veya kısa bir ara ver.",
     ar: "استمع أولًا ثم ثبّت كل نغمة لحظة. عند الانتهاء اضغط على الزر أو توقّف قليلًا.",
     nl: "Eerst luisteren, daarna elke noot kort aanhouden – tik aan het eind op de knop of wacht heel even.",
-    sv: "Lyssna först, håll varje ton en kort stund – tryck på plattan eller gör en kort paus när du är klar."
+    sv: "Lyssna först, håll varje ton en kort stund – tryck på plattan eller gör en kort paus när du är klar.",
+    no: "Lytt først, hold deretter hver tone kort – trykk på feltet eller ta en liten pause til slutt."
   },
   "Tipp: Sing die {n} Töne in Ruhe auf „la“ oder „mm“ und achte auf die Richtung jedes Schritts.": {
     fr: "Astuce : chante les {n} notes tranquillement sur « la » ou « mm » et suis le sens de chaque pas.",
@@ -1454,7 +1574,8 @@ registerColocatedPhrases({
     tr: "İpucu: {n} notayı “la” veya “mm” ile sakince söyle ve her adımın yönüne dikkat et.",
     ar: "نصيحة: غنِّ النغمات الـ{n} بهدوء على «لا» أو «مم» وانتبه لاتجاه كل خطوة.",
     nl: "Tip: Zing de {n} noten rustig op “la” of “mm” en let op de richting van elke stap.",
-    sv: "Tips: Sjung de {n} tonerna lugnt på ”la” eller ”mm” och följ varje stegs riktning."
+    sv: "Tips: Sjung de {n} tonerna lugnt på ”la” eller ”mm” och följ varje stegs riktning.",
+    no: "Tips: Syng de {n} tonene rolig på «la» eller «mm» og legg merke til retningen på hvert trinn."
   },
   "Super gesungen! Du hast die ganze Melodie sauber getroffen.": {
     fr: "Bravo ! Tu as chanté toute la mélodie juste.",
@@ -1466,7 +1587,8 @@ registerColocatedPhrases({
     tr: "Harika söyledin! Tüm melodiyi doğru tutturdun.",
     ar: "أحسنت الغناء! أدّيت اللحن كله بدقة.",
     nl: "Super gezongen! Je hebt de hele melodie zuiver geraakt.",
-    sv: "Fint sjunget! Hela melodin satt."
+    sv: "Fint sjunget! Hela melodin satt.",
+    no: "Kjempebra sunget! Du traff hele melodien rent."
   },
   "C-Dur ab dem Grundton": {
     fr: "Do majeur depuis la tonique",
@@ -1478,7 +1600,8 @@ registerColocatedPhrases({
     tr: "Tonikten başlayan Do majör",
     ar: "دو كبير من درجة الأساس",
     nl: "C majeur vanaf de grondtoon",
-    sv: "C-dur från grundtonen"
+    sv: "C-dur från grundtonen",
+    no: "C-dur fra grunntonen"
   },
   "Wechselnde Starttöne": {
     fr: "Notes de départ variées",
@@ -1490,7 +1613,8 @@ registerColocatedPhrases({
     tr: "Farklı başlangıç sesleri",
     ar: "نغمات بداية مختلفة",
     nl: "Wisselende starttonen",
-    sv: "Växlande starttoner"
+    sv: "Växlande starttoner",
+    no: "Skiftende starttoner"
   },
   "Aufwärts und abwärts": {
     fr: "En montant et en descendant",
@@ -1502,7 +1626,8 @@ registerColocatedPhrases({
     tr: "Çıkıcı ve inici",
     ar: "صعودًا وهبوطًا",
     nl: "Omhoog en omlaag",
-    sv: "Uppåt och nedåt"
+    sv: "Uppåt och nedåt",
+    no: "Oppover og nedover"
   },
   "Terzen in G- und F-Dur": {
     fr: "Tierces en sol et fa majeurs",
@@ -1514,7 +1639,8 @@ registerColocatedPhrases({
     tr: "Sol ve Fa majörde üçlüler",
     ar: "ثالثات في صول الكبير وفا الكبير",
     nl: "Tertsen in G en F majeur",
-    sv: "Terser i G- och F-dur"
+    sv: "Terser i G- och F-dur",
+    no: "Terser i G- og F-dur"
   },
   "Dur und Moll bis zur Quarte": {
     fr: "Majeur et mineur jusqu’à la quarte",
@@ -1526,7 +1652,8 @@ registerColocatedPhrases({
     tr: "Majör ve minörde dörtlüye kadar",
     ar: "الكبير والصغير حتى الرابعة",
     nl: "Majeur en mineur tot aan de kwart",
-    sv: "Dur och moll upp till kvarten"
+    sv: "Dur och moll upp till kvarten",
+    no: "Dur og moll opptil kvart"
   },
   "Sing ab dem Startton im eigenen Tempo.": {
     fr: "Pars de la première note et chante à ton rythme.",
@@ -1538,7 +1665,8 @@ registerColocatedPhrases({
     tr: "İlk notadan başlayıp kendi hızında söyle.",
     ar: "غنِّ بسرعتك بدءًا من النغمة الأولى.",
     nl: "Zing vanaf de starttoon in je eigen tempo.",
-    sv: "Sjung från starttonen i din egen takt."
+    sv: "Sjung från starttonen i din egen takt.",
+    no: "Syng fra starttonen i ditt eget tempo."
   },
   "Sing alle Noten vom Blatt.": {
     fr: "Chante toutes les notes à vue.",
@@ -1550,7 +1678,8 @@ registerColocatedPhrases({
     tr: "Tüm notaları deşifre söyle.",
     ar: "غنِّ كل النغمات من النوتة.",
     nl: "Zing alle noten van blad.",
-    sv: "Sjung alla noter från bladet."
+    sv: "Sjung alla noter från bladet.",
+    no: "Syng alle notene fra bladet."
   },
   "Vom Startton zur Melodie": {
     fr: "De la première note à la mélodie",
@@ -1562,7 +1691,8 @@ registerColocatedPhrases({
     tr: "İlk notadan melodiye",
     ar: "من النغمة الأولى إلى اللحن",
     nl: "Van de starttoon naar de melodie",
-    sv: "Från startton till melodi"
+    sv: "Från startton till melodi",
+    no: "Fra starttonen til melodien"
   },
   "Hör den Startton": {
     fr: "Écoute la première note",
@@ -1574,7 +1704,8 @@ registerColocatedPhrases({
     tr: "İlk notayı dinle",
     ar: "اسمع النغمة الأولى",
     nl: "Hoor de starttoon",
-    sv: "Hör starttonen"
+    sv: "Hör starttonen",
+    no: "Hør starttonen"
   },
   "Eine Stimme nachsingen": {
     fr: "Rechanter une voix",
@@ -1586,7 +1717,8 @@ registerColocatedPhrases({
     tr: "Bir partiyi tekrarla",
     ar: "أعد غناء صوت واحد",
     nl: "Een stem nazingen",
-    sv: "Sjung efter en stämma"
+    sv: "Sjung efter en stämma",
+    no: "Syng etter en stemme"
   },
   "Es wird kein Ton aufgenommen.": {
     fr: "Aucun son n'est enregistré.",
@@ -1598,6 +1730,7 @@ registerColocatedPhrases({
     tr: "Ses kaydı yapılmaz.",
     ar: "لا يُسجَّل أي صوت.",
     nl: "Er wordt geen geluid opgenomen.",
-    sv: "Inget ljud spelas in."
+    sv: "Inget ljud spelas in.",
+    no: "Ingen lyd blir tatt opp."
   }
 });

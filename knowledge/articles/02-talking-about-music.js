@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Cómo hablar de música?",
     "it": "Come parlare di musica?",
     "nl": "Hoe praat je over muziek?",
+    "no": "Hvordan snakker man om musikk?",
     "pl": "Jak rozmawiać o muzyce?",
     "tr": "Müzik hakkında nasıl konuşulur?",
     "uk": "Як говорити про музику?",
@@ -26,6 +27,7 @@ registerArticle({
     "es": "Compartir emociones, imágenes e impresiones con sencillez, sin jerga teórica",
     "it": "Condividere emozioni, immagini e impressioni con semplicità, senza gergo teorico",
     "nl": "Gevoelens, beelden & indrukken eenvoudig delen — helemaal zonder muziektheorie",
+    "no": "Del følelser, bilder og inntrykk på en enkel måte – helt uten fagspråk",
     "pl": "Jak prosto opisywać nastrój, obrazy i wrażenia ze słuchania — bez żargonu teoretycznego",
     "tr": "Teori jargonu olmadan duyguları, imgeleri ve izlenimleri rahatça paylaşmak",
     "uk": "Як просто ділитися почуттями, образами та враженнями — без жодної нотної теорії",
@@ -40,6 +42,7 @@ registerArticle({
     "es": "Escucha & diálogo",
     "it": "Ascolto & dialogo",
     "nl": "Luisteren & dialoog",
+    "no": "Lytting og samtale",
     "pl": "Słuchanie i rozmowa",
     "tr": "Dinleme & sohbet",
     "uk": "Слухання і діалог",
@@ -1064,6 +1067,176 @@ registerArticle({
             <li><strong>Ruimte:</strong> Nauw en heel dichtbij — of wijds, open en luchtig?</li>
             <li><strong>Beweging:</strong> Vooruitduwend, wiegend, struikelend — of stil zwevend?</li>
             <li><strong>Keerpunt:</strong> Welk ene moment doet het gevoel in het stuk kantelen?</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Opplevelse og språk</span>
+        <h2>Snakk om musikk uten å trenge noter eller fagord</h2>
+        <p class="article-lead">
+          En låt rører deg dypt, gjør deg urolig eller maler et tydelig bilde i hodet ditt – men straks noen spør: <em>«Vel, hva syntes du?»</em>, blir svaret ofte et hjelpeløst <em>«Ganske fint»</em> eller <em>«Ikke helt min greie»</em>. Hvorfor er det så vanskelig å sette ord på det vi hører – og hvordan blir det helt naturlig?
+        </p>
+
+        <p>
+          Mange tier om musikk fordi de tror man må kunne noter, faguttrykk eller navn på instrumenter for å få lov til å delta i samtalen. Det stemmer ikke. I hverdagen – når man lytter sammen, etter en konsert, i undervisning eller på øving – handler det sjelden om det tekniske <strong>hvorfor</strong>. Det avgjørende er <strong>hva</strong>: Hva kjenner du? Hva legger du merke til? Hvordan forandrer klangen seg for deg gjennom stykket?
+        </p>
+
+        <div class="k-song-ref">
+          <strong>Viktig poeng:</strong> Selv proffer, filmkomponister, orkestre og kordirigenter snakker i arbeidshverdagen først og fremst gjennom <em>følelser, bilder og kroppslige opplevelser</em>. En setning som <em>«I starten kjennes det som tett tåke, og midtveis åpner himmelen seg plutselig»</em> sier ofte mye mer musikalsk enn tørre fagmerkelapper.
+        </div>
+
+        <h3>1. Den viktigste grunnregelen: Fra dom til opplevelse</h3>
+        <p>
+          En dom som <em>«Det er kjedelig»</em>, <em>«Det er rart»</em> eller <em>«Det er kjempebra»</em> lukker samtalen fordi ingen vet hva som faktisk skjedde i øret ditt. En <strong>opplevelse</strong> derimot inviterer andre til å lytte med. Denne enkle tretrinnsbroen hjelper deg:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Hvor i stykket?</strong> Forankre inntrykket i tid: <em>«Helt i starten»</em>, <em>«Idet det vokser i styrke»</em>, <em>«Rett før slutten»</em> eller <em>«Ved det plutselige bruddet»</em>.</li>
+          <li><strong>Hva skjer der for meg?</strong> Hold deg bevisst til jeg-perspektivet: <em>«På meg virker det…»</em>, <em>«Der kjenner jeg…»</em>, <em>«For mine ører blir det da…»</em>.</li>
+          <li><strong>Hva minner følelsen om?</strong> Bruk helt vanlige ord fra rom, temperatur, bevegelse eller stemning: <em>«trangt»</em>, <em>«varmt»</em>, <em>«jagende»</em>, <em>«som å puste ut»</em>.</li>
+        </ul>
+
+        <h3>2. Seks enkle lytteområder for hverdagen</h3>
+        <p>
+          Du trenger ikke et stort spesialvokabular. Nesten alt musikk vekker i oss kan beskrives gjennom seks hverdagslige sanseområder som alle forstår med én gang:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>A. Stemning og følelsestone</h5>
+            <p>Gå ett steg videre fra «trist» og «glad»: Høres det mer <em>trøstende, vemodig, lengtende, stolt, lekent, rastløst, sårbart, høytidelig, ironisk, trygt, forsonende</em> eller <em>bittersøtt</em> ut? Ekstra treffende blir det når du beskriver blandinger: <em>«Lett på overflaten, men med en alvorlig undertone.»</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>B. Rom, nærhet og tetthet</h5>
+            <p>Hvor fullt og nært kjennes øyeblikket? Nyttige kontraster er <em>trangt, tett, kompakt, overfylt, tungt</em> mot <em>vidt, luftig, gjennomsiktig, ryddig, skjørt</em> – og <em>helt nært (som om noen hvisker i øret)</em> mot <em>langt borte / som i en stor sal</em>.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>C. Farge, varme og overflate</h5>
+            <p>Tenk deg at du kunne ta på eller se klangen: Er den <em>varm, gyllen, fløyelsmyk, matt, jordnær, røykfylt, myk</em> – eller mer <em>kjølig, sølvaktig, glassklar, lys, skarp, kantete, kornete, ru, metallisk</em>? Tyngde hjelper også: <em>tung som bly</em> mot <em>fjærlett</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>D. Bevegelse og kroppslig driv</h5>
+            <p>Hva gjør kroppen din (eller hva får den lyst til å gjøre)? Ord fulle av liv: <em>fremoverdrivende, spretten, slepende, marsjerende, snublende, svaiende, kretsende, andpusten, tilbakelent, nølende</em>. Spør deg selv: <em>Drar musikken meg med – eller holder den meg igjen?</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>E. Spenning, pust og forløp</h5>
+            <p>Hvert stykke forteller en liten reise: <em>ta fart, vente, vippepunkt, befrielse, brå stans, tilbaketrekning, et åpent spørsmål, å lande, etterklang</em>. Setninger som <em>«Der holder jeg pusten inni meg»</em> eller <em>«Der slipper endelig presset»</em> treffer blink.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>F. Samspill mellom stemmene</h5>
+            <p>Også uten å nevne instrumenter kan du skildre samspillet: <em>«Én stemme trer frem og forteller, mens resten legger et mykt teppe under»</em>, <em>«som en lek med spørsmål og svar»</em>, <em>«alle drar i samme retning»</em> eller <em>«plutselig snakker alle i munnen på hverandre»</em>.</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: Kjenn den samme klangforskjellen helt uten fagord</h4>
+          <p>Ikke tenk på «riktige toner» i disse tre korte parene – legg bare merke til hvilket <strong>hverdagsord</strong> som spontant dukker opp i kroppen:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Trangt og tett</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Vidt og luftig</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Varmt og mykt</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Lyst og spisst</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Drivende fremover</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Svevende og rolig</button>
+          </div>
+        </div>
+
+        <h3>3. Hva som hjelper samtalen – og hva som bremser den</h3>
+        <p>
+          Enkelte velmente uttrykk gjør dessverre samtalen trang med én gang eller skaper misforståelser – særlig når folk med ulik bakgrunn snakker sammen.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lite hjelpsomt og uklart</h5>
+            <p><strong>Tomme merkelapper:</strong> «Bra / dårlig / billig / profesjonelt / umusikalsk.» De feller bare en dom, og lar den andre lure på hva som egentlig rørte eller forstyrret deg.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Tydelig og inviterende</h5>
+            <p><strong>Beskriv virkningen:</strong> «Den rolige starten drar meg rett inn – i midtpartiet blir stemningen derimot litt for jagende og skarp for meg.»</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Halvgjette fagord</h5>
+            <p>Ord som «falskt», «atonalt», «overstyrt», «for mye dynamikk» eller «surt» når man egentlig mener «det gnisser», «det blir for spisst» eller «jeg savner varme» – fagfolk legger ofte noe helt annet i de tekniske begrepene.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ærlig bildespråk</h5>
+            <p>Vær heller direkte: «Jeg kan ikke fagordet, men akkurat der kjennes det som om to kanter gnisser mot hverandre før det mykner opp igjen.»</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Persondommer og båser</h5>
+            <p>«Han har ingen innlevelse» eller «Typisk heismusikk / ren kommers.» Å sette merkelapper på folk eller sjangre gjør samtalen defensiv med én gang.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Pek på øyeblikk og kontrast</h5>
+            <p>«For meg flyter hele dette partiet så jevnt avgårde at jeg savner en liten krok eller kant å holde meg fast i.»</p>
+          </div>
+        </div>
+
+        <h3>4. Oversetteren: Fra «liksom…» til klare setninger</h3>
+        <p>
+          Ofte skal det bare et lite dytt til for å gjøre en vag magefølelse om til en treffende setning. Disse seks hverdags­eksemplene viser hvor enkelt det er:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Høres liksom rart / surt ut.»</strong>
+              <span>Bedre: «På det stedet er det noe som gnisser litt for meg – urolig, nesten som å miste balansen et øyeblikk.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Skikkelig kjedelig.»</strong>
+              <span>Bedre: «Det blir veldig lenge i samme stemning; jeg går og venter på et lite brudd eller skifte.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Bare helt sykt fint!»</strong>
+              <span>Bedre: «I den overgangen åpner rommet seg skikkelig opp – plutselig kan jeg trekke pusten dypt.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Det går liksom for fort.»</strong>
+              <span>Bedre: «For meg hoper ting seg litt opp der – det kjennes stresset selv om tempoet egentlig er det samme.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «For høyt / slitsomt!»</strong>
+              <span>Bedre: «I det sterke partiet pakker alt seg veldig tett sammen og blir hardt og stikkende i ørene mine.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Bare trist musikk.»</strong>
+              <span>Bedre: «Det virker ikke fortvilet, men heller stille, tilbakeskuende og litt trøstende, som en sen kveld.»</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. Tips til ulike situasjoner</h3>
+        <ul class="article-steps-list">
+          <li><strong>Etter en konsert eller når du lytter med venner:</strong> Bytt ut <em>«Likte du det?»</em> med spørsmål som <em>«Hvilket øyeblikk husker du best?»</em>, <em>«Hvilken tid på døgnet eller filmscene passer til dette?»</em> eller <em>«Hvor fanget musikken deg – og hvor mistet du tråden?»</em></li>
+          <li><strong>I kor, band eller spilletimer:</strong> Speil det som allerede fungerer før du ønsker deg en endring (<em>«Versene låter allerede nydelig vart og tilbaketrukket – i siste del ønsker jeg meg enda mer glød og løft»</em>). Og når du selv lærer eller synger: Våg å si <em>«Der kjennes det trangt/tungt/jagende for meg»</em> – akkurat slike ærlige inntrykk kan lærere omsette direkte til god hjelp!</li>
+          <li><strong>Når to mennesker hører helt forskjellige ting:</strong> Det som låter <em>trøstende</em> for deg, kan oppleves som <em>vemodig</em> eller kjølig for en annen. I musikk finnes det ikke noe riktig eller galt ved følelser – egne minner, kultur og dagsform lytter alltid med. Det er nettopp ulikhetene som gjør samtalen spennende.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Huskelapp til neste musikksamtale (4 enkle spørsmål)</h4>
+          <p>Når ordene stopper opp, plukker du bare ut <strong>ett</strong> av disse fire spørsmålene:</p>
+          <ul class="article-steps-list">
+            <li><strong>Farge og følelse:</strong> Er det mest varmt, mykt og mørkt – eller lyst, kjølig og spisst?</li>
+            <li><strong>Rom:</strong> Virker det trangt og nært – eller vidt, åpent og luftig?</li>
+            <li><strong>Bevegelse:</strong> Driver det fremover, vugger det, hakker det – eller står det stille?</li>
+            <li><strong>Forløp:</strong> Hvilket øyeblikk endrer plutselig følelsen i stykket?</li>
           </ul>
         </div>
       </div>

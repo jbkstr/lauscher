@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET_LANGS = ("fr", "es", "it", "nl", "pl", "uk", "ur", "tr", "ar", "sv")
+TARGET_LANGS = ("fr", "es", "it", "nl", "no", "pl", "uk", "ur", "tr", "ar", "sv")
 ALL_LANGS = ("de", "en") + TARGET_LANGS
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}")
 SUSPICIOUS_RE = re.compile(r"\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}")

@@ -2,6 +2,116 @@
 "use strict";
 
 registerCircle({
+  no: {
+    "C": {
+      "sig": "0 fortegn",
+      "major": "C-dur",
+      "minor": "a-moll",
+      "enharmonic": "",
+      "acc": "Ingen kryss eller b-er (bare hvite tangenter på pianoet)",
+      "trick": "Nullpunktet kl. 12 i kvintsirkelen: alle stamtonene som referanse.",
+      "vibe": "Åpen og nøytral: ideell å starte med, for kor og bladlesing."
+    },
+    "G": {
+      "sig": "1 kryss (♯)",
+      "major": "G-dur",
+      "minor": "e-moll",
+      "enharmonic": "",
+      "acc": "1♯: Fiss (leietone til G)",
+      "trick": "Siste kryss (Fiss) + 1 halvtone opp = G-dur.",
+      "vibe": "Åpen og klangrik på akustisk gitar, strykere og i folk/pop."
+    },
+    "D": {
+      "sig": "2 kryss (♯)",
+      "major": "D-dur",
+      "minor": "h-moll",
+      "enharmonic": "",
+      "acc": "2♯: Fiss, Ciss",
+      "trick": "Siste kryss = Ciss → 1 halvtone opp = D-dur.",
+      "vibe": "Strålende toneart for strykere, rock og orkester."
+    },
+    "A": {
+      "sig": "3 kryss (♯)",
+      "major": "A-dur",
+      "minor": "fiss-moll",
+      "enharmonic": "",
+      "acc": "3♯: Fiss, Ciss, Giss",
+      "trick": "Siste kryss = Giss → 1 halvtone opp = A-dur.",
+      "vibe": "Varm og lys på gitar, fiolin og for sang."
+    },
+    "E": {
+      "sig": "4 kryss (♯)",
+      "major": "E-dur",
+      "minor": "ciss-moll",
+      "enharmonic": "",
+      "acc": "4♯: Fiss, Ciss, Giss, Diss",
+      "trick": "Siste kryss = Diss → 1 halvtone opp = E-dur.",
+      "vibe": "Elgitarens, bluesens og den klassiske rockens hjemmebane."
+    },
+    "B": {
+      "sig": "5 kryss (♯) / 7♭",
+      "major": "H-dur",
+      "minor": "giss-moll",
+      "enharmonic": "Enharmonisk: Cess-dur (7♭) / ass-moll",
+      "acc": "5♯: Fiss, Ciss, Giss, Diss, Aiss",
+      "trick": "Siste kryss = Aiss → 1 halvtone opp = H-dur.",
+      "vibe": "Ligger overraskende godt under fingrene på piano (bruker alle 5 svarte tangenter)."
+    },
+    "F#": {
+      "sig": "6 kryss / 6 b-er",
+      "major": "Fiss-dur",
+      "minor": "diss- / ess-moll",
+      "enharmonic": "Enharmonisk bro kl. 6: Fiss-dur (6♯) klinger nøyaktig likt som Gess-dur (6♭: Gess–Ass–B–Cess–Dess–Ess–F).",
+      "acc": "6♯: Fiss, Ciss, Giss, Diss, Aiss, Eiss  (eller 6♭: B, Ess, Ass, Dess, Gess, Cess)",
+      "trick": "Rett overfor C-dur (tritonuspol!): herfra er b-er ofte lettere å lese.",
+      "vibe": "Rik, glitrende klangfarge, elsket i gospel, R&B og impresjonisme."
+    },
+    "Db": {
+      "sig": "5 b-er (♭) / 7♯",
+      "major": "Dess-dur",
+      "minor": "b-moll",
+      "enharmonic": "Enharmonisk: Ciss-dur (7♯) / aiss-moll",
+      "acc": "5♭: B, Ess, Ass, Dess, Gess",
+      "trick": "Den nest siste b-en er Dess → Dess-dur!",
+      "vibe": "Fløyelsmyk og romantisk, elsket av jazzpianister og i ballader."
+    },
+    "Ab": {
+      "sig": "4 b-er (♭)",
+      "major": "Ass-dur",
+      "minor": "f-moll",
+      "enharmonic": "",
+      "acc": "4♭: B, Ess, Ass, Dess",
+      "trick": "Nest siste b = Ass → Ass-dur.",
+      "vibe": "Myk og bred: en ekte klassiker for jazzstandarder, soul og blåsere."
+    },
+    "Eb": {
+      "sig": "3 b-er (♭)",
+      "major": "Ess-dur",
+      "minor": "c-moll",
+      "enharmonic": "",
+      "acc": "3♭: B, Ess, Ass",
+      "trick": "Nest siste b = Ess → Ess-dur.",
+      "vibe": "Edel og kraftfull for messingblåsere, altsaksofon og symfoniorkester."
+    },
+    "Bb": {
+      "sig": "2 b-er (♭)",
+      "major": "B-dur",
+      "minor": "g-moll",
+      "enharmonic": "",
+      "acc": "2♭: B, Ess",
+      "trick": "Nest siste b = B → B-dur.",
+      "vibe": "Hovedtonearten i storband, trompet, klarinett og moderne jazz."
+    },
+    "F": {
+      "sig": "1 b (♭)",
+      "major": "F-dur",
+      "minor": "d-moll",
+      "enharmonic": "",
+      "acc": "1♭: B (H senkes til B)",
+      "trick": "Den eneste du lærer utenat: én b ved nøkkelen er alltid F-dur.",
+      "vibe": "Varm og pastoral, elsket av kor, horn og viseballader."
+    }
+  },
   nl: {
     "C": {
       "sig": "0 voortekens",

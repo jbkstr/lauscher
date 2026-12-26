@@ -12,6 +12,7 @@ registerArticle({
     "es": "El efecto escalofrío: subdominante menor iv → I",
     "it": "L’effetto brivido: sottodominante minore iv → I",
     "nl": "De kippenveltruc: mineur-subdominant (iv → I)",
+    "no": "Gåsehudtrikset: Mollsubdominante (iv → I)",
     "pl": "Chwyt na gęsią skórkę: molowe iv → I",
     "tr": "Tüyleri diken diken eden etki: minör subdominant iv → I",
     "uk": "Хід до мурашок: мінорна iv → I",
@@ -26,6 +27,7 @@ registerArticle({
     "es": "De los Beatles a Radiohead y Disney: cuando el mayor se vuelve agridulce",
     "it": "Dai Beatles ai Radiohead e a Disney: quando il maggiore si fa agrodolce",
     "nl": "Van The Beatles tot Radiohead & Disney: als majeur even bitterzoet wordt",
+    "no": "Fra The Beatles til Radiohead og Disney: Når dur blir kortvarig vemodig",
     "pl": "Od The Beatles po Radiohead i Disneya: jak dur nabiera słodkiej nostalgii",
     "tr": "Beatles'tan Radiohead'e ve Disney'e: majör tatlı-acıya dönüştüğünde",
     "uk": "Від The Beatles до Radiohead і Disney: як мажор раптом набуває солодкої ностальгії",
@@ -40,6 +42,7 @@ registerArticle({
     "es": "Secreto de composición",
     "it": "Segreto di composizione",
     "nl": "Songwriting-geheim",
+    "no": "Låtskriverhemmelighet",
     "pl": "Sekret songwritingu",
     "tr": "Beste sırrı",
     "uk": "Секрет сонграйтингу",
@@ -230,6 +233,37 @@ registerArticle({
           <li><strong>Oasis – “Don’t Look Back in Anger”</strong> (precies aan het eind van de pre-chorus)</li>
           <li><strong>Green Day – “Wake Me Up When September Ends”</strong></li>
           <li>Talloze <strong>Disney- &amp; Pixar-finales</strong> uit de gouden tijd</li>
+        </ul>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmoniske farger</span>
+        <h2>Pophistoriens vakreste akkordskifte?</h2>
+        <p class="article-lead">
+          Se for deg en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominante <strong>IV</strong>) – og plutselig farges himmelen gyllen og vemodig et lite øyeblikk før solen bryter gjennom igjen.
+        </p>
+
+        <h3>Hva skjer i IV → iv → I?</h3>
+        <p>
+          I C-dur er subdominanten en <strong>F-dur-treklang (F – A – C)</strong>. Hvis vi nå senker den midterste tonen <strong>A</strong> med én halvtone ned til <strong>A♭</strong>, blir den til <strong>F-moll (iv)</strong>. Denne tonen <strong>A♭</strong> er «lånt» fra C-moll og glir deretter silkemykt videre ned til <strong>G</strong> i C-dur-akkorden (<strong>A → A♭ → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hør den direkte sammenligningen:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Vanlig: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Med molltriks: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Kjente låter med akkurat denne effekten</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – «In My Life»</strong></li>
+          <li><strong>Radiohead – «Creep»</strong> (hele verset og refrenget: G – H – C – Cm)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (rett før slutten av før-refrenget)</li>
+          <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
+          <li>Utallige klassiske finaler fra <strong>Disney og Pixar</strong></li>
         </ul>
       </div>
     `,

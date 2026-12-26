@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Por qué el dórico suena a Santana?",
     "it": "Perché il dorico suona come Santana?",
     "nl": "Waarom klinkt dorisch als Santana?",
+    "no": "Hvorfor høres dorisk ut som Santana?",
     "pl": "Dlaczego skala dorycka brzmi jak Santana?",
     "tr": "Doryen mod neden Santana gibi tınlıyor?",
     "uk": "Чому дорійський лад звучить як Сантана?",
@@ -26,6 +27,7 @@ registerArticle({
     "es": "Una sola nota marca la diferencia: así reconoces los modos por su nota característica",
     "it": "Una sola nota fa la differenza: così riconosci i modi dalla loro nota caratteristica",
     "nl": "Eén enkele noot maakt het verschil: zo herken je modi aan hun karakteristieke noot",
+    "no": "Én enkelt tone gjør forskjellen: slik gjenkjenner du modi på karaktertonen sin",
     "pl": "Jeden dźwięk robi różnicę: tak rozpoznasz skale modalne po ich dźwięku charakterystycznym",
     "tr": "Tek bir nota farkı yaratır: modları karakteristik notalarından böyle tanırsın",
     "uk": "Одна нота робить різницю: так ти впізнаєш лади за їхнім характерним звуком",
@@ -40,6 +42,7 @@ registerArticle({
     "es": "Modos y color",
     "it": "Modi e colore",
     "nl": "Modi & klankkleur",
+    "no": "Modi & klangfarge",
     "pl": "Skale modalne i barwa",
     "tr": "Modlar ve ses rengi",
     "uk": "Лади й звукове забарвлення",
@@ -578,6 +581,95 @@ registerArticle({
             <li><strong>Kies eerst majeur of mineur:</strong> De terts boven de grondtoon halveert de keuzes meteen.</li>
             <li><strong>Zet de grondtoon-drone aan:</strong> Boven een liggende grondtoon hoor je elke wrijving van de karakteristieke toon veel duidelijker.</li>
             <li><strong>Neurie de grondtoon mee:</strong> Let op welke toon “vreemd, maar mooi” aanvoelt. Dat is bijna altijd de karakteristieke toon.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Høre modi</span>
+        <h2>Sju farger fra de samme sju tonene</h2>
+        <p class="article-lead">
+          Spill bare de hvite tangentene på pianoet – én gang fra C til C, én gang fra D til D. Det er nøyaktig de samme tonene, og likevel høres den ene ut som en barnesang og den andre som Santanas <em>«Oye Como Va»</em>. Grunnen: Når grunntonen flytter seg, flytter «hjemme» seg med den, og dermed havner halvtone-trinnene på andre steder. Akkurat det gir hver modus sin farge.
+        </p>
+
+        <h3>Trikset: Sammenlign alltid med dur eller moll</h3>
+        <p>
+          Ingen hører sju skalaer utenat. Trente ører stiller i stedet to spørsmål: <strong>Høres grunnakkorden ut som dur eller moll?</strong> Og deretter: <strong>Hvilken ene tone skiller seg fra vanlig dur eller moll?</strong> Denne tonen heter <strong>karaktertone</strong> – den er hele personligheten til modusen.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydisk = dur med ♯4</h5>
+            <p>Den forstørrede kvarten løfter dur fra bakken: svevende, undrende, filmatisk. Typisk for John Williams’ filmmusikk, kjenningsmelodien til <em>The Simpsons</em> og Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Karaktervending</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Pendel I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Miksolydisk = dur med ♭7</h5>
+            <p>Den lave septimen gjør dur jordnær, avslappet og rocka – uten den pågående leietonen. Hør den i <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> og utallige rock- og folkriff.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Karaktervending</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendel I – ♭VII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorisk = moll med ♮6</h5>
+            <p>Den store seksten lyser opp moll: kul, groovy, litt håpefull. <em>«Oye Como Va»</em>, Miles Davis’ <em>«So What»</em> og <em>«Scarborough Fair»</em> lever på den.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Karaktervending</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Pendel i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frygisk = moll med ♭2</h5>
+            <p>Den lave sekunden rett over grunntonen høres mørk, spansk og truende ut – flamenco og metalriff elsker den.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karaktervending</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendel i – ♭II</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Naboene med bare én forskjell</h3>
+        <p>De fleste forvekslinger skjer mellom to modi som bare skiller seg i én enkelt tone. Hør parene rett etter hverandre, hver gang med grunntone C:</p>
+        <p><strong>Jonisk ↔ Lydisk:</strong> bare kvarten (F eller F♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jonisk</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C-lydisk</button>
+        </div>
+        <p><strong>Jonisk ↔ Miksolydisk:</strong> bare septimen (H eller B)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jonisk</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C-miksolydisk</button>
+        </div>
+        <p><strong>Eolisk ↔ Dorisk:</strong> bare seksten (A♭ eller A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eolisk</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C-dorisk</button>
+        </div>
+        <p><strong>Eolisk ↔ Frygisk:</strong> bare sekunden (D eller D♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eolisk</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C-frygisk</button>
+        </div>
+
+        <h3>Fra lyst til mørkt</h3>
+        <p>
+          Sorterer man de sju modiene etter hvor mange toner som er senket sammenlignet med lydisk, får man en stige fra den lyseste til den mørkeste klangen: <strong>Lydisk → Jonisk → Miksolydisk → Dorisk → Eolisk → Frygisk → Lokrisk</strong>. Hvert steg mot høyre senker nøyaktig én tone. Lokrisk står helt nederst: Med sin forminskede kvint har den ingen stabil grunnakkord og dukker nesten bare opp i metal og jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Gå til oppslagsverket for modi →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Tips for trening med modi</h4>
+          <ul class="article-steps-list">
+            <li><strong>Avgjør dur eller moll først:</strong> Tersen over grunntonen halverer utvalget umiddelbart.</li>
+            <li><strong>Slå på grunntone-drone:</strong> Over en liggende grunntone hører du hver minste gnissning fra karaktertonen mye tydeligere.</li>
+            <li><strong>Nynn grunntonen med:</strong> Legg merke til hvilken tone som føles «fremmed, men vakker». Det er nesten alltid karaktertonen.</li>
           </ul>
         </div>
       </div>

@@ -231,7 +231,7 @@ const report = {
   }
 };
 
-const langs = ["fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar", "sv"];
+const langs = ["fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"];
 const I18N_STATIC = vm.runInContext("I18N_STATIC", sandbox);
 const I18N_STATIC_BY_LANG = vm.runInContext("I18N_STATIC_BY_LANG", sandbox);
 const LOCALIZED_TABLES_BY_LANG = vm.runInContext("LOCALIZED_TABLES_BY_LANG", sandbox);
@@ -247,8 +247,8 @@ for (const lang of ["de", "en", ...langs]) {
   }
 }
 
-// 1. Check index.html data-i18n keys across all 12 languages
-const missingStaticByLang = { de: [], en: [], fr: [], es: [], it: [], nl: [], pl: [], tr: [], uk: [], ur: [], ar: [], sv: [] };
+// 1. Check index.html data-i18n keys across all 13 languages
+const missingStaticByLang = { de: [], en: [], fr: [], es: [], it: [], nl: [], no: [], pl: [], tr: [], uk: [], ur: [], ar: [], sv: [] };
 for (const key of staticKeys) {
   const base = I18N_STATIC[key];
   if (!base || typeof base.de !== "string") missingStaticByLang.de.push(key);
@@ -384,7 +384,7 @@ function extractCallSkeleton(src, openParenIdx) {
 }
 
 const trCallRe = /\b(?:tr|tf)\(\s*"([^"\\\n]+)"\s*,\s*"([^"\\\n]+)"\s*(\)|,)/g;
-const missingTrByLang = { fr: new Set(), es: new Set(), it: new Set(), nl: new Set(), pl: new Set(), tr: new Set(), uk: new Set(), ur: new Set(), ar: new Set(), sv: new Set() };
+const missingTrByLang = { fr: new Set(), es: new Set(), it: new Set(), nl: new Set(), no: new Set(), pl: new Set(), tr: new Set(), uk: new Set(), ur: new Set(), ar: new Set(), sv: new Set() };
 for (const rel of appScripts) {
   const src = fs.readFileSync(path.join(root, rel), "utf8");
   let m;
@@ -690,7 +690,7 @@ def main() -> int:
         test_summary = ""
     print(
         f"✓ Projekt-Check bestanden: {js_checked} JS-Dateien, "
-        f"{stats.get('staticKeys', '?')} data-i18n-Keys (12 Sprachen), "
+        f"{stats.get('staticKeys', '?')} data-i18n-Keys (13 Sprachen), "
         f"{stats.get('quotesCount', '?')} Quotes, "
         f"{stats.get('knowledgeArticles', '?')} Wissensartikel"
         f"{test_summary}"

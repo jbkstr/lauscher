@@ -689,6 +689,233 @@ registerRenderers("physics", {
     </article>
   `;
 },
+  no: function renderPhysicsReferenceHTML_NO() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Hvordan lyd &amp; toner oppstår</span>
+        <span class="k-ratio-chip">ca. 343 m/s</span>
+      </div>
+      <h4>Fra vibrerende luft til en sinusbølge</h4>
+      <p>
+        Slå an en gitarstreng eller begynn å nynne, og noe vibrerer lynraskt frem og tilbake. Disse små svingningene dytter på luftpartiklene rundt seg – og sender en trykkbølge gjennom rommet i omtrent <strong>343 meter i sekundet</strong>. Så snart bølgen når øret ditt, vibrerer trommehinnen i nøyaktig samme takt, og hjernen gjør det til musikk.
+      </p>
+      <p>
+        Tenk deg en huske som svinger jevnt og mykt frem og tilbake: hvis du tegner den rolige opp-og-ned-bevegelsen over tid, får du en <strong>sinusbølge</strong> (<em>sinuskurve</em>). Den er den reneste byggeklossen i naturen – bare <strong>én enkelt frekvens</strong> uten noe ekstra. Ekte instrumenter vibrerer derimot langt mer sammensatt fordi de blander mange ekstra bølger samtidig.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Ren sinusbølge (1 frekvens)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Myk S-form uten skarpe kanter – låter klart og nøytralt, som en stemmegaffel eller myk plystring.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Ekte tone (grunntone + overtoner)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Flere sinusbølger stables oppå hverandre. Toppene og dalene gir hvert instrument sin egen karakteristiske klang.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertz (Hz) = Hastighet</strong>
+          <span><code>65 Hz</code> (dyp <code>C2</code>) svinger 65 ganger i sekundet – en fysisk luftbølge på <strong>5,24 meter</strong>! <code>440 Hz</code> (<code>A4</code>) krymper til bare <strong>78 cm</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Oktav = Dobbel hastighet</strong>
+          <span>Øret følger forhold, ikke løse Hz-tall: spranget fra <code>220 → 440 Hz</code> (+220 Hz) og <code>440 → 880 Hz</code> (+440 Hz) låter nøyaktig like stort – begge er 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Amplitude = Volum</strong>
+          <span>Hvor kraftig bølgen skyver frem og tilbake (desibel, dB) bestemmer lydstyrken uten å endre tonehøyden.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Bølgeform = Klangfarge</strong>
+          <span>Myk bølge = rund og fløyteaktig. Kantete bølge = skarp og lys som en trompet eller vrengt gitar.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Lytt med – oktavsprang &amp; bølgeformer på C4 (261,6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Ren sinusbølge</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Trekant (mykere)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Sagtann (skarp)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Frekvensspekteret</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>Klang-fingeravtrykk: hva skjuler seg egentlig i én tone?</h4>
+      <p>
+        Når et piano og en gitar spiller nøyaktig samme <code>C4</code>, hører du forskjellen på brøkdelen av et sekund – selv om grunntonen er identisk! Hemmeligheten er <strong>frekvensspekteret</strong>: hver ekte tone består av en hel bukett sinusbølger som klinger samtidig.
+      </p>
+      <p>
+        Se på et spekter (som en EQ-graf i musikkappen din) som et røntgenbilde av lyd: helt til venstre står grunntonen (<code>1×</code>), og til høyre strekker de raskere overtonene seg utover (<code>2×</code> til <code>10×</code>). Velg en klang under for å se og høre oppskriften:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Ren sinustone:</strong> Bare én enslig søyle ved 1× – null overtoner. Låter krystallrent, nesten sterilt, uten høyere frekvenser som farger klangen.">▶ Sinusbølge (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Sterk grunntone støttet av runde nedre overtoner som fader mykt ut oppover – det gir pianoet sin fyldige, varme klang.">▶ Pianosample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitar (sample):</strong> Klimprede strenger sender merkbart mer energi inn i de midtre og øvre søylene – der kommer den lyse kanten og plekteranslaget fra.">▶ Gitarsample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Strykere (sample):</strong> Buen holder selv høye overtoner (6×–10×) i stadig bevegelse – noe som gir en silkemyk glans som bærer lett gjennom en miks.">▶ Strykersample (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Ren sinustone:</strong> Bare én enslig søyle ved 1× – null overtoner. Låter krystallrent, nesten sterilt, uten høyere frekvenser som farger klangen.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Sub &amp; bass (20 – 250 Hz)</strong>
+          <span>Basstrommer, basslinjer, det dype fundamentet. Lange bølger du ofte kjenner i brystet før du bevisst analyserer dem.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Mellomtone &amp; varme (250 Hz – 2 kHz)</strong>
+          <span>Vokal, pianoklang, gitarakkorder. Dette området gir fylde – presser du for mye, låter det raskt boksaktig.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Presens &amp; skarphet (2 – 6 kHz)</strong>
+          <span>Konsonanter («T», «K»), plekterklikk, snerten i en skarptromme. Menneskeøret er ekstra følsomt her.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Luft &amp; glans (6 – 20 kHz)</strong>
+          <span>Cymbalsus, pust i vokal, fin gnist helt opp til den øvre grensen for menneskelig hørsel.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Interaktiv bølgelab</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Pause bølge</button>
+      </div>
+      <h4>Se direkte hvordan to bølger smelter sammen</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Stiplede linjer markerer <strong>1 hel svingning av grunntonen (grønn)</strong>. Under står <strong>2. tone (oransje)</strong> – og spor 3 nederst tegner i sanntid den <strong>sammensatte bølgen</strong>, akkurat slik den treffer trommehinnen din.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_NO["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">Oktav (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">Kvint (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">Kvart (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">Stor ters (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">Liten ters (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">Stor sekst (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">Tritonus (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">Liten sekund (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Naturens innebygde skala</span>
+        <span class="k-ratio-chip">1× til 12× grunntone</span>
+      </div>
+      <h4>Stående bølger &amp; den harmoniske overtonerekken (1.–12.)</h4>
+      <p>
+        Hold en gitarstreng fast i begge ender og slå den an: endene må stå stille, så strengen svinger både som én stor bue OG deler seg samtidig i halvdeler (2× så raskt), tredeler (3×), fjerdedeler (4×)… Det betyr at én enkelt tone i smug inneholder en hel stige av overtoner!
+      </p>
+      <p>
+        Trykk på brikkene under! Legg merke til de lilla merkede tonene <strong>7</strong> og <strong>11</strong> (den klassiske «alpehorn-fa»): de ligger rett <em>mellom</em> pianotangentene – rå, naturlige overtoner.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_NO.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Deltone #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Hvorfor dur låter så stødig:</strong> Overtonene <strong>4 : 5 : 6</strong> danner nederst helt av seg selv en klar durakkord. En ren mollakkord gjemmer seg først mye høyere oppe ved <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_NO.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Hele rekken (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Durkjerne (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Mollkjerne (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Akustisk sveving</span>
+        <span class="k-ratio-chip">Forskjell i Hz = pulser/s</span>
+      </div>
+      <h4>Vuggende bølger: stemme strenger på gehør</h4>
+      <p>
+        Spill to strenger som er nesten likt stemt, så faller bølgetoppene sammen et øyeblikk (dobbelt så sterkt) før de motvirker hverandre (svakere). Den langsomme «wah-wah-wah»-pulseringen kalles <strong>sveving</strong>. Antall pulser i sekundet er lik den nøyaktige <strong>Hz-forskjellen</strong> mellom tonene – så snart de stemmer rent, forsvinner svevingen!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Fjellstø)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 pulser/s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · Rask blaffring)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · Rå gnisning)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Stemming &amp; pianokompromisset</span>
+        <span class="k-ratio-chip">+23,5 cent forskjell</span>
+      </div>
+      <h4>Hvorfor ikke ett eneste piano på jorda er «helt rent»</h4>
+      <p>
+        Et merkelig lune i matematikken: stabler du 12 matematisk rene kvinter (3:2) etter hverandre, skyter du forbi 7 rene oktaver med omtrent <strong>23,5 cent</strong>! Stemmer du et piano strengt rent for C-dur, låter fjerne tonearter som Fiss-dur smertefullt surt.
+      </p>
+      <p>
+        Den smarte løsningen bak moderne musikk er <strong>likesvevende temperatur</strong>: oktaven deles i 12 helt like små steg. Nå fungerer hver låt i alle tonearter – selv om den store tersen (C–E) på pianoet ligger <strong>14 cent høyere</strong> enn i ren naturstemming. Sammenlign teoretisk ren stemming med ekte studiopianosamples:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Ren naturstemming (5:4)</h5>
+          <p>Ingen sveving – smelter mykt sammen, men fungerer ikke rent i alle tonearter:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Ren ters (5:4 · Stabil)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Ren C-durtreklang</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Piano / likesvevende (+14 ct)</h5>
+          <p>Ekte studiopianosamples: lett skimmer – rent spillbar i alle 12 tonearter:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Pianoters (sample C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Piano C-dur (sample)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
   fr: function renderPhysicsReferenceHTML_FR() {
   return `
     <article class="knowledge-card">

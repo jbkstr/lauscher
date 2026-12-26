@@ -104,6 +104,40 @@ registerRenderers("intervalNamingGuide", {
     </details>
   `;
 },
+  no: function getIntervalNamingGuideHTML_NO() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Aktivt: P / G / k" : "Aktivt: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Navngivning &amp; symboler</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>Slik fungerer intervallsymbolene (bokstav + tall)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Hver intervallforkortelse samler to opplysninger i to tegn: <strong>tallet</strong> teller skalatrinn, mens <strong>forbokstaven</strong> angir den nøyaktige størrelsen i halvtoner.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Tallet (<code>1</code>–<code>9</code>) teller skalatrinn:</strong> Fra <code>1</code> = prim (samme tone), <code>2</code> = sekund, <code>3</code> = ters, <code>4</code> = kvart, <code>5</code> = kvint, <code>6</code> = sekst, <code>7</code> = septim, <code>8</code> = oktav til <code>9</code> = none.</li>
+          <li><strong>2. Rene intervaller (<code>P</code>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> og <code>P8</code> finnes bare i én ren form – åpne, stabile frekvensforhold uten oppdeling i stor og liten.</li>
+          <li><strong>3. Store &amp; små par (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Disse fem størrelsene finnes i to varianter som skiller seg med <strong>1 halvtone</strong>:<br>
+            – <strong>Internasjonalt (<code>P / M / m</code>):</strong> stor bokstav <strong><code>M</code></strong> (<em>Major</em> = stor) angir det videre, lysere intervallet; liten bokstav <strong><code>m</code></strong> (<em>minor</em> = liten) ligger 1 halvtone tettere (f.eks. <code>M3</code> vs. <code>m3</code>). Store og små bokstaver er avgjørende her!<br>
+            – <strong>Tysk (<code>P / G / k</code>):</strong> stor bokstav <strong><code>G</code></strong> (<em>Groß</em> = stor) vs. liten bokstav <strong><code>k</code></strong> (<em>klein</em>, f.eks. <code>G3</code> vs. <code>k3</code>).</li>
+          <li><strong>4. Tritonus (<code>TT</code>):</strong> Deler oktaven nøyaktig på midten ved <strong>6 halvtoner</strong>, midt mellom <code>P4</code> og <code>P5</code> (forstørret kvart / forminsket kvint).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Aktive symboler:</strong> Sekunder: <code>${sym("m2")}</code> (1 HT) vs. <code>${sym("M2")}</code> (2 HT) · Terser: <code>${sym("m3")}</code> (3 HT) vs. <code>${sym("M3")}</code> (4 HT)</div>
+          <div><strong>Tilpass:</strong> Bytt når som helst mellom <strong>Tysk (P / G / k)</strong> og <strong>Internasjonalt (P / M / m)</strong> under <strong>Innstillinger → Musikknotasjon → Intervallnavngivning</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
   fr: function getIntervalNamingGuideHTML_FR() {
   const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
   const schemeBadge = useGerman ? "Actif : P / G / k" : "Actif : P / M / m";

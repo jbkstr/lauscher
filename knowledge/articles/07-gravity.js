@@ -12,6 +12,7 @@ registerArticle({
     "es": "Magnetismo musical: nota sensible y tritono",
     "it": "Magnetismo musicale: sensibile e tritono",
     "nl": "Magnetisme in het oor: leidtoon & tritonus",
+    "no": "Magnetisme i øret: Leietone og tritonus",
     "pl": "Muzyczny magnetyzm: dźwięk prowadzący i tryton",
     "tr": "Müzikal mıknatıs: yeden ses ve triton",
     "uk": "Музичний магнетизм: ввідний тон і тритон",
@@ -26,6 +27,7 @@ registerArticle({
     "es": "Cómo dos semitonos hacen que tu cerebro quiera resolver",
     "it": "Come due semitoni fanno venire al cervello la voglia di risolvere",
     "nl": "Hoe twee halve tonen je brein laten verlangen naar oplossing",
+    "no": "Hvordan to halvtoner får hjernen vår til å lengte etter oppløsning",
     "pl": "Jak dwa kroki półtonowe zmuszają mózg do wyczekiwania rozwiązania",
     "tr": "İki yarım tonun beynimizde nasıl güçlü bir çözülme isteği yarattığı",
     "uk": "Як два кроки на півтон змушують мозок жадати розв’язання",
@@ -40,6 +42,7 @@ registerArticle({
     "es": "Tensión & distensión",
     "it": "Tensione & distensione",
     "nl": "Spanning & oplossing",
+    "no": "Spenning og oppløsning",
     "pl": "Napięcie i rozwiązanie",
     "tr": "Gerilim & çözülme",
     "uk": "Напруга й розв’язання",
@@ -237,6 +240,38 @@ registerArticle({
           <h4>Luister hoe beide tonen naar binnen toe inklappen:</h4>
           <p>Eerst klinken F en B samen (spanning), daarna vallen ze naar binnen op E en C (pure ontspanning):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ Tritonus-inklapping (F+B → E+C) beluisteren</button>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonisk tyngdekraft</span>
+        <h2>Hvorfor trekker musikk oss mot seg som en magnet?</h2>
+        <p class="article-lead">
+          Når vi lytter til tonal musikk, oppfatter vi ikke toner isolert, men kjenner krefter mellom dem – nesten som tyngdekraft eller magnetisme. To fenomener står for det meste av denne kraften.
+        </p>
+
+        <h3>1. Leietonen (7 → 1)</h3>
+        <p>
+          I en durskala ligger det bare ett eneste halvtonetrinn mellom den 7. tonen (i C-dur er det <strong>H</strong>) og den øvre grunntonen (<strong>C</strong>). Spiller du en skala fra C opp til H og stopper brått, protesterer øret nærmest av seg selv:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala til H (uoppløst!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Hør oppløsning H → C</button>
+        </div>
+
+        <h3>2. Tritonuskollapsen (V7 → I)</h3>
+        <p>
+          Enda sterkere blir dragningen når vi legger til den lille septimen (<strong>F</strong>) på dominanten (G-dur). Nå møtes to tangenter i akkorden <strong>G7</strong> som gnisser mot hverandre i avstanden til en <strong>tritonus</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>H</strong> (7. trinn) vil en halvtone opp til <strong>C</strong>.</li>
+          <li><strong>F</strong> (4. trinn) vil en halvtone ned til <strong>E</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Hør begge tonene isolert idet de faller innover:</h4>
+          <p>Først klinger F og H sammen (skarp spenning), deretter faller de innover mot E og C (ren forløsning):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Hør tritonuskollaps (F+H → E+C)</button>
         </div>
       </div>
     `,

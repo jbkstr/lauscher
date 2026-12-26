@@ -8,7 +8,7 @@ const { checkMarkup } = require("./lib/svg");
 
 module.exports = t => {
   const { assert, sb, getLex } = t;
-  const LANGS = ["de", "en", "fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar", "sv"];
+  const LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"];
   const ARTICLE = "art-check-tabs";
   const path = () => sb.getLearningPathById("reading-tabs");
   const steps = () => Array.from(sb.getLearningPathSteps(path()), entry => entry.step);

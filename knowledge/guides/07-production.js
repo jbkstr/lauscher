@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "es": "Instrucciones • Producción & mezcla",
     "it": "Istruzioni • Produzione & mix",
     "nl": "Handleiding • Productie & Mixing",
+    "no": "Veiledning • Produksjon og miksing",
     "pl": "Instrukcja • Produkcja i miks",
     "tr": "Rehber • Prodüksiyon & Miks",
     "uk": "Як це працює • Продакшн і зведення",
@@ -24,6 +25,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "es": "Cómo funciona el entrenamiento de producción & mezcla",
     "it": "Come funziona l’allenamento di produzione & mix",
     "nl": "Zo werkt de productie- & mixingtraining",
+    "no": "Slik fungerer produksjons- og miksetreningen",
     "pl": "Jak działa trening produkcji i miksu",
     "tr": "Prodüksiyon & Miks çalışması nasıl işler?",
     "uk": "Як працюють вправи з продакшну й зведення",
@@ -38,6 +40,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "es": "Calibra tus oídos de estudio con ejercicios prácticos: desde sinusoides puras y realces paramétricos de EQ sobre ruido rosa hasta la ubicación estéreo en mezclas multipista.",
     "it": "Calibra le tue orecchie da studio con esercizi pratici: dalle sinusoidi pure ai boost parametrici di EQ su rumore rosa fino alla localizzazione stereo nei mix multitraccia.",
     "nl": "Kalibreer je studiogehoor met praktijkgerichte oefeningen: van zuivere sinustonen en parametrische EQ-boosts in roze ruis tot nauwkeurige panoramaplaatsing binnen meersporenmixen.",
+    "no": "Skoler studioøret ditt med praksisnære øvelser: fra rene sinustoner via parametriske EQ-hevinger i rosa støy til presis panoramaplassering i flersporsmikser.",
     "pl": "Wykalibruj słuch studyjny w praktycznych ćwiczeniach: od czystych sinusoid i parametrycznego EQ w szumie różowym po precyzyjną lokalizację w panoramie wielościeżkowych miksów.",
     "tr": "Stüdyo kulaklarını uygulamalı alıştırmalarla kalibre et: saf sinüs tonlarından pembe gürültüdeki parametrik EQ yükseltmelerine ve çok kanallı mikslerde stereo konum tespitine kadar.",
     "uk": "Відкалібруй слух звукорежисера у практичних вправах: від чистих синусоїд і параметричного EQ у рожевому шумі до точної панорамної локалізації в багатодоріжкових міксах.",
@@ -122,6 +125,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>Koptelefoon, gehoorbescherming &amp; examen</h4>
         <p>Gebruik een <strong>koptelefoon</strong> (of goed uitgelijnde stereomonitoren) voor <strong>Stereobeeld &amp; panorama</strong>. Een ingebouwde -14 dBFS-veiligheidslimiter, luidheidscompensatie rond 2–4 kHz en zachte fades beschermen je oren. Na een fout helpen <strong>Jouw keuze</strong> en <strong>Gezocht</strong>, <strong>Neutraal → Versterkt</strong> en een optionele zachte <strong>focusversterking</strong> op het gezochte spoor je om het scherp te krijgen. Zodra je je zeker voelt, kun je jezelf testen in het <strong>Categorie-examen</strong>.</p>
+      </div>
+    `,
+    no: `
+      <h3>Øvelsene</h3>
+      <ul class="article-steps-list">
+        <li><strong>Gjenkjenne frekvenser (sinustone):</strong> Hør en nivåjustert sinustone mellom subbass (<code>63 Hz</code>) og luftige diskanter (<code>12 kHz</code>) over <strong>5 bånd</strong>, <strong>8 oktavbånd</strong> eller <strong>12 bånd</strong> og plasser den. Via <strong>«Ref: 1 kHz»</strong> kalibrerer du øret ditt når som helst på nytt.</li>
+        <li><strong>EQ-heving i rosa støy:</strong> I <strong>fri trening</strong> starter den rosa støyen umiddelbart og vedvarende <strong>med den hevede mål-EQ-en</strong> (nivå 1: Bred EQ <code>+10 dB / Q 1,6</code>, nivå 2: Oktav-EQ <code>+8,5 dB / Q 2,6</code>, nivå 3: Kirurgisk <code>+7 dB / Q 4,2</code>). Via det øverste kortet <strong>Nøytral</strong> eller knappen <strong>«Hør nøytral»</strong> bytter du når som helst til nøytral støy. I modusen <strong>Bare lytt</strong> spiller appen først kort nøytral støy, deretter lengre med <em>EQ-heving</em> og viser automatisk båndet etter en kort tenkepause.</li>
+        <li><strong>Stereobilde og panorama:</strong> Hør korte flerspors bandarrangementer (f.eks. <em>soul-funk, akustisk pop, jazz-bossa, kammerpop</em>) og lokaliser det søkte instrumentet mellom venstre og høyre: <strong>Nivå 1</strong> spør etter <strong>5 soner</strong> (<code>L 100 %</code> til <code>R 100 %</code>), <strong>nivå 2</strong> fininnstiller til <strong>7 nyanser</strong>, <strong>nivå 3</strong> bruker en <strong>trinnløs glidebryter</strong> (<code>±15 %</code> toleranse) og <strong>nivå 4</strong> lar deg plassere <strong>3 instrumenter samtidig</strong> på scenen. <strong>Gjentakelse (Loop)</strong> er aktivert automatisk; med <strong>«L / R-test»</strong> sjekker du hodetelefonsidene dine, og etter løsning viser <strong>halvsirkelscenen</strong> samt <strong>«Full miks» / «Solo»</strong> hele miksen.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Hodetelefoner, hørselsvern og prøve</h4>
+        <p>For <strong>Stereobilde og panorama</strong> anbefales lukkede eller åpne <strong>hodetelefoner</strong> (eller godt oppstilte studiomonitorer). En -14 dBFS beskyttelseslimiter, lydstyrkeutjevning rundt 2–4 kHz og myke overganger forhindrer trettende topper. Etter feilforsøk hjelper <strong>Ditt valg</strong> og <strong>Fasit</strong>, <strong>Nøytral → hevet</strong> samt i stereobildet (med aktive læringshjelpemidler) en forsiktig <strong>fokusheving</strong> av det søkte instrumentet. Når du føler deg trygg, test deg i <strong>kategoriprøven</strong>.</p>
       </div>
     `,
     pl: `
