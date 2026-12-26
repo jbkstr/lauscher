@@ -149,6 +149,9 @@
     }
 
     /* Glas-Kapsel unten: deckend mit Umriss */
+    #bottomNav::before, #bottomNav::after {
+      content: none !important;
+    }
     #appBottomBar > :is(#bottomNav, .dock-bar) {
       background: var(--hc-paper) !important;
       -webkit-backdrop-filter: none !important;

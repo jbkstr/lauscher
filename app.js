@@ -329,6 +329,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initGlassRanges === "function") {
     initGlassRanges();
     initGlassRangeDragging();
+    initCapsuleLens();
     initHeadFade();
     initGlassSegments();
   }

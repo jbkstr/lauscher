@@ -532,8 +532,13 @@ module.exports = (t) => {
     // Ältere Safari-Versionen lösen var() hier nicht zuverlässig auf
     const blurs = [...css.matchAll(/^\s*(?:-webkit-)?backdrop-filter:\s*([^;]+);/gm)].map(m => m[1]);
     assert.ok(blurs.length >= 4 && blurs.every(v => !v.includes("var(")), "backdrop-filter der Kapsel nur mit festen Werten");
-    assert.match(css, /:root:not\(\[data-transparency="reduced"\]\) #appBottomBar > :is\(#bottomNav, \.dock-bar\)/, "Schalter „Transparenz reduzieren“ muss den Weichzeichner abschalten");
-    assert.match(css, /@media \(prefers-reduced-transparency: reduce\), \(prefers-contrast: more\)/);
+    // Nur unter der Navigation bewegt sich Inhalt. Weder Schalter noch Systemvorgabe
+    // dürfen eine der beiden Ebenen (Lichtbrechung und Tönung) übrig lassen.
+    for (const layer of ["before", "after"]) {
+      assert.ok(css.includes(`:root:not([data-transparency="reduced"]) #bottomNav::${layer}`));
+    }
+    assert.match(css, /:root:not\(\[data-transparency="reduced"\]\) #bottomNav\.has-capsule-lens::before \{[^}]*filter: url\(#capsuleLens\)/);
+    assert.match(css, /@media \(prefers-reduced-transparency: reduce\), \(prefers-contrast: more\)[\s\S]*?#bottomNav::before, #bottomNav::after \{\s*content: none !important;/);
   });
 
   t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js, a11y-smoke.js)", { tier: "fast", isolate: false }, () => {

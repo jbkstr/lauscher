@@ -117,7 +117,7 @@
         var meta = document.getElementById("metaThemeColor");
         if (meta) {
           var metaColors = {
-            waldlichtung: { light: "#FAF7F2", dark: "#212329" },
+            waldlichtung: { light: "#FAF7F2", dark: "#191C21" },
             morgentau: { light: "#F3F8FA", dark: "#1E232A" },
             abenddaemmerung: { light: "#F7F4F8", dark: "#22202A" },
             ambient: { light: "#F4F5F7", dark: "#16181C" },
@@ -2868,9 +2868,23 @@
        Bleibt beim Ansichtswechsel ruhig stehen – nur der Inhalt blendet sanft um.
        Liegt direkt unterhalb von .app-shell auf body-Ebene (width: 100%, eigene Safe-Area-Paddings).
        ===================================================== -->
+  <!-- Nur der Hintergrund wird gebrochen. Rot/Grün verschieben ihn am Rand,
+       Blau mischt diesen schmalen Bereich in die weichgezeichnete Mitte. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="capsuleLens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="capsuleLensMap" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="36" xChannelSelector="R" yChannelSelector="G" result="bent"/>
+        <feColorMatrix in="map" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="edge"/>
+        <feComposite in="bent" in2="edge" operator="in" result="rim"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="11" edgeMode="duplicate" result="center"/>
+        <feComposite in="rim" in2="center" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
   <div id="appBottomBar" class="app-bottom-bar">
     <nav id="bottomNav" class="bottom-nav" aria-label="Hauptnavigation" data-i18n-aria="nav.mainAria">
-      <button class="nav-tab active" data-nav="home" title="Startseite" aria-label="Startseite" data-i18n-title="nav.home" data-i18n-aria="nav.home">
+      <button class="nav-tab active" data-nav="home" aria-current="page" title="Startseite" aria-label="Startseite" data-i18n-title="nav.home" data-i18n-aria="nav.home">
         <span class="nav-icon-pill">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9.5L12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V9.5z"/>

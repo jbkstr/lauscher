@@ -2115,6 +2115,8 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
       // Gelöste und gesuchte Schläge lassen sich einzeln anhören – auch per Tastatur (Enter/Leertaste)
       if (canReplay()) {
         card.setAttribute("role", "button");
+        // Im flachen Querformat sind Schlagnummer und Status optisch ausgeblendet.
+        card.setAttribute("aria-label", `${tag.textContent}, ${lbl.textContent}`);
         card.setAttribute("tabindex", "0");
       }
       card.addEventListener("click", () => {

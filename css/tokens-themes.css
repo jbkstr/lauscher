@@ -450,8 +450,8 @@
 
 /* Dark Mode Basis (Waldlichtung & Salbei Dunkelgrau) */
 :root[data-appearance="dark"] {
-  --bg-base: #212329;
-  --surface-white: #2B2E36;
+  --bg-base: #191C21;
+  --surface-white: #272B32;
   --surface-card: var(--surface-white);
   --surface-warm: #343842;
   --surface-hover: #3F4451;
