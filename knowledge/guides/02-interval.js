@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "fr": "Mode d’emploi • Intervalles",
     "es": "Instrucciones • Intervalos",
     "it": "Istruzioni • Intervalli",
+    "nl": "Uitleg • Intervallen",
     "pl": "Instrukcja • Interwały",
     "tr": "Rehber • Aralıklar",
     "uk": "Як це працює • Інтервали",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "fr": "Comment fonctionne l’entraînement aux intervalles",
     "es": "Cómo funciona el entrenamiento de intervalos",
     "it": "Come funziona l’allenamento sugli intervalli",
+    "nl": "Zo werkt de intervaltraining",
     "pl": "Jak działają ćwiczenia z interwałów",
     "tr": "Aralık çalışması nasıl işler?",
     "uk": "Як працюють вправи на інтервали",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "fr": "Affûtez votre oreille sur des écarts purs à deux notes — mélodiques ascendants, mélodiques descendants, harmoniques simultanés et sur nappe de cordes. Dans les modes mélodiques et sur nappe, la note de départ change à chaque question dans un registre médium clair. (Pour les accords &amp; renversements, rendez-vous dans le module <strong>Accords</strong> !)",
     "es": "Afina tu oído con distancias puras de dos notas: melódicas ascendentes, melódicas descendentes, armónicas simultáneas y sobre un colchón de cuerdas. En los modos melódicos y sobre colchón, la nota de partida cambia en cada pregunta dentro de un registro medio claro. (Para acordes &amp; inversiones, ¡ve al módulo <strong>Acordes</strong>!)",
     "it": "Affina l’orecchio su distanze pure di due note: melodiche ascendenti, melodiche discendenti, armoniche simultanee e su un tappeto d’archi. Nelle modalità melodiche e su tappeto, la nota di partenza cambia a ogni domanda entro un registro medio chiaro. (Per accordi &amp; rivolti, vai al modulo <strong>Accordi</strong>!)",
+    "nl": "Train je gehoor op zuivere afstanden tussen twee tonen — melodisch stijgend, melodisch dalend, gelijktijdige tweeklanken en tonen boven een aangehouden strijkers-pad. Bij melodische oefeningen en de grondtoon-pad wisselt de begintoon elke ronde binnen een helder middenregister van de piano. (Op zoek naar volledige akkoorden &amp; omkeringen? Die hebben hun eigen module <strong>Akkoorden</strong>!)",
     "pl": "Trenuj rozpoznawanie czystych dwudźwięków — melodycznych w górę, w dół, harmonicznych oraz nad utrzymywaną plamą smyczków. W zadaniach melodycznych i z plamą dźwięk startowy losuje się w wygodnym rejestrze średnim. (Akordy i przewroty mają osobny dział <strong>Akordy</strong>!)",
     "tr": "Kulağını saf iki sesli uzaklıklar üzerinde keskinleştir: çıkıcı melodik, inici melodik, eşzamanlı armonik ve yaylı dem sesi üzerinde. Melodik ve dem modlarında başlangıç notası her soruda berrak bir orta bölgede değişir. (Akorlar ve çevrimler için <strong>Akorlar</strong> modülüne geç!)",
     "uk": "Тренуй розпізнавання чистих двозвуків — мелодичних висхідних, низхідних, гармонічних та інтервалів над підкладкою струнних. У мелодичних режимах і з підкладкою стартова нота щоразу змінюється у зручному середньому регістрі. (Акорди й обернення тепер в окремому модулі <strong>Акорди</strong>!)",
@@ -318,6 +321,62 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="article-highlight-box">
         <h4>Cantare, confrontare &amp; esame</h4>
         <p>In alto, il pulsante <strong>Canta</strong> (con <em>pausa per canticchiare</em> opzionale) aiuta la tua voce a sentire la distanza. Sotto, <strong>Nota di partenza</strong> ripete la nota iniziale; dopo un errore, <strong>La tua scelta</strong> e <strong>Cercato</strong> ripetono i due intervalli da quella stessa nota e nella stessa direzione. Usa <strong>Loop</strong> per ripetere senza sosta (oppure attiva <strong>Avanti automatico</strong> nelle Impostazioni), <strong>Solo ascolto</strong> per il ripasso passivo e affronta l’<strong>Esame di categoria</strong> in maggiore, in minore, con entrambi combinati, in cromatico, per estensione o nella tua tonalità libera.</p>
+      </div>
+    `,
+    nl: `
+      <h3>Intervallen horen</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Melodische intervallen (opstijgend)</h5>
+          <p>Twee tonen klinken na elkaar omhoog: maat 1 geeft de willekeurige begintoon (<code>F3–E4</code>), maat 2 vraagt je de sprong omhoog te benoemen.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Melodische intervallen (dalend)</h5>
+          <p>Twee tonen klinken na elkaar omlaag: maat 1 start op een willekeurige hogere toon (<code>F#4–F5</code>), maat 2 vraagt naar de sprong omlaag — een klassieke gehooruitdaging!</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Harmonische intervallen</h5>
+          <p>Beide tonen klinken tegelijkertijd als samenklank. Luister naar versmelting of wrijving — na een goed antwoord zie je beide tonen (bijv. <code>C4 + G4</code>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Intervallen over grondtoon-pad (Strijkers ➔ Piano)</h5>
+          <p>Een warme <strong>strijkersklank</strong> houdt de grondtoon als harmonisch tapijt aan. Na een korte pauze speelt de <strong>piano</strong> de doeltoon erboven — met eigen schuifregelaars voor <strong>Grondtoon-pad</strong> (standaard 50%) en <strong>Interval</strong> om de balans op elk moment bij te stellen.</p>
+        </div>
+      </div>
+
+      <h3>Meer oefeningen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intonatie:</strong> Boven een aangehouden toon klinkt een tweede toon. Is deze te laag, zuiver of te hoog?</li>
+        <li><strong>Intervallen lezen:</strong> Er staan twee noten op de notenbalk. Kies het bijpassende interval.</li>
+        <li><strong>Intervallen zingen:</strong> De begintoon klinkt en jij zingt het getoonde interval. Lauscher luistert mee via de microfoon.</li>
+        <li><strong>Intervallen spelen:</strong> Speel het getoonde interval op je keyboard of op het schermklavier.</li>
+      </ul>
+
+      <h3>Niveaus: Majeur, Mineur, Bereik, Chromatisch &amp; Aangepaste modus</h3>
+      <ul class="article-steps-list">
+        <li><strong>Beginner (Niveau 1 in Majeur / Mineur 1):</strong> Vier kenmerkende drieklank-intervallen: prime (<code>P1</code>), grote terts (<code>M3</code> in majeur) of kleine terts (<code>m3</code> in mineur), reine kwint (<code>P5</code>) en octaaf (<code>P8</code>).</li>
+        <li><strong>Onderste helft 1–4 (Niveau 2 in Majeur / Mineur 2):</strong> Het onderste tetrachord (4 intervallen): prime (<code>P1</code>), grote secunde (<code>M2</code>), grote of kleine terts (<code>M3</code> / <code>m3</code>) en reine kwart (<code>P4</code>).</li>
+        <li><strong>Bovenste helft 5–8 (Niveau 3 in Majeur / Mineur 3):</strong> Het bovenste tetrachord (4 intervallen): reine kwint (<code>P5</code>), grote of kleine sext (<code>M6</code> / <code>m6</code>), grote of kleine septiem (<code>M7</code> / <code>m7</code>) en octaaf (<code>P8</code>).</li>
+        <li><strong>Volledige toonladder (Niveau 4 Majeurtoonladder / Mineur 4 Mineurtoonladder):</strong> Alle 8 diatonische intervallen van de prime tot en met het octaaf in majeur of natuurlijk mineur.</li>
+        <li><strong>Op bereik:</strong> Vaste reeksen zonder de prime, zoals bij veel examens: eerst tot de kwint, dan tot het octaaf en ten slotte met de tritonus.</li>
+        <li><strong>Niveau 5 – Chromatisch:</strong> Alle 15 intervallen van de prime tot en met de grote none (<code>M9</code>), inclusief alle kleine/grote intervallen en de tritonus (<code>TT</code>).</li>
+        <li><strong>Vrije toonsoort &amp; modi (Eigen intervaltrainer):</strong> Kies een vaste <strong>grondtoon</strong> (<code>C</code> tot en met <code>B</code>) of <strong>Willekeurig</strong>, kies een <strong>toonladder of kerktoonsoort</strong> (<em>majeur/ionisch</em>, <em>natuurlijk/harmonisch/melodisch mineur</em>, <em>dorisch</em>, <em>frygisch</em>, <em>lydisch</em>, <em>mixolydisch</em>, <em>lokrisch</em>, <em>chromatisch</em>), selecteer een <strong>bereik</strong> (<em>Beginner</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>), of stel zelf 2 tot 8 intervallen samen — van de prime tot en met de grote decime (<code>M10</code>). Grondtoon, toonladder en bereik kun je ook live tijdens de oefening wijzigen via de badge rechtsboven.</li>
+      </ul>
+
+      <h3>Hoe intervalafkortingen werken</h3>
+      <ul class="article-steps-list">
+        <li><strong>Letter = Kwaliteit (klankkleur), cijfer = toonafstand (<code>1</code>–<code>9</code>):</strong> Het cijfer telt het aantal stamtonen vanaf de begintoon (<code>1</code> = prime, <code>2</code> = secunde, <code>3</code> = terts … tot en met <code>9</code> = none), terwijl de letter ervoor de precieze grootte in halve tonen aangeeft.</li>
+        <li><strong><code>P</code> = Rein (Engels: Perfect):</strong> Geldt voor de prime (<code>P1</code>), kwart (<code>P4</code>), kwint (<code>P5</code>) en het octaaf (<code>P8</code>). Reine intervallen kennen geen groot/klein-variant — ze versmelten met een open, heldere klank.</li>
+        <li><strong><code>M</code> &amp; <code>m</code> (Internationaal) of <code>G</code> &amp; <code>k</code> (Duits):</strong> Wordt gebruikt bij secundes (<code>2</code>), tertsen (<code>3</code>), sexten (<code>6</code>), septiemen (<code>7</code>) en nonen (<code>9</code>):<br>
+          – <strong>Hoofdletter <code>M</code></strong> (<em>Major</em>, Duits <strong><code>G</code></strong> = <em>Groß</em>) staat voor de grotere, helderdere variant (bijv. <code>M3</code> / <code>G3</code> = grote terts, 4 halve tonen).<br>
+          – <strong>Kleine letter <code>m</code></strong> (<em>Minor</em>, Duits <strong><code>k</code></strong> = <em>klein</em>) is altijd <strong>1 halve toon smaller</strong> en klinkt warmer of spannender (bijv. <code>m3</code> / <code>k3</code> = kleine terts, 3 halve tonen). Let goed op het verschil tussen <code>m</code> en <code>M</code> — ze staan voor totaal verschillende klanken!</li>
+        <li><strong><code>TT</code> = Tritonus:</strong> Het opvallende middelpunt van 6 halve tonen dat het octaaf precies middendoor deelt tussen <code>P4</code> en <code>P5</code>.</li>
+      </ul>
+      <p><em>Notatie wisselen:</em> Je kunt altijd schakelen tussen <strong>Internationaal (P / M / m)</strong> en <strong>Duits (P / G / k)</strong> via <strong>App-instellingen → Muzikale notatie → Intervalbenaming</strong>.</p>
+
+      <div class="article-highlight-box">
+        <h4>Meezingen, vergelijken &amp; examen</h4>
+        <p>De knop <strong>Meezingen</strong> bovenaan (met optionele neuriepauze) nodigt je stem uit om de afstand te voelen. Onderaan herhaalt <strong>Begintoon</strong> op elk moment de starttoon; na een fout spelen <strong>Jouw keuze</strong> en <strong>Gezocht</strong> beide intervallen vanaf precies dezelfde begintoon en in dezelfde richting. Gebruik <strong>Loop</strong> om eindeloos te herhalen (schakel <strong>Automatisch verder</strong> in bij de instellingen om bij een goed antwoord direct door te gaan naar de volgende vraag), probeer <strong>Alleen luisteren</strong> voor passieve herhaling, of doe het <strong>Categorie-examen</strong> voor majeur, mineur, beide gemengd, chromatisch, op bereik of je eigen toonsoort.</p>
       </div>
     `,
     pl: `

@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Pourquoi le piano est-il volontairement faux ?",
     "es": "¿Por qué el piano está desafinado a propósito?",
     "it": "Perché il pianoforte è stonato di proposito?",
+    "nl": "Waarom is de piano opzettelijk ontstemd?",
     "pl": "Dlaczego fortepian jest celowo rozstrojony?",
     "tr": "Piyano neden bilerek akortsuz?",
     "uk": "Чому фортепіано навмисно розстроєне?",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Accord juste et tempérament égal, le comma pythagoricien et ce que signifie « Sweetened » dans l’accordeur",
     "es": "Afinación justa y temperamento igual, la coma pitagórica y qué significa «Sweetened» en el afinador",
     "it": "Intonazione naturale e temperamento equabile, il comma pitagorico e cosa significa «Sweetened» nell’accordatore",
+    "nl": "Reine en gelijkzwevende stemming, het komma van Pythagoras en wat “Sweetened” in het stemapparaat betekent",
     "pl": "Strój naturalny i równomiernie temperowany, komat pitagorejski i co oznacza „Sweetened” w tunerze",
     "tr": "Saf ve eşit tamperaman, Pisagor koması ve akort cihazındaki „Sweetened”ın anlamı",
     "uk": "Чистий і рівномірно темперований стрій, піфагорова кома і що означає «Sweetened» у тюнері",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Accord & Acoustique",
     "es": "Afinación y acústica",
     "it": "Accordatura e acustica",
+    "nl": "Stemming & Akoestiek",
     "pl": "Strój i akustyka",
     "tr": "Akort ve akustik",
     "uk": "Стрій та акустика",
@@ -424,6 +427,83 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>Apri l’accordatore →</button>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Stemming &amp; akoestiek</span>
+        <h2>Een compromis dat je elke dag hoort</h2>
+        <p class="article-lead">
+          Strikt genomen is een pas gestemde piano in bijna elk interval een klein beetje ontstemd – en dat is helemaal met opzet. Alleen zo kun je op hetzelfde klavier in alle 24 majeur- en mineurtoonsoorten spelen. Daarachter schuilt een rekenprobleem dat musici al meer dan 2.000 jaar bezighoudt.
+        </p>
+
+        <h3>Reine intervallen: eenvoudige getalsverhoudingen</h3>
+        <p>
+          Wanneer twee tonen bijzonder rustig samen klinken, staan hun frequenties in een eenvoudige verhouding: octaaf <strong>2 : 1</strong>, kwint <strong>3 : 2</strong>, grote terts <strong>5 : 4</strong>. Hun boventonen vallen dan precies samen en er ontstaat geen zweving.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Naar het artikel “Consonantie &amp; dissonantie” →</button>
+        </div>
+
+        <h3>Het probleem: twaalf kwinten komen niet uit</h3>
+        <p>
+          Stapel twaalf reine kwinten op elkaar (C – G – D – A – E – …) en je komt weer uit bij C, zeven octaven hoger. In theorie dan. In werkelijkheid is die toren van kwinten een klein beetje te hoog: (3/2)¹² is ongeveer 129,75, maar zeven octaven zijn precies 2⁷ = 128. Dit verschil van ongeveer 23,5 cent – bijna een kwart van een halve toon – heet het <strong>komma van Pythagoras</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Luistercheck: het komma</h4>
+          <p>Eerst de gewone C, daarna allebei tegelijk: de C aan het eind van twaalf reine kwinten (teruggebracht naar het beginoctaaf) samen met het origineel. Het golven is het verschil dat ergens in het systeem moet verdwijnen.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Originele C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Kwinten-C + originele C</button>
+          </div>
+        </div>
+
+        <h3>De oplossing: alle halve tonen even groot</h3>
+        <p>De <strong>gelijkzwevende stemming</strong> verdeelt het komma eerlijk over alle twaalf kwinten. Elke halve toon is precies even groot (100 cent). De gevolgen:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kwinten:</strong> iets minder dan 2 cent te klein – vrijwel rein. Je hoort hoogstens een langzame zweving.</li>
+          <li><strong>Grote tertsen:</strong> ongeveer 14 cent te groot. Wie goed luistert, hoort een snelle trilling in de klank.</li>
+          <li><strong>Daar staat tegenover:</strong> elke toonsoort klinkt even goed, en moduleren of transponeren kan onbeperkt.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Luistercheck: rein tegenover gelijkzwevend</h4>
+          <p>Let op het snelle fladderen bij de gelijkzwevende terts – bij de reine terts staat de klank stil. Bij de kwinten is het verschil veel kleiner.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Reine grote terts (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Gelijkzwevende grote terts</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Reine kwint (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Gelijkzwevende kwint</button>
+          </div>
+        </div>
+
+        <h3>Een blik in de geschiedenis</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagoreïsch (middeleeuwen)</h5>
+            <p>Reine kwinten, maar heel scherpe tertsen – passend bij muziek die vooral op kwinten en octaven was gebouwd.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Middentoonstemming (renaissance &amp; vroege barok)</h5>
+            <p>Reine grote tertsen, maar één onbruikbare “wolfskwint”. Ver weg gelegen toonsoorten klonken vals en werden vermeden.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Welgetempereerd &amp; gelijkzwevend</h5>
+            <p>Bachs <em>Das wohltemperierte Klavier</em> (1722) liet zien dat je in alle 24 toonsoorten kunt spelen – nog wel met lichte kleurverschillen. De volledig gelijkzwevende stemming zette zich in de 19e eeuw door en is tegenwoordig de standaard.</p>
+          </div>
+        </div>
+
+        <h3>Wat het stemapparaat ermee te maken heeft</h3>
+        <ul class="article-steps-list">
+          <li><strong>Gelijkzwevend:</strong> de standaardinstelling. Elke snaar wordt op zijn gelijkzwevende toonhoogte gestemd.</li>
+          <li><strong>Sweetened (gitaar, onder “Intonatie”):</strong> De frets zijn gelijkzwevend geplaatst, maar bij het indrukken trekken snaarspanning en vingerdruk veel tonen iets te hoog. De Sweetened-stemming stemt de meeste snaren daarom 0,5 tot ruim 2 cent lager, met de B-snaar als referentie. Open akkoorden in de eerste positie klinken daardoor ronder.</li>
+          <li><strong>Railsback (piano, onder “Spreiding”):</strong> Pianosnaren zijn stug, waardoor hun boventonen iets te hoog liggen. Pianostemmers spreiden daarom de octaven: de bas lager, de discant hoger – aan de uiteinden tot wel 30 cent. De curve is vernoemd naar de natuurkundige O. L. Railsback.</li>
+          <li><strong>Kamertoon:</strong> 440 Hz voor de A is de internationale standaard. Veel orkesten stemmen iets hoger op 442 of 443 Hz, barokensembles vaak lager op 415 Hz. In het stemapparaat stel je de waarde in met de A-regelaar.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Stemapparaat openen →</button>
         </div>
       </div>
     `,

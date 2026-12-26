@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Moyens mnémotechniques en musique",
     "es": "Reglas mnemotécnicas en música",
     "it": "Regole mnemoniche in musica",
+    "nl": "Muzikale ezelsbruggetjes & geheugensteuntjes",
     "pl": "Muzyczne mnemotechniki i wierszyki",
     "tr": "Müzikte hafıza ipuçları",
     "uk": "Музичні мнемоніки та підказки",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Les formules classiques du solfège pour l’armure, les clés, les cordes, les intervalles & le rythme",
     "es": "Las fórmulas clásicas del solfeo para la armadura, las claves, las cuerdas, los intervalos y el ritmo",
     "it": "Le formule classiche della teoria musicale per armature di chiave, chiavi, corde, intervalli e ritmo",
+    "nl": "Bekende ezelsbruggetjes voor kwintencirkel, notensleutels, losse snaren, intervallen & ritme",
     "pl": "Najlepsze polskie wierszyki do koła kwintowego, kluczy, strun, interwałów i rytmu",
     "tr": "Donanım, anahtarlar, boş teller, aralıklar ve ritim için klasik kolaylaştırıcılar",
     "uk": "Улюблені віршики й правила для квінтового кола, ключів, струн, інтервалів і ритму",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Astuces & Mémoire",
     "es": "Trucos & memoria",
     "it": "Trucchi & memoria",
+    "nl": "Geheugensteuntjes & praktijk",
     "pl": "Wierszyki & Praktyka",
     "tr": "İpuçları & hafıza",
     "uk": "Мнемоніки & Практика",
@@ -763,6 +766,161 @@ registerArticle({
               <strong>Ricetta delle triadi (semitoni):</strong><br>
               • <strong>Maggiore = 4 + 3</strong> • <strong>Minore = 3 + 4</strong><br>
               • <strong>Diminuita = 3 + 3</strong> • <strong>Aumentata = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Geheugensteuntjes &amp; Praktijk</span>
+        <h2>Muzikale ezelsbruggetjes die je nooit meer vergeet</h2>
+        <p class="article-lead">
+          Waarom onthouden we een grappig zinnetje over koeien die gras eten of een aap zonder banaan binnen tien seconden — terwijl losse rijtjes nootletters na vijf minuten alweer vervagen? Het menselijk brein is gemaakt voor <strong>levendige beelden, verhalen, rijm en ritme</strong>. Hier vind je de bekendste Nederlandse muzikale ezelsbruggetjes in één compleet overzicht.
+        </p>
+
+        <h3>1. Kwintencirkel &amp; volgorde van kruisen en mollen</h3>
+        <p>
+          Kruisen (<strong>♯</strong>) en mollen (<strong>♭</strong>) verschijnen op de notenbalk altijd in exact dezelfde volgorde — en die twee reeksen zijn elkaars spiegelbeeld:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Volgorde van kruisen (♯): F – C – G – D – A – E – B</h5>
+            <p>
+              <strong>“<u>F</u>rederik <u>C</u>arel <u>G</u>eeft <u>D</u>e <u>A</u>ap <u>E</u>en <u>B</u>anaan”</strong><br>
+              <em>Alternatief:</em> “<strong>F</strong>linke <strong>C</strong>lowns <strong>G</strong>aan <strong>D</strong>ansend <strong>A</strong>lle <strong>E</strong>inden <strong>B</strong>innen”.<br>
+              Majeurtoonsoorten met de klok mee vanaf C (0): <strong>G</strong> (1♯), <strong>D</strong> (2♯), <strong>A</strong> (3♯), <strong>E</strong> (4♯), <strong>B</strong> (5♯), <strong>Fis</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Volgorde van mollen (♭): B – E – A – D – G – C – F</h5>
+            <p>
+              <strong>“<u>B</u>erend <u>E</u>et <u>A</u>lle <u>D</u>agen <u>G</u>raag <u>C</u>hinese <u>F</u>riet”</strong><br>
+              <em>Korte truc:</em> Het Engelse woord <strong><u>BEAD</u></strong> + <strong><u>G</u></strong>eef <strong><u>C</u></strong>lowns <strong><u>F</u></strong>riet!<br>
+              Majeurtoonsoorten tegen de klok in: <strong>F</strong> (1♭), <strong>Bes</strong> (2♭), <strong>Es</strong> (3♭), <strong>As</strong> (4♭), <strong>Des</strong> (5♭), <strong>Ges</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Twee snelle trucs om de toonsoort meteen af te lezen</h4>
+          <ul class="article-steps-list">
+            <li><strong>Bij kruisen (♯):</strong> Het <em>laatste kruis rechts</em> is altijd de <strong>leidtoon (7e trap)</strong>. Ga <strong>één halve toon omhoog</strong> om de majeurtoonsoort te vinden! (Voorbeeld: laatste kruis is <em>Cis</em> → één halve toon hoger = <strong>D-majeur</strong>).</li>
+            <li><strong>Bij mollen (♭):</strong> De <em>voorlaatste mol</em> noemt direct de majeurtoonsoort! (Voorbeeld: 3 mollen = Bes, <strong>Es</strong>, As → <strong>Es-majeur</strong>. Alleen 1♭ = <strong>F-majeur</strong> staat op zichzelf).</li>
+            <li><strong>Parallelle mineurtoonsoort:</strong> Daal <strong>3 halve tonen (een kleine terts) omlaag</strong> vanaf de majeur-grondtoon (C-majeur → A-mineur, G-majeur → E-mineur).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Open de interactieve kwintencirkel</button>
+        </div>
+
+        <h3>2. Lijnen &amp; tussenruimtes (viool-, bas- en altsleutel)</h3>
+        <p>
+          Lees ezelsbruggetjes voor de notenbalk altijd <strong>van de onderste lijn/ruimte naar boven</strong>:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Vioolsleutel • 4 tussenruimtes: F – A – C – E</strong>
+              <span>Vormt het Engelse woord <strong>“FACE”</strong> (gezicht) precies in de tussenruimtes!</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Vioolsleutel • 5 lijnen: E – G – B – D – F</strong>
+              <span><em>“<strong>E</strong>en <strong>G</strong>oede <strong>B</strong>oer <strong>D</strong>rinkt <strong>F</strong>link”</em> (of <em>“<strong>E</strong>erst <strong>G</strong>even, <strong>B</strong>eter <strong>D</strong>an <strong>F</strong>oppen”</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Bassleutel • 5 lijnen: G – B – D – F – A</strong>
+              <span><em>“<strong>G</strong>rote <strong>B</strong>omen <strong>D</strong>ragen <strong>F</strong>risse <strong>A</strong>ppels”</em> (of <em>“<strong>G</strong>oed <strong>B</strong>egonnen <strong>D</strong>oet <strong>F</strong>link <strong>A</strong>anpakken”</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Bassleutel • 4 tussenruimtes: A – C – E – G</strong>
+              <span><em>“<strong>A</strong>lle <strong>C</strong>lowns <strong>E</strong>ten <strong>G</strong>roente”</em> (of <em>“<strong>A</strong>lle <strong>C</strong>ello’s <strong>E</strong>ten <strong>G</strong>ras”</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>De 3 sleutel-ankerpunten (G-, F- en C-sleutel)</strong>
+              <span>• <strong>Viool = G-sleutel:</strong> De binnenste krul draait om lijn 2 (<strong>G4</strong>).<br>• <strong>Bas = F-sleutel:</strong> De twee stippen staan aan weerszijden van lijn 4 (<strong>F3</strong>).<br>• <strong>Alt = C-sleutel:</strong> Het midden wijst recht naar lijn 3 = de <strong>centrale C (C4)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Losse snaren op gitaar, bas, strijkers &amp; ukelele</h3>
+        <p>
+          Alle snaar-ezelsbruggetjes lees je <strong>van de laagste (dikste) naar de hoogste (dunste) snaar</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Gitaar (6 snaren: E – A – D – G – B – E):</strong> <em>“<strong>E</strong>en <strong>A</strong>ap <strong>D</strong>ie <strong>G</strong>een <strong>B</strong>ananen <strong>E</strong>et”</em> (of <em>“<strong>E</strong>et <strong>A</strong>lle <strong>D</strong>agen <strong>G</strong>rote <strong>B</strong>orden <strong>E</strong>rwtensoep”</em>).</li>
+          <li><strong>Basgitaar &amp; contrabas (4 snaren: E – A – D – G):</strong> <em>“<strong>E</strong>en <strong>A</strong>ap <strong>D</strong>ie <strong>G</strong>eeuwt”</em> — identiek aan de vier laagste gitaarsnaren, gestemd in reine kwarten.</li>
+          <li><strong>Viool (4 snaren: G – D – A – E):</strong> <em>“<strong>G</strong>roene <strong>D</strong>raken <strong>A</strong>ten <strong>E</strong>rwtjes”</em> — gestemd in stijgende reine kwinten!</li>
+          <li><strong>Altviool &amp; cello (4 snaren: C – G – D – A):</strong> <em>“<strong>C</strong>esar <strong>G</strong>ing <strong>D</strong>oor <strong>A</strong>frika”</em> — stijgende reine kwinten vanaf C.</li>
+          <li><strong>Ukelele (G – C – E – A):</strong> <em>“<strong>G</strong>oede <strong>C</strong>lowns <strong>E</strong>ten <strong>A</strong>ltijd”</em> — vanouds op gehoor gecontroleerd met het wijsje <em>“My Dog Has Fleas”</em>!</li>
+        </ul>
+
+        <h3>4. Interval-herkenningsliedjes (met live audio)</h3>
+        <p>
+          Koppel elke interval-sprong aan de eerste twee noten van een liedje dat je al uit je hoofd kent:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kleine secunde (1 HT) &amp; Grote secunde (2 HT)</strong>
+              <span>• <strong>Kleine secunde:</strong> <em>Jaws (thema)</em> stijgend / <em>Für Elise</em> dalend.<br>• <strong>Grote secunde:</strong> <em>Happy Birthday</em> (noten 2→3) of <em>Vader Jacob</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ k2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kleine terts (3 HT) &amp; Grote terts (4 HT)</strong>
+              <span>• <strong>Kleine terts:</strong> <em>Greensleeves</em> stijgend / <em>Hey Jude</em> dalend.<br>• <strong>Grote terts:</strong> <em>Oh When the Saints</em> stijgend / <em>Summertime</em> dalend.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ g3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Reine kwart (5 HT) &amp; Tritonus (6 HT)</strong>
+              <span>• <strong>Reine kwart:</strong> <em>Bruidsmars (Here Comes the Bride)</em> of <em>Amazing Grace</em>.<br>• <strong>Tritonus (overm. 4 / verm. 5):</strong> <em>The Simpsons (“The Simp-sons”)</em> of <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritonus</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Reine kwint (7 HT), Grote sext (9 HT) &amp; Rein octaaf (12 HT)</strong>
+              <span>• <strong>Reine kwint:</strong> <em>Star Wars (hoofdthema)</em> of <em>Altijd is Kortjakje ziek</em>.<br>• <strong>Grote sext:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Rein octaaf:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ r5</button>
+          </div>
+        </div>
+
+        <h3>5. Kerktoonladders, drieklanken &amp; ritme-woorden</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>De 7 kerktoonladders op volgorde (witte toetsen C t/m B)</h5>
+            <p>
+              <strong><u>I</u>onisch – <u>D</u>orisch – <u>F</u>rygisch – <u>L</u>ydisch – <u>M</u>ixolydisch – <u>E</u>olisch – <u>L</u>okrisch</strong><br>
+              Zinnetje: <em>“<strong>I</strong>edere <strong>D</strong>ag <strong>F</strong>ietst <strong>L</strong>ukas <strong>M</strong>et <strong>E</strong>en <strong>L</strong>ach”</em>.<br>
+              <strong>Herkennen aan de karaktertoon:</strong><br>
+              • Majeur + heldere <strong>♯4</strong> = <strong>Lydisch</strong><br>
+              • Majeur + bluesy <strong>♭7</strong> = <strong>Mixolydisch</strong><br>
+              • Mineur + lichte <strong>♮6</strong> = <strong>Dorisch</strong><br>
+              • Mineur + exotische <strong>♭2</strong> = <strong>Frygisch</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ritme-woorden &amp; drieklank-formules</h5>
+            <p>
+              <strong>Spreek onderverdelingen hardop uit:</strong><br>
+              • Kwartnoot (♩): <em>“Taart”</em> / <em>“Stap”</em><br>
+              • Achtste paar (♪♪): <em>“Ap-pel”</em> / <em>“Lo-pen”</em><br>
+              • Achtste triool (3 per tel): <em>“A-na-nas”</em> / <em>“Tri-o-ol”</em><br>
+              • Vier zestienden (4 per tel): <em>“Cho-co-la-de”</em> / <em>“A-vo-ca-do”</em><br>
+              <strong>Drieklank-recept in halve tonen:</strong><br>
+              • <strong>Majeur = 4 + 3</strong> • <strong>Mineur = 3 + 4</strong><br>
+              • <strong>Verminderd = 3 + 3</strong> • <strong>Overmatig = 4 + 4</strong>
             </p>
           </div>
         </div>

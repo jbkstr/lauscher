@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Magnétisme musical : Note sensible & Triton",
     "es": "Magnetismo musical: nota sensible y tritono",
     "it": "Magnetismo musicale: sensibile e tritono",
+    "nl": "Magnetisme in het oor: leidtoon & tritonus",
     "pl": "Muzyczny magnetyzm: dźwięk prowadzący i tryton",
     "tr": "Müzikal mıknatıs: yeden ses ve triton",
     "uk": "Музичний магнетизм: ввідний тон і тритон",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Comment deux demi-tons donnent à votre cerveau envie de se résoudre",
     "es": "Cómo dos semitonos hacen que tu cerebro quiera resolver",
     "it": "Come due semitoni fanno venire al cervello la voglia di risolvere",
+    "nl": "Hoe twee halve tonen je brein laten verlangen naar oplossing",
     "pl": "Jak dwa kroki półtonowe zmuszają mózg do wyczekiwania rozwiązania",
     "tr": "İki yarım tonun beynimizde nasıl güçlü bir çözülme isteği yarattığı",
     "uk": "Як два кроки на півтон змушують мозок жадати розв’язання",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Tension & Détente",
     "es": "Tensión & distensión",
     "it": "Tensione & distensione",
+    "nl": "Spanning & oplossing",
     "pl": "Napięcie i rozwiązanie",
     "tr": "Gerilim & çözülme",
     "uk": "Напруга й розв’язання",
@@ -199,6 +202,38 @@ registerArticle({
           <h4>Ascolta come le due note guida convergono verso l’interno:</h4>
           <p>Prima Fa e Si vibrano insieme in una tensione viva, poi si richiudono su Mi e Do (distensione pura):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ Risoluzione del tritono (Fa+Si → Mi+Do)</button>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonische zwaartekracht</span>
+        <h2>Waarom trekt muziek ons aan als een magneet?</h2>
+        <p class="article-lead">
+          Wanneer we naar muziek luisteren, horen we tonen niet los van elkaar, maar voelen we krachten tussen hen – bijna als zwaartekracht of magnetisme. Twee kleine halve-toonmechanismen zijn daar vooral verantwoordelijk voor.
+        </p>
+
+        <h3>1. De leidtoon (7 → 1)</h3>
+        <p>
+          In een majeurtoonladder zit er tussen de 7e trap (in C majeur de <strong>B</strong>) en de bovenste grondtoon (<strong>C</strong>) maar één halve toonafstand. Speel je een toonladder van C tot B en stop je plotseling, dan vraagt je oor bijna dwingend om die laatste noot:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Toonladder tot B (onopgelost!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Oplossing B → C beluisteren</button>
+        </div>
+
+        <h3>2. Het inklappen van de tritonus (V7 → I)</h3>
+        <p>
+          Voeg de kleine septiem (de <strong>F</strong>) toe aan het dominantakkoord (G majeur) om <strong>G7</strong> te maken, en ineens schuren twee tonen tegen elkaar op een afstand van een <strong>tritonus</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li>De <strong>B</strong> (7e trap) wil een halve toon omhoog naar de <strong>C</strong>.</li>
+          <li>De <strong>F</strong> (4e trap) wil een halve toon omlaag naar de <strong>E</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Luister hoe beide tonen naar binnen toe inklappen:</h4>
+          <p>Eerst klinken F en B samen (spanning), daarna vallen ze naar binnen op E en C (pure ontspanning):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Tritonus-inklapping (F+B → E+C) beluisteren</button>
         </div>
       </div>
     `,

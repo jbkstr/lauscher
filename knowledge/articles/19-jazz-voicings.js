@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Entendre les voicings de jazz",
     "es": "Escuchar voicings de jazz",
     "it": "Ascoltare i voicing jazz",
+    "nl": "Jazzvoicings horen",
     "pl": "Słyszenie voicingów jazzowych",
     "tr": "Caz voicinglerini duymak",
     "uk": "Слухати джазові войсінги",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Comment la tierce et la septième façonnent le son et quand la quinte fait la différence",
     "es": "Cómo la tercera y la séptima moldean el sonido y cuándo importa la quinta",
     "it": "Come la terza e la settima plasmano il suono e quando conta la quinta",
+    "nl": "Hoe terts en septiem de klank bepalen en wanneer de kwint telt",
     "pl": "Jak tercja i septyma kształtują brzmienie i kiedy decyduje kwinta",
     "tr": "Üçlü ve yedilinin tınıyı nasıl şekillendirdiği ve beşlinin ne zaman belirleyici olduğu",
     "uk": "Як терція і септима формують звучання та коли вирішальною є квінта",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Harmonie jazz",
     "es": "Armonía de jazz",
     "it": "Armonia jazz",
+    "nl": "Jazzharmonie",
     "pl": "Harmonia jazzowa",
     "tr": "Caz armonisi",
     "uk": "Джазова гармонія",
@@ -146,6 +149,27 @@ registerArticle({
           <p>Proprio quella quinta diminuita rende riconoscibile l’accordo semidiminuito.</p>
         </div>
         <p>Per esercitarti ancora con maj9, 7♭9 e 7♯9, prova il livello 4 di «Accordi (simultanei)».</p>
+      </div>`,
+    nl: `
+      <div class="article-body">
+        <h2>Eén akkoord, twee liggingen</h2>
+        <p class="article-lead">Een ligging (voicing) is de manier waarop de akkoordtonen over de stemmen zijn verdeeld. Luister twee keer naar C7. De grondtoon C blijft in de bas. Welke toon schuift omhoog?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 nauwe ligging</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 wijde ligging</button>
+          <p>De terts E springt een octaaf omhoog. Nu ligt de kleine septiem onder de terts. Deze noot heet internationaal B♭ (Bes) en in de Duitse notatie B.</p>
+        </div>
+        <h3>Wat je kunt weglaten</h3>
+        <p>Beide voorbeelden laten de kwint G weg. Boven de C hoor je aan de grote terts en de kleine septiem al dat het om C7 gaat. Verhoog je de septiem met een halve toon, dan ontstaat Cmaj7. Voeg je de grote none D toe, dan krijg je Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 zonder kwint</button>
+        <h3>Wanneer één halve toon het verschil maakt</h3>
+        <p>De volgende twee akkoorden hebben dezelfde grondtoon, kleine terts en kleine septiem. Let op de kwint G tussen de andere tonen. In het tweede voorbeeld zakt die een halve toon.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Pas die verminderde kwint maakt het halfverminderde akkoord hoorbaar.</p>
+        </div>
+        <p>Oefen maj9, 7♭9 en 7♯9 ook bij “Akkoorden (Gelijktijdig)” op niveau 4.</p>
       </div>`,
     pl: `
       <div class="article-body">

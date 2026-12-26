@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "fr": "Mode d’emploi • Tablature",
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
+    "nl": "Uitleg • Tabulatuur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "fr": "Comment fonctionne « Placer les doigts »",
     "es": "Cómo funciona «Colocar los dedos»",
     "it": "Come funziona «Posizionare le dita»",
+    "nl": "Zo werkt “Vind de frets”",
     "pl": "Jak działa „Ustawianie palców”",
     "tr": "“Parmak yerleştirme” nasıl işler?",
     "uk": "Як працює «Пошук ладів»",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "fr": "Ici, c’est toi qui places : tu lis une note ou un accord et tu touches la corde et la case sur le manche.",
     "es": "Aquí colocas tú: lees una nota o un acorde y tocas la cuerda y el traste en el mástil.",
     "it": "Qui posizioni tu: leggi una nota o un accordo e tocchi corda e tasto sulla tastiera.",
+    "nl": "Hier plaats je zelf: je leest een toon of akkoord en tikt op de toets op snaar en fret.",
     "pl": "Tutaj ustawiasz samodzielnie: czytasz dźwięk lub akord i dotykasz struny i progu na gryfie.",
     "tr": "Burada yerleştiren sensin: Bir ses ya da akor okur, klavyede tele ve perdeye dokunursun.",
     "uk": "Тут ти ставиш усе самостійно: читаєш ноту або акорд і торкаєшся струни та ладу на грифі.",
@@ -198,6 +201,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>Con la tastiera del computer</h4>
         <p>Le frecce ti spostano sul manico, Invio o la barra spaziatrice tocca il punto scelto, Canc svuota la corda. Se le scorciatoie da tastiera sono attive, una cifra imposta direttamente quel tasto sulla corda attuale.</p>
+      </div>
+    `,
+    nl: `
+      <h3>Zo werkt een ronde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lezen:</strong> Het podium noemt een noot of akkoord. De toets ligt zoals in een tab, met de hoogste snaar bovenaan.</li>
+        <li><strong>2. Plaatsen:</strong> Tik op een snaar en fret. Elke noot klinkt. Bij akkoorden maakt een tweede tik van de noot een <strong>X</strong>: deze snaar speel je niet. De derde tik maakt het vakje weer leeg. Tik op een andere fret op dezelfde snaar om je vinger te verplaatsen.</li>
+        <li><strong>3. Controleren:</strong> Noten tellen meteen mee. Bij akkoorden tik je op <strong>Controleer</strong> zodra je greep klaarstaat.</li>
+        <li><strong>4. Fouten:</strong> Alleen wat niet klopt wordt gemarkeerd. Met <strong>Doel</strong> hoor je vervolgens hoe het akkoord hoort te klinken. Met <strong>Volgende</strong> krijg je het antwoord te zien.</li>
+      </ul>
+
+      <h3>De vijf niveaus</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, één noot:</strong> Stamtonen tot de 4e fret. Eén juiste plek is genoeg; de ringen laten daarna de overige plekken zien.</li>
+        <li><strong>Niveau 2, alle plekken:</strong> Alle twaalf noten in vakken tot de 12e fret. Hier zoek je elke plek waar de noot ligt.</li>
+        <li><strong>Niveau 3, open akkoorden:</strong> Acht akkoorden met losse snaren.</li>
+        <li><strong>Niveau 4, septiemakkoorden:</strong> Acht open akkoorden met een septiem.</li>
+        <li><strong>Niveau 5, barré- en powerchords:</strong> Verschuifbare grepen tot de 9e fret, zonder losse snaren.</li>
+      </ul>
+      <p>Niveau 1 en 2 zijn er ook voor basgitaar; de akkoordniveaus zijn alleen voor gitaar.</p>
+
+      <h3>Wanneer een greep telt</h3>
+      <ul class="article-steps-list">
+        <li><strong>Alleen akkoordnoten:</strong> Geen enkele noot hoort ergens anders thuis en er ontbreekt er geen. Bij septiemakkoorden mag de kwint worden weggelaten, zoals bij een gebruikelijke C7.</li>
+        <li><strong>Grondtoon onderaan:</strong> De laagste noot is de grondtoon.</li>
+        <li><strong>Speelbaar:</strong> Vier vingers zijn genoeg. Het hoeft niet de bekendste greep te zijn en drie snaren zijn vaak al voldoende.</li>
+        <li><strong>Gedempte snaren:</strong> Een snaar met een X en een onaangeraakte snaar tellen hetzelfde, geen van beide klinkt. De X helpt je bij het nadenken, maar is niet verplicht. Een losse snaar die meeklinkt krijgt de 0.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Met het toetsenbord</h4>
+        <p>De pijltjestoetsen bewegen je over de toets, Enter of spatie tikt op het vakje en Delete maakt de snaar leeg. Als sneltoetsen zijn ingeschakeld, zet een cijfertoets direct die fret op de huidige snaar.</p>
       </div>
     `,
     pl: `

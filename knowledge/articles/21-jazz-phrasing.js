@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Phrasé jazz et swing",
     "es": "Fraseo de jazz y swing",
     "it": "Fraseggio jazz e swing",
+    "nl": "Jazzfrasering en swing",
     "pl": "Frazowanie jazzowe i swing",
     "tr": "Caz cümleleme ve swing",
     "uk": "Джазове фразування та свінг",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Notes d’accord, approches chromatiques, syncopes et croches binaires vs swing",
     "es": "Notas del acorde, aproximaciones cromáticas, síncopas y corcheas rectas frente a swing",
     "it": "Note dell’accordo, approcci cromatici, sincopi e crome dritte vs swing",
+    "nl": "Akkoordtonen, chromatische naderingen, syncopen en rechte vs. geswingde achtsten",
     "pl": "Dźwięki akordu, podejścia chromatyczne, synkopy oraz ósemki równe i swingowe",
     "tr": "Akor sesleri, kromatik yaklaşımlar, senkop ve düz ile swing sekizlikler",
     "uk": "Акордові звуки, хроматичні підходи, синкопи та рівні й свінгові восьмі",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Jazz & mélodie",
     "es": "Jazz y melodía",
     "it": "Jazz e melodia",
+    "nl": "Jazz & melodie",
     "pl": "Jazz i melodia",
     "tr": "Caz ve melodi",
     "uk": "Джаз і мелодія",
@@ -155,6 +158,29 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Stessa frase: swing</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Solo melodia swing</button>
           <p><strong>Nota pratica:</strong> il rapporto 2:1 usato qui (come una terzina di semiminima e croma) è una variante didattica semplificata. Nel jazz reale lo swing non è mai una griglia rigida: cambia con tempo, stile ed espressività. Nel dettato scrivi comunque sempre le stesse crome.</p>
+        </div>
+      </div>`,
+    nl: `
+      <div class="article-body">
+        <h2>Akkoordtonen en doeltonen</h2>
+        <p class="article-lead">Een jazzmelodie zwerft zelden willekeurig door de toonladder. Ze richt zich op hoorbare ankerpunten in het akkoord – vooral de terts en de septiem. Wanneer een motief over Cmaj7 landt op de grote septiem B, hoor je meteen die onmiskenbare jazzklank.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Motief over Cmaj7 (doeltoon B)</button>
+          <p>Richt je bij het luisteren eerst op de eerste noot en let erop op welke akkoordtoon de frase rust.</p>
+        </div>
+        <h3>Chromatische benaderingstonen en syncopen</h3>
+        <p>Om een doeltoon met extra spanning te bereiken, wordt er vaak een laddervreemde noot een halve toon ernaast vlak voor geplaatst – bijvoorbeeld Fis naar G, of Es naar E. Tegelijkertijd leggen jazzfrasen graag accenten op lichte maatdelen (“en”-tellen) en binden ze die over de volgende tel heen. Zulke syncopen geven de melodie voorwaartse stuwkracht.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Syncope en chromatische benadering</button>
+        <h3>Frasering over ii–V–I</h3>
+        <p>In de verbinding Dm7 – G7 – Cmaj7 sluiten de leidtonen met een halve toon op elkaar aan: F (de septiem van G7) lost soepel op naar E (de terts van Cmaj7). Als je tijdens het dictee de akkoordwisselingen volgt, zijn die doeltonen veel makkelijker te horen.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Rechte frase over ii–V–I</button>
+        <h3>Rechte vs. geswingde achtsten — zelfde notatie, ander gevoel</h3>
+        <p>In jazznotatie worden geswingde achtste noten bijna altijd genoteerd als gewone, rechte achtsten. Het kenmerkende lang–kort-gevoel ontstaat tijdens het spelen binnen elke tel, terwijl rusten, overbindingen, maatstrepen en de harmonische begeleiding strak in de maat blijven.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Dezelfde frase: recht</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Dezelfde frase: swing</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Geswingde melodie alleen</button>
+          <p><strong>Praktijktip:</strong> De hier gebruikte verhouding 2:1 (zoals een triool van een kwartnoot en een achtste) is een vereenvoudigd oefenmodel voor gehoortraining. In echte jazz is swing nooit een star raster — afhankelijk van tempo, stijl en frasering kan het lichter, dieper of rechter aanvoelen. Bij een dictee noteer je in beide gevallen precies dezelfde achtste noten.</p>
         </div>
       </div>`,
     pl: `

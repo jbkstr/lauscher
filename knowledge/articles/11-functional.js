@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Oreille relative vs Oreille absolue",
     "es": "Oído relativo vs. oído absoluto",
     "it": "Orecchio relativo vs. orecchio assoluto",
+    "nl": "Relatief vs. absoluut gehoor",
     "pl": "Słuch relatywny kontra absolutny",
     "tr": "Göreceli kulak vs. mutlak kulak",
     "uk": "Відносний і абсолютний слух",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Pourquoi entendre les fonctions harmoniques bat le simple nom des notes",
     "es": "Por qué oír las funciones armónicas supera a nombrar simplemente las notas",
     "it": "Perché sentire le funzioni armoniche vale più che dare un nome alle singole note",
+    "nl": "Waarom het horen van harmonische functies het altijd wint van losse noten benoemen",
     "pl": "Dlaczego wyczucie roli harmonicznej wygrywa w muzyce z suchym nazywaniem tonów",
     "tr": "Armonik işlevleri duymak neden tek tek nota adı bilmekten daha değerlidir?",
     "uk": "Чому відчуття функціональної ролі щодня перемагає сухе називання нот",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Méthode",
     "es": "Método",
     "it": "Metodo",
+    "nl": "Methode",
     "pl": "Metoda",
     "tr": "Yöntem",
     "uk": "Методика",
@@ -174,6 +177,33 @@ registerArticle({
 
         <p>
           Ecco perché Lauscher sviluppa <strong>l’ascolto funzionale (relativo)</strong>: non appena il tuo orecchio riconosce il <em>ruolo</em> di una nota o di un accordo dentro una tonalità, puoi trasferire subito quella sicurezza in tutte e 12 le tonalità!
+        </p>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Luisterfilosofie</span>
+        <h2>Waarom onderlinge relaties belangrijker zijn dan losse frequenties</h2>
+        <p class="article-lead">
+          Mensen denken vaak dat een “goed gehoor” betekent dat je bij het rinkelen van een koffiekopje meteen “Fis!” kunt roepen (het zogenoemde <em>absoluut gehoor</em>). In de muzikale praktijk komt emotie echter juist voort uit harmonische functie.
+        </p>
+
+        <h3>Een losse toon heeft nog geen emotie</h3>
+        <p>
+          Dezelfde noot <strong>E</strong> klinkt warm, helder en ontspannen in <strong>C-majeur</strong> (omdat hij daar de ontspannen grote terts <em>Mi</em> is). Speel je precies diezelfde <strong>E</strong> echter in <strong>F-majeur</strong>, dan klinkt hij plotseling vol drang naar boven (omdat hij nu de leidtoon <em>Ti</em> is!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha-experiment: precies dezelfde E4 in twee rollen</h4>
+          <p>Luister twee keer naar precies dezelfde doeltoon <strong>E4</strong> — eenmaal na een C-majeurakkoord (rustige aankomst) en eenmaal na een F-majeurakkoord (rusteloze spanning):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 in C-majeur (ontspannen Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 in F-majeur (dringende Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Daarom bouwt Lauscher aan <strong>functioneel (relatief) luisteren</strong>: zodra je oor herkent welke <em>rol</em> een toon of akkoord in een toonsoort speelt, kun je dat gevoel meteen overbrengen naar alle 12 toonsoorten!
         </p>
       </div>
     `,

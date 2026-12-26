@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Systèmes musicaux du monde : 12 tons, microtonalité et culture",
     "es": "Sistemas musicales del mundo: 12 notas, microtonalidad y cultura",
     "it": "Sistemi musicali del mondo: 12 note, microtonalità e cultura",
+    "nl": "Muzieksystemen van de wereld: 12 tonen, microtonaliteit & cultuur",
     "pl": "Systemy muzyczne świata: 12 dźwięków, mikrotonalność i kultura",
     "tr": "Dünyanın müzik sistemleri: 12 nota, mikrotonalite ve kültür",
     "uk": "Музичні системи світу: 12 тонів, мікротональність і культура",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Pourquoi le piano occidental n’est qu’un univers sonore parmi d’autres",
     "es": "Por qué el piano occidental es solo un universo sonoro entre muchos",
     "it": "Perché il pianoforte occidentale è solo un universo sonoro tra tanti",
+    "nl": "Waarom de westerse piano slechts één van de klankwerelden van de mensheid is",
     "pl": "Dlaczego zachodni fortepian to tylko jeden z wielu światów brzmienia",
     "tr": "Batı piyanosu neden sayısız ses evreninden yalnızca biridir?",
     "uk": "Чому західне фортепіано — лише один із багатьох звукових всесвітів",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Musiques du monde & Acoustique",
     "es": "Músicas del mundo & acústica",
     "it": "Musiche del mondo & acustica",
+    "nl": "Wereldmuziek & akoestiek",
     "pl": "Muzyka świata i akustyka",
     "tr": "Dünya müzikleri & akustik",
     "uk": "Музика світу й акустика",
@@ -834,6 +837,165 @@ registerArticle({
 
         <div class="k-song-ref">
           <strong>Che cosa guadagna il tuo ascolto:</strong> Ogni cultura coltiva un superpotere uditivo diverso. L’armonia occidentale affina l’ascolto delle funzioni degli accordi; il maqâm e il râga affinano il tuo <strong>radar microtonale</strong> e la tua intonazione nel canto o sugli strumenti senza tasti; il gamelan e la poliritmia africana ti liberano dal conteggio rigido e radicano il ritmo in tutto il corpo. In Lauscher, allenare gli intervalli significa ascoltare <em>relazioni vive invece di semplici etichette</em>: la chiave universale di tutte le musiche del mondo.
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Culturen, stemming &amp; microtonaliteit</span>
+        <h2>Het 12-toonsraster is een uitvinding — geen natuurwet</h2>
+        <p class="article-lead">
+          Als je opgroeit met piano's, gitaren of westerse popmuziek, lijken 12 vaste halve tonen per octaaf al snel de natuurlijke basis van alle muziek. Kijk je echter de wereld rond, dan ontdek je een veel rijker beeld: tradities die het octaaf verdelen in 22 of 53 subtiele stapjes, toonhoogtes bewust tussen de pianotoetsen door buigen, orkestinstrumenten in paren stemmen met een opzettelijke akoestische zweving, of urenlange drama's vertellen zonder ook maar één westerse akkoordprogressie.
+        </p>
+
+        <h3>1. Het westerse compromis: waarom we de piano licht hebben “ontstemd”</h3>
+        <p>
+          In de natuurkunde trillen de zuiverste intervallen in eenvoudige verhoudingen van hele getallen (<em>reine stemming</em>): een reine kwint trilt op <code>3:2</code> (ca. 701,96 cent) en een reine grote terts op <code>5:4</code> (386,31 cent). Stapel je echter twaalf reine kwinten op elkaar, dan kom je niet precies zeven octaven hoger uit — je schiet er ongeveer <strong>23,5 cent</strong> overheen (het <em>pythagoreïsch komma</em>). Op een instrument met vaste toetsen betekent dit: stem je één toonsoort kristalhelder zuiver, dan klinken verder weg gelegen toonsoorten pijnlijk vals.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>De westerse oplossing (19e eeuw → nu)</h5>
+            <p>Na eeuwen van ongelijke <em>welgetempereerde</em> stemmingen (zoals bij Bach, waarin elke toonsoort nog een eigen kleur behield), koos het Westen voor de <strong>12-toons gelijkzwevende stemming (12-TET)</strong>: elke halve toon is wiskundig vastgelegd op <code>100 cents</code>. Het oor betaalt daarvoor een subtiele prijs — elke grote terts is ongeveer <strong>+14 cent</strong> te hoog en elke kwint <strong>−2 cent</strong> te nauw — maar in ruil daarvoor kun je onbeperkt moduleren door alle 12 toonsoorten en meerstemmige harmonie (<em>verticale</em> opbouw) stapelen.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>De weg van veel wereldtradities</h5>
+            <p>Muziektradities die draaien om meesterlijke melodische lijnen (<em>horizontale</em> opbouw) boven een aangehouden grondtoon (<em>drone / bourdon</em>) hoeven geen akkoorden door alle 12 toonsoorten te moduleren. Door gelijke halve tonen te vermijden, behouden ze glasheldere boventonen, ontsluiten ze expressieve nuances tussen de westerse noten en scheppen ze rijke toonwerelden (<em>Maqamat</em>, <em>Raga's</em>, <em>Dastgāh</em>).</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Luistervergelijking: reine natuurdrieklank vs. westerse 12-TET-piano</h4>
+          <p>Luister eerst naar de akoestisch reine grote drieklank (<code>4:5:6</code> — kwint <code>3:2</code>, grote terts <code>5:4</code>) en hoor direct daarna hetzelfde C-majeurakkoord in gelijkzwevende stemming (12-TET). Let op de lichte zweving in de grote terts van 12-TET!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Reine natuurdrieklank (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Gelijkzwevend 12-TET</button>
+          </div>
+        </div>
+
+        <h3>2. Wat betekent “microtonaliteit” eigenlijk? (Cents &amp; komma's)</h3>
+        <p>
+          Om toonhoogtes buiten het westerse klavierraster nauwkeurig te meten, verdelen akoestici elk octaaf in precies <strong>1.200 cent</strong>. Elke standaard halve toon op de piano is gelijk aan <code>100 cents</code> — maar daartussen ligt een enorm universum aan expressie:
+        </p>
+
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>Wat het menselijk oor nog hoort</strong>
+            In het middenregister horen getrainde luisteraars al verschillen van slechts <strong>3 tot 6 cent</strong> — vooral tegen aangehouden tonen door subtiele zweving of kleurverandering.
+          </div>
+          <div class="physics-fact-item">
+            <strong>Kwarttonen &amp; neutrale stappen</strong>
+            Een echte <strong>kwarttoon</strong> meet <code>50 cents</code>, terwijl een neutrale <strong>driekwarttoon</strong> op <code>150 cents</code> ligt — wat melodieën oplevert die noch helder majeur, noch droevig mineur klinken, maar een heel eigen evenwicht hebben.
+          </div>
+          <div class="physics-fact-item">
+            <strong>Het komma (~22–24 cent)</strong>
+            De Turkse makamtheorie verdeelt een hele toon in <strong>9 Holdriaanse komma's</strong> (~22,6 cent per stuk) — wat een ultrafijn <strong>53-toonsraster per octaaf</strong> oplevert!
+          </div>
+          <div class="physics-fact-item">
+            <strong>Toonhoogte als beweging, niet als punt</strong>
+            In een groot deel van de wereld is een noot geen statische toetsaanslag, maar een levende beweging van glissando's, vibrato's en aantrekkingskracht rond een tooncentrum.
+          </div>
+        </div>
+
+        <h3>3. Arabische, Perzische &amp; Turkse tradities: Maqam, Makam &amp; Dastgāh</h3>
+        <p>
+          Van Marokko via Caïro, Bagdad en Teheran tot Istanbul leeft de klassieke kunstmuziek niet in akkoordprogressies, maar in fijnzinnig afgestemde melodische wegen: <strong>Maqamat</strong> (Arabisch), <strong>Makamlar</strong> (Turks) en <strong>Dastgāh-hā</strong> (Perzisch, met microtonale tekens als <em>Koron</em> en <em>Sori</em>). In plaats van een zevennotige toonladder als statisch basismateriaal te behandelen, denken musici in compacte bouwstenen van 3 tot 5 tonen, genaamd <strong>Jins</strong> (mv. <em>Ajnas</em>). Een maqam bepaalt zowel de stemmingsnuances, het voorkeurspad van de melodie (<em>Sayr</em> — waar de frase begint, draait en oplost) als de emotionele sfeer.
+        </p>
+        <p>
+          Het bekendste klankkenmerk is het <strong>neutrale interval</strong> — met name de <em>neutrale terts</em> rond de <strong>350 cent</strong> (precies midden tussen een kleine terts van 300 cent en een grote terts van 400 cent!). Op een westerse piano bestaat die toon eenvoudigweg niet; op fretloze instrumenten zoals de <em>Oud</em> of de bamboefluit <em>Ney</em> straalt hij een heldere, bitterzoete warmte uit die de kern vormt van eeuwenlang repertoire.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Microtonaal experiment: drie tertsen naast elkaar (Maqam Rast &amp; Bayati)</h4>
+          <p>Vergelijk dezelfde grondtoon met een westerse grote terts (<code>400 ct</code>), een Arabische neutrale terts (<code>350 ct</code>) en een westerse kleine terts (<code>300 ct</code>) — en ontdek daarna <strong>Maqam Rast</strong> (met een neutrale 3e en 7e trap) en de kenmerkende kwarttoonbuiging van <strong>Maqam Bayati</strong>:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Grote vs. neutrale vs. kleine terts</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 &amp; 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam Bayati (150-ct-wending)</button>
+          </div>
+        </div>
+
+        <h3>4. Zuid-Azië (Pakistan &amp; India): Raga, 22 Shrutis, Tanpura &amp; Tala</h3>
+        <p>
+          In de klassieke tradities van Noord-India en Pakistan — van de zangkunst <em>Khyal</em> en spirituele <em>Qawwali</em> tot sitar, sarangi en bansuri — rust de hele muziek op één ononderbroken, boventoonrijk klanktapijt: de glinsterende bourdon van de <strong>Tanpura</strong> (meestal tonica <code>Sa</code> en kwint <code>Pa</code>). Omdat de harmonie nooit van grondtoon wisselt, zijn gelijkzwevende compromissen helemaal niet nodig.
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>22 Shrutis (microtonale ankers):</strong> Hoewel een <em>raga</em> meestal 5, 6 of 7 hoofdtrappen (<em>Svara</em>) gebruikt, put de intonatie uit <strong>22 subtiele microtonale posities (Shrutis)</strong> per octaaf. Zo ligt de diep verlaagde <code>Ati-Komal Re</code> in Raga Bhairav ongeveer 90 cent boven de tonica <code>Sa</code> — net iets dichterbij dan een kleine secunde op de piano (100 cent) — wat zorgt voor die plechtige, schemerige zwaarte van de vroege ochtend.</li>
+          <li><strong>De levende ruimte tussen de noten (Meend, Andolan &amp; Gamak):</strong> Op een sitar of in de zangstem voelt een strakke, onversierde toon bijna kaal. De echte kunst schuilt in <em>Meend</em> (vloeiend glijden tussen noten), <em>Andolan</em> (langzaam, meditatief wiegen rond een microtoon) en <em>Gamak</em> (krachtige versieringsbogen). De muziek leeft minstens zozeer in de gebogen bruggen tussen de tonen als in de eindpunten zelf.</li>
+          <li><strong>Raga &amp; moment van de dag:</strong> Een raga is een complete muzikale persoonlijkheid, gevormd door stijgende (<em>Aroha</em>) en dalende (<em>Avaroha</em>) lijnen, een centrale rusttoon (<em>Vadi</em>) en zelfs een eigen tijdstip van de dag (ochtendraga's zoals <em>Bhairav</em> vs. nachtraga's zoals <em>Darbari Kanada</em>).</li>
+          <li><strong>Tala (cyclische tijd):</strong> In plaats van rechtlijnig langs maatstrepen te marcheren, draait het ritme op de <em>tabla</em> in gesloten cycli — bijvoorbeeld van 16 tellen (<em>Teental</em>), 10 tellen (<em>Jhaptal</em>) of 7 tellen (<em>Rupak</em>) — die steeds weer thuiskomen op de eerste tel, de magnetische <strong>Sam</strong>.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Luistervoorbeeld: Raga Bhairav boven een resonerende Tanpura-bourdon (Sa–Pa)</h4>
+          <p>Let goed op de extra laag geïntoneerde tweede trap (<code>Ati-Komal Re</code>) en de verlaagde zesde trap (<code>Komal Dha</code>) terwijl de melodie langzaam terugzakt naar <code>Sa</code>:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (Tanpura + 22-shruti-intonatie)</button>
+          </div>
+        </div>
+
+        <h3>5. Indonesië (Java &amp; Bali): Gamelan, Sléndro, Pélog &amp; oceaangolven</h3>
+        <p>
+          Er zijn maar weinig tradities die westerse vanzelfsprekendheden zo radicaal doorbreken als de bronzen <strong>gamelan</strong>-ensembles van Java en Bali. Er bestaat hier geen universele stemtoon zoals <code>A = 440 Hz</code>: <strong>elk belangrijk gamelanorkest heeft zijn eigen unieke, zorgvuldig bewaarde stemming!</strong> Twee verschillende ensembles kunnen dan ook meestal niet zomaar samenspelen — elk orkest koestert zijn eigen levende klankidentiteit.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Sléndro: vijf vrijwel gelijke stappen</h5>
+            <p>Verdeelt het octaaf niet in 12 stukjes, maar grofweg in <strong>5 brede stappen</strong> van gemiddeld zo'n <code>240 cents</code> elk. Het fascinerende is dat een ideale sléndro-toonladder noch een westerse grote terts, noch een reine kwint of kwart bevat — waardoor je oor leert om westerse drieklankgewoontes volledig los te laten.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Pélog &amp; Ombak (de glinsterende “golf”)</h5>
+            <p><strong>Pélog</strong> omvat 7 asymmetrische toonhoogtes (een mix van kleine stappen en grote sprongen), waaruit vijfnotige modi worden gekozen. In de Balinese gamelan worden bronzen metallofonen in paren gestemd: één <em>Pengumbang</em> (iets lager) en zijn tegenhanger <em>Pengisep</em> (~<strong>5–8 Hz hoger</strong>). Samen aangeslagen ontstaat er <strong>Ombak</strong> (“oceaangolf”) — een opzettelijke akoestische zweving waarbij lichte ontstemming wordt gekoesterd als de ziel van de samenzang.</p>
+          </div>
+        </div>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro-reeks (~240 ct gelijkmatig)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balinese Ombak-zweving (~7 Hz)</button>
+        </div>
+
+        <h3>6. Sub-Saharaans Afrika &amp; Oost-Azië: polyritmiek, blue notes &amp; de kunst van de stilte</h3>
+        <ul class="article-steps-list">
+          <li><strong>Sub-Saharaans Afrika — in elkaar grijpende cycli &amp; tijdlijnpatronen:</strong> Waar Europese symfonieën verticale akkoordharmonieën weven, bouwen traditionele West- en Centraal-Afrikaanse ensembles adembenemende ritmische bouwwerken. Musici leggen contrasterende pulsen tegelijkertijd over elkaar heen (<strong>3 tegen 4</strong> of <strong>3 tegen 2</strong> — echte <em>polyritmiek</em>), verankerd door een asymmetrisch metalen belpatroon, de <strong>Bell Timeline</strong> (zoals het klassieke 12/8-patroon <code>x . x . x x . x . x . x</code>). Geen enkele partij overheerst; het in elkaar haken (interlocking) en vraag-en-antwoord (<em>Call &amp; Response</em>) vormen samen de levende groove.</li>
+          <li><strong>Hoe West-Afrika blues, jazz &amp; pop veranderde (blue notes!):</strong> Toen tot slaaf gemaakte Afrikaanse musici in Noord-Amerika in aanraking kwamen met westerse gitaren, piano's en koperblazers, pasten hun vocale, vloeiend verlaagde tertsen, kwinten en septiemen niet op vaste gelijkzwevende fretten en toetsen. Uit die botsing ontstonden de microtonale <strong>blue notes</strong> — tot op de dag van vandaag het expressieve hart van blues, gospel, jazz, soul en rock.</li>
+          <li><strong>Oost-Azië — klankkleur, vingerbuiging &amp; “Ma”:</strong> Traditionele Chinese muziek (<em>Guqin</em>-citer met meer dan 100 aanslag- en glijtechnieken) en Japanse muziek (<em>Shakuhachi</em>-bamboefluit) gebruiken vaak een pentatonische basis, maar leggen enorme nuance in toonbuigingen, ademruis en de esthetiek van <strong>Ma (間)</strong> — de geladen stilte <em>tussen</em> twee tonen, die net zoveel zeggingskracht draagt als de klank zelf.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8 Bell Timeline + 4-tegen-3-polyritmiek</button>
+        </div>
+
+        <h3>7. Vier assen wereldwijd — &amp; wat dat jouw gehoor oplevert</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1. Toonmateriaal &amp; stemming</strong>
+              <span>Westen: 12 vaste stappen van 100 cent (12-TET). Wereldwijd: 5-toons Sléndro (~240 ct), 22 Shrutis, 53-komma-Makam of glijdende vocale tooncentra.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2. Verticale vs. horizontale opbouw</strong>
+              <span>Westerse harmonie beweegt via gestapelde akkoorden. Maqam en Raga weven verfijnde microtonale lijnen boven een ononderbroken grondtoon.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3. Klankideaal</strong>
+              <span>Zuivere harmonische versmelting vs. Balinese <em>Ombak</em>-zwevingen, boventonen van de zoemende sitarkam (<em>Jawari</em>) of ademrijke bamboeresonantie.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4. Muzikaal tijdsgevoel</strong>
+              <span>Lineaire 3/4- en 4/4-maten vs. cyclische <em>Tala</em>-patronen, asymmetrische 12/8-tijdlijnen of de ademende stilte van <em>Ma</em>.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="k-song-ref">
+          <strong>Wat levert dit jouw gehoor op?</strong> Elke muziektraditie traint een eigen muzikale superkracht: westerse harmonie scherpt je gevoel voor akkoordfuncties en modulatie; Maqam en Raga verfijnen je <strong>microtonale radar</strong> en intonatie bij zang of strijkinstrumenten; gamelan en Afrikaanse polyritmiek doorbreken het starre tellen van maatstrepen en verankeren de groove in je hele lichaam. Telkens wanneer je in Lauscher intervallen oefent, luister je naar <em>verhoudingen in plaats van starre etiketten</em> — en precies die nieuwsgierigheid opent elke klankcultuur op aarde.
         </div>
       </div>
     `,

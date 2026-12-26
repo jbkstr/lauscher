@@ -11,6 +11,7 @@ registerArticle({
     "fr": "L’effet frisson : Sous-dominante mineure iv → I",
     "es": "El efecto escalofrío: subdominante menor iv → I",
     "it": "L’effetto brivido: sottodominante minore iv → I",
+    "nl": "De kippenveltruc: mineur-subdominant (iv → I)",
     "pl": "Chwyt na gęsią skórkę: molowe iv → I",
     "tr": "Tüyleri diken diken eden etki: minör subdominant iv → I",
     "uk": "Хід до мурашок: мінорна iv → I",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Des Beatles à Radiohead & Disney : quand le majeur devient doux-amer",
     "es": "De los Beatles a Radiohead y Disney: cuando el mayor se vuelve agridulce",
     "it": "Dai Beatles ai Radiohead e a Disney: quando il maggiore si fa agrodolce",
+    "nl": "Van The Beatles tot Radiohead & Disney: als majeur even bitterzoet wordt",
     "pl": "Od The Beatles po Radiohead i Disneya: jak dur nabiera słodkiej nostalgii",
     "tr": "Beatles'tan Radiohead'e ve Disney'e: majör tatlı-acıya dönüştüğünde",
     "uk": "Від The Beatles до Radiohead і Disney: як мажор раптом набуває солодкої ностальгії",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Secret de composition",
     "es": "Secreto de composición",
     "it": "Segreto di composizione",
+    "nl": "Songwriting-geheim",
     "pl": "Sekret songwritingu",
     "tr": "Beste sırrı",
     "uk": "Секрет сонграйтингу",
@@ -193,6 +196,37 @@ registerArticle({
           <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (alla fine del pre-ritornello)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>Innumerevoli finali dell’età d’oro di <strong>Disney &amp; Pixar</strong></li>
+        </ul>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonische kleur</span>
+        <h2>De meest ontroerende akkoordwisseling uit de popmuziek?</h2>
+        <p class="article-lead">
+          Stel je een zonnige zomermiddag voor (majeur-tonica <strong>I</strong>), er drijft een lichte wolk voorbij (subdominant <strong>IV</strong>) — en voor één weemoedig moment kleurt het licht goudkleurig en nostalgisch voordat de zon weer doorbreekt.
+        </p>
+
+        <h3>Wat gebeurt er bij IV → iv → I?</h3>
+        <p>
+          In C-majeur is de subdominant een <strong>F-majeurdrieklank (F – A – C)</strong>. Verlaag de middelste noot <strong>A</strong> met een halve toon naar <strong>As</strong> en hij verandert in <strong>F-mineur (iv)</strong>. Die geleende <strong>As</strong> komt uit het gelijknamige C-mineur en glijdt daarna naadloos omlaag naar de <strong>G</strong> van C-majeur (wat een fluweelzachte chromatische lijn oplevert: <strong>A → As → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Luister naar de directe vergelijking:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Standaard: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Mineurtruc: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Iconische nummers met deze wending</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – “In My Life”</strong></li>
+          <li><strong>Radiohead – “Creep”</strong> (de hele couplet- en refreinreeks: G – B – C – Cm)</li>
+          <li><strong>Oasis – “Don’t Look Back in Anger”</strong> (precies aan het eind van de pre-chorus)</li>
+          <li><strong>Green Day – “Wake Me Up When September Ends”</strong></li>
+          <li>Talloze <strong>Disney- &amp; Pixar-finales</strong> uit de gouden tijd</li>
         </ul>
       </div>
     `,

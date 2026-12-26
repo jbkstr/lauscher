@@ -62,7 +62,8 @@ registerColocatedPhrases({
     uk: "3 Гами",
     ur: "3 اسکیلز",
     tr: "3 Gamlar",
-    ar: "3 السلالم"
+    ar: "3 السلالم",
+    nl: "3 Toonladders"
   },
   "3 Umfang": {
     fr: "3 Ambitus",
@@ -72,7 +73,8 @@ registerColocatedPhrases({
     uk: "3 Діапазон",
     ur: "3 رینج",
     tr: "3 Ses Genişliği",
-    ar: "3 المدى الصوتي"
+    ar: "3 المدى الصوتي",
+    nl: "3 Bereik"
   },
   "3. Alt: Oktave einschwingen": {
     fr: "3. Alto : fondre l’octave",
@@ -182,7 +184,8 @@ registerColocatedPhrases({
     uk: "Сліпий",
     ur: "بلائنڈ",
     tr: "Kör (Sonunda)",
-    ar: "دون كشف فوري"
+    ar: "دون كشف فوري",
+    nl: "Blind"
   },
   "Bravo!": {
     fr: "Bravo !",
@@ -192,7 +195,8 @@ registerColocatedPhrases({
     uk: "Браво!",
     ur: "شاباش!",
     tr: "Harika!",
-    ar: "أحسنت!"
+    ar: "أحسنت!",
+    nl: "Goed gedaan!"
   },
   "Chor-Atem & Intonation": {
     fr: "Souffle choral & Justesse",
@@ -232,7 +236,8 @@ registerColocatedPhrases({
     uk: "Підсилення EQ у рожевому шумі",
     ur: "پنک نوائز میں EQ بوسٹ",
     tr: "Pembe Gürültüde EQ Artışı",
-    ar: "تعزيز المعادل (EQ) في الضجيج الوردي"
+    ar: "تعزيز المعادل (EQ) في الضجيج الوردي",
+    nl: "EQ-boost in roze ruis"
   },
   "Einatmen": {
     fr: "Inspirez",
@@ -242,7 +247,8 @@ registerColocatedPhrases({
     uk: "Вдих",
     ur: "سانس اندر لیں",
     tr: "Nefes al",
-    ar: "شهيق"
+    ar: "شهيق",
+    nl: "Inademen"
   },
   "Fertig ✓": {
     fr: "Terminé ✓",
@@ -252,7 +258,8 @@ registerColocatedPhrases({
     uk: "Готово ✓",
     ur: "مکمل ✓",
     tr: "Tamam ✓",
-    ar: "تم ✓"
+    ar: "تم ✓",
+    nl: "Klaar ✓"
   },
   "Fokus auf Beweglichkeit, Staccato-Oktaven und sanften Lagen-Ausgleich": {
     fr: "Travail d’agilité : bouche fermée, octaves détachées & descente douce",
@@ -312,7 +319,8 @@ registerColocatedPhrases({
     uk: "Імпульс",
     ur: "ضرب / نبض",
     tr: "İtki",
-    ar: "دفعة"
+    ar: "دفعة",
+    nl: "Puls"
   },
   "Jede Stimme rastet nacheinander in den reinen Schlussakkord ein – ruhig lauschen und einschwingen.": {
     fr: "Chaque pupitre entre tour à tour dans l’accord final — écoutez et fondez votre timbre dans l’accord.",
@@ -572,7 +580,8 @@ registerColocatedPhrases({
     uk: "Голос розігрітий і готовий!",
     ur: "آواز گرم اور تیار ہے!",
     tr: "Sesin ısındı ve hazır!",
-    ar: "الصوت دافئ وجاهز!"
+    ar: "الصوت دافئ وجاهز!",
+    nl: "Stem is warm & klaar!"
   },
   "Summen & Lippenflattern": {
     fr: "Bouche fermée & Vibration des lèvres",
@@ -612,7 +621,8 @@ registerColocatedPhrases({
     uk: "Приємного співу й музикування! Натисни «Почати» внизу для нового кола.",
     ur: "گانے اور بجانے کا بھرپور لطف اٹھائیں! نئے راؤنڈ کے لیے نیچے دوبارہ شروع دبائیں۔",
     tr: "Keyifli şarkı söylemeler ve müzikler! Yeni bir tur için aşağıdan Başlat'a dokun.",
-    ar: "نتمنى لك متعة كبيرة في الغناء والعزف! اضغط على «ابدأ» بالأسفل لجولة جديدة."
+    ar: "نتمنى لك متعة كبيرة في الغناء والعزف! اضغط على «ابدأ» بالأسفل لجولة جديدة.",
+    nl: "Veel plezier met zingen en muziek maken! Tik hieronder op Starten voor een nieuwe ronde."
   },
   "Vokal-Wandern (Chor-Blend)": {
     fr: "Voyelles liées & Fondu choral",
@@ -662,7 +672,8 @@ registerColocatedPhrases({
     uk: "Коло",
     ur: "دَور (Cycle)",
     tr: "Döngü",
-    ar: "دورة"
+    ar: "دورة",
+    nl: "Cyclus"
   },
   "a–d²": {
     fr: "A3–D5",
@@ -732,7 +743,8 @@ registerColocatedPhrases({
     uk: "ЕТАП 3 • ГАМИ (МАЖОР І МІНОР)",
     ur: "مرحلہ 3 • اسکیلز (میجر اور مائنر)",
     tr: "AŞAMA 3 • GAMLAR (MAJÖR VE MİNÖR)",
-    ar: "المرحلة 3 • السلالم (الكبير والصغير)"
+    ar: "المرحلة 3 • السلالم (الكبير والصغير)",
+    nl: "FASE 3 • TOONLADDERS (MAJEUR & MINEUR)"
   },
   "Tonleitern (Dur & Moll)": {
     fr: "Gammes (Majeur & Mineur)",
@@ -882,7 +894,8 @@ registerColocatedPhrases({
     uk: "▶ Продовжити",
     ur: "▶ جاری رکھیں",
     tr: "▶ İleri",
-    ar: "▶ التالي"
+    ar: "▶ التالي",
+    nl: "▶ Verder"
   },
   "Melodien (4–6 Töne)": {
     fr: "Mélodies (4–6 notes)",
@@ -902,7 +915,8 @@ registerColocatedPhrases({
     uk: "{tot} / {tot} ЗАФІКСОВАНО",
     ur: "{tot} / {tot} درج ہو گئے",
     tr: "{tot} / {tot} KAYDEDİLDİ",
-    ar: "تم تسجيل {tot} / {tot}"
+    ar: "تم تسجيل {tot} / {tot}",
+    nl: "{tot} / {tot} VASTGELEGD"
   },
   "1× Start + {left}× nachhören": {
     fr: "1× départ + {left}× réécoute",
@@ -912,7 +926,8 @@ registerColocatedPhrases({
     uk: "1× старт + {left}× повтор",
     ur: "1× ابتدا + {left}× دوبارہ سننا",
     tr: "1× başlangıç + {left}× tekrar dinleme",
-    ar: "تشغيل 1× + {left}× إعادة سماع"
+    ar: "تشغيل 1× + {left}× إعادة سماع",
+    nl: "1× Start + {left}× opnieuw"
   },
   "4 / 4 ERFASST": {
     fr: "4 / 4 SAISIES",
@@ -922,7 +937,8 @@ registerColocatedPhrases({
     uk: "4 / 4 ЗАПИСАНО",
     ur: "4 / 4 درج ہو گئے",
     tr: "4 / 4 KAYDEDİLDİ",
-    ar: "تم تسجيل 4 / 4"
+    ar: "تم تسجيل 4 / 4",
+    nl: "4 / 4 VASTGELEGD"
   },
   "ANTWORT ERFASST": {
     fr: "RÉPONSE ENREGISTRÉE",
@@ -932,7 +948,8 @@ registerColocatedPhrases({
     uk: "ВІДПОВІДЬ ЗАПИСАНО",
     ur: "جواب درج ہو گیا",
     tr: "CEVAP KAYDEDİLDİ",
-    ar: "تم تسجيل الإجابة"
+    ar: "تم تسجيل الإجابة",
+    nl: "ANTWOORD VASTGELEGD"
   },
   "Akkord-Arpeggio (Abwärts)": {
     fr: "Accords (Arpège ↘)",
@@ -942,7 +959,8 @@ registerColocatedPhrases({
     uk: "Арпеджіо акорду (Униз)",
     ur: "کارڈ آرپیجیو (اترتا)",
     tr: "Akor Arpeji (İnici)",
-    ar: "أربيجيو التآلف (هبوطاً)"
+    ar: "أربيجيو التآلف (هبوطاً)",
+    nl: "Akkoordarpeggio (Omlaag)"
   },
   "Akkord-Arpeggio (Aufwärts)": {
     fr: "Accords (Arpège ↗)",
@@ -952,7 +970,8 @@ registerColocatedPhrases({
     uk: "Арпеджіо акорду (Угору)",
     ur: "کارڈ آرپیجیو (چڑھتا)",
     tr: "Akor Arpeji (Çıkıcı)",
-    ar: "أربيجيو التآلف (صعوداً)"
+    ar: "أربيجيو التآلف (صعوداً)",
+    nl: "Akkoordarpeggio (Omhoog)"
   },
   "Akkord-Umkehrungen": {
     fr: "Renversements d’accords",
@@ -962,7 +981,8 @@ registerColocatedPhrases({
     uk: "Обернення акордів",
     ur: "کارڈ انورژنز",
     tr: "Akor Çevrimleri",
-    ar: "انقلابات التآلف"
+    ar: "انقلابات التآلف",
+    nl: "Akkoordomkeringen"
   },
   "Akkordtypen (Gleichzeitig)": {
     fr: "Types d’accords (Simultané)",
@@ -972,7 +992,8 @@ registerColocatedPhrases({
     uk: "Типи акордів (Одночасно)",
     ur: "کارڈ اقسام (بیک وقت)",
     tr: "Akor Türleri (Armonik)",
-    ar: "أنواع التآلفات (متزامنة)"
+    ar: "أنواع التآلفات (متزامنة)",
+    nl: "Akkoordtypes (Gelijktijdig)"
   },
   "Alle ({tot})": {
     fr: "Toutes ({tot})",
@@ -982,7 +1003,8 @@ registerColocatedPhrases({
     uk: "Усі ({tot})",
     ur: "تمام ({tot})",
     tr: "Tümü ({tot})",
-    ar: "الكل ({tot})"
+    ar: "الكل ({tot})",
+    nl: "Alle ({tot})"
   },
   "Alle {n} Prüfungen anzeigen": {
     fr: "Afficher les {n} examens",
@@ -992,7 +1014,8 @@ registerColocatedPhrases({
     uk: "Показати всі {n} іспитів",
     ur: "تمام {n} امتحانات دکھائیں",
     tr: "Tüm {n} sınavı göster",
-    ar: "عرض جميع الاختبارات ({n})"
+    ar: "عرض جميع الاختبارات ({n})",
+    nl: "Alle {n} examens tonen"
   },
   "Auswertung am Ende (Blind)": {
     fr: "Bilan en fin d’épreuve (aveugle)",
@@ -1002,7 +1025,8 @@ registerColocatedPhrases({
     uk: "Підсумок наприкінці (сліпий)",
     ur: "آخر میں نتیجہ (بلائنڈ)",
     tr: "Sonunda değerlendirme (Kör)",
-    ar: "التقييم في النهاية (دون كشف فوري)"
+    ar: "التقييم في النهاية (دون كشف فوري)",
+    nl: "Beoordeling aan het eind (Blind)"
   },
   "Auswertung ansehen →": {
     fr: "Voir les résultats →",
@@ -1012,7 +1036,8 @@ registerColocatedPhrases({
     uk: "Переглянути підсумок →",
     ur: "نتائج دیکھیں ←",
     tr: "Değerlendirmeyi gör →",
-    ar: "عرض التقييم ←"
+    ar: "عرض التقييم ←",
+    nl: "Resultaten bekijken →"
   },
   "Bestwert: {pct} %": {
     fr: "Record : {pct}%",
@@ -1022,7 +1047,8 @@ registerColocatedPhrases({
     uk: "Рекорд: {pct}%",
     ur: "بہترین اسکور: {pct}%",
     tr: "En iyi: %{pct}",
-    ar: "أفضل نتيجة: {pct}%"
+    ar: "أفضل نتيجة: {pct}%",
+    nl: "Beste score: {pct} %"
   },
   "Charakterton (Modi)": {
     fr: "Note caractéristique (Modes)",
@@ -1032,7 +1058,8 @@ registerColocatedPhrases({
     uk: "Характерний тон (Лади)",
     ur: "موڈل امتیازی سُر",
     tr: "Karakter Sesi (Modlar)",
-    ar: "النغمة المميِّزة (الأنماط)"
+    ar: "النغمة المميِّزة (الأنماط)",
+    nl: "Karaktertoon (Modi)"
   },
   "Dauer": {
     fr: "Durée",
@@ -1042,7 +1069,8 @@ registerColocatedPhrases({
     uk: "Тривалість",
     ur: "دورانیہ",
     tr: "Süre",
-    ar: "المدة"
+    ar: "المدة",
+    nl: "Duur"
   },
   "Deine Eingabe: {ch}": {
     fr: "Votre saisie : {ch}",
@@ -1052,7 +1080,8 @@ registerColocatedPhrases({
     uk: "Твій вибір: {ch}",
     ur: "آپ کا جواب: {ch}",
     tr: "Senin cevabın: {ch}",
-    ar: "إدخالك: {ch}"
+    ar: "إدخالك: {ch}",
+    nl: "Jouw invoer: {ch}"
   },
   "Deine Wahl:": {
     fr: "Votre choix :",
@@ -1062,7 +1091,8 @@ registerColocatedPhrases({
     uk: "Твій вибір:",
     ur: "آپ کا انتخاب:",
     tr: "Senin seçimin:",
-    ar: "اختيارك:"
+    ar: "اختيارك:",
+    nl: "Jouw keuze:"
   },
   "Details & Audio ›": {
     fr: "Détails & Audio ›",
@@ -1082,7 +1112,8 @@ registerColocatedPhrases({
     uk: "Варто продовжувати",
     ur: "مسلسل مشق رنگ لاتی ہے",
     tr: "Devam etmeye değer",
-    ar: "الاستمرار يؤتي ثماره"
+    ar: "الاستمرار يؤتي ثماره",
+    nl: "Blijf luisteren"
   },
   "ERGEBNIS: {hit} / {tot}": {
     fr: "SCORE : {hit} / {tot}",
@@ -1092,7 +1123,8 @@ registerColocatedPhrases({
     uk: "РЕЗУЛЬТАТ: {hit} / {tot}",
     ur: "نتیجہ: {hit} / {tot}",
     tr: "SONUÇ: {hit} / {tot}",
-    ar: "النتيجة: {hit} / {tot}"
+    ar: "النتيجة: {hit} / {tot}",
+    nl: "RESULTAAT: {hit} / {tot}"
   },
   "Erfasst": {
     fr: "Enregistré",
@@ -1102,7 +1134,8 @@ registerColocatedPhrases({
     uk: "Записано",
     ur: "درج ہوا",
     tr: "Kaydedildi",
-    ar: "مسجَّلة"
+    ar: "مسجَّلة",
+    nl: "Vastgelegd"
   },
   "Frage {n} • {mod}": {
     fr: "Question {n} • {mod}",
@@ -1112,7 +1145,8 @@ registerColocatedPhrases({
     uk: "Питання {n} • {mod}",
     ur: "سوال {n} • {mod}",
     tr: "Soru {n} • {mod}",
-    ar: "السؤال {n} • {mod}"
+    ar: "السؤال {n} • {mod}",
+    nl: "Vraag {n} • {mod}"
   },
   "Fragen": {
     fr: "Questions",
@@ -1122,7 +1156,8 @@ registerColocatedPhrases({
     uk: "Питань",
     ur: "سوالات",
     tr: "Soru",
-    ar: "الأسئلة"
+    ar: "الأسئلة",
+    nl: "Vragen"
   },
   "Fragen- & Fehler-Rückschau": {
     fr: "Revue des questions & erreurs",
@@ -1132,7 +1167,8 @@ registerColocatedPhrases({
     uk: "Огляд питань і помилок",
     ur: "سوالات اور غلطیوں کا آڈیو جائزہ",
     tr: "Soru ve Hata İncelemesi",
-    ar: "مراجعة الأسئلة والأخطاء"
+    ar: "مراجعة الأسئلة والأخطاء",
+    nl: "Vragen- & foutenterugblik"
   },
   "Fragenanzahl": {
     fr: "Nombre de questions",
@@ -1142,7 +1178,8 @@ registerColocatedPhrases({
     uk: "Кількість питань",
     ur: "سوالات",
     tr: "Soru sayısı",
-    ar: "عدد الأسئلة"
+    ar: "عدد الأسئلة",
+    nl: "Aantal vragen"
   },
   "Gewählt: {ch} • Lösung: {tg}": {
     fr: "Choisi : {ch} • Solution : {tg}",
@@ -1152,7 +1189,8 @@ registerColocatedPhrases({
     uk: "Обрано: {ch} • Відповідь: {tg}",
     ur: "انتخاب: {ch} • صحیح جواب: {tg}",
     tr: "Seçilen: {ch} • Doğru: {tg}",
-    ar: "المختار: {ch} • الحل: {tg}"
+    ar: "المختار: {ch} • الحل: {tg}",
+    nl: "Gekozen: {ch} • Oplossing: {tg}"
   },
   "Grooves & Mikro-Timing": {
     fr: "Grooves & Micro-timing",
@@ -1162,7 +1200,8 @@ registerColocatedPhrases({
     uk: "Ґруви та мікротаймінг",
     ur: "گرووز اور مائیکرو ٹائمنگ",
     tr: "Groove'lar ve Mikro Zamanlama",
-    ar: "الإيقاعات والتوقيت الدقيق"
+    ar: "الإيقاعات والتوقيت الدقيق",
+    nl: "Grooves & Microtiming"
   },
   "Guter Kurs": {
     fr: "Sur la bonne voie",
@@ -1172,7 +1211,8 @@ registerColocatedPhrases({
     uk: "Хороший курс",
     ur: "عمدہ پیش رفت",
     tr: "İyi Gidişat",
-    ar: "مسار جيد"
+    ar: "مسار جيد",
+    nl: "Goede koers"
   },
   "Hören: Unbegrenzt": {
     fr: "Écoute : illimitée",
@@ -1182,7 +1222,8 @@ registerColocatedPhrases({
     uk: "Прослуховувань: без ліміту",
     ur: "سننا: لامحدود",
     tr: "Dinleme: Sınırsız",
-    ar: "الاستماع: غير محدود"
+    ar: "الاستماع: غير محدود",
+    nl: "Luisteren: Onbeperkt"
   },
   "Intervalle (Harmonisch)": {
     fr: "Intervalles (Harmonique)",
@@ -1192,7 +1233,8 @@ registerColocatedPhrases({
     uk: "Інтервали (Гармонічні)",
     ur: "انٹرولز (ہارمونک)",
     tr: "Aralıklar (Armonik)",
-    ar: "المسافات (هارمونية)"
+    ar: "المسافات (هارمونية)",
+    nl: "Intervallen (Harmonisch)"
   },
   "Isolierte Frequenzen": {
     fr: "Fréquences isolées",
@@ -1202,7 +1244,8 @@ registerColocatedPhrases({
     uk: "Ізольовані частоти",
     ur: "الگ فریکوئنسیز",
     tr: "Yalıtılmış Frekanslar",
-    ar: "الترددات المعزولة"
+    ar: "الترددات المعزولة",
+    nl: "Geïsoleerde frequenties"
   },
   "Jede Prüfung schärft dein Ohr – vergleiche deine Antworten jetzt direkt in der Hör-Rückschau!": {
     fr: "Chaque examen affine votre oreille — comparez vos réponses directement dans la revue audio !",
@@ -1212,7 +1255,8 @@ registerColocatedPhrases({
     uk: "Кожен іспит загострює слух — порівняй свої відповіді просто зараз в аудіорозборі!",
     ur: "ہر امتحان آپ کی سماعت تیز کرتا ہے — نیچے آڈیو جائزے میں اپنے جوابات براہِ راست سن کر پرکھیں!",
     tr: "Her sınav kulağını keskinleştirir — şimdi cevaplarını dinleme incelemesinde doğrudan karşılaştır!",
-    ar: "كل اختبار يصقل أذنك — قارن إجاباتك الآن مباشرةً في المراجعة السمعية!"
+    ar: "كل اختبار يصقل أذنك — قارن إجاباتك الآن مباشرةً في المراجعة السمعية!",
+    nl: "Elk examen scherpt je gehoor – vergelijk je antwoorden nu direct in de luisterterugblik!"
   },
   "KLOPFRUNDE ERFASST": {
     fr: "FRAPPE ENREGISTRÉE",
@@ -1222,7 +1266,8 @@ registerColocatedPhrases({
     uk: "РАУНД ЗАПИСАНО",
     ur: "ٹیپ راؤنڈ درج ہو گیا",
     tr: "VURUŞ TURU KAYDEDİLDİ",
-    ar: "تم تسجيل جولة النقر"
+    ar: "تم تسجيل جولة النقر",
+    nl: "TIKRONDE VASTGELEGD"
   },
   "Kein Prüfungsergebnis gefunden.": {
     fr: "Aucun résultat d’examen trouvé.",
@@ -1232,7 +1277,8 @@ registerColocatedPhrases({
     uk: "Результат іспиту не знайдено.",
     ur: "امتحان کا کوئی نتیجہ نہیں ملا۔",
     tr: "Sınav sonucu bulunamadı.",
-    ar: "لم يُعثر على نتيجة اختبار."
+    ar: "لم يُعثر على نتيجة اختبار.",
+    nl: "Geen examenresultaat gevonden."
   },
   "Kein Replay mehr": {
     fr: "Plus de réécoute",
@@ -1242,7 +1288,8 @@ registerColocatedPhrases({
     uk: "Повторів не лишилося",
     ur: "مزید ری پلے باقی نہیں",
     tr: "Tekrar hakkı kalmadı",
-    ar: "لا مزيد من الإعادة"
+    ar: "لا مزيد من الإعادة",
+    nl: "Geen herhalingen meer"
   },
   "Kirchentonarten (Tonleiter)": {
     fr: "Modes ecclésiastiques (Gamme)",
@@ -1252,7 +1299,8 @@ registerColocatedPhrases({
     uk: "Лади (Гама)",
     ur: "موڈز (اسکیل)",
     tr: "Kilise Modları (Gam)",
-    ar: "الأنماط الموسيقية (سلم)"
+    ar: "الأنماط الموسيقية (سلم)",
+    nl: "Kerktoonladders (Toonladder)"
   },
   "Lauscher-Meister": {
     fr: "Maître Lauscher",
@@ -1262,7 +1310,8 @@ registerColocatedPhrases({
     uk: "Майстер Lauscher",
     ur: "ماہرِ Lauscher",
     tr: "Lauscher Ustası",
-    ar: "أستاذ Lauscher"
+    ar: "أستاذ Lauscher",
+    nl: "Lauscher-meester"
   },
   "Max. 2× Replay": {
     fr: "Max 2× réécoute",
@@ -1272,7 +1321,8 @@ registerColocatedPhrases({
     uk: "Макс. 2× повтор",
     ur: "زیادہ سے زیادہ 2× ری پلے",
     tr: "En fazla 2× tekrar",
-    ar: "إعادة حتى مرتين كحد أقصى"
+    ar: "إعادة حتى مرتين كحد أقصى",
+    nl: "Max. 2× herhalen"
   },
   "Max. 2× anhören": {
     fr: "Max 2× réécoute",
@@ -1282,7 +1332,8 @@ registerColocatedPhrases({
     uk: "Макс. 2× повтор",
     ur: "زیادہ سے زیادہ 2 بار سنیں",
     tr: "En fazla 2× dinleme",
-    ar: "الاستماع حتى مرتين كحد أقصى"
+    ar: "الاستماع حتى مرتين كحد أقصى",
+    nl: "Max. 2× luisteren"
   },
   "Modales Akkordpendel": {
     fr: "Boucle modale",
@@ -1292,7 +1343,8 @@ registerColocatedPhrases({
     uk: "Модальний зворот",
     ur: "موڈل کارڈ لوپ",
     tr: "Modal Akor Salınımı",
-    ar: "التأرجح التآلفي النمطي"
+    ar: "التأرجح التآلفي النمطي",
+    nl: "Modale akkoordlus"
   },
   "Neuer Bestwert!": {
     fr: "Nouveau record !",
@@ -1302,7 +1354,8 @@ registerColocatedPhrases({
     uk: "Новий рекорд!",
     ur: "نیا بہترین ریکارڈ!",
     tr: "Yeni rekor!",
-    ar: "رقم قياسي جديد!"
+    ar: "رقم قياسي جديد!",
+    nl: "Nieuwe beste score!"
   },
   "Noch keine Prüfung abgelegt. Öffne auf der Startseite eine Kategorie und wähle „Kategorie-Prüfung ablegen“.": {
     fr: "Aucun examen passé pour l’instant. Ouvrez une catégorie sur l’accueil et choisissez « Passer l’examen de la catégorie ».",
@@ -1312,7 +1365,8 @@ registerColocatedPhrases({
     uk: "Іспитів ще немає. Відкрий категорію на головному екрані й обери «Скласти іспит за категорією».",
     ur: "ابھی کوئی امتحان نہیں دیا۔ ہوم اسکرین پر کوئی زمرہ کھولیں اور «زمرہ امتحان دیں» منتخب کریں۔",
     tr: "Henüz hiç sınav yapılmadı. Ana ekrandan bir kategori aç ve «Kategori sınavına gir» seçeneğini seç.",
-    ar: "لم تجتز أي اختبار بعد. افتح فئة من الشاشة الرئيسية واختر «إجراء اختبار الفئة»."
+    ar: "لم تجتز أي اختبار بعد. افتح فئة من الشاشة الرئيسية واختر «إجراء اختبار الفئة».",
+    nl: "Nog geen examen afgelegd. Open een categorie op de Startpagina en kies “Categorie-examen doen”."
   },
   "Noch {left}× anhören": {
     fr: "Encore {left}× d’écoute",
@@ -1322,7 +1376,8 @@ registerColocatedPhrases({
     uk: "Ще {left}× прослухати",
     ur: "{left}× مزید سنیں",
     tr: "{left}× dinleme kaldı",
-    ar: "تبقّى {left}× استماع"
+    ar: "تبقّى {left}× استماع",
+    nl: "Nog {left}× luisteren"
   },
   "Nur Fehler ({n})": {
     fr: "Erreurs ({n})",
@@ -1332,7 +1387,8 @@ registerColocatedPhrases({
     uk: "Лише помилки ({n})",
     ur: "صرف غلطیاں ({n})",
     tr: "Yalnızca hatalar ({n})",
-    ar: "الأخطاء فقط ({n})"
+    ar: "الأخطاء فقط ({n})",
+    nl: "Alleen fouten ({n})"
   },
   "Prüfung": {
     fr: "Examen",
@@ -1342,7 +1398,8 @@ registerColocatedPhrases({
     uk: "Іспит",
     ur: "امتحان",
     tr: "Sınav",
-    ar: "اختبار"
+    ar: "اختبار",
+    nl: "Examen"
   },
   "Prüfung starten →": {
     fr: "Démarrer l’examen →",
@@ -1352,7 +1409,8 @@ registerColocatedPhrases({
     uk: "Почати іспит →",
     ur: "امتحان شروع کریں ←",
     tr: "Sınavı başlat →",
-    ar: "بدء الاختبار ←"
+    ar: "بدء الاختبار ←",
+    nl: "Examen starten →"
   },
   "Prüfung • {cat}": {
     fr: "Examen • {cat}",
@@ -1392,7 +1450,8 @@ registerColocatedPhrases({
     uk: "Параметри іспиту",
     ur: "امتحان کے اختیارات",
     tr: "Sınav Seçenekleri",
-    ar: "خيارات الاختبار"
+    ar: "خيارات الاختبار",
+    nl: "Examenopties"
   },
   "Prüfungsstufen": {
     fr: "Niveaux d’examen",
@@ -1402,7 +1461,8 @@ registerColocatedPhrases({
     uk: "Рівні іспиту",
     ur: "امتحان کی سطحیں",
     tr: "Sınav Seviyeleri",
-    ar: "مستويات الاختبار"
+    ar: "مستويات الاختبار",
+    nl: "Examenniveaus"
   },
   "Eigene Zusammenstellung": {
     fr: "Sélection libre",
@@ -1412,7 +1472,8 @@ registerColocatedPhrases({
     uk: "Власний набір",
     ur: "اپنا انتخاب",
     tr: "Özel Kurulum",
-    ar: "إعداد مخصّص"
+    ar: "إعداد مخصّص",
+    nl: "Eigen samenstelling"
   },
   "Enthält: {list}": {
     fr: "Inclut : {list}",
@@ -1422,7 +1483,8 @@ registerColocatedPhrases({
     uk: "Містить: {list}",
     ur: "شامل: {list}",
     tr: "İçerik: {list}",
-    ar: "يشمل: {list}"
+    ar: "يشمل: {list}",
+    nl: "Bevat: {list}"
   },
   "Entdecker-Prüfung": {
     fr: "Examen Découverte",
@@ -1432,7 +1494,8 @@ registerColocatedPhrases({
     uk: "Іспит дослідника",
     ur: "ایکسپلورر امتحان",
     tr: "Kaşif Sınavı",
-    ar: "اختبار المستكشف"
+    ar: "اختبار المستكشف",
+    nl: "Ontdekkersexamen"
   },
   "Prüfungen": {
     fr: "Examens",
@@ -1442,7 +1505,8 @@ registerColocatedPhrases({
     uk: "Іспити",
     ur: "امتحانات",
     tr: "Sınavlar",
-    ar: "الاختبارات"
+    ar: "الاختبارات",
+    nl: "Examens"
   },
   "Durchschnitt": {
     fr: "Moyenne",
@@ -1452,7 +1516,8 @@ registerColocatedPhrases({
     uk: "Середній",
     ur: "اوسط",
     tr: "Ortalama",
-    ar: "المتوسط"
+    ar: "المتوسط",
+    nl: "Gemiddelde"
   },
   "Letzte Prüfungen": {
     fr: "Derniers examens",
@@ -1462,7 +1527,8 @@ registerColocatedPhrases({
     uk: "Останні іспити",
     ur: "حالیہ امتحانات",
     tr: "Son Sınavlar",
-    ar: "أحدث الاختبارات"
+    ar: "أحدث الاختبارات",
+    nl: "Recente examens"
   },
   "Modus": {
     fr: "Mode",
@@ -1482,7 +1548,8 @@ registerColocatedPhrases({
     uk: "Огляд дня",
     ur: "دن کا خلاصہ",
     tr: "Gün Özeti",
-    ar: "ملخص اليوم"
+    ar: "ملخص اليوم",
+    nl: "Dagoverzicht"
   },
   "Mit Prüfung": {
     fr: "Avec examen",
@@ -1492,7 +1559,8 @@ registerColocatedPhrases({
     uk: "З іспитом",
     ur: "امتحان کے ساتھ",
     tr: "Sınavlı",
-    ar: "مع اختبار"
+    ar: "مع اختبار",
+    nl: "Met examen"
   },
   "wenig": {
     fr: "peu",
@@ -1502,7 +1570,8 @@ registerColocatedPhrases({
     uk: "мало",
     ur: "کم",
     tr: "az",
-    ar: "قليل"
+    ar: "قليل",
+    nl: "weinig"
   },
   "viel": {
     fr: "beaucoup",
@@ -1512,7 +1581,8 @@ registerColocatedPhrases({
     uk: "багато",
     ur: "زیادہ",
     tr: "çok",
-    ar: "كثير"
+    ar: "كثير",
+    nl: "veel"
   },
   "Vorheriger Tag": {
     fr: "Jour précédent",
@@ -1522,7 +1592,8 @@ registerColocatedPhrases({
     uk: "Попередній день",
     ur: "پچھلا دن",
     tr: "Önceki gün",
-    ar: "اليوم السابق"
+    ar: "اليوم السابق",
+    nl: "Vorige dag"
   },
   "Nächster Tag": {
     fr: "Jour suivant",
@@ -1532,7 +1603,8 @@ registerColocatedPhrases({
     uk: "Наступний день",
     ur: "اگلا دن",
     tr: "Sonraki gün",
-    ar: "اليوم التالي"
+    ar: "اليوم التالي",
+    nl: "Volgende dag"
   },
   "Heute": {
     fr: "Aujourd’hui",
@@ -1542,7 +1614,8 @@ registerColocatedPhrases({
     uk: "Сьогодні",
     ur: "آج",
     tr: "Bugün",
-    ar: "اليوم"
+    ar: "اليوم",
+    nl: "Vandaag"
   },
   "Prüfung an diesem Tag": {
     fr: "Examen ce jour-là",
@@ -1552,7 +1625,8 @@ registerColocatedPhrases({
     uk: "Іспит цього дня",
     ur: "اس دن کا امتحان",
     tr: "Bu günün sınavı",
-    ar: "اختبار هذا اليوم"
+    ar: "اختبار هذا اليوم",
+    nl: "Examen op deze dag"
   },
   "Prüfungen an diesem Tag ({n})": {
     fr: "Examens ce jour-là ({n})",
@@ -1562,7 +1636,8 @@ registerColocatedPhrases({
     uk: "Іспити цього дня ({n})",
     ur: "اس دن کے امتحانات ({n})",
     tr: "Bu günün sınavları ({n})",
-    ar: "اختبارات هذا اليوم ({n})"
+    ar: "اختبارات هذا اليوم ({n})",
+    nl: "Examens op deze dag ({n})"
   },
   "Tagesrunde geschafft": {
     fr: "Tour du jour terminé",
@@ -1572,7 +1647,8 @@ registerColocatedPhrases({
     uk: "Денний раунд пройдено",
     ur: "یومیہ راؤنڈ مکمل",
     tr: "Günlük tur tamamlandı",
-    ar: "تمت الجولة اليومية"
+    ar: "تمت الجولة اليومية",
+    nl: "Dagronde gehaald"
   },
   "{n}× Einsingen": {
     fr: "{n}× Échauffement vocal",
@@ -1582,7 +1658,8 @@ registerColocatedPhrases({
     uk: "{n}× Розспівка",
     ur: "{n}× آواز کی مشق",
     tr: "{n}× Ses ısınması",
-    ar: "{n}× إحماء صوتي"
+    ar: "{n}× إحماء صوتي",
+    nl: "{n}× Inzingen"
   },
   "Meilenstein: {title}": {
     fr: "Étape : {title}",
@@ -1592,7 +1669,8 @@ registerColocatedPhrases({
     uk: "Досягнення: {title}",
     ur: "سنگ میل: {title}",
     tr: "Kilometre taşı: {title}",
-    ar: "إنجاز: {title}"
+    ar: "إنجاز: {title}",
+    nl: "Mijlpaal: {title}"
   },
   "Tagesrunde starten": {
     fr: "Lancer le tour du jour",
@@ -1602,7 +1680,8 @@ registerColocatedPhrases({
     uk: "Почати денний раунд",
     ur: "یومیہ راؤنڈ شروع کریں",
     tr: "Günlük turu başlat",
-    ar: "بدء الجولة اليومية"
+    ar: "بدء الجولة اليومية",
+    nl: "Dagronde starten"
   },
   "Aufgaben": {
     fr: "Exercices",
@@ -1612,7 +1691,8 @@ registerColocatedPhrases({
     uk: "Завдання",
     ur: "مشقیں",
     tr: "Görevler",
-    ar: "التمارين"
+    ar: "التمارين",
+    nl: "Opgaven"
   },
   "Auf Anhieb": {
     fr: "Du 1er coup",
@@ -1622,7 +1702,8 @@ registerColocatedPhrases({
     uk: "З першого разу",
     ur: "پہلی کوشش",
     tr: "İlk denemede",
-    ar: "من أول محاولة"
+    ar: "من أول محاولة",
+    nl: "In één keer"
   },
   "Bereich": {
     fr: "Domaine",
@@ -1632,7 +1713,8 @@ registerColocatedPhrases({
     uk: "Розділ",
     ur: "شعبہ",
     tr: "Alan",
-    ar: "مجال"
+    ar: "مجال",
+    nl: "Onderdeel"
   },
   "Bereiche": {
     fr: "Domaines",
@@ -1642,7 +1724,8 @@ registerColocatedPhrases({
     uk: "Розділи",
     ur: "شعبے",
     tr: "Alanlar",
-    ar: "مجالات"
+    ar: "مجالات",
+    nl: "Onderdelen"
   },
   "Geübte Bereiche": {
     fr: "Domaines travaillés",
@@ -1652,7 +1735,8 @@ registerColocatedPhrases({
     uk: "Опрацьовані розділи",
     ur: "مشق کیے گئے شعبے",
     tr: "Çalışılan alanlar",
-    ar: "المجالات المُدرَّب عليها"
+    ar: "المجالات المُدرَّب عليها",
+    nl: "Geoefende onderdelen"
   },
   "{n} Aufg.": {
     fr: "{n} ex.",
@@ -1662,7 +1746,8 @@ registerColocatedPhrases({
     uk: "{n} завд.",
     ur: "{n} مشق",
     tr: "{n} gör.",
-    ar: "{n} تمرين"
+    ar: "{n} تمرين",
+    nl: "{n} opg."
   },
   "Älterer Übungstag": {
     fr: "Jour d’entraînement antérieur",
@@ -1672,7 +1757,8 @@ registerColocatedPhrases({
     uk: "Раніший день занять",
     ur: "پچھلا مشق کا دن",
     tr: "Önceki çalışma günü",
-    ar: "يوم تدريب سابق"
+    ar: "يوم تدريب سابق",
+    nl: "Eerdere oefendag"
   },
   "Rhythmus nachklopfen": {
     fr: "Reproduire le rythme",
@@ -1682,7 +1768,8 @@ registerColocatedPhrases({
     uk: "Відстукати ритм",
     ur: "ردھم ٹیپ بیک",
     tr: "Ritmi vurarak tekrarla",
-    ar: "تقليد الإيقاع بالنقر"
+    ar: "تقليد الإيقاع بالنقر",
+    nl: "Ritme natikken"
   },
   "Rhythmus-Diktat": {
     fr: "Dictée rythmique",
@@ -1692,7 +1779,8 @@ registerColocatedPhrases({
     uk: "Ритмічний диктант",
     ur: "ردھم ڈکٹیشن",
     tr: "Ritim Diktesi",
-    ar: "إملاء إيقاعي"
+    ar: "إملاء إيقاعي",
+    nl: "Ritmedictee"
   },
   "Richtig:": {
     fr: "Solution :",
@@ -1702,7 +1790,8 @@ registerColocatedPhrases({
     uk: "Правильно:",
     ur: "درست جواب:",
     tr: "Doğru:",
-    ar: "الصحيح:"
+    ar: "الصحيح:",
+    nl: "Juist:"
   },
   "Runde beendet ({hit}/{tot})": {
     fr: "Séquence terminée ({hit}/{tot})",
@@ -1712,7 +1801,8 @@ registerColocatedPhrases({
     uk: "Раунд завершено ({hit}/{tot})",
     ur: "راؤنڈ مکمل ({hit}/{tot})",
     tr: "Tur bitti ({hit}/{tot})",
-    ar: "انتهت الجولة ({hit}/{tot})"
+    ar: "انتهت الجولة ({hit}/{tot})",
+    nl: "Ronde voltooid ({hit}/{tot})"
   },
   "Runde erfasst ✓": {
     fr: "Séquence enregistrée ✓",
@@ -1722,7 +1812,8 @@ registerColocatedPhrases({
     uk: "Раунд записано ✓",
     ur: "راؤنڈ درج ہو گیا ✓",
     tr: "Tur kaydedildi ✓",
-    ar: "تم تسجيل الجولة ✓"
+    ar: "تم تسجيل الجولة ✓",
+    nl: "Ronde vastgelegd ✓"
   },
   "Rückmeldung": {
     fr: "Retour",
@@ -1732,7 +1823,8 @@ registerColocatedPhrases({
     uk: "Відгук",
     ur: "جوابی رائے کا انداز",
     tr: "Geri bildirim",
-    ar: "التغذية الراجعة"
+    ar: "التغذية الراجعة",
+    nl: "Feedbackmodus"
   },
   "Sehr starke Trefferquote! Hör dir in der Rückschau kurz die wenigen Wackler im Vergleich an.": {
     fr: "Très beau score ! Réécoutez brièvement les quelques écarts dans la revue.",
@@ -1742,7 +1834,8 @@ registerColocatedPhrases({
     uk: "Дуже висока точність! Переслухай у розборі кілька неточностей для порівняння.",
     ur: "شاندار درستگی! نیچے چند مشکل سوالات کا آڈیو موازنہ ضرور سنیں۔",
     tr: "Çok güçlü isabet oranı! İncelemede birkaç ufak hatayı karşılaştırarak kısaca dinle.",
-    ar: "نسبة إصابة قوية جداً! استمع سريعاً في المراجعة إلى النقاط القليلة غير الدقيقة للمقارنة."
+    ar: "نسبة إصابة قوية جداً! استمع سريعاً في المراجعة إلى النقاط القليلة غير الدقيقة للمقارنة.",
+    nl: "Heel sterke score! Luister hieronder in de terugblik nog even naar de paar twijfelgevallen."
   },
   "Sofort": {
     fr: "Immédiat",
@@ -1752,7 +1845,8 @@ registerColocatedPhrases({
     uk: "Одразу",
     ur: "فوری",
     tr: "Anında",
-    ar: "فوري"
+    ar: "فوري",
+    nl: "Direct"
   },
   "Sofort-Feedback": {
     fr: "Retour immédiat",
@@ -1762,7 +1856,8 @@ registerColocatedPhrases({
     uk: "Миттєвий відгук",
     ur: "فوری رائے",
     tr: "Anında geri bildirim",
-    ar: "تغذية راجعة فورية"
+    ar: "تغذية راجعة فورية",
+    nl: "Directe feedback"
   },
   "Souveränes Gehör! Du erkennst selbst feine Details ruhig und treffsicher.": {
     fr: "Oreille souveraine ! Vous percevez même les nuances fines avec assurance.",
@@ -1772,7 +1867,8 @@ registerColocatedPhrases({
     uk: "Впевнений слух! Ти спокійно й точно розпізнаєш навіть найтонші деталі.",
     ur: "شاندار سماعت! آپ باریک ترین تفصیلات بھی اطمینان اور درستگی سے پہچان لیتے ہیں۔",
     tr: "Üstün bir kulak! En ince ayrıntıları bile sakin ve isabetli biçimde tanıyorsun.",
-    ar: "أذن موسيقية واثقة! تميّز حتى أدق التفاصيل بهدوء ودقة."
+    ar: "أذن موسيقية واثقة! تميّز حتى أدق التفاصيل بهدوء ودقة.",
+    nl: "Uitstekend gehoor! Je herkent zelfs fijne details rustig en trefzeker."
   },
   "Starker Lauscher": {
     fr: "Solide Lauscher",
@@ -1782,7 +1878,8 @@ registerColocatedPhrases({
     uk: "Сильний слухач",
     ur: "تیز سامع",
     tr: "Güçlü Lauscher",
-    ar: "مستمع بارع"
+    ar: "مستمع بارع",
+    nl: "Scherpe luisteraar"
   },
   "Stufe {n}": {
     fr: "Niveau {n}",
@@ -1792,7 +1889,8 @@ registerColocatedPhrases({
     uk: "Рівень {n}",
     ur: "لیول {n}",
     tr: "Seviye {n}",
-    ar: "المستوى {n}"
+    ar: "المستوى {n}",
+    nl: "Niveau {n}"
   },
   "Taktarten & Metrum": {
     fr: "Mesures & Métrique",
@@ -1802,7 +1900,8 @@ registerColocatedPhrases({
     uk: "Розміри та метр",
     ur: "ٹائم سگنیچرز اور تال",
     tr: "Ölçü Birimleri ve Vezin",
-    ar: "الأوزان الإيقاعية والميزان"
+    ar: "الأوزان الإيقاعية والميزان",
+    nl: "Maatsoorten & Metrum"
   },
   "Unbegrenzt": {
     fr: "Illimité",
@@ -1812,7 +1911,8 @@ registerColocatedPhrases({
     uk: "Без ліміту",
     ur: "لامحدود",
     tr: "Sınırsız",
-    ar: "غير محدود"
+    ar: "غير محدود",
+    nl: "Onbeperkt"
   },
   "Weiter zur nächsten Frage…": {
     fr: "Passage à la question suivante…",
@@ -1822,7 +1922,8 @@ registerColocatedPhrases({
     uk: "Перехід до наступного питання…",
     ur: "اگلے سوال پر جا رہے ہیں…",
     tr: "Sonraki soruya geçiliyor…",
-    ar: "الانتقال إلى السؤال التالي…"
+    ar: "الانتقال إلى السؤال التالي…",
+    nl: "Door naar de volgende vraag…"
   },
   "Weitere Prüfungen": {
     fr: "Autres examens",
@@ -1832,7 +1933,8 @@ registerColocatedPhrases({
     uk: "Інші іспити",
     ur: "مزید امتحانات",
     tr: "Diğer sınavlar",
-    ar: "اختبارات أخرى"
+    ar: "اختبارات أخرى",
+    nl: "Meer examens"
   },
   "Weniger anzeigen": {
     fr: "Afficher moins",
@@ -1842,7 +1944,8 @@ registerColocatedPhrases({
     uk: "Показати менше",
     ur: "کم دکھائیں",
     tr: "Daha az göster",
-    ar: "عرض أقل"
+    ar: "عرض أقل",
+    nl: "Minder tonen"
   },
   "Wiederholungs-Limit": {
     fr: "Limite de réécoute",
@@ -1852,7 +1955,8 @@ registerColocatedPhrases({
     uk: "Ліміт повторів",
     ur: "ری پلے حد",
     tr: "Tekrar sınırı",
-    ar: "حد إعادة الاستماع"
+    ar: "حد إعادة الاستماع",
+    nl: "Herhaallimiet"
   },
   "Wiederholungs-Limit erreicht – wähle jetzt deine Antwort.": {
     fr: "Limite de réécoute atteinte — sélectionnez votre réponse.",
@@ -1862,7 +1966,8 @@ registerColocatedPhrases({
     uk: "Ліміт повторів вичерпано — обери свою відповідь.",
     ur: "ری پلے کی حد پوری ہو گئی — اب اپنا جواب منتخب کریں۔",
     tr: "Tekrar sınırına ulaşıldı — şimdi cevabını seç.",
-    ar: "بلغت حد إعادة الاستماع — اختر إجابتك الآن."
+    ar: "بلغت حد إعادة الاستماع — اختر إجابتك الآن.",
+    nl: "Herhaallimiet bereikt – kies nu je antwoord."
   },
   "{hit}/{tot} Treffer • Ø {avg} • Extra: {extra}": {
     fr: "{hit}/{tot} réussies • Ø {avg} • Extra : {extra}",
@@ -1872,7 +1977,8 @@ registerColocatedPhrases({
     uk: "{hit}/{tot} влучань • Ø {avg} • Дод.: {extra}",
     ur: "{hit}/{tot} درست • اوسط {avg} • اضافی: {extra}",
     tr: "{hit}/{tot} isabet • Ort. {avg} • Ekstra: {extra}",
-    ar: "{hit}/{tot} إصابة • المتوسط {avg} • إضافية: {extra}"
+    ar: "{hit}/{tot} إصابة • المتوسط {avg} • إضافية: {extra}",
+    nl: "{hit}/{tot} raak • Gem. {avg} • Extra: {extra}"
   },
   "{hit}/{tot} Töne richtig": {
     fr: "{hit}/{tot} notes justes",
@@ -1882,7 +1988,8 @@ registerColocatedPhrases({
     uk: "{hit}/{tot} нот правильно",
     ur: "{hit}/{tot} نوٹس درست",
     tr: "{hit}/{tot} ses doğru",
-    ar: "{hit}/{tot} نغمات صحيحة"
+    ar: "{hit}/{tot} نغمات صحيحة",
+    nl: "{hit}/{tot} tonen goed"
   },
   "{hit}/{tot} Zählzeiten richtig": {
     fr: "{hit}/{tot} temps justes",
@@ -1892,7 +1999,8 @@ registerColocatedPhrases({
     uk: "{hit}/{tot} долей правильно",
     ur: "{hit}/{tot} بیٹس درست",
     tr: "{hit}/{tot} vuruş doğru",
-    ar: "{hit}/{tot} نبضات صحيحة"
+    ar: "{hit}/{tot} نبضات صحيحة",
+    nl: "{hit}/{tot} tellen goed"
   },
   "{n} Fragen": {
     fr: "{n} questions",
@@ -1902,7 +2010,8 @@ registerColocatedPhrases({
     uk: "{n} питань",
     ur: "{n} سوالات",
     tr: "{n} soru",
-    ar: "{n} أسئلة"
+    ar: "{n} أسئلة",
+    nl: "{n} vragen"
   },
   "~ Knapp": {
     fr: "~ Proche",
@@ -1912,7 +2021,8 @@ registerColocatedPhrases({
     uk: "~ Близько",
     ur: "~ قریب",
     tr: "~ Yakın",
-    ar: "~ قريب جداً"
+    ar: "~ قريب جداً",
+    nl: "~ Dichtbij"
   },
   "Ø {avg} • Extra: {extra}": {
     fr: "Ø {avg} • Extra : {extra}",
@@ -1922,7 +2032,8 @@ registerColocatedPhrases({
     uk: "Ø {avg} • Дод.: {extra}",
     ur: "اوسط {avg} • اضافی: {extra}",
     tr: "Ort. {avg} • Ekstra: {extra}",
-    ar: "المتوسط {avg} • إضافية: {extra}"
+    ar: "المتوسط {avg} • إضافية: {extra}",
+    nl: "Gem. {avg} • Extra: {extra}"
   },
   "Ø {pct}%": {
     fr: "Ø {pct}%",
@@ -1942,7 +2053,8 @@ registerColocatedPhrases({
     uk: "Пропущено",
     ur: "چھوڑ دیا گیا",
     tr: "Atlandı",
-    ar: "تم التخطي"
+    ar: "تم التخطي",
+    nl: "Overgeslagen"
   },
   "Prüfung wiederholen": {
     fr: "Refaire l’examen",
@@ -1952,7 +2064,8 @@ registerColocatedPhrases({
     uk: "Повторити іспит",
     ur: "امتحان دہرائیں",
     tr: "Sınavı tekrarla",
-    ar: "إعادة الاختبار"
+    ar: "إعادة الاختبار",
+    nl: "Examen herhalen"
   },
   "A/B Vergleich": {
     fr: "Comparaison A/B",
@@ -1962,7 +2075,8 @@ registerColocatedPhrases({
     uk: "Порівняння A/B",
     ur: "A/B موازنہ",
     tr: "A/B Karşılaştırma",
-    ar: "مقارنة A/B"
+    ar: "مقارنة A/B",
+    nl: "A/B-vergelijking"
   },
   "Meine Wahl": {
     fr: "Mon choix",
@@ -1972,7 +2086,8 @@ registerColocatedPhrases({
     uk: "Мій вибір",
     ur: "میرا انتخاب",
     tr: "Benim seçimim",
-    ar: "اختياري"
+    ar: "اختياري",
+    nl: "Mijn keuze"
   },
   "Richtige Lösung": {
     fr: "Bonne réponse",
@@ -1982,7 +2097,8 @@ registerColocatedPhrases({
     uk: "Правильна відповідь",
     ur: "صحیح آواز",
     tr: "Doğru cevap",
-    ar: "الحل الصحيح"
+    ar: "الحل الصحيح",
+    nl: "Juiste oplossing"
   },
   "Richtig": {
     fr: "Juste",
@@ -1992,7 +2108,8 @@ registerColocatedPhrases({
     uk: "Правильно",
     ur: "درست",
     tr: "Doğru",
-    ar: "صحيح"
+    ar: "صحيح",
+    nl: "Goed"
   },
   "Falsch": {
     fr: "Faux",
@@ -2002,7 +2119,8 @@ registerColocatedPhrases({
     uk: "Неправильно",
     ur: "غلط",
     tr: "Yanlış",
-    ar: "خطأ"
+    ar: "خطأ",
+    nl: "Fout"
   },
   "Zufall (alle 12)": {
     fr: "Aléatoire (les 12)",
@@ -2012,7 +2130,8 @@ registerColocatedPhrases({
     uk: "Випадково (усі 12)",
     ur: "بے ترتیب (تمام 12)",
     tr: "Rastgele (tüm 12)",
-    ar: "عشوائي (جميع الـ 12)"
+    ar: "عشوائي (جميع الـ 12)",
+    nl: "Willekeurig (alle 12)"
   },
   "Tonleiter / Modus": {
     fr: "Gamme / Mode",
@@ -2022,7 +2141,8 @@ registerColocatedPhrases({
     uk: "Гама / Лад",
     ur: "اسکیل / موڈ",
     tr: "Gam / Mod",
-    ar: "السلم / النمط"
+    ar: "السلم / النمط",
+    nl: "Toonladder / Modus"
   },
   "Umfang": {
     fr: "Étendue",
@@ -2032,7 +2152,8 @@ registerColocatedPhrases({
     uk: "Діапазон",
     ur: "دائرہ کار",
     tr: "Aralık Genişliği",
-    ar: "النطاق"
+    ar: "النطاق",
+    nl: "Bereik"
   },
   "Intervall-Auswahl ({n}): {list}": {
     fr: "Sélection d’intervalles ({n}) : {list}",
@@ -2042,7 +2163,8 @@ registerColocatedPhrases({
     uk: "Набір інтервалів ({n}): {list}",
     ur: "فاصلوں کا انتخاب ({n}): {list}",
     tr: "Aralık seçimi ({n}): {list}",
-    ar: "المسافات المختارة ({n}): {list}"
+    ar: "المسافات المختارة ({n}): {list}",
+    nl: "Intervallenselectie ({n}): {list}"
   },
   "Stufe 1 • Dur Grundlagen": {
     fr: "Niveau 1 • Bases majeur",
@@ -2192,7 +2314,8 @@ registerColocatedPhrases({
     tr: "Beşliye kadar",
     uk: "До квінти",
     ur: "پنجم تک",
-    ar: "حتى الخامسة"
+    ar: "حتى الخامسة",
+    nl: "Tot de kwint"
   },
   "Bis zur Oktave": {
     fr: "Jusqu’à l’octave",
@@ -2202,7 +2325,8 @@ registerColocatedPhrases({
     tr: "Sekizliye kadar",
     uk: "До октави",
     ur: "آکٹیو تک",
-    ar: "حتى الأوكتاف"
+    ar: "حتى الأوكتاف",
+    nl: "Tot het octaaf"
   },
   "Bis zur Oktave mit Tritonus": {
     fr: "Jusqu’à l’octave avec triton",
@@ -2212,7 +2336,8 @@ registerColocatedPhrases({
     tr: "Triton dahil sekizliye kadar",
     uk: "До октави з тритоном",
     ur: "ٹرائٹون سمیت آکٹیو تک",
-    ar: "حتى الأوكتاف مع التريتون"
+    ar: "حتى الأوكتاف مع التريتون",
+    nl: "Tot het octaaf met tritonus"
   },
   "Kleine Sekunde bis reine Quinte, aufwärts, abwärts & zusammen in allen Tonarten": {
     fr: "Seconde mineure à quinte juste, ascendant, descendant & harmonique dans toutes les tonalités",
@@ -2252,7 +2377,8 @@ registerColocatedPhrases({
     tr: "Aralık genişliğine göre (sınav tarzı)",
     uk: "За діапазоном (як на іспиті)",
     ur: "وسعت کے مطابق (امتحانی انداز)",
-    ar: "حسب المدى (بأسلوب الامتحان)"
+    ar: "حسب المدى (بأسلوب الامتحان)",
+    nl: "Op bereik (examengericht)"
   },
   "Genau die Intervalle, die viele Musikprüfungen verlangen – nacheinander auf- und abwärts sowie zusammen.": {
     fr: "Exactement les intervalles demandés par de nombreux examens de musique – successifs, ascendants et descendants, ainsi que simultanés.",
@@ -2262,7 +2388,8 @@ registerColocatedPhrases({
     tr: "Birçok müzik sınavının istediği aralıklar – ardışık olarak çıkıcı ve inici, ayrıca eşzamanlı.",
     uk: "Саме ті інтервали, яких вимагають багато музичних іспитів, – послідовно вгору й униз, а також разом.",
     ur: "بالکل وہی وقفے جو بہت سے موسیقی امتحانات میں پوچھے جاتے ہیں – یکے بعد دیگرے اوپر اور نیچے، اور ایک ساتھ۔",
-    ar: "الفواصل نفسها التي تطلبها كثير من امتحانات الموسيقى – متتالية صعودًا وهبوطًا، ومعًا."
+    ar: "الفواصل نفسها التي تطلبها كثير من امتحانات الموسيقى – متتالية صعودًا وهبوطًا، ومعًا.",
+    nl: "Precies de intervallen die veel muziekexamens vragen – na elkaar omhoog en omlaag én samen."
   },
   "Stufe 4 • Dur & Moll gemischt": {
     fr: "Niveau 4 • Majeur & Mineur mélangés",
@@ -2322,7 +2449,8 @@ registerColocatedPhrases({
     uk: "Вільна тональність і лади",
     ur: "آزاد کلید اور موڈز",
     tr: "Serbest Ton ve Modlar",
-    ar: "مقام وأنماط حرة"
+    ar: "مقام وأنماط حرة",
+    nl: "Vrije toonsoort & modi"
   },
   "Prüfe deine selbst gewählte Tonart, Skala/Kirchentonart & Tonleiter-Ausschnitt unter Prüfungsbedingungen": {
     fr: "Testez la tonalité, la gamme/le mode et l’étendue de votre choix en conditions d’examen",
@@ -2342,7 +2470,8 @@ registerColocatedPhrases({
     uk: "Активні ступені ({n}): {list}",
     ur: "فعال درجات ({n}): {list}",
     tr: "Aktif dereceler ({n}): {list}",
-    ar: "الدرجات النشطة ({n}): {list}"
+    ar: "الدرجات النشطة ({n}): {list}",
+    nl: "Actieve trappen ({n}): {list}"
   },
   "Anordnung der Noten": {
     fr: "Disposition des notes",
@@ -2352,7 +2481,8 @@ registerColocatedPhrases({
     uk: "Розташування нот",
     ur: "سُروں کی ترتیب",
     tr: "Notaların dizilişi",
-    ar: "ترتيب النوتات"
+    ar: "ترتيب النوتات",
+    nl: "Rangschikking van de noten"
   },
   "Tongeschlecht": {
     fr: "Mode",
@@ -2362,7 +2492,8 @@ registerColocatedPhrases({
     uk: "Лад",
     ur: "موڈ",
     tr: "Mod / Tonalite Türü",
-    ar: "الجنس الموسيقي (كبير/صغير)"
+    ar: "الجنس الموسيقي (كبير/صغير)",
+    nl: "Toongeslacht"
   },
   "Tonart": {
     fr: "Tonalité",
@@ -2372,7 +2503,8 @@ registerColocatedPhrases({
     uk: "Тональність",
     ur: "کی",
     tr: "Ton",
-    ar: "المقام"
+    ar: "المقام",
+    nl: "Toonsoort"
   },
   "Tonraum": {
     fr: "Étendue",
@@ -2382,7 +2514,8 @@ registerColocatedPhrases({
     uk: "Діапазон",
     ur: "دائرہ",
     tr: "Ses Alanı",
-    ar: "نطاق الدرجات"
+    ar: "نطاق الدرجات",
+    nl: "Toonbereik"
   },
   "Meister": {
     fr: "Maître",
@@ -2602,7 +2735,8 @@ registerColocatedPhrases({
     uk: "НЕ ЗОВСІМ",
     ur: "پورا درست نہیں",
     tr: "TAM DEĞİL",
-    ar: "ليس تماماً"
+    ar: "ليس تماماً",
+    nl: "NIET HELEMAAL"
   },
   "Largo (Sehr breit)": {
     fr: "Largo (Très large)",
@@ -2612,7 +2746,8 @@ registerColocatedPhrases({
     uk: "Largo (Дуже широко)",
     ur: "Largo (نہایت دھیما)",
     tr: "Largo (Çok geniş)",
-    ar: "Largo (بطيء جداً وواسع)"
+    ar: "Largo (بطيء جداً وواسع)",
+    nl: "Largo (Zeer langzaam)"
   },
   "Adagio (Ruhig)": {
     fr: "Adagio (Calme)",
@@ -2622,7 +2757,8 @@ registerColocatedPhrases({
     uk: "Adagio (Повільно)",
     ur: "Adagio (دھیما اور پُرسکون)",
     tr: "Adagio (Sakin)",
-    ar: "Adagio (هادئ)"
+    ar: "Adagio (هادئ)",
+    nl: "Adagio (Rustig)"
   },
   "Andante (Gehend)": {
     fr: "Andante (Allant)",
@@ -2632,7 +2768,8 @@ registerColocatedPhrases({
     uk: "Andante (Помірно спокійно)",
     ur: "Andante (چلنے کی رفتار)",
     tr: "Andante (Yürüyüş)",
-    ar: "Andante (بخطوة هادئة)"
+    ar: "Andante (بخطوة هادئة)",
+    nl: "Andante (Wandeltempo)"
   },
   "Moderato (Mäßig)": {
     fr: "Moderato (Modéré)",
@@ -2642,7 +2779,8 @@ registerColocatedPhrases({
     uk: "Moderato (Помірно)",
     ur: "Moderato (معتدل)",
     tr: "Moderato (Orta)",
-    ar: "Moderato (معتدل)"
+    ar: "Moderato (معتدل)",
+    nl: "Moderato (Gematigd)"
   },
   "Allegretto (Beschwingt)": {
     fr: "Allegretto (Assez animé)",
@@ -2652,7 +2790,8 @@ registerColocatedPhrases({
     uk: "Allegretto (Пожвавлено)",
     ur: "Allegretto (چست اور خوشگوار)",
     tr: "Allegretto (Canlıca)",
-    ar: "Allegretto (رشيق)"
+    ar: "Allegretto (رشيق)",
+    nl: "Allegretto (Matig snel)"
   },
   "Allegro (Lebhaft)": {
     fr: "Allegro (Vif)",
@@ -2662,7 +2801,8 @@ registerColocatedPhrases({
     uk: "Allegro (Швидко)",
     ur: "Allegro (تیز اور روشن)",
     tr: "Allegro (Canlı)",
-    ar: "Allegro (نشيط)"
+    ar: "Allegro (نشيط)",
+    nl: "Allegro (Levendig)"
   },
   "Vivace (Sehr lebhaft)": {
     fr: "Vivace (Très vif)",
@@ -2672,7 +2812,8 @@ registerColocatedPhrases({
     uk: "Vivace (Жваво)",
     ur: "Vivace (نہایت زندہ دل)",
     tr: "Vivace (Çok canlı)",
-    ar: "Vivace (نابض بالحيوية)"
+    ar: "Vivace (نابض بالحيوية)",
+    nl: "Vivace (Zeer levendig)"
   },
   "Presto (Sehr schnell)": {
     fr: "Presto (Très rapide)",
@@ -2682,7 +2823,8 @@ registerColocatedPhrases({
     uk: "Presto (Дуже швидко)",
     ur: "Presto (نہایت تیز)",
     tr: "Presto (Çok hızlı)",
-    ar: "Presto (سريع جداً)"
+    ar: "Presto (سريع جداً)",
+    nl: "Presto (Zeer snel)"
   },
   "■ Metronom stoppen": {
     fr: "■ Arrêter le métronome",
@@ -2692,7 +2834,8 @@ registerColocatedPhrases({
     uk: "■ Зупинити метроном",
     ur: "■ میٹرونوم روکیں",
     tr: "■ Metronomu durdur",
-    ar: "■ إيقاف المترونوم"
+    ar: "■ إيقاف المترونوم",
+    nl: "■ Metronoom stoppen"
   },
   "Weiter tippen …": {
     fr: "Continuez à taper…",
@@ -2702,7 +2845,8 @@ registerColocatedPhrases({
     uk: "Продовжуй натискати…",
     ur: "ٹیپ کرتے رہیں …",
     tr: "Dokunmaya devam et…",
-    ar: "واصل النقر…"
+    ar: "واصل النقر…",
+    nl: "Blijf tikken …"
   },
   "Akzentuiert": {
     fr: "Accentué",
@@ -2712,7 +2856,8 @@ registerColocatedPhrases({
     uk: "Акцентована",
     ur: "زوردار (اکسنٹ)",
     tr: "Vurgulu",
-    ar: "منبورة"
+    ar: "منبورة",
+    nl: "Geaccentueerd"
   },
   "Stumm geschaltet": {
     fr: "Rendu muet",
@@ -2722,7 +2867,8 @@ registerColocatedPhrases({
     uk: "Вимкнена (тиша)",
     ur: "خاموش",
     tr: "Sessiz",
-    ar: "مكتومة"
+    ar: "مكتومة",
+    nl: "Gedempt"
   },
   "Zählzeit {n}: {state}": {
     fr: "Temps {n} : {state}",
@@ -2732,7 +2878,8 @@ registerColocatedPhrases({
     uk: "Доля {n}: {state}",
     ur: "بیٹ {n}: {state}",
     tr: "Vuruş {n}: {state}",
-    ar: "النبضة {n}: {state}"
+    ar: "النبضة {n}: {state}",
+    nl: "Tel {n}: {state}"
   },
   "Zählzeit {n}: {state} (tippen zum Ändern)": {
     fr: "Temps {n} : {state} (toucher pour changer)",
@@ -2742,7 +2889,8 @@ registerColocatedPhrases({
     uk: "Доля {n}: {state} (натисни для зміни)",
     ur: "بیٹ {n}: {state} (تبدیل کرنے کے لیے ٹیپ کریں)",
     tr: "Vuruş {n}: {state} (değiştirmek için dokun)",
-    ar: "النبضة {n}: {state} (اضغط للتغيير)"
+    ar: "النبضة {n}: {state} (اضغط للتغيير)",
+    nl: "Tel {n}: {state} (tik om te wisselen)"
   },
   "Noch keine Profile gespeichert. Lege oben ein eigenes Metronom-Preset ab!": {
     fr: "Aucun profil enregistré. Créez votre préréglage de métronome ci-dessus !",
@@ -2752,7 +2900,8 @@ registerColocatedPhrases({
     uk: "Ще немає збережених профілів. Створи власний пресет метронома вище!",
     ur: "ابھی کوئی پروفائل محفوظ نہیں۔ اوپر اپنا میٹرونوم پری سیٹ محفوظ کریں!",
     tr: "Henüz kayıtlı profil yok. Yukarıdan kendi metronom ön ayarını kaydet!",
-    ar: "لا توجد ملفات إعداد محفوظة بعد. أنشئ إعداد مترونوم خاصاً بك بالأعلى!"
+    ar: "لا توجد ملفات إعداد محفوظة بعد. أنشئ إعداد مترونوم خاصاً بك بالأعلى!",
+    nl: "Nog geen profielen opgeslagen. Sla hierboven je huidige metronoominstelling op!"
   },
   "{n} Zählzeiten": {
     fr: "{n} temps",
@@ -2762,7 +2911,8 @@ registerColocatedPhrases({
     uk: "{n} доль",
     ur: "{n} بیٹس",
     tr: "{n} vuruş",
-    ar: "{n} نبضات"
+    ar: "{n} نبضات",
+    nl: "{n} tellen"
   },
   "Aktuelle Werte in diesem Profil speichern": {
     fr: "Enregistrer les réglages actuels dans ce profil",
@@ -2772,7 +2922,8 @@ registerColocatedPhrases({
     uk: "Оновити профіль поточними параметрами",
     ur: "موجودہ ترتیبات سے پروفائل اپ ڈیٹ کریں",
     tr: "Mevcut değerleri bu profile kaydet",
-    ar: "حفظ القيم الحالية في هذا الملف"
+    ar: "حفظ القيم الحالية في هذا الملف",
+    nl: "Huidige instellingen in dit profiel opslaan"
   },
   "Profil aktualisieren": {
     fr: "Mettre à jour le profil",
@@ -2782,7 +2933,8 @@ registerColocatedPhrases({
     uk: "Оновити профіль",
     ur: "پروفائل اپ ڈیٹ کریں",
     tr: "Profili güncelle",
-    ar: "تحديث الملف"
+    ar: "تحديث الملف",
+    nl: "Profiel bijwerken"
   },
   "Profil löschen": {
     fr: "Supprimer le profil",
@@ -2792,7 +2944,8 @@ registerColocatedPhrases({
     uk: "Видалити профіль",
     ur: "پروفائل حذف کریں",
     tr: "Profili sil",
-    ar: "حذف الملف"
+    ar: "حذف الملف",
+    nl: "Profiel verwijderen"
   },
   "Instrument": {
     fr: "Instrument",
@@ -2802,7 +2955,8 @@ registerColocatedPhrases({
     uk: "Інструмент",
     ur: "ساز",
     tr: "Enstrüman",
-    ar: "الآلة"
+    ar: "الآلة",
+    nl: "Instrument"
   },
   "Alle Töne, ruhige Anzeige": {
     fr: "Toutes les notes, affichage calme",
@@ -2812,7 +2966,8 @@ registerColocatedPhrases({
     uk: "Усі ноти, спокійне відображення",
     ur: "تمام سُر، پُرسکون ڈسپلے",
     tr: "Tüm sesler, sakin gösterge",
-    ar: "جميع النغمات، عرض هادئ"
+    ar: "جميع النغمات، عرض هادئ",
+    nl: "Alle noten, rustige weergave"
   },
   "Alle Töne": {
     fr: "Toutes les notes",
@@ -2822,7 +2977,8 @@ registerColocatedPhrases({
     uk: "Усі ноти",
     ur: "تمام سُر",
     tr: "Tüm sesler",
-    ar: "جميع النغمات"
+    ar: "جميع النغمات",
+    nl: "Alle noten"
   },
   "Tuner stoppen": {
     fr: "Arrêter l’accordeur",
@@ -2832,7 +2988,8 @@ registerColocatedPhrases({
     uk: "Зупинити тюнер",
     ur: "ٹیونر روکیں",
     tr: "Akort aletini durdur",
-    ar: "إيقاف الموالِف"
+    ar: "إيقاف الموالِف",
+    nl: "Tuner stoppen"
   },
   "Tuner starten": {
     fr: "Démarrer l’accordeur",
@@ -2842,7 +2999,8 @@ registerColocatedPhrases({
     uk: "Запустити тюнер",
     ur: "ٹیونر شروع کریں",
     tr: "Akort aletini başlat",
-    ar: "تشغيل الموالِف"
+    ar: "تشغيل الموالِف",
+    nl: "Tuner starten"
   },
   "Das Mikrofon ist nur über HTTPS oder localhost verfügbar.": {
     fr: "Le micro n’est disponible que via HTTPS ou localhost.",
@@ -2852,7 +3010,8 @@ registerColocatedPhrases({
     uk: "Мікрофон доступний лише через HTTPS або localhost.",
     ur: "مائیکروفون صرف HTTPS یا localhost پر دستیاب ہے۔",
     tr: "Mikrofon yalnızca HTTPS veya localhost üzerinden kullanılabilir.",
-    ar: "الميكروفون متاح فقط عبر HTTPS أو localhost."
+    ar: "الميكروفون متاح فقط عبر HTTPS أو localhost.",
+    nl: "De microfoon is alleen beschikbaar via HTTPS of localhost."
   },
   "Mikrofon wird gestartet …": {
     fr: "Démarrage du micro …",
@@ -2862,7 +3021,8 @@ registerColocatedPhrases({
     uk: "Запуск мікрофона …",
     ur: "مائیکروفون شروع ہو رہا ہے …",
     tr: "Mikrofon başlatılıyor…",
-    ar: "جارٍ تشغيل الميكروفون…"
+    ar: "جارٍ تشغيل الميكروفون…",
+    nl: "Microfoon wordt gestart …"
   },
   "Spiel oder sing einen Ton …": {
     fr: "Jouez ou chantez une note …",
@@ -2872,7 +3032,8 @@ registerColocatedPhrases({
     uk: "Зіграй або заспівай ноту …",
     ur: "کوئی سُر بجائیں یا گائیں …",
     tr: "Bir nota çal veya söyle…",
-    ar: "اعزف أو غنِّ نغمة…"
+    ar: "اعزف أو غنِّ نغمة…",
+    nl: "Speel of zing een toon …"
   },
   "Mikrofon-Zugriff verweigert – bitte in den Browser- bzw. App-Einstellungen erlauben.": {
     fr: "Accès au micro refusé – autorisez-le dans les réglages du navigateur ou de l’app.",
@@ -2882,7 +3043,8 @@ registerColocatedPhrases({
     uk: "Доступ до мікрофона заборонено – дозволь його в налаштуваннях браузера або застосунку.",
     ur: "مائیکروفون کی رسائی مسترد – براہ کرم براؤزر یا ایپ کی ترتیبات میں اجازت دیں۔",
     tr: "Mikrofon izni reddedildi — lütfen tarayıcı veya uygulama ayarlarından izin ver.",
-    ar: "تم رفض الوصول إلى الميكروفون — يرجى السماح به من إعدادات المتصفح أو التطبيق."
+    ar: "تم رفض الوصول إلى الميكروفون — يرجى السماح به من إعدادات المتصفح أو التطبيق.",
+    nl: "Microfoontoegang geweigerd – sta dit toe in je browser- of app-instellingen."
   },
   "Kein Mikrofon gefunden.": {
     fr: "Aucun micro trouvé.",
@@ -2892,7 +3054,8 @@ registerColocatedPhrases({
     uk: "Мікрофон не знайдено.",
     ur: "کوئی مائیکروفون نہیں ملا۔",
     tr: "Mikrofon bulunamadı.",
-    ar: "لم يُعثر على ميكروفون."
+    ar: "لم يُعثر على ميكروفون.",
+    nl: "Geen microfoon gevonden."
   },
   "Das Mikrofon konnte nicht gestartet werden.": {
     fr: "Impossible de démarrer le micro.",
@@ -2902,7 +3065,8 @@ registerColocatedPhrases({
     uk: "Не вдалося запустити мікрофон.",
     ur: "مائیکروفون شروع نہیں ہو سکا۔",
     tr: "Mikrofon başlatılamadı.",
-    ar: "تعذّر تشغيل الميكروفون."
+    ar: "تعذّر تشغيل الميكروفون.",
+    nl: "De microfoon kon niet worden gestart."
   },
   "Tuner pausiert.": {
     fr: "Accordeur en pause.",
@@ -2912,7 +3076,8 @@ registerColocatedPhrases({
     uk: "Тюнер призупинено.",
     ur: "ٹیونر رُکا ہوا ہے۔",
     tr: "Akort aleti duraklatıldı.",
-    ar: "الموالِف متوقف مؤقتاً."
+    ar: "الموالِف متوقف مؤقتاً.",
+    nl: "Tuner gepauzeerd."
   },
   "Referenzton …": {
     fr: "Note de référence …",
@@ -2922,7 +3087,8 @@ registerColocatedPhrases({
     uk: "Еталонний тон …",
     ur: "حوالہ سُر …",
     tr: "Referans sesi…",
-    ar: "نغمة مرجعية…"
+    ar: "نغمة مرجعية…",
+    nl: "Referentietoon …"
   },
   "Sauber gestimmt!": {
     fr: "Parfaitement accordé !",
@@ -2932,7 +3098,8 @@ registerColocatedPhrases({
     uk: "Чисто налаштовано!",
     ur: "بالکل درست ٹیون!",
     tr: "Tam akortlu!",
-    ar: "مضبوط بدقة!"
+    ar: "مضبوط بدقة!",
+    nl: "Zuiver gestemd!"
   },
   "Zu tief – etwas höher stimmen": {
     fr: "Trop bas – accordez un peu plus haut",
@@ -2942,7 +3109,8 @@ registerColocatedPhrases({
     uk: "Занизько – підтягни трохи вище",
     ur: "بہت نیچا – تھوڑا اونچا کریں",
     tr: "Çok pes — biraz tizleştir",
-    ar: "أخفض من المطلوب — ارفع الضبط قليلاً"
+    ar: "أخفض من المطلوب — ارفع الضبط قليلاً",
+    nl: "Te laag – stem iets hoger"
   },
   "Zu hoch – etwas tiefer stimmen": {
     fr: "Trop haut – accordez un peu plus bas",
@@ -2952,7 +3120,8 @@ registerColocatedPhrases({
     uk: "Зависоко – опусти трохи нижче",
     ur: "بہت اونچا – تھوڑا نیچا کریں",
     tr: "Çok tiz — biraz pesleştir",
-    ar: "أعلى من المطلوب — اخفض الضبط قليلاً"
+    ar: "أعلى من المطلوب — اخفض الضبط قليلاً",
+    nl: "Te hoog – stem iets lager"
   },
   "Fast da – Ton ruhig halten …": {
     fr: "Presque – tenez la note …",
@@ -2962,7 +3131,8 @@ registerColocatedPhrases({
     uk: "Майже – тримай ноту рівно …",
     ur: "تقریباً – سُر کو ٹھہرائے رکھیں …",
     tr: "Neredeyse tamam — sesi sabit tut…",
-    ar: "أوشكت على الضبط — حافظ على ثبات النغمة…"
+    ar: "أوشكت على الضبط — حافظ على ثبات النغمة…",
+    nl: "Bijna goed – houd de toon stabiel …"
   },
   "Hinweis: Das Mikrofon funktioniert nur über HTTPS oder http://localhost – auf file:// oder unverschlüsseltem LAN-HTTP blockieren Browser den Zugriff.": {
     fr: "Remarque : le micro ne fonctionne que via HTTPS ou http://localhost – sur file:// ou en HTTP non chiffré sur le réseau local, les navigateurs bloquent l’accès.",
@@ -2972,7 +3142,8 @@ registerColocatedPhrases({
     uk: "Примітка: мікрофон працює лише через HTTPS або http://localhost – на file:// чи незашифрованому HTTP у локальній мережі браузери блокують доступ.",
     ur: "نوٹ: مائیکروفون صرف HTTPS یا http://localhost پر کام کرتا ہے – file:// یا غیر محفوظ LAN-HTTP پر براؤزر رسائی روک دیتے ہیں۔",
     tr: "Not: Mikrofon yalnızca HTTPS veya http://localhost üzerinde çalışır — file:// veya şifresiz LAN-HTTP'de tarayıcılar erişimi engeller.",
-    ar: "ملاحظة: يعمل الميكروفون فقط عبر HTTPS أو http://localhost — إذ تحظر المتصفحات الوصول عبر file:// أو HTTP غير المشفّر."
+    ar: "ملاحظة: يعمل الميكروفون فقط عبر HTTPS أو http://localhost — إذ تحظر المتصفحات الوصول عبر file:// أو HTTP غير المشفّر.",
+    nl: "Let op: de microfoon werkt alleen via HTTPS of http://localhost – op file:// of onversleutelde LAN-HTTP blokkeren browsers de toegang."
   },
   "Bluetooth-Mikrofon aktiv – für genaueres Stimmen besser das interne Mikrofon nutzen.": {
     fr: "Micro Bluetooth actif – utilisez plutôt le micro interne pour un accordage plus précis.",
@@ -2982,7 +3153,8 @@ registerColocatedPhrases({
     uk: "Активний Bluetooth-мікрофон – для точнішого налаштування краще використовувати вбудований мікрофон.",
     ur: "بلوٹوتھ مائیکروفون فعال ہے – زیادہ درست ٹیوننگ کے لیے اندرونی مائیکروفون استعمال کریں۔",
     tr: "Bluetooth mikrofon etkin — daha hassas akort için dahili mikrofonu kullanman önerilir.",
-    ar: "ميكروفون البلوتوث نشط — لضبط أدق يُفضل استخدام الميكروفون الداخلي."
+    ar: "ميكروفون البلوتوث نشط — لضبط أدق يُفضل استخدام الميكروفون الداخلي.",
+    nl: "Bluetooth-microfoon actief – gebruik de ingebouwde microfoon om nauwkeuriger te stemmen."
   },
   "Tippe auf „Tuner starten“ – beim ersten Mal fragt dein Gerät nach dem Mikrofon.": {
     fr: "Touchez « Démarrer l’accordeur » – la première fois, votre appareil demande l’accès au micro.",
@@ -2992,7 +3164,8 @@ registerColocatedPhrases({
     uk: "Натисни «Запустити тюнер» – першого разу пристрій попросить доступ до мікрофона.",
     ur: "„ٹیونر شروع کریں“ پر ٹیپ کریں – پہلی بار آپ کا آلہ مائیکروفون کی اجازت مانگے گا۔",
     tr: "«Akort aletini başlat»a dokun — ilk seferde cihazın mikrofon izni isteyecektir.",
-    ar: "اضغط على «تشغيل الموالِف» — في المرة الأولى سيطلب جهازك إذن الميكروفون."
+    ar: "اضغط على «تشغيل الموالِف» — في المرة الأولى سيطلب جهازك إذن الميكروفون.",
+    nl: "Tik op “Tuner starten” – de eerste keer vraagt je apparaat om microfoontoegang."
   },
   "Ziel: {note}": {
     fr: "Cible : {note}",
@@ -3002,7 +3175,8 @@ registerColocatedPhrases({
     uk: "Ціль: {note}",
     ur: "ہدف: {note}",
     tr: "Hedef: {note}",
-    ar: "الهدف: {note}"
+    ar: "الهدف: {note}",
+    nl: "Doel: {note}"
   },
   "Saite {n}: {note}": {
     fr: "Corde {n} : {note}",
@@ -3012,7 +3186,8 @@ registerColocatedPhrases({
     uk: "Струна {n}: {note}",
     ur: "تار {n}: {note}",
     tr: "Tel {n}: {note}",
-    ar: "الوتر {n}: {note}"
+    ar: "الوتر {n}: {note}",
+    nl: "Snaar {n}: {note}"
   },
   "Etwa {n} Halbtöne zu tief": {
     fr: "Environ {n} demi-tons trop bas",
@@ -3022,7 +3197,8 @@ registerColocatedPhrases({
     uk: "Приблизно на {n} {n|півтон|півтони|півтонів} занизько",
     ur: "تقریباً {n} نیم سُر نیچا",
     tr: "Yaklaşık {n} yarım ses pes",
-    ar: "أخفض بنحو {n|نصف بُعد|نصفي بُعد|# أنصاف أبعاد|# نصف بُعد}"
+    ar: "أخفض بنحو {n|نصف بُعد|نصفي بُعد|# أنصاف أبعاد|# نصف بُعد}",
+    nl: "Ongeveer {n} halve tonen te laag"
   },
   "Etwa {n} Halbtöne zu hoch": {
     fr: "Environ {n} demi-tons trop haut",
@@ -3032,7 +3208,8 @@ registerColocatedPhrases({
     uk: "Приблизно на {n} {n|півтон|півтони|півтонів} зависоко",
     ur: "تقریباً {n} نیم سُر اونچا",
     tr: "Yaklaşık {n} yarım ses tiz",
-    ar: "أعلى بنحو {n|نصف بُعد|نصفي بُعد|# أنصاف أبعاد|# نصف بُعد}"
+    ar: "أعلى بنحو {n|نصف بُعد|نصفي بُعد|# أنصاف أبعاد|# نصف بُعد}",
+    nl: "Ongeveer {n} halve tonen te hoog"
   },
   "Chromatisch": {
     fr: "Chromatique",
@@ -3052,7 +3229,8 @@ registerColocatedPhrases({
     uk: "Sweetened",
     ur: "سویٹنڈ",
     tr: "Sweetened",
-    ar: "مُحسَّن (Sweetened)"
+    ar: "مُحسَّن (Sweetened)",
+    nl: "Sweetened"
   },
   "Railsback": {
     fr: "Railsback",
@@ -3062,7 +3240,8 @@ registerColocatedPhrases({
     uk: "Рейлсбек",
     ur: "ریلز بیک",
     tr: "Railsback",
-    ar: "منحنى Railsback"
+    ar: "منحنى Railsback",
+    nl: "Railsback"
   },
   "Vibrato": {
     fr: "Vibrato",
@@ -3072,7 +3251,8 @@ registerColocatedPhrases({
     uk: "Вібрато",
     ur: "وائبریٹو",
     tr: "Vibrato",
-    ar: "فيبراتو"
+    ar: "فيبراتو",
+    nl: "Vibrato"
   },
   "Transposition": {
     fr: "Transposition",
@@ -3082,7 +3262,8 @@ registerColocatedPhrases({
     uk: "Транспозиція",
     ur: "ٹرانسپوزیشن",
     tr: "Transpozisyon",
-    ar: "التحويل الطبقي"
+    ar: "التحويل الطبقي",
+    nl: "Transpositie"
   },
   "Intonation": {
     fr: "Intonation",
@@ -3092,7 +3273,8 @@ registerColocatedPhrases({
     uk: "Інтонація",
     ur: "انٹونیشن",
     tr: "Entonasyon",
-    ar: "الضبط الصوتي"
+    ar: "الضبط الصوتي",
+    nl: "Intonatie"
   },
   "Gleichstufig": {
     fr: "Tempéré",
@@ -3102,7 +3284,8 @@ registerColocatedPhrases({
     uk: "Рівномірний",
     ur: "مساوی",
     tr: "Eşit tampere",
-    ar: "متساوي التعديل"
+    ar: "متساوي التعديل",
+    nl: "Gelijkzwevend"
   },
   "Spreizung": {
     fr: "Écartement",
@@ -3112,7 +3295,8 @@ registerColocatedPhrases({
     uk: "Розтягнення",
     ur: "اسٹریچ",
     tr: "Genişletme",
-    ar: "التوسيع الطبقي"
+    ar: "التوسيع الطبقي",
+    nl: "Spreiding"
   },
   "Vibrato-Mittelung & Transposition": {
     fr: "Moyennage vibrato & transposition",
@@ -3122,7 +3306,8 @@ registerColocatedPhrases({
     uk: "Усереднення вібрато й транспозиція",
     ur: "وائبریٹو اوسط اور ٹرانسپوزیشن",
     tr: "Vibrato ortalaması ve transpozisyon",
-    ar: "توسيط الفيبراتو والتحويل الطبقي"
+    ar: "توسيط الفيبراتو والتحويل الطبقي",
+    nl: "Vibratomiddeling & transpositie"
   },
   "88 Tasten & Railsback-Spreizung": {
     fr: "88 touches & courbe Railsback",
@@ -3132,7 +3317,8 @@ registerColocatedPhrases({
     uk: "88 клавіш і крива Рейлсбека",
     ur: "88 کلیدیں اور ریلز بیک کرو",
     tr: "88 tuş ve Railsback eğrisi",
-    ar: "88 مفتاحاً ومنحنى Railsback"
+    ar: "88 مفتاحاً ومنحنى Railsback",
+    nl: "88 toetsen & Railsback-spreiding"
   },
   "E-Gitarre": {
     fr: "Guitare électrique",
@@ -3322,7 +3508,8 @@ registerColocatedPhrases({
     uk: "Звукова лабораторія",
     ur: "ساؤنڈ لیب",
     tr: "Ses Laboratuvarı",
-    ar: "مختبر الصوت"
+    ar: "مختبر الصوت",
+    nl: "Klanklab"
   },
   "Tippe auf Tasten": {
     fr: "Touche des notes",
@@ -3332,7 +3519,8 @@ registerColocatedPhrases({
     uk: "Натисни клавіші",
     ur: "کلیدیں دبائیں",
     tr: "Tuşlara dokun",
-    ar: "اضغط على المفاتيح"
+    ar: "اضغط على المفاتيح",
+    nl: "Tik op toetsen"
   },
   "Greife Töne oder baue Akkorde – hier siehst du Name, Töne und Umkehrung.": {
     fr: "Joue des notes ou construis un accord — vois son nom, ses notes et son renversement en direct.",
@@ -3342,7 +3530,8 @@ registerColocatedPhrases({
     uk: "Грай ноти або збирай акорди — тут одразу видно назву, ноти та обернення.",
     ur: "سُر بجائیں یا کورڈ بنائیں — یہاں نام، سُر اور انورژن فوراً دکھائی دیں گے۔",
     tr: "Notalara bas veya akor kur — burada adını, seslerini ve çevrimini görürsün.",
-    ar: "اعزف نغمات أو كوّن تآلفات — سترى هنا الاسم والنغمات والانقلاب."
+    ar: "اعزف نغمات أو كوّن تآلفات — سترى هنا الاسم والنغمات والانقلاب.",
+    nl: "Speel tonen of bouw akkoorden – hier zie je naam, noten en omkering."
   },
   "Töne erscheinen hier live beim Spielen": {
     fr: "Les notes apparaissent ici en direct",
@@ -3352,7 +3541,8 @@ registerColocatedPhrases({
     uk: "Ноти з’являтимуться тут наживо",
     ur: "بجاتے وقت سُر یہاں دکھائی دیں گے",
     tr: "Çaldıkça notalar burada canlı görünür",
-    ar: "تظهر النغمات هنا مباشرةً أثناء العزف"
+    ar: "تظهر النغمات هنا مباشرةً أثناء العزف",
+    nl: "Noten verschijnen hier live tijdens het spelen"
   },
   "Intervall": {
     fr: "Intervalle",
@@ -3362,7 +3552,8 @@ registerColocatedPhrases({
     uk: "Інтервал",
     ur: "وقفہ",
     tr: "Aralık",
-    ar: "مسافة"
+    ar: "مسافة",
+    nl: "Interval"
   },
   "Akkord": {
     fr: "Accord",
@@ -3372,7 +3563,8 @@ registerColocatedPhrases({
     uk: "Акорд",
     ur: "کورڈ",
     tr: "Akor",
-    ar: "تآلف"
+    ar: "تآلف",
+    nl: "Akkoord"
   },
   "Slash-Akkord": {
     fr: "Accord barré",
@@ -3382,7 +3574,8 @@ registerColocatedPhrases({
     uk: "Складений акорд",
     ur: "سلیش کورڈ",
     tr: "Slash Akor",
-    ar: "تآلف مائل (Slash)"
+    ar: "تآلف مائل (Slash)",
+    nl: "Slash-akkoord"
   },
   "Freier Klang": {
     fr: "Son libre",
@@ -3392,7 +3585,8 @@ registerColocatedPhrases({
     uk: "Вільне співзвуччя",
     ur: "آزاد ہم آہنگی",
     tr: "Serbest Tını",
-    ar: "صوت حر"
+    ar: "صوت حر",
+    nl: "Vrije ligging"
   },
   "{freq} Hz • Grundton": {
     fr: "{freq} Hz • Note",
@@ -3402,7 +3596,8 @@ registerColocatedPhrases({
     uk: "{freq} Гц • Нота",
     ur: "{freq} Hz • سُر",
     tr: "{freq} Hz • Kök ses",
-    ar: "{freq} Hz • النغمة الأساسية"
+    ar: "{freq} Hz • النغمة الأساسية",
+    nl: "{freq} Hz • Toonhoogte"
   },
   "{notes} • 1 Halbton": {
     fr: "{notes} • 1 demi-ton",
@@ -3412,7 +3607,8 @@ registerColocatedPhrases({
     uk: "{notes} • 1 півтон",
     ur: "{notes} • 1 نیم سُر",
     tr: "{notes} • 1 yarım ses",
-    ar: "{notes} • نصف بُعد واحد"
+    ar: "{notes} • نصف بُعد واحد",
+    nl: "{notes} • 1 halve toon"
   },
   "{notes} • {semi} Halbtöne": {
     fr: "{notes} • {semi} demi-tons",
@@ -3422,7 +3618,8 @@ registerColocatedPhrases({
     uk: "{notes} • {semi} {semi|півтон|півтони|півтонів}",
     ur: "{notes} • {semi} نیم سُر",
     tr: "{notes} • {semi} yarım ses",
-    ar: "{notes} • {semi|نصف بُعد واحد|نصفا بُعد|# أنصاف أبعاد|# نصف بُعد}"
+    ar: "{notes} • {semi|نصف بُعد واحد|نصفا بُعد|# أنصاف أبعاد|# نصف بُعد}",
+    nl: "{notes} • {semi} halve tonen"
   },
   "{n} Töne • Umfang: {span} Halbtöne": {
     fr: "{n} notes • Étendue : {span} demi-tons",
@@ -3432,7 +3629,8 @@ registerColocatedPhrases({
     uk: "{n} {n|нота|ноти|нот} • Діапазон: {span} {span|півтон|півтони|півтонів}",
     ur: "{n} سُر • وسعت: {span} نیم سُر",
     tr: "{n} ses • Genişlik: {span} yarım ses",
-    ar: "{n|نغمة واحدة|نغمتان|# نغمات|# نغمة} • المدى: {span|نصف بُعد واحد|نصفا بُعد|# أنصاف أبعاد|# نصف بُعد}"
+    ar: "{n|نغمة واحدة|نغمتان|# نغمات|# نغمة} • المدى: {span|نصف بُعد واحد|نصفا بُعد|# أنصاف أبعاد|# نصف بُعد}",
+    nl: "{n} noten • Bereik: {span} halve tonen"
   },
   "{quality} • Grundstellung": {
     fr: "{quality} • État fondamental",
@@ -3442,7 +3640,8 @@ registerColocatedPhrases({
     uk: "{quality} • Основний вигляд",
     ur: "{quality} • بنیادی حالت",
     tr: "{quality} • Kök durum",
-    ar: "{quality} • الوضع الأساسي"
+    ar: "{quality} • الوضع الأساسي",
+    nl: "{quality} • Grondligging"
   },
   "{quality} • {inv} (Bass: {bass})": {
     fr: "{quality} • {inv} (Basse : {bass})",
@@ -3452,7 +3651,8 @@ registerColocatedPhrases({
     uk: "{quality} • {inv} (Бас: {bass})",
     ur: "{quality} • {inv} (بیس: {bass})",
     tr: "{quality} • {inv} (Bas: {bass})",
-    ar: "{quality} • {inv} (الباص: {bass})"
+    ar: "{quality} • {inv} (الباص: {bass})",
+    nl: "{quality} • {inv} (Bas: {bass})"
   },
   "{quality} über Bass {bass}": {
     fr: "{quality} sur basse {bass}",
@@ -3462,7 +3662,8 @@ registerColocatedPhrases({
     uk: "{quality} на басі {bass}",
     ur: "{quality} بر بیس {bass}",
     tr: "{bass} bası üzerinde {quality}",
-    ar: "{quality} فوق باص {bass}"
+    ar: "{quality} فوق باص {bass}",
+    nl: "{quality} over bas {bass}"
   },
   "Powerchord (1–5)": {
     fr: "Power chord (1–5)",
@@ -3472,7 +3673,8 @@ registerColocatedPhrases({
     uk: "Пауер-акорд (1–5)",
     ur: "پاور کورڈ (1–5)",
     tr: "Power akor (1–5)",
-    ar: "باور كورد (1–5)"
+    ar: "باور كورد (1–5)",
+    nl: "Powerchord (1–5)"
   },
   "Dur-Sextakkord (1–3–5–6)": {
     fr: "Accord majeur 6 (1–3–5–6)",
@@ -3622,7 +3824,8 @@ registerColocatedPhrases({
     uk: "Лад {f}",
     ur: "فریٹ {f}",
     tr: "Perde {f}",
-    ar: "الحاجز {f}"
+    ar: "الحاجز {f}",
+    nl: "Fret {f}"
   },
   "{note} (Grundstellung)": {
     fr: "{note} (État fondamental)",
@@ -3632,7 +3835,8 @@ registerColocatedPhrases({
     uk: "{note} (Основний вигляд)",
     ur: "{note} (بنیادی حالت)",
     tr: "{note} (Kök durum)",
-    ar: "{note} (الوضع الأساسي)"
+    ar: "{note} (الوضع الأساسي)",
+    nl: "{note} (Grondligging)"
   },
   "Slash-Bass": {
     fr: "Basse étrangère",
@@ -3642,7 +3846,8 @@ registerColocatedPhrases({
     uk: "Слеш-бас",
     ur: "سلیش بیس",
     tr: "Slash bas",
-    ar: "باص مائل (Slash)"
+    ar: "باص مائل (Slash)",
+    nl: "Slash-bas"
   },
   "Alle Bünde (0–15)": {
     fr: "Toutes les cases (0–15)",
@@ -3652,7 +3857,8 @@ registerColocatedPhrases({
     uk: "Усі лади (0–15)",
     ur: "تمام فریٹس (0–15)",
     tr: "Tüm perdeler (0–15)",
-    ar: "جميع الحواجز (0–15)"
+    ar: "جميع الحواجز (0–15)",
+    nl: "Alle frets (0–15)"
   },
   "Lage {n} ({a}–{b})": {
     fr: "Pos. {n} ({a}–{b})",
@@ -3662,7 +3868,8 @@ registerColocatedPhrases({
     uk: "Поз. {n} ({a}–{b})",
     ur: "پوزیشن {n} ({a}–{b})",
     tr: "Pozisyon {n} ({a}–{b})",
-    ar: "الموضع {n} ({a}–{b})"
+    ar: "الموضع {n} ({a}–{b})",
+    nl: "Pos. {n} ({a}–{b})"
   },
   "Lage {n} (Bünde {a}–{b})": {
     fr: "Position {n} (Cases {a}–{b})",
@@ -3672,7 +3879,8 @@ registerColocatedPhrases({
     uk: "Позиція {n} (Лади {a}–{b})",
     ur: "پوزیشن {n} (فریٹس {a}–{b})",
     tr: "Pozisyon {n} (Perde {a}–{b})",
-    ar: "الموضع {n} (الحواجز {a}–{b})"
+    ar: "الموضع {n} (الحواجز {a}–{b})",
+    nl: "Positie {n} (Frets {a}–{b})"
   },
   "Komplettes Griffbrett (Bünde 0–15)": {
     fr: "Manche complet (Cases 0–15)",
@@ -3682,7 +3890,8 @@ registerColocatedPhrases({
     uk: "Увесь гриф (Лади 0–15)",
     ur: "مکمل فریٹ بورڈ (فریٹس 0–15)",
     tr: "Tüm gitar klavyesi (Perde 0–15)",
-    ar: "رقبة الجيتار الكاملة (الحواجز 0–15)"
+    ar: "رقبة الجيتار الكاملة (الحواجز 0–15)",
+    nl: "Volledige toets (frets 0–15)"
   },
   "▶ Tonleiter spielen": {
     fr: "▶ Jouer la gamme",
@@ -3692,7 +3901,8 @@ registerColocatedPhrases({
     uk: "▶ Зіграти гаму",
     ur: "▶ اسکیل بجائیں",
     tr: "▶ Gamı çal",
-    ar: "▶ عزف السلم"
+    ar: "▶ عزف السلم",
+    nl: "▶ Toonladder spelen"
   },
   "▶ Begleit-Akkord": {
     fr: "▶ Accord d’appui",
@@ -3702,7 +3912,8 @@ registerColocatedPhrases({
     uk: "▶ Акорд фону",
     ur: "▶ بیکنگ کورڈ",
     tr: "▶ Eşlik akoru",
-    ar: "▶ تآلف المرافقة"
+    ar: "▶ تآلف المرافقة",
+    nl: "▶ Begeleidingsakkoord"
   },
   "Kein bequemer Griff in dieser Stimmung gefunden – tippe Töne frei an.": {
     fr: "Aucun doigté confortable trouvé dans cet accordage — touche librement les cases.",
@@ -3712,7 +3923,8 @@ registerColocatedPhrases({
     uk: "Зручної аплікатури для цього строю не знайдено — обери лади вручну.",
     ur: "اس ٹیوننگ میں کوئی آسان گرفت نہیں ملی — براہِ راست فریٹس ٹیپ کریں۔",
     tr: "Bu akort düzeninde rahat bir basış bulunamadı — notalara serbestçe dokun.",
-    ar: "لم يُعثر على مسكة مريحة بهذا الضبط — اضغط على النغمات بحرية."
+    ar: "لم يُعثر على مسكة مريحة بهذا الضبط — اضغط على النغمات بحرية.",
+    nl: "Geen prettige greep gevonden in deze stemming – tik vrij op frets."
   },
   "Noch keine klingenden Saiten": {
     fr: "Aucune corde active pour l’instant",
@@ -3722,7 +3934,8 @@ registerColocatedPhrases({
     uk: "Немає відкритих або затиснутих струн",
     ur: "ابھی کوئی تار فعال نہیں",
     tr: "Henüz tınlayan tel yok",
-    ar: "لا توجد أوتار رنّانة بعد"
+    ar: "لا توجد أوتار رنّانة بعد",
+    nl: "Nog geen klinkende snaren"
   },
   "↺ Original": {
     fr: "↺ Original",
@@ -3732,7 +3945,8 @@ registerColocatedPhrases({
     uk: "↺ Оригінал",
     ur: "↺ اصل",
     tr: "↺ Orijinal",
-    ar: "↺ الأصلي"
+    ar: "↺ الأصلي",
+    nl: "↺ Herstel"
   },
   "Umkehrsuche": {
     fr: "Recherche inversée",
@@ -3742,7 +3956,8 @@ registerColocatedPhrases({
     uk: "Зворотний пошук",
     ur: "ریورس فائنڈر",
     tr: "Ters Arama",
-    ar: "بحث عكسي عن التآلف"
+    ar: "بحث عكسي عن التآلف",
+    nl: "Omgekeerd zoeken"
   },
   "Tippe Bünde an": {
     fr: "Touche des cases",
@@ -3752,7 +3967,8 @@ registerColocatedPhrases({
     uk: "Натисни лади",
     ur: "فریٹس ٹیپ کریں",
     tr: "Perdelere dokun",
-    ar: "اضغط على الحواجز"
+    ar: "اضغط على الحواجز",
+    nl: "Tik frets aan"
   },
   "Setze Finger auf das Griffbrett – hier erscheint live der erkannte Akkord.": {
     fr: "Place des notes sur le manche — l’accord reconnu s’affiche ici en direct.",
@@ -3762,7 +3978,8 @@ registerColocatedPhrases({
     uk: "Розстав ноти на грифі — тут наживо з’явиться назва акорду.",
     ur: "فریٹ بورڈ پر سُر لگائیں — پہچانا گیا کورڈ یہاں براہِ راست ظاہر ہوگا۔",
     tr: "Parmaklarını gitar klavyesine yerleştir — tanınan akor burada canlı görünür.",
-    ar: "ضع أصابعك على رقبة الجيتار — سيظهر هنا التآلف المُكتشف مباشرةً."
+    ar: "ضع أصابعك على رقبة الجيتار — سيظهر هنا التآلف المُكتشف مباشرةً.",
+    nl: "Zet vingers op de toets – hier verschijnt live het herkende akkoord."
   },
   "Noch keine Töne ausgewählt": {
     fr: "Aucune note sélectionnée",
@@ -3772,7 +3989,8 @@ registerColocatedPhrases({
     uk: "Ще не обрано жодної ноти",
     ur: "ابھی کوئی سُر منتخب نہیں",
     tr: "Henüz nota seçilmedi",
-    ar: "لم تُختر أي نغمات بعد"
+    ar: "لم تُختر أي نغمات بعد",
+    nl: "Nog geen noten geselecteerd"
   },
   "Auch möglich:": {
     fr: "Aussi :",
@@ -3782,7 +4000,8 @@ registerColocatedPhrases({
     uk: "Також:",
     ur: "یہ بھی ممکن ہے:",
     tr: "Şunlar da olabilir:",
-    ar: "ممكن أيضاً:"
+    ar: "ممكن أيضاً:",
+    nl: "Ook mogelijk:"
   },
   "Lage {cur} / {tot}": {
     fr: "Pos. {cur} / {tot}",
@@ -3792,7 +4011,8 @@ registerColocatedPhrases({
     uk: "Поз. {cur} / {tot}",
     ur: "پوزیشن {cur} / {tot}",
     tr: "Pozisyon {cur} / {tot}",
-    ar: "الموضع {cur} / {tot}"
+    ar: "الموضع {cur} / {tot}",
+    nl: "Pos. {cur} / {tot}"
   },
   "Keine Lage": {
     fr: "Aucune position",
@@ -3802,7 +4022,8 @@ registerColocatedPhrases({
     uk: "Немає позиції",
     ur: "کوئی پوزیشن نہیں",
     tr: "Pozisyon yok",
-    ar: "بلا موضع"
+    ar: "بلا موضع",
+    nl: "Geen positie"
   },
   "Tippe auf Bünde, Leersaiten (◯) oder ✕ zum Abwandeln.": {
     fr: "Touche les cases, les cordes à vide (◯) ou ✕ pour modifier l’accord.",
@@ -3812,7 +4033,8 @@ registerColocatedPhrases({
     uk: "Торкайся ладів, відкритих струн (◯) або ✕, щоб змінити акорд.",
     ur: "کورڈ بدلنے کے لیے فریٹس، کھلے تار (◯) یا ✕ پر ٹیپ کریں۔",
     tr: "Değiştirmek için perdelere, boş tellere (◯) veya ✕ işaretine dokun.",
-    ar: "اضغط على الحواجز أو الأوتار المفتوحة (◯) أو ✕ للتعديل."
+    ar: "اضغط على الحواجز أو الأوتار المفتوحة (◯) أو ✕ للتعديل.",
+    nl: "Tik op frets, losse snaren (◯) of ✕ om aan te passen."
   },
   "Tippe Bünde an – erneutes Tippen entfernt den Ton.": {
     fr: "Touche les cases — retouche une note pour la retirer.",
@@ -3822,7 +4044,8 @@ registerColocatedPhrases({
     uk: "Торкайся ладів — повторне натискання прибирає ноту.",
     ur: "فریٹس ٹیپ کریں — دوبارہ ٹیپ کرنے سے سُر ہٹ جاتا ہے۔",
     tr: "Perdelere dokun — tekrar dokunmak notayı kaldırır.",
-    ar: "اضغط على الحواجز — والضغط مجدداً يزيل النغمة."
+    ar: "اضغط على الحواجز — والضغط مجدداً يزيل النغمة.",
+    nl: "Tik op frets – opnieuw tikken verwijdert de noot."
   },
   "Lage {n}: Bünde {a}–{b}": {
     fr: "Pos. {n} : Cases {a}–{b}",
@@ -3832,7 +4055,8 @@ registerColocatedPhrases({
     uk: "Поз. {n}: Лади {a}–{b}",
     ur: "پوزیشن {n}: فریٹس {a}–{b}",
     tr: "Pozisyon {n}: Perde {a}–{b}",
-    ar: "الموضع {n}: الحواجز {a}–{b}"
+    ar: "الموضع {n}: الحواجز {a}–{b}",
+    nl: "Pos. {n}: frets {a}–{b}"
   },
   "Alle Bünde 0–15": {
     fr: "Toutes cases 0–15",
@@ -3842,7 +4066,8 @@ registerColocatedPhrases({
     uk: "Усі лади 0–15",
     ur: "تمام فریٹس 0–15",
     tr: "Tüm perdeler 0–15",
-    ar: "جميع الحواجز 0–15"
+    ar: "جميع الحواجز 0–15",
+    nl: "Alle frets 0–15"
   },
   "Tippe auf beliebige Punkte, um die Töne anzuhören. Wische quer für Bünde 0–15.": {
     fr: "Touche un point pour entendre la note. Fais glisser pour voir les cases 0–15.",
@@ -3852,7 +4077,8 @@ registerColocatedPhrases({
     uk: "Натисни будь-яку точку, щоб почути ноту. Проведи вбік для ладів 0–15.",
     ur: "سُر سننے کے لیے کسی بھی نقطے کو ٹیپ کریں۔ فریٹس 0–15 کے لیے سوائپ کریں۔",
     tr: "Sesleri dinlemek için istediğin noktalara dokun. 0–15. perdeler için yana kaydır.",
-    ar: "اضغط على أي نقطة لسماع النغمة. اسحب أفقياً للحواجز 0–15."
+    ar: "اضغط على أي نقطة لسماع النغمة. اسحب أفقياً للحواجز 0–15.",
+    nl: "Tik op willekeurige stippen om de noten te horen. Veeg opzij voor frets 0–15."
   },
   "Moll-Pentatonik": {
     fr: "Pentatonique mineure",
@@ -3952,7 +4178,8 @@ registerColocatedPhrases({
     uk: "Система цифр Нешвілла",
     ur: "نیش وِل نمبر سسٹم",
     tr: "Nashville Sayı Sistemi",
-    ar: "نظام أرقام ناشفيل"
+    ar: "نظام أرقام ناشفيل",
+    nl: "Nashville-cijfersysteem"
   },
   "Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen": {
     fr: "Convertir tonalité réelle, case du capo & positions d’accords",
@@ -3962,7 +4189,8 @@ registerColocatedPhrases({
     uk: "Швидкий перерахунок звучання, ладу каподастра й гітарних аплікатур",
     ur: "اصل کی، کیپو فریٹ اور گٹار شیپس کو فوراً تبدیل کریں",
     tr: "Duyulan tonu, kapo perdesini ve akor kalıplarını anında dönüştür",
-    ar: "تحويل فوري بين المقام المسموع وحاجز الكابو وأشكال المسكات"
+    ar: "تحويل فوري بين المقام المسموع وحاجز الكابو وأشكال المسكات",
+    nl: "Klinkende toonsoort, capo-positie & grepen direct omrekenen"
   },
   "Tonarten-Diagramm & 12-Tonarten-Matrix": {
     fr: "Diagramme des tonalités & matrice des 12 tonalités",
@@ -3972,7 +4200,8 @@ registerColocatedPhrases({
     uk: "Діаграма тональностей і таблиця 12 тональностей",
     ur: "کی ڈایاگرام اور 12 کیز ٹیبل",
     tr: "Ton Diyagramı ve 12 Ton Matrisi",
-    ar: "مخطط المقامات ومصفوفة المقامات الـ 12"
+    ar: "مخطط المقامات ومصفوفة المقامات الـ 12",
+    nl: "Toonsoortdiagram & 12-toonsoortenmatrix"
   },
   "{root}-Moll": {
     fr: "{root} mineur",
@@ -3982,7 +4211,8 @@ registerColocatedPhrases({
     uk: "{root} мінор",
     ur: "{root} مائنر",
     tr: "{root} Minör",
-    ar: "{root} الصغير"
+    ar: "{root} الصغير",
+    nl: "{root}-mineur"
   },
   "{root}-Dur": {
     fr: "{root} majeur",
@@ -3992,7 +4222,8 @@ registerColocatedPhrases({
     uk: "{root} мажор",
     ur: "{root} میجر",
     tr: "{root} Majör",
-    ar: "{root} الكبير"
+    ar: "{root} الكبير",
+    nl: "{root}-majeur"
   },
   "Tonika": {
     fr: "Tonique",
@@ -4012,7 +4243,8 @@ registerColocatedPhrases({
     uk: "Субдомінанта",
     ur: "سب ڈومیننٹ",
     tr: "Subdominant",
-    ar: "تحت المسيطرة"
+    ar: "تحت المسيطرة",
+    nl: "Subdominant"
   },
   "Dominante": {
     fr: "Dominante",
@@ -4032,7 +4264,8 @@ registerColocatedPhrases({
     uk: "Сфера тоніки",
     ur: "ٹانک حلقہ",
     tr: "Tonik Bölgesi",
-    ar: "منطقة القرار"
+    ar: "منطقة القرار",
+    nl: "Tonica-gebied"
   },
   "Subdominant-Bereich": {
     fr: "Pôle sous-dominant",
@@ -4042,7 +4275,8 @@ registerColocatedPhrases({
     uk: "Сфера субдомінанти",
     ur: "سب ڈومیننٹ حلقہ",
     tr: "Subdominant Bölgesi",
-    ar: "منطقة تحت المسيطرة"
+    ar: "منطقة تحت المسيطرة",
+    nl: "Subdominant-gebied"
   },
   "Dominant-Bereich": {
     fr: "Pôle dominant",
@@ -4052,7 +4286,8 @@ registerColocatedPhrases({
     uk: "Сфера домінанти",
     ur: "ڈومیننٹ حلقہ",
     tr: "Dominant Bölgesi",
-    ar: "منطقة المسيطرة"
+    ar: "منطقة المسيطرة",
+    nl: "Dominant-gebied"
   },
   "Tonika-Parallele": {
     fr: "Relative de tonique",
@@ -4062,7 +4297,8 @@ registerColocatedPhrases({
     uk: "Паралель тоніки",
     ur: "ٹانک متوازی",
     tr: "Tonik İlgilisi",
-    ar: "موازي القرار"
+    ar: "موازي القرار",
+    nl: "Parallelmineur"
   },
   "Subdom.-Parallele": {
     fr: "Relative sous-dom.",
@@ -4072,7 +4308,8 @@ registerColocatedPhrases({
     uk: "Паралель субдом.",
     ur: "سب ڈومیننٹ متوازی",
     tr: "Subdom. İlgilisi",
-    ar: "موازي تحت المسيطرة"
+    ar: "موازي تحت المسيطرة",
+    nl: "Supertonica"
   },
   "Dominant-Parallele": {
     fr: "Relative de dominante",
@@ -4082,7 +4319,8 @@ registerColocatedPhrases({
     uk: "Паралель домінанти",
     ur: "ڈومیننٹ متوازی",
     tr: "Dominant İlgilisi",
-    ar: "موازي المسيطرة"
+    ar: "موازي المسيطرة",
+    nl: "Mediant"
   },
   "Leitton-Dominante": {
     fr: "Accord sensible",
@@ -4092,7 +4330,8 @@ registerColocatedPhrases({
     uk: "Ввідний домінантовий",
     ur: "لیڈنگ ٹون ڈومیننٹ",
     tr: "Yeden Ses Dominanti",
-    ar: "مسيطرة النغمة الحساسة"
+    ar: "مسيطرة النغمة الحساسة",
+    nl: "Leitoon-dominant"
   },
   "Moll-Tonika": {
     fr: "Tonique mineure",
@@ -4102,7 +4341,8 @@ registerColocatedPhrases({
     uk: "Мінорна тоніка",
     ur: "مائنر ٹانک",
     tr: "Minör Tonik",
-    ar: "قرار صغير"
+    ar: "قرار صغير",
+    nl: "Mineur-tonica"
   },
   "Verm. Subdom.": {
     fr: "Sous-dom. dim.",
@@ -4112,7 +4352,8 @@ registerColocatedPhrases({
     uk: "Зменш. субдом.",
     ur: "ڈمنشڈ سب ڈومیننٹ",
     tr: "Eksik Subdom.",
-    ar: "تحت مسيطرة ناقصة"
+    ar: "تحت مسيطرة ناقصة",
+    nl: "Verm. subdom."
   },
   "Moll-Subdominante": {
     fr: "Sous-dom. mineure",
@@ -4122,7 +4363,8 @@ registerColocatedPhrases({
     uk: "Мінорна субдомінанта",
     ur: "مائنر سب ڈومیننٹ",
     tr: "Minör Subdominant",
-    ar: "تحت مسيطرة صغيرة"
+    ar: "تحت مسيطرة صغيرة",
+    nl: "Mineur-subdominant"
   },
   "Moll-Dominante": {
     fr: "Dominante mineure",
@@ -4132,7 +4374,8 @@ registerColocatedPhrases({
     uk: "Мінорна домінанта",
     ur: "مائنر ڈومیننٹ",
     tr: "Minör Dominant",
-    ar: "مسيطرة صغيرة"
+    ar: "مسيطرة صغيرة",
+    nl: "Mineur-dominant"
   },
   "T · Tonika": {
     fr: "T · Tonique",
@@ -4142,7 +4385,8 @@ registerColocatedPhrases({
     uk: "T · Тоніка",
     ur: "T · ٹانک",
     tr: "T · Tonik",
-    ar: "T · القرار"
+    ar: "T · القرار",
+    nl: "T · Tonica"
   },
   "Tp · Parallele zu 1": {
     fr: "Tp · Relative de 1",
@@ -4152,7 +4396,8 @@ registerColocatedPhrases({
     uk: "Tp · Паралель до 1",
     ur: "Tp · 1 کا متوازی",
     tr: "Tp · 1'in ilgilisi",
-    ar: "Tp · موازي الدرجة 1"
+    ar: "Tp · موازي الدرجة 1",
+    nl: "Tp · Parallel van 1"
   },
   "S · Subdominante": {
     fr: "S · Sous-dominante",
@@ -4162,7 +4407,8 @@ registerColocatedPhrases({
     uk: "S · Субдомінанта",
     ur: "S · سب ڈومیننٹ",
     tr: "S · Subdominant",
-    ar: "S · تحت المسيطرة"
+    ar: "S · تحت المسيطرة",
+    nl: "S · Subdominant"
   },
   "Sp · Parallele zu 4": {
     fr: "Sp · Relative de 4",
@@ -4172,7 +4418,8 @@ registerColocatedPhrases({
     uk: "Sp · Паралель до 4",
     ur: "Sp · 4 کا متوازی",
     tr: "Sp · 4'ün ilgilisi",
-    ar: "Sp · موازي الدرجة 4"
+    ar: "Sp · موازي الدرجة 4",
+    nl: "Sp · Parallel van 4"
   },
   "D · Dominante": {
     fr: "D · Dominante",
@@ -4182,7 +4429,8 @@ registerColocatedPhrases({
     uk: "D · Домінанта",
     ur: "D · ڈومیننٹ",
     tr: "D · Dominant",
-    ar: "D · المسيطرة"
+    ar: "D · المسيطرة",
+    nl: "D · Dominant"
   },
   "Dp · Parallele": {
     fr: "Dp · Relative",
@@ -4192,7 +4440,8 @@ registerColocatedPhrases({
     uk: "Dp · Паралель",
     ur: "Dp · متوازی",
     tr: "Dp · İlgili",
-    ar: "Dp · الموازي"
+    ar: "Dp · الموازي",
+    nl: "Dp · Parallel"
   },
   "Đ⁷ · Leitton": {
     fr: "vii° · Sensible",
@@ -4202,7 +4451,8 @@ registerColocatedPhrases({
     uk: "vii° · Ввідний",
     ur: "vii° · لیڈنگ ٹون",
     tr: "Đ⁷ · Yeden ses",
-    ar: "Đ⁷ · النغمة الحساسة"
+    ar: "Đ⁷ · النغمة الحساسة",
+    nl: "vii° · Leidtoon"
   },
   "t · Moll-Tonika": {
     fr: "t · Tonique mineure",
@@ -4212,7 +4462,8 @@ registerColocatedPhrases({
     uk: "t · Мінорна тоніка",
     ur: "t · مائنر ٹانک",
     tr: "t · Minör tonik",
-    ar: "t · قرار صغير"
+    ar: "t · قرار صغير",
+    nl: "t · Mineurtonica"
   },
   "s² · Vermind.": {
     fr: "ii° · Diminué",
@@ -4222,7 +4473,8 @@ registerColocatedPhrases({
     uk: "ii° · Зменш.",
     ur: "ii° · ڈمنشڈ",
     tr: "s² · Eksik",
-    ar: "s² · ناقص"
+    ar: "s² · ناقص",
+    nl: "ii° · Verminderd"
   },
   "tP · Parallele zu 1-": {
     fr: "tP · Relative de 1-",
@@ -4232,7 +4484,8 @@ registerColocatedPhrases({
     uk: "tP · Паралель до 1-",
     ur: "tP · 1- کا متوازی",
     tr: "tP · 1-'in ilgilisi",
-    ar: "tP · موازي 1-"
+    ar: "tP · موازي 1-",
+    nl: "tP · Parallel van 1-"
   },
   "s · Subdominante": {
     fr: "s · Sous-dominante",
@@ -4242,7 +4495,8 @@ registerColocatedPhrases({
     uk: "s · Субдомінанта",
     ur: "s · سب ڈومیننٹ",
     tr: "s · Subdominant",
-    ar: "s · تحت المسيطرة"
+    ar: "s · تحت المسيطرة",
+    nl: "s · Subdominant"
   },
   "d · Dominante": {
     fr: "d · Dominante",
@@ -4252,7 +4506,8 @@ registerColocatedPhrases({
     uk: "d · Домінанта",
     ur: "d · ڈومیننٹ",
     tr: "d · Dominant",
-    ar: "d · المسيطرة"
+    ar: "d · المسيطرة",
+    nl: "d · Dominant"
   },
   "sP · Parallele": {
     fr: "sP · Relative",
@@ -4262,7 +4517,8 @@ registerColocatedPhrases({
     uk: "sP · Паралель",
     ur: "sP · متوازی",
     tr: "sP · İlgili",
-    ar: "sP · الموازي"
+    ar: "sP · الموازي",
+    nl: "sP · Parallel"
   },
   "dP · Parallele zu 5-": {
     fr: "dP · Relative de 5-",
@@ -4272,7 +4528,8 @@ registerColocatedPhrases({
     uk: "dP · Паралель до 5-",
     ur: "dP · 5- کا متوازی",
     tr: "dP · 5-'in ilgilisi",
-    ar: "dP · موازي 5-"
+    ar: "dP · موازي 5-",
+    nl: "dP · Parallel van 5-"
   },
   "Obere Reihe: die 3 Hauptfunktionen Tonika (1), Subdominante (4) und Dominante (5). Darunter: ihre Moll-Parallelen (6-, 2-, 3-) und der Leittonakkord (7°) – sie teilen je zwei Töne mit ihrer Hauptstufe und können sie vertreten (3- ist zugleich Dominant-Parallele Dp zur 5 und Tonika-Gegenklang Tg zur 1).": {
     fr: "Rangée du haut : les 3 fonctions principales Tonique (1), Sous-dominante (4) et Dominante (5). En dessous : leurs relatives mineures (6-, 2-, 3-) et l’accord de sensible (7°) — chacun partage deux notes avec son accord principal et peut le remplacer (3- agit à la fois comme relative de dominante Dp de 5 et contre-relative de tonique Tg de 1).",
@@ -4282,7 +4539,8 @@ registerColocatedPhrases({
     uk: "Верхній ряд: 3 головні функції — Тоніка (1), Субдомінанта (4) і Домінанта (5). Нижче: їхні мінорні паралелі (6-, 2-, 3-) та ввідний акорд (7°), які мають по два спільні звуки зі своїм головним ступенем і можуть його заміщувати (3- є водночас паралеллю домінанти Dp до 5 і протизвучанням тоніки Tg до 1).",
     ur: "اوپر والی قطار: 3 بنیادی فنکشنز ٹانک (1)، سب ڈومیننٹ (4) اور ڈومیننٹ (5)۔ نیچے: ان کے متوازی مائنر کورڈز (6-، 2-، 3-) اور لیڈنگ ٹون کورڈ (7°) — ہر ایک اپنے بنیادی کورڈ کے ساتھ دو سُر مشترک رکھتا ہے (3- بیک وقت 5 کا ڈومیننٹ متوازی Dp اور 1 کا کاؤنٹر متوازی Tg ہے)۔",
     tr: "Üst sıra: 3 ana işlev olan Tonik (1), Subdominant (4) ve Dominant (5). Altında: minör ilgilileri (6-, 2-, 3-) ve yeden ses akoru (7°) — ana dereceleriyle ikişer ortak sese sahiptirler ve onların yerine geçebilirler (3-, hem 5'in Dominant ilgilisi Dp hem de 1'in karşıt akorudur).",
-    ar: "الصف العلوي: الوظائف الأساسية الثلاث: القرار (1)، تحت المسيطرة (4)، والمسيطرة (5). وأسفلها: موازياتها الصغيرة (6-، 2-، 3-) وتآلف النغمة الحساسة (7°) — تشترك كل منها في نغمتين مع درجتها الأساسية ويمكنها أن تنوب عنها (3- هو في الوقت نفسه موازي المسيطرة Dp للدرجة 5 والتآلف المقابل للقرار Tg للدرجة 1)."
+    ar: "الصف العلوي: الوظائف الأساسية الثلاث: القرار (1)، تحت المسيطرة (4)، والمسيطرة (5). وأسفلها: موازياتها الصغيرة (6-، 2-، 3-) وتآلف النغمة الحساسة (7°) — تشترك كل منها في نغمتين مع درجتها الأساسية ويمكنها أن تنوب عنها (3- هو في الوقت نفسه موازي المسيطرة Dp للدرجة 5 والتآلف المقابل للقرار Tg للدرجة 1).",
+    nl: "Bovenste rij: de 3 hoofdfuncties tonica (1), subdominant (4) en dominant (5). Daaronder: hun mineurparallellen (6-, 2-, 3-) en het leidtoonakkoord (7°) – ze delen elk twee noten met hun hoofdtrap en kunnen die vervangen (3- is zowel dominantparallel Dp van 5 als tonicategenklank Tg van 1)."
   },
   "Obere Reihe: die 3 Moll-Hauptfunktionen Tonika (1-), Subdominante (4-) und Dominante (5-). Darunter: ihre Dur-Parallelen (♭3, ♭6, ♭7) sowie die verminderte 2°, die jeweils zwei Töne mit ihrer Hauptstufe teilen.": {
     fr: "Rangée du haut : les 3 fonctions principales mineures Tonique (1-), Sous-dominante (4-) et Dominante (5-). En dessous : leurs relatives majeures (♭3, ♭6, ♭7) et le 2° diminué, qui partagent chacun deux notes avec leur accord principal.",
@@ -4292,7 +4550,8 @@ registerColocatedPhrases({
     uk: "Верхній ряд: 3 головні мінорні функції — Тоніка (1-), Субдомінанта (4-) і Домінанта (5-). Нижче: їхні мажорні паралелі (♭3, ♭6, ♭7) та зменшений 2°, що мають по два спільні звуки зі своїм головним ступенем.",
     ur: "اوپر والی قطار: 3 مائنر بنیادی فنکشنز ٹانک (1-)، سب ڈومیننٹ (4-) اور ڈومیننٹ (5-)۔ نیچے: ان کے متوازی میجر کورڈز (♭3، ♭6، ♭7) اور ڈمنشڈ 2° جو اپنے بنیادی کورڈ کے ساتھ دو سُر مشترک رکھتے ہیں۔",
     tr: "Üst sıra: 3 ana minör işlev olan Tonik (1-), Subdominant (4-) ve Dominant (5-). Altında: majör ilgilileri (♭3, ♭6, ♭7) ve eksik 2° akoru — her biri ana derecesiyle iki ortak sese sahiptir.",
-    ar: "الصف العلوي: الوظائف الأساسية الثلاث في السلم الصغير: القرار (1-)، تحت المسيطرة (4-)، والمسيطرة (5-). وأسفلها: موازياتها الكبيرة (♭3، ♭6، ♭7) بالإضافة إلى الدرجة الناقصة 2°، وتشترك كل منها في نغمتين مع درجتها الأساسية."
+    ar: "الصف العلوي: الوظائف الأساسية الثلاث في السلم الصغير: القرار (1-)، تحت المسيطرة (4-)، والمسيطرة (5-). وأسفلها: موازياتها الكبيرة (♭3، ♭6، ♭7) بالإضافة إلى الدرجة الناقصة 2°، وتشترك كل منها في نغمتين مع درجتها الأساسية.",
+    nl: "Bovenste rij: de 3 mineurhoofdfuncties tonica (1-), subdominant (4-) en dominant (5-). Daaronder: hun majeurparallellen (♭3, ♭6, ♭7) en de verminderde 2°, die elk twee noten met hun hoofdtrap delen."
   },
   "Nashville-Diagramm für {key}": {
     fr: "Diagramme Nashville pour {key}",
@@ -4302,7 +4561,8 @@ registerColocatedPhrases({
     uk: "Діаграма Нешвілла для {key}",
     ur: "{key} کے لیے نیش وِل ڈایاگرام",
     tr: "{key} için Nashville Diyagramı",
-    ar: "مخطط ناشفيل لمقام {key}"
+    ar: "مخطط ناشفيل لمقام {key}",
+    nl: "Nashville-diagram voor {key}"
   },
   "Tonart wählen": {
     fr: "Choisir la tonalité",
@@ -4312,7 +4572,8 @@ registerColocatedPhrases({
     uk: "Вибір тональності",
     ur: "کی منتخب کریں",
     tr: "Ton seç",
-    ar: "اختر المقام"
+    ar: "اختر المقام",
+    nl: "Kies toonsoort"
   },
   "Dur (Standard)": {
     fr: "Majeur (standard)",
@@ -4322,7 +4583,8 @@ registerColocatedPhrases({
     uk: "Мажор (стандарт)",
     ur: "میجر (معیاری)",
     tr: "Majör (Standart)",
-    ar: "كبير (قياسي)"
+    ar: "كبير (قياسي)",
+    nl: "Majeur (standaard)"
   },
   "Moll (1-)": {
     fr: "Mineur (1-)",
@@ -4332,7 +4594,8 @@ registerColocatedPhrases({
     uk: "Мінор (1-)",
     ur: "مائنر (1-)",
     tr: "Minör (1-)",
-    ar: "صغير (1-)"
+    ar: "صغير (1-)",
+    nl: "Mineur (1-)"
   },
   "Alle 12 Tonarten": {
     fr: "Les 12 tonalités",
@@ -4342,7 +4605,8 @@ registerColocatedPhrases({
     uk: "Усі 12 тональностей",
     ur: "تمام 12 کیز",
     tr: "Tüm 12 Ton",
-    ar: "جميع المقامات الـ 12"
+    ar: "جميع المقامات الـ 12",
+    nl: "Alle 12 toonsoorten"
   },
   "Parallele Molltonart ist {rel} (Stufe 6-). Tippe auf beliebige Ziffern im Diagramm, um den Akkord sofort zu hören.": {
     fr: "La relative mineure est {rel} (degré 6-). Touche n’importe quel chiffre du diagramme pour entendre l’accord immédiatement.",
@@ -4352,7 +4616,8 @@ registerColocatedPhrases({
     uk: "Паралельний мінор — {rel} (ступінь 6-). Торкніться будь-якої цифри на діаграмі, щоб одразу почути акорд.",
     ur: "متوازی مائنر کی {rel} (درجہ 6-) ہے۔ فوری سننے کے لیے ڈایاگرام میں کسی بھی ہندسے پر ٹیپ کریں۔",
     tr: "İlgili minör ton {rel} (6- derecesi). Akoru hemen dinlemek için diyagramdaki herhangi bir rakama dokun.",
-    ar: "المقام الصغير الموازي هو {rel} (الدرجة 6-). اضغط على أي رقم في المخطط لسماع التآلف فوراً."
+    ar: "المقام الصغير الموازي هو {rel} (الدرجة 6-). اضغط على أي رقم في المخطط لسماع التآلف فوراً.",
+    nl: "De parallelle mineurtoonsoort is {rel} (trap 6-). Tik op een cijfer in het diagram om het akkoord meteen te horen."
   },
   "Moll-Referenz mit 1- als Grundton. Tipp: In Nashville-Studios werden Moll-Songs oft auch relativ zur Dur-Parallele (Start auf 6-) notiert.": {
     fr: "Référence mineure avec 1- comme tonique. Astuce : en studio à Nashville, les morceaux mineurs sont aussi souvent notés en relatif majeur (départ sur 6-).",
@@ -4362,7 +4627,8 @@ registerColocatedPhrases({
     uk: "Мінорна система з 1- як тонікою. Порада: у студіях Нешвілла мінорні пісні також часто записують відносно паралельного мажору (починаючи з 6-).",
     ur: "1- کو بنیادی سر مان کر مائنر حوالہ۔ مشورہ: نیش وِل اسٹوڈیوز میں مائنر گانے اکثر متوازی میجر کے لحاظ سے (6- سے شروع) بھی لکھے جاتے ہیں۔",
     tr: "1- kök sesiyle minör referans. İpucu: Nashville stüdyolarında minör şarkılar çoğu zaman ilgili majöre göre (6- ile başlayarak) da yazılır.",
-    ar: "مرجع السلم الصغير باعتبار 1- نغمة القرار. نصيحة: في استوديوهات ناشفيل تُدوَّن أغاني السلم الصغير غالباً أيضاً نسبةً إلى المقام الكبير الموازي (بدءاً من 6-)."
+    ar: "مرجع السلم الصغير باعتبار 1- نغمة القرار. نصيحة: في استوديوهات ناشفيل تُدوَّن أغاني السلم الصغير غالباً أيضاً نسبةً إلى المقام الكبير الموازي (بدءاً من 6-).",
+    nl: "Mineurreferentie met 1- als grondtoon. Tip: in Nashville-studio's worden mineurnummers vaak ook relatief aan de majeurparallel (start op 6-) genoteerd."
   },
   "Funktions-Diagramm": {
     fr: "Diagramme fonctionnel",
@@ -4372,7 +4638,8 @@ registerColocatedPhrases({
     uk: "Функційна діаграма",
     ur: "فنکشن ڈایاگرام",
     tr: "İşlev Diyagramı",
-    ar: "مخطط الوظائف الهارمونية"
+    ar: "مخطط الوظائف الهارمونية",
+    nl: "Functiediagram"
   },
   "Stufen-Diagramm in {key}": {
     fr: "Diagramme des degrés en {key}",
@@ -4382,7 +4649,8 @@ registerColocatedPhrases({
     uk: "Діаграма ступенів у {key}",
     ur: "{key} میں ڈگری ڈایاگرام",
     tr: "{key} Derece Diyagramı",
-    ar: "مخطط الدرجات في {key}"
+    ar: "مخطط الدرجات في {key}",
+    nl: "Trappendiagram in {key}"
   },
   "Nachschlage-Diagramm": {
     fr: "Tableau de référence",
@@ -4392,7 +4660,8 @@ registerColocatedPhrases({
     uk: "Довідкова таблиця",
     ur: "حوالہ چارٹ",
     tr: "Başvuru Diyagramı",
-    ar: "مخطط مرجعي"
+    ar: "مخطط مرجعي",
+    nl: "Naslagdiagram"
   },
   "Alle 12 Tonarten auf einen Blick": {
     fr: "Les 12 tonalités en un coup d’œil",
@@ -4402,7 +4671,8 @@ registerColocatedPhrases({
     uk: "Усі 12 тональностей одним поглядом",
     ur: "تمام 12 کیز ایک نظر میں",
     tr: "Tek bakışta tüm 12 ton",
-    ar: "جميع المقامات الـ 12 بنظرة واحدة"
+    ar: "جميع المقامات الـ 12 بنظرة واحدة",
+    nl: "Alle 12 toonsoorten in één oogopslag"
   },
   "Tippe auf eine Tonart links zum Umschalten – oder direkt auf einen Akkord zum Anhören.": {
     fr: "Touche une tonalité à gauche pour basculer – ou directement un accord pour l’écouter.",
@@ -4412,7 +4682,8 @@ registerColocatedPhrases({
     uk: "Торкніться тональності ліворуч, щоб перемкнутися, або будь-якого акорду, щоб почути його.",
     ur: "تبدیل کرنے کے لیے بائیں جانب کی پر ٹیپ کریں – یا سننے کے لیے کسی بھی کورڈ پر ٹیپ کریں۔",
     tr: "Geçiş yapmak için soldan bir tona — ya da dinlemek için doğrudan bir akora dokun.",
-    ar: "اضغط على أي مقام للتبديل — أو اضغط مباشرةً على أي تآلف للاستماع إليه."
+    ar: "اضغط على أي مقام للتبديل — أو اضغط مباشرةً على أي تآلف للاستماع إليه.",
+    nl: "Tik links op een toonsoort om te wisselen – of tik meteen op een akkoord om het te horen."
   },
   "Gitarren-Praxis": {
     fr: "Pratique guitare",
@@ -4422,7 +4693,8 @@ registerColocatedPhrases({
     uk: "Гітарна практика",
     ur: "گٹار پریکٹس",
     tr: "Gitar Pratiği",
-    ar: "تطبيق عملي للجيتار"
+    ar: "تطبيق عملي للجيتار",
+    nl: "Gitaarpraktijk"
   },
   "Kapodaster-Übersetzer": {
     fr: "Traducteur de capodastre",
@@ -4432,7 +4704,8 @@ registerColocatedPhrases({
     uk: "Перекладач каподастра",
     ur: "کیپو ٹرانسلیٹر",
     tr: "Kapo Dönüştürücü",
-    ar: "محوّل الكابو"
+    ar: "محوّل الكابو",
+    nl: "Capo-omzetter"
   },
   "Klingt in": {
     fr: "Sonne en",
@@ -4442,7 +4715,8 @@ registerColocatedPhrases({
     uk: "Звучить у",
     ur: "آواز کی کی",
     tr: "Duyulan ton",
-    ar: "يُسمَع في مقام"
+    ar: "يُسمَع في مقام",
+    nl: "Klinkt in"
   },
   "Kapodaster": {
     fr: "Capodastre",
@@ -4462,7 +4736,8 @@ registerColocatedPhrases({
     uk: "Без капо",
     ur: "بغیر کیپو",
     tr: "Kaposuz",
-    ar: "بدون كابو"
+    ar: "بدون كابو",
+    nl: "Zonder capo"
   },
   "Bund {n}": {
     fr: "Case {n}",
@@ -4472,7 +4747,8 @@ registerColocatedPhrases({
     uk: "Лад {n}",
     ur: "فریٹ {n}",
     tr: "Perde {n}",
-    ar: "الحاجز {n}"
+    ar: "الحاجز {n}",
+    nl: "Fret {n}"
   },
   "Greife wie in": {
     fr: "Positions de",
@@ -4482,7 +4758,8 @@ registerColocatedPhrases({
     uk: "Грай як у",
     ur: "گرپ کی کی",
     tr: "Basış kalıbı",
-    ar: "اعزف بمسكات مقام"
+    ar: "اعزف بمسكات مقام",
+    nl: "Speel grepen van"
   },
   "Klingende Ausgangstonart": {
     fr: "Tonalité de départ (son réel)",
@@ -4492,7 +4769,8 @@ registerColocatedPhrases({
     uk: "Вихідна тональність звучання",
     ur: "اصل بجنے والی کی",
     tr: "Duyulan hedef ton",
-    ar: "المقام المسموع الأصلي"
+    ar: "المقام المسموع الأصلي",
+    nl: "Klinkende toonsoort"
   },
   "Kapodaster-Bund": {
     fr: "Case du capodastre",
@@ -4502,7 +4780,8 @@ registerColocatedPhrases({
     uk: "Лад каподастра",
     ur: "کیپو فریٹ",
     tr: "Kapo perdesi",
-    ar: "حاجز الكابو"
+    ar: "حاجز الكابو",
+    nl: "Capo-fret"
   },
   "= {chord}": {
     fr: "= {chord}",
@@ -4512,7 +4791,8 @@ registerColocatedPhrases({
     uk: "= {chord}",
     ur: "= {chord}",
     tr: "= {chord}",
-    ar: "= {chord}"
+    ar: "= {chord}",
+    nl: "= {chord}"
   },
   "Artikel: Wie das Nashville-Zahlensystem funktioniert & entstand": {
     fr: "Article : Comment fonctionne le système numérique de Nashville et son histoire",
@@ -4522,7 +4802,8 @@ registerColocatedPhrases({
     uk: "Стаття: Як працює й виникла система цифр Нешвілла",
     ur: "مضمون: نیش وِل نمبر سسٹم کیسے کام کرتا ہے اور کیسے شروع ہوا",
     tr: "Makale: Nashville Sayı Sistemi nasıl çalışır ve ortaya çıktı",
-    ar: "مقال: كيف يعمل نظام أرقام ناشفيل وكيف نشأ"
+    ar: "مقال: كيف يعمل نظام أرقام ناشفيل وكيف نشأ",
+    nl: "Artikel: Hoe het Nashville-cijfersysteem werkt & ontstond"
   },
   "Geschichte, Studio-Zeichen, Slash-Akkorde & Hörbeispiele": {
     fr: "Histoire, symboles de grille, accords slash & exemples audio",
@@ -4532,7 +4813,8 @@ registerColocatedPhrases({
     uk: "Історія, студійні символи, слеш-акорди й аудіоприклади",
     ur: "تاریخ، چارٹ علامات، سلیش کورڈز اور آڈیو مثالیں",
     tr: "Tarihçe, stüdyo işaretleri, slash akorlar ve sesli örnekler",
-    ar: "التاريخ، رموز الاستوديو، التآلفات المائلة وأمثلة صوتية"
+    ar: "التاريخ، رموز الاستوديو، التآلفات المائلة وأمثلة صوتية",
+    nl: "Geschiedenis, studiosymbolen, slash-akkoorden & luistervoorbeelden"
   },
   // ===== Singen: Umbenennung, intensive Atemübungen & Sirenen =====
   "Singen": {
@@ -4543,7 +4825,8 @@ registerColocatedPhrases({
     uk: "Спів",
     ur: "گانا",
     tr: "Şan / Söyleme",
-    ar: "الغناء"
+    ar: "الغناء",
+    nl: "Zingen"
   },
   "2. Programm starten": {
     fr: "2. Lancer un programme",
@@ -4553,7 +4836,8 @@ registerColocatedPhrases({
     uk: "2. Запустити програму",
     ur: "2. پروگرام شروع کریں",
     tr: "2. Programı başlat",
-    ar: "2. بدء البرنامج"
+    ar: "2. بدء البرنامج",
+    nl: "2. Programma starten"
   },
   "Geführtes Atem-, Sirenen- & Stimmtraining mit Live-Kurve, Klavier-/Chor-Begleitung und Halbton-Steuerung": {
     fr: "Entraînement guidé du souffle, des sirènes et de la voix avec courbe en direct, piano/chœur et demi-tons",
@@ -4563,7 +4847,8 @@ registerColocatedPhrases({
     uk: "Кероване тренування дихання, сирен і голосу з живою кривою, фортепіано/хором і півтонами",
     ur: "لائیو کرو، پیانو/کورس اور سیمی ٹون کنٹرول کے ساتھ سانس، سائرن اور آواز کی رہنمائی مشق",
     tr: "Canlı eğri, piyano/koro eşliği ve yarım ses kontrolüyle rehberli nefes, siren ve ses çalışması",
-    ar: "تدريب موجّه للتنفس والانزلاق الصوتي والصوت مع منحنى حيّ ومرافقة بيانو/جوقة وتحكم بنصف البُعد"
+    ar: "تدريب موجّه للتنفس والانزلاق الصوتي والصوت مع منحنى حيّ ومرافقة بيانو/جوقة وتحكم بنصف البُعد",
+    nl: "Begeleide adem-, sirene- & stemtraining met live-curve, piano-/koorbegeleiding en halve-toonregeling"
   },
   "▶ Singen starten": {
     fr: "▶ Commencer à chanter",
@@ -4573,7 +4858,8 @@ registerColocatedPhrases({
     uk: "▶ Почати спів",
     ur: "▶ گانا شروع کریں",
     tr: "▶ Şan çalışmasını başlat",
-    ar: "▶ بدء الغناء"
+    ar: "▶ بدء الغناء",
+    nl: "▶ Start met zingen"
   },
   "Nochmal singen": {
     fr: "Chanter encore",
@@ -4583,7 +4869,8 @@ registerColocatedPhrases({
     uk: "Повторити спів",
     ur: "دوبارہ گائیں",
     tr: "Tekrar söyle",
-    ar: "الغناء مجدداً"
+    ar: "الغناء مجدداً",
+    nl: "Opnieuw zingen"
   },
   "TRAINING ABGESCHLOSSEN": {
     fr: "SÉANCE TERMINÉE",
@@ -4593,7 +4880,8 @@ registerColocatedPhrases({
     uk: "ТРЕНУВАННЯ ЗАВЕРШЕНО",
     ur: "مشق مکمل ہو گئی",
     tr: "ÇALIŞMA TAMAMLANDI",
-    ar: "اكتمل التدريب"
+    ar: "اكتمل التدريب",
+    nl: "TRAINING VOLTOOID"
   },
   "2 Sirenen": {
     fr: "2 Sirènes",
@@ -4603,7 +4891,8 @@ registerColocatedPhrases({
     uk: "2 Сирени",
     ur: "2 سائرن",
     tr: "2 Sirenler",
-    ar: "2 الانزلاقات الصوتية"
+    ar: "2 الانزلاقات الصوتية",
+    nl: "2 Sirenes"
   },
   "PHASE 2 • SIRENEN & REGISTER-FLOW": {
     fr: "PHASE 2 • SIRÈNES & FLUIDITÉ",
@@ -4613,7 +4902,8 @@ registerColocatedPhrases({
     uk: "ФАЗА 2 • СИРЕНИ ТА РЕГІСТРИ",
     ur: "مرحلہ 2 • سائرن اور رجسٹر فلو",
     tr: "AŞAMA 2 • SİRENLER VE SES BÖLGESİ AKIŞI",
-    ar: "المرحلة 2 • الانزلاقات وانسياب الطبقات"
+    ar: "المرحلة 2 • الانزلاقات وانسياب الطبقات",
+    nl: "FASE 2 • SIRENES & REGISTER-FLOW"
   },
   "Atem & Stütze": {
     fr: "Souffle & soutien",
@@ -5114,7 +5404,8 @@ registerColocatedPhrases({
     uk: "Тримай: FFF!",
     ur: "روک کر نکالیں: FFF!",
     tr: "Tut: FFF!",
-    ar: "مدّ الصوت: FFF!"
+    ar: "مدّ الصوت: FFF!",
+    nl: "Aanhouden: FFF!"
   },
   "Sanfte Quinte-Sirene": {
     fr: "Sirène douce de quinte",
@@ -5214,7 +5505,8 @@ registerColocatedPhrases({
     uk: "Послухати звук",
     ur: "آواز سنیں",
     tr: "Sesi dinle",
-    ar: "استمع إلى الصوت"
+    ar: "استمع إلى الصوت",
+    nl: "Geluid beluisteren"
   },
   "Antippen zum Anhören": {
     fr: "Touchez pour écouter",
@@ -5224,7 +5516,8 @@ registerColocatedPhrases({
     uk: "Торкніться, щоб послухати",
     ur: "سننے کے لیے ٹیپ کریں",
     tr: "Dinlemek için dokunun",
-    ar: "اضغط للاستماع"
+    ar: "اضغط للاستماع",
+    nl: "Tik om te luisteren"
   },
   "1 Schlag": {
     fr: "1 temps",
@@ -5234,7 +5527,8 @@ registerColocatedPhrases({
     uk: "1 доля",
     ur: "1 بیٹ",
     tr: "1 vuruş",
-    ar: "نبضة واحدة"
+    ar: "نبضة واحدة",
+    nl: "1 tel"
   },
   "Viertelnote": {
     fr: "Noire",
@@ -5244,7 +5538,8 @@ registerColocatedPhrases({
     uk: "Чвертна нота",
     ur: "کوارٹر نوٹ",
     tr: "Dörtlük nota",
-    ar: "نغمة ربع (نوار)"
+    ar: "نغمة ربع (نوار)",
+    nl: "Kwartnoot"
   },
   "Ein ruhiger Schlag – exakt synchron mit dem Grundpuls in der Mitte.": {
     fr: "Un seul coup régulier, exactement calé sur la pulsation centrale.",
@@ -5254,7 +5549,8 @@ registerColocatedPhrases({
     uk: "Один рівний удар — точно в унісон із центральним пульсом.",
     ur: "ایک مستحکم ضرب — درمیان کی بنیادی نبض کے عین مطابق۔",
     tr: "Tek bir sakin vuruş — ortadaki sabit nabızla birebir eşzamanlı.",
-    ar: "ضربة واحدة ثابتة — متزامنة تماماً مع النبض الأساسي في الوسط."
+    ar: "ضربة واحدة ثابتة — متزامنة تماماً مع النبض الأساسي في الوسط.",
+    nl: "Eén rustige tel – precies gelijk met de basispuls in het midden."
   },
   "2 Achtelnoten": {
     fr: "2 croches",
@@ -5264,7 +5560,8 @@ registerColocatedPhrases({
     uk: "2 восьмі ноти",
     ur: "2 آٹھویں نوٹس",
     tr: "2 sekizlik nota",
-    ar: "نغمتا ثُمن"
+    ar: "نغمتا ثُمن",
+    nl: "2 achtste noten"
   },
   "Teilt den Grundschlag in zwei genau gleich lange Hälften (Onbeat + Offbeat).": {
     fr: "Divise le temps en deux moitiés parfaitement égales (temps + contretemps).",
@@ -5274,7 +5571,8 @@ registerColocatedPhrases({
     uk: "Ділить долю на дві абсолютно рівні половини (сильна + слабка).",
     ur: "بنیادی بیٹ کو دو بالکل برابر حصوں میں بانٹتا ہے (آن بیٹ + آف بیٹ)۔",
     tr: "Temel vuruşu tam eşit iki yarıya böler (vuruş + ara vuruş).",
-    ar: "يقسم النبضة الأساسية إلى نصفين متساويين تماماً (على النبضة وخارجها)."
+    ar: "يقسم النبضة الأساسية إلى نصفين متساويين تماماً (على النبضة وخارجها).",
+    nl: "Verdeelt de tel in twee precies gelijke helften (onbeat + offbeat)."
   },
   "Achteltriole": {
     fr: "Triolet de croches",
@@ -5284,7 +5582,8 @@ registerColocatedPhrases({
     uk: "Восьма тріоль",
     ur: "آٹھویں ٹرپلٹ",
     tr: "Sekizlik üçleme",
-    ar: "ثلاثية أثمان"
+    ar: "ثلاثية أثمان",
+    nl: "Achtste triool"
   },
   "Drei gleichmäßige Schläge in der Zeit eines einzelnen Viertelschlags.": {
     fr: "Trois notes régulières dans la durée d'une seule noire.",
@@ -5294,7 +5593,8 @@ registerColocatedPhrases({
     uk: "Три рівномірні удари в межах однієї чвертної долі.",
     ur: "ایک کوارٹر بیٹ کے وقت میں تین برابر ضربیں۔",
     tr: "Tek bir dörtlük vuruş süresi içinde üç eşit darbe.",
-    ar: "ثلاث ضربات متساوية ضمن مدة نبضة ربع واحدة."
+    ar: "ثلاث ضربات متساوية ضمن مدة نبضة ربع واحدة.",
+    nl: "Drie gelijkmatige slagen in de tijd van één enkele kwarttel."
   },
   "Achtel + 2 Sechzehntel": {
     fr: "Croche + 2 doubles croches",
@@ -5304,7 +5604,8 @@ registerColocatedPhrases({
     uk: "Восьма + 2 шістнадцяті",
     ur: "آٹھویں + 2 سولہویں",
     tr: "Sekizlik + 2 onaltılık",
-    ar: "ثُمن + سُدسا عشر"
+    ar: "ثُمن + سُدسا عشر",
+    nl: "Achtste + 2 zestienden"
   },
   "Lang – kurz – kurz: klassischer vorwärtsdrängender Galopp-Rhythmus.": {
     fr: "Long – court – court : le rythme de galop classique qui porte vers l'avant.",
@@ -5314,7 +5615,8 @@ registerColocatedPhrases({
     uk: "Довга – коротка – коротка: класичний енергійний ритм галопу.",
     ur: "لمبا – مختصر – مختصر: آگے بڑھتا ہوا کلاسک گیلپ ردھم۔",
     tr: "Uzun – kısa – kısa: ileri doğru akan klasik dörtnala ritim.",
-    ar: "طويل – قصير – قصير: إيقاع العدو الكلاسيكي المندفع للأمام."
+    ar: "طويل – قصير – قصير: إيقاع العدو الكلاسيكي المندفع للأمام.",
+    nl: "Lang – kort – kort: het klassieke voorwaartse galopritme."
   },
   "2 Sechzehntel + Achtel": {
     fr: "2 doubles croches + croche",
@@ -5324,7 +5626,8 @@ registerColocatedPhrases({
     uk: "2 шістнадцяті + восьма",
     ur: "2 سولہویں + آٹھویں",
     tr: "2 onaltılık + sekizlik",
-    ar: "سُدسا عشر + ثُمن"
+    ar: "سُدسا عشر + ثُمن",
+    nl: "2 zestienden + achtste"
   },
   "Kurz – kurz – lang: umgekehrter Galopp mit zwei schnellen Startimpulsen.": {
     fr: "Court – court – long : galop inversé démarrant par deux attaques rapides.",
@@ -5334,7 +5637,8 @@ registerColocatedPhrases({
     uk: "Коротка – коротка – довга: зворотний галоп із двома швидкими початковими імпульсами.",
     ur: "مختصر – مختصر – لمبا: دو تیز ابتدائی ضربوں کے ساتھ الٹا گیلپ۔",
     tr: "Kısa – kısa – uzun: iki hızlı başlangıç vuruşuyla ters dörtnala.",
-    ar: "قصير – قصير – طويل: عدو معكوس يبدأ بضربتين سريعتين."
+    ar: "قصير – قصير – طويل: عدو معكوس يبدأ بضربتين سريعتين.",
+    nl: "Kort – kort – lang: omgekeerde galop met twee snelle startimpulsen."
   },
   "Synkope (16tel–8tel–16tel)": {
     fr: "Syncope (double–croche–double)",
@@ -5344,7 +5648,8 @@ registerColocatedPhrases({
     uk: "Синкопа (16–8–16)",
     ur: "سنکوپیشن (16–8–16)",
     tr: "Senkop (16'lık–8'lik–16'lık)",
-    ar: "سنكوب (16–8–16)"
+    ar: "سنكوب (16–8–16)",
+    nl: "Syncope (16e–8e–16e)"
   },
   "Kurz – LANG – kurz: die längste Note liegt auf dem unbetonten zweiten Sechzehntel.": {
     fr: "Court – LONG – court : la note la plus longue tombe sur la 2e double croche faible.",
@@ -5354,7 +5659,8 @@ registerColocatedPhrases({
     uk: "Коротка – ДОВГА – коротка: найдовша нота припадає на слабку другу шістнадцяту.",
     ur: "مختصر – لمبا – مختصر: سب سے لمبا نوٹ کمزور دوسری سولہویں پر آتا ہے۔",
     tr: "Kısa – UZUN – kısa: en uzun nota vurgusuz ikinci onaltılığa düşer.",
-    ar: "قصير – طويل – قصير: تقع أطول نغمة على سدس العشر الثاني غير المنبور."
+    ar: "قصير – طويل – قصير: تقع أطول نغمة على سدس العشر الثاني غير المنبور.",
+    nl: "Kort – LANG – kort: de langste noot ligt op de onbeklemtoonde tweede zestiende."
   },
   "Punktierte Achtel + Sechzehntel": {
     fr: "Croche pointée + double croche",
@@ -5364,7 +5670,8 @@ registerColocatedPhrases({
     uk: "Восьма з крапкою + шістнадцята",
     ur: "نقطہ دار آٹھویں + سولہویں",
     tr: "Noktalı sekizlik + onaltılık",
-    ar: "ثُمن منقوط + سدس عشر"
+    ar: "ثُمن منقوط + سدس عشر",
+    nl: "Gepunteerde achtste + zestiende"
   },
   "Sehr lang – kurz: dreiviertel des Schlages halten, dann ein knackiger Nachschlag.": {
     fr: "Très long – court : tenir trois quarts du temps avant une attaque brève.",
@@ -5374,7 +5681,8 @@ registerColocatedPhrases({
     uk: "Дуже довга – коротка: тримає три чверті долі перед чітким коротким ударом.",
     ur: "بہت لمبا – مختصر: بیٹ کے تین چوتھائی حصے تک ٹھہرتا ہے، پھر تیز جھٹکا۔",
     tr: "Çok uzun – kısa: vuruşun dörtte üçü boyunca uzar, ardından keskin kısa bir vuruş gelir.",
-    ar: "طويل جداً – قصير: يستمر لثلاثة أرباع النبضة تليها ضربة قصيرة حادة."
+    ar: "طويل جداً – قصير: يستمر لثلاثة أرباع النبضة تليها ضربة قصيرة حادة.",
+    nl: "Heel lang – kort: driekwart van de tel aanhouden, daarna een strakke naslag."
   },
   "Sechzehntel + punkt. Achtel": {
     fr: "Double croche + croche pointée",
@@ -5384,7 +5692,8 @@ registerColocatedPhrases({
     uk: "Шістнадцята + восьма з крапкою",
     ur: "سولہویں + نقطہ دار آٹھویں",
     tr: "Onaltılık + noktalı sekizlik",
-    ar: "سدس عشر + ثُمن منقوط"
+    ar: "سدس عشر + ثُمن منقوط",
+    nl: "Zestiende + gepunt. achtste"
   },
   "Umgekehrte Punktierung („Scotch Snap“): ganz kurzer Auftakt, dann sofort lang.": {
     fr: "Rythme lombard (Scotch Snap) : attaque très brève suivie d'une longue tenue.",
@@ -5394,7 +5703,8 @@ registerColocatedPhrases({
     uk: "Зворотний пунктир (Scotch Snap): зовсім короткий початок і одразу довга нота.",
     ur: "الٹا نقطہ دار ردھم (اسکاچ سنیپ): بالکل مختصر آغاز اور فوراً لمبا نوٹ۔",
     tr: "Ters noktalı ritim (Scotch Snap): çok kısa bir başlangıç ve hemen ardından uzun nota.",
-    ar: "تنقيط معكوس (Scotch Snap): ضربة قصيرة جداً يتبعها صوت طويل فوراً."
+    ar: "تنقيط معكوس (Scotch Snap): ضربة قصيرة جداً يتبعها صوت طويل فوراً.",
+    nl: "Omgekeerde puntering (“Scotch Snap”): heel korte aanzet, daarna meteen lang."
   },
   "4 Sechzehntelnoten": {
     fr: "4 doubles croches",
@@ -5404,7 +5714,8 @@ registerColocatedPhrases({
     uk: "4 шістнадцяті ноти",
     ur: "4 سولہویں نوٹس",
     tr: "4 onaltılık nota",
-    ar: "4 أسداس عشر"
+    ar: "4 أسداس عشر",
+    nl: "4 zestiende noten"
   },
   "Vier gleichmäßig schnelle Schritte – das feine 16tel-Raster für Funk & Pop.": {
     fr: "Quatre pas rapides et réguliers : la grille fine en doubles croches du funk et de la pop.",
@@ -5414,7 +5725,8 @@ registerColocatedPhrases({
     uk: "Чотири рівномірні швидкі кроки — точна сітка шістнадцятих для фанку та попу.",
     ur: "چار برابر تیز قدم — فنک اور پاپ کے لیے باریک سولہویں گرِڈ۔",
     tr: "Dört eşit ve hızlı adım — funk ve pop için ince onaltılık akışı.",
-    ar: "أربع خطوات سريعة ومتساوية — شبكة أسداس العشر الدقيقة للفانك والبوب."
+    ar: "أربع خطوات سريعة ومتساوية — شبكة أسداس العشر الدقيقة للفانك والبوب.",
+    nl: "Vier gelijkmatig snelle stappen – het fijne 16e-raster voor funk & pop."
   },
   "Merkwörter": {
     fr: "Mots repères",
@@ -5424,7 +5736,8 @@ registerColocatedPhrases({
     uk: "Слова-підказки",
     ur: "الفاظی اشارے",
     tr: "Kelime ipuçları",
-    ar: "كلمات مساعدة"
+    ar: "كلمات مساعدة",
+    nl: "Ritmewoorden"
   },
   "Zählzeiten": {
     fr: "Décompte",
@@ -5434,7 +5747,8 @@ registerColocatedPhrases({
     uk: "Рахунок",
     ur: "گنتی",
     tr: "Sayma",
-    ar: "العدّ"
+    ar: "العدّ",
+    nl: "Tellen"
   },
   "Rhythmus-Rad starten": {
     fr: "Démarrer la roue des rythmes",
@@ -5444,7 +5758,8 @@ registerColocatedPhrases({
     uk: "Запустити ритмічне колесо",
     ur: "ردھم وہیل شروع کریں",
     tr: "Ritim çarkını başlat",
-    ar: "تشغيل عجلة الإيقاع"
+    ar: "تشغيل عجلة الإيقاع",
+    nl: "Ritmewiel starten"
   },
   "Rhythmus-Rad stoppen": {
     fr: "Arrêter la roue des rythmes",
@@ -5454,7 +5769,8 @@ registerColocatedPhrases({
     uk: "Зупинити ритмічне колесо",
     ur: "ردھم وہیل روکیں",
     tr: "Ritim çarkını durdur",
-    ar: "إيقاف عجلة الإيقاع"
+    ar: "إيقاف عجلة الإيقاع",
+    nl: "Ritmewiel stoppen"
   },
   "Stopp": {
     fr: "Arrêter",
@@ -5464,7 +5780,8 @@ registerColocatedPhrases({
     uk: "Стоп",
     ur: "روکیں",
     tr: "Durdur",
-    ar: "إيقاف"
+    ar: "إيقاف",
+    nl: "Stop"
   },
   "Abspielen": {
     fr: "Écouter",
@@ -5474,7 +5791,8 @@ registerColocatedPhrases({
     uk: "Грати",
     ur: "چلائیں",
     tr: "Çal",
-    ar: "تشغيل"
+    ar: "تشغيل",
+    nl: "Afspelen"
   },
   "Beschriftung": {
     fr: "Syllabes",
@@ -5484,7 +5802,8 @@ registerColocatedPhrases({
     uk: "Підписи",
     ur: "لیبلز",
     tr: "Etiketler",
-    ar: "التسميات"
+    ar: "التسميات",
+    nl: "Labels"
   },
   "Rhythmus-Beschriftung wählen": {
     fr: "Choisir le système de syllabes rythmiques",
@@ -5494,7 +5813,8 @@ registerColocatedPhrases({
     uk: "Вибрати ритмічні підписи",
     ur: "ردھم کے لیبلز منتخب کریں",
     tr: "Ritim etiketlerini seç",
-    ar: "اختر تسميات الإيقاع"
+    ar: "اختر تسميات الإيقاع",
+    nl: "Ritmelabels kiezen"
   },
   "Interaktives Rhythmus-Rad mit 9 Unterteilungen": {
     fr: "Roue des rythmes interactive à 9 subdivisions",
@@ -5504,7 +5824,8 @@ registerColocatedPhrases({
     uk: "Інтерактивне ритмічне колесо з 9 поділами",
     ur: "9 ذیلی تقسیمات والا انٹرایکٹو ردھم وہیل",
     tr: "9 alt bölümlü etkileşimli ritim çarkı",
-    ar: "عجلة إيقاع تفاعلية بـ 9 تقسيمات"
+    ar: "عجلة إيقاع تفاعلية بـ 9 تقسيمات",
+    nl: "Interactief ritmewiel met 9 onderverdelingen"
   },
   "Auto-Tour": {
     fr: "Tour auto",
@@ -5514,7 +5835,8 @@ registerColocatedPhrases({
     uk: "Авто-тур",
     ur: "آٹو ٹور",
     tr: "Oto Tur",
-    ar: "جولة تلقائية"
+    ar: "جولة تلقائية",
+    nl: "Auto-tour"
   },
   "Grundpuls": {
     fr: "Pulsation",
@@ -5524,7 +5846,8 @@ registerColocatedPhrases({
     uk: "Пульс",
     ur: "نبض",
     tr: "Nabız",
-    ar: "النبض"
+    ar: "النبض",
+    nl: "Basispuls"
   },
   "Tempo": {
     fr: "Tempo",
@@ -5534,7 +5857,8 @@ registerColocatedPhrases({
     uk: "Темп",
     ur: "ٹیمپو",
     tr: "Tempo",
-    ar: "السرعة"
+    ar: "السرعة",
+    nl: "Tempo"
   },
   "Tempo in BPM": {
     fr: "Tempo en BPM",
@@ -5544,7 +5868,8 @@ registerColocatedPhrases({
     uk: "Темп у BPM",
     ur: "BPM میں ٹیمپو",
     tr: "BPM cinsinden tempo",
-    ar: "السرعة بوحدة BPM"
+    ar: "السرعة بوحدة BPM",
+    nl: "Tempo in BPM"
   },
   "Saite {n} ({name}) leer": {
     fr: "corde {n} ({name}) à vide",
@@ -5554,7 +5879,8 @@ registerColocatedPhrases({
     uk: "струна {n} ({name}) відкрита",
     ur: "تار {n} ({name}) کھلا",
     tr: "{n}. tel ({name}) boş",
-    ar: "الوتر {n} ({name}) مفتوح"
+    ar: "الوتر {n} ({name}) مفتوح",
+    nl: "snaar {n} ({name}) los"
   },
   "Saite {n} ({name}) Bund {f}": {
     fr: "corde {n} ({name}) case {f}",
@@ -5564,7 +5890,8 @@ registerColocatedPhrases({
     uk: "струна {n} ({name}) лад {f}",
     ur: "تار {n} ({name}) فریٹ {f}",
     tr: "{n}. tel ({name}) {f}. perde",
-    ar: "الوتر {n} ({name}) الحاجز {f}"
+    ar: "الوتر {n} ({name}) الحاجز {f}",
+    nl: "snaar {n} ({name}) fret {f}"
   },
   "Tippe Bünde oder Leersaiten an, dann steht der Griff hier als Tab.": {
     fr: "Touche des cases ou des cordes à vide pour voir l’accord ici en tablature.",
@@ -5574,7 +5901,8 @@ registerColocatedPhrases({
     uk: "Торкайся ладів або відкритих струн, щоб побачити тут акорд у вигляді табулатури.",
     ur: "فریٹس یا کھلے تار ٹیپ کریں، پھر کورڈ یہاں ٹیب کی صورت میں نظر آئے گا۔",
     tr: "Akoru burada tab olarak görmek için perdelere veya boş tellere dokun.",
-    ar: "اضغط على الحواجز أو الأوتار المفتوحة لترى المسكة هنا على شكل تابلاتشر."
+    ar: "اضغط على الحواجز أو الأوتار المفتوحة لترى المسكة هنا على شكل تابلاتشر.",
+    nl: "Tik op frets of losse snaren om de greep hier als tab te zien."
   },
   "Einzelner Ton": {
     fr: "Note seule",
@@ -5584,7 +5912,8 @@ registerColocatedPhrases({
     uk: "Окремий звук",
     ur: "اکیلا سُر",
     tr: "Tek ses",
-    ar: "نغمة مفردة"
+    ar: "نغمة مفردة",
+    nl: "Enkele noot"
   },
   "Erst zusammen, dann einzeln": {
     fr: "D’abord ensemble, puis note par note",
@@ -5594,7 +5923,8 @@ registerColocatedPhrases({
     uk: "Спершу разом, потім окремо",
     ur: "پہلے اکٹھے، پھر الگ الگ",
     tr: "Önce birlikte, sonra tek tek",
-    ar: "معًا أولًا، ثم كلّ على حدة"
+    ar: "معًا أولًا، ثم كلّ على حدة",
+    nl: "Eerst samen, dan één voor één"
   },
   "Saite {n} ({name}) abgedämpft": {
     fr: "corde {n} ({name}) étouffée",
@@ -5604,6 +5934,7 @@ registerColocatedPhrases({
     uk: "струна {n} ({name}) приглушена",
     ur: "تار {n} ({name}) دبا ہوا",
     tr: "{n}. tel ({name}) susturulmuş",
-    ar: "الوتر {n} ({name}) مكتوم"
+    ar: "الوتر {n} ({name}) مكتوم",
+    nl: "snaar {n} ({name}) gedempt"
   }
 });

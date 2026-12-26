@@ -214,6 +214,112 @@ registerRenderers("circleOfFifthsTheory", {
     </details>
   `;
 },
+  nl: function renderCircleOfFifthsTheoryHTML_NL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Het grote idee</span>
+        <span class="k-ratio-chip">3:2 • 12 toonsoorten</span>
+      </div>
+      <h4>Wat is de kwintencirkel — en waarom is het een cirkel?</h4>
+      <p>
+        Direct na het octaaf (<code>2:1</code>) is de <strong>reine kwint (3:2)</strong> de sterkste akoestische verwantschap in de muziek. Als je vanaf <strong>C</strong> steeds een kwint omhoog klimt (<code>C → G → D → A → E → B → F♯…</code>), wordt bij elke stap precies één toon van de toonladder verhoogd om de nieuwe leidtoon van de volgende toonsoort te vormen — zo komt er met de klok mee telkens <strong>één kruis (♯)</strong> bij. Ga je tegen de klok in steeds een kwint omlaag (wat hetzelfde is als omhoog in <strong>kwarten</strong>: <code>C → F → B♭ → E♭ → A♭ → D♭ → G♭</code>), dan wordt de spanning stap voor stap zachter en komt er bij elke stap <strong>één mol (♭)</strong> bij.
+      </p>
+      <p>
+        Na 6 stappen in beide richtingen ontmoeten de kruis- en molzijde elkaar op <strong>6 uur (F♯ / G♭)</strong>, waar 6 kruisen en 6 mollen in de gelijkzwevende stemming op exact dezelfde pianotoetsen klinken. Na 12 kwinten ben je weer terug bij C (<strong>enharmonische gelijkheid</strong>). In plaats van 12 losse toonladders uit je hoofd te leren, krijg je één enkel muzikaal kompas!
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Met de klok mee (+1 ♯) • Kwinten omhoog</h5>
+          <p><code>C → G → D → A → E → B → F♯</code><br>De klank wordt stap voor stap helderder. Volgorde van de kruisen: <code>F♯ – C♯ – G♯ – D♯ – A♯ – E♯</code> (ezelsbruggetje: <em>Flinke Chimpansees Geven Dikke Apen Eten</em>).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Tegen de klok in (+1 ♭) • Kwarten omhoog</h5>
+          <p><code>C → F → B♭ → E♭ → A♭ → D♭ → G♭</code><br>De klankkleur wordt warmer en ontspannen. De volgorde van de mollen is omgekeerd: <code>B♭ – E♭ – A♭ – D♭ – G♭ – C♭</code> (<em>Beren Eten Altijd Drie Grote Citroenen</em>).</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-peach">2. Hoe lees je hem</span>
+            <span class="k-ratio-chip">Kloklogica</span>
+          </div>
+          <h4>De kwintencirkel lezen &amp; gebruiken in 20 seconden</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Buitenring = majeurtoonsoorten, binnenring = parallelmineur:</strong> Elk taartpuntje koppelt een majeurtoonsoort aan zijn <strong>parallelle mineurtoonsoort</strong> direct eronder (<code>C / Am</code>, <code>G / Em</code>, <code>D / Bm</code>…). Beide delen <em>exact dezelfde 7 noten en voortekens</em> — mineur ligt simpelweg 3 halve tonen lager (6e trap / <em>La</em>).</li>
+          <li><strong>De 1-seconde-truc voor kruisen:</strong> Kijk naar het <em>laatste kruis</em> bij de voortekens en ga <strong>één halve toon omhoog</strong> — dat is je majeur-tonica! (bijv. 2 kruisen <code>F♯, C♯</code> → één halve toon boven <code>C♯</code> = <strong>D majeur</strong>).</li>
+          <li><strong>De 1-seconde-truc voor mollen:</strong> De <em>op één na laatste mol</em> bij de voortekens noemt direct de majeurtoonsoort! (bijv. 3 mollen <code>B♭, E♭, A♭</code> → de op één na laatste is <strong>E♭ majeur</strong>; alleen <code>1♭ = F majeur</code> leer je los uit je hoofd).</li>
+          <li><strong>Lees links, midden &amp; rechts als een wegenkaart:</strong> Elk vakje dat je kiest is <code>I</code> (tonica / thuis). De linkerbuur is altijd de <strong>subdominant (IV)</strong> en de rechterbuur is altijd de <strong>dominant (V)</strong>!</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-lilac">3. Waarom het zo krachtig is</span>
+            <span class="k-ratio-chip">Direct muzikaal resultaat</span>
+          </div>
+          <h4>Wat verbetert er echt zodra je de kwintencirkel begrijpt?</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>1. Directe akkoordenkaart voor songwriting &amp; jammen</strong>
+            Kijk naar het gemarkeerde blok van 3 vakjes op de cirkel hierboven: je tonica plus de linker- en rechterbuur geven je <strong>alle 6 belangrijkste diatonische akkoorden</strong> van de toonsoort (<code>IV – I – V</code> buiten + <code>ii – vi – iii</code> binnen)! Duizenden pop-, rock-, folk- en gospelhits gebruiken niets buiten dat compacte taartpuntblok.
+          </div>
+          <div class="physics-fact-item">
+            <strong>2. Moeiteloos transponeren &amp; capogebruik</strong>
+            Te hoog om te zingen? Schuif je akkoordenblok van 3 vakjes met de klok mee of tegen de klok in over de cirkel — de verhoudingen blijven identiek (<code>I–V–vi–IV</code> in C verschuift direct naar <code>G–D–Em–C</code>, of <code>F–C–Dm–B♭</code>).
+          </div>
+          <div class="physics-fact-item">
+            <strong>3. Natuurlijke toonsoortwisselingen (modulaties)</strong>
+            Aangrenzende vakjes verschillen slechts door <strong>één enkele noot</strong> (6 van de 7 noten zijn hetzelfde!), waardoor overgangen van couplet naar brug vloeiend klinken. Recht tegenover de cirkel springen (6 stappen / tritonus-pool) verandert bijna elke toonhoogte voor maximaal filmisch contrast.
+          </div>
+          <div class="physics-fact-item">
+            <strong>4. Sneller gehoor trainen &amp; noten lezen</strong>
+            Merk op hoe beroemde jazz- en popprogressies (<code>iii – vi – ii – V – I</code>) vakje voor vakje <em>tegen de klok in</em> door de buiten- en binnenring lopen! Je gehoor gaat grondtonen als het ware geometrisch aanvoelen in plaats van blind te gokken.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">4. Oefentips</span>
+            <span class="k-ratio-chip">Spelen &amp; luisteren</span>
+          </div>
+          <h4>4 effectieve manieren om met de kwintencirkel te oefenen</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Doorbreek de “alleen C &amp; G”-gewoonte:</strong> Neem een nieuwe lick, toonladder of akkoordcadens en schuif elke dag één stap met de klok mee (<code>C → G → D → A</code>) of tegen de klok in langs de blazersvriendelijke moltoonsoorten (<code>F → B♭ → E♭ → A♭</code>). Binnen 12 dagen heb je het hele klavier of de hele hals verkend.</li>
+          <li><strong>Luister naar kwintencirkel-sequenties (<code>vi–ii–V–I</code>):</strong> Tel achteruit terug richting 12 uur: elk akkoord werkt als een kleine dominant die naar het volgende vakje trekt! Druk hieronder op afspelen om deze magnetische aantrekkingskracht in C majeur te horen.</li>
+          <li><strong>Leen één buurkleur (tussendominanten):</strong> Speel je in C majeur en wil je extra stuwing vóór <code>G (V)</code>? Doe één stap met de klok mee om de <code>F♯</code> op te pikken en verander de mineur <code>ii (Dm)</code> in een heldere <strong>D7 (V/V)</strong> die rechtstreeks naar G wijst!</li>
+          <li><strong>Contrasteer warme en heldere richtingen in songs:</strong> Naar links bewegen op de cirkel (<code>I → IV → ♭VII</code>) klinkt aards, soulvol en ontspannen; naar rechts klimmen (<code>I → V → V/V</code>) stuwt spanning en helderheid vooruit.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Hoor de cirkelzwaartekracht (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Hoor de stuwing met de klok mee (C–D (V/V)–G–C)</button>
+        </div>
+      </div>
+    </details>
+  `;
+},
   fr: function renderCircleOfFifthsTheoryHTML_FR() {
   return `
     <article class="knowledge-card">

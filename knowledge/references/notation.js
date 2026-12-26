@@ -439,6 +439,220 @@ registerRenderers("notation", {
     </article>
   `;
 },
+  nl: function renderNotationReferenceHTML_NL() {
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. De 5-lijnige notenbalk</span>
+        <span class="k-ratio-chip">Lijnen &amp; tussenruimtes</span>
+      </div>
+      <h4>Hoe toonhoogte &amp; tijd op papier worden vastgelegd</h4>
+      <p>
+        Standaardnotatie werkt als een muzikale grafiek: de <strong>verticale as</strong> geeft de toonhoogte weer (hoger op de pagina = hogere frequentie, lager = diepere toon), terwijl de <strong>horizontale as</strong> van links naar rechts door de tijd beweegt.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Altijd van onder naar boven tellen:</strong> Elke notenbalk bestaat uit <strong>5 lijnen</strong> (lijn 1 onderaan tot lijn 5 bovenaan) met daartussen <strong>4 tussenruimtes</strong>.</li>
+        <li><strong>Afwisselend lijn – tussenruimte – lijn:</strong> Van elke lijn naar de direct aangrenzende tussenruimte ga je precies <strong>één stamtoon</strong> omhoog of omlaag (<code>C → D → E → F → G → A → B</code>).</li>
+        <li><strong>Waarom sleutels bestaan:</strong> Op zichzelf hebben vijf lijnen nog geen toonnamen — de <strong>sleutel</strong> legt één onmiskenbaar ankerpunt op een specifieke lijn vast, zodat alle omliggende noten direct op hun plek vallen.</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. Toonnamen &amp; octaven</span>
+        <span class="k-ratio-chip" dir="ltr">C2 • C3 • C4 • C5</span>
+      </div>
+      <h4>Welke C? Octaafnummers, centrale C &amp; c'</h4>
+      <p>
+        De zeven stamtonen <code>C D E F G A B</code> herhalen zich over het hele klavier. Een losse letter vertelt je dus alleen <em>welke</em> toets in het patroon wordt bedoeld – niet <em>waar</em> hij zit. Door het octaaf toe te voegen leg je precies één toets vast: <code>C4</code> is niet zomaar een C, het is de centrale C.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Elk octaaf begint op C:</strong> Elk octaafnummer loopt van <code>C</code> tot en met <code>B</code> en verspringt pas bij de volgende C. Daarom ligt <code>B3</code> direct <em>onder</em> <code>C4</code>, en niet erboven.</li>
+        <li><strong>Wetenschappelijke toonnotatie:</strong> De centrale C is <code>C4</code> en de kamertoon A is <code>A4</code> = 440 Hz. Eén octaaf hoger is <code>C5</code>, één octaaf lager <code>C3</code>. De piano loopt van <code>A0</code> tot <code>C8</code>.</li>
+        <li><strong>Helmholtznotatie (Duitse en oudere Engelse teksten):</strong> Hoofdletters versus kleine letters met streepjes. <code>C</code> (groot octaaf) = C2, <code>c</code> (klein octaaf) = C3, <code>c'</code> (eengestreept octaaf) = C4, <code>c''</code> (tweegestreept) = C5, <code>c'''</code> (driegestreept) = C6. Onder het groot octaaf komen <code>C₁</code> (contra, = C1) en <code>C₂</code> (subcontra, = C0).</li>
+        <li><strong>Waarom hoofdletters en kleine letters?</strong> De namen stammen uit de oude Duitse orgeltabulatuur: lage noten werden als hoofdletters geschreven, hogere in kleine letters, en elk volgend octaaf kreeg een streepje boven de letter – vandaar “eengestreept”, “tweegestreept” enzovoort. Vuistregel voor kleine letters: aantal streepjes + 3 = octaafnummer.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Bassleutel: C2, C3, C4</h5>
+          <p>Drie C's telkens een octaaf uit elkaar: <code>C2</code> op de 2e hulplijn eronder, <code>C3</code> in de 2e tussenruimte en <code>C4</code> op de 1e hulplijn erboven.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Vioolsleutel: C4, C5, C6</h5>
+          <p>De vioolsleutel gaat verder: <code>C4</code> op de 1e hulplijn eronder, <code>C5</code> in de 3e tussenruimte en <code>C6</code> op de 2e hulplijn erboven.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Alle octaven van de piano op een rij:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Octaaf 0</strong> (subcontra, <code>C₂ – B₂</code>): alleen de drie laagste pianotoetsen, vanaf <code>A0</code> (27,5 Hz).</li>
+        <li><strong>Octaaf 1</strong> (contra, <code>C₁ – B₁</code>): de diepste bastonen, bijv. de lage <code>E1</code> van contrabas en basgitaar (41 Hz).</li>
+        <li><strong>Octaaf 2</strong> (groot, <code>C – B</code>): bijv. de C-snaar van de cello en de lage <code>E2</code> van de gitaar.</li>
+        <li><strong>Octaaf 3</strong> (klein, <code>c – b</code>): het kernbereik van mannenstemmen; de laagste noot van de viool is <code>G3</code>.</li>
+        <li><strong>Octaaf 4</strong> (eengestreept, <code>c' – b'</code>): centrale C en stemtoon <code>A4</code> = 440 Hz.</li>
+        <li><strong>Octaaf 5</strong> (tweegestreept, <code>c'' – b''</code>): hoge vrouwenstemmen, dwarsfluit en viool.</li>
+        <li><strong>Octaaf 6</strong> (driegestreept, <code>c''' – b'''</code>): piccolo en hoogste sopraannoten – de Koningin van de Nacht zingt tot <code>F6</code>.</li>
+        <li><strong>Octaaf 7</strong> (viergestreept, <code>c'''' – b''''</code>), gevolgd door alleen nog <code>C8</code>, de hoogste pianotoets.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>In deze app:</strong> De labels onder de noten volgen je instelling voor “Toonbenaming” in de app-instellingen: “Internationaal” toont <code>C4</code>, <code>F♯5</code>, <code>B2</code>; “Duits” toont <code>c'</code>, <code>fis''</code>, <code>H</code>.</div>
+        <div><strong>Let op bij keyboards &amp; DAW's:</strong> Sommige programma's en instrumenten (bijv. Ableton Live of Yamaha-keyboards) noemen de centrale C <code>C3</code> in plaats van <code>C4</code>. Het MIDI-nummer is altijd eenduidig: de centrale C is altijd noot 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. De 3 hoofdsleutels (plus speciale sleutels)</span>
+        <span class="k-ratio-chip">Viool • Bas • Alt</span>
+      </div>
+      <h4>Drie vensters op hetzelfde klavier</h4>
+      <p>
+        De gloeiende oranje lijn markeert de <strong>ankernoot</strong> van elke sleutel. Prent dat ene herkenningspunt in je geheugen en je leest elke andere lijn of tussenruimte razendsnel.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>Vioolsleutel (G-sleutel)</h5>
+          <p>De middelste krul draait precies om <strong>lijn 2 van onderaf = G4</strong>. Standaard voor zang (sopraan/alt), viool, dwarsfluit, trompet, gitaar en de rechterhand op de piano.</p>
+          <p><strong>Ezelsbruggetjes (onder → boven):</strong> Lijnen <em>E4 – G4 – B4 – D5 – F5</em> (“Een Goede Boer Drinkt Fris”); tussenruimtes spellen <em>F4 – A4 – C5 – E5</em> (“FACE”).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Hoor ankernoot G4</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>Bassleutel (F-sleutel)</h5>
+          <p>De twee stippen omsluiten <strong>lijn 4 van onderaf = F3</strong>. Onmisbaar voor de linkerhand op de piano, cello, contrabas, basgitaar, trombone, fagot en lage stemmen.</p>
+          <p><strong>Ezelsbruggetjes (onder → boven):</strong> Lijnen <em>G2 – B2 – D3 – F3 – A3</em> (“Goede Boeren Doen Flinke Arbeid”); tussenruimtes <em>A2 – C3 – E3 – G3</em> (“Alle Cavia’s Eten Gras”).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Hoor ankernoot F3</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>Altsleutel (C-sleutel)</h5>
+          <p>De middelste inkeping wijst precies naar <strong>lijn 3 (precies in het midden) = centrale C (C4)</strong>. De dagelijkse sleutel voor de altviool en klassieke vocale of ensemblepartituren.</p>
+          <p><strong>Symmetrie-truc:</strong> Met <code>C4</code> pal in het midden geeft omhoog stappen <em>E4</em> (lijn 4) &amp; <em>G4</em> (lijn 5), en omlaag stappen <em>A3</em> (lijn 2) &amp; <em>F3</em> (lijn 1).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Hoor ankernoot C4</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>Dezelfde centrale C (C4) verbindt alle drie de sleutels:</strong> In de <strong>vioolsleutel</strong> rust C4 op de 1e hulplijn <em>eronder</em>; in de <strong>altsleutel</strong> zit hij precies in het <em>midden (lijn 3)</em>; en in de <strong>bassleutel</strong> zweeft hij op de 1e hulplijn <em>erboven</em>!</div>
+        <div><strong>Speciale sleutels (vooruitblik):</strong> De <strong>tenorsleutel</strong> schuift dezelfde C-sleutel omhoog naar lijn 4 voor hoge cello-, fagot- en trombonepartijen, terwijl octaafsleutels (vioolsleutel met een kleine 8 eronder of erboven) gitaar of piccolo netjes een octaaf transponeren zonder wirwar van hulplijnen.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Tot 3 hulplijnen lezen</span>
+        <span class="k-ratio-chip">±3 hulplijnen</span>
+      </div>
+      <h4>Boven en onder de balk lezen zonder traag te tellen</h4>
+      <p>
+        Wanneer noten boven lijn 5 uitstijgen of onder lijn 1 duiken, verlengen korte horizontale streepjes — <strong>hulplijnen</strong> genoemd — de notenbalk alleen achter die noten. Deze trainer behandelt tot <strong>3 hulplijnen in beide richtingen</strong> — het kernbereik dat nodig is voor echte orkest-, band- en pianopartituren.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>Vioolsleutel: ±3 hulplijnen</h5>
+          <p>Links: 3e, 2e &amp; 1e hulplijn eronder (<code>F3 – A3 – C4</code>); midden: lijn 3 <code>B4</code>; rechts: 1e, 2e &amp; 3e hulplijn erboven (<code>A5 – C6 – E6</code>).</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>Bassleutel: lage uitbreiding &amp; hoge passages</h5>
+          <p>Onder de notenbalk: 3 hulplijnen reiken via <code>E2 – C2</code> omlaag tot de lage <code>A1</code>; boven de balk: omhoog voorbij de centrale C (<code>C4</code>) naar <code>E4</code> en <code>G4</code>.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>Leer 2 anker-“boeien” buiten de notenbalk:</strong> In plaats van telkens elk streepje vanaf nul te tellen, prent je de 1e &amp; 2e hulplijn in (bijv. <code>C4</code> &amp; <code>A3</code> onder de vioolsleutel; <code>A5</code> &amp; <code>C6</code> erboven) en lees je directe stappen erboven of eronder.</li>
+        <li><strong>Let op sprongen van lijn naar lijn en ruimte naar ruimte:</strong> Direct van de ene hulplijn naar de volgende springen omspant altijd een <strong>terts</strong> (net als bij het stapelen van drieklanken!).</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Voortekens &amp; notatiesystemen</span>
+        <span class="k-ratio-chip">♯ • ♭ • B vs. H</span>
+      </div>
+      <h4>Zwarte toetsen, enharmoniek &amp; internationale vs. Duitse spelling</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>Kruis (<code>♯</code>):</strong> Verhoogt de toonhoogte met <strong>1 halve toon</strong> (één toets naar rechts). <code>F</code> wordt <code>F♯</code> (Fis).</li>
+            <li><strong>Mol (<code>♭</code>):</strong> Verlaagt de toonhoogte met <strong>1 halve toon</strong> (één toets naar links). <code>G</code> wordt <code>G♭</code> (Ges).</li>
+            <li><strong>Enharmonische verwisseling:</strong> Op de piano klinken <code>F♯</code> en <code>G♭</code> op precies dezelfde fysieke toets — hun spelling op papier vertelt in welke richting de harmonie oplost.</li>
+            <li><strong>Duits vs. internationaal:</strong> In Duitse partituren heet de stamtoon B <strong>H</strong>, terwijl een verlaagde B♭ (Bes) <strong>B</strong> heet! Je kunt beide conventies op elk moment wisselen in <em>App-instellingen</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Vaste voortekens &amp; van blad lezen</span>
+        <span class="k-ratio-chip">Vaste ♯/♭ + ♮</span>
+      </div>
+      <h4>Wanneer voortekens de hele notenbalk bepalen</h4>
+      <p>
+        In plaats van voor elke maat een <code>♯</code> of <code>♭</code> te drukken, staan vaste voortekens direct <strong>naast de sleutel</strong> en veranderen ze automatisch die toonnamen in <strong>elk octaaf</strong>, tenzij een herstellingsteken (<code>♮</code>) dat opheft.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>Toonsoorten met kruisen (volgorde: F♯ – C♯ – G♯ – D♯ – A♯ – E♯)</h5>
+          <p>In <strong>D-majeur (2♯)</strong> klinkt elke genoteerde <code>F</code> als <code>F♯</code> en elke <code>C</code> als <code>C♯</code> — alleen het <code>♮</code> vóór de derde noot brengt de witte toets <code>F</code> terug.</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>Toonsoorten met mollen (volgorde: B♭ – E♭ – A♭ – D♭ – G♭ – C♭)</h5>
+          <p>In <strong>Es-majeur (E♭, 3♭)</strong> bepalen <code>B♭</code>, <code>E♭</code> en <code>A♭</code> vanaf het begin de notenbalk en verschuiven ze elke bijbehorende lijn of tussenruimte totdat een herstellingsteken (<code>♮</code>) dat opheft.</p>
+        </div>
+      </div>
+    </article>
+  `;
+},
   fr: function renderNotationReferenceHTML_FR() {
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
   const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";

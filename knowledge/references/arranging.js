@@ -325,6 +325,167 @@ registerRenderers("arranging", {
     </article>
   `;
 },
+  nl: function renderArrangingReferenceHTML_NL() {
+  return `
+    <!-- 1. Wat is arrangeren? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Wat is arrangeren?</span>
+        <span class="k-ratio-chip">Schets → Volledige partituur</span>
+      </div>
+      <h4>De kunst om van een muzikaal idee een levend klankbeeld te maken</h4>
+      <p>
+        Als de <strong>compositie</strong> de bouwtekening van een nummer is (de hoofdmelodie, basisakkoorden en tekst), dan vormt het <strong>arrangeren</strong> de complete architectuur, belichting, het kleurenpalet en de regie: <em>Wie speelt wat, wanneer, in welk octaaf, met welk ritme, welke dynamiek en welke klankkleur?</em>
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Instrumentatie &amp; klankkleur</strong>
+          Kiezen welke instrumenten of stemmen de hoofdmelodie, baslijn, harmonische liggers en ritmische puls dragen — en hoe hun klankkleuren samensmelten.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vorm &amp; spanningsboog</strong>
+          Het vormgeven van de emotionele reis, van een intiem intro via coupletten en pre-chorussen naar de climax, brug en outro.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Register &amp; ligging (voicing)</strong>
+          Noten verdelen over diepe bas, warm middengebied en heldere hoge tonen, zodat elk instrument ademruimte heeft zonder dat het modderig klinkt.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Textuur, dialoog &amp; ruimte</strong>
+          Bepalen wanneer iedereen samen speelt (<em>tutti</em>), wanneer één instrument antwoordt in zangpauzes en wanneer juist stilte voor kippenvel zorgt.
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Doel & toepassingen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Doel &amp; praktijktoepassingen</span>
+        <span class="k-ratio-chip">Waarom we arrangeren</span>
+      </div>
+      <h4>Waarvoor gebruik je arrangeren — en waarom maakt het zo’n groot verschil?</h4>
+      <p>
+        Precies hetzelfde nummer met dezelfde vier akkoorden kan klinken als een <strong>intieme pianoballade</strong>, een <strong>stuwende funkgroove</strong>, een <strong>vierstemmig a-capellakoorwerk</strong> of een <strong>epische orkestrale filmmuziek</strong>. Het arrangement bepaalt het genre, de emotionele lading en de transparantie:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. De aandacht van de luisteraar sturen:</strong> Het menselijk oor kan hooguit <strong>2 tot 3 gelijktijdige muzikale elementen</strong> bewust volgen. Een goed arrangement maakt in het middengebied ruimte voor de zang of solomelodie, in plaats van die onder concurrerende partijen te begraven.
+        </li>
+        <li>
+          <strong>2. Emotie &amp; stijl vertalen:</strong> Aangehouden strijkersakkoorden scheppen warmte en weidsheid, strakke blazersstoten geven energie en een enkele tokkelende gitaar brengt nabijheid en kwetsbaarheid.
+        </li>
+        <li>
+          <strong>3. Luistermoeheid voorkomen (het gelaagdheidsprincipe):</strong> Als elk instrument vanaf maat 1 non-stop meespeelt, haakt het oor na 30 seconden af. Door sectie voor sectie lagen toe te voegen en weg te laten, blijft elk refrein en couplet fris klinken.
+        </li>
+        <li>
+          <strong>4. Muziek aanpassen aan echte ensembles:</strong> Of je nu schrijft voor een schoolband, strijkkwartet, SATB-koor, jazzbigband of solopiano: arrangeren stemt een stuk precies af op de beschikbare instrumenten, toonbereiken en spelers.
+        </li>
+        <li>
+          <strong>5. Overgangen &amp; “muzikale lijm” bouwen:</strong> Opmaten, drumfills, lopende baslijnen, crescendo’s en plotselinge stiltes (<em>breaks</em>) verbinden secties zodat elke overgang vanzelfsprekend aanvoelt.
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. De 4 muzikale lagen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Het 4-lagenmodel</span>
+        <span class="k-ratio-chip">Muzikale rollen</span>
+      </div>
+      <h4>De 4 essentiële rollen in vrijwel elk arrangement</h4>
+      <p>
+        Of het nu gaat om popproducties, jazzensembles of orkestpartituren: heldere arrangementen verdelen instrumenten in <strong>vier duidelijke functionele rollen</strong>:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>1. Hoofdmelodie / Focus (voorgrond):</strong> De zangstem of het solo-instrument dat de primaire melodie en het verhaal draagt. Al het andere ondersteunt deze lijn.</li>
+        <li><strong>2. Fundament (bas &amp; groove):</strong> Bas (elektrische bas, contrabas, tuba, linkerhand piano) en drums/percussie grijpen in elkaar om de harmonische grondtoon en de ritmische puls te verankeren.</li>
+        <li><strong>3. Harmonische opvulling &amp; begeleiding (middengrond):</strong> Strijkers, koorakkoorden, orgel-/synthpads of ritmische gitaar-/pianoakkoorden zorgen voor harmonische kleur en warmte.</li>
+        <li><strong>4. Tegenmelodie, fills &amp; klankaccenten:</strong> Korte melodische antwoorden, tegenstemmen of hoge accenten, precies geplaatst in de ruimtes waar de hoofdmelodie even ademhaalt.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Kale schets (alleen melodie &amp; grondtoon)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Volledig 4-lagenarrangement (groove + pad + fill)</button>
+      </div>
+    </article>
+
+    <!-- 4. Register, liggingen & frequentiescheiding -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">4. Register &amp; liggingen</span>
+        <span class="k-ratio-chip">Helderheid vs. modder</span>
+      </div>
+      <h4>Waarom sommige arrangementen glashelder klinken — en andere modderig</h4>
+      <p>
+        De meest gemaakte fout bij het arrangeren is om piano, gitaar en strijkers allemaal volle akkoorden te laten spelen in precies hetzelfde middenoctaaf (<code>C3–C4</code>), waardoor ze elkaar maskeren en de zang verdringen.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>De boventoonregel (wijd in de laagte, dicht in de hoogte):</strong> Onder <code>C3</code> vallen dicht bij elkaar liggende noten in dezelfde kritische band van ons gehoor. Nauwe tertsen of secundes in de bas klinken modderig en rommelig (<em>Low-Interval Limit</em>). Veranker het lage register met <strong>grondtonen, octaven en kwinten</strong>, en plaats tertsen, septiemen en kleurtonen (<code>9, 11, 13</code>) in het midden- en hoge register!</li>
+        <li><strong>Nauwe ligging vs. wijde / Drop-2-ligging:</strong> Door de op één na hoogste noot van een nauw vierklankakkoord een octaaf omlaag te verplaatsen (<em>Drop-2</em>), ontstaat meteen een rijke, brede, filmische klank voor strijkers, blazers of koor.</li>
+        <li><strong>Ritmische complementariteit:</strong> Als twee instrumenten hetzelfde register delen, geef ze dan contrasterende ritmes — bijvoorbeeld aangehouden hele noten van strijkers gecombineerd met strakke zestiende aanslagen op een akoestische gitaar.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Modderig: nauwe tertsen opgepropt in de bas</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Helder: open studioligging (wijd laag, kleurrijk hoog)</button>
+      </div>
+    </article>
+
+    <!-- 5. Spanning in de tijd: vraag & antwoord, contrapunt & drops -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Dynamiek &amp; dialoog</span>
+        <span class="k-ratio-chip">Vraag &amp; antwoord • De drop</span>
+      </div>
+      <h4>Hoe je een stuk van 4 minuten van begin tot eind boeiend houdt</h4>
+      <ul class="article-steps-list">
+        <li>
+          <strong>Vraag &amp; antwoord (Call &amp; Response):</strong> Wanneer de zangstem een frase afrondt en twee tellen rust heeft, antwoordt een blazersloopje, gitaarmotief of pianofill precies in die open ruimte — zo wordt begeleiding een gesprek.
+        </li>
+        <li>
+          <strong>Tegenbeweging &amp; tegenmelodie:</strong> Een sterke tegenmelodie beweegt in de <em>tegengestelde richting</em> van de hoofdmelodie (stijgend wanneer de zang daalt) of beweegt juist terwijl de hoofdmelodie een lange noot aanhoudt.
+        </li>
+        <li>
+          <strong>Kracht door weglating (“De drop”):</strong> Vaak ontstaat het grootste emotionele effect niet door vijf extra sporen toe te voegen, maar door bijna alles <strong>plotseling weg te laten</strong> (bijvoorbeeld één maat lang alleen zang en bas of kickdrum), voordat het hele ensemble weer invalt.
+        </li>
+        <li>
+          <strong>Octaafverbreding in het refrein:</strong> De melodie een octaaf hoger verdubbelen terwijl de bas een octaaf lager zakt, trekt het klankbeeld zowel naar boven als naar beneden open.
+        </li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Vraag &amp; antwoord (melodie vraagt, begeleiding antwoordt)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Contrapunt in tegenbeweging (stemmen gaan uit elkaar)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reharmonisatie & 5-puntschecklist -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">6. Reharmonisatie &amp; checklist</span>
+        <span class="k-ratio-chip">Nieuw licht op dezelfde noten</span>
+      </div>
+      <h4>De emotionele lading veranderen zonder één noot van de melodie aan te passen</h4>
+      <p>
+        Een van de meest expressieve technieken bij het arrangeren is <strong>reharmonisatie</strong>: de melodie blijft 100% gelijk, terwijl je de akkoorden eronder vervangt — bijvoorbeeld een eenvoudig <code>C majeur (I)</code> door een warm <code>Fmaj7 (IVmaj7)</code>, een bitterzoet <code>Fm6 (iv6)</code> of een rijk <code>Am9 (vi9)</code>.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Melodie (E–D–C) over eenvoudige drieklanken (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Exact dezelfde melodie filmisch gereharmoniseerd</button>
+      </div>
+      <div class="k-meta-box">
+        <div><strong>De 5-vragenchecklist voor je eigen arrangementen:</strong></div>
+        <div>1. <strong>Wie staat er nu in de schijnwerpers?</strong> Op elk moment mag maar één element de hoofdrol opeisen.</div>
+        <div>2. <strong>Waar zitten de ademruimtes?</strong> Plaats fills en tegenstemmen in de rusten van de hoofdmelodie.</div>
+        <div>3. <strong>Is het laag opgeruimd?</strong> Vermijd nauwe tertsen onder <code>C3</code> — veranker de bas met grondtonen, kwinten en octaven.</div>
+        <div>4. <strong>Hoor je meteen het verschil tussen couplet en refrein?</strong> Varieer in registerbreedte, ritmische dichtheid en het aantal instrumenten.</div>
+        <div>5. <strong>De mute-test:</strong> Zet een spoor even stil. Als het nummer het niet mist, geef die partij dan een duidelijke eigen rol of laat haar moedig weg!</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">Naar ensembles &amp; orkesten →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">Naar cadensen &amp; harmonie →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">Naar akoestiek &amp; boventonen →</button>
+      </div>
+    </article>
+  `;
+},
   fr: function renderArrangingReferenceHTML_FR() {
   return `
     <article class="knowledge-card">

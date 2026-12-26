@@ -12,7 +12,8 @@ registerColocatedPhrases({
     uk: "Пошук синтезаторів і цифрових піаніно через Bluetooth …",
     ur: "بلوٹوتھ کی بورڈ اور ڈیجیٹل پیانو تلاش کیے جا رہے ہیں …",
     tr: "Bluetooth org ve dijital piyanolar aranıyor …",
-    ar: "جارٍ البحث عن كيبورد أو بيانو رقمي عبر بلوتوث …"
+    ar: "جارٍ البحث عن كيبورد أو بيانو رقمي عبر بلوتوث …",
+    nl: "Zoeken naar keyboards en digitale piano's via Bluetooth …"
   },
   "Bitte schalte Bluetooth auf deinem Gerät ein.": {
     fr: "Active le Bluetooth sur ton appareil.",
@@ -22,7 +23,8 @@ registerColocatedPhrases({
     uk: "Увімкни Bluetooth на своєму пристрої.",
     ur: "براہِ کرم اپنے آلے پر بلوٹوتھ آن کریں۔",
     tr: "Lütfen cihazında Bluetooth’u aç.",
-    ar: "يرجى تفعيل البلوتوث على جهازك."
+    ar: "يرجى تفعيل البلوتوث على جهازك.",
+    nl: "Zet Bluetooth op je apparaat aan."
   },
   "Bluetooth-Berechtigung verweigert – erlaube „Geräte in der Nähe“ in den Android-Einstellungen.": {
     fr: "Autorisation Bluetooth refusée – autorise « Appareils à proximité » dans les réglages Android.",
@@ -32,7 +34,8 @@ registerColocatedPhrases({
     uk: "Доступ до Bluetooth заборонено – дозволь «Пристрої поблизу» в налаштуваннях Android.",
     ur: "بلوٹوتھ اجازت مسترد کر دی گئی – Android ترتیبات میں «قریبی آلات» کی اجازت دیں۔",
     tr: "Bluetooth izni reddedildi – Android ayarlarından “Yakındaki cihazlar” iznini ver.",
-    ar: "تم رفض إذن البلوتوث – اسمح بخيار «الأجهزة القريبة» في إعدادات Android."
+    ar: "تم رفض إذن البلوتوث – اسمح بخيار «الأجهزة القريبة» في إعدادات Android.",
+    nl: "Bluetooth-toestemming geweigerd – sta “Apparaten in de buurt” toe in de Android-instellingen."
   },
   "Bluetooth-Suche konnte nicht gestartet werden.": {
     fr: "Impossible de lancer la recherche Bluetooth.",
@@ -42,7 +45,8 @@ registerColocatedPhrases({
     uk: "Не вдалося запустити пошук Bluetooth.",
     ur: "بلوٹوتھ تلاش شروع نہیں ہو سکی۔",
     tr: "Bluetooth taraması başlatılamadı.",
-    ar: "تعذّر بدء البحث عبر بلوتوث."
+    ar: "تعذّر بدء البحث عبر بلوتوث.",
+    nl: "Bluetooth-zoekactie kon niet worden gestart."
   },
   "Verbinde mit {name} …": {
     fr: "Connexion à {name} …",
@@ -52,7 +56,8 @@ registerColocatedPhrases({
     uk: "Підключення до {name} …",
     ur: "{name} سے منسلک ہو رہا ہے …",
     tr: "{name} ile bağlanılıyor …",
-    ar: "جارٍ الاتصال بـ {name} …"
+    ar: "جارٍ الاتصال بـ {name} …",
+    nl: "Verbinden met {name} …"
   },
   "Verbunden mit {name}!": {
     fr: "Connecté à {name} !",
@@ -62,7 +67,8 @@ registerColocatedPhrases({
     uk: "Підключено до {name}!",
     ur: "{name} سے منسلک ہو گیا!",
     tr: "{name} bağlandı!",
-    ar: "تم الاتصال بـ {name}!"
+    ar: "تم الاتصال بـ {name}!",
+    nl: "Verbonden met {name}!"
   },
   "Keyboard verbunden: {name}": {
     fr: "Clavier connecté : {name}",
@@ -72,7 +78,8 @@ registerColocatedPhrases({
     uk: "Синтезатор підключено: {name}",
     ur: "کی بورڈ جڑ گیا: {name}",
     tr: "Org bağlandı: {name}",
-    ar: "تم توصيل الكيبورد: {name}"
+    ar: "تم توصيل الكيبورد: {name}",
+    nl: "Keyboard verbonden: {name}"
   },
   "Verbindung fehlgeschlagen – schalte dein Keyboard ein, aktiviere dort Bluetooth und versuche es noch einmal.": {
     fr: "Échec de la connexion – allume ton clavier, active son Bluetooth et réessaie.",
@@ -82,7 +89,8 @@ registerColocatedPhrases({
     uk: "Не вдалося підключити – увімкни синтезатор, увімкни на ньому Bluetooth і спробуй ще раз.",
     ur: "کنکشن ناکام – اپنا کی بورڈ آن کریں، اس کا بلوٹوتھ چالو کریں اور دوبارہ کوشش کریں۔",
     tr: "Bağlantı başarısız – orgunu aç, Bluetooth’unu etkinleştir ve tekrar dene.",
-    ar: "فشل الاتصال – شغّل الكيبورد وفعّل البلوتوث فيه ثم حاول مرة أخرى."
+    ar: "فشل الاتصال – شغّل الكيبورد وفعّل البلوتوث فيه ثم حاول مرة أخرى.",
+    nl: "Verbinding mislukt – zet je keyboard aan, schakel daar Bluetooth in en probeer het nog eens."
   },
   "Anschlag": {
     fr: "Vél.",
@@ -92,7 +100,8 @@ registerColocatedPhrases({
     uk: "Сила",
     ur: "شدت",
     tr: "Hız",
-    ar: "القوة"
+    ar: "القوة",
+    nl: "Aanslag"
   },
   "RICHTIGER AKKORD, ANDERE OKTAVE": {
     fr: "BON ACCORD, AUTRE OCTAVE",
@@ -102,7 +111,8 @@ registerColocatedPhrases({
     uk: "ПРАВИЛЬНИЙ АКОРД, ІНША ОКТАВА",
     ur: "درست کارڈ، مختلف اوکٹیو",
     tr: "DOĞRU AKOR, FARKLI OKTAV",
-    ar: "كورد صحيح، أوكتاف مختلف"
+    ar: "كورد صحيح، أوكتاف مختلف",
+    nl: "JUISTE AKKOORD, ANDERE OCTAAF"
   },
   "Spiele den Akkord in der notierten Oktavlage!": {
     fr: "Joue l’accord dans l’octave écrite !",
@@ -112,7 +122,8 @@ registerColocatedPhrases({
     uk: "Зіграй акорд у записаній октаві!",
     ur: "کارڈ کو لکھی ہوئی اوکٹیو میں بجائیں!",
     tr: "Akoru yazılan oktavda çal!",
-    ar: "اعزف الكورد في الأوكتاف المكتوب!"
+    ar: "اعزف الكورد في الأوكتاف المكتوب!",
+    nl: "Speel het akkoord in het genoteerde octaaf!"
   },
   "Halte alle Akkordtöne gleichzeitig gedrückt!": {
     fr: "Maintiens toutes les notes de l’accord enfoncées ensemble !",
@@ -122,7 +133,8 @@ registerColocatedPhrases({
     uk: "Утримуй усі звуки акорду одночасно!",
     ur: "کارڈ کے تمام سُر ایک ساتھ دبائے رکھیں!",
     tr: "Tüm akor notalarını aynı anda basılı tut!",
-    ar: "اضغط على جميع نغمات الكورد معًا في وقت واحد!"
+    ar: "اضغط على جميع نغمات الكورد معًا في وقت واحد!",
+    nl: "Houd alle akkoordtonen tegelijk ingedrukt!"
   },
   "Prüfe Vorzeichen und Lage im Notensystem.": {
     fr: "Vérifie les altérations et l’octave sur la portée.",
@@ -132,7 +144,8 @@ registerColocatedPhrases({
     uk: "Перевір знаки альтерації та октаву на нотному стані.",
     ur: "اسٹاف پر علامات اور اوکٹیو چیک کریں۔",
     tr: "Dizekteki arızaları ve oktavı kontrol et.",
-    ar: "تحقّق من علامات التحويل والأوكتاف على المدرّج."
+    ar: "تحقّق من علامات التحويل والأوكتاف على المدرّج.",
+    nl: "Controleer de voortekens en het octaaf op de notenbalk."
   },
   "1 Oktave zu hoch": {
     fr: "1 octave trop haut",
@@ -142,7 +155,8 @@ registerColocatedPhrases({
     uk: "на 1 октаву занадто високо",
     ur: "1 اوکٹیو زیادہ اونچا",
     tr: "1 oktav fazla tiz",
-    ar: "أعلى بأوكتاف واحد"
+    ar: "أعلى بأوكتاف واحد",
+    nl: "1 octaaf te hoog"
   },
   "{n} Oktaven zu hoch": {
     fr: "{n} octaves trop haut",
@@ -152,7 +166,8 @@ registerColocatedPhrases({
     uk: "на {n} октави занадто високо",
     ur: "{n} اوکٹیو زیادہ اونچا",
     tr: "{n} oktav fazla tiz",
-    ar: "أعلى بـ {n} أوكتافات"
+    ar: "أعلى بـ {n} أوكتافات",
+    nl: "{n} octaven te hoog"
   },
   "1 Oktave zu tief": {
     fr: "1 octave trop bas",
@@ -162,7 +177,8 @@ registerColocatedPhrases({
     uk: "на 1 октаву занадто низько",
     ur: "1 اوکٹیو زیادہ نیچا",
     tr: "1 oktav fazla pes",
-    ar: "أخفض بأوكتاف واحد"
+    ar: "أخفض بأوكتاف واحد",
+    nl: "1 octaaf te laag"
   },
   "{n} Oktaven zu tief": {
     fr: "{n} octaves trop bas",
@@ -172,7 +188,8 @@ registerColocatedPhrases({
     uk: "на {n} октави занадто низько",
     ur: "{n} اوکٹیو زیادہ نیچا",
     tr: "{n} oktav fazla pes",
-    ar: "أخفض بـ {n} أوكتافات"
+    ar: "أخفض بـ {n} أوكتافات",
+    nl: "{n} octaven te laag"
   },
   "RICHTIGER TON, ANDERE OKTAVE": {
     fr: "BONNE NOTE, AUTRE OCTAVE",
@@ -182,7 +199,8 @@ registerColocatedPhrases({
     uk: "ПРАВИЛЬНА НОТА, ІНША ОКТАВА",
     ur: "درست سُر، مختلف اوکٹیو",
     tr: "DOĞRU NOTA, FARKLI OKTAV",
-    ar: "نغمة صحيحة، أوكتاف مختلف"
+    ar: "نغمة صحيحة، أوكتاف مختلف",
+    nl: "JUISTE NOOT, ANDER OCTAAF"
   },
   "Gesucht ist {target} – spiele in der notierten Oktave.": {
     fr: "La cible est {target} – joue dans l’octave écrite.",
@@ -192,7 +210,8 @@ registerColocatedPhrases({
     uk: "Потрібна нота {target} – зіграй у записаній октаві.",
     ur: "مطلوبہ سُر {target} ہے – لکھی ہوئی اوکٹیو میں بجائیں۔",
     tr: "Hedef {target} – yazılan oktavda çal.",
-    ar: "الهدف هو {target} – اعزف في الأوكتاف المكتوب."
+    ar: "الهدف هو {target} – اعزف في الأوكتاف المكتوب.",
+    nl: "Doel is {target} — speel in het genoteerde octaaf."
   },
   "NICHT IN DER TONLEITER": {
     fr: "HORS DE LA GAMME",
@@ -202,7 +221,8 @@ registerColocatedPhrases({
     uk: "ПОЗА ГАМОЮ",
     ur: "اسکیل سے باہر",
     tr: "GAM DIŞINDA",
-    ar: "خارج السلم"
+    ar: "خارج السلم",
+    nl: "NIET IN DE TOONLADDER"
   },
   "Dieser Ton gehört nicht zur aktuellen Tonleiter.": {
     fr: "Cette note ne fait pas partie de la gamme actuelle.",
@@ -212,7 +232,8 @@ registerColocatedPhrases({
     uk: "Ця нота не входить до поточної гами.",
     ur: "یہ سُر موجودہ اسکیل میں شامل نہیں ہے۔",
     tr: "Bu nota mevcut gama ait değil.",
-    ar: "هذه النغمة لا تنتمي إلى السلم الحالي."
+    ar: "هذه النغمة لا تنتمي إلى السلم الحالي.",
+    nl: "Deze toon hoort niet bij de huidige toonladder."
   },
   "Ausgeschaltet – schalte es ein, um mit deinem Keyboard oder Digitalpiano (Kabel oder Bluetooth) zu spielen.": {
     fr: "Désactivé – active-le pour jouer avec ton clavier ou piano numérique (câble ou Bluetooth).",
@@ -222,7 +243,8 @@ registerColocatedPhrases({
     uk: "Вимкнено – увімкни, щоб грати на синтезаторі або цифровому піаніно (кабель чи Bluetooth).",
     ur: "بند ہے – اپنے کی بورڈ یا ڈیجیٹل پیانو (کیبل یا بلوٹوتھ) کے ساتھ بجانے کے لیے اسے آن کریں۔",
     tr: "Kapalı – orgun veya dijital piyanonla (kablo ya da Bluetooth) çalmak için aç.",
-    ar: "متوقف – فعّله للعزف على الكيبورد أو البيانو الرقمي (بكابل أو بلوتوث)."
+    ar: "متوقف – فعّله للعزف على الكيبورد أو البيانو الرقمي (بكابل أو بلوتوث).",
+    nl: "Uitgeschakeld – schakel dit in om met je keyboard of digitale piano (kabel of Bluetooth) te spelen."
   },
   "MIDI-Zugriff wurde verweigert. Bitte in den Browser- oder App-Einstellungen erlauben.": {
     fr: "L’accès MIDI a été refusé. Autorise-le dans les réglages du navigateur ou de l’application.",
@@ -232,7 +254,8 @@ registerColocatedPhrases({
     uk: "Доступ до MIDI заборонено. Дозволь його в налаштуваннях браузера або застосунку.",
     ur: "MIDI تک رسائی مسترد کر دی گئی۔ براؤزر یا ایپ کی ترتیبات میں اجازت دیں۔",
     tr: "MIDI erişimi reddedildi. Lütfen tarayıcı veya uygulama ayarlarından izin ver.",
-    ar: "تم رفض الوصول إلى MIDI. يرجى السماح به من إعدادات المتصفح أو التطبيق."
+    ar: "تم رفض الوصول إلى MIDI. يرجى السماح به من إعدادات المتصفح أو التطبيق.",
+    nl: "MIDI-toegang is geweigerd. Sta dit toe in je browser- of app-instellingen."
   },
   "MIDI-Zugriff wurde verweigert. Firefox braucht ein Hilfsprogramm (Website-Berechtigung) und erkennt nur Geräte, die schon beim Start angeschlossen waren: Keyboard anschließen, Firefox ganz neu starten, MIDI einschalten und die Installation erlauben. Schon abgelehnt? Unter Add-ons → Website-Berechtigungen prüfen.": {
     fr: "L’accès MIDI a été refusé. Firefox a besoin d’un module complémentaire (autorisation de site) et ne détecte que les appareils branchés au démarrage : branche ton clavier, redémarre complètement Firefox, active MIDI et autorise l’installation. Déjà refusé ? Vérifie dans Modules complémentaires → Autorisations de sites.",
@@ -242,7 +265,8 @@ registerColocatedPhrases({
     uk: "Доступ до MIDI заборонено. Firefox потребує допоміжного додатка (дозвіл сайту) і бачить лише пристрої, підключені під час запуску: підключи клавіатуру, повністю перезапусти Firefox, увімкни MIDI й дозволь встановлення. Уже відхилено? Перевір у Додатки → Дозволи сайтів.",
     ur: "MIDI تک رسائی مسترد کر دی گئی۔ Firefox کو ایک مددگار ایڈ آن (سائٹ کی اجازت) درکار ہے اور وہ صرف وہی آلات پہچانتا ہے جو شروع ہوتے وقت جڑے ہوں: کی بورڈ جوڑیں، Firefox کو مکمل طور پر دوبارہ شروع کریں، MIDI آن کریں اور انسٹالیشن کی اجازت دیں۔ پہلے انکار کر چکے ہیں؟ ایڈ آنز ← سائٹ کی اجازتیں دیکھیں۔",
     tr: "MIDI erişimi reddedildi. Firefox bir yardımcı eklentiye (site izni) ihtiyaç duyar ve yalnızca açılışta bağlı olan cihazları tanır: klavyeni bağla, Firefox’u tamamen yeniden başlat, MIDI’yi aç ve kuruluma izin ver. Daha önce reddettin mi? Eklentiler → Site izinleri bölümünü kontrol et.",
-    ar: "تم رفض الوصول إلى MIDI. يحتاج Firefox إلى إضافة مساعدة (إذن الموقع) ولا يتعرّف إلا على الأجهزة الموصولة عند تشغيله: صِل لوحة المفاتيح، وأعد تشغيل Firefox بالكامل، وفعّل MIDI، واسمح بالتثبيت. هل رفضت ذلك سابقًا؟ تحقق من الإضافات ← أذونات المواقع."
+    ar: "تم رفض الوصول إلى MIDI. يحتاج Firefox إلى إضافة مساعدة (إذن الموقع) ولا يتعرّف إلا على الأجهزة الموصولة عند تشغيله: صِل لوحة المفاتيح، وأعد تشغيل Firefox بالكامل، وفعّل MIDI، واسمح بالتثبيت. هل رفضت ذلك سابقًا؟ تحقق من الإضافات ← أذونات المواقع.",
+    nl: "MIDI-toegang is geweigerd. Firefox heeft een hulpprogramma (websitetoestemming) nodig en herkent alleen apparaten die bij het opstarten al waren aangesloten: sluit je keyboard aan, start Firefox helemaal opnieuw op, zet MIDI aan en sta de installatie toe. Al geweigerd? Controleer dit bij Add-ons → Websitetoestemmingen."
   },
   "Verbinde mit deinem Keyboard … Erlaube den Zugriff, falls dein Browser nachfragt.": {
     fr: "Connexion à ton clavier … Autorise l’accès si ton navigateur le demande.",
@@ -252,7 +276,8 @@ registerColocatedPhrases({
     uk: "Підключення до синтезатора … Дозволь доступ, якщо браузер запитає.",
     ur: "آپ کے کی بورڈ سے جوڑا جا رہا ہے … اگر براؤزر پوچھے تو اجازت دیں۔",
     tr: "Orguna bağlanılıyor … Tarayıcın sorarsa erişime izin ver.",
-    ar: "جارٍ الاتصال بالكيبورد … اسمح بالوصول إذا طلب المتصفح ذلك."
+    ar: "جارٍ الاتصال بالكيبورد … اسمح بالوصول إذا طلب المتصفح ذلك.",
+    nl: "Verbinden met je keyboard … Sta toegang toe als je browser daarom vraagt."
   },
   "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel oder Bluetooth.": {
     fr: "En attente de ton clavier … Allume-le et connecte-le avec un câble USB ou en Bluetooth.",
@@ -262,7 +287,8 @@ registerColocatedPhrases({
     uk: "Очікування синтезатора … Увімкни його й підключи USB-кабелем або через Bluetooth.",
     ur: "آپ کے کی بورڈ کا انتظار … اسے آن کریں اور USB کیبل یا بلوٹوتھ سے جوڑیں۔",
     tr: "Orgun bekleniyor … Onu aç ve USB kablosuyla ya da Bluetooth ile bağla.",
-    ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB أو عبر بلوتوث."
+    ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB أو عبر بلوتوث.",
+    nl: "Wachten op je keyboard … Zet het aan en verbind het via USB-kabel of Bluetooth."
   },
   "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel – oder kopple es in den Bluetooth-Einstellungen deines Geräts.": {
     fr: "En attente de ton clavier … Allume-le et connecte-le avec un câble USB – ou associe-le dans les réglages Bluetooth de ton appareil.",
@@ -272,7 +298,8 @@ registerColocatedPhrases({
     uk: "Очікування синтезатора … Увімкни його й підключи USB-кабелем – або спари його в налаштуваннях Bluetooth пристрою.",
     ur: "آپ کے کی بورڈ کا انتظار … اسے آن کریں اور USB کیبل سے جوڑیں – یا اپنے آلے کی بلوٹوتھ سیٹنگز میں اسے پیئر کریں۔",
     tr: "Orgun bekleniyor … Onu aç ve USB kablosuyla bağla – ya da cihazının Bluetooth ayarlarında eşleştir.",
-    ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB – أو اقرنه من إعدادات البلوتوث في جهازك."
+    ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB – أو اقرنه من إعدادات البلوتوث في جهازك.",
+    nl: "Wachten op je keyboard … Zet het aan en verbind het via USB-kabel – of koppel het in de Bluetooth-instellingen van je apparaat."
   },
   "Verbunden: {name}": {
     fr: "Connecté : {name}",
@@ -282,7 +309,8 @@ registerColocatedPhrases({
     uk: "Підключено: {name}",
     ur: "منسلک: {name}",
     tr: "Bağlı: {name}",
-    ar: "متصل: {name}"
+    ar: "متصل: {name}",
+    nl: "Verbonden: {name}"
   },
   "{n} Keyboards verbunden": {
     fr: "{n} claviers connectés",
@@ -292,7 +320,8 @@ registerColocatedPhrases({
     uk: "Підключено синтезаторів: {n}",
     ur: "{n} کی بورڈ جڑے ہیں",
     tr: "{n} org bağlı",
-    ar: "عدد الكيبوردات المتصلة: {n}"
+    ar: "عدد الكيبوردات المتصلة: {n}",
+    nl: "{n} keyboards verbonden"
   },
   "● Empfangen: {note} (Anschlag {vel}) • {dev}": {
     fr: "● Reçu : {note} (vél. {vel}) • {dev}",
@@ -302,7 +331,8 @@ registerColocatedPhrases({
     uk: "● Отримано: {note} (сила {vel}) • {dev}",
     ur: "● موصول: {note} (شدت {vel}) • {dev}",
     tr: "● Alındı: {note} (hız {vel}) • {dev}",
-    ar: "● تم الاستلام: {note} (قوة {vel}) • {dev}"
+    ar: "● تم الاستلام: {note} (قوة {vel}) • {dev}",
+    nl: "● Ontvangen: {note} (aanslag {vel}) • {dev}"
   },
   "Alle verbundenen Geräte": {
     fr: "Tous les appareils connectés",
@@ -312,7 +342,8 @@ registerColocatedPhrases({
     uk: "Усі підключені пристрої",
     ur: "تمام منسلک آلات",
     tr: "Tüm bağlı cihazlar",
-    ar: "جميع الأجهزة المتصلة"
+    ar: "جميع الأجهزة المتصلة",
+    nl: "Alle verbonden apparaten"
   },
   "Suche stoppen": {
     fr: "Arrêter la recherche",
@@ -322,7 +353,8 @@ registerColocatedPhrases({
     uk: "Зупинити пошук",
     ur: "تلاش روکیں",
     tr: "Aramayı durdur",
-    ar: "إيقاف البحث"
+    ar: "إيقاف البحث",
+    nl: "Zoeken stoppen"
   },
   "Keyboard per Bluetooth suchen": {
     fr: "Rechercher un clavier Bluetooth",
@@ -332,7 +364,8 @@ registerColocatedPhrases({
     uk: "Знайти синтезатор через Bluetooth",
     ur: "بلوٹوتھ سے کی بورڈ تلاش کریں",
     tr: "Bluetooth ile org ara",
-    ar: "البحث عن كيبورد عبر بلوتوث"
+    ar: "البحث عن كيبورد عبر بلوتوث",
+    nl: "Keyboard via Bluetooth zoeken"
   },
   "Verbinden": {
     fr: "Connecter",
@@ -342,7 +375,8 @@ registerColocatedPhrases({
     uk: "Підключити",
     ur: "جوڑیں",
     tr: "Bağlan",
-    ar: "اتصال"
+    ar: "اتصال",
+    nl: "Verbinden"
   },
   "Drück zum Testen eine Taste auf deinem Keyboard …": {
     fr: "Appuie sur une touche de ton clavier pour tester …",
@@ -352,7 +386,8 @@ registerColocatedPhrases({
     uk: "Натисни клавішу на синтезаторі для перевірки …",
     ur: "جانچ کے لیے اپنے کی بورڈ کی کوئی کلید دبائیں …",
     tr: "Denemek için orgunda bir tuşa bas …",
-    ar: "اضغط مفتاحًا على الكيبورد للتجربة …"
+    ar: "اضغط مفتاحًا على الكيبورد للتجربة …",
+    nl: "Druk om te testen een toets in op je keyboard …"
   },
   "Kein Keyboard": {
     fr: "Pas de clavier",
@@ -362,7 +397,8 @@ registerColocatedPhrases({
     uk: "Немає синтезатора",
     ur: "کی بورڈ نہیں",
     tr: "Org yok",
-    ar: "لا يوجد كيبورد"
+    ar: "لا يوجد كيبورد",
+    nl: "Geen keyboard"
   },
   "{n} Geräte": {
     fr: "{n} appareils",
@@ -372,7 +408,8 @@ registerColocatedPhrases({
     uk: "{n} пристрої",
     ur: "{n} آلات",
     tr: "{n} cihaz",
-    ar: "{n} أجهزة"
+    ar: "{n} أجهزة",
+    nl: "{n} apparaten"
   },
   "Kein Gerät verbunden": {
     fr: "Aucun appareil connecté",
@@ -382,7 +419,8 @@ registerColocatedPhrases({
     uk: "Пристрій не підключено",
     ur: "کوئی آلہ منسلک نہیں",
     tr: "Bağlı cihaz yok",
-    ar: "لا يوجد جهاز متصل"
+    ar: "لا يوجد جهاز متصل",
+    nl: "Geen apparaat verbonden"
   },
   "Keyboard:": {
     fr: "Clavier :",
@@ -392,7 +430,8 @@ registerColocatedPhrases({
     uk: "Синтезатор:",
     ur: "کی بورڈ:",
     tr: "Org:",
-    ar: "الكيبورد:"
+    ar: "الكيبورد:",
+    nl: "Keyboard:"
   },
   "App-Klang: Ein": {
     fr: "Son de l’app : Activé",
@@ -402,7 +441,8 @@ registerColocatedPhrases({
     uk: "Звук застосунку: Увімк.",
     ur: "ایپ آواز: آن",
     tr: "Uygulama sesi: Açık",
-    ar: "صوت التطبيق: تشغيل"
+    ar: "صوت التطبيق: تشغيل",
+    nl: "App-geluid: Aan"
   },
   "App-Klang: Aus": {
     fr: "Son de l’app : Désactivé",
@@ -412,7 +452,8 @@ registerColocatedPhrases({
     uk: "Звук застосунку: Вимк.",
     ur: "ایپ آواز: بند",
     tr: "Uygulama sesi: Kapalı",
-    ar: "صوت التطبيق: إيقاف"
+    ar: "صوت التطبيق: إيقاف",
+    nl: "App-geluid: Uit"
   },
   "Oktave: Exakt": {
     fr: "Octave : Exacte",
@@ -422,7 +463,8 @@ registerColocatedPhrases({
     uk: "Октава: Точна",
     ur: "اوکٹیو: عین",
     tr: "Oktav: Tam",
-    ar: "الأوكتاف: دقيق"
+    ar: "الأوكتاف: دقيق",
+    nl: "Octaaf: Exact"
   },
   "Oktave: Tolerant": {
     fr: "Octave : Libre",
@@ -432,7 +474,8 @@ registerColocatedPhrases({
     uk: "Октава: Довільна",
     ur: "اوکٹیو: لچکدار",
     tr: "Oktav: Serbest",
-    ar: "الأوكتاف: مرن"
+    ar: "الأوكتاف: مرن",
+    nl: "Octaaf: Vrij"
   },
   "Einstellungen …": {
     fr: "Réglages …",
@@ -442,7 +485,8 @@ registerColocatedPhrases({
     uk: "Налаштування …",
     ur: "ترتیبات …",
     tr: "Ayarlar …",
-    ar: "الإعدادات …"
+    ar: "الإعدادات …",
+    nl: "Instellingen …"
   },
   "Akkorde greifen": {
     fr: "Jouer des accords",
@@ -452,7 +496,8 @@ registerColocatedPhrases({
     uk: "Грай акорди",
     ur: "کارڈز بجائیں",
     tr: "Akorları çal",
-    ar: "اعزف الكوردات"
+    ar: "اعزف الكوردات",
+    nl: "Akkoorden spelen"
   },
   "Tonleitern & Modi spielen": {
     fr: "Jouer gammes et modes",
@@ -462,7 +507,8 @@ registerColocatedPhrases({
     uk: "Грай гами та лади",
     ur: "اسکیلز اور موڈز بجائیں",
     tr: "Gam ve modları çal",
-    ar: "اعزف السلالم والمقامات"
+    ar: "اعزف السلالم والمقامات",
+    nl: "Toonladders & modi spelen"
   },
   "Intervalle spielen": {
     fr: "Jouer les intervalles",
@@ -472,7 +518,8 @@ registerColocatedPhrases({
     uk: "Грай інтервали",
     ur: "وقفے بجائیں",
     tr: "Aralıkları çal",
-    ar: "اعزف الفواصل"
+    ar: "اعزف الفواصل",
+    nl: "Intervallen spelen"
   },
   "Alle Dreiklänge": {
     fr: "Toutes les triades",
@@ -482,7 +529,8 @@ registerColocatedPhrases({
     uk: "Усі тризвуки",
     ur: "تمام تین سُری کارڈز",
     tr: "Tüm üçlü akorlar",
-    ar: "جميع الكوردات الثلاثية"
+    ar: "جميع الكوردات الثلاثية",
+    nl: "Alle drieklanken"
   },
   "Vierklänge (Sept)": {
     fr: "Accords de 7e",
@@ -492,7 +540,8 @@ registerColocatedPhrases({
     uk: "Септакорди",
     ur: "ساتویں کارڈز",
     tr: "Yedili akorlar",
-    ar: "الكوردات الرباعية (السابعة)"
+    ar: "الكوردات الرباعية (السابعة)",
+    nl: "Septiemakkoorden"
   },
   "7 Kirchentonarten": {
     fr: "Les 7 modes",
@@ -502,7 +551,8 @@ registerColocatedPhrases({
     uk: "7 церковних ладів",
     ur: "تمام 7 موڈز",
     tr: "7 kilise modu",
-    ar: "المقامات الكنسية السبعة"
+    ar: "المقامات الكنسية السبعة",
+    nl: "7 kerktoonladders"
   },
   "Erweitert (+ Pent./Harm.)": {
     fr: "Avancé (+ pent./harm.)",
@@ -512,7 +562,8 @@ registerColocatedPhrases({
     uk: "Розширені (+ пент./гарм.)",
     ur: "توسیعی (+ پینٹاٹونک/ہارمونک)",
     tr: "Genişletilmiş (+ pent./harm.)",
-    ar: "موسّع (+ خماسي/هارموني)"
+    ar: "موسّع (+ خماسي/هارموني)",
+    nl: "Uitgebreid (+ pent./harm.)"
   },
   "SAUBER GESPIELT!": {
     fr: "BIEN JOUÉ !",
@@ -522,7 +573,8 @@ registerColocatedPhrases({
     uk: "ЧУДОВО ЗІГРАНО!",
     ur: "عمدہ بجایا!",
     tr: "HARİKA ÇALDIN!",
-    ar: "عزف متقن!"
+    ar: "عزف متقن!",
+    nl: "NETJES GESPEELD!"
   },
   "zu hoch": {
     fr: "trop haut",
@@ -532,7 +584,8 @@ registerColocatedPhrases({
     uk: "занадто високо",
     ur: "زیادہ اونچا",
     tr: "fazla tiz",
-    ar: "أعلى من المطلوب"
+    ar: "أعلى من المطلوب",
+    nl: "te hoog"
   },
   "zu tief": {
     fr: "trop bas",
@@ -542,7 +595,8 @@ registerColocatedPhrases({
     uk: "занадто низько",
     ur: "زیادہ نیچا",
     tr: "fazla pes",
-    ar: "أخفض من المطلوب"
+    ar: "أخفض من المطلوب",
+    nl: "te laag"
   },
   "Gesucht: {dir} ab {root}": {
     fr: "Cible : {dir} depuis {root}",
@@ -552,7 +606,8 @@ registerColocatedPhrases({
     uk: "Ціль: {dir} від {root}",
     ur: "ہدف: {root} سے {dir}",
     tr: "Hedef: {root} notasından {dir}",
-    ar: "الهدف: {dir} من {root}"
+    ar: "الهدف: {dir} من {root}",
+    nl: "Gevraagd: {dir} vanaf {root}"
   },
   "Gesucht: {name} {arrow} ab {root}": {
     fr: "Cible : {name} {arrow} depuis {root}",
@@ -562,7 +617,8 @@ registerColocatedPhrases({
     uk: "Ціль: {name} {arrow} від {root}",
     ur: "ہدف: {root} سے {name} {arrow}",
     tr: "Hedef: {root} notasından {name} {arrow}",
-    ar: "الهدف: {name} {arrow} من {root}"
+    ar: "الهدف: {name} {arrow} من {root}",
+    nl: "Gevraagd: {name} {arrow} vanaf {root}"
   },
   "BASSTON PRÜFEN": {
     fr: "VÉRIFIE LA BASSE",
@@ -572,7 +628,8 @@ registerColocatedPhrases({
     uk: "ПЕРЕВІР БАС",
     ur: "بیس نوٹ چیک کریں",
     tr: "BAS NOTASINI KONTROL ET",
-    ar: "تحقّق من نغمة الباص"
+    ar: "تحقّق من نغمة الباص",
+    nl: "CONTROLEER DE BASNOOT"
   },
   "Richtige Töne, aber für {inv} muss {bass} ganz unten liegen!": {
     fr: "Bonnes notes, mais pour {inv} la note la plus grave doit être {bass} !",
@@ -582,7 +639,8 @@ registerColocatedPhrases({
     uk: "Правильні ноти, але для {inv} найнижчою має бути {bass}!",
     ur: "سُر درست ہیں، لیکن {inv} کے لیے سب سے نیچے {bass} ہونا چاہیے!",
     tr: "Notalar doğru ama {inv} için en altta {bass} olmalı!",
-    ar: "النغمات صحيحة، لكن في {inv} يجب أن تكون {bass} هي الأخفض!"
+    ar: "النغمات صحيحة، لكن في {inv} يجب أن تكون {bass} هي الأخفض!",
+    nl: "Juiste tonen, maar voor {inv} moet {bass} helemaal onderaan liggen!"
   },
   "Gesucht: {chord} – probiere es nochmal!": {
     fr: "Cible : {chord} – essaie encore !",
@@ -592,7 +650,8 @@ registerColocatedPhrases({
     uk: "Ціль: {chord} – спробуй ще раз!",
     ur: "ہدف: {chord} – دوبارہ کوشش کریں!",
     tr: "Hedef: {chord} – tekrar dene!",
-    ar: "الهدف: {chord} – حاول مرة أخرى!"
+    ar: "الهدف: {chord} – حاول مرة أخرى!",
+    nl: "Gevraagd: {chord} – probeer het opnieuw!"
   },
   "TON {n} VON {tot}": {
     fr: "NOTE {n} SUR {tot}",
@@ -602,7 +661,8 @@ registerColocatedPhrases({
     uk: "НОТА {n} З {tot}",
     ur: "سُر {n} از {tot}",
     tr: "{tot} NOTADAN {n}.",
-    ar: "النغمة {n} من {tot}"
+    ar: "النغمة {n} من {tot}",
+    nl: "NOOT {n} VAN {tot}"
   },
   "Weiter aufwärts zum nächsten Ton!": {
     fr: "Continue en montant vers la note suivante !",
@@ -612,7 +672,8 @@ registerColocatedPhrases({
     uk: "Продовжуй угору до наступної ноти!",
     ur: "اگلے سُر کی طرف اوپر بڑھیں!",
     tr: "Bir sonraki notaya doğru yukarı devam et!",
-    ar: "واصل الصعود إلى النغمة التالية!"
+    ar: "واصل الصعود إلى النغمة التالية!",
+    nl: "Verder omhoog naar de volgende noot!"
   },
   "Spiele den nächsten Ton aufwärts ({note}).": {
     fr: "Joue la note suivante en montant ({note}).",
@@ -622,7 +683,8 @@ registerColocatedPhrases({
     uk: "Зіграй наступну ноту вгору ({note}).",
     ur: "اگلا سُر اوپر کی طرف بجائیں ({note})۔",
     tr: "Yukarı doğru bir sonraki notayı çal ({note}).",
-    ar: "اعزف النغمة التالية صعودًا ({note})."
+    ar: "اعزف النغمة التالية صعودًا ({note}).",
+    nl: "Speel de volgende noot omhoog ({note})."
   },
   "Starte auf dem Grundton {root}!": {
     fr: "Commence sur la tonique {root} !",
@@ -632,7 +694,8 @@ registerColocatedPhrases({
     uk: "Почни з тоніки {root}!",
     ur: "بنیادی سُر {root} سے شروع کریں!",
     tr: "{root} kök notasından başla!",
-    ar: "ابدأ بنغمة الأساس {root}!"
+    ar: "ابدأ بنغمة الأساس {root}!",
+    nl: "Begin op de grondtoon {root}!"
   },
   "Prüfe den Halbton-/Ganztonschritt und probiere diesen Ton nochmal.": {
     fr: "Vérifie le demi-ton ou le ton et réessaie cette note.",
@@ -642,7 +705,8 @@ registerColocatedPhrases({
     uk: "Перевір півтон або цілий тон і спробуй цю ноту ще раз.",
     ur: "نصف یا مکمل سُر کا فاصلہ چیک کریں اور یہ سُر دوبارہ آزمائیں۔",
     tr: "Yarım/tam ses adımını kontrol et ve bu notayı tekrar dene.",
-    ar: "تحقّق من خطوة نصف الدرجة أو الدرجة الكاملة وجرّب هذه النغمة مجددًا."
+    ar: "تحقّق من خطوة نصف الدرجة أو الدرجة الكاملة وجرّب هذه النغمة مجددًا.",
+    nl: "Controleer de halve of hele toonsafstand en probeer deze noot opnieuw."
   },
   "Starte auf {root} und spiele alle {n} Töne aufwärts.": {
     fr: "Commence sur {root} et joue les {n} notes en montant.",
@@ -652,7 +716,8 @@ registerColocatedPhrases({
     uk: "Почни з {root} і зіграй усі {n} нот угору.",
     ur: "{root} سے شروع کریں اور تمام {n} سُر اوپر کی طرف بجائیں۔",
     tr: "{root} ile başla ve tüm {n} notayı yukarı doğru çal.",
-    ar: "ابدأ من {root} واعزف جميع النغمات الـ {n} صعودًا."
+    ar: "ابدأ من {root} واعزف جميع النغمات الـ {n} صعودًا.",
+    nl: "Begin op {root} en speel alle {n} noten stijgend."
   },
   "Warte auf dein Keyboard …": {
     fr: "En attente de ton clavier …",
@@ -662,7 +727,8 @@ registerColocatedPhrases({
     uk: "Очікування синтезатора …",
     ur: "آپ کے کی بورڈ کا انتظار …",
     tr: "Orgun bekleniyor …",
-    ar: "في انتظار الكيبورد …"
+    ar: "في انتظار الكيبورد …",
+    nl: "Wachten op je keyboard …"
   },
   "Keyboard verbinden …": {
     fr: "Connecter le clavier …",
@@ -672,7 +738,8 @@ registerColocatedPhrases({
     uk: "Підключити синтезатор …",
     ur: "کی بورڈ جوڑیں …",
     tr: "Org bağla …",
-    ar: "وصّل الكيبورد …"
+    ar: "وصّل الكيبورد …",
+    nl: "Keyboard verbinden …"
   },
   "Zuletzt: {note}": {
     fr: "Dernière : {note}",
@@ -682,7 +749,8 @@ registerColocatedPhrases({
     uk: "Остання: {note}",
     ur: "آخری: {note}",
     tr: "Son: {note}",
-    ar: "الأخيرة: {note}"
+    ar: "الأخيرة: {note}",
+    nl: "Laatste: {note}"
   },
   "Warte auf Taste …": {
     fr: "En attente d’une touche …",
@@ -692,7 +760,8 @@ registerColocatedPhrases({
     uk: "Очікування натискання …",
     ur: "بٹن کا انتظار …",
     tr: "Tuş bekleniyor …",
-    ar: "بانتظار الضغط على مفتاح …"
+    ar: "بانتظار الضغط على مفتاح …",
+    nl: "Wachten op toets …"
   },
   "Greife den Akkord …": {
     fr: "Joue l’accord …",
@@ -702,7 +771,8 @@ registerColocatedPhrases({
     uk: "Зіграй акорд …",
     ur: "کارڈ بجائیں …",
     tr: "Akoru bas …",
-    ar: "اعزف الكورد …"
+    ar: "اعزف الكورد …",
+    nl: "Speel het akkoord …"
   },
   "Lösung": {
     fr: "Solution",
@@ -712,7 +782,8 @@ registerColocatedPhrases({
     uk: "Розв’язок",
     ur: "حل",
     tr: "Çözüm",
-    ar: "الحل"
+    ar: "الحل",
+    nl: "Oplossing"
   },
   "Weiter": {
     fr: "Suivant",
@@ -722,7 +793,8 @@ registerColocatedPhrases({
     uk: "Далі",
     ur: "اگلا",
     tr: "İleri",
-    ar: "التالي"
+    ar: "التالي",
+    nl: "Volgende"
   },
   "Tonleiter aufwärts": {
     fr: "Gamme ascendante",
@@ -732,7 +804,8 @@ registerColocatedPhrases({
     uk: "Гама вгору",
     ur: "چڑھتا اسکیل",
     tr: "Çıkıcı gam",
-    ar: "سلم صاعد"
+    ar: "سلم صاعد",
+    nl: "Stijgende toonladder"
   },
   "Stufe 1: Dur &amp; Moll": {
     fr: "Niveau 1 : Majeur &amp; mineur",
@@ -742,7 +815,8 @@ registerColocatedPhrases({
     uk: "Рівень 1: Мажор і мінор",
     ur: "درجہ 1: میجر اور مائنر",
     tr: "Seviye 1: Majör ve minör",
-    ar: "المستوى 1: كبير وصغير"
+    ar: "المستوى 1: كبير وصغير",
+    nl: "Niveau 1: Majeur &amp; mineur"
   },
   "Dur- &amp; Moll-Dreiklänge in leichten Tonarten": {
     fr: "Triades majeures et mineures dans des tonalités simples",
@@ -752,7 +826,8 @@ registerColocatedPhrases({
     uk: "Мажорні та мінорні тризвуки в простих тональностях",
     ur: "آسان سُروں میں میجر اور مائنر تین سُری کارڈز",
     tr: "Kolay tonlarda majör ve minör üçlü akorlar",
-    ar: "كوردات ثلاثية كبيرة وصغيرة في مقامات سهلة"
+    ar: "كوردات ثلاثية كبيرة وصغيرة في مقامات سهلة",
+    nl: "Majeur- &amp; mineurdrieklanken in makkelijke toonsoorten"
   },
   "Stufe 2: Alle Dreiklänge": {
     fr: "Niveau 2 : Toutes les triades",
@@ -762,7 +837,8 @@ registerColocatedPhrases({
     uk: "Рівень 2: Усі тризвуки",
     ur: "درجہ 2: تمام تین سُری کارڈز",
     tr: "Seviye 2: Tüm üçlü akorlar",
-    ar: "المستوى 2: جميع الثلاثيات"
+    ar: "المستوى 2: جميع الثلاثيات",
+    nl: "Niveau 2: Alle drieklanken"
   },
   "Dur, Moll, Vermindert &amp; Übermäßig in allen 12 Tonarten": {
     fr: "Majeur, mineur, diminué et augmenté dans les 12 tonalités",
@@ -772,7 +848,8 @@ registerColocatedPhrases({
     uk: "Мажор, мінор, зменшений і збільшений в усіх 12 тональностях",
     ur: "تمام 12 ٹونز میں میجر، مائنر، ڈمنشڈ اور آگمینٹڈ",
     tr: "Tüm 12 tonda majör, minör, eksiltilmiş ve artırılmış",
-    ar: "كبير وصغير وناقص وزائد في جميع المفاتيح الـ 12"
+    ar: "كبير وصغير وناقص وزائد في جميع المفاتيح الـ 12",
+    nl: "Majeur, mineur, verminderd &amp; overmatig in alle 12 toonsoorten"
   },
   "Stufe 3: Umkehrungen": {
     fr: "Niveau 3 : Renversements",
@@ -792,7 +869,8 @@ registerColocatedPhrases({
     uk: "Основний вигляд, 1-ше та 2-ге обернення – перевіряється бас!",
     ur: "بنیادی، پہلی اور دوسری انورژن – بیس نوٹ چیک کیا جاتا ہے!",
     tr: "Kök konum, 1. ve 2. çevrim – bas notası kontrol edilir!",
-    ar: "الوضع الأساسي والانقلاب الأول والثاني – يتم التحقق من نغمة الباص!"
+    ar: "الوضع الأساسي والانقلاب الأول والثاني – يتم التحقق من نغمة الباص!",
+    nl: "Grondligging, 1e &amp; 2e omkering – bastoon wordt gecontroleerd!"
   },
   "Stufe 4: Vierklänge (Sept)": {
     fr: "Niveau 4 : Accords de 7e",
@@ -802,7 +880,8 @@ registerColocatedPhrases({
     uk: "Рівень 4: Септакорди",
     ur: "درجہ 4: ساتویں کارڈز",
     tr: "Seviye 4: Yedili akorlar",
-    ar: "المستوى 4: الكوردات الرباعية"
+    ar: "المستوى 4: الكوردات الرباعية",
+    nl: "Niveau 4: Vierklanken (septiem)"
   },
   "4. Tonleitern &amp; Modi spielen": {
     fr: "4. Jouer gammes &amp; modes",
@@ -812,7 +891,8 @@ registerColocatedPhrases({
     uk: "4. Грай гами та лади",
     ur: "4. اسکیلز اور موڈز بجائیں",
     tr: "4. Gam ve modları çal",
-    ar: "4. عزف السلالم والمقامات"
+    ar: "4. عزف السلالم والمقامات",
+    nl: "4. Toonladders &amp; modi spelen"
   },
   "Ionisch &amp; Äolisch über leichte Grundtöne": {
     fr: "Ionien et éolien sur des toniques simples",
@@ -822,7 +902,8 @@ registerColocatedPhrases({
     uk: "Іонійський та еолійський від простих тонік",
     ur: "آسان بنیادی سُروں پر آئونین اور ایولین",
     tr: "Kolay kök notalarda İyon ve Eol",
-    ar: "الأيوني والإيولي على نغمات أساس سهلة"
+    ar: "الأيوني والإيولي على نغمات أساس سهلة",
+    nl: "Ionisch &amp; Eolisch op eenvoudige grondtonen"
   },
   "Stufe 2: 7 Kirchentonarten": {
     fr: "Niveau 2 : Les 7 modes",
@@ -832,7 +913,8 @@ registerColocatedPhrases({
     uk: "Рівень 2: 7 церковних ладів",
     ur: "درجہ 2: تمام 7 موڈز",
     tr: "Seviye 2: 7 kilise modu",
-    ar: "المستوى 2: المقامات السبعة"
+    ar: "المستوى 2: المقامات السبعة",
+    nl: "Niveau 2: 7 kerktoonladders"
   },
   "Ionisch, Dorisch, Phrygisch, Lydisch, Mixolydisch, Äolisch, Lokrisch": {
     fr: "Ionien, dorien, phrygien, lydien, mixolydien, éolien, locrien",
@@ -842,7 +924,8 @@ registerColocatedPhrases({
     uk: "Іонійський, дорійський, фригійський, лідійський, міксолідійський, еолійський, локрійський",
     ur: "آئونین، ڈورین، فریجین، لیڈین، مکسولیڈین، ایولین، لوکرین",
     tr: "İyon, Doryen, Frigyen, Lidyen, Miksolidyen, Eol, Lokriyen",
-    ar: "أيوني، دوري، فريجي، ليدي، مكسوليدي، إيولي، لوكري"
+    ar: "أيوني، دوري، فريجي، ليدي، مكسوليدي، إيولي، لوكري",
+    nl: "Ionisch, Dorisch, Frygisch, Lydisch, Mixolydisch, Eolisch, Lokrisch"
   },
   "Stufe 3: Erweitert &amp; alle 12 Tonarten": {
     fr: "Niveau 3 : Avancé &amp; 12 tonalités",
@@ -852,7 +935,8 @@ registerColocatedPhrases({
     uk: "Рівень 3: Розширені та всі 12 тональностей",
     ur: "درجہ 3: توسیعی اور تمام 12 ٹونز",
     tr: "Seviye 3: Genişletilmiş ve 12 ton",
-    ar: "المستوى 3: موسّع وجميع المفاتيح الـ 12"
+    ar: "المستوى 3: موسّع وجميع المفاتيح الـ 12",
+    nl: "Niveau 3: Uitgebreid &amp; alle 12 toonsoorten"
   },
   "+ Harmonisch/Melodisch Moll &amp; Pentatonik": {
     fr: "+ Mineur harmonique/mélodique et pentatonique",
@@ -862,7 +946,8 @@ registerColocatedPhrases({
     uk: "+ Гармонічний/мелодичний мінор і пентатоніка",
     ur: "+ ہارمونک/میلوڈک مائنر اور پینٹاٹونک",
     tr: "+ Armonik/melodik minör ve pentatonik",
-    ar: "+ صغير هارموني/ميلودي وخماسي"
+    ar: "+ صغير هارموني/ميلودي وخماسي",
+    nl: "+ Harmonisch/melodisch mineur &amp; pentatonisch"
   },
   "Greife den Akkord auf deinem Keyboard:": {
     fr: "Joue l’accord sur ton clavier :",
@@ -872,7 +957,8 @@ registerColocatedPhrases({
     uk: "Зіграй акорд на синтезаторі:",
     ur: "اپنے کی بورڈ پر کارڈ بجائیں:",
     tr: "Akoru orgunda çal:",
-    ar: "اعزف الكورد على الكيبورد:"
+    ar: "اعزف الكورد على الكيبورد:",
+    nl: "Speel het akkoord op je keyboard:"
   },
   "Spiele die Tonleiter aufwärts auf deinem Keyboard:": {
     fr: "Joue la gamme en montant sur ton clavier :",
@@ -882,7 +968,8 @@ registerColocatedPhrases({
     uk: "Зіграй гаму вгору на синтезаторі:",
     ur: "اپنے کی بورڈ پر اسکیل اوپر کی طرف بجائیں:",
     tr: "Gamı orgunda yukarı doğru çal:",
-    ar: "اعزف السلم صعودًا على الكيبورد:"
+    ar: "اعزف السلم صعودًا على الكيبورد:",
+    nl: "Speel de toonladder stijgend op je keyboard:"
   },
   "Spiele das gesuchte Intervall auf deinem Keyboard:": {
     fr: "Joue l’intervalle demandé sur ton clavier :",
@@ -892,7 +979,8 @@ registerColocatedPhrases({
     uk: "Зіграй потрібний інтервал на синтезаторі:",
     ur: "اپنے کی بورڈ پر مطلوبہ وقفہ بجائیں:",
     tr: "İstenen aralığı orgunda çal:",
-    ar: "اعزف الفاصل المطلوب على الكيبورد:"
+    ar: "اعزف الفاصل المطلوب على الكيبورد:",
+    nl: "Speel het gevraagde interval op je keyboard:"
   },
   "Spiele auf dem Keyboard": {
     fr: "Joue au clavier",
@@ -902,7 +990,8 @@ registerColocatedPhrases({
     uk: "Грай на синтезаторі",
     ur: "کی بورڈ پر بجائیں",
     tr: "Orgda çal",
-    ar: "اعزف على الكيبورد"
+    ar: "اعزف على الكيبورد",
+    nl: "Speel op je keyboard"
   },
   "Major 7": {
     fr: "Majeur 7",
@@ -982,7 +1071,8 @@ registerColocatedPhrases({
     uk: "Басовий звук",
     ur: "باس سُر",
     tr: "Bas notası",
-    ar: "نغمة الباص"
+    ar: "نغمة الباص",
+    nl: "Basnoot"
   },
   "Basston anspielen": {
     fr: "Jouer la note de basse",
@@ -992,7 +1082,8 @@ registerColocatedPhrases({
     uk: "Зіграти басовий звук",
     ur: "باس سُر بجائیں",
     tr: "Bas notasını çal",
-    ar: "عزف نغمة الباص"
+    ar: "عزف نغمة الباص",
+    nl: "Speel de bastoon"
   },
   "Greife den Akkord auf der Klaviatur:": {
     fr: "Joue l’accord sur le clavier :",
@@ -1002,7 +1093,8 @@ registerColocatedPhrases({
     uk: "Зіграй акорд на клавіатурі:",
     ur: "کی بورڈ پر کورڈ بجائیں:",
     tr: "Akoru klavyede çal:",
-    ar: "اعزف الوتر على لوحة المفاتيح:"
+    ar: "اعزف الوتر على لوحة المفاتيح:",
+    nl: "Speel het akkoord op het klavier:"
   },
   "Spiele die Tonleiter aufwärts auf der Klaviatur:": {
     fr: "Joue la gamme en montant sur le clavier :",
@@ -1012,7 +1104,8 @@ registerColocatedPhrases({
     uk: "Зіграй гаму вгору на клавіатурі:",
     ur: "کی بورڈ پر اسکیل اوپر کی طرف بجائیں:",
     tr: "Diziyi klavyede yukarı doğru çal:",
-    ar: "اعزف السلم صعودًا على لوحة المفاتيح:"
+    ar: "اعزف السلم صعودًا على لوحة المفاتيح:",
+    nl: "Speel de toonladder stijgend op het klavier:"
   },
   "Spiele das gesuchte Intervall auf der Klaviatur:": {
     fr: "Joue l’intervalle demandé sur le clavier :",
@@ -1022,7 +1115,8 @@ registerColocatedPhrases({
     uk: "Зіграй потрібний інтервал на клавіатурі:",
     ur: "کی بورڈ پر مطلوبہ وقفہ بجائیں:",
     tr: "İstenen aralığı klavyede çal:",
-    ar: "اعزف المسافة المطلوبة على لوحة المفاتيح:"
+    ar: "اعزف المسافة المطلوبة على لوحة المفاتيح:",
+    nl: "Speel het gevraagde interval op het klavier:"
   },
   "Tippe alle Akkordtöne an – nochmal tippen hebt die Auswahl auf.": {
     fr: "Touche toutes les notes de l’accord – touche à nouveau pour désélectionner.",
@@ -1032,7 +1126,8 @@ registerColocatedPhrases({
     uk: "Торкнися всіх звуків акорду – повторний дотик скасовує вибір.",
     ur: "کورڈ کے تمام سُر تھپتھپائیں – دوبارہ تھپتھپانے سے انتخاب ہٹ جاتا ہے۔",
     tr: "Akorun tüm seslerine dokun – tekrar dokunmak seçimi kaldırır.",
-    ar: "المس جميع نغمات الوتر – المس مرة أخرى لإلغاء التحديد."
+    ar: "المس جميع نغمات الوتر – المس مرة أخرى لإلغاء التحديد.",
+    nl: "Tik alle akkoordtonen aan – nog eens tikken maakt de selectie ongedaan."
   },
   "Dein Einsatz": {
     fr: "À toi",
@@ -1042,7 +1137,8 @@ registerColocatedPhrases({
     uk: "Твоя черга",
     ur: "آپ کی باری",
     tr: "Sıra sende",
-    ar: "دورك"
+    ar: "دورك",
+    nl: "Jouw beurt"
   },
   "Tippe den Zielton ab {root} auf der Klaviatur.": {
     fr: "Touche la note cible à partir de {root} sur le clavier.",
@@ -1052,7 +1148,8 @@ registerColocatedPhrases({
     uk: "Торкнися цільового звуку від {root} на клавіатурі.",
     ur: "کی بورڈ پر {root} سے ہدف سُر تھپتھپائیں۔",
     tr: "Klavyede {root} sesinden hedef sese dokun.",
-    ar: "المس النغمة المستهدفة من {root} على لوحة المفاتيح."
+    ar: "المس النغمة المستهدفة من {root} على لوحة المفاتيح.",
+    nl: "Tik de doelnoot vanaf {root} aan op het klavier."
   },
   "Spiele den Zielton ab {root} auf deinem Keyboard.": {
     fr: "Joue la note cible à partir de {root} sur ton clavier.",
@@ -1062,7 +1159,8 @@ registerColocatedPhrases({
     uk: "Зіграй цільовий звук від {root} на своєму синтезаторі.",
     ur: "اپنے کی بورڈ پر {root} سے ہدف سُر بجائیں۔",
     tr: "Orgunda {root} sesinden hedef sesi çal.",
-    ar: "اعزف النغمة المستهدفة من {root} على الكيبورد."
+    ar: "اعزف النغمة المستهدفة من {root} على الكيبورد.",
+    nl: "Speel de doelnoot vanaf {root} op je keyboard."
   },
   "Tippe alle Akkordtöne an.": {
     fr: "Touche toutes les notes de l’accord.",
@@ -1072,7 +1170,8 @@ registerColocatedPhrases({
     uk: "Торкнися всіх звуків акорду.",
     ur: "کورڈ کے تمام سُر تھپتھپائیں۔",
     tr: "Akorun tüm seslerine dokun.",
-    ar: "المس جميع نغمات الوتر."
+    ar: "المس جميع نغمات الوتر.",
+    nl: "Tik alle akkoordtonen aan."
   },
   "Halte alle Akkordtöne gleichzeitig gedrückt.": {
     fr: "Maintiens toutes les notes de l’accord enfoncées en même temps.",
@@ -1082,7 +1181,8 @@ registerColocatedPhrases({
     uk: "Утримуй усі звуки акорду одночасно.",
     ur: "کورڈ کے تمام سُر ایک ساتھ دبائے رکھیں۔",
     tr: "Akorun tüm seslerini aynı anda basılı tut.",
-    ar: "اضغط على جميع نغمات الوتر معًا."
+    ar: "اضغط على جميع نغمات الوتر معًا.",
+    nl: "Houd alle akkoordtonen tegelijk ingedrukt."
   },
   "{bass} muss ganz unten liegen.": {
     fr: "{bass} doit être la note la plus grave.",
@@ -1092,7 +1192,8 @@ registerColocatedPhrases({
     uk: "{bass} має бути найнижчим звуком.",
     ur: "{bass} سب سے نیچا سُر ہونا چاہیے۔",
     tr: "{bass} en alttaki ses olmalı.",
-    ar: "يجب أن تكون {bass} أخفض نغمة."
+    ar: "يجب أن تكون {bass} أخفض نغمة.",
+    nl: "{bass} moet helemaal onderaan liggen."
   },
   "Der Ausgangston erklingt, du spielst das angezeigte Intervall auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.": {
     fr: "La note de départ retentit, tu joues l’intervalle affiché sur ton clavier ou piano numérique – sans instrument, sur le clavier à l’écran.",
@@ -1102,7 +1203,8 @@ registerColocatedPhrases({
     uk: "Звучить вихідний звук, а ти граєш показаний інтервал на синтезаторі чи цифровому піаніно – без інструмента на екранній клавіатурі.",
     ur: "ابتدائی سُر بجتا ہے، آپ دکھایا گیا وقفہ اپنے کی بورڈ یا ڈیجیٹل پیانو پر بجاتے ہیں – ساز کے بغیر اسکرین کی بورڈ پر۔",
     tr: "Başlangıç sesi çalar, gösterilen aralığı orgunda veya dijital piyanonda çalarsın – çalgı yoksa ekran klavyesinde.",
-    ar: "تُعزف نغمة البداية، وتعزف المسافة المعروضة على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة."
+    ar: "تُعزف نغمة البداية، وتعزف المسافة المعروضة على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة.",
+    nl: "De begintoon klinkt, jij speelt het getoonde interval op je keyboard of digitale piano – of zonder instrument op het schermklavier."
   },
   "9 Stufen • Keyboard oder Bildschirm": {
     fr: "9 niveaux • clavier ou écran",
@@ -1112,7 +1214,8 @@ registerColocatedPhrases({
     uk: "9 рівнів • синтезатор або екран",
     ur: "9 درجے • کی بورڈ یا اسکرین",
     tr: "9 seviye • org veya ekran",
-    ar: "9 مستويات • الكيبورد أو الشاشة"
+    ar: "9 مستويات • الكيبورد أو الشاشة",
+    nl: "9 niveaus • Keyboard of scherm"
   },
   "Greife den angezeigten Akkord (inkl. Umkehrungen & Vierklängen) auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.": {
     fr: "Joue l’accord affiché (renversements et accords de septième inclus) sur ton clavier ou piano numérique – sans instrument, sur le clavier à l’écran.",
@@ -1122,7 +1225,8 @@ registerColocatedPhrases({
     uk: "Зіграй показаний акорд (з оберненнями й септакордами) на синтезаторі чи цифровому піаніно – без інструмента на екранній клавіатурі.",
     ur: "دکھایا گیا کورڈ (الٹ پلٹ اور سیونتھ کورڈز سمیت) اپنے کی بورڈ یا ڈیجیٹل پیانو پر بجائیں – ساز کے بغیر اسکرین کی بورڈ پر۔",
     tr: "Gösterilen akoru (çevrimler ve dörtlü akorlar dahil) orgunda veya dijital piyanonda çal – çalgı yoksa ekran klavyesinde.",
-    ar: "اعزف الوتر المعروض (مع الانقلابات والأوتار الرباعية) على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة."
+    ar: "اعزف الوتر المعروض (مع الانقلابات والأوتار الرباعية) على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة.",
+    nl: "Speel het getoonde akkoord (incl. omkeringen & vierklanken) op je keyboard of digitale piano – of zonder instrument op het schermklavier."
   },
   "4 Stufen • Keyboard oder Bildschirm": {
     fr: "4 niveaux • clavier ou écran",
@@ -1132,7 +1236,8 @@ registerColocatedPhrases({
     uk: "4 рівні • синтезатор або екран",
     ur: "4 درجے • کی بورڈ یا اسکرین",
     tr: "4 seviye • org veya ekran",
-    ar: "4 مستويات • الكيبورد أو الشاشة"
+    ar: "4 مستويات • الكيبورد أو الشاشة",
+    nl: "4 niveaus • Keyboard of scherm"
   },
   "Spiele die angezeigte Tonleiter oder Kirchentonart Schritt für Schritt aufwärts – auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.": {
     fr: "Joue la gamme ou le mode affiché note par note en montant – sur ton clavier, ton piano numérique ou le clavier à l’écran.",
@@ -1142,7 +1247,8 @@ registerColocatedPhrases({
     uk: "Зіграй показану гаму чи лад крок за кроком угору – на синтезаторі, цифровому піаніно або екранній клавіатурі.",
     ur: "دکھایا گیا اسکیل یا موڈ قدم بہ قدم اوپر کی طرف بجائیں – اپنے کی بورڈ، ڈیجیٹل پیانو یا اسکرین کی بورڈ پر۔",
     tr: "Gösterilen diziyi veya modu adım adım yukarı doğru çal – orgunda, dijital piyanonda ya da ekran klavyesinde.",
-    ar: "اعزف السلم أو المقام المعروض خطوة بخطوة صعودًا – على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة."
+    ar: "اعزف السلم أو المقام المعروض خطوة بخطوة صعودًا – على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة.",
+    nl: "Speel de getoonde toonladder of kerktoonladder stap voor stap omhoog – op je keyboard, digitale piano of het schermklavier."
   },
   "3 Stufen • Keyboard oder Bildschirm": {
     fr: "3 niveaux • clavier ou écran",
@@ -1152,7 +1258,8 @@ registerColocatedPhrases({
     uk: "3 рівні • синтезатор або екран",
     ur: "3 درجے • کی بورڈ یا اسکرین",
     tr: "3 seviye • org veya ekran",
-    ar: "3 مستويات • الكيبورد أو الشاشة"
+    ar: "3 مستويات • الكيبورد أو الشاشة",
+    nl: "3 niveaus • Keyboard of scherm"
   },
   "{n} Keyboard(s) gefunden": {
     fr: "{n} clavier(s) trouvé(s)",
@@ -1162,7 +1269,8 @@ registerColocatedPhrases({
     uk: "Знайдено синтезаторів: {n}",
     ur: "{n} کی بورڈ ملے",
     tr: "{n} org bulundu",
-    ar: "تم العثور على {n} كيبورد"
+    ar: "تم العثور على {n} كيبورد",
+    nl: "{n} keyboard(s) gevonden"
   },
   "Kein Keyboard gefunden – ist es eingeschaltet und per Kabel oder Bluetooth verbunden?": {
     fr: "Aucun clavier trouvé – est-il allumé et connecté par câble ou Bluetooth ?",
@@ -1172,7 +1280,8 @@ registerColocatedPhrases({
     uk: "Синтезатор не знайдено – чи він увімкнений і підключений кабелем або через Bluetooth?",
     ur: "کوئی کی بورڈ نہیں ملا – کیا یہ آن ہے اور کیبل یا بلوٹوتھ سے جڑا ہے؟",
     tr: "Org bulunamadı – açık mı ve kabloyla ya da Bluetooth ile bağlı mı?",
-    ar: "لم يُعثر على كيبورد – هل هو مشغّل ومتصل بكابل أو عبر بلوتوث؟"
+    ar: "لم يُعثر على كيبورد – هل هو مشغّل ومتصل بكابل أو عبر بلوتوث؟",
+    nl: "Geen keyboard gevonden – staat het aan en is het via kabel of Bluetooth verbonden?"
   },
   "Dein Browser braucht einen kurzen Klick, um dein Keyboard für diese Sitzung freizugeben.": {
     fr: "Ton navigateur a besoin d’un clic pour activer ton clavier pour cette session.",
@@ -1182,7 +1291,8 @@ registerColocatedPhrases({
     uk: "Браузеру потрібен один клік, щоб увімкнути синтезатор для цієї сесії.",
     ur: "اس سیشن کے لیے کی بورڈ فعال کرنے کو آپ کے براؤزر کو ایک کلک درکار ہے۔",
     tr: "Tarayıcının bu oturumda orgunu etkinleştirmesi için kısa bir tıklama gerekiyor.",
-    ar: "يحتاج متصفحك إلى نقرة سريعة لتفعيل الكيبورد لهذه الجلسة."
+    ar: "يحتاج متصفحك إلى نقرة سريعة لتفعيل الكيبورد لهذه الجلسة.",
+    nl: "Je browser heeft een korte klik nodig om je keyboard voor deze sessie vrij te geven."
   },
   "Jetzt verbinden": {
     fr: "Connecter",
@@ -1192,7 +1302,8 @@ registerColocatedPhrases({
     uk: "Підключити",
     ur: "ابھی جوڑیں",
     tr: "Şimdi bağla",
-    ar: "توصيل الآن"
+    ar: "توصيل الآن",
+    nl: "Nu verbinden"
   },
   "Neu suchen": {
     fr: "Actualiser",
@@ -1202,7 +1313,8 @@ registerColocatedPhrases({
     uk: "Оновити",
     ur: "دوبارہ تلاش",
     tr: "Yeniden tara",
-    ar: "إعادة البحث"
+    ar: "إعادة البحث",
+    nl: "Opnieuw zoeken"
   },
   "Über eine lokale Datei (file://) sperrt dieser Browser Web MIDI aus Sicherheitsgründen. Öffne Lauscher über Start-Lauscher.command (http://localhost:8000), über https:// oder öffne lauscher-mobile.html in Chrome/Edge.": {
     fr: "Ce navigateur bloque Web MIDI pour les fichiers locaux (file://). Ouvre Lauscher via Start-Lauscher.command (http://localhost:8000), en https:// ou ouvre lauscher-mobile.html dans Chrome/Edge.",
@@ -1212,7 +1324,8 @@ registerColocatedPhrases({
     uk: "Цей браузер блокує Web MIDI для локальних файлів (file://). Відкрий Lauscher через Start-Lauscher.command (http://localhost:8000), через https:// або відкрий lauscher-mobile.html у Chrome/Edge.",
     ur: "یہ براؤزر مقامی فائلوں (file://) پر Web MIDI کو بند رکھتا ہے۔ Lauscher کو Start-Lauscher.command (http://localhost:8000) یا https:// کے ذریعے کھولیں، یا lauscher-mobile.html کو Chrome/Edge میں کھولیں۔",
     tr: "Bu tarayıcı yerel dosyalarda (file://) Web MIDI’yi engeller. Lauscher’ı Start-Lauscher.command (http://localhost:8000) veya https:// üzerinden aç ya da lauscher-mobile.html dosyasını Chrome/Edge ile aç.",
-    ar: "يحظر هذا المتصفح Web MIDI للملفات المحلية (file://). افتح Lauscher عبر Start-Lauscher.command (http://localhost:8000) أو عبر https:// أو افتح lauscher-mobile.html في Chrome/Edge."
+    ar: "يحظر هذا المتصفح Web MIDI للملفات المحلية (file://). افتح Lauscher عبر Start-Lauscher.command (http://localhost:8000) أو عبر https:// أو افتح lauscher-mobile.html في Chrome/Edge.",
+    nl: "Via een lokaal bestand (file://) blokkeert deze browser Web MIDI om veiligheidsredenen. Open Lauscher via Start-Lauscher.command (http://localhost:8000), via https:// of open lauscher-mobile.html in Chrome/Edge."
   },
   "Web MIDI braucht eine sichere Verbindung (https:// oder localhost). Über unverschlüsseltes http:// sperrt der Browser den MIDI-Zugriff.": {
     fr: "Web MIDI nécessite une connexion sécurisée (https:// ou localhost). Le navigateur bloque le MIDI en http:// non chiffré.",
@@ -1222,7 +1335,8 @@ registerColocatedPhrases({
     uk: "Web MIDI потребує захищеного з’єднання (https:// або localhost). Браузер блокує MIDI через незашифрований http://.",
     ur: "Web MIDI کے لیے محفوظ کنکشن (https:// یا localhost) ضروری ہے۔ غیر محفوظ http:// پر براؤزر MIDI تک رسائی روک دیتا ہے۔",
     tr: "Web MIDI güvenli bir bağlantı (https:// veya localhost) gerektirir. Tarayıcı şifresiz http:// üzerinden MIDI erişimini engeller.",
-    ar: "يتطلب Web MIDI اتصالًا آمنًا (https:// أو localhost). يحظر المتصفح الوصول إلى MIDI عبر http:// غير المشفّر."
+    ar: "يتطلب Web MIDI اتصالًا آمنًا (https:// أو localhost). يحظر المتصفح الوصول إلى MIDI عبر http:// غير المشفّر.",
+    nl: "Web MIDI heeft een beveiligde verbinding nodig (https:// of localhost). Via onversleuteld http:// blokkeert de browser de MIDI-toegang."
   },
   "Firefox stellt Web MIDI in diesem Fenster nicht bereit (z. B. Privates Fenster oder abgeschaltetes dom.webmidi.enabled). Öffne Lauscher in einem normalen Firefox-Fenster oder in Chrome/Edge.": {
     fr: "Firefox ne propose pas Web MIDI dans cette fenêtre (ex. navigation privée ou dom.webmidi.enabled désactivé). Ouvre Lauscher dans une fenêtre Firefox normale ou dans Chrome/Edge.",
@@ -1232,7 +1346,8 @@ registerColocatedPhrases({
     uk: "Firefox не надає Web MIDI у цьому вікні (напр., приватне вікно або вимкнене dom.webmidi.enabled). Відкрий Lauscher у звичайному вікні Firefox або в Chrome/Edge.",
     ur: "فائرفاکس اس ونڈو میں Web MIDI فراہم نہیں کر رہا (مثلاً پرائیویٹ ونڈو یا dom.webmidi.enabled بند ہے)۔ Lauscher کو عام فائرفاکس ونڈو یا Chrome/Edge میں کھولیں۔",
     tr: "Firefox bu pencerede Web MIDI sunmuyor (ör. Gizli Pencere veya kapalı dom.webmidi.enabled). Lauscher’ı normal bir Firefox penceresinde ya da Chrome/Edge’de aç.",
-    ar: "لا يوفّر Firefox ميزة Web MIDI في هذه النافذة (مثل التصفح الخاص أو تعطيل dom.webmidi.enabled). افتح Lauscher في نافذة Firefox عادية أو في Chrome/Edge."
+    ar: "لا يوفّر Firefox ميزة Web MIDI في هذه النافذة (مثل التصفح الخاص أو تعطيل dom.webmidi.enabled). افتح Lauscher في نافذة Firefox عادية أو في Chrome/Edge.",
+    nl: "Firefox biedt Web MIDI niet aan in dit venster (bijv. Privévenster of uitgeschakeld dom.webmidi.enabled). Open Lauscher in een normaal Firefox-venster of in Chrome/Edge."
   },
   "Hören & Erkennen": {
     fr: "Écoute & reconnaissance",
@@ -1242,7 +1357,8 @@ registerColocatedPhrases({
     uk: "Слухання та розпізнавання",
     ur: "سننا اور پہچاننا",
     tr: "Dinleme ve Tanıma",
-    ar: "الاستماع والتمييز"
+    ar: "الاستماع والتمييز",
+    nl: "Luisteren & Herkennen"
   },
   "Aktiv spielen (Keyboard / Bildschirm)": {
     fr: "Jeu actif (clavier / écran)",
@@ -1252,7 +1368,8 @@ registerColocatedPhrases({
     uk: "Активна гра (синтезатор / екран)",
     ur: "عملی بجاؤ (کی بورڈ / اسکرین)",
     tr: "Aktif Çalma (Org / Ekran)",
-    ar: "العزف التفاعلي (الكيبورد / الشاشة)"
+    ar: "العزف التفاعلي (الكيبورد / الشاشة)",
+    nl: "Actief spelen (Keyboard / Scherm)"
   },
   "Spiele deine Antworten direkt auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.": {
     fr: "Joue tes réponses directement sur ton clavier, ton piano numérique ou le clavier à l’écran.",
@@ -1262,7 +1379,8 @@ registerColocatedPhrases({
     uk: "Грай відповіді безпосередньо на синтезаторі, цифровому піаніно або екранній клавіатурі.",
     ur: "اپنے جوابات براہِ راست کی بورڈ، ڈیجیٹل پیانو یا اسکرین کی بورڈ پر بجائیں۔",
     tr: "Yanıtlarını doğrudan orgunda, dijital piyanonda veya ekran klavyesinde çal.",
-    ar: "اعزف إجاباتك مباشرة على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة."
+    ar: "اعزف إجاباتك مباشرة على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة.",
+    nl: "Speel je antwoorden direct op je keyboard, digitale piano of het schermklavier."
   },
   "Spielen • Stufe 1": {
     fr: "Jeu • Niveau 1",
@@ -1512,7 +1630,8 @@ registerColocatedPhrases({
     uk: "Перевірити",
     ur: "جواب چیک کریں",
     tr: "Yanıtı Kontrol Et",
-    ar: "تحقق من الإجابة"
+    ar: "تحقق من الإجابة",
+    nl: "Antwoord controleren"
   },
   "GEWÄHLTE TÖNE {n}/{total}": {
     fr: "NOTES CHOISIES {n}/{total}",
@@ -1522,7 +1641,8 @@ registerColocatedPhrases({
     uk: "ОБРАНІ НОТИ {n}/{total}",
     ur: "منتخب سُر {n}/{total}",
     tr: "SEÇİLEN NOTALAR {n}/{total}",
-    ar: "النغمات المختارة {n}/{total}"
+    ar: "النغمات المختارة {n}/{total}",
+    nl: "GEKOZEN NOTEN {n}/{total}"
   },
   "Tippe auf „Antwort prüfen“, sobald dein Akkord steht.": {
     fr: "Appuie sur « Vérifier » dès que ton accord est prêt.",
@@ -1532,7 +1652,8 @@ registerColocatedPhrases({
     uk: "Натисни «Перевірити», коли твій акорд готовий.",
     ur: "جب آپ کا کارڈ مکمل ہو جائے تو «جواب چیک کریں» پر ٹیپ کریں۔",
     tr: "Akorun hazır olduğunda “Yanıtı Kontrol Et”e dokun.",
-    ar: "اضغط «تحقق من الإجابة» عندما يصبح الكورد جاهزًا."
+    ar: "اضغط «تحقق من الإجابة» عندما يصبح الكورد جاهزًا.",
+    nl: "Tik op “Antwoord controleren” zodra je akkoord klaarstaat."
   },
   "GEGRIFFENE TÖNE {n}/{total}": {
     fr: "NOTES TENUES {n}/{total}",
@@ -1542,7 +1663,8 @@ registerColocatedPhrases({
     uk: "НАТИСНУТІ НОТИ {n}/{total}",
     ur: "دبائے گئے سُر {n}/{total}",
     tr: "BASILI NOTALAR {n}/{total}",
-    ar: "النغمات المضغوطة {n}/{total}"
+    ar: "النغمات المضغوطة {n}/{total}",
+    nl: "INGEDRUKTE NOTEN {n}/{total}"
   },
   "Ziel": {
     fr: "Cible",
@@ -1552,7 +1674,8 @@ registerColocatedPhrases({
     uk: "Ціль",
     ur: "ہدف",
     tr: "Hedef",
-    ar: "الهدف"
+    ar: "الهدف",
+    nl: "Doel"
   },
   "Spiele die Tonleiter einfach weiter bis zum Schluss!": {
     fr: "Continue simplement la gamme jusqu’à la fin !",
@@ -1562,7 +1685,8 @@ registerColocatedPhrases({
     uk: "Просто грай гаму далі до самого кінця!",
     ur: "بس آخر تک اسکیل بجاتے رہیں!",
     tr: "Gamı sonuna kadar çalmaya devam et!",
-    ar: "واصل عزف السلم حتى النهاية!"
+    ar: "واصل عزف السلم حتى النهاية!",
+    nl: "Speel de rest van de toonladder gewoon verder tot het einde!"
   },
   "Richtiger Ton, aber {dir}": {
     fr: "Bonne note, mais {dir}",
@@ -1572,7 +1696,8 @@ registerColocatedPhrases({
     uk: "Правильна нота, але {dir}",
     ur: "درست سُر، لیکن {dir}",
     tr: "Doğru nota ama {dir}",
-    ar: "نغمة صحيحة ولكن {dir}"
+    ar: "نغمة صحيحة ولكن {dir}",
+    nl: "Juiste toon, maar {dir}"
   },
   "Basston musste {bass} sein": {
     fr: "La basse devait être {bass}",
@@ -1582,7 +1707,8 @@ registerColocatedPhrases({
     uk: "Басовою нотою мала бути {bass}",
     ur: "بیس نوٹ {bass} ہونا چاہیے تھا",
     tr: "Bas notası {bass} olmalıydı",
-    ar: "كان يجب أن تكون نغمة الباص {bass}"
+    ar: "كان يجب أن تكون نغمة الباص {bass}",
+    nl: "Bastoon moest {bass} zijn"
   },
   "Töne": {
     fr: "Notes",
@@ -1592,7 +1718,8 @@ registerColocatedPhrases({
     uk: "Ноти",
     ur: "سُر",
     tr: "Notalar",
-    ar: "النغمات"
+    ar: "النغمات",
+    nl: "Tonen"
   },
   "Ton {n}: {got} statt {exp}": {
     fr: "Note {n} : {got} au lieu de {exp}",
@@ -1602,7 +1729,8 @@ registerColocatedPhrases({
     uk: "Нота {n}: {got} замість {exp}",
     ur: "سُر {n}: {exp} کے بجائے {got}",
     tr: "Nota {n}: {exp} yerine {got}",
-    ar: "النغمة {n}: {got} بدلًا من {exp}"
+    ar: "النغمة {n}: {got} بدلًا من {exp}",
+    nl: "Toon {n}: {got} i.p.v. {exp}"
   },
   "TONLEITER ERFASST": {
     fr: "GAMME ENREGISTRÉE",
@@ -1612,7 +1740,8 @@ registerColocatedPhrases({
     uk: "ГАМУ ЗАФІКСОВАНО",
     ur: "اسکیل محفوظ ہو گیا",
     tr: "GAM KAYDEDİLDİ",
-    ar: "تم تسجيل السلم"
+    ar: "تم تسجيل السلم",
+    nl: "TOONLADDER VASTGELEGD"
   },
   "{ok}/{tot} TÖNE RICHTIG": {
     fr: "{ok}/{tot} NOTES JUSTES",
@@ -1622,7 +1751,8 @@ registerColocatedPhrases({
     uk: "{ok}/{tot} ПРАВИЛЬНИХ НОТ",
     ur: "{ok}/{tot} درست سُر",
     tr: "{ok}/{tot} DOĞRU NOTA",
-    ar: "{ok}/{tot} نغمات صحيحة"
+    ar: "{ok}/{tot} نغمات صحيحة",
+    nl: "{ok}/{tot} TONEN GOED"
   },
   "Dein Spiel:": {
     fr: "Ton jeu :",
@@ -1632,7 +1762,8 @@ registerColocatedPhrases({
     uk: "Твоя гра:",
     ur: "آپ کا بجاؤ:",
     tr: "Senin çalışın:",
-    ar: "عزفك:"
+    ar: "عزفك:",
+    nl: "Jouw spel:"
   },
   "Mein Spiel": {
     fr: "Mon jeu",
@@ -1642,7 +1773,8 @@ registerColocatedPhrases({
     uk: "Моя гра",
     ur: "میرا بجاؤ",
     tr: "Benim Çalışım",
-    ar: "عزفي"
+    ar: "عزفي",
+    nl: "Mijn spel"
   },
   "Klaviersystem mit beiden Schlüsseln gleichzeitig: von Einzelnoten über zweihändige Zweiklänge bis zu Akkorden auf beide Hände verteilt.": {
     fr: "Système piano avec les deux clés à la fois : des notes seules aux intervalles à deux mains jusqu’aux accords répartis sur les deux mains.",
@@ -1652,7 +1784,8 @@ registerColocatedPhrases({
     uk: "Фортепіанна подвійна система з обома ключами водночас: від окремих нот і двоголосся обома руками до акордів на дві руки.",
     ur: "دونوں کلیفز کے ساتھ پیانو گرینڈ اسٹاف: اکیلے سُروں سے دو ہاتھوں کے ڈائڈز اور دونوں ہاتھوں پر تقسیم کارڈز تک۔",
     tr: "İki anahtarlı piyano çift porte sistemi: tek notalardan iki elle çift seslere ve iki ele dağılmış akorlara kadar.",
-    ar: "مدرّج البيانو المزدوج بالمفتاحين معًا: من النغمات المفردة إلى الثنائيات بكلتا اليدين والكوردات الموزّعة على اليدين."
+    ar: "مدرّج البيانو المزدوج بالمفتاحين معًا: من النغمات المفردة إلى الثنائيات بكلتا اليدين والكوردات الموزّعة على اليدين.",
+    nl: "Pianosysteem met beide sleutels tegelijk: van losse noten via tweehandige tweeklanken tot akkoorden verdeeld over beide handen."
   },
   "Stufe 1: Einzelnoten (Stammtöne)": {
     fr: "Niveau 1 : Notes seules (naturelles)",
@@ -1662,7 +1795,8 @@ registerColocatedPhrases({
     uk: "Рівень 1: Окремі ноти (натуральні)",
     ur: "سطح 1: اکیلے سُر (سادہ)",
     tr: "Seviye 1: Tek Notalar (Doğal)",
-    ar: "المستوى 1: نغمات مفردة (طبيعية)"
+    ar: "المستوى 1: نغمات مفردة (طبيعية)",
+    nl: "Niveau 1: Losse noten (stamtonen)"
   },
   "Violin- & Bassschlüssel abwechselnd im 5-Linien-System": {
     fr: "Clé de sol et clé de fa en alternance sur les 5 lignes",
@@ -1672,7 +1806,8 @@ registerColocatedPhrases({
     uk: "Скрипковий і басовий ключі по черзі на 5 лініях",
     ur: "5 لکیروں پر ٹریبل اور بیس کلیف باری باری",
     tr: "5 çizgide dönüşümlü sol ve fa anahtarı",
-    ar: "مفتاح صول وفا بالتناوب على الخطوط الخمسة"
+    ar: "مفتاح صول وفا بالتناوب على الخطوط الخمسة",
+    nl: "Viool- & bassleutel afwisselend op de 5-lijnige notenbalk"
   },
   "Stufe 2: Einzelnoten erweitert": {
     fr: "Niveau 2 : Notes seules étendues",
@@ -1682,7 +1817,8 @@ registerColocatedPhrases({
     uk: "Рівень 2: Окремі ноти розширено",
     ur: "سطح 2: اکیلے سُر (توسیع شدہ)",
     tr: "Seviye 2: Genişletilmiş Tek Notalar",
-    ar: "المستوى 2: نغمات مفردة موسّعة"
+    ar: "المستوى 2: نغمات مفردة موسّعة",
+    nl: "Niveau 2: Losse noten uitgebreid"
   },
   "Beide Schlüssel mit ±2 Hilfslinien & Versetzungszeichen": {
     fr: "Les deux clés avec ±2 lignes supplémentaires et altérations",
@@ -1692,7 +1828,8 @@ registerColocatedPhrases({
     uk: "Обидва ключі з ±2 додатковими лініями та знаками альтерації",
     ur: "دونوں کلیفز ±2 اضافی لکیروں اور علامات کے ساتھ",
     tr: "±2 ek çizgi ve değiştirici işaretlerle her iki anahtar",
-    ar: "المفتاحان مع خطَّين إضافيين وعلامات التحويل"
+    ar: "المفتاحان مع خطَّين إضافيين وعلامات التحويل",
+    nl: "Beide sleutels met ±2 hulplijntjes & toevallige voortekens"
   },
   "Stufe 3: Zweihändige Zweiklänge": {
     fr: "Niveau 3 : Intervalles à deux mains",
@@ -1702,7 +1839,8 @@ registerColocatedPhrases({
     uk: "Рівень 3: Двоголосся обома руками",
     ur: "سطح 3: دو ہاتھوں کے دو سُر",
     tr: "Seviye 3: İki Elle Çift Sesler",
-    ar: "المستوى 3: ثنائيات بكلتا اليدين"
+    ar: "المستوى 3: ثنائيات بكلتا اليدين",
+    nl: "Niveau 3: Tweehandige tweeklanken"
   },
   "Je 1 Note links (Bass) und rechts (Violin) gleichzeitig": {
     fr: "1 note à gauche (fa) et 1 note à droite (sol) en même temps",
@@ -1712,7 +1850,8 @@ registerColocatedPhrases({
     uk: "По 1 ноті лівою (бас) і правою (скрипковий) одночасно",
     ur: "بائیں (بیس) اور دائیں (ٹریبل) میں ایک ایک سُر ایک ساتھ",
     tr: "Solda (fa) 1 ve sağda (sol) 1 nota aynı anda",
-    ar: "نغمة واحدة باليسار (باص) وأخرى باليمين (صول) معًا"
+    ar: "نغمة واحدة باليسار (باص) وأخرى باليمين (صول) معًا",
+    nl: "Steeds 1 noot links (bas) en rechts (viool) tegelijk"
   },
   "Stufe 4: Akkorde im Doppelsystem": {
     fr: "Niveau 4 : Accords sur double portée",
@@ -1722,7 +1861,8 @@ registerColocatedPhrases({
     uk: "Рівень 4: Акорди в подвійній системі",
     ur: "سطح 4: گرینڈ اسٹاف پر کارڈز",
     tr: "Seviye 4: Çift Portede Akorlar",
-    ar: "المستوى 4: كوردات في المدرّج المزدوج"
+    ar: "المستوى 4: كوردات في المدرّج المزدوج",
+    nl: "Niveau 4: Akkoorden in dubbele notenbalk"
   },
   "3–4 Töne: Basston links + Dreiklang/Voicing über beide Hände": {
     fr: "3–4 notes : basse à gauche + triade/voicing sur les deux mains",
@@ -1732,7 +1872,8 @@ registerColocatedPhrases({
     uk: "3–4 ноти: бас ліворуч + тризвук/войсинг на обидві руки",
     ur: "3–4 سُر: بائیں بیس نوٹ + دونوں ہاتھوں پر ٹرائیڈ/وائسنگ",
     tr: "3–4 nota: solda bas + iki ele dağılmış üçlü/voicing",
-    ar: "3–4 نغمات: باص باليسار + ثلاثي/توزيع على كلتا اليدين"
+    ar: "3–4 نغمات: باص باليسار + ثلاثي/توزيع على كلتا اليدين",
+    nl: "3–4 tonen: bastoon links + drieklank/ligging over beide handen"
   },
   "Stufe 5: Meisterstufe Blattspiel": {
     fr: "Niveau 5 : Maîtrise du déchiffrage",
@@ -1742,7 +1883,8 @@ registerColocatedPhrases({
     uk: "Рівень 5: Майстер читання з аркуша",
     ur: "سطح 5: سائٹ ریڈنگ ماسٹر",
     tr: "Seviye 5: Deşifre Ustası",
-    ar: "المستوى 5: إتقان القراءة الوهلية"
+    ar: "المستوى 5: إتقان القراءة الوهلية",
+    nl: "Niveau 5: Meesterniveau bladlezen"
   },
   "Gemischte Zweiklänge, Dreiklänge & Septakkorde in beiden Systemen": {
     fr: "Intervalles, triades et accords de 7e mélangés sur les deux portées",
@@ -1752,7 +1894,8 @@ registerColocatedPhrases({
     uk: "Змішані двоголосся, тризвуки та септакорди в обох системах",
     ur: "دونوں اسٹافز میں مخلوط ڈائڈز، ٹرائیڈز اور سیونتھ کارڈز",
     tr: "Her iki portede karışık çift sesler, üçlüler ve yedili akorlar",
-    ar: "مزيج من الثنائيات والثلاثيات والكوردات السباعية في المدرّجين"
+    ar: "مزيج من الثنائيات والثلاثيات والكوردات السباعية في المدرّجين",
+    nl: "Gemengde tweeklanken, drieklanken & septiemakkoorden in beide balken"
   },
   "Beide Systeme links auf deinem Keyboard greifen:": {
     fr: "Joue les deux portées à gauche sur ton clavier :",
@@ -1762,7 +1905,8 @@ registerColocatedPhrases({
     uk: "Зіграй обидві системи ліворуч на синтезаторі:",
     ur: "بائیں جانب دونوں اسٹافز کو اپنے کی بورڈ پر بجائیں:",
     tr: "Soldaki her iki porteyi orgunda çal:",
-    ar: "اعزف المدرّجين على اليسار على الكيبورد:"
+    ar: "اعزف المدرّجين على اليسار على الكيبورد:",
+    nl: "Speel beide balken links op je toetsenbord:"
   },
   "Alle Töne links auf der Klaviatur antippen:": {
     fr: "Appuie sur toutes les notes à gauche sur le clavier :",
@@ -1772,7 +1916,8 @@ registerColocatedPhrases({
     uk: "Натисни всі ноти ліворуч на клавіатурі:",
     ur: "بائیں جانب کے تمام سُر کی بورڈ پر ٹیپ کریں:",
     tr: "Soldaki tüm notalara klavyede dokun:",
-    ar: "اضغط جميع النغمات على اليسار على لوحة المفاتيح:"
+    ar: "اضغط جميع النغمات على اليسار على لوحة المفاتيح:",
+    nl: "Tik alle linker noten aan op het klavier:"
   },
   "Einzelnoten • 5 Linien": {
     fr: "Notes seules • 5 lignes",
@@ -1782,7 +1927,8 @@ registerColocatedPhrases({
     uk: "Окремі ноти • 5 ліній",
     ur: "اکیلے سُر • 5 لکیریں",
     tr: "Tek Notalar • 5 Çizgi",
-    ar: "نغمات مفردة • 5 خطوط"
+    ar: "نغمات مفردة • 5 خطوط",
+    nl: "Losse noten • 5 lijnen"
   },
   "Einzelnoten • ±2 Hilfsl. + ♯/♭": {
     fr: "Notes seules • ±2 lignes + ♯/♭",
@@ -1792,7 +1938,8 @@ registerColocatedPhrases({
     uk: "Окремі ноти • ±2 лінії + ♯/♭",
     ur: "اکیلے سُر • ±2 اضافی + ♯/♭",
     tr: "Tek Notalar • ±2 Ek + ♯/♭",
-    ar: "نغمات مفردة • ±2 خط + ♯/♭"
+    ar: "نغمات مفردة • ±2 خط + ♯/♭",
+    nl: "Losse noten • ±2 hulpl. + ♯/♭"
   },
   "Zweihändig • Zweiklänge": {
     fr: "Deux mains • Intervalles",
@@ -1802,7 +1949,8 @@ registerColocatedPhrases({
     uk: "Обидві руки • Двоголосся",
     ur: "دو ہاتھ • دو سُر",
     tr: "İki El • Çift Sesler",
-    ar: "يدان • ثنائيات"
+    ar: "يدان • ثنائيات",
+    nl: "Twee handen • Tweeklanken"
   },
   "Akkorde • Beide Hände": {
     fr: "Accords • Deux mains",
@@ -1812,7 +1960,8 @@ registerColocatedPhrases({
     uk: "Акорди • Обидві руки",
     ur: "کارڈز • دونوں ہاتھ",
     tr: "Akorlar • İki El",
-    ar: "كوردات • كلتا اليدين"
+    ar: "كوردات • كلتا اليدين",
+    nl: "Akkoorden • Beide handen"
   },
   "Meisterstufe Blattspiel": {
     fr: "Maîtrise déchiffrage",
@@ -1822,7 +1971,8 @@ registerColocatedPhrases({
     uk: "Майстер з аркуша",
     ur: "سائٹ ریڈنگ ماسٹر",
     tr: "Deşifre Ustası",
-    ar: "إتقان القراءة"
+    ar: "إتقان القراءة",
+    nl: "Meester in bladlezen"
   },
   "2 Hände (Violin + Bass)": {
     fr: "2 mains (sol + fa)",
@@ -1832,7 +1982,8 @@ registerColocatedPhrases({
     uk: "2 руки (скрипковий + бас)",
     ur: "2 ہاتھ (ٹریبل + بیس)",
     tr: "2 El (Sol + Fa)",
-    ar: "يدان (صول + باص)"
+    ar: "يدان (صول + باص)",
+    nl: "2 handen (Viool + Bas)"
   },
   "Klaviatur zeigen": {
     fr: "Afficher le clavier",
@@ -1842,7 +1993,8 @@ registerColocatedPhrases({
     uk: "Показати клавіатуру",
     ur: "کی بورڈ دکھائیں",
     tr: "Klavyeyi Göster",
-    ar: "إظهار لوحة المفاتيح"
+    ar: "إظهار لوحة المفاتيح",
+    nl: "Klavier tonen"
   },
   "Klaviatur ausblenden": {
     fr: "Masquer le clavier",
@@ -1852,7 +2004,8 @@ registerColocatedPhrases({
     uk: "Сховати клавіатуру",
     ur: "کی بورڈ چھپائیں",
     tr: "Klavyeyi Gizle",
-    ar: "إخفاء لوحة المفاتيح"
+    ar: "إخفاء لوحة المفاتيح",
+    nl: "Klavier verbergen"
   },
   "SAUBER GEGRIFFEN!": {
     fr: "BIEN PLAQUÉ !",
@@ -1862,7 +2015,8 @@ registerColocatedPhrases({
     uk: "ЧИСТО ВЗЯТО!",
     ur: "شاندار بجایا!",
     tr: "TEMİZ BASILDI!",
-    ar: "عزف متقن!"
+    ar: "عزف متقن!",
+    nl: "ZUIVER GESPEELD!"
   },
   "Halte alle Töne in beiden Systemen gleichzeitig gedrückt!": {
     fr: "Maintiens ensemble toutes les notes des deux portées !",
@@ -1872,7 +2026,8 @@ registerColocatedPhrases({
     uk: "Утримуй одночасно всі ноти в обох системах!",
     ur: "دونوں اسٹافز کے تمام سُر ایک ساتھ دبائے رکھیں!",
     tr: "Her iki portedeki tüm notaları aynı anda basılı tut!",
-    ar: "اضغط معًا على جميع النغمات في كلا المدرّجين!"
+    ar: "اضغط معًا على جميع النغمات في كلا المدرّجين!",
+    nl: "Houd alle noten in beide notenbalken tegelijk ingedrukt!"
   },
   "Keyboard": {
     fr: "Clavier",
@@ -1882,7 +2037,8 @@ registerColocatedPhrases({
     uk: "Синтезатор",
     ur: "کی بورڈ",
     tr: "Org",
-    ar: "كيبورد"
+    ar: "كيبورد",
+    nl: "Keyboard"
   },
   "Bluetooth-Berechtigung verweigert – erlaube Bluetooth für Lauscher in den Systemeinstellungen.": {
     fr: "Autorisation Bluetooth refusée – autorise Bluetooth pour Lauscher dans les réglages système.",
@@ -1892,7 +2048,8 @@ registerColocatedPhrases({
     uk: "Доступ до Bluetooth заборонено – дозволь Bluetooth для Lauscher у системних налаштуваннях.",
     ur: "بلوٹوتھ اجازت مسترد کر دی گئی – سسٹم ترتیبات میں Lauscher کے لیے بلوٹوتھ کی اجازت دیں۔",
     tr: "Bluetooth izni reddedildi – sistem ayarlarında Lauscher için Bluetooth iznini ver.",
-    ar: "تم رفض إذن البلوتوث – اسمح لتطبيق Lauscher باستخدام البلوتوث في إعدادات النظام."
+    ar: "تم رفض إذن البلوتوث – اسمح لتطبيق Lauscher باستخدام البلوتوث في إعدادات النظام.",
+    nl: "Bluetooth-toestemming geweigerd – sta Bluetooth voor Lauscher toe in de systeeminstellingen."
   },
   "Dein aktueller Browser unterstützt kein Web MIDI (z. B. Safari/iOS). Nutze Chrome, Edge oder Firefox am Computer oder die Lauscher App (Android/iOS).": {
     fr: "Ton navigateur actuel ne prend pas en charge Web MIDI (ex. Safari/iOS). Utilise Chrome, Edge ou Firefox sur ordinateur, ou l’app Lauscher (Android/iOS).",
@@ -1902,7 +2059,8 @@ registerColocatedPhrases({
     uk: "Твій поточний браузер не підтримує Web MIDI (напр., Safari/iOS). Використовуй Chrome, Edge або Firefox на комп’ютері чи застосунок Lauscher (Android/iOS).",
     ur: "آپ کا موجودہ براؤزر Web MIDI کی سہولت نہیں رکھتا (مثلاً Safari/iOS)۔ کمپیوٹر پر Chrome، Edge یا Firefox یا Lauscher ایپ (Android/iOS) استعمال کریں۔",
     tr: "Mevcut tarayıcın Web MIDI desteklemiyor (ör. Safari/iOS). Bilgisayarda Chrome, Edge veya Firefox ya da Lauscher uygulamasını (Android/iOS) kullan.",
-    ar: "متصفحك الحالي لا يدعم Web MIDI (مثل Safari/iOS). استخدم Chrome أو Edge أو Firefox على الكمبيوتر، أو تطبيق Lauscher (Android/iOS)."
+    ar: "متصفحك الحالي لا يدعم Web MIDI (مثل Safari/iOS). استخدم Chrome أو Edge أو Firefox على الكمبيوتر، أو تطبيق Lauscher (Android/iOS).",
+    nl: "Je huidige browser ondersteunt geen Web MIDI (bijv. Safari/iOS). Gebruik Chrome, Edge of Firefox op de computer of de Lauscher-app (Android/iOS)."
   },
   "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel, Bluetooth oder über Audio-MIDI-Setup.": {
     fr: "En attente de ton clavier … Allume-le et connecte-le avec un câble USB, en Bluetooth ou via Configuration audio et MIDI.",
@@ -1912,7 +2070,8 @@ registerColocatedPhrases({
     uk: "Очікування синтезатора … Увімкни його й підключи USB-кабелем, через Bluetooth або через Audio MIDI Setup.",
     ur: "آپ کے کی بورڈ کا انتظار … اسے آن کریں اور USB کیبل، بلوٹوتھ یا Audio MIDI Setup کے ذریعے جوڑیں۔",
     tr: "Orgun bekleniyor … Onu aç ve USB kablosu, Bluetooth ya da Ses MIDI Ayarları üzerinden bağla.",
-    ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB أو عبر بلوتوث أو من خلال إعداد صوت MIDI."
+    ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB أو عبر بلوتوث أو من خلال إعداد صوت MIDI.",
+    nl: "Wachten op je keyboard … Zet het aan en verbind het via USB-kabel, Bluetooth of Audio-MIDI-configuratie."
   },
   "Hinweis für Firefox: Firefox macht Web MIDI leider umständlich (eigenes Berechtigungs-Add-on, kein MIDI in lokalen Dateien, oft kein Plug & Play nach Browserstart). Für reibungsloses MIDI am Computer empfehlen wir Chrome, Edge oder Brave – oder die Lauscher App.": {
     fr: "Info pour Firefox : Firefox rend Web MIDI contraignant (module d’autorisation dédié, pas de MIDI sur fichiers locaux, détection souvent absente après démarrage). Pour un MIDI fluide sur ordinateur, nous recommandons Chrome, Edge ou Brave – ou l’app Lauscher.",
@@ -1922,7 +2081,8 @@ registerColocatedPhrases({
     uk: "Примітка для Firefox: Firefox ускладнює Web MIDI (вимагає додаток дозволів, блокує локальні файли й часто не бачить клавіатури, під’єднані після запуску). Для зручного MIDI на комп’ютері радимо Chrome, Edge або Brave — чи застосунок Lauscher.",
     ur: "فائرفاکس کے لیے نوٹ: فائرفاکس Web MIDI کو پیچیدہ بنا دیتا ہے (الگ اجازت ایڈ آن درکار، مقامی فائلوں میں بند، اور بعد میں لگائے گئے کی بورڈز اکثر نہیں ملتے)۔ کمپیوٹر پر بغیر رکاوٹ MIDI کے لیے ہم Chrome، Edge یا Brave – یا Lauscher ایپ کی تجویز دیتے ہیں۔",
     tr: "Firefox notu: Firefox’ta Web MIDI zahmetlidir (ayrı izin eklentisi ister, yerel dosyalarda çalışmaz ve tarayıcı açıldıktan sonra takılan klavyeleri sıkça görmez). Bilgisayarda sorunsuz MIDI için Chrome, Edge veya Brave’i – ya da Lauscher uygulamasını öneririz.",
-    ar: "ملاحظة لـ Firefox: يجعل Firefox استخدام Web MIDI معقّدًا (يتطلب إضافة إذن خاصة، ويحظر الملفات المحلية، وغالبًا لا يكتشف لوحات المفاتيح الموصولة بعد التشغيل). لتجربة MIDI سلسة على الكمبيوتر ننصح بـ Chrome أو Edge أو Brave، أو تطبيق Lauscher."
+    ar: "ملاحظة لـ Firefox: يجعل Firefox استخدام Web MIDI معقّدًا (يتطلب إضافة إذن خاصة، ويحظر الملفات المحلية، وغالبًا لا يكتشف لوحات المفاتيح الموصولة بعد التشغيل). لتجربة MIDI سلسة على الكمبيوتر ننصح بـ Chrome أو Edge أو Brave، أو تطبيق Lauscher.",
+    nl: "Opmerking voor Firefox: Firefox maakt Web MIDI helaas omslachtig (vereist een aparte toestemmings-add-on, geen MIDI in lokale bestanden en vaak geen plug & play na het opstarten). Voor probleemloze MIDI op de computer raden we Chrome, Edge of Brave aan – of de Lauscher-app."
   },
   "Übermäßig": {
     fr: "Augmenté",

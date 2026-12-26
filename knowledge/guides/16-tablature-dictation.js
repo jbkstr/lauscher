@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "fr": "Mode d’emploi • Tablature",
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
+    "nl": "Handleiding • Tabulatuur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "fr": "Comment fonctionne « Dictée en tablature »",
     "es": "Cómo funciona «Dictado de tablatura»",
     "it": "Come funziona «Dettato in tablatura»",
+    "nl": "Zo werkt “Tabdictee”",
     "pl": "Jak działa „Dyktando w tabulaturze”",
     "tr": "“Tab diktesi” nasıl işler?",
     "uk": "Як працює «Табулатурний диктант»",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "fr": "Tu entends une courte phrase et tu l’écris note par note en tablature. C’est exactement ce qu’il te faut pour relever tes morceaux à l’oreille.",
     "es": "Oyes una frase corta y la escribes en tablatura nota a nota. Así practicas justo lo que necesitas para sacar canciones de oído.",
     "it": "Senti una breve frase e la scrivi in tablatura nota per nota. È proprio quello che ti serve per ricavare i brani a orecchio.",
+    "nl": "Je hoort een korte frase en schrijft die noot voor noot op als tab. Zo oefen je precies wat je nodig hebt om nummers op gehoor uit te zoeken.",
     "pl": "Słyszysz krótką frazę i zapisujesz ją w tabulaturze dźwięk po dźwięku. Ćwiczysz dokładnie to, czego potrzeba przy rozpracowywaniu utworów ze słuchu.",
     "tr": "Kısa bir cümle duyar ve onu ses ses tab olarak yazarsın. Böylece şarkıları kulaktan çıkarmak için gereken beceriyi çalışırsın.",
     "uk": "Ти чуєш коротку фразу й записуєш її табулатурою нота за нотою. Саме це вміння потрібне, щоб підбирати пісні на слух.",
@@ -213,6 +216,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <div class="article-highlight-box">
         <h4>Con la tastiera del computer</h4>
         <p>Le frecce ti spostano sul manico, Invio o la barra spaziatrice scrive la nota, Canc la cancella. Se le scorciatoie da tastiera sono attive, una cifra scrive direttamente quel tasto sulla corda attuale.</p>
+      </div>
+    `,
+    nl: `
+      <h3>Zo werkt een ronde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Luisteren:</strong> De frase klinkt meteen. Met <strong>Frase beluisteren</strong> hoor je haar zo vaak je wilt. Een markering loopt mee in de tab en laat zien welke noot er klinkt.</li>
+        <li><strong>2. Schrijven:</strong> Tik op de toets op snaar en fret. De noot klinkt, het cijfer verschijnt op de gemarkeerde plek in de tab en de volgende plek is aan de beurt.</li>
+        <li><strong>3. Vergelijken:</strong> <strong>Mijn tab</strong> speelt af wat je tot nu toe hebt opgeschreven. Tik in de tab op een plek om die te horen en aan te passen. Met de Delete-toets haal je een noot weer weg.</li>
+        <li><strong>4. Controleren:</strong> Er telt niets mee totdat je op <strong>Controleer</strong> tikt. Goede noten krijgen een vinkje en blijven staan. Bij de eerste foute noot hoor je of die te hoog of te laag is.</li>
+      </ul>
+      <p><strong>Volgende</strong> lost de opgave op en toont je de hele tab.</p>
+
+      <h3>De vier niveaus</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, korte frase:</strong> Drie of vier noten. De eerste staat er al.</li>
+        <li><strong>Niveau 2, vijf noten:</strong> Korte melodieën. De eerste noot staat er al.</li>
+        <li><strong>Niveau 3, riffs:</strong> Eén maat. Het ritme staat onder de lijnen, jij zoekt de noten. Vier zachte tellen tellen af.</li>
+        <li><strong>Niveau 4, zonder beginnoot:</strong> Melodieën en riffs waarbij je ook de eerste noot zelf zoekt.</li>
+      </ul>
+
+      <h3>Wanneer een noot telt</h3>
+      <ul class="article-steps-list">
+        <li><strong>De klank beslist:</strong> Veel noten kun je op meer dan één snaar spelen. Elke plek die precies even hoog klinkt is goed.</li>
+        <li><strong>Het vak helpt:</strong> Alle noten van de frase liggen binnen de vijf frets die je ziet.</li>
+        <li><strong>De eerste poging telt:</strong> Daarna kun je rustig verbeteren.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Voor basgitaar</h4>
+        <p>Een koptelefoon werkt hier het best. Uit een telefoonspeaker klinken lage basnoten maar zacht.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Met het toetsenbord</h4>
+        <p>De pijltjestoetsen bewegen je over de toets, Enter of spatie schrijft de noot en Delete verwijdert hem. Als sneltoetsen zijn ingeschakeld, schrijft een cijfertoets direct die fret op de huidige snaar.</p>
       </div>
     `,
     pl: `

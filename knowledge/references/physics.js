@@ -462,6 +462,233 @@ registerRenderers("physics", {
     </article>
   `;
 },
+  nl: function renderPhysicsReferenceHTML_NL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Hoe geluid &amp; tonen ontstaan</span>
+        <span class="k-ratio-chip">ca. 343 m/s</span>
+      </div>
+      <h4>Van trillende lucht tot een sinusgolf</h4>
+      <p>
+        Tokkel op een gitaarsnaar of begin te neuriën, en er trilt iets razendsnel heen en weer. Die kleine trillingen duwen tegen de luchtdeeltjes om zich heen — en sturen een drukgolf door de kamer met ongeveer <strong>343 meter per seconde</strong>. Zodra die golf je oor bereikt, trilt je trommelvlies in precies datzelfde ritme mee en maakt je brein er muziek van.
+      </p>
+      <p>
+        Stel je een schommel voor die vloeiend en zonder schokken heen en weer zwaait: als je die rustige op-en-neergaande beweging uitzet in de tijd, krijg je een <strong>sinusgolf</strong> (<em>sinuskromme</em>). Het is de puurste bouwsteen in de natuur — slechts <strong>één enkele frequentie</strong> zonder iets extra’s. Echte instrumenten trillen daarentegen veel grilliger, omdat ze allerlei extra golven tegelijk mengen.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Zuivere sinusgolf (1 frequentie)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Vloeiende S-vorm zonder scherpe hoeken — klinkt helder en neutraal, zoals een stemvork of zacht gefluit.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Echte toon (grondtoon + boventonen)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Meerdere sinusgolven stapelen zich op. Die pieken en dalen geven elk instrument zijn eigen kenmerkende klank.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertz (Hz) = Snelheid</strong>
+          <span><code>65 Hz</code> (lage <code>C2</code>) trilt 65 keer per seconde — een fysieke luchtgolf van <strong>5,24 meter</strong>! <code>440 Hz</code> (<code>A4</code>) krimpt tot slechts <strong>78 cm</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Octaaf = Dubbele snelheid</strong>
+          <span>Je oor volgt verhoudingen, geen losse Hz-waarden: de sprong van <code>220 → 440 Hz</code> (+220 Hz) en <code>440 → 880 Hz</code> (+440 Hz) klinkt precies even groot — allebei 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Amplitude = Volume</strong>
+          <span>Hoe sterk de golf heen en weer duwt (decibel, dB) bepaalt de luidheid zonder de toonhoogte te veranderen.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Golfvorm = Klankkleur</strong>
+          <span>Vloeiende golf = zacht en fluitachtig. Hoekige golf = scherp en helder zoals een trompet of overstuurde gitaar.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Luister mee – Octaafsprongen &amp; golfvormen op C4 (261,6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Zuivere sinusgolf</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Driehoek (zachter)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Zaagtand (scherp)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Het frequentiespectrum</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>Klank-vingerafdruk: wat zit er eigenlijk in een noot?</h4>
+      <p>
+        Als een piano en een gitaar precies dezelfde <code>C4</code> spelen, hoor je in een fractie van een seconde het verschil — ook al is de hoofdtoonhoogte identiek! Het geheim is hun <strong>frequentiespectrum</strong>: elke echte toon bestaat uit een hele groep sinusgolven die tegelijk klinken.
+      </p>
+      <p>
+        Zie een spectrum (zoals een EQ-visualizer in je muziekapp) als een röntgenfoto van geluid: helemaal links zit de grondtoon (<code>1×</code>), en rechts daarvan strekken de snellere boventonen zich uit (<code>2×</code> tot <code>10×</code>). Kies hieronder een klank om het recept te zien en te horen:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Zuivere sinustoon:</strong> Slechts één eenzame balk bij 1× — nul boventonen. Klinkt brandschoon, bijna steriel, zonder hogere frequenties die de klank kleuren.">▶ Sinusgolf (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Sterke grondtoon, ondersteund door ronde lagere boventonen die hogerop zachtjes uitdoven — dat geeft de piano zijn volle, warme klank.">▶ Pianosample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitaar (sample):</strong> Getokkelde snaren stoppen merkbaar meer energie in de middelste en bovenste balken — daar komen het heldere randje en de plectrum-aanslag vandaan.">▶ Gitaarsample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Strijkers (sample):</strong> De strijkstok houdt zelfs hoge boventonen (6×–10×) voortdurend in beweging — wat een zijdeachtige glans geeft die moeiteloos door een mix heen prikt.">▶ Strijkerssample (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Zuivere sinustoon:</strong> Slechts één eenzame balk bij 1× — nul boventonen. Klinkt brandschoon, bijna steriel, zonder hogere frequenties die de klank kleuren.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Sub &amp; bas (20 – 250 Hz)</strong>
+          <span>Kickdrums, baslijnen, het lage fundament. Lange golven die je vaak al in je borst voelt voordat je ze bewust analyseert.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Midden &amp; warmte (250 Hz – 2 kHz)</strong>
+          <span>Zang, pianoklank, gitaarakkoorden. Dit gebied zorgt voor volheid — duw je te veel, dan klinkt het al snel dozig.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Presence &amp; scherpte (2 – 6 kHz)</strong>
+          <span>Medeklinkers (‘T’, ‘K’), tikjes van een plectrum, de felheid van een snaredrum. Menselijke oren zijn hier extra gevoelig.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Lucht &amp; glans (6 – 20 kHz)</strong>
+          <span>Het sissen van bekkens, adem in zang, fijne sprankeling helemaal tot aan de bovengrens van het menselijk gehoor.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Interactief golflab</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Golf pauzeren</button>
+      </div>
+      <h4>Bekijk live hoe twee golven samensmelten</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Stippellijnen markeren <strong>1 volledige trilling van de grondtoon (groen)</strong>. Daaronder staat de <strong>2e noot (oranje)</strong> — en spoor 3 onderaan tekent in real time hun <strong>gecombineerde golf</strong>, precies zoals die je trommelvlies bereikt.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_NL["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">Octaaf (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">Kwint (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">Kwart (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">Grote terts (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">Kleine terts (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">Grote sext (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">Tritonus (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">Kleine secunde (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. De ingebouwde toonladder van de natuur</span>
+        <span class="k-ratio-chip">1× tot 12× grondtoon</span>
+      </div>
+      <h4>Staande golven &amp; de harmonische boventoonreeks (1e–12e)</h4>
+      <p>
+        Houd een gitaarsnaar aan beide uiteinden vast en tokkel erop: de uiteinden moeten stil blijven staan, dus de snaar trilt vanzelf als één grote boog EN splitst zich tegelijk in helften (2× zo snel), derden (3× zo snel), kwarten (4×)… Dat betekent dat één enkele toon stiekem een hele ladder van boventonen bevat!
+      </p>
+      <p>
+        Tik op de tegels hieronder! Let op de paars gemarkeerde tonen <strong>7</strong> en <strong>11</strong> (de klassieke ‘alpenhoorn-fa’): ze liggen precies <em>tussen</em> de pianotoetsen in — rauwe, natuurlijke harmonischen.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_NL.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Deeltoon #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Waarom majeur zo stevig klinkt:</strong> Harmonischen <strong>4 : 5 : 6</strong> vormen onderaan vanzelf een helder majeurakkoord. Een zuiver mineurakkoord schuilt pas veel hogerop bij <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_NL.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Volledige reeks (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Majeurkern (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Mineurkern (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Akoestische zweving</span>
+        <span class="k-ratio-chip">Verschil in Hz = pulsen/s</span>
+      </div>
+      <h4>Wankelende golven: snaren op het gehoor stemmen</h4>
+      <p>
+        Speel twee snaren die bijna gelijk gestemd zijn, en hun golfpieken vallen even samen (dubbel zo luid), om daarna tegen elkaar in te botsen (even zachter). Dat langzame ‘wah-wah-wah’-pulseren heet <strong>zweving</strong>. Hoeveel pulsen je per seconde hoort is gelijk aan het exacte <strong>Hz-verschil</strong> tussen de tonen — zodra ze zuiver gelijk staan, verdwijnt de zweving!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Rotsvast)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 pulsen/s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · Snel fladderen)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · Rauwe wrijving)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Stemming &amp; het pianocompromis</span>
+        <span class="k-ratio-chip">+23,5 cent verschil</span>
+      </div>
+      <h4>Waarom geen enkele piano op aarde ‘helemaal zuiver’ is</h4>
+      <p>
+        Een gekke gril van de wiskunde: stapel 12 wiskundig zuivere kwinten (3:2) achter elkaar en je schiet 7 zuivere octaven voorbij met ongeveer <strong>23,5 cent</strong>! Stem je een piano strikt zuiver voor C majeur, dan klinken verre toonsoorten zoals Fis majeur pijnlijk vals.
+      </p>
+      <p>
+        De slimme oplossing achter moderne muziek is de <strong>gelijkzwevende temperatuur</strong>: het octaaf wordt opgedeeld in 12 volkomen gelijke ministapjes. Elk nummer werkt nu in elke toonsoort — al ligt de grote terts (C–E) van een piano <strong>14 cent hoger</strong> dan in de zuivere natuur. Vergelijk theoretische reine stemming met echte studiopianosamples:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Zuivere reine stemming (5:4)</h5>
+          <p>Geen zweving — smelt vloeiend samen, maar werkt niet zuiver in alle toonsoorten:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Zuivere terts (5:4 · Stabiel)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Zuivere C-majeurdrieklank</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Piano / gelijkzwevend (+14 ct)</h5>
+          <p>Echte studiopianosamples: lichte schittering — zuiver bespeelbaar in alle 12 toonsoorten:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Pianoterts (sample C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Piano C majeur (sample)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
   fr: function renderPhysicsReferenceHTML_FR() {
   return `
     <article class="knowledge-card">

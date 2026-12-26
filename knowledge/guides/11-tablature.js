@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "fr": "Mode d’emploi • Tablature",
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
+    "nl": "Handleiding • Tabulatuur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "fr": "Comment fonctionne « Lire des tablatures »",
     "es": "Cómo funciona «Leer tablaturas»",
     "it": "Come funziona «Leggere le tablature»",
+    "nl": "Zo werkt “Tabs lezen”",
     "pl": "Jak działa „Czytanie tabulatury”",
     "tr": "“Tab okuma” nasıl işler?",
     "uk": "Як працює «Читання табулатури»",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "fr": "Une tablature te montre où poser les doigts. Ici, tu apprends à nommer la corde et la note.",
     "es": "Una tablatura te muestra dónde poner los dedos. Aquí aprendes a nombrar la cuerda y la nota.",
     "it": "Una tablatura ti mostra dove mettere le dita. Qui impari a dire il nome della corda e della nota.",
+    "nl": "Een tab laat je zien waar je moet spelen. Hier leer je de snaar en de noot te benoemen.",
     "pl": "Tabulatura pokazuje, gdzie położyć palce. Tutaj uczysz się nazywać strunę i dźwięk.",
     "tr": "Tab, parmaklarını nereye koyacağını gösterir. Burada teli ve notayı söylemeyi öğrenirsin.",
     "uk": "Табулатура показує, де притискати струни. Тут ти вчишся називати струну й ноту.",
@@ -158,6 +161,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>Esercitarsi senza suono</h4>
         <p>Con <strong>Suono nota: Sì/No</strong>, sopra le risposte, disattivi la nota dopo la risposta. <strong>Solo ascolto</strong> suona i numeri uno dopo l’altro e ti dice la soluzione.</p>
+      </div>
+    `,
+    nl: `
+      <h3>Zo werkt een ronde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Bekijk het eerste cijfer:</strong> De vraag gaat altijd over het eerste, dikgedrukte cijfer. De lichte cijfers erna komen daarna.</li>
+        <li><strong>2. Antwoorden:</strong> Op niveau 1 tik je op de snaar, vanaf niveau 2 op de noot op het klavier. Het octaaf speelt geen rol.</li>
+        <li><strong>3. Luisteren:</strong> Na een goed antwoord klinkt de noot en schuift de reeks op. Tik op <strong>Noot horen</strong> om hem alvast te horen.</li>
+        <li><strong>4. Fouten:</strong> Het speelveld laat zien hoe je naar het antwoord telt. Dezelfde plek komt later nog eens terug.</li>
+      </ul>
+
+      <h3>De vier niveaus</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Niveau 1, lijnen en snaren:</strong> Bovenaan ligt de hoge e-snaar, onderaan de lage E-snaar. Snaar 1 is de hoogste.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 1, lijnen en snaren:</strong> Bovenaan ligt de hoge G-snaar, onderaan de lage E-snaar. Snaar 1 is de hoogste.</li>
+        <li><strong>Niveau 2, noten tot en met de 3e fret:</strong> Tel vanaf de losse snaar omhoog, elke fret is een halve toon.</li>
+        <li><strong>Niveau 3, eerste positie met ♯ en ♭:</strong> Nu doen alle noten tot en met de 4e fret mee.</li>
+        <li data-tab-instrument="guitar"><strong>Niveau 4, fret 5 tot en met 12:</strong> De 5e fret klinkt als de eerstvolgende hogere losse snaar; op de G-snaar is dat al de 4e fret. Bij de 12e fret begint de naam van de snaar opnieuw.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 4, fret 5 tot en met 12:</strong> De 5e fret klinkt als de eerstvolgende hogere losse snaar. Bij de 12e fret begint de naam van de snaar opnieuw.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Oefenen zonder geluid</h4>
+        <p>Met <strong>Nootgeluid: Aan/Uit</strong> boven de antwoorden zet je het geluid na elk antwoord uit. <strong>Alleen luisteren</strong> speelt de cijfers achter elkaar voor en geeft je het antwoord.</p>
       </div>
     `,
     pl: `

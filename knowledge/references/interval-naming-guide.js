@@ -70,6 +70,40 @@ registerRenderers("intervalNamingGuide", {
     </details>
   `;
 },
+  nl: function getIntervalNamingGuideHTML_NL() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Actief: P / G / k" : "Actief: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Naamgeving &amp; Symbolen</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>Hoe intervalsymbolen werken (letter + cijfer)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Elke intervalafkorting vat twee gegevens samen in twee tekens: het <strong>cijfer</strong> telt de toonladderstappen, terwijl de <strong>voorletter</strong> de exacte grootte in halve tonen bepaalt.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Het cijfer (<code>1</code>–<code>9</code>) telt toonladderstappen:</strong> Van <code>1</code> = prime (dezelfde noot), <code>2</code> = secunde, <code>3</code> = terts, <code>4</code> = kwart, <code>5</code> = kwint, <code>6</code> = sext, <code>7</code> = septiem, <code>8</code> = octaaf tot <code>9</code> = none.</li>
+          <li><strong>2. Reine intervallen (<code>P</code>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> en <code>P8</code> komen in slechts één reine vorm voor — open, stabiele frequentieverhoudingen zonder verdeling in groot en klein.</li>
+          <li><strong>3. Grote &amp; kleine paren (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Deze vijf grootten bestaan in twee varianten die <strong>1 halve toon</strong> van elkaar verschillen:<br>
+            – <strong>Internationaal (<code>P / M / m</code>):</strong> hoofdletter <strong><code>M</code></strong> (<em>Major</em> = groot) duidt het wijdere, helderdere interval aan; kleine letter <strong><code>m</code></strong> (<em>minor</em> = klein) ligt 1 halve toon dichterbij (bijv. <code>M3</code> vs. <code>m3</code>). Hoofdlettergebruik is hier essentieel!<br>
+            – <strong>Duits (<code>P / G / k</code>):</strong> hoofdletter <strong><code>G</code></strong> (<em>Groß</em> = groot) vs. kleine letter <strong><code>k</code></strong> (<em>klein</em>, bijv. <code>G3</code> vs. <code>k3</code>).</li>
+          <li><strong>4. Tritonus (<code>TT</code>):</strong> Deelt het octaaf precies doormidden op <strong>6 halve tonen</strong>, pal tussen <code>P4</code> en <code>P5</code> (overmatige kwart / verminderde kwint).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Actieve symbolen:</strong> Secunden: <code>${sym("m2")}</code> (1 HT) vs. <code>${sym("M2")}</code> (2 HT) · Tertsen: <code>${sym("m3")}</code> (3 HT) vs. <code>${sym("M3")}</code> (4 HT)</div>
+          <div><strong>Aanpassen:</strong> Wissel op elk moment tussen <strong>Internationaal (P / M / m)</strong> en <strong>Duits (P / G / k)</strong> via <strong>App-instellingen → Muzieknotatie → Intervalnaamgeving</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
   fr: function getIntervalNamingGuideHTML_FR() {
   const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
   const schemeBadge = useGerman ? "Actif : P / G / k" : "Actif : P / M / m";
