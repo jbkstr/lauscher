@@ -4161,6 +4161,10 @@
     bottom: 0;
     transform: translateX(-50%);
   }
+  /* „Warum?“ rutscht neben drei Knöpfen in eine zweite Zeile und darf der ersten nichts wegnehmen */
+  #viewExercise .bottom-dock > .tonic-ref-row #repeatToneBtn:not(.hidden) ~ .why-sound-ref-btn::before {
+    height: calc(100% + 6px);
+  }
   /* Darüber liegen dann die Hörknöpfe der Feedback-Karte */
   #viewExercise .bottom-dock > #feedbackContainer:not(.hidden) ~ .tonic-ref-row .tonic-btn::before {
     height: calc(100% + 8px);
@@ -4765,6 +4769,30 @@
   #viewExercise.fit-2 .tonic-ref-row .tonic-btn,
   #viewExercise.fit-3 .tonic-ref-row .tonic-btn {
     white-space: nowrap;
+  }
+  /* „Warum? (mit Lösung)“ bricht im Knopf um, sonst ragt die Zeile neben drei Knöpfen aus der Karte */
+  #viewExercise:is(.fit-2, .fit-3) .tonic-ref-row:has(> #repeatToneBtn:not(.hidden) ~ .why-sound-ref-btn:not(.hidden)) {
+    column-gap: 0.2rem;
+  }
+  #viewExercise:is(.fit-2, .fit-3) .tonic-ref-row:has(> #repeatToneBtn:not(.hidden) ~ .why-sound-ref-btn:not(.hidden)) .tonic-btn {
+    padding-inline: 0.34rem;
+  }
+  /* Reicht das nicht (lange Tonartnamen), kürzt sich zuerst die Tonart, der Grundton bleibt lesbar */
+  #viewExercise:is(.fit-2, .fit-3) .tonic-ref-row:has(> #repeatToneBtn:not(.hidden) ~ .why-sound-ref-btn:not(.hidden)) #solfegeKeyBtnLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #viewExercise:is(.fit-2, .fit-3) .tonic-ref-row:has(> #repeatToneBtn:not(.hidden) ~ .why-sound-ref-btn:not(.hidden)) #solfegeKeyBtn {
+    flex-shrink: 20;
+    min-width: 0;
+  }
+  #viewExercise:is(.fit-2, .fit-3) .tonic-ref-row #repeatToneBtn:not(.hidden) ~ .why-sound-ref-btn {
+    min-width: 3.6rem;
+    max-width: 6.2rem;
+    padding-block: 0.1rem;
+    font-size: 0.6rem;
+    line-height: 1.05;
+    white-space: normal;
   }
 }
 

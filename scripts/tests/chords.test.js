@@ -396,8 +396,8 @@ module.exports = (t) => {
     assert.ok(Object.keys(confusions).includes(`${ex.targetItem.key}>${target.chordKey}|${wrongInv}`), "Verwechslung mit kombiniertem Schlüssel gemerkt");
     const bucket = getLex("sessionReviewMemory").get("chord-type-inversion");
     assert.ok(bucket && bucket.has(ex.targetItem.key), "Sitzungs-Gedächtnis kennt die Aufgabe");
-    // „Warum?“: gleicher Typ → kein Typ-Vergleich nötig
-    assert.equal(sb.canShowWhySound(ex), false);
+    // „Warum?“: gleicher Typ → Vergleich der Stellungen statt der Akkordfarben
+    assert.equal(JSON.stringify(sb.getWhySoundPick(ex)), JSON.stringify({ kind: "inversion", targetKey: target.inversionKey, chosenKey: wrongInv }));
 
     // Jetzt die richtige Stellung → gelöst
     sb.handleChordComboTileClick(ex, "inv", target.inversionKey, null, null);

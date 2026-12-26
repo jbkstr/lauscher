@@ -2351,6 +2351,9 @@ const RHYTHM_MICRO_TIMING_OPTIONS = {
   late:   { key: "late",   symbol: "↘", roman: "↘ Spät",  short: "Laid-back",     label: "Zu spät (zurückgelehnt / laid-back)" }
 };
 
+// Versatz der Snare beim Vergleich, wenn die Aufgabe selbst keinen hat (Lösung „Exakt“)
+const RHYTHM_MICRO_COMPARE_MS = 56;
+
 function buildRhythmGrooveEvents(ex, overrideKey = null, bpm = 90) {
   const beatMs = 60000 / bpm;
   const events = [];
@@ -2419,7 +2422,7 @@ function buildRhythmGrooveEvents(ex, overrideKey = null, bpm = 90) {
 
   // subMode === "micro" (Stufe 3 & 4)
   const sign = key === "early" ? -1 : (key === "late" ? 1 : 0);
-  const mag = overrideKey ? (ex.microMagMs || 56) : ex.microMagMs;
+  const mag = overrideKey ? (ex.microMagMs || RHYTHM_MICRO_COMPARE_MS) : ex.microMagMs;
   const shiftMs = sign * mag;
 
   for (let bar = 0; bar < 2; bar++) {
@@ -2436,6 +2439,24 @@ function buildRhythmGrooveEvents(ex, overrideKey = null, bpm = 90) {
     }
   }
   return { events, totalMs: 8 * beatMs, barMs: 4 * beatMs };
+}
+
+/** Ein Takt zum Vergleichen: beim Offbeat-Groove der zweite (dort liegt der Unterschied), sonst der erste */
+function buildRhythmGrooveCompareEvents(ex, key, bpm = 90) {
+  const { events, barMs } = buildRhythmGrooveEvents(ex, key, bpm);
+  return ex.grooveKind === "offbeat"
+    ? events.filter(([t]) => t >= barMs - 10).map(([t, sound, vel]) => [Math.max(0, Math.round(t - barMs)), sound, vel])
+    : events.filter(([t]) => t < barMs - 10);
+}
+
+/** Einzelner Schlag des Diktats zwischen Vorpuls und Endpuls, damit auch Pausen und Offbeats einzuordnen sind */
+function buildRhythmDictationBeatEvents(cell, beatIndex, beatMs) {
+  return [
+    [0, "tick", 0.56],
+    [Math.round(beatMs), beatIndex === 0 ? "accent" : "tick", 0.34],
+    ...cell.offsets.map(off => [Math.round((1 + off) * beatMs), "clave", 0.96]),
+    [Math.round(2 * beatMs), "tick", 0.28]
+  ];
 }
 
 /** Ordnet Taps den Zielzeitpunkten zu, der kleinste Abstand zuerst. Je Ziel { tapIdx, diff } oder null. */

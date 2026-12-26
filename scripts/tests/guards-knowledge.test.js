@@ -252,7 +252,7 @@ module.exports = (t) => {
 
   t.test("Hörknöpfe in Wissenstexten: Töne lesbar, Frequenzen & Halbtöne endlich (alle Sprachdateien)", { tier: "fast", isolate: false }, () => {
     const noteToMidi = getLex("noteToMidi");
-    const files = ["knowledge.js", ...bundles, "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/rhythm-wheel.js"];
+    const files = ["knowledge.js", ...bundles, "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/rhythm-wheel.js"];
     const problems = [];
     let checked = 0;
     const noteListAttrs = ["data-notes", "data-play-solo-note"];
