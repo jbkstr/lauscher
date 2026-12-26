@@ -21,6 +21,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - In the chord levels of "Find the frets", tapping a note again now turns it into an X, as in chord diagrams: you don't play this string. A third tap clears the spot. An X and an untouched string count the same, and an open string still shows the 0.
 - The menus for tuning and bass note on the fretboard, for your own setup in the exams and for the template in the theme designer now have the same look as the rest of the app and follow your theme, instead of opening the system's own list.
 - "Listen again" and the other repeat buttons in the exercise introductions now show a clear circular arrow in the style of the other icons, with proper spacing to the text.
+- The Terms of Use now say that distributing modified versions of Lauscher needs permission even under a different name. Practicing and teaching with the app stay allowed as before.
 
 **Fixed**
 - The Lauschebär sticker on the exercise stage now always sits above the task module card above it, so the card's bottom edge no longer clips or covers the sticker in portrait, tablet or landscape layouts, while open option menus and hint bubbles still appear above the sticker.
