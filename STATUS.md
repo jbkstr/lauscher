@@ -18,7 +18,9 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Griechisch (el) als 14. Sprache** · Account 1 · Zweig `claude/project-thread-wqxlyx`. Fertig: Sprachprofil und 128 Begriffe als Entwurf im Glossar. Fehlt: Freigabe des Entwurfs, Einbau, App-Texte, Wissen, Didaktik-Prüfung.
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
