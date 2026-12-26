@@ -18,6 +18,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Compact exercise layouts leave room for answer keys and feedback on short screens. Rhythm dictation keeps beat labels available to screen readers in landscape. Notation examples in settings have stronger contrast and the Nashville matrix has larger tap targets.
 - In the chord levels of "Find the frets", tapping a note again now turns it into an X, as in chord diagrams: you don't play this string. A third tap clears the spot. An X and an untouched string count the same, and an open string still shows the 0.
 - The menus for tuning and bass note on the fretboard, for your own setup in the exams and for the template in the theme designer now have the same look as the rest of the app and follow your theme, instead of opening the system's own list.
+- "Listen again" and the other repeat buttons in the exercise introductions now show a clear circular arrow in the style of the other icons, with proper spacing to the text.
 
 **Fixed**
 - In Urdu, "chord" is now spelled کورڈ everywhere instead of the word for "card". Difficulty levels are always called لیول, the first note of an interval is no longer called the root, and spellings of cadence, drone, triad and tritone are consistent.

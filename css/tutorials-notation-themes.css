@@ -826,6 +826,16 @@
   transition: transform 0.1s ease, filter 0.15s ease;
 }
 
+.coach-btn-ico {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+}
+
+.coach-btn-ico + .coach-btn-lbl {
+  margin-inline-start: 0.4em;
+}
+
 .coach-btn.is-end {
   margin-inline-start: auto;
 }

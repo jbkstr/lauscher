@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 114 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 115 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
 | 26.12.2026 | Account 1 | Glossar bereit für Sprachen ohne Leerzeichen, 128 statt 67 Begriffe, Tonnamen je Verwendung, automatischer Abgleich mit den App-Texten (`glossary.py --audit`), Texte auf Urdu, Französisch, Spanisch, Polnisch, Türkisch, Ukrainisch und Niederländisch berichtigt | [114](https://github.com/jbkstr/lauscher/pull/114) |
+| 26.12.2026 | Account 1 | Klares Kreispfeil-Icon für „Nochmal hören“ und die anderen Wiederholen-Knöpfe in den Einführungen (Register-Icon `ui-replay`) | [115](https://github.com/jbkstr/lauscher/pull/115) |
 | 26.12.2026 | Gemini | Verbindliches Musik- und UI-Glossar (`i18n/glossary.json`, 13 Sprachen, 67 Begriffe) samt `scripts/glossary.py`, Tests und Anbindung an `context.py`, Batch- und Prüfskripte | [113](https://github.com/jbkstr/lauscher/pull/113) |
 | 26.12.2026 | Account 1 | Norwegisch musikdidaktisch geprüft (Fachbegriffe, Tonnamen, Übungsnamen), je 418 fehlende Texte auf Norwegisch und Niederländisch ergänzt, `check-project.py` meldet solche Lücken jetzt | [112](https://github.com/jbkstr/lauscher/pull/112) |
 | 26.12.2026 | Account 1 | Einstellungen teilen per QR-Code und Link (in allen 13 Sprachen), „Link einfügen“ für die installierte App, geteilte Einstellungen beim ersten Start, Datenschutztext ergänzt | [111](https://github.com/jbkstr/lauscher/pull/111) |
-| 26.12.2026 | Gemini | Norwegisch (`no`, Norsk / Bokmål) als 13. Sprache für App, Übungen und Wissen, inkl. Musikdidaktik-Check | [110](https://github.com/jbkstr/lauscher/pull/110) |
 
 ## Gerade in Arbeit
 

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.63.0-beta-b82-97547329e0b9";
+const CACHE_NAME = "lauscher-0.63.0-beta-b82-8cf4baa18d48";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -167,7 +167,7 @@ const PRECACHE_KEYS = {
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=59e8958884aa",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=819ca1ab4c7f",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=d473b34baeab",
-  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=fe531e5b721d",
+  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=b1eabc1f95f9",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=48d5d136a464",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=20454161ac22",
   "./css/tablature.css": "./css/tablature.css?h=43cbe8876577",
@@ -177,7 +177,7 @@ const PRECACHE_KEYS = {
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=4f7c738e42a5",
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
-  "./js/icons.js": "./js/icons.js?h=2d4be35ea265",
+  "./js/icons.js": "./js/icons.js?h=55d45e46f56a",
   "./audio.js": "./audio.js?h=856efbf4f2f8",
   "./i18n.js": "./i18n.js?h=697632401be5",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=2962fe94472f",
@@ -240,7 +240,7 @@ const PRECACHE_KEYS = {
   "./js/tab-input.js": "./js/tab-input.js?h=e8b76b0cfac6",
   "./js/tab-place.js": "./js/tab-place.js?h=0a8c9a7d36e5",
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=50191b5f6c17",
-  "./js/tutorial.js": "./js/tutorial.js?h=98e6bad17f3c",
+  "./js/tutorial.js": "./js/tutorial.js?h=421b2ab09710",
   "./js/profile.js": "./js/profile.js?h=4ac507788589",
   "./app.js": "./app.js?h=e3cf4fa002a5",
   "./js/warmup.js": "./js/warmup.js?h=31c434d89685",
