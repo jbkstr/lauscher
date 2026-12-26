@@ -26,6 +26,13 @@ Die Pflicht-Build-Schritte stehen in [AGENTS.md](../../AGENTS.md); hier die Hint
 - Erzeugt von [scripts/build-mobile-bundle.py](../../scripts/build-mobile-bundle.py) aus index.html: `css/*.css` und alle `<script src>` werden inline eingesetzt, lokale Dateien aus CSS-`url(...)` (Fonts, Icons) als Base64 eingebettet, alle Sprach- und Sample-Platzhalter mit eingebettet. Neue Skript-/CSS-Dateien übernimmt es automatisch, sobald sie in index.html stehen.
 - `--check` prüft, ob es aktuell ist (Exit-Code 1 = veraltet); der Projekt-Check prüft den lokalen Stand (`--no-bundle` überspringt das).
 
+## Prüfung von Pull Requests
+
+- GitHub Action [.github/workflows/check.yml](../../.github/workflows/check.yml) bei jedem Pull Request und jedem weiteren Push darauf: baut die Pakete wie `pages.yml`, führt `check-project.py --no-bundle` und `scripts/tests/test_*.py` aus und veröffentlicht nichts. Geprüft wird der Stand nach dem Merge. Browser- und Smoke-Tests laufen dort nicht.
+- Statt der privaten Samples legt sie Platzhalter an. So braucht sie kein Secret und läuft auch bei Forks. Prüfungen, die echte Klänge lesen, gehören deshalb nicht in `check-project.py`.
+- Bewusst ohne Pfadfilter: Als Pflicht-Check bliebe ein übersprungener Lauf ewig „ausstehend“. Der Job-Name „Projekt-Check“ ist der Name, den die Regel für `main` verlangt.
+- Ändern sich die Build-Schritte in `pages.yml`, hier mitziehen (und umgekehrt).
+
 ## Deployment (GitHub Pages)
 
 - GitHub Action [.github/workflows/pages.yml](../../.github/workflows/pages.yml) bei jedem Push auf `main`: holt die Samples per Deploy-Key (Secret `SAMPLES_DEPLOY_KEY`, nur Lesezugriff auf `jbkstr/lauscher-samples`), baut `i18n/dist/`, `knowledge/dist/` und `sw.js`, führt den Projekt-Check aus (`--no-bundle`; schlägt er fehl, geht nichts live) und veröffentlicht **nur eine Allowlist**: genau die Dateien, die `collect_assets()` in [scripts/build-sw.py](../../scripts/build-sw.py) findet (alles aus index.html inkl. `data-lazy-src`, Rechtstext-Seiten, Manifest, Fonts, Icons) plus `sw.js`.
