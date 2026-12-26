@@ -224,6 +224,16 @@
           <p id="welcomeRestoreStatus" class="welcome-restore-status hidden" role="alert"></p>
         </div>
 
+        <!-- Link mit geteilten Einstellungen in der installierten App: Der Browser könnte ihn hier nicht öffnen -->
+        <div class="welcome-paste-link">
+          <button type="button" id="welcomePasteLinkBtn" class="welcome-path-more-btn" aria-expanded="false" aria-controls="welcomePasteLinkForm" data-i18n="welcome.pasteLinkBtn">Link mit Einstellungen bekommen?</button>
+          <form id="welcomePasteLinkForm" class="welcome-paste-link-form hidden" novalidate>
+            <input type="text" inputmode="url" id="welcomePasteLinkInput" class="account-input shared-link-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" aria-label="Link einfügen" data-i18n-aria="settings.pasteLinkTitle" aria-describedby="welcomePasteLinkStatus">
+            <button type="submit" id="welcomePasteLinkSubmitBtn" class="btn-tool" data-i18n="settings.pasteLinkBtn">Link öffnen</button>
+            <p id="welcomePasteLinkStatus" class="shared-link-status hidden" role="alert"></p>
+          </form>
+        </div>
+
         <div class="welcome-panel">
           <div class="welcome-field">
             <label class="account-label" for="welcomeProfileNameInput" data-i18n="space.nameLabel">Dein Name (optional)</label>
@@ -291,6 +301,24 @@
         <div class="welcome-nav-row">
           <button type="button" id="welcomeFocusBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
           <button type="button" id="welcomeFocusNextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
+        </div>
+      </div>
+
+      <!-- Statt Profil und Schwerpunkt, wenn Lauscher über einen Link mit geteilten Einstellungen geöffnet wurde (js/onboarding.js) -->
+      <div id="welcomeStepShared" class="welcome-step hidden">
+        <h2 id="welcomeSharedTitle" class="welcome-step-title" data-i18n="welcome.sharedTitle">Für dich eingestellt</h2>
+        <p id="welcomeSharedSub" class="welcome-step-sub" data-i18n="welcome.sharedSub">Jemand hat dir passende Einstellungen für Lauscher geschickt. Du kannst später alles ändern.</p>
+        <div class="welcome-panel shared-settings-panel">
+          <strong id="welcomeSharedCustomTitle" class="homework-summary-title hidden"></strong>
+          <dl id="welcomeSharedList" class="shared-settings-list"></dl>
+        </div>
+        <div id="welcomeSharedAppHint" class="shared-settings-app-hint hidden">
+          <p data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
+          <button type="button" id="welcomeSharedCopyBtn" class="btn-tool" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+        </div>
+        <div class="welcome-nav-row">
+          <button type="button" id="welcomeSharedDeclineBtn" class="btn-tool welcome-back-btn" data-i18n="welcome.sharedDeclineBtn">Selbst einrichten</button>
+          <button type="button" id="welcomeSharedApplyBtn" class="btn-primary-action welcome-next-btn" data-i18n="settingsReceive.applyBtn">Übernehmen</button>
         </div>
       </div>
 
@@ -3633,6 +3661,26 @@
               <h4 data-i18n="settings.groupAppData">App &amp; Daten</h4>
             </div>
             <div class="settings-card">
+              <button type="button" id="settingsShareRow" class="settings-row settings-row-compact settings-row-btn" data-settings-sub-open="share-settings">
+                <span class="settings-tile t-peach" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v2M14 20h2M20 20h-1"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.shareTitle">Einstellungen teilen</b>
+                  <span data-i18n="settings.shareSub">Per QR-Code oder Link, z.&nbsp;B. für Schüler oder Eltern</span>
+                </div>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" id="settingsPasteLinkRow" class="settings-row settings-row-compact settings-row-btn" data-settings-sub-open="paste-link">
+                <span class="settings-tile t-lilac" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.pasteLinkTitle">Link einfügen</b>
+                  <span data-i18n="settings.pasteLinkSub">Geteilte Einstellungen oder Hausaufgabe öffnen</span>
+                </div>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
               <button id="settingsManageMixesBtn" class="settings-row settings-row-compact settings-row-btn" type="button">
                 <span class="settings-tile t-sage" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="17.5" cy="15.5" r="3"/></svg>
@@ -3689,6 +3737,40 @@
 
         <!-- Unter-Ansichten im selben Einstellungs-Fenster -->
         <div id="settingsSubPane" class="settings-sub-pane hidden">
+
+          <!-- Sub: Einstellungen teilen (js/settings-share.js) -->
+          <div class="settings-sub-panel hidden" data-settings-sub="share-settings">
+            <p class="settings-sub-intro" data-i18n="settings.shareIntro">Wähle, wie Lauscher bei der anderen Person eingestellt sein soll. Deine eigene App bleibt, wie sie ist.</p>
+            <div class="settings-card">
+              <div class="settings-field">
+                <div class="settings-field-head">
+                  <label class="settings-share-label" for="settingsShareTitleInput" data-i18n="settings.shareNameLabel">Titel (optional)</label>
+                </div>
+                <input type="text" id="settingsShareTitleInput" class="account-input" maxlength="32" autocomplete="off" placeholder="z. B. Für den Anfang" data-i18n-placeholder="settings.shareNamePlaceholder" aria-describedby="settingsShareTitleHint">
+                <span id="settingsShareTitleHint" class="settings-share-note" data-i18n="settings.shareNameHint">Der Titel steht im Link. Schreib keine persönlichen Angaben hinein.</span>
+              </div>
+            </div>
+            <div id="settingsShareForm" class="settings-share-form"></div>
+            <div class="settings-share-actions">
+              <button type="button" id="settingsShareCreateBtn" class="btn-primary-action" data-i18n="settings.shareCreateBtn">QR-Code &amp; Link anzeigen</button>
+              <button type="button" id="settingsShareResetBtn" class="btn-secondary-action hidden" data-i18n="settings.shareResetBtn">Zurück auf meine Einstellungen</button>
+            </div>
+          </div>
+
+          <!-- Sub: Link einfügen (js/settings-share.js) -->
+          <div class="settings-sub-panel hidden" data-settings-sub="paste-link">
+            <p class="settings-sub-intro" data-i18n="settings.pasteLinkIntro">Hast du einen Lauscher-Link bekommen? Kopiere ihn und füge ihn hier ein. Das klappt mit geteilten Einstellungen, Hausaufgaben und Lernpfaden.</p>
+            <form id="settingsPasteLinkForm" class="settings-card" novalidate>
+              <div class="settings-field">
+                <div class="settings-field-head">
+                  <label class="settings-share-label" for="settingsPasteLinkInput" data-i18n="settings.pasteLinkLabel">Link</label>
+                </div>
+                <input type="text" inputmode="url" id="settingsPasteLinkInput" class="account-input shared-link-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" aria-describedby="settingsPasteLinkStatus">
+                <p id="settingsPasteLinkStatus" class="shared-link-status hidden" role="alert"></p>
+                <button type="submit" id="settingsPasteLinkBtn" class="btn-primary-action" data-i18n="settings.pasteLinkBtn">Link öffnen</button>
+              </div>
+            </form>
+          </div>
 
           <!-- Sub 1: Eltern-PIN -->
           <div class="settings-sub-panel hidden" data-settings-sub="explorer-pin" id="explorerPinSettingsBox">
@@ -4063,6 +4145,30 @@
           <button id="homeworkStartLaunchBtn" type="button" class="btn-primary-action homework-launch-btn" data-i18n="homework.startLaunchBtn">▶ Loslegen</button>
           <button id="homeworkStartSaveMixBtn" type="button" class="btn-secondary-action" data-i18n="homework.saveExerciseBtn">Übung merken</button>
           <button id="homeworkStartLaterBtn" type="button" class="theme-unlock-later" data-i18n="homework.laterBtn">Später</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Eigenständiges Modal: geteilte Einstellungen ansehen und übernehmen (js/settings-share.js) -->
+  <div id="settingsReceiveBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="settingsReceiveHeading" aria-describedby="settingsReceiveIntro">
+    <div class="modal-dialog homework-modal-dialog">
+      <div class="modal-header">
+        <h3 id="settingsReceiveHeading" data-i18n="settingsReceive.heading">Geteilte Einstellungen</h3>
+        <button id="closeSettingsReceiveBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body homework-modal-body">
+        <strong id="settingsReceiveCustomTitle" class="homework-summary-title hidden"></strong>
+        <p id="settingsReceiveIntro" class="homework-modal-intro"></p>
+        <dl id="settingsReceiveList" class="shared-settings-list"></dl>
+        <p id="settingsReceiveNote" class="homework-modal-intro" data-i18n="settingsReceive.note">Dein Name, dein Übungsstand und deine Ergebnisse bleiben, wie sie sind.</p>
+        <div id="settingsReceiveAppHint" class="shared-settings-app-hint hidden">
+          <p data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
+          <button type="button" id="settingsReceiveCopyBtn" class="btn-tool" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+        </div>
+        <div class="homework-start-actions">
+          <button id="settingsReceiveApplyBtn" type="button" class="btn-primary-action" data-i18n="settingsReceive.applyBtn">Übernehmen</button>
+          <button id="settingsReceiveCancelBtn" type="button" class="btn-secondary-action"></button>
         </div>
       </div>
     </div>
@@ -5038,6 +5144,7 @@
   <script src="js/reminders.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/explorer.js"></script>
+  <script src="js/settings-share.js"></script>
   <script src="js/knowledge-bridge.js"></script>
 
 </body>

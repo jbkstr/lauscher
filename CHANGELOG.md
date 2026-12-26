@@ -5,6 +5,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- You can now share app settings by QR code or link, for example as a teacher for parents and children. Under Settings, "App & data", "Share settings" lets you put together Explorer Mode, instruments, focus, learning path, daily round, learning aids, note names and the break reminder. Your own app stays as it is. The other person sees what will change, decides, and can undo it. If a parent PIN is active, Lauscher asks for it first. On the very first start, the shared settings replace the questions about profile and starting point.
+- "Paste link" in the settings opens shared settings, homework and learning paths directly in the installed app, because scanned links open in the browser.
 - Norwegian (`no`, Norsk / Bokmål) is now available as the 13th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
 - Dutch (`nl`, Nederlands) is now available as the 11th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
 - Swedish (`sv`, Svenska) is now available as the 12th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section. Note names follow current Swedish teaching (B and B♭, in Knowledge texts B and Bess); the traditional H and B with Swedish forms such as Fiss and Ess can be selected in the settings.
@@ -22,6 +24,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - In Norwegian, more than 400 texts that still appeared in English are now translated, including the whole vocal warm-up, all exam levels, the interactive circle of fifths and the names of chords, modes and tunings. Exercises now have the same name on the tile, in lists and in the instructions.
 - In Norwegian, intervals now use the international short forms (m3, M3) by default, and the vowel exercise in the vocal warm-up uses Norwegian vowels.
 - In Dutch, the same 400+ texts that still appeared in English are now translated, and the vowel exercise in the vocal warm-up uses Dutch vowels.
+- After you closed the card for a homework link with "Later", it no longer opens again right away.
 - In the welcome assistant, the step counter ("Step 2 of 5") now appears in the language you chose instead of staying in English.
 - In Urdu and Arabic, the arrows on buttons and links, for example "Next question" or the links to Knowledge, now point in the reading direction. The same goes for arrows between steps in instructions.
 - On very narrow phones, "Up next" on the learning path page now sits below the title, so long names no longer break in the middle of a word. On the Polish home page, the text below the suggested exercise is no longer cut off.

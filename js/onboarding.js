@@ -9,6 +9,12 @@ const WELCOME_WIZARD_BASE_STEPS = [
   "welcomeStepFocus"
 ];
 
+// Mit geteilten Einstellungen (#set=…, js/settings-share.js) ersetzt eine Karte die Fragen zu Profil und Schwerpunkt
+const WELCOME_WIZARD_SHARED_STEPS = [
+  "welcomeStepLang",
+  "welcomeStepShared"
+];
+
 const WELCOME_WIZARD_BEGINNER_STEPS = [
   "welcomeStepBeginner1",
   "welcomeStepBeginner2",
@@ -19,6 +25,7 @@ const ALL_WELCOME_WIZARD_STEPS = [
   "welcomeStepLang",
   "welcomeStepProfile",
   "welcomeStepFocus",
+  "welcomeStepShared",
   "welcomeStepBeginner1",
   "welcomeStepBeginner2",
   "welcomeStepBeginner3",
@@ -35,6 +42,7 @@ const _welcomeOnboardingState = {
   showAllPaths: false,
   beginnerIntroOptIn: false,
   beginnerPresetApplied: false,
+  shared: null,                // Geteilte Einstellungen aus einem Link: { payload, baseline, undo, fromUrl }
   selecting: false,
   exiting: false,
   stepTimer: null,
@@ -61,7 +69,7 @@ function hasLocalReminderOnboardingStep() {
 }
 
 function getActiveWelcomeWizardSteps() {
-  const steps = [...WELCOME_WIZARD_BASE_STEPS];
+  const steps = [...(_welcomeOnboardingState.shared ? WELCOME_WIZARD_SHARED_STEPS : WELCOME_WIZARD_BASE_STEPS)];
   if (_welcomeOnboardingState.beginnerIntroOptIn) {
     steps.push(...WELCOME_WIZARD_BEGINNER_STEPS);
   }
@@ -336,6 +344,28 @@ function bindWelcomeOnboardingControls() {
     setWelcomeRestoreStatus("");
     if (typeof openProfileBackupFilePicker === "function") openProfileBackupFilePicker();
   });
+  document.getElementById("welcomePasteLinkBtn")?.addEventListener("click", (e) => {
+    const form = document.getElementById("welcomePasteLinkForm");
+    const open = Boolean(form?.classList.contains("hidden"));
+    form?.classList.toggle("hidden", !open);
+    e.currentTarget.setAttribute("aria-expanded", String(open));
+    if (open) document.getElementById("welcomePasteLinkInput")?.focus();
+  });
+  document.getElementById("welcomePasteLinkForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    submitWelcomePastedLink();
+  });
+  document.getElementById("welcomePasteLinkInput")?.addEventListener("input", (e) => {
+    setPasteLinkStatus(document.getElementById("welcomePasteLinkStatus"), e.target, "");
+  });
+  document.getElementById("welcomeSharedApplyBtn")?.addEventListener("click", () => {
+    if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+    acceptWelcomeSharedSettings();
+  });
+  document.getElementById("welcomeSharedDeclineBtn")?.addEventListener("click", declineWelcomeSharedSettings);
+  document.getElementById("welcomeSharedCopyBtn")?.addEventListener("click", () => {
+    copyReceivedSettingsLink(_welcomeOnboardingState.shared?.payload);
+  });
   ["welcomeStartNewBtn", "welcomeStartKnownBtn"].forEach(id => {
     const btn = document.getElementById(id);
     btn?.addEventListener("click", () => chooseWelcomeStart(btn.dataset.welcomeStart));
@@ -444,6 +474,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
     renderWelcomeFocusStep();
     if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   }
+  if (nextStepId === "welcomeStepShared") renderWelcomeSharedStep();
   if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerUI();
   if (nextStepId === "welcomeStepStats") renderWelcomeStatsStep();
   if (nextStepId === "welcomeStepReminder" && typeof renderLocalReminderSettingsUI === "function") {
@@ -485,6 +516,61 @@ function goToWelcomeStep(targetIdx, options = {}) {
 function isWelcomeOnboardingOpen() {
   const overlay = typeof document !== "undefined" ? document.getElementById("welcomeOnboarding") : null;
   return Boolean(overlay && !overlay.classList.contains("hidden") && !_welcomeOnboardingState.exiting);
+}
+
+// ---------- Geteilte Einstellungen (js/settings-share.js) ----------
+
+function setWelcomeSharedSettings(payload, { fromUrl = false } = {}) {
+  _welcomeOnboardingState.shared = { payload, fromUrl, baseline: null, undo: null };
+}
+
+/** Link im offenen Assistenten eingefügt oder geöffnet: gleich zur Karte, vor der Sprachwahl erst danach. */
+function offerSharedSettingsInWelcome(payload) {
+  _welcomeOnboardingState.shared?.undo?.();
+  setWelcomeSharedSettings(payload);
+  if (_welcomeOnboardingState.currentStep === 0) renderWelcomeProgress();
+  else goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepShared"));
+  return true;
+}
+
+function renderWelcomeSharedStep() {
+  const shared = _welcomeOnboardingState.shared;
+  if (!shared) return;
+  // Vergleich mit dem Stand vor dem Übernehmen, damit die Liste beim Zurückgehen gleich bleibt
+  if (!shared.undo) shared.baseline = readCurrentSharedSettings();
+  const titleEl = document.getElementById("welcomeSharedCustomTitle");
+  if (titleEl) {
+    titleEl.textContent = shared.payload.title || "";
+    titleEl.classList.toggle("hidden", !shared.payload.title);
+  }
+  renderSharedSettingsList(document.getElementById("welcomeSharedList"), shared.payload.values, { baseline: shared.baseline, firstRun: true });
+  document.getElementById("welcomeSharedAppHint")?.classList.toggle("hidden", !shared.fromUrl || !shouldShowInstalledAppHint());
+}
+
+function acceptWelcomeSharedSettings() {
+  const shared = _welcomeOnboardingState.shared;
+  if (!shared) return;
+  if (!shared.undo) shared.undo = applySharedSettings(shared.payload.values);
+  clearHomeworkUrlHash();
+  goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepStats"));
+}
+
+/** „Selbst einrichten“: Die Fragen des Assistenten kommen wie ohne Link. */
+function declineWelcomeSharedSettings() {
+  _welcomeOnboardingState.shared?.undo?.();
+  _welcomeOnboardingState.shared = null;
+  clearHomeworkUrlHash();
+  goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepProfile"));
+}
+
+function submitWelcomePastedLink() {
+  const status = document.getElementById("welcomePasteLinkStatus");
+  submitPastedLink(document.getElementById("welcomePasteLinkInput"), status, {
+    onHomework: (hw) => {
+      keepHomeworkForLater(hw);
+      showAppToast(`✓ ${tr("Die Übung öffnet sich nach dem Einrichten", "The exercise opens after setup")}`, "success");
+    }
+  });
 }
 
 /** Fehlermeldung unter „Sicherung laden“ im Assistenten (leer = ausblenden). */
@@ -588,6 +674,9 @@ function openFirstRunOnboarding() {
   _welcomeOnboardingState.showAllPaths = false;
   _welcomeOnboardingState.beginnerIntroOptIn = false;
   _welcomeOnboardingState.beginnerPresetApplied = false;
+  _welcomeOnboardingState.shared = null;
+  const sharedFromUrl = takePendingSharedSettings();
+  if (sharedFromUrl) setWelcomeSharedSettings(sharedFromUrl, { fromUrl: true });
   _welcomeOnboardingState.selecting = false;
   _welcomeOnboardingState.exiting = false;
 

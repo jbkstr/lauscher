@@ -32781,5 +32781,57 @@ registerColocatedPhrases({
     nl: "Tweede tik: X, de snaar blijft stil. Derde tik: weer leeg. Een andere fret verplaatst de vinger.",
     sv: "Andra trycket: X, strängen är tyst. Tredje trycket: tomt igen. Ett annat band flyttar fingret.",
     no: "Andre trykk: X, strengen forblir stum. Tredje trykk: tom igjen. Et annet bånd flytter fingeren."
+  },
+  "Einstellungen für Lauscher": {
+    fr: "Réglages pour Lauscher",
+    es: "Ajustes para Lauscher",
+    it: "Impostazioni per Lauscher",
+    nl: "Instellingen voor Lauscher",
+    no: "Innstillinger for Lauscher",
+    pl: "Ustawienia dla Lauschera",
+    uk: "Налаштування для Lauscher",
+    ur: "Lauscher کے لیے ترتیبات",
+    tr: "Lauscher ayarları",
+    ar: "إعدادات Lauscher",
+    sv: "Inställningar för Lauscher"
+  },
+  "Wer den QR-Code scannt oder den Link öffnet, sieht zuerst, was sich ändert, und entscheidet dann selbst. Name, Übungsstand und Ergebnisse stecken nicht im Link. Ist Lauscher als App installiert, lässt sich der Link dort unter Einstellungen → „Link einfügen“ einsetzen.": {
+    fr: "Toute personne qui scanne le code QR ou ouvre le lien voit d’abord ce qui va changer, puis décide elle-même. Le lien ne contient ni nom, ni progression, ni résultats. Si Lauscher est installé comme app, le lien peut y être collé dans Paramètres → « Coller un lien ».",
+    es: "Quien escanea el código QR o abre el enlace ve primero qué va a cambiar y después decide. El enlace no contiene nombres, progreso ni resultados. Si Lauscher está instalado como app, el enlace se puede pegar allí en Ajustes → «Pegar enlace».",
+    it: "Chi scansiona il codice QR o apre il link vede prima che cosa cambia e poi decide. Il link non contiene nomi, progressi né risultati. Se Lauscher è installato come app, il link si può incollare lì in Impostazioni → «Incolla link».",
+    nl: "Wie de QR-code scant of de link opent, ziet eerst wat er verandert en beslist dan zelf. De link bevat geen naam, voortgang of resultaten. Is Lauscher als app geïnstalleerd, dan kun je de link daar plakken via Instellingen → ‘Link plakken’.",
+    no: "Den som skanner QR-koden eller åpner lenken, ser først hva som endres, og bestemmer så selv. Lenken inneholder ikke navn, fremgang eller resultater. Hvis Lauscher er installert som app, kan lenken limes inn der under Innstillinger → «Lim inn lenke».",
+    pl: "Kto zeskanuje kod QR lub otworzy link, najpierw zobaczy, co się zmieni, a potem sam zdecyduje. Link nie zawiera imienia, postępów ani wyników. Jeśli Lauscher jest zainstalowany jako aplikacja, link można w niej wkleić: Ustawienia → „Wklej link”.",
+    uk: "Той, хто сканує QR-код або відкриває посилання, спершу бачить, що зміниться, а потім вирішує сам. У посиланні немає імені, прогресу чи результатів. Якщо Lauscher установлено як застосунок, посилання можна вставити там: Налаштування → «Вставити посилання».",
+    ur: "جو بھی کیو آر کوڈ اسکین کرے یا لنک کھولے، اسے پہلے نظر آتا ہے کہ کیا بدلے گا، پھر وہ خود فیصلہ کرتا ہے۔ لنک میں نام، پیش رفت اور نتائج شامل نہیں ہوتے۔ اگر Lauscher ایپ کے طور پر انسٹال ہے تو لنک وہاں ترتیبات ← «لنک پیسٹ کریں» میں ڈالا جا سکتا ہے۔",
+    tr: "QR kodunu tarayan veya bağlantıyı açan kişi önce nelerin değişeceğini görür, sonra kendisi karar verir. Bağlantıda ad, ilerleme ve sonuçlar yer almaz. Lauscher uygulama olarak yüklüyse bağlantı orada Ayarlar → “Bağlantı yapıştır” bölümüne yapıştırılabilir.",
+    ar: "من يمسح رمز QR أو يفتح الرابط يرى أولًا ما الذي سيتغيّر، ثم يقرّر بنفسه. لا يحتوي الرابط على الاسم أو التقدّم أو النتائج. إذا كان Lauscher مثبّتًا كتطبيق، فيمكن لصق الرابط هناك من الإعدادات ← «لصق رابط».",
+    sv: "Den som skannar QR-koden eller öppnar länken ser först vad som ändras och bestämmer sedan själv. Länken innehåller inte namn, framsteg eller resultat. Om Lauscher är installerat som app kan länken klistras in där under Inställningar → ”Klistra in länk”."
+  },
+  "QR-Code für diese Einstellungen": {
+    fr: "Code QR pour ces réglages",
+    es: "Código QR para estos ajustes",
+    it: "Codice QR per queste impostazioni",
+    nl: "QR-code voor deze instellingen",
+    no: "QR-kode for disse innstillingene",
+    pl: "Kod QR dla tych ustawień",
+    uk: "QR-код для цих налаштувань",
+    ur: "ان ترتیبات کے لیے کیو آر کوڈ",
+    tr: "Bu ayarlar için QR kod",
+    ar: "رمز QR لهذه الإعدادات",
+    sv: "QR-kod för de här inställningarna"
+  },
+  "Link kopiert": {
+    fr: "Lien copié",
+    es: "Enlace copiado",
+    it: "Link copiato",
+    nl: "Link gekopieerd",
+    no: "Lenke kopiert",
+    pl: "Link skopiowany",
+    uk: "Посилання скопійовано",
+    ur: "لنک کاپی ہو گیا",
+    tr: "Bağlantı kopyalandı",
+    ar: "تم نسخ الرابط",
+    sv: "Länken har kopierats"
   }
 });

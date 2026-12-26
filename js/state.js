@@ -1137,7 +1137,9 @@ function refreshLanguageDependentUI(lang) {
     if (typeof renderWelcomeProgress === "function") renderWelcomeProgress();
     if (typeof renderWelcomeProfileStep === "function") renderWelcomeProfileStep();
     if (typeof renderWelcomeFocusStep === "function") renderWelcomeFocusStep();
+    renderWelcomeSharedStep();
   }
+  refreshSharedSettingsUI();
   renderHomeQuickMixBar();
   state.updateQuickStartLabel();
   renderKnowledgeHub();

@@ -545,7 +545,9 @@ function openExplorerPinModal(mode, options = {}) {
   }
 
   setModalVisibility("explorerPin");
-  pushAppHistory("explorerPin");
+  // replaceHistory: Das aufrufende Fenster schließt nach der PIN ganz, sein Eintrag darf nicht liegen bleiben
+  if (options.replaceHistory) replaceAppHistory("explorerPin");
+  else pushAppHistory("explorerPin");
   setTimeout(() => {
     try { input1?.focus(); } catch (_) {}
   }, 40);
@@ -631,6 +633,7 @@ function requestExplorerPinProtectedAction(onAuthorized, options = {}) {
   openExplorerPinModal("verify", {
     description: options.description,
     returnModal: options.returnModal !== undefined ? options.returnModal : "settings",
+    replaceHistory: options.replaceHistory,
     onAuthorized
   });
 }
