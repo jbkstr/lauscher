@@ -1,6 +1,6 @@
 // Schlussmusik (js/closing-music.js) nach Tagesrunde und Übe-Mix: Tonsatz und Vortrag werden über alle Fassungen, Klangbausteine
 // und viele Zufallswerte geprüft (Schlussakkord nach 5 bis 6 Sekunden, nach 8 Sekunden Stille, ruhiger Schluss, spielbarer Umfang),
-// dazu die Auswahl (passend zur Runde, nie dieselbe Phrase zweimal hintereinander, auch nach Neustart und zwischen Runde und Mix)
+// dazu die Auswahl (passend zur Runde, nie dieselbe Phrase zweimal hintereinander, innerhalb einer Sitzung auch zwischen Runde und Mix)
 // und der Ablauf im Rundenfenster (Tipp, Escape, Hintergrund, anderes Fenster, Stille, Meilensteine im Rückblick).
 "use strict";
 
@@ -110,12 +110,11 @@ module.exports = (t) => {
     const rounds = ctx.iterations({ fast: 40, standard: 400, deep: 3000 });
     const keys = ["P5", "M6", "maj", "m3", "m6", "min", "authentic", "dorian", "P4"];
     const seen = new Set();
-    getLex("closingMusicHistory = null");
+    sb.resetClosingMusicHistory();
     let last = "";
     for (let i = 0; i < rounds; i++) {
       const pick = list => list[Math.floor(ctx.rng() * list.length)];
       const m = material(Array.from({ length: 1 + Math.floor(ctx.rng() * 4) }, () => pick(modes)), Object.fromEntries([pick(keys), pick(keys)].map(k => [k, "x"])));
-      if (i % 5 === 0) getLex("closingMusicHistory = null"); // Neustart: nur der Speicher zählt
       const choice = sb.pickClosingMusic(m);
       assert.ok(choice, "immer eine Wahl");
       assert.notEqual(choice.phrase.id, last, `Runde ${i}`);
@@ -124,16 +123,13 @@ module.exports = (t) => {
       sb.noteClosingMusicPlayed(choice.id);
     }
     if (rounds >= 400) assert.equal(seen.size, 18, "jede Fassung kommt vor");
-    // Zwei Wochen lang dieselbe Runde: jede Fassung der passenden Phrasen kommt dran, bevor sich eine wiederholt
+    // Dieselbe Runde wiederholt: jede Fassung der passenden Phrasen kommt dran, bevor sich eine wiederholt
     sb.resetClosingMusicHistory();
     const two = Array.from({ length: 14 }, () => { const c = sb.pickClosingMusic(material(["cadence"])); sb.noteClosingMusicPlayed(c.id); return c.id; });
     assert.equal(new Set(two.slice(0, 6)).size, 6);
-    // Kaputter Speicher stört nicht
-    for (const broken of ["{", "null", "[1,2]", "\"x\""]) {
-      sb.localStorage.setItem("lauschebaer_closing_music_v1", broken);
-      getLex("closingMusicHistory = null");
-      assert.ok(sb.pickClosingMusic(material([])));
-    }
+    assert.equal(sb.localStorage.getItem("lauschebaer_closing_music_v1"), null);
+    sb.resetClosingMusicHistory();
+    assert.equal(getLex("closingMusicHistory").length, 0);
     // Nur geladene Instrumente
     assert.ok(sb.pickClosingMusic(material(["cadence"]), stems => stems.every(s => s === "piano")).stems.every(s => s === "piano"));
     assert.equal(sb.pickClosingMusic(material(["cadence"]), () => false), null);
@@ -261,7 +257,7 @@ module.exports = (t) => {
     assert.equal(log.prefetched.length, 1);
     const chosen = run.closingMusic.id;
     finish();
-    assert.equal(JSON.parse(sb.localStorage.getItem("lauschebaer_closing_music_v1")).pop(), chosen);
+    assert.equal(getLex("closingMusicHistory").at(-1), chosen);
   });
 
   t.test("Rundenende: Meilensteine stehen im Rückblick, sonst wie gewohnt als Hinweis", FLOW, (ctx) => {

@@ -118,25 +118,8 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   const registeredGroup = getExerciseModeHandler(type, "tutorialGroup");
   if (typeof registeredGroup === "function") return registeredGroup(ex);
   if (typeof registeredGroup === "string") return registeredGroup;
-  if (type === "cadence") return "cadence";
+  // Alias: cadence-endings / cadence-endings-minor erzeugen Aufgaben mit ex.type === "cadence-ending"
   if (type === "cadence-ending") return "cadence-ending";
-  if (type === "solfege") return "solfege";
-  if (type === "melody") return ex.melodyStyle === "dictation" ? "melody-dictation" : "melody";
-  if (type === "rhythm-dictation") return "rhythm-dictation";
-  if (type === "rhythm-tap") return "rhythm-tap";
-  if (type === "rhythm-meter" || type === "rhythm-groove") return "rhythm-choice";
-  if (isNotationMode(type)) {
-    if (isNotationTheoryMode(type)) return type;
-    if (isNotationSymbolsMode(type)) return "notation-symbols";
-    if (type === "notation-chord-build") return type;
-    if (isNotationBuildMode(type)) return "notation-build";
-    if (isNotationIntervalMode(type)) return "notation-intervals";
-    return ex.isChordReading ? "notation-chords" : "notation-keys";
-  }
-  if (type === "prod-tone" || type === "prod-eq-noise") return "production";
-  if (type.startsWith("modes-")) return "modes";
-  if (type === "interval-chords" || type === "chord-inversions" || type === "chord-type-inversion" || isChordArpeggioMode(type)) return "chord";
-  if (type.startsWith("interval-")) return "interval";
   return null;
 }
 
@@ -239,8 +222,8 @@ function getTutorialMeta(groupId, ex) {
           "Listen: follow the melody slots along the top."
         ),
         answerPrompt: () => tr(
-          "Jetzt wird Ton für Ton auf der Klaviatur nachgespielt – jede grüne Taste löst den nächsten Platz.",
-          "Now play back note by note on the keyboard — each green key fills the next slot."
+          "Jetzt wird Ton für Ton auf der Klaviatur nachgespielt – jede richtige Taste löst den nächsten Platz.",
+          "Now play back note by note on the keyboard — each correct key fills the next slot."
         )
       };
     case "melody-dictation":
@@ -287,8 +270,8 @@ function getTutorialMeta(groupId, ex) {
           "Listen & watch the pad: after the count-in, the pad flashes on every target beat."
         ),
         answerPrompt: () => tr(
-          "Schau genau hin: Immer wenn das Pad grün aufblitzt, wird geklopft!",
-          "Watch closely: tap the pad right whenever it flashes green!"
+          "Schau genau hin: Immer wenn das Pad aufblitzt, wird geklopft!",
+          "Watch closely: tap the pad right whenever it flashes!"
         )
       };
     case "rhythm-choice":
@@ -320,8 +303,8 @@ function getTutorialMeta(groupId, ex) {
           "Look at the leftmost note on the staff (including any key signature or accidental)."
         ),
         answerPrompt: (lbl) => tf(
-          "Diese Note ist {lbl} – tippe die grün markierte Taste, dann rückt die nächste Note nach.",
-          "This note is {lbl} — tap the green key and the next note slides in.",
+          "Diese Note ist {lbl} – tippe die markierte Taste, dann rückt die nächste Note nach.",
+          "This note is {lbl} — tap the marked key and the next note slides in.",
           { lbl }
         )
       };
@@ -454,8 +437,8 @@ function getTutorialMeta(groupId, ex) {
           "Listen to the starting note first."
         ),
         answerPrompt: (lbl) => tf(
-          "Spiele {lbl} auf den grün markierten Tasten.",
-          "Play {lbl} on the green highlighted keys.",
+          "Spiele {lbl} auf den markierten Tasten.",
+          "Play {lbl} on the highlighted keys.",
           { lbl }
         )
       };
@@ -514,8 +497,8 @@ function getTutorialMeta(groupId, ex) {
         title: tr("So funktioniert: Frequenz- & EQ-Training", "How it works: Frequency & EQ"),
         intro: ex?.type === "prod-eq-noise"
           ? tr(
-              "Vergleiche das neutrale Rauschen (Flat) mit dem EQ-Boost und wähle das angehobene Frequenzband.",
-              "Compare the flat noise against the EQ boost and pick the boosted frequency band."
+              "Vergleiche das neutrale Rauschen mit dem EQ-Boost und wähle das angehobene Frequenzband.",
+              "Compare the neutral noise against the EQ boost and pick the boosted frequency band."
             )
           : tr(
               "Höre die reine Tonhöhe des Sinustons und ordne sie unten der passenden Frequenz zu.",
@@ -523,8 +506,8 @@ function getTutorialMeta(groupId, ex) {
             ),
         listen: ex?.type === "prod-eq-noise"
           ? tr(
-              "Hör zu: Erst neutrales Rauschen (Flat), dann schaltet der EQ-Boost dazu.",
-              "Listen: first flat noise, then the EQ boost switches in."
+              "Hör zu: Erst neutrales Rauschen, dann schaltet der EQ-Boost dazu.",
+              "Listen: first neutral noise, then the EQ boost switches in."
             )
           : tr(
               "Hör zu: Präge dir die Höhe des Sinustons ein.",
@@ -656,6 +639,30 @@ function getTutorialTimingProfile(groupId, ex) {
   }
 }
 
+// Fokus: Karte (Stufe 1) und Kasten in der Bühne (ab Stufe 2) entstehen bei jedem Schritt neu. Wer sie neu zeichnet oder schließt,
+// ruft vorher const restoreFocus = rememberTutorialFocus() auf und danach restoreFocus(). Im selben Schritt bleibt der Fokus auf
+// seinem Knopf. Ist der Knopf weg, geht er an den Anfang des neuen Schritts, nach der Einführung an den Anfang der Übung.
+// Nie auf einen anderen Knopf: Gehaltenes Enter löste ihn gleich mit aus.
+function rememberTutorialFocus() {
+  const active = document.activeElement;
+  const box = active?.closest?.("#exerciseTutorialCard, #stageTutorialCoach");
+  if (!box) return () => {};
+  const selector = active === box ? null : getControlSelector(active);
+  const showRing = active.matches(":focus-visible");
+  return () => {
+    if (!isControlFocusLost()) return;
+    const next = ["exerciseTutorialCard", "stageTutorialCoach"].map(id => document.getElementById(id)).find(el => el?.getClientRects().length);
+    const button = selector && next?.querySelector(selector);
+    if (button) button.focus(showRing ? { preventScroll: true } : { preventScroll: true, focusVisible: false });
+    else focusViewStart(next, { showRing });
+  };
+}
+
+// Die Karte liegt über der Übung. Ohne eigenen Fokus führte Tab erst durch alles, was sie verdeckt
+function focusTutorialCard() {
+  focusViewStart(document.getElementById("exerciseTutorialCard"), { showRing: Boolean(document.activeElement?.matches?.(":focus-visible")) });
+}
+
 function setTutorialBackdropVisible(visible) {
   document.getElementById("exerciseTutorialBackdrop")?.classList.toggle("hidden", !visible);
 }
@@ -747,6 +754,7 @@ function renderTutorialCardActions(actionsEl, actions = []) {
 function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = false, position = "center", actions = [], lensMode = false, dots = null, richHtml = "" }) {
   const card = document.getElementById("exerciseTutorialCard");
   if (!card) return;
+  const restoreFocus = rememberTutorialFocus();
   setTutorialBackdropVisible(true);
   card.classList.remove("hidden", "is-compact", "is-pos-top", "is-pos-bottom", "is-pos-center", "is-lens-mode");
   if (compact) card.classList.add("is-compact");
@@ -793,6 +801,7 @@ function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = fal
   }
 
   renderTutorialCardActions(actionsEl, actions);
+  restoreFocus();
 }
 
 function syncExerciseDemoButtonUI() {
@@ -804,6 +813,7 @@ function syncExerciseDemoButtonUI() {
 }
 
 function stopExerciseTutorial(options = {}) {
+  const restoreFocus = rememberTutorialFocus();
   const wasRunning = isExerciseTutorialRunning();
   const hadCard = _exTutorial.active;
   const wasCuratedDemo = Boolean(_exTutorial.demoEx?.isTutorialDemo || state.currentExercise?.isTutorialDemo);
@@ -852,7 +862,7 @@ function stopExerciseTutorial(options = {}) {
   if (shouldRefresh && (hadCard || wasCuratedDemo) && state.currentView === "exercise" && !state.exam?.active) {
     generateExercise();
     const freshEx = state.currentExercise;
-    if (options.autoPlay && freshEx && !isNotationMode(freshEx.type)) {
+    if (options.autoPlay && freshEx && !startsExerciseSilently(freshEx.type)) {
       if (typeof ensureAudioReady === "function") ensureAudioReady();
       _exTutorial.autoPlayTimer = setTimeout(() => {
         _exTutorial.autoPlayTimer = null;
@@ -872,6 +882,7 @@ function stopExerciseTutorial(options = {}) {
   } else if (_exScaffold.active && state.currentView === "exercise") {
     syncExerciseTutorialStageUI(state.currentExercise);
   }
+  restoreFocus();
 }
 
 /**
@@ -958,6 +969,7 @@ function openExerciseTutorialIntro(ex = state?.currentExercise, explicitGroupId 
       }
     ]
   });
+  focusTutorialCard();
 }
 
 async function startExerciseTutorialManually() {
@@ -1217,7 +1229,7 @@ function runRhythmTapTutorialDemo(ex, meta, timing, token) {
       ]
     });
     if (padTitle) padTitle.textContent = tr("Jetzt im Takt klopfen!", "Tap in time now!");
-    if (padSub) padSub.textContent = tr("Jedes grüne Aufblitzen = 1 Tippen", "Every green flash = 1 tap");
+    if (padSub) padSub.textContent = tr("Jedes Aufblitzen = 1 Tippen", "Every flash = 1 tap");
 
     // Nach dem Lese-Vorlauf für Schritt 2 spielt der Demo-Takt mit grün aufblitzendem Pad
     scheduleTutorialTimer(() => {
@@ -1628,7 +1640,7 @@ function runExerciseTutorialAnswerPhase(ex, groupId, meta, token) {
   const targetKey = ex.targetItem?.key;
   const targetBtns = typeof findChoiceButtonsForKey === "function"
     ? findChoiceButtonsForKey(ex, targetKey)
-    : Array.from(document.querySelectorAll("#degreeButtonsGrid .degree-btn")).filter(el => el.dataset.choice === targetKey);
+    : Array.from(document.querySelectorAll("#degreeButtonsGrid [data-choice]")).filter(el => el.dataset.choice === targetKey);
   targetBtns.forEach(btn => markTutorialTargetEl(btn, ["btn-correct"]));
 
   if (groupId === "cadence-ending" && typeof revealCadenceEndingBars === "function") {
@@ -1697,6 +1709,7 @@ function openExerciseTutorialLens(ex, groupId, step = 0, options = {}) {
   syncExerciseDemoButtonUI();
   syncSingAlongForTutorial(true);
   renderTutorialLensStep();
+  focusTutorialCard();
 }
 
 function renderTutorialLensStep() {
@@ -1725,7 +1738,7 @@ function renderTutorialLensStep() {
         }
       },
       {
-        label: tr("Unterschied hören →", "Hear the difference →"),
+        label: lens.isSilent ? tr("Unterschied ansehen →", "See the difference →") : tr("Unterschied hören →", "Hear the difference →"),
         cls: "ex-tutorial-btn is-primary",
         onClick: () => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
@@ -1746,7 +1759,7 @@ function renderTutorialLensStep() {
       });
     }
     updateTutorialCardUI({
-      badge: tr("HÖR-IDEE · 1 / 3", "LISTENING IDEA · 1 / 3"),
+      badge: lens.isSilent ? tr("DIE IDEE · 1 / 3", "THE IDEA · 1 / 3") : tr("HÖR-IDEE · 1 / 3", "LISTENING IDEA · 1 / 3"),
       title: lens.ideaTitle(ex),
       text: lens.ideaText(ex),
       mood: "idle",
@@ -1769,7 +1782,7 @@ function renderTutorialLensStep() {
       return `
         <button type="button" class="ex-lens-contrast-btn ${toneCls}${isActive ? " is-active" : ""}" data-lens-contrast="${escapeHtml(o.id)}">
           <span class="ex-lens-contrast-top">
-            <span class="ex-lens-play-pill">▶ ${escapeHtml(tr("Hören", "Listen"))}</span>
+            <span class="ex-lens-play-pill">${lens.isSilent ? escapeHtml(tr("Ansehen", "View")) : `▶ ${escapeHtml(tr("Hören", "Listen"))}`}</span>
             ${isHeard ? `<span class="ex-lens-heard-mark" aria-hidden="true">✓</span>` : ""}
           </span>
           <strong class="ex-lens-contrast-title">${escapeHtml(o.title)}</strong>
@@ -1807,7 +1820,7 @@ function renderTutorialLensStep() {
           }
         },
         {
-          label: tr("Zum Hör-Trick →", "Listening trick →"),
+          label: lens.isSilent ? tr("Zum Merk-Trick →", "Memory trick →") : tr("Zum Hör-Trick →", "Listening trick →"),
           cls: "ex-tutorial-btn is-primary",
           onClick: () => {
             clearTutorialTimers();
@@ -1831,15 +1844,16 @@ function renderTutorialLensStep() {
         if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
         ls.activeContrastId = opt.id;
         ls.heardIds.add(opt.id);
-        try { opt.play(); } catch (_) {}
+        try { opt.play?.(); } catch (_) {}
         renderTutorialLensStep();
       });
     });
     return;
   }
 
-  // Schritt 3: Hör-Trick + direkter Start in Stufe 2 (Hand-in-Hand / Klang-Lupe)
+  // Schritt 3: Hör-Trick + direkter Start in Stufe 2 (Hand-in-Hand / Klang-Lupe) oder gleich in die Übung
   const tricks = lens.tricks(ex) || [];
+  const startsExercise = Boolean(lens.startsExercise?.(ex));
   const tricksHtml = `
     <div class="ex-lens-tricks">
       ${tricks.map((line, i) => `
@@ -1870,10 +1884,15 @@ function renderTutorialLensStep() {
         }
       },
       {
-        label: lens.startCta(ex),
+        label: startsExercise ? tr("Direkt starten", "Start right away") : lens.startCta(ex),
         cls: "ex-tutorial-btn is-primary",
         onClick: () => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          if (startsExercise) {
+            markTutorialGroupSeen(groupId);
+            stopExerciseTutorial();
+            return;
+          }
           startGuidedTutorialStep(groupId, ex);
         }
       }
@@ -1887,6 +1906,7 @@ function startGuidedTutorialStep(groupId, baseEx) {
   const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(groupId) : null;
   if (!recipe || state.currentView !== "exercise" || state.exam?.active) return;
 
+  const restoreFocus = rememberTutorialFocus();
   clearTutorialTimers();
   clearTutorialSpotlights();
   detachTutorialCaptureListeners();
@@ -1920,6 +1940,7 @@ function startGuidedTutorialStep(groupId, baseEx) {
 
   if (recipe.guided.mode === "rhythm-lupe") {
     startGuidedRhythmLupe(demoEx, recipe, token);
+    restoreFocus();
     return;
   }
 
@@ -1927,6 +1948,7 @@ function startGuidedTutorialStep(groupId, baseEx) {
   _exTutorial.guidedHeard = Boolean(recipe.guided.skipListenAudio || typeof recipe.guided.playPrompt === "function");
   document.getElementById("viewExercise")?.classList.add("is-tutorial-running");
   renderGuidedStageCoach(demoEx, recipe);
+  restoreFocus();
 
   // Nach kurzem, ruhigem Atemzug einmal automatisch anspielen (Audio ist durch Klick bereits entsperrt)
   if (!recipe.guided.skipListenAudio) {
@@ -1950,12 +1972,16 @@ function playGuidedDemoAudio(ex, recipe) {
   playSequence();
 }
 
-// Coach-Knopf mit führendem Symbol (▶ / ↻ / ↺): Symbol & Text getrennt, damit der Text in schmalen,
-// flachen Bühnen (Querformat-Phone) weichen kann – Screenreader lesen immer den Text (visually-hidden)
+// Coach-Knopf mit führendem Symbol: Symbol & Text getrennt, damit der Text in schmalen, flachen Bühnen
+// (Querformat-Phone) weichen kann – Screenreader lesen immer den Text (visually-hidden).
+// „↻“/„↺“ stehen nur im Textschlüssel und erscheinen als Icon aus dem Register.
 function coachIconBtnInnerHtml(text) {
   const m = /^([▶↻↺])\s*(.+)$/u.exec(String(text || ""));
   if (!m) return escapeHtml(text);
-  return `<span aria-hidden="true">${m[1]}</span><span class="coach-btn-lbl" aria-hidden="true"> ${escapeHtml(m[2])}</span><span class="visually-hidden">${escapeHtml(m[2])}</span>`;
+  const symbol = m[1] === "▶"
+    ? `<span aria-hidden="true">${m[1]}</span>`
+    : getLauscherIconSVG("ui-replay", { className: "coach-btn-ico", strokeWidth: 2.4 });
+  return `${symbol}<span class="coach-btn-lbl" aria-hidden="true"> ${escapeHtml(m[2])}</span><span class="visually-hidden">${escapeHtml(m[2])}</span>`;
 }
 
 function renderGuidedStageCoach(ex, recipe) {
@@ -1963,6 +1989,7 @@ function renderGuidedStageCoach(ex, recipe) {
   const stage = document.getElementById("centralStageCard");
   if (!coach || !stage || !recipe) return;
 
+  const restoreFocus = rememberTutorialFocus();
   const phase = _exTutorial.phase;
   const lbl = getTutorialTargetDisplayLabel(ex, recipe.groupId);
   stage.classList.add("has-tutorial-coach", "is-coach-guided");
@@ -2081,6 +2108,7 @@ function renderGuidedStageCoach(ex, recipe) {
     startGuidedTutorialStep(recipe.groupId, ex);
   });
 
+  restoreFocus();
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 
@@ -2230,8 +2258,8 @@ function enterGuidedActPhase(ex, recipe) {
   }
 
   if (grid) {
-    grid.querySelectorAll(".degree-btn").forEach(btn => {
-      if (btn.dataset.choice === targetKey) {
+    grid.querySelectorAll(".degree-btn, .vl-choice-btn").forEach(btn => {
+      if ((btn.dataset.choice ?? btn.dataset.choiceKey) === targetKey) {
         targetBtn = btn;
         markTutorialTargetEl(btn, ["tutorial-choice-target"]);
       } else {
@@ -2247,7 +2275,7 @@ function enterGuidedActPhase(ex, recipe) {
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
-      const clickedBtn = e.target?.closest?.(".degree-btn");
+      const clickedBtn = e.target?.closest?.(".degree-btn, .vl-choice-btn");
       if (clickedBtn && clickedBtn === targetBtn) {
         if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
         completeGuidedTileAct(ex, recipe, targetBtn);
@@ -2724,11 +2752,11 @@ function startGuidedRhythmLupe(ex, recipe, token) {
     playedOnce: false
   };
 
-  // Pad bleibt für fehlerfreies Mitklopfen aktiv (ohne echte Auswertung)
+  // Pad bleibt zum Mitklopfen aktiv, gewertet wird hier nichts
   const padBtn = document.getElementById("rhythmTapPadBtn");
   const padTitle = document.getElementById("rhythmPadTitle");
   const padSub = document.getElementById("rhythmPadSub");
-  if (padTitle) padTitle.textContent = tr("Übungs-Pad (fehlerfrei)", "Practice pad (no penalties)");
+  if (padTitle) padTitle.textContent = tr("Übungs-Pad (ohne Wertung)", "Practice pad (no penalties)");
   if (padSub) padSub.textContent = tr("Klopfe in Takt 2 einfach mit!", "Just tap along in bar 2!");
 
   if (padBtn) {
@@ -2766,6 +2794,7 @@ function renderRhythmLupeCoach(ex, recipe) {
   const stage = document.getElementById("centralStageCard");
   if (!coach || !stage || !_exTutorial.lupeState) return;
 
+  const restoreFocus = rememberTutorialFocus();
   const ls = _exTutorial.lupeState;
   const beatsPerBar = ex.beatsPerBar || 4;
   const normalBpm = Math.max(76, Number(state.activeBpm || state.settings?.bpm || 90));
@@ -2856,6 +2885,7 @@ function renderRhythmLupeCoach(ex, recipe) {
     });
   });
 
+  restoreFocus();
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 
@@ -3007,7 +3037,9 @@ function clearExerciseScaffold() {
   _exScaffold.solvedEx = null;
   _exScaffold.graduated = false;
   if (wasActive && !_exTutorial.active) {
+    const restoreFocus = rememberTutorialFocus();
     hideStageTutorialCoach();
+    restoreFocus();
   }
 }
 
@@ -3118,6 +3150,7 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
   const stage = document.getElementById("centralStageCard");
   if (!coach || !stage) return;
 
+  const restoreFocus = rememberTutorialFocus();
   stage.classList.add("has-tutorial-coach", "is-coach-scaffold");
   stage.classList.remove("is-coach-guided", "is-coach-lupe", "is-coach-done");
   coach.classList.remove("hidden");
@@ -3136,6 +3169,7 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
       e.stopPropagation();
       clearExerciseScaffold();
     });
+    restoreFocus();
     if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
     return;
   }
@@ -3187,6 +3221,7 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
     });
   }
 
+  restoreFocus();
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 

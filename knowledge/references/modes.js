@@ -39,13 +39,13 @@ registerRenderers("modes", {
         Ordnet man die 7 Kirchentonarten nicht nach Stufen (1–7), sondern nach ihrer <strong>Helligkeit</strong>, ändert sich von Modus zu Modus jeweils exakt <strong>ein einziger Ton um einen Halbton nach unten</strong> – genau entlang des Quintenzirkels:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lydisch (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lydisch (♯4)</span>
         <span class="mode-spec-chip">2. Ionisch</span>
-        <span class="mode-spec-chip">3. Mixolydisch (b7)</span>
-        <span class="mode-spec-chip">4. Dorisch (b3, b7)</span>
-        <span class="mode-spec-chip">5. Äolisch (+b6)</span>
-        <span class="mode-spec-chip">6. Phrygisch (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Lokrisch (+b5)</span>
+        <span class="mode-spec-chip">3. Mixolydisch (♭7)</span>
+        <span class="mode-spec-chip">4. Dorisch (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Äolisch (+♭6)</span>
+        <span class="mode-spec-chip">6. Phrygisch (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisch (+♭5)</span>
       </div>
     </article>
 
@@ -125,16 +125,16 @@ registerRenderers("modes", {
       </div>
       <h4>Sorted by Brightness (Along the Circle of Fifths)</h4>
       <p>
-        Arrange the 7 church modes from brightest to darkest rather than steps 1–7, and each step swaps literally <strong>one single pitch down a half step</strong> — matching the Circle of Fifths:
+        Arrange the 7 church modes from brightest to darkest rather than steps 1–7, and each step swaps literally <strong>one single pitch down a semitone</strong> — matching the Circle of Fifths:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lydian (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lydian (♯4)</span>
         <span class="mode-spec-chip">2. Ionian</span>
-        <span class="mode-spec-chip">3. Mixolydian (b7)</span>
-        <span class="mode-spec-chip">4. Dorian (b3, b7)</span>
-        <span class="mode-spec-chip">5. Aeolian (+b6)</span>
-        <span class="mode-spec-chip">6. Phrygian (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Locrian (+b5)</span>
+        <span class="mode-spec-chip">3. Mixolydian (♭7)</span>
+        <span class="mode-spec-chip">4. Dorian (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Aeolian (+♭6)</span>
+        <span class="mode-spec-chip">6. Phrygian (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrian (+♭5)</span>
       </div>
     </article>
 
@@ -180,6 +180,184 @@ registerRenderers("modes", {
     </article>
   `;
 },
+  nl: function renderModesReferenceHTML_NL(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_NL
+    : MODES_ENCYCLOPEDIA_NL.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Kernprincipe</span>
+        <span class="k-ratio-chip">Relatief vs. parallel</span>
+      </div>
+      <h4>Wat zijn modi precies?</h4>
+      <p>
+        Een <strong>modus</strong> ontstaat wanneer je precies dezelfde verzameling tonen gebruikt, maar een andere noot als rustpunt en <strong>thuisbasis (tonica)</strong> kiest. Blijf je strikt op de witte pianotoetsen (de tonen van C majeur), dan levert elke begintoon een eigen patroon van hele en halve toonafstanden op: begin op <code>D</code> voor <em>dorisch</em>, <code>E</code> voor <em>frygisch</em>, <code>F</code> voor <em>lydisch</em>, <code>G</code> voor <em>mixolydisch</em>, <code>A</code> voor <em>eolisch</em> of <code>B</code> voor <em>lokrisch</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relatief (dezelfde toetsen)</h5>
+          <p>Handig voor het klavieroverzicht: “D dorisch gebruikt precies dezelfde toetsen als C majeur.” Voor je gehoor in het begin wel lastig, omdat C steeds als thuishaven probeert te klinken.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Parallel (dezelfde grondtoon!)</h5>
+          <p><strong>De sleutel voor gehoortraining:</strong> Speel alle 7 modi vanaf <code>C</code>! Nu verraadt één kenmerkende toon meteen de sfeer (bijv. <code>C → Fis</code> = lydisch, <code>C → Bes</code> = mixolydisch).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Het modale helderheidsspectrum</span>
+        <span class="k-ratio-chip">Helder → Donker</span>
+      </div>
+      <h4>Gesorteerd op helderheid (langs de kwintencirkel)</h4>
+      <p>
+        Orden de 7 kerktoonladders van helderst naar donkerst in plaats van trap 1–7, dan zakt er bij elke stap letterlijk <strong>één enkele toon een halve toon omlaag</strong> — precies volgens de kwintencirkel:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydisch (♯4)</span>
+        <span class="mode-spec-chip">2. Ionisch</span>
+        <span class="mode-spec-chip">3. Mixolydisch (♭7)</span>
+        <span class="mode-spec-chip">4. Dorisch (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolisch (+♭6)</span>
+        <span class="mode-spec-chip">6. Frygisch (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisch (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Modi filteren">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA_NL.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Majeurfamilie (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Mineurfamilie (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mineurvarianten (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (voorbeeld op ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Karaktertoon:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Stappenformule:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Toonladder (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Akkoordlus: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Songwriting &amp; modale harmonie</span>
+        <span class="k-ratio-chip">Het modale centrum vasthouden</span>
+      </div>
+      <h4>Modaal componeren zonder terug te glijden naar majeur</h4>
+      <ul class="k-physics-list">
+        <li><strong>Ontwijk de tritonus van de hoofdtoonsoort:</strong> Binnen de tonen van C majeur vormen <code>F</code> en <code>B</code> de tritonus van G7, die het gehoor meteen terugtrekt naar C. Schrijf je in D dorisch of G mixolydisch? Vermijd dan om te blijven hangen op G7 → C, zodat je gekozen modus centraal blijft staan.</li>
+        <li><strong>Steun op modale lussen met twee akkoorden:</strong> In plaats van lange reeksen van vier akkoorden pendelen modale grooves rustig tussen het tonica-akkoord en het buurakkoord dat de <strong>karaktertoon</strong> benadrukt (bijv. <code>Cm – F</code> in C dorisch zet de heldere <code>A</code> in de schijnwerpers).</li>
+        <li><strong>Veranker met een pedaaltoon (drone):</strong> Een aangehouden open grondtoon + kwint in de bas legt je modale thuisbasis meteen vast — waardoor elke melodische kleur daarboven helder uitkomt.</li>
+      </ul>
+    </article>
+  `;
+},
+  no: function renderModesReferenceHTML_NO(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_NO
+    : MODES_ENCYCLOPEDIA_NO.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Kjerneprinsipp</span>
+        <span class="k-ratio-chip">Relativ vs. parallell</span>
+      </div>
+      <h4>Hva er egentlig modi (kirketonearter)?</h4>
+      <p>
+        En <strong>modus</strong> oppstår når du bruker nøyaktig det samme toneforrådet, men velger en annen tone som hvilepunkt og <strong>hjem (tonika)</strong>. Holder du deg utelukkende til de hvite pianotangentene (tonene i C-dur), gir hver starttone sitt eget mønster av hel- og halvtoner: start på <code>D</code> for <em>dorisk</em>, <code>E</code> for <em>frygisk</em>, <code>F</code> for <em>lydisk</em>, <code>G</code> for <em>miksolydisk</em>, <code>A</code> for <em>eolisk</em> eller <code>H</code> for <em>lokrisk</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relativ (samme tangenter)</h5>
+          <p>Nyttig for oversikt på klaviaturet: «D-dorisk bruker nøyaktig de samme tangentene som C-dur.» For øret kan det være vrient i starten, fordi C hele tiden prøver å høres ut som hjemme.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Parallell (samme grunntone!)</h5>
+          <p><strong>Nøkkelen til hørelære:</strong> Spill alle 7 modi fra <code>C</code>! Da avslører én karaktertone stemningen med én gang (f.eks. <code>C → Fiss</code> = lydisk, <code>C → B</code> = miksolydisk).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Det modale lyshetsspekteret</span>
+        <span class="k-ratio-chip">Lys → Mørk</span>
+      </div>
+      <h4>Sortert etter lyshet (langs kvintsirkelen)</h4>
+      <p>
+        Ordner du de 7 kirketoneartene fra lysest til mørkest i stedet for trinn 1–7, synker bokstavelig talt <strong>én enkelt tone én halvtone ned</strong> på hvert steg – nøyaktig langs kvintsirkelen:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydisk (♯4)</span>
+        <span class="mode-spec-chip">2. Jonisk</span>
+        <span class="mode-spec-chip">3. Miksolydisk (♭7)</span>
+        <span class="mode-spec-chip">4. Dorisk (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolisk (+♭6)</span>
+        <span class="mode-spec-chip">6. Frygisk (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisk (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtrer modi">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA_NO.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Durfamilien (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Mollfamilien (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mollvarianter (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (eksempel på ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Karaktertone:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Trinnformel:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Skala (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Akkordrekke: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Låtskriving &amp; modal harmoni</span>
+        <span class="k-ratio-chip">Holde fast i det modale sentrum</span>
+      </div>
+      <h4>Komponere modalt uten å gli tilbake til dur</h4>
+      <ul class="k-physics-list">
+        <li><strong>Unngå hovedtoneartens tritonus:</strong> Innenfor tonene i C-dur danner <code>F</code> og <code>H</code> tritonusen i G7, som straks trekker øret tilbake til C. Skriver du i D-dorisk eller G-miksolydisk? Unngå å hvile på G7 → C, så forblir den valgte modusen i sentrum.</li>
+        <li><strong>Støtt deg på modale to-akkordsrekker:</strong> I stedet for lange firerrekker pendler modale groover rolig mellom tonikaakkorden og naboakkorden som fremhever <strong>karaktertonen</strong> (f.eks. løfter <code>Cm – F</code> i C-dorisk fram den lyse <code>A</code>-en).</li>
+        <li><strong>Forankre med en borduntone (orgelpunkt):</strong> En liggende åpen grunntone + kvint i bassen låser straks det modale hjemmet – så hver melodisk farge over trer krystallklart fram.</li>
+      </ul>
+    </article>
+  `;
+},
   fr: function renderModesReferenceHTML_FR(familyFilter = "all") {
   const list = MODES_ENCYCLOPEDIA_FR.filter(m => familyFilter === "all" || m.family === familyFilter);
 
@@ -191,7 +369,7 @@ registerRenderers("modes", {
       </div>
       <h4>Qu’est-ce qu’un mode, exactement ?</h4>
       <p>
-        Un <strong>mode</strong> naît lorsqu’on utilise exactement les mêmes notes mais que l’on élit une autre note comme <strong>centre de repos (tonique)</strong>. Restez sur les seules touches blanches du piano (notes de Do majeur) et chaque point de départ dessine un nouvel enchaînement de tons et demi-tons : partez de <code>Ré</code> pour le <em>Dorien</em>, <code>Mi</code> pour le <em>Phrygien</em>, <code>Fa</code> pour le <em>Lydien</em>, <code>Sol</code> pour le <em>Mixolydien</em>, <code>La</code> pour l’<em>Éolien</em> ou <code>Si</code> pour le <em>Locrien</em>.
+        Un <strong>mode</strong> naît lorsqu’on utilise exactement les mêmes notes mais que l’on élit une autre note comme <strong>centre de repos (tonique)</strong>. Reste sur les seules touches blanches du piano (notes de Do majeur) et chaque point de départ dessine un nouvel enchaînement de tons et demi-tons : pars de <code>Ré</code> pour le <em>Dorien</em>, <code>Mi</code> pour le <em>Phrygien</em>, <code>Fa</code> pour le <em>Lydien</em>, <code>Sol</code> pour le <em>Mixolydien</em>, <code>La</code> pour l’<em>Éolien</em> ou <code>Si</code> pour le <em>Locrien</em>.
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
@@ -200,7 +378,7 @@ registerRenderers("modes", {
         </div>
         <div class="k-compare-box is-peach">
           <h5>2. Approche parallèle (Même fondamentale !)</h5>
-          <p><strong>La clé de l’écoute :</strong> jouez les 7 modes en partant de <code>Do</code> ! Une seule note signature révèle alors aussitôt la couleur (ex. <code>Do → Fa♯</code> = Lydien, <code>Do → Si♭</code> = Mixolydien).</p>
+          <p><strong>La clé de l’écoute :</strong> joue les 7 modes en partant de <code>Do</code> ! Une seule note signature révèle alors aussitôt la couleur (ex. <code>Do → Fa♯</code> = Lydien, <code>Do → Si♭</code> = Mixolydien).</p>
         </div>
       </div>
     </article>
@@ -212,16 +390,16 @@ registerRenderers("modes", {
       </div>
       <h4>Classés du plus lumineux au plus sombre (selon le cycle des quintes)</h4>
       <p>
-        Alignez les 7 modes ecclésiastiques du plus radieux au plus ténébreux plutôt que par degrés 1–7 : à chaque étape, une <strong>seule note descend d’un demi-ton</strong> — exactement dans l’ordre du cycle des quintes :
+        Aligne les 7 modes ecclésiastiques du plus radieux au plus ténébreux plutôt que par degrés 1–7 : à chaque étape, une <strong>seule note descend d’un demi-ton</strong> — exactement dans l’ordre du cycle des quintes :
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lydien (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lydien (♯4)</span>
         <span class="mode-spec-chip">2. Ionien</span>
-        <span class="mode-spec-chip">3. Mixolydien (b7)</span>
-        <span class="mode-spec-chip">4. Dorien (b3, b7)</span>
-        <span class="mode-spec-chip">5. Éolien (+b6)</span>
-        <span class="mode-spec-chip">6. Phrygien (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Locrien (+b5)</span>
+        <span class="mode-spec-chip">3. Mixolydien (♭7)</span>
+        <span class="mode-spec-chip">4. Dorien (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Éolien (+♭6)</span>
+        <span class="mode-spec-chip">6. Phrygien (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrien (+♭5)</span>
       </div>
     </article>
 
@@ -260,9 +438,9 @@ registerRenderers("modes", {
       </div>
       <h4>Écrire modal sans retomber malgré soi en Majeur</h4>
       <ul class="k-physics-list">
-        <li><strong>Évitez le triton de la gamme mère :</strong> Dans les notes de Do majeur, <code>Fa</code> et <code>Si</code> forment le triton de Sol7 qui tire l’oreille tout droit vers Do. Vous composez en Ré Dorien ou Sol Mixolydien ? Évitez d’appuyer sur Sol7 → Do pour protéger le foyer du mode.</li>
-        <li><strong>Appuyez-vous sur des boucles à deux accords :</strong> Au lieu de longues cadences fonctionnelles, faites respirer votre morceau entre la tonique et l’accord voisin contenant la <strong>note caractéristique</strong> (ex. <code>Dom – Fa</code> en Do Dorien met en relief le <code>La</code> lumineux).</li>
-        <li><strong>Ancrez avec un bourdon (pédale) :</strong> Tenir une quinte vide à vide à la basse fixe immédiatement le centre modal — chaque intervalle caractéristique rayonne aussitôt au-dessus.</li>
+        <li><strong>Évite le triton de la gamme mère :</strong> Dans les notes de Do majeur, <code>Fa</code> et <code>Si</code> forment le triton de Sol7 qui tire l’oreille tout droit vers Do. Tu composes en Ré Dorien ou Sol Mixolydien ? Évite d’appuyer sur Sol7 → Do pour protéger le foyer du mode.</li>
+        <li><strong>Appuie-toi sur des boucles à deux accords :</strong> Au lieu de longues cadences fonctionnelles, fais respirer ton morceau entre la tonique et l’accord voisin contenant la <strong>note caractéristique</strong> (ex. <code>Dom – Fa</code> en Do Dorien met en relief le <code>La</code> lumineux).</li>
+        <li><strong>Ancre avec un bourdon (pédale) :</strong> Tenir une quinte vide à vide à la basse fixe immédiatement le centre modal — chaque intervalle caractéristique rayonne aussitôt au-dessus.</li>
       </ul>
     </article>
   `;
@@ -304,13 +482,13 @@ registerRenderers("modes", {
         Ordena los 7 modos eclesiásticos del más radiante al más tenebroso en lugar de por grados 1–7: en cada paso, <strong>una sola nota baja un semitono</strong>, exactamente en el orden del círculo de quintas:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lidio (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lidio (♯4)</span>
         <span class="mode-spec-chip">2. Jónico</span>
-        <span class="mode-spec-chip">3. Mixolidio (b7)</span>
-        <span class="mode-spec-chip">4. Dórico (b3, b7)</span>
-        <span class="mode-spec-chip">5. Eólico (+b6)</span>
-        <span class="mode-spec-chip">6. Frigio (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Locrio (+b5)</span>
+        <span class="mode-spec-chip">3. Mixolidio (♭7)</span>
+        <span class="mode-spec-chip">4. Dórico (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eólico (+♭6)</span>
+        <span class="mode-spec-chip">6. Frigio (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrio (+♭5)</span>
       </div>
     </article>
 
@@ -393,13 +571,13 @@ registerRenderers("modes", {
         Ordina i 7 modi ecclesiastici dal più radioso al più cupo anziché per gradi 1–7: a ogni passo, <strong>una sola nota scende di un semitono</strong>, esattamente nell’ordine del circolo delle quinte:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lidio (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lidio (♯4)</span>
         <span class="mode-spec-chip">2. Ionico</span>
-        <span class="mode-spec-chip">3. Misolidio (b7)</span>
-        <span class="mode-spec-chip">4. Dorico (b3, b7)</span>
-        <span class="mode-spec-chip">5. Eolio (+b6)</span>
-        <span class="mode-spec-chip">6. Frigio (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Locrio (+b5)</span>
+        <span class="mode-spec-chip">3. Misolidio (♭7)</span>
+        <span class="mode-spec-chip">4. Dorico (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolio (+♭6)</span>
+        <span class="mode-spec-chip">6. Frigio (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrio (+♭5)</span>
       </div>
     </article>
 
@@ -484,13 +662,13 @@ registerRenderers("modes", {
         Ułóż 7 trybów od najbardziej świetlistego do najciemniejszego zamiast kolejności stopni 1–7 — każdy kolejny krok obniża dokładnie <strong>jeden dźwięk o półton</strong>, krok po kroku jak koło kwintowe:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lidyjski (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lidyjski (♯4)</span>
         <span class="mode-spec-chip">2. Joński</span>
-        <span class="mode-spec-chip">3. Miksolidyjski (b7)</span>
-        <span class="mode-spec-chip">4. Dorycki (b3, b7)</span>
-        <span class="mode-spec-chip">5. Eolski (+b6)</span>
-        <span class="mode-spec-chip">6. Frygijski (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Lokrycki (+b5)</span>
+        <span class="mode-spec-chip">3. Miksolidyjski (♭7)</span>
+        <span class="mode-spec-chip">4. Dorycki (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolski (+♭6)</span>
+        <span class="mode-spec-chip">6. Frygijski (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrycki (+♭5)</span>
       </div>
     </article>
 
@@ -558,13 +736,13 @@ registerRenderers("modes", {
         7 kilise modunu 1–7 derecelerine göre değil en ışıltılıdan en karanlığa doğru sırala: her adımda <strong>yalnızca tek bir nota bir yarım ton iner</strong>, tam olarak beşliler çemberi sırasıyla:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Lidyen (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Lidyen (♯4)</span>
         <span class="mode-spec-chip">2. İyonik</span>
-        <span class="mode-spec-chip">3. Miksolidyen (b7)</span>
-        <span class="mode-spec-chip">4. Doryen (b3, b7)</span>
-        <span class="mode-spec-chip">5. Eolyen (+b6)</span>
-        <span class="mode-spec-chip">6. Frigyen (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Lokriyen (+b5)</span>
+        <span class="mode-spec-chip">3. Miksolidyen (♭7)</span>
+        <span class="mode-spec-chip">4. Doryen (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolyen (+♭6)</span>
+        <span class="mode-spec-chip">6. Frigyen (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokriyen (+♭5)</span>
       </div>
     </article>
 
@@ -649,13 +827,13 @@ registerRenderers("modes", {
         Розташуй 7 ладів від найсяйнішого до найтемнішого замість порядку ступенів 1–7 — і кожен крок опускатиме рівно <strong>одну ноту на півтон</strong>, точно повторюючи рух кварто-квінтовим колом:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. Лідійський (#4)</span>
+        <span class="mode-spec-chip is-bright">1. Лідійський (♯4)</span>
         <span class="mode-spec-chip">2. Іонійський</span>
-        <span class="mode-spec-chip">3. Міксолідійський (b7)</span>
-        <span class="mode-spec-chip">4. Дорійський (b3, b7)</span>
-        <span class="mode-spec-chip">5. Еолійський (+b6)</span>
-        <span class="mode-spec-chip">6. Фригійський (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. Локрійський (+b5)</span>
+        <span class="mode-spec-chip">3. Міксолідійський (♭7)</span>
+        <span class="mode-spec-chip">4. Дорійський (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Еолійський (+♭6)</span>
+        <span class="mode-spec-chip">6. Фригійський (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Локрійський (+♭5)</span>
       </div>
     </article>
 
@@ -725,13 +903,13 @@ registerRenderers("modes", {
         1 سے 7 کے بجائے ساتوں موڈز کو روشن ترین سے گہرے ترین تک ترتیب دیں تو ہر قدم پر عین <strong>ایک سُر آدھا قدم نیچے</strong> اترتا ہے:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. لِڈین (#4)</span>
+        <span class="mode-spec-chip is-bright">1. لِڈین (⁦♯4⁩)</span>
         <span class="mode-spec-chip">2. آئیونین</span>
-        <span class="mode-spec-chip">3. مکسولیڈین (b7)</span>
-        <span class="mode-spec-chip">4. ڈورین (b3, b7)</span>
-        <span class="mode-spec-chip">5. ایولین (+b6)</span>
-        <span class="mode-spec-chip">6. فریجین (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. لوکرین (+b5)</span>
+        <span class="mode-spec-chip">3. مکسولیڈین (⁦♭7⁩)</span>
+        <span class="mode-spec-chip">4. ڈورین (⁦♭3, ♭7⁩)</span>
+        <span class="mode-spec-chip">5. ایولین (+⁦♭6⁩)</span>
+        <span class="mode-spec-chip">6. فریجین (+⁦♭2⁩)</span>
+        <span class="mode-spec-chip is-dark">7. لوکرین (+⁦♭5⁩)</span>
       </div>
     </article>
 
@@ -757,7 +935,7 @@ registerRenderers("modes", {
           <p>${m.usage}</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-mode-scale="${m.id}">▶ اسکیل (${m.rootLabel})</button>
-            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ کارڈ لوپ: ${m.vamp}</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ کورڈ لوپ: ${m.vamp}</button>
           </div>
         </article>
       `).join("")}
@@ -771,7 +949,7 @@ registerRenderers("modes", {
       <h4>موڈل موسیقی لکھتے ہوئے واپس میجر میں پھسلنے سے کیسے بچیں</h4>
       <ul class="k-physics-list">
         <li><strong>اصل کلید کے ٹرائی ٹون سے بچیں:</strong> سفید کنجیوں میں <code>F</code> اور <code>B</code> مل کر G7 کا ٹرائی ٹون بناتے ہیں جو کان کو واپس C کی طرف کھینچتا ہے۔ D ڈورین میں G7 → C بجانے سے گریز کریں۔</li>
-        <li><strong>دو کارڈز کے موڈل لوپس استعمال کریں:</strong> طویل کارڈ سلسلوں کے بجائے ٹانک اور اس پڑوسی کارڈ پر جھولیں جو <strong>امتیازی سُر</strong> چمکائے (مثلاً C ڈورین میں <code>Cm – F</code> روشن <code>A</code> ابھارتا ہے)۔</li>
+        <li><strong>دو کورڈز کے موڈل لوپس استعمال کریں:</strong> طویل کورڈ سلسلوں کے بجائے ٹانک اور اس پڑوسی کورڈ پر جھولیں جو <strong>امتیازی سُر</strong> چمکائے (مثلاً C ڈورین میں <code>Cm – F</code> روشن <code>A</code> ابھارتا ہے)۔</li>
         <li><strong>باس ڈرون (تانپورہ انداز) قائم کریں:</strong> جڑ + ففتھ کا مستقل ڈرون بجانے سے موڈ کا گھر مضبوط رہتا ہے اور ہر امتیازی سُر چمک اٹھتا ہے۔</li>
       </ul>
     </article>
@@ -812,13 +990,13 @@ registerRenderers("modes", {
         رتّب الأنماط السبعة من الأكثر إشراقاً إلى الأكثر قتامة بدلاً من الدرجات 1–7: في كل خطوة <strong>تنخفض نغمة واحدة فقط بمقدار نصف بُعد</strong>، تماماً وفق ترتيب دائرة الخامسات:
       </p>
       <div class="mode-spectrum-strip">
-        <span class="mode-spec-chip is-bright">1. ليدي (#4)</span>
+        <span class="mode-spec-chip is-bright">1. ليدي (⁦♯4⁩)</span>
         <span class="mode-spec-chip">2. أيوني</span>
-        <span class="mode-spec-chip">3. ميكسوليدي (b7)</span>
-        <span class="mode-spec-chip">4. دوري (b3, b7)</span>
-        <span class="mode-spec-chip">5. إيولي (+b6)</span>
-        <span class="mode-spec-chip">6. فريجي (+b2)</span>
-        <span class="mode-spec-chip is-dark">7. لوكري (+b5)</span>
+        <span class="mode-spec-chip">3. ميكسوليدي (⁦♭7⁩)</span>
+        <span class="mode-spec-chip">4. دوري (⁦♭3, ♭7⁩)</span>
+        <span class="mode-spec-chip">5. إيولي (+⁦♭6⁩)</span>
+        <span class="mode-spec-chip">6. فريجي (+⁦♭2⁩)</span>
+        <span class="mode-spec-chip is-dark">7. لوكري (+⁦♭5⁩)</span>
       </div>
     </article>
 
@@ -865,5 +1043,183 @@ registerRenderers("modes", {
   `;
 
   return introHeader + `<div class="knowledge-list">${cards}</div>` + tipsCard;
+},
+  sv: function renderModesReferenceHTML_SV(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_SV
+    : MODES_ENCYCLOPEDIA_SV.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Grundprincip</span>
+        <span class="k-ratio-chip">Relativt eller parallellt</span>
+      </div>
+      <h4>Vad är egentligen modus (kyrkotonarter)?</h4>
+      <p>
+        Ett <strong>modus</strong> uppstår när vi använder samma tonförråd men gör en annan ton till vilande <strong>grundton (toncentrum)</strong>. På pianots vita tangenter (tonerna i C-dur) får man beroende på startton en helt annan följd av hel- och halvtonssteg: från <code>D</code> blir det <em>dorisk</em>, från <code>E</code> <em>frygisk</em>, från <code>F</code> <em>lydisk</em>, från <code>G</code> <em>mixolydisk</em>, från <code>A</code> <em>eolisk</em> och från <code>B</code> <em>lokrisk</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relativt (samma tangenter)</h5>
+          <p>Bra för teori &amp; greppbilder: ”D-dorisk använder exakt samma toner som C-dur.” Men lömskt för gehöret, eftersom C ofta klingar kvar i örat.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Parallellt (samma grundton!)</h5>
+          <p><strong>Nyckeln för gehöret:</strong> Spela alla 7 modus från <code>C</code>! Då visar en enda karaktärston direkt hur stämningen byts (t.ex. <code>C → fiss</code> = lydisk, <code>C → bess</code> = mixolydisk).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Klangspektrumet</span>
+        <span class="k-ratio-chip">Ljust → mörkt</span>
+      </div>
+      <h4>Ordning efter ljusstyrka (i kvintcirkeln)</h4>
+      <p>
+        Ordnar man de 7 kyrkotonarterna efter <strong>ljusstyrka</strong> i stället för efter steg (1–7), ändras från modus till modus exakt <strong>en enda ton en halvton nedåt</strong>, precis längs kvintcirkeln:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydisk (♯4)</span>
+        <span class="mode-spec-chip">2. Jonisk</span>
+        <span class="mode-spec-chip">3. Mixolydisk (♭7)</span>
+        <span class="mode-spec-chip">4. Dorisk (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolisk (+♭6)</span>
+        <span class="mode-spec-chip">6. Frygisk (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisk (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtrera modus">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alla (${MODES_ENCYCLOPEDIA_SV.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Durfamiljen (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Mollfamiljen (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mollvarianter (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (exempel från ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Karaktärston:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Stegföljd:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Skala (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Ackordslinga: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Komponera i praktiken</span>
+        <span class="k-ratio-chip">Så håller sig modus stabila</span>
+      </div>
+      <h4>Komponera modalt utan att tippa över i vanlig dur</h4>
+      <ul class="k-physics-list">
+        <li><strong>Undvik tritonusfällan:</strong> I klassisk C-dur bildar <code>F</code> och <code>B</code> tillsammans tritonus i G7-ackordet, som drar hårt mot C. Undvik i dorisk (D) och mixolydisk (G) långa V7→I-vändningar från den ursprungliga durtonarten, annars tappar ditt modus sitt eget hem.</li>
+        <li><strong>Använd modala ackordslingor:</strong> I stället för komplexa funktionskedjor med 4 ackord pendlar modala stycken oftast mellan grundackordet och just det grannackord som bär <strong>karaktärstonen</strong> (t.ex. innehåller <code>Cm – F</code> i C-dorisk det ljusa <code>A</code>).</li>
+        <li><strong>Orgelpunkt (bordun):</strong> En liggande grundton + kvint i basen förankrar moduset direkt. Örat hör varje skalsteg som en spänning i förhållande till det centrumet.</li>
+      </ul>
+    </article>
+  `;
+},
+  el: function renderModesReferenceHTML_EL(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_EL
+    : MODES_ENCYCLOPEDIA_EL.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Βασική αρχή</span>
+        <span class="k-ratio-chip">Σχετικοί και ομώνυμοι</span>
+      </div>
+      <h4>Τι ακριβώς είναι οι τρόποι;</h4>
+      <p>
+        Ένας <strong>τρόπος</strong> γεννιέται όταν χρησιμοποιείς ακριβώς τις ίδιες νότες, αλλά κάνεις άλλη νότα <strong>κέντρο και σπίτι (τονική)</strong>. Μείνε μόνο στα άσπρα πλήκτρα του πιάνου (οι νότες της Ντο μείζονας) και κάθε αρχική νότα δίνει άλλη σειρά από τόνους και ημιτόνια: από <code>ρε</code> έχεις <em>δώριο</em>, από <code>μι</code> <em>φρύγιο</em>, από <code>φα</code> <em>λύδιο</em>, από <code>σολ</code> <em>μιξολύδιο</em>, από <code>λα</code> <em>αιολικό</em> και από <code>σι</code> <em>λόκριο</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Σχετικοί (ίδια πλήκτρα)</h5>
+          <p>Πρακτικό για τη γεωγραφία των πλήκτρων: «ο Ρε δώριος έχει ακριβώς τα ίδια πλήκτρα με τη Ντο μείζονα». Στην αρχή όμως μπερδεύει το αυτί, γιατί η ντο θέλει ακόμη να ακούγεται σαν σπίτι.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Ομώνυμοι (ίδια θεμέλιος!)</h5>
+          <p><strong>Το κλειδί για το αυτί:</strong> Παίξε και τους 7 τρόπους από <code>ντο</code>! Τώρα μία χαρακτηριστική νότα δείχνει αμέσως τη διάθεση (π.χ. <code>ντο → φα♯</code> = λύδιος, <code>ντο → σι♭</code> = μιξολύδιος).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Το φάσμα φωτεινότητας των τρόπων</span>
+        <span class="k-ratio-chip">Φωτεινό → σκοτεινό</span>
+      </div>
+      <h4>Στη σειρά με βάση τη φωτεινότητα (όπως στον κύκλο των πεμπτών)</h4>
+      <p>
+        Βάλε τους 7 τρόπους από τον πιο φωτεινό στον πιο σκοτεινό και όχι με τις βαθμίδες 1–7. Τότε κάθε βήμα κατεβάζει <strong>μία μόνο νότα κατά ένα ημιτόνιο</strong>, ακριβώς όπως στον κύκλο των πεμπτών:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Λύδιος (♯4)</span>
+        <span class="mode-spec-chip">2. Ιωνικός</span>
+        <span class="mode-spec-chip">3. Μιξολύδιος (♭7)</span>
+        <span class="mode-spec-chip">4. Δώριος (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Αιολικός (+♭6)</span>
+        <span class="mode-spec-chip">6. Φρύγιος (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Λόκριος (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Φίλτρο τρόπων">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Όλοι (${MODES_ENCYCLOPEDIA_EL.length})</button>
+      <button class="k-filter-pill ${familyFilter === "μείζονα" ? "active" : ""}" aria-pressed="${familyFilter === "μείζονα"}" data-mfilter="major">Οικογένεια μείζονας (3)</button>
+      <button class="k-filter-pill ${familyFilter === "ελάσσονα" ? "active" : ""}" aria-pressed="${familyFilter === "ελάσσονα"}" data-mfilter="minor">Οικογένεια ελάσσονας (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Παραλλαγές ελάσσονας (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "μείζονα" ? "tag-peach" : m.family === "ελάσσονα" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (παράδειγμα από ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Νότα-χρώμα:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Σειρά βημάτων:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Κλίμακα (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Λούπα συγχορδιών: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Τραγουδοποιία και τροπική αρμονία</span>
+        <span class="k-ratio-chip">Κράτα το κέντρο του τρόπου</span>
+      </div>
+      <h4>Πώς γράφεις σε τρόπο χωρίς να γλιστράς πίσω στη μείζονα</h4>
+      <ul class="k-physics-list">
+        <li><strong>Απόφυγε το τρίτονο της αρχικής τονικότητας:</strong> Στις νότες της Ντο μείζονας, η <code>φα</code> και η <code>σι</code> σχηματίζουν το τρίτονο της G7, που τραβά το αυτί κατευθείαν στη ντο. Γράφεις σε Ρε δώριο ή Σολ μιξολύδιο; Μη μένεις πολύ στο G7 → C, για να κρατήσει το κέντρο ο τρόπος που διάλεξες.</li>
+        <li><strong>Χτίσε πάνω σε λούπες δύο συγχορδιών:</strong> Αντί για μεγάλες αλυσίδες συγχορδιών, τα τροπικά γκρουβ πηγαινοέρχονται ήρεμα ανάμεσα στην τονική και σε εκείνη τη γειτονική συγχορδία που δείχνει τη <strong>νότα-χρώμα</strong> (π.χ. το <code>Cm – F</code> στον Ντο δώριο φωτίζει τη <code>λα</code>).</li>
+        <li><strong>Στερέωσε με ισοκράτη:</strong> Ένας ανοιχτός ισοκράτης θεμέλιου και πέμπτης στο μπάσο ορίζει αμέσως το σπίτι του τρόπου. Κάθε χρώμα της μελωδίας ξεχωρίζει καθαρά από πάνω.</li>
+      </ul>
+    </article>
+  `;
 }
 });

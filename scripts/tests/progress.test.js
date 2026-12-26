@@ -6,11 +6,13 @@ module.exports = (t) => {
   const appState = getLex("state");
   let _tier = "standard";
   const runTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
+  // mit eingeschalteter Übungsstatistik
+  const runStatsTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true, practiceStats: true }, fn);
   const runAsyncTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
 
   _tier = "standard";
   t.suite("progress");
-  runTest("Übungstage: Ringpuffer, Sortierung & Aufgaben pro Tag", () => {
+  runStatsTest("Übungstage: Ringpuffer, Sortierung & Aufgaben pro Tag", () => {
     const DAY = 86400000;
     const base = Date.UTC(2024, 0, 1, 12);
     const stats = sb.createDefaultAchievementsData().stats;
@@ -48,7 +50,7 @@ module.exports = (t) => {
     appState.profile = profileBackup;
   });
 
-  runTest("Übe-Überblick: aktive Übezeit mit Pausen-Deckel, strenge Kalender-Stufen & Zeit-Meilensteine", () => {
+  runStatsTest("Übe-Überblick: aktive Übezeit mit Pausen-Deckel, strenge Kalender-Stufen & Zeit-Meilensteine", () => {
     const profileBackup = appState.profile;
     const viewBackup = appState.currentView;
     try {
@@ -630,7 +632,7 @@ module.exports = (t) => {
 
   _tier = "standard";
   t.suite("progress");
-  runTest("practiceDayLog: protokollieren, begrenzen und bereinigen", () => {
+  runStatsTest("practiceDayLog: protokollieren, begrenzen und bereinigen", () => {
     const stats = sb.createDefaultAchievementsData().stats;
     const ts1 = new Date(2026, 11, 6, 10, 30).getTime();
     assert.equal(sb.addPracticeDayLogEntry(stats, { mode: "interval-melodic", firstTry: true }, ts1), true);
@@ -660,7 +662,7 @@ module.exports = (t) => {
     assert.deepEqual(Array.from(partial["2026-12-07"].modes.melody), [3, 1.67]);
   });
 
-  runTest("Melodie: Teilwertung pro Ton im Tages-Überblick", () => {
+  runStatsTest("Melodie: Teilwertung pro Ton im Tages-Überblick", () => {
     const slots = (n) => Array.from({ length: n }, () => ({}));
     const melody = { type: "melody", melodySlots: slots(4), melodyStep: 0 };
     assert.equal(sb.getExerciseFirstTryCredit(melody), 1);
@@ -826,7 +828,7 @@ module.exports = (t) => {
         if (sel === ".subpage-section" && sectionTitle) {
           return {
             querySelector(q) {
-              if (q === ".subpage-section-title" || q === ".subpage-section-title-main") return { textContent: sectionTitle };
+              if (q === ".subpage-section-title") return { textContent: sectionTitle };
               return null;
             }
           };
@@ -993,7 +995,7 @@ module.exports = (t) => {
         if (sel === ".subpage-section" && sectionTitle) {
           return {
             querySelector(q) {
-              if (q === ".subpage-section-title" || q === ".subpage-section-title-main") return { textContent: sectionTitle };
+              if (q === ".subpage-section-title") return { textContent: sectionTitle };
               return null;
             }
           };
@@ -1036,11 +1038,19 @@ module.exports = (t) => {
       assert.deepEqual(Array.from(dupModel.allKeys), ["solfege:1", "solfege:2"]);
       assert.equal(dupModel.totalCount, 2);
 
-      // Übungen ohne Schlüssel (z. B. MIDI-Intervalle / Warmup) → nicht unterstützt
-      const unsupportedModel = sb.collectCategoryProgressResetModel(makeContainer([
-        makeBtn({ dataset: { launchMidiInt: "1" }, title: "Stufe 1: Einsteiger" }),
-        makeBtn({ dataset: { launchWarmup: "breath" }, title: "Atmung" })
+      // MIDI-Intervalle zählen jetzt wie Sing-Intervalle je Stufe
+      appState.profile.levelStats["midi-interval:1"] = [4, 0b1111, today, 1, 0, 0, 0, 0];
+      const midiIntModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchMidiInt: "1" }, title: "Stufe 1: Einsteiger" })
       ]), { category: "interval", sectionId: "midi-interval", sectionTitle: "Intervalle spielen" });
+      assert.equal(midiIntModel.supported, true);
+      assert.equal(midiIntModel.totalCount, 1);
+      assert.equal(midiIntModel.practicedCount, 1);
+
+      // Übungen ohne Schlüssel (z. B. Einsingen) → nicht unterstützt
+      const unsupportedModel = sb.collectCategoryProgressResetModel(makeContainer([
+        makeBtn({ dataset: { launchWarmup: "breath" }, title: "Atmung" })
+      ]), { category: "warmup", sectionId: "warmup", sectionTitle: "Einsingen" });
       assert.equal(unsupportedModel.supported, false);
       assert.equal(unsupportedModel.totalCount, 0);
 
@@ -1101,5 +1111,57 @@ module.exports = (t) => {
     } finally {
       appState.profile = profileBackup;
     }
+  });
+
+  t.test("Melodien: sechs Stufen je Stil, jede bisherige Variante bleibt über die Umschalter erreichbar", (ctx) => {
+    ctx.resetAppState();
+    const state = getLex("state");
+    const keysFrom = html => [...html.matchAll(/data-launch-melody="([^"]+)"\s+data-melody-key="([^"]+)"\s+data-melody-octave="([^"]+)"\s+data-melody-style="([^"]+)"/g)]
+      .map(m => `melody:${m[1]}:${m[2]}:${m[3]}:${m[4]}`);
+    const render = style => {
+      const container = ctx.dom().el("categoryPageContent");
+      sb.renderMelodyCategoryPage(container, style, "melody");
+      return container.innerHTML;
+    };
+    const ranges = Object.keys(getLex("MELODY_RANGE_CONFIG"));
+    const all = new Set();
+    for (const style of ["steady", "rhythmic", "dictation"]) {
+      for (const keyMode of ["fixed", "random"]) {
+        for (const octaveMode of ["single", "multi"]) {
+          state.setMelodyConfig("do-fa", keyMode, octaveMode, style);
+          const html = render(style);
+          const keys = keysFrom(html);
+          assert.deepEqual(keys, ranges.map(range => `melody:${range}:${keyMode}:${octaveMode}:${style}`));
+          assert.ok(html.includes(`data-melody-key-mode="${keyMode}" aria-pressed="true"`));
+          assert.ok(html.includes(`data-melody-octave-mode="${octaveMode}" aria-pressed="true"`));
+          keys.forEach(key => all.add(key));
+        }
+      }
+    }
+    assert.equal(all.size, 72);
+
+    // Entdecker-Modus: nur eine Oktave, auch wenn vorher mehrere eingestellt waren
+    state.settings.explorerMode = true;
+    assert.equal(sb.isExplorerModeEnabled(), true);
+    const html = render("steady");
+    assert.ok(keysFrom(html).every(key => key.includes(":single:")));
+    assert.ok(!html.includes("data-melody-octave-mode"));
+  });
+
+  t.test("Melodien: Fortschritt in anderen Varianten steht an der Stufe", (ctx) => {
+    ctx.resetAppState();
+    const state = getLex("state");
+    const today = sb.getLevelStatsDay();
+    const btn = { dataset: { launchMelody: "harmonic-minor", melodyKey: "fixed", melodyOctave: "single", melodyStyle: "steady" } };
+    assert.equal(sb.renderMelodyVariantNote(btn), "");
+    state.profile.levelStats = {
+      "melody:harmonic-minor:fixed:single:steady": [5, 31, today, 1, 0, 0, 0, 0],
+      "melody:harmonic-minor:random:single:steady": [25, 0xFFFFF, today, 3, 1, today, 0, 0],
+      "melody:harmonic-minor:fixed:multi:steady": [3, 7, today, 1, 0, 0, 0, 0],
+      "melody:harmonic-minor:random:multi:rhythmic": [3, 7, today, 1, 0, 0, 0, 0]
+    };
+    const text = sb.renderMelodyVariantNote(btn).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    assert.equal(text, ", Auch geübt: Zufallstonarten, 1 Oktave (Sitzt sicher) c-Moll, Mehrere Oktaven");
+    assert.equal(sb.renderMelodyVariantNote({ dataset: { launchSolfege: "1" } }), "");
   });
 };

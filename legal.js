@@ -1,19 +1,19 @@
 /**
- * Lauscher • Rechtstexte (Datenschutzerklärung, Nutzungsbedingungen & Lizenzen)
+ * Lauscher • Rechtstexte (Impressum, Datenschutzerklärung, Nutzungsbedingungen & Lizenzen)
  *
- * Einzige Textquelle für Datenschutzerklärung, Nutzungsbedingungen und Open-Source-Lizenzen:
- * Alle drei werden in der App im Über-Fenster angezeigt (app.js → openAboutLegal) sowie auf den
- * öffentlichen Seiten privacy.html, terms.html und licenses.html.
+ * Einzige Textquelle für Impressum, Datenschutzerklärung, Nutzungsbedingungen und Open-Source-Lizenzen:
+ * Alle vier werden in der App im Über-Fenster angezeigt (js/navigation.js → openAboutLegal) sowie auf den
+ * öffentlichen Seiten imprint.html, privacy.html, terms.html und licenses.html.
  *
- * ⚠️ ENTWURF (Datenschutz & Nutzungsbedingungen) – nicht rechtsgeprüft. Vor Veröffentlichung
- * juristisch prüfen lassen und:
- *  - Datenschutz: Platzhalter in [eckigen Klammern] füllen (Speicherdauer). Bei Änderungen das Datum („Stand“) anpassen.
- *  - Nutzungsbedingungen: Haftungsklausel für unentgeltliche Überlassung (§§ 521, 523, 524 BGB)
- *    sowie Nutzungsumfang (privat / Musikunterricht) prüfen lassen; bei künftigen Spenden oder
- *    Käufen entsprechend ergänzen.
+ * Vom Betreiber freigegeben, ohne anwaltliche Prüfung: Impressum und Datenschutz am 23.12.2026,
+ * Nutzungsbedingungen am 24.12.2026. Offen und bei Änderungen zu beachten:
+ *  - Bei Änderungen das Datum („Stand“) anpassen.
+ *  - Ko-fi erst wieder beschreiben (DE + EN), wenn ABOUT_SUPPORT_ENABLED (js/navigation.js) an ist.
+ *  - Nutzungsbedingungen: Die Haftung (§§ 521, 523, 524 BGB) passt nur, solange Lauscher nichts kostet und
+ *    keine Nutzerdaten beim Betreiber landen. Vor Spenden, Käufen oder Datenübertragung neu fassen.
  *  - Lizenzen: Bei neuen Bibliotheken, Schriftarten, Plugins oder Klang-Samples nachpflegen.
- *  - Danach LAUSCHER_LEGAL_DRAFT auf false setzen (blendet den Entwurfs-Hinweis bei Datenschutz
- *    und Nutzungsbedingungen aus).
+ *  - Danach in LAUSCHER_LEGAL_DRAFT nur das geprüfte Dokument auf false setzen (Entwurfs-Hinweis aus).
+ *  - Vor TestFlight, Play-Tests oder Store-Start: Absturzberichte beschreiben, mit Rechtsgrundlage und Frist.
  *  - Beim Verknüpfen von „App bewerten“ den jeweiligen App-Store ergänzen.
  *  - Impressumspflicht (§ 5 DDG) für App und Website mitklären lassen.
  *  - Store-Formulare (Play „Datensicherheit“, Apple „App-Datenschutz“): voraussichtlich
@@ -23,11 +23,14 @@
 
 "use strict";
 
-const LAUSCHER_LEGAL_DRAFT = true;
+// Entwurfs-Hinweis je Dokument: Eine Freigabe gilt nie für die anderen mit.
+const LAUSCHER_LEGAL_DRAFT = { imprint: false, privacy: false, terms: false };
+const LAUSCHER_IMPRINT_URL = "https://jbkstr.github.io/lauscher/imprint.html";
 const LAUSCHER_PRIVACY_URL = "https://jbkstr.github.io/lauscher/privacy.html";
 const LAUSCHER_TERMS_URL = "https://jbkstr.github.io/lauscher/terms.html";
 const LAUSCHER_LICENSES_URL = "https://jbkstr.github.io/lauscher/licenses.html";
 const LAUSCHER_LEGAL_URLS = {
+  imprint: LAUSCHER_IMPRINT_URL,
   privacy: LAUSCHER_PRIVACY_URL,
   terms: LAUSCHER_TERMS_URL,
   licenses: LAUSCHER_LICENSES_URL
@@ -47,6 +50,13 @@ Musical accidentals (sharp, flat, natural) derived from Lauscher Sans (Andika 7.
 Original copyright notice & full license text:
 
 Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau)`;
+
+const LAUSCHER_OFL_GREEK_HEADER = `Lauscher Sans Greek — Customized derivative for Lauscher (2026)
+Based on Commissioner by Kostas Bartsokas (https://github.com/kosbarts/Commissioner),
+licensed under the SIL Open Font License, Version 1.1.
+Full license text: see SIL Open Font License Version 1.1 below / in Lauscher Sans.
+
+Copyright 2019 The Commissioner Project Authors (https://github.com/kosbarts/Commissioner)`;
 
 const LAUSCHER_OFL_1_1_TEXT = `Lauscher Sans — Customized derivative for Lauscher (2026)
 Based on Andika 7.000 by SIL International (https://software.sil.org/andika/),
@@ -110,436 +120,566 @@ https://www.apache.org/licenses/LICENSE-2.0
 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.`;
 
 const LAUSCHER_LEGAL_DOCS = {
-  privacy: {
+  imprint: {
     de: {
-      title: "Datenschutzerklärung",
+      title: "Impressum",
       updated: "Stand: 23.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
-<p>Diese Datenschutzerklärung gilt für die App <strong>Lauscher</strong>. Das umfasst die Android-App und die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>. Sie erklärt, welche Daten anfallen, wo sie bleiben und welche Rechte du hast.</p>
+<p>Dieses Impressum gilt für <strong>Lauscher</strong> (Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>, Android-App und, sobald verfügbar, iOS-App).</p>
+
+<h3>Anbieter und Verantwortlicher für die Inhalte</h3>
+<p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
+<p>Ich entwickle Lauscher als privates, nicht kommerzielles Hobbyprojekt. Die App ist kostenlos und werbefrei.</p>
+
+<h3>Kontakt</h3>
+<p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+
+<h3>Urheberrecht &amp; Lizenzen</h3>
+<p>Inhalte, Texte, Grafiken, Gestaltung und Programmcode dieser App unterliegen dem Urheberrecht. Hinweise zu verwendeten Open-Source-Komponenten, Schriften und Klang-Samples findest du unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
+
+<h3>Weitere rechtliche Hinweise</h3>
+<ul>
+  <li><a href="https://jbkstr.github.io/lauscher/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a></li>
+  <li><a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a></li>
+</ul>
+`
+    },
+    en: {
+      title: "Legal Notice (Imprint)",
+      updated: "Last updated: 23 Dec 2026",
+      draftNotice: "Draft – not yet legally reviewed.",
+      langNotice: "The German version is legally binding; this English version is provided for convenience.",
+      html: `
+<p>This legal notice applies to the <strong>Lauscher</strong> app (web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>, the Android app and, once available, the iOS app).</p>
+
+<h3>Provider and person responsible for content</h3>
+<p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
+<p>I develop Lauscher as a personal, non-commercial hobby project. The app is free to use and has no ads.</p>
+
+<h3>Contact</h3>
+<p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+
+<h3>Copyright &amp; Licenses</h3>
+<p>Content, texts, artwork, design and source code of this app are protected by copyright. Information on open-source components, fonts and audio samples used can be found under <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>
+
+<h3>Further legal information</h3>
+<ul>
+  <li><a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a></li>
+  <li><a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a></li>
+</ul>
+`
+    }
+  },
+
+  privacy: {
+    de: {
+      title: "Datenschutzerklärung",
+      updated: "Stand: 26.12.2026",
+      draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
+      html: `
+<p>Diese Datenschutzerklärung gilt für die App <strong>Lauscher</strong>. Das umfasst die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>, die Android-App und, sobald sie verfügbar ist, die iOS-App. Sie erklärt, welche Daten anfallen, wo sie bleiben und welche Rechte du hast.</p>
 
 <h3>Kurz gesagt</h3>
 <ul>
   <li>Lauscher hat <strong>kein Benutzerkonto, keine Werbung, kein Tracking und keine Analyse-Werkzeuge</strong>.</li>
-  <li>Lauscher betreibt <strong>keinen eigenen Server</strong>. Deine Einstellungen und dein Profil bleiben <strong>ausschließlich auf deinem Gerät</strong>. Ich als Entwickler habe darauf keinen Zugriff.</li>
-  <li>Das <strong>Mikrofon</strong> wird nur im Stimmgerät (Tuner) und in den Singübungen („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“, „Vom Blatt singen“) genutzt, und nur, wenn du es startest. Der Ton wird in Echtzeit auf deinem Gerät ausgewertet, <strong>nicht aufgezeichnet, nicht gespeichert und nicht übertragen</strong>.</li>
-  <li>Daten verlassen dein Gerät nur, wenn <strong>du</strong> es auslöst: wenn du eine Profil-Sicherung teilst, mir eine E-Mail schreibst oder den externen Unterstützungs-Link (Ko-fi) öffnest.</li>
+  <li>Lauscher wertet deinen Lernstand auf deinem Gerät aus und wählt passende Aufgaben aus. Beim Üben erhalte ich dein Profil und deine Ergebnisse nicht. Auf iPhone und iPad können App-Daten im Geräte-Backup enthalten sein.</li>
+  <li>Die <strong>Übungsstatistik</strong> ist freiwillig und zunächst ausgeschaltet. Erst wenn du sie einschaltest, erfasst Lauscher deine Übungstage und Übezeit auf deinem Gerät. Vorhandene Statistikdaten können in Profil- und Geräte-Backups enthalten sein.</li>
+  <li>Das <strong>Mikrofon</strong> wird nur im Stimmgerät (Tuner) und in den Singübungen („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“, „Vom Blatt singen“, „Eine Stimme nachsingen“) genutzt, und nur, wenn du es startest. Lauscher erkennt die Tonhöhe auf deinem Gerät. Es entsteht <strong>keine Tondatei</strong> und kein Ton wird verschickt.</li>
+  <li>Beim Laden und Aktualisieren der Web-Version verarbeiten GitHub und Fastly Verbindungsdaten. Weitere Empfänger können Daten erhalten, wenn du eine Sicherung, eine Hausaufgabe, Einstellungen oder die App teilst, einen Link öffnest oder mir schreibst.</li>
 </ul>
 
 <h3>1. Verantwortlicher</h3>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
 <p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
-<p>Einen Datenschutzbeauftragten gibt es nicht. Er ist hier gesetzlich nicht vorgeschrieben.</p>
 
-<h3>2. Daten, die nur auf deinem Gerät gespeichert werden</h3>
-<p>Damit Lauscher deine Einstellungen behält, speichert die App Folgendes im lokalen Speicher deines Geräts (Web-Speicher „localStorage“ des Browsers bzw. der App):</p>
+<h3>2. Lokale Daten auf deinem Gerät</h3>
+<p><strong>Überblick</strong></p>
 <ul>
-  <li><strong>Darstellung und Sprache:</strong> gewähltes Farbschema, hell/dunkel, App-Sprache.</li>
-  <li><strong>Profil:</strong> optional ein Name oder Spitzname, mit dem dich die App anspricht; gewählte Instrumente bzw. Rollen und Trainingsschwerpunkte; Notations- und Anzeigeoptionen; Übungsdauer und Pausen-Erinnerung; Klavierklang, Raumklang und Mixer-Einstellungen; Metronom-Profile, gemerkte Übungen, eigene Übe-Mixe und Tuner-Einstellungen; eigene Farbschemata; die letzten Prüfungsergebnisse (höchstens 25 Einträge) sowie je bestandener Prüfungsstufe, wann sie bestanden wurde und wann eine freiwillige Wiederholung ansteht. Kombi-Prüfungen verwenden denselben lokal gespeicherten Prüfungsverlauf wie die Einzelprüfungen.</li>
+  <li>Lauscher merkt sich Einstellungen, Profil und Lernstand auf deinem Gerät. Ich erhalte sie nicht.</li>
+  <li>Einen Namen musst du nicht eingeben.</li>
+  <li>Übungstage und Übezeit speichert Lauscher nur, wenn du die Übungsstatistik einschaltest.</li>
+  <li>Du kannst deine Daten jederzeit löschen. Wie das geht, steht am Ende dieses Abschnitts.</li>
+</ul>
+<p><strong>Im Einzelnen</strong></p>
+<p>Damit Lauscher deine Einstellungen behält, speichert die App Folgendes im lokalen Speicher deines Geräts (Web-Speicher „localStorage“ des Browsers bzw. der App). Die Android- und die iOS-App legen davon zusätzlich eine Kopie als Datei im geschützten Speicher der App ab (Darstellung und Sprache, Entdecker-Modus mit dem Prüfwert der PIN, Profil, eigene Farbschemata, Übe-Erinnerung und gegebenenfalls, dass du die Übungsstatistik ausgeschaltet hast), um deinen Stand wiederherzustellen, falls der Web-Speicher verloren geht. Lässt sich ein gespeichertes Profil nicht mehr vollständig lesen, behält die App eine Kopie davon, bis du sie löschst oder wiederherstellst. Die Web-Version bittet den Browser außerdem, diese Daten nicht von selbst zu löschen. Gespeichert werden:</p>
+<ul>
+  <li><strong>Darstellung und Sprache:</strong> gewähltes Farbschema, hell/dunkel, App-Sprache, ob die nächste Aufgabe automatisch startet, ob richtige Antworten nachklingen und ob du den Willkommens-Assistenten abgeschlossen hast.</li>
+  <li><strong>Profil:</strong> optional ein Name oder Spitzname, mit dem dich die App anspricht; gewählte Instrumente bzw. Rollen und Trainingsschwerpunkte; Notations- und Anzeigeoptionen; Übungsdauer und Pausen-Erinnerung; Klavierklang, Raumklang und Mixer-Einstellungen; Metronom-Profile, gemerkte Übungen, eigene Übe-Mixe sowie Tuner- und Griffbrett-Einstellungen; eigene Farbschemata; die letzten Prüfungsergebnisse mit Zeitpunkt (höchstens 25 Einträge) sowie je bestandener Prüfungsstufe, wann sie bestanden wurde und wann eine freiwillige Wiederholung ansteht. Kombi-Prüfungen verwenden denselben lokal gespeicherten Prüfungsverlauf wie die Einzelprüfungen.</li>
   <li><strong>Hörvergleiche (Dur und Moll, kleine und große Terz):</strong> Lauscher speichert im Profil je Thema höchstens zwei vollständige Durchgänge. Für jeden Durchgang merkt sich die App den lokalen Kalendertag, die Version und Variante des Aufgabenplans, die Reihenfolge der Aufgaben und deine Antworten. Daraus berechnet sie das Ergebnis auf deinem Gerät. Es hat keinen Einfluss auf deine Übungsstatistik oder deinen Lernpfad. Das freiwillige Nachhören und der direkte Klangvergleich nach dem zweiten Durchgang werden nicht gespeichert und verändern weder den Vergleich noch deinen Übungsstand. Die App speichert dafür keine Tonaufnahmen. Ein neuer Vergleich ersetzt den bisherigen erst nach dem ersten vollständigen Durchgang. Beim Zurücksetzen des Profils werden die Vergleiche gelöscht.</li>
   <li>Der persönliche Tagesrückblick nutzt die Ergebnisse der Runde. Die musikalische Zugabe ist freiwillig. Deine Klangwahl wird nicht gespeichert.</li>
-  <li><strong>Übungsstand:</strong> die zuletzt gewählte Übung sowie die gewählte Stufe und Optionen je Übung, damit du nach einem Neustart dort weitermachen kannst. Außerdem merkt sich Lauscher, welche Antworten dir zuletzt schwerfielen und womit du sie verwechselt hast (z. B. kleine mit großer Sexte), damit sie beim Üben etwas häufiger drankommen. Diese Angaben verblassen nach einigen Tagen von selbst. Je Übungsstufe zählt Lauscher außerdem, wie viele Aufgaben du gelöst hast, an wie vielen Tagen du sie geübt hast und wie viele der letzten 20 auf Anhieb richtig waren, und merkt sich, ob die Stufe als sicher gilt und wann sie wieder zum Auffrischen dran ist.</li>
-  <li><strong>Meilensteine:</strong> freigeschaltete Meilensteine und die Zähler, die sie auslösen (z. B. Anzahl gelöster Aufgaben, Übungstage, bestandene Prüfungsbereiche) und daraus abgeleitete Meilensteine für abgeschlossene Lernpfad-Etappen und Lernpfade sowie für einen Übungskalender die Zahl der gelösten Aufgaben je Tag der letzten Monate, die Zahl abgeschlossener Tagesrunden, der Tag der letzten Tagesrunde, die gewählte Rundenlänge, ein optionales Wochenziel sowie der gewählte Lernpfad und der Tag, an dem du ihn begonnen hast (der Fortschritt im Pfad wird nicht gespeichert, sondern aus deinem Übungsstand berechnet). Die Tagesrunde nutzt den aktiven Lernpfad und den Übungsstand zur Auswahl passender Übungen.</li>
+  <li><strong>Gedanken auf der Startseite:</strong> Lauscher wählt die kurzen Tipps auf deinem Gerät passend zur angezeigten Übung aus. Welche Tipps du schon gesehen hast, merkt sich die App nur im Arbeitsspeicher, bis du sie neu startest.</li>
+  <li><strong>Übungsstand:</strong> die zuletzt gewählte Übung sowie die gewählte Stufe und Optionen je Übung, damit du nach einem Neustart dort weitermachen kannst. Außerdem merkt sich Lauscher, welche Antworten dir zuletzt schwerfielen und womit du sie verwechselt hast (z. B. kleine mit großer Sexte), damit sie beim Üben etwas häufiger drankommen. Diese Angaben verblassen nach einigen Tagen von selbst. Je Übungsstufe zählt Lauscher außerdem die gelösten Aufgaben (höchstens bis 75) und die Tage, an denen du sie geübt hast (höchstens bis 2). Lauscher merkt sich den letzten dieser Tage, wie viele der letzten 20 Aufgaben auf Anhieb richtig waren, ob die Stufe als sicher gilt und wann sie wieder zum Auffrischen dran ist. Diese Angaben braucht die App, um deinen Lernfortschritt zu zeigen und passende Aufgaben auszuwählen. Sie werden unabhängig von der Übungsstatistik gespeichert. In Profilen aus älteren Versionen können höhere Zahlen stehen, bis du die bisherige Statistik löschst.</li>
+  <li><strong>Meilensteine und Tagesrunde:</strong> freigeschaltete Meilensteine mit dem Zeitpunkt der Freischaltung und die Angaben, die sie auslösen: welche Übungsbereiche, Werkzeuge und Wissensartikel du schon genutzt hast, welche Prüfungsbereiche du bestanden hast und Zähler für einzelne Fähigkeiten, zum Beispiel deine längste Serie richtiger Antworten. Diese Zähler enden, sobald das höchste Ziel erreicht ist, spätestens bei 20. Dazu kommen der Tag der letzten Tagesrunde und der letzten Runde mit Auffrischung, die gewählte Rundenlänge, ein optionales Wochenziel sowie der gewählte Lernpfad und der Tag, an dem du ihn begonnen hast. Den Fortschritt im Lernpfad speichert Lauscher nicht, sondern berechnet ihn aus deinem Übungsstand. Die Tagesrunde nutzt den aktiven Lernpfad und den Übungsstand zur Auswahl passender Übungen.</li>
+  <li><strong>Übungsstatistik (freiwillig):</strong> nur wenn du sie einschaltest. Welche Daten das sind, steht im nächsten Absatz.</li>
   <li><strong>Entdecker-Modus:</strong> ob der vereinfachte Modus für Kinder und Einsteiger aktiv ist und – falls du eine einrichtest – die 4-stellige Eltern-/Lehrkraft-PIN. Die PIN wird nicht im Klartext gespeichert, sondern nur als Prüfwert (Hash), mit dem die App die Eingabe vergleicht.</li>
-  <li><strong>Gerätespezifisch:</strong> eine selbst eingemessene Tap-Latenz für Rhythmus-Übungen, die MIDI-Einstellungen, die Vibrationseinstellung in der Android- und iOS-App, ob Tastenkürzel ausgeschaltet sind, sowie in der Android-App eine optionale lokale Übe-Erinnerung (Wochentage und Uhrzeit); außerdem, welche Schlussmusik nach einer Tagesrunde oder einem Mix und welche Hörpausen zuletzt erklangen, damit sie wechseln – nur auf diesem Gerät, nicht Teil der Profil-Sicherung.</li>
-  <li><strong>Laufende Prüfung:</strong> Während einer Prüfung legt die App den aktuellen Stand (Aufgaben und bisherige Antworten) im Sitzungsspeicher („sessionStorage“) ab, damit ein versehentliches Neuladen die Prüfung nicht abbricht. Dieser Zwischenstand wird beim Beenden oder Abbrechen der Prüfung gelöscht und verschwindet spätestens, wenn der Tab bzw. die App geschlossen wird.</li>
+  <li><strong>Gerätespezifisch:</strong> eine selbst eingemessene Tap-Latenz für Rhythmus-Übungen mit dem Zeitpunkt der Messung, die MIDI-Einstellungen einschließlich Kennung und Name des gewählten Instruments, die Vibrationseinstellung in der Android- und iOS-App, ob Tastenkürzel ausgeschaltet sind und ob du die Übungsstatistik ein- oder ausgeschaltet hast. Diese Angaben gehören nicht zur Profil-Sicherung.</li>
+  <li><strong>Übe-Erinnerung (Android- und iOS-App):</strong> ob sie eingeschaltet ist, die gewählten Wochentage und die Uhrzeit. Ist sie eingeschaltet, plant die App die nächsten Erinnerungen im Voraus auf deinem Gerät. Deren Texte können deinen Profilnamen und Angaben zu deinem Übungsstand enthalten (z. B. geübte Themen, sichere Stufen, leicht verwechselte Klänge oder eine gestern bestandene Prüfung, bei eingeschalteter Übungsstatistik auch dein Wochenziel) und erscheinen als Benachrichtigung, je nach Geräteeinstellung auch auf dem Sperrbildschirm.</li>
+  <li><strong>Laufende Prüfung:</strong> Lauscher speichert Aufgaben und bisherige Antworten im Sitzungsspeicher („sessionStorage“), damit du nach einem Neuladen weitermachen kannst. Beim Abschluss oder Abbruch wird der Zwischenstand gelöscht. Ist er älter als zwölf Stunden, lässt sich die Prüfung damit nicht mehr fortsetzen. Die Web-Version merkt sich hier auch kurz den letzten Aktualisierungsvorgang, um wiederholtes Neuladen zu verhindern.</li>
 </ul>
-<p>Darüber hinaus wird <strong>kein</strong> Lernverlauf gespeichert: keine einzelnen Antworten aus regulären Übungen und keine Sitzungsprotokolle. Bei Notendiktaten bleiben deine Entwürfe und die Schritte zum Rückgängigmachen nur im Arbeitsspeicher deines Geräts. Die Merkhilfe für verwechselte Intervalle u. Ä. existiert nur, solange die App geöffnet ist.</p>
-<p><strong>Hausaufgaben-Links und QR-Codes:</strong> Wenn du eine Übung, einen Übe-Mix oder einen Lernpfad bzw. eine Etappe teilst, erzeugt die App einen Link bzw. QR-Code auf deinem Gerät. Er enthält nur die Übung, Stufe, Optionen bzw. den Lernpfad und die Etappe sowie einen optionalen Titel – keine Profildaten. Die Angaben stehen im Teil nach dem „#“ des Links, den Browser nicht an den Server übertragen. Wohin du den Link schickst (z. B. per Messenger), entscheidest du selbst; dafür gelten die Datenschutzbestimmungen des jeweiligen Dienstes.</p>
-<p><strong>Zweck und Rechtsgrundlage:</strong> Die Speicherung ist technisch erforderlich, damit die von dir genutzten Funktionen so arbeiten, wie du sie eingestellt hast. Grundlage ist § 25 Abs. 2 Nr. 2 TDDDG und, soweit personenbezogene Daten betroffen sind (etwa dein freiwillig eingegebener Name), Art. 6 Abs. 1 lit. b DSGVO.</p>
-<p><strong>Empfänger:</strong> keine. Diese Daten werden nicht an mich oder Dritte übertragen. Auch die automatische Android-Datensicherung in dein Google-Konto ist für Lauscher abgeschaltet; zum Umzug auf ein neues Gerät nutzt du die Profil-Sicherung (Abschnitt 4).</p>
-<p><strong>Löschung:</strong> Du kannst die Daten jederzeit selbst löschen:</p>
+<p><strong>Freiwillige Übungsstatistik.</strong> Lauscher kann festhalten, an welchen Tagen und wie lange du geübt hast. Damit zeigt dir die App deinen Übungskalender mit Tagesrückblick, dein Wochenziel und die Meilensteine für Übungstage, Übezeit und Aufgabenzahl. Diese Statistik ist zu Beginn ausgeschaltet. Du kannst sie im Willkommens-Assistenten oder jederzeit in den App-Einstellungen über „Übungsstatistik speichern“ einschalten. Ist im Entdecker-Modus eine Eltern-PIN eingerichtet, fragt die App vor dem Einschalten nach dieser PIN; ausschalten lässt sich die Statistik jederzeit ohne PIN. Ohne sie kannst du alle Übungen, Prüfungen, Tagesrunden und Lernpfade nutzen, und dein Lernfortschritt bleibt erhalten. Bei eingeschalteter Statistik zeichnet Lauscher Folgendes auf:</p>
+<ul>
+  <li>deine Übungstage (höchstens 400) und deine längste Übezeit an einem Tag;</li>
+  <li>für jeden der letzten 120 Übungstage die Zahl der gelösten Aufgaben, die aktive Übezeit, je Übung die Zahl der gelösten und der auf Anhieb richtigen Aufgaben, die Zahl der Einsingprogramme und ob du die Tagesrunde abgeschlossen hast;</li>
+  <li>die Gesamtzahl gelöster Aufgaben und abgeschlossener Tagesrunden.</li>
+</ul>
+<p>Schaltest du die Statistik aus, endet die Aufzeichnung sofort. Bereits gespeicherte Daten bleiben, bis du sie in den App-Einstellungen über „Bisherige Statistik löschen“ entfernst. Direkt danach kannst du das Löschen kurz rückgängig machen. Lernfortschritt, Prüfungsergebnisse und freigeschaltete Meilensteine bleiben dabei erhalten. Schaltest du die Statistik später wieder ein, zählt sie ab diesem Zeitpunkt. Die Zeit dazwischen trägt Lauscher nicht nach.</p>
+<p>Hast du Lauscher schon vor dieser Wahlmöglichkeit genutzt, ist die Aufzeichnung ebenfalls ausgeschaltet, bis du sie einschaltest. Deine bisherige Statistik löscht die App nicht von selbst. Die Übungsstatistik wird nicht an mich übermittelt.</p>
+<p>Damit sich die Musik abwechselt, merkt sich Lauscher die zuletzt gespielten Schlussstücke und Hörpausen nur während der laufenden Sitzung im Arbeitsspeicher. Beim Neuladen oder Neustart beginnt die Auswahl ohne diesen Verlauf.</p>
+<p>Darüber hinaus speichert Lauscher <strong>keinen</strong> Verlauf deiner einzelnen Antworten aus regulären Übungen und keine Protokolle einzelner Sitzungen. Bei Notendiktaten bleiben deine Entwürfe und die Schritte zum Rückgängigmachen nur im Arbeitsspeicher deines Geräts. Welche Aufgabe nach einem Fehler in derselben Sitzung noch einmal drankommt, merkt sich die App nur, solange sie geöffnet ist; die oben unter „Übungsstand“ genannten Verwechslungen bleiben dagegen gespeichert, bis sie verblassen.</p>
+<p><strong>Links und QR-Codes für Hausaufgaben und Einstellungen</strong> erstellt Lauscher auf deinem Gerät. Bei Hausaufgaben enthalten sie die Übung, Stufe und Optionen, den Übe-Mix oder den Lernpfad mit der gewählten Etappe. Bei geteilten Einstellungen enthalten sie die Auswahl, die du dafür zusammenstellst: Entdecker-Modus, Instrumente und Schwerpunkt, Lernpfad, Länge der Tagesrunde, Lernhilfen, Noten- und Akkordnamen sowie die Pausen-Erinnerung. Die Auswahl ist zunächst mit deinen eigenen Einstellungen ausgefüllt. Hinzu kommt gegebenenfalls dein eigener Titel. Deinen Namen, deine Eltern-PIN, deinen Übungsstand, deine Ergebnisse und deine Übungsstatistik fügt Lauscher nicht hinzu. Schreibe keine persönlichen Angaben in den Titel. Beim normalen Seitenaufruf sendet der Browser den Teil nach dem „#“ nicht an den Webserver. Wer den ganzen Link oder QR-Code erhält, kann diese Angaben lesen. Öffnest du einen Link mit Einstellungen, zeigt dir Lauscher zuerst, was sich ändert, und speichert die Einstellungen erst auf deinem Gerät, wenn du sie übernimmst.</p>
+<p><strong>Externe Links und „Lauscher teilen“</strong> öffnen die gewählte Seite oder App erst, wenn du darauf tippst. Schon beim Öffnen können Anbieter wie WhatsApp und Telegram deine IP-Adresse und Angaben aus dem Link erhalten, etwa den Empfehlungstext und die Download-Adresse. Ob du die Nachricht anschließend verschickst, entscheidest du selbst.</p>
+<p><strong>Speichern und Auslesen auf deinem Gerät.</strong> Wenn du eine Sprache auswählst, eine Prüfung beginnst, deinen Lernstand behältst oder eine Übe-Erinnerung einrichtest, speichert Lauscher die dafür nötigen Angaben auf deinem Gerät. Soweit das Speichern oder Auslesen für eine von dir ausdrücklich gewünschte Funktion unbedingt erforderlich ist, gilt § 25 Abs. 2 Nr. 2 TDDDG. Das gilt auch für die Übungsstatistik: Lauscher zeichnet sie erst auf, wenn du sie einschaltest. Ohne diese Daten kann die App Übungskalender und Wochenziel nicht anzeigen. Du kannst sie jederzeit wieder ausschalten. Die Web-Version speichert außerdem Dateien für den Offline-Betrieb (Abschnitt 6).</p>
+<p><strong>Profil und Backups.</strong> Beim Üben überträgt Lauscher dein Profil nicht an mich. Du kannst Sicherungen selbst weitergeben (Abschnitt 4). Die automatische Android-Datensicherung in dein Google-Konto ist für Lauscher abgeschaltet. Für den Umzug auf ein neues Gerät kannst du die Profil-Sicherung nutzen. Auf iPhone und iPad können App-Daten Teil eines iCloud-Backups oder einer Sicherung auf deinem Computer sein. Das steuerst du in den Geräteeinstellungen. Auf diese Backups habe ich keinen Zugriff.</p>
+<p><strong>Speicherdauer und Löschung.</strong> Einstellungen und Lernstand bleiben grundsätzlich gespeichert, bis du sie änderst, zurücksetzt oder die App- bzw. Website-Daten löschst. Für einzelne Daten gelten die oben genannten Grenzen. Du kannst deine Daten selbst löschen:</p>
 <ul>
   <li>für einzelne Übungsstufen oder eine gesamte Übung direkt über das Menü („Fortschritt verwalten“) in der jeweiligen Stufenauswahl (Übezeit, Kalender und Meilensteine bleiben erhalten);</li>
-  <li>in der App unter <strong>Konto → Datensicherung &amp; Konto zurücksetzen → „Konto zurücksetzen“</strong>;</li>
-  <li>in den <strong>App-Einstellungen über „App-Reset“</strong> (löscht alle lokalen Daten);</li>
+  <li>nur die Übungsstatistik in den <strong>App-Einstellungen über „Bisherige Statistik löschen“</strong>;</li>
+  <li>in der App unter <strong>Konto → Lokal &amp; Privat → „Profil zurücksetzen“</strong> (schaltet auch die Übungsstatistik aus);</li>
+  <li>in den <strong>App-Einstellungen über „App zurücksetzen“</strong> (löscht Profil, Übungsstand und alle Einstellungen der App; nicht gelöscht werden Sicherungsdateien, die du auf dem Gerät gespeichert oder geteilt hast, und die Programmdateien, die die Web-Version für die Offline-Nutzung ablegt);</li>
   <li>durch Deinstallieren der App bzw. Löschen der Website-Daten im Browser.</li>
 </ul>
 
 <h3>3. Mikrofon (Stimmgerät / Tuner und Singübungen)</h3>
-<p>Wenn du im Werkzeug „Tuner“ auf Start tippst oder in einer Singübung („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“, „Vom Blatt singen“) die Aufgabe startest bzw. aufs Mikrofon-Feld tippst, fragt dein Gerät nach der Erlaubnis für das Mikrofon. Mit deiner Erlaubnis wertet Lauscher das Mikrofonsignal <strong>in Echtzeit auf deinem Gerät</strong> aus, um die Tonhöhe anzuzeigen bzw. zu prüfen, ob du die gesuchten Töne getroffen hast.</p>
+<p>Wenn du im Werkzeug „Tuner“ auf Start tippst oder in einer Singübung („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“, „Vom Blatt singen“, „Eine Stimme nachsingen“) die Aufgabe startest bzw. aufs Mikrofon-Feld tippst, fragt dein Gerät bei Bedarf nach der Mikrofonfreigabe. Sobald die Gerätefreigabe erteilt ist, wertet Lauscher das Mikrofonsignal <strong>in Echtzeit auf deinem Gerät</strong> aus, um die Tonhöhe anzuzeigen bzw. zu prüfen, ob du die gesuchten Töne getroffen hast.</p>
 <ul>
-  <li>Es findet <strong>keine Aufnahme</strong> statt. Das Signal wird <strong>nicht gespeichert und nicht übertragen</strong>.</li>
-  <li>Das Mikrofon wird beendet, sobald du den Tuner stoppst oder verlässt bzw. die Singübung verlässt, die App in den Hintergrund geht oder du eine Weile nicht singst.</li>
-  <li>Ohne Erlaubnis funktioniert die übrige App unverändert.</li>
-  <li>Du kannst die Erlaubnis jederzeit in den Einstellungen deines Geräts bzw. Browsers widerrufen.</li>
+  <li>Lauscher verarbeitet kurze Tonabschnitte im Arbeitsspeicher und überschreibt sie laufend. Es entsteht <strong>keine Tondatei</strong>. Dein Ton wird nicht verschickt. Ob du eine Aufgabe gelöst hast, kann in deinem Übungsstand stehen.</li>
+  <li>Das Mikrofon schaltet sich aus, wenn du den Tuner stoppst oder verlässt, die Singübung verlässt oder die App in den Hintergrund wechselst. In den Singübungen bleibt es zwischen zwei Aufgaben eingeschaltet, auch wenn du eine Runde stoppst oder zur nächsten Aufgabe gehst. Beginnst du keine neue Runde, schaltet es sich spätestens nach 45 Sekunden aus. Der Tuner läuft bei Stille weiter.</li>
+  <li>Für eine genauere Erkennung bevorzugt Lauscher das eingebaute Mikrofon. Dafür liest die App die Liste der verfügbaren Mikrofone. Sie speichert diese Liste nicht.</li>
+  <li>Ohne Gerätefreigabe funktioniert die übrige App unverändert.</li>
+  <li>Du kannst die Mikrofonfreigabe jederzeit in den Geräte- oder Browsereinstellungen entziehen.</li>
 </ul>
-<p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die du über die Berechtigungsabfrage erteilst.</p>
 
 <h3>4. Profil-Sicherung (Export und Import)</h3>
-<p>Unter <strong>Konto → Datensicherung</strong> kannst du dein Profil als Datei („lauscher-profil-JJJJ-MM-TT.json“) sichern und später wieder laden. Die Datei enthält die in Abschnitt 2 genannten Daten (Darstellung und Sprache, Profil, Prüfungsergebnisse, Hörvergleiche, Übungsstand und Meilensteine), damit du sie z. B. auf ein neues Gerät mitnehmen kannst. Gerätespezifische Werte wie die Tap-Latenz sind nicht enthalten.</p>
+<p>Unter <strong>Konto → Lokal &amp; Privat → „Profil sichern“</strong> kannst du dein Profil als Datei („lauscher-profil-JJJJ-MM-TT.json“) sichern und später wieder laden. Die Datei enthält die in Abschnitt 2 genannten Daten (Darstellung und Sprache, Profil, Prüfungsergebnisse, Hörvergleiche, Übungsstand, Meilensteine, eine gespeicherte Übungsstatistik und Übe-Erinnerung sowie ob der Entdecker-Modus aktiv ist) und den Zeitpunkt der Sicherung mit der App-Version, damit du sie z. B. auf ein neues Gerät mitnehmen kannst. Die Eltern-/Lehrkraft-PIN und gerätespezifische Werte wie die Tap-Latenz oder deine Entscheidung zur Übungsstatistik sind nicht enthalten.</p>
 <ul>
-  <li><strong>Lokal speichern:</strong> Die Datei wird auf deinem Gerät abgelegt. In der Android-App ist das der Ordner „Dokumente/Lauscher“, im Browser der Download-Ordner. Auf älteren Android-Versionen (bis Android 10) fragt die App dafür nach der Speicher-Berechtigung.</li>
-  <li><strong>Teilen:</strong> Wenn du „Teilen“ wählst, öffnet sich das Teilen-Menü deines Geräts. Du entscheidest selbst, wohin die Datei geht, z. B. in einen Cloud-Speicher, per Messenger oder per E-Mail. Für diese Weitergabe gelten die Datenschutzbestimmungen des jeweils gewählten Dienstes. Lauscher selbst überträgt dabei nichts an mich.</li>
-  <li><strong>Laden:</strong> Beim Import liest die App nur die von dir ausgewählte Datei.</li>
+  <li><strong>Auf Gerät speichern (Android-App und Browser):</strong> Die Datei wird auf deinem Gerät abgelegt – in der Android-App im Ordner „Dokumente/Lauscher“, im Browser im Download-Ordner. Auf älteren Android-Versionen (bis Android 10) fragt die App dafür nach der Speicher-Berechtigung. In der iOS-App gibt es diese Option nicht; dort speicherst du über das Teilen-Menü (z. B. „In Dateien sichern“), damit die Sicherung nicht beim Deinstallieren im privaten App-Ordner verloren geht.</li>
+  <li><strong>Teilen:</strong> Wenn du „Teilen“ wählst – in der iOS-App öffnet „Profil sichern“ dieses Menü direkt –, öffnet sich das Teilen-Menü deines Geräts. Du entscheidest selbst, wohin die Datei geht, z. B. in „Dateien“, in einen Cloud-Speicher, per Messenger oder per E-Mail. Für diese Weitergabe gelten die Datenschutzbestimmungen des jeweils gewählten Dienstes. Lauscher selbst überträgt dabei nichts an mich. Die Android- und die iOS-App legen die Datei dafür vorübergehend im Zwischenspeicher der App ab und löschen sie, sobald du die App nach mehr als einer Stunde wieder öffnest.</li>
+  <li><strong>Laden:</strong> Beim Import liest die App nur die von dir ausgewählte Datei. Das Laden schaltet die Übungsstatistik nicht ein. Ist sie auf deinem Gerät ausgeschaltet, übernimmt die App eine Statistik aus der Sicherung nur, wenn du das beim Laden auswählst.</li>
 </ul>
 <p>Die Sicherungsdatei ist <strong>nicht verschlüsselt</strong>. Bewahre sie deshalb so auf, wie du es für deinen Namen und deine Einstellungen für angemessen hältst.</p>
 
 <h3>5. Kontakt per E-Mail</h3>
-<p>Über <strong>App-Einstellungen → Über Lauscher → „Nachricht an den Entwickler / Kontakt“</strong> öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Die Nachricht enthält eine Infozeile mit App-Version, Plattform (Android-App oder Browser) und App-Sprache. Du kannst sie vor dem Senden löschen.</p>
+<p>Über <strong>Info („Über Lauscher“) → „Nachricht an den Entwickler / Kontakt“</strong> öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Die Nachricht enthält eine Infozeile mit App-Version, Plattform (Android-App, iOS-App oder Browser) und App-Sprache. Du kannst sie vor dem Senden löschen. Erst wenn du die Nachricht abschickst, erhalte ich sie. Die Kontaktaufnahme ist freiwillig. Für eine Antwort brauche ich eine erreichbare E-Mail-Adresse.</p>
 <ul>
-  <li><strong>Verarbeitete Daten:</strong> deine E-Mail-Adresse, ggf. dein Name, der Inhalt deiner Nachricht und die genannte Infozeile.</li>
-  <li><strong>Zweck:</strong> Bearbeitung deiner Anfrage, Fehlerbehebung und Verbesserung der App.</li>
-  <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, Anfragen zu beantworten.</li>
-  <li><strong>E-Mail-Anbieter:</strong> Die Kontaktadresse wird über den Dienst <strong>Proton Mail</strong> der Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Genf, Schweiz betrieben. Für die Schweiz liegt ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO vor. Weitere Informationen findest du in der <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Proton</a>.</li>
-  <li><strong>Speicherdauer:</strong> Ich lösche deine E-Mail, sobald deine Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen, spätestens nach [12 Monaten].</li>
+  <li><strong>Verarbeitete Daten:</strong> deine E-Mail-Adresse, ggf. dein Name, der Inhalt deiner Nachricht und die Infozeile, falls du sie mitsendest.</li>
+  <li><strong>Zweck und Rechtsgrundlage.</strong> Ich nutze deine Nachricht, um dir zu antworten, gemeldete Fehler zu untersuchen und die App anhand deiner Rückmeldung zu verbessern. Darin liegt mein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO.</li>
+  <li><strong>E-Mail-Anbieter:</strong> Ich lese und beantworte deine Nachrichten direkt bei <strong>Proton Mail</strong> (Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Genf, Schweiz). Für die Schweiz liegt ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO vor. Proton nennt Serverstandorte in der Schweiz, Deutschland und Norwegen und bewahrt Sicherungskopien nach eigenen Angaben bis zu 30 Tage auf. Weitere Informationen findest du in der <a href="https://proton.me/de/mail/privacy-policy" target="_blank" rel="noopener">Datenschutzerklärung von Proton</a>.</li>
+  <li>Soweit Proton personenbezogene Daten in meinem Auftrag nach der DSGVO verarbeitet, gilt die <a href="https://proton.me/de/legal/dpa" target="_blank" rel="noopener">Vereinbarung zur Datenverarbeitung von Proton</a>.</li>
+  <li><strong>Speicherdauer.</strong> Ich lösche den E-Mail-Verlauf, sobald ich ihn nicht mehr benötige, spätestens jedoch zwölf Monate nach Abschluss der jeweiligen Anfrage. Gelten gesetzliche Aufbewahrungspflichten, bewahre ich die davon betroffenen Unterlagen bis zum Ablauf der jeweiligen Frist auf.</li>
 </ul>
+<p><strong>Öffentliche Meldungen auf GitHub.</strong> Mit einem eigenen GitHub-Konto kannst du auf der <a href="https://github.com/jbkstr/lauscher" target="_blank" rel="noopener">Projektseite von Lauscher</a> auch eine Meldung („Issue“) schreiben. Alle können deinen GitHub-Namen und den Inhalt lesen. Schreibe dort deshalb nichts Persönliches und nutze dafür lieber die E-Mail. Ich verwende Meldungen, um Fehler zu untersuchen und die App zu verbessern (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Sie bleiben öffentlich, bis sie gelöscht werden. Du kannst mich jederzeit darum bitten. GitHub verarbeitet dabei Daten nach seiner eigenen Datenschutzerklärung (Abschnitt 6).</p>
 
 <h3>6. Web-Version (Hosting über GitHub Pages)</h3>
-<p>Die Web-Version von Lauscher wird über <strong>GitHub Pages</strong> bereitgestellt. Anbieter ist die GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande, eine Tochter der GitHub, Inc., USA. Beim Aufruf der Website verarbeitet GitHub technisch notwendige Verbindungsdaten, insbesondere deine <strong>IP-Adresse</strong>, Datum und Uhrzeit, die aufgerufene Datei sowie Browser- und Systeminformationen. Diese Daten dienen der Auslieferung und Sicherheit der Website.</p>
+<p>Ich veröffentliche die Web-Version über <strong>GitHub Pages</strong>. Beim Laden der Website und bei Aktualisierungen verarbeitet GitHub Verbindungsdaten wie deine IP-Adresse, den Zeitpunkt des Abrufs, die angeforderte Datei sowie Browser- und Systeminformationen. Ohne die nötigen Verbindungsdaten kann dein Browser die Dateien nicht abrufen. GitHub nennt in seinen Datenschutzhinweisen GitHub B.V. (Niederlande) und GitHub, Inc. (USA).</p>
+<p>Ausgeliefert wird die Website über das Verteilnetz (Content Delivery Network) von <strong>Fastly</strong> (Fastly, Inc., USA), das GitHub in seiner <a href="https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors" target="_blank" rel="noopener">Liste der Unterauftragsverarbeiter</a> nennt. Fastly verarbeitet dabei die für die Auslieferung nötigen Verbindungsdaten, darunter deine IP-Adresse.</p>
 <ul>
   <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist die zuverlässige und sichere Bereitstellung der Web-Version.</li>
-  <li><strong>Drittlandübermittlung:</strong> Eine Übermittlung in die USA ist möglich. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert.</li>
-  <li><strong>Weitere Informationen:</strong> in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</li>
+  <li><strong>Serverprotokolle.</strong> GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">protokolliert IP-Adressen zu Sicherheitszwecken</a>. Das gilt auch, wenn du nicht bei GitHub angemeldet bist. Die öffentliche Dokumentation zu GitHub Pages nennt dafür keine feste Löschfrist.</li>
+  <li><strong>Übermittlung in die USA.</strong> Verbindungsdaten können in den USA verarbeitet werden. GitHub, Inc. und <a href="https://www.fastly.com/data-privacy-framework" target="_blank" rel="noopener">Fastly, Inc.</a> geben an, am EU-US Data Privacy Framework teilzunehmen. Der Angemessenheitsbeschluss der EU-Kommission nach Art. 45 DSGVO gilt für Übermittlungen, die von einer aktiven Zertifizierung des jeweiligen Empfängers erfasst sind.</li>
+  <li><strong>Weitere Informationen:</strong> in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a> und der <a href="https://www.fastly.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Fastly</a>.</li>
 </ul>
-<p>Lauscher lädt <strong>keine</strong> externen Inhalte nach: keine Schriftarten von Drittanbietern, keine Skripte von CDNs, keine Werbung, keine Analyse. Alle Schriften, Klänge und Programmteile werden von derselben Adresse geladen bzw. sind in der App enthalten.</p>
-<p><strong>Offline-Nutzung (PWA / Service Worker):</strong> Damit die Web-Version auch ohne Internetverbindung funktioniert und auf dem Startbildschirm installiert werden kann, speichert ein lokaler Service Worker die Programmdateien, Schriftarten und Klang-Samples im Browser-Cache („Cache Storage“) deines Geräts. Dabei werden keine personenbezogenen Daten gespeichert. Wenn eine Internetverbindung besteht, prüft dein Browser beim Öffnen im Hintergrund, ob auf GitHub Pages eine neuere Version vorliegt; die Aktualisierung wird still beim nächsten Neuladen wirksam. Über das Löschen der Website-Daten in deinem Browser kannst du diesen Cache jederzeit entfernen.</p>
+<p>Die Web-Version lädt Schriften, Klänge und Programmteile von derselben Webadresse. Die installierten Apps enthalten diese Dateien bereits. Lauscher bindet weder Werbung noch Analysedienste ein.</p>
+<p><strong>Offline-Nutzung und Updates.</strong> Damit du offline üben kannst, speichert die Web-Version bereits beim ersten Öffnen über einen Service Worker Programmdateien, Schriftarten und Klänge im Browser („Cache Storage“). Das geschieht automatisch und auch ohne Installation auf dem Startbildschirm. Lauscher ist als Web-App gebaut, die auch ohne Verbindung funktioniert, und braucht dafür diese Dateien. Soweit das Speichern dafür unbedingt erforderlich ist, gilt § 25 Abs. 2 Nr. 2 TDDDG. Dein Lernprofil gehört nicht zu diesen Dateien. Wenn du online bist, kann der Browser beim Öffnen und bei der Rückkehr zur App im Hintergrund auf GitHub Pages nach Updates suchen. Die App übernimmt ein geladenes Update, wenn auf der Startseite nichts läuft, oder beim nächsten Öffnen. Den Cache kannst du über die Website-Daten deines Browsers löschen.</p>
 
-<h3>7. Android-App (GitHub und Google Play)</h3>
-<p>Die Android-App kann als Installationsdatei (APK) über die <strong>Releases-Seite auf GitHub</strong> heruntergeladen werden (GitHub B.V., siehe Abschnitt 6). Beim Download verarbeitet GitHub wie beim Aufruf der Website technisch notwendige Verbindungsdaten, insbesondere deine IP-Adresse; Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Eine so installierte App aktualisiert sich nicht automatisch und meldet sich nicht bei mir.</p>
-<p>Wird die App künftig (auch) über <strong>Google Play</strong> (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) vertrieben, gelten für Download, Installation und Updates die Datenschutzbestimmungen von Google; darauf habe ich keinen Einfluss.</p>
-<p>Hast du in den Einstellungen deines Geräts der Übermittlung von Diagnosedaten zugestimmt, kann Google mir <strong>anonymisierte bzw. zusammengefasste</strong> Absturz- und Stabilitätsberichte in der Google Play Console bereitstellen. Daraus kann ich keine einzelnen Personen erkennen.</p>
+<h3>7. Android- und iOS-App</h3>
+<p>Wenn du die Android-App als Installationsdatei (APK) über <strong>GitHub Releases</strong> herunterlädst, verarbeitet GitHub die für den Download nötigen Verbindungsdaten, darunter deine IP-Adresse. Ohne diese Angaben ist der Download nicht möglich. Mein berechtigtes Interesse ist die sichere Bereitstellung der Datei (Art. 6 Abs. 1 lit. f DSGVO). Für Downloads über GitHub Releases nennt GitHub in seinen allgemeinen Datenschutzhinweisen keine eigene feste Löschfrist für Verbindungsdaten. Eine so installierte App aktualisiert sich nicht automatisch.</p>
+<p><strong>Hinweis zur älteren Android-APK 0.59.0-beta (Build 78).</strong> Wenn du sie noch nutzt, installiere am besten die neueste Version. Die in Build 78 mitgelieferten Hinweise vom 21.12.2026 sind teilweise veraltet. Auch „Eine Stimme nachsingen“ nutzt das Mikrofon. Der Tuner läuft bei Stille weiter. Die App legt zusätzlich eine lokale Kopie von Profil und Einstellungen an. Bis Android 11 fragt sie für die Bluetooth-MIDI-Suche nach der Standortberechtigung. Zusätzlich zur Tabelle unten enthält Build 78 die Berechtigung für exakte Alarme („Wecker und Erinnerungen“), gedacht für die Übe-Erinnerung. Den Unterstützungslink in den alten Hinweisen nutze ich für Lauscher nicht mehr. Er führt zu einer externen Seite. Beim Öffnen erhält der Anbieter Verbindungsdaten.</p>
+<p>In dieser APK bleibt nach dem Teilen einer Profilsicherung eine Kopie im App-Cache. Anders als in Abschnitt 4 beschrieben gibt es in Build 78 dafür keine feste automatische Löschfrist. Du kannst den Cache in den Android-Einstellungen für Lauscher leeren. Kopien bei den Empfängern bleiben erhalten. In Build 78 lässt sich die Übungsstatistik noch nicht ausschalten.</p>
+<p>Lauscher gibt es derzeit nicht in App-Stores. Sobald du die App über <strong>Google Play</strong> (Google Ireland Limited, Irland) oder den <strong>App Store</strong> (Apple Distribution International Limited, Irland) beziehen kannst, verarbeitet der jeweilige Betreiber die für Download, Installation und Updates benötigten Daten nach seinen Datenschutzbestimmungen.</p>
 <p>Die Android-App fordert folgende Berechtigungen an:</p>
 <div class="legal-table-wrap"><table>
   <thead><tr><th>Berechtigung</th><th>Wofür</th><th>Wann</th></tr></thead>
   <tbody>
-    <tr><td>Mikrofon</td><td>Tonhöhenerkennung im Tuner und in den Singübungen</td><td>nur nach deiner Zustimmung beim ersten Start des Tuners bzw. einer Singübung</td></tr>
-    <tr><td>MIDI &amp;&nbsp;Bluetooth (Geräte in der Nähe)</td><td>Verbindung mit einem USB- oder Bluetooth-MIDI-Instrument (Digitalpiano/Keyboard) für lokale Eingaben</td><td>nur wenn du MIDI in den Einstellungen einschaltest bzw. nach Bluetooth-MIDI-Instrumenten suchst; Spielsignale werden nicht aufgezeichnet oder übertragen</td></tr>
+    <tr><td>Mikrofon</td><td>Tonhöhenerkennung im Tuner und in den Singübungen</td><td>nur bei freigegebenem Mikrofon, wenn du die Funktion startest</td></tr>
+    <tr><td>MIDI &amp;&nbsp;Bluetooth (Geräte in der Nähe, Suche ab Android&nbsp;12)</td><td>Verbindung mit einem USB- oder Bluetooth-MIDI-Instrument (Digitalpiano/Keyboard) für lokale Eingaben (ohne Standortzugriff)</td><td>nur wenn du MIDI in den Einstellungen einschaltest bzw. ab Android&nbsp;12 nach Bluetooth-MIDI-Instrumenten suchst; Spielsignale werden nicht aufgezeichnet oder übertragen</td></tr>
     <tr><td>Vibration</td><td>Kurze Impulse als Rückmeldung auf Antworten</td><td>nur bei eingeschalteter Vibration in den App-Einstellungen, ohne zusätzliche Abfrage</td></tr>
     <tr><td>Benachrichtigungen (ab Android 13)</td><td>Freundliche Übe-Erinnerungen an deinen gewählten Tagen und Uhrzeiten – rein lokal auf dem Gerät geplant, ohne Server oder Push-Dienst</td><td>nur nach deiner Zustimmung, wenn du die Übe-Erinnerung in den Einstellungen einschaltest</td></tr>
+    <tr><td>Start nach dem Einschalten des Geräts, Gerät kurz aktiv halten</td><td>Geplante Übe-Erinnerungen nach einem Neustart des Geräts wieder einrichten und anzeigen</td><td>wird nicht abgefragt; nur für die Übe-Erinnerung</td></tr>
     <tr><td>Speicher (nur bis Android 10)</td><td>Profil-Sicherung im Ordner „Dokumente/Lauscher“</td><td>nur beim lokalen Speichern einer Sicherung</td></tr>
+    <tr><td>Audio-Einstellungen</td><td>Klangausgabe und Mikrofon-Betrieb für Tuner und Singübungen einrichten</td><td>wird nicht abgefragt</td></tr>
     <tr><td>Internet</td><td>Standard-Berechtigung des verwendeten App-Rahmens (Capacitor); Lauscher nutzt sie nicht, um Daten zu senden oder Inhalte nachzuladen</td><td>wird nicht abgefragt</td></tr>
   </tbody>
 </table></div>
-<p>Die App sendet keine Daten an mich.</p>
+<p>Die iOS-App (auch auf iPad und Apple-Silicon-Macs) fragt bei Bedarf nach der Mikrofonfreigabe, wenn du den Tuner oder eine Singübung startest, nach der Erlaubnis für Benachrichtigungen, wenn du die Übe-Erinnerung einschaltest, sowie nach der Bluetooth-Freigabe, wenn du in den MIDI-Einstellungen nach einem kabellosen Bluetooth-MIDI-Instrument suchst (gespielte Töne werden nicht aufgezeichnet oder übertragen; USB-MIDI funktioniert ohne zusätzliche Abfrage). Den Standort nutzt sie nicht.</p>
+<p>Beim Üben senden die installierten Apps weder Ton noch Lernprofil an mich.</p>
 
-<h3>8. Freiwillige Unterstützung (Ko-fi)</h3>
-<p>Im Über-Fenster gibt es den freiwilligen Link „Lauscher unterstützen“. Erst wenn du ihn aktiv antippst, öffnet sich im Browser die externe Seite <a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/<wbr>lauscher</a> (Anbieter: Ko-fi Labs Limited, Großbritannien). Solange du den Link nicht öffnest, wird keine Verbindung zu Ko-fi hergestellt und es werden keine Daten übertragen.</p>
-<p>Auf der Website von Ko-fi sowie bei dort gewählten Zahlungsdienstleistern gelten ausschließlich deren jeweilige Datenschutzbestimmungen. Wenn du das Projekt dort unterstützt, erhalte ich je nach deiner Eingabe den angegebenen Namen, eine optionale Nachricht sowie den Betrag; ich nutze diese Angaben ausschließlich zur Kenntnisnahme und im Rahmen gesetzlicher Aufbewahrungspflichten (Art. 6 Abs. 1 lit. b, c bzw. f DSGVO).</p>
+<h3>8. Wie Lauscher Aufgaben auswählt</h3>
+<p>Lauscher wertet deinen Lernstand auf deinem Gerät aus und lässt dich zum Beispiel schwierige Aufgaben häufiger üben. Diese Auswahl hat keine rechtlichen oder ähnlich erheblichen Folgen für dich (Art. 22 DSGVO). Ich verkaufe keine Daten und erstelle keine Werbeprofile. Die App enthält keine Werbe-, Analyse- oder Tracking-Bibliotheken.</p>
 
-<h3>9. Keine Weitergabe, kein Verkauf, keine Profilbildung</h3>
-<p>Ich gebe keine Daten an Dritte weiter, verkaufe keine Daten und erstelle keine Nutzerprofile. Lauscher enthält keine Werbe-, Analyse- oder Tracking-Bibliotheken von Drittanbietern. Es findet keine automatisierte Entscheidungsfindung im Sinne von Art. 22 DSGVO statt.</p>
+<h3>9. Kinder</h3>
+<p>Lauscher richtet sich gleichermaßen an Kinder, Jugendliche und Erwachsene.</p>
+<p><strong>Für Kinder</strong></p>
+<p>Du musst deinen echten Namen nicht eingeben. Du kannst auch ohne Übungsstatistik üben. Frag deine Eltern, bevor du sie einschaltest. Wenn du eine Sicherung verschickst, können andere deinen Namen und deine Ergebnisse lesen. Frag vorher deine Eltern. Schickt dir jemand einen Link mit Einstellungen, schau ihn dir mit deinen Eltern an, bevor du ihn übernimmst. Frag sie bitte auch, bevor du mir schreibst.</p>
+<p>Im Entdecker-Modus können Eltern eine PIN einrichten. Solange sie aktiv ist, fragt die App auch vor dem Einschalten der Übungsstatistik nach der PIN; ausschalten lässt sich die Statistik jederzeit ohne PIN. Auch geteilte Einstellungen lassen sich dann nur mit der PIN übernehmen. Eltern können das Profil, den Übungsstand und die Einstellungen über „App zurücksetzen“ löschen. Bereits gespeicherte oder geteilte Sicherungen bleiben davon unberührt.</p>
 
-<h3>10. Kinder</h3>
-<p>Lauscher eignet sich auch für Kinder (etwa ab 8 Jahren). Die App erhebt keine Daten über Kinder, die an mich oder Dritte übermittelt werden. Ein im Profil eingetragener Name bleibt auf dem Gerät. Eltern können alle lokal gespeicherten Daten jederzeit über „App-Reset“ löschen. Kinder sollten mir nur mit Zustimmung ihrer Eltern schreiben.</p>
+<h3>10. Datensicherheit</h3>
+<p>Eine Bildschirmsperre hilft, die Daten auf deinem Gerät zu schützen. Die Web-Version wird ausschließlich über eine verschlüsselte HTTPS-Verbindung ausgeliefert.</p>
 
-<h3>11. Datensicherheit</h3>
-<p>Da Lauscher keine Daten an mich überträgt, liegt der Schutz deiner lokalen Daten vor allem beim Schutz deines Geräts, etwa durch eine Bildschirmsperre. Die Web-Version wird ausschließlich verschlüsselt über HTTPS ausgeliefert.</p>
-
-<h3>12. Deine Rechte</h3>
-<p>Soweit ich personenbezogene Daten von dir verarbeite, praktisch also nur bei E-Mail-Anfragen oder freiwilligen Nachrichten über Ko-fi, hast du folgende Rechte:</p>
+<h3>11. Deine Rechte</h3>
+<p>Wenn ich personenbezogene Daten von dir verarbeite, hast du unter den gesetzlichen Voraussetzungen folgende Rechte. Du kannst dich dafür an <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a> wenden.</p>
 <ul>
   <li>Auskunft (Art. 15 DSGVO)</li>
   <li>Berichtigung (Art. 16 DSGVO)</li>
   <li>Löschung (Art. 17 DSGVO)</li>
   <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
-  <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
-  <li><strong>Widerspruch</strong> gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO)</li>
-  <li>Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO), z. B. der Mikrofon-Berechtigung</li>
+  <li>Datenübertragbarkeit (Art. 20 DSGVO). Daten, die du mir bereitgestellt hast und die ich automatisiert aufgrund einer Einwilligung oder eines Vertrags verarbeite, kannst du in einem strukturierten, gängigen und maschinenlesbaren Format erhalten oder, soweit technisch möglich, direkt an einen anderen Verantwortlichen übertragen lassen.</li>
 </ul>
-<p>Daten, die nur auf deinem Gerät liegen, kann ich weder einsehen noch löschen. Diese verwaltest du selbst (siehe Abschnitt 2).</p>
+<p>Du kannst eine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Die Rechtmäßigkeit der Verarbeitung bis zum Widerruf bleibt unberührt.</p>
+<p>Auf Daten, die nur auf deinem Gerät liegen, habe ich keinen Zugriff. Wie du sie selbst verwaltest und löschst, steht in Abschnitt 2.</p>
 <p>Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), z. B. bei der für mich zuständigen Behörde: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
 
-<h3>13. Änderungen dieser Datenschutzerklärung</h3>
-<p>Ich passe diese Erklärung an, wenn sich die App oder die Rechtslage ändert. Es gilt die jeweils aktuelle Fassung, die in der App und unter <a href="https://jbkstr.github.io/lauscher/privacy.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>privacy.html</a> abrufbar ist.</p>
+<h3>Dein Widerspruchsrecht nach Art. 21 DSGVO</h3>
+<p>Wenn ich Daten aufgrund berechtigter Interessen verarbeite, etwa zur sicheren Bereitstellung der Website oder zur Bearbeitung allgemeiner Anfragen, kannst du aus Gründen deiner besonderen Situation jederzeit widersprechen. Schreibe dazu zum Beispiel an <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a>.</p>
+<p>Ich beende dann diese Verarbeitung, es sei denn, ich kann zwingende schutzwürdige Gründe nachweisen, die deine Interessen, Rechte und Freiheiten überwiegen, oder ich benötige die Daten, um Rechtsansprüche geltend zu machen, auszuüben oder zu verteidigen.</p>
+
+<h3>12. Änderungen dieser Datenschutzerklärung</h3>
+<p>Ich passe diese Erklärung an, wenn sich die App oder die Rechtslage ändert. Eine bereits installierte App kann noch eine ältere Fassung enthalten. Die aktuelle Erklärung findest du unter <a href="https://jbkstr.github.io/lauscher/privacy.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>privacy.html</a>.</p>
 `
     },
     en: {
       title: "Privacy Policy",
-      updated: "Last updated: 23 December 2026",
+      updated: "Last updated: 26 December 2026",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
-<p>This privacy policy applies to the app <strong>Lauscher</strong>, both the Android app and the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>. It explains what data is involved, where it stays and what rights you have.</p>
+<p>This privacy policy applies to the app <strong>Lauscher</strong>. It covers the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>, the Android app and, once available, the iOS app. It explains what data is involved, where it stays and what rights you have.</p>
 
 <h3>In short</h3>
 <ul>
   <li>Lauscher has <strong>no user account, no ads, no tracking and no analytics tools</strong>.</li>
-  <li>Lauscher runs <strong>no server of its own</strong>. Your settings and your profile stay <strong>on your device only</strong>. As the developer, I have no access to them.</li>
-  <li>The <strong>microphone</strong> is used only by the tuner and the singing exercises (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”, “Sight-Singing”), and only when you start them. The sound is analyzed in real time on your device and is <strong>not recorded, not stored and not transmitted</strong>.</li>
-  <li>Data only leaves your device when <strong>you</strong> trigger it: when you share a profile backup, send me an email or open the external support link (Ko-fi).</li>
+  <li>Lauscher uses your progress to select tasks on your device. I do not receive your profile or results when you practice. On iPhone and iPad, device backups may include app data.</li>
+  <li><strong>Practice statistics</strong> are optional and off by default. Lauscher only starts recording your practice days and practice time on your device when you turn them on. Profile and device backups may include existing statistics.</li>
+  <li>The <strong>microphone</strong> is used only by the tuner and the singing exercises (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”, “Sight-Singing”, “Sing a voice back”), and only when you start them. Lauscher detects pitch on your device. It creates <strong>no audio file</strong> and sends no audio off your device.</li>
+  <li>GitHub and Fastly process connection data when the web version loads or updates. Others may receive data when you share a backup, homework, settings or the app, open a link or email me.</li>
 </ul>
 
 <h3>1. Controller</h3>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
 <p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
-<p>There is no data protection officer; one is not legally required here.</p>
 
-<h3>2. Data stored only on your device</h3>
-<p>So that Lauscher remembers your settings, the app stores the following in your device's local storage (the browser's or app's “localStorage”):</p>
+<h3>2. Local data on your device</h3>
+<p><strong>Overview</strong></p>
 <ul>
-  <li><strong>Appearance and language:</strong> chosen color theme, light/dark mode, app language.</li>
-  <li><strong>Profile:</strong> optionally a name or nickname the app uses to address you; selected instruments or roles and training focuses; notation and display options; practice duration and break reminder; piano tone, room sound and mixer settings; metronome profiles, saved exercises, your own practice mixes and tuner settings; custom color themes; your most recent exam results (at most 25 entries), and for each exam level you passed, when you passed it and when an optional repeat is due. Combined exams use the same locally stored exam history as individual exams.</li>
+  <li>Lauscher keeps your settings, profile and learning progress on your device. I do not receive them.</li>
+  <li>You do not have to enter a name.</li>
+  <li>Lauscher only saves practice days and practice time if you turn on the practice statistics.</li>
+  <li>You can delete your data at any time. The end of this section explains how.</li>
+</ul>
+<p><strong>In detail</strong></p>
+<p>So that Lauscher remembers your settings, the app stores the following in your device's local storage (the browser's or app's “localStorage”). The Android and iOS apps also keep a copy of it as a file in the app's protected storage (appearance and language, Explorer Mode with the check value of the PIN, profile, custom color themes, practice reminder and, if applicable, that you turned the practice statistics off) so that your data can be restored if the web storage is lost. If a stored profile can no longer be read completely, the app keeps a copy of it until you delete or restore it. The web version also asks the browser not to delete this data by itself. The following is stored:</p>
+<ul>
+  <li><strong>Appearance and language:</strong> chosen color theme, light/dark mode, app language, whether the next task starts automatically, whether correct answers play a sound and whether you have finished the welcome assistant.</li>
+  <li><strong>Profile:</strong> optionally a name or nickname the app uses to address you; selected instruments or roles and training focuses; notation and display options; practice duration and break reminder; piano tone, room sound and mixer settings; metronome profiles, saved exercises, your own practice mixes, and tuner and fretboard settings; custom color themes; your most recent exam results with the time of each exam (at most 25 entries), and for each exam level you passed, when you passed it and when an optional repeat is due. Combined exams use the same locally stored exam history as individual exams.</li>
   <li><strong>Listening comparisons (major and minor, minor and major third):</strong> Lauscher saves up to two complete rounds per topic in your profile. For each round it keeps the local calendar date, task plan version and variant, task order and your answers. It calculates the score on your device. The score does not affect your practice statistics or learning path. Optional re-listening and side-by-side comparison after the second round are not stored and leave both the comparison and your practice progress unchanged. No audio recordings are saved for this comparison. A new comparison replaces the previous one only after you complete the first round. Resetting your profile deletes the comparisons.</li>
   <li>The personal daily recap uses the results of the round. The musical encore is optional. Your choice of ending is not stored.</li>
-  <li><strong>Practice progress:</strong> the exercise you last chose, plus the level and options you chose for each exercise, so you can pick up where you left off after a restart. Lauscher also remembers which answers you recently found difficult and what you mixed them up with (e.g. a minor sixth with a major sixth), so they come up a little more often when you practice. This information fades by itself after a few days. For each exercise level, Lauscher also counts how many tasks you solved, on how many days you practised it and how many of the last 20 you got right on the first try, and remembers whether the level counts as mastered and when it is due for a refresher.</li>
-  <li><strong>Milestones:</strong> unlocked milestones and the counters that trigger them (e.g. number of solved tasks, practice days, passed exam areas), milestones derived from completed learning path stages and paths, plus the number of tasks solved per day over the last few months for a practice calendar, the number of completed daily rounds, the day of the last daily round, the chosen round length, an optional weekly goal, and the learning path you chose along with the day you started it (progress along the path is not stored but calculated from your practice data). The daily round uses the active learning path and practice progress to select suitable exercises.</li>
+  <li><strong>Home screen thoughts:</strong> Lauscher picks short tips on your device to match the exercise shown. It keeps track of which tips you’ve seen only in memory until you restart the app.</li>
+  <li><strong>Practice progress:</strong> the exercise you last chose, plus the level and options you chose for each exercise, so you can pick up where you left off after a restart. Lauscher also remembers which answers you recently found difficult and what you mixed them up with (e.g. a minor sixth with a major sixth), so they come up a little more often when you practice. This information fades by itself after a few days. For each exercise level, Lauscher also counts the tasks you solved (up to 75 at most) and the days on which you practiced it (up to 2 at most). Lauscher remembers the last of these days, how many of the last 20 tasks you got right on the first try, whether the level counts as mastered and when it is due for a refresher. The app needs this information to show your learning progress and select suitable tasks. It is stored regardless of the practice statistics. Profiles from older versions may contain higher numbers until you delete the saved statistics.</li>
+  <li><strong>Milestones and daily round:</strong> unlocked milestones with the time you unlocked them and the information that triggers them: which exercise areas, tools and knowledge articles you have already used, which exam areas you passed and counters for individual skills, for example your longest run of correct answers. These counters stop once the highest goal is reached, at 20 at the latest. In addition, the day of the last daily round and of the last round with a refresher, the chosen round length, an optional weekly goal, and the learning path you chose along with the day you started it. Lauscher does not store your progress along the learning path but calculates it from your practice progress. The daily round uses the active learning path and practice progress to select suitable exercises.</li>
+  <li><strong>Practice statistics (optional):</strong> only if you turn them on. The next paragraph lists the data involved.</li>
   <li><strong>Explorer Mode:</strong> whether the simplified mode for kids and beginners is on and – if you set one up – the 4-digit parent/teacher PIN. The PIN is not stored in plain text, only as a check value (hash) the app compares your input against.</li>
-  <li><strong>Device-specific:</strong> a tap latency you calibrated yourself for rhythm exercises, the MIDI settings, the vibration preference in the Android and iOS apps, whether keyboard shortcuts are turned off and, in the Android app, an optional local practice reminder (weekdays and time); also which closing music after a daily round or a mix and which listening breaks you last heard, so that they vary — on this device only, not part of the profile backup.</li>
-  <li><strong>Running exam:</strong> during an exam, the app keeps the current state (questions and answers so far) in session storage (“sessionStorage”) so that an accidental reload does not cancel the exam. This interim state is deleted when you finish or cancel the exam and disappears at the latest when the tab or app is closed.</li>
+  <li><strong>Device-specific:</strong> a tap latency you calibrated yourself for rhythm exercises with the time of the measurement, your MIDI settings, including the selected instrument’s ID and name, the vibration preference in the Android and iOS apps, whether keyboard shortcuts are turned off and whether you turned the practice statistics on or off. These settings are excluded from the profile backup.</li>
+  <li><strong>Practice reminder (Android and iOS apps):</strong> whether it is turned on, the chosen weekdays and the time. When it is on, the app schedules the next reminders on your device in advance. Their texts may contain your profile name and details of your practice progress (e.g. topics you practiced, mastered levels, sounds you mix up or an exam you passed the day before and, with practice statistics turned on, your weekly goal) and appear as notifications, depending on your device settings also on the lock screen.</li>
+  <li><strong>Exam in progress:</strong> Lauscher keeps the questions and your answers in session storage (“sessionStorage”) so you can continue after reloading. Finishing or canceling the exam deletes this record. You cannot resume an exam from a record more than twelve hours old. The web version also briefly stores update information here to prevent repeated reloads.</li>
 </ul>
-<p>Beyond that, <strong>no</strong> learning history is stored: no individual answers from regular exercises and no session logs. During music dictation, your drafts and undo history stay only in your device’s working memory. The helper that brings back confused intervals and the like only exists while the app is open.</p>
-<p><strong>Homework links and QR codes:</strong> When you share an exercise, a practice mix or a learning path or stage, the app creates a link or QR code on your device. It only contains the exercise, level, options or the learning path and stage, and an optional title – no profile data. This information sits in the part of the link after the “#”, which browsers do not send to the server. Where you send the link (e.g. via a messenger) is up to you; that service's privacy policy applies.</p>
-<p><strong>Purpose and legal basis:</strong> This storage is technically necessary so that the features you use work the way you set them up. The legal basis is Section 25(2) no. 2 TDDDG (German Telecommunications Digital Services Data Protection Act) and, where personal data is involved (such as a name you choose to enter), Art. 6(1)&#8288;(b) GDPR.</p>
-<p><strong>Recipients:</strong> none. This data is not transmitted to me or to third parties. Android’s automatic backup to your Google account is also switched off for Lauscher; to move to a new device, use the profile backup (section 4).</p>
-<p><strong>Deletion:</strong> You can delete this data yourself at any time:</p>
+<p><strong>Optional practice statistics.</strong> Lauscher can keep track of the days on which you practiced and for how long. The app uses this to show your practice calendar with a review of each day, your weekly goal and the milestones for practice days, practice time and number of tasks. These statistics are turned off at first. You can turn them on in the welcome assistant or at any time in the app settings via “Save practice statistics”. If a parent PIN is set in Explorer Mode, the app asks for this PIN before turning them on; you can turn the statistics off at any time without a PIN. Without them you can use all exercises, exams, daily rounds and learning paths, and your learning progress is kept. When turned on, this feature records the following:</p>
+<ul>
+  <li>your practice days (at most 400) and your longest practice time in a single day;</li>
+  <li>for each of the last 120 practice days the number of tasks solved, the active practice time, the number of tasks solved and solved on the first try for each exercise, the number of warm-up programs and whether you completed the daily round;</li>
+  <li>the total number of solved tasks and completed daily rounds.</li>
+</ul>
+<p>When you turn the statistics off, recording stops immediately. Data already saved stays until you remove it in the app settings via “Delete saved statistics”. You can undo the deletion for a short time right afterwards. Your learning progress, exam results and unlocked milestones are kept. If you turn the statistics on again later, they count from that point on. Lauscher does not fill in the time in between.</p>
+<p>If you already used Lauscher before this choice existed, recording is also turned off until you turn it on. The app does not delete your earlier statistics by itself. The practice statistics are not sent to me.</p>
+<p>To vary the music, Lauscher remembers recently played closing music and listening breaks only in memory during the current session. Reloading or restarting the app clears this history.</p>
+<p>Beyond that, Lauscher keeps <strong>no</strong> history of your individual answers from regular exercises and no logs of individual sessions. During music dictation, your drafts and undo history stay only in your device’s working memory. Which task comes up again in the same session after a mistake is only remembered while the app is open; the mix-ups listed above under “Practice progress”, however, stay stored until they fade.</p>
+<p>Lauscher creates <strong>links and QR codes for homework and settings</strong> on your device. For homework, they contain the exercise, level and options, the practice mix or the learning path and selected stage. For shared settings, they contain the selection you put together: Explorer Mode, instruments and focus, learning path, daily round length, learning aids, note and chord names, and the break reminder. This selection is initially filled in with your own settings. Any title you enter is added as well. Lauscher does not add your name, parent PIN, practice progress, results or practice statistics. Keep personal details out of the title. In a normal page request, the browser does not send the part after “#” to the web server. Anyone with the full link or QR code can read those details. If you open a link with settings, Lauscher first shows you what will change and only saves the settings on your device once you apply them.</p>
+<p><strong>External links and “Share Lauscher”</strong> open the selected site or app only when you tap them. As soon as you open a link, providers such as WhatsApp and Telegram may receive your IP address and details from the link, such as the recommendation text and download address. You decide whether to send the message afterwards.</p>
+<p><strong>Storing and reading information on your device.</strong> When you select a language, start an exam, keep your learning progress or set a practice reminder, Lauscher stores the details needed for that feature on your device. Section 25(2) no. 2 of Germany’s TDDDG applies where storing or reading information is strictly necessary to provide a feature you expressly request. This also covers the practice statistics: Lauscher only records them once you turn them on. Without this data the app cannot show your practice calendar and weekly goal. You can turn them off again at any time. The web version also stores files for offline use (section 6).</p>
+<p><strong>Profile and backups.</strong> Lauscher does not send me your profile when you practice. You can share backups yourself (section 4). Automatic Android backups to your Google account are disabled for Lauscher. You can use a profile backup to move to a new device. On iPhone and iPad, app data may be included in an iCloud backup or a backup on your computer. You control this in your device settings. I have no access to those backups.</p>
+<p><strong>Retention and deletion.</strong> Your settings and progress generally remain stored until you change or reset them or clear the app or website data. The limits described above apply to individual records. You can delete data yourself:</p>
 <ul>
   <li>for individual levels or an entire exercise directly via the “Manage progress” menu in the respective level picker (practice time, calendar and milestones remain unchanged);</li>
-  <li>in the app under <strong>Account → Backup &amp; Reset Account → “Reset Account”</strong>;</li>
-  <li>in the <strong>app settings via “App Reset”</strong> (deletes all local data);</li>
+  <li>only the practice statistics in the <strong>app settings via “Delete saved statistics”</strong>;</li>
+  <li>in the app under <strong>Account → Local &amp; Private → “Reset Profile”</strong> (also turns the practice statistics off);</li>
+  <li>in the <strong>app settings via “Reset App”</strong> (deletes your profile, practice progress and all app settings; it does not delete backup files you saved on the device or shared, or the app files the web version stores for offline use);</li>
   <li>by uninstalling the app or clearing the website data in your browser.</li>
 </ul>
 
 <h3>3. Microphone (tuner and singing exercises)</h3>
-<p>When you tap Start in the “Tuner” tool, or start a task or tap the microphone pad in a singing exercise (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”, “Sight-Singing”), your device asks for microphone permission. With your permission, Lauscher analyzes the microphone signal <strong>in real time on your device</strong> to display the pitch or to check whether you hit the target notes.</p>
+<p>When you tap Start in the “Tuner” tool, or start a task or tap the microphone pad in a singing exercise (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”, “Sight-Singing”, “Sing a voice back”), your device asks for microphone permission if needed. Once device permission is granted, Lauscher analyzes the microphone signal <strong>in real time on your device</strong> to display the pitch or to check whether you hit the target notes.</p>
 <ul>
-  <li>There is <strong>no recording</strong>. The signal is <strong>neither stored nor transmitted</strong>.</li>
-  <li>The microphone is switched off as soon as you stop or leave the tuner, leave the singing exercise, the app goes to the background or you have not sung for a while.</li>
-  <li>Without permission, the rest of the app works as usual.</li>
-  <li>You can revoke the permission at any time in your device or browser settings.</li>
+  <li>Lauscher processes short segments of sound in memory and continuously overwrites them. It creates <strong>no audio file</strong> and sends no audio off your device. Your practice progress may include whether you solved a task.</li>
+  <li>The microphone turns off when you stop or leave the tuner, leave a singing exercise or put the app in the background. In the singing exercises it stays on between tasks, even if you stop a round or move on to the next task. If you do not start a new round, it turns off after 45 seconds at the latest. The tuner keeps running during silence.</li>
+  <li>Lauscher prefers the built-in microphone because it is more accurate. To find it, the app reads the list of available microphones. It does not store this list.</li>
+  <li>Without device permission, the rest of the app works as usual.</li>
+  <li>You can turn off microphone access at any time in your device or browser settings.</li>
 </ul>
-<p>The legal basis is your consent (Art. 6(1)&#8288;(a) GDPR, Section 25(1) TDDDG), which you give through the permission prompt.</p>
 
 <h3>4. Profile backup (export and import)</h3>
-<p>Under <strong>Account → Backup</strong> you can save your profile as a file (“lauscher-profil-YYYY-MM-DD.json”) and load it again later. The file contains the data listed in section 2 (appearance and language, profile, exam results, listening comparisons, practice progress and milestones), so you can take it to a new device, for example. Device-specific values such as the tap latency are not included.</p>
+<p>Under <strong>Account → Local &amp; Private → “Back Up Profile”</strong> you can save your profile as a file (“lauscher-profil-YYYY-MM-DD.json”) and load it again later. The file contains the data listed in section 2 (appearance and language, profile, exam results, listening comparisons, practice progress, milestones, any saved practice statistics and practice reminder, as well as whether Explorer Mode is on) and the time of the backup with the app version, so you can take it to a new device, for example. The parent/teacher PIN and device-specific values such as the tap latency or your decision on practice statistics are not included.</p>
 <ul>
-  <li><strong>Save locally:</strong> The file is stored on your device. In the Android app this is the folder “Documents/Lauscher”; in the browser it is your downloads folder. On older Android versions (up to Android 10) the app asks for storage permission for this.</li>
-  <li><strong>Share:</strong> If you choose “Share”, your device's share menu opens. You decide where the file goes, e.g. to a cloud storage service, a messenger or email. The privacy terms of the service you choose apply to this. Lauscher itself does not send anything to me in the process.</li>
-  <li><strong>Load:</strong> When importing, the app only reads the file you select.</li>
+  <li><strong>Save to Device (Android app and browser):</strong> The file is stored on your device – in the Android app in the folder “Documents/Lauscher”, and in the browser in your downloads folder. On older Android versions (up to Android 10) the app asks for storage permission for this. In the iOS app this option is not shown; instead you save via the share menu (e.g. “Save to Files”) so the backup is not lost in the app's private storage area when uninstalling.</li>
+  <li><strong>Share:</strong> If you choose “Share” – in the iOS app “Back Up Profile” opens this menu directly –, your device's share menu opens. You decide where the file goes, e.g. to “Files”, a cloud storage service, a messenger or email. The privacy terms of the service you choose apply to this. Lauscher itself does not send anything to me in the process. For this, the Android and iOS apps place the file temporarily in the app's cache and delete it as soon as you open the app again after more than an hour.</li>
+  <li><strong>Load:</strong> When importing, the app only reads the file you select. Loading a backup does not turn on the practice statistics. If they are turned off on your device, the app adopts statistics from the backup only if you choose this when loading.</li>
 </ul>
 <p>The backup file is <strong>not encrypted</strong>, so keep it in a place you consider appropriate for your name and settings.</p>
 
 <h3>5. Contact by email</h3>
-<p>Via <strong>App settings → About Lauscher → “Message the Developer / Contact”</strong>, your email app opens with a prepared message. It contains an info line with the app version, platform (Android app or browser) and app language, which you can delete before sending.</p>
+<p>Via <strong>Info (“About Lauscher”) → “Message the Developer / Contact”</strong>, your email app opens with a prepared message. It contains an info line with the app version, platform (Android app, iOS app or browser) and app language, which you can delete before sending. I receive the message only when you send it. Contacting me is optional. I need a working email address to reply.</p>
 <ul>
-  <li><strong>Data processed:</strong> your email address, possibly your name, the content of your message and the info line mentioned above.</li>
-  <li><strong>Purpose:</strong> handling your request, fixing bugs and improving the app.</li>
-  <li><strong>Legal basis:</strong> Art. 6(1)&#8288;(f) GDPR; my legitimate interest is answering requests.</li>
-  <li><strong>Email provider:</strong> The contact address is hosted via <strong>Proton Mail</strong>, provided by Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva, Switzerland. Switzerland is covered by an adequacy decision of the European Commission under Art. 45 GDPR. More information is available in <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener">Proton's privacy policy</a>.</li>
-  <li><strong>Retention:</strong> I delete your email once your request has been dealt with and no legal retention obligations apply, at the latest after [12 months].</li>
+  <li><strong>Data processed:</strong> your email address, possibly your name, the content of your message and the info line if you include it.</li>
+  <li><strong>Purpose and legal basis.</strong> I use your message to respond to you, investigate reported issues and improve the app based on your feedback. These are my legitimate interests under Art. 6(1)&#8288;(f) GDPR.</li>
+  <li><strong>Email provider:</strong> I read and reply to your messages directly in <strong>Proton Mail</strong> (Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva, Switzerland). Switzerland is covered by an adequacy decision of the European Commission under Art. 45 GDPR. Proton says it uses servers in Switzerland, Germany and Norway and keeps backups for up to 30 days. More information is available in <a href="https://proton.me/mail/privacy-policy" target="_blank" rel="noopener">Proton's privacy policy</a>.</li>
+  <li>Where Proton processes personal data on my behalf under the GDPR, Proton’s <a href="https://proton.me/legal/dpa" target="_blank" rel="noopener">Data Processing Agreement</a> applies.</li>
+  <li><strong>Retention.</strong> I delete the email correspondence as soon as I no longer need it and no later than twelve months after the individual inquiry is resolved. If the law requires me to keep particular records, I retain those records until the applicable period expires.</li>
 </ul>
+<p><strong>Public reports on GitHub.</strong> With your own GitHub account you can also write a report (“issue”) on the <a href="https://github.com/jbkstr/lauscher" target="_blank" rel="noopener">Lauscher project page</a>. Everyone can read your GitHub name and what you write, so leave out anything personal and use email for that instead. I use reports to investigate bugs and improve the app (legitimate interest, Art. 6(1)&#8288;(f) GDPR). They stay public until they are deleted. You can ask me to do that at any time. GitHub processes data under its own privacy statement (section 6).</p>
 
 <h3>6. Web version (hosting via GitHub Pages)</h3>
-<p>The web version of Lauscher is served via <strong>GitHub Pages</strong>, provided by GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands, a subsidiary of GitHub, Inc., USA. When you visit the website, GitHub processes technically necessary connection data, in particular your <strong>IP address</strong>, date and time, the requested file, and browser and system information, in order to deliver and secure the website.</p>
+<p>I publish the web version on <strong>GitHub Pages</strong>. When the website loads or checks for updates, GitHub processes connection data such as your IP address, the time of the request, the file requested and browser and system information. Your browser needs to send connection data to retrieve the files. GitHub’s privacy statement lists GitHub B.V. (Netherlands) and GitHub, Inc. (USA).</p>
+<p>The website is delivered via the content delivery network of <strong>Fastly</strong> (Fastly, Inc., USA), which GitHub names in its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors" target="_blank" rel="noopener">list of subprocessors</a>. Fastly processes the connection data needed to deliver the files, including your IP address.</p>
 <ul>
   <li><strong>Legal basis:</strong> Art. 6(1)&#8288;(f) GDPR; my legitimate interest is providing the web version reliably and securely.</li>
-  <li><strong>Transfers to third countries:</strong> Data may be transferred to the USA. GitHub is certified under the EU-US Data Privacy Framework.</li>
-  <li><strong>More information:</strong> in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</li>
+  <li><strong>Server logs.</strong> GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">logs IP addresses for security purposes</a>, even if you are not signed in to GitHub. The public documentation for GitHub Pages does not specify a fixed retention period for these logs.</li>
+  <li><strong>Transfers to the US.</strong> Connection data may be processed in the US. GitHub, Inc. and <a href="https://www.fastly.com/data-privacy-framework" target="_blank" rel="noopener">Fastly, Inc.</a> state that they participate in the EU-US Data Privacy Framework. The European Commission’s adequacy decision under Art. 45 GDPR applies to transfers covered by the recipient’s active certification.</li>
+  <li><strong>More information:</strong> in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a> and <a href="https://www.fastly.com/privacy" target="_blank" rel="noopener">Fastly's privacy policy</a>.</li>
 </ul>
-<p>Lauscher does <strong>not</strong> load any external content: no third-party fonts, no scripts from CDNs, no ads, no analytics. All fonts, sounds and code are loaded from the same address or are included in the app.</p>
-<p><strong>Offline use (PWA / Service Worker):</strong> So that the web version works without an internet connection and can be installed to your home screen, a local service worker stores the app files, fonts and audio samples in your browser's local cache (“Cache Storage”). No personal data is stored in this cache. When an internet connection is available, your browser checks GitHub Pages in the background on launch for a newer version; updates take effect silently on the next reload. You can remove this cache at any time by clearing the website data in your browser.</p>
+<p>The web version loads fonts, sounds and code from the same website. The installed apps already include these files. Lauscher does not embed ads or analytics services.</p>
+<p><strong>Offline use and updates.</strong> So you can practice offline, the web version uses a service worker as soon as you first open it to store app files, fonts and sounds in your browser (“Cache Storage”). This happens automatically and even if you have not installed the app on your home screen. Lauscher is built as a web app that also works without a connection and needs these files to do so. Section 25(2) no. 2 TDDDG applies where storing them is strictly necessary for this. These files do not include your learning profile. When you are online, your browser may check GitHub Pages for updates in the background when you open or return to the app. A downloaded update takes effect when the home screen is idle or the next time you open the app. You can clear the cache by deleting the website data in your browser.</p>
 
-<h3>7. Android app (GitHub and Google Play)</h3>
-<p>The Android app can be downloaded as an installation file (APK) from the <strong>Releases page on GitHub</strong> (GitHub B.V., see section 6). As with visits to the website, GitHub processes technically necessary connection data during the download, in particular your IP address; the legal basis is Art. 6(1)&#8288;(f) GDPR. An app installed this way does not update itself automatically and does not report back to me.</p>
-<p>If the app is (also) distributed via <strong>Google Play</strong> (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) in the future, Google's privacy terms apply to downloading, installing and updating the app; I have no influence on them.</p>
-<p>If you have allowed diagnostic data to be sent in your device settings, Google may provide me with <strong>anonymized or aggregated</strong> crash and stability reports in the Google Play Console. These do not allow me to identify individual people.</p>
+<h3>7. Android and iOS apps</h3>
+<p>When you download the Android installation file (APK) from <strong>GitHub Releases</strong>, GitHub processes the connection data needed for the download, including your IP address. The download cannot proceed without this data. My legitimate interest is to make the file available securely (Art. 6(1)&#8288;(f) GDPR). GitHub’s general privacy statement does not specify a separate fixed retention period for connection data from GitHub Releases downloads. An app installed this way does not update automatically.</p>
+<p><strong>Older Android APK 0.59.0-beta (build 78).</strong> If you still use it, please install the latest version. In build 78, some of the bundled information dated 21 December 2026 is outdated. “Sing a voice back” also uses the microphone. The tuner keeps running during silence. The app keeps an additional local copy of your profile and settings. On Android 11 and earlier it asks for location permission to scan for Bluetooth MIDI instruments. In addition to the table below, build 78 includes the permission for exact alarms (“Alarms & reminders”), intended for the practice reminder. I no longer use the support link in the old policy for Lauscher. It leads to an external site. Opening the link sends connection data to that provider.</p>
+<p>In this APK, sharing a profile backup leaves a copy in the app cache. The automatic deletion rule in section 4 does not apply to build 78, which has no fixed deletion period for that copy. You can clear Lauscher’s cache in Android settings. Copies held by recipients are unaffected. Practice statistics cannot be turned off in build 78.</p>
+<p>Lauscher is not available in app stores at the moment. Once you can get the app from <strong>Google Play</strong> (Google Ireland Limited, Ireland) or the <strong>App Store</strong> (Apple Distribution International Limited, Ireland), the store operator processes the data needed for download, installation and updates under its own privacy policy.</p>
 <p>The Android app requests the following permissions:</p>
 <div class="legal-table-wrap"><table>
   <thead><tr><th>Permission</th><th>Purpose</th><th>When</th></tr></thead>
   <tbody>
-    <tr><td>Microphone</td><td>Pitch detection in the tuner and the singing exercises</td><td>only after your consent when you first start the tuner or a singing exercise</td></tr>
-    <tr><td>MIDI &amp;&nbsp;Bluetooth (Nearby devices)</td><td>Connecting a USB or Bluetooth MIDI instrument (digital piano/keyboard) for local input</td><td>only when you enable MIDI in settings or scan for Bluetooth MIDI instruments; played notes are never recorded or transmitted</td></tr>
+    <tr><td>Microphone</td><td>Pitch detection in the tuner and singing exercises</td><td>only when you start the feature and microphone access is enabled</td></tr>
+    <tr><td>MIDI &amp;&nbsp;Bluetooth (Nearby devices, scan from Android&nbsp;12)</td><td>Connecting a USB or Bluetooth MIDI instrument (digital piano/keyboard) for local input (without location access)</td><td>only when you enable MIDI in settings or scan for Bluetooth MIDI instruments on Android&nbsp;12 and later; played notes are never recorded or transmitted</td></tr>
     <tr><td>Vibration</td><td>Short pulses to give feedback on answers</td><td>only when you enable vibration in the app settings, without a separate prompt</td></tr>
     <tr><td>Notifications (Android 13+)</td><td>Gentle practice reminders on your chosen weekdays and time — scheduled locally on your device only, with no server or push service</td><td>only after your consent when you turn on practice reminders in settings</td></tr>
+    <tr><td>Run at startup, keep device awake briefly</td><td>Setting up scheduled practice reminders again after the device restarts, and showing them</td><td>not requested; only for the practice reminder</td></tr>
     <tr><td>Storage (up to Android 10 only)</td><td>Saving a profile backup to “Documents/Lauscher”</td><td>only when you save a backup locally</td></tr>
+    <tr><td>Audio settings</td><td>Setting up sound output and microphone operation for the tuner and the singing exercises</td><td>not requested</td></tr>
     <tr><td>Internet</td><td>Default permission of the app framework used (Capacitor); Lauscher does not use it to send data or load content</td><td>not requested</td></tr>
   </tbody>
 </table></div>
-<p>The app does not send any data to me.</p>
+<p>The iOS app (including on iPad and Apple Silicon Macs) requests microphone access if needed when you start the tuner or a singing exercise, permission for notifications when you turn on practice reminders, and Bluetooth access only when you search for a wireless Bluetooth MIDI instrument in MIDI settings (played notes are never recorded or transmitted; USB MIDI works without an extra prompt). It does not use location.</p>
+<p>When you practice, the installed apps send me neither audio nor your learning profile.</p>
 
-<h3>8. Voluntary support (Ko-fi)</h3>
-<p>The About window contains an optional “Support Lauscher” link. Only when you actively tap it does your browser open the external page <a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/<wbr>lauscher</a> (provided by Ko-fi Labs Limited, United Kingdom). As long as you do not open the link, no connection to Ko-fi is made and no data is transmitted.</p>
-<p>On Ko-fi's website and with any payment provider you select there, only their respective privacy policies apply. If you choose to support the project there, depending on what you enter I receive your chosen name, an optional message and the amount; I use this information solely to acknowledge your support and to meet statutory retention obligations (Art. 6(1)&#8288;(b), (c) or (f) GDPR).</p>
+<h3>8. How Lauscher selects tasks</h3>
+<p>Lauscher uses your progress on your device to give you more practice with tasks you find difficult. This selection has no legal or similarly significant effects on you (Art. 22 GDPR). I do not sell data or create advertising profiles. The app contains no advertising, analytics or tracking libraries.</p>
 
-<h3>9. No sharing, no selling, no profiling</h3>
-<p>I do not pass data on to third parties, do not sell data and do not build user profiles. Lauscher contains no third-party advertising, analytics or tracking libraries. There is no automated decision-making within the meaning of Art. 22 GDPR.</p>
+<h3>9. Children</h3>
+<p>Lauscher is designed equally for children, teenagers and adults.</p>
+<p><strong>For children</strong></p>
+<p>You do not need to enter your real name. You can practice without keeping statistics. Ask your parents before turning them on. If you send someone a backup, they can read your name and results. Ask your parents first. If someone sends you a link with settings, look at it with your parents before you apply it. Please also ask them before emailing me.</p>
+<p>In Explorer Mode, parents can set a PIN. While it is active, the app also asks for the PIN before turning on practice statistics; they can be turned off at any time without a PIN. Shared settings can also only be applied with the PIN then. Parents can delete the profile, practice progress and settings via “Reset App”. This does not remove backups already saved or shared.</p>
 
-<h3>10. Children</h3>
-<p>Lauscher is also suitable for children (from about age 8). The app does not collect any data about children that is transmitted to me or to third parties. A name entered in the profile stays on the device. Parents can delete all locally stored data at any time via “App Reset”. Children should only write to me with their parents' permission.</p>
+<h3>10. Data security</h3>
+<p>A screen lock helps protect the data on your device. The web version is served exclusively over an encrypted HTTPS connection.</p>
 
-<h3>11. Data security</h3>
-<p>Since Lauscher does not transmit any data to me, protecting your local data mainly means protecting your device, e.g. with a screen lock. The web version is served exclusively over encrypted HTTPS.</p>
-
-<h3>12. Your rights</h3>
-<p>Insofar as I process your personal data, which in practice only happens with email requests or voluntary messages via Ko-fi, you have the following rights:</p>
+<h3>11. Your rights</h3>
+<p>When I process your personal data, you have the following rights subject to the applicable legal conditions. You can contact me at <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a> to exercise them.</p>
 <ul>
   <li>Access (Art. 15 GDPR)</li>
   <li>Rectification (Art. 16 GDPR)</li>
   <li>Erasure (Art. 17 GDPR)</li>
   <li>Restriction of processing (Art. 18 GDPR)</li>
-  <li>Data portability (Art. 20 GDPR)</li>
-  <li><strong>Objection</strong> to processing based on legitimate interests (Art. 21 GDPR)</li>
-  <li>Withdrawal of consent with effect for the future (Art. 7(3) GDPR), e.g. for the microphone permission</li>
+  <li>Data portability (Art. 20 GDPR). If I process data you provided to me by automated means on the basis of consent or a contract, you can receive that data in a structured, commonly used, machine-readable format or have it transferred directly to another controller where technically feasible.</li>
 </ul>
-<p>I can neither see nor delete data that is stored only on your device; you manage it yourself (see section 2).</p>
+<p>You can withdraw consent at any time (Art. 7(3) GDPR). Withdrawal does not affect the lawfulness of processing based on your consent before you withdrew it.</p>
+<p>I cannot access data stored only on your device. Section 2 explains how to manage and delete it yourself.</p>
 <p>You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the authority responsible for me: the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, Germany.</p>
 
-<h3>13. Changes to this privacy policy</h3>
-<p>I update this policy when the app or the legal situation changes. The current version always applies; it is available in the app and at <a href="https://jbkstr.github.io/lauscher/privacy.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>privacy.html</a>.</p>
+<h3>Your right to object under Art. 21 GDPR</h3>
+<p>When I process data based on legitimate interests, for example to provide the website securely or handle general inquiries, you can object at any time on grounds relating to your particular situation. You can do this by emailing <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a>.</p>
+<p>I will stop that processing unless I can demonstrate compelling legitimate grounds that override your interests, rights and freedoms or I need the data to establish, exercise or defend legal claims.</p>
+
+<h3>12. Changes to this privacy policy</h3>
+<p>I update this policy when the app or the law changes. An app you have already installed may still contain an older version. The current policy is available at <a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>privacy.html</a>.</p>
 `
     }
   },
   terms: {
     de: {
       title: "Nutzungsbedingungen",
-      updated: "Stand: 08.12.2026",
+      updated: "Stand: 24.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
-<p>Diese Nutzungsbedingungen regeln die Nutzung der App <strong>Lauscher</strong>. Sie gelten für die Android-App sowie für die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (einschließlich der Einzeldatei-Fassung „lauscher-mobile.html“). Mit der Nutzung von Lauscher erklärst du dich mit diesen Bedingungen einverstanden.</p>
+<p>Hier steht, wie du die App <strong>Lauscher</strong> nutzen darfst und was du von ihr erwarten kannst. Diese Nutzungsbedingungen gelten für die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (auch als Einzeldatei „lauscher-mobile.html“), die Android-App und, sobald verfügbar, die iOS-App.</p>
 
 <h3>Kurz gesagt</h3>
 <ul>
   <li>Lauscher ist <strong>kostenlos, werbefrei und ohne Benutzerkonto</strong> nutzbar.</li>
-  <li>Du darfst die App frei zum eigenen Üben und Lernen sowie im nicht-kommerziellen Musikunterricht verwenden.</li>
-  <li>Lauscher ist derzeit eine <strong>Beta-Version</strong> und ein privates Projekt: Funktionsumfang und Inhalte können sich jederzeit ändern, ohne Anspruch auf dauerhafte Verfügbarkeit.</li>
-  <li>Schütze dein <strong>Gehör und deine Stimme</strong>: Starte Audio- und Einsingübungen stets mit moderater Lautstärke.</li>
-  <li>Alle Einstellungen bleiben <strong>lokal auf deinem Gerät</strong> – erstelle bei Bedarf selbst eine Profil-Sicherung.</li>
+  <li>Du darfst Lauscher zum Üben und Lernen sowie im <strong>Musikunterricht</strong> verwenden, auch wenn der Unterricht bezahlt wird.</li>
+  <li>Lauscher ist ein privates Hobbyprojekt und derzeit eine <strong>Beta-Version</strong>. Fehler sind möglich, Funktionen und Inhalte können sich ändern.</li>
+  <li>Schütze dein <strong>Gehör und deine Stimme</strong>: Beginne mit moderater Lautstärke und singe ohne Anstrengung.</li>
+  <li>Deine Daten liegen auf deinem Gerät. <strong>Sichere dein Profil</strong> regelmäßig (Abschnitt 6).</li>
 </ul>
 
-<h3>1. Anbieter und Geltungsbereich</h3>
+<h3>1. Anbieter und Bezug</h3>
 <p>Anbieter von Lauscher ist:</p>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
 <p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
-<p>Diese Bedingungen gelten für alle Funktionen der Web-Version und der Android-App (bezogen über GitHub-Releases oder künftig über App-Stores wie Google Play).</p>
+<p>Die Android-App gibt es als APK-Datei auf GitHub (Abschnitt 7). In App-Stores gibt es Lauscher derzeit nicht.</p>
 
-<h3>2. Leistungsbeschreibung und Beta-Status</h3>
-<p>Lauscher bietet Übungen zur Gehörbildung (einschließlich Fehlerhören, Jazz-Voicings, Jazzverbindungen und Jazzphrasen, Modulationen, kombinierter Hörfragen, Mittippen zur Musik, Bestimmen von Schlussart und Akkorden sowie Heraushören und Nachsingen einzelner Stimmen), Musiktheorie, zum Ergänzen von Melodielücken, zu freien ein- und zweistimmigen Diktaten, zum Akkordfolgen-Diktat mit Symbolen und Außenstimmen, zum Bilden von Intervallen und Akkorden sowie zum Notenlesen (einschließlich Intervallen, Tonarten, Tonleitern und Taktarten), Einsingen und Studio-Hören (Frequenzen &amp; EQ) sowie musikalische Werkzeuge (Metronom, chromatisches Stimmgerät, Freies Spiel und Gitarren-Griffbrett). Die Bereitstellung erfolgt unentgeltlich und ohne Registrierung oder Cloud-Speicher. Über das Über-Fenster kannst du das Projekt auf Wunsch freiwillig über den externen Dienst Ko-fi (<a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/<wbr>lauscher</a>) unterstützen; alle Funktionen von Lauscher bleiben unabhängig davon vollständig kostenlos nutzbar.</p>
-<p>Die App befindet sich derzeit in der <strong>Beta-Phase</strong>. Sie wird im jeweils aktuellen Zustand („wie besehen“) bereitgestellt. Ich behalte mir vor, Funktionen, Übungsstufen, Klangbibliotheken oder das Design jederzeit zu ändern, zu ergänzen oder die App ganz oder teilweise einzustellen. Ein Anspruch auf bestimmte Funktionen, Fehlerfreiheit, Updates oder eine dauerhafte, unterbrechungsfreie Verfügbarkeit besteht nicht.</p>
+<h3>2. Was Lauscher bietet</h3>
+<p>Lauscher bietet Übungen zu Gehörbildung, Musiktheorie, Notenlesen, Tabulatur, Rhythmus, Singen und Studio-Hören. Dazu kommen Lernpfade, Prüfungen, Wissensartikel und Werkzeuge wie Metronom, Stimmgerät und Griffbrett. Die Nutzung ist kostenlos und erfordert keine Registrierung.</p>
+<p>Lauscher ist eine <strong>Beta-Version</strong>. Übungen, Bewertungen und Texte können Fehler enthalten. Ich entwickle die App in meiner Freizeit weiter und kann dabei Funktionen, Inhalte und Klänge ändern oder entfernen. Ich kann auch das ganze Angebot einstellen. Updates, bestimmte künftige Funktionen und eine ständige Verfügbarkeit der Web-Version sage ich nicht zu. Deine gesetzlichen Rechte bleiben davon unberührt.</p>
 
-<h3>3. Nutzungsrechte und erlaubte Nutzung</h3>
-<p>Ich räume dir ein einfaches, nicht übertragbares, widerrufliches Recht ein, Lauscher kostenlos für private Zwecke sowie im nicht-kommerziellen Musikunterricht (z. B. in Schulen, Musikschulen, Chören oder im Einzelunterricht) zu nutzen.</p>
-<p>Ohne meine vorherige schriftliche Zustimmung ist es nicht gestattet:</p>
+<h3>3. Erlaubte Nutzung</h3>
+<p>Du darfst Lauscher kostenlos nutzen:</p>
 <ul>
-  <li>die App oder Teile davon zu verkaufen, zu vermieten oder als eigenes kommerzielles Produkt weiterzuverbreiten;</li>
-  <li>Urheber-, Marken- oder Lizenzhinweise zu entfernen oder zu verändern;</li>
-  <li>veränderte Installationsdateien (APKs) oder abgeänderte Fassungen unter dem Namen „Lauscher“ zu verbreiten.</li>
+  <li>zum eigenen Üben und Lernen, allein oder mit anderen;</li>
+  <li>im Musikunterricht und in Proben, zum Beispiel in Schulen, Musikschulen, Hochschulen, Chören und Ensembles oder im Einzelunterricht. Das gilt auch für bezahlten Unterricht.</li>
 </ul>
-<p>Soweit einzelne Bestandteile von Lauscher unter freien Open-Source-Lizenzen stehen (z. B. verwendete Bibliotheken oder die Schriftart Lauscher Sans auf Basis von Andika), gelten für diese Bestandteile vorrangig deren jeweilige Lizenzbedingungen (einsehbar unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>).</p>
-
-<h3>4. Urheberrecht und Inhalte</h3>
-<p>Die Gestaltung, Texte, Übungslogik, Klang-Samples, Grafiken und das Maskottchen („Lauschebär“) sind urheberrechtlich geschützt, sofern sie nicht gesonderten Open-Source-Lizenzen unterliegen. Alle Rechte daran liegen bei mir bzw. den jeweiligen Rechteinhabern.</p>
-<p>Daten, die du selbst in der App anlegst (z. B. dein Profilname, eigene Übe-Mixe oder eigene Farbschemata), bleiben ausschließlich bei dir auf deinem Gerät.</p>
-
-<h3>5. Hinweise zu Gehör, Stimme und Werkzeugen</h3>
+<p>Dieses Nutzungsrecht ist nicht ausschließlich und zeitlich nicht befristet. Verstößt du erheblich gegen diese Bedingungen, kann ich es beenden.</p>
+<p>Folgendes ist nur erlaubt, wenn ich vorher zugestimmt habe. Eine Zustimmung per E-Mail genügt:</p>
 <ul>
-  <li><strong>Gehörschutz:</strong> Lauscher erzeugt musikalische Klänge, Akkorde, reine Sinustöne und rosa Rauschen (insbesondere im Bereich Studio-Hören / Frequenzen &amp; EQ). Zwar begrenzt ein eingebauter Limiter Pegelspitzen, die tatsächliche Lautstärke hängt jedoch von deinem Gerät, deinem Betriebssystem und deinen Kopfhörern bzw. Lautsprechern ab. Prüfe vor dem Abspielen – besonders bei Kopfhörern – stets die eingestellte Lautstärke und beginne moderat.</li>
-  <li><strong>Einsing-Helfer:</strong> Die Tonspur zeigt die vorgespielten Töne. Die sieben Einsingprogramme verwenden kein Mikrofon. Die Einsing-Übungen dienen der allgemeinen musikalischen Vorbereitung und ersetzen keine professionelle Gesangspädagogik, Logopädie oder medizinische Behandlung. Singe entspannt, lege Pausen ein und brich Übungen sofort ab, wenn sich deine Stimme angestrengt oder schmerzhaft anfühlt.</li>
-  <li><strong>Stimmgerät und Metronom:</strong> Tuner und Metronom sind Übungshilfen und keine geeichten Messgeräte. Mikrofonqualität, Raumakustik, Hintergrundgeräusche und Geräte-Latenz können die Mess- und Zeitgenauigkeit beeinflussen.</li>
-  <li><strong>Lernpfade zur Prüfungsvorbereitung:</strong> Einige Lernpfade orientieren sich an verbreiteten Musikprüfungen (z. B. den Leistungsabzeichen der Musikverbände, dem Musik-Abitur oder Aufnahmeprüfungen an Musikhochschulen). Lauscher ist ein unabhängiges Angebot und steht in keiner Verbindung zu Musikverbänden, Schulbehörden, Hochschulen oder Prüfungsorganisationen; die Pfade sind nicht von ihnen geprüft oder empfohlen. Genannte Prüfungsbezeichnungen dienen nur der Orientierung. Die Anforderungen unterscheiden sich je nach Verband, Bundesland und Hochschule – maßgeblich ist allein die jeweils gültige Prüfungsordnung. Ein Prüfungserfolg wird nicht zugesichert.</li>
+  <li>die App oder Teile davon verkaufen, vermieten oder als eigenes oder kommerzielles Produkt anbieten;</li>
+  <li>Urheber-, Namens- oder Lizenzhinweise entfernen oder verändern;</li>
+  <li>veränderte Fassungen, zum Beispiel veränderte APK-Dateien, unter dem Namen „Lauscher“ verbreiten.</li>
+</ul>
+<p>Rechte, die dir das Gesetz auch ohne meine Zustimmung gibt, bleiben bestehen (zum Beispiel nach §§ 69d und 69e UrhG). Der Quellcode ist auf GitHub öffentlich einsehbar, steht aber insgesamt nicht unter einer Open-Source-Lizenz. Was du dort mit öffentlichen Repositories tun darfst, etwa sie ansehen und auf GitHub kopieren („Fork“), regeln zusätzlich die Nutzungsbedingungen von GitHub.</p>
+<p>Einige Bestandteile stehen unter freien Lizenzen, zum Beispiel die Schriftarten, die verwendeten Bibliotheken sowie die Klavier- und Gitarrenklänge. Für sie gelten die jeweiligen Lizenzbedingungen. Diese gehen den Nutzungsbedingungen vor. Du findest sie unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
+
+<h3>4. Rechte an Inhalten</h3>
+<p>Soweit Quellcode, Texte, Gestaltung, Klänge, Grafiken und das Maskottchen („Lauschebär“) rechtlich geschützt sind und nicht unter einer freien Lizenz stehen, bleiben die Rechte daran bei mir oder den jeweiligen Rechteinhabern.</p>
+<p>An deinen eigenen Eingaben, zum Beispiel deinem Profilnamen, deinen Übe-Mixen und Farbschemata, erhalte ich keine Rechte.</p>
+
+<h3>5. Hinweise zu Gehör, Stimme, Werkzeugen und Prüfungen</h3>
+<ul>
+  <li><strong>Gehör:</strong> Lauscher erzeugt Klänge, Akkorde, reine Sinustöne und rosa Rauschen (vor allem im Bereich Studio-Hören). Ein Limiter in der App dämpft Pegelspitzen. Wie laut es wirklich wird, hängt aber von deinem Gerät und deinen Kopfhörern oder Lautsprechern ab. Prüfe die Lautstärke vor dem Abspielen, besonders bei Kopfhörern, und beginne moderat.</li>
+  <li><strong>Stimme:</strong> Die Einsing- und Singübungen dienen der musikalischen Vorbereitung. Sie ersetzen keinen Gesangsunterricht, keine Logopädie und keine medizinische Behandlung. Singe entspannt, mach Pausen und hör auf, wenn sich deine Stimme angestrengt anfühlt oder schmerzt.</li>
+  <li><strong>Stimmgerät und Metronom:</strong> Beide sind Übungshilfen und keine geeichten Messgeräte. Mikrofon, Raum, Nebengeräusche und die Verzögerung deines Geräts können die Genauigkeit beeinflussen.</li>
+  <li><strong>Lernpfade zur Prüfungsvorbereitung:</strong> Einige Lernpfade orientieren sich an verbreiteten Musikprüfungen, zum Beispiel an den Leistungsabzeichen der Musikverbände, dem Musik-Abitur oder Aufnahmeprüfungen an Musikhochschulen. Lauscher ist davon unabhängig. Verbände, Behörden und Hochschulen haben die Lernpfade weder geprüft noch empfohlen. Maßgeblich ist allein die jeweils gültige Prüfungsordnung. Einen Prüfungserfolg kann ich nicht zusagen.</li>
 </ul>
 
-<h3>6. Lokale Daten und eigene Verantwortung für Sicherungen</h3>
-<p>Deine Einstellungen, Übe-Mixe, eigenen Farbschemata und Prüfungsergebnisse werden ausschließlich lokal im Speicher deines Geräts abgelegt. Es findet keine automatische Cloud-Sicherung statt.</p>
-<p>Durch das Löschen von Browser-Daten, ein Zurücksetzen („App-Reset“ oder „Konto zurücksetzen“), eine Deinstallation oder einen Gerätedefekt gehen diese Daten unwiderruflich verloren. Für regelmäßige Sicherungen über <strong>Konto → Datensicherung → „Profil sichern“</strong> bist du selbst verantwortlich.</p>
+<h3>6. Deine Daten und Sicherungen</h3>
+<p>Lauscher speichert Einstellungen, Übungsstand, Übe-Mixe, eigene Farbschemata und Prüfungsergebnisse auf deinem Gerät und nicht in einer eigenen Cloud. Auf iPhone und iPad können sie Teil des Geräte-Backups von Apple sein, wenn du es eingeschaltet hast.</p>
+<p>Diese Daten können verloren gehen, zum Beispiel wenn du Browser-Daten löschst, die App deinstallierst, „App zurücksetzen“ oder „Profil zurücksetzen“ verwendest oder dein Gerät kaputtgeht. Ich habe keinen Zugriff darauf und kann sie nicht wiederherstellen. Sichere dein Profil deshalb regelmäßig unter <strong>Konto → Lokal &amp; Privat → „Profil sichern“</strong>.</p>
 
-<h3>7. Bezug über GitHub-Releases und App-Stores</h3>
-<p>Wenn du die Android-App als APK über die Releases-Seite auf GitHub herunterlädst, bist du selbst dafür verantwortlich, ausschließlich offizielle, signierte Veröffentlichungen unter <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a> zu installieren und Updates bei Bedarf selbst einzuspielen.</p>
-<p>Wird Lauscher künftig zusätzlich über einen App-Store (z. B. Google Play) bereitgestellt, gelten für Download, Installation und Aktualisierung ergänzend die jeweiligen Nutzungsbedingungen des Store-Betreibers.</p>
+<h3>7. Download und Updates</h3>
+<p>Offizielle Android-Versionen veröffentliche ich nur unter <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a>. Installiere zu deiner Sicherheit keine APK-Dateien aus anderen Quellen. Die direkt installierte App aktualisiert sich nicht selbst. Neue Versionen lädst du dort herunter.</p>
+<p>Sollte es Lauscher später in einem App-Store geben, gelten für Download, Installation und Aktualisierung zusätzlich die Bedingungen des Store-Betreibers.</p>
 
 <h3>8. Haftung</h3>
-<p>Lauscher wird unentgeltlich zur Verfügung gestellt. Meine Haftung richtet sich nach den gesetzlichen Vorschriften:</p>
+<p>Ich stelle Lauscher unentgeltlich bereit. Deshalb gilt die gesetzliche Haftung für unentgeltliche Leistungen (insbesondere §§ 521, 523 und 524 BGB). Das bedeutet:</p>
 <ul>
-  <li>Ich hafte unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit und nach zwingenden gesetzlichen Vorschriften (insbesondere dem Produkthaftungsgesetz).</li>
-  <li>Im Übrigen ist die Haftung bei unentgeltlicher Bereitstellung – insbesondere für leichte Fahrlässigkeit, mittelbare Schäden, entgangenen Nutzen oder den Verlust lokal gespeicherter Einstellungen – im gesetzlich zulässigen Umfang ausgeschlossen (insbesondere entsprechend §§ 521, 523, 524 BGB).</li>
+  <li>Ich hafte für Vorsatz und grobe Fahrlässigkeit.</li>
+  <li>Für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit hafte ich auch bei einfacher Fahrlässigkeit.</li>
+  <li>Verschweige ich einen Mangel arglistig, hafte ich für den Schaden, der daraus entsteht.</li>
+  <li>Ansprüche nach dem Produkthaftungsgesetz und anderen zwingenden Vorschriften bleiben bestehen.</li>
+  <li>Für andere Schäden, die ich durch einfache Fahrlässigkeit verursache, hafte ich nicht.</li>
 </ul>
-<p>Für Inhalte externer Websites, auf die in der App verlinkt wird (z. B. GitHub, Ko-fi), sind ausschließlich deren jeweilige Betreiber verantwortlich.</p>
+<p>Lauscher verlinkt auf externe Websites, zum Beispiel GitHub. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich.</p>
 
 <h3>9. Datenschutz</h3>
-<p>Informationen dazu, welche Daten anfallen und wie sie verarbeitet werden, findest du in der <a href="https://jbkstr.github.io/lauscher/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a>.</p>
+<p>Welche Daten anfallen und wie sie verarbeitet werden, steht in der <a href="https://jbkstr.github.io/lauscher/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a>.</p>
 
-<h3>10. Änderungen dieser Nutzungsbedingungen</h3>
-<p>Ich kann diese Nutzungsbedingungen anpassen, wenn sich die App, der Funktionsumfang oder die Rechtslage ändert. Es gilt jeweils die aktuelle Fassung, abrufbar in der App sowie unter <a href="https://jbkstr.github.io/lauscher/terms.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a>.</p>
+<h3>10. Änderungen dieser Bedingungen</h3>
+<p>Ich kann diese Nutzungsbedingungen für die Zukunft ändern, zum Beispiel wenn neue Funktionen hinzukommen oder sich die Rechtslage ändert. Für die Web-Version gilt die Fassung, die bei deiner Nutzung unter <a href="https://jbkstr.github.io/lauscher/terms.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a> steht. Für eine installierte App gilt die Fassung, die in ihr enthalten ist. Eine neue Fassung gilt dort erst, wenn du eine neuere Version installierst. Bereits entstandene Ansprüche bleiben unberührt.</p>
+<p>Die Erlaubnis für bezahlten Musikunterricht aus Abschnitt 3 gilt auch für ältere Versionen von Lauscher.</p>
 
-<h3>11. Anwendbares Recht und Schlussbestimmungen</h3>
-<p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG). Wenn du Verbraucher mit gewöhnlichem Aufenthalt in einem anderen Staat der Europäischen Union bist, bleiben zwingende Verbraucherschutzvorschriften deines Wohnsitzstaates unberührt.</p>
-<p><strong>Hinweis nach § 36 VSBG:</strong> Ich bin weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-<p>Sollten einzelne Bestimmungen dieser Nutzungsbedingungen ganz oder teilweise unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen davon unberührt.</p>
+<h3>11. Anwendbares Recht</h3>
+<p>Es gilt deutsches Recht. Wenn du Lauscher als Verbraucher nutzt und deinen gewöhnlichen Aufenthalt in einem anderen Staat hast, behältst du außerdem den Schutz der zwingenden Vorschriften dieses Staates.</p>
 `
     },
     en: {
       title: "Terms of Use",
-      updated: "Last updated: 8 December 2026",
+      updated: "Last updated: 24 December 2026",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
-<p>These Terms of Use govern your use of the app <strong>Lauscher</strong>, including the Android app and the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (including the single-file bundle “lauscher-mobile.html”). By using Lauscher, you agree to these terms.</p>
+<p>These terms explain how you may use the app <strong>Lauscher</strong> and what you can expect from it. They apply to the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (including the single-file version “lauscher-mobile.html”), the Android app and, once available, the iOS app.</p>
 
 <h3>In short</h3>
 <ul>
   <li>Lauscher is <strong>free, ad-free and requires no user account</strong>.</li>
-  <li>You may freely use the app for personal practice and learning as well as in non-commercial music education.</li>
-  <li>Lauscher is currently a <strong>beta version</strong> and a private project: features and content may change at any time, with no guarantee of continuous availability.</li>
-  <li>Protect your <strong>hearing and voice</strong>: always start audio and vocal warmup exercises at a moderate volume.</li>
-  <li>All settings stay <strong>locally on your device</strong> – you are responsible for backing up your own profile.</li>
+  <li>You may use Lauscher for practice and learning and in <strong>music lessons</strong>, including paid lessons.</li>
+  <li>Lauscher is a personal hobby project and currently a <strong>beta version</strong>. It may contain errors, and features and content may change.</li>
+  <li>Protect your <strong>hearing and voice</strong>: start at a moderate volume and sing without strain.</li>
+  <li>Your data is stored on your device. <strong>Back up your profile</strong> regularly (section 6).</li>
 </ul>
 
-<h3>1. Provider and scope</h3>
+<h3>1. Provider and availability</h3>
 <p>Lauscher is provided by:</p>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
 <p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
-<p>These terms apply to all features of the web version and the Android app (whether obtained via GitHub Releases or in the future via app stores such as Google Play).</p>
+<p>The Android app is available as an APK file on GitHub (section 7). Lauscher is currently not available in app stores.</p>
 
-<h3>2. Description of the app and beta status</h3>
-<p>Lauscher offers exercises for ear training (including spotting changes, recognizing jazz voicings, progressions and phrases, identifying modulations, answering paired listening questions, tapping along to music, identifying endings and chords, and picking out and singing back individual voices), music theory, filling in melody gaps, free one- and two-voice dictations, chord progression dictations with symbols and outer voices, writing intervals and chords, sight-reading (including intervals, keys, scales and meters), vocal warmup and studio listening (frequencies &amp; EQ), along with musical tools (metronome, chromatic tuner, free play and guitar fretboard). It is provided free of charge without registration or cloud storage. Via the About window, you may optionally support the project voluntarily through the external service Ko-fi (<a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/<wbr>lauscher</a>); all features of Lauscher remain completely free to use regardless.</p>
-<p>The app is currently in <strong>beta</strong> and is provided “as is”. I reserve the right to modify, expand or discontinue features, difficulty levels, sound libraries or the design at any time, in whole or in part. There is no entitlement to specific features, error-free operation, updates or uninterrupted availability.</p>
+<h3>2. What Lauscher offers</h3>
+<p>Lauscher offers exercises for ear training, music theory, sight-reading, tablature, rhythm, singing and studio listening. It also includes learning paths, exams, knowledge articles and tools such as a metronome, a tuner and a fretboard. It is free to use and requires no registration.</p>
+<p>Lauscher is a <strong>beta version</strong>. Exercises, scoring and texts may contain errors. I develop the app in my spare time and may change or remove features, content and sounds. I may also discontinue Lauscher altogether. I do not promise updates, specific future features or constant availability of the web version. This does not affect your statutory rights.</p>
 
-<h3>3. License and permitted use</h3>
-<p>I grant you a non-exclusive, non-transferable, revocable right to use Lauscher free of charge for personal purposes and in non-commercial music teaching (e.g. in schools, music schools, choirs or private lessons).</p>
-<p>Without my prior written consent, you may not:</p>
+<h3>3. Permitted use</h3>
+<p>You may use Lauscher free of charge:</p>
 <ul>
-  <li>sell, rent or redistribute the app or parts of it as your own commercial product;</li>
-  <li>remove or alter copyright, brand or license notices;</li>
-  <li>distribute modified installation files (APKs) or altered builds under the name “Lauscher”.</li>
+  <li>for your own practice and learning, alone or with others;</li>
+  <li>in music lessons and rehearsals, for example in schools, music schools, universities, choirs and ensembles or in private lessons. This includes paid lessons.</li>
 </ul>
-<p>Where individual components of Lauscher are provided under open-source licenses (such as third-party libraries or the Lauscher Sans font derived from Andika), their respective license terms take precedence for those components (see <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>).</p>
-
-<h3>4. Copyright and content</h3>
-<p>The design, texts, exercise logic, audio samples, graphics and mascot (“Lauschebär”) are protected by copyright unless covered by separate open-source licenses. All rights remain with me or the respective rights holders.</p>
-<p>Data that you create yourself within the app (such as your profile name, custom practice mixes or custom color themes) remains solely with you on your device.</p>
-
-<h3>5. Hearing, voice and tool safety</h3>
+<p>This right of use is non-exclusive and has no time limit. I may end it if you seriously breach these terms.</p>
+<p>The following is only allowed with my prior consent. Consent by email is sufficient:</p>
 <ul>
-  <li><strong>Hearing protection:</strong> Lauscher generates musical tones, chords, pure sine waves and pink noise (especially in the Studio / Frequency &amp; EQ module). Although a built-in limiter caps output peaks, actual loudness depends on your device, operating system and headphones or speakers. Always check your volume before playback – especially when wearing headphones – and start at a moderate level.</li>
-  <li><strong>Vocal warmup:</strong> The pitch contour shows the notes played by the app. The seven warmup routines do not use the microphone. The warmup exercises are intended for general musical preparation and do not replace professional vocal coaching, speech therapy or medical advice. Sing comfortably, take breaks and stop immediately if your voice feels strained or painful.</li>
-  <li><strong>Tuner and metronome:</strong> The tuner and metronome are practice aids, not calibrated measuring instruments. Microphone quality, room acoustics, ambient noise and device latency can affect pitch and timing accuracy.</li>
-  <li><strong>Exam-preparation learning paths:</strong> Some learning paths are modelled on common music exams (e.g. German music association proficiency badges, upper secondary music exams or music college entrance exams). Lauscher is an independent project and is not affiliated with, reviewed or endorsed by any music association, school authority, university or examination board. Exam names are mentioned for orientation only. Requirements differ by association, region and institution – only the official, current exam regulations are authoritative. No exam success is guaranteed.</li>
+  <li>selling or renting out the app or parts of it, or offering them as your own or a commercial product;</li>
+  <li>removing or changing copyright, name or license notices;</li>
+  <li>distributing modified versions, such as modified APK files, under the name “Lauscher”.</li>
+</ul>
+<p>Rights that the law gives you without my consent remain in place (for example under Sections 69d and 69e of the German Copyright Act, UrhG). The source code is publicly visible on GitHub, but as a whole it is not under an open-source license. What you may do there with public repositories, such as viewing and forking them on GitHub, is also governed by GitHub’s terms of service.</p>
+<p>Some components are under free licenses, for example the fonts, the libraries used, and the piano and guitar sounds. Their own license terms apply and take precedence over these terms. You can find them under <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>
+
+<h3>4. Rights to content</h3>
+<p>Where source code, texts, design, sounds, artwork and the mascot (“Lauschebär”) are legally protected and not under a free license, the rights remain with me or the respective rights holders.</p>
+<p>I do not acquire any rights to what you enter yourself, such as your profile name, practice mixes and color themes.</p>
+
+<h3>5. Hearing, voice, tools and exams</h3>
+<ul>
+  <li><strong>Hearing:</strong> Lauscher generates tones, chords, pure sine waves and pink noise (mainly in the studio listening section). A limiter in the app reduces output peaks. How loud it actually gets depends on your device and your headphones or speakers. Check the volume before playback, especially with headphones, and start at a moderate level.</li>
+  <li><strong>Voice:</strong> The warmup and singing exercises are for musical preparation. They do not replace singing lessons, speech therapy or medical treatment. Sing in a relaxed way, take breaks and stop if your voice feels strained or hurts.</li>
+  <li><strong>Tuner and metronome:</strong> Both are practice aids, not calibrated measuring instruments. Your microphone, the room, background noise and device latency can affect their accuracy.</li>
+  <li><strong>Exam-preparation learning paths:</strong> Some learning paths are modeled on common music exams, for example the proficiency badges of German music associations, upper secondary music exams or music college entrance exams. Lauscher is independent of these. Associations, authorities and universities have neither reviewed nor endorsed the learning paths. Only the official exam regulations currently in force are authoritative. I cannot promise that you will pass an exam.</li>
 </ul>
 
-<h3>6. Local data and responsibility for backups</h3>
-<p>Your settings, practice mixes, custom color themes and exam results are stored solely in your device's local storage. There is no automatic cloud backup.</p>
-<p>Clearing browser data, performing a reset (“App Reset” or “Reset Account”), uninstalling the app or device failure will permanently erase this data. You are responsible for creating regular backups via <strong>Account → Backup → “Back Up Profile”</strong>.</p>
+<h3>6. Your data and backups</h3>
+<p>Lauscher stores settings, practice progress, practice mixes, custom color themes and exam results on your device and not in a cloud of its own. On iPhone and iPad, they may be part of Apple’s device backup if you have turned it on.</p>
+<p>This data can be lost, for example if you clear browser data, uninstall the app, use “Reset App” or “Reset Profile”, or if your device breaks. I have no access to it and cannot restore it. Please back up your profile regularly via <strong>Account → Local &amp; Private → “Back Up Profile”</strong>.</p>
 
-<h3>7. Distribution via GitHub Releases and app stores</h3>
-<p>If you download the Android APK manually from GitHub Releases, you are responsible for installing only official, signed releases from <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a> and installing updates yourself when available.</p>
-<p>If Lauscher is also distributed via an app store (such as Google Play) in the future, the respective store operator's terms additionally apply to downloading, installing and updating the app.</p>
+<h3>7. Download and updates</h3>
+<p>I publish official Android versions only at <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a>. For your own safety, do not install APK files from other sources. An app installed this way does not update itself. You can download new versions from the same page.</p>
+<p>If Lauscher becomes available in an app store later, the store operator’s terms will also apply to downloading, installing and updating it.</p>
 
 <h3>8. Liability</h3>
-<p>Lauscher is provided free of charge. Liability is governed by statutory law:</p>
+<p>I provide Lauscher free of charge. The statutory liability rules for gratuitous services therefore apply (in particular Sections 521, 523 and 524 of the German Civil Code, BGB). This means:</p>
 <ul>
-  <li>I am fully liable for intent and gross negligence, for injury to life, body or health, and under mandatory statutory provisions (in particular the German Product Liability Act).</li>
-  <li>In all other respects, liability for gratuitous provision – in particular for slight negligence, indirect damages, lost utility or loss of locally stored settings – is excluded to the extent permitted by law (in particular in accordance with Sections 521, 523, 524 of the German Civil Code, BGB).</li>
+  <li>I am liable for intent and gross negligence.</li>
+  <li>For injury to life, body or health, I am also liable for ordinary negligence.</li>
+  <li>If I fraudulently conceal a defect, I am liable for the resulting damage.</li>
+  <li>Claims under the German Product Liability Act and other mandatory provisions remain in place.</li>
+  <li>I am not liable for other damage that I cause through ordinary negligence.</li>
 </ul>
-<p>The operators of external websites linked from the app (such as GitHub or Ko-fi) are solely responsible for their content.</p>
+<p>Lauscher links to external websites such as GitHub. Their operators are responsible for the content of those sites.</p>
 
 <h3>9. Privacy</h3>
-<p>Information on what data is involved and how it is handled can be found in the <a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a>.</p>
+<p>The <a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a> explains what data is involved and how it is processed.</p>
 
 <h3>10. Changes to these terms</h3>
-<p>I may update these Terms of Use when the app, its features or the legal situation changes. The current version always applies and is available in the app and at <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a>.</p>
+<p>I may change these terms for the future, for example when new features are added or the law changes. For the web version, the version published at <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a> at the time you use it applies. For an installed app, the version included in that app applies. New terms only apply there once you install a newer version. Claims that have already arisen are not affected.</p>
+<p>The permission for paid music lessons in section 3 also applies to older versions of Lauscher.</p>
 
-<h3>11. Governing law and final provisions</h3>
-<p>The laws of the Federal Republic of Germany apply, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). If you are a consumer habitually resident in another EU member state, mandatory consumer protection provisions of your country of residence remain unaffected.</p>
-<p><strong>Notice under Section 36 VSBG:</strong> I am neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board.</p>
-<p>If any provision of these Terms of Use is or becomes invalid in whole or in part, the validity of the remaining provisions remains unaffected.</p>
+<h3>11. Governing law</h3>
+<p>German law applies. If you use Lauscher as a consumer and have your habitual residence in another country, you also keep the protection of that country’s mandatory provisions.</p>
 `
     }
   },
   licenses: {
     de: {
       title: "Lizenzen",
-      updated: "Stand: 25.11.2026",
+      updated: "Stand: 26.12.2026",
       html: `
-<p><strong>Lauscher</strong> kommt mit sehr wenigen externen Bestandteilen aus und lädt keine Bibliotheken, Schriftarten oder Dienste von fremden Servern nach. Alle genutzten Open-Source-Komponenten sind vollständig lokal eingebunden und unten mit ihren Lizenzhinweisen aufgeführt.</p>
+<p>Alle von <strong>Lauscher</strong> verwendeten Open-Source-Komponenten gehören zum App-Paket. Die Web-Version lädt sie von derselben Adresse wie die App. Hier findest du die Komponenten mit ihren Lizenzhinweisen.</p>
 
 <h3>Drittanbieter-Komponenten</h3>
 <div class="legal-license-list">
@@ -571,10 +711,23 @@ const LAUSCHER_LEGAL_DOCS = {
 
   <article class="legal-license-card">
     <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Sans Greek (griechische Zeichen, abgeleitet von Commissioner)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Griechische Zeichen der App-Schriftart (aufrecht + kursiv, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Abgeleitet von Commissioner, Copyright © 2019 The Commissioner Project Authors / Kostas Bartsokas (<a href="https://github.com/kosbarts/Commissioner" target="_blank" rel="noopener">github.com/<wbr>kosbarts/<wbr>Commissioner</a>), lizenziert unter der SIL Open Font License 1.1. <strong>Bearbeitet:</strong> Für Lauscher wurden nur die griechischen Zeichen übernommen, die Strichstärken auf 400 bis 700 begrenzt, die Zeilenmetriken an Lauscher Sans angeglichen und die Schrift als WOFF2 komprimiert.</p>
+    <details class="legal-license-details">
+      <summary>Lizenzhinweis anzeigen (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_GREEK_HEADER}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
       <strong class="legal-license-name">Accurate-Salamander Grand Piano (Klavier-Samples)</strong>
       <span class="legal-license-badge">CC BY 3.0</span>
     </div>
-    <p class="legal-license-meta">Klang des Klaviers · Web &amp; Android-App</p>
+    <p class="legal-license-meta">Klang des Klaviers · Web, Android &amp; iOS</p>
     <p class="legal-license-copy">„Accurate-Salamander Grand Piano“ von Chisato Yamauchi (<a href="https://www.ir.isas.jaxa.jp/~cyamauch/AccurateSalamander/" target="_blank" rel="noopener">Accurate-Salamander Project</a>), auf Grundlage von „Salamander Grand Piano“ von Alexander Holm, lizenziert unter <a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">Creative Commons Namensnennung 3.0 (CC BY 3.0)</a>. <strong>Bearbeitet:</strong> Für Lauscher wurden einzelne Töne in drei Anschlagstärken aufgenommen, gekürzt, ausgeblendet, in der Lautstärke angeglichen und als AAC kodiert.</p>
   </article>
 
@@ -583,7 +736,7 @@ const LAUSCHER_LEGAL_DOCS = {
       <strong class="legal-license-name">Meta Steel Guitar (Gitarren-Samples)</strong>
       <span class="legal-license-badge">CC0 1.0</span>
     </div>
-    <p class="legal-license-meta">Klang der Gitarre · Web &amp; Android-App</p>
+    <p class="legal-license-meta">Klang der Gitarre · Web, Android &amp; iOS</p>
     <p class="legal-license-copy">„Meta Steel Guitar“ aus <a href="https://github.com/facebookincubator/Meta-open-sound" target="_blank" rel="noopener">Meta Open Sound</a> vom Creative Audio Team von Meta Platforms, Inc., gemeinfrei gestellt unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" rel="noopener">CC0 1.0 Universal</a>. Eine Namensnennung ist nicht erforderlich; sie erfolgt hier als Dank. <strong>Bearbeitet:</strong> Für Lauscher wurden einzelne Töne in drei Anschlagstärken ausgewählt, gekürzt, ausgeblendet, zu Mono zusammengeführt, in der Lautstärke angeglichen und als AAC kodiert.</p>
   </article>
 
@@ -621,16 +774,16 @@ ${LAUSCHER_MIT_BODY}</div>
 </div>
 
 <h3>Lauscher – Eigene Inhalte &amp; Klang-Samples</h3>
-<p>Quellcode, Übungslogik, Texte, Übersetzungen, Gestaltung, Grafiken, das Maskottchen („Lauschebär“) sowie die übrigen eingebetteten Instrumenten- und Perkussions-Samples stammen aus dem Projekt Lauscher (© 2026 Jens Strauch). Alle Rechte vorbehalten, soweit nicht anders angegeben; die oben genannten Klavier-Samples stehen unter CC BY 3.0, die Gitarren-Samples unter CC0 1.0. Einzelheiten zur erlaubten Nutzung findest du in den <a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a>.</p>
+<p>Quellcode, Übungslogik, Texte, Übersetzungen, Gestaltung, Grafiken und das Maskottchen („Lauschebär“) stammen aus dem Projekt Lauscher (© 2026 Jens Strauch). Rechte vorbehalten, soweit diese Inhalte geschützt sind und nichts anderes angegeben ist; die oben genannten Klavier-Samples stehen unter CC BY 3.0, die Gitarren-Samples unter CC0 1.0. Einzelheiten zur erlaubten Nutzung findest du in den <a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a>.</p>
 <p>Vielen Dank an alle Entwicklerinnen, Entwickler und Gemeinschaften hinter den oben genannten freien Projekten.</p>
 `
     },
     en: {
       title: "Licenses",
-      updated: "Last updated: 25 November 2026",
+      updated: "Last updated: 26 December 2026",
       langNotice: "Original license texts of third-party components are binding in their English wording.",
       html: `
-<p><strong>Lauscher</strong> relies on very few external components and never loads libraries, fonts or services from third-party servers. All open-source components used are bundled locally and listed below with their license notices.</p>
+<p>All open-source components used by <strong>Lauscher</strong> are bundled with the app. The web version loads them from the same website as the app. They are listed below with their license notices.</p>
 
 <h3>Third-party components</h3>
 <div class="legal-license-list">
@@ -662,10 +815,23 @@ ${LAUSCHER_MIT_BODY}</div>
 
   <article class="legal-license-card">
     <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Sans Greek (Greek characters, derived from Commissioner)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Greek characters of the app typeface (upright + italic, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Derived from Commissioner, Copyright © 2019 The Commissioner Project Authors / Kostas Bartsokas (<a href="https://github.com/kosbarts/Commissioner" target="_blank" rel="noopener">github.com/<wbr>kosbarts/<wbr>Commissioner</a>), licensed under the SIL Open Font License 1.1. <strong>Modified:</strong> for Lauscher, only the Greek characters were kept, weights were limited to 400–700, vertical metrics were matched to Lauscher Sans and the font was compressed as WOFF2.</p>
+    <details class="legal-license-details">
+      <summary>Show license notice (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_GREEK_HEADER}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
       <strong class="legal-license-name">Accurate-Salamander Grand Piano (piano samples)</strong>
       <span class="legal-license-badge">CC BY 3.0</span>
     </div>
-    <p class="legal-license-meta">Piano sound · Web &amp; Android app</p>
+    <p class="legal-license-meta">Piano sound · Web, Android &amp; iOS</p>
     <p class="legal-license-copy">“Accurate-Salamander Grand Piano” by Chisato Yamauchi (<a href="https://www.ir.isas.jaxa.jp/~cyamauch/AccurateSalamander/" target="_blank" rel="noopener">Accurate-Salamander Project</a>), based on “Salamander Grand Piano” by Alexander Holm, licensed under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons Attribution 3.0 (CC BY 3.0)</a>. <strong>Modified:</strong> for Lauscher, single notes were rendered at three velocities, trimmed, faded out, level-matched and encoded as AAC.</p>
   </article>
 
@@ -674,7 +840,7 @@ ${LAUSCHER_MIT_BODY}</div>
       <strong class="legal-license-name">Meta Steel Guitar (guitar samples)</strong>
       <span class="legal-license-badge">CC0 1.0</span>
     </div>
-    <p class="legal-license-meta">Guitar sound · Web &amp; Android app</p>
+    <p class="legal-license-meta">Guitar sound · Web, Android &amp; iOS</p>
     <p class="legal-license-copy">“Meta Steel Guitar” from <a href="https://github.com/facebookincubator/Meta-open-sound" target="_blank" rel="noopener">Meta Open Sound</a> by the Creative Audio team at Meta Platforms, Inc., dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal</a>. Attribution is not required; it is given here as a thank-you. <strong>Modified:</strong> for Lauscher, single notes were selected at three velocities, trimmed, faded out, mixed down to mono, level-matched and encoded as AAC.</p>
   </article>
 
@@ -712,7 +878,7 @@ ${LAUSCHER_MIT_BODY}</div>
 </div>
 
 <h3>Lauscher – Original content &amp; audio samples</h3>
-<p>Source code, exercise logic, texts, translations, visual design, artwork, the mascot (“Lauschebär”) and the other embedded instrument and percussion samples are part of the Lauscher project (© 2026 Jens Strauch). All rights reserved unless stated otherwise; the piano samples listed above are licensed under CC BY 3.0 and the guitar samples under CC0 1.0. For permitted uses, see the <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a>.</p>
+<p>Source code, exercise logic, texts, translations, visual design, artwork and the mascot (“Lauschebär”) are part of the Lauscher project (© 2026 Jens Strauch). Rights reserved where this content is protected and nothing else is stated; the piano samples listed above are licensed under CC BY 3.0 and the guitar samples under CC0 1.0. For permitted uses, see the <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a>.</p>
 <p>Many thanks to all developers and communities behind the free and open-source projects listed above.</p>
 `
     }
@@ -733,7 +899,7 @@ function getLegalDocument(kind = "privacy", lang = "de") {
     ...entry,
     kind,
     lang: useDe ? "de" : "en",
-    isDraft: Boolean(LAUSCHER_LEGAL_DRAFT && entry.draftNotice),
+    isDraft: Boolean(LAUSCHER_LEGAL_DRAFT[kind] && entry.draftNotice),
     onlineUrl
   };
 }

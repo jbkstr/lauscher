@@ -110,8 +110,8 @@ module.exports = (t) => {
     for (const mode of INTERVALS) assert.deepEqual(levelsWith("interval-moll").filter(key => key.startsWith(`${mode}:`)).map(key => Number(key.split(":")[1])), [6, 7, 8, 9], mode);
     // Septakkorde nur, wo sie geübt wurden
     assert.deepEqual(levelsWith("triad").sort(), [
-      "chord-arp-down:1", "chord-arp-up:1", "chord-inversions:1", "chord-inversions:2", "chord-inversions:4", "chord-inversions:5",
-      "chord-inversions:6", "chord-type-inversion:1", "chord-type-inversion:2", "interval-chords:1"
+      "chord-arp-down:1", "chord-arp-down:6", "chord-arp-up:1", "chord-arp-up:6", "chord-inversions:1", "chord-inversions:2", "chord-inversions:4", "chord-inversions:5",
+      "chord-inversions:6", "chord-type-inversion:1", "chord-type-inversion:2", "interval-chords:1", "interval-chords:6"
     ]);
     // Kadenz-Stücke ohne ii und iii, solange die Stufe sie nicht enthält
     for (const mode of ["cadence", "cadence-minor"]) {

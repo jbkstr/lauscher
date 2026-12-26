@@ -39,6 +39,7 @@ module.exports = (t) => {
     opts.notationKeyMode = pick(["none", "G", "F", "D", "Bb", "sharps", "flats"]);
     opts.singIntervalDirection = pick(R.singIntervalDirection);
     opts.midiIntervalDirection = pick(R.midiIntervalDirection);
+    opts.tabInstrument = pick(R.tabInstrument);
     if (mode === "melody") opts.melodyRange = pick(R.melodyRange);
     return opts;
   }
@@ -113,7 +114,7 @@ module.exports = (t) => {
 
   t.test("Lernpfad-Links: Rundlauf, QR und ungültige Etappen", { tier: "standard" }, () => {
     const paths = getLex("LEARNING_PATHS");
-    assert.strictEqual(paths.length, 10);
+    assert.strictEqual(paths.length, 11);
     for (const path of paths) {
       for (const stage of [undefined, 1, path.stages.length]) {
         const payload = { kind: "path", path: path.id, stage, title: "Etappe 🎵 & Übung" };
@@ -387,7 +388,7 @@ module.exports = (t) => {
         intervalCustomPool: ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6"], solfegeCustomKey: "F#", solfegeCustomTonality: "minor",
         solfegeCustomRange: "sol-do", solfegeCustomOctave: "multi", melodyRange: "full", melodyKeyMode: "random", melodyOctaveMode: "multi",
         melodyStyle: "dictation", melodyPulse: false, rhythmTapReadMode: true, rhythmTapClick: false, modesRoot: "11", modesRootPad: true,
-        chordRoot: "11", notationKeyMode: "sharps-flats", singIntervalDirection: "mixed", midiIntervalDirection: "mixed",
+        chordRoot: "11", notationKeyMode: "sharps-flats", singIntervalDirection: "mixed", midiIntervalDirection: "mixed", tabInstrument: "bass",
         title: "Hausaufgabe für Mittwoch, Kl. 7b",
       };
       const url = sb.buildHomeworkShareUrl(raw);
@@ -416,7 +417,7 @@ module.exports = (t) => {
       const max = policy.maxLevelsByMode[mode];
       if (typeof max !== "number") return false;
       if (policy.hiddenCategories.includes(categoryOf(mode))) return false;
-      return Number(level) <= max;
+      return Number(level) <= max || level === getLex("EXERCISE_MODE_REGISTRY")[mode].entryLevel;
     };
     const baseSettings = JSON.parse(JSON.stringify(state.settings));
     const registry = getLex("EXERCISE_MODE_REGISTRY");

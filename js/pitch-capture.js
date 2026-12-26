@@ -47,7 +47,8 @@ const _pitchCapture = {
   gateOpen: false,
   medianRing: [],
   bluetoothMic: false,
-  listener: null
+  listener: null,
+  onStopped: null
 };
 
 function isPitchCaptureRunning() {
@@ -61,6 +62,11 @@ function isPitchCaptureBluetooth() {
 /** Einen einzigen Empfänger für Messpunkte setzen (null = keiner). */
 function setPitchCaptureListener(fn) {
   _pitchCapture.listener = typeof fn === "function" ? fn : null;
+}
+
+/** Rückruf für unerwartetes Beenden des nativen Rohmikrofon-Captures (z. B. Anruf/System-Unterbrechung). */
+function setPitchCaptureStoppedListener(fn) {
+  _pitchCapture.onStopped = typeof fn === "function" ? fn : null;
 }
 
 /**
@@ -90,10 +96,11 @@ function mapPitchCaptureError(err) {
 function startPitchCapture() {
   if (_pitchCapture.running) return Promise.resolve({ ok: true });
   if (_pitchCapture.startPromise) return _pitchCapture.startPromise;
-  _pitchCapture.startPromise = startPitchCaptureInternal().finally(() => {
-    _pitchCapture.startPromise = null;
+  const p = startPitchCaptureInternal().finally(() => {
+    if (_pitchCapture.startPromise === p) _pitchCapture.startPromise = null;
   });
-  return _pitchCapture.startPromise;
+  _pitchCapture.startPromise = p;
+  return p;
 }
 
 async function startPitchCaptureInternal() {
@@ -234,6 +241,7 @@ async function startPitchCaptureInternal() {
 /** Mikrofon schließen (der AudioContext gehört der Engine und bleibt offen). */
 function stopPitchCapture() {
   _pitchCapture.startGen++;
+  _pitchCapture.startPromise = null;
   if (_pitchCapture.timerId) clearInterval(_pitchCapture.timerId);
   _pitchCapture.timerId = 0;
   const wasRunning = _pitchCapture.running;
@@ -244,12 +252,12 @@ function stopPitchCapture() {
     try { getNativeRawAudioTunerPlugin()?.stop?.().catch?.(() => {}); } catch (_) {}
   }
   if (_pitchCapture.stream) {
-    try { _pitchCapture.stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (_) {}
+    try { _pitchCapture.stream.getTracks().forEach(t => { safeStopAudioNode(t); }); } catch (_) {}
   }
-  try { _pitchCapture.source?.disconnect(); } catch (_) {}
-  (_pitchCapture.filterNodes || []).forEach(node => { try { node?.disconnect(); } catch (_) {} });
-  try { _pitchCapture.analyser?.disconnect(); } catch (_) {}
-  try { _pitchCapture.sink?.disconnect(); } catch (_) {}
+  safeDisconnectAudioNode(_pitchCapture.source);
+  (_pitchCapture.filterNodes || []).forEach(node => { safeDisconnectAudioNode(node); });
+  safeDisconnectAudioNode(_pitchCapture.analyser);
+  safeDisconnectAudioNode(_pitchCapture.sink);
   Object.assign(_pitchCapture, {
     ctx: null, stream: null, source: null, filterNodes: [], analyser: null, sink: null,
     timeBuf: null, filteredBuf: null, bluetoothMic: false
@@ -286,7 +294,11 @@ function pollPitchCaptureNativeFrame() {
     _pitchCapture.nativePending = false;
     if (!_pitchCapture.running || !_pitchCapture.native) return;
     if (frame && frame.running === false) {
+      const onStopped = _pitchCapture.onStopped;
       stopPitchCapture();
+      if (typeof onStopped === "function") {
+        try { onStopped("native-stopped"); } catch (err) { console.error(err); }
+      }
       return;
     }
     if (!frame || frame.unchanged || !frame.pcm16Base64) return;

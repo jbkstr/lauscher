@@ -293,12 +293,10 @@ function buildCuratedIntervalDemoExercise(baseEx) {
   const targetNoteName = midiToNote(targetMidi);
   const padNotes = [midiToNote(effectiveRootMidi - 12), refNoteName];
 
-  const refPreferFlat = false;
-  const targetPreferFlat = isMelodicDown
-    ? DOWNWARD_FLAT_INTERVAL_KEYS.has(chosenKey)
-    : MINOR_INTERVAL_KEYS.has(chosenKey);
-  const refDisplayNote = midiToGermanNote(effectiveRootMidi, refPreferFlat);
-  const targetDisplayNote = midiToGermanNote(targetMidi, targetPreferFlat);
+  const refLetter = pickIntervalRootLetter(effectiveRootMidi, pool, directionSign);
+  const targetLetter = getIntervalTargetLetter(chosenKey, effectiveRootMidi, refLetter, directionSign);
+  const refDisplayNote = spellMidiOnLetter(effectiveRootMidi, refLetter, true);
+  const targetDisplayNote = spellMidiOnLetter(targetMidi, targetLetter, true);
 
   let bars = [];
   let targetIdx = 0;
@@ -306,8 +304,8 @@ function buildCuratedIntervalDemoExercise(baseEx) {
     bars = [
       {
         symbol: refDisplayNote,
-        label: isMelodicDown ? tr("Ausgangston (Hoch)", "Root Note (High)") : tr("Ausgangston (Ton 1)", "Root Note (Note 1)"),
-        short: tr("Ausgangston", "Root Note"),
+        label: isMelodicDown ? tr("Ausgangston (Hoch)", "Starting Note (High)") : tr("Ausgangston (Ton 1)", "Starting Note (Note 1)"),
+        short: tr("Ausgangston", "Starting Note"),
         notes: [refNoteName],
         bass: null
       },
@@ -359,14 +357,14 @@ function buildCuratedIntervalDemoExercise(baseEx) {
     isTutorialDemo: true,
     effectiveRootMidi,
     targetMidi,
-    refPreferFlat,
-    targetPreferFlat,
+    refLetter,
+    targetLetter,
     isMelodic,
     isMelodicDown,
     playHarmonicAfter: Boolean(isMelodic && baseEx?.playHarmonicAfter),
     isDrone,
     padNotes,
-    keyName: `${tr("Ausgangston", "Root")} ${refDisplayNote.replace(/[0-9]/g, "")}`,
+    keyName: `${tr("Ausgangston", "Starting note")} ${refDisplayNote.replace(/[0-9]/g, "")}`,
     targetIndex: targetIdx,
     targetItem: {
       ...targetDef,
@@ -664,8 +662,8 @@ const TUTORIAL_RECIPES = {
       },
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
       actText: (lbl) => tf(
-        "Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.",
-        "That was {lbl}! Tap the glowing green tile below yourself.",
+        "Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.",
+        "That was {lbl}! Tap the glowing tile below yourself.",
         { lbl }
       ),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
@@ -884,7 +882,7 @@ const TUTORIAL_RECIPES = {
       trickTitle: () => tr("Dein Rhythmus-Trick", "Your rhythm trick"),
       tricks: () => [
         tr("Leise mitzählen: 1 – 2 – 3 – 4 gibt dir den festen Rahmen.", "Count softly: 1 – 2 – 3 – 4 gives you a steady frame."),
-        tr("Erst in Zeitlupe schauen & direkt fehlerfrei auf dem Pad mitklopfen!", "Watch in slow motion first & tap along on the pad with no penalties!")
+        tr("Erst in Zeitlupe schauen und ohne Wertung auf dem Pad mitklopfen!", "Watch in slow motion first & tap along on the pad with no penalties!")
       ],
       startCta: () => tr("▶ Klang-Lupe starten", "▶ Start Rhythm Loupe")
     },
@@ -894,11 +892,11 @@ const TUTORIAL_RECIPES = {
       slowBpm: 68,
       title: () => tr("Klang-Lupe · 2-Takt-Ablauf", "Rhythm Loupe · 2-Bar Flow"),
       idleText: () => tr(
-        "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach fehlerfrei mit!",
+        "Starte die Zeitlupe – schau auf den Balken und klopfe in Takt 2 einfach ohne Wertung mit!",
         "Start slow motion — follow the playhead and tap along freely in bar 2!"
       ),
       countInText: () => tr("Takt 1: Nur Puls spüren (1 – 2 – 3 – 4)…", "Bar 1: Just feel the pulse (1 – 2 – 3 – 4)…"),
-      tapText: () => tr("Takt 2: Klopfe bei jedem grünen Punkt mit!", "Bar 2: Tap along on every green dot!"),
+      tapText: () => tr("Takt 2: Klopfe bei jedem markierten Punkt mit!", "Bar 2: Tap along on every marked dot!"),
       doneText: () => tr(
         "Super! Genau so folgen Einzähler und Klopf-Takt aufeinander.",
         "Awesome! That’s exactly how count-in and tapping bar follow each other."
@@ -1656,7 +1654,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
       actText: (lbl, ex) => ex?.type === "chord-type-inversion"
         ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
-        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+        : tf("Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "That was {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Klasse! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.", "Great! Your first 2 tasks start with gentle training wheels."),
       playConfirmation: (ex) => {
@@ -1765,8 +1763,8 @@ Object.assign(TUTORIAL_RECIPES, {
       ),
       actTitle: () => tr("Jetzt du – tippe die Taste!", "Your turn — tap the key!"),
       actText: (lbl) => tf(
-        "Das war {lbl}! Tippe unten auf der Klaviatur selbst auf die grün leuchtende Taste.",
-        "That was {lbl}! Tap the glowing green key on the keyboard below yourself.",
+        "Das war {lbl}! Tippe unten auf der Klaviatur selbst auf die leuchtende Taste.",
+        "That was {lbl}! Tap the glowing key on the keyboard below yourself.",
         { lbl }
       ),
       doneTitle: (lbl) => tf("{lbl} getroffen ✓", "Hit {lbl} ✓", { lbl }),
@@ -1903,8 +1901,8 @@ Object.assign(TUTORIAL_RECIPES, {
       ),
       actTitle: () => tr("Jetzt du – tippe die Taste!", "Your turn — tap the key!"),
       actText: (lbl) => tf(
-        "Diese Note ist {lbl}! Tippe unten selbst auf die grün leuchtende Taste.",
-        "This note is {lbl}! Tap the glowing green key below yourself.",
+        "Diese Note ist {lbl}! Tippe unten selbst auf die leuchtende Taste.",
+        "This note is {lbl}! Tap the glowing key below yourself.",
         { lbl }
       ),
       doneTitle: (lbl) => tf("Note {lbl} gelesen ✓", "Read note {lbl} ✓", { lbl }),
@@ -2108,7 +2106,7 @@ Object.assign(TUTORIAL_RECIPES, {
         "Take a calm look at the symbol or clue above — next you’ll tap the matching answer below."
       ),
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
-      actText: (lbl) => tf("Hier passt {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "The match is {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+      actText: (lbl) => tf("Hier passt {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "The match is {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Klasse! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.", "Great! Your first 2 tasks start with gentle training wheels."),
       playConfirmation: () => {
@@ -2252,7 +2250,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
       actText: (lbl, ex) => ex?.type === "chord-type-inversion"
         ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
-        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+        : tf("Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "That was {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Stark! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Great! Next up are 2 tasks with gentle training wheels."),
       playConfirmation: () => {
@@ -2387,7 +2385,7 @@ function buildTutorialProductionSvg(activeKind = "overview", isEq = false) {
     const color = warmHi ? "var(--peach-strong)" : (brightHi ? "var(--lilac-strong)" : "var(--sage-strong)");
     const cap = warmHi
       ? tr("Wärme-Boost (250 Hz)", "Warmth boost (250 Hz)")
-      : (brightHi ? tr("Präsenz-Boost (4 kHz)", "Presence boost (4 kHz)") : (flatHi ? tr("Neutral (Flat)", "Neutral (Flat)") : tr("Bass · Mitten · Höhen", "Bass · Mids · Highs")));
+      : (brightHi ? tr("Präsenz-Boost (4 kHz)", "Presence boost (4 kHz)") : (flatHi ? tr("Neutral", "Neutral") : tr("Bass · Mitten · Höhen", "Bass · Mids · Highs")));
     return `
       <svg class="ex-lens-svg" viewBox="0 0 264 114" role="img" aria-hidden="true" dir="ltr">
         <line x1="20" y1="72" x2="244" y2="72" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -2506,7 +2504,7 @@ function buildCuratedProductionDemoExercise(baseEx) {
       targetIndex: 1,
       targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.symbol },
       bars: [
-        { symbol: "Flat", short: tr("Original-Noise", "Original Noise"), label: tr("Klicken für Flat-Vergleich (Bypass)", "Click for Flat A/B comparison (Bypass)"), key: "ref" },
+        { symbol: tr("Neutral", "Neutral"), short: tr("ohne EQ", "no EQ"), label: tr("Tippen für neutrales Rauschen", "Tap for neutral noise"), key: "ref" },
         { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey }
       ],
       choices,
@@ -2635,7 +2633,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actText: (lbl, ex, ms) => {
         const slot = ms?.slots?.[ms.index];
         const sName = slot ? getSolfegeDisplayLabel(slot.syllable) : "";
-        return tf("Tippe unten auf die grün leuchtende Taste ({name}).", "Tap the glowing green key below ({name}).", { name: sName });
+        return tf("Tippe unten auf die leuchtende Taste ({name}).", "Tap the glowing key below ({name}).", { name: sName });
       },
       doneTitle: () => tr("Melodie nachgespielt ✓", "Melody played back ✓"),
       doneText: () => tr("Klasse! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Great! Next up are 2 tasks with gentle training wheels.")
@@ -2716,8 +2714,8 @@ Object.assign(TUTORIAL_RECIPES, {
         ? tf("Ton {n}/{tot} · Jetzt den Notenwert!", "Note {n}/{tot} — now pick the length!", { n: (ms?.index || 0) + 1, tot: ms?.total || 4 })
         : tf("Ton {n}/{tot} · Erst die Taste!", "Note {n}/{tot} — first tap the key!", { n: (ms?.index || 0) + 1, tot: ms?.total || 4 }),
       actText: (lbl, ex, ms) => ms?.subStep === "rhythm"
-        ? tr("Tippe unten auf den grün leuchtenden Notenwert für diesen Ton.", "Tap the glowing note length button below for this note.")
-        : tr("Tippe zuerst auf die grün leuchtende Taste auf der Klaviatur.", "First tap the glowing green key on the keyboard."),
+        ? tr("Tippe unten auf den leuchtenden Notenwert für diesen Ton.", "Tap the glowing note length button below for this note.")
+        : tr("Tippe zuerst auf die leuchtende Taste auf der Klaviatur.", "First tap the glowing key on the keyboard."),
       doneTitle: () => tr("Diktat gelöst ✓", "Dictation solved ✓"),
       doneText: () => tr("Klasse! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Great! Next up are 2 tasks with gentle training wheels.")
     },
@@ -2829,11 +2827,11 @@ Object.assign(TUTORIAL_RECIPES, {
             "Frequency (in Hertz) simply describes how low or high a tone vibrates: low numbers = deep bass, high numbers = bright, fine pitch."
           ),
       ideaMascotNote: (ex) => ex?.type === "prod-eq-noise"
-        ? tr("Der direkte Wechsel zwischen Neutral (Flat) und EQ macht die Färbung sofort hörbar!", "Switching directly between Neutral (Flat) and EQ makes the color jump right out!")
+        ? tr("Der direkte Wechsel zwischen neutral und angehoben macht die Färbung sofort hörbar!", "Switching directly between neutral and boosted makes the color jump right out!")
         : tr("Verbinde Zahlen mit Klangwörtern: 125 Hz = warmes Brummen, 1 kHz = klarer Piepton, 4 kHz = sehr hell.", "Pair numbers with words: 125 Hz = warm hum, 1 kHz = clear beep, 4 kHz = very bright."),
       ideaSvg: (ex) => buildTutorialProductionSvg("overview", ex?.type === "prod-eq-noise"),
       contrastTitle: (ex) => ex?.type === "prod-eq-noise"
-        ? tr("Flat vs. EQ-Boost hören!", "Hear Flat vs. EQ Boost!")
+        ? tr("Neutral und angehoben hören!", "Hear neutral and boosted!")
         : tr("Tief · Mitte · Hoch hören!", "Hear Low · Mid · High!"),
       contrastHint: (ex) => ex?.type === "prod-eq-noise"
         ? tr("Schalte zwischen Neutral, Wärme (250 Hz) und Präsenz (4 kHz) hin und her!", "Toggle between Neutral, Warmth (250 Hz), and Presence (4 kHz)!")
@@ -2852,7 +2850,7 @@ Object.assign(TUTORIAL_RECIPES, {
           return [
             { id: "warm", tone: "peach", title: tr("Wärme (250 Hz)", "Warmth (250 Hz)"), sub: tr("voller, dumpfer", "fuller, warmer"), play: () => playNoise(false, 250) },
             { id: "bright", tone: "lilac", title: tr("Präsenz (4 kHz)", "Presence (4 kHz)"), sub: tr("scharf, zischend", "crisp, sizzly"), play: () => playNoise(false, 4000) },
-            { id: "flat", tone: "sage", title: tr("Neutral (Flat · ohne EQ)", "Neutral (Flat · no EQ)"), sub: tr("dein Vergleichs-Anker", "your comparison anchor"), play: () => playNoise(true, 1000) }
+            { id: "flat", tone: "sage", title: tr("Neutral (ohne EQ)", "Neutral (no EQ)"), sub: tr("dein Vergleichs-Anker", "your comparison anchor"), play: () => playNoise(true, 1000) }
           ];
         }
         return [
@@ -2864,7 +2862,7 @@ Object.assign(TUTORIAL_RECIPES, {
       trickTitle: () => tr("Dein Studio-Trick", "Your studio trick"),
       tricks: (ex) => ex?.type === "prod-eq-noise"
         ? [
-            tr("Immer A/B schalten: Tippe oben auf „Flat“, um kurz mit dem Original-Rauschen zu vergleichen.", "Always A/B switch: tap “Flat” above to briefly compare with original noise."),
+            tr("Immer vergleichen: Tippe auf „Neutral hören“, um kurz das neutrale Rauschen zu hören.", "Always compare: tap “Hear Neutral” to check the neutral noise."),
             tr("Erst grob einordnen: Klingt der Boost dumpf/tief (Bass), nasal (Mitten) oder spitz/zischend (Höhen)?", "Sort broadly first: booming/warm (bass), nasal (mids), or crisp/hissy (highs)?")
           ]
         : [
@@ -2877,7 +2875,7 @@ Object.assign(TUTORIAL_RECIPES, {
     guided: {
       mode: "tiles",
       extraListenAction: {
-        label: (ex) => ex?.type === "prod-eq-noise" ? tr("Flat (Neutral) hören", "Hear Flat (Neutral)") : tr("1 kHz Anker", "1 kHz anchor"),
+        label: (ex) => ex?.type === "prod-eq-noise" ? tr("Neutral hören", "Hear Neutral") : tr("1 kHz Anker", "1 kHz anchor"),
         onClick: (ex) => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
           if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
@@ -2890,12 +2888,12 @@ Object.assign(TUTORIAL_RECIPES, {
       },
       listenTitle: () => tr("Erst gemeinsam hören", "Listen together first"),
       listenText: (ex) => ex?.type === "prod-eq-noise"
-        ? tr("Hör das Rauschen mit EQ-Boost – vergleiche gern kurz mit „Flat (Neutral)“!", "Hear the noise with EQ boost — compare briefly with “Flat (Neutral)” too!")
+        ? tr("Hör das Rauschen mit EQ-Boost – vergleiche gern kurz mit „Neutral hören“!", "Hear the noise with EQ boost — compare briefly with “Hear Neutral” too!")
         : tr("Hör den Sinuston – liegt er tief, in der Mitte oder hoch?", "Hear the sine tone — is it low, mid, or high?"),
       actTitle: () => tr("Jetzt du – tippe die Frequenz!", "Your turn — tap the frequency!"),
       actText: (lbl, ex) => ex?.type === "chord-type-inversion"
         ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
-        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+        : tf("Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "That was {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Super! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Awesome! Next up are 2 tasks with gentle training wheels."),
       playConfirmation: (ex) => {
@@ -2995,7 +2993,7 @@ Object.assign(TUTORIAL_RECIPES, {
           {
             id: "lydian",
             tone: "peach",
-            title: isCad ? tr("Dorisch (Moll + helles IV)", "Dorian (Minor + bright IV)") : tr("Lydisch (Dur mit #4)", "Lydian (Major with #4)"),
+            title: isCad ? tr("Dorisch (Moll + helles IV)", "Dorian (Minor + bright IV)") : tr("Lydisch (Dur mit ♯4)", "Lydian (Major with ♯4)"),
             sub: isCad ? tr("cool & hoffnungsvoll", "cool & hopeful") : tr("schwebend & magisch (Filmmusik)", "dreamy & magical (film score)"),
             play: () => isCad ? playPendel(["C4", "Eb4", "G4"], ["F4", "A4", "C5"]) : playScale(["C4", "D4", "E4", "F#4", "G4", "A4", "B4", "C5"])
           }
@@ -3004,7 +3002,7 @@ Object.assign(TUTORIAL_RECIPES, {
       trickTitle: () => tr("Dein Modus-Trick", "Your mode trick"),
       tricks: () => [
         tr("Erst Dur oder Moll trennen: Klingt die Basis hell (Dur-Familie) oder weich/dunkel (Moll-Familie)?", "Split major vs. minor first: is the base bright or soft/dark?"),
-        tr("Dann den Farbton hören: z. B. schwebende #4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).", "Then spot the color tone: dreamy #4 (Lydian), bluesy ♭7 (Mixolydian), or bright 6 (Dorian).")
+        tr("Dann den Farbton hören: z. B. schwebende ♯4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).", "Then spot the color tone: dreamy ♯4 (Lydian), bluesy ♭7 (Mixolydian), or bright 6 (Dorian).")
       ],
       startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
@@ -3019,7 +3017,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actTitle: () => tr("Jetzt du – tippe den Modus!", "Your turn — tap the mode!"),
       actText: (lbl, ex) => ex?.type === "chord-type-inversion"
         ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
-        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+        : tf("Das war {lbl}! Tippe unten selbst auf die leuchtende Kachel.", "That was {lbl}! Tap the glowing tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Super! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Awesome! Next up are 2 tasks with gentle training wheels.")
     },
@@ -3102,10 +3100,10 @@ function getCadenceEndingScaffoldTip(ex) {
 
 function getCadenceEndingScaffoldAha(ex) {
   const key = ex?.targetItem?.key || "";
-  if (key === "authentic") return tr("Ganzschluss: Die Dominante löst sich in die Tonika auf.", "Perfect cadence: the dominant resolves to the tonic.");
-  if (key === "half") return tr("Halbschluss: Die Phrase endet offen auf der Dominante.", "Imperfect cadence: the phrase ends open on the dominant.");
-  if (key === "deceptive") return tr("Trugschluss: Statt der Tonika kommt die Parallele.", "Interrupted cadence: the relative chord replaces the tonic.");
-  if (key === "plagal") return tr("Plagalschluss: Subdominante → Tonika, ganz ohne Leitton.", "Plagal cadence: subdominant → tonic, with no leading note.");
+  if (key === "authentic") return tr("Ganzschluss: Die Dominante löst sich in die Tonika auf.", "Authentic cadence: the dominant resolves to the tonic.");
+  if (key === "half") return tr("Halbschluss: Die Phrase endet offen auf der Dominante.", "Half cadence: the phrase ends open on the dominant.");
+  if (key === "deceptive") return tr("Trugschluss: Statt der Tonika kommt die Parallele.", "Deceptive cadence: the relative chord replaces the tonic.");
+  if (key === "plagal") return tr("Plagalschluss: Subdominante → Tonika, ganz ohne Leitton.", "Plagal cadence: subdominant → tonic, with no leading tone.");
   return tr("Stark! Achte beim nächsten Mal wieder auf das Ende der Phrase.", "Great! Next time, listen again to how the phrase ends.");
 }
 
@@ -3117,7 +3115,7 @@ Object.assign(TUTORIAL_RECIPES, {
       ideaTitle: () => tr("Wie endet eine Phrase?", "How does a phrase end?"),
       ideaText: () => tr(
         "Wie ein Satz endet auch eine musikalische Phrase mit einem Satzzeichen: Punkt (Ganzschluss), Komma (Halbschluss), Überraschung (Trugschluss) oder ein ruhiges „Amen“ (Plagalschluss).",
-        "Like a sentence, a musical phrase ends with punctuation: a full stop (perfect), a comma (imperfect), a surprise (interrupted) or a calm “Amen” (plagal)."
+        "Like a sentence, a musical phrase ends with punctuation: a period (authentic), a comma (half), a surprise (deceptive) or a calm “Amen” (plagal)."
       ),
       ideaMascotNote: () => tr(
         "Entscheidend sind nur die letzten beiden Akkorde – Takt 1 und 2 stellen dir nur das Zuhause vor.",
@@ -3158,7 +3156,7 @@ Object.assign(TUTORIAL_RECIPES, {
       trickTitle: () => tr("Dein Hör-Trick", "Your listening trick"),
       tricks: () => [
         tr("Frag dich am Ende: Bin ich zuhause angekommen – oder geht es noch weiter?", "Ask at the end: have I arrived home – or does it carry on?"),
-        tr("Angekommen mit Zug (Ganzschluss) oder ganz ohne Leitton (Plagalschluss)? Offen auf der Spannung (Halbschluss) oder weich daneben (Trugschluss)?", "Arrived with a pull (perfect) or with no leading note at all (plagal)? Open on the tension (imperfect) or softly off-target (interrupted)?")
+        tr("Angekommen mit Zug (Ganzschluss) oder ganz ohne Leitton (Plagalschluss)? Offen auf der Spannung (Halbschluss) oder weich daneben (Trugschluss)?", "Arrived with a pull (authentic) or with no leading tone at all (plagal)? Open on the tension (half) or softly off-target (deceptive)?")
       ],
       startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },

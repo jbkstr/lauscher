@@ -96,6 +96,10 @@ const INTERVAL_RANGE_LEVEL_POOLS = Object.freeze({
   13: Object.freeze(["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"])
 });
 
+// Einstieg vor Stufe 1 der Akkordtypen: nur Dur und Moll. Die Nummer ist angehängt statt vorangestellt, damit
+// gespeicherter Fortschritt, Mixe und Hausaufgaben-Links ihre Stufe behalten. Angezeigt wird sie nie als „Stufe 6“.
+const CHORD_ENTRY_LEVEL = 6;
+
 const EXERCISE_MODE_REGISTRY = Object.freeze({
   // Stufe 5 (B6): Umkehrungen & Quartsextvorhalt – in Tagesrunde und Entdecker-Modus bewusst nicht enthalten
   "cadence": Object.freeze({
@@ -174,20 +178,20 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "chord-arp-up": Object.freeze({
     label: "Akkorde (Arpeggio ↗)", category: "chords", kind: "mix",
     levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
-    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+    entryLevel: CHORD_ENTRY_LEVEL, levels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4, 5]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4])
   }),
   "chord-arp-down": Object.freeze({
     label: "Akkorde (Arpeggio ↘)", category: "chords", kind: "mix",
     levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
-    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+    entryLevel: CHORD_ENTRY_LEVEL, levels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4, 5]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4])
   }),
   "interval-chords": Object.freeze({
     label: "Akkorde (Gleichz.)", category: "chords", kind: "mix",
     levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
-    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+    entryLevel: CHORD_ENTRY_LEVEL, levels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([CHORD_ENTRY_LEVEL, 1, 2, 3, 4])
   }),
   "jazz-voicings": Object.freeze({
     label: "Jazz-Voicings", category: "chords", kind: "mix",
@@ -457,6 +461,42 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: null
   }),
+  "tab-read": Object.freeze({
+    label: "Tabulatur • Tabs lesen", category: "notation", kind: "mix",
+    levelSettingKey: "tabReadLevel", practiceNodeLevelKey: "tabReadLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "tab-ear": Object.freeze({
+    label: "Tabulatur • Tab nach Gehör", category: "notation", kind: "mix",
+    levelSettingKey: "tabEarLevel", practiceNodeLevelKey: "tabEarLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "tab-symbols": Object.freeze({
+    label: "Tabulatur • Spielzeichen", category: "notation", kind: "mix",
+    levelSettingKey: "tabSymbolsLevel", practiceNodeLevelKey: "tabSymbolsLevel",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "tab-chords": Object.freeze({
+    label: "Tabulatur • Akkorde im Tab", category: "notation", kind: "mix",
+    levelSettingKey: "tabChordsLevel", practiceNodeLevelKey: "tabChordsLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "tab-place": Object.freeze({
+    label: "Tabulatur • Griffe setzen", category: "notation", kind: "mix",
+    levelSettingKey: "tabPlaceLevel", practiceNodeLevelKey: "tabPlaceLevel",
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "tab-dictation": Object.freeze({
+    label: "Tabulatur • Tab-Diktat", category: "notation", kind: "mix",
+    levelSettingKey: "tabDictationLevel", practiceNodeLevelKey: "tabDictationLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   // Unterübungen „… treffen“ (Mikrofon, js/sing-match.js – nicht in MIX_MODE_CATALOG)
   "sing-interval": Object.freeze({
     label: "Intervalle treffen", category: "interval", kind: "sing",
@@ -491,7 +531,7 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   // Aktive MIDI-Spielübungen (js/midi-play.js – nicht in MIX_MODE_CATALOG)
   "midi-interval": Object.freeze({
     label: "Intervalle spielen", category: "interval", kind: "midi",
-    levelSettingKey: "midiIntervalDifficulty", practiceNodeLevelKey: null,
+    levelSettingKey: "midiIntervalDifficulty", practiceNodeLevelKey: "midiIntervalDifficulty",
     levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9]), supportsBpm: false,
     explorerMaxLevel: 3, dailyRoundLevels: null
   }),
@@ -540,6 +580,29 @@ function isNotationEntryMode(mode) {
 const NOTATION_INTERVAL_MODES = Object.freeze(
   Object.keys(EXERCISE_MODE_REGISTRY).filter(mode => mode.startsWith("notation-interval-"))
 );
+
+/** Tab-Übungen stehen unter „Notation“, haben aber weder Schlüssel noch Vorzeichen (isNotationMode nimmt sie aus). */
+const TAB_MODES = Object.freeze(
+  Object.keys(EXERCISE_MODE_REGISTRY).filter(mode => mode.startsWith("tab-"))
+);
+
+/** Tab-Übungen, die es für Gitarre und Bass gibt */
+const TAB_INSTRUMENT_MODES = Object.freeze(["tab-read", "tab-ear", "tab-place", "tab-dictation"]);
+
+/** Gibt es diese Stufe für den Bass? Die Akkordstufen von „Griffe setzen“ gehören zur Gitarre. */
+function hasTabInstrumentChoice(mode, level) {
+  return TAB_INSTRUMENT_MODES.includes(mode) && !(mode === "tab-place" && Number(level) > 2);
+}
+
+function isTabMode(mode) {
+  return TAB_MODES.includes(mode);
+}
+
+/** Leseübungen beginnen ohne Klang, der Ton kommt auf Wunsch oder nach der Antwort. level zählt nur bei „Spielzeichen“ */
+function startsExerciseSilently(mode, level = getExerciseModeCurrentLevel(mode)) {
+  if (mode === "tab-symbols" && Number(level) === 3) return false; // „Nach Gehör“
+  return isNotationMode(mode) || ["tab-read", "tab-symbols", "tab-chords", "tab-place"].includes(mode);
+}
 
 function getExerciseModeSpec(mode) {
   return Object.prototype.hasOwnProperty.call(EXERCISE_MODE_REGISTRY, String(mode || ""))
@@ -631,6 +694,12 @@ function findRegisteredTutorialRecipe(groupId) {
   for (const mode of Object.keys(EXERCISE_MODE_HANDLERS)) {
     const entry = EXERCISE_MODE_HANDLERS[mode];
     if (!entry || !entry.tutorialRecipe) continue;
+    // Eine Übung mit mehreren Einführungen (je nach Stufe) gibt eine Liste, jede nennt ihre Gruppe selbst
+    if (Array.isArray(entry.tutorialRecipe)) {
+      const recipe = entry.tutorialRecipe.find(item => item.groupId === groupId);
+      if (recipe) return recipe;
+      continue;
+    }
     const grp = typeof entry.tutorialGroup === "string" ? entry.tutorialGroup : mode;
     if (grp === groupId) return entry.tutorialRecipe;
   }
@@ -647,6 +716,12 @@ function getExerciseModeCurrentLevel(mode, settings = (typeof state !== "undefin
   if (!spec.levelSettingKey) return spec.levels[0] ?? 1;
   const val = settings[spec.levelSettingKey];
   return val != null ? val : (spec.levels[0] ?? 1);
+}
+
+/** Ist das die Einstiegsstufe, die im Lernweg vor Stufe 1 liegt (Registry-Feld `entryLevel`)? */
+function isExerciseEntryLevel(mode, level) {
+  const entry = getExerciseModeSpec(mode)?.entryLevel;
+  return entry !== undefined && Number(level) === entry;
 }
 
 function doesExerciseModeSupportBpm(mode) {
@@ -720,7 +795,7 @@ const MIXED_EXAM_PRESETS = [
   {
     id: "mixed_d1_final", levelNumber: 1,
     title: () => tr("Kombi-Prüfung · Grundstufe", "Combined Exam · Foundation"),
-    desc: () => tr("Takt, Intervalle bis zur Quinte, Noten und Dreiklänge.", "Metre, intervals up to the fifth, notes and triads."),
+    desc: () => tr("Takt, Intervalle bis zur Quinte, Noten und Dreiklänge.", "Meter, intervals up to the fifth, notes and triads."),
     slots: [
       { mode: "rhythm-meter", apply: { rhythmMeterDifficulty: 1 }, weight: 2 },
       { mode: "interval-melodic", apply: { intervalDifficulty: 11 }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[11], weight: 3 },
@@ -1011,8 +1086,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 3,
         title: { de: "Stufe 3 • Alle Vierklänge", en: "Level 3 • All Seventh Chords" },
         desc: {
-          de: "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7b5 & 3. Umkehrung)",
-          en: "Full chord quality & inversion spectrum (incl. m7, m7b5 & 3rd inversion)"
+          de: "Vollständiges Akkord- & Umkehrungsspektrum (inkl. m7, m7♭5 & 3. Umkehrung)",
+          en: "Full chord quality & inversion spectrum (incl. m7, m7♭5 & 3rd inversion)"
         },
         modes: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"],
         apply: { chordDifficulty: 3, chordInversionDifficulty: 3, keyMode: "easy" }
@@ -1205,8 +1280,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 4,
         title: { de: "Moll • Meister-Harmonik", en: "Minor • Master Harmony" },
         desc: {
-          de: "Moll-ii–V (iiø7), bII7, zufälliger Takt & alle 12 Tonarten",
-          en: "Minor ii–V (iiø7), bII7, random bar & all 12 keys"
+          de: "Moll-ii–V (iiø7), ♭II7, zufälliger Takt & alle 12 Tonarten",
+          en: "Minor ii–V (iiø7), ♭II7, random bar & all 12 keys"
         },
         modes: ["cadence-minor"],
         apply: { difficulty: 4, cadencePos: "random", keyMode: "all" }
@@ -1217,7 +1292,7 @@ const EXAM_CATEGORY_LEVELS = {
         id: "cadence_endings_open",
         levelNumber: 1,
         examGroup: "range",
-        title: { de: "Ganz- oder Halbschluss", en: "Perfect or imperfect cadence" },
+        title: { de: "Ganz- oder Halbschluss", en: "Authentic or half cadence" },
         desc: {
           de: "Schluss auf der Tonika oder offen auf der Dominante – Grundstellung, Dur und Moll",
           en: "Ending on the tonic or left open on the dominant – root position, major and minor"
@@ -1229,7 +1304,7 @@ const EXAM_CATEGORY_LEVELS = {
         id: "cadence_endings_three",
         levelNumber: 2,
         examGroup: "range",
-        title: { de: "Ganz-, Halb- oder Trugschluss", en: "Perfect, imperfect or interrupted" },
+        title: { de: "Ganz-, Halb- oder Trugschluss", en: "Authentic, half or deceptive" },
         desc: {
           de: "Drei Schlussarten in Grundstellung, Dur und Moll in leichten Tonarten",
           en: "Three cadence types in root position, major and minor in easy keys"
@@ -1244,7 +1319,7 @@ const EXAM_CATEGORY_LEVELS = {
         title: { de: "Alle vier Schlussarten mit Umkehrungen", en: "All four cadences with inversions" },
         desc: {
           de: "Ganz-, Halb-, Trug- und Plagalschluss mit I⁶, ii⁶, Quartsextvorhalt und V⁷ – alle 12 Tonarten",
-          en: "Perfect, imperfect, interrupted and plagal with I⁶, ii⁶, cadential six-four and V⁷ – all 12 keys"
+          en: "Authentic, half, deceptive and plagal with I⁶, ii⁶, cadential six-four and V⁷ – all 12 keys"
         },
         modes: ["cadence-endings", "cadence-endings-minor"],
         apply: { cadenceEndingDifficulty: 4, keyMode: "all" }
@@ -1850,14 +1925,20 @@ function sanitizeExamHistoryArray(arr) {
 }
 
 // ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Logik in js/exam.js) ----------
-// Bestandene Prüfungen (ab EXAM_REFRESH_PASS_PERCENT) bekommen einen eigenen, vom 25er-Verlauf unabhängigen
+// Bestandene Prüfungen (isExamPassed) bekommen einen eigenen, vom 25er-Verlauf unabhängigen
 // Eintrag je Kategorie & Stufe: { "kategorie:stufen-id": [stufe, fällig-tag, bestanden-tag] }. Stufe = Index in
 // EXAM_REFRESH_INTERVAL_DAYS (oder EXAM_REFRESH_INTERVAL_DAYS.length mit fällig-tag = 0 für dauerhaft verfestigt),
 // Tage wie in profile.levelStats (lokale Kalendertage seit 1970). Ab dem Fällig-Tag fragt die Prüfungskarte
 // freiwillig nach einer Wiederholung. Eigene Auswahl-Prüfungen (Intervalle/Solfège) zählen nicht, weil ihr Inhalt
 // jedes Mal ein anderer sein kann.
 const EXAM_REFRESH_INTERVAL_DAYS = [60, 180];
-const EXAM_REFRESH_PASS_PERCENT = 80;
+
+// Einzige Bestehensgrenze: gilt für das Ergebnis, die Lernpfade, die Wiederholungen, Meilensteine und Erinnerungen
+const EXAM_PASS_PERCENT = 80;
+
+function isExamPassed(percent) {
+  return Number(percent) >= EXAM_PASS_PERCENT;
+}
 
 function getExamRefreshKey(categoryKey, levelId) {
   return `${categoryKey}:${levelId}`;
@@ -1924,7 +2005,7 @@ function deriveExamRefreshFromHistory(history, today = getLocalCalendarDayIndex(
     const key = getExamRefreshKey(entry.categoryKey, entry.levelId);
     const pct = Number(entry.percent);
     const at = Number(entry.completedAt);
-    if (!getExamRefreshPreset(key) || !(pct >= EXAM_REFRESH_PASS_PERCENT) || !(at > 0)) return;
+    if (!getExamRefreshPreset(key) || !isExamPassed(pct) || !(at > 0)) return;
     const day = getLocalCalendarDayIndex(at);
     if (!lastPass[key] || day > lastPass[key]) lastPass[key] = day;
   });
@@ -2228,7 +2309,12 @@ function sanitizeDroneMix(raw) {
 // 16 = eigene Stufe für Jazzphrasen.
 // 17 = drei Hörübungen und Stimmen nachsingen.
 // 18 = Titel „Klang-Meister“ gibt es für sichere Stufen statt für 1.000 Aufgaben (achievements.keptTitles).
-const PROFILE_SCHEMA_VERSION = 18;
+// 19 = Schalter „Als Tab“ im Griffbrett (fretboardTab).
+// 20 = eigene Stufe für „Tabs lesen“, 21 = eigene Stufe für „Tab nach Gehör“,
+// 22 = eigene Stufe für „Spielzeichen“, 23 = eigene Stufe für „Akkorde im Tab“,
+// 24 = Gitarre oder Bass in Tab-Übungen (tabInstrument), 25 = eigene Stufe für „Griffe setzen“,
+// 26 = eigene Stufe für „Tab-Diktat“.
+const PROFILE_SCHEMA_VERSION = 26;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2394,6 +2480,51 @@ function migrateUserProfileSchema(raw, options = {}) {
     }
     version = 18;
   }
+  if (version < 19) {
+    version = 19;
+  }
+  if (version < 20) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabReadLevel: 1, ...out.practice };
+    }
+    version = 20;
+  }
+  if (version < 21) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabEarLevel: 1, ...out.practice };
+    }
+    version = 21;
+  }
+  if (version < 22) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabSymbolsLevel: 1, ...out.practice };
+    }
+    version = 22;
+  }
+  if (version < 23) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabChordsLevel: 1, ...out.practice };
+    }
+    version = 23;
+  }
+  if (version < 24) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabInstrument: "", ...out.practice };
+    }
+    version = 24;
+  }
+  if (version < 25) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabPlaceLevel: 1, ...out.practice };
+    }
+    version = 25;
+  }
+  if (version < 26) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { tabDictationLevel: 1, ...out.practice };
+    }
+    version = 26;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -2464,11 +2595,14 @@ function createDefaultProfile() {
     chordRootHintSeen: false,
     cadenceKeyHintSeen: false,
     tuner: {},
+    fretboardTab: false,
     showAchievements: true,
     showProgressHints: true,
     showCategoryDetails: false,
     // Lauschebär-Sticker auf der Übungsbühne (Einstellungen → Optik & Farbschema)
     showStageSticker: true,
+    // Untere Glas-Kapsel deckend zeigen (Einstellungen → Optik & Farbschema)
+    reduceTransparency: false,
     dailyRoundLength: 12,
     weeklyGoalDays: 0,
     // Aktiver Lernpfad (js/learning-paths.js); der Fortschritt selbst wird nur abgeleitet
@@ -2492,27 +2626,40 @@ function createDefaultProfile() {
 // Bleibt lokal und wandert mit in die Profil-Sicherung.
 const REVIEW_WEIGHT_MAX = 4;
 const REVIEW_WEIGHT_MIN = 0.15;           // darunter wird ein Eintrag gelöscht
-const REVIEW_WEIGHTS_MAX_SCOPES = 48;
+const REVIEW_WEIGHTS_MAX_SCOPES = 120;
 const REVIEW_WEIGHTS_MAX_KEYS_PER_SCOPE = 32;
 
 // Gemeinsame Prüfung für abklingende Werte je Übung: { scope: { key: [wert, tag] } }
 function sanitizeDecayingScopeMap(raw, { isValidKey, maxKeysPerScope }) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
-  const out = {};
   const today = Math.floor(Date.now() / 86400000);
   // Abgeklungene Einträge (siehe getEffectiveReviewWeight, Halbwertszeit 4 Tage) beim Laden aufräumen
-  const isStillRelevant = (rec) => rec[0] * Math.pow(0.5, Math.max(0, today - rec[1]) / 4) >= REVIEW_WEIGHT_MIN;
-  Object.entries(raw).slice(0, REVIEW_WEIGHTS_MAX_SCOPES * 2).forEach(([scope, entries]) => {
-    if (Object.keys(out).length >= REVIEW_WEIGHTS_MAX_SCOPES) return;
+  const effectiveWeight = (rec) => rec[0] * Math.pow(0.5, Math.max(0, today - rec[1]) / 4);
+  const scopes = [];
+  Object.entries(raw).forEach(([scope, entries]) => {
     if (!/^[a-z0-9:-]{2,40}$/.test(scope) || !entries || typeof entries !== "object" || Array.isArray(entries)) return;
     const clean = Object.entries(entries)
       .filter(([key, rec]) => isValidKey(key) && Array.isArray(rec) && rec.length === 2 &&
-        Number.isFinite(rec[0]) && rec[0] >= REVIEW_WEIGHT_MIN && Number.isInteger(rec[1]) && rec[1] > 0 && isStillRelevant(rec))
+        Number.isFinite(rec[0]) && rec[0] >= REVIEW_WEIGHT_MIN && Number.isInteger(rec[1]) && rec[1] > 0 && effectiveWeight(rec) >= REVIEW_WEIGHT_MIN)
       .map(([key, rec]) => [key, [Math.min(REVIEW_WEIGHT_MAX, Math.round(rec[0] * 100) / 100), rec[1]]])
       .sort((a, b) => b[1][0] - a[1][0]) // bei zu vielen Einträgen die stärksten behalten
       .slice(0, maxKeysPerScope);
-    if (clean.length) out[scope] = Object.fromEntries(clean);
+    if (!clean.length) return;
+    let peak = 0;
+    let newestDay = 0;
+    clean.forEach(([, rec]) => {
+      const eff = effectiveWeight(rec);
+      if (eff > peak) peak = eff;
+      if (rec[1] > newestDay) newestDay = rec[1];
+    });
+    scopes.push({ scope, clean, peak, newestDay });
   });
+  // Bei Überlauf die aktuell wichtigsten Scopes behalten (höchstes wirksames Gewicht, dann jüngster Tag)
+  const kept = scopes.length > REVIEW_WEIGHTS_MAX_SCOPES
+    ? scopes.slice().sort((a, b) => (b.peak - a.peak) || (b.newestDay - a.newestDay)).slice(0, REVIEW_WEIGHTS_MAX_SCOPES)
+    : scopes;
+  const out = {};
+  kept.forEach(({ scope, clean }) => { out[scope] = Object.fromEntries(clean); });
   return out;
 }
 
@@ -2563,10 +2710,15 @@ const PRACTICE_PITCH_CLASS_VALUES = Array.from({ length: 12 }, (_, pc) => String
 
 // Akkordübungen mit wählbarem Grundton (state.settings.chordRoot, Standard "0" = C)
 const CHORD_ROOT_MODES = Object.freeze(["jazz-voicings", "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion"]);
+const RHYTHM_DICTATION_GUIDED_MODES = Object.freeze(["rhythm-dictation", "notation-rhythm-entry", "notation-melody-dictation"]);
+const EXERCISE_CONFIG_ALLOWED_KEY_MODES = Object.freeze(["fixed", "easy", "all"]);
+const EXERCISE_CONFIG_ALLOWED_TIME_SIGS = Object.freeze(["4/4", "3/4", "6/8", "odd", "random"]);
 
 // Optionen: Liste = erlaubte Werte, "bool" = Wahrheitswert, RegExp = Format (Feinprüfung später)
 const PRACTICE_OPTION_RULES = {
   cadencePos: ["last", "random"],
+  keyMode: EXERCISE_CONFIG_ALLOWED_KEY_MODES,
+  timeSig: EXERCISE_CONFIG_ALLOWED_TIME_SIGS,
   intervalCustomRoot: ["random", ...PRACTICE_PITCH_CLASS_VALUES],
   intervalCustomScale: ["ionian", "aeolian", "harm_minor", "mel_minor", "dorian", "phrygian", "lydian", "mixolydian", "locrian", "chromatic"],
   intervalCustomScope: ["triad", "lower", "upper", "full"],
@@ -2589,7 +2741,8 @@ const PRACTICE_OPTION_RULES = {
   notationKeyMode: /^[A-Za-z0-9#_-]{1,24}$/,
   notationKeyTrainerClef: /^notation-[a-z]{3,10}$/,
   singIntervalDirection: ["up", "down", "mixed"],
-  midiIntervalDirection: ["up", "down", "mixed"]
+  midiIntervalDirection: ["up", "down", "mixed"],
+  tabInstrument: ["", "guitar", "bass"]
 };
 
 function getPracticeValidModes() {
@@ -2631,8 +2784,8 @@ function sanitizePracticeProgress(raw) {
 // ---------- STAND PRO STUFE (profile.levelStats) ----------
 // Pro Übungsstufe (Schlüssel wie getExerciseNodeKey in js/categories.js, z. B. "interval-melodic:3",
 // "cadence:2:last"): [gelöst, jüngste Ergebnisse, tag, übungstage, sicher]. „Jüngste Ergebnisse“ sind die
-// bis zu 20 zuletzt gelösten Aufgaben als Bitfeld (Bit 0 = jüngste, 1 = auf Anhieb richtig); Tag = Tage seit
-// 1970 (UTC) der letzten Aufgabe; Übungstage = an wie vielen Tagen die Stufe geübt wurde; sicher = 0/1
+// bis zu 20 zuletzt gelösten Aufgaben als Bitfeld (Bit 0 = jüngste, 1 = auf Anhieb richtig); Tag = lokaler
+// Kalendertag (Tage seit 1970, getLocalCalendarDayIndex) der letzten Aufgabe; Übungstage = an wie vielen Tagen die Stufe geübt wurde; sicher = 0/1
 // (gemerkt, damit das Häkchen erst bei echtem Rückschritt wieder verschwindet, siehe js/categories.js).
 // Ältere Einträge mit nur 3 Werten gelten als 1 Übungstag, nicht sicher. Nur beim Üben.
 // Ab Schema 3 folgt der Auffrisch-Plan sicherer Stufen (js/categories.js, Wiederholen mit wachsenden Abständen):
@@ -2640,11 +2793,14 @@ function sanitizePracticeProgress(raw) {
 // fällig-tag = Tag (wie oben), ab dem die Stufe wieder dran ist, check-aufgaben = wie viele Aufgaben des
 // laufenden Auffrisch-Checks schon gelöst sind (ihre Ergebnisse stehen in den jüngsten Bits). Nicht sichere
 // Stufen tragen [0, 0, 0].
-// Intervalllesen ergänzt 3 Varianten × 8 Stufen × 5 Vorzeichengruppen.
-const LEVEL_STATS_MAX_ENTRIES = 270;
+// Platz für alle Stufen und Varianten (inkl. Notenlesen-Vorzeichengruppen und Melodie-Stile).
+const LEVEL_STATS_MAX_ENTRIES = 1000;
 const LEVEL_STATS_WINDOW = 20;
 const LEVEL_STATS_WINDOW_MASK = (1 << LEVEL_STATS_WINDOW) - 1;
 const LEVEL_STATS_SOLVED_MAX = 1000000;
+// Weiter zählt keine Stufe: 20 Aufgaben braucht das Häkchen, 75 der Klang vertrauter Intervalle
+// (INTERVAL_FAMILIAR_COUNT × 15 Intervalle der größten Stufe). Mehr wäre Nutzungsstatistik (js/practice-stats.js).
+const LEVEL_STATS_COUNT_GOAL = 75;
 const LEVEL_STATS_KEY_RE = /^[a-z0-9:-]{3,48}$/;
 const LEVEL_STATS_DAYS_MAX = 9999;
 // Auffrisch-Abstände in Tagen: nach dem Sicher-Werden 14 Tage, nach jedem bestandenen kurzen Check der nächste;
@@ -2689,14 +2845,14 @@ function sanitizeLevelStats(raw) {
       const days = Math.max(1, Math.min(LEVEL_STATS_DAYS_MAX, solved, rawDays));
       const mastered = rec[4] === 1 ? 1 : 0;
       return [key, [solved, bits, rec[2], days, mastered, ...sanitizeNodeRefreshFields(rec, mastered)]];
-    })
-    .sort((a, b) => b[1][2] - a[1][2]) // bei zu vielen Einträgen die zuletzt geübten behalten
-    .slice(0, LEVEL_STATS_MAX_ENTRIES);
+    });
+  if (clean.length > LEVEL_STATS_MAX_ENTRIES) {
+    // Sichere Stufen zuletzt verdrängen, damit lange Auffrisch-Abstände (90/180 Tage) erhalten bleiben
+    clean.sort((a, b) => (b[1][4] - a[1][4]) || (b[1][2] - a[1][2]));
+    clean.length = LEVEL_STATS_MAX_ENTRIES;
+  }
   return Object.fromEntries(clean);
 }
-
-const EXERCISE_CONFIG_ALLOWED_KEY_MODES = ["fixed", "easy", "all"];
-const EXERCISE_CONFIG_ALLOWED_TIME_SIGS = ["4/4", "3/4", "6/8", "odd", "random"];
 
 /**
  * Bereinigt eine vollständige Übungskonfiguration (Modus, Stufe, optionales Tempo & modusspezifische Optionen).
@@ -2799,6 +2955,9 @@ function sanitizeExerciseConfig(raw, options = {}) {
     if (raw.rhythmTapReadMode === true) out.rhythmTapReadMode = true;
     if (raw.rhythmTapClick === false) out.rhythmTapClick = false;
   }
+  if (RHYTHM_DICTATION_GUIDED_MODES.includes(mode) && raw.rhythmDictationGuided === true) {
+    out.rhythmDictationGuided = true;
+  }
 
   if (mode.startsWith("modes-")) {
     if (PRACTICE_OPTION_RULES.modesRoot.includes(raw.modesRoot) && raw.modesRoot !== "auto") {
@@ -2827,6 +2986,8 @@ function sanitizeExerciseConfig(raw, options = {}) {
   if (mode === "midi-interval" && PRACTICE_OPTION_RULES.midiIntervalDirection.includes(raw.midiIntervalDirection) && raw.midiIntervalDirection !== "up") {
     out.midiIntervalDirection = raw.midiIntervalDirection;
   }
+  // Gitarre ist der Standard und steht nicht dabei. So bleiben ältere Einträge und Links gültig.
+  if (hasTabInstrumentChoice(mode, out.level) && raw.tabInstrument === "bass") out.tabInstrument = "bass";
 
   return out;
 }
@@ -3037,10 +3198,12 @@ function sanitizeUserProfile(raw) {
     chordRootHintSeen: Boolean(raw.chordRootHintSeen),
     cadenceKeyHintSeen: Boolean(raw.cadenceKeyHintSeen),
     tuner: sanitizeTunerPrefs(raw.tuner),
+    fretboardTab: raw.fretboardTab === true,
     showAchievements: raw.showAchievements !== false,
     showProgressHints: raw.showProgressHints !== false,
     showCategoryDetails: raw.showCategoryDetails === true,
     showStageSticker: raw.showStageSticker !== false,
+    reduceTransparency: raw.reduceTransparency === true,
     // Tagesrunde: Kurz 6 / Normal 12 / Lang 21 Aufgaben (gleiche Werte wie DAILY_ROUND_LENGTHS in js/daily-round.js)
     dailyRoundLength: [6, 12, 21].includes(Number(raw.dailyRoundLength)) ? Number(raw.dailyRoundLength) : 12,
     weeklyGoalDays: sanitizeWeeklyGoalDays(raw.weeklyGoalDays),
@@ -3122,16 +3285,113 @@ function rescueReadableProfileFields(parsed) {
   return rescued;
 }
 
+// Merkt sich den zuletzt geladenen bzw. geschriebenen Profil-String dieses Tabs,
+// um gleichzeitige Änderungen aus einem anderen Tab nicht still zu überschreiben (B-19).
+let _lastPersistedProfileJson = null;
+
+function notePersistedProfileRaw(rawJson) {
+  _lastPersistedProfileJson = typeof rawJson === "string" ? rawJson : null;
+}
+
+function getLastPersistedProfileRaw() {
+  return _lastPersistedProfileJson;
+}
+
+/**
+ * Führt Fortschritte aus einem anderen Tab (remoteProfile) nicht-destruktiv mit dem lokalen
+ * Stand (localProfile) zusammen, damit paralleles Üben in zwei Tabs keinen Fortschritt verliert.
+ */
+function mergeExternalProfileChanges(localProfile, remoteProfile) {
+  if (!localProfile || !remoteProfile || typeof remoteProfile !== "object") return localProfile;
+  const merged = sanitizeUserProfile(localProfile);
+  const remote = sanitizeUserProfile(remoteProfile);
+
+  // 1) Stufen-Fortschritt: fehlende oder deutlich weiter fortgeschrittene / sicherere Stufen retten
+  const localStats = merged.levelStats || {};
+  const remoteStats = remote.levelStats || {};
+  for (const [key, rRec] of Object.entries(remoteStats)) {
+    const lRec = localStats[key];
+    if (!lRec) {
+      localStats[key] = rRec.slice();
+    } else {
+      const rBetter = (rRec[4] > lRec[4])
+        || (rRec[4] === lRec[4] && (rRec[2] > lRec[2] || (rRec[2] === lRec[2] && rRec[0] > lRec[0])));
+      if (rBetter) localStats[key] = rRec.slice();
+    }
+  }
+  merged.levelStats = sanitizeLevelStats(localStats);
+
+  // 2) Meilensteine & Tageswerte (Vereinigungsmenge bzw. Maximum je Tag)
+  const lAch = merged.achievements || { unlocked: {}, stats: {} };
+  const rAch = remote.achievements || { unlocked: {}, stats: {} };
+  const unlocked = { ...(rAch.unlocked || {}), ...(lAch.unlocked || {}) };
+  for (const [id, rVal] of Object.entries(rAch.unlocked || {})) {
+    const lVal = lAch.unlocked?.[id];
+    if (lVal && rVal && typeof lVal === "number" && typeof rVal === "number") {
+      unlocked[id] = Math.min(lVal, rVal);
+    }
+  }
+  const lAStats = lAch.stats || {};
+  const rAStats = rAch.stats || {};
+  const daySet = new Set([
+    ...(Array.isArray(lAStats.practiceDays) ? lAStats.practiceDays : []),
+    ...(Array.isArray(rAStats.practiceDays) ? rAStats.practiceDays : [])
+  ]);
+  const mergeDayMap = (a, b) => {
+    const out = { ...(b || {}), ...(a || {}) };
+    for (const [k, v] of Object.entries(b || {})) {
+      if (Number.isFinite(v)) out[k] = Math.max(Number(out[k]) || 0, v);
+    }
+    return out;
+  };
+  merged.achievements = typeof sanitizeAchievementsData === "function"
+    ? sanitizeAchievementsData({
+        ...lAch,
+        unlocked,
+        stats: {
+          ...rAStats,
+          ...lAStats,
+          practiceDays: Array.from(daySet).sort(),
+          practiceDayCounts: mergeDayMap(lAStats.practiceDayCounts, rAStats.practiceDayCounts),
+          practiceDaySeconds: mergeDayMap(lAStats.practiceDaySeconds, rAStats.practiceDaySeconds),
+          totalSolved: Math.max(Number(lAStats.totalSolved) || 0, Number(rAStats.totalSolved) || 0),
+          bestPracticeDaySeconds: Math.max(Number(lAStats.bestPracticeDaySeconds) || 0, Number(rAStats.bestPracticeDaySeconds) || 0)
+        }
+      })
+    : lAch;
+
+  // 3) Prüfungsverlauf (fehlende Prüfungs-IDs erhalten)
+  const seenExamIds = new Set((merged.examHistory || []).map(e => e?.id).filter(Boolean));
+  const extraExams = (remote.examHistory || []).filter(e => e?.id && !seenExamIds.has(e.id));
+  if (extraExams.length) {
+    merged.examHistory = sanitizeExamHistoryArray([...(merged.examHistory || []), ...extraExams]);
+  }
+
+  // 4) Gesehene Tutorials (Vereinigungsmenge)
+  if (Array.isArray(remote.seenTutorials) && remote.seenTutorials.length) {
+    merged.seenTutorials = Array.from(new Set([...(remote.seenTutorials || []), ...(merged.seenTutorials || [])])).slice(-SEEN_TUTORIALS_MAX);
+  }
+
+  return merged;
+}
+
 function loadUserProfile() {
   let parsed = null;
   try {
-    if (typeof localStorage === "undefined") return createDefaultProfile();
+    if (typeof localStorage === "undefined") {
+      _lastPersistedProfileJson = null;
+      return createDefaultProfile();
+    }
     const raw = localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY);
     if (raw) {
       parsed = JSON.parse(raw);
-      return readStoredUserProfile(parsed);
+      const loaded = readStoredUserProfile(parsed);
+      _lastPersistedProfileJson = raw;
+      return loaded;
     }
+    _lastPersistedProfileJson = null;
   } catch (_err) {
+    _lastPersistedProfileJson = null;
     _profileDamageFound = true;
     _profileRescuePending = true;
     keepProfileRescueCopy();
@@ -3184,11 +3444,26 @@ function saveUserProfile(profile, options = null) {
   let sanitized = null;
   try {
     if (typeof localStorage === "undefined") return false;
-    const built = buildPersistedUserProfile(profile);
+    let sourceProfile = profile;
+    if (!options?.forceOverwrite && _lastPersistedProfileJson !== null) {
+      const currentRaw = localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY);
+      if (currentRaw && currentRaw !== _lastPersistedProfileJson) {
+        try {
+          const remoteProfile = readStoredUserProfile(JSON.parse(currentRaw));
+          sourceProfile = mergeExternalProfileChanges(profile, remoteProfile);
+        } catch (_mergeErr) {}
+      }
+    }
+    const built = buildPersistedUserProfile(sourceProfile);
     sanitized = built.sanitized;
     // Ein beschädigter alter Stand wird erst ersetzt, wenn seine Kopie sicher liegt
     if (!keepProfileRescueCopy()) throw new Error("profile copy missing");
-    localStorage.setItem(PERSONAL_PROFILE_STORAGE_KEY, JSON.stringify(built.persisted));
+    const serialized = JSON.stringify(built.persisted);
+    localStorage.setItem(PERSONAL_PROFILE_STORAGE_KEY, serialized);
+    _lastPersistedProfileJson = serialized;
+    if (sourceProfile !== profile && profile && typeof profile === "object") {
+      Object.assign(profile, sanitized);
+    }
   } catch (_err) {
     if (!options?.silent) notifyStorageSaveFailed();
     return false;
@@ -3254,7 +3529,7 @@ function getCategoryTitle(categoryKey) {
     interval: tr("Intervalle", "Intervals"),
     chords: tr("Akkorde", "Chords"),
     melody: tr("Melodien", "Melodies"),
-    solfege: "Solfège",
+    solfege: tr("Solfège", "Solfège"),
     rhythm: tr("Rhythmus", "Rhythm"),
     notation: tr("Notation", "Notation"),
     production: tr("Produktion", "Production"),

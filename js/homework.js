@@ -415,8 +415,8 @@ function renderQrCodeSvg(text, options = {}) {
 
 // ---------- 2. HAUSAUFGABEN-DATENFORMAT & URL-ENCODING ----------
 
-const HOMEWORK_ALLOWED_KEY_MODES = ["fixed", "easy", "all"];
-const HOMEWORK_ALLOWED_TIME_SIGS = ["4/4", "3/4", "6/8", "odd", "random"];
+const HOMEWORK_ALLOWED_KEY_MODES = EXERCISE_CONFIG_ALLOWED_KEY_MODES;
+const HOMEWORK_ALLOWED_TIME_SIGS = EXERCISE_CONFIG_ALLOWED_TIME_SIGS;
 
 let _pendingHomeworkFromUrl = null;
 let _activeHomeworkShareData = null;
@@ -444,6 +444,8 @@ function sanitizeHomeworkTitle(raw) {
 
 function sanitizeHomeworkPayload(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  // Geteilte Einstellungen (#set=…, js/settings-share.js) nutzen Teilen-Fenster, QR-Code und Link-Erkennung mit
+  if (isSharedSettingsPayload(raw)) return sanitizeSharedSettingsPayload(raw);
   if (isHomeworkPathPayload(raw)) {
     const path = getLearningPathById(raw.path);
     if (!path) return null;
@@ -457,133 +459,13 @@ function sanitizeHomeworkPayload(raw) {
     if (title) out.title = title;
     return out;
   }
-  const validModes = getPracticeValidModes();
-  const mode = typeof raw.mode === "string" && validModes.includes(raw.mode) ? raw.mode : null;
-  if (!mode) return null;
-
-  const validLevels = getHomeworkValidLevelsForMode(mode);
-  let level = validLevels[0] ?? 1;
-  if (mode === "melody") {
-    const mr = raw.melodyRange || raw.level;
-    level = validLevels.includes(mr) ? mr : "do-fa";
-  } else if (mode === "interval-custom") {
-    level = 1;
-  } else {
-    const parsed = parseInt(raw.level, 10);
-    level = validLevels.includes(parsed) ? parsed : (validLevels[0] ?? 1);
-  }
-
-  const out = { mode, level };
-
-  // Auf 32 UTF-16-Einheiten kürzen, ohne ein Emoji zu halbieren (Mix-Titel dürfen 36 lang sein; ein halbes
-  // Ersatzzeichen-Paar würde im geteilten Link zu „�“)
+  // Gemeinsame Prüfung aller Übungsoptionen in js/catalogs.js (einzige Quelle für Hausaufgaben, Mixe & gemerkte Übungen)
+  const clean = sanitizeExerciseConfig(raw);
+  if (!clean) return null;
+  if (!clean.bpm) delete clean.bpm;
   const title = sanitizeHomeworkTitle(raw);
-  if (title) out.title = title;
-
-  const bpm = parseInt(raw.bpm, 10);
-  if (homeworkModeSupportsBpm(mode) && Number.isFinite(bpm) && bpm >= 55 && bpm <= 160) {
-    out.bpm = bpm;
-  }
-
-  if (isCadenceEndingMode(mode)) {
-    if (HOMEWORK_ALLOWED_KEY_MODES.includes(raw.keyMode) && raw.keyMode !== "fixed") {
-      out.keyMode = raw.keyMode;
-    }
-  }
-
-  if (isCadenceMode(mode)) {
-    if (raw.cadencePos === "random") out.cadencePos = "random";
-    if (HOMEWORK_ALLOWED_KEY_MODES.includes(raw.keyMode) && raw.keyMode !== "fixed") {
-      out.keyMode = raw.keyMode;
-    }
-    if (HOMEWORK_ALLOWED_TIME_SIGS.includes(raw.timeSignature) && raw.timeSignature !== "4/4") {
-      out.timeSignature = raw.timeSignature;
-    }
-  }
-
-  if (mode === "interval-melodic" || mode === "interval-melodic-down" || mode === "interval-custom") {
-    if (raw.intervalMelodicThenHarmonic === true) out.intervalMelodicThenHarmonic = true;
-  }
-
-  if (mode === "interval-custom") {
-    if (PRACTICE_OPTION_RULES.intervalCustomRoot.includes(raw.intervalCustomRoot)) {
-      out.intervalCustomRoot = raw.intervalCustomRoot;
-    }
-    if (PRACTICE_OPTION_RULES.intervalCustomScale.includes(raw.intervalCustomScale)) {
-      out.intervalCustomScale = raw.intervalCustomScale;
-    }
-    if (PRACTICE_OPTION_RULES.intervalCustomScope.includes(raw.intervalCustomScope)) {
-      out.intervalCustomScope = raw.intervalCustomScope;
-    }
-    if (Array.isArray(raw.intervalCustomPool)) {
-      const pool = Array.from(new Set(raw.intervalCustomPool
-        .filter(k => typeof k === "string" && /^[A-Za-z0-9]{2,4}$/.test(k))));
-      if (pool.length >= 2 && pool.length <= 8) out.intervalCustomPool = pool;
-    }
-  }
-
-  if (mode === "solfege" && level === 17) {
-    if (PRACTICE_OPTION_RULES.solfegeCustomKey.includes(raw.solfegeCustomKey)) {
-      out.solfegeCustomKey = raw.solfegeCustomKey;
-    }
-    if (PRACTICE_OPTION_RULES.solfegeCustomTonality.includes(raw.solfegeCustomTonality)) {
-      out.solfegeCustomTonality = raw.solfegeCustomTonality;
-    }
-    if (PRACTICE_OPTION_RULES.solfegeCustomRange.includes(raw.solfegeCustomRange)) {
-      out.solfegeCustomRange = raw.solfegeCustomRange;
-    }
-    if (PRACTICE_OPTION_RULES.solfegeCustomOctave.includes(raw.solfegeCustomOctave)) {
-      out.solfegeCustomOctave = raw.solfegeCustomOctave;
-    }
-  }
-
-  if (mode === "melody") {
-    out.melodyRange = level;
-    if (PRACTICE_OPTION_RULES.melodyKeyMode.includes(raw.melodyKeyMode) && raw.melodyKeyMode !== "fixed") {
-      out.melodyKeyMode = raw.melodyKeyMode;
-    }
-    if (PRACTICE_OPTION_RULES.melodyOctaveMode.includes(raw.melodyOctaveMode) && raw.melodyOctaveMode !== "single") {
-      out.melodyOctaveMode = raw.melodyOctaveMode;
-    }
-    if (PRACTICE_OPTION_RULES.melodyStyle.includes(raw.melodyStyle) && raw.melodyStyle !== "steady") {
-      out.melodyStyle = raw.melodyStyle;
-    }
-    if (typeof raw.melodyPulse === "boolean" && raw.melodyPulse === false) {
-      out.melodyPulse = false;
-    }
-  }
-
-  if (mode === "rhythm-tap") {
-    if (raw.rhythmTapReadMode === true) out.rhythmTapReadMode = true;
-    if (raw.rhythmTapClick === false) out.rhythmTapClick = false;
-  }
-
-  if (mode.startsWith("modes-")) {
-    if (PRACTICE_OPTION_RULES.modesRoot.includes(raw.modesRoot) && raw.modesRoot !== "auto") {
-      out.modesRoot = raw.modesRoot;
-    }
-    if (raw.modesRootPad === true) out.modesRootPad = true;
-  }
-
-  if (CHORD_ROOT_MODES.includes(mode) && PRACTICE_OPTION_RULES.chordRoot.includes(raw.chordRoot) && raw.chordRoot !== "0") {
-    out.chordRoot = raw.chordRoot;
-  }
-
-  if (isNotationStaffMode(mode) && raw.notationKeyMode) {
-    const nkm = typeof normalizeNotationKeyMode === "function"
-      ? normalizeNotationKeyMode(raw.notationKeyMode)
-      : "none";
-    if (nkm && nkm !== "none") out.notationKeyMode = nkm;
-  }
-
-  if (mode === "sing-interval" && PRACTICE_OPTION_RULES.singIntervalDirection.includes(raw.singIntervalDirection) && raw.singIntervalDirection !== "up") {
-    out.singIntervalDirection = raw.singIntervalDirection;
-  }
-  if (mode === "midi-interval" && PRACTICE_OPTION_RULES.midiIntervalDirection.includes(raw.midiIntervalDirection) && raw.midiIntervalDirection !== "up") {
-    out.midiIntervalDirection = raw.midiIntervalDirection;
-  }
-
-  return out;
+  if (title) clean.title = title;
+  return clean;
 }
 
 function buildHomeworkPayloadFromCurrentExercise() {
@@ -614,12 +496,14 @@ function buildHomeworkPayloadFromCurrentExercise() {
     melodyPulse: s.melodyPulse,
     rhythmTapReadMode: s.rhythmTapReadMode,
     rhythmTapClick: s.rhythmTapClick,
+    rhythmDictationGuided: Boolean(s.rhythmDictationGuided),
     modesRoot: s.modesRoot,
     modesRootPad: s.modesRootPad,
     chordRoot: s.chordRoot,
     notationKeyMode: isNotationStaffMode(mode) ? s.notationKeyMode : "none",
     singIntervalDirection: s.singIntervalDirection,
-    midiIntervalDirection: s.midiIntervalDirection
+    midiIntervalDirection: s.midiIntervalDirection,
+    tabInstrument: getTabInstrument()
   };
   return sanitizeHomeworkPayload(raw);
 }
@@ -650,6 +534,7 @@ function buildHomeworkPayloadFromSavedExercise(entry) {
 function encodeHomeworkHash(payload) {
   const clean = sanitizeHomeworkPayload(payload);
   if (!clean) return "";
+  if (isSharedSettingsPayload(clean)) return encodeSharedSettingsHash(clean);
   const params = new URLSearchParams();
   if (isHomeworkPathPayload(clean)) {
     params.set("path", clean.path);
@@ -682,12 +567,14 @@ function encodeHomeworkHash(payload) {
   if (clean.melodyPulse === false) params.set("mp", "0");
   if (clean.rhythmTapReadMode) params.set("rtr", "1");
   if (clean.rhythmTapClick === false) params.set("rtc", "0");
+  if (clean.rhythmDictationGuided) params.set("rdg", "1");
   if (clean.modesRoot) params.set("mr", clean.modesRoot);
   if (clean.modesRootPad) params.set("mpd", "1");
   if (clean.chordRoot) params.set("cr", clean.chordRoot);
   if (clean.notationKeyMode) params.set("nkm", clean.notationKeyMode);
   if (clean.singIntervalDirection) params.set("sdr", clean.singIntervalDirection);
   if (clean.midiIntervalDirection) params.set("mdr", clean.midiIntervalDirection);
+  if (clean.tabInstrument) params.set("ti", clean.tabInstrument);
   if (clean.title) params.set("t", clean.title);
   return `#hw=${params.toString()}`;
 }
@@ -712,13 +599,15 @@ function parseHomeworkHash(hashStr) {
     return sanitizeHomeworkPayload({ mode, level, bpm });
   }
 
-  if (!stripped.startsWith("hw=")) return null;
-  let query = stripped.slice(3);
+  const isSettings = stripped.startsWith("set=");
+  if (!isSettings && !stripped.startsWith("hw=")) return null;
+  let query = stripped.slice(isSettings ? 4 : 3);
   if (!query || query.length > 512) return null;
-  // Manche Messenger encodieren das gesamte Fragment nach #hw= einmal zusätzlich
+  // Manche Messenger encodieren das gesamte Fragment nach #hw= bzw. #set= einmal zusätzlich
   if (!query.includes("=") && /%3d/i.test(query)) {
     try { query = decodeURIComponent(query); } catch (_) { return null; }
   }
+  if (isSettings) return parseSharedSettingsQuery(query);
 
   let params;
   try {
@@ -760,12 +649,14 @@ function parseHomeworkHash(hashStr) {
     melodyPulse: params.has("mp") ? params.get("mp") !== "0" : undefined,
     rhythmTapReadMode: params.get("rtr") === "1" ? true : undefined,
     rhythmTapClick: params.has("rtc") ? params.get("rtc") !== "0" : undefined,
+    rhythmDictationGuided: params.get("rdg") === "1" ? true : undefined,
     modesRoot: params.get("mr") || undefined,
     modesRootPad: params.get("mpd") === "1" ? true : undefined,
     chordRoot: params.get("cr") || undefined,
     notationKeyMode: params.get("nkm") || undefined,
     singIntervalDirection: params.get("sdr") || undefined,
-    midiIntervalDirection: params.get("mdr") || undefined
+    midiIntervalDirection: params.get("mdr") || undefined,
+    tabInstrument: params.get("ti") || undefined
   };
   return sanitizeHomeworkPayload(candidate);
 }
@@ -830,10 +721,12 @@ function getHomeworkLevelDisplay(hw) {
 }
 
 function getHomeworkSummaryTitle(hw) {
+  if (isSharedSettingsPayload(hw)) return tr("Einstellungen für Lauscher", "Settings for Lauscher");
   return isHomeworkPathPayload(hw) ? getLearningPathById(hw.path).title() : getHomeworkModeDisplayName(hw.mode);
 }
 
 function formatHomeworkSummaryChips(hw) {
+  if (isSharedSettingsPayload(hw)) return formatSharedSettingsChips(hw);
   if (!hw) return [];
   if (isHomeworkPathPayload(hw)) {
     const path = getLearningPathById(hw.path);
@@ -887,6 +780,7 @@ function formatHomeworkSummaryChips(hw) {
   if (CHORD_ROOT_MODES.includes(hw.mode) && hw.chordRoot && hw.chordRoot !== "0") {
     chips.push(hw.chordRoot === "random" ? tr("Grundton: Zufall", "Root: Random") : tf("Grundton: {n}", "Root: {n}", { n: getHomeworkPitchClassName(hw.chordRoot) }));
   }
+  if (hw.tabInstrument === "bass") chips.push(tr("Bass", "Bass"));
   if (hw.intervalMelodicThenHarmonic) {
     chips.push(tr("Nacheinander + zusammen", "Melodic + harmonic"));
   }
@@ -914,7 +808,7 @@ function getHomeworkPitchClassName(pcStr) {
   const names = useGerman
     ? ["C", "Cis", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"]
     : ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
-  return names[pc];
+  return localizeGermanNoteName(names[pc]);
 }
 
 // Entdecker-Modus (inkl. Eltern-PIN): Hausaufgaben-Links dürfen nur Modi & Stufen starten, die dort freigegeben sind –
@@ -975,7 +869,7 @@ function saveHomeworkAsProfileMix(hw) {
 function clearHomeworkUrlHash() {
   if (typeof window === "undefined" || !window.location) return;
   const h = window.location.hash || "";
-  if (!h.startsWith("#hw=") && !h.startsWith("#mix=")) return;
+  if (!/^#(?:hw|mix|set)=/.test(h)) return;
   try {
     if (typeof window.history?.replaceState === "function") {
       const cleanUrl = `${window.location.pathname}${window.location.search}`;
@@ -1096,9 +990,9 @@ function syncHomeworkShareSaveButton(hw) {
   const btn = document.getElementById("homeworkShareSaveBtn");
   const labelEl = document.getElementById("homeworkShareSaveBtnLabel");
   if (!btn) return;
-  const isPath = isHomeworkPathPayload(hw);
-  btn.classList.toggle("hidden", isPath);
-  const alreadySaved = Boolean(!isPath && hw && typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(hw));
+  const canSave = !isHomeworkPathPayload(hw) && !isSharedSettingsPayload(hw);
+  btn.classList.toggle("hidden", !canSave);
+  const alreadySaved = Boolean(canSave && hw && typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(hw));
   btn.disabled = alreadySaved;
   btn.classList.toggle("is-saved", alreadySaved);
   const text = alreadySaved
@@ -1116,8 +1010,15 @@ function openHomeworkShareModal(payload = null) {
   setHomeworkShareInfoExpanded(false);
   syncHomeworkShareSaveButton(hw);
   const isPath = isHomeworkPathPayload(hw);
+  const isSettings = isSharedSettingsPayload(hw);
   const saveIntro = document.getElementById("homeworkShareSaveIntro");
-  if (saveIntro) saveIntro.classList.toggle("hidden", isPath);
+  if (saveIntro) saveIntro.classList.toggle("hidden", isPath || isSettings);
+  if (isSettings) {
+    const heading = document.getElementById("homeworkShareTitle");
+    const intro = document.getElementById("homeworkShareIntro");
+    if (heading) heading.textContent = getStaticI18nText("settings.shareTitle");
+    if (intro) intro.textContent = tr("Wer den QR-Code scannt oder den Link öffnet, sieht zuerst, was sich ändert, und entscheidet dann selbst. Name, Übungsstand und Ergebnisse stecken nicht im Link. Ist Lauscher als App installiert, lässt sich der Link dort unter Einstellungen → „Link einfügen“ einsetzen.", "Anyone who scans the QR code or opens the link first sees what will change and then decides. The link does not contain names, progress or results. If Lauscher is installed as an app, the link can be used there under Settings → “Paste link”.");
+  }
   if (isPath) {
     const heading = document.getElementById("homeworkShareTitle");
     const intro = document.getElementById("homeworkShareIntro");
@@ -1142,7 +1043,7 @@ function openHomeworkShareModal(payload = null) {
   }
   if (qrWrap) {
     const qrSvg = renderQrCodeSvg(url, {
-      ariaLabel: isPath ? tr("QR-Code für den Lernpfad", "QR code for the learning path") : isTeacherShareRole()
+      ariaLabel: isSettings ? tr("QR-Code für diese Einstellungen", "QR code for these settings") : isPath ? tr("QR-Code für den Lernpfad", "QR code for the learning path") : isTeacherShareRole()
         ? tr("QR-Code für diese Hausaufgabe", "QR code for this homework")
         : tr("QR-Code für diese Übung", "QR code for this exercise")
     });
@@ -1159,8 +1060,10 @@ function openHomeworkShareModal(payload = null) {
     shareBtn.classList.toggle("hidden", !canNativeShare);
   }
 
+  const prevModal = getOpenModalName();
   setModalVisibility("homeworkShare");
-  pushAppHistory("homeworkShare");
+  if (prevModal) replaceAppHistory("homeworkShare");
+  else pushAppHistory("homeworkShare");
 }
 
 function openHomeworkShareForLearningPath(pathId, stageNumber) {
@@ -1187,7 +1090,7 @@ async function copyHomeworkShareLink() {
   if (!url) return;
   const copied = typeof copyTextToClipboard === "function" ? await copyTextToClipboard(url) : false;
   if (copied) {
-    const toastMsg = isHomeworkPathPayload(_activeHomeworkShareData) ? tr("Lernpfad-Link kopiert", "Learning path link copied") : isTeacherShareRole()
+    const toastMsg = isSharedSettingsPayload(_activeHomeworkShareData) ? tr("Link kopiert", "Link copied") : isHomeworkPathPayload(_activeHomeworkShareData) ? tr("Lernpfad-Link kopiert", "Learning path link copied") : isTeacherShareRole()
       ? tr("Hausaufgaben-Link kopiert", "Homework link copied")
       : tr("Übungs-Link kopiert", "Exercise link copied");
     showAppToast(`✓ ${toastMsg}`, "success");
@@ -1204,10 +1107,11 @@ async function triggerHomeworkNativeShare() {
   const hw = _activeHomeworkShareData;
   const isPath = isHomeworkPathPayload(hw);
   const modeLabel = getHomeworkSummaryTitle(hw);
-  const title = isPath ? tr("Lauscher Lernpfad", "Lauscher Learning Path") : isTeacherShareRole()
+  const isSettings = isSharedSettingsPayload(hw);
+  const title = isSettings ? modeLabel : isPath ? tr("Lauscher Lernpfad", "Lauscher Learning Path") : isTeacherShareRole()
     ? tr("Lauscher Hausaufgabe", "Lauscher Homework")
     : tr("Lauscher Übung", "Lauscher Exercise");
-  const text = isPath ? [hw.title, modeLabel, ...formatHomeworkSummaryChips(hw)].filter(Boolean).join(" · ") : `${modeLabel} (${getHomeworkLevelDisplay(hw)})`;
+  const text = isSettings ? [hw.title, modeLabel].filter(Boolean).join(" · ") : isPath ? [hw.title, modeLabel, ...formatHomeworkSummaryChips(hw)].filter(Boolean).join(" · ") : `${modeLabel} (${getHomeworkLevelDisplay(hw)})`;
 
   const sharePlugin = typeof getCapacitorNativePlugin === "function" ? getCapacitorNativePlugin("Share") : null;
   try {
@@ -1225,7 +1129,10 @@ async function triggerHomeworkNativeShare() {
   await copyHomeworkShareLink();
 }
 
-function openHomeworkStartModal(hw) {
+function openHomeworkStartModal(hw, { fromUrl = false } = {}) {
+  if (isSharedSettingsPayload(hw)) return openSettingsReceiveModal(hw, { fromUrl });
+  // Schon beim Öffnen leeren: Beim Schließen führt „Zurück“ sonst auf die Adresse mit dem Link, und die Karte ginge wieder auf
+  if (fromUrl) clearHomeworkUrlHash();
   const clean = sanitizeHomeworkPayload(hw);
   if (!clean) return false;
   _activeHomeworkStartData = clean;
@@ -1281,8 +1188,10 @@ function openHomeworkStartModal(hw) {
       : ((typeof getStaticI18nText === "function" ? getStaticI18nText("homework.saveExerciseBtn") : "") || tr("Übung merken", "Save exercise"));
   }
 
+  const prevModal = getOpenModalName();
   setModalVisibility("homeworkStart");
-  pushAppHistory("homeworkStart");
+  if (prevModal) replaceAppHistory("homeworkStart");
+  else pushAppHistory("homeworkStart");
   return true;
 }
 
@@ -1301,7 +1210,20 @@ function consumePendingHomeworkIfAny() {
   if (!_pendingHomeworkFromUrl) return false;
   const hw = _pendingHomeworkFromUrl;
   _pendingHomeworkFromUrl = null;
-  return openHomeworkStartModal(hw);
+  return openHomeworkStartModal(hw, { fromUrl: true });
+}
+
+/** Eingefügter Übungs-Link im Willkommens-Assistenten: Die Karte erscheint nach dem Einrichten. */
+function keepHomeworkForLater(hw) {
+  _pendingHomeworkFromUrl = hw;
+}
+
+/** Geteilte Einstellungen aus dem Link für den Willkommens-Assistenten (Übungen bleiben bis zum Ende liegen). */
+function takePendingSharedSettings() {
+  if (!isSharedSettingsPayload(_pendingHomeworkFromUrl)) return null;
+  const payload = _pendingHomeworkFromUrl;
+  _pendingHomeworkFromUrl = null;
+  return payload;
 }
 
 function hasPendingHomeworkFromUrl() {
@@ -1310,6 +1232,7 @@ function hasPendingHomeworkFromUrl() {
 
 function initHomeworkControls() {
   syncHomeworkRoleCopy();
+  initSettingsShareControls();
   document.getElementById("shareHomeworkHeaderBtn")?.addEventListener("click", () => {
     openHomeworkShareModal();
   });
@@ -1398,7 +1321,7 @@ function initHomeworkControls() {
   if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
     window.addEventListener("hashchange", () => {
       const hw = parseHomeworkHash(window.location.hash);
-      if (hw) openHomeworkStartModal(hw);
+      if (hw) openHomeworkStartModal(hw, { fromUrl: true });
     });
   }
 }

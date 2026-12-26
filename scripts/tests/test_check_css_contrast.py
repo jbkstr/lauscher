@@ -40,6 +40,13 @@ class ContrastTest(unittest.TestCase):
         for key in (".a:not(:disabled):hover", ".ach-card.is-locked .x", ".tv-voice-btn.is-muted"):
             self.assertFalse(contrast.is_disabled(key), key)
 
+    def test_theme_prefix_applies_to_its_family_only(self):
+        info = contrast.sel_info(':root[data-theme^="cvd-"][data-appearance="dark"] .k')
+        self.assertTrue(info.applies("cvd-tritan", "dark"))
+        self.assertFalse(info.applies("cvd-tritan", "light"))
+        self.assertFalse(info.applies("waldlichtung", "dark"))
+        self.assertEqual(info.key, ".k")
+
     def test_state_inherits_in_cascade_order(self):
         css = """
         .k { color: #222222; background: #ffffff; }

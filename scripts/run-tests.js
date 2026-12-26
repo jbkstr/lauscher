@@ -237,6 +237,15 @@ runTest("Notation & Akkorde: MIDI-Namen, deutsches H/B, Hilfslinien & Umkehrunge
   appState.settings.language = "de";
   assert.equal(sb.midiToGermanNote(71, false), "H4");
   assert.equal(sb.midiToGermanNote(70, true), "B4");
+  // Norwegisch und Schwedisch: H/B wie im Deutschen, Endungen mit Doppel-s
+  for (const lang of ["no", "sv"]) {
+    appState.settings.language = lang;
+    assert.equal(sb.midiToGermanNote(71, false), "H4");
+    assert.equal(sb.midiToGermanNote(70, true), "B4");
+    assert.equal(sb.midiToGermanNote(66, false), "Fiss4");
+    assert.equal(sb.midiToGermanNote(63, true), "Ess4");
+  }
+  appState.settings.language = "de";
 
   assert.deepEqual(Array.from(sb.getLedgerLinesForStep(0)), []);
   assert.deepEqual(Array.from(sb.getLedgerLinesForStep(-2)), [-2]);
@@ -915,7 +924,7 @@ runTest("Profil-Rolle: Entkopplung, Sanitization, i18n & rollenabhängige Teilen
   assert.equal(sb.sanitizeUserProfile({ role: "ungueltig" }).role, "self");
   assert.equal(sb.sanitizeUserProfile({}).role, "self");
 
-  // Alle Rollen haben Übersetzungen in allen 10 Sprachen
+  // Alle Rollen haben Übersetzungen in allen 12 Sprachen
   const langs = getLex("VALID_LANGUAGES");
   langs.forEach(lang => {
     st.settings.language = lang;
@@ -1081,12 +1090,11 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
   assert.equal(sb.jsWeekdayToCapacitorWeekday(6), 7);
   assert.equal(sb.jsWeekdayToCapacitorWeekday(7), null);
 
-  // Payload-Bau mit konkreten Terminen (IDs ab 7101, schedule.at)
+  // Payload-Bau mit konkreten Terminen (IDs ab 7101, schedule.at). Inhalte prüft scripts/tests/reminders.test.js
   const fixedNow = new Date(2026, 11, 7, 15, 0, 0, 0); // Montag, 07.12.2026, 15:00 lokal
   const list = sb.buildLocalReminderNotifications(
     { enabled: true, days: [0, 3, 6], time: "19:15" },
-    "Test-Text",
-    { nowDate: fixedNow }
+    sb.getCurrentReminderContext(fixedNow)
   );
   assert.ok(list.length >= 6 && list.length <= 21);
   assert.deepEqual([...list.slice(0, 3).map(n => n.id)], [7101, 7102, 7103]);
@@ -1094,10 +1102,9 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
   assert.equal(list[0].schedule.at.getHours(), 19);
   assert.equal(list[0].schedule.at.getMinutes(), 15);
   assert.equal(list[0].schedule.allowWhileIdle, true);
-  assert.equal(list[0].body, "Test-Text");
 
   // Deaktiviert -> leere Liste
-  assert.equal(sb.buildLocalReminderNotifications({ enabled: false, days: [1, 3], time: "18:30" }, "Test").length, 0);
+  assert.equal(sb.buildLocalReminderNotifications({ enabled: false, days: [1, 3], time: "18:30" }).length, 0);
 
   // In-App-Zeitauswahl: Stepper mit Überlauf & 5-Minuten-Raster
   assert.equal(typeof sb.stepReminderTime, "function");
@@ -1109,112 +1116,6 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
   assert.equal(sb.stepReminderTime("18:00", "minute", -5), "18:55");
   assert.equal(sb.stepReminderTime("18:32", "minute", 5), "18:35");
   assert.equal(sb.stepReminderTime("18:32", "minute", -5), "18:30");
-
-  // Abwechslungsreiche & standabhängige Benachrichtigungen (jeder geplante Tag ein eigener Text)
-  assert.equal(typeof sb.buildLocalReminderMessageCandidates, "function");
-  const cands = sb.buildLocalReminderMessageCandidates({
-    topicLabel: "Intervalle",
-    trickyPair: "kl. Sexte ↔ gr. Sexte",
-    hasWeeklyGoal: true,
-    rotationOffset: 0
-  });
-  assert.ok(cands.length >= 9);
-  assert.ok(cands.some(t => t.includes("Intervalle")));
-  assert.ok(cands.some(t => t.includes("kl. Sexte ↔ gr. Sexte")));
-  const multiDay = sb.buildLocalReminderNotifications(
-    { enabled: true, days: [1, 3, 5, 6], time: "18:30" },
-    cands,
-    { nowDate: fixedNow }
-  );
-  assert.equal(new Set(multiDay.slice(0, 4).map(n => n.body)).size, 4, "Die nächsten 4 Termine sollen unterschiedliche Texte erhalten");
-
-  // Kopplung an Übungs-Tracking: heute geübt -> heute überspringen, morgen „gestern fleißig geübt“, danach Fortschritt & Pause
-  const prevProfile = appState.profile;
-  try {
-    appState.profile = sb.createDefaultProfile();
-    appState.profile.name = "Mira";
-    appState.profile.hasPracticed = true;
-    appState.profile.weeklyGoalDays = 4;
-    appState.profile.practice = { mode: "interval-melodic" };
-    appState.profile.achievements.stats.solvedCount = 132;
-    appState.profile.achievements.stats.dailyRoundsCompleted = 5;
-    appState.profile.achievements.stats.practiceDays = ["2026-12-06", "2026-12-07"];
-    appState.profile.achievements.stats.practiceDayCounts = { "2026-12-06": 8, "2026-12-07": 14 };
-    appState.profile.achievements.stats.practiceDayLog = {
-      "2026-12-07": { modes: { "interval-melodic": [14, 12] }, dailyRound: true }
-    };
-    appState.profile.levelStats = {
-      "interval-melodic:1": [24, 0xfffff, sb.getLevelStatsDay(fixedNow.getTime()), 3, 1, 0, sb.getLevelStatsDay(fixedNow.getTime()) + 14, 0],
-      "chord-arp-up:1": [22, 0xfffff, sb.getLevelStatsDay(fixedNow.getTime()), 2, 1, 0, sb.getLevelStatsDay(fixedNow.getTime()) + 14, 0]
-    };
-
-    const ctx = sb.getCurrentReminderContext(fixedNow);
-    assert.equal(ctx.practicedToday, true);
-    assert.equal(ctx.lastPracticeDay, "2026-12-07");
-    assert.equal(ctx.lastPracticeWasIntense, true);
-    assert.equal(ctx.recentDayStreak, 2);
-    assert.equal(ctx.masteredLevelsCount, 2);
-    assert.equal(ctx.weekDone, 1, "Montag 07.12.2026 ist Tag 1 der neuen Kalenderwoche (DE: Wochenstart Montag)");
-
-    const planned = sb.buildLocalReminderNotifications(
-      { enabled: true, days: [1, 2, 4, 6], time: "18:30" },
-      ctx,
-      { nowDate: fixedNow }
-    );
-    assert.ok(planned.length >= 8);
-    // Montag 18:30 (heute) wurde übersprungen -> erster Termin ist Dienstag 08.12.2026
-    assert.equal(planned[0].schedule.at.getDate(), 8, "Wenn heute schon geübt wurde, muss der heutige Termin übersprungen werden");
-    assert.ok(
-      /gestern|Tage am Stück|Übungstage in Folge/i.test(planned[0].body),
-      `Morgen-Nachricht nach fleißigem Üben muss an gestern/Serie anknüpfen, war: ${planned[0].body}`
-    );
-    // Donnerstag (3 Tage später) darf NICHT fälschlich „gestern“ sagen
-    assert.equal(/gestern/i.test(planned[1].body), false, `3 Tage später darf kein „gestern“ stehen, war: ${planned[1].body}`);
-    // Hin und wieder Fortschrittshinweis (Wochenziel, sichere Stufen, gelöste Aufgaben, Tagesrunden)
-    assert.ok(
-      planned.some(n => /Wochenziel|Stufen sicher|Mehr als 100|Tagesrunden/i.test(n.body)),
-      "Geplante Erinnerungen müssen hin und wieder auf den eigenen Fortschritt hinweisen"
-    );
-    // Keine zwei identischen Nachrichten direkt hintereinander
-    for (let i = 1; i < planned.length; i++) {
-      assert.notEqual(planned[i].body, planned[i - 1].body, `Keine direkten Wiederholungen an Slot ${i}`);
-    }
-    // Name wird gelegentlich, aber nicht bei jeder einzelnen Nachricht eingebaut
-    const namedCount = planned.filter(n => n.body.includes("Mira")).length;
-    assert.ok(namedCount > 0 && namedCount < planned.length, `Name soll gelegentlich vorkommen (${namedCount}/${planned.length})`);
-
-    // Wochenziel bereits erreicht -> feiert statt „noch ein Baustein“ in derselben Woche
-    const reachedMsgs = sb.buildReminderProgressMessages(
-      { hintsOn: true, weeklyGoal: 3, weekDone: 3 },
-      { sameCalendarWeek: true }
-    );
-    assert.ok(reachedMsgs.some(m => /schon geschafft/i.test(m)));
-
-    // Fortschrittshinweise aus -> keine Stufen-/Wochenziel-/Knifflig-Hinweise
-    appState.profile.showProgressHints = false;
-    const noHintCtx = sb.getCurrentReminderContext(fixedNow);
-    assert.equal(noHintCtx.weeklyGoal, 0);
-    assert.equal(noHintCtx.masteredLevelsCount, 0);
-    assert.equal(noHintCtx.trickyPair, "");
-
-    // Noch nie geübt -> einladende Erststart-Nachricht
-    appState.profile = sb.createDefaultProfile();
-    const freshCtx = sb.getCurrentReminderContext(fixedNow);
-    const freshPlanned = sb.buildLocalReminderNotifications(
-      { enabled: true, days: [1, 3, 5], time: "18:30" },
-      freshCtx,
-      { nowDate: fixedNow }
-    );
-    assert.equal(freshPlanned[0].schedule.at.getDate(), 7, "Ohne heutige Übung bleibt der heutige Termin aktiv");
-    assert.ok(/erste|ersten|Waschbär-Ohren/i.test(freshPlanned[0].body), `Erststart-Text erwartet, war: ${freshPlanned[0].body}`);
-
-    // Längere Pause (8 Tage) -> druckfreies, warmes Wiederhören
-    const pauseMsgs = sb.buildReminderRecencyMessages({ hasPracticed: true, topicLabel: "Akkorde" }, 8);
-    assert.ok(pauseMsgs.some(m => /Waschbär-Ohren|längeren Pause|Kein Punktestand/i.test(m)));
-    assert.equal(pauseMsgs.some(m => /gestern/i.test(m)), false);
-  } finally {
-    appState.profile = prevProfile;
-  }
 
   // Onboarding: Erinnerungs-Schritt nur sichtbar, wenn LocalNotifications-Plugin vorhanden ist
   assert.equal(typeof sb.getActiveWelcomeWizardSteps, "function");
@@ -1415,24 +1316,26 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   vm.runInContext(swCode, swCtx);
 
   const precacheUrls = vm.runInContext("PRECACHE_URLS", swCtx);
+  const precacheKeys = vm.runInContext("PRECACHE_KEYS", swCtx);
   const runtimeKeys = vm.runInContext("RUNTIME_CACHE_KEYS", swCtx);
 
-  // Core-Shell enthält Startdateien, aber KEINE großen Lazy-/Sample-/Sprach-Bundles
+  // Core-Shell enthält Startdateien (hash-versioniert für Delta-Updates), aber KEINE großen Lazy-/Sample-/Sprach-/Wissens-Bundles
   assert.ok(precacheUrls.includes("./index.html"), "index.html muss im Core-Precache sein");
+  assert.ok(!precacheUrls.includes("./"), "./ darf nicht doppelt neben ./index.html precacht werden");
+  assert.ok(typeof precacheKeys["./index.html"] === "string" && precacheKeys["./index.html"].includes("?h="), "index.html braucht einen Inhalts-Hash im Precache");
   assert.ok(precacheUrls.includes("./samples/mascot-bundle.js"), "Standard-Maskottchen muss im Core-Precache sein");
   for (const file of [...stylesheetPaths(ROOT), "css/icons/app-icon.jpg"]) {
     assert.ok(precacheUrls.includes("./" + file), `${file} fehlt im Core-Precache`);
   }
   assert.ok(precacheUrls.includes("./css/fonts/LauscherSans/LauscherSans-Regular.woff2"), "Aktive Schrift Regular muss im Core-Precache sein");
   assert.ok(precacheUrls.includes("./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2"), "Überschriften-Schrift Display muss im Core-Precache sein");
-  for (const lang of ["de", "en"]) {
-    assert.ok(precacheUrls.includes(`./knowledge/dist/knowledge-${lang}.js`), `Wissen ${lang} fehlt im Core-Precache`);
-  }
   for (const lazyRel of [
+    "./legal.js",
     "./samples/piano-bundle.js",
     "./samples/mascot-hd-bundle.js",
     "./samples/mascot-metal-bundle.js",
-    ...["fr", "es", "it", "pl", "tr", "uk", "ur", "ar"].map(l => `./knowledge/dist/knowledge-${l}.js`),
+    "./samples/mascot-metal-hd-bundle.js",
+    ...["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"].map(l => `./knowledge/dist/knowledge-${l}.js`),
     "./css/fonts/LauscherSans/LauscherSans-Italic.woff2"
   ]) {
     assert.ok(!precacheUrls.includes(lazyRel), `${lazyRel} darf nicht im blockierenden Core-Precache liegen`);
@@ -1444,6 +1347,24 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   listeners.install({ waitUntil(p) { installPromise = p; } });
   await installPromise;
   assert.equal(skipWaitingCalls, 0, "Bei offenen Tabs darf install kein skipWaiting() erzwingen");
+  const fetchesAfterInitialInstall = fetchCalls;
+  assert.equal(fetchesAfterInitialInstall, precacheUrls.length, "Erst-Install muss genau alle Core-Dateien laden");
+
+  // Delta-Update: erneutes Install bei unveränderten Hashes darf 0 Netz-Abrufe auslösen
+  let deltaInstallPromise = null;
+  listeners.install({ waitUntil(p) { deltaInstallPromise = p; } });
+  await deltaInstallPromise;
+  assert.equal(fetchCalls, fetchesAfterInitialInstall, "Delta-Precache darf unveränderte Core-Dateien nicht neu laden");
+
+  // Navigation auf "/" liefert gecachtes index.html ohne Netz-Abruf
+  let navResp = null;
+  listeners.fetch({
+    request: { method: "GET", mode: "navigate", url: "https://example.test/" },
+    respondWith(p) { navResp = p; }
+  });
+  const nr = await navResp;
+  assert.equal(nr.body, "resp:./index.html", "Navigation auf ./ muss gecachtes index.html liefern");
+  assert.equal(fetchCalls, fetchesAfterInitialInstall, "Navigation auf ./ darf aus dem Precache-Pool kommen");
 
   // Runtime-Cache: 1. Abruf lädt vom Netz & cacht unter Hash-Key; 2. Abruf kommt direkt aus dem Cache
   const beforeFetches = fetchCalls;
@@ -1473,15 +1394,15 @@ runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader 
   assert.ok(indexHtml.includes('<script src="i18n/dist/lang-de.js"></script>'), "lang-de.js muss synchron geladen werden");
   assert.ok(indexHtml.includes('<script src="i18n/dist/lang-en.js"></script>'), "lang-en.js muss synchron geladen werden");
   assert.ok(!indexHtml.includes('<script src="i18n/phrases-core.js"></script>'), "Ko-lokalisierte Quellen dürfen nicht mehr direkt in index.html geladen werden");
-  for (const lazyLang of ["fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+  for (const lazyLang of ["fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]) {
     assert.ok(
       indexHtml.includes(`data-lazy-i18n="${lazyLang}" data-lazy-src="i18n/dist/lang-${lazyLang}.js"`),
       `i18n/dist/lang-${lazyLang}.js muss als lazy Platzhalter in index.html stehen`
     );
   }
 
-  // Alle 10 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
-  for (const lang of ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+  // Alle 14 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
+  for (const lang of ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]) {
     assert.equal(sb.isI18nLanguageLoaded(lang), true, `Sprache ${lang} muss geladen sein`);
   }
 
@@ -1858,7 +1779,7 @@ runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhäng
 
   assert.equal(sb.getRhythmWheelDefaultLabelMode("de"), "words");
   assert.equal(sb.getRhythmWheelDefaultLabelMode("en"), "words");
-  for (const lang of ["fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+  for (const lang of ["fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]) {
     assert.equal(sb.getRhythmWheelDefaultLabelMode(lang), "takadimi", `Standard für ${lang} sollte takadimi sein`);
     const modes = [...sb.getRhythmWheelAvailableModes(lang)].map(m => m.id);
     assert.deepEqual(modes, ["takadimi", "count", "kodaly"]);
@@ -2054,7 +1975,7 @@ runTest("Wissensmodul Intonation: Renderer, direkter Übungs-Link & Entdecker-Mo
 });
 
 suite("onboarding");
-runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Auswahl", () => {
+runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache", () => {
   // Die Sprachwahl zeigt Mottos, bevor die Sprachpakete geladen sind – sie stehen deshalb in
   // APP_LANGUAGES und müssen exakt "app.tagline" aus i18n/static.js entsprechen.
   let staticSource = null;
@@ -2065,40 +1986,6 @@ runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Ausw
   Object.values(vm.runInContext("APP_LANGUAGES", sb)).filter((cfg) => cfg.available !== false && !cfg.placeholder).forEach((cfg) => {
     assert.equal(cfg.tagline, staticSource["app.tagline"][cfg.code], `Motto für ${cfg.code} weicht von app.tagline ab`);
   });
-
-  // Lernpfad-Auswahl: Klick wählt, zweiter Klick wählt ab
-  const appState = getLex("state");
-  const prevProfile = JSON.parse(JSON.stringify(appState.profile));
-  const origSave = sb.saveUserProfile;
-  sb.saveUserProfile = () => {};
-  const listeners = {};
-  const fakeBtns = [];
-  const listEl = {
-    set innerHTML(html) {
-      fakeBtns.length = 0;
-      for (const m of html.matchAll(/data-welcome-path="([^"]+)"/g)) {
-        const id = m[1];
-        fakeBtns.push({ dataset: { welcomePath: id }, addEventListener: (_t, fn) => { listeners[id] = fn; } });
-      }
-    },
-    querySelectorAll: () => fakeBtns
-  };
-  const wrap = { classList: { toggle() {} } };
-  const origGet = sb.document.getElementById;
-  sb.document.getElementById = (id) => (id === "welcomePathList" ? listEl : id === "welcomePathWrap" ? wrap : origGet.call(sb.document, id));
-  try {
-    sb.setActiveLearningPathId("");
-    sb.renderWelcomePathChoices();
-    assert.equal(fakeBtns.length, sb.getAvailableLearningPaths().length);
-    listeners["songs-by-ear"]();
-    assert.equal(sb.getActiveLearningPath()?.id, "songs-by-ear");
-    listeners["songs-by-ear"]();
-    assert.equal(sb.getActiveLearningPath(), null);
-  } finally {
-    sb.document.getElementById = origGet;
-    sb.saveUserProfile = origSave;
-    appState.profile = prevProfile;
-  }
 });
 
 suite("exercise-ui");
@@ -2159,7 +2046,7 @@ runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprache
   assert.ok(rhythmHtml.includes("data-play-ensemble=\"ens-rhythm-section\""), "Rhythm Section muss ein Ensemble-Hörbeispiel enthalten");
 
   // Parität aller im Test geladenen Sprachpakete (ohne Laufzeit-Fallback).
-  for (const lang of ["en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+  for (const lang of ["en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]) {
     const data = getLex("LOCALIZED_KNOWLEDGE_BY_LANG")[lang].data;
     const rList = data.rhythmInstruments;
     assert.ok(Array.isArray(rList) && rList.length === rhythmDE.length, `rhythmInstruments Länge in ${lang} weicht ab`);
@@ -2185,7 +2072,7 @@ runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprache
 });
 
 suite("navigation");
-runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes", () => {
+runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Sprachpakete", () => {
   const iconPaths = getLex("LAUSCHER_ICON_PATHS");
   const requiredIcons = ["ui-help", "nav-home", "nav-tools", "nav-knowledge", "nav-space", "ui-volume", "ui-settings"];
   requiredIcons.forEach(id => {
@@ -2204,10 +2091,7 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes",
   assert.equal(typeof sb.closeAboutSubPane, "function", "closeAboutSubPane muss definiert sein");
 
   const quotesDE = getLex("LAUSCHEBAER_QUOTES");
-  const helpQuotesDE = quotesDE.filter(q => q && typeof q.text === "string" && q.text.includes("Über Lauscher") && q.text.includes("Hilfe"));
-  assert.ok(helpQuotesDE.length >= 4, `Mindestens 4 Hilfe-Heroquotes erwartet, gefunden: ${helpQuotesDE.length}`);
-
-  const langs = ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
+  const langs = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"];
   for (const lang of langs) {
     const packSrc = fs.readFileSync(path.join(ROOT, "i18n", "dist", `lang-${lang}.js`), "utf8");
     let captured = null;
@@ -2220,6 +2104,64 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes",
     assert.ok(captured.staticStrings["about.linkHelp"], `about.linkHelp fehlt in ${lang}`);
     assert.ok(captured.staticStrings["about.helpTitle"], `about.helpTitle fehlt in ${lang}`);
     assert.ok(captured.staticStrings["about.helpTipDesc"], `about.helpTipDesc fehlt in ${lang}`);
+  }
+});
+
+runTest("Startseite: passende Gedanken ohne Druck, Wiederholung oder fremde Übungsmodi", () => {
+  const st = getLex("state");
+  const quotes = getLex("LAUSCHEBAER_QUOTES");
+  const old = { currentQuoteIndex: st.currentQuoteIndex, heroQuoteContext: st.heroQuoteContext, heroQuoteRemaining: st.heroQuoteRemaining };
+  try {
+    assert.equal(new Set(quotes.map(q => q.id)).size, quotes.length);
+    assert.equal(new Set(quotes.map(q => q.text)).size, quotes.length);
+    for (const q of quotes) {
+      assert.ok(q.cat && q.text && !q.weight);
+      for (const mode of q.modes || []) assert.ok(sb.getExerciseModeSpec(mode), mode);
+    }
+    for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) {
+      assert.ok(quotes.some(q => q.modes?.includes(mode)), "Kein passender Gedanke für " + mode);
+    }
+    // Beim Neustart kann auch ein Modus mit nur einem Tipp anders beginnen.
+    const math = getLex("Math");
+    const random = math.random;
+    try {
+      for (const greeting of [false, true]) {
+        math.random = () => greeting ? 0.999 : 0;
+        st.heroQuoteContext = null;
+        st.currentQuoteIndex = -1;
+        sb.pickHeroQuote("notation-bass", false);
+        assert.equal(quotes[st.currentQuoteIndex].badge === "hero.welcome", greeting);
+        if (greeting) sb.pickHeroQuote("notation-bass", false, true);
+        assert.ok(quotes[st.currentQuoteIndex].modes.includes("notation-bass"));
+      }
+    } finally {
+      math.random = random;
+    }
+    st.heroQuoteContext = null;
+    sb.pickHeroQuote("interval-melodic", true);
+    assert.equal(quotes[st.currentQuoteIndex].badge, "hero.welcome");
+    sb.pickHeroQuote("interval-melodic", true, true);
+    assert.ok(quotes[st.currentQuoteIndex].modes.includes("interval-melodic"));
+    for (const mode of ["notation-bass", "rhythm-tap", "prod-eq-noise", "voice-listening", ""]) {
+      sb.pickHeroQuote(mode, false);
+      const first = st.currentQuoteIndex;
+      if (mode) assert.ok(quotes[first].modes.includes(mode));
+      sb.pickHeroQuote(mode, false);
+      assert.equal(st.currentQuoteIndex, first, "Erneutes Rendern behält den Gedanken");
+      const seen = new Set([first]);
+      const pool = sb.getHeroQuotePool(mode);
+      for (let i = 1; i < pool.length; i++) {
+        sb.pickHeroQuote(mode, false, true);
+        seen.add(st.currentQuoteIndex);
+      }
+      assert.equal(seen.size, pool.length);
+      for (const i of seen) assert.ok(!quotes[i].modes || quotes[i].modes.includes(mode));
+      const last = st.currentQuoteIndex;
+      sb.pickHeroQuote(mode, false, true);
+      assert.notEqual(st.currentQuoteIndex, last);
+    }
+  } finally {
+    Object.assign(st, old);
   }
 });
 
@@ -2296,9 +2238,11 @@ runTest("Klang-Labor (freeplay.js): Einzelton, Intervalle, Akkorde, Umkehrungen,
     assert.equal(sb.getFreeplayDegreeRole(2, "sus2"), "2");
     assert.equal(sb.getFreeplayDegreeRole(8, "aug"), "♯5");
 
-    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(60, false) }, { diatonic: 28, acc: 0 });
-    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, false) }, { diatonic: 31, acc: 1 });
-    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, true) }, { diatonic: 32, acc: -1 });
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(60, 0) }, { diatonic: 28, acc: 0 }, "C4");
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, 3) }, { diatonic: 31, acc: 1 }, "Fis4");
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, 4) }, { diatonic: 32, acc: -1 }, "Ges4");
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(71, 0) }, { diatonic: 35, acc: -1 }, "Ces5 klingt wie H4, steht aber eine Stufe höher");
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(69, 6) }, { diatonic: 34, acc: -2 }, "Heses4");
   } finally {
     st.profile.notation = prevNot;
     st.profile.language = prevLang;

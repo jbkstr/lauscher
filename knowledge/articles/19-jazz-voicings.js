@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Entendre les voicings de jazz",
     "es": "Escuchar voicings de jazz",
     "it": "Ascoltare i voicing jazz",
+    "nl": "Jazzvoicings horen",
+    "no": "Å høre jazzvoicinger",
     "pl": "Słyszenie voicingów jazzowych",
     "tr": "Caz voicinglerini duymak",
     "uk": "Слухати джазові войсінги",
     "ur": "جاز وائسنگز سننا",
-    "ar": "سماع توزيعات الجاز"
+    "ar": "سماع توزيعات الجاز",
+    sv: "Hör jazzvoicings",
+    el: "Άκου voicings της τζαζ"
   }),
   subtitle: text({
     "de": "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Comment la tierce et la septième façonnent le son et quand la quinte fait la différence",
     "es": "Cómo la tercera y la séptima moldean el sonido y cuándo importa la quinta",
     "it": "Come la terza e la settima plasmano il suono e quando conta la quinta",
+    "nl": "Hoe terts en septiem de klank bepalen en wanneer de kwint telt",
+    "no": "Hvordan ters og septim preger klangen og når kvinten avgjør",
     "pl": "Jak tercja i septyma kształtują brzmienie i kiedy decyduje kwinta",
     "tr": "Üçlü ve yedilinin tınıyı nasıl şekillendirdiği ve beşlinin ne zaman belirleyici olduğu",
     "uk": "Як терція і септима формують звучання та коли вирішальною є квінта",
     "ur": "تھرڈ اور سیونتھ آواز کو کیسے ڈھالتے ہیں اور ففتھ کب فیصلہ کن ہوتا ہے",
-    "ar": "كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق"
+    "ar": "كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق",
+    sv: "Hur tersen och septiman formar klangen och när kvinten spelar roll",
+    el: "Πώς η τρίτη και η εβδόμη πλάθουν τον ήχο και πότε μετράει η πέμπτη"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Harmonie jazz",
     "es": "Armonía de jazz",
     "it": "Armonia jazz",
+    "nl": "Jazzharmonie",
+    "no": "Jazzharmonikk",
     "pl": "Harmonia jazzowa",
     "tr": "Caz armonisi",
     "uk": "Джазова гармонія",
     "ur": "جاز ہارمونی",
-    "ar": "هارمونية الجاز"
+    "ar": "هارمونية الجاز",
+    sv: "Jazzharmonik",
+    el: "Αρμονία της τζαζ"
   }),
   render: articleBody(html({
     de: `
@@ -147,6 +159,48 @@ registerArticle({
         </div>
         <p>Per esercitarti ancora con maj9, 7♭9 e 7♯9, prova il livello 4 di «Accordi (simultanei)».</p>
       </div>`,
+    nl: `
+      <div class="article-body">
+        <h2>Eén akkoord, twee liggingen</h2>
+        <p class="article-lead">Een ligging (voicing) is de manier waarop de akkoordtonen over de stemmen zijn verdeeld. Luister twee keer naar C7. De grondtoon C blijft in de bas. Welke toon schuift omhoog?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 nauwe ligging</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 wijde ligging</button>
+          <p>De terts E springt een octaaf omhoog. Nu ligt de kleine septiem onder de terts. Deze noot heet internationaal B♭ (Bes) en in de Duitse notatie B.</p>
+        </div>
+        <h3>Wat je kunt weglaten</h3>
+        <p>Beide voorbeelden laten de kwint G weg. Boven de C hoor je aan de grote terts en de kleine septiem al dat het om C7 gaat. Verhoog je de septiem met een halve toon, dan ontstaat Cmaj7. Voeg je de grote none D toe, dan krijg je Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 zonder kwint</button>
+        <h3>Wanneer één halve toon het verschil maakt</h3>
+        <p>De volgende twee akkoorden hebben dezelfde grondtoon, kleine terts en kleine septiem. Let op de kwint G tussen de andere tonen. In het tweede voorbeeld zakt die een halve toon.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Pas die verminderde kwint maakt het halfverminderde akkoord hoorbaar.</p>
+        </div>
+        <p>Oefen maj9, 7♭9 en 7♯9 ook bij “Akkoorden (Gelijktijdig)” op niveau 4.</p>
+      </div>`,
+    no: `
+      <div class="article-body">
+        <h2>Én akkord, to leier</h2>
+        <p class="article-lead">En voicing er fordelingen av akkordtonene på stemmene. Hør på C7 to ganger. Grunntonen C blir værende i bassen. Hvilken tone vandrer oppover?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 tett</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 åpen</button>
+          <p>Tersen E hopper én oktav opp. Nå ligger den lille septimen under tersen. Den heter B i norsk og tysk skrivemåte, internasjonalt B♭.</p>
+        </div>
+        <h3>Hva du kan utelate</h3>
+        <p>Begge eksemplene klarer seg uten kvinten G. Over C hører du allerede på den store tersen og den lille septimen at det er C7. Hever du septimen med én halvtone, oppstår Cmaj7. Med den store nonen D blir det Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 uten kvint</button>
+        <h3>Når én halvtone avgjør</h3>
+        <p>I de to neste klangene forblir grunntone, liten ters og liten septim like. Følg kvinten G mellom de andre tonene. I det andre eksempelet synker den med én halvtone.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Først den forminskede kvinten gjør den halvforminskede akkorden hørbar.</p>
+        </div>
+        <p>Øv også på maj9, 7♭9 og 7♯9 under «Akkorder (samtidig)» på nivå 4.</p>
+      </div>`,
     pl: `
       <div class="article-body">
         <h2>Jeden akord, dwa voicingi</h2>
@@ -212,8 +266,8 @@ registerArticle({
       </div>`,
     ur: `
       <div class="article-body">
-        <h2>ایک کارڈ، دو وائسنگز</h2>
-        <p class="article-lead">وائسنگ سے مراد آوازوں میں کارڈ کے سُروں کی تقسیم ہے۔ C7 کو دو بار سنیں۔ بنیادی سُر C باس میں رہتا ہے۔ کون سا سُر اوپر جاتا ہے؟</p>
+        <h2>ایک کورڈ، دو وائسنگز</h2>
+        <p class="article-lead">وائسنگ سے مراد آوازوں میں کورڈ کے سُروں کی تقسیم ہے۔ C7 کو دو بار سنیں۔ بنیادی سُر C باس میں رہتا ہے۔ کون سا سُر اوپر جاتا ہے؟</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ قریبی C7</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ کھلا C7</button>
@@ -223,13 +277,13 @@ registerArticle({
         <p>دونوں مثالوں میں ففتھ یعنی G شامل نہیں ہے۔ C کے اوپر بڑا تھرڈ اور چھوٹا سیونتھ پہلے ہی بتا دیتے ہیں کہ یہ C7 ہے۔ سیونتھ کو ایک سیمی ٹون اوپر اٹھائیں تو Cmaj7 بن جاتا ہے۔ بڑا نائنتھ یعنی D شامل کریں تو Cmaj9 بن جاتا ہے۔</p>
         <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ ففتھ کے بغیر Cmaj9</button>
         <h3>جب ایک سیمی ٹون فیصلہ کرتا ہے</h3>
-        <p>اگلے دو کارڈز میں بنیادی سُر، چھوٹا تھرڈ اور چھوٹا سیونتھ ایک جیسے رہتے ہیں۔ باقی سُروں کے درمیان ففتھ یعنی G پر دھیان دیں۔ دوسری مثال میں یہ ایک سیمی ٹون نیچے اترتا ہے۔</p>
+        <p>اگلے دو کورڈز میں بنیادی سُر، چھوٹا تھرڈ اور چھوٹا سیونتھ ایک جیسے رہتے ہیں۔ باقی سُروں کے درمیان ففتھ یعنی G پر دھیان دیں۔ دوسری مثال میں یہ ایک سیمی ٹون نیچے اترتا ہے۔</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
-          <p>یہی ڈمنشڈ ففتھ، ہاف ڈمنشڈ کارڈ کو نمایاں بناتا ہے۔</p>
+          <p>یہی ڈمنشڈ ففتھ، ہاف ڈمنشڈ کورڈ کو نمایاں بناتا ہے۔</p>
         </div>
-        <p>maj9، 7♭9 اور 7♯9 کی مزید مشق کے لیے «کارڈز (بیک وقت)» کا لیول 4 آزمائیں۔</p>
+        <p>maj9، ⁦7♭9⁩ اور ⁦7♯9⁩ کی مزید مشق کے لیے «کورڈز (بیک وقت)» کا لیول 4 آزمائیں۔</p>
       </div>`,
     ar: `
       <div class="article-body">
@@ -250,7 +304,49 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
           <p>تلك الخامسة الناقصة هي ما يجعل التآلف نصف الناقص مسموعًا بوضوح.</p>
         </div>
-        <p>وللمزيد من التمرّن على maj9 و7♭9 و7♯9، جرّب المستوى 4 في «التآلفات (متزامنة)».</p>
+        <p>وللمزيد من التمرّن على maj9 و⁦7♭9⁩ و⁦7♯9⁩، جرّب المستوى 4 في «التآلفات (متزامنة)».</p>
+      </div>`,
+    sv: `
+      <div class="article-body">
+        <h2>Ett ackord, två lägen</h2>
+        <p class="article-lead">En voicing är hur ackordets toner fördelas på stämmorna. Hör C7 två gånger. Grundtonen C ligger kvar i basen. Vilken ton flyttar uppåt?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 tätt</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 spritt</button>
+          <p>Tersen E hoppar upp en oktav. Nu ligger den lilla septiman under tersen. Den skrivs B♭ och kallas Bess på svenska.</p>
+        </div>
+        <h3>Vad du kan utelämna</h3>
+        <p>Båda exemplen klarar sig utan kvinten G. Redan den stora tersen och den lilla septiman över C visar att det är C7. Höjer du septiman en halvton får du Cmaj7. Med den stora nonan D blir det Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 utan kvint</button>
+        <h3>När en halvton avgör</h3>
+        <p>I de två nästa klangerna är grundton, liten ters och liten septima desamma. Följ kvinten G mellan de andra tonerna. I det andra exemplet sjunker den en halvton.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Först den förminskade kvinten gör det halvförminskade ackordet hörbart.</p>
+        </div>
+        <p>Öva även maj9, 7♭9 och 7♯9 under ”Ackord (samtidigt)” på nivå 4.</p>
+      </div>`,
+    el: `
+      <div class="article-body">
+        <h2>Μία συγχορδία, δύο voicings</h2>
+        <p class="article-lead">Voicing είναι ο τρόπος που μοιράζονται οι νότες της συγχορδίας στις φωνές. Άκου τη C7 δύο φορές. Η θεμέλιος ντο μένει στο μπάσο. Ποια νότα ανεβαίνει;</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ C7 σε κλειστή θέση</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ C7 σε ανοιχτή θέση</button>
+          <p>Η τρίτη, η μι, πηδά μία οκτάβα πιο πάνω. Η μικρή εβδόμη, η σι♭, βρίσκεται τώρα κάτω από την τρίτη. Στα σύμβολα συγχορδιών αυτή η νότα γράφεται B♭.</p>
+        </div>
+        <h3>Τι μπορείς να αφήσεις έξω</h3>
+        <p>Και στα δύο παραδείγματα λείπει η πέμπτη, η σολ. Πάνω από τη ντο, η μεγάλη τρίτη και η μικρή εβδόμη αρκούν για να αναγνωρίσεις τη C7. Αν ανεβάσεις την εβδόμη ένα ημιτόνιο, έχεις Cmaj7. Αν προσθέσεις τη ρε, τη μεγάλη ενάτη, γίνεται Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ Cmaj9 χωρίς την πέμπτη</button>
+        <h3>Όταν μετρά ένα ημιτόνιο</h3>
+        <p>Οι επόμενες δύο συγχορδίες έχουν την ίδια θεμέλιο, την ίδια μικρή τρίτη και την ίδια μικρή εβδόμη. Πρόσεξε την πέμπτη, τη σολ, ανάμεσα στις άλλες νότες. Στο δεύτερο παράδειγμα κατεβαίνει ένα ημιτόνιο.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ Cm7♭5</button>
+          <p>Από αυτή την ελαττωμένη πέμπτη αναγνωρίζεις την ημιελαττωμένη συγχορδία.</p>
+        </div>
+        <p>Για περισσότερη εξάσκηση με maj9, 7♭9 και 7♯9 δοκίμασε το επίπεδο 4 στις «Συγχορδίες (ταυτόχρονες)».</p>
       </div>`
   }))
 });

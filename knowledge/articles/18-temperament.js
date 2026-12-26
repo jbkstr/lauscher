@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Pourquoi le piano est-il volontairement faux ?",
     "es": "¿Por qué el piano está desafinado a propósito?",
     "it": "Perché il pianoforte è stonato di proposito?",
+    "nl": "Waarom is de piano opzettelijk ontstemd?",
+    "no": "Hvorfor er pianoet stemt litt falskt med vilje?",
     "pl": "Dlaczego fortepian jest celowo rozstrojony?",
     "tr": "Piyano neden bilerek akortsuz?",
     "uk": "Чому фортепіано навмисно розстроєне?",
     "ur": "پیانو جان بوجھ کر بے سُرا کیوں ہے؟",
-    "ar": "لماذا البيانو غير مضبوط عن قصد؟"
+    "ar": "لماذا البيانو غير مضبوط عن قصد؟",
+    sv: "Varför är pianot ostämt med flit?",
+    el: "Γιατί το πιάνο είναι επίτηδες ξεκούρδιστο;"
   }),
   subtitle: text({
     "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Accord juste et tempérament égal, le comma pythagoricien et ce que signifie « Sweetened » dans l’accordeur",
     "es": "Afinación justa y temperamento igual, la coma pitagórica y qué significa «Sweetened» en el afinador",
     "it": "Intonazione naturale e temperamento equabile, il comma pitagorico e cosa significa «Sweetened» nell’accordatore",
+    "nl": "Reine en gelijkzwevende stemming, het komma van Pythagoras en wat “Sweetened” in het stemapparaat betekent",
+    "no": "Ren og likesvevende stemming, det pytagoreiske kommaet og hva «Sweetened» betyr i stemmeapparatet",
     "pl": "Strój naturalny i równomiernie temperowany, komat pitagorejski i co oznacza „Sweetened” w tunerze",
     "tr": "Saf ve eşit tamperaman, Pisagor koması ve akort cihazındaki „Sweetened”ın anlamı",
     "uk": "Чистий і рівномірно темперований стрій, піфагорова кома і що означає «Sweetened» у тюнері",
     "ur": "خالص اور مساوی ٹیمپرامنٹ، فیثاغورثی کوما اور ٹیونر میں «Sweetened» کا مطلب",
-    "ar": "الضبط النقي والمعدّل المتساوي، والكوما الفيثاغورية، وما معنى «Sweetened» في الموالف"
+    "ar": "الضبط النقي والمعدّل المتساوي، والكوما الفيثاغورية، وما معنى «Sweetened» في الموالف",
+    sv: "Ren och liksvävande stämning, det pythagoreiska kommat och vad ”Sweetened” betyder i stämapparaten",
+    el: "Φυσικό και συγκερασμένο κούρδισμα, το πυθαγόρειο κόμμα και τι σημαίνει «Sweetened» στο κουρδιστήρι"
   }),
   tag: text({
     "de": "Stimmung & Akustik",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Accord & Acoustique",
     "es": "Afinación y acústica",
     "it": "Accordatura e acustica",
+    "nl": "Stemming & Akoestiek",
+    "no": "Stemming & akustikk",
     "pl": "Strój i akustyka",
     "tr": "Akort ve akustik",
     "uk": "Стрій та акустика",
     "ur": "ٹیوننگ اور صوتیات",
-    "ar": "الضبط والصوتيات"
+    "ar": "الضبط والصوتيات",
+    sv: "Stämning & akustik",
+    el: "Κούρδισμα και ακουστική"
   }),
   render: articleBody(html({
     de: `
@@ -427,6 +439,160 @@ registerArticle({
         </div>
       </div>
     `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Stemming &amp; akoestiek</span>
+        <h2>Een compromis dat je elke dag hoort</h2>
+        <p class="article-lead">
+          Strikt genomen is een pas gestemde piano in bijna elk interval een klein beetje ontstemd – en dat is helemaal met opzet. Alleen zo kun je op hetzelfde klavier in alle 24 majeur- en mineurtoonsoorten spelen. Daarachter schuilt een rekenprobleem dat musici al meer dan 2.000 jaar bezighoudt.
+        </p>
+
+        <h3>Reine intervallen: eenvoudige getalsverhoudingen</h3>
+        <p>
+          Wanneer twee tonen bijzonder rustig samen klinken, staan hun frequenties in een eenvoudige verhouding: octaaf <strong>2 : 1</strong>, kwint <strong>3 : 2</strong>, grote terts <strong>5 : 4</strong>. Hun boventonen vallen dan precies samen en er ontstaat geen zweving.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Naar het artikel “Consonantie &amp; dissonantie” →</button>
+        </div>
+
+        <h3>Het probleem: twaalf kwinten komen niet uit</h3>
+        <p>
+          Stapel twaalf reine kwinten op elkaar (C – G – D – A – E – …) en je komt weer uit bij C, zeven octaven hoger. In theorie dan. In werkelijkheid is die toren van kwinten een klein beetje te hoog: (3/2)¹² is ongeveer 129,75, maar zeven octaven zijn precies 2⁷ = 128. Dit verschil van ongeveer 23,5 cent – bijna een kwart van een halve toon – heet het <strong>komma van Pythagoras</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Luistercheck: het komma</h4>
+          <p>Eerst de gewone C, daarna allebei tegelijk: de C aan het eind van twaalf reine kwinten (teruggebracht naar het beginoctaaf) samen met het origineel. Het golven is het verschil dat ergens in het systeem moet verdwijnen.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Originele C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Kwinten-C + originele C</button>
+          </div>
+        </div>
+
+        <h3>De oplossing: alle halve tonen even groot</h3>
+        <p>De <strong>gelijkzwevende stemming</strong> verdeelt het komma eerlijk over alle twaalf kwinten. Elke halve toon is precies even groot (100 cent). De gevolgen:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kwinten:</strong> iets minder dan 2 cent te klein – vrijwel rein. Je hoort hoogstens een langzame zweving.</li>
+          <li><strong>Grote tertsen:</strong> ongeveer 14 cent te groot. Wie goed luistert, hoort een snelle trilling in de klank.</li>
+          <li><strong>Daar staat tegenover:</strong> elke toonsoort klinkt even goed, en moduleren of transponeren kan onbeperkt.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Luistercheck: rein tegenover gelijkzwevend</h4>
+          <p>Let op het snelle fladderen bij de gelijkzwevende terts – bij de reine terts staat de klank stil. Bij de kwinten is het verschil veel kleiner.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Reine grote terts (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Gelijkzwevende grote terts</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Reine kwint (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Gelijkzwevende kwint</button>
+          </div>
+        </div>
+
+        <h3>Een blik in de geschiedenis</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagoreïsch (middeleeuwen)</h5>
+            <p>Reine kwinten, maar heel scherpe tertsen – passend bij muziek die vooral op kwinten en octaven was gebouwd.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Middentoonstemming (renaissance &amp; vroege barok)</h5>
+            <p>Reine grote tertsen, maar één onbruikbare “wolfskwint”. Ver weg gelegen toonsoorten klonken vals en werden vermeden.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Welgetempereerd &amp; gelijkzwevend</h5>
+            <p>Bachs <em>Das wohltemperierte Klavier</em> (1722) liet zien dat je in alle 24 toonsoorten kunt spelen – nog wel met lichte kleurverschillen. De volledig gelijkzwevende stemming zette zich in de 19e eeuw door en is tegenwoordig de standaard.</p>
+          </div>
+        </div>
+
+        <h3>Wat het stemapparaat ermee te maken heeft</h3>
+        <ul class="article-steps-list">
+          <li><strong>Gelijkzwevend:</strong> de standaardinstelling. Elke snaar wordt op zijn gelijkzwevende toonhoogte gestemd.</li>
+          <li><strong>Sweetened (gitaar, onder “Intonatie”):</strong> De frets zijn gelijkzwevend geplaatst, maar bij het indrukken trekken snaarspanning en vingerdruk veel tonen iets te hoog. De Sweetened-stemming stemt de meeste snaren daarom 0,5 tot ruim 2 cent lager, met de B-snaar als referentie. Open akkoorden in de eerste positie klinken daardoor ronder.</li>
+          <li><strong>Railsback (piano, onder “Spreiding”):</strong> Pianosnaren zijn stug, waardoor hun boventonen iets te hoog liggen. Pianostemmers spreiden daarom de octaven: de bas lager, de discant hoger – aan de uiteinden tot wel 30 cent. De curve is vernoemd naar de natuurkundige O. L. Railsback.</li>
+          <li><strong>Kamertoon:</strong> 440 Hz voor de A is de internationale standaard. Veel orkesten stemmen iets hoger op 442 of 443 Hz, barokensembles vaak lager op 415 Hz. In het stemapparaat stel je de waarde in met de A-regelaar.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Stemapparaat openen →</button>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Stemming &amp; akustikk</span>
+        <h2>Et kompromiss du hører hver eneste dag</h2>
+        <p class="article-lead">
+          Strengt tatt er et nystemt piano ørlite ustemt i nesten alle intervaller – og det helt med vilje. Bare slik går det an å spille i alle 24 dur- og molltonearter på det samme klaviaturet. Bak dette ligger et regneproblem som har opptatt musikere i over 2 000 år.
+        </p>
+
+        <h3>Rene intervaller: enkle tallforhold</h3>
+        <p>
+          Når to toner klinger ekstra rolig sammen, står frekvensene deres i et enkelt forhold: oktav <strong>2 : 1</strong>, kvint <strong>3 : 2</strong>, stor ters <strong>5 : 4</strong>. Overtonene deres passer da nøyaktig oppå hverandre, og ingenting svever.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Til artikkelen «Konsonans &amp; dissonans» →</button>
+        </div>
+
+        <h3>Problemet: Tolv kvinter går ikke opp</h3>
+        <p>
+          Stabler man tolv rene kvinter oppå hverandre (C – G – D – A – E – …), havner man tilbake på C, sju oktaver høyere. Egentlig. I virkeligheten er kvinttårnet et lite stykke for høyt: (3/2)¹² blir omtrent 129,75, mens sju oktaver er nøyaktig 2⁷ = 128. Denne glippen på rundt 23,5 cent – nesten en kvart halvtone – kalles <strong>pytagoreisk komma</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: kommaet</h4>
+          <p>Først den vanlige C-en, deretter begge samtidig: C-en på slutten av tolv rene kvinter (hentet tilbake til utgangsoktaven) sammen med originalen. Svevningen er glippen som må forsvinne et sted i systemet.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Original-C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Kvint-C + original-C</button>
+          </div>
+        </div>
+
+        <h3>Løsningen: alle halvtoner like store</h3>
+        <p><strong>Likesvevende stemming</strong> fordeler kommaet rettferdig på alle tolv kvinter. Hver halvtone er nøyaktig like stor (100 cent). Konsekvensene:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kvinter:</strong> bare snaut 2 cent for små – praktisk talt rene. Du hører høyst en langsom svevning.</li>
+          <li><strong>Store terser:</strong> rundt 14 cent for store. Den som lytter nøye, merker en rask dirring i klangen.</li>
+          <li><strong>Til gjengjeld:</strong> Hver toneart klinger like bra, og modulering eller transponering er grenseløst mulig.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: ren mot likesvevende</h4>
+          <p>Legg merke til den raske flagringen i den likesvevende tersen – i den rene tersen står klangen stille. På kvintene er forskjellen mye mindre.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Ren stor ters (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Likesvevende stor ters</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Ren kvint (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Likesvevende kvint</button>
+          </div>
+        </div>
+
+        <h3>Et blikk inn i historien</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pytagoreisk (middelalder)</h5>
+            <p>Rene kvinter, men svært skarpe terser – passende til musikk som først og fremst bygde på kvinter og oktaver.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Middeltone (renessanse &amp; tidlig barokk)</h5>
+            <p>Rene store terser, men en ubrukelig «ulvekvint». Fjerne tonearter lød surt og ble unngått.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Veltemperert &amp; likesvevende</h5>
+            <p>Bachs <em>Veltempererte klaver</em> (1722) viste at man kan spille i alle 24 tonearter – fortsatt med små fargeforskjeller. Helt likesvevende stemming slo igjennom på 1800-tallet og er standard i dag.</p>
+          </div>
+        </div>
+
+        <h3>Hva stemmeapparatet har med dette å gjøre</h3>
+        <ul class="article-steps-list">
+          <li><strong>Likesvevende:</strong> standardinnstillingen. Hver streng stemmes til sin likesvevende tonehøyde.</li>
+          <li><strong>Sweetened (gitar, under «Intonasjon»):</strong> Båndene er satt etter likesvevende stemming, men når du griper, trekker strengespenning og fingertrykk mange toner litt opp. Sweetened-stemmingen stemmer derfor de fleste strengene 0,5 til drøyt 2 cent dypere, mens H-strengen forblir referansen. Åpne akkorder i første posisjon klinger dermed rundere.</li>
+          <li><strong>Railsback (piano, under «Spredning»):</strong> Pianostrenger er stive, og overtonene deres ligger litt for høyt. Pianostemmere sprer derfor oktavene: bassen dypere, diskanten høyere – helt opp mot 30 cent i ytterkantene. Kurven er oppkalt etter fysikeren O. L. Railsback.</li>
+          <li><strong>Kammertone:</strong> 440 Hz for A er internasjonal standard. Mange orkestre stemmer litt høyere til 442 eller 443 Hz, barokkensembler ofte dypere til 415 Hz. I tuneren stiller du inn verdien med A-kontrollen.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Åpne stemmeapparat →</button>
+        </div>
+      </div>
+    `,
     pl: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Strój i akustyka</span>
@@ -809,6 +975,160 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>افتح الموالف →</button>
+        </div>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Stämning &amp; akustik</span>
+        <h2>En kompromiss du hör varje dag</h2>
+        <p class="article-lead">
+          Ett nystämt piano är strängt taget lite ostämt i nästan alla intervall, och det är helt med flit. Bara så går det att spela i alla 24 dur- och molltonarter på samma klaviatur. Bakom ligger ett räkneproblem som har sysselsatt musiker i över 2 000 år.
+        </p>
+
+        <h3>Rena intervall: enkla talförhållanden</h3>
+        <p>
+          När två toner klingar särskilt lugnt ihop står deras frekvenser i ett enkelt förhållande: oktav <strong>2 : 1</strong>, kvint <strong>3 : 2</strong>, stor ters <strong>5 : 4</strong>. Då passar övertonerna exakt på varandra, och ingenting svävar.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Till artikeln ”Konsonans &amp; dissonans” →</button>
+        </div>
+
+        <h3>Problemet: tolv kvinter går inte jämnt ut</h3>
+        <p>
+          Staplar du tolv rena kvinter på varandra (C – G – D – A – E – …) hamnar du på C igen, sju oktaver högre. Egentligen. I verkligheten är kvinttornet lite för högt: (3/2)¹² är ungefär 129,75, men sju oktaver är exakt 2⁷ = 128. Glappet på ungefär 23,5 cent, nästan en fjärdedels halvton, kallas det <strong>pythagoreiska kommat</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyssningstest: kommat</h4>
+          <p>Först vanligt C, sedan båda samtidigt: det C som kommer efter tolv rena kvinter (flyttat tillbaka till utgångsoktaven) tillsammans med originalet. Wobblandet är glappet som måste försvinna någonstans i systemet.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Originalets C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Kvinternas C + originalets C</button>
+          </div>
+        </div>
+
+        <h3>Lösningen: alla halvtoner lika stora</h3>
+        <p>Den <strong>liksvävande stämningen</strong> fördelar kommat rättvist på alla tolv kvinterna. Varje halvton är exakt lika stor (100 cent). Följderna:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kvinter:</strong> bara knappt 2 cent för små, i praktiken rena. Du hör på sin höjd en långsam svävning.</li>
+          <li><strong>Stora terser:</strong> ungefär 14 cent för stora. Lyssnar du noga märker du ett snabbt flimmer i klangen.</li>
+          <li><strong>I gengäld:</strong> Varje tonart låter lika bra, och du kan modulera och transponera utan gränser.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Lyssningstest: rent och liksvävande</h4>
+          <p>Lyssna efter det snabba fladdret i den liksvävande tersen. I den rena tersen står klangen stilla. Hos kvinterna är skillnaden mycket mindre.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Ren stor ters (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Liksvävande stor ters</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Ren kvint (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Liksvävande kvint</button>
+          </div>
+        </div>
+
+        <h3>En titt i historien</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagoreisk (medeltiden)</h5>
+            <p>Rena kvinter men mycket vassa terser. Det passade en musik som framför allt byggde på kvinter och oktaver.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Medelton (renässansen &amp; tidig barock)</h5>
+            <p>Rena stora terser men i gengäld en oanvändbar ”vargkvint”. Avlägsna tonarter lät falskt och undveks.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Väl tempererad &amp; liksvävande</h5>
+            <p>Bachs <em>Das Wohltemperierte Klavier</em> (1722) visade att det går att spela i alla 24 tonarter, fortfarande med små skillnader i färg. Den helt liksvävande stämningen slog igenom på 1800-talet och är standard i dag.</p>
+          </div>
+        </div>
+
+        <h3>Vad stämapparaten har med det att göra</h3>
+        <ul class="article-steps-list">
+          <li><strong>Liksvävande:</strong> standardinställningen. Varje sträng stäms till sin liksvävande tonhöjd.</li>
+          <li><strong>Sweetened (gitarr, under ”Intonation”):</strong> Banden sitter liksvävande, men när du greppar drar strängspänningen och fingertrycket upp många toner lite. Därför stämmer Sweetened de flesta strängarna 0,5 till drygt 2 cent lägre, medan B-strängen är referens. Då låter öppna ackord i första läget rundare.</li>
+          <li><strong>Railsback (piano, under ”Sträckning”):</strong> Pianosträngar är styva, och deras övertoner ligger lite för högt. Därför tänjer pianostämmare ut oktaverna: basen lägre, diskanten högre, vid ytterkanterna med upp till 30 cent. Kurvan har fått sitt namn efter fysikern O. L. Railsback.</li>
+          <li><strong>Kammarton:</strong> 440 Hz för A är internationell standard. Många orkestrar stämmer lite högre, till 442 eller 443 Hz, och barockensembler ofta lägre, till 415 Hz. I stämapparaten ställer du in värdet med reglaget för A.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Öppna stämapparaten →</button>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Κούρδισμα και ακουστική</span>
+        <h2>Ένας συμβιβασμός που ακούς κάθε μέρα</h2>
+        <p class="article-lead">
+          Για να ακριβολογούμε, ένα φρεσκοκουρδισμένο πιάνο είναι λίγο ξεκούρδιστο σχεδόν σε κάθε διάστημα, και μάλιστα επίτηδες. Μόνο έτσι μπορείς να παίζεις και στις 24 τονικότητες, μείζονες και ελάσσονες, στο ίδιο πληκτρολόγιο. Πίσω του κρύβεται ένα μαθηματικό πρόβλημα που απασχολεί τους μουσικούς πάνω από 2.000 χρόνια.
+        </p>
+
+        <h3>Καθαρά διαστήματα: απλές αναλογίες</h3>
+        <p>
+          Όταν δύο νότες ακούγονται μαζί ιδιαίτερα ήρεμες, οι συχνότητές τους έχουν απλή αναλογία: οκτάβα <strong>2 : 1</strong>, πέμπτη <strong>3 : 2</strong>, μεγάλη τρίτη <strong>5 : 4</strong>. Τότε οι αρμονικοί τους ταιριάζουν ακριβώς και δεν ακούγεται διακρότημα.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Στο «Συμφωνία και διαφωνία» →</button>
+        </div>
+
+        <h3>Το πρόβλημα: δώδεκα πέμπτες δεν βγαίνουν</h3>
+        <p>
+          Στοίβαξε δώδεκα φυσικές πέμπτες (ντο – σολ – ρε – λα – μι – …) και φτάνεις πάλι στο ντο, επτά οκτάβες πιο ψηλά. Στη θεωρία. Στην πραγματικότητα ο πύργος των πεμπτών είναι μια ιδέα πιο ψηλός: το (3/2)¹² είναι περίπου 129,75, ενώ οι επτά οκτάβες είναι ακριβώς 2⁷ = 128. Αυτή η διαφορά, περίπου 23,5 σεντς, σχεδόν ένα τέταρτο του ημιτονίου, λέγεται <strong>πυθαγόρειο κόμμα</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Δοκιμή ήχου: το κόμμα</h4>
+          <p>Πρώτα το κανονικό ντο και μετά και τα δύο μαζί: το ντο στο τέλος των δώδεκα φυσικών πεμπτών (φερμένο πίσω στην αρχική οκτάβα) μαζί με το αρχικό. Το τρέμουλο είναι η διαφορά που πρέπει κάπου να κρυφτεί μέσα στο σύστημα.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Αρχικό ντο</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Ντο από πέμπτες + αρχικό ντο</button>
+          </div>
+        </div>
+
+        <h3>Η λύση: όλα τα ημιτόνια ίδια</h3>
+        <p>Το <strong>συγκερασμένο κούρδισμα</strong> μοιράζει το κόμμα δίκαια και στις δώδεκα πέμπτες. Κάθε ημιτόνιο έχει ακριβώς το ίδιο μέγεθος (100 σεντς). Τι σημαίνει αυτό:</p>
+        <ul class="article-steps-list">
+          <li><strong>Πέμπτες:</strong> σχεδόν 2 σεντς πιο μικρές, πρακτικά καθαρές. Το πολύ να ακούσεις ένα αργό διακρότημα.</li>
+          <li><strong>Μεγάλες τρίτες:</strong> περίπου 14 σεντς πιο πλατιές. Αν ακούσεις προσεκτικά, πιάνεις ένα γρήγορο τρεμόπαιγμα στον ήχο.</li>
+          <li><strong>Σε αντάλλαγμα:</strong> όλες οι τονικότητες ακούγονται εξίσου καλά και μπορείς να αλλάζεις και να μεταφέρεις τονικότητα χωρίς όρια.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Δοκιμή ήχου: φυσικό και συγκερασμένο</h4>
+          <p>Πρόσεξε το γρήγορο τρέμουλο στη συγκερασμένη τρίτη. Στη φυσική ο ήχος στέκεται ακίνητος. Στις πέμπτες η διαφορά είναι πολύ μικρότερη.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Φυσική μεγάλη τρίτη (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Συγκερασμένη μεγάλη τρίτη</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Φυσική πέμπτη (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Συγκερασμένη πέμπτη</button>
+          </div>
+        </div>
+
+        <h3>Μια ματιά στην ιστορία</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Πυθαγόρειο (Μεσαίωνας)</h5>
+            <p>Φυσικές πέμπτες, αλλά πολύ ψηλές τρίτες. Ταιριάζει σε μουσική που στηρίζεται κυρίως σε πέμπτες και οκτάβες.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Μεσοτονικό (Αναγέννηση και πρώιμο μπαρόκ)</h5>
+            <p>Φυσικές μεγάλες τρίτες, αλλά και μια «πέμπτη του λύκου» που δεν παίζεται. Οι μακρινές τονικότητες ακούγονταν ξινές και τις απέφευγαν.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Καλά συγκερασμένο και ισοσυγκερασμένο</h5>
+            <p>Το <em>Καλώς συγκερασμένο κλειδοκύμβαλο</em> του Μπαχ (1722) έδειξε ότι μπορείς να παίξεις και στις 24 τονικότητες, ακόμη με μικρές διαφορές στο χρώμα. Το πλήρως ισοσυγκερασμένο κούρδισμα επικράτησε τον 19ο αιώνα και είναι σήμερα ο κανόνας.</p>
+          </div>
+        </div>
+
+        <h3>Τι σχέση έχει το κουρδιστήρι</h3>
+        <ul class="article-steps-list">
+          <li><strong>Συγκερασμένο:</strong> η βασική ρύθμιση. Κάθε χορδή κουρδίζεται στο συγκερασμένο της ύψος.</li>
+          <li><strong>Sweetened (κιθάρα, στην «Τονική ακρίβεια»):</strong> Τα τάστα είναι τοποθετημένα για συγκερασμένο κούρδισμα, αλλά όταν πατάς τη χορδή, η τάση της και η πίεση του δαχτύλου ανεβάζουν λίγο πολλές νότες. Το sweetened κουρδίζει γι’ αυτό τις περισσότερες χορδές από 0,5 ως λίγο πάνω από 2 σεντς πιο χαμηλά, με σημείο αναφοράς τη χορδή σι. Έτσι οι ανοιχτές συγχορδίες στην πρώτη θέση ακούγονται πιο στρογγυλές.</li>
+          <li><strong>Railsback (πιάνο, στη «Διεύρυνση»):</strong> Οι χορδές του πιάνου είναι σκληρές, γι’ αυτό οι αρμονικοί τους βρίσκονται λίγο πιο ψηλά. Στο κούρδισμα οι οκτάβες ανοίγουν λίγο: τα μπάσα πιο χαμηλά, τα πρίμα πιο ψηλά, στα άκρα ως και 30 σεντς. Η καμπύλη πήρε το όνομά της από τον φυσικό O. L. Railsback.</li>
+          <li><strong>Τόνος αναφοράς:</strong> Τα 440 Hz για το λα είναι το διεθνές πρότυπο. Πολλές ορχήστρες κουρδίζουν λίγο πιο ψηλά, στα 442 ή 443 Hz, και τα σύνολα μπαρόκ συχνά πιο χαμηλά, στα 415 Hz. Στο κουρδιστήρι βάζεις την τιμή με το ρυθμιστικό του λα.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Άνοιγμα κουρδιστηριού →</button>
         </div>
       </div>
     `

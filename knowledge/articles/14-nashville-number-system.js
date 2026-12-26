@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Le système numérique de Nashville",
     "es": "El sistema numérico de Nashville",
     "it": "Il sistema numerico di Nashville",
+    "nl": "Het Nashville-cijfersysteem",
+    "no": "Nashville-tallsystemet",
     "pl": "System liczbowy Nashville",
     "tr": "Nashville Sayı Sistemi",
     "uk": "Система цифр Нешвілла",
     "ur": "نیش وِل نمبر سسٹم",
-    "ar": "نظام أرقام ناشفيل (Nashville Number System)"
+    "ar": "نظام أرقام ناشفيل (Nashville Number System)",
+    sv: "Nashvillesystemet",
+    el: "Το σύστημα αριθμών του Νάσβιλ"
   }),
   subtitle: text({
     "de": "Wie Ziffern statt Akkordnamen ganze Bands sekundenschnell transponieren lassen",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Comment de simples chiffres permettent à tout un groupe de transposer en un instant",
     "es": "Cómo los números en lugar de nombres de acordes permiten transponer en segundos",
     "it": "Come i numeri al posto dei nomi degli accordi permettono di trasporre in pochi secondi",
+    "nl": "Hoe trapcijfers een hele studioband binnen enkele seconden laten transponeren",
+    "no": "Hvordan trinntall i stedet for akkordnavn lar et helt band transponere på sekunder",
     "pl": "Jak cyfry zamiast nazw akordów pozwalają zespołowi transponować w kilka sekund",
     "tr": "Akor adları yerine rakamlar kullanarak saniyeler içinde transpoze etmek",
     "uk": "Як цифри замість назв акордів дозволяють гурту миттєво транспонувати пісню",
     "ur": "کس طرح کورڈ کے ناموں کے بجائے ہندسے پورے بینڈ کو لمحوں میں اسکیل بدلنے دیتے ہیں",
-    "ar": "كيف تتيح أرقام درجات السلم لفرقة استوديو كاملة تغيير السلم في ثوانٍ"
+    "ar": "كيف تتيح أرقام درجات السلم لفرقة استوديو كاملة تغيير السلم في ثوانٍ",
+    sv: "Så transponerar ett helt studioband på några sekunder med siffror för skalstegen",
+    el: "Πώς οι αριθμοί των βαθμίδων επιτρέπουν σε μια ολόκληρη μπάντα στούντιο να αλλάξει τονικότητα σε δευτερόλεπτα"
   }),
   tag: text({
     "de": "Praxis & Studio",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Studio & Pratique",
     "es": "Estudio y práctica",
     "it": "Studio e pratica",
+    "nl": "Studio & praktijk",
+    "no": "Studio og praksis",
     "pl": "Studio i praktyka",
     "tr": "Stüdyo & pratik",
     "uk": "Студія та практика",
     "ur": "اسٹوڈیو اور مشق",
-    "ar": "الاستوديو والتطبيق"
+    "ar": "الاستوديو والتطبيق",
+    sv: "Praktik & studio",
+    el: "Πράξη και στούντιο"
   }),
   render: articleBody(html({
     de: `
@@ -289,7 +301,7 @@ registerArticle({
           </li>
         </ul>
 
-        <h3>4. Common Studio Colours &amp; Slash Chords</h3>
+        <h3>4. Common Studio Colors &amp; Slash Chords</h3>
         <p>
           Beyond the 7 diatonic chords, these six studio staples appear on modern country, pop, and gospel charts every day (shown in <strong>C Major</strong>):
         </p>
@@ -678,6 +690,306 @@ registerArticle({
           </p>
           <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Apri strumento Nashville</button>
           <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Apri traduttore di capotasto</button>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Studiopraktijk &amp; harmonieleer</span>
+        <h2>Het Nashville-cijfersysteem (Nashville Number System)</h2>
+        <p class="article-lead">
+          Stel je een opnamesessie voor: vijf muzikanten horen een nummer voor de allereerste keer, schrijven in drie minuten een blad vol cijfers als <strong>1 – 5 – 6- – 4</strong> op — en als de zanger roept: <em>“Laten we het een hele toon lager proberen!”</em>, verandert niemand ook maar één cijfer. Dat is de kracht van het <strong>Nashville Number System</strong>.
+        </p>
+
+        <h3>1. Hoe is het systeem ontstaan?</h3>
+        <p>
+          Het systeem ontstond aan het <strong>eind van de jaren 50 in Nashville</strong>, rond de beroemde <em>Music Row</em>:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Neal Matthews Jr. &amp; The Jordanaires (eind jaren 50):</strong> Als achtergrondzangers van Elvis Presley en talloze countrysterren kregen ze elke dag weer te maken met andere zangers en last-minute toonsoortwisselingen. Om vierstemmige zangpartijen razendsnel aan te passen, begon Neal Matthews akkoordtrappen te noteren als eenvoudige toonladdernummers in plaats van vaste letternamen.
+          </li>
+          <li>
+            <strong>Charlie McCoy &amp; de ritmesectie in de studio (jaren 60):</strong> Mondharmonicavirtuoos en multi-instrumentalist <strong>Charlie McCoy</strong> pakte het idee op en verfijnde het tot een complete schrijftaal voor ritmesecties (gitaar, bas, piano, pedal steel, drums). In strakke studiosessies van drie uur namen de legendarische sessiemuzikanten uit Nashville (het <em>Nashville A-Team</em>) vaak drie of vier nummers per sessie op zonder enige gedrukte bladmuziek.
+          </li>
+          <li>
+            <strong>Van studio-steno naar wereldstandaard:</strong> Omdat één enkel cijferblad direct in alle 12 toonsoorten werkt, verspreidde het systeem zich tot ver buiten de countrymuziek naar pop-, rock-, gospel-, worship- en livebands over de hele wereld.
+          </li>
+        </ul>
+
+        <h3>2. Hoe werkt het?</h3>
+        <p>
+          In plaats van vaste akkoordletters (zoals <em>G, C, D, Em</em>) nummer je de <strong>7 trappen van de majeurtoonladder</strong> van <strong>1 tot en met 7</strong>. De toonsoort staat maar één keer bovenaan de pagina (bijv. <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5 — De drie majeurakkoorden (tonica, subdominant, dominant)</strong>
+              <span>Worden als gewone cijfers geschreven: in C-majeur zijn dat <strong>C (1)</strong>, <strong>F (4)</strong> en <strong>G (5)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6- — De drie mineurakkoorden</strong>
+              <span>Een minteken (<strong>-</strong>) of <strong>m</strong> geeft mineur aan: in C-majeur dus <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> en <strong>Am (6-)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7° — De verminderde trap (of 5/7)</strong>
+              <span>De 7e trap is van nature verminderd (in C-majeur: <strong>B°</strong>). In pop en country gebruiken studio’s in plaats daarvan heel vaak het slash-akkoord in eerste omkering <strong>5/7</strong> (G/B).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Cijfers vs. Romeinse cijfers (I – V – vi – IV)</h4>
+          <p>
+            Harmonisch betekenen <strong>I – V – vi – IV</strong> en <strong>1 – 5 – 6- – 4</strong> precies hetzelfde. Arabische cijfers winnen het in een drukke studio simpelweg op snelheid — ze zijn vlugger met de hand op te krabbelen en vanaf een schemerige lessenaar direct te onderscheiden (niemand haalt <code>4</code> en <code>6-</code> door elkaar, terwijl handgeschreven <code>iv</code> en <code>vi</code> gevaarlijk veel op elkaar lijken).
+          </p>
+        </div>
+
+        <h3>3. Belangrijkste notatiesymbolen (studio-steno)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">Minteken (of m) = mineurakkoord</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">Slash = akkoord met een andere bastoon</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">Onderstreept = 2 akkoorden in één maat (split bar)</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">Ruit = één keer aanslaan &amp; laten doorklinken</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">Cirkel = verminderde drieklank</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">Push = vooruitgeschoven inzet (syncope)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Eén cijfer = één hele maat:</strong> Als er <code>1  4  5  1</code> staat, krijgt elk akkoord een volledige maat (meestal 4 tellen).
+          </li>
+          <li>
+            <strong>Onderstreping = split bar (gedeelde maat):</strong> Twee cijfers samen onderstreept (<u>4 &nbsp; 5</u>) delen één maat (elk 2 tellen).
+          </li>
+          <li>
+            <strong>Mineurnummers in het NNS:</strong> Veel muzikanten in Nashville noteren ook nummers in mineur vanuit de <em>parallelle majeurtoonladder</em>. Een nummer in A-mineur staat dan vaak onder “Key: C” genoteerd als <strong>6- – 4 – 1 – 5</strong>, zodat bekende visuele patronen intact blijven.
+          </li>
+        </ul>
+
+        <h3>4. Veelvoorkomende studiokleuren &amp; slash-akkoorden</h3>
+        <p>
+          Naast de 7 diatonische akkoorden kom je deze zes studioklassiekers vrijwel dagelijks tegen in moderne country-, pop- en gospelschema’s (weergegeven in <strong>C-majeur</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E) — Eerste omkering met stijgende baslijn</strong>
+              <span>Verbindt <strong>1 → 1/3 → 4</strong> (C → C/E → F) vloeiend met een melodieuze baslijn omhoog (C → E → F).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G) — Gospel- &amp; popvoorhouding (9sus4)</strong>
+              <span>Warme, zwevende spanning vlak voor de oplossing naar huis — hét handelsmerk van klassieke pop- en soulballads.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/B) — Leidtoon in de bas naar 1</strong>
+              <span>Vervangt in bands vaak de verminderde 7° en zorgt voor klassieke dalende baslijnen zoals <strong>1 → 5/7 → 6-</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B♭) — Geleend akkoord uit rock &amp; southern country</strong>
+              <span>Geleend uit mixolydisch (<strong>1 – ♭7 – 4 – 1</strong>), wat direct energie en swing geeft.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm) — De mineur-subdominant</strong>
+              <span>De overgang <strong>4 → 4- → 1</strong> (F → Fm → C) zorgt voor bitterzoete, filmische warmte.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (D-majeur in plaats van Dm) — Tussendominant → 5</strong>
+              <span>Zonder minteken genoteerd trekt de grote <strong>2</strong> met veel vaart richting het <strong>5</strong>-akkoord (D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Bekijk het live in het interactieve diagram</h4>
+          <p>
+            In het <strong>Nashville Number System-hulpmiddel</strong> kun je elke van de 12 toonsoorten aantikken en alle trappen direct beluisteren — en gebruik de losse <strong>Capo-vertaler</strong> om klinkende toonsoort, capopositie en akkoordgrepen rechtstreeks om te rekenen:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Nashville-diagram openen</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Capo-vertaler openen</button>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Studiopraksis &amp; harmonilære</span>
+        <h2>Nashville-tallsystemet (Nashville Number System)</h2>
+        <p class="article-lead">
+          Se for deg en innspillingsøkt: Fem musikere hører en ny låt for aller første gang, noterer seg et ark med tall som <strong>1 – 5 – 6- – 4</strong> på tre minutter – og når vokalisten spontant roper <em>«La oss prøve den en heltone dypere!»</em>, endrer ingen så mye som ett eneste siffer. Akkurat til det ble <strong>Nashville Number System</strong> oppfunnet.
+        </p>
+
+        <h3>1. Hvordan oppsto systemet?</h3>
+        <p>
+          Røttene til systemet ligger i <strong>Nashville på slutten av 1950-tallet</strong> rundt den legendariske <em>Music Row</em>:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Neal Matthews Jr. &amp; The Jordanaires (sent på 1950-tallet):</strong> Som korister for Elvis Presley og utallige countrystjerner sto The Jordanaires daglig overfor skiftende vokalister og stadig nye tonearter. For å tilpasse firestemmige vokalarrangementer lynraskt begynte Neal Matthews å notere harmoniene som enkle tall i skalaen i stedet for faste bokstaver.
+          </li>
+          <li>
+            <strong>Charlie McCoy &amp; studiohåndverket (1960-tallet):</strong> Munnspillvirtuosen og multiinstrumentalisten <strong>Charlie McCoy</strong> tok opp prinsippet tidlig på 1960-tallet og videreutviklet det for komplette rytmeseksjoner (gitar, bass, piano, pedal steel, trommer). I de stramme 3-timersøktene til studioeliten (kjent som <em>Nashville A-Team</em>) måtte ofte tre til fire låter spilles inn per økt – helt uten ferdige partiturer.
+          </li>
+          <li>
+            <strong>Fra hemmelig kode til verdensstandard:</strong> Fordi ett enkelt tallark fungerer umiddelbart i hvilken som helst toneart, erobret systemet langt mer enn bare countrystudioer – i dag brukes det av pop-, rock-, gospel-, lovsang- og liveband over hele verden.
+          </li>
+        </ul>
+
+        <h3>2. Hvordan fungerer det?</h3>
+        <p>
+          Grunnidéen er forbløffende enkel: I stedet for absolutte akkordnavn (som <em>G, C, D, Em</em>) skriver du <strong>trinnet i durskalaen</strong> som arabisk tall fra <strong>1 til 7</strong>. Helt øverst på arket står ønsket toneart bare én gang (f.eks. <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5 — De tre durtrinnene (tonika, subdominant, dominant)</strong>
+              <span>Har ingen tilleggstegn i grunnformen: I C-dur er det <strong>C (1)</strong>, <strong>F (4)</strong> og <strong>G (5)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6- — De tre molltrinnene</strong>
+              <span>Et lite minus (<strong>-</strong>) eller <strong>m</strong> markerer moll: I C-dur altså <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> og <strong>Am (6-)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7° — Det forminskede trinnet (eller 5/7)</strong>
+              <span>Det 7. trinnet er av natur forminsket (i C-dur: <strong>H° / B°</strong>). I pop og country dukker i stedet omvendingen <strong>5/7</strong> (G over basstone H) ekstremt ofte opp!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Forskjell fra romertall (I – V – vi – IV)</h4>
+          <p>
+            Musikalsk betyr <strong>I – V – vi – IV</strong> og <strong>1 – 5 – 6- – 4</strong> nøyaktig det samme. Romertall kommer fra klassisk harmonilære – i et hektisk studio er arabiske tall derimot mye raskere å skrive for hånd og umulige å ta feil av på to meters avstand fra notestativet (ingen forveksler <code>4</code> og <code>6-</code>, mens håndskrevet <code>iv</code> og <code>vi</code> ser farlig like ut i dempet lys!).
+          </p>
+        </div>
+
+        <h3>3. De viktigste tegnene (studio-hurtigskrift)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">Minus (eller m) = mollakkord</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">Skråstrek = akkord over en annen basstone</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">Understreket = 2 akkorder i én takt (split bar)</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">Diamant = slå an én gang &amp; la klinge ut</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">Sirkel = forminsket treklang</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">Push = fremskutt innsats (synkope)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>1 tall = 1 hel takt:</strong> Står det <code>1  4  5  1</code>, får hver akkord én hel takt (vanligvis 4 slag).
+          </li>
+          <li>
+            <strong>Understreking = Split Bar (delt takt):</strong> Står to tall understreket sammen (<u>4 &nbsp; 5</u>), deler de én takt (2 slag hver).
+          </li>
+          <li>
+            <strong>Moll-låter i studio:</strong> Mange Nashville-musikere tenker også i moll-låter ut fra den <em>parallelle durskalaen</em>. En låt i a-moll står da ofte under «Key: C» som <strong>6- – 4 – 1 – 5</strong> – slik forblir alle kjente tallmønstre umiddelbart tilgjengelige.
+          </li>
+        </ul>
+
+        <h3>4. Typiske studiofarger &amp; slash-akkorder</h3>
+        <p>
+          Utover de 7 grunntrinnene møter du disse seks studioklassikerne i nesten hvert eneste moderne country-, pop- eller gospelark (vist i <strong>C-dur</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E) — Første omvending med ters i bassen</strong>
+              <span>Binder sammen <strong>1 → 1/3 → 4</strong> (C → C/E → F) med en nydelig, flytende basslinje (C → E → F).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G) — Gospel- &amp; pop-forholdningen (9sus4-klang)</strong>
+              <span>Klinger varmt, svevende og edelt før sluttakkorden – kjennemerket på tusenvis av 80- og 90-tallsballader.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/H) — Gjennomgangsbass (h)</strong>
+              <span>Erstatter svært ofte den forminskede 7° i studio og leder mykt nedover gjennom den fallende bassen <strong>1 → 5/7 → 6-</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B / B♭) — Rock- &amp; sørstatscountry-farge</strong>
+              <span>Lånt fra miksolydisk (f.eks. <strong>1 – ♭7 – 4 – 1</strong> som i Sweet Home Alabama eller utallige rockehymner).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm) — Mollsubdominanten</strong>
+              <span>Et kort skifte fra <strong>4 → 4- → 1</strong> (F → Fm → C) tryller umiddelbart fram vemodig kinofølelse i refrenget.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (D-dur i stedet for Dm) — Bidominant til 5</strong>
+              <span>Noteres <strong>2</strong> uten minus som durakkord, trekker den med sterk fremdrift rett inn i <strong>5</strong> (D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Slå opp direkte i det interaktive diagrammet</h4>
+          <p>
+            I <strong>Nashville Number System-verktøyet</strong> kan du trykke på hver av de 12 toneartene og høre alle trinnene direkte – og i den frittstående <strong>Kapo-oversetteren</strong> regner du enkelt om klingende toneart, bånd og grepsformer:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Åpne Nashville-diagramverktøy</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Åpne Kapo-oversetter</button>
         </div>
       </div>
     `,
@@ -1098,7 +1410,7 @@ registerArticle({
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">7°</span>
-            <span class="nns-legend-desc">دائرہ = ڈمنشڈ ٹرائی ایڈ</span>
+            <span class="nns-legend-desc">دائرہ = ڈمنشڈ ٹرائڈ</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">^ / &lt;</span>
@@ -1118,7 +1430,7 @@ registerArticle({
           <div class="song-cheat-row"><div><strong>1/3 (C/E) — تیسرے باس پر پہلا درجہ</strong><span><strong>1 → 1/3 → 4</strong> (C → C/E → F) کو رواں باس لائن سے جوڑتا ہے۔</span></div></div>
           <div class="song-cheat-row"><div><strong>4/5 (F/G) — گوسپل/پاپ سسپنشن</strong><span><strong>1</strong> پر ختم ہونے سے پہلے خوبصورت اور گرم تناؤ پیدا کرتا ہے۔</span></div></div>
           <div class="song-cheat-row"><div><strong>5/7 (G/B) — 1 کی طرف لیڈنگ ٹون باس</strong><span>اکثر 7° کی جگہ <strong>1 → 5/7 → 6-</strong> میں استعمال ہوتا ہے۔</span></div></div>
-          <div class="song-cheat-row"><div><strong>♭7 (B♭) — راک اور کنٹری رنگ</strong><span>مکسولیڈین انداز (<strong>1 – ♭7 – 4 – 1</strong>) کے لیے مشہور۔</span></div></div>
+          <div class="song-cheat-row"><div><strong>⁦♭7⁩ (B♭) — راک اور کنٹری رنگ</strong><span>مکسولیڈین انداز (<strong>1 – ⁦♭7⁩ – 4 – 1</strong>) کے لیے مشہور۔</span></div></div>
           <div class="song-cheat-row"><div><strong>4- (Fm) — مائنر سب ڈومیننٹ</strong><span><strong>4 → 4- → 1</strong> فوری جذباتی گہرائی لاتا ہے۔</span></div></div>
           <div class="song-cheat-row"><div><strong>2 (D میجر) — ثانوی ڈومیننٹ → 5</strong><span>مائنس کے بغیر میجر 2 سیدھا <strong>5</strong> کی طرف کھینچتا ہے (D → G → C)۔</span></div></div>
         </div>
@@ -1255,8 +1567,8 @@ registerArticle({
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>♭7 (B♭) — تآلف مستعار من الروك والكانتري الجنوبي</strong>
-              <span>مستعار من النمط الميكسوليدي (<strong>1 – ♭7 – 4 – 1</strong>)، يمنح ثقة واندفاعاً فورياً.</span>
+              <strong>⁦♭7⁩ (B♭) — تآلف مستعار من الروك والكانتري الجنوبي</strong>
+              <span>مستعار من النمط الميكسوليدي (<strong>1 – ⁦♭7⁩ – 4 – 1</strong>)، يمنح ثقة واندفاعاً فورياً.</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -1280,6 +1592,306 @@ registerArticle({
           </p>
           <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ فتح أداة مخطط ناشفيل</button>
           <button class="btn-tool" type="button" data-open-capo-tool="1">▶ فتح مترجم الكابو</button>
+        </div>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Studiopraktik &amp; harmonilära</span>
+        <h2>Nashvillesystemet (Nashville Number System)</h2>
+        <p class="article-lead">
+          Tänk dig en inspelning: fem musiker hör en ny låt för allra första gången och skriver på tre minuter ner ett blad med siffror som <strong>1 – 5 – 6- – 4</strong>. När sångaren spontant ropar <em>”Vi testar en helton lägre!”</em> behöver ingen ändra en enda siffra. Just därför uppfanns <strong>Nashville Number System</strong>.
+        </p>
+
+        <h3>1. Hur kom systemet till?</h3>
+        <p>
+          Systemet har sina rötter i <strong>Nashville i slutet av 1950-talet</strong>, runt den legendariska <em>Music Row</em>:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Neal Matthews Jr. &amp; The Jordanaires (slutet av 1950-talet):</strong> Som körsångare åt Elvis Presley och otaliga countrystjärnor mötte The Jordanaires varje dag nya sångare och tonarter som ändrades hela tiden. För att blixtsnabbt kunna anpassa fyrstämmiga sångarrangemang började Neal Matthews skriva harmonierna som enkla siffror för skalstegen i stället för fasta bokstäver.
+          </li>
+          <li>
+            <strong>Charlie McCoy &amp; studiohantverket (1960-talet):</strong> Munspelsvirtuosen och multiinstrumentalisten <strong>Charlie McCoy</strong> tog över principen i början av 1960-talet och utvecklade den för hela kompgrupper (gitarr, bas, piano, pedal steel, trummor). På studioelitens tätt schemalagda tretimmarspass (gruppen kallades <em>Nashville A-Team</em>) skulle ofta tre till fyra låtar spelas in per tillfälle, utan färdiga partitur.
+          </li>
+          <li>
+            <strong>Från hemlig kod till världsstandard:</strong> Eftersom ett enda sifferblad fungerar direkt i vilken tonart som helst har systemet för länge sedan erövrat inte bara countrystudior utan även pop-, rock-, gospel-, lovsångs- och liveband i hela världen.
+          </li>
+        </ul>
+
+        <h3>2. Hur fungerar det?</h3>
+        <p>
+          Grundidén är förbluffande enkel: i stället för absoluta ackordnamn (som <em>G, C, D, Em</em>) skriver du <strong>steget i durskalan</strong> som en arabisk siffra från <strong>1 till 7</strong>. Högst upp på bladet står den önskade tonarten en enda gång (t.ex. <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5 – de tre durstegen (tonika, subdominant, dominant)</strong>
+              <span>Har inget extra tecken i grundformen: i C-dur är de <strong>C (1)</strong>, <strong>F (4)</strong> och <strong>G (5)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6- – de tre mollstegen</strong>
+              <span>Ett litet minus (<strong>-</strong>) eller <strong>m</strong> markerar moll: i C-dur alltså <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> och <strong>Am (6-)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7° – det förminskade steget (eller 5/7)</strong>
+              <span>Det 7:e steget är av naturen förminskat (i C-dur: <strong>B°</strong>). I pop och country dyker i stället omvändningen <strong>5/7</strong> (G över bastonen B) upp extremt ofta!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Skillnaden mot romerska siffror (I – V – vi – IV)</h4>
+          <p>
+            Musikaliskt betyder <strong>I – V – vi – IV</strong> och <strong>1 – 5 – 6- – 4</strong> exakt samma sak. Romerska siffror kommer från klassisk harmonilära, men i den stressiga studion går arabiska siffror mycket snabbare att skriva för hand och är lätta att skilja åt på två meters avstånd (ingen blandar ihop <code>4</code> och <code>6-</code>, medan <code>iv</code> och <code>vi</code> ser lika ut i halvmörkret!).
+          </p>
+        </div>
+
+        <h3>3. De viktigaste tecknen (studions kortskrift)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">Minus (eller m) = mollackord</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">Snedstreck = ackord över en annan baston</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">Understruket = 2 ackord i en takt (split bar)</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">Diamant = slå an en gång &amp; låt klinga ut</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">Cirkel = förminskad treklang</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">Push = tidigarelagd insats (synkop)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>1 siffra = 1 hel takt:</strong> Står det <code>1 4 5 1</code> får varje ackord en hel takt (oftast 4 slag).
+          </li>
+          <li>
+            <strong>Understrykning = split bar (delad takt):</strong> Står två siffror understrukna tillsammans (<u>4 &nbsp; 5</u>) delar de på en takt (2 slag var).
+          </li>
+          <li>
+            <strong>Mollåtar i studion:</strong> Många musiker i Nashville tänker utifrån den <em>parallella durskalan</em> även i mollåtar. En låt i a-moll står då ofta under ”Key: C” som <strong>6- – 4 – 1 – 5</strong>. Då går alla invanda siffermönster att använda direkt.
+          </li>
+        </ul>
+
+        <h3>4. Typiska studiofärger &amp; slashackord</h3>
+        <p>
+          Utöver de 7 grundstegen möter du de här sex studioklassikerna i nästan varje modernt country-, pop- eller gospelblad (exempel i <strong>C-dur</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E) – första omvändningen med tersen i basen</strong>
+              <span>Binder ihop <strong>1 → 1/3 → 4</strong> (C → C/E → F) med en härligt flytande baslinje (C → E → F).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G) – förhållningen i gospel &amp; pop (9sus4-klang)</strong>
+              <span>Låter varmt, svävande och elegant före slutackordet. Kännetecknet för tusentals ballader från 80- och 90-talet.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/B) – genomgångsbas (b)</strong>
+              <span>Ersätter mycket ofta den förminskade 7° i studion och leder mjukt nedåt med den fallande basen <strong>1 → 5/7 → 6-</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B♭) – rock- &amp; southernfärg</strong>
+              <span>Lånad från mixolydisk (t.ex. <strong>1 – ♭7 – 4 – 1</strong> som i otaliga rockhymner).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm) – mollsubdominanten</strong>
+              <span>Ett kort byte <strong>4 → 4- → 1</strong> (F → Fm → C) trollar genast in vemodig filmkänsla i refrängen.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (D-dur i stället för Dm) – växeldominant till 5</strong>
+              <span>Skrivs det 2:a steget utan minus, som durackord, drar det med full fart rakt in i <strong>5</strong> (D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Slå upp direkt i det interaktiva diagrammet</h4>
+          <p>
+            I <strong>Nashvilleverktyget</strong> kan du trycka på vilken som helst av de 12 tonarterna och lyssna på alla steg direkt. I den fristående <strong>Capoöversättaren</strong> räknar du om klingande tonart, band och ackordgrepp:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Öppna Nashvilleverktyget</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Öppna Capoöversättaren</button>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Πράξη στο στούντιο και αρμονία</span>
+        <h2>Το σύστημα αριθμών του Νάσβιλ (NNS)</h2>
+        <p class="article-lead">
+          Φαντάσου μια ηχογράφηση: πέντε μουσικοί ακούν ένα τραγούδι για πρώτη φορά, γράφουν μέσα σε τρία λεπτά μία σελίδα με αριθμούς όπως <strong>1 – 5 – 6- – 4</strong>, και όταν η τραγουδίστρια λέει <em>«Πάμε έναν τόνο πιο κάτω!»</em>, κανείς δεν αλλάζει ούτε ένα ψηφίο. Αυτή είναι η μαγεία του <strong>συστήματος αριθμών του Νάσβιλ</strong>.
+        </p>
+
+        <h3>1. Πώς ξεκίνησε;</h3>
+        <p>
+          Το σύστημα γεννήθηκε στο <strong>Νάσβιλ στα τέλη της δεκαετίας του 1950</strong>, στη διάσημη <em>Music Row</em>:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Neal Matthews Jr. και The Jordanaires (τέλη δεκαετίας του 1950):</strong> Συνόδευαν τον Elvis Presley και αμέτρητα αστέρια της κάντρι και έπρεπε κάθε μέρα να προσαρμόζουν τις φωνές σε άλλους τραγουδιστές και σε αλλαγές τονικότητας της τελευταίας στιγμής. Ο Neal Matthews άρχισε να γράφει τις συγχορδίες ως απλούς αριθμούς βαθμίδων και όχι με σταθερά γράμματα.
+          </li>
+          <li>
+            <strong>Charlie McCoy και η ρυθμική ομάδα των στούντιο (δεκαετία του 1960):</strong> Ο δεξιοτέχνης της φυσαρμόνικας και πολυοργανίστας <strong>Charlie McCoy</strong> πήρε την ιδέα και την εξέλιξε σε ολόκληρη γλώσσα για ρυθμικές ομάδες (κιθάρα, μπάσο, πιάνο, pedal steel, ντραμς). Σε σφιχτές ηχογραφήσεις 3 ωρών οι θρυλικοί μουσικοί των στούντιο του Νάσβιλ (η <em>Nashville A-Team</em>) έγραφαν συχνά τρία ή τέσσερα τραγούδια χωρίς ούτε μία τυπωμένη παρτιτούρα.
+          </li>
+          <li>
+            <strong>Από σημείωση στούντιο σε παγκόσμιο πρότυπο:</strong> Επειδή ένα φύλλο λειτουργεί αμέσως και στις 12 τονικότητες, το σύστημα ξεπέρασε την κάντρι και απλώθηκε σε ποπ, ροκ, γκόσπελ, εκκλησιαστική μουσική και μπάντες σε περιοδεία σε όλο τον κόσμο.
+          </li>
+        </ul>
+
+        <h3>2. Πώς λειτουργεί;</h3>
+        <p>
+          Αντί για σταθερά γράμματα συγχορδιών (όπως <em>G, C, D, Em</em>) αριθμείς τις <strong>7 βαθμίδες της μείζονας κλίμακας</strong> από το <strong>1 ως το 7</strong>. Η τονικότητα γράφεται μόνο μία φορά στην κορυφή της σελίδας (π.χ. <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5: οι τρεις μείζονες συγχορδίες (τονική, υποδεσπόζουσα, δεσπόζουσα)</strong>
+              <span>Γράφονται ως σκέτοι αριθμοί: στη Ντο μείζονα είναι <strong>C (1)</strong>, <strong>F (4)</strong> και <strong>G (5)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6-: οι τρεις ελάσσονες συγχορδίες</strong>
+              <span>Ένα μείον (<strong>-</strong>) ή ένα <strong>m</strong> δείχνει την ελάσσονα: στη Ντο μείζονα <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> και <strong>Am (6-)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7°: η ελαττωμένη βαθμίδα (ή 5/7)</strong>
+              <span>Η 7η βαθμίδα είναι από τη φύση της ελαττωμένη (στη Ντο μείζονα: <strong>B°</strong>). Στην ποπ και στην κάντρι τα στούντιο προτιμούν συχνά τη συγχορδία σε πρώτη αναστροφή <strong>5/7</strong> (G/B).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Αριθμοί και λατινικά νούμερα (I – V – vi – IV)</h4>
+          <p>
+            Η αρμονική σημασία είναι ίδια: <strong>I – V – vi – IV</strong> και <strong>1 – 5 – 6- – 4</strong> περιγράφουν τις ίδιες ακριβώς συγχορδίες. Στη γρήγορη ζωή του στούντιο κερδίζουν οι αραβικοί αριθμοί. Γράφονται πιο γρήγορα με το χέρι και διαβάζονται χωρίς λάθος σε ένα μισοσκότεινο αναλόγιο (κανείς δεν μπερδεύει το <code>4</code> με το <code>6-</code>, ενώ το χειρόγραφο <code>iv</code> μοιάζει επικίνδυνα με το <code>vi</code>).
+          </p>
+        </div>
+
+        <h3>3. Τα βασικά σύμβολα (στενογραφία του στούντιο)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">Μείον (ή m) = ελάσσονα συγχορδία</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">Κάθετος = συγχορδία με άλλο μπάσο</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">Υπογράμμιση = 2 συγχορδίες στο ίδιο μέτρο (split bar)</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">Ρόμβος = χτύπα μία φορά και άσε να ηχεί</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">Κύκλος = ελαττωμένη τρίφωνη</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">Push = πρόωρος χτύπος (συγκοπή)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Ένας αριθμός = ένα ολόκληρο μέτρο:</strong> Το <code>1 4 5 1</code> δίνει σε κάθε συγχορδία ένα ολόκληρο μέτρο (συνήθως 4 χτύπους).
+          </li>
+          <li>
+            <strong>Υπογράμμιση = μοιρασμένο μέτρο:</strong> Δύο αριθμοί υπογραμμισμένοι μαζί (<u>4 &nbsp; 5</u>) μοιράζονται ένα μέτρο (2 χτύποι ο καθένας).
+          </li>
+          <li>
+            <strong>Τραγούδια σε ελάσσονα στο NNS:</strong> Πολλοί μουσικοί του Νάσβιλ γράφουν και τα ελάσσονα τραγούδια σε σχέση με τη <em>σχετική μείζονα</em>. Ένα τραγούδι σε Λα ελάσσονα γράφεται συχνά κάτω από το «Key: C» ως <strong>6- – 4 – 1 – 5</strong>, ώστε να μένουν ίδια τα γνωστά μοτίβα.
+          </li>
+        </ul>
+
+        <h3>4. Συνηθισμένα χρώματα του στούντιο και συγχορδίες με κάθετο</h3>
+        <p>
+          Πέρα από τις 7 διατονικές συγχορδίες, αυτά τα έξι βασικά του στούντιο εμφανίζονται κάθε μέρα σε φύλλα κάντρι, ποπ και γκόσπελ (εδώ σε <strong>Ντο μείζονα</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E): πρώτη αναστροφή με μπάσο που περπατά</strong>
+              <span>Ενώνει ομαλά <strong>1 → 1/3 → 4</strong> (C → C/E → F) με μελωδικό μπάσο προς τα πάνω (ντο → μι → φα).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G): γκόσπελ και ποπ καθυστέρηση (9sus4)</strong>
+              <span>Ζεστή, αιωρούμενη ένταση λίγο πριν από τη λύση, σήμα κατατεθέν σε κλασικές μπαλάντες ποπ και soul.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/B): προσαγωγέας στο μπάσο προς το 1</strong>
+              <span>Στις μπάντες αντικαθιστά συχνά την ελαττωμένη 7° και οδηγεί κλασικές καθόδους όπως <strong>1 → 5/7 → 6-</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B♭): δανεική συγχορδία από το ροκ και την κάντρι του Νότου</strong>
+              <span>Δανεική από τον μιξολύδιο (<strong>1 – ♭7 – 4 – 1</strong>), δίνει αμέσως τσαμπουκά και ώθηση.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm): ελάσσονα υποδεσπόζουσα</strong>
+              <span>Η κίνηση <strong>4 → 4- → 1</strong> (F → Fm → C) δίνει γλυκόπικρη, κινηματογραφική ζεστασιά.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (D αντί για Dm): παρενθετική δεσπόζουσα → 5</strong>
+              <span>Χωρίς το μείον, η μείζονα <strong>2</strong> γέρνει ανυπόμονα προς τη συγχορδία <strong>5</strong> (D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Εξερεύνησέ το ζωντανά στο διαδραστικό διάγραμμα</h4>
+          <p>
+            Στο <strong>σύστημα αριθμών του Νάσβιλ</strong> διάλεξε μία από τις 12 τονικότητες και παίξε κάθε βαθμίδα. Με τον ξεχωριστό <strong>μεταφραστή καποτάστο</strong> μετατρέπεις άμεσα τονικότητα που ακούγεται, τάστο του καποτάστο και σχήματα συγχορδιών:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Άνοιξε το διάγραμμα του Νάσβιλ</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Άνοιξε τον μεταφραστή καποτάστο</button>
         </div>
       </div>
     `

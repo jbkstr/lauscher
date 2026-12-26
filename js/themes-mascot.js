@@ -71,6 +71,7 @@ function getMascotVariantsForMood(mood = "idle") {
 const MASCOT_HD_SLOTS = new Set(["hero", "space", "stage", "warmup", "break", "welcomeGreet", "dailyRound", "homework"]);
 let _mascotHdBundleLoad = null;
 let _mascotMetalBundleLoad = null;
+let _mascotMetalHdBundleLoad = null;
 
 function isMascotMetalBundleReady() {
   return typeof LAUSCHER_MASCOT_METAL_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_VARIANTS);
@@ -110,11 +111,15 @@ function isMascotHdBundleReady() {
   return typeof LAUSCHER_MASCOT_HD_VARIANTS !== "undefined";
 }
 
+function isMascotMetalHdBundleReady() {
+  return typeof LAUSCHER_MASCOT_METAL_HD_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_HD_VARIANTS);
+}
+
 function getMascotHdVariantsForMood(key) {
-  if (key === "logo" || !isMascotHdBundleReady()) return [];
+  if (key === "logo") return [];
   const map = isMetalMascotThemeActive()
-    ? (typeof LAUSCHER_MASCOT_METAL_HD_VARIANTS !== "undefined" ? LAUSCHER_MASCOT_METAL_HD_VARIANTS : null)
-    : LAUSCHER_MASCOT_HD_VARIANTS;
+    ? (isMascotMetalHdBundleReady() ? LAUSCHER_MASCOT_METAL_HD_VARIANTS : null)
+    : (isMascotHdBundleReady() ? LAUSCHER_MASCOT_HD_VARIANTS : null);
   return map && Array.isArray(map[key]) ? map[key].filter(Boolean) : [];
 }
 
@@ -122,9 +127,41 @@ function wantsMascotHd(options) {
   return Boolean(options?.hd || (options?.slot && MASCOT_HD_SLOTS.has(options.slot)));
 }
 
-// Lädt das HD-Bundle im Hintergrund nach (im Mobile-Bundle ist es schon eingebettet) und tauscht danach
-// die sichtbaren großen Maskottchen gegen HD-Posen derselben Stimmung.
+// Lädt die Metal-HD-Posen (~1,88 MB) nur nach, wenn das Metal-Theme aktiv ist oder gewählt wird
+// (im Mobile-Bundle sind sie bereits eingebettet).
+function loadMascotMetalHdBundle() {
+  if (isMascotMetalHdBundleReady()) return Promise.resolve(true);
+  if (_mascotMetalHdBundleLoad) return _mascotMetalHdBundleLoad;
+  const placeholder = typeof document !== "undefined"
+    ? document.querySelector('script[data-lazy-mascot="metal-hd"][data-lazy-src]')
+    : null;
+  if (!placeholder) return Promise.resolve(false);
+  _mascotMetalHdBundleLoad = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = placeholder.getAttribute("data-lazy-src");
+    script.async = true;
+    script.onload = () => {
+      const ok = isMascotMetalHdBundleReady();
+      if (!ok) _mascotMetalHdBundleLoad = null;
+      if (ok && isMetalMascotThemeActive()) refreshVisibleHdMascots();
+      resolve(ok);
+    };
+    script.onerror = () => {
+      _mascotMetalHdBundleLoad = null;
+      script.remove?.();
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  return _mascotMetalHdBundleLoad;
+}
+
+// Lädt das Standard-HD-Bundle im Hintergrund nach (im Mobile-Bundle ist es schon eingebettet) und tauscht danach
+// die sichtbaren großen Maskottchen gegen HD-Posen derselben Stimmung. Im Metal-Theme wird gezielt das Metal-HD-Bundle geladen.
 function loadMascotHdBundle() {
+  if (isMetalMascotThemeActive()) {
+    return loadMascotMetalHdBundle();
+  }
   if (isMascotHdBundleReady()) return Promise.resolve(true);
   if (_mascotHdBundleLoad) return _mascotHdBundleLoad;
   const placeholder = typeof document !== "undefined"
@@ -143,6 +180,7 @@ function loadMascotHdBundle() {
     };
     script.onerror = () => {
       _mascotHdBundleLoad = null;
+      script.remove?.();
       resolve(false);
     };
     document.head.appendChild(script);
@@ -203,12 +241,25 @@ function resetMascotSlot(slotName) {
   }
 }
 
+// Sitzende Posen für die Kartenkante, über dieselben Bildschlüssel wie die
+// Effekt-Anker. Die Reihenfolge der kleinen und der HD-Bundles unterscheidet sich.
+const HERO_SEATED_POSES = new Set([
+  "1s8h3gdt4b", "99wq508q2", // Instrumentenkoffer
+  "dqzsrgou7", "1roasc27ga", // Buch
+  "1p8zbu6qwf", "gfuocw81y", // Kopfhörer
+  "16c2c8loln", "5lx1z47ha", // lauschend
+  "13pzu1wrgb", "1tr21qmb5m", "2ewcfrpw7", "1ny4uwe87m", // Metal, sitzend
+  "1vmonhhqz7", "142rthdbq2", "1ea5byrufz", "1bv7j5pcwm" // Metal, lauschend
+]);
+
 function getMascotAssetUri(mood = "idle", options = null) {
   const key = normalizeMascotMoodKey(mood);
   const useMetal = isMetalMascotThemeActive();
   const hdVariants = wantsMascotHd(options) ? getMascotHdVariantsForMood(key) : [];
   const useHd = hdVariants.length > 0;
-  const variants = useHd ? hdVariants : getMascotVariantsForMood(key);
+  const pool = useHd ? hdVariants : getMascotVariantsForMood(key);
+  const seated = options?.slot === "hero" ? pool.filter(uri => HERO_SEATED_POSES.has(getMascotFxPoseKey(uri))) : [];
+  const variants = seated.length ? seated : pool;
   const effectiveMetal = useMetal && (useHd
     ? (typeof LAUSCHER_MASCOT_METAL_HD_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_HD_VARIANTS))
     : isMascotMetalBundleReady());
@@ -231,7 +282,7 @@ function getMascotAssetUri(mood = "idle", options = null) {
     }
   }
 
-  const bagKey = (useHd ? "hd:" : "") + (effectiveMetal ? "metal:" : "std:") + key;
+  const bagKey = (useHd ? "hd:" : "") + (effectiveMetal ? "metal:" : "std:") + key + (seated.length ? ":hero" : "");
   const idx = pickNextMascotVariantIndex(bagKey, variants.length);
   const uri = variants[idx] || variants[0];
   if (slotName) {
@@ -242,8 +293,12 @@ function getMascotAssetUri(mood = "idle", options = null) {
 
 function refreshAllVisibleMascotsForTheme(force = false) {
   const nextMetal = isMetalMascotThemeActive();
-  if (nextMetal && !isMascotMetalBundleReady()) {
-    loadMascotMetalBundle();
+  if (nextMetal) {
+    if (!isMascotMetalBundleReady()) loadMascotMetalBundle();
+    if (!isMascotMetalHdBundleReady()) loadMascotMetalHdBundle();
+  } else if (_mascotMetalHdBundleLoad && !isMascotHdBundleReady()) {
+    // Nutzer kam aus Metal zurück zu einem Standard-Theme: Standard-HD jetzt nachladen
+    loadMascotHdBundle();
   }
   if (!force && _mascotRotationState.lastMetalMode === nextMetal) return;
   _mascotRotationState.lastMetalMode = nextMetal;
@@ -318,10 +373,7 @@ function startMascotAmbientRotation() {
     const welcomeEl = document.getElementById("welcomeOnboarding");
     if (welcomeEl && !welcomeEl.classList.contains("hidden")) return;
 
-    if (state.currentView === "home") {
-      const homeMood = Math.random() < 0.22 ? (Math.random() < 0.5 ? "listening" : "happy") : "idle";
-      rotateMascotSlot("heroMascotSvg", homeMood, { slot: "hero", forceRotate: true });
-    } else if (state.currentView === "space") {
+    if (state.currentView === "space") {
       rotateMascotSlot("spaceMascotSvg", "idle", { slot: "space", forceRotate: true });
     }
   }, 15000);
@@ -416,7 +468,15 @@ function getMascotSVG(mood = "idle", options = null) {
 const VISUAL_PREFS_STORAGE_KEY = "lauschebaer_visual_prefs_v1";
 const CUSTOM_THEMES_STORAGE_KEY = "lauschebaer_custom_themes_v1";
 const VALID_APPEARANCES = ["light", "dark", "system"];
-const VALID_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal", "konzertsaal", "mitternacht", "analogstudio", "klangkosmos"];
+/** Themes für Farbsehschwächen: Palette in css/color-vision.css, Auswahl in der Unter-Ansicht „color-vision“ der App-Einstellungen. */
+const COLOR_VISION_THEMES = [
+  { id: "cvd-protan", nameKey: "settings.themeProtan" },
+  { id: "cvd-deutan", nameKey: "settings.themeDeutan" },
+  { id: "cvd-tritan", nameKey: "settings.themeTritan" },
+  { id: "cvd-achromat", nameKey: "settings.themeAchromat" }
+];
+const VALID_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal", "konzertsaal", "mitternacht", "analogstudio", "klangkosmos",
+  "cvd-protan", "cvd-deutan", "cvd-tritan", "cvd-achromat"];
 const CUSTOM_THEME_SLOT_IDS = ["custom_1", "custom_2", "custom_3"];
 const ALL_VALID_THEMES = [...VALID_THEMES, ...CUSTOM_THEME_SLOT_IDS];
 
@@ -468,7 +528,7 @@ const CUSTOM_THEME_TEMPLATES = {
     borderStrong: "rgba(61, 64, 91, 0.22)"
   },
   "waldlichtung-dark": {
-    bgBase: "#212329", surfaceWhite: "#2B2E36", surfaceWarm: "#343842", surfaceHover: "#3F4451",
+    bgBase: "#191C21", surfaceWhite: "#272B32", surfaceWarm: "#343842", surfaceHover: "#3F4451",
     raccoonDark: "#ECEDF3", raccoonMid: "#B8BDCB",
     sage: "#385E4C", sageStrong: "#8FD7B0",
     peach: "#6B4737", peachStrong: "#FFC099",
@@ -1001,12 +1061,15 @@ function notifyStorageSaveFailed() {
     {
       fr: "Impossible d’enregistrer les réglages – le stockage est plein ou bloqué. Sauvegarde ton profil via « Sauvegarder le profil ».",
       es: "No se pudieron guardar los ajustes: el almacenamiento está lleno o bloqueado. Haz una copia de tu perfil con «Guardar perfil».",
-      it: "Impossibile salvare le impostazioni: lo spazio di archiviazione è pieno o bloccato. Salva il tuo profilo tramite «Salva profilo».",
+      it: "Impossibile salvare le impostazioni: lo spazio di archiviazione è pieno o bloccato. Salva il tuo profilo tramite «Salva profilo».", nl: "Instellingen konden niet worden opgeslagen – de opslag is vol of geblokkeerd. Maak een back-up van je profiel via “Profiel back-uppen”.",
+      no: "Kunne ikke lagre innstillingene – lagringsplassen er full eller blokkert. Ta sikkerhetskopi av profilen din via «Lagre profil».",
       pl: "Nie udało się zapisać ustawień – pamięć jest pełna lub zablokowana. Zapisz profil przez „Zapisz profil”.",
       tr: "Ayarlar kaydedilemedi – depolama alanı dolu veya engelli. Profilini “Profili yedekle” ile yedekle.",
       uk: "Не вдалося зберегти налаштування – сховище заповнене або заблоковане. Збережи профіль через «Зберегти профіль».",
       ur: "سیٹنگز محفوظ نہیں ہو سکیں – اسٹوریج بھرا ہوا یا بند ہے۔ „پروفائل محفوظ کریں“ سے اپنا پروفائل محفوظ کریں۔",
-      ar: "تعذّر حفظ الإعدادات – مساحة التخزين ممتلئة أو محظورة. احفظ ملفك الشخصي عبر «حفظ الملف الشخصي»."
+      ar: "تعذّر حفظ الإعدادات – مساحة التخزين ممتلئة أو محظورة. احفظ ملفك الشخصي عبر «حفظ الملف الشخصي».",
+      sv: "Inställningarna kunde inte sparas – lagringen är full eller blockerad. Spara din profil via ”Säkerhetskopiera profil”.",
+      el: "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων. Ο χώρος είναι γεμάτος ή κλειδωμένος. Κράτα αντίγραφο με το «Αντίγραφο προφίλ»."
     }
   ), "error", 6500);
 }
@@ -1085,8 +1148,8 @@ const THEME_PALETTE_META = {
       wave3: "#3D405B"
     },
     dark: {
-      bg: "#212329",
-      swatches: ["#212329", "#385E4C", "#6B4737", "#4B4173"],
+      bg: "#191C21",
+      swatches: ["#191C21", "#385E4C", "#6B4737", "#4B4173"],
       grid: "rgba(236, 237, 243, 0.22)",
       zeroLine: "rgba(236, 237, 243, 0.12)",
       track1Label: "#8FD7B0",
@@ -1304,6 +1367,110 @@ const THEME_PALETTE_META = {
       wave2: "#B79CFF",
       wave3: "#F7DA8F"
     }
+  },
+  "cvd-protan": {
+    light: {
+      bg: "#F3F6FB",
+      swatches: ["#F3F6FB", "#A9CDF7", "#FFE08A", "#CBD0D9"],
+      grid: "rgba(31, 42, 60, 0.25)",
+      zeroLine: "rgba(31, 42, 60, 0.12)",
+      track1Label: "#0A55A8",
+      track2Label: "#8F3600",
+      track3Label: "#1F2A3C",
+      wave1: "#2F7FD6",
+      wave2: "#C04A00",
+      wave3: "#1F2A3C"
+    },
+    dark: {
+      bg: "#171C26",
+      swatches: ["#171C26", "#1F4F8C", "#5E4A12", "#4A5160"],
+      grid: "rgba(234, 239, 248, 0.22)",
+      zeroLine: "rgba(234, 239, 248, 0.12)",
+      track1Label: "#8FC0FF",
+      track2Label: "#FFA95E",
+      track3Label: "#EAEFF8",
+      wave1: "#6FAEFF",
+      wave2: "#FF9B45",
+      wave3: "#EAEFF8"
+    }
+  },
+  "cvd-deutan": {
+    light: {
+      bg: "#FBF7F0",
+      swatches: ["#FBF7F0", "#A6D3F2", "#FFC994", "#DCC9DA"],
+      grid: "rgba(38, 48, 62, 0.25)",
+      zeroLine: "rgba(38, 48, 62, 0.12)",
+      track1Label: "#005A92",
+      track2Label: "#9A3600",
+      track3Label: "#26303E",
+      wave1: "#0072B2",
+      wave2: "#AE3700",
+      wave3: "#26303E"
+    },
+    dark: {
+      bg: "#1D1B1A",
+      swatches: ["#1D1B1A", "#15507A", "#7A3E12", "#573A53"],
+      grid: "rgba(240, 236, 230, 0.22)",
+      zeroLine: "rgba(240, 236, 230, 0.12)",
+      track1Label: "#7CC5F0",
+      track2Label: "#FF9F60",
+      track3Label: "#F0ECE6",
+      wave1: "#56B4E9",
+      wave2: "#F27A33",
+      wave3: "#F0ECE6"
+    }
+  },
+  "cvd-tritan": {
+    light: {
+      bg: "#F6F6F5",
+      swatches: ["#F6F6F5", "#A5E3DA", "#FFC2C2", "#D3D3CF"],
+      grid: "rgba(37, 41, 43, 0.25)",
+      zeroLine: "rgba(37, 41, 43, 0.12)",
+      track1Label: "#00685D",
+      track2Label: "#AD1535",
+      track3Label: "#25292B",
+      wave1: "#008577",
+      wave2: "#D32344",
+      wave3: "#25292B"
+    },
+    dark: {
+      bg: "#191B1C",
+      swatches: ["#191B1C", "#0E5A52", "#7A2438", "#4C4F50"],
+      grid: "rgba(236, 239, 239, 0.22)",
+      zeroLine: "rgba(236, 239, 239, 0.12)",
+      track1Label: "#5AD3C2",
+      track2Label: "#FF94A2",
+      track3Label: "#ECEFEF",
+      wave1: "#35C4B1",
+      wave2: "#FF7A8C",
+      wave3: "#ECEFEF"
+    }
+  },
+  "cvd-achromat": {
+    light: {
+      bg: "#DEDDDA",
+      swatches: ["#DEDDDA", "#A09F9C", "#F9F8F6", "#C4C3C0"],
+      grid: "rgba(22, 22, 21, 0.25)",
+      zeroLine: "rgba(22, 22, 21, 0.12)",
+      track1Label: "#0E0E0D",
+      track2Label: "#3A3937",
+      track3Label: "#161615",
+      wave1: "#0E0E0D",
+      wave2: "#4A4947",
+      wave3: "#161615"
+    },
+    dark: {
+      bg: "#141414",
+      swatches: ["#141414", "#5A5958", "#0F0F0F", "#403F3E"],
+      grid: "rgba(225, 224, 221, 0.22)",
+      zeroLine: "rgba(225, 224, 221, 0.12)",
+      track1Label: "#F2F1EE",
+      track2Label: "#C9C8C5",
+      track3Label: "#E1E0DD",
+      wave1: "#F2F1EE",
+      wave2: "#B0AFAC",
+      wave3: "#E1E0DD"
+    }
   }
 };
 
@@ -1378,7 +1545,9 @@ function writeNativeStorageMirrorNow() {
       ? localStorage.getItem(REMINDER_PREFS_STORAGE_KEY)
       : null;
     if (!visual && !profile && !customThemes && !reminders) return;
-    const payload = JSON.stringify({ v: 1, visual, profile, customThemes, reminders });
+    // Eine Zustimmung zur Übungsstatistik gilt nur für den Speicher dieser Installation, gespiegelt wird nur das Nein
+    const practiceStats = getPracticeStatsChoice() === "off" ? "off" : null;
+    const payload = JSON.stringify({ v: 1, visual, profile, customThemes, reminders, practiceStats });
     Promise.resolve(fs.writeFile({
       path: NATIVE_STORAGE_MIRROR_PATH,
       data: payload,
@@ -1450,6 +1619,7 @@ async function restoreNativeStorageMirrorIfNeeded() {
       localStorage.setItem(REMINDER_PREFS_STORAGE_KEY, parsed.reminders);
       restoredAny = true;
     }
+    if (parsed.practiceStats === "off") localStorage.setItem(PRACTICE_STATS_STORAGE_KEY, "off");
     return restoredAny;
   } catch (_err) {
     return false;

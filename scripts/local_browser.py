@@ -16,16 +16,18 @@ spec.loader.exec_module(capture)
 
 
 @contextmanager
-def browser(chrome=None, *, warnings=False):
+def browser(chrome=None, *, warnings=False, a11y=False):
     chrome = chrome or capture.find_chrome()
     if not Path(chrome).is_file():
         raise FileNotFoundError(f"Chrome nicht gefunden: {chrome}")
+    # Element.computedName/computedRole: Namen und Rollen, wie Chrome sie an Bildschirmleser gibt
+    flags = ['--enable-blink-features=ComputedAccessibilityInfo'] if a11y else []
     capture.ThreadedTCPServer.request_queue_size = 64
     server, port = capture.start_static_server(ROOT)
     try:
         with tempfile.TemporaryDirectory(prefix='lauscher_check_') as profile:
             debug = capture.get_free_port()
-            proc = subprocess.Popen([chrome, '--headless=new', '--mute-audio',
+            proc = subprocess.Popen([chrome, *flags, '--headless=new', '--mute-audio',
                 f'--user-data-dir={profile}', f'--remote-debugging-port={debug}',
                 '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
                 '--disable-sync', '--autoplay-policy=no-user-gesture-required', 'about:blank'],
@@ -54,6 +56,17 @@ def browser(chrome=None, *, warnings=False):
                         console[k] = (...a) => { auditErrors.push(a.join(' ')); log(...a); };
                       }
                     """})
+                    if a11y:
+                        # Handy mit reduzierter Bewegung; ohne Fokus-Emulation gäbe es im Headless-Chrome kein :focus-visible
+                        c.call('Emulation.setFocusEmulationEnabled', {'enabled': True})
+                        c.call('Emulation.setTouchEmulationEnabled', {'enabled': True, 'maxTouchPoints': 5})
+                        c.call('Emulation.setEmulatedMedia', {'features': [{'name': 'prefers-reduced-motion', 'value': 'reduce'}]})
+                        # Der Willkommens-Assistent sperrt sonst die ganze App (inert)
+                        c.call('Page.addScriptToEvaluateOnNewDocument', {'source': """
+                          if (!localStorage.getItem('lauschebaer_visual_prefs_v1')) {
+                            localStorage.setItem('lauschebaer_visual_prefs_v1', JSON.stringify({ onboardingDone: true }));
+                          }
+                        """})
                     c.call('Page.navigate', {'url': f'http://127.0.0.1:{port}/index.html'})
                     for _ in range(300):
                         if c.eval_js("location.protocol==='http:' && document.readyState==='complete' && typeof audioEngine==='object'"):

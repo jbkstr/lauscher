@@ -155,6 +155,7 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
         "native_changed": native_changed,
         "only_docs": only_docs,
         "markup_changed": "index.html" in files,
+        "a11y_hint": scope.A11Y_HINT if css_changed or js_logic else "",
     }
 
     steps: list[tuple[str, list[str], bool]] = []
@@ -218,6 +219,8 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
                 [find_node(), str(SCRIPTS_DIR / "run-tests.js"), f"--suite={suite_arg}", "--quiet"],
                 True,
             ))
+        if any(scope.GLOSSARY_TOOL_RE.match(f) for f in files):
+            steps.append(("test-glossary", [py, "-m", "unittest", "scripts/tests/test_glossary.py"], False))
     else:
         check_cmd = [py, str(SCRIPTS_DIR / "check-project.py")]
         if args.dev:
@@ -246,6 +249,8 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
         # Bewusst nicht in check-project.py: Das sperrt auch den Deploy, und dieser Test betrifft nur ein Werkzeug
         if any(scope.CONTEXT_TOOL_RE.match(f) for f in files) or args.tier == "deep" or args.force:
             steps.append(("test-context", [py, "-m", "unittest", "scripts/tests/test_context.py"], False))
+        if any(scope.GLOSSARY_TOOL_RE.match(f) for f in files) or args.tier == "deep" or args.force:
+            steps.append(("test-glossary", [py, "-m", "unittest", "scripts/tests/test_glossary.py"], False))
         if CONTRAST_TOOL_FILES.intersection(files) or args.tier == "deep" or args.force:
             steps.append(("test-contrast", [py, "-m", "unittest", "scripts/tests/test_check_css_contrast.py"], False))
 
@@ -268,6 +273,8 @@ def print_browser_hints(info: dict, *, synced: bool, base: str, explicit: bool) 
             hints.append("Textlayout: python3 scripts/browser-check.py --changed --base " + shlex.quote(base))
     elif info["js_logic"] and not info["layout_changed"]:
         hints.append("Betroffene Ansicht im Browser öffnen (Konsole fehlerfrei)")
+    if info["a11y_hint"]:
+        hints.append(info["a11y_hint"])
     if not synced and (info["web_changed"] or info["native_changed"]):
         hints.append("Native Sync am Paketende und vor Gerätetest/Release nach erfolgreichem Build: python3 scripts/finish.py --sync-only")
     for h in hints:

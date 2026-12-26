@@ -115,6 +115,7 @@ const _fb = {
   labelMode: "notes",   // "notes" | "intervals" | "fingers"
   // Akkord-Modus
   chordRoot: 0,         // C
+  chordRootLetter: null, // Stammbuchstabe aus „Akkord finden“ (Des statt Cis), sonst wie auf dem Grundton-Knopf
   chordQuality: "maj",
   chordBass: "root",    // "root" | 0..11
   voicings: [],
@@ -131,8 +132,6 @@ const _fb = {
   scaleBoxes: [],
   // Runtime
   timers: [],
-  vibrations: new Map(),
-  vibeRafId: null,
   voicingCache: new Map(),
   bound: false
 };
@@ -146,6 +145,7 @@ const FB_STRING_VIBE_CFG = [
   { width: 1.5, maxAmp: 1.85, freq: 0.116, wound: false },
   { width: 1.2, maxAmp: 1.55, freq: 0.136, wound: false }
 ];
+const FB_VIBE_MIN_MS = 320;
 
 function isFretboardReducedMotion() {
   try {
@@ -155,7 +155,7 @@ function isFretboardReducedMotion() {
   }
 }
 
-function resetFretboardStringWire(row) {
+function resetStringVibrationRow(row) {
   if (!row) return;
   row.classList.remove("is-vibrating");
   const wire = row.querySelector(".fb-string-wire");
@@ -166,20 +166,10 @@ function resetFretboardStringWire(row) {
   row.querySelector(".fb-string-vibe-svg")?.remove();
 }
 
-function stopFretboardStringVibrations() {
-  if (_fb.vibeRafId !== null) {
-    cancelAnimationFrame(_fb.vibeRafId);
-    _fb.vibeRafId = null;
-  }
-  _fb.vibrations.clear();
-  document.querySelectorAll("#fbNeckHost .fb-string-row").forEach(resetFretboardStringWire);
-}
-
-function ensureFretboardVibeSvg(row, stringIdx) {
+function ensureStringVibrationSvg(row, cfg) {
   let svg = row.querySelector(".fb-string-vibe-svg");
   if (svg) return svg;
   const ns = "http://www.w3.org/2000/svg";
-  const cfg = FB_STRING_VIBE_CFG[stringIdx] || FB_STRING_VIBE_CFG[3];
   svg = document.createElementNS(ns, "svg");
   svg.setAttribute("class", `fb-string-vibe-svg${cfg.wound ? " is-wound" : ""}`);
   svg.setAttribute("aria-hidden", "true");
@@ -203,97 +193,113 @@ function ensureFretboardVibeSvg(row, stringIdx) {
   return svg;
 }
 
-function stepFretboardStringVibrations(nowMs) {
-  _fb.vibeRafId = null;
-  const host = document.getElementById("fbNeckHost");
-  if (!host || !host.isConnected || _fb.vibrations.size === 0) {
-    if (_fb.vibrations.size > 0 && (!host || !host.isConnected)) {
-      _fb.vibrations.clear();
-    }
-    return;
+/** Ein Bild der schwingenden Saite. geometry: width, height, startX (ab hier schwingt sie), bridgeX (Steg), ampScale */
+function drawStringVibration(row, vibe, elapsed, cfg, { width, height, startX, bridgeX, ampScale = 1 }) {
+  const reducedMotion = isFretboardReducedMotion();
+  const progress = Math.max(0, Math.min(1, elapsed / vibe.durationMs));
+  const env = Math.exp(-3.3 * progress) * (1 - progress * 0.25);
+  // Kurze gegriffene Saiten in hohen Bünden schwingen minimal straffer aus
+  const fretDamp = Math.max(0.58, 1 - vibe.fret * 0.025);
+  const amp = reducedMotion ? 0 : cfg.maxAmp * ampScale * fretDamp * env;
+  const dy = amp * Math.sin(elapsed * cfg.freq * (1 + vibe.fret * 0.035));
+
+  // Ruhender Saitenteil links vom gegriffenen Bund bleibt still
+  row.classList.add("is-vibrating");
+  const wire = row.querySelector(".fb-string-wire");
+  if (wire) {
+    wire.style.right = "auto";
+    wire.style.width = `${startX}px`;
   }
 
-  const reducedMotion = isFretboardReducedMotion();
-  const toDelete = [];
+  const svg = ensureStringVibrationSvg(row, cfg);
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  const midY = height / 2;
+  const ctrlX = startX + (bridgeX - startX) * 0.46;
 
-  _fb.vibrations.forEach((vibe, stringIdx) => {
-    const row = host.querySelector(`.fb-string-row[data-string-idx="${stringIdx}"]`);
-    const elapsed = nowMs - vibe.startMs;
-    if (!row || elapsed >= vibe.durationMs) {
-      resetFretboardStringWire(row);
-      toDelete.push(stringIdx);
-      return;
-    }
+  const core = svg.querySelector(".fb-string-vibe-core");
+  const halo = svg.querySelector(".fb-string-vibe-halo");
 
-    const totalW = Math.max(FB_MAX_FRET * FB_FRET_PX, row.clientWidth - 58);
-    const startX = vibe.fret > 0 ? Math.min(totalW - 12, vibe.fret * FB_FRET_PX - 4) : 0;
-    const spanW = Math.max(12, totalW - startX);
-    const progress = Math.max(0, Math.min(1, elapsed / vibe.durationMs));
-    const env = Math.exp(-3.3 * progress) * (1 - progress * 0.25);
-
-    const cfg = FB_STRING_VIBE_CFG[stringIdx] || FB_STRING_VIBE_CFG[3];
-    // Kurze gegriffene Saiten in hohen Bünden schwingen minimal straffer aus
-    const fretDamp = Math.max(0.58, 1 - vibe.fret * 0.025);
-    const amp = reducedMotion ? 0 : cfg.maxAmp * fretDamp * env;
-    const dy = amp * Math.sin(elapsed * cfg.freq * (1 + vibe.fret * 0.035));
-
-    // Ruhender Saitenteil links vom gegriffenen Bund bleibt still
-    row.classList.add("is-vibrating");
-    const wire = row.querySelector(".fb-string-wire");
-    if (wire) {
-      wire.style.right = "auto";
-      wire.style.width = `${startX}px`;
-    }
-
-    const svg = ensureFretboardVibeSvg(row, stringIdx);
-    svg.setAttribute("viewBox", `0 0 ${totalW} 34`);
-    const midY = 17;
-    // Virtueller Steg rechts außerhalb des sichtbaren 15. Bunds → natürliche Biegung ohne Knick am Rand
-    const bridgeX = totalW + 170;
-    const ctrlX = startX + (bridgeX - startX) * 0.46;
-
-    const core = svg.querySelector(".fb-string-vibe-core");
-    const halo = svg.querySelector(".fb-string-vibe-halo");
-
-    if (core) {
-      core.setAttribute("d", `M ${startX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY + dy).toFixed(2)} ${bridgeX} ${midY}`);
-      core.style.opacity = String(0.88 + 0.12 * env);
-    }
-    if (halo) {
-      const hEnv = reducedMotion ? (cfg.width * 0.6 + 1.4 * env) : (Math.max(cfg.width * 0.5, amp * 0.92 + cfg.width * 0.45));
-      halo.setAttribute(
-        "d",
-        `M ${startX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY - hEnv).toFixed(2)} ${bridgeX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY + hEnv).toFixed(2)} ${startX} ${midY} Z`
-      );
-      halo.style.opacity = String((reducedMotion ? 0.34 : 0.24) * env);
-    }
-  });
-
-  toDelete.forEach(s => _fb.vibrations.delete(s));
-
-  if (_fb.vibrations.size > 0) {
-    _fb.vibeRafId = requestAnimationFrame(stepFretboardStringVibrations);
+  if (core) {
+    core.setAttribute("d", `M ${startX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY + dy).toFixed(2)} ${bridgeX} ${midY}`);
+    core.style.opacity = String(0.88 + 0.12 * env);
+  }
+  if (halo) {
+    const hEnv = reducedMotion ? (cfg.width * 0.6 + 1.4 * env) : (Math.max(cfg.width * 0.5, amp * 0.92 + cfg.width * 0.45));
+    halo.setAttribute(
+      "d",
+      `M ${startX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY - hEnv).toFixed(2)} ${bridgeX} ${midY} Q ${ctrlX.toFixed(1)} ${(midY + hEnv).toFixed(2)} ${startX} ${midY} Z`
+    );
+    halo.style.opacity = String((reducedMotion ? 0.34 : 0.24) * env);
   }
 }
+
+/**
+ * Schwingende Saiten eines Griffbretts, genutzt vom Werkzeug und von js/tab-input.js. Die Zeilen werden in jedem Bild neu
+ * gesucht, sie dürfen also zwischendurch neu gezeichnet werden.
+ * getRow(s) → Zeile oder null, getConfig(s) → Eintrag wie in FB_STRING_VIBE_CFG, getGeometry(row, fret) → Maße in px
+ */
+function createStringVibrations({ getRow, getConfig, getGeometry }) {
+  const active = new Map();
+  let rafId = null;
+
+  const step = nowMs => {
+    rafId = null;
+    active.forEach((vibe, s) => {
+      const row = getRow(s);
+      const elapsed = nowMs - vibe.startMs;
+      if (row && elapsed < vibe.durationMs) {
+        drawStringVibration(row, vibe, elapsed, getConfig(s), getGeometry(row, vibe.fret));
+        return;
+      }
+      resetStringVibrationRow(row);
+      active.delete(s);
+    });
+    if (active.size > 0) rafId = requestAnimationFrame(step);
+  };
+
+  return {
+    pluck(s, fret, durationMs) {
+      const startMs = (typeof performance !== "undefined" && typeof performance.now === "function") ? performance.now() : Date.now();
+      active.set(s, { fret, startMs, durationMs: Math.max(FB_VIBE_MIN_MS, durationMs) });
+      if (rafId === null) rafId = requestAnimationFrame(step);
+    },
+    stop() {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = null;
+      active.forEach((_, s) => resetStringVibrationRow(getRow(s)));
+      active.clear();
+    }
+  };
+}
+
+const fretboardVibrations = createStringVibrations({
+  getRow: s => document.querySelector(`#fbNeckHost .fb-string-row[data-string-idx="${s}"]`),
+  getConfig: s => FB_STRING_VIBE_CFG[s] || FB_STRING_VIBE_CFG[3],
+  getGeometry(row, fret) {
+    const width = Math.max(FB_MAX_FRET * FB_FRET_PX, row.clientWidth - 58);
+    return {
+      width, height: 34,
+      startX: fret > 0 ? Math.min(width - 12, fret * FB_FRET_PX - 4) : 0,
+      bridgeX: width + 170 // Steg rechts außerhalb des sichtbaren 15. Bunds → natürliche Biegung ohne Knick am Rand
+    };
+  }
+});
 
 function vibrateFretboardString(stringIdx, fret = 0, durationMs = 1050) {
   if (!Number.isInteger(stringIdx) || stringIdx < 0 || stringIdx > 5) return;
   const safeFret = Number.isFinite(fret) ? Math.max(0, Math.min(FB_MAX_FRET, Math.round(fret))) : 0;
-  const nowMs = (typeof performance !== "undefined" && typeof performance.now === "function")
-    ? performance.now()
-    : Date.now();
-  _fb.vibrations.set(stringIdx, {
-    fret: safeFret,
-    startMs: nowMs,
-    durationMs: Math.max(320, durationMs)
-  });
-  if (_fb.vibeRafId === null) {
-    _fb.vibeRafId = requestAnimationFrame(stepFretboardStringVibrations);
-  }
+  fretboardVibrations.pluck(stringIdx, safeFret, durationMs);
 }
 
 function getFretboardTuning() {
   return FB_TUNINGS.find(t => t.id === _fb.tuningId) || FB_TUNINGS[0];
+}
+
+/** Saitenname wie am Griffbrett: nach Leersaite, die höchste klein geschrieben */
+function getFretboardStringLabel(tuning, s) {
+  const pc = ((tuning.midis[s] % 12) + 12) % 12;
+  const name = formatFreeplayPitchClass(pc, [1, 3, 8, 10].includes(pc));
+  return s === 5 ? name.toLowerCase() : name;
 }
 
 function getFretboardQualityDef(id) {
@@ -302,6 +308,17 @@ function getFretboardQualityDef(id) {
 
 function getFretboardScaleDef(id) {
   return FB_SCALES.find(s => s.id === id) || FB_SCALES[0];
+}
+
+/** Schreibweise im Akkord-Reiter: Der gewählte Grundton behält seinen Namen, notfalls mit Doppelvorzeichen (Cis+ mit Gisis). */
+function getFretboardChordLetters(q = getFretboardQualityDef(_fb.chordQuality)) {
+  const rootLetter = _fb.chordRootLetter ?? FREEPLAY_ROOT_LETTERS[_fb.chordRoot];
+  const roles = q.intervals.map(offset => getFreeplayDegreeRole(offset, q.id));
+  return getFreeplayNoteLetters(_fb.chordRoot, rootLetter, q.intervals, roles, getFretboardActiveBassPc());
+}
+
+function getFretboardScaleLetters(scale = getFretboardScaleDef(_fb.scaleId)) {
+  return getFreeplayNoteLetters(_fb.scaleRoot, FREEPLAY_ROOT_LETTERS[_fb.scaleRoot], scale.intervals, scale.degrees);
 }
 
 function getFretboardActiveBassPc() {
@@ -313,8 +330,8 @@ function getFretboardActiveBassPc() {
 function clearFretboardTimers() {
   _fb.timers.forEach(id => clearTimeout(id));
   _fb.timers = [];
-  document.querySelectorAll("#fbNeckHost .is-playing").forEach(el => el.classList.remove("is-playing"));
-  stopFretboardStringVibrations();
+  document.querySelectorAll("#fbNeckHost .is-playing, #fbTabStrip .is-playing").forEach(el => el.classList.remove("is-playing"));
+  fretboardVibrations.stop();
 }
 
 function pulseFretboardPosition(stringIdx, fret, durationMs = 360, vibeDurationMs = null) {
@@ -333,6 +350,17 @@ function pulseFretboardPosition(stringIdx, fret, durationMs = 360, vibeDurationM
     target.classList.remove("is-playing");
   }, durationMs);
   _fb.timers.push(tid);
+}
+
+/** Laufmarkierung im Tab: immer nur ein Schlag, passend zum gerade klingenden Ton */
+function markFretboardTabBeat(index, durationMs) {
+  const strip = document.getElementById("fbTabStrip");
+  if (!strip || strip.classList.contains("hidden")) return;
+  strip.querySelectorAll(".is-playing").forEach(el => el.classList.remove("is-playing"));
+  const beat = strip.querySelector(`[data-tab-beat="${index}"]`);
+  if (!beat) return;
+  beat.classList.add("is-playing");
+  _fb.timers.push(setTimeout(() => beat.classList.remove("is-playing"), durationMs));
 }
 
 function fretsToSoundingNotes(frets, tuningMidis) {
@@ -733,8 +761,12 @@ function generateGuitarChordVoicings(rootPc, qualityId, bassPc, tuning) {
 
 function getFretboardVoicingShortLabel(v) {
   if (!v) return "";
+  // Eigene Übersetzungen: Der gemeinsame Eintrag „Offen“ meint eine noch nicht gelöste Aufgabe („En attente“)
   return v.posFret === 0
-    ? tr("Offen", "Open")
+    ? tr("Offen", "Open", {
+      fr: "Ouvert", es: "Abierto", it: "Aperto", nl: "Open", no: "Åpen", pl: "Otwarty",
+      tr: "Açık", uk: "Відкритий", ur: "کھلا", ar: "مفتوح", sv: "Öppet", el: "Ανοιχτά"
+    })
     : tf("Bund {f}", "Fret {f}", { f: v.posFret });
 }
 
@@ -785,7 +817,7 @@ function scrollFretboardToRange(minFret, maxFret) {
 }
 
 async function playFretboardSingleNote(midi, stringIdx = null, fret = null) {
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "fretboard", trackGen: false }))) return;
   const noteName = midiToNote(midi);
   audioEngine.playInstrumentSample("guitar", [noteName], 1.15, 0, 1.0 * FB_GUITAR_GAIN_BOOST);
   if (stringIdx !== null && fret !== null) {
@@ -799,7 +831,7 @@ async function playFretboardFrets(frets, stepMs = 30) {
   const sounding = fretsToSoundingNotes(frets, tuning.midis);
   if (sounding.length === 0) return;
 
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "fretboard" }))) return;
   stopPlayback();
 
   const noteNames = sounding.map(n => midiToNote(n.midi));
@@ -812,10 +844,20 @@ async function playFretboardFrets(frets, stepMs = 30) {
     }, idx * stepMs);
     _fb.timers.push(tid);
   });
+
+  // Tab: angeschlagen = erster Schlag (alle Zahlen), gezupft = danach Ton für Ton. Tonleitern zeigen den Lauf, nicht diesen Akkord.
+  if (_fb.tab === "scales") return;
+  if (stepMs <= 80 || sounding.length === 1) {
+    markFretboardTabBeat(0, sounding.length * stepMs + 520);
+  } else {
+    sounding.forEach((n, idx) => {
+      _fb.timers.push(setTimeout(() => markFretboardTabBeat(idx + 1, 320), idx * stepMs));
+    });
+  }
 }
 
-async function playFretboardScaleRun() {
-  clearFretboardTimers();
+/** Aufsteigender Lauf der gewählten Tonleiter in der gewählten Lage (höchstens 15 Töne) */
+function getFretboardScaleRun() {
   const tuning = getFretboardTuning();
   const scale = getFretboardScaleDef(_fb.scaleId);
   const scaleSet = new Set(scale.intervals.map(i => (_fb.scaleRoot + i) % 12));
@@ -846,16 +888,22 @@ async function playFretboardScaleRun() {
   }
 
   const allSorted = [...byMidi.values()].sort((a, b) => a.midi - b.midi);
-  if (allSorted.length === 0) return;
+  if (allSorted.length === 0) return [];
 
   // Ab dem ersten Grundton starten (falls vorhanden) für ein musikalisches Hörgefühl
   let startIdx = allSorted.findIndex(n => n.pc === _fb.scaleRoot);
   if (startIdx < 0) startIdx = 0;
-  const asc = allSorted.slice(startIdx, startIdx + 15);
+  return allSorted.slice(startIdx, startIdx + 15);
+}
+
+async function playFretboardScaleRun() {
+  clearFretboardTimers();
+  const asc = getFretboardScaleRun();
+  if (asc.length === 0) return;
   const desc = asc.length > 2 ? asc.slice(0, -1).reverse() : [];
   const sequence = asc.concat(desc);
 
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "fretboard" }))) return;
   stopPlayback();
 
   const stepMs = 195;
@@ -865,6 +913,7 @@ async function playFretboardScaleRun() {
   sequence.forEach((n, idx) => {
     const tid = setTimeout(() => {
       pulseFretboardPosition(n.stringIdx, n.fret, 230, 500);
+      markFretboardTabBeat(idx < asc.length ? idx : sequence.length - 1 - idx, 230);
     }, idx * stepMs);
     _fb.timers.push(tid);
   });
@@ -879,7 +928,7 @@ async function playFretboardScaleCompanionChord() {
     return;
   }
   // Fallback: Grundton + Terz + Quinte spielen
-  await ensureAudioReady();
+  if (!(await ensureAudioReadyFor({ view: "fretboard" }))) return;
   const base = 48 + _fb.scaleRoot;
   const q = getFretboardQualityDef(scale.companion || "maj");
   const notes = q.intervals.map(i => midiToNote(base + i));
@@ -914,33 +963,41 @@ function getFretboardQualityLabel(q) {
   return tr(q.de || q.btn, q.en || q.btnEn);
 }
 
-function renderFretboardTuningSelects() {
-  const html = FB_TUNINGS.map(t => `<option value="${t.id}"${t.id === _fb.tuningId ? " selected" : ""}>${escapeHtml(tr(t.de, t.en))}</option>`).join("");
-  ["fbTuningSelect", "fbReverseTuningSelect", "fbScaleTuningSelect"].forEach(id => {
-    const sel = document.getElementById(id);
-    if (sel) {
-      sel.innerHTML = html;
-      sel.value = _fb.tuningId;
+// Stimmungs-Auswahl (synchron in allen 3 Tabs)
+function renderFretboardTuningDropdowns() {
+  const options = FB_TUNINGS.map(t => ({ key: t.id, label: tr(t.de, t.en) }));
+  ["fbTuning", "fbReverseTuning", "fbScaleTuning"].forEach(id => renderFieldDropdown({
+    containerEl: document.getElementById(`${id}Dropdown`),
+    key: `field-${id}`,
+    ariaLabelledBy: `${id}Label`,
+    options,
+    selectedKey: _fb.tuningId,
+    onSelect: (tuningId) => {
+      _fb.tuningId = tuningId;
+      _fb.voicingCache.clear();
+      loadFretboardChordVoicings({ resetIndex: true });
+      renderFretboardView({ autoScroll: _fb.tab !== "reverse" });
     }
-  });
+  }));
 }
 
 function renderFretboardRootGrids() {
-  const buildRootButtons = (activePc, attr) => {
+  const buildRootButtons = (activePc, attr, activeLetter = null) => {
     const pcs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     return pcs.map(pc => {
-      const preferFlat = [3, 8, 10].includes(pc);
-      const label = formatFreeplayPitchClass(pc, preferFlat);
+      const label = formatFreeplayNote(pc, pc === activePc && activeLetter !== null ? { [pc]: activeLetter } : FREEPLAY_ROOT_LETTERS);
       return `<button type="button" class="fb-root-btn${pc === activePc ? " active" : ""}" aria-pressed="${pc === activePc}" ${attr}="${pc}">${escapeHtml(label)}</button>`;
     }).join("");
   };
 
   const chordRootHost = document.getElementById("fbChordRootGrid");
   if (chordRootHost) {
-    chordRootHost.innerHTML = buildRootButtons(_fb.chordRoot, "data-fb-chord-root");
+    chordRootHost.innerHTML = buildRootButtons(_fb.chordRoot, "data-fb-chord-root", _fb.chordRootLetter);
     chordRootHost.querySelectorAll("[data-fb-chord-root]").forEach(btn => {
       btn.addEventListener("click", () => {
-        _fb.chordRoot = Number(btn.dataset.fbChordRoot);
+        const pc = Number(btn.dataset.fbChordRoot);
+        if (pc !== _fb.chordRoot) _fb.chordRootLetter = null;
+        _fb.chordRoot = pc;
         _fb.chordBass = "root";
         loadFretboardChordVoicings({ resetIndex: true });
         renderFretboardView({ autoScroll: true });
@@ -966,7 +1023,7 @@ function renderFretboardQualityGrid() {
   if (!host) return;
   host.innerHTML = FB_CHORD_QUALITIES.map(q => {
     const lbl = q.id === "maj" ? tr(q.btn, q.btnEn) : q.btn;
-    return `<button type="button" class="fb-quality-btn${q.id === _fb.chordQuality ? " active" : ""}" aria-pressed="${q.id === _fb.chordQuality}" data-fb-quality="${q.id}">${escapeHtml(lbl)}</button>`;
+    return `<button type="button" class="fb-quality-btn${q.id === _fb.chordQuality ? " active" : ""}" aria-pressed="${q.id === _fb.chordQuality}" data-fb-quality="${q.id}" aria-label="${escapeHtml(nameWithVisibleText(lbl, getFretboardQualityLabel(q) || lbl))}">${escapeHtml(lbl)}</button>`;
   }).join("");
 
   host.querySelectorAll("[data-fb-quality]").forEach(btn => {
@@ -979,38 +1036,48 @@ function renderFretboardQualityGrid() {
   });
 }
 
-function renderFretboardBassSelect() {
-  const sel = document.getElementById("fbBassSelect");
-  if (!sel) return;
+function renderFretboardBassDropdown() {
+  const containerEl = document.getElementById("fbBassDropdown");
+  if (!containerEl) return;
   const q = getFretboardQualityDef(_fb.chordQuality);
-  const preferFlat = getFreeplayPreferFlatForRoot(_fb.chordRoot, q.id);
-  const rootName = formatFreeplayPitchClass(_fb.chordRoot, preferFlat);
+  const letters = getFretboardChordLetters(q);
+  const rootName = formatFreeplayNote(_fb.chordRoot, letters);
 
-  const opts = [];
-  opts.push(`<option value="root"${_fb.chordBass === "root" ? " selected" : ""}>${escapeHtml(tf("{note} (Grundstellung)", "{note} (Root Position)", { note: rootName }))}</option>`);
+  const options = [{ key: "root", label: tf("{note} (Grundstellung)", "{note} (Root Position)", { note: rootName }) }];
 
   const chordTones = new Set([_fb.chordRoot]);
   q.intervals.forEach(off => {
     if (off === 0) return;
     const pc = (_fb.chordRoot + off) % 12;
     chordTones.add(pc);
-    const noteName = formatFreeplayPitchClass(pc, preferFlat);
+    const noteName = formatFreeplayNote(pc, letters);
     const invIdx = Array.isArray(q.invOrder) ? q.invOrder.indexOf(off) : -1;
     const invKey = invIdx >= 1 && invIdx <= 3 ? `inv${invIdx}` : null;
     const invDef = invKey && typeof getLocalizedChordInversionDef === "function" ? getLocalizedChordInversionDef(invKey) : null;
     const role = getFreeplayDegreeRole(off, q.id);
     const desc = invDef?.short ? `${noteName} (${invDef.short})` : `${noteName} (${role})`;
-    opts.push(`<option value="${pc}"${String(_fb.chordBass) === String(pc) ? " selected" : ""}>/${escapeHtml(desc)}</option>`);
+    options.push({ key: String(pc), label: `/${desc}` });
   });
 
   for (let pc = 0; pc < 12; pc++) {
     if (chordTones.has(pc)) continue;
-    const noteName = formatFreeplayPitchClass(pc, [1, 3, 8, 10].includes(pc));
-    opts.push(`<option value="${pc}"${String(_fb.chordBass) === String(pc) ? " selected" : ""}>/${escapeHtml(noteName)} (${escapeHtml(tr("Slash-Bass", "Slash Bass"))})</option>`);
+    const noteName = formatFreeplayNote(pc, { [pc]: getFreeplayBassLetter(pc, _fb.chordRoot, letters[_fb.chordRoot]) });
+    options.push({ key: String(pc), label: `/${noteName} (${tr("Slash-Bass", "Slash Bass")})` });
   }
 
-  sel.innerHTML = opts.join("");
-  sel.value = String(_fb.chordBass);
+  renderFieldDropdown({
+    containerEl,
+    key: "field-fbBass",
+    ariaLabelledBy: "fbBassLabel",
+    options,
+    selectedKey: String(_fb.chordBass),
+    onSelect: (bass) => {
+      _fb.chordBass = bass === "root" ? "root" : Number(bass);
+      loadFretboardChordVoicings({ resetIndex: true });
+      renderFretboardView({ autoScroll: true });
+      if (_fb.voicings.length > 0) playFretboardFrets(_fb.workingFrets, 28);
+    }
+  });
 }
 
 function renderFretboardScaleControls() {
@@ -1084,9 +1151,10 @@ function renderFretboardVoicingPills() {
   });
 }
 
-function jumpFromRecognizedChordToPositions(rootPc, qualityId, bassPc) {
+function jumpFromRecognizedChordToPositions({ rootPc, rootLetter = null, qualityId, bassPc }) {
   const validQuality = FB_CHORD_QUALITIES.some(q => q.id === qualityId) ? qualityId : "maj";
   _fb.chordRoot = ((rootPc % 12) + 12) % 12;
+  _fb.chordRootLetter = rootLetter;
   _fb.chordQuality = validQuality;
   _fb.chordBass = (bassPc !== undefined && bassPc !== null && bassPc !== _fb.chordRoot) ? (((bassPc % 12) + 12) % 12) : "root";
   _fb.tab = "chords";
@@ -1116,8 +1184,8 @@ function renderFretboardStage() {
 
   if (_fb.tab === "scales") {
     const scale = getFretboardScaleDef(_fb.scaleId);
-    const preferFlat = getFreeplayPreferFlatForRoot(_fb.scaleRoot, scale.isMinor ? "min" : "maj");
-    const rootName = formatFreeplayPitchClass(_fb.scaleRoot, preferFlat);
+    const letters = getFretboardScaleLetters(scale);
+    const rootName = formatFreeplayNote(_fb.scaleRoot, letters);
     const scaleName = tr(scale.de, scale.en);
     const activeBox = _fb.scalePosIdx >= 0 ? _fb.scaleBoxes[_fb.scalePosIdx] : null;
     const posTxt = activeBox
@@ -1136,20 +1204,17 @@ function renderFretboardStage() {
 
     const baseMidi = 48 + _fb.scaleRoot;
     const scaleMidis = scale.intervals.map(off => baseMidi + off).concat([baseMidi + 12]);
-    const scaleFlats = scale.degrees.map(deg => deg.includes("♭") ? true : (deg.includes("♯") ? false : preferFlat)).concat([preferFlat]);
-    renderFreeplayMiniStaff(scaleMidis, _fb.scaleRoot, preferFlat, "fbStaffBox", {
+    renderFreeplayMiniStaff(scaleMidis, _fb.scaleRoot, letters, "fbStaffBox", {
       octaveShift: 12,
       forceTreble: true,
-      spreadHorizontal: true,
-      perNotePreferFlat: scaleFlats
+      spreadHorizontal: true
     });
 
     if (notesRow) {
       notesRow.innerHTML = scale.intervals.map((off, idx) => {
         const pc = (_fb.scaleRoot + off) % 12;
         const deg = scale.degrees[idx] || "";
-        const notePf = deg.includes("♭") ? true : (deg.includes("♯") ? false : preferFlat);
-        const nLbl = formatFreeplayPitchClass(pc, notePf);
+        const nLbl = formatFreeplayNote(pc, letters);
         const isRoot = off === 0;
         return `
           <button type="button" class="freeplay-note-pill${isRoot ? " is-root" : ""}" data-fb-pill-midi="${baseMidi + off}">
@@ -1175,7 +1240,6 @@ function renderFretboardStage() {
   const frets = getFretboardDisplayFrets();
   const sounding = fretsToSoundingNotes(frets, tuning.midis);
   const midis = sounding.map(n => n.midi);
-  const preferFlatChord = getFreeplayPreferFlatForRoot(_fb.chordRoot, _fb.chordQuality);
 
   if (primaryLbl) primaryLbl.textContent = tr("▶ Anschlagen", "▶ Strum");
   if (secondaryLbl) secondaryLbl.textContent = tr("↗ Zupfen", "↗ Pluck");
@@ -1190,8 +1254,9 @@ function renderFretboardStage() {
 
     const q = getFretboardQualityDef(_fb.chordQuality);
     const bassPc = getFretboardActiveBassPc();
-    const rootName = formatFreeplayPitchClass(_fb.chordRoot, preferFlatChord);
-    const bassName = formatFreeplayPitchClass(bassPc, preferFlatChord);
+    const letters = getFretboardChordLetters(q);
+    const rootName = formatFreeplayNote(_fb.chordRoot, letters);
+    const bassName = formatFreeplayNote(bassPc, letters);
     const isRootPos = bassPc === _fb.chordRoot;
     const symbol = isRootPos ? `${rootName}${q.suffix}` : `${rootName}${q.suffix}/${bassName}`;
     const qLabel = getFretboardQualityLabel(q);
@@ -1213,7 +1278,7 @@ function renderFretboardStage() {
       if (subEl) subEl.textContent = tf("{quality} über Bass {bass}", "{quality} over Bass {bass}", { quality: qLabel, bass: bassName });
     }
 
-    renderFreeplayMiniStaff(midis, _fb.chordRoot, preferFlatChord, "fbStaffBox", { octaveShift: 12, forceTreble: true });
+    renderFreeplayMiniStaff(midis, _fb.chordRoot, letters, "fbStaffBox", { octaveShift: 12, forceTreble: true });
 
     if (notesRow) {
       if (sounding.length === 0) {
@@ -1221,7 +1286,7 @@ function renderFretboardStage() {
       } else {
         notesRow.innerHTML = sounding.map((n, idx) => {
           const pc = ((n.midi % 12) + 12) % 12;
-          const lbl = formatFreeplayMidiLabel(n.midi, preferFlatChord);
+          const lbl = formatFreeplayNote(n.midi, letters, true);
           const role = (idx === 0 && !isRootPos && !q.intervals.includes(((pc - _fb.chordRoot) + 12) % 12))
             ? "Bass"
             : getFreeplayDegreeRole(pc - _fb.chordRoot, q.id);
@@ -1246,7 +1311,7 @@ function renderFretboardStage() {
   // Live-Erkennung für Umkehrsuche ODER bearbeiteten Akkord im Akkord-Tab
   const { primary, alternatives } = findAllFreeplayChordMatches(midis);
   _fb.lastReverseChord = (primary.kind === "chord" && primary.rootPc !== null)
-    ? { rootPc: primary.rootPc, qualityId: primary.tplId || "maj", bassPc: primary.bassPc ?? primary.rootPc }
+    ? { rootPc: primary.rootPc, rootLetter: primary.rootLetter, qualityId: primary.tplId || "maj", bassPc: primary.bassPc ?? primary.rootPc }
     : null;
 
   if (_fb.tab === "chords" && _fb.isModified) {
@@ -1276,7 +1341,7 @@ function renderFretboardStage() {
     if (subEl) subEl.textContent = primary.sub;
   }
 
-  renderFreeplayMiniStaff(midis, primary.rootPc, primary.preferFlat, "fbStaffBox", { octaveShift: 12, forceTreble: true });
+  renderFreeplayMiniStaff(midis, primary.rootPc, primary.letters, "fbStaffBox", { octaveShift: 12, forceTreble: true });
 
   if (notesRow) {
     if (primary.noteRoles.length === 0) {
@@ -1314,7 +1379,7 @@ function renderFretboardStage() {
       altRow.querySelectorAll("[data-fb-alt-idx]").forEach(btn => {
         btn.addEventListener("click", () => {
           const alt = alternatives[Number(btn.dataset.fbAltIdx)];
-          if (alt) jumpFromRecognizedChordToPositions(alt.rootPc, alt.qualityId, alt.bassPc);
+          if (alt) jumpFromRecognizedChordToPositions(alt);
         });
       });
     } else {
@@ -1322,6 +1387,65 @@ function renderFretboardStage() {
       altRow.innerHTML = "";
     }
   }
+}
+
+/** Aktueller Griff (erst zusammen, dann einzeln) bzw. Tonleiter-Lauf als Tab-Schläge samt Beschriftung */
+function getFretboardTabContent() {
+  const tuning = getFretboardTuning();
+  const names = tuning.midis.map((_, s) => getFretboardStringLabel(tuning, s));
+  const toNote = n => ({ s: n.stringIdx, f: n.fret });
+
+  if (_fb.tab === "scales") {
+    const beats = getFretboardScaleRun().map(n => ({ notes: [toNote(n)] }));
+    const caption = tr("Tonleiter aufwärts", "Scale going up");
+    return { beats, names, caption, label: `${caption}: ${describeTab(beats, names)}` };
+  }
+
+  const notes = fretsToSoundingNotes(getFretboardDisplayFrets(), tuning.midis).map(toNote);
+  if (notes.length === 0) {
+    return { beats: [], names, caption: tr("Tippe Bünde oder Leersaiten an, dann steht der Griff hier als Tab.", "Tap frets or open strings to see the chord here as a tab."), label: "" };
+  }
+  const chord = { notes, space: 1.5 };
+  if (notes.length === 1) {
+    const caption = tr("Einzelner Ton", "Single note");
+    return { beats: [chord], names, caption, label: `${caption}: ${describeTab([chord], names)}` };
+  }
+  const caption = tr("Erst zusammen, dann einzeln", "First together, then one by one");
+  return {
+    beats: [chord, ...notes.map(note => ({ notes: [note] }))], names, caption,
+    label: `${caption}: ${describeTab([chord], names)}`
+  };
+}
+
+function renderFretboardTab() {
+  const strip = document.getElementById("fbTabStrip");
+  if (!strip) return;
+  const isOn = state.profile?.fretboardTab === true;
+  setToggleActive(document.getElementById("fbTabToggleBtn"), isOn);
+  strip.classList.toggle("hidden", !isOn);
+  if (!isOn) {
+    strip.innerHTML = "";
+    return;
+  }
+  const { beats, names, caption, label } = getFretboardTabContent();
+  // Lange Läufe in zwei Zeilen, damit die Zahlen auf dem Handy groß bleiben
+  const perRow = beats.length > 10 ? Math.ceil(beats.length / 2) : beats.length;
+  const rows = [];
+  for (let from = 0; from < beats.length; from += perRow) {
+    const isLast = from + perRow >= beats.length;
+    rows.push(buildTabSVG(beats.slice(from, from + perRow), {
+      // Bei anderer Stimmung sind die Linien nicht selbsterklärend
+      names: _fb.tuningId === "standard" ? null : names,
+      bar: isLast,
+      slots: beats.length > perRow ? perRow : 0,
+      firstBeat: from
+    }));
+  }
+  strip.innerHTML = `<div class="fb-tab-head">
+      <p class="fb-tab-caption">${escapeHtml(caption)}</p>
+      <button type="button" class="account-text-link" data-fb-tab-theory>${escapeHtml(getCategoryKnowledgeRefInfo("tablature").shortLabel)}</button>
+    </div>` +
+    (rows.length ? `<div class="fb-tab-staves" role="img" aria-label="${escapeHtml(label)}">${rows.join("")}</div>` : "");
 }
 
 function handleFretboardCellTap(stringIdx, fret) {
@@ -1385,7 +1509,7 @@ function renderFretboardNeck() {
 
   // Kontext für Farben & Beschriftungen bestimmen
   let rootPc = _fb.chordRoot;
-  let preferFlat = false;
+  let letters = null;
   let tplId = _fb.chordQuality;
   let fingering = null;
   let boxMin = -1;
@@ -1397,7 +1521,7 @@ function renderFretboardNeck() {
   if (isScaleMode) {
     scaleDef = getFretboardScaleDef(_fb.scaleId);
     rootPc = _fb.scaleRoot;
-    preferFlat = getFreeplayPreferFlatForRoot(rootPc, scaleDef.isMinor ? "min" : "maj");
+    letters = getFretboardScaleLetters(scaleDef);
     scaleIntervalMap = new Map();
     scaleDef.intervals.forEach((off, idx) => {
       scaleIntervalMap.set((rootPc + off) % 12, { off, deg: scaleDef.degrees[idx] || "" });
@@ -1410,7 +1534,7 @@ function renderFretboardNeck() {
   } else if (_fb.tab === "chords" && !_fb.isModified) {
     rootPc = _fb.chordRoot;
     tplId = _fb.chordQuality;
-    preferFlat = getFreeplayPreferFlatForRoot(rootPc, tplId);
+    letters = getFretboardChordLetters();
     fingering = _fb.voicings[_fb.voicingIdx]?.fingering || computeGuitarFingering(frets);
     if (fingering.maxFret > 0) {
       boxMin = fingering.minFret;
@@ -1419,7 +1543,7 @@ function renderFretboardNeck() {
   } else {
     const analysis = analyzeFreeplayMidis(midis);
     rootPc = analysis.rootPc;
-    preferFlat = analysis.preferFlat;
+    letters = analysis.letters;
     tplId = analysis.tplId || "";
     fingering = computeGuitarFingering(frets);
   }
@@ -1503,12 +1627,12 @@ function renderFretboardNeck() {
   }
 
   // 6 Saiten-Reihen von hoher e1-Saite (Index 5) oben bis tiefer E6-Saite (Index 0) unten
+  const wideClass = text => (text.length > 3 ? " is-wide" : "");
   const rowsHtml = [];
   for (let s = 5; s >= 0; s--) {
     const openMidi = tuning.midis[s];
     const openPc = ((openMidi % 12) + 12) % 12;
-    const openNameRaw = formatFreeplayPitchClass(openPc, [1, 3, 8, 10].includes(openPc));
-    const stringLabel = s === 5 ? openNameRaw.toLowerCase() : openNameRaw;
+    const stringLabel = getFretboardStringLabel(tuning, s);
     const activeFret = isScaleMode ? null : frets[s];
     const isMutedRow = !isScaleMode && activeFret < 0;
 
@@ -1521,12 +1645,11 @@ function renderFretboardNeck() {
         const inBox = boxMin < 0 || (0 >= boxMin && 0 <= boxMax);
         const isRoot = info.off === 0;
         const isChar = scaleCharSet.has(info.off);
-        const notePf = info.deg.includes("♭") ? true : (info.deg.includes("♯") ? false : preferFlat);
         nutClass += isRoot ? " is-root" : (isChar ? " is-char" : " is-tone");
         if (!inBox) nutClass += " is-dimmed";
         nutText = _fb.labelMode === "intervals"
           ? info.deg
-          : formatFreeplayPitchClass(openPc, notePf);
+          : formatFreeplayNote(openPc, letters);
       } else {
         nutClass += " is-muted";
         nutText = "·";
@@ -1535,7 +1658,7 @@ function renderFretboardNeck() {
       const isRoot = rootPc !== null && openPc === rootPc;
       nutClass += isRoot ? " is-root" : " is-open-ring";
       if (_fb.labelMode === "notes") {
-        nutText = formatFreeplayPitchClass(openPc, preferFlat);
+        nutText = formatFreeplayNote(openPc, letters);
       } else if (_fb.labelMode === "intervals" && rootPc !== null) {
         nutText = getFreeplayDegreeRole(openPc - rootPc, tplId);
       } else {
@@ -1555,6 +1678,7 @@ function renderFretboardNeck() {
       const midi = openMidi + f;
       const pc = ((midi % 12) + 12) % 12;
       const inBoxHighlight = boxMin >= 0 && f >= boxMin && f <= boxMax;
+      let dotText = "";
       let dotHtml = "";
 
       if (isScaleMode) {
@@ -1563,28 +1687,27 @@ function renderFretboardNeck() {
           const isRoot = info.off === 0;
           const isChar = scaleCharSet.has(info.off);
           const inBox = boxMin < 0 || (f >= boxMin && f <= boxMax);
-          const notePf = info.deg.includes("♭") ? true : (info.deg.includes("♯") ? false : preferFlat);
           const dotClass = `fb-dot ${isRoot ? "is-root" : (isChar ? "is-char" : "is-tone")}${inBox ? "" : " is-dimmed"}`;
-          const dotLabel = _fb.labelMode === "intervals"
+          dotText = _fb.labelMode === "intervals"
             ? info.deg
-            : formatFreeplayPitchClass(pc, notePf);
-          dotHtml = `<span class="${dotClass}">${escapeHtml(dotLabel)}</span>`;
+            : formatFreeplayNote(pc, letters);
+          dotHtml = `<span class="${dotClass}${wideClass(dotText)}">${escapeHtml(dotText)}</span>`;
         }
       } else if (activeFret === f) {
         const isRoot = rootPc !== null && pc === rootPc;
         const dotClass = `fb-dot ${isRoot ? "is-root" : "is-tone"}`;
-        let dotLabel = formatFreeplayPitchClass(pc, preferFlat);
+        dotText = formatFreeplayNote(pc, letters);
         if (_fb.labelMode === "intervals" && rootPc !== null) {
-          dotLabel = getFreeplayDegreeRole(pc - rootPc, tplId);
+          dotText = getFreeplayDegreeRole(pc - rootPc, tplId);
         } else if (_fb.labelMode === "fingers") {
           const fNum = fingering?.fingers?.[s] || 0;
-          dotLabel = fNum > 0 ? String(fNum) : "•";
+          dotText = fNum > 0 ? String(fNum) : "•";
         }
-        dotHtml = `<span class="${dotClass}">${escapeHtml(dotLabel)}</span>`;
+        dotHtml = `<span class="${dotClass}${wideClass(dotText)}">${escapeHtml(dotText)}</span>`;
       }
 
       cellsHtml.push(
-        `<button type="button" class="fb-fret-cell${inBoxHighlight ? " is-in-box" : ""}" data-fb-s="${s}" data-fb-f="${f}" aria-label="${escapeHtml(`${stringLabel} ${f}`)}">${dotHtml}</button>`
+        `<button type="button" class="fb-fret-cell${inBoxHighlight ? " is-in-box" : ""}" data-fb-s="${s}" data-fb-f="${f}" aria-label="${escapeHtml(nameWithVisibleText(dotText, `${stringLabel} ${f}`))}">${dotHtml}</button>`
       );
     }
 
@@ -1593,7 +1716,7 @@ function renderFretboardNeck() {
         <div class="fb-string-wire" aria-hidden="true"></div>
         <div class="fb-nut-cell">
           <span class="fb-string-name">${escapeHtml(stringLabel)}</span>
-          <button type="button" class="${nutClass}" data-fb-s="${s}" data-fb-f="0" aria-label="${escapeHtml(`${stringLabel} 0`)}">${escapeHtml(nutText)}</button>
+          <button type="button" class="${nutClass}${wideClass(nutText)}" data-fb-s="${s}" data-fb-f="0" aria-label="${escapeHtml(nameWithVisibleText(nutText, `${stringLabel} 0`))}">${escapeHtml(nutText)}</button>
         </div>
         ${cellsHtml.join("")}
       </div>
@@ -1628,6 +1751,8 @@ function renderFretboardNeck() {
       }
     });
   });
+
+  renderFretboardTab();
 }
 
 function renderFretboardView(options = {}) {
@@ -1650,10 +1775,10 @@ function renderFretboardView(options = {}) {
   const scale = getFretboardScaleDef(_fb.scaleId);
   _fb.scaleBoxes = computeScalePositions(_fb.scaleRoot, scale, tuning);
 
-  renderFretboardTuningSelects();
+  renderFretboardTuningDropdowns();
   renderFretboardRootGrids();
   renderFretboardQualityGrid();
-  renderFretboardBassSelect();
+  renderFretboardBassDropdown();
   renderFretboardScaleControls();
   renderFretboardStage();
   renderFretboardNeck();
@@ -1693,6 +1818,18 @@ function initFretboardEventListeners() {
       _fb.labelMode = mode;
       renderFretboardNeck();
     });
+  });
+
+  // Griff bzw. Tonleiter zusätzlich als Tabulatur zeigen (Wahl bleibt im Profil)
+  document.getElementById("fbTabToggleBtn")?.addEventListener("click", () => {
+    if (!state.profile) return;
+    state.profile.fretboardTab = !state.profile.fretboardTab;
+    saveUserProfile(state.profile);
+    renderFretboardTab();
+  });
+  // Der Streifen wird bei jeder Änderung neu gezeichnet, deshalb hört er selbst auf seinen Link
+  document.getElementById("fbTabStrip")?.addEventListener("click", event => {
+    if (event.target.closest("[data-fb-tab-theory]")) openKnowledgeRef("tablature", { returnView: "fretboard" });
   });
 
   // Lagen-Navigation im Akkord-Modus
@@ -1763,37 +1900,16 @@ function initFretboardEventListeners() {
 
   document.getElementById("fbInspectPositionsBtn")?.addEventListener("click", () => {
     if (!_fb.lastReverseChord) return;
-    jumpFromRecognizedChordToPositions(
-      _fb.lastReverseChord.rootPc,
-      _fb.lastReverseChord.qualityId,
-      _fb.lastReverseChord.bassPc
-    );
+    jumpFromRecognizedChordToPositions(_fb.lastReverseChord);
   });
 
-  // Stimmungs-Auswahl (synchron in allen 3 Tabs)
-  ["fbTuningSelect", "fbReverseTuningSelect", "fbScaleTuningSelect"].forEach(id => {
-    document.getElementById(id)?.addEventListener("change", (e) => {
-      _fb.tuningId = e.target.value;
-      _fb.voicingCache.clear();
-      loadFretboardChordVoicings({ resetIndex: true });
-      renderFretboardView({ autoScroll: _fb.tab !== "reverse" });
-    });
-  });
-
-  // Basston-Auswahl (Umkehrung / Slash-Akkord)
-  document.getElementById("fbBassSelect")?.addEventListener("change", (e) => {
-    _fb.chordBass = e.target.value === "root" ? "root" : Number(e.target.value);
-    loadFretboardChordVoicings({ resetIndex: true });
-    renderFretboardView({ autoScroll: true });
-    if (_fb.voicings.length > 0) playFretboardFrets(_fb.workingFrets, 28);
-  });
-
-  // Direkt weiterüben
+  // Direkt weiterüben. data-fb-jump-tab öffnet die Tabulatur-Seite gleich bei dieser Übung.
   document.querySelectorAll("#viewFretboard [data-fb-jump]").forEach(btn => {
     btn.addEventListener("click", () => {
-      const cat = btn.dataset.fbJump;
+      const { fbJump: cat, fbJumpSection: sectionId, fbJumpTab: tabMode } = btn.dataset;
       stopFretboardSession();
-      if (cat) openCategoryPage(cat);
+      if (tabMode) openTablaturePage(tabMode);
+      else if (cat) openCategoryPage(cat, { sectionId });
     });
   });
 }

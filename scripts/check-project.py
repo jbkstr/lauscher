@@ -231,7 +231,7 @@ const report = {
   }
 };
 
-const langs = ["fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
+const langs = ["fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"];
 const I18N_STATIC = vm.runInContext("I18N_STATIC", sandbox);
 const I18N_STATIC_BY_LANG = vm.runInContext("I18N_STATIC_BY_LANG", sandbox);
 const LOCALIZED_TABLES_BY_LANG = vm.runInContext("LOCALIZED_TABLES_BY_LANG", sandbox);
@@ -247,8 +247,8 @@ for (const lang of ["de", "en", ...langs]) {
   }
 }
 
-// 1. Check index.html data-i18n keys across all 10 languages
-const missingStaticByLang = { de: [], en: [], fr: [], es: [], it: [], pl: [], tr: [], uk: [], ur: [], ar: [] };
+// 1. Check index.html data-i18n keys across all 14 languages
+const missingStaticByLang = { de: [], en: [], fr: [], es: [], it: [], nl: [], no: [], pl: [], tr: [], uk: [], ur: [], ar: [], sv: [], el: [] };
 for (const key of staticKeys) {
   const base = I18N_STATIC[key];
   if (!base || typeof base.de !== "string") missingStaticByLang.de.push(key);
@@ -266,13 +266,16 @@ for (const [lang, list] of Object.entries(missingStaticByLang)) {
   }
 }
 
-// 2. Check LAUSCHEBAER_QUOTES count parity across all 8 languages
-for (const lang of ["en", ...langs]) {
-  const q = LOCALIZED_TABLES_BY_LANG[lang]?.quotes;
+// 2. Eine fehlende Übersetzung darf die folgenden Gedanken nicht verschieben.
+for (const lang of ["de", "en", ...langs]) {
+  const q = lang === "de" ? deQuotes : LOCALIZED_TABLES_BY_LANG[lang]?.quotes;
   if (!Array.isArray(q)) {
     pushLangIssue(lang, `Fehlende quotes-Tabelle in ${lang}`);
   } else if (q.length !== deQuotes.length) {
     pushLangIssue(lang, `LAUSCHEBAER_QUOTES Länge abweichend in ${lang}: ${q.length} statt ${deQuotes.length} (de)`);
+  } else {
+    const missing = q.filter(item => !item?.cat?.trim() || !item?.text?.trim()).length;
+    if (missing) pushLangIssue(lang, `Fehlende Startseiten-Gedanken in ${lang}: ${missing}`);
   }
 }
 
@@ -296,7 +299,7 @@ for (const tbl of tablesToCheck) {
   }
 }
 
-// 4. Alle zehn Pakete registrieren dieselbe Datenstruktur, ohne Laufzeit-Fallback.
+// 4. Alle Pakete registrieren dieselbe Datenstruktur, ohne Laufzeit-Fallback.
 const knowledge = vm.runInContext("LOCALIZED_KNOWLEDGE_BY_LANG", sandbox);
 const base = knowledge.de?.data;
 if (!base?.knowledgeArticles?.length || !base?.categoryHelpGuides || !base?.chordsEncyclopedia?.length) {
@@ -384,7 +387,7 @@ function extractCallSkeleton(src, openParenIdx) {
 }
 
 const trCallRe = /\b(?:tr|tf)\(\s*"([^"\\\n]+)"\s*,\s*"([^"\\\n]+)"\s*(\)|,)/g;
-const missingTrByLang = { fr: new Set(), es: new Set(), it: new Set(), pl: new Set(), tr: new Set(), uk: new Set(), ur: new Set(), ar: new Set() };
+const missingTrByLang = { fr: new Set(), es: new Set(), it: new Set(), nl: new Set(), no: new Set(), pl: new Set(), tr: new Set(), uk: new Set(), ur: new Set(), ar: new Set(), sv: new Set(), el: new Set() };
 for (const rel of appScripts) {
   const src = fs.readFileSync(path.join(root, rel), "utf8");
   let m;
@@ -411,6 +414,19 @@ for (const lang of langs) {
   const missing = [...missingTrByLang[lang]];
   if (missing.length > 0) {
     report.warnings.push(`tr()/tf()-Strings ohne Eintrag in TR_${lang.toUpperCase()} (${missing.length}): ${missing.slice(0, 4).map(s => JSON.stringify(s)).join(", ")}${missing.length > 4 ? " …" : ""}`);
+  }
+}
+
+// Texte, die ein Sprachpaket kennt und die App nutzt, müssen in allen Paketen stehen. Fängt Schlüssel,
+// die erst zur Laufzeit an tr() gehen (z. B. titleDe/titleEn) und sonst still auf Englisch zurückfallen.
+const appSource = appScripts.map(rel => fs.readFileSync(path.join(root, rel), "utf8")).join("\n");
+const phraseKeys = new Set(langs.flatMap(lang => Object.keys(TRANSLATIONS_BY_LANG[lang] || {})));
+const usedPhraseKeys = [...phraseKeys].filter(key => appSource.includes(JSON.stringify(key)));
+for (const lang of langs) {
+  const dict = TRANSLATIONS_BY_LANG[lang] || {};
+  const missing = usedPhraseKeys.filter(key => !Object.prototype.hasOwnProperty.call(dict, key));
+  if (missing.length > 0) {
+    pushLangIssue(lang, `Genutzte Texte ohne ${lang}-Übersetzung (${missing.length}): ${missing.slice(0, 4).map(s => JSON.stringify(s)).join(", ")}${missing.length > 4 ? " …" : ""}`);
   }
 }
 
@@ -509,7 +525,7 @@ def check_pwa(root: Path, node_bin: str, errors: list[str]) -> None:
 
 def check_legal_pages(root: Path, errors: list[str]) -> None:
     url_re = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)')
-    for page in ("privacy.html", "terms.html", "licenses.html"):
+    for page in ("imprint.html", "privacy.html", "terms.html", "licenses.html"):
         p = root / page
         if not p.is_file():
             errors.append(f"Öffentliche Rechtstext-Seite fehlt: {page}")
@@ -599,6 +615,19 @@ def check_css_contrast(root: Path, errors: list[str]) -> "Optional[dict]":
     return info
 
 
+def check_glossary(root: Path, errors: list[str], warnings: list[str], allow_missing_targets: bool = False) -> Optional[dict]:
+    """Prüft i18n/glossary.json (Struktur, Vollständigkeit, Widersprüche) und gleicht die App-Texte damit ab (Hinweise)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import glossary  # noqa: E402 (liegt neben diesem Skript)
+
+    g_errors, g_warnings, stats = glossary.validate_glossary(root, allow_missing_targets=allow_missing_targets)
+    errors.extend(g_errors)
+    warnings.extend(g_warnings)
+    if not g_errors:
+        warnings.extend(f"Glossar-Abgleich: {finding}" for finding in glossary.audit_app_texts(root))
+    return stats
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Prüft Syntax, i18n/Knowledge-Parität, PWA, Tests und Bundle-Stand.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
@@ -644,6 +673,7 @@ def main() -> int:
 
     check_i18n_bundles(root, errors)
     check_knowledge_bundles(root, errors, warnings, args.dev)
+    glossary_stats = check_glossary(root, errors, warnings, allow_missing_targets=args.dev)
     if not args.no_bundle:
         check_mobile_bundle(root, errors)
     check_pwa(root, node_bin, errors)
@@ -690,10 +720,11 @@ def main() -> int:
         test_summary = ""
     print(
         f"✓ Projekt-Check bestanden: {js_checked} JS-Dateien, "
-        f"{stats.get('staticKeys', '?')} data-i18n-Keys (10 Sprachen), "
+        f"{stats.get('staticKeys', '?')} data-i18n-Keys (14 Sprachen), "
         f"{stats.get('quotesCount', '?')} Quotes, "
         f"{stats.get('knowledgeArticles', '?')} Wissensartikel"
-        f"{test_summary}"
+        + (f", Glossar ({glossary_stats['terms']} Begriffe)" if glossary_stats and glossary_stats.get("terms") else "")
+        + f"{test_summary}"
         + (f", Kontrast ohne neue Verstöße ({contrast_info.get('known', 0)} bekannte in der Baseline)" if contrast_info else "")
         + (" (ohne Bundle-Check)" if args.no_bundle else ", Bundle aktuell")
         + "."

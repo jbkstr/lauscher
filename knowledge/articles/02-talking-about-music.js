@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Comment parler de musique ?",
     "es": "¿Cómo hablar de música?",
     "it": "Come parlare di musica?",
+    "nl": "Hoe praat je over muziek?",
+    "no": "Hvordan snakker man om musikk?",
     "pl": "Jak rozmawiać o muzyce?",
     "tr": "Müzik hakkında nasıl konuşulur?",
     "uk": "Як говорити про музику?",
     "ur": "ہم موسیقی کے بارے میں بات کیسے کریں؟",
-    "ar": "كيف نتحدث عن الموسيقى؟"
+    "ar": "كيف نتحدث عن الموسيقى؟",
+    sv: "Hur pratar man om musik?",
+    el: "Πώς μιλάμε για τη μουσική;"
   }),
   subtitle: text({
     "de": "Empfindungen, Bilder & Wahrnehmung einfach teilen – ganz ohne Fachsprache",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Partager émotions, images & impressions simplement — sans jargon théorique",
     "es": "Compartir emociones, imágenes e impresiones con sencillez, sin jerga teórica",
     "it": "Condividere emozioni, immagini e impressioni con semplicità, senza gergo teorico",
+    "nl": "Gevoelens, beelden & indrukken eenvoudig delen — helemaal zonder muziektheorie",
+    "no": "Del følelser, bilder og inntrykk på en enkel måte – helt uten fagspråk",
     "pl": "Jak prosto opisywać nastrój, obrazy i wrażenia ze słuchania — bez żargonu teoretycznego",
     "tr": "Teori jargonu olmadan duyguları, imgeleri ve izlenimleri rahatça paylaşmak",
     "uk": "Як просто ділитися почуттями, образами та враженнями — без жодної нотної теорії",
     "ur": "بغیر تھیوری کے بھی احساسات، منظر اور تاثرات صاف لفظوں میں بانٹنا",
-    "ar": "مشاركة المشاعر والصور والانطباعات ببساطة — دون الحاجة لأي نظرية موسيقية"
+    "ar": "مشاركة المشاعر والصور والانطباعات ببساطة — دون الحاجة لأي نظرية موسيقية",
+    sv: "Beskriv känslor, bilder och intryck med enkla ord, helt utan musikteori",
+    el: "Μοιράσου συναισθήματα, εικόνες και εντυπώσεις απλά, χωρίς καθόλου θεωρία"
   }),
   tag: text({
     "de": "Kommunikation & Hören",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Écoute & Dialogue",
     "es": "Escucha & diálogo",
     "it": "Ascolto & dialogo",
+    "nl": "Luisteren & dialoog",
+    "no": "Lytting og samtale",
     "pl": "Słuchanie i rozmowa",
     "tr": "Dinleme & sohbet",
     "uk": "Слухання і діалог",
     "ur": "سماعت اور گفتگو",
-    "ar": "الاستماع والحوار"
+    "ar": "الاستماع والحوار",
+    sv: "Prata & lyssna",
+    el: "Ακρόαση και συζήτηση"
   }),
   render: articleBody(html({
     de: `
@@ -387,11 +399,11 @@ registerArticle({
         <span class="k-card-tag tag-peach">Perception &amp; Expression</span>
         <h2>Parler de musique sans notes, sans accords ni jargon</h2>
         <p class="article-lead">
-          Un morceau vous touche, vous met en alerte ou dessine tout un paysage intérieur — mais dès qu’on vous demande <em>« Alors, qu’est-ce que tu en penses ? »</em>, il ne sort qu’un vague <em>« C’est pas mal »</em> ou <em>« Pas trop mon truc »</em>. Pourquoi est-ce si difficile de mettre des mots sur l’écoute, et comment y arriver naturellement ?
+          Un morceau te touche, te met en alerte ou dessine tout un paysage intérieur — mais dès qu’on te demande <em>« Alors, qu’est-ce que tu en penses ? »</em>, il ne sort qu’un vague <em>« C’est pas mal »</em> ou <em>« Pas trop mon truc »</em>. Pourquoi est-ce si difficile de mettre des mots sur l’écoute, et comment y arriver naturellement ?
         </p>
 
         <p>
-          Beaucoup se retiennent par peur de manquer de vocabulaire technique ou de solfège. Pourtant, que ce soit entre amis, en cours ou en répétition, un bon échange n’a presque jamais besoin du <strong>pourquoi</strong> technique. Ce qui compte, c’est le <strong>quoi</strong> : qu’est-ce qui arrive à vos oreilles ? Qu’est-ce qui bouge en vous ? Comment le son évolue-t-il du début à la fin ?
+          Beaucoup se retiennent par peur de manquer de vocabulaire technique ou de solfège. Pourtant, que ce soit entre amis, en cours ou en répétition, un bon échange n’a presque jamais besoin du <strong>pourquoi</strong> technique. Ce qui compte, c’est le <strong>quoi</strong> : qu’est-ce qui arrive à tes oreilles ? Qu’est-ce qui bouge en toi ? Comment le son évolue-t-il du début à la fin ?
         </p>
 
         <div class="k-song-ref">
@@ -400,12 +412,12 @@ registerArticle({
 
         <h3>1. Le déclic d’or : passer du jugement à la perception</h3>
         <p>
-          Des verdicts secs comme <em>« ennuyeux »</em>, <em>« bizarre »</em> ou <em>« génial »</em> coupent court à l’échange car ils n’expliquent rien de ce que vous avez perçu. Partager une <strong>perception</strong> ouvre au contraire la discussion en 3 repères simples :
+          Des verdicts secs comme <em>« ennuyeux »</em>, <em>« bizarre »</em> ou <em>« génial »</em> coupent court à l’échange car ils n’expliquent rien de ce que tu as perçu. Partager une <strong>perception</strong> ouvre au contraire la discussion en 3 repères simples :
         </p>
         <ul class="article-steps-list">
-          <li><strong>Où dans le morceau ?</strong> Situez le moment : <em>« Tout au début »</em>, <em>« Quand ça monte au milieu »</em>, <em>« Juste avant la fin »</em> ou <em>« Sur cette cassure soudaine. »</em></li>
-          <li><strong>Qu’est-ce que je ressens là ?</strong> Parlez depuis votre vécu : <em>« Pour moi c’est… »</em>, <em>« J’ai l’impression que… »</em>, <em>« Là je sens comme un appel… »</em></li>
-          <li><strong>Quelle image du quotidien correspond ?</strong> Empruntez aux mots de l’espace, de la lumière, du toucher ou du mouvement : <em>« serré »</em>, <em>« chaleureux »</em>, <em>« bousculé »</em>, <em>« comme expirer enfin. »</em></li>
+          <li><strong>Où dans le morceau ?</strong> Situe le moment : <em>« Tout au début »</em>, <em>« Quand ça monte au milieu »</em>, <em>« Juste avant la fin »</em> ou <em>« Sur cette cassure soudaine. »</em></li>
+          <li><strong>Qu’est-ce que je ressens là ?</strong> Parle depuis ton vécu : <em>« Pour moi c’est… »</em>, <em>« J’ai l’impression que… »</em>, <em>« Là je sens comme un appel… »</em></li>
+          <li><strong>Quelle image du quotidien correspond ?</strong> Emprunte aux mots de l’espace, de la lumière, du toucher ou du mouvement : <em>« serré »</em>, <em>« chaleureux »</em>, <em>« bousculé »</em>, <em>« comme expirer enfin. »</em></li>
         </ul>
 
         <h3>2. Six dimensions du quotidien pour décrire l’écoute</h3>
@@ -416,7 +428,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
             <h5>A. Climat &amp; Nuances émotionnelles</h5>
-            <p>Allez un cran plus loin que « joyeux / triste » : est-ce <em>apaisant, nostalgique, fier, espiègle, agité, fragile, solennel, ironique, enraciné</em> ou <em>doux-amer</em> ? Les contrastes fonctionnent à merveille : <em>« Lumineux en surface, mais fatigué dessous. »</em></p>
+            <p>Va un cran plus loin que « joyeux / triste » : est-ce <em>apaisant, nostalgique, fier, espiègle, agité, fragile, solennel, ironique, enraciné</em> ou <em>doux-amer</em> ? Les contrastes fonctionnent à merveille : <em>« Lumineux en surface, mais fatigué dessous. »</em></p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>B. Espace, Proximité &amp; Densité</h5>
@@ -424,11 +436,11 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>C. Couleur, Température &amp; Texture</h5>
-            <p>Imaginez toucher ou voir le son : est-il <em>chaud, doré, velouté, mat, terreux, fumé, doux</em> — ou <em>frais, cristallin, argenté, éblouissant, tranchant, granuleux, cassant, métallique</em> ? Pensez aussi au poids : <em>lourd comme la pierre</em> vs <em>léger comme une plume</em>.</p>
+            <p>Imagine toucher ou voir le son : est-il <em>chaud, doré, velouté, mat, terreux, fumé, doux</em> — ou <em>frais, cristallin, argenté, éblouissant, tranchant, granuleux, cassant, métallique</em> ? Pense aussi au poids : <em>lourd comme la pierre</em> vs <em>léger comme une plume</em>.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>D. Mouvement, Élan &amp; Appui</h5>
-            <p>Observez comment votre corps réagit : <em>propulsé, rebondissant, traînant, hésitant, balancé, circulaire, à bout de souffle, posé</em>. Demandez-vous : <em>Est-ce que ça pousse en avant, berce doucement ou fige le temps ?</em></p>
+            <p>Observe comment ton corps réagit : <em>propulsé, rebondissant, traînant, hésitant, balancé, circulaire, à bout de souffle, posé</em>. Demande-toi : <em>Est-ce que ça pousse en avant, berce doucement ou fige le temps ?</em></p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>E. Courbe, Tension &amp; Souffle</h5>
@@ -436,13 +448,13 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>F. Jeu entre les voix</h5>
-            <p>Même sans nommer les instruments, décrivez leurs rôles : <em>« Une voix s’avance pour parler tandis que le reste tisse un tapis doux »</em>, <em>« comme une balle qu’on se lance »</em>, <em>« un bloc soudé »</em> ou <em>« chacun parle de son côté. »</em></p>
+            <p>Même sans nommer les instruments, décris leurs rôles : <em>« Une voix s’avance pour parler tandis que le reste tisse un tapis doux »</em>, <em>« comme une balle qu’on se lance »</em>, <em>« un bloc soudé »</em> ou <em>« chacun parle de son côté. »</em></p>
           </div>
         </div>
 
         <div class="article-highlight-box">
-          <h4>Test sonore : écoutez des contrastes sans théorie</h4>
-          <p>Oubliez la théorie dix secondes et notez quelle <strong>sensation concrète</strong> surgit sur chaque paire :</p>
+          <h4>Test sonore : écoute des contrastes sans théorie</h4>
+          <p>Oublie la théorie dix secondes et note quelle <strong>sensation concrète</strong> surgit sur chaque paire :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="talk-dense">▶ Serré &amp; compact</button>
             <button class="btn-tool" data-play-custom="talk-open">▶ Large &amp; aérien</button>
@@ -465,7 +477,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
             <h5>Bloquant &amp; Vague</h5>
-            <p><strong>Étiquettes vides :</strong> « Bien / nul / bas de gamme / pro / antimusical. » Ce sont des sentences qui laissent l’autre deviner ce que vous avez vraiment entendu.</p>
+            <p><strong>Étiquettes vides :</strong> « Bien / nul / bas de gamme / pro / antimusical. » Ce sont des sentences qui laissent l’autre deviner ce que tu as vraiment entendu.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Clair &amp; Ouvert</h5>
@@ -477,7 +489,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>Images sincères du quotidien</h5>
-            <p>Restez simple : « Je n’ai pas le mot savant, mais à cet endroit j’ai l’impression que deux bords se frottent avant de s’adoucir. »</p>
+            <p>Reste simple : « Je n’ai pas le mot savant, mais à cet endroit j’ai l’impression que deux bords se frottent avant de s’adoucir. »</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Jugements sur les personnes ou styles</h5>
@@ -498,51 +510,51 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « Ça sonne un peu bizarre. »</strong>
-              <span>Dites : « Quelque chose frotte de façon instable pour moi ici — presque comme une perte d’équilibre passagère. »</span>
+              <span>Dis : « Quelque chose frotte de façon instable pour moi ici — presque comme une perte d’équilibre passagère. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « C’est super ennuyeux. »</strong>
-              <span>Dites : « Ça reste longtemps exactement dans la même pièce émotionnelle ; j’attends une étincelle ou un virage. »</span>
+              <span>Dis : « Ça reste longtemps exactement dans la même pièce émotionnelle ; j’attends une étincelle ou un virage. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « Trop bien ! »</strong>
-              <span>Dites : « Cette transition s’ouvre tellement d’un coup qu’on a l’impression de sortir enfin au grand air. »</span>
+              <span>Dis : « Cette transition s’ouvre tellement d’un coup qu’on a l’impression de sortir enfin au grand air. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « C’est trop rapide. »</strong>
-              <span>Dites : « Pour moi les éléments s’empilent les uns sur les autres ici — ça semble pressé même si le tempo ne bouge pas. »</span>
+              <span>Dis : « Pour moi les éléments s’empilent les uns sur les autres ici — ça semble pressé même si le tempo ne bouge pas. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « Trop fort / agaçant ! »</strong>
-              <span>Dites : « Dans le passage puissant tout se bouscule et devient très perçant pour mes oreilles. »</span>
+              <span>Dis : « Dans le passage puissant tout se bouscule et devient très perçant pour mes oreilles. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « Juste triste. »</strong>
-              <span>Dites : « Pas tragique — plutôt calme, recueilli et doucement consolant, comme la tombée du soir. »</span>
+              <span>Dis : « Pas tragique — plutôt calme, recueilli et doucement consolant, comme la tombée du soir. »</span>
             </div>
           </div>
         </div>
 
         <h3>5. Conseils pratiques selon la situation</h3>
         <ul class="article-steps-list">
-          <li><strong>Après un concert ou en écoutant entre amis :</strong> Remplacez <em>« T’as aimé ? »</em> par des questions chaleureuses : <em>« Quel moment t’est resté en tête ? »</em>, <em>« Quelle météo ou scène de film irait avec ce morceau ? »</em> ou <em>« Où est-ce que ça t’a embarqué — et où as-tu décroché ? »</em></li>
-          <li><strong>En chœur, en groupe ou en cours :</strong> Soulignez d’abord ce qui fonctionne déjà (<em>« Le début a une intimité superbe — sur la reprise j’aimerais encore plus d’élan lumineux »</em>). Et comme élève, osez dire <em>« Ici ça me paraît lourd / tendu / précipité »</em> — un bon professeur traduira tout de suite cette piste sensorielle en outil concret.</li>
-          <li><strong>Quand deux personnes entendent tout l’opposé :</strong> Là où vous ressentez de la <em>paix</em>, un autre entend peut-être de la <em>solitude</em>. Nos souvenirs et notre humeur écoutent toujours avec nous — confronter ces ressentis sincères est ce qui rend les échanges musicaux passionnants.</li>
+          <li><strong>Après un concert ou en écoutant entre amis :</strong> Remplace <em>« T’as aimé ? »</em> par des questions chaleureuses : <em>« Quel moment t’est resté en tête ? »</em>, <em>« Quelle météo ou scène de film irait avec ce morceau ? »</em> ou <em>« Où est-ce que ça t’a embarqué — et où as-tu décroché ? »</em></li>
+          <li><strong>En chœur, en groupe ou en cours :</strong> Souligne d’abord ce qui fonctionne déjà (<em>« Le début a une intimité superbe — sur la reprise j’aimerais encore plus d’élan lumineux »</em>). Et comme élève, ose dire <em>« Ici ça me paraît lourd / tendu / précipité »</em> — un bon professeur traduira tout de suite cette piste sensorielle en outil concret.</li>
+          <li><strong>Quand deux personnes entendent tout l’opposé :</strong> Là où tu ressens de la <em>paix</em>, un autre entend peut-être de la <em>solitude</em>. Nos souvenirs et notre humeur écoutent toujours avec nous — confronter ces ressentis sincères est ce qui rend les échanges musicaux passionnants.</li>
         </ul>
 
         <div class="article-highlight-box">
           <h4>Mémo de poche (4 questions simples partout)</h4>
-          <p>Quand les mots manquent, piochez simplement <strong>une</strong> de ces quatre pistes :</p>
+          <p>Quand les mots manquent, pioche simplement <strong>une</strong> de ces quatre pistes :</p>
           <ul class="article-steps-list">
             <li><strong>Couleur &amp; Climat :</strong> Chaud, doux et sombre — ou clair, frais et tranchant ?</li>
             <li><strong>Espace :</strong> Étroit et tout près — ou vaste, ouvert et aérien ?</li>
@@ -888,6 +900,346 @@ registerArticle({
             <li><strong>Spazio:</strong> Stretto e vicinissimo, oppure ampio, aperto e arioso?</li>
             <li><strong>Movimento:</strong> Avanza, dondola, inciampa oppure resta sospeso immobile?</li>
             <li><strong>Momento chiave:</strong> Quale istante preciso fa cambiare atmosfera?</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Waarneming &amp; expressie</span>
+        <h2>Over muziek praten zonder noten, akkoorden of vaktaal</h2>
+        <p class="article-lead">
+          Een muziekstuk raakt je, maakt je onrustig of roept een levendig beeld bij je op — maar zodra iemand vraagt: <em>“En, wat vond je ervan?”</em>, komt er vaak niet meer uit dan een ongemakkelijk <em>“Best mooi”</em> of <em>“Niet echt mijn ding.”</em> Waarom is het zo lastig om onder woorden te brengen wat je hoort — en hoe maak je dat heel makkelijk?
+        </p>
+
+        <p>
+          Veel mensen houden zich stil omdat ze denken dat je eerst notennamen, theoretische termen of instrumenten moet kennen om mee te kunnen praten. Dat klopt niet. Of je nu met vrienden praat, op les zit of meezingt in een repetitie: een goed gesprek gaat zelden om het technische <strong>waarom</strong>. Waar het om draait, is het <strong>wat</strong>: wat komt er bij je binnen? Wat verandert er in je gevoel of lijf? Hoe ontwikkelt de klank zich van begin tot eind?
+        </p>
+
+        <div class="k-song-ref">
+          <strong>Goed om te onthouden:</strong> Zelfs ervaren dirigenten, filmcomponisten, studiotechnici en koorleiders gebruiken in hun dagelijks werk vooral <em>zintuiglijke beelden en lichamelijke vergelijkingen</em>. Een zin als <em>“Het begin voelt als dichte mist, en halverwege gaat er ineens een raam open”</em> zegt muzikaal vaak veel meer dan droge vaktermen.
+        </div>
+
+        <h3>1. De gouden verschuiving: van oordeel naar waarneming</h3>
+        <p>
+          Algemene oordelen als <em>“saai”</em>, <em>“raar”</em> of <em>“geweldig”</em> sluiten een gesprek af, omdat de ander niet weet wat er precies bij jou binnenkwam. Een <strong>waarneming</strong> delen zet de deur juist open. Dit eenvoudige bruggetje in 3 stappen werkt altijd:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Waar in het stuk?</strong> Zet het moment kort vast in de tijd: <em>“Helemaal aan het begin”</em>, <em>“Als het in het midden aanzwelt”</em>, <em>“Vlak voor het einde”</em> of <em>“Bij die plotselinge omslag.”</em></li>
+          <li><strong>Wat doet het daar met mij?</strong> Blijf rustig bij je eigen ervaring: <em>“Op mij komt het over als…”</em>, <em>“Mijn oren horen daar…”</em>, <em>“Op dat punt voel ik dat het trekt…”</em></li>
+          <li><strong>Welk alledaags beeld past daarbij?</strong> Gebruik gewone woorden voor ruimte, licht, textuur of beweging: <em>“benauwd”</em>, <em>“warm”</em>, <em>“gejaagd”</em>, <em>“alsof je eindelijk uitademt.”</em></li>
+        </ul>
+
+        <h3>2. Zes alledaagse manieren om te luisteren</h3>
+        <p>
+          Je hebt geen dik woordenboek nodig. Bijna alles wat je tijdens het luisteren ervaart, past heel natuurlijk in zes zintuiglijke gebieden die iedereen meteen begrijpt:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>A. Stemming &amp; gevoelskleur</h5>
+            <p>Kijk net iets verder dan alleen “blij of verdrietig”: voelt het <em>troostend, weemoedig, verlangend, trots, speels, rusteloos, breekbaar, plechtig, ironisch, geaard, verzoenend</em> of <em>bitterzoet</em>? Juist gemengde gevoelens benoemen werkt geweldig: <em>“Luchtig aan de oppervlakte, maar moe van binnen.”</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>B. Ruimte, nabijheid &amp; dichtheid</h5>
+            <p>Hoe vol of intiem voelt het moment? Handige tegenstellingen: <em>nauw, opeengepakt, zwaar, vol, dicht</em> tegenover <em>wijds, luchtig, doorzichtig, schaars, fijngevoelig</em> — of <em>zo dichtbij alsof iemand in je oor fluistert</em> tegenover <em>ver weg, galmend door een grote hal</em>.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>C. Kleur, temperatuur &amp; textuur</h5>
+            <p>Stel je voor dat je de klank kunt aanraken of zien: is die <em>warm, goudkleurig, fluweelachtig, mat, aards, rokerig, zacht</em> — of juist <em>koel, glazig, zilverachtig, helder, fel, scherp, korrelig, broos, metaalachtig</em>? Gewicht helpt ook: <em>zwaar als steen</em> tegenover <em>vederlicht</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>D. Beweging, energie &amp; aantrekkingskracht</h5>
+            <p>Let op hoe je lichaam wil reageren: <em>vooruitsturend, verend, slepend, struikelend, wiegend, cirkelend, ademloos, ontspannen, aarzelend</em>. Vraag jezelf af: <em>duwt het me vooruit, wiegt het me zachtjes of zet het de tijd helemaal stil?</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>E. Spanningsboog, spanning &amp; adem</h5>
+            <p>Muziek vertelt een klein verhaal dat zich ontvouwt: <em>vaart maken, afwachten, kantelpunt, plotselinge ontlading, terugtrekken, nagalm, een onbeantwoorde vraag, thuiskomen</em>. Zinnen als <em>“Daar houd ik even mijn adem in”</em> of <em>“daar valt de druk weg”</em> komen altijd helder over.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>F. Hoe stemmen samenspelen</h5>
+            <p>Zelfs zonder instrumenten bij naam te noemen kun je de rollen beschrijven: <em>“Eén lijn stapt naar voren om te spreken terwijl de rest een zacht kussen vormt”</em>, <em>“alsof ze een bal overgooien”</em>, <em>“als één stevig blok samen optrekken”</em> of <em>“langs elkaar heen praten.”</em></p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Luistercheck: hoor de tegenstellingen meteen</h4>
+          <p>Vergeet de theorie even tien seconden — let bij elk paar alleen op welk <strong>alledaags gevoel</strong> meteen bij je opkomt:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Nauw &amp; vol</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Wijds &amp; luchtig</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Warm &amp; zacht</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Helder &amp; spits</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Vooruitsturend</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Zwevend &amp; stil</button>
+          </div>
+        </div>
+
+        <h3>3. Wat helpt een gesprek vooruit — en wat blokkeert het</h3>
+        <p>
+          Sommige gewoontes leggen een gesprek over muziek ongemerkt stil of zorgen voor misverstanden — vooral tussen luisteraars met verschillende achtergronden.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Onbehulpzaam &amp; blokkerend</h5>
+            <p><strong>Lege keurmerken:</strong> “Goed / slecht / goedkoop / professioneel / onmuzikaal.” Ze vellen een oordeel, maar laten de ander in het duister tasten over wat je echt hoorde.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Helder &amp; uitnodigend</h5>
+            <p><strong>Beschrijf de verandering:</strong> “Het rustige begin trok me meteen mee, maar halverwege begon het voor mij wat gejaagd en schel te voelen.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Gegokte vaktermen</h5>
+            <p>Woorden gebruiken als “vals”, “atonaal”, “overstuurd” of “te dynamisch” terwijl je eigenlijk “het schuurt”, “het klinkt te hard” of “ik mis warmte” bedoelt — professionals koppelen daar vaak heel precieze technische betekenissen aan.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Eerlijke alledaagse beelden</h5>
+            <p>Blijf gewoon jezelf: “Ik ken het chique woord niet, maar op dat punt voelt het alsof twee randen even langs elkaar schuren voordat het weer zachter wordt.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Persoonlijke oordelen &amp; hokjes</h5>
+            <p>“Totaal geen gevoel” of “Klinkt als liftmuziek / pure commercie.” Mensen of genres in een hokje duwen slaat alle nieuwsgierigheid meteen dood.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Benoem de textuur &amp; het contrast</h5>
+            <p>“Voor mij vloeit die passage zo glad en gelijkmatig door dat ik verlang naar één kleine verrassing of een ruw randje om aan vast te grijpen.”</p>
+          </div>
+        </div>
+
+        <h3>4. Zinnenvertaler: van “een beetje…” naar heldere taal</h3>
+        <p>
+          Vaak ben je maar één concreet beeld verwijderd van het omzetten van een vaag onderbuikgevoel in iets wat iedereen meteen snapt:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Klinkt een beetje raar / scheef.”</strong>
+              <span>Probeer: “Er schuurt daar voor mij iets ongemakkelijk — onrustig, bijna alsof je heel even je evenwicht verliest.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Supersaai.”</strong>
+              <span>Probeer: “Het blijft heel lang in precies dezelfde stemming hangen; ik blijf wachten op een vonkje of omslag.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Gewoon geweldig!”</strong>
+              <span>Probeer: “Die overgang gaat zo wijd open dat het voelt alsof je eindelijk de frisse lucht in stapt.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Het gaat op een of andere manier te snel.”</strong>
+              <span>Probeer: “Voor mijn gevoel buitelen de gebeurtenissen daar over elkaar heen — het voelt gehaast, ook al blijft de puls gelijk.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Te hard / irritant!”</strong>
+              <span>Probeer: “In het luidere deel kruipt alles dicht op elkaar en klinkt het fel en snijdend aan mijn oren.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Gewoon verdrietige muziek.”</strong>
+              <span>Probeer: “Niet tragisch — eerder stil, beschouwend en zacht troostend, zoals de schemering die invalt.”</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. Praktische tips per situatie</h3>
+        <ul class="article-steps-list">
+          <li><strong>Na een concert of tijdens het luisteren met vrienden:</strong> Vervang <em>“Vond je het mooi?”</em> door vragen die meer losmaken, zoals <em>“Welk moment is je bijgebleven?”</em>, <em>“Welk weertype of welke filmscène past bij dat stuk?”</em> of <em>“Waar greep het je — en waar dwaalde je af?”</em></li>
+          <li><strong>In een koor, band of op les:</strong> Benoem eerst wat er al werkt voordat je om verandering vraagt (<em>“Het begin klinkt heerlijk ingetogen en intiem — bij de terugkeer zou ik nog wat meer gloed en veerkracht willen”</em>). En als leerling: aarzel nooit om te zeggen <em>“Het voelt daar voor mij nauw / zwaar / gejaagd”</em> — goede docenten vertalen zo’n zintuiglijk signaal meteen naar een concrete oplossing.</li>
+          <li><strong>Als twee luisteraars totaal iets anders horen:</strong> Waar jij <em>rust</em> voelt, hoort iemand anders misschien <em>eenzaamheid</em>. Persoonlijke herinneringen, stemming en achtergrond luisteren altijd mee met onze oren — juist het vergelijken van die eerlijke indrukken maakt praten over muziek zo rijk.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Spiekbriefje voor onderweg (4 simpele vragen voor elk moment)</h4>
+          <p>Als je even geen woorden hebt, kies dan gewoon <strong>één</strong> van deze vier invalshoeken:</p>
+          <ul class="article-steps-list">
+            <li><strong>Kleur &amp; stemming:</strong> Warm, zacht en donker — of helder, koel en scherp?</li>
+            <li><strong>Ruimte:</strong> Nauw en heel dichtbij — of wijds, open en luchtig?</li>
+            <li><strong>Beweging:</strong> Vooruitduwend, wiegend, struikelend — of stil zwevend?</li>
+            <li><strong>Keerpunt:</strong> Welk ene moment doet het gevoel in het stuk kantelen?</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Opplevelse og språk</span>
+        <h2>Snakk om musikk uten å trenge noter eller fagord</h2>
+        <p class="article-lead">
+          En låt rører deg dypt, gjør deg urolig eller maler et tydelig bilde i hodet ditt – men straks noen spør: <em>«Vel, hva syntes du?»</em>, blir svaret ofte et hjelpeløst <em>«Ganske fint»</em> eller <em>«Ikke helt min greie»</em>. Hvorfor er det så vanskelig å sette ord på det vi hører – og hvordan blir det helt naturlig?
+        </p>
+
+        <p>
+          Mange tier om musikk fordi de tror man må kunne noter, faguttrykk eller navn på instrumenter for å få lov til å delta i samtalen. Det stemmer ikke. I hverdagen – når man lytter sammen, etter en konsert, i undervisning eller på øving – handler det sjelden om det tekniske <strong>hvorfor</strong>. Det avgjørende er <strong>hva</strong>: Hva kjenner du? Hva legger du merke til? Hvordan forandrer klangen seg for deg gjennom stykket?
+        </p>
+
+        <div class="k-song-ref">
+          <strong>Viktig poeng:</strong> Selv proffer, filmkomponister, orkestre og kordirigenter snakker i arbeidshverdagen først og fremst gjennom <em>følelser, bilder og kroppslige opplevelser</em>. En setning som <em>«I starten kjennes det som tett tåke, og midtveis åpner himmelen seg plutselig»</em> sier ofte mye mer musikalsk enn tørre fagmerkelapper.
+        </div>
+
+        <h3>1. Den viktigste grunnregelen: Fra dom til opplevelse</h3>
+        <p>
+          En dom som <em>«Det er kjedelig»</em>, <em>«Det er rart»</em> eller <em>«Det er kjempebra»</em> lukker samtalen fordi ingen vet hva som faktisk skjedde i øret ditt. En <strong>opplevelse</strong> derimot inviterer andre til å lytte med. Denne enkle tretrinnsbroen hjelper deg:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Hvor i stykket?</strong> Forankre inntrykket i tid: <em>«Helt i starten»</em>, <em>«Idet det vokser i styrke»</em>, <em>«Rett før slutten»</em> eller <em>«Ved det plutselige bruddet»</em>.</li>
+          <li><strong>Hva skjer der for meg?</strong> Hold deg bevisst til jeg-perspektivet: <em>«På meg virker det…»</em>, <em>«Der kjenner jeg…»</em>, <em>«For mine ører blir det da…»</em>.</li>
+          <li><strong>Hva minner følelsen om?</strong> Bruk helt vanlige ord fra rom, temperatur, bevegelse eller stemning: <em>«trangt»</em>, <em>«varmt»</em>, <em>«jagende»</em>, <em>«som å puste ut»</em>.</li>
+        </ul>
+
+        <h3>2. Seks enkle lytteområder for hverdagen</h3>
+        <p>
+          Du trenger ikke et stort spesialvokabular. Nesten alt musikk vekker i oss kan beskrives gjennom seks hverdagslige sanseområder som alle forstår med én gang:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>A. Stemning og følelsestone</h5>
+            <p>Gå ett steg videre fra «trist» og «glad»: Høres det mer <em>trøstende, vemodig, lengtende, stolt, lekent, rastløst, sårbart, høytidelig, ironisk, trygt, forsonende</em> eller <em>bittersøtt</em> ut? Ekstra treffende blir det når du beskriver blandinger: <em>«Lett på overflaten, men med en alvorlig undertone.»</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>B. Rom, nærhet og tetthet</h5>
+            <p>Hvor fullt og nært kjennes øyeblikket? Nyttige kontraster er <em>trangt, tett, kompakt, overfylt, tungt</em> mot <em>vidt, luftig, gjennomsiktig, ryddig, skjørt</em> – og <em>helt nært (som om noen hvisker i øret)</em> mot <em>langt borte / som i en stor sal</em>.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>C. Farge, varme og overflate</h5>
+            <p>Tenk deg at du kunne ta på eller se klangen: Er den <em>varm, gyllen, fløyelsmyk, matt, jordnær, røykfylt, myk</em> – eller mer <em>kjølig, sølvaktig, glassklar, lys, skarp, kantete, kornete, ru, metallisk</em>? Tyngde hjelper også: <em>tung som bly</em> mot <em>fjærlett</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>D. Bevegelse og kroppslig driv</h5>
+            <p>Hva gjør kroppen din (eller hva får den lyst til å gjøre)? Ord fulle av liv: <em>fremoverdrivende, spretten, slepende, marsjerende, snublende, svaiende, kretsende, andpusten, tilbakelent, nølende</em>. Spør deg selv: <em>Drar musikken meg med – eller holder den meg igjen?</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>E. Spenning, pust og forløp</h5>
+            <p>Hvert stykke forteller en liten reise: <em>ta fart, vente, vippepunkt, befrielse, brå stans, tilbaketrekning, et åpent spørsmål, å lande, etterklang</em>. Setninger som <em>«Der holder jeg pusten inni meg»</em> eller <em>«Der slipper endelig presset»</em> treffer blink.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>F. Samspill mellom stemmene</h5>
+            <p>Også uten å nevne instrumenter kan du skildre samspillet: <em>«Én stemme trer frem og forteller, mens resten legger et mykt teppe under»</em>, <em>«som en lek med spørsmål og svar»</em>, <em>«alle drar i samme retning»</em> eller <em>«plutselig snakker alle i munnen på hverandre»</em>.</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: Kjenn den samme klangforskjellen helt uten fagord</h4>
+          <p>Ikke tenk på «riktige toner» i disse tre korte parene – legg bare merke til hvilket <strong>hverdagsord</strong> som spontant dukker opp i kroppen:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Trangt og tett</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Vidt og luftig</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Varmt og mykt</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Lyst og spisst</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Drivende fremover</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Svevende og rolig</button>
+          </div>
+        </div>
+
+        <h3>3. Hva som hjelper samtalen – og hva som bremser den</h3>
+        <p>
+          Enkelte velmente uttrykk gjør dessverre samtalen trang med én gang eller skaper misforståelser – særlig når folk med ulik bakgrunn snakker sammen.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lite hjelpsomt og uklart</h5>
+            <p><strong>Tomme merkelapper:</strong> «Bra / dårlig / billig / profesjonelt / umusikalsk.» De feller bare en dom, og lar den andre lure på hva som egentlig rørte eller forstyrret deg.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Tydelig og inviterende</h5>
+            <p><strong>Beskriv virkningen:</strong> «Den rolige starten drar meg rett inn – i midtpartiet blir stemningen derimot litt for jagende og skarp for meg.»</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Halvgjette fagord</h5>
+            <p>Ord som «falskt», «atonalt», «overstyrt», «for mye dynamikk» eller «surt» når man egentlig mener «det gnisser», «det blir for spisst» eller «jeg savner varme» – fagfolk legger ofte noe helt annet i de tekniske begrepene.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ærlig bildespråk</h5>
+            <p>Vær heller direkte: «Jeg kan ikke fagordet, men akkurat der kjennes det som om to kanter gnisser mot hverandre før det mykner opp igjen.»</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Persondommer og båser</h5>
+            <p>«Han har ingen innlevelse» eller «Typisk heismusikk / ren kommers.» Å sette merkelapper på folk eller sjangre gjør samtalen defensiv med én gang.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Pek på øyeblikk og kontrast</h5>
+            <p>«For meg flyter hele dette partiet så jevnt avgårde at jeg savner en liten krok eller kant å holde meg fast i.»</p>
+          </div>
+        </div>
+
+        <h3>4. Oversetteren: Fra «liksom…» til klare setninger</h3>
+        <p>
+          Ofte skal det bare et lite dytt til for å gjøre en vag magefølelse om til en treffende setning. Disse seks hverdags­eksemplene viser hvor enkelt det er:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Høres liksom rart / surt ut.»</strong>
+              <span>Bedre: «På det stedet er det noe som gnisser litt for meg – urolig, nesten som å miste balansen et øyeblikk.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Skikkelig kjedelig.»</strong>
+              <span>Bedre: «Det blir veldig lenge i samme stemning; jeg går og venter på et lite brudd eller skifte.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Bare helt sykt fint!»</strong>
+              <span>Bedre: «I den overgangen åpner rommet seg skikkelig opp – plutselig kan jeg trekke pusten dypt.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Det går liksom for fort.»</strong>
+              <span>Bedre: «For meg hoper ting seg litt opp der – det kjennes stresset selv om tempoet egentlig er det samme.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «For høyt / slitsomt!»</strong>
+              <span>Bedre: «I det sterke partiet pakker alt seg veldig tett sammen og blir hardt og stikkende i ørene mine.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stedet for: «Bare trist musikk.»</strong>
+              <span>Bedre: «Det virker ikke fortvilet, men heller stille, tilbakeskuende og litt trøstende, som en sen kveld.»</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. Tips til ulike situasjoner</h3>
+        <ul class="article-steps-list">
+          <li><strong>Etter en konsert eller når du lytter med venner:</strong> Bytt ut <em>«Likte du det?»</em> med spørsmål som <em>«Hvilket øyeblikk husker du best?»</em>, <em>«Hvilken tid på døgnet eller filmscene passer til dette?»</em> eller <em>«Hvor fanget musikken deg – og hvor mistet du tråden?»</em></li>
+          <li><strong>I kor, band eller spilletimer:</strong> Speil det som allerede fungerer før du ønsker deg en endring (<em>«Versene låter allerede nydelig vart og tilbaketrukket – i siste del ønsker jeg meg enda mer glød og løft»</em>). Og når du selv lærer eller synger: Våg å si <em>«Der kjennes det trangt/tungt/jagende for meg»</em> – akkurat slike ærlige inntrykk kan lærere omsette direkte til god hjelp!</li>
+          <li><strong>Når to mennesker hører helt forskjellige ting:</strong> Det som låter <em>trøstende</em> for deg, kan oppleves som <em>vemodig</em> eller kjølig for en annen. I musikk finnes det ikke noe riktig eller galt ved følelser – egne minner, kultur og dagsform lytter alltid med. Det er nettopp ulikhetene som gjør samtalen spennende.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Huskelapp til neste musikksamtale (4 enkle spørsmål)</h4>
+          <p>Når ordene stopper opp, plukker du bare ut <strong>ett</strong> av disse fire spørsmålene:</p>
+          <ul class="article-steps-list">
+            <li><strong>Farge og følelse:</strong> Er det mest varmt, mykt og mørkt – eller lyst, kjølig og spisst?</li>
+            <li><strong>Rom:</strong> Virker det trangt og nært – eller vidt, åpent og luftig?</li>
+            <li><strong>Bevegelse:</strong> Driver det fremover, vugger det, hakker det – eller står det stille?</li>
+            <li><strong>Forløp:</strong> Hvilket øyeblikk endrer plutselig følelsen i stykket?</li>
           </ul>
         </div>
       </div>
@@ -1405,7 +1757,7 @@ registerArticle({
     ur: `
       <div class="article-body">
         <span class="k-card-tag tag-peach">تاثر اور اظہار</span>
-        <h2>بغیر نوٹس، کارڈز یا اصطلاحات کے موسیقی پر گفتگو</h2>
+        <h2>بغیر نوٹس، کورڈز یا اصطلاحات کے موسیقی پر گفتگو</h2>
         <p class="article-lead">
           کوئی دھن آپ کو گہرائی تک چھو لیتی ہے، بے چین کرتی ہے یا آنکھوں کے سامنے ایک منظر بنا دیتی ہے — مگر جب کوئی پوچھتا ہے، <em>«تو کیسا لگا؟»</em> تو منہ سے صرف <em>«بس اچھا تھا»</em> یا <em>«میرا انداز نہیں»</em> نکلتا ہے۔ موسیقی کے تجربے کو لفظوں میں ڈھالنا کیوں مشکل لگتا ہے — اور اسے آسان کیسے بنائیں؟
         </p>
@@ -1738,6 +2090,346 @@ registerArticle({
             <li><strong>الفضاء:</strong> ضيق وقريب — أم واسع ومنفتح وهوائي؟</li>
             <li><strong>الحركة:</strong> مندفع للأمام، متمايل، متعثر — أم عائم وساكن؟</li>
             <li><strong>نقطة التحوّل:</strong> ما اللحظة الواحدة التي تقلب إحساس القطعة؟</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Upplevelse &amp; språk</span>
+        <h2>Prata om musik utan noter eller facktermer</h2>
+        <p class="article-lead">
+          En låt berör dig djupt, gör dig orolig eller målar upp en viss bild för ditt inre öga. Men så fort någon frågar <em>”Nå, vad tyckte du?”</em> blir det ofta bara ett hjälplöst <em>”Fint på nåt sätt”</em> eller <em>”Det var inget för mig”</em>. Varför är det så svårt att prata om det man hör, och hur blir det riktigt lätt?
+        </p>
+
+        <p>
+          Många är tysta om musik, eftersom de tror att man först måste kunna noter, facktermer eller instrumentnamn för att få vara med och prata. Just det stämmer inte. I vardagen, när ni lyssnar på musik tillsammans, efter en konsert, på lektionen eller på repet, handlar det sällan om det tekniska <strong>varför</strong>. Det avgörande är <strong>vad</strong>: Vad känner du? Vad lägger du märke till? Hur förändras klangen för dig under styckets gång?
+        </p>
+
+        <div class="k-song-ref">
+          <strong>Viktig skillnad:</strong> Även proffs, filmkompositörer, orkestrar och körledare talar i jobbet mest om <em>känslor, bilder och hur det känns i kroppen</em>. En mening som <em>”I början känns det som tät dimma, och från mitten spricker himlen plötsligt upp”</em> säger ofta mycket mer musikaliskt än en torr etikett.
+        </div>
+
+        <h3>1. Den viktigaste grundregeln: från omdöme till upplevelse</h3>
+        <p>
+          Ett omdöme som <em>”Det är tråkigt”</em>, <em>”Det låter falskt”</em> eller <em>”Det är jättebra”</em> avslutar samtalet, eftersom ingen vet vad som egentligen hände i dina öron. En <strong>upplevelse</strong> bjuder däremot in andra att lyssna med. En enkel bro i tre steg hjälper dig:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Var i stycket?</strong> Förankra kort intrycket i tiden: <em>”Alldeles i början”</em>, <em>”När det blir starkare”</em>, <em>”Strax före slutet”</em> eller <em>”Vid det plötsliga avbrottet”</em>.</li>
+          <li><strong>Vad händer där för mig?</strong> Håll dig medvetet till jag-perspektivet: <em>”För mig känns det…”</em>, <em>”Där känner jag…”</em>, <em>”I mina öron blir det…”</em>.</li>
+          <li><strong>Vad påminner känslan om?</strong> Använd helt vanliga ord för rum, temperatur, rörelse eller stämning: <em>”trångt”</em>, <em>”varmt”</em>, <em>”jagat”</em>, <em>”som att andas ut”</em>.</li>
+        </ul>
+
+        <h3>2. Sex enkla områden att lyssna efter i vardagen</h3>
+        <p>
+          Du behöver inget stort specialordförråd. Nästan allt som musik väcker i oss går att beskriva på sex helt vardagliga sinnesnivåer som alla förstår direkt:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>A. Stämning &amp; känsloton</h5>
+            <p>Gå ett steg längre än ”sorgligt” och ”glatt”: låter det snarare <em>tröstande, vemodigt, längtansfullt, tryggt, försonande, stolt, lekfullt, spydigt, rastlöst, hemlighetsfullt, sårbart</em> eller <em>bitterljuvt</em>? Extra träffsäkert blir det när du beskriver blandningar: <em>”Lätt vid första anblicken, men med en allvarlig underton.”</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>B. Rum, närhet &amp; täthet</h5>
+            <p>Hur fullt och hur nära känns ögonblicket? Användbara ord är <em>trångt, tätt, kompakt, överlastat, mäktigt</em> eller <em>vidsträckt, luftigt, genomskinligt, välordnat, skört</em>, och <em>alldeles nära (som om någon viskade i örat)</em> eller <em>långt borta / som i en stor hall</em>.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>C. Färg, värme &amp; yta</h5>
+            <p>Tänk dig att du kunde ta på klangen eller se den: är den <em>varm, gyllene, sammetslen, matt, rökig, jordig, mjuk</em> eller snarare <em>sval, silvrig, glasartad, ljus, gäll, spetsig, kantig, kornig, sträv, plåtig</em>? Också tyngd hjälper: <em>tung som bly</em> eller <em>fjäderlätt</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>D. Rörelse &amp; drag i kroppen</h5>
+            <p>Vad gör kroppen (eller vad skulle den vilja göra)? Ord fulla av liv: <em>framåtdrivande, fjädrande, släpande, marscherande, snubblande, raglande, kretsande, andlös, tillbakalutad, tvekande</em>. Och: <em>Drar det med dig, eller bromsar det dig?</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>E. Spänning, andning &amp; förlopp</h5>
+            <p>Varje stycke berättar en liten resa: <em>ta sats, vänta, vändpunkt, befrielse, plötsligt stanna upp, reträtt, öppen fråga, komma fram, efterklang</em>. Meningar som <em>”Där håller jag andan inombords”</em> eller <em>”Där släpper äntligen trycket”</em> träffar mitt i prick.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>F. Stämmornas samspel</h5>
+            <p>Även utan instrumentnamn kan du beskriva samspelet: <em>”En stämma kliver fram och berättar, resten bär som en matta”</em>, <em>”som en lek med frågor och svar”</em>, <em>”alla drar åt samma håll”</em> eller <em>”plötsligt pratar alla i munnen på varandra”</em>.</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Lyssningstest: känn samma klangskillnad helt utan facktermer</h4>
+          <p>Lyssna inte efter ”rätt toner” i de här tre korta paren, utan bara efter vilket <strong>vardagsord</strong> som spontant dyker upp i kroppen:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Trångt &amp; tätt</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Vitt &amp; luftigt</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Varmt &amp; mjukt</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Ljust &amp; spetsigt</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Drivande framåt</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Svävande &amp; lugnt</button>
+          </div>
+        </div>
+
+        <h3>3. Vad som hjälper i samtalet, och vad som snarare blockerar</h3>
+        <p>
+          En del välmenande uttryck gör tyvärr samtalet trångt direkt eller leder till missförstånd, särskilt när människor med olika förkunskaper pratar med varandra.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Hindrar snarare &amp; är oklart</h5>
+            <p><strong>Tomma betyg:</strong> ”Bra / dåligt / billigt / proffsigt / omusikaliskt.” De förmedlar bara ett omdöme men säger ingenting om vad som berörde eller störde dig.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Hjälper &amp; förenar</h5>
+            <p><strong>Beskriv konkret hur det verkar:</strong> ”I början drar den lugna stilen med mig direkt, men i mitten blir stämningen för jagad och gäll för mig.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Facktermer på chans</h5>
+            <p>Ord som ”fel”, ”atonalt”, ”överstyrt”, ”för mycket dynamik” eller ”snett” när du egentligen menar ”det skaver”, ”det blir för vasst” eller ”jag saknar värme”. Proffs menar ofta något helt annat, tekniskt sett.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ärligt bildspråk</h5>
+            <p>Var hellre uppriktig: ”Jag kan inte facktermen, men just där känns det som om två saker skaver mot varandra en stund, innan det blir mjukt igen.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Omdömen om personer &amp; fack</h5>
+            <p>”Han har ingen känsla” eller ”Typisk hissmusik / ren kommers.” Det nedvärderar och får direkt en grupp eller ett samtal att gå i försvar.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Beskriv ögonblick &amp; kontrast</h5>
+            <p>”För mig flyter hela stället på så jämnt att jag saknar en liten hake eller kant att hålla fast vid.”</p>
+          </div>
+        </div>
+
+        <h3>4. Översättaren: från ”på nåt sätt…” till tydliga meningar</h3>
+        <p>
+          Ofta behövs bara en liten knuff för att göra en vag magkänsla till en träffande mening. De här sex vardagsexemplen visar hur enkelt det är:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stället för: ”Det låter konstigt / snett på nåt sätt.”</strong>
+              <span>Bättre: ”Just där skaver något kort för mig, oroligt, nästan som när man tappar balansen en sekund.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stället för: ”Så tråkigt.”</strong>
+              <span>Bättre: ”För mig är stämningen densamma länge. Till slut väntar jag på ett litet avbrott eller en ny början.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stället för: ”Bara jättefint.”</strong>
+              <span>Bättre: ”Vid övergången öppnar sig verkligen allt för mig, och plötsligt kan jag andas djupt.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stället för: ”Det är för snabbt på nåt sätt.”</strong>
+              <span>Bättre: ”För min känsla snubblar händelserna över varandra där. Det känns jagat, även om tempot är detsamma.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stället för: ”För högt / irriterande!”</strong>
+              <span>Bättre: ”I det starka partiet kommer allt väldigt tätt inpå och blir hårt och skärande i mina öron.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>I stället för: ”Det låter ju sorgligt.”</strong>
+              <span>Bättre: ”Det känns inte förtvivlat utan snarare stilla, tillbakablickande och lite tröstande, som en sen kväll.”</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. Tips för olika situationer</h3>
+        <ul class="article-steps-list">
+          <li><strong>Efter en konsert eller när du lyssnar med vänner:</strong> Fråga inte bara <em>”Vad tyckte du?”</em> utan <em>”Vilket ögonblick har stannat kvar?”</em>, <em>”Vilken tid på dygnet eller vilken filmscen passar det till, tycker du?”</em> eller <em>”Var tappade musiken dig, och var fångade den dig?”</em></li>
+          <li><strong>I kören, bandet eller på lektionen:</strong> När du själv ger feedback, beskriv först den verkan som redan finns innan du önskar dig något annat (<em>”Versen låter redan underbart skör och återhållen. I sista delen önskar jag mig ännu mer ljus och mod”</em>). Och när du själv lär dig eller sjunger: våga säga <em>”Där känns det trångt/tungt/jagat för mig”</em>. Just sådana ärliga intryck kan lärare jobba vidare med direkt!</li>
+          <li><strong>När två människor hör helt olika saker:</strong> Det som låter <em>tröstande</em> för dig upplever någon annan kanske som <em>melankoliskt</em> eller <em>kyligt</em>. När det gäller känslor i musik finns inget rätt eller fel. Egna minnen, kultur och dagsform lyssnar alltid med. Det är skillnaderna som gör samtalet spännande.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Fusklapp för nästa samtal om musik (4 enkla frågor)</h4>
+          <p>Om du saknar ord, välj bara <strong>en</strong> av de här fyra frågorna:</p>
+          <ul class="article-steps-list">
+            <li><strong>Färg &amp; känsla:</strong> Är det snarare varmt, mjukt, mörkt, eller ljust, svalt, spetsigt?</li>
+            <li><strong>Rum:</strong> Känns det trångt och nära, eller vidsträckt, öppet och luftigt?</li>
+            <li><strong>Rörelse:</strong> Driver det framåt, vaggar det, hakar det upp sig, eller står det lugnt?</li>
+            <li><strong>Förlopp:</strong> Vilket ögonblick förändrar plötsligt känslan i stycket?</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Αντίληψη και έκφραση</span>
+        <h2>Πώς μιλάς για τη μουσική χωρίς νότες, συγχορδίες ή ορολογία</h2>
+        <p class="article-lead">
+          Ένα κομμάτι σε συγκινεί, σε ανησυχεί ή ζωγραφίζει μια σκηνή στο μυαλό σου. Μόλις όμως σε ρωτήσουν <em>«Πώς σου φάνηκε;»</em>, βγαίνει μόνο ένα αμήχανο <em>«Ωραίο»</em> ή <em>«Δεν είναι του γούστου μου»</em>. Γιατί είναι τόσο δύσκολο να βάλουμε τη μουσική σε λόγια και πώς γίνεται πιο εύκολο;
+        </p>
+
+        <p>
+          Πολλοί διστάζουν, γιατί νομίζουν ότι χρειάζονται ονόματα νοτών, θεωρία ή γνώσεις για όργανα. Δεν χρειάζονται. Σε μια παρέα, στο μάθημα ή στην πρόβα, μια καλή συζήτηση σπάνια θέλει το τεχνικό <strong>γιατί</strong>. Σημασία έχει το <strong>τι</strong>: Τι φτάνει στα αυτιά σου; Τι αλλάζει μέσα στο σώμα σου; Πώς εξελίσσεται ο ήχος από την αρχή ως το τέλος;
+        </p>
+
+        <div class="k-song-ref">
+          <strong>Αξίζει να το θυμάσαι:</strong> Ακόμη και έμπειροι μαέστροι, συνθέτες ταινιών, ηχολήπτες και διευθυντές χορωδίας στηρίζονται κάθε μέρα σε <em>εικόνες των αισθήσεων και σωματικές μεταφορές</em>. Το <em>«Η αρχή μοιάζει με πυκνή ομίχλη και στη μέση ανοίγει ξαφνικά ένα παράθυρο»</em> λέει πολύ περισσότερα από ξερούς τεχνικούς όρους.
+        </div>
+
+        <h3>1. Η χρυσή αλλαγή: από την κρίση στην αντίληψη</h3>
+        <p>
+          Γενικές κρίσεις όπως <em>«βαρετό»</em>, <em>«περίεργο»</em> ή <em>«τέλειο»</em> κλείνουν τη συζήτηση, γιατί δεν λένε τίποτα για το τι έφτασε πραγματικά σε σένα. Αν μοιραστείς μια <strong>αντίληψη</strong>, ανοίγεις την πόρτα. Αυτή η απλή γέφυρα 3 βημάτων λειτουργεί παντού:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Πού στο κομμάτι;</strong> Δείξε τη στιγμή: <em>«Στην αρχή»</em>, <em>«Όταν φουντώνει στη μέση»</em>, <em>«Λίγο πριν από το τέλος»</em> ή <em>«Σε εκείνο το ξαφνικό πέσιμο.»</em></li>
+          <li><strong>Τι με αγγίζει εκεί;</strong> Μίλα ήρεμα από τη δική σου εμπειρία: <em>«Για μένα είναι σαν…»</em>, <em>«Το αυτί μου προσέχει…»</em>, <em>«Εκεί νιώθω μια έλξη…»</em></li>
+          <li><strong>Ποια καθημερινή εικόνα ταιριάζει;</strong> Δανείσου απλές λέξεις από τον χώρο, το φως, την αφή ή την κίνηση: <em>«στενό»</em>, <em>«ζεστό»</em>, <em>«βιαστικό»</em>, <em>«σαν να βγάζεις επιτέλους ανάσα.»</em></li>
+        </ul>
+
+        <h3>2. Έξι καθημερινές διαστάσεις της ακρόασης</h3>
+        <p>
+          Δεν χρειάζεσαι χοντρό λεξικό. Σχεδόν όλα όσα ζεις ακούγοντας χωρούν σε έξι περιοχές των αισθήσεων που τις καταλαβαίνουν όλοι:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Α. Διάθεση και συναισθηματική απόχρωση</h5>
+            <p>Κοίτα λίγο πέρα από το «χαρούμενο ή λυπημένο»: είναι <em>παρηγορητικό, νοσταλγικό, γεμάτο λαχτάρα, περήφανο, παιχνιδιάρικο, ανήσυχο, εύθραυστο, επίσημο, ειρωνικό, γειωμένο, συμφιλιωτικό</em> ή <em>γλυκόπικρο</em>; Τα ανάμεικτα συναισθήματα βοηθούν πολύ: <em>«Φωτεινό στην επιφάνεια, αλλά κουρασμένο από κάτω.»</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Β. Χώρος, εγγύτητα και πυκνότητα</h5>
+            <p>Πόσο γεμάτη ή οικεία είναι η στιγμή; Βοηθούν οι αντιθέσεις: <em>στενό, γεμάτο, βαρύ, πυκνό</em> ή <em>πλατύ, αέρινο, διάφανο, λιτό, λεπτό</em>, <em>ψιθυριστά κοντά στο αυτί</em> ή <em>μακρινό, σαν ηχώ σε μια τεράστια αίθουσα</em>.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Γ. Χρώμα, θερμοκρασία και υφή</h5>
+            <p>Φαντάσου ότι αγγίζεις ή βλέπεις τον ήχο: είναι <em>ζεστός, χρυσαφένιος, βελούδινος, ματ, γήινος, καπνισμένος, απαλός</em> ή <em>ψυχρός, γυάλινος, ασημένιος, φωτεινός, εκτυφλωτικός, κοφτερός, κοκκώδης, εύθραυστος, μεταλλικός</em>; Βοηθά και το βάρος: <em>δεμένος σαν πέτρα</em> ή <em>ελαφρύς σαν πούπουλο</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Δ. Κίνηση, ενέργεια και έλξη</h5>
+            <p>Πρόσεξε πώς θέλει να αντιδράσει το σώμα σου: <em>σπρώχνει μπροστά, χοροπηδά, σέρνεται, σκοντάφτει, λικνίζεται, γυρίζει γύρω γύρω, λαχανιάζει, χαλαρώνει, διστάζει</em>. Ρώτα: <em>Με σπρώχνει μπροστά, με νανουρίζει ή σταματά τον χρόνο;</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Ε. Καμπύλη, ένταση και ανάσα</h5>
+            <p>Η μουσική λέει μια μικρή ιστορία: <em>παίρνει φόρα, περιμένει, φτάνει σε σημείο ανατροπής, λύνεται ξαφνικά, αποσύρεται, αφήνει ηχώ, μια ερώτηση χωρίς απάντηση, επιστροφή στο σπίτι</em>. Φράσεις όπως <em>«εκεί κρατάω την ανάσα μου»</em> ή <em>«φεύγει το βάρος»</em> γίνονται πάντα κατανοητές.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Ζ. Πώς συνομιλούν οι φωνές</h5>
+            <p>Και χωρίς ονόματα οργάνων μπορείς να περιγράψεις ρόλους: <em>«Μία γραμμή βγαίνει μπροστά και μιλά, ενώ οι άλλες στρώνουν ένα απαλό μαξιλάρι»</em>, <em>«σαν να πετούν μια μπάλα η μία στην άλλη»</em>, <em>«κινούνται σαν ένα σώμα»</em> ή <em>«μιλούν χωρίς να ακούν η μία την άλλη.»</em></p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Δοκιμή ήχου: άκου άμεσα λέξεις με αντίθεση</h4>
+          <p>Ξέχασε τη θεωρία για δέκα δευτερόλεπτα και πρόσεξε μόνο ποια <strong>καθημερινή αίσθηση</strong> σου έρχεται σε κάθε ζευγάρι:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Στενό και γεμάτο</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Πλατύ και αέρινο</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Ζεστό και απαλό</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Φωτεινό και αιχμηρό</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Σπρώχνει μπροστά</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Αιωρούμενο και ακίνητο</button>
+          </div>
+        </div>
+
+        <h3>3. Τι βοηθά τη συζήτηση και τι την μπλοκάρει</h3>
+        <p>
+          Κάποιες συνήθειες φρενάρουν αθόρυβα τη συζήτηση για τη μουσική ή φέρνουν παρεξηγήσεις, ειδικά ανάμεσα σε άτομα με διαφορετικές εμπειρίες.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Δεν βοηθά, μπλοκάρει</h5>
+            <p><strong>Σκέτες ετικέτες:</strong> «Καλό / κακό / φτηνό / επαγγελματικό / άμουσο». Βγάζουν απόφαση και οι άλλοι μαντεύουν τι άκουσες στ’ αλήθεια.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Καθαρό και φιλόξενο</h5>
+            <p><strong>Περίγραψε την αλλαγή:</strong> «Η ήρεμη αρχή με τράβηξε αμέσως μέσα, αλλά στη μέση άρχισε να μου φαίνεται λίγο βιαστικό και έντονο.»</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Ορολογία στην τύχη</h5>
+            <p>Να λες «λάθος», «ατονικό», «ψαλιδίζει» ή «πολύ δυναμικό» όταν εννοείς «τρίβεται άσχημα», «είναι πολύ σκληρό» ή «του λείπει ζεστασιά». Οι επαγγελματίες δίνουν συχνά σε αυτές τις λέξεις αυστηρά τεχνικό νόημα.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ειλικρινείς καθημερινές εικόνες</h5>
+            <p>Μείνε στα απλά: «Δεν ξέρω τον όρο, αλλά εκεί είναι σαν να τρίβονται δύο άκρες και μετά μαλακώνουν πάλι.»</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Επιθέσεις και στερεότυπα</h5>
+            <p>«Καθόλου συναίσθημα» ή «Ακούγεται σαν μουσική ασανσέρ / σκέτο εμπόριο». Οι ετικέτες σε ανθρώπους ή είδη κλείνουν αμέσως την περιέργεια.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Πες την υφή και τι λείπει</h5>
+            <p>«Για μένα το σημείο κυλά τόσο ομαλά και ομοιόμορφα, που θα ήθελα μια μικρή έκπληξη ή μια τραχιά άκρη για να πιαστώ.»</p>
+          </div>
+        </div>
+
+        <h3>4. Μεταφραστής φράσεων: από το «κάπως…» στην καθαρή εικόνα</h3>
+        <p>
+          Συχνά σε χωρίζει μία μόνο εικόνα από το να κάνεις μια αόριστη αίσθηση κάτι που καταλαβαίνουν όλοι αμέσως:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Αντί για: «Ακούγεται κάπως περίεργα / στραβά.»</strong>
+              <span>Δοκίμασε: «Κάτι τρίβεται εκεί άβολα για μένα, είναι ανήσυχο, σαν να χάνω για λίγο την ισορροπία μου.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Αντί για: «Βαρετό.»</strong>
+              <span>Δοκίμασε: «Μένει πολλή ώρα στο ίδιο συναισθηματικό δωμάτιο. Περιμένω συνέχεια μια σπίθα ή μια αλλαγή.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Αντί για: «Απλώς τέλειο!»</strong>
+              <span>Δοκίμασε: «Εκείνη η μετάβαση ανοίγει τόσο πολύ, που είναι σαν να βγαίνω επιτέλους στον καθαρό αέρα.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Αντί για: «Είναι κάπως πολύ γρήγορο.»</strong>
+              <span>Δοκίμασε: «Εκεί όλα στοιβάζονται το ένα πάνω στο άλλο. Μου φαίνεται βιαστικό, ακόμη κι αν ο χτύπος μένει σταθερός.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Αντί για: «Πολύ δυνατό / ενοχλητικό!»</strong>
+              <span>Δοκίμασε: «Στο δυνατό σημείο όλα στριμώχνονται και μου ακούγονται έντονα και διαπεραστικά.»</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Αντί για: «Απλώς λυπητερή μουσική.»</strong>
+              <span>Δοκίμασε: «Όχι τραγικό, μάλλον ήσυχο, στοχαστικό και απαλά παρηγορητικό, σαν να πέφτει το σούρουπο.»</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. Καθημερινές συμβουλές για κάθε περίσταση</h3>
+        <ul class="article-steps-list">
+          <li><strong>Μετά από συναυλία ή ακρόαση με παρέα:</strong> Αντί για <em>«Σου άρεσε;»</em> δοκίμασε πιο ζεστές ερωτήσεις: <em>«Ποια στιγμή σου έμεινε;»</em>, <em>«Ποιος καιρός ή ποια σκηνή ταινίας ταιριάζει σε αυτό το κομμάτι;»</em> ή <em>«Πού σε τράβηξε και πού ξέφυγε το μυαλό σου;»</em></li>
+          <li><strong>Σε χορωδία, μπάντα ή μάθημα:</strong> Πες πρώτα τι λειτουργεί ήδη και μετά ζήτα αλλαγή (<em>«Η αρχή ακούγεται υπέροχα σιγανή και οικεία. Στην επιστροφή θα ήθελα ακόμη περισσότερη λάμψη και ανάταση»</em>). Και όταν μαθαίνεις, μη διστάζεις να πεις <em>«Εκεί μου φαίνεται σφιγμένο / βαρύ / βιαστικό»</em>. Ένας καλός δάσκαλος μετατρέπει αυτή την αίσθηση κατευθείαν σε χρήσιμη οδηγία.</li>
+          <li><strong>Όταν δύο άτομα ακούν κάτι εντελώς διαφορετικό:</strong> Εκεί που εσύ νιώθεις <em>γαλήνη</em>, κάποιος άλλος ίσως ακούει <em>μοναξιά</em>. Αναμνήσεις, διάθεση και εμπειρίες ακούν πάντα μαζί με τα αυτιά μας. Η σύγκριση αυτών των ειλικρινών εντυπώσεων κάνει πλούσια τη συζήτηση για τη μουσική.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Σκονάκι τσέπης (4 εύκολες ερωτήσεις για παντού)</h4>
+          <p>Όταν σου λείπουν οι λέξεις, διάλεξε <strong>μία</strong> από αυτές τις τέσσερις ματιές:</p>
+          <ul class="article-steps-list">
+            <li><strong>Χρώμα και διάθεση:</strong> Ζεστό, απαλό και σκούρο ή φωτεινό, ψυχρό και κοφτερό;</li>
+            <li><strong>Χώρος:</strong> Στενό και κοντινό ή πλατύ, ανοιχτό και αέρινο;</li>
+            <li><strong>Κίνηση:</strong> Σπρώχνει μπροστά, λικνίζεται, σκοντάφτει ή αιωρείται ακίνητο;</li>
+            <li><strong>Σημείο ανατροπής:</strong> Ποια στιγμή αλλάζει την αίσθηση του κομματιού;</li>
           </ul>
         </div>
       </div>

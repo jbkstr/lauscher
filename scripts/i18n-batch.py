@@ -2,7 +2,7 @@
 """Lauscher • Batch-Werkzeug für DE+EN-first-Übersetzungen (i18n/*.js).
 
 Ermöglicht es, neue Features zuerst sauber in DE + EN zu bauen (mit `finish.py --dev`)
-und danach alle noch offenen Einträge für die 8 Zielsprachen (fr, es, it, pl, uk, ur, tr, ar)
+und danach alle noch offenen Einträge für die 12 Zielsprachen (fr, es, it, nl, no, pl, uk, ur, tr, ar, sv, el)
 als kompaktes JSON zu extrahieren, in einem Rutsch (z. B. über ein schnelles Modell)
 zu übersetzen und sicher, formatierungstreu und platzhalter-geprüft wieder einzupflegen.
 
@@ -26,10 +26,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import glossary  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-TARGET_LANGS = ("fr", "es", "it", "pl", "uk", "ur", "tr", "ar")
+TARGET_LANGS = ("fr", "es", "it", "nl", "no", "pl", "uk", "ur", "tr", "ar", "sv", "el")
 ALL_LANGS = ("de", "en") + TARGET_LANGS
-PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)\}")
+PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}")
 SUSPICIOUS_RE = re.compile(r"\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}")
 
 # Standard-Zuordnung Quell-JS -> passende i18n/phrases-*.js Datei
@@ -46,7 +49,16 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/tuner-dsp.js": "i18n/phrases-tools.js",
     "js/freeplay.js": "i18n/phrases-tools.js",
     "js/fretboard.js": "i18n/phrases-tools.js",
+    "js/tablature.js": "i18n/phrases-tools.js",
+    "js/tab-read.js": "i18n/phrases-exercises.js",
+    "js/tab-ear.js": "i18n/phrases-exercises.js",
+    "js/tab-symbols.js": "i18n/phrases-exercises.js",
+    "js/tab-chords.js": "i18n/phrases-exercises.js",
+    "js/tab-input.js": "i18n/phrases-exercises.js",
+    "js/tab-place.js": "i18n/phrases-exercises.js",
+    "js/tab-dictation.js": "i18n/phrases-exercises.js",
     "js/piano-guide.js": "i18n/phrases-tools.js",
+    "js/piano-comping.js": "i18n/phrases-tools.js",
     "js/drone.js": "i18n/phrases-tools.js",
     "js/nashville.js": "i18n/phrases-tools.js",
     "js/capo.js": "i18n/phrases-tools.js",
@@ -90,6 +102,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/practice-insights.js": "i18n/phrases-exercises.js",
     "js/learning-paths.js": "i18n/phrases-exercises.js",
     "js/homework.js": "i18n/phrases-exercises.js",
+    "js/settings-share.js": "i18n/phrases-core.js",
     "js/explorer.js": "i18n/phrases-exercises.js",
     "js/tutorial.js": "i18n/phrases-exercises.js",
     "js/tutorial-recipes.js": "i18n/phrases-exercises.js",
@@ -107,12 +120,15 @@ ALLOWED_PHRASE_FILES = {
 }
 
 TRANSLATION_INSTRUCTIONS = (
-    "Übersetze jeden Eintrag in die unter 'missing' genannten Sprachen (fr, es, it, pl, uk, ur, tr, ar) "
+    f"Übersetze jeden Eintrag in die unter 'missing' genannten Sprachen ({', '.join(TARGET_LANGS)}) "
     "und fülle das jeweilige Feld unter 'translations' aus. "
     "Regeln: (1) Alle {platzhalter} exakt übernehmen, weder umbenennen noch weglassen. "
     "(2) Geschützte Leerzeichen (U+00A0) vor Einheiten (Hz, %, BPM, Min.) und neben Pfeilen (→, ←, ▶) bewahren. "
-    "(3) Im Französischen normale Leerzeichen vor : ; ! ? schreiben (build-i18n.py setzt U+202F automatisch). "
-    "(4) Natürliche, knappe Musik-/UI-Sprache wie im Rest der App; Du-Form wie im Deutschen."
+    "(3) Im Französischen normale Leerzeichen vor : ; ! ? schreiben (applyFrenchTypography setzt U+202F automatisch). "
+    "(4) Natürliche, knappe Musik-/UI-Sprache wie im Rest der App; Tonfall und Anrede pro Sprache beachten. "
+    "(5) Verbindliches Glossar im Feld 'glossary' (i18n/glossary.json) einhalten – inklusive Fachbegriffen und 'avoid'-Hinweisen. "
+    "'variants' sind zusätzlich erlaubt, 'noteNames' legt die Tonnamen für Akkorde, Tonarten und Gesang fest. "
+    "Zitierte Namen aus 'labels' (Übungen, Knöpfe, Bereiche) genau so übernehmen, wie sie dort stehen."
 )
 
 
@@ -140,6 +156,7 @@ const filterSet = filterFiles.length ? new Set(filterFiles) : null;
 
 // 1. i18n-Quellen laden (Source of Truth, unabhängig von i18n/dist)
 const staticMap = {};
+const quoteKeys = new Set();
 const phrasesByKey = {}; // key -> { file, map }
 
 const i18nDir = path.join(root, "i18n");
@@ -168,7 +185,12 @@ const sandbox = {
       Object.assign(phrasesByKey[deKey].map, byLang);
     }
   },
-  registerColocatedQuotes() {},
+  registerColocatedQuotes(entries) {
+    for (const [key, values] of Object.entries(entries)) {
+      quoteKeys.add(key);
+      staticMap[key] = values;
+    }
+  },
   registerColocatedTables() {},
 };
 sandbox.globalThis = sandbox;
@@ -407,9 +429,11 @@ if (includeUnreferenced && (!filterSet || [...filterSet].some(f => f.startsWith(
 // 5. Fehlende statische Keys (index.html + unvollständige Einträge in i18n/static.js)
 const missingStatic = [];
 const checkStatic = !filterSet || filterSet.has("index.html") || filterSet.has("i18n/static.js");
-if (checkStatic) {
+const checkQuotes = !filterSet || filterSet.has("i18n/quotes.js");
+if (checkStatic || checkQuotes) {
   const allStaticKeys = new Set([...indexStaticKeys, ...Object.keys(staticMap)]);
   for (const key of [...allStaticKeys].sort()) {
+    if (quoteKeys.has(key) ? !checkQuotes : !checkStatic) continue;
     const rec = staticMap[key] || {};
     const missingBase = [];
     if (typeof rec.de !== "string" || !rec.de.trim()) missingBase.push("de");
@@ -422,6 +446,7 @@ if (checkStatic) {
       }
       missingStatic.push({
         key,
+        targetFile: quoteKeys.has(key) ? "i18n/quotes.js" : "i18n/static.js",
         de: typeof rec.de === "string" ? rec.de : "",
         en: typeof rec.en === "string" ? rec.en : "",
         existsInFile: Object.prototype.hasOwnProperty.call(staticMap, key),
@@ -512,7 +537,7 @@ def scan_missing(root: Path, filter_files: list[str] | None = None, include_unre
             "key": item["key"],
             "de": item["de"],
             "en": item["en"],
-            "targetFile": "i18n/static.js",
+            "targetFile": item["targetFile"],
             "placeholders": ph,
             "missing": item["missing"],
             "translations": translations,
@@ -526,6 +551,12 @@ def scan_missing(root: Path, filter_files: list[str] | None = None, include_unre
         "phrases": phrases_out,
         "static": static_out,
     }
+    if not for_status:
+        items = (*phrases_out, *static_out)
+        excerpt = glossary.glossary_for_batch(
+            root, [lang for item in items for lang in item.get("missing") or []], [item["de"] for item in items])
+        if excerpt:
+            result["glossary"] = excerpt
     if for_status:
         result["achievements"] = raw["achievements"]
     return result
@@ -560,7 +591,7 @@ def validate_payload(payload: dict, allow_partial: bool = False) -> list[str]:
                 errors.append(f"{prefix}: 'key' fehlt oder ist leer.")
                 continue
             target = item.get("targetFile") or ("i18n/static.js" if section == "static" else "i18n/phrases-core.js")
-            if section == "static" and target != "i18n/static.js":
+            if section == "static" and target not in ("i18n/static.js", "i18n/quotes.js"):
                 errors.append(f"{prefix} ({key}): ungültige targetFile '{target}' für static.")
             if section == "phrases" and target not in ALLOWED_PHRASE_FILES:
                 errors.append(f"{prefix} ({key}): ungültige targetFile '{target}' (erlaubt: {', '.join(sorted(ALLOWED_PHRASE_FILES))}).")
@@ -604,14 +635,20 @@ def validate_payload(payload: dict, allow_partial: bool = False) -> list[str]:
 
 
 def find_top_level_entry_block(src: str, key: str) -> tuple[int, int] | None:
-    """Findet im äußeren Objekt von registerColocated*({ ... }) den Bereich { ... } für `key`.
+    """Findet in den äußeren Objekten aller registerColocated*({ ... }) den Bereich { ... } für `key`.
 
     Gibt (open_brace_idx, close_brace_idx) zurück oder None, falls der Schlüssel noch nicht existiert.
     """
-    m = re.search(r"registerColocated(?:Phrases|Static)\s*\(\s*\{", src)
-    if not m:
-        return None
-    i = m.end()
+    for m in re.finditer(r"registerColocated(?:Phrases|Static|Quotes)\s*\(\s*\{", src):
+        span = find_entry_in_object(src, key, m.end())
+        if span is not None:
+            return span
+    return None
+
+
+def find_entry_in_object(src: str, key: str, start: int) -> tuple[int, int] | None:
+    """Sucht `key` im Objekt, dessen Inhalt bei `start` beginnt."""
+    i = start
     n = len(src)
     depth = 1
     in_line = False
@@ -828,6 +865,27 @@ def apply_payload(root: Path, payload: dict, *, dry_run: bool = False, no_build:
             print(f"  … und {len(errors) - 25} weitere.", file=sys.stderr)
         return 1
 
+    # Sanfte Glossar-Hinweise (kein harter Blocker, da Kontext/Ausnahmen möglich)
+    glossary_notes: list[str] = []
+    if glossary.glossary_path(root).is_file():
+        try:
+            g_data = glossary.load_glossary(root)
+            for section in ("phrases", "static"):
+                for item in payload.get(section, []) or []:
+                    key = item.get("key", "")
+                    for lang, val in (item.get("translations") or {}).items():
+                        if isinstance(val, str) and val.strip():
+                            for msg in glossary.find_avoid_warnings(g_data, lang, val):
+                                glossary_notes.append(f"{section} ({key}) [{lang}]: {msg}")
+        except (OSError, ValueError):
+            pass
+    if glossary_notes:
+        print(f"⚠ {len(glossary_notes)} Glossar-Hinweis(e) (kein Blocker – bitte kurz prüfen):")
+        for note in glossary_notes[:20]:
+            print(f"  - {note}")
+        if len(glossary_notes) > 20:
+            print(f"  … und {len(glossary_notes) - 20} weitere.")
+
     # Nach Zieldatei gruppieren
     by_file: dict[str, list[tuple[bool, str, dict[str, str]]]] = {}
     for section, is_static in (("phrases", False), ("static", True)):
@@ -873,6 +931,9 @@ def apply_payload(root: Path, payload: dict, *, dry_run: bool = False, no_build:
                 if count > 0:
                     updated_existing += 1
                     added_langs += count
+            elif rel == "i18n/quotes.js":
+                print(f"Fehler: unbekannter Gedanke {key} in {rel}", file=sys.stderr)
+                return 1
             else:
                 new_entries.append((key, values))
 
@@ -934,14 +995,14 @@ def cmd_status(root: Path, filter_files: list[str], include_unreferenced: bool =
     s_count = len(data["static"])
     achievements = data["achievements"]
     if p_count == 0 and s_count == 0 and not achievements:
-        print("✓ Alle geprüften i18n-Einträge (Phrasen, data-i18n & Meilensteine) sind in allen 10 Sprachen vollständig.")
+        print(f"✓ Alle geprüften i18n-Einträge (Phrasen, data-i18n, Startseite & Meilensteine) sind in allen {len(ALL_LANGS)} Sprachen vollständig.")
         return 0
     print(f"⚠ Offene i18n-Übersetzungen: {p_count} Phrasen, {s_count} statische Keys, {len(achievements)} Meilenstein-Texte.")
     by_target: dict[str, int] = {}
     for item in data["phrases"]:
         by_target[item["targetFile"]] = by_target.get(item["targetFile"], 0) + 1
-    if s_count:
-        by_target["i18n/static.js"] = s_count
+    for item in data["static"]:
+        by_target[item["targetFile"]] = by_target.get(item["targetFile"], 0) + 1
     for target, cnt in sorted(by_target.items()):
         print(f"  - {target}: {cnt}")
     if achievements:
@@ -957,7 +1018,7 @@ def cmd_extract(root: Path, filter_files: list[str], out_path: str | None, inclu
     data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced)
     total = len(data["phrases"]) + len(data["static"])
     if total == 0:
-        print("✓ Alle exportierbaren i18n-Einträge sind in allen 10 Sprachen vollständig – nichts zu exportieren.")
+        print(f"✓ Alle exportierbaren i18n-Einträge sind in allen {len(ALL_LANGS)} Sprachen vollständig – nichts zu exportieren.")
         return 0
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if out_path:
@@ -972,7 +1033,7 @@ def cmd_prompt(root: Path, filter_files: list[str], out_path: str | None, includ
     data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced)
     total = len(data["phrases"]) + len(data["static"])
     if total == 0:
-        print("✓ Alle exportierbaren i18n-Einträge sind in allen 10 Sprachen vollständig – kein Prompt nötig.")
+        print(f"✓ Alle exportierbaren i18n-Einträge sind in allen {len(ALL_LANGS)} Sprachen vollständig – kein Prompt nötig.")
         return 0
     prompt_text = (
         "Du übersetzt UI-Texte für die Gehörbildungs- und Musiktheorie-App „Lauscher“.\n"

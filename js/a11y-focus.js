@@ -238,6 +238,23 @@ function setKeyShortcutsEnabled(enabled) {
   } catch (_) {}
 }
 
+/** Maus oder Trackpad sprechen für eine Tastatur. Am Handy verweist kein Text auf die Leertaste. */
+function hasLikelyKeyboard() {
+  return Boolean(window.matchMedia?.("(any-pointer: fine)")?.matches);
+}
+
+function getTapStartHint() {
+  return hasLikelyKeyboard()
+    ? tr("Tippe „▶ Abspielen“ oder drücke die Leertaste", "Tap “▶ Play” or press Spacebar")
+    : tr("Tippe auf „▶ Abspielen“", "Tap “▶ Play”");
+}
+
+function getTapPadHint() {
+  return hasLikelyKeyboard()
+    ? tr("Tippe auf das Pad oder die Leertaste", "Tap the pad or press Spacebar")
+    : tr("Tippe auf das Pad", "Tap the pad");
+}
+
 function initKeyShortcutsSetting() {
   try {
     _keyShortcutsEnabled = localStorage.getItem(KEY_SHORTCUTS_STORAGE_KEY) !== "0";
@@ -247,7 +264,7 @@ function initKeyShortcutsSetting() {
   btn?.addEventListener("click", () => setKeyShortcutsEnabled(!_keyShortcutsEnabled));
   // Am Handy ohne Maus oder Tastatur wäre der Schalter nur im Weg
   const showRow = () => document.getElementById("keyShortcutsRow")?.classList.remove("hidden");
-  if (!_keyShortcutsEnabled || window.matchMedia?.("(any-pointer: fine)")?.matches) showRow();
+  if (!_keyShortcutsEnabled || hasLikelyKeyboard()) showRow();
   else document.addEventListener("keydown", showRow, { once: true });
 }
 

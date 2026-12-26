@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Enharmonie : Fa♯ est-il identique à Sol♭ ?",
     "es": "Enarmonía: ¿es Fa♯ lo mismo que Sol♭?",
     "it": "Enarmonia: Fa♯ è uguale a Sol♭?",
+    "nl": "Enharmoniek: Is Fis hetzelfde als Ges?",
+    "no": "Enharmonikk: Er Fiss det samme som Gess?",
     "pl": "Enharmonia: czy Fis to to samo co Ges?",
     "tr": "Anarmoni: Fa♯ ile Sol♭ aynı mı?",
     "uk": "Енгармонізм: чи F♯ — це те саме, що G♭?",
     "ur": "این ہارمونک سُر: کیا F♯‎ اور G♭‎ ایک ہی ہیں؟",
-    "ar": "الترادف الإنهارموني: هل F♯‎ هي نفسها G♭‎؟"
+    "ar": "الترادف الإنهارموني: هل F♯‎ هي نفسها G♭‎؟",
+    sv: "Enharmonik: Är Fiss samma sak som Gess?",
+    el: "Εναρμόνιες νότες: είναι η φα♯ ίδια με τη σολ♭;"
   }),
   subtitle: text({
     "de": "Eine Taste, zwei Namen: warum die Schreibweise verrät, wohin ein Ton will",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Une touche, deux noms : pourquoi l’écriture révèle où une note veut aller",
     "es": "Una tecla, dos nombres: por qué la escritura revela adónde quiere ir una nota",
     "it": "Un tasto, due nomi: perché la scrittura rivela dove vuole andare una nota",
+    "nl": "Eén toets, twee namen: waarom de schrijfwijze verraadt waar een noot naartoe wil",
+    "no": "Én tangent, to navn: hvorfor skrivemåten avslører hvor en tone vil",
     "pl": "Jeden klawisz, dwie nazwy: dlaczego zapis zdradza, dokąd zmierza dźwięk",
     "tr": "Tek tuş, iki ad: yazılış bir sesin nereye gitmek istediğini neden gösterir",
     "uk": "Одна клавіша, дві назви: чому запис показує, куди прагне звук",
     "ur": "ایک کنجی، دو نام: لکھنے کا طریقہ کیوں بتاتا ہے کہ سُر کہاں جانا چاہتا ہے",
-    "ar": "مفتاح واحد واسمان: لماذا تكشف الكتابة إلى أين تتجه النغمة"
+    "ar": "مفتاح واحد واسمان: لماذا تكشف الكتابة إلى أين تتجه النغمة",
+    sv: "En tangent, två namn: därför visar stavningen vart en ton vill",
+    el: "Ένα πλήκτρο, δύο ονόματα: γιατί η γραφή δείχνει πού θέλει να πάει μια νότα"
   }),
   tag: text({
     "de": "Harmonie & Notation",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Harmonie & Notation",
     "es": "Armonía y notación",
     "it": "Armonia e notazione",
+    "nl": "Harmonie & Notatie",
+    "no": "Harmoni & notasjon",
     "pl": "Harmonia i notacja",
     "tr": "Armoni ve notasyon",
     "uk": "Гармонія та нотація",
     "ur": "ہارمونی اور نوٹیشن",
-    "ar": "الهارموني والتدوين"
+    "ar": "الهارموني والتدوين",
+    sv: "Harmonik & notation",
+    el: "Αρμονία και σημειογραφία"
   }),
   render: articleBody(html({
     de: `
@@ -542,6 +554,206 @@ registerArticle({
         </div>
       </div>
     `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonie &amp; notatie</span>
+        <h2>Eén toets, twee namen</h2>
+        <p class="article-lead">
+          Op de piano zit er tussen F en G maar één zwarte toets. De ene keer heet hij Fis, de andere keer Ges. Tonen die hetzelfde klinken maar verschillend worden geschreven, heten <strong>enharmonisch gelijk</strong>. Als je de ene naam vervangt door de andere, heet dat een <strong>enharmonische verwisseling</strong>.
+        </p>
+
+        <h3>Deze tonen delen een toets</h3>
+        <ul class="article-steps-list">
+          <li><strong>Zwarte toetsen:</strong> Cis = Des, Dis = Es, Fis = Ges, Gis = As, Ais = Bes. In het Duits heet Bes (B♭) gewoon B.</li>
+          <li><strong>Witte toetsen:</strong> Eis = F, Fes = E, Bis = C, Ces = B. Ook witte toetsen kunnen dus een voorteken krijgen.</li>
+          <li><strong>Dubbele voortekens:</strong> Fisis (F met dubbelkruis) = G, Beses (B met dubbelmol) = A.</li>
+        </ul>
+
+        <h3>Waarom één naam niet genoeg is</h3>
+        <p>
+          Majeur- en mineurtoonladders gebruiken elke stamtoon precies één keer. Daarom spel je D-majeur als D – E – <strong>Fis</strong> – G – A – B – Cis. Met Ges zouden er twee verschillende G’s in de toonladder staan en helemaal geen F. In Des-majeur is het precies andersom: Des – Es – F – <strong>Ges</strong> – As – Bes – C. Hier zou Fis de volgorde verstoren.
+        </p>
+        <p>
+          Hetzelfde geldt voor akkoorden. Drieklanken zijn opgebouwd uit tertsen, dus uit elke tweede stamtoon. c-mineur schrijf je als C – Es – G. C – Dis – G klinkt op de piano hetzelfde, maar ziet er niet meer uit als een drieklank.
+        </p>
+
+        <h3>De schrijfwijze laat de richting zien</h3>
+        <p>
+          Een kruis wijst vaak omhoog, een mol vaak omlaag: Gis neigt naar A, As naar G. Luister eerst naar de toets alleen en daarna in twee verschillende omgevingen.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Luistercheck: Gis of As?</h4>
+          <p>Het middelste akkoord bevat beide keren dezelfde toets. In a-mineur is het de terts van E7 en trekt hij als leidtoon omhoog naar A. In C-majeur is het de terts van f-mineur en zakt hij omlaag naar G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Alleen de toon</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Als Gis: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Als As: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Ook intervallen veranderen daardoor van naam. F – As is een <strong>kleine terts</strong>, F – Gis een <strong>overmatige secunde</strong>. Allebei beslaan ze drie halve tonen. Je gehoor beslist op basis van de context, en het notenschrift legt die keuze vast.
+        </p>
+
+        <h3>Eén tritonus, twee bestemmingen</h3>
+        <p>
+          Bij de tritonus wordt het extra spannend. De toetsen B en F zitten in G7 en, geschreven als Ces en F, ook in Des7. Beide akkoorden delen dus hun meest spanningsvolle kern en lossen toch op naar heel verschillende toonsoorten.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Luistercheck: dezelfde spanning, twee oplossingen</h4>
+          <p>B – F is een verminderde kwint en trekt samen naar C – E. Ces – F is een overmatige kwart en opent zich naar Bes – Ges.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Alleen de tritonus</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Des7 → Ges</button>
+          </div>
+        </div>
+        <p>
+          Componisten gebruiken zulke dubbelzinnigheden om verrassend naar verre toonsoorten over te stappen. Dat heet <strong>enharmonische modulatie</strong>. In de jazz vervangt men G7 vaak direct door Des7, de zogenoemde <strong>tritonussubstitutie</strong>.
+        </p>
+
+        <h3>Ook toonsoorten hebben dubbelgangers</h3>
+        <p>
+          Fis-majeur (6 ♯) en Ges-majeur (6 ♭) gebruiken dezelfde pianotoetsen en komen elkaar onderaan de kwintencirkel tegen. Bij andere paren wint meestal de schrijfwijze met de minste voortekens: Des-majeur (5 ♭) in plaats van Cis-majeur (7 ♯), B-majeur (5 ♯) in plaats van Ces-majeur (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Naar de kwintencirkel →</button>
+        </div>
+
+        <h3>Klinkt het echt altijd hetzelfde?</h3>
+        <p>
+          Op een piano en keyboard wel, want de gelijkzwevende stemming maakt alle halve tonen precies even groot. In de reine stemming niet: stapel je vanaf C twee reine grote tertsen op elkaar, dan kom je uit op een Gis. De As ligt één reine grote terts onder de bovenste C en is ongeveer 41 cent hoger, dus bijna de helft van een halve toon.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Luistercheck: reine Gis tegen reine As</h4>
+          <p>Vergelijk eerst de afzonderlijke tonen. Samen wrijven ze duidelijk.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Reine Gis</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Reine As</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Beide samen</button>
+          </div>
+        </div>
+        <p>
+          Sommige orgels en klavecimbels uit de renaissance en barok hadden daarom gedeelde zwarte toetsen. Wie zingt of een strijkinstrument bespeelt, past de toonhoogte vandaag de dag nog steeds aan de context aan. In melodieën schuift een leidtoon zoals Gis daardoor vaak nog dichter naar zijn doel toe en komt zo hoger uit dan As.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Naar het artikel over stemming →</button>
+        </div>
+
+        <h3>Zo vind je de juiste schrijfwijze</h3>
+        <ul class="article-steps-list">
+          <li><strong>Controleer de toonsoort:</strong> Hoort de toon bij de toonladder, gebruik dan het bijbehorende voorteken.</li>
+          <li><strong>Controleer het akkoord:</strong> Schrijf drieklanken en septiemakkoorden zo dat ze zijn opgebouwd uit tertsen.</li>
+          <li><strong>Controleer de richting:</strong> Chromatische doorgangstonen schrijf je stijgend meestal met ♯ (F – Fis – G) en dalend meestal met ♭ (G – Ges – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Voortekens op de notenbalk bekijken →</button>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmoni &amp; notasjon</span>
+        <h2>Én tangent, to navn</h2>
+        <p class="article-lead">
+          Mellom F og G på pianoet ligger det én enkelt svart tangent. Noen ganger heter den Fiss, andre ganger Gess. Toner som klinger likt, men skrives forskjellig, kalles <strong>enharmonisk like</strong>. Å bytte ut det ene navnet med det andre kalles <strong>enharmonisk forveksling</strong>.
+        </p>
+
+        <h3>Disse tonene deler samme tangent</h3>
+        <ul class="article-steps-list">
+          <li><strong>Svarte tangenter:</strong> Ciss = Dess, Diss = Ess, Fiss = Gess, Giss = Ass, Aiss = B. Det norsk-tyske B heter internasjonalt B♭.</li>
+          <li><strong>Hvite tangenter:</strong> Eiss = F, Fess = E, Hiss = C, Cess = H. Også hvite tangenter kan altså ha fortegn.</li>
+          <li><strong>Dobbelte fortegn:</strong> Fississ (F med dobbeltkryss) = G, Hessess (H med dobbelt-b) = A.</li>
+        </ul>
+
+        <h3>Hvorfor ett navn ikke er nok</h3>
+        <p>
+          Dur- og mollskalaer bruker hvert stamtonenavn nøyaktig én gang. D-dur heter derfor D – E – <strong>Fiss</strong> – G – A – H – Ciss. Med Gess ville det stått to ulike G-er i skalaen og ingen F i det hele tatt. I Dess-dur er det omvendt: Dess – Ess – F – <strong>Gess</strong> – Ass – B – C. Her ville Fiss ødelagt mønsteret.
+        </p>
+        <p>
+          Det samme gjelder for akkorder. Treklanger bygges av terser, altså av annenhver stamtone. c-moll skrives C – Ess – G. C – Diss – G klinger likt på pianoet, men ser ikke lenger ut som en treklang.
+        </p>
+
+        <h3>Skrivemåten viser retningen</h3>
+        <p>
+          Et kryss peker ofte oppover, en b ofte nedover: Giss streber mot A, Ass mot G. Lytt først til tangenten alene, og deretter i to ulike sammenhenger.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: Giss eller Ass?</h4>
+          <p>Den midterste akkorden inneholder den samme tangenten begge gangene. I a-moll er den tersen i E7 og trekker som ledetone oppover mot A. I C-dur er den tersen i f-moll og synker nedover mot G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Bare tonen</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Som Giss: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Som Ass: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Også intervaller skifter navn på denne måten. F – Ass er en <strong>liten ters</strong>, F – Giss en <strong>forstørret sekund</strong>. Begge spenner over tre halvtoner. Øret avgjør ut fra sammenhengen, og notasjonen holder fast på denne avgjørelsen.
+        </p>
+
+        <h3>Én tritonus, to mål</h3>
+        <p>
+          Særlig spennende blir det med tritonus. Tangentene H og F inngår i G7, og – skrevet som Cess og F – også i D♭7. Begge akkordene deler altså sin mest spenningsfylte kjerne, og likevel løser de seg opp til helt ulike tonearter.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: samme spenning, to oppløsninger</h4>
+          <p>H – F er en forminsket kvint og trekker seg sammen til C – E. Cess – F er en forstørret kvart og åpner seg ut til B – Gess.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Bare tritonus</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ D♭7 → G♭</button>
+          </div>
+        </div>
+        <p>
+          Komponister utnytter slik dobbelttydighet til å skli overraskende inn i fjerne tonearter. Dette kalles <strong>enharmonisk modulasjon</strong>. I jazz erstatter man ofte G7 direkte med D♭7, såkalt <strong>tritonussubstitusjon</strong>.
+        </p>
+
+        <h3>Også tonearter har dobbeltgjengere</h3>
+        <p>
+          Fiss-dur (6 ♯) og Gess-dur (6 ♭) ligger på de samme tangentene og møtes nederst i kvintsirkelen. For andre par vinner som regel skrivemåten med færrest fortegn: Dess-dur (5 ♭) i stedet for Ciss-dur (7 ♯), H-dur (5 ♯) i stedet for Cess-dur (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Til kvintsirkelen →</button>
+        </div>
+
+        <h3>Klinger det virkelig alltid likt?</h3>
+        <p>
+          På piano og keyboard gjør det det, for likesvevende temperatur gjør alle halvtoner like store. I ren stemming derimot: Går man opp to rene store terser fra C, havner man på en Giss. Ass ligger én ren stor ters under den øvre C-en og er rundt 41 cent høyere, altså nesten en halv halvtone.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: ren Giss mot ren Ass</h4>
+          <p>Sammenlign først enkelttonene. Sammen gnisser de tydelig mot hverandre.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Ren Giss</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Ren Ass</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Begge sammen</button>
+          </div>
+        </div>
+        <p>
+          Noen orgler og cembali fra renessansen og barokken hadde derfor delte svarte tangenter. Sangere og strykere tilpasser fortsatt tonehøyden etter sammenhengen den dag i dag. I melodier rykker en ledetone som Giss ofte enda nærmere målet sitt og blir høyere enn Ass.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Til artikkelen om stemming →</button>
+        </div>
+
+        <h3>Slik finner du riktig skrivemåte</h3>
+        <ul class="article-steps-list">
+          <li><strong>Sjekk tonearten:</strong> Hører tonen hjemme i skalaen, gjelder skalaens fortegn.</li>
+          <li><strong>Sjekk akkorden:</strong> Skriv treklanger og firklanger slik at de bygges opp av terser.</li>
+          <li><strong>Sjekk retningen:</strong> Kromatiske gjennomgangstoner skrives vanligvis med ♯ oppover (F – Fiss – G) og med ♭ nedover (G – Gess – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Se fortegn i notesystemet →</button>
+        </div>
+      </div>
+    `,
     pl: `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Harmonia i notacja</span>
@@ -862,7 +1074,7 @@ registerArticle({
           میجر اور مائنر اسکیل ہر حرف کو ٹھیک ایک بار استعمال کرتے ہیں۔ اسی لیے D میجر یوں لکھا جاتا ہے: D – E – <strong>F♯‎</strong> – G – A – B – C♯‎۔ اگر G♭‎ لکھیں تو اسکیل میں دو مختلف G ہوں گے اور F بالکل نہیں ہوگا۔ D♭‎ میجر میں معاملہ الٹا ہے: D♭‎ – E♭‎ – F – <strong>G♭‎</strong> – A♭‎ – B♭‎ – C۔ یہاں F♯‎ ترتیب بگاڑ دے گا۔
         </p>
         <p>
-          کارڈز پر بھی یہی اصول لاگو ہے۔ ٹرائڈ تھرڈز سے بنتے ہیں، یعنی ایک حرف چھوڑ کر اگلا حرف۔ C مائنر کو C – E♭‎ – G لکھتے ہیں۔ C – D♯‎ – G پیانو پر ایک جیسا سنائی دیتا ہے، مگر دیکھنے میں ٹرائڈ نہیں لگتا۔
+          کورڈز پر بھی یہی اصول لاگو ہے۔ ٹرائڈ تھرڈز سے بنتے ہیں، یعنی ایک حرف چھوڑ کر اگلا حرف۔ C مائنر کو C – E♭‎ – G لکھتے ہیں۔ C – D♯‎ – G پیانو پر ایک جیسا سنائی دیتا ہے، مگر دیکھنے میں ٹرائڈ نہیں لگتا۔
         </p>
 
         <h3>لکھائی سمت بتاتی ہے</h3>
@@ -871,7 +1083,7 @@ registerArticle({
         </p>
         <div class="article-highlight-box">
           <h4>سننے کا امتحان: G♯‎ یا A♭‎؟</h4>
-          <p>درمیانی کارڈ میں دونوں بار وہی کنجی ہے۔ A مائنر میں یہ E7 کا تھرڈ ہے اور لیڈنگ ٹون کے طور پر اوپر A کی طرف کھنچتی ہے۔ C میجر میں یہ F مائنر کا تھرڈ ہے اور نیچے G پر اترتی ہے۔</p>
+          <p>درمیانی کورڈ میں دونوں بار وہی کنجی ہے۔ A مائنر میں یہ E7 کا تھرڈ ہے اور لیڈنگ ٹون کے طور پر اوپر A کی طرف کھنچتی ہے۔ C میجر میں یہ F مائنر کا تھرڈ ہے اور نیچے G پر اترتی ہے۔</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ صرف سُر</button>
           </div>
@@ -886,7 +1098,7 @@ registerArticle({
 
         <h3>ایک ٹرائی ٹون، دو منزلیں</h3>
         <p>
-          ٹرائی ٹون میں بات خاص طور پر دلچسپ ہو جاتی ہے۔ B اور F کی کنجیاں G7 میں شامل ہیں، اور C♭‎ اور F لکھی جائیں تو D♭‎7 میں بھی۔ دونوں کارڈز کا سب سے تناؤ بھرا حصہ مشترک ہے، پھر بھی وہ بالکل مختلف سُروں میں حل ہوتے ہیں۔
+          ٹرائی ٹون میں بات خاص طور پر دلچسپ ہو جاتی ہے۔ B اور F کی کنجیاں G7 میں شامل ہیں، اور C♭‎ اور F لکھی جائیں تو D♭‎7 میں بھی۔ دونوں کورڈز کا سب سے تناؤ بھرا حصہ مشترک ہے، پھر بھی وہ بالکل مختلف سُروں میں حل ہوتے ہیں۔
         </p>
         <div class="article-highlight-box">
           <h4>سننے کا امتحان: وہی تناؤ، دو حل</h4>
@@ -934,7 +1146,7 @@ registerArticle({
         <h3>درست لکھائی کیسے ڈھونڈیں</h3>
         <ul class="article-steps-list">
           <li><strong>کی دیکھیں:</strong> اگر سُر اسکیل کا حصہ ہے تو اسکیل ہی کی علامت استعمال کریں۔</li>
-          <li><strong>کارڈ دیکھیں:</strong> ٹرائڈ اور سیونتھ کارڈ اس طرح لکھیں کہ وہ تھرڈز کی ترتیب میں بیٹھیں۔</li>
+          <li><strong>کورڈ دیکھیں:</strong> ٹرائڈ اور سیونتھ کورڈ اس طرح لکھیں کہ وہ تھرڈز کی ترتیب میں بیٹھیں۔</li>
           <li><strong>سمت دیکھیں:</strong> کرومیٹک گزرتے سُر اوپر جاتے ہوئے عموماً ♯‎ سے ‎(F – F♯‎ – G)‎ اور نیچے آتے ہوئے ♭‎ سے ‎(G – G♭‎ – F)‎ لکھے جاتے ہیں۔</li>
         </ul>
         <div class="k-btn-row">
@@ -1039,6 +1251,206 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="notation">شاهد علامات التحويل على المدرج →</button>
+        </div>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonik &amp; notation</span>
+        <h2>En tangent, två namn</h2>
+        <p class="article-lead">
+          Mellan F och G ligger en enda svart tangent på pianot. Ibland heter den Fiss, ibland Gess. Toner som låter likadant men skrivs olika kallas <strong>enharmoniskt lika</strong>. Byter du det ena namnet mot det andra gör du en <strong>enharmonisk förväxling</strong>.
+        </p>
+
+        <h3>De här tonerna delar tangent</h3>
+        <ul class="article-steps-list">
+          <li><strong>Svarta tangenter:</strong> Ciss = Dess, Diss = Ess, Fiss = Gess, Giss = Ass, Aiss = Bess (B♭). I äldre svenska noter kan samma ton heta B.</li>
+          <li><strong>Vita tangenter:</strong> Eiss = F, Fess = E, Biss = C, Cess = B. Även de kan alltså ha förtecken.</li>
+          <li><strong>Dubbla förtecken:</strong> Fississ (F med dubbelkors) = G, Bessess (B med dubbel-b) = A.</li>
+        </ul>
+
+        <h3>Varför ett namn inte räcker</h3>
+        <p>
+          Dur- och mollskalor använder varje stamton exakt en gång. Därför heter D-dur D – E – <strong>Fiss</strong> – G – A – B – Ciss. Med Gess skulle det finnas två olika G i skalan och inget F alls. I Dess-dur är det tvärtom: Dess – Ess – F – <strong>Gess</strong> – Ass – Bess – C. Där skulle Fiss störa ordningen.
+        </p>
+        <p>
+          Samma sak gäller ackord. Treklanger byggs av terser, alltså av varannan stamton. c-moll skrivs C – Ess – G. C – Diss – G låter likadant på pianot men ser inte längre ut som en treklang.
+        </p>
+
+        <h3>Stavningen visar riktningen</h3>
+        <p>
+          Ett kors pekar ofta uppåt, ett b ofta nedåt: Giss strävar mot A, Ass mot G. Hör först tangenten ensam och sedan i två sammanhang.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyssningstest: Giss eller Ass?</h4>
+          <p>Mittenackordet innehåller samma tangent båda gångerna. I a-moll är den tersen i E7 och drar som ledton upp till A. I C-dur är den tersen i f-moll och sjunker ner till G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Bara tonen</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Som Giss: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Som Ass: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Även intervall byter namn på det sättet. F – Ass är en <strong>liten ters</strong>, F – Giss en <strong>överstigande sekund</strong>. Båda omfattar tre halvtoner. Örat avgör efter sammanhanget, och noterna skriver fast beslutet.
+        </p>
+
+        <h3>En tritonus, två mål</h3>
+        <p>
+          Extra spännande blir det med tritonus. Tangenterna B och F finns i G7 och, skrivna som Cess och F, även i Dess7. De båda ackorden delar alltså sin mest spänningsfyllda kärna och löses ändå upp i helt olika tonarter.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyssningstest: samma spänning, två upplösningar</h4>
+          <p>B – F är en förminskad kvint och drar ihop sig till C – E. Cess – F är en överstigande kvart och öppnar sig till Bess – Gess.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Bara tritonus</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Dess7 → Gess</button>
+          </div>
+        </div>
+        <p>
+          Tonsättare använder sådana dubbeltydigheter för att överraskande byta till avlägsna tonarter. Det kallas <strong>enharmonisk modulation</strong>. I jazz byter man gärna ut G7 direkt mot Dess7, <strong>tritonussubstitutionen</strong>.
+        </p>
+
+        <h3>Även tonarter har dubbelgångare</h3>
+        <p>
+          Fiss-dur (6 ♯) och Gess-dur (6 ♭) ligger på samma tangenter och möts längst ner i kvintcirkeln. Hos andra par vinner oftast stavningen med färre förtecken: Dess-dur (5 ♭) i stället för Ciss-dur (7 ♯), B-dur (5 ♯) i stället för Cess-dur (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Till kvintcirkeln →</button>
+        </div>
+
+        <h3>Låter det verkligen alltid likadant?</h3>
+        <p>
+          På piano och keyboard ja, för den liksvävande stämningen gör alla halvtoner lika stora. I ren stämning inte: bygger du två rena stora terser uppåt från C hamnar du på ett Giss. Ass ligger en ren stor ters under det höga C och är ungefär 41 cent högre, alltså nästan en halv halvton.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyssningstest: rent Giss mot rent Ass</h4>
+          <p>Jämför först tonerna var för sig. Tillsammans skaver de tydligt.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Rent Giss</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Rent Ass</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Båda tillsammans</button>
+          </div>
+        </div>
+        <p>
+          Därför hade en del orglar och cembali under renässansen och barocken delade svarta tangenter. Den som sjunger eller spelar ett stråkinstrument anpassar än i dag tonhöjden efter sammanhanget. I melodier flyttar en ledton som Giss ofta till och med närmare sitt mål och hamnar högre än Ass.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Till artikeln om stämning →</button>
+        </div>
+
+        <h3>Så hittar du rätt stavning</h3>
+        <ul class="article-steps-list">
+          <li><strong>Kontrollera tonarten:</strong> Hör tonen till skalan gäller skalans förtecken.</li>
+          <li><strong>Kontrollera ackordet:</strong> Skriv treklanger och septimackord så att de byggs upp av terser.</li>
+          <li><strong>Kontrollera riktningen:</strong> Kromatiska genomgångar skrivs uppåt oftast med ♯ (F – Fiss – G) och nedåt oftast med ♭ (G – Gess – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Se förtecken i notsystemet →</button>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Αρμονία και σημειογραφία</span>
+        <h2>Ένα πλήκτρο, δύο ονόματα</h2>
+        <p class="article-lead">
+          Ανάμεσα στη φα και στη σολ υπάρχει στο πιάνο ένα μόνο μαύρο πλήκτρο. Άλλοτε το λέμε φα♯ και άλλοτε σολ♭. Νότες που ακούγονται ίδιες αλλά γράφονται διαφορετικά λέγονται <strong>εναρμόνιες</strong>. Όταν αλλάζεις το ένα όνομα με το άλλο, κάνεις <strong>εναρμόνια αλλαγή</strong>.
+        </p>
+
+        <h3>Αυτές οι νότες μοιράζονται ένα πλήκτρο</h3>
+        <ul class="article-steps-list">
+          <li><strong>Μαύρα πλήκτρα:</strong> ντο♯ = ρε♭, ρε♯ = μι♭, φα♯ = σολ♭, σολ♯ = λα♭, λα♯ = σι♭.</li>
+          <li><strong>Άσπρα πλήκτρα:</strong> μι♯ = φα, φα♭ = μι, σι♯ = ντο, ντο♭ = σι. Αλλοίωση μπορούν λοιπόν να έχουν και τα άσπρα πλήκτρα.</li>
+          <li><strong>Διπλές αλλοιώσεις:</strong> φα διπλή δίεση = σολ, σι διπλή ύφεση = λα.</li>
+        </ul>
+
+        <h3>Γιατί δεν αρκεί ένα όνομα</h3>
+        <p>
+          Οι μείζονες και οι ελάσσονες κλίμακες χρησιμοποιούν κάθε όνομα νότας ακριβώς μία φορά. Γι’ αυτό η Ρε μείζονα γράφεται ρε – μι – <strong>φα♯</strong> – σολ – λα – σι – ντο♯. Με σολ♭ η κλίμακα θα είχε δύο διαφορετικές σολ και καμία φα. Στη Ρε♭ μείζονα συμβαίνει το αντίθετο: ρε♭ – μι♭ – φα – <strong>σολ♭</strong> – λα♭ – σι♭ – ντο. Εδώ η φα♯ θα χαλούσε τη σειρά.
+        </p>
+        <p>
+          Το ίδιο ισχύει για τις συγχορδίες. Οι τρίφωνες χτίζονται με τρίτες, δηλαδή με κάθε δεύτερο όνομα νότας. Η Cm γράφεται ντο – μι♭ – σολ. Το ντο – ρε♯ – σολ ακούγεται ίδιο στο πιάνο, αλλά δεν μοιάζει πια με τρίφωνη.
+        </p>
+
+        <h3>Η γραφή δείχνει την κατεύθυνση</h3>
+        <p>
+          Η δίεση δείχνει συχνά προς τα πάνω και η ύφεση συχνά προς τα κάτω: η σολ♯ γέρνει προς τη λα, η λα♭ προς τη σολ. Άκου πρώτα το πλήκτρο μόνο του και μετά σε δύο διαφορετικά περιβάλλοντα.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Δοκιμή ήχου: σολ♯ ή λα♭;</h4>
+          <p>Η μεσαία συγχορδία έχει και τις δύο φορές το ίδιο πλήκτρο. Στη Λα ελάσσονα είναι η τρίτη της E7 και τραβά ως προσαγωγέας προς τα πάνω, στη λα. Στη Ντο μείζονα είναι η τρίτη της Fm και βουλιάζει προς τα κάτω, στη σολ.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Μόνο η νότα</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Ως σολ♯: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Ως λα♭: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Και τα διαστήματα αλλάζουν όνομα με τον ίδιο τρόπο. Το φα – λα♭ είναι <strong>μικρή τρίτη</strong>, το φα – σολ♯ <strong>αυξημένη δευτέρα</strong>. Και τα δύο έχουν τρία ημιτόνια. Το αυτί σου αποφασίζει από τα συμφραζόμενα και η σημειογραφία καταγράφει αυτή την απόφαση.
+        </p>
+
+        <h3>Ένα τρίτονο, δύο προορισμοί</h3>
+        <p>
+          Με το τρίτονο γίνεται ακόμη πιο συναρπαστικό. Τα πλήκτρα σι και φα ανήκουν στη G7 και, γραμμένα ως ντο♭ και φα, ανήκουν και στη D♭7. Οι δύο συγχορδίες μοιράζονται τον πιο τεταμένο πυρήνα τους και όμως λύνονται σε εντελώς διαφορετικές τονικότητες.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Δοκιμή ήχου: ίδια ένταση, δύο λύσεις</h4>
+          <p>Το σι – φα είναι ελαττωμένη πέμπτη και κλείνει στο ντο – μι. Το ντο♭ – φα είναι αυξημένη τετάρτη και ανοίγει στο σι♭ – σολ♭.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Μόνο το τρίτονο</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ D♭7 → G♭</button>
+          </div>
+        </div>
+        <p>
+          Οι συνθέτες χρησιμοποιούν αυτή τη διπλή σημασία για να περάσουν ξαφνικά σε μακρινές τονικότητες. Αυτό λέγεται <strong>εναρμόνια μετατροπία</strong>. Στην τζαζ βάζουν συχνά στη θέση της G7 κατευθείαν τη D♭7, την <strong>αντικατάσταση τριτόνου</strong>.
+        </p>
+
+        <h3>Και οι τονικότητες έχουν σωσίες</h3>
+        <p>
+          Η Φα♯ μείζονα (6 ♯) και η Σολ♭ μείζονα (6 ♭) έχουν τα ίδια πλήκτρα και συναντιούνται στο κάτω μέρος του κύκλου των πεμπτών. Στα άλλα ζευγάρια κερδίζει συνήθως η γραφή με τις λιγότερες αλλοιώσεις: Ρε♭ μείζονα (5 ♭) και όχι Ντο♯ μείζονα (7 ♯), Σι μείζονα (5 ♯) και όχι Ντο♭ μείζονα (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Στον κύκλο των πεμπτών →</button>
+        </div>
+
+        <h3>Ακούγονται πραγματικά πάντα ίδιες;</h3>
+        <p>
+          Στο πιάνο και στα πλήκτρα ναι, γιατί το συγκερασμένο κούρδισμα κάνει όλα τα ημιτόνια ίσα. Στο φυσικό κούρδισμα όχι: αν ανέβεις από τη ντο δύο φυσικές μεγάλες τρίτες, φτάνεις σε μια σολ♯. Η λα♭ βρίσκεται μία φυσική μεγάλη τρίτη κάτω από την πάνω ντο και είναι περίπου 41 σεντς πιο ψηλά, σχεδόν μισό ημιτόνιο.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Δοκιμή ήχου: φυσική σολ♯ και φυσική λα♭</h4>
+          <p>Σύγκρινε πρώτα τις νότες μία μία. Μαζί τρίβονται καθαρά.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Φυσική σολ♯</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Φυσική λα♭</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Και οι δύο μαζί</button>
+          </div>
+        </div>
+        <p>
+          Γι’ αυτό μερικά εκκλησιαστικά όργανα και τσέμπαλα της Αναγέννησης και του μπαρόκ είχαν χωρισμένα μαύρα πλήκτρα. Στη φωνή και στα έγχορδα προσαρμόζουμε και σήμερα το ύψος στα συμφραζόμενα. Στις μελωδίες ένας προσαγωγέας όπως η σολ♯ πλησιάζει συχνά ακόμη περισσότερο τον στόχο του και καταλήγει πιο ψηλά από τη λα♭.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Στο άρθρο για το κούρδισμα →</button>
+        </div>
+
+        <h3>Πώς βρίσκεις τη σωστή γραφή</h3>
+        <ul class="article-steps-list">
+          <li><strong>Κοίτα την τονικότητα:</strong> Αν η νότα ανήκει στην κλίμακα, χρησιμοποίησε την αλλοίωση της κλίμακας.</li>
+          <li><strong>Κοίτα τη συγχορδία:</strong> Γράψε τρίφωνες και συγχορδίες με εβδόμη έτσι, ώστε να στοιβάζονται σε τρίτες.</li>
+          <li><strong>Κοίτα την κατεύθυνση:</strong> Οι χρωματικές διαβατικές νότες γράφονται συνήθως με ♯ προς τα πάνω (φα – φα♯ – σολ) και με ♭ προς τα κάτω (σολ – σολ♭ – φα).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Δες τις αλλοιώσεις στο πεντάγραμμο →</button>
         </div>
       </div>
     `

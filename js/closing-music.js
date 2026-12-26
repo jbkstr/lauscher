@@ -10,7 +10,6 @@
 
 const CLOSING_MUSIC_ENABLED = true;
 
-const CLOSING_MUSIC_STORAGE_KEY = "lauschebaer_closing_music_v1"; // zuletzt gespielte Fassungen, nur auf diesem Gerät
 const CLOSING_MUSIC_HISTORY_MAX = 18;       // alle Fassungen einmal
 const CLOSING_MUSIC_REST_SEC = 0.6;         // so lange steht der Schlussakkord, bevor der Rückblick erscheint
 const CLOSING_MUSIC_SKIP_GUARD_MS = 400;    // der Tipp auf die letzte Antwort überspringt nicht gleich die Musik
@@ -32,27 +31,16 @@ const CLOSING_MUSIC_TOPICS = Object.freeze({
   cadence: ["cadence"], modes: ["mode"], rhythm: ["rhythm"]
 });
 
-let closingMusicHistory = null;             // [„major-piano“, …], die neueste hinten
+// Nur für die laufende Sitzung im Arbeitsspeicher.
+let closingMusicHistory = [];             // [„major-piano“, …], die neueste hinten
 let closingMusicSession = null;             // { onDone, timer, startedAt }
 
-function readClosingMusicHistory() {
-  if (closingMusicHistory) return closingMusicHistory;
-  closingMusicHistory = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(CLOSING_MUSIC_STORAGE_KEY) || "[]");
-    if (Array.isArray(saved)) closingMusicHistory = saved.filter(id => typeof id === "string").slice(-CLOSING_MUSIC_HISTORY_MAX);
-  } catch (_) {}
-  return closingMusicHistory;
-}
-
 function noteClosingMusicPlayed(id) {
-  closingMusicHistory = [...readClosingMusicHistory().filter(other => other !== id), id].slice(-CLOSING_MUSIC_HISTORY_MAX);
-  try { localStorage.setItem(CLOSING_MUSIC_STORAGE_KEY, JSON.stringify(closingMusicHistory)); } catch (_) {}
+  closingMusicHistory = [...closingMusicHistory.filter(other => other !== id), id].slice(-CLOSING_MUSIC_HISTORY_MAX);
 }
 
 function resetClosingMusicHistory() {
-  closingMusicHistory = null;
-  try { localStorage.removeItem(CLOSING_MUSIC_STORAGE_KEY); } catch (_) {}
+  closingMusicHistory = [];
 }
 
 /** Was in der Runde oder im Mix vorkam: { modes: Übungen, sounds: Klang → Übung, in der er dran war } */
@@ -88,7 +76,7 @@ function getClosingMusicStems(phrase, take) {
  * bei Gleichstand eine mit einem Klang der Runde. isReady = nur Fassungen, deren Instrumente geladen sind.
  */
 function pickClosingMusic(material, isReady = () => true) {
-  const history = readClosingMusicHistory();
+  const history = closingMusicHistory;
   const lastPhrase = history[history.length - 1]?.split("-")[0];
   const choices = getClosingMusicPhrases(material)
     .filter(phrase => phrase.id !== lastPhrase)

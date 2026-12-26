@@ -2,7 +2,7 @@
 "use strict";
 
 module.exports = t => {
-  const { assert, sb } = t;
+  const { assert, sb, getLex } = t;
   t.suite("learning-paths");
   const steps = id => Array.from(sb.getLearningPathSteps(sb.getLearningPathById(id)), e => e.step);
   const levels = (id, mode) => steps(id).filter(s => s.mode === mode).map(s => s.level);
@@ -55,7 +55,7 @@ module.exports = t => {
     assert.equal(JSON.stringify(profile.achievements.unlocked), before);
   });
 
-  t.test("Lernpfad-Meilensteine: Artikel, Übung und Prüfung lösen sofort und einmalig aus", ctx => {
+  t.test("Lernpfad-Meilensteine: Artikel, Übung und Prüfung lösen sofort und einmalig aus", { practiceStats: true }, ctx => {
     const state = ctx.resetAppState();
     const profile = state.profile;
     ctx.dom();
@@ -302,10 +302,11 @@ module.exports = t => {
       "theory-ear-3": ["notation-chord-build:3", "notation-chord-build:4", "notation-build-mixed:6", "notation-build-mixed:7", "notation-melody-entry:3", "notation-melody-entry:5"],
       "advanced-music": ["notation-rhythm-entry:4", "notation-rhythm-entry:5", "notation-melody-dictation:3", "notation-melody-dictation:5", "notation-melody-dictation:6", "sing-sight:4"],
       "entrance-ear": [
-        "notation-build-mixed:8", "notation-chord-build:5", "notation-rhythm-entry:3", "notation-rhythm-entry:5",
-        "notation-melody-dictation:4", "notation-melody-dictation:5", "notation-melody-dictation:6",
+        "notation-rhythm-entry:3", "notation-rhythm-entry:5",
+        "notation-melody-dictation:5", "notation-melody-dictation:6",
         "sing-melody:5", "sing-sight:5",
         "voice-listening:3", "notation-two-voice:3", "notation-two-voice:5",
+        "notation-build-mixed:8", "notation-chord-build:5",
         "cadence-dictation:4", "cadence-dictation:5"
       ]
     };
@@ -356,7 +357,7 @@ module.exports = t => {
 
     const p5 = sb.getLearningPathById("entrance-ear");
     assert.equal(p5.stages.length, 8);
-    const stageMelody = p5.stages[3].steps;
+    const stageMelody = p5.stages[2].steps;
     const stageCadence = p5.stages[6].steps;
     const stageFinal = p5.stages[7].steps;
 
@@ -443,11 +444,11 @@ module.exports = t => {
     profile.achievements.stats.knowledgeSeen = [];
     profile.achievements.unlocked = {};
     const emptyProg = sb.getLearningPathProgress(p5);
-    assert.equal(emptyProg.total, 40);
+    assert.equal(emptyProg.total, 41);
     assert.equal(emptyProg.done, 0);
-    assert.equal(emptyProg.optionalTotal, 15);
+    assert.equal(emptyProg.optionalTotal, 14);
     assert.equal(emptyProg.optionalDone, 0);
-    assert.equal(sb.getLearningPathStepKey(emptyProg.next.step), "notation-alto:3");
+    assert.equal(sb.getLearningPathStepKey(emptyProg.next.step), "interval-melodic-down:5");
     for (const { step } of newSteps) seedStep(profile, step);
     const onlyOptionalProg = sb.getLearningPathProgress(p5);
     assert.equal(onlyOptionalProg.done, 0);
@@ -457,7 +458,7 @@ module.exports = t => {
     assert.equal(sb.countCompletedLearningPathStages(), 0);
     assert.equal(sb.countCompletedLearningPaths(), 0);
     assert.equal(sb.continueLearningPath("entrance-ear"), true);
-    assert.equal(sb.getPracticeNodeKeyFromSettings(), "notation-alto:3");
+    assert.equal(sb.getPracticeNodeKeyFromSettings(), "interval-melodic-down:5");
 
     // 2. Begonnenes Profil: „Weiter“ führt zu offenen Pflichtschritten und überspringt optionale C4/C5-Schritte
     profile.levelStats = {};
@@ -480,8 +481,8 @@ module.exports = t => {
     profile.achievements.unlocked = {};
     seedPath(profile, "entrance-ear");
     const doneProg = sb.getLearningPathProgress(p5);
-    assert.equal(doneProg.total, 40);
-    assert.equal(doneProg.done, 40);
+    assert.equal(doneProg.total, 41);
+    assert.equal(doneProg.done, 41);
     assert.equal(doneProg.pct, 100);
     assert.equal(doneProg.complete, true);
     assert.equal(doneProg.next, null);
@@ -570,6 +571,132 @@ module.exports = t => {
     }
   });
 
+  t.test("Startseite: Bis zur ersten Übung zeigt und startet der Hauptknopf den ersten offenen Pflichtschritt des Pfads", ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const text = id => sb.document.getElementById(id).textContent;
+    const button = () => [text("quickStartKicker"), text("quickStartTitle"), text("quickStartSub")];
+    const views = [];
+    sb.switchView = view => { views.push([view, state.exerciseReturnView]); };
+    sb.prepareAudioNonBlocking = () => {};
+    state.currentView = "home";
+    state.profile.hasPracticed = false;
+    state.profile.practice = {};
+    sb.renderHomeProfileGreeting();
+    const plain = button();
+    assert.deepEqual(plain, ["Dein Einstieg", "Intervalle", "Melodisch (Aufwärts) • Stufe 1 (Einsteiger)"]);
+    assert.equal(sb.launchHomeFirstPathStep(), false, "ohne Pfad startet der gewohnte Einstieg");
+
+    const settings = JSON.stringify(state.settings);
+    for (const path of getLex("LEARNING_PATHS")) {
+      const first = steps(path.id).find(step => !step.optional);
+      sb.setActiveLearningPathId(path.id);
+      const expected = ["Dein Einstieg", sb.getLearningPathStepTitle(first), sb.getLearningPathStepSub(first)];
+      assert.deepEqual(button(), expected, path.id);
+      assert.equal(JSON.stringify(state.settings), settings, `${path.id}: Ansehen ändert keine Einstellungen`);
+      assert.deepEqual(state.profile.practice, {}, `${path.id}: Ansehen ändert keinen Übungsstand`);
+    }
+
+    // Pfadwechsel, erledigter Schritt, laufende Prüfung und beendeter Pfad wirken sofort
+    sb.setActiveLearningPathId("choir-fit");
+    assert.equal(button()[2], "Stufe 1 (Do–Fa, C-Dur)");
+    seedStep(state.profile, steps("choir-fit")[0]);
+    sb.renderHomeProfileGreeting();
+    assert.match(button()[2], /^Stufe 2 /);
+    state.exam = { active: true };
+    assert.equal(sb.getHomeFirstPathStep(), null);
+    state.exam = null;
+    sb.setActiveLearningPathId("");
+    assert.deepEqual(button(), plain);
+
+    // Tipp: startet den Schritt als Teil des Pfads, „Zurück“ führt zur Startseite
+    sb.setActiveLearningPathId("choir-fit");
+    assert.equal(sb.launchHomeFirstPathStep(), true);
+    assert.deepEqual(views.at(-1), ["exercise", "home"]);
+    assert.deepEqual([state.settings.mode, state.settings.solfegeDifficulty], ["solfege", 2]);
+    assert.deepEqual({ ...state.learningPathRun }, { pathId: "choir-fit", stepKey: "solfege:2" });
+
+    // Nach der ersten Übung geht es wieder dort weiter, wo man aufgehört hat
+    sb.markPracticeStarted();
+    state.settings.mode = "cadence";
+    state.settings.difficulty = 3;
+    state.updateQuickStartLabel();
+    assert.deepEqual(button().slice(0, 2), ["Weiter mit", "Kadenzen"]);
+    assert.equal(sb.getHomeFirstPathStep(), null);
+    assert.equal(sb.launchHomeFirstPathStep(), false);
+  });
+
+  t.test("Startseite ohne Pfad: Bis zur ersten Übung folgt der Hauptknopf den Schwerpunkten, auch nach einem Neustart", ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const title = () => sb.document.getElementById("quickStartTitle").textContent;
+    const defaults = { ...state.settings };
+    // Wie beim Start der App: Übungsstand laden, Startseite zeichnen, eine Aufgabe vorbereiten
+    const start = () => {
+      Object.assign(state.settings, defaults);
+      sb.applyPracticeProgressToSettings();
+      sb.renderHomeProfileGreeting();
+      sb.generateExercise();
+    };
+    const choose = focuses => {
+      Object.assign(state.profile, { focuses, focus: focuses[0] });
+      sb.renderHomeProfileGreeting();
+    };
+    state.currentView = "home";
+    Object.assign(state.profile, { hasPracticed: false, practice: {} });
+    start();
+    assert.equal(title(), "Intervalle", "ohne Schwerpunkt");
+    for (const [focuses, mode, label] of [[["harmony"], "chord-arp-up", "Akkorde"], [["rhythm", "notation"], "rhythm-meter", "Rhythmus"],
+      [["production"], "prod-tone", "Produktion"], [["allround"], "interval-melodic", "Intervalle"], [["modes"], "modes-scale", "Tonleitern & Modi"]]) {
+      choose(focuses);
+      assert.deepEqual([state.settings.mode, title()], [mode, label]);
+      start();
+      assert.deepEqual([state.settings.mode, title()], [mode, label], "nach einem Neustart");
+      assert.deepEqual(state.profile.practice, {}, `${label}: Die vorbereitete Aufgabe ist noch keine Wahl`);
+    }
+    // Im Entdecker-Modus ausgeblendet: der nächste erlaubte Schwerpunkt, sonst Intervalle
+    state.settings.explorerMode = true;
+    sb.renderHomeProfileGreeting();
+    assert.equal(title(), "Intervalle");
+    choose(["harmony", "modes"]);
+    assert.equal(title(), "Akkorde");
+    state.settings.explorerMode = false;
+
+    // „Empfohlener Startpunkt“ im Onboarding ist eine Wahl und gilt weiter
+    sb.applyWelcomeBeginnerPreset();
+    start();
+    assert.deepEqual([state.profile.practice.mode, title()], ["interval-melodic", "Intervalle"]);
+    // Übungsstände älterer Versionen: Der App-Standard „cadence“ war nie eine Wahl
+    state.profile.practice = { mode: "cadence" };
+    start();
+    assert.equal(title(), "Akkorde");
+
+    // Mit der ersten Übung wird gemerkt, wo es weitergeht. Danach ändern Schwerpunkte nichts mehr
+    sb.markPracticeStarted();
+    assert.equal(state.profile.practice.mode, "chord-arp-up");
+    Object.assign(state.settings, { mode: "cadence", difficulty: 3 });
+    sb.generateExercise();
+    start();
+    choose(["rhythm"]);
+    assert.deepEqual([state.settings.mode, state.settings.difficulty, title()], ["cadence", 3, "Kadenzen"]);
+  });
+
+  t.test("Startseite im Entdecker-Modus: Ein dort gesperrter Pfad führt nicht, ein erlaubter schon", ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    state.profile.hasPracticed = false;
+    sb.isExplorerModeEnabled = () => true;
+    const paths = getLex("LEARNING_PATHS");
+    const allowed = paths.filter(path => sb.isLearningPathAvailable(path));
+    assert.ok(allowed.length > 0 && allowed.length < paths.length, "beide Fälle kommen vor");
+    for (const path of paths) {
+      sb.setActiveLearningPathId(path.id);
+      const first = sb.getHomeFirstPathStep();
+      assert.equal(Boolean(first), allowed.includes(path), path.id);
+      if (first) assert.equal(sb.isStepAllowedInExplorer(first.step), true, path.id);
+    }
+  });
+
   t.test("Entdecker: unzulässige Vertiefung sperrt den Pfad nicht und zählt nicht", ctx => {
     const state = ctx.resetAppState();
     const optional = steps("theory-ear-1").find(step => step.optional);
@@ -607,7 +734,7 @@ module.exports = t => {
     for (const k of ["notation-rhythm-entry:4", "notation-rhythm-entry:5", "notation-melody-dictation:3", "notation-melody-dictation:5", "notation-melody-dictation:6"]) {
       assert.ok(p4OptKeys.includes(k), `P4 fehlt optionaler Schritt ${k}`);
     }
-    for (const k of ["notation-rhythm-entry:3", "notation-rhythm-entry:5", "notation-melody-dictation:4", "notation-melody-dictation:5", "notation-melody-dictation:6"]) {
+    for (const k of ["notation-rhythm-entry:3", "notation-rhythm-entry:5", "notation-melody-dictation:5", "notation-melody-dictation:6"]) {
       assert.ok(p5OptKeys.includes(k), `P5 fehlt optionaler Schritt ${k}`);
     }
 
@@ -641,8 +768,156 @@ module.exports = t => {
     }
   });
 
+  t.test("Einstiegsstufe im Pfad: erledigt, sobald eine höhere Stufe derselben Übung sicher ist", ctx => {
+    const { profile } = ctx.resetAppState();
+    const entry = steps("songs-by-ear")[0];
+    assert.equal(sb.getLearningPathStepKey(entry), "chord-arp-up:6");
+    assert.equal(sb.getLearningPathStepStatus(entry), null);
+    profile.levelStats["chord-arp-up:1"] = [5, 0b11111, sb.getLevelStatsDay(), 1, 0, 0, 0, 0];
+    assert.equal(sb.getLearningPathStepStatus(entry), null, "nur angespielt reicht nicht");
+    seedStep(profile, practice("chord-arp-up", 1));
+    assert.equal(sb.getLearningPathStepStatus(entry), "done");
+    // Fertige Pfade aus der Zeit vor der Einstiegsstufe bleiben fertig
+    for (const id of ["songs-by-ear", "first-year"]) {
+      profile.levelStats = {};
+      seedPath(profile, id, "chord-arp-up:6");
+      seedStep(profile, practice("chord-arp-up", 1));
+      assert.equal(sb.getLearningPathProgress(sb.getLearningPathById(id)).complete, true, id);
+    }
+  });
+
+  t.test("Erstes Instrumentenjahr: Bassschlüssel samt Prüfung nur für Klavier und Bass Pflicht", ctx => {
+    const state = ctx.resetAppState();
+    const { profile } = state;
+    const path = sb.getLearningPathById("first-year");
+    const bassClef = "notation-bass:1";
+    const exam = "exam:notation:notation_l1";
+    const optionalKeys = () => Array.from(sb.getLearningPathProgress(path).entries)
+      .filter(entry => entry.optional).map(entry => sb.getLearningPathStepKey(entry.step));
+    const play = (...instruments) => { profile.instruments = instruments; };
+
+    for (const played of [["Klavier"], ["Bass"], ["Gitarre", "Klavier"]]) {
+      play(...played);
+      assert.deepEqual(optionalKeys(), ["chord-arp-up:1"], played.join());
+    }
+    for (const played of [["Streicher"], ["Bläser", "Gesang"], []]) {
+      play(...played);
+      assert.deepEqual(optionalKeys(), [bassClef, "chord-arp-up:1", exam], played.join() || "ohne Instrument");
+    }
+
+    // Geige: ohne Bassschlüssel fertig, wer ihn trotzdem übt, bekommt nicht noch einmal „Lernpfad geschafft“
+    play("Streicher");
+    for (const step of steps(path.id)) {
+      if (![bassClef, exam].includes(sb.getLearningPathStepKey(step)) && !step.optional) seedStep(profile, step);
+    }
+    assert.equal(sb.getLearningPathProgress(path).complete, true);
+    const toasts = [];
+    sb.switchView = () => {};
+    sb.showAppToast = text => { toasts.push(text); };
+    assert.equal(sb.launchLearningPathStep(path.id, bassClef), true);
+    assert.match(sb.getLearningPathHeaderText(), /Etappe 1 • Optional$/);
+    seedStep(profile, practice("notation-bass", 1));
+    sb.noteLearningPathNodeResult(bassClef, false, true);
+    assert.deepEqual(toasts, ["Schritt geschafft – sitzt sicher."]);
+
+    // Kommt das Klavier dazu, gehört die Prüfung wieder zur Pflicht
+    play("Streicher", "Klavier");
+    assert.equal(sb.getLearningPathStepKey(sb.getLearningPathProgress(path).next.step), exam);
+    seedStep(profile, { kind: "exam", category: "notation", preset: "notation_l1" });
+    assert.equal(sb.getLearningPathProgress(path).complete, true);
+  });
+
+  t.test("Pflichtprüfungen fragen nur, was im Pfad für dieselben Instrumente Pflicht ist", ctx => {
+    const { profile } = ctx.resetAppState();
+    const options = Array.from(getLex("PROFILE_INSTRUMENT_OPTIONS"));
+    for (const path of getLex("LEARNING_PATHS")) {
+      for (const step of steps(path.id)) {
+        if (step.requiredFor) assert.ok(step.requiredFor.every(name => options.includes(name)), sb.getLearningPathStepKey(step));
+        assert.ok(!(step.requiredFor && step.optional), "entweder optional oder requiredFor");
+      }
+      for (const instrument of options) {
+        profile.instruments = [instrument];
+        const { entries } = sb.getLearningPathProgress(path);
+        for (const { step } of entries.filter(entry => !entry.optional && entry.step.kind === "exam")) {
+          const preset = getLex("EXAM_CATEGORY_LEVELS")[step.category].presets.find(item => item.id === step.preset);
+          for (const mode of preset.modes || []) {
+            const practiced = entries.filter(entry => entry.step.mode === mode);
+            assert.ok(!practiced.length || practiced.some(entry => !entry.optional), `${path.id} · ${instrument}: ${step.preset} fragt ${mode}`);
+          }
+        }
+      }
+    }
+  });
+
+  t.test("Hochschul-Gehörbildung: beginnt mit Hören, Melodiediktat ist Pflicht, fertige Pfade bleiben fertig", ctx => {
+    const state = ctx.resetAppState();
+    const { profile } = state;
+    const path = sb.getLearningPathById("entrance-ear");
+    const dictation = "notation-melody-dictation:4";
+    const entryOf = progress => progress.entries.find(e => sb.getLearningPathStepKey(e.step) === dictation);
+    const firstRead = steps(path.id).findIndex(step => /^notation-(alto|tenor|treble|bass)$/.test(step.mode));
+    assert.ok(firstRead > steps(path.id).findIndex(step => step.mode === "melody"), "Schlüssel kommen erst nach dem Hören");
+
+    assert.equal(entryOf(sb.getLearningPathProgress(path)).optional, false);
+
+    // Alles Übrige war schon geschafft: Der Pfad bleibt fertig, das Diktat ist ein Angebot
+    seedPath(profile, path.id, dictation);
+    const finished = sb.getLearningPathProgress(path);
+    assert.equal(finished.complete, true);
+    assert.equal(finished.pct, 100);
+    assert.equal(finished.total, 40);
+    assert.equal(entryOf(finished).optional, true);
+    const completed = sb.countCompletedLearningPaths();
+    assert.ok(completed >= 1);
+
+    // Wer es nachholt, bleibt bei 100 Prozent, der Schritt zählt dann als Pflicht
+    seedStep(profile, practice("notation-melody-dictation", 4));
+    const caughtUp = sb.getLearningPathProgress(path);
+    assert.deepEqual([caughtUp.done, caughtUp.total, caughtUp.complete], [41, 41, true]);
+    assert.equal(sb.countCompletedLearningPaths(), completed);
+
+    // Mitten im Pfad ist es ein gewöhnlicher Pflichtschritt
+    delete profile.levelStats[dictation];
+    delete profile.levelStats["modulation:4"];
+    const open = sb.getLearningPathProgress(path);
+    assert.equal(entryOf(open).optional, false);
+    assert.deepEqual([open.done, open.total, open.complete], [39, 41, false]);
+    assert.equal(sb.getLearningPathStepKey(open.next.step), dictation);
+
+    // Kopfzeile während der Übung zählt genauso
+    sb.switchView = () => {};
+    assert.equal(sb.launchLearningPathStep(path.id, dictation), true);
+    assert.match(sb.getLearningPathHeaderText(), /Etappe 3 • 6\/7$/);
+    seedStep(profile, practice("modulation", 4));
+    assert.match(sb.getLearningPathHeaderText(), /Etappe 3 • Optional$/);
+  });
+
+  t.test("Pfad-Schritte sagen, was die Stufe übt, und die Häkchen-Regel nennt die echten Grenzen", ctx => {
+    ctx.resetAppState();
+    const bare = [];
+    for (const path of getLex("LEARNING_PATHS")) {
+      for (const step of steps(path.id).filter(s => s.kind === "practice")) {
+        const sub = sb.getLearningPathStepSub(step);
+        if (/^Stufe \d+$/.test(sub)) bare.push(`${path.id}: ${sb.getLearningPathStepKey(step)}`);
+      }
+    }
+    assert.deepEqual(bare, []);
+    assert.equal(sb.getLearningPathStepSub(practice("cadence", 4)), "Stufe 4 (Jazz & Tritonus)");
+    assert.equal(sb.getLearningPathStepSub(practice("rhythm-groove", 1)), "Stufe 1 (Groove-Stile)");
+    assert.equal(sb.getLearningPathStepSub(practice("sing-degree", 1)), "Stufe 1 (Do, Mi, Sol)");
+
+    const dom = ctx.dom();
+    sb.state = getLex("state");
+    getLex("state").learningPathViewId = "choir-fit";
+    sb.renderLearningPathDetailView();
+    const html = dom.el("pathDetailContent").innerHTML;
+    assert.match(html, /mindestens 20 Aufgaben an 2 verschiedenen Tagen, wenn von den letzten 20 mindestens 17 auf Anhieb/);
+    assert.match(html, /weniger als 15 von 20/);
+    assert.match(html, /ab 80\u00a0%/);
+  });
+
   // ---------- Überführte Bestandstests (ehemals scripts/run-tests.js) ----------
-  const { getLex, fs, path, vm, ROOT, createStubElement, loadAppSandbox } = t;
+  const { fs, path, vm, ROOT, createStubElement, loadAppSandbox } = t;
   const appState = getLex("state");
   const runTest = (name, fn) => t.test(name, { isolate: false, realTime: true }, fn);
   const runAsyncTest = (name, fn) => t.test(name, { isolate: false, realTime: true }, fn);

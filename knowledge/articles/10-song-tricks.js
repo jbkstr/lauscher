@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Les meilleurs airs repères pour les intervalles",
     "es": "Las mejores canciones de referencia para los intervalos",
     "it": "Le migliori canzoni di riferimento per gli intervalli",
+    "nl": "De beste nummers als ezelsbruggetje voor het herkennen van intervallen",
+    "no": "De beste låt-huskereglene for intervaller",
     "pl": "Ściągawka melodii do interwałów",
     "tr": "Aralıklar için en iyi referans şarkılar",
     "uk": "Шпаргалка мелодій для інтервалів",
     "ur": "انٹرولز پہچاننے کے لیے مشہور دھنوں کے اشارے",
-    "ar": "أفضل الأغاني الدليلية لتمييز المسافات"
+    "ar": "أفضل الأغاني الدليلية لتمييز المسافات",
+    sv: "De bästa låtarna att känna igen intervall med",
+    el: "Τα καλύτερα τραγούδια για να αναγνωρίζεις διαστήματα"
   }),
   subtitle: text({
     "de": "Vom Kuckucksruf über Star Wars bis zu den Simpsons",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Des Dents de la mer à Star Wars, Frère Jacques et Les Simpson",
     "es": "De «Tiburón» a Star Wars, «Martinillo» y Los Simpson",
     "it": "Da «Lo squalo» a Star Wars, «Fra Martino» e I Simpson",
+    "nl": "Van het Jaws-motief tot Star Wars en The Simpsons",
+    "no": "Fra gjøken og Haisommer til Star Wars og The Simpsons",
     "pl": "Znane początki utworów — skojarzenia w górę i w dół od pierwszej nuty",
     "tr": "«Jaws»tan Star Wars'a, «Ali Baba'nın Çiftliği» ve The Simpsons'a",
     "uk": "Відомі початки пісень — висхідні й низхідні підказки з першого тону",
     "ur": "Jaws کے سسپنس سے لے کر Star Wars اور The Simpsons تک",
-    "ar": "من لحن Jaws إلى Star Wars و The Simpsons"
+    "ar": "من لحن Jaws إلى Star Wars و The Simpsons",
+    sv: "Från hajmotivet till Star Wars och Simpsons",
+    el: "Από το μοτίβο του «Jaws» ως το Star Wars και τους Simpsons"
   }),
   tag: text({
     "de": "Praxis-Guide",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Méthode pratique",
     "es": "Método práctico",
     "it": "Metodo pratico",
+    "nl": "Praktijkgids",
+    "no": "Praksisguide",
     "pl": "Skojarzenia",
     "tr": "Pratik yöntem",
     "uk": "Пам’ятки",
     "ur": "عملی رہنمائی",
-    "ar": "دليل التمرين"
+    "ar": "دليل التمرين",
+    sv: "Praktisk guide",
+    el: "Πρακτικός οδηγός"
   }),
   render: variants({
     de: () => `
@@ -192,12 +204,162 @@ registerArticle({
         </div>
       </div>
     `,
+    nl: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Geheugensteuntjes</span>
+        <h2>Herken intervallen direct aan bekende beginmelodieën</h2>
+        <p class="article-lead">
+          De snelste mentale geheugensteun om elke toonsprong te herkennen, is hem koppelen aan de eerste twee noten van een onvergetelijke melodie. Hier is je spiekbriefje voor stijgende intervallen:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kleine secunde (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Jaws-thema / Pink Panther</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Luister</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Grote secunde (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Vader Jacob</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Luister</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kleine terts (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Luister</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Grote terts (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Luister</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Reine kwart (P4)</strong>
+              <span>Harry Potter / Bruidsmars</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Luister</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritonus (TT)</strong>
+              <span>The Simpsons (“The Simp-sons”) / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Luister</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Reine kwint (P5)</strong>
+              <span>Star Wars / Altijd is Kortjakje ziek</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Luister</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Grote sext (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Luister</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Rein octaaf (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Luister</button>
+          </div>
+        </div>
+      </div>
+    `,
+    no: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Huskeregler</span>
+        <h2>Kjenn igjen intervaller straks på kjente sangåpninger</h2>
+        <p class="article-lead">
+          Den raskeste mentale snarveien for å gjenkjenne ethvert tonesprang er å koble det til de to første tonene i en uforglemmelig melodi. Her er jukselappen din for oppadgående intervaller:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten sekund (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Haisommer-temaet / Den rosa panteren</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Stor sekund (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Fader Jakob</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten ters (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Stor ters (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvart (P4)</strong>
+              <span>Harry Potter / Brudekoret</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritonus (TT)</strong>
+              <span>The Simpsons («The Simp-sons») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvint (P5)</strong>
+              <span>Star Wars / Blinke, blinke stjernelill</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Stor sekst (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Lytt</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren oktav (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Lytt</button>
+          </div>
+        </div>
+      </div>
+    `,
     fr: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Ancrages mélodiques</span>
         <h2>Reconnaître les intervalles grâce aux débuts célèbres</h2>
         <p class="article-lead">
-          L’astuce mentale la plus rapide pour identifier un saut est de le rattacher aux deux premières notes d’un thème inoubliable. Voici votre antisèche ascendante :
+          L’astuce mentale la plus rapide pour identifier un saut est de le rattacher aux deux premières notes d’un thème inoubliable. Voici ton antisèche ascendante :
         </p>
 
         <div class="song-cheat-grid">
@@ -788,6 +950,156 @@ registerArticle({
               <span>Somewhere Over the Rainbow</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P8">▶ استمع</button>
+          </div>
+        </div>
+      </div>
+    `,
+    sv: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Minnesregler för träningen</span>
+        <h2>Känn igen intervall på hur låtar börjar</h2>
+        <p class="article-lead">
+          Det snabbaste sättet att direkt känna igen ett intervall är en välbekant låt i huvudet som börjar med just det språnget. Här är fusklappen för de viktigaste sprången uppåt:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten sekund (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Hajen (Jaws)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Lyssna</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Stor sekund (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Broder Jakob</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Lyssna</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten ters (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Lyssna</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Stor ters (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>Oh When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Lyssna</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvart (P4)</strong>
+              <span>Harry Potter / Bröllopsmarschen (Wagner)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Lyssna</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritonus (TT)</strong>
+              <span>Simpsons (”The Simp-sons”)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Lyssna</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvint (P5)</strong>
+              <span>Star Wars / Blinka lilla stjärna</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Lyssna</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Stor sext (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Lyssna</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren oktav (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Lyssna</button>
+          </div>
+        </div>
+      </div>
+    `,
+    el: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Άγκυρες μνήμης</span>
+        <h2>Αναγνώρισε αμέσως διαστήματα από γνωστές αρχές τραγουδιών</h2>
+        <p class="article-lead">
+          Ο πιο γρήγορος δρόμος για να αναγνωρίσεις ένα πήδημα είναι να το δέσεις με τις δύο πρώτες νότες μιας αξέχαστης μελωδίας. Εδώ είναι το σκονάκι σου για ανιόντα διαστήματα:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μικρή δευτέρα (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Θέμα του «Jaws» / Pink Panther</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μεγάλη δευτέρα (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Frère Jacques</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μικρή τρίτη (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μεγάλη τρίτη (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Καθαρή τετάρτη (P4)</strong>
+              <span>Harry Potter / Here Comes the Bride</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Τρίτονο (TT)</strong>
+              <span>The Simpsons («The Simp-sons») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Καθαρή πέμπτη (P5)</strong>
+              <span>Star Wars / Φεγγαράκι μου λαμπρό</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μεγάλη έκτη (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Καθαρή οκτάβα (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Άκου</button>
           </div>
         </div>
       </div>

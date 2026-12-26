@@ -1,6 +1,6 @@
 # Lauscher • Ear Training, Music Theory & Studio Listening
 
-**Lauscher** (*Listen a little closer.*) is an ad-free, tracker-free web app for ear training, music theory, sight-reading, singing and studio listening. It runs entirely in the browser: no backend, no login, no analytics, no network requests. It installs as an offline-capable PWA and also ships as native Android and iOS apps (Capacitor).
+**Lauscher** (*Listen a little closer.*) is an ad-free, tracker-free web app for ear training, music theory, sight-reading, singing and studio listening. It runs entirely in the browser: no backend, no login, no analytics, no third-party requests. The web version only contacts its own address on GitHub Pages to load and update itself. It installs as an offline-capable PWA and also ships as native Android and iOS apps (Capacitor).
 
 Web app: **https://jbkstr.github.io/lauscher/**
 
@@ -34,12 +34,12 @@ Every category has graded levels, listening aids (A/B comparison, root/bass reve
 5. **Scales & Modes** – church modes, harmonic/melodic minor and pentatonics, characteristic colour tones, modal vamps, plus **Play Scales & Modes**.
 6. **Melodies** – from short tetrachords to full dictation of pitch and rhythm, shown on a real staff.
 7. **Rhythm** – meters, rhythm dictation, tap-back and tap-from-notation (latency-compensated), groove, accents and micro-timing.
-8. **Notation & Sight-Reading** – treble, bass and alto clef, ledger lines, key signatures, chord reading, grand staff and notation symbols.
+8. **Notation & Sight-Reading** – treble, bass and alto clef, ledger lines, key signatures, chord reading, grand staff and notation symbols, plus reading guitar and bass tablature, matching tabs by ear, learning the playing symbols, recognizing chords, placing notes and chords on a fretboard and writing down phrases you hear as a tab.
 9. **Production** – sine frequency recognition, pink-noise EQ boosts with loudness matching and A/B bypass, plus **Soundstage & Stereo Panorama** with multi-instrument band arrangements.
 
 **Category exams** for all 9 categories: 10/20/50 questions, instant or blind feedback, configurable replay limits, partial credit, audio review afterwards, spaced refresh reminders and a local exam history.
 
-**MIDI input** (USB & Bluetooth LE): play sight-reading, solfège, melodies, rhythm taps, exams and the MIDI play exercises on a digital piano (Web MIDI in Chrome/Edge/Firefox, native plugin in the Android app). Lauscher can switch off the keyboard's own sound (Local Control) while it plays its own sounds.
+**MIDI input** (USB & Bluetooth LE): play sight-reading, solfège, melodies, rhythm taps, exams and the MIDI play exercises on a digital piano (Web MIDI in Chrome/Edge/Firefox, native MIDI plugins in the Android and iOS/iPadOS/macOS apps). Lauscher can switch off the keyboard's own sound (Local Control) while it plays its own sounds.
 
 ---
 
@@ -73,7 +73,7 @@ The **Tools** tab holds standalone utilities:
 
 ## Knowledge Hub
 
-The **Knowledge** tab contains interactive theory modules with playable audio examples — including intervals, chords, cadences, **counterpoint**, **intonation**, sound physics, solfège, rhythm (with an interactive **Rhythm Wheel**), modes, keys, note names & octaves, circle of fifths and notation — plus an **Instruments** encyclopedia (8 families with pitch-range charts, A/B listening comparisons and multi-instrument ensemble demos) and a notation symbol reference, all in 10 languages. Direct *"Why does this sound like that?"* and *"Train your ear now"* bridges connect theory and exercises.
+The **Knowledge** tab contains interactive theory modules with playable audio examples — including intervals, chords, cadences, **counterpoint**, **intonation**, sound physics, solfège, rhythm (with an interactive **Rhythm Wheel**), modes, keys, note names & octaves, circle of fifths, notation and guitar and bass tablature — plus an **Instruments** encyclopedia (8 families with pitch-range charts, A/B listening comparisons and multi-instrument ensemble demos) and a notation symbol reference, all in 14 languages. Direct *"Why does this sound like that?"* and *"Train your ear now"* bridges connect theory and exercises.
 
 ---
 
@@ -89,10 +89,10 @@ The **Knowledge** tab contains interactive theory modules with playable audio ex
 
 ## Languages, Themes & Account
 
-- **10 languages:** Deutsch, English, Español, Français, Italiano, Polski, Türkçe, Українська, اردو and العربية, with full RTL layout for Urdu and Arabic, French typography rules, plus German (`H / B / Cis`) or international (`B / Bb / C#`) note names.
-- **Themes:** 5 standard themes (*Forest Glade*, *Morning Dew*, *Dusk*, *Ambient*, *Metal*) + **4 unlockable milestone bonus themes** (*Concert Hall*, *Midnight*, *Analog Studio*, *Sound Cosmos*), each with light/dark/system modes, plus 3 custom theme slots.
+- **14 languages:** Deutsch, English, Español, Français, Italiano, Nederlands, Norsk, Polski, Svenska, Türkçe, Ελληνικά, Українська, اردو and العربية, with full RTL layout for Urdu and Arabic, French typography rules, plus German (`H / B / Cis`) or international (`B / Bb / C#`) note names.
+- **Themes:** 5 standard themes (*Forest Glade*, *Morning Dew*, *Dusk*, *Ambient*, *Metal*) + **4 unlockable milestone bonus themes** (*Concert Hall*, *Midnight*, *Analog Studio*, *Sound Cosmos*) + **4 color vision themes** (*Red-weak*, *Green-weak*, *Blue-weak*, *No color*), each with light/dark/system modes, plus 3 custom theme slots.
 - **Account:** musician profile, role, weekly goal, break reminder, milestones and musician titles.
-- **100 % local:** everything stays in `localStorage`. Back up, restore or reset your whole profile (practice progress, exam history, milestones, mixes, themes) as `lauscher-profil-YYYY-MM-DD.json`.
+- **Stored on your device:** profile, practice progress and settings are kept in `localStorage` and are not sent to the developer. The web version also caches its files for offline use, and the native apps keep a backup copy in the app's own storage. Device backups may include app data. See the [privacy policy](https://jbkstr.github.io/lauscher/privacy.html?lang=en) and [legal notice](https://jbkstr.github.io/lauscher/imprint.html?lang=en). Back up, restore or reset your whole profile (practice progress, exam history, milestones, mixes, themes) as `lauscher-profil-YYYY-MM-DD.json`.
 
 ---
 
@@ -105,11 +105,11 @@ All JavaScript files are classic scripts that `index.html` loads in a fixed orde
 | [`index.html`](index.html) | Markup for all views, modals and navigation, plus a small inline script that applies theme and language before the first paint |
 | [`css/`](css/) | Stylesheets in `index.html` order, themes via CSS variables and `data-theme` / `data-appearance` / `data-lang`, plus fixed-height `.fit-*` exercise layout rules |
 | [`app.js`](app.js) | Entry point: initialisation on `DOMContentLoaded`, audio unlock and PWA update lifecycle |
-| [`js/`](js/) | App modules — e.g. `catalogs.js` (`EXERCISE_MODE_REGISTRY` & profile migration), `state.js`, `generators.js`, `exercises.js`, `playback.js`, `exam.js`, `daily-round.js`, `closing-music.js`, `listening-pause.js`, `learning-paths.js`, `practice-mix.js`, `practice-insights.js`, `homework.js`, `explorer.js`, `tutorial.js`, `tuner.js`, `midi.js`, `sing-match.js`, `soundstage.js`, `intonation.js`, `freeplay.js`, `fretboard.js`, `warmup.js` |
+| [`js/`](js/) | App modules — e.g. `catalogs.js` (`EXERCISE_MODE_REGISTRY` & profile migration), `state.js`, `generators.js`, `exercises.js`, `playback.js`, `exam.js`, `daily-round.js`, `closing-music.js`, `listening-pause.js`, `learning-paths.js`, `practice-mix.js`, `practice-insights.js`, `homework.js`, `explorer.js`, `tutorial.js`, `tuner.js`, `midi.js`, `sing-match.js`, `soundstage.js`, `intonation.js`, `freeplay.js`, `fretboard.js`, `tablature.js`, `warmup.js` |
 | [`audio.js`](audio.js) | WebAudio engine |
 | [`i18n.js`](i18n.js) + [`i18n/`](i18n/) | Translation runtime; co-located sources in `i18n/*.js` compiled to lazy-loaded `i18n/dist/lang-xx.js` bundles via `scripts/build-i18n.py` |
 | [`knowledge.js`](knowledge.js) + [`knowledge/`](knowledge/) | Shared renderers and topic sources compiled to `knowledge/dist/knowledge-xx.js`. German and English load at startup, other languages on demand. |
-| [`legal.js`](legal.js) | Privacy policy, terms and open-source licenses (also used by `privacy.html`, `terms.html`, `licenses.html`) |
+| [`legal.js`](legal.js) | Legal notice, privacy policy, terms and open-source licenses (also used by `imprint.html`, `privacy.html`, `terms.html`, `licenses.html`) |
 | [`version.js`](version.js) | Single source of the version name and build number |
 | [`sw.js`](sw.js), [`manifest.webmanifest`](manifest.webmanifest) | PWA: offline cache and install manifest (`sw.js` is generated by `scripts/build-sw.py`) |
 | [`css/fonts/`](css/fonts/) | App fonts **Lauscher Sans** and **Lauscher Display** (SIL Open Font License) |
@@ -143,7 +143,7 @@ python3 scripts/check-project.py --strict # fail on any translation/knowledge ga
 python3 scripts/check-project.py --no-tests # fast check for CSS/text-only edits
 ```
 
-**Browser smoke tests (local):** `scripts/browser-smoke.js` checks fixed-height non-scrolling exercise layouts across mobile & landscape viewports; `scripts/text-layout-smoke.js` checks visible text across all views and languages for clipping, overflow and untranslated strings.
+**Browser smoke tests (local):** `scripts/browser-smoke.js` checks fixed-height non-scrolling exercise layouts across mobile & landscape viewports; `scripts/text-layout-smoke.js` checks visible text across all views and languages for clipping, overflow and untranslated strings. `python3 scripts/browser-check.py --a11y` measures names, states, keyboard access, focus, announcements, tap areas, contrast in every theme and reduced motion (`scripts/a11y-smoke.js`).
 
 **Single-file bundle:** `scripts/build-mobile-bundle.py` builds `lauscher-mobile.html`, a self-contained file with all CSS, JS, fonts and samples inline (not committed, because it contains the samples). `--check` tells you whether it is up to date.
 
@@ -165,5 +165,5 @@ The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mi
 
 - **GitHub Pages:** every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It runs the project check, fetches the samples with a read-only deploy key and publishes the app. Nothing goes live if the check fails.
 - **Android:** the Capacitor project lives outside this repo. [`scripts/sync-android.sh`](scripts/sync-android.sh) copies the web files, installs the native plugins (raw-audio tuner, MIDI, local reminders, file system, share) and syncs the project.
-- **iOS:** the Capacitor project also lives outside this repo. [`scripts/sync-ios.sh`](scripts/sync-ios.sh) copies the web files, installs the iOS plugins (including local reminders and audio-session integration) and syncs the Xcode project.
+- **iOS:** the Capacitor project also lives outside this repo. [`scripts/sync-ios.sh`](scripts/sync-ios.sh) copies the web files, installs the iOS plugins (including CoreMIDI for USB & Bluetooth LE MIDI on iOS/iPadOS/Apple Silicon macOS, local reminders and audio-session integration) and syncs the Xcode project.
 - **Versions:** bumped only with `python3 scripts/bump-version.py`; see [`CHANGELOG.md`](CHANGELOG.md).

@@ -142,7 +142,7 @@ function getDailyRoundAllowedLevels(mode) {
       ? EXPLORER_MODE_POLICY.maxLevelsByMode?.[mode]
       : null;
     if (typeof maxLvl !== "number") return [];
-    return filtered.filter(lvl => Number(lvl) <= maxLvl);
+    return filtered.filter(lvl => isLevelWithinExplorerLimit(mode, lvl));
   }
   return raw;
 }
@@ -156,7 +156,8 @@ function getDailyRoundCurrentLevel(mode, settings = state?.settings) {
 
 /** Erste noch nicht sichere Stufe einer Übung in Lern-Reihenfolge (null = alles sicher) */
 function getDailyRoundNextLevel(mode) {
-  const levels = getDailyRoundAllowedLevels(mode);
+  const levels = getDailyRoundAllowedLevels(mode).filter(lvl =>
+    !isExerciseEntryLevel(mode, lvl) || !isEntryLevelOutgrown(getDailyRoundNodeKey(mode, lvl)));
   return levels.find(lvl => getPracticeNodeStatus(getDailyRoundNodeKey(mode, lvl)) !== "mastered") ?? null;
 }
 
@@ -188,7 +189,7 @@ function getActiveLearningPathDailyCandidates() {
   const current = entries.filter(entry => entry.stageIdx === progress.stageIdx);
   if (!current.length) return null;
   const open = current.filter(entry => entry.status !== "done")
-    .sort((a, b) => Number(Boolean(a.step.optional)) - Number(Boolean(b.step.optional)))
+    .sort((a, b) => Number(a.optional) - Number(b.optional))
     .map(entry => entry.target);
   return { open, reached: new Map(entries.map(({ target }) => [target.nodeKey, target])) };
 }
@@ -493,7 +494,7 @@ function getDailyRoundRefreshText(block) {
   const stats = getPracticeNodeStats(block.nodeKey);
   const ago = stats ? getDailyRoundToday() - stats.lastDay : 0;
   return ago >= 7
-    ? tf("Zuletzt geübt vor {n} Tagen · kurzer Check", "Last practised {n} days ago · quick check", { n: ago })
+    ? tf("Zuletzt geübt vor {n} Tagen · kurzer Check", "Last practiced {n} days ago · quick check", { n: ago })
     : tr("Kurzer Auffrisch-Check", "Quick refresher check");
 }
 
@@ -727,7 +728,8 @@ function restoreDailyRoundSettings(r) {
 function recordDailyRoundCompletion(round = null) {
   if (typeof ensureProfileAchievements !== "function" || !state?.profile) return;
   const stats = ensureProfileAchievements().stats;
-  stats.dailyRoundsCompleted = Math.min(100000, (Number(stats.dailyRoundsCompleted) || 0) + 1);
+  if (isPracticeStatsEnabled()) stats.dailyRoundsCompleted = Math.min(100000, (Number(stats.dailyRoundsCompleted) || 0) + 1);
+  // Nur das letzte Datum, für „Heute geschafft“ auf der Startseite
   stats.lastDailyRoundDay = getLocalDateKey(Date.now());
   if (round?.plan?.blocks?.some(b => b.kind === "refresh")) {
     stats.lastDailyRoundRefreshDay = formatDailyRoundDayKey(getDailyRoundToday());
@@ -833,7 +835,7 @@ function buildDailyRoundSummary(r, { completed }) {
     const cfg = typeof getFocusScopeConfig === "function" ? getFocusScopeConfig(scope) : null;
     let label = "";
     try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
-    if (label) notes.push(tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label }));
+    if (label) notes.push(tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognized {item} on the first try both times after a mix-up.", { item: label }));
   });
   // 3. Ein Teil ganz ohne Fehlversuch. Der Ausklang ist leicht gewählt, dafür gibt es kein Lob
   r.blockStats.forEach((bs, idx) => {
@@ -849,7 +851,7 @@ function buildDailyRoundSummary(r, { completed }) {
       .filter((_, idx) => (r.blockStats[idx]?.done || 0) > 0)
       .map(block => describeDailyRoundTarget(block).title)
       .filter(Boolean))];
-    if (titles.length) notes.push(tf("Heute hast du {list} geübt.", "Today you practised {list}.", { list: titles.join(", ") }));
+    if (titles.length) notes.push(tf("Heute hast du {list} geübt.", "Today you practiced {list}.", { list: titles.join(", ") }));
   }
   const encoreTopic = r.hasEncore ? "majorMinor" : (r.hasThirdEncore ? "minorMajorThird" : null);
   return { completed, done: r.done, firstTry: r.firstTry, notes: [...new Set(notes)],
@@ -893,8 +895,11 @@ function renderDailyRoundStartPane() {
   listenBtn.querySelector(".opt-btn-line-sub").textContent = tf("≈ {n} Min.", "≈ {n} min", { n: LISTENING_SESSION_MINUTES });
   list.classList.toggle("hidden", _dailyRoundListenOnly);
   document.getElementById("dailyRoundIntro").textContent = _dailyRoundListenOnly
-    ? tr("Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben, und der Tag zählt als Übungstag.",
-      "Ten short pieces to listen to. The screen names the sounds as you hear them. There are no tasks, and the day counts as a practice day.")
+    ? (isPracticeStatsEnabled()
+        ? tr("Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben, und der Tag zählt als Übungstag.",
+          "Ten short pieces to listen to. The screen names the sounds as you hear them. There are no tasks, and the day counts as a practice day.")
+        : tr("Zehn kurze Stücke zum Zuhören. Der Bildschirm nennt die Klänge, sobald sie erklingen. Es gibt keine Aufgaben.",
+          "Ten short pieces to listen to. The screen names the sounds as you hear them. There are no tasks."))
     : getStaticI18nText("dailyRound.startSub");
   document.getElementById("dailyRoundStartBtn").textContent = _dailyRoundListenOnly
     ? tr("▶ Anhören", "▶ Listen") : getStaticI18nText("dailyRound.startBtn");
@@ -979,7 +984,8 @@ function setDailyRoundLength(len) {
 function renderDailyRoundWeekStrip() {
   const host = document.getElementById("dailyRoundWeek");
   if (!host) return;
-  const week = typeof getCurrentWeekPracticeStats === "function"
+  document.getElementById("dailyRoundWeekWrap")?.classList.toggle("hidden", !isPracticeStatsEnabled());
+  const week = isPracticeStatsEnabled() && typeof getCurrentWeekPracticeStats === "function"
     ? getCurrentWeekPracticeStats()
     : null;
   let practicedCount = 0;
@@ -988,7 +994,7 @@ function renderDailyRoundWeekStrip() {
     host.innerHTML = week.days.map(item => {
       const narrow = formatPracticeCalendarDate(item.date, { weekday: "narrow" });
       const long = formatPracticeCalendarDate(item.date, { weekday: "long" });
-      const detail = item.isFuture ? "" : `: ${item.practiced ? tr("Geübt", "Practised") : tr("Nicht geübt", "Not practised")}`;
+      const detail = item.isFuture ? "" : `: ${item.practiced ? tr("Geübt", "Practiced") : tr("Kein Eintrag", "No entry")}`;
       const cls = ["daily-round-week-dot", item.practiced ? "is-practiced" : "", item.isToday ? "is-today" : "", item.isFuture ? "is-future" : ""]
         .filter(Boolean).join(" ");
       return `<li class="daily-round-week-day" aria-label="${escapeHtml(long + detail)}"><span class="daily-round-week-name" aria-hidden="true">${escapeHtml(narrow)}</span><span class="${cls}" aria-hidden="true"></span></li>`;
@@ -1101,6 +1107,10 @@ function renderHomeDailyRoundRow() {
 }
 
 function initDailyRound() {
+  // Frühere Versionen speicherten die Musikauswahl dauerhaft. Alte Einträge ungelesen entfernen.
+  for (const key of ["lauschebaer_closing_music_v1", "lauschebaer_listening_pause_v1"]) {
+    try { localStorage.removeItem(key); } catch (_) {}
+  }
   initMusicalEncore();
   initListeningPause();
   document.getElementById("homeDailyRoundBtn")?.addEventListener("click", () => openDailyRoundStart());

@@ -70,6 +70,9 @@ def decode(uri: str) -> Image.Image:
 def load_hd():
     """{'standard'|'metal': {stimmung: [(name, bild), …]}} in Bundle-Reihenfolge."""
     src = (ROOT / "samples" / "mascot-hd-bundle.js").read_text(encoding="utf-8")
+    metal_hd = ROOT / "samples" / "mascot-metal-hd-bundle.js"
+    if metal_hd.is_file():
+        src += "\n" + metal_hd.read_text(encoding="utf-8")
     out = {"standard": {m: [] for m in MOODS}, "metal": {m: [] for m in MOODS}}
     for name, uri in re.findall(r"// (hd_\w+) ←[^\n]*\n\s*\"(data:image/[a-z]+;base64,[^\"]+)\"", src):
         _, look, mood, _nr = name.split("_")

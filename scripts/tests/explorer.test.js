@@ -15,14 +15,15 @@ module.exports = (t) => {
     return state;
   }
 
-  // Die eine Wahrheit: erlaubt, wenn die Registry eine Entdecker-Höchststufe nennt und die Stufe darunter liegt
+  // Die eine Wahrheit: erlaubt, wenn die Registry eine Entdecker-Höchststufe nennt und die Stufe darunter liegt.
+  // Die Einstiegsstufe steht im Lernweg vor Stufe 1 und ist deshalb trotz angehängter Nummer erlaubt.
   function policyAllows(mode, level) {
     const policy = getLex("EXPLORER_MODE_POLICY");
     if (mode === "melody") return policy.allowedMelodyRanges.includes(String(level));
     const max = policy.maxLevelsByMode[mode];
     if (typeof max !== "number") return false;
     if (policy.hiddenCategories.includes(getLex("getCategoryForMode")(mode))) return false;
-    return Number(level) <= max;
+    return Number(level) <= max || level === getLex("EXERCISE_MODE_REGISTRY")[mode].entryLevel;
   }
 
   t.suite("explorer");
@@ -59,7 +60,7 @@ module.exports = (t) => {
     // Knopf-Datensätze wie in js/categories.js (data-launch-*)
     const datasetFor = (mode, level) => {
       if (mode === "cadence" || mode === "cadence-minor") return { launchCadence: String(level), cadenceTonality: mode === "cadence-minor" ? "minor" : "major" };
-      if (mode.startsWith("interval-") && mode !== "interval-custom") return { launchInt: mode, intLvl: String(level) };
+      if (mode.startsWith("interval-") && !["interval-custom", "interval-chords"].includes(mode)) return { launchInt: mode, intLvl: String(level) };
       if (mode === "sing-interval") return { launchSingInt: String(level) };
       if (mode === "midi-interval") return { launchMidiInt: String(level) };
       if (mode.startsWith("chord-") || mode === "interval-chords") return { launchChord: mode, chordLvl: String(level) };
@@ -86,6 +87,50 @@ module.exports = (t) => {
     }
     assert.ok(checked >= 120, `nur ${checked} Knöpfe geprüft`);
     assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("Startseite und Menüs nennen im Entdecker-Modus nur, was es dort gibt", { tier: "fast" }, (ctx) => {
+    const state = setup(ctx);
+    // Einzahl bei genau einer Stufe, Einstiegsstufe zählt mit
+    const metaOf = (category, id) => sb.filterExplorerCategoryItems(category, [{ id, meta: "x" }])[0].meta;
+    assert.equal(metaOf("rhythm", "rhythm-dictation"), "1 Stufe");
+    assert.equal(metaOf("rhythm", "rhythm-meter"), "2 Stufen");
+    assert.equal(metaOf("chords", "chord-arp-up"), "3 Stufen");
+
+    // Die Einladung zu den Lernpfaden wirbt genau mit den Pfaden, die dann auch erscheinen
+    const invite = sb.getStaticI18nText("home.pathsEntryDescExplorer");
+    const available = sb.getAvailableLearningPaths().map(p => p.id);
+    for (const path of getLex("LEARNING_PATHS")) {
+      assert.equal(invite.includes(path.title()), available.includes(path.id), path.id);
+    }
+    assert.ok(!/Umkehrung/.test(sb.getStaticI18nText("home.catChordsDescExplorer")));
+    assert.ok(!/Alt/.test(sb.getStaticI18nText("home.catNotationDescExplorer")));
+
+    // Karten wechseln mit dem Modus den Schlüssel, damit auch ein Sprachwechsel passt
+    const cards = new Map();
+    sb.document.querySelector = selector => {
+      if (!cards.has(selector)) cards.set(selector, { attrs: {}, textContent: "", setAttribute(k, v) { this.attrs[k] = v; } });
+      return cards.get(selector);
+    };
+    for (const explorerMode of [true, false]) {
+      state.settings.explorerMode = explorerMode;
+      sb.syncExplorerHomeCardTexts(sb.isExplorerModeEnabled());
+      const chords = cards.get('[data-open-category="chords"] .cat-desc');
+      const key = explorerMode ? "home.catChordsDescExplorer" : "home.catChordsDesc";
+      assert.equal(chords.attrs["data-i18n"], key);
+      assert.equal(chords.textContent, sb.getStaticI18nText(key));
+    }
+  });
+
+  t.test("Einsingen verweist auf die Singübungen, im Entdecker-Modus nur auf freigegebene", { tier: "fast" }, (ctx) => {
+    const state = setup(ctx);
+    const linked = () => [...sb.renderWarmupSingLinksHtml().matchAll(/data-warmup-sing-link="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(linked(), ["sing-interval", "sing-degree"]);
+    state.settings.explorerMode = false;
+    assert.deepEqual(linked(), ["sing-interval", "sing-degree", "sing-melody", "sing-voice", "sing-sight"]);
+    for (const link of getLex("WARMUP_SING_LINKS")) {
+      assert.equal(getLex("EXERCISE_MODE_REGISTRY")[link.id].category, link.category, link.id);
+    }
   });
 
   t.test("Tagesrunde, Schnell-Mixe, Übe-Mix-Schritte & Drill-Stufen halten die Richtlinie ein", { tier: "standard" }, (ctx) => {

@@ -38,13 +38,13 @@ module.exports = (t) => {
 
   t.suite("profile");
 
-  t.test("Migrationskette: jede Startversion endet bei Schema 18, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
+  t.test("Migrationskette: jede Startversion endet bei Schema 26, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const target = getLex("PROFILE_SCHEMA_VERSION");
-    assert.strictEqual(target, 18, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
+    assert.strictEqual(target, 26, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
     const today = sb.getLevelStatsDay();
     const problems = [];
-    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]) {
+    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]) {
       const label = `Start ${JSON.stringify(start)}`;
       const raw = legacyProfile(start, today);
       const before = plain(raw);
@@ -81,6 +81,13 @@ module.exports = (t) => {
       assert.equal(progress.jazzVoicingLevel, v < 13 ? 1 : undefined);
       assert.equal(progress.jazzProgressionLevel, v < 14 ? 1 : undefined);
       assert.equal(progress.jazzPhraseLevel, v < 16 ? 1 : undefined);
+      assert.equal(progress.tabReadLevel, v < 20 ? 1 : undefined);
+      assert.equal(progress.tabEarLevel, v < 21 ? 1 : undefined);
+      assert.equal(progress.tabSymbolsLevel, v < 22 ? 1 : undefined);
+      assert.equal(progress.tabChordsLevel, v < 23 ? 1 : undefined);
+      assert.equal(progress.tabInstrument, v < 24 ? "" : undefined);
+      assert.equal(progress.tabPlaceLevel, v < 25 ? 1 : undefined);
+      assert.equal(progress.tabDictationLevel, v < 26 ? 1 : undefined);
       for (const key of ["auralPulseLevel", "auralFeatureLevel", "auralCadenceLevel", "singVoiceDifficulty"]) {
         assert.equal(progress[key], v < 17 ? 1 : undefined);
       }
@@ -748,5 +755,138 @@ module.exports = (t) => {
       checkPalette(`Zufall #${i} ${JSON.stringify(palette)}`, palette);
     }
     assert.deepStrictEqual(problems, [], problems.slice(0, 20).join("\n"));
+  });
+
+  t.test("Geteilte Sicherung: bleibt eine Stunde im App-Cache, der App-Reset löscht sie sofort", { tier: "fast" }, async (ctx) => {
+    ctx.resetAppState();
+    ctx.dom();
+    const now = new Date(2026, 11, 23, 12).getTime();
+    ctx.clock.set(now);
+    const HOUR = 3600000;
+    let files;
+    const deleted = [];
+    const fill = () => {
+      deleted.length = 0;
+      files = [
+        { name: "lauscher-profil-2026-12-22.json", mtime: now - 24 * HOUR },
+        { name: "lauscher-profil-2026-12-23.json", mtime: now - HOUR / 2 },
+        { name: "andere-datei.json", mtime: 0 }
+      ];
+    };
+    sb.window.Capacitor = {
+      isNativePlatform: () => true,
+      Plugins: { Filesystem: {
+        readdir: async ({ directory }) => { assert.strictEqual(directory, "CACHE"); return { files }; },
+        deleteFile: async ({ path: name, directory }) => { if (directory === "CACHE") deleted.push(name); }
+      } }
+    };
+    fill();
+    await sb.cleanupSharedProfileBackups();
+    assert.deepStrictEqual(deleted, ["lauscher-profil-2026-12-22.json"], "frische Datei liest die Ziel-App vielleicht noch");
+    fill();
+    sb.performFullAppReset();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepStrictEqual(deleted, ["lauscher-profil-2026-12-22.json", "lauscher-profil-2026-12-23.json"]);
+    sb.window.Capacitor.Plugins.Filesystem.readdir = async () => { throw new Error("kein Ordner"); };
+    await sb.cleanupSharedProfileBackups();
+    sb.window.Capacitor = undefined;
+    await sb.cleanupSharedProfileBackups();
+  });
+
+  t.test("App-Reset: Tastenkürzel sind wieder an und ihr Schlüssel ist weg", { tier: "fast", lex: ["_keyShortcutsEnabled"] }, (ctx) => {
+    ctx.resetAppState();
+    ctx.dom();
+    const key = getLex("KEY_SHORTCUTS_STORAGE_KEY");
+    sb.setKeyShortcutsEnabled(false);
+    assert.strictEqual(sb.localStorage.getItem(key), "0");
+    sb.performFullAppReset();
+    assert.strictEqual(sb.localStorage.getItem(key), null);
+    assert.strictEqual(sb.areKeyShortcutsEnabled(), true);
+  });
+
+  t.test("Kontakt-Mail nennt die richtige Plattform", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const line = () => decodeURIComponent(sb.buildContactMailUrl()).split("\n").at(-1);
+    sb.window.Capacitor = undefined;
+    assert.ok(line().includes(" · Browser · "), line());
+    for (const [platform, label] of [["ios", "iOS-App"], ["android", "Android-App"]]) {
+      sb.window.Capacitor = { isNativePlatform: () => true, getPlatform: () => platform, Plugins: { App: {} } };
+      assert.ok(line().includes(` · ${label} · `), line());
+    }
+  });
+
+  t.test("Profil-Sicherung iOS-App: direkt über Teilen-Menü ohne Auswahl und ohne DOCUMENTS (auch für Notfallkopie); Android unverändert", { tier: "fast" }, async (ctx) => {
+    ctx.resetAppState();
+    ctx.dom();
+    const chooser = sb.document.getElementById("spaceBackupExportChooser");
+    const exportBtn = sb.document.getElementById("exportProfileBtn");
+    const origCapacitor = sb.window.Capacitor;
+    const writes = [];
+    const shares = [];
+
+    const makeCap = (platform, { withShare = true } = {}) => ({
+      isNativePlatform: () => true,
+      getPlatform: () => platform,
+      Plugins: {
+        Filesystem: {
+          writeFile: async (opts) => {
+            writes.push({ platform, path: opts.path, directory: opts.directory, data: opts.data });
+            return { uri: `file:///cache/${opts.path}` };
+          }
+        },
+        ...(withShare ? { Share: { share: async (opts) => { shares.push({ platform, ...opts }); } } } : {})
+      }
+    });
+
+    try {
+      // 1. iOS-App: exportUserProfileBackup öffnet direkt Teilen über CACHE, niemals DOCUMENTS, Chooser bleibt zu
+      chooser.classList.add("hidden");
+      sb.window.Capacitor = makeCap("ios");
+      await sb.exportUserProfileBackup();
+      assert.ok(chooser.classList.contains("hidden"), "iOS-App darf #spaceBackupExportChooser nicht öffnen");
+      assert.strictEqual(exportBtn.getAttribute("aria-expanded"), "false");
+      assert.strictEqual(writes.length, 1);
+      assert.strictEqual(writes[0].directory, "CACHE");
+      assert.strictEqual(shares.length, 1);
+      assert.ok(shares[0].files[0].endsWith(".json"));
+      assert.strictEqual(writes.some(w => w.directory === "DOCUMENTS" || w.directory === "EXTERNAL"), false);
+
+      // 2. iOS-App: Beschädigte Profilkopie (useProfileRescueCopy) geht ebenfalls über CACHE + Share
+      writes.length = 0;
+      shares.length = 0;
+      const rescueKey = getLex("PROFILE_RESCUE_STORAGE_KEY");
+      sb.localStorage.setItem(rescueKey, "{broken-json");
+      await sb.useProfileRescueCopy();
+      assert.strictEqual(writes.length, 1);
+      assert.strictEqual(writes[0].directory, "CACHE");
+      assert.ok(writes[0].path.startsWith("lauscher-profil-kopie-"), writes[0].path);
+      assert.strictEqual(writes[0].data, "{broken-json");
+      assert.strictEqual(shares.length, 1);
+      sb.localStorage.removeItem(rescueKey);
+
+      // 3. iOS-App ohne Share-Plugin: fällt NICHT auf DOCUMENTS zurück und läuft in keine Endlosschleife
+      writes.length = 0;
+      shares.length = 0;
+      sb.window.Capacitor = makeCap("ios", { withShare: false });
+      await sb.saveProfileBackupLocally();
+      assert.strictEqual(writes.length, 0, "iOS-App darf auch im Fehlerfall nicht nach DOCUMENTS schreiben");
+
+      // 4. Android-App: zeigt weiterhin den Chooser und darf lokal nach DOCUMENTS schreiben
+      writes.length = 0;
+      shares.length = 0;
+      chooser.classList.add("hidden");
+      sb.window.Capacitor = makeCap("android");
+      await sb.exportUserProfileBackup();
+      assert.strictEqual(chooser.classList.contains("hidden"), false, "Android-App öffnet weiterhin den Chooser");
+      assert.strictEqual(exportBtn.getAttribute("aria-expanded"), "true");
+      assert.strictEqual(writes.length, 0);
+      await sb.saveProfileBackupLocally();
+      assert.strictEqual(writes.length, 1);
+      assert.strictEqual(writes[0].directory, "DOCUMENTS");
+      assert.ok(writes[0].path.startsWith("Lauscher/lauscher-profil-"));
+    } finally {
+      sb.window.Capacitor = origCapacitor;
+      chooser.classList.add("hidden");
+    }
   });
 };

@@ -6,7 +6,7 @@
 "use strict";
 
 module.exports = (t) => {
-  const { assert, sb, getLex, fs, path, ROOT, createStubElement } = t;
+  const { assert, sb, getLex, fs, path, vm, ROOT, createStubElement } = t;
 
   const NAV_SRC = () => fs.readFileSync(path.join(ROOT, "js/navigation.js"), "utf8");
 
@@ -121,9 +121,9 @@ module.exports = (t) => {
       assert.deepStrictEqual([result.textContent, toast.textContent], ["Richtig: V", "Block geschafft"], "Ergebnis und Toast gleichzeitig");
       sb.announceForScreenReader("Richtig: V");
       assert.strictEqual(result.textContent, "", "gleiche Ansage wird erst geleert, sonst liest sie niemand erneut vor");
-      sb.announceForScreenReader("Leider falsch: IV");
+      sb.announceForScreenReader("Noch nicht: IV");
       timers.advance(60);
-      assert.strictEqual(result.textContent, "Leider falsch: IV", "die letzte Ansage gewinnt");
+      assert.strictEqual(result.textContent, "Noch nicht: IV", "die letzte Ansage gewinnt");
 
       openDialogs = [host(), dialog];
       sb.showAppToast("Kopiert");
@@ -348,6 +348,114 @@ module.exports = (t) => {
     }
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
+
+  t.test("Kombi-Prüfungen: Zurück (Knopf, Geste/Verlauf & ohne Verlauf) führt erst zur vorherigen Prüfungsübersicht, dann zur Kategorie",
+    { tier: "fast" }, (ctx) => {
+      const { state, dom } = setupDom(ctx);
+      const histState = getLex("appHistoryState");
+      const savedHist = { idx: histState.idx, isApplying: histState.isApplying };
+      try {
+      const historyStack = [];
+      let historyPos = -1;
+      const pushOrReplace = (snap, replace) => {
+        if (replace && historyPos >= 0) historyStack[historyPos] = snap;
+        else {
+          historyStack.splice(historyPos + 1);
+          historyStack.push(snap);
+          historyPos = historyStack.length - 1;
+        }
+        sb.window.history.state = historyStack[historyPos];
+      };
+      sb.window.history = {
+        state: null,
+        pushState(snap) { pushOrReplace(snap, false); },
+        replaceState(snap) { pushOrReplace(snap, true); },
+        back() {
+          if (historyPos <= 0) return;
+          historyPos -= 1;
+          sb.window.history.state = historyStack[historyPos];
+          sb.applyHistorySnapshot(historyStack[historyPos]);
+        },
+        forward() {
+          if (historyPos >= historyStack.length - 1) return;
+          historyPos += 1;
+          sb.window.history.state = historyStack[historyPos];
+          sb.applyHistorySnapshot(historyStack[historyPos]);
+        }
+      };
+      histState.idx = 0;
+      histState.isApplying = false;
+      sb.replaceAppHistory(null);
+
+      // Echter Weg: Startseite → Kategorie (Intervalle) → Prüfungsübersicht (Intervalle) → Kombi-Prüfungen
+      const catCalls = spy("openCategoryPage", (cat) => {
+        state.activeCategory = cat;
+        state.activeCategorySection = null;
+        sb.switchView("category", { skipHistoryPush: true });
+      });
+      state.activeCategory = "interval";
+      sb.switchView("category");
+      sb.openExamSetupPage("interval");
+      const viewExam = dom.el("viewExamSetup");
+      viewExam.scrollTop = 340;
+      sb.openExamSetupPage("mixed");
+
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "mixed");
+      assert.strictEqual(state.examSetupReturnCategory, "interval");
+      assert.strictEqual(viewExam.scrollTop, 0, "Wechsel zu Kombi-Prüfungen beginnt oben");
+      assert.strictEqual(historyStack.length, 4, "Kombi-Prüfungen legt eigenen Verlaufseintrag an");
+      assert.strictEqual(historyStack[2].examSetupCategory, "interval");
+      assert.strictEqual(historyStack[3].examSetupCategory, "mixed");
+      assert.strictEqual(historyStack[3].examSetupReturnCategory, "interval");
+
+      // 1. Zurück (Kopfzeilen-Knopf / Android-Zurück-Taste) → vorherige Prüfungsübersicht (Intervalle), nicht Kategorie
+      assert.strictEqual(sb.handleNativeBackButton(), true);
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "interval");
+      assert.strictEqual(state.examSetupReturnCategory, null);
+      assert.strictEqual(catCalls.length, 0, "erster Schritt zurück darf nicht direkt in die Übungsübersicht springen");
+
+      // Vorwärts im Browserverlauf → wieder Kombi-Prüfungen
+      sb.window.history.forward();
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "mixed");
+      assert.strictEqual(state.examSetupReturnCategory, "interval");
+
+      // Zurück über navigateBackFromUI → wieder Prüfungsübersicht (Intervalle), zweites Zurück → Kategorie
+      sb.navigateBackFromUI();
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "interval");
+      sb.navigateBackFromUI();
+      assert.strictEqual(catCalls.length, 1);
+      assert.strictEqual(catCalls[0][0], "interval");
+
+      // Rückfall ohne History-API: erst zur gemerkten Prüfungsübersicht, ohne Herkunft auf die Startseite
+      sb.window.history = null;
+      histState.idx = 0;
+      catCalls.length = 0;
+      sb.openExamSetupPage("chords");
+      sb.openExamSetupPage("mixed");
+      assert.strictEqual(state.examSetupReturnCategory, "chords");
+      sb.navigateBackFromUI();
+      assert.strictEqual(state.currentView, "exam-setup");
+      assert.strictEqual(state.examSetupCategory, "chords");
+      assert.strictEqual(state.examSetupReturnCategory, null);
+      sb.navigateBackFromUI();
+      assert.strictEqual(catCalls.length, 1);
+      assert.strictEqual(catCalls[0][0], "chords");
+
+      // Direkt ohne vorherige Prüfungsübersicht geöffnete Kombi-Prüfungen fallen ohne Verlauf weiter auf Startseite zurück
+      sb.switchView("home", { skipHistoryPush: true });
+      sb.openExamSetupPage("mixed");
+      assert.strictEqual(state.examSetupReturnCategory, null);
+      sb.navigateBackFromUI();
+      assert.strictEqual(state.currentView, "home");
+      } finally {
+        histState.idx = savedHist.idx;
+        histState.isApplying = savedHist.isApplying;
+      }
+    });
 
   t.test("switchView: jede Ansicht exklusiv sichtbar; Verlassen stoppt die Sitzung der Ansicht genau einmal, Neuzeichnen nicht",
     { tier: "standard" }, (ctx) => {
@@ -892,5 +1000,194 @@ module.exports = (t) => {
       if (/<[a-z][\w-]*\b[^<>]*\srole="tab(?:list)?"/.test(src)) problems.push(`js/${f}: role="tablist"/"tab" – Segmente als role="group" mit aria-pressed bauen (oder echte Reiter in index.html)`);
     }
     assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("N-03: AudioContext 'interrupted' stoppt alle Dauer- & Mikrofon-Sitzungen und re-armt Unlock-Listener; appStateChange re-armt bei gesperrtem Audio", { tier: "fast", lex: ["audioUnlockListenersBound"] }, (ctx) => {
+    const { state } = setupDom(ctx);
+    const engine = getLex("audioEngine");
+    const calls = [];
+    const spies = [
+      "interruptHearingComparison", "stopMusicalEncore", "interruptListeningPause",
+      "stopPlayback", "stopMetronome", "stopRhythmWheel", "pauseWarmupSession",
+      "stopTunerSession", "stopDroneSession", "stopSingMatchCapture", "onMidiAppBackground"
+    ];
+    for (const name of spies) sb[name] = () => calls.push(name);
+    sb.stopClosingMusic = () => () => calls.push("stopClosingMusic");
+    sb.setListenOnlyMode = (v) => { calls.push(`listenOnly:${v}`); state.listenOnly.active = v; };
+    state.listenOnly = { active: true };
+
+    const addedEvents = [];
+    sb.document.visibilityState = "visible";
+    sb.document.addEventListener = (evt) => addedEvents.push(evt);
+    sb.disarmAudioUnlockListeners();
+
+    // 1) "interrupted" stoppt alle aktiven Dauer-/Mikrofon-Sitzungen, aber kein onMidiAppBackground (Seite sichtbar)
+    sb.handleAudioSessionInterrupted("interrupted");
+    for (const expected of [
+      "interruptHearingComparison", "stopMusicalEncore", "stopClosingMusic", "interruptListeningPause",
+      "stopPlayback", "stopMetronome", "stopRhythmWheel", "pauseWarmupSession",
+      "stopTunerSession", "stopDroneSession", "stopSingMatchCapture", "listenOnly:false"
+    ]) {
+      assert.ok(calls.includes(expected), `Bei 'interrupted' fehlt Aufruf: ${expected}`);
+    }
+    assert.ok(!calls.includes("onMidiAppBackground"), "Bei sichtbarer Unterbrechung kein onMidiAppBackground()");
+    assert.ok(addedEvents.includes("touchstart") && addedEvents.includes("pointerdown"), "Unlock-Listener wurden neu scharf gestellt");
+
+    // 2) "suspended" stoppt nur Hörvergleich & Zugabe (keine Dauer-Sitzungen)
+    calls.length = 0;
+    sb.handleAudioSessionInterrupted("suspended");
+    assert.ok(calls.includes("interruptHearingComparison") && calls.includes("stopMusicalEncore"));
+    assert.ok(!calls.includes("stopMetronome") && !calls.includes("stopTunerSession"));
+
+    // 3) appStateChange({ isActive: true }) re-armt Unlock-Listener, wenn Audio gesperrt ist
+    const prevCap = sb.window.Capacitor;
+    const prevBound = sb.initCapacitorNativeBridge._bound;
+    const prevIsUnlocked = engine.isAudioUnlocked;
+    const prevMarkInt = engine.markAudioSessionInterrupted;
+    let appStateCb = null;
+    let markedInterrupted = 0;
+    try {
+      sb.initCapacitorNativeBridge._bound = false;
+      sb.window.Capacitor = {
+        isNativePlatform: () => true,
+        Plugins: {
+          App: {
+            addListener: (name, cb) => { if (name === "appStateChange") appStateCb = cb; }
+          }
+        }
+      };
+      engine.isAudioUnlocked = () => false;
+      engine.markAudioSessionInterrupted = () => { markedInterrupted++; };
+      addedEvents.length = 0;
+      sb.disarmAudioUnlockListeners();
+
+      sb.initCapacitorNativeBridge();
+      assert.ok(typeof appStateCb === "function", "appStateChange-Listener registriert");
+      appStateCb({ isActive: true });
+      assert.equal(markedInterrupted, 1, "markAudioSessionInterrupted() bei Rückkehr mit gesperrtem Audio");
+      assert.ok(addedEvents.includes("pointerdown"), "Unlock-Listener nach appStateChange({ isActive: true }) aktiv");
+    } finally {
+      sb.window.Capacitor = prevCap;
+      sb.initCapacitorNativeBridge._bound = prevBound;
+      engine.isAudioUnlocked = prevIsUnlocked;
+      engine.markAudioSessionInterrupted = prevMarkInt;
+    }
+  });
+
+  t.test("N-04: iOS-Rand-Zurück-Geste wird auf dem interaktiven Tab-Griffbrett (.tab-input / -board / -cell) blockiert", { tier: "fast" }, () => {
+    for (const cls of ["tab-input", "tab-input-board", "tab-input-cell"]) {
+      const node = createStubElement();
+      node.classList.add(cls);
+      assert.equal(sb.isIosEdgeBackBlockedTarget(node), true, `.${cls} muss Rand-Zurück blockieren`);
+    }
+    const html = sb.buildTabInputHTML({ instrument: "guitar", from: 0, label: "Griffbrett" });
+    assert.ok(html.includes('data-no-edge-back="true"'), "buildTabInputHTML muss data-no-edge-back='true' setzen");
+  });
+
+  t.test("N-11: Zurück-Taste und iOS-Rand-Zurück schließen im Konto-/Mix-Sheet zuerst offene Dropdowns statt des gesamten Sheets", { tier: "fast", lex: ["_openProfileDropdownKey"] }, (ctx) => {
+    setupDom(ctx);
+    let closedModal = 0;
+    let renderedProfile = 0;
+    let renderedMix = 0;
+    sb.getOpenModalName = () => "accountSheet";
+    sb.closeActiveModal = () => { closedModal++; };
+    sb.renderProfileAccountView = () => { renderedProfile++; };
+    sb.renderMixCreatorDropdowns = () => { renderedMix++; };
+    sb.canTriggerIosEdgeBack = () => true;
+
+    const firstProfileKey = Array.from(getLex("PROFILE_EDIT_DROPDOWN_KEYS"))[0];
+    assert.ok(firstProfileKey, "PROFILE_EDIT_DROPDOWN_KEYS darf nicht leer sein");
+
+    // 1) Android Back mit offenem Profil-Dropdown
+    vm.runInContext("_openProfileDropdownKey = " + JSON.stringify(firstProfileKey), sb);
+    assert.equal(sb.handleNativeBackButton(), true);
+    assert.equal(getLex("_openProfileDropdownKey"), null, "Profil-Dropdown muss geschlossen sein");
+    assert.equal(renderedProfile, 1, "Profil-Ansicht wurde neu gerendert");
+    assert.equal(closedModal, 0, "Sheet darf beim ersten Zurück noch nicht schließen");
+
+    // 2) Zweites Back ohne offenes Dropdown schließt dann das Sheet
+    assert.equal(sb.handleNativeBackButton(), true);
+    assert.equal(closedModal, 1);
+
+    // 3) iOS-Rand-Zurück mit offenem Mix-Dropdown
+    vm.runInContext('_openProfileDropdownKey = "mix-mode-0"', sb);
+    assert.equal(sb.handleIosEdgeBack(), true);
+    assert.equal(getLex("_openProfileDropdownKey"), null, "Mix-Dropdown muss geschlossen sein");
+    assert.equal(renderedMix, 1, "Mix-Dropdowns wurden neu gerendert");
+    assert.equal(closedModal, 1, "Sheet bleibt nach Schließen des Mix-Dropdowns offen");
+  });
+
+  t.test("Auswahlfelder: Dropdowns im App-Stil statt <select>, „Zurück“ schließt zuerst die offene Liste", { tier: "fast", lex: ["_openProfileDropdownKey"] }, (ctx) => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const view = html.slice(html.indexOf('id="viewFretboard"')).split("</main>")[0];
+    assert.ok(!/<select/.test(view), "#viewFretboard enthält wieder ein natives <select>");
+    for (const id of ["fbTuning", "fbReverseTuning", "fbScaleTuning", "fbBass"]) {
+      assert.ok(view.includes(`id="${id}Dropdown"`) && view.includes(`id="${id}Label"`), `#${id}Dropdown oder #${id}Label fehlt`);
+    }
+
+    // App-weit: <select> nur noch unsichtbar als Wertspeicher
+    const nativeFields = [...html.matchAll(/<select[^>]*>/g)].map(m => m[0]).filter(tag => !/class="[^"]*\bhidden\b/.test(tag));
+    assert.deepStrictEqual(nativeFields, [], "Sichtbares natives <select> in index.html, stattdessen renderFieldDropdown nutzen");
+    for (const f of fs.readdirSync(path.join(ROOT, "js")).filter(n => n.endsWith(".js"))) {
+      assert.ok(!/<select[^>]*(?:class|data-|id)=/.test(fs.readFileSync(path.join(ROOT, "js", f), "utf8")), `js/${f} baut ein natives <select>`);
+    }
+
+    setupDom(ctx);
+    let redrawn = 0;
+    let renderedProfile = 0;
+    sb.getOpenModalName = () => null;
+    sb.renderFieldDropdowns = () => { redrawn++; };
+    sb.renderProfileAccountView = () => { renderedProfile++; };
+    vm.runInContext('_openProfileDropdownKey = "field-fbTuning"', sb);
+    assert.equal(sb.handleNativeBackButton(), true);
+    assert.equal(getLex("_openProfileDropdownKey"), null, "Liste muss geschlossen sein");
+    assert.equal(redrawn, 1, "Auswahlfelder wurden neu gezeichnet");
+    assert.equal(renderedProfile, 0, "Das Konto wird dafür nicht neu gezeichnet");
+    assert.equal(sb.closeFieldDropdown(), false, "Ohne offene Liste gibt es nichts zu schließen");
+
+    // Im Farbdesigner schließt „Zurück“ die Liste, das Fenster bleibt offen
+    sb.getOpenModalName = () => "accountSheet";
+    sb.closeActiveModal = () => { throw new Error("Fenster darf noch nicht schließen"); };
+    vm.runInContext('_openProfileDropdownKey = "field-theme-template"', sb);
+    assert.equal(sb.handleNativeBackButton(), true);
+    assert.equal(getLex("_openProfileDropdownKey"), null, "Vorlagen-Liste muss geschlossen sein");
+  });
+
+  t.test("N-15: stopAllAudioSessionsForBackground() stoppt Auto-Advance & Balken auf welcomeStepGreet im Hintergrund", { tier: "fast" }, (ctx) => {
+    const { dom } = setupDom(ctx);
+    const timers = ctx.useFakeTimers();
+    const onboarding = getLex("_welcomeOnboardingState");
+    const prevStep = onboarding.currentStep;
+    const prevExiting = onboarding.exiting;
+    const prevAuto = onboarding.autoTimer;
+    let completed = 0;
+    let fadedOut = 0;
+    try {
+      const overlay = dom.el("welcomeOnboarding");
+      overlay.classList.remove("hidden");
+      const fill = dom.el("welcomeAutoFill");
+      fill.classList.add("is-counting");
+
+      const steps = sb.getActiveWelcomeWizardSteps();
+      onboarding.currentStep = steps.indexOf("welcomeStepGreet");
+      onboarding.exiting = false;
+      sb.fadeOutWelcomeMusic = () => { fadedOut++; };
+      sb.completeWelcomeOnboarding = () => { completed++; };
+
+      onboarding.autoTimer = setTimeout(() => sb.completeWelcomeOnboarding(), 9000);
+      sb.stopAllAudioSessionsForBackground();
+
+      assert.equal(onboarding.autoTimer, null, "autoTimer muss im Hintergrund gelöscht werden");
+      assert.equal(fill.classList.contains("is-counting"), false, "Fortschrittsbalken-Animation muss gestoppt werden");
+      assert.equal(fadedOut, 1, "Begrüßungsmusik wird sauber ausgeblendet");
+
+      timers.advance(15000);
+      assert.equal(completed, 0, "Onboarding darf im Hintergrund nicht automatisch abschließen");
+    } finally {
+      if (onboarding.autoTimer) clearTimeout(onboarding.autoTimer);
+      onboarding.currentStep = prevStep;
+      onboarding.exiting = prevExiting;
+      onboarding.autoTimer = prevAuto;
+    }
   });
 };

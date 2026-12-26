@@ -6,7 +6,7 @@
  *   (Startseite #homeTrickyHint, Konto #spaceTrickyList)
  * - Vergleichs-Drill (state.focusDrill): FOCUS_DRILL_TASKS Aufgaben, in denen die beiden Elemente
  *   bevorzugt drankommen. Greift über pickSessionReviewKey() (js/generators.js) in allen Übungen mit Review-Pool.
- * - Schalter „Fortschrittshinweise“ (profile.showProgressHints) blendet die Knifflig-Hinweise aus.
+ * - Schalter „Fortschrittshinweise“ (profile.showProgressHints) blendet Knifflig-Hinweise, Stufen-Marker und Serie aus.
  */
 "use strict";
 
@@ -47,9 +47,19 @@ function flushPracticeTime(now = Date.now()) {
   return true;
 }
 
+/** Nicht gespeicherte Übezeit verwerfen (Übungsstatistik aus- oder umgeschaltet, js/practice-stats.js) */
+function discardPendingPracticeTime() {
+  _practiceTimeLastSignalMs = 0;
+  _practiceTimePendingMs = 0;
+}
+
 /** Lebenszeichen: Tipp, Taste, MIDI-Ton oder gelöste Aufgabe.
  *  deferFlush: nur sammeln (Aufruf aus recordAchievementEvent heraus, dort nicht verschachtelt speichern) */
 function notePracticeTimeActivity(now = Date.now(), options = {}) {
+  if (!isPracticeStatsEnabled()) {
+    discardPendingPracticeTime();
+    return;
+  }
   if (!isPracticeTimeTrackingView()) {
     // Übe-Ansicht verlassen oder im Hintergrund: Phase beenden, Rest sichern
     _practiceTimeLastSignalMs = 0;
@@ -112,7 +122,7 @@ function makeChordFocusConfig(mode) {
   return {
     mode,
     setting: "chordDifficulty",
-    levels: [1, 2, 3, 4, 5],
+    levels: getExerciseModeSpec(mode).levels,
     pool: lvl => CHORD_LEVEL_POOLS[lvl] || [],
     label: key => getLocalizedChordDef(key)?.label
   };
@@ -244,7 +254,7 @@ function getFocusScopeAllowedLevels(cfg) {
     const filtered = typeof getExplorerAllowedLevelsForMix === "function"
       ? getExplorerAllowedLevelsForMix(cfg.mode, cfg.levels)
       : cfg.levels;
-    return filtered.filter(lvl => Number(lvl) <= maxLvl);
+    return filtered.filter(lvl => isLevelWithinExplorerLimit(cfg.mode, lvl));
   }
   return cfg.levels;
 }
@@ -387,7 +397,8 @@ function pickFocusDrillKey(scope, pool, lastKey = null) {
   if (!present.length) return null;
   if (Math.random() >= FOCUS_DRILL_PICK_CHANCE) return null;
   const fresh = present.filter(k => k !== lastKey);
-  const options = fresh.length ? fresh : present;
+  // Kennt die Stufe nur zwei Antworten, wäre „nie die vorige“ schon die Lösung
+  const options = fresh.length && pool.length > 2 ? fresh : present;
   const key = options[Math.floor(Math.random() * options.length)];
   drill.lastKey = key;
   return key;
@@ -427,7 +438,7 @@ function buildFocusDrillCompletionFeedback(drill) {
     let label = "";
     try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
     if (label) {
-      return tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label });
+      return tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognized {item} on the first try both times after a mix-up.", { item: label });
     }
   }
 
@@ -623,15 +634,15 @@ function renderPracticeCalendar() {
     const key = getLocalDateKey(date.getTime());
     const isFuture = key > todayKey;
     const hasExam = examDays.has(key);
-    const practiced = days.has(key) || hasExam;
+    const practiced = days.has(key);
     const count = Number(counts[key]) || 0;
     if (practiced) practicedInMonth += 1;
     tasksInMonth += count;
     const level = practiced ? getPracticeDayLevel(daySeconds[key], count) : 0;
     const dateLabel = formatPracticeCalendarDate(date, { weekday: "long", day: "numeric", month: "long" });
     const detail = practiced
-      ? (count > 0 ? tf("Gelöste Aufgaben: {n}", "Solved tasks: {n}", { n: count }) : tr("Geübt", "Practised"))
-      : tr("Nicht geübt", "Not practised");
+      ? (count > 0 ? tf("Gelöste Aufgaben: {n}", "Solved tasks: {n}", { n: count }) : tr("Geübt", "Practiced"))
+      : (hasExam ? tr("Mit Prüfung", "With exam") : tr("Kein Eintrag", "No entry"));
     const cls = [
       "practice-cal-day",
       level ? `is-practiced lvl-${level}` : "",
@@ -909,7 +920,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
     .filter(Boolean);
 
   const warmups = Number(log?.warmups) || 0;
-  const dailyRoundDone = Boolean(log?.dailyRound) || stats.lastDailyRoundDay === key;
+  const dailyRoundDone = Boolean(log?.dailyRound);
 
   // Geübte Modi nach Kategorie gruppieren
   const byCategory = new Map();
@@ -975,7 +986,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
             const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
             const timeStr = formatPracticeCalendarDate(new Date(Number(entry.completedAt) || Date.now()), { hour: "2-digit", minute: "2-digit" });
             const durStr = typeof formatExamDuration === "function" ? formatExamDuration(entry.durationSec) : "";
-            const pctCls = pctClsOf(Number(entry.percent) || 0);
+            const pctCls = getExamPercentClass(entry.percent);
             return `
               <button type="button" class="practice-day-row" data-day-open-exam="${escapeHtml(entry.id)}">
                 ${tile}
@@ -1019,10 +1030,10 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
       <div class="practice-day-info-card">
         <span class="exam-row-tile t-sage" aria-hidden="true">${leafSvg}</span>
         <div class="practice-day-row-body">
-          <span class="practice-day-row-title">${escapeHtml(tr("Ruhetag", "Rest day"))}</span>
+          <span class="practice-day-row-title">${escapeHtml(tr("Kein Eintrag", "No entry"))}</span>
           <span class="practice-day-row-sub">${escapeHtml(tr(
-            "An diesem Tag wurde nicht geübt – Pausentage gehören zum Gehörtraining ausdrücklich dazu.",
-            "No practice on this day — rest days are a welcome part of ear training."
+            "Für diesen Tag ist keine Übung gespeichert. Pausentage gehören zum Gehörtraining dazu.",
+            "No practice is saved for this day. Rest days are a welcome part of ear training."
           ))}</span>
         </div>
       </div>
@@ -1064,7 +1075,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
       ? `
         <section class="practice-day-section">
           <div class="exam-sec-head">
-            <h4 class="exam-sec-title">${escapeHtml(tr("Geübte Bereiche", "Practised areas"))}</h4>
+            <h4 class="exam-sec-title">${escapeHtml(tr("Geübte Bereiche", "Practiced areas"))}</h4>
           </div>
           <div class="exam-card-group">
             ${categoryRows.map(group => {
@@ -1101,8 +1112,8 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
           <div class="practice-day-row-body">
             <span class="practice-day-row-title">${escapeHtml(tr("Älterer Übungstag", "Earlier practice day"))}</span>
             <span class="practice-day-row-sub">${escapeHtml(tr(
-              "Genaue Bereiche und Trefferquote werden ab diesem Update für neue Übungstage automatisch mitgespeichert.",
-              "Detailed areas and first-try accuracy are automatically saved for new practice days starting with this update."
+              "Bereiche und Trefferquote sind für diesen Tag nicht gespeichert.",
+              "Areas and first-try accuracy are not saved for this day."
             ))}</span>
           </div>
         </div>
@@ -1189,14 +1200,23 @@ function renderSpaceTrickyList() {
 
 function renderSpaceOverviewCard() {
   if (!document.getElementById("spaceOverviewCard") || !state?.profile) return;
-  renderPracticeCalendar();
+  // Ohne Übungsstatistik bleibt nur, was früher gespeichert wurde. Ein leerer Kalender sähe aus wie „nie geübt“
+  const statsOn = isPracticeStatsEnabled();
+  const showCalendar = statsOn || hasStoredPracticeStats();
+  document.getElementById("spacePracticeCalendar")?.classList.toggle("hidden", !showCalendar);
+  document.getElementById("spaceCalendarTapHint")?.classList.toggle("hidden", !showCalendar);
+  document.getElementById("spaceWeeklyGoalWrap")?.classList.toggle("hidden", !statsOn);
+  document.getElementById("spacePracticeStatsBtn")?.classList.toggle("hidden", statsOn);
+  if (showCalendar) renderPracticeCalendar();
   renderSpaceWeeklyGoal();
   if (typeof renderSpaceHearingComparison === "function") renderSpaceHearingComparison();
   renderSpaceTrickyList();
 }
 
 // ---------- Flexibles Wochenziel (Phase 1, Schritt 7a) ----------
+/** 0 = kein Wochenziel. Ohne Übungsstatistik pausiert es, die Einstellung im Profil bleibt. */
 function getWeeklyGoalDays() {
+  if (!isPracticeStatsEnabled()) return 0;
   const raw = state?.profile?.weeklyGoalDays;
   return typeof sanitizeWeeklyGoalDays === "function" ? sanitizeWeeklyGoalDays(raw) : 0;
 }
@@ -1327,6 +1347,7 @@ function setProgressHintsEnabled(enabled) {
   syncProgressHintsSettingsUI();
   renderHomeTrickyHint();
   renderSpaceTrickyList();
+  renderStageStreakUI();
   if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
   if (typeof refreshCategoryNodeProgress === "function") refreshCategoryNodeProgress();
 }

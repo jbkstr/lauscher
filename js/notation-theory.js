@@ -10,7 +10,7 @@ function notationTheoryTitle(mode) {
 // Mit Stufe der konkrete Lösungsweg für die Bühne, ohne Stufe die allgemeine Beschreibung für Auswahl und Tutorial.
 function notationTheoryHint(mode, level = null) {
   if (mode === "notation-key-id") return tr("Zähle die Vorzeichen und achte auf Dur oder Moll.", "Count the accidentals and check whether major or minor is asked for.");
-  if (mode === "notation-scales") return tr("Wo liegen die Halbtonschritte?", "Where are the half steps?");
+  if (mode === "notation-scales") return tr("Wo liegen die Halbtonschritte?", "Where are the semitones?");
   if (level === 1) return tr("Zähle die Klammern. Jede ist so lang wie eine Viertelnote.", "Count the brackets. Each one lasts a quarter note.");
   if (level === 2) return tr("Jede Klammer fasst drei Achtel zusammen. Zähle alle Achtel.", "Each bracket groups three eighth notes. Count all the eighths.");
   if (level === 3) return tr("Oben: wie viele? Unten: welcher Notenwert? Achte auf die Länge der Klammern.", "Top: how many? Bottom: which note value? Watch the length of the brackets.");
@@ -178,3 +178,9 @@ function buildNotationTheorySVG(ex) {
     level: 1, highlightAll: true, width: 102 + (notes.length - 1) * spacing, noteSpacing: spacing
   });
 }
+
+registerExerciseMode(["notation-key-id", "notation-scales", "notation-meter"], {
+  generate: ({ mode }) => generateNotationExercise(mode),
+  play: (ctx) => playNotationTheorySequence(ctx),
+  tutorialGroup: (ex) => ex?.type || "notation-key-id"
+});

@@ -126,7 +126,7 @@ registerRenderers("vocals", {
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Stimmaufbau (Bass → Sopran)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Voller SATB-Chorklang</button>
-        <button class="btn-tool" data-open-warmup="true">▶ Modul „Singen“ öffnen</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Bereich „Singen“ öffnen</button>
       </div>
     </article>
   `;
@@ -250,12 +250,270 @@ registerRenderers("vocals", {
         <span class="k-ratio-chip">Just Intonation</span>
       </div>
       <h4>Why an A Cappella Choir Can Sound Purer Than a Piano</h4>
-      <p>Pianos are tuned in <strong>12-tone equal temperament</strong>: their Major 3rds sit about 14 cents sharp (nearly one-seventh of a half step) so all twelve keys remain usable. Singers aren’t locked to fixed frets or hammers.</p>
+      <p>Pianos are tuned in <strong>12-tone equal temperament</strong>: their Major 3rds sit about 14 cents sharp (nearly one-seventh of a semitone) so all twelve keys remain usable. Singers aren’t locked to fixed frets or hammers.</p>
       <p>Singing unaccompanied, good choral voices instinctively adjust into pure <strong>just-intonation frequency ratios</strong> (2:1 octave, 3:2 fifth, 5:4 major third). The moment a Major 3rd locks in with zero beating, shared overtones reinforce — and the whole chord suddenly blossoms fuller and brighter (“barbershop ring”).</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Build Voice by Voice (Bass → Sop)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Full SATB Choir Chord</button>
         <button class="btn-tool" data-open-warmup="true">▶ Open 5-Min Vocal Warmup</button>
+      </div>
+    </article>
+  `;
+},
+  nl: function renderVocalsReferenceHTML_NL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">De menselijke stem</span>
+        <span class="k-ratio-chip">Het eerste instrument</span>
+      </div>
+      <h4>Hoe de menselijke stem geluid maakt</h4>
+      <p>Je stem brengt drie mechanisch-akoestische systemen samen in één levend instrument. Anders dan bij een gitaar of fluit verandert haar “klankkast” in milliseconden van vorm — en vormt ze tegelijkertijd toonhoogte, volume, boventoonrijkdom en klinkers en medeklinkers.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. De krachtbron (adem &amp; ademsteun)</strong>
+          Bij het inademen daalt het <em>middenrif</em> soepel om longruimte te creëren. Tijdens het zingen regelen buik- en tussenribspieren een constante <em>subglottische luchtdruk</em> (“ademsteun”), in plaats van de keel dicht te knijpen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. De trillingsbron (strottenhoofd &amp; stembanden)</strong>
+          In het strottenhoofd spannen zich twee elastische <em>stembanden</em>. Langsstromende lucht trekt ze zachtjes dicht en duwt ze pulsgewijs open (100–1.000 keer per seconde door het <em>Bernoulli-effect</em>), wat een ruwe, boventoonrijke grondklank oplevert.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. De resonator (aanzetstuk &amp; formanten)</strong>
+          Je keel-, mond- en neusholte filteren die grondklank. Door tong, kaak, lippen en zachte gehemelte te verplaatsen verschuiven akoestische resonantiepieken die <em>formanten</em> heten — zo verandert een warme “Oe” in een heldere “Ie”.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. De zangersformant (~3.000 Hz)</strong>
+          Door het onderste deel van de keelholte te verwijden concentreren geschoolde klassieke zangers extra akoestische energie rond 2,8–3,2 kHz — precies waar het spectrum van een orkest inzakt — zodat één onversterkte operastem moeiteloos boven 80 instrumenten uitklinkt!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Koorakkoord op klinkers beluisteren</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registers &amp; technieken</span>
+        <span class="k-ratio-chip">Stemkleuren</span>
+      </div>
+      <h4>Stemregisters &amp; zangtechnieken</h4>
+      <p>Afhankelijk van welke spieren in het strottenhoofd actief zijn en of de volledige stembandmassa trilt of alleen de dunne buitenranden, verandert je stem compleet:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Borststem (modaal register, M1)</strong>
+          De volledige spiermassa van de stembanden trilt mee. Dit geeft een warme, stevige, boventoonrijke klank — ons natuurlijke spreekregister en de krachtige basis voor het lage en middengebied.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kopstem &amp; falset (M2)</strong>
+          De stembanden rekken zich uit en worden dunner, zodat vooral hun fijne buitenranden trillen. Dit levert een lichtere, fluitachtige, zwevende klank op (een vloeiende lyrische kopstem of een duidelijk luchtig <em>falset</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Gemengde stem (Mix / Voix mixte)</strong>
+          Slaat een soepele brug over de vocale <em>passaggio</em> (registerovergang). Een uitgebalanceerde spieractiviteit houdt het timbre verbonden van laag naar hoog zonder plotselinge overslag.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, musical, gospel)</strong>
+          Neemt de krachtige volheid van de borststem mee omhoog de hoogte in met energieke ademsteun en heldere klinkervorming — een directe, krachtige klank, meestal tot ongeveer D5–F5 (vrouwen) of A4–C5 (mannen).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          Een ontspannen, natuurlijke periodieke schommeling in toonhoogte en volume rond 5–7 Hz. Geeft warmte aan aangehouden noten en helpt een solostem helder los te komen in een ensemble.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; boventoonzang</strong>
+          Jazz-<em>scat</em> bootst blazerssolo’s na met ritmische lettergrepen (“shoo-be-doo”). Bij <em>boventoonzang (keelzang)</em> versterkt een nauwkeurige tongstand één enkele boventoon boven een grondtoon, zodat er twee tonen tegelijk klinken!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Koorzetting (SATB)</span>
+        <span class="k-ratio-chip">Stemgroepen &amp; stembereiken</span>
+      </div>
+      <h4>In het koor: SATB-stemgroepen &amp; stembereiken</h4>
+      <p>Gemengde koren wereldwijd volgen de <strong>SATB</strong>-indeling — van boven naar beneden genoemd naar de vier hoofdstemmen. Grote symfonische koren verdelen elke partij vaak verder in Divisi I (hoger) en II (lager), wat acht partijen oplevert: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sopraan (S) • Gebruikelijk bereik C4–C6</strong>
+          De hoogste vrouwen- of kinderstem. Draagt meestal de hoofdmelodie, de hoogste harmonieën en geeft akkoorden een kristalheldere glans.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • Gebruikelijk bereik F3–E5</strong>
+          De lagere vrouwenstem (of contratenorpartij). Zorgt voor warme middenstemmen (tertsen, septiemen, rijke voorhoudingen) die dicht onder de melodie aansluiten.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • Gebruikelijk bereik C3–A4</strong>
+          De hoge mannenstem (vaak genoteerd in de vioolsleutel, een octaaf lager klinkend!). Verbindt de boven- en onderstemmen met lyrische tegenmelodieën of stralende hoge tonen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bas (B) • Gebruikelijk bereik E2–E4</strong>
+          De diepste mannenstem en het akoestische fundament van het koor. De bassen leggen de harmonische grondtoon vast — zodra de bassen zuiver staan, valt de rest van het akkoord vanzelf op zijn plek.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosopraan, bariton &amp; contratenor</strong>
+          Drie belangrijke tussenstemmen: <em>mezzo</em> (A3–A5, rijke brug tussen sopraan en alt), <em>bariton</em> (G2–G4, de meest voorkomende mannentessituur) en <em>contratenor</em> (mannenaltbereik via geschoolde falset-/kopresonantie).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Andere ensemblevormen</strong>
+          <em>Vrouwen- en kinderkoren (SSAA)</em> en <em>mannenkoren (TTBB / barbershop)</em> stapelen stemmen in nauwe harmonieën vol boventoonklank. Moderne <em>a-capellagroepen</em> voegen vocale percussie (beatboxing) toe in plaats van een drumstel.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Bereik sopraan</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Bereik alt</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Bereik tenor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fundament bas</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonatie &amp; luisteren</span>
+        <span class="k-ratio-chip">Reine stemming</span>
+      </div>
+      <h4>Waarom een a-capellakoor zuiverder kan klinken dan een piano</h4>
+      <p>Piano’s zijn gestemd in de <strong>12-toons gelijkzwevende stemming</strong>: hun grote tertsen staan ongeveer 14 cent te hoog (bijna een zevende van een halve toon) zodat alle twaalf toonsoorten bruikbaar blijven. Zangers zitten niet vast aan vaste frets of hamers.</p>
+      <p>Onbegeleid passen goede koorstemmen zich intuïtief aan naar zuivere <strong>reine frequentieverhoudingen</strong> (2:1 rein octaaf, 3:2 reine kwint, 5:4 grote terts). Zodra een grote terts zonder zwevingen in elkaar klikt, versterken gedeelde boventonen elkaar — en bloeit het hele akkoord plotseling voller en helderder open (“barbershop ring”).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Stem voor stem opbouwen (bas → sop)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Volledig SATB-koorakkoord</button>
+        <button class="btn-tool" data-open-warmup="true">▶ 5-min. stemopwarming openen</button>
+      </div>
+    </article>
+  `;
+},
+  no: function renderVocalsReferenceHTML_NO() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Menneskestemmen</span>
+        <span class="k-ratio-chip">Det første instrumentet</span>
+      </div>
+      <h4>Hvordan menneskestemmen lager lyd</h4>
+      <p>Stemmen din samler tre mekanisk-akustiske systemer i ett levende instrument. I motsetning til en gitar eller fløyte endrer «resonanskassen» form på millisekunder – og former samtidig tonehøyde, volum, overtonerikdom samt vokaler og konsonanter.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Kraftkilden (pust &amp; pustestøtte)</strong>
+          Når du puster inn, senker <em>mellomgulvet</em> seg mykt for å gi plass til lungene. Under sang styrer mage- og ribbeinsmusklene et jevnt <em>subglottisk lufttrykk</em> («pustestøtte») i stedet for å klemme igjen halsen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Svingningskilden (strupehode &amp; stemmebånd)</strong>
+          Inni strupehodet spennes to elastiske <em>stemmebånd</em>. Luftstrømmen trekker dem mykt sammen og åpner dem i pulser (100–1 000 ganger i sekundet via <em>Bernoulli-effekten</em>), noe som skaper en rå, overtonerik grunnklang.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Resonatoren (ansatsrør &amp; formanter)</strong>
+          Svelg, munn- og nesehule filtrerer denne grunnklangen. Ved å flytte tunge, kjeve, lepper og bløt gane forskyves akustiske resonanstopper kalt <em>formanter</em> – slik blir en varm «O» til en lys «I».
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Sangerformanten (~3 000 Hz)</strong>
+          Ved å utvide nedre del av svelget samler skolerte klassiske sangere ekstra akustisk energi rundt 2,8–3,2 kHz – akkurat der et orkesters spekter faller – så én uforsterket operastemme bærer uanstrengt over 80 instrumenter!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Hør korakkord på vokaler</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registre &amp; teknikker</span>
+        <span class="k-ratio-chip">Stemmefarger</span>
+      </div>
+      <h4>Stemmeregistre &amp; sangteknikker</h4>
+      <p>Avhengig av hvilke muskler i strupehodet som jobber, og om hele stemmebåndsmassen svinger eller bare de tynne ytterkantene, forvandler stemmen seg fullstendig:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Bryststemme (modalt register, M1)</strong>
+          Hele muskelmassen i stemmebåndene svinger med. Det gir en varm, kraftfull, overtonerik klang – vårt naturlige taleregister og den stødige basen i dypt og midtre leie.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Hodestemme &amp; falsett (M2)</strong>
+          Stemmebåndene strekkes og blir tynnere, så mest de fine ytterkantene svinger. Det gir en lettere, fløyteaktig, svevende klang (en sammenhengende lyrisk hodestemme eller en tydelig luftig <em>falsett</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Blandingsstemme (Mix / Voix mixte)</strong>
+          Bygger en smidig bro over den vokale <em>passaggio</em> (registerovergangen). Balansert muskelbruk holder klangfargen sammenhengende fra bunn til topp uten brått knekk.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, musikal, gospel)</strong>
+          Tar med seg bryststemmens kraftfulle fylde opp i høyden med energisk pustestøtte og klar vokalforming – en direkte, sterk klang, vanligvis opp til rundt D5–F5 (kvinner) eller A4–C5 (menn).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          En avspent, naturlig periodisk svingning i tonehøyde og volum rundt 5–7 Hz. Gir varme til lange toner og hjelper en solostemme å skille seg klart ut i et ensemble.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; overtonesang</strong>
+          Jazz-<em>scat</em> etterligner blåsersoloer med rytmiske stavelser («shoo-be-doo»). I <em>overtonesang (strupesang)</em> forsterker en presis tungeposisjon én enkelt overtone over en grunntone, så to toner klinger samtidig!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Korsats (SATB)</span>
+        <span class="k-ratio-chip">Stemmegrupper &amp; stemmeomfang</span>
+      </div>
+      <h4>I koret: SATB-stemmegrupper &amp; stemmeomfang</h4>
+      <p>Blandede kor verden over følger <strong>SATB</strong>-inndelingen – oppkalt ovenfra og ned etter de fire hovedstemmene. Store symfoniske kor deler ofte hver stemme videre i Divisi I (høyere) og II (lavere), som gir åtte stemmer: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sopran (S) • Vanlig omfang C4–C6</strong>
+          Den lyseste kvinne- eller barnestemmen. Bærer oftest hovedmelodien, de øverste harmoniene og gir akkordene krystallklar glans.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • Vanlig omfang F3–E5</strong>
+          Den dypere kvinnestemmen (eller kontratenorstemme). Skaper varme mellomstemmer (terser, septimer, rike forholdninger) tett under melodien.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • Vanlig omfang C3–A4</strong>
+          Den lyse mannsstemmen (ofte notert i diskantnøkkel, klingende én oktav lavere!). Binder over- og understemmer sammen med lyriske motmelodier eller strålende høye toner.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bass (B) • Vanlig omfang E2–E4</strong>
+          Den dypeste mannsstemmen og det akustiske fundamentet i koret. Bassene legger den harmoniske grunntonen – når bassene sitter rent, faller resten av akkorden på plass av seg selv.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosopran, baryton &amp; kontratenor</strong>
+          Tre viktige mellomstemmer: <em>mezzo</em> (A3–A5, rik bro mellom sopran og alt), <em>baryton</em> (G2–G4, den vanligste mannsstemmen) og <em>kontratenor</em> (mannlig altleie med skolert falsett-/hoderesonans).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Andre ensembleformer</strong>
+          <em>Dame- og barnekor (SSAA)</em> og <em>mannskor (TTBB / barbershop)</em> stabler stemmer i tette harmonier fulle av overtoneklang. Moderne <em>a cappella-grupper</em> legger til vokalperkusjon (beatboxing) i stedet for trommesett.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Omfang sopran</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Omfang alt</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Omfang tenor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fundament bass</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonasjon &amp; lytting</span>
+        <span class="k-ratio-chip">Ren stemming</span>
+      </div>
+      <h4>Hvorfor et a cappella-kor kan låte renere enn et piano</h4>
+      <p>Pianoer er stemt i <strong>12-toners likesvevende stemming</strong>: de store tersene ligger omtrent 14 cent for høyt (nesten en sjuendedels halvtone) for at alle tolv tonearter skal fungere. Sangere er ikke låst til faste bånd eller hammere.</p>
+      <p>Uten akkompagnement tilpasser gode korstemmer seg intuitivt til rene <strong>naturstemte frekvensforhold</strong> (2:1 ren oktav, 3:2 ren kvint, 5:4 stor ters). Så snart en stor ters klikker på plass uten svevning, forsterker felles overtoner hverandre – og hele akkorden blomstrer plutselig fyldigere og klarere opp («barbershop ring»).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Bygg opp stemme for stemme (bass → sop)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Fullt SATB-korakkord</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Åpne 5-min. stemmeoppvarming</button>
       </div>
     </article>
   `;
@@ -268,7 +526,7 @@ registerRenderers("vocals", {
         <span class="k-ratio-chip">Le premier instrument</span>
       </div>
       <h4>Comment la voix humaine produit le son</h4>
-      <p>Votre voix réunit trois systèmes acoustiques complets au sein d’un seul instrument vivant. Contrairement à une guitare ou à une flûte, sa « caisse de résonance » se métamorphose en quelques millisecondes — sculptant hauteur, puissance, harmoniques, voyelles et consonnes à la fois.</p>
+      <p>Ta voix réunit trois systèmes acoustiques complets au sein d’un seul instrument vivant. Contrairement à une guitare ou à une flûte, sa « caisse de résonance » se métamorphose en quelques millisecondes — sculptant hauteur, puissance, harmoniques, voyelles et consonnes à la fois.</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -1064,7 +1322,7 @@ registerRenderers("vocals", {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ کورس کارڈ سنیں</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ کورس کورڈ سنیں</button>
       </div>
     </article>
 
@@ -1127,7 +1385,7 @@ registerRenderers("vocals", {
         </div>
         <div class="physics-fact-item">
           <strong>باس (B) • رینج E2–E4</strong>
-          سب سے گہری مردانہ آواز اور کورس کا صوتی لنگر۔ باس کارڈ کی جڑ قائم کرتا ہے — باس سُر میں جمتے ہی پورا کارڈ کھل اٹھتا ہے۔
+          سب سے گہری مردانہ آواز اور کورس کا صوتی لنگر۔ باس کورڈ کی جڑ قائم کرتا ہے — باس سُر میں جمتے ہی پورا کورڈ کھل اٹھتا ہے۔
         </div>
         <div class="physics-fact-item">
           <strong>میزو سوپرانو، بیریٹون اور کاؤنٹر ٹینر</strong>
@@ -1154,10 +1412,10 @@ registerRenderers("vocals", {
       </div>
       <h4>بغیر ساز کے کورس پیانو سے زیادہ خالص کیوں سنائی دے سکتا ہے</h4>
       <p>پیانو <strong>12-ٹون مساوی تقسیم</strong> پر ٹیون ہوتے ہیں: ان کے میجر تھرڈز تقریباً 14 سینٹ تیز ہوتے ہیں تاکہ بارہوں کلیدیں بج سکیں۔ گلوکار مقررہ فریٹس یا ہتھوڑیوں کے پابند نہیں ہوتے۔</p>
-      <p>اکیلے گاتے وقت اچھا کورس فطری طور پر خالص <strong>فریکوئنسی نسبتوں</strong> (2:1 آکٹیو، 3:2 ففتھ، 5:4 میجر تھرڈ) پر آ کر ٹکتا ہے — صفر دھڑکن کے ساتھ تمام اوورٹونز جڑتے ہیں اور کارڈ یکدم روشن ہو اٹھتا ہے!</p>
+      <p>اکیلے گاتے وقت اچھا کورس فطری طور پر خالص <strong>فریکوئنسی نسبتوں</strong> (2:1 آکٹیو، 3:2 ففتھ، 5:4 میجر تھرڈ) پر آ کر ٹکتا ہے — صفر دھڑکن کے ساتھ تمام اوورٹونز جڑتے ہیں اور کورڈ یکدم روشن ہو اٹھتا ہے!</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ ایک ایک آواز جوڑیں (باس ← سوپ)</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ مکمل SATB کورس کارڈ</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ مکمل SATB کورس کورڈ</button>
         <button class="btn-tool" data-open-warmup="true">▶ 5 منٹ ووکل وارم اپ کھولیں</button>
       </div>
     </article>
@@ -1288,6 +1546,232 @@ registerRenderers("vocals", {
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ بناء صوتاً تلو الآخر (باص → سوبرانو)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ تآلف كورال SATB كامل</button>
         <button class="btn-tool" data-open-warmup="true">▶ افتح إحماء الصوت لـ 5 دقائق</button>
+      </div>
+    </article>
+  `;
+},
+  sv: function renderVocalsReferenceHTML_SV() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Människans röst</span>
+        <span class="k-ratio-chip">Det första instrumentet</span>
+      </div>
+      <h4>Hur fungerar människans röst?</h4>
+      <p>Rösten förenar tre mekaniskt-akustiska system i en enda kropp. Till skillnad från en gitarr eller flöjt är ”lådan” böjlig: på några millisekunder kan vi ändra tonhöjd, ljudstyrka, övertonshalt och språkljud (vokaler och konsonanter) samtidigt.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Motorn (andning &amp; stöd)</strong> När du andas in sänks <em>mellangärdet</em> och skapar plats i lungorna. När du sjunger doserar magmusklerna och musklerna mellan revbenen det <em>subglottiska lufttrycket</em> (”stödet”) i stället för att snöra ihop halsen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Tongeneratorn (struphuvudet &amp; glottis)</strong> I struphuvudet spänns de två <em>stämläpparna</em>. Lufttrycket underifrån pressar isär dem, och deras spänning och <em>Bernoullieffekten</em> sluter dem igen (100–1000 gånger per sekund). Då uppstår en övertonsrik råsignal.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Resonatorn (ansatsröret &amp; formanter)</strong> Svalg, mun- och näshåla filtrerar råsignalen. Med tunga, käke, läppar och mjuka gommen flyttar vi <em>formanter</em> (resonanstoppar). Så skiljer vi ett mörkt ”O” från ett ljust ”I”.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Sångarformanten (~3 000 Hz)</strong> Genom att vidga nedre svalget samlar skolade klassiska röster energi kring 2,8–3,2 kHz. Eftersom en orkester är svagare i det området tränger en operasolist igenom 80 instrument helt utan förstärkning!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Hör vokalklang som ackord</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Register &amp; tekniker</span>
+        <span class="k-ratio-chip">Klangfärger</span>
+      </div>
+      <h4>Röstregister &amp; sångtekniker</h4>
+      <p>Röstens karaktär förändras i grunden beroende på vilka muskler som spänner stämläpparna och hur mycket, och på om hela muskelmassan svänger eller bara de fina slemhinnekanterna:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Bröströst (modalregister, M1)</strong> Hela stämläpparnas massa svänger med. Resultatet är en varm, jordad och övertonsrik klang. Det är vår vanliga talröst och kraftbasen i låga och mellersta lägen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Huvudröst &amp; falsett (M2)</strong> Stämläpparna sträcks ut och blir tunnare, och det är främst de fina kanterna som svänger. Låter lättare, svävande och flöjtlikt (hos män avgränsat som <em>falsett</em>, hos kvinnor sömlöst som lyrisk huvudröst).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mixröst (mix / voix mixte)</strong> Överbryggar <em>passaggiot</em> (skarven mellan bröst- och huvudregister). Med balanserad muskelspänning låter övergången stabil rakt igenom, utan att rösten plötsligt slår över.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, musikal, gospel)</strong> Bröströstens dominans förlängd upp i högre lägen, med kraftigt bålstöd och anpassade vokaler. Starkt, direkt och fullt av närvaro, oftast upp till ungefär d²–f² (kvinnor) respektive a¹–c² (män).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong> En naturlig, regelbunden variation i frekvens och ljudstyrka på ungefär 5–7 Hz när strupen är avspänd. Ger långa toner värme och gör det lättare att höra en röst i ensemblen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; övertonssång</strong> <em>Scat</em> (jazz) härmar blåssolon med rytmiska stavelser (”shoo-be-doo”). I <em>övertonssång</em> formar munhålan så skarpa resonanser över en låg grundton att övertoner hörs som en andra, visslande melodi!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Körsats (SATB)</span>
+        <span class="k-ratio-chip">Stämmor &amp; uppbyggnad</span>
+      </div>
+      <h4>Så delas en kör upp: SATB &amp; röstlägen</h4>
+      <p>Standarden för blandade körer världen över heter <strong>SATB</strong>, efter de fyra huvudstämmorna uppifrån och ner. I större körer delas var och en av grupperna ofta upp i I (högre/ljusare) och II (lägre/mörkare) (åttastämmigt: <em>SSAATTBB</em>).</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sopran (S) • omfång cirka c¹–c³</strong> Den högsta kvinno- eller gossrösten. Bär oftast huvudmelodin, leder överstämmorna och ger ackordet strålglans.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • omfång cirka f–e²</strong> Den låga kvinnorösten (eller låg gossröst/kontratenor). Ger det harmoniska hjärtat (terser, septimor, skavande förhållningar) och tätar klangen under sopranen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • omfång cirka c–a¹</strong> Den höga mansrösten (klingar en oktav lägre än den ofta noteras i G-klav!). Binder ihop mans- och kvinnoregistren och sjunger lyriska motmelodier eller strålande topptoner.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bas (B) • omfång cirka E–e¹</strong> Den lägsta mansrösten och körens akustiska fundament. Basen anger den harmoniska grundtonen. Intonerar basen rent faller alla andra stämmor på plats ovanför.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosopran, baryton &amp; kontratenor</strong> Tre viktiga mellanlägen: <em>mezzosopran</em> (a–a², varm, mellan sopran och alt), <em>baryton</em> (G–g¹, den vanligaste mansrösten, mellan tenor och bas) och <em>kontratenor</em> (manlig altröst med tränad falsett).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Andra körtyper</strong> <em>Damkör (SSAA)</em> och <em>manskör (TTBB / barbershop)</em> använder tätare lägen där övertonerna smälter ihop extra mycket. I modern <em>a cappella-pop</em> ersätter en röst med vocal percussion (beatbox) trummorna.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Sopranläge</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Altläge</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Tenorläge</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Basfundament</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonation &amp; lyssnande</span>
+        <span class="k-ratio-chip">Ren stämning</span>
+      </div>
+      <h4>Varför en a cappella-kör låter renare än ett piano</h4>
+      <p>Ett piano är stämt i <strong>liksvävande temperatur</strong>: de stora terserna klingar ungefär 14 cent (omkring en sjundedels halvton) för högt, så att man kan spela i alla tolv tonarter. Men sångare är inte bundna till fasta tangenter.</p>
+      <p>När en kör sjunger utan instrument anpassar sig rösterna av sig själva till de fysikaliskt <strong>rena frekvensförhållandena</strong> (oktav 2:1, kvint 3:2, stor ters 5:4). Så fort en ters sjungs verkligt ren och utan svävningar förstärker de gemensamma övertonerna varandra, och kören låter plötsligt lugnare, fylligare och mer strålande.</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Bygg stämmorna (bas → sopran)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Full SATB-körklang</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Öppna avsnittet ”Sång”</button>
+      </div>
+    </article>
+  `;
+},
+  el: function renderVocalsReferenceHTML_EL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Η ανθρώπινη φωνή</span>
+        <span class="k-ratio-chip">Το πρώτο όργανο</span>
+      </div>
+      <h4>Πώς βγάζει ήχο η ανθρώπινη φωνή</h4>
+      <p>Η φωνή σου έχει τρία μηχανικά και ακουστικά συστήματα μέσα σε ένα ζωντανό όργανο. Σε αντίθεση με την κιθάρα ή το φλάουτο, το «σώμα» της αλλάζει σχήμα σε χιλιοστά του δευτερολέπτου και πλάθει μαζί ύψος, ένταση, αρμονικούς, φωνήεντα και σύμφωνα.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Η πηγή ενέργειας (αναπνοή και στήριξη)</strong> Στην εισπνοή το <em>διάφραγμα</em> κατεβαίνει ομαλά και ανοίγει χώρο στους πνεύμονες. Όταν τραγουδάς, οι μύες της κοιλιάς και των πλευρών ρυθμίζουν σταθερά την <em>υπογλωττιδική πίεση</em> («στήριξη»), χωρίς να σφίγγει ο λαιμός.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Η πηγή του ήχου (λάρυγγας και φωνητικές χορδές)</strong> Μέσα στον λάρυγγα βρίσκονται δύο ελαστικές <em>φωνητικές χορδές</em>. Ο αέρας που περνά τις κλείνει απαλά και τις ανοίγει (100–1.000 φορές το δευτερόλεπτο, με το <em>φαινόμενο Bernoulli</em>). Έτσι γεννιέται ένα ακατέργαστο βούισμα γεμάτο αρμονικούς.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Το αντηχείο (φωνητικός σωλήνας και formants)</strong> Λαιμός, στόμα και ρινική κοιλότητα φιλτράρουν αυτό το βούισμα. Με τη γλώσσα, το σαγόνι, τα χείλη και τη μαλακή υπερώα μετακινείς τις κορυφές της αντήχησης, τα <em>formants</em>. Έτσι ένα ζεστό «ου» γίνεται φωτεινό «ι».
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Το formant του τραγουδιστή (~3.000 Hz)</strong> Όταν ανοίγει ο κάτω φάρυγγας, οι εκπαιδευμένες κλασικές φωνές συγκεντρώνουν επιπλέον ενέργεια γύρω στα 2,8–3,2 kHz. Εκεί ακριβώς το φάσμα της ορχήστρας έχει κενό. Έτσι μία φωνή όπερας ακούγεται χωρίς μικρόφωνο πάνω από 80 όργανα!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Άκου συγχορδία χορωδίας σε φωνήεν</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Φωνητικές περιοχές και τεχνικές</span>
+        <span class="k-ratio-chip">Χρώματα της φωνής</span>
+      </div>
+      <h4>Φωνητικές περιοχές και τεχνικές τραγουδιού</h4>
+      <p>Ανάλογα με το ποιοι μύες του λάρυγγα δουλεύουν και αν πάλλονται ολόκληρες οι φωνητικές χορδές ή μόνο οι λεπτές άκρες τους, η φωνή σου αλλάζει εντελώς:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Φωνή στήθους (modal, M1)</strong> Οι φωνητικές χορδές πάλλονται με όλη τους τη μάζα. Ο ήχος είναι ζεστός, γειωμένος και γεμάτος αρμονικούς, η φυσική περιοχή της ομιλίας και η βάση για τα χαμηλά και τα μεσαία.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Φωνή κεφαλιού και φαλτσέτο (M2)</strong> Οι φωνητικές χορδές μακραίνουν και λεπταίνουν, ώστε πάλλονται κυρίως οι λεπτές άκρες τους. Ο ήχος γίνεται πιο ελαφρύς, αιωρούμενος, σαν φλάουτο (λυρική φωνή κεφαλιού ή αέρινο <em>φαλτσέτο</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Μεικτή φωνή (mix / voix mixte)</strong> Γεφυρώνει ομαλά το <em>passaggio</em> (το σημείο αλλαγής περιοχής). Οι μύες ισορροπούν και το ηχόχρωμα μένει ενωμένο από χαμηλά ως ψηλά, χωρίς απότομο σπάσιμο.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (ποπ, μιούζικαλ, γκόσπελ)</strong> Μεταφέρει τη δύναμη της φωνής στήθους στα ψηλά, με γερή στήριξη και φωτεινά φωνήεντα. Τολμηρός, άμεσος ήχος, συνήθως περίπου ως Ρε5–Φα5 (γυναίκες) ή Λα4–Ντο5 (άνδρες).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Βιμπράτο</strong> Μια χαλαρή, φυσική ταλάντωση στο ύψος και στην ένταση, γύρω στα 5–7 Hz. Δίνει ζεστασιά στις κρατημένες νότες και βοηθά τη σόλο φωνή να ξεχωρίζει μέσα στο σύνολο.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat και αρμονικό τραγούδι</strong> Το <em>scat</em> της τζαζ μιμείται σόλο πνευστών με ρυθμικές συλλαβές («σου-μπι-ντου»). Στο <em>αρμονικό (λαρυγγικό) τραγούδι</em> η γλώσσα δυναμώνει έναν μόνο αρμονικό πάνω από έναν ισοκράτη, ώσπου ακούγονται δύο νότες μαζί!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Χορωδιακή γραφή (SATB)</span>
+        <span class="k-ratio-chip">Φωνές και εκτάσεις</span>
+      </div>
+      <h4>Μέσα στη χορωδία: SATB και φωνητικές εκτάσεις</h4>
+      <p>Οι μεικτές χορωδίες σε όλο τον κόσμο ακολουθούν το σχήμα <strong>SATB</strong>, από πάνω προς τα κάτω, με τις τέσσερις βασικές φωνές. Οι μεγάλες συμφωνικές χορωδίες χωρίζουν συχνά κάθε φωνή σε divisi I (πιο ψηλά) και II (πιο χαμηλά), δηλαδή σε οκτώ φωνές: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Σοπράνο (S) • Τυπική έκταση Ντο4–Ντο6</strong> Η πιο ψηλή γυναικεία ή παιδική φωνή. Κρατά συνήθως την κύρια μελωδία, τις πάνω νότες της αρμονίας και την κρυστάλλινη λάμψη πάνω από τις συγχορδίες.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Άλτο (A) • Τυπική έκταση Φα3–Μι5</strong> Η χαμηλότερη γυναικεία ή παιδική φωνή (ή κόντρα τενόρος). Δίνει ζεστασιά στο εσωτερικό της συγχορδίας (τρίτες, εβδόμες, πλούσιες καθυστερήσεις), λίγο κάτω από τη μελωδία.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Τενόρος (T) • Τυπική έκταση Ντο3–Λα4</strong> Η ψηλή ανδρική φωνή (συχνά γράφεται στο κλειδί του σολ και ηχεί μία οκτάβα πιο χαμηλά!). Ενώνει το πάνω με το κάτω μισό με λυρικές δεύτερες γραμμές ή λαμπερές ψηλές νότες.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Μπάσος (B) • Τυπική έκταση Μι2–Μι4</strong> Η πιο βαθιά ανδρική φωνή και ακουστική άγκυρα της χορωδίας. Ορίζει τη θεμέλιο. Όταν οι μπάσοι κλειδώνουν στον τόνο, όλη η συγχορδία μπαίνει στη θέση της.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Μέτζο σοπράνο, βαρύτονος και κόντρα τενόρος</strong> Τρεις σημαντικές ενδιάμεσες φωνές: η <em>μέτζο</em> (Λα3–Λα5, πλούσια γέφυρα ανάμεσα σε σοπράνο και άλτο), ο <em>βαρύτονος</em> (Σολ2–Σολ4, η πιο συχνή ανδρική φωνή) και ο <em>κόντρα τενόρος</em> (ανδρική φωνή στην έκταση του άλτο, με καλλιεργημένο φαλτσέτο ή φωνή κεφαλιού).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Άλλα σύνολα</strong> Οι <em>γυναικείες και παιδικές χορωδίες (SSAA)</em> και οι <em>ανδρικές χορωδίες (TTBB / barbershop)</em> φέρνουν τις φωνές σε κλειστές αρμονίες που λάμπουν. Τα σύγχρονα <em>a cappella</em> σύνολα βάζουν φωνητικά κρουστά (beatbox) στη θέση των ντραμς.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Έκταση σοπράνο</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Έκταση άλτο</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Έκταση τενόρου</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Θεμέλιο του μπάσου</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Τονική ακρίβεια και ακρόαση</span>
+        <span class="k-ratio-chip">Φυσικό κούρδισμα</span>
+      </div>
+      <h4>Γιατί μια χορωδία a cappella μπορεί να ακούγεται πιο καθαρή από πιάνο</h4>
+      <p>Τα πιάνα κουρδίζονται <strong>ισοσυγκερασμένα σε 12 ημιτόνια</strong>: οι μεγάλες τρίτες τους είναι περίπου 14 σεντς πιο ψηλές (σχεδόν το ένα έβδομο του ημιτονίου), ώστε να παίζονται όλες οι τονικότητες. Οι φωνές δεν δένονται με σταθερά τάστα ή πλήκτρα.</p>
+      <p>Χωρίς συνοδεία, οι καλές χορωδιακές φωνές προσαρμόζονται ενστικτωδώς στις <strong>αναλογίες του φυσικού κουρδίσματος</strong> (οκτάβα 2:1, πέμπτη 3:2, μεγάλη τρίτη 5:4). Μόλις μια μεγάλη τρίτη κλειδώσει χωρίς διακρότημα, οι κοινοί αρμονικοί δυναμώνουν ο ένας τον άλλο και όλη η συγχορδία ανθίζει ξαφνικά πιο γεμάτη και πιο φωτεινή («barbershop ring»).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Χτίσιμο φωνή φωνή (μπάσος → σοπράνο)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Πλήρης συγχορδία χορωδίας SATB</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Άνοιγμα ζεστάματος φωνής 5 λεπτών</button>
       </div>
     </article>
   `;

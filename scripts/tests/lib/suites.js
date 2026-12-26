@@ -24,7 +24,7 @@ const SUITES = {
     files: ["css/*.css", "index.html"]
   },
   "guards-i18n": {
-    title: "i18n-Platzhalter, Template-Reste & Typografie (10 Sprachen)",
+    title: "i18n-Platzhalter, Template-Reste & Typografie (12 Sprachen)",
     files: ["i18n.js", "i18n/*.js", "legal.js"]
   },
   "guards-knowledge": {
@@ -133,6 +133,10 @@ const SUITES = {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
     files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js"]
   },
+  "note-names": {
+    title: "Tonnamen: richtiger Stammton in Intervallen, Akkorden, Leitern, Melodien, Werkzeugen und Rückschau",
+    files: ["js/music-utils.js", "js/generators.js", "js/midi-play.js", "js/freeplay.js", "js/fretboard.js", "js/piano-guide.js", "js/exercises.js", "js/exam.js", "js/interval-help.js"]
+  },
   "cadence": {
     title: "Kadenzen: Schlussarten, Umkehrungen & Funktionssymbole",
     files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
@@ -144,6 +148,10 @@ const SUITES = {
   "homework": {
     title: "Hausaufgaben- & Mix-Links, QR-Code",
     files: ["js/homework.js"]
+  },
+  "settings-share": {
+    title: "Einstellungen teilen, übernehmen & Link einfügen",
+    files: ["js/settings-share.js", "js/homework.js", "js/onboarding.js", "js/explorer.js"]
   },
   "explorer": {
     title: "Entdecker-Modus & Eltern-PIN",
@@ -187,7 +195,7 @@ const SUITES = {
   },
   "layout": {
     title: "Feste Übungshöhe (fitExerciseLayout) & Querformat",
-    files: ["js/exercise-stage.js", "manifest.webmanifest"]
+    files: ["js/exercise-stage.js", "js/glass-controls.js", "manifest.webmanifest"]
   },
   "navigation": {
     title: "Routing, Modals, Popovers, Zurück & Hintergrund-Stopp",
@@ -203,13 +211,18 @@ const SUITES = {
     title: "Profil, Sicherung, Migrationen & Speicherfehler",
     files: ["js/profile.js", "js/catalogs.js", "js/hearing-comparison-storage.js", "js/state.js"]
   },
+  "practice-stats": {
+    title: "Freiwillige Übungsstatistik: Entscheidung, Sperre, Löschen, Import & Reset",
+    files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/themes-mascot.js",
+      "js/onboarding.js", "js/reminders.js", "js/daily-round.js", "js/categories.js"]
+  },
   "achievements": {
     title: "Meilensteine, Titel & Bonus-Themes",
     files: ["js/achievements.js", "i18n/achievements.js", "dev/lauscher-dev-profile.json"]
   },
   "themes": {
     title: "Themes, Hell/Dunkel & eigene Farben",
-    files: ["js/themes-mascot.js", "js/state.js", "js/profile.js", "index.html"]
+    files: ["js/themes-mascot.js", "js/state.js", "js/profile.js", "index.html", "css/color-vision.css"]
   },
   "reminders": {
     title: "Lokale Übe-Erinnerungen",
@@ -243,6 +256,50 @@ const SUITES = {
       "js/drone.js", "js/transpose.js", "js/piano-guide.js", "js/fretboard.js", "js/freeplay.js",
       "js/metronome.js", "js/capo.js", "js/nashville.js", "js/tempo-display.js", "js/rhythm-wheel.js"
     ]
+  },
+  "tab-read": {
+    title: "Tabs lesen – Griffstellen, Reihe, Auswertung, Fehler-Wiederholung und Einbindung",
+    files: ["js/tab-read.js", "js/tablature.js", "js/catalogs.js", "js/notation.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
+  "tab-ear": {
+    title: "Tab nach Gehör – Phrasen, falsche Antworten, Auswertung, Hörpaar und Einbindung",
+    files: ["js/tab-ear.js", "js/tab-phrases.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
+  "tab-bass": {
+    title: "Bass im Tab – Auswahl, vier Saiten, Bassphrasen, Klang, Fehlergedächtnis, Links und Mixe",
+    files: ["js/tab-read.js", "js/tab-ear.js", "js/tab-phrases.js", "js/tablature.js", "js/catalogs.js", "js/homework.js", "js/practice-mix.js", "js/categories-notation.js", "js/state.js"]
+  },
+  "piano-comping": {
+    title: "Artikel „Klavier: vom Akkordblatt zum Song“ – Griffe, Muster, Bilder, Hörknöpfe und Wiedergabe",
+    files: ["js/piano-comping.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge.js", "knowledge/articles/24-piano-comping.js"]
+  },
+  "tab-path": {
+    title: "Artikel „Stimmt dieser Tab?“, Lernpfad „Tabs lesen lernen“ und Wege zu Griffbrett und Wissen – Beispiele, Schritte, Instrument, Grenzen",
+    files: ["js/learning-paths.js", "js/tablature.js", "js/tab-phrases.js", "js/catalogs.js", "js/practice-mix.js", "js/categories-notation.js", "js/fretboard.js", "js/knowledge-ui.js", "knowledge.js", "knowledge/articles/23-tablature.js"]
+  },
+  "tab-symbols": {
+    title: "Spielzeichen – Katalog, Antworten ohne zweite Lösung, Texte ohne Verrat, Auswertung und Einbindung",
+    files: ["js/tab-symbols.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
+  "tab-chords": {
+    title: "Akkorde im Tab – Griffe, genau eine richtige Antwort, Texte ohne Verrat, Auswertung, Hörpaar und Einbindung",
+    files: ["js/tab-chords.js", "js/tablature.js", "js/fretboard.js", "js/catalogs.js", "js/playback.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
+  "tab-place": {
+    title: "Griffe setzen – Töne, Regel für eigene Griffe, Texte ohne Verrat, Auswertung, Griffbrett-Baustein und Einbindung",
+    files: ["js/tab-place.js", "js/tab-input.js", "js/tab-chords.js", "js/tablature.js", "js/fretboard.js", "js/catalogs.js", "js/playback.js", "js/homework.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
+  "tab-dictation": {
+    title: "Tab-Diktat – Ausschnitt, gleiche Töne auf anderen Saiten, Eingabe, Texte ohne Verrat, Auswertung, Tab in der Bühne und Einbindung",
+    files: ["js/tab-dictation.js", "js/tab-input.js", "js/tab-phrases.js", "js/tab-chords.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/homework.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+  },
+  "tablature": {
+    title: "Tabulatur (Tab-Bild, Vorlesetext, Tab im Griffbrett)",
+    files: ["js/tablature.js", "css/tablature.css", "js/fretboard.js"]
+  },
+  "tab-techniques": {
+    title: "Technik-Klänge im Tab – Tonhöhenverlauf, gebundene Töne, Bending, Vibrato, gedämpfte Klänge",
+    files: ["audio.js", "js/tablature.js", "js/tab-phrases.js"]
   },
   "warmup": {
     title: "Einsingen",

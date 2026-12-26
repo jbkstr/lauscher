@@ -11,7 +11,6 @@
 // Stopp-Funktionen, die bewusst NICHT im Hintergrund-Stopp hängen (mit Begründung)
 const BACKGROUND_STOP_ALLOWLIST = new Map([
   ["stopWaveAnimation", "reine Canvas-Animation im Wissen; der Wellen-Ton läuft über audioEngine und endet mit stopPlayback()"],
-  ["stopFretboardStringVibrations", "reine Saiten-Animation; Klang endet über stopFretboardSession/stopPlayback"],
   ["stopWarmupSirenAnimation", "reine Animation; Einsingen pausiert über pauseWarmupSession"],
   ["stopWarmupBreathPhaseTimer", "Atem-Anzeige; Einsingen pausiert über pauseWarmupSession"],
   ["stopBreakReminderTicker", "Pausen-Erinnerung ohne Klang"],
@@ -33,25 +32,26 @@ const UTC_DAY_ALLOWLIST = new Map([
 // Generierte/externe Dateien, die keine eigene Suite brauchen (ihre Quellen sind abgedeckt)
 const COVERAGE_EXEMPT = [/^samples\//];
 
-// Bestandsmodi vor Einführung der verbindlichen registerExerciseMode()-Architektur.
-// Neue Modi in EXERCISE_MODE_REGISTRY gehören NICHT hier hinein, sondern registrieren mindestens
-// generate, play & tutorialGroup über registerExerciseMode() in ihrer eigenen Datei.
-const LEGACY_UNREGISTERED_MODES = new Set([
-  "cadence", "cadence-minor", "cadence-endings", "cadence-endings-minor",
-  "interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone",
-  "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion",
-  "solfege", "melody", "rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove",
-  "prod-tone", "prod-eq-noise", "modes-scale", "modes-char", "modes-cadence",
-  "notation-treble", "notation-bass", "notation-alto", "notation-tenor",
-  "notation-key-id", "notation-scales", "notation-meter", "notation-mixed", "notation-grand",
-  "notation-interval-melodic", "notation-interval-harmonic", "notation-interval-mixed",
-  "notation-build-melodic", "notation-build-harmonic", "notation-build-mixed",
-  "notation-chord-build", "notation-chords", "notation-symbols",
-  "sing-interval", "sing-degree", "midi-interval", "midi-chord", "midi-scale", "interval-custom"
+// Alle Übungsmodi in EXERCISE_MODE_REGISTRY sind inzwischen per registerExerciseMode() registriert.
+// Diese Menge bleibt dauerhaft leer; neue Modi dürfen nicht hier eingetragen werden.
+const LEGACY_UNREGISTERED_MODES = new Set([]);
+
+// Bewusst erlaubte direkte ensureAudioReady()-Aufrufe ohne ensureAudioReadyFor() (z. B. globale Regler
+// ohne Ansicht/Aufgabe oder eigene interne Token-Wachen). Neue Abspiel-Handler nutzen ensureAudioReadyFor().
+const RAW_ENSURE_AUDIO_ALLOWLIST = new Map([
+  ["app.js", "Master-Lautstärke, Mute und Mixer-Slider/Presets wirken global unabhängig von Ansicht und Aufgabe"],
+  ["js/playback.js", "Definiert ensureAudioReady(), ensureAudioReadyFor() sowie prepareAudioNonBlocking() und eigene Token-Helfer"],
+  ["js/pitch-capture.js", "Eigener startGen-Abbruchwächter beim Mikrofonstart"],
+  ["js/warmup.js", "Eigene Warmup-Sitzungs-Wachen (_warmup.sessionGen)"],
+  ["js/metronome.js", "Eigene Metronom-Start-Wache"],
+  ["js/rhythm-wheel.js", "Eigene Rhythmusrad-Token-Wache"],
+  ["js/tutorial.js", "Eigene Tutorial-Token-Wache"],
+  ["js/musical-encore.js", "Eigene Zugaben-Sitzungs-Wache"],
+  ["js/exercise-notation.js", "Eigene Noten-Demo-Token-Wache"],
 ]);
 
 module.exports = (t) => {
-  const { assert, fs, path, ROOT, getLex } = t;
+  const { assert, sb, fs, path, ROOT, getLex } = t;
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
   const html = read("index.html");
 
@@ -270,11 +270,93 @@ module.exports = (t) => {
       [],
       `Neue Übungsmodi müssen per registerExerciseMode() registriert werden (js/catalogs.js):\n${missing.join("\n")}`
     );
+    assert.strictEqual(LEGACY_UNREGISTERED_MODES.size, 0, "LEGACY_UNREGISTERED_MODES muss dauerhaft leer bleiben");
     assert.deepStrictEqual(
       staleLegacy,
       [],
       `veraltete Einträge in LEGACY_UNREGISTERED_MODES (bereits entkoppelt/entfernt): ${staleLegacy.join(", ")}`
     );
   });
-};
 
+  t.test("Audio-Wartefenster: neue Klick-/Abspielpfade nutzen ensureAudioReadyFor() statt rohem ensureAudioReady()", { tier: "fast", isolate: false }, () => {
+    const files = ["app.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`)];
+    const unexpected = [];
+    const usedAllow = new Set();
+    for (const rel of files) {
+      const lines = read(rel).split("\n");
+      let hasRaw = false;
+      lines.forEach((line, i) => {
+        if (/^\s*(?:\/\/|\*)/.test(line)) return;
+        if (/\bensureAudioReady\s*\(/.test(line) && !/function\s+ensureAudioReady\s*\(/.test(line)) {
+          hasRaw = true;
+          if (!RAW_ENSURE_AUDIO_ALLOWLIST.has(rel)) {
+            unexpected.push(`${rel}:${i + 1}: ${line.trim()}`);
+          }
+        }
+      });
+      if (hasRaw && RAW_ENSURE_AUDIO_ALLOWLIST.has(rel)) usedAllow.add(rel);
+    }
+    assert.deepStrictEqual(
+      unexpected,
+      [],
+      `Direktes ensureAudioReady() außerhalb der Allowlist – ensureAudioReadyFor() verwenden (B-08/B-10):\n${unexpected.join("\n")}`
+    );
+    const stale = [...RAW_ENSURE_AUDIO_ALLOWLIST.keys()].filter(k => !usedAllow.has(k));
+    assert.deepStrictEqual(stale, [], `Veraltete Einträge in RAW_ENSURE_AUDIO_ALLOWLIST: ${stale.join(", ")}`);
+  });
+
+  t.test("Rechtstexte passen zum Code: Singübungen, Ko-fi-Schalter, Menünamen, keine Platzhalter", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const singModes = Object.keys(getLex("SING_MATCH_MODE_CATALOG"));
+    assert.ok(singModes.includes("sing-voice"));
+    for (const lang of ["de", "en"]) {
+      state.settings.language = lang;
+      const privacy = sb.getLegalDocument("privacy", lang).html;
+      const terms = sb.getLegalDocument("terms", lang).html;
+      for (const mode of singModes) {
+        const title = sb.getSingMatchModeTitle(mode);
+        assert.ok(privacy.split(title).length > 2, `${lang}: „${title}“ fehlt beim Mikrofon (Kurzfassung oder Abschnitt 3)`);
+      }
+      for (const [name, html] of [["privacy", privacy], ["terms", terms]]) {
+        assert.strictEqual(html.includes("Ko-fi"), getLex("ABOUT_SUPPORT_ENABLED"), `${lang} ${name}: Ko-fi nur beschreiben, solange der Link sichtbar ist`);
+        assert.ok(!/\[[^\]<]+\]/.test(html), `${lang} ${name}: Platzhalter in eckigen Klammern`);
+      }
+      for (const key of ["space.backupTitle", "space.exportBtn", "space.resetBtn", "settings.appResetHeading"]) {
+        assert.ok(privacy.includes(sb.getStaticI18nText(key).replace("&", "&amp;")), `${lang}: Menüname ${key} stimmt nicht mehr`);
+      }
+      for (const key of ["space.backupTitle", "space.exportBtn", "space.resetBtn", "settings.appResetHeading"]) {
+        assert.ok(terms.includes(sb.getStaticI18nText(key).replace("&", "&amp;")), `${lang}: Menüname ${key} in den Nutzungsbedingungen stimmt nicht mehr`);
+      }
+      assert.ok(!/gesetzlich zulässig|permitted by law|Mit der Nutzung|By using/i.test(terms), `${lang}: unwirksame Klausel in den Nutzungsbedingungen (pauschaler Haftungsausschluss oder unterstellte Zustimmung)`);
+      const micCloseSec = getLex("SING_MATCH_CONFIG").idleMicCloseMs / 1000;
+      assert.ok(privacy.includes(`${micCloseSec} ${lang === "de" ? "Sekunden" : "seconds"}`), `${lang}: Zeitlimit des Mikrofons in den Singübungen (${micCloseSec} s) fehlt`);
+      assert.ok(!/alle Daten bleiben|everything stays/i.test(sb.getStaticI18nText("about.helpLocalDesc")), `${lang}: Hilfetext verspricht mehr als die Datenschutzerklärung`);
+    }
+  });
+
+  t.test("Anbieterangaben ohne JavaScript entsprechen dem Impressum", { tier: "fast" }, () => {
+    const address = sb.getLegalDocument("imprint", "de").html.match(/<p>(Jens Strauch<br>[^\n]*?)<\/p>/)[1];
+    const mail = getLex("LAUSCHER_CONTACT_EMAIL");
+    for (const page of ["imprint.html", "privacy.html"]) {
+      const noscript = fs.readFileSync(path.join(ROOT, page), "utf8").match(/<noscript>[\s\S]*?<\/noscript>/)[0];
+      assert.ok(noscript.includes(address), `${page}: Anschrift weicht vom Impressum ab`);
+      assert.ok(noscript.includes(`mailto:${mail}`), `${page}: Kontaktadresse fehlt`);
+    }
+  });
+
+  t.test("Entwurfs-Hinweis der Rechtstexte gilt je Dokument", { tier: "fast" }, () => {
+    const drafts = getLex("LAUSCHER_LEGAL_DRAFT");
+    for (const kind of ["imprint", "privacy", "terms"]) {
+      const before = drafts[kind];
+      try {
+        for (const value of [true, false]) {
+          drafts[kind] = value;
+          for (const lang of ["de", "en"]) assert.strictEqual(sb.getLegalDocument(kind, lang).isDraft, value, `${lang} ${kind}`);
+        }
+      } finally {
+        drafts[kind] = before;
+      }
+    }
+    assert.strictEqual(sb.getLegalDocument("licenses", "de").isDraft, false);
+  });
+};

@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Médium, mordant & air",
     "es": "Medios, mordiente y aire",
     "it": "Medi, mordente e aria",
+    "nl": "Body, rand & lucht",
+    "no": "Fylde, kant og luft",
     "pl": "Środek, ostrość i powietrze",
     "tr": "Gövde, keskinlik ve hava",
     "uk": "Середина, гострота й повітря",
     "ur": "مِڈز، تیزی اور ہوا",
-    "ar": "القلب والحدّة والهواء"
+    "ar": "القلب والحدّة والهواء",
+    sv: "Kropp, kant & luft",
+    el: "Σώμα, κόψη και αέρας"
   }),
   subtitle: text({
     "de": "Wie Tontechniker:innen über Frequenzen sprechen – und was die Bänder im Produktions-Training bedeuten",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Comment les ingénieurs du son parlent des fréquences – et ce que signifient les bandes des exercices de production",
     "es": "Cómo hablan los técnicos de sonido de las frecuencias – y qué significan las bandas de los ejercicios de producción",
     "it": "Come i fonici parlano di frequenze – e cosa significano le bande negli esercizi di produzione",
+    "nl": "Hoe geluidstechnici over frequenties praten – en wat de frequentiebanden in de productie-oefeningen betekenen",
+    "no": "Hvordan lydteknikere snakker om frekvenser – og hva båndene i produksjonsøvelsene betyr",
     "pl": "Jak realizatorzy dźwięku mówią o częstotliwościach – i co oznaczają pasma w ćwiczeniach z produkcji",
     "tr": "Ses mühendisleri frekanslar hakkında nasıl konuşur – ve prodüksiyon alıştırmalarındaki bantlar ne anlama gelir",
     "uk": "Як звукорежисери говорять про частоти – і що означають смуги у вправах із продюсування",
     "ur": "ساؤنڈ انجینئر فریکوئنسیوں کے بارے میں کیسے بات کرتے ہیں – اور پروڈکشن مشقوں کے بینڈز کا کیا مطلب ہے",
-    "ar": "كيف يتحدّث مهندسو الصوت عن الترددات – وما معنى النطاقات في تمارين الإنتاج"
+    "ar": "كيف يتحدّث مهندسو الصوت عن الترددات – وما معنى النطاقات في تمارين الإنتاج",
+    sv: "Så pratar ljudtekniker om frekvenser – och det här betyder banden i produktionsövningarna",
+    el: "Πώς μιλούν οι ηχολήπτες για συχνότητες και τι σημαίνουν οι ζώνες στις ασκήσεις παραγωγής"
   }),
   tag: text({
     "de": "Produktion & Mixing",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Production & Mixage",
     "es": "Producción y mezcla",
     "it": "Produzione e mixaggio",
+    "nl": "Productie & Mixing",
+    "no": "Produksjon & miksing",
     "pl": "Produkcja i miks",
     "tr": "Prodüksiyon ve miks",
     "uk": "Продюсування й зведення",
     "ur": "پروڈکشن اور مکس",
-    "ar": "الإنتاج والمزج"
+    "ar": "الإنتاج والمزج",
+    sv: "Produktion och mixning",
+    el: "Παραγωγή και μίξη"
   }),
   render: variants({
     de: () => `
@@ -171,6 +183,138 @@ registerArticle({
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Go to the Production reference →</button>
+        </div>
+      </div>
+    `,
+    nl: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Frequenties horen</span>
+        <h2>Een kaart van 20 Hz tot 20 kHz</h2>
+        <p class="article-lead">
+          In de studio zegt bijna niemand: “Doe er alsjeblieft 3 dB bij op 2,5 kHz.” In plaats daarvan hoor je: “De gitaar heeft meer randje nodig”, “De mix is modderig” of “Geef de zang wat lucht”. Achter die beelden zitten vrij nauwkeurige frequentiegebieden. Als je die eenmaal kent, worden mixtips meteen duidelijk – en plaats je de banden sneller in de productie-oefeningen.
+        </p>
+
+        <p>
+          Onze oren horen grofweg van 20 Hz tot 20 kHz, en de bovengrens zakt naarmate je ouder wordt. Omdat we toonhoogte in verhoudingen waarnemen en niet lineair, is elke verdubbeling van de frequentie één octaaf: 63 → 125 → 250 → 500 Hz zijn voor je oor gelijke stappen, ook al maken de getallen steeds grotere sprongen.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Luistercheck: eenmaal dwars door het spectrum</h4>
+          <p>Een sinustoon stijgt in octaven van 63 Hz naar 12 kHz. Voor het uiterste laag en hoog heb je een goede koptelefoon nodig – telefoonspeakers geven die randen nauwelijks weer. Begin alsjeblieft zacht!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinussweep 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>De banden en hun bijnamen</h3>
+        <p>Elke knop speelt roze ruis af, eerst vlak en daarna met een flinke boost in die band – precies zoals in de EQ-oefening. Let op wat er verandert en bedenk er je eigen woord voor.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Laag: fundament &amp; punch</h5>
+            <p>Hier zitten de kickdrum, de bas en de grondtonen van lage instrumenten. Subbas voel je meer in je lichaam dan dat je het hoort. Te veel: dreunend, rommelend. Te weinig: dun en slap.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Laag-midden: warmte of modder</h5>
+            <p>Bijna elk instrument heeft hier energie, dus dit gebied stapelt zich snel op. Een beetje klinkt warm en vol, te veel klinkt modderig of doosachtig. Hier wordt in mixen het vaakst weggehaald.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Midden: body &amp; kern</h5>
+            <p>Het hart van gitaar, piano en stem. Te veel klinkt nasaal, blikkerig of als een telefoon, te weinig klinkt hol. Dit bepaalt of een instrument herkenbaar blijft.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Presentie: randje &amp; helderheid</h5>
+            <p>Hier zijn onze oren het gevoeligst. Een kleine boost haalt zang en gitaar naar voren en maakt medeklinkers duidelijk. Te veel wordt al snel scherp, agressief en vermoeiend.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Hoog: sprankeling &amp; lucht</h5>
+            <p>Rond 6–8 kHz zitten de S-klanken en bekkens (te veel: scherp en sissend), daarboven zit de sprankeling en de “lucht” die een mix open en rijk laat klinken.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Waarom woorden in plaats van getallen?</h3>
+        <p>
+          Getallen zijn precies, woorden beschrijven wat je hoort. En elk frequentiegetal is eigenlijk een gebied: een brede EQ (zoals in niveau 1 van de EQ-oefening) werkt over bijna een octaaf, een chirurgische EQ (niveau 3) maar op een smal strookje. Een woord als “randje” duidt dus op een gebied, niet op een exact punt.
+        </p>
+        <div class="k-song-ref">
+          <strong>Pro-truc “boost &amp; sweep”:</strong> Technici zetten een smalle band flink omhoog en schuiven die langzaam door het spectrum tot het probleem eruit springt. Precies daar snijden ze hem weg. De EQ-oefening traint dit soort luisteren.
+        </div>
+
+        <h3>Bescherm je oren</h3>
+        <p>
+          Frequentietraining werkt het best op laag volume. Als het hard staat, lijken laag en hoog luider dan ze zijn en raken je oren snel vermoeid. Zet het volume zo dat je er nog gewoon een gesprek naast kunt voeren, en neem na 20–30 minuten even pauze.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Naar het naslagwerk Productie →</button>
+        </div>
+      </div>
+    `,
+    no: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Høre frekvenser</span>
+        <h2>Et kart fra 20 Hz til 20 kHz</h2>
+        <p class="article-lead">
+          I studio sier nesten ingen: «Legg til 3 dB ved 2,5 kHz, er du snill.» I stedet hører du: «Gitaren trenger mer bitt», «Miksen er grumsete» eller «Gi vokalen litt luft». Bak disse bildene ligger ganske presise frekvensområder. Når du først kjenner dem, blir miksetips straks forståelige – og du plasserer båndene raskere i produksjonsøvelsene.
+        </p>
+
+        <p>
+          Ørene våre hører grovt sett fra 20 Hz til 20 kHz, og den øvre grensen synker med alderen. Fordi vi oppfatter tonehøyde i forhold og ikke lineært, er hver dobling av frekvensen én oktav: 63 → 125 → 250 → 500 Hz er like store steg for øret, selv om tallene gjør stadig større hopp.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: én tur rett gjennom spekteret</h4>
+          <p>En sinustone stiger i oktaver fra 63 Hz til 12 kHz. For de ytterste bass- og diskantkantene trenger du gode hodetelefoner – mobilhøyttalere gjengir dem knapt. Start gjerne lavt!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinussveip 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Båndene og kallenavnene deres</h3>
+        <p>Hver knapp spiller rosa støy, først nøytral og deretter med en tydelig heving i det båndet – akkurat som i EQ-øvelsen. Legg merke til hva som endrer seg og lag ditt eget ord for det.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Bass: fundament &amp; trøkk</h5>
+            <p>Her bor basstrommen, bassen og grunntonene til dype instrumenter. Subbass kjennes mer i kroppen enn den høres. For mye: buldrende, rumlende. For lite: tynt og slapt.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Lav mellomtone: varme eller grums</h5>
+            <p>Nesten alle instrumenter har energi her, så området hoper seg raskt opp. Litt låter varmt og fyldig, for mye låter grumsete eller boksaktig. Her dempes det oftest i en miks.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Mellomtone: kropp &amp; kjerne</h5>
+            <p>Hjertet i gitar, piano og stemme. For mye låter nasalt, blikkaktig eller som en telefon; for lite låter hult. Dette avgjør om et instrument forblir gjenkjennelig.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Presens: bitt &amp; tydelighet</h5>
+            <p>Her er ørene våre aller mest følsomme. En liten heving løfter vokal og gitar frem og gjør konsonanter klare. For mye blir fort skarpt, aggressivt og slitsomt.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Diskant: glans &amp; luft</h5>
+            <p>Rundt 6–8 kHz ligger S-lyder og cymbaler (for mye: skarpt og hvislende), og over det ligger glansen og «luften» som gjør at en miks låter åpen og rik.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Hvorfor ord i stedet for tall?</h3>
+        <p>
+          Tall er presise, ord beskriver hva du hører. Og hvert frekvenstall er egentlig et område: en bred EQ (som på nivå 1 i EQ-øvelsen) virker over nesten én oktav, mens en kirurgisk EQ (nivå 3) bare treffer en smal stripe. Et ord som «bitt» peker altså på et område, ikke ett eksakt punkt.
+        </p>
+        <div class="k-song-ref">
+          <strong>Profftriks «boost &amp; sweep»:</strong> Lydteknikere hever et smalt bånd kraftig og sveiper det langsomt gjennom spekteret til problemet stikker seg ut. Akkurat der demper de det. EQ-øvelsen trener denne måten å lytte på.
+        </div>
+
+        <h3>Ta vare på ørene</h3>
+        <p>
+          Frekvenstrening fungerer best på lavt volum. Når det er høyt, virker bass og diskant sterkere enn de er, og ørene blir fort slitne. Sett volumet så du fortsatt kan føre en vanlig samtale ved siden av, og ta en kort pause etter 20–30 minutter.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Til oppslagsverket Produksjon →</button>
         </div>
       </div>
     `,
@@ -699,6 +843,138 @@ registerArticle({
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">إلى دليل الإنتاج →</button>
+        </div>
+      </div>
+    `,
+    sv: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Hör frekvenser</span>
+        <h2>En karta från 20 Hz till 20 kHz</h2>
+        <p class="article-lead">
+          I studion säger knappt någon: ”3 dB mer vid 2,5 kHz, tack.” I stället heter det: ”Gitarren behöver mer kant”, ”Mixen är grötig” eller ”Ge rösten lite luft”. Bakom bilderna finns ganska exakta frekvensområden. Känner du dem förstår du mixtips direkt och placerar banden snabbare i produktionsträningen.
+        </p>
+
+        <p>
+          Örat hör ungefär från 20 Hz till 20 kHz, och den övre gränsen sjunker med åldern. Eftersom vi inte uppfattar tonhöjder linjärt utan som förhållanden är varje fördubbling av frekvensen en oktav: 63 → 125 → 250 → 500 Hz är lika stora steg för örat, även om siffrorna hoppar allt längre.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Lyssningstest: tvärs genom spektrumet</h4>
+          <p>En sinuston vandrar i oktaver från 63 Hz till 12 kHz. Allra längst ner och högst upp behöver du bra hörlurar, för mobilens högtalare återger knappt ytterligheterna. Börja svagt!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinusvandring 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Banden och deras smeknamn</h3>
+        <p>Varje knapp spelar rosa brus, först neutralt och sedan med en kraftig höjning i det bandet, precis som i EQ-träningen. Lägg märke till vad som ändras och hitta ett eget ord för det.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Botten: grund &amp; tryck</h5>
+            <p>Här finns bastrumma, bas och de mörka instrumentens grundtoner. Subbas känner du mer i kroppen än du hör den. För mycket: dånande och mullrande. För lite: tunt och kraftlöst.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Lägre mellanregister: värme eller gröt</h5>
+            <p>Nästan alla instrument har energi här, så området fylls snabbt på. Lite grann låter varmt och fylligt, för mycket grötigt eller som ur en kartong. Här sänker man oftast i en mix.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Mellanregister: kropp &amp; kärna</h5>
+            <p>Centrum för gitarr, piano och röst. För mycket låter nasalt, plåtigt eller som en telefon, för lite ihåligt. Här avgörs om ett instrument går att känna igen.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Närvaro: kant &amp; tydlighet</h5>
+            <p>Här är örat som känsligast. En liten höjning flyttar fram röst och gitarr och gör konsonanterna tydliga. För mycket blir snabbt hårt, aggressivt och tröttande.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Höjd: glans &amp; luft</h5>
+            <p>Runt 6–8 kHz ligger s-ljud och cymbaler (för mycket: vasst och väsande), däröver briljansen och ”luften” som får en mix att låta öppen och exklusiv.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Varför ord i stället för siffror?</h3>
+        <p>
+          Siffror är exakta, ord beskriver vad du hör. Dessutom är varje frekvensangivelse egentligen ett område: en bred EQ (som på nivå 1 i EQ-träningen) verkar över nästan en oktav, en kirurgisk EQ (nivå 3) bara på en smal remsa. Ett ord som ”kant” betyder därför en trakt, inte en exakt punkt.
+        </p>
+        <div class="k-song-ref">
+          <strong>Proffsknepet ”boost &amp; sweep”:</strong> Ljudtekniker höjer ett smalt band kraftigt och sveper långsamt genom spektrumet tills det störande blir starkt. Just där sänker de sedan. EQ-träningen övar upp det här lyssnandet.
+        </div>
+
+        <h3>Skydda öronen</h3>
+        <p>
+          Frekvensträning fungerar bäst på låg volym. Vid hög volym låter bas och diskant starkare än de är, och örat tröttnar snabbt. Ställ in volymen så att du fortfarande skulle kunna prata som vanligt samtidigt, och ta en paus efter 20–30 minuter.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Till uppslagsdelen Produktion →</button>
+        </div>
+      </div>
+    `,
+    el: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Ακούγοντας συχνότητες</span>
+        <h2>Ένας χάρτης από 20 Hz ως 20 kHz</h2>
+        <p class="article-lead">
+          Στο στούντιο σχεδόν κανείς δεν λέει: «Πρόσθεσε 3 dB στα 2,5 kHz, παρακαλώ.» Ακούς μάλλον: «Η κιθάρα θέλει περισσότερη κόψη», «Η μίξη είναι θολή» ή «Δώσε λίγο αέρα στη φωνή». Πίσω από αυτές τις εικόνες υπάρχουν αρκετά ακριβείς περιοχές συχνοτήτων. Μόλις τις μάθεις, οι συμβουλές για μίξη βγάζουν αμέσως νόημα και βρίσκεις πιο γρήγορα τις ζώνες στις ασκήσεις παραγωγής.
+        </p>
+
+        <p>
+          Τα αυτιά μας ακούν περίπου από 20 Hz ως 20 kHz και το πάνω όριο πέφτει με την ηλικία. Επειδή αντιλαμβανόμαστε το τονικό ύψος ως αναλογία, κάθε διπλασιασμός της συχνότητας είναι μία οκτάβα: 63 → 125 → 250 → 500 Hz είναι ίσα βήματα για το αυτί σου, αν και οι αριθμοί απομακρύνονται όλο και περισσότερο.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Δοκιμή ήχου: μία φορά όλο το φάσμα</h4>
+          <p>Ένας ημιτονοειδής ήχος ανεβαίνει ανά οκτάβα από 63 Hz ως 12 kHz. Για το πολύ χαμηλό και το πολύ ψηλό χρειάζεσαι καλά ακουστικά, γιατί τα ηχεία του κινητού σχεδόν δεν αποδίδουν τα άκρα. Ξεκίνα με χαμηλή ένταση!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Ημιτονοειδές sweep 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Οι ζώνες και τα παρατσούκλια τους</h3>
+        <p>Κάθε κουμπί παίζει ροζ θόρυβο, πρώτα ουδέτερο και μετά με δυνατή ενίσχυση σε αυτή τη ζώνη, ακριβώς όπως στην άσκηση EQ. Πρόσεξε τι αλλάζει και βρες τη δική σου λέξη.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Χαμηλά: θεμέλιο και χτύπημα</h5>
+            <p>Εδώ μένουν το kick, το μπάσο και οι βασικές συχνότητες των χαμηλών οργάνων. Τα υπομπάσα τα νιώθεις στο σώμα περισσότερο από όσο τα ακούς. Πάρα πολύ: βουίζει και μπουμπουνίζει. Πολύ λίγο: λεπτό και αδύναμο.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Χαμηλά μεσαία: ζεστασιά ή λάσπη</h5>
+            <p>Σχεδόν κάθε όργανο έχει εδώ ενέργεια, γι’ αυτό η περιοχή γεμίζει γρήγορα. Λίγο ακούγεται ζεστό και γεμάτο, πολύ ακούγεται θολό ή σαν μέσα από κουτί. Εδώ κόβουν πιο συχνά στις μίξεις.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Μεσαία: σώμα και πυρήνας</h5>
+            <p>Το κέντρο της κιθάρας, του πιάνου και της φωνής. Πάρα πολύ ακούγεται ένρινο, τενεκεδένιο ή σαν τηλέφωνο, πολύ λίγο ακούγεται κούφιο. Εδώ κρίνεται αν ένα όργανο μένει αναγνωρίσιμο.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Παρουσία: κόψη και καθαρότητα</h5>
+            <p>Εδώ τα αυτιά μας είναι πιο ευαίσθητα. Μια μικρή ενίσχυση φέρνει μπροστά τη φωνή και την κιθάρα και κάνει καθαρά τα σύμφωνα. Το πολύ γίνεται γρήγορα σκληρό, επιθετικό και κουραστικό.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Ψηλά: λάμψη και αέρας</h5>
+            <p>Γύρω στα 6–8 kHz ζουν οι ήχοι του σ και τα πιατίνια (πάρα πολύ: κοφτερό και συριστικό). Πιο πάνω έρχονται η λάμψη και ο «αέρας», που κάνουν μια μίξη να ακούγεται ανοιχτή και ακριβή.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Γιατί λέξεις αντί για αριθμούς;</h3>
+        <p>
+          Οι αριθμοί είναι ακριβείς, οι λέξεις περιγράφουν αυτό που ακούς. Και κάθε συχνότητα είναι στην πραγματικότητα μια περιοχή: ένα φαρδύ EQ (όπως στο επίπεδο 1 της άσκησης EQ) δουλεύει σε σχεδόν μία οκτάβα, ένα χειρουργικό (επίπεδο 3) μόνο σε μια στενή λωρίδα. Μια λέξη όπως «κόψη» σημαίνει λοιπόν μια γειτονιά, όχι ένα ακριβές σημείο.
+        </p>
+        <div class="k-song-ref">
+          <strong>Κόλπο επαγγελματιών «boost &amp; sweep»:</strong> Οι ηχολήπτες ενισχύουν δυνατά μια στενή ζώνη και τη μετακινούν αργά μέσα στο φάσμα, μέχρι να πεταχτεί το πρόβλημα. Εκεί ακριβώς κόβουν. Αυτή την ακρόαση γυμνάζει η άσκηση EQ.
+        </div>
+
+        <h3>Προστάτεψε τα αυτιά σου</h3>
+        <p>
+          Η εξάσκηση στις συχνότητες πάει καλύτερα με χαμηλή ένταση. Όταν είναι δυνατά, τα χαμηλά και τα ψηλά φαίνονται πιο δυνατά από όσο είναι και τα αυτιά κουράζονται γρήγορα. Βάλε την ένταση έτσι, ώστε να μπορείς να συζητάς κανονικά, και κάνε διάλειμμα μετά από 20–30 λεπτά.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Στην αναφορά για την παραγωγή →</button>
         </div>
       </div>
     `

@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 10 aktiven Sprachen (de, en, fr, es, it, pl, tr, uk, ur, ar)
+ * Standardsprache ist Deutsch ("de"); alle 14 aktiven Sprachen (de, en, fr, es, it, nl, no, pl, tr, uk, ur, ar, sv, el)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -59,8 +59,26 @@ const APP_LANGUAGES = {
     available: true,
     placeholder: false
   },
-  nl: { code: "nl", nativeName: "Nederlands", defaultNotation: "intl", defaultIntervalNotation: "intl", htmlLang: "nl", available: false, placeholder: true },
-  no: { code: "no", nativeName: "Norsk",      defaultNotation: "de",   defaultIntervalNotation: "de",   htmlLang: "nb", available: false, placeholder: true },
+  nl: {
+    code: "nl",
+    nativeName: "Nederlands",
+    defaultNotation: "intl",
+    defaultIntervalNotation: "intl",
+    tagline: "Luister iets aandachtiger.",
+    htmlLang: "nl",
+    available: true,
+    placeholder: false
+  },
+  no: {
+    code: "no",
+    nativeName: "Norsk",
+    defaultNotation: "de",
+    defaultIntervalNotation: "intl",
+    tagline: "Lytt litt nøyere.",
+    htmlLang: "nb",
+    available: true,
+    placeholder: false
+  },
   pl: {
     code: "pl",
     nativeName: "Polski",
@@ -71,7 +89,16 @@ const APP_LANGUAGES = {
     available: true,
     placeholder: false
   },
-  sv: { code: "sv", nativeName: "Svenska",    defaultNotation: "de",   defaultIntervalNotation: "de",   htmlLang: "sv", available: false, placeholder: true },
+  sv: {
+    code: "sv",
+    nativeName: "Svenska",
+    defaultNotation: "intl",
+    defaultIntervalNotation: "intl",
+    tagline: "Lyssna lite noggrannare.",
+    htmlLang: "sv",
+    available: true,
+    placeholder: false
+  },
   tr: {
     code: "tr",
     nativeName: "Türkçe",
@@ -82,7 +109,16 @@ const APP_LANGUAGES = {
     available: true,
     placeholder: false
   },
-  el: { code: "el", nativeName: "Ελληνικά",   defaultNotation: "intl", defaultIntervalNotation: "intl", htmlLang: "el", available: false, placeholder: true },
+  el: {
+    code: "el",
+    nativeName: "Ελληνικά",
+    defaultNotation: "intl",
+    defaultIntervalNotation: "intl",
+    tagline: "Άκου λίγο πιο προσεκτικά.",
+    htmlLang: "el",
+    available: true,
+    placeholder: false
+  },
   uk: {
     code: "uk",
     nativeName: "Українська",
@@ -159,6 +195,11 @@ function getLanguageConfig(lang = getAppLanguage()) {
   return APP_LANGUAGES[code] || APP_LANGUAGES.de;
 }
 
+/** Großschreibung nach den Regeln der App-Sprache: Griechisch ohne Akzente (ΕΛΑΣΣΟΝΑ), Türkisch mit İ. */
+function toAppUpperCase(text) {
+  return String(text).toLocaleUpperCase(getLanguageConfig().htmlLang);
+}
+
 /**
  * Registriert ein komplettes Sprachpaket (weiterhin unterstützt für optionale externe Bundles).
  */
@@ -214,25 +255,17 @@ function registerColocatedStatic(entries) {
   }
 }
 
-/**
- * Registriert ko-lokalisierte Startseiten-Zitate:
- * [ { weight?: number, de: { cat, text }, en: { cat, text }, fr: ..., es: ..., pl: ..., uk: ..., ur: ... }, ... ]
- */
-function registerColocatedQuotes(list) {
-  if (!Array.isArray(list)) return;
-  for (const item of list) {
-    if (!item || typeof item !== "object") continue;
-    const weight = Number(item.weight) > 0 ? Number(item.weight) : 1;
-    if (item.de) {
-      LAUSCHEBAER_QUOTES.push(weight !== 1 ? { ...item.de, weight } : item.de);
-    }
-    for (const [lang, q] of Object.entries(item)) {
-      if (lang === "de" || lang === "weight" || !q || typeof q !== "object") continue;
-      if (!LOCALIZED_TABLES_BY_LANG[lang]) LOCALIZED_TABLES_BY_LANG[lang] = {};
-      if (!Array.isArray(LOCALIZED_TABLES_BY_LANG[lang].quotes)) {
-        LOCALIZED_TABLES_BY_LANG[lang].quotes = [];
-      }
-      LOCALIZED_TABLES_BY_LANG[lang].quotes.push(q);
+/** Direkte Quellenregistrierung wie im Paketbau. Nur DE trägt die Auswahlregeln. */
+function registerColocatedQuotes(entries) {
+  for (const [id, item] of Object.entries(entries)) {
+    if (!item.badge) continue;
+    const label = entries[item.badge];
+    LAUSCHEBAER_QUOTES.push({ id, badge: item.badge, modes: item.modes, cat: label.de, text: item.de });
+    for (const lang of getAvailableLanguages()) {
+      if (lang === "de") continue;
+      const tables = LOCALIZED_TABLES_BY_LANG[lang] ||= {};
+      const quotes = tables.quotes ||= [];
+      quotes.push(item[lang] && label[lang] ? { cat: label[lang], text: item[lang] } : null);
     }
   }
 }
@@ -513,11 +546,34 @@ function tr(deText, enText, extraMap = null) {
   return enText;
 }
 
+/**
+ * Wählt die Wortform zu einer Zahl.
+ * Polnisch, Ukrainisch: forms = [1, 2–4, 5+], z. B. ["półton", "półtony", "półtonów"]. 12–14 zählen wie 5+.
+ * Im Ukrainischen steht auch nach 21, 31 … die erste Form, im Polnischen nur nach 1.
+ * Arabisch: forms = [1, 2, 3–10, 0 und 11+], auch 103–110 zählen wie 3–10.
+ */
+function pickPluralForm(count, forms) {
+  const n = Math.abs(Number(count));
+  const tens = n % 100;
+  if (forms.length === 4) {
+    if (n === 1 || n === 2) return forms[n - 1];
+    return tens >= 3 && tens <= 10 ? forms[2] : forms[3];
+  }
+  const ones = n % 10;
+  if (n === 1 || (ones === 1 && tens !== 11 && getAppLanguage() === "uk")) return forms[0];
+  return ones >= 2 && ones <= 4 && (tens < 12 || tens > 14) ? forms[1] : forms[2];
+}
+
+/**
+ * Setzt {name} ein. {n|półton|półtony|półtonów} wählt in Übersetzungen die Wortform zur Zahl n.
+ * # steht darin für die Zahl selbst: Arabisch schreibt sie bei 1 und 2 nicht als Ziffer.
+ */
 function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   const tpl = tr(deTemplate, enTemplate, extraMap);
-  return String(tpl).replace(/\{([a-zA-Z0-9_]+)\}/g, (_m, k) => (
-    Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : ""
-  ));
+  return String(tpl).replace(/\{([a-zA-Z0-9_]+)(?:\|([^{}]+))?\}/g, (_m, k, forms) => {
+    if (!Object.prototype.hasOwnProperty.call(vars, k)) return "";
+    return forms ? pickPluralForm(vars[k], forms.split("|")).replace("#", String(vars[k])) : String(vars[k]);
+  });
 }
 
 function setElementLocalizedText(el, text) {
@@ -691,9 +747,9 @@ function localizeEntryByTable(base, tableName, key) {
   return patch ? { ...base, ...patch } : base;
 }
 
-function getLocalizedQuotes() {
-  if (getAppLanguage() === "de") return LAUSCHEBAER_QUOTES;
-  return getLocalizedTable("quotes") || LOCALIZED_TABLES_BY_LANG.en?.quotes || LAUSCHEBAER_QUOTES;
+function getLocalizedQuote(index) {
+  if (getAppLanguage() === "de") return LAUSCHEBAER_QUOTES[index];
+  return getLocalizedTable("quotes")?.[index] || LOCALIZED_TABLES_BY_LANG.en?.quotes?.[index] || LAUSCHEBAER_QUOTES[index];
 }
 
 function getLocalizedProfileRole(key) {
@@ -752,7 +808,7 @@ function getLocalizedDegreeDef(degKey) {
   // romanNumeral behält die Stufenbezeichnung für Erklärtexte.
   if (def && typeof formatDegreeDisplaySymbol === "function") {
     const shown = formatDegreeDisplaySymbol(degKey, def.roman);
-    return { ...def, romanNumeral: def.roman, roman: shown };
+    return { ...def, short: addCaptionBreak(getDegreeCaption(degKey) || def.short), romanNumeral: def.roman, roman: shown };
   }
   return def;
 }

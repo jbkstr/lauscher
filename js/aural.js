@@ -16,9 +16,11 @@ function auralLevelLabel(level, mode) {
 
 function auralHint(mode, level = 1) {
   if (mode === "sing-voice") return singVoiceHint();
-  if (mode === "aural-pulse") return level === 3
-    ? tr("Höre zwei Takte. Tippe den Rhythmus danach zum tiefen Puls.", "Hear two bars, then tap their rhythm to the low beat.")
-    : tr("Höre einen Takt zu. Tippe dann jeden Schlag bis zum Ende mit.", "Listen for one bar. Then tap every beat to the end.");
+  if (mode === "aural-pulse") return [
+    tr("Tippe im Puls, bis alle 8 Felder voll sind.", "Tap the beat until all 8 boxes are full."),
+    tr("Fülle die 8 Felder im Puls, dann bestimme den Takt.", "Fill the 8 boxes on the beat, then name the meter."),
+    tr("Höre zwei Takte und tippe den Rhythmus nach.", "Hear two bars, then tap the rhythm back.")
+  ][level - 1];
   if (mode === "aural-features") return level === 3
     ? tr("Beschreibe auch den Charakter. Vergleiche danach mit dem Beispiel.", "Describe the character too. Then compare with the example.")
     : tr("Höre eine Phrase und beantworte beide Fragen vor dem Prüfen.", "Listen to one phrase and answer both questions before checking.");
@@ -53,6 +55,9 @@ const AURAL_FEATURES = [
   ["dynamics", "articulation"], ["tempo", "tonality"], ["texture", "form"]
 ];
 const AURAL_OPTIONS = { ...PHRASE_ANSWERS, texture: ["solo", "duet"], form: ["AA", "AB"] };
+const AURAL_PULSE_BEATS = 24;     // durch 2, 3 und 4 teilbar, die Länge verrät den Takt also nicht
+const AURAL_PULSE_GOAL = 8;       // so viele Treffer füllen die Reihe
+const AURAL_ECHO_MISTAKES = 1;    // bei zwei Fehlern käme schon durch, wer nur den Puls tippt
 const AURAL_ECHOES = [
   [0, 1, 1.5, 2, 3, 4, 4.5, 5, 6, 7],
   [0, 0.5, 1, 2, 3, 3.5, 4, 5, 5.5, 6],
@@ -97,6 +102,35 @@ function auralQuestion(ex, i) {
   if (key === "texture") return tr("Wie viele Stimmen hörst du?", "How many voices do you hear?");
   if (key === "form") return tr("Wiederholung oder neuer Teil?", "Repeat or new section?");
   return phraseText(key);
+}
+
+/** Nach einem Fehler: ein Satz, worauf man hören soll, ohne die Lösung zu nennen */
+function auralMistakeHint(ex, i) {
+  if (ex.type === "aural-cadence") {
+    const chosen = ex.draft[i];
+    if (i) {
+      const bassOf = symbol => auralChord(symbol, 0, ex.minor)[0];
+      const diff = bassOf(ex.answer[i]) - bassOf(chosen);
+      const chord = auralLabel(chosen, ex.minor);
+      if (!diff) return tr("Der Basston stimmt. Höre auf die Töne darüber.", "The bass note is right. Listen to the notes above it.");
+      return diff > 0 ? tf("Der Bass liegt höher als bei {chord}.", "The bass is higher than in {chord}.", { chord })
+        : tf("Der Bass liegt tiefer als bei {chord}.", "The bass is lower than in {chord}.", { chord });
+    }
+    switch (chosen) {
+      case "authentic": return tr("Beim Ganzschluss führt die Dominante zur Tonika. Hör auf die letzten beiden Akkorde.", "In an authentic cadence the dominant leads to the tonic. Listen to the last two chords.");
+      case "half": return tr("Der Halbschluss bleibt offen auf der Dominante stehen. Klingt das Ende so?", "A half cadence stops openly on the dominant. Does the ending sound like that?");
+      case "deceptive": return tr("Beim Trugschluss weicht der letzte Akkord der Tonika aus. Klingt das Ende so?", "In a deceptive cadence the last chord avoids the tonic. Does the ending sound like that?");
+      default: return tr("Beim Plagalschluss geht die Subdominante zur Tonika, ohne Leitton. Klingt das Ende so?", "In a plagal cadence the subdominant moves to the tonic with no leading tone. Does the ending sound like that?");
+    }
+  }
+  switch (AURAL_FEATURES[ex.level - 1][i]) {
+    case "dynamics": return tr("Vergleiche nur die Lautstärke am Anfang und am Ende.", "Compare only the volume at the start and at the end.");
+    case "articulation": return tr("Achte auf die Lücken: Sind die Töne verbunden oder kurz getrennt?", "Listen for gaps: are the notes connected or briefly separated?");
+    case "tempo": return tr("Achte auf die Abstände: Folgen die Töne am Ende dichter oder weiter aufeinander?", "Listen to the spacing: do the notes get closer together or further apart?");
+    case "tonality": return tr("Achte auf die Terz über dem Schlusston: Klingt sie hell oder dunkel?", "Listen to the third above the final note: does it sound bright or dark?");
+    case "texture": return tr("Klingt unter der Melodie noch ein längerer Ton mit?", "Is there a longer note sounding below the melody?");
+    default: return tr("Vergleiche die Anfänge beider Hälften: Beginnt die zweite wie die erste?", "Compare how both halves start: does the second begin like the first?");
+  }
 }
 
 function auralPool(mode, level) {
@@ -145,11 +179,14 @@ function buildAuralExercise(mode, level, key, root = 60, minor = false, motif = 
     const echo = level === 3;
     const meter = echo ? 4 : Number(key[0]);
     const beat = [640, 600, 560][motif % 3];
-    const taps = echo ? AURAL_ECHOES[Number(key.slice(-1))] : Array.from({ length: 4 * meter }, (_, i) => i);
+    const taps = echo ? AURAL_ECHOES[Number(key.slice(-1))] : Array.from({ length: AURAL_PULSE_BEATS }, (_, i) => i);
+    const total = echo ? 16 : AURAL_PULSE_BEATS;
     ex.beat = beat;
-    ex.startMs = beat * (echo ? 8 : meter);
+    // Beim Puls zählt jeder Schlag ab dem ersten Ton, man steigt ein, wann man will. Das Echo hat einen festen Einsatz.
+    ex.startMs = echo ? 8 * beat : 0;
     ex.expected = taps.map(t => t * beat);
-    ex.endMs = ex.startMs + (echo ? 8 : 4 * meter) * beat;
+    ex.endMs = total * beat;
+    ex.tapEndMs = echo ? ex.startMs + (taps[taps.length - 1] + 0.45) * beat : ex.endMs;
     if (level === 2) {
       ex.answer = [key];
       ex.options = [auralPool(mode, level)];
@@ -161,7 +198,7 @@ function buildAuralExercise(mode, level, key, root = 60, minor = false, motif = 
       taps.forEach((t, i) => ex.events.push({ time: t * beat, duration: beat * 0.37,
         midis: [root + NOTATION_SCALE_STEPS.major[contour[i % 8]]] }));
     }
-    for (let i = 0; i < (echo ? 16 : 5 * meter); i++) {
+    for (let i = 0; i < total; i++) {
       const accent = i % meter === 0;
       const midi = root + NOTATION_SCALE_STEPS.major[contour[i % 8]];
       const midis = echo ? [root - (accent ? 12 : 5)] : accent ? [root - 12, midi] : [midi];
@@ -186,13 +223,69 @@ function generateAural({ mode }) {
     mode === "aural-cadence" && Math.random() < 0.5, Math.floor(Math.random() * LISTENING_CONTOURS.length));
 }
 
-function judgeAuralPulse(expected, taps, beat) {
-  const tolerance = Math.min(155, beat * 0.24);
+/**
+ * Stand einer Runde. Puls: Jeder getroffene Schlag füllt ein Feld, jeder verpasste oder doppelte leert eins, die volle
+ * Reihe beendet die Runde. Echo: ein Feld je Ton des Rhythmus. nowMs trennt verpasste Schläge von kommenden.
+ */
+function scoreAuralTaps(ex, taps, nowMs = Infinity) {
+  const { beat, expected } = ex;
+  // Beim Puls enger als beim Echo, sonst rutscht durch, wer am Tempo vorbeizieht
+  const windowMs = ex.level === 3 ? Math.min(155, beat * 0.24) : beat * 0.2;
+  // Mit Versatz reicht das Fenster bis 0,42 Schläge nach dem Ton, der Schlag dazwischen bleibt immer daneben
+  const shift = findRhythmTapShift(expected, taps, windowMs, beat * 0.1, beat * 0.42 - windowMs);
+  const matches = matchRhythmTaps(expected, taps, windowMs, shift);
+  const used = new Set(matches.map(match => match?.tapIdx));
+  const extraTaps = taps.map(t => t - shift).filter((_, i) => !used.has(i));
+  const isOver = i => nowMs - shift > expected[i] + windowMs;
+
+  if (ex.level === 3) {
+    const slots = matches.map((match, i) => match ? "hit" : isOver(i) ? "missed" : "");
+    const misses = slots.filter(slot => slot === "missed").length;
+    const extras = extraTaps.length;
+    const isDone = !slots.includes("");
+    return { slots, matches, misses, extras, isDone, count: slots.filter(slot => slot === "hit").length,
+      isPassed: isDone && misses + extras <= AURAL_ECHO_MISTAKES };
+  }
+
+  let count = 0;
+  let misses = 0;
+  let extras = 0;
+  let started = false;
+  for (let i = 0; i < expected.length && count < AURAL_PULSE_GOAL; i++) {
+    const extra = extraTaps.filter(t => Math.abs(t - expected[i]) <= beat / 2).length;
+    if (matches[i]) {
+      started = true;
+      count = Math.max(0, count + 1 - extra);
+    } else if (started && (extra || isOver(i))) {
+      count = Math.max(0, count - 1);
+      misses++;
+    }
+    if (started) extras += extra;
+  }
+  const isPassed = count >= AURAL_PULSE_GOAL;
+  return { slots: Array.from({ length: AURAL_PULSE_GOAL }, (_, i) => i < count ? "hit" : ""),
+    matches, misses, extras, count, isPassed, isDone: isPassed };
+}
+
+// Gleichmäßig, aber am Puls vorbei: halbes oder doppeltes Tempo, oder immer zwischen den Schlägen
+function getAuralTapHabit(ex, taps) {
+  if (ex.level === 3 || taps.length < 5) return null;
+  const gaps = taps.slice(1).map((t, i) => (t - taps[i]) / ex.beat).sort((a, b) => a - b);
+  const gap = gaps[gaps.length >> 1];
+  if (gap > 1.7 && gap < 2.3) return "half";
+  if (gap < 0.65) return "extra";
+  const angles = taps.map(t => t / ex.beat * 2 * Math.PI);
+  const x = angles.reduce((sum, a) => sum + Math.cos(a), 0) / taps.length;
+  const y = angles.reduce((sum, a) => sum + Math.sin(a), 0) / taps.length;
+  const phase = Math.atan2(y, x) / (2 * Math.PI);
+  return Math.abs(gap - 1) < 0.15 && Math.hypot(x, y) > 0.8 && (phase > 0.36 || phase < -0.24) ? "offset" : null;
+}
+
+function judgeAuralTaps(ex, taps) {
   if (!taps.length) return "empty";
-  if (taps.length * 2 === expected.length && taps.every((t, i) => Math.abs(t - expected[2 * i]) <= tolerance)) return "half";
-  if (taps.length < expected.length) return "missing";
-  if (taps.length > expected.length) return "extra";
-  return taps.every((t, i) => Math.abs(t - expected[i]) <= tolerance) ? "hit" : "shift";
+  const { isPassed, misses, extras } = scoreAuralTaps(ex, taps);
+  if (isPassed) return "hit";
+  return getAuralTapHabit(ex, taps) || (extras > misses ? "extra" : misses > extras ? "missing" : "shift");
 }
 
 function auralTapHint(result) {
@@ -200,10 +293,46 @@ function auralTapHint(result) {
     case "half": return tr("Halbes Tempo – tippe jeden Schlag.", "Half speed — tap every beat.");
     case "missing": return tr("Es fehlen Schläge.", "Some taps are missing.");
     case "extra": return tr("Du hast zu oft getippt.", "You tapped too many times.");
-    case "shift": return tr("Zeitlich versetzt – höre noch einmal.", "Out of time — listen again.");
-    case "hit": return tr("Im Takt!", "In time!");
-    default: return tr("Bereit zum Klopfen", "Ready to Tap");
+    case "offset": return tr("Gleichmäßig, aber neben dem Schlag.", "Steady, but off the beat.");
+    default: return tr("Zeitlich versetzt – höre noch einmal.", "Out of time — listen again.");
   }
+}
+
+function isAuralPulseMiss(ex) {
+  return Boolean(ex.expected && !ex.entryResult && !ex.pulseSession && ex.tapResult && !["empty", "hit"].includes(ex.tapResult));
+}
+
+function getAuralScore(ex) {
+  return ex.pulseSession?.score || ex.tapScore || scoreAuralTaps(ex, [], -Infinity);
+}
+
+function formatAuralHits(ex) {
+  const { count, slots } = getAuralScore(ex);
+  return `${count}/${slots.length}`;
+}
+
+// Bühnentexte einer Tipprunde. Das Ziel steht vor und während der Runde in der ersten Zeile.
+function getAuralPulseStage(ex) {
+  const session = ex.pulseSession;
+  if (ex.entryResult) return {
+    sub: ex.isSolved ? tf("{hit}/{tot} Treffer", "{hit}/{tot} hits", { hit: getAuralScore(ex).count, tot: getAuralScore(ex).slots.length }) : tr("Lösung", "Solution"),
+    main: ex.isSolved ? tr("Geschafft!", "Well done!") : tr("Übersprungen", "Skipped"),
+    text: ex.targetItem.label
+  };
+  if (isAuralPulseMiss(ex)) return {
+    sub: tr("Noch nicht geschafft", "Not there yet"), main: formatAuralHits(ex), text: auralTapHint(ex.tapResult)
+  };
+  const echo = ex.level === 3;
+  const sub = tf("Ziel: {n} Treffer", "Goal: {n} hits",
+    { n: echo ? `${ex.expected.length - AURAL_ECHO_MISTAKES}/${ex.expected.length}` : AURAL_PULSE_GOAL });
+  if (!session) return { sub, main: tr("Bereit?", "Ready?"), text: auralHint(ex.type, ex.level) };
+  if (session.taps.length) return { sub, main: formatAuralHits(ex), text: session.feedback };
+  if (session.ready) return echo
+    ? { sub, main: tr("Jetzt du", "Your turn"), text: tr("Tippe auf die Fläche", "Tap the pad") }
+    : { sub, main: tr("Tippe mit", "Tap along"), text: tr("Steig ein, sobald du den Puls spürst.", "Join in as soon as you feel the beat.") };
+  return session.isNext
+    ? { sub, main: tr("Gleich …", "Get ready …"), text: tr("Gleich bist du dran.", "You’re up next.") }
+    : { sub, main: tr("Hör zu", "Listen"), text: auralHint(ex.type, ex.level) };
 }
 
 // Das Tippfeld nimmt nur Schläge an. Start, Stopp und Weiter liegen allein in der Transportleiste.
@@ -212,18 +341,25 @@ function getAuralPadContent(ex) {
   if (ex.entryResult) {
     return {
       phase: ex.isSolved ? "is-ready" : "",
-      title: ex.isSolved ? tr("Im Takt!", "In time!") : tr("Übersprungen", "Skipped"),
+      title: ex.isSolved ? tr("Geschafft!", "Well done!") : tr("Übersprungen", "Skipped"),
       sub: ex.isSolved && state.settings.autoNextAfterCorrect ? tr("Nächste Runde startet gleich…", "Next round starting soon…") : ""
     };
   }
   if (!session) {
-    return { phase: "", title: auralTapHint(ex.tapResult), sub: tr("Tippe „▶ Abspielen“ oder drücke die Leertaste", "Tap “▶ Play” or press Spacebar") };
+    return { phase: "", title: isAuralPulseMiss(ex) ? tr("Noch nicht geschafft", "Not there yet") : tr("Bereit zum Klopfen", "Ready to Tap"),
+      sub: ex.tapResult === "offset" ? tr("Bluetooth-Kopfhörer? Miss die Tap-Verzögerung in den Einstellungen.", "Bluetooth headphones? Measure the tap latency in Settings.")
+        : getTapStartHint() };
   }
-  if (!session.ready && !session.taps.length) return { phase: "is-counting", title: tr("Zuhören", "Listen"), sub: "" };
+  if (!session.ready) return { phase: "is-counting",
+    title: session.isNext ? tr("Gleich bist du dran.", "You’re up next.") : tr("Zuhören", "Listen"),
+    sub: session.isEarly ? tr("Noch einen Moment – erst zu Ende hören!", "Hold on — listen to the whole demo first!") : "" };
+  const { count, slots } = session.score;
   return {
     phase: "is-ready",
-    title: session.taps.length ? tf("{n} Schläge", "{n} beats", { n: session.taps.length }) : tr("Jetzt tippen", "Tap now"),
-    sub: tr("Tippe auf das Pad oder die Leertaste", "Tap the pad or press Spacebar")
+    title: !session.taps.length ? tr("Jetzt tippen", "Tap now")
+      : ex.level === 3 ? tf("{n} von {total} Taps", "{n} of {total} taps", { n: session.taps.length, total: slots.length })
+      : tf("Noch {n} Treffer", "Hits to go: {n}", { n: slots.length - count }),
+    sub: getTapPadHint()
   };
 }
 
@@ -236,24 +372,57 @@ function auralPadHtml(ex) {
   </button>`;
 }
 
-// Ohne Neuaufbau, damit Finger und Fokus auf dem Feld bleiben
-function updateAuralPad(ex, isHit = false) {
+function auralSlotText(slot, i) {
+  return slot === "hit" ? "✓" : slot === "missed" ? "–" : String(i + 1);
+}
+
+function auralSlotClass(slot) {
+  return "aural-slot" + (slot ? " is-" + slot : "");
+}
+
+function auralGoalHtml(slots) {
+  return `<div class="aural-goal" style="--aural-slots:${slots.length}" dir="ltr" aria-hidden="true">${slots
+    .map((slot, i) => `<span class="${auralSlotClass(slot)}">${auralSlotText(slot, i)}</span>`).join("")}</div>`;
+}
+
+function getAuralTapPrompt(ex) {
+  if (!ex.pulseSession) return auralLevelLabel(ex.level, ex.type);
+  return ex.pulseSession.ready ? tr("Tippe auf die Fläche", "Tap the pad") : tr("Zuhören", "Listen");
+}
+
+// Laufende Runde nachführen, ohne Neuaufbau, damit Finger und Fokus auf dem Feld bleiben
+function updateAuralLive(ex) {
+  const { sub, main, text } = getAuralPulseStage(ex);
+  document.getElementById("stageSubtext").textContent = sub;
+  document.getElementById("stageMainText").textContent = main;
+  document.getElementById("stageFunctionText").textContent = text;
+  document.getElementById("inputPromptText").textContent = getAuralTapPrompt(ex);
+  const { slots } = getAuralScore(ex);
+  document.querySelectorAll("#barsGrid .aural-slot").forEach((el, i) => {
+    el.className = auralSlotClass(slots[i]);
+    el.textContent = auralSlotText(slots[i], i);
+  });
   const pad = document.querySelector("[data-aural-pad]");
   if (!pad) return;
-  const { phase, title, sub } = getAuralPadContent(ex);
-  pad.classList.toggle("is-counting", phase === "is-counting");
-  pad.classList.toggle("is-ready", phase === "is-ready");
-  pad.querySelector(".rhythm-pad-title").textContent = title;
-  pad.querySelector(".rhythm-pad-sub").textContent = sub;
-  if (!isHit) return;
+  const content = getAuralPadContent(ex);
+  pad.classList.toggle("is-counting", content.phase === "is-counting");
+  pad.classList.toggle("is-ready", content.phase === "is-ready");
+  pad.querySelector(".rhythm-pad-title").textContent = content.title;
+  pad.querySelector(".rhythm-pad-sub").textContent = content.sub;
+}
+
+function flashAuralPad(ex, isOff) {
+  const pad = document.querySelector("[data-aural-pad]");
+  if (!pad) return;
+  pad.classList.toggle("is-off", isOff);
   pad.classList.add("is-hit");
   const count = ex.pulseSession.taps.length;
   audioEngine.registerTimer(() => {
-    if (ex.pulseSession?.taps.length === count) pad.classList.remove("is-hit");
+    if (ex.pulseSession?.taps.length === count) pad.classList.remove("is-hit", "is-off");
   }, 110);
 }
 
-// Wer am Ende einen Schlag zu viel tippt, soll damit nichts auslösen
+// Wer nach dem letzten Treffer weitertippt, soll damit nichts auslösen
 function isAuralTapLocked(ex) {
   return Date.now() < (ex.tapLockUntil || 0);
 }
@@ -263,15 +432,72 @@ function cancelAuralPulse(ex) {
   if (state.currentExercise === ex && state.currentView === "exercise") syncAural(ex);
 }
 
-function auralTap(ex) {
+function getAuralRoundMs(ex) {
+  const { start, extra } = ex.pulseSession;
+  return (getAudibleAudioClockSec() - start) * 1000 - extra - ex.startMs;
+}
+
+function auralTap(ex, event = null) {
   const session = ex.pulseSession;
   if (!session || ex !== state.currentExercise || session.id !== audioEngine.playbackId) return;
-  const ms = (getAudibleAudioClockSec() - session.start) * 1000 - session.extra - ex.startMs;
-  if (ms < -ex.beat * 0.45 || ms >= ex.endMs - ex.startMs) return;
-  session.taps.push(ms);
-  document.querySelectorAll(".aural-rhythm .phrase-pulse").forEach((el, i) =>
-    el.classList.toggle("active", i === (session.taps.length - 1) % 8));
-  updateAuralPad(ex, true);
+  const ms = getAuralRoundMs(ex) - getInputLagMs(event);
+  if (ms < -ex.beat * 0.45) {
+    session.isEarly = true;
+    updateAuralLive(ex);
+    return;
+  }
+  const { taps } = session;
+  if (ms >= ex.tapEndMs - ex.startMs || (taps.length && ms - taps[taps.length - 1] < TAP_BOUNCE_MS)) return;
+  taps.push(ms);
+  session.ready = true;
+  session.score = scoreAuralTaps(ex, taps, ms);
+  const match = session.score.matches.find(m => m?.tapIdx === taps.length - 1);
+  const habit = match ? null : getAuralTapHabit(ex, taps.slice(-6));
+  const isClose = match && Math.abs(match.diff) > ex.beat * 0.15;
+  session.feedback = habit ? auralTapHint(habit) : !match ? tr("Daneben", "Missed")
+    : !isClose ? tr("Im Takt!", "In time!")
+    : match.diff < 0 ? tr("Etwas zu früh", "A little early") : tr("Etwas zu spät", "A little late");
+  if (session.score.isDone) return endAuralRound(ex);
+  updateAuralLive(ex);
+  flashAuralPad(ex, !match);
+}
+
+// Zwischen den Tipps: Einsatz ankündigen und verpasste Schläge zeigen
+function followAuralRound(ex) {
+  const session = ex.pulseSession;
+  const ms = getAuralRoundMs(ex);
+  if (!session.ready) {
+    const isNext = ms >= -2 * ex.beat;
+    if (ms >= -240) {
+      session.ready = true;
+      announceForScreenReader(tr("Jetzt tippen", "Tap now"));
+    } else if (isNext === Boolean(session.isNext)) return;
+    session.isNext = isNext;
+    updateAuralLive(ex);
+    return;
+  }
+  if (!session.taps.length && ex.level !== 3) return;
+  const { misses } = session.score;
+  session.score = scoreAuralTaps(ex, session.taps, ms);
+  if (session.score.isDone) return endAuralRound(ex);
+  if (session.score.misses <= misses) return;
+  session.feedback = getAuralTapHabit(ex, session.taps.slice(-6)) === "half" ? auralTapHint("half") : tr("Schlag verpasst", "Missed a beat");
+  updateAuralLive(ex);
+}
+
+function endAuralRound(ex) {
+  const { taps, start } = ex.pulseSession;
+  const beatSec = ex.beat / 1000;
+  ex.pulseSession = null;
+  // Letzter Schlag im Raster: Von dort aus läuft der Puls in die klingende Antwort weiter
+  ex.pulseEndSec = start + Math.floor((getAudioClockSec() - start) / beatSec) * beatSec;
+  ex.tapLockUntil = Date.now() + ex.beat * 1.5;
+  ex.tapResult = auralMixReady() ? judgeAuralTaps(ex, taps) : "empty";
+  ex.tapScore = ex.tapResult === "empty" ? null : scoreAuralTaps(ex, taps);
+  stopPlayback({ preserveStage: true });
+  if (ex.tapResult === "empty") syncAural(ex, "[data-aural-pad]");
+  else if (ex.tapResult === "hit" && ex.answer.length) syncAural(ex, "[data-aural-choice]");
+  else finishAural(ex);
 }
 
 function auralMixReady() {
@@ -300,9 +526,11 @@ function playAural({ ex, currentId }) {
   const start = playAuralEvents(ex);
   const tapping = ex.expected && !ex.entryResult && ex.tapResult !== "hit" && !isExerciseTutorialRunning();
   const extra = tapping ? loadTapLatencyExtraMs() ?? 0 : 0;
-  if (tapping) ex.pulseSession = { start, id: currentId, extra, taps: [] };
+  // Beim Puls ist man sofort dran, das Echo wartet auf seinen Einsatz
+  if (tapping) ex.pulseSession = { start, id: currentId, extra, taps: [], ready: ex.level !== 3, feedback: "",
+    score: scoreAuralTaps(ex, [], -Infinity) };
   syncAural(ex, tapping ? "[data-aural-pad]" : null);
-  const end = ex.endMs || Math.max(...ex.events.map(e => e.time + e.duration)) + 150;
+  const end = (tapping ? ex.tapEndMs : ex.endMs) || Math.max(...ex.events.map(e => e.time + e.duration)) + 150;
   // Die Auswertung wartet auf die hörbare Uhr, auch bei Bluetooth-Ausgabe.
   function tick() {
     if (state.currentExercise !== ex || currentId !== audioEngine.playbackId) return;
@@ -313,26 +541,14 @@ function playAural({ ex, currentId }) {
     }
     const elapsed = (getAudibleAudioClockSec() - start) * 1000 - extra;
     if (elapsed < end) {
-      if (tapping && elapsed >= ex.startMs - 240 && !ex.pulseSession.ready) {
-        ex.pulseSession.ready = true;
-        updateAuralPad(ex);
-        document.getElementById("stageMainText").textContent = tr("Jetzt du", "Your turn");
-        announceForScreenReader(tr("Jetzt tippen", "Tap now"));
-      }
+      if (tapping) followAuralRound(ex);
+      if (tapping && !ex.pulseSession) return;
       audioEngine.registerTimer(tick, Math.min(60, Math.max(10, end - elapsed)));
       return;
     }
+    if (tapping) return endAuralRound(ex);
     state.isPlaying = false;
     updatePlayButtonUI(false);
-    if (tapping) {
-      const taps = ex.pulseSession.taps;
-      ex.pulseSession = null;
-      ex.pulseEndSec = start + ex.endMs / 1000;
-      ex.tapLockUntil = Date.now() + ex.beat;
-      ex.tapResult = auralMixReady() ? judgeAuralPulse(ex.expected, taps, ex.beat) : "empty";
-      if (ex.tapResult !== "empty" && (ex.tapResult !== "hit" || !ex.answer.length)) return finishAural(ex);
-      syncAural(ex, "[data-aural-choice]");
-    }
     if (isExerciseTutorialRunning()) onExerciseTutorialPlaybackEnded(ex);
     else if (!ex.expected && !ex.entryResult && state.settings.loop) {
       audioEngine.registerTimer(() => {
@@ -343,7 +559,7 @@ function playAural({ ex, currentId }) {
   audioEngine.registerTimer(tick, tapping ? 80 : end);
 }
 
-function advanceAural(ex) {
+function advanceAural(ex, isAuto = false) {
   if (state.currentExercise !== ex || !ex.entryResult || ex.isTutorialDemo) return;
   stopPlayback({ preserveStage: true });
   if (!handlePracticeMixNotationAdvance(ex, ex.entryResult)) generateExercise();
@@ -351,6 +567,9 @@ function advanceAural(ex) {
   if (ex.expected && document.activeElement?.id === "skipBtn") {
     document.querySelector("[data-aural-pad]")?.focus({ preventScroll: true });
   }
+  const next = state.currentExercise;
+  if (isAuto && next !== ex && next?.type === "aural-pulse" && !state.isPlaying && state.currentView === "exercise"
+    && !isExerciseTutorialRunning()) playSequence();
 }
 
 function finishAural(ex, skip = false) {
@@ -400,7 +619,7 @@ function finishAural(ex, skip = false) {
   syncAural(ex, !ex.expected ? "[data-entry-check]" : skip || ex.answer.length ? "#skipBtn" : "[data-aural-pad]");
   if (!skip) {
     continueWithSuccessEcho(ex, successEcho, 1700, () => {
-      if (state.currentView === "exercise" && state.settings.autoNextAfterCorrect) advanceAural(ex);
+      if (state.currentView === "exercise" && state.settings.autoNextAfterCorrect) advanceAural(ex, true);
     }, {
       autoNext: state.settings.autoNextAfterCorrect && !isAuralDescription(ex),
       startAtSec: ex.expected ? getNextPulseSec(ex.pulseEndSec, ex.beat / 1000) : 0
@@ -450,7 +669,10 @@ function syncAural(ex, focus) {
   renderAuralControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   queueFitExerciseLayout(false);
-  announceForScreenReader(document.getElementById("inputPromptText").textContent);
+  // Nach einer Tipprunde zählt das Ergebnis, sonst die nächste Frage
+  if (ex.expected && !ex.isTutorialDemo && (ex.isSolved || isAuralPulseMiss(ex))) announceStageFeedback();
+  else announceFeedbackLines(["", document.getElementById("inputPromptText").textContent,
+    !ex.expected && ex.errors.includes(ex.pos) ? auralMistakeHint(ex, ex.pos) : ""]);
 }
 
 function selectAural(ex, key) {
@@ -465,27 +687,25 @@ function selectAural(ex, key) {
 function renderAural({ ex }) {
   const resolved = Boolean(ex.entryResult);
   const tapping = ex.expected && !resolved && ex.tapResult !== "hit";
-  const wrong = ex.errors.length > 0 || (tapping && ex.tapResult && ex.tapResult !== "empty" && !ex.pulseSession);
+  const wrong = ex.errors.length > 0 || isAuralPulseMiss(ex);
   const label = auralLevelLabel(ex.level, ex.type);
   const cadence = ex.type === "aural-cadence";
   const features = ex.type === "aural-features";
   const topic = features ? AURAL_FEATURES[ex.level - 1][ex.pos] : null;
   const topicTitle = topic === "texture" ? tr("Satzart", "Texture") : topic === "form" ? tr("Form", "Form")
     : features ? phraseTopic({ question: topic }) : "";
-  const prompt = resolved ? tr("Lösung", "Solution") : tapping ? ex.pulseSession
-    ? tr("Tippe auf die Fläche", "Tap the pad") : label
+  const prompt = resolved ? ex.expected && ex.isSolved ? tr("Geschafft!", "Well done!") : tr("Lösung", "Solution") : tapping ? getAuralTapPrompt(ex)
     : auralQuestion(ex, ex.pos);
   document.getElementById("moduleTitleText").textContent = getLocalizedMixModeLabel(ex.type);
   document.getElementById("targetBarBadge").textContent = ex.type === "aural-cadence"
     ? phraseText(ex.minor ? "minor" : "major") : tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level });
   document.getElementById("inputPromptText").textContent = wrong && !tapping
-    ? tf("Korrigiere – {field}", "Correct – {field}", { field: prompt }) : prompt;
+    ? tf("Korrigiere – {field}", "Try again – {field}", { field: prompt }) : prompt;
   document.getElementById("tonicRefRow").classList.add("hidden");
   const grid = document.getElementById("barsGrid");
   grid.className = "bars-grid is-cadence-dictation is-symbols-only";
   grid.innerHTML = tapping || !ex.answer.length
-    ? `<div class="aural-rhythm" dir="ltr" aria-hidden="true">${Array.from({ length: 8 }, () =>
-      '<span class="phrase-pulse">•</span>').join("")}</div>`
+    ? auralGoalHtml(getAuralScore(ex).slots)
     : `<div class="cd-pos-strip jazz-positions aural-fields${cadence ? " aural-chords" : ""}" style="--cd-cols:${ex.answer.length}">
       ${ex.answer.map((key, i) => {
         const shown = resolved ? key : ex.draft[i];
@@ -494,7 +714,7 @@ function renderAural({ ex }) {
         const error = ex.errors.includes(i);
         return `<button class="cd-pos-card${ex.pos === i ? " is-selected" : ""}${error ? " is-wrong" : ""}"
           data-aural-pos="${i}" aria-pressed="${ex.pos === i}" aria-invalid="${error}"
-          aria-label="${escapeHtml(`${number}: ${auralQuestion(ex, i)} · ${value}`)}"
+          aria-label="${escapeHtml(formatEntryStatusLabel(`${number}: ${value} · ${auralQuestion(ex, i)}`, error ? "wrong" : ""))}"
           ${resolved || (i > 0 && !ex.draft[0]) ? "disabled" : ""}>
           <span class="cd-pos-num">${number}${error ? " ×" : ""}</span>
           <span class="cd-pos-sym">${escapeHtml(value)}</span></button>`;
@@ -506,17 +726,20 @@ function renderAural({ ex }) {
   if (ex.isTutorialDemo) return;
   setCentralStageMode(wrong || ex.mixWarning ? "stage-wrong" : ex.isSolved ? "stage-playing" : "stage-idle");
   updateStageMascot(ex.isSolved ? "happy" : wrong ? "thinking" : "idle");
-  document.getElementById("stageSubtext").textContent = resolved
-    ? tr("Lösung", "Solution") : features ? label : cadence
-      ? tr("Tonika + Schluss", "Tonic + ending") : tr("Puls und Echo", "Pulse and echo");
+  const mistake = ex.errors.includes(ex.pos) && !ex.expected ? auralMistakeHint(ex, ex.pos) : "";
+  const pulse = ex.expected ? tapping || resolved ? getAuralPulseStage(ex) : {
+    sub: tf("{hit}/{tot} Treffer", "{hit}/{tot} hits", { hit: getAuralScore(ex).count, tot: getAuralScore(ex).slots.length }),
+    main: prompt, text: tr("Zähle von einem Akzent zum nächsten.", "Count from one accent to the next.")
+  } : null;
+  document.getElementById("stageSubtext").textContent = pulse ? pulse.sub : resolved
+    ? tr("Lösung", "Solution") : ex.errors.length ? tr("NOCH NICHT GANZ", "NOT QUITE") : features ? label : tr("Tonika + Schluss", "Tonic + ending");
   document.getElementById("stageMainText").textContent = ex.mixWarning
-    ? tr("Mixer öffnen", "Open mixer") : resolved
+    ? tr("Mixer öffnen", "Open mixer") : pulse ? pulse.main : resolved
       ? ex.isSolved ? tr("Richtig!", "Correct!") : tr("Übersprungen", "Skipped")
-      : tapping ? ex.pulseSession ? tr("Hör zu", "Listen") : tr("Bereit?", "Ready?")
       : topicTitle || prompt;
   document.getElementById("stageFunctionText").textContent = ex.mixWarning
     ? tr("Aktiviere ein Akkordinstrument im Mixer.", "Enable a chord instrument in the mixer.")
-    : wrong && tapping ? auralTapHint(ex.tapResult) : resolved
+    : mistake ? mistake : pulse ? pulse.text : resolved
       ? ex.targetItem.label : cadence ? tr("Zähle ab dem zweiten Klang.", "Count from the second chord.")
       : features && !isAuralDescription(ex) ? prompt : auralHint(ex.type, ex.level);
   renderStageStreakUI();
@@ -530,7 +753,7 @@ function renderAuralControls({ ex, btnGrid }) {
   const choices = tapping || (ex.entryResult && !ex.expected) ? [] : ex.options[ex.pos] || [];
   const chosen = pulseDone ? ex.answer[ex.pos] : ex.draft[ex.pos];
   const action = ex.entryResult ? tr("Weiter", "Next") : tr("Prüfen", "Check");
-  btnGrid.innerHTML = `<div class="jazz-entry aural-controls">
+  btnGrid.innerHTML = `<div class="jazz-entry aural-controls${ex.expected ? " is-pulse" : ""}">
     ${ex.entryResult && isAuralDescription(ex) ? `<div class="aural-description">${escapeHtml(auralDescription(ex))}</div>` : ""}
     ${ex.mixWarning && !ex.entryResult ? `<button class="cd-soft-btn" data-aural-mixer>${tr("Mixer öffnen", "Open mixer")}</button>`
     : tapping || (pulseDone && !choices.length) ? auralPadHtml(ex)
@@ -540,7 +763,7 @@ function renderAuralControls({ ex, btnGrid }) {
     ${pulseDone ? "" : `<div class="entry-footer cd-footer"><button class="btn-primary-action" data-entry-check="1"
       ${!ex.entryResult && ex.draft.includes(null) ? "disabled" : ""}>${action}</button></div>`}`}
     </div>`;
-  btnGrid.querySelector("[data-aural-mixer]")?.addEventListener("click", () => document.getElementById("openMixerBtn").click());
+  btnGrid.querySelector("[data-aural-mixer]")?.addEventListener("click", () => openMixerModal());
   btnGrid.querySelectorAll("[data-aural-choice]").forEach(btn =>
     btn.addEventListener("click", () => {
       if (!isAuralTapLocked(ex)) selectAural(ex, btn.dataset.auralChoice);
@@ -556,19 +779,59 @@ function renderAuralControls({ ex, btnGrid }) {
   pad.addEventListener("pointerdown", e => {
     if (e.button !== 0) return;
     e.preventDefault();
-    auralTap(ex);
+    auralTap(ex, e);
   });
   pad.addEventListener("click", e => { if (!e.detail) auralTap(ex); });
   // Die Leertaste zählt schon beim Drücken (app.js), das Loslassen darf nicht noch einmal tippen
   pad.addEventListener("keyup", e => { if (e.key === " ") e.preventDefault(); });
 }
 
+// Stufen ohne Taktfrage: Das Tutorial zeigt die Felder und lässt richtiges und falsches Tippen vergleichen
+function auralTapLens(sourceEx) {
+  const { level } = sourceEx;
+  const echo = level === 3;
+  const ex = buildAuralExercise("aural-pulse", level, auralPool("aural-pulse", level)[0]);
+  const beats = Array.from({ length: 8 }, (_, i) => i * ex.beat);
+  const taps = {
+    right: echo ? ex.expected : beats,
+    wrong: echo ? beats : beats.map(t => t + ex.beat / 2)
+  };
+  const score = id => id ? scoreAuralTaps(ex, taps[id]) : scoreAuralTaps(ex, taps.right.slice(0, 5), taps.right[4]);
+  return {
+    title: auralLevelLabel(level, ex.type),
+    goal: auralHint(ex.type, level),
+    note: echo ? tr("Jeder Ton hat ein Feld. Ein Fehler ist erlaubt.", "Every note has a box. One mistake is allowed.")
+      : tr("Steig ein, wann du willst. Ein verpasster Schlag leert ein Feld.", "Join in whenever you like. A missed beat empties a box."),
+    tip: echo ? tr("Tippe jeden Ton, nicht nur den Puls.", "Tap every note, not just the beat.")
+      : tr("Tippe genau auf die Töne, nicht dazwischen.", "Tap right on the notes, not in between."),
+    row: id => auralGoalHtml(score(id).slots),
+    options: ["right", "wrong"].map(id => ({
+      id, tone: id === "right" ? "sage" : "peach",
+      title: id === "right" ? tr("Richtig getippt", "Tapped right") : echo ? tr("Nur der Puls", "Just the beat") : tr("Dazwischen", "In between"),
+      sub: tf("{hit}/{tot} Treffer", "{hit}/{tot} hits", { hit: score(id).count, tot: score(id).slots.length }),
+      play() {
+        prepareAudioNonBlocking();
+        audioEngine.stopPlayback();
+        const endMs = 8 * ex.beat;
+        const start = playAuralEvents({ ...ex, events: ex.events.filter(event => event.time < endMs) });
+        audioEngine.playRhythmSequence(taps[id].map(t => [t, "clave", 0.9]), start);
+      }
+    }))
+  };
+}
+
 function auralTutorial(mode) {
   const pulse = mode === "aural-pulse";
   const level = pulse ? 2 : 1;
   const pair = pulse ? ["3/4", "4/4"] : mode === "aural-cadence" ? ["V-I", "IV-I"] : ["loud-legato", "soft-staccato"];
-  const demo = key => ({ ...buildAuralExercise(mode, level, key), isTutorialDemo: true, tapResult: pulse ? "hit" : null });
-  const hint = () => auralHint(mode);
+  const demo = key => {
+    const ex = { ...buildAuralExercise(mode, level, key), isTutorialDemo: true, tapResult: pulse ? "hit" : null };
+    if (!pulse) return ex;
+    // Zum Vergleichen reichen zwölf Schläge
+    const endMs = 12 * ex.beat;
+    return { ...ex, endMs, events: ex.events.filter(event => event.time < endMs) };
+  };
+  const hint = () => auralHint(mode, level);
   const tip = () => pulse ? tr("Zähle von einem Akzent zum nächsten.", "Count from one accent to the next.")
     : mode === "aural-cadence" ? tr("Höre auf den Sprung im Bass.", "Listen for the leap in the bass.")
     : tr("Achte auf Lautstärke und Lücken zwischen den Tönen.", "Listen for volume and gaps between notes.");
@@ -578,13 +841,15 @@ function auralTutorial(mode) {
       `<circle cx="${25 + 32 * i}" cy="${60 - (ev.midis[0] - 60) * 2}" r="${4 + 8 * (ev.velocity || 0.6)}"/>`).join("");
     return `<svg viewBox="0 0 280 110" aria-hidden="true" fill="currentColor">${dots}</svg>`;
   };
+  const tapLens = ex => pulse && ex?.type === mode && ex.level !== level ? auralTapLens(ex) : null;
   return {
     groupId: mode, title: () => getLocalizedMixModeLabel(mode),
     lens: {
-      ideaTitle: () => auralLevelLabel(level, mode), ideaText: hint, ideaMascotNote: tip, ideaSvg: () => graphic(),
-      contrastTitle: () => tr("Hörvergleich", "Listening comparison"), contrastHint: tip,
-      contrastDoneHint: hint, contrastSvg: graphic,
-      contrastOptions: () => pair.map((id, i) => ({
+      ideaTitle: ex => tapLens(ex)?.title || auralLevelLabel(level, mode), ideaText: ex => tapLens(ex)?.goal || hint(),
+      ideaMascotNote: ex => tapLens(ex)?.note || tip(), ideaSvg: ex => tapLens(ex)?.row() || graphic(),
+      contrastTitle: () => tr("Vergleich", "Comparison"), contrastHint: ex => tapLens(ex)?.tip || tip(),
+      contrastDoneHint: ex => tapLens(ex)?.goal || hint(), contrastSvg: (id, ex) => tapLens(ex)?.row(id) || graphic(id),
+      contrastOptions: ex => tapLens(ex)?.options || pair.map((id, i) => ({
         id, tone: i ? "sage" : "peach", title: demo(id).targetItem.label, sub: auralLevelLabel(level, mode),
         play() {
           prepareAudioNonBlocking();
@@ -592,8 +857,10 @@ function auralTutorial(mode) {
           playAuralEvents(demo(id));
         }
       })),
-      trickTitle: () => tr("Hörtipps", "Listening tips"), tricks: () => [tip(), hint()],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      trickTitle: () => tr("Hörtipps", "Listening tips"),
+      tricks: ex => { const lens = tapLens(ex); return lens ? [lens.tip, lens.note] : [tip(), hint()]; },
+      startsExercise: ex => Boolean(tapLens(ex)),
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: () => demo(pair[0]),
     guided: {

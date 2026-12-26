@@ -202,7 +202,7 @@ function getMidiPlayModeTitle(mode) {
 function getMidiPlayRefLabel(mode) {
   if (mode === "midi-chord") return tr("Basston", "Bass Note");
   if (mode === "midi-scale") return tr("Grundton", "Root");
-  return tr("Ausgangston", "Root Note");
+  return tr("Ausgangston", "Starting Note");
 }
 
 // Eingabe-Hinweis über dem Antwortbereich – je nachdem, ob ein MIDI-Gerät verbunden ist
@@ -341,6 +341,7 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
   if (!ex || !ex.midiTask || !isMidiPlayMode(ex.type)) return;
   if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
   audioEngine.stopPlayback();
+  const playId = audioEngine.playbackId;
   const task = ex.midiTask;
   _midiPlay.showSolutionHint = true;
 
@@ -351,10 +352,9 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
   if (ex.type === "midi-interval") {
     const notes = [midiToNote(task.rootMidi), midiToNote(task.targetMidi)];
     audioEngine.playStep([notes[0]], 0.55, null, "interval", { velocity: 0.75 });
-    setTimeout(() => {
-      if (state.currentExercise === ex && state.currentView === "exercise") {
-        audioEngine.playStep([notes[1]], 0.9, null, "interval", { velocity: 0.82 });
-      }
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== playId || state.currentExercise !== ex || state.currentView !== "exercise") return;
+      audioEngine.playStep([notes[1]], 0.9, null, "interval", { velocity: 0.82 });
     }, 520);
   } else if (ex.type === "midi-chord") {
     const notes = task.targetMidis.map(m => midiToNote(m));
@@ -362,11 +362,12 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
   } else if (ex.type === "midi-scale") {
     const stepMs = 240;
     task.scaleMidis.forEach((m, idx) => {
-      setTimeout(() => {
-        if (state.currentExercise === ex && state.currentView === "exercise") {
-          audioEngine.playStep([midiToNote(m)], 0.35, null, "interval", { velocity: 0.76 });
-        }
-      }, idx * stepMs);
+      const fire = () => {
+        if (audioEngine.playbackId !== playId || state.currentExercise !== ex || state.currentView !== "exercise") return;
+        audioEngine.playStep([midiToNote(m)], 0.35, null, "interval", { velocity: 0.76 });
+      };
+      if (idx === 0) fire();
+      else audioEngine.registerTimer(fire, idx * stepMs);
     });
   }
 
@@ -375,19 +376,13 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
 
 // ---------- Eingabe-Verarbeitung (MIDI & Bildschirm-Rückfall) ----------
 
+/** Gespieltes Intervall mit Richtung, z. B. „Kleine Terz ↘“. Über die Dezime hinaus zählt es Halbtöne. */
 function describePlayedIntervalFromSemis(semis) {
   const abs = Math.abs(Math.round(semis));
-  if (abs === 0) return tr("Prime (gleicher Ton)", "Unison (same note)");
-  const map = {
-    1: "m2", 2: "M2", 3: "m3", 4: "M3", 5: "P4", 6: "TT",
-    7: "P5", 8: "m6", 9: "M6", 10: "m7", 11: "M7", 12: "P8"
-  };
-  const key = map[abs];
-  if (key && typeof getLocalizedIntervalDef === "function") {
-    const def = getLocalizedIntervalDef(key);
-    if (def?.name) return def.name;
-  }
-  return tf("{n} Halbtöne", "{n} semitones", { n: abs });
+  if (abs === 0) return tr("Gleicher Ton", "Same note");
+  const key = Object.keys(HARMONIC_DATA.intervals).find(k => HARMONIC_DATA.intervals[k].semitones === abs);
+  const name = key ? getLocalizedIntervalDef(key).label : tf("{n} Halbtöne", "{n} semitones", { n: abs });
+  return `${name}\u00a0${semis < 0 ? "↘" : "↗"}`;
 }
 
 function handleMidiPlaySolved(ex, headline, subline) {
@@ -486,7 +481,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
       if (res.status === "wrong-octave") {
         const dirWord = res.octaveDiff > 0 ? tr("zu hoch", "too high") : tr("zu tief", "too low");
         document.getElementById("stageSubtext").textContent = tr("RICHTIGER TON, ANDERE OKTAVE", "RIGHT NOTE, WRONG OCTAVE");
-        document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)} (${dirWord})`;
+        document.getElementById("stageMainText").textContent = `${formatMidiPlayNote(midi)} (${dirWord})`;
         document.getElementById("stageFunctionText").textContent = tf(
           "Gesucht: {dir} ab {root}",
           "Target: {dir} from {root}",
@@ -495,7 +490,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
       } else {
         const playedName = describePlayedIntervalFromSemis(res.playedSemis);
         document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
-        document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)} (${playedName})`;
+        document.getElementById("stageMainText").textContent = `${formatMidiPlayNote(midi)} (${playedName})`;
         document.getElementById("stageFunctionText").textContent = tf(
           "Gesucht: {name} {arrow} ab {root}",
           "Target: {name} {arrow} from {root}",
@@ -534,7 +529,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
         setCentralStageMode("stage-wrong");
         updateStageMascot("thinking");
         document.getElementById("stageSubtext").textContent = tr("BASSTON PRÜFEN", "CHECK THE BASS NOTE");
-        document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
+        document.getElementById("stageMainText").textContent = held.map(m => formatMidiPlayNote(m)).join(" · ");
         document.getElementById("stageFunctionText").textContent = tf(
           "Richtige Töne, aber für {inv} muss {bass} ganz unten liegen!",
           "Right notes, but for {inv} the lowest note must be {bass}!",
@@ -544,7 +539,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
         setCentralStageMode("stage-wrong");
         updateStageMascot("thinking");
         document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
-        document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
+        document.getElementById("stageMainText").textContent = held.map(m => formatMidiPlayNote(m)).join(" · ");
         document.getElementById("stageFunctionText").textContent = tf(
           "Gesucht: {chord} – probiere es nochmal!",
           "Target: {chord} — try again!",
@@ -557,7 +552,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
           found: res.matchedCount,
           total: res.totalCount
         });
-        document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
+        document.getElementById("stageMainText").textContent = held.map(m => formatMidiPlayNote(m)).join(" · ");
         document.getElementById("stageFunctionText").textContent = fromScreen || _midiPlay.fallbackSelectedMidis.size > 0
           ? tr("Tippe alle Akkordtöne an – nochmal tippen hebt die Auswahl auf.", "Tap all chord tones — tap again to deselect.")
           : tr("Halte alle Akkordtöne gleichzeitig gedrückt!", "Hold all chord tones together!");
@@ -594,7 +589,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
           n: task.currentStep,
           tot: task.scaleIntervals.length
         });
-        document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)} ✓`;
+        document.getElementById("stageMainText").textContent = `${formatMidiPlayNote(midi)} ✓`;
         document.getElementById("stageFunctionText").textContent = tr("Weiter aufwärts zum nächsten Ton!", "Continue upward to the next note!");
         announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
       }
@@ -610,21 +605,21 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
       updateStageMascot("thinking");
       if (res.status === "wrong-octave") {
         document.getElementById("stageSubtext").textContent = tr("RICHTIGER TON, ANDERE OKTAVE", "RIGHT NOTE, WRONG OCTAVE");
-        document.getElementById("stageMainText").textContent = formatMidiNoteDisplay(midi);
+        document.getElementById("stageMainText").textContent = formatMidiPlayNote(midi);
         document.getElementById("stageFunctionText").textContent = tf(
           "Spiele den nächsten Ton aufwärts ({note}).",
           "Play the next note upward ({note}).",
-          { note: formatMidiNoteDisplay(res.expectedMidi) }
+          { note: formatMidiPlayNote(res.expectedMidi) }
         );
       } else {
         document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOCH NICHT", "NOTE {n} OF {tot} • NOT QUITE", {
           n: stepIdx + 1,
           tot: task.scaleIntervals.length
         });
-        document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)}? ${tr("Nein", "No")}`;
+        document.getElementById("stageMainText").textContent = wrongAnswerText(formatMidiPlayNote(midi));
         document.getElementById("stageFunctionText").textContent = stepIdx === 0
           ? tf("Starte auf dem Grundton {root}!", "Start on the root note {root}!", { root: task.rootName })
-          : tr("Prüfe den Halbton-/Ganztonschritt und probiere diesen Ton nochmal.", "Check the half/whole step and try this note again.");
+          : tr("Prüfe den Halbton-/Ganztonschritt und probiere diesen Ton nochmal.", "Check for a semitone or whole tone and try this note again.");
       }
       announceStageFeedback();
     }
@@ -702,7 +697,7 @@ function handleMidiPlayExamNoteOn(ex, midi, options = {}) {
           n: held.length,
           total
         });
-        document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
+        document.getElementById("stageMainText").textContent = held.map(m => formatMidiPlayNote(m)).join(" · ");
         document.getElementById("stageFunctionText").textContent = tr(
           "Tippe auf „Antwort prüfen“, sobald dein Akkord steht.",
           "Tap “Check Answer” once your chord is ready."
@@ -736,7 +731,7 @@ function handleMidiPlayExamNoteOn(ex, midi, options = {}) {
         n: held.length,
         total
       });
-      document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
+      document.getElementById("stageMainText").textContent = held.map(m => formatMidiPlayNote(m)).join(" · ");
       document.getElementById("stageFunctionText").textContent = tr(
         "Halte alle Akkordtöne gleichzeitig gedrückt!",
         "Hold all chord tones together!"
@@ -791,7 +786,7 @@ function handleMidiPlayExamNoteOn(ex, midi, options = {}) {
           n: task.currentStep,
           tot: total
         });
-        document.getElementById("stageMainText").textContent = formatMidiNoteDisplay(midi);
+        document.getElementById("stageMainText").textContent = formatMidiPlayNote(midi);
         document.getElementById("stageFunctionText").textContent = tr("Weiter aufwärts zum nächsten Ton!", "Continue upward to the next note!");
       } else if (stepRes.ok) {
         setCentralStageMode("stage-playing");
@@ -800,16 +795,16 @@ function handleMidiPlayExamNoteOn(ex, midi, options = {}) {
           n: task.currentStep,
           tot: total
         });
-        document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)} ✓`;
+        document.getElementById("stageMainText").textContent = `${formatMidiPlayNote(midi, { reveal: true })} ✓`;
         document.getElementById("stageFunctionText").textContent = tr("Weiter aufwärts zum nächsten Ton!", "Continue upward to the next note!");
       } else {
         setCentralStageMode("stage-wrong");
         updateStageMascot("thinking");
-        document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • DANEBEN", "NOTE {n} OF {tot} • OFF", {
+        document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOCH NICHT", "NOTE {n} OF {tot} • NOT QUITE", {
           n: task.currentStep,
           tot: total
         });
-        document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)} (${tr("Ziel", "Target")}: ${formatMidiNoteDisplay(expMidi)})`;
+        document.getElementById("stageMainText").textContent = `${formatMidiPlayNote(midi, { reveal: true })} (${tr("Ziel", "Target")}: ${formatMidiPlayNote(expMidi, { reveal: true })})`;
         document.getElementById("stageFunctionText").textContent = tr("Spiele die Tonleiter einfach weiter bis zum Schluss!", "Keep playing the rest of the scale to the end!");
       }
       announceStageFeedback(isBlind || stepRes.ok ? { delayMs: A11Y_PROGRESS_DELAY_MS } : {});
@@ -884,7 +879,7 @@ function toggleMidiPlayFallbackChordNote(midi) {
             n: held.length,
             total: ex.midiTask.targetMidis.length
           });
-          document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
+          document.getElementById("stageMainText").textContent = held.map(m => formatMidiPlayNote(m)).join(" · ");
           document.getElementById("stageFunctionText").textContent = tr(
             "Tippe auf „Antwort prüfen“, sobald dein Akkord steht.",
             "Tap “Check Answer” once your chord is ready."
@@ -895,7 +890,7 @@ function toggleMidiPlayFallbackChordNote(midi) {
             found: res.matchedCount,
             total: res.totalCount
           });
-          document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
+          document.getElementById("stageMainText").textContent = held.map(m => formatMidiPlayNote(m)).join(" · ");
           document.getElementById("stageFunctionText").textContent = tr("Tippe alle Akkordtöne an – nochmal tippen hebt die Auswahl auf.", "Tap all chord tones — tap again to deselect.");
         }
       }
@@ -928,7 +923,7 @@ function syncMidiPlayStage(ex = state?.currentExercise) {
   setCentralStageMode("stage-target");
   updateStageMascot("awaiting");
   const onScreen = !(typeof isMidiConnected === "function" && isMidiConnected());
-  document.getElementById("stageSubtext").textContent = getMidiPlayModeTitle(ex.type).toUpperCase();
+  document.getElementById("stageSubtext").textContent = toAppUpperCase(getMidiPlayModeTitle(ex.type));
   document.getElementById("stageMainText").textContent = tr("Dein Einsatz", "Your turn");
 
   let instruction = "";
@@ -964,6 +959,8 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
   }
 
   wrap.classList.remove("hidden");
+  // „Weiter“ verschwindet mit der nächsten Aufgabe: Auf „Lösung“ daneben würde ein gehaltenes Enter sie gleich verraten
+  const restoreFocus = rememberControlFocus(wrap, { fallback: ["#playBtn"] });
   const task = ex.midiTask;
   const isExam = Boolean(state?.exam?.active);
   const isBlindExam = isExam && state.exam.feedbackMode === "blind";
@@ -995,7 +992,7 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
         ? `${rootLbl} → ${task.targetLabel || formatMidiNoteDisplay(task.targetMidi)}`
         : `${rootLbl} → ?`;
       const lastText = _midiPlay.lastPlayedMidi !== null
-        ? tf("Zuletzt: {note}", "Last: {note}", { note: formatMidiNoteDisplay(_midiPlay.lastPlayedMidi) })
+        ? tf("Zuletzt: {note}", "Last: {note}", { note: formatMidiPlayNote(_midiPlay.lastPlayedMidi) })
         : tr("Warte auf Taste …", "Waiting for key …");
       bodyHtml = `
         <div class="midi-pad-pills-row">
@@ -1011,7 +1008,7 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
       || (isExam && !isBlindExam && state.exam.currentAnswered);
     const res = isExam ? null : evaluateMidiChordAttempt(task, held);
     const dots = Array.from({ length: total }, (_, idx) => {
-      const hintNote = revealNotes ? formatMidiNoteDisplay(task.targetMidis[idx]) : (idx + 1);
+      const hintNote = revealNotes ? formatMidiPlayNote(task.targetMidis[idx]) : (idx + 1);
       if (isExam) {
         const recorded = idx < held.length;
         return `<span class="midi-step-dot${recorded ? " is-recorded" : ""}">${escapeHtml(String(hintNote))}</span>`;
@@ -1020,7 +1017,7 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
       return `<span class="midi-step-dot${filled ? " is-done" : ""}">${escapeHtml(String(hintNote))}</span>`;
     }).join("");
     const heldLabel = held.length > 0
-      ? held.map(formatMidiNoteDisplay).join(" · ")
+      ? held.map(m => formatMidiPlayNote(m)).join(" · ")
       : tr("Greife den Akkord …", "Hold the chord …");
     bodyHtml = `
       <div class="midi-pad-steps-row">${dots}</div>
@@ -1037,7 +1034,7 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
         if (rec) {
           if (isBlindExam) {
             cls = " is-recorded";
-            label = formatMidiNoteDisplay(rec.playedMidi).replace(/\d+$/, "");
+            label = formatMidiPlayNote(rec.playedMidi).replace(/\d+$/, "");
           } else {
             cls = rec.ok ? " is-done" : " is-wrong";
             label = nm;
@@ -1092,6 +1089,7 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
       }
     });
   });
+  restoreFocus();
 
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
@@ -1211,7 +1209,25 @@ function getMidiKeyboardBlackLabel(pc) {
   if (useIntl) {
     return { 1: "C♯", 3: "E♭", 6: "F♯", 8: "A♭", 10: "B♭" }[norm] || "";
   }
-  return { 1: "Cis", 3: "Es", 6: "Fis", 8: "As", 10: "B" }[norm] || "";
+  return localizeGermanNoteName({ 1: "Cis", 3: "Es", 6: "Fis", 8: "As", 10: "B" }[norm] || "");
+}
+
+/**
+ * Name eines gespielten Tons: Töne der Aufgabe heißen wie in ihrer Lösung (Gis in E-Dur), alle übrigen wie auf der
+ * Bildschirm-Klaviatur. Ohne `reveal` heißt jeder Ton wie auf der Taste, sonst verriete die Schreibweise in einer
+ * Prüfung schon vor der Auswertung, ob er dazugehört.
+ */
+function formatMidiPlayNote(midi, { task = state?.currentExercise?.midiTask, reveal = canRevealMidiPlayNotes() } = {}) {
+  if (!Number.isFinite(midi)) return "?"; // in der Prüfung nicht gespielt
+  const m = Math.round(midi);
+  const letter = reveal ? task?.noteLetters?.[normalizePitchClass(m)] : undefined;
+  if (letter !== undefined) return spellMidiPlayNote(m, letter);
+  return `${getMidiKeyboardBlackLabel(m) || getWhiteNoteLabel(m)}${Math.floor(m / 12) - 1}`;
+}
+
+function canRevealMidiPlayNotes() {
+  const exam = state?.exam;
+  return !exam?.active || (exam.currentAnswered && exam.feedbackMode !== "blind");
 }
 
 function renderMidiPlayFallbackKeyboard(ex = state?.currentExercise) {
@@ -1303,7 +1319,7 @@ function renderMidiPlayFallbackKeyboard(ex = state?.currentExercise) {
     const isRoot = bk.midi === rootMidi;
     blackEl.className = `piano-black-key key-in-scale${isRoot ? " is-root-key" : ""}`;
     blackEl.dataset.midi = bk.midi;
-    blackEl.setAttribute("aria-label", nameWithVisibleText(bk.label, formatMidiNoteDisplay(bk.midi)));
+    blackEl.setAttribute("aria-label", `${bk.label}${Math.floor(bk.midi / 12) - 1}`);
 
     if ((!isDense || isRoot) && bk.label) {
       const lbl = document.createElement("span");
@@ -1428,12 +1444,12 @@ function buildTutorialMidiPlaySvg(activeKind = "overview", variant = "interval-u
   const startX = 20;
   let rootIdx = 0;
   let targetIdxs = [4];
-  let caption = tr("Startton → Zielton drücken", "Start note → press target");
+  let caption = tr("Ausgangston → Zielton drücken", "Starting note → press target");
 
   if (variant === "interval-down") {
     rootIdx = 4;
     targetIdxs = [0];
-    caption = tr("Abwärts: vom Startton nach links", "Descending: step left from root");
+    caption = tr("Abwärts: vom Ausgangston nach links", "Descending: step left from the starting note");
   } else if (variant === "chord") {
     rootIdx = -1;
     targetIdxs = activeKind === "minor" ? [0, 2, 4] : [0, 2, 4];
@@ -1548,12 +1564,12 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         }
         return v === "interval-down"
           ? tr(
-              "Oben siehst du den Startton und das gesuchte Intervall. Finde den Zielton abwärts (links vom Startton) und spiele ihn direkt auf den Tasten!",
-              "Above you see the starting note and target interval. Find the target note going down (left of the root) and play it on the keys!"
+              "Oben siehst du den Ausgangston und das gesuchte Intervall. Finde den Zielton abwärts (links vom Ausgangston) und spiele ihn direkt auf den Tasten!",
+              "Above you see the starting note and target interval. Find the target note going down (left of the starting note) and play it on the keys!"
             )
           : tr(
-              "Oben siehst du den Startton und das gesuchte Intervall. Finde den Zielton aufwärts (rechts vom Startton) und spiele ihn direkt auf den Tasten!",
-              "Above you see the starting note and target interval. Find the target note going up (right of the root) and play it on the keys!"
+              "Oben siehst du den Ausgangston und das gesuchte Intervall. Finde den Zielton aufwärts (rechts vom Ausgangston) und spiele ihn direkt auf den Tasten!",
+              "Above you see the starting note and target interval. Find the target note going up (right of the starting note) and play it on the keys!"
             );
       },
       ideaMascotNote: () => tr(
@@ -1566,15 +1582,15 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         if (v === "chord-inv") return tr("Grundstellung vs. 1. Umkehrung!", "Root Position vs. 1st Inversion!");
         if (v === "chord") return tr("Dur-Griff vs. Moll-Griff!", "Major Shape vs. Minor Shape!");
         if (v === "scale") return tr("Dur-Leiter vs. Moll-Leiter!", "Major Scale vs. Minor Scale!");
-        return tr("Startton vs. Ziel-Intervall!", "Start Note vs. Target Interval!");
+        return tr("Ausgangston vs. Ziel-Intervall!", "Starting Note vs. Target Interval!");
       },
       contrastHint: () => tr(
         "Tippe beide Beispiele an – schau auf die Tasten oben und hör den Klangunterschied!",
         "Tap both examples — watch the keys above and hear the difference!"
       ),
       contrastDoneHint: () => tr(
-        "Klasse! Gleich drückst du dein erstes Beispiel selbst auf den grün markierten Tasten.",
-        "Great! Next you’ll press your first example yourself on the glowing green keys."
+        "Klasse! Gleich drückst du dein erstes Beispiel selbst auf den markierten Tasten.",
+        "Great! Next you’ll press your first example yourself on the glowing keys."
       ),
       contrastSvg: (activeId, ex) => buildTutorialMidiPlaySvg(activeId || "overview", getMidiPlayDemoVariant(ex)),
       contrastOptions: (ex) => {
@@ -1650,8 +1666,8 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
           {
             id: "root",
             tone: "lilac",
-            title: tr("Startton (Anker)", "Start note (anchor)"),
-            sub: tr("lila markiert", "marked in lilac"),
+            title: tr("Ausgangston (Anker)", "Starting note (anchor)"),
+            sub: tr("markiert", "marked"),
             play: () => { if (audioEngine?.isInitialized) audioEngine.playStep([refN], 0.85, null, "interval"); }
           },
           {
@@ -1679,11 +1695,11 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         if (v === "scale") {
           return [
             tr("Auf dem markierten Grundton starten: Die Punkte oben zeigen dir bei jedem Schritt, wie weit du bist.", "Start on the marked root: the dots above show your progress at every step."),
-            tr("Halbtonschritte merken: In Dur liegen die kleinen Schritte zwischen Stufe 3–4 und 7–8.", "Remember half steps: in major, the half steps sit between degrees 3–4 and 7–8.")
+            tr("Halbtonschritte merken: In Dur liegen die kleinen Schritte zwischen Stufe 3–4 und 7–8.", "Remember the semitones: in major, they sit between degrees 3–4 and 7–8.")
           ];
         }
         return [
-          tr("Startton als Anker nutzen: Die lila markierte Taste ist dein Ausgangspunkt – zähle oder höre von dort los.", "Use the root as your anchor: the lilac-marked key is your starting point."),
+          tr("Ausgangston als Anker nutzen: Zähle oder höre von der markierten Taste aus los.", "Use the starting note as your anchor: count or listen from the marked key."),
           tr("Richtung prüfen: Achte auf den Pfeil (↗ hoch nach rechts, ↘ tief nach links).", "Check direction: follow the arrow (↗ up to the right, ↘ down to the left).")
         ];
       },
@@ -1695,8 +1711,8 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
       playPrompt: (ex) => { if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(ex); },
       listenTitle: () => tr("Erst den Ausgangston hören", "Hear the starting note first"),
       listenText: () => tr(
-        "Hör dir kurz den Ausgangston an – gleich leuchten die gesuchten Tasten grün auf und du spielst sie selbst!",
-        "Listen briefly to the starting note — next the target keys light up green and you play them yourself!"
+        "Hör dir kurz den Ausgangston an – gleich leuchten die gesuchten Tasten auf und du spielst sie selbst!",
+        "Listen briefly to the starting note — next the target keys light up and you play them yourself!"
       ),
       actTitle: (ex, ms) => {
         if (ms?.mode === "midi-chord") {
@@ -1712,19 +1728,19 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         if (ms?.mode === "midi-chord") {
           return connected
             ? tr("Drücke die gesuchten Akkordtöne auf deinem MIDI-Keyboard!", "Play the target chord tones on your MIDI keyboard!")
-            : tr("Tippe alle grün leuchtenden Akkordtöne auf der Klaviatur an!", "Tap all glowing green chord keys on the keyboard!");
+            : tr("Tippe alle leuchtenden Akkordtöne auf der Klaviatur an!", "Tap all glowing chord keys on the keyboard!");
         }
         if (ms?.mode === "midi-scale") {
           const nextMidi = ms.targetMidis?.[ms.stepIdx];
-          const noteNm = Number.isFinite(nextMidi) && typeof formatMidiNoteDisplay === "function" ? formatMidiNoteDisplay(nextMidi) : "";
+          const noteNm = Number.isFinite(nextMidi) ? formatMidiPlayNote(nextMidi, { task: ex?.midiTask }) : "";
           return connected
             ? tf("Spiele als Nächstes {note} auf deinem Keyboard.", "Play {note} next on your keyboard.", { note: noteNm })
-            : tf("Tippe unten auf die grün leuchtende Taste ({note}).", "Tap the glowing green key below ({note}).", { note: noteNm });
+            : tf("Tippe unten auf die leuchtende Taste ({note}).", "Tap the glowing key below ({note}).", { note: noteNm });
         }
         const tgt = ex?.midiTask?.targetLabel || lbl;
         return connected
           ? tf("Spiele {note} auf deinem MIDI-Keyboard!", "Play {note} on your MIDI keyboard!", { note: tgt })
-          : tf("Tippe unten auf die grün leuchtende Taste ({note})!", "Tap the glowing green key below ({note})!", { note: tgt });
+          : tf("Tippe unten auf die leuchtende Taste ({note})!", "Tap the glowing key below ({note})!", { note: tgt });
       },
       playConfirmation: (ex) => {
         if (!ex?.midiTask || !audioEngine?.isInitialized) return;
@@ -1745,7 +1761,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         const v = getMidiPlayDemoVariant(ex);
         if (v === "chord" || v === "chord-inv") return tr("Alle Akkordtöne greifen (am Bildschirm einfach nacheinander antippen).", "Play all chord tones (on screen, tap them one by one).");
         if (v === "scale") return tr("Starte auf dem Grundton und spiele Schritt für Schritt aufwärts.", "Start on the root and step upward one note at a time.");
-        return tr("Vom lila Startton aus in Pfeilrichtung zum Zielton!", "Move from the lilac root in the arrow’s direction to the target!");
+        return tr("Vom markierten Ausgangston aus in Pfeilrichtung zum Zielton!", "Move from the marked starting note in the arrow’s direction to the target!");
       },
       tipText: (ex) => {
         const task = ex?.midiTask;
@@ -1774,7 +1790,23 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
     }
   };
 
-registerExerciseMode(["midi-interval", "midi-chord", "midi-scale"], {
+registerExerciseMode("midi-interval", {
+  generate: () => generateMidiIntervalExercise(),
+  play: ({ ex }) => playMidiPlayPrompt(ex),
+  tutorialGroup: "midi-play",
+  tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
+});
+
+registerExerciseMode("midi-chord", {
+  generate: () => generateMidiChordExercise(),
+  play: ({ ex }) => playMidiPlayPrompt(ex),
+  tutorialGroup: "midi-play",
+  tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
+});
+
+registerExerciseMode("midi-scale", {
+  generate: () => generateMidiScaleExercise(),
+  play: ({ ex }) => playMidiPlayPrompt(ex),
   tutorialGroup: "midi-play",
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });

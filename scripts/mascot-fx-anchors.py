@@ -36,7 +36,7 @@ DUMP_JS = r"""
 const vm = require("vm"), fs = require("fs"), path = require("path");
 const root = process.argv[1], ctx = {};
 vm.createContext(ctx);
-for (const f of ["samples/mascot-bundle.js", "samples/mascot-hd-bundle.js", "samples/mascot-metal-bundle.js"]) {
+for (const f of ["samples/mascot-bundle.js", "samples/mascot-hd-bundle.js", "samples/mascot-metal-bundle.js", "samples/mascot-metal-hd-bundle.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8").replace(/^const /gm, "var "), ctx);
 }
 const names = JSON.parse(process.argv[2]), moods = JSON.parse(process.argv[3]), out = {};

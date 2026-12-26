@@ -424,3 +424,9 @@ function advanceNotationBuild(ex) {
   renderUI();
   document.querySelector(".entry-controls button")?.focus({ preventScroll: true });
 }
+
+registerExerciseMode(["notation-build-melodic", "notation-build-harmonic", "notation-build-mixed"], {
+  generate: ({ mode }) => generateNotationExercise(mode),
+  play: (ctx) => playNotationSequence(ctx),
+  tutorialGroup: "notation-build"
+});

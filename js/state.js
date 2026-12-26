@@ -56,6 +56,13 @@ class AppState {
       auralCadenceLevel: 1,
       singVoiceDifficulty: 1,
       jazzPhraseLevel: 1,
+      tabReadLevel: 1,
+      tabEarLevel: 1,
+      tabSymbolsLevel: 1,
+      tabChordsLevel: 1,
+      tabPlaceLevel: 1,
+      tabDictationLevel: 1,
+      tabInstrument: "",         // "guitar" | "bass", leer = nach dem Musiker-Profil (getTabInstrument)
       voiceListeningLevel: 1,
       cadenceDictationLevel: 1,
       rhythmMeterDifficulty: 1,
@@ -182,8 +189,8 @@ class AppState {
     this.wrongAnswerData = null;
     this.streakState = { count: 0, activeNoticeMilestone: 0, scopeKey: null };
     this.currentQuoteIndex = -1;
-    this.quotesSincePriorityNotice = 0;
-    this.lastPriorityQuoteIndex = -1;
+    this.heroQuoteContext = null;
+    this.heroQuoteRemaining = [];
     this.waveAnimFrame = null;
     this.waveResume = null;
     this.waveResizeObserver = null;
@@ -194,7 +201,7 @@ class AppState {
     this.droneReturnView = "tools";
     this.transposeState = { instrumentId: "bb-trumpet", concertKeyIdx: 0, mode: "major", keyInputSide: "concert", selectedNotePc: 0, noteDirection: "concert-to-written" };
     this.transposeReturnView = "tools";
-    this.pianoGuideState = { tab: "chords", rootPc: 0, qualityId: "maj", inversion: 0, scaleId: "major", labelMode: "notes", reverseMidis: [] };
+    this.pianoGuideState = { tab: "chords", rootPc: 0, rootLetter: null, qualityId: "maj", inversion: 0, scaleId: "major", labelMode: "notes", reverseMidis: [] };
     this.pianoGuideReturnView = "tools";
     this.nashvilleState = { keyIdx: 0, mode: "major" };
     this.nashvilleReturnView = "tools";
@@ -231,6 +238,7 @@ class AppState {
     this.appResetConfirmArmed = false;
 
     this.examSetupCategory = "interval";
+    this.examSetupReturnCategory = null;
     this.examResultReturnView = "exam-setup";
     this.activeExamResultId = null;
     this.activeExamResultObj = null;
@@ -437,7 +445,7 @@ class AppState {
         ? `${tr("Kadenzen", "Cadences")}${minorTag} • ${diffText} • ${posShort}`
         : `${posShort} • ${diffText}${minorTag}`;
     }
-    if (isAuralMode(this.settings.mode) || isPhraseListeningMode(this.settings.mode) || this.settings.mode === "jazz-voicings" || this.settings.mode === "jazz-progressions" || this.settings.mode === "jazz-phrases" || this.settings.mode === "cadence-dictation" || this.settings.mode === "voice-listening") {
+    if (isAuralMode(this.settings.mode) || isTabMode(this.settings.mode) || isPhraseListeningMode(this.settings.mode) || this.settings.mode === "jazz-voicings" || this.settings.mode === "jazz-progressions" || this.settings.mode === "jazz-phrases" || this.settings.mode === "cadence-dictation" || this.settings.mode === "voice-listening") {
       return getLocalizedMixModeLabel(this.settings.mode) + " · " + tf("Stufe {lvl}", "Level {lvl}", { lvl: getExerciseModeCurrentLevel(this.settings.mode, this.settings) });
     }
     if (this.settings.mode === "melody") {
@@ -465,26 +473,14 @@ class AppState {
       return includeCategory ? `Solfège • ${lvlText}` : lvlText;
     }
     if (this.settings.mode === "rhythm-meter") {
-      const names = {
-        1: tr("Basis (4/4 & 3/4)", "Basics (4/4 & 3/4)"),
-        2: "2/4, 3/4, 4/4, 6/8",
-        3: tr("Ungerade Takte", "Odd Meters")
-      };
       const lvl = this.settings.rhythmMeterDifficulty || 1;
       const prefix = includeCategory ? tr("Rhythmus: Taktart", "Rhythm: Meter") : tr("Taktart", "Meter");
-      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("Basis", "Basics")})`;
+      return `${prefix} • ${lvlWord} ${lvl} (${getRhythmLevelTag("rhythm-meter", lvl) || tr("Basis", "Basics")})`;
     }
     if (this.settings.mode === "rhythm-dictation") {
-      const names = {
-        1: tr("Puls & Pausen", "Pulse & Rests"),
-        2: tr("Achtel & Triolen", "Eighths & Triplets"),
-        3: tr("Sechzehntel", "16th Notes"),
-        4: tr("Punkt. & Synkopen", "Dotted & Syncopation")
-      };
       const lvl = getExerciseModeCurrentLevel("rhythm-dictation", this.settings);
-      if (RHYTHM_BAR_LEVELS[lvl]) names[lvl] = getRhythmBarLevelLabel(lvl);
       const prefix = includeCategory ? tr("Rhythmus: Diktat", "Rhythm: Dictation") : tr("Diktat", "Dictation");
-      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("Basis", "Basics")})`;
+      return `${prefix} • ${lvlWord} ${lvl} (${getRhythmLevelTag("rhythm-dictation", lvl) || tr("Basis", "Basics")})`;
     }
     if (this.settings.mode === "rhythm-tap") {
       const lvl = this.settings.rhythmTapDifficulty || 1;
@@ -496,15 +492,9 @@ class AppState {
       return `${prefix} • ${lvlWord} ${lvl} (${lvlObj?.label || tr("Puls-Anker", "Pulse Anchor")})`;
     }
     if (this.settings.mode === "rhythm-groove") {
-      const names = {
-        1: tr("Groove-Stile", "Groove Styles"),
-        2: tr("Offbeat-Akzent", "Offbeat Accent"),
-        3: tr("Mikro-Timing (Mittel)", "Micro-Timing (Mid)"),
-        4: tr("Mikro-Timing (Profi)", "Micro-Timing (Pro)")
-      };
       const lvl = this.settings.rhythmGrooveDifficulty || 1;
       const prefix = includeCategory ? tr("Rhythmus: Groove & Timing", "Rhythm: Groove & Timing") : tr("Groove & Timing", "Groove & Timing");
-      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("Basis", "Basics")})`;
+      return `${prefix} • ${lvlWord} ${lvl} (${getRhythmLevelTag("rhythm-groove", lvl) || tr("Basis", "Basics")})`;
     }
     if (this.settings.mode === "prod-tone") {
       const lvl = this.settings.prodToneDifficulty || 1;
@@ -608,7 +598,9 @@ class AppState {
             "interval-chords": tr("Gleichzeitiger Klang", "Simultaneous")
           };
       const lvl = this.settings.chordDifficulty || 1;
-      return `${chordTypeLabels[this.settings.mode] || tr("Akkorde", "Chords")} • ${lvlWord} ${lvl} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
+      const chordTypeLabel = chordTypeLabels[this.settings.mode] || tr("Akkorde", "Chords");
+      if (isExerciseEntryLevel(this.settings.mode, lvl)) return `${chordTypeLabel} • ${getLevelDisplayForMix(this.settings.mode, lvl)}`;
+      return `${chordTypeLabel} • ${lvlWord} ${lvl} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
     }
     if (this.settings.mode === "chord-inversions") {
       const invDiffNames = getChordInversionLevelShortLabels();
@@ -696,7 +688,8 @@ class AppState {
       el.textContent = tr("Profil, Mixe & Vorlieben", "Profile, Mixes & Preferences");
     } else if (this.currentView === "category" || this.currentView === "category-help") {
       if (this.currentView === "category" && this.activeCategorySection) {
-        mainTitle.textContent = this.activeCategorySectionTitle || getCategoryTitle(this.activeCategory);
+        // Pfeil nicht allein in die nächste Zeile rutschen lassen
+        mainTitle.textContent = (this.activeCategorySectionTitle || getCategoryTitle(this.activeCategory)).replace(/ ([↗↘]\))/, "\u00A0$1");
         el.textContent = `${getCategoryTitle(this.activeCategory)} • ${tr("Schwierigkeitsgrad wählen", "Choose difficulty")}`;
       } else {
         mainTitle.textContent = getCategoryTitle(this.activeCategory);
@@ -750,18 +743,21 @@ class AppState {
       el.textContent = tr("Gitarren-Akkorde, Umkehrsuche & Tonleitern", "Guitar chords, reverse finder & scales");
     } else if (this.currentView === "piano-guide") {
       mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
-        fr: "Clavier", es: "Teclado", it: "Tastiera", pl: "Klawiatura",
-        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو"
+        fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", no: "Klaviatur", pl: "Klawiatura",
+        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου"
       });
       el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
         fr: "Accords au piano, renversements, gammes & recherche inverse",
         es: "Acordes de piano, inversiones, escalas y buscador inverso",
-        it: "Accordi al piano, rivolti, scale e ricerca inversa",
+        it: "Accordi al piano, rivolti, scale e ricerca inversa", nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken",
+        no: "Pianoakkorder, omvendinger, skalaer & omvendt søk",
         pl: "Akordy fortepianowe, przewroty, skale i wyszukiwarka akordów",
         tr: "Piyano akorları, çevrimler, gamlar ve ters akor arama",
         uk: "Фортепіанні акорди, обернення, гами й пошук акорду",
         ur: "پیانو کورڈز، انورژنز، اسکیلز اور الٹا کورڈ تلاش کنندہ",
-        ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي"
+        ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي",
+        sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning",
+        el: "Συγχορδίες πιάνου, αναστροφές, κλίμακες και αντίστροφη αναζήτηση"
       });
     } else if (this.currentView === "circle") {
       mainTitle.textContent = tr("Quintenzirkel", "Circle of Fifths");
@@ -771,35 +767,41 @@ class AppState {
       el.textContent = tr("Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen", "Convert sounding key, capo fret & chord shapes instantly");
     } else if (this.currentView === "drone") {
       mainTitle.textContent = tr("Bordun & Stimmton", "Drone & Reference Tone", {
-        fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento",
+        fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon", no: "Bordun & referansetone",
         pl: "Burdon i Kamerton", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
-        ur: "ڈروون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية"
+        ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς"
       });
       el.textContent = tr("Dauerhafter Grundton, reine Quinte & Kammerton zum Üben", "Continuous root drone, pure fifth & A4 tuning reference for practice", {
         fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
         es: "Tónica continua, quinta justa y afinación La4 para practicar",
-        it: "Fondamentale continua, quinta giusta e diapason La4 per esercitarti",
+        it: "Fondamentale continua, quinta giusta e diapason La4 per esercitarti", nl: "Doorlopende grondtoon, reine kwint & kamertoon om te oefenen",
+        no: "Vedvarende grunntone, ren kvint & kammertone A4 til øving",
         pl: "Ciągły dźwięk podstawowy, czysta kwinta i strój A4 do ćwiczeń",
         tr: "Çalışma için kesintisiz kök ses, tam beşli ve A4 referans ayarı",
         uk: "Безперервний основний тон, чиста квінта й камертон A4 для занять",
         ur: "مشق کے لیے مسلسل بنیادی سُر، خالص ففتھ اور A4 حوالہ پِچ",
-        ar: "نغمة أساسية مستمرة وخامسة نقية وتردد A4 للتدريب والعزف"
+        ar: "نغمة أساسية مستمرة وخامسة نقية وتردد A4 للتدريب والعزف",
+        sv: "Ihållande grundton, ren kvint och kammarton A4 för övning",
+        el: "Συνεχής θεμέλιος, καθαρή πέμπτη και Λα4 αναφοράς για εξάσκηση"
       });
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
-        fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori",
+        fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten", no: "Transponerende instrumenter",
         pl: "Instrumenty transponujące", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
-        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام"
+        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα"
       });
       el.textContent = tr("Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
         es: "Tonalidad real y escrita para instrumentos en Si♭, Mi♭, Fa, La y Sol",
-        it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol",
+        it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol", nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten",
+        no: "Klingende & notert toneart for B-, Ess-, F-, A- & G-instrumenter",
         pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
         tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",
         uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",
         ur: "B♭، E♭، F، A اور G سازوں کے لیے کنسرٹ اور لکھی گئی کی",
-        ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol"
+        ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol",
+        sv: "Klingande och noterad tonart för instrument i B♭, E♭, F, A och G",
+        el: "Πραγματική και γραμμένη τονικότητα για όργανα σε Σι♭, Μι♭, Φα, Λα και Σολ"
       });
     } else if (this.currentView === "nashville") {
       mainTitle.textContent = tr("Nashville-Zahlensystem", "Nashville Number System");
@@ -833,8 +835,9 @@ class AppState {
   }
 
   // Weiterüben-Zeile der Startseite (#quickStartBtn): nennt die Übung, mit der es weitergeht.
-  // Vor der ersten Übung heißt sie „Dein Einstieg“ (Startpunkt: applyHomeFreshStartSuggestion in js/profile.js).
-  updateQuickStartLabel() {
+  // Vor der ersten Übung heißt sie „Dein Einstieg“ und zeigt den ersten Schritt des aktiven Lernpfads (getHomeFirstPathStep
+  // in js/learning-paths.js), ohne Pfad den Startpunkt aus applyHomeFreshStartSuggestion (js/profile.js).
+  updateQuickStartLabel({ nextQuote = false } = {}) {
     if (typeof document === "undefined") return;
     const isFirstStart = this.profile?.hasPracticed === false;
     const setStaticText = (el, key) => {
@@ -852,12 +855,18 @@ class AppState {
     if (!titleEl || !subEl) return;
     let title = "";
     let sub = "";
+    let pathStep;
     try {
-      title = getCategoryTitle(getCategoryForMode(this.settings.mode));
-      sub = this.getModeSummaryText(false);
+      pathStep = getHomeFirstPathStep()?.step;
+      title = pathStep ? getLearningPathStepTitle(pathStep) : getCategoryTitle(getCategoryForMode(this.settings.mode));
+      sub = pathStep ? getLearningPathStepSub(pathStep) : this.getModeSummaryText(false);
     } catch (_) {
       // Übungs-Kataloge noch nicht geladen: Zeile bleibt bis zum nächsten Aufruf unverändert
       return;
+    }
+    // Bei Artikel oder Prüfung gibt es keinen Übungsmodus für den Hörtipp.
+    if (this.currentView === "home" && typeof renderHeroQuote === "function") {
+      renderHeroQuote(pathStep ? pathStep.mode || "" : this.settings.mode, isFirstStart, nextQuote);
     }
     titleEl.textContent = title;
     subEl.textContent = sub;
@@ -889,6 +898,19 @@ function getActivePaletteMeta() {
   const effective = (theme === "metal" || theme === "mitternacht" || theme === "klangkosmos") ? "dark" : resolveEffectiveAppearance(state.settings.appearance);
   const entry = THEME_PALETTE_META[theme] || THEME_PALETTE_META.waldlichtung;
   return entry[effective] || entry.light;
+}
+
+/** Zeile „Themes für Farbsehschwächen“ in den App-Einstellungen: nennt das aktive Theme, sonst die Kurzbeschreibung. */
+function syncColorVisionSettingsRow(theme) {
+  if (typeof document === "undefined") return;
+  const active = COLOR_VISION_THEMES.find(item => item.id === theme);
+  const activeEl = document.getElementById("settingsColorVisionActive");
+  if (activeEl) {
+    activeEl.textContent = active ? tf("Aktiv: {name}", "Active: {name}", { name: getStaticI18nText(active.nameKey) || "" }) : "";
+    activeEl.classList?.toggle("hidden", !active);
+  }
+  document.getElementById("settingsColorVisionSub")?.classList?.toggle("hidden", Boolean(active));
+  document.getElementById("settingsColorVisionRow")?.classList?.toggle("is-theme-active", Boolean(active));
 }
 
 function applyThemeAndAppearance() {
@@ -996,6 +1018,7 @@ function applyThemeAndAppearance() {
     });
   }
 
+  syncColorVisionSettingsRow(theme);
   if (typeof renderCustomThemeSlots === "function") {
     renderCustomThemeSlots();
   }
@@ -1114,14 +1137,16 @@ function refreshLanguageDependentUI(lang) {
     if (inlineBpmVal) inlineBpmVal.textContent = tr("Zufall", "Random");
   }
 
-  refreshCurrentQuoteLocalization();
   renderHomeProfileGreeting();
-  // Willkommens-Assistent: per JS erzeugte Karten (Instrumente, Schwerpunkte, Lernpfade) nach dem
+  // Willkommens-Assistent: per JS erzeugte Texte (Fortschritt, Instrumente, Schwerpunkte, Lernpfade) nach dem
   // Nachladen des Sprachpakets neu beschriften
   if (typeof isWelcomeOnboardingOpen === "function" && isWelcomeOnboardingOpen()) {
+    if (typeof renderWelcomeProgress === "function") renderWelcomeProgress();
     if (typeof renderWelcomeProfileStep === "function") renderWelcomeProfileStep();
     if (typeof renderWelcomeFocusStep === "function") renderWelcomeFocusStep();
+    renderWelcomeSharedStep();
   }
+  refreshSharedSettingsUI();
   renderHomeQuickMixBar();
   state.updateQuickStartLabel();
   renderKnowledgeHub();
@@ -1183,7 +1208,7 @@ function refreshLanguageDependentUI(lang) {
   }
 
   if (typeof syncSettingsSubViewTitle === "function") syncSettingsSubViewTitle();
-  if (typeof syncSettingsAboutSubtitle === "function") syncSettingsAboutSubtitle();
+  if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
   if (typeof syncIntervalHelpSettingsUI === "function") syncIntervalHelpSettingsUI();
   state.updateHeaderSubtext();
 }
@@ -1251,11 +1276,16 @@ function shouldPlayCorrectAnswerAudio() {
   return state?.settings?.playCorrectAnswerAudio !== false;
 }
 
+/** Übungen mit dem Schalter „Notenton“: Note oder Zahl lesen, danach klingt der Ton */
+function hasAnswerSoundToggle(mode) {
+  return isNotationStaffMode(mode) || mode === "tab-read";
+}
+
 function syncAnswerSoundToggleUI() {
   const btn = document.getElementById("answerSoundToggleBtn");
   const lbl = document.getElementById("answerSoundBtnLabel");
   const enabled = shouldPlayCorrectAnswerAudio();
-  const isNotationPractice = isNotationStaffMode(state?.currentExercise?.type) && !state?.exam?.active;
+  const isNotationPractice = hasAnswerSoundToggle(state?.currentExercise?.type) && !state?.exam?.active;
   if (btn) {
     btn.classList.toggle("hidden", !isNotationPractice);
     btn.classList.toggle("is-muted", !enabled);
@@ -1554,11 +1584,11 @@ const INTL_KEY_NAMES = {
 const SOLFEGE_DEGREE_NUMBERS = {
   "Do": "1", "Do_low": "1", "Do_high": "1",
   "Re": "2",
-  "Mi": "3", "Me": "b3",
+  "Mi": "3", "Me": "♭3",
   "Fa": "4",
   "Sol": "5",
-  "La": "6", "Le": "b6",
-  "Ti": "7", "Te": "b7"
+  "La": "6", "Le": "♭6",
+  "Ti": "7", "Te": "♭7"
 };
 
 function getSolfegeLevelConfig(level = state?.settings?.solfegeDifficulty || 1) {
@@ -1617,10 +1647,35 @@ function getCadenceLevelTag(level) {
     1: tr("Basis", "Basics"),
     2: tr("Diatonisch", "Diatonic"),
     3: tr("Doppeldom.", "Sec. Dom."),
-    4: tr("Jazz & Tritone", "Jazz & Tritone"),
+    4: tr("Jazz & Tritonus", "Jazz & Tritone"),
     5: tr("Umkehrungen", "Inversions")
   };
   return tags[level] || tags[1];
+}
+
+/** Kurzer Stufenname für Taktart, Rhythmus-Diktat und Groove; leer, wenn die Übung hier keinen hat */
+function getRhythmLevelTag(mode, level) {
+  if (mode === "rhythm-dictation" && RHYTHM_BAR_LEVELS[level]) return getRhythmBarLevelLabel(level);
+  const tags = {
+    "rhythm-meter": {
+      1: "3/4, 4/4",
+      2: "2/4, 3/4, 4/4, 6/8",
+      3: tr("Ungerade Takte", "Odd Meters")
+    },
+    "rhythm-dictation": {
+      1: tr("Puls & Pausen", "Pulse & Rests"),
+      2: tr("Achtel & Triolen", "Eighths & Triplets"),
+      3: tr("Sechzehntel", "16th Notes"),
+      4: tr("Punkt. & Synkopen", "Dotted & Syncopation")
+    },
+    "rhythm-groove": {
+      1: tr("Groove-Stile", "Groove Styles"),
+      2: tr("Offbeat-Akzent", "Offbeat Accent"),
+      3: tr("Mikro-Timing (Mittel)", "Micro-Timing (Mid)"),
+      4: tr("Mikro-Timing (Profi)", "Micro-Timing (Pro)")
+    }
+  };
+  return tags[mode]?.[level] || "";
 }
 
 function getMelodyStyleLabel(style) {
@@ -1683,7 +1738,7 @@ const MINOR_KEY_NAMES_INTL = {
 
 /** Urdu/Arabisch: Note samt Vorzeichen als links-nach-rechts isolieren, sonst steht dort „♯F“ statt „F♯“. */
 function isolateKeyNameNote(name) {
-  return ["ur", "ar"].includes(getAppLanguage()) ? name.replace(/^[A-G][♯♭]/, note => `\u2066${note}\u2069`) : name;
+  return ["ur", "ar"].includes(getAppLanguage()) ? name.replace(/^(?:[A-G][♯♭]|♭\d)/, note => `\u2066${note}\u2069`) : name;
 }
 
 function getKeyDisplayName(keyCode, tonality = "major") {
@@ -1709,7 +1764,8 @@ function getKeyDisplayName(keyCode, tonality = "major") {
 function getSolfegeDisplayLabel(syllableOrStep) {
   const useNums = typeof state !== "undefined" && state?.profile?.solfegeLabels === "numbers";
   if (useNums) {
-    return SOLFEGE_DEGREE_NUMBERS[syllableOrStep] || syllableOrStep;
+    const number = SOLFEGE_DEGREE_NUMBERS[syllableOrStep];
+    return number ? isolateKeyNameNote(number) : syllableOrStep;
   }
   return syllableOrStep;
 }

@@ -1,4 +1,4 @@
-// i18n-Wächter (statisch, Tier „fast“): Platzhalter-Parität über alle 10 Sprachen und kaputte Template-Strings.
+// i18n-Wächter (statisch, Tier „fast“): Platzhalter-Parität über alle 12 Sprachen und kaputte Template-Strings.
 //  • Quellen i18n/*.js: Jede Übersetzung hat genau die Platzhalter ({n}, {name} …) ihrer Referenz
 //    (deutscher Schlüssel bei registerColocatedPhrases, sonst de bzw. en desselben Eintrags).
 //  • Keine Reste wie „undefined“, „NaN“, „${…}“ oder „{{…}}“ in Übersetzungen.
@@ -8,9 +8,9 @@
 // Die Prüfung der Schlüssel-Vollständigkeit macht check-project.py; hier geht es um den Inhalt.
 "use strict";
 
-const LANGS = ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
+const LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"];
 // Exakt die Platzhalter-Syntax von tf() (i18n.js)
-const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)\}/g;
+const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}/g;
 const SUSPICIOUS_RE = /\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}/;
 
 const placeholderKey = (s) => [...new Set([...String(s).matchAll(PLACEHOLDER_RE)].map(m => m[1]))].sort().join(",");
@@ -181,7 +181,7 @@ function scanTrTfCalls(rel, src) {
 }
 
 module.exports = (t) => {
-  const { assert, fs, path, vm, ROOT } = t;
+  const { assert, fs, path, vm, ROOT, sb, getLex } = t;
 
   function loadI18nSources() {
     const dir = path.join(ROOT, "i18n");
@@ -209,6 +209,76 @@ module.exports = (t) => {
 
   t.suite("guards-i18n");
 
+  t.test("Zahlformen {n|…}: drei Formen für pl und uk, vier für ar, Variable im Schlüssel, Zahl geht nicht verloren", { tier: "fast", isolate: false }, () => {
+    const problems = [];
+    let found = 0;
+    for (const { rel, kind, data } of loadI18nSources()) {
+      for (const [at, text] of Object.entries(collectLeaves(data, "", {}))) {
+        for (const [, name, forms] of text.matchAll(/\{([a-zA-Z0-9_]+)\|([^{}]*)\}/g)) {
+          found++;
+          const list = forms.split("|");
+          const lang = (at.match(/\.(pl|uk|ar)$/) || [])[1];
+          if (kind !== "phrases" || !lang) { problems.push(`${rel} ${at}: Zahlform nur in phrases-*.js für pl, uk und ar`); continue; }
+          if (list.some(f => !f.trim()) || list.length !== (lang === "ar" ? 4 : 3)) problems.push(`${rel} ${at}: ${lang === "ar" ? "vier" : "drei"} Formen nötig`);
+          // Arabisch trägt die Zahl als # in den Formen, sonst steht {n} davor
+          const numberShown = lang === "ar" ? list.slice(2).every(f => f.includes("#")) : text.includes(`{${name}}`);
+          if (!numberShown) problems.push(`${rel} ${at}: Zahl fehlt im Text`);
+          if (!at.includes(`{${name}}`)) problems.push(`${rel} ${at}: Variable ${name} fehlt im Schlüssel`);
+        }
+      }
+    }
+    assert.ok(found >= 16, `nur ${found} Zahlformen gefunden`);
+    assert.deepEqual(problems, []);
+  });
+
+  t.test("Halbtöne und Bünde haben auf Polnisch und Ukrainisch die richtige Zahlform", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    const words = {
+      pl: { semi: { one: "półton", few: "półtony", many: "półtonów" }, fret: { one: "próg", few: "progi", many: "progów" } },
+      uk: { semi: { one: "півтон", few: "півтони", many: "півтонів" }, fret: { one: "лад", few: "лади", many: "ладів" } }
+    };
+    for (const lang of ["pl", "uk"]) {
+      state.settings.language = lang;
+      const rules = new Intl.PluralRules(lang);
+      for (let n = 1; n <= 125; n++) {
+        const form = rules.select(n);
+        assert.equal(sb.formatIntervalUnitCount(n, "semitones"), `${n} ${words[lang].semi[form]}`);
+        assert.equal(sb.formatIntervalUnitCount(n, "frets"), `${n} ${words[lang].fret[form]}`);
+      }
+      assert.equal(sb.formatTabReadDistance(3), `3 ${words[lang].fret.few}`);
+    }
+    state.settings.language = "pl";
+    assert.equal(sb.tf("Etwa {n} Halbtöne zu tief", "", { n: 1 }), "Około 1 półtonu za nisko");
+    assert.equal(sb.tf("Etwa {n} Halbtöne zu tief", "", { n: 3 }), "Około 3 półtonów za nisko");
+    assert.equal(sb.tf("{n} Töne • Umfang: {span} Halbtöne", "", { n: 5, span: 22 }), "5 dźwięków • Rozpiętość: 22 półtony");
+    state.settings.language = "uk";
+    assert.equal(sb.tf("Tipp: Zähle {n} Halbtöne {dir} ab {root}.", "", { n: 4, dir: "вгору", root: "C" }), "Підказка: відрахуй 4 півтони вгору від C.");
+    state.settings.language = "fr";
+    assert.equal(sb.formatIntervalUnitCount(3, "semitones"), "3 demi-tons");
+  });
+
+  t.test("Halbtöne, Bünde und Tasten haben auf Arabisch die richtige Zahlform", { tier: "fast" }, ctx => {
+    ctx.resetAppState().settings.language = "ar";
+    const words = {
+      semitones: { one: "نصف نغمة", two: "نصفا نغمة", few: "أنصاف نغمات", many: "نصف نغمة" },
+      frets: { one: "عتبة واحدة", two: "عتبتان", few: "عتبات", many: "عتبة" },
+      keys: { one: "مفتاح واحد", two: "مفتاحان", few: "مفاتيح", many: "مفتاحًا" }
+    };
+    const rules = new Intl.PluralRules("ar");
+    for (const [mode, forms] of Object.entries(words)) {
+      for (let n = 1; n <= 99; n++) {
+        const form = rules.select(n);
+        assert.equal(sb.formatIntervalUnitCount(n, mode), n <= 2 ? forms[form] : `${n} ${forms[form]}`);
+      }
+    }
+    // Nach Präposition und im Akkusativ endet der Dual auf -ay
+    assert.equal(sb.tf("Etwa {n} Halbtöne zu tief", "", { n: 2 }), "أخفض بنحو نصفي بُعد");
+    assert.equal(sb.tf("Etwa {n} Halbtöne zu hoch", "", { n: 12 }), "أعلى بنحو 12 نصف بُعد");
+    assert.equal(sb.tf("{notes} • {semi} Halbtöne", "", { notes: "C → D", semi: 2 }), "C → D • نصفا بُعد");
+    assert.equal(sb.tf("{n} Töne • Umfang: {span} Halbtöne", "", { n: 5, span: 22 }), "5 نغمات • المدى: 22 نصف بُعد");
+    assert.equal(sb.tf("{n} Halbtöne", "", { n: 0 }), "0 نصف نغمة");
+  });
+
   t.test("Wächter-Selbsttest: Platzhalter-Fehler und verdächtige Reste werden erkannt", { tier: "fast", isolate: false }, () => {
     const sample = [
       { rel: "probe", kind: "static", data: { k: { de: "Schritt {n} von {total}", en: "Step {n} of {total}", fr: "Étape {n} sur {totl}", es: "Paso {n}", it: "Passo {n} di {total}" } } },
@@ -231,7 +301,7 @@ module.exports = (t) => {
     assert.deepStrictEqual(calls.issues.map(x => x.replace(/^probe\.js:(\d+).*$/, "$1")).sort(), ["2", "3", "5"], calls.issues.join("\n"));
   });
 
-  t.test("Übersetzungen: Platzhalter-Parität über alle 10 Sprachen, keine kaputten Reste", { tier: "fast", isolate: false }, () => {
+  t.test("Übersetzungen: Platzhalter-Parität über alle 12 Sprachen, keine kaputten Reste", { tier: "fast", isolate: false }, () => {
     const entries = loadI18nSources();
     assert.ok(entries.some(e => e.kind === "phrases") && entries.some(e => e.kind === "static"), "i18n-Quellen nicht geladen");
     const res = scanTranslations(entries);
@@ -251,6 +321,26 @@ module.exports = (t) => {
     }
     assert.ok(tfCalls > 300 && trCalls > 1000, `zu wenige Aufrufe erkannt (tf ${tfCalls}, tr ${trCalls})`);
     assert.deepStrictEqual(issues, [], "tr()/tf()-Probleme:\n  " + issues.join("\n  "));
+  });
+
+  t.test("Wortwahl: „Korrigiere“ heißt nie „Correct …“, unbewertetes Üben nie „fehlerfrei“", { tier: "fast", isolate: false }, () => {
+    const pairs = [];
+    for (const rel of fs.readdirSync(path.join(ROOT, "js")).filter(name => name.endsWith(".js"))) {
+      const src = fs.readFileSync(path.join(ROOT, "js", rel), "utf8");
+      for (const m of src.matchAll(/\bt[rf]\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"/g)) pairs.push({ rel, de: m[1], en: m[2] });
+    }
+    assert.ok(pairs.length > 3000, `nur ${pairs.length} Texte gefunden`);
+    // Nach einem Fehler liest sich „Correct chord 1“ wie ein Lob
+    assert.deepEqual(pairs.filter(p => /^Korrigier/.test(p.de) && /^Correct\b/.test(p.en)), []);
+    assert.deepEqual(pairs.filter(p => /fehlerfrei/i.test(p.de) && /no penalt|freely/i.test(p.en)), []);
+  });
+
+  t.test("Fehlerkopf: überall „Noch nicht ganz“ und „… ist es nicht“ statt vieler Varianten", { isolate: false }, () => {
+    const old = /"(?:KNAPP DANEBEN|FAST!|NOCHMAL (?:HINHÖREN|VERSUCHEN|PROBIEREN)|Knapp daneben|Leider falsch)|\? Nein"/;
+    const files = ["app.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`)];
+    const hits = files.flatMap(file => fs.readFileSync(path.join(ROOT, file), "utf8").split("\n")
+      .flatMap((line, i) => old.test(line) ? [`${file}:${i + 1}`] : []));
+    assert.deepStrictEqual(hits, [], "tr(\"NOCH NICHT GANZ\", \"NOT QUITE\") und wrongAnswerText() verwenden");
   });
 
   t.test("Kompilierte Sprachpakete (i18n/dist) tragen dieselben Platzhalter wie die Quellen", { tier: "standard", isolate: false }, () => {
@@ -285,6 +375,23 @@ module.exports = (t) => {
     }
     assert.ok(compared > 20000, `zu wenige Einträge verglichen (${compared})`);
     assert.deepStrictEqual(issues, [], "Sprachpakete weichen ab (python3 scripts/build-i18n.py vergessen?):\n  " + issues.slice(0, 20).join("\n  "));
+  });
+
+  // Urdu und Arabisch laufen von rechts nach links: „weiter“ zeigt nach links (… ←), „zurück“ nach rechts (→ …).
+  t.test("i18n-Wächter: Pfeile an Knöpfen zeigen in Urdu und Arabisch in Leserichtung", { tier: "fast" }, () => {
+    const listJs = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap(e =>
+      e.isDirectory() ? (e.name === "dist" ? [] : listJs(`${dir}/${e.name}`)) : (e.name.endsWith(".js") ? [`${dir}/${e.name}`] : []));
+    const issues = [];
+    let checked = 0;
+    for (const file of ["i18n", "js", "knowledge"].flatMap(listJs)) {
+      const src = fs.readFileSync(path.join(ROOT, file), "utf8");
+      for (const m of src.matchAll(/\b"?(ur|ar)"?:\s*(["`'])((?:(?!\2).)*)\2/g)) {
+        checked++;
+        if (/→\s*$/.test(m[3])) issues.push(`${file} [${m[1]}] ${m[3].slice(0, 60)}`);
+      }
+    }
+    assert.ok(checked > 5000, `zu wenige Texte geprüft (${checked})`);
+    assert.deepStrictEqual(issues, [], "„Weiter“-Pfeil zeigt gegen die Leserichtung (← verwenden):\n  " + issues.slice(0, 20).join("\n  "));
   });
 };
 

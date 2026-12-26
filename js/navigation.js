@@ -41,6 +41,8 @@ function getOpenModalName() {
   if (hwShare && !hwShare.classList.contains("modal-hidden")) return "homeworkShare";
   const hwStart = document.getElementById("homeworkStartBackdrop");
   if (hwStart && !hwStart.classList.contains("modal-hidden")) return "homeworkStart";
+  const settingsReceive = document.getElementById("settingsReceiveBackdrop");
+  if (settingsReceive && !settingsReceive.classList.contains("modal-hidden")) return "settingsReceive";
   const explorerPin = document.getElementById("explorerPinBackdrop");
   if (explorerPin && !explorerPin.classList.contains("modal-hidden")) return "explorerPin";
   const dailyRound = document.getElementById("dailyRoundBackdrop");
@@ -136,8 +138,60 @@ function closeAboutSubPane() {
   return false;
 }
 
+let _legalLazyLoad = null;
+
+function ensureLegalScriptLoaded(onLoaded) {
+  if (typeof getLegalDocument === "function") {
+    if (typeof onLoaded === "function") onLoaded();
+    return Promise.resolve(true);
+  }
+  if (_legalLazyLoad) {
+    if (typeof onLoaded === "function") _legalLazyLoad.callbacks.push(onLoaded);
+    return _legalLazyLoad.promise;
+  }
+  const placeholder = typeof document !== "undefined"
+    ? document.querySelector('script[data-lazy-module="legal"][data-lazy-src]')
+    : null;
+  if (!placeholder) return Promise.resolve(false);
+  const src = placeholder.getAttribute("data-lazy-src");
+  if (!src) return Promise.resolve(false);
+
+  const record = { callbacks: typeof onLoaded === "function" ? [onLoaded] : [], promise: null };
+  record.promise = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = () => {
+      const ok = typeof getLegalDocument === "function";
+      if (!ok) {
+        _legalLazyLoad = null;
+        script.remove?.();
+      }
+      record.callbacks.splice(0).forEach(fn => {
+        try { fn(); } catch (err) { console.warn("Rechtstext nach Nachladen:", err); }
+      });
+      resolve(ok);
+    };
+    script.onerror = () => {
+      _legalLazyLoad = null;
+      script.remove?.();
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  _legalLazyLoad = record;
+  return record.promise;
+}
+
 function openAboutLegal(kind = "privacy") {
-  if (typeof getLegalDocument !== "function") return;
+  if (typeof getLegalDocument !== "function") {
+    ensureLegalScriptLoaded(() => {
+      if (getOpenModalName() === "about" || document.getElementById("aboutBackdrop") && !document.getElementById("aboutBackdrop").classList.contains("modal-hidden")) {
+        openAboutLegal(kind);
+      }
+    });
+    return;
+  }
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const doc = getLegalDocument(kind, lang);
   if (!doc) return;
@@ -145,7 +199,7 @@ function openAboutLegal(kind = "privacy") {
     const el = document.getElementById(id);
     if (el) el.textContent = text || "";
   };
-  setText("aboutLegalBackBtn", `← ${tr("Zurück", "Back", { fr: "Retour", es: "Volver", it: "Indietro", pl: "Wstecz", tr: "Geri", uk: "Назад", ur: "واپس", ar: "رجوع" })}`);
+  setText("aboutLegalBackBtn", `← ${tr("Zurück", "Back", { fr: "Retour", es: "Volver", it: "Indietro", nl: "Terug", no: "Tilbake", pl: "Wstecz", tr: "Geri", uk: "Назад", ur: "واپس", ar: "رجوع", sv: "Tillbaka", el: "Πίσω" })}`);
   setText("aboutLegalTitle", doc.title);
   setText("aboutLegalMeta", doc.updated);
   const draftEl = document.getElementById("aboutLegalDraft");
@@ -177,7 +231,7 @@ function openAboutLegal(kind = "privacy") {
   const baseUrl = doc.onlineUrl || (kind === "privacy" && typeof LAUSCHER_PRIVACY_URL === "string" ? LAUSCHER_PRIVACY_URL : "");
   if (onlineLink && baseUrl) {
     onlineLink.href = doc.lang === "en" ? `${baseUrl}?lang=en` : baseUrl;
-    onlineLink.textContent = `${tr("Online-Fassung öffnen", "Open online version", { fr: "Ouvrir la version en ligne", es: "Abrir la versión en línea", it: "Apri la versione online", pl: "Otwórz wersję online", tr: "Çevrimiçi sürümü aç", uk: "Відкрити онлайн-версію", ur: "آن لائن ورژن کھولیں", ar: "فتح النسخة عبر الإنترنت" })} ↗`;
+    onlineLink.textContent = `${tr("Online-Fassung öffnen", "Open online version", { fr: "Ouvrir la version en ligne", es: "Abrir la versión en línea", it: "Apri la versione online", nl: "Online versie openen", no: "Åpne nettversjon", pl: "Otwórz wersję online", tr: "Çevrimiçi sürümü aç", uk: "Відкрити онлайн-версію", ur: "آن لائن ورژن کھولیں", ar: "فتح النسخة عبر الإنترنت", sv: "Öppna onlineversionen", el: "Άνοιγμα διαδικτυακής έκδοσης" })} ↗`;
     onlineRow?.classList.remove("hidden");
   } else {
     onlineRow?.classList.add("hidden");
@@ -201,12 +255,13 @@ function closeAboutLegal() {
 }
 
 // ---------- Über-Fenster: Aktionen ----------
-// Kontakt läuft über eine Weiterleitungs-Adresse (Alias), damit die private Adresse verborgen bleibt.
+// Eigenes Postfach bei Proton Mail, getrennt von der privaten Adresse (Anbieter steht in der Datenschutzerklärung).
 const LAUSCHER_CONTACT_EMAIL = "lauscher-app@proton.me";
 // „App bewerten“ erst einblenden, wenn Lauscher in den App-Stores ist (dann Store-Link in handleAboutAction ergänzen).
 const ABOUT_RATE_ENABLED = false;
 // Freiwillige Unterstützung (Ko-fi). Bei späterer Store-Einreichung prüfen, ob externe Links zulässig sind.
-// Vorerst ausgeblendet; zum Reaktivieren auf true setzen (dann auch „about.linksHeading“ wieder um „Unterstützung“ ergänzen).
+// Vorerst ausgeblendet; zum Reaktivieren auf true setzen (dann auch „about.linksHeading“ wieder um „Unterstützung“ ergänzen
+// und Ko-fi in legal.js wieder beschreiben: Datenschutz und Nutzungsbedingungen, DE + EN).
 const LAUSCHER_SUPPORT_URL = "https://ko-fi.com/lauscher";
 const ABOUT_SUPPORT_ENABLED = false;
 
@@ -223,6 +278,10 @@ function handleAboutAction(action) {
   }
   if (action === "donate") {
     openSupportPage();
+    return;
+  }
+  if (action === "imprint") {
+    openAboutLegal("imprint");
     return;
   }
   if (action === "privacy") {
@@ -277,18 +336,24 @@ function buildContactMailUrl() {
   const subject = tr("Lauscher – Nachricht", "Lauscher – Message", {
     fr: "Lauscher – Message",
     es: "Lauscher – Mensaje",
-    it: "Lauscher – Messaggio",
+    it: "Lauscher – Messaggio", nl: "Lauscher – Bericht",
+    no: "Lauscher – Melding",
     pl: "Lauscher – Wiadomość",
     tr: "Lauscher – Mesaj",
     uk: "Lauscher – Повідомлення",
     ur: "Lauscher – پیغام",
-    ar: "Lauscher – رسالة"
+    ar: "Lauscher – رسالة",
+    sv: "Lauscher – Meddelande",
+    el: "Lauscher – Μήνυμα"
   });
-  const greeting = tr("Hallo,", "Hi,", { fr: "Bonjour,", es: "Hola:", it: "Ciao,", pl: "Cześć,", tr: "Merhaba,", uk: "Привіт,", ur: "السلام علیکم،", ar: "مرحباً،" });
+  const greeting = tr("Hallo,", "Hi,", { fr: "Bonjour,", es: "Hola:", it: "Ciao,", nl: "Hallo,", no: "Hei,", pl: "Cześć,", tr: "Merhaba,", uk: "Привіт,", ur: "السلام علیکم،", ar: "مرحباً،", sv: "Hej,", el: "Γεια σου," });
   const isNativeApp = Boolean(getCapacitorNativePlugin("App"));
-  const platform = isNativeApp
-    ? tr("Android-App", "Android app", { fr: "Application Android", es: "App de Android", it: "App Android", pl: "Aplikacja Android", tr: "Android uygulaması", uk: "Android-застосунок", ur: "اینڈرائیڈ ایپ", ar: "تطبيق أندرويد" })
-    : tr("Browser", "Browser", { fr: "Navigateur", es: "Navegador", it: "Browser", pl: "Przeglądarka", tr: "Tarayıcı", uk: "Браузер", ur: "براؤزر", ar: "المتصفح" });
+  const isIosApp = isNativeApp && window.Capacitor?.getPlatform?.() === "ios";
+  const platform = isIosApp
+    ? tr("iOS-App", "iOS app", { fr: "Application iOS", es: "App de iOS", it: "App iOS", nl: "iOS-app", no: "iOS-app", pl: "Aplikacja iOS", tr: "iOS uygulaması", uk: "iOS-застосунок", ur: "iOS ایپ", ar: "تطبيق iOS", sv: "iOS-app", el: "Εφαρμογή iOS" })
+    : isNativeApp
+    ? tr("Android-App", "Android app", { fr: "Application Android", es: "App de Android", it: "App Android", nl: "Android-app", no: "Android-app", pl: "Aplikacja Android", tr: "Android uygulaması", uk: "Android-застосунок", ur: "اینڈرائیڈ ایپ", ar: "تطبيق أندرويد", sv: "Android-app", el: "Εφαρμογή Android" })
+    : tr("Browser", "Browser", { fr: "Navigateur", es: "Navegador", it: "Browser", nl: "Browser", no: "Nettleser", pl: "Przeglądarka", tr: "Tarayıcı", uk: "Браузер", ur: "براؤزر", ar: "المتصفح", sv: "Webbläsare", el: "Πρόγραμμα περιήγησης" });
   const version = getAppVersionLabel();
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const infoLine = [version ? `Lauscher ${version}` : "Lauscher", platform, lang.toUpperCase()].join(" · ");
@@ -316,12 +381,15 @@ function showContactFallback() {
       {
         fr: "Si aucune application de messagerie ne s’est ouverte, écris simplement à :",
         es: "Si no se ha abierto ninguna app de correo, escribe a:",
-        it: "Se non si è aperta nessuna app di posta, scrivi semplicemente a:",
+        it: "Se non si è aperta nessuna app di posta, scrivi semplicemente a:", nl: "Als er geen e-mailapp is geopend, schrijf dan gewoon naar:",
+        no: "Hvis ingen e-postapp åpnet seg, skriv bare til:",
         pl: "Jeśli nie otworzyła się aplikacja pocztowa, napisz po prostu na:",
         tr: "E-posta uygulaması açılmadıysa doğrudan şu adrese yaz:",
         uk: "Якщо поштовий застосунок не відкрився, просто напиши на:",
         ur: "اگر کوئی میل ایپ نہیں کھلی تو اس پتے پر لکھیں:",
-        ar: "إذا لم يُفتح تطبيق البريد، اكتب مباشرةً إلى:"
+        ar: "إذا لم يُفتح تطبيق البريد، اكتب مباشرةً إلى:",
+        sv: "Om ingen e-postapp öppnades kan du skriva till:",
+        el: "Αν δεν άνοιξε εφαρμογή email, γράψε απλώς στη διεύθυνση:"
       }
     ),
     value: LAUSCHER_CONTACT_EMAIL,
@@ -347,11 +415,11 @@ function showAboutCopyFallback({ message = "", value = "", kind = "address" } = 
 
 function getCopyContactLabel(copied, kind = "address") {
   if (copied) {
-    return tr("✓ Kopiert", "✓ Copied", { fr: "✓ Copié", es: "✓ Copiado", it: "✓ Copiato", pl: "✓ Skopiowano", tr: "✓ Kopyalandı", uk: "✓ Скопійовано", ur: "✓ کاپی ہو گیا", ar: "✓ تم النسخ" });
+    return tr("✓ Kopiert", "✓ Copied", { fr: "✓ Copié", es: "✓ Copiado", it: "✓ Copiato", nl: "✓ Gekopieerd", no: "✓ Kopiert", pl: "✓ Skopiowano", tr: "✓ Kopyalandı", uk: "✓ Скопійовано", ur: "✓ کاپی ہو گیا", ar: "✓ تم النسخ", sv: "✓ Kopierat", el: "✓ Αντιγράφηκε" });
   }
   return kind === "link"
-    ? tr("Link kopieren", "Copy link", { fr: "Copier le lien", es: "Copiar enlace", it: "Copia link", pl: "Kopiuj link", tr: "Bağlantıyı kopyala", uk: "Копіювати посилання", ur: "لنک کاپی کریں", ar: "نسخ الرابط" })
-    : tr("Adresse kopieren", "Copy address", { fr: "Copier l’adresse", es: "Copiar dirección", it: "Copia indirizzo", pl: "Kopiuj adres", tr: "Adresi kopyala", uk: "Копіювати адресу", ur: "پتہ کاپی کریں", ar: "نسخ العنوان" });
+    ? tr("Link kopieren", "Copy link", { fr: "Copier le lien", es: "Copiar enlace", it: "Copia link", nl: "Link kopiëren", no: "Kopier lenke", pl: "Kopiuj link", tr: "Bağlantıyı kopyala", uk: "Копіювати посилання", ur: "لنک کاپی کریں", ar: "نسخ الرابط", sv: "Kopiera länk", el: "Αντιγραφή συνδέσμου" })
+    : tr("Adresse kopieren", "Copy address", { fr: "Copier l’adresse", es: "Copiar dirección", it: "Copia indirizzo", nl: "Adres kopiëren", no: "Kopier adresse", pl: "Kopiuj adres", tr: "Adresi kopyala", uk: "Копіювати адресу", ur: "پتہ کاپی کریں", ar: "نسخ العنوان", sv: "Kopiera adressen", el: "Αντιγραφή διεύθυνσης" });
 }
 
 async function copyTextToClipboard(value, selectEl = null) {
@@ -400,12 +468,15 @@ function getShareLauscherText() {
     {
       fr: "Lauscher – un entraînement de l’oreille au calme, sans pub ni pistage. L’application Android est ici :",
       es: "Lauscher: entrenamiento auditivo tranquilo, sin anuncios ni rastreo. Aquí tienes la app para Android:",
-      it: "Lauscher – allenamento dell’orecchio in tranquillità, senza pubblicità né tracciamento. Ecco l’app Android:",
+      it: "Lauscher – allenamento dell’orecchio in tranquillità, senza pubblicità né tracciamento. Ecco l’app Android:", nl: "Lauscher – rustige gehoortraining zonder reclame en tracking. Hier vind je de Android-app:",
+      no: "Lauscher – rolig hørelære uten reklame og sporing. Her finner du Android-appen:",
       pl: "Lauscher – spokojny trening słuchu bez reklam i śledzenia. Aplikacja na Androida jest tutaj:",
       tr: "Lauscher – reklamsız ve izlemesiz, sakin kulak eğitimi. Android uygulamasını burada bulabilirsin:",
       uk: "Lauscher – спокійне тренування слуху без реклами й стеження. Застосунок для Android тут:",
       ur: "Lauscher – اشتہارات اور ٹریکنگ کے بغیر پُرسکون سماعتی تربیت۔ اینڈرائیڈ ایپ یہاں ملے گی:",
-      ar: "Lauscher – تدريب سمعي هادئ بلا إعلانات أو تتبّع. احصل على تطبيق أندرويد من هنا:"
+      ar: "Lauscher – تدريب سمعي هادئ بلا إعلانات أو تتبّع. احصل على تطبيق أندرويد من هنا:",
+      sv: "Lauscher – lugn gehörsträning utan reklam eller spårning. Hämta Android-appen här:",
+      el: "Lauscher – ήρεμη εξάσκηση της ακοής χωρίς διαφημίσεις και παρακολούθηση. Εδώ θα βρεις την εφαρμογή Android:"
     }
   );
 }
@@ -417,7 +488,7 @@ function renderAboutShareTargets(text, url) {
   const message = `${text} ${url}`;
   const mail = document.getElementById("aboutShareMail");
   if (mail) {
-    mail.textContent = tr("E-Mail", "Email", { fr: "E-mail", es: "Correo", it: "E-mail", pl: "E-mail", tr: "E-posta", uk: "Ел. пошта", ur: "ای میل", ar: "البريد الإلكتروني" });
+    mail.textContent = tr("E-Mail", "Email", { fr: "E-mail", es: "Correo", it: "E-mail", nl: "E-mail", no: "E-post", pl: "E-mail", tr: "E-posta", uk: "Ел. пошта", ur: "ای میل", ar: "البريد الإلكتروني", sv: "E-post", el: "Email" });
     mail.href = `mailto:?subject=${encodeURIComponent("Lauscher")}&body=${encodeURIComponent(message)}`;
     mail.removeAttribute("target");
   }
@@ -434,7 +505,7 @@ async function shareLauscherApp() {
   const sharePlugin = getCapacitorNativePlugin("Share");
   try {
     if (sharePlugin) {
-      await sharePlugin.share({ title, text, url: LAUSCHER_SHARE_URL, dialogTitle: tr("Lauscher teilen", "Share Lauscher", { fr: "Partager Lauscher", es: "Compartir Lauscher", it: "Condividi Lauscher", pl: "Udostępnij Lauscher", tr: "Lauscher'ı paylaş", uk: "Поділитися Lauscher", ur: "Lauscher شیئر کریں", ar: "مشاركة Lauscher" }) });
+      await sharePlugin.share({ title, text, url: LAUSCHER_SHARE_URL, dialogTitle: tr("Lauscher teilen", "Share Lauscher", { fr: "Partager Lauscher", es: "Compartir Lauscher", it: "Condividi Lauscher", nl: "Lauscher delen", no: "Del Lauscher", pl: "Udostępnij Lauscher", tr: "Lauscher'ı paylaş", uk: "Поділитися Lauscher", ur: "Lauscher شیئر کریں", ar: "مشاركة Lauscher", sv: "Dela Lauscher", el: "Μοιράσου τον Lauscher" }) });
       return;
     }
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
@@ -447,7 +518,7 @@ async function shareLauscherApp() {
   // Kein Teilen-Menü (z. B. Desktop-Browser): Link kopieren und anzeigen
   const copied = await copyTextToClipboard(LAUSCHER_SHARE_URL);
   if (copied) {
-    showAppToast(`✓ ${tr("Link zu Lauscher kopiert", "Link to Lauscher copied", { fr: "Lien vers Lauscher copié", es: "Enlace a Lauscher copiado", it: "Link di Lauscher copiato", pl: "Skopiowano link do Lauscher", tr: "Lauscher bağlantısı kopyalandı", uk: "Посилання на Lauscher скопійовано", ur: "Lauscher کا لنک کاپی ہو گیا", ar: "تم نسخ رابط Lauscher" })}`, "success");
+    showAppToast(`✓ ${tr("Link zu Lauscher kopiert", "Link to Lauscher copied", { fr: "Lien vers Lauscher copié", es: "Enlace a Lauscher copiado", it: "Link di Lauscher copiato", nl: "Link naar Lauscher gekopieerd", no: "Lenke til Lauscher kopiert", pl: "Skopiowano link do Lauscher", tr: "Lauscher bağlantısı kopyalandı", uk: "Посилання на Lauscher скопійовано", ur: "Lauscher کا لنک کاپی ہو گیا", ar: "تم نسخ رابط Lauscher", sv: "Länken till Lauscher har kopierats", el: "Ο σύνδεσμος για τον Lauscher αντιγράφηκε" })}`, "success");
   }
   showAboutCopyFallback({
     message: tr(
@@ -456,12 +527,15 @@ async function shareLauscherApp() {
       {
         fr: "Ton appareil ne propose pas de fenêtre de partage ici. Envoie le lien directement ou copie-le :",
         es: "Tu dispositivo no ofrece aquí una ventana para compartir. Envía el enlace directamente o cópialo:",
-        it: "Il tuo dispositivo non offre qui una finestra di condivisione. Invia direttamente il link o copialo:",
+        it: "Il tuo dispositivo non offre qui una finestra di condivisione. Invia direttamente il link o copialo:", nl: "Je apparaat ondersteunt hier geen deelvenster. Stuur de link rechtstreeks door of kopieer hem:",
+        no: "Enheten din støtter ikke delingsmeny her. Send lenken direkte eller kopier den:",
         pl: "Twoje urządzenie nie oferuje tu okna udostępniania. Wyślij link bezpośrednio albo go skopiuj:",
         tr: "Cihazın burada bir paylaşım penceresi sunmuyor. Bağlantıyı doğrudan gönder veya kopyala:",
         uk: "Твій пристрій тут не пропонує вікна «Поділитися». Надішли посилання напряму або скопіюй його:",
         ur: "آپ کا آلہ یہاں شیئر کرنے کی ونڈو نہیں دیتا۔ لنک سیدھا بھیجیں یا کاپی کریں:",
-        ar: "لا يوفر جهازك نافذة مشاركة هنا. أرسل الرابط مباشرةً أو انسخه:"
+        ar: "لا يوفر جهازك نافذة مشاركة هنا. أرسل الرابط مباشرةً أو انسخه:",
+        sv: "Din enhet erbjuder inget delningsfönster här. Skicka länken direkt eller kopiera den:",
+        el: "Η συσκευή σου δεν προσφέρει εδώ παράθυρο κοινοποίησης. Στείλε τον σύνδεσμο απευθείας ή αντίγραψέ τον:"
       }
     ),
     value: LAUSCHER_SHARE_URL,
@@ -486,12 +560,15 @@ function openSupportPage() {
       {
         fr: "Si la page de soutien ne s’est pas ouverte automatiquement, tu la trouveras ici :",
         es: "Si la página de apoyo no se abrió automáticamente, la encontrarás aquí:",
-        it: "Se la pagina di supporto non si è aperta automaticamente, la trovi qui:",
+        it: "Se la pagina di supporto non si è aperta automaticamente, la trovi qui:", nl: "Als de supportpagina niet automatisch is geopend, vind je die hier:",
+        no: "Hvis støttesiden ikke åpnet seg automatisk, finner du den her:",
         pl: "Jeśli strona wsparcia nie otworzyła się automatycznie, znajdziesz ją tutaj:",
         tr: "Destek sayfası otomatik olarak açılmadıysa burada bulabilirsin:",
         uk: "Якщо сторінка підтримки не відкрилася автоматично, її можна знайти тут:",
         ur: "اگر سپورٹ صفحہ خودکار طور پر نہیں کھلا تو آپ اسے یہاں کھول سکتے ہیں:",
-        ar: "إذا لم تُفتح صفحة الدعم تلقائياً، يمكنك العثور عليها هنا:"
+        ar: "إذا لم تُفتح صفحة الدعم تلقائياً، يمكنك العثور عليها هنا:",
+        sv: "Om supportsidan inte öppnades automatiskt hittar du den här:",
+        el: "Αν η σελίδα υποστήριξης δεν άνοιξε αυτόματα, θα τη βρεις εδώ:"
       }
     ),
     value: LAUSCHER_SUPPORT_URL,
@@ -516,12 +593,15 @@ function openWebVersionPage() {
       {
         fr: "Si la version web ne s’est pas ouverte automatiquement, tu la trouveras ici :",
         es: "Si la versión web no se abrió automáticamente, la encontrarás aquí:",
-        it: "Se la versione web non si è aperta automaticamente, la trovi qui:",
+        it: "Se la versione web non si è aperta automaticamente, la trovi qui:", nl: "Als de webversie niet automatisch is geopend, vind je die hier:",
+        no: "Hvis nettversjonen ikke åpnet seg automatisk, finner du den her:",
         pl: "Jeśli wersja przeglądarkowa nie otworzyła się automatycznie, znajdziesz ją tutaj:",
         tr: "Web sürümü otomatik olarak açılmadıysa burada bulabilirsin:",
         uk: "Якщо вебверсія не відкрилася автоматично, її можна знайти тут:",
         ur: "اگر ویب ورژن خودکار طور پر نہیں کھلا تو آپ اسے یہاں کھول سکتے ہیں:",
-        ar: "إذا لم تُفتح نسخة الويب تلقائياً، يمكنك العثور عليها هنا:"
+        ar: "إذا لم تُفتح نسخة الويب تلقائياً، يمكنك العثور عليها هنا:",
+        sv: "Om webbversionen inte öppnades automatiskt hittar du den här:",
+        el: "Αν η έκδοση web δεν άνοιξε αυτόματα, θα τη βρεις εδώ:"
       }
     ),
     value: LAUSCHER_WEB_URL,
@@ -529,21 +609,72 @@ function openWebVersionPage() {
   });
 }
 
-function openAboutModal() {
+function openAboutModal(legalKind = null) {
+  ensureLegalScriptLoaded();
   const prevModal = getOpenModalName();
-  if (prevModal === "about") return;
-  renderAboutModalContent();
-  setModalVisibility("about");
-  if (prevModal) {
-    replaceAppHistory("about");
+  if (prevModal !== "about") {
+    renderAboutModalContent();
+    setModalVisibility("about");
+    if (prevModal) {
+      replaceAppHistory("about");
+    } else {
+      pushAppHistory("about");
+    }
   } else {
-    pushAppHistory("about");
+    renderAboutModalContent();
+  }
+  if (legalKind) {
+    openAboutLegal(legalKind);
+  }
+}
+
+function syncMasterVolumeControls() {
+  if (typeof state === "undefined" || !state?.master) return;
+  const volSlider = document.getElementById("masterVolSlider");
+  const volVal = document.getElementById("masterVolVal");
+  const muteBtn = document.getElementById("masterMuteToggle");
+  const settingsVolSlider = document.getElementById("settingsMasterVolSlider");
+  const settingsVolVal = document.getElementById("settingsMasterVolVal");
+  const settingsMuteBtn = document.getElementById("settingsMasterMuteToggle");
+  const muteText = state.master.muted ? tr("Stumm", "Muted") : tr("An", "On");
+  const muteTitle = state.master.muted ? tr("Ton einschalten", "Unmute Audio") : tr("Stummschalten", "Mute Audio");
+  const isMuted = Boolean(state.master.muted);
+  [
+    [volSlider, volVal, muteBtn],
+    [settingsVolSlider, settingsVolVal, settingsMuteBtn]
+  ].forEach(([sl, val, btn]) => {
+    if (sl) sl.value = String(state.master.volume);
+    if (typeof renderVolumePercent === "function") renderVolumePercent(sl, val, state.master.volume);
+    if (btn) {
+      btn.textContent = muteText;
+      btn.title = muteTitle;
+      btn.classList.toggle("muted", isMuted);
+    }
+  });
+  const mixerRowVal = document.getElementById("settingsMixerRowVal");
+  if (mixerRowVal) {
+    const activePresetBtn = document.querySelector("#mixerBackdrop [data-preset].active");
+    mixerRowVal.textContent = activePresetBtn ? activePresetBtn.textContent.trim() : "";
+  }
+}
+
+function openMixerModal() {
+  const prevModal = getOpenModalName();
+  if (prevModal === "mixer") return;
+  if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
+  setModalVisibility("mixer");
+  if (prevModal) {
+    replaceAppHistory("mixer");
+  } else {
+    pushAppHistory("mixer");
   }
 }
 
 function openSettingsModal(focusSection = null) {
   const prevModal = getOpenModalName();
+  if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
   if (prevModal !== "settings") {
+    if (typeof closeSettingsSubView === "function") closeSettingsSubView();
     setModalVisibility("settings");
     if (prevModal) {
       replaceAppHistory("settings");
@@ -567,6 +698,7 @@ const MODAL_BACKDROP_IDS = {
   themeUnlock: "themeUnlockBackdrop",
   homeworkShare: "homeworkShareBackdrop",
   homeworkStart: "homeworkStartBackdrop",
+  settingsReceive: "settingsReceiveBackdrop",
   explorerPin: "explorerPinBackdrop",
   dailyRound: "dailyRoundBackdrop",
   hearingComparison: "hearingComparisonBackdrop",
@@ -637,9 +769,12 @@ function getSettingsSubViewTitle(subKey) {
     "explorer-pin": "settings.explorerPinLabel",
     "distance-help": "space.intervalDistanceHelp",
     "local-reminder": "settings.localReminderHeading",
+    "share-settings": "settings.shareTitle",
+    "paste-link": "settings.pasteLinkTitle",
     "tap-latency": "settings.tapLatencyShort",
     midi: "settings.midiShort",
-    language: "settings.languageShort"
+    language: "settings.languageShort",
+    "color-vision": "settings.colorVisionTitle"
   };
   const key = keyMap[subKey];
   if (!key) return "";
@@ -650,17 +785,6 @@ function syncSettingsSubViewTitle() {
   if (!_activeSettingsSubView) return;
   const subTitleEl = document.getElementById("settingsSubTitle");
   if (subTitleEl) subTitleEl.textContent = getSettingsSubViewTitle(_activeSettingsSubView);
-}
-
-function syncSettingsAboutSubtitle() {
-  const el = document.getElementById("settingsAboutSubtitle");
-  if (!el) return;
-  const ver = typeof LAUSCHER_VERSION === "object" && LAUSCHER_VERSION?.name ? LAUSCHER_VERSION.name : "";
-  const legalLabel = tr("Rechtliches", "Legal", {
-    fr: "Mentions légales", es: "Aviso legal", it: "Note legali", pl: "Informacje prawne",
-    uk: "Правова інфо", ur: "قانونی معلومات", tr: "Yasal", ar: "قانوني"
-  });
-  el.textContent = ver ? `Version ${ver} · ${legalLabel}` : legalLabel;
 }
 
 function openSettingsSubView(subKey) {
@@ -704,6 +828,8 @@ function openSettingsSubView(subKey) {
     syncIntervalHelpSettingsUI();
   } else if (subKey === "explorer-pin" && typeof syncExplorerModeUI === "function") {
     syncExplorerModeUI();
+  } else if (subKey === "share-settings") {
+    renderSettingsShareForm();
   }
 
   if (body) body.scrollTop = 0;
@@ -720,6 +846,8 @@ function closeSettingsSubView() {
   if (prevSub === "midi" && typeof stopNativeBleScan === "function") {
     stopNativeBleScan();
   }
+  if (prevSub === "share-settings") closeFieldDropdown();
+  if (prevSub === "paste-link") resetPasteLinkForm();
   if (typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey === "settings-midi-device") {
     _openProfileDropdownKey = null;
     if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
@@ -772,6 +900,7 @@ function setModalVisibility(modalName) {
   document.getElementById("themeUnlockBackdrop")?.classList.toggle("modal-hidden", modalName !== "themeUnlock");
   document.getElementById("homeworkShareBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkShare");
   document.getElementById("homeworkStartBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkStart");
+  document.getElementById("settingsReceiveBackdrop")?.classList.toggle("modal-hidden", modalName !== "settingsReceive");
   document.getElementById("explorerPinBackdrop")?.classList.toggle("modal-hidden", modalName !== "explorerPin");
   document.getElementById("dailyRoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "dailyRound");
   document.getElementById("hearingComparisonBackdrop")?.classList.toggle("modal-hidden", modalName !== "hearingComparison");
@@ -799,7 +928,7 @@ function setModalVisibility(modalName) {
       if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
     }
   } else {
-    syncSettingsAboutSubtitle();
+    if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
     if (typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
     if (typeof syncMidiSettingsUI === "function") syncMidiSettingsUI();
     if (typeof syncIntervalHelpSettingsUI === "function") syncIntervalHelpSettingsUI();
@@ -967,6 +1096,7 @@ function closeTransientPopovers() {
   if (typeof closeTunerDropdowns === "function") closeTunerDropdowns();
   if (typeof closeCapoDropdowns === "function") closeCapoDropdowns();
   if (typeof closeProfileMixMenu === "function") closeProfileMixMenu();
+  if (typeof closeFieldDropdown === "function") closeFieldDropdown();
   if (_openProfileDropdownKey) {
     const prevKey = _openProfileDropdownKey;
     _openProfileDropdownKey = null;
@@ -989,6 +1119,7 @@ function captureHistorySnapshot(modalName = getOpenModalName()) {
     activeCategorySection: state.activeCategorySection || null,
     learningPathViewId: state.learningPathViewId || null,
     examSetupCategory: state.examSetupCategory,
+    examSetupReturnCategory: state.examSetupReturnCategory || null,
     examResultReturnView: state.examResultReturnView,
     activeExamResultId: state.activeExamResultId,
     knowledgeTab: state.activeKnowledgeTab,
@@ -1073,11 +1204,17 @@ function applyHistorySnapshot(snapshot) {
     if (snapshot.nashvilleReturnView) {
       state.nashvilleReturnView = snapshot.nashvilleReturnView;
     }
+    const prevActiveCategory = state.activeCategory;
+    const prevActiveCategorySection = state.activeCategorySection || null;
+    const prevExamSetupCategory = state.examSetupCategory;
     if (snapshot.activeCategory) {
       state.activeCategory = snapshot.activeCategory;
     }
     if (snapshot.examSetupCategory) {
       state.examSetupCategory = snapshot.examSetupCategory;
+    }
+    if ("examSetupReturnCategory" in snapshot) {
+      state.examSetupReturnCategory = snapshot.examSetupReturnCategory || null;
     }
     const prevLearningPathViewId = state.learningPathViewId;
     if (snapshot.learningPathViewId) {
@@ -1099,8 +1236,12 @@ function applyHistorySnapshot(snapshot) {
     const targetView = snapshot.view || "home";
     const viewChanged = targetView !== state.currentView;
     const targetSection = snapshot.activeCategorySection || null;
-    const categoryStateChanged = (targetView === "category" &&
-      (snapshot.activeCategory !== state.activeCategory || targetSection !== (state.activeCategorySection || null))) ||
+    const targetExamCategory = snapshot.examSetupCategory || snapshot.activeCategory;
+    const categoryStateChanged =
+      (targetView === "category" && state.currentView === "category" &&
+        (snapshot.activeCategory !== prevActiveCategory || targetSection !== prevActiveCategorySection)) ||
+      (targetView === "exam-setup" && state.currentView === "exam-setup" &&
+        Boolean(targetExamCategory) && targetExamCategory !== prevExamSetupCategory) ||
       (targetView === "path-detail" && state.currentView === "path-detail" &&
         Boolean(snapshot.learningPathViewId) && snapshot.learningPathViewId !== prevLearningPathViewId);
     const swipeDir = pendingSwipeDir;
@@ -1110,9 +1251,14 @@ function applyHistorySnapshot(snapshot) {
       if (targetView === "category" && snapshot.activeCategory) {
         openCategoryPage(snapshot.activeCategory, { sectionId: targetSection, skipHistoryPush: true });
       } else if (targetView === "category-help" && snapshot.activeCategory) {
+        state.activeCategorySection = targetSection;
         openCategoryHelpPage(snapshot.activeCategory);
-      } else if (targetView === "exam-setup" && (snapshot.examSetupCategory || snapshot.activeCategory)) {
-        openExamSetupPage(snapshot.examSetupCategory || snapshot.activeCategory, { fromHistory: true });
+      } else if (targetView === "exam-setup" && targetExamCategory) {
+        if (targetExamCategory === "mixed" && typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled()) {
+          switchView("home", { skipHistoryPush: true, fromHistory: true, swipeDir });
+        } else {
+          openExamSetupPage(targetExamCategory, { fromHistory: true });
+        }
       } else if (targetView === "exam-result") {
         openExamResultView(snapshot.activeExamResultId, { fromHistory: true, returnView: snapshot.examResultReturnView });
       } else if (targetView === "knowledge-detail" && snapshot.knowledgeDetail) {
@@ -1192,8 +1338,15 @@ function navigateBackFromUI() {
   } else if (state.currentView === "exam-result") {
     switchView(state.examResultReturnView || "exam-setup", { skipHistoryPush: true });
   } else if (state.currentView === "exam-setup") {
-    if (state.examSetupCategory === "mixed") switchView("home", { skipHistoryPush: true });
-    else openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
+    if (state.examSetupCategory === "mixed") {
+      if (state.examSetupReturnCategory && state.examSetupReturnCategory !== "mixed" && typeof EXAM_CATEGORY_LEVELS === "object" && EXAM_CATEGORY_LEVELS[state.examSetupReturnCategory]) {
+        openExamSetupPage(state.examSetupReturnCategory, { skipHistoryPush: true });
+      } else {
+        switchView("home", { skipHistoryPush: true });
+      }
+    } else {
+      openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
+    }
   } else if (state.currentView === "knowledge-detail") {
     // Beim Rückweg aus „Warum klingt das so?“ die laufende Aufgabe und ihr Tempo behalten.
     switchView(state.knowledgeReturnView || "knowledge", {
@@ -1202,7 +1355,7 @@ function navigateBackFromUI() {
       fromHistory: state.knowledgeReturnView === "exercise"
     });
   } else if (state.currentView === "category-help") {
-    openCategoryPage(state.activeCategory, { sectionId: null, skipHistoryPush: true });
+    openCategoryPage(state.activeCategory, { sectionId: state.activeCategorySection || null, skipHistoryPush: true });
   } else if (state.currentView === "category" && state.activeCategorySection) {
     openCategoryPage(state.activeCategory, { sectionId: null, skipHistoryPush: true });
   } else if (state.currentView === "path-detail") {
@@ -1237,6 +1390,30 @@ function minimizeOrExitNativeApp() {
   return false;
 }
 
+function closeOpenModalDropdown(modalName) {
+  if (typeof _openProfileDropdownKey === "undefined" || !_openProfileDropdownKey) return false;
+  if (typeof closeFieldDropdown === "function" && closeFieldDropdown()) return true;
+  const openKey = String(_openProfileDropdownKey);
+  if (modalName === "settings" && (openKey === "settings-language" || openKey === "settings-midi-device")) {
+    _openProfileDropdownKey = null;
+    if (openKey === "settings-language" && typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
+    if (openKey === "settings-midi-device" && typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
+    return true;
+  }
+  if (modalName === "accountSheet" &&
+      ((typeof PROFILE_EDIT_DROPDOWN_KEYS !== "undefined" && PROFILE_EDIT_DROPDOWN_KEYS.has(openKey)) ||
+       openKey.startsWith("mix-"))) {
+    _openProfileDropdownKey = null;
+    if (openKey.startsWith("mix-")) {
+      if (typeof renderMixCreatorDropdowns === "function") renderMixCreatorDropdowns();
+    } else if (typeof renderProfileAccountView === "function") {
+      renderProfileAccountView({ keepMascot: true });
+    }
+    return true;
+  }
+  return false;
+}
+
 function handleNativeBackButton() {
   const welcome = document.getElementById("welcomeOnboarding");
   if (welcome && !welcome.classList.contains("hidden")) {
@@ -1252,19 +1429,14 @@ function handleNativeBackButton() {
     return minimizeOrExitNativeApp();
   }
 
-  if (getOpenModalName()) {
-    if (getOpenModalName() === "settings" && typeof _openProfileDropdownKey !== "undefined" && (_openProfileDropdownKey === "settings-language" || _openProfileDropdownKey === "settings-midi-device")) {
-      const prevKey = _openProfileDropdownKey;
-      _openProfileDropdownKey = null;
-      if (prevKey === "settings-language" && typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
-      if (prevKey === "settings-midi-device" && typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
-      return true;
-    }
-    if (getOpenModalName() === "settings" && isSettingsSubViewOpen()) {
+  const openModal = getOpenModalName();
+  if (openModal) {
+    if (closeOpenModalDropdown(openModal)) return true;
+    if (openModal === "settings" && isSettingsSubViewOpen()) {
       closeSettingsSubView();
       return true;
     }
-    if (getOpenModalName() === "about" && isAboutSubPaneOpen()) {
+    if (openModal === "about" && isAboutSubPaneOpen()) {
       closeAboutSubPane();
       return true;
     }
@@ -1335,6 +1507,15 @@ function initCapacitorNativeBridge() {
       stopBreakReminderTicker();
     } else if (isActive === true) {
       syncNativeSystemBars();
+      cleanupSharedProfileBackups();
+      // Rückkehr nach Kontrollzentrum/Siri/System-Banner (oft ohne visibilitychange auf iOS)
+      if (typeof setWebAudioSessionType === "function" && !audioEngine?.captureSessionActive) {
+        setWebAudioSessionType("playback");
+      }
+      if (typeof audioEngine?.isAudioUnlocked !== "function" || !audioEngine.isAudioUnlocked()) {
+        audioEngine?.markAudioSessionInterrupted?.();
+        if (typeof armAudioUnlockListeners === "function") armAudioUnlockListeners();
+      }
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
       if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
       if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
@@ -1351,7 +1532,8 @@ function initCapacitorNativeBridge() {
  * appStateChange, iOS-Safari/Home-Bildschirm-App über visibilitychange). iOS unterbricht WebAudio im
  * Hintergrund ohnehin; ohne Stopp blieben Metronom & Co. als „läuft“ markiert, aber stumm.
  */
-function stopAllAudioSessionsForBackground() {
+function stopAllAudioSessionsForBackground(options = {}) {
+  const isInterrupted = options?.reason === "interrupted";
   interruptHearingComparison();
   if (typeof stopMusicalEncore === "function") stopMusicalEncore();
   stopClosingMusic()?.();
@@ -1365,7 +1547,7 @@ function stopAllAudioSessionsForBackground() {
   if (typeof stopDroneSession === "function") stopDroneSession();
   if (typeof stopSingMatchCapture === "function") stopSingMatchCapture();
   if (typeof cancelMidiPlayTimers === "function") cancelMidiPlayTimers();
-  if (typeof onMidiAppBackground === "function") onMidiAppBackground();
+  if (!isInterrupted && typeof onMidiAppBackground === "function") onMidiAppBackground();
   if (typeof stopFreeplaySession === "function") stopFreeplaySession();
   if (typeof stopFretboardSession === "function") stopFretboardSession();
   if (typeof stopPianoGuideSession === "function") stopPianoGuideSession();
@@ -1375,6 +1557,9 @@ function stopAllAudioSessionsForBackground() {
   if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning() &&
       typeof stopExerciseTutorial === "function") {
     stopExerciseTutorial();
+  }
+  if (typeof pauseWelcomeOnboardingForBackground === "function") {
+    pauseWelcomeOnboardingForBackground();
   }
 }
 
@@ -1764,6 +1949,9 @@ const IOS_EDGE_BACK_BLOCKED_CLASSES = [
   "fb-neck-host",
   "fb-nut-cell",
   "fb-board",
+  "tab-input",
+  "tab-input-board",
+  "tab-input-cell",
   "rhythm-tap-wrap",
   "rhythm-tap-pad",
   "metro-tap-circle",
@@ -1913,19 +2101,14 @@ function handleIosEdgeBack() {
     return false;
   }
 
-  if (getOpenModalName()) {
-    if (getOpenModalName() === "settings" && typeof _openProfileDropdownKey !== "undefined" && (_openProfileDropdownKey === "settings-language" || _openProfileDropdownKey === "settings-midi-device")) {
-      const prevKey = _openProfileDropdownKey;
-      _openProfileDropdownKey = null;
-      if (prevKey === "settings-language" && typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
-      if (prevKey === "settings-midi-device" && typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
-      return true;
-    }
-    if (getOpenModalName() === "settings" && isSettingsSubViewOpen()) {
+  const openModal = getOpenModalName();
+  if (openModal) {
+    if (closeOpenModalDropdown(openModal)) return true;
+    if (openModal === "settings" && isSettingsSubViewOpen()) {
       closeSettingsSubView();
       return true;
     }
-    if (getOpenModalName() === "about" && isAboutSubPaneOpen()) {
+    if (openModal === "about" && isAboutSubPaneOpen()) {
       closeAboutSubPane();
       return true;
     }
@@ -2256,6 +2439,7 @@ function switchView(targetView, options = {}) {
       if (targetView !== prevView && !options.fromHistory && typeof el.scrollTop === "number") {
         el.scrollTop = 0;
       }
+      if (typeof syncHeadFade === "function") syncHeadFade(el);
       return;
     }
     if (shouldAnimateLeave && key === prevView) {
@@ -2315,7 +2499,16 @@ function switchView(targetView, options = {}) {
     refreshCategoryNodeProgress();
   } else if (targetView === "paths" && typeof renderLearningPathsView === "function") {
     renderLearningPathsView();
+  } else if (targetView === "knowledge") {
+    if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof requestKnowledgeLanguage === "function") {
+      requestKnowledgeLanguage(state.settings.language);
+    } else if (typeof renderKnowledgeHub === "function" && !document.getElementById("articlesNavList")?.children?.length) {
+      renderKnowledgeHub();
+    }
   } else if (targetView === "path-detail" && typeof renderLearningPathDetailView === "function") {
+    if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof requestKnowledgeLanguage === "function") {
+      requestKnowledgeLanguage(state.settings.language);
+    }
     renderLearningPathDetailView();
   } else if (targetView === "exam-result" && typeof renderExamResultView === "function") {
     renderExamResultView();
@@ -2401,107 +2594,67 @@ function getProfileUserName(shortForStage = false) {
   return raw;
 }
 
-function formatHeroQuoteWithProfileName(quoteText, quoteIndex) {
-  const text = String(quoteText || "");
-  const name = getProfileUserName(true);
-  if (!text || !name || !(quoteIndex >= 0)) return text;
-  const step = Number(state.quotePersonalizeStep || 0);
-  // Hin und wieder (etwa jeder zweite bis dritte Spruch) den Nutzer direkt mit Namen ansprechen
-  const shouldPersonalize = step > 0 ? (step % 2 === 1) : (quoteIndex % 2 === 0);
-  if (!shouldPersonalize) return text;
-
-  const rawQuote = LAUSCHEBAER_QUOTES[quoteIndex];
-  const rawCat = rawQuote?.cat || "";
-  if (rawCat === "Wusstest du?") {
-    return `${tf("{name}, wusstest du schon?", "{name}, did you know?", { name })} ${text}`;
-  }
-  if (rawCat === "Praxis-Tipp") {
-    return `${tf("Tipp für dich, {name}:", "Tip for you, {name}:", { name })} ${text}`;
-  }
-  if (rawCat === "Mutmacher" || rawCat === "Hinweis") {
-    return `${tf("{name}, denk dran:", "{name}, remember:", { name })} ${text}`;
-  }
-  if (quoteIndex % 3 === 0) {
-    return `${tf("Für dein Ohr, {name}:", "For your ear, {name}:", { name })} ${text}`;
-  }
-  return `${tf("Hey {name}:", "Hey {name}:", { name })} ${text}`;
+// Die Bubble folgt demselben Ziel wie der Hauptknopf. Kein Rückschluss aus
+// Fehlern, Übetagen oder Namen. Die Auswahl lebt nur bis zum nächsten App-Start.
+function getHeroQuotePool(mode) {
+  const pool = [];
+  LAUSCHEBAER_QUOTES.forEach((quote, index) => {
+    if (!quote.modes || quote.modes.includes(mode)) pool.push(index);
+  });
+  return pool;
 }
 
-function getQuoteWeight(quoteIndex) {
-  const raw = LAUSCHEBAER_QUOTES[quoteIndex];
-  const w = Number(raw?.weight);
-  return Number.isFinite(w) && w > 0 ? w : 1;
-}
+function pickHeroQuote(mode, firstStart, advance = false) {
+  const context = (firstStart ? "start:" : "continue:") + mode;
+  const changed = context !== state.heroQuoteContext;
+  if (!changed && !advance && state.currentQuoteIndex >= 0) return;
 
-function isPriorityNoticeQuote(quoteIndex) {
-  return getQuoteWeight(quoteIndex) > 1;
-}
-
-function pickWeightedQuoteIndex(candidates) {
-  if (!candidates.length) return -1;
-  let totalWeight = 0;
-  for (const idx of candidates) totalWeight += getQuoteWeight(idx);
-  let r = Math.random() * totalWeight;
-  for (const idx of candidates) {
-    r -= getQuoteWeight(idx);
-    if (r <= 0) return idx;
+  if (changed || !state.heroQuoteRemaining.length) {
+    state.heroQuoteRemaining = getHeroQuotePool(mode);
+    state.heroQuoteContext = context;
   }
-  return candidates[candidates.length - 1];
+
+  // Erst begrüßen, danach einen passenden Impuls bevorzugen. Beim Blättern
+  // jeden passenden Text nur einmal zeigen, bevor der Vorrat neu beginnt.
+  const remaining = state.heroQuoteRemaining;
+  if (!remaining.length) return;
+  const previous = LAUSCHEBAER_QUOTES[state.currentQuoteIndex];
+  const fresh = remaining.filter(i => i !== state.currentQuoteIndex);
+  const choices = fresh.length ? fresh : remaining;
+  const draw = pool => pool[Math.floor(Math.random() * pool.length)];
+  let preferred = [];
+  if (changed) {
+    const greetings = choices.filter(i => LAUSCHEBAER_QUOTES[i].badge === "hero.welcome");
+    const tips = choices.filter(i => LAUSCHEBAER_QUOTES[i].modes);
+    // Beim erneuten Öffnen konkurriert eine Begrüßung mit den passenden Tipps.
+    // So führt auch eine Übung mit nur einem Tipp nicht immer zum selben Satz.
+    if (firstStart || !tips.length) preferred = greetings;
+    else if (!previous && greetings.length) preferred = [...tips, draw(greetings)];
+    else preferred = tips;
+  } else if (previous?.badge === "hero.welcome") {
+    preferred = choices.filter(i => LAUSCHEBAER_QUOTES[i].modes);
+  }
+  if (!preferred.length) {
+    preferred = choices.filter(i => LAUSCHEBAER_QUOTES[i].badge !== previous?.badge);
+  }
+  const next = draw(preferred.length ? preferred : choices);
+  remaining.splice(remaining.indexOf(next), 1);
+  state.currentQuoteIndex = next;
 }
 
-function refreshCurrentQuoteLocalization() {
-  const quotes = getLocalizedQuotes();
-  if (!quotes.length || state.currentQuoteIndex < 0 || !quotes[state.currentQuoteIndex]) return;
-  const item = quotes[state.currentQuoteIndex];
+function renderHeroQuote(mode, firstStart, advance = false) {
+  const previous = state.currentQuoteIndex;
+  pickHeroQuote(mode, firstStart, advance);
+  const index = state.currentQuoteIndex;
+  const item = getLocalizedQuote(index);
+  if (!item) return;
   const badgeEl = document.getElementById("quoteCategoryBadge");
   const textEl = document.getElementById("heroQuoteText");
   if (badgeEl) badgeEl.textContent = item.cat;
-  if (textEl) textEl.textContent = formatHeroQuoteWithProfileName(item.text, state.currentQuoteIndex);
-}
-
-function pickRandomQuote() {
-  const quotes = getLocalizedQuotes();
-  if (quotes.length === 0) return;
-
-  const priorityIndices = [];
-  const regularIndices = [];
-  for (let i = 0; i < quotes.length; i++) {
-    if (isPriorityNoticeQuote(i)) priorityIndices.push(i);
-    else regularIndices.push(i);
+  if (textEl) textEl.textContent = item.text;
+  if (previous !== index) {
+    const mood = LAUSCHEBAER_QUOTES[index].badge === "hero.listen" ? "listening" : "idle";
+    rotateMascotSlot("heroMascotSvg", mood, { slot: "hero", forceRotate: true, animate: advance });
   }
-
-  const prevIdx = state.currentQuoteIndex;
-  const prevWasPriority = prevIdx >= 0 && isPriorityNoticeQuote(prevIdx);
-  const sincePriority = Number(state.quotesSincePriorityNotice || 0);
-  const lastPriorityIdx = Number.isInteger(state.lastPriorityQuoteIndex) ? state.lastPriorityQuoteIndex : -1;
-
-  let nextIdx = -1;
-  if (quotes.length === 1) {
-    nextIdx = 0;
-  } else if (priorityIndices.length > 0 && sincePriority >= 4 && !prevWasPriority) {
-    const pool = priorityIndices.length > 1
-      ? priorityIndices.filter(i => i !== lastPriorityIdx)
-      : priorityIndices;
-    nextIdx = pickWeightedQuoteIndex(pool);
-  } else if (prevWasPriority && regularIndices.length > 0) {
-    nextIdx = pickWeightedQuoteIndex(regularIndices);
-  } else {
-    const pool = [];
-    for (let i = 0; i < quotes.length; i++) {
-      if (i === prevIdx) continue;
-      if (isPriorityNoticeQuote(i) && priorityIndices.length > 1 && i === lastPriorityIdx) continue;
-      pool.push(i);
-    }
-    nextIdx = pickWeightedQuoteIndex(pool.length ? pool : [0]);
-  }
-
-  state.currentQuoteIndex = nextIdx;
-  if (isPriorityNoticeQuote(nextIdx)) {
-    state.quotesSincePriorityNotice = 0;
-    state.lastPriorityQuoteIndex = nextIdx;
-  } else {
-    state.quotesSincePriorityNotice = sincePriority + 1;
-  }
-  state.quotePersonalizeStep = Number(state.quotePersonalizeStep || 0) + 1;
-  refreshCurrentQuoteLocalization();
+  if (advance) announceForScreenReader(item.cat + ". " + item.text);
 }

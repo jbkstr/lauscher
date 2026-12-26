@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Pourquoi éduquer son oreille ?",
     "es": "¿Por qué educar el oído?",
     "it": "Perché allenare l’orecchio?",
+    "nl": "Waarom je gehoor trainen?",
+    "no": "Hvorfor trene gehøret?",
     "pl": "Po co ćwiczyć słuch muzyczny?",
     "tr": "Neden kulak eğitimi?",
     "uk": "Навіщо розвивати музичний слух?",
     "ur": "کان کی تربیت کیوں ضروری ہے؟",
-    "ar": "لماذا تدرّب أذنك الموسيقية؟"
+    "ar": "لماذا تدرّب أذنك الموسيقية؟",
+    sv: "Varför träna gehöret?",
+    el: "Γιατί εξάσκηση της ακοής;"
   }),
   subtitle: text({
     "de": "Was trainierte Ohren dir bringen, für wen sie geeignet sind und wie du startest",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Ce qu’une oreille entraînée débloque, à qui cela sert et comment commencer",
     "es": "Lo que desbloquea un oído entrenado, a quién le sirve y cómo empezar",
     "it": "Cosa sblocca un orecchio allenato, a chi serve e come iniziare",
+    "nl": "Wat getrainde oren je opleveren, voor wie het bedoeld is en hoe je begint",
+    "no": "Hva trente ører gir deg, hvem det passer for, og hvordan du kommer i gang",
     "pl": "Co otwiera wyćwiczone ucho, komu służy i jak zacząć mądrze",
     "tr": "Eğitilmiş bir kulak neleri mümkün kılar, kimin işine yarar ve nasıl başlanır?",
     "uk": "Що відкриває натренований слух, кому це корисно й з чого почати",
     "ur": "تربیت یافتہ سماعت کیا دروازے کھولتی ہے، یہ کس کے لیے ہے اور آغاز کیسے کریں",
-    "ar": "ما تفتحه لك الأذن المدرَّبة، ولمن تكون أكثر فائدة، وكيف تبدأ"
+    "ar": "ما تفتحه لك الأذن المدرَّبة، ولمن تكون أكثر فائدة، وكيف تبدأ",
+    sv: "Vad ett tränat gehör öppnar för dig, vem som har mest nytta av det och hur du kommer igång",
+    el: "Τι σου ανοίγει ένα εξασκημένο αυτί, ποιους βοηθά περισσότερο και πώς ξεκινάς"
   }),
   tag: text({
     "de": "Grundlagen & Motivation",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Bases & Motivation",
     "es": "Bases & motivación",
     "it": "Basi & motivazione",
+    "nl": "Basis & motivatie",
+    "no": "Grunnlag og motivasjon",
     "pl": "Podstawy i motywacja",
     "tr": "Temeller & motivasyon",
     "uk": "Основи й мотивація",
     "ur": "بنیاد اور ترغیب",
-    "ar": "الأساسيات والتحفيز"
+    "ar": "الأساسيات والتحفيز",
+    sv: "Grunder & motivation",
+    el: "Βάσεις και κίνητρο"
   }),
   render: articleBody(html({
     de: `
@@ -74,7 +86,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>Fortgeschrittene &amp; Prüfungsvorbereitung</h5>
-            <p>Mit Stufen bis zur Tritonussubstitution, allen chromatischen Intervallen und freien Tonartwechseln im Solfège-Modul trainierst du gezielt auch anspruchsvolles Material.</p>
+            <p>Mit Stufen bis zur Tritonussubstitution, allen chromatischen Intervallen und freien Tonartwechseln im Bereich Solfège trainierst du gezielt auch anspruchsvolles Material.</p>
           </div>
         </div>
 
@@ -92,7 +104,7 @@ registerArticle({
         <h3>So wirst du spürbar besser (Die 10-Minuten-Regel)</h3>
         <ul class="article-steps-list">
           <li><strong>Lieber oft kurz als selten lang:</strong> 5 bis 10 Minuten an vier Tagen pro Woche schlagen eine zweistündige Marathonsitzung am Sonntag deutlich.</li>
-          <li><strong>Aktiv mitgehen:</strong> Summe den gesuchten Ton leise mit, klopfe den Puls mit dem Fuß oder nutze nach einem Irrtum gezielt die <strong>A/B-Vergleichsbuttons</strong>.</li>
+          <li><strong>Aktiv mitgehen:</strong> Summe den gesuchten Ton leise mit, klopfe den Puls mit dem Fuß oder vergleiche nach einem Irrtum <strong>Deine Wahl</strong> mit <strong>Gesucht</strong>.</li>
           <li><strong>Neugier statt Druck:</strong> Jeder Fehler trainiert dein Gehirn genauso wie ein Treffer – erst durch den direkten Vergleich lernt das Ohr feine Unterschiede.</li>
         </ul>
       </div>
@@ -147,7 +159,7 @@ registerArticle({
         <h3>How to Improve Steadily (The 10-Minute Habit)</h3>
         <ul class="article-steps-list">
           <li><strong>Short and frequent wins:</strong> 5 to 10 focused minutes four times a week beats one two-hour Sunday marathon every time.</li>
-          <li><strong>Engage your body:</strong> Hum the target pitch softly, tap the pulse with your foot, and always use the <strong>A/B Compare</strong> buttons after a miss.</li>
+          <li><strong>Engage your body:</strong> Hum the target pitch softly, tap the pulse with your foot, and compare <strong>Your pick</strong> with <strong>Target</strong> after a miss.</li>
           <li><strong>Curiosity over pressure:</strong> Every wrong guess teaches just as much as a bullseye — side-by-side comparison is what rewires your ear.</li>
         </ul>
       </div>
@@ -155,36 +167,36 @@ registerArticle({
     fr: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Pourquoi travailler l’oreille ?</span>
-        <h2>Le pont entre votre imagination et votre instrument</h2>
+        <h2>Le pont entre ton imagination et ton instrument</h2>
         <p class="article-lead">
-          Vous avez sûrement déjà vécu cela : vous entendez une mélodie entraînante dans votre tête ou écoutez un morceau préféré, mais devant votre instrument vous tâtonnez pour trouver les bonnes notes. La <strong>formation de l’oreille</strong> relie ces deux mondes pour que motifs, tensions harmoniques et groove deviennent immédiatement limpides à l’écoute.
+          Tu as sûrement déjà vécu cela : tu entends une mélodie entraînante dans ta tête ou écoutes un morceau préféré, mais devant ton instrument tu tâtonnes pour trouver les bonnes notes. La <strong>formation de l’oreille</strong> relie ces deux mondes pour que motifs, tensions harmoniques et groove deviennent immédiatement limpides à l’écoute.
         </p>
 
-        <h3>Quelles compétences concrètes cela vous apporte-t-il ?</h3>
+        <h3>Quelles compétences concrètes cela t’apporte-t-il ?</h3>
         <ul class="article-steps-list">
-          <li><strong>Relever mélodies et morceaux plus vite :</strong> Au lieu de chercher chaque note au hasard, vous reconnaissez d’emblée les sauts (<em>« C’est une quinte juste montante ! »</em>) et les grilles familières (<em>« C’est un I–V–vi–IV ! »</em>).</li>
-          <li><strong>Jouer plus librement, improviser et composer :</strong> Dès que vous sentez l’effet d’une sous-dominante, d’une sensible ou d’une syncope, le jeu en groupe, la composition et l’arrangement en STAN coulent de source.</li>
-          <li><strong>Meilleure justesse et mise en place collective :</strong> Vous sentez plus tôt si votre voix ou votre corde est juste, comment deux timbres fusionnent et où se niche le « pocket » du groupe.</li>
-          <li><strong>Entendre les partitions et grilles intérieurement :</strong> Une grille d’accords cesse d’être de l’encre sur papier — vous l’entendez avant même de poser les doigts.</li>
+          <li><strong>Relever mélodies et morceaux plus vite :</strong> Au lieu de chercher chaque note au hasard, tu reconnais d’emblée les sauts (<em>« C’est une quinte juste montante ! »</em>) et les grilles familières (<em>« C’est un I–V–vi–IV ! »</em>).</li>
+          <li><strong>Jouer plus librement, improviser et composer :</strong> Dès que tu sens l’effet d’une sous-dominante, d’une sensible ou d’une syncope, le jeu en groupe, la composition et l’arrangement en STAN coulent de source.</li>
+          <li><strong>Meilleure justesse et mise en place collective :</strong> Tu sens plus tôt si ta voix ou ta corde est juste, comment deux timbres fusionnent et où se niche le « pocket » du groupe.</li>
+          <li><strong>Entendre les partitions et grilles intérieurement :</strong> Une grille d’accords cesse d’être de l’encre sur papier — tu l’entends avant même de poser les doigts.</li>
         </ul>
 
         <h3>À qui profite cet entraînement ?</h3>
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Débutants &amp; Curieux (dès 8 ans)</h5>
-            <p>Pas besoin de solfège académique ni de longues études. Apprenez par l’écoute curieuse et la comparaison directe en développant une vraie intuition musicale dès le premier jour.</p>
+            <p>Pas besoin de solfège académique ni de longues études. Apprends par l’écoute curieuse et la comparaison directe en développant une vraie intuition musicale dès le premier jour.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Instrumentistes &amp; Chanteurs</h5>
-            <p>Idéal pour gagner en autonomie sans partition à la guitare, au piano ou dans les vents, et affiner votre écoute harmonique en chœur ou en groupe.</p>
+            <p>Idéal pour gagner en autonomie sans partition à la guitare, au piano ou dans les vents, et affiner ton écoute harmonique en chœur ou en groupe.</p>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Auteurs-compositeurs, Beatmakers &amp; Producteurs</h5>
-            <p>Accélère votre travail en studio pour repérer boucles d’accords, lignes de basse, grooves de batterie et équilibres de fréquences dans le mix.</p>
+            <p>Accélère ton travail en studio pour repérer boucles d’accords, lignes de basse, grooves de batterie et équilibres de fréquences dans le mix.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Musiciens avancés &amp; Examens</h5>
-            <p>Progressez jusqu’aux substitutions tritoniques, aux 15 intervalles chromatiques, aux mesures asymétriques, à l’égalisation chirurgicale et aux modulations en solfège.</p>
+            <p>Progresse jusqu’aux substitutions tritoniques, aux 15 intervalles chromatiques, aux mesures asymétriques, à l’égalisation chirurgicale et aux modulations en solfège.</p>
           </div>
         </div>
 
@@ -194,15 +206,15 @@ registerArticle({
         </p>
 
         <div class="article-highlight-box">
-          <h4>Preuve immédiate : votre oreille entend déjà le contexte</h4>
-          <p>En Do majeur comme en Fa majeur, dès qu’une tonalité est posée, vous ressentez naturellement l’appel de la Dominante (<strong>V</strong>) et le soulagement du retour à la Tonique (<strong>I</strong>) :</p>
+          <h4>Preuve immédiate : ton oreille entend déjà le contexte</h4>
+          <p>En Do majeur comme en Fa majeur, dès qu’une tonalité est posée, tu ressens naturellement l’appel de la Dominante (<strong>V</strong>) et le soulagement du retour à la Tonique (<strong>I</strong>) :</p>
           <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Écouter la cadence parfaite (I – IV – V7 – I)</button>
         </div>
 
         <h3>Progresser régulièrement (la routine des 10 minutes)</h3>
         <ul class="article-steps-list">
           <li><strong>Court et fréquent gagne toujours :</strong> 5 à 10 minutes attentives quatre fois par semaine valent bien mieux qu’un marathon de deux heures le dimanche.</li>
-          <li><strong>Impliquez votre corps :</strong> Fredonnez doucement la note cible, marquez le temps au pied et utilisez toujours les boutons de <strong>comparaison A/B</strong> après une erreur.</li>
+          <li><strong>Implique ton corps :</strong> Fredonne doucement la note cible, marque le temps au pied et compare <strong>Ton choix</strong> et <strong>Recherché</strong> après une erreur.</li>
           <li><strong>La curiosité avant la pression :</strong> Chaque erreur enseigne autant qu’une réussite — c’est précisément la comparaison côte à côte qui sculpte l’oreille.</li>
         </ul>
       </div>
@@ -257,7 +269,7 @@ registerArticle({
         <h3>Progresar con regularidad (la rutina de 10 minutos)</h3>
         <ul class="article-steps-list">
           <li><strong>Breve y frecuente siempre gana:</strong> De 5 a 10 minutos atentos cuatro veces por semana valen mucho más que un maratón de dos horas el domingo.</li>
-          <li><strong>Implica a tu cuerpo:</strong> Tararea suavemente la nota objetivo, marca el pulso con el pie y usa siempre los botones de <strong>comparación A/B</strong> tras un error.</li>
+          <li><strong>Implica a tu cuerpo:</strong> Tararea suavemente la nota objetivo, marca el pulso con el pie y compara <strong>Tu elección</strong> con <strong>Buscado</strong> tras un error.</li>
           <li><strong>Curiosidad antes que presión:</strong> Cada error enseña tanto como un acierto: justamente la comparación lado a lado es la que esculpe el oído.</li>
         </ul>
       </div>
@@ -312,8 +324,118 @@ registerArticle({
         <h3>Migliorare con costanza (la routine da 10 minuti)</h3>
         <ul class="article-steps-list">
           <li><strong>Breve e frequente vince sempre:</strong> Dai 5 ai 10 minuti concentrati quattro volte a settimana valgono molto più di una maratona di due ore la domenica.</li>
-          <li><strong>Coinvolgi il corpo:</strong> Canticchia piano la nota obiettivo, batti il tempo col piede e usa sempre i pulsanti di <strong>confronto A/B</strong> dopo un errore.</li>
+          <li><strong>Coinvolgi il corpo:</strong> Canticchia piano la nota obiettivo, batti il tempo col piede e confronta <strong>La tua scelta</strong> con <strong>Cercato</strong> dopo un errore.</li>
           <li><strong>Curiosità prima della pressione:</strong> Ogni errore insegna quanto una risposta esatta: è proprio il confronto diretto fianco a fianco a scolpire l’orecchio.</li>
+        </ul>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Waarom gehoortraining?</span>
+        <h2>De brug tussen je verbeelding en je muziek</h2>
+        <p class="article-lead">
+          Je herkent het vast wel: je hebt een aanstekelijke melodie in je hoofd of luistert naar een favoriet nummer, maar op je instrument blijf je zoeken naar de juiste noten. <strong>Gehoortraining</strong> verbindt die twee werelden met elkaar, zodat patronen, harmonische spanning en groove op het gehoor meteen logisch voelen.
+        </p>
+
+        <h3>Wat levert gehoortraining je concreet op?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Melodieën &amp; nummers sneller op het gehoor uitzoeken:</strong> In plaats van elke noot afzonderlijk te gokken, herken je meteen sprongen (<em>“Dat is een reine kwint omhoog!”</em>) en bekende akkoordenschema’s (<em>“Dat is I–V–vi–IV!”</em>).</li>
+          <li><strong>Vrijer spelen, improviseren &amp; nummers schrijven:</strong> Zodra je herkent hoe een subdominant, leidtoon of syncope aanvoelt, vloeien jammen, songwriting en arrangeren in je DAW rechtstreeks voort uit je eigen ideeën.</li>
+          <li><strong>Zuiverder zingen &amp; strakker samenspelen:</strong> Je hoort eerder of je echt zuiver zit, hoe twee stemmen samensmelten en waar de groove binnen een band precies ligt.</li>
+          <li><strong>Bladmuziek &amp; akkoordenschema’s in gedachten horen:</strong> Een leadsheet is niet langer slechts inkt op papier — je hoort al wat er komt voordat je ook maar één toets aanslaat.</li>
+        </ul>
+
+        <h3>Voor wie is deze training geschikt?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Beginners &amp; nieuwsgierige luisteraars (vanaf ca. 8 jaar)</h5>
+            <p>Je hebt geen jarenlange muziekles of vlotte notenkennis nodig. Je leert spelenderwijs door nieuwsgierig te luisteren en direct te vergelijken, en bouwt vanaf dag één echte muzikale intuïtie op.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentalisten &amp; zangers</h5>
+            <p>Ideaal als je gitaar, piano of een blaasinstrument speelt of zingt, minder afhankelijk wilt zijn van bladmuziek en dieper wilt aanvoelen hoe harmonie in een band of koor werkt.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Songwriters, beatmakers &amp; producers</h5>
+            <p>Verscherpt je workflow in de DAW voor het herkennen van akkoordloops, baslijnen, drumgrooves en de frequentiebalans tussen kick, snare en percussie.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Gevorderden &amp; examenvoorbereiding</h5>
+            <p>Werk toe naar tritonussubstituties, alle chromatische intervallen, onregelmatige maatsoorten, nauwkeurige EQ-banden met roze ruis en toonsoortwisselingen in solfège.</p>
+          </div>
+        </div>
+
+        <h3>De grootste mythe: heb je een “absoluut gehoor” nodig?</h3>
+        <p>
+          <strong>Zeker niet!</strong> Een absoluut gehoor (een losse noot zonder enige context kunnen benoemen) is zeldzaam — en in de dagelijkse muziekpraktijk nauwelijks nodig. Vrijwel alle muziek draait om <strong>relatief (functioneel) gehoor</strong>: hoe tonen en akkoorden zich <em>ten opzichte van elkaar</em> gedragen.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Direct bewijs: je oor hoort vanzelf samenhang</h4>
+          <p>Of het nu in C-majeur of F-majeur is: zodra een toonsoort vaststaat, voelt je oor vanzelf de spanning van de dominant (<strong>V</strong>) en de ontspanning van het thuiskomen op de tonica (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Beluister authentieke cadens (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Zo word je merkbaar beter (de 10-minutenregel)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Kort en vaak werkt het best:</strong> 5 tot 10 geconcentreerde minuten vier keer per week wint het altijd van een zondagsmarathon van twee uur.</li>
+          <li><strong>Doe actief mee:</strong> Neurie de gezochte toon zachtjes mee, tik de puls mee met je voet en vergelijk na een misser <strong>Jouw keuze</strong> met <strong>Gezocht</strong>.</li>
+          <li><strong>Nieuwsgierigheid boven druk:</strong> Elke fout leert je net zoveel als een voltreffer — juist door direct te vergelijken traint je oor zich opnieuw.</li>
+        </ul>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Hvorfor hørelære?</span>
+        <h2>Broen mellom hodet ditt og musikken</h2>
+        <p class="article-lead">
+          Kanskje kjenner du deg igjen: Du har en melodi i hodet eller hører en favorittlåt – men på instrumentet må du lete lenge før du treffer de riktige tonene. <strong>Hørelære</strong> trener opp akkurat denne forbindelsen: Det øret oppfatter, forstår du umiddelbart som mønstre, spenning og rytme.
+        </p>
+
+        <h3>Hva gir hørelære deg helt konkret?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Plukke melodier og låter raskere på gehør:</strong> I stedet for å gjette én og én tone gjenkjenner du straks sprang (<em>«Det er en ren kvint opp!»</em>) og typiske akkordrekker (<em>«Det er I–V–vi–IV!»</em>).</li>
+          <li><strong>Spille friere, improvisere og komponere:</strong> Når du vet hvordan en subdominant, en ledetone eller en synkope føles, finner du treffsikkert neste riktige klang når du jammer, skriver låter eller jobber i DAW-en.</li>
+          <li><strong>Synge renere og spille tryggere sammen med andre:</strong> Øret ditt merker tidligere om en tone faktisk stemmer, hvordan to stemmer klinger sammen, og hvor den felles pulsen ligger i et band.</li>
+          <li><strong>Høre noter og akkordskjemaer inni deg:</strong> Et noteark eller et akkordskjema er ikke lenger taus tekst – du hører i hodet hva som kommer før du slår an en eneste tone.</li>
+        </ul>
+
+        <h3>Hvem passer denne treningen for?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Nybegynnere og nysgjerrige (fra ca. 8 år)</h5>
+            <p>Du trenger verken årevis med spilletimer eller å kunne lese noter flytende. Du lærer lekende lett gjennom å lytte og sammenligne – og bygger ekte musikalsk forståelse fra første dag.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentalister og sangere</h5>
+            <p>Ideelt hvis du spiller gitar, piano, blåseinstrumenter eller synger, vil bli mindre avhengig av noter og kjenne harmoniske sammenhenger tydeligere i band eller kor.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Låtskrivere, beatmakere og produsenter</h5>
+            <p>I DAW-en hjelper et trent øre deg med å gjenkjenne kadenser, basslinjer, grooves og frekvensroller for basstromme, skarptromme og perkusjon.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Viderekomne og eksamensforberedelse</h5>
+            <p>Med akkordtrinn helt opp til tritonussubstitusjon, alle kromatiske intervaller, skjeve taktarter, presise EQ-bånd med rosa støy og toneartskifter i solfège får du også krevende utfordringer.</p>
+          </div>
+        </div>
+
+        <h3>Den største myten: Trenger man «absolutt gehør»?</h3>
+        <p>
+          <strong>Nei!</strong> Absolutt gehør (å navngi en enkelt tone helt uten referanse) er det svært få som har – og i musikalsk hverdag trenger man det knapt. Nesten all musikk lever av <strong>relativt (funksjonelt) gehør</strong>: Hvordan oppfører toner og akkorder seg <em>i forhold til hverandre</em>?
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Umiddelbart bevis: Øret ditt gjenkjenner sammenhenger automatisk</h4>
+          <p>Enten det er i C-dur eller F-dur: Så snart du hører en musikalsk sammenheng, kjenner øret spenningen i dominanten (<strong>V</strong>) og lettelsen ved å komme hjem til tonika (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Hør helkadens (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Slik blir du merkbart bedre (10-minuttersregelen)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Hellere ofte og kort enn sjelden og lenge:</strong> 5 til 10 fokuserte minutter fire dager i uka slår alltid én to timers maratonøkt på søndag.</li>
+          <li><strong>Vær aktivt med:</strong> Nynn tonen du leter etter stille for deg selv, tramp pulsen med foten, og sammenlign <strong>Ditt valg</strong> med <strong>Fasit</strong> etter en feil.</li>
+          <li><strong>Nysgjerrighet fremfor press:</strong> Hver feil lærer hjernen din like mye som et treff – det er nettopp gjennom direkte sammenligning øret lærer fine nyanser.</li>
         </ul>
       </div>
     `,
@@ -367,7 +489,7 @@ registerArticle({
         <h3>Jak robić stałe postępy (zasada 10 minut)</h3>
         <ul class="article-steps-list">
           <li><strong>Krótko i systematycznie:</strong> 5–10 skupionych minut cztery razy w tygodniu daje wielokrotnie więcej niż dwugodzinny maraton raz w niedzielę.</li>
-          <li><strong>Włącz głos i ciało:</strong> Podśpiewuj po cichu szukany dźwięk, wystukuj puls stopą i po każdym błędzie koniecznie klikaj przycisk <strong>Porównaj A/B</strong>.</li>
+          <li><strong>Włącz głos i ciało:</strong> Podśpiewuj po cichu szukany dźwięk, wystukuj puls stopą i po każdym błędzie porównaj <strong>Twój wybór</strong> z <strong>Szukane</strong>.</li>
           <li><strong>Ciekawość zamiast presji:</strong> Pomyłka uczy ucho równie mocno jak trafienie — to porównanie dwóch dźwięków obok siebie kalibruje percepcję.</li>
         </ul>
       </div>
@@ -422,7 +544,7 @@ registerArticle({
         <h3>Düzenli ilerlemek (10 dakikalık rutin)</h3>
         <ul class="article-steps-list">
           <li><strong>Kısa ve sık çalışma her zaman kazanır:</strong> Haftada dört kez odaklanarak yapılan 5–10 dakika, pazar günü yapılan iki saatlik maratondan çok daha etkilidir.</li>
-          <li><strong>Bedenini dahil et:</strong> Hedef notayı hafifçe mırıldan, ayağınla vuruşu tut ve bir hatadan sonra mutlaka <strong>A/B karşılaştırma</strong> düğmelerini kullan.</li>
+          <li><strong>Bedenini dahil et:</strong> Hedef notayı hafifçe mırıldan, ayağınla vuruşu tut ve bir hatadan sonra <strong>Senin seçimin</strong> ile <strong>Aranan</strong> düğmelerini karşılaştır.</li>
           <li><strong>Baskı yerine merak:</strong> Her hata en az doğru cevap kadar öğreticidir; kulağı şekillendiren şey iki sesi yan yana doğrudan karşılaştırmaktır.</li>
         </ul>
       </div>
@@ -477,7 +599,7 @@ registerArticle({
         <h3>Як стабільно прогресувати (правило 10 хвилин)</h3>
         <ul class="article-steps-list">
           <li><strong>Коротко й регулярно:</strong> 5–10 зосереджених хвилин 4 рази на тиждень приносять набагато більше користі, ніж двогодинний недільний марафон.</li>
-          <li><strong>Підключай голос і тіло:</strong> Тихо підспівуй цільовий тон, відстукуй пульс ногою й після помилки обов’язково натискай кнопку <strong>Порівняння A/B</strong>.</li>
+          <li><strong>Підключай голос і тіло:</strong> Тихо підспівуй цільовий тон, відстукуй пульс ногою й після помилки порівнюй <strong>Твій вибір</strong> і <strong>Шукане</strong>.</li>
           <li><strong>Цікавість важливіша за тиск:</strong> Кожна помилка тренує слух не гірше за влучне вгадування — саме порівняння поруч переналаштовує сприйняття.</li>
         </ul>
       </div>
@@ -510,7 +632,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>نغمہ نگار، بیٹ میکرز اور پروڈیوسرز</h5>
-            <p>DAW میں کارڈ لوپس، باس لائن، ڈرم گرووز اور کِک/اسنیئر کے فریکوئنسی توازن کو پہچاننے کی رفتار کئی گنا بڑھا دیتا ہے۔</p>
+            <p>DAW میں کورڈ لوپس، باس لائن، ڈرم گرووز اور کِک/اسنیئر کے فریکوئنسی توازن کو پہچاننے کی رفتار کئی گنا بڑھا دیتا ہے۔</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>ماہر موسیقار اور امتحان کی تیاری</h5>
@@ -520,19 +642,19 @@ registerArticle({
 
         <h3>سب سے بڑا بھرم: کیا «Perfect Pitch» ضروری ہے؟</h3>
         <p>
-          <strong>بالکل نہیں!</strong> بغیر کسی حوالے کے اکیلے نوٹ کا نام بتا دینا (Absolute/Perfect Pitch) نایاب ہے اور عملی موسیقی میں شاذ ہی درکار ہوتا ہے۔ تمام حقیقی موسیقی <strong>نسبتی سماعت (Relative Pitch)</strong> پر چلتی ہے: یعنی سُر اور کارڈز <em>ایک دوسرے کے مقابلے میں</em> کیسا رشتہ رکھتے ہیں۔
+          <strong>بالکل نہیں!</strong> بغیر کسی حوالے کے اکیلے نوٹ کا نام بتا دینا (Absolute/Perfect Pitch) نایاب ہے اور عملی موسیقی میں شاذ ہی درکار ہوتا ہے۔ تمام حقیقی موسیقی <strong>نسبتی سماعت (Relative Pitch)</strong> پر چلتی ہے: یعنی سُر اور کورڈز <em>ایک دوسرے کے مقابلے میں</em> کیسا رشتہ رکھتے ہیں۔
         </p>
 
         <div class="article-highlight-box">
           <h4>فوری ثبوت: آپ کا کان پہلے سے سیاق سمجھتا ہے</h4>
           <p>چاہے کلید C میجر ہو یا F میجر، جیسے ہی کلید قائم ہوتی ہے، آپ کا کان خود بخود ڈومیننٹ (<strong>V</strong>) کی تڑپ اور ٹانک (<strong>I</strong>) پر گھر لوٹنے کا سکون محسوس کر لیتا ہے:</p>
-          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ مستند کیڈینس سنیں (I – IV – V7 – I)</button>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ مستند کیڈنس سنیں (I – IV – V7 – I)</button>
         </div>
 
         <h3>مستقل بہتری کا طریقہ (10 منٹ کی عادت)</h3>
         <ul class="article-steps-list">
           <li><strong>مختصر اور باقاعدہ مشق بہتر ہے:</strong> ہفتے میں چار بار 5 سے 10 منٹ کی توجہ اتوار کی دو گھنٹے کی تھکا دینے والی مشق سے کہیں بہتر ہے۔</li>
-          <li><strong>جسم کو شامل کریں:</strong> مطلوبہ سُر ہلکے سے گنگنائیں، پاؤں سے نبض تھپتھپائیں اور غلطی کے بعد ہمیشہ <strong>A/B موازنہ</strong> استعمال کریں۔</li>
+          <li><strong>جسم کو شامل کریں:</strong> مطلوبہ سُر ہلکے سے گنگنائیں، پاؤں سے نبض تھپتھپائیں اور غلطی کے بعد <strong>آپ کا انتخاب</strong> اور <strong>مطلوب</strong> کا موازنہ کریں۔</li>
           <li><strong>دباؤ کے بجائے تجسس:</strong> ہر غلط اندازہ اتنا ہی سکھاتا ہے جتنا صحیح جواب — آمنے سامنے موازنہ ہی کان کے عصبی راستے بناتا ہے۔</li>
         </ul>
       </div>
@@ -587,8 +709,118 @@ registerArticle({
         <h3>كيف تتطور بثبات (عادة الدقائق العشر)</h3>
         <ul class="article-steps-list">
           <li><strong>القصير والمتكرر ينتصر دائماً:</strong> 5 إلى 10 دقائق مركّزة أربع مرات أسبوعياً تتفوق دائماً على جلسة ماراثونية من ساعتين مرة واحدة في الأسبوع.</li>
-          <li><strong>أشرِك جسدك:</strong> دندن النغمة المستهدفة بصوت خافت، وانقر النبضة بقدمك، واستخدم دائماً أزرار <strong>المقارنة A/B</strong> بعد كل خطأ.</li>
+          <li><strong>أشرِك جسدك:</strong> دندن النغمة المستهدفة بصوت خافت، وانقر النبضة بقدمك، وقارن <strong>اختيارك</strong> مع <strong>المطلوب</strong> بعد كل خطأ.</li>
           <li><strong>الفضول أهم من الضغط:</strong> كل إجابة خاطئة تعلّمك بقدر الإجابة الصحيحة تماماً — فالمقارنة جنباً إلى جنب هي ما يعيد تشكيل أذنك.</li>
+        </ul>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Varför träna gehöret?</span>
+        <h2>Bron mellan ditt huvud och musiken</h2>
+        <p class="article-lead">
+          Du kanske känner igen det: du har en melodi i huvudet eller hör en favoritlåt, men på instrumentet måste du leta länge innan du hittar rätt toner. <strong>Gehörsträning</strong> tränar just den kopplingen: det örat uppfattar förstår du direkt som mönster, spänning och rytm.
+        </p>
+
+        <h3>Vad får du konkret ut av gehörsträning?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Plocka ut melodier &amp; låtar snabbare:</strong> I stället för att gissa varje ton känner du direkt igen språng (<em>”Det där är en kvint uppåt!”</em>) och typiska ackordföljder (<em>”Det där är I–V–vi–IV!”</em>).</li>
+          <li><strong>Spela, improvisera &amp; komponera friare:</strong> När du vet hur en subdominant, en ledton eller en synkop känns hittar du säkert nästa klang som passar, när du jammar, skriver låtar eller sitter i din DAW.</li>
+          <li><strong>Sjung renare &amp; spela säkrare ihop:</strong> Örat märker tidigare om en ton verkligen stämmer, hur två stämmor smälter ihop och var bandets gemensamma puls ligger.</li>
+          <li><strong>Hör noter och ackordsymboler inom dig:</strong> Ett ackordblad eller en melodi är inte längre stum text. När du läser hör du inom dig vad som kommer.</li>
+        </ul>
+
+        <h3>Vem passar träningen för?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Nybörjare &amp; nyfikna (från ungefär 8 år)</h5>
+            <p>Du behöver varken många års lektioner eller perfekta notkunskaper. Du lär dig lekfullt genom att lyssna, jämföra och förundras, och bygger upp en riktig förståelse för klang från början.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentalister &amp; sångare</h5>
+            <p>Perfekt om du spelar gitarr, piano eller blåsinstrument eller sjunger, vill bli mindre beroende av noter och vill känna harmoniska samband direkt i bandet eller kören.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Låtskrivare, beatmakare &amp; producenter</h5>
+            <p>I din DAW hjälper ett tränat gehör dig att känna igen kadenser, basgångar, grooves och vilka frekvenser som bastrumma, virvel och slagverk tar.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Avancerade &amp; provförberedelse</h5>
+            <p>Med nivåer ända till tritonussubstitution, alla kromatiska intervall och fria tonartsbyten i solfègemodulen tränar du även krävande material målmedvetet.</p>
+          </div>
+        </div>
+
+        <h3>Den största myten: måste man ha ”absolut gehör”?</h3>
+        <p>
+          <strong>Nej!</strong> Absolut gehör (att namnge en enskild ton helt utan jämförelse) har bara väldigt få människor, och i musikens vardag behövs det knappt. Nästan all musik lever av <strong>relativt (funktionellt) hörande</strong>: hur förhåller sig toner och ackord <em>till varandra</em>?
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Direkt bevis: örat hör samband automatiskt</h4>
+          <p>Oavsett om det är C-dur eller F-dur: så fort du hör ett sammanhang känner örat spänningen i dominanten (<strong>V</strong>) och hemkomsten på tonikan (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Lyssna på helkadensen (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Så blir du märkbart bättre (tiominutersregeln)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Hellre kort och ofta än länge och sällan:</strong> 5 till 10 minuter fyra dagar i veckan slår ett två timmar långt maratonpass på söndagen med råge.</li>
+          <li><strong>Var aktiv:</strong> Nynna tyst den ton du söker, stampa pulsen med foten eller jämför <strong>Ditt val</strong> med <strong>Rätt svar</strong> när det blev fel.</li>
+          <li><strong>Nyfikenhet i stället för press:</strong> Varje fel tränar hjärnan lika mycket som en träff. Det är först genom direkt jämförelse som örat lär sig fina skillnader.</li>
+        </ul>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Γιατί εξάσκηση της ακοής;</span>
+        <h2>Η γέφυρα ανάμεσα στη φαντασία σου και τη μουσική σου</h2>
+        <p class="article-lead">
+          Μάλλον το έχεις νιώσει κι εσύ: ακούς στο μυαλό σου μια ωραία μελωδία ή βάζεις ένα αγαπημένο κομμάτι, αλλά στο όργανο ψάχνεις στα τυφλά τις σωστές νότες. Η <strong>εξάσκηση της ακοής</strong> ενώνει αυτούς τους δύο κόσμους, ώστε μοτίβα, αρμονική ένταση και γκρουβ να βγάζουν αμέσως νόημα με το αυτί.
+        </p>
+
+        <h3>Τι σου δίνει στην πράξη η εξάσκηση της ακοής;</h3>
+        <ul class="article-steps-list">
+          <li><strong>Πιάνεις πιο γρήγορα μελωδίες και τραγούδια με το αυτί:</strong> Αντί να μαντεύεις κάθε νότα, αναγνωρίζεις πηδήματα (<em>«Αυτή είναι καθαρή πέμπτη προς τα πάνω!»</em>) και γνωστές διαδοχές (<em>«Αυτό είναι I–V–vi–IV!»</em>).</li>
+          <li><strong>Παίζεις πιο ελεύθερα, αυτοσχεδιάζεις και γράφεις τραγούδια:</strong> Όταν ξέρεις πώς νιώθει μια υποδεσπόζουσα, ένας προσαγωγέας ή μια συγκοπή, το τζαμάρισμα, η τραγουδοποιία και η ενορχήστρωση στο DAW βγαίνουν κατευθείαν από τις ιδέες σου.</li>
+          <li><strong>Καλύτερη τονική ακρίβεια και πιο δεμένο παίξιμο:</strong> Καταλαβαίνεις νωρίτερα αν είσαι πραγματικά στον τόνο, πώς δένουν δύο φωνές και πού βρίσκεται το pocket στην μπάντα.</li>
+          <li><strong>Ακούς νότες και συγχορδίες σιωπηλά στο μυαλό σου:</strong> Τα lead sheets παύουν να είναι μελάνι στο χαρτί. Ακούς τι έρχεται πριν πατήσεις ένα πλήκτρο.</li>
+        </ul>
+
+        <h3>Για ποιους είναι αυτή η εξάσκηση;</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Για αρχή και περιέργεια (από 8 ετών)</h5>
+            <p>Δεν χρειάζονται χρόνια μαθημάτων ούτε άνετη ανάγνωση νοτών. Μαθαίνεις με περίεργη ακρόαση και άμεση σύγκριση και χτίζεις από την πρώτη μέρα αληθινή μουσική διαίσθηση.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Για όσους παίζουν ή τραγουδούν</h5>
+            <p>Ιδανικό αν παίζεις κιθάρα, πιάνο ή πνευστά ή αν τραγουδάς και θέλεις να στηρίζεσαι λιγότερο στις νότες και να ακούς πιο βαθιά την αρμονία της μπάντας ή της χορωδίας.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Για τραγουδοποιία, beats και παραγωγή</h5>
+            <p>Κάνει πιο γρήγορη τη δουλειά στο DAW: λούπες συγχορδιών, κίνηση του μπάσου, γκρουβ των ντραμς και ισορροπία συχνοτήτων ανάμεσα σε kick, snare και κρουστά.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Για προχωρημένους και προετοιμασία εξετάσεων</h5>
+            <p>Φτάσε ως αντικαταστάσεις τριτόνου, όλα τα χρωματικά διαστήματα, ασύμμετρα μέτρα, ακριβείς ζώνες EQ στον ροζ θόρυβο και αλλαγές τονικότητας στο σολφέζ.</p>
+          </div>
+        </div>
+
+        <h3>Ο μεγαλύτερος μύθος: χρειάζεσαι «απόλυτο αυτί»;</h3>
+        <p>
+          <strong>Καθόλου!</strong> Η απόλυτη ακοή (να ονομάζεις μια μεμονωμένη νότα χωρίς κανένα σημείο αναφοράς) είναι σπάνια και στην καθημερινή μουσική σχεδόν δεν χρειάζεται. Σχεδόν όλη η μουσική ζει από τη <strong>σχετική (λειτουργική) ακοή</strong>: πώς συμπεριφέρονται νότες και συγχορδίες <em>η μία σε σχέση με την άλλη</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Άμεση απόδειξη: το αυτί σου ακούει ήδη σχέσεις</h4>
+          <p>Είτε σε Ντο μείζονα είτε σε Φα μείζονα, μόλις στερεωθεί μια τονικότητα, το αυτί σου νιώθει φυσικά την ορμή της δεσπόζουσας (<strong>V</strong>) και την ανακούφιση της επιστροφής στην τονική (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Άκου την τέλεια πτώση (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Πώς βελτιώνεσαι σταθερά (η συνήθεια των 10 λεπτών)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Λίγο και συχνά:</strong> 5 έως 10 συγκεντρωμένα λεπτά τέσσερις φορές την εβδομάδα αξίζουν περισσότερο από έναν δίωρο μαραθώνιο την Κυριακή.</li>
+          <li><strong>Βάλε και το σώμα:</strong> Μουρμούρισε σιγά τη νότα-στόχο, χτύπα τον παλμό με το πόδι και μετά από ένα λάθος σύγκρινε την <strong>επιλογή σου</strong> με τον <strong>στόχο</strong>.</li>
+          <li><strong>Περιέργεια αντί για πίεση:</strong> Κάθε λάθος σε μαθαίνει όσο και μια επιτυχία. Η άμεση σύγκριση είναι αυτό που αλλάζει το αυτί σου.</li>
         </ul>
       </div>
     `

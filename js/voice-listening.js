@@ -1199,7 +1199,7 @@ function renderVoiceListeningModulePanel(ex = state.currentExercise) {
   </div>`;
 
   barsGrid.querySelector('[data-vl-action="open-mixer"]')?.addEventListener("click", () => {
-    document.getElementById("openMixerBtn")?.click();
+    openMixerModal();
   });
   barsGrid.querySelector('[data-vl-action="play-full"]')?.addEventListener("click", () => {
     playVoiceListeningPassage(ex, { solo: false, asHelp: false });
@@ -1211,7 +1211,10 @@ function renderVoiceListeningModulePanel(ex = state.currentExercise) {
 
 function renderVoiceListeningControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || ex.type !== VOICE_LISTENING_MODE_ID || !btnGrid) return;
-  resetExerciseButtonsGridClasses(btnGrid);
+  // Bis zur nächsten Aufgabe hält der Antwortbereich selbst den Fokus: Auf der nächsten Karte würde ein gehaltenes Enter
+  // gleich als Antwort zählen (wie in js/jazz-phrases.js)
+  resetExerciseButtonsGridClasses(btnGrid, { focusable: true });
+  const restoreFocus = rememberControlFocus(btnGrid, { fallback: ["#degreeButtonsGrid"] });
   btnGrid.classList.add("voice-listening-grid");
   btnGrid.innerHTML = "";
 
@@ -1228,7 +1231,7 @@ function renderVoiceListeningControls({ ex = state.currentExercise, btnGrid = do
     if (ex.isSolved || isWrong) btn.disabled = true;
 
     const ariaLabel = tf("Auswahl {letter}", "Choice {letter}", { letter: opt.letter });
-    btn.setAttribute("aria-label", ariaLabel);
+    btn.setAttribute("aria-label", formatEntryStatusLabel(ariaLabel, isWrong ? "wrong" : isRevealedCorrect ? "correct" : ""));
 
     const badge = document.createElement("span");
     badge.className = "vl-choice-badge";
@@ -1247,6 +1250,7 @@ function renderVoiceListeningControls({ ex = state.currentExercise, btnGrid = do
     });
     btnGrid.appendChild(btn);
   });
+  restoreFocus();
 }
 
 function renderVoiceListeningExercise({ ex = state.currentExercise } = {}) {
@@ -1262,9 +1266,22 @@ function renderVoiceListeningExercise({ ex = state.currentExercise } = {}) {
 
   syncVoiceListeningActionButtons(ex);
   renderVoiceListeningModulePanel(ex);
+  if (!state.isPlaying) renderVoiceListeningStage(ex);
 
-  if (!ex.isSolved && !state.isPlaying) {
-    const voiceName = getVoiceListeningVoiceName(ex.targetVoiceId);
+  bindVoiceListeningKeyboardShortcuts();
+}
+
+/** Bühne, solange nichts klingt: vor dem Abspielen und nach einem Stopp (aus resetCentralStage) */
+function renderVoiceListeningStage(ex) {
+  const voiceName = getVoiceListeningVoiceName(ex.targetVoiceId);
+  setCentralStageMode("stage-idle");
+  if (ex.isSolved) {
+    setVoiceListeningStageText(
+      `${tr("ZIELSTIMME", "TARGET VOICE")} · ${ex.keyName}`,
+      `${voiceName} · ${ex.targetItem.symbol}`,
+      tr("Vergleiche jetzt den ganzen Satz mit der Zielstimme.", "Now compare the full texture with the target voice.")
+    );
+  } else {
     setVoiceListeningStageText(
       `${tr("ZIELSTIMME", "TARGET VOICE")} · ${ex.keyName}`,
       voiceName,
@@ -1273,8 +1290,7 @@ function renderVoiceListeningExercise({ ex = state.currentExercise } = {}) {
         : tr("Höre zuerst den ganzen Satz und wähle dann A, B oder C.", "Listen to the full texture first, then choose A, B, or C.")
     );
   }
-
-  bindVoiceListeningKeyboardShortcuts();
+  renderStageStreakUI();
 }
 
 function evaluateVoiceListeningAnswer(ex, selectedKey, btnElement, options = {}) {
@@ -1348,8 +1364,8 @@ function evaluateVoiceListeningAnswer(ex, selectedKey, btnElement, options = {})
     target: ex.targetItem
   };
   setVoiceListeningStageText(
-    tr("NOCHMAL HINHÖREN", "LISTEN AGAIN"),
-    tf("Nicht {letter}", "Not {letter}", { letter: chosenLetter }),
+    tr("NOCH NICHT GANZ", "NOT QUITE"),
+    wrongAnswerText(chosenLetter),
     tr(
       "Höre den Satz nochmal oder nutze „Hilfe: Stimme“.",
       "Replay the passage or use “Help: Voice”."
@@ -1450,7 +1466,7 @@ const VOICE_LISTENING_TUTORIAL_RECIPE = {
         "After solving, switch directly between the full texture and the isolated target voice."
       )
     ],
-    startCta: () => tr("Gemeinsam üben", "Practise together")
+    startCta: () => tr("Gemeinsam üben", "Practice together")
   },
   buildCuratedExample: () => buildVoiceListeningTutorialDemo(),
   guided: {

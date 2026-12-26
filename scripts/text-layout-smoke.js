@@ -50,7 +50,7 @@
  *   3. Fortschritt & Ergebnis: window.__lauscherTextSmoke ({ status, done, total, findings, raw, summary })
  *      findings = zusammengefasste Befunde (gleicher Typ & gleiches Element über Sprachen/Größen/Ansichten),
  *      sortiert nach Schwere; am Ende steht eine Tabelle in der Konsole.
- * Gruppen: main, tools, knowledge, knowledge-detail, legal, categories, exams, paths, account, settings, modals, exercise.
+ * Gruppen: main, welcome, tools, knowledge, knowledge-detail, legal, categories, exams, paths, account, settings, modals, exercise.
  * Im Claude-Browser-Pane den Lauf ohne await starten und window.__lauscherTextSmoke.summary abfragen
  * (javascript_tool hat ein 45-s-Limit). Den Pane dabei sichtbar lassen: versteckte Seiten drosseln Timer.
  * localStorage wird vorher gesichert und danach exakt zurückgeschrieben.
@@ -76,9 +76,12 @@
         ? Object.keys(APP_LANGUAGES).filter((k) => APP_LANGUAGES[k].available !== false && !APP_LANGUAGES[k].placeholder)
         : ["de", "en"],
       knowledgeLoaded(lang) {
-        if (lang === "de" || lang === "en") return true;
         if (!document.querySelector(`script[data-lazy-lang="${lang}"][data-lazy-src]`)) return true;
-        return typeof _knowledgeLazyLoads !== "undefined" && Boolean(_knowledgeLazyLoads[lang]?.done);
+        const baseOk = typeof isKnowledgeBaseLoaded === "function" ? isKnowledgeBaseLoaded() : true;
+        const langOk = typeof isKnowledgeLanguageLoaded === "function"
+          ? isKnowledgeLanguageLoaded(lang)
+          : (typeof _knowledgeLazyLoads !== "undefined" && Boolean(_knowledgeLazyLoads[lang]?.done));
+        return baseOk && langOk;
       }
     };
     return;
@@ -89,7 +92,7 @@
   // Vorfahren), optional langs / screens (RegExp auf die Ansichts-ID) und immer eine Begründung.
   // ------------------------------------------------------------------------------------------------
   const TEXT_SMOKE_ALLOWLIST = [
-    { types: ["german-residue", "english-fallback"], selector: "#settingsLanguageDropdown .settings-row-txt b, #welcomeOnboarding",
+    { types: ["german-residue", "english-fallback"], selector: "#settingsLanguageDropdown .settings-row-txt b, #welcomeLangList",
       reason: "Sprachnamen stehen bewusst in der eigenen Sprache (Türkçe, Deutsch …)" },
     { types: ["row-wrap", "widow"], selector: ".solfege-key-box",
       reason: "Schwarze Tasten zeigen beide enharmonischen Namen bewusst übereinander (Cis / Des)" },
@@ -129,6 +132,7 @@
     recheckMs: 250,          // Abstand der zweiten Messung (Stabilitätsprüfung)
     stable: true,            // nur Befunde zählen, die in beiden Messungen auftreten
     minFontPx: 10,
+    probe: null,             // eigene Messung statt der Textprüfung: async (w, roots, meta), siehe a11y-smoke.js
     includeInfo: false,      // Hinweise (info) in Zusammenfassung & Tabelle aufnehmen
     keepFrame: false         // iframe nach dem Lauf stehen lassen (zum Ansehen)
   };
@@ -173,7 +177,7 @@
   const UNIT_RE = /^(BPM|bpm|Hz|kHz|ct|Cent|cent|cents|dB|ms|s|sek|min|%|px|×|x|Takte?|bars?|beats?|Schläge|Tage?|days?)\b[.,:;)]*$/u;
   const NUMBER_RE = /^[-+]?\d+([.,]\d+)?$/;
   const GERMAN_WORD_RE = /(?<![\p{L}])(und|oder|nicht|für|mit|werden|wird|ist|sind|eine|einen|einem|Übung|Übungen|Stufe|Stufen|Aufgabe|Aufgaben|Einstellungen)(?![\p{L}])/gu;
-  const GERMAN_CHAR_RE_BY_LANG = { tr: /[äÄß]/, fr: /[äÄöÖß]/, es: /[äÄöÖß]/ };
+  const GERMAN_CHAR_RE_BY_LANG = { tr: /[äÄß]/, fr: /[äÄöÖß]/, es: /[äÄöÖß]/, sv: /[üÜß]/ };
   const GERMAN_CHAR_RE_DEFAULT = /[äöüÄÖÜß]/;
   const BRAND_RE = /Lauscheb(ä|ae)r\w*|Lauscher\w*/g;
 
@@ -245,9 +249,20 @@
     d.head.append(st);
   }
 
+  // Der Willkommens-Assistent bleibt für die Gruppe „welcome“ im Dokument, darf aber sonst nichts verdecken oder sperren
+  function closeWelcome(w) {
+    const overlay = w.document.getElementById("welcomeOnboarding");
+    if (!overlay) return;
+    w.clearWelcomeOnboardingTimers();
+    overlay.classList.add("hidden");
+    w.document.documentElement.removeAttribute("data-first-run");
+    w.setWelcomeOnboardingBackgroundInert(false);
+  }
+
   function dismissOverlays(w) {
     const d = w.document;
-    ["welcomeOnboarding", "startupSplash"].forEach((id) => d.getElementById(id)?.remove());
+    d.getElementById("startupSplash")?.remove();
+    closeWelcome(w);
     const st = w.__lauscherTextSmokeBridge.state;
     if (st?.profile) st.profile.exerciseTutorials = false;
     d.getElementById("exerciseTutorialBackdrop")?.classList.add("hidden");
@@ -287,11 +302,47 @@
     const B = w.__lauscherTextSmokeBridge;
     const screens = [];
     const view = (id, group, fn) => screens.push({ id, group, async open() { fn(); return shellRoots(d); } });
-    const modal = (id, group, backdropId, fn) => screens.push({ id, group, async open() { fn(); return modalRoots(d, backdropId); } });
+    const modal = (id, group, backdropId, fn) => screens.push({ id, group, async open() { await fn(); return modalRoots(d, backdropId); } });
 
     view("home", "main", () => w.switchView("home"));
     view("tools", "main", () => w.switchView("tools"));
     view("space", "main", () => w.switchView("space"));
+
+    // Willkommens-Assistent: jeder Schritt, „Wie möchtest du anfangen?“ mit beiden Antworten. Auswahl gilt nur für die Messung
+    const welcome = (id, stepId, prepare) => screens.push({ id: `welcome:${id}`, group: "welcome",
+      async open() {
+        this._prev = { profile: B.state.profile, settings: { ...B.state.settings } };
+        B.state.profile = JSON.parse(JSON.stringify(B.state.profile));
+        w.openFirstRunOnboarding();
+        prepare?.();
+        w.goToWelcomeStep(w.getActiveWelcomeWizardSteps().indexOf(stepId), { immediate: true });
+        w.clearWelcomeOnboardingTimers(); // sonst geht es während der Messung zur Startseite weiter
+        return modalRoots(d, "welcomeOnboarding");
+      },
+      cleanup() {
+        if (!this._prev) return;
+        if (w.isExplorerModeEnabled() !== Boolean(this._prev.settings.explorerMode)) w.setExplorerMode(this._prev.settings.explorerMode, { toast: false });
+        Object.assign(B.state.settings, this._prev.settings);
+        B.state.profile = this._prev.profile;
+        closeWelcome(w);
+      } });
+    welcome("language", "welcomeStepLang");
+    welcome("profile", "welcomeStepProfile");
+    welcome("start", "welcomeStepFocus");
+    welcome("start-new", "welcomeStepFocus", () => w.chooseWelcomeStart("new"));
+    welcome("start-known", "welcomeStepFocus", () => w.chooseWelcomeStart("known"));
+    welcome("start-all-paths", "welcomeStepFocus", () => {
+      B.state.profile.instruments = ["Gitarre"];
+      w.chooseWelcomeStart("known");
+      d.getElementById("welcomePathMoreBtn").click();
+    });
+    for (const n of [1, 2, 3]) welcome(`tour-${n}`, `welcomeStepBeginner${n}`, () => w.setWelcomeBeginnerIntroOptIn(true));
+    const sharedSettings = { kind: "settings", title: "Piano 1", values: { ...w.readCurrentSharedSettings(), explorer: true, round: 6,
+      path: "first-year", instruments: ["Klavier", "Gesang"], focuses: ["allround"], hints: true, singPause: true, distance: "keys", breakMinutes: 10 } };
+    welcome("shared-settings", "welcomeStepShared", () => w.setWelcomeSharedSettings(sharedSettings));
+    welcome("paste-link", "welcomeStepProfile", () => d.getElementById("welcomePasteLinkBtn").click());
+    welcome("stats", "welcomeStepStats");
+    welcome("greet", "welcomeStepGreet");
 
     const toolOpeners = {
       metronome: "openMetronomeView", tuner: "openTunerView", freeplay: "openFreeplayView",
@@ -301,6 +352,16 @@
     };
     Object.entries(toolOpeners).forEach(([name, fn]) => {
       view(`tool:${name}`, "tools", () => (typeof w[fn] === "function" ? w[fn]() : w.switchView(name)));
+    });
+    // Griffbrett mit eingeschalteter Tab-Anzeige; der Akkord-Reiter kommt zuletzt, denn er bleibt für die nächste Sprache offen
+    [["fbTabReverseBtn", "empty"], ["fbTabScalesBtn", "scale"], ["fbTabChordsBtn", "chord"]].forEach(([tabId, name]) => {
+      view(`tool:fretboard-tab-${name}`, "tools", () => {
+        const before = B.state.profile.fretboardTab;
+        B.state.profile.fretboardTab = true;
+        w.openFretboardView("tools");
+        d.getElementById(tabId).click();
+        B.state.profile.fretboardTab = before;
+      });
     });
     view("tool:warmup", "tools", () => w.openWarmupView("full-5min", { returnView: "tools" }));
 
@@ -326,26 +387,33 @@
       view(`category:${cat}`, "categories", () => w.openCategoryPage(cat));
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
-    view("category:cadence:aural-cadence", "categories", () => w.openCategoryPage("cadence", { sectionId: "aural-cadence" }));
-    view("category:rhythm:aural-pulse", "categories", () => w.openCategoryPage("rhythm", { sectionId: "aural-pulse" }));
-    view("category:cadence:modulation", "categories", () => w.openCategoryPage("cadence", { sectionId: "modulation" }));
-    view("category:chords:jazz-voicings", "categories", () => w.openCategoryPage("chords", { sectionId: "jazz-voicings" }));
-    view("category:cadence:jazz-progressions", "categories", () => w.openCategoryPage("cadence", { sectionId: "jazz-progressions" }));
-    view("category:cadence:cadence-dictation", "categories", () => w.openCategoryPage("cadence", { sectionId: "cadence-dictation" }));
-    for (const id of ["phrase-errors", "phrase-features", "voice-listening", "jazz-phrases", "sing-melody", "aural-features", "sing-voice"]) {
-      view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));
+    for (const [mode, guide, instrument] of [["tab-read", "tablature"], ["tab-ear", "tablature-ear"], ["tab-symbols", "tablature-symbols"],
+      ["tab-chords", "tablature-chords"], ["tab-place", "tablature-place"], ["tab-dictation", "tablature-dictation"], ["tab-read", "tablature", "bass"], ["tab-ear", "tablature-ear", "bass"],
+      ["tab-place", "tablature-place", "bass"], ["tab-dictation", "tablature-dictation", "bass"]]) {
+      const openPage = () => {
+        B.state.settings.tabInstrument = instrument || "guitar";
+        w.openCategoryPage("notation", { sectionId: "tab-read" });
+        w.document.querySelector(`[data-tablature-page="${mode}"]`)?.click();
+      };
+      const suffix = instrument ? `-${instrument}` : "";
+      view(`category:notation:${mode}${suffix}`, "categories", openPage);
+      view(`category-help:${guide}${suffix}`, "categories", () => {
+        openPage();
+        w.openCategoryHelpPage("notation");
+      });
     }
-    view("category:notation:melody-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-entry" }));
-    view("category:notation:rhythm-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-rhythm-entry" }));
-    view("category:notation:sing-sight", "categories", () => w.openCategoryPage("notation", { sectionId: "sing-sight" }));
-    view("category:notation:melody-dictation", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-dictation" }));
-    view("category:notation:two-voice", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-two-voice" }));
-    view("category:notation:chord-build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-chord-build" }));
-    view("category:notation:build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-build" }));
-    view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));
-    for (const id of ["tenor", "keys", "key-id", "scales", "meter"]) {
-      view(`category:notation:${id}`, "categories", () => w.openCategoryPage("notation", { sectionId: "notation-" + id }));
-    }
+    // Alle Unterseiten aus den Karten der Übersichten sammeln, dazu die nur per Dur/Moll-Umschalter erreichbaren
+    B.categories.forEach((cat) => {
+      const sectionsIn = (attr) => [...d.querySelectorAll(`#categoryPageContent [${attr}]`)].map((el) => el.getAttribute(attr));
+      w.openCategoryPage(cat);
+      const sections = new Set(sectionsIn("data-open-cat-section").filter((id) => id !== "notation-intervals" || cat === "notation"));
+      sections.forEach((sectionId) => {
+        w.openCategoryPage(cat, { sectionId });
+        sectionsIn("data-category-tonality").forEach((id) => sections.add(id));
+        const id = `category:${cat}:${sectionId.replace(/^notation-/, "")}`;
+        if (!screens.some((screen) => screen.id === id)) view(id, "categories", () => w.openCategoryPage(cat, { sectionId }));
+      });
+    });
     B.examCategories.forEach((cat) => view(`exam-setup:${cat}`, "exams", () => w.openExamSetupPage(cat)));
 
     B.accountSheets.forEach((kind) => {
@@ -380,6 +448,49 @@
         } });
     }
 
+    // Freiwillige Übungsstatistik: Startseiten-Hinweis, Konto und Einstellungen mit bisherigen Daten, Lade-Fenster mit Schalter
+    const withPracticeStats = (id, group, { choice, stats }, fn) => screens.push({ id, group,
+      async open() {
+        const saved = B.state.profile.achievements.stats;
+        this._prev = { choice: w.getPracticeStatsChoice(), stats: saved };
+        const today = w.getLocalDateKey(Date.now());
+        B.state.profile.achievements.stats = { ...saved, ...(stats
+          ? { practiceDays: [today], practiceDayCounts: { [today]: 12 }, practiceDaySeconds: { [today]: 900 }, solvedCount: 12 }
+          : { practiceDays: [], practiceDayCounts: {}, practiceDayLog: {}, practiceDaySeconds: {}, bestPracticeDaySeconds: 0, solvedCount: 0, dailyRoundsCompleted: 0 }) };
+        if (choice) w.storePracticeStatsChoice(choice === "on");
+        else w.forgetPracticeStatsChoice();
+        w.refreshPracticeStatsViews();
+        return fn();
+      },
+      cleanup() {
+        if (!this._prev) return;
+        B.state.profile.achievements.stats = this._prev.stats;
+        if (this._prev.choice) w.storePracticeStatsChoice(this._prev.choice === "on");
+        else w.forgetPracticeStatsChoice();
+        w.refreshPracticeStatsViews();
+      } });
+    const showShell = (viewName, elId) => () => {
+      w.switchView(viewName);
+      d.getElementById(elId)?.scrollIntoView({ block: "center" });
+      return shellRoots(d);
+    };
+    withPracticeStats("practice-stats:notice", "main", { choice: null, stats: true }, showShell("home", "homePracticeStatsNotice"));
+    withPracticeStats("practice-stats:account-off", "account", { choice: "off", stats: false }, showShell("space", "spaceOverviewCard"));
+    withPracticeStats("practice-stats:account-kept", "account", { choice: "off", stats: true }, showShell("space", "spaceOverviewCard"));
+    withPracticeStats("practice-stats:account-on", "account", { choice: "on", stats: true }, showShell("space", "spaceOverviewCard"));
+    for (const choice of ["off", "on"]) {
+      withPracticeStats(`practice-stats:settings-${choice}`, "settings", { choice, stats: true }, () => {
+        w.openSettingsModal();
+        d.getElementById("practiceStatsSwitch")?.scrollIntoView({ block: "center" });
+        return modalRoots(d, "settingsBackdrop");
+      });
+    }
+    withPracticeStats("practice-stats:import", "account", { choice: "off", stats: true }, () => {
+      w.switchView("space");
+      w.openProfileImportConfirm(w.prepareProfileImport(w.exportUserProfileJSON()));
+      return modalRoots(d, "profileImportBackdrop");
+    });
+
     modal("settings", "settings", "settingsBackdrop", () => w.openSettingsModal());
     [...new Set([...d.querySelectorAll("[data-settings-sub-open]")].map((el) => el.dataset.settingsSubOpen))]
       .filter(Boolean)
@@ -408,7 +519,8 @@
       w.openAboutModal();
       w.openAboutHelp();
     });
-    ["privacy", "terms", "licenses"].forEach((kind) => modal(`about-legal:${kind}`, "legal", "aboutBackdrop", () => {
+    ["imprint", "privacy", "terms", "licenses"].forEach((kind) => modal(`about-legal:${kind}`, "legal", "aboutBackdrop", async () => {
+      if (typeof w.ensureLegalScriptLoaded === "function") await w.ensureLegalScriptLoaded();
       w.openAboutModal();
       w.openAboutLegal(kind);
     }));
@@ -583,6 +695,9 @@
         return shellRoots(d);
       }
     });
+
+    modal("settings-share:link", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(sharedSettings));
+    modal("settings-share:receive", "modals", "settingsReceiveBackdrop", () => w.openSettingsReceiveModal(sharedSettings, { fromUrl: true }));
 
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).
     // Der aktive Pfad wird nur für die Messung gesetzt und danach zurückgestellt (cleanup).
@@ -1196,7 +1311,7 @@
   function findScroller(ctx, roots) {
     const { d } = ctx;
     const cands = [d.scrollingElement];
-    roots.forEach((root) => root.querySelectorAll("*").forEach((el) => {
+    roots.forEach((root) => [root, ...root.querySelectorAll("*")].forEach((el) => {
       if (el.clientHeight < 150) return;
       const s = ctx.style(el);
       if ((s.overflowY === "auto" || s.overflowY === "scroll") && el.scrollHeight > el.clientHeight + 1) cands.push(el);
@@ -1205,7 +1320,12 @@
       .sort((a, b) => b.clientHeight - a.clientHeight)[0] || null;
   }
 
+  const FLOATING_BARS = "#appBottomBar, .app-shell > .top-bar";
+
   function isFixedLike(ctx, el) {
+    // Schwebende Kapsel unten: Inhalt läuft absichtlich darunter durch, muss sich aber ganz hervorscrollen lassen
+    // (ebenso die Kopfzeile oben, unter der scrollende Ansichten ausblenden)
+    if (el.closest?.(FLOATING_BARS)) return true;
     for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
       const p = ctx.style(cur).position;
       if (p === "fixed" || p === "sticky") return true;
@@ -1248,7 +1368,9 @@
       if (!opaque && !textHit) continue;
       // Fixe/sticky Leiste oben zählt nur ganz oben, unten nur ganz unten im Scrollbereich –
       // sonst lässt sich der Text darunter hervorscrollen.
-      if (scrolling && isFixedLike(ctx, el) && !isFixedLike(ctx, owner)) {
+      // Unter Kopfzeile und Kapsel gilt das auch für Text, der nur seitlich haftet (Saitennamen am Griffbrett).
+      const bar = el.closest(FLOATING_BARS);
+      if (scrolling && (bar ? !bar.contains(owner) : isFixedLike(ctx, el) && !isFixedLike(ctx, owner))) {
         const upper = (r.top + r.bottom) / 2 < ctx.vh / 2;
         if (upper ? !atTop : !atBottom) continue;
       }
@@ -1334,6 +1456,10 @@
   }
 
   async function measureStable(w, roots, meta, opts) {
+    if (opts.probe) {
+      await opts.probe(w, roots, meta);
+      return { findings: [], texts: {} };
+    }
     const first = await measureScreen(w, roots, meta, opts);
     if (!opts.stable || !first.findings.length) return first;
     await sleep(opts.recheckMs);
@@ -1526,10 +1652,16 @@
           w = frame.contentWindow;
           if (!(await waitForApp(w))) throw new Error("App im iframe nicht geladen");
           hookErrors(w, report.errors);
-          freezeMotion(w.document);
+          if (!opts.probe) freezeMotion(w.document);
           dismissOverlays(w);
           const B = w.__lauscherTextSmokeBridge;
           langs = opts.langs === "all" ? B.languages : opts.langs;
+          // Basis-Wissenspaket (DE) vor buildScreens sicherstellen, damit alle Artikel- und Referenz-Ansichten gefunden werden
+          if (!B.knowledgeLoaded("de")) {
+            w.requestKnowledgeLanguage?.("de");
+            const kt0 = Date.now();
+            while (Date.now() - kt0 < 8000 && !B.knowledgeLoaded("de")) await sleep(60);
+          }
           screens = buildScreens(w, opts);
           report.plan = { langs, groups: [...new Set(screens.map((s) => s.group))], viewports: opts.viewports.map((v) => v.join("×")), screens: screens.map((s) => s.id) };
           report.total = opts.viewports.length * langs.length * screens.length;
@@ -1609,7 +1741,8 @@
   // Zum Nachmessen einzelner Stellen im iframe (keepFrame: true): __lauscherTextSmokeDebug.measure(iframeWindow, [wurzel])
   window.__lauscherTextSmokeDebug = {
     measure: (w, roots, lang = "de") => measureScreen(w, roots, { lang, viewport: "debug", screen: "debug" }, { ...DEFAULT_OPTS }),
-    blocks: (w, roots) => collectBlocks(makeCtx(w), roots)
+    blocks: (w, roots) => collectBlocks(makeCtx(w), roots),
+    helpers: { makeCtx, isVisible, visibleClip, elementPath } // für a11y-smoke.js
   };
   window.TEXT_SMOKE_ALLOWLIST = TEXT_SMOKE_ALLOWLIST;
 })();

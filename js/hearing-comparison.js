@@ -98,9 +98,9 @@ function formatHearingComparisonQuality(quality, topic = "majorMinor") {
 
 function formatHearingComparisonRootName(id) {
   const idx = ((Number(id) || 0) % 12 + 12) % 12;
-  const useGerman = state.settings?.language === "de" && state.profile?.notation !== "intl";
+  const useGerman = ["de", "sv", "no"].includes(state.settings?.language) && state.profile?.notation !== "intl";
   const names = useGerman ? HEARING_COMPARISON_ROOT_NAMES_DE : HEARING_COMPARISON_ROOT_NAMES_EN;
-  return names[idx];
+  return localizeGermanNoteName(names[idx]);
 }
 
 function getHearingComparisonTriadMidis(rootMidi, quality) {
@@ -134,12 +134,12 @@ function getHearingComparisonSummaryCopy(score1, score2, topic = "majorMinor") {
     const diff = score2 - score1;
     if (isThirds) {
       return diff === 1
-        ? tr("Beim zweiten Mal hast du eine Terz mehr erkannt.", "The second time you recognised one more third.")
-        : tf("Beim zweiten Mal hast du {n} Terzen mehr erkannt.", "The second time you recognised {n} more thirds.", { n: diff });
+        ? tr("Beim zweiten Mal hast du eine Terz mehr erkannt.", "The second time you recognized one more third.")
+        : tf("Beim zweiten Mal hast du {n} Terzen mehr erkannt.", "The second time you recognized {n} more thirds.", { n: diff });
     }
     return diff === 1
-      ? tr("Beim zweiten Mal hast du einen Akkord mehr erkannt.", "The second time you recognised one more chord.")
-      : tf("Beim zweiten Mal hast du {n} Akkorde mehr erkannt.", "The second time you recognised {n} more chords.", { n: diff });
+      ? tr("Beim zweiten Mal hast du einen Akkord mehr erkannt.", "The second time you recognized one more chord.")
+      : tf("Beim zweiten Mal hast du {n} Akkorde mehr erkannt.", "The second time you recognized {n} more chords.", { n: diff });
   }
   if (score2 === score1) {
     if (score2 === 0) {
@@ -147,7 +147,7 @@ function getHearingComparisonSummaryCopy(score1, score2, topic = "majorMinor") {
         ? tr("An beiden Tagen war noch keine Terz richtig.", "Neither round had a correct third yet.")
         : tr("An beiden Tagen war noch kein Akkord richtig.", "Neither round had a correct chord yet.");
     }
-    return tf("An beiden Tagen hast du {n} von {total} erkannt.", "On both days you recognised {n} of {total}.", { n: score2, total });
+    return tf("An beiden Tagen hast du {n} von {total} erkannt.", "On both days you recognized {n} of {total}.", { n: score2, total });
   }
   if (score2 === 0) {
     return isThirds
@@ -208,10 +208,10 @@ function getHearingComparisonEntryState(
       phase: "waiting",
       kind: "view",
       dueDay: status.dueDay,
-      prompt: tf("Wiederhören ab {date}", "Next check from {date}", { date: dueDate }),
+      prompt: tf("Zweiter Durchgang ab {date}", "Second check from {date}", { date: dueDate }),
       sub: tr("Erster Durchgang gespeichert · Ergebnis auf Wunsch ansehen", "First check saved · view result if you like"),
       actionLabel: tr("Erstes Ergebnis", "First result"),
-      spaceSub: tf("Wiederhören ab {date}", "Next check from {date}", { date: dueDate }),
+      spaceSub: tf("Zweiter Durchgang ab {date}", "Second check from {date}", { date: dueDate }),
       hideBaseline: false
     };
   }
@@ -223,12 +223,12 @@ function getHearingComparisonEntryState(
       phase: "ready",
       kind: "followUp",
       dueDay: status.dueDay,
-      prompt: tr("Bereit für die zweite Hörprobe?", "Ready for the second listening check?"),
+      prompt: tr("Bereit für den zweiten Durchgang?", "Ready for the second check?"),
       sub: isThirds
         ? tr("Freiwillig · 12 neue Intervalle aufwärts am Flügel", "Optional · 12 new ascending intervals on the piano")
         : tr("Freiwillig · 12 neue Akkorde am Flügel", "Optional · 12 new chords on the piano"),
-      actionLabel: tr("Zweite Hörprobe", "Second check"),
-      spaceSub: tr("Bereit für die zweite Hörprobe?", "Ready for the second listening check?"),
+      actionLabel: tr("Zweiter Durchgang", "Second check"),
+      spaceSub: tr("Bereit für den zweiten Durchgang?", "Ready for the second check?"),
       hideBaseline: true
     };
   }
@@ -781,22 +781,32 @@ function backToHearingComparisonResult() {
   renderHearingComparison(session);
 }
 
+/**
+ * Übung hinter „Weiterüben“, auf der passenden Pfadseite als Schritt des Pfads (`pathId`). Dur und Moll beginnen beim
+ * Einstieg „Dur oder Moll“, im Pfad mit dessen erstem Schritt. Wer darüber hinaus ist, übt „Akkorde gleichzeitig“ Stufe 1.
+ */
+function getHearingComparisonPracticeTarget(topic) {
+  const isThirds = normalizeHearingComparisonTopic(topic) === "minorMajorThird";
+  const id = isThirds ? "theory-ear-1" : "songs-by-ear";
+  const pathId = state.currentView === "path-detail" && state.learningPathViewId === id ? id : null;
+  if (isThirds) return { mode: "interval-melodic", level: 11, pathId };
+  const mode = pathId ? "chord-arp-up" : "interval-chords";
+  const entryKey = `${mode}:${CHORD_ENTRY_LEVEL}`;
+  const isEntryDone = getPracticeNodeStatus(entryKey) === "mastered" || isEntryLevelOutgrown(entryKey);
+  return isEntryDone ? { mode: "interval-chords", level: 1, pathId } : { mode, level: CHORD_ENTRY_LEVEL, pathId };
+}
+
 function continuePracticeFromHearingComparison() {
   if (!isHearingComparisonActive()) return false;
   if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
-  const topic = normalizeHearingComparisonTopic(hearingComparisonSession?.topic);
-  const isThirds = topic === "minorMajorThird";
-  const targetPathId = isThirds ? "theory-ear-1" : "songs-by-ear";
-  const targetStepKey = isThirds ? "interval-melodic:11" : "interval-chords:1";
-  const targetConfig = isThirds ? { mode: "interval-melodic", level: 11 } : { mode: "interval-chords", level: 1 };
-  const fromMatchingPath = state.currentView === "path-detail" && state.learningPathViewId === targetPathId;
+  const { pathId, ...targetConfig } = getHearingComparisonPracticeTarget(hearingComparisonSession?.topic);
   const returnView = state.currentView === "space" ? "space" : (state.currentView || "home");
   setModalVisibility(null);
   if (typeof replaceAppHistory === "function" && window.history?.state?.modal === "hearingComparison") {
     replaceAppHistory(null);
   }
-  if (fromMatchingPath && typeof launchLearningPathStep === "function") {
-    return launchLearningPathStep(targetPathId, targetStepKey);
+  if (pathId && typeof launchLearningPathStep === "function") {
+    return launchLearningPathStep(pathId, `${targetConfig.mode}:${targetConfig.level}`);
   }
   if (typeof applyFullExerciseConfigToState === "function") {
     if (state.exam?.active && typeof cleanupActiveExamState === "function") {
@@ -860,6 +870,7 @@ function renderHearingComparison(session) {
   const count = session.answers.length;
   const today = getLocalCalendarDayIndex();
   const series = getActiveHearingComparisonSeries(session);
+  const opensEntryLevel = getHearingComparisonPracticeTarget(topic).level === CHORD_ENTRY_LEVEL;
 
   const testPlaying = phase === "loading" || phase === "playing";
   const testWaiting = phase === "answer";
@@ -885,10 +896,10 @@ function renderHearingComparison(session) {
   if (phase === "intro") {
     heading = isThirds
       ? (kind === "followUp"
-          ? tr("Zweite Hörprobe · Kleine oder große Terz?", "Second check · Minor or major third?")
+          ? tr("Zweiter Durchgang · Kleine oder große Terz?", "Second check · Minor or major third?")
           : tr("Kleine oder große Terz?", "Minor or major third?"))
       : (kind === "followUp"
-          ? tr("Zweite Hörprobe · Dur oder Moll?", "Second check · Major or minor?")
+          ? tr("Zweiter Durchgang · Dur oder Moll?", "Second check · Major or minor?")
           : tr("Dur oder Moll?", "Major or minor?"));
     message = isThirds
       ? tr(
@@ -902,7 +913,7 @@ function renderHearingComparison(session) {
     if (kind === "replace") {
       message += " " + tr(
         "Erst nach zwölf vollständigen Antworten ersetzt du deinen bisherigen Vergleich. Ein Abbruch hat keine Folgen.",
-        "Your previous comparison is replaced only after twelve complete answers. Cancelling leaves everything as it was."
+        "Your previous comparison is replaced only after twelve complete answers. Canceling leaves everything as it was."
       );
     }
     action = isThirds ? tr("12 Terzen hören", "Hear 12 thirds") : tr("12 Akkorde hören", "Hear 12 chords");
@@ -910,7 +921,7 @@ function renderHearingComparison(session) {
     heading = tf("Aufgabe {n} von {total}", "Question {n} of {total}", { n: count + 1, total });
     if (phase === "paused") {
       message = reason === "muted"
-        ? tr("Der Ton ist aus. Schalte ihn ein und starte die Hörprobe erneut.", "Sound is off. Turn it on and restart the listening round.")
+        ? tr("Der Ton ist aus. Schalte ihn ein und starte den Durchgang erneut.", "Sound is off. Turn it on and restart the check.")
         : reason === "audio"
           ? (isThirds
               ? tr("Das Intervall konnte nicht abgespielt werden. Versuche es erneut.", "The interval could not be played. Try again.")
@@ -964,10 +975,10 @@ function renderHearingComparison(session) {
   } else if (phase === "review-compare" && session.review) {
     const rev = session.review;
     heading = rev.currentAnswer === rev.quality
-      ? tr("Diesmal erkannt", "Recognised this time")
+      ? tr("Diesmal erkannt", "Recognized this time")
       : tr("Im direkten Vergleich", "Side by side");
     message = isThirds
-      ? tr("Vergleiche kleine und große Terz aufwärts vom selben Startton.", "Compare minor and major third ascending from the exact same starting note.")
+      ? tr("Vergleiche kleine und große Terz aufwärts vom selben Ausgangston.", "Compare minor and major third ascending from the exact same starting note.")
       : tr("Vergleiche Dur und Moll auf genau demselben Grundton.", "Compare major and minor on the exact same root.");
     const prevDate = formatHearingComparisonDateLabel(rev.baselineDay, today);
     const solutionLabel = isThirds ? tr("Dieses Intervall", "This interval") : tr("Dieser Akkord", "This chord");
@@ -992,7 +1003,7 @@ function renderHearingComparison(session) {
       ? tr("Kleine und große Terz vergleichen", "Compare minor and major third")
       : tr("Dur und Moll vergleichen", "Compare major and minor");
     message = isThirds
-      ? tr("Hör beide Terzen aufwärts frei vom selben Startton am Flügel.", "Listen freely to both ascending thirds from the same starting note on the piano.")
+      ? tr("Hör beide Terzen aufwärts frei vom selben Ausgangston am Flügel.", "Listen freely to both ascending thirds from the same starting note on the piano.")
       : tr("Hör beide Dreiklänge frei auf demselben Grundton am Flügel.", "Listen freely to both triads on the same root on the piano.");
     compareStatus = session.compareReason === "muted"
       ? tr("Der Ton ist aus. Schalte ihn ein, um zu vergleichen.", "Sound is off. Turn it on to compare.")
@@ -1054,16 +1065,18 @@ function renderHearingComparison(session) {
       note = isThirds
         ? tr(
             "„Weiterüben“ öffnet „Intervalle nacheinander“ (Bis zur Quinte) – dort kommen auch Sekunden, Quarte und Quinte vor.",
-            "“Keep practising” opens “Melodic Intervals” (Up to the 5th) — it also includes seconds, fourth and fifth."
+            "“Keep practicing” opens “Melodic Intervals” (Up to the 5th) — it also includes seconds, fourth and fifth."
           )
-        : tr(
-            "„Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) – dort kommen auch andere Dreiklänge vor.",
-            "“Keep practising” opens “Block Chords” (Level 1) — it also includes other triads."
-          );
+        : opensEntryLevel
+          ? tr("„Weiterüben“ öffnet den Einstieg „Dur oder Moll“.", "“Keep practicing” opens the starter level “Major or minor”.")
+          : tr(
+              "„Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) – dort kommen auch andere Dreiklänge vor.",
+              "“Keep practicing” opens “Block Chords” (Level 1) — it also includes other triads."
+            );
       action = ev1.mistakes.length > 0
         ? (isThirds ? tr("Früheres Intervall noch einmal hören", "Hear an earlier interval again") : tr("Früheren Akkord noch einmal hören", "Hear an earlier chord again"))
         : (isThirds ? tr("Kleine und große Terz frei vergleichen", "Compare minor and major third freely") : tr("Dur und Moll frei vergleichen", "Compare major and minor freely"));
-      practiceLabel = tr("Weiterüben", "Keep practising");
+      practiceLabel = tr("Weiterüben", "Keep practicing");
       if (canOfferHearingComparisonEncore(topic)) encoreLabel = getEncoreLabel(topic);
       restartLabel = tr("Neu beginnen", "Start over");
     } else if (series?.baseline || result?.run) {
@@ -1072,7 +1085,7 @@ function renderHearingComparison(session) {
       const dueDay = run.day + HEARING_COMPARISON_GAP_DAYS;
       heading = tf("{n} von {total} richtig", "{n} of {total} correct", { n: ev.score, total });
       message = tf(
-        "Ab {date} kannst du die zweite Hörprobe machen.",
+        "Ab {date} kannst du den zweiten Durchgang machen.",
         "You can take the second listening check from {date}.",
         { date: formatHearingComparisonDay(dueDay) }
       );
@@ -1084,13 +1097,18 @@ function renderHearingComparison(session) {
       note = isThirds
         ? tr(
             "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Intervalle nacheinander“ (Bis zur Quinte) mit weiteren Intervallen.",
-            "A snapshot with no effect on your practice progress. “Keep practising” opens “Melodic Intervals” (Up to the 5th), which also includes other intervals."
+            "A snapshot with no effect on your practice progress. “Keep practicing” opens “Melodic Intervals” (Up to the 5th), which also includes other intervals."
           )
-        : tr(
-            "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) mit weiteren Dreiklängen.",
-            "A snapshot with no effect on your practice progress. “Keep practising” opens “Block Chords” (Level 1), which also includes other triads."
-          );
-      practiceLabel = tr("Weiterüben", "Keep practising");
+        : opensEntryLevel
+          ? tr(
+              "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet den Einstieg „Dur oder Moll“.",
+              "A snapshot with no effect on your practice progress. “Keep practicing” opens the starter level “Major or minor”."
+            )
+          : tr(
+              "Eine Momentaufnahme ohne Einfluss auf deinen Übungsstand. „Weiterüben“ öffnet „Akkorde gleichzeitig“ (Stufe 1) mit weiteren Dreiklängen.",
+              "A snapshot with no effect on your practice progress. “Keep practicing” opens “Block Chords” (Level 1), which also includes other triads."
+            );
+      practiceLabel = tr("Weiterüben", "Keep practicing");
       restartLabel = tr("Neu beginnen", "Start over");
     }
   }
@@ -1137,12 +1155,12 @@ function renderHearingComparison(session) {
     const rootLabel = el("RootLabel");
     if (rootLabel && phase === "free-compare") {
       rootLabel.textContent = isThirds
-        ? tf("Startton: {note}", "Starting note: {note}", { note: formatHearingComparisonRootName(session.freeRootId) })
+        ? tf("Ausgangston: {note}", "Starting note: {note}", { note: formatHearingComparisonRootName(session.freeRootId) })
         : tf("Grundton: {note}", "Root: {note}", { note: formatHearingComparisonRootName(session.freeRootId) });
     }
     const rootNext = el("RootNext");
     if (rootNext) {
-      rootNext.textContent = isThirds ? tr("Anderer Startton", "Other starting note") : tr("Anderer Grundton", "Other root");
+      rootNext.textContent = isThirds ? tr("Anderer Ausgangston", "Other starting note") : tr("Anderer Grundton", "Other root");
     }
     const playMaj = el("PlayMajor");
     const playMin = el("PlayMinor");

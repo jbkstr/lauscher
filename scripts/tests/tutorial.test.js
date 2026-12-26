@@ -310,6 +310,83 @@ module.exports = (t) => {
     }
   });
 
+  runTest("Fokus in der Einführung: im selben Schritt auf dem Knopf, sonst am Anfang des neuen Schritts, danach am Anfang der Übung", () => {
+    const doc = sb.document;
+    const saved = { active: doc.activeElement, getById: doc.getElementById, view: sb.getActiveViewElement, css: sb.CSS };
+    const makeBox = (id) => {
+      const box = {
+        id, isOpen: true, isConnected: true, buttons: [],
+        getClientRects: () => (box.isOpen ? [{}] : []),
+        closest: sel => (sel.includes(`#${id}`) ? box : null),
+        querySelector: sel => box.buttons.find(b => sel === `[data-coach-action="${b.action}"]`) || null,
+        matches: () => true, setAttribute() {}, addEventListener() {},
+        focus(options) { doc.activeElement = box; box.options = options; },
+        draw(...actions) {
+          box.buttons.forEach(b => { b.isConnected = false; });
+          box.buttons = actions.map(action => {
+            const button = {
+              action, id: "", ring: true, isConnected: true, attributes: [{ name: "data-coach-action", value: action }],
+              getClientRects: box.getClientRects, closest: box.closest, matches: () => button.ring,
+              focus(options) { doc.activeElement = button; button.options = options; }
+            };
+            return button;
+          });
+        }
+      };
+      return box;
+    };
+    const card = makeBox("exerciseTutorialCard");
+    const coach = makeBox("stageTutorialCoach");
+    const view = makeBox("viewExercise");
+    const run = (from, change) => {
+      from.focus();
+      const restore = sb.rememberTutorialFocus();
+      change();
+      restore();
+      return doc.activeElement.action || doc.activeElement.id;
+    };
+    try {
+      doc.getElementById = id => ({ exerciseTutorialCard: card, stageTutorialCoach: coach })[id] || null;
+      sb.getActiveViewElement = () => view;
+      sb.CSS = { escape: s => s };
+      card.isOpen = false;
+
+      coach.draw("close", "replay", "next");
+      assert.equal(run(coach.buttons[1], () => coach.draw("close", "replay", "next")), "replay", "Beispiel zu Ende, gleicher Schritt");
+      assert.equal(run(coach.buttons[2], () => coach.draw("close", "replay")), "stageTutorialCoach", "„Weiter“ ist weg: Anfang des Kastens, kein Nachbarknopf");
+      assert.equal(run(coach, () => coach.draw("close", "start-real")), "stageTutorialCoach", "Fokus auf dem Kasten selbst bleibt dort");
+
+      // Nach Maus oder Tippen blitzt kein Rahmen auf, nach einer Taste schon
+      coach.draw("next");
+      coach.buttons[0].ring = false;
+      run(coach.buttons[0], () => coach.draw("close"));
+      assert.equal(coach.options.focusVisible, false);
+
+      card.isOpen = true;
+      card.draw("start");
+      assert.equal(run(card.buttons[0], () => { card.isOpen = false; coach.draw("close", "next"); }), "stageTutorialCoach", "Letzte Karte: weiter im Kasten");
+      assert.equal(run(coach.buttons[0], () => { coach.isOpen = false; }), "viewExercise", "Geschlossen: Anfang der Übung");
+
+      // Wer woanders steht, z. B. auf der richtigen Antwort, bleibt dort
+      const tile = { id: "answer", isConnected: true, closest: () => null, getClientRects: () => [{}], focus() { doc.activeElement = tile; } };
+      assert.equal(run(tile, () => coach.draw("start-real")), "answer");
+    } finally {
+      doc.activeElement = saved.active;
+      doc.getElementById = saved.getById;
+      sb.getActiveViewElement = saved.view;
+      sb.CSS = saved.css;
+    }
+
+    // Jede Funktion, die Karte oder Kasten neu zeichnet oder schließt, nimmt diesen Weg
+    const src = fs.readFileSync(path.join(ROOT, "js/tutorial.js"), "utf8");
+    const bodies = new Map([...src.matchAll(/^(?:async )?function (\w+)\([\s\S]*?^}/gm)].map(m => [m[1], m[0]]));
+    const drawing = [...bodies].filter(([, body]) => /(?:coach|actionsEl)\.innerHTML = `/.test(body)).map(([name]) => name);
+    assert.ok(drawing.length >= 3, drawing.join(", "));
+    for (const name of new Set([...drawing, "updateTutorialCardUI", "startGuidedTutorialStep", "stopExerciseTutorial", "clearExerciseScaffold"])) {
+      assert.match(bodies.get(name), /const restoreFocus = rememberTutorialFocus\(\);[\s\S]*restoreFocus\(\);/, name);
+    }
+  });
+
   runTest("4-Stufen-Demo-Buttons: einheitliche Position (Sekundär links, Primär rechts, Ghost in Meta-Zeile)", () => {
     const doneActs = sb.buildTutorialDoneActions("interval");
     assert.equal(doneActs.length, 2);
@@ -317,6 +394,7 @@ module.exports = (t) => {
     assert.ok(doneActs[1].cls.includes("is-primary"), "Abschluss-Demo: Primär-Button zuletzt (rechts)");
 
     // Hilfs-DOM für renderTutorialCardActions & openExerciseTutorialLens (Schritte 0, 1, 2)
+    let focused = null;
     const makeNode = (tag) => {
       const n = {
         tagName: String(tag || "div").toUpperCase(),
@@ -331,6 +409,8 @@ module.exports = (t) => {
         },
         appendChild(c) { this.children.push(c); return c; },
         addEventListener(ev, fn) { this._listeners[ev] = fn; },
+        setAttribute() {},
+        focus() { focused = this; },
         querySelectorAll() { return []; },
         set innerHTML(v) { if (v === "") this.children = []; this._html = v; },
         get innerHTML() { return this._html || ""; }
@@ -363,6 +443,7 @@ module.exports = (t) => {
       // Schritt 1 (Hör-Idee) mit autoOffered: Sekundär links, Primär rechts, Ghost separat in Meta-Zeile
       sb.openExerciseTutorialLens(seedEx, "interval", 0, { autoOffered: true });
       assert.equal(actionsEl.children.length, 2, "Schritt 1 (autoOffered) hat Hauptzeile + Meta-Zeile");
+      assert.equal(focused, cardEl, "Die Karte bekommt beim Öffnen den Fokus, sonst führt Tab durch die verdeckte Übung");
       const step0Row = actionsEl.children[0];
       const step0Meta = actionsEl.children[1];
       assert.equal(step0Row.className, "ex-tutorial-actions-row");

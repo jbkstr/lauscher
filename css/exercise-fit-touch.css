@@ -253,7 +253,7 @@
 }
 
 :is(#viewExercise, #viewWarmup) .module-inline-popover input[type="range"] {
-  accent-color: var(--pop-accent);
+  --range-accent: var(--pop-accent);
 }
 
 /* Zwischenüberschriften in mehrreihigen Auswahlfenstern (ohne Doppelpunkt) */
@@ -410,7 +410,7 @@
 }
 
 #viewExercise .drone-mix-control input[type="range"] {
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
 }
 
 #viewExercise .sing-along-icon {
@@ -1041,6 +1041,10 @@
   background: var(--sage);
 }
 
+#viewExercise .rhythm-tap-pad.is-ready.is-off {
+  background: var(--peach-soft);
+}
+
 #viewExercise .rhythm-tap-pad:active,
 #viewExercise .rhythm-tap-pad.is-hit {
   transform: scale(0.985);
@@ -1284,17 +1288,157 @@
   box-shadow: inset 0 0 0 1.5px var(--sage-strong), var(--shadow-card);
 }
 
-/* ---------- 8. EINHEITLICHE UNTERE ABSCHLUSS-LEISTE (#appBottomBar: #bottomNav, #exerciseDockBar, #warmupDockBar) ----------
-   Liegt außerhalb von .views-stage, sodass die Leiste beim Ansichtswechsel ruhig stehen bleibt (kein Neu-Rendern,
-   kein Sprung, kein position:fixed-Snap bei Slide-Übergängen). Menüs (#bottomNav) und Übungen (.dock-bar)
-   teilen exakt dieselbe Höhe (58 px + Safe-Area; flaches Querformat 48 px + Safe-Area). */
+/* ---------- 8. SCHWEBENDE GLAS-KAPSEL UNTEN (#appBottomBar: #bottomNav, #exerciseDockBar, #warmupDockBar) ----------
+   Liegt außerhalb von .views-stage und bleibt beim Ansichtswechsel stehen. Menü und Übungen zeigen dieselbe Kapsel
+   (gleiche Lage, Größe und Fläche), nur ihr Inhalt blendet um. Die Ansichten reichen bis zum unteren Bildschirmrand:
+   Scrollende Ansichten laufen unter der Kapsel durch (Platz am Ende per ::after), Übungen und Einsingen enden darüber.
+   Maße: --bottom-bar-h = Abstand unten + Kapsel + 2 px. Nur der Abstand hängt vom Systemrand ab. */
+:root {
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --capsule-h: 56px;
+  --capsule-pad: 4px;
+  --capsule-inset: 12px;
+  --capsule-gap: calc(var(--capsule-inset) + var(--safe-bottom));
+  --bottom-bar-h: calc(var(--capsule-gap) + var(--capsule-h) + 2px);
+
+  /* Deckende Fläche als Rückfall (ältere Browser, „Transparenz reduzieren“); Glas weiter unten */
+  --capsule-bg: var(--surface-white);
+  --capsule-light: transparent;
+  --capsule-rim: var(--border-strong);
+  --capsule-shadow: 0 6px 22px rgba(20, 22, 34, 0.16);
+  --capsule-fade: var(--bg-base);
+  --glass-choice: var(--sage);
+  --glass-recess: var(--surface-warm);
+  --glass-glint: rgba(255, 255, 255, 0.8);
+  --glass-relief: inset 0 1px 1px var(--glass-glint), inset 0 -1px 1px rgba(27, 38, 48, 0.09), 0 2px 6px rgba(10, 25, 30, 0.14);
+}
+
+:root[data-appearance="dark"] {
+  --capsule-shadow: 0 9px 22px rgba(4, 8, 16, 0.36), 0 2px 5px rgba(4, 8, 16, 0.28);
+  --glass-glint: rgba(226, 250, 255, 0.23);
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  :root {
+    --glass-choice: radial-gradient(ellipse at 22% 0%, rgba(255, 255, 255, 0.32), transparent 67%),
+      linear-gradient(165deg, var(--sage), color-mix(in srgb, var(--sage) 90%, var(--sage-strong)));
+    --glass-recess: color-mix(in srgb, var(--surface-warm) 72%, var(--border-strong));
+  }
+  :root[data-appearance="dark"] {
+    --glass-choice: radial-gradient(ellipse at 22% 0%, rgba(215, 250, 245, 0.11), transparent 65%),
+      linear-gradient(165deg, var(--sage), var(--sage-soft));
+    --glass-recess: color-mix(in srgb, var(--bg-base) 85%, black);
+  }
+}
+
+@media (max-height: 660px) {
+  :root { --capsule-inset: 7px; }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  :root {
+    --capsule-inset: 4px;
+  }
+}
+
+/* iPhone & iPad (nur dort gibt es -webkit-touch-callout): Über dem dünnen Home-Balken ragt die Kapsel in die Safe-Area,
+   sonst stünde sie zu hoch. Übungen gewinnen die Höhe. */
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --capsule-gap: calc(var(--capsule-inset) + var(--safe-bottom) * 0.5);
+  }
+}
+
+/* Unter den Symbolen bleibt die Tönung dichter als an der Lichtkante. */
+@supports (background: color-mix(in srgb, red 50%, blue)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-transparency="reduced"]) {
+    --capsule-bg:
+      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.68), transparent 56%),
+      linear-gradient(165deg, rgba(255, 255, 255, 0.2), transparent 75%),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 94%, var(--sage)) 68%, transparent);
+    --capsule-light: rgba(255, 255, 255, 0.92);
+    --capsule-rim: color-mix(in srgb, var(--raccoon-dark) 16%, transparent);
+  }
+
+  :root[data-appearance="dark"]:not([data-transparency="reduced"]) {
+    --capsule-bg:
+      radial-gradient(ellipse at 12% 0%, rgba(211, 235, 255, 0.12), transparent 54%),
+      linear-gradient(165deg, rgba(131, 155, 190, 0.08), transparent 40%, rgba(10, 12, 24, 0.08)),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 90%, var(--sage)) 66%, transparent);
+    --capsule-light: rgba(225, 248, 255, 0.18);
+    --capsule-rim: rgba(195, 212, 241, 0.12);
+  }
+
+  /* Feste Werte statt Variablen: Ältere Safari-Versionen lösen var() in -webkit-backdrop-filter nicht zuverlässig auf */
+  /* Zwei Schichten: Nur die unterste liest den Hintergrund. Schrift und Symbole
+     bleiben darüber, ohne Kopie der Ansicht und ohne Arbeit beim Scrollen. */
+  :root:not([data-transparency="reduced"]) #appBottomBar > #bottomNav.bottom-nav {
+    background: transparent;
+  }
+  :root:not([data-transparency="reduced"]) #bottomNav::before,
+  :root:not([data-transparency="reduced"]) #bottomNav::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -2;
+  }
+  :root:not([data-transparency="reduced"]) #bottomNav::before {
+    z-index: -3;
+    -webkit-backdrop-filter: blur(12px) saturate(1.55);
+    backdrop-filter: blur(12px) saturate(1.55);
+  }
+  :root:not([data-transparency="reduced"]) #bottomNav.has-capsule-lens::before {
+    -webkit-backdrop-filter: blur(2.35px) saturate(1.45);
+    backdrop-filter: blur(2.35px) saturate(1.45);
+    filter: url(#capsuleLens);
+  }
+  #bottomNav::after {
+    background: var(--capsule-bg);
+    box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 -1px 4px var(--capsule-rim);
+    /* Die Tönung über den Symbolen bleibt dicht. Nur am gewölbten Rand
+       scheint mehr von den gebrochenen Konturen durch. */
+    -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.48), #000 7px, #000 calc(100% - 7px), rgba(0, 0, 0, 0.6));
+    mask-image: linear-gradient(rgba(0, 0, 0, 0.48), #000 7px, #000 calc(100% - 7px), rgba(0, 0, 0, 0.6));
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    :root {
+      --capsule-bg: var(--surface-white) !important;
+      --capsule-light: transparent !important;
+      --capsule-rim: var(--border-strong) !important;
+    }
+    #appBottomBar > #bottomNav.bottom-nav {
+      background: var(--surface-white) !important;
+    }
+    #bottomNav::before, #bottomNav::after {
+      content: none !important;
+    }
+  }
+}
+
 @keyframes bottomBarSlotFadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
 .app-shell.has-bottom-bar {
+  margin-bottom: calc(-1 * var(--bottom-bar-h));
   padding-bottom: 0;
+}
+
+/* Scrollende Ansichten: Der letzte Eintrag lässt sich bis über die Kapsel schieben, Fokus und Sprungziele ebenso */
+.app-shell.has-bottom-bar .view-container {
+  scroll-padding-bottom: calc(var(--bottom-bar-h) + 0.5rem);
+}
+
+.app-shell.has-bottom-bar .view-container::after {
+  content: "";
+  flex: none;
+  grid-column: 1 / -1;
+  height: calc(var(--bottom-bar-h) - 0.4rem);
+  pointer-events: none;
 }
 
 #appBottomBar.app-bottom-bar {
@@ -1304,77 +1448,129 @@
   width: 100%;
   max-width: none;
   margin: 0;
-  height: calc(57px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
-  padding: 0 max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px))
-    max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))
-    max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  height: var(--bottom-bar-h);
+  padding: 2px calc(0.85rem + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)))
+    var(--capsule-gap)
+    calc(0.85rem + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
   box-sizing: border-box;
-  background: var(--surface-white);
-  border-top: 1px solid var(--border-soft);
+  background: transparent;
+  border: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
+}
+
+/* Weicher Auslauf: Inhalt verschwindet unter der Kapsel im Seitengrund, statt darunter hervorzuschauen */
+#appBottomBar.app-bottom-bar::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: calc(var(--bottom-bar-h) + 14px);
+  background: var(--capsule-fade);
+  --fade-mask: linear-gradient(to top, #000 var(--capsule-gap), rgba(0, 0, 0, 0.84) calc(var(--capsule-gap) + 7px), rgba(0, 0, 0, 0.1) calc(var(--capsule-gap) + 48px), transparent 100%);
+  -webkit-mask-image: var(--fade-mask);
+  mask-image: var(--fade-mask);
+  pointer-events: none;
+}
+
+/* Übungen und Einsingen: Unter der Kapsel liegt nur der Seitengrund */
+#appBottomBar.app-bottom-bar:not(:has(> #bottomNav:not(.hidden)))::before {
+  content: none;
 }
 
 #appBottomBar.app-bottom-bar.hidden {
   display: none;
 }
 
-/* Luftiger Abstand zwischen letztem Übungselement und der 1-px-Oberkante der Abschluss-Leiste */
+/* Übungen enden über der Kapsel, mit etwas Luft zum letzten Übungselement */
 #viewExercise,
 #viewWarmup {
+  margin-bottom: var(--bottom-bar-h);
   padding-bottom: 0.55rem;
 }
 
-/* Menü-Leiste (#bottomNav) – exakt an die Höhe der Übungs-Leiste angepasst */
-#appBottomBar > #bottomNav.bottom-nav {
+/* Die Kapsel selbst: eine Fläche für Menü, Übungen und Einsingen */
+#appBottomBar > #bottomNav.bottom-nav,
+#appBottomBar > .dock-bar {
+  position: relative;
+  isolation: isolate;
   width: 100%;
-  max-width: 520px;
-  height: 100%;
+  max-width: 440px;
+  height: var(--capsule-h);
   margin: 0;
-  padding: 0 0.85rem;
-  background: transparent;
+  padding: var(--capsule-pad);
+  box-sizing: border-box;
+  background: var(--capsule-bg);
   border: 0;
-  border-radius: 0;
-  box-shadow: none;
+  border-radius: calc(var(--capsule-h) / 2);
+  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--capsule-shadow);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  animation: bottomBarSlotFadeIn 150ms ease;
+  pointer-events: auto;
+}
+
+#appBottomBar > #bottomNav.bottom-nav {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2px;
 }
 
 #appBottomBar > #bottomNav.bottom-nav.hidden {
   display: none;
 }
 
+/* Nur der Inhalt blendet ein, die Fläche bleibt ruhig stehen */
+#appBottomBar > #bottomNav > .nav-tab,
+#appBottomBar > .dock-bar > * {
+  animation: bottomBarSlotFadeIn 150ms ease;
+}
+
 #appBottomBar #bottomNav .nav-tab {
   padding: 0;
   height: 100%;
+  border-radius: 999px;
+  color: var(--raccoon-mid);
+}
+
+#appBottomBar #bottomNav .nav-tab.active {
+  color: var(--raccoon-dark);
 }
 
 #appBottomBar #bottomNav .nav-icon-pill {
-  width: 62px;
-  height: 40px;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Die vier Spezialthemen haben eigene Materialien für die aktive Taste. */
+:root:not(:is([data-theme="konzertsaal"], [data-theme="analogstudio"], [data-theme="klangkosmos"], [data-theme="mitternacht"])) #bottomNav {
+  --glass-seg: 1;
+}
+
+:root:not(:is([data-theme="konzertsaal"], [data-theme="analogstudio"], [data-theme="klangkosmos"], [data-theme="mitternacht"])) #bottomNav .nav-tab.active .nav-icon-pill,
+#bottomNav .glass-seg-ghost {
+  background: var(--glass-choice);
+  border-radius: 999px;
+  box-shadow: var(--glass-relief), inset 0 -1px 0 var(--capsule-light);
+  animation: none;
+}
+
+#appBottomBar #bottomNav .nav-tab.is-seg-sliding {
+  position: relative;
+}
+
+#appBottomBar #bottomNav .nav-tab.is-seg-sliding .nav-icon-pill {
+  background: transparent;
+  box-shadow: none;
 }
 
 /* Übungs- & Einsing-Transportleiste (#exerciseDockBar, #warmupDockBar)
    Symmetrisches 3-Spalten-Raster, damit der Hauptknopf (#playBtn / #warmupPlayBtn) und sein Text
    auch bei ausgeblendetem Loop-Knopf (Notenlesen, Prüfungen) exakt horizontal mittig bleiben. */
 #appBottomBar > .dock-bar {
-  width: 100%;
-  max-width: 460px;
-  height: 100%;
-  margin: 0;
-  padding: 0 0.85rem;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 42px;
-  align-items: center;
-  column-gap: 0.42rem;
-  animation: bottomBarSlotFadeIn 150ms ease;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  column-gap: 0.3rem;
 }
 
 #appBottomBar > .dock-bar > #loopToggleBtn,
@@ -1400,20 +1596,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #appBottomBar > #bottomNav.bottom-nav,
-  #appBottomBar > .dock-bar {
+  #appBottomBar > #bottomNav > .nav-tab,
+  #appBottomBar > .dock-bar > * {
     animation: none;
   }
 }
 
 /* Loop- & Weiter-Symbole: frei stehend ohne Rahmen/Kachel, exakt zentriert */
 #appBottomBar .dock-icon-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: calc(var(--capsule-h) - 2 * var(--capsule-pad));
   padding: 0;
   line-height: 1;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   background: transparent;
   color: var(--raccoon-mid);
   box-shadow: none;
@@ -1466,15 +1662,15 @@
 #appBottomBar .dock-action-btn {
   width: 100%;
   min-width: 0;
-  height: 42px;
+  height: calc(var(--capsule-h) - 2 * var(--capsule-pad));
   padding: 0 1rem;
   line-height: 1;
   gap: 0.48rem;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
-  box-shadow: none;
+  box-shadow: var(--glass-relief);
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -1527,9 +1723,6 @@
 }
 
 @media (orientation: landscape) and (max-height: 540px) {
-  #appBottomBar.app-bottom-bar {
-    height: calc(48px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
-  }
   #appBottomBar > .dock-bar {
     grid-template-columns: 36px minmax(0, 1fr) 36px;
   }
@@ -1543,13 +1736,6 @@
   #viewExercise > .bottom-dock .degree-btn:not(.btn-correct):not(.btn-wrong):not(.exam-choice-recorded):not(.is-selected) {
     background-color: var(--bg-base);
     box-shadow: none;
-  }
-  #appBottomBar #bottomNav .nav-icon-pill {
-    height: 34px;
-  }
-  #appBottomBar .dock-action-btn,
-  #appBottomBar .dock-icon-btn {
-    height: 36px;
   }
   #appBottomBar .dock-icon-btn:not(.is-labeled) {
     width: 36px;
@@ -1569,20 +1755,25 @@
 #exerciseDockBar.is-exam-next #examNextQuestionBtn {
   align-items: center;
   width: 100%;
-  min-height: 44px;
+  height: 100%;
+  min-height: calc(var(--capsule-h) - 2 * var(--capsule-pad));
   padding-block: 0.3rem;
+  border-radius: 999px;
 }
 
-/* Flache Leiste: Platz für den Fokusring lassen */
-@media (orientation: landscape) and (max-height: 540px) {
-  #exerciseDockBar.is-exam-next #examNextQuestionBtn {
-    min-height: 38px;
-  }
-}
-
-/* Kombi-Prüfung im sehr flachen Querformat: Kopfzeile nennt bereits Modus und Frage.
-   Die Wiederholungsleiste bleibt links, damit die Antwortflächen rechts die volle Höhe nutzen. */
+/* Sehr flaches Querformat: In der letzten Verdichtung Platz aus den doppelten
+   Rändern holen, bevor die 56-px-Leiste Platz von den Antworttasten nimmt. */
 @media (orientation: landscape) and (min-width: 480px) and (max-height: 360px) {
+  #viewExercise.fit-3.fit-4 {
+    padding-bottom: 2px;
+  }
+  #viewExercise.fit-3.fit-4 > .bottom-dock {
+    padding-block: 0;
+    row-gap: 2px;
+  }
+
+  /* Kombi-Prüfung: Kopfzeile nennt bereits Modus und Frage. Die Wiederholungsleiste
+     bleibt links, damit die Antwortflächen rechts die volle Höhe nutzen. */
   #viewExercise.is-mixed-exam > #examStatusBar {
     grid-column: 1;
     position: relative;
@@ -2122,6 +2313,11 @@
 }
 
 /* Eigene Zusammenstellung (Custom Interval / Solfège Exam) */
+/* Die Auswahllisten ragen über die Karte hinaus */
+#viewExamSetup .exam-custom-card {
+  overflow: visible;
+}
+
 #viewExamSetup .exam-custom-card-body {
   padding: 0.95rem 1rem 1rem;
   display: flex;
@@ -2151,14 +2347,8 @@
   color: var(--raccoon-mid);
 }
 
-#viewExamSetup .exam-custom-select {
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
+#viewExamSetup .exam-custom-field .multi-dropdown-trigger {
   background: var(--surface-white);
-  color: var(--raccoon-dark);
-  padding: 0.44rem 0.55rem;
-  font-size: 0.8rem;
-  font-weight: 700;
 }
 
 #viewExamSetup .exam-custom-preview {
@@ -3182,7 +3372,15 @@
   gap: 0.7rem;
 }
 
-#mixerBackdrop .mute-btn {
+/* „An“ schließt links mit der Pille ab, die Prozentzahl braucht rechts Abstand zur Rundung */
+#settingsBackdrop .settings-master-row {
+  padding: 0;
+  padding-inline-end: 0.8rem;
+  gap: 0.7rem;
+}
+
+#mixerBackdrop .mute-btn,
+#settingsBackdrop .mute-btn {
   flex: none;
   border: 0;
   border-radius: var(--radius-pill);
@@ -3198,29 +3396,34 @@
 }
 
 @media (hover: hover) {
-  #mixerBackdrop .mute-btn:not(.muted):hover {
+  #mixerBackdrop .mute-btn:not(.muted):hover,
+  #settingsBackdrop .mute-btn:not(.muted):hover {
     background: var(--sage);
     color: var(--raccoon-dark);
   }
 }
 
-#mixerBackdrop .mute-btn.muted {
+#mixerBackdrop .mute-btn.muted,
+#settingsBackdrop .mute-btn.muted {
   background: var(--mute-bg);
   color: var(--status-err-text);
   border: 0;
 }
 
-#mixerBackdrop .mute-btn:focus-visible {
+#mixerBackdrop .mute-btn:focus-visible,
+#settingsBackdrop .mute-btn:focus-visible {
   outline: 2px solid var(--sage-strong);
   outline-offset: 2px;
 }
 
-#mixerBackdrop input[type="range"] {
-  accent-color: var(--sage-strong);
+#mixerBackdrop input[type="range"],
+#settingsBackdrop .settings-master-row input[type="range"] {
+  --range-accent: var(--sage-strong);
   cursor: pointer;
 }
 
-#mixerBackdrop .vol-percent {
+#mixerBackdrop .vol-percent,
+#settingsBackdrop .vol-percent {
   font-size: 0.82rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -3231,7 +3434,9 @@
 }
 
 #mixerBackdrop .vol-percent.is-zero,
-#mixerBackdrop .mixer-master-row:has(.mute-btn.muted) .vol-percent {
+#mixerBackdrop .mixer-master-row:has(.mute-btn.muted) .vol-percent,
+#settingsBackdrop .vol-percent.is-zero,
+#settingsBackdrop .settings-master-row:has(.mute-btn.muted) .vol-percent {
   color: var(--raccoon-muted);
   font-weight: 600;
 }
@@ -3444,7 +3649,7 @@
   box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
 }
 
-:root[data-appearance="dark"] #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn.active {
+:root[data-appearance="dark"][data-theme="analogstudio"] #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn.active {
   background: var(--surface-hover);
   color: var(--raccoon-dark);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
@@ -3863,7 +4068,7 @@
 
 .rw-tempo-slider {
   width: 104px;
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
   cursor: pointer;
 }
 
@@ -3930,8 +4135,8 @@
   }
 
   /* Tipp-Blase nutzt ::before bereits für den Pfeil → unsichtbare 44-px-Tippfläche über ::after.
-     Sie wächst fast nur nach unten: Höher verdeckt sie die Pille darüber, auf die sie zeigt, tiefer ragt sie aus
-     flachen Karten heraus und zählt bei der Höhenmessung mit. */
+     Sie wächst fast nur nach unten: Höher verdeckt sie die Pille darüber, auf die sie zeigt. Aus flachen Karten darf sie
+     unten herausragen, fitExerciseLayout() misst ohne sie. */
   .modes-root-hint-bubble::after {
     content: "";
     position: absolute;
@@ -4639,7 +4844,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.vl-inline-btn.is-active {
+.vl-inline-btn:is(.is-active, .is-primary) {
   border-color: var(--sage-strong);
   background: var(--sage);
   color: var(--sage-strong);
@@ -4833,6 +5038,14 @@
   line-height: 1.1;
 }
 @media (orientation: landscape) and (max-height: 540px) {
+  /* Nach der Lösung kommen zwei Vergleichstasten hinzu. Den Übungsnamen
+     nennt schon die Kopfzeile, die Tempoauswahl bleibt erreichbar. */
+  #viewExercise.fit-4 > #exerciseModuleCard:has(.voice-listening-bars .vl-action-row) .module-title {
+    display: none;
+  }
+  #viewExercise.fit-4 > #exerciseModuleCard:has(.voice-listening-bars .vl-action-row) .module-inline-controls {
+    flex: 0 1 auto;
+  }
   #viewExercise .vl-lanes {
     gap: 2px;
   }
@@ -5161,6 +5374,13 @@
   }
   #viewExercise.fit-3.fit-4 .tv-dict-svg {
     max-height: 76px;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 360px) {
+  /* In der untersten Zeile darf die unsichtbare Trefferfläche von „Nächster
+     Fehler“ nur bis in den Abstand zur Nachbarzeile und zum Pult reichen. */
+  #viewExercise.fit-4 .tv-dict-footer .tv-error-jump-btn::before {
+    height: min(44px, calc(100% + 4px));
   }
 }
 
@@ -5800,6 +6020,10 @@
 .jazz-positions .cd-pos-card.is-playing {
   outline: 2px solid var(--sage-strong);
 }
+/* Der Fokus bleibt auch auf der gerade klingenden Karte erkennbar */
+.jazz-positions .cd-pos-card.is-playing:focus-visible {
+  outline: 3px solid var(--raccoon-dark);
+}
 .jazz-positions .cd-pos-card.is-selected .cd-pos-num {
   text-decoration: underline;
 }
@@ -5962,16 +6186,38 @@
   color: var(--raccoon-dark);
   line-height: 1.3;
 }
-.aural-rhythm {
-  display: flex;
+/* Eine Reihe, die sich mit Treffern füllt. Voll heißt geschafft. */
+.aural-goal {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(var(--aural-slots, 8), minmax(0, 38px));
   justify-content: center;
-  gap: 4px;
-  max-width: 100%;
+  gap: 5px;
+  width: 100%;
 }
-.aural-rhythm .phrase-pulse {
-  min-width: 0;
-  flex: 1 1 30px;
+.aural-slot {
+  box-sizing: border-box;
+  height: 34px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 31px;
+  text-align: center;
 }
+.aural-slot.is-hit {
+  border-color: var(--sage-strong);
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+.aural-slot.is-missed {
+  border-style: dashed;
+}
+#viewExercise.fit-2 .aural-slot { height: 26px; line-height: 23px; }
+#viewExercise.fit-3 .aural-slot { height: 22px; line-height: 19px; }
+#viewExercise.fit-3.fit-4 .aural-slot { height: 19px; line-height: 16px; font-size: 0.72rem; }
 
 /* ==========================================
    DIKTATE IM FLACHEN QUERFORMAT
@@ -6127,5 +6373,1210 @@
   }
   #viewExercise > .bottom-dock:has(> .tv-dict-grid:not(.hidden)) :is(.tonic-btn, .input-header-actions > button) {
     padding-inline: 4px;
+  }
+}
+
+/* ---------- Tabs lesen (js/tab-read.js) ---------- */
+#viewExercise.fit-2 .tab-read-panel svg {
+  max-height: 108px;
+}
+#viewExercise.fit-2 .tab-string-grid .tab-string-btn {
+  min-height: 52px;
+}
+#viewExercise.fit-3 .tab-read-panel svg {
+  max-height: 92px;
+}
+#viewExercise.fit-3 .tab-string-grid .tab-string-btn {
+  min-height: 46px;
+}
+/* Flaches Querformat: vier Zahlen ohne „TAB“, sonst fielen die Ziffern in der schmalen Spalte auf rund 10 px */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .tab-read-wide {
+    display: none;
+  }
+  #viewExercise .tab-read-flat {
+    display: block;
+  }
+  #viewExercise .tab-read-panel svg {
+    max-height: 84px;
+  }
+}
+/* Schmale Bühne: Sticker klein an den Rand, sonst brechen „G-Saite, 2. Bund“ und „Geschafft!“ ab (wie bei den Diktaten) */
+@media (orientation: landscape) and (max-width: 640px) and (max-height: 540px) {
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-read-panel, .aural-controls.is-pulse) #centralStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.4px;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0.3rem;
+    width: 34px;
+    height: 34px;
+    margin-block: auto;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-read-panel, .aural-controls.is-pulse) #centralStageCard :is(.stage-sub, .stage-main, .stage-desc) {
+    padding-inline: 2.1rem 0;
+  }
+}
+
+/* ---------- Tab nach Gehör (js/tab-ear.js) ---------- */
+/* Der Fehlerrahmen ragt auf den Außensaiten über das Bild hinaus, dieser Rand bleibt in allen .fit-Stufen */
+#viewExercise .degrees-grid.tab-ear-grid .tab-ear-card {
+  padding-block: 5px;
+}
+#viewExercise.fit-3 .tab-ear-card .tab-ear-wide .tab-staff-svg {
+  max-width: 264px;
+}
+/* „Vergleiche die umrahmten Töne“ umbrechen statt abschneiden */
+#viewExercise:has(.tab-ear-grid) #centralStageCard .stage-main {
+  white-space: normal;
+  text-wrap: balance;
+}
+#viewExercise.fit-1 .tab-ear-grid {
+  gap: 6px;
+}
+#viewExercise.fit-2 .tab-ear-grid {
+  gap: 5px;
+}
+#viewExercise.fit-2 .tab-ear-panel svg {
+  max-height: 116px;
+}
+#viewExercise.fit-2 .tab-ear-note-grid .tab-ear-note-btn {
+  min-height: 54px;
+}
+#viewExercise.fit-3 .tab-ear-panel svg {
+  max-height: 100px;
+}
+#viewExercise.fit-3 .tab-ear-note-grid .tab-ear-note-btn {
+  min-height: 46px;
+}
+/* Flaches Querformat: drei Tabs nebeneinander, der Buchstabe steht darüber */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .tab-ear-wide {
+    display: none;
+  }
+  #viewExercise .tab-ear-flat {
+    display: block;
+  }
+  #viewExercise .degrees-grid.tab-ear-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #viewExercise .degrees-grid.tab-ear-grid .tab-ear-card {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 4px 7px;
+  }
+  #viewExercise .tab-ear-card.entry-status-btn::after {
+    inset-inline: auto 7px;
+    top: 7px;
+  }
+  #viewExercise .tab-ear-card .tab-ear-flat {
+    flex: none;
+    width: 100%;
+    max-width: 150px;
+  }
+  #viewExercise .tab-ear-panel svg,
+  #viewExercise.fit-2 .tab-ear-panel svg,
+  #viewExercise.fit-3 .tab-ear-panel svg {
+    max-height: 78px;
+  }
+}
+
+/* ---------- Spielzeichen (js/tab-symbols.js) ---------- */
+#viewExercise.fit-2 .tab-symbols-panel {
+  min-height: 92px;
+}
+#viewExercise.fit-2 .tab-symbols-panel .tab-symbol-picture {
+  width: 122px;
+}
+#viewExercise.fit-2 .tab-symbols-grid {
+  gap: 6px;
+}
+#viewExercise.fit-2 .tab-symbols-grid .tab-symbol-btn {
+  min-height: 62px;
+  padding-block: 4px;
+}
+#viewExercise.fit-2 .tab-symbol-btn .tab-symbol-picture {
+  width: 106px;
+}
+#viewExercise.fit-3 .notation-staff-panel.tab-symbols-panel {
+  min-height: 78px;
+  padding-block: 5px;
+}
+#viewExercise.fit-3 .tab-symbols-panel .tab-symbol-picture {
+  width: 106px;
+}
+#viewExercise.fit-3 .tab-symbols-grid {
+  gap: 5px;
+}
+#viewExercise.fit-3 .tab-symbols-grid .tab-symbol-btn {
+  min-height: 50px;
+  padding-block: 3px;
+  gap: 1px;
+}
+#viewExercise.fit-3 .tab-symbol-btn .tab-symbol-picture {
+  width: 97px;
+}
+#viewExercise.fit-3 .tab-symbol-btn :is(.tab-symbol-text, .tab-symbol-code) {
+  font-size: 0.86rem;
+}
+/* Knappe Bühne: Die Erklärung ist wichtiger als die Dachzeile */
+#viewExercise:has(.tab-symbols-grid) #centralStageCard .stage-main {
+  white-space: normal;
+  text-wrap: balance;
+}
+#viewExercise.fit-3:has(.tab-symbols-grid) #centralStageCard .stage-sub {
+  display: none;
+}
+#viewExercise.fit-3:has(.tab-symbols-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+  display: block;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  white-space: normal;
+}
+/* Flaches Querformat: Internet-Form neben dem Bild, zwei Reihen passen dann über die Leiste */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .notation-staff-panel.tab-symbols-panel {
+    gap: 0.7rem;
+    min-height: 84px;
+    padding-block: 5px;
+  }
+  #viewExercise .tab-symbols-panel .tab-symbol-picture {
+    width: 112px;
+  }
+  #viewExercise .tab-symbol-meaning {
+    font-size: 1.05rem;
+  }
+  #viewExercise .degrees-grid.tab-symbols-grid {
+    gap: 5px;
+  }
+  #viewExercise .tab-symbols-grid .tab-symbol-btn {
+    min-height: 62px;
+    padding-block: 2px;
+  }
+  #viewExercise .tab-symbols-grid .tab-symbol-btn.is-sign {
+    flex-direction: row;
+    gap: 4px;
+  }
+  #viewExercise .tab-symbol-btn .tab-symbol-picture {
+    width: 100px;
+  }
+  #viewExercise .tab-symbol-btn .tab-symbol-code {
+    font-size: 0.84rem;
+    letter-spacing: 0;
+    white-space: pre-line;
+  }
+  #viewExercise:has(.tab-symbols-grid) #centralStageCard .stage-sub {
+    display: none;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-symbols-grid) #centralStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.4px;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0.3rem;
+    width: 34px;
+    height: 34px;
+    margin-block: auto;
+  }
+  :root #viewExercise:has(.tab-symbols-grid) #centralStageCard :is(.stage-main, .stage-desc) {
+    padding-inline: 0;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-symbols-grid) #centralStageCard :is(.stage-main, .stage-desc) {
+    padding-inline: 2.3rem 0;
+  }
+  /* Mit Stützrädern ist der Sticker ausgeblendet */
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-symbols-grid) #centralStageCard.is-coach-scaffold :is(.stage-main, .stage-desc) {
+    padding-inline: 0;
+  }
+  #viewExercise:has(.tab-symbols-grid:not(.has-stage-hint)) #centralStageCard .stage-main {
+    font-size: 1rem;
+    line-height: 1.15;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  #viewExercise:has(.tab-symbols-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: block;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+/* „Nach Gehör“ hat oben kein Bild. Ohne Titel bliebe eine leere Karte stehen. */
+#viewExercise:is(.fit-2, .fit-3):has(.tab-symbols-grid.is-by-ear) > #exerciseModuleCard {
+  display: none;
+}
+/* Flaches Querformat: Das Hörpaar steht neben „Demo“ statt darüber, sonst rutschen die Karten unter die Leiste */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise > .bottom-dock:has(> .tab-symbols-grid) > .tonic-ref-row.is-hear-pair:not(.hidden) {
+    justify-content: flex-start;
+    margin: 0;
+  }
+  #viewExercise > .bottom-dock:has(> .tab-symbols-grid):has(> .is-hear-pair:not(.hidden)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: safe center;
+    align-items: center;
+  }
+  #viewExercise > .bottom-dock:has(> .tab-symbols-grid):has(> .is-hear-pair:not(.hidden)) > :not(.is-hear-pair, .input-header) {
+    grid-column: 1 / -1;
+  }
+  #viewExercise > .bottom-dock:has(> .tab-symbols-grid) > .is-hear-pair:not(.hidden) ~ .input-header .input-prompt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (orientation: landscape) and (max-width: 640px) and (max-height: 540px) {
+  #viewExercise .tab-symbols-grid .tab-symbol-btn.is-sign:not(.is-stack) {
+    flex-direction: column;
+    gap: 0;
+  }
+  #viewExercise .tab-symbols-grid .tab-symbol-btn .tab-symbol-picture {
+    width: 92px;
+  }
+  #viewExercise .notation-staff-panel.tab-symbols-panel {
+    gap: 0.4rem;
+  }
+  #viewExercise .tab-symbols-panel .tab-symbol-picture {
+    width: 104px;
+  }
+  #viewExercise .tab-symbols-panel .tab-symbol-code {
+    padding-inline: 6px;
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    white-space: pre-line;
+  }
+  #viewExercise:has(.tab-symbols-grid.has-stage-hint) #centralStageCard .stage-main {
+    font-size: 0.76rem;
+    line-height: 1.18;
+  }
+  #viewExercise:has(.tab-symbols-grid.has-stage-hint) #centralStageCard.is-coach-scaffold .stage-main {
+    font-size: 0.72rem;
+    line-height: 1.12;
+  }
+  #viewExercise .tab-symbol-web {
+    font-size: 0.68rem;
+  }
+}
+
+/* ---------- Akkorde im Tab (js/tab-chords.js) ---------- */
+/* „Bei Am7: H-Saite, 1. Bund“ umbrechen statt abschneiden */
+#viewExercise:has(.tab-chords-grid) #centralStageCard .stage-main {
+  white-space: normal;
+  text-wrap: balance;
+}
+/* Unterlängen wie in „مفتوح“ berühren sonst die Zeile darunter */
+:root:is([data-lang="ar"], [data-lang="ur"]) #viewExercise:has(.tab-chords-grid) #centralStageCard .stage-desc {
+  margin-top: 6px;
+}
+#viewExercise.fit-2 .tab-chords-panel svg {
+  max-height: 106px;
+}
+#viewExercise.fit-2 .tab-chords-grid .tab-chord-btn {
+  min-height: 52px;
+}
+#viewExercise.fit-3 .tab-chords-panel svg {
+  max-height: 92px;
+}
+#viewExercise.fit-3 .tab-chords-grid .tab-chord-btn {
+  min-height: 46px;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise .tab-chords-wide {
+    display: none;
+  }
+  #viewExercise .tab-chords-flat {
+    display: block;
+  }
+  #viewExercise .tab-chords-panel svg,
+  #viewExercise.fit-2 .tab-chords-panel svg,
+  #viewExercise.fit-3 .tab-chords-panel svg {
+    max-height: 84px;
+  }
+  /* Knappe Bühne: Töne und Erklärung sind wichtiger als die Dachzeile */
+  #viewExercise:has(.tab-chords-grid) #centralStageCard .stage-sub {
+    display: none;
+  }
+  #viewExercise:has(.tab-chords-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: block;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+@media (orientation: landscape) and (max-width: 640px) and (max-height: 540px) {
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-chords-grid) #centralStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.4px;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0.3rem;
+    width: 34px;
+    height: 34px;
+    margin-block: auto;
+  }
+  /* Mit dem Hörpaar sitzt der Waschbär dort, die Bühne hat dann die volle Breite */
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-chords-grid):has(#tonicRefRow.hidden) #centralStageCard :is(.stage-sub, .stage-main, .stage-desc) {
+    padding-inline: 2.1rem 0;
+  }
+}
+
+/* ---------- Griffe setzen (js/tab-place.js) ---------- */
+/* Die Felder werden nie kleiner als 44 px hoch. Reicht der Platz nicht, verdichtet sich die Bühne, danach entfällt die Kopfkarte. */
+#viewExercise:is(.fit-1, .fit-2, .fit-3) .tab-input {
+  --tab-input-row: 44px;
+}
+#viewExercise:has(.tab-place-grid) #centralStageCard .stage-main {
+  white-space: normal;
+  text-wrap: balance;
+}
+/* Unterlängen wie in „gehört“ berühren sonst die Zeile darunter */
+#viewExercise:has(.tab-place-grid) #centralStageCard .stage-desc {
+  margin-top: 3px;
+}
+:root:is([data-lang="ar"], [data-lang="ur"]) #viewExercise:has(.tab-place-grid) #centralStageCard .stage-desc {
+  margin-top: 6px;
+}
+@media (orientation: portrait) {
+  #viewExercise:has(.tab-place-grid) > .bottom-dock {
+    margin-top: 0;
+    padding-top: 6px;
+  }
+  #viewExercise:has(.tab-place-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: block;
+    white-space: normal;
+  }
+}
+@media (orientation: portrait) and (max-height: 580px) {
+  #viewExercise:has(.tab-place-grid) > #exerciseModuleCard {
+    display: none;
+  }
+  #viewExercise:has(.tab-place-grid) > .stage-wrapper {
+    padding: 6px 0 0;
+  }
+  #viewExercise:has(.tab-place-grid) #centralStageCard {
+    height: 100%;
+    min-height: 0;
+  }
+  #viewExercise:has(.tab-place-grid) > .bottom-dock {
+    padding-top: 8px;
+  }
+  /* Ohne Karte darüber schnitte die Kopfzeile dem Sticker die Ohren ab */
+  @container exstage (min-height: 95px) {
+    #viewExercise:has(.tab-place-grid) #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+      top: 0;
+    }
+  }
+}
+/* Flaches Querformat: Griffbrett rechts über die volle Höhe, links Bühne, Knöpfe und die untere Leiste (wie im Einsing-Helfer).
+   Die Ansicht reicht dafür bis zur Safe-Area hinter die Kapsel, die dann nur unter der linken Spalte steht. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 540px) {
+  #viewExercise:has(.tab-place-grid) {
+    --capsule-overlap: calc(var(--bottom-bar-h) - var(--safe-bottom));
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    margin-bottom: var(--safe-bottom);
+    padding-bottom: 5px;
+  }
+  #viewExercise:has(.tab-place-grid) > #exerciseModuleCard {
+    display: none;
+  }
+  /* Ohne Knöpfe endet die Bühne selbst über der Leiste */
+  #viewExercise:has(.tab-place-grid):not(:has(.tab-place-foot)) > .stage-wrapper {
+    height: calc(100% - var(--capsule-overlap));
+  }
+  #viewExercise > .bottom-dock:has(> .tab-place-grid),
+  #viewExercise .degrees-grid.tab-place-grid {
+    display: contents;
+  }
+  #viewExercise .tab-place-grid > .tab-input {
+    grid-column: 2;
+    grid-row: 3 / -1;
+    align-self: stretch;
+    min-height: 0;
+  }
+  .tab-place-grid .tab-input-board {
+    flex: 1;
+    min-height: 0;
+  }
+  .tab-place-grid .tab-input-row {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .tab-place-grid .tab-input-numbers {
+    height: 13px;
+    line-height: 12px;
+  }
+  .tab-place-foot {
+    z-index: 2;
+    flex-wrap: wrap;
+    grid-column: 1;
+    grid-row: 5;
+    gap: 6px;
+    margin: 5px 0 var(--capsule-overlap);
+  }
+  #viewExercise .tab-place-foot button {
+    padding-inline: 4px;
+    font-size: 0.88rem;
+  }
+  /* Drei Knöpfe: „Prüfen“ in eigener Zeile */
+  #viewExercise .tab-place-foot:not(:has([hidden])) .btn-primary-action {
+    flex-basis: 100%;
+  }
+  body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar.app-bottom-bar {
+    align-self: flex-start;
+    width: 40%;
+    padding-inline-end: 0;
+  }
+  body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar > .dock-bar {
+    column-gap: 2px;
+  }
+  body:has(#viewExercise:not(.hidden) .tab-place-grid) #appBottomBar .dock-action-btn {
+    padding-inline: 6px;
+    font-size: 0.8rem;
+  }
+  #viewExercise:has(.tab-place-grid) #centralStageCard .stage-sub {
+    display: none;
+  }
+  #viewExercise:has(.tab-place-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: block;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-place-grid) #centralStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.4px;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0.3rem;
+    width: 34px;
+    height: 34px;
+    margin-block: auto;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-place-grid) #centralStageCard :is(.stage-main, .stage-desc) {
+    padding-inline: 2.1rem 0;
+  }
+}
+
+/* ---------- Tab-Diktat (js/tab-dictation.js) ---------- */
+/* Griffbrett und Knopfzeile wie bei „Griffe setzen“ (.tab-place-grid), in der Bühne steht zusätzlich der Tab. */
+#viewExercise:has(.tab-dict-grid) #centralStageCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  padding: 6px 10px 5px;
+}
+#viewExercise:has(.tab-dict-grid) #centralStageCard > :is(.stage-sub, .stage-main, .stage-desc) {
+  flex: none;
+}
+#viewExercise:has(.tab-dict-grid) #centralStageCard .stage-main {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.2;
+}
+#viewExercise:has(.tab-dict-grid) #centralStageCard .stage-desc {
+  margin: 1px 0 5px;
+  font-size: 0.84rem;
+  line-height: 1.2;
+}
+:root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+  position: absolute;
+  top: 5px;
+  bottom: auto;
+  inset-inline-start: 8px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  transform: none;
+}
+/* Der Name steht schon in der oberen Leiste. Tempo und Stufe teilen sich eine flache Zeile, das lässt dem Tab mehr Höhe. */
+@media (orientation: portrait) {
+  #viewExercise:has(.tab-dict-grid) > #exerciseModuleCard {
+    padding: 3px 8px;
+  }
+  #viewExercise:has(.tab-dict-grid) > #exerciseModuleCard .module-header {
+    flex-wrap: nowrap;
+    align-items: center;
+    margin: 0;
+  }
+  #viewExercise:has(.tab-dict-grid) > #exerciseModuleCard .module-title {
+    display: none;
+  }
+  #viewExercise:has(.tab-dict-grid) > #exerciseModuleCard.is-notation #targetBarBadge {
+    display: inline-block;
+  }
+  #viewExercise:has(.tab-dict-grid) > .stage-wrapper {
+    padding: 6px 0 0;
+  }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  #viewExercise:has(.tab-dict-grid) #centralStageCard .stage-sub {
+    display: none;
+  }
+}
+@media (orientation: portrait) and (min-height: 740px) {
+  #viewExercise:has(.tab-dict-grid) .stage-tab-sheet {
+    flex-basis: 136px;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+    top: 8px;
+    inset-inline-start: 10px;
+    width: 58px;
+    height: 58px;
+  }
+}
+/* Erst bei Platzmangel in der letzten Verdichtung Text und Tab nebeneinander
+   stellen. Auf gleich hohen Geräten ohne Systemleisten bleibt die Erklärung sichtbar. */
+@media (orientation: portrait) and (max-height: 660px) {
+  #viewExercise.fit-4:has(.tab-dict-grid) {
+    padding-bottom: 0;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) > .stage-wrapper {
+    padding: 2px 0 0;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) > .bottom-dock {
+    margin: 0;
+    padding: 6px 0;
+  }
+  #viewExercise.fit-4 .tab-dict-grid .tab-input-numbers {
+    height: 14px;
+    line-height: 13px;
+  }
+  #viewExercise.fit-4 .degrees-grid.tab-dict-grid {
+    gap: 6px;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: 82px minmax(0, 1fr);
+    justify-items: center;
+    column-gap: 4px;
+    padding: 3px 6px;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: none;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard .stage-main {
+    padding-inline: 0;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard .stage-main {
+    grid-area: 2 / 1;
+    align-self: center;
+    width: 100%;
+    font-size: 0.9rem;
+    line-height: 1.12;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) .stage-tab-sheet {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: stretch;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    align-self: center;
+    width: 38px;
+    height: min(38px, 100%);
+  }
+}
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 540px) {
+  #viewExercise:has(.tab-dict-grid) {
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  }
+  body:has(#viewExercise:not(.hidden) .tab-dict-grid) #appBottomBar.app-bottom-bar {
+    width: 47%;
+    padding-inline-end: 0;
+  }
+  #viewExercise:has(.tab-dict-grid) #centralStageCard {
+    padding: 4px 3px;
+  }
+  #viewExercise:has(.tab-dict-grid) #centralStageCard .stage-main {
+    font-size: 1.02rem;
+  }
+  #viewExercise:has(.tab-dict-grid) #centralStageCard .stage-desc {
+    margin-bottom: 4px;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+    top: 4px;
+    width: 32px;
+    height: 32px;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard :is(.stage-main, .stage-desc) {
+    padding-inline: 34px;
+  }
+  .tab-dict-grid .tab-place-foot {
+    flex-wrap: nowrap;
+  }
+  #viewExercise .tab-dict-grid .tab-place-foot:not(:has([hidden])) .btn-primary-action {
+    flex-basis: 0;
+  }
+  #viewExercise .tab-dict-grid .tab-place-foot .tab-dict-delete {
+    flex-basis: 46px;
+  }
+}
+@media (orientation: landscape) and (max-height: 310px) {
+  #viewExercise:has(.tab-dict-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+    display: none;
+  }
+  #viewExercise:has(.tab-dict-grid) #centralStageCard .stage-main {
+    margin-bottom: 6px;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+    top: 1px;
+    width: 30px;
+    height: 30px;
+  }
+}
+/* Einführung und Stützräder teilen sich die Bühne mit dem Tab: ohne Waschbär und Abzeichen, das ✕ neben dem Titel */
+#viewExercise:has(.tab-dict-grid) #centralStageCard.is-coach-guided > .stage-mascot {
+  display: none;
+}
+:root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard .coach-box.is-guided {
+  position: relative;
+  padding-inline-start: 0;
+}
+#viewExercise:has(.tab-dict-grid) #centralStageCard .stage-tutorial-coach {
+  flex: none;
+}
+:root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard.is-coach-scaffold:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+  width: 42px;
+  height: 42px;
+}
+@media (orientation: portrait) and (max-height: 739px), (orientation: landscape) and (max-height: 540px) {
+  #viewExercise:has(.tab-dict-grid) #centralStageCard:is(.is-coach-guided, .is-coach-scaffold) {
+    gap: 3px;
+    padding: 4px 8px;
+  }
+  #viewExercise:has(.tab-dict-grid) #centralStageCard.is-coach-scaffold > .stage-mascot,
+  #viewExercise:has(.tab-dict-grid) #centralStageCard :is(.coach-head, .scaffold-bar) .coach-badge {
+    display: none;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard.is-coach-scaffold .stage-main {
+    margin: 0;
+    padding-inline: 0;
+  }
+  #viewExercise:has(.tab-dict-grid) #centralStageCard:is(.is-coach-guided, .is-coach-scaffold) .stage-tab-sheet {
+    min-height: 56px;
+  }
+  #viewExercise:has(.tab-dict-grid) .coach-box.is-guided {
+    gap: 3px;
+  }
+  #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-head {
+    position: absolute;
+    top: -2px;
+    inset-inline-end: 0;
+  }
+  #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-close-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 0.66rem;
+  }
+  #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-title {
+    padding-inline-end: 1.6rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  #viewExercise:has(.tab-dict-grid) .scaffold-bar {
+    margin: 0;
+    padding: 3px 6px;
+  }
+  #viewExercise:has(.tab-dict-grid) .scaffold-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "text btns";
+  }
+  /* Offener Tipp ersetzt Hinweis und Bühnentext, damit der Tab stehen bleibt */
+  #viewExercise:has(.tab-dict-grid) #centralStageCard:has(.scaffold-tip-line) .stage-main,
+  #viewExercise:has(.tab-dict-grid) .scaffold-bar:has(.scaffold-tip-line) .scaffold-text {
+    display: none;
+  }
+  #viewExercise:has(.tab-dict-grid) .scaffold-bar:has(.scaffold-tip-line) {
+    flex-direction: row-reverse;
+    align-items: center;
+  }
+  #viewExercise:has(.tab-dict-grid) .scaffold-tip-line {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (orientation: portrait) and (max-height: 700px), (orientation: landscape) and (max-height: 310px) {
+  #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-text {
+    display: none;
+  }
+}
+@media (orientation: portrait) and (max-height: 660px) {
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard:is(.is-coach-guided, .is-coach-scaffold) {
+    grid-template-rows: minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard.is-coach-scaffold .stage-main {
+    grid-area: 1 / 1;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard .stage-tutorial-coach {
+    position: static;
+    grid-area: 2 / 1;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-bar {
+    background: transparent;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-bar:is(.is-aha, .is-graduated),
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-row > .scaffold-text {
+    display: none;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-row {
+    grid-template-columns: auto;
+    grid-template-areas: "btns";
+    justify-content: center;
+  }
+  /* Der Tipp liegt über dem Tab, bis er wieder zugeklappt wird */
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-tip-line {
+    position: absolute;
+    z-index: 5;
+    inset-block: 4px;
+    inset-inline: 92px 6px;
+    display: grid;
+    align-content: center;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard.is-coach-guided {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard.is-coach-guided .stage-tutorial-coach {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) .coach-box.is-guided .coach-actions {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) .coach-box.is-guided .coach-btn {
+    padding-inline: 0.42rem;
+    white-space: normal;
+  }
+  #viewExercise.fit-4:has(.tab-dict-grid) .coach-box.is-guided .coach-btn-lbl,
+  #viewExercise.fit-4:has(.tab-dict-grid) .coach-box.is-guided .coach-tap-hint {
+    display: none;
+  }
+}
+
+/* ==========================================
+   GLAS-KNÖPFE, REGLER & SCHALTER
+   ==========================================
+   Gleiche Fläche wie die Kapsel unten (--capsule-*). Ohne Weichzeichner, denn unter Kopfzeile und Fensterköpfen läuft
+   kein Inhalt durch. Beim Drücken gibt die Oberfläche leicht nach. */
+:root {
+  --glass-spring: cubic-bezier(0.2, 0.8, 0.24, 1);
+  --glass-shadow: 0 2px 8px rgba(20, 22, 34, 0.12);
+  --glass-knob: linear-gradient(165deg, #fcfffc 27%, #e2eee8);
+  --glass-grip: linear-gradient(rgba(27, 67, 62, 0.4), rgba(27, 67, 62, 0.33));
+  --glass-slider: var(--glass-grip) calc(50% - 3px) center / 1px 5px no-repeat,
+    var(--glass-grip) center / 1px 10px no-repeat, var(--glass-grip) calc(50% + 3px) center / 1px 6px no-repeat,
+    var(--glass-knob);
+  --glass-knob-rim: rgba(20, 22, 34, 0.20);
+}
+
+:root[data-appearance="dark"] {
+  --glass-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
+  --glass-knob: linear-gradient(165deg, #d2e8e0 27%, #a6c4bb);
+  --glass-knob-rim: rgba(255, 255, 255, 0.36);
+}
+
+/* ---------- Knöpfe in Kopfzeile und Fensterköpfen, Zurück-Knöpfe ---------- */
+.top-bar :is(.back-btn, .icon-btn),
+:is(#settingsBackdrop, .modal-backdrop) .modal-close-btn,
+#settingsBackdrop .settings-sub-back,
+.btn-tool.welcome-back-btn,
+.btn-tool.about-legal-back-btn {
+  background: var(--capsule-bg);
+  color: var(--raccoon-dark);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
+  transition: transform 280ms var(--glass-spring), box-shadow 260ms ease, filter 260ms ease;
+}
+
+#settingsBackdrop .settings-sub-back {
+  padding: 0.36rem 0.8rem 0.36rem 0.5rem;
+}
+
+[dir="rtl"] #settingsBackdrop .settings-sub-back {
+  padding: 0.36rem 0.5rem 0.36rem 0.8rem;
+}
+
+.top-bar :is(.back-btn, .icon-btn):active,
+:is(#settingsBackdrop, .modal-backdrop) .modal-close-btn:active,
+#settingsBackdrop .settings-sub-back:active,
+.btn-tool.welcome-back-btn:active,
+.btn-tool.about-legal-back-btn:active {
+  transform: scale(0.965);
+  box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 0 6px var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--capsule-shadow);
+  transition-duration: 130ms;
+}
+
+:is(#settingsBackdrop .settings-sub-back, .btn-tool.welcome-back-btn, .btn-tool.about-legal-back-btn):active {
+  transform: scale(0.985);
+}
+
+/* Geöffnetes Fenster am Knopf (z. B. Fortschritt verwalten) */
+.top-bar .icon-btn[aria-expanded="true"] {
+  background: var(--sage);
+}
+
+/* ---------- Regler: schmale Spur, satinierter Griff mit drei kurzen Linien ----------
+   Füllstand --range-fill (0…1) und .is-dragging setzt js/glass-controls.js. Außen bleibt die gewohnte Höhe von 16 px,
+   der Rest ist Tippfläche (negativer Rand). */
+input[type="range"]:not(.cp-range) {
+  --range-knob-w: 28px;
+  --range-dir: to right;
+  --range-stop: calc(var(--range-knob-w) / 2 + var(--range-fill, 0) * (100% - var(--range-knob-w)));
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  margin-block: -6px !important;
+  padding: 0;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+[dir="rtl"] input[type="range"]:not(.cp-range) {
+  --range-dir: to left;
+}
+
+[dir="ltr"] input[type="range"]:not(.cp-range) {
+  --range-dir: to right;
+}
+
+input[type="range"]:not(.cp-range)::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(128, 132, 146, 0.32);
+  background: linear-gradient(var(--range-dir), var(--range-accent, var(--sage-strong)) var(--range-stop), var(--range-rest, rgba(128, 132, 146, 0.32)) var(--range-stop));
+}
+
+input[type="range"]:not(.cp-range)::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(var(--range-dir), var(--range-accent, var(--sage-strong)) var(--range-stop), var(--range-rest, rgba(128, 132, 146, 0.32)) var(--range-stop));
+}
+
+input[type="range"]:not(.cp-range)::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--range-knob-w);
+  height: 20px;
+  margin-top: -7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass-slider);
+  box-shadow: 0 0 0 1px var(--glass-knob-rim), var(--glass-relief);
+  transition: transform 280ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
+}
+
+input[type="range"]:not(.cp-range)::-moz-range-thumb {
+  width: var(--range-knob-w);
+  height: 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass-slider);
+  box-shadow: 0 0 0 1px var(--glass-knob-rim), var(--glass-relief);
+  transition: transform 280ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
+}
+
+input[type="range"]:is(:active, .is-dragging):not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.09);
+  box-shadow: var(--glass-relief), 0 3px 8px rgba(0, 0, 0, 0.2);
+  transition-duration: 160ms;
+}
+
+input[type="range"]:is(:active, .is-dragging):not(:disabled)::-moz-range-thumb {
+  transform: scale(1.09);
+  box-shadow: var(--glass-relief), 0 3px 8px rgba(0, 0, 0, 0.2);
+  transition-duration: 160ms;
+}
+
+input[type="range"]:disabled {
+  cursor: default;
+}
+
+/* Stereo-Position: Mitte ist der Nullpunkt, daher keine Füllung von links */
+input[type="range"].ss-pan-slider {
+  --range-accent: rgba(128, 132, 146, 0.32);
+  height: 30px;
+  margin-block: 0 !important;
+}
+
+/* Metronom & Bordun: außen 22 px hoch */
+input[type="range"].metro-mix-slider {
+  margin-block: -3px !important;
+}
+
+/* Farbdesigner: runder Knopf auf der Farbspur, die Linse zeigt beim Ziehen die Farbe darunter */
+.cp-range::-webkit-slider-thumb {
+  transition: transform 280ms var(--glass-spring), background-color 240ms ease;
+}
+
+.cp-range::-moz-range-thumb {
+  transition: transform 280ms var(--glass-spring), background-color 240ms ease;
+}
+
+/* Schalter: Die 20-px-Kugel und der Weg (auch RTL) kommen aus account-categories-hubs.css. */
+.account-switch {
+  box-shadow: inset 0 1px 3px rgba(12, 21, 31, 0.18), inset 0 -1px 0 var(--capsule-rim);
+}
+
+.account-switch::after {
+  background: var(--glass-knob);
+  box-shadow: var(--glass-relief);
+  transition: transform 280ms var(--glass-spring), box-shadow 180ms ease;
+}
+
+.account-switch[aria-checked="true"]::after {
+  background: linear-gradient(#fff, #e3f2eb);
+}
+
+:root[data-appearance="dark"] .account-switch[aria-checked="true"] {
+  background: var(--sage);
+  background: color-mix(in srgb, var(--sage) 55%, var(--sage-strong));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-bar :is(.back-btn, .icon-btn),
+  :is(#settingsBackdrop, .modal-backdrop) .modal-close-btn,
+  #settingsBackdrop .settings-sub-back,
+  .btn-tool.welcome-back-btn,
+  .btn-tool.about-legal-back-btn,
+  .account-switch::after {
+    transition: none !important;
+  }
+  :is(.top-bar :is(.back-btn, .icon-btn), :is(#settingsBackdrop, .modal-backdrop) .modal-close-btn, #settingsBackdrop .settings-sub-back, .btn-tool.welcome-back-btn, .btn-tool.about-legal-back-btn):active {
+    transform: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    transition: none !important;
+  }
+  input[type="range"]::-moz-range-thumb {
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   KOPFZEILE: INHALT LÄUFT WEICH AUS
+   ==========================================
+   Scrollende Ansichten reichen bis unter die Kopfzeile und blenden dort aus, wie unten an der Kapsel. Maske statt
+   Farbverlauf, damit Raster, Ziegel und Sterne der Themes durchgehen. --head-h (Kopfzeile samt Abstand), .has-head-fade
+   und .is-scrolled setzt js/glass-controls.js. Ohne sie bleibt die harte Kante. Übungen und Einsingen scrollen nicht
+   und behalten ihre Lage. */
+@property --head-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.app-shell.has-head-fade .views-stage {
+  margin-top: calc(-2px - var(--head-h));
+  padding-top: calc(2px + var(--head-h));
+}
+
+.app-shell.has-head-fade .view-leaving {
+  top: calc(2px + var(--head-h));
+}
+
+.app-shell.has-head-fade .view-container {
+  margin-top: calc(-1 * var(--head-h));
+  padding-top: calc(var(--head-h) + var(--view-pad-top, 0px));
+  scroll-padding-top: calc(var(--head-h) + 0.5rem);
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--head-h) - var(--head-fade) * 0.4), rgba(0, 0, 0, 0.28) calc(var(--head-h) + var(--head-fade) * 0.3), #000 calc(var(--head-h) + var(--head-fade) * 1.2));
+  mask-image: linear-gradient(to bottom, transparent calc(var(--head-h) - var(--head-fade) * 0.4), rgba(0, 0, 0, 0.28) calc(var(--head-h) + var(--head-fade) * 0.3), #000 calc(var(--head-h) + var(--head-fade) * 1.2));
+  transition: --head-fade 180ms ease;
+}
+
+/* Ganz oben bleibt der erste Eintrag unberührt, erst beim Scrollen wächst der Auslauf */
+.app-shell.has-head-fade .view-container.is-scrolled {
+  --head-fade: 16px;
+}
+
+:root[data-transparency="reduced"] .app-shell.has-head-fade .view-container.is-scrolled {
+  --head-fade: 0px;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .app-shell.has-head-fade .view-container.is-scrolled {
+    --head-fade: 0px;
+  }
+}
+
+/* ==========================================
+   UMSCHALTER: AUSWAHL ALS GLASPILLE
+   ==========================================
+   Alle Segment-Leisten. Beim Wechsel gleitet die Pille zur neuen Auswahl: js/glass-controls.js legt sie für
+   den Moment als .glass-seg-ghost in den Knopf, überall wo --glass-seg gilt. Analog-Studio behält seine Tastenkappen. Weich gerundete Segmente in einem vertieften Bett. */
+:root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
+  #viewWarmup .warmup-phase-pills, #viewExercise .ss-reveal-compare, :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))),
+  :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs, :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group, #viewTuner .tuner-view-toggle, #viewTuner .tuner-mode-toggle,
+  #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
+  #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
+  #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) {
+  --glass-seg: 1;
+  background: var(--glass-recess);
+  box-shadow: inset 0 1px 3px rgba(8, 15, 24, 0.11), 0 1px 0 var(--border-soft);
+  border-radius: 16px;
+}
+
+:root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
+  #viewWarmup .warmup-phase-pills, #viewExercise .ss-reveal-compare, :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))),
+  :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs, :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group, #viewTuner .tuner-view-toggle, #viewTuner .tuner-mode-toggle,
+  #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
+  #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
+  #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) > button {
+  border-radius: 12px;
+}
+
+:root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
+  #viewWarmup .warmup-phase-pills, #viewExercise .ss-reveal-compare, :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))),
+  :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs, :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group, #viewTuner .tuner-view-toggle, #viewTuner .tuner-mode-toggle,
+  #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
+  #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
+  #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) > button:is(.active, .is-active) {
+  background: var(--glass-choice);
+  box-shadow: var(--glass-relief);
+}
+
+:root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
+  #viewWarmup .warmup-phase-pills, #viewExercise .ss-reveal-compare, :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))),
+  :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs, :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group, #viewTuner .tuner-view-toggle, #viewTuner .tuner-mode-toggle,
+  #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
+  #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
+  #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) > button.is-seg-sliding {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
+.glass-seg-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 12px;
+  background: var(--glass-choice);
+  box-shadow: var(--glass-relief);
+  pointer-events: none;
+}
+
+/* ==========================================
+   SUCHFELDER: GLASPILLE MIT LUPE
+   ==========================================
+   Wissen und Notationsseite sehen gleich aus. Rand nach innen,
+   weil die Ansicht seitlich abschneidet. Neue Suchfelder hier ergänzen, Lupe und × aus .knowledge-search-*. */
+.nts-search-wrap {
+  position: relative;
+}
+
+:is(#viewKnowledge, #viewKnowledgeDetail) .knowledge-search-icon {
+  inset-inline-start: 1rem;
+  z-index: 1;
+  color: var(--raccoon-mid);
+}
+
+#viewKnowledge .knowledge-search-input,
+#viewKnowledgeDetail .nts-search-input {
+  border: 0;
+  border-radius: 999px;
+  background: var(--capsule-bg);
+  box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
+  padding: 0.7rem 2.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: transform 280ms var(--glass-spring), box-shadow 200ms ease;
+}
+
+:is(#viewKnowledge .knowledge-search-input, #viewKnowledgeDetail .nts-search-input)::placeholder {
+  color: var(--raccoon-mid);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+:is(#viewKnowledge .knowledge-search-input, #viewKnowledgeDetail .nts-search-input)::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#viewKnowledge .knowledge-search-input:active,
+#viewKnowledgeDetail .nts-search-input:active {
+  transform: scale(1.015);
+  transition-duration: 130ms;
+}
+
+#viewKnowledge .knowledge-search-input:focus,
+#viewKnowledgeDetail .nts-search-input:focus {
+  box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 0 0 2px var(--sage-strong), var(--glass-shadow);
+}
+
+:is(#viewKnowledge, #viewKnowledgeDetail) .knowledge-search-clear {
+  inset-inline-end: 0.5rem;
+  width: 28px;
+  height: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#viewKnowledge .knowledge-search-input, #viewKnowledgeDetail .nts-search-input),
+  :is(#viewKnowledge .knowledge-search-input, #viewKnowledgeDetail .nts-search-input):active {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================
+   AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+   ==========================================
+   Eigenständiger Abschnitt: Ohne ihn gilt wieder die deckende Fläche aus css/exercise-stage.css. Dichter als die Kapsel,
+   weil Text darauf steht. Der Mitsing-Hinweis ist kein Menü und bleibt deckend. */
+:root {
+  --menu-glass: var(--surface-white);
+}
+
+#exerciseModuleCard > .module-inline-popover:not(.sing-along-hint),
+#viewWarmup > .warmup-header-card .module-inline-popover {
+  background: var(--menu-glass);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), 0 14px 34px rgba(20, 22, 34, 0.22);
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-transparency="reduced"]) {
+    --menu-glass:
+      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.48), transparent 55%),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 88%, var(--sage)) 78%, transparent);
+  }
+
+  :root[data-appearance="dark"]:not([data-transparency="reduced"]) {
+    --menu-glass:
+      radial-gradient(ellipse at 12% 0%, rgba(211, 235, 255, 0.09), transparent 55%),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 88%, var(--sage)) 78%, transparent);
+  }
+
+  :root:not([data-transparency="reduced"]) #exerciseModuleCard > .module-inline-popover:not(.sing-along-hint),
+  :root:not([data-transparency="reduced"]) #viewWarmup > .warmup-header-card .module-inline-popover {
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    :root {
+      --menu-glass: var(--surface-white) !important;
+    }
+    #exerciseModuleCard > .module-inline-popover,
+    #viewWarmup > .warmup-header-card .module-inline-popover {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
   }
 }

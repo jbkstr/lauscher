@@ -30,9 +30,9 @@ for (const file of files) {
 
 const references = [
   "Physics", "Rhythm", "Vocals", "Modes", "Keys", "SingAndPlay", "CircleOfFifths",
-  "Notation", "Arranging", "Chords", "Production", "Melody", "Counterpoint", "Intonation"
+  "Notation", "Arranging", "Chords", "Production", "Melody", "Counterpoint", "Intonation", "Tablature"
 ];
-for (const lang of ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+for (const lang of ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]) {
   app.getAppLanguage = () => lang;
   const pages = rendered[lang] = {};
   for (const article of app.getLocalizedKnowledgeArticles()) pages[article.id] = article.render();

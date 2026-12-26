@@ -32,10 +32,16 @@ const _pwaUpdateState = {
 function canApplyPwaUpdateNow() {
   if (isHearingComparisonActive()) return false;
   if (typeof isMusicalEncorePlaying === "function" && isMusicalEncorePlaying()) return false;
+  if (typeof isClosingMusicActive === "function" && isClosingMusicActive()) return false;
   if (typeof isListeningPauseActive === "function" && isListeningPauseActive()) return false;
+  if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return false;
+  if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) return false;
+  if (typeof _openMixMenuId !== "undefined" && _openMixMenuId) return false;
+  if (typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey) return false;
   if (typeof state !== "undefined" && state) {
     if (state.currentView && state.currentView !== "home") return false;
     if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
+    if (state.listenOnly?.active) return false;
     if (state.isPlaying || state.currentExercise?.pulseSession || state.metronome?.running) return false;
   }
   if (typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting)) return false;
@@ -45,6 +51,8 @@ function canApplyPwaUpdateNow() {
   if (typeof document !== "undefined") {
     const onboarding = document.getElementById("welcomeOnboarding");
     if (onboarding && !onboarding.classList.contains("hidden")) return false;
+    const toast = document.getElementById("appToast");
+    if (toast && toast.classList.contains("is-visible") && toast.classList.contains("has-action")) return false;
     if (typeof document.querySelector === "function" && document.querySelector(".modal-backdrop:not(.modal-hidden)")) {
       return false;
     }
@@ -99,21 +107,29 @@ function showPendingPwaUpdatedNotice() {
           fr: "Mis à jour vers la version {ver}.",
           es: "Actualizado a la versión {ver}.",
           it: "Aggiornato alla versione {ver}.",
+          nl: "Bijgewerkt naar versie {ver}.",
+          no: "Oppdatert til versjon {ver}.",
           pl: "Zaktualizowano do wersji {ver}.",
           tr: "{ver} sürümüne güncellendi.",
           uk: "Оновлено до версії {ver}.",
           ur: "ورژن {ver} پر اپ ڈیٹ ہو گیا۔",
-          ar: "تم التحديث إلى الإصدار {ver}."
+          ar: "تم التحديث إلى الإصدار {ver}.",
+          sv: "Uppdaterad till version {ver}.",
+          el: "Έγινε ενημέρωση στην έκδοση {ver}."
         })
       : tr("Neue Version geladen.", "Updated to the latest version.", {
           fr: "Nouvelle version chargée.",
           es: "Nueva versión cargada.",
           it: "Nuova versione caricata.",
+          nl: "Nieuwe versie geladen.",
+          no: "Ny versjon lastet inn.",
           pl: "Załadowano nową wersję.",
           tr: "Yeni sürüm yüklendi.",
           uk: "Завантажено нову версію.",
           ur: "نیا ورژن لوڈ ہو گیا۔",
-          ar: "تم تحميل الإصدار الجديد."
+          ar: "تم تحميل الإصدار الجديد.",
+          sv: "Ny version laddad.",
+          el: "Φορτώθηκε η νέα έκδοση."
         });
     showAppToast(msg, "success", 3600);
   }, 700);
@@ -188,6 +204,19 @@ function initPwaServiceWorker() {
       });
 
       reg.update().catch(() => {});
+
+      // Aktives Wissenspaket & Rechtstexte nach SW-Aktivierung im Runtime-Cache sichern, damit auch
+      // schon nach dem allerersten Online-Besuch der komplette Wissens-Hub offline bereitsteht.
+      if (navigator.serviceWorker.ready && typeof navigator.serviceWorker.ready.then === "function") {
+        navigator.serviceWorker.ready.then((readyReg) => {
+          const worker = readyReg?.active;
+          if (!worker || typeof worker.postMessage !== "function") return;
+          const lang = typeof state !== "undefined" && state?.settings?.language ? state.settings.language : "de";
+          const urls = ["./knowledge/dist/knowledge-de.js", "./legal.js"];
+          if (lang && lang !== "de") urls.push(`./knowledge/dist/knowledge-${lang}.js`);
+          try { worker.postMessage({ type: "WARM_RUNTIME", urls }); } catch (_) {}
+        }).catch(() => {});
+      }
     }).catch(() => {});
   };
   if (document.readyState === "complete") {
@@ -233,13 +262,84 @@ function initKeyboardFocusVisibility() {
   vv.addEventListener("resize", ensureFieldVisible);
 }
 
+// iOS Safari / WKWebView Audio-Unlock: aktiv bleiben bis AudioContext wirklich "running"
+// und AudioSession entsperrt sind (touchstart/pointerdown allein genügen auf iOS oft nicht).
+const AUDIO_UNLOCK_EVENTS = ["pointerdown", "touchstart", "touchend", "click", "keydown"];
+let audioUnlockListenersBound = false;
+
+function disarmAudioUnlockListeners() {
+  if (!audioUnlockListenersBound) return;
+  audioUnlockListenersBound = false;
+  AUDIO_UNLOCK_EVENTS.forEach((evt) => {
+    document.removeEventListener?.(evt, onAudioUnlockGesture, true);
+  });
+}
+
+function onAudioUnlockGesture() {
+  unlockWebAudioSync();
+  if (typeof audioEngine?.preload === "function" && !audioEngine.preparePromise) {
+    Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
+  }
+  if (typeof audioEngine?.isAudioUnlocked === "function" && audioEngine.isAudioUnlocked()) {
+    disarmAudioUnlockListeners();
+  }
+}
+
+function armAudioUnlockListeners() {
+  if (audioUnlockListenersBound) return;
+  audioUnlockListenersBound = true;
+  AUDIO_UNLOCK_EVENTS.forEach((evt) => {
+    document.addEventListener(evt, onAudioUnlockGesture, true);
+  });
+}
+
+/**
+ * Reagiert auf AudioContext-Zustandswechsel ("interrupted" / "suspended"), z. B. durch Siri,
+ * Wecker, CallKit-Anrufbanner oder Bluetooth-Wechsel bei sichtbarer Seite. Bei "interrupted"
+ * werden laufende Dauer- und Mikrofon-Sitzungen sauber gestoppt, damit die UI nicht „aktiv aber
+ * stumm/taub“ hängen bleibt.
+ */
+function handleAudioSessionInterrupted(ctxState) {
+  if (ctxState === "interrupted") {
+    if (typeof stopAllAudioSessionsForBackground === "function") {
+      stopAllAudioSessionsForBackground({ reason: "interrupted" });
+    } else {
+      interruptHearingComparison();
+      if (typeof stopMusicalEncore === "function") stopMusicalEncore();
+      stopClosingMusic()?.();
+      interruptListeningPause();
+      cancelExerciseHaptics();
+      stopPlayback();
+      if (typeof stopMetronome === "function") stopMetronome();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+      if (typeof pauseWarmupSession === "function") pauseWarmupSession({ keepPlayback: false });
+      if (typeof stopTunerSession === "function") stopTunerSession();
+      if (typeof stopDroneSession === "function") stopDroneSession();
+      if (typeof stopSingMatchCapture === "function") stopSingMatchCapture();
+      if (state.listenOnly?.active && typeof setListenOnlyMode === "function") setListenOnlyMode(false);
+    }
+  } else {
+    interruptHearingComparison();
+    if (typeof stopMusicalEncore === "function") stopMusicalEncore();
+  }
+  if (document.visibilityState === "visible") armAudioUnlockListeners();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // Gemerkten Übungsstand (Übung, Stufen, Optionen) übernehmen – erst hier sind alle Kataloge geladen
   applyPracticeProgressToSettings();
   initExerciseFitObserver();
   initAnswerFeedbackAnnouncer();
+  if (typeof initGlassRanges === "function") {
+    initGlassRanges();
+    initGlassRangeDragging();
+    initCapsuleLens();
+    initHeadFade();
+    initGlassSegments();
+  }
   if (typeof initStageStickerControls === "function") {
     initStageStickerControls();
+    initTransparencyControls();
   }
   if (typeof initTempoDisplayControls === "function") {
     initTempoDisplayControls();
@@ -250,14 +350,11 @@ document.addEventListener("DOMContentLoaded", () => {
   bindGlobalPointerInputTracker();
   hydrateMascotStaticSlots();
   startMascotAmbientRotation();
-  // Scharfe HD-Posen für große Maskottchen (Startseite, Konto, Fenster) im Hintergrund nachladen
-  loadMascotHdBundle();
   if (typeof applyStaticDomLanguage === "function") {
     applyStaticDomLanguage(state.settings.language);
   }
-  // Wissenstexte der aktiven Sprache (außer DE/EN) nachladen; bis dahin gilt der englische Fallback
+  // Sprachpaket (außer DE/EN) sofort laden; Wissens- und HD-Maskottchen-Bundles erst nach dem Start (window.load)
   requestI18nLanguage(state.settings.language);
-  requestKnowledgeLanguage(state.settings.language);
   syncLanguageControls(state.settings.language);
   // Kopfzeilen-Titel steht statisch in index.html – beim Start passend zur Ansicht & Sprache setzen.
   state.updateHeaderSubtext();
@@ -265,9 +362,10 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProfileAccountView();
   populateMixCreatorControls();
 
-  pickRandomQuote();
   state.updateQuickStartLabel();
-  renderKnowledgeHub();
+  if (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded()) {
+    renderKnowledgeHub();
+  }
   // Start-Aufgabe nur vorbereiten, nicht speichern (sonst wird beim Erststart der Willkommens-Assistent übersprungen)
   runWithoutProfilePersist(() => generateExercise());
 
@@ -334,9 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("customThemeLoadTemplateBtn")?.addEventListener("click", () => {
-    const sel = document.getElementById("customThemeTemplateSelect");
-    const tplKey = sel?.value || "waldlichtung-light";
-    state.customThemeEditor.colors = getThemeEditorTemplateColors(tplKey);
+    state.customThemeEditor.colors = getThemeEditorTemplateColors(getSelectedCustomThemeTemplateKey());
     if (state.customThemeEditor.activeRole) {
       const activeRgba = parseCssColorToRgba(state.customThemeEditor.colors[state.customThemeEditor.activeRole]);
       state.customThemeEditor.pickerHsv = rgbToHsv(activeRgba);
@@ -557,11 +653,7 @@ document.addEventListener("DOMContentLoaded", () => {
     performFullAppReset();
   });
 
-  const triggerHeroQuoteRefresh = () => {
-    pickRandomQuote();
-    const tapMood = Math.random() < 0.25 ? "happy" : "idle";
-    rotateMascotSlot("heroMascotSvg", tapMood, { slot: "hero", forceRotate: true });
-  };
+  const triggerHeroQuoteRefresh = () => state.updateQuickStartLabel({ nextQuote: true });
   document.getElementById("heroMascotBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
   document.getElementById("refreshQuoteBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
 
@@ -636,16 +728,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Weiterüben-Zeile in der Hero-Karte der Startseite
   document.getElementById("quickStartBtn")?.addEventListener("click", () => {
+    if (launchHomeFirstPathStep()) return;
     state.exerciseReturnView = "home";
     switchView("exercise");
   });
 
   // Transport-Steuerung in der Übung
   initSuccessEcho();
+  initTabEar();
   initStageMoments();
   syncAnswerSoundToggleUI();
   document.getElementById("answerSoundToggleBtn")?.addEventListener("click", () => {
-    if (state.exam?.active || !isNotationStaffMode(state.currentExercise?.type)) return;
+    if (state.exam?.active || !hasAnswerSoundToggle(state.currentExercise?.type)) return;
     setPlayCorrectAnswerAudioPreference(!(state.settings.playCorrectAnswerAudio !== false));
   });
   document.getElementById("listenOnlyBtn")?.addEventListener("click", () => {
@@ -712,6 +806,30 @@ document.addEventListener("DOMContentLoaded", () => {
       skipJazzPhrase();
       return;
     }
+    if (state.currentExercise?.type === "tab-read") {
+      skipTabRead();
+      return;
+    }
+    if (state.currentExercise?.type === "tab-ear") {
+      skipTabEar();
+      return;
+    }
+    if (state.currentExercise?.type === "tab-symbols") {
+      skipTabSymbols();
+      return;
+    }
+    if (state.currentExercise?.type === "tab-chords") {
+      skipTabChords();
+      return;
+    }
+    if (state.currentExercise?.type === "tab-place") {
+      skipTabPlace();
+      return;
+    }
+    if (state.currentExercise?.type === "tab-dictation") {
+      skipTabDictation();
+      return;
+    }
     if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
       skipCadenceDictation();
       return;
@@ -728,6 +846,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof noteDailyRoundSkipped === "function") noteDailyRoundSkipped(state.currentExercise);
     if (typeof notePracticeMixSkipped === "function") notePracticeMixSkipped(state.currentExercise);
     generateExercise();
+    // Bliebe der Fokus auf „Weiter“, übersprünge die nächste Leertaste die neue Runde
+    if (state.settings.mode === "rhythm-tap" && document.activeElement?.id === "skipBtn") {
+      document.getElementById("rhythmTapPadBtn")?.focus({ preventScroll: true });
+    }
     if (state.settings.mode === "solfege" || state.settings.mode === "melody" || state.settings.mode === "rhythm-dictation" || isSingMatchMode(state.settings.mode)) {
       playSequence();
     }
@@ -747,6 +869,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const ex = state.currentExercise;
       if (ex.level === 1) playJazzPhrase(ex, { isolated: true });
       else playJazzPhrase(ex, { barIndex: ex.activeBar });
+      return;
+    }
+    if (state.currentExercise?.type === "tab-ear") {
+      playTabEarButton(state.currentExercise, true);
+      return;
+    }
+    if (state.currentExercise?.type === "tab-chords") {
+      playTabChordsButton(state.currentExercise, true);
+      return;
+    }
+    if (state.currentExercise?.type === "tab-symbols") {
+      playTabSymbolsButton(state.currentExercise, true);
       return;
     }
     if (state.settings.mode === "voice-listening" && state.currentExercise?.type === "voice-listening") {
@@ -826,8 +960,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Tonart-Button links neben Tonika (spielt in Solfège den Tonika-Dreiklang der aktuellen Tonart an)
   document.getElementById("solfegeKeyBtn")?.addEventListener("click", async () => {
-    await ensureAudioReady();
     const ex = state.currentExercise;
+    if (!(await ensureAudioReadyFor({ view: "exercise", exercise: ex }))) return;
     const rootMidi = ex?.rootMidi || HARMONIC_DATA.roots[state.currentKey].midi;
     const tonicKey = ex?.tonality === "minor" ? "i" : "I";
     const tonicNotes = buildChordNotes(rootMidi, HARMONIC_DATA.degrees[tonicKey]);
@@ -894,7 +1028,7 @@ document.addEventListener("DOMContentLoaded", () => {
       playCadenceDictationTonic(ex);
       return;
     }
-    await ensureAudioReady();
+    if (!(await ensureAudioReadyFor({ view: "exercise", exercise: ex }))) return;
 
     if (mode === "rhythm-tap") {
       if (ex?.blind) return;
@@ -931,7 +1065,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (isNotationMode(mode)) return;
+    if (startsExerciseSilently(mode)) return;
 
     if (mode.startsWith("rhythm-")) {
       const beatMs = 60000 / (state.activeBpm || 90);
@@ -956,43 +1090,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Master-Lautstärke & Mute (oben im Lautstärke-Modal)
+  // Master-Lautstärke & Mute (im Mixer-Modal und oben in den App-Einstellungen synchron)
   const volSlider = document.getElementById("masterVolSlider");
-  const volVal = document.getElementById("masterVolVal");
   const muteBtn = document.getElementById("masterMuteToggle");
-
-  const syncMasterVolumeControls = () => {
-    if (volSlider) volSlider.value = String(state.master.volume);
-    renderVolumePercent(volSlider, volVal, state.master.volume);
-    if (muteBtn) {
-      muteBtn.textContent = state.master.muted ? tr("Stumm", "Muted") : tr("An", "On");
-      muteBtn.title = state.master.muted ? tr("Ton einschalten", "Unmute Audio") : tr("Stummschalten", "Mute Audio");
-      muteBtn.classList.toggle("muted", Boolean(state.master.muted));
-    }
-  };
+  const settingsVolSlider = document.getElementById("settingsMasterVolSlider");
+  const settingsMuteBtn = document.getElementById("settingsMasterMuteToggle");
   syncMasterVolumeControls();
 
-  volSlider?.addEventListener("input", async (e) => {
+  const onMasterVolInput = async (e) => {
     state.master.volume = parseFloat(e.target.value);
     if (state.master.volume > 0 && state.master.muted) {
       state.master.muted = false;
-      muteBtn.textContent = tr("An", "On");
-      muteBtn.title = tr("Stummschalten", "Mute Audio");
-      muteBtn.classList.remove("muted");
     }
-    renderVolumePercent(volSlider, volVal, state.master.volume);
+    syncMasterVolumeControls();
     await ensureAudioReady();
     audioEngine.setMasterVolume(state.master.volume, state.master.muted);
-  });
+  };
+  volSlider?.addEventListener("input", onMasterVolInput);
+  settingsVolSlider?.addEventListener("input", onMasterVolInput);
 
-  muteBtn?.addEventListener("click", async () => {
+  const onMasterMuteClick = async () => {
     state.master.muted = !state.master.muted;
-    muteBtn.textContent = state.master.muted ? tr("Stumm", "Muted") : tr("An", "On");
-    muteBtn.title = state.master.muted ? tr("Ton einschalten", "Unmute Audio") : tr("Stummschalten", "Mute Audio");
-    muteBtn.classList.toggle("muted", state.master.muted);
+    syncMasterVolumeControls();
     await ensureAudioReady();
     audioEngine.setMasterVolume(state.master.volume, state.master.muted);
-  });
+  };
+  muteBtn?.addEventListener("click", onMasterMuteClick);
+  settingsMuteBtn?.addEventListener("click", onMasterMuteClick);
 
   // Modals öffnen & schließen
   const mixerModal = document.getElementById("mixerBackdrop");
@@ -1006,9 +1130,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initHomeworkControls === "function") initHomeworkControls();
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
   if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();
+  if (typeof initCrossTabProfileSync === "function") initCrossTabProfileSync();
 
-  document.getElementById("openAboutFromSettingsBtn")?.addEventListener("click", () => {
+  document.getElementById("openAboutBtn")?.addEventListener("click", () => {
     openAboutModal();
+  });
+  document.querySelectorAll("[data-welcome-legal]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      openAboutModal(btn.dataset.welcomeLegal);
+    });
   });
   document.getElementById("closeAboutBtn")?.addEventListener("click", () => closeActiveModal());
   document.querySelectorAll("[data-about-action]").forEach(btn => {
@@ -1026,19 +1156,13 @@ document.addEventListener("DOMContentLoaded", () => {
     copyContactAddressToClipboard();
   });
 
-  document.getElementById("openMixerBtn")?.addEventListener("click", () => {
-    if (getOpenModalName() === "mixer") return;
-    syncMasterVolumeControls();
-    setModalVisibility("mixer");
-    pushAppHistory("mixer");
+  document.getElementById("settingsOpenMixerBtn")?.addEventListener("click", () => {
+    openMixerModal();
   });
   document.getElementById("closeMixerBtn")?.addEventListener("click", () => closeActiveModal());
 
   document.getElementById("openSettingsBtn")?.addEventListener("click", () => {
-    if (getOpenModalName() === "settings") return;
-    if (typeof closeSettingsSubView === "function") closeSettingsSubView();
-    setModalVisibility("settings");
-    pushAppHistory("settings");
+    openSettingsModal();
   });
   document.getElementById("closeSettingsBtn")?.addEventListener("click", () => closeActiveModal());
   document.getElementById("settingsSubBackBtn")?.addEventListener("click", () => {
@@ -1468,8 +1592,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Diagnose-Werkzeuge bei Fehlern
   document.getElementById("btnDiagBass")?.addEventListener("click", async () => {
     if (!state.wrongAnswerData) return;
-    await ensureAudioReady();
     const ex = state.currentExercise;
+    if (!(await ensureAudioReadyFor({ view: "exercise", exercise: ex, requireWrongAnswer: true }))) return;
     if (ex.type === "cadence") {
       audioEngine.playStep([], 1.2, state.wrongAnswerData.target.bass, "cadence");
     } else if (ex.type === "cadence-ending") {
@@ -1561,36 +1685,51 @@ document.addEventListener("DOMContentLoaded", () => {
   const initDroneMix = getActiveDroneMixSettings();
   audioEngine?.setPianoSoundProfile?.(initPianoPrefs.character, initPianoPrefs.instruments, initPianoPrefs.tone);
   audioEngine?.setDroneIntervalMix?.(initDroneMix.pad, initDroneMix.tone);
-  if (typeof audioEngine?.preload === "function") {
-    Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
-  }
-  // iOS Safari / WKWebView Audio-Unlock: aktiv bleiben bis AudioContext wirklich "running"
-  // und AudioSession entsperrt sind (touchstart/pointerdown allein genügen auf iOS oft nicht).
-  const audioUnlockEvents = ["pointerdown", "touchstart", "touchend", "click", "keydown"];
-  let audioUnlockListenersBound = false;
-  const disarmAudioUnlockListeners = () => {
-    if (!audioUnlockListenersBound) return;
-    audioUnlockListenersBound = false;
-    audioUnlockEvents.forEach((evt) => {
-      document.removeEventListener?.(evt, onAudioUnlockGesture, true);
-    });
-  };
-  const onAudioUnlockGesture = () => {
-    unlockWebAudioSync();
+  // AudioContext + Faltungshall nicht synchron in DOMContentLoaded anlegen (~370 ms Freeze):
+  // Erst direkt nach dem ersten Frame vorbereiten; ein früher Nutzer-Tipp entsperrt weiterhin synchron.
+  const scheduleAudioPreload = () => {
     if (typeof audioEngine?.preload === "function" && !audioEngine.preparePromise) {
       Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
     }
-    if (typeof audioEngine?.isAudioUnlocked === "function" && audioEngine.isAudioUnlocked()) {
-      disarmAudioUnlockListeners();
-    }
   };
-  const armAudioUnlockListeners = () => {
-    if (audioUnlockListenersBound) return;
-    audioUnlockListenersBound = true;
-    audioUnlockEvents.forEach((evt) => {
-      document.addEventListener(evt, onAudioUnlockGesture, true);
-    });
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(() => setTimeout(scheduleAudioPreload, 0));
+  } else {
+    setTimeout(scheduleAudioPreload, 0);
+  }
+  // Nach dem vollständigen Seitenstart (window.load) Wissenspaket der aktiven Sprache sowie HD-Maskottchen
+  // gestaffelt nachladen, damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen.
+  const schedulePostLoadEnhancements = () => {
+    setTimeout(() => {
+      requestKnowledgeLanguage(state.settings.language);
+    }, 0);
+    const startHdMascot = () => {
+      const runHd = () => {
+        if (typeof loadMascotHdBundle === "function") loadMascotHdBundle();
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(runHd, { timeout: 2500 });
+      } else {
+        setTimeout(runHd, 400);
+      }
+    };
+    setTimeout(() => {
+      const wave1 = audioEngine?.wave1SamplesPromise;
+      if (wave1 && typeof wave1.then === "function") {
+        Promise.race([
+          wave1.catch(() => {}),
+          new Promise(resolve => setTimeout(resolve, 2500))
+        ]).then(startHdMascot);
+      } else {
+        startHdMascot();
+      }
+    }, 900);
   };
+  if (document.readyState === "complete") {
+    schedulePostLoadEnhancements();
+  } else {
+    window.addEventListener("load", schedulePostLoadEnhancements, { once: true });
+  }
   armAudioUnlockListeners();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
@@ -1615,23 +1754,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
-  // Unterbrechung bei sichtbarer Seite (Siri, Wecker, Anruf-Banner): Unlock-Listener neu scharf stellen,
+  // Unterbrechung bei sichtbarer Seite (Siri, Wecker, Anruf-Banner): Sitzungen anhalten und Unlock-Listener neu scharf stellen,
   // damit schon der nächste beliebige Tipp die Ausgabe wieder freigibt
   if (audioEngine) {
-    audioEngine.onSessionInterrupted = () => {
-      interruptHearingComparison();
-      stopMusicalEncore();
-      if (document.visibilityState === "visible") armAudioUnlockListeners();
-    };
+    audioEngine.onSessionInterrupted = handleAudioSessionInterrupted;
   }
   initTabSwipeNavigation();
   initCapacitorNativeBridge();
+  cleanupSharedProfileBackups();
   initPwaServiceWorker();
   if (typeof initAchievementsSystem === "function") {
     initAchievementsSystem();
   }
   initHearingComparison();
   if (typeof initPracticeInsights === "function") initPracticeInsights();
+  initPracticeStats();
   if (typeof initCategoryDetailsToggle === "function") initCategoryDetailsToggle();
   if (typeof initDailyRound === "function") initDailyRound();
   if (typeof initLearningPaths === "function") initLearningPaths();
@@ -1868,7 +2005,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       if (tutorialOpen) return;
       const ex = state.currentExercise;
-      if (ex.pulseSession) auralTap(ex);
+      if (ex.pulseSession) auralTap(ex, e);
       else if (!state.isPlaying && !ex.entryResult && !isAuralTapLocked(ex)) playSequence();
       return;
     }
@@ -1883,9 +2020,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const session = state.rhythmTapSession;
     if (session && !session.ended) {
       if (session.phase === "listen") {
-        handleRhythmTapInput();
+        handleRhythmTapInput(null, null, e);
       }
-    } else if (!state.isPlaying && !isSuccessEchoActive()) {
+    } else if (!state.isPlaying && !isSuccessEchoActive() && !isRhythmTapStartLocked()) {
       if (state.exam?.active) {
         if (!state.exam.currentAnswered) triggerExamPlayAction();
       } else {

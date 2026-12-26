@@ -9,6 +9,12 @@ const WELCOME_WIZARD_BASE_STEPS = [
   "welcomeStepFocus"
 ];
 
+// Mit geteilten Einstellungen (#set=…, js/settings-share.js) ersetzt eine Karte die Fragen zu Profil und Schwerpunkt
+const WELCOME_WIZARD_SHARED_STEPS = [
+  "welcomeStepLang",
+  "welcomeStepShared"
+];
+
 const WELCOME_WIZARD_BEGINNER_STEPS = [
   "welcomeStepBeginner1",
   "welcomeStepBeginner2",
@@ -19,17 +25,24 @@ const ALL_WELCOME_WIZARD_STEPS = [
   "welcomeStepLang",
   "welcomeStepProfile",
   "welcomeStepFocus",
+  "welcomeStepShared",
   "welcomeStepBeginner1",
   "welcomeStepBeginner2",
   "welcomeStepBeginner3",
+  "welcomeStepStats",
   "welcomeStepReminder",
   "welcomeStepGreet"
 ];
 
 const _welcomeOnboardingState = {
   currentStep: 0,
+  start: null,                 // Antwort auf „Wie möchtest du anfangen?“: "new", "known" oder noch keine
+  keptFocuses: null,           // Schwerpunkte und Entdecker-Modus der anderen Antwort (chooseWelcomeStart)
+  keptExplorer: false,
+  showAllPaths: false,
   beginnerIntroOptIn: false,
   beginnerPresetApplied: false,
+  shared: null,                // Geteilte Einstellungen aus einem Link: { payload, baseline, undo, fromUrl }
   selecting: false,
   exiting: false,
   stepTimer: null,
@@ -56,10 +69,11 @@ function hasLocalReminderOnboardingStep() {
 }
 
 function getActiveWelcomeWizardSteps() {
-  const steps = [...WELCOME_WIZARD_BASE_STEPS];
+  const steps = [...(_welcomeOnboardingState.shared ? WELCOME_WIZARD_SHARED_STEPS : WELCOME_WIZARD_BASE_STEPS)];
   if (_welcomeOnboardingState.beginnerIntroOptIn) {
     steps.push(...WELCOME_WIZARD_BEGINNER_STEPS);
   }
+  steps.push("welcomeStepStats");
   if (hasLocalReminderOnboardingStep()) {
     steps.push("welcomeStepReminder");
   }
@@ -82,23 +96,30 @@ function clearWelcomeOnboardingTimers() {
   }
 }
 
+/**
+ * Hält den 9-Sekunden-Auto-Advance und die Begrüßungsmusik auf dem letzten Onboarding-Schritt an,
+ * wenn die App in den Hintergrund geht oder Audio unterbrochen wird.
+ */
+function pauseWelcomeOnboardingForBackground() {
+  if (!isWelcomeOnboardingOpen()) return;
+  if (_welcomeOnboardingState.autoTimer) {
+    clearTimeout(_welcomeOnboardingState.autoTimer);
+    _welcomeOnboardingState.autoTimer = null;
+  }
+  const activeSteps = getActiveWelcomeWizardSteps();
+  const activeStepId = activeSteps[_welcomeOnboardingState.currentStep];
+  if (activeStepId === "welcomeStepGreet") {
+    document.getElementById("welcomeAutoFill")?.classList.remove("is-counting");
+    if (typeof fadeOutWelcomeMusic === "function") fadeOutWelcomeMusic();
+  }
+}
+
 function getWelcomeText(key, fallback) {
   const lang = state?.settings?.language || "de";
   return (typeof getStaticI18nText === "function" && getStaticI18nText(key, lang)) || fallback;
 }
 
-function syncWelcomeBeginnerOptInUI() {
-  const optIn = Boolean(_welcomeOnboardingState.beginnerIntroOptIn);
-  const noBtn = document.getElementById("welcomeBeginnerOptInNoBtn");
-  const yesBtn = document.getElementById("welcomeBeginnerOptInYesBtn");
-  if (noBtn) {
-    noBtn.classList.toggle("active", !optIn);
-    noBtn.setAttribute?.("aria-pressed", String(!optIn));
-  }
-  if (yesBtn) {
-    yesBtn.classList.toggle("active", optIn);
-    yesBtn.setAttribute?.("aria-pressed", String(optIn));
-  }
+function syncWelcomeBeginnerUI() {
   const presetBtn = document.getElementById("welcomeApplyBeginnerSetupBtn");
   if (presetBtn) {
     const applied = Boolean(_welcomeOnboardingState.beginnerPresetApplied);
@@ -109,14 +130,45 @@ function syncWelcomeBeginnerOptInUI() {
   }
   const greetBegBtn = document.getElementById("welcomeGreetBeginnerBtn");
   if (greetBegBtn) {
-    greetBegBtn.classList.toggle("hidden", optIn);
+    greetBegBtn.classList.toggle("hidden", _welcomeOnboardingState.beginnerIntroOptIn);
   }
 }
 
 function setWelcomeBeginnerIntroOptIn(enabled) {
   _welcomeOnboardingState.beginnerIntroOptIn = Boolean(enabled);
-  syncWelcomeBeginnerOptInUI();
+  syncWelcomeBeginnerUI();
   renderWelcomeProgress(_welcomeOnboardingState.currentStep);
+}
+
+/**
+ * Antwort auf „Wie möchtest du anfangen?“. Jede Antwort zeigt nur ihre eigenen Fragen. Was die andere gefragt hat, gilt
+ * dann nicht mehr und kommt beim Zurückwechseln wieder. Sonst bliebe eine Wahl in Kraft, die niemand mehr sieht.
+ */
+function chooseWelcomeStart(start) {
+  const wizard = _welcomeOnboardingState;
+  if (start === wizard.start) return;
+  if (start === "new") {
+    wizard.keptFocuses = getResolvedProfileFocuses(state.profile);
+    setWelcomeFocuses(["allround"]);
+    if (wizard.keptExplorer) setExplorerMode(true, { toast: false });
+  } else {
+    wizard.keptExplorer = isExplorerModeEnabled();
+    if (wizard.keptExplorer) setExplorerMode(false, { toast: false });
+    if (wizard.keptFocuses) setWelcomeFocuses(wizard.keptFocuses);
+  }
+  wizard.start = start;
+  wizard.showAllPaths = false;
+  setWelcomeBeginnerIntroOptIn(start === "new");
+  renderWelcomeFocusStep();
+}
+
+function setWelcomeFocuses(focuses) {
+  if (!state.profile) state.profile = createDefaultProfile();
+  state.profile.focuses = [...focuses];
+  state.profile.focus = focuses[0] || "allround";
+  saveUserProfile(state.profile);
+  renderProfileAccountView();
+  renderHomeProfileGreeting();
 }
 
 function applyWelcomeBeginnerPreset() {
@@ -134,7 +186,7 @@ function applyWelcomeBeginnerPreset() {
   renderProfileAccountView();
   renderHomeProfileGreeting();
   state.updateQuickStartLabel?.();
-  syncWelcomeBeginnerOptInUI();
+  syncWelcomeBeginnerUI();
 }
 
 function renderWelcomeProgress(stepIdx = _welcomeOnboardingState.currentStep) {
@@ -158,7 +210,7 @@ function renderWelcomeLanguageList() {
   if (!listEl || typeof document.createElement !== "function") return;
   const codes = typeof getAvailableLanguages === "function"
     ? getAvailableLanguages()
-    : ["de", "en", "es", "fr", "it", "pl", "tr", "uk", "ur", "ar"];
+    : ["de", "en", "es", "fr", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"];
   listEl.innerHTML = "";
   codes.forEach(code => {
     const cfg = typeof APP_LANGUAGES !== "undefined" ? (APP_LANGUAGES[code] || {}) : {};
@@ -173,7 +225,6 @@ function renderWelcomeLanguageList() {
     btn.type = "button";
     btn.className = "welcome-lang-btn";
     btn.dataset.welcomeLang = code;
-    btn.setAttribute?.("role", "listitem");
     btn.innerHTML = `<span class="welcome-lang-text"${langAttr}><span class="welcome-lang-name"><bdi>${escapeHtml(nativeName)}</bdi></span>${tagline ? `<span class="welcome-lang-tagline"><bdi>${escapeHtml(tagline)}</bdi></span>` : ""}</span><span class="welcome-lang-arrow" aria-hidden="true">→</span>`;
     btn.addEventListener("click", () => selectWelcomeLanguage(code, btn));
     listEl.appendChild(btn);
@@ -230,36 +281,30 @@ function renderWelcomeProfileStep() {
 }
 
 function renderWelcomeFocusStep() {
-  const p = state.profile || createDefaultProfile();
+  const { start, showAllPaths } = _welcomeOnboardingState;
+  setToggleActive(document.getElementById("welcomeStartNewBtn"), start === "new");
+  setToggleActive(document.getElementById("welcomeStartKnownBtn"), start === "known");
+  document.getElementById("welcomeExplorerCard")?.classList.toggle("hidden", start !== "new");
+  document.getElementById("welcomeFocusWrap")?.classList.toggle("hidden", start !== "known");
+  document.getElementById("welcomePathWrap")?.classList.toggle("hidden", !start);
+  if (start === "known") renderWelcomeFocusChoices();
+  if (start) renderWelcomePathChoices({ isBeginner: start === "new", showAll: showAllPaths });
+}
+
+function renderWelcomeFocusChoices() {
   const listEl = document.getElementById("welcomeFocusList");
-  if (!listEl || typeof document.createElement !== "function") return;
-  const activeFocuses = getResolvedProfileFocuses(p);
-  listEl.innerHTML = "";
-  Object.values(PROFILE_FOCUS_OPTIONS).forEach(opt => {
-    const def = getLocalizedProfileFocus(opt.key);
-    const isActive = activeFocuses.includes(opt.key);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `welcome-choice-card welcome-focus-card${isActive ? " active" : ""}`;
-    btn.dataset.welcomeFocus = opt.key;
-    if (opt.key === "production" || opt.key === "modes") {
-      btn.setAttribute?.("data-explorer-hide", "1");
-    }
-    btn.setAttribute?.("aria-pressed", String(isActive));
-    btn.innerHTML = `<strong>${escapeHtml(def.label)}</strong><span>${escapeHtml(def.hint)}</span>`;
+  if (!listEl) return;
+  const activeFocuses = getResolvedProfileFocuses(state.profile);
+  listEl.innerHTML = Object.keys(PROFILE_FOCUS_OPTIONS).map(key => {
+    const isActive = activeFocuses.includes(key);
+    return `<button type="button" class="k-filter-pill${isActive ? " active" : ""}" data-welcome-focus="${key}" aria-pressed="${isActive}">${escapeHtml(getLocalizedProfileFocus(key).label)}</button>`;
+  }).join("");
+  listEl.querySelectorAll("[data-welcome-focus]").forEach(btn => {
     btn.addEventListener("click", () => {
-      if (!state.profile) state.profile = createDefaultProfile();
-      const nextList = toggleProfileFocusValue(getResolvedProfileFocuses(state.profile), opt.key);
-      state.profile.focuses = nextList;
-      state.profile.focus = nextList[0] || "allround";
-      saveUserProfile(state.profile);
-      renderProfileAccountView();
-      renderHomeProfileGreeting();
+      setWelcomeFocuses(toggleProfileFocusValue(getResolvedProfileFocuses(state.profile), btn.dataset.welcomeFocus));
       renderWelcomeFocusStep();
     });
-    listEl.appendChild(btn);
   });
-  if (typeof renderWelcomePathChoices === "function") renderWelcomePathChoices();
 }
 
 function renderWelcomeGreetStep() {
@@ -285,9 +330,9 @@ function renderWelcomeGreetStep() {
     continueBtn.textContent = getWelcomeText("welcome.continueBtn", "Los geht’s →");
   }
   if (redirectHint) {
-    redirectHint.textContent = getWelcomeText("welcome.redirectHint", "Du wirst gleich zum Homescreen weitergeleitet …");
+    redirectHint.textContent = getWelcomeText("welcome.redirectHint", "Du wirst gleich zur Startseite weitergeleitet …");
   }
-  syncWelcomeBeginnerOptInUI();
+  syncWelcomeBeginnerUI();
 }
 
 function bindWelcomeOnboardingControls() {
@@ -299,11 +344,39 @@ function bindWelcomeOnboardingControls() {
     setWelcomeRestoreStatus("");
     if (typeof openProfileBackupFilePicker === "function") openProfileBackupFilePicker();
   });
-  document.getElementById("welcomeBeginnerOptInNoBtn")?.addEventListener("click", () => {
-    setWelcomeBeginnerIntroOptIn(false);
+  document.getElementById("welcomePasteLinkBtn")?.addEventListener("click", (e) => {
+    const form = document.getElementById("welcomePasteLinkForm");
+    const open = Boolean(form?.classList.contains("hidden"));
+    form?.classList.toggle("hidden", !open);
+    e.currentTarget.setAttribute("aria-expanded", String(open));
+    if (open) document.getElementById("welcomePasteLinkInput")?.focus();
   });
-  document.getElementById("welcomeBeginnerOptInYesBtn")?.addEventListener("click", () => {
-    setWelcomeBeginnerIntroOptIn(true);
+  document.getElementById("welcomePasteLinkForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    submitWelcomePastedLink();
+  });
+  document.getElementById("welcomePasteLinkInput")?.addEventListener("input", (e) => {
+    setPasteLinkStatus(document.getElementById("welcomePasteLinkStatus"), e.target, "");
+  });
+  document.getElementById("welcomeSharedApplyBtn")?.addEventListener("click", () => {
+    if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+    acceptWelcomeSharedSettings();
+  });
+  document.getElementById("welcomeSharedDeclineBtn")?.addEventListener("click", declineWelcomeSharedSettings);
+  document.getElementById("welcomeSharedCopyBtn")?.addEventListener("click", () => {
+    copyReceivedSettingsLink(_welcomeOnboardingState.shared?.payload);
+  });
+  ["welcomeStartNewBtn", "welcomeStartKnownBtn"].forEach(id => {
+    const btn = document.getElementById(id);
+    btn?.addEventListener("click", () => chooseWelcomeStart(btn.dataset.welcomeStart));
+  });
+  document.getElementById("welcomePathMoreBtn")?.addEventListener("click", () => {
+    _welcomeOnboardingState.showAllPaths = !_welcomeOnboardingState.showAllPaths;
+    renderWelcomeFocusStep();
+  });
+  document.getElementById("welcomeSkipTourBtn")?.addEventListener("click", () => {
+    setWelcomeBeginnerIntroOptIn(false);
+    goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepStats"));
   });
   document.getElementById("welcomeApplyBeginnerSetupBtn")?.addEventListener("click", () => {
     applyWelcomeBeginnerPreset();
@@ -334,6 +407,7 @@ function bindWelcomeOnboardingControls() {
     "welcomeBeginner1BackBtn", "welcomeBeginner1NextBtn",
     "welcomeBeginner2BackBtn", "welcomeBeginner2NextBtn",
     "welcomeBeginner3BackBtn", "welcomeBeginner3NextBtn",
+    "welcomeStatsBackBtn", "welcomeStatsNextBtn",
     "welcomeReminderBackBtn", "welcomeReminderNextBtn",
     "welcomeGreetBackBtn"
   ].forEach(btnId => {
@@ -398,10 +472,11 @@ function goToWelcomeStep(targetIdx, options = {}) {
   if (nextStepId === "welcomeStepProfile") renderWelcomeProfileStep();
   if (nextStepId === "welcomeStepFocus") {
     renderWelcomeFocusStep();
-    syncWelcomeBeginnerOptInUI();
     if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   }
-  if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerOptInUI();
+  if (nextStepId === "welcomeStepShared") renderWelcomeSharedStep();
+  if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerUI();
+  if (nextStepId === "welcomeStepStats") renderWelcomeStatsStep();
   if (nextStepId === "welcomeStepReminder" && typeof renderLocalReminderSettingsUI === "function") {
     renderLocalReminderSettingsUI();
   }
@@ -443,6 +518,61 @@ function isWelcomeOnboardingOpen() {
   return Boolean(overlay && !overlay.classList.contains("hidden") && !_welcomeOnboardingState.exiting);
 }
 
+// ---------- Geteilte Einstellungen (js/settings-share.js) ----------
+
+function setWelcomeSharedSettings(payload, { fromUrl = false } = {}) {
+  _welcomeOnboardingState.shared = { payload, fromUrl, baseline: null, undo: null };
+}
+
+/** Link im offenen Assistenten eingefügt oder geöffnet: gleich zur Karte, vor der Sprachwahl erst danach. */
+function offerSharedSettingsInWelcome(payload) {
+  _welcomeOnboardingState.shared?.undo?.();
+  setWelcomeSharedSettings(payload);
+  if (_welcomeOnboardingState.currentStep === 0) renderWelcomeProgress();
+  else goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepShared"));
+  return true;
+}
+
+function renderWelcomeSharedStep() {
+  const shared = _welcomeOnboardingState.shared;
+  if (!shared) return;
+  // Vergleich mit dem Stand vor dem Übernehmen, damit die Liste beim Zurückgehen gleich bleibt
+  if (!shared.undo) shared.baseline = readCurrentSharedSettings();
+  const titleEl = document.getElementById("welcomeSharedCustomTitle");
+  if (titleEl) {
+    titleEl.textContent = shared.payload.title || "";
+    titleEl.classList.toggle("hidden", !shared.payload.title);
+  }
+  renderSharedSettingsList(document.getElementById("welcomeSharedList"), shared.payload.values, { baseline: shared.baseline, firstRun: true });
+  document.getElementById("welcomeSharedAppHint")?.classList.toggle("hidden", !shared.fromUrl || !shouldShowInstalledAppHint());
+}
+
+function acceptWelcomeSharedSettings() {
+  const shared = _welcomeOnboardingState.shared;
+  if (!shared) return;
+  if (!shared.undo) shared.undo = applySharedSettings(shared.payload.values);
+  clearHomeworkUrlHash();
+  goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepStats"));
+}
+
+/** „Selbst einrichten“: Die Fragen des Assistenten kommen wie ohne Link. */
+function declineWelcomeSharedSettings() {
+  _welcomeOnboardingState.shared?.undo?.();
+  _welcomeOnboardingState.shared = null;
+  clearHomeworkUrlHash();
+  goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepProfile"));
+}
+
+function submitWelcomePastedLink() {
+  const status = document.getElementById("welcomePasteLinkStatus");
+  submitPastedLink(document.getElementById("welcomePasteLinkInput"), status, {
+    onHomework: (hw) => {
+      keepHomeworkForLater(hw);
+      showAppToast(`✓ ${tr("Die Übung öffnet sich nach dem Einrichten", "The exercise opens after setup")}`, "success");
+    }
+  });
+}
+
 /** Fehlermeldung unter „Sicherung laden“ im Assistenten (leer = ausblenden). */
 function setWelcomeRestoreStatus(text) {
   const el = typeof document !== "undefined" ? document.getElementById("welcomeRestoreStatus") : null;
@@ -455,11 +585,14 @@ function setWelcomeRestoreStatus(text) {
 function finishWelcomeOnboardingAfterRestore() {
   if (!isWelcomeOnboardingOpen()) return;
   setWelcomeRestoreStatus("");
-  completeWelcomeOnboarding();
+  completeWelcomeOnboarding({ restored: true });
 }
 
-function completeWelcomeOnboarding() {
+function completeWelcomeOnboarding({ restored = false } = {}) {
   if (_welcomeOnboardingState.exiting) return;
+  // Der Assistent hat gefragt, ohne Antwort bleibt die Übungsstatistik aus. Nach „Sicherung laden“ war die Frage
+  // noch nicht dran, dann stellt sie der Hinweis auf der Startseite
+  if (!restored && !getPracticeStatsChoice()) storePracticeStatsChoice(false);
   _welcomeOnboardingState.exiting = true;
   clearWelcomeOnboardingTimers();
   fadeOutWelcomeMusic();
@@ -509,6 +642,7 @@ function completeWelcomeOnboarding() {
     _welcomeOnboardingState.selecting = false;
     _welcomeOnboardingState.exiting = false;
     _welcomeOnboardingState.exitTimer = null;
+    renderPracticeStatsNotice();
     if (typeof consumePendingHomeworkIfAny === "function") {
       consumePendingHomeworkIfAny();
     }
@@ -534,8 +668,15 @@ function openFirstRunOnboarding() {
   if (!overlay) return false;
   clearWelcomeOnboardingTimers();
   _welcomeOnboardingState.currentStep = 0;
+  _welcomeOnboardingState.start = null;
+  _welcomeOnboardingState.keptFocuses = null;
+  _welcomeOnboardingState.keptExplorer = false;
+  _welcomeOnboardingState.showAllPaths = false;
   _welcomeOnboardingState.beginnerIntroOptIn = false;
   _welcomeOnboardingState.beginnerPresetApplied = false;
+  _welcomeOnboardingState.shared = null;
+  const sharedFromUrl = takePendingSharedSettings();
+  if (sharedFromUrl) setWelcomeSharedSettings(sharedFromUrl, { fromUrl: true });
   _welcomeOnboardingState.selecting = false;
   _welcomeOnboardingState.exiting = false;
 
@@ -574,9 +715,15 @@ function applyRestoredNativeAppState() {
 
   if (typeof applyThemeAndAppearance === "function") applyThemeAndAppearance();
   if (typeof applyStaticDomLanguage === "function") applyStaticDomLanguage(state.settings.language);
+  if (typeof requestI18nLanguage === "function") requestI18nLanguage(state.settings.language);
+  if (typeof requestKnowledgeLanguage === "function") requestKnowledgeLanguage(state.settings.language);
   if (typeof syncLanguageControls === "function") syncLanguageControls(state.settings.language);
   if (typeof syncAutoNextControls === "function") syncAutoNextControls();
   if (typeof syncAnswerSoundToggleUI === "function") syncAnswerSoundToggleUI();
+  if (typeof reloadReminderPrefsFromStorage === "function") reloadReminderPrefsFromStorage();
+  if (typeof rescheduleLocalRemindersIfEnabled === "function") rescheduleLocalRemindersIfEnabled();
+  if (typeof refreshPracticeStatsViews === "function") refreshPracticeStatsViews();
+  else if (typeof initPracticeStats === "function") initPracticeStats();
   if (typeof renderHomeProfileGreeting === "function") renderHomeProfileGreeting();
   if (typeof renderProfileAccountView === "function") renderProfileAccountView();
   if (typeof state.updateHeaderSubtext === "function") state.updateHeaderSubtext();

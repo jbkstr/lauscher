@@ -396,4 +396,59 @@ module.exports = (t) => {
     });
     assert.deepStrictEqual(sequence(), sequence(), "Generatoren hängen von etwas anderem als Math.random ab (Uhrzeit? globaler Zustand?)");
   });
+
+  t.test("Moll-Melodien und Diktate: keine übermäßige Sekunde, der Leitton bleibt", { tier: "standard" }, (ctx) => {
+    ctx.resetAppState();
+    const state = getLex("state");
+    const n = ctx.iterations({ fast: 20, standard: 120, deep: 800 });
+    // Tonstufen in Halbtönen über dem Grundton: Le = 8, Ti = 11
+    const check = (degrees, label) => {
+      const pcs = degrees.map(d => ((d % 12) + 12) % 12);
+      pcs.forEach((pc, i) => {
+        const pair = i && [pcs[i - 1], pc].sort((a, b) => a - b).join("/");
+        assert.notEqual(pair, "8/11", `${label}: ${pcs.join(" ")}`);
+      });
+      return pcs.includes(11);
+    };
+    const soundingMidis = (sig, bars) => {
+      const midis = [];
+      let tied = false;
+      sb.resolveMelodyDictationBars(sig, bars, { clefId: "treble", draftMode: false }).forEach(bar => bar.forEach(ev => {
+        if (ev.kind === "note" && !tied) midis.push(ev.note.midi);
+        tied = ev.kind === "note" && Boolean(ev.tiedToNext);
+      }));
+      return midis;
+    };
+    for (const range of ["harmonic-minor", "long-minor"]) {
+      for (const style of ["steady", "rhythmic", "dictation"]) {
+        for (const octaveMode of ["single", "multi"]) {
+          let leading = 0;
+          for (let i = 0; i < n; i++) {
+            state.setMode("melody");
+            state.setMelodyConfig(range, "fixed", octaveMode, style);
+            sb.generateMelodyExercise(60);
+            const slots = state.currentExercise.melodySlots;
+            if (check(slots.map(s => s.midi - 60), `${range}/${style}/${octaveMode}`)) leading++;
+          }
+          assert.ok(leading > 0, `${range}/${style}/${octaveMode}: Leitton kommt nicht mehr vor`);
+        }
+      }
+    }
+    for (const level of [5, 6]) {
+      for (const sig of ["none", "Eb", "E"]) {
+        for (let i = 0; i < n; i++) {
+          const ex = sb.createMelodyDictationExercise({ level, keySignatureId: sig, minor: true });
+          const label = `Melodiediktat Stufe ${level} (${sig})`;
+          assert.ok(check(soundingMidis(sig, ex.targetBars).map(m => m - ex.rootMidi), label), `${label}: Leitton fehlt`);
+        }
+      }
+    }
+    // Melodielücken nutzen denselben Generator
+    const pool = [...sb.getSolfegeScaleSteps("minor", "harmonic-minor")];
+    for (const wide of [false, true]) {
+      for (let i = 0; i < n; i++) {
+        check([...sb.generateLongMelodySteps(pool, 12, wide)].map(e => e.step.semitones), `Lange Phrase (${wide ? "weit" : "eng"})`);
+      }
+    }
+  });
 };

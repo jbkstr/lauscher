@@ -4,7 +4,7 @@
  * Ein Lernpfad ist eine kuratierte Reihenfolge vorhandener Bausteine – keine eigene Übungstechnik:
  * - `practice`: eine Übungsstufe (Modus + Stufe, optional `options` aus LEARNING_PATH_STEP_OPTION_KEYS, z. B.
  *   Melodie-Stil oder Generalvorzeichen), erledigt, sobald sie „sicher“ sitzt (Häkchen in profile.levelStats)
- * - `exam`: eine Prüfungs-Vorlage aus EXAM_CATEGORY_LEVELS, erledigt ab `pass` % (Bestwert bzw. Wiederholungs-Plan)
+ * - `exam`: eine Prüfungs-Vorlage aus EXAM_CATEGORY_LEVELS, erledigt, sobald sie bestanden ist (EXAM_PASS_PERCENT)
  * - `article`: ein Wissensartikel, erledigt, sobald er einmal geöffnet wurde (achievements.stats.knowledgeSeen)
  *
  * Der Fortschritt wird nur abgeleitet, nie gespeichert. Im Profil steht allein der aktive Pfad
@@ -16,17 +16,19 @@
  */
 "use strict";
 
-const LEARNING_PATH_DEFAULT_PASS = 80;
-
 const LEARNING_PATH_ICONS = Object.freeze({
   route: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/></svg>`,
   choir: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>`,
   songs: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.6"/></svg>`,
   instrument: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 11h18M3 15h18"/><circle cx="9" cy="15" r="2.2" fill="currentColor"/><path d="M11.2 15V5.5"/></svg>`,
+  tab: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LAUSCHER_ICON_PATHS["type-tab"]}</svg>`,
   practice: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>`,
   exam: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>`,
   article: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>`
 });
+
+/** Instrumente, die im Bassschlüssel notiert sind. Wer nur andere spielt, lernt ihn freiwillig (`requiredFor`). */
+const BASS_CLEF_INSTRUMENTS = Object.freeze(["Klavier", "Bass"]);
 
 /**
  * Pfad-Katalog. Texte als Funktionen, damit sie in der aktuellen Sprache entstehen.
@@ -49,7 +51,8 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "solfege", level: 1 },
           { kind: "practice", mode: "solfege", level: 2 },
-          { kind: "article", id: "art-functional" }
+          { kind: "article", id: "art-functional" },
+          { kind: "practice", mode: "sing-degree", level: 1, optional: true }
         ])
       }),
       Object.freeze({
@@ -57,7 +60,8 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "interval-melodic", level: 2 },
           { kind: "practice", mode: "interval-melodic", level: 3 },
-          { kind: "practice", mode: "interval-melodic-down", level: 2 }
+          { kind: "practice", mode: "interval-melodic-down", level: 2 },
+          { kind: "practice", mode: "sing-interval", level: 2, optional: true }
         ])
       }),
       Object.freeze({
@@ -65,7 +69,8 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "solfege", level: 3 },
           { kind: "practice", mode: "interval-harmonic", level: 4 },
-          { kind: "exam", category: "interval", preset: "interval_l2" }
+          { kind: "exam", category: "interval", preset: "interval_l2" },
+          { kind: "practice", mode: "sing-melody", level: 1, optional: true }
         ])
       }),
       Object.freeze({
@@ -74,7 +79,9 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "solfege", level: 9 },
           { kind: "practice", mode: "interval-melodic", level: 6 },
           { kind: "practice", mode: "intonation", level: 1 },
-          { kind: "practice", mode: "intonation", level: 2 }
+          { kind: "practice", mode: "intonation", level: 2 },
+          { kind: "practice", mode: "voice-listening", level: 1, optional: true },
+          { kind: "practice", mode: "sing-voice", level: 1, optional: true }
         ])
       })
     ])
@@ -87,15 +94,17 @@ const LEARNING_PATHS = Object.freeze([
     title: () => tr("Songs nach Gehör", "Songs by Ear"),
     desc: () => tr(
       "Akkorde, Kadenzen und Melodien erkennen – damit du Lieder schneller heraushörst.",
-      "Recognise chords, progressions and melodies – so you can work out songs faster."
+      "Recognize chords, progressions and melodies – so you can work out songs faster."
     ),
     stages: Object.freeze([
       Object.freeze({
         title: () => tr("Dur oder Moll?", "Major or minor?"),
         steps: Object.freeze([
+          { kind: "practice", mode: "chord-arp-up", level: CHORD_ENTRY_LEVEL },
           { kind: "practice", mode: "chord-arp-up", level: 1 },
           { kind: "practice", mode: "interval-chords", level: 1 },
-          { kind: "article", id: "art-song-tricks" }
+          { kind: "article", id: "art-song-tricks" },
+          { kind: "practice", mode: "interval-melodic", level: 1, optional: true }
         ])
       }),
       Object.freeze({
@@ -146,11 +155,11 @@ const LEARNING_PATHS = Object.freeze([
         title: () => tr("Noten im System", "Notes on the staff"),
         steps: Object.freeze([
           { kind: "practice", mode: "notation-treble", level: 1 },
-          { kind: "practice", mode: "notation-bass", level: 1 }
+          { kind: "practice", mode: "notation-bass", level: 1, requiredFor: BASS_CLEF_INSTRUMENTS }
         ])
       }),
       Object.freeze({
-        title: () => tr("Puls und Takt", "Pulse and metre"),
+        title: () => tr("Puls und Takt", "Pulse and meter"),
         steps: Object.freeze([
           { kind: "practice", mode: "rhythm-meter", level: 1 },
           { kind: "practice", mode: "rhythm-tap", level: 1 }
@@ -161,7 +170,8 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "interval-melodic", level: 1 },
           { kind: "practice", mode: "interval-harmonic", level: 1 },
-          { kind: "practice", mode: "chord-arp-up", level: 1 }
+          { kind: "practice", mode: "chord-arp-up", level: CHORD_ENTRY_LEVEL },
+          { kind: "practice", mode: "chord-arp-up", level: 1, optional: true }
         ])
       }),
       Object.freeze({
@@ -169,7 +179,50 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "notation-symbols", level: 1 },
           { kind: "practice", mode: "notation-treble", level: 2 },
-          { kind: "exam", category: "notation", preset: "notation_l1" }
+          { kind: "exam", category: "notation", preset: "notation_l1", requiredFor: BASS_CLEF_INSTRUMENTS } // fragt beide Schlüssel
+        ])
+      })
+    ])
+  }),
+  Object.freeze({
+    id: "reading-tabs",
+    icon: "tab",
+    accent: "peach",
+    weeks: 5,
+    welcomeInstruments: Object.freeze(["Gitarre", "Bass"]),
+    title: () => tr("Tabs lesen lernen", "Learn to Read Tabs"),
+    desc: () => tr(
+      "Tabulatur für Gitarre und Bass lesen, und hören, ob ein Tab stimmt.",
+      "Read tablature for guitar and bass, and hear whether a tab is right."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Linien und Zahlen", "Lines and numbers"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "tab-read", level: 1 },
+          { kind: "practice", mode: "tab-read", level: 2 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Hören, was da steht", "Hearing what is written"),
+        steps: Object.freeze([
+          { kind: "article", id: "art-check-tabs" },
+          { kind: "practice", mode: "tab-ear", level: 1 },
+          { kind: "practice", mode: "tab-ear", level: 2 },
+          { kind: "practice", mode: "tab-symbols", level: 1, optional: true } // zeigt nur Gitarre
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Riffs und Fehler", "Riffs and mistakes"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "tab-ear", level: 3 },
+          { kind: "practice", mode: "tab-ear", level: 4 },
+          { kind: "practice", mode: "tab-read", level: 3, optional: true },
+          { kind: "practice", mode: "tab-symbols", level: 2, optional: true },
+          { kind: "practice", mode: "tab-chords", level: 1, optional: true }, // zeigt nur Gitarre
+          // Zum Schluss vom Lesen und Hören zum Selbermachen
+          { kind: "practice", mode: "tab-place", level: 1, optional: true },
+          { kind: "practice", mode: "tab-dictation", level: 1, optional: true }
         ])
       })
     ])
@@ -184,11 +237,11 @@ const LEARNING_PATHS = Object.freeze([
     title: () => tr("Musiklehre & Gehör · Grundstufe", "Theory & Ear · Foundation"),
     desc: () => tr(
       "Takt, Intervalle bis zur Quinte, Noten und Fachbegriffe – angelehnt an die Theorie- und Gehörprüfung auf Bronze-Niveau (D1). Unabhängig, nicht offiziell.",
-      "Metre, intervals up to the fifth, notes and musical terms – modelled on the bronze-level (D1) theory and ear exam. Independent, not official."
+      "Meter, intervals up to the fifth, notes and musical terms – modeled on the bronze-level (D1) theory and ear exam. Independent, not official."
     ),
     stages: Object.freeze([
       Object.freeze({
-        title: () => tr("Puls und Takt", "Pulse and metre"),
+        title: () => tr("Puls und Takt", "Pulse and meter"),
         steps: Object.freeze([
           { kind: "practice", mode: "rhythm-meter", level: 1 },
           { kind: "practice", mode: "rhythm-tap", level: 1 },
@@ -241,7 +294,7 @@ const LEARNING_PATHS = Object.freeze([
     title: () => tr("Musiklehre & Gehör · Aufbaustufe", "Theory & Ear · Intermediate"),
     desc: () => tr(
       "Vier Taktarten, Intervalle bis zur Oktave, Melodien und alle Tonarten – angelehnt an die Theorie- und Gehörprüfung auf Silber-Niveau (D2). Unabhängig, nicht offiziell.",
-      "Four time signatures, intervals up to the octave, melodies and all keys – modelled on the silver-level (D2) theory and ear exam. Independent, not official."
+      "Four time signatures, intervals up to the octave, melodies and all keys – modeled on the silver-level (D2) theory and ear exam. Independent, not official."
     ),
     stages: Object.freeze([
       Object.freeze({
@@ -307,7 +360,7 @@ const LEARNING_PATHS = Object.freeze([
     title: () => tr("Musiklehre & Gehör · Oberstufe", "Theory & Ear · Advanced"),
     desc: () => tr(
       "Tritonus, Dreiklänge mit Umkehrungen, Septakkorde und Melodiediktat – angelehnt an die Theorie- und Gehörprüfung auf Gold-Niveau (D3). Unabhängig, nicht offiziell.",
-      "Tritone, triads with inversions, seventh chords and melody dictation – modelled on the gold-level (D3) theory and ear exam. Independent, not official."
+      "Tritone, triads with inversions, seventh chords and melody dictation – modeled on the gold-level (D3) theory and ear exam. Independent, not official."
     ),
     stages: Object.freeze([
       Object.freeze({
@@ -461,18 +514,6 @@ const LEARNING_PATHS = Object.freeze([
     ),
     stages: Object.freeze([
       Object.freeze({
-        title: () => tr("Noten und Schlüssel", "Notes and clefs"),
-        steps: Object.freeze([
-          { kind: "practice", mode: "notation-alto", level: 3 },
-          { kind: "practice", mode: "notation-tenor", level: 3 },
-          { kind: "practice", mode: "notation-interval-mixed", level: 7 },
-          { kind: "practice", mode: "notation-interval-mixed", level: 8 },
-          { kind: "practice", mode: "notation-build-mixed", level: 8, optional: true },
-          { kind: "practice", mode: "notation-chords", level: 4 },
-          { kind: "practice", mode: "notation-chord-build", level: 5, optional: true }
-        ])
-      }),
-      Object.freeze({
         title: () => tr("Intervalle mit Tritonus", "Intervals with the tritone"),
         steps: Object.freeze([
           { kind: "practice", mode: "interval-melodic-down", level: 5 },
@@ -499,7 +540,7 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "solfege", level: 18 },
           { kind: "practice", mode: "phrase-errors", level: 5 },
           { kind: "practice", mode: "melody", level: "long-major", options: { melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" } },
-          { kind: "practice", mode: "notation-melody-dictation", level: 4, optional: true },
+          { kind: "practice", mode: "notation-melody-dictation", level: 4, addedLater: true },
           { kind: "practice", mode: "melody", level: "long-minor", options: { melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" } },
           { kind: "practice", mode: "notation-melody-dictation", level: 5, optional: true },
           { kind: "practice", mode: "notation-melody-dictation", level: 6, optional: true },
@@ -508,6 +549,18 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "voice-listening", level: 3, optional: true },
           { kind: "practice", mode: "notation-two-voice", level: 3, optional: true },
           { kind: "practice", mode: "notation-two-voice", level: 5, optional: true }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Noten und Schlüssel", "Notes and clefs"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "notation-alto", level: 3 },
+          { kind: "practice", mode: "notation-tenor", level: 3 },
+          { kind: "practice", mode: "notation-interval-mixed", level: 7 },
+          { kind: "practice", mode: "notation-interval-mixed", level: 8 },
+          { kind: "practice", mode: "notation-build-mixed", level: 8, optional: true },
+          { kind: "practice", mode: "notation-chords", level: 4 },
+          { kind: "practice", mode: "notation-chord-build", level: 5, optional: true }
         ])
       }),
       Object.freeze({
@@ -793,17 +846,15 @@ function getLearningPathStepKey(step) {
   return null;
 }
 
-function getLearningPathExamPass(step) {
-  return Number.isFinite(step?.pass) ? step.pass : LEARNING_PATH_DEFAULT_PASS;
-}
-
 /** Stand eines Schritts: "done", "started" oder null */
 function getLearningPathStepStatus(step) {
   if (!step) return null;
   if (step.kind === "practice") {
-    const stats = getPracticeNodeStats(getLearningPathStepKey(step));
-    if (!stats || stats.solved < 1) return null;
-    return stats.mastered ? "done" : "started";
+    const key = getLearningPathStepKey(step);
+    const status = getPracticeNodeStatus(key);
+    // Wer eine höhere Stufe sicher kann, muss die Einstiegsstufe nicht nachholen
+    const isCovered = isExerciseEntryLevel(step.mode, step.level) && getHigherPracticeNodeStatuses(key).includes("mastered");
+    return status === "mastered" || isCovered ? "done" : status;
   }
   if (step.kind === "exam") {
     const best = typeof getCategoryBestExamPercent === "function"
@@ -811,7 +862,7 @@ function getLearningPathStepStatus(step) {
       : null;
     const refresh = state?.profile?.examRefresh;
     const passedBefore = Boolean(refresh && typeof getExamRefreshKey === "function" && refresh[getExamRefreshKey(step.category, step.preset)]);
-    if ((best !== null && best >= getLearningPathExamPass(step)) || passedBefore) return "done";
+    if ((best !== null && isExamPassed(best)) || passedBefore) return "done";
     return best !== null ? "started" : null;
   }
   if (step.kind === "article") {
@@ -821,15 +872,33 @@ function getLearningPathStepStatus(step) {
   return null;
 }
 
-/** Fortschritt eines Pfads: Pflichtschritte führen durch die Etappen, Vertiefungen zählen separat. */
+/** Freiwillig ist ein Schritt auch, wenn er nur für Instrumente Pflicht ist, die man nicht spielt (`requiredFor`). */
+function isLearningPathStepOptional(step) {
+  if (!step.requiredFor) return Boolean(step.optional);
+  const played = state?.profile?.instruments || [];
+  return !step.requiredFor.some(name => played.includes(name));
+}
+
+/**
+ * Fortschritt eines Pfads: Pflichtschritte führen durch die Etappen, Vertiefungen zählen separat (`entry.optional`).
+ * `addedLater` macht einen Schritt nachträglich zur Pflicht. Wer alle übrigen Pflichtschritte schon geschafft hat,
+ * behält den fertigen Pfad: Dann zählt der neue Schritt als Vertiefung.
+ */
 function getLearningPathProgress(path) {
   const entries = getLearningPathSteps(path).filter(({ step }) =>
     !step.optional || (step.kind === "practice" ? isStepAllowedInExplorer(step) :
       step.kind !== "exam" || step.category !== "mixed" || !isExplorerModeEnabled())
   );
-  for (const entry of entries) entry.status = getLearningPathStepStatus(entry.step);
-  const required = entries.filter(entry => !entry.step.optional);
-  const optional = entries.filter(entry => entry.step.optional);
+  for (const entry of entries) {
+    entry.status = getLearningPathStepStatus(entry.step);
+    entry.optional = isLearningPathStepOptional(entry.step);
+  }
+  const keepsFinish = entries.every(({ step, status, optional }) => optional || step.addedLater || status === "done");
+  for (const entry of entries) {
+    if (entry.step.addedLater && keepsFinish && entry.status !== "done") entry.optional = true;
+  }
+  const required = entries.filter(entry => !entry.optional);
+  const optional = entries.filter(entry => entry.optional);
   const done = required.filter(entry => entry.status === "done").length;
   const total = required.length;
   const next = required.find(entry => entry.status !== "done") || null;
@@ -852,7 +921,7 @@ function getLearningPathProgress(path) {
 function countCompletedLearningPathStages() {
   let total = 0;
   for (const path of LEARNING_PATHS) {
-    const required = getLearningPathProgress(path).entries.filter(entry => !entry.step.optional);
+    const required = getLearningPathProgress(path).entries.filter(entry => !entry.optional);
     for (let stageIdx = 0; stageIdx < path.stages.length; stageIdx += 1) {
       const entries = required.filter(entry => entry.stageIdx === stageIdx);
       if (entries.length > 0 && entries.every(entry => entry.status === "done")) total += 1;
@@ -863,6 +932,11 @@ function countCompletedLearningPathStages() {
 
 function countCompletedLearningPaths() {
   return LEARNING_PATHS.filter(path => getLearningPathProgress(path).complete).length;
+}
+
+/** Enthält der Pfad Schritte, die es für Gitarre und Bass gibt? */
+function hasLearningPathTabInstrument(path) {
+  return getLearningPathSteps(path).some(({ step }) => TAB_INSTRUMENT_MODES.includes(step.mode));
 }
 
 /** Im Entdecker-Modus müssen alle Pflichtübungen erlaubt sein. */
@@ -913,7 +987,7 @@ function getLearningPathStepSub(step) {
   if (step.kind === "exam") {
     const preset = typeof getExamPresetById === "function" ? getExamPresetById(step.category, step.preset) : null;
     const presetTitle = preset ? getExamPresetTitleText(preset) : "";
-    const passText = tf("bestanden ab {n} %", "passed from {n} %", { n: getLearningPathExamPass(step) });
+    const passText = tf("bestanden ab {n} %", "passed from {n} %", { n: EXAM_PASS_PERCENT });
     return presetTitle ? `${presetTitle} · ${passText}` : passText;
   }
   if (step.kind === "article") return tr("Wissen · einmal lesen", "Knowledge · read once");
@@ -953,6 +1027,23 @@ function setActiveLearningPathId(pathId, options = {}) {
   return prev;
 }
 
+/**
+ * Vor der allerersten Übung zeigt und startet der Hauptknopf der Startseite den ersten offenen Pflichtschritt des
+ * aktiven Pfads. Nur abgeleitet: Übungsstand und Einstellungen bleiben unberührt, bis der Schritt startet.
+ */
+function getHomeFirstPathStep() {
+  if (state?.profile?.hasPracticed !== false || state.exam?.active) return null;
+  const path = getActiveLearningPath();
+  if (!path) return null;
+  const { next } = getLearningPathProgress(path);
+  return next ? { path, step: next.step } : null;
+}
+
+function launchHomeFirstPathStep() {
+  const first = getHomeFirstPathStep();
+  return Boolean(first) && launchLearningPathStep(first.path.id, getLearningPathStepKey(first.step), { returnView: "home" });
+}
+
 /** Pfad beenden (Rückgängig per Toast) */
 function stopActiveLearningPath() {
   const path = getActiveLearningPath();
@@ -983,7 +1074,7 @@ function chooseLearningPath(pathId) {
 
 // ---------- 4. SCHRITTE STARTEN ----------
 
-function launchLearningPathStep(pathId, stepKey) {
+function launchLearningPathStep(pathId, stepKey, { returnView = "path-detail" } = {}) {
   const path = getLearningPathById(pathId);
   const entry = getLearningPathSteps(path).find(e => getLearningPathStepKey(e.step) === stepKey);
   if (!entry) return false;
@@ -991,7 +1082,7 @@ function launchLearningPathStep(pathId, stepKey) {
 
   if (step.kind === "article") {
     if (typeof openKnowledgeArticle === "function") {
-      openKnowledgeArticle(step.id, { returnView: "path-detail" });
+      openKnowledgeArticle(step.id, { returnView });
     }
     return true;
   }
@@ -1017,11 +1108,12 @@ function launchLearningPathStep(pathId, stepKey) {
   if (state.practiceMix?.active && typeof endPracticeMix === "function") endPracticeMix({ reason: "replaced" });
 
   const cfg = getLearningPathStepConfig(step);
+  if (hasTabInstrumentChoice(step.mode, step.level)) cfg.tabInstrument = getTabInstrument(); // Schritte gelten für beide Instrumente
   const { applied, hasCustomBpm } = applyFullExerciseConfigToState(cfg);
   if (!applied) return false;
   if (typeof markSessionActivity === "function") markSessionActivity();
   state.learningPathRun = { pathId: path.id, stepKey };
-  state.exerciseReturnView = "path-detail";
+  state.exerciseReturnView = returnView;
   state.learningPathViewId = path.id;
   switchView("exercise", { preserveBpm: hasCustomBpm });
   return true;
@@ -1057,8 +1149,8 @@ function getLearningPathHeaderText() {
   const hit = getCurrentLearningPathRunEntry();
   if (!hit) return "";
   const { path, entry } = hit;
-  const required = path.stages[entry.stageIdx].steps.filter(step => !step.optional);
-  const position = entry.step.optional ? tr("Optional", "Optional") : `${required.indexOf(entry.step) + 1}/${required.length}`;
+  const required = getLearningPathProgress(path).entries.filter(e => e.stageIdx === entry.stageIdx && !e.optional).map(e => e.step);
+  const position = required.includes(entry.step) ? `${required.indexOf(entry.step) + 1}/${required.length}` : tr("Optional", "Optional");
   return `${path.title()} • ${tf("Etappe {n}", "Stage {n}", { n: entry.stageIdx + 1 })} • ${position}`;
 }
 
@@ -1079,7 +1171,7 @@ function noteLearningPathNodeResult(nodeKey, wasMastered, mastered, isOnStage = 
   const pathId = hit.path.id;
   if (typeof refreshLearningPathSurfaces === "function") refreshLearningPathSurfaces();
   if (typeof showAppToast !== "function") return;
-  if (progress.complete && !hit.entry.step.optional) {
+  if (progress.complete && !progress.entries.find(entry => entry.step === hit.entry.step)?.optional) {
     showAppToast(
       tf("Lernpfad „{title}“ geschafft!", "Learning path “{title}” complete!", { title: hit.path.title() }),
       "success",
@@ -1107,18 +1199,53 @@ function buildLearningPathTile(path, size = "node") {
   return `<span class="${cls}" aria-hidden="true">${LEARNING_PATH_ICONS[path.icon] || LEARNING_PATH_ICONS.route}</span>`;
 }
 
+// Wozu ein Pfad passt, für die Vorschläge im Willkommens-Assistenten. `start`: auch für den Anfang geeignet.
+// Pfade ohne Eintrag (Prüfungsvorbereitung) stehen dort nur unter „Weitere Lernpfade ansehen“.
+const WELCOME_PATH_FIT = Object.freeze({
+  "choir-fit": { start: true, instruments: ["Gesang"], focuses: ["melody"] },
+  "songs-by-ear": { start: true, instruments: ["Klavier", "Gitarre", "Gesang", "Bass", "Produktion"], focuses: ["harmony", "melody", "production"] },
+  "first-year": { start: true, instruments: ["Klavier", "Gitarre", "Bass", "Percussion", "Streicher", "Bläser"], focuses: ["rhythm", "notation"] },
+  "reading-tabs": { start: true, instruments: ["Gitarre", "Bass"], focuses: ["notation"] },
+  "theory-ear-1": { start: true, instruments: ["Klavier", "Percussion", "Streicher", "Bläser"], focuses: ["rhythm", "notation", "modes"] },
+  "theory-ear-2": { instruments: ["Klavier", "Streicher", "Bläser"], focuses: ["notation", "modes"] },
+  "theory-ear-3": { instruments: [], focuses: ["harmony", "modes"] },
+  "jazz-ear": { instruments: ["Klavier", "Gitarre", "Bass", "Bläser"], focuses: ["harmony"] },
+  "aural-skills": { start: true, instruments: ["Gesang", "Percussion", "Streicher", "Bläser", "Produktion"], focuses: ["melody", "rhythm"] }
+});
+const WELCOME_PATH_LIMIT = 3;
+
 /**
- * Willkommens-Assistent, Schritt „Lernschwerpunkt“: optional gleich einen Lernpfad wählen.
+ * Lernpfade für den Willkommens-Assistenten: { suggested, all }, passende zuerst. Ein Schwerpunkt zählt mehr als das
+ * Instrument, ohne Instrument bleibt die Stimme. Ein schon gewählter Pfad ist immer dabei, damit man ihn abwählen kann.
+ */
+function getWelcomePathOffer({ isBeginner = false } = {}) {
+  const active = getActiveLearningPath();
+  const played = state.profile?.instruments?.length ? state.profile.instruments : ["Gesang"];
+  const focuses = isBeginner ? [] : getResolvedProfileFocuses(state.profile);
+  // welcomeInstruments: nur anbieten, wenn eines davon gewählt ist
+  const offered = getAvailableLearningPaths().filter(path =>
+    !path.welcomeInstruments || path === active || path.welcomeInstruments.some(name => played.includes(name)));
+  const getScore = (path) => {
+    const fit = WELCOME_PATH_FIT[path.id];
+    if (!fit || (isBeginner && !fit.start)) return 0;
+    return 2 * fit.focuses.filter(key => focuses.includes(key)).length + (fit.instruments.some(name => played.includes(name)) ? 1 : 0);
+  };
+  const fitting = offered.filter(path => getScore(path) > 0).sort((a, b) => getScore(b) - getScore(a));
+  const best = (fitting.length ? fitting : offered).slice(0, WELCOME_PATH_LIMIT);
+  const suggested = !active || best.includes(active) ? best : [...best.slice(0, WELCOME_PATH_LIMIT - 1), active];
+  return { suggested, all: [...best, ...offered.filter(path => !best.includes(path))] };
+}
+
+/**
+ * Willkommens-Assistent, Schritt „Wie möchtest du anfangen?“: optional gleich einen Lernpfad wählen.
  * Einfachauswahl zum An-/Abwählen; nutzt dieselbe Speicherung wie die Pfad-Seite (kein Toast).
  */
-function renderWelcomePathChoices() {
-  const wrap = document.getElementById("welcomePathWrap");
+function renderWelcomePathChoices({ isBeginner = false, showAll = false } = {}) {
   const listEl = document.getElementById("welcomePathList");
-  if (!wrap || !listEl) return;
-  const paths = getAvailableLearningPaths();
-  wrap.classList.toggle("hidden", paths.length === 0);
+  if (!listEl) return;
   const activeId = getActiveLearningPath()?.id || "";
-  listEl.innerHTML = paths.map((path) => {
+  const { suggested, all } = getWelcomePathOffer({ isBeginner });
+  listEl.innerHTML = (showAll ? all : suggested).map((path) => {
     const isActive = path.id === activeId;
     const meta = tf("{n} Etappen · ca. {w} Wochen", "{n} stages · about {w} weeks", { n: path.stages.length, w: path.weeks });
     return `
@@ -1136,9 +1263,13 @@ function renderWelcomePathChoices() {
       const id = btn.dataset.welcomePath;
       const current = getActiveLearningPath()?.id || "";
       setActiveLearningPathId(current === id ? "" : id);
-      renderWelcomePathChoices();
+      renderWelcomePathChoices({ isBeginner, showAll });
     });
   });
+  const moreBtn = document.getElementById("welcomePathMoreBtn");
+  if (!moreBtn) return;
+  moreBtn.classList.toggle("hidden", all.length <= suggested.length);
+  moreBtn.textContent = showAll ? tr("Weniger anzeigen", "Show less") : tr("Weitere Lernpfade ansehen", "See more learning paths");
 }
 
 function buildLearningPathProgressBar(pct, label) {
@@ -1234,10 +1365,13 @@ function renderLearningPathDetailView() {
 
   let ctaHtml = "";
   if (progress.complete) {
-    ctaHtml = `<p class="lp-done-note">${escapeHtml(tr(
-      "Geschafft! Alle Pflichtschritte sitzen. Sichere Stufen kommen zum Auffrischen in der Tagesrunde wieder.",
-      "Done! All required steps are mastered. Mastered levels come back for a refresher in your daily round."
-    ))}</p>`;
+    const isInDailyRound = getLearningPathSteps(path).some(({ step }) => getExerciseModeSpec(step.mode)?.dailyRoundLevels);
+    ctaHtml = `<p class="lp-done-note">${escapeHtml(isInDailyRound
+      ? tr(
+          "Geschafft! Alle Pflichtschritte sitzen. Sichere Stufen kommen zum Auffrischen in der Tagesrunde wieder.",
+          "Done! All required steps are mastered. Mastered levels come back for a refresher in your daily round."
+        )
+      : tr("Geschafft! Alle Pflichtschritte sitzen.", "Done! All required steps are mastered."))}</p>`;
   } else {
     const nextTitle = getLearningPathStepTitle(progress.next.step);
     const label = isActive
@@ -1273,7 +1407,7 @@ function renderLearningPathDetailView() {
       }
       const title = getLearningPathStepTitle(entry.step);
       const sub = getLearningPathStepSub(entry.step);
-      const optionalLabel = entry.step.optional ? tr("Optional", "Optional") : "";
+      const optionalLabel = entry.optional ? tr("Optional", "Optional") : "";
       const ariaLabel = optionalLabel ? [title, sub, optionalLabel, sr].filter(Boolean).join(" · ") : "";
       return `
         <button type="button" class="subpage-node-btn lp-step-row${entry.status === "done" ? " is-mastered" : ""}${key === nextKey ? " is-next" : ""}" data-lp-step="${escapeHtml(key)}"${ariaLabel ? ` aria-label="${escapeHtml(ariaLabel)}"` : ""}>
@@ -1345,16 +1479,26 @@ function renderLearningPathDetailView() {
         ${ctaHtml}
       </div>
     </div>
+    ${hasLearningPathTabInstrument(path) ? `<div class="notation-key-toolbar category-tonality-toolbar lp-tab-instrument">${renderTabInstrumentSwitchHtml()}</div>` : ""}
     ${stagesHtml}
     <div class="subpage-section">
       <div class="subpage-nodes-grid lp-footer-grid">${footerRows}</div>
-      <p class="subpage-section-desc lp-rule-note">${escapeHtml(tr(
-        "So zählt der Fortschritt: Eine Übung ist erledigt, sobald ihre Stufe das Häkchen hat. Prüfungen zählen ab 80 %, Artikel nach dem ersten Lesen.",
-        "How progress counts: an exercise is done once its level has the checkmark. Exams count from 80 %, articles once you’ve read them."
+      <p class="subpage-section-desc lp-rule-note">${escapeHtml(tf(
+        "So zählt der Fortschritt: Eine Übung bekommt ihr Häkchen nach mindestens {solved} Aufgaben an {days} verschiedenen Tagen, wenn von den letzten {window} mindestens {first} auf Anhieb richtig waren. Sind es später weniger als {keep} von {window}, verschwindet es wieder. Prüfungen zählen ab {pass} %, Artikel nach dem ersten Lesen.",
+        "How progress counts: an exercise earns its checkmark after at least {solved} tasks on {days} different days, with at least {first} of the last {window} right first time. If that later drops below {keep} of {window}, the checkmark goes away again. Exams count from {pass} %, articles once you’ve read them.",
+        {
+          solved: NODE_MASTERED_MIN_SOLVED,
+          days: NODE_MASTERED_MIN_DAYS,
+          window: LEVEL_STATS_WINDOW,
+          first: NODE_MASTERED_MIN_FIRST_TRY,
+          keep: NODE_MASTERED_KEEP_FIRST_TRY,
+          pass: EXAM_PASS_PERCENT
+        }
       ))}</p>
     </div>`;
 
   finishLearningPathRows(container);
+  bindTabInstrumentSwitch(container, renderLearningPathDetailView);
   container.querySelectorAll("[data-hc-topic]").forEach(btn => {
     btn.addEventListener("click", (e) => {
       if (typeof openHearingComparisonFromEntry === "function") {
@@ -1471,6 +1615,7 @@ function renderSpaceLearningPathSection() {
 /** Alle Stellen neu zeichnen, die den Pfad-Stand zeigen */
 function refreshLearningPathSurfaces() {
   renderHomeLearningPathRow();
+  state.updateQuickStartLabel();
   renderSpaceLearningPathSection();
   if (state.currentView === "paths") renderLearningPathsView();
   else if (state.currentView === "path-detail") renderLearningPathDetailView();

@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Oreille relative vs Oreille absolue",
     "es": "Oído relativo vs. oído absoluto",
     "it": "Orecchio relativo vs. orecchio assoluto",
+    "nl": "Relatief vs. absoluut gehoor",
+    "no": "Relativt vs. absolutt gehør",
     "pl": "Słuch relatywny kontra absolutny",
     "tr": "Göreceli kulak vs. mutlak kulak",
     "uk": "Відносний і абсолютний слух",
     "ur": "نسبتی سماعت بمقابلہ کامل سماعت (Relative vs. Perfect Pitch)",
-    "ar": "الأذن النسبية مقابل الأذن المطلقة"
+    "ar": "الأذن النسبية مقابل الأذن المطلقة",
+    sv: "Relativt eller absolut gehör",
+    el: "Σχετική και απόλυτη ακοή"
   }),
   subtitle: text({
     "de": "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Pourquoi entendre les fonctions harmoniques bat le simple nom des notes",
     "es": "Por qué oír las funciones armónicas supera a nombrar simplemente las notas",
     "it": "Perché sentire le funzioni armoniche vale più che dare un nome alle singole note",
+    "nl": "Waarom het horen van harmonische functies het altijd wint van losse noten benoemen",
+    "no": "Hvorfor funksjonell høring er mye mer musikalsk enn ren tonegjetting",
     "pl": "Dlaczego wyczucie roli harmonicznej wygrywa w muzyce z suchym nazywaniem tonów",
     "tr": "Armonik işlevleri duymak neden tek tek nota adı bilmekten daha değerlidir?",
     "uk": "Чому відчуття функціональної ролі щодня перемагає сухе називання нот",
     "ur": "ہارمونک کردار سننا صرف نوٹ کا نام بوجھنے سے کہیں زیادہ کارآمد کیوں ہے",
-    "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم"
+    "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم",
+    sv: "Varför det i vardagen slår rena notnamn att höra tonernas roller",
+    el: "Γιατί στην πράξη οι αρμονικοί ρόλοι βοηθούν περισσότερο από τα σκέτα ονόματα νοτών"
   }),
   tag: text({
     "de": "Methode",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Méthode",
     "es": "Método",
     "it": "Metodo",
+    "nl": "Methode",
+    "no": "Metode",
     "pl": "Metoda",
     "tr": "Yöntem",
     "uk": "Методика",
     "ur": "طریقہ کار",
-    "ar": "المنهجية"
+    "ar": "المنهجية",
+    sv: "Metod",
+    el: "Μέθοδος"
   }),
   render: articleBody(html({
     de: `
@@ -106,12 +118,12 @@ registerArticle({
 
         <h3>Une note seule n’a aucune émotion</h3>
         <p>
-          La même note <strong>Mi</strong> sonne lumineuse, chaleureuse et paisible en <strong>Do majeur</strong> (car elle y joue la Tierce majeure détendue, <em>Mi</em>). Jouez exactement ce même <strong>Mi</strong> dans une tonalité de <strong>Fa majeur</strong> : soudain il brûle d’une tension montante (car le voilà devenu Note sensible, <em>Ti</em> !).
+          La même note <strong>Mi</strong> sonne lumineuse, chaleureuse et paisible en <strong>Do majeur</strong> (car elle y joue la Tierce majeure détendue, <em>Mi</em>). Joue exactement ce même <strong>Mi</strong> dans une tonalité de <strong>Fa majeur</strong> : soudain il brûle d’une tension montante (car le voilà devenu Note sensible, <em>Ti</em> !).
         </p>
 
         <div class="article-highlight-box">
           <h4>Expérience déclic : le même Mi4 dans deux rôles</h4>
-          <p>Écoutez exactement la même note cible <strong>Mi4</strong> deux fois : d’abord après un accord de Do majeur (repos apaisé), puis après un accord de Fa majeur (attraction pressante) :</p>
+          <p>Écoute exactement la même note cible <strong>Mi4</strong> deux fois : d’abord après un accord de Do majeur (repos apaisé), puis après un accord de Fa majeur (attraction pressante) :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="context-c">▶ Mi4 en Do majeur (Mi détendu)</button>
             <button class="btn-tool" data-play-custom="context-f">▶ Mi4 en Fa majeur (Sensible Ti)</button>
@@ -119,7 +131,7 @@ registerArticle({
         </div>
 
         <p>
-          C’est pourquoi Lauscher développe <strong>l’écoute fonctionnelle (relative)</strong> : dès que votre oreille identifie le <em>rôle</em> d’une note ou d’un accord dans une tonalité, vous pouvez transposer cette aisance dans les 12 tonalités instantanément !
+          C’est pourquoi Lauscher développe <strong>l’écoute fonctionnelle (relative)</strong> : dès que ton oreille identifie le <em>rôle</em> d’une note ou d’un accord dans une tonalité, tu peux transposer cette aisance dans les 12 tonalités instantanément !
         </p>
       </div>
     `,
@@ -174,6 +186,60 @@ registerArticle({
 
         <p>
           Ecco perché Lauscher sviluppa <strong>l’ascolto funzionale (relativo)</strong>: non appena il tuo orecchio riconosce il <em>ruolo</em> di una nota o di un accordo dentro una tonalità, puoi trasferire subito quella sicurezza in tutte e 12 le tonalità!
+        </p>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Luisterfilosofie</span>
+        <h2>Waarom onderlinge relaties belangrijker zijn dan losse frequenties</h2>
+        <p class="article-lead">
+          Mensen denken vaak dat een “goed gehoor” betekent dat je bij het rinkelen van een koffiekopje meteen “Fis!” kunt roepen (het zogenoemde <em>absoluut gehoor</em>). In de muzikale praktijk komt emotie echter juist voort uit harmonische functie.
+        </p>
+
+        <h3>Een losse toon heeft nog geen emotie</h3>
+        <p>
+          Dezelfde noot <strong>E</strong> klinkt warm, helder en ontspannen in <strong>C-majeur</strong> (omdat hij daar de ontspannen grote terts <em>Mi</em> is). Speel je precies diezelfde <strong>E</strong> echter in <strong>F-majeur</strong>, dan klinkt hij plotseling vol drang naar boven (omdat hij nu de leidtoon <em>Ti</em> is!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha-experiment: precies dezelfde E4 in twee rollen</h4>
+          <p>Luister twee keer naar precies dezelfde doeltoon <strong>E4</strong> — eenmaal na een C-majeurakkoord (rustige aankomst) en eenmaal na een F-majeurakkoord (rusteloze spanning):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 in C-majeur (ontspannen Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 in F-majeur (dringende Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Daarom bouwt Lauscher aan <strong>functioneel (relatief) luisteren</strong>: zodra je oor herkent welke <em>rol</em> een toon of akkoord in een toonsoort speelt, kun je dat gevoel meteen overbrengen naar alle 12 toonsoorten!
+        </p>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Bakgrunn og didaktikk</span>
+        <h2>Hvorfor sammenhenger betyr mer enn rene frekvenser</h2>
+        <p class="article-lead">
+          Mange tror at et «godt gehør» betyr at man kan høre klirringen fra en kaffekopp og straks rope: «Det var en fiss!» (såkalt <em>absolutt gehør</em>). I virkeligheten fungerer musikk helt annerledes.
+        </p>
+
+        <h3>Én tone alene har ingen følelse</h3>
+        <p>
+          Den samme tonen <strong>E</strong> klinger varmt, strålende og avslappet i <strong>C-dur</strong> (fordi den der er den store tersen, <em>Mi</em>). Spiller du derimot nøyaktig den samme tonen <strong>E</strong> i <strong>F-dur</strong>, blir den plutselig full av spenning og dragning oppover (fordi den der er ledetonen, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha-eksperimentet: Nøyaktig samme E4 i to roller</h4>
+          <p>Hør nøyaktig den samme måltonen <strong>E4</strong> to ganger – først etter en C-durakkord (ro og hvile) og deretter etter en F-durakkord (spenning):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 i C-dur (avslappet Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 i F-dur (spent Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Nettopp derfor trener Lauscher opp det <strong>funksjonelle (relative) gehøret</strong>: Når øret ditt lærer hvilken <em>rolle</em> en tone eller akkord spiller i helheten, kan du ta med deg denne ferdigheten rett over i alle 12 tonearter!
         </p>
       </div>
     `,
@@ -273,7 +339,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>حیرت انگیز تجربہ: ایک ہی E4 دو بالکل الگ کرداروں میں</h4>
-          <p>ایک ہی مطلوبہ سُر <strong>E4</strong> دو بار سنیں — ایک بار C میجر کارڈ کے بعد (پرسکون ٹھہراؤ) اور ایک بار F میجر کارڈ کے بعد (بے چین کھنچاؤ):</p>
+          <p>ایک ہی مطلوبہ سُر <strong>E4</strong> دو بار سنیں — ایک بار C میجر کورڈ کے بعد (پرسکون ٹھہراؤ) اور ایک بار F میجر کورڈ کے بعد (بے چین کھنچاؤ):</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="context-c">▶ C میجر میں E4 (پرسکون Mi)</button>
             <button class="btn-tool" data-play-custom="context-f">▶ F میجر میں E4 (بے تاب Ti)</button>
@@ -281,7 +347,7 @@ registerArticle({
         </div>
 
         <p>
-          اسی لیے Lauscher <strong>نسبتی/عملی سماعت</strong> تعمیر کرتا ہے: جب کان یہ پہچان لے کہ کوئی سُر یا کارڈ کلید میں کیا <em>کردار</em> ادا کر رہا ہے، تو آپ تمام 12 کلیدوں میں فوراً مہارت حاصل کر لیتے ہیں!
+          اسی لیے Lauscher <strong>نسبتی/عملی سماعت</strong> تعمیر کرتا ہے: جب کان یہ پہچان لے کہ کوئی سُر یا کورڈ کلید میں کیا <em>کردار</em> ادا کر رہا ہے، تو آپ تمام 12 کلیدوں میں فوراً مہارت حاصل کر لیتے ہیں!
         </p>
       </div>
     `,
@@ -309,6 +375,60 @@ registerArticle({
 
         <p>
           لهذا السبب يبني Lauscher <strong>الاستماع الوظيفي (النسبي)</strong>: ما إن تميّز أذنك <em>الدور</em> الذي تؤديه نغمة أو تآلف داخل سلم واحد، يمكنك نقل هذه الطلاقة فوراً إلى جميع السلالم الـ 12!
+        </p>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Bakgrund & pedagogik</span>
+        <h2>Varför samband är viktigare än frekvenser</h2>
+        <p class="article-lead">
+          Många tror att ett ”bra gehör” betyder att man direkt kan säga ”Det där var ett Fiss!” när en kaffekopp klirrar (så kallat <em>absolut gehör</em>). I själva verket fungerar musik helt annorlunda.
+        </p>
+
+        <h3>En ensam ton har ännu ingen känsla</h3>
+        <p>
+          Samma ton <strong>E</strong> låter varm, strålande och avslappnad i <strong>C-dur</strong> (för där är den den stora tersen <em>Mi</em>). Men spelar du exakt samma <strong>E</strong> i <strong>F-dur</strong> låter den plötsligt högspänd och pådrivande (för där är den ledtonen <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha-experimentet: samma ton E4 i två roller</h4>
+          <p>Hör exakt samma målton <strong>E4</strong> två gånger, en gång efter ett C-durackord (vila) och en gång efter ett F-durackord (spänning):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 i C-dur (avslappnat Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 i F-dur (spänt Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Just därför tränar vi här det <strong>funktionella (relativa) gehöret</strong>: örat lär sig vilken <em>roll</em> en ton eller ett ackord spelar i helheten, och den förmågan fungerar direkt i alla 12 tonarter!
+        </p>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Φιλοσοφία της ακρόασης</span>
+        <h2>Γιατί οι σχέσεις μετρούν περισσότερο από τις σκέτες συχνότητες</h2>
+        <p class="article-lead">
+          Πολλοί πιστεύουν ότι «καλό αυτί» σημαίνει να ακούς ένα φλιτζάνι που χτυπά και να φωνάζεις «φα♯!» (η λεγόμενη <em>απόλυτη ακοή</em>). Στην αληθινή μουσική ζωή όμως το συναίσθημα έρχεται από την αρμονική λειτουργία.
+        </p>
+
+        <h3>Μια νότα μόνη της δεν έχει συναίσθημα</h3>
+        <p>
+          Η ίδια ακριβώς νότα <strong>μι</strong> ακούγεται ζεστή, φωτεινή και γαλήνια μέσα στη <strong>Ντο μείζονα</strong> (γιατί εκεί είναι η ήρεμη μεγάλη τρίτη, <em>Mi</em>). Αν όμως την παίξεις μέσα στη <strong>Φα μείζονα</strong>, ξαφνικά λαχταρά να ανέβει (γιατί τώρα είναι ο προσαγωγέας, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Πείραμα: το ίδιο ακριβώς Μι4 σε δύο ρόλους</h4>
+          <p>Άκου δύο φορές την ίδια νότα-στόχο <strong>Μι4</strong>: μία μετά από συγχορδία C (ήρεμη άφιξη) και μία μετά από συγχορδία F (ανήσυχη κλίση):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ Μι4 σε Ντο μείζονα (ήρεμο Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ Μι4 σε Φα μείζονα (επίμονο Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Γι’ αυτό ο Lauscher χτίζει τη <strong>λειτουργική (σχετική) ακοή</strong>: μόλις το αυτί σου αναγνωρίζει ποιον <em>ρόλο</em> παίζει μια νότα ή μια συγχορδία μέσα στην τονικότητα, το μεταφέρεις αμέσως και στις 12 τονικότητες!
         </p>
       </div>
     `

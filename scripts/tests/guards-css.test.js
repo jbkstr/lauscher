@@ -5,6 +5,7 @@
 //  • color-mix() hat davor eine einfache Rückfallfarbe für dieselbe Eigenschaft
 //  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen sowie --*-strong auf --sage/--peach/--lilac
 //    in allen Themes (hell & dunkel); --status-ok/-warn/-err als Fläche/Symbol ≥ 3:1 auf Seitengrund & Karte
+//  • Themes für Farbsehschwächen (css/color-vision.css): Richtig und Falsch bleiben unter der jeweiligen Simulation getrennt
 //  • outline: none in :focus-Regeln nur mit sichtbarem Ersatz (Rahmen, Schatten, Fläche, SVG-Strich)
 //  • Hochkontrast (css/forced-colors.css): Farbvariablen vollständig, Zustände abgedeckt, nur Systemfarben
 //  • keine Überschriften oder verschachtelten Bedienelemente in <button> (index.html)
@@ -13,6 +14,7 @@
 "use strict";
 
 const cssLib = require("./lib/css.js");
+const { simulateColorVision, deltaE2000 } = require("./lib/color-vision.js");
 
 // ── Allowlists ────────────────────────────────────────────────────────────────────────────────────────────────
 // color-mix() ohne vorherige Rückfallfarbe. Schlüssel: Selektor (erste Zeile) + Eigenschaft. Ohne color-mix-Unterstützung
@@ -48,6 +50,7 @@ const FOCUS_OUTLINE_ALLOWLIST = new Map([
   ['.welcome-onboarding [tabindex="-1"]:focus', "Schritt-Überschriften bekommen den Fokus nur programmatisch (focusWelcomeStep)"],
   [".input-prompt:focus", "Prüfungsfrage bekommt den Fokus nur programmatisch beim Fragewechsel (focusExamQuestion), kein Bedienelement"],
   ["main:focus", "Ansicht bekommt den Fokus nur programmatisch beim Seitenwechsel (focusViewStart); sichtbar wird er am unterstrichenen Titel der Kopfzeile"],
+  ["#exerciseTutorialCard:focus", "Karte der Einführung bekommt den Fokus nur programmatisch zu Beginn eines Schritts (focusViewStart); sichtbar wird er am unterstrichenen Titel"],
   [".exam-result-title:focus", "Überschrift der Ergebnisseite bekommt den Fokus nur programmatisch (openExamResultView), kein Bedienelement"],
 ]);
 
@@ -313,6 +316,61 @@ module.exports = (t) => {
     assert.deepStrictEqual(failures, [], "Kontrast unter 4,5:1:\n  " + failures.join("\n  "));
   });
 
+  t.test("Themes für Farbsehschwächen: Richtig und Falsch bleiben mit der jeweiligen Farbsehschwäche unterscheidbar (hell & dunkel)", { tier: "fast", isolate: false }, () => {
+    const tokenSets = buildRootTokenResolver(tree());
+    // Paare, die allein eine Antwort als richtig oder falsch zeigen: Kachel, Rahmen/Schrift, Symbol, Klaviertaste
+    const PAIRS = [["--sage", "--peach"], ["--sage-strong", "--peach-strong"], ["--status-ok", "--status-err"], ["--sage", "--key-wrong-bg"]];
+    // Mindestabstand (CIEDE2000). Ohne Farben trägt allein die Helligkeit, die auch die Schrift auf der Fläche begrenzt.
+    const MIN = { protan: 30, deutan: 30, tritan: 30, achromat: 15 };
+    const smallest = (theme, appearance, kind) => {
+      const tokens = tokenSets(theme, appearance);
+      return PAIRS.map(([a, b]) => {
+        const [ca, cb] = [a, b].map(name => tokens.resolve(`var(${name})`));
+        assert.ok(ca && cb, `${theme}/${appearance}: ${a} oder ${b} nicht auflösbar`);
+        return { pair: `${a} ↔ ${b}`, distance: deltaE2000(simulateColorVision(ca, kind), simulateColorVision(cb, kind)) };
+      }).sort((x, y) => x.distance - y.distance)[0];
+    };
+
+    // Gegenprobe: Reines Rot und Grün rücken zusammen, Grau bleibt Grau, das Standard-Theme fällt durch
+    const [red, green, gray] = ["#C00000", "#7A7A00", "#808080"].map(cssLib.parseColor);
+    assert.ok(deltaE2000(simulateColorVision(red, "deutan"), simulateColorVision(green, "deutan")) < deltaE2000(red, green) / 2, "Simulation wirkungslos");
+    for (const kind of Object.keys(MIN)) assert.ok(deltaE2000(simulateColorVision(gray, kind), gray) < 1, `Grau verfärbt sich (${kind})`);
+    assert.ok(smallest("waldlichtung", "light", "protan").distance < 10, "Der Wächter erkennt Grün neben Pfirsich nicht mehr als verwechselbar");
+
+    const ids = [...getLex("COLOR_VISION_THEMES")].map(item => item.id);
+    assert.deepStrictEqual(ids, Object.keys(MIN).map(kind => `cvd-${kind}`));
+    const failures = [];
+    for (const id of ids) {
+      const kind = id.replace("cvd-", "");
+      for (const appearance of ["light", "dark"]) {
+        const { pair, distance } = smallest(id, appearance, kind);
+        if (distance < MIN[kind]) failures.push(`${id}/${appearance}: ${pair} = ${distance.toFixed(1)} (Ziel ${MIN[kind]})`);
+      }
+    }
+    assert.deepStrictEqual(failures, [], "Unter der Simulation zu ähnlich:\n  " + failures.join("\n  "));
+
+    // Heller und dunkler Block setzen dieselben Variablen, sonst bleibt im Dunkelmodus ein heller Wert stehen
+    const sheet = sheets.find(s => s.file === "css/color-vision.css").tree.children.filter(n => n.type === "rule");
+    for (const id of ids) {
+      const [light, dark] = [`:root[data-theme="${id}"]`, `:root[data-theme="${id}"][data-appearance="dark"]`]
+        .map(sel => sheet.filter(n => n.selectors.join() === sel).flatMap(n => n.decls.map(d => d.prop)).sort());
+      assert.ok(light.length > 40, `${id}: Farbblock nicht gefunden`);
+      assert.deepStrictEqual(dark, light, `${id}: heller und dunkler Block setzen verschiedene Variablen`);
+    }
+
+    // Vorschau-Tupfer und Statusleisten-Farbe (JS, Kopfskript) passen zu den Variablen im CSS
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const palette = getLex("THEME_PALETTE_META");
+    for (const id of ids) {
+      for (const appearance of ["light", "dark"]) {
+        const { tokens } = tokenSets(id, appearance);
+        const meta = palette[id][appearance];
+        assert.deepStrictEqual([meta.bg, ...meta.swatches], ["--bg-base", "--bg-base", "--sage", "--peach", "--lilac"].map(name => tokens.get(name).value), `THEME_PALETTE_META ${id}/${appearance}`);
+      }
+      assert.ok(html.includes(`"${id}": { light: "${palette[id].light.bg}", dark: "${palette[id].dark.bg}" }`), `metaColors im Kopfskript: ${id}`);
+    }
+  });
+
   t.test("var(--x) ohne Rückfall verweist nur auf definierte Custom Properties (CSS oder per JS gesetzt)", { tier: "fast", isolate: false }, () => {
     // Undefinierte Variable ohne Rückfall macht die Deklaration ungültig: Rahmen-Kurzschreibweisen verschwinden ganz,
     // Farben erben nur zufällig etwas Passendes.
@@ -360,6 +418,19 @@ module.exports = (t) => {
     const root = sheets.find(s => s.file === "css/tokens-themes.css").tree.children.find(n => n.type === "rule" && n.selectors.join() === ":root");
     const missing = root.decls.filter(d => d.prop.startsWith("--") && !HC_NON_COLOR_TOKENS.test(d.prop) && !palette.has(d.prop)).map(d => d.prop);
     assert.deepStrictEqual([...new Set(missing)], [], "Farbvariablen fehlen im Abschnitt „SVG & Canvas“ von css/forced-colors.css: " + missing.join(", "));
+
+    // Kleine Klaviatur der Übungshilfe: gefüllt sind nur Grundton und Zieltöne, alle anderen Tasten bleiben leer
+    const colors = new Map(rules.filter(n => n.selectors.join() === "svg,canvas").flatMap(n => n.decls.map(d => [d.prop, d.value])));
+    const fills = new Map();
+    cssLib.walk(sheets.find(s => s.file === "css/input-landscape-tools.css").tree, (node) => {
+      if (node.type !== "rule") return;
+      for (const sel of node.selectors.filter(s => s.startsWith(".ikb-"))) fills.set(sel, colors.get((node.decls.find(d => d.prop === "fill")?.value || "").slice(4, -1)));
+    });
+    for (const sel of [".ikb-white", ".ikb-black"]) {
+      assert.equal(fills.get(sel), "var(--hc-paper)", sel);
+      assert.equal(fills.get(`${sel}.is-root`), "var(--hc-accent)", `${sel}.is-root`);
+      assert.equal(fills.get(`${sel}.is-end.is-reveal`), "var(--hc-accent)", `${sel}.is-end`);
+    }
 
     const all = rules.flatMap(n => n.selectors).join("\n");
     for (const state of ['[aria-pressed="true"]', '[aria-checked="true"]', '[aria-selected="true"]', "[aria-current]", '[aria-invalid="true"]',
@@ -446,7 +517,31 @@ module.exports = (t) => {
     assert.ok(longest * 2 <= fallbackMs, `Animation ${longest} ms, Rückfall ${fallbackMs} ms: Auf langsamen Geräten schneidet der Rückfall sie ab`);
   });
 
-  t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js)", { tier: "fast", isolate: false }, () => {
+  t.test("Glas-Kapsel unten: gleiche Maße für Menü und Übungen, Übungen enden darüber, Weichzeichner abschaltbar", { tier: "fast", isolate: false }, () => {
+    const css = fs.readFileSync(path.join(ROOT, "css/exercise-fit-touch.css"), "utf8");
+    const rule = (re, what) => {
+      const m = re.exec(css);
+      assert.ok(m, `${what} fehlt oder umbenannt? Wächter anpassen`);
+      return m[1];
+    };
+    // Eine gemeinsame Regel, sonst springt die Kapsel beim Wechsel zwischen Menü und Übung
+    const shared = rule(/#appBottomBar > #bottomNav\.bottom-nav,\s*#appBottomBar > \.dock-bar \{([^}]*)\}/, "Gemeinsame Kapsel-Regel");
+    for (const prop of ["max-width", "height", "padding", "border-radius", "background"]) assert.match(shared, new RegExp(`(?:^|\\s)${prop}:`), `${prop} gehört in die gemeinsame Regel`);
+    assert.match(rule(/#viewExercise,\s*#viewWarmup \{([^}]*)\}/, "Abstand der Übungen"), /margin-bottom:\s*var\(--bottom-bar-h\)/, "Übungen müssen über der Kapsel enden");
+    assert.match(rule(/\.app-shell\.has-bottom-bar \.view-container::after \{([^}]*)\}/, "Platz am Ende scrollender Ansichten"), /var\(--bottom-bar-h\)/);
+    // Ältere Safari-Versionen lösen var() hier nicht zuverlässig auf
+    const blurs = [...css.matchAll(/^\s*(?:-webkit-)?backdrop-filter:\s*([^;]+);/gm)].map(m => m[1]);
+    assert.ok(blurs.length >= 4 && blurs.every(v => !v.includes("var(")), "backdrop-filter der Kapsel nur mit festen Werten");
+    // Nur unter der Navigation bewegt sich Inhalt. Weder Schalter noch Systemvorgabe
+    // dürfen eine der beiden Ebenen (Lichtbrechung und Tönung) übrig lassen.
+    for (const layer of ["before", "after"]) {
+      assert.ok(css.includes(`:root:not([data-transparency="reduced"]) #bottomNav::${layer}`));
+    }
+    assert.match(css, /:root:not\(\[data-transparency="reduced"\]\) #bottomNav\.has-capsule-lens::before \{[^}]*filter: url\(#capsuleLens\)/);
+    assert.match(css, /@media \(prefers-reduced-transparency: reduce\), \(prefers-contrast: more\)[\s\S]*?#bottomNav::before, #bottomNav::after \{\s*content: none !important;/);
+  });
+
+  t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js, a11y-smoke.js)", { tier: "fast", isolate: false }, () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     const state = fs.readFileSync(path.join(ROOT, "js/state.js"), "utf8");
     const darkSets = [];
@@ -459,7 +554,10 @@ module.exports = (t) => {
         darkSets.push({ where: `${name}:${text.slice(0, m.index).split("\n").length}`, ids: ids.join(",") });
       }
     }
-    assert.ok(darkSets.length >= 3, `Dark-only-Abfragen nicht gefunden (${darkSets.length})`);
+    const smoke = fs.readFileSync(path.join(ROOT, "scripts/a11y-smoke.js"), "utf8").match(/DARK_ONLY_THEMES = \[([^\]]*)\]/);
+    assert.ok(smoke, "DARK_ONLY_THEMES fehlt in scripts/a11y-smoke.js");
+    darkSets.push({ where: "scripts/a11y-smoke.js", ids: [...smoke[1].matchAll(/"([\w-]+)"/g)].map(x => x[1]).sort().join(",") });
+    assert.ok(darkSets.length >= 4, `Dark-only-Abfragen nicht gefunden (${darkSets.length})`);
     const distinct = [...new Set(darkSets.map(d => d.ids))];
     assert.strictEqual(distinct.length, 1, "Unterschiedliche Dark-only-Listen:\n  " + darkSets.map(d => `${d.where}: ${d.ids}`).join("\n  "));
     // Jedes eingebaute Theme steht im Kopfskript von index.html (sonst springt es beim Start auf das Standard-Theme)
@@ -471,6 +569,43 @@ module.exports = (t) => {
         assert.ok(palette[theme].light && palette[theme].dark, `THEME_PALETTE_META.${theme} braucht light & dark`);
       }
     }
+  });
+
+  t.test("Bühnen-Sticker liegt über #exerciseModuleCard, Popovers und Hinweis-Blasen darüber", { tier: "fast", isolate: false }, () => {
+    const moduleCardZ = [];
+    let stageWrapperZ = null;
+    let popoverZ = null;
+    let hintBubbleZ = null;
+    cssLib.walk(tree(), (node) => {
+      if (node.type !== "rule") return;
+      const zDecl = (node.decls || []).find(d => d.prop === "z-index");
+      if (!zDecl) return;
+      const val = parseInt(zDecl.value, 10);
+      for (const rawSel of node.selectors) {
+        const sel = rawSel.trim();
+        // #exerciseModuleCard als Ziel-Element (nicht Nachfahre danach, kein .tutorial-spotlight)
+        if (/#exerciseModuleCard(?:[:.[#][^\s>+~]*)?$/.test(sel) && !/\.tutorial-spotlight\b/.test(sel)) {
+          if (zDecl.value.trim() !== "auto") moduleCardZ.push(`${node.file}:${zDecl.line} ${sel} { z-index: ${zDecl.value} }`);
+        }
+        if (/#viewExercise\s*>\s*\.stage-wrapper:has\([^)]*#centralStageCard/.test(sel) && Number.isFinite(val)) {
+          stageWrapperZ = val;
+        }
+        if (/^#exerciseModuleCard\s*>\s*\.module-inline-popover$/.test(sel) && Number.isFinite(val)) {
+          popoverZ = val;
+        }
+        if (/^\.modes-root-hint-bubble$/.test(sel) && Number.isFinite(val)) {
+          hintBubbleZ = val;
+        }
+      }
+    });
+    assert.deepStrictEqual(
+      moduleCardZ,
+      [],
+      "#exerciseModuleCard darf keinen eigenen z-index (Stacking Context) bekommen, sonst schneidet es den Bühnen-Sticker ab:\n  " + moduleCardZ.join("\n  ")
+    );
+    assert.ok(Number.isFinite(stageWrapperZ) && stageWrapperZ > 0, "Sticker-Ebene (.stage-wrapper) braucht positiven z-index");
+    assert.ok(Number.isFinite(popoverZ) && popoverZ > stageWrapperZ, `Popovers (${popoverZ}) müssen über dem Sticker (${stageWrapperZ}) liegen`);
+    assert.ok(Number.isFinite(hintBubbleZ) && hintBubbleZ > stageWrapperZ, `Hinweis-Blasen (${hintBubbleZ}) müssen über dem Sticker (${stageWrapperZ}) liegen`);
   });
 };
 

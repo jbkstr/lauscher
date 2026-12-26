@@ -422,7 +422,7 @@ registerRenderers("notation", {
       </div>
       <h4>When Accidentals Rule the Whole Staff</h4>
       <p>
-        Instead of printing a <code>♯</code> or <code>♭</code> in front of every bar, key signatures sit right <strong>next to the clef</strong> and automatically reshape those note letters across <strong>every octave</strong> unless cancelled by a natural sign (<code>♮</code>).
+        Instead of printing a <code>♯</code> or <code>♭</code> in front of every bar, key signatures sit right <strong>next to the clef</strong> and automatically reshape those note letters across <strong>every octave</strong> unless canceled by a natural sign (<code>♮</code>).
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -434,6 +434,434 @@ registerRenderers("notation", {
           ${keySigFlatSvg}
           <h5>Flat Keys (Order: B♭ – E♭ – A♭ – D♭ – G♭ – C♭)</h5>
           <p>In <strong>E♭ Major (3♭)</strong> <code>B♭</code>, <code>E♭</code> and <code>A♭</code> govern the staff from the start, shifting every matching line or space until a natural (<code>♮</code>) cancels it.</p>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  nl: function renderNotationReferenceHTML_NL() {
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. De 5-lijnige notenbalk</span>
+        <span class="k-ratio-chip">Lijnen &amp; tussenruimtes</span>
+      </div>
+      <h4>Hoe toonhoogte &amp; tijd op papier worden vastgelegd</h4>
+      <p>
+        Standaardnotatie werkt als een muzikale grafiek: de <strong>verticale as</strong> geeft de toonhoogte weer (hoger op de pagina = hogere frequentie, lager = diepere toon), terwijl de <strong>horizontale as</strong> van links naar rechts door de tijd beweegt.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Altijd van onder naar boven tellen:</strong> Elke notenbalk bestaat uit <strong>5 lijnen</strong> (lijn 1 onderaan tot lijn 5 bovenaan) met daartussen <strong>4 tussenruimtes</strong>.</li>
+        <li><strong>Afwisselend lijn – tussenruimte – lijn:</strong> Van elke lijn naar de direct aangrenzende tussenruimte ga je precies <strong>één stamtoon</strong> omhoog of omlaag (<code>C → D → E → F → G → A → B</code>).</li>
+        <li><strong>Waarom sleutels bestaan:</strong> Op zichzelf hebben vijf lijnen nog geen toonnamen — de <strong>sleutel</strong> legt één onmiskenbaar ankerpunt op een specifieke lijn vast, zodat alle omliggende noten direct op hun plek vallen.</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. Toonnamen &amp; octaven</span>
+        <span class="k-ratio-chip" dir="ltr">C2 • C3 • C4 • C5</span>
+      </div>
+      <h4>Welke C? Octaafnummers, centrale C &amp; c'</h4>
+      <p>
+        De zeven stamtonen <code>C D E F G A B</code> herhalen zich over het hele klavier. Een losse letter vertelt je dus alleen <em>welke</em> toets in het patroon wordt bedoeld – niet <em>waar</em> hij zit. Door het octaaf toe te voegen leg je precies één toets vast: <code>C4</code> is niet zomaar een C, het is de centrale C.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Elk octaaf begint op C:</strong> Elk octaafnummer loopt van <code>C</code> tot en met <code>B</code> en verspringt pas bij de volgende C. Daarom ligt <code>B3</code> direct <em>onder</em> <code>C4</code>, en niet erboven.</li>
+        <li><strong>Wetenschappelijke toonnotatie:</strong> De centrale C is <code>C4</code> en de kamertoon A is <code>A4</code> = 440 Hz. Eén octaaf hoger is <code>C5</code>, één octaaf lager <code>C3</code>. De piano loopt van <code>A0</code> tot <code>C8</code>.</li>
+        <li><strong>Helmholtznotatie (Duitse en oudere Engelse teksten):</strong> Hoofdletters versus kleine letters met streepjes. <code>C</code> (groot octaaf) = C2, <code>c</code> (klein octaaf) = C3, <code>c'</code> (eengestreept octaaf) = C4, <code>c''</code> (tweegestreept) = C5, <code>c'''</code> (driegestreept) = C6. Onder het groot octaaf komen <code>C₁</code> (contra, = C1) en <code>C₂</code> (subcontra, = C0).</li>
+        <li><strong>Waarom hoofdletters en kleine letters?</strong> De namen stammen uit de oude Duitse orgeltabulatuur: lage noten werden als hoofdletters geschreven, hogere in kleine letters, en elk volgend octaaf kreeg een streepje boven de letter – vandaar “eengestreept”, “tweegestreept” enzovoort. Vuistregel voor kleine letters: aantal streepjes + 3 = octaafnummer.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Bassleutel: C2, C3, C4</h5>
+          <p>Drie C's telkens een octaaf uit elkaar: <code>C2</code> op de 2e hulplijn eronder, <code>C3</code> in de 2e tussenruimte en <code>C4</code> op de 1e hulplijn erboven.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Vioolsleutel: C4, C5, C6</h5>
+          <p>De vioolsleutel gaat verder: <code>C4</code> op de 1e hulplijn eronder, <code>C5</code> in de 3e tussenruimte en <code>C6</code> op de 2e hulplijn erboven.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Alle octaven van de piano op een rij:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Octaaf 0</strong> (subcontra, <code>C₂ – B₂</code>): alleen de drie laagste pianotoetsen, vanaf <code>A0</code> (27,5 Hz).</li>
+        <li><strong>Octaaf 1</strong> (contra, <code>C₁ – B₁</code>): de diepste bastonen, bijv. de lage <code>E1</code> van contrabas en basgitaar (41 Hz).</li>
+        <li><strong>Octaaf 2</strong> (groot, <code>C – B</code>): bijv. de C-snaar van de cello en de lage <code>E2</code> van de gitaar.</li>
+        <li><strong>Octaaf 3</strong> (klein, <code>c – b</code>): het kernbereik van mannenstemmen; de laagste noot van de viool is <code>G3</code>.</li>
+        <li><strong>Octaaf 4</strong> (eengestreept, <code>c' – b'</code>): centrale C en stemtoon <code>A4</code> = 440 Hz.</li>
+        <li><strong>Octaaf 5</strong> (tweegestreept, <code>c'' – b''</code>): hoge vrouwenstemmen, dwarsfluit en viool.</li>
+        <li><strong>Octaaf 6</strong> (driegestreept, <code>c''' – b'''</code>): piccolo en hoogste sopraannoten – de Koningin van de Nacht zingt tot <code>F6</code>.</li>
+        <li><strong>Octaaf 7</strong> (viergestreept, <code>c'''' – b''''</code>), gevolgd door alleen nog <code>C8</code>, de hoogste pianotoets.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>In deze app:</strong> De labels onder de noten volgen je instelling voor “Nootbenaming” in de app-instellingen: “Internationaal” toont <code>C4</code>, <code>F♯5</code>, <code>B2</code>; “Duits” toont <code>c'</code>, <code>fis''</code>, <code>H</code>.</div>
+        <div><strong>Let op bij keyboards &amp; DAW's:</strong> Sommige programma's en instrumenten (bijv. Ableton Live of Yamaha-keyboards) noemen de centrale C <code>C3</code> in plaats van <code>C4</code>. Het MIDI-nummer is altijd eenduidig: de centrale C is altijd noot 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. De 3 hoofdsleutels (plus speciale sleutels)</span>
+        <span class="k-ratio-chip">Viool • Bas • Alt</span>
+      </div>
+      <h4>Drie vensters op hetzelfde klavier</h4>
+      <p>
+        De gloeiende oranje lijn markeert de <strong>ankernoot</strong> van elke sleutel. Prent dat ene herkenningspunt in je geheugen en je leest elke andere lijn of tussenruimte razendsnel.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>Vioolsleutel (G-sleutel)</h5>
+          <p>De middelste krul draait precies om <strong>lijn 2 van onderaf = G4</strong>. Standaard voor zang (sopraan/alt), viool, dwarsfluit, trompet, gitaar en de rechterhand op de piano.</p>
+          <p><strong>Ezelsbruggetjes (onder → boven):</strong> Lijnen <em>E4 – G4 – B4 – D5 – F5</em> (“Een Goede Boer Drinkt Fris”); tussenruimtes spellen <em>F4 – A4 – C5 – E5</em> (“FACE”).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Hoor ankernoot G4</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>Bassleutel (F-sleutel)</h5>
+          <p>De twee stippen omsluiten <strong>lijn 4 van onderaf = F3</strong>. Onmisbaar voor de linkerhand op de piano, cello, contrabas, basgitaar, trombone, fagot en lage stemmen.</p>
+          <p><strong>Ezelsbruggetjes (onder → boven):</strong> Lijnen <em>G2 – B2 – D3 – F3 – A3</em> (“Goede Boeren Doen Flinke Arbeid”); tussenruimtes <em>A2 – C3 – E3 – G3</em> (“Alle Cavia’s Eten Gras”).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Hoor ankernoot F3</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>Altsleutel (C-sleutel)</h5>
+          <p>De middelste inkeping wijst precies naar <strong>lijn 3 (precies in het midden) = centrale C (C4)</strong>. De dagelijkse sleutel voor de altviool en klassieke vocale of ensemblepartituren.</p>
+          <p><strong>Symmetrie-truc:</strong> Met <code>C4</code> pal in het midden geeft omhoog stappen <em>E4</em> (lijn 4) &amp; <em>G4</em> (lijn 5), en omlaag stappen <em>A3</em> (lijn 2) &amp; <em>F3</em> (lijn 1).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Hoor ankernoot C4</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>Dezelfde centrale C (C4) verbindt alle drie de sleutels:</strong> In de <strong>vioolsleutel</strong> rust C4 op de 1e hulplijn <em>eronder</em>; in de <strong>altsleutel</strong> zit hij precies in het <em>midden (lijn 3)</em>; en in de <strong>bassleutel</strong> zweeft hij op de 1e hulplijn <em>erboven</em>!</div>
+        <div><strong>Speciale sleutels (vooruitblik):</strong> De <strong>tenorsleutel</strong> schuift dezelfde C-sleutel omhoog naar lijn 4 voor hoge cello-, fagot- en trombonepartijen, terwijl octaafsleutels (vioolsleutel met een kleine 8 eronder of erboven) gitaar of piccolo netjes een octaaf transponeren zonder wirwar van hulplijnen.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Tot 3 hulplijnen lezen</span>
+        <span class="k-ratio-chip">±3 hulplijnen</span>
+      </div>
+      <h4>Boven en onder de balk lezen zonder traag te tellen</h4>
+      <p>
+        Wanneer noten boven lijn 5 uitstijgen of onder lijn 1 duiken, verlengen korte horizontale streepjes — <strong>hulplijnen</strong> genoemd — de notenbalk alleen bij die noten. Deze trainer behandelt tot <strong>3 hulplijnen in beide richtingen</strong> — het kernbereik dat nodig is voor echte orkest-, band- en pianopartituren.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>Vioolsleutel: ±3 hulplijnen</h5>
+          <p>Links: 3e, 2e &amp; 1e hulplijn eronder (<code>F3 – A3 – C4</code>); midden: lijn 3 <code>B4</code>; rechts: 1e, 2e &amp; 3e hulplijn erboven (<code>A5 – C6 – E6</code>).</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>Bassleutel: lage uitbreiding &amp; hoge passages</h5>
+          <p>Onder de notenbalk: 3 hulplijnen reiken via <code>E2 – C2</code> omlaag tot de lage <code>A1</code>; boven de balk: omhoog voorbij de centrale C (<code>C4</code>) naar <code>E4</code> en <code>G4</code>.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>Leer 2 anker-“boeien” buiten de notenbalk:</strong> In plaats van telkens elk streepje vanaf nul te tellen, prent je de 1e &amp; 2e hulplijn in (bijv. <code>C4</code> &amp; <code>A3</code> onder de vioolsleutel; <code>A5</code> &amp; <code>C6</code> erboven) en lees je directe stappen erboven of eronder.</li>
+        <li><strong>Let op sprongen van lijn naar lijn en ruimte naar ruimte:</strong> Direct van de ene hulplijn naar de volgende springen omspant altijd een <strong>terts</strong> (net als bij het stapelen van drieklanken!).</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Voortekens &amp; notatiesystemen</span>
+        <span class="k-ratio-chip">♯ • ♭ • B vs. H</span>
+      </div>
+      <h4>Zwarte toetsen, enharmoniek &amp; internationale vs. Duitse spelling</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>Kruis (<code>♯</code>):</strong> Verhoogt de toonhoogte met <strong>1 halve toon</strong> (één toets naar rechts). <code>F</code> wordt <code>F♯</code> (Fis).</li>
+            <li><strong>Mol (<code>♭</code>):</strong> Verlaagt de toonhoogte met <strong>1 halve toon</strong> (één toets naar links). <code>G</code> wordt <code>G♭</code> (Ges).</li>
+            <li><strong>Enharmonische verwisseling:</strong> Op de piano klinken <code>F♯</code> en <code>G♭</code> op precies dezelfde fysieke toets — hun spelling op papier vertelt in welke richting de harmonie oplost.</li>
+            <li><strong>Duits vs. internationaal:</strong> In Duitse partituren heet de stamtoon B <strong>H</strong>, terwijl een verlaagde B♭ (Bes) <strong>B</strong> heet! Je kunt beide conventies op elk moment wisselen in <em>App-instellingen</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Vaste voortekens &amp; van blad lezen</span>
+        <span class="k-ratio-chip">Vaste ♯/♭ + ♮</span>
+      </div>
+      <h4>Wanneer voortekens de hele notenbalk bepalen</h4>
+      <p>
+        In plaats van voor elke maat een <code>♯</code> of <code>♭</code> te drukken, staan vaste voortekens direct <strong>naast de sleutel</strong> en veranderen ze automatisch die toonnamen in <strong>elk octaaf</strong>, tenzij een herstellingsteken (<code>♮</code>) dat opheft.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>Toonsoorten met kruisen (volgorde: F♯ – C♯ – G♯ – D♯ – A♯ – E♯)</h5>
+          <p>In <strong>D-majeur (2♯)</strong> klinkt elke genoteerde <code>F</code> als <code>F♯</code> en elke <code>C</code> als <code>C♯</code> — alleen het <code>♮</code> vóór de derde noot brengt de witte toets <code>F</code> terug.</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>Toonsoorten met mollen (volgorde: B♭ – E♭ – A♭ – D♭ – G♭ – C♭)</h5>
+          <p>In <strong>Es-majeur (E♭, 3♭)</strong> bepalen <code>B♭</code>, <code>E♭</code> en <code>A♭</code> vanaf het begin de notenbalk en verschuiven ze elke bijbehorende lijn of tussenruimte totdat een herstellingsteken (<code>♮</code>) dat opheft.</p>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  no: function renderNotationReferenceHTML_NO() {
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. 5-linjers notesystem</span>
+        <span class="k-ratio-chip">Linjer &amp; mellomrom</span>
+      </div>
+      <h4>Hvordan tonehøyde &amp; tid festes på papiret</h4>
+      <p>
+        Standardnotasjon fungerer som en musikalsk graf: den <strong>loddrette aksen</strong> viser tonehøyden (høyere på siden = høyere frekvens, lavere = dypere tone), mens den <strong>vannrette aksen</strong> går gjennom tiden fra venstre mot høyre.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Tell alltid nedenfra og opp:</strong> Hvert notesystem har <strong>5 linjer</strong> (linje 1 nederst til linje 5 øverst) med <strong>4 mellomrom</strong> imellom.</li>
+        <li><strong>Annenhver linje – mellomrom – linje:</strong> Fra hver linje til nærmeste mellomrom går du nøyaktig <strong>én stamtone</strong> opp eller ned (<code>C → D → E → F → G → A → H</code>).</li>
+        <li><strong>Hvorfor nøkler finnes:</strong> Alene har ikke fem linjer tonenavn ennå – <strong>nøkkelen</strong> låser ett tydelig ankerpunkt til en bestemt linje, så alle omliggende toner faller på plass med én gang.</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. Tonenavn &amp; oktaver</span>
+        <span class="k-ratio-chip" dir="ltr">C2 • C3 • C4 • C5</span>
+      </div>
+      <h4>Hvilken C? Oktavnumre, enstrøken C &amp; c'</h4>
+      <p>
+        De sju stamtonene <code>C D E F G A H</code> gjentar seg over hele klaviaturet. En enkelt bokstav forteller altså bare <em>hvilken</em> tangent i mønsteret som menes – ikke <em>hvor</em> den ligger. Med oktavtallet peker du ut nøyaktig én tangent: <code>C4</code> er ikke bare en C, det er enstrøken C (c').
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Hver oktav starter på C:</strong> Hvert oktavnummer går fra <code>C</code> til og med <code>H</code> (internasjonalt <code>B</code>) og hopper først opp ved neste C. Derfor ligger <code>H3</code> rett <em>under</em> <code>C4</code>, ikke over.</li>
+        <li><strong>Vitenskapelig tonenotasjon:</strong> Enstrøken C er <code>C4</code> og kammertonen A er <code>A4</code> = 440 Hz. Én oktav høyere er <code>C5</code>, én oktav lavere <code>C3</code>. Pianoet går fra <code>A0</code> til <code>C8</code>.</li>
+        <li><strong>Helmholtz-notasjon (norsk/tysk og eldre fagbøker):</strong> Store bokstaver mot små bokstaver med strøktegn. <code>C</code> (stor oktav) = C2, <code>c</code> (lille oktav) = C3, <code>c'</code> (enstrøken oktav) = C4, <code>c''</code> (tostrøken) = C5, <code>c'''</code> (trestrøken) = C6. Under stor oktav kommer <code>C₁</code> (kontra, = C1) og <code>C₂</code> (subkontra, = C0).</li>
+        <li><strong>Hvorfor store og små bokstaver?</strong> Navnene stammer fra gammel tysk orgeltabulatur: dype toner ble skrevet med store bokstaver, lysere med små, og hver nye oktav fikk et strøk over bokstaven – derav «enstrøken», «tostrøken» osv. Huskeregel for små bokstaver: antall strøk + 3 = oktavnummer.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Bassnøkkel: C2, C3, C4</h5>
+          <p>Tre C-er med én oktavs avstand: <code>C2</code> på 2. hjelpelinje under, <code>C3</code> i 2. mellomrom og <code>C4</code> på 1. hjelpelinje over.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Diskantnøkkel: C4, C5, C6</h5>
+          <p>Diskantnøkkelen fortsetter videre: <code>C4</code> på 1. hjelpelinje under, <code>C5</code> i 3. mellomrom og <code>C6</code> på 2. hjelpelinje over.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Alle oktavene på pianoet samlet:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Oktav 0</strong> (subkontra, <code>C₂ – H₂</code>): bare de tre dypeste pianotangentene, fra <code>A0</code> (27,5 Hz).</li>
+        <li><strong>Oktav 1</strong> (kontra, <code>C₁ – H₁</code>): de dypeste basstonene, f.eks. dype <code>E1</code> på kontrabass og elbass (41 Hz).</li>
+        <li><strong>Oktav 2</strong> (stor, <code>C – H</code>): f.eks. C-strengen på cello og dype <code>E2</code> på gitar.</li>
+        <li><strong>Oktav 3</strong> (lille, <code>c – h</code>): kjerneområdet for mannsstemmer; laveste tone på fiolin er <code>G3</code>.</li>
+        <li><strong>Oktav 4</strong> (enstrøken, <code>c' – h'</code>): enstrøken C og kammertonen <code>A4</code> = 440 Hz.</li>
+        <li><strong>Oktav 5</strong> (tostrøken, <code>c'' – h''</code>): lyse kvinnestemmer, tverrfløyte og fiolin.</li>
+        <li><strong>Oktav 6</strong> (trestrøken, <code>c''' – h'''</code>): pikkolo og høyeste soprantoner – Nattens dronning synger opp til <code>F6</code>.</li>
+        <li><strong>Oktav 7</strong> (firstrøken, <code>c'''' – h''''</code>), etterfulgt av bare <code>C8</code>, den lyseste pianotangenten.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>I denne appen:</strong> Etikettene under notene følger valget ditt for «Tonenavn» i innstillingene: «Norsk» viser <code>c'</code>, <code>fiss''</code>, <code>H</code>; «Internasjonalt» viser <code>C4</code>, <code>F♯5</code>, <code>B2</code>.</div>
+        <div><strong>Merk ved keyboards &amp; DAW-er:</strong> Noen programmer og instrumenter (f.eks. Ableton Live eller Yamaha-keyboards) kaller enstrøken C for <code>C3</code> i stedet for <code>C4</code>. MIDI-nummeret er alltid entydig: enstrøken C er alltid note 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. De 3 hovednøklene (pluss spesialnøkler)</span>
+        <span class="k-ratio-chip">Diskant • Bass • Alt</span>
+      </div>
+      <h4>Tre vinduer mot det samme klaviaturet</h4>
+      <p>
+        Den glødende oransje linjen markerer <strong>ankertonen</strong> til hver nøkkel. Fest det ene holdepunktet i minnet, så leser du raskt alle andre linjer og mellomrom.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>Diskantnøkkel (G-nøkkel)</h5>
+          <p>Midtspiralen slynger seg rundt <strong>2. linje nedenfra = g' (G4)</strong>. Standard for sang (sopran/alt), fiolin, fløyte, trompet, gitar og høyre hånd på piano.</p>
+          <p><strong>Huskeregler (nedenfra → opp):</strong> Linjer <em>E4 – G4 – H4 – D5 – F5</em> («En God Hund Drikker Friskt»); mellomrom danner <em>F4 – A4 – C5 – E5</em> («FACE»).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Hør ankertone G4</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>Bassnøkkel (F-nøkkel)</h5>
+          <p>De to prikkene rammer inn <strong>4. linje nedenfra = f (F3)</strong>. Uunnværlig for venstre hånd på piano, cello, kontrabass, elbass, trombone, fagott og dype stemmer.</p>
+          <p><strong>Huskeregler (nedenfra → opp):</strong> Linjer <em>G2 – H2 – D3 – F3 – A3</em> («Gode Hunder Danser For Alle»); mellomrom <em>A2 – C3 – E3 – G3</em> («Alle Cellister Elsker Grøt»).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Hør ankertone F3</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>Altnøkkel (C-nøkkel)</h5>
+          <p>Midtspissen peker rett på <strong>3. linje (midt i systemet) = enstrøken C (c' / C4)</strong>. Hverdagsnøkkelen for bratsj og klassiske vokal- eller ensemblepartiturer.</p>
+          <p><strong>Symmetritriks:</strong> Med <code>C4</code> midt på gir steg oppover <em>E4</em> (linje 4) &amp; <em>G4</em> (linje 5), og steg nedover <em>A3</em> (linje 2) &amp; <em>F3</em> (linje 1).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Hør ankertone C4</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>Den samme enstrøken C (C4) binder alle tre nøklene sammen:</strong> I <strong>diskantnøkkel</strong> hviler C4 på 1. hjelpelinje <em>under</em>; i <strong>altnøkkel</strong> sitter den midt på <em>(linje 3)</em>; og i <strong>bassnøkkel</strong> svever den på 1. hjelpelinje <em>over</em>!</div>
+        <div><strong>Spesialnøkler (blikk fremover):</strong> <strong>Tenornøkkelen</strong> flytter den samme C-nøkkelen opp til 4. linje for høye cello-, fagott- og trombonepartier, mens oktavnøkler (diskantnøkkel med et lite 8-tall under eller over) transponerer gitar eller pikkolo én oktav uten virvar av hjelpelinjer.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Lese opptil 3 hjelpelinjer</span>
+        <span class="k-ratio-chip">±3 hjelpelinjer</span>
+      </div>
+      <h4>Lese over og under systemet uten å telle sakte</h4>
+      <p>
+        Når toner stiger over linje 5 eller dykker under linje 1, forlenger korte vannrette streker – kalt <strong>hjelpelinjer</strong> – notesystemet bare for disse tonene. Denne treneren dekker opptil <strong>3 hjelpelinjer i begge retninger</strong> – kjerneområdet du møter i ekte orkester-, band- og pianonoter.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>Diskantnøkkel: ±3 hjelpelinjer</h5>
+          <p>Til venstre: 3., 2. &amp; 1. hjelpelinje under (<code>F3 – A3 – C4</code>); i midten: 3. linje <code>H4</code>; til høyre: 1., 2. &amp; 3. hjelpelinje over (<code>A5 – C6 – E6</code>).</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>Bassnøkkel: dybde &amp; høye passasjer</h5>
+          <p>Under systemet: 3 hjelpelinjer når via <code>E2 – C2</code> helt ned til dype <code>A1</code>; over systemet: opp forbi enstrøken C (<code>C4</code>) til <code>E4</code> og <code>G4</code>.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>Lær deg 2 anker-«bøyer» utenfor systemet:</strong> I stedet for å telle hver strek fra null hver gang, lær 1. &amp; 2. hjelpelinje utenat (f.eks. <code>C4</code> &amp; <code>A3</code> under diskantnøkkelen; <code>A5</code> &amp; <code>C6</code> over) og les nabotonene direkte derfra.</li>
+        <li><strong>Se etter sprang fra linje til linje og mellomrom til mellomrom:</strong> Å hoppe rett fra én hjelpelinje til neste spenner alltid over en <strong>ters</strong> (akkurat som når man stabler treklanger!).</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Fortegn &amp; notasjonssystemer</span>
+        <span class="k-ratio-chip">♯ • ♭ • H vs. B</span>
+      </div>
+      <h4>Svarte tangenter, enharmonikk &amp; nordisk vs. internasjonal skrivemåte</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B4 (B♭4)</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>Kryss (<code>♯</code>):</strong> Hever tonen med <strong>1 halvtone</strong> (én tangent mot høyre). <code>F</code> blir <code>F♯</code> (Fiss).</li>
+            <li><strong>B-fortegn (<code>♭</code>):</strong> Senker tonen med <strong>1 halvtone</strong> (én tangent mot venstre). <code>G</code> blir <code>G♭</code> (Gess).</li>
+            <li><strong>Enharmonisk forveksling:</strong> På pianoet klinger <code>F♯</code> og <code>G♭</code> på nøyaktig samme tangent – skrivemåten på papiret viser hvilken retning harmonien løser seg opp i.</li>
+            <li><strong>Nordisk/tysk vs. internasjonalt:</strong> I norsk og tysk tradisjon heter stamtonen <strong>H</strong>, mens senket H heter <strong>B</strong> (internasjonalt kalles disse <code>B</code> og <code>B♭</code>)! Du kan bytte mellom begge systemene når som helst under <em>Innstillinger</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Faste fortegn &amp; bladlesing</span>
+        <span class="k-ratio-chip">Faste ♯/♭ + ♮</span>
+      </div>
+      <h4>Når fortegn styrer hele notesystemet</h4>
+      <p>
+        I stedet for å trykke <code>♯</code> eller <code>♭</code> foran hver takt står faste fortegn rett <strong>ved nøkkelen</strong> og endrer automatisk disse tonene i <strong>hver oktav</strong>, helt til et oppløsningstegn (<code>♮</code>) opphever det.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>Krysstonearter (rekkefølge: Fiss – Ciss – Giss – Diss – Aiss – Eiss)</h5>
+          <p>I <strong>D-dur (2♯)</strong> klinger hver notert <code>F</code> som <code>Fiss</code> og hver <code>C</code> som <code>Ciss</code> – bare oppløsningstegnet <code>♮</code> foran den tredje noten henter tilbake den hvite tangenten <code>F</code>.</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>B-tonearter (rekkefølge: B – Ess – Ass – Dess – Gess – Cess)</h5>
+          <p>I <strong>Ess-dur (E♭, 3♭)</strong> styrer <code>B</code>, <code>Ess</code> og <code>Ass</code> notesystemet fra starten og senker hver tilhørende linje eller mellomrom til et oppløsningstegn (<code>♮</code>) opphever det.</p>
         </div>
       </div>
     </article>
@@ -544,7 +972,7 @@ registerRenderers("notation", {
       </div>
       <h4>Trois regards sur le même clavier</h4>
       <p>
-        La ligne surlignée en orange indique le <strong>point d’ancrage</strong> exact de chaque clé. Retenez ce repère unique pour déduire toutes les notes voisines en un instant.
+        La ligne surlignée en orange indique le <strong>point d’ancrage</strong> exact de chaque clé. Retiens ce repère unique pour déduire toutes les notes voisines en un instant.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -583,7 +1011,7 @@ registerRenderers("notation", {
       </div>
       <h4>Lire haut et bas sans jamais compter une par une</h4>
       <p>
-        Lorsque la mélodie sort des 5 lignes, de courts traits appelés <strong>lignes supplémentaires</strong> prolongent localement la portée. Vous travaillez ici jusqu’à <strong>3 lignes supplémentaires en haut et en bas</strong> — la tessiture réelle des partitions d’orchestre et de piano.
+        Lorsque la mélodie sort des 5 lignes, de courts traits appelés <strong>lignes supplémentaires</strong> prolongent localement la portée. Tu travailles ici jusqu’à <strong>3 lignes supplémentaires en haut et en bas</strong> — la tessiture réelle des partitions d’orchestre et de piano.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -598,8 +1026,8 @@ registerRenderers("notation", {
         </div>
       </div>
       <ul class="k-physics-list">
-        <li><strong>Mémorisez 2 balises hors portée :</strong> Fixez la 1re et la 2e ligne supplémentaire (ex. <code>C4</code> et <code>A3</code> sous la clé de Sol, <code>A5</code> et <code>C6</code> au-dessus) pour identifier instantanément chaque degré voisin.</li>
-        <li><strong>Repérez les sauts de tierce :</strong> Passer directement d’une ligne supplémentaire à la suivante saute toujours une <strong>tierce</strong> (principe des accords empilés).</li>
+        <li><strong>Mémorise 2 balises hors portée :</strong> Fixe la 1re et la 2e ligne supplémentaire (ex. <code>C4</code> et <code>A3</code> sous la clé de Sol, <code>A5</code> et <code>C6</code> au-dessus) pour identifier instantanément chaque degré voisin.</li>
+        <li><strong>Repère les sauts de tierce :</strong> Passer directement d’une ligne supplémentaire à la suivante saute toujours une <strong>tierce</strong> (principe des accords empilés).</li>
       </ul>
     </article>
 
@@ -623,7 +1051,7 @@ registerRenderers("notation", {
             <li><strong>Dièse (<code>♯</code>) :</strong> Monte la note d’<strong>1 demi-ton</strong> (une touche à droite). <code>F</code> devient <code>F♯</code>.</li>
             <li><strong>Bémol (<code>♭</code>) :</strong> Abaisse la note d’<strong>1 demi-ton</strong> (une touche à gauche). <code>G</code> devient <code>G♭</code>.</li>
             <li><strong>Enharmonie :</strong> Sur un clavier, <code>F♯</code> et <code>G♭</code> frappent exactement la même touche noire — seule leur fonction harmonique change l’écriture.</li>
-            <li><strong>Attention notation allemande :</strong> En notation allemande, la note blanche <em>Si (B)</em> s’écrit <strong>H</strong>, et le <em>Si♭ (B♭)</em> s’écrit <strong>B</strong> ! Basculez facilement entre les deux systèmes dans les <em>Réglages de l’application</em>.</li>
+            <li><strong>Attention notation allemande :</strong> En notation allemande, la note blanche <em>Si (B)</em> s’écrit <strong>H</strong>, et le <em>Si♭ (B♭)</em> s’écrit <strong>B</strong> ! Bascule facilement entre les deux systèmes dans les <em>Réglages de l’application</em>.</li>
           </ul>
         </div>
       </div>
@@ -2147,6 +2575,443 @@ registerRenderers("notation", {
           ${keySigFlatSvg}
           <h5>مقامات البيمول (الترتيب: B – E – A – D – G – C)</h5>
           <p>في <strong>E♭ كبير (3♭)</strong> تحكم <code>B♭</code> و<code>E♭</code> و<code>A♭</code> المدرج منذ البداية حتى تلغيها علامة بيكار (<code>♮</code>) محتملة.</p>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  sv: function renderNotationReferenceHTML_SV() {
+
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <!-- 1. Aufbau des 5-Linien-Systems -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Systemet med 5 linjer</span>
+        <span class="k-ratio-chip">Linjer &amp; mellanrum</span>
+      </div>
+      <h4>Så blir musik synlig på papper</h4>
+      <p>
+        Notskrift fungerar som ett koordinatsystem: den <strong>lodräta axeln</strong> bestämmer tonhöjden (längre upp = högre ton, längre ner = lägre ton), och den <strong>vågräta axeln</strong> läser man som text från vänster till höger genom tiden.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Räkna alltid nerifrån och upp:</strong> Det vanliga notsystemet består av <strong>5 notlinjer</strong> (1 = understa linjen till 5 = översta linjen) och <strong>4 mellanrum</strong> däremellan.</li>
+        <li><strong>Omväxlande linje – mellanrum – linje:</strong> Varje steg från ett mellanrum till nästa linje (eller tvärtom) går exakt <strong>en stamton</strong> vidare i alfabetet (<code>C → D → E → F → G → A → B</code>).</li>
+        <li><strong>Varför man behöver en klav:</strong> Utan klav är linjer och mellanrum namnlösa. Det är klaven som förankrar <em>en fast referenspunkt</em> på en viss linje.</li>
+      </ul>
+    </article>
+
+    <!-- 2. Notennamen & Oktaven -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. Notnamn &amp; oktaver</span>
+        <span class="k-ratio-chip" dir="ltr">C • c • c' • c''</span>
+      </div>
+      <h4>Vilket C menas? Stort, litet &amp; ”struket”</h4>
+      <p>
+        De sju stamtonerna <code>C D E F G A B</code> upprepas över hela klaviaturen. <strong>Tonnamnet</strong> ”C” säger därför bara <em>vilken</em> tangent i mönstret som menas, inte <em>var</em> den ligger. Först <strong>notnamnet med oktav</strong> pekar ut exakt en tangent: <code>c'</code> är inte vilket C som helst, utan klaviaturens mittersta C.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>En oktav börjar alltid på C:</strong> Varje oktavområde går från <code>C</code> till <code>B</code>. Skrivsättet byts först vid nästa C. Därför ligger <code>b</code> direkt <em>under</em> <code>c'</code> och inte ovanför.</li>
+        <li><strong>Stor = låg, liten = högre:</strong> <strong>Stora oktaven</strong> heter så för att man skriver dess toner med stora bokstäver (<code>C D E … B</code>). Oktaven ovanför skrivs med små (<code>c d e … b</code>), och det är <strong>lilla oktaven</strong>.</li>
+        <li><strong>”Struket” betyder: räkna strecken.</strong> Från mittersta C får varje högre oktav ett streck till: <code>c'</code> = <em>ettstruket c</em>, <code>c''</code> = <em>tvåstruket c</em>, <code>c'''</code> = <em>trestruket c</em>. I stället för streck ser man också upphöjda siffror (<code>c¹</code>, <code>c²</code>, <code>c³</code>). Namnen kommer från den gamla tyska orgeltabulaturen, där man faktiskt drog streck ovanför bokstäverna.</li>
+        <li><strong>Under stora oktaven:</strong> Nedåt följer <strong>kontraoktaven</strong> (<code>C₁</code>, skrivs även <code>,C</code>) och <strong>subkontraoktaven</strong> (<code>C₂</code>). Där finns de lägsta tonerna på piano, kontrabas och orgel.</li>
+        <li><strong>Så säger man:</strong> <code>g'</code> = ”ettstruket g”, <code>fiss''</code> = ”tvåstruket fiss”, <code>a</code> = ”lilla a”, <code>B</code> = ”stora B”, <code>E₁</code> = ”kontra-E”.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Basklav: stora C, lilla c, c'</h5>
+          <p>Tre C med en oktavs avstånd: <code>C</code> på 2:a hjälplinjen nedanför, <code>c</code> i 2:a mellanrummet och <code>c'</code> på 1:a hjälplinjen ovanför.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ c</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>G-klav: c', c'', c'''</h5>
+          <p>I G-klaven fortsätter det: <code>c'</code> på 1:a hjälplinjen nedanför, <code>c''</code> i 3:e mellanrummet och <code>c'''</code> på 2:a hjälplinjen ovanför.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ c''</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ c'''</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Klaviaturens alla oktaver i en överblick:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Subkontraoktaven</strong> <code>C₂ – B₂</code> (internationellt <code>C0 – B0</code>): bara pianots tre lägsta tangenter från <code>A₂</code> (27,5 Hz).</li>
+        <li><strong>Kontraoktaven</strong> <code>C₁ – B₁</code> (<code>C1 – B1</code>): de lägsta bastonerna, t.ex. <code>E₁</code> på kontrabas och elbas (41 Hz).</li>
+        <li><strong>Stora oktaven</strong> <code>C – B</code> (<code>C2 – B2</code>): t.ex. cellons låga C-sträng och gitarrens låga <code>E</code>.</li>
+        <li><strong>Lilla oktaven</strong> <code>c – b</code> (<code>C3 – B3</code>): mansrösternas kärnområde; fiolens lägsta ton är <code>g</code>.</li>
+        <li><strong>Ettstrukna oktaven</strong> <code>c' – b'</code> (<code>C4 – B4</code>): mittersta C och kammartonen <code>a'</code> = 440 Hz.</li>
+        <li><strong>Tvåstrukna oktaven</strong> <code>c'' – b''</code> (<code>C5 – B5</code>): höga kvinnoröster, flöjt och fiol.</li>
+        <li><strong>Trestrukna oktaven</strong> <code>c''' – b'''</code> (<code>C6 – B6</code>): piccolaflöjt och sopranens topptoner. Nattens drottning sjunger upp till <code>f'''</code>.</li>
+        <li><strong>Fyrstrukna oktaven</strong> <code>c'''' – b''''</code> (<code>C7 – B7</code>), och ovanför den bara <code>c'''''</code> (<code>C8</code>) som pianots högsta tangent.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Två skrivsätt, samma ton:</strong> I Sverige och de tyskspråkiga länderna är stora och små bokstäver med streck vanliga (Helmholtz skrivsätt). Internationellt numrerar man oktaverna i stället, och även de byts vid C: <code>C = C2</code>, <code>c = C3</code>, <code>c' = C4</code>, <code>c'' = C5</code>. Tumregel för små bokstäver: antal streck + 3 = oktavnummer.</div>
+        <div><strong>I den här appen:</strong> Texten under noterna följer din inställning ”Notsystem” i appinställningarna: med ”Traditionell” <code>c'</code>, <code>fiss''</code>, <code>H</code>, med ”Internationell” <code>C4</code>, <code>F♯5</code>, <code>B2</code>.</div>
+        <div><strong>Se upp med keyboard &amp; DAW:</strong> Vissa program och instrument (t.ex. Ableton Live och Yamaha-keyboard) kallar mittersta C för <code>C3</code> i stället för <code>C4</code>. MIDI-numret är entydigt: mittersta C är alltid not 60.</div>
+      </div>
+    </article>
+
+    <!-- 3. Die 3 wichtigsten Notenschlüssel (+ Spezialfälle) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Klaverna i en överblick</span>
+        <span class="k-ratio-chip">G-klav • basklav • altklav</span>
+      </div>
+      <h4>Tre perspektiv på samma klaviatur</h4>
+      <p>
+        Den orange linjen visar klavens <strong>referens- eller ankarton</strong>. Från den enda kända tonen kan du räkna ut varje annan linje på några sekunder.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>G-klav (diskantklav)</h5>
+          <p>Spiralen omsluter <strong>2:a linjen nerifrån = g' (G4)</strong>. Standard för melodiinstrument (fiol, flöjt, trumpet), sång (sopran/alt) och pianots högerhand.</p>
+          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>e' – g' – b' – d'' – f''</em> (”En Gammal Björn Dansar Fint”); mellanrummen: <em>f' – a' – c'' – e''</em> (FACE).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Hör ankartonen g' (G4)</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>Basklav (F-klav)</h5>
+          <p>De två prickarna ramar in <strong>4:e linjen nerifrån = lilla f (F3)</strong>. Standard för pianots vänsterhand, cello, kontrabas, elbas, trombon, fagott och låga mansröster.</p>
+          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>G – B – d – f – a</em> (”Glada Björnar Dansar Fint Alltid”); mellanrummen: <em>A – c – e – g</em> (”Alla Cyklar Efter Glass”).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Hör ankartonen f (F3)</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>Altklav (C-klav)</h5>
+          <p>Tecknets mitt pekar exakt på <strong>3:e (mittersta) linjen = ettstruket c' (C4 / mittersta C)</strong>. Huvudklaven för viola och äldre körsatser.</p>
+          <p><strong>Symmetriknepet:</strong> Eftersom <code>C4</code> sitter exakt i mitten ligger <em>c'</em> på linje 3, <em>e'</em> på linje 4 och <em>g'</em> på linje 5, och nedåt <em>a</em> på linje 2 och <em>f</em> på linje 1.</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Hör ankartonen c' (C4)</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>Samma mittersta C (C4) förbinder alla tre systemen:</strong> I <strong>G-klaven</strong> ligger c' på 1:a hjälplinjen <em>nedanför</em>, i <strong>altklaven</strong> precis i <em>mitten (linje 3)</em> och i <strong>basklaven</strong> på 1:a hjälplinjen <em>ovanför</em>!</div>
+        <div><strong>Fler specialklaver (utblick):</strong> <strong>Tenorklaven</strong> placerar samma C-klav en linje högre, på 4:e linjen (vanligt för höga passager på cello, fagott och trombon). Oktaverande klaver (G-klav med en liten 8 under eller över) flyttar gitarr eller piccola bekvämt en hel oktav utan ett virrvarr av hjälplinjer.</div>
+      </div>
+    </article>
+
+    <!-- 4. Bis zu 3 Hilfslinien oben & unten -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Läs hjälplinjer säkert</span>
+        <span class="k-ratio-chip">Upp till ±3 hjälplinjer</span>
+      </div>
+      <h4>Ut ur buren med 5 linjer, utan att räkna</h4>
+      <p>
+        När toner ligger högre än 5:e linjen eller lägre än 1:a linjen förlänger man systemet bara för den noten med korta <strong>hjälplinjer</strong>. I den här appen tränar du upp till <strong>3 hjälplinjer åt båda håll</strong>, precis det område som förekommer dagligen i noter för band, orkester och piano.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>G-klav: 3 hjälplinjer nedanför och ovanför</h5>
+          <p>Bilden visar till vänster 3:e, 2:a och 1:a hjälplinjen nedanför (<code>f – a – c'</code>), i mitten mittlinjen <code>b'</code> och till höger 1:a, 2:a och 3:e hjälplinjen ovanför (<code>a'' – c''' – e'''</code>).</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>Basklav: djupa register &amp; höga lägen</h5>
+          <p>Nedåt räcker 3 hjälplinjer via <code>E – C</code> till kontra-A (<code>A₁</code> = <code>A1</code>), uppåt via mittersta <code>c'</code> till <code>e'</code> och <code>g'</code> för melodiskt spel på cello eller med pianots vänsterhand.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>Riktmärken i stället för att räkna:</strong> Lägg två fasta ”bojar” på minnet åt varje håll, i G-klaven till exempel nedanför <code>c'</code> (1:a linjen) &amp; <code>a</code> (2:a linjen) och ovanför <code>a''</code> (1:a linjen) &amp; <code>c'''</code> (2:a linjen). Varje ton direkt ovanför eller under läser du som ett grannsteg.</li>
+        <li><strong>Känn igen mönster av linjer och mellanrum:</strong> Från <em>linje till linje</em> eller <em>mellanrum till mellanrum</em> är det alltid en ters (som i treklangen!), från linje till mellanrum en sekund. Det sparar minst hälften av räknandet.</li>
+      </ul>
+    </article>
+
+    <!-- 5. Vorzeichen & Schreibweisen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Förtecken &amp; skrivsätt</span>
+        <span class="k-ratio-chip">♯ • ♭ • B eller H</span>
+      </div>
+      <h4>Svarta tangenter, enharmonik &amp; B/H-fällan</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / Fiss</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4 / Bess</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>Kors (<code>♯</code>):</strong> Höjer stamtonen med exakt <strong>1 halvton</strong> (en tangent åt höger). <code>F</code> blir <code>Fiss</code> / <code>F♯</code>.</li>
+            <li><strong>b (<code>♭</code>):</strong> Sänker stamtonen med exakt <strong>1 halvton</strong> (en tangent åt vänster). <code>G</code> blir <code>Gess</code> / <code>G♭</code>.</li>
+            <li><strong>Enharmonisk förväxling:</strong> På klaviaturen delar till exempel <code>Fiss (F♯)</code> och <code>Gess (G♭)</code> exakt samma svarta tangent, men i noterna ser man olika steg beroende på tonarten!</li>
+            <li><strong>Se upp med B och H:</strong> I dagens musikundervisning heter den vita tangenten under C <strong>B</strong> och den sänkta svarta tangenten <strong>Bess</strong>. I skrift motsvarar det <strong>B</strong> och <strong>B♭</strong>, precis som på engelska. I äldre svenska noter och ofta i klassisk musik heter de i stället <strong>H</strong> och <strong>B</strong>, som på tyska. På franska, italienska och spanska heter de <strong>si</strong> och <strong>si♭</strong>. Kontrollera därför alltid vad ett B betyder i dina noter. Du kan byta när som helst i <em>appinställningarna</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. Generalvorzeichen & Tonarten vom Blatt -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Tonarter &amp; fasta förtecken</span>
+        <span class="k-ratio-chip">Notläsning med ♮</span>
+      </div>
+      <h4>När förtecken gäller för hela stycket</h4>
+      <p>
+        I stället för att trycka ett <code>♯</code> eller <code>♭</code> framför varje enskild not står tonartens fasta förtecken <strong>i början, bredvid klaven</strong>. De ändrar den tonen i <strong>alla oktaver</strong>, så länge inget återställningstecken (<code>♮</code>) griper in.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>Korstonarter (ordning: Fiss – Ciss – Giss – Diss – Aiss – Eiss)</h5>
+          <p>I <strong>D-dur (2♯)</strong> blir varje <code>F</code> till <code>Fiss</code> och varje <code>C</code> till <code>Ciss</code>. Först <code>♮</code> framför den sista noten gör <code>F</code> vitt igen!</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>♭-tonarter (ordning: Bess – Ess – Ass – Dess – Gess – Cess)</h5>
+          <p>I <strong>Ess-dur (3♭)</strong> står <code>Bess</code>, <code>Ess</code> och <code>Ass</code> i början av systemet och förvandlar varje sådan not automatiskt, tills ett <code>♮</code> återställer den (som framför den sista noten: a i stället för ass).</p>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  el: function renderNotationReferenceHTML_EL() {
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Το πεντάγραμμο</span>
+        <span class="k-ratio-chip">Γραμμές και διαστήματα</span>
+      </div>
+      <h4>Πώς γράφονται στο χαρτί το ύψος και ο χρόνος</h4>
+      <p>
+        Η σημειογραφία μοιάζει με διάγραμμα: ο <strong>κάθετος άξονας</strong> δείχνει το τονικό ύψος (πιο πάνω στο χαρτί = υψηλότερη συχνότητα, πιο κάτω = βαθύτερος ήχος) και ο <strong>οριζόντιος άξονας</strong> προχωρά στον χρόνο από αριστερά προς τα δεξιά.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Μέτρα πάντα από κάτω προς τα πάνω:</strong> Κάθε πεντάγραμμο έχει <strong>5 γραμμές</strong> (1η κάτω, 5η πάνω) και ανάμεσά τους <strong>4 διαστήματα</strong>.</li>
+        <li><strong>Εναλλάξ γραμμή – διάστημα – γραμμή:</strong> Από μια γραμμή στο αμέσως επόμενο διάστημα προχωράς ακριβώς <strong>ένα όνομα νότας</strong>, πάνω ή κάτω (<code>ντο → ρε → μι → φα → σολ → λα → σι</code>).</li>
+        <li><strong>Γιατί υπάρχουν τα κλειδιά:</strong> Οι πέντε γραμμές μόνες τους δεν έχουν ονόματα. Το <strong>κλειδί</strong> δένει μια συγκεκριμένη νότα αναφοράς σε μια γραμμή και έτσι βρίσκουν όλες οι γειτονικές τη θέση τους.</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. Ονόματα νοτών και οκτάβες</span>
+        <span class="k-ratio-chip" dir="ltr">Ντο2 • Ντο3 • Ντο4 • Ντο5</span>
+      </div>
+      <h4>Ποιο ντο; Αριθμοί οκτάβας, μεσαίο ντο και c'</h4>
+      <p>
+        Τα επτά ονόματα <code>ντο ρε μι φα σολ λα σι</code> επαναλαμβάνονται σε όλα τα πλήκτρα. Ένα όνομα μόνο του λέει λοιπόν <em>ποιο</em> πλήκτρο του σχεδίου εννοείς, όχι <em>πού</em> βρίσκεται. Με την οκτάβα ορίζεις ακριβώς ένα πλήκτρο: το <code>Ντο4</code> δεν είναι ένα οποιοδήποτε ντο, είναι το μεσαίο ντο.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Κάθε οκτάβα αρχίζει από ντο:</strong> Κάθε αριθμός οκτάβας ισχύει από <code>ντο</code> ως <code>σι</code> και αλλάζει μόνο στο επόμενο ντο. Γι’ αυτό το <code>Σι3</code> βρίσκεται ακριβώς <em>κάτω</em> από το <code>Ντο4</code> και όχι πάνω.</li>
+        <li><strong>Επιστημονική γραφή:</strong> Το μεσαίο ντο είναι <code>Ντο4</code> (διεθνώς C4) και το λα του κουρδίσματος <code>Λα4</code> (A4) = 440 Hz. Μία οκτάβα πιο πάνω είναι το <code>Ντο5</code>, μία πιο κάτω το <code>Ντο3</code>. Το πιάνο φτάνει από <code>Λα0</code> ως <code>Ντο8</code>.</li>
+        <li><strong>Γραφή Helmholtz (γερμανικά και παλιότερα αγγλικά κείμενα):</strong> Κεφαλαία και πεζά γράμματα με τόνους. <code>C</code> (μεγάλη οκτάβα) = Ντο2, <code>c</code> (μικρή οκτάβα) = Ντο3, <code>c'</code> (με έναν τόνο) = Ντο4, <code>c''</code> (με δύο) = Ντο5, <code>c'''</code> (με τρεις) = Ντο6. Κάτω από τη μεγάλη οκτάβα έρχονται <code>C₁</code> (κόντρα, = Ντο1) και <code>C₂</code> (σουμπκόντρα, = Ντο0).</li>
+        <li><strong>Γιατί κεφαλαία και πεζά;</strong> Τα ονόματα έρχονται από την παλιά γερμανική ταμπλατούρα για εκκλησιαστικό όργανο: οι χαμηλές νότες γράφονταν με κεφαλαία, οι ψηλότερες με πεζά και κάθε επόμενη οκτάβα έπαιρνε μία γραμμή πάνω από το γράμμα. Πρακτικός κανόνας για τα πεζά: αριθμός τόνων + 3 = αριθμός οκτάβας.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Κλειδί του φα: Ντο2, Ντο3, Ντο4</h5>
+          <p>Τρία ντο, με μία οκτάβα απόσταση: <code>Ντο2</code> στη 2η βοηθητική γραμμή κάτω, <code>Ντο3</code> στο 2ο διάστημα και <code>Ντο4</code> στην 1η βοηθητική γραμμή πάνω.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ Ντο2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ Ντο3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Ντο4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Κλειδί του σολ: Ντο4, Ντο5, Ντο6</h5>
+          <p>Το κλειδί του σολ συνεχίζει: <code>Ντο4</code> στην 1η βοηθητική γραμμή κάτω, <code>Ντο5</code> στο 3ο διάστημα και <code>Ντο6</code> στη 2η βοηθητική γραμμή πάνω.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Ντο4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ Ντο5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ Ντο6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Όλες οι οκτάβες του πιάνου με μια ματιά:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Οκτάβα 0</strong> (σουμπκόντρα, <code>C₂ – B₂</code>): μόνο τα τρία πιο χαμηλά πλήκτρα του πιάνου, από το <code>Λα0</code> (27,5 Hz).</li>
+        <li><strong>Οκτάβα 1</strong> (κόντρα, <code>C₁ – B₁</code>): οι πιο βαθιές νότες του μπάσου, π.χ. το χαμηλό <code>Μι1</code> στο κοντραμπάσο και στο ηλεκτρικό μπάσο (41 Hz).</li>
+        <li><strong>Οκτάβα 2</strong> (μεγάλη, <code>C – B</code>): π.χ. η χορδή ντο του τσέλο και το χαμηλό <code>Μι2</code> της κιθάρας.</li>
+        <li><strong>Οκτάβα 3</strong> (μικρή, <code>c – b</code>): ο πυρήνας των ανδρικών φωνών. Η πιο χαμηλή νότα του βιολιού είναι το <code>Σολ3</code>.</li>
+        <li><strong>Οκτάβα 4</strong> (ένας τόνος, <code>c' – b'</code>): το μεσαίο ντο και ο τόνος αναφοράς <code>Λα4</code> = 440 Hz.</li>
+        <li><strong>Οκτάβα 5</strong> (δύο τόνοι, <code>c'' – b''</code>): ψηλές γυναικείες φωνές, φλάουτο και βιολί.</li>
+        <li><strong>Οκτάβα 6</strong> (τρεις τόνοι, <code>c''' – b'''</code>): πίκολο και οι πιο ψηλές νότες της σοπράνο. Η Βασίλισσα της Νύχτας φτάνει ως το <code>Φα6</code>.</li>
+        <li><strong>Οκτάβα 7</strong> (τέσσερις τόνοι, <code>c'''' – b''''</code>). Μετά μένει μόνο το <code>Ντο8</code>, το πιο ψηλό πλήκτρο του πιάνου.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Σε αυτή την εφαρμογή:</strong> Οι ετικέτες κάτω από τις νότες ακολουθούν τη ρύθμιση «Ονομασία των φθόγγων»: το «Διεθνής» δείχνει <code>Ντο4</code>, <code>Φα♯5</code>, <code>Σι2</code>, το «Γερμανική» <code>c'</code>, <code>fis''</code>, <code>H</code>.</div>
+        <div><strong>Προσοχή σε keyboards και DAW:</strong> Μερικά προγράμματα και όργανα (π.χ. το Ableton Live ή τα keyboards της Yamaha) ονομάζουν το μεσαίο ντο <code>C3</code> και όχι <code>C4</code>. Ο αριθμός MIDI είναι ξεκάθαρος: το μεσαίο ντο είναι πάντα η νότα 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Τα 3 βασικά κλειδιά (και ειδικά κλειδιά)</span>
+        <span class="k-ratio-chip">Σολ • Φα • Ντο</span>
+      </div>
+      <h4>Τρία παράθυρα στα ίδια πλήκτρα</h4>
+      <p>
+        Η πορτοκαλί γραμμή που φωτίζεται δείχνει τη <strong>νότα αναφοράς</strong> κάθε κλειδιού. Αν θυμάσαι αυτό το ένα σημείο, διαβάζεις γρήγορα κάθε άλλη γραμμή και κάθε διάστημα.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>Κλειδί του σολ</h5>
+          <p>Η σπείρα στη μέση τυλίγεται γύρω από τη <strong>2η γραμμή από κάτω = Σολ4</strong>. Για φωνή (σοπράνο/άλτο), βιολί, φλάουτο, τρομπέτα, κιθάρα και το δεξί χέρι στο πιάνο.</p>
+          <p><strong>Για να τα θυμάσαι (από κάτω προς τα πάνω):</strong> Γραμμές <em>Μι4 – Σολ4 – Σι4 – Ρε5 – Φα5</em> («Μια σοφή σαύρα ρωτά φίλους»). Διαστήματα <em>Φα4 – Λα4 – Ντο5 – Μι5</em> («Φίλος λαγός ντύνεται μόνος»).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Άκου το Σολ4</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>Κλειδί του φα</h5>
+          <p>Οι δύο τελείες αγκαλιάζουν την <strong>4η γραμμή από κάτω = Φα3</strong>. Για το αριστερό χέρι στο πιάνο, τσέλο, κοντραμπάσο, ηλεκτρικό μπάσο, τρομπόνι, φαγκότο και βαθιές φωνές.</p>
+          <p><strong>Για να τα θυμάσαι (από κάτω προς τα πάνω):</strong> Γραμμές <em>Σολ2 – Σι2 – Ρε3 – Φα3 – Λα3</em> («Σοφή σαύρα ρωτά φίλο λαγό»). Διαστήματα <em>Λα2 – Ντο3 – Μι3 – Σολ3</em> («Λαγός ντύνεται με σακάκι»).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Άκου το Φα3</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>Κλειδί του άλτο (κλειδί του ντο)</h5>
+          <p>Η εσοχή στη μέση δείχνει ακριβώς την <strong>3η γραμμή (στο κέντρο) = μεσαίο ντο (Ντο4)</strong>. Το κλειδί της βιόλας και παλιότερων παρτιτούρων για φωνές και σύνολα.</p>
+          <p><strong>Κόλπο με τη συμμετρία:</strong> Το <code>Ντο4</code> είναι ακριβώς στη μέση. Προς τα πάνω βρίσκεις <em>Μι4</em> (4η γραμμή) και <em>Σολ4</em> (5η), προς τα κάτω <em>Λα3</em> (2η) και <em>Φα3</em> (1η).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Άκου το Ντο4</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>Το ίδιο μεσαίο ντο (Ντο4) ενώνει και τα τρία κλειδιά:</strong> Στο <strong>κλειδί του σολ</strong> βρίσκεται στην 1η βοηθητική γραμμή <em>κάτω</em>, στο <strong>κλειδί του άλτο</strong> ακριβώς <em>στη μέση (3η γραμμή)</em> και στο <strong>κλειδί του φα</strong> στην 1η βοηθητική γραμμή <em>πάνω</em>!</div>
+        <div><strong>Ειδικά κλειδιά:</strong> Το <strong>κλειδί του τενόρου</strong> είναι το ίδιο κλειδί του ντο στην 4η γραμμή, για ψηλά σημεία στο τσέλο, στο φαγκότο και στο τρομπόνι. Τα κλειδιά με οκτάβα (κλειδί του σολ με μικρό 8 κάτω ή πάνω) μεταφέρουν την κιθάρα ή το πίκολο κατά μία οκτάβα, χωρίς πολλές βοηθητικές γραμμές.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Ανάγνωση ως 3 βοηθητικές γραμμές</span>
+        <span class="k-ratio-chip">±3 βοηθητικές γραμμές</span>
+      </div>
+      <h4>Πάνω και κάτω από το πεντάγραμμο χωρίς αργό μέτρημα</h4>
+      <p>
+        Όταν οι νότες ανεβαίνουν πάνω από την 5η γραμμή ή κατεβαίνουν κάτω από την 1η, μικρές οριζόντιες γραμμές, οι <strong>βοηθητικές γραμμές</strong>, επεκτείνουν το πεντάγραμμο μόνο σε εκείνο το σημείο. Εδώ εξασκείς ως <strong>3 βοηθητικές γραμμές και προς τις δύο κατευθύνσεις</strong>, όσο χρειάζεται για αληθινές παρτιτούρες ορχήστρας, μπάντας και πιάνου.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>Κλειδί του σολ: ±3 βοηθητικές γραμμές</h5>
+          <p>Αριστερά: 3η, 2η και 1η βοηθητική γραμμή κάτω (<code>Φα3 – Λα3 – Ντο4</code>). Στη μέση: 3η γραμμή <code>Σι4</code>. Δεξιά: 1η, 2η και 3η βοηθητική γραμμή πάνω (<code>Λα5 – Ντο6 – Μι6</code>).</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>Κλειδί του φα: βαθιά κάτω και ψηλά πάνω</h5>
+          <p>Κάτω από το πεντάγραμμο: 3 βοηθητικές γραμμές φτάνουν από <code>Μι2 – Ντο2</code> ως το χαμηλό <code>Λα1</code>. Πάνω από το πεντάγραμμο: πέρα από το μεσαίο ντο (<code>Ντο4</code>) ως το <code>Μι4</code> και το <code>Σολ4</code>.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>Μάθε 2 «σημαδούρες» έξω από το πεντάγραμμο:</strong> Μη μετράς κάθε γραμμή από την αρχή. Θυμήσου την 1η και τη 2η βοηθητική γραμμή (π.χ. <code>Ντο4</code> και <code>Λα3</code> κάτω, <code>Λα5</code> και <code>Ντο6</code> πάνω στο κλειδί του σολ) και διάβασε από εκεί τις διπλανές νότες.</li>
+        <li><strong>Πρόσεξε τα πηδήματα από γραμμή σε γραμμή:</strong> Από μια βοηθητική γραμμή στην επόμενη είναι πάντα μια <strong>τρίτη</strong> (όπως ακριβώς στοιβάζεις τρίφωνες!).</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Αλλοιώσεις και συστήματα ονομάτων</span>
+        <span class="k-ratio-chip">♯ • ♭ • B και H</span>
+      </div>
+      <h4>Μαύρα πλήκτρα, εναρμόνιες νότες, διεθνή και γερμανικά ονόματα</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ Φα4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ Φα♯4 / Σολ♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ Σι♭4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>Δίεση (<code>♯</code>):</strong> Ανεβάζει τη νότα κατά <strong>1 ημιτόνιο</strong> (ένα πλήκτρο δεξιά). Η <code>φα</code> γίνεται <code>φα♯</code>.</li>
+            <li><strong>Ύφεση (<code>♭</code>):</strong> Κατεβάζει τη νότα κατά <strong>1 ημιτόνιο</strong> (ένα πλήκτρο αριστερά). Η <code>σολ</code> γίνεται <code>σολ♭</code>.</li>
+            <li><strong>Εναρμόνιες νότες:</strong> Στο πιάνο η <code>φα♯</code> και η <code>σολ♭</code> είναι ακριβώς το ίδιο πλήκτρο. Η γραφή στο χαρτί σου λέει προς ποια κατεύθυνση λύνεται η αρμονία.</li>
+            <li><strong>Προσοχή με τα γερμανικά ονόματα:</strong> Σε γερμανικές παρτιτούρες η σι λέγεται <strong>H</strong> και η σι♭ λέγεται <strong>B</strong>! Στα διεθνή γράμματα η σι είναι B και η σι♭ είναι B♭. Στις <em>Ρυθμίσεις εφαρμογής</em> αλλάζεις όποτε θέλεις την ονομασία.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Οπλισμός και πρώτη ανάγνωση</span>
+        <span class="k-ratio-chip">Σταθερά ♯/♭ + ♮</span>
+      </div>
+      <h4>Όταν οι αλλοιώσεις ισχύουν σε όλο το πεντάγραμμο</h4>
+      <p>
+        Αντί να γράφεται ένα <code>♯</code> ή ένα <code>♭</code> μπροστά από κάθε νότα, ο οπλισμός μπαίνει αμέσως <strong>μετά το κλειδί</strong> και αλλάζει αυτόματα αυτές τις νότες σε <strong>όλες τις οκτάβες</strong>, εκτός αν τις ακυρώσει μια αναίρεση (<code>♮</code>).
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>Τονικότητες με διέσεις (σειρά: φα♯ – ντο♯ – σολ♯ – ρε♯ – λα♯ – μι♯)</h5>
+          <p>Στη <strong>Ρε μείζονα (2♯)</strong> κάθε γραμμένη <code>φα</code> παίζεται <code>φα♯</code> και κάθε <code>ντο</code> παίζεται <code>ντο♯</code>. Μόνο η <code>♮</code> πριν από την τρίτη νότα φέρνει πίσω τη λευκή <code>φα</code>.</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>Τονικότητες με υφέσεις (σειρά: σι♭ – μι♭ – λα♭ – ρε♭ – σολ♭ – ντο♭)</h5>
+          <p>Στη <strong>Μι♭ μείζονα (3♭)</strong> οι <code>σι♭</code>, <code>μι♭</code> και <code>λα♭</code> ισχύουν από την αρχή σε κάθε γραμμή και διάστημα που ταιριάζει, μέχρι να τις ακυρώσει μια αναίρεση (<code>♮</code>).</p>
         </div>
       </div>
     </article>

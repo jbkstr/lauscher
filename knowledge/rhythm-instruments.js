@@ -11,11 +11,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Batterie • Assise grave",
       "es": "Batería • Base grave",
       "it": "Batteria • Base grave",
+      "nl": "Drumstel • Laag fundament",
+      "no": "Trommesett • Dypbassanker",
       "pl": "Zestaw perkusyjny • Fundament dołu",
       "tr": "Bateri • Pes temel",
       "uk": "Ударна установка • Низька опора",
       "ur": "ڈرم کِٹ • زیریں لنگر",
-      "ar": "طقم الدرامز • الأساس الجهير"
+      "ar": "طقم الدرامز • الأساس الجهير",
+      sv: "Trumset • djupt fundament",
+      el: "Ντραμς • Χαμηλή βάση"
     }),
     tagClass: "tag-peach",
     name: text({
@@ -24,11 +28,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Grosse caisse / Kick",
       "es": "Bombo / kick",
       "it": "Grancassa / kick",
+      "nl": "Bassdrum / Kick",
+      "no": "Basstromme / kick",
       "pl": "Bęben basowy / Stopa (Kick / Bass Drum)",
       "tr": "Bas davul / kick",
       "uk": "Бочка (Bass Drum / Kick)",
       "ur": "باس ڈرم / کِک",
-      "ar": "الطبل الجهير / كيك (Bass Drum / Kick)"
+      "ar": "الطبل الجهير / كيك (Bass Drum / Kick)",
+      sv: "Bastrumma / kick",
+      el: "Μπάσο τύμπανο / kick"
     }),
     role: text({
       "de": "Schwerpunkt & Druck (Tieffrequenz ~50–120 Hz)",
@@ -36,11 +44,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Poids & impact dans le grave (~50–120 Hz)",
       "es": "Peso e impacto en el grave (~50–120 Hz)",
       "it": "Peso e impatto sulle basse (~50–120 Hz)",
+      "nl": "Zwaarte & druk (lage frequenties ~50–120 Hz)",
+      "no": "Tyngde & brysttrykk (dypbass ~50–120 Hz)",
       "pl": "Ciężar i uderzenie w klatkę (dół ~50–120 Hz)",
       "tr": "Peslerde ağırlık ve darbe (~50–120 Hz)",
       "uk": "Вага та грудний поштовх (низи ~50–120 Гц)",
       "ur": "وزن اور سینے کی دھمک (نچلا بینڈ ~50–120 Hz)",
-      "ar": "الثقل والضربة العميقة (~50–120 Hz)"
+      "ar": "الثقل والضربة العميقة (~50–120 Hz)",
+      sv: "Tyngd & tryck i magen (botten ~50–120 Hz)",
+      el: "Βάρος και χτύπος στο στήθος (χαμηλή ζώνη ~50–120 Hz)"
     }),
     earTip: text({
       "de": "Tiefer, trockener Brustkorb-Stoß auf den schweren Zählzeiten – bildet zusammen mit dem Bass das Fundament.",
@@ -48,11 +60,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Coup sourd et sec au creux du thorax sur les temps forts — forme le socle avec la basse.",
       "es": "Golpe grave y seco en el pecho sobre los tiempos fuertes: forma la base junto con el bajo.",
       "it": "Colpo profondo e asciutto al petto sui tempi forti: insieme al basso forma le fondamenta del brano.",
+      "nl": "Diepe, droge dreun in je borst op de zware tellen – vormt samen met de bas het fundament.",
+      "no": "Dypt, tørt dunk i brystet på de tunge slagene – låser seg sammen med bassen og danner bunnen.",
       "pl": "Głębokie, suche uderzenie odczuwalne w klatce piersiowej na mocnych miarach — razem z basem tworzy fundament utworu.",
       "tr": "Güçlü vuruşlarda göğüste hissedilen derin, kuru darbe — bas gitarla birlikte parçanın temelini kurar.",
       "uk": "Глибокий, сухий поштовх у грудях на сильних долях — разом із басом утворює фундамент.",
       "ur": "بھاری بیٹس پر سینے میں محسوس ہونے والی گہری، خشک دھمک — باس کے ساتھ مل کر پوری بنیاد بناتی ہے۔",
-      "ar": "دفعة عميقة وجافة تُحَسّ في الصدر على النبضات القوية — تشكّل مع الباص الأساس الإيقاعي."
+      "ar": "دفعة عميقة وجافة تُحَسّ في الصدر على النبضات القوية — تشكّل مع الباص الأساس الإيقاعي.",
+      sv: "Djup, torr duns på de tunga slagen. Tillsammans med basen bildar den grunden.",
+      el: "Βαθύς, στεγνός χτύπος που τον νιώθεις στο στήθος στους ισχυρούς χτύπους. Μαζί με το μπάσο φτιάχνει τη χαμηλή βάση."
     }),
     desc: text({
       "de": "Die größte Trommel des Schlagzeugs wird mit dem Fußpedal gespielt. Sie verankert schwere Zählzeiten (oft 1 & 3 oder als durchgehender 4-on-the-Floor-Puls in Dance/House) und bildet gemeinsam mit dem Bass das Fundament.",
@@ -60,11 +76,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Le plus grand fût de la batterie, actionné au pied par une pédale. Elle ancre les temps lourds (souvent 1 & 3, ou les quatre noires régulières en musique électronique) et se verrouille avec la basse.",
       "es": "El tambor más grande de la batería, accionado con el pie mediante un pedal. Ancla los tiempos pesados (a menudo 1 y 3, o las cuatro negras regulares en la música electrónica) y se engancha con el bajo.",
       "it": "Il tamburo più grande della batteria, suonato con il piede tramite un pedale. Ancora i tempi pesanti (spesso 1 e 3, oppure tutte e quattro le semiminime nella musica elettronica) e si aggancia al basso.",
+      "nl": "De grootste trommel van het drumstel bespeel je met een voetpedaal. Hij verankert de zware tellen (meestal 1 en 3, of een doorlopende four-on-the-floor-puls in dance en house) en vormt samen met de basgitaar het stevige fundament.",
+      "no": "Den største trommen i settet, spilt med fotpedal. Forankrer tunge slag (vanligvis 1 og 3, eller jevn four-on-the-floor-puls i dansemusikk) og låser seg tett til bassgitaren.",
       "pl": "Największy bęben zestawu obsługiwany pedałem nożnym. Trzyma główne oparcie taktu (zazwyczaj 1 i 3 albo równy „four-on-the-floor”) i spina się z gitarą basową.",
       "tr": "Baterinin pedalla ayakla çalınan en büyük davulu. Ağır vuruşları (çoğunlukla 1 ve 3, ya da elektronik müzikte dört vuruşun hepsini) sabitler ve bas gitarla kenetlenir.",
       "uk": "Найбільший барабан установки, на якому грають педаллю. Тримає важкі долі (зазвичай 1 і 3, або рівний «прямий біт» у танцювальній музиці) та зливається в одне ціле з бас-гітарою.",
       "ur": "کِٹ کا سب سے بڑا ڈرم جو پاؤں کے پیڈل سے بجایا جاتا ہے۔ بھاری بیٹس (عموماً 1 و 3، یا ڈانس موسیقی میں چاروں پر) تھامتا ہے اور باس گٹار سے جڑتا ہے۔",
-      "ar": "أكبر طبل في طقم الدرامز ويُعزف بدواسة القدم. يرسّخ النبضات الثقيلة (غالباً 1 و3، أو نبضاً متواصلاً على النبضات الأربع في موسيقى الرقص) ويتشابك بإحكام مع جيتار الباص."
+      "ar": "أكبر طبل في طقم الدرامز ويُعزف بدواسة القدم. يرسّخ النبضات الثقيلة (غالباً 1 و3، أو نبضاً متواصلاً على النبضات الأربع في موسيقى الرقص) ويتشابك بإحكام مع جيتار الباص.",
+      sv: "Den största trumman i setet, spelas med fotpedal. Markerar de tunga slagen (oftast 1 & 3, eller jämnt på alla fyra i dansmusik) och låser tajt ihop med basen.",
+      el: "Το πιο μεγάλο τύμπανο του σετ, παίζεται με πεντάλ. Κρατά τους ισχυρούς χτύπους (συνήθως 1 και 3 ή σταθερά και τους τέσσερις στη χορευτική μουσική) και κλειδώνει στενά με το μπάσο."
     }),
     rhythmKey: "inst-kick",
     btnLabel: text({
@@ -73,11 +93,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter la grosse caisse",
       "es": "Escuchar el bombo",
       "it": "Ascolta la grancassa",
+      "nl": "Kick-puls horen",
+      "no": "Hør kick-puls",
       "pl": "Posłuchaj pulsu stopy",
       "tr": "Bas davulu dinle",
       "uk": "Послухати пульс бочки",
       "ur": "کِک نبض سنیں",
-      "ar": "استمع لنبض الكيك"
+      "ar": "استمع لنبض الكيك",
+      sv: "Lyssna på bastrummans puls",
+      el: "Άκου τον παλμό του kick"
     })
   },
   {
@@ -89,11 +113,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Batterie • Claquement du backbeat",
       "es": "Batería • Chasquido del backbeat",
       "it": "Batteria • Schiocco del backbeat",
+      "nl": "Drumstel • Backbeat",
+      "no": "Trommesett • Backbeat-snert",
       "pl": "Zestaw perkusyjny • Trzask backbeatu",
       "tr": "Bateri • Backbeat vuruşu",
       "uk": "Ударна установка • Бекбіт-хльост",
       "ur": "ڈرم کِٹ • بیک بیٹ کڑک",
-      "ar": "طقم الدرامز • ضربة الباكبيت"
+      "ar": "طقم الدرامز • ضربة الباكبيت",
+      sv: "Trumset • backbeat",
+      el: "Ντραμς • Backbeat"
     }),
     tagClass: "tag-peach",
     name: text({
@@ -102,11 +130,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Caisse claire (Snare)",
       "es": "Caja (snare)",
       "it": "Rullante (snare)",
+      "nl": "Snaredrum",
+      "no": "Skarptromme",
       "pl": "Werbel (Snare Drum)",
       "tr": "Trampet (snare)",
       "uk": "Малий барабан (Snare Drum)",
       "ur": "اسنیئر ڈرم (Snare)",
-      "ar": "طبل السنير (Snare Drum)"
+      "ar": "طبل السنير (Snare Drum)",
+      sv: "Virveltrumma",
+      el: "Snare"
     }),
     role: text({
       "de": "Klarer Akzent auf Zählzeit 2 & 4",
@@ -114,11 +146,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Accent sec sur les temps 2 & 4",
       "es": "Acento seco en los tiempos 2 y 4",
       "it": "Accento secco sui movimenti 2 e 4",
+      "nl": "Scherp accent op tel 2 & 4",
+      "no": "Sprø aksent på slag 2 & 4",
       "pl": "Wyrazisty akcent na 2 i 4",
       "tr": "2 ve 4. vuruşlarda keskin vurgu",
       "uk": "Хльосткий акцент на 2 та 4",
       "ur": "بیٹ 2 اور 4 پر تیز کڑک",
-      "ar": "نبرة حادة على النبضتين 2 و4"
+      "ar": "نبرة حادة على النبضتين 2 و4",
+      sv: "Tydlig accent på slag 2 & 4",
+      el: "Καθαρός τονισμός στους χτύπους 2 και 4"
     }),
     earTip: text({
       "de": "Kurzer, peitschender Teppich-Knall mitten im Frequenzbild – gibt fast jedem Pop- und Rock-Beat seinen Halt.",
@@ -126,11 +162,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Claquement bref et cinglant du timbre au centre du spectre — donne son assise à presque tout rythme pop ou rock.",
       "es": "Chasquido breve y restallante de la bordonera en el centro del espectro: da firmeza a casi cualquier ritmo de pop o rock.",
       "it": "Schiocco breve e sferzante della cordiera al centro dello spettro: dà struttura a quasi ogni groove pop e rock.",
+      "nl": "Korte, felle snarenklap midden in de mix – geeft bijna elke pop- en rockbeat zijn houvast.",
+      "no": "Kort, piskende seidesmell midt i miksen – gir nesten hver eneste pop- og rockebeat ryggraden sin.",
       "pl": "Krótki, strzelisty trzask sprężyn w samym środku pasma — trzyma w ryzach niemal każdy bit popowy i rockowy.",
       "tr": "Frekans alanının tam ortasında kısa, kamçı gibi tel patlaması — neredeyse her pop ve rock ritmine omurga verir.",
       "uk": "Короткий, хльосткий тріск підструнника в центрі міксу — задає опору майже кожному поп- і рок-біту.",
       "ur": "آواز کے وسط میں تیز، کوڑے جیسی جھنکار دار کڑک — تقریباً ہر پاپ اور راک بیٹ کو سہارا دیتی ہے۔",
-      "ar": "فرقعة قصيرة وحادة بفضل أسلاكه السفلية في قلب الطيف الصوتي — تمنح معظم إيقاعات البوب والروك تماسكها."
+      "ar": "فرقعة قصيرة وحادة بفضل أسلاكه السفلية في قلب الطيف الصوتي — تمنح معظم إيقاعات البوب والروك تماسكها.",
+      sv: "Kort, piskande smäll mitt i mixen. Ger nästan alla pop- och rockbeats sin ryggrad.",
+      el: "Κοφτό, σύντομο σκάσιμο ακριβώς στη μέση της μίξης, η ραχοκοκαλιά σχεδόν κάθε ρυθμού στην ποπ και στο ροκ."
     }),
     desc: text({
       "de": "Unter dem Resonanzfell liegt ein gespannter Metall-Snareteppich. Er erzeugt beim Anschlag das scharfe, knackige Rauschen – ideal für den Pop/Rock-Backbeat, leise Ghost Notes und schnelle Wirbel.",
@@ -138,11 +178,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Un timbre métallique tendu sous la peau de résonance vibre à chaque coup, produisant le claquement pop/rock incisif, les subtiles ghost notes et les roulements serrés.",
       "es": "Una bordonera metálica tensada bajo el parche resonante vibra con cada golpe, produciendo el chasquido incisivo del pop/rock, las sutiles ghost notes y los redobles cerrados.",
       "it": "Una cordiera metallica tesa sotto la pelle risonante vibra a ogni colpo, producendo lo schiocco incisivo del pop/rock, le sottili ghost note e i rulli serrati.",
+      "nl": "Onder het resonantievel zit een gespannen metalen snarenmat. Bij een slag trilt die tegen het vel aan en zorgt voor die felle, droge knal – ideaal voor de pop/rock-backbeat, zachte ghost notes en strakke roffels.",
+      "no": "Stramme metallseider spent over underskinnet summer mot kjelen ved anslag og skaper det skarpe pop-/rockesmellet, subtile ghost notes og tette virvler.",
       "pl": "Metalowe sprężyny pod dolnym naciągiem drżą przy uderzeniu, dając przenikliwy strzał popu i rocka, delikatne ghost notes oraz gęste werblowe przejścia.",
       "tr": "Alt derinin altına gerili metal teller her vuruşta titreşerek pop/rock'ın keskin tokadını, ince hayalet notaları (ghost notes) ve sıkı trilleri üretir.",
       "uk": "Металеві струни-пружини під нижнім пластиком тріскотять від удару, народжуючи фірмовий пробивний «хлопок» попу й року, делікатні гост-ноти й щільні дроби.",
       "ur": "نچلی جھلّی پر کھنچے دھاتی تار ٹکرانے پر جھنجھناہٹ پیدا کرتے ہیں، جو پاپ/راک کی تیز کڑک، ہلکے گھوسٹ نوٹس اور رولز بناتی ہے۔",
-      "ar": "تهتز الأسلاك المعدنية المشدودة تحت الجلد السفلي عند كل ضربة لتمنح موسيقى البوب والروك تلك اللسعة الحادة، والنغمات الخفية الرقيقة (ghost notes)، والدحرجات المتقنة."
+      "ar": "تهتز الأسلاك المعدنية المشدودة تحت الجلد السفلي عند كل ضربة لتمنح موسيقى البوب والروك تلك اللسعة الحادة، والنغمات الخفية الرقيقة (ghost notes)، والدحرجات المتقنة.",
+      sv: "Metallsejaren spänd över det undre skinnet surrar vid slaget och ger den skarpa smällen i pop och rock, diskreta ghost notes och tajta virvlar.",
+      el: "Μεταλλικά σύρματα τεντωμένα στην κάτω μεμβράνη πάλλονται σε κάθε χτύπημα και δίνουν το χαρακτηριστικό σκάσιμο της ποπ και του ροκ, λεπτές ghost notes και σφιχτά ρολαρίσματα."
     }),
     rhythmKey: "inst-snare",
     btnLabel: text({
@@ -151,11 +195,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter caisse claire & roulement",
       "es": "Escuchar caja y redoble",
       "it": "Ascolta rullante e rullo",
+      "nl": "Snare-slag & roffel horen",
+      "no": "Hør skarptromme & virvel",
       "pl": "Posłuchaj werbla i przejścia",
       "tr": "Trampet ve trili dinle",
       "uk": "Послухати малий і збивку",
       "ur": "اسنیئر اور رول سنیں",
-      "ar": "استمع للسنير والدحرجة"
+      "ar": "استمع للسنير والدحرجة",
+      sv: "Lyssna på virvelslag & virvel",
+      el: "Άκου snare και ρολάρισμα"
     })
   },
   {
@@ -167,11 +215,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Batterie • Subdivisions",
       "es": "Batería • Subdivisiones",
       "it": "Batteria • Suddivisioni",
+      "nl": "Drumstel • Bekkens & onderverdeling",
+      "no": "Trommesett • Underdelinger",
       "pl": "Zestaw perkusyjny • Drobne podziały",
       "tr": "Bateri • Alt bölümler",
       "uk": "Ударна установка • Дрібні поділи",
       "ur": "ڈرم کِٹ • ذیلی تقسیم",
-      "ar": "طقم الدرامز • التقسيمات الفرعية"
+      "ar": "طقم الدرامز • التقسيمات الفرعية",
+      sv: "Trumset • cymbaler",
+      el: "Ντραμς • Πιατίνια"
     }),
     tagClass: "tag-peach",
     name: text({
@@ -180,11 +232,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Charleston (Hi-Hat) & Cymbales (Ride / Crash)",
       "es": "Charles (hi-hat) & platos (ride / crash)",
       "it": "Hi-hat (charleston) & piatti (ride / crash)",
+      "nl": "Hihat & bekkens (ride / crash)",
+      "no": "Hi-hat & cymbaler (ride / crash)",
       "pl": "Hi-Hat i talerze (Ride / Crash)",
       "tr": "Hi-hat & ziller (ride / crash)",
       "uk": "Хай-хет і тарілки (Ride / Crash)",
       "ur": "ہائی ہیٹ اور سمبلز (Ride / Crash)",
-      "ar": "الهاي-هات والصنوج (Ride / Crash)"
+      "ar": "الهاي-هات والصنوج (Ride / Crash)",
+      sv: "Hi-hat & cymbaler (ride / crash)",
+      el: "Hi-hat και πιατίνια (ride / crash)"
     }),
     role: text({
       "de": "Feinste Unterteilung & Formteile",
@@ -192,11 +248,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Précision du débit & ponctuations de structure",
       "es": "Precisión del flujo y puntuación de la estructura",
       "it": "Precisione del flusso e punteggiatura della struttura",
+      "nl": "Fijne onderverdeling & vormdelen",
+      "no": "Fin tidtaking & delskifter",
       "pl": "Precyzyjny puls i akcenty części",
       "tr": "Akış hassasiyeti ve form vurguları",
       "uk": "Точний пульс і акценти частин",
       "ur": "باریک وقت شناسی اور حصوں کا اشارہ",
-      "ar": "دقة التوقيت وإشارات المقاطع"
+      "ar": "دقة التوقيت وإشارات المقاطع",
+      sv: "Fin underdelning & markering av delar",
+      el: "Λεπτή υποδιαίρεση και σήματα για τα μέρη"
     }),
     earTip: text({
       "de": "Silbriges, helles Zischen ganz oben im Klangbild – geschlossen kurz und präzise, geöffnet rauschend-breit.",
@@ -204,11 +264,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Chuintement clair et argenté tout en haut du spectre — court et précis fermé, large et bruissant ouvert.",
       "es": "Siseo plateado y brillante en lo más alto del espectro: corto y preciso cerrado, amplio y chispeante abierto.",
       "it": "Sibilio argenteo e brillante in cima al mix: chiuso è breve e nitido, aperto si espande in un fruscio ampio.",
+      "nl": "Zilverachtig, helder sissen helemaal bovenin het klankbeeld – gesloten kort en strak, geopend breed en ruisend.",
+      "no": "Sølvaktig, lys glans helt øverst i spekteret – stram og sprø når den er lukket, bred og brusende når den er åpen.",
       "pl": "Srebrzysty, jasny syk na samej górze pasma — zamknięty krótki i precyzyjny, otwarty szeroko szumiący.",
       "tr": "Ses alanının en üstünde gümüşi, parlak tıslama — kapalıyken kısa ve net, açıkken genişçe hışırdar.",
       "uk": "Сріблясте, світле шипіння у самому верху спектра — закритий короткий і чіткий, відкритий широкий і розсипчастий.",
       "ur": "آواز کے سب سے اوپر چاندی جیسی روشن سنسناہٹ — بند ہو تو مختصر اور چست، کھلا ہو تو پھیلی ہوئی اور گونج دار۔",
-      "ar": "هسهسة فضية ساطعة في أعلى الطيف — قصيرة وحاسمة عند إغلاقها، واسعة ومتدفقة عند فتحها."
+      "ar": "هسهسة فضية ساطعة في أعلى الطيف — قصيرة وحاسمة عند إغلاقها، واسعة ومتدفقة عند فتحها.",
+      sv: "Silvrigt, ljust skimmer högst upp i spektrumet. Stängd är den tajt och kort, öppen bred och frasande.",
+      el: "Ασημένια, φωτεινή λάμψη στην κορυφή του φάσματος: κλειστό σφιχτό και κοφτό, ανοιχτό πλατύ και θορυβώδες."
     }),
     desc: text({
       "de": "Zwei mit dem Pedal aufeinanderliegende Becken (Hi-Hat) zählen durchlaufende Achtel oder Sechzehntel. Ein großes Ride-Becken trägt oft den federnden Jazz-Puls, während das Crash-Becken dramatisch den neuen Refrain einläutet.",
@@ -216,11 +280,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Deux cymbales actionnées au pied (charleston) découpent croches ou doubles croches avec souplesse. La grande cymbale ride porte le swing jazz, tandis que les cymbales crash marquent les départs de refrain.",
       "es": "Dos platos accionados con el pie (charles) dividen corcheas o semicorcheas con soltura. El gran plato ride lleva el swing del jazz, mientras que los platos crash marcan la entrada del estribillo.",
       "it": "Due piatti azionati a pedale (hi-hat) suddividono crome o semicrome con scioltezza. Il grande piatto ride sostiene lo swing del jazz, mentre i piatti crash sottolineano l’ingresso del ritornello.",
+      "nl": "Twee met een pedaal bediende bekkens (hihat) tikken doorlopende achtste of zestiende noten. Een groot ridebekken draagt vaak de verende jazzpuls, terwijl het crashbekken dramatisch een nieuw refrein inluidt.",
+      "no": "To fotstyrte cymbaler (hi-hat) tikker flytende åttendedels- eller sekstendedelsunderdelinger. En stor ridecymbal bærer glitrende jazzswing, mens crashcymbaler tenner refrengstarter.",
       "pl": "Para nożnych talerzy (hi-hat) równo odmierza ósemki lub szesnastki. Duży talerz ride niesie jazzowy swing, a wybuchowy crash zaznacza wejście refrenu.",
       "tr": "Pedalla kontrol edilen iki zil (hi-hat) sekizlikleri veya onaltılıkları akıcıca böler. Büyük ride zili caz swing'ini taşır; crash zilleri ise nakarat girişlerini vurgular.",
       "uk": "Дві педальні тарілки (хай-хет) відлічують рівні восьмі чи шістнадцяті. Великий райд веде іскристий джазовий свінг, а креш підкреслює вибух приспіву.",
       "ur": "پاؤں سے کنٹرول ہونے والی دو جھانجھیں (ہائی ہیٹ) آٹھویں یا سولہویں تقسیم گنتی ہیں۔ رائڈ سمبل جاز سوئنگ اٹھاتا ہے اور کریش کورس کی شروعات چمکاتا ہے۔",
-      "ar": "صنجان يُتحكم بهما بالقدم (الهاي-هات) يقسّمان الإيقاع بسلاسة إلى أثمان أو أجزاء من ستة عشر. يحمل صنج الرايد الكبير تمايل الجاز (swing)، بينما تُشعل صنوج الكراش مداخل اللازمة."
+      "ar": "صنجان يُتحكم بهما بالقدم (الهاي-هات) يقسّمان الإيقاع بسلاسة إلى أثمان أو أجزاء من ستة عشر. يحمل صنج الرايد الكبير تمايل الجاز (swing)، بينما تُشعل صنوج الكراش مداخل اللازمة.",
+      sv: "Två cymbaler som styrs med foten (hi-hat) tickar flytande åttondelar eller sextondelar. Den stora ridecymbalen bär jazzens skimrande swing, och crashcymbaler tänder refrängens första slag.",
+      el: "Δύο πιατίνια με πεντάλ (hi-hat) μετρούν συνεχή όγδοα ή δέκατα έκτα. Το μεγάλο ride κρατά το λαμπερό swing της τζαζ, ενώ τα crash ανάβουν την αρχή του ρεφρέν."
     }),
     rhythmKey: "inst-hat",
     btnLabel: text({
@@ -229,11 +297,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter la subdivision du charleston",
       "es": "Escuchar la subdivisión del charles",
       "it": "Ascolta la suddivisione dell’hi-hat",
+      "nl": "Hihat-puls horen",
+      "no": "Hør hi-hat-underdeling",
       "pl": "Posłuchaj hi-hata",
       "tr": "Hi-hat alt bölümünü dinle",
       "uk": "Послухати хай-хет",
       "ur": "ہائی ہیٹ تقسیم سنیں",
-      "ar": "استمع لتقسيم الهاي-هات"
+      "ar": "استمع لتقسيم الهاي-هات",
+      sv: "Lyssna på hi-hatpuls",
+      el: "Άκου τον παλμό του hi-hat"
     })
   },
   {
@@ -245,11 +317,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Batterie • Breaks mélodiques",
       "es": "Batería • Breaks melódicos",
       "it": "Batteria • Fill melodici",
+      "nl": "Drumstel • Melodische fills",
+      "no": "Trommesett • Melodiske fills",
       "pl": "Zestaw perkusyjny • Melodyjne przejścia",
       "tr": "Bateri • Melodik geçişler",
       "uk": "Ударна установка • Мелодичні брейки",
       "ur": "ڈرم کِٹ • دھنی فِلز",
-      "ar": "طقم الدرامز • انتقالات لحنية"
+      "ar": "طقم الدرامز • انتقالات لحنية",
+      sv: "Trumset • melodiska fills",
+      el: "Ντραμς • Μελωδικά γεμίσματα"
     }),
     tagClass: "tag-peach",
     name: text({
@@ -258,11 +334,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Toms (Toms aigus & Tom basse)",
       "es": "Toms (toms agudos & tom de base)",
       "it": "Tom (tom acuti & timpano)",
+      "nl": "Toms (hangtoms & floortom)",
+      "no": "Tammer (heng- & gulvtam)",
       "pl": "Tomy (wiszące i kocioł)",
       "tr": "Tomlar (üst tomlar & floor tom)",
       "uk": "Томи (підвісні та підлоговий)",
       "ur": "ٹومز (Rack & Floor Toms)",
-      "ar": "طبول التوم (Rack & Floor Toms)"
+      "ar": "طبول التوم (Rack & Floor Toms)",
+      sv: "Pukor (häng- & golvpuka)",
+      el: "Τομ (κρεμαστά και επιδαπέδιο)"
     }),
     role: text({
       "de": "Übergänge, Fills & Rollen",
@@ -270,11 +350,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Transitions, breaks & descentes en cascade",
       "es": "Transiciones, breaks y bajadas en cascada",
       "it": "Transizioni, fill e discese a cascata",
+      "nl": "Overgangen, fills & roffels",
+      "no": "Overganger, fills & rullende virvler",
       "pl": "Przejścia, brejki i zejścia",
       "tr": "Geçişler, fill'ler ve inişler",
       "uk": "Переходи, брейки й перекати",
       "ur": "تبدیلیاں، فِلز اور گول گھومتے رولز",
-      "ar": "الانتقالات والفواصل الإيقاعية (Fills)"
+      "ar": "الانتقالات والفواصل الإيقاعية (Fills)",
+      sv: "Övergångar, fills & rullande löpningar",
+      el: "Περάσματα, γεμίσματα και ρολαρίσματα"
     }),
     earTip: text({
       "de": "Runde, hohle Trommelschläge ohne Rascheln, die in Stufen von hoch nach tief abfallen.",
@@ -282,11 +366,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Coups ronds et creux sans grésillement de timbre, descendant par paliers de l’aigu vers le grave.",
       "es": "Golpes redondos y huecos sin zumbido de bordonera que descienden por escalones del agudo al grave.",
       "it": "Colpi di tamburo rotondi e cavi, senza fruscio di cordiera, che scendono a gradini dall’acuto al grave.",
+      "nl": "Ronde, holle trommelslagen zonder snarenruis, die in toonstappen van hoog naar laag dalen.",
+      "no": "Runde, hule trommeslag uten seidesus, som ruller nedover i tonetrinn fra lyst til dypt.",
       "pl": "Okrągłe, pełne uderzenia bez brzęku sprężyn, schodzące stopniami od najwyższego do najniższego.",
       "tr": "Tel hışırtısı olmadan tizden pese basamak basamak inen yuvarlak, tok davul vuruşları.",
       "uk": "Округлі, гулкі барабанні удари без тріску пружин, що сходинками спадають від високого до низького.",
       "ur": "بغیر جھنکار کے گول، کھوکھلی ڈرم ضربیں جو سیڑھیوں کی طرح اونچے سے نیچے اترتی ہیں۔",
-      "ar": "ضربات طبل مستديرة ومجوفة بلا خشخشة، تهبط متدرجة من الحاد إلى الجهير."
+      "ar": "ضربات طبل مستديرة ومجوفة بلا خشخشة، تهبط متدرجة من الحاد إلى الجهير.",
+      sv: "Runda, ihåliga trumslag utan surrande sejare, som faller stegvis från högt till lågt.",
+      el: "Στρογγυλά, κούφια χτυπήματα χωρίς σύρματα, που κατεβαίνουν σαν σκάλα από ψηλά προς τα χαμηλά."
     }),
     desc: text({
       "de": "Mehrere unterschiedlich groß gestimmte Trommeln ohne Snareteppich. Sie erzeugen einen warmen, tonhaften Fall von hoch nach tief für Übergänge vor dem Refrain.",
@@ -294,11 +382,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Fûts accordés sans timbre inférieur. Réglés de l’aigu vers le grave, ils dévalent la batterie pour annoncer l’arrivée du refrain.",
       "es": "Tambores afinados sin bordonera inferior. Ordenados del agudo al grave, recorren la batería para anunciar la llegada del estribillo.",
       "it": "Tamburi intonati privi di cordiera inferiore. Disposti dall’acuto al grave, percorrono la batteria per annunciare l’arrivo del ritornello.",
+      "nl": "Meerdere verschillend gestemde trommels zonder snarenmat. Ze zorgen voor een warme, melodieuze daling van hoog naar laag als overgang naar het refrein.",
+      "no": "Avstemte trommer uten seider under. Stemt fra lyst til dypt ruller de nedover i tonehøyde for å binde vers sammen med refreng.",
       "pl": "Stopniowane bębny bez sprężyn. Nastrojone od wysokiego do niskiego, efektownie prowadzą przejścia ze zwrotki do refrenu.",
       "tr": "Altında metal tel bulunmayan akortlu davullar. Tizden pese sıralanarak nakaratın gelişini haber veren geçişleri oluştururlar.",
       "uk": "Градуйовані барабани без пружин. Настроєні від високого до низького, вони ефектно скочуються збиванням від куплету до приспіву.",
       "ur": "بغیر تاروں والے گہرے ڈرم جو اونچے سے نیچے سُروں پر ٹیون ہوتے ہیں اور بند کو کورس سے جوڑنے کے لیے لڑھکتے اترتے ہیں۔",
-      "ar": "طبول مضبوطة الطبقات دون أسلاك سفلية. تُرتَّب من الحاد إلى الجهير فتتدحرج هبوطاً في الطبقة لتمهّد الانتقال من المقطع إلى اللازمة."
+      "ar": "طبول مضبوطة الطبقات دون أسلاك سفلية. تُرتَّب من الحاد إلى الجهير فتتدحرج هبوطاً في الطبقة لتمهّد الانتقال من المقطع إلى اللازمة.",
+      sv: "Trummor i olika storlekar utan sejare. Stämda från högt till lågt rullar de nedåt i tonhöjd och leder från versen till refrängen.",
+      el: "Τύμπανα σε διαφορετικά μεγέθη, χωρίς σύρματα από κάτω. Κουρδισμένα από ψηλά προς τα χαμηλά, οδηγούν από το κουπλέ στο ρεφρέν."
     }),
     rhythmKey: "inst-toms",
     btnLabel: text({
@@ -307,11 +399,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter un break de toms",
       "es": "Escuchar un break de toms",
       "it": "Ascolta un fill di tom",
+      "nl": "Tom-fill horen",
+      "no": "Hør tam-fill",
       "pl": "Posłuchaj przejścia na tomach",
       "tr": "Tom geçişini dinle",
       "uk": "Послухати брейк на томах",
       "ur": "ٹوم فِل سنیں",
-      "ar": "استمع لفاصل التوم"
+      "ar": "استمع لفاصل التوم",
+      sv: "Lyssna på ett pukfill",
+      el: "Άκου γέμισμα με τομ"
     })
   },
   {
@@ -323,11 +419,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Percussion à main • Polyvalente",
       "es": "Percusión de mano • Versátil",
       "it": "Percussione a mano • Versatile",
+      "nl": "Handpercussie • Allrounder",
+      "no": "Håndperkusjon • Allrounder",
       "pl": "Perkusjonalia ręczne • Wszechstronny",
       "tr": "El perküsyonu • Çok yönlü",
       "uk": "Ручна перкусія • Універсал",
       "ur": "دستی پرکشن • ہمہ گیر",
-      "ar": "إيقاع يدوي • متعدد الاستخدامات"
+      "ar": "إيقاع يدوي • متعدد الاستخدامات",
+      sv: "Handslagverk • allround",
+      el: "Κρουστά χεριού • Για όλα"
     }),
     tagClass: "tag-lilac",
     name: text({
@@ -336,11 +436,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Cajón (Caisse péruvienne)",
       "es": "Cajón (cajón peruano)",
       "it": "Cajón (cajón peruviano)",
+      "nl": "Cajón (kisttrommel)",
+      "no": "Cajón (kassetromme)",
       "pl": "Cajón",
       "tr": "Cajón (Peru kahonu)",
       "uk": "Кахон (Cajón)",
       "ur": "کاہون (Cajón / باکس ڈرم)",
-      "ar": "الكاخون (Cajón)"
+      "ar": "الكاخون (Cajón)",
+      sv: "Cajón (lådtrumma)",
+      el: "Καχόν (ξύλινο κουτί)"
     }),
     role: text({
       "de": "Mobiles Mini-Schlagzeug für Akustik-Sets",
@@ -348,11 +452,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Mini-batterie acoustique portable",
       "es": "Minibatería acústica portátil",
       "it": "Minibatteria acustica portatile",
+      "nl": "Draagbaar mini-drumstel voor akoestische sets",
+      "no": "Bærbart akustisk minisett",
       "pl": "Przenośny akustyczny mini-zestaw",
       "tr": "Taşınabilir akustik mini bateri",
       "uk": "Портативна акустична міні-установка",
       "ur": "سفری ایکوسٹک منی ڈرم کِٹ",
-      "ar": "طقم درامز صوتي محمول"
+      "ar": "طقم درامز صوتي محمول",
+      sv: "Bärbart akustiskt minitrumset",
+      el: "Φορητό ακουστικό μίνι σετ"
     }),
     earTip: text({
       "de": "Wechsel aus warmem, holzigem Bass-Pochen (Mitte) und trockenem Holz-Snare-Klaps (oberer Rand).",
@@ -360,11 +468,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Alternance d’une basse boisée et chaleureuse au centre et d’un claquement sec de timbre sur le bord supérieur.",
       "es": "Alternancia entre un grave cálido de madera en el centro y un chasquido seco tipo caja en el borde superior.",
       "it": "Alternanza tra un basso caldo e legnoso al centro e uno schiocco secco da rullante sul bordo superiore.",
+      "nl": "Afwisseling tussen een warme, houten basklop (midden) en een droge houten snare-tik (bovenrand).",
+      "no": "Veksler mellom et varmt, treaktig bassdunk i midten og et tørt tre-skarpslag nær overkanten.",
       "pl": "Przeplatanie ciepłego, drewnianego basu (środek płyty) z suchym trzaskiem sprężyn jak z werbla (górna krawędź).",
       "tr": "Ortadaki sıcak, ahşap bas vuruşu ile üst kenardaki kuru trampet şaklamasının karşılıklı değişimi.",
       "uk": "Чергування теплого дерев’яного басового стуку по центру й сухого снейр-клацання біля верхнього краю.",
       "ur": "درمیان میں گرم لکڑی جیسی باس دھپ اور اوپری کنارے پر خشک لکڑی-اسنیئر کی کڑک کی باری باری تبدیلی۔",
-      "ar": "تناوب بين خفقة باص خشبية دافئة في المنتصف وطقطقة سنير خشبية جافة عند الحافة العليا."
+      "ar": "تناوب بين خفقة باص خشبية دافئة في المنتصف وطقطقة سنير خشبية جافة عند الحافة العليا.",
+      sv: "Växlar mellan varm, träig basduns i mitten och torr virvelsmäll nära överkanten.",
+      el: "Εναλλαγή ανάμεσα σε ζεστό, ξύλινο χαμηλό χτύπο στη μέση και στεγνό χτύπημα τύπου snare κοντά στην επάνω άκρη."
     }),
     desc: text({
       "de": "Eine aus Peru stammende Holzkiste, auf der man sitzt: Schlägt man in die Mitte, entsteht ein tiefer Bassdruck wie bei der Kick; am oberen Rand rascheln eingebaute Saiten oder Teppiche wie eine Snare.",
@@ -372,11 +484,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Originaire du Pérou, cette caisse de bois sur laquelle on s’assoit produit une basse profonde vers le centre et un claquement de caisse claire grâce aux cordes internes placées sous le bord supérieur.",
       "es": "Originaria del Perú, esta caja de madera sobre la que uno se sienta produce un bajo profundo en el centro y un chasquido de caja gracias a las cuerdas internas situadas bajo el borde superior.",
       "it": "Originario del Perù, questa cassa di legno su cui ci si siede produce un basso profondo al centro e uno schiocco da rullante grazie alle corde interne tese sotto il bordo superiore.",
+      "nl": "Een houten kist uit Peru waarop je zit: sla je in het midden, dan klinkt er een diepe basdreun zoals bij een kick; aan de bovenrand ritselen ingebouwde snaren of een matje als een snaredrum.",
+      "no": "En trekassetromme fra Peru som du sitter på: slag nær midten gir dypt basstrommedunk, mens slag langs overkanten tenner innvendige seider.",
       "pl": "Peruwiańska drewniana skrzynka, na której siada grający: uderzenie bliżej środka daje głęboki bas stopy, a klepnięcie w górną krawędź pobudza sprężyny werbla.",
       "tr": "Peru kökenli, üzerine oturularak çalınan bu ahşap kutu ortasında derin bir bas, üst kenarının içindeki gergin teller sayesinde ise trampet tınısı verir.",
       "uk": "Перуанський дерев’яний ящик, на якому сидять верхи: удар ближче до центру дає глибокий бас бочки, а ляпас по верхньому краю змушує дзвеніти струни малого барабана.",
       "ur": "پیرو کا لکڑی کا ڈبہ جس پر بیٹھ کر بجایا جاتا ہے: بیچ میں مارنے پر گہری کِک جیسی گونج اور اوپری کنارے پر اندرونی اسنیئر کی کڑک ملتی ہے۔",
-      "ar": "صندوق خشبي من بيرو يُعزف عليه جلوساً: الضرب في المنتصف يولّد صوتاً جهيراً شبيهاً بالكيك، بينما النقر على الحافة العليا يُصدر رنين أسلاك السنير الداخلية."
+      "ar": "صندوق خشبي من بيرو يُعزف عليه جلوساً: الضرب في المنتصف يولّد صوتاً جهيراً شبيهاً بالكيك، بينما النقر على الحافة العليا يُصدر رنين أسلاك السنير الداخلية.",
+      sv: "En trälåda från Peru som du sitter på. Slag nära mitten ger en djup duns som en bastrumma, och slag på överkanten får sejare på insidan att smattra.",
+      el: "Ένα ξύλινο κουτί από το Περού πάνω στο οποίο κάθεσαι: στη μέση δίνει βαθύ χτύπο σαν kick, στην επάνω άκρη ενεργοποιεί τα εσωτερικά σύρματα του snare."
     }),
     rhythmKey: "inst-cajon",
     btnLabel: text({
@@ -385,11 +501,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter un groove de cajón",
       "es": "Escuchar un groove de cajón",
       "it": "Ascolta un groove di cajón",
+      "nl": "Cajón-groove horen",
+      "no": "Hør cajón-groove",
       "pl": "Posłuchaj groovu na cajónie",
       "tr": "Cajón groove'unu dinle",
       "uk": "Послухати ґрув кахона",
       "ur": "کاہون گروو سنیں",
-      "ar": "استمع لإيقاع الكاخون"
+      "ar": "استمع لإيقاع الكاخون",
+      sv: "Lyssna på cajóngroove",
+      el: "Άκου γκρουβ με καχόν"
     })
   },
   {
@@ -401,11 +521,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Percussion à main • Latine & Pop",
       "es": "Percusión de mano • Latina & pop",
       "it": "Percussione a mano • Latina & pop",
+      "nl": "Handpercussie • Latin & pop",
+      "no": "Håndperkusjon • Latin & pop",
       "pl": "Perkusjonalia ręczne • Latin i pop",
       "tr": "El perküsyonu • Latin & pop",
       "uk": "Ручна перкусія • Латина й поп",
       "ur": "دستی پرکشن • لاطینی اور پاپ",
-      "ar": "إيقاع يدوي • لاتيني وبوب"
+      "ar": "إيقاع يدوي • لاتيني وبوب",
+      sv: "Handslagverk • latin & pop",
+      el: "Κρουστά χεριού • Λάτιν και ποπ"
     }),
     tagClass: "tag-lilac",
     name: text({
@@ -414,11 +538,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Congas & Bongos",
       "es": "Congas & bongós",
       "it": "Conga & bongo",
+      "nl": "Conga's & bongo's",
+      "no": "Congas & bongos",
       "pl": "Kongi i bongosy",
       "tr": "Konga & bongo",
       "uk": "Конги та бонги",
       "ur": "کونگاز اور بونگوز",
-      "ar": "الكونغا والبونغو (Congas & Bongos)"
+      "ar": "الكونغا والبونغو (Congas & Bongos)",
+      sv: "Congas & bongos",
+      el: "Κόνγκας και μπόνγκος"
     }),
     role: text({
       "de": "Rollende Grooves & Verzierungen",
@@ -426,11 +554,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Grooves chantants & ornements pétillants",
       "es": "Grooves cantables y adornos chispeantes",
       "it": "Groove cantabili e fioriture frizzanti",
+      "nl": "Rollende grooves & heldere versieringen",
+      "no": "Rullende groover & sprø detaljer",
       "pl": "Płynne groovy i jasne akcenty",
       "tr": "Şarkısal groove'lar ve kıvrak süslemeler",
       "uk": "Хвилясті ґруви й яскраві акценти",
       "ur": "لہر دار گرووز اور تیز سجاوٹ",
-      "ar": "إيقاعات متدفقة وزخارف حادة"
+      "ar": "إيقاعات متدفقة وزخارف حادة",
+      sv: "Rullande grooves & utsmyckningar",
+      el: "Κυλιστά γκρουβ και στολίδια"
     }),
     earTip: text({
       "de": "Warme, klar erkennbare Tonhöhen-Paare aus der Handfläche – rollend und organisch statt metallisch.",
@@ -438,11 +570,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Paires de hauteurs chaudes et bien distinctes frappées à main nue — roulantes et organiques plutôt que métalliques.",
       "es": "Pares de alturas cálidas y bien reconocibles tocadas con la palma: rodantes y orgánicas en lugar de metálicas.",
       "it": "Coppie di altezze calde e ben distinguibili suonate a mano nuda: rotolanti e organiche, mai metalliche.",
+      "nl": "Warme, duidelijk herkenbare toonhoogte-paren met de hand gespeeld – rollend en organisch in plaats van metaalachtig.",
+      "no": "Varme, tydelig stemte håndspilte par – rullende og organiske fremfor metalliske.",
       "pl": "Ciepłe, wyraźnie rozróżnialne pary wysokości spod dłoni — toczące się i organiczne zamiast metalicznych.",
       "tr": "Avuç içinden gelen sıcak, net seçilebilen perde çiftleri — metalik değil, yuvarlanan ve organik bir tını.",
       "uk": "Теплі, виразні пари висот від долоні — плинні й органічні, без металевого призвуку.",
       "ur": "ہتھیلی سے نکلنے والے گرم، واضح سُری جوڑے — دھاتی کڑک کے بجائے قدرتی اور لہر دار۔",
-      "ar": "أزواج نغمية دافئة وواضحة من ضربات الكف — متدحرجة وعضوية بعيداً عن الطابع المعدني."
+      "ar": "أزواج نغمية دافئة وواضحة من ضربات الكف — متدحرجة وعضوية بعيداً عن الطابع المعدني.",
+      sv: "Varma trumpar med tydlig tonhöjd, spelade med händerna. Rullande och organiska i stället för metalliska.",
+      el: "Ζεστά ζευγάρια με καθαρό τονικό ύψος, παιγμένα με τα χέρια. Κυλιστά και οργανικά, όχι μεταλλικά."
     }),
     desc: text({
       "de": "Hohe, paarweise gespielte Handtrommeln aus der afro-kubanischen Musik. Congas liefern warme, singende Tumbao-Patterns; die kleineren Bongos setzen scharfe, hohe Akzente darüber.",
@@ -450,11 +586,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Grands tambours afro-cubains joués par paires. Les congas déroulent des tumbaos chauds et chantants pendant que les petits bongos brillent au-dessus par leurs attaques claquantes.",
       "es": "Grandes tambores afrocubanos que se tocan por parejas. Las congas despliegan tumbaos cálidos y cantables mientras los pequeños bongós brillan por encima con sus ataques restallantes.",
       "it": "Grandi tamburi afrocubani suonati in coppia. Le conga dispiegano tumbao caldi e cantabili, mentre i piccoli bongo brillano sopra con i loro attacchi schioccanti.",
+      "nl": "Hoge, paarsgewijs bespeelde handtrommels uit de Afro-Cubaanse muziek. Conga's dragen warme, zingende tumbao-patronen; de kleinere bongo's zetten daar scherpe, hoge accenten bovenop.",
+      "no": "Høye, parvise afrokubanske håndtrommer. Congas bærer syngende, rullende tumbao-groover mens mindre bongos gnistrer over med skarpe høye aksenter.",
       "pl": "Pary afrokubańskich bębnów ręcznych. Kongi toczą śpiewny wzór tumbao w niskim rejestrze, a małe bongosy wnoszą ostre akcenty nad zestawem.",
       "tr": "Çiftler halinde çalınan Afro-Küba davulları. Kongalar sıcak ve şarkısal tumbao kalıpları örerken, küçük bongolar keskin vuruşlarıyla üstte parlar.",
       "uk": "Парні афрокубинські ручні барабани. Конги ведуть співочий рухливий ритм тумбао, а маленькі бонги іскряться зверху гострими вигуками.",
       "ur": "افرو-کیوبن لمبے دستی ڈرم۔ کونگاز گنگناتے تومباؤ گروو سنبھالتے ہیں جبکہ چھوٹے بونگوز اوپر تیز چٹکی بھرتے ہیں۔",
-      "ar": "طبول يدوية أفرو-كوبية تُعزف في أزواج. تنسج الكونغا أنماط التومباو الدافئة والمتدفقة، بينما تتألق البونغو الأصغر حجماً بضرباتها الحادة في الطبقة العليا."
+      "ar": "طبول يدوية أفرو-كوبية تُعزف في أزواج. تنسج الكونغا أنماط التومباو الدافئة والمتدفقة، بينما تتألق البونغو الأصغر حجماً بضرباتها الحادة في الطبقة العليا.",
+      sv: "Höga afrokubanska handtrummor i par. Congas bär sjungande, rullande tumbaogrooves, medan de mindre bongotrummorna glittrar ovanför med skarpa, höga accenter.",
+      el: "Ψηλά αφροκουβανέζικα τύμπανα σε ζευγάρια. Οι κόνγκας κρατούν τραγουδιστά, κυλιστά γκρουβ tumbao, ενώ τα μικρότερα μπόνγκος λάμπουν από πάνω με ψηλούς, κοφτούς τονισμούς."
     }),
     rhythmKey: "inst-conga",
     btnLabel: text({
@@ -463,11 +603,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter un tumbao de congas",
       "es": "Escuchar un tumbao de congas",
       "it": "Ascolta un tumbao di conga",
+      "nl": "Conga-tumbao horen",
+      "no": "Hør conga-tumbao",
       "pl": "Posłuchaj tumbao na kongach",
       "tr": "Konga tumbao'sunu dinle",
       "uk": "Послухати тумбао на конгах",
       "ur": "کونگا تومباؤ سنیں",
-      "ar": "استمع لتومباو الكونغا"
+      "ar": "استمع لتومباو الكونغا",
+      sv: "Lyssna på congatumbao",
+      el: "Άκου tumbao στις κόνγκας"
     })
   },
   {
@@ -479,11 +623,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Mains & Orchestre symphonique",
       "es": "Manos & orquesta sinfónica",
       "it": "Mani & orchestra sinfonica",
+      "nl": "Handpercussie & orkest",
+      "no": "Hånd & orkester",
       "pl": "Etniczne i orkiestrowe",
       "tr": "Eller & senfoni orkestrası",
       "uk": "Етнічна й оркестрова",
       "ur": "دستی اور آرکسٹرا پرکشن",
-      "ar": "إيقاع يدوي وأوركسترالي"
+      "ar": "إيقاع يدوي وأوركسترالي",
+      sv: "Handslagverk & orkester",
+      el: "Κρουστά χεριού και ορχήστρας"
     }),
     tagClass: "tag-lilac",
     name: text({
@@ -492,11 +640,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Djembé, Darbouka & Timbales d’orchestre",
       "es": "Djembé, darbuka & timbales de orquesta",
       "it": "Djembé, darbuka & timpani d’orchestra",
+      "nl": "Djembé, darbuka & pauken (timpani)",
+      "no": "Djembe, darbuka & pauker",
       "pl": "Djembe, darbuka i kotły",
       "tr": "Djembe, darbuka & orkestra timpanisi",
       "uk": "Джембе, дарбука й литаври",
       "ur": "طبلہ، ڈھولک، جیمبے، دربُکہ اور ٹمپانی",
-      "ar": "الدجيمبي والدربكة والتيمباني"
+      "ar": "الدجيمبي والدربكة والتيمباني",
+      sv: "Djembe, darbuka & orkesterpukor",
+      el: "Τζέμπε, νταρμπούκα και τύμπανι"
     }),
     role: text({
       "de": "Dynamik von flüsterleise bis Orchesterdonner",
@@ -504,11 +656,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Dynamique du murmure au tonnerre",
       "es": "Dinámica del susurro al trueno",
       "it": "Dinamica dal sussurro al tuono",
+      "nl": "Dynamiek van fluisterzacht tot orkestdonder",
+      "no": "Dynamikk fra hvisking til torden",
       "pl": "Dynamika od szeptu do grzmotu",
       "tr": "Fısıltıdan gök gürültüsüne dinamik",
       "uk": "Динаміка від шепоту до грому",
       "ur": "سرگوشی سے گرج تک اتار چڑھاؤ",
-      "ar": "تدرج ديناميكي من الهمس إلى الرعد"
+      "ar": "تدرج ديناميكي من الهمس إلى الرعد",
+      sv: "Dynamik från viskning till åska",
+      el: "Δυναμική από ψίθυρο ως βροντή"
     }),
     earTip: text({
       "de": "Peitschende Höhen neben sattem Tiefen-Boom; bei Pauken hörst du sogar eine eindeutige musikalische Tonhöhe.",
@@ -516,11 +672,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Claques aiguës cinglantes face à un grave puissant ; sur les timbales, on distingue même une note musicale précise.",
       "es": "Palmadas agudas restallantes junto a un grave rotundo; en los timbales incluso se oye una nota musical definida.",
       "it": "Slap taglienti sugli acuti accanto a un basso pieno e profondo; nei timpani si percepisce perfino una nota precisa.",
+      "nl": "Felle, zweepende slaps naast een rijke diepe dreun; bij pauken hoor je zelfs een duidelijke muzikale toonhoogte.",
+      "no": "Piskende høye slaps side om side med rik dyp bass; på pauker hører du til og med en klar, bestemt tonehøyde.",
       "pl": "Ostre, strzeliste slapy obok głębokiego basowego uderzenia; w kotłach usłyszysz ponadto konkretną wysokość muzyczną.",
       "tr": "Dolgun bir bas gümbürtüsünün yanında kamçı gibi keskin tizler; timpanide üstelik belirgin bir müzik perdesi duyarsın.",
       "uk": "Хльосткі верхи поруч із насиченим глибоким басом; у литавр виразно чути точну музичну висоту тону.",
       "ur": "بھرپور گہرے باس کے ساتھ تیز چابک جیسی اوپری ضربیں؛ ٹمپانی میں آپ ایک واضح موسیقائی سُر بھی صاف سن سکتے ہیں۔",
-      "ar": "صفعات عليا لاسعة إلى جانب دوي جهير غني؛ وفي التيمباني تسمع طبقةً موسيقية محددة بوضوح."
+      "ar": "صفعات عليا لاسعة إلى جانب دوي جهير غني؛ وفي التيمباني تسمع طبقةً موسيقية محددة بوضوح.",
+      sv: "Piskande höga slag bredvid en fyllig djup duns. På pukor hör du till och med en klar, bestämd tonhöjd.",
+      el: "Κοφτά ψηλά χτυπήματα δίπλα σε γεμάτα χαμηλά. Στα τύμπανι ακούς ακόμη και καθαρό, ορισμένο τονικό ύψος."
     }),
     desc: text({
       "de": "Kelchtrommeln wie die westafrikanische Djembe verbinden extrem tiefe Bassschläge mit peitschenden Slaps. Im Sinfonieorchester geben stimmbare Kesselpauken rhythmischen Schlägen zusätzlich einen klaren musikalischen Ton.",
@@ -528,11 +688,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Les tambours en gobelet comme le djembé ouest-africain unissent basses rondes et claques cinglantes. À l’orchestre symphonique, les timbales accordées au pied apportent une hauteur précise aux coups de tonnerre.",
       "es": "Los tambores de copa como el djembé de África occidental unen bajos redondos y palmadas cortantes. En la orquesta sinfónica, los timbales afinados con pedal aportan una altura precisa a los golpes de trueno.",
       "it": "I tamburi a calice come il djembé dell’Africa occidentale uniscono bassi rotondi e slap taglienti. Nell’orchestra sinfonica, i timpani intonati a pedale danno un’altezza precisa ai colpi di tuono.",
+      "nl": "Vaastrommels zoals de West-Afrikaanse djembé combineren extreem diepe bastonen met felle slaps. In het symfonieorkest geven stembare ketelpauken ritmische slagen bovendien een heldere, herkenbare toonhoogte.",
+      "no": "Begertrommer som den vestafrikanske djemben kombinerer dype basstoner med skarpe slaps. I symfoniorkestre tilfører pedalstemte pauker umiskjennelig tonehøyde til tordnende rytmer.",
       "pl": "Bębny kielichowe jak zachodnioafrykańskie djembe łączą głęboki bas ze strzelistym slapem. W orkiestrze symfonicznej pedałowe kotły wnoszą grzmiące rytmy o określonej wysokości.",
       "tr": "Batı Afrika djembe'si ve darbuka gibi kadeh davullar dolgun basları keskin slap vuruşlarıyla birleştirir. Senfoni orkestrasında pedalla akortlanan timpaniler gök gürültüsüne kesin bir perde kazandırır.",
       "uk": "Барабани-кубки на кшталт західноафриканського джембе поєднують густий суб-бас із дзвінкими слепами. У симфонічному оркестрі педальні литаври додають громовим ритмам точну висоту тону.",
       "ur": "پاکستان و جنوبی ایشیا کے <strong>طبلہ اور ڈھولک</strong> بولیوں اور باریک انگلیوں کے کام سے بے مثال دھن دار تال بناتے ہیں، جبکہ مغربی افریقی <em>جیمبے</em> اور آرکسٹرا کے <em>ٹمپانی</em> گہری باس اور واضح سُر شامل کرتے ہیں۔",
-      "ar": "تجمع طبول الكأس كالدجيمبي الغرب-أفريقي والدربكة بين الباص العميق والصفعات الحادة. وفي الأوركسترا السيمفونية، تمنح طبول التيمباني المضبوطة بالدواسات طبقةً نغمية محددة للإيقاعات الرعدية."
+      "ar": "تجمع طبول الكأس كالدجيمبي الغرب-أفريقي والدربكة بين الباص العميق والصفعات الحادة. وفي الأوركسترا السيمفونية، تمنح طبول التيمباني المضبوطة بالدواسات طبقةً نغمية محددة للإيقاعات الرعدية.",
+      sv: "Bägarformade trummor som västafrikansk djembe förenar djupa bastoner med smällande slaps. I symfoniorkestern ger pedalstämda pukor dånande rytmer en bestämd tonhöjd.",
+      el: "Τύμπανα σε σχήμα ποτηριού, όπως το δυτικοαφρικανικό τζέμπε, ενώνουν βαθιά μπάσα με χτυπήματα που σκάνε. Στη συμφωνική ορχήστρα τα τύμπανι με πεντάλ προσθέτουν καθαρό τονικό ύψος σε ρυθμούς σαν βροντή."
     }),
     rhythmKey: "inst-djembe-timpani",
     btnLabel: text({
@@ -541,11 +705,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter djembé & timbales",
       "es": "Escuchar djembé y timbales",
       "it": "Ascolta djembé & timpani",
+      "nl": "Djembé & pauken horen",
+      "no": "Hør djembe & pauker",
       "pl": "Posłuchaj djembe i kotłów",
       "tr": "Djembe & timpaniyi dinle",
       "uk": "Послухати джембе й литаври",
       "ur": "جیمبے اور ٹمپانی سنیں",
-      "ar": "استمع للدجيمبي والتيمباني"
+      "ar": "استمع للدجيمبي والتيمباني",
+      sv: "Lyssna på djembe & pukor",
+      el: "Άκου τζέμπε και τύμπανι"
     })
   },
   {
@@ -557,11 +725,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Percussions à clavier • Mélodiques",
       "es": "Láminas • Percusión melódica",
       "it": "Strumenti a barre • Percussioni melodiche",
+      "nl": "Staafinstrumenten • Melodisch slagwerk",
+      "no": "Stavspill • Melodisk",
       "pl": "Sztabkowe • Perkusja melodyczna",
       "tr": "Çubuklu vurmalılar • Melodik perküsyon",
       "uk": "Пластинкові • Мелодійна перкусія",
       "ur": "میلیٹ ساز • دھن دار پرکشن",
-      "ar": "آلات المطارق • إيقاع لحني"
+      "ar": "آلات المطارق • إيقاع لحني",
+      sv: "Stavspel • melodiskt slagverk",
+      el: "Κρουστά με μπαγκέτες • Μελωδικά"
     }),
     tagClass: "tag-lilac",
     name: text({
@@ -570,11 +742,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Marimba, Xylophone, Vibraphone & Glockenspiel",
       "es": "Marimba, xilófono, vibráfono & glockenspiel",
       "it": "Marimba, xilofono, vibrafono & glockenspiel",
+      "nl": "Marimba, xylofoon, vibrafoon & klokkenspel",
+      "no": "Marimba, xylofon, vibrafon & klokkespill",
       "pl": "Marimba, ksylofon, wibrafon i dzwonki",
       "tr": "Marimba, ksilofon, vibrafon & glockenspiel",
       "uk": "Маримба, ксилофон, вібрафон і дзвіночки (Glockenspiel)",
       "ur": "مارمبا، زائلوفون، وائبرافون اور گلوکن اشپیل",
-      "ar": "الماريمبا والإكسيليفون والفيبرافون والغلوكنشبيل"
+      "ar": "الماريمبا والإكسيليفون والفيبرافون والغلوكنشبيل",
+      sv: "Marimba, xylofon, vibrafon & klockspel",
+      el: "Μαρίμπα, ξυλόφωνο, βιμπράφωνο και μεταλλόφωνο"
     }),
     role: text({
       "de": "Rhythmus mit vollständiger Melodie & Akkorden",
@@ -582,11 +758,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Rythme avec mélodie complète & accords",
       "es": "Ritmo con melodía completa y acordes",
       "it": "Ritmo unito a melodie e accordi completi",
+      "nl": "Ritme met volledige melodie & akkoorden",
+      "no": "Rytme med full melodi & akkorder",
       "pl": "Rytm połączony z pełną melodią i akordami",
       "tr": "Eksiksiz melodi ve akorlarla ritim",
       "uk": "Ритм із повноцінною мелодією та акордами",
-      "ur": "مکمل دھن اور کارڈز کے ساتھ تال",
-      "ar": "إيقاع بلحن وتآلفات كاملة"
+      "ur": "مکمل دھن اور کورڈز کے ساتھ تال",
+      "ar": "إيقاع بلحن وتآلفات كاملة",
+      sv: "Rytm med hela melodier & ackord",
+      el: "Ρυθμός μαζί με μελωδία και συγχορδίες"
     }),
     earTip: text({
       "de": "Marimba klingt warm-holzig und kurz; Vibraphon schimmert metallisch-weich mit schwebendem Motor-Tremolo.",
@@ -594,11 +774,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Le marimba sonne chaud, boisé et court ; le vibraphone scintille avec une douceur métallique et un trémolo motorisé planant.",
       "es": "La marimba suena cálida, amaderada y corta; el vibráfono brilla con suavidad metálica y un trémolo motorizado flotante.",
       "it": "La marimba suona calda, legnosa e breve; il vibrafono scintilla morbido e metallico con un tremolo motorizzato fluttuante.",
+      "nl": "Een marimba klinkt warm, houtachtig en kort; een vibrafoon glinstert zacht en metaalachtig met een zwevende motortremolo.",
+      "no": "Marimba låter varmt, treaktig og kort; vibrafon glitrer mykt og metallisk med svevende motortremolo.",
       "pl": "Marimba brzmi ciepło, drewniano i krótko; wibrafon lśni miękko i metalicznie z falującym motorycznym tremolem.",
       "tr": "Marimba sıcak, ahşap ve kısa tınlar; vibrafon ise motorlu tremolosuyla yumuşak ve metalik bir parıltı yayar.",
       "uk": "Маримба звучить тепло-дерев’яно й коротко; вібрафон мерехтить м’яким металом із плинним моторним тремоло.",
       "ur": "مارمبا گرم، لکڑی جیسا اور مختصر بجتا ہے؛ وائبرافون نرم دھاتی چمک اور ہلکورے لیتے موٹر ٹریمولو کے ساتھ جھلملاتا ہے۔",
-      "ar": "صوت الماريمبا خشبي دافئ وقصير؛ أما الفيبرافون فيتلألأ بمعدنية ناعمة وتريمولو محرّك عائم."
+      "ar": "صوت الماريمبا خشبي دافئ وقصير؛ أما الفيبرافون فيتلألأ بمعدنية ناعمة وتريمولو محرّك عائم.",
+      sv: "Marimban låter varm, träig och kort. Vibrafonen skimrar mjukt och metalliskt med ett svävande motortremolo.",
+      el: "Η μαρίμπα ακούγεται ζεστή, ξύλινη και κοντή. Το βιμπράφωνο λάμπει απαλά και μεταλλικά με το αιωρούμενο tremolo του κινητήρα του."
     }),
     desc: text({
       "de": "Wie eine Klaviatur angeordnete Holz- oder Metallplatten, meist mit Resonanzröhren darunter (das Glockenspiel kommt ohne aus). <strong>Marimba</strong> (tief, warm) und <strong>Xylophon</strong> (hell, trocken) bestehen aus Hartholz; <strong>Vibraphon</strong> (mit Haltepedal & Motor-Tremolo, beliebt im Jazz) und <strong>Glockenspiel</strong> aus Metall.",
@@ -606,11 +790,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Lames de bois ou de métal disposées comme un clavier de piano au-dessus de tubes résonateurs. Le <strong>marimba</strong> (grave, chaud) et le <strong>xylophone</strong> (clair, sec) sont en bois dur ; le <strong>vibraphone</strong> (avec pédale de tenue &amp; trémolo motorisé, cher au jazz) et le <strong>glockenspiel</strong> sont en métal.",
       "es": "Láminas de madera o metal dispuestas como un teclado de piano sobre tubos resonadores. La <strong>marimba</strong> (grave, cálida) y el <strong>xilófono</strong> (brillante, seco) son de madera dura; el <strong>vibráfono</strong> (con pedal de resonancia &amp; trémolo motorizado, muy querido en el jazz) y el <strong>glockenspiel</strong> son de metal.",
       "it": "Piastre di legno o metallo disposte come una tastiera con tubi risonatori sottostanti. <strong>Marimba</strong> (grave, calda) e <strong>xilofono</strong> (brillante, asciutto) sono in legno duro; <strong>vibrafono</strong> (con pedale di risonanza e tremolo a motore, amatissimo nel jazz) e <strong>glockenspiel</strong> sono in metallo.",
+      "nl": "Houten of metalen staven die als een pianoklavier boven klankbuizen zijn geplaatst. <strong>Marimba</strong> (diep, warm) en <strong>xylofoon</strong> (helder, droog) zijn gemaakt van hardhout; <strong>vibrafoon</strong> (met sustainpedaal &amp; motortremolo, geliefd in de jazz) en <strong>klokkenspel</strong> zijn van metaal.",
+      "no": "Tre- eller metallstaver ordnet som et pianoklaviatur over resonansrør. <strong>Marimba</strong> (dyp, varm) og <strong>xylofon</strong> (lys, tørr) er laget av hardtre; <strong>vibrafon</strong> (med sustainpedal &amp; motortremolo, elsket i jazz) og <strong>klokkespill</strong> er laget av metall.",
       "pl": "Drewniane lub metalowe sztabki ułożone jak klawiatura nad rurami rezonansowymi. <strong>Marimba</strong> (niska, ciepła) i <strong>ksylofon</strong> (jasny, suchy) powstają z twardego drewna; <strong>wibrafon</strong> (z pedałem i silnikowym tremolem, uwielbiany w jazzie) oraz <strong>dzwonki</strong> — z metalu.",
       "tr": "Altında rezonans boruları bulunan, piyano klavyesi gibi dizilmiş ahşap veya metal plakalar. <strong>Marimba</strong> (pes, sıcak) ve <strong>ksilofon</strong> (parlak, kuru) sert ağaçtan; <strong>vibrafon</strong> (uzatma pedallı ve motor tremololu, cazın gözdesi) ve <strong>glockenspiel</strong> ise metalden yapılır.",
       "uk": "Дерев’яні або металеві пластини, розташовані як клавіатура фортепіано над трубками-резонаторами. <strong>Маримба</strong> (глибока, тепла) й <strong>ксилофон</strong> (яскравий, сухий) виготовлені з твердого дерева; <strong>вібрафон</strong> (із педаллю сустейну й моторним тремоло, улюбленець джазу) та <strong>оркестрові дзвіночки</strong> — з металу.",
       "ur": "کی بورڈ کی ترتیب میں سجی لکڑی یا دھات کی پٹیاں جن کے نیچے گونجنے والی نلیاں ہوتی ہیں۔ <strong>مارمبا</strong> (گہرا، گرم) اور <strong>زائلوفون</strong> (روشن، خشک) سخت لکڑی کے بنے ہوتے ہیں؛ جبکہ <strong>وائبرافون</strong> (سسٹین پیڈل اور موٹر ٹریمولو کے ساتھ، جاز کا پسندیدہ) اور <strong>گلوکن اشپیل</strong> دھات کے۔",
-      "ar": "ألواح خشبية أو معدنية مرتبة كلوحة مفاتيح البيانو فوق أنابيب رنين. تُصنع <strong>الماريمبا</strong> (عميقة ودافئة) و<strong>الإكسيليفون</strong> (ساطع وجاف) من الخشب الصلب؛ بينما يُصنع <strong>الفيبرافون</strong> (بدواسة استدامة ومحرّك تريمولو، المحبوب في الجاز) و<strong>الغلوكنشبيل</strong> من المعدن."
+      "ar": "ألواح خشبية أو معدنية مرتبة كلوحة مفاتيح البيانو فوق أنابيب رنين. تُصنع <strong>الماريمبا</strong> (عميقة ودافئة) و<strong>الإكسيليفون</strong> (ساطع وجاف) من الخشب الصلب؛ بينما يُصنع <strong>الفيبرافون</strong> (بدواسة استدامة ومحرّك تريمولو، المحبوب في الجاز) و<strong>الغلوكنشبيل</strong> من المعدن.",
+      sv: "Stavar av trä eller metall ligger som en pianoklaviatur ovanför resonansrör. <strong>Marimba</strong> (djup, varm) och <strong>xylofon</strong> (ljus, torr) är av hårt trä, medan <strong>vibrafon</strong> (med pedal &amp; motortremolo, älskad i jazz) och <strong>klockspel</strong> är av metall.",
+      el: "Ξύλινες ή μεταλλικές ράβδοι σε διάταξη πιάνου πάνω από ηχητικούς σωλήνες. <strong>Μαρίμπα</strong> (βαθιά, ζεστή) και <strong>ξυλόφωνο</strong> (φωτεινό, στεγνό) είναι από σκληρό ξύλο, <strong>βιμπράφωνο</strong> (με πεντάλ και tremolo από κινητήρα, αγαπημένο στην τζαζ) και <strong>μεταλλόφωνο</strong> από μέταλλο."
     }),
     demos: [
       {
@@ -620,11 +808,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
           "fr": "Marimba (Arpège boisé)",
           "es": "Marimba (arpegio de madera)",
           "it": "Marimba (arpeggio di legno)",
+          "nl": "Marimba (hout-arpeggio)",
+          "no": "Marimba (tre-arpeggio)",
           "pl": "Marimba (drewniane arpeggio)",
           "tr": "Marimba (ahşap arpej)",
           "uk": "Маримба (дерев’яне арпеджіо)",
           "ur": "مارمبا (لکڑی کا آرپیجیو)",
-          "ar": "ماريمبا (أربيج خشبي)"
+          "ar": "ماريمبا (أربيج خشبي)",
+          sv: "Marimba (träarpeggio)",
+          el: "Μαρίμπα (ξύλινος αρπισμός)"
         }),
         style: "marimba",
         notes: "C4,E4,G4,B4,C5,G4,E4,C4",
@@ -639,11 +831,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
           "fr": "Vibraphone (Reflet jazz)",
           "es": "Vibráfono (destello de jazz)",
           "it": "Vibrafono (riflesso jazz)",
+          "nl": "Vibrafoon (jazzschittering)",
+          "no": "Vibrafon (jazzglans)",
           "pl": "Wibrafon (jazzowy blask)",
           "tr": "Vibrafon (caz parıltısı)",
           "uk": "Вібрафон (джазове мерехтіння)",
           "ur": "وائبرافون (جاز جھلملاہٹ)",
-          "ar": "فيبرافون (بريق الجاز)"
+          "ar": "فيبرافون (بريق الجاز)",
+          sv: "Vibrafon (jazzskimmer)",
+          el: "Βιμπράφωνο (λάμψη της τζαζ)"
         }),
         style: "vibraphone",
         notes: "F4,A4,C5,E5,G5",
@@ -662,11 +858,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Repère temporel • Bois",
       "es": "Referencia temporal • Madera",
       "it": "Riferimento temporale • Legno",
+      "nl": "Maathouder • Hout",
+      "no": "Tidsholder • Tre",
       "pl": "Kompas czasu • Drewno",
       "tr": "Zaman referansı • Ahşap",
       "uk": "Часовий компас • Дерево",
       "ur": "وقت نگار • لکڑی",
-      "ar": "مرجع التوقيت • خشبي"
+      "ar": "مرجع التوقيت • خشبي",
+      sv: "Taktpinnar • trä",
+      el: "Κρατά τον χρόνο • Ξύλο"
     }),
     tagClass: "tag-sage",
     name: text({
@@ -675,11 +875,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Claves & Woodblock",
       "es": "Claves & woodblock",
       "it": "Claves & woodblock",
+      "nl": "Claves & Woodblock",
+      "no": "Claves & woodblock",
       "pl": "Claves i woodblock",
       "tr": "Klaves & woodblock",
       "uk": "Клавес і вудблок",
       "ur": "کلاوے اور ووڈ بلاک",
-      "ar": "الكلافيس والوودبلوك (Claves & Woodblock)"
+      "ar": "الكلافيس والوودبلوك (Claves & Woodblock)",
+      sv: "Claves & woodblock",
+      el: "Κλάβες και woodblock"
     }),
     role: text({
       "de": "Durchdringender Kompass-Klick",
@@ -687,11 +891,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Boussole rythmique d’une précision chirurgicale",
       "es": "Brújula rítmica de precisión quirúrgica",
       "it": "Bussola ritmica di precisione chirurgica",
+      "nl": "Haarscherp ritmisch kompas",
+      "no": "Laserskarpt timingkompass",
       "pl": "Laserowo dokładne odliczanie czasu",
       "tr": "Cerrahi hassasiyette ritmik pusula",
       "uk": "Лазерно точний орієнтир часу",
       "ur": "لیزر جیسا تیز وقت کا کمپاس",
-      "ar": "بوصلة إيقاعية فائقة الدقة"
+      "ar": "بوصلة إيقاعية فائقة الدقة",
+      sv: "Genomträngande klick som håller kursen",
+      el: "Διαπεραστικό κλικ-πυξίδα"
     }),
     earTip: text({
       "de": "Extrem trockener, hoher Holz-Klick ohne Nachhall, der selbst durch laute Bläsersätze schneidet.",
@@ -699,11 +907,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Clic boisé aigu et ultra-sec sans résonance qui perce même les pupitres de cuivres les plus puissants.",
       "es": "Clic agudo de madera extremadamente seco y sin cola que atraviesa incluso las secciones de viento más potentes.",
       "it": "Clic legnoso acuto e asciuttissimo, senza coda, capace di bucare anche una sezione fiati al massimo volume.",
+      "nl": "Extreem droge, hoge houten klik zonder nagalm die dwars door zelfs de luidste blazerssecties heen snijdt.",
+      "no": "Ultratørt, høyt treklikk uten hale som skjærer rett gjennom selv den kraftigste blåserekke.",
       "pl": "Niezwykle suchy, wysoki drewniany klik bez pogłosu, który przebija się nawet przez głośną sekcję dętą.",
       "tr": "Yankısız, son derece kuru ve tiz ahşap tıklaması — en gür üflemeli grubunun içinden bile sıyrılır.",
       "uk": "Надзвичайно сухий, високий дерев’яний клік без післязвучання, що прорізає навіть гучні духові.",
       "ur": "بغیر کسی گونج کے نہایت خشک، اونچی لکڑی کی ٹک ٹک جو بلند ترین پھونک سازوں کو بھی چیر کر سنائی دیتی ہے۔",
-      "ar": "نقرة خشبية عالية وجافة للغاية بلا صدى، تخترق حتى أقوى أقسام النفخ النحاسية."
+      "ar": "نقرة خشبية عالية وجافة للغاية بلا صدى، تخترق حتى أقوى أقسام النفخ النحاسية.",
+      sv: "Extremt torrt, högt träklick utan efterklang, som skär rakt igenom även den starkaste blåssektion.",
+      el: "Εντελώς στεγνό, ψηλό ξύλινο κλικ χωρίς ουρά, που περνά ακόμη και μέσα από τα πιο δυνατά πνευστά."
     }),
     desc: text({
       "de": "Zwei trockene Hartholz-Stäbe, die aufeinandergeschlagen werden. Trotz winziger Größe schneidet ihr heller Klick durch jede volle Bigband – in Salsa und Latin bildet die berühmte 3–2 Son-Clave das Rückgrat des ganzen Songs.",
@@ -711,11 +923,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Deux bâtonnets de bois dur frappés l’un contre l’autre. Bien qu’ils tiennent dans une main, leur attaque sèche traverse tout un big band — formant l’armature de la clave Son 3–2 dans la salsa et les musiques latines.",
       "es": "Dos palitos de madera dura que se golpean entre sí. Aunque caben en una mano, su ataque seco atraviesa toda una big band, formando el armazón de la clave de son 3–2 en la salsa y las músicas latinas.",
       "it": "Due legnetti di legno duro percossi l’uno contro l’altro. Anche se stanno in una mano, il loro attacco secco buca un’intera big band, formando l’ossatura della clave di son 3–2 nella salsa e nelle musiche latine.",
+      "nl": "Twee resonerende hardhouten stokjes die tegen elkaar worden geslagen. Hoewel ze in één hand passen, snijdt hun heldere tik door een hele bigband heen — in salsa en latin vormt de beroemde 3–2 Son-clave de ruggengraat van de hele groove.",
+      "no": "To klangfulle hardtrepinner som slås mot hverandre. Selv om de får plass i én hånd, skjærer det lyse klikket gjennom et helt storband – og danner 3–2 Son Clave-ryggraden i salsa og latin-groove.",
       "pl": "Dwie twarde drewniane pałeczki. Mieści się w dłoni, lecz ich ostry klik przebija cały big-band — tworząc rytm 3–2 son clave, serce salsy i muzyki latynoskiej.",
       "tr": "Birbirine vurulan iki sert ağaç çubuk. Bir avuca sığsalar da keskin atakları koca bir big band'i yarar ve salsa ile Latin müziğindeki 3–2 son clave'inin omurgasını kurar.",
       "uk": "Дві дзвінкі палички твердого дерева. Хоч поміщаються в одній руці, їхній гострий клік прорізає весь біг-бенд — утворюючи 3–2 сон-клаве, серце сальси та латини.",
       "ur": "سخت لکڑی کی دو چھوٹی چھڑیاں جن کی روشن کڑک پورے بینڈ کو چیر کر گزر جاتی ہے — سالسا اور لاطینی گروو کی 3–2 سون کلاوے بنیاد۔",
-      "ar": "عصوان من الخشب الصلب تُقرع إحداهما بالأخرى. رغم صغر حجمهما، يخترق صوتهما الحاد فرقة كبيرة كاملة ويشكّل العمود الفقري لنمط 3–2 سون كلافي في السالسا والموسيقى اللاتينية."
+      "ar": "عصوان من الخشب الصلب تُقرع إحداهما بالأخرى. رغم صغر حجمهما، يخترق صوتهما الحاد فرقة كبيرة كاملة ويشكّل العمود الفقري لنمط 3–2 سون كلافي في السالسا والموسيقى اللاتينية.",
+      sv: "Två välklingande pinnar av hårt trä slås mot varandra. De ryms i handen, men det ljusa klicket skär genom ett helt storband. De bildar 3–2-son-clave, ryggraden i salsa och latingroove.",
+      el: "Δύο σκληρά ξύλα που χτυπιούνται μεταξύ τους. Χωρούν στο χέρι, αλλά ο φωτεινός τους ήχος διαπερνά μια ολόκληρη big band. Είναι η ραχοκοκαλιά της son clave 3–2 στη σάλσα και στα λάτιν γκρουβ."
     }),
     rhythmKey: "inst-clave",
     btnLabel: text({
@@ -724,11 +940,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter la Clave Son 3–2",
       "es": "Escuchar la clave de son 3–2",
       "it": "Ascolta la clave di son 3–2",
+      "nl": "3–2 Son-clave horen",
+      "no": "Hør 3–2 Son Clave",
       "pl": "Posłuchaj 3–2 clave",
       "tr": "3–2 son clave'ini dinle",
       "uk": "Послухати 3–2 клаве",
       "ur": "3–2 سون کلاوے سنیں",
-      "ar": "استمع لنمط 3–2 سون كلافي"
+      "ar": "استمع لنمط 3–2 سون كلافي",
+      sv: "Lyssna på 3–2-son-clave",
+      el: "Άκου τη son clave 3–2"
     })
   },
   {
@@ -740,11 +960,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Petites percussions • Mouvement",
       "es": "Pequeña percusión • Movimiento",
       "it": "Piccola percussione • Movimento",
+      "nl": "Kleine percussie • Beweging",
+      "no": "Småperkusjon • Bevegelse",
       "pl": "Przeszkadzajki • Pęd powietrza",
       "tr": "Küçük perküsyon • Hareket",
       "uk": "Мала перкусія • Потік",
       "ur": "چھوٹا پرکشن • روانی",
-      "ar": "إيقاعات صغيرة • حركة"
+      "ar": "إيقاعات صغيرة • حركة",
+      sv: "Småslagverk • flöde",
+      el: "Μικρά κρουστά • Ροή"
     }),
     tagClass: "tag-sage",
     name: text({
@@ -753,11 +977,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Shaker, Maracas & Tambourin",
       "es": "Shaker, maracas & pandereta",
       "it": "Shaker, maracas & tamburello",
+      "nl": "Shaker, maraca's & tamboerijn",
+      "no": "Shaker, maracas & tamburin",
       "pl": "Shaker, marakasy i tamburyn",
       "tr": "Shaker, marakas & tef",
       "uk": "Шейкер, маракаси й тамбурин",
       "ur": "شیکر، ماراکاس اور ڈف / ٹیمبورین",
-      "ar": "الشيكر والماراكاس والدف (Tambourine)"
+      "ar": "الشيكر والماراكاس والدف (Tambourine)",
+      sv: "Shaker, maracas & tamburin",
+      el: "Shaker, μαράκες και ντέφι"
     }),
     role: text({
       "de": "Bewegung, Tempo & Teppich-Gefühl",
@@ -765,11 +993,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Élan vers l’avant & texture aérienne",
       "es": "Impulso hacia delante y textura aérea",
       "it": "Spinta in avanti e trama ariosa",
+      "nl": "Voorwaartse stuwkracht & luchtige textuur",
+      "no": "Fremdrift & luftig tekstur",
       "pl": "Ruch naprzód i świetlisty szelest",
       "tr": "İleri itiş ve ferah doku",
       "uk": "Рух уперед і повітряний шурхіт",
       "ur": "آگے بڑھتی حرکت اور ہوا دار پرت",
-      "ar": "دفع للأمام وملمس خفيف"
+      "ar": "دفع للأمام وملمس خفيف",
+      sv: "Rörelse, tempo & mjuk matta",
+      el: "Κίνηση προς τα εμπρός και αέρινη υφή"
     }),
     earTip: text({
       "de": "Gleichmäßiges, feinkörniges Rascheln in den hohen Frequenzen – hält den Puls mühelos in Bewegung.",
@@ -777,11 +1009,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Bruissement régulier au grain fin dans l’aigu — maintient la pulsation en mouvement sans effort.",
       "es": "Susurro regular de grano fino en las frecuencias agudas que mantiene el pulso en movimiento sin esfuerzo.",
       "it": "Fruscio fine e regolare sulle alte frequenze che mantiene la pulsazione viva senza sforzo.",
+      "nl": "Gelijkmatig, fijnkorrelig geritsel in de hoge frequenties dat de puls moeiteloos in beweging houdt.",
+      "no": "Jevn, finkornet rasling i de øvre frekvensene som holder pulsen uanstrengt glidende fremover.",
       "pl": "Równy, drobnoziarnisty szelest w wysokich częstotliwościach — bez wysiłku utrzymuje puls w ruchu.",
       "tr": "Tiz frekanslarda düzenli, ince taneli bir hışırtı — nabzı zahmetsizce hareket halinde tutar.",
       "uk": "Рівномірний дрібнозернистий шурхіт у високих частотах — легко тримає пульс у русі.",
       "ur": "اونچی فریکوئنسیوں میں یکساں، باریک دانے دار سرسراہٹ — نبض کو بے تکلف حرکت میں رکھتی ہے۔",
-      "ar": "حفيف ناعم ومتجانس في الترددات العليا — يُبقي النبض الإيقاعي متدفقاً بسلاسة."
+      "ar": "حفيف ناعم ومتجانس في الترددات العليا — يُبقي النبض الإيقاعي متدفقاً بسلاسة.",
+      sv: "Jämnt, finkornigt fras i de höga frekvenserna som håller pulsen i glidande rörelse framåt.",
+      el: "Σταθερό, λεπτό θρόισμα στις ψηλές συχνότητες, που κρατά τον παλμό σε αβίαστη κίνηση."
     }),
     desc: text({
       "de": "Mit Sand oder Körnern gefüllte Shaker und das Tamburin mit seinen Schellen im Rahmen erzeugen fortlaufende Sechzehntel-Wellen. Beide füllen Lücken zwischen Bassdrum und Snare und verleihen selbst langsamen Stücken sofort Zug nach vorn.",
@@ -789,11 +1025,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Les shakers emplis de billes tissent un flux continu de doubles croches reliant grosse caisse et caisse claire, injectant un élan immédiat même sur les tempos lents.",
       "es": "Los shakers llenos de bolitas tejen un flujo continuo de semicorcheas que une bombo y caja, inyectando un impulso inmediato incluso en tempos lentos.",
       "it": "Gli shaker riempiti di pallini tessono un flusso continuo di semicrome che lega grancassa e rullante, iniettando una spinta immediata anche nei tempi lenti.",
+      "nl": "Met korrels gevulde shakers weven doorlopende zestiendengolven die de ruimte tussen kickdrum en snaredrum overbruggen, en geven zelfs trage nummers meteen voorwaartse drive.",
+      "no": "Kulefylte shakere vever uavbrutte sekstendedelsbølger som binder sammen kick- og skarpslag, og gir umiddelbart driv selv til rolige låter.",
       "pl": "Shakery wypełnione ziarnem lub śrutem tkają nieprzerwane fale szesnastkowe, sklejając stopę z werblem i napędzając nawet powolną balladę.",
       "tr": "İçi tanecik dolu shaker'lar bas davulla trampeti birbirine bağlayan kesintisiz bir onaltılık akışı örer ve yavaş tempolara bile anında hareket katar.",
       "uk": "Шейкери із зерном або бісером тчуть неперервні хвилі шістнадцятих, заповнюючи прогалини між бочкою і малим та заряджаючи рухом навіть повільну баладу.",
       "ur": "دانوں سے بھرے شیکر مسلسل سولہویں لہریں بن کر کِک اور اسنیئر کو جوڑتے اور دھیمے گانوں میں بھی فوری جان ڈال دیتے ہیں۔",
-      "ar": "تنسج آلات الشيكر المملوءة بالحبيبات تدفقاً متصلاً من نغمات السدس عشر يربط بين ضربات الكيك والسنير، ليمنح حتى الإيقاعات البطيئة اندفاعاً فورياً."
+      "ar": "تنسج آلات الشيكر المملوءة بالحبيبات تدفقاً متصلاً من نغمات السدس عشر يربط بين ضربات الكيك والسنير، ليمنح حتى الإيقاعات البطيئة اندفاعاً فورياً.",
+      sv: "Shakers fyllda med små kulor väver löpande sextondelar som fyller luckorna mellan bastrumma och virvel och ger driv även åt långsamma låtar.",
+      el: "Τα shaker με τους κόκκους μέσα υφαίνουν συνεχή δέκατα έκτα που γεφυρώνουν kick και snare και δίνουν αμέσως ώθηση ακόμη και σε αργά κομμάτια."
     }),
     rhythmKey: "inst-shaker",
     btnLabel: text({
@@ -802,11 +1042,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter le tapis de shaker",
       "es": "Escuchar la alfombra de shaker",
       "it": "Ascolta il tappeto di shaker",
+      "nl": "Shaker-laag horen",
+      "no": "Hør shaker-lag",
       "pl": "Posłuchaj ścieżki shakera",
       "tr": "Shaker dokusunu dinle",
       "uk": "Послухати шар шейкера",
       "ur": "شیکر کی پرت سنیں",
-      "ar": "استمع لطبقة الشيكر"
+      "ar": "استمع لطبقة الشيكر",
+      sv: "Lyssna på shakermatta",
+      el: "Άκου στρώμα από shaker"
     })
   },
   {
@@ -818,11 +1062,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Petites percussions • Métal",
       "es": "Pequeña percusión • Metal",
       "it": "Piccola percussione • Metallo",
+      "nl": "Kleine percussie • Metaal",
+      "no": "Småperkusjon • Metall",
       "pl": "Przeszkadzajki • Metal",
       "tr": "Küçük perküsyon • Metal",
       "uk": "Мала перкусія • Метал",
       "ur": "چھوٹا پرکشن • دھات",
-      "ar": "إيقاعات صغيرة • معدنية"
+      "ar": "إيقاعات صغيرة • معدنية",
+      sv: "Småslagverk • metall",
+      el: "Μικρά κρουστά • Μέταλλο"
     }),
     tagClass: "tag-sage",
     name: text({
@@ -831,11 +1079,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Cloche (Cowbell), Agogô & Triangle",
       "es": "Cencerro (cowbell), agogó & triángulo",
       "it": "Campanaccio (cowbell), agogò & triangolo",
+      "nl": "Cowbell, agogô & triangel",
+      "no": "Kubjelle, agogô & triangel",
       "pl": "Cowbell, agogô i trójkąt",
       "tr": "Cowbell (çan), agogô & üçgen",
       "uk": "Ковбел, аґоґо й трикутник",
       "ur": "کاؤ بیل، آگوگو اور ٹرائی اینگل",
-      "ar": "الكاوبيل والأغوغو والمثلث (Cowbell, Agogô & Triangle)"
+      "ar": "الكاوبيل والأغوغو والمثلث (Cowbell, Agogô & Triangle)",
+      sv: "Koskälla, agogô & triangel",
+      el: "Cowbell, αγκόγκο και τρίγωνο"
     }),
     role: text({
       "de": "Prägnante Offbeats & Glanzpunkte",
@@ -843,11 +1095,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Contretemps perçants & accents brillants",
       "es": "Contratiempos penetrantes y acentos brillantes",
       "it": "Levari penetranti e accenti brillanti",
+      "nl": "Scherpe offbeats & heldere accenten",
+      "no": "Gjennomtrengende etterslag & lyse aksenter",
       "pl": "Wyraziste offbeaty i dźwięczne iskry",
       "tr": "Keskin ara vuruşlar ve parlak vurgular",
       "uk": "Чіткі офбіти й дзвінкі іскри",
       "ur": "چمکتے آف بیٹس اور واضح زور",
-      "ar": "نبضات بينية ثاقبة ونبرات لامعة"
+      "ar": "نبضات بينية ثاقبة ونبرات لامعة",
+      sv: "Tydliga offbeats & glanspunkter",
+      el: "Έντονα off-beat και λαμπεροί τονισμοί"
     }),
     earTip: text({
       "de": "Heller, leicht gedämpfter Metall-Anschlag mit markantem Eigenklang – sofort heraushörbar.",
@@ -855,11 +1111,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Frappe métallique claire et légèrement mate au timbre très reconnaissable — ressort immédiatement dans le mix.",
       "es": "Golpe metálico brillante y ligeramente apagado con timbre propio inconfundible que destaca al instante.",
       "it": "Colpo metallico brillante e leggermente smorzato, dal colore inconfondibile che emerge subito dal mix.",
+      "nl": "Heldere, licht gedempte metalen aanslag met een onmiskenbare resonantie die meteen uit de mix springt.",
+      "no": "Lyst, lett dempet metallslag med umiskjennelig resonansklang som spretter rett ut av miksen.",
       "pl": "Jasny, lekko stłumiony metaliczny atak o charakterystycznej barwie — od razu wyłania się z miksu.",
       "tr": "Karakteristik tınılı, parlak ve hafif boğuk metal vuruşu — miks içinde hemen seçilir.",
       "uk": "Яскравий, злегка приглушений металевий удар із характерним власним тоном — миттєво впізнається в міксі.",
       "ur": "روشن، ہلکی دبی ہوئی دھاتی ٹنکار جس کا اپنا منفرد رنگ فوراً کان میں الگ پکڑا جاتا ہے۔",
-      "ar": "قرعة معدنية ساطعة ومكتومة قليلاً بطابع فريد يسهل تمييزه فوراً وسط الفرقة."
+      "ar": "قرعة معدنية ساطعة ومكتومة قليلاً بطابع فريد يسهل تمييزه فوراً وسط الفرقة.",
+      sv: "Ljust, lätt dämpat metallslag med en omisskännlig klang som hoppar rakt ut ur mixen.",
+      el: "Φωτεινό, ελαφρά πνιχτό μεταλλικό χτύπημα με αλάνθαστη αντήχηση, που πετάγεται μέσα από τη μίξη."
     }),
     desc: text({
       "de": "Helle Metallinstrumente mit starker Durchsetzungskraft – berühmt für Funk-, Disco- und Latin-Riffs oder als zweitöniges Frage-Antwort-Spiel der Agogô-Glocken.",
@@ -867,11 +1127,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Voix métalliques incisives adorées en funk, disco et musiques afro-latines — dont le dialogue à deux hauteurs des cloches agogô.",
       "es": "Voces metálicas incisivas, adoradas en el funk, la música disco y las músicas afrolatinas, como el diálogo a dos alturas de las campanas agogó.",
       "it": "Voci metalliche incisive, amatissime nel funk, nella disco e nelle musiche afrolatine, come il dialogo su due altezze delle campane agogò.",
+      "nl": "Heldere metalen klanken met veel zeggingskracht, geliefd in funk-, disco- en latin-riffs — inclusief het tweetonige vraag-en-antwoordspel van de agogô-bellen.",
+      "no": "Klare metallstemmer elsket i funk, disco og latin-hooks – inkludert den totonede kall-og-svar-klangen fra agogô-bjeller.",
       "pl": "Dzwoniące metalowe akcenty uwielbiane w funku, disco i sambie — w tym dwutonowy dialog dzwonków agogô.",
       "tr": "Funk, disko ve Afro-Latin müziğinde çok sevilen delici metalik sesler — örneğin iki perdeli agogô çanlarının karşılıklı konuşması.",
       "uk": "Дзвінкі металеві голоси, улюблені у фанку, диско та латино — зокрема двотонова перекличка дзвоників аґоґо.",
       "ur": "فنک، ڈسکو اور لاطینی ہُکس میں مقبول دھاتی آوازیں — بشمول دو سُروں والی آگوگو گھنٹیوں کا سوال و جواب۔",
-      "ar": "أصوات معدنية حادة محبوبة في الفانك والديسكو والموسيقى الأفرو-لاتينية — مثل حوار النغمتين المتبادلتين في أجراس الأغوغو."
+      "ar": "أصوات معدنية حادة محبوبة في الفانك والديسكو والموسيقى الأفرو-لاتينية — مثل حوار النغمتين المتبادلتين في أجراس الأغوغو.",
+      sv: "Genomträngande metallfärger, älskade i funk, disco och latinhookar, med agogôklockornas fråga och svar på två toner.",
+      el: "Ψηλές μεταλλικές φωνές, αγαπημένες στη funk, στη disco και στα λάτιν hook, όπως και το δίτονο κάλεσμα και απάντηση του αγκόγκο."
     }),
     rhythmKey: "inst-cowbell",
     btnLabel: text({
@@ -880,11 +1144,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter le riff de cowbell",
       "es": "Escuchar el riff de cencerro",
       "it": "Ascolta il riff di campanaccio",
+      "nl": "Cowbell-riff horen",
+      "no": "Hør kubjelle-riff",
       "pl": "Posłuchaj riffu cowbella",
       "tr": "Cowbell riff'ini dinle",
       "uk": "Послухати риф ковбела",
       "ur": "کاؤ بیل رف سنیں",
-      "ar": "استمع لنمط الكاوبيل"
+      "ar": "استمع لنمط الكاوبيل",
+      sv: "Lyssna på koskällsriff",
+      el: "Άκου ριφ με cowbell"
     })
   },
   {
@@ -896,11 +1164,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "À ne jamais sous-estimer !",
       "es": "¡Nunca hay que subestimarlo!",
       "it": "Mai sottovalutarli!",
+      "nl": "Vergeet deze niet!",
+      "no": "Ikke overse disse!",
       "pl": "Nie zapominaj o nich!",
       "tr": "Asla hafife alma!",
       "uk": "Не проґав їх!",
       "ur": "انہیں مت بھولیں!",
-      "ar": "لا تستهن بها!"
+      "ar": "لا تستهن بها!",
+      sv: "Lätt att missa!",
+      el: "Μην τα ξεχνάς!"
     }),
     tagClass: "tag-sage",
     name: text({
@@ -909,11 +1181,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Basse électrique, Contrebasse & Guitare rythmique",
       "es": "Bajo eléctrico, contrabajo & guitarra rítmica",
       "it": "Basso elettrico, contrabbasso & chitarra ritmica",
+      "nl": "Basgitaar, contrabas & slaggitaar",
+      "no": "Bassgitar, kontrabass & rytmegitar",
       "pl": "Gitara basowa, kontrabas i gitara rytmiczna",
       "tr": "Bas gitar, kontrbas & ritim gitar",
       "uk": "Бас-гітара, контрабас і ритм-гітара",
       "ur": "باس گٹار، اپ رائٹ باس اور ردھم گٹار",
-      "ar": "جيتار الباص والكونتراباص وجيتار الإيقاع"
+      "ar": "جيتار الباص والكونتراباص وجيتار الإيقاع",
+      sv: "Elbas, kontrabas & kompgitarr",
+      el: "Μπάσο, κοντραμπάσο και ρυθμική κιθάρα"
     }),
     role: text({
       "de": "Die Brücke zwischen Rhythmus & Harmonie",
@@ -921,11 +1197,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Le pont entre rythme & harmonie",
       "es": "El puente entre ritmo y armonía",
       "it": "Il ponte tra ritmo e armonia",
+      "nl": "De brug tussen ritme & harmonie",
+      "no": "Broen mellom rytme & harmoni",
       "pl": "Pomost między rytmem a harmonią",
       "tr": "Ritim ile armoni arasındaki köprü",
       "uk": "Міст між ритмом і гармонією",
       "ur": "تال اور ہارمونی کے درمیان پل",
-      "ar": "الجسر بين الإيقاع والهارموني"
+      "ar": "الجسر بين الإيقاع والهارموني",
+      sv: "Bryggan mellan rytm & harmonik",
+      el: "Η γέφυρα ανάμεσα στον ρυθμό και την αρμονία"
     }),
     earTip: text({
       "de": "Tiefe Bassnoten rasten exakt auf die Kickdrum ein, während kurze Gitarren-Chords auf 2 & 4 wie eine zweite Snare wirken.",
@@ -933,11 +1213,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Les notes graves de la basse s’emboîtent exactement sur la grosse caisse, tandis que les accords secs de guitare sur 2 & 4 agissent comme une seconde caisse claire.",
       "es": "Las notas graves del bajo encajan exactas con el bombo, mientras los acordes cortos de guitarra en 2 y 4 actúan como una segunda caja.",
       "it": "Le note gravi del basso si incastrano esattamente sulla grancassa, mentre gli accordi brevi di chitarra su 2 e 4 agiscono come un secondo rullante.",
+      "nl": "Diepe basnoten klikken precies vast op de kickdrum, terwijl strakke gitaarakkoorden op tel 2 & 4 als een tweede snaredrum werken.",
+      "no": "Dype basstoner låser seg rett på basstrommen, mens sprø gitarakkorder på slag 2 & 4 virker som en ekstra skarptromme.",
       "pl": "Niskie dźwięki basu idealnie zazębiają się ze stopą, a krótkie akordy gitary na 2 i 4 działają jak drugi werbel.",
       "tr": "Pes bas notaları tam bas davulun üzerine kilitlenir; 2 ve 4'teki kısa gitar akorları ise ikinci bir trampet gibi çalışır.",
       "uk": "Низькі басові ноти точно змикаються з бочкою, а короткі акорди гітари на 2 й 4 працюють як другий малий барабан.",
-      "ur": "گہرے باس سُر ٹھیک کِک ڈرم کے ساتھ جڑ جاتے ہیں، جبکہ بیٹ 2 اور 4 پر مختصر گٹار کارڈز دوسرے اسنیئر کی طرح کام کرتے ہیں۔",
-      "ar": "تتطابق نغمات الباص العميقة بدقة مع الكيك، فيما تعمل تآلفات الجيتار القصيرة على 2 و4 كطبل سنير ثانٍ."
+      "ur": "گہرے باس سُر ٹھیک کِک ڈرم کے ساتھ جڑ جاتے ہیں، جبکہ بیٹ 2 اور 4 پر مختصر گٹار کورڈز دوسرے اسنیئر کی طرح کام کرتے ہیں۔",
+      "ar": "تتطابق نغمات الباص العميقة بدقة مع الكيك، فيما تعمل تآلفات الجيتار القصيرة على 2 و4 كطبل سنير ثانٍ.",
+      sv: "Låga bastoner låser direkt mot bastrumman, medan korta gitarrackord på slag 2 & 4 fungerar som en extra virvel.",
+      el: "Οι χαμηλές νότες του μπάσου κλειδώνουν πάνω στο kick, ενώ οι κοφτές συγχορδίες της κιθάρας στο 2 και στο 4 λειτουργούν σαν δεύτερο snare."
     }),
     desc: text({
       "de": "Rhythmus entsteht nicht nur auf Trommeln! Bass und Kickdrum bilden in fast jeder Band eine verschweißte Einheit (die „Rhythm Section“), und knackig abgedämpfte Akkorde auf Gitarre oder Clavinet wirken oft wie ein tonales Schlaginstrument.",
@@ -945,11 +1229,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Le groove ne regarde pas que le batteur ! Grosse caisse et basse forment le moteur de la section rythmique, tandis que les cocottes étouffées de guitare ou de clavinet jouent comme une véritable percussion mélodique.",
       "es": "¡El groove no depende solo del batería! Bombo y bajo forman el motor de la sección rítmica, mientras que los rasgueos apagados de guitarra o de clavinet funcionan como una verdadera percusión melódica.",
       "it": "Il groove non dipende solo dal batterista! Grancassa e basso formano il motore della sezione ritmica, mentre le pennate stoppate di chitarra o di Clavinet funzionano come una vera percussione melodica.",
+      "nl": "Groove is niet alleen voor drummers! Kickdrum en bas vormen samen de motor van de ritmesectie, terwijl strak afgedempte aanslagen op gitaar of clavinet precies zo werken als gestemde percussie.",
+      "no": "Groove er ikke bare for trommeslagere! Basstromme og bass låser seg sammen som kompgruppens motor, mens sprø, dempede anslag på gitar eller clavinet fungerer akkurat som stemt perkusjon.",
       "pl": "Groove nie powstaje na samych bębnach! Stopa i bas spinają się w jeden napęd sekcji rytmicznej, a krótkie tłumione uderzenia gitary czy clavinetu działają jak melodyjna perkusja.",
       "tr": "Groove yalnızca davulcuya bağlı değildir! Bas davul ve bas gitar ritim bölümünün motorunu oluştururken, susturmalı gitar veya Clavinet vuruşları gerçek bir melodik perküsyon gibi çalışır.",
       "uk": "Ґрув роблять не лише барабанщики! Бочка й бас зчіплюються в єдиний мотор ритм-секції, а чіткий приглушений чіпкий бій ритм-гітари чи клавінету працює як мелодійна перкусія.",
       "ur": "گروو صرف ڈرمر کا کام نہیں! کِک ڈرم اور باس مل کر ردھم سیکشن کا انجن بنتے ہیں، جبکہ گٹار کی کٹیلی اسٹرمز سُر دار پرکشن کی طرح کام کرتی ہیں۔",
-      "ar": "لا يقتصر الإيقاع (Groove) على عازف الدرامز وحده! يتحد الكيك وجيتار الباص كمحرك لقسم الإيقاع، بينما تعمل الضربات المكتومة على الجيتار أو الكلافينيت كإيقاع لحني حقيقي."
+      "ar": "لا يقتصر الإيقاع (Groove) على عازف الدرامز وحده! يتحد الكيك وجيتار الباص كمحرك لقسم الإيقاع، بينما تعمل الضربات المكتومة على الجيتار أو الكلافينيت كإيقاع لحني حقيقي.",
+      sv: "Groove är inte bara till för trummisar! Bastrumma och bas smälter ihop till kompsektionens motor, och korta dämpade anslag på gitarr eller Clavinet fungerar precis som slagverk med tonhöjd.",
+      el: "Το γκρουβ δεν είναι μόνο για ντραμς! Kick και μπάσο γίνονται μαζί ο κινητήρας της ρυθμικής ομάδας, ενώ τα κοφτά, πνιχτά χτυπήματα σε κιθάρα ή clavinet λειτουργούν σαν κρουστά με τονικό ύψος."
     }),
     ensembleKey: "ens-rhythm-section",
     btnLabel: text({
@@ -958,11 +1246,15 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "fr": "Écouter la section rythmique ensemble",
       "es": "Escuchar la sección rítmica en conjunto",
       "it": "Ascolta la sezione ritmica insieme",
+      "nl": "Ritmesectie samen horen",
+      "no": "Hør kompgruppen sammen",
       "pl": "Posłuchaj sekcji rytmicznej razem",
       "tr": "Ritim bölümünü birlikte dinle",
       "uk": "Послухати ритм-секцію разом",
       "ur": "ردھم سیکشن کو ایک ساتھ سنیں",
-      "ar": "استمع لقسم الإيقاع متكاملاً"
+      "ar": "استمع لقسم الإيقاع متكاملاً",
+      sv: "Lyssna på hela kompsektionen",
+      el: "Άκου τη ρυθμική ομάδα μαζί"
     })
   }
 ]);

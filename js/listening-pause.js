@@ -13,7 +13,6 @@
 
 const LISTENING_PAUSE_ENABLED = true;
 
-const LISTENING_PAUSE_STORAGE_KEY = "lauschebaer_listening_pause_v1"; // zuletzt gespielte Stücke, nur auf diesem Gerät
 const LISTENING_PAUSE_RECENT = 3;           // so viele zuletzt gespielte Stücke kommen möglichst nicht gleich wieder
 const LISTENING_PAUSE_COUNTS = Object.freeze({ 6: 1, 12: 2, 21: 3 });
 const LISTENING_PAUSE_SEC = 16;             // Dauer einer Hörpause samt Übergang, für die angezeigte Rundenlänge
@@ -45,27 +44,16 @@ const LISTENING_SESSION_ORDER = Object.freeze([
   "modes-strings", "rhythm-guitar", "tritone-piano", "thirds-strings", "degrees-strings", "endings-piano"
 ]);
 
-let listeningPauseHistory = null;           // [„thirds-piano“, …], das neueste hinten
+// Nur für die laufende Sitzung im Arbeitsspeicher.
+let listeningPauseHistory = [];           // [„thirds-piano“, …], das neueste hinten
 let listeningPause = null;                  // { kind, pieces, idx, phase, onDone, heardSec, … }, siehe openListeningPause
 
-function readListeningPauseHistory() {
-  if (listeningPauseHistory) return listeningPauseHistory;
-  listeningPauseHistory = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(LISTENING_PAUSE_STORAGE_KEY) || "[]");
-    if (Array.isArray(saved)) listeningPauseHistory = saved.filter(id => LISTENING_PAUSES.some(piece => piece.id === id)).slice(-LISTENING_PAUSES.length);
-  } catch (_) {}
-  return listeningPauseHistory;
-}
-
 function noteListeningPausePlayed(id) {
-  listeningPauseHistory = [...readListeningPauseHistory().filter(other => other !== id), id];
-  try { localStorage.setItem(LISTENING_PAUSE_STORAGE_KEY, JSON.stringify(listeningPauseHistory)); } catch (_) {}
+  listeningPauseHistory = [...listeningPauseHistory.filter(other => other !== id), id];
 }
 
 function resetListeningPauseHistory() {
-  listeningPauseHistory = null;
-  try { localStorage.removeItem(LISTENING_PAUSE_STORAGE_KEY); } catch (_) {}
+  listeningPauseHistory = [];
 }
 
 // ---------- Auswahl ----------
@@ -82,7 +70,7 @@ function pickListeningPause(run, isReady = () => true) {
   const stats = run.blockStats || [];
   const practised = new Set((run.plan?.blocks || []).filter((_, i) => stats[i]?.done > 0).map(block => getCategoryForMode(block.mode)));
   const results = Object.values(run.results || {}).map(({ scope, key, seq }) => ({ category: getCategoryForMode(scope), key, missed: seq.includes(0) }));
-  const history = readListeningPauseHistory();
+  const history = listeningPauseHistory;
   const lastId = history[history.length - 1];
   const recent = history.slice(-LISTENING_PAUSE_RECENT);
   return LISTENING_PAUSES.map(piece => {
@@ -105,7 +93,7 @@ function buildListeningSession() {
   const allowed = getDailyRoundAllowedCategories(), explorer = isExplorerModeEnabled();
   const pieces = LISTENING_SESSION_ORDER.map(getListeningSessionPiece).filter(({ topic }) =>
     allowed.includes(LISTENING_PAUSE_TOPICS[topic].category) && !(explorer && LISTENING_PAUSE_TOPICS[topic].onlyIfHeard));
-  const history = readListeningPauseHistory();
+  const history = listeningPauseHistory;
   const start = pieces.findIndex(piece => piece.id === history[history.length - 1]) + 1;
   return pieces.length ? Array.from({ length: LISTENING_SESSION_PIECES }, (_, i) => pieces[(start + i) % pieces.length]) : [];
 }
@@ -411,7 +399,7 @@ function describeListeningPause() {
   const count = isRound ? "" : tf("Stück {n} von {total}", "Piece {n} of {total}", { n: idx + 1, total: pieces.length });
   const listen = [tr("Anhören", "Listen"), playListeningPause];
   if (phase === "done") {
-    return { kicker: "", name: tr("Schön, dass du zugehört hast", "Thanks for listening"), sub: tr("Heute zählt als Übungstag.", "Today counts as a practice day."),
+    return { kicker: "", name: tr("Schön, dass du zugehört hast", "Thanks for listening"), sub: isPracticeStatsEnabled() ? tr("Heute zählt als Übungstag.", "Today counts as a practice day.") : "",
       primary: [tr("Fertig", "Done"), leaveListeningPause] };
   }
   if (phase === "ready") {

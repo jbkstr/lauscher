@@ -6,6 +6,8 @@ module.exports = (t) => {
   const appState = getLex("state");
   let _tier = "standard";
   const runTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
+  // mit eingeschalteter Übungsstatistik
+  const runStatsTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true, practiceStats: true }, fn);
   const runAsyncTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
 
   _tier = "standard";
@@ -312,7 +314,7 @@ module.exports = (t) => {
     Object.assign(state.settings, { mode: "chord-arp-up", chordDifficulty: 3 });
     const plan = planOf(12);
     assert.equal(plan.blocks[0].nodeKey, "chord-arp-up:3");
-    assert.equal(plan.blocks.at(-1).nodeKey, "chord-arp-up:1", "Einstiegsstufe statt der wackligen Stufe 3");
+    assert.equal(plan.blocks.at(-1).nodeKey, "chord-arp-up:6", "Einstieg „Dur oder Moll“ statt der wackligen Stufe 3");
     // Nur ein Teil und keine andere Stufe: dann lieber gar kein Ausklang
     const single = [{ kind: "warmup", mode: "solfege", level: 1, nodeKey: "solfege:1" }];
     assert.equal(sb.pickDailyRoundClosingTarget(sb.getDailyRoundStatsEntries(), single), null);
@@ -365,7 +367,7 @@ module.exports = (t) => {
     assert.match(summary.notes[0], /^Heute hast du/);
   });
 
-  runTest("Tagesrunde: Ablauf, Zählen & Wiederherstellen", () => {
+  runStatsTest("Tagesrunde: Ablauf, Zählen & Wiederherstellen", () => {
     appState.exam = null;
     const profileBackup = appState.profile;
     const settingsBackup = { ...appState.settings };

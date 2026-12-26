@@ -9,11 +9,15 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "fr": "Mode d’emploi • Accords",
     "es": "Instrucciones • Acordes",
     "it": "Istruzioni • Accordi",
+    "nl": "Uitleg • Akkoorden",
+    "no": "Veiledning • Akkorder",
     "pl": "Instrukcja • Akordy",
     "tr": "Rehber • Akorlar",
     "uk": "Як це працює • Акорди",
-    "ur": "طریقہ کار • کارڈز",
-    "ar": "كيف يعمل • التآلفات"
+    "ur": "طریقہ کار • کورڈز",
+    "ar": "كيف يعمل • التآلفات",
+    sv: "Guide • Ackord",
+    el: "Οδηγός • Συγχορδίες"
   }),
   title: text({
     "de": "So funktioniert das Akkordtraining",
@@ -21,27 +25,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "fr": "Comment fonctionne l’entraînement aux accords",
     "es": "Cómo funciona el entrenamiento de acordes",
     "it": "Come funziona l’allenamento sugli accordi",
+    "nl": "Zo werkt de akkoordtraining",
+    "no": "Slik fungerer akkordtreningen",
     "pl": "Jak działają ćwiczenia z akordów",
     "tr": "Akor çalışması nasıl işler?",
     "uk": "Як працюють вправи на акорди",
-    "ur": "کارڈز کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب التآلفات"
+    "ur": "کورڈز کی تربیت کیسے کام کرتی ہے",
+    "ar": "كيف يعمل تدريب التآلفات",
+    sv: "Så fungerar ackordträningen",
+    el: "Πώς λειτουργεί η εξάσκηση στις συγχορδίες"
   }),
   lead: text({
     "de": "Trainiere Akkordfarben sowohl zerlegt als Arpeggio (aufwärts und abwärts) als auch als vollen Zusammenklang – und lerne gezielt zu hören, welcher Akkordton ganz unten im Bass liegt.",
     "en": "Build instant recognition for chord qualities whether rolled note by note (upward or downward arpeggios) or struck simultaneously — plus learn to spot which chord tone is anchoring the bass.",
-    "fr": "Développez une reconnaissance instantanée des couleurs d’accords — égrenés note après note (arpèges ascendants ou descendants) ou plaqués d’un bloc — et repérez quelle note de l’accord tient la basse dans les renversements.",
+    "fr": "Développe une reconnaissance instantanée des couleurs d’accords — égrenés note après note (arpèges ascendants ou descendants) ou plaqués d’un bloc — et repère quelle note de l’accord tient la basse dans les renversements.",
     "es": "Desarrolla un reconocimiento instantáneo de los colores de los acordes, desgranados nota a nota (arpegios ascendentes o descendentes) o tocados en bloque, y localiza qué nota del acorde está en el bajo en las inversiones.",
     "it": "Sviluppa un riconoscimento immediato dei colori degli accordi — sgranati nota per nota (arpeggi ascendenti o discendenti) o suonati in blocco — e individua quale nota dell’accordo si trova al basso nei rivolti.",
+    "nl": "Train je gehoor om akkoordkleuren direct te herkennen, zowel gebroken als arpeggio (omhoog en omlaag) als gelijktijdig als volle samenklank — en leer gericht horen welke akkoordtoon onderin de bas ligt.",
+    "no": "Tren akkordfarger både brutt som arpeggio (oppover og nedover) og som full samklang – og lær målrettet å høre hvilken akkordtone som ligger nederst i bassen.",
     "pl": "Naucz się błyskawicznie rozpoznawać budowę akordów zarówno rozłożonych (arpeggia w górę i w dół), jak i granych jednocześnie — a także wyławiać ze słuchu, który dźwięk leży najniżej w basie.",
     "tr": "İster nota nota açılsın (çıkıcı veya inici arpejler) ister blok halinde çalınsın, akor renklerini anında tanıma becerisi kazan — ve çevrimlerde bas sesinde hangi akor notasının durduğunu yakala.",
     "uk": "Навчися миттєво впізнавати будову акорду як у розкладеному вигляді (арпеджіо вгору чи вниз), так і в одночасному співзвуччі — а також чути, який саме тон тримає бас.",
-    "ur": "چاہے نوٹس ایک ایک کر کے بجیں (اوپر یا نیچے آرپیجیو) یا بیک وقت، کارڈز کی قسم فوراً پہچانیں — نیز جانیں کہ باس میں کون سا سُر بنیاد بنا رہا ہے۔",
-    "ar": "ابنِ تمييزاً فورياً لصفات التآلفات سواء عُزفت نغمةً بعد نغمة (أربيج صاعد أو هابط) أو معاً في وقت واحد — وتعلّم أيضاً تمييز أي نغمة من التآلف تستقر في الباس."
+    "ur": "چاہے نوٹس ایک ایک کر کے بجیں (اوپر یا نیچے آرپیجیو) یا بیک وقت، کورڈز کی قسم فوراً پہچانیں — نیز جانیں کہ باس میں کون سا سُر بنیاد بنا رہا ہے۔",
+    "ar": "ابنِ تمييزاً فورياً لصفات التآلفات سواء عُزفت نغمةً بعد نغمة (أربيج صاعد أو هابط) أو معاً في وقت واحد — وتعلّم أيضاً تمييز أي نغمة من التآلف تستقر في الباس.",
+    sv: "Lär dig känna igen ackordtyper direkt, både brutna ton för ton (arpeggio uppåt eller nedåt) och anslagna samtidigt, och hör vilken ackordton som ligger i basen.",
+    el: "Μάθε να αναγνωρίζεις αμέσως το είδος μιας συγχορδίας, είτε οι νότες έρχονται μία μία (αρπισμός προς τα πάνω ή προς τα κάτω) είτε ταυτόχρονα, και να ακούς ποια νότα της βρίσκεται στο μπάσο."
   }),
   sections: html({
     de: `
-      <h3>Die 5 Übungstypen</h3>
+      <h3>Die Übungen</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Akkord-Arpeggio (Aufwärts ↗)</h5>
@@ -63,10 +75,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>Akkordtyp + Stellung</h5>
           <p>Bestimme beides zugleich: Tippe den Akkordtyp und die Stellung in beliebiger Reihenfolge – gewertet wird, sobald beides gewählt ist. Unmögliche Paare wie Dreiklang + 3. Umkehrung sind gesperrt; nach einem Fehler bleibt der richtige Teil gewählt.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazz-Voicings</h5>
+          <p>Höre Terz, Septime und Optionstöne in wechselnden Lagen und bestimme den Akkordtyp.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkorde greifen</h5>
+          <p>Greife den angezeigten Akkord auf deinem Keyboard oder auf der Bildschirm-Klaviatur, später auch mit Umkehrungen und Septakkorden.</p>
+        </div>
       </div>
 
-      <h3>Schwierigkeitsstufen: Akkordtypen (5 Stufen)</h3>
+      <h3>Schwierigkeitsstufen: Akkordtypen</h3>
       <ul class="article-steps-list">
+        <li><strong>Einstieg – Dur oder Moll:</strong> Nur diese beiden Klangfarben, hell oder weich. Ideal, bevor Vermindert und Übermäßig dazukommen.</li>
         <li><strong>Stufe 1 – Einfache Dreiklänge:</strong> Die vier Grundfarben Dur (<code>maj</code>), Moll (<code>m</code>), Vermindert (<code>dim</code>) und Übermäßig (<code>aug</code>).</li>
         <li><strong>Stufe 2 – Sept &amp; Sus:</strong> Zusätzlich Quartvorhalt (<code>sus4</code>), Dominantseptakkord (<code>7</code>), Großer Septakkord (<code>maj7</code>) und Moll-Septakkord (<code>m7</code>).</li>
         <li><strong>Stufe 3 – Erweiterte Vierklänge:</strong> Mit <code>sus2</code>, Halbvermindert (<code>m7♭5</code>), Vollvermindert (<code>°7</code>) und Moll-Major-7 (<code>m(maj7)</code>).</li>
@@ -74,7 +95,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Stufe 5 – Prüfungsnah vierstimmig:</strong> Dur, Moll, Übermäßig, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> sowie Dur und Moll mit großer Sexte (<code>6</code>, <code>m6</code>, Sixte ajoutée) – in Grundstellung, vierstimmig in enger Lage zwischen g und c³.</li>
       </ul>
 
-      <h3>Schwierigkeitsstufen: Akkordumkehrungen (6 Stufen)</h3>
+      <h3>Schwierigkeitsstufen: Akkordumkehrungen</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 – Dur-Dreiklang (3):</strong> Grundstellung (<code>Bass: 1</code>), Sextakkord / 1. Umkehrung (<code>Bass: 3</code>) und Quartsextakkord / 2. Umkehrung (<code>Bass: 5</code>).</li>
         <li><strong>Stufe 2 – Dur &amp; Moll (3):</strong> Alle drei Lagen sowohl mit hellen Dur- als auch mit weichen Moll-Dreiklängen.</li>
@@ -84,7 +105,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Stufe 6 – Vierstimmig, weite Lage:</strong> Die Oberstimmen sind über mehr als eine Oktave gespreizt – wie im Chorsatz.</li>
       </ul>
 
-      <h3>Schwierigkeitsstufen: Akkordtyp + Stellung (4 Stufen)</h3>
+      <h3>Schwierigkeitsstufen: Akkordtyp + Stellung</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 – Dreiklänge:</strong> Dur, Moll und vermindert in Grundstellung, 1. oder 2. Umkehrung.</li>
         <li><strong>Stufe 2 – Dreiklänge vierstimmig:</strong> Dieselben Akkorde in enger und weiter Lage.</li>
@@ -94,11 +115,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Tipps für deine Übungsrunde</h4>
-        <p>Der Button <strong>Grundton</strong> spielt jederzeit den Grundton der aktuellen Aufgabe; nach einem Fehlversuch vergleicht <strong>A/B Vergleich</strong> deine Wahl auf derselben Basis direkt mit der Lösung, und bei Umkehrungen isoliert <strong>Basston hören</strong> zusätzlich die tiefste Stimme. Nutze außerdem <strong>Loop</strong>, <strong>Nur Hören</strong> und die 4-stufige <strong>Kategorie-Prüfung</strong>.</p>
+        <p>Der Button <strong>Grundton</strong> spielt jederzeit den Grundton der aktuellen Aufgabe; nach einem Fehlversuch hörst du mit <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Akkorde auf derselben Basis, und bei Umkehrungen isoliert <strong>Basston hören</strong> zusätzlich die tiefste Stimme. Nutze außerdem <strong>Loop</strong>, <strong>Nur hören</strong> und die <strong>Kategorie-Prüfung</strong>.</p>
       </div>
     `,
     en: `
-      <h3>The 5 Exercise Types</h3>
+      <h3>The Exercises</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Chord Arpeggio (Ascending ↗)</h5>
@@ -120,10 +141,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>Chord Quality + Inversion</h5>
           <p>Name both at once: tap the chord quality and the inversion in any order – it is checked as soon as both are chosen. Impossible pairs such as a triad in 3rd inversion are locked; after a miss, the correct part stays selected.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazz voicings</h5>
+          <p>Listen for thirds, sevenths and tensions in changing voicings and name the chord quality.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Play Chords</h5>
+          <p>Play the chord shown on your keyboard or on the on-screen keyboard, later with inversions and seventh chords too.</p>
+        </div>
       </div>
 
-      <h3>Chord Quality Difficulty (5 Levels)</h3>
+      <h3>Chord Quality Difficulty</h3>
       <ul class="article-steps-list">
+        <li><strong>Starter level – Major or minor:</strong> Just these two colors, bright or soft. Ideal before diminished and augmented join in.</li>
         <li><strong>Level 1 – Basic Triads:</strong> The four core triads: Major (<code>maj</code>), Minor (<code>m</code>), Diminished (<code>dim</code>), and Augmented (<code>aug</code>).</li>
         <li><strong>Level 2 – 7ths &amp; Sus:</strong> Adds Suspended 4th (<code>sus4</code>), Dominant 7th (<code>7</code>), Major 7th (<code>maj7</code>), and Minor 7th (<code>m7</code>).</li>
         <li><strong>Level 3 – Extended 7ths:</strong> Adds <code>sus2</code>, Half-Diminished (<code>m7♭5</code>), Fully Diminished (<code>°7</code>), and Minor-Major 7th (<code>m(maj7)</code>).</li>
@@ -131,7 +161,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Level 5 – Exam-style four-part:</strong> Major, Minor, Augmented, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> plus major and minor with an added sixth (<code>6</code>, <code>m6</code>) – root position, four-part close voicing between G3 and C6.</li>
       </ul>
 
-      <h3>Inversion Difficulty (6 Levels)</h3>
+      <h3>Inversion Difficulty</h3>
       <ul class="article-steps-list">
         <li><strong>Level 1 – Major Triad (3):</strong> Root position (<code>Bass: 1</code>), 1st inversion (<code>Bass: 3</code>), and 2nd inversion (<code>Bass: 5</code>).</li>
         <li><strong>Level 2 – Major &amp; Minor (3):</strong> All three triad positions mixed across bright Major and warm Minor chords.</li>
@@ -141,7 +171,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Level 6 – Four-part, open voicing:</strong> The upper voices spread over more than an octave – as in choral writing.</li>
       </ul>
 
-      <h3>Chord Quality + Inversion Difficulty (4 Levels)</h3>
+      <h3>Chord Quality + Inversion Difficulty</h3>
       <ul class="article-steps-list">
         <li><strong>Level 1 – Triads:</strong> Major, minor and diminished in root position, 1st or 2nd inversion.</li>
         <li><strong>Level 2 – Four-part triads:</strong> The same chords in close and open voicing.</li>
@@ -151,11 +181,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Practice Tips</h4>
-        <p><strong>Chord Root</strong> replays the chord root pitch anytime; after a miss, <strong>A/B Compare</strong> plays your pick on the exact same root right before the true answer, and in inversions <strong>Hear Bass Note</strong> isolates the lowest voice cleanly. You can also toggle <strong>Loop</strong>, <strong>Listen Only</strong>, and the 4-level <strong>Category Exam</strong>.</p>
+        <p><strong>Chord Root</strong> replays the chord root pitch anytime; after a miss, <strong>Your pick</strong> and <strong>Target</strong> play both chords on the exact same root, and in inversions <strong>Hear Bass Note</strong> isolates the lowest voice cleanly. You can also toggle <strong>Loop</strong>, <strong>Listen Only</strong>, and the <strong>Category Exam</strong>.</p>
       </div>
     `,
     fr: `
-      <h3>Les 5 types d’exercices</h3>
+      <h3>Les exercices</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Arpège d’accord (Ascendant ↗)</h5>
@@ -163,24 +193,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Arpège d’accord (Descendant ↘)</h5>
-          <p>L’accord se déroule de la note la plus aiguë vers la basse. Idéal pour ne pas dépendre du sens d’écoute habituel — après votre réponse, l’accord simultané révèle l’harmonie d’ensemble.</p>
+          <p>L’accord se déroule de la note la plus aiguë vers la basse. Idéal pour ne pas dépendre du sens d’écoute habituel — après ta réponse, l’accord simultané révèle l’harmonie d’ensemble.</p>
         </div>
         <div class="k-compare-box is-peach">
           <h5>Accords (Simultanés)</h5>
-          <p>Trois à cinq notes sonnent d’un seul coup. Écoutez la clarté ou la tension globale — une carte résolue se déploie en arpège ascendant en affichant toutes ses notes (ex. <code>Do4 · Mi4 · Sol4 · Si4</code>).</p>
+          <p>Trois à cinq notes sonnent d’un seul coup. Écoute la clarté ou la tension globale — une carte résolue se déploie en arpège ascendant en affichant toutes ses notes (ex. <code>Do4 · Mi4 · Sol4 · Si4</code>).</p>
         </div>
         <div class="k-compare-box is-sage">
           <h5>Renversements d’accords</h5>
-          <p>Identifiez quelle note tient la voix de basse tout en bas : <code>Basse : 1</code> (État fondamental), <code>Basse : 3</code> (1er renversement), <code>Basse : 5</code> (2e renversement) ou <code>Basse : 7</code> (3e renversement). La basse reste centrée dans un médium stable pour que vous jugiez la couleur de l’empilement plutôt que la hauteur absolue.</p>
+          <p>Identifie quelle note tient la voix de basse tout en bas : <code>Basse : 1</code> (État fondamental), <code>Basse : 3</code> (1er renversement), <code>Basse : 5</code> (2e renversement) ou <code>Basse : 7</code> (3e renversement). La basse reste centrée dans un médium stable pour que tu juges la couleur de l’empilement plutôt que la hauteur absolue.</p>
         </div>
         <div class="k-compare-box is-peach">
           <h5>Type d’accord + renversement</h5>
           <p>Détermine les deux à la fois : touche le type d’accord et le renversement dans l’ordre de ton choix – la réponse est évaluée dès que les deux sont choisis. Les paires impossibles comme une triade au 3e renversement sont bloquées ; après une erreur, la partie juste reste sélectionnée.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Voicings de jazz</h5>
+          <p>Repère la tierce, la septième et les tensions dans des positions variées et trouve le type d’accord.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Jouer des accords</h5>
+          <p>Joue l’accord affiché sur ton clavier ou sur le clavier à l’écran, plus tard aussi avec des renversements et des accords de septième.</p>
+        </div>
       </div>
 
-      <h3>Difficulté – Nature des accords (5 niveaux)</h3>
+      <h3>Difficulté – Nature des accords</h3>
       <ul class="article-steps-list">
+        <li><strong>Initiation – Majeur ou mineur :</strong> Seulement ces deux couleurs, claire ou douce. Idéal avant l’arrivée du diminué et de l’augmenté.</li>
         <li><strong>Niveau 1 – Triades de base :</strong> Les quatre triades essentielles : Majeur (<code>maj</code>), Mineur (<code>m</code>), Diminué (<code>dim</code>) et Augmenté (<code>aug</code>).</li>
         <li><strong>Niveau 2 – 7es &amp; Sus :</strong> Ajoute Quarte suspendue (<code>sus4</code>), Septième de dominante (<code>7</code>), Septième majeure (<code>maj7</code>) et Mineure 7 (<code>m7</code>).</li>
         <li><strong>Niveau 3 – 7es enrichies :</strong> Ajoute <code>sus2</code>, Demi-diminué (<code>m7♭5</code>), Diminué 7 (<code>°7</code>) et Mineur-Majeur 7 (<code>m(maj7)</code>).</li>
@@ -188,7 +227,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Niveau 5 – Type examen à quatre voix :</strong> majeur, mineur, augmenté, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> ainsi que majeur et mineur avec sixte ajoutée (<code>6</code>, <code>m6</code>) – état fondamental, à quatre voix en position serrée entre sol2 et do5.</li>
       </ul>
 
-      <h3>Difficulté – Renversements (6 niveaux)</h3>
+      <h3>Difficulté – Renversements</h3>
       <ul class="article-steps-list">
         <li><strong>Niveau 1 – Triade majeure (3) :</strong> État fondamental (<code>Basse : 1</code>), 1er renversement (<code>Basse : 3</code>) et 2e renversement (<code>Basse : 5</code>).</li>
         <li><strong>Niveau 2 – Majeur &amp; Mineur (3) :</strong> Les trois positions de triades mélangées entre accords majeurs lumineux et mineurs profonds.</li>
@@ -198,7 +237,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Niveau 6 – À quatre voix, position large :</strong> les voix supérieures s’étendent sur plus d’une octave – comme dans l’écriture chorale.</li>
       </ul>
 
-      <h3>Difficulté – Type d’accord + renversement (4 niveaux)</h3>
+      <h3>Difficulté – Type d’accord + renversement</h3>
       <ul class="article-steps-list">
         <li><strong>Niveau 1 – Triades :</strong> majeur, mineur et diminué à l’état fondamental, au 1er ou au 2e renversement.</li>
         <li><strong>Niveau 2 – Triades à quatre voix :</strong> les mêmes accords en position serrée et large.</li>
@@ -208,11 +247,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Conseils d’entraînement</h4>
-        <p><strong>Fondamentale</strong> rejoue la fondamentale de l’accord à tout moment ; après une erreur, la <strong>Comparaison A/B</strong> rejoue votre proposition sur la même fondamentale juste avant la bonne réponse, et dans les renversements <strong>Écouter la basse</strong> isole la note la plus grave. Activez aussi <strong>Boucle</strong>, <strong>Écoute seule</strong> et l’<strong>Examen</strong> à 4 niveaux.</p>
+        <p><strong>Fondamentale</strong> rejoue la fondamentale de l’accord à tout moment ; après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> rejouent les deux accords sur la même fondamentale, et dans les renversements <strong>Écouter la basse</strong> isole la note la plus grave. Active aussi <strong>Boucle</strong>, <strong>Écoute seule</strong> et l’<strong>Examen</strong>.</p>
       </div>
     `,
     es: `
-      <h3>Los 5 tipos de ejercicio</h3>
+      <h3>Los ejercicios</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Arpegio de acorde (ascendente ↗)</h5>
@@ -234,10 +273,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>Tipo de acorde + inversión</h5>
           <p>Identifica ambas cosas a la vez: toca el tipo de acorde y la inversión en el orden que quieras; se evalúa en cuanto ambos están elegidos. Las parejas imposibles, como una tríada en 3.ª inversión, están bloqueadas; tras un error, la parte correcta sigue seleccionada.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Voicings de jazz</h5>
+          <p>Escucha la tercera, la séptima y las tensiones en distintas disposiciones y reconoce el tipo de acorde.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Tocar acordes</h5>
+          <p>Toca el acorde indicado en tu teclado o en el teclado en pantalla, más adelante también con inversiones y acordes de séptima.</p>
+        </div>
       </div>
 
-      <h3>Dificultad – tipos de acorde (5 niveles)</h3>
+      <h3>Dificultad – tipos de acorde</h3>
       <ul class="article-steps-list">
+        <li><strong>Nivel inicial – Mayor o menor:</strong> Solo estos dos colores, brillante o suave. Ideal antes de que se sumen el disminuido y el aumentado.</li>
         <li><strong>Nivel 1 – Tríadas básicas:</strong> Las cuatro tríadas esenciales: mayor (<code>maj</code>), menor (<code>m</code>), disminuida (<code>dim</code>) y aumentada (<code>aug</code>).</li>
         <li><strong>Nivel 2 – 7.as &amp; sus:</strong> Añade cuarta suspendida (<code>sus4</code>), séptima de dominante (<code>7</code>), séptima mayor (<code>maj7</code>) y menor 7 (<code>m7</code>).</li>
         <li><strong>Nivel 3 – 7.as ampliadas:</strong> Añade <code>sus2</code>, semidisminuido (<code>m7♭5</code>), disminuido 7 (<code>°7</code>) y menor-mayor 7 (<code>m(maj7)</code>).</li>
@@ -245,7 +293,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Nivel 5 – Tipo examen a cuatro voces:</strong> mayor, menor, aumentado, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> y además mayor y menor con sexta añadida (<code>6</code>, <code>m6</code>), en estado fundamental, a cuatro voces en posición cerrada entre sol2 y do5.</li>
       </ul>
 
-      <h3>Dificultad – inversiones (6 niveles)</h3>
+      <h3>Dificultad – inversiones</h3>
       <ul class="article-steps-list">
         <li><strong>Nivel 1 – Tríada mayor (3):</strong> Estado fundamental (<code>Bajo: 1</code>), 1.ª inversión (<code>Bajo: 3</code>) y 2.ª inversión (<code>Bajo: 5</code>).</li>
         <li><strong>Nivel 2 – Mayor &amp; menor (3):</strong> Las tres posiciones de tríada mezcladas entre acordes mayores luminosos y menores profundos.</li>
@@ -255,7 +303,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Nivel 6 – A cuatro voces, posición abierta:</strong> las voces superiores se reparten en más de una octava, como en la escritura coral.</li>
       </ul>
 
-      <h3>Dificultad – tipo de acorde + inversión (4 niveles)</h3>
+      <h3>Dificultad – tipo de acorde + inversión</h3>
       <ul class="article-steps-list">
         <li><strong>Nivel 1 – Tríadas:</strong> mayor, menor y disminuido en estado fundamental, 1.ª o 2.ª inversión.</li>
         <li><strong>Nivel 2 – Tríadas a cuatro voces:</strong> los mismos acordes en posición cerrada y abierta.</li>
@@ -265,11 +313,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Consejos de entrenamiento</h4>
-        <p><strong>Fundamental</strong> repite la fundamental del acorde en cualquier momento; tras un error, la <strong>comparación A/B</strong> repite tu propuesta sobre la misma fundamental justo antes de la respuesta correcta, y en las inversiones <strong>Escuchar el bajo</strong> aísla la nota más grave. Activa también <strong>Bucle</strong>, <strong>Solo escucha</strong> y el <strong>Examen</strong> de 4 niveles.</p>
+        <p><strong>Fundamental</strong> repite la fundamental del acorde en cualquier momento; tras un error, <strong>Tu elección</strong> y <strong>Buscado</strong> repiten los dos acordes sobre la misma fundamental, y en las inversiones <strong>Escuchar el bajo</strong> aísla la nota más grave. Activa también <strong>Bucle</strong>, <strong>Solo escucha</strong> y el <strong>Examen</strong>.</p>
       </div>
     `,
     it: `
-      <h3>I 5 tipi di esercizio</h3>
+      <h3>Gli esercizi</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Arpeggio d’accordo (ascendente ↗)</h5>
@@ -291,10 +339,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>Tipo di accordo + rivolto</h5>
           <p>Riconosci entrambi insieme: tocca il tipo di accordo e il rivolto nell’ordine che preferisci – la risposta viene valutata appena li hai scelti entrambi. Le coppie impossibili, come una triade in 3° rivolto, sono bloccate; dopo un errore la parte giusta resta selezionata.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Voicing jazz</h5>
+          <p>Ascolta terza, settima e tensioni in disposizioni diverse e riconosci il tipo di accordo.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Suonare gli accordi</h5>
+          <p>Suona l’accordo indicato sulla tua tastiera o su quella dello schermo, più avanti anche con rivolti e accordi di settima.</p>
+        </div>
       </div>
 
-      <h3>Difficoltà – tipi di accordo (5 livelli)</h3>
+      <h3>Difficoltà – tipi di accordo</h3>
       <ul class="article-steps-list">
+        <li><strong>Livello iniziale – Maggiore o minore:</strong> Solo questi due colori, luminoso o morbido. Ideale prima che si aggiungano diminuito e aumentato.</li>
         <li><strong>Livello 1 – Triadi di base:</strong> Le quattro triadi essenziali: maggiore (<code>maj</code>), minore (<code>m</code>), diminuita (<code>dim</code>) e aumentata (<code>aug</code>).</li>
         <li><strong>Livello 2 – Settime &amp; sus:</strong> Aggiunge quarta sospesa (<code>sus4</code>), settima di dominante (<code>7</code>), settima maggiore (<code>maj7</code>) e minore settima (<code>m7</code>).</li>
         <li><strong>Livello 3 – Settime estese:</strong> Aggiunge <code>sus2</code>, semidiminuito (<code>m7♭5</code>), settima diminuita (<code>°7</code>) e minore-maggiore settima (<code>m(maj7)</code>).</li>
@@ -302,7 +359,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Livello 5 – Stile esame a quattro voci:</strong> maggiore, minore, aumentato, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> e maggiore e minore con sesta aggiunta (<code>6</code>, <code>m6</code>) – stato fondamentale, a quattro voci in posizione stretta tra sol2 e do5.</li>
       </ul>
 
-      <h3>Difficoltà – rivolti (6 livelli)</h3>
+      <h3>Difficoltà – rivolti</h3>
       <ul class="article-steps-list">
         <li><strong>Livello 1 – Triade maggiore (3):</strong> Stato fondamentale (<code>Basso: 1</code>), 1° rivolto (<code>Basso: 3</code>) e 2° rivolto (<code>Basso: 5</code>).</li>
         <li><strong>Livello 2 – Maggiore &amp; minore (3):</strong> Le tre posizioni della triade mescolate tra accordi maggiori luminosi e minori profondi.</li>
@@ -312,7 +369,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Livello 6 – A quattro voci, posizione lata:</strong> le voci superiori si estendono oltre un’ottava – come nella scrittura corale.</li>
       </ul>
 
-      <h3>Difficoltà – tipo di accordo + rivolto (4 livelli)</h3>
+      <h3>Difficoltà – tipo di accordo + rivolto</h3>
       <ul class="article-steps-list">
         <li><strong>Livello 1 – Triadi:</strong> maggiore, minore e diminuito allo stato fondamentale, in 1° o 2° rivolto.</li>
         <li><strong>Livello 2 – Triadi a quattro voci:</strong> gli stessi accordi in posizione stretta e lata.</li>
@@ -322,11 +379,143 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Consigli per l’allenamento</h4>
-        <p><strong>Fondamentale</strong> ripete la fondamentale dell’accordo in qualsiasi momento; dopo un errore, il <strong>confronto A/B</strong> ripete la tua proposta sulla stessa fondamentale subito prima della risposta corretta, e nei rivolti <strong>Ascolta il basso</strong> isola la nota più grave. Attiva anche <strong>Loop</strong>, <strong>Solo ascolto</strong> e l’<strong>Esame</strong> su 4 livelli.</p>
+        <p><strong>Fondamentale</strong> ripete la fondamentale dell’accordo in qualsiasi momento; dopo un errore, <strong>La tua scelta</strong> e <strong>Cercato</strong> ripetono i due accordi sulla stessa fondamentale, e nei rivolti <strong>Ascolta il basso</strong> isola la nota più grave. Attiva anche <strong>Loop</strong>, <strong>Solo ascolto</strong> e l’<strong>Esame</strong>.</p>
+      </div>
+    `,
+    nl: `
+      <h3>De oefeningen</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Akkoord-arpeggio (Omhoog ↗)</h5>
+          <p>De akkoordtonen klinken na elkaar van onder naar boven, zodat je elke terts, kwint en septiem glashelder kunt volgen — zodra je het goed hebt, voegt de app ze samen tot één vol akkoord.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Akkoord-arpeggio (Omlaag ↘)</h5>
+          <p>Het akkoord rolt van boven naar beneden af. Ideaal om akkoordstructuren ook los van de gewone leesrichting te herkennen — na je antwoord klinkt het volledige akkoord gelijktijdig.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkoorden (Gelijktijdig)</h5>
+          <p>Drie tot vijf noten klinken tegelijk als één klankkleur. Luister naar de algehele helderheid of spanning — bij een goed antwoord klinkt een stijgend arpeggio dat elke noot laat horen (bijv. <code>C4 · E4 · G4 · B4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkoordomkeringen</h5>
+          <p>Herken welke akkoordtoon onderin als basstem ligt: <code>Bass: 1</code> (grondligging), <code>Bass: 3</code> (1e omkering), <code>Bass: 5</code> (2e omkering) of <code>Bass: 7</code> (3e omkering). De bastoon blijft steeds in het middenregister, zodat je op de klankkleur van de ligging let en niet op de absolute toonhoogte.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkoordtype + omkering</h5>
+          <p>Benoem beide tegelijk: tik het akkoordtype en de omkering in willekeurige volgorde aan – je antwoord wordt gecontroleerd zodra beide gekozen zijn. Onmogelijke combinaties zoals een drieklank in de 3e omkering zijn geblokkeerd; na een fout blijft het juiste deel geselecteerd.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazz-voicings</h5>
+          <p>Luister naar tertsen, septiemen en spanningstonen in wisselende liggingen en benoem het akkoordtype.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkoorden spelen</h5>
+          <p>Speel het getoonde akkoord op je keyboard of op het schermklavier, later ook met omkeringen en septiemakkoorden.</p>
+        </div>
+      </div>
+
+      <h3>Moeilijkheidsgraden: akkoordtypen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Instapniveau – Majeur of mineur:</strong> Alleen deze twee klankkleuren, helder of zacht. Ideaal voordat verminderd en overmatig erbij komen.</li>
+        <li><strong>Niveau 1 – Basisdrieklanken:</strong> De vier basisdrieklanken: majeur (<code>maj</code>), mineur (<code>m</code>), verminderd (<code>dim</code>) en overmatig (<code>aug</code>).</li>
+        <li><strong>Niveau 2 – Septiem &amp; sus:</strong> Voegt kwartvoorhouding (<code>sus4</code>), dominant septiemakkoord (<code>7</code>), groot septiemakkoord (<code>maj7</code>) en mineur-septiemakkoord (<code>m7</code>) toe.</li>
+        <li><strong>Niveau 3 – Uitgebreide vierklanken:</strong> Voegt <code>sus2</code>, halfverminderd (<code>m7♭5</code>), volledig verminderd (<code>°7</code>) en mineur-majeur-septiem (<code>m(maj7)</code>) toe.</li>
+        <li><strong>Niveau 4 – Jazz &amp; spanningstonen:</strong> Alle 15 akkoordkleuren, inclusief kleurrijke jazz-uitbreidingen zoals <code>maj9</code>, <code>7♭9</code> en <code>7♯9</code>.</li>
+        <li><strong>Niveau 5 – Vierstemmig op examenniveau:</strong> Majeur, mineur, overmatig, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> plus majeur en mineur met toegevoegde sext (<code>6</code>, <code>m6</code>) – in grondligging, vierstemmig in nauwe ligging tussen G3 en C6.</li>
+      </ul>
+
+      <h3>Moeilijkheidsgraden: omkeringen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1 – Majeurdrieklank (3):</strong> Grondligging (<code>Bass: 1</code>), 1e omkering (<code>Bass: 3</code>) en 2e omkering (<code>Bass: 5</code>).</li>
+        <li><strong>Niveau 2 – Majeur &amp; mineur (3):</strong> Alle drie de liggingen door elkaar met zowel heldere majeur- als warme mineurdrieklanken.</li>
+        <li><strong>Niveau 3 – Septiemakkoorden (4):</strong> Vierstemmige septiemakkoorden (<code>7</code>, <code>maj7</code>, <code>m7</code>) inclusief de 3e omkering met de septiem in de bas (<code>Bass: 7</code>).</li>
+        <li><strong>Niveau 4 – Majeur, mineur &amp; verminderd (3):</strong> Nu ook met de verminderde drieklank. Overmatig ontbreekt bewust: de omkeringen daarvan klinken als andere overmatige drieklanken in grondligging.</li>
+        <li><strong>Niveau 5 – Vierstemmig, nauwe ligging:</strong> Bas plus drie bovenstemmen binnen één octaaf; de bastoon wordt verdubbeld.</li>
+        <li><strong>Niveau 6 – Vierstemmig, wijde ligging:</strong> De bovenstemmen zijn gespreid over meer dan een octaaf – zoals in een koorzetting.</li>
+      </ul>
+
+      <h3>Moeilijkheidsgraden: akkoordtype + omkering</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1 – Drieklanken:</strong> Majeur, mineur en verminderd in grondligging, 1e of 2e omkering.</li>
+        <li><strong>Niveau 2 – Vierstemmige drieklanken:</strong> Dezelfde akkoorden in nauwe en wijde ligging.</li>
+        <li><strong>Niveau 3 – Septiemakkoorden:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> en <code>ø7</code> inclusief 3e omkering.</li>
+        <li><strong>Niveau 4 – Drieklanken &amp; septiemakkoorden:</strong> Alle zeven akkoordtypen gemengd, in nauwe en wijde ligging.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Oefentips</h4>
+        <p>Met <strong>Grondtoon</strong> hoor je op elk moment de grondtoon van het akkoord opnieuw; na een fout laten <strong>Jouw keuze</strong> en <strong>Doel</strong> beide akkoorden op exact dezelfde grondtoon horen, en bij omkeringen isoleert <strong>Bastoon horen</strong> de laagste stem heel zuiver. Je kunt ook <strong>Loop</strong>, <strong>Alleen luisteren</strong> en het <strong>Categorie-examen</strong> inschakelen.</p>
+      </div>
+    `,
+    no: `
+      <h3>Øvelsene</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Akkord-arpeggio (oppover ↗)</h5>
+          <p>Akkordtonene klinger etter hverandre nedenfra og opp. Slik hører du terser, kvinter og septimer krystallklart – etter riktig svar samler appen akkorden til en kort full samklang.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Akkord-arpeggio (nedover ↘)</h5>
+          <p>Akkorden ruller nedover fra topp til bunn. Ideelt for å kjenne igjen akkordstrukturer også mot vanlig leseretning – etter løsningen klinger hele akkorden samtidig.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkorder (samtidig)</h5>
+          <p>Tre til fem toner klinger samtidig som én farge. Du lytter etter helhetskarakteren – etter riktig svar folder et arpeggio ut alle enkelttonene tydelig (f.eks. <code>C4 · E4 · G4 · H4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkordomvendinger</h5>
+          <p>Kjenn igjen hvilken akkordtone som ligger nederst i bassen: <code>Bass: 1</code> (grunnstilling), <code>Bass: 3</code> (1. omvending), <code>Bass: 5</code> (2. omvending) eller <code>Bass: 7</code> (3. omvending). Basstonen holder seg alltid i et mellomregister slik at du avgjør ut fra klangfarge i stedet for absolutt tonehøyde.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkordtype + stilling</h5>
+          <p>Bestem begge deler samtidig: Trykk på akkordtypen og stillingen i valgfri rekkefølge – svaret vurderes så snart begge er valgt. Umulige kombinasjoner som treklang + 3. omvending er sperret; etter en feil forblir den riktige delen valgt.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazz-voicinger</h5>
+          <p>Hør ters, septim og tilleggstoner i vekslende leier og bestem akkordtypen.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Spille akkorder</h5>
+          <p>Spill den viste akkorden på keyboardet ditt eller på skjermklaviaturet, senere også med omvendinger og septimakkorder.</p>
+        </div>
+      </div>
+
+      <h3>Vanskelighetsgrader: Akkordtyper</h3>
+      <ul class="article-steps-list">
+        <li><strong>Inngang – dur eller moll:</strong> Bare disse to klangfargene, lys eller myk. Ideelt før forminsket og forstørret kommer til.</li>
+        <li><strong>Nivå 1 – Enkle treklanger:</strong> De fire grunnfargene dur (<code>maj</code>), moll (<code>m</code>), forminsket (<code>dim</code>) og forstørret (<code>aug</code>).</li>
+        <li><strong>Nivå 2 – Septim og sus:</strong> I tillegg kvartforholdning (<code>sus4</code>), dominantseptimakkord (<code>7</code>), stor septimakkord (<code>maj7</code>) og mollseptimakkord (<code>m7</code>).</li>
+        <li><strong>Nivå 3 – Utvidede firklanger:</strong> Med <code>sus2</code>, halvforminsket (<code>m7♭5</code>), helforminsket (<code>°7</code>) og moll-major-7 (<code>m(maj7)</code>).</li>
+        <li><strong>Nivå 4 – Jazz og tilleggstoner:</strong> Alle 15 akkordtypene helt opp til fargerike jazzspenninger som <code>maj9</code>, <code>7♭9</code> og <code>7♯9</code>.</li>
+        <li><strong>Nivå 5 – Eksamensnær firstemmig:</strong> Dur, moll, forstørret, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> samt dur og moll med stor sekst (<code>6</code>, <code>m6</code>, sixte ajoutée) – i grunnstilling, firstemmig i tett leie mellom g og c³.</li>
+      </ul>
+
+      <h3>Vanskelighetsgrader: Akkordomvendinger</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – Durtreklang (3):</strong> Grunnstilling (<code>Bass: 1</code>), sekstakkord / 1. omvending (<code>Bass: 3</code>) og kvartsekstakkord / 2. omvending (<code>Bass: 5</code>).</li>
+        <li><strong>Nivå 2 – Dur og moll (3):</strong> Alle tre stillingene med både lyse dur- og myke molltreklanger.</li>
+        <li><strong>Nivå 3 – Septimakkorder (4):</strong> Firstemmige septimakkorder (<code>7</code>, <code>maj7</code>, <code>m7</code>) inkludert 3. omvending med septimen i bassen (<code>Bass: 7</code>).</li>
+        <li><strong>Nivå 4 – Dur, moll og forminsket (3):</strong> Nå også den forminskede treklangen. Forstørret er utelatt med hensikt: omvendingene dens klinger som andre forstørrede treklanger i grunnstilling.</li>
+        <li><strong>Nivå 5 – Firstemmig, tett leie:</strong> Bass pluss tre overstemmer innenfor én oktav; basstonen dobles.</li>
+        <li><strong>Nivå 6 – Firstemmig, spredt leie:</strong> Overstemmene er spredt over mer enn én oktav – som i korsats.</li>
+      </ul>
+
+      <h3>Vanskelighetsgrader: Akkordtype + stilling</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – Treklanger:</strong> Dur, moll og forminsket i grunnstilling, 1. eller 2. omvending.</li>
+        <li><strong>Nivå 2 – Treklanger firstemmig:</strong> De samme akkordene i tett og spredt leie.</li>
+        <li><strong>Nivå 3 – Septimakkorder:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> og <code>ø7</code> inkludert 3. omvending.</li>
+        <li><strong>Nivå 4 – Tre- og firklanger:</strong> Alle sju akkordtypene blandet, i tett og spredt leie.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tips til øvingsrunden din</h4>
+        <p>Knappen <strong>Grunntone</strong> spiller når som helst grunntonen til den aktuelle oppgaven; etter et feilforsøk hører du med <strong>Ditt valg</strong> og <strong>Fasit</strong> begge akkordene på samme grunntone, og ved omvendinger isolerer <strong>Hør basstone</strong> i tillegg den dypeste stemmen. Bruk også <strong>Sløyfe</strong>, <strong>Bare lytt</strong> og <strong>kategoriprøven</strong>.</p>
       </div>
     `,
     pl: `
-      <h3>5 rodzajów ćwiczeń</h3>
+      <h3>Ćwiczenia</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Arpeggia akordów (w górę ↗)</h5>
@@ -348,10 +537,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>Rodzaj akordu + przewrót</h5>
           <p>Określ obie rzeczy naraz: stuknij rodzaj akordu i przewrót w dowolnej kolejności – odpowiedź jest sprawdzana, gdy oba są wybrane. Niemożliwe pary, jak trójdźwięk w 3. przewrocie, są zablokowane; po błędzie poprawna część pozostaje zaznaczona.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Voicingi jazzowe</h5>
+          <p>Wsłuchaj się w tercję, septymę i dźwięki dodane w różnych układach i rozpoznaj rodzaj akordu.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Chwytaj akordy</h5>
+          <p>Zagraj podany akord na swojej klawiaturze lub na klawiaturze ekranowej, później także z przewrotami i akordami septymowymi.</p>
+        </div>
       </div>
 
-      <h3>Trudność typów akordów (5 poziomów)</h3>
+      <h3>Trudność typów akordów</h3>
       <ul class="article-steps-list">
+        <li><strong>Poziom wstępny — Dur czy moll:</strong> Tylko te dwie barwy, jasna lub miękka. Idealny, zanim dojdą akordy zmniejszone i zwiększone.</li>
         <li><strong>Poziom 1 — Podstawowe trójdźwięki:</strong> Cztery fundamenty: durowy (<code>maj</code>), molowy (<code>m</code>), zmniejszony (<code>dim</code>) i zwiększony (<code>aug</code>).</li>
         <li><strong>Poziom 2 — Septymowe i Sus:</strong> Dochodzą zawieszony <code>sus4</code>, dominanta septymowa (<code>7</code>), wielki durowy (<code>maj7</code>) i mały molowy (<code>m7</code>).</li>
         <li><strong>Poziom 3 — Rozszerzone czterodźwięki:</strong> Dochodzą <code>sus2</code>, półzmniejszony (<code>m7♭5</code>), zmniejszony (<code>°7</code>) oraz molowo-wielki (<code>m(maj7)</code>).</li>
@@ -359,7 +557,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Poziom 5 – Egzaminacyjnie, czterogłosowo:</strong> dur, moll, zwiększony, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> oraz dur i moll z sekstą dodaną (<code>6</code>, <code>m6</code>) – w postaci zasadniczej, czterogłosowo w układzie skupionym między g a c³.</li>
       </ul>
 
-      <h3>Trudność przewrotów (6 poziomów)</h3>
+      <h3>Trudność przewrotów</h3>
       <ul class="article-steps-list">
         <li><strong>Poziom 1 — Trójdźwięki durowe (3):</strong> Postać zasadnicza (<code>Bas: 1</code>), 1. przewrót (<code>Bas: 3</code>) i 2. przewrót (<code>Bas: 5</code>).</li>
         <li><strong>Poziom 2 — Dur i Moll (3):</strong> Wszystkie trzy układy w trybie mieszanym dla jasnych akordów dur i ciepłych moll.</li>
@@ -369,7 +567,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Poziom 6 – Czterogłosowo, układ rozległy:</strong> górne głosy rozłożone na więcej niż oktawę – jak w zapisie chóralnym.</li>
       </ul>
 
-      <h3>Trudność rodzaju akordu + przewrotu (4 poziomy)</h3>
+      <h3>Trudność rodzaju akordu + przewrotu</h3>
       <ul class="article-steps-list">
         <li><strong>Poziom 1 – Trójdźwięki:</strong> dur, moll i zmniejszony w postaci zasadniczej, w 1. lub 2. przewrocie.</li>
         <li><strong>Poziom 2 – Trójdźwięki czterogłosowo:</strong> te same akordy w układzie skupionym i rozległym.</li>
@@ -379,11 +577,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Wskazówki praktyczne</h4>
-        <p>Przycisk <strong>Dźwięk podstawowy</strong> zawsze podaje prymę akordu; po błędzie <strong>Porównanie A/B</strong> gra Twój wybór na tej samej podstawie tuż przed odpowiedzią, a w przewrotach <strong>Posłuchaj basu</strong> dodatkowo izoluje najniższy głos. Dostępne są też <strong>Pętla</strong>, <strong>Tylko słuchaj</strong> oraz 4-poziomowy <strong>Egzamin kategorii</strong>.</p>
+        <p>Przycisk <strong>Dźwięk podstawowy</strong> zawsze podaje prymę akordu; po błędzie <strong>Twój wybór</strong> i <strong>Szukane</strong> odtwarzają oba akordy na tej samej podstawie, a w przewrotach <strong>Posłuchaj basu</strong> dodatkowo izoluje najniższy głos. Dostępne są też <strong>Pętla</strong>, <strong>Tylko słuchaj</strong> oraz <strong>Egzamin kategorii</strong>.</p>
       </div>
     `,
     tr: `
-      <h3>5 alıştırma türü</h3>
+      <h3>Alıştırmalar</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Akor arpeji (çıkıcı ↗)</h5>
@@ -405,10 +603,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>Akor türü + çevrim</h5>
           <p>İkisini birden belirle: Akor türüne ve çevrime istediğin sırayla dokun – ikisi de seçilince değerlendirilir. 3. çevrimde üçlü akor gibi imkânsız eşleşmeler kilitlidir; bir hatadan sonra doğru kısım seçili kalır.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Caz voicingleri</h5>
+          <p>Değişen dizilişlerde üçlüyü, yediliyi ve gerilim seslerini dinle ve akor türünü bul.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akorları çal</h5>
+          <p>Gösterilen akoru kendi klavyende veya ekrandaki klavyede çal; ileride çevrimler ve yedili akorlar da gelir.</p>
+        </div>
       </div>
 
-      <h3>Zorluk – akor türleri (5 seviye)</h3>
+      <h3>Zorluk – akor türleri</h3>
       <ul class="article-steps-list">
+        <li><strong>Giriş seviyesi – Majör veya minör:</strong> Yalnızca bu iki renk, parlak veya yumuşak. Eksik ve artık akorlar eklenmeden önce idealdir.</li>
         <li><strong>Seviye 1 – Temel üçlüler:</strong> Dört temel üçlü akor: majör (<code>maj</code>), minör (<code>m</code>), eksik (<code>dim</code>) ve artık (<code>aug</code>).</li>
         <li><strong>Seviye 2 – Yedililer &amp; sus:</strong> Askılı dörtlü (<code>sus4</code>), dominant yedili (<code>7</code>), majör yedili (<code>maj7</code>) ve minör yedili (<code>m7</code>) eklenir.</li>
         <li><strong>Seviye 3 – Genişletilmiş yedililer:</strong> <code>sus2</code>, yarı eksik (<code>m7♭5</code>), tam eksik yedili (<code>°7</code>) ve minör-majör yedili (<code>m(maj7)</code>) eklenir.</li>
@@ -416,7 +623,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Seviye 5 – Sınav tarzı, dört sesli:</strong> Majör, minör, artık, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> ile eklenmiş altılılı majör ve minör (<code>6</code>, <code>m6</code>) – kök durumda, G3 ile C6 arasında dar pozisyonda dört sesli.</li>
       </ul>
 
-      <h3>Zorluk – çevrimler (6 seviye)</h3>
+      <h3>Zorluk – çevrimler</h3>
       <ul class="article-steps-list">
         <li><strong>Seviye 1 – Majör üçlü akor (3):</strong> Kök durum (<code>Bas: 1</code>), 1. çevrim (<code>Bas: 3</code>) ve 2. çevrim (<code>Bas: 5</code>).</li>
         <li><strong>Seviye 2 – Majör &amp; minör (3):</strong> Parlak majör ve derin minör üçlü akorlarda üç konum karışık.</li>
@@ -426,7 +633,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Seviye 6 – Dört sesli, geniş pozisyon:</strong> Üst sesler bir oktavdan geniş yayılır – koro yazısındaki gibi.</li>
       </ul>
 
-      <h3>Zorluk – akor türü + çevrim (4 seviye)</h3>
+      <h3>Zorluk – akor türü + çevrim</h3>
       <ul class="article-steps-list">
         <li><strong>Seviye 1 – Üçlü akorlar:</strong> Kök durum, 1. veya 2. çevrimde majör, minör ve eksik.</li>
         <li><strong>Seviye 2 – Dört sesli üçlü akorlar:</strong> Aynı akorlar dar ve geniş pozisyonda.</li>
@@ -436,11 +643,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Çalışma ipuçları</h4>
-        <p><strong>Kök ses</strong> istediğin an akorun kökünü tekrarlar; bir hatadan sonra <strong>A/B karşılaştırma</strong> senin seçimini aynı kök üzerinde doğrudan doğru cevaptan önce çalar; çevrimlerde ise <strong>Bası dinle</strong> en pes notayı yalıtır. <strong>Döngü</strong>, <strong>Yalnızca Dinle</strong> ve 4 seviyeli <strong>Sınav</strong> modlarını da deneyebilirsin.</p>
+        <p><strong>Kök ses</strong> istediğin an akorun kökünü tekrarlar; bir hatadan sonra <strong>Senin seçimin</strong> ve <strong>Aranan</strong> iki akoru da aynı kök üzerinde çalar; çevrimlerde ise <strong>Bası dinle</strong> en pes notayı yalıtır. <strong>Döngü</strong>, <strong>Yalnızca Dinle</strong> ve <strong>Sınav</strong> modlarını da deneyebilirsin.</p>
       </div>
     `,
     uk: `
-      <h3>5 типів вправ</h3>
+      <h3>Вправи</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Акорди арпеджіо (вгору ↗)</h5>
@@ -462,10 +669,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>Тип акорду + обернення</h5>
           <p>Визнач обидва одночасно: торкнись типу акорду й обернення в будь-якому порядку – відповідь перевіряється, щойно обрано обидва. Неможливі пари, як-от тризвук у 3-му оберненні, заблоковано; після помилки правильна частина лишається вибраною.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Джазові войсінги</h5>
+          <p>Вслухайся в терцію, септиму й надбудови в різних розташуваннях і визнач тип акорду.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Грай акорди</h5>
+          <p>Зіграй указаний акорд на своїй клавіатурі або на екранній, згодом також з оберненнями та септакордами.</p>
+        </div>
       </div>
 
-      <h3>Складність типів акордів (5 рівнів)</h3>
+      <h3>Складність типів акордів</h3>
       <ul class="article-steps-list">
+        <li><strong>Вступний рівень — Мажор чи мінор:</strong> Лише ці дві барви, світла або м’яка. Ідеально, перш ніж додадуться зменшені та збільшені акорди.</li>
         <li><strong>Рівень 1 — Основні тризвуки:</strong> Чотири фундаменти: мажорний (<code>maj</code>), мінорний (<code>m</code>), зменшений (<code>dim</code>) і збільшений (<code>aug</code>).</li>
         <li><strong>Рівень 2 — Септакорди й Sus:</strong> Додаються затриманий <code>sus4</code>, домінантсептакорд (<code>7</code>), великий мажорний (<code>maj7</code>) і малий мінорний (<code>m7</code>).</li>
         <li><strong>Рівень 3 — Розширені септакорди:</strong> Додаються <code>sus2</code>, напівзменшений (<code>m7♭5</code>), зменшений (<code>°7</code>) і мінорно-великий (<code>m(maj7)</code>).</li>
@@ -473,7 +689,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Рівень 5 – Як на іспиті, чотириголосно:</strong> мажор, мінор, збільшений, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code>, а також мажор і мінор із доданою секстою (<code>6</code>, <code>m6</code>) – в основному виді, чотириголосно в тісному розташуванні між g і c³.</li>
       </ul>
 
-      <h3>Складність обернень (6 рівнів)</h3>
+      <h3>Складність обернень</h3>
       <ul class="article-steps-list">
         <li><strong>Рівень 1 — Мажорні тризвуки (3):</strong> Основний вид (<code>Бас: 1</code>), 1-ше обернення (<code>Бас: 3</code>) та 2-ге обернення (<code>Бас: 5</code>).</li>
         <li><strong>Рівень 2 — Мажор і мінор (3):</strong> Усі три положення у змішаному режимі для світлого мажору й теплого мінору.</li>
@@ -483,7 +699,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Рівень 6 – Чотириголосно, широке розташування:</strong> верхні голоси розставлені ширше за октаву – як у хоровому викладі.</li>
       </ul>
 
-      <h3>Складність «Тип акорду + обернення» (4 рівні)</h3>
+      <h3>Складність «Тип акорду + обернення»</h3>
       <ul class="article-steps-list">
         <li><strong>Рівень 1 – Тризвуки:</strong> мажор, мінор і зменшений в основному виді, 1-му або 2-му оберненні.</li>
         <li><strong>Рівень 2 – Тризвуки чотириголосно:</strong> ті самі акорди в тісному й широкому розташуванні.</li>
@@ -493,36 +709,45 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Поради для практики</h4>
-        <p>Кнопка <strong>Основний тон</strong> завжди програє приму акорду; після помилки <strong>Порівняння A/B</strong> грає твій варіант на тій самій основі перед правильною відповіддю, а в оберненнях <strong>Почути басову ноту</strong> ізолює найнижчий голос. Також доступні <strong>Повтор по колу</strong>, <strong>Лише слухати</strong> та 4-рівневий <strong>Іспит за категорією</strong>.</p>
+        <p>Кнопка <strong>Основний тон</strong> завжди програє приму акорду; після помилки <strong>Твій вибір</strong> і <strong>Шукане</strong> відтворюють обидва акорди на тій самій основі, а в оберненнях <strong>Почути басову ноту</strong> ізолює найнижчий голос. Також доступні <strong>Повтор по колу</strong>, <strong>Лише слухати</strong> та <strong>Іспит за категорією</strong>.</p>
       </div>
     `,
     ur: `
-      <h3>مشق کی 5 اقسام</h3>
+      <h3>مشقیں</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>کارڈ آرپیجیو (چڑھتا ↗)</h5>
-          <p>کارڈ کے سُر نیچے سے اوپر باری باری بجتے ہیں تاکہ ہر تھرڈ، ففتھ اور سیونتھ صاف سنائی دے — حل ہونے پر پورا کارڈ یکجا بجتا ہے۔</p>
+          <h5>کورڈ آرپیجیو (چڑھتا ↗)</h5>
+          <p>کورڈ کے سُر نیچے سے اوپر باری باری بجتے ہیں تاکہ ہر تھرڈ، ففتھ اور سیونتھ صاف سنائی دے — حل ہونے پر پورا کورڈ یکجا بجتا ہے۔</p>
         </div>
         <div class="k-compare-box is-lilac">
-          <h5>کارڈ آرپیجیو (اترتا ↘)</h5>
-          <p>کارڈ اوپر سے نیچے کھلتا ہے — یکطرفہ سننے کی عادت توڑنے کے لیے شاندار۔</p>
+          <h5>کورڈ آرپیجیو (اترتا ↘)</h5>
+          <p>کورڈ اوپر سے نیچے کھلتا ہے — یکطرفہ سننے کی عادت توڑنے کے لیے شاندار۔</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>کارڈز (بیک وقت)</h5>
-          <p>تین سے پانچ سُر ایک ساتھ ایک رنگ بن کر گونجتے ہیں۔ حل کے بعد کارڈ چڑھتے آرپیجیو میں ہر نوٹ (مثلاً <code>C4 · E4 · G4 · B4</code>) دکھاتا ہے۔</p>
+          <h5>کورڈز (بیک وقت)</h5>
+          <p>تین سے پانچ سُر ایک ساتھ ایک رنگ بن کر گونجتے ہیں۔ حل کے بعد کورڈ چڑھتے آرپیجیو میں ہر نوٹ (مثلاً <code>C4 · E4 · G4 · B4</code>) دکھاتا ہے۔</p>
         </div>
         <div class="k-compare-box is-sage">
-          <h5>کارڈ انورژنز (اُلٹاؤ)</h5>
+          <h5>کورڈ انورژنز (اُلٹاؤ)</h5>
           <p>پہچانیں سب سے نیچے باس میں کون سا سُر ہے: <code>Bass: 1</code> (بنیادی)، <code>Bass: 3</code> (1st اُلٹاؤ)، <code>Bass: 5</code> (2nd اُلٹاؤ) یا <code>Bass: 7</code> (3rd اُلٹاؤ)۔</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>کارڈ کی قسم + اُلٹاؤ</h5>
-          <p>دونوں ایک ساتھ پہچانیں: کارڈ کی قسم اور اُلٹاؤ کسی بھی ترتیب میں چنیں – دونوں چن لینے پر جواب جانچا جاتا ہے۔ ناممکن جوڑے، جیسے 3rd اُلٹاؤ میں ٹرائیڈ، بند ہیں؛ غلطی کے بعد درست حصہ چنا ہوا رہتا ہے۔</p>
+          <h5>کورڈ کی قسم + اُلٹاؤ</h5>
+          <p>دونوں ایک ساتھ پہچانیں: کورڈ کی قسم اور اُلٹاؤ کسی بھی ترتیب میں چنیں – دونوں چن لینے پر جواب جانچا جاتا ہے۔ ناممکن جوڑے، جیسے 3rd اُلٹاؤ میں ٹرائیڈ، بند ہیں؛ غلطی کے بعد درست حصہ چنا ہوا رہتا ہے۔</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>جاز وائسنگز</h5>
+          <p>بدلتی وائسنگز میں تھرڈ، سیونتھ اور اضافی سُر سنیں اور کورڈ کی قسم پہچانیں۔</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>کورڈز بجائیں</h5>
+          <p>دکھایا گیا کورڈ اپنے کی بورڈ یا اسکرین کے کی بورڈ پر بجائیں، بعد میں انورژنز اور سیونتھ کورڈز بھی۔</p>
         </div>
       </div>
 
-      <h3>کارڈ اقسام کی 5 سطحیں</h3>
+      <h3>کورڈ اقسام کی سطحیں</h3>
       <ul class="article-steps-list">
+        <li><strong>ابتدائی لیول – میجر یا مائنر:</strong> صرف یہ دو رنگ، روشن یا نرم۔ ڈِمنشڈ اور آگمینٹڈ شامل ہونے سے پہلے بہترین۔</li>
         <li><strong>لیول 1 – بنیادی ٹرائڈز:</strong> میجر (<code>maj</code>)، مائنر (<code>m</code>)، ڈِمنشڈ (<code>dim</code>) اور آگمینٹڈ (<code>aug</code>)۔</li>
         <li><strong>لیول 2 – 7th اور Sus:</strong> <code>sus4</code>، ڈومیننٹ <code>7</code>، <code>maj7</code> اور <code>m7</code> کا اضافہ۔</li>
         <li><strong>لیول 3 – توسیعی سیونتھ:</strong> <code>sus2</code>، ہاف ڈِمنشڈ (<code>m7♭5</code>)، فل ڈِمنشڈ (<code>°7</code>) اور <code>m(maj7)</code>۔</li>
@@ -530,31 +755,31 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>سطح 5 – امتحانی انداز، چار آوازی:</strong> میجر، مائنر، آگمینٹڈ، <code>7</code>، <code>maj7</code>، <code>m7</code>، <code>°7</code> اور جوڑی گئی سکستھ کے ساتھ میجر و مائنر (<code>6</code>، <code>m6</code>) – بنیادی حالت میں، G3 اور C6 کے درمیان قریبی ترتیب میں چار آوازی۔</li>
       </ul>
 
-      <h3>انورژنز کی 6 سطحیں</h3>
+      <h3>انورژنز کی سطحیں</h3>
       <ul class="article-steps-list">
         <li><strong>لیول 1 – میجر ٹرائڈ (3):</strong> بنیادی، پہلا اُلٹاؤ اور دوسرا اُلٹاؤ۔</li>
         <li><strong>لیول 2 – میجر اور مائنر (3):</strong> تینوں پوزیشنز میجر اور مائنر دونوں میں۔</li>
-        <li><strong>لیول 3 – سیونتھ کارڈز (4):</strong> چار سُری کارڈز میں باس پر ساتویں سُر (<code>Bass: 7</code>) سمیت تیسرا اُلٹاؤ۔</li>
+        <li><strong>لیول 3 – سیونتھ کورڈز (4):</strong> چار سُری کورڈز میں باس پر ساتویں سُر (<code>Bass: 7</code>) سمیت تیسرا اُلٹاؤ۔</li>
         <li><strong>سطح 4 – میجر، مائنر اور ڈِمنشڈ (3):</strong> اب ڈِمنشڈ ٹرائیڈ بھی۔ آگمینٹڈ جان بوجھ کر شامل نہیں: اس کے اُلٹاؤ بنیادی حالت والے دوسرے آگمینٹڈ ٹرائیڈز جیسے سنائی دیتے ہیں۔</li>
         <li><strong>سطح 5 – چار آوازی، قریبی ترتیب:</strong> باس کے ساتھ ایک آکٹیو کے اندر تین اوپری آوازیں؛ باس کا سُر دہرایا جاتا ہے۔</li>
         <li><strong>سطح 6 – چار آوازی، کھلی ترتیب:</strong> اوپری آوازیں ایک آکٹیو سے زیادہ پھیلی ہوتی ہیں – جیسے کورس کی تحریر میں۔</li>
       </ul>
 
-      <h3>کارڈ کی قسم + اُلٹاؤ کی 4 سطحیں</h3>
+      <h3>کورڈ کی قسم + اُلٹاؤ کی سطحیں</h3>
       <ul class="article-steps-list">
         <li><strong>سطح 1 – ٹرائیڈز:</strong> بنیادی حالت، 1st یا 2nd اُلٹاؤ میں میجر، مائنر اور ڈِمنشڈ۔</li>
-        <li><strong>سطح 2 – چار آوازی ٹرائیڈز:</strong> یہی کارڈز قریبی اور کھلی ترتیب میں۔</li>
-        <li><strong>سطح 3 – سیونتھ کارڈز:</strong> 3rd اُلٹاؤ سمیت <code>7</code>، <code>maj7</code>، <code>m7</code> اور <code>ø7</code>۔</li>
-        <li><strong>سطح 4 – ٹرائیڈز اور سیونتھ کارڈز:</strong> ساتوں کارڈ اقسام ملی جلی، قریبی اور کھلی ترتیب میں۔</li>
+        <li><strong>سطح 2 – چار آوازی ٹرائیڈز:</strong> یہی کورڈز قریبی اور کھلی ترتیب میں۔</li>
+        <li><strong>سطح 3 – سیونتھ کورڈز:</strong> 3rd اُلٹاؤ سمیت <code>7</code>، <code>maj7</code>، <code>m7</code> اور <code>ø7</code>۔</li>
+        <li><strong>سطح 4 – ٹرائیڈز اور سیونتھ کورڈز:</strong> ساتوں کورڈ اقسام ملی جلی، قریبی اور کھلی ترتیب میں۔</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>مشق کے مشورے</h4>
-        <p><strong>بنیادی سُر</strong> کارڈ کی جڑ بجاتا ہے؛ غلطی کے بعد <strong>A/B موازنہ</strong> دونوں کارڈز ایک ہی جڑ پر آمنے سامنے بجاتا ہے اور انورژن میں <strong>باس نوٹ سنیں</strong> سب سے نچلا سُر الگ سناتا ہے۔ <strong>لوپ</strong>، <strong>صرف سنیں</strong> اور 4 سطحی <strong>زمرہ امتحان</strong> بھی موجود ہیں۔</p>
+        <p><strong>بنیادی سُر</strong> کورڈ کی جڑ بجاتا ہے؛ غلطی کے بعد <strong>آپ کا انتخاب</strong> اور <strong>مطلوب</strong> دونوں کورڈز ایک ہی جڑ پر بجاتے ہیں اور انورژن میں <strong>باس نوٹ سنیں</strong> سب سے نچلا سُر الگ سناتا ہے۔ <strong>لوپ</strong>، <strong>صرف سنیں</strong> اور <strong>زمرہ امتحان</strong> بھی موجود ہیں۔</p>
       </div>
     `,
     ar: `
-      <h3>أنواع التمرين الخمسة</h3>
+      <h3>التمارين</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>أربيج تآلف (صاعد ↗)</h5>
@@ -576,10 +801,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <h5>نوع التآلف + الانقلاب</h5>
           <p>حدّد الأمرين معًا: اضغط نوع التآلف والانقلاب بأي ترتيب – تُقيَّم الإجابة بمجرد اختيار الاثنين. الأزواج المستحيلة مثل ثلاثي في الانقلاب الثالث مقفلة؛ وبعد الخطأ يبقى الجزء الصحيح مختارًا.</p>
         </div>
+        <div class="k-compare-box is-lilac">
+          <h5>توزيعات الجاز</h5>
+          <p>أنصت إلى الثالثة والسابعة والنغمات المضافة في توزيعات متغيرة وحدّد نوع التآلف.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>اعزف الكوردات</h5>
+          <p>اعزف التآلف المعروض على لوحة مفاتيحك أو على لوحة المفاتيح على الشاشة، ولاحقاً مع الانقلابات والتآلفات السباعية أيضاً.</p>
+        </div>
       </div>
 
-      <h3>صعوبة صفات التآلفات (5 مستويات)</h3>
+      <h3>صعوبة صفات التآلفات</h3>
       <ul class="article-steps-list">
+        <li><strong>المستوى التمهيدي – كبير أم صغير:</strong> هذان اللونان فقط، مشرق أو ناعم. مثالي قبل إضافة الناقص والزائد.</li>
         <li><strong>المستوى 1 – التآلفات الثلاثية الأساسية:</strong> التآلفات الثلاثية الأربعة الجوهرية: الكبير (<code>maj</code>)، الصغير (<code>m</code>)، الناقص (<code>dim</code>)، والزائد (<code>aug</code>).</li>
         <li><strong>المستوى 2 – السباعية والمعلّقة (Sus):</strong> يضيف المعلّق الرابع (<code>sus4</code>)، الدومينانت السباعي (<code>7</code>)، السابع الكبير (<code>maj7</code>)، والسابع الصغير (<code>m7</code>).</li>
         <li><strong>المستوى 3 – السباعية الموسّعة:</strong> يضيف <code>sus2</code>، نصف الناقص (<code>m7♭5</code>)، الناقص الكامل (<code>°7</code>)، والصغير ذو السابعة الكبيرة (<code>m(maj7)</code>).</li>
@@ -587,7 +821,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>المستوى 5 – بأسلوب الامتحان، رباعي الأصوات:</strong> كبير، صغير، زائد، <code>7</code>، <code>maj7</code>، <code>m7</code>، <code>°7</code> وكذلك الكبير والصغير مع السادسة المضافة (<code>6</code>، <code>m6</code>) – في الوضع الأساسي، بأربعة أصوات في الوضع الضيق بين G3 وC6.</li>
       </ul>
 
-      <h3>صعوبة الانقلابات (6 مستويات)</h3>
+      <h3>صعوبة الانقلابات</h3>
       <ul class="article-steps-list">
         <li><strong>المستوى 1 – التآلف الثلاثي الكبير (3):</strong> الوضع الأساسي (<code>الباس: 1</code>)، الانقلاب الأول (<code>الباس: 3</code>)، والانقلاب الثاني (<code>الباس: 5</code>).</li>
         <li><strong>المستوى 2 – الكبير والصغير (3):</strong> المواضع الثلاثة جميعها ممزوجة بين التآلفات الكبيرة المشرقة والصغيرة الدافئة.</li>
@@ -597,7 +831,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>المستوى 6 – رباعي الأصوات، الوضع الواسع:</strong> تتوزع الأصوات العليا على أكثر من أوكتاف – كما في الكتابة الكورالية.</li>
       </ul>
 
-      <h3>صعوبة نوع التآلف + الانقلاب (4 مستويات)</h3>
+      <h3>صعوبة نوع التآلف + الانقلاب</h3>
       <ul class="article-steps-list">
         <li><strong>المستوى 1 – الثلاثيات:</strong> الكبير والصغير والناقص في الوضع الأساسي أو الانقلاب الأول أو الثاني.</li>
         <li><strong>المستوى 2 – ثلاثيات رباعية الأصوات:</strong> التآلفات نفسها في الوضعين الضيق والواسع.</li>
@@ -607,7 +841,139 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>نصائح للتمرين</h4>
-        <p>يعيد <strong>أساس التآلف</strong> نغمة الجذر في أي وقت؛ وبعد الخطأ تشغّل <strong>المقارنة A/B</strong> اختيارك على الأساس نفسه قبل الإجابة الصحيحة مباشرة، وفي الانقلابات يعزل <strong>سماع نغمة الباس</strong> الصوت الأدنى بصفاء. يمكنك أيضاً تفعيل <strong>التكرار</strong> و<strong>الاستماع فقط</strong> و<strong>اختبار الفئة</strong> ذي المستويات الأربعة.</p>
+        <p>يعيد <strong>أساس التآلف</strong> نغمة الجذر في أي وقت؛ وبعد الخطأ يعزف <strong>اختيارك</strong> و<strong>المطلوب</strong> التآلفين على الأساس نفسه، وفي الانقلابات يعزل <strong>سماع نغمة الباس</strong> الصوت الأدنى بصفاء. يمكنك أيضاً تفعيل <strong>التكرار</strong> و<strong>الاستماع فقط</strong> و<strong>اختبار الفئة</strong>.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Övningarna</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Ackordarpeggio (uppåt ↗)</h5>
+          <p>Ackordets toner klingar en i taget nerifrån och upp. Då hör du terser, kvinter och septimor kristallklart. Efter en träff spelar appen hela ackordet kort som samklang.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Ackordarpeggio (nedåt ↘)</h5>
+          <p>Ackordet rullar uppifrån och ner. Perfekt för att säkert känna igen ackord även åt det ovana hållet. Efter lösningen klingar hela ackordet samtidigt.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Ackord (samtidigt)</h5>
+          <p>Tre till fem toner klingar samtidigt. Lyssna på helhetens karaktär. Efter rätt svar spelar ett arpeggio alla enskilda toner (t.ex. <code>C4 · E4 · G4 · B4</code>) tydligt.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Ackordomvändningar</h5>
+          <p>Känn igen vilken ackordton som ligger längst ner i basen: <code>Bas: 1</code> (grundläge), <code>Bas: 3</code> (1:a omvändningen), <code>Bas: 5</code> (2:a omvändningen) eller <code>Bas: 7</code> (3:e omvändningen). Bastonen håller sig alltid i ett mellanläge, så att du bedömer efter färg och inte efter absolut tonhöjd.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Ackordtyp + läge</h5>
+          <p>Bestäm båda på en gång: tryck på ackordtyp och läge i valfri ordning. Svaret räknas när du har valt båda. Omöjliga par som treklang + 3:e omvändningen är spärrade, och efter ett fel ligger den rätta delen kvar.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazzvoicings</h5>
+          <p>Hör ters, septima och färgtoner i olika lägen och bestäm ackordtypen.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Spela ackord</h5>
+          <p>Spela ackordet som visas på ditt keyboard eller på klaviaturen på skärmen, senare även med omvändningar och septimackord.</p>
+        </div>
+      </div>
+
+      <h3>Svårighetsnivåer: ackordtyper</h3>
+      <ul class="article-steps-list">
+        <li><strong>Start – dur eller moll:</strong> Bara de här två klangfärgerna, ljus eller mjuk. Perfekt innan förminskat och överstigande tillkommer.</li>
+        <li><strong>Nivå 1 – enkla treklanger:</strong> De fyra grundfärgerna dur (<code>maj</code>), moll (<code>m</code>), förminskad (<code>dim</code>) och överstigande (<code>aug</code>).</li>
+        <li><strong>Nivå 2 – septima &amp; sus:</strong> Dessutom kvartförhållning (<code>sus4</code>), dominantseptimackord (<code>7</code>), stort septimackord (<code>maj7</code>) och mollseptimackord (<code>m7</code>).</li>
+        <li><strong>Nivå 3 – utökade fyrklanger:</strong> Med <code>sus2</code>, halvförminskat (<code>m7♭5</code>), helförminskat (<code>°7</code>) och moll med stor septima (<code>m(maj7)</code>).</li>
+        <li><strong>Nivå 4 – jazz &amp; färgtoner:</strong> Alla 15 ackordtyper, ända till färgrika jazzspänningar som <code>maj9</code>, <code>7♭9</code> och <code>7♯9</code>.</li>
+        <li><strong>Nivå 5 – fyrstämmigt som i prov:</strong> Dur, moll, överstigande, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> samt dur och moll med stor sext (<code>6</code>, <code>m6</code>, sixte ajoutée), i grundläge, fyrstämmigt i sammanträngt läge mellan g och c³.</li>
+      </ul>
+
+      <h3>Svårighetsnivåer: ackordomvändningar</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – durtreklang (3):</strong> Grundläge (<code>Bas: 1</code>), sextackord / 1:a omvändningen (<code>Bas: 3</code>) och kvartsextackord / 2:a omvändningen (<code>Bas: 5</code>).</li>
+        <li><strong>Nivå 2 – dur &amp; moll (3):</strong> Alla tre lägena med både ljusa durtreklanger och mjuka molltreklanger.</li>
+        <li><strong>Nivå 3 – septimackord (4):</strong> Fyrstämmiga septimackord (<code>7</code>, <code>maj7</code>, <code>m7</code>), även 3:e omvändningen med septiman i basen (<code>Bas: 7</code>).</li>
+        <li><strong>Nivå 4 – dur, moll &amp; förminskad (3):</strong> Nu också den förminskade treklangen. Den överstigande saknas med flit: dess omvändningar låter som andra överstigande treklanger i grundläge.</li>
+        <li><strong>Nivå 5 – fyrstämmigt, sammanträngt läge:</strong> Bas plus tre överstämmor inom en oktav, med bastonen dubblerad.</li>
+        <li><strong>Nivå 6 – fyrstämmigt, spritt läge:</strong> Överstämmorna sträcker sig över mer än en oktav, som i en körsats.</li>
+      </ul>
+
+      <h3>Svårighetsnivåer: ackordtyp + läge</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – treklanger:</strong> Dur, moll och förminskad i grundläge, 1:a eller 2:a omvändningen.</li>
+        <li><strong>Nivå 2 – fyrstämmiga treklanger:</strong> Samma ackord i tätt och spritt läge.</li>
+        <li><strong>Nivå 3 – septimackord:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> och <code>ø7</code>, även 3:e omvändningen.</li>
+        <li><strong>Nivå 4 – tre- &amp; fyrklanger:</strong> Alla sju ackordtyperna blandade, i tätt och spritt läge.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tips för din övningsomgång</h4>
+        <p>Knappen <strong>Grundton</strong> spelar när som helst den aktuella uppgiftens grundton. Efter ett fel hör du med <strong>Ditt val</strong> och <strong>Rätt svar</strong> båda ackorden på samma bas, och vid omvändningar plockar <strong>Lyssna på bastonen</strong> dessutom fram den lägsta stämman. Använd också <strong>Slinga</strong>, <strong>Bara lyssna</strong> och <strong>kategoriprovet</strong>.</p>
+      </div>
+    `,
+    el: `
+      <h3>Οι ασκήσεις</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Αρπισμός συγχορδίας (ανιών ↗)</h5>
+          <p>Οι νότες της συγχορδίας ηχούν η μία μετά την άλλη από κάτω προς τα πάνω, ώστε να ακολουθείς καθαρά κάθε τρίτη, πέμπτη και εβδόμη. Μετά τη λύση ηχούν όλες μαζί ως γεμάτη συγχορδία.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Αρπισμός συγχορδίας (κατιών ↘)</h5>
+          <p>Η συγχορδία ξετυλίγεται από πάνω προς τα κάτω. Ιδανικό για να σπάσεις τη συνήθεια της μίας κατεύθυνσης. Μετά την απάντηση η πλήρης συγχορδία δείχνει την ενιαία αρμονία.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Συγχορδίες (ταυτόχρονες)</h5>
+          <p>Τρεις έως πέντε νότες ηχούν μαζί σαν ένα χρώμα. Πρόσεξε πόσο φωτεινό ή τεταμένο είναι. Μετά τη λύση ένας αρπισμός προς τα πάνω δείχνει κάθε νότα (π.χ. <code>Ντο4 · Μι4 · Σολ4 · Σι4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Αναστροφές συγχορδιών</h5>
+          <p>Βρες ποια νότα της συγχορδίας βρίσκεται στο μπάσο: <code>Μπάσο: 1</code> (ευθεία κατάσταση), <code>Μπάσο: 3</code> (1η αναστροφή), <code>Μπάσο: 5</code> (2η αναστροφή) ή <code>Μπάσο: 7</code> (3η αναστροφή). Η νότα του μπάσου μένει στη μεσαία περιοχή, ώστε να κρίνεις την ένταση της θέσης και όχι το ύψος.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Είδος συγχορδίας + αναστροφή</h5>
+          <p>Πες και τα δύο μαζί: πάτησε το είδος της συγχορδίας και την αναστροφή με όποια σειρά θέλεις. Ο έλεγχος γίνεται μόλις τα διαλέξεις και τα δύο. Αδύνατα ζευγάρια, όπως μια τρίφωνη σε 3η αναστροφή, είναι κλειδωμένα. Μετά από λάθος το σωστό μέρος μένει επιλεγμένο.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Voicings της τζαζ</h5>
+          <p>Πρόσεξε τρίτες, εβδόμες και tensions σε voicings που αλλάζουν και πες το είδος της συγχορδίας.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Παίξε συγχορδίες</h5>
+          <p>Παίξε τη συγχορδία που βλέπεις στο keyboard σου ή στα πλήκτρα της οθόνης, αργότερα και με αναστροφές και συγχορδίες με εβδόμη.</p>
+        </div>
+      </div>
+
+      <h3>Δυσκολία στο είδος συγχορδίας</h3>
+      <ul class="article-steps-list">
+        <li><strong>Αρχικό επίπεδο: μείζονα ή ελάσσονα:</strong> Μόνο αυτά τα δύο χρώματα, φωτεινό ή απαλό. Ιδανικό πριν μπουν η ελαττωμένη και η αυξημένη.</li>
+        <li><strong>Επίπεδο 1: Βασικές τρίφωνες:</strong> Οι τέσσερις βασικές τρίφωνες: μείζονα (<code>maj</code>), ελάσσονα (<code>m</code>), ελαττωμένη (<code>dim</code>) και αυξημένη (<code>aug</code>).</li>
+        <li><strong>Επίπεδο 2: Εβδόμες και sus:</strong> Προσθέτει συγχορδία με καθυστέρηση τετάρτης (<code>sus4</code>), δεσπόζουσα με εβδόμη (<code>7</code>), μείζονα με μεγάλη εβδόμη (<code>maj7</code>) και ελάσσονα με εβδόμη (<code>m7</code>).</li>
+        <li><strong>Επίπεδο 3: Περισσότερες συγχορδίες με εβδόμη:</strong> Προσθέτει <code>sus2</code>, ημιελαττωμένη (<code>m7♭5</code>), ελαττωμένη με εβδόμη (<code>°7</code>) και ελάσσονα με μεγάλη εβδόμη (<code>m(maj7)</code>).</li>
+        <li><strong>Επίπεδο 4: Τζαζ και tensions:</strong> Και τα 15 χρώματα συγχορδιών, με πλούσιες επεκτάσεις της τζαζ όπως <code>maj9</code>, <code>7♭9</code> και <code>7♯9</code>.</li>
+        <li><strong>Επίπεδο 5: Τετράφωνα όπως στις εξετάσεις:</strong> Μείζονα, ελάσσονα, αυξημένη, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> και μείζονα και ελάσσονα με πρόσθετη έκτη (<code>6</code>, <code>m6</code>). Ευθεία κατάσταση, τετράφωνη κλειστή θέση ανάμεσα σε Σολ3 και Ντο6.</li>
+      </ul>
+
+      <h3>Δυσκολία στις αναστροφές</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1: Μείζονα τρίφωνη (3):</strong> Ευθεία κατάσταση (<code>Μπάσο: 1</code>), 1η αναστροφή (<code>Μπάσο: 3</code>) και 2η αναστροφή (<code>Μπάσο: 5</code>).</li>
+        <li><strong>Επίπεδο 2: Μείζονα και ελάσσονα (3):</strong> Και οι τρεις θέσεις της τρίφωνης, ανάμεικτα σε φωτεινές μείζονες και ζεστές ελάσσονες συγχορδίες.</li>
+        <li><strong>Επίπεδο 3: Συγχορδίες με εβδόμη (4):</strong> Τετράφωνες συγχορδίες (<code>7</code>, <code>maj7</code>, <code>m7</code>) με την 3η αναστροφή, όπου η εβδόμη είναι στο μπάσο (<code>Μπάσο: 7</code>).</li>
+        <li><strong>Επίπεδο 4: Μείζονα, ελάσσονα και ελαττωμένη (3):</strong> Τώρα μαζί με την ελαττωμένη τρίφωνη. Η αυξημένη λείπει σκόπιμα: οι αναστροφές της ακούγονται σαν άλλες αυξημένες τρίφωνες σε ευθεία κατάσταση.</li>
+        <li><strong>Επίπεδο 5: Τετράφωνα, κλειστή θέση:</strong> Μπάσο και τρεις πάνω φωνές μέσα σε μία οκτάβα. Η νότα του μπάσου διπλασιάζεται.</li>
+        <li><strong>Επίπεδο 6: Τετράφωνα, ανοιχτή θέση:</strong> Οι πάνω φωνές απλώνονται σε περισσότερο από μία οκτάβα, όπως στη χορωδιακή γραφή.</li>
+      </ul>
+
+      <h3>Δυσκολία στο «Είδος συγχορδίας + αναστροφή»</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1: Τρίφωνες:</strong> Μείζονα, ελάσσονα και ελαττωμένη σε ευθεία κατάσταση, 1η ή 2η αναστροφή.</li>
+        <li><strong>Επίπεδο 2: Τρίφωνες για τέσσερις φωνές:</strong> Οι ίδιες συγχορδίες σε κλειστή και ανοιχτή θέση.</li>
+        <li><strong>Επίπεδο 3: Συγχορδίες με εβδόμη:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> και <code>ø7</code>, μαζί με την 3η αναστροφή.</li>
+        <li><strong>Επίπεδο 4: Τρίφωνες και συγχορδίες με εβδόμη:</strong> Και τα επτά είδη συγχορδιών ανάμεικτα, σε κλειστή και ανοιχτή θέση.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Συμβουλές εξάσκησης</h4>
+        <p>Η <strong>Θεμέλιος</strong> παίζει ξανά τη θεμέλιο όποτε θέλεις. Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τις δύο συγχορδίες πάνω στην ίδια θεμέλιο. Στις αναστροφές το <strong>Άκου τη νότα του μπάσου</strong> ξεχωρίζει καθαρά την πιο χαμηλή φωνή. Υπάρχουν επίσης η <strong>Συνεχής επανάληψη</strong>, το <strong>Μόνο ακρόαση</strong> και η <strong>εξέταση κατηγορίας</strong>.</p>
       </div>
     `
   })

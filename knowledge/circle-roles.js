@@ -155,4 +155,92 @@ registerCircle({
       "VI": "فوق المسيطرة",
       "VII": "تحت القرار"
     }
+  },
+  nl: {
+    "major": {
+      "I": "Tonica",
+      "ii": "Supertonica",
+      "iii": "Mediant",
+      "IV": "Subdom.",
+      "V": "Dominant",
+      "V7": "Dom. 7",
+      "vi": "Parallel min.",
+      "vii°": "Verm. leidtoon"
+    },
+    "minor": {
+      "i": "Mineur tonica",
+      "ii°": "Verminderd",
+      "III": "Parallel maj.",
+      "iv": "Mineur subdom.",
+      "v": "Nat. dom.",
+      "V7": "Harm. dom. 7",
+      "VI": "Submediant",
+      "VII": "Subtonica"
+    }
+  },
+  no: {
+    "major": {
+      "I": "Tonika",
+      "ii": "Supertonika",
+      "iii": "Mediant",
+      "IV": "Subdom.",
+      "V": "Dominant",
+      "V7": "Dom. 7",
+      "vi": "Parallellmoll",
+      "vii°": "Form. ledetone"
+    },
+    "minor": {
+      "i": "Molltonika",
+      "ii°": "Forminsket",
+      "III": "Parallell-dur",
+      "iv": "Mollsubdom.",
+      "v": "Nat. dom.",
+      "V7": "Harm. dom. 7",
+      "VI": "Submediant",
+      "VII": "Subtonika"
+    }
+  },
+  sv: {
+    "major": {
+      "I": "Tonika",
+      "ii": "Subd.-par.",
+      "iii": "Mediant",
+      "IV": "Subdominant",
+      "V": "Dominant",
+      "V7": "Dom. 7",
+      "vi": "Mollparallell",
+      "vii°": "Förm. ledton"
+    },
+    "minor": {
+      "i": "Molltonika",
+      "ii°": "Förminskad",
+      "III": "Durparallell",
+      "iv": "Mollsubdom.",
+      "v": "Nat. dom.",
+      "V7": "Harm. dom. 7",
+      "VI": "Submediant",
+      "VII": "Subtonika"
+    }
+  },
+  el: {
+    "major": {
+      "I": "Τονική",
+      "ii": "Επιτονική",
+      "iii": "Μέση",
+      "IV": "Υποδεσπόζουσα",
+      "V": "Δεσπόζουσα",
+      "V7": "Δεσπ. 7",
+      "vi": "Σχετική ελάσ.",
+      "vii°": "Ελατ. προσαγ."
+    },
+    "minor": {
+      "i": "Τονική (ελάσ.)",
+      "ii°": "Ελαττωμένη",
+      "III": "Σχετική μείζ.",
+      "iv": "Υποδεσπ. (ελάσ.)",
+      "v": "Φυσική δεσπ.",
+      "V7": "Αρμον. δεσπ. 7",
+      "VI": "Επιδεσπόζ.",
+      "VII": "Υποτονική"
+    }
   }}, "circleRoles");

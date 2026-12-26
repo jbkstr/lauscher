@@ -82,7 +82,7 @@ function syncExerciseLandscapeDock(view) {
     isSplit
     && !stageCard.classList.contains("is-sing-match")
     && !stageCard.classList.contains("is-soundstage")
-    && !dock.querySelector(":scope > .dictation-grid") // Referenz, Demo und Tasten brauchen dort jede Zeile
+    && !dock.querySelector(":scope > :is(.dictation-grid, .tab-symbols-grid)") // Referenz, Demo und Tasten brauchen dort jede Zeile
     && canFitMascotInTonicRow()
   );
   if (moveMascotToDock) {
@@ -155,8 +155,9 @@ function positionOpenModulePopovers() {
  * fitExerciseLayout() sonst zufällig eine Stufe zu stark verdichten würde. Die Transform wird nur für
  * die synchrone Messung per !important neutralisiert (kein Neuzeichnen, Animation läuft weiter).
  */
-function getStageCardOverflowPx(stageCard) {
+function getStageCardOverflowPx(stageCard, { mascotNeutralized = false } = {}) {
   if (!stageCard) return 0;
+  if (mascotNeutralized) return stageCard.scrollHeight - stageCard.clientHeight;
   const mascot = stageCard.querySelector(":scope > .stage-mascot");
   if (!mascot) return stageCard.scrollHeight - stageCard.clientHeight;
   // Transitions stehen in der Kaskade über !important – daher auch die Transition kurz abschalten
@@ -208,10 +209,25 @@ function fitExerciseLayout(reset = true) {
   // Schwebende Einstellungs-Popovers & Tutorial-Karte für die synchrone Messung ausblenden, damit sie
   // view.scrollHeight selbst auf sehr kleinen Bildschirmen nie verfälschen (kein Paint dazwischen).
   openFloatingPopovers.forEach(pop => { pop.style.display = "none"; });
+  // Auch die Tipp-Blase zählt nicht mit: Ihre unsichtbare Tippfläche ragt aus flachen Karten heraus. „fixed“ statt „none“,
+  // sonst begänne ihre Einblendung nach jeder Messung von vorn.
+  const hintBubbles = Array.from(card?.querySelectorAll(".modes-root-hint-bubble") || []);
+  hintBubbles.forEach(bubble => { bubble.style.position = "fixed"; });
+
+  const stageWrap = view.querySelector(".stage-wrapper");
+  const stageCard = stageWrap?.querySelector(".central-stage");
+  const stageMascot = stageCard?.querySelector(":scope > .stage-mascot") || null;
+  let savedMascotStyles = null;
+  if (stageMascot) {
+    // Einmalig für alle fit-Stufen neutralisieren statt bis zu 5× pro Durchlauf Reflows zu erzwingen
+    savedMascotStyles = ["transition", "transform"].map((prop) => [
+      prop, stageMascot.style.getPropertyValue(prop), stageMascot.style.getPropertyPriority(prop)
+    ]);
+    stageMascot.style.setProperty("transition", "none", "important");
+    stageMascot.style.setProperty("transform", "none", "important");
+  }
 
   try {
-    const stageWrap = view.querySelector(".stage-wrapper");
-    const stageCard = stageWrap?.querySelector(".central-stage");
     const dock = view.querySelector(".bottom-dock");
     const isLandscape = isExerciseLandscapeSplit(view);
     // Querformat-Doppelsystem blendet die Bühne per CSS aus – dann gilt keine Mindesthöhe für sie
@@ -231,7 +247,7 @@ function fitExerciseLayout(reset = true) {
         : (isLandscape && view.clientHeight <= 480 ? EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT : EXERCISE_MIN_STAGE_PX);
       return view.scrollHeight <= view.clientHeight + 1 &&
         (!stageWrap || isStageHidden() || stageWrap.clientHeight >= minStageH) &&
-        (!stageCard || getStageCardOverflowPx(stageCard) <= 2) &&
+        (!stageCard || getStageCardOverflowPx(stageCard, { mascotNeutralized: Boolean(stageMascot) }) <= 2) &&
         (!isLandscape || !dock || dock.scrollHeight <= dock.clientHeight + 2) &&
         (!isLandscape || !card || card.scrollHeight <= card.clientHeight + 2) &&
         grandStaffUnscaled();
@@ -285,7 +301,17 @@ function fitExerciseLayout(reset = true) {
     lastExerciseFitSnapshot = getExerciseFitSnapshot();
     lastExerciseFitViewSize = getExerciseFitViewSize();
   } finally {
+    if (stageMascot && savedMascotStyles) {
+      const restore = ([prop, value, prio]) => {
+        if (value) stageMascot.style.setProperty(prop, value, prio);
+        else stageMascot.style.removeProperty(prop);
+      };
+      restore(savedMascotStyles[1]);
+      void getComputedStyle(stageMascot).transform; // Stil festschreiben, damit die Rückkehr nicht animiert
+      restore(savedMascotStyles[0]);
+    }
     openFloatingPopovers.forEach(pop => { pop.style.display = ""; });
+    hintBubbles.forEach(bubble => { bubble.style.position = ""; });
     positionOpenModulePopovers();
   }
 }
@@ -475,6 +501,11 @@ function getAnswerButtonA11yText(btn) {
   return raw.replace(/\s+/g, " ").trim().slice(0, 80);
 }
 
+/** Kopfzeile nach einem Fehler, z. B. „Cis ist es nicht“ */
+function wrongAnswerText(answer) {
+  return tf("{answer} ist es nicht", "Not {answer}", { answer });
+}
+
 // Richtig/Falsch der Antwort-Kacheln: Ein Beobachter fängt alle Auswertungswege im Training zentral ab. In der Prüfung
 // markiert eine falsche Antwort auch die richtige Kachel, dort sagt showExamPostAnswerNextBar() Ergebnis und Lösung an.
 function initAnswerFeedbackAnnouncer() {
@@ -495,8 +526,8 @@ function initAnswerFeedbackAnnouncer() {
       }
       if (el.classList.contains("btn-wrong") && !/\bbtn-wrong\b/.test(had)) {
         announceForScreenReader(answer
-          ? tf("Leider falsch: {answer}", "Not quite: {answer}", { answer })
-          : tr("Leider falsch.", "Not quite."));
+          ? tf("Noch nicht: {answer}", "Not quite: {answer}", { answer })
+          : tr("Noch nicht ganz.", "Not quite."));
         return;
       }
     }
@@ -537,12 +568,12 @@ function getStreakMilestoneText(count) {
 
 let streakNoticeHideTimer = 0;
 
+/** Anzeige und Lob zur Serie, abschaltbar über „Fortschrittshinweise“. Gezählt wird immer (Erfolge, Klang). */
 function renderStageStreakUI() {
-  const isExerciseView = state?.currentView === "exercise";
-  const isExam = Boolean(state?.exam?.active);
+  const isShown = state?.currentView === "exercise" && !state?.exam?.active && isProgressHintsEnabled();
   const st = state?.streakState || { count: 0, activeNoticeMilestone: 0 };
-  const count = (isExerciseView && !isExam) ? (Number(st.count) || 0) : 0;
-  const milestone = (isExerciseView && !isExam) ? (Number(st.activeNoticeMilestone) || 0) : 0;
+  const count = isShown ? (Number(st.count) || 0) : 0;
+  const milestone = isShown ? (Number(st.activeNoticeMilestone) || 0) : 0;
 
   const pillEl = document.getElementById("stageStreakPill");
   if (pillEl) {
@@ -586,37 +617,17 @@ function renderStageStreakUI() {
   }
 }
 
-// Die Serie gilt je Übung und Stufe. Neue Übungen brauchen hier nichts, solange nur die Stufe zählt.
+// Die Serie gilt je Übung und Stufe. Sonderfälle (z. B. Kadenz-Position, Rhythmus-Lesemodus)
+// registriert jeder Modus selbst über den Hook „streakScope“ in registerExerciseMode().
 function getExerciseStreakScopeKey() {
   const s = state?.settings;
   if (!s) return "";
   const mode = String(s.mode || "cadence");
-  if (mode === "cadence" || mode === "cadence-minor") {
-    return `${mode}:${s.difficulty}:${s.cadencePos}`;
-  }
-  if (mode === "solfege") {
-    if (String(s.solfegeDifficulty) === "17") {
-      return `solfege:17:${s.solfegeCustomTonality}:${s.solfegeCustomKey}:${s.solfegeCustomRange}:${s.solfegeCustomOctave}`;
-    }
-    return `solfege:${s.solfegeDifficulty}`;
-  }
-  if (mode === "melody") {
-    return `melody:${s.melodyStyle}:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}`;
-  }
-  const level = getExerciseModeCurrentLevel(mode, s);
-  if (mode === "rhythm-tap") {
-    return `rhythm-tap:${level}:${s.rhythmTapReadMode ? "read" : "ear"}`;
-  }
   const registeredStreakScope = getExerciseModeHandler(mode, "streakScope");
   if (typeof registeredStreakScope === "function") {
     return registeredStreakScope(mode, s);
   }
-  if (mode === "interval-custom") {
-    return `interval-custom:${s.intervalCustomScale}:${s.intervalCustomPlayMode || "melodic"}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
-  }
-  if (mode === "interval-melodic" || mode === "interval-melodic-down") {
-    return `${mode}:${level}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
-  }
+  const level = getExerciseModeCurrentLevel(mode, s);
   return `${mode}:${level}`;
 }
 
@@ -840,7 +851,7 @@ function updateStageMascot(mood, options = null) {
 function isKeyboardAnswerExercise(ex = state.currentExercise) {
   const type = ex?.type;
   if (!type) return false;
-  return type === "solfege" || type === "melody" || (isNotationStaffMode(type) && !isNotationChordMode(type) && !isNotationIntervalMode(type) && !isNotationEntryMode(type) && !isNotationMelodyDictationMode(type));
+  return type === "solfege" || type === "melody" || Boolean(ex.isTabKeyboard) || (isNotationStaffMode(type) && !isNotationChordMode(type) && !isNotationIntervalMode(type) && !isNotationEntryMode(type) && !isNotationMelodyDictationMode(type));
 }
 
 /**
@@ -885,7 +896,7 @@ function setCentralStageMode(stageStateClass) {
   const exType = state.currentExercise?.type;
   if (isNotationSymbolsMode(exType)) {
     stage.className = `central-stage ${stageStateClass} is-notation is-notation-symbols`;
-  } else if (isNotationMode(exType)) {
+  } else if (isNotationMode(exType) || isTabMode(exType)) {
     stage.className = `central-stage ${stageStateClass} is-notation`;
   } else if (exType === "rhythm-tap") {
     stage.className = `central-stage ${stageStateClass} is-rhythm-tap`;
@@ -914,6 +925,15 @@ function resetCentralStage() {
   updateStageMascot("idle", { forceRotate: true });
   const ex = state.currentExercise;
   const mode = ex?.type;
+  if (isTabMode(mode)) {
+    if (mode === "tab-ear") renderTabEarStage(ex);
+    else if (mode === "tab-symbols") renderTabSymbolsStage(ex);
+    else if (mode === "tab-chords") renderTabChordsStage(ex);
+    else if (mode === "tab-place") renderTabPlaceStage(ex);
+    else if (mode === "tab-dictation") renderTabDictationStage(ex);
+    else renderTabReadStage(ex);
+    return;
+  }
   if (isPhraseListeningMode(mode)) {
     document.getElementById("stageSubtext").textContent = tr("Hören", "Listen");
     document.getElementById("stageMainText").textContent = phraseTopic(ex);
@@ -944,6 +964,9 @@ function resetCentralStage() {
   }
   if (ex?.isRhythmEntry) return renderRhythmEntryStage(ex);
   if (ex?.isMelodyDictation) return renderMelodyDictationStage(ex);
+  if (ex?.isTwoVoiceDictation) return renderTwoVoiceStage(ex);
+  if (ex?.isCadenceDictation) return renderCadenceDictationStage(ex);
+  if (mode === "voice-listening") return renderVoiceListeningStage(ex);
   if (ex?.isNotationEntry) return renderNotationBuildStage(ex);
   if (ex?.isIntervalReading) {
     document.getElementById("centralStageCard").classList.add("has-interval-question");
@@ -991,8 +1014,10 @@ function resetCentralStage() {
     : tr("Bereit", "Ready");
   document.getElementById("stageFunctionText").textContent =
     mode === "rhythm-tap"
-      ? tr("Starte unten die Runde und klopfe danach im Takt mit!", "Press Play below and tap along in time!")
-      : tr("Drücke unten auf Abspielen", "Press Play below to listen");
+      ? tr("Klopfe den Rhythmus. Alle Schläge müssen sitzen.", "Tap the rhythm. Every beat has to be in place.")
+      : mode === JAZZ_VOICINGS
+        ? jazzListeningTip(ex.level)
+        : tr("Drücke unten auf Abspielen", "Press Play below to listen");
   renderStageStreakUI();
   if (typeof syncExerciseTutorialStageUI === "function") {
     syncExerciseTutorialStageUI(ex);
@@ -1027,7 +1052,7 @@ function getPersonalizedCorrectStageSubtext(fallbackText) {
   const idx = correctStagePersonalizeCounter++;
   if (!name || state.exam?.active || (idx % 2 !== 0)) return fallbackText;
   const item = NAMED_CORRECT_STAGE_SUBTEXTS[Math.floor(idx / 2) % NAMED_CORRECT_STAGE_SUBTEXTS.length];
-  return tf(item.de, item.en, { name: name.toUpperCase() });
+  return tf(item.de, item.en, { name: toAppUpperCase(name) });
 }
 
 function getPersonalizedWrongStageMainText(fallbackText) {
@@ -1064,11 +1089,15 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             fr: "{name}, tends surtout l’oreille aux tierces entre les notes — quelle couleur d’accord était-ce ?",
             es: "{name}, presta especial atención a las terceras entre las notas: ¿qué color de acorde era?",
             it: "{name}, fai attenzione soprattutto alle terze tra le note: che colore di accordo era?",
+            nl: "{name}, let vooral op de tertsen tussen de tonen — welke akkoordkleur was het?",
+            no: "{name}, lytt særlig til tersene mellom tonene – hvilken akkordfarge var det?",
             pl: "{name}, wsłuchaj się przede wszystkim w tercje między dźwiękami — jaka to barwa akordu?",
             tr: "{name}, özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "{name}, дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",
-            ur: "{name}، سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کارڈ تھا؟",
-            ar: "{name}، انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟"
+            ur: "{name}، سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کورڈ تھا؟",
+            ar: "{name}، انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
+            sv: "{name}, lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?",
+            el: "{name}, πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;"
           }
         )
       : tr(
@@ -1077,12 +1106,15 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
           {
             fr: "Tends surtout l’oreille aux tierces entre les notes — quelle couleur d’accord était-ce ?",
             es: "Presta especial atención a las terceras entre las notas: ¿qué color de acorde era?",
-            it: "Fai attenzione soprattutto alle terze tra le note: che colore di accordo era?",
+            it: "Fai attenzione soprattutto alle terze tra le note: che colore di accordo era?", nl: "Let vooral op de tertsen tussen de tonen – welke akkoordkleur was het?",
+            no: "Lytt særlig til tersene mellom tonene – hvilken akkordfarge var det?",
             pl: "Wsłuchaj się przede wszystkim w tercje między dźwiękami — jaka to barwa akordu?",
             tr: "Özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "Дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",
-            ur: "سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کارڈ تھا؟",
-            ar: "انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟"
+            ur: "سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کورڈ تھا؟",
+            ar: "انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
+            sv: "Lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?",
+            el: "Πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;"
           }
         );
   }
@@ -1196,6 +1228,30 @@ function completePromptPlayback(ex = state.currentExercise) {
     if (shouldRunHumPause(ex)) startHumPause(ex);
     else showAwaitingAnswerStage(ex);
   }
+}
+
+// ---------- TRANSPARENZ REDUZIEREN (GLAS-KAPSEL UNTEN) ----------
+// Eigener Schalter, weil Safari „Transparenz reduzieren“ des Systems nicht an Webseiten weitergibt
+// (prefers-reduced-transparency fehlt dort). <html data-transparency="reduced"> macht die Kapsel deckend.
+function syncTransparencyControls() {
+  const reduced = state?.profile?.reduceTransparency === true;
+  if (reduced) document.documentElement.setAttribute("data-transparency", "reduced");
+  else document.documentElement.removeAttribute("data-transparency");
+  document.querySelectorAll("[data-transparency-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(reduced));
+  });
+}
+
+function initTransparencyControls() {
+  document.querySelectorAll("[data-transparency-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!state.profile) state.profile = createDefaultProfile();
+      state.profile.reduceTransparency = state.profile.reduceTransparency !== true;
+      saveUserProfile(state.profile);
+      syncTransparencyControls();
+    });
+  });
+  syncTransparencyControls();
 }
 
 // ---------- LAUSCHEBÄR-STICKER AUF DER ÜBUNGSBÜHNE ----------

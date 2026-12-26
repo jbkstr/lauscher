@@ -267,7 +267,7 @@ function renderJazzProgression({ ex }) {
   document.getElementById("targetBarBadge").textContent = tf("{n} Akkorde", "{n} chords", { n: ex.degrees.length });
   document.getElementById("moduleKeyBtn").classList.toggle("hidden", Boolean(ex.isTutorialDemo));
   document.getElementById("inputPromptText").textContent = resolved ? tr("Lösung", "Solution")
-    : wrong ? tf("Korrigiere Akkord {n}", "Correct chord {n}", { n: pos + 1 })
+    : wrong ? tf("Korrigiere Akkord {n}", "Check chord {n}", { n: pos + 1 })
     : tf("Welcher Akkord an Stelle {n}?", "Which chord at position {n}?", { n: pos + 1 });
   document.getElementById("tonicRefRow").classList.remove("hidden");
   const tonic = document.getElementById("tonicRefBtn");
@@ -287,10 +287,12 @@ function renderJazzProgression({ ex }) {
     ${ex.degrees.map((d, i) => {
       const shown = resolved ? d : ex.draft[i];
       const error = ex.errors.includes(i);
+      const value = shown ? jazzProgressionLabel(ex, shown) : "?";
       return `<button type="button" class="cd-pos-card${pos === i ? " is-selected" : ""}${error ? " is-wrong" : ""}"
-        data-jazz-pos="${i}" aria-pressed="${pos === i}" aria-invalid="${error}" ${!resolved && i >= ex.fields ? "disabled" : ""}>
+        data-jazz-pos="${i}" aria-pressed="${pos === i}" aria-invalid="${error}"
+        aria-label="${escapeHtml(formatEntryStatusLabel(`${i + 1}: ${value}`, error ? "wrong" : ""))}" ${!resolved && i >= ex.fields ? "disabled" : ""}>
         <span class="cd-pos-num">${i + 1}${error ? " ×" : ""}</span>
-        <span class="cd-pos-sym">${shown ? escapeHtml(jazzProgressionLabel(ex, shown)) : "?"}</span>
+        <span class="cd-pos-sym">${escapeHtml(value)}</span>
       </button>`;
     }).join("")}</div>`;
   grid.querySelectorAll("[data-jazz-pos]").forEach(btn => btn.addEventListener("click", () => {
@@ -300,7 +302,7 @@ function renderJazzProgression({ ex }) {
   if (ex.isTutorialDemo) return;
   setCentralStageMode(ex.mixWarning || wrong ? "stage-wrong" : ex.isSolved ? "stage-playing" : "stage-idle");
   updateStageMascot(ex.isSolved ? "happy" : wrong ? "thinking" : "idle");
-  document.getElementById("stageSubtext").textContent = resolved ? ex.keyName : tr("Tonika + Folge", "Tonic + progression");
+  document.getElementById("stageSubtext").textContent = resolved ? ex.keyName : wrong ? tr("NOCH NICHT GANZ", "NOT QUITE") : tr("Tonika + Folge", "Tonic + progression");
   document.getElementById("stageMainText").textContent = ex.mixWarning || (ex.isSolved
     ? tr("Akkordfolge richtig!", "Progression correct!")
     : resolved ? tr("Übersprungen", "Skipped") : jazzProgressionLevelLabel(ex.level));
@@ -350,7 +352,7 @@ function renderJazzProgressionControls({ ex, btnGrid }) {
     btn.addEventListener("click", () => playJazzProgression(ex, btn.dataset.jazzPlay)));
   btnGrid.querySelectorAll("[data-jazz-example]").forEach(btn =>
     btn.addEventListener("click", () => playJazzProgression(ex, "example", btn.dataset.jazzExample)));
-  btnGrid.querySelector("[data-jazz-mixer]")?.addEventListener("click", () => document.getElementById("openMixerBtn").click());
+  btnGrid.querySelector("[data-jazz-mixer]")?.addEventListener("click", () => openMixerModal());
   btnGrid.querySelector("[data-jazz-guide]")?.addEventListener("click", () => openKnowledgeArticle("art-jazz-progressions", { returnView: "exercise" }));
   btnGrid.querySelector("[data-entry-check]").addEventListener("click", e => {
     if (e.detail > 1) return;
@@ -405,7 +407,7 @@ registerExerciseMode(JAZZ_PROGRESSIONS, {
         tr("Wähle ein Feld und höre den Akkord einzeln.", "Select a field to replay its chord."),
         tr("Wechsle zwischen Stufen und Akkordnamen. Deine Eingaben bleiben erhalten.", "Switch between degrees and chord names without losing your entries.")
       ],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: () => ({ ...buildJazzProgression(1, "C", false, "major-two"), isTutorialDemo: true }),
     guided: {

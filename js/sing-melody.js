@@ -92,10 +92,6 @@ function getSingMelodyLevelDesc(level) {
   return descs[lvl] || descs[1];
 }
 
-function formatSingMelodyNoteLabel(midi, preferFlat, isRaisedLeading = false) {
-  return midiToGermanNote(midi, isRaisedLeading ? false : preferFlat);
-}
-
 /**
  * Erzeugt eine musikalische, gut singbare Stufenfolge ohne unmittelbare Tonwiederholungen.
  * Gibt Indizes 0..scaleMaxIdx in der gewählten Skala zurück.
@@ -205,10 +201,8 @@ function generateSingMelodyExercise() {
     : { keyCode: "C", keyName: tonality === "minor" ? tr("c-Moll", "C Minor") : tr("C-Dur", "C Major"), preferFlat: false };
 
   const targetMidis = degreeIndices.map(i => tonicMidi + scale[i]);
-  const targetLabels = degreeIndices.map((degIdx, pos) => {
-    const isRaisedLeading = scaleKind === "harmonicMinor" && degIdx === 6;
-    return formatSingMelodyNoteLabel(targetMidis[pos], keyInfo.preferFlat, isRaisedLeading);
-  });
+  const targetLabels = degreeIndices.map((degIdx, pos) =>
+    getKeyNoteName({ keyCode: keyInfo.keyCode, tonality }, targetMidis[pos], degIdx, true));
 
   state.currentKey = keyInfo.keyCode;
 
@@ -259,8 +253,6 @@ function makeSingPhrase(type, lvl, levelLabel, tonicMidi, scaleKind, keyInfo, ta
       targetMidi: targetMidis[targetMidis.length - 1],
       targetMidis,
       targetLabels,
-      refPreferFlat: keyInfo.preferFlat,
-      targetPreferFlat: keyInfo.preferFlat,
       allowImmediateRepeats: false,
       taskMain: countLabel,
       taskLabel: levelLabel
@@ -313,7 +305,7 @@ function formatSingSequenceFeedback(ex, res) {
       ? tf("Alle {n} Zieltöne waren da, plus 1 zusätzlicher Ton – sing nur die {n} Töne.", "All {n} target notes were there, plus 1 extra note — sing only the {n} notes.", { n: total })
       : tf("Alle {n} Zieltöne waren da, plus {k} zusätzliche Töne – sing nur die {n} Töne.", "All {n} target notes were there, plus {k} extra notes — sing only the {n} notes.", { n: total, k: res.majorExtraCount });
     return {
-      sub: tr("FAST!", "ALMOST!"),
+      sub: tr("NOCH NICHT GANZ", "NOT QUITE"),
       main,
       desc,
       announce: `${main}. ${desc}`
@@ -339,7 +331,7 @@ function formatSingSequenceFeedback(ex, res) {
   }
   const allClose = res.status === "partial" && hits >= Math.max(1, total - 1);
   return {
-    sub: allClose ? tr("FAST!", "ALMOST!") : tr("NOCHMAL PROBIEREN", "TRY AGAIN"),
+    sub: allClose ? tr("NOCH NICHT GANZ", "NOT QUITE") : tr("NOCH NICHT GANZ", "NOT QUITE"),
     main: ex.singTask?.promptKind === "start-note" ? tf("{hits}/{total} getroffen", "{hits}/{total} correct", { hits, total }) : countHeadline,
     desc: detail,
     announce: `${countHeadline}. ${detail}`
@@ -385,7 +377,7 @@ function buildCuratedSingMelodyDemoExercise() {
   const keyInfo = typeof getWarmupKeyNameFromMidi === "function"
     ? getWarmupKeyNameFromMidi(baseMidi, "major")
     : { keyCode: "C", keyName: tr("C-Dur", "C Major"), preferFlat: false };
-  const targetLabels = targetMidis.map(m => formatSingMelodyNoteLabel(m, keyInfo.preferFlat));
+  const targetLabels = targetMidis.map((m, degIdx) => getKeyNoteName({ keyCode: keyInfo.keyCode, tonality: "major" }, m, degIdx, true));
   const bars = targetMidis.map((midi, idx) => ({
     symbol: targetLabels[idx],
     label: tf("Ton {n}", "Note {n}", { n: idx + 1 }),
@@ -427,8 +419,6 @@ function buildCuratedSingMelodyDemoExercise() {
       targetMidi: targetMidis[2],
       targetMidis,
       targetLabels,
-      refPreferFlat: keyInfo.preferFlat,
-      targetPreferFlat: keyInfo.preferFlat,
       allowImmediateRepeats: false,
       taskMain: tf("{n} Töne", "{n} Notes", { n: 3 }),
       taskLabel: getSingMelodyLevelLabel(1)
@@ -523,8 +513,8 @@ const SING_MELODY_TUTORIAL_RECIPE = {
     ),
     actTitle: () => tr("Jetzt du – sing alle 3 Töne!", "Your turn — sing all 3 notes!"),
     actText: () => tr(
-      "Tippe aufs Mikrofon-Pad, sing die 3 Töne nacheinander in die grünen Bänder und tippe am Ende nochmal aufs Pad – oder geh ohne Mikro weiter.",
-      "Tap the mic pad, sing all 3 notes into the green bands, and tap the pad when done — or continue without a mic."
+      "Tippe aufs Mikrofon-Pad, sing die 3 Töne nacheinander in die Zielbänder und tippe am Ende nochmal aufs Pad – oder geh ohne Mikro weiter.",
+      "Tap the mic pad, sing all 3 notes into the target bands, and tap the pad when done — or continue without a mic."
     ),
     doneTitle: () => tr("Proberunde geschafft ✓", "Practice run complete ✓"),
     doneText: () => tr(
@@ -535,7 +525,7 @@ const SING_MELODY_TUTORIAL_RECIPE = {
   scaffold: {
     anchorText: () => tr("Erst zuhören, dann jeden Ton kurz halten – am Ende aufs Pad tippen oder kurz pausieren.", "Listen first, hold each note briefly — tap the pad or pause briefly when done."),
     compareAction: {
-      label: () => tr("Startton", "Start note"),
+      label: () => tr("Startton", "Starting Note"),
       onClick: (ex) => {
         if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
         if (Number.isFinite(ex?.singTask?.refMidi) && audioEngine?.isInitialized) {

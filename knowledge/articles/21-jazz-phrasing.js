@@ -11,11 +11,15 @@ registerArticle({
     "fr": "Phrasé jazz et swing",
     "es": "Fraseo de jazz y swing",
     "it": "Fraseggio jazz e swing",
+    "nl": "Jazzfrasering en swing",
+    "no": "Jazzfrasering og swing",
     "pl": "Frazowanie jazzowe i swing",
     "tr": "Caz cümleleme ve swing",
     "uk": "Джазове фразування та свінг",
     "ur": "جاز فریزنگ اور سوئنگ",
-    "ar": "صياغة الجاز والسوينغ"
+    "ar": "صياغة الجاز والسوينغ",
+    sv: "Jazzfrasering och swing",
+    el: "Φρασεολογία της τζαζ και swing"
   }),
   subtitle: text({
     "de": "Akkordtöne, Annäherungen, Synkopen und gerade vs. geswingte Achtel",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Notes d’accord, approches chromatiques, syncopes et croches binaires vs swing",
     "es": "Notas del acorde, aproximaciones cromáticas, síncopas y corcheas rectas frente a swing",
     "it": "Note dell’accordo, approcci cromatici, sincopi e crome dritte vs swing",
+    "nl": "Akkoordtonen, chromatische naderingen, syncopen en rechte vs. geswingde achtsten",
+    "no": "Akkordtoner, tilnærmingstoner, synkoper og rette vs. swing-åttendedeler",
     "pl": "Dźwięki akordu, podejścia chromatyczne, synkopy oraz ósemki równe i swingowe",
     "tr": "Akor sesleri, kromatik yaklaşımlar, senkop ve düz ile swing sekizlikler",
     "uk": "Акордові звуки, хроматичні підходи, синкопи та рівні й свінгові восьмі",
     "ur": "کورڈ کے سُر، کرومیٹک اپروچ، سنکوپیشن اور سیدھی بمقابلہ سوئنگ آٹھویں نوٹس",
-    "ar": "نغمات الكورد، الاقتراب الكروماتي، التسنكُب، والثمانيات المستقيمة مقابل السوينغ"
+    "ar": "نغمات الكورد، الاقتراب الكروماتي، التسنكُب، والثمانيات المستقيمة مقابل السوينغ",
+    sv: "Ackordtoner, kromatiska ledtoner, synkoper och raka eller swingade åttondelar",
+    el: "Νότες της συγχορδίας, χρωματικές προσεγγίσεις, συγκοπές και ίσια ή swing όγδοα"
   }),
   tag: text({
     "de": "Jazz & Melodie",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Jazz & mélodie",
     "es": "Jazz y melodía",
     "it": "Jazz e melodia",
+    "nl": "Jazz & melodie",
+    "no": "Jazz & melodi",
     "pl": "Jazz i melodia",
     "tr": "Caz ve melodi",
     "uk": "Джаз і мелодія",
     "ur": "جاز اور دھن",
-    "ar": "الجاز واللحن"
+    "ar": "الجاز واللحن",
+    sv: "Jazz & melodi",
+    el: "Τζαζ και μελωδία"
   }),
   render: articleBody(html({
     de: `
@@ -74,10 +86,10 @@ registerArticle({
           <p>Lock onto the starting note first, then notice which chord tone the phrase settles on.</p>
         </div>
         <h3>Chromatic approach tones and syncopation</h3>
-        <p>To lead into a target tone with extra pull, players often place a non-diatonic half-step right before it — such as F♯ leading to G, or E♭ leading to E. At the same time, jazz lines love placing accents on off-beats (“and” subdivisions) and tying them across the next beat. These syncopations give the melody forward momentum.</p>
+        <p>To lead into a target tone with extra pull, players often place a non-diatonic note a semitone away right before it — such as F♯ leading to G, or E♭ leading to E. At the same time, jazz lines love placing accents on off-beats (“and” subdivisions) and tying them across the next beat. These syncopations give the melody forward momentum.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Syncopation and chromatic approach</button>
         <h3>Phrasing over ii–V–I</h3>
-        <p>Across Dm7 – G7 – Cmaj7, guide tones connect by half-step: F (the seventh of G7) resolves smoothly down to E (the third of Cmaj7). Tracking the chord changes while taking dictation makes those target notes much easier to hear.</p>
+        <p>Across Dm7 – G7 – Cmaj7, guide tones connect by semitone: F (the seventh of G7) resolves smoothly down to E (the third of Cmaj7). Tracking the chord changes while taking dictation makes those target notes much easier to hear.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Straight phrase over ii–V–I</button>
         <h3>Straight vs. swung eighths — same notation, different feel</h3>
         <p>In jazz notation, swung eighth notes are almost always written as regular straight eighths. The characteristic long–short feel happens in performance within each beat, while rests, ties, barlines and the harmonic accompaniment stay metrically steady.</p>
@@ -155,6 +167,52 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Stessa frase: swing</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Solo melodia swing</button>
           <p><strong>Nota pratica:</strong> il rapporto 2:1 usato qui (come una terzina di semiminima e croma) è una variante didattica semplificata. Nel jazz reale lo swing non è mai una griglia rigida: cambia con tempo, stile ed espressività. Nel dettato scrivi comunque sempre le stesse crome.</p>
+        </div>
+      </div>`,
+    nl: `
+      <div class="article-body">
+        <h2>Akkoordtonen en doeltonen</h2>
+        <p class="article-lead">Een jazzmelodie zwerft zelden willekeurig door de toonladder. Ze richt zich op hoorbare ankerpunten in het akkoord – vooral de terts en de septiem. Wanneer een motief over Cmaj7 landt op de grote septiem B, hoor je meteen die onmiskenbare jazzklank.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Motief over Cmaj7 (doeltoon B)</button>
+          <p>Richt je bij het luisteren eerst op de eerste noot en let erop op welke akkoordtoon de frase rust.</p>
+        </div>
+        <h3>Chromatische benaderingstonen en syncopen</h3>
+        <p>Om een doeltoon met extra spanning te bereiken, wordt er vaak een laddervreemde noot een halve toon ernaast vlak voor geplaatst – bijvoorbeeld Fis naar G, of Es naar E. Tegelijkertijd leggen jazzfrasen graag accenten op lichte maatdelen (“en”-tellen) en binden ze die over de volgende tel heen. Zulke syncopen geven de melodie voorwaartse stuwkracht.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Syncope en chromatische benadering</button>
+        <h3>Frasering over ii–V–I</h3>
+        <p>In de verbinding Dm7 – G7 – Cmaj7 sluiten de leidtonen met een halve toon op elkaar aan: F (de septiem van G7) lost soepel op naar E (de terts van Cmaj7). Als je tijdens het dictee de akkoordwisselingen volgt, zijn die doeltonen veel makkelijker te horen.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Rechte frase over ii–V–I</button>
+        <h3>Rechte vs. geswingde achtsten — zelfde notatie, ander gevoel</h3>
+        <p>In jazznotatie worden geswingde achtste noten bijna altijd genoteerd als gewone, rechte achtsten. Het kenmerkende lang–kort-gevoel ontstaat tijdens het spelen binnen elke tel, terwijl rusten, overbindingen, maatstrepen en de harmonische begeleiding strak in de maat blijven.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Dezelfde frase: recht</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Dezelfde frase: swing</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Geswingde melodie alleen</button>
+          <p><strong>Praktijktip:</strong> De hier gebruikte verhouding 2:1 (zoals een triool van een kwartnoot en een achtste) is een vereenvoudigd oefenmodel voor gehoortraining. In echte jazz is swing nooit een star raster — afhankelijk van tempo, stijl en frasering kan het lichter, dieper of rechter aanvoelen. Bij een dictee noteer je in beide gevallen precies dezelfde achtste noten.</p>
+        </div>
+      </div>`,
+    no: `
+      <div class="article-body">
+        <h2>Akkordtoner og måltoner</h2>
+        <p class="article-lead">En jazzmelodi vandrer sjelden planløst gjennom skalaen. Den styrer mot hørbare ankerpunkter i akkorden – fremfor alt ters og septim. Når et motiv over Cmaj7 lander på den store septimen H, hører du umiddelbart den typiske jazzfargen.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Motiv over Cmaj7 (måltone H)</button>
+          <p>Start med å lytte til den første tonen og sjekk hvilken akkordtone frasen hviler på.</p>
+        </div>
+        <h3>Kromatiske tilnærmingstoner og synkoper</h3>
+        <p>For å nå en måltone på en mer spennende måte skyver man ofte inn en skalafremmed tone én halvtone under eller over rett før den – for eksempel Fiss før G eller Ess før E. Samtidig liker jazzfraser å legge aksenter på lette taktdeler («og»-tellinger) og binde dem over til neste slag. Slike synkoper gir linjen fremdrift.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkope og kromatisk tilnærming</button>
+        <h3>Frasering over ii–V–I</h3>
+        <p>I forbindelsen Dm7 – G7 – Cmaj7 skifter guide tones i halvtonetrinn: F-en (septimen i G7) faller direkte ned på E-en (tersen i Cmaj7). Hvis du følger akkordene først under diktat, gir mange måltoner seg nesten av seg selv.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Rett frase over ii–V–I</button>
+        <h3>Rette åttendedeler vs. swing – samme notasjon, annet spill</h3>
+        <p>I jazz blir swing-åttendedeler nesten alltid notert som vanlige, rette åttendedeler. Først når man spiller, oppstår den typiske lang–kort-følelsen innenfor samme slag. Pauser, bindebuer, taktstreker og akkompagnementet beholder samtidig sin faste metriske plass.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Samme frase: rett</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Samme frase: swing</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Swing-melodi alene</button>
+          <p><strong>Viktig for praksis:</strong> 2:1-forholdet som brukes her (som en triol av fjerdedel og åttendedel) er en forenklet øvingsvariant for hørelære. I ekte jazzmusikk er swing aldri et stivt rutenett – avhengig av tempo, stil og uttrykk blir den lettere, mer avslappet eller skarpere. I diktat noterer du uansett de samme skrevne åttendedelene.</p>
         </div>
       </div>`,
     pl: `
@@ -270,6 +328,52 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ العبارة نفسها: سوينغ</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ لحن السوينغ وحده</button>
           <p><strong>ملاحظة عملية:</strong> النسبة 2:1 المستخدمة هنا (مثل ثلاثية من سوداء وذات سن) هي صيغة تدريبية مبسّطة لتدريب الأذن. في موسيقى الجاز الحية ليس السوينغ قالبًا جامدًا؛ إذ يختلف باختلاف السرعة والأسلوب والتعبير. وفي الإملاء تكتب الثمانيات نفسها في الحالتين.</p>
+        </div>
+      </div>`,
+    sv: `
+      <div class="article-body">
+        <h2>Ackordtoner och måltoner</h2>
+        <p class="article-lead">En jazzmelodi vandrar sällan planlöst genom skalan. Den siktar på hörbara ankarpunkter i ackordet, framför allt ters och septima. När ett motiv över Cmaj7 landar på den stora septiman B hör du direkt den typiska jazzfärgen.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Motiv över Cmaj7 (målton B)</button>
+          <p>Börja med att lyssna på den första tonen och kontrollera vilken ackordton frasen vilar på.</p>
+        </div>
+        <h3>Kromatiska närmandetoner och synkoper</h3>
+        <p>För att nå en målton på ett mer spännande sätt lägger man ofta en skalfrämmande ton en halvton under eller över före den, till exempel Fiss före G eller Ess före E. Samtidigt sätter jazzfraser gärna accenter på lätta taktdelar (”och”-slagen) och binder dem över nästa slag. Sådana synkoper ger linjen framåtdrag.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkop och kromatisk närmandeton</button>
+        <h3>Frasering över ii–V–I</h3>
+        <p>I förbindelsen Dm7 – G7 – Cmaj7 växlar ledtonerna i halvtonssteg: F (septiman i G7) faller direkt till E (tersen i Cmaj7). Följer du först ackorden i diktatet ger sig många måltoner nästan av sig själva.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Rak fras över ii–V–I</button>
+        <h3>Raka åttondelar och swing: samma notation, olika spel</h3>
+        <p>I jazz noteras swingåttondelar nästan alltid som vanliga, raka åttondelar. Först när man spelar uppstår den typiska lång–kort-känslan inom samma slag. Pauser, bindebågar, taktstreck och kompet behåller sin fasta plats i takten.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Samma fras: rakt</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Samma fras: swing</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Bara swingmelodin</button>
+          <p><strong>Viktigt i praktiken:</strong> Förhållandet 2:1 som används här (som en triol av fjärdedel och åttondel) är en förenklad övningsvariant för gehörsträningen. I riktig jazz är swing inget stelt rutnät. Beroende på tempo, stil och uttryck blir den lättare, mer avslappnad eller skarpare. I diktatet noterar du samma skrivna åttondelar i båda fallen.</p>
+        </div>
+      </div>`,
+    el: `
+      <div class="article-body">
+        <h2>Νότες της συγχορδίας και νότες-στόχοι</h2>
+        <p class="article-lead">Μια γραμμή της τζαζ σπάνια περιπλανιέται τυχαία στην κλίμακα. Στοχεύει σε νότες-άγκυρες της αρμονίας που ακούγονται καθαρά, κυρίως στην τρίτη και την εβδόμη. Όταν ένα μοτίβο πάνω από Cmaj7 καταλήγει στη μεγάλη εβδόμη σι, ακούς αμέσως αυτό το αλάνθαστο χρώμα της τζαζ.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Μοτίβο πάνω από Cmaj7 (νότα-στόχος σι)</button>
+          <p>Πιάσε πρώτα την αρχική νότα και μετά πρόσεξε σε ποια νότα της συγχορδίας ηρεμεί η φράση.</p>
+        </div>
+        <h3>Χρωματικές νότες προσέγγισης και συγκοπές</h3>
+        <p>Για να οδηγήσουν πιο έντονα σε μια νότα-στόχο, οι μουσικοί βάζουν συχνά ακριβώς πριν μια νότα έξω από την κλίμακα, ένα ημιτόνιο δίπλα, όπως φα♯ προς σολ ή μι♭ προς μι. Οι γραμμές της τζαζ αγαπούν επίσης τονισμούς στα off-beat (στα «και») που δένονται με τον επόμενο χτύπο. Αυτές οι συγκοπές δίνουν στη μελωδία ώθηση.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Συγκοπή και χρωματική προσέγγιση</button>
+        <h3>Φράσεις πάνω από ii–V–I</h3>
+        <p>Στη διαδοχή Dm7 – G7 – Cmaj7 οι νότες-οδηγοί ενώνονται με ημιτόνιο: η φα (η εβδόμη της G7) λύνεται ομαλά προς τα κάτω στη μι (την τρίτη της Cmaj7). Αν στην υπαγόρευση ακολουθείς και τις αλλαγές συγχορδιών, ακούς πολύ πιο εύκολα αυτές τις νότες-στόχους.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Ίσια φράση πάνω από ii–V–I</button>
+        <h3>Ίσια όγδοα και όγδοα swing: ίδια γραφή, άλλη αίσθηση</h3>
+        <p>Στην τζαζ τα όγδοα swing γράφονται σχεδόν πάντα ως κανονικά ίσια όγδοα. Η χαρακτηριστική αίσθηση μακρύ–κοντό γεννιέται στο παίξιμο, μέσα σε κάθε χτύπο. Παύσεις, συζεύξεις διαρκείας, διαστολές και συνοδεία μένουν ρυθμικά σταθερές.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Ίδια φράση: ίσια</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Ίδια φράση: swing</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Μόνο η μελωδία σε swing</button>
+          <p><strong>Για την πράξη:</strong> Η αναλογία 2:1 που χρησιμοποιούμε εδώ (όπως ένα τέταρτο και ένα όγδοο τρίηχου) είναι ένα απλό μοντέλο για την εξάσκηση της ακοής. Στη ζωντανή τζαζ το swing δεν είναι ποτέ άκαμπτο πλέγμα. Ανάλογα με το τέμπο, το ύφος και τη φράση ακούγεται πιο ελαφρύ, πιο βαθύ ή πιο ίσιο. Στην υπαγόρευση γράφεις και στις δύο περιπτώσεις τα ίδια ακριβώς όγδοα.</p>
         </div>
       </div>`
   }))

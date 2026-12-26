@@ -499,9 +499,24 @@ function stopSingMatchCapture() {
   abortSingMatchRound();
   clearSingMatchIdleTimer();
   setPitchCaptureListener(null);
+  if (typeof setPitchCaptureStoppedListener === "function") setPitchCaptureStoppedListener(null);
   stopPitchCapture();
   stopSingMatchTraceLoop();
   renderSingMatchPad();
+}
+
+/** Reagiert auf unerwarteten Stopp des nativen Rohmikrofon-Captures (z. B. Anruf/Assistent unter Android). */
+function onSingMatchCaptureStopped() {
+  clearSingMatchIdleTimer();
+  setPitchCaptureListener(null);
+  if (typeof setPitchCaptureStoppedListener === "function") setPitchCaptureStoppedListener(null);
+  stopSingMatchTraceLoop();
+  if (_singMatch.phase !== "idle" && _singMatch.phase !== "result") {
+    if (state.isPlaying) stopPlayback({ preserveStage: true });
+    abortSingMatchRound();
+  } else {
+    renderSingMatchPad();
+  }
 }
 
 /** Laufendes Zuhören abbrechen (Mikrofon bleibt für die nächste Runde offen, bis das Zeitlimit abläuft). */
@@ -578,6 +593,10 @@ async function startSingMatchRound(options = {}) {
     }
     if (!res.ok) {
       _singMatch.phase = "idle";
+      if (res.reason === "cancelled") {
+        renderSingMatchPad();
+        return;
+      }
       _singMatch.micError = getSingMatchMicErrorText(res.reason);
       renderSingMatchPad();
       setSingMatchStageText(tr("MIKROFON", "MICROPHONE"), tr("Kein Zugriff", "No access"), _singMatch.micError);
@@ -586,6 +605,7 @@ async function startSingMatchRound(options = {}) {
   }
   armSingMatchIdleTimer();
   setPitchCaptureListener(onSingMatchFrame);
+  if (typeof setPitchCaptureStoppedListener === "function") setPitchCaptureStoppedListener(onSingMatchCaptureStopped);
   startSingMatchTraceLoop();
 
   if (withPrompt) {
@@ -657,14 +677,14 @@ function resetSingSequenceCards(ex = _singMatch.ex || state?.currentExercise) {
 function updateSingSequenceCards(ex, res) {
   const task = ex?.singTask;
   if (!isSingSequenceTask(task) || !res || res.status === "none") return;
-  const labels = task.targetLabels || [];
+  const labels = task.targetLabels;
   (res.notes || []).forEach(note => {
     const card = document.getElementById(`barCard_${note.index}`);
     if (!card) return;
     card.classList.remove("bar-active", "bar-target", "is-sing-note-hit", "is-sing-note-miss", "is-sing-note-missing");
     const main = card.querySelector(".bar-roman");
     const lbl = card.querySelector(".bar-label");
-    const noteName = labels[note.index] || midiToGermanNote(note.targetMidi, task.targetPreferFlat);
+    const noteName = labels[note.index];
     if (main) main.textContent = noteName;
     let statusText = "";
     let ariaStatus = "";
@@ -708,7 +728,7 @@ function playSingMatchPrompt(ex, token) {
     tr("HÖR ZU", "LISTEN"),
     isSeq
       ? (ex.keyName || ex.singTask.taskMain)
-      : (ex.singTask.kind === "degree" ? (ex.keyName || "") : tr("Ausgangston", "Root Note")),
+      : (ex.singTask.kind === "degree" ? (ex.keyName || "") : tr("Ausgangston", "Starting Note")),
     ex.singTask.ensemble ? singVoiceHint() : ex.singTask.promptKind === "start-note" ? singSightHint() : isSeq
       ? tf("Hör dir die {n} Töne an – danach singst du sie nach.", "Listen to the {n} notes — then sing them back.", { n: ex.singTask.targetMidis.length })
       : (ex.singTask.kind === "degree"
@@ -792,7 +812,7 @@ function beginSingMatchListen(token) {
       ? tf("Sing alle {n} Töne der Reihe nach nach.", "Sing all {n} notes back in order.", { n: ex.singTask.targetMidis.length })
       : (ex?.singTask?.kind === "degree"
           ? tf("Sing {target} – auf der Silbe oder auf „la“.", "Sing {target} — on the syllable or on “la”.", { target: ex.singTask.taskMain })
-          : tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the root note.", { target: ex?.singTask?.taskLabel || "" }))
+          : tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the starting note.", { target: ex?.singTask?.taskLabel || "" }))
   );
   renderSingMatchPad();
 }
@@ -878,7 +898,7 @@ function getSingMatchSungLabel(ex, res) {
   if (task.kind === "degree") {
     const step = (task.scaleSteps || []).find(st => (st.semitones % 12) === relPos);
     if (step) return getSolfegeDisplayLabel(step.syllable);
-    return midiToGermanNote(Math.round(res.sungMidi), task.refPreferFlat).replace(/-?\d+$/, "");
+    return midiToGermanNote(Math.round(res.sungMidi), task.preferFlat).replace(/-?\d+$/, "");
   }
   // Intervall: Abstand in Singrichtung (oktavgefaltet)
   const dirRel = ex.directionSign < 0 ? ((12 - relPos) % 12) : relPos;
@@ -889,12 +909,11 @@ function getSingMatchSungLabel(ex, res) {
 
 function revealSingMatchTargetCard(ex) {
   if (isSingSequenceTask(ex?.singTask)) {
-    const labels = ex.singTask.targetLabels || [];
-    ex.singTask.targetMidis.forEach((midi, idx) => {
+    ex.singTask.targetLabels.forEach((label, idx) => {
       const card = document.getElementById(`barCard_${idx}`);
       if (!card) return;
       const main = card.querySelector(".bar-roman");
-      if (main) main.textContent = labels[idx] || midiToGermanNote(midi, ex.singTask.targetPreferFlat);
+      if (main) main.textContent = label;
       card.classList.remove("bar-target");
     });
     return;
@@ -905,7 +924,7 @@ function revealSingMatchTargetCard(ex) {
   const lbl = card.querySelector(".bar-label");
   if (main) main.textContent = ex.singTask.kind === "degree"
     ? ex.singTask.taskMain
-    : midiToGermanNote(ex.singTask.targetMidi, ex.singTask.targetPreferFlat);
+    : spellMidiOnLetter(ex.singTask.targetMidi, ex.singTask.targetLetter, true);
   if (lbl) lbl.textContent = ex.singTask.taskLabel;
   card.classList.remove("bar-target");
   card.classList.add("bar-active");
@@ -1062,13 +1081,13 @@ function applySingMatchResult(ex, res) {
     : tr("Das Ziel liegt tiefer.", "The target is lower.");
   if (res.nearMiss) {
     setSingMatchStageText(
-      tr("FAST!", "ALMOST!"),
+      tr("NOCH NICHT GANZ", "NOT QUITE"),
       res.deviation < 0 ? tr("Etwas zu tief", "A bit too low") : tr("Etwas zu hoch", "A bit too high"),
       tr("Das Zielband hilft dir beim nächsten Versuch.", "The target band will guide your next try.")
     );
   } else {
     setSingMatchStageText(
-      tr("KNAPP DANEBEN", "NOT QUITE"),
+      tr("NOCH NICHT GANZ", "NOT QUITE"),
       tf("Gesungen: {sung}", "You sang: {sung}", { sung: sungLabel }),
       `${tf("Gesucht: {target}.", "Target: {target}.", { target: ex.singTask.taskLabel })} ${dirText}`
     );
@@ -1149,13 +1168,13 @@ function syncSingMatchStage(ex = state.currentExercise) {
     setSingMatchStageText(tr("MIKROFON", "MICROPHONE"), tr("Kein Zugriff", "No access"), _singMatch.micError);
   } else if (isSingSequenceTask(ex.singTask)) {
     setSingMatchStageText(
-      getSingMatchModeTitle(ex.type).toUpperCase(),
+      toAppUpperCase(getSingMatchModeTitle(ex.type)),
       ex.singTask.taskMain,
       ex.singTask.ensemble ? singVoiceHint() : ex.singTask.promptKind === "start-note" ? singSightHint() : tf("Drück ▶ – Lauscher spielt {n} Töne vor, dann singst du sie nach.", "Press ▶ — Lauscher plays {n} notes, then you sing them back.", { n: ex.singTask.targetMidis.length })
     );
   } else {
     setSingMatchStageText(
-      getSingMatchModeTitle(ex.type).toUpperCase(),
+      toAppUpperCase(getSingMatchModeTitle(ex.type)),
       ex.singTask.taskMain,
       tr("Drück ▶ – Lauscher spielt vor, dann singst du.", "Press ▶ — Lauscher plays first, then you sing.")
     );
@@ -1221,7 +1240,7 @@ function updateSingMatchLevelMeter() {
 function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
   const task = ex.singTask;
   const targets = task.targetMidis;
-  const labels = task.targetLabels || [];
+  const labels = task.targetLabels;
   const n = targets.length;
   const minT = Math.min(...targets);
   const maxT = Math.max(...targets);
@@ -1263,7 +1282,7 @@ function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
   g.stroke();
   if (typeof g.setLineDash === "function") g.setLineDash([]);
   g.fillStyle = colors.ref;
-  const refLbl = (labels[0] || midiToGermanNote(ref, task.refPreferFlat)).replace(/-?\d+$/, "");
+  const refLbl = labels[0].replace(/-?\d+$/, "");
   g.fillText(refLbl, 2, yOf(ref));
 
   // Zielbänder je Ton (erst nach dem Versuch bzw. nach „Ziel anhören“ / Fehlversuch)
@@ -1444,7 +1463,7 @@ function drawSingMatchTrace() {
     g.lineTo(cssW - padR, yOf(target));
     g.stroke();
     g.fillStyle = colors.bandEdge;
-    g.fillText(task.kind === "degree" ? task.taskMain : midiToGermanNote(target, task.targetPreferFlat).replace(/-?\d+$/, ""), 2, yOf(target));
+    g.fillText(task.kind === "degree" ? task.taskMain : spellMidiOnLetter(target, task.targetLetter), 2, yOf(target));
   }
 
   // Ausgangston / Tonika als gestrichelte Linie
@@ -1457,7 +1476,7 @@ function drawSingMatchTrace() {
   g.stroke();
   if (typeof g.setLineDash === "function") g.setLineDash([]);
   g.fillStyle = colors.ref;
-  g.fillText(task.kind === "degree" ? getSolfegeDisplayLabel("Do") : midiToGermanNote(ref, task.refPreferFlat).replace(/-?\d+$/, ""), 2, yOf(ref));
+  g.fillText(task.kind === "degree" ? getSolfegeDisplayLabel("Do") : spellMidiOnLetter(ref, task.refLetter), 2, yOf(ref));
 
   // Eigene Stimme (oktavgefaltet zum Ziel, damit tiefe/hohe Stimmen am selben Ort erscheinen)
   const frames = _singMatch.frames;
@@ -1527,7 +1546,7 @@ function renderSingMatchPad() {
   let sub = "";
   if (phase === "starting") {
     title = tr("Mikrofon wird gestartet …", "Starting microphone …");
-    sub = tr("Nichts wird aufgenommen oder gespeichert.", "Nothing is recorded or stored.");
+    sub = tr("Es wird kein Ton aufgenommen.", "No audio is recorded.");
   } else if (phase === "prompt") {
     title = tr("Hör zu …", "Listen …");
     sub = tr("Gleich bist du dran.", "You’re up next.");
@@ -1866,7 +1885,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
       ideaSvg: (ex) => buildTutorialSingSvg("overview", getSingDemoVariant(ex)),
       contrastTitle: () => tr("So klingt Ruf & Antwort!", "Hear Call & Response!"),
       contrastHint: () => tr(
-        "Hör erst den Startton von Lauscher und danach, wie dein gesungener Zielton dazu klingt.",
+        "Hör erst den Ausgangston von Lauscher und danach, wie dein gesungener Zielton dazu klingt.",
         "First hear Lauscher’s prompt, then hear how your sung target pitch fits on top."
       ),
       contrastDoneHint: () => tr(
@@ -1918,7 +1937,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
           {
             id: "prompt",
             tone: "lilac",
-            title: tr("1. Lauscher: Ausgangston", "1. Lauscher: Root note"),
+            title: tr("1. Lauscher: Ausgangston", "1. Lauscher: Starting note"),
             sub: tr("kurz anhören & merken", "listen & lock it in"),
             play: () => {
               if (audioEngine?.isInitialized) audioEngine.playStep([refN], 0.95, null, "interval");
@@ -1928,7 +1947,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
             id: "answer",
             tone: "sage",
             title: isDown ? tr("2. Ziel: Quinte abwärts ↘", "2. Target: 5th down ↘") : tr("2. Ziel: Quinte aufwärts ↗", "2. Target: 5th up ↗"),
-            sub: tr("Ausgangston → dein Zielton", "root note → your target"),
+            sub: tr("Ausgangston → dein Zielton", "starting note → your target"),
             play: () => {
               if (!audioEngine?.isInitialized) return;
               audioEngine.playStep([refN], 0.52, null, "interval");
@@ -1969,15 +1988,15 @@ const SING_MATCH_TUTORIAL_RECIPE = {
       actSkipAction: {
         label: () => tr("Ohne Mikro weiter →", "Continue without mic →")
       },
-      listenTitle: () => tr("Erst den Startton hören", "Hear the starting note first"),
+      listenTitle: () => tr("Erst den Ausgangston hören", "Hear the starting note first"),
       listenText: () => tr(
         "Hör dir den Ausgangston an – mit „Zielton vorhören“ kannst du in der Proberunde sogar schon spicken, wie dein Ziel klingt!",
         "Listen to the starting note — tap “Preview target” during the practice run to peek at your target pitch!"
       ),
-      actTitle: () => tr("Jetzt du – sing ins grüne Band!", "Your turn — sing into the green band!"),
+      actTitle: () => tr("Jetzt du – sing ins Zielband!", "Your turn — sing into the target band!"),
       actText: () => tr(
-        "Tippe unten auf das Mikrofon-Pad und sing den Ton nach (das grüne Zielband hilft dir) – oder geh ohne Mikro direkt weiter.",
-        "Tap the microphone pad below and sing the note (the green target band guides you) — or continue without a mic."
+        "Tippe unten auf das Mikrofon-Pad und sing den Ton nach (das Zielband hilft dir) – oder geh ohne Mikro direkt weiter.",
+        "Tap the microphone pad below and sing the note (the target band guides you) — or continue without a mic."
       ),
       doneTitle: () => tr("Proberunde geschafft ✓", "Practice run complete ✓"),
       doneText: () => tr(
@@ -1988,7 +2007,7 @@ const SING_MATCH_TUTORIAL_RECIPE = {
     scaffold: {
       anchorText: () => tr("Kurz zuhören, dann den Ton ~1 Sekunde ruhig halten (Oktave egal).", "Listen first, then hold your note steadily for ~1 second (any octave)."),
       compareAction: {
-        label: () => tr("Startton", "Start note"),
+        label: () => tr("Ausgangston", "Starting Note"),
         onClick: (ex) => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
           if (Number.isFinite(ex?.singTask?.refMidi) && audioEngine?.isInitialized) {
@@ -2007,7 +2026,18 @@ const SING_MATCH_TUTORIAL_RECIPE = {
     }
   };
 
-registerExerciseMode(["sing-interval", "sing-degree"], {
+registerExerciseMode("sing-interval", {
+  levelLabel: getSingIntervalLevelLabel,
+  generate: () => generateSingIntervalExercise(),
+  play: () => startSingMatchRound({ withPrompt: true }),
+  tutorialGroup: "sing-match",
+  tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
+});
+
+registerExerciseMode("sing-degree", {
+  levelLabel: getSingDegreeLevelLabel,
+  generate: () => generateSingDegreeExercise(),
+  play: () => startSingMatchRound({ withPrompt: true }),
   tutorialGroup: "sing-match",
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });

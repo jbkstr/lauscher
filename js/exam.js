@@ -44,7 +44,7 @@ function getLocalizedExamModeName(mode) {
     "interval-chords": tr("Akkordtypen (Gleichzeitig)", "Chord Qualities (Block)"),
     "chord-inversions": tr("Akkord-Umkehrungen", "Chord Inversions"),
     "chord-type-inversion": tr("Akkordtyp + Stellung", "Chord quality + inversion"),
-    solfege: "Solfège",
+    solfege: tr("Solfège", "Solfège"),
     melody: getCategoryTitle("melody"),
     "modes-scale": tr("Kirchentonarten (Tonleiter)", "Modes (Scale)"),
     "modes-char": tr("Charakterton (Modi)", "Modal Color Tone"),
@@ -86,7 +86,7 @@ function getCategoryBestExamPercent(categoryKey, levelId = null) {
 }
 
 // ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Format in js/catalogs.js) ----------
-// Bestanden (ab EXAM_REFRESH_PASS_PERCENT) → nach 60 Tagen fragt die Prüfungskarte sanft nach einer Wiederholung,
+// Bestanden (isExamPassed) → nach 60 Tagen fragt die Prüfungskarte sanft nach einer Wiederholung,
 // nach bestandener Wiederholung nach 180 Tagen, danach gilt die Stufe als dauerhaft verfestigt (due === 0).
 // Eine nicht bestandene fällige Wiederholung zählt nicht als Durchfallen: Sie geht sanft eine Intervallstufe
 // zurück. Freiwillige Prüfungen vor dem Fällig-Tag verschieben den nächsten Termin (bestanden) bzw. ändern nichts.
@@ -102,7 +102,7 @@ const EXAM_COMBINED_TONALITY_PRESETS = new Set([
 function getNextExamRefreshState(prev, percent, today) {
   const intervals = EXAM_REFRESH_INTERVAL_DAYS;
   const doneStage = intervals.length;
-  const passed = Number(percent) >= EXAM_REFRESH_PASS_PERCENT;
+  const passed = isExamPassed(percent);
   if (!Array.isArray(prev)) return passed ? [0, today + intervals[0], today] : null;
   const [stage, due, passedDay] = prev;
   if (stage >= doneStage && due === 0) {
@@ -187,10 +187,10 @@ function recordExamRefreshResult(categoryKey, levelId, percent) {
   const prev = state.profile.examRefresh[key] || null;
   const next = getNextExamRefreshState(prev, percent, today);
   if (next) state.profile.examRefresh[key] = next;
-  if (Number(percent) >= EXAM_REFRESH_PASS_PERCENT && typeof markPracticeNodesFresh === "function") {
+  if (isExamPassed(percent) && typeof markPracticeNodesFresh === "function") {
     markPracticeNodesFresh(getExamPresetCoveredNodeKeys(categoryKey, levelId), today);
   }
-  return Boolean(prev && prev[1] > 0 && today >= prev[1] && Number(percent) >= EXAM_REFRESH_PASS_PERCENT);
+  return Boolean(prev && prev[1] > 0 && today >= prev[1] && isExamPassed(percent));
 }
 
 /** Fällige Wiederholungen einer Kategorie (nur sichtbare, nicht von höheren bestandenen überdeckte Stufen) */
@@ -288,6 +288,11 @@ function getExamIconSVG(kind, size = 16) {
   return "";
 }
 
+/** Farbe eines Prozentwerts: grün, sobald die Prüfung damit bestanden ist */
+function getExamPercentClass(percent) {
+  return isExamPassed(percent) ? "is-ok" : (Number(percent) >= 50 ? "is-mid" : "is-low");
+}
+
 function getLauschebaerExamBadge(percent) {
   const p = Number(percent) || 0;
   if (p >= 90) {
@@ -302,7 +307,7 @@ function getLauschebaerExamBadge(percent) {
       )
     };
   }
-  if (p >= 75) {
+  if (isExamPassed(p)) {
     return {
       tierCls: "tier-good",
       emblemCls: "is-medal",
@@ -321,8 +326,8 @@ function getLauschebaerExamBadge(percent) {
       iconKey: "leaf",
       title: tr("Guter Kurs", "Solid Progress"),
       sub: tr(
-        "Gute Grundlage! Ein gezielter Übe-Fokus auf das schwächste Modul hebt dich aufs nächste Niveau.",
-        "Solid foundation! A quick focus session on your weakest module will level you right up."
+        "Gute Grundlage! Mit der schwächsten Übung kommst du jetzt am schnellsten voran.",
+        "Solid foundation! Your weakest exercise is the quickest way forward now."
       )
     };
   }
@@ -338,108 +343,137 @@ function getLauschebaerExamBadge(percent) {
   };
 }
 
-function buildExamCustomIntervalScopeOptionsHtml(scaleId, curScope) {
-  return getIntervalCustomScopeIds(scaleId).map(scope =>
-    `<option value="${escapeHtml(scope)}" ${curScope === scope ? "selected" : ""}>${escapeHtml(getLocalizedIntervalCustomScopeLabel(scope))}</option>`
-  ).join("");
+// „Eigene Auswahl“: Felder als Dropdowns im App-Stil. renderExamCustomControls() füllt sie nach dem Aufbau der Seite.
+function buildExamCustomFieldsHtml(fields, gridClass = "") {
+  return `
+    <div class="exam-custom-config">
+      <div class="exam-custom-grid${gridClass}">
+        ${fields.map(([id, label]) => `
+        <div class="exam-custom-field">
+          <span id="examCustom-${id}Label">${escapeHtml(label)}</span>
+          <div class="field-dropdown-host" data-exam-custom-field="${id}"></div>
+        </div>`).join("")}
+      </div>
+      <div class="exam-custom-preview" data-exam-custom-preview></div>
+    </div>
+  `;
 }
 
 function buildExamCustomIntervalControlsHtml() {
-  const curRoot = String(state?.settings?.intervalCustomRoot ?? "random");
-  const curScale = String(state?.settings?.intervalCustomScale || "ionian");
-  const curScope = getEffectiveIntervalCustomScope(curScale, String(state?.settings?.intervalCustomScope || "full"));
-
-  const rootOptions = [
-    `<option value="random" ${curRoot === "random" ? "selected" : ""}>${escapeHtml(tr("Zufall (alle 12)", "Random (all 12)"))}</option>`,
-    ...MODES_ROOT_MIDI_BY_PC.map((midi, pc) => {
-      const val = String(pc);
-      return `<option value="${val}" ${curRoot === val ? "selected" : ""}>${escapeHtml(getModesRootDisplayName(midi))}</option>`;
-    })
-  ].join("");
-
-  const scaleOptions = Object.keys(INTERVAL_SCALE_PRESETS).map(scaleId =>
-    `<option value="${escapeHtml(scaleId)}" ${curScale === scaleId ? "selected" : ""}>${escapeHtml(getLocalizedIntervalCustomScaleLabel(scaleId))}</option>`
-  ).join("");
-
-  const scopeOptions = buildExamCustomIntervalScopeOptionsHtml(curScale, curScope);
-
-  const activePool = getActiveIntervalCustomPool();
-  const poolText = activePool.map(k => getLocalizedIntervalDef(k)?.symbol || k).join(" • ");
-
-  return `
-    <div class="exam-custom-config" data-exam-custom-box>
-      <div class="exam-custom-grid">
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Grundton", "Root Key"))}</span>
-          <select class="account-select exam-custom-select" data-exam-custom-select="root">${rootOptions}</select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Tonleiter / Modus", "Scale / Mode"))}</span>
-          <select class="account-select exam-custom-select" data-exam-custom-select="scale">${scaleOptions}</select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Umfang", "Range"))}</span>
-          <select class="account-select exam-custom-select" data-exam-custom-select="scope">${scopeOptions}</select>
-        </label>
-      </div>
-      <div class="exam-custom-preview" data-exam-custom-preview>${escapeHtml(tf("Intervall-Auswahl ({n}): {list}", "Interval Pool ({n}): {list}", { n: activePool.length, list: poolText }))}</div>
-    </div>
-  `;
+  return buildExamCustomFieldsHtml([
+    ["interval-root", tr("Grundton", "Root Key")],
+    ["interval-scale", tr("Tonleiter / Modus", "Scale / Mode")],
+    ["interval-scope", tr("Umfang", "Range")]
+  ]);
 }
 
 function buildExamCustomSolfegeControlsHtml() {
-  const curTonality = state?.settings?.solfegeCustomTonality === "minor" ? "minor" : "major";
-  const curKey = String(state?.settings?.solfegeCustomKey || "C");
-  const curRange = ["do-fa", "sol-do", "full"].includes(state?.settings?.solfegeCustomRange)
-    ? state.settings.solfegeCustomRange
-    : "full";
-  const curOct = state?.settings?.solfegeCustomOctave === "multi" ? "multi" : "single";
+  return buildExamCustomFieldsHtml([
+    ["solfege-tonality", tr("Tongeschlecht", "Tonality")],
+    ["solfege-key", tr("Tonart", "Key")],
+    ["solfege-range", tr("Tonraum", "Scale Range")],
+    ["solfege-octave", tr("Oktave", "Octave")]
+  ], " is-cols-2");
+}
+
+function renderExamCustomField(container, id, options, selectedKey, applyChoice) {
+  renderFieldDropdown({
+    containerEl: container.querySelector(`[data-exam-custom-field="${id}"]`),
+    key: `field-exam-${id}`,
+    ariaLabelledBy: `examCustom-${id}Label`,
+    options,
+    selectedKey,
+    onSelect: (nextKey) => {
+      applyChoice(nextKey);
+      renderExamCustomControls(container);
+    }
+  });
+}
+
+function setExamCustomPreview(container, fieldId, text) {
+  const previewEl = container.querySelector(`[data-exam-custom-field="${fieldId}"]`)?.closest(".exam-custom-config")
+    ?.querySelector("[data-exam-custom-preview]");
+  if (previewEl) previewEl.textContent = text;
+}
+
+function renderExamCustomControls(container) {
+  if (container.querySelector('[data-exam-custom-field="interval-root"]')) renderExamCustomIntervalControls(container);
+  if (container.querySelector('[data-exam-custom-field="solfege-key"]')) renderExamCustomSolfegeControls(container);
+}
+
+function renderExamCustomIntervalControls(container) {
+  const settings = state.settings;
+  const curScale = String(settings.intervalCustomScale || "ionian");
+
+  renderExamCustomField(container, "interval-root", [
+    { key: "random", label: tr("Zufall (alle 12)", "Random (all 12)") },
+    ...MODES_ROOT_MIDI_BY_PC.map((midi, pc) => ({ key: String(pc), label: getModesRootDisplayName(midi) }))
+  ], String(settings.intervalCustomRoot ?? "random"), (root) => {
+    settings.intervalCustomRoot = root;
+  });
+
+  renderExamCustomField(container, "interval-scale", Object.keys(INTERVAL_SCALE_PRESETS).map(scaleId => ({
+    key: scaleId, label: getLocalizedIntervalCustomScaleLabel(scaleId)
+  })), curScale, (scaleId) => {
+    settings.intervalCustomScale = scaleId;
+    settings.intervalCustomScope = getEffectiveIntervalCustomScope(scaleId, settings.intervalCustomScope);
+    settings.intervalCustomPool = null;
+  });
+
+  renderExamCustomField(container, "interval-scope", getIntervalCustomScopeIds(curScale).map(scope => ({
+    key: scope, label: getLocalizedIntervalCustomScopeLabel(scope)
+  })), getEffectiveIntervalCustomScope(curScale, String(settings.intervalCustomScope || "full")), (scope) => {
+    settings.intervalCustomScope = scope;
+    settings.intervalCustomPool = null;
+  });
+
+  const pool = getActiveIntervalCustomPool();
+  setExamCustomPreview(container, "interval-root", tf("Intervall-Auswahl ({n}): {list}", "Interval Pool ({n}): {list}", {
+    n: pool.length,
+    list: pool.map(k => getLocalizedIntervalDef(k)?.symbol || k).join(" • ")
+  }));
+}
+
+function renderExamCustomSolfegeControls(container) {
+  const settings = state.settings;
+  const curTonality = settings.solfegeCustomTonality === "minor" ? "minor" : "major";
+  const curRange = ["do-fa", "sol-do", "full"].includes(settings.solfegeCustomRange) ? settings.solfegeCustomRange : "full";
   const keyOrder = ["random", "C", "G", "D", "A", "E", "B", "F#", "Db", "Ab", "Eb", "Bb", "F"];
 
-  const keyOptions = keyOrder.map(k => {
-    const lbl = k === "random" ? tr("Zufall (alle 12)", "Random (all 12)") : getKeyDisplayName(k, curTonality);
-    return `<option value="${escapeHtml(k)}" ${curKey === k ? "selected" : ""}>${escapeHtml(lbl)}</option>`;
-  }).join("");
+  renderExamCustomField(container, "solfege-tonality", [
+    { key: "major", label: tr("Dur", "Major") },
+    { key: "minor", label: tr("Moll", "Minor") }
+  ], curTonality, (tonality) => {
+    settings.solfegeCustomTonality = tonality;
+  });
+
+  renderExamCustomField(container, "solfege-key", keyOrder.map(k => ({
+    key: k, label: k === "random" ? tr("Zufall (alle 12)", "Random (all 12)") : getKeyDisplayName(k, curTonality)
+  })), String(settings.solfegeCustomKey || "C"), (key) => {
+    settings.solfegeCustomKey = key;
+  });
+
+  renderExamCustomField(container, "solfege-range", [
+    { key: "do-fa", label: tr("Do–Fa (Untere Hälfte)", "Do–Fa (Lower Half)") },
+    { key: "sol-do", label: tr("Sol–Do (Obere Hälfte)", "Sol–Do (Upper Half)") },
+    { key: "full", label: tr("Ganze Tonart (Do–Do)", "Full Scale (Do–Do)") }
+  ], curRange, (range) => {
+    settings.solfegeCustomRange = range;
+  });
+
+  renderExamCustomField(container, "solfege-octave", [
+    { key: "single", label: tr("1 Oktave", "1 Octave") },
+    { key: "multi", label: tr("Mehrere Oktaven", "Multi-Octave") }
+  ], settings.solfegeCustomOctave === "multi" ? "multi" : "single", (octave) => {
+    settings.solfegeCustomOctave = octave;
+  });
 
   const scaleSteps = getSolfegeScaleSteps(curTonality);
-  const activeSteps = curRange === "do-fa"
-    ? scaleSteps.slice(0, 4)
-    : (curRange === "sol-do" ? scaleSteps.slice(4, 8) : scaleSteps);
-  const stepText = activeSteps.map(st => getSolfegeDisplayLabel(st.syllable)).join(" • ");
-
-  return `
-    <div class="exam-custom-config" data-exam-solfege-custom-box>
-      <div class="exam-custom-grid is-cols-2">
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Tongeschlecht", "Tonality"))}</span>
-          <select class="account-select exam-custom-select" data-exam-solf-custom="tonality">
-            <option value="major" ${curTonality === "major" ? "selected" : ""}>${escapeHtml(tr("Dur", "Major"))}</option>
-            <option value="minor" ${curTonality === "minor" ? "selected" : ""}>${escapeHtml(tr("Moll", "Minor"))}</option>
-          </select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Tonart", "Key"))}</span>
-          <select class="account-select exam-custom-select" data-exam-solf-custom="key">${keyOptions}</select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Tonraum", "Scale Range"))}</span>
-          <select class="account-select exam-custom-select" data-exam-solf-custom="range">
-            <option value="do-fa" ${curRange === "do-fa" ? "selected" : ""}>${escapeHtml(tr("Do–Fa (Untere Hälfte)", "Do–Fa (Lower Half)"))}</option>
-            <option value="sol-do" ${curRange === "sol-do" ? "selected" : ""}>${escapeHtml(tr("Sol–Do (Obere Hälfte)", "Sol–Do (Upper Half)"))}</option>
-            <option value="full" ${curRange === "full" ? "selected" : ""}>${escapeHtml(tr("Ganze Tonart (Do–Do)", "Full Scale (Do–Do)"))}</option>
-          </select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Oktave", "Octave"))}</span>
-          <select class="account-select exam-custom-select" data-exam-solf-custom="oct">
-            <option value="single" ${curOct === "single" ? "selected" : ""}>${escapeHtml(tr("1 Oktave", "1 Octave"))}</option>
-            <option value="multi" ${curOct === "multi" ? "selected" : ""}>${escapeHtml(tr("Mehrere Oktaven", "Multi-Octave"))}</option>
-          </select>
-        </label>
-      </div>
-      <div class="exam-custom-preview" data-exam-solf-custom-preview>${escapeHtml(tf("Aktive Stufen ({n}): {list}", "Active Degrees ({n}): {list}", { n: activeSteps.length, list: stepText }))}</div>
-    </div>
-  `;
+  const activeSteps = curRange === "do-fa" ? scaleSteps.slice(0, 4) : (curRange === "sol-do" ? scaleSteps.slice(4, 8) : scaleSteps);
+  setExamCustomPreview(container, "solfege-key", tf("Aktive Stufen ({n}): {list}", "Active Degrees ({n}): {list}", {
+    n: activeSteps.length,
+    list: activeSteps.map(st => getSolfegeDisplayLabel(st.syllable)).join(" • ")
+  }));
 }
 
 function isExamMinorPreset(preset) {
@@ -504,6 +538,23 @@ function getSharedExamGroupModes(presets) {
 
 function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   if (!categoryKey || !EXAM_CATEGORY_LEVELS[categoryKey] || (categoryKey === "mixed" && isExplorerModeEnabled())) return;
+  const wasSameView = state.currentView === "exam-setup";
+  const prevExamCategory = state.examSetupCategory;
+  const isHistoryNav = Boolean(options.fromHistory);
+  const skipHistory = Boolean(options.skipHistoryPush || isHistoryNav);
+  if (!options.refreshOnly && !isHistoryNav) {
+    if (categoryKey === "mixed") {
+      if (Object.prototype.hasOwnProperty.call(options, "returnCategory")) {
+        state.examSetupReturnCategory = options.returnCategory || null;
+      } else if (wasSameView && prevExamCategory && prevExamCategory !== "mixed") {
+        state.examSetupReturnCategory = prevExamCategory;
+      } else if (!wasSameView && !options.preserveReturnCategory) {
+        state.examSetupReturnCategory = null;
+      }
+    } else {
+      state.examSetupReturnCategory = null;
+    }
+  }
   state.activeCategory = categoryKey;
   state.examSetupCategory = categoryKey;
 
@@ -544,7 +595,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
         { n: refreshItem.daysSincePass }
       ))}</span></span>`
       : "";
-    const pctCls = levelBest !== null ? (levelBest >= 80 ? "is-ok" : (levelBest >= 50 ? "is-mid" : "is-low")) : "";
+    const pctCls = levelBest !== null ? getExamPercentClass(levelBest) : "";
     const bestHtml = levelBest !== null
       ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
       : "";
@@ -572,7 +623,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
 
   const renderCustomCard = (preset) => {
     const levelBest = getCategoryBestExamPercent(categoryKey, preset.id);
-    const pctCls = levelBest !== null ? (levelBest >= 80 ? "is-ok" : (levelBest >= 50 ? "is-mid" : "is-low")) : "";
+    const pctCls = levelBest !== null ? getExamPercentClass(levelBest) : "";
     const bestHtml = levelBest !== null
       ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
       : "";
@@ -584,7 +635,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
         <div class="exam-sec-head">
           <h2 class="exam-sec-title">${escapeHtml(tr("Eigene Zusammenstellung", "Custom Setup"))}</h2>
         </div>
-        <div class="exam-card-group">
+        <div class="exam-card-group exam-custom-card">
           <div class="exam-custom-card-body">
             <div class="exam-custom-head">
               ${buildExamLevelTileHtml(preset, examMaxLevelNumber)}
@@ -746,8 +797,8 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   container.innerHTML = `
     <p class="exam-setup-intro">
       ${escapeHtml(tr(
-        "1 Versuch pro Frage – prüfungsfest ohne Hilfsschleifen. Am Ende warten Lauscher-Bewertung, Modul-Aufschlüsselung und direkter Hör-Vergleich.",
-        "1 try per question under exam conditions — no unlimited retries. Afterwards you’ll get a Lauscher summary, module breakdown, and instant audio comparison."
+        "1 Versuch pro Frage – prüfungsfest ohne Hilfsschleifen. Am Ende warten dein Ergebnis, die Aufschlüsselung nach Übungen und der direkte Klangvergleich.",
+        "1 try per question under exam conditions — no unlimited retries. Afterwards you’ll get a Lauscher summary, breakdown by exercise, and instant audio comparison."
       ))}
     </p>
 
@@ -773,62 +824,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   `;
   container.querySelector("[data-open-mixed-exams]")?.addEventListener("click", () => openExamSetupPage("mixed"));
 
-  container.querySelectorAll("[data-exam-custom-select]").forEach(sel => {
-    sel.addEventListener("change", () => {
-      const kind = sel.dataset.examCustomSelect;
-      if (kind === "root") {
-        state.settings.intervalCustomRoot = sel.value;
-      } else if (kind === "scale") {
-        state.settings.intervalCustomScale = sel.value;
-        state.settings.intervalCustomScope = getEffectiveIntervalCustomScope(sel.value, state.settings.intervalCustomScope);
-        state.settings.intervalCustomPool = null;
-        const scopeSel = container.querySelector('[data-exam-custom-select="scope"]');
-        if (scopeSel) scopeSel.innerHTML = buildExamCustomIntervalScopeOptionsHtml(sel.value, state.settings.intervalCustomScope);
-      } else if (kind === "scope") {
-        state.settings.intervalCustomScope = sel.value;
-        state.settings.intervalCustomPool = null;
-      }
-      const previewEl = container.querySelector("[data-exam-custom-preview]");
-      if (previewEl) {
-        const pool = getActiveIntervalCustomPool();
-        const poolText = pool.map(k => getLocalizedIntervalDef(k)?.symbol || k).join(" • ");
-        previewEl.textContent = tf("Intervall-Auswahl ({n}): {list}", "Interval Pool ({n}): {list}", { n: pool.length, list: poolText });
-      }
-    });
-  });
-
-  container.querySelectorAll("[data-exam-solf-custom]").forEach(sel => {
-    sel.addEventListener("change", () => {
-      const kind = sel.dataset.examSolfCustom;
-      if (kind === "tonality") {
-        state.settings.solfegeCustomTonality = sel.value === "minor" ? "minor" : "major";
-        const keySel = container.querySelector('[data-exam-solf-custom="key"]');
-        if (keySel) {
-          const curTonality = state.settings.solfegeCustomTonality;
-          Array.from(keySel.options).forEach(opt => {
-            opt.textContent = opt.value === "random"
-              ? tr("Zufall (alle 12)", "Random (all 12)")
-              : getKeyDisplayName(opt.value, curTonality);
-          });
-        }
-      } else if (kind === "key") {
-        state.settings.solfegeCustomKey = sel.value;
-      } else if (kind === "range") {
-        state.settings.solfegeCustomRange = sel.value;
-      } else if (kind === "oct") {
-        state.settings.solfegeCustomOctave = sel.value === "multi" ? "multi" : "single";
-      }
-      const previewEl = container.querySelector("[data-exam-solf-custom-preview]");
-      if (previewEl) {
-        const curTonality = state.settings.solfegeCustomTonality === "minor" ? "minor" : "major";
-        const curRange = state.settings.solfegeCustomRange || "full";
-        const steps = getSolfegeScaleSteps(curTonality);
-        const activeSteps = curRange === "do-fa" ? steps.slice(0, 4) : (curRange === "sol-do" ? steps.slice(4, 8) : steps);
-        const stepText = activeSteps.map(st => getSolfegeDisplayLabel(st.syllable)).join(" • ");
-        previewEl.textContent = tf("Aktive Stufen ({n}): {list}", "Active Degrees ({n}): {list}", { n: activeSteps.length, list: stepText });
-      }
-    });
-  });
+  renderExamCustomControls(container);
 
   container.querySelectorAll("[data-exam-count]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -873,7 +869,19 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   });
 
   if (!options.refreshOnly) {
-    switchView("exam-setup", { skipHistoryPush: Boolean(options.fromHistory) });
+    if (wasSameView) {
+      state.updateHeaderSubtext();
+      if (!skipHistory && typeof appHistoryState !== "undefined" && !appHistoryState.isApplying && prevExamCategory !== categoryKey && typeof pushAppHistory === "function") {
+        pushAppHistory(null);
+      }
+      const viewEl = document.getElementById("viewExamSetup");
+      if (viewEl) viewEl.scrollTop = 0;
+      window.scrollTo?.(0, 0);
+    } else {
+      switchView("exam-setup", { skipHistoryPush: skipHistory, fromHistory: isHistoryNav });
+    }
+  } else {
+    state.updateHeaderSubtext();
   }
 }
 
@@ -1365,8 +1373,8 @@ function syncExamExerciseControls() {
   syncExamPostAnswerDock();
 
   const isFreeEntry = Boolean(state.currentExercise?.isNotationEntry || state.currentExercise?.isRhythmEntry || state.currentExercise?.isMelodyDictation || state.currentExercise?.isCadenceDictation);
-  if (answerSoundBtn) answerSoundBtn.classList.toggle("hidden", isExam || !isNotationStaffMode(state?.currentExercise?.type) || Boolean(state.currentExercise?.isMelodyDictation));
-  if (listenBtn) listenBtn.classList.toggle("hidden", isExam || isFreeEntry || isAuralMode(state.currentExercise?.type) || state.currentExercise?.type === "jazz-progressions" || state.currentExercise?.type === "jazz-phrases" || Boolean(state?.dailyRound?.active) || Boolean(state?.practiceMix?.active) || isNotationSymbolsMode(state?.currentExercise?.type) || isSingMatchMode(state?.currentExercise?.type) || isMidiPlayMode(state?.currentExercise?.type));
+  if (answerSoundBtn) answerSoundBtn.classList.toggle("hidden", isExam || !hasAnswerSoundToggle(state?.currentExercise?.type) || Boolean(state.currentExercise?.isMelodyDictation));
+  listenBtn?.classList.toggle("hidden", isListenOnlyUnavailable());
   if (loopBtn) loopBtn.classList.toggle("hidden", isExam || isFreeEntry);
 
   [keyBtn, notationKeyBtn, notationPaceBtn, timeBtn, bpmBtn, melodyPulseBtn, midiDirBtn].forEach(btn => {
@@ -1857,7 +1865,7 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     state.wrongAnswerData = { chosen: chosenDef, target: ex.targetItem };
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("KNAPP DANEBEN", "NOT QUITE");
+    document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
   }
 
   if (ex.type === "prod-soundstage") {
@@ -1906,6 +1914,11 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     : getExamPickedTargetLine(getSpokenName(selectedKey), getSpokenName(targetKey)));
 }
 
+/** Stufe samt Ton für die Rückschau, z. B. „Re (Cis4)“ in h-Moll. */
+function getExamSolfegeLabel(ex, { syllable, midi }) {
+  return `${getSolfegeDisplayLabel(syllable)} (${getKeyNoteName(ex, midi, MELODY_SYLLABLE_DEGREE[syllable], true)})`;
+}
+
 function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
   const exam = state?.exam;
   if (!exam || !exam.active || exam.currentAnswered || state.solfegeAnswered) return;
@@ -1922,7 +1935,6 @@ function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
   const isCorrect = clickedKeyDef.midi === target.midi ||
     (target.syllable === "Do" && clickedKeyDef.syllable === "Do");
   const chosenNoteName = midiToNote(clickedKeyDef.midi);
-  const preferFlat = FLAT_KEYS.has(state.currentKey) || ex.tonality === "minor";
 
   recordExamQuestionEntry({
     mode: "solfege",
@@ -1930,8 +1942,8 @@ function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
     score: isCorrect ? 1 : 0,
     chosenKey: clickedKeyDef.syllable,
     targetKey: target.syllable,
-    chosenLabel: `${getSolfegeDisplayLabel(clickedKeyDef.syllable)} (${midiToGermanNote(clickedKeyDef.midi, preferFlat)})`,
-    targetLabel: `${getSolfegeDisplayLabel(target.syllable)} (${target.germanNote || midiToGermanNote(target.midi, preferFlat)})`,
+    chosenLabel: getExamSolfegeLabel(ex, clickedKeyDef),
+    targetLabel: getExamSolfegeLabel(ex, target),
     audioSnapshot: {
       type: "solfege",
       rootMidi: ex.rootMidi || HARMONIC_DATA.roots[state.currentKey]?.midi || 60,
@@ -1969,7 +1981,7 @@ function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
     targetEl?.classList.add("key-correct");
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("KNAPP DANEBEN", "NOT QUITE");
+    document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
   }
   document.getElementById("stageMainText").textContent = getSolfegeDisplayLabel(target.syllable);
   const pickedTargetLine = getExamPickedTargetLine(getSolfegeDisplayLabel(clickedKeyDef.syllable), getSolfegeDisplayLabel(target.syllable));
@@ -2366,7 +2378,7 @@ function finalizeExamMelodySlot(ex, idx) {
     chosenLabel: chosenSeqLabel,
     targetLabel: targetSeqLabel,
     detailNote: isDictation
-      ? tf("{pts}/{tot} Pkt. ({hits} komplett)", "{pts}/{tot} pts ({hits} exact)", { pts: Number(totalScoreSum.toFixed(1)), tot: totalSlots, hits: fullHits })
+      ? tf("{pts}/{tot} gelöst ({hits} komplett)", "{pts}/{tot} solved ({hits} exact)", { pts: Number(totalScoreSum.toFixed(1)), tot: totalSlots, hits: fullHits })
       : tf("{hit}/{tot} Töne richtig", "{hit}/{tot} notes right", { hit: fullHits, tot: totalSlots }),
     audioSnapshot: {
       type: "melody",
@@ -2607,11 +2619,12 @@ function handleExamRhythmTapFinished(ex, session, res) {
       extra: res.extraCount
     }),
     targetLabel: `${ex.meterKey} • ${patternShort}`,
-    detailNote: tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }),
+    detailNote: getRhythmTapToleranceText(ex),
     audioSnapshot: {
       type: "rhythm-tap",
       activeBpm: state.activeBpm || 90,
       beatsPerBar: ex.beatsPerBar || 4,
+      targetCellKeys: (ex.tapSlots || []).map(s => s.cellKey),
       expectedOffsets: session.expectedEvents.map(ev => ev.relMs),
       tapsMs: (session.tapsMs || []).slice(0, 24)
     }
@@ -2640,6 +2653,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
     return;
   }
 
+  const diagnosis = diagnoseRhythmTaps(res, session.beatMs);
   for (let i = 0; i < ex.beatsPerBar; i++) {
     const card = document.getElementById(`barCard_${i}`);
     if (!card) continue;
@@ -2652,7 +2666,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
       if (lblEl) lblEl.textContent = hitRest ? tr("Stille!", "Rest!") : tr("✓ Pause", "✓ Rest");
     } else if (beatEvents.some(r => r.status === "missed")) {
       card.classList.add("rhythm-tap-missed");
-      if (lblEl) lblEl.textContent = tr("Daneben", "Missed");
+      if (lblEl) lblEl.textContent = getRhythmTapMissLabel(diagnosis, i);
     } else if (beatEvents.some(r => r.status === "close")) {
       card.classList.add("rhythm-tap-close");
       if (lblEl) lblEl.textContent = tr("~ Knapp", "~ Close");
@@ -2665,7 +2679,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
   if (document.getElementById("centralStageCard")) {
     setCentralStageMode(res.passed ? "stage-playing" : "stage-wrong");
     updateStageMascot(res.passed ? "happy" : "thinking");
-    document.getElementById("stageSubtext").textContent = res.passed ? tr("SAUBER IM TAKT!", "SOLID TIMING!") : tr("KNAPP DANEBEN", "NOT QUITE");
+    document.getElementById("stageSubtext").textContent = res.passed ? tr("SAUBER IM TAKT!", "SOLID TIMING!") : tr("NOCH NICHT GANZ", "NOT QUITE");
     document.getElementById("stageMainText").textContent = `${res.exactCount + res.closeCount}/${totalExpected}`;
     document.getElementById("stageFunctionText").textContent = tf("Ø {avg} • Extra: {extra}", "Avg {avg} • Extra: {extra}", { avg: avgStr, extra: res.extraCount });
   }
@@ -2687,7 +2701,7 @@ function handleExamMidiIntervalAnswer(ex, playedMidi, res, options = {}) {
   const isCorrect = Boolean(res?.ok);
   const rootLbl = task.rootLabel || formatMidiNoteDisplay(task.rootMidi);
   const targetLbl = task.targetLabel || formatMidiNoteDisplay(task.targetMidi);
-  const playedLbl = formatMidiNoteDisplay(playedMidi);
+  const playedLbl = formatMidiPlayNote(playedMidi);
 
   let detailNote = "";
   if (!isCorrect) {
@@ -2705,7 +2719,7 @@ function handleExamMidiIntervalAnswer(ex, playedMidi, res, options = {}) {
     score: isCorrect ? 1 : 0,
     chosenKey: String(playedMidi),
     targetKey: String(task.targetMidi),
-    chosenLabel: `${rootLbl} → ${playedLbl}`,
+    chosenLabel: `${rootLbl} → ${formatMidiPlayNote(playedMidi, { reveal: true })}`,
     targetLabel: `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`,
     detailNote,
     audioSnapshot: {
@@ -2775,9 +2789,7 @@ function handleExamMidiChordAnswer(ex, heldMidis, res) {
   const task = ex.midiTask;
   const sortedHeld = Array.isArray(heldMidis) ? [...heldMidis].sort((a, b) => a - b) : [];
   const isCorrect = Boolean(res?.ok);
-  const chosenDisplay = sortedHeld.length > 0
-    ? sortedHeld.map(formatMidiNoteDisplay).join(" · ")
-    : "–";
+  const formatHeld = options => sortedHeld.map(m => formatMidiPlayNote(m, options)).join(" · ") || "–";
   const targetDisplay = `${task.chordLabel} (${task.toneNamesDisplay})`;
 
   let detailNote = "";
@@ -2791,7 +2803,7 @@ function handleExamMidiChordAnswer(ex, heldMidis, res) {
     score: isCorrect ? 1 : 0,
     chosenKey: sortedHeld.join(","),
     targetKey: (task.targetMidis || []).join(","),
-    chosenLabel: chosenDisplay,
+    chosenLabel: formatHeld({ reveal: true }),
     targetLabel: targetDisplay,
     detailNote,
     audioSnapshot: {
@@ -2808,7 +2820,7 @@ function handleExamMidiChordAnswer(ex, heldMidis, res) {
       setCentralStageMode("stage-playing");
       updateStageMascot("listening");
       document.getElementById("stageSubtext").textContent = tr("ANTWORT ERFASST", "ANSWER RECORDED");
-      document.getElementById("stageMainText").textContent = chosenDisplay;
+      document.getElementById("stageMainText").textContent = formatHeld();
       document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
     }
     scheduleExamAutoAdvance(320);
@@ -2868,13 +2880,13 @@ function handleExamMidiScaleFinished(ex, runRes) {
   if (Number.isFinite(runRes?.anchorMidi)) task.anchorMidi = runRes.anchorMidi; // Oktave der Auswertung auch für die Tasten
 
   const playedDisplay = steps
-    .map(s => (Number.isFinite(s.playedMidi) ? formatMidiNoteDisplay(s.playedMidi) : "?"))
+    .map(s => formatMidiPlayNote(s.playedMidi, { reveal: true }))
     .join(" – ");
   const targetDisplay = `${task.scaleTitle} (${task.scaleNoteNames.join(" – ")})`;
   const errorDetail = wrongSteps.length > 0
     ? wrongSteps.slice(0, 4).map(s => {
-        const got = Number.isFinite(s.playedMidi) ? formatMidiNoteDisplay(s.playedMidi) : "?";
-        const exp = Number.isFinite(s.expectedMidi) ? formatMidiNoteDisplay(s.expectedMidi) : "?";
+        const got = formatMidiPlayNote(s.playedMidi, { reveal: true });
+        const exp = formatMidiPlayNote(s.expectedMidi, { reveal: true });
         return tf("Ton {n}: {got} statt {exp}", "Note {n}: {got} instead of {exp}", { n: s.stepNumber, got, exp });
       }).join(" · ")
     : "";
@@ -2945,7 +2957,7 @@ function skipCurrentExamQuestion() {
   let snapshot = null;
 
   if (curMode === "solfege" && ex?.targetItem) {
-    targetLabel = `${getSolfegeDisplayLabel(ex.targetItem.syllable)} (${ex.targetItem.germanNote || ""})`;
+    targetLabel = getExamSolfegeLabel(ex, ex.targetItem);
     snapshot = {
       type: "solfege",
       rootMidi: HARMONIC_DATA.roots[state.currentKey]?.midi || 60,
@@ -2997,6 +3009,7 @@ function skipCurrentExamQuestion() {
       type: "rhythm-tap",
       activeBpm: state.activeBpm || 90,
       beatsPerBar: ex.beatsPerBar || 4,
+      targetCellKeys: ex.tapSlots.map(s => s.cellKey),
       expectedOffsets: exp,
       tapsMs: null
     };
@@ -3145,7 +3158,7 @@ function abortCategoryExam() {
     state.learningPathViewId = returnPathId;
     switchView("path-detail", { skipHistoryPush: true });
   } else {
-    openExamSetupPage(cat, { skipHistoryPush: true });
+    openExamSetupPage(cat, { skipHistoryPush: true, preserveReturnCategory: true });
   }
 }
 
@@ -3176,7 +3189,7 @@ function completeCategoryExam() {
   });
 
   const prevBest = getCategoryBestExamPercent(exam.categoryKey, exam.levelId);
-  const isNewBest = prevBest === null || percent > prevBest;
+  const isNewBest = prevBest !== null && percent > prevBest;
 
   const entry = sanitizeExamHistoryEntry({
     id: `exam_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
@@ -3249,6 +3262,19 @@ function openExamResultView(examId, options = {}) {
   document.getElementById("examResultTitle")?.focus?.({ preventScroll: true });
 }
 
+/** Rhythmus der Rückschau als Notenbild. Ältere Einträge ohne gespeicherte Kacheln behalten ihren Text. */
+function buildExamRhythmReviewHTML(cellKeys) {
+  if (!Array.isArray(cellKeys) || !cellKeys.length || !cellKeys.every(key => Object.hasOwn(RHYTHM_DICTATION_CELLS, key))) return "";
+  const names = cellKeys.map(key => {
+    const cell = getLocalizedRhythmCell(key);
+    return cell.values ? getRhythmBarLabel(cell) : cell.label;
+  });
+  return `<span class="exam-review-rhythm" dir="ltr" role="img" aria-label="${escapeHtml(names.join("; "))}">${cellKeys.map(key => {
+    const isBar = Boolean(RHYTHM_DICTATION_CELLS[key].values);
+    return `<span class="exam-review-rhythm-cell${isBar ? " is-bar" : ""}">${getRhythmCellSVG(key, isBar ? 62 : 38, 26)}</span>`;
+  }).join("")}</span>`;
+}
+
 function renderExamResultView() {
   const container = document.getElementById("examResultContent");
   const entry = state.activeExamResultObj ||
@@ -3271,7 +3297,7 @@ function renderExamResultView() {
     if (!weakest || pct < weakest.pct) {
       weakest = { mode: b.mode, pct: pct };
     }
-    const barCls = pct >= 80 ? "is-ok" : (pct >= 50 ? "is-mid" : "is-low");
+    const barCls = getExamPercentClass(pct);
     return `
       <div class="exam-breakdown-row">
         <div class="exam-breakdown-meta">
@@ -3306,13 +3332,17 @@ function renderExamResultView() {
     const statusText = isOk
       ? tr("Richtig", "Correct")
       : (isPartial
-          ? tf("{pts} Pkt.", "{pts} pts", { pts: formatExamScoreVal(item.score) })
+          ? tf("Teils gelöst · {pts}", "Partly solved · {pts}", { pts: formatExamScoreVal(item.score) })
           : (isSkipped ? tr("Übersprungen", "Skipped") : tr("Falsch", "Wrong")));
 
     const targetDisplay = item.targetLabel || getExamChoiceDisplayText(item.mode, item.targetKey);
     const chosenDisplay = isSkipped
       ? tr("Übersprungen", "Skipped")
       : (item.chosenLabel || getExamChoiceDisplayText(item.mode, item.chosenKey));
+
+    const isRhythmItem = ["rhythm-dictation", "rhythm-tap"].includes(item.mode);
+    const targetRhythm = isRhythmItem ? buildExamRhythmReviewHTML(snap?.targetCellKeys) : "";
+    const chosenRhythm = isRhythmItem && !isSkipped ? buildExamRhythmReviewHTML(snap?.chosenCellKeys) : "";
 
     const canPlayTarget = Boolean(snap && !snap.isVisualOnly);
     const canPlayChosen = Boolean(
@@ -3345,12 +3375,12 @@ function renderExamResultView() {
           <div class="exam-review-answers">
             <div class="exam-review-line">
               <span class="exam-review-lbl">${escapeHtml(isMidiPlayItem ? tr("Dein Spiel:", "Your play:") : tr("Deine Wahl:", "Your pick:"))}</span>
-              <span>${escapeHtml(chosenDisplay)}${item.detailNote ? ` (${escapeHtml(item.detailNote)})` : ""}</span>
+              <span>${chosenRhythm || escapeHtml(chosenDisplay)}${item.detailNote ? ` (${escapeHtml(item.detailNote)})` : ""}</span>
             </div>
             ${!isOk ? `
               <div class="exam-review-line">
                 <span class="exam-review-lbl">${escapeHtml(tr("Richtig:", "Target:"))}</span>
-                <strong class="exam-review-target">${escapeHtml(targetDisplay)}</strong>
+                <strong class="exam-review-target">${targetRhythm || escapeHtml(targetDisplay)}</strong>
               </div>
             ` : ""}
           </div>
@@ -3370,9 +3400,11 @@ function renderExamResultView() {
     ? `<span class="exam-new-best-pill">${getExamIconSVG("star", 12)}<span>${escapeHtml(tr("Neuer Bestwert!", "New Best!"))}</span></span>`
     : "";
 
-  const refreshBadge = state.activeExamRefreshPassed
-    ? `<span class="exam-new-best-pill is-refresh">${getExamIconSVG("refresh", 12)}<span>${escapeHtml(tr("Wiederholung bestanden", "Repeat passed"))}</span></span>`
-    : "";
+  const passHtml = isExamPassed(entry.percent)
+    ? `<div id="examResultPass" class="exam-result-pass is-passed">${getExamIconSVG(state.activeExamRefreshPassed ? "refresh" : "check", 14)}<span>${escapeHtml(state.activeExamRefreshPassed
+        ? tr("Wiederholung bestanden", "Repeat passed")
+        : tr("Bestanden", "Passed"))}</span></div>`
+    : `<div id="examResultPass" class="exam-result-pass">${escapeHtml(tf("Noch nicht bestanden · Ziel: {n} %", "Not passed yet · Goal: {n} %", { n: EXAM_PASS_PERCENT }))}</div>`;
 
   const reviewFilterHtml = errItemsCount > 0
     ? `
@@ -3390,18 +3422,18 @@ function renderExamResultView() {
   container.innerHTML = `
     <section class="exam-result-hero ${badge.tierCls}">
       <div class="exam-result-emblem ${badge.emblemCls}" aria-hidden="true">${getExamIconSVG(badge.iconKey, 24)}</div>
-      <div id="examResultScore" class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
-      <h2 id="examResultTitle" class="exam-result-title" tabindex="-1" aria-labelledby="examResultScore examResultTitle">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelTitle}`)}</h2>
+      <div id="examResultScore" class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
+      ${passHtml}
+      <h2 id="examResultTitle" class="exam-result-title" tabindex="-1" aria-labelledby="examResultScore examResultPass examResultTitle">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelTitle}`)}</h2>
       <div class="exam-result-badge-row">
         <span class="exam-badge-pill ${badge.emblemCls}">${escapeHtml(badge.title)}</span>
         ${newBestBadge}
-        ${refreshBadge}
       </div>
       <p class="exam-result-sub">${escapeHtml(badge.sub)}</p>
       <div class="exam-metrics-strip">
         <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(`${formatExamScoreVal(entry.earnedScore)} / ${entry.totalQuestions}`)}</span>
-          <span class="exam-metric-lbl">${escapeHtml(tr("Punkte", "Points"))}</span>
+          <span class="exam-metric-lbl">${escapeHtml(tr("Gelöst", "Solved"))}</span>
         </div>
         <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(formatExamDuration(entry.durationSec))}</span>
@@ -3417,7 +3449,7 @@ function renderExamResultView() {
     <section class="exam-result-actions">
       ${hasImprovableWeakest ? `
         <button id="examPracticeWeakestBtn" type="button" class="btn-primary-action">
-          ${escapeHtml(tf("Schwächstes Modul üben: {mod}", "Practice Weakest: {mod}", { mod: getLocalizedExamModeName(weakest.mode) }))}
+          ${escapeHtml(tf("Gezielt üben: {mod}", "Practice Next: {mod}", { mod: getLocalizedExamModeName(weakest.mode) }))}
         </button>
       ` : ""}
       <div class="exam-result-actions-row">
@@ -3429,7 +3461,7 @@ function renderExamResultView() {
     ${breakdownRows ? `
       <section class="exam-result-section">
         <div class="exam-sec-head">
-          <h3 class="exam-sec-title">${escapeHtml(tr("Aufschlüsselung nach Modulen", "Module Breakdown"))}</h3>
+          <h3 class="exam-sec-title">${escapeHtml(tr("Aufschlüsselung nach Übungen", "Breakdown by Exercise"))}</h3>
         </div>
         <div class="exam-card-group exam-breakdown-list">${breakdownRows}</div>
       </section>
@@ -3847,7 +3879,7 @@ function renderExamBestList(history) {
       <div class="account-row account-row-empty">
         <span class="account-row-tile tile-neutral" aria-hidden="true">${getExamIconSVG("trophy", 20)}</span>
         <span class="account-row-sub">${escapeHtml(tr(
-          "Noch keine Prüfung abgelegt. Öffne auf dem Startbildschirm eine Kategorie und wähle „Kategorie-Prüfung ablegen“.",
+          "Noch keine Prüfung abgelegt. Öffne auf der Startseite eine Kategorie und wähle „Kategorie-Prüfung ablegen“.",
           "No exams completed yet. Open any category on Home and tap “Take Category Exam”."
         ))}</span>
       </div>
@@ -3930,7 +3962,7 @@ function renderExamHistoryCard() {
     listEl.innerHTML = `
       <div class="exam-history-empty">
         ${escapeHtml(tr(
-          "Noch keine Prüfung abgelegt. Öffne auf dem Startbildschirm eine Kategorie und wähle „Kategorie-Prüfung ablegen“.",
+          "Noch keine Prüfung abgelegt. Öffne auf der Startseite eine Kategorie und wähle „Kategorie-Prüfung ablegen“.",
           "No exams completed yet. Open any category on Home and tap “Take Category Exam”."
         ))}
       </div>
@@ -3966,7 +3998,7 @@ function renderExamHistoryCard() {
   const rowsHtml = visible.map(entry => {
     const preset = getExamPresetById(entry.categoryKey, entry.levelId);
     const levelShort = preset ? getExamPresetTitleText(preset) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
-    const pctCls = entry.percent >= 80 ? "is-ok" : (entry.percent >= 50 ? "is-mid" : "is-low");
+    const pctCls = getExamPercentClass(entry.percent);
     const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
     return `
       <button type="button" class="exam-history-row" data-open-exam-result="${escapeHtml(entry.id)}">

@@ -172,7 +172,7 @@ function getLocalizedNotationKeySigName(keySigId = "none", shortZero = false) {
   }
   if (safeId === "Gb") {
     const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
-    return isolateKeyNameNote(tr(useIntl ? "G♭-Dur" : "Ges-Dur", "G♭ Major", { fr: "Sol♭ majeur", es: "Sol♭ mayor", it: "Sol♭ maggiore", pl: useIntl ? "G♭-dur" : "Ges-dur", tr: "G♭ Majör", uk: "Соль♭ мажор", ur: useIntl ? "G♭ میجر" : "Ges میجر", ar: useIntl ? "G♭ كبير" : "Ges كبير" }));
+    return isolateKeyNameNote(tr(useIntl ? "G♭-Dur" : "Ges-Dur", "G♭ Major", { fr: "Sol♭ majeur", es: "Sol♭ mayor", it: "Sol♭ maggiore", nl: "G♭ majeur", no: useIntl ? "G♭-dur" : "Gess-dur", pl: useIntl ? "G♭-dur" : "Ges-dur", tr: "G♭ Majör", uk: "Соль♭ мажор", ur: useIntl ? "G♭ میجر" : "Ges میجر", ar: useIntl ? "G♭ كبير" : "Ges كبير", sv: useIntl ? "G♭-dur" : "Gess-dur", el: "Σολ♭ μείζονα" }));
   }
   return getKeyDisplayName(safeId);
 }
@@ -210,9 +210,9 @@ function getNotationMaxLevel(mode) {
 }
 
 function isNotationMode(mode = state?.settings?.mode) {
-  // Blattsingen steht unter Notation, verwendet aber den Ablauf der Singübungen.
+  // Blattsingen und Tabulatur stehen unter Notation, haben aber einen eigenen Ablauf.
   const spec = getExerciseModeSpec(mode);
-  return spec?.category === "notation" && spec.kind !== "sing";
+  return spec?.category === "notation" && spec.kind !== "sing" && !isTabMode(mode);
 }
 
 function isNotationSymbolsMode(mode = state?.settings?.mode) {
@@ -275,6 +275,7 @@ function formatSpelledNotationNote(letter, accidental = 0, octave = 4, includeOc
     base = (NOTATION_GERMAN_SPELLED[safeLetter] && NOTATION_GERMAN_SPELLED[safeLetter][String(safeAcc)]) || safeLetter;
   }
   if (accidental === 2) base += useIntl ? "♯" : "is";
+  if (!useIntl) base = localizeGermanNoteName(base);
   return includeOctave ? `${base}${octave}` : base;
 }
 
@@ -316,6 +317,30 @@ function getNotationLedgerDescription(staffStep) {
     return tf("{n}. Hilfslinie unten", "{n} ledger line(s) below", { n });
   }
   return tf("{n}. Hilfslinie oben", "{n} ledger line(s) above", { n });
+}
+
+/**
+ * Nächste Linie, von der aus man eine Note abzählen kann: die Schlüssellinie oder eine der beiden Außenlinien.
+ * steps zählt Linien und Zwischenräume (negativ = nach unten), 0 heißt: Die Note liegt auf der Schlüssellinie.
+ */
+function getNotationAnchorLine({ clefId, staffStep, keySignatureId }) {
+  const clefStep = (NOTATION_CLEFS[clefId] || NOTATION_CLEFS.treble).anchorStep;
+  const step = staffStep === clefStep ? clefStep
+    : [clefStep, 0, 8].filter(s => s !== staffStep).sort((a, b) => Math.abs(staffStep - a) - Math.abs(staffStep - b))[0];
+  const { letter } = getNotationNoteFromStaffStep(clefId, step);
+  const note = getNotationNoteFromStaffStep(clefId, step, getKeySignatureAccidentalForLetter(keySignatureId || "none", letter), keySignatureId || "none");
+  return { step, line: step / 2 + 1, name: note.shortName, steps: staffStep - step };
+}
+
+function getNotationAnchorText({ line, name, steps }) {
+  if (!steps) return tr("Genau diese Linie zeigt dir der Schlüssel an.", "This is the very line the clef marks.");
+  const vars = { line, name, n: Math.abs(steps) };
+  if (vars.n === 1) return steps > 0
+    ? tf("Auf der {line}. Linie liegt {name}. Gehe von dort 1 Schritt nach oben.", "Line {line} is {name}. Go up 1 step from there.", vars)
+    : tf("Auf der {line}. Linie liegt {name}. Gehe von dort 1 Schritt nach unten.", "Line {line} is {name}. Go down 1 step from there.", vars);
+  return steps > 0
+    ? tf("Auf der {line}. Linie liegt {name}. Gehe von dort {n} Schritte nach oben.", "Line {line} is {name}. Go up {n} steps from there.", vars)
+    : tf("Auf der {line}. Linie liegt {name}. Gehe von dort {n} Schritte nach unten.", "Line {line} is {name}. Go down {n} steps from there.", vars);
 }
 
 function getNotationNoteFromStaffStep(clefId = "treble", staffStep = 4, accidental = 0, keySignatureId = "none", shownAccidental = undefined) {
@@ -751,8 +776,9 @@ function buildNotationStaffSVG(notes, options = {}) {
 
   // Optionale Anker-Linien-Betonung (z. B. für Erklärgrafiken im Wissensmodul)
   const anchorStep = (NOTATION_CLEFS[firstClef] || NOTATION_CLEFS.treble).anchorStep;
-  const anchorHighlightHtml = options.highlightAnchorLine
-    ? `<line x1="${startX}" y1="${notationStepToY(anchorStep)}" x2="${endX}" y2="${notationStepToY(anchorStep)}" stroke="var(--peach-strong)" stroke-width="2.1" opacity="0.68"/>`
+  const markedStep = Number.isFinite(options.markedLineStep) ? options.markedLineStep : options.highlightAnchorLine ? anchorStep : null;
+  const anchorHighlightHtml = markedStep !== null
+    ? `<line class="notation-marked-line" x1="${startX}" y1="${notationStepToY(markedStep)}" x2="${endX}" y2="${notationStepToY(markedStep)}" stroke="var(--peach-strong)" stroke-width="2.1" opacity="0.68"/>`
     : "";
 
   const clefMarkup = getNotationClefGlyphSVG(firstClef, startX + (isExerciseStaff ? 8 : 10), 1, 1);
@@ -940,11 +966,11 @@ const SOLFEGE_SCALE_STEPS = [
 const SOLFEGE_MINOR_SCALE_STEPS = [
   { key: "Do_low",  syllable: "Do",  label: "Grundton (Do)",        semitones: 0,  resolveOffsets: [0] },
   { key: "Re",      syllable: "Re",  label: "2. Stufe (Re → Do)",   semitones: 2,  resolveOffsets: [2, 0] },
-  { key: "Me",      syllable: "Me",  label: "b3. Stufe (Me → Do)",  semitones: 3,  resolveOffsets: [3, 2, 0] },
+  { key: "Me",      syllable: "Me",  label: "♭3. Stufe (Me → Do)",  semitones: 3,  resolveOffsets: [3, 2, 0] },
   { key: "Fa",      syllable: "Fa",  label: "4. Stufe (Fa → Do)",   semitones: 5,  resolveOffsets: [5, 3, 2, 0] },
   { key: "Sol",     syllable: "Sol", label: "5. Stufe (Sol → Do)",  semitones: 7,  resolveOffsets: [7, 8, 10, 12] },
-  { key: "Le",      syllable: "Le",  label: "b6. Stufe (Le → Do)",  semitones: 8,  resolveOffsets: [8, 10, 12] },
-  { key: "Te",      syllable: "Te",  label: "b7. Stufe (Te → Do)",  semitones: 10, resolveOffsets: [10, 12] },
+  { key: "Le",      syllable: "Le",  label: "♭6. Stufe (Le → Do)",  semitones: 8,  resolveOffsets: [8, 10, 12] },
+  { key: "Te",      syllable: "Te",  label: "♭7. Stufe (Te → Do)",  semitones: 10, resolveOffsets: [10, 12] },
   { key: "Do_high", syllable: "Do",  label: "Obere Tonika (Do)",    semitones: 12, resolveOffsets: [12] }
 ];
 
@@ -1183,6 +1209,35 @@ function pickMelodyPhraseTemplate(range, style) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
+/**
+ * Übermäßige Sekunde in harmonisch Moll (Le–Ti, z. B. As–H in c-Moll). In Diktaten und beim Nachsingen unüblich,
+ * deshalb führen Melodien den Leitton über den Grundton oder die Quinte. Stufen ab Do = 0, auch negativ oder über der Oktave.
+ */
+function isAugmentedSecondMove(from, to) {
+  const a = ((from % 7) + 7) % 7;
+  const b = ((to % 7) + 7) % 7;
+  return (a === 5 && b === 6) || (a === 6 && b === 5);
+}
+
+function isHarmonicMinorPool(pool) {
+  return pool.some(step => step.key === "Le") && pool.some(step => step.key === "Ti");
+}
+
+/**
+ * Mögliche Schritte und Terzsprünge vom letzten Ton aus. In harmonisch Moll ohne übermäßige Sekunde. Weil der Leitton
+ * dadurch fast nur noch zum Grundton führt, bleibt dort auch das Pendeln (Ti–Do–Ti–Do) aus.
+ */
+function getLongMelodyMoves(degrees, low, high, isHarmonicMinor) {
+  const prev = degrees[degrees.length - 1];
+  const isSwinging = degrees.length >= 3 && degrees[degrees.length - 3] === prev;
+  return [-2, -1, -1, 1, 1, 2].filter(move => {
+    const next = prev + move;
+    if (next < low || next > high) return false;
+    if (!isHarmonicMinor) return true;
+    return !isAugmentedSecondMove(prev, next) && !(isSwinging && next === degrees[degrees.length - 2]);
+  });
+}
+
 // Diatonische Stufen ab Do = 0. Die Dreiklangsbrechung legt den Tonraum
 // fest, danach führen Schritte und kleine Sprünge zur nächsten Tonika.
 function generateLongMelodySteps(pool, count, wide) {
@@ -1192,9 +1247,10 @@ function generateLongMelodySteps(pool, count, wide) {
   const degrees = [...openings[Math.floor(Math.random() * openings.length)]];
   const low = Math.min(0, ...degrees);
   const high = Math.max(7, ...degrees);
+  const isHarmonicMinor = isHarmonicMinorPool(pool);
   while (degrees.length < count - 1) {
     const prev = degrees[degrees.length - 1];
-    const moves = [-2, -1, -1, 1, 1, 2].filter(move => prev + move >= low && prev + move <= high);
+    const moves = getLongMelodyMoves(degrees, low, high, isHarmonicMinor);
     degrees.push(prev + moves[Math.floor(Math.random() * moves.length)]);
   }
   const last = degrees[degrees.length - 1];
@@ -1227,6 +1283,7 @@ function generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi) {
     w: anchorKeys.has(st.key) ? 3.2 : 1.0
   }));
   const indices = [pickWeightedIdx(startCandidates)];
+  const isHarmonicMinor = isHarmonicMinorPool(pool);
   let lastMove = 0;
 
   for (let i = 1; i < count; i++) {
@@ -1237,6 +1294,7 @@ function generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi) {
     const candidates = [];
 
     for (let cIdx = 0; cIdx <= maxIdx; cIdx++) {
+      if (isHarmonicMinor && isAugmentedSecondMove(prevIdx, cIdx)) continue;
       const diff = cIdx - prevIdx;
       const absDiff = Math.abs(diff);
       let w = 0.3;
@@ -1340,7 +1398,6 @@ function getValidOctaveShifts(keyboardMidi, minMidi = 45, maxMidi = 84) {
 
 // Tonnamen-Tabellen, midiToNote & midiToGermanNote liegen zentral in js/music-utils.js
 const FLAT_KEYS = new Set(["F", "Bb", "Eb", "Ab", "Db"]);
-const MINOR_INTERVAL_KEYS = new Set(["m2", "m3", "m6", "m7", "m9", "m10"]);
 
 const HARMONIC_DATA = {
   roots: {
@@ -1362,44 +1419,44 @@ const HARMONIC_DATA = {
     "I":     { roman: "I",     label: "Tonika",           short: "Tonika",     semitones: 0,  type: "maj",  bassOffset: 0 },
     "I7":    { roman: "I7",    label: "Tonika-Dom.7",     short: "I7",         semitones: 0,  type: "dom7", bassOffset: 0 },
     "Imaj7": { roman: "Imaj7", label: "Tonika-Maj7",      short: "Imaj7",      semitones: 0,  type: "maj7", bassOffset: 0 },
-    "ii":    { roman: "ii",    label: "Moll-Subdom.",     short: "ii (Moll)",  semitones: 2,  type: "min",  bassOffset: 2 },
-    "iii":   { roman: "iii",   label: "Moll-Mediante",    short: "iii (Moll)", semitones: 4,  type: "min",  bassOffset: 4 },
+    "ii":    { roman: "ii",    label: "Subdominant-Parallele", semitones: 2,  type: "min",  bassOffset: 2 },
+    "iii":   { roman: "iii",   label: "Dominant-Parallele", semitones: 4,  type: "min",  bassOffset: 4 },
     "III7":  { roman: "III7",  label: "Zwischendom. III", short: "III7",       semitones: 4,  type: "dom7", bassOffset: 4 },
     "IV":    { roman: "IV",    label: "Subdominante",     short: "Subdom.",    semitones: 5,  type: "maj",  bassOffset: 5 },
     "IV7":   { roman: "IV7",   label: "Subdom.-Dom.7",    short: "IV7",        semitones: 5,  type: "dom7", bassOffset: 5 },
-    "iv":    { roman: "iv",    label: "Moll-Subdom.",     short: "iv (Moll)",  semitones: 5,  type: "min",  bassOffset: 5 },
+    "iv":    { roman: "iv",    label: "Moll-Subdominante", semitones: 5,  type: "min",  bassOffset: 5 },
     "V":     { roman: "V",     label: "Dominante",        short: "Dominante",  semitones: 7,  type: "maj",  bassOffset: 7 },
     "V7":    { roman: "V7",    label: "Dominant-7",       short: "Dom. 7",     semitones: 7,  type: "dom7", bassOffset: 7 },
     "Vsus4": { roman: "Vsus4", label: "Dom.-Vorhalt",     short: "Vsus4",      semitones: 7,  type: "sus4", bassOffset: 7 },
-    "vi":    { roman: "vi",    label: "Moll-Parallele",   short: "Moll-Par.",  semitones: 9,  type: "min",  bassOffset: 9 },
-    "bVI":   { roman: "bVI",   label: "Modal-bVI",        short: "bVI",        semitones: 8,  type: "maj",  bassOffset: 8 },
-    "bVII":  { roman: "bVII",  label: "Modal-bVII",       short: "bVII",       semitones: 10, type: "maj",  bassOffset: 10 },
-    "V/V":   { roman: "V/V",   label: "Doppeldom.",       short: "V/V",        semitones: 2,  type: "maj",  bassOffset: 2 },
-    "bII7":  { roman: "bII7",  label: "Tritonussub.",     short: "bII7 (Sub)", semitones: 1,  type: "dom7", bassOffset: 1 },
+    "vi":    { roman: "vi",    label: "Tonika-Parallele", semitones: 9,  type: "min",  bassOffset: 9 },
+    "bVI":   { roman: "♭VI",   label: "Modal-♭VI",        short: "♭VI",        semitones: 8,  type: "maj",  bassOffset: 8 },
+    "bVII":  { roman: "♭VII",  label: "Modal-♭VII",       short: "♭VII",       semitones: 10, type: "maj",  bassOffset: 10 },
+    "V/V":   { roman: "V/V",   label: "Doppeldominante", semitones: 2,  type: "maj",  bassOffset: 2 },
+    "bII7":  { roman: "♭II7",  label: "Tritonussubstitution", semitones: 1,  type: "dom7", bassOffset: 1 },
 
     // Stufen für Moll-Kadenzen (Funktionsbezeichnungen bezogen auf die Moll-Tonika)
     "i":     { roman: "i",     label: "Moll-Tonika",      short: "Tonika",     semitones: 0,  type: "min",  bassOffset: 0 },
-    "iio":   { roman: "ii°",   label: "Verminderte II",   short: "ii° (verm.)", semitones: 2, type: "dim",  bassOffset: 2 },
-    "ii7b5": { roman: "iiø7",  label: "Halbverminderte II", short: "iiø7",     semitones: 2,  type: "m7b5", bassOffset: 2 },
-    "III":   { roman: "III",   label: "Dur-Parallele",    short: "Dur-Par.",   semitones: 3,  type: "maj",  bassOffset: 3 },
-    "v":     { roman: "v",     label: "Moll-Dominante",   short: "v (Moll)",   semitones: 7,  type: "min",  bassOffset: 7 },
-    "VI":    { roman: "VI",    label: "VI. Stufe (Dur)",  short: "VI",         semitones: 8,  type: "maj",  bassOffset: 8 },
-    "VII":   { roman: "VII",   label: "VII. Stufe (Dur)", short: "VII",        semitones: 10, type: "maj",  bassOffset: 10 },
-    "N6":    { roman: "N6",    label: "Neapolitaner (♭II⁶)", short: "N6",      semitones: 1,  type: "maj",  bassOffset: 5 },
+    "iio":   { roman: "ii°",   label: "Verminderte II", semitones: 2, type: "dim",  bassOffset: 2 },
+    "ii7b5": { roman: "iiø7",  label: "Halbverminderte II", semitones: 2,  type: "m7b5", bassOffset: 2 },
+    "III":   { roman: "III",   label: "Tonika-Parallele", semitones: 3,  type: "maj",  bassOffset: 3 },
+    "v":     { roman: "v",     label: "Moll-Dominante", semitones: 7,  type: "min",  bassOffset: 7 },
+    "VI":    { roman: "VI",    label: "Tonika-Gegenklang", semitones: 8,  type: "maj",  bassOffset: 8 },
+    "VII":   { roman: "VII",   label: "Dominant-Parallele", semitones: 10, type: "maj",  bassOffset: 10 },
+    "N6":    { roman: "N6",    label: "Neapolitaner (♭II⁶)", semitones: 1,  type: "maj",  bassOffset: 5 },
 
     // B6: Kadenz-Umkehrungen (Stufe 5 und Schlussarten). bassOffset = Basston über der Tonika,
     // upper = Oberstimmen über dem Akkordgrundton (Grundlage für den Satz: keine Leitton- oder
     // Terzverdopplung im Sextakkord, im Quartsextvorhalt die Quinte verdoppelt).
     "I6":    { roman: "I⁶",    label: "Tonika-Sextakkord", short: "Terz im Bass",  semitones: 0,  type: "maj",  bassOffset: 4,  upper: [0, 7, 12], upperAlt: [0, 7, 19] },
     "I64":   { roman: "I⁶₄",   label: "Quartsextvorhalt",  short: "Quinte im Bass", semitones: 0, type: "maj",  bassOffset: 7,  upper: [0, 4, 7] },
-    "ii6":   { roman: "ii⁶",   label: "Subdominant-Sextakkord", short: "ii⁶",      semitones: 2,  type: "min",  bassOffset: 5,  upper: [0, 3, 7] },
-    "ii65":  { roman: "ii⁶₅",  label: "Subdominante mit Sixte ajoutée", short: "ii⁶₅", semitones: 2, type: "m7", bassOffset: 5, upper: [0, 7, 10] },
+    "ii6":   { roman: "ii⁶",   label: "Subdominant-Sextakkord", semitones: 2,  type: "min",  bassOffset: 5,  upper: [0, 3, 7] },
+    "ii65":  { roman: "ii⁶₅",  label: "Subdominante mit Sixte ajoutée", semitones: 2, type: "m7", bassOffset: 5, upper: [0, 7, 10] },
     "V6":    { roman: "V⁶",    label: "Dominant-Sextakkord", short: "Leitton im Bass", semitones: 7, type: "maj", bassOffset: 11, upper: [0, 7, 12], upperAlt: [0, 7, 19] },
-    "V65":   { roman: "V⁶₅",   label: "Dominant-Quintsextakkord", short: "V⁶₅",    semitones: 7,  type: "dom7", bassOffset: 11, upper: [0, 7, 10] },
+    "V65":   { roman: "V⁶₅",   label: "Dominant-Quintsextakkord", semitones: 7,  type: "dom7", bassOffset: 11, upper: [0, 7, 10] },
     "i6":    { roman: "i⁶",    label: "Moll-Tonika-Sextakkord", short: "Terz im Bass", semitones: 0, type: "min", bassOffset: 3, upper: [0, 7, 12], upperAlt: [0, 7, 19] },
     "i64":   { roman: "i⁶₄",   label: "Quartsextvorhalt (Moll)", short: "Quinte im Bass", semitones: 0, type: "min", bassOffset: 7, upper: [0, 3, 7] },
-    "iio6":  { roman: "ii°⁶",  label: "Verminderter Sextakkord", short: "ii°⁶",    semitones: 2,  type: "dim",  bassOffset: 5,  upper: [0, 3, 6] },
-    "ii7b5_65": { roman: "iiø⁶₅", label: "Halbverminderter Quintsextakkord", short: "iiø⁶₅", semitones: 2, type: "m7b5", bassOffset: 5, upper: [0, 6, 10] }
+    "iio6":  { roman: "ii°⁶",  label: "Verminderter Sextakkord", semitones: 2,  type: "dim",  bassOffset: 5,  upper: [0, 3, 6] },
+    "ii7b5_65": { roman: "iiø⁶₅", label: "Halbverminderter Quintsextakkord", semitones: 2, type: "m7b5", bassOffset: 5, upper: [0, 6, 10] }
   },
 
   intervals: {
@@ -1651,6 +1708,7 @@ function voiceCadenceProgression(degKeys, rootMidi, { previousChord = null, reso
 }
 
 const CHORD_LEVEL_POOLS = {
+  [CHORD_ENTRY_LEVEL]: ["maj", "min"],
   1: ["maj", "min", "dim", "aug"],
   2: ["maj", "min", "dim", "aug", "sus4", "7", "maj7", "m7"],
   3: ["maj", "min", "dim", "aug", "sus4", "7", "maj7", "m7", "sus2", "m7b5", "dim7", "mMaj7"],
@@ -1785,7 +1843,8 @@ function getChordQualityLevelShortLabels() {
     2: tr("Sept & Sus", "7th & Sus"),
     3: tr("Erweitert", "Extended"),
     4: tr("Jazz & Optionstöne", "Jazz Tensions"),
-    5: tr("Prüfungsnah vierstimmig", "Exam-style four-part")
+    5: tr("Prüfungsnah vierstimmig", "Exam-style four-part"),
+    [CHORD_ENTRY_LEVEL]: tr("Dur oder Moll", "Major or minor")
   };
 }
 
@@ -1803,8 +1862,8 @@ function getChordInversionLevelShortLabels() {
 /** Kurzbezeichnungen der Schlussarten-Stufen (Kopfzeile, Mixe, Hausaufgaben) */
 function getCadenceEndingLevelShortLabels() {
   return {
-    1: tr("Ganz- & Halbschluss", "Perfect & imperfect"),
-    2: tr("+ Trugschluss", "+ Interrupted"),
+    1: tr("Ganz- & Halbschluss", "Authentic & half"),
+    2: tr("+ Trugschluss", "+ Deceptive"),
     3: tr("Alle vier", "All four"),
     4: tr("Mit Umkehrungen", "With inversions")
   };
@@ -2063,8 +2122,8 @@ const RHYTHM_DICTATION_CELLS = {
   rest:             { key: "rest",             symbol: "Pause", short: "Pause",         label: "Viertelpause (Stille)",             offsets: [] },
   offbeat:          { key: "offbeat",          symbol: "und",   short: "Offbeat",       label: "Achtelpause + Achtel („und“)",      offsets: [0.5] },
   triplet:          { key: "triplet",          symbol: "3×♪",   short: "Triole",        label: "Achteltriole (3 gleichmäßige)",     offsets: [0, 1 / 3, 2 / 3] },
-  eighths16:        { key: "eighths16",        symbol: "♪♬",   short: "Lang-k-k",      label: "Achtel + zwei Sechzehntel",         offsets: [0, 0.5, 0.75] },
-  sixteenths8:      { key: "sixteenths8",      symbol: "♬♪",   short: "K-k-lang",      label: "Zwei Sechzehntel + Achtel",         offsets: [0, 0.25, 0.5] },
+  eighths16:        { key: "eighths16",        symbol: "♪♬",   short: "Lang–kurz–kurz", label: "Achtel + zwei Sechzehntel",         offsets: [0, 0.5, 0.75] },
+  sixteenths8:      { key: "sixteenths8",      symbol: "♬♪",   short: "Kurz–kurz–lang", label: "Zwei Sechzehntel + Achtel",         offsets: [0, 0.25, 0.5] },
   sixteenth4:       { key: "sixteenth4",       symbol: "♬",     short: "4×16tel",       label: "Vier Sechzehntel",                  offsets: [0, 0.25, 0.5, 0.75] },
   dotEighth16:      { key: "dotEighth16",      symbol: "♩.♬",  short: "Lang–kurz",     label: "Punktierte Achtel + Sechzehntel",   offsets: [0, 0.75] },
   sixteenDotEighth: { key: "sixteenDotEighth", symbol: "♬♩.",  short: "Kurz–lang",     label: "Sechzehntel + punktierte Achtel",   offsets: [0, 0.25] },
@@ -2142,6 +2201,8 @@ function getRhythmBarLabel(cell) {
   }).join(", ");
 }
 
+const RHYTHM_TAP_SHIFT_EARLY_MS = 50;  // so viel gleichmäßiger Versatz zählt nicht als Fehler
+const RHYTHM_TAP_SHIFT_LATE_MS = 90;
 const RHYTHM_TAP_LEVELS = {
   1: { label: "Puls-Anker",        toleranceMs: 115, meters: ["4/4"],       cells: ["quarter", "rest"],                               blind: false },
   2: { label: "Achtel & 3/4",      toleranceMs: 90,  meters: ["4/4", "3/4"], cells: ["quarter", "rest", "eighth2"],                   blind: false },
@@ -2377,44 +2438,83 @@ function buildRhythmGrooveEvents(ex, overrideKey = null, bpm = 90) {
   return { events, totalMs: 8 * beatMs, barMs: 4 * beatMs };
 }
 
-/**
- * Bewertet angetippte Zeitpunkte (ms relativ zum Start der Spieler-Zählzeit) gegen erwartete Zielzeitpunkte.
- * Nutzt Minimum-Distance-Matching, damit ein leicht verschobener Schlag keine Nachbarn verdrängt.
- */
-function evaluateRhythmTaps(expectedEvents, actualTapsMs, toleranceMs) {
-  const maxWindow = toleranceMs * 1.35;
-  const exactWindow = toleranceMs * 0.65;
+/** Ordnet Taps den Zielzeitpunkten zu, der kleinste Abstand zuerst. Je Ziel { tapIdx, diff } oder null. */
+function matchRhythmTaps(expectedMs, tapsMs, windowMs, shiftMs = 0) {
   const pairs = [];
-
-  expectedEvents.forEach((ev, expIdx) => {
-    actualTapsMs.forEach((tapMs, tapIdx) => {
-      const diff = tapMs - ev.relMs;
-      const absDiff = Math.abs(diff);
-      if (absDiff <= maxWindow) {
-        pairs.push({ expIdx, tapIdx, diff, absDiff });
-      }
+  expectedMs.forEach((targetMs, expIdx) => {
+    tapsMs.forEach((tapMs, tapIdx) => {
+      const diff = tapMs - shiftMs - targetMs;
+      if (Math.abs(diff) <= windowMs) pairs.push({ expIdx, tapIdx, diff });
     });
   });
-
-  pairs.sort((a, b) => a.absDiff - b.absDiff);
-
-  const usedExp = new Set();
+  pairs.sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff));
+  const matches = expectedMs.map(() => null);
   const usedTaps = new Set();
-  const expResults = expectedEvents.map(ev => ({
+  pairs.forEach(({ expIdx, tapIdx, diff }) => {
+    if (matches[expIdx] || usedTaps.has(tapIdx)) return;
+    usedTaps.add(tapIdx);
+    matches[expIdx] = { tapIdx, diff };
+  });
+  return matches;
+}
+
+/**
+ * Kleinster gleichmäßiger Versatz, mit dem die meisten Taps treffen. Wer im Takt bleibt, aber durch Kopfhörer, Gerät
+ * oder Gewohnheit immer gleich viel zu früh oder zu spät ankommt, soll daran nicht scheitern.
+ */
+function findRhythmTapShift(expectedMs, tapsMs, windowMs, earlyMs, lateMs) {
+  const countHits = shift => matchRhythmTaps(expectedMs, tapsMs, windowMs, shift).filter(Boolean).length;
+  let best = 0;
+  let bestHits = countHits(0);
+  for (let step = 10; step <= Math.max(earlyMs, lateMs) && bestHits < tapsMs.length; step += 10) {
+    for (const shift of [step, -step]) {
+      if (shift > lateMs || -shift > earlyMs) continue;
+      const hits = countHits(shift);
+      if (hits > bestHits) {
+        best = shift;
+        bestHits = hits;
+      }
+    }
+  }
+  return best;
+}
+
+/** Auf Stufe 1 und 2 geht es um den Puls, die Zahl in Millisekunden erscheint erst ab Stufe 3 */
+function isRhythmTapToleranceShown(ex) {
+  return Number(ex?.level) >= 3;
+}
+
+function getRhythmTapToleranceText(ex) {
+  return isRhythmTapToleranceShown(ex) ? tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }) : "";
+}
+
+/** Kopfzeile über dem Klopf-Raster: Taktart, ab Stufe 3 mit Toleranz */
+function getRhythmTapHeaderBadge(ex) {
+  return isRhythmTapToleranceShown(ex) ? `${ex.meterKey} • ±${ex.toleranceMs} ms` : ex.meterKey;
+}
+
+/**
+ * Bewertet angetippte Zeitpunkte (ms relativ zum Start der Spieler-Zählzeit) gegen erwartete Zielzeitpunkte.
+ * Minimum-Distance-Matching, damit ein leicht verschobener Schlag keine Nachbarn verdrängt.
+ * diffMs bleibt der gemessene Abstand, nur die Einstufung rechnet einen gleichmäßigen Versatz heraus.
+ * Mit barMs zählt ein Schlag auf die nächste Eins nicht als zu viel: Wer im Puls bleibt, klopft dort von selbst weiter.
+ */
+function evaluateRhythmTaps(expectedEvents, actualTapsMs, toleranceMs, { barMs = Infinity } = {}) {
+  const maxWindow = toleranceMs * 1.35;
+  const exactWindow = toleranceMs * 0.65;
+  const expectedMs = expectedEvents.map(ev => ev.relMs);
+  const minGapMs = expectedMs.reduce((gap, t, i) => i ? Math.min(gap, t - expectedMs[i - 1]) : gap, Infinity);
+  const shiftMs = findRhythmTapShift(expectedMs, actualTapsMs, maxWindow,
+    Math.min(RHYTHM_TAP_SHIFT_EARLY_MS, minGapMs * 0.25), Math.min(RHYTHM_TAP_SHIFT_LATE_MS, minGapMs * 0.4));
+  const matches = matchRhythmTaps(expectedMs, actualTapsMs, maxWindow, shiftMs);
+  const usedTaps = new Set(matches.map(match => match?.tapIdx));
+  const expResults = expectedEvents.map((ev, i) => ({
     ...ev,
-    status: "missed",
-    diffMs: null
+    status: !matches[i] ? "missed" : Math.abs(matches[i].diff) <= exactWindow ? "exact" : "close",
+    diffMs: matches[i] ? Math.round(matches[i].diff + shiftMs) : null
   }));
 
-  pairs.forEach(p => {
-    if (usedExp.has(p.expIdx) || usedTaps.has(p.tapIdx)) return;
-    usedExp.add(p.expIdx);
-    usedTaps.add(p.tapIdx);
-    expResults[p.expIdx].status = p.absDiff <= exactWindow ? "exact" : "close";
-    expResults[p.expIdx].diffMs = Math.round(p.diff);
-  });
-
-  const extraTapsMs = actualTapsMs.filter((_, idx) => !usedTaps.has(idx));
+  const extraTapsMs = actualTapsMs.filter((tapMs, idx) => !usedTaps.has(idx) && tapMs - shiftMs < barMs - maxWindow);
   const exactCount = expResults.filter(r => r.status === "exact").length;
   const closeCount = expResults.filter(r => r.status === "close").length;
   const missedCount = expResults.filter(r => r.status === "missed").length;
@@ -2434,6 +2534,46 @@ function evaluateRhythmTaps(expectedEvents, actualTapsMs, toleranceMs) {
     avgDiffMs,
     passed: missedCount === 0 && extraCount === 0
   };
+}
+
+/**
+ * Was bei einer Klopfrunde nicht stimmte: "empty", "early", "late", "missing", "extra", "mixed" oder null.
+ * Ein Schlag neben dem Zeitfenster gehört zum nächsten verfehlten Ziel, solange er höchstens einen halben Schlag entfernt ist.
+ * offBeats nennt dazu die betroffenen Zählzeiten mit Abstand in ms (negativ = zu früh).
+ */
+function diagnoseRhythmTaps(res, beatMs) {
+  if (res.passed) return { kind: null, offBeats: [] };
+  if (!res.extraCount && !res.exactCount && !res.closeCount) return { kind: "empty", offBeats: [] };
+  const missed = res.expResults.filter(r => r.status === "missed");
+  const offBeats = matchRhythmTaps(missed.map(r => r.relMs), res.extraTapsMs, beatMs / 2)
+    .flatMap((match, i) => match ? [{ beatIdx: missed[i].beatIdx, diffMs: Math.round(match.diff) }] : []);
+  if (offBeats.length) {
+    const early = offBeats.filter(o => o.diffMs < 0).length;
+    return { kind: early === offBeats.length ? "early" : early ? "mixed" : "late", offBeats };
+  }
+  return { kind: res.missedCount ? "missing" : "extra", offBeats };
+}
+
+/** Beschriftung einer Zählzeit, auf der ein Schlag fehlt */
+function getRhythmTapMissLabel({ offBeats }, beatIdx) {
+  const off = offBeats.find(o => o.beatIdx === beatIdx);
+  return !off ? tr("Verpasst", "Missed") : off.diffMs < 0 ? tr("Zu früh", "Early") : tr("Zu spät", "Late");
+}
+
+function getRhythmTapHint({ kind, offBeats }) {
+  const beat = offBeats[0]?.beatIdx + 1;
+  switch (kind) {
+    case "empty": return tr("Kein Schlag angekommen. Klopfe nach dem Vorzähler mit.", "No taps received. Join in after the count-in.");
+    case "early": return offBeats.length > 1
+      ? tr("Du klopfst zu früh. Warte den Schlag ab.", "You’re tapping too early. Wait for the beat.")
+      : tf("Zu früh bei Schlag {n}. Warte ihn ab.", "Too early on beat {n}. Wait for it.", { n: beat });
+    case "late": return offBeats.length > 1
+      ? tr("Du klopfst zu spät. Zähle innerlich mit.", "You’re tapping too late. Count along in your head.")
+      : tf("Zu spät bei Schlag {n}. Zähle innerlich mit.", "Too late on beat {n}. Count along in your head.", { n: beat });
+    case "mixed": return tr("Mal zu früh, mal zu spät. Zähle gleichmäßig mit.", "Sometimes early, sometimes late. Keep a steady count.");
+    case "missing": return tr("Es fehlen Schläge.", "Some taps are missing.");
+    default: return tr("Du hast zu oft getippt.", "You tapped too many times.");
+  }
 }
 
 const PROD_FREQUENCIES = {
@@ -2474,49 +2614,49 @@ const MODES_TRAINING_DATA = {
   },
   "dorian": {
     key: "dorian", degree: 2, roman: "Dorisch", short: "Moll mit ♮6",
-    label: "Dorisch (1 2 b3 4 5 6 b7)",
+    label: "Dorisch (1 2 ♭3 4 5 6 ♭7)",
     intervals: [0, 2, 3, 5, 7, 9, 10, 12],
     charTurn: [0, 3, 7, 9, 10, 7],
     vampOffsets: [[0, 3, 7, 10], [5, 9, 12]]
   },
   "phrygian": {
-    key: "phrygian", degree: 3, roman: "Phrygisch", short: "Moll mit b2",
-    label: "Phrygisch (1 b2 b3 4 5 b6 b7)",
+    key: "phrygian", degree: 3, roman: "Phrygisch", short: "Moll mit ♭2",
+    label: "Phrygisch (1 ♭2 ♭3 4 5 ♭6 ♭7)",
     intervals: [0, 1, 3, 5, 7, 8, 10, 12],
     charTurn: [0, 3, 7, 8, 1, 0],
     vampOffsets: [[0, 3, 7], [1, 5, 8]]
   },
   "lydian": {
-    key: "lydian", degree: 4, roman: "Lydisch", short: "Dur mit #4",
-    label: "Lydisch (1 2 3 #4 5 6 7)",
+    key: "lydian", degree: 4, roman: "Lydisch", short: "Dur mit ♯4",
+    label: "Lydisch (1 2 3 ♯4 5 6 7)",
     intervals: [0, 2, 4, 6, 7, 9, 11, 12],
     charTurn: [0, 4, 7, 6, 7, 11],
     vampOffsets: [[0, 4, 7, 11], [2, 6, 9]]
   },
   "mixolydian": {
-    key: "mixolydian", degree: 5, roman: "Mixolydisch", short: "Dur mit b7",
-    label: "Mixolydisch (1 2 3 4 5 6 b7)",
+    key: "mixolydian", degree: 5, roman: "Mixolydisch", short: "Dur mit ♭7",
+    label: "Mixolydisch (1 2 3 4 5 6 ♭7)",
     intervals: [0, 2, 4, 5, 7, 9, 10, 12],
     charTurn: [0, 4, 7, 10, 9, 7],
     vampOffsets: [[0, 4, 7], [-2, 2, 5]]
   },
   "aeolian": {
-    key: "aeolian", degree: 6, roman: "Äolisch", short: "Natürliches Moll (b6, b7)",
-    label: "Äolisch (1 2 b3 4 5 b6 b7)",
+    key: "aeolian", degree: 6, roman: "Äolisch", short: "Natürliches Moll (♭6, ♭7)",
+    label: "Äolisch (1 2 ♭3 4 5 ♭6 ♭7)",
     intervals: [0, 2, 3, 5, 7, 8, 10, 12],
     charTurn: [0, 3, 7, 8, 7, 10],
     vampOffsets: [[0, 3, 7], [-4, 0, 3]]
   },
   "locrian": {
-    key: "locrian", degree: 7, roman: "Lokrisch", short: "Moll mit b2 & b5",
-    label: "Lokrisch (1 b2 b3 4 b5 b6 b7)",
+    key: "locrian", degree: 7, roman: "Lokrisch", short: "Moll mit ♭2 & ♭5",
+    label: "Lokrisch (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)",
     intervals: [0, 1, 3, 5, 6, 8, 10, 12],
     charTurn: [0, 3, 6, 1, 0],
     vampOffsets: [[0, 3, 6, 10], [1, 5, 8]]
   },
   "harm_minor": {
-    key: "harm_minor", roman: "Harm. Moll", short: "Moll mit #7",
-    label: "Harmonisch Moll (b6 & Leitton 7)",
+    key: "harm_minor", roman: "Harm. Moll", short: "Moll mit ♯7",
+    label: "Harmonisch Moll (♭6 & Leitton 7)",
     intervals: [0, 2, 3, 5, 7, 8, 11, 12],
     charTurn: [0, 3, 7, 8, 11, 12],
     vampOffsets: [[0, 3, 7], [7, 11, 14, 17]]
@@ -2579,6 +2719,41 @@ const DEGREE_FUNCTION_SYMBOLS = Object.freeze({
   "i6": "t₃", "i64": "D⁶₄", "iio6": "s⁶", "ii7b5_65": "s⁶₅"
 });
 
+/**
+ * Zweite Zeile unter dem Symbol einer Kadenz-Stufe: Sie erklärt es, statt es zu wiederholen („V/V“ → „Doppeldominante“).
+ * Dur und Moll getrennt: Die Tonika-Parallele ist in Dur vi (Tp), in Moll III (tP). Namen wie im Nashville-Werkzeug und
+ * passend zu den Symbolen oben.
+ */
+function getDegreeCaption(degKey) {
+  switch (degKey) {
+    case "ii":    return tr("Subdom.-Parallele", "Supertonic");
+    case "iii":   return tr("Dominant-Parallele", "Mediant");
+    case "vi":    return tr("Tonika-Parallele", "Relative minor");
+    case "iv":    return tr("Moll-Subdom.", "Minor subdom.");
+    case "V/V":   return tr("Doppeldominante", "Secondary dominant");
+    case "bII7":  return tr("Tritonussubstitution", "Tritone substitution");
+    case "iio":   return tr("Vermindert", "Diminished");
+    case "ii7b5": return tr("Halbvermindert", "Half-diminished");
+    case "III":   return tr("Tonika-Parallele", "Relative major");
+    case "v":     return tr("Moll-Dominante", "Minor dominant");
+    case "VI":    return tr("Tonika-Gegenklang", "Submediant");
+    case "VII":   return tr("Dominant-Parallele", "Subtonic");
+    case "N6":    return tr("Neapolitaner", "Neapolitan");
+    // Umkehrungen nennen wie I⁶ und V⁶ den Ton im Bass
+    case "ii6":
+    case "ii65":
+    case "iio6":
+    case "ii7b5_65": return getLocalizedDegreeDef("I6").short;
+    case "V65":      return getLocalizedDegreeDef("V6").short;
+    default:         return "";
+  }
+}
+
+/** Weicher Trennstrich für lange Zusammensetzungen: „Doppel-dominante“ steht in schmalen Kacheln zweizeilig. */
+function addCaptionBreak(caption) {
+  return caption.replace(/^(Doppel|Tritonus|Halb|Neapo)(?=[a-z])/, "$1\u00ad");
+}
+
 const HARMONY_LABEL_MODES = Object.freeze(["roman", "functions"]);
 
 function isHarmonyFunctionLabelsActive() {
@@ -2588,8 +2763,9 @@ function isHarmonyFunctionLabelsActive() {
 /** Anzeige-Symbol einer Kadenz-Stufe gemäß Einstellung (römisch oder Funktion); Schlüssel bleibt intern. */
 function formatDegreeDisplaySymbol(degKey, romanFallback = null) {
   const roman = romanFallback || HARMONIC_DATA.degrees[degKey]?.roman || String(degKey || "");
-  if (!isHarmonyFunctionLabelsActive()) return roman;
-  return DEGREE_FUNCTION_SYMBOLS[degKey] || roman;
+  if (isHarmonyFunctionLabelsActive() && DEGREE_FUNCTION_SYMBOLS[degKey]) return DEGREE_FUNCTION_SYMBOLS[degKey];
+  // In Urdu/Arabisch rückte ein führendes ♭ sonst hinter die Stufe
+  return roman.startsWith("♭") && ["ur", "ar"].includes(getAppLanguage()) ? `\u2066${roman}\u2069` : roman;
 }
 
 // ---------- B6: Schlussarten ----------

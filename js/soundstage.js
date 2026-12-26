@@ -504,7 +504,7 @@ function generateProdSoundstageExercise() {
   if (lvl === 1 || lvl === 2) {
     const zones = getSoundstageZonesForLevel(lvl);
     const zoneKeys = zones.map(z => z.key);
-    const scope = `prod-soundstage|L${lvl}`;
+    const scope = `prod-soundstage:${lvl}`;
     const prevKey = state.currentExercise?.type === "prod-soundstage" ? state.currentExercise.reviewKey : null;
     const chosenZoneKey = typeof pickTargetKeyWithSessionReview === "function"
       ? pickTargetKeyWithSessionReview(scope, zoneKeys, prevKey)
@@ -732,7 +732,7 @@ function buildSoundstageVisualSVG(ex) {
     markersSvg += `
       <g class="ss-marker is-mystery">
         <circle cx="${cx}" cy="${cy - 54}" r="14" fill="var(--surface-white)" stroke="${meta.colorHex}" stroke-width="2" stroke-dasharray="3 2.5" />
-        <text x="${cx}" y="${cy - 49.5}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" fill="${meta.colorHex}">?</text>
+        <text x="${cx}" y="${cy - 49.5}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" fill="var(--raccoon-dark)">?</text>
       </g>
     `;
   }
@@ -812,6 +812,7 @@ function renderSoundstageAnswerUI(ex) {
   }
 
   wrap.classList.remove("hidden");
+  const restoreFocus = rememberControlFocus(wrap, { fallback: ["[data-ss-compare]"] });
   const lvl = ex.level || 1;
   const isSolved = Boolean(ex.solved);
 
@@ -918,7 +919,7 @@ function renderSoundstageAnswerUI(ex) {
       }).join("");
       return `
         <button type="button"
-          class="degree-btn ss-zone-btn ss-zone-multi ${activeAssignedKey === z.key ? "is-selected" : ""}"
+          class="degree-btn ss-zone-btn ss-zone-multi ${activeAssignedKey === z.key ? "is-selected" : ""}" aria-pressed="${activeAssignedKey === z.key}"
           data-ss-multi-zone="${z.key}"
           ${isSolved ? "disabled" : ""}>
           <div class="degree-roman ss-zone-short">${escapeHtml(z.short)}</div>
@@ -970,6 +971,7 @@ function renderSoundstageAnswerUI(ex) {
       triggerSoundstageComparePlayback(mode === "solo");
     });
   });
+  restoreFocus();
 }
 
 /* =====================================================
@@ -1260,8 +1262,8 @@ function handleSoundstageSliderSubmit(inputEvent = null) {
       ? tr("etwas weiter rechts", "a little further right")
       : tr("etwas weiter links", "a little further left");
     const wrongMsg = tf(
-      "Fast! Das Instrument sitzt {hint}.",
-      "Close! The instrument sits {hint}.",
+      "Das Instrument sitzt {hint}.",
+      "The instrument sits {hint}.",
       { hint: dirHint }
     );
     document.getElementById("feedbackContainer")?.classList.add("hidden");
@@ -1420,8 +1422,8 @@ const SOUNDSTAGE_TUTORIAL_RECIPE = {
       },
       actTitle: () => tr("Jetzt du – bestätige die Position!", "Your turn — confirm the position!"),
       actText: (lbl, ex) => (ex?.level || 1) >= 3
-        ? tf("Die Position ist bei {lbl} eingestellt – tippe unten auf den grün leuchtenden Knopf!", "Position is set to {lbl} — tap the glowing green button below!", { lbl })
-        : tf("Das Instrument sitzt bei {lbl} – tippe unten selbst auf die grün leuchtende Zone!", "The instrument sits at {lbl} — tap the glowing green zone below yourself!", { lbl }),
+        ? tf("Die Position ist bei {lbl} eingestellt – tippe unten auf den leuchtenden Knopf!", "Position is set to {lbl} — tap the glowing button below!", { lbl })
+        : tf("Das Instrument sitzt bei {lbl} – tippe unten selbst auf die leuchtende Zone!", "The instrument sits at {lbl} — tap the glowing zone below yourself!", { lbl }),
       doneTitle: () => tr("Sauber geortet ✓", "Located cleanly ✓"),
       doneText: () => tr("Hör es noch einmal solo! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Hear it solo once more! Next up are 2 tasks with gentle training wheels."),
       playConfirmation: (ex) => {

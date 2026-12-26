@@ -7,6 +7,7 @@ import android.media.AudioDeviceInfo;
 import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.media.AudioRecord;
+import android.media.AudioRecordingConfiguration;
 import android.media.MediaRecorder;
 import android.os.Build;
 import android.os.Process;
@@ -21,6 +22,8 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -83,17 +86,27 @@ public class RawAudioTunerPlugin extends Plugin {
         }
     }
 
+    private static final int MAX_ZERO_READ_STREAK = 25;
+
     private final Object lifecycleLock = new Object();
     private final Object ringLock = new Object();
     private final short[] ringBuffer = new short[RING_SIZE];
     private int ringWritePos = 0;
     private long totalSamples = 0;
 
+    // Dedizierter Single-Thread-Executor für nicht-blockierende Lifecycle-Stopps (handleOnPause / Silencing)
+    private final ExecutorService lifecycleExecutor = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "lauscher-tuner-lifecycle");
+        t.setDaemon(true);
+        return t;
+    });
     private final AtomicInteger sessionSeq = new AtomicInteger(0);
     private final AtomicInteger activeSessionGen = new AtomicInteger(0);
+    private int currentSessionGen = 0;
     private AudioRecord audioRecord = null;
     private AtomicBoolean audioRecordReleased = null;
     private Thread captureThread = null;
+    private AudioManager.AudioRecordingCallback recordingCallback = null;
     private volatile int activeSampleRate = 48000;
     private volatile String activeSourceName = "unprocessed";
     private boolean activeBluetoothMic = false;
@@ -197,11 +210,13 @@ public class RawAudioTunerPlugin extends Plugin {
 
                 final int gen = sessionSeq.incrementAndGet();
                 final AtomicBoolean recReleased = new AtomicBoolean(false);
+                currentSessionGen = gen;
                 audioRecord = created;
                 audioRecordReleased = recReleased;
                 activeBluetoothMic = isBluetoothInputActive(created);
                 activeDeviceName = getRoutedDeviceLabel(created);
                 activeSessionGen.set(gen);
+                registerRecordingSilenceCallbackLocked(created, gen);
 
                 final AudioRecord rec = created;
                 final int chunkLen = readChunk;
@@ -218,6 +233,7 @@ public class RawAudioTunerPlugin extends Plugin {
                             Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
                         } catch (Exception ignored) {}
                         short[] local = new short[chunkLen];
+                        int zeroReadStreak = 0;
                         while (activeSessionGen.get() == gen) {
                             int read;
                             try {
@@ -226,6 +242,7 @@ public class RawAudioTunerPlugin extends Plugin {
                                 break;
                             }
                             if (read > 0) {
+                                zeroReadStreak = 0;
                                 // Kontinuierlicher 4.-Ordnung-Butterworth-Bandpass (25 Hz – 4,2 kHz) im laufenden Stream
                                 for (int i = 0; i < read; i++) {
                                     double v = local[i] / 32768.0;
@@ -243,12 +260,24 @@ public class RawAudioTunerPlugin extends Plugin {
                                     }
                                     totalSamples += read;
                                 }
-                            } else if (read < 0) {
+                            } else if (read == 0) {
+                                // Schutz gegen Busy-Spin bei gestocktem Audio-HAL
+                                zeroReadStreak++;
+                                if (zeroReadStreak >= MAX_ZERO_READ_STREAK) {
+                                    break;
+                                }
+                                try {
+                                    Thread.sleep(10);
+                                } catch (InterruptedException ie) {
+                                    Thread.currentThread().interrupt();
+                                    break;
+                                }
+                            } else {
                                 break;
                             }
                         }
                     } finally {
-                        activeSessionGen.compareAndSet(gen, 0);
+                        boolean selfStopped = activeSessionGen.compareAndSet(gen, 0);
                         if (recReleased.compareAndSet(false, true)) {
                             try {
                                 rec.stop();
@@ -256,6 +285,9 @@ public class RawAudioTunerPlugin extends Plugin {
                             try {
                                 rec.release();
                             } catch (Exception ignored) {}
+                        }
+                        if (selfStopped) {
+                            scheduleAsyncStop(gen);
                         }
                     }
                 }, "lauscher-tuner-raw-audio");
@@ -271,6 +303,7 @@ public class RawAudioTunerPlugin extends Plugin {
                     res.put("deviceName", activeDeviceName);
                 } catch (Throwable t) {
                     activeSessionGen.compareAndSet(gen, 0);
+                    unregisterRecordingSilenceCallbackLocked();
                     audioRecord = null;
                     audioRecordReleased = null;
                     captureThread = null;
@@ -368,14 +401,35 @@ public class RawAudioTunerPlugin extends Plugin {
 
     @Override
     protected void handleOnPause() {
-        stopCaptureInternal();
+        // UI-Thread nie mit synchronized(lifecycleLock) oder thread.join() blockieren
+        int stopUpToGen = sessionSeq.get();
+        activeSessionGen.set(0);
+        scheduleAsyncStop(stopUpToGen);
         super.handleOnPause();
     }
 
     @Override
     protected void handleOnDestroy() {
-        stopCaptureInternal();
+        int stopUpToGen = sessionSeq.get();
+        activeSessionGen.set(0);
+        scheduleAsyncStop(stopUpToGen);
+        lifecycleExecutor.shutdown();
         super.handleOnDestroy();
+    }
+
+    private void scheduleAsyncStop(final int maxGen) {
+        if (lifecycleExecutor.isShutdown()) return;
+        try {
+            lifecycleExecutor.execute(() -> stopCaptureIfGenerationAtMost(maxGen));
+        } catch (Exception ignored) {}
+    }
+
+    private void stopCaptureIfGenerationAtMost(int maxGen) {
+        synchronized (lifecycleLock) {
+            if (currentSessionGen <= maxGen) {
+                stopCaptureLocked();
+            }
+        }
     }
 
     private void stopCaptureInternal() {
@@ -384,8 +438,54 @@ public class RawAudioTunerPlugin extends Plugin {
         }
     }
 
+    private void registerRecordingSilenceCallbackLocked(AudioRecord rec, final int gen) {
+        unregisterRecordingSilenceCallbackLocked();
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || rec == null) return;
+        try {
+            Context ctx = getContext();
+            if (ctx == null) return;
+            AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+            if (am == null) return;
+            final int targetSessionId = rec.getAudioSessionId();
+            AudioManager.AudioRecordingCallback cb = new AudioManager.AudioRecordingCallback() {
+                @Override
+                public void onRecordingConfigChanged(List<AudioRecordingConfiguration> configs) {
+                    if (configs == null || activeSessionGen.get() != gen) return;
+                    for (AudioRecordingConfiguration cfg : configs) {
+                        if (cfg != null
+                            && cfg.getClientAudioSessionId() == targetSessionId
+                            && cfg.isClientSilenced()) {
+                            // Anruf, Sprachassistent oder System entzieht das Mikrofon -> sauber beenden
+                            if (activeSessionGen.compareAndSet(gen, 0)) {
+                                scheduleAsyncStop(gen);
+                            }
+                            return;
+                        }
+                    }
+                }
+            };
+            am.registerAudioRecordingCallback(cb, null);
+            recordingCallback = cb;
+        } catch (Exception ignored) {}
+    }
+
+    private void unregisterRecordingSilenceCallbackLocked() {
+        AudioManager.AudioRecordingCallback cb = recordingCallback;
+        recordingCallback = null;
+        if (cb == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return;
+        try {
+            Context ctx = getContext();
+            if (ctx == null) return;
+            AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+            if (am != null) {
+                am.unregisterAudioRecordingCallback(cb);
+            }
+        } catch (Exception ignored) {}
+    }
+
     private void stopCaptureLocked() {
         activeSessionGen.set(0);
+        unregisterRecordingSilenceCallbackLocked();
         AudioRecord rec = audioRecord;
         audioRecord = null;
         AtomicBoolean released = audioRecordReleased;

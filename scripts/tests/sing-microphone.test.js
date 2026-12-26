@@ -241,4 +241,50 @@ module.exports = (t) => {
     assert.ok(general.length > 0 && general.length < 1500, "Zweig für die verdeckte Seite nicht gefunden");
     assert.match(general, /closeSingMatchMicUnattended\(\)/);
   });
+
+  t.test("N-08: Unerwarteter nativer Stopp (frame.running === false) meldet onStopped und holt sing-match sofort aus listen", { tier: "fast" }, async ctx => {
+    const state = ctx.resetAppState();
+    const timers = ctx.useFakeTimers();
+    ctx.dom();
+    state.profile.exerciseTutorials = false;
+    sb.stopExerciseTutorial({ keepPlayback: true, refreshExercise: false });
+    sb.prepareAudioNonBlocking = () => {};
+    sb.startSingMatchTraceLoop = () => {};
+    const engine = getLex("audioEngine");
+    engine.playStep = () => {};
+    engine.stemLevels = { piano: 1 };
+
+    let nativeRunning = true;
+    sb.getNativeRawAudioTunerPlugin = () => ({
+      start: async () => ({ sampleRate: 48000, bufferSize: 4096, bluetoothMic: false }),
+      readBuffer: async () => (nativeRunning ? { running: true, unchanged: true, seq: 0 } : { running: false }),
+      stop: async () => { nativeRunning = false; }
+    });
+
+    const session = getLex("_singMatch");
+    try {
+      state.currentView = "exercise";
+      state.settings.mode = "sing-interval";
+      state.settings.singMatchAutoNext = false;
+      sb.generateExercise();
+
+      sb.startSingMatchRound({ withPrompt: false });
+      await flush();
+      timers.advance(getLex("SING_MATCH_CONFIG").settleMaxMs + 5);
+      await flush();
+      assert.equal(session.phase, "listen");
+      assert.equal(sb.isPitchCaptureRunning(), true);
+
+      // Android entzieht das Mikrofon (Anruf/Assistent) → nächster readBuffer liefert running: false
+      nativeRunning = false;
+      timers.advance(getLex("PITCH_CAPTURE_CONFIG").hopMs + 5);
+      await flush();
+
+      assert.equal(sb.isPitchCaptureRunning(), false, "pitch-capture muss gestoppt sein");
+      assert.equal(session.phase, "idle", "sing-match darf nicht bis zum 45s-Timer in listen hängen");
+      assert.equal(session.idleTimer, 0, "Idle-Timer muss geleert sein");
+    } finally {
+      cleanup(session);
+    }
+  });
 };

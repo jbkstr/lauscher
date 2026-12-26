@@ -1538,7 +1538,7 @@ function evaluateJazzPhraseChoice(ex, selectedKey, btnElement, options = {}) {
     ex.wrongChoiceKeys.push(selectedKey);
     ex.lastWrongChoiceKey = selectedKey;
     syncJazzPhraseUI(ex);
-    announceForScreenReader(tr("Knapp daneben – vergleiche deine Wahl mit der Lösung.", "Not quite — compare your pick with the target."));
+    announceForScreenReader(tr("Noch nicht ganz – vergleiche deine Wahl mit der Lösung.", "Not quite — compare your pick with the target."));
   }
 }
 
@@ -2064,7 +2064,7 @@ function renderJazzPhraseStage(ex) {
     if (sub) sub.textContent = metaLine;
     const wrongText = ex.level === 1
       ? {
-          main: tr("Knapp daneben", "Not quite"),
+          main: tr("Noch nicht ganz", "Not quite"),
           line: tr("Vergleiche deine Wahl mit der gesuchten Phrase.", "Compare your pick with the target phrase.")
         }
       : getMelodyDictWrongText(ex);
@@ -2121,7 +2121,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
         actions.push(`<button type="button" class="vl-inline-btn is-warn" data-jp-action="open-mixer">${escapeHtml(tr("Mixer öffnen", "Open mixer"))}</button>`);
       } else if (ex.lastWrongChoiceKey && !ex.entryResult) {
         actions.push(`<button type="button" class="vl-inline-btn" data-jp-action="play-wrong">▶ ${escapeHtml(tr("Deine Wahl", "Your pick"))}</button>`);
-        actions.push(`<button type="button" class="vl-inline-btn is-active" data-jp-action="play-full">▶ ${escapeHtml(tr("Gesucht", "Target"))}</button>`);
+        actions.push(`<button type="button" class="vl-inline-btn is-primary" data-jp-action="play-full">▶ ${escapeHtml(tr("Gesucht", "Target"))}</button>`);
       } else if (ex.entryResult) {
         actions.push(`<button type="button" class="vl-inline-btn" data-jp-action="play-full">▶ ${escapeHtml(tr("Mit Begleitung", "With chords"))}</button>`);
         actions.push(`<button type="button" class="vl-inline-btn" data-jp-action="play-solo">▶ ${escapeHtml(tr("Melodie", "Melody"))}</button>`);
@@ -2129,7 +2129,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
           actions.push(`<button type="button" class="vl-inline-btn" data-jp-action="open-guide">${escapeHtml(tr("Artikel", "Guide"))}</button>`);
         }
         if (!ex.isTutorialDemo) {
-          actions.push(`<button type="button" class="vl-inline-btn is-active" data-entry-check="1">${escapeHtml(tr("Weiter", "Next"))}</button>`);
+          actions.push(`<button type="button" class="vl-inline-btn is-primary" data-entry-check="1">${escapeHtml(tr("Weiter", "Next"))}</button>`);
         }
       }
       barsGrid.className = "bars-grid voice-listening-bars";
@@ -2137,13 +2137,13 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
         <div class="vl-lanes">
           <div class="vl-lane is-target">
             <span class="vl-lane-dot" aria-hidden="true"></span>
-            <span class="vl-lane-name">${escapeHtml(ex.keyName)} · ${escapeHtml(tr("Startton", "Start"))}: <bdi dir="ltr">${escapeHtml(startLabel)}</bdi></span>
+            <span class="vl-lane-name">${escapeHtml(ex.keyName)} · ${escapeHtml(tr("Startton", "Starting note"))}: <bdi dir="ltr">${escapeHtml(startLabel)}</bdi></span>
             <span class="vl-lane-meta" dir="ltr">${escapeHtml(chordLine)}</span>
           </div>
         </div>
         ${actions.length ? `<div class="vl-action-row">${actions.join("")}</div>` : ""}
       </div>`;
-      barsGrid.querySelector('[data-jp-action="open-mixer"]')?.addEventListener("click", () => document.getElementById("openMixerBtn")?.click());
+      barsGrid.querySelector('[data-jp-action="open-mixer"]')?.addEventListener("click", () => openMixerModal());
       barsGrid.querySelector('[data-jp-action="play-wrong"]')?.addEventListener("click", () => playJazzPhrase(ex, { optionKey: ex.lastWrongChoiceKey, isolated: true }));
       barsGrid.querySelector('[data-jp-action="play-full"]')?.addEventListener("click", () => playJazzPhrase(ex, { isolated: false }));
       barsGrid.querySelector('[data-jp-action="play-solo"]')?.addEventListener("click", () => playJazzPhrase(ex, { isolated: true }));
@@ -2158,7 +2158,7 @@ function renderJazzPhraseView({ ex = state.currentExercise } = {}) {
         ? `<div class="tv-mix-banner"><button type="button" class="btn-tool tv-open-mixer-btn" data-jp-action="open-mixer">${escapeHtml(tr("Mixer öffnen", "Open mixer"))}</button></div>`
         : "";
       barsGrid.innerHTML = `${warnHtml}<div id="jazzPhrasePanel" tabindex="-1" class="notation-staff-panel melody-dict-panel${ex.wrongBars.length ? " is-wrong" : ""}${["correct", "redundant"].includes(ex.entryResult) ? " is-correct" : ""}" dir="ltr">${buildJazzPhraseDictationSVG(ex)}</div>`;
-      barsGrid.querySelector('[data-jp-action="open-mixer"]')?.addEventListener("click", () => document.getElementById("openMixerBtn")?.click());
+      barsGrid.querySelector('[data-jp-action="open-mixer"]')?.addEventListener("click", () => openMixerModal());
       const svg = barsGrid.querySelector("svg");
       if (svg && !ex.entryResult) {
         svg.classList.add("entry-staff");
@@ -2234,7 +2234,7 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
       if (ex.entryResult || isWrong) btn.disabled = true;
 
       const ariaLabel = tf("Auswahl {letter}", "Choice {letter}", { letter: opt.letter });
-      btn.setAttribute("aria-label", ariaLabel);
+      btn.setAttribute("aria-label", formatEntryStatusLabel(ariaLabel, isWrong ? "wrong" : isCorrectShown ? "correct" : ""));
 
       const badge = document.createElement("span");
       badge.className = "vl-choice-badge";
@@ -2588,7 +2588,7 @@ registerExerciseMode(JAZZ_PHRASES_MODE_ID, {
         jazzPhrasesTip(2),
         jazzPhrasesTip(4)
       ],
-      startCta: () => tr("Gemeinsam üben", "Practise together")
+      startCta: () => tr("Gemeinsam üben", "Practice together")
     },
     buildCuratedExample: buildJazzPhraseTutorialDemo,
     guided: {

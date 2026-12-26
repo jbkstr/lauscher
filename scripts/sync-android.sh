@@ -96,7 +96,7 @@ fi
 
 echo "2/4 • Klone Lauscher-Webdateien sauber nach $WWW_DIR …"
 rm -rf "$WWW_DIR"
-mkdir -p "$WWW_DIR/css/fonts/LauscherSans" "$WWW_DIR/css/fonts/LauscherDisplay" "$WWW_DIR/samples"
+mkdir -p "$WWW_DIR/css/fonts" "$WWW_DIR/samples"
 
 # Alle lokalen CSS- und JS-Dateien dynamisch aus index.html auslesen (inkl. Unterordner wie js/*.js)
 python3 - "$REPO_ROOT/index.html" "$REPO_ROOT" "$WWW_DIR" <<'PYEOF'
@@ -128,14 +128,15 @@ for rel in rels:
     shutil.copy2(src, dst)
 PYEOF
 
-cp "$REPO_ROOT"/css/fonts/LauscherSans/*.woff2 "$WWW_DIR/css/fonts/LauscherSans/"
-if [ -f "$REPO_ROOT/css/fonts/LauscherSans/OFL.txt" ]; then
-  cp "$REPO_ROOT/css/fonts/LauscherSans/OFL.txt" "$WWW_DIR/css/fonts/LauscherSans/"
-fi
-cp "$REPO_ROOT"/css/fonts/LauscherDisplay/*.woff2 "$WWW_DIR/css/fonts/LauscherDisplay/"
-if [ -f "$REPO_ROOT/css/fonts/LauscherDisplay/OFL.txt" ]; then
-  cp "$REPO_ROOT/css/fonts/LauscherDisplay/OFL.txt" "$WWW_DIR/css/fonts/LauscherDisplay/"
-fi
+# Alle Schriftordner samt Lizenz übernehmen, damit neue Schriften (z. B. LauscherSansGreek) nicht vergessen werden
+for font_dir in "$REPO_ROOT"/css/fonts/*/; do
+  font_name="$(basename "$font_dir")"
+  mkdir -p "$WWW_DIR/css/fonts/$font_name"
+  cp "$font_dir"*.woff2 "$WWW_DIR/css/fonts/$font_name/"
+  if [ -f "${font_dir}OFL.txt" ]; then
+    cp "${font_dir}OFL.txt" "$WWW_DIR/css/fonts/$font_name/"
+  fi
+done
 mkdir -p "$WWW_DIR/icons" "$WWW_DIR/css/icons"
 cp "$REPO_ROOT/css/icons/app-icon.jpg" "$WWW_DIR/css/icons/"
 if ls "$REPO_ROOT"/icons/*.png >/dev/null 2>&1; then
@@ -292,29 +293,72 @@ PYEOF
     echo "  → Berechtigung WRITE_EXTERNAL_STORAGE (maxSdkVersion=29) im AndroidManifest ergänzt"
   fi
 
-  # Bluetooth-LE-MIDI (Android 12+ nutzt BLUETOOTH_SCAN mit neverForLocation + BLUETOOTH_CONNECT;
-  # Android <= 11 nutzt BLUETOOTH/BLUETOOTH_ADMIN + ACCESS_FINE_LOCATION nur für die BLE-Gerätesuche)
+  # Bluetooth-LE-MIDI (In-App-BLE-Suche erst ab Android 12 / API 31 mit BLUETOOTH_SCAN neverForLocation
+  # + BLUETOOTH_CONNECT, ohne ACCESS_FINE_LOCATION; USB-MIDI und über Android-Systemeinstellungen
+  # gekoppelte BLE-Geräte laufen auf Android <= 11 weiter)
   python3 - "$MANIFEST" <<'PYEOF'
-import sys
+import re, sys
 path = sys.argv[1]
 s = open(path, encoding="utf-8").read()
+changed = False
+
+if "xmlns:tools=" not in s:
+    s = s.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+    changed = True
+
+# Eventuelle Alt-Einträge aus früheren Syncs entfernen (Google-Play-Konformität, keine Standortberechtigung)
+for legacy_perm in ("ACCESS_FINE_LOCATION", "BLUETOOTH_ADMIN"):
+    cleaned = re.sub(
+        rf'^[ \t]*<uses-permission\b[^>]*android:name="android\.permission\.{legacy_perm}"[^>]*/>\r?\n?',
+        "",
+        s,
+        flags=re.MULTILINE,
+    )
+    if cleaned != s:
+        s = cleaned
+        changed = True
+
+# Bestehenden BLUETOOTH_SCAN-Eintrag ohne tools:targetApi="s" auf das Zielformat heben
+scan_line = '    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />\n'
+if 'android.permission.BLUETOOTH_SCAN"' in s and 'tools:targetApi="s"' not in s:
+    s = re.sub(
+        r'^[ \t]*<uses-permission\b[^>]*android:name="android\.permission\.BLUETOOTH_SCAN"[^>]*/>\r?\n?',
+        scan_line,
+        s,
+        count=1,
+        flags=re.MULTILINE,
+    )
+    changed = True
+
 additions = [
     ('android.permission.BLUETOOTH"', '    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />\n'),
-    ('android.permission.BLUETOOTH_ADMIN"', '    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />\n'),
-    ('android.permission.ACCESS_FINE_LOCATION"', '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />\n'),
-    ('android.permission.BLUETOOTH_SCAN"', '    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />\n'),
+    ('android.permission.BLUETOOTH_SCAN"', scan_line),
     ('android.permission.BLUETOOTH_CONNECT"', '    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />\n'),
     ('android.software.midi"', '    <uses-feature android:name="android.software.midi" android:required="false" />\n'),
     ('android.hardware.bluetooth_le"', '    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />\n'),
 ]
-changed = False
 for needle, line in additions:
     if needle not in s:
         s = s.replace("</manifest>", line + "</manifest>", 1)
         changed = True
 if changed:
     open(path, "w", encoding="utf-8").write(s)
-    print("  → MIDI- & Bluetooth-LE-Berechtigungen im AndroidManifest ergänzt")
+    print("  → MIDI- & Bluetooth-LE-Berechtigungen im AndroidManifest aktualisiert")
+PYEOF
+
+  # @capacitor/local-notifications bringt SCHEDULE_EXACT_ALARM mit. Die Übe-Erinnerungen kommen mit
+  # ungefähren Alarmen aus (js/reminders.js, isExactNotification: false) – Berechtigung beim Zusammenführen entfernen.
+  python3 - "$MANIFEST" <<'PYEOF'
+import sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+if "android.permission.SCHEDULE_EXACT_ALARM" not in s:
+    if "xmlns:tools=" not in s:
+        s = s.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+    line = '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />\n'
+    s = s.replace("</manifest>", line + "</manifest>", 1)
+    open(path, "w", encoding="utf-8").write(s)
+    print("  → Berechtigung SCHEDULE_EXACT_ALARM im AndroidManifest entfernt")
 PYEOF
 
   # Keine automatische Android-Sicherung ins Google-Konto: Profil & Einstellungen bleiben auf dem Gerät

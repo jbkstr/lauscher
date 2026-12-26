@@ -122,7 +122,7 @@ async function playMusicalEncore(choice) {
     schedule();
     if (topic === "minorMajorThird") {
       status.textContent = choice === "thirds"
-        ? tr("Zuerst die große, dann die kleine Terz vom selben Startton.", "First the major third, then the minor third from the same starting note.")
+        ? tr("Zuerst die große, dann die kleine Terz vom selben Ausgangston.", "First the major third, then the minor third from the same starting note.")
         : choice === "both" ? tr("Zuerst große, dann kleine Terz.", "First major third, then minor third.")
         : choice === "major" ? tr("Anfang mit großer Terz", "Opening with a major third")
         : tr("Anfang mit kleiner Terz", "Opening with a minor third");

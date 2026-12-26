@@ -73,7 +73,7 @@ jobs:
           print(f"✓ {len(rels)} Runtime-Dateien nach _site/ kopiert (Allowlist).")
           PYEOF
           # Pflichtdateien prüfen, damit nie eine Website ohne Samples, Rechtstexte oder PWA live geht
-          for f in index.html privacy.html terms.html licenses.html manifest.webmanifest sw.js samples/piano-bundle.js samples/guitar-bundle.js; do
+          for f in index.html imprint.html privacy.html terms.html licenses.html manifest.webmanifest sw.js samples/piano-bundle.js samples/guitar-bundle.js; do
             test -s "_site/$f" || { echo "Fehlt: $f"; exit 1; }
           done
           # Sicherstellen, dass interne Entwicklungs-/Design-Dateien nie in _site/ landen

@@ -54,7 +54,10 @@
     // Angaben aus dem CSSOM des iframes entfernen und – wie app.js – :root.no-container-queries setzen
     emulateNoContainerQueries: false,
     // Profil-Einstellungen nur für diesen Lauf (z. B. Abstandshilfe); der Speicher wird danach ohnehin zurückgeschrieben
-    profilePatch: null
+    profilePatch: null,
+    // Zusätzliche Messung je Zustand („neu“, „falsch“, „richtig“): { attach(w), beforeAnswer(), measure(w, meta, renew) },
+    // siehe exerciseProbe in a11y-smoke.js
+    probe: null
   };
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -173,10 +176,13 @@
     // Wie fitExerciseLayout(): offene Pillen-Fenster („Sing mit!“ beim ersten Start) schweben und zählen nicht mit
     const popovers = card ? [...card.querySelectorAll(":scope > .module-inline-popover:not(.hidden)")] : [];
     popovers.forEach((pop) => { pop.style.display = "none"; });
+    const bubbles = card ? [...card.querySelectorAll(".modes-root-hint-bubble")] : [];
+    bubbles.forEach((bubble) => { bubble.style.position = "fixed"; }); // wie fitExerciseLayout()
     try {
       return measureVisible(w, { view, stageWrap, stageCard, card, dock });
     } finally {
       popovers.forEach((pop) => { pop.style.display = ""; });
+      bubbles.forEach((bubble) => { bubble.style.position = ""; });
     }
   }
 
@@ -198,6 +204,18 @@
       }
     }
     if (view.scrollHeight > view.clientHeight + 1) problems.push(`scrollt +${view.scrollHeight - view.clientHeight}px`);
+    // Ein festes Pult kann Inhalte verdecken, auch wenn die Ansicht selbst nicht scrollt.
+    // Im Griffbrett-Querformat steht es nur links, deshalb beide Achsen vergleichen.
+    const bar = d.getElementById("exerciseDockBar")?.getBoundingClientRect();
+    if (bar?.height) {
+      if (bar.bottom > w.innerHeight + 1) problems.push("Transportleiste außerhalb des Bildschirms");
+      for (const el of [stageWrap, dock, ...view.querySelectorAll(".tab-place-foot, .tab-input-board")]) {
+        const r = el?.getBoundingClientRect();
+        if (r?.width && r.height && r.right > bar.left + 1 && r.left < bar.right - 1 && r.bottom > bar.top + 1) {
+          problems.push(`${el.classList[0]} überlappt Transportleiste um ${Math.ceil(r.bottom - bar.top)}px`);
+        }
+      }
+    }
     if (!stageHidden && stageH < minStage) problems.push(`Bühne ${stageH}px < ${minStage}px`);
     // Wie fits(): ohne die Wackel-Animation des Stickers messen (getStageCardOverflowPx, js/exercise-stage.js)
     const stageOverflow = stageCard && !stageHidden
@@ -213,6 +231,26 @@
     const fit = [...view.classList].filter((c) => /^fit-\d$/.test(c)).sort().pop() || "fit-0";
     return { stage: stageH, minStage, fit, problems };
   }
+
+  // Mit Kachel wie beim Tippen: Nur dann wird sie als richtig oder falsch markiert und angesagt. Singen, MIDI und Klopfen
+  // haben keine; dort wertet der Smoke nur für das Layout aus, auf einem Weg, den es in der App nicht gibt.
+  let answeredLikeUser = true;
+  function pressAnswer(w, key) {
+    const tile = [...w.document.querySelectorAll("#degreeButtonsGrid [data-choice]")]
+      // Übungen ohne Kacheln blenden den Bereich nur aus, darin stehen noch die der vorigen Aufgabe
+      .find((btn) => btn.dataset.choice === String(key) && btn.getClientRects().length);
+    answeredLikeUser = Boolean(tile);
+    w.handleAnswer(key, tile || null);
+  }
+
+  function pressTabCell(w, { s, f }) {
+    w.document.querySelector(`#degreeButtonsGrid [data-tab-cell="${s}-${f}"]`).click();
+  }
+
+  const answerWith = (answer, w) => {
+    answeredLikeUser = true;
+    return answer(w);
+  };
 
   function answerWrong(w) {
     const ex = w.__lauscherSmokeBridge.state?.currentExercise;
@@ -265,7 +303,7 @@
       if (!wrong) return false;
       const btn = w.document.querySelector(`#degreeButtonsGrid .vl-choice-btn[data-choice-key="${wrong.key}"]`);
       if (btn) btn.click();
-      else w.handleAnswer(wrong.key, null);
+      else pressAnswer(w, wrong.key);
       return true;
     }
     if (ex.isTwoVoiceDictation) {
@@ -296,7 +334,7 @@
     if (ex.type === "jazz-phrases") {
       if (ex.level === 1) {
         const wrongOpt = ex.options.find(o => !o.isCorrect);
-        if (wrongOpt) w.handleAnswer(wrongOpt.key, null);
+        if (wrongOpt) pressAnswer(w, wrongOpt.key);
         return true;
       }
       if (ex.level === 2) {
@@ -337,13 +375,41 @@
       w.finishCadenceDictation(ex, false);
       return true;
     }
+    if (ex.type === "prod-soundstage" && ex.level === 3) {
+      ex.sliderPct = ex.targetItem.pct > 0 ? -100 : 100;
+      w.handleSoundstageSliderSubmit();
+      return true;
+    }
+    if (ex.type === "prod-soundstage" && ex.level < 3) {
+      w.handleSoundstageZoneAnswer(ex.choices.find((k) => k !== ex.targetItem.key), null);
+      return true;
+    }
+    if (ex.type === "tab-dictation") {
+      // Alle offenen Plätze eine Saite daneben: mehrere Fehler auf einmal, längste Rückmeldung
+      ex.beats.forEach((beat, i) => {
+        const { s, f } = beat.notes[0];
+        if (w.isTabDictationOpen(ex, i)) pressTabCell(w, { s: s ? s - 1 : 1, f });
+      });
+      w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
+      return true;
+    }
+    if (ex.type === "tab-place") {
+      // Töne: jede Saite einmal daneben. Akkorde: ganz verschobener Griff, damit viele Felder markiert sind
+      const miss = [...w.document.querySelectorAll("#degreeButtonsGrid [data-tab-cell]")].map((cell) => w.parseTabInputKey(cell.dataset.tabCell))
+        .filter(({ s, f }) => (ex.isChord ? ex.grip[s] >= 0 && f === (ex.grip[s] === ex.from ? ex.from + 1 : ex.from) : !ex.spots.some((spot) => spot.s === s && spot.f === f) && f === ex.from + 1));
+      miss.forEach((place) => pressTabCell(w, place));
+      // Saiten, die der Griff nicht braucht, bekommen ein X: Es bleibt bis nach der Lösung stehen
+      if (ex.isChord) ex.grip.forEach((f, s) => { if (f < 0) for (let i = 0; i < 2; i++) pressTabCell(w, { s, f: ex.from + 2 }); });
+      if (ex.isChord) w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
+      return true;
+    }
     if (!Array.isArray(ex.choices)) return false;
     if (ex.isNotationEntry) {
       w.changeNotationEntry(ex, ex.isMelodyEntry ? -4 : ex.targetItem.tones[0].staffStep, 0);
       w.finishNotationBuild(ex, false);
       return true;
     }
-    if (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading && !ex.targetItem.isChord) {
+    if (ex.isTabKeyboard || (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading && !ex.targetItem.isChord)) {
       const wrongKey = [...w.document.querySelectorAll("#solfegeKeyboardWrap button[data-pc]")]
         .find(btn => Number(btn.dataset.pc) !== ex.targetItem.pc);
       if (!wrongKey) throw new Error("Klaviatur für Notenlesen fehlt");
@@ -352,7 +418,7 @@
     }
     const wrong = ex.choices.find((k) => k !== ex.targetItem.key);
     if (wrong == null) return false;
-    w.handleAnswer(wrong, null);
+    pressAnswer(w, wrong);
     return true;
   }
 
@@ -372,7 +438,7 @@
       return true;
     }
     if (ex.type === "voice-listening" && ex.correctOptionKey != null) {
-      w.handleAnswer(ex.correctOptionKey, null);
+      pressAnswer(w, ex.correctOptionKey);
       return true;
     }
     if (ex.type === "prod-soundstage" && ex.level === 3) {
@@ -389,14 +455,25 @@
       w.handleSoundstageZoneAnswer(ex.targetItem.key, null);
       return true;
     }
+    if (ex.type === "tab-dictation") {
+      ex.beats.forEach((beat, i) => { if (w.isTabDictationOpen(ex, i)) pressTabCell(w, beat.notes[0]); });
+      w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
+      return true;
+    }
+    if (ex.type === "tab-place") {
+      const places = ex.isChord ? ex.grip.map((f, s) => ({ s, f })).filter(({ f }) => f >= 0) : ex.spots.slice(0, ex.level === 1 ? 1 : undefined);
+      places.forEach((place) => pressTabCell(w, place));
+      if (ex.isChord) w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
+      return true;
+    }
     if (!ex.targetItem || !Array.isArray(ex.choices) || ex.isNotationEntry || ex.isTwoVoiceDictation || ex.isCadenceDictation) return false;
-    if (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading) {
+    if (ex.isTabKeyboard || (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading)) {
       const pcs = ex.targetItem.isChord && Array.isArray(ex.targetItem.pcs) ? ex.targetItem.pcs : [ex.targetItem.pc];
       pcs.forEach((pc) => w.document.querySelector(`#solfegeKeyboardWrap button[data-pc="${pc}"]`)?.click());
       return true;
     }
     if (ex.type === "melody" || ex.type === "rhythm-dictation" || ex.type === "jazz-phrases") return false;
-    w.handleAnswer(ex.targetItem.key, null);
+    pressAnswer(w, ex.targetItem.key);
     return true;
   }
 
@@ -423,10 +500,16 @@
           if (!(await waitForApp(w))) throw new Error("App im iframe nicht geladen");
           hookErrors(w, report.errors);
           if (opts.emulateNoContainerQueries) report.noContainerQueries = stripContainerQueries(w);
+          opts.probe?.attach(w);
           if (opts.profilePatch && typeof opts.profilePatch === "object") Object.assign(w.__lauscherSmokeBridge.state.profile, opts.profilePatch);
           const reg = w.__lauscherSmokeBridge.registry;
           const modes = (opts.modes || Object.keys(reg)).filter((m) => reg[m] && (!opts.kinds || opts.kinds.includes(reg[m].kind)));
-          report.plan = modes.map((m) => ({ mode: m, levels: pickLevels(reg[m].levels, opts.levels) }));
+          // Tab-Übungen mit Instrumentwahl laufen zweimal, „Griffe setzen“ für Bass nur in den Stufen, die es dort gibt
+          report.plan = modes.flatMap((m) => {
+            const levels = pickLevels(reg[m].levels, opts.levels);
+            const bassLevels = levels.filter((level) => w.hasTabInstrumentChoice?.(m, level));
+            return bassLevels.length ? [{ mode: m, levels }, { mode: m, levels: bassLevels, instrument: "bass" }] : [{ mode: m, levels }];
+          });
           report.total = opts.viewports.length * opts.langs.length *
             report.plan.reduce((n, p) => n + p.levels.length, 0);
         }
@@ -436,41 +519,55 @@
             await w.setLanguagePreference(lang);
             await sleep(500);
           }
-          for (const { mode, levels } of report.plan) {
+          for (const { mode, levels, instrument } of report.plan) {
             for (const level of levels) {
-              const tag = `${vw}×${vh} ${lang} ${mode} L${level}`;
+              const label = instrument ? `${mode} ${instrument}` : mode;
+              const tag = `${vw}×${vh} ${lang} ${label} L${level}`;
               report.current = tag;
               const errBefore = report.errors.length;
-              const row = { viewport: `${vw}×${vh}`, lang, mode, level, problems: [] };
+              const row = { viewport: `${vw}×${vh}`, lang, mode: label, level, problems: [] };
               try {
                 dismissOverlays(w);
                 const st = w.__lauscherSmokeBridge.state;
                 st.settings.mode = mode;
+                st.settings.tabInstrument = instrument || "guitar";
                 st.settings.autoNextAfterCorrect = false;
                 const key = typeof w.getExerciseModeLevelSettingKey === "function" ? w.getExerciseModeLevelSettingKey(mode) : null;
                 if (key && level != null) st.settings[key] = level;
                 if (st.currentView !== "exercise") w.switchView("exercise");
-                w.generateExercise();
-                await sleep(opts.settleMs);
-                w.fitExerciseLayout?.(false);
+                const renew = async (settleMs = opts.settleMs) => {
+                  w.generateExercise();
+                  await sleep(settleMs);
+                  w.fitExerciseLayout?.(false);
+                };
+                const probe = (phase) => opts.probe?.measure(w, { ...row, phase, answeredLikeUser }, renew);
+                await renew();
                 const first = measure(w);
                 row.fresh = first;
                 row.problems.push(...first.problems.map((p) => `neu: ${p}`));
-                if (opts.wrongAnswer && answerWrong(w)) {
+                if (opts.probe) {
+                  await probe("neu");
+                  await renew();
+                  opts.probe.beforeAnswer();
+                }
+                if (opts.wrongAnswer && answerWith(answerWrong, w)) {
                   await sleep(opts.settleMs + 300);
                   w.fitExerciseLayout?.(false);
                   const after = measure(w);
                   row.afterWrong = after;
                   row.problems.push(...after.problems.map((p) => `falsch: ${p}`));
+                  await probe("falsch");
                 }
                 if (opts.rightAnswer) {
                   w.generateExercise();
-                  if (answerRight(w)) {
+                  opts.probe?.beforeAnswer();
+                  if (answerWith(answerRight, w)) {
                     await sleep(opts.settleMs + 300);
                     w.fitExerciseLayout?.(false);
                     const solved = measure(w);
                     row.afterRight = solved;
                     row.problems.push(...solved.problems.map((p) => `richtig: ${p}`));
+                    await probe("richtig");
                   }
                 }
                 w.__lauscherSmokeBridge.audioEngine?.stopPlayback?.();

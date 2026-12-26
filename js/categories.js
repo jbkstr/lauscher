@@ -18,9 +18,9 @@ const BEGINNER_EXERCISES = new Set([
   "interval-melodic-down:6",
   "interval-harmonic:6",
   "interval-drone:6",
-  "chord-arp-up:1",
-  "chord-arp-down:1",
-  "interval-chords:1",
+  `chord-arp-up:${CHORD_ENTRY_LEVEL}`,
+  `chord-arp-down:${CHORD_ENTRY_LEVEL}`,
+  `interval-chords:${CHORD_ENTRY_LEVEL}`,
   "melody:do-fa:fixed:single",
   "solfege:1",
   "solfege:2",
@@ -42,6 +42,7 @@ function getExerciseNodeKey(btn) {
   if (d.launchMelody) return `melody:${d.launchMelody}:${d.melodyKey}:${d.melodyOctave}`;
   if (d.launchSolfege) return `solfege:${d.launchSolfege}`;
   if (d.launchSingInt) return `sing-interval:${d.launchSingInt}`;
+  if (d.launchMidiInt) return `midi-interval:${d.launchMidiInt}`;
   if (d.launchSingDegree) return `sing-degree:${d.launchSingDegree}`;
   if (d.launchAural) return d.launchAural + ":" + d.levelNum;
   if (d.launchSingMelody) return `sing-melody:${d.launchSingMelody}`;
@@ -92,8 +93,8 @@ const PRACTICE_NODE_LEVEL_SETTING = Object.fromEntries(
 
 /**
  * Fortschritts-Schlüssel der gerade eingestellten Übung – muss zu getExerciseProgressNodeKey(btn) passen
- * (ein Logik-Test vergleicht beide). null für Übungen ohne eigenen Fortschritts-Schlüssel (eigene Intervall-Auswahl,
- * Intervalle spielen). „… treffen“ zählt je Stufe, unabhängig von der Richtung. Notenlesen mit Generalvorzeichen zählt je Tonart-Gruppe (getNotationProgressNodeKey).
+ * (ein Logik-Test vergleicht beide). null für Übungen ohne eigenen Fortschritts-Schlüssel (eigene Intervall-Auswahl).
+ * „… treffen“ und „Intervalle spielen“ zählen je Stufe, unabhängig von der Richtung. Notenlesen mit Generalvorzeichen zählt je Tonart-Gruppe (getNotationProgressNodeKey).
  */
 function getPracticeNodeKeyFromSettings(s = state?.settings) {
   if (!s) return null;
@@ -127,10 +128,10 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
   const all = state.profile.levelStats;
   const prev = Array.isArray(all[nodeKey]) ? all[nodeKey] : null;
   const today = getLevelStatsDay();
-  const solved = Math.min(LEVEL_STATS_SOLVED_MAX, (prev?.[0] || 0) + 1);
+  const solved = countUpToGoal(prev?.[0], LEVEL_STATS_COUNT_GOAL);
   const bits = (((prev?.[1] || 0) << 1) | (firstTry ? 1 : 0)) & LEVEL_STATS_WINDOW_MASK;
   const prevDays = prev ? (Number.isInteger(prev[3]) ? prev[3] : 1) : 0;
-  const days = Math.min(LEVEL_STATS_DAYS_MAX, prev && prev[2] === today ? prevDays : prevDays + 1);
+  const days = prev && prev[2] === today ? prevDays : countUpToGoal(prevDays, NODE_MASTERED_MIN_DAYS);
   const wasMastered = prev?.[4] === 1;
   const mastered = getNextNodeMasteredFlag(wasMastered, solved, bits, days);
   const refresh = getNextNodeRefreshState(wasMastered, mastered, prev ? prev.slice(5, 8) : null, bits, today);
@@ -138,7 +139,9 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
   all[nodeKey] = [solved, bits, today, days, mastered ? 1 : 0, ...refresh];
   const keys = Object.keys(all);
   if (keys.length > LEVEL_STATS_MAX_ENTRIES) {
-    keys.sort((a, b) => all[a][2] - all[b][2])
+    // Niemals die gerade geübte Stufe verdrängen; sonst erst älteste unsichere, dann älteste sichere Stufen
+    keys.filter(k => k !== nodeKey)
+      .sort((a, b) => (all[a][4] - all[b][4]) || (all[a][2] - all[b][2]))
       .slice(0, keys.length - LEVEL_STATS_MAX_ENTRIES)
       .forEach(k => { delete all[k]; });
   }
@@ -277,7 +280,13 @@ function doesPracticeNodeCover(higherKey, lowerKey) {
     return hLvl >= lLvl && hGrp >= lGrp && (hLvl > lLvl || hGrp > lGrp);
   }
 
+  // „Nach Gehör“ übt andere Fähigkeiten als das Lesen und ersetzt dessen Auffrischung nicht
+  if (mode === "tab-symbols" && hParts[1] === "3") return false;
+
   if (hParts.length === 2 && lParts.length === 2 && /^\d+$/.test(hParts[1]) && /^\d+$/.test(lParts[1])) {
+    // Die Einstiegsstufe trägt eine angehängte Nummer, liegt aber vor Stufe 1
+    if (isExerciseEntryLevel(mode, hParts[1])) return false;
+    if (isExerciseEntryLevel(mode, lParts[1])) return true;
     return parseInt(hParts[1], 10) > parseInt(lParts[1], 10);
   }
   return false;
@@ -299,6 +308,22 @@ function isPracticeNodeSuperseded(nodeKey, allStats = state?.profile?.levelStats
     if (otherMastered || otherActive) return true;
   }
   return false;
+}
+
+/**
+ * Ist die Einstiegsstufe schon überholt? Ja, sobald eine höhere Stufe derselben Übung sicher ist oder nur höhere
+ * Stufen geübt sind. So schickt eine nachträglich ergänzte Einstiegsstufe niemanden zurück.
+ */
+function isEntryLevelOutgrown(nodeKey) {
+  const higher = getHigherPracticeNodeStatuses(nodeKey);
+  return higher.includes("mastered") || (getPracticeNodeStatus(nodeKey) === null && higher.includes("started"));
+}
+
+/** Stand aller geübten Stufen, die nodeKey inhaltlich mit abdecken */
+function getHigherPracticeNodeStatuses(nodeKey) {
+  return Object.keys(state?.profile?.levelStats || {})
+    .filter(key => doesPracticeNodeCover(key, nodeKey))
+    .map(getPracticeNodeStatus);
 }
 
 /** Neue Auffrisch-Felder [stufe, fällig-tag, check-aufgaben] nach einer gelösten Aufgabe (bits inkl. dieser) */
@@ -437,10 +462,10 @@ function getNodeMasteryProgress(stats) {
   if (days < NODE_MASTERED_MIN_DAYS) frac = Math.min(frac, 0.9);
   const pct = Math.round(Math.max(0.08, Math.min(0.95, frac)) * 100);
   const label = remaining > 0
-    ? tf("Geübt · bis zum Häkchen noch mind. {n}", "Practised · at least {n} more to the checkmark", { n: remaining })
+    ? tf("Geübt · bis zum Häkchen noch mind. {n}", "Practiced · at least {n} more to the checkmark", { n: remaining })
     : (days < NODE_MASTERED_MIN_DAYS
-        ? tr("Geübt · bis zum Häkchen fehlt noch ein weiterer Übungstag", "Practised · one more practice day to the checkmark")
-        : tr("Geübt", "Practised"));
+        ? tr("Geübt · bis zum Häkchen fehlt noch ein weiterer Übungstag", "Practiced · one more practice day to the checkmark")
+        : tr("Geübt", "Practiced"));
   return { pct, remaining, label };
 }
 
@@ -482,7 +507,7 @@ function markExerciseNodeProgress(container) {
   if (!container) return;
   enhanceCategoryLevelRows(container);
   if (state.activeCategory === "warmup") syncWarmupCategoryOptions(container);
-  container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge, .node-refresh-chip, .node-refresh-hint").forEach(el => el.remove());
+  container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge, .node-refresh-chip, .node-refresh-hint, .node-variant-note").forEach(el => el.remove());
   container.querySelectorAll(".subpage-node-btn").forEach(btn => btn.classList.remove("is-started", "is-mastered", "is-refresh", "is-next"));
   syncCategoryProgressResetButton(container);
   if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return;
@@ -520,6 +545,8 @@ function markExerciseNodeProgress(container) {
   gridsData.forEach(({ nodes }) => {
     let lastMastered = -1;
     nodes.forEach(({ btn, status, stats }, idx) => {
+      const variantNote = renderMelodyVariantNote(btn);
+      if (variantNote) btn.querySelector(".node-row-body")?.insertAdjacentHTML("beforeend", variantNote);
       if (!status) return;
       if (status === "mastered") lastMastered = idx;
       const refresh = Boolean(primaryRefresh && primaryRefresh.btn === btn);
@@ -647,6 +674,10 @@ function getCategoryProgressResetScopeTitle(container, options = {}) {
       return parts.filter(Boolean).join(" · ");
     }
   }
+  if (category === "melody" && firstBtn?.dataset?.launchMelody) {
+    const { melodyKey, melodyOctave } = firstBtn.dataset;
+    return [baseTitle, getMelodyKeyModeLabel(melodyKey), getMelodyOctaveModeLabel(melodyOctave)].join(" · ");
+  }
   return baseTitle;
 }
 
@@ -687,7 +718,7 @@ function collectCategoryProgressResetModel(container, options = {}) {
     const rawTitle = (btn.querySelector?.(".node-title")?.textContent || "").replace(/\s+/g, " ").trim();
     const rawSub = (btn.querySelector?.(".node-sub")?.textContent || "").replace(/\s+/g, " ").trim();
     const sectionEl = typeof btn.closest === "function" ? btn.closest(".subpage-section") : null;
-    const headingEl = sectionEl?.querySelector?.(".subpage-section-title-main") || sectionEl?.querySelector?.(".subpage-section-title");
+    const headingEl = sectionEl?.querySelector?.(".subpage-section-title");
     const sectionHeading = (headingEl?.textContent || "").replace(/\s+/g, " ").trim();
     rawItems.push({ key, rawTitle, rawSub, sectionHeading });
   }
@@ -817,7 +848,7 @@ function resetExerciseProgressKeys(targetKeys, options = {}) {
   const prevLevelStats = current;
   profile.levelStats = nextLevelStats;
   const saved = typeof saveUserProfile === "function"
-    ? saveUserProfile(profile, { requireWrite: true, silent: Boolean(options.silent) })
+    ? saveUserProfile(profile, { requireWrite: true, forceOverwrite: true, silent: Boolean(options.silent) })
     : false;
   if (!saved) {
     profile.levelStats = prevLevelStats;
@@ -913,7 +944,7 @@ function restoreExerciseProgressSnapshot(snapshot, options = {}) {
   const prevLevelStats = profile.levelStats;
   profile.levelStats = restoredLevelStats;
   const saved = typeof saveUserProfile === "function"
-    ? saveUserProfile(profile, { requireWrite: true, silent: Boolean(options.silent) })
+    ? saveUserProfile(profile, { requireWrite: true, forceOverwrite: true, silent: Boolean(options.silent) })
     : false;
   if (!saved) {
     profile.levelStats = prevLevelStats;
@@ -1495,7 +1526,8 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "notation-melody-entry": "type-dictation", "notation-rhythm-entry": "type-notes-rhythm",
     "sing-sight": "type-mic", "notation-melody-dictation": "type-dictation", "notation-two-voice": "type-dictation",
     "notation-keys": "type-key-signature", "notation-key-id": "type-key-signature",
-    "notation-scales": "type-notes-even", "notation-meter": "type-meter", "notation-symbols": "type-symbols"
+    "notation-scales": "type-notes-even", "notation-meter": "type-meter", "notation-symbols": "type-symbols",
+    "tab-read": "type-tab"
   },
   warmup: {
     "arpeggio-focus": "type-arp-up", "scales-focus": "cat-ladder", "breath-intensive": "type-breath",
@@ -1532,20 +1564,25 @@ function renderCategoryLevelTiles(container) {
     [...grid.querySelectorAll(".subpage-node-btn")].forEach((btn, idx) => {
       const tile = btn.querySelector(".node-circle");
       if (!tile || tile.classList.contains("node-type-icon")) return;
+      // Die Einstiegsstufe steht vor Stufe 1 und behält ihr Kürzel
+      if (isExerciseEntryLevel(btn.dataset.launchChord, btn.dataset.chordLvl)) {
+        entries.push({ tile, num: 1, text: tile.textContent });
+        return;
+      }
       const title = btn.querySelector(".node-title")?.textContent || "";
       const match = title.match(/(\d+)\s*[:：]/);
       const num = Number(btn.dataset.levelNum) || (match ? Number(match[1]) : idx + 1);
-      entries.push({ tile, num });
+      entries.push({ tile, num, text: String(num) });
     });
   });
   if (!entries.length) return;
   const maxNum = Math.max(...entries.map(e => e.num));
-  entries.forEach(({ tile, num }) => {
+  entries.forEach(({ tile, num, text }) => {
     const tier = maxNum <= 1 ? 0 : Math.min(2, Math.floor((num - 1) * 3 / maxNum));
-    const cls = `node-circle node-level-num ${LEVEL_TILE_TIERS[tier]}`;
-    if (tile.className === cls && tile.textContent === String(num)) return;
+    const cls = `node-circle node-level-num ${LEVEL_TILE_TIERS[tier]}${text === String(num) ? "" : " is-abbr"}`;
+    if (tile.className === cls && tile.textContent === text) return;
     tile.className = cls;
-    tile.textContent = String(num);
+    tile.textContent = text;
     tile.setAttribute("aria-hidden", "true");
     delete tile.dataset.autoFit;
   });
@@ -1641,6 +1678,7 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
           `;
           }).join("")}
         </div>
+        ${options.groupEndHtml?.[grp.label] || ""}
       </section>
     `).join("")}
   `;
@@ -1757,15 +1795,15 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
   const CADENCE_LEVELS = [
     { level: 1, title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("I, IV, V und vi", "I, IV, V & vi") },
     { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle leitereigenen Stufen", "All diatonic scale degrees") },
-    { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit Sekundärdominante & V7", "With secondary dominant & V7") },
-    { level: 4, title: tr("Stufe 4: Jazz & Tritone", "Level 4: Jazz & Tritone"), sub: tr("Inklusive Tritonussubstitution", "Including tritone substitution") }
+    { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit Zwischendominante & V7", "With secondary dominant & V7") },
+    { level: 4, title: tr("Stufe 4: Jazz & Tritonus", "Level 4: Jazz & Tritone"), sub: tr("Inklusive Tritonussubstitution", "Including tritone substitution") }
   ];
 
   const MINOR_CADENCE_LEVELS = [
     { level: 1, title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("i, iv, V und VI", "i, iv, V & VI") },
     { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle leitereigenen Stufen inkl. v und V", "All diatonic degrees incl. v & V") },
     { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit V7, V/V & Neapolitaner", "With V7, V/V & Neapolitan") },
-    { level: 4, title: tr("Stufe 4: Jazz & Tritone", "Level 4: Jazz & Tritone"), sub: tr("Moll-ii–V & Tritonussubstitution", "Minor ii–V & tritone substitution") }
+    { level: 4, title: tr("Stufe 4: Jazz & Tritonus", "Level 4: Jazz & Tritone"), sub: tr("Moll-ii–V & Tritonussubstitution", "Minor ii–V & tritone substitution") }
   ];
 
   // B6: Stufe 5 (Umkehrungen) steht als eigener Abschnitt unter den Stufen 1–4 (eigene „Als Nächstes“-Folge)
@@ -1780,8 +1818,8 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
     sub: tr("i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ & V⁶₅ – Akkord samt Stellung", "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ & V⁶₅ – chord and position")
   };
   const ENDING_LEVELS = [
-    { level: 1, title: tr("Stufe 1: Ganz- oder Halbschluss", "Level 1: Perfect or Imperfect"), sub: tr("Endet die Phrase auf der Tonika oder offen auf der Dominante?", "Does the phrase end on the tonic or stay open on the dominant?") },
-    { level: 2, title: tr("Stufe 2: + Trugschluss", "Level 2: + Interrupted"), sub: tr("Die Dominante biegt überraschend auf die Parallele ab", "The dominant swerves surprisingly to the relative chord") },
+    { level: 1, title: tr("Stufe 1: Ganz- oder Halbschluss", "Level 1: Authentic or Half"), sub: tr("Endet die Phrase auf der Tonika oder offen auf der Dominante?", "Does the phrase end on the tonic or stay open on the dominant?") },
+    { level: 2, title: tr("Stufe 2: + Trugschluss", "Level 2: + Deceptive"), sub: tr("Die Dominante biegt überraschend auf die Parallele ab", "The dominant swerves surprisingly to the relative chord") },
     { level: 3, title: tr("Stufe 3: Alle vier Schlussarten", "Level 3: All Four Cadences"), sub: tr("Dazu der Plagalschluss (Subdominante → Tonika)", "Plus the plagal cadence (subdominant → tonic)") },
     { level: 4, title: tr("Stufe 4: Mit Umkehrungen", "Level 4: With Inversions"), sub: tr("Alle vier mit Sextakkorden, Quartsextvorhalt und V⁷", "All four with first inversions, cadential six-four and V⁷") }
   ];
@@ -1795,40 +1833,40 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
       id: "major-last",
       posMode: "last",
       tonality: "major",
-      title: tr("Ziel: Takt 4", "Target: Bar 4"),
-      headerTitle: tr("Dur • Ziel: Takt 4", "Major • Target: Bar 4"),
-      sectionTitle: tr("Übungen zu Kadenzen • Ziel: Takt 4", "Cadence Exercises • Target: Bar 4"),
-      desc: tr("Höre drei Takte Kontext und bestimme die gesuchte 4. Stufe", "Listen to three bars of context and identify the missing 4th chord"),
+      title: tr("Letzter Akkord gesucht", "Find the Last Chord"),
+      headerTitle: tr("Dur • Letzter Akkord gesucht", "Major • Find the Last Chord"),
+      sectionTitle: tr("Übungen zu Kadenzen • Letzter Akkord gesucht", "Cadence Exercises • Find the Last Chord"),
+      desc: tr("Höre drei Takte Kontext und bestimme den Akkord in Takt 4", "Listen to three bars of context and identify the chord in bar 4"),
       meta: levelsMeta
     },
     {
       id: "major-random",
       posMode: "random",
       tonality: "major",
-      title: tr("Zufälliger Takt", "Random Measure"),
+      title: tr("Zufälliger Takt", "Random Bar"),
       headerTitle: tr("Dur • Zufälliger Takt", "Major • Random Bar"),
       sectionTitle: tr("Übungen zu Kadenzen • Zufälliger Takt", "Cadence Exercises • Random Bar"),
-      desc: tr("Die fehlende Stufe steht an einer zufälligen Stelle (Takt 1–4)", "The missing chord appears in a random position (Bars 1–4)"),
+      desc: tr("Der fehlende Akkord steht an einer zufälligen Stelle (Takt 1–4)", "The missing chord appears in a random position (Bars 1–4)"),
       meta: levelsMeta
     },
     {
       id: "minor-last",
       posMode: "last",
       tonality: "minor",
-      title: tr("Ziel: Takt 4", "Target: Bar 4"),
-      headerTitle: tr("Moll • Ziel: Takt 4", "Minor • Target: Bar 4"),
-      sectionTitle: tr("Moll-Kadenzen • Ziel: Takt 4", "Minor Cadences • Target: Bar 4"),
-      desc: tr("Dieselben Übungen in Moll-Tonarten: Höre drei Takte Kontext und bestimme die gesuchte 4. Stufe", "The same exercises in minor keys: listen to three bars of context and identify the missing 4th chord"),
+      title: tr("Letzter Akkord gesucht", "Find the Last Chord"),
+      headerTitle: tr("Moll • Letzter Akkord gesucht", "Minor • Find the Last Chord"),
+      sectionTitle: tr("Moll-Kadenzen • Letzter Akkord gesucht", "Minor Cadences • Find the Last Chord"),
+      desc: tr("Dieselben Übungen in Moll-Tonarten: Höre drei Takte Kontext und bestimme den Akkord in Takt 4", "The same exercises in minor keys: listen to three bars of context and identify the chord in bar 4"),
       meta: levelsMeta
     },
     {
       id: "minor-random",
       posMode: "random",
       tonality: "minor",
-      title: tr("Zufälliger Takt", "Random Measure"),
+      title: tr("Zufälliger Takt", "Random Bar"),
       headerTitle: tr("Moll • Zufälliger Takt", "Minor • Random Bar"),
       sectionTitle: tr("Moll-Kadenzen • Zufälliger Takt", "Minor Cadences • Random Bar"),
-      desc: tr("Die fehlende Moll-Stufe steht an einer zufälligen Stelle (Takt 1–4)", "The missing minor-key chord appears in a random position (Bars 1–4)"),
+      desc: tr("Der fehlende Moll-Akkord steht an einer zufälligen Stelle (Takt 1–4)", "The missing minor-key chord appears in a random position (Bars 1–4)"),
       meta: levelsMeta
     },
     {
@@ -1838,7 +1876,7 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
       title: tr("Schlussarten", "Cadence Endings"),
       headerTitle: tr("Dur • Schlussarten", "Major • Cadence Endings"),
       sectionTitle: tr("Schlussarten erkennen", "Identify Cadence Endings"),
-      desc: tr("Höre vier Takte und benenne, wie die Phrase endet: Ganz-, Halb-, Trug- oder Plagalschluss", "Listen to four bars and name how the phrase ends: perfect, imperfect, interrupted or plagal"),
+      desc: tr("Höre vier Takte und benenne, wie die Phrase endet: Ganz-, Halb-, Trug- oder Plagalschluss", "Listen to four bars and name how the phrase ends: authentic, half, deceptive or plagal"),
       meta: endingsMeta
     },
     {
@@ -1848,7 +1886,7 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
       title: tr("Schlussarten", "Cadence Endings"),
       headerTitle: tr("Moll • Schlussarten", "Minor • Cadence Endings"),
       sectionTitle: tr("Schlussarten in Moll", "Cadence Endings in Minor"),
-      desc: tr("Dieselben Schlussarten in Moll-Tonarten – immer mit Dur-Dominante und Leitton", "The same cadence endings in minor keys – always with a major dominant and leading note"),
+      desc: tr("Dieselben Schlussarten in Moll-Tonarten – immer mit Dur-Dominante und Leitton", "The same cadence endings in minor keys – always with a major dominant and leading tone"),
       meta: endingsMeta
     }
   ];
@@ -1973,12 +2011,12 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
 
 }
 
-function renderIntervalCategoryPage(container, activeSection, categoryKey) {
+function buildIntervalCategoryCatalog() {
   const INTERVAL_PLAY_SECTIONS = [
     {
       mode: "interval-melodic",
       title: tr("Melodische Intervalle (Aufwärts)", "Melodic Intervals (Ascending)"),
-      desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach oben", "Two notes played sequentially upward from the reference pitch"),
+      desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach oben", "Two notes played one after another, upward from the starting note"),
       circle: "circle-peach",
       dir: "up",
       isBeginner: true
@@ -1986,7 +2024,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     {
       mode: "interval-melodic-down",
       title: tr("Melodische Intervalle (Abwärts)", "Melodic Intervals (Descending)"),
-      desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach unten", "Two notes played sequentially downward from the reference pitch"),
+      desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach unten", "Two notes played one after another, downward from the starting note"),
       circle: "circle-peach",
       dir: "down",
       isBeginner: true
@@ -2010,12 +2048,12 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
   ];
 
   const groupListen = tr("Hören", "Listening", {
-    fr: "Écoute", es: "Escucha", it: "Ascolto", pl: "Słuchanie",
-    tr: "Dinleme", uk: "Слухання", ur: "سننا", ar: "الاستماع"
+    fr: "Écoute", es: "Escucha", it: "Ascolto", nl: "Luisteren", no: "Lytting", pl: "Słuchanie",
+    tr: "Dinleme", uk: "Слухання", ur: "سننا", ar: "الاستماع", sv: "Lyssna", el: "Ακρόαση"
   });
   const groupActiveFree = tr("Aktiv & Frei", "Active & Custom", {
-    fr: "Actif & libre", es: "Activo y libre", it: "Attivo e libero", pl: "Aktywne i własne",
-    tr: "Aktif ve serbest", uk: "Активно й вільно", ur: "فعال اور آزاد", ar: "نشط وحر"
+    fr: "Actif & libre", es: "Activo y libre", it: "Attivo e libero", nl: "Actief & Vrij", no: "Aktivt & fritt", pl: "Aktywne i własne",
+    tr: "Aktif ve serbest", uk: "Активно й вільно", ur: "فعال اور آزاد", ar: "نشط وحر", sv: "Aktivt och fritt", el: "Ενεργά και ελεύθερα"
   });
 
   const INTERVAL_TYPE_ITEMS = [
@@ -2150,416 +2188,360 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     };
   };
 
-  const selectedIntItem = activeSection ? INTERVAL_TYPE_ITEMS.find(t => t.id === activeSection) : null;
-  if (!selectedIntItem) {
-    state.activeCategorySection = null;
-    renderCategoryTypeMenu(container, categoryKey, INTERVAL_TYPE_ITEMS);
-  } else if (selectedIntItem.id === "sing-interval") {
-    state.activeCategorySectionTitle = selectedIntItem.title;
-    const renderSingIntervalSubpage = () => {
-      const curDir = ["up", "down", "mixed"].includes(state.settings.singIntervalDirection) ? state.settings.singIntervalDirection : "up";
-      const sec = { circle: "circle-sage", dir: curDir === "mixed" ? null : curDir };
-      const groups = getSectionCardGroups(sec);
-      const renderSingCards = (cards) => cards.map(card => `
-        <button class="subpage-node-btn" data-launch-sing-int="${card.lvl}">
-          <div class="node-circle"></div>
-          <span class="node-title">${card.title}</span>
-          <span class="node-sub">${card.sub}</span>
-        </button>
-      `).join("");
-      container.innerHTML = `
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
-          <p class="subpage-section-desc">${selectedIntItem.desc}</p>
-          <div class="notation-key-toolbar">
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
-              <div class="notation-key-quick-row">
-                ${["up", "down", "mixed"].map(dir => `
-                  <button type="button" class="k-filter-pill${curDir === dir ? " active" : ""}" data-sing-int-dir="${dir}" aria-pressed="${curDir === dir}">
-                    ${escapeHtml(getSingIntervalDirectionLabel(dir))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
-          <div class="subpage-nodes-grid">${renderSingCards(groups.major)}</div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
-          <div class="subpage-nodes-grid">${renderSingCards(groups.minor)}</div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
-          <div class="subpage-nodes-grid">${renderSingCards(groups.chromatic)}</div>
-        </div>
-      `;
-      container.querySelectorAll("[data-sing-int-dir]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.singIntervalDirection = btn.dataset.singIntDir;
-          renderSingIntervalSubpage();
-        });
-      });
-      container.querySelectorAll("[data-launch-sing-int]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.setMode("sing-interval");
-          state.setSingMatchLevel("sing-interval", btn.dataset.launchSingInt);
-          state.exerciseReturnView = "category";
-          switchView("exercise");
-        });
-      });
-      markBeginnerExerciseNodes(container);
-    };
-    renderSingIntervalSubpage();
-  } else if (selectedIntItem.id === "midi-interval") {
-    state.activeCategorySectionTitle = selectedIntItem.title;
-    const renderMidiIntervalSubpage = () => {
-      const curDir = ["up", "down", "mixed"].includes(state.settings.midiIntervalDirection) ? state.settings.midiIntervalDirection : "up";
-      const sec = { circle: "circle-lilac", dir: curDir === "mixed" ? null : curDir };
-      const groups = getSectionCardGroups(sec);
-      const renderMidiCards = (cards) => cards.map(card => `
-        <button class="subpage-node-btn" data-launch-midi-int="${card.lvl}">
-          <div class="node-circle"></div>
-          <span class="node-title">${card.title}</span>
-          <span class="node-sub">${card.sub}</span>
-        </button>
-      `).join("");
-      container.innerHTML = `
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
-          <p class="subpage-section-desc">${selectedIntItem.desc}</p>
-          <div class="notation-key-toolbar">
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
-              <div class="notation-key-quick-row">
-                ${["up", "down", "mixed"].map(dir => `
-                  <button type="button" class="k-filter-pill${curDir === dir ? " active" : ""}" data-midi-int-dir="${dir}" aria-pressed="${curDir === dir}">
-                    ${escapeHtml(getMidiIntervalDirectionLabel(dir))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
-          <div class="subpage-nodes-grid">${renderMidiCards(groups.major)}</div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
-          <div class="subpage-nodes-grid">${renderMidiCards(groups.minor)}</div>
-        </div>
-        <div class="subpage-section">
-          <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
-          <div class="subpage-nodes-grid">${renderMidiCards(groups.chromatic)}</div>
-        </div>
-      `;
-      container.querySelectorAll("[data-midi-int-dir]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.midiIntervalDirection = btn.dataset.midiIntDir;
-          if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
-          renderMidiIntervalSubpage();
-        });
-      });
-      container.querySelectorAll("[data-launch-midi-int]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.setMode("midi-interval");
-          state.setMidiPlayLevel("midi-interval", btn.dataset.launchMidiInt);
-          state.exerciseReturnView = "category";
-          switchView("exercise");
-        });
-      });
-      markBeginnerExerciseNodes(container);
-    };
-    renderMidiIntervalSubpage();
-  } else if (selectedIntItem.id === "intonation") {
-    state.activeCategorySectionTitle = selectedIntItem.title;
-    const intonCards = Object.keys(INTONATION_LEVELS).map(Number).map(lvl => {
-      const cfg = INTONATION_LEVELS[lvl];
-      const refText = cfg.ref === "chord"
-        ? tr("im Dur- & Moll-Akkord", "within major & minor chords")
-        : tr("über dem Bordun", "over a drone");
-      return `
-        <button class="subpage-node-btn" data-launch-inton="${lvl}">
-          <div class="node-circle circle-lilac node-circle-compact node-circle-nowrap" dir="ltr">±${cfg.cents[1]}</div>
-          <span class="node-title">${tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getIntonationLevelLabel(lvl) })}</span>
-          <span class="node-sub">${getIntonationCentsRangeLabel(lvl)} • ${refText}</span>
-        </button>
-      `;
-    }).join("");
-    const intonationTheoryHeading = escapeHtml(tr("Theorie", "Theory", {
-      fr: "Théorie", es: "Teoría", it: "Teoria", pl: "Teoria",
-      tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية"
-    }));
-    const intonationTheoryTitle = escapeHtml(tr("Wissen: Intonation", "Theory: Intonation", {
-      fr: "Théorie : Intonation", es: "Teoría: Entonación", it: "Teoria: Intonazione",
-      pl: "Teoria: Intonacja", tr: "Teori: Entonasyon", uk: "Теорія: Інтонація",
-      ur: "تھیوری: انٹونیشن", ar: "النظرية: التنغيم"
-    }));
-    const intonationTheorySub = escapeHtml(tr("Theorie & Hörbeispiele", "Theory & audio examples", {
-      fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio",
-      pl: "Teoria i przykłady audio", tr: "Teori ve ses örnekleri", uk: "Теорія та аудіоприклади",
-      ur: "تھیوری اور آڈیو مثالیں", ar: "النظرية وأمثلة صوتية"
-    }));
-    container.innerHTML = `
-      <div class="subpage-section">
-        <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
-        <p class="subpage-section-desc">${tr(
-          "„Sauber“ heißt hier rein gestimmt zum Bezug (Terz 5:4, Quinte 3:2) – so intonieren Streicher, Bläser und Chöre über einem liegenden Ton. Mit Kopfhörern hörst du die Schwebung am deutlichsten.",
-          "“In tune” means justly tuned to the reference (third 5:4, fifth 3:2) — the way strings, winds and choirs tune against a sustained tone. Headphones make the beating easiest to hear."
-        )}</p>
-        <div class="subpage-nodes-grid">${intonCards}</div>
-      </div>
-      <section class="cat-group cat-footer-group">
-        <div class="cat-sec-head"><h3>${intonationTheoryHeading}</h3></div>
-        <div class="category-types-list category-footer-card">
-          <button id="openIntonationKnowledgeRefBtn" class="category-footer-row category-help-btn" type="button">
-            <span class="category-footer-tile t-lilac" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              </svg>
-            </span>
-            <span class="category-type-body">
-              <span class="category-type-title">${intonationTheoryTitle}</span>
-              <span class="category-type-desc">${intonationTheorySub}</span>
-            </span>
-            ${CATEGORY_CHEVRON_SVG}
-          </button>
-        </div>
-      </section>
-    `;
-    container.querySelectorAll("[data-launch-inton]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.setIntonationLevel(btn.dataset.launchInton);
-        state.exerciseReturnView = "category";
-        switchView("exercise");
-      });
-    });
-    document.getElementById("openIntonationKnowledgeRefBtn")?.addEventListener("click", () => {
-      if (typeof openKnowledgeRef === "function") {
-        openKnowledgeRef("intonation", { returnView: "category" });
-      }
-    });
-  } else if (selectedIntItem.id === "interval-custom") {
-    state.activeCategorySectionTitle = selectedIntItem.title;
-    const renderCustomIntervalSubpage = () => {
-      const curRoot = String(state.settings.intervalCustomRoot ?? "random");
-      const curScale = String(state.settings.intervalCustomScale || "ionian");
-      const curScope = getEffectiveIntervalCustomScope(curScale, String(state.settings.intervalCustomScope || "full"));
-      const activePool = getActiveIntervalCustomPool();
-      const hasManualPool = Array.isArray(state.settings.intervalCustomPool)
-        && isValidIntervalCustomPoolSize(state.settings.intervalCustomPool.length);
-      const poolIsFull = activePool.length >= INTERVAL_CUSTOM_MAX_POOL;
-      const rootOptions = ["random", ...Array.from({ length: 12 }, (_, pc) => String(pc))];
-      const scaleIds = Object.keys(INTERVAL_SCALE_PRESETS);
-      const scopeIds = getIntervalCustomScopeIds(curScale);
-      const allIntervals = Object.keys(HARMONIC_DATA.intervals);
-      const summaryBadge = getIntervalCustomBadgeLabel();
+  return { INTERVAL_PLAY_SECTIONS, INTERVAL_TYPE_ITEMS, getSectionCardGroups };
+}
 
-      container.innerHTML = `
-        <div class="subpage-section">
-          <div class="subpage-section-head-row">
-            <h3 class="subpage-section-title">${tr("Freie Tonart & Modi (Eigenes Intervall-Training)", "Custom Key & Modes (Custom Interval Trainer)")}</h3>
-            <div class="subpage-section-head-trail">
-              <span class="subpage-section-key-pill">${escapeHtml(summaryBadge)}</span>
-            </div>
-          </div>
-          <p class="subpage-section-desc">${tr(
-            "Wähle deinen festen Grundton (oder Zufall), eine Tonleiter bzw. Kirchentonart und passe die abgefragten Intervalle beliebig an.",
-            "Choose a fixed root key (or random), pick any scale or church mode, and customize which intervals are tested."
-          )}</p>
-          <div class="notation-key-toolbar">
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("1. Grundton / Tonart:", "1. Root / Key:")}</span>
-              <div class="notation-key-quick-row">
-                ${rootOptions.map(opt => `
-                  <button type="button" class="k-filter-pill${curRoot === opt ? " active" : ""}" aria-pressed="${curRoot === opt}" data-int-custom-root="${opt}">
-                    ${escapeHtml(getIntervalCustomRootLabel(opt))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("2. Tonleiter / Modus:", "2. Scale / Mode:")}</span>
-              <div class="notation-key-quick-row">
-                ${scaleIds.map(sid => `
-                  <button type="button" class="k-filter-pill${curScale === sid ? " active" : ""}" aria-pressed="${curScale === sid}" data-int-custom-scale="${sid}">
-                    ${escapeHtml(getLocalizedIntervalCustomScaleLabel(sid))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("3. Umfang / Ausschnitt:", "3. Scale Range:")}</span>
-              <div class="notation-key-quick-row">
-                ${scopeIds.map(sc => `
-                  <button type="button" class="k-filter-pill${curScope === sc && !hasManualPool ? " active" : ""}" aria-pressed="${curScope === sc && !hasManualPool}" data-int-custom-scope="${sc}">
-                    ${escapeHtml(getLocalizedIntervalCustomScopeLabel(sc))}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-            <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("4. Aktive Intervalle (antippen zum An-/Abwählen, 2 bis 8):", "4. Active Intervals (tap to toggle, 2 to 8):")} <span class="int-custom-pool-count">${activePool.length}/${INTERVAL_CUSTOM_MAX_POOL}</span></span>
-              <div class="notation-key-quick-row">
-                ${allIntervals.map(intKey => {
-                  const def = getLocalizedIntervalDef(intKey);
-                  const isOn = activePool.includes(intKey);
-                  const isCapped = !isOn && poolIsFull;
-                  return `
-                    <button type="button" class="k-filter-pill${isOn ? " active" : ""}${isCapped ? " is-capped" : ""}" data-int-custom-toggle="${intKey}" aria-pressed="${isOn}"${isCapped ? ' aria-disabled="true"' : ""}>
-                      ${escapeHtml(def.short)}
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          </div>
-
-          ${renderCategorySwitchCard({
-            id: "intCustomPlayCombo",
-            title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
-            sub: tr("Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen", "Ascending & descending: play melodically first, then together"),
-            checked: Boolean(state.settings.intervalMelodicThenHarmonic),
-            dataAttr: "data-int-play-combo"
-          })}
-
-          <div class="subpage-nodes-grid">
-            <button class="subpage-node-btn" data-launch-int="interval-melodic" data-int-lvl="10">
-              ${renderCategoryTypeTile("interval", "interval-melodic")}
-              <span class="node-title">${tr("Aufwärts (Eigene Auswahl)", "Ascending (Custom)")}</span>
-              <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
-            </button>
-            <button class="subpage-node-btn" data-launch-int="interval-melodic-down" data-int-lvl="10">
-              ${renderCategoryTypeTile("interval", "interval-melodic-down")}
-              <span class="node-title">${tr("Abwärts (Eigene Auswahl)", "Descending (Custom)")}</span>
-              <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
-            </button>
-            <button class="subpage-node-btn" data-launch-int="interval-harmonic" data-int-lvl="10">
-              ${renderCategoryTypeTile("interval", "interval-harmonic")}
-              <span class="node-title">${tr("Harmonisch (Eigene Auswahl)", "Harmonic (Custom)")}</span>
-              <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
-            </button>
-            <button class="subpage-node-btn" data-launch-int="interval-drone" data-int-lvl="10">
-              ${renderCategoryTypeTile("interval", "interval-drone")}
-              <span class="node-title">${tr("Grundton-Fläche (Eigene Auswahl)", "Root Pad (Custom)")}</span>
-              <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
-            </button>
-          </div>
-        </div>
-      `;
-
-      container.querySelectorAll("[data-int-custom-root]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.intervalCustomRoot = btn.dataset.intCustomRoot;
-          renderCustomIntervalSubpage();
-        });
-      });
-
-      container.querySelectorAll("[data-int-custom-scale]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.intervalCustomScale = btn.dataset.intCustomScale;
-          state.settings.intervalCustomScope = getEffectiveIntervalCustomScope(btn.dataset.intCustomScale, state.settings.intervalCustomScope);
-          state.settings.intervalCustomPool = null;
-          renderCustomIntervalSubpage();
-        });
-      });
-
-      container.querySelectorAll("[data-int-custom-scope]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.settings.intervalCustomScope = btn.dataset.intCustomScope;
-          state.settings.intervalCustomPool = null;
-          renderCustomIntervalSubpage();
-        });
-      });
-
-      container.querySelectorAll("[data-int-custom-toggle]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.intCustomToggle;
-          const cur = getActiveIntervalCustomPool();
-          let next;
-          if (cur.includes(key)) {
-            if (cur.length <= INTERVAL_CUSTOM_MIN_POOL) return;
-            next = cur.filter(k => k !== key);
-          } else {
-            if (cur.length >= INTERVAL_CUSTOM_MAX_POOL) {
-              showAppToast(tf(
-                "Höchstens {n} Intervalle gleichzeitig – wähle erst eines ab.",
-                "At most {n} intervals at once – deselect one first.",
-                { n: INTERVAL_CUSTOM_MAX_POOL }
-              ), "error");
-              return;
-            }
-            next = Object.keys(HARMONIC_DATA.intervals).filter(k => cur.includes(k) || k === key);
-          }
-          state.settings.intervalCustomPool = next;
-          renderCustomIntervalSubpage();
-        });
-      });
-
-      bindCategorySwitchCard(container, "[data-int-play-combo]", next => {
-        state.settings.intervalMelodicThenHarmonic = next;
-        if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
-      });
-
-      container.querySelectorAll("[data-launch-int]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.setMode(btn.dataset.launchInt);
-          state.setIntervalDifficulty(btn.dataset.intLvl);
-          state.exerciseReturnView = "category";
-          switchView("exercise");
-        });
-      });
-      markBeginnerExerciseNodes(container);
-    };
-    renderCustomIntervalSubpage();
-  } else {
-    const sec = INTERVAL_PLAY_SECTIONS.find(s => s.mode === selectedIntItem.id);
-    state.activeCategorySectionTitle = sec.title;
-    const isMelodicSec = sec.mode === "interval-melodic" || sec.mode === "interval-melodic-down";
-    const showComboOption = isMelodicSec && !(typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled());
+function renderIntervalSingSubpage(container, selectedIntItem, getSectionCardGroups) {
+  state.activeCategorySectionTitle = selectedIntItem.title;
+  const renderSingIntervalSubpage = () => {
+    const curDir = ["up", "down", "mixed"].includes(state.settings.singIntervalDirection) ? state.settings.singIntervalDirection : "up";
+    const sec = { circle: "circle-sage", dir: curDir === "mixed" ? null : curDir };
     const groups = getSectionCardGroups(sec);
-    const renderIntCards = (cards) => cards.map(card => `
-      <button class="subpage-node-btn" data-launch-int="${sec.mode}" data-int-lvl="${card.lvl}"${card.tileNum ? ` data-level-num="${card.tileNum}"` : ""}>
+    const renderSingCards = (cards) => cards.map(card => `
+      <button class="subpage-node-btn" data-launch-sing-int="${card.lvl}">
         <div class="node-circle"></div>
         <span class="node-title">${card.title}</span>
         <span class="node-sub">${card.sub}</span>
       </button>
     `).join("");
-
     container.innerHTML = `
-      ${showComboOption ? renderCategorySwitchCard({
-        id: "intMelodicPlayCombo",
-        title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
-        sub: tr("Erst nacheinander, dann zusammen vorspielen", "Play melodically first, then together"),
-        checked: Boolean(state.settings.intervalMelodicThenHarmonic),
-        dataAttr: "data-int-play-combo"
-      }) : ""}
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
+        <p class="subpage-section-desc">${selectedIntItem.desc}</p>
+        <div class="notation-key-toolbar">
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
+            <div class="notation-key-quick-row">
+              ${["up", "down", "mixed"].map(dir => `
+                <button type="button" class="k-filter-pill${curDir === dir ? " active" : ""}" data-sing-int-dir="${dir}" aria-pressed="${curDir === dir}">
+                  ${escapeHtml(getSingIntervalDirectionLabel(dir))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="subpage-section">
         <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
-        <p class="subpage-section-desc">${sec.desc}</p>
-        <div class="subpage-nodes-grid">${renderIntCards(groups.major)}</div>
+        <div class="subpage-nodes-grid">${renderSingCards(groups.major)}</div>
       </div>
       <div class="subpage-section">
         <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
-        <p class="subpage-section-desc">${tr("Derselbe Aufbau in Natürlich Moll (mit kl. Terz, kl. Sexte & kl. Septime)", "The same progression in Natural Minor (with min 3rd, min 6th & min 7th)")}</p>
-        <div class="subpage-nodes-grid">${renderIntCards(groups.minor)}</div>
-      </div>
-      <div class="subpage-section">
-        <h3 class="subpage-section-title">${tr("Nach Umfang (prüfungsnah)", "By range (exam-style)")}</h3>
-        <p class="subpage-section-desc">${tr("Feste Intervallmengen ohne Prime – genau wie in den Umfangs-Prüfungen", "Fixed interval sets without unison — matching the range-based exams")}</p>
-        <div class="subpage-nodes-grid">${renderIntCards(groups.range)}</div>
+        <div class="subpage-nodes-grid">${renderSingCards(groups.minor)}</div>
       </div>
       <div class="subpage-section">
         <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
-        <p class="subpage-section-desc">${tr("Volles Spektrum inkl. kl. Sekunde, Tritonus, kl./gr. Intervalle & Nonen", "Full spectrum incl. min 2nd, tritone, minor/major intervals & ninths")}</p>
-        <div class="subpage-nodes-grid">${renderIntCards(groups.chromatic)}</div>
+        <div class="subpage-nodes-grid">${renderSingCards(groups.chromatic)}</div>
       </div>
     `;
+    container.querySelectorAll("[data-sing-int-dir]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.singIntervalDirection = btn.dataset.singIntDir;
+        if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+        renderSingIntervalSubpage();
+      });
+    });
+    container.querySelectorAll("[data-launch-sing-int]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.setMode("sing-interval");
+        state.setSingMatchLevel("sing-interval", btn.dataset.launchSingInt);
+        state.exerciseReturnView = "category";
+        switchView("exercise");
+      });
+    });
+    markBeginnerExerciseNodes(container);
+    markExerciseNodeProgress(container);
+  };
+  renderSingIntervalSubpage();
+}
+
+function renderIntervalMidiSubpage(container, selectedIntItem, getSectionCardGroups) {
+  state.activeCategorySectionTitle = selectedIntItem.title;
+  const renderMidiIntervalSubpage = () => {
+    const curDir = ["up", "down", "mixed"].includes(state.settings.midiIntervalDirection) ? state.settings.midiIntervalDirection : "up";
+    const sec = { circle: "circle-lilac", dir: curDir === "mixed" ? null : curDir };
+    const groups = getSectionCardGroups(sec);
+    const renderMidiCards = (cards) => cards.map(card => `
+      <button class="subpage-node-btn" data-launch-midi-int="${card.lvl}">
+        <div class="node-circle"></div>
+        <span class="node-title">${card.title}</span>
+        <span class="node-sub">${card.sub}</span>
+      </button>
+    `).join("");
+    container.innerHTML = `
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
+        <p class="subpage-section-desc">${selectedIntItem.desc}</p>
+        <div class="notation-key-toolbar">
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
+            <div class="notation-key-quick-row">
+              ${["up", "down", "mixed"].map(dir => `
+                <button type="button" class="k-filter-pill${curDir === dir ? " active" : ""}" data-midi-int-dir="${dir}" aria-pressed="${curDir === dir}">
+                  ${escapeHtml(getMidiIntervalDirectionLabel(dir))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
+        <div class="subpage-nodes-grid">${renderMidiCards(groups.major)}</div>
+      </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
+        <div class="subpage-nodes-grid">${renderMidiCards(groups.minor)}</div>
+      </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
+        <div class="subpage-nodes-grid">${renderMidiCards(groups.chromatic)}</div>
+      </div>
+    `;
+    container.querySelectorAll("[data-midi-int-dir]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.midiIntervalDirection = btn.dataset.midiIntDir;
+        if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+        renderMidiIntervalSubpage();
+      });
+    });
+    container.querySelectorAll("[data-launch-midi-int]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.setMode("midi-interval");
+        state.setMidiPlayLevel("midi-interval", btn.dataset.launchMidiInt);
+        state.exerciseReturnView = "category";
+        switchView("exercise");
+      });
+    });
+    markBeginnerExerciseNodes(container);
+    markExerciseNodeProgress(container);
+  };
+  renderMidiIntervalSubpage();
+}
+
+function renderIntervalIntonationSubpage(container, selectedIntItem) {
+  state.activeCategorySectionTitle = selectedIntItem.title;
+  const intonCards = Object.keys(INTONATION_LEVELS).map(Number).map(lvl => {
+    const cfg = INTONATION_LEVELS[lvl];
+    const refText = cfg.ref === "chord"
+      ? tr("im Dur- & Moll-Akkord", "within major & minor chords")
+      : tr("über dem Bordun", "over a drone");
+    return `
+      <button class="subpage-node-btn" data-launch-inton="${lvl}">
+        <div class="node-circle circle-lilac node-circle-compact node-circle-nowrap" dir="ltr">±${cfg.cents[1]}</div>
+        <span class="node-title">${tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getIntonationLevelLabel(lvl) })}</span>
+        <span class="node-sub">${getIntonationCentsRangeLabel(lvl)} • ${refText}</span>
+      </button>
+    `;
+  }).join("");
+  const intonationTheoryHeading = escapeHtml(tr("Theorie", "Theory", {
+    fr: "Théorie", es: "Teoría", it: "Teoria", nl: "Theorie", no: "Teori", pl: "Teoria",
+    tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية", sv: "Teori", el: "Θεωρία"
+  }));
+  const intonationTheoryTitle = escapeHtml(tr("Wissen: Intonation", "Theory: Intonation", {
+    fr: "Théorie : Intonation", es: "Teoría: Entonación", it: "Teoria: Intonazione", nl: "Theorie: Intonatie", no: "Teori: Intonasjon",
+    pl: "Teoria: Intonacja", tr: "Teori: Entonasyon", uk: "Теорія: Інтонація",
+    ur: "تھیوری: انٹونیشن", ar: "النظرية: التنغيم", sv: "Kunskap: Intonation", el: "Γνώσεις: Τονική ακρίβεια"
+  }));
+  const intonationTheorySub = escapeHtml(getTheoryExamplesLabel());
+  container.innerHTML = `
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
+      <p class="subpage-section-desc">${tr(
+        "„Sauber“ heißt hier rein gestimmt zum Bezug (Terz 5:4, Quinte 3:2) – so intonieren Streicher, Bläser und Chöre über einem liegenden Ton. Mit Kopfhörern hörst du die Schwebung am deutlichsten.",
+        "“In tune” means justly tuned to the reference (third 5:4, fifth 3:2) — the way strings, winds and choirs tune against a sustained tone. Headphones make the beating easiest to hear."
+      )}</p>
+      <div class="subpage-nodes-grid">${intonCards}</div>
+    </div>
+    <section class="cat-group cat-footer-group">
+      <div class="cat-sec-head"><h3>${intonationTheoryHeading}</h3></div>
+      <div class="category-types-list category-footer-card">
+        <button id="openIntonationKnowledgeRefBtn" class="category-footer-row category-help-btn" type="button">
+          <span class="category-footer-tile t-lilac" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </span>
+          <span class="category-type-body">
+            <span class="category-type-title">${intonationTheoryTitle}</span>
+            <span class="category-type-desc">${intonationTheorySub}</span>
+          </span>
+          ${CATEGORY_CHEVRON_SVG}
+        </button>
+      </div>
+    </section>
+  `;
+  container.querySelectorAll("[data-launch-inton]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.setIntonationLevel(btn.dataset.launchInton);
+      state.exerciseReturnView = "category";
+      switchView("exercise");
+    });
+  });
+  document.getElementById("openIntonationKnowledgeRefBtn")?.addEventListener("click", () => {
+    if (typeof openKnowledgeRef === "function") {
+      openKnowledgeRef("intonation", { returnView: "category" });
+    }
+  });
+}
+
+function renderIntervalCustomSubpage(container, selectedIntItem) {
+  state.activeCategorySectionTitle = selectedIntItem.title;
+  const renderCustomIntervalSubpage = () => {
+    const curRoot = String(state.settings.intervalCustomRoot ?? "random");
+    const curScale = String(state.settings.intervalCustomScale || "ionian");
+    const curScope = getEffectiveIntervalCustomScope(curScale, String(state.settings.intervalCustomScope || "full"));
+    const activePool = getActiveIntervalCustomPool();
+    const hasManualPool = Array.isArray(state.settings.intervalCustomPool)
+      && isValidIntervalCustomPoolSize(state.settings.intervalCustomPool.length);
+    const poolIsFull = activePool.length >= INTERVAL_CUSTOM_MAX_POOL;
+    const rootOptions = ["random", ...Array.from({ length: 12 }, (_, pc) => String(pc))];
+    const scaleIds = Object.keys(INTERVAL_SCALE_PRESETS);
+    const scopeIds = getIntervalCustomScopeIds(curScale);
+    const allIntervals = Object.keys(HARMONIC_DATA.intervals);
+    const summaryBadge = getIntervalCustomBadgeLabel();
+
+    container.innerHTML = `
+      <div class="subpage-section">
+        <div class="subpage-section-head-row">
+          <h3 class="subpage-section-title">${tr("Freie Tonart & Modi (Eigenes Intervall-Training)", "Custom Key & Modes (Custom Interval Trainer)")}</h3>
+          <div class="subpage-section-head-trail">
+            <span class="subpage-section-key-pill">${escapeHtml(summaryBadge)}</span>
+          </div>
+        </div>
+        <p class="subpage-section-desc">${tr(
+          "Wähle deinen festen Grundton (oder Zufall), eine Tonleiter bzw. Kirchentonart und passe die abgefragten Intervalle beliebig an.",
+          "Choose a fixed root key (or random), pick any scale or church mode, and customize which intervals are tested."
+        )}</p>
+        <div class="notation-key-toolbar">
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("1. Grundton / Tonart:", "1. Root / Key:")}</span>
+            <div class="notation-key-quick-row">
+              ${rootOptions.map(opt => `
+                <button type="button" class="k-filter-pill${curRoot === opt ? " active" : ""}" aria-pressed="${curRoot === opt}" data-int-custom-root="${opt}">
+                  ${escapeHtml(getIntervalCustomRootLabel(opt))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("2. Tonleiter / Modus:", "2. Scale / Mode:")}</span>
+            <div class="notation-key-quick-row">
+              ${scaleIds.map(sid => `
+                <button type="button" class="k-filter-pill${curScale === sid ? " active" : ""}" aria-pressed="${curScale === sid}" data-int-custom-scale="${sid}">
+                  ${escapeHtml(getLocalizedIntervalCustomScaleLabel(sid))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("3. Umfang / Ausschnitt:", "3. Scale Range:")}</span>
+            <div class="notation-key-quick-row">
+              ${scopeIds.map(sc => `
+                <button type="button" class="k-filter-pill${curScope === sc && !hasManualPool ? " active" : ""}" aria-pressed="${curScope === sc && !hasManualPool}" data-int-custom-scope="${sc}">
+                  ${escapeHtml(getLocalizedIntervalCustomScopeLabel(sc))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="notation-key-quick-group">
+            <span class="notation-key-quick-label">${tr("4. Aktive Intervalle (antippen zum An-/Abwählen, 2 bis 8):", "4. Active Intervals (tap to toggle, 2 to 8):")} <span class="int-custom-pool-count">${activePool.length}/${INTERVAL_CUSTOM_MAX_POOL}</span></span>
+            <div class="notation-key-quick-row">
+              ${allIntervals.map(intKey => {
+                const def = getLocalizedIntervalDef(intKey);
+                const isOn = activePool.includes(intKey);
+                const isCapped = !isOn && poolIsFull;
+                return `
+                  <button type="button" class="k-filter-pill${isOn ? " active" : ""}${isCapped ? " is-capped" : ""}" data-int-custom-toggle="${intKey}" aria-pressed="${isOn}"${isCapped ? ' aria-disabled="true"' : ""}>
+                    ${escapeHtml(def.short)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+
+        ${renderCategorySwitchCard({
+          id: "intCustomPlayCombo",
+          title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
+          sub: tr("Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen", "Ascending & descending: play melodically first, then together"),
+          checked: Boolean(state.settings.intervalMelodicThenHarmonic),
+          dataAttr: "data-int-play-combo"
+        })}
+
+        <div class="subpage-nodes-grid">
+          <button class="subpage-node-btn" data-launch-int="interval-melodic" data-int-lvl="10">
+            ${renderCategoryTypeTile("interval", "interval-melodic")}
+            <span class="node-title">${tr("Aufwärts (Eigene Auswahl)", "Ascending (Custom)")}</span>
+            <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-int="interval-melodic-down" data-int-lvl="10">
+            ${renderCategoryTypeTile("interval", "interval-melodic-down")}
+            <span class="node-title">${tr("Abwärts (Eigene Auswahl)", "Descending (Custom)")}</span>
+            <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-int="interval-harmonic" data-int-lvl="10">
+            ${renderCategoryTypeTile("interval", "interval-harmonic")}
+            <span class="node-title">${tr("Harmonisch (Eigene Auswahl)", "Harmonic (Custom)")}</span>
+            <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-int="interval-drone" data-int-lvl="10">
+            ${renderCategoryTypeTile("interval", "interval-drone")}
+            <span class="node-title">${tr("Grundton-Fläche (Eigene Auswahl)", "Root Pad (Custom)")}</span>
+            <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll("[data-int-custom-root]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.intervalCustomRoot = btn.dataset.intCustomRoot;
+        renderCustomIntervalSubpage();
+      });
+    });
+
+    container.querySelectorAll("[data-int-custom-scale]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.intervalCustomScale = btn.dataset.intCustomScale;
+        state.settings.intervalCustomScope = getEffectiveIntervalCustomScope(btn.dataset.intCustomScale, state.settings.intervalCustomScope);
+        state.settings.intervalCustomPool = null;
+        renderCustomIntervalSubpage();
+      });
+    });
+
+    container.querySelectorAll("[data-int-custom-scope]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.settings.intervalCustomScope = btn.dataset.intCustomScope;
+        state.settings.intervalCustomPool = null;
+        renderCustomIntervalSubpage();
+      });
+    });
+
+    container.querySelectorAll("[data-int-custom-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.intCustomToggle;
+        const cur = getActiveIntervalCustomPool();
+        let next;
+        if (cur.includes(key)) {
+          if (cur.length <= INTERVAL_CUSTOM_MIN_POOL) return;
+          next = cur.filter(k => k !== key);
+        } else {
+          if (cur.length >= INTERVAL_CUSTOM_MAX_POOL) {
+            showAppToast(tf(
+              "Höchstens {n} Intervalle gleichzeitig – wähle erst eines ab.",
+              "At most {n} intervals at once – deselect one first.",
+              { n: INTERVAL_CUSTOM_MAX_POOL }
+            ), "error");
+            return;
+          }
+          next = Object.keys(HARMONIC_DATA.intervals).filter(k => cur.includes(k) || k === key);
+        }
+        state.settings.intervalCustomPool = next;
+        renderCustomIntervalSubpage();
+      });
+    });
 
     bindCategorySwitchCard(container, "[data-int-play-combo]", next => {
       state.settings.intervalMelodicThenHarmonic = next;
@@ -2574,8 +2556,87 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         switchView("exercise");
       });
     });
-  }
+    markBeginnerExerciseNodes(container);
+  };
+  renderCustomIntervalSubpage();
+}
 
+function renderIntervalStandardSubpage(container, selectedIntItem, INTERVAL_PLAY_SECTIONS, getSectionCardGroups) {
+  const sec = INTERVAL_PLAY_SECTIONS.find(s => s.mode === selectedIntItem.id);
+  state.activeCategorySectionTitle = sec.title;
+  const isMelodicSec = sec.mode === "interval-melodic" || sec.mode === "interval-melodic-down";
+  const showComboOption = isMelodicSec && !(typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled());
+  const groups = getSectionCardGroups(sec);
+  const renderIntCards = (cards) => cards.map(card => `
+    <button class="subpage-node-btn" data-launch-int="${sec.mode}" data-int-lvl="${card.lvl}"${card.tileNum ? ` data-level-num="${card.tileNum}"` : ""}>
+      <div class="node-circle"></div>
+      <span class="node-title">${card.title}</span>
+      <span class="node-sub">${card.sub}</span>
+    </button>
+  `).join("");
+
+  container.innerHTML = `
+    ${showComboOption ? renderCategorySwitchCard({
+      id: "intMelodicPlayCombo",
+      title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
+      sub: tr("Erst nacheinander, dann zusammen vorspielen", "Play melodically first, then together"),
+      checked: Boolean(state.settings.intervalMelodicThenHarmonic),
+      dataAttr: "data-int-play-combo"
+    }) : ""}
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
+      <p class="subpage-section-desc">${sec.desc}</p>
+      <div class="subpage-nodes-grid">${renderIntCards(groups.major)}</div>
+    </div>
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Moll-Intervalle", "Minor Intervals")}</h3>
+      <p class="subpage-section-desc">${tr("Derselbe Aufbau in Natürlich Moll (mit kl. Terz, kl. Sexte & kl. Septime)", "The same progression in Natural Minor (with min 3rd, min 6th & min 7th)")}</p>
+      <div class="subpage-nodes-grid">${renderIntCards(groups.minor)}</div>
+    </div>
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Nach Umfang (prüfungsnah)", "By range (exam-style)")}</h3>
+      <p class="subpage-section-desc">${tr("Feste Intervallmengen ohne Prime – genau wie in den Umfangs-Prüfungen", "Fixed interval sets without unison — matching the range-based exams")}</p>
+      <div class="subpage-nodes-grid">${renderIntCards(groups.range)}</div>
+    </div>
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
+      <p class="subpage-section-desc">${tr("Volles Spektrum inkl. kl. Sekunde, Tritonus, kl./gr. Intervalle & Nonen", "Full spectrum incl. min 2nd, tritone, minor/major intervals & ninths")}</p>
+      <div class="subpage-nodes-grid">${renderIntCards(groups.chromatic)}</div>
+    </div>
+  `;
+
+  bindCategorySwitchCard(container, "[data-int-play-combo]", next => {
+    state.settings.intervalMelodicThenHarmonic = next;
+    if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+  });
+
+  container.querySelectorAll("[data-launch-int]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.setMode(btn.dataset.launchInt);
+      state.setIntervalDifficulty(btn.dataset.intLvl);
+      state.exerciseReturnView = "category";
+      switchView("exercise");
+    });
+  });
+}
+
+function renderIntervalCategoryPage(container, activeSection, categoryKey) {
+  const { INTERVAL_PLAY_SECTIONS, INTERVAL_TYPE_ITEMS, getSectionCardGroups } = buildIntervalCategoryCatalog();
+  const selectedIntItem = activeSection ? INTERVAL_TYPE_ITEMS.find(t => t.id === activeSection) : null;
+  if (!selectedIntItem) {
+    state.activeCategorySection = null;
+    renderCategoryTypeMenu(container, categoryKey, INTERVAL_TYPE_ITEMS);
+  } else if (selectedIntItem.id === "sing-interval") {
+    renderIntervalSingSubpage(container, selectedIntItem, getSectionCardGroups);
+  } else if (selectedIntItem.id === "midi-interval") {
+    renderIntervalMidiSubpage(container, selectedIntItem, getSectionCardGroups);
+  } else if (selectedIntItem.id === "intonation") {
+    renderIntervalIntonationSubpage(container, selectedIntItem);
+  } else if (selectedIntItem.id === "interval-custom") {
+    renderIntervalCustomSubpage(container, selectedIntItem);
+  } else {
+    renderIntervalStandardSubpage(container, selectedIntItem, INTERVAL_PLAY_SECTIONS, getSectionCardGroups);
+  }
 }
 
 function renderChordsCategoryPage(container, activeSection, categoryKey) {
@@ -2603,6 +2664,7 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     }
   ];
   const CHORD_QUALITY_LEVELS = [
+    { lvl: CHORD_ENTRY_LEVEL, badge: tr("D/m", "M/m"), title: tr("Einstieg: Dur oder Moll", "Starter level: Major or minor"), sub: tr("Nur zwei Klangfarben: hell oder weich?", "Just two colors: bright or soft?") },
     { lvl: 1, badge: "Δ",   title: tr("Stufe 1: Dreiklänge", "Level 1: Triads"),                            sub: tr("Dur, Moll, Vermindert &amp; Übermäßig", "Major, Minor, Diminished &amp; Augmented") },
     { lvl: 2, badge: "7",   title: tr("Stufe 2: Sept &amp; Sus", "Level 2: 7ths &amp; Sus"),                 sub: "+ sus4, Dom. 7, maj7 &amp; m7" },
     { lvl: 3, badge: "7♭5", title: tr("Stufe 3: Erweitert", "Level 3: Extended"),                            sub: tr("+ sus2, Halb- &amp; Vollverm., m(maj7)", "+ sus2, Half- &amp; Full-Dim, m(maj7)") },
@@ -2618,12 +2680,12 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
   ];
 
   const chordListenGroup = tr("Hören", "Listening", {
-    fr: "Écoute", es: "Escucha", it: "Ascolto", pl: "Słuchanie",
-    tr: "Dinleme", uk: "Слухання", ur: "سننا", ar: "الاستماع"
+    fr: "Écoute", es: "Escucha", it: "Ascolto", nl: "Luisteren", no: "Lytting", pl: "Słuchanie",
+    tr: "Dinleme", uk: "Слухання", ur: "سننا", ar: "الاستماع", sv: "Lyssna", el: "Ακρόαση"
   });
   const chordActiveGroup = tr("Aktiv spielen", "Play Active", {
-    fr: "Jouer", es: "Tocar", it: "Suonare", pl: "Granie",
-    tr: "Çalma", uk: "Грати", ur: "بجانا", ar: "العزف"
+    fr: "Jouer", es: "Tocar", it: "Suonare", nl: "Actief spelen", no: "Spill aktivt", pl: "Granie",
+    tr: "Çalma", uk: "Грати", ur: "بجانا", ar: "العزف", sv: "Spela själv", el: "Παίξε ενεργά"
   });
 
   const CHORD_TYPE_ITEMS = [
@@ -2840,6 +2902,90 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
 
 }
 
+// ---------- MELODIEN: Tonart und Umfang als Umschalter über den sechs Stufen ----------
+// Der Fortschritt zählt je Variante (melody:Tonraum:Tonart:Umfang:Stil). Was in den ausgeblendeten Varianten
+// schon geübt ist, steht deshalb als Zeile an der Stufe (renderMelodyVariantNote).
+
+function getMelodyVariants() {
+  const octaveModes = isExplorerModeEnabled() ? ["single"] : ["single", "multi"];
+  return octaveModes.flatMap(octaveMode => ["fixed", "random"].map(keyMode => ({ keyMode, octaveMode })));
+}
+
+/** Zuletzt gewählte Variante. Mehrere Oktaven gibt es im Entdecker-Modus nicht. */
+function getSelectedMelodyVariant() {
+  return {
+    keyMode: state.settings.melodyKeyMode === "random" ? "random" : "fixed",
+    octaveMode: state.settings.melodyOctaveMode === "multi" && !isExplorerModeEnabled() ? "multi" : "single"
+  };
+}
+
+/** Ohne tonality für alle Stufen zugleich („C-Dur / c-Moll“) */
+function getMelodyKeyModeLabel(keyMode, tonality = null) {
+  if (keyMode === "random") return tr("Zufallstonarten", "Random keys");
+  return (tonality ? [tonality] : ["major", "minor"]).map(t => getKeyDisplayName("C", t)).join(" / ");
+}
+
+function getMelodyOctaveModeLabel(octaveMode) {
+  return octaveMode === "multi" ? tr("Mehrere Oktaven", "Multi-Octave") : tr("1 Oktave", "1 Octave");
+}
+
+function renderMelodyVariantToolbar(variant) {
+  const renderRow = (label, attr, options, current) => `
+    <div class="notation-key-quick-group">
+      <span class="notation-key-quick-label" aria-hidden="true">${escapeHtml(label)}</span>
+      <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(label)}">
+        ${options.map(([id, text]) => `
+          <button type="button" class="k-filter-pill${id === current ? " active" : ""}" ${attr}="${id}" aria-pressed="${id === current}">${escapeHtml(text)}</button>
+        `).join("")}
+      </div>
+    </div>`;
+  const variants = getMelodyVariants();
+  const keyModes = [...new Set(variants.map(v => v.keyMode))];
+  const octaveModes = [...new Set(variants.map(v => v.octaveMode))];
+  return `
+    <div class="notation-key-toolbar melody-variant-toolbar">
+      ${renderRow(tr("Tonart", "Key"), "data-melody-key-mode", keyModes.map(id => [id, getMelodyKeyModeLabel(id)]), variant.keyMode)}
+      ${octaveModes.length > 1
+        ? renderRow(tr("Umfang", "Range"), "data-melody-octave-mode", octaveModes.map(id => [id, getMelodyOctaveModeLabel(id)]), variant.octaveMode)
+        : ""}
+    </div>`;
+}
+
+function bindMelodyVariantToolbar(container, categoryKey, sectionId) {
+  const bindRow = (attr, apply) => {
+    container.querySelectorAll(`[${attr}]`).forEach(btn => {
+      btn.addEventListener("click", () => {
+        const value = btn.getAttribute(attr);
+        const { keyMode, octaveMode } = { ...getSelectedMelodyVariant(), ...apply(value) };
+        state.setMelodyConfig(state.settings.melodyRange, keyMode, octaveMode);
+        openCategoryPage(categoryKey, { sectionId, skipHistoryPush: true });
+        container.querySelector(`[${attr}="${value}"]`)?.focus({ preventScroll: true });
+      });
+    });
+  };
+  bindRow("data-melody-key-mode", keyMode => ({ keyMode }));
+  bindRow("data-melody-octave-mode", octaveMode => ({ octaveMode }));
+}
+
+/** Zeile „Auch geübt: …“ an einer Melodie-Stufe, leer ohne Fortschritt in einer anderen Variante */
+function renderMelodyVariantNote(btn) {
+  const { launchMelody: range, melodyKey, melodyOctave, melodyStyle } = btn?.dataset || {};
+  if (!range) return "";
+  const tonality = MELODY_RANGE_CONFIG[range]?.tonality || "major";
+  const chips = getMelodyVariants()
+    .filter(v => v.keyMode !== melodyKey || v.octaveMode !== melodyOctave)
+    .map(v => ({ ...v, status: getPracticeNodeStatus(`melody:${range}:${v.keyMode}:${v.octaveMode}:${melodyStyle}`) }))
+    .filter(v => v.status)
+    .map(({ keyMode, octaveMode, status }) => {
+      const label = `${getMelodyKeyModeLabel(keyMode, tonality)}, ${getMelodyOctaveModeLabel(octaveMode)}`;
+      return status === "mastered"
+        ? `<span class="node-variant-chip is-mastered">${NODE_MASTERED_CHECK_SVG}${escapeHtml(label)}<span class="visually-hidden"> (${escapeHtml(tr("Sitzt sicher", "Mastered"))})</span></span>`
+        : `<span class="node-variant-chip">${escapeHtml(label)}</span>`;
+    });
+  if (!chips.length) return "";
+  return `<span class="node-variant-note"><span class="visually-hidden">, </span>${escapeHtml(tr("Auch geübt:", "Also practiced:"))} ${chips.join(" ")}</span>`;
+}
+
 function renderMelodyCategoryPage(container, activeSection, categoryKey) {
   const levelsMeta = `${tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("melody").levels.length })} • ${tr("Dur & Moll", "Major & Minor")}`;
   const MELODY_TYPE_ITEMS = [
@@ -2933,23 +3079,6 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     }))
   ];
 
-  const MELODY_VARIANTS = [
-    { keyMode: "fixed",  octave: "single", circle: "circle-sage",  badge: "C • 1", title: tr("C-Dur (1 Oktave)", "C Major (1 Octave)"),              sub: tr("Feste Tonart C-Dur, 1 Oktave", "Fixed key C Major, 1 octave") },
-    { keyMode: "random", octave: "single", circle: "circle-sage",  badge: "? • 1", title: tr("Zufallstonarten (1 Oktave)", "Random Keys (1 Octave)"),  sub: tr("Wechselnde Tonarten, 1 Oktave", "Changing keys, 1 octave") },
-    { keyMode: "fixed",  octave: "multi",  circle: "circle-peach", badge: "C • ∞", title: tr("C-Dur (Mehrere Oktaven)", "C Major (Multi-Octave)"),     sub: tr("Feste Tonart C-Dur, Oktavsprünge", "Fixed key C Major, octave leaps") },
-    { keyMode: "random", octave: "multi",  circle: "circle-lilac", badge: "? • ∞", title: tr("Zufallstonarten (Mehrere Okt.)", "Random Keys (Multi-Octave)"), sub: tr("Wechselnde Tonarten & Oktaven", "Changing keys & octaves") }
-  ];
-
-  function melodyVariantsForRange(range) {
-    if (MELODY_RANGE_CONFIG[range]?.tonality !== "minor") return MELODY_VARIANTS;
-    return MELODY_VARIANTS.map(v => v.keyMode === "random" ? v : {
-      ...v,
-      badge: v.octave === "single" ? "c • 1" : "c • ∞",
-      title: getKeyDisplayName("C", "minor"),
-      sub: v.octave === "single" ? tr("1 Oktave", "1 Octave") : tr("Mehrere Okt.", "Multi-Octave")
-    });
-  }
-
   const selectedMelType = activeSection ? MELODY_TYPE_ITEMS.find(t => t.id === activeSection) : null;
   if (!selectedMelType) {
     state.activeCategorySection = null;
@@ -3001,25 +3130,28 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     }
     state.settings.melodyStyle = selectedMelType.id;
     state.activeCategorySectionTitle = selectedMelType.title;
-    container.innerHTML = MELODY_SECTIONS.map(sec => `
+    const variant = getSelectedMelodyVariant();
+    container.innerHTML = `
+      ${renderMelodyVariantToolbar(variant)}
       <div class="subpage-section">
-        <h3 class="subpage-section-title">${sec.title}</h3>
-        <p class="subpage-section-desc">${getMelodyRangeDesc(sec.range, selectedMelType.id)}</p>
+        <h3 class="subpage-section-title">${escapeHtml(selectedMelType.title)}</h3>
+        <p class="subpage-section-desc">${selectedMelType.desc}</p>
         <div class="subpage-nodes-grid">
-          ${melodyVariantsForRange(sec.range).map(v => `
+          ${MELODY_SECTIONS.map(sec => `
             <button class="subpage-node-btn"
               data-launch-melody="${sec.range}"
-              data-melody-key="${v.keyMode}"
-              data-melody-octave="${v.octave}"
+              data-melody-key="${variant.keyMode}"
+              data-melody-octave="${variant.octaveMode}"
               data-melody-style="${selectedMelType.id}">
-              <div class="node-circle ${v.circle}">${v.badge}</div>
-              <span class="node-title">${v.title}</span>
-              <span class="node-sub">${v.sub}</span>
+              <div class="node-circle"></div>
+              <span class="node-title">${sec.title}</span>
+              <span class="node-sub">${getMelodyRangeDesc(sec.range, selectedMelType.id)}</span>
             </button>
           `).join("")}
         </div>
       </div>
-    `).join("");
+    `;
+    bindMelodyVariantToolbar(container, categoryKey, activeSection);
 
     container.querySelectorAll("[data-launch-melody]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -3139,10 +3271,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
     container.innerHTML = `
       ${renderCategoryTonalitySegment(categoryKey, "major", t => t)}
       <div class="subpage-section">
-        <h3 class="subpage-section-title subpage-section-title-tones">
-          <span class="subpage-section-title-main">${tr("Solfège • Dur", "Solfège • Major")}</span>
-          <span class="subpage-section-tones" dir="ltr">Do · Re · Mi · Fa · Sol · La · Ti</span>
-        </h3>
+        <h3 class="subpage-section-title">${tr("Solfège • Dur", "Solfège • Major")}</h3>
         <p class="subpage-section-desc">${tr("Höre die Dur-Kadenz (I–vi–IV–V) und erkenne die gespielte Tonstufe auf der Klaviatur", "Hear the major cadence (I–vi–IV–V) and identify the target scale degree on the keyboard")}</p>
         <div class="subpage-nodes-grid">
           <button class="subpage-node-btn" data-launch-solfege="1">
@@ -3203,10 +3332,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
     container.innerHTML = `
       ${renderCategoryTonalitySegment(categoryKey, "minor", t => t)}
       <div class="subpage-section">
-        <h3 class="subpage-section-title subpage-section-title-tones">
-          <span class="subpage-section-title-main">${tr("Solfège • Moll", "Solfège • Minor")}</span>
-          <span class="subpage-section-tones" dir="ltr">Do · Re · Me · Fa · Sol · Le · Te</span>
-        </h3>
+        <h3 class="subpage-section-title">${tr("Solfège • Moll", "Solfège • Minor")}</h3>
         <p class="subpage-section-desc">${tr("Höre die Moll-Kadenz (i–VI–iv–V) und erkenne die gespielte Tonstufe in Natürlich Moll", "Hear the minor cadence (i–VI–iv–V) and identify the target degree in Natural Minor")}</p>
         <div class="subpage-nodes-grid">
           <button class="subpage-node-btn" data-launch-solfege="9">
@@ -3291,16 +3417,10 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
         : getKeyDisplayName(curKey, curTonality);
       const summaryRange = curRange === "do-fa" ? "Do–Fa" : (curRange === "sol-do" ? "Sol–Do" : "Do–Do");
       const summaryOct = curOct === "multi" ? tr("Mehrere Okt.", "Multi-Oct.") : tr("1 Oktave", "1 Octave");
-      const customToneStrip = curTonality === "minor"
-        ? (curRange === "do-fa" ? "Do · Re · Me · Fa" : (curRange === "sol-do" ? "Sol · Le · Te · Do" : "Do · Re · Me · Fa · Sol · Le · Te"))
-        : (curRange === "do-fa" ? "Do · Re · Mi · Fa" : (curRange === "sol-do" ? "Sol · La · Ti · Do" : "Do · Re · Mi · Fa · Sol · La · Ti"));
 
       container.innerHTML = `
         <div class="subpage-section">
-          <h3 class="subpage-section-title subpage-section-title-tones">
-            <span class="subpage-section-title-main">${tr("Eigene Tonart (Dur & Moll)", "Custom Key (Major & Minor)")}</span>
-            <span class="subpage-section-tones" dir="ltr">${customToneStrip}</span>
-          </h3>
+          <h3 class="subpage-section-title">${tr("Eigene Tonart (Dur & Moll)", "Custom Key (Major & Minor)")}</h3>
           <p class="subpage-section-desc">${tr("Wähle beliebige Dur- oder Moll-Tonart, Tonraum & Oktavlage frei – auch direkt in der Übung jederzeit anpassbar", "Choose any major or minor key, scale half & octave register freely — also adjustable anytime inside the exercise")}</p>
           <div class="notation-key-toolbar">
             <div class="notation-key-quick-group">
@@ -3321,7 +3441,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
             </div>
             <div class="notation-key-quick-group">
               <span class="notation-key-quick-label">${tr("3. Tonraum:", "3. Scale Range:")}</span>
-              <div class="notation-key-quick-row">
+              <div class="notation-key-quick-row solfege-range-row">
                 ${rangeDefs.map(r => `
                   <button type="button" class="k-filter-pill${r.id === curRange ? " active" : ""}" aria-pressed="${r.id === curRange}" data-solf-custom-range="${r.id}">${escapeHtml(r.label)}</button>
                 `).join("")}
@@ -3536,12 +3656,12 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));
 
   const rhythmListenGroup = tr("Hören & Takt", "Listening & Meter", {
-    fr: "Écoute & mesure", es: "Escucha y compás", it: "Ascolto e metro", pl: "Słuchanie i metrum",
-    tr: "Dinleme ve ölçü", uk: "Слухання й такт", ur: "سننا اور تال", ar: "الاستماع والإيقاع"
+    fr: "Écoute & mesure", es: "Escucha y compás", it: "Ascolto e metro", nl: "Luisteren & Maat", no: "Lytting & takt", pl: "Słuchanie i metrum",
+    tr: "Dinleme ve ölçü", uk: "Слухання й такт", ur: "سننا اور تال", ar: "الاستماع والإيقاع", sv: "Lyssna och takt", el: "Ακρόαση και μέτρο"
   });
   const rhythmTapGroup = tr("Aktiv klopfen", "Tap Along", {
-    fr: "Frapper le rythme", es: "Marcar el ritmo", it: "Batti il ritmo", pl: "Wystukiwanie",
-    tr: "Ritim vurma", uk: "Відстукування", ur: "تالی / ٹیپ", ar: "النقر الإيقاعي"
+    fr: "Frapper le rythme", es: "Marcar el ritmo", it: "Batti il ritmo", nl: "Actief meetikken", no: "Klapp med", pl: "Wystukiwanie",
+    tr: "Ritim vurma", uk: "Відстукування", ur: "تالی / ٹیپ", ar: "النقر الإيقاعي", sv: "Tryck själv", el: "Χτύπα μαζί"
   });
   if (activeSection === "aural-pulse") return renderAuralLevels(container, activeSection);
   const selectedRhythm = activeSection ? RHYTHM_SECTIONS.find(s => s.id === activeSection) : null;
@@ -3621,7 +3741,7 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
       id: "prod-eq-noise",
       title: tr("EQ-Boost im Pink Noise (Fortgeschritten)", "EQ Boost in Pink Noise (Advanced)"),
       plainTitle: tr("EQ-Boost im Pink Noise", "EQ Boost in Pink Noise"),
-      desc: tr("Erst erklingt neutrales Pink Noise („Flat“), dann hebt ein Peaking-EQ genau eine Frequenz gezielt an", "First you hear neutral pink noise (“Flat”), then a peaking EQ boosts one targeted frequency"),
+      desc: tr("Erst erklingt neutrales Rauschen, dann hebt ein Equalizer genau eine Frequenz an", "First you hear neutral noise, then an equalizer boosts exactly one frequency"),
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false,
       cardsHtml: `
@@ -3731,17 +3851,17 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       id: "modes-char",
       title: tr("2. Charakterton &amp; Klangfarbe", "2. Characteristic Note &amp; Color"),
       plainTitle: tr("Charakterton & Klangfarbe", "Characteristic Note & Color"),
-      desc: tr("Erkenne den Modus direkt an seiner charakteristischen Reibung (#4, b7, ♮6, b2, b5 oder #7)", "Recognize each mode immediately by its color tone (#4, b7, ♮6, b2, b5, or #7)"),
+      desc: tr("Erkenne den Modus direkt an seiner charakteristischen Reibung (♯4, ♭7, ♮6, ♭2, ♭5 oder ♯7)", "Recognize each mode immediately by its color tone (♯4, ♭7, ♮6, ♭2, ♭5, or ♯7)"),
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false,
       cardsHtml: `
         <button class="subpage-node-btn" data-launch-modes="modes-char" data-modes-lvl="1">
-          <div class="node-circle circle-sage node-circle-compact node-circle-nowrap">#4/b7</div>
+          <div class="node-circle circle-sage node-circle-compact node-circle-nowrap">♯4/♭7</div>
           <span class="node-title">${tr("Stufe 1: Dur-Modi", "Level 1: Major Modes")}</span>
           <span class="node-sub">${tr("Ionisch vs. Lydisch vs. Mixolydisch", "Ionian vs. Lydian vs. Mixolydian")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-modes="modes-char" data-modes-lvl="2">
-          <div class="node-circle circle-sage node-circle-compact node-circle-nowrap">♮6/b2</div>
+          <div class="node-circle circle-sage node-circle-compact node-circle-nowrap">♮6/♭2</div>
           <span class="node-title">${tr("Stufe 2: Moll-Modi", "Level 2: Minor Modes")}</span>
           <span class="node-sub">${tr("Äolisch, Dorisch, Phrygisch &amp; Lokrisch", "Aeolian, Dorian, Phrygian &amp; Locrian")}</span>
         </button>
@@ -3756,7 +3876,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       id: "modes-cadence",
       title: tr("3. Modale Kadenzen &amp; Akkordpendel", "3. Modal Cadences &amp; Chord Loops"),
       plainTitle: tr("Modale Kadenzen & Akkordpendel", "Modal Cadences & Chord Loops"),
-      desc: tr("Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–bVII, I–II oder i–bII).", "Chord loops: two chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–bVII, I–II or i–bII)."),
+      desc: tr("Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).", "Chord loops: two chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–♭VII, I–II or i–♭II)."),
       meta: tf("{n} Stufen", "{n} Levels", { n: 2 }),
       isBeginner: false,
       cardsHtml: `
@@ -3768,7 +3888,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
         <button class="subpage-node-btn" data-launch-modes="modes-cadence" data-modes-lvl="2">
           <div class="node-circle circle-lilac node-circle-stack"><span>6×</span><span class="node-stack-sub">${tr("Pendel", "Loop")}</span></div>
           <span class="node-title">${tr("Stufe 2: Alle 6 modalen Akkordpendel", "Level 2: All 6 Modal Chord Loops")}</span>
-          <span class="node-sub">${tr("Inkl. Lydisch (I–II) &amp; Phrygisch (i–bII)", "Incl. Lydian (I–II) &amp; Phrygian (i–bII)")}</span>
+          <span class="node-sub">${tr("Inkl. Lydisch (I–II) &amp; Phrygisch (i–♭II)", "Incl. Lydian (I–II) &amp; Phrygian (i–♭II)")}</span>
         </button>
       `
     },
@@ -3852,6 +3972,34 @@ function syncWarmupCategoryOptions(container) {
   });
 }
 
+/** Singübungen anderer Kategorien, die sich nach dem Einsingen anbieten */
+const WARMUP_SING_LINKS = Object.freeze([
+  { category: "interval", id: "sing-interval", desc: () => tr("Ausgangston hören, dann das Intervall singen", "Hear the starting note, then sing the interval") },
+  { category: "solfege", id: "sing-degree", desc: () => tr("Tonart hören, dann die Stufe singen", "Hear the key, then sing the degree") },
+  { category: "melody", id: "sing-melody", desc: () => tr("Kurze Melodie hören und nachsingen", "Hear a short melody and sing it back") },
+  { category: "melody", id: "sing-voice", desc: () => tr("Eine Stimme aus dem Zusammenklang heraushören und singen", "Pick one voice out of the texture and sing it") },
+  { category: "notation", id: "sing-sight", desc: () => tr("Noten sehen und ohne Vorspielen singen", "See the notes and sing them without hearing them first") }
+]);
+
+function renderWarmupSingLinksHtml() {
+  const links = WARMUP_SING_LINKS.filter(link => filterExplorerCategoryItems(link.category, [link]).length > 0);
+  if (links.length === 0) return "";
+  return `
+    <div class="subpage-section">
+      <h3 class="subpage-section-title">${tr("Weiter mit Singübungen", "Continue with singing exercises")}</h3>
+      <p class="subpage-section-desc">${tr("Lauscher hört über das Mikrofon zu und sagt dir, ob du triffst.", "Lauscher listens through the microphone and tells you whether you hit the note.")}</p>
+      <div class="subpage-nodes-grid">
+        ${links.map(link => `
+          <button class="subpage-node-btn" type="button" data-warmup-sing-link="${link.id}">
+            ${renderCategoryTypeTile(link.category, link.id)}
+            <span class="node-title">${escapeHtml(getSingMatchModeTitle(link.id))}</span>
+            <span class="node-sub">${escapeHtml(link.desc())}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>`;
+}
+
 function renderWarmupCategoryPage(container, activeSection, categoryKey) {
   const voiceButtonsHtml = Object.values(WARMUP_VOICE_RANGES).map(vr => `
     <button class="warmup-range-btn ${vr.id === "mixed" ? "is-wide" : ""}" type="button" data-select-warmup-voice="${vr.id}">
@@ -3880,6 +4028,7 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
         `).join("")}
       </div>
     </div>
+    ${renderWarmupSingLinksHtml()}
   `;
 
   container.querySelectorAll("[data-select-warmup-voice]").forEach(btn => {
@@ -3897,6 +4046,29 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
       openWarmupView(btn.dataset.launchWarmup, { returnView: "category" });
     });
   });
+
+  container.querySelectorAll("[data-warmup-sing-link]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const link = WARMUP_SING_LINKS.find(l => l.id === btn.dataset.warmupSingLink);
+      openCategoryPage(link.category, { sectionId: link.id });
+    });
+  });
+}
+
+// Beschriftungen der Fußkarte, auch auf Unterseiten mit eigener Fußkarte (Intonation, Tabulatur)
+function getHelpTheoryHeading() {
+  return tr("Hilfe & Theorie", "Help & Theory", {
+    fr: "Aide & théorie", es: "Ayuda y teoría", it: "Guida e teoria", nl: "Hulp & Theorie", no: "Hjelp & teori", pl: "Pomoc i teoria",
+    tr: "Yardım ve teori", uk: "Довідка й теорія", ur: "مدد اور تھیوری", ar: "المساعدة والنظرية", sv: "Hjälp och teori", el: "Βοήθεια και θεωρία"
+  });
+}
+
+function getTheoryExamplesLabel() {
+  return tr("Theorie & Hörbeispiele", "Theory & audio examples", {
+    fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio", nl: "Theorie & luistervoorbeelden", no: "Teori & lytteeksempler",
+    pl: "Teoria i przykłady audio", tr: "Teori ve ses örnekleri", uk: "Теорія та аудіоприклади",
+    ur: "تھیوری اور آڈیو مثالیں", ar: "النظرية وأمثلة صوتية", sv: "Teori och ljudexempel", el: "Θεωρία και ηχητικά παραδείγματα"
+  });
 }
 
 function appendCategoryPageFooter(container, categoryKey) {
@@ -3911,13 +4083,10 @@ function appendCategoryPageFooter(container, categoryKey) {
     const kRefInfo = getCategoryKnowledgeRefInfo(categoryKey);
     const footerHeading = hasExam
       ? tr("Prüfung & Wissen", "Exam & Theory", {
-        fr: "Examen & théorie", es: "Examen y teoría", it: "Esame e teoria", pl: "Egzamin i teoria",
-        tr: "Sınav ve teori", uk: "Іспит і теорія", ur: "امتحان اور تھیوری", ar: "الاختبار والنظرية"
+        fr: "Examen & théorie", es: "Examen y teoría", it: "Esame e teoria", nl: "Examen & Theorie", no: "Prøve & kunnskap", pl: "Egzamin i teoria",
+        tr: "Sınav ve teori", uk: "Іспит і теорія", ur: "امتحان اور تھیوری", ar: "الاختبار والنظرية", sv: "Prov och kunskap", el: "Εξέταση και γνώσεις"
       })
-      : tr("Hilfe & Theorie", "Help & Theory", {
-        fr: "Aide & théorie", es: "Ayuda y teoría", it: "Guida e teoria", pl: "Pomoc i teoria",
-        tr: "Yardım ve teori", uk: "Довідка й теорія", ur: "مدد اور تھیوری", ar: "المساعدة والنظرية"
-      });
+      : getHelpTheoryHeading();
 
     let examRowHtml = "";
     if (hasExam) {
@@ -3951,11 +4120,7 @@ function appendCategoryPageFooter(container, categoryKey) {
         </button>`;
     }
 
-    const theorySub = escapeHtml(tr("Theorie & Hörbeispiele", "Theory & audio examples", {
-      fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio",
-      pl: "Teoria i przykłady audio", tr: "Teori ve ses örnekleri", uk: "Теорія та аудіоприклади",
-      ur: "تھیوری اور آڈیو مثالیں", ar: "النظرية وأمثلة صوتية"
-    }));
+    const theorySub = escapeHtml(getTheoryExamplesLabel());
     const knowledgeRefRowHtml = kRefInfo ? `
         <button id="openCategoryKnowledgeRefBtn" class="category-footer-row category-help-btn" type="button">
           <span class="category-footer-tile t-lilac" aria-hidden="true">
@@ -4076,131 +4241,136 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     interval: {
       refKey: "intervals",
       shortLabel: tr("Wissen: Intervalle", "Theory: Intervals", {
-        fr: "Théorie : Intervalles", es: "Teoría: Intervalos", it: "Teoria: Intervalli",
+        fr: "Théorie : Intervalles", es: "Teoría: Intervalos", it: "Teoria: Intervalli", nl: "Theorie: Intervallen", no: "Teori: Intervaller",
         pl: "Teoria: Interwały", tr: "Teori: Aralıklar", uk: "Теорія: Інтервали",
-        ur: "تھیوری: انٹرولز", ar: "النظرية: المسافات"
+        ur: "تھیوری: انٹرولز", ar: "النظرية: المسافات", sv: "Kunskap: Intervall", el: "Γνώσεις: Διαστήματα"
       }),
       openLabel: tr("Wissensmodul: Intervalle öffnen →", "Open Intervals Reference →", {
-        fr: "Ouvrir la fiche Intervalles →", es: "Abrir guía de Intervalos →", it: "Apri guida Intervalli →",
+        fr: "Ouvrir la fiche Intervalles →", es: "Abrir guía de Intervalos →", it: "Apri guida Intervalli →", nl: "Theoriemodule: Intervallen openen →", no: "Åpne kunnskapsmodul: Intervaller →",
         pl: "Otwórz poradnik Interwały →", tr: "Aralıklar rehberini aç →", uk: "Відкрити довідник «Інтервали» →",
-        ur: "انٹرولز گائیڈ کھولیں →", ar: "فتح مرجع المسافات →"
+        ur: "انٹرولز گائیڈ کھولیں ←", ar: "فتح مرجع المسافات ←", sv: "Öppna kunskapsdelen Intervall →", el: "Άνοιγμα γνώσεων: Διαστήματα →"
       })
     },
     chords: {
       refKey: "chords",
       shortLabel: tr("Wissen: Akkorde", "Theory: Chords", {
-        fr: "Théorie : Accords", es: "Teoría: Acordes", it: "Teoria: Accordi",
+        fr: "Théorie : Accords", es: "Teoría: Acordes", it: "Teoria: Accordi", nl: "Theorie: Akkoorden", no: "Teori: Akkorder",
         pl: "Teoria: Akordy", tr: "Teori: Akorlar", uk: "Теорія: Акорди",
-        ur: "تھیوری: کارڈز", ar: "النظرية: التآلفات"
+        ur: "تھیوری: کورڈز", ar: "النظرية: التآلفات", sv: "Kunskap: Ackord", el: "Γνώσεις: Συγχορδίες"
       }),
       openLabel: tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
-        fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →",
+        fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →", nl: "Theoriemodule: Akkoorden openen →", no: "Åpne kunnskapsmodul: Akkorder →",
         pl: "Otwórz poradnik Akordy →", tr: "Akorlar rehberini aç →", uk: "Відкрити довідник «Акорди» →",
-        ur: "کارڈز گائیڈ کھولیں →", ar: "فتح مرجع التآلفات →"
+        ur: "کورڈز گائیڈ کھولیں ←", ar: "فتح مرجع التآلفات ←", sv: "Öppna kunskapsdelen Ackord →", el: "Άνοιγμα γνώσεων: Συγχορδίες →"
       })
     },
     cadence: {
       refKey: "cadences",
       shortLabel: tr("Wissen: Kadenzen", "Theory: Cadences", {
-        fr: "Théorie : Cadences", es: "Teoría: Cadencias", it: "Teoria: Cadenze",
+        fr: "Théorie : Cadences", es: "Teoría: Cadencias", it: "Teoria: Cadenze", nl: "Theorie: Cadensen", no: "Teori: Kadenser",
         pl: "Teoria: Kadencje", tr: "Teori: Kadanslar", uk: "Теорія: Каданси",
-        ur: "تھیوری: کیڈینسز", ar: "النظرية: القفلات"
+        ur: "تھیوری: کیڈنسز", ar: "النظرية: القفلات", sv: "Kunskap: Kadenser", el: "Γνώσεις: Πτώσεις"
       }),
       openLabel: tr("Wissensmodul: Kadenzen öffnen →", "Open Cadences Reference →", {
-        fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →",
+        fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →", nl: "Theoriemodule: Cadensen openen →", no: "Åpne kunnskapsmodul: Kadenser →",
         pl: "Otwórz poradnik Kadencje →", tr: "Kadanslar rehberini aç →", uk: "Відкрити довідник «Каданси» →",
-        ur: "کیڈینسز گائیڈ کھولیں →", ar: "فتح مرجع القفلات →"
+        ur: "کیڈنسز گائیڈ کھولیں ←", ar: "فتح مرجع القفلات ←", sv: "Öppna kunskapsdelen Kadenser →", el: "Άνοιγμα γνώσεων: Πτώσεις →"
       })
     },
     solfege: {
       refKey: "solfege",
       shortLabel: tr("Wissen: Solfège", "Theory: Solfège", {
-        fr: "Théorie : Solfège", es: "Teoría: Solfeo", it: "Teoria: Solfeggio",
+        fr: "Théorie : Solfège", es: "Teoría: Solfeo", it: "Teoria: Solfeggio", nl: "Theorie: Solfège", no: "Teori: Solfège",
         pl: "Teoria: Solfeż", tr: "Teori: Solfej", uk: "Теорія: Сольфеджіо",
-        ur: "تھیوری: سولفیج", ar: "النظرية: الصولفيج"
+        ur: "تھیوری: سولفیج", ar: "النظرية: الصولفيج", sv: "Kunskap: Solfège", el: "Γνώσεις: Σολφέζ"
       }),
       openLabel: tr("Wissensmodul: Solfège öffnen →", "Open Solfège Reference →", {
-        fr: "Ouvrir la fiche Solfège →", es: "Abrir guía de Solfeo →", it: "Apri guida Solfeggio →",
+        fr: "Ouvrir la fiche Solfège →", es: "Abrir guía de Solfeo →", it: "Apri guida Solfeggio →", nl: "Theoriemodule: Solfège openen →", no: "Åpne kunnskapsmodul: Solfège →",
         pl: "Otwórz poradnik Solfeż →", tr: "Solfej rehberini aç →", uk: "Відкрити довідник «Сольфеджіо» →",
-        ur: "سولفیج گائیڈ کھولیں →", ar: "فتح مرجع الصولفيج →"
+        ur: "سولفیج گائیڈ کھولیں ←", ar: "فتح مرجع الصولفيج ←", sv: "Öppna kunskapsdelen Solfège →", el: "Άνοιγμα γνώσεων: Σολφέζ →"
       })
     },
     modes: {
       refKey: "modes",
       shortLabel: tr("Wissen: Modi", "Theory: Modes", {
-        fr: "Théorie : Modes", es: "Teoría: Modos", it: "Teoria: Modi",
+        fr: "Théorie : Modes", es: "Teoría: Modos", it: "Teoria: Modi", nl: "Theorie: Modi", no: "Teori: Kirketonearter",
         pl: "Teoria: Skale i mody", tr: "Teori: Modlar", uk: "Теорія: Лади",
-        ur: "تھیوری: موڈز", ar: "النظرية: الأنماط"
+        ur: "تھیوری: موڈز", ar: "النظرية: الأنماط", sv: "Kunskap: Modus", el: "Γνώσεις: Τρόποι"
       }),
       openLabel: tr("Wissensmodul: Modi öffnen →", "Open Modes Reference →", {
-        fr: "Ouvrir la fiche Modes →", es: "Abrir guía de Modos →", it: "Apri guida Modi →",
+        fr: "Ouvrir la fiche Modes →", es: "Abrir guía de Modos →", it: "Apri guida Modi →", nl: "Theoriemodule: Modi openen →", no: "Åpne kunnskapsmodul: Kirketonearter →",
         pl: "Otwórz poradnik Mody →", tr: "Modlar rehberini aç →", uk: "Відкрити довідник «Лади» →",
-        ur: "موڈز گائیڈ کھولیں →", ar: "فتح مرجع الأنماط →"
+        ur: "موڈز گائیڈ کھولیں ←", ar: "فتح مرجع الأنماط ←", sv: "Öppna kunskapsdelen Modus →", el: "Άνοιγμα γνώσεων: Τρόποι →"
       })
     },
     melody: {
       refKey: "melody",
       shortLabel: tr("Wissen: Melodie", "Theory: Melody", {
-        fr: "Théorie : Mélodie", es: "Teoría: Melodía", it: "Teoria: Melodia",
+        fr: "Théorie : Mélodie", es: "Teoría: Melodía", it: "Teoria: Melodia", nl: "Theorie: Melodie", no: "Teori: Melodi",
         pl: "Teoria: Melodia", tr: "Teori: Melodi", uk: "Теорія: Мелодія",
-        ur: "تھیوری: میلوڈی", ar: "النظرية: اللحن"
+        ur: "تھیوری: میلوڈی", ar: "النظرية: اللحن", sv: "Kunskap: Melodi", el: "Γνώσεις: Μελωδία"
       }),
       openLabel: tr("Wissensmodul: Melodie & Songform öffnen →", "Open Melody & Song Form Reference →", {
-        fr: "Ouvrir la fiche Mélodie & Forme →", es: "Abrir guía de Melodía y Forma →", it: "Apri guida Melodia e Forma →",
+        fr: "Ouvrir la fiche Mélodie & Forme →", es: "Abrir guía de Melodía y Forma →", it: "Apri guida Melodia e Forma →", nl: "Theoriemodule: Melodie & Songvorm openen →", no: "Åpne kunnskapsmodul: Melodi & sangform →",
         pl: "Otwórz poradnik Melodia i Forma →", tr: "Melodi ve Form rehberini aç →", uk: "Відкрити довідник «Мелодія та Форма» →",
-        ur: "میلوڈی اور ساخت گائیڈ کھولیں →", ar: "فتح مرجع اللحن والصيغة →"
+        ur: "میلوڈی اور ساخت گائیڈ کھولیں ←", ar: "فتح مرجع اللحن والصيغة ←", sv: "Öppna kunskapsdelen Melodi och låtform →", el: "Άνοιγμα γνώσεων: Μελωδία και μορφή τραγουδιού →"
       })
     },
     rhythm: {
       refKey: "rhythm",
       shortLabel: tr("Wissen: Rhythmus", "Theory: Rhythm", {
-        fr: "Théorie : Rythme", es: "Teoría: Ritmo", it: "Teoria: Ritmo",
+        fr: "Théorie : Rythme", es: "Teoría: Ritmo", it: "Teoria: Ritmo", nl: "Theorie: Ritme", no: "Teori: Rytme",
         pl: "Teoria: Rytm", tr: "Teori: Ritim", uk: "Теорія: Ритм",
-        ur: "تھیوری: رِدھم", ar: "النظرية: الإيقاع"
+        ur: "تھیوری: رِدھم", ar: "النظرية: الإيقاع", sv: "Kunskap: Rytm", el: "Γνώσεις: Ρυθμός"
       }),
       openLabel: tr("Wissensmodul: Rhythmus öffnen →", "Open Rhythm Reference →", {
-        fr: "Ouvrir la fiche Rythme →", es: "Abrir guía de Ritmo →", it: "Apri guida Ritmo →",
+        fr: "Ouvrir la fiche Rythme →", es: "Abrir guía de Ritmo →", it: "Apri guida Ritmo →", nl: "Theoriemodule: Ritme openen →", no: "Åpne kunnskapsmodul: Rytme →",
         pl: "Otwórz poradnik Rytm →", tr: "Ritim rehberini aç →", uk: "Відкрити довідник «Ритм» →",
-        ur: "رِدھم گائیڈ کھولیں →", ar: "فتح مرجع الإيقاع →"
+        ur: "رِدھم گائیڈ کھولیں ←", ar: "فتح مرجع الإيقاع ←", sv: "Öppna kunskapsdelen Rytm →", el: "Άνοιγμα γνώσεων: Ρυθμός →"
       })
     },
     notation: {
       refKey: "notation",
       shortLabel: tr("Wissen: Notation", "Theory: Notation", {
-        fr: "Théorie : Notation", es: "Teoría: Notación", it: "Teoria: Notazione",
+        fr: "Théorie : Notation", es: "Teoría: Notación", it: "Teoria: Notazione", nl: "Theorie: Notatie", no: "Teori: Notasjon",
         pl: "Teoria: Notacja", tr: "Teori: Notasyon", uk: "Теорія: Нотація",
-        ur: "تھیوری: نوٹیشن", ar: "النظرية: التدوين"
+        ur: "تھیوری: نوٹیشن", ar: "النظرية: التدوين", sv: "Kunskap: Notation", el: "Γνώσεις: Σημειογραφία"
       }),
       openLabel: tr("Wissensmodul: Notation öffnen →", "Open Notation Reference →", {
-        fr: "Ouvrir la fiche Notation →", es: "Abrir guía de Notación →", it: "Apri guida Notazione →",
+        fr: "Ouvrir la fiche Notation →", es: "Abrir guía de Notación →", it: "Apri guida Notazione →", nl: "Theoriemodule: Notatie openen →", no: "Åpne kunnskapsmodul: Notasjon →",
         pl: "Otwórz poradnik Notacja →", tr: "Notasyon rehberini aç →", uk: "Відкрити довідник «Нотація» →",
-        ur: "نوٹیشن گائیڈ کھولیں →", ar: "فتح مرجع التدوين →"
+        ur: "نوٹیشن گائیڈ کھولیں ←", ar: "فتح مرجع التدوين ←", sv: "Öppna kunskapsdelen Notation →", el: "Άνοιγμα γνώσεων: Σημειογραφία →"
       })
+    },
+    tablature: {
+      refKey: "tablature",
+      shortLabel: tr("Wissen: Tabulatur", "Theory: Tablature"),
+      openLabel: tr("Wissensmodul: Tabulatur öffnen →", "Open Tablature Reference →")
     },
     warmup: {
       refKey: "vocals",
       shortLabel: tr("Wissen: Stimme", "Theory: Voice", {
-        fr: "Théorie : Voix", es: "Teoría: Voz", it: "Teoria: Voce",
+        fr: "Théorie : Voix", es: "Teoría: Voz", it: "Teoria: Voce", nl: "Theorie: Stem", no: "Teori: Stemme",
         pl: "Teoria: Głos", tr: "Teori: Ses", uk: "Теорія: Голос",
-        ur: "تھیوری: آواز", ar: "النظرية: الصوت البشري"
+        ur: "تھیوری: آواز", ar: "النظرية: الصوت البشري", sv: "Kunskap: Röst", el: "Γνώσεις: Φωνή"
       }),
       openLabel: tr("Wissensmodul: Gesang & Stimme öffnen →", "Open Voice & Singing Reference →", {
-        fr: "Ouvrir la fiche Voix & Chant →", es: "Abrir guía de Voz y Canto →", it: "Apri guida Voce e Canto →",
+        fr: "Ouvrir la fiche Voix & Chant →", es: "Abrir guía de Voz y Canto →", it: "Apri guida Voce e Canto →", nl: "Kennismodule: Zang & stem openen →", no: "Åpne kunnskapsmodul: Sang & stemme →",
         pl: "Otwórz poradnik Głos i Śpiew →", tr: "Ses ve Şan rehberini aç →", uk: "Відкрити довідник «Голос і спів» →",
-        ur: "آواز اور گلوکاری گائیڈ کھولیں →", ar: "فتح مرجع الغناء والصوت →"
+        ur: "آواز اور گلوکاری گائیڈ کھولیں ←", ar: "فتح مرجع الغناء والصوت ←", sv: "Öppna kunskapsdelen Sång och röst →", el: "Άνοιγμα γνώσεων: Φωνή και τραγούδι →"
       })
     },
     production: {
       refKey: "production",
       shortLabel: tr("Wissen: Produktion", "Theory: Production", {
-        fr: "Théorie : Production", es: "Teoría: Producción", it: "Teoria: Produzione",
+        fr: "Théorie : Production", es: "Teoría: Producción", it: "Teoria: Produzione", nl: "Theorie: Productie", no: "Teori: Produksjon",
         pl: "Teoria: Produkcja", tr: "Teori: Prodüksiyon", uk: "Теорія: Продакшн",
-        ur: "تھیوری: پروڈکشن", ar: "النظرية: الإنتاج"
+        ur: "تھیوری: پروڈکشن", ar: "النظرية: الإنتاج", sv: "Kunskap: Produktion", el: "Γνώσεις: Παραγωγή"
       }),
       openLabel: tr("Wissensmodul: Produktion & Mixing öffnen →", "Open Production & Mixing Reference →", {
-        fr: "Ouvrir la fiche Production & Mixage →", es: "Abrir guía de Producción y Mezcla →", it: "Apri guida Produzione e Mixing →",
+        fr: "Ouvrir la fiche Production & Mixage →", es: "Abrir guía de Producción y Mezcla →", it: "Apri guida Produzione e Mixing →", nl: "Kennismodule: Productie & mixen openen →", no: "Åpne kunnskapsmodul: Produksjon & miksing →",
         pl: "Otwórz poradnik Produkcja i Miks →", tr: "Prodüksiyon ve Miks rehberini aç →", uk: "Відкрити довідник «Продакшн і Міксування» →",
-        ur: "پروڈکشن اور مکسنگ گائیڈ کھولیں →", ar: "فتح مرجع الإنتاج والمكساج →"
+        ur: "پروڈکشن اور مکسنگ گائیڈ کھولیں ←", ar: "فتح مرجع الإنتاج والمكساج ←", sv: "Öppna kunskapsdelen Produktion och mixning →", el: "Άνοιγμα γνώσεων: Παραγωγή και μίξη →"
       })
     }
   };
@@ -4208,17 +4378,29 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
 }
 
 /**
- * Baut die dedizierte Erklärseite („So funktioniert’s“) für die aktive Übungskategorie auf
+ * Baut die dedizierte Erklärseite („So funktioniert’s“) für die aktive Übungskategorie auf.
+ * Die Tabulatur-Seite hat als einzige Unterseite eigene Anleitungen, je eine je Übung.
  */
 function openCategoryHelpPage(categoryKey, options = {}) {
   const container = document.getElementById("categoryHelpContent");
+  if (!container) return;
+  if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof ensureKnowledgeLanguageLoaded === "function") {
+    state.activeCategory = categoryKey;
+    ensureKnowledgeLanguageLoaded(state?.settings?.language || "de", () => {
+      openCategoryHelpPage(categoryKey, options);
+    });
+    return;
+  }
+  const isTablature = state.activeCategorySection === "tab-read";
+  const tablatureGuides = { "tab-read": "tablature", "tab-ear": "tablature-ear", "tab-symbols": "tablature-symbols", "tab-chords": "tablature-chords", "tab-place": "tablature-place", "tab-dictation": "tablature-dictation" };
+  const guideKey = isTablature ? tablatureGuides[getTablaturePageMode()] : categoryKey;
   const guide = typeof getLocalizedCategoryHelpGuide === "function"
-    ? getLocalizedCategoryHelpGuide(categoryKey)
-    : (typeof CATEGORY_HELP_GUIDES !== "undefined" ? CATEGORY_HELP_GUIDES[categoryKey] : null);
+    ? getLocalizedCategoryHelpGuide(guideKey)
+    : (typeof CATEGORY_HELP_GUIDES !== "undefined" ? CATEGORY_HELP_GUIDES[guideKey] : null);
   if (!container || !guide) return;
 
   state.activeCategory = categoryKey;
-  const kRefInfo = getCategoryKnowledgeRefInfo(categoryKey);
+  const kRefInfo = getCategoryKnowledgeRefInfo(isTablature ? "tablature" : categoryKey);
   const knowledgeRefBtnHtml = kRefInfo ? `
       <button id="openCategoryRefFromHelpBtn" class="category-help-btn" type="button">
         <span>${kRefInfo.openLabel}</span>
@@ -4236,6 +4418,9 @@ function openCategoryHelpPage(categoryKey, options = {}) {
       </button>${knowledgeRefBtnHtml}
     </div>
   `;
+
+  // Zeilen für das andere Instrument weglassen, etwa die Saiten der Gitarre beim Bass
+  if (isTablature) container.querySelectorAll(`[data-tab-instrument]:not([data-tab-instrument="${getTabInstrument()}"])`).forEach(el => el.remove());
 
   document.getElementById("closeCategoryHelpBtn")?.addEventListener("click", () => {
     navigateBackFromUI();
@@ -4293,7 +4478,7 @@ function buildAutoQuickMixSequences() {
 
   // Akkorde
   ["chord-arp-up", "chord-arp-down", "interval-chords"].forEach(mode => {
-    pushLevels("chords", mode, mode, [1, 2, 3, 4]);
+    pushLevels("chords", mode, mode, [CHORD_ENTRY_LEVEL, 1, 2, 3, 4]);
     pushLevels("chords", mode, mode, [5]);
   });
   pushLevels("chords", "chord-inversions", "chord-inversions", [1, 2, 3]);
@@ -4396,7 +4581,7 @@ const AUTO_QUICK_MIX_SEQUENCES = buildAutoQuickMixSequences();
 // Einsteiger-Startpunkte (je Kategorie die primäre „Start“-Übung aus BEGINNER_EXERCISES)
 const AUTO_QUICK_MIX_STARTERS = [
   { category: "interval",   sectionId: "interval-melodic", key: "interval-melodic:1", baseKey: "interval-melodic:1", mode: "interval-melodic", level: 1 },
-  { category: "chords",     sectionId: "chord-arp-up",     key: "chord-arp-up:1",     baseKey: "chord-arp-up:1",     mode: "chord-arp-up",     level: 1 },
+  { category: "chords",     sectionId: "chord-arp-up",     key: `chord-arp-up:${CHORD_ENTRY_LEVEL}`, baseKey: `chord-arp-up:${CHORD_ENTRY_LEVEL}`, mode: "chord-arp-up", level: CHORD_ENTRY_LEVEL },
   { category: "cadence",    sectionId: "major-last",       key: "cadence:1:last",     baseKey: "cadence:1:last",     mode: "cadence",          level: 1, cadencePos: "last" },
   { category: "rhythm",     sectionId: "rhythm-meter",     key: "rhythm-meter:1",     baseKey: "rhythm-meter:1",     mode: "rhythm-meter",     level: 1 },
   { category: "solfege",    sectionId: "major",            key: "solfege:1",          baseKey: "solfege:1",          mode: "solfege",          level: 1 },
@@ -4417,11 +4602,7 @@ function isAutoQuickMixAllowedInExplorer(category, sectionId, node) {
     return EXPLORER_MODE_POLICY.allowedMelodyRanges?.includes(node.melodyRange || node.level)
       && node.melodyOctaveMode !== "multi";
   }
-  const maxLvl = EXPLORER_MODE_POLICY.maxLevelsByMode?.[node.mode];
-  if (typeof maxLvl === "number") {
-    return Number(node.level) <= maxLvl;
-  }
-  return false;
+  return isLevelWithinExplorerLimit(node.mode, node.level);
 }
 
 function getCategoryForPracticeNodeKey(nodeKey) {
@@ -4654,12 +4835,8 @@ function describePracticeNode(nodeKey) {
     return { title, level: `${subtitle} • ${getMelodyStyleLabel(melodyStyle)}` };
   }
   const lvl = parseInt(rawLevel, 10) || 1;
-  // Kadenzen haben Stufennamen, die getLevelDisplayForMix nicht kennt
-  const isCadence = isCadenceMode(mode);
-  const level = isCadence
-    ? tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl, lbl: getCadenceLevelTag(lvl) })
-    : formatAutoQuickMixDisplay({ mode, level: lvl, rhythmRead }).subtitle;
-  const detail = isCadence
+  const level = formatAutoQuickMixDisplay({ mode, level: lvl, rhythmRead }).subtitle;
+  const detail = isCadenceMode(mode)
     ? (options[0] === "random" ? tr("Zufallstakt", "Random Bar") : "")
     : (options[0] ? getLocalizedExerciseNotationKeyLabel(mode, lvl, options[0], true) : "");
   return { title, level: [level, detail].filter(Boolean).join(" • ") };

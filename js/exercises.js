@@ -50,7 +50,7 @@ const NOTATION_BLACK_LABELS_INTL = {
   10: "A♯\nB♭"
 };
 
-function renderNotationKeyboard(wrap, ex) {
+function renderNotationKeyboard(wrap, ex, onKey = handleNotationKeyClick) {
   wrap.classList.add("is-notation");
   const firstWhite = 60; // C4
   const lastWhite = 71;  // H4 / B4 – genau eine chromatische Oktave ohne ausgegraute Rahmentasten
@@ -76,7 +76,7 @@ function renderNotationKeyboard(wrap, ex) {
         midi: m,
         pc: pc,
         afterWhiteIdx: whiteKeys.length - 1,
-        noteLabel: blackLabelMap[pc] || ""
+        noteLabel: useIntl ? blackLabelMap[pc] || "" : localizeGermanNoteName(blackLabelMap[pc] || "")
       });
     }
   }
@@ -98,7 +98,7 @@ function renderNotationKeyboard(wrap, ex) {
     box.className = "solfege-key-box notation-key-box-white";
     box.textContent = wk.noteLabel;
     keyBtn.appendChild(box);
-    keyBtn.addEventListener("click", (e) => handleNotationKeyClick(wk, keyBtn, { inputEvent: e }));
+    keyBtn.addEventListener("click", (e) => onKey(wk, keyBtn, { inputEvent: e }));
 
     whiteKeyEls.push(keyBtn);
     kb.appendChild(keyBtn);
@@ -120,7 +120,7 @@ function renderNotationKeyboard(wrap, ex) {
       box.textContent = bk.noteLabel;
       blackEl.appendChild(box);
     }
-    blackEl.addEventListener("click", (e) => handleNotationKeyClick(bk, blackEl, { inputEvent: e }));
+    blackEl.addEventListener("click", (e) => onKey(bk, blackEl, { inputEvent: e }));
     blackKeyEls.push(blackEl);
     kb.appendChild(blackEl);
   });
@@ -337,8 +337,8 @@ function syncMelodyHeaderAndPromptUI(ex = state.currentExercise) {
 // Ungelöste Töne verraten keine Tonhöhe: Sie stehen als Rhythmus-Notenköpfe (Schrägstrich) auf der
 // Mittellinie – im Diktat sogar ohne Hals, bis der Notenwert gelöst ist. Erst gelöste Töne rücken an
 // ihre echte Position, darunter erscheint die Solfège-Silbe.
-const MELODY_DEGREE_INDEX = { Do_low: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, La: 5, Le: 5, Ti: 6, Do_high: 7 };
-const MELODY_SYLLABLE_DEGREE = { Do: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, So: 4, La: 5, Le: 5, Ti: 6, Si: 6 };
+const MELODY_DEGREE_INDEX = { Do_low: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, La: 5, Le: 5, Ti: 6, Te: 6, Do_high: 7 };
+const MELODY_SYLLABLE_DEGREE = { Do: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, So: 4, La: 5, Le: 5, Ti: 6, Te: 6, Si: 6 };
 const MELODY_STAFF_WIDTH = 360;
 
 // Generalvorzeichen der Dur-Parallele. Die Grundtöne Db/Ab heißen in Moll cis/gis.
@@ -381,6 +381,12 @@ function spellMelodyPitch(midi, degreeIdx, notationKey, clefId = "treble") {
   const keyAcc = getKeySignatureAccidentalForLetter(keySig, letter);
   const shownAccidental = acc === keyAcc ? 0 : acc === 2 ? "double-sharp" : acc || "nat";
   return { staffStep, letter, octave, accidental: acc, shownAccidental, ledgerCount: getLedgerLinesForStep(staffStep).length };
+}
+
+/** Tonname in der Tonart der Aufgabe, geschrieben wie im Notensystem: Re in h-Moll ist Cis, der Leitton in gis-Moll Fisis. */
+function getKeyNoteName(ex, midi, degreeIdx, withOctave = false) {
+  const { letter } = spellMelodyPitch(midi, degreeIdx, getMelodyNotationKey(ex));
+  return spellMidiOnLetter(midi, SPELLED_NOTE_LETTERS.indexOf(letter), withOctave);
 }
 
 // Violin- oder Bassschlüssel – je nachdem, wo die Melodie mit weniger Hilfslinien auskommt
@@ -855,12 +861,15 @@ function maybeShowModesRootHint(badgeEl, flagKey = "modesRootHintSeen") {
   bubble.textContent = tr("Grundton wählbar", "Tap to choose root", {
     fr: "Tonique réglable",
     es: "Tónica ajustable",
-    it: "Tonica regolabile",
+    it: "Tonica regolabile", nl: "Grondtoon instelbaar",
+    no: "Grunntone kan velges",
     pl: "Wybierz dźwięk",
     tr: "Kök ses seçilebilir",
     uk: "Тоніку можна змінити",
     ur: "بنیادی سُر منتخب کریں",
-    ar: "يمكن تغيير النغمة الأساسية"
+    ar: "يمكن تغيير النغمة الأساسية",
+    sv: "Grundtonen kan väljas",
+    el: "Πάτησε για επιλογή θεμέλιου"
   });
   bubble.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -908,12 +917,15 @@ function maybeShowCadenceKeyHint(keyBtn) {
   bubble.textContent = tr("Tonart anpassbar", "Tap to change key", {
     fr: "Tonalité réglable",
     es: "Tonalidad ajustable",
-    it: "Tonalità regolabile",
+    it: "Tonalità regolabile", nl: "Toonsoort aanpasbaar",
+    no: "Toneart kan endres",
     pl: "Tonacja do wyboru",
     tr: "Ton ayarlanabilir",
     uk: "Тональність можна змінити",
     ur: "کلید تبدیل کریں",
-    ar: "يمكن تغيير الطبقة الموسيقية"
+    ar: "يمكن تغيير الطبقة الموسيقية",
+    sv: "Tonarten kan ändras",
+    el: "Πάτησε για αλλαγή τονικότητας"
   });
   bubble.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -950,9 +962,9 @@ function renderModesPadPopover() {
   if (!pop) return;
   const padOn = Boolean(state.settings.modesRootPad);
   const padPct = Math.round(getActiveDroneMixSettings().pad * 100);
-  const volLabel = tr("Lautstärke:", "Volume:", { fr: "Volume :", es: "Volumen:", it: "Volume:", pl: "Głośność:", tr: "Ses seviyesi:", uk: "Гучність:", ur: "آواز کی سطح:", ar: "مستوى الصوت:" });
-  const onLabel = tr("An", "On", { fr: "Oui", es: "Sí", it: "Sì", pl: "Wł.", tr: "Açık", uk: "Увімк.", ur: "آن", ar: "تشغيل" });
-  const offLabel = tr("Aus", "Off", { fr: "Non", es: "No", it: "No", pl: "Wył.", tr: "Kapalı", uk: "Вимк.", ur: "آف", ar: "إيقاف" });
+  const volLabel = tr("Lautstärke:", "Volume:", { fr: "Volume :", es: "Volumen:", it: "Volume:", nl: "Volume:", no: "Volum:", pl: "Głośność:", tr: "Ses seviyesi:", uk: "Гучність:", ur: "آواز کی سطح:", ar: "مستوى الصوت:", sv: "Volym:", el: "Ένταση:" });
+  const onLabel = tr("An", "On", { fr: "Oui", es: "Sí", it: "Sì", nl: "Aan", no: "På", pl: "Wł.", tr: "Açık", uk: "Увімк.", ur: "آن", ar: "تشغيل", sv: "På", el: "Ναι" });
+  const offLabel = tr("Aus", "Off", { fr: "Non", es: "No", it: "No", nl: "Uit", no: "Av", pl: "Wył.", tr: "Kapalı", uk: "Вимк.", ur: "آف", ar: "إيقاف", sv: "Av", el: "Όχι" });
   pop.innerHTML = `
     <div class="popover-pills-row">
       <button type="button" class="popover-pill-btn${padOn ? " active" : ""}" data-modes-pad="on" aria-pressed="${padOn}">${escapeHtml(onLabel)}</button>
@@ -961,7 +973,7 @@ function renderModesPadPopover() {
     ${padOn ? `
     <div class="modes-pad-vol-row">
       <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(volLabel))}</span>
-      <input type="range" id="modesPadVolSlider" min="0" max="100" step="2" value="${padPct}" aria-label="${escapeHtml(tr("Lautstärke der Grundton-Fläche", "Root pad volume", { fr: "Volume de la nappe de fondamentale", es: "Volumen del colchón de tónica", it: "Volume del tappeto di tonica", pl: "Głośność plamy dźwięku podstawowego", tr: "Kök ses pedi seviyesi", uk: "Гучність фону тоніки", ur: "بنیادی سُر کی تہہ کی آواز", ar: "مستوى صوت خلفية النغمة الأساسية" }))}">
+      <input type="range" id="modesPadVolSlider" min="0" max="100" step="2" value="${padPct}" aria-label="${escapeHtml(tr("Lautstärke der Grundton-Fläche", "Root pad volume", { fr: "Volume de la nappe de fondamentale", es: "Volumen del colchón de tónica", it: "Volume del tappeto di tonica", nl: "Volume van de grondtoon-pad", no: "Volum på grunntone-flaten", pl: "Głośność plamy dźwięku podstawowego", tr: "Kök ses pedi seviyesi", uk: "Гучність фону тоніки", ur: "بنیادی سُر کی تہہ کی آواز", ar: "مستوى صوت خلفية النغمة الأساسية", sv: "Volym för grundtonsmattan", el: "Ένταση για το χαλί θεμέλιου" }))}">
       <span id="modesPadVolVal" class="popover-val">${padPct}%</span>
     </div>` : ""}`;
   pop.querySelectorAll("[data-modes-pad]").forEach(btn => {
@@ -976,6 +988,7 @@ function renderModesPadPopover() {
       if (next) previewModesRootPad(1.6);
     });
   });
+  if (typeof initGlassRanges === "function") initGlassRanges(pop);
   const slider = pop.querySelector("#modesPadVolSlider");
   slider?.addEventListener("input", (e) => {
     const pct = parseFloat(e.target.value);
@@ -1005,11 +1018,15 @@ function updateRhythmDictationPrompt(ex, complete = false) {
       fr: "Motif pour le temps {step}/4 :",
       es: "Patrón para el pulso {step}/4:",
       it: "Motivo per il battito {step}/4:",
+      nl: "Patroon voor tel {step}/4:",
+      no: "Mønster for slag {step}/4:",
       pl: "Wzór na miarę {step}/4:",
       tr: "{step}/4 vuruş için desen:",
       uk: "Малюнок для долі {step}/4:",
       ur: "دھڑکن {step}/4 کا نمونہ:",
-      ar: "نمط النبضة {step}/4:"
+      ar: "نمط النبضة {step}/4:",
+      sv: "Mönster för slag {step}/4:",
+      el: "Μοτίβο για τον χτύπο {step}/4:"
     });
 }
 
@@ -1071,12 +1088,13 @@ function renderRhythmTapTimeline(ex, res, beatMs) {
     marks += `<path d="M ${x - 4} 14 L ${x + 4} 22 M ${x + 4} 14 L ${x - 4} 22" stroke="var(--status-err)" stroke-width="2.2" stroke-linecap="round"/>`;
   });
 
+  const toleranceText = getRhythmTapToleranceText(ex);
   const legend = `
     <span style="color:var(--sage-strong)">● ${escapeHtml(tr("exakt", "exact"))}</span>
     <span style="color:var(--peach-strong)">● ${escapeHtml(tr("knapp", "close"))}</span>
     <span style="color:var(--status-err-text)">○ ${escapeHtml(tr("verpasst", "missed"))}</span>
     <span style="color:var(--status-err-text)">× ${escapeHtml(tr("zu viel", "extra"))}</span>
-    <span>• ${escapeHtml(tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }))}</span>`;
+    ${toleranceText ? `<span>• ${escapeHtml(toleranceText)}</span>` : ""}`;
   const row = document.createElement("div");
   row.id = "rhythmTapTimeline";
   row.className = "rhythm-tap-timeline";
@@ -1334,13 +1352,10 @@ function startHumPause(ex) {
   }, HUM_PAUSE_MS);
 }
 
-function renderUI() {
-  const ex = state.currentExercise;
-  if (!ex) return;
-
+function buildExerciseRenderFlags(ex) {
   const isSolfege = ex.type === "solfege";
   const isMelody = ex.type === "melody";
-  const isNotation = isNotationMode(ex.type) || isPhraseListeningMode(ex.type);
+  const isNotation = isNotationMode(ex.type) || isTabMode(ex.type) || isPhraseListeningMode(ex.type);
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
   const isNotationRhythmEntry = isNotationRhythmEntryMode(ex.type);
   const isNotationMelodyDictation = isNotationMelodyDictationMode(ex.type);
@@ -1359,7 +1374,24 @@ function renderUI() {
   const isCadence = isCadenceExerciseType(ex.type);
   const isSingMatch = isSingMatchMode(ex.type);
   const isMidiPlay = isMidiPlayMode(ex.type);
+  const isCustomIntervalEx = String(ex.type || "").startsWith("interval-") && ex.type !== "interval-chords" && parseInt(state.settings.intervalDifficulty, 10) === 10 && !state.exam?.active;
+  const isCustomSolfegeEx = ex.type === "solfege" && parseInt(state.settings.solfegeDifficulty, 10) === 17 && !state.exam?.active;
+  const isChordRootEx = isChordRootSelectableMode(ex.type) && !state.exam?.active;
+  return {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  };
+}
 
+function syncExerciseModuleHeaderControls(ex, flags) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   if (isProdSoundstage && !state.exam?.active && !state.listenOnly?.active && state._lastAutoLoopMode !== "prod-soundstage") {
     state.settings.loop = true;
     document.getElementById("loopToggleBtn")?.classList.add("btn-active");
@@ -1471,9 +1503,6 @@ function renderUI() {
     if (isDroneEx) syncDroneMixControls();
   }
   const badgeEl = document.getElementById("targetBarBadge");
-  const isCustomIntervalEx = String(ex.type || "").startsWith("interval-") && ex.type !== "interval-chords" && parseInt(state.settings.intervalDifficulty, 10) === 10 && !state.exam?.active;
-  const isCustomSolfegeEx = ex.type === "solfege" && parseInt(state.settings.solfegeDifficulty, 10) === 17 && !state.exam?.active;
-  const isChordRootEx = isChordRootSelectableMode(ex.type) && !state.exam?.active;
   if (badgeEl) {
     const rootSelectable = (String(ex.type || "").startsWith("modes-") && !state.exam?.active) || isCustomIntervalEx || isCustomSolfegeEx || isChordRootEx;
     badgeEl.classList.toggle("module-badge-btn", rootSelectable);
@@ -1484,7 +1513,7 @@ function renderUI() {
         ? tr("Tonart, Dur/Moll & Tonraum wählen", "Choose key, major/minor & range")
         : (isCustomIntervalEx
             ? tr("Grundton & Modus wählen", "Choose root & mode")
-            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية" }));
+            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", no: "Velg grunntone", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية", sv: "Välj grundton", el: "Επιλογή θεμέλιου" }));
       if (!isCustomIntervalEx && !isCustomSolfegeEx) maybeShowModesRootHint(badgeEl, isChordRootEx ? "chordRootHintSeen" : "modesRootHintSeen");
     } else {
       badgeEl.removeAttribute("role");
@@ -1510,12 +1539,22 @@ function renderUI() {
     solfegeKeyBtnLabel.textContent = `${baseKeyName}`;
   }
 
+}
+
+function syncExerciseTransportButtons(ex, flags) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   const tonicRefRow = document.getElementById("tonicRefRow");
   const tonicRefBtn = document.getElementById("tonicRefBtn");
   const tonicRefLabel = document.getElementById("tonicRefLabel");
   const showNotationRef = isNotationRhythmEntry || isNotationMelodyDictation;
   if (tonicRefRow) {
     tonicRefRow.classList.toggle("hidden", isNotation && !showNotationRef);
+    tonicRefRow.classList.remove("is-hear-pair");
   }
   if (tonicRefBtn) {
     tonicRefBtn.classList.toggle("hidden", isNotation && !showNotationRef);
@@ -1532,7 +1571,7 @@ function renderUI() {
       if (tonicRefBtn) tonicRefBtn.title = `${tr("Einleitende Kadenz anhören", "Hear intro cadence")} · ${ex.keyName}`;
     } else {
       if (tonicRefLabel) tonicRefLabel.textContent = tr("Tonika", "Tonic");
-      if (tonicRefBtn) tonicRefBtn.title = `${tr("Grundton anhören", "Hear tonic")} · ${ex.keyName}`;
+      if (tonicRefBtn) tonicRefBtn.title = `${tr("Tonika abspielen", "Play tonic chord")} · ${ex.keyName}`;
     }
   } else if (isRhythmMeter) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Viertel-Puls", "Quarter Pulse");
@@ -1559,9 +1598,9 @@ function renderUI() {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Groove-Puls", "Groove Pulse");
     if (tonicRefBtn) tonicRefBtn.title = tr("1 Takt neutralen 4/4-Puls anhören", "Hear 1 bar of neutral 4/4 pulse");
   } else if (isProdEqNoise) {
-    if (tonicRefLabel) tonicRefLabel.textContent = ex.noiseBypassed ? tr("Flat: AN", "Flat: ON") : tr("Flat-Bypass", "Flat Bypass");
+    if (tonicRefLabel) tonicRefLabel.textContent = ex.noiseBypassed ? tr("Neutral: An", "Neutral: On") : tr("Neutral hören", "Hear Neutral");
     if (tonicRefBtn) {
-      tonicRefBtn.title = tr("Zwischen EQ-Boost und neutralem Pink Noise (Bypass) fließend umschalten", "Switch smoothly between EQ boost and neutral pink noise (bypass)");
+      tonicRefBtn.title = tr("Zwischen angehobenem und neutralem Rauschen umschalten", "Switch between boosted and neutral noise");
       tonicRefBtn.classList.toggle("btn-active", Boolean(ex.noiseBypassed));
     }
   } else if (isProdTone) {
@@ -1577,19 +1616,19 @@ function renderUI() {
     if (tonicRefLabel) {
       tonicRefLabel.textContent = ex.type === "sing-degree"
         ? tr("Tonika (Do)", "Tonic (Do)")
-        : (isSingSequenceTask(ex.singTask) ? tr("Startton", "Start Note") : tr("Ausgangston", "Root Note"));
+        : (isSingSequenceTask(ex.singTask) ? tr("Startton", "Starting Note") : tr("Ausgangston", "Starting Note"));
     }
     if (tonicRefBtn) {
       tonicRefBtn.title = isSingSequenceTask(ex.singTask)
         ? tr("Startton der Melodie anspielen", "Play the melody’s starting note")
-        : tr("Tonika / Grundton anspielen", "Play tonic / root note");
+        : (ex.type === "sing-degree" ? tr("Tonika anspielen", "Play the tonic") : tr("Ausgangston anspielen", "Play the starting note"));
     }
   } else if (isMidiPlay) {
     if (tonicRefLabel) tonicRefLabel.textContent = getMidiPlayRefLabel(ex.type);
     if (tonicRefBtn) {
       tonicRefBtn.title = ex.type === "midi-chord"
         ? tr("Basston anspielen", "Play bass note")
-        : tr("Tonika / Grundton anspielen", "Play tonic / root note");
+        : (ex.type === "midi-scale" ? tr("Grundton anspielen", "Play the root note") : tr("Ausgangston anspielen", "Play the starting note"));
     }
   } else if (isModes) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Anker-Quinte", "Anchor Fifth");
@@ -1601,9 +1640,13 @@ function renderUI() {
           ? (ex.tonality === "minor" ? tr("Tonika (i)", "Tonic (i)") : tr("Tonika (I)", "Tonic (I)"))
           : (isChordMode(ex.type)
               ? tr("Grundton", "Chord Root")
-              : (ex.type.startsWith("interval") ? tr("Ausgangston", "Root Note") : tr("Tonika (Do)", "Tonic (Do)")));
+              : (ex.type.startsWith("interval") ? tr("Ausgangston", "Starting Note") : tr("Tonika (Do)", "Tonic (Do)")));
     }
-    if (tonicRefBtn) tonicRefBtn.title = tr("Tonika / Grundton anspielen", "Play tonic / root note");
+    if (tonicRefBtn) {
+      tonicRefBtn.title = isChordMode(ex.type)
+        ? tr("Grundton anspielen", "Play the root note")
+        : (ex.type.startsWith("interval") ? tr("Ausgangston anspielen", "Play the starting note") : tr("Tonika anspielen", "Play the tonic"));
+    }
   }
 
   // „🔊 Stufe nochmal“ / „Ton nochmal“ / „Schlag nochmal“ / „Nur anhören“
@@ -1619,19 +1662,19 @@ function renderUI() {
       if (repeatSpan) repeatSpan.textContent = tr("Schluss nochmal", "Replay Ending");
       repeatBtn.title = tr("Die letzten beiden Takte nochmal abspielen", "Replay the last two bars");
     } else if (isCadence) {
-      if (repeatSpan) repeatSpan.textContent = tr("Stufe nochmal", "Replay Chord");
-      repeatBtn.title = tr("Abgefragte Stufe nochmal abspielen", "Replay the queried chord degree");
+      if (repeatSpan) repeatSpan.textContent = tr("Akkord nochmal", "Replay Chord");
+      repeatBtn.title = tr("Gesuchten Akkord nochmal abspielen", "Replay the chord in question");
     } else if (isRhythmDict) {
       if (repeatSpan) repeatSpan.textContent = ex.byBar ? tr("Takt nochmal", "Replay bar") : tr("Schlag nochmal", "Replay Beat");
       repeatBtn.title = ex.byBar ? tr("Takt nochmal", "Replay bar") : tr("Aktuellen Schlag (mit Vorpuls) nochmal anhören", "Replay current beat (with lead-in pulse)");
     } else if (isRhythmTap) {
-      if (repeatSpan) repeatSpan.textContent = tr("Nur anhören", "Listen Only");
+      if (repeatSpan) repeatSpan.textContent = tr("Vorspielen", "Play Pattern");
       repeatBtn.title = tr("Muster einmal ohne Eingabefenster anhören", "Listen to the pattern once without tapping");
     } else if (isSingMatch) {
       if (repeatSpan) repeatSpan.textContent = ex.singTask.promptKind === "start-note" ? tr("Melodie anhören", "Hear melody") : tr("Ziel anhören", "Hear Target");
       repeatBtn.title = isSingSequenceTask(ex.singTask)
-        ? tr("Melodie anhören und anzeigen (zählt dann nicht mehr für die Serie)", "Hear and show the melody (then it no longer counts for your streak)")
-        : tr("Zielton anhören (zählt dann nicht mehr für die Serie)", "Hear the target note (then it no longer counts for your streak)");
+        ? tr("Melodie anhören und anzeigen", "Hear and show the melody")
+        : tr("Zielton anhören", "Hear the target note");
     } else {
       if (repeatSpan) repeatSpan.textContent = tr("Ton nochmal", "Replay Tone");
       repeatBtn.title = tr("Gerade abgefragten Ton nochmal abspielen", "Replay the current target note");
@@ -1646,7 +1689,7 @@ function renderUI() {
     const skipHint = isNotation && !state.exam?.active
       ? (isNotationRhythmEntry || isNotationMelodyDictation
           ? tr("Aktuelles Diktat überspringen", "Skip current dictation")
-          : isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type) || ex.isIntervalReading
+          : isNotationSymbols || isNotationTheoryMode(ex.type) || isTabMode(ex.type) || isPhraseListeningMode(ex.type) || ex.isIntervalReading
           ? tr("Aktuelle Frage überspringen", "Skip current question")
           : (ex?.isChordReading
               ? tr("Aktuellen Akkord überspringen", "Skip current chord")
@@ -1704,7 +1747,15 @@ function renderUI() {
     }
   }
 
-  const barsGrid = document.getElementById("barsGrid");
+}
+
+function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   barsGrid.className = "bars-grid";
   barsGrid.style.gridTemplateColumns = "";
 
@@ -1719,11 +1770,11 @@ function renderUI() {
     if (targetBadgeEl) {
       targetBadgeEl.textContent = isRandomPos
         ? tf("Zufall • Takt {bar}", "Random • Bar {bar}", { bar: barNum })
-        : tr("Ziel: Takt 4", "Target: Bar 4");
+        : tr("Gesucht: Takt 4", "Target: Bar 4");
     }
     document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
       ? getPlainExercisePromptText(ex)
-      : tf("Tippe die Stufe für Takt {bar}:", "Choose the chord degree for Bar {bar}:", { bar: barNum });
+      : tf("Welcher Akkord steht in Takt {bar}?", "Which chord is in bar {bar}?", { bar: barNum });
   } else if (ex.type === "cadence-ending") {
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Kadenz (Takt 1–4)", "Cadence (Bars 1–4)");
     if (targetBadgeEl) targetBadgeEl.textContent = tr("Gesucht: Schlussart", "Target: Cadence Type");
@@ -1779,50 +1830,62 @@ function renderUI() {
     if (targetBadgeEl) {
       targetBadgeEl.textContent = ex.tapEvaluated
         ? (ex.lastEvaluation?.passed ? tr("Treffer ✓", "Hit ✓") : tr("Nochmal!", "Try Again!"))
-        : `${ex.meterKey} • ±${ex.toleranceMs} ms`;
+        : getRhythmTapHeaderBadge(ex);
     }
     document.getElementById("inputPromptText").textContent = ex.readMode
       ? (ex.blind
           ? tr("Vom Blatt tappen (ohne Klick):", "Tap from notation (no click):", {
               fr: "Frapper à vue (sans clic) :",
               es: "Marcar a vista (sin clic):",
-              it: "Batti a prima vista (senza clic):",
+              it: "Batti a prima vista (senza clic):", nl: "Van blad tikken (zonder klik):",
+              no: "Klapp fra noter (uten klikk):",
               pl: "Wystukaj z nut (bez kliku):",
               tr: "Notadan vur (tıklamasız):",
               uk: "Простукай з нот (без кліку):",
               ur: "نوٹیشن دیکھ کر تھپکیں (بغیر کلک):",
-              ar: "انقر من التدوين الموسيقي (بلا نقر متزامن):"
+              ar: "انقر من التدوين الموسيقي (بلا نقر متزامن):",
+              sv: "Tryck från noter (utan klick):",
+              el: "Χτύπα από τις νότες (χωρίς κλικ):"
             })
           : tr("Rhythmus vom Blatt tappen:", "Tap rhythm from notation:", {
               fr: "Frapper le rythme à vue :",
               es: "Marcar ritmo a vista:",
-              it: "Batti il ritmo a prima vista:",
+              it: "Batti il ritmo a prima vista:", nl: "Ritme van blad tikken:",
+              no: "Klapp rytmen fra noter:",
               pl: "Wystukaj rytm z nut:",
               tr: "Ritmi notadan vur:",
               uk: "Простукай ритм із нот:",
               ur: "نوٹیشن سے تال تھپکیں:",
-              ar: "انقر الإيقاع من التدوين الموسيقي:"
+              ar: "انقر الإيقاع من التدوين الموسيقي:",
+              sv: "Tryck rytmen från noter:",
+              el: "Χτύπα τον ρυθμό από τις νότες:"
             }))
       : (ex.blind
           ? tr("Blindflug: im Takt weiterklopfen:", "Blind mode: keep tapping in time:", {
               fr: "À l’aveugle : garde la pulsation :",
               es: "A ciegas: sigue el pulso:",
-              it: "Alla cieca: mantieni la pulsazione:",
+              it: "Alla cieca: mantieni la pulsazione:", nl: "Blind: blijf in de maat tikken:",
+              no: "Blindflyging: Klapp videre i takt:",
               pl: "Na ślepo: utrzymaj puls:",
               tr: "Kör mod: tempoyu koru:",
               uk: "Наосліп: тримай пульс:",
               ur: "بلائنڈ موڈ: تال برقرار رکھیں:",
-              ar: "الوضع الأعمى: واصل النقر على الإيقاع:"
+              ar: "الوضع الأعمى: واصل النقر على الإيقاع:",
+              sv: "I blindo: fortsätt trycka i takt:",
+              el: "Στα τυφλά: συνέχισε να χτυπάς στον παλμό:"
             })
           : tr("Rhythmus direkt nachklopfen:", "Tap the rhythm back:", {
               fr: "Reproduis le rythme :",
               es: "Repite el ritmo:",
-              it: "Ripeti il ritmo:",
+              it: "Ripeti il ritmo:", nl: "Tik het ritme na:",
+              no: "Klapp rytmen rett etter:",
               pl: "Wystukaj rytm:",
               tr: "Ritmi aynen vur:",
               uk: "Повтори ритм:",
               ur: "تال کو دوبارہ تھپکیں:",
-              ar: "أعد نقر الإيقاع:"
+              ar: "أعد نقر الإيقاع:",
+              sv: "Tryck efter rytmen direkt:",
+              el: "Χτύπα αμέσως τον ίδιο ρυθμό:"
             }));
   } else if (isRhythmGroove) {
     if (ex.bars.length === 1) barsGrid.classList.add("cols-1");
@@ -1834,16 +1897,19 @@ function renderUI() {
       document.getElementById("inputPromptText").textContent = tr("Welchen Groove hörst du?", "Which groove do you hear?");
     } else if (ex.grooveKind === "offbeat") {
       if (moduleTitleEl) moduleTitleEl.textContent = tr("2-Takt-Groove", "2-Bar Groove");
-      if (targetBadgeEl) targetBadgeEl.textContent = tr("Ziel: Takt 2", "Target: Bar 2");
+      if (targetBadgeEl) targetBadgeEl.textContent = tr("Gesucht: Takt 2", "Target: Bar 2");
       document.getElementById("inputPromptText").textContent = tr("Wo liegt der Cowbell-Akzent?", "Where is the cowbell accent?", {
         fr: "Où est l’accent de cloche ?",
         es: "¿Dónde cae el acento de cencerro?",
-        it: "Dove cade l’accento di campanaccio?",
+        it: "Dove cade l’accento di campanaccio?", nl: "Waar ligt het cowbell-accent?",
+        no: "Hvor ligger kubjelle-aksenten?",
         pl: "Gdzie pada akcent cowbella?",
         tr: "Cowbell vurgusu nerede?",
         uk: "Де акцент ковбела?",
         ur: "کاؤ بیل کا زور کہاں ہے؟",
-        ar: "أين تقع نبرة الجرس (Cowbell)؟"
+        ar: "أين تقع نبرة الجرس (Cowbell)؟",
+        sv: "Var ligger koskällans accent?",
+        el: "Πού είναι ο τονισμός του cowbell;"
       });
     } else {
       if (moduleTitleEl) moduleTitleEl.textContent = tr("Snare-Timing (2 & 4)", "Snare Timing (2 & 4)");
@@ -1851,12 +1917,15 @@ function renderUI() {
       document.getElementById("inputPromptText").textContent = tr("Snare: früh, exakt oder spät?", "Snare: early, on beat, or late?", {
         fr: "Caisse claire : tôt, juste ou tard ?",
         es: "Caja: ¿pronto, exacta o tarde?",
-        it: "Rullante: anticipato, esatto o ritardato?",
+        it: "Rullante: anticipato, esatto o ritardato?", nl: "Snare: vroeg, precies of laat?",
+        no: "Skarptromme: tidlig, på slaget eller sen?",
         pl: "Werbel: za wcześnie, równo czy za późno?",
         tr: "Trampet: erken, tam vuruşta mı yoksa geç mi?",
         uk: "Малий барабан: рано, точно чи пізно?",
         ur: "سنیئر: جلدی، عین وقت پر یا دیر سے؟",
-        ar: "الطبل الجانبي (Snare): مبكر أم في الوقت تماماً أم متأخر؟"
+        ar: "الطبل الجانبي (Snare): مبكر أم في الوقت تماماً أم متأخر؟",
+        sv: "Virvel: tidigt, exakt eller sent?",
+        el: "Snare: νωρίς, στον παλμό ή αργά;"
       });
     }
   } else if (isProdTone) {
@@ -1904,7 +1973,7 @@ function renderUI() {
       ? tf("Sing die {n} Töne nach:", "Sing back the {n} notes:", { n: ex.singTask.targetMidis.length })
       : (ex.type === "sing-degree"
           ? tf("Sing {target} in der Tonart:", "Sing {target} in the key:", { target: ex.singTask.taskMain })
-          : tf("Sing {target} vom Ausgangston:", "Sing {target} from the root:", { target: ex.singTask.taskLabel }));
+          : tf("Sing {target} vom Ausgangston:", "Sing {target} from the starting note:", { target: ex.singTask.taskLabel }));
   } else if (isMidiPlay) {
     barsGrid.classList.add(ex.type === "midi-interval" ? "cols-2" : "cols-1");
     if (moduleTitleEl) moduleTitleEl.textContent = getMidiPlayModeTitle(ex.type);
@@ -2010,6 +2079,15 @@ function renderUI() {
       : tr("Welches Intervall erklingt?", "Which harmonic interval do you hear?");
   }
 
+}
+
+function renderExerciseBarsGridContent(ex, flags, barsGrid) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   barsGrid.innerHTML = "";
   if (isPhraseListeningMode(ex.type)) {
     barsGrid.innerHTML = buildPhrasePanel(ex);
@@ -2055,6 +2133,8 @@ function renderUI() {
       // Gelöste und gesuchte Schläge lassen sich einzeln anhören – auch per Tastatur (Enter/Leertaste)
       if (canReplay()) {
         card.setAttribute("role", "button");
+        // Im flachen Querformat sind Schlagnummer und Status optisch ausgeblendet.
+        card.setAttribute("aria-label", `${tag.textContent}, ${lbl.textContent}`);
         card.setAttribute("tabindex", "0");
       }
       card.addEventListener("click", () => {
@@ -2089,7 +2169,7 @@ function renderUI() {
           const hasClose = beatEvents.some(r => r.status === "close");
           if (hasMissed) {
             statusClass = "rhythm-tap-missed";
-            statusLabel = tr("Daneben", "Missed");
+            statusLabel = getRhythmTapMissLabel(diagnoseRhythmTaps(ex.lastEvaluation, beatMs), idx);
           } else if (hasClose) {
             const firstDiff = (beatEvents.find(r => r.status === "close") || beatEvents.find(r => r.diffMs !== null))?.diffMs ?? 0;
             statusClass = "rhythm-tap-close";
@@ -2147,7 +2227,7 @@ function renderUI() {
         : (isProdTone
             ? tr("Sinuston", "Sine Wave")
             : (isProdEqNoise
-                ? (idx === 0 ? tr("Vergleich (Klick)", "Compare (Click)") : tr("Ziel-EQ (Klick)", "Target EQ (Click)"))
+                ? (idx === 0 ? tr("Neutral (tippen)", "Neutral (tap)") : tr("Angehoben (tippen)", "Boosted (tap)"))
                 : (isModes
                     ? (idx === 0 ? tr("Ausgangs-Quinte", "Anchor Fifth") : tr("Gesuchter Modus", "Target Mode"))
                     : (isDroneCard
@@ -2163,10 +2243,10 @@ function renderUI() {
         mainText.textContent = ex.isSolved ? bar.symbol : "♪";
       } else {
         mainText.textContent = isTarget ? (isSingMatch ? ex.singTask.taskMain : (isMidiPlay ? bar.symbol : "?")) : bar.symbol;
-        if (isSingMatch && !isTarget) tag.textContent = ex.type === "sing-degree" ? tr("Tonart", "Key") : tr("Ausgangston", "Root Note");
+        if (isSingMatch && !isTarget) tag.textContent = ex.type === "sing-degree" ? tr("Tonart", "Key") : tr("Ausgangston", "Starting Note");
         if (isSingMatch && isTarget) tag.textContent = tr("Dein Ton", "Your Note");
       }
-      if (isMidiPlay && !isTarget) tag.textContent = tr("Ausgangston", "Root Note");
+      if (isMidiPlay && !isTarget) tag.textContent = tr("Ausgangston", "Starting Note");
       if (isMidiPlay && isTarget) tag.textContent = tr("Spiele auf dem Keyboard", "Play on your keyboard");
       if (isIntonation) tag.textContent = idx === 0 ? getIntonationRefTag(ex) : tr("Zielton", "Target Tone");
 
@@ -2198,25 +2278,41 @@ function renderUI() {
       card.appendChild(mainText);
       card.appendChild(lbl);
 
+      let playCard = null;
       if (isProdEqNoise) {
-        card.addEventListener("click", () => {
+        playCard = () => {
           if (state.exam?.active && idx === 1 && !state.isPlaying) {
             triggerExamPlayAction();
             return;
           }
           triggerProdEqNoiseComparison(idx === 0);
-        });
+        };
       } else if (isModes && idx === 0) {
-        card.addEventListener("click", async () => {
-          await ensureAudioReady();
+        playCard = async () => {
+          if (!(await ensureAudioReadyFor(ex))) return;
           audioEngine.playStep(ex.anchorNotes, 1.15, null, "cadence");
-        });
+        };
       } else if (isIntonation && idx === 0) {
-        card.addEventListener("click", () => playIntonationReference(ex));
+        playCard = () => playIntonationReference(ex);
       } else if (isDroneCard && idx === 0) {
-        card.addEventListener("click", async () => {
-          await ensureAudioReady();
+        playCard = async () => {
+          if (!(await ensureAudioReadyFor(ex))) return;
           audioEngine.playInstrumentSample("strings", ex.padNotes, 1.85, 0, audioEngine.dronePadGainScale, { attackSec: 0.14, releaseSec: 0.85 });
+        };
+      }
+      if (playCard) {
+        card.setAttribute("role", "button");
+        // Auf flachen Bildschirmen fehlt die Überschrift, dann bliebe als Name nur „?“. Verweise zählen auch ausgeblendet
+        // und bleiben aktuell, wenn die Lösung den Text ersetzt.
+        const nameParts = [tag, mainText, lbl];
+        nameParts.forEach((el, i) => { el.id = `${card.id}_name${i}`; });
+        card.setAttribute("aria-labelledby", nameParts.map(el => el.id).join(" "));
+        card.setAttribute("tabindex", "0");
+        card.addEventListener("click", playCard);
+        card.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          if (!e.repeat) playCard();
         });
       }
 
@@ -2224,6 +2320,15 @@ function renderUI() {
     });
   }
 
+}
+
+function renderExerciseAnswerSection(ex, flags) {
+  const {
+    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
+    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
+    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
+  } = flags;
   const btnGrid = document.getElementById("degreeButtonsGrid");
   const melodyRhythmPicker = document.getElementById("melodyRhythmPicker");
   const solfegeWrap = document.getElementById("solfegeKeyboardWrap");
@@ -2317,11 +2422,27 @@ function renderUI() {
   fitExerciseLayout();
 }
 
+function renderUI() {
+  const ex = state.currentExercise;
+  if (!ex) return;
+
+  const flags = buildExerciseRenderFlags(ex);
+  syncExerciseModuleHeaderControls(ex, flags);
+  syncExerciseTransportButtons(ex, flags);
+
+  const barsGrid = document.getElementById("barsGrid");
+  syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid);
+  renderExerciseBarsGridContent(ex, flags, barsGrid);
+  renderExerciseAnswerSection(ex, flags);
+}
+
 const EXERCISE_BTN_GRID_MODE_CLASSES = Object.freeze([
-  "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-cadence-endings", "grid-notation-symbols",
+  "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-cadence", "grid-cadence-endings", "grid-notation-symbols",
   "grid-theory", "grid-chord-combo", "has-interval-help", "is-svg-choices", "is-flow-choices",
   "voice-listening-grid", "cadence-dict-grid", "melody-dict-grid", "tv-dict-grid", "dictation-grid",
-  "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid"
+  "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid", "tab-string-grid",
+  "tab-ear-grid", "tab-ear-note-grid", "tab-symbols-grid", "is-by-ear", "tab-chords-grid", "tab-place-grid",
+  "tab-dict-grid"
 ]);
 
 // focusable: Der Antwortbereich selbst kann den Fokus halten (nur Modi, deren Tasten an ihm hängen)
@@ -2352,6 +2473,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   const isChoiceGridMode = isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type);
   btnGrid.classList.toggle("grid-intervals", isInterval && !isChoiceGridMode);
   btnGrid.classList.toggle("grid-chords", isChordMode(ex.type) || isNotationChordChoice || isRhythmGroove || isProd || isModes);
+  btnGrid.classList.toggle("grid-cadence", isCadence && !isCadenceEnding);
   btnGrid.classList.toggle("grid-cadence-endings", isCadenceEnding);
   btnGrid.classList.toggle("grid-notation-symbols", isChoiceGridMode);
   btnGrid.classList.toggle("is-svg-choices", isNotationSymbols && ex.promptKind === "meaning-to-symbol");
@@ -2988,7 +3110,7 @@ async function handleMelodyRhythmClick(rhythmKey, btn, options = {}) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOTENWERT NOCH NICHT", "NOTE {n} OF {tot} • WRONG VALUE", { n: currentSlotIdx + 1, tot });
-    document.getElementById("stageMainText").textContent = `${rDef.short} (${rDef.label})? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(rDef.short);
     document.getElementById("stageFunctionText").textContent = tr("Hör mit dem Puls genau hin oder probiere „Ton nochmal“!", "Listen closely with the pulse or tap “Replay Tone”!");
     announceStageFeedback();
     return;
@@ -3062,7 +3184,7 @@ async function handleMelodyKeyClick(clickedKeyDef, keyBtn, options = {}) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tf("TON {n} VON {tot} • NOCH NICHT", "NOTE {n} OF {tot} • NOT QUITE", { n: currentSlotIdx + 1, tot });
-    document.getElementById("stageMainText").textContent = `${getSolfegeDisplayLabel(clickedKeyDef.syllable)}? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(getSolfegeDisplayLabel(clickedKeyDef.syllable));
     document.getElementById("stageFunctionText").textContent = tr("Tippe weiter oder nutze „Ton nochmal“!", "Keep trying or tap “Replay Tone”!");
     announceStageFeedback();
     return;
@@ -3134,13 +3256,15 @@ function getDiagBassButtonLabel(ex) {
   if (typeof registeredRefLabel === "function") return registeredRefLabel(ex);
   if (typeof registeredRefLabel === "string") return registeredRefLabel;
   if (type.startsWith("rhythm-")) return tr("Puls / Eins hören", "Hear Pulse / One");
-  if (type === "prod-eq-noise") return tr("Flat → Ziel-EQ", "Flat → Target EQ");
+  if (type === "prod-eq-noise") return tr("Neutral → angehoben", "Neutral → Boosted");
   if (type === "prod-tone") return tr("Ref: 1 kHz", "Ref: 1 kHz");
   if (type === "cadence-ending") return tr("Schluss-Bass hören", "Hear Ending Bass");
   if (type.startsWith("modes-")) return tr("Anker-Quinte", "Anchor Fifth");
   if (type === "chord-inversions" || type === "chord-type-inversion") return tr("Basston hören", "Hear Bass Note");
   if (type === "interval-drone") return tr("Fläche hören", "Hear Root Pad");
-  return tr("Bass / Grundton", "Bass / Root");
+  if (type.startsWith("interval") && type !== "interval-chords") return tr("Ausgangston", "Starting Note");
+  if (type === "cadence") return tr("Basston hören", "Hear Bass Note");
+  return tr("Grundton", "Chord Root");
 }
 
 /**

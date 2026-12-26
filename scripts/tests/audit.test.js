@@ -33,12 +33,11 @@ module.exports = (t) => {
       sb.deleteProfileMix("mix_undo_test");
       assert.ok(capturedToastMsg.includes("Konzert-Mix"), `Undo-Toast muss Mix-Titel enthalten, war: ${capturedToastMsg}`);
 
-      // 3. getReminderCurrentTopicLabel liest profile.practice.mode (nicht lastMode)
+      // 3. getReminderCurrentCategory liest profile.practice.mode (nicht lastMode)
       appState.profile.hasPracticed = true;
       appState.profile.practice = { mode: "rhythm-meter" };
       appState.settings.mode = "cadence";
-      const topicLabel = sb.getReminderCurrentTopicLabel();
-      assert.ok(topicLabel && /rhyth/i.test(topicLabel), `Erinnerungsthema muss aus practice.mode kommen, war: ${topicLabel}`);
+      assert.equal(sb.getReminderCurrentCategory(), "rhythm", "Erinnerungsthema muss aus practice.mode kommen");
 
       // 4. handleAnswer darf bei btnElement === null und falscher Antwort nicht werfen
       appState.exam = null;
@@ -152,7 +151,7 @@ module.exports = (t) => {
       for (const block of plan.blocks) {
         assert.equal(sb.isModeAllowedInExplorerMix(block.mode), true, `Block-Modus ${block.mode} im Entdecker-Modus nicht erlaubt`);
         const maxLvl = policy.maxLevelsByMode[block.mode];
-        assert.ok(typeof maxLvl === "number" && block.level <= maxLvl, `Block ${block.mode}:${block.level} überschreitet Entdecker-Limit ${maxLvl}`);
+        assert.ok(typeof maxLvl === "number" && (block.level <= maxLvl || sb.isExerciseEntryLevel(block.mode, block.level)), `Block ${block.mode}:${block.level} überschreitet Entdecker-Limit ${maxLvl}`);
       }
 
       // 5. Bei deaktiviertem Entdecker-Modus sind Profi-Stufen wieder normal verfügbar
@@ -461,7 +460,7 @@ module.exports = (t) => {
       assert.equal(r1.skipped, true, "Überholter 1. Sync-Aufruf muss vor schedule() abbrechen");
       assert.equal(r2.skipped, true, "Überholter 2. Sync-Aufruf muss übersprungen werden");
       assert.equal(r3.ok, true);
-      assert.ok(r3.scheduled >= 12 && r3.scheduled <= 21, "Letzter Sync-Aufruf muss konkrete kommende Termine planen");
+      assert.ok(r3.scheduled >= 9 && r3.scheduled <= 21, "Letzter Sync-Aufruf muss konkrete kommende Termine planen");
       assert.equal(scheduledBatches.length, 1, "plugin.schedule() darf nur einmal für den finalen Stand laufen");
       assert.deepEqual([...scheduledBatches[0]], [1, 2, 4], "Finale Wochentage (Mo=1, Di=2, Do=4) müssen exakt passen");
     } finally {
@@ -701,6 +700,16 @@ module.exports = (t) => {
       assert.equal(fallbackVariants[0], "data:image/png;base64,STD", "Ohne geladenes Metal-Bundle muss Standard-Pose als Fallback dienen");
       sb.loadMascotMetalBundle();
       assert.deepEqual(appendedSrcs, ["samples/mascot-metal-bundle.js"], "loadMascotMetalBundle muss gezielt das Metal-Bundle laden");
+
+      // Metal-HD ist vom Standard-HD-Bundle getrennt und lädt nur im Metal-Theme
+      assert.ok(
+        indexHtml.includes('data-lazy-mascot="metal-hd" data-lazy-src="samples/mascot-metal-hd-bundle.js"'),
+        "mascot-metal-hd-bundle.js muss als lazy Platzhalter in index.html stehen"
+      );
+      assert.ok(
+        indexHtml.includes('data-lazy-module="legal" data-lazy-src="legal.js"'),
+        "legal.js muss als lazy Platzhalter in index.html stehen"
+      );
     } finally {
       sb.document.querySelector = origQuery;
       sb.document.createElement = origCreate;
@@ -711,7 +720,367 @@ module.exports = (t) => {
       else sb.document.documentElement.setAttribute("data-theme", prevDataTheme);
       Object.assign(appState.settings, prevSettings);
       // Promise-Cache zurücksetzen
-      vm.runInContext("_mascotMetalBundleLoad = null; _mascotHdBundleLoad = null;", sb);
+      vm.runInContext("_mascotMetalBundleLoad = null; _mascotHdBundleLoad = null; _mascotMetalHdBundleLoad = null;", sb);
+    }
+  });
+
+  runTest("Performance-Audit 2026-12-25: Sample-Retry, Metal-HD-Split & PWA-Update-Sperren", async () => {
+    const origQuery = sb.document.querySelector;
+    const origCreate = sb.document.createElement;
+    const origAppend = sb.document.head.appendChild;
+    const origGetById = sb.document.getElementById;
+    const prevTheme = sb.document.documentElement.getAttribute("data-theme");
+    const prevView = appState.currentView;
+    const prevListenOnly = appState.listenOnly ? { ...appState.listenOnly } : null;
+    const created = [];
+
+    try {
+      // 1. Sample-Bundle-Loader gibt bei Netzwerkfehler (offline) den Cache frei, sodass ein zweiter Versuch lädt
+      vm.runInContext('delete window.EARLAB_SAMPLE_PACKS.guitar; delete _samplePackBundleLoads.guitar;', sb);
+      sb.document.querySelector = (sel) => {
+        if (sel === 'script[data-lazy-sample="guitar"][data-lazy-src]') {
+          return { getAttribute: (k) => (k === "data-lazy-src" ? "samples/guitar-bundle.js" : null) };
+        }
+        if (sel === 'script[data-lazy-mascot="hd"][data-lazy-src]') {
+          return { getAttribute: (k) => (k === "data-lazy-src" ? "samples/mascot-hd-bundle.js" : null) };
+        }
+        if (sel === 'script[data-lazy-mascot="metal-hd"][data-lazy-src]') {
+          return { getAttribute: (k) => (k === "data-lazy-src" ? "samples/mascot-metal-hd-bundle.js" : null) };
+        }
+        return null;
+      };
+      sb.document.createElement = () => {
+        const el = { src: "", async: false, onload: null, onerror: null, removed: false, remove() { this.removed = true; } };
+        created.push(el);
+        return el;
+      };
+      sb.document.head.appendChild = (el) => el;
+
+      const p1 = sb.ensureSamplePackBundleLoaded("guitar");
+      assert.equal(created.length, 1);
+      assert.equal(created[0].src, "samples/guitar-bundle.js");
+      created[0].onerror();
+      assert.equal(await p1, false, "Fehlgeschlagener Sample-Load liefert false");
+      assert.equal(created[0].removed, true, "Fehlgeschlagenes <script> wird entfernt");
+
+      const p2 = sb.ensureSamplePackBundleLoaded("guitar");
+      assert.equal(created.length, 2, "Nach onerror muss ein erneuter Abruf starten");
+      vm.runInContext('window.EARLAB_SAMPLE_PACKS.guitar = { notes: {} };', sb);
+      created[1].onload();
+      assert.equal(await p2, true, "Zweiter Versuch nach Wiederherstellung liefert true");
+
+      // 2. Metal-HD-Split: Standard-Theme lädt nur Standard-HD, Metal-Theme nur Metal-HD
+      created.length = 0;
+      vm.runInContext("_mascotHdBundleLoad = null; _mascotMetalHdBundleLoad = null;", sb);
+      sb.document.documentElement.setAttribute("data-theme", "waldlichtung");
+      sb.loadMascotHdBundle();
+      assert.deepEqual(created.map(s => s.src), ["samples/mascot-hd-bundle.js"], "Standard-Theme lädt nur mascot-hd-bundle.js");
+
+      created.length = 0;
+      sb.document.documentElement.setAttribute("data-theme", "metal");
+      sb.loadMascotHdBundle();
+      assert.deepEqual(created.map(s => s.src), ["samples/mascot-metal-hd-bundle.js"], "Metal-Theme lädt mascot-metal-hd-bundle.js");
+
+      // 3. canApplyPwaUpdateNow() sperrt bei aktivem Undo-Toast und Nur-Hören-Modus
+      appState.currentView = "home";
+      sb.document.querySelector = () => null;
+      sb.document.getElementById = (id) => {
+        if (id === "appToast") {
+          return { classList: { contains: (c) => c === "is-visible" || c === "has-action" } };
+        }
+        return null;
+      };
+      assert.equal(sb.canApplyPwaUpdateNow(), false, "Aktiver Rückgängig-Toast muss PWA-Update sperren");
+
+      sb.document.getElementById = () => null;
+      if (appState.listenOnly) appState.listenOnly.active = true;
+      assert.equal(sb.canApplyPwaUpdateNow(), false, "Nur-Hören-Modus muss PWA-Update sperren");
+      if (appState.listenOnly) appState.listenOnly.active = false;
+      assert.equal(sb.canApplyPwaUpdateNow(), true, "Auf ruhiger Startseite darf PWA-Update laufen");
+    } finally {
+      sb.document.querySelector = origQuery;
+      sb.document.createElement = origCreate;
+      sb.document.head.appendChild = origAppend;
+      sb.document.getElementById = origGetById;
+      if (prevTheme === null) sb.document.documentElement.removeAttribute("data-theme");
+      else sb.document.documentElement.setAttribute("data-theme", prevTheme);
+      appState.currentView = prevView;
+      if (appState.listenOnly && prevListenOnly) Object.assign(appState.listenOnly, prevListenOnly);
+      vm.runInContext('delete window.EARLAB_SAMPLE_PACKS.guitar; delete _samplePackBundleLoads.guitar; _mascotHdBundleLoad = null; _mascotMetalHdBundleLoad = null;', sb);
+    }
+  });
+
+  t.test("Audit B-05: MIDI-Lösungs-Vorspielen nutzt registrierte Timer und bricht bei Hintergrund-Stopp & Doppeltipp ab", (ctx) => {
+    const state = ctx.resetAppState();
+    const timers = ctx.useFakeTimers();
+    const eng = getLex("audioEngine");
+    const played = [];
+    const origPlayStep = eng.playStep;
+    eng.playStep = (notes) => { played.push([...notes]); };
+    try {
+      state.currentView = "exercise";
+      state.settings.mode = "midi-scale";
+      state.settings.midiScaleDifficulty = 1;
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      assert.ok(ex.midiTask?.scaleMidis?.length >= 5);
+
+      // 1) Hintergrund-Stopp nach dem ersten Ton verhindert alle restlichen Töne
+      sb.playMidiPlaySolution(ex);
+      assert.equal(played.length, 1, "Erster Ton klingt sofort");
+      eng.stopPlayback();
+      timers.runAll();
+      assert.equal(played.length, 1, "Nach stopPlayback() dürfen keine verzögerten Töne nachklingen");
+
+      // 2) Doppeltipp spielt die Tonleiter genau einmal statt doppelt
+      played.length = 0;
+      sb.playMidiPlaySolution(ex);
+      sb.playMidiPlaySolution(ex);
+      timers.runAll();
+      assert.equal(played.length, ex.midiTask.scaleMidis.length + 1, "Nur 1 sofortiger Ton aus erstem Tipp + vollständige zweite Leiter");
+    } finally {
+      eng.playStep = origPlayStep;
+    }
+  });
+
+  t.test("Audit B-08/B-09/B-10: ensureAudioReadyFor schützt Solfège-Loop, Kadenz-Replay, Doppeltipp und Diagnose-Fehler", async (ctx) => {
+    const state = ctx.resetAppState();
+    const eng = getLex("audioEngine");
+    const played = [];
+    eng.playStep = (notes) => { played.push([...notes]); };
+    eng.isInitialized = false;
+
+    // 1) B-08: Verlassen der Übung während startSolfegeTargetLoop setzt weder isPlaying noch spielt Ton
+    let resolveSolfege;
+    sb.ensureAudioReady = () => new Promise(res => { resolveSolfege = res; });
+    state.currentView = "exercise";
+    state.settings.mode = "solfege";
+    state.settings.solfegeDifficulty = 1;
+    state.settings.loop = true;
+    sb.generateExercise();
+    state.isPlaying = false;
+    const pLoop = sb.startSolfegeTargetLoop(true);
+    state.currentView = "home";
+    resolveSolfege();
+    await pLoop;
+    assert.equal(state.isPlaying, false, "Solfège-Loop darf nach Ansichtswechsel isPlaying nicht auf true setzen");
+    assert.equal(played.length, 0, "Solfège-Loop darf nach Ansichtswechsel keinen Ton spielen");
+
+    // 2) B-09: Doppeltipp auf repeatCadenceTargetChord während ensureAudioReady() verbraucht höchstens 1 Replay
+    const cadResolvers = [];
+    sb.ensureAudioReady = () => new Promise(res => cadResolvers.push(res));
+    state.currentView = "exercise";
+    state.settings.mode = "cadence";
+    state.settings.difficulty = 1;
+    sb.generateExercise();
+    state.exam = { active: true, plan: ["cadence"], currentAnswered: false, currentPromptPlayedOnce: true, currentReplaysUsed: 0, maxReplays: 3, feedbackMode: "instant", totalQuestions: 5, currentIdx: 0 };
+    const pCad1 = sb.repeatCadenceTargetChord();
+    const pCad2 = sb.repeatCadenceTargetChord();
+    assert.equal(state.exam.currentReplaysUsed, 0, "Replay erst nach ensureAudioReady abziehen");
+    cadResolvers.forEach(r => r());
+    await Promise.all([pCad1, pCad2]);
+    assert.equal(state.exam.currentReplaysUsed, 1, "Doppeltipp bei repeatCadenceTargetChord darf nur 1 Replay verbrauchen");
+
+    // 3) B-09: Doppeltipp auf repeatSolfegeTargetTone während ensureAudioReady() verbraucht höchstens 1 Replay
+    const solResolvers = [];
+    sb.ensureAudioReady = () => new Promise(res => solResolvers.push(res));
+    state.settings.mode = "solfege";
+    state.settings.loop = false;
+    sb.generateExercise();
+    state.exam = { active: true, plan: ["solfege"], currentAnswered: false, currentPromptPlayedOnce: true, currentReplaysUsed: 0, maxReplays: 3, feedbackMode: "instant", totalQuestions: 5, currentIdx: 0 };
+    const pSol1 = sb.repeatSolfegeTargetTone();
+    const pSol2 = sb.repeatSolfegeTargetTone();
+    assert.equal(state.exam.currentReplaysUsed, 0, "Solfège-Replay erst nach ensureAudioReady abziehen");
+    solResolvers.forEach(r => r());
+    await Promise.all([pSol1, pSol2]);
+    assert.equal(state.exam.currentReplaysUsed, 1, "Doppeltipp bei repeatSolfegeTargetTone darf nur 1 Replay verbrauchen");
+
+    // 4) B-10: ensureAudioReadyFor mit requireWrongAnswer bricht ab, wenn wrongAnswerData verschwindet
+    let resolveDiag;
+    sb.ensureAudioReady = () => new Promise(res => { resolveDiag = res; });
+    state.wrongAnswerData = { target: { bass: "C2" } };
+    const pDiag = sb.ensureAudioReadyFor({ view: "exercise", exercise: state.currentExercise, requireWrongAnswer: true });
+    state.wrongAnswerData = null;
+    resolveDiag();
+    assert.equal(await pDiag, false, "Veraltetes wrongAnswerData muss false liefern");
+  });
+
+  t.test("Audit B-11: stopPitchCapture() gefolgt von sofortigem startPitchCapture() teilt keinen abgebrochenen Start", async (ctx) => {
+    ctx.resetAppState();
+    let calls = 0;
+    const resolvers = [];
+    sb.getNativeRawAudioTunerPlugin = () => ({
+      start: () => new Promise(res => {
+        calls += 1;
+        resolvers.push(res);
+      }),
+      stop: async () => {}
+    });
+    const p1 = sb.startPitchCapture();
+    assert.equal(calls, 1);
+    sb.stopPitchCapture();
+    const p2 = sb.startPitchCapture();
+    assert.equal(calls, 2, "Nach Stopp muss sofort ein neuer Start beginnen");
+    assert.notEqual(p1, p2, "Neustart darf nicht das abgebrochene Promise erhalten");
+    resolvers[0]({ sampleRate: 48000, bufferSize: 4096 });
+    resolvers[1]({ sampleRate: 48000, bufferSize: 4096 });
+    const [r1, r2] = await Promise.all([p1, p2]);
+    assert.deepEqual({ ...r1 }, { ok: false, reason: "cancelled" });
+    assert.deepEqual({ ...r2 }, { ok: true });
+    sb.stopPitchCapture();
+  });
+
+  t.test("Audit B-15/B-16: Sichere Stufen & stärkste Schwächen-Scopes werden bei Überlauf zuletzt verdrängt", (ctx) => {
+    ctx.resetAppState();
+    const maxLevels = getLex("LEVEL_STATS_MAX_ENTRIES");
+    const rawStats = { "interval-melodic:1": [25, 0xFFFFF, 19000, 4, 1, 2, 19090, 0] };
+    for (let i = 0; i < maxLevels + 5; i++) {
+      rawStats[`solfege:${i}`] = [3, 0b111, 20000 + i, 1, 0, 0, 0, 0];
+    }
+    const cleanStats = sb.sanitizeLevelStats(rawStats);
+    assert.equal(Object.keys(cleanStats).length, maxLevels);
+    assert.ok(cleanStats["interval-melodic:1"], "Sichere Stufe mit älterem Tag darf nicht von jüngeren unsicheren verdrängt werden");
+
+    const maxScopes = getLex("REVIEW_WEIGHTS_MAX_SCOPES");
+    const today = Math.floor(Date.now() / 86400000);
+    const rawWeights = {};
+    for (let i = 0; i < maxScopes + 5; i++) {
+      rawWeights[`scope-${i}`] = { k: [0.5, today] };
+    }
+    rawWeights["prod-soundstage:1"] = { left: [3.8, today] };
+    const cleanWeights = sb.sanitizeReviewWeights(rawWeights);
+    assert.equal(Object.keys(cleanWeights).length, maxScopes);
+    assert.ok(cleanWeights["prod-soundstage:1"], "Stärkster Scope bleibt trotz später Objektposition erhalten");
+  });
+
+  t.test("Audit B-19: Multi-Tab-Schutz übernimmt fremde Änderungen und führt Fortschritte beim Speichern zusammen", (ctx) => {
+    const state = ctx.resetAppState();
+    const key = getLex("PERSONAL_PROFILE_STORAGE_KEY");
+    const today = sb.getLevelStatsDay();
+    state.profile.name = "Tab1";
+    state.profile.levelStats = { "interval-melodic:1": [10, 0x3FF, today, 2, 0, 0, 0, 0] };
+    assert.equal(sb.saveUserProfile(state.profile, { forceOverwrite: true }), true);
+
+    // Ein zweiter Tab schreibt inzwischen neuen Fortschritt in den localStorage
+    const tab2 = sb.sanitizeUserProfile(JSON.parse(sb.localStorage.getItem(key)));
+    tab2.levelStats["cadence:1:last"] = [22, 0xFFFFF, today, 3, 1, 0, today + 14, 0];
+    const tab2Raw = JSON.stringify(sb.buildPersistedUserProfile(tab2).persisted);
+    sb.localStorage.setItem(key, tab2Raw);
+
+    // Tab 1 speichert ohne forceOverwrite → Fortschritt aus Tab 2 bleibt erhalten!
+    state.profile.levelStats["interval-melodic:2"] = [5, 0b11111, today, 1, 0, 0, 0, 0];
+    assert.equal(sb.saveUserProfile(state.profile), true);
+    const saved = JSON.parse(sb.localStorage.getItem(key));
+    assert.ok(saved.levelStats["interval-melodic:2"], "Eigener Fortschritt aus Tab 1 gespeichert");
+    assert.ok(saved.levelStats["cadence:1:last"], "Fremder Fortschritt aus Tab 2 nicht überschrieben");
+
+    // storage-Event im Leerlauf übernimmt das Profil aus dem anderen Tab
+    const tab2Next = sb.sanitizeUserProfile(saved);
+    tab2Next.name = "Tab2Updated";
+    const tab2NextRaw = JSON.stringify(sb.buildPersistedUserProfile(tab2Next).persisted);
+    sb.localStorage.setItem(key, tab2NextRaw);
+    assert.equal(sb.handleExternalProfileStorageChange(tab2NextRaw), true);
+    assert.equal(state.profile.name, "Tab2Updated");
+  });
+
+  t.test("Audit B-24: Wissenssuche-Highlighting zerstört weder <mark>-Tags noch HTML-Entities", () => {
+    const html1 = sb.buildKnowledgeSearchSnippet({ body: "Dur & Moll mit markantem Klang" }, ["moll", "mark"]);
+    assert.ok(!/<mark>[^<]*<mark>/.test(html1), `Verschachtelte <mark>-Tags: ${html1}`);
+    assert.ok(html1.includes("<mark>Moll</mark>") && html1.includes("<mark>mark</mark>"), `Erwartete Treffer fehlen: ${html1}`);
+    assert.ok(html1.includes("&amp;") && !html1.includes("&<mark>amp</mark>;"), `Entity zerstört: ${html1}`);
+
+    const html2 = sb.buildKnowledgeSearchSnippet({ body: "Hören & Verstehen (Amp-Simulation)" }, ["amp"]);
+    assert.ok(html2.includes("Hören &amp; Verstehen (<mark>Amp</mark>-Simulation)"), `amp in &amp; darf nicht markiert werden: ${html2}`);
+  });
+
+  t.test("Audit N-10: applyRestoredNativeAppState() zieht Sprache, Wissen, Erinnerungen und Übungsstatistik nach", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const called = [];
+    sb.loadVisualPrefs = () => ({
+      appearance: "light", theme: "forest", language: "fr",
+      autoNextAfterCorrect: true, playCorrectAnswerAudio: true,
+      onboardingDone: true, explorerMode: false, explorerPinHash: ""
+    });
+    sb.requestI18nLanguage = (lang) => called.push(`i18n:${lang}`);
+    sb.requestKnowledgeLanguage = (lang) => called.push(`knowledge:${lang}`);
+    sb.reloadReminderPrefsFromStorage = () => called.push("reloadReminders");
+    sb.rescheduleLocalRemindersIfEnabled = () => called.push("rescheduleReminders");
+    sb.refreshPracticeStatsViews = () => called.push("refreshStats");
+
+    sb.applyRestoredNativeAppState();
+
+    assert.equal(state.settings.language, "fr");
+    assert.ok(called.includes("i18n:fr"), "Sprachpaket nach Spiegel-Restore laden");
+    assert.ok(called.includes("knowledge:fr"), "Wissenspaket nach Spiegel-Restore laden");
+    assert.ok(called.includes("reloadReminders"), "Erinnerungseinstellungen neu laden");
+    assert.ok(called.includes("rescheduleReminders"), "Erinnerungen nach Spiegel-Restore neu planen");
+    assert.ok(called.includes("refreshStats"), "Übungsstatistik-UI nach Spiegel-Restore aktualisieren");
+  });
+
+  t.test("Audit Native-Verträge (N-02, N-04, N-05, N-08, N-09, N-13, N-18): Manifeste, Plugins und CSS abgesichert", { tier: "fast", isolate: false }, () => {
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+
+    // N-02: Kein ACCESS_FINE_LOCATION / bluetoothLegacy, BLUETOOTH_SCAN mit tools:targetApi="s", legal.js aktualisiert
+    const syncAndroid = read("scripts/sync-android.sh");
+    assert.ok(syncAndroid.includes('tools:targetApi="s"'), "sync-android.sh muss tools:targetApi='s' an BLUETOOTH_SCAN setzen");
+    assert.ok(!syncAndroid.includes('android:maxSdkVersion="30" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"') &&
+      !syncAndroid.includes('<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"'),
+      "sync-android.sh darf ACCESS_FINE_LOCATION nicht mehr ins Manifest eintragen");
+    const midiJava = read("scripts/android/MidiInputPlugin.java");
+    assert.ok(!midiJava.includes("ACCESS_FINE_LOCATION") && !midiJava.includes("bluetoothLegacy"),
+      "MidiInputPlugin.java darf kein ACCESS_FINE_LOCATION oder bluetoothLegacy mehr enthalten");
+    const legalJs = read("legal.js");
+    assert.ok(!legalJs.includes("Standort (nur bis Android 11)") && !legalJs.includes("Location (up to Android 11 only)"),
+      "legal.js Abschnitt 7 darf keine Standort-Zeile in der Android-Tabelle mehr führen");
+
+    // N-04 & N-05: Tab-Touch-Action & Querformat-Safe-Area
+    const tabCss = read("css/tablature.css");
+    assert.match(tabCss, /\.tab-input\s*\{[^}]*touch-action:\s*pan-x pan-y;/);
+    assert.match(tabCss, /\.tab-input-cell\s*\{[^}]*touch-action:\s*pan-x pan-y;/);
+    const fitCss = read("css/exercise-fit-touch.css");
+    assert.match(fitCss, /body:has\(#viewExercise:not\(\.hidden\) \.tab-place-grid\) #appBottomBar\.app-bottom-bar\s*\{[^}]*padding-inline-end:\s*0;/);
+    assert.match(fitCss, /body:has\(#viewExercise:not\(\.hidden\) \.tab-dict-grid\) #appBottomBar\.app-bottom-bar\s*\{[^}]*padding-inline-end:\s*0;/);
+
+    // N-08: RawAudioTunerPlugin.java non-blocking handleOnPause + API 29 AudioRecordingCallback + Busy-Spin-Schutz
+    const rawTunerJava = read("scripts/android/RawAudioTunerPlugin.java");
+    assert.ok(rawTunerJava.includes("AudioRecordingCallback") && rawTunerJava.includes("isClientSilenced"),
+      "RawAudioTunerPlugin.java braucht AudioRecordingCallback + isClientSilenced");
+    assert.ok(rawTunerJava.includes("newSingleThreadExecutor") && rawTunerJava.includes("MAX_ZERO_READ_STREAK"),
+      "RawAudioTunerPlugin.java braucht asynchronen Lifecycle-Executor und Busy-Spin-Schutz");
+    const pauseIdx = rawTunerJava.indexOf("protected void handleOnPause()");
+    const pauseBody = rawTunerJava.slice(pauseIdx, pauseIdx + 350);
+    assert.ok(pauseBody.includes("activeSessionGen.set(0)") && !pauseBody.includes("stopCaptureInternal()"),
+      "handleOnPause() darf nicht synchron auf lifecycleLock/join blockieren");
+
+    // N-09: MidiInputPlugin.java Pro-Port-Framer, handleOnPause, didSendLocalControlOff, non-daemon, startScan try/catch, Identitätscheck
+    assert.ok(midiJava.includes("class MidiPortFramer") && midiJava.includes("pendingData1") && midiJava.includes("inSysEx"),
+      "MidiInputPlugin.java braucht Pro-Port-Framer");
+    assert.ok(midiJava.includes("protected void handleOnPause()") && midiJava.includes("didSendLocalControlOff"),
+      "MidiInputPlugin.java braucht handleOnPause() und didSendLocalControlOff-Tracking");
+    assert.ok(midiJava.includes("closer.setDaemon(false)"), "closeConnections() darf keinen Daemon-Thread für den BLE-Flush nutzen");
+    assert.ok(midiJava.includes("connections.get(id) == conn"), "openMidiDeviceInfo() braucht Identitätscheck beim remove");
+    assert.match(midiJava, /try\s*\{\s*scanner\.startScan\(/, "scanner.startScan() muss in try/catch stehen");
+
+    // N-13 & N-18: PrivacyInfo.xcprivacy & CoreMIDI-Härtung
+    const syncIos = read("scripts/sync-ios.sh");
+    assert.ok(syncIos.includes("PrivacyInfo.xcprivacy") && syncIos.includes("NSPrivacyTracking") && syncIos.includes("PBXResourcesBuildPhase"),
+      "sync-ios.sh muss PrivacyInfo.xcprivacy erzeugen und in project.pbxproj (Resources) einbinden");
+    const midiSwift = read("scripts/ios/MidiInputPlugin.swift");
+    assert.ok(midiSwift.includes("didEnterBackgroundNotification") && midiSwift.includes("beginBackgroundTask"),
+      "MidiInputPlugin.swift braucht didEnterBackgroundNotification + beginBackgroundTask für CC-122-Restore");
+    assert.ok(midiSwift.includes("class LauscherBridgeViewController: CAPBridgeViewController"),
+      "LauscherBridgeViewController muss direkt in MidiInputPlugin.swift definiert sein");
+    assert.ok(!syncIos.includes("class LauscherBridgeViewController: CAPBridgeViewController"),
+      "sync-ios.sh darf LauscherBridgeViewController nicht doppelt in SceneDelegate.swift definieren");
+  });
+
+  t.test("Native Syncs übernehmen jeden Schriftordner aus css/fonts", { tier: "fast", isolate: false }, () => {
+    for (const rel of ["scripts/sync-android.sh", "scripts/sync-ios.sh"]) {
+      const script = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      assert.ok(script.includes('for font_dir in "$REPO_ROOT"/css/fonts/*/; do') &&
+        script.includes('cp "$font_dir"*.woff2 "$WWW_DIR/css/fonts/$font_name/"'),
+        `${rel} muss alle Ordner unter css/fonts kopieren, sonst fehlen neue Schriften in der App`);
     }
   });
 

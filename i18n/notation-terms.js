@@ -1,5 +1,5 @@
 /**
- * Lauscher • Ko-lokalisierte Texte für Notationsbegriffe, Symbole & Ablaufzeichen (alle 10 Sprachen)
+ * Lauscher • Ko-lokalisierte Texte für Notationsbegriffe, Symbole & Ablaufzeichen (alle 12 Sprachen)
  * Speist sowohl den Übungsmodus „Symbole & Spielanweisungen“ als auch das Wissensmodul.
  */
 
@@ -12,11 +12,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Aussi doux que possible",
       es: "Lo más suave posible",
       it: "Il più piano possibile",
+      nl: "Zo zacht mogelijk",
+      no: "Så svakt som mulig",
       pl: "Jak najciszej",
       uk: "Якомога тихіше",
       ur: "جتنا ممکن ہو مدھم",
       tr: "Mümkün olduğunca hafif",
-      ar: "أخفت ما يمكن"
+      ar: "أخفت ما يمكن",
+      sv: "Så svagt som möjligt",
+      el: "Όσο πιο σιγά γίνεται"
     },
     desc: {
       de: "Pianississimo: die extremste Leise-Stufe – gerade noch hörbar, schwebend und zart.",
@@ -24,11 +28,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Pianississimo : la nuance la plus faible, à la limite de l’audible.",
       es: "Pianississimo: el matiz más suave, apenas audible y sumamente delicado.",
       it: "Pianississimo: la dinamica più tenue, quasi un sussurro appena udibile.",
+      nl: "Pianississimo: de zachtste standaarddynamiek – nauwelijks hoorbaar, breekbaar en verstild.",
+      no: "Pianississimo: den svakeste standarddynamikken – knapt hørbar, skjør og hviskende.",
       pl: "Pianississimo: najcichsza z typowych dynamik — na granicy słyszalności.",
       uk: "Піанісисимо: найтихіший відтінок, на межі чутності, немов шепіт.",
       ur: "پیانی سی سیمو: سب سے ہلکی آواز، بمشکل سنائی دینے والی سرگوشی کی طرح۔",
       tr: "Pianississimo: en hafif gürlük derecesi — neredeyse fısıltı gibi, zarif ve güçlükle duyulacak kadar yumuşak.",
-      ar: "بيانيسيسيمو (Pianississimo): أخفت درجة شدة قياسية — تكاد تُسمع، هشّة وهامسة."
+      ar: "بيانيسيسيمو (Pianississimo): أخفت درجة شدة قياسية — تكاد تُسمع، هشّة وهامسة.",
+      sv: "Pianississimo: den svagaste vanliga nyansen – knappt hörbar, skör och hemlighetsfull.",
+      el: "Pianississimo: η πιο σιγανή συνηθισμένη δυναμική, μόλις που ακούγεται, εύθραυστη και ψιθυριστή."
     },
     tip: {
       de: "Drei p = dreifach leise (noch unter pp).",
@@ -36,11 +44,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Trois p = encore plus doux que pp.",
       es: "Tres p = aún más suave que pp.",
       it: "Tre p = ancora più lieve di pp.",
+      nl: "Drie p’s = drievoudig zacht (nog zachter dan pp).",
+      no: "Tre p-er = trippelt svakt (enda svakere enn pp).",
       pl: "Trzy p = jeszcze ciszej niż pp.",
       uk: "Три p = ще тихіше, ніж pp.",
       ur: "تین p یعنی pp سے بھی زیادہ مدھم۔",
       tr: "Üç p = üç kat hafif (pp'den bile daha kısık).",
-      ar: "ثلاثة أحرف p تعني خافت ثلاث مرات (أخفت حتى من pp)."
+      ar: "ثلاثة أحرف p تعني خافت ثلاث مرات (أخفت حتى من pp).",
+      sv: "Tre p = trefalt svagt (ännu svagare än pp).",
+      el: "Τρία p = τριπλά σιγά (ακόμη πιο σιγά από pp)."
     }
   },
   "pp": {
@@ -50,11 +62,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Très doux",
       es: "Muy suave",
       it: "Molto piano",
+      nl: "Heel zacht",
+      no: "Svært svakt",
       pl: "Bardzo cicho",
       uk: "Дуже тихо",
       ur: "بہت مدھم",
       tr: "Çok hafif",
-      ar: "خافت جداً"
+      ar: "خافت جداً",
+      sv: "Mycket svagt",
+      el: "Πολύ σιγά"
     },
     desc: {
       de: "Pianissimo: deutlich leiser als piano – ideal für zarte, intime oder geheimnisvolle Stellen.",
@@ -62,11 +78,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Pianissimo : nettement plus doux que piano, pour les passages intimes ou feutrés.",
       es: "Pianissimo: claramente más suave que piano, ideal para pasajes íntimos.",
       it: "Pianissimo: sensibilmente più debole del piano, per momenti intimi e delicati.",
+      nl: "Pianissimo: duidelijk zachter dan piano – ideaal voor tedere, intieme of geheimzinnige passages.",
+      no: "Pianissimo: tydelig svakere enn piano – brukt i intime, sarte eller dempede partier.",
       pl: "Pianissimo: wyraźnie ciszej niż piano — do delikatnych, kameralnych fragmentów.",
       uk: "Піанісимо: помітно тихіше за piano — для ніжних і камерних епізодів.",
       ur: "پیانی سیمو: پیانو سے نمایاں طور پر زیادہ مدھم، نازک حصوں کے لیے۔",
       tr: "Pianissimo: piano'dan belirgin biçimde daha hafif — narin, içten veya gizemli bölümler için idealdir.",
-      ar: "بيانيسيمو (Pianissimo): أخفت بوضوح من piano — مثالي للمقاطع الرقيقة والحميمة أو الغامضة."
+      ar: "بيانيسيمو (Pianissimo): أخفت بوضوح من piano — مثالي للمقاطع الرقيقة والحميمة أو الغامضة.",
+      sv: "Pianissimo: tydligt svagare än piano – för intima, sköra eller viskande avsnitt.",
+      el: "Pianissimo: αισθητά πιο σιγά από το piano, για τρυφερά, εσωτερικά ή ψιθυριστά σημεία."
     },
     tip: {
       de: "Italienische Steigerung auf -issimo = „sehr“.",
@@ -74,11 +94,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Le suffixe italien -issimo signifie « très ».",
       es: "El sufijo italiano -issimo significa «muy».",
       it: "Il suffisso -issimo indica il grado superlativo.",
+      nl: "De Italiaanse uitgang -issimo betekent “zeer”.",
+      no: "Den italienske endelsen -issimo betyr «svært».",
       pl: "Włoska końcówka -issimo oznacza „bardzo”.",
       uk: "Італійський суфікс -issimo означає «дуже».",
       ur: "اطالوی لاحقہ -issimo کا مطلب ہے ’بہت‘۔",
       tr: "İtalyancadaki -issimo eki «çok» anlamına gelir.",
-      ar: "اللاحقة الإيطالية -issimo تعني «جداً»."
+      ar: "اللاحقة الإيطالية -issimo تعني «جداً».",
+      sv: "Den italienska ändelsen -issimo betyder ”mycket”.",
+      el: "Η ιταλική κατάληξη -issimo σημαίνει «πολύ»."
     }
   },
   "p": {
@@ -88,11 +112,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Doux / faible",
       es: "Suave / bajo",
       it: "Piano / debole",
+      nl: "Zacht / stil",
+      no: "Svakt / stille",
       pl: "Cicho",
       uk: "Тихо",
       ur: "مدھم",
       tr: "Hafif / kısık",
-      ar: "خافت / هادئ"
+      ar: "خافت / هادئ",
+      sv: "Svagt",
+      el: "Σιγά"
     },
     desc: {
       de: "Piano: ruhig und zurückhaltend, aber klar geformt – die wichtigste Leise-Grundstufe.",
@@ -100,11 +128,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Piano : calme et retenu tout en restant clair — la nuance douce de référence.",
       es: "Piano: tranquilo y contenido pero claro — el matiz suave fundamental.",
       it: "Piano: contenuto e raccolto ma sempre definito — la base delle dinamiche leggere.",
+      nl: "Piano: rustig en ingehouden, maar toch helder en gedefinieerd – de belangrijkste zachte basisdynamiek.",
+      no: "Piano: mykt og tilbakeholdent, men fortsatt klart og fokusert – den grunnleggende svake styrkegraden.",
       pl: "Piano: spokojnie i powściągliwie, lecz wyraźnie — podstawowa dynamika cicha.",
       uk: "Піано: спокійно й стримано, але чітко — базовий тихий рівень.",
       ur: "پیانو: پرسکون اور ہلکی مگر واضح آواز — بنیادی مدھم درجہ۔",
       tr: "Piano: sakin ve ölçülü ama yine de net ve belirgin — temel hafif gürlük derecesi.",
-      ar: "بيانو (Piano): هادئ ومتحفظ لكنه واضح ومحدّد — درجة الخفوت الأساسية."
+      ar: "بيانو (Piano): هادئ ومتحفظ لكنه واضح ومحدّد — درجة الخفوت الأساسية.",
+      sv: "Piano: mjukt och återhållet men ändå klart och samlat – grundnyansen för svagt.",
+      el: "Piano: απαλό και συγκρατημένο, αλλά καθαρό και συγκεντρωμένο. Η βασική σιγανή δυναμική."
     },
     tip: {
       de: "Daher stammt auch das Wort „Pianoforte“ (Klavier = leise und laut).",
@@ -112,11 +144,15 @@ const NOTATION_TERMS_I18N = {
       fr: "C’est l’origine du mot « pianoforte » (doux et fort).",
       es: "De aquí viene «pianoforte» (suave y fuerte).",
       it: "Da qui nasce il nome «pianoforte» (piano e forte).",
+      nl: "Hier komt ook het woord “pianoforte” vandaan (piano = zacht en luid).",
+      no: "Det er her «pianoforte» (piano = svakt og sterkt) har navnet sitt fra.",
       pl: "Stąd pochodzi nazwa „pianoforte” (cicho i głośno).",
       uk: "Звідси походить назва «фортепіано» (голосно й тихо).",
       ur: "لفظ ’پیانو فورٹے‘ (مدھم اور بلند) یہیں سے آیا ہے۔",
       tr: "«Pianoforte» (piyano = hem hafif hem güçlü) adı da buradan gelir.",
-      ar: "من هنا جاء اسم آلة «بيانوفورتي» (البيانو = خافت وقوي)."
+      ar: "من هنا جاء اسم آلة «بيانوفورتي» (البيانو = خافت وقوي).",
+      sv: "Härifrån kommer namnet ”pianoforte” (piano = svagt, forte = starkt).",
+      el: "Από εδώ πήρε το όνομά του το «pianoforte» (πιάνο = σιγά και δυνατά)."
     }
   },
   "mp": {
@@ -126,11 +162,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Moyennement doux",
       es: "Medio suave",
       it: "Mezzo piano",
+      nl: "Matig zacht",
+      no: "Middels svakt",
       pl: "Dość cicho",
       uk: "Помірно тихо",
       ur: "درمیانہ مدھم",
       tr: "Orta hafif",
-      ar: "خافت باعتدال"
+      ar: "خافت باعتدال",
+      sv: "Halvsvagt",
+      el: "Μέτρια σιγά"
     },
     desc: {
       de: "Mezzopiano: etwas lauter als piano, aber noch sanft – typisch für ruhige Begleitungen.",
@@ -138,11 +178,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Mezzo piano : un peu plus présent que piano, tout en restant doux.",
       es: "Mezzo piano: algo más presente que piano, aún suave — común en acompañamientos.",
       it: "Mezzo piano: leggermente più pieno del piano, ma sempre morbido.",
+      nl: "Mezzopiano: iets luider dan piano, maar nog steeds zacht – typisch voor rustige begeleidingen.",
+      no: "Mezzo piano: litt sterkere enn piano, fortsatt mykt – vanlig i rolige akkompagnementer.",
       pl: "Mezzo piano: nieco głośniej niż piano, wciąż miękko — częste w akompaniamencie.",
       uk: "Мецо-піано: трохи голосніше за piano, але все ще м’яко — часто в акомпанементі.",
       ur: "میزو پیانو: پیانو سے ذرا بلند مگر پھر بھی نرم، پُرسکون ساتھ کے لیے۔",
       tr: "Mezzopiano: piano'dan biraz daha gür, yine de yumuşak — sakin eşlikler için sık kullanılır.",
-      ar: "ميتزو بيانو (Mezzopiano): أعلى قليلاً من piano لكنه لا يزال ناعماً — شائع في المرافقات الهادئة."
+      ar: "ميتزو بيانو (Mezzopiano): أعلى قليلاً من piano لكنه لا يزال ناعماً — شائع في المرافقات الهادئة.",
+      sv: "Mezzo piano: lite starkare än piano men fortfarande mjukt – vanligt i lugna ackompanjemang.",
+      el: "Mezzo piano: λίγο πιο δυνατά από το piano, αλλά ακόμη απαλά. Συνηθισμένο σε ήρεμες συνοδείες."
     },
     tip: {
       de: "Mezzo = halb / mittel; mp liegt direkt unter mf.",
@@ -150,11 +194,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Mezzo = moyen ; mp se place juste sous mf.",
       es: "Mezzo = medio; mp está justo por debajo de mf.",
       it: "Mezzo = moderato; mp sta subito sotto mf.",
+      nl: "Mezzo = half / gemiddeld; mp ligt net onder mf.",
+      no: "Mezzo = halvt/middels; mp ligger rett under mf.",
       pl: "Mezzo = średnio; mp leży tuż pod mf.",
       uk: "Mezzo = помірно; mp розташоване одразу під mf.",
       ur: "میزو کا مطلب درمیانہ ہے؛ mp بالکل mf سے نیچے ہوتا ہے۔",
       tr: "Mezzo = yarım / orta; mp, mf'nin hemen altındadır.",
-      ar: "كلمة Mezzo تعني نصف/متوسط؛ وتقع mp مباشرة تحت mf."
+      ar: "كلمة Mezzo تعني نصف/متوسط؛ وتقع mp مباشرة تحت mf.",
+      sv: "Mezzo = halv/medel; mp ligger strax under mf.",
+      el: "Mezzo = μισό/μέτριο· το mp βρίσκεται ακριβώς κάτω από το mf."
     }
   },
   "mf": {
@@ -164,11 +212,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Moyennement fort",
       es: "Medio fuerte",
       it: "Mezzo forte",
+      nl: "Matig luid",
+      no: "Middels sterkt",
       pl: "Dość głośno",
       uk: "Помірно голосно",
       ur: "درمیانہ بلند",
       tr: "Orta güçlü",
-      ar: "قوي باعتدال"
+      ar: "قوي باعتدال",
+      sv: "Halvstarkt",
+      el: "Μέτρια δυνατά"
     },
     desc: {
       de: "Mezzoforte: natürliche, gut tragende Grundlautstärke – oft der neutrale Ausgangspunkt.",
@@ -176,11 +228,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Mezzo forte : volume naturel et bien timbré, souvent le niveau d’équilibre.",
       es: "Mezzo forte: volumen natural y pleno, a menudo el punto de equilibrio.",
       it: "Mezzo forte: sonorità naturale e presente, spesso il livello di partenza.",
+      nl: "Mezzoforte: natuurlijk, goed dragend basisvolume – vaak het evenwichtige uitgangspunt.",
+      no: "Mezzo forte: naturlig, fyldig talestyrke – ofte det balanserte utgangsnivået.",
       pl: "Mezzo forte: naturalna, nośna głośność — częsty punkt wyjścia.",
       uk: "Мецо-форте: природна, виразна гучність — часто базова середина.",
       ur: "میزو فورٹے: قدرتی اور متوازن بلند آواز، اکثر عام درمیانی سطح۔",
       tr: "Mezzoforte: doğal, rahat duyulan temel ses düzeyi — genellikle dengeli başlangıç noktasıdır.",
-      ar: "ميتزو فورتي (Mezzoforte): شدة طبيعية ممتلئة ومسموعة جيداً — غالباً ما تكون نقطة البداية المتوازنة."
+      ar: "ميتزو فورتي (Mezzoforte): شدة طبيعية ممتلئة ومسموعة جيداً — غالباً ما تكون نقطة البداية المتوازنة.",
+      sv: "Mezzo forte: naturlig, fyllig samtalsstyrka – ofta den balanserade utgångsnivån.",
+      el: "Mezzo forte: φυσική, γεμάτη ένταση ομιλίας, συχνά το ισορροπημένο βασικό επίπεδο."
     },
     tip: {
       de: "Kräftiger als mp, aber mit Luft nach oben für echtes f.",
@@ -188,11 +244,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Plus plein que mp, en gardant de la réserve pour le vrai f.",
       es: "Más lleno que mp, dejando margen para un verdadero f.",
       it: "Più pieno di mp, ma con margine verso il vero f.",
+      nl: "Krachtiger dan mp, maar nog met ruimte omhoog voor echt f.",
+      no: "Fyldigere enn mp, men gir fortsatt rom opp til ekte f.",
       pl: "Pełniej niż mp, ale z zapasem mocy na prawdziwe f.",
       uk: "Насиченіше за mp, але із запасом для справжнього f.",
       ur: "mp سے زیادہ بھرپور، مگر اصل f کے لیے گنجائش باقی رکھتا ہے۔",
       tr: "mp'den daha dolgun, ama gerçek bir f için hâlâ pay bırakır.",
-      ar: "أقوى من mp، مع إبقاء مجال مفتوح للوصول إلى f الحقيقية."
+      ar: "أقوى من mp، مع إبقاء مجال مفتوح للوصول إلى f الحقيقية.",
+      sv: "Kraftigare än mp, men med utrymme kvar upp till ett riktigt f.",
+      el: "Πιο γεμάτο από το mp, αφήνει όμως χώρο για ένα πραγματικό f."
     }
   },
   "f": {
@@ -202,11 +262,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Fort",
       es: "Fuerte",
       it: "Forte",
+      nl: "Luid / krachtig",
+      no: "Sterkt / kraftig",
       pl: "Głośno",
       uk: "Голосно",
       ur: "بلند / مضبوط",
       tr: "Güçlü / gür",
-      ar: "قوي / جهير"
+      ar: "قوي / جهير",
+      sv: "Starkt / kraftigt",
+      el: "Δυνατά"
     },
     desc: {
       de: "Forte: voller, kraftvoller und tragender Ton ohne zu verkrampfen.",
@@ -214,11 +278,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Forte : son plein, puissant et projeté sans dureté.",
       es: "Fuerte: sonido lleno, enérgico y proyectado sin forzar.",
       it: "Forte: suono pieno, deciso e ricco senza irrigidirsi.",
+      nl: "Forte: volle, krachtige en dragende klank zonder te forceren.",
+      no: "Forte: fyldig, energisk og bærende klang uten å presse tonen.",
       pl: "Forte: pełny, mocny i nośny dźwięk bez forsowania.",
       uk: "Форте: повний, потужний і насичений звук без напруги.",
       ur: "فورٹے: بھرپور، جاندار اور گونج دار آواز بغیر کھنچاؤ کے۔",
       tr: "Forte: zorlamadan, dolgun, enerjik ve güçlü bir tını.",
-      ar: "فورتي (Forte): صوت ممتلئ وقوي وواضح دون تشنج أو إجهاد للنغمة."
+      ar: "فورتي (Forte): صوت ممتلئ وقوي وواضح دون تشنج أو إجهاد للنغمة.",
+      sv: "Forte: fyllig, energisk och bärande klang utan att tonen pressas.",
+      el: "Forte: γεμάτος, ενεργητικός ήχος που φτάνει μακριά χωρίς να πιέζεται."
     },
     tip: {
       de: "Forte heißt wörtlich „stark“, nicht „schrill“.",
@@ -226,11 +294,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Forte signifie littéralement « fort / solide ».",
       es: "Forte significa literalmente «fuerte», no estridente.",
       it: "Forte significa letteralmente «energico, robusto».",
+      nl: "Forte betekent letterlijk “sterk”, niet “schel”.",
+      no: "Forte betyr bokstavelig «sterkt», ikke hardt eller skarpt.",
       pl: "Forte znaczy dosłownie „mocno”, nie ostro.",
       uk: "Forte буквально означає «сильно», а не різко.",
       ur: "فورٹے کا لفظی مطلب ’مضبوط‘ ہے، کرخت نہیں۔",
       tr: "Forte kelimesi «sert/tiz» değil, «güçlü» anlamına gelir.",
-      ar: "تعني Forte حرفياً «قوي»، وليس «حاداً» أو «مزعجاً»."
+      ar: "تعني Forte حرفياً «قوي»، وليس «حاداً» أو «مزعجاً».",
+      sv: "Forte betyder ordagrant ”stark”, inte ”gäll”.",
+      el: "Forte σημαίνει κυριολεκτικά «δυνατός», όχι σκληρός."
     }
   },
   "ff": {
@@ -240,11 +312,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Très fort",
       es: "Muy fuerte",
       it: "Fortissimo",
+      nl: "Heel luid",
+      no: "Svært sterkt",
       pl: "Bardzo głośno",
       uk: "Дуже голосно",
       ur: "بہت بلند",
       tr: "Çok güçlü",
-      ar: "قوي جداً"
+      ar: "قوي جداً",
+      sv: "Mycket starkt",
+      el: "Πολύ δυνατά"
     },
     desc: {
       de: "Fortissimo: sehr kraftvoller Höhepunkt mit maximaler Fülle und Präsenz.",
@@ -252,11 +328,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Fortissimo : sommet sonore très puissant et ample.",
       es: "Fortissimo: clímax muy potente y lleno de presencia.",
       it: "Fortissimo: culmine sonoro molto intenso e maestoso.",
+      nl: "Fortissimo: een zeer krachtig hoogtepunt met maximale volheid en overtuigende aanwezigheid.",
+      no: "Fortissimo: kraftfullt høydepunkt med rik fylde og autoritet.",
       pl: "Fortissimo: bardzo potężny punkt kulminacyjny o pełnym brzmieniu.",
       uk: "Фортисимо: дуже потужна кульмінація з повним звучанням.",
       ur: "فورٹی سیمو: بھرپور قوت اور عروج کے لیے بہت بلند آواز۔",
       tr: "Fortissimo: maksimum dolgunluk ve görkemle çok güçlü bir doruk noktası.",
-      ar: "فورتيسيمو (Fortissimo): ذروة قوية جداً بأقصى امتلاء وحضور صوتي."
+      ar: "فورتيسيمو (Fortissimo): ذروة قوية جداً بأقصى امتلاء وحضور صوتي.",
+      sv: "Fortissimo: en mäktig höjdpunkt med fyllig klang och stor närvaro.",
+      el: "Fortissimo: ισχυρή κορύφωση με πλούσιο όγκο και επιβλητική παρουσία."
     },
     tip: {
       de: "Zwei f = große Steigerung über f.",
@@ -264,11 +344,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Deux f = nettement au-dessus de f.",
       es: "Dos f = un salto claro sobre f.",
       it: "Due f = un netto passo sopra f.",
+      nl: "Twee f’s = een flinke stap boven f.",
+      no: "To f-er = et tydelig steg opp fra f.",
       pl: "Dwa f = wyraźnie głośniej niż f.",
       uk: "Два f = відчутно сильніше за f.",
       ur: "دو f یعنی f سے نمایاں طور پر زیادہ بلند۔",
       tr: "İki f = f'nin üzerinde büyük bir artış.",
-      ar: "حرفا f يعنيان درجة أعلى بكثير من f."
+      ar: "حرفا f يعنيان درجة أعلى بكثير من f.",
+      sv: "Två f = en rejäl ökning från f.",
+      el: "Δύο f = ένα μεγάλο βήμα πάνω από το f."
     }
   },
   "fff": {
@@ -278,11 +362,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Aussi fort que possible",
       es: "Lo más fuerte posible",
       it: "Il più forte possibile",
+      nl: "Zo luid mogelijk",
+      no: "Så sterkt som mulig",
       pl: "Jak najgłośniej",
       uk: "Якомога голосніше",
       ur: "جتنا ممکن ہو بلند",
       tr: "Mümkün olduğunca güçlü",
-      ar: "أقوى ما يمكن"
+      ar: "أقوى ما يمكن",
+      sv: "Så starkt som möjligt",
+      el: "Όσο πιο δυνατά γίνεται"
     },
     desc: {
       de: "Fortississimo: äußerste Klanggewalt für große dramatische Gipfelpunkte.",
@@ -290,11 +378,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Fortississimo : puissance maximale réservée aux grands sommets dramatiques.",
       es: "Fortississimo: máxima potencia sonora para grandes cumbres dramáticas.",
       it: "Fortississimo: massima potenza sonora per i grandi apici drammatici.",
+      nl: "Fortississimo: uiterste klankkracht, gereserveerd voor grote dramatische hoogtepunten.",
+      no: "Fortississimo: maksimal lydkraft forbeholdt ekstreme dramatiske høydepunkter.",
       pl: "Fortississimo: skrajna siła dźwięku na największe kulminacje.",
       uk: "Фортисисимо: гранична міць звучання для найбільших кульмінацій.",
       ur: "فورٹی سی سیمو: شدید ڈرامائی عروج کے لیے انتہائی بلند آواز۔",
       tr: "Fortississimo: en dramatik doruk noktaları için ayrılan en yüksek ses gücü.",
-      ar: "فورتيسيسيمو (Fortississimo): أقصى قوة صوتية تُخصص للذروات الدرامية الكبرى."
+      ar: "فورتيسيسيمو (Fortississimo): أقصى قوة صوتية تُخصص للذروات الدرامية الكبرى.",
+      sv: "Fortississimo: maximal klangstyrka för de mest dramatiska topparna.",
+      el: "Fortississimo: η μέγιστη ηχητική δύναμη, για ακραίες δραματικές κορυφώσεις."
     },
     tip: {
       de: "Gegenpol zu ppp – wird sparsam für echte Höhepunkte eingesetzt.",
@@ -302,11 +394,15 @@ const NOTATION_TERMS_I18N = {
       fr: "L’opposé de ppp, réservé aux vrais sommets.",
       es: "Opuesto a ppp, reservado para los grandes clímax.",
       it: "L’opposto di ppp, usato solo nei grandi apici.",
+      nl: "De tegenhanger van ppp – spaarzaam gebruikt voor de allergrootste pieken.",
+      no: "Motstykket til ppp – spares til de aller største toppene.",
       pl: "Przeciwieństwo ppp — zarezerwowane na największe szczyty.",
       uk: "Протилежність ppp — бережуть для головної кульмінації.",
       ur: "ppp کی ضد — صرف بڑے عروج کے لمحوں کے لیے۔",
       tr: "ppp'nin tam karşıtıdır — yalnızca en büyük doruklarda ölçülü kullanılır.",
-      ar: "نقيض ppp — يُستخدم باقتصاد للذروات الحقيقية فقط."
+      ar: "نقيض ppp — يُستخدم باقتصاد للذروات الحقيقية فقط.",
+      sv: "Motsatsen till ppp – sparas till de största höjdpunkterna.",
+      el: "Το αντίθετο του ppp, φυλαγμένο για τις μεγαλύτερες κορυφώσεις."
     }
   },
   "cresc": {
@@ -316,11 +412,15 @@ const NOTATION_TERMS_I18N = {
       fr: "De plus en plus fort",
       es: "Cada vez más fuerte",
       it: "Sempre più forte",
+      nl: "Geleidelijk luider worden",
+      no: "Gradvis sterkere",
       pl: "Stopniowo głośniej",
       uk: "Поступово голосніше",
       ur: "آہستہ آہستہ بلند ہونا",
       tr: "Giderek güçlenerek",
-      ar: "يزداد قوةً تدريجياً"
+      ar: "يزداد قوةً تدريجياً",
+      sv: "Gradvis starkare",
+      el: "Σταδιακά πιο δυνατά"
     },
     desc: {
       de: "Crescendo (cresc. oder öffnende Gabel <): Die Lautstärke schwillt gleichmäßig an, bis zum nächsten Dynamikzeichen.",
@@ -328,11 +428,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Crescendo (cresc. ou soufflet ouvrant <) : le volume augmente progressivement.",
       es: "Crescendo (cresc. o regulador que se abre <): el volumen crece gradualmente.",
       it: "Crescendo (cresc. o forcella che si apre <): il volume aumenta in modo graduale.",
+      nl: "Crescendo (cresc. of openende vork <): het volume zwelt gelijkmatig aan tot het volgende dynamische teken.",
+      no: "Crescendo (cresc. eller åpnende gaffel <): lydstyrken øker jevnt mot neste styrkegrad.",
       pl: "Crescendo (cresc. lub widełki otwierające się <): głośność narasta stopniowo.",
       uk: "Крещендо (cresc. або вилка, що розкривається <): гучність плавно наростає.",
       ur: "کریشینڈو (cresc. یا کھلتی ہوئی علامت <): آواز بتدریج بلند ہوتی جاتی ہے۔",
       tr: "Crescendo (cresc. veya açılan çatal <): Ses düzeyi bir sonraki gürlük işaretine kadar düzenli biçimde artar.",
-      ar: "كريشندو (cresc. أو العلامة المنفرجة <): ترتفع شدة الصوت باطراد حتى علامة الشدة التالية."
+      ar: "كريشندو (cresc. أو العلامة المنفرجة <): ترتفع شدة الصوت باطراد حتى علامة الشدة التالية.",
+      sv: "Crescendo (cresc. eller en kil som öppnar sig <): styrkan ökar jämnt fram till nästa dynamiska tecken.",
+      el: "Crescendo (cresc. ή ψαλίδι που ανοίγει <): η ένταση μεγαλώνει σταθερά μέχρι την επόμενη ένδειξη δυναμικής."
     },
     tip: {
       de: "Die Gabel öffnet sich nach rechts – genau wie der Klang breiter wird.",
@@ -340,11 +444,15 @@ const NOTATION_TERMS_I18N = {
       fr: "La fourche s’ouvre vers la droite, comme le son qui s’élargit.",
       es: "La horquilla se abre a la derecha, igual que el sonido se ensancha.",
       it: "La forcella si apre a destra, proprio come il suono si amplia.",
+      nl: "De vork opent naar rechts – precies zoals de klank breder wordt.",
+      no: "Kilen åpner seg mot høyre – akkurat som lyden utvider seg.",
       pl: "Widełki rozszerzają się w prawo — tak jak narasta dźwięk.",
       uk: "Вилка розширюється праворуч — так само розширюється звук.",
       ur: "یہ نشان دائیں طرف کھلتا ہے، جیسے آواز پھیلتی ہے۔",
       tr: "Çatal sağa doğru açılır — tıpkı sesin genişlemesi gibi.",
-      ar: "تنفتح العلامة نحو اليمين تماماً كما يتسع الصوت."
+      ar: "تنفتح العلامة نحو اليمين تماماً كما يتسع الصوت.",
+      sv: "Kilen öppnar sig åt höger – precis som klangen växer.",
+      el: "Το ψαλίδι ανοίγει προς τα δεξιά, όπως ανοίγει και ο ήχος."
     }
   },
   "decresc": {
@@ -354,11 +462,15 @@ const NOTATION_TERMS_I18N = {
       fr: "De plus en plus doux",
       es: "Cada vez más suave",
       it: "Sempre più piano",
+      nl: "Geleidelijk zachter worden",
+      no: "Gradvis svakere",
       pl: "Stopniowo ciszej",
       uk: "Поступово тихіше",
       ur: "آہستہ آہستہ مدھم ہونا",
       tr: "Giderek hafifleyerek",
-      ar: "يخفت تدريجياً"
+      ar: "يخفت تدريجياً",
+      sv: "Gradvis svagare",
+      el: "Σταδιακά πιο σιγά"
     },
     desc: {
       de: "Decrescendo / Diminuendo (decresc., dim. oder schließende Gabel >): Der Klang nimmt kontrolliert an Lautstärke ab.",
@@ -366,11 +478,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Decrescendo / Diminuendo (decresc., dim. ou soufflet fermant >) : le son décroît progressivement.",
       es: "Decrescendo / Diminuendo (decresc., dim. o regulador que se cierra >): el sonido baja gradualmente.",
       it: "Decrescendo / Diminuendo (decresc., dim. o forcella che si chiude >): il suono si attenua gradualmente.",
+      nl: "Decrescendo / Diminuendo (decresc., dim. of sluitende vork >): de klank neemt beheerst in volume af.",
+      no: "Decrescendo / diminuendo (decresc., dim., eller lukkende gaffel >): lydstyrken avtar jevnt.",
       pl: "Decrescendo / Diminuendo (decresc., dim. lub widełki zamykające się >): dźwięk stopniowo cichnie.",
       uk: "Декрещендо / Дімінуендо (decresc., dim. або вилка >): звук плавно стихає.",
       ur: "ڈیکریشینڈو / ڈیمینوینڈو (dim. یا بند ہوتی علامت >): آواز بتدریج مدھم ہوتی جاتی ہے۔",
       tr: "Decrescendo / Diminuendo (decresc., dim. veya kapanan çatal >): Ses düzeyi kontrollü biçimde azalır.",
-      ar: "ديكريشندو / ديمينويندو (decresc. أو dim. أو العلامة المتقاربة >): تخفت شدة الصوت بتحكم وسلاسة."
+      ar: "ديكريشندو / ديمينويندو (decresc. أو dim. أو العلامة المتقاربة >): تخفت شدة الصوت بتحكم وسلاسة.",
+      sv: "Decrescendo / diminuendo (decresc., dim. eller en kil som sluter sig >): styrkan avtar mjukt.",
+      el: "Decrescendo / Diminuendo (decresc., dim. ή ψαλίδι που κλείνει >): η ένταση πέφτει ομαλά."
     },
     tip: {
       de: "Nicht verwechseln mit dem kleinen Akzent > über einer einzelnen Note!",
@@ -378,11 +494,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Ne pas confondre un long soufflet avec un court accent > sur une seule note !",
       es: "¡No confundir el regulador largo con el acento corto > sobre una nota!",
       it: "Non confondere la forcella lunga con il piccolo accento > su una nota!",
+      nl: "Verwar dit niet met het korte accent > boven één enkele noot!",
+      no: "Ikke forveksle en lang gaffel med en kort aksent > over én enkelt note!",
       pl: "Nie myl długich widełek z krótkim akcentem > nad jedną nutą!",
       uk: "Не плутай довгу вилку з коротким акцентом > над однією нотою!",
       ur: "اسے ایک نوٹ کے اوپر چھوٹے ایکسنٹ > سے خلط ملط نہ کریں!",
       tr: "Tek bir notanın üzerindeki küçük vurgu işareti (>) ile karıştırma!",
-      ar: "لا تخلط بينها وبين علامة النبر الصغيرة > فوق نغمة واحدة!"
+      ar: "لا تخلط بينها وبين علامة النبر الصغيرة > فوق نغمة واحدة!",
+      sv: "Förväxla inte en lång kil med en kort accent > på en enskild not!",
+      el: "Μην μπερδεύεις το μακρύ ψαλίδι με τον κοντό τονισμό > πάνω σε μία μόνο νότα!"
     }
   },
   "sfz": {
@@ -392,11 +512,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Accent soudain et fort",
       es: "Acento súbito y fuerte",
       it: "Accento improvviso e forte",
+      nl: "Plotseling sterk benadrukt",
+      no: "Plutselig kraftig aksent",
       pl: "Nagły, mocny akcent",
       uk: "Раптовий сильний акцент",
       ur: "اچانک زوردار جھٹکا",
       tr: "Ani güçlü vurgu",
-      ar: "نبر قوي مفاجئ"
+      ar: "نبر قوي مفاجئ",
+      sv: "Plötsligt starkt betonat",
+      el: "Ξαφνικός δυνατός τονισμός"
     },
     desc: {
       de: "Sforzando (sfz oder sf): Ein einzelner Ton oder Akkord bekommt einen plötzlichen, scharfen Kraftstoß.",
@@ -404,11 +528,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Sforzando (sfz ou sf) : une note ou un accord isolé reçoit une impulsion soudaine et marquée.",
       es: "Sforzando (sfz o sf): una nota o acorde recibe un golpe repentino y enérgico.",
       it: "Sforzando (sfz o sf): una singola nota o un accordo viene colpito con forza improvvisa.",
+      nl: "Sforzando (sfz of sf): één enkele noot of akkoord krijgt een plotselinge, felle krachtstoot.",
+      no: "Sforzando (sfz eller sf): én enkelt note eller akkord får et plutselig, skarpt kraftstøt.",
       pl: "Sforzando (sfz lub sf): pojedynczy dźwięk lub akord dostaje nagłe, mocne uderzenie.",
       uk: "Сфорцандо (sfz або sf): одна нота чи акорд отримує раптовий сильний поштовх.",
       ur: "اسفورزانڈو (sfz): ایک خاص نوٹ یا کورڈ پر اچانک اور تیز زور دینا۔",
       tr: "Sforzando (sfz veya sf): Tek bir nota veya akor ani ve keskin bir güç darbesi alır.",
-      ar: "سفورتساندو (sfz أو sf): تحصل نغمة واحدة أو تآلف واحد على دفعة قوة حادة ومفاجئة."
+      ar: "سفورتساندو (sfz أو sf): تحصل نغمة واحدة أو تآلف واحد على دفعة قوة حادة ومفاجئة.",
+      sv: "Sforzando (sfz eller sf): en enskild ton eller ett ackord får en plötslig, skarp kraftstöt.",
+      el: "Sforzando (sfz ή sf): μία νότα ή συγχορδία παίρνει ξαφνικά μια έντονη ώθηση."
     },
     tip: {
       de: "Wirkt nur auf den markierten Ton – danach gilt die bisherige Lautstärke weiter.",
@@ -416,11 +544,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Ne vaut que pour la note marquée, puis la nuance précédente reprend.",
       es: "Solo afecta a la nota marcada; después vuelve la dinámica previa.",
       it: "Vale solo sulla nota segnata, poi riprende la dinamica precedente.",
+      nl: "Geldt alleen voor de gemarkeerde noot – daarna gaat de vorige dynamiek weer verder.",
+      no: "Gjelder bare den merkede noten; tidligere dynamikk fortsetter rett etterpå.",
       pl: "Dotyczy tylko oznaczonego dźwięku — potem wraca poprzednia dynamika.",
       uk: "Діє лише на позначену ноту, а далі повертається попередня гучність.",
       ur: "صرف نشان زدہ نوٹ پر لاگو ہوتا ہے، پھر سابقہ آواز جاری رہتی ہے۔",
       tr: "Yalnızca işaretli notayı etkiler; sonrasında önceki gürlük devam eder.",
-      ar: "ينطبق فقط على النغمة الموسومة؛ وبعدها تعود الشدة السابقة مباشرة."
+      ar: "ينطبق فقط على النغمة الموسومة؛ وبعدها تعود الشدة السابقة مباشرة.",
+      sv: "Gäller bara den markerade noten; därefter fortsätter den tidigare styrkan.",
+      el: "Ισχύει μόνο για τη σημειωμένη νότα· αμέσως μετά επιστρέφει η προηγούμενη δυναμική."
     }
   },
   "fp": {
@@ -430,11 +562,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Fort puis aussitôt doux",
       es: "Fuerte y al instante suave",
       it: "Forte e subito piano",
+      nl: "Luid inzetten, meteen zacht",
+      no: "Sterkt anslag, straks svakt",
       pl: "Głośny początek, od razu cicho",
       uk: "Голосний початок, одразу тихо",
       ur: "بلند آغاز، فوراً مدھم",
       tr: "Güçlü başlayıp hemen hafif",
-      ar: "قوي عند البدء، ثم خافت فوراً"
+      ar: "قوي عند البدء، ثم خافت فوراً",
+      sv: "Starkt anslag, genast svagt",
+      el: "Δυνατή αρχή, αμέσως σιγά"
     },
     desc: {
       de: "Fortepiano: Der Ton startet kräftig (f) und fällt unmittelbar danach auf leise (p) zurück.",
@@ -442,11 +578,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Fortepiano : l’attaque est forte (f), puis le son retombe immédiatement à piano (p).",
       es: "Fortepiano: el ataque es fuerte (f) y cae inmediatamente a piano (p).",
       it: "Fortepiano: attacco forte (f) seguito da un calo immediato a piano (p).",
+      nl: "Fortepiano: de noot begint krachtig (f) en valt meteen daarna terug naar zacht (p).",
+      no: "Fortepiano: tonen starter sterkt (f) og faller umiddelbart ned til svakt (p).",
       pl: "Fortepiano: dźwięk zaczyna się głośno (f) i natychmiast opada do piano (p).",
       uk: "Фортепіано (fp): звук починається голосно (f) і миттєво спадає до piano (p).",
       ur: "فورٹے پیانو (fp): آواز بلند (f) شروع ہو کر فوراً مدھم (p) ہو جاتی ہے۔",
       tr: "Fortepiano: Nota güçlü (f) başlar ve hemen ardından hafif (p) düzeye düşer.",
-      ar: "فورتيبيانو (Fortepiano): تبدأ النغمة بقوة (f) ثم تهبط مباشرة إلى الخفوت (p)."
+      ar: "فورتيبيانو (Fortepiano): تبدأ النغمة بقوة (f) ثم تهبط مباشرة إلى الخفوت (p).",
+      sv: "Fortepiano: tonen börjar starkt (f) och faller omedelbart till svagt (p).",
+      el: "Fortepiano: η νότα ξεκινά δυνατά (f) και πέφτει αμέσως στο σιγά (p)."
     },
     tip: {
       de: "Bei Streichern/Bläsern fällt derselbe gehaltene Ton direkt ab; am Klavier klingt der folgende Takt leise weiter.",
@@ -454,11 +594,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Aux cordes/vents la note tenue retombe aussitôt ; au piano la suite continue doux.",
       es: "En cuerdas/vientos baja en la misma nota; en piano lo que sigue suena suave.",
       it: "Su archi/fiati cala sulla nota tenuta; al pianoforte le note successive sono piano.",
+      nl: "Bij strijkers en blazers zwakt dezelfde aangehouden noot direct af; op de piano klinken de volgende noten zacht verder.",
+      no: "Strykere og blåsere demper på samme holdte tone; på piano spilles de neste tonene svakt.",
       pl: "Na smyczkach/dętych opada na tym samym dźwięku; na fortepianie kolejne nuty są ciche.",
       uk: "На струнних/духових спадає на тій самій ноті; на фортепіано тихо йде продовження.",
       ur: "تاروں اور پھونک والے سازوں میں اسی نوٹ پر آواز گر جاتی ہے؛ پیانو پر اگلے نوٹ مدھم بجتے ہیں۔",
       tr: "Yaylı/üflemelilerde aynı uzun nota doğrudan düşer; piyanoda sonraki notalar hafif devam eder.",
-      ar: "في الآلات الوترية والنفخية يهبط الصوت في النغمة الممدودة نفسها؛ أما على البيانو فتستمر النغمات التالية بخفوت."
+      ar: "في الآلات الوترية والنفخية يهبط الصوت في النغمة الممدودة نفسها؛ أما على البيانو فتستمر النغمات التالية بخفوت.",
+      sv: "Stråkar och blås avtar på samma hållna ton; på piano fortsätter de följande tonerna svagt.",
+      el: "Έγχορδα και πνευστά σιγανεύουν στην ίδια κρατημένη νότα· στο πιάνο συνεχίζουν σιγά οι επόμενες νότες."
     }
   },
   "rfz": {
@@ -468,11 +612,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Renforcer un court groupe",
       es: "Reforzar un grupo breve",
       it: "Rinforzare un breve gruppo",
+      nl: "Korte frase versterken",
+      no: "Forsterket oppsving over noter",
       pl: "Wzmocnić krótką frazę",
       uk: "Посилити коротку фразу",
       ur: "مختصر حصے کو نمایاں مضبوط کرنا",
       tr: "Kısa cümleyi güçlendirerek",
-      ar: "تقوية عبارة قصيرة"
+      ar: "تقوية عبارة قصيرة",
+      sv: "Förstärk en kort fras",
+      el: "Ενίσχυση σύντομης φράσης"
     },
     desc: {
       de: "Rinforzando (rfz oder rf): Verstärkt nicht nur einen Einzelton, sondern eine kurze Gruppe von Noten kräftig.",
@@ -480,11 +628,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Rinforzando (rfz ou rf) : renforce soudainement un petit groupe de notes (plus large que sfz).",
       es: "Rinforzando (rfz o rf): refuerza con empuje un breve grupo de notas (más amplio que sfz).",
       it: "Rinforzando (rfz o rf): rinforza con decisione un breve gruppo di note (più ampio di sfz).",
+      nl: "Rinforzando (rfz of rf): versterkt niet alleen één enkele noot, maar geeft een korte groep noten plotseling meer kracht (breder dan sfz).",
+      no: "Rinforzando (rfz eller rf): forsterker en kort notegruppe med plutselig tyngde (bredere enn sfz).",
       pl: "Rinforzando (rfz lub rf): wzmacnia krótką grupę dźwięków (szerzej niż sfz).",
       uk: "Рінфорцандо (rfz або rf): посилює коротку групу нот (ширше, ніж sfz).",
       ur: "رنفورزانڈو (rfz): صرف ایک نوٹ نہیں بلکہ چند نوٹوں کے گروپ کو اچانک مضبوط بنانا۔",
       tr: "Rinforzando (rfz veya rf): Yalnızca tek bir notayı değil, kısa bir nota grubunu ani bir ağırlıkla güçlendirir.",
-      ar: "رينفورتساندو (rfz أو rf): يقوّي مجموعة قصيرة من النغمات بدفعة واضحة (أوسع من sfz)."
+      ar: "رينفورتساندو (rfz أو rf): يقوّي مجموعة قصيرة من النغمات بدفعة واضحة (أوسع من sfz).",
+      sv: "Rinforzando (rfz eller rf): förstärker en kort grupp toner med plötslig tyngd (bredare än sfz).",
+      el: "Rinforzando (rfz ή rf): ενισχύει μια μικρή ομάδα από νότες με ξαφνικό βάρος (πιο πλατύ από το sfz)."
     },
     tip: {
       de: "sfz = ein einzelner Akzent, rfz = kurzes Anschwellen mehrerer Töne.",
@@ -492,11 +644,15 @@ const NOTATION_TERMS_I18N = {
       fr: "sfz = une note, rfz = un élan sur plusieurs notes.",
       es: "sfz = una sola nota, rfz = impulso sobre varias notas.",
       it: "sfz = una nota, rfz = slancio su più note.",
+      nl: "sfz = één enkel accent, rfz = een korte aanzwelling over meerdere noten.",
+      no: "sfz = én betont note, rfz = rask forsterkning over flere noter.",
       pl: "sfz = jeden dźwięk, rfz = wzmocnienie kilku nut.",
       uk: "sfz = одна нота, rfz = посилення кількох нот.",
       ur: "sfz ایک نوٹ کے لیے اور rfz کئی نوٹوں کے فوری ابھار کے لیے۔",
       tr: "sfz = tek bir vurgulu nota, rfz = birkaç notada kısa bir kabarma.",
-      ar: "sfz = نبر على نغمة واحدة، أما rfz = تصاعد سريع يشمل عدة نغمات."
+      ar: "sfz = نبر على نغمة واحدة، أما rfz = تصاعد سريع يشمل عدة نغمات.",
+      sv: "sfz = en betonad ton, rfz = en snabb ökning över flera toner.",
+      el: "sfz = μία τονισμένη νότα, rfz = γρήγορη ώθηση σε πολλές νότες."
     }
   },
   "subito-p": {
@@ -506,11 +662,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Soudainement doux",
       es: "Súbitamente suave",
       it: "Improvvisamente piano",
+      nl: "Plotseling zacht",
+      no: "Plutselig svakt",
       pl: "Nagle cicho",
       uk: "Раптово тихо",
       ur: "اچانک مدھم",
       tr: "Aniden hafif",
-      ar: "خافت فجأة"
+      ar: "خافت فجأة",
+      sv: "Plötsligt svagt",
+      el: "Ξαφνικά σιγά"
     },
     desc: {
       de: "Subito piano (sub. p): Ohne Übergang von einer lauten Stelle direkt ins Leise springen – ein beliebter Überraschungseffekt.",
@@ -518,11 +678,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Subito piano (sub. p) : passer sans transition du fort au doux pour créer un effet de surprise.",
       es: "Subito piano (sub. p): pasar sin transición de fuerte a suave como efecto de sorpresa.",
       it: "Subito piano (sub. p): scendere di colpo nel piano senza diminuendo, per un effetto a sorpresa.",
+      nl: "Subito piano (sub. p): zonder overgang van luid direct naar zacht springen – een klassiek verrassingseffect.",
+      no: "Subito piano (sub. p): fall brått fra sterkt til svakt uten overgang – en klassisk dramatisk overraskelse.",
       pl: "Subito piano (sub. p): gwałtowny skok z głośnego w ciche bez stopniowego ściszania.",
       uk: "Субіто піано (sub. p): різкий перехід у тихе звучання без поступового спаду.",
       ur: "سوبیتو پیانو (sub. p): بغیر تدریج کے اچانک بلند آواز سے مدھم ہو جانا۔",
       tr: "Subito piano (sub. p): Geçiş yapmadan güçlü bir yerden doğrudan hafif düzeye düşmek — klasik bir sürpriz etkisi.",
-      ar: "سوبيتو بيانو (sub. p): الانتقال المباشر من مقطع قوي إلى الخفوت دون تدرج — تأثير مفاجئ شائع."
+      ar: "سوبيتو بيانو (sub. p): الانتقال المباشر من مقطع قوي إلى الخفوت دون تدرج — تأثير مفاجئ شائع.",
+      sv: "Subito piano (sub. p): fall tvärt från starkt till svagt utan gradvis övergång – en klassisk dramatisk överraskning.",
+      el: "Subito piano (sub. p): απότομη πτώση από δυνατά σε σιγά, χωρίς σταδιακή μετάβαση. Μια κλασική δραματική έκπληξη."
     },
     tip: {
       de: "Subito = „plötzlich“ (gibt es auch als subito f).",
@@ -530,11 +694,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Subito = « soudain » (existe aussi en subito f).",
       es: "Subito = «de repente» (también existe subito f).",
       it: "Subito = «all’improvviso» (usato anche come subito f).",
+      nl: "Subito = “plotseling” (bestaat ook als subito f).",
+      no: "Subito = «plutselig» (forekommer også som subito f).",
       pl: "Subito = „nagle” (bywa też subito f).",
       uk: "Subito = «раптово» (буває також subito f).",
       ur: "سوبیتو کا مطلب ’اچانک‘ ہے (subito f بھی استعمال ہوتا ہے)۔",
       tr: "Subito = «aniden» (subito f olarak da karşımıza çıkar).",
-      ar: "تعني Subito «فجأة» (وترد أيضاً بصيغة subito f)."
+      ar: "تعني Subito «فجأة» (وترد أيضاً بصيغة subito f).",
+      sv: "Subito = ”plötsligt” (finns även som subito f).",
+      el: "Subito = «ξαφνικά» (υπάρχει και ως subito f)."
     }
   },
   "morendo": {
@@ -544,11 +712,15 @@ const NOTATION_TERMS_I18N = {
       fr: "En mourant / s’éteignant",
       es: "Muriendo / apagándose",
       it: "Morendo / spegnendosi",
+      nl: "Wegstervend / uitklinkend",
+      no: "Døende hen",
       pl: "Zamierając",
       uk: "Завмираючи / стихаючи",
       ur: "معدوم ہوتے ہوئے",
       tr: "Sönerek / yiterek",
-      ar: "يتلاشى / يخبو"
+      ar: "يتلاشى / يخبو",
+      sv: "Döende / bortklingande",
+      el: "Σβήνοντας"
     },
     desc: {
       de: "Morendo („sterbend“) bzw. al niente („ins Nichts“): Der Ton wird immer leiser und oft auch etwas ruhiger, bis er völlig verklingt.",
@@ -556,11 +728,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Morendo (« en mourant ») / al niente (« vers le néant ») : le son s’éteint peu à peu jusqu’au silence.",
       es: "Morendo («muriendo») / al niente («a la nada»): el sonido se apaga y suele ceder hasta el silencio.",
       it: "Morendo / al niente: il suono si spegne gradualmente, spesso rallentando un poco, fino al silenzio.",
+      nl: "Morendo (“stervend”) of al niente (“tot niets”): de klank wordt steeds zachter en vaak ook iets langzamer, tot hij volledig wegsterft.",
+      no: "Morendo («døende») / al niente («til intet»): lydstyrken svinner hen, ofte litt saktere, helt til stillhet.",
       pl: "Morendo („zamierając”) / al niente („do niczego”): dźwięk cichnie i lekko zwalnia aż do ciszy.",
       uk: "Морендо («завмираючи») / al niente («в ніщо»): звук тане й часто трохи сповільнюється до тиші.",
       ur: "مورینڈو / ال نینتے: آواز دھیمی اور سست ہوتے ہوتے بالکل خاموشی میں ڈوب جاتی ہے۔",
       tr: "Morendo («ölerek») veya al niente («hiçliğe doğru»): Ses tamamen sönene kadar giderek hafifler ve çoğu zaman biraz yavaşlar.",
-      ar: "موريندو («يموت») أو al niente («إلى العدم»): يخفت الصوت تدريجياً وغالباً ما يبطؤ قليلاً حتى يتلاشى تماماً."
+      ar: "موريندو («يموت») أو al niente («إلى العدم»): يخفت الصوت تدريجياً وغالباً ما يبطؤ قليلاً حتى يتلاشى تماماً.",
+      sv: "Morendo (”döende”) / al niente (”till intet”): styrkan tonar bort, ofta lite långsammare, tills det blir tyst.",
+      el: "Morendo («πεθαίνοντας») / al niente («ως το τίποτα»): η ένταση σβήνει ως τη σιωπή, συχνά με μικρή επιβράδυνση."
     },
     tip: {
       de: "Kommt besonders oft an ruhigen Satz- oder Stückenden vor.",
@@ -568,11 +744,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Très fréquent aux fins calmes d’un mouvement.",
       es: "Muy frecuente en finales tranquilos de una obra.",
       it: "Molto frequente nei finali raccolti di un brano.",
+      nl: "Komt vaak voor aan het rustige einde van een deel of stuk.",
+      no: "Finnes ofte i stille avslutninger på satser eller stykker.",
       pl: "Często pojawia się w wyciszonych zakończeniach utworów.",
       uk: "Часто трапляється у тихих фіналах творів.",
       ur: "زیادہ تر کسی دھن کے پُرسکون اختتام پر آتا ہے۔",
       tr: "Özellikle sakin bölüm veya eser sonlarında sık görülür.",
-      ar: "يكثر ظهوره في النهايات الهادئة للحركات أو المقطوعات."
+      ar: "يكثر ظهوره في النهايات الهادئة للحركات أو المقطوعات.",
+      sv: "Vanligt i lugna slut på satser och stycken.",
+      el: "Συχνό σε ήσυχα τελειώματα μερών ή κομματιών."
     }
   },
 
@@ -584,11 +764,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Très lent et large",
       es: "Muy lento y amplio",
       it: "Molto lento e ampio",
+      nl: "Zeer langzaam & breed",
+      no: "Svært langsomt og bredt",
       pl: "Bardzo wolno i szeroko",
       uk: "Дуже повільно й широко",
       ur: "بہت سست اور کشادہ",
       tr: "Çok yavaş ve geniş",
-      ar: "بطيء جداً وواسع"
+      ar: "بطيء جداً وواسع",
+      sv: "Mycket långsamt och brett",
+      el: "Πολύ αργά και πλατιά"
     },
     desc: {
       de: "Largo (ca. 40–60 BPM): sehr langsames, würdevolles und breites Tempo – noch etwas getragener als Adagio.",
@@ -596,11 +780,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Largo (env. 40–60 BPM) : très lent, ample et solennel, plus large qu’Adagio.",
       es: "Largo (aprox. 40–60 BPM): muy lento, amplio y solemne, más pausado que Adagio.",
       it: "Largo (circa 40–60 BPM): molto lento, ampio e solenne, ancora più disteso dell’Adagio.",
+      nl: "Largo (ca. 40–60 BPM): zeer langzaam, plechtig en breed tempo – nog iets meer gedragen dan Adagio.",
+      no: "Largo (ca. 40–60 BPM): svært langsomt, høytidelig og bredt – enda roligere enn adagio.",
       pl: "Largo (ok. 40–60 BPM): bardzo wolne, szerokie i uroczyste tempo.",
       uk: "Ларго (прибл. 40–60 BPM): дуже повільний, широкий і величний темп.",
       ur: "لارگو (تقریباً 40–60 BPM): بہت سست، باوقار اور کشادہ رفتار۔",
       tr: "Largo (yakl. 40–60 BPM): Çok yavaş, vakur ve geniş bir tempo — Adagio'dan bile daha ağırdır.",
-      ar: "لارغو (نحو 40–60 BPM): إيقاع بطيء جداً ووقور وواسع — أكثر تأنياً حتى من Adagio."
+      ar: "لارغو (نحو 40–60 BPM): إيقاع بطيء جداً ووقور وواسع — أكثر تأنياً حتى من Adagio.",
+      sv: "Largo (ca 40–60 BPM): mycket långsamt, högtidligt och brett – ännu bredare än adagio.",
+      el: "Largo (περ. 40–60 BPM): πολύ αργό, επιβλητικό και πλατύ, ακόμη πιο απλωμένο από το Adagio."
     },
     tip: {
       de: "Verwandt: Grave = sehr schwer und feierlich langsam.",
@@ -608,11 +796,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Voisin : Grave = très lourd et solennel.",
       es: "Afín: Grave = muy pesado y solemne.",
       it: "Affine: Grave = molto pesante e solenne.",
+      nl: "Verwant: Grave = zeer zwaar, plechtig en langzaam.",
+      no: "Beslektet: Grave = svært tungt, alvorlig og langsomt.",
       pl: "Pokrewne: Grave = bardzo ciężko i poważnie.",
       uk: "Близьке: Grave = дуже важко й урочисто.",
       ur: "اسی سے ملتا جلتا: Grave یعنی نہایت بھاری اور سنجیدہ سست۔",
       tr: "Yakın terim: Grave = çok ağır, törensel ve yavaş.",
-      ar: "مصطلح قريب منه: Grave = بطيء جداً وثقيل ومهيب."
+      ar: "مصطلح قريب منه: Grave = بطيء جداً وثقيل ومهيب.",
+      sv: "Besläktat: grave = mycket tungt och högtidligt långsamt.",
+      el: "Συγγενικό: Grave = πολύ βαρύ, σοβαρό και αργό."
     }
   },
   "adagio": {
@@ -622,11 +814,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Lent et paisible",
       es: "Lento y reposado",
       it: "Lento e disteso",
+      nl: "Langzaam & rustig",
+      no: "Langsomt og rolig",
       pl: "Wolno i spokojnie",
       uk: "Повільно й спокійно",
       ur: "سست اور پُرسکون",
       tr: "Yavaş ve sakin",
-      ar: "بطيء وهادئ"
+      ar: "بطيء وهادئ",
+      sv: "Långsamt och lugnt",
+      el: "Αργά και ήρεμα"
     },
     desc: {
       de: "Adagio (ca. 60–72 BPM): ruhevoll, gesanglich und ausdrucksstark – das klassische Tempo langsamer Sätze.",
@@ -634,11 +830,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Adagio (env. 60–72 BPM) : calme, chantant et expressif — tempo typique des mouvements lents.",
       es: "Adagio (aprox. 60–72 BPM): sosegado, cantabile y expresivo — típico de movimientos lentos.",
       it: "Adagio (circa 60–72 BPM): calmo, disteso ed espressivo, tipico dei movimenti lenti.",
+      nl: "Adagio (ca. 60–72 BPM): rustig, zangerig en expressief – het klassieke tempo van langzame delen.",
+      no: "Adagio (ca. 60–72 BPM): rolig, sangbart og uttrykksfullt – det klassiske tempoet for langsomme satser.",
       pl: "Adagio (ok. 60–72 BPM): powolne, śpiewne i spokojne tempo wolnych części.",
       uk: "Адажіо (прибл. 60–72 BPM): повільно, спокійно й співучо — темп повільних частин.",
       ur: "اڈاجیو (تقریباً 60–72 BPM): سست، پُرسکون اور پُراثر رفتار۔",
       tr: "Adagio (yakl. 60–72 BPM): Huzurlu, şarkı gibi ve ifadeli — yavaş bölümlerin klasik temposudur.",
-      ar: "أداجيو (نحو 60–72 BPM): هادئ وغنائي ومعبّر — السرعة الكلاسيكية للحركات البطيئة."
+      ar: "أداجيو (نحو 60–72 BPM): هادئ وغنائي ومعبّر — السرعة الكلاسيكية للحركات البطيئة.",
+      sv: "Adagio (ca 60–72 BPM): lugnt, sångbart och uttrycksfullt – det klassiska tempot för långsamma satser.",
+      el: "Adagio (περ. 60–72 BPM): ήρεμο, τραγουδιστό και εκφραστικό, το κλασικό τέμπο των αργών μερών."
     },
     tip: {
       de: "Wörtlich „mit Behagen“ (ad agio) – nicht gehetzt, aber im Fluss.",
@@ -646,11 +846,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Littéralement « à l’aise » — sans hâte mais fluide.",
       es: "Literalmente «a gusto» — sin prisa pero fluido.",
       it: "Letteralmente «ad agio» — senza fretta ma scorrevole.",
+      nl: "Letterlijk “op je gemak” (ad agio) – niet gehaast, maar wel vloeiend.",
+      no: "Bokstavelig «makelig» – uten hastverk, men flytende.",
       pl: "Dosłownie „swobodnie, z wygodą” — bez pośpiechu.",
       uk: "Буквально «спокійно, зручно» — без поспіху, але плавно.",
       ur: "لفظی مطلب ’آرام سے‘ — بغیر جلدی کے مگر رواں۔",
       tr: "Kelime anlamı «rahatça» (ad agio) — acele etmeden ama akışını koruyarak.",
-      ar: "يعني حرفياً «على مهل» (ad agio) — بلا استعجال ولكن بتدفق مستمر."
+      ar: "يعني حرفياً «على مهل» (ad agio) — بلا استعجال ولكن بتدفق مستمر.",
+      sv: "Betyder ordagrant ”i lugn och ro” – utan brådska men ändå flytande.",
+      el: "Κυριολεκτικά «με άνεση»: χωρίς βιασύνη, αλλά με ροή."
     }
   },
   "andante": {
@@ -660,11 +864,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Allure de marche",
       es: "Al paso / andando",
       it: "A passo tranquillo",
+      nl: "Gaand (rustig wandeltempo)",
+      no: "Gåtempo",
       pl: "W tempie kroku",
       uk: "Помірно, кроком",
       ur: "چلنے کی رفتار",
       tr: "Yürüyüş temposunda",
-      ar: "بخطوة هادئة (معتدل البطء)"
+      ar: "بخطوة هادئة (معتدل البطء)",
+      sv: "Gående (lugna steg)",
+      el: "Σε ρυθμό βαδίσματος"
     },
     desc: {
       de: "Andante (ca. 76–96 BPM): entspanntes Schritttempo – flüssig voranschreitend, weder schwerfällig noch eilig.",
@@ -672,11 +880,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Andante (env. 76–96 BPM) : pas de marche détendu, fluide sans se presser.",
       es: "Andante (aprox. 76–96 BPM): paso tranquilo y fluido, sin arrastrarse ni correr.",
       it: "Andante (circa 76–96 BPM): passo naturale e scorrevole, né lento né affrettato.",
+      nl: "Andante (ca. 76–96 BPM): ontspannen wandeltempo – vloeiend vooruitgaand, niet log en niet gehaast.",
+      no: "Andante (ca. 76–96 BPM): rolig gåtempo – beveger seg stødig fremover uten å haste.",
       pl: "Andante (ok. 76–96 BPM): spokojny krok — płynnie naprzód bez pośpiechu.",
       uk: "Анданте (прибл. 76–96 BPM): спокійна хода — рівномірний рух вперед.",
       ur: "انڈانتے (تقریباً 76–96 BPM): ٹہلنے کی متوازن رفتار، نہ زیادہ سست نہ تیز۔",
       tr: "Andante (yakl. 76–96 BPM): Rahat yürüyüş hızı — ne ağır ne aceleci, dengeli bir ilerleyiş.",
-      ar: "أندانتي (نحو 76–96 BPM): سرعة المشي المريح — يتقدم بسلاسة دون تثاقل أو استعجال."
+      ar: "أندانتي (نحو 76–96 BPM): سرعة المشي المريح — يتقدم بسلاسة دون تثاقل أو استعجال.",
+      sv: "Andante (ca 76–96 BPM): avspänd promenadtakt – jämnt framåt utan att skynda.",
+      el: "Andante (περ. 76–96 BPM): χαλαρό βάδισμα που προχωρά σταθερά χωρίς να βιάζεται."
     },
     tip: {
       de: "Von italienisch „andare“ = gehen.",
@@ -684,11 +896,15 @@ const NOTATION_TERMS_I18N = {
       fr: "De l’italien « andare » = marcher.",
       es: "Del italiano «andare» = caminar.",
       it: "Dal verbo italiano «andare» (camminare).",
+      nl: "Van het Italiaanse “andare” = gaan / lopen.",
+      no: "Fra italiensk «andare» = å gå.",
       pl: "Od włoskiego „andare” = iść.",
       uk: "Від італійського «andare» = іти.",
       ur: "اطالوی لفظ ’andare‘ سے ماخوذ یعنی ’چلنا‘۔",
       tr: "İtalyanca «andare» (yürümek) fiilinden gelir.",
-      ar: "مشتق من الفعل الإيطالي «andare» بمعنى يمشي."
+      ar: "مشتق من الفعل الإيطالي «andare» بمعنى يمشي.",
+      sv: "Från italienskans ”andare” = att gå.",
+      el: "Από το ιταλικό «andare» = πηγαίνω."
     }
   },
   "moderato": {
@@ -698,11 +914,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Modéré",
       es: "Moderado",
       it: "Moderato",
+      nl: "Matig (gemiddeld tempo)",
+      no: "Moderat tempo",
       pl: "Umiarkowanie",
       uk: "Помірно",
       ur: "معتدل رفتار",
       tr: "Orta hızda",
-      ar: "معتدل (سرعة متوسطة)"
+      ar: "معتدل (سرعة متوسطة)",
+      sv: "Måttligt (medeltempo)",
+      el: "Μέτριο τέμπο"
     },
     desc: {
       de: "Moderato (ca. 98–116 BPM): ausgewogene Mittelgeschwindigkeit zwischen Andante und Allegro.",
@@ -710,11 +930,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Moderato (env. 98–116 BPM) : tempo intermédiaire équilibré entre Andante et Allegro.",
       es: "Moderato (aprox. 98–116 BPM): velocidad media equilibrada entre Andante y Allegro.",
       it: "Moderato (circa 98–116 BPM): velocità intermedia equilibrata fra Andante e Allegro.",
+      nl: "Moderato (ca. 98–116 BPM): evenwichtig middentempo tussen Andante en Allegro.",
+      no: "Moderato (ca. 98–116 BPM): balansert mellomtempo midt mellom andante og allegro.",
       pl: "Moderato (ok. 98–116 BPM): zrównoważone tempo średnie między Andante a Allegro.",
       uk: "Модерато (прибл. 98–116 BPM): збалансований середній темп між Andante та Allegro.",
       ur: "موڈیریٹو (تقریباً 98–116 BPM): انڈانتے اور الیگرو کے درمیان متوازن رفتار۔",
       tr: "Moderato (yakl. 98–116 BPM): Andante ile Allegro arasında dengeli bir orta tempo.",
-      ar: "موديراتو (نحو 98–116 BPM): سرعة متوسطة متوازنة تقع بين Andante وAllegro."
+      ar: "موديراتو (نحو 98–116 BPM): سرعة متوسطة متوازنة تقع بين Andante وAllegro.",
+      sv: "Moderato (ca 98–116 BPM): balanserat medeltempo mellan andante och allegro.",
+      el: "Moderato (περ. 98–116 BPM): ισορροπημένο μεσαίο τέμπο ανάμεσα στο Andante και το Allegro."
     },
     tip: {
       de: "Auch als Zusatz üblich: Allegro moderato = mäßig schnell.",
@@ -722,11 +946,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Souvent associé : Allegro moderato = modérément rapide.",
       es: "Suele combinarse: Allegro moderato = moderadamente rápido.",
       it: "Spesso combinato: Allegro moderato = moderatamente veloce.",
+      nl: "Ook gebruikelijk als toevoeging: Allegro moderato = matig snel.",
+      no: "Kombineres ofte med andre betegnelser: Allegro moderato = moderat hurtig.",
       pl: "Często jako dodatek: Allegro moderato = umiarkowanie szybko.",
       uk: "Часто поєднується: Allegro moderato = помірно швидко.",
       ur: "اضافے کے طور پر بھی آتا ہے: Allegro moderato یعنی معتدل تیز۔",
       tr: "Sıkça ek olarak da kullanılır: Allegro moderato = orta hızlı.",
-      ar: "يُستخدم أيضاً كوصف مضاف: Allegro moderato = سريع باعتدال."
+      ar: "يُستخدم أيضاً كوصف مضاف: Allegro moderato = سريع باعتدال.",
+      sv: "Vanligt som tillägg: allegro moderato = måttligt snabbt.",
+      el: "Συχνά ως συμπλήρωμα: Allegro moderato = μέτρια γρήγορα."
     }
   },
   "allegretto": {
@@ -736,11 +964,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Assez animé et léger",
       es: "Algo rápido y ligero",
       it: "Moderatamente vivace",
+      nl: "Matig snel & licht",
+      no: "Ganske livlig og lett",
       pl: "Dość żywo i lekko",
       uk: "Досить жваво й легко",
       ur: "ہلکا تیز اور چست",
       tr: "Orta hızlı ve hafif",
-      ar: "سريع باعتدال وخفيف"
+      ar: "سريع باعتدال وخفيف",
+      sv: "Ganska snabbt och lätt",
+      el: "Αρκετά ζωηρά και ανάλαφρα"
     },
     desc: {
       de: "Allegretto (ca. 112–124 BPM): etwas ruhiger als Allegro, mit leichtfüßigem, tänzerischem Charakter.",
@@ -748,11 +980,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Allegretto (env. 112–124 BPM) : un peu plus calme qu’Allegro, léger et gracieux.",
       es: "Allegretto (aprox. 112–124 BPM): un poco menos rápido que Allegro, ágil y ligero.",
       it: "Allegretto (circa 112–124 BPM): leggermente meno veloce dell’Allegro, leggero e agile.",
+      nl: "Allegretto (ca. 112–124 BPM): iets rustiger dan Allegro, met een lichtvoetig, dansant karakter.",
+      no: "Allegretto (ca. 112–124 BPM): litt roligere enn allegro, lettbeint og spenstig.",
       pl: "Allegretto (ok. 112–124 BPM): nieco spokojniej niż Allegro, z lekkim charakterem.",
       uk: "Алегрето (прибл. 112–124 BPM): трохи спокійніше за Allegro, легке й рухливе.",
       ur: "الیگریٹو (تقریباً 112–124 BPM): الیگرو سے ذرا کم تیز، ہلکا پھلکا اور رواں۔",
       tr: "Allegretto (yakl. 112–124 BPM): Allegro'dan biraz daha sakin, hafif adımlı ve dans eder gibi bir karakter.",
-      ar: "أليغريتو (نحو 112–124 BPM): أهدأ قليلاً من Allegro، بطابع خفيف وراقص."
+      ar: "أليغريتو (نحو 112–124 BPM): أهدأ قليلاً من Allegro، بطابع خفيف وراقص.",
+      sv: "Allegretto (ca 112–124 BPM): lite mildare än allegro, lättfotat och svävande.",
+      el: "Allegretto (περ. 112–124 BPM): λίγο πιο ήπιο από το Allegro, ανάλαφρο και με κίνηση."
     },
     tip: {
       de: "Die Endung -etto verniedlicht („kleines Allegro“).",
@@ -760,11 +996,15 @@ const NOTATION_TERMS_I18N = {
       fr: "La terminaison -etto diminue (« petit Allegro »).",
       es: "La terminación -etto es diminutiva («pequeño Allegro»).",
       it: "Il diminutivo -etto indica un Allegro più leggero.",
+      nl: "De uitgang -etto verkleint (“klein Allegro”).",
+      no: "Endelsen -etto betyr «liten» («et lite allegro»).",
       pl: "Końcówka -etto zdrabnia („małe Allegro”).",
       uk: "Суфікс -etto пом’якшує («мале Allegro»).",
       ur: "لاحقہ -etto چھوٹے پن کو ظاہر کرتا ہے (ہلکا الیگرو)۔",
       tr: "-etto eki küçültme anlamı katar («küçük Allegro»).",
-      ar: "اللاحقة -etto تفيد التصغير («أليغرو صغير»)."
+      ar: "اللاحقة -etto تفيد التصغير («أليغرو صغير»).",
+      sv: "Ändelsen -etto förminskar (”ett litet allegro”).",
+      el: "Η κατάληξη -etto σημαίνει «μικρό» («ένα μικρό Allegro»)."
     }
   },
   "allegro": {
@@ -774,11 +1014,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Rapide, vif et gai",
       es: "Rápido y alegre",
       it: "Veloce, vivo e gioioso",
+      nl: "Snel, opgewekt & levendig",
+      no: "Hurtig, lyst og livlig",
       pl: "Szybko i wesoło",
       uk: "Швидко й жваво",
       ur: "تیز اور خوشگوار",
       tr: "Hızlı, neşeli ve canlı",
-      ar: "سريع ومرح ونشيط"
+      ar: "سريع ومرح ونشيط",
+      sv: "Snabbt, glatt och livligt",
+      el: "Γρήγορα, εύθυμα και ζωηρά"
     },
     desc: {
       de: "Allegro (ca. 120–152 BPM): zügig, frisch und energiegeladen – eines der häufigsten Tempi überhaupt.",
@@ -786,11 +1030,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Allegro (env. 120–152 BPM) : allant, brillant et énergique — un des tempos les plus courants.",
       es: "Allegro (aprox. 120–152 BPM): ágil, brillante y enérgico — uno de los tempos más frecuentes.",
       it: "Allegro (circa 120–152 BPM): scattante, luminoso ed energico — tra i tempi più diffusi.",
+      nl: "Allegro (ca. 120–152 BPM): vlot, fris en energiek — een van de meest voorkomende tempi.",
+      no: "Allegro (ca. 120–152 BPM): friskt, lyst og energisk – et av de vanligste tempoene.",
       pl: "Allegro (ok. 120–152 BPM): żywe, radosne i energiczne tempo.",
       uk: "Алегро (прибл. 120–152 BPM): швидкий, живий і бадьорий темп.",
       ur: "الیگرو (تقریباً 120–152 BPM): تیز، چست اور پُرجوش رفتار۔",
       tr: "Allegro (yakl. 120–152 BPM): Atak, taze ve enerjik — en yaygın tempolardan biridir.",
-      ar: "أليغرو (نحو 120–152 BPM): سريع ومنعش ومليء بالحيوية — من أكثر السرعات شيوعاً."
+      ar: "أليغرو (نحو 120–152 BPM): سريع ومنعش ومليء بالحيوية — من أكثر السرعات شيوعاً.",
+      sv: "Allegro (ca 120–152 BPM): raskt, ljust och energiskt – ett av de vanligaste tempona.",
+      el: "Allegro (περ. 120–152 BPM): γρήγορο, φωτεινό και ενεργητικό, ένα από τα πιο συνηθισμένα τέμπι."
     },
     tip: {
       de: "Ursprünglich bedeutet allegro „fröhlich, heiter“ – heute steht es vor allem für rasches Tempo.",
@@ -798,11 +1046,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Signifie à l’origine « joyeux », aujourd’hui surtout un tempo vif.",
       es: "Originalmente «alegre», hoy indica sobre todo un tempo rápido.",
       it: "In origine «gioioso», oggi indica soprattutto un tempo vivace.",
+      nl: "Oorspronkelijk betekent allegro “vrolijk, opgewekt” — tegenwoordig staat het vooral voor een vlot tempo.",
+      no: "Betydde opprinnelig «muntert»; i dag angir det først og fremst hurtig tempo.",
       pl: "Pierwotnie „wesoło”, dziś przede wszystkim szybkie tempo.",
       uk: "Первісно «весело», нині передусім швидкий темп.",
       ur: "اصل معنی ’خوش‘ ہیں، مگر موسیقی میں تیز رفتار کے لیے آتا ہے۔",
       tr: "Aslen «neşeli, şen» demektir; bugün özellikle hızlı tempoyu belirtir.",
-      ar: "كانت allegro تعني أصلاً «مبتهجاً ومرحاً»، واليوم تدل أساساً على السرعة النشيطة."
+      ar: "كانت allegro تعني أصلاً «مبتهجاً ومرحاً»، واليوم تدل أساساً على السرعة النشيطة.",
+      sv: "Betydde från början ”glad”; i dag anger det främst ett raskt tempo.",
+      el: "Αρχικά σήμαινε «χαρούμενα»· σήμερα δηλώνει κυρίως γρήγορο τέμπο."
     }
   },
   "vivace": {
@@ -812,11 +1064,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Vif et animé",
       es: "Vivo y muy ágil",
       it: "Vivace e brillante",
+      nl: "Levendig & vurig snel",
+      no: "Livlig og raskt",
       pl: "Żywo i rześko",
       uk: "Жваво й стрімко",
       ur: "نہایت چست اور پُرجوش",
       tr: "Canlı ve ateşli hızlı",
-      ar: "نابض بالحيوية وسريع جداً"
+      ar: "نابض بالحيوية وسريع جداً",
+      sv: "Livligt och eldigt snabbt",
+      el: "Ζωηρά και γρήγορα"
     },
     desc: {
       de: "Vivace (ca. 148–172 BPM): spritzig, energiegeladen und schneller als normales Allegro.",
@@ -824,11 +1080,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Vivace (env. 148–172 BPM) : pétillant, plein d’élan et plus rapide qu’Allegro.",
       es: "Vivace (aprox. 148–172 BPM): chispeante, enérgico y más veloz que Allegro.",
       it: "Vivace (circa 148–172 BPM): brillante, scattante e più mosso dell’Allegro.",
+      nl: "Vivace (ca. 148–172 BPM): sprankelend, energiek en sneller dan een standaard Allegro.",
+      no: "Vivace (ca. 148–172 BPM): sprudlende, kvikt og raskere enn vanlig allegro.",
       pl: "Vivace (ok. 148–172 BPM): tryskające energią i szybsze od zwykłego Allegro.",
       uk: "Віваче (прибл. 148–172 BPM): іскристе, стрімке й швидше за звичайне Allegro.",
       ur: "ویواچے (تقریباً 148–172 BPM): نہایت زندہ دل اور عام الیگرو سے زیادہ تیز۔",
       tr: "Vivace (yakl. 148–172 BPM): Kıvrak, enerjik ve standart Allegro'dan daha hızlı.",
-      ar: "فيفاتشي (نحو 148–172 BPM): متألق ومفعم بالطاقة وأسرع من Allegro المعتاد."
+      ar: "فيفاتشي (نحو 148–172 BPM): متألق ومفعم بالطاقة وأسرع من Allegro المعتاد.",
+      sv: "Vivace (ca 148–172 BPM): gnistrande, livfullt och snabbare än ett vanligt allegro.",
+      el: "Vivace (περ. 148–172 BPM): σπινθηροβόλο, γεμάτο ζωντάνια και πιο γρήγορο από ένα συνηθισμένο Allegro."
     },
     tip: {
       de: "Verbindet hohes Tempo mit funkelnder Lebendigkeit.",
@@ -836,11 +1096,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Unit vitesse élevée et élan pétillant.",
       es: "Une gran velocidad con chispa y vitalidad.",
       it: "Unisce grande velocità e spirito brillante.",
+      nl: "Combineert een hoog tempo met sprankelende levendigheid.",
+      no: "Forener høy fart med gnistrende livlighet.",
       pl: "Łączy szybkie tempo z iskrzącą żywiołowością.",
       uk: "Поєднує високу швидкість з іскристою жвавістю.",
       ur: "تیز رفتار کے ساتھ چمک اور جوش شامل ہوتا ہے۔",
       tr: "Yüksek hızı ışıltılı bir canlılıkla birleştirir.",
-      ar: "يجمع بين السرعة العالية والحيوية المتقدة."
+      ar: "يجمع بين السرعة العالية والحيوية المتقدة.",
+      sv: "Förenar högt tempo med gnistrande liv.",
+      el: "Συνδυάζει ταχύτητα με αστραφτερή ζωντάνια."
     }
   },
   "presto": {
@@ -850,11 +1114,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Très rapide",
       es: "Muy rápido",
       it: "Molto veloce",
+      nl: "Zeer snel",
+      no: "Svært hurtig",
       pl: "Bardzo szybko",
       uk: "Дуже швидко",
       ur: "بہت تیز",
       tr: "Çok hızlı",
-      ar: "سريع جداً"
+      ar: "سريع جداً",
+      sv: "Mycket snabbt",
+      el: "Πολύ γρήγορα"
     },
     desc: {
       de: "Presto (ca. 168–200 BPM): rasant und virtuos – nur Prestissimo („so schnell wie möglich“) liegt noch darüber.",
@@ -862,11 +1130,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Presto (env. 168–200 BPM) : très rapide et virtuose — seul Prestissimo va plus vite.",
       es: "Presto (aprox. 168–200 BPM): vertiginoso y virtuoso — solo Prestissimo es más rápido.",
       it: "Presto (circa 168–200 BPM): rapidissimo e brillante — superato solo dal Prestissimo.",
+      nl: "Presto (ca. 168–200 BPM): razendsnel en virtuoos — alleen Prestissimo (“zo snel mogelijk”) gaat nog sneller.",
+      no: "Presto (ca. 168–200 BPM): rasende raskt og virtuost – bare overgått av prestissimo («så raskt som mulig»).",
       pl: "Presto (ok. 168–200 BPM): zawrotne, wirtuozowskie tempo — szybciej jest tylko Prestissimo.",
       uk: "Престо (прибл. 168–200 BPM): стрімко й віртуозно — швидше лише Prestissimo.",
       ur: "پریسٹو (تقریباً 168–200 BPM): نہایت تیز، صرف پریسٹی سیمو اس سے تیز ہے۔",
       tr: "Presto (yakl. 168–200 BPM): Baş döndürücü ve virtüöz — bundan hızlısı yalnızca Prestissimo'dur («mümkün olduğunca hızlı»).",
-      ar: "بريستو (نحو 168–200 BPM): خاطف وباهر — ولا يفوقه سرعةً إلا Prestissimo («أسرع ما يمكن»)."
+      ar: "بريستو (نحو 168–200 BPM): خاطف وباهر — ولا يفوقه سرعةً إلا Prestissimo («أسرع ما يمكن»).",
+      sv: "Presto (ca 168–200 BPM): rasande snabbt och virtuost – överträffas bara av prestissimo (”så snabbt som möjligt”).",
+      el: "Presto (περ. 168–200 BPM): ορμητικό και δεξιοτεχνικό. Το ξεπερνά μόνο το Prestissimo («όσο πιο γρήγορα γίνεται»)."
     },
     tip: {
       de: "Bei schnellen Presto-Stücken denkt man oft in ganzen Takten statt einzelnen Schlägen.",
@@ -874,11 +1146,15 @@ const NOTATION_TERMS_I18N = {
       fr: "En Presto, on ressent souvent la mesure entière plutôt que chaque temps.",
       es: "En Presto suele sentirse el compás entero más que cada pulso.",
       it: "Nel Presto si sente spesso l’intera battuta invece dei singoli battiti.",
+      nl: "Bij snelle Presto-stukken denk je vaak in hele maten in plaats van losse tellen.",
+      no: "I raske presto-partier føler musikere ofte hele takter i stedet for enkeltslag.",
       pl: "W Presto często liczy się całe takty zamiast pojedynczych miar.",
       uk: "У Presto часто відчувають цілий такт, а не кожну долю.",
       ur: "پریسٹو میں اکثر ہر دھڑکن کے بجائے پورا بار محسوس کیا جاتا ہے۔",
       tr: "Hızlı Presto bölümlerinde tek tek vuruşlar yerine çoğu zaman tüm ölçüler hissedilir.",
-      ar: "في مقاطع Presto السريعة يفكر العازف غالباً في المازورة كاملةً بدلاً من النبضات المفردة."
+      ar: "في مقاطع Presto السريعة يفكر العازف غالباً في المازورة كاملةً بدلاً من النبضات المفردة.",
+      sv: "I snabba prestoavsnitt känner musiker ofta hela takter i stället för enskilda slag.",
+      el: "Σε γρήγορα σημεία Presto οι μουσικοί νιώθουν συχνά ολόκληρα μέτρα αντί για μεμονωμένους χτύπους."
     }
   },
   "ritardando": {
@@ -888,11 +1164,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Ralentir progressivement",
       es: "Más lento gradualmente",
       it: "Rallentare gradualmente",
+      nl: "Geleidelijk langzamer worden",
+      no: "Gradvis langsommere",
       pl: "Stopniowo zwalniając",
       uk: "Поступово сповільнюючи",
       ur: "آہستہ آہستہ سست ہونا",
       tr: "Giderek yavaşlayarak",
-      ar: "يتباطأ تدريجياً"
+      ar: "يتباطأ تدريجياً",
+      sv: "Gradvis långsammare",
+      el: "Σταδιακά πιο αργά"
     },
     desc: {
       de: "Ritardando (rit.) bzw. Rallentando (rall.): Das Tempo bremst fließend ab – besonders typisch vor Phrasenenden und Schlüssen.",
@@ -900,23 +1180,31 @@ const NOTATION_TERMS_I18N = {
       fr: "Ritardando (rit.) / Rallentando (rall.) : le tempo ralentit souplement, souvent avant une fin de phrase.",
       es: "Ritardando (rit.) / Rallentando (rall.): el tempo frena gradualmente, típico al final de frases.",
       it: "Ritardando (rit.) / Rallentando (rall.): il tempo rallenta con continuità, spesso a fine frase.",
+      nl: "Ritardando (rit.) of Rallentando (rall.): het tempo vertraagt vloeiend — typisch voor het einde van een frase en bij cadensen.",
+      no: "Ritardando (rit.) / rallentando (rall.): tempoet senkes jevnt – vanlig før kadenser og avslutninger.",
       pl: "Ritardando (rit.) / Rallentando (rall.): tempo płynnie zwalnia, często przed zakończeniem frazy.",
       uk: "Рітардандо (rit.) / Ралентандо (rall.): темп плавно сповільнюється, особливо перед фіналом.",
       ur: "ریٹارڈینڈو (rit.) / ریلینٹینڈو (rall.): رفتار بتدریج کم ہوتی جاتی ہے، اکثر اختتام سے پہلے۔",
       tr: "Ritardando (rit.) veya Rallentando (rall.): Tempo akıcı biçimde yavaşlar — özellikle cümle ve eser sonlarından önce yaygındır.",
-      ar: "ريتارداندو (rit.) أو رالينتاندو (rall.): تتباطأ سرعة الإيقاع بسلاسة — ويكثر ذلك قبل نهايات العبارات والقفلات."
+      ar: "ريتارداندو (rit.) أو رالينتاندو (rall.): تتباطأ سرعة الإيقاع بسلاسة — ويكثر ذلك قبل نهايات العبارات والقفلات.",
+      sv: "Ritardando (rit.) / rallentando (rall.): tempot saktar in mjukt – vanligt före kadenser och slut.",
+      el: "Ritardando (rit.) / Rallentando (rall.): το τέμπο αργεί ομαλά, συχνό πριν από πτώσεις και τελειώματα."
     },
     tip: {
       de: "Wird durch „a tempo“ wieder aufgehoben.",
-      en: "Cancelled when “a tempo” appears.",
+      en: "Canceled when “a tempo” appears.",
       fr: "Annulé par l’indication « a tempo ».",
       es: "Se cancela cuando aparece «a tempo».",
       it: "Viene annullato dall’indicazione «a tempo».",
+      nl: "Wordt weer opgeheven door “a tempo”.",
+      no: "Oppheves når «a tempo» dukker opp.",
       pl: "Odwoływane oznaczeniem „a tempo”.",
       uk: "Скасовується позначкою «a tempo».",
       ur: "’a tempo‘ لکھنے پر اصل رفتار واپس آ جاتی ہے۔",
       tr: "«a tempo» işaretiyle yeniden eski hıza dönülür.",
-      ar: "يُلغى مفعوله عند ظهور عبارة «a tempo»."
+      ar: "يُلغى مفعوله عند ظهور عبارة «a tempo».",
+      sv: "Upphävs av ”a tempo”.",
+      el: "Ακυρώνεται όταν εμφανιστεί το «a tempo»."
     }
   },
   "accelerando": {
@@ -926,11 +1214,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Accélérer progressivement",
       es: "Acelerar gradualmente",
       it: "Accelerare gradualmente",
+      nl: "Geleidelijk sneller worden",
+      no: "Gradvis hurtigere",
       pl: "Stopniowo przyspieszając",
       uk: "Поступово прискорюючи",
       ur: "آہستہ آہستہ تیز ہونا",
       tr: "Giderek hızlanarak",
-      ar: "يتسارع تدريجياً"
+      ar: "يتسارع تدريجياً",
+      sv: "Gradvis snabbare",
+      el: "Σταδιακά πιο γρήγορα"
     },
     desc: {
       de: "Accelerando (accel.): Das Tempo zieht kontinuierlich an und baut Vorwärtsdrang und Spannung auf.",
@@ -938,11 +1230,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Accelerando (accel.) : le tempo s’accélère régulièrement, créant un élan croissant.",
       es: "Accelerando (accel.): el tempo aumenta de forma continua generando impulso.",
       it: "Accelerando (accel.): il tempo aumenta progressivamente creando slancio.",
+      nl: "Accelerando (accel.): het tempo neemt gestaag toe en bouwt vaart en spanning op.",
+      no: "Accelerando (accel.): tempoet øker jevnt og bygger fremdrift og spenning.",
       pl: "Accelerando (accel.): tempo stopniowo przyspiesza, budując napięcie.",
       uk: "Ачелерандо (accel.): темп плавно прискорюється, нарощуючи напругу.",
       ur: "ایکسیلرینڈو (accel.): رفتار بتدریج تیز ہوتی ہے جس سے جوش بڑھتا ہے۔",
       tr: "Accelerando (accel.): Tempo düzenli biçimde hızlanarak ileriye doğru ivme ve gerilim oluşturur.",
-      ar: "أتشيليراندو (accel.): تزداد سرعة الإيقاع باطراد لتبني اندفاعاً وتوتراً تصاعدياً."
+      ar: "أتشيليراندو (accel.): تزداد سرعة الإيقاع باطراد لتبني اندفاعاً وتوتراً تصاعدياً.",
+      sv: "Accelerando (accel.): tempot ökar jämnt och bygger upp driv och spänning.",
+      el: "Accelerando (accel.): το τέμπο ανεβαίνει σταθερά και χτίζει ορμή και ένταση."
     },
     tip: {
       de: "Verwandt: stringendo = drängend schneller werden.",
@@ -950,11 +1246,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Voisin : stringendo = en pressant davantage.",
       es: "Afín: stringendo = apremiando con intensidad.",
       it: "Affine: stringendo = incalzando con tensione.",
+      nl: "Verwant: stringendo = dringend sneller worden.",
+      no: "Beslektet: stringendo = påtrengende fremover.",
       pl: "Pokrewne: stringendo = nagląco przyspieszając.",
       uk: "Близьке: stringendo = напружено прискорюючи.",
       ur: "ملتا جلتا: stringendo یعنی بے تابی سے تیز ہونا۔",
       tr: "Yakın terim: stringendo = sıkıştırarak, heyecanla hızlanmak.",
-      ar: "مصطلح قريب منه: stringendo = التسارع بإلحاح واندفاع."
+      ar: "مصطلح قريب منه: stringendo = التسارع بإلحاح واندفاع.",
+      sv: "Besläktat: stringendo = drivande snabbare.",
+      el: "Συγγενικό: stringendo = πιέζοντας προς τα εμπρός."
     }
   },
   "a-tempo": {
@@ -964,11 +1264,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Retour au tempo initial",
       es: "Volver al tempo original",
       it: "Ritorno al tempo originale",
+      nl: "Terug naar het oorspronkelijke tempo",
+      no: "Tilbake til opprinnelig tempo",
       pl: "Powrót do pierwotnego tempa",
       uk: "Повернення до основного темпу",
       ur: "اصل رفتار پر واپسی",
       tr: "Ana tempoya dönüş",
-      ar: "العودة إلى السرعة الأصلية"
+      ar: "العودة إلى السرعة الأصلية",
+      sv: "Tillbaka till grundtempot",
+      el: "Επιστροφή στο αρχικό τέμπο"
     },
     desc: {
       de: "A tempo: Hebt ein vorheriges ritardando, accelerando oder rubato auf und kehrt exakt ins Ausgangstempo zurück.",
@@ -976,11 +1280,15 @@ const NOTATION_TERMS_I18N = {
       fr: "A tempo : annule un ritardando, accelerando ou rubato précédent et reprend le tempo d’origine.",
       es: "A tempo: anula un ritardando, accelerando o rubato previo y recupera la velocidad original.",
       it: "A tempo: annulla il ritardando, accelerando o rubato precedente e riprende il tempo base.",
+      nl: "A tempo: heft een voorafgaand ritardando, accelerando of rubato op en keert precies terug naar het uitgangstempo.",
+      no: "A tempo: opphever en foregående ritardando, accelerando eller rubato og vender tilbake til forrige tempo.",
       pl: "A tempo: odwołuje wcześniejsze rit., accel. lub rubato i wraca do głównego tempa.",
       uk: "А темпо: скасовує попереднє rit., accel. чи rubato й повертає початковий темп.",
       ur: "آ تیمپو: پچھلی تبدیلی (rit./accel.) ختم کر کے اصل رفتار بحال کرتا ہے۔",
       tr: "A tempo: Önceki ritardando, accelerando veya rubato'yu sonlandırır ve tam olarak eski tempoya döner.",
-      ar: "A tempo: يُلغي ما سبقه من ritardando أو accelerando أو rubato ويعود بدقة إلى السرعة السابقة."
+      ar: "A tempo: يُلغي ما سبقه من ritardando أو accelerando أو rubato ويعود بدقة إلى السرعة السابقة.",
+      sv: "A tempo: upphäver ett föregående ritardando, accelerando eller rubato och återgår till det tidigare tempot.",
+      el: "A tempo: ακυρώνει ένα προηγούμενο ritardando, accelerando ή rubato και επιστρέφει στην προηγούμενη ταχύτητα."
     },
     tip: {
       de: "Tempo I (Tempo primo) kehrt ganz zum ersten Anfangstempo des Stückes zurück.",
@@ -988,11 +1296,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Tempo I (Tempo primo) revient au tout premier tempo du morceau.",
       es: "Tempo I (Tempo primo) vuelve al tempo del comienzo de la obra.",
       it: "Tempo I (Tempo primo) richiama il tempo iniziale del brano.",
+      nl: "Tempo I (Tempo primo) keert helemaal terug naar het allereerste begintempo van het stuk.",
+      no: "Tempo I (Tempo primo) vender helt tilbake til stykkets åpningstempo.",
       pl: "Tempo I (Tempo primo) wraca do samego tempa początkowego utworu.",
       uk: "Tempo I (Tempo primo) повертає до найпершого темпу твору.",
       ur: "Tempo I دھن کی بالکل ابتدائی رفتار پر واپس لے جاتا ہے۔",
       tr: "Tempo I (Tempo primo) ise eserin en başındaki ilk tempoya döner.",
-      ar: "أما Tempo I (Tempo primo) فيعود تماماً إلى السرعة الافتتاحية الأولى للمقطوعة."
+      ar: "أما Tempo I (Tempo primo) فيعود تماماً إلى السرعة الافتتاحية الأولى للمقطوعة.",
+      sv: "Tempo I (tempo primo) går hela vägen tillbaka till styckets begynnelsetempo.",
+      el: "Το Tempo I (Tempo primo) επιστρέφει ως το τέμπο της αρχής του κομματιού."
     }
   },
   "rubato": {
@@ -1002,11 +1314,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Tempo libre et expressif",
       es: "Tiempo flexible y expresivo",
       it: "Tempo elastico ed espressivo",
+      nl: "Vrij ademen in het tempo",
+      no: "Fleksibelt, uttrykksfullt tempo",
       pl: "Swobodne, elastyczne tempo",
       uk: "Вільний, гнучкий темп",
       ur: "لچکدار اور پُراثر رفتار",
       tr: "Tempoda özgür nefes alarak",
-      ar: "حرية تعبيرية في التوقيت"
+      ar: "حرية تعبيرية في التوقيت",
+      sv: "Andas fritt i tempot",
+      el: "Ελεύθερος, εκφραστικός χρόνος"
     },
     desc: {
       de: "Tempo rubato („geraubte Zeit“): Der Spieler dehnt und beschleunigt kleine Phrasen feinfühlig, während der Grundpuls im Inneren weiteratmet.",
@@ -1014,11 +1330,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Tempo rubato (« temps dérobé ») : flexibilité expressive du phrasé autour d’une pulsation intérieure.",
       es: "Tempo rubato («tiempo robado»): estiramiento y fluidez expresiva del fraseo manteniendo el pulso interno.",
       it: "Tempo rubato: elasticità espressiva del fraseggio senza perdere il respiro di fondo.",
+      nl: "Tempo rubato (“gestolen tijd”): je rekt en versnelt korte frasen subtiel voor meer expressie, terwijl de onderliggende puls blijft doorlopen.",
+      no: "Tempo rubato («stjålet tid»): fin strekking og skyving av timingen for uttrykk, mens grunnpulsen ligger under.",
       pl: "Tempo rubato („kradziony czas”): subtelne przyspieszanie i zwalnianie dla wyrazu przy zachowaniu pulsu.",
       uk: "Рубато («вкрадений час»): гнучке відхилення від строгого метра для виразності фрази.",
       ur: "روباٹو: احساس پیدا کرنے کے لیے رفتار کو ہلکا سا کھینچنا یا بڑھانا جبکہ اندرونی تال قائم رہے۔",
       tr: "Tempo rubato («çalınmış zaman»): İçteki temel nabız akmayı sürdürürken, kısa cümlelerin ifade uğruna incelikle esnetilip toparlanması.",
-      ar: "تيمبو روباتو («الزمن المسروق»): يمدّ العازف العبارات القصيرة أو يسرّعها بحساسية تعبيرية، بينما يظل النبض الأساسي حاضراً في الداخل."
+      ar: "تيمبو روباتو («الزمن المسروق»): يمدّ العازف العبارات القصيرة أو يسرّعها بحساسية تعبيرية، بينما يظل النبض الأساسي حاضراً في الداخل.",
+      sv: "Tempo rubato (”stulen tid”): tempot skjuts på och hålls tillbaka lite för uttryckets skull medan grundpulsen finns kvar.",
+      el: "Tempo rubato («κλεμμένος χρόνος»): μικρές επιταχύνσεις και καθυστερήσεις για έκφραση, ενώ ο παλμός μένει από κάτω."
     },
     tip: {
       de: "Besonders typisch für romantische Klaviermusik (z. B. Chopin).",
@@ -1026,11 +1346,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Emblématique du piano romantique (notamment Chopin).",
       es: "Muy característico del piano romántico (como Chopin).",
       it: "Tipico della musica romantica per pianoforte (es. Chopin).",
+      nl: "Typisch voor romantische pianomuziek (zoals Chopin).",
+      no: "Et kjennetegn ved romantisk pianomusikk (som Chopin).",
       pl: "Znak rozpoznawczy muzyki romantycznej (np. Chopina).",
       uk: "Особливо характерне для романтичної музики (наприклад, Шопена).",
       ur: "رومانوی پیانو موسیقی (جیسے شوپاں) کی خاص پہچان۔",
       tr: "Özellikle Romantik dönem piyano müziğinde (ör. Chopin) çok tipiktir.",
-      ar: "سمة بارزة في موسيقى البيانو الرومانسية (مثل أعمال شوبان)."
+      ar: "سمة بارزة في موسيقى البيانو الرومانسية (مثل أعمال شوبان).",
+      sv: "Ett kännetecken för romantisk pianomusik (som Chopin).",
+      el: "Σήμα κατατεθέν της ρομαντικής μουσικής για πιάνο (όπως του Σοπέν)."
     }
   },
   "piu-mosso": {
@@ -1040,11 +1364,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Plus animé",
       es: "Más movido / rápido",
       it: "Più mosso / animato",
+      nl: "Direct iets beweeglijker",
+      no: "Mer bevegelse (raskere)",
       pl: "Bardziej ruchliwie",
       uk: "Жвавіше / рухливіше",
       ur: "زیادہ تیز / متحرک",
       tr: "Hemen biraz daha hareketli",
-      ar: "أكثر حركةً فوراً (أسرع)"
+      ar: "أكثر حركةً فوراً (أسرع)",
+      sv: "Genast lite rörligare",
+      el: "Αμέσως πιο ζωηρά"
     },
     desc: {
       de: "Più mosso („mehr bewegt“): Ab dieser Stelle direkt ein spürbar flotteres Tempo einschlagen. Gegenstück: meno mosso (ruhiger).",
@@ -1052,11 +1380,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Più mosso (« plus animé ») : adopter aussitôt un tempo plus vif. Opposé : meno mosso (moins vite).",
       es: "Più mosso («más movido»): pasar enseguida a un pulso más ágil. Opuesto: meno mosso.",
       it: "Più mosso: passare subito a un andamento più scorrevole. Opposto: meno mosso.",
+      nl: "Più mosso (“meer bewogen”): sla vanaf dit punt direct een merkbaar vlotter tempo aan. Tegenhanger: meno mosso (rustiger).",
+      no: "Più mosso («mer beveget»): skift straks til et merkbart livligere tempo. Motsetning: meno mosso (roligere).",
       pl: "Più mosso („ruchliwiej”): od tego miejsca zauważalnie żywiej. Przeciwieństwo: meno mosso.",
       uk: "П’ю моссо («рухливіше»): одразу перейти на жвавіший темп. Протилежність: meno mosso.",
       ur: "پیو موسو: فوراً قدرے زیادہ تیز رفتار اختیار کرنا۔ ضد: meno mosso۔",
       tr: "Più mosso («daha hareketli»): Bu noktadan itibaren hemen belirgin biçimde daha canlı bir tempoya geçilir. Karşıtı: meno mosso (daha sakin).",
-      ar: "بيو موسو («أكثر حركة»): الانتقال فوراً من هذا الموضع إلى سرعة أكثر حيوية بوضوح. نقيضه: meno mosso (أهدأ)."
+      ar: "بيو موسو («أكثر حركة»): الانتقال فوراً من هذا الموضع إلى سرعة أكثر حيوية بوضوح. نقيضه: meno mosso (أهدأ).",
+      sv: "Più mosso (”mer rörligt”): byt genast till ett märkbart livligare tempo. Motsats: meno mosso (lugnare).",
+      el: "Più mosso («πιο κινημένα»): αμέσως σε αισθητά πιο ζωηρό τέμπο. Αντίθετο: meno mosso (πιο ήρεμα)."
     },
     tip: {
       de: "Anders als accelerando wechselt più mosso sofort auf die neue Stufe.",
@@ -1064,11 +1396,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Contrairement à accelerando, le changement est immédiat.",
       es: "A diferencia de accelerando, el cambio es inmediato.",
       it: "A differenza di accelerando, il cambio è immediato.",
+      nl: "Anders dan accelerando schakelt più mosso direct over in plaats van geleidelijk.",
+      no: "I motsetning til accelerando skjer skiftet i più mosso umiddelbart.",
       pl: "W odróżnieniu od accelerando zmiana następuje od razu.",
       uk: "На відміну від accelerando, зміна відбувається одразу.",
       ur: "accelerando کے برعکس یہ تبدیلی فوراً ہوتی ہے۔",
       tr: "Accelerando'nun aksine più mosso yeni hıza kademeli değil, anında geçer.",
-      ar: "بخلاف accelerando، ينتقل più mosso فوراً إلى السرعة الجديدة دون تدرج."
+      ar: "بخلاف accelerando، ينتقل più mosso فوراً إلى السرعة الجديدة دون تدرج.",
+      sv: "Till skillnad från accelerando sker bytet direkt, inte gradvis.",
+      el: "Σε αντίθεση με το accelerando, το più mosso αλλάζει αμέσως και όχι σταδιακά."
     }
   },
   "meno-mosso": {
@@ -1078,11 +1414,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Moins animé / plus calme",
       es: "Menos movido / más calmo",
       it: "Meno mosso / più calmo",
+      nl: "Direct iets rustiger",
+      no: "Mindre bevegelse (langsommere)",
       pl: "Spokojniej / mniej ruchliwie",
       uk: "Спокійніше / повільніше",
       ur: "کم تیز / پُرسکون",
       tr: "Hemen biraz daha sakin",
-      ar: "أهدأ فوراً (أبطأ)"
+      ar: "أهدأ فوراً (أبطأ)",
+      sv: "Genast lite lugnare",
+      el: "Αμέσως πιο ήρεμα"
     },
     desc: {
       de: "Meno mosso („weniger bewegt“): Ab diesem Takt sofort in ein ruhigeres, breiteres Tempo wechseln.",
@@ -1090,11 +1430,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Meno mosso (« moins animé ») : passer directement à un tempo plus calme.",
       es: "Meno mosso («menos movido»): pasar de inmediato a un pulso más sereno.",
       it: "Meno mosso: passare subito a un andamento più calmo e disteso.",
+      nl: "Meno mosso (“minder bewogen”): ga vanaf deze maat direct over naar een rustiger, breder tempo.",
+      no: "Meno mosso («mindre beveget»): fall straks ned i et roligere, langsommere tempo fra denne takten.",
       pl: "Meno mosso („mniej ruchliwie”): od razu przejść w spokojniejsze tempo.",
       uk: "Мено моссо («менш рухливо»): одразу перейти до спокійнішого темпу.",
       ur: "مینو موسو: اس مقام سے فوراً زیادہ پُرسکون اور سست رفتار پر آنا۔",
       tr: "Meno mosso («daha az hareketli»): Bu ölçüden itibaren hemen daha sakin ve geniş bir tempoya geçilir.",
-      ar: "مينو موسو («أقل حركة»): الانتقال فوراً بدءاً من هذه المازورة إلى سرعة أهدأ وأكثر اتساعاً."
+      ar: "مينو موسو («أقل حركة»): الانتقال فوراً بدءاً من هذه المازورة إلى سرعة أهدأ وأكثر اتساعاً.",
+      sv: "Meno mosso (”mindre rörligt”): gå genast över till ett lugnare, långsammare tempo från den här takten.",
+      el: "Meno mosso («λιγότερο κινημένα»): από αυτό το μέτρο αμέσως σε πιο ήρεμο, αργό τέμπο."
     },
     tip: {
       de: "più = mehr, meno = weniger (gilt auch für più f / meno f).",
@@ -1102,11 +1446,15 @@ const NOTATION_TERMS_I18N = {
       fr: "più = plus, meno = moins (vaut aussi pour più f / meno f).",
       es: "più = más, meno = menos (también en più f / meno f).",
       it: "più = di più, meno = di meno (anche in più f / meno f).",
+      nl: "più = meer, meno = minder (geldt ook voor più f / meno f).",
+      no: "più = mer, meno = mindre (brukes også i più f / meno f).",
       pl: "più = więcej, meno = mniej (także w più f / meno f).",
       uk: "più = більше, meno = менше (також у più f / meno f).",
       ur: "più = زیادہ، meno = کم۔",
       tr: "più = daha fazla, meno = daha az (più f / meno f için de geçerlidir).",
-      ar: "più = أكثر، meno = أقل (وينطبق ذلك أيضاً على più f / meno f)."
+      ar: "più = أكثر، meno = أقل (وينطبق ذلك أيضاً على più f / meno f).",
+      sv: "più = mer, meno = mindre (även i più f / meno f).",
+      el: "più = περισσότερο, meno = λιγότερο (και στα più f / meno f)."
     }
   },
   "fermata": {
@@ -1116,11 +1464,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Point d’orgue",
       es: "Calderón (fermata)",
       it: "Corona (fermata)",
+      nl: "Fermate",
+      no: "Fermate",
       pl: "Fermata",
       uk: "Фермата",
       ur: "فرماٹا (ٹھہراؤ)",
       tr: "Fermata (durak)",
-      ar: "علامة الإطالة (فرماتا)"
+      ar: "علامة الإطالة (فرماتا)",
+      sv: "Fermat",
+      el: "Κορώνα"
     },
     short: {
       de: "Ton oder Pause frei dehnen",
@@ -1128,11 +1480,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Prolonger librement la durée",
       es: "Prolongar la nota o silencio",
       it: "Prolungare a piacere la durata",
+      nl: "Noot of rust langer aanhouden",
+      no: "Hold tone eller pause lenger",
       pl: "Swobodnie przedłużyć dźwięk",
       uk: "Вільно подовжити ноту чи паузу",
       ur: "نوٹ یا وقفے کو طویل کرنا",
       tr: "Notayı veya susu özgürce uzat",
-      ar: "إطالة النغمة أو السكتة بحرية"
+      ar: "إطالة النغمة أو السكتة بحرية",
+      sv: "Håll ut ton eller paus fritt",
+      el: "Ελεύθερο κράτημα νότας ή παύσης"
     },
     desc: {
       de: "Fermate (Bogen mit Punkt): Hält den Puls an und dehnt die markierte Note oder Pause nach Geschmack (oft ca. 1,5–2× so lang).",
@@ -1140,11 +1496,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Point d’orgue (fermata) : suspend la pulsation et allonge librement la note ou le silence.",
       es: "Calderón (fermata): detiene el pulso y prolonga libremente la nota o silencio.",
       it: "Corona (fermata): sospende la pulsazione e prolunga a piacere la nota o la pausa.",
+      nl: "Fermate (boogje met punt): zet de puls stil en rekt de gemarkeerde noot of rust naar gevoel uit (vaak ca. 1,5–2× zo lang).",
+      no: "Fermate (bue med prikk): stopper pulsen et øyeblikk og forlenger tonen eller pausen fritt (ofte ca. 1,5–2×).",
       pl: "Fermata: wstrzymuje puls i swobodnie wydłuża oznaczoną nutę lub pauzę.",
       uk: "Фермата: зупиняє пульс і вільно подовжує позначену ноту або паузу.",
       ur: "فرماٹا (قوس اور نقطہ): تال کو روک کر نوٹ یا وقفے کو مرضی کے مطابق لمبا کرنا۔",
       tr: "Fermata / Puandorg (noktalı yay): Nabzı durdurur ve işaretli notayı ya da susu zevke göre uzatır (genellikle yakl. 1,5–2 katı).",
-      ar: "فيرماتا (قوس بنقطة): توقف النبض مؤقتاً وتطيل النغمة أو السكتة الموسومة حسب التذوق (غالباً نحو 1.5 إلى 2 ضعف المدة)."
+      ar: "فيرماتا (قوس بنقطة): توقف النبض مؤقتاً وتطيل النغمة أو السكتة الموسومة حسب التذوق (غالباً نحو 1.5 إلى 2 ضعف المدة).",
+      sv: "Fermat (båge med punkt): stannar upp pulsen och förlänger den markerade tonen eller pausen fritt (ofta ca 1,5–2× längre).",
+      el: "Κορώνα (τόξο με τελεία): σταματά τον παλμό και κρατά τη νότα ή την παύση ελεύθερα (συχνά ~1,5–2× περισσότερο)."
     },
     tip: {
       de: "Im Ensemble gibt der Dirigent oder Konzertmeister das gemeinsame Weitergehen an.",
@@ -1152,11 +1512,15 @@ const NOTATION_TERMS_I18N = {
       fr: "En ensemble, le chef ou le meneur donne le signal de reprise.",
       es: "En conjunto, el director indica cuándo continuar.",
       it: "In ensemble è il direttore o il leader a dare l’attacco successivo.",
+      nl: "In een ensemble geeft de dirigent of concertmeester aan wanneer iedereen samen verdergaat.",
+      no: "I ensembler viser dirigenten eller lederen når alle går videre.",
       pl: "W zespole dyrygent lub lider daje znak do ruszenia dalej.",
       uk: "В ансамблі диригент або лідер подає знак до продовження.",
       ur: "گروپ میں کنڈکٹر اشارہ دیتا ہے کہ کب آگے بڑھنا ہے۔",
       tr: "Toplulukta herkesin birlikte devam etmesini şef veya başkemancı işaret eder.",
-      ar: "في الفرق الموسيقية يحدد قائد الأوركسترا أو العازف الأول لحظة الاستئناف المشترك."
+      ar: "في الفرق الموسيقية يحدد قائد الأوركسترا أو العازف الأول لحظة الاستئناف المشترك.",
+      sv: "I en ensemble visar dirigenten eller ledaren när alla går vidare.",
+      el: "Στα σύνολα, ο μαέστρος ή όποιος οδηγεί δείχνει πότε συνεχίζουν όλοι."
     }
   },
   "breath-mark": {
@@ -1166,11 +1530,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Respiration / Césure",
       es: "Respiración / Cesura",
       it: "Respiro / Cesura",
+      nl: "Ademteken / Cesuur",
+      no: "Pustetegn / cesur",
       pl: "Oddech / Cezura",
       uk: "Знак дихання / Цезура",
       ur: "سانس کا نشان / وقفہ",
       tr: "Nefes işareti / Sezura",
-      ar: "علامة التنفس / الوقفة"
+      ar: "علامة التنفس / الوقفة",
+      sv: "Andningstecken / cesur",
+      el: "Σημείο αναπνοής / Τομή"
     },
     short: {
       de: "Kurze Atempause / Einschnitt",
@@ -1178,11 +1546,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Courte respiration / coupe",
       es: "Breve respiración / pausa",
       it: "Breve respiro / stacco",
+      nl: "Korte adempauze / korte onderbreking",
+      no: "Kort pust / lite opphold",
       pl: "Krótki oddech / cezura",
       uk: "Короткий вдих / цезура",
       ur: "مختصر سانس / وقفہ",
       tr: "Kısa nefes arası / kesinti",
-      ar: "وقفة نفس قصيرة / فصل خفيف"
+      ar: "وقفة نفس قصيرة / فصل خفيف",
+      sv: "Kort andning / avbrott",
+      el: "Μικρή αναπνοή / σύντομη διακοπή"
     },
     desc: {
       de: "Atemzeichen (Komma ,) trennt Phrasen durch eine winzige Atempause; die Zäsur (//) bewirkt einen deutlichen kurzen Komplett-Stopp („Eisenbahnschienen“).",
@@ -1190,11 +1562,15 @@ const NOTATION_TERMS_I18N = {
       fr: "La virgule (,) marque une brève respiration ; la césure (//) crée une coupure nette et complète.",
       es: "La coma (,) indica una breve respiración; la cesura (//) marca una interrupción clara y completa.",
       it: "La virgola (,) indica un breve respiro; la cesura (//) crea una sospensione netta del flusso.",
+      nl: "Het ademteken (komma ,) scheidt frasen met een heel korte adempauze; de cesuur (//) zorgt voor een duidelijke, korte volledige stop (“spoorrails”).",
+      no: "Pustetegn (komma ,) gir et lite fraseringsløft; en cesur (//) gir en tydelig, kort helstopp («jernbanespor»).",
       pl: "Przecinek (,) to krótki oddech między frazami; cezura (//) to wyraźne, pełne zatrzymanie.",
       uk: "Кома (,) — короткий подих між фразами; цезура (//) — чітка повна зупинка.",
       ur: "سانس کا نشان (،) ہلکا سا وقفہ دیتا ہے، جبکہ سیزورا (//) واضح مگر مختصر مکمل توقف۔",
       tr: "Nefes işareti (virgül ,) cümleleri minik bir nefesle ayırır; sezür (//) ise kısa ama belirgin bir tam duruş yaratır («tren rayları»).",
-      ar: "علامة التنفس (الفاصلة ,) تفصل العبارات بوقفة نفس خاطفة؛ أما التوقف الكامل (//) فيصنع توقفاً قصيراً وواضحاً («قضبان السكة الحديدية»)."
+      ar: "علامة التنفس (الفاصلة ,) تفصل العبارات بوقفة نفس خاطفة؛ أما التوقف الكامل (//) فيصنع توقفاً قصيراً وواضحاً («قضبان السكة الحديدية»).",
+      sv: "Ett andningstecken (komma ,) ger en liten lyftning mellan fraser; en cesur (//) ger ett tydligt, kort stopp.",
+      el: "Το σημείο αναπνοής (κόμμα ,) βάζει ένα μικρό κενό στη φράση· η τομή (//) είναι μια καθαρή, σύντομη διακοπή («γραμμές τρένου»)."
     },
     tip: {
       de: "Das Atemzeichen nimmt seine kurze Zeit vom Ende der vorherigen Note, nicht vom nächsten Schlag.",
@@ -1202,11 +1578,15 @@ const NOTATION_TERMS_I18N = {
       fr: "La respiration se prend sur la fin de la note précédente.",
       es: "La respiración toma su tiempo del final de la nota anterior.",
       it: "Il respiro ruba un istante alla fine della nota precedente.",
+      nl: "Het ademteken haalt zijn korte pauze van het einde van de vorige noot af, niet van de volgende tel.",
+      no: "Et pustetegn låner sin lille pause fra slutten av den foregående tonen.",
       pl: "Oddech zabiera ułamek czasu z końca poprzedniej nuty.",
       uk: "Вдих забирає крихту часу в кінці попередньої ноти.",
       ur: "یہ مختصر وقفہ پچھلے نوٹ کے اختتام سے لیا جاتا ہے۔",
       tr: "Nefes işareti süresini sonraki vuruştan değil, önceki notanın sonundan ödünç alır.",
-      ar: "تقتطع علامة التنفس زمنها القصير من نهاية النغمة السابقة، لا من النبضة التالية."
+      ar: "تقتطع علامة التنفس زمنها القصير من نهاية النغمة السابقة، لا من النبضة التالية.",
+      sv: "Andningstecknet lånar sin lilla paus från slutet av tonen före.",
+      el: "Το σημείο αναπνοής κλέβει το μικρό του κενό από το τέλος της προηγούμενης νότας."
     }
   },
   "dolce": {
@@ -1216,11 +1596,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Doucement, avec tendresse",
       es: "Dulce y suavemente",
       it: "Dolce e morbido",
+      nl: "Zacht, lieflijk & teder",
+      no: "Søtt og mykt",
       pl: "Słodko i delikatnie",
       uk: "Ніжно й м’яко",
       ur: "میٹھا اور نرم انداز",
       tr: "Tatlı, zarif ve yumuşak",
-      ar: "بعذوبة ورقة ولطف"
+      ar: "بعذوبة ورقة ولطف",
+      sv: "Ljuvt och milt",
+      el: "Γλυκά και τρυφερά"
     },
     desc: {
       de: "Dolce: weicher, warmer und liebevoller Anschlag – eher klangliche Farbe als bloße Lautstärke.",
@@ -1228,11 +1612,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Dolce : toucher tendre, chaleureux et velouté — une couleur autant qu’une nuance.",
       es: "Dolce: toque cálido, tierno y delicado — describe carácter más que solo volumen.",
       it: "Dolce: tocco morbido, caldo e affettuoso — indica il carattere del suono.",
+      nl: "Dolce: een zachte, warme en tedere aanslag — meer een klankkleur en karakter dan alleen volume.",
+      no: "Dolce: varm, øm og myk klangkarakter – beskriver uttrykk og anslag, ikke bare lydstyrke.",
       pl: "Dolce: miękkie, ciepłe i czułe brzmienie — dotyczy barwy, nie tylko głośności.",
       uk: "Дольче: тепле, ніжне, лагідне звучання — передусім тембр і характер.",
       ur: "ڈولچے: نرم، میٹھا اور محبت بھرا انداز — آواز کے معیار کی ہدایت۔",
       tr: "Dolce: sıcak, yumuşak ve sevecen bir tuşe — yalnızca ses düzeyini değil, tını rengini de tarif eder.",
-      ar: "دولتشي (Dolce): لمسة ناعمة ودافئة وحنونة — تصف اللون الصوتي والطابع أكثر من مجرد الشدة."
+      ar: "دولتشي (Dolce): لمسة ناعمة ودافئة وحنونة — تصف اللون الصوتي والطابع أكثر من مجرد الشدة.",
+      sv: "Dolce: varm, öm och mild ton – beskriver karaktär och anslag, inte bara styrka.",
+      el: "Dolce: ζεστή, τρυφερή και απαλή ποιότητα ήχου. Περιγράφει χαρακτήρα και άγγιγμα, όχι μόνο ένταση."
     },
     tip: {
       de: "Oft gekoppelt mit cantabile (= gesanglich spielen).",
@@ -1240,11 +1628,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Souvent associé à cantabile (= de manière chantante).",
       es: "A menudo junto a cantabile (= de forma cantada).",
       it: "Spesso abbinato a cantabile (= come una voce che canta).",
+      nl: "Vaak gecombineerd met cantabile (= zangerig spelen).",
+      no: "Kombineres ofte med cantabile (= sangbart).",
       pl: "Często łączone z cantabile (= śpiewnie).",
       uk: "Часто поєднується з cantabile (= співучо).",
       ur: "اکثر cantabile (گانے کے انداز میں) کے ساتھ آتا ہے۔",
       tr: "Sıkça cantabile (= şarkı söyler gibi) ile birlikte kullanılır.",
-      ar: "تقترن كثيراً بعبارة cantabile (= بأسلوب غنائي)."
+      ar: "تقترن كثيراً بعبارة cantabile (= بأسلوب غنائي).",
+      sv: "Ofta tillsammans med cantabile (= sångbart).",
+      el: "Συχνά μαζί με το cantabile (= τραγουδιστά)."
     }
   },
   "cantabile": {
@@ -1254,11 +1646,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Chantant et lié",
       es: "Cantable y fluido",
       it: "Cantabile e legato",
+      nl: "Zangerig & vloeiend",
+      no: "Sangbart",
       pl: "Śpiewnie i płynnie",
       uk: "Співучо й плавно",
       ur: "گانے کے انداز میں",
       tr: "Şarkı söyler gibi ve akıcı",
-      ar: "بأسلوب غنائي متدفق"
+      ar: "بأسلوب غنائي متدفق",
+      sv: "Sångbart och flytande",
+      el: "Τραγουδιστά"
     },
     desc: {
       de: "Cantabile: Die Melodie soll wie eine tragende Gesangsstimme klingen – verbunden, warm und mit klarem Bogen.",
@@ -1266,11 +1662,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Cantabile : faire chanter la mélodie comme une voix lyrique, liée et expressive.",
       es: "Cantabile: moldear la melodía como una voz que canta, ligada y expresiva.",
       it: "Cantabile: modellare la melodia come una voce che canta, legata e fraseggiata.",
+      nl: "Cantabile: de melodie moet klinken als een dragende zangstem — vloeiend, warm en met duidelijke frasering.",
+      no: "Cantabile: form melodien som en lyrisk sangstemme – jevnt, sammenhengende og uttrykksfullt.",
       pl: "Cantabile: prowadzić melodię jak śpiewny głos — płynnie i wyraziście.",
       uk: "Кантабіле: вести мелодію мов співучий голос — плавно й виразно.",
       ur: "کانٹابیلے: دھن کو ایسے بجانا جیسے کوئی گلوکار روانی سے گا رہا ہو۔",
       tr: "Cantabile: Melodi, sıcak, bağlı ve belirgin bir yayla akan bir insan sesi gibi tınlamalıdır.",
-      ar: "كانتابيلي (Cantabile): يُعزف اللحن كأنه صوت غنائي ممتد — متصل ودافئ وذي قوس لحني واضح."
+      ar: "كانتابيلي (Cantabile): يُعزف اللحن كأنه صوت غنائي ممتد — متصل ودافئ وذي قوس لحني واضح.",
+      sv: "Cantabile: forma melodin som en sjungande röst – mjukt, bundet och uttrycksfullt.",
+      el: "Cantabile: πλάσε τη μελωδία σαν φωνή που τραγουδά, ομαλά, δεμένα και εκφραστικά."
     },
     tip: {
       de: "Von italienisch „cantare“ = singen.",
@@ -1278,11 +1678,15 @@ const NOTATION_TERMS_I18N = {
       fr: "De l’italien « cantare » = chanter.",
       es: "Del italiano «cantare» = cantar.",
       it: "Dall’italiano «cantare».",
+      nl: "Van het Italiaanse “cantare” = zingen.",
+      no: "Fra italiensk «cantare» = å synge.",
       pl: "Od włoskiego „cantare” = śpiewać.",
       uk: "Від італійського «cantare» = співати.",
       ur: "اطالوی لفظ cantare یعنی ’گانا‘ سے ماخوذ۔",
       tr: "İtalyanca «cantare» = şarkı söylemek.",
-      ar: "مشتقة من الفعل الإيطالي «cantare» بمعنى يغني."
+      ar: "مشتقة من الفعل الإيطالي «cantare» بمعنى يغني.",
+      sv: "Från italienskans ”cantare” = att sjunga.",
+      el: "Από το ιταλικό «cantare» = τραγουδώ."
     }
   },
   "maestoso": {
@@ -1292,11 +1696,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Majestueux et solennel",
       es: "Majestuoso y solemne",
       it: "Maestoso e solenne",
+      nl: "Majestueus & verheven",
+      no: "Majestetisk og verdig",
       pl: "Majestatycznie i dostojnie",
       uk: "Велично й урочисто",
       ur: "شاہانہ اور پُروقار",
       tr: "Görkemli ve yüce",
-      ar: "بفخامة وجلال"
+      ar: "بفخامة وجلال",
+      sv: "Majestätiskt och upphöjt",
+      el: "Μεγαλόπρεπα"
     },
     desc: {
       de: "Maestoso: groß, würdevoll und breit ausgespielt – oft bei feierlichen Eröffnungen oder großen Hymnen.",
@@ -1304,11 +1712,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Maestoso : noble, ample et solennel — courant dans les ouvertures cérémonielles.",
       es: "Maestoso: grandioso, noble y amplio — habitual en aperturas solemnes.",
       it: "Maestoso: nobile, solenne e ampio — tipico di aperture imponenti.",
+      nl: "Maestoso: groots, waardig en breed gespeeld — vaak bij plechtige openingen of grote hymnen.",
+      no: "Maestoso: storslått, edelt og bredt – vanlig i høytidelige åpninger og statelige temaer.",
       pl: "Maestoso: dostojnie, szeroko i podniośle — częste w uroczystych wstępach.",
       uk: "Маестозо: велично, благородно й широко — типово для урочистих вступів.",
       ur: "مائیسٹوزو: شاندار، باوقار اور کشادہ انداز۔",
       tr: "Maestoso: büyük, vakur ve geniş bir çalım — genellikle törensel açılışlarda veya görkemli temalarda kullanılır.",
-      ar: "مايستوزو (Maestoso): عزف فخم ووقور وواسع — شائع في الافتتاحيات الاحتفالية والألحان المهيبة."
+      ar: "مايستوزو (Maestoso): عزف فخم ووقور وواسع — شائع في الافتتاحيات الاحتفالية والألحان المهيبة.",
+      sv: "Maestoso: storslaget, ädelt och brett – vanligt i högtidliga inledningar och ståtliga teman.",
+      el: "Maestoso: μεγαλειώδες, ευγενές και πλατύ, συχνό σε πανηγυρικές εισαγωγές και επιβλητικά θέματα."
     },
     tip: {
       de: "Verwandt mit „pesante“ (schwer, gewichtig), aber strahlender.",
@@ -1316,11 +1728,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Proche de « pesante » (lourd), mais plus radieux.",
       es: "Cercano a «pesante» (pesado), pero más brillante.",
       it: "Vicino a «pesante», ma più luminoso e nobile.",
+      nl: "Verwant aan “pesante” (zwaar, gewichtig), maar stralender.",
+      no: "Beslektet med «pesante» (tungt), men mer opphøyd og lyst.",
       pl: "Bliskie „pesante” (ciężko), lecz bardziej promienne.",
       uk: "Близьке до «pesante» (важко), але світліше й урочистіше.",
       ur: "pesante سے ملتا جلتا مگر زیادہ روشن اور شاہانہ۔",
       tr: "«pesante» (ağır, oturaklı) ile akrabadır ama daha parlak ve ihtişamlıdır.",
-      ar: "قريبة من «pesante» (ثقيل وذو وزن)، لكنها أكثر إشراقاً وجلالاً."
+      ar: "قريبة من «pesante» (ثقيل وذو وزن)، لكنها أكثر إشراقاً وجلالاً.",
+      sv: "Besläktat med ”pesante” (tungt), men mer storslaget och ljusare.",
+      el: "Συγγενικό με το «pesante» (βαριά), αλλά πιο μεγαλειώδες και φωτεινό."
     }
   },
   "scherzando": {
@@ -1330,11 +1746,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Enjoué et badin",
       es: "Juguetón y bromista",
       it: "Scherzoso e giocoso",
+      nl: "Speels & schertsend",
+      no: "Lekent og spøkefullt",
       pl: "Żartobliwie i figlarnie",
       uk: "Жартівливо й грайливо",
       ur: "شوخ اور کھلندڑا",
       tr: "Şakacı ve oyunbaz",
-      ar: "بمرح ومداعبة"
+      ar: "بمرح ومداعبة",
+      sv: "Skämtsamt och lekfullt",
+      el: "Παιχνιδιάρικα και αστεία"
     },
     desc: {
       de: "Scherzando: leicht, witzig, federnd und mit einem Augenzwinkern vorgetragen.",
@@ -1342,11 +1762,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Scherzando : léger, spirituel et espiègle.",
       es: "Scherzando: ligero, ingenioso y con chispa juguetona.",
       it: "Scherzando: leggero, brillante e giocoso.",
+      nl: "Scherzando: licht, geestig, verend en met een knipoog gespeeld.",
+      no: "Scherzando: lett, vittig, spenstig og fremført med lekent glimt i øyet.",
       pl: "Scherzando: lekko, dowcipnie i ze sprężystym wdziękiem.",
       uk: "Скерцандо: легко, дотепно й грайливо.",
       ur: "سکرٹزانڈو: ہلکا، شریر اور کھلندڑے انداز میں۔",
       tr: "Scherzando: hafif, esprili, zıplayan ve muzip bir ifadeyle çalınır.",
-      ar: "سكيرتساندو (Scherzando): خفيف وطريف ومرن، يُؤدى بروح مرحة ولمعة لعوبة."
+      ar: "سكيرتساندو (Scherzando): خفيف وطريف ومرن، يُؤدى بروح مرحة ولمعة لعوبة.",
+      sv: "Scherzando: lätt, kvickt och studsande, med lekfull glimt.",
+      el: "Scherzando: ανάλαφρο, πνευματώδες, με αναπήδηση και παιχνιδιάρικη λάμψη."
     },
     tip: {
       de: "Daher heißt auch der heitere Satztyp „Scherzo“.",
@@ -1354,11 +1778,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Même racine que le mouvement « Scherzo ».",
       es: "Misma raíz que el movimiento «Scherzo».",
       it: "Stessa radice del movimento «Scherzo».",
+      nl: "Daar komt ook de naam van het vrolijke deeltype “Scherzo” vandaan.",
+      no: "Også opphavet til den livlige satsbetegnelsen «Scherzo».",
       pl: "Stąd pochodzi też nazwa części „Scherzo”.",
       uk: "Звідси походить і назва частини «Скерцо».",
       ur: "مشہور فارم ’سکرٹزو‘ (Scherzo) اسی لفظ سے ہے۔",
       tr: "Neşeli bölüm türü olan «Scherzo» adı da buradan gelir.",
-      ar: "ومنها أيضاً جاء اسم الحركة المرحة «Scherzo»."
+      ar: "ومنها أيضاً جاء اسم الحركة المرحة «Scherzo».",
+      sv: "Därav namnet på den muntra satstypen ”scherzo”.",
+      el: "Από την ίδια ρίζα και το ζωηρό μέρος «Scherzo»."
     }
   },
   "leggiero": {
@@ -1368,11 +1796,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Léger et aérien",
       es: "Ligero y ágil",
       it: "Leggero e agile",
+      nl: "Lichtvoetig & luchtig",
+      no: "Lett og smidig",
       pl: "Lekko i zwiewnie",
       uk: "Легко й повітряно",
       ur: "ہلکا پھلکا اور رواں",
       tr: "Hafif adımlı ve uçucu",
-      ar: "بخفة ورشاقة"
+      ar: "بخفة ورشاقة",
+      sv: "Lättfotat och luftigt",
+      el: "Ανάλαφρα και ευκίνητα"
     },
     desc: {
       de: "Leggiero (oder leggero): federnd, unbeschwert und ohne schweres Gewicht in den Tönen.",
@@ -1380,11 +1812,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Leggiero (ou leggero) : aérien, agile et sans lourdeur.",
       es: "Leggiero (o leggero): aéreo, ágil y sin peso excesivo.",
       it: "Leggiero (o leggero): scorrevole, aereo e privo di pesantezza.",
+      nl: "Leggiero (of leggero): verend, luchtig en moeiteloos zonder zwaar gewicht op de noten.",
+      no: "Leggiero (eller leggero): luftig, smidig og uanstrengt uten tyngde på tonene.",
       pl: "Leggiero (lub leggero): zwiewnie, zwinnie i bez ciężaru.",
       uk: "Леджеро: повітряно, рухливо й невагомо.",
       ur: "لیجیرو: ہوا کی طرح ہلکا، تیز اور بغیر بوجھ کے۔",
       tr: "Leggiero (veya leggero): esnek, zahmetsiz ve notalara ağır yük bindirmeden hafifçe çalınır.",
-      ar: "ليجيرو (Leggiero أو leggero): مرن وخفيف ورشيق دون ثقل على النغمات."
+      ar: "ليجيرو (Leggiero أو leggero): مرن وخفيف ورشيق دون ثقل على النغمات.",
+      sv: "Leggiero (eller leggero): luftigt, smidigt och utan tyngd på tonerna.",
+      el: "Leggiero (ή leggero): αέρινο, ευέλικτο και άκοπο, χωρίς βάρος στις νότες."
     },
     tip: {
       de: "Gegenteil von pesante (= schwer, gewichtig).",
@@ -1392,11 +1828,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Opposé à pesante (= lourd, appuyé).",
       es: "Opuesto a pesante (= pesado, rotundo).",
       it: "Opposto a pesante (= carico di peso).",
+      nl: "Tegenovergestelde van pesante (= zwaar, gewichtig).",
+      no: "Motsetningen til pesante (= tungt, vektig).",
       pl: "Przeciwieństwo pesante (= ciężko, ważko).",
       uk: "Протилежність pesante (= важко, вагомо).",
       ur: "pesante (بھاری) کی ضد۔",
       tr: "Pesante'nin (= ağır, oturaklı) tam karşıtıdır.",
-      ar: "نقيض pesante (= ثقيل وذو وزن)."
+      ar: "نقيض pesante (= ثقيل وذو وزن).",
+      sv: "Motsatsen till pesante (= tungt, tyngdfullt).",
+      el: "Αντίθετο του pesante (= βαριά)."
     }
   },
   "sotto-voce": {
@@ -1406,11 +1846,15 @@ const NOTATION_TERMS_I18N = {
       fr: "À mi-voix / murmuré",
       es: "A media voz / susurrado",
       it: "Sotto voce / sussurrato",
+      nl: "Gedempt / als gefluisterd",
+      no: "Dempet / halvhøyt",
       pl: "Półgłosem / szeptem",
       uk: "Упівголоса / приглушено",
       ur: "دھیمی سرگوشی کی طرح",
       tr: "Yarım sesle / fısıldar gibi",
-      ar: "بصوت خفيض / كالهمس"
+      ar: "بصوت خفيض / كالهمس",
+      sv: "Med halv röst / viskande",
+      el: "Ψιθυριστά / με μισή φωνή"
     },
     desc: {
       de: "Sotto voce („unter der Stimme“): gedämpft, geheimnisvoll und zurückgenommen – als würde man vertraulich flüstern.",
@@ -1418,11 +1862,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Sotto voce (« sous la voix ») : feutré, retenu et confidentiel, comme un murmure.",
       es: "Sotto voce («bajo la voz»): apagado, íntimo y contenido, como un susurro.",
       it: "Sotto voce: velato, raccolto e confidenziale, quasi un sussurro.",
+      nl: "Sotto voce (“onder de stem”): gedempt, geheimzinnig en ingetogen — alsof je vertrouwelijk fluistert.",
+      no: "Sotto voce («under stemmen»): dempet, hviskende og intimt – som å snakke lavt til side.",
       pl: "Sotto voce („pod głosem”): przytłumione, tajemnicze i wyciszone brzmienie.",
       uk: "Сотто воче («під голосом»): приглушено, інтимно й таємниче, немов пошепки.",
       ur: "سوتو ووچے: دبی ہوئی پُراسرار آواز، جیسے کوئی راز کی بات سرگوشی میں کہے۔",
       tr: "Sotto voce («sesin altında»): boğuk, gizemli ve geri çekilmiş — sanki sır verir gibi fısıldayarak.",
-      ar: "سوتو فوتشي («تحت الصوت»): مكبوت وغامض وحميم — وكأنك تهمس سراً."
+      ar: "سوتو فوتشي («تحت الصوت»): مكبوت وغامض وحميم — وكأنك تهمس سراً.",
+      sv: "Sotto voce (”under rösten”): dämpat, viskande och intimt – som när man säger något vid sidan av.",
+      el: "Sotto voce («κάτω από τη φωνή»): πνιχτά, ψιθυριστά και οικεία, σαν να μιλάς χαμηλόφωνα."
     },
     tip: {
       de: "Gilt nicht nur für Sänger, sondern auch für Streicher und Klavier!",
@@ -1430,11 +1878,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Vaut aussi bien pour le chant que pour les cordes ou le piano !",
       es: "No solo para voces: ¡también se usa en cuerdas y piano!",
       it: "Non solo per il canto, ma anche per archi e pianoforte!",
+      nl: "Geldt niet alleen voor zangers, maar ook voor strijkers en piano!",
+      no: "Brukes ikke bare for sangere, men også for strykere og piano!",
       pl: "Stosuje się nie tylko w śpiewie, lecz też na smyczkach i fortepianie!",
       uk: "Вживається не лише у вокалі, а й для струнних та фортепіано!",
       ur: "یہ صرف گلوکاروں کے لیے نہیں بلکہ پیانو اور تاروں کے لیے بھی آتا ہے۔",
       tr: "Yalnızca şarkıcılar için değil, yaylılar ve piyano için de kullanılır!",
-      ar: "لا يقتصر على المغنين فحسب، بل يُستخدم أيضاً للآلات الوترية والبيانو!"
+      ar: "لا يقتصر على المغنين فحسب، بل يُستخدم أيضاً للآلات الوترية والبيانو!",
+      sv: "Används inte bara för sångare utan även för stråkar och piano!",
+      el: "Δεν το συναντάς μόνο στο τραγούδι, αλλά και στα έγχορδα και στο πιάνο!"
     }
   },
 
@@ -1446,11 +1898,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Court et détaché",
       es: "Corto y separado",
       it: "Breve e staccato",
+      nl: "Kort & los van elkaar spelen",
+      no: "Kort og adskilt",
       pl: "Krótko i oddzielnie",
       uk: "Коротко й уривчасто",
       ur: "مختصر اور الگ الگ",
       tr: "Kısa ve kesik çal",
-      ar: "قصير ومتقطع"
+      ar: "قصير ومتقطع",
+      sv: "Kort och avskilt",
+      el: "Κοφτά και χωριστά"
     },
     desc: {
       de: "Staccato (Punkt über/unter dem Notenkopf): Der Ton wird kurz abgestoßen (oft etwa halbe klingende Dauer) – zwischen den Tönen entsteht Luft.",
@@ -1458,11 +1914,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Staccato (point au-dessus/dessous de la note) : chaque note est brève et détachée, avec de l’air entre les sons.",
       es: "Staccato (punto sobre/bajo la nota): cada nota suena corta y separada, dejando aire entre ellas.",
       it: "Staccato (punto sopra/sotto la nota): suono breve e separato, lasciando aria tra una nota e l’altra.",
+      nl: "Staccato (punt boven/onder de nootkop): speel elke noot kort en los (vaak ongeveer de halve klinkende duur) — zo ontstaat er ruimte tussen de noten.",
+      no: "Staccato (prikk over/under notehodet): spill hver tone kort og adskilt (omtrent halv klingende lengde) med klar luft imellom.",
       pl: "Staccato (kropka nad/pod główką): dźwięki krótkie i wyraźnie oddzielone od siebie.",
       uk: "Стакато (крапка над/під нотою): нота звучить коротко й уривчасто, з паузою до наступної.",
       ur: "اسٹاکاٹو (نوٹ کے اوپر/نیچے نقطہ): ہر نوٹ مختصر اور الگ کر کے بجانا۔",
       tr: "Staccato (nota başının üstünde/altında nokta): Nota kısa ve kesik çalınır (genellikle yazılı süresinin yakl. yarısı) — notalar arasında boşluk kalır.",
-      ar: "ستاكاتو (نقطة فوق رأس النغمة أو تحته): تُعزف النغمة قصيرة ومفصولة (غالباً نحو نصف مدتها المسموعة) مع فراغ واضح بين النغمات."
+      ar: "ستاكاتو (نقطة فوق رأس النغمة أو تحته): تُعزف النغمة قصيرة ومفصولة (غالباً نحو نصف مدتها المسموعة) مع فراغ واضح بين النغمات.",
+      sv: "Staccato (punkt över/under nothuvudet): spela varje ton kort och avskild (ungefär halva längden) med tydligt utrymme mellan tonerna.",
+      el: "Staccato (τελεία πάνω ή κάτω από την κεφαλή): παίξε κάθε νότα κοφτά και χωριστά (περίπου τη μισή διάρκεια), με καθαρό κενό ανάμεσα."
     },
     tip: {
       de: "Achtung: Punkt ÜBER/UNTER dem Kopf = staccato; Punkt RECHTS daneben = punktierte Note (+50 % Länge)!",
@@ -1470,11 +1930,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Attention : point AU-DESSUS/DESSOUS = staccato ; point À DROITE = note pointée (+50 %) !",
       es: "Ojo: punto ARRIBA/ABAJO = staccato; punto A LA DERECHA = puntillo (+50 % de duración)!",
       it: "Attenzione: punto SOPRA/SOTTO = staccato; punto A DESTRA = punto di valore (+50%)!",
+      nl: "Let op: punt BOVEN/ONDER de nootkop = staccato; punt RECHTS ernaast = gepunteerde noot (+50 % lengte)!",
+      no: "Pass på: prikk OVER/UNDER = staccato; prikk TIL HØYRE = punktert rytme (+50 % lengde)!",
       pl: "Uwaga: kropka NAD/POD = staccato; kropka PO PRAWEJ = wydłużenie rytmu o połowę!",
       uk: "Увага: крапка НАД/ПІД = стакато; крапка ПРАВОРУЧ = подовження тривалості на половину!",
       ur: "یاد رکھیں: اوپر/نیچے نقطہ = اسٹاکاٹو؛ دائیں طرف نقطہ = لمبائی میں 50% اضافہ!",
       tr: "Dikkat: Nota başının ÜSTÜNDE/ALTINDA nokta = staccato; SAĞINDA nokta = noktalı nota (+%50 süre)!",
-      ar: "انتبه: نقطة فوق/تحت الرأس = staccato؛ أما النقطة إلى يمينه = نغمة منقوطة (+50% مدة)!"
+      ar: "انتبه: نقطة فوق/تحت الرأس = staccato؛ أما النقطة إلى يمينه = نغمة منقوطة (+50% مدة)!",
+      sv: "Obs: punkt ÖVER/UNDER = staccato; punkt till HÖGER = punkterad rytm (+50 % längd)!",
+      el: "Προσοχή: τελεία ΠΑΝΩ/ΚΑΤΩ = staccato· τελεία ΔΕΞΙΑ = παρεστιγμένος ρυθμός (+50 % διάρκεια)!"
     }
   },
   "staccatissimo": {
@@ -1484,11 +1948,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Extrêmement bref et sec",
       es: "Extremadamente corto",
       it: "Estremamente breve",
+      nl: "Extreem kort & spits",
+      no: "Ekstremt kort og spisst",
       pl: "Wyjątkowo krótko i ostro",
       uk: "Надзвичайно коротко й гостро",
       ur: "انتہائی مختصر اور تیز",
       tr: "Aşırı kısa ve sivri",
-      ar: "قصير جداً وحاد"
+      ar: "قصير جداً وحاد",
+      sv: "Extremt kort och spetsigt",
+      el: "Εξαιρετικά κοφτά και αιχμηρά"
     },
     desc: {
       de: "Staccatissimo (spitzer Keil über/unter der Note): Noch kürzer, trockener und spitzer als normales Staccato.",
@@ -1496,11 +1964,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Staccatissimo (coin pointu) : encore plus bref et piqué que le staccato ordinaire.",
       es: "Staccatissimo (cuña puntiaguda): aún más corto y punzante que el staccato normal.",
       it: "Staccatissimo (cuneo appuntito): ancora più breve e pungente del normale staccato.",
+      nl: "Staccatissimo (scherpe wig boven/onder de noot): nog korter, droger en spitser dan normaal staccato.",
+      no: "Staccatissimo (spiss kile over/under noten): enda kortere, skarpere og spissere enn vanlig staccato.",
       pl: "Staccatissimo (ostry klin): jeszcze krócej i ostrzej niż zwykłe staccato.",
       uk: "Стакатисимо (гострий клин): ще коротше й гостріше, ніж звичайне стакато.",
       ur: "اسٹاکاٹی سیمو (نوک دار نشان): عام اسٹاکاٹو سے بھی زیادہ مختصر اور چست۔",
       tr: "Staccatissimo (notanın üstünde/altında sivri kama): Normal staccato'dan bile daha kısa, kuru ve keskin.",
-      ar: "ستاكاتيسيمو (وتد حاد فوق النغمة أو تحتها): أقصر وأجف وأكثر حدة من Staccato المعتاد."
+      ar: "ستاكاتيسيمو (وتد حاد فوق النغمة أو تحتها): أقصر وأجف وأكثر حدة من Staccato المعتاد.",
+      sv: "Staccatissimo (spetsig kil över/under noten): ännu kortare och spetsigare än vanligt staccato.",
+      el: "Staccatissimo (αιχμηρή σφήνα πάνω ή κάτω από τη νότα): ακόμη πιο κοντό, κοφτό και αιχμηρό από το συνηθισμένο staccato."
     },
     tip: {
       de: "Die Spitze des Keils zeigt immer zur Note.",
@@ -1508,11 +1980,15 @@ const NOTATION_TERMS_I18N = {
       fr: "La pointe du coin est toujours tournée vers la note.",
       es: "La punta de la cuña siempre señala hacia la nota.",
       it: "La punta del cuneo è sempre rivolta verso la nota.",
+      nl: "De punt van de wig wijst altijd naar de noot.",
+      no: "Spissen på kilen peker alltid mot noten.",
       pl: "Czubek klina zawsze wskazuje w stronę nuty.",
       uk: "Вістря клина завжди спрямоване до ноти.",
       ur: "اس کی نوک ہمیشہ نوٹ کی طرف اشارہ کرتی ہے۔",
       tr: "Kamanın sivri ucu her zaman notayı gösterir.",
-      ar: "يشير طرف الوتد المدبب دائماً نحو النغمة."
+      ar: "يشير طرف الوتد المدبب دائماً نحو النغمة.",
+      sv: "Kilens spets pekar alltid mot noten.",
+      el: "Η μύτη της σφήνας δείχνει πάντα προς τη νότα."
     }
   },
   "tenuto": {
@@ -1522,11 +1998,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Tenir toute la valeur",
       es: "Mantener todo su valor",
       it: "Tenere tutto il valore",
+      nl: "Vol aanhouden & benadrukken",
+      no: "Hold full lengde / lett tyngde",
       pl: "Wytrzymać pełną wartość",
       uk: "Витримати повну тривалість",
       ur: "پوری لمبائی تک ٹھہرانا",
       tr: "Tam değerinde tut ve vurgula",
-      ar: "إشباع المدة كاملةً مع ثقل لطيف"
+      ar: "إشباع المدة كاملةً مع ثقل لطيف",
+      sv: "Håll ut fullt och betona",
+      el: "Κράτα όλη την αξία"
     },
     desc: {
       de: "Tenuto (waagerechter Strich über/unter der Note): Den Ton über seine volle Dauer tragen und sanft gewichtsvoll hervorheben.",
@@ -1534,11 +2014,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Tenuto (trait horizontal) : tenir la note dans toute sa valeur avec un léger appui.",
       es: "Tenuto (raya horizontal): sostener la nota en toda su duración con un leve peso.",
       it: "Tenuto (trattino orizzontale): sostenere la nota per l’intero valore con morbido peso.",
+      nl: "Tenuto (horizontaal streepje boven/onder de noot): houd de noot over de volledige genoteerde lengte aan met een lichte nadruk.",
+      no: "Tenuto (vannrett strek over/under noten): hold tonen i hele sin noterte lengde med myk tyngde.",
       pl: "Tenuto (pozioma kreska): utrzymać dźwięk przez całą jego wartość z miękkim ciężarem.",
       uk: "Тенуто (горизонтальна риска): витримати ноту повністю, з м’якою вагомістю.",
       ur: "ٹینوٹو (افقی لکیر): نوٹ کو اس کی پوری مقررہ مدت تک نرم وزن کے ساتھ بجانا۔",
       tr: "Tenuto (notanın üstünde/altında yatay çizgi): Notayı tam yazılı süresi boyunca tut ve yumuşak bir ağırlıkla öne çıkar.",
-      ar: "تينوتو (شرطة أفقية فوق النغمة أو تحتها): مدّ النغمة طوال قيمتها الزمنية كاملةً مع إبرازها بثقل لطيف."
+      ar: "تينوتو (شرطة أفقية فوق النغمة أو تحتها): مدّ النغمة طوال قيمتها الزمنية كاملةً مع إبرازها بثقل لطيف.",
+      sv: "Tenuto (vågrätt streck över/under noten): håll tonen hela dess noterade längd med lätt tyngd.",
+      el: "Tenuto (οριζόντια γραμμή πάνω ή κάτω από τη νότα): κράτα τη νότα σε όλη τη γραμμένη διάρκεια, με απαλό βάρος."
     },
     tip: {
       de: "Das genaue Gegenteil von Staccato: breit und getragen statt kurz.",
@@ -1546,11 +2030,15 @@ const NOTATION_TERMS_I18N = {
       fr: "L’opposé du staccato : plein et tenu plutôt que court.",
       es: "Lo contrario al staccato: pleno y sostenido.",
       it: "L’opposto dello staccato: pieno e sostenuto.",
+      nl: "Het tegenovergestelde van staccato: breed en aangehouden in plaats van kort.",
+      no: "Motsetningen til staccato: bredt og fullengde i stedet for kort.",
       pl: "Przeciwieństwo staccato: szeroko i w pełni.",
       uk: "Протилежність стакато: повно й витримано.",
       ur: "اسٹاکاٹو کی ضد: مختصر کے بجائے بھرپور اور کشادہ۔",
       tr: "Staccato'nun tam tersidir: kısa değil, geniş ve doygun.",
-      ar: "عكس Staccato تماماً: عريض وممتد بدلاً من قصير."
+      ar: "عكس Staccato تماماً: عريض وممتد بدلاً من قصير.",
+      sv: "Motsatsen till staccato: brett och fullt utspelat i stället för kort.",
+      el: "Το αντίθετο του staccato: πλατιά και σε όλη τη διάρκεια αντί για κοφτά."
     }
   },
   "portato": {
@@ -1560,11 +2048,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Portato (lourdé / doux)",
       es: "Portato (suavemente separado)",
       it: "Portato (legato morbido)",
+      nl: "Zacht gescheiden (semi-legato)",
+      no: "Mykt adskilt under bue",
       pl: "Portato (miękko oddzielone)",
       uk: "Портато (м’яко розділено)",
       ur: "نرم انداز میں ہلکا سا الگ",
       tr: "Yumuşakça ayrılmış (yarı legato)",
-      ar: "مفصول بنعومة (نصف ليغاتو)"
+      ar: "مفصول بنعومة (نصف ليغاتو)",
+      sv: "Mjukt åtskilt (halvlegato)",
+      el: "Απαλά χωρισμένα (μισό legato)"
     },
     desc: {
       de: "Portato / Non-legato (Punkte oder Striche unter einem Bogen): Die Töne bleiben weich verbunden, werden aber sanft voneinander abgesetzt.",
@@ -1572,11 +2064,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Portato (points sous une liaison) : les notes restent liées dans un même geste mais doucement articulées.",
       es: "Portato (puntos bajo ligadura): las notas fluyen juntas pero con una suave separación.",
       it: "Portato (punti sotto legatura): suono morbido, a metà tra legato e staccato.",
+      nl: "Portato / non-legato (punten of streepjes onder een boog): de tonen blijven zacht verbonden, maar worden licht van elkaar losgemaakt.",
+      no: "Portato (prikker eller streker under en bue): tonene henger mykt sammen, men artikuleres lett fra hverandre.",
       pl: "Portato (kropki pod łukiem): dźwięki lekko pulsują, między legato a staccato.",
       uk: "Портато (крапки під лігою): звуки м’яко відокремлені — щось середнє між legato і staccato.",
       ur: "پورٹاٹو (قوس کے نیچے نقطے): لیگاٹو اور اسٹاکاٹو کے درمیان نرم انداز۔",
       tr: "Portato / Non-legato (bir bağın altında noktalar veya çizgiler): Notalar yumuşakça bağlı kalır ama hafifçe birbirinden ayrılır.",
-      ar: "بورتاتو / غير ليغاتو (نقاط أو شرطات تحت قوس): تبقى النغمات متصلة بنعومة مع فصل لطيف بين كل نغمة وأخرى."
+      ar: "بورتاتو / غير ليغاتو (نقاط أو شرطات تحت قوس): تبقى النغمات متصلة بنعومة مع فصل لطيف بين كل نغمة وأخرى.",
+      sv: "Portato (punkter eller streck under en båge): tonerna hänger mjukt ihop men är ändå lätt åtskilda.",
+      el: "Portato (τελείες ή γραμμές κάτω από σύζευξη έκφρασης): οι νότες μένουν απαλά δεμένες, αλλά ξεχωρίζουν ελαφρά."
     },
     tip: {
       de: "Klingt wie ein sanftes „da-da-da“ statt scharfem „t-t-t“.",
@@ -1584,11 +2080,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Sonne comme un doux « da-da-da » plutôt qu’un sec « ta-ta-ta ».",
       es: "Suena como un suave «da-da-da» en vez de un seco «ta-ta-ta».",
       it: "Suona come un morbido «da-da-da» invece di un secco «ta-ta-ta».",
+      nl: "Klinkt als een zacht “da-da-da” in plaats van een scherp “t-t-t”.",
+      no: "Låter som et mykt «da-da-da» fremfor et skarpt «t-t-t».",
       pl: "Brzmi jak miękkie „da-da-da” zamiast ostrego „ta-ta-ta”.",
       uk: "Звучить як м’яке «да-да-да» замість різкого «та-та-та».",
       ur: "تیز ’ت ت ت‘ کے بجائے نرم ’دا دا دا‘ جیسا سنائی دیتا ہے۔",
       tr: "Keskin «t-t-t» yerine yumuşak bir «da-da-da» gibi duyulur.",
-      ar: "يبدو صوته مثل «دا-دا-دا» ناعمة بدلاً من «ت-ت-ت» حادة."
+      ar: "يبدو صوته مثل «دا-دا-دا» ناعمة بدلاً من «ت-ت-ت» حادة.",
+      sv: "Låter som ett mjukt ”da-da-da” i stället för ett skarpt ”t-t-t”.",
+      el: "Ακούγεται σαν απαλό «ντα-ντα-ντα» και όχι σαν κοφτό «τ-τ-τ»."
     }
   },
   "accent": {
@@ -1598,11 +2098,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Accent",
       es: "Acento",
       it: "Accento",
+      nl: "Accent",
+      no: "Aksent",
       pl: "Akcent",
       uk: "Акцент",
       ur: "ایکسنٹ (زور)",
       tr: "Aksan",
-      ar: "النبر (أكسنت)"
+      ar: "النبر (أكسنت)",
+      sv: "Accent",
+      el: "Τονισμός"
     },
     short: {
       de: "Note kräftig betonen",
@@ -1610,11 +2114,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Accentuer la note",
       es: "Acentuar la nota",
       it: "Accentuare la nota",
+      nl: "Noot krachtig benadrukken",
+      no: "Fremhev / beton tonen",
       pl: "Zaakcentować dźwięk",
       uk: "Виділити ноту акцентом",
       ur: "نوٹ پر زور دینا",
       tr: "Notayı güçlü vurgula",
-      ar: "نبر النغمة بقوة"
+      ar: "نبر النغمة بقوة",
+      sv: "Betona tonen kraftigt",
+      el: "Τόνισε τη νότα"
     },
     desc: {
       de: "Akzent (> über/unter einer Note): Diese Note hebt sich durch klaren, kräftigen Anschlag deutlich von den Nachbarnoten ab.",
@@ -1622,11 +2130,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Accent (> sur/sous une note) : donne une attaque nettement plus marquée que les notes voisines.",
       es: "Acento (> sobre/bajo una nota): destaca la nota con un ataque más enérgico.",
       it: "Accento (> sopra/sotto una nota): mette in rilievo la nota con un attacco più incisivo.",
+      nl: "Accent (> boven/onder een noot): geeft de gemarkeerde noot een duidelijke, krachtigere aanzet dan de omliggende noten.",
+      no: "Aksent (> over/under en note): gir den merkede tonen et tydelig, sterkere anslag enn nabotonene.",
       pl: "Akcent (> nad/pod nutą): wyraźne wyróżnienie pojedynczego dźwięku mocniejszym atakiem.",
       uk: "Акцент (> над/під нотою): чітко виділяє ноту сильнішою атакою.",
       ur: "ایکسنٹ (>): اس نوٹ کو ارد گرد کے نوٹوں سے زیادہ واضح اور مضبوط بجانا۔",
       tr: "Aksan / Vurgu (notanın üstünde/altında >): Bu nota net ve güçlü bir atakla komşu notalardan belirgin biçimde ayrılır.",
-      ar: "نبر / أكسنت (> فوق النغمة أو تحتها): تبرز هذه النغمة بضربة واضحة وأقوى من النغمات المجاورة لها."
+      ar: "نبر / أكسنت (> فوق النغمة أو تحتها): تبرز هذه النغمة بضربة واضحة وأقوى من النغمات المجاورة لها.",
+      sv: "Accent (> över/under en not): ger den markerade tonen ett tydligare, kraftigare anslag än tonerna runt om.",
+      el: "Τονισμός (> πάνω ή κάτω από μια νότα): δίνει στη σημειωμένη νότα πιο καθαρή, δυνατή αρχή από τις γύρω της."
     },
     tip: {
       de: "Klein über einer Note = Akzent; lang über mehrere Takte = Decrescendo-Gabel.",
@@ -1634,11 +2146,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Petit sur une note = accent ; long sur plusieurs temps = decrescendo.",
       es: "Pequeño sobre una nota = acento; largo = decrescendo.",
       it: "Piccolo su una nota = accento; lungo = decrescendo.",
+      nl: "Klein boven één noot = accent; lang over meerdere maten = decrescendovork.",
+      no: "Liten på én note = aksent; strukket over flere slag = decrescendo-gaffel.",
       pl: "Mały nad jedną nutą = akcent; długi = decrescendo.",
       uk: "Малий над нотою = акцент; довгий = декрещендо.",
       ur: "ایک نوٹ پر چھوٹا = ایکسنٹ؛ لمبا پھیلا ہوا = ڈیکریشینڈو۔",
       tr: "Tek notanın üstünde küçük = vurgu; birkaç vuruşa uzanan büyük = decrescendo çatalı.",
-      ar: "علامة صغيرة فوق نغمة واحدة = نبر؛ وعلامة طويلة تمتد عبر عدة نبضات = ديكريشندو."
+      ar: "علامة صغيرة فوق نغمة واحدة = نبر؛ وعلامة طويلة تمتد عبر عدة نبضات = ديكريشندو.",
+      sv: "Liten på en enda not = accent; utdragen över flera slag = decrescendokil.",
+      el: "Μικρό πάνω σε μία νότα = τονισμός· απλωμένο σε χτύπους = ψαλίδι decrescendo."
     }
   },
   "marcato": {
@@ -1648,11 +2164,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Très accentué et marqué",
       es: "Muy acentuado y marcado",
       it: "Molto marcato e incisivo",
+      nl: "Zeer scherp & krachtig benadrukt",
+      no: "Kraftig markert og skarpt",
       pl: "Bardzo mocno i ostro",
       uk: "Дуже різко й підкреслено",
       ur: "نہایت تیز اور نمایاں زور",
       tr: "Çok keskin ve güçlü vurgulu",
-      ar: "نبر حاد وقوي جداً"
+      ar: "نبر حاد وقوي جداً",
+      sv: "Mycket skarpt och kraftigt betonat",
+      el: "Πολύ έντονος, αιχμηρός τονισμός"
     },
     desc: {
       de: "Marcato (Dach ^ über der Note): Kräftiger und bissiger als ein normaler Akzent (>), oft auch etwas kürzer abgestoßen.",
@@ -1660,11 +2180,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Marcato (accent circonflexe ^) : plus percutant qu’un accent normal, souvent un peu sec.",
       es: "Marcato (tejado ^): más intenso y tajante que el acento normal (>).",
       it: "Marcato (tetto ^): più energico e incisivo del normale accento (>).",
+      nl: "Marcato (dakje ^ boven de noot): krachtiger en scherper dan een gewoon accent (>), vaak ook iets korter afgestoten.",
+      no: "Marcato (takformet ^ over noten): sterkere og skarpere enn vanlig aksent (>), ofte lett adskilt.",
       pl: "Marcato (daszek ^): mocniejsze i bardziej cięte niż zwykły akcent (>).",
       uk: "Маркато (дашок ^): сильніше й різкіше за звичайний акцент (>).",
       ur: "مارکاٹو (^): عام ایکسنٹ سے زیادہ سخت اور تیز جھٹکا۔",
       tr: "Marcato (notanın üstünde çatı ^): Normal vurgudan (>) daha güçlü ve serttir, çoğu zaman biraz daha kısa kesilir.",
-      ar: "ماركاتو (علامة ^ فوق النغمة): أقوى وأحدّ من النبر العادي (>)، وغالباً ما يكون منفصلاً قليلاً."
+      ar: "ماركاتو (علامة ^ فوق النغمة): أقوى وأحدّ من النبر العادي (>)، وغالباً ما يكون منفصلاً قليلاً.",
+      sv: "Marcato (tak ^ över noten): starkare och slagkraftigare än en vanlig accent (>), ofta lite avskilt.",
+      el: "Marcato (σκεπή ^ πάνω από τη νότα): πιο δυνατό και έντονο από τον συνηθισμένο τονισμό (>), συχνά και λίγο αποκομμένο."
     },
     tip: {
       de: "Sieht aus wie ein steiles Dach – genauso „spitz“ klingt der Anschlag.",
@@ -1672,11 +2196,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Ressemble à un toit pointu, aussi incisif que son attaque.",
       es: "Parece un tejado picudo — y suena igual de incisivo.",
       it: "Sembra un tetto appuntito — e ha la stessa incisività.",
+      nl: "Ziet eruit als een scherp dakje — en klinkt net zo puntig.",
+      no: "Ser ut som et spisst hustak – og låter like markant.",
       pl: "Wygląda jak ostry daszek — tak samo ostro brzmi atak.",
       uk: "Схожий на гострий дашок — таким самим є й удар.",
       ur: "نوک دار چھت کی طرح دکھتا ہے اور آواز میں بھی اتنا ہی تیز ہے۔",
       tr: "Dik bir çatıya benzer — atağı da tıpkı öyle «sivri» duyulur.",
-      ar: "يشبه سقفاً حاداً — وتبدو الضربة الصوتية حادة مثله تماماً."
+      ar: "يشبه سقفاً حاداً — وتبدو الضربة الصوتية حادة مثله تماماً.",
+      sv: "Ser ut som ett spetsigt hustak – och låter lika slagkraftigt.",
+      el: "Μοιάζει με μυτερή σκεπή και ακούγεται εξίσου έντονο."
     }
   },
   "legato-slur": {
@@ -1686,11 +2214,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Liaison d’expression (legato)",
       es: "Ligadura de expresión (legato)",
       it: "Legatura di portamento (legato)",
+      nl: "Legatoboog (legato)",
+      no: "Legatobue (legato)",
       pl: "Łuk legato",
       uk: "Ліга (легато)",
       ur: "سلر (لیگاٹو)",
       tr: "Bağ (legato)",
-      ar: "قوس الربط (ليغاتو)"
+      ar: "قوس الربط (ليغاتو)",
+      sv: "Legatobåge",
+      el: "Σύζευξη έκφρασης (legato)"
     },
     short: {
       de: "Weich gebunden (Legato)",
@@ -1698,11 +2230,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Lié / coulé (legato)",
       es: "Ligado suavemente (legato)",
       it: "Legato e scorrevole",
+      nl: "Vloeiend verbonden (legato)",
+      no: "Mykt bundet (legatobue)",
       pl: "Płynnie połączone (legato)",
       uk: "Плавно й зв’язно (легато)",
       ur: "نرمی سے ملا کر بجانا (لیگاٹو)",
       tr: "Yumuşakça bağlı (Legato)",
-      ar: "متصل بسلاسة (ليغاتو)"
+      ar: "متصل بسلاسة (ليغاتو)",
+      sv: "Mjukt bundet (legato)",
+      el: "Ομαλά δεμένα (legato)"
     },
     desc: {
       de: "Bindebogen / Phrasierungsbogen (Bogen über verschiedenen Tonhöhen): Die Töne gehen lückenlos und gesanglich ineinander über (legato).",
@@ -1710,11 +2246,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Liaison d’expression (courbe sur des hauteurs différentes) : jouer les notes liées sans coupure (legato).",
       es: "Ligadura de expresión (sobre notas distintas): unir los sonidos con fluidez sin cortes (legato).",
       it: "Legatura di frase (su altezze diverse): collegare le note senza stacchi (legato).",
+      nl: "Legatoboog / fraseerboog (boog over verschillende toonhoogtes): speel de noten vloeiend en zonder onderbreking aan elkaar (legato).",
+      no: "Legatobue / fraseringsbue (bue over ulike tonehøyder): spill tonene mykt sammenbundet uten hørbart opphold (legato).",
       pl: "Łuk frazowy / legato (nad różnymi wysokościami): grać dźwięki płynnie i bez przerw.",
       uk: "Фразувальна ліга (над різними висотами): грати ноти плавно, без розривів (легато).",
       ur: "سلر (مختلف سُروں کے اوپر قوس): نوٹوں کو بغیر وقفے کے نرمی سے جوڑ کر بجانا۔",
       tr: "Legato bağı / Cümleleme bağı (farklı perdeler üzerindeki yay): Notalar arada boşluk olmadan, akıcı ve şarkı gibi birbirine bağlanır (legato).",
-      ar: "قوس الوصل / قوس العبارة (قوس يمتد فوق نغمات مختلفة الطبقة): تنتقل النغمات إلى بعضها بسلاسة وغنائية دون فجوة مسموعة (legato)."
+      ar: "قوس الوصل / قوس العبارة (قوس يمتد فوق نغمات مختلفة الطبقة): تنتقل النغمات إلى بعضها بسلاسة وغنائية دون فجوة مسموعة (legato).",
+      sv: "Legatobåge (båge över olika tonhöjder): spela tonerna mjukt sammanbundna utan hörbart glapp.",
+      el: "Σύζευξη έκφρασης (καμπύλη πάνω από διαφορετικά ύψη): παίξε τις νότες ομαλά δεμένες, χωρίς κενό που να ακούγεται (legato)."
     },
     tip: {
       de: "Merke: Verschiedene Tonhöhen = Bindebogen (legato). Gleiche Tonhöhe = Haltebogen!",
@@ -1722,11 +2262,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Règle : Hauteurs différentes = liaison legato. Même hauteur = liaison de prolongation !",
       es: "Regla: Notas distintas = ligadura legato. Misma altura = ligadura de prolongación.",
       it: "Regola: Altezze diverse = legato. Stessa altezza = legatura di valore!",
+      nl: "Onthoud: verschillende toonhoogtes = legatoboog (legato). Dezelfde toonhoogte = overbindingsboog!",
+      no: "Regel: Ulike tonehøyder = legatobue. Samme tonehøyde = bindebue!",
       pl: "Zasada: Różne wysokości = legato. Ta sama wysokość = łuk przedłużający!",
       uk: "Правило: Різні висоти = ліга легато. Однакова висота = ліга подовження!",
       ur: "اصول: مختلف سُر = لیگاٹو؛ ایک ہی سُر = ٹائی (لمبائی کا جوڑ)!",
       tr: "Kural: Farklı sesler = legato bağı. Aynı ses = uzatma bağı!",
-      ar: "تذكّر: طبقات مختلفة = قوس وصل (legato). الطبقة نفسها = قوس ربط زمني (Tie)!"
+      ar: "تذكّر: طبقات مختلفة = قوس وصل (legato). الطبقة نفسها = قوس ربط زمني (Tie)!",
+      sv: "Regel: olika tonhöjder = legatobåge. Samma tonhöjd = bindebåge!",
+      el: "Κανόνας: διαφορετικά ύψη = σύζευξη έκφρασης (legato). Ίδιο ύψος = σύζευξη διαρκείας!"
     }
   },
   "tie": {
@@ -1736,11 +2280,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Liaison de prolongation",
       es: "Ligadura de prolongación",
       it: "Legatura di valore",
+      nl: "Overbindingsboog",
+      no: "Bindebue",
       pl: "Łuk wiążący",
       uk: "Ліга подовження",
       ur: "ٹائی (جوڑنے والی قوس)",
       tr: "Uzatma bağı",
-      ar: "قوس الإطالة"
+      ar: "قوس الإطالة",
+      sv: "Bindebåge",
+      el: "Σύζευξη διαρκείας"
     },
     short: {
       de: "Notenwerte addieren (Haltebogen)",
@@ -1748,11 +2296,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Liaison de prolongation",
       es: "Ligadura: sumar duraciones",
       it: "Legatura di valore (somma)",
+      nl: "Nootwaarden optellen (overbindingsboog)",
+      no: "Bindebue: slå sammen lengder",
       pl: "Łuk: złączyć czas trwania",
       uk: "Ліга подовження (один звук)",
       ur: "ٹائی: ایک ہی سُر کو لمبا کرنا",
       tr: "Nota sürelerini birleştir (uzatma bağı)",
-      ar: "جمع قيم النغمات (قوس الربط)"
+      ar: "جمع قيم النغمات (قوس الربط)",
+      sv: "Lägger ihop notvärden",
+      el: "Πρόσθεση διαρκειών"
     },
     desc: {
       de: "Haltebogen (Bogen zwischen zwei exakt gleichen Tonhöhen): Der zweite Ton wird NICHT neu angeschlagen – beide Notenwerte verschmelzen zu einem langen Ton.",
@@ -1760,11 +2312,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Liaison de prolongation (entre deux notes de même hauteur) : ne pas réattaquer la 2e note, additionner leurs durées.",
       es: "Ligadura de prolongación (misma altura): NO volver a atacar la segunda nota; sumar ambas duraciones.",
       it: "Legatura di valore (stessa altezza): NON ribattere la seconda nota, ma sommare le durate.",
+      nl: "Overbindingsboog (boog tussen twee exact gelijke toonhoogtes): sla de tweede noot NIET opnieuw aan — houd beide nootwaarden aan als één lange toon.",
+      no: "Bindebue (bue mellom to like tonehøyder): IKKE slå an den andre noten – hold tonen gjennom begge verdiene samlet.",
       pl: "Łuk przedłużający (dwa identyczne dźwięki): NIE uderzaj drugiej nuty — połącz ich czas trwania.",
       uk: "Ліга подовження (дві однакові ноти): другу ноту НЕ грати заново — їхні тривалості додаються.",
       ur: "ٹائی (دو ایک جیسے سُروں کو ملانے والی قوس): دوسرا نوٹ دوبارہ نہیں بجاتے بلکہ پہلا ہی جاری رہتا ہے۔",
       tr: "Uzatma bağı (birebir aynı iki perdeyi birleştiren yay): İkinci nota yeniden ÇALINMAZ — iki süre birleşerek tek bir uzun ses olur.",
-      ar: "قوس الربط (قوس يربط نغمتين متطابقتين تماماً في الطبقة): لا تُعاد ضربة النغمة الثانية، بل تندمج القيمتان الزمنيتان في نغمة واحدة طويلة."
+      ar: "قوس الربط (قوس يربط نغمتين متطابقتين تماماً في الطبقة): لا تُعاد ضربة النغمة الثانية، بل تندمج القيمتان الزمنيتان في نغمة واحدة طويلة.",
+      sv: "Bindebåge (båge mellan två likadana tonhöjder): slå INTE an den andra noten igen – håll ut den sammanlagda längden.",
+      el: "Σύζευξη διαρκείας (καμπύλη ανάμεσα σε δύο ίδια ύψη): ΜΗΝ ξαναχτυπάς τη δεύτερη νότα, κράτα τη συνολική διάρκεια."
     },
     tip: {
       de: "Oft über einen Taktstrich hinweg, um lange Töne oder Synkopen zu notieren.",
@@ -1772,11 +2328,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Traverse souvent une barre de mesure pour prolonger un son ou écrire une syncope.",
       es: "Suele cruzar la barra de compás para notas largas o síncopas.",
       it: "Attraversa spesso la stanghetta di battuta per suoni lunghi o sincopi.",
+      nl: "Loopt vaak over een maatstreep heen om lange tonen of syncopen te noteren.",
+      no: "Går ofte over taktstreken for å notere lange toner eller synkoper.",
       pl: "Często przechodzi przez kreskę taktową przy długich dźwiękach i synkopach.",
       uk: "Часто перетинає тактову риску для довгих звуків або синкоп.",
       ur: "اکثر بار لائن کے پار طویل سُر یا سنکوپیشن لکھنے کے کام آتا ہے۔",
       tr: "Uzun sesleri veya senkopları yazmak için sıkça ölçü çizgisinin üzerinden geçer.",
-      ar: "يمتد غالباً عبر خط المازورة لكتابة النغمات الطويلة أو الإيقاعات المتزامنة (السنكوب)."
+      ar: "يمتد غالباً عبر خط المازورة لكتابة النغمات الطويلة أو الإيقاعات المتزامنة (السنكوب).",
+      sv: "Går ofta över ett taktstreck för att skriva långa toner eller synkoper.",
+      el: "Συχνά περνά πάνω από διαστολή, για μακριές κρατημένες νότες ή συγκοπές."
     }
   },
   "trill": {
@@ -1786,11 +2346,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Trille",
       es: "Trino",
       it: "Trillo",
+      nl: "Triller",
+      no: "Trille",
       pl: "Tryl",
       uk: "Трель",
       ur: "ٹرِل",
       tr: "Tril",
-      ar: "الزغردة (تريل)"
+      ar: "الزغردة (تريل)",
+      sv: "Drill",
+      el: "Τρίλια"
     },
     short: {
       de: "Schneller Wechsel zum Oberton",
@@ -1798,11 +2362,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Alternance rapide (trille)",
       es: "Alternancia rápida (trino)",
       it: "Alternanza rapida (trillo)",
+      nl: "Snelle afwisseling met bovenliggende noot",
+      no: "Rask veksling med nabotonen over",
       pl: "Szybka naprzemienność (tryl)",
       uk: "Швидке чергування (трель)",
       ur: "اوپر والے سُر کے ساتھ تیز ردوبدل",
       tr: "Üst komşu sesle hızlı değişim",
-      ar: "تبديل سريع مع النغمة الأعلى"
+      ar: "تبديل سريع مع النغمة الأعلى",
+      sv: "Snabb växling med tonen ovanför",
+      el: "Γρήγορη εναλλαγή με την πάνω νότα"
     },
     desc: {
       de: "Triller (tr oder tr~~~): Rascher, gleichmäßiger Wechsel zwischen der notierten Hauptnote und der nächsthöheren Tonleiterstufe.",
@@ -1810,11 +2378,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Trille (tr ou tr~~~) : battement rapide et régulier entre la note écrite et le degré supérieur de la gamme.",
       es: "Trino (tr o tr~~~): alternancia rápida entre la nota escrita y el grado inmediatamente superior.",
       it: "Trillo (tr o tr~~~): alternanza rapida tra la nota scritta e il grado superiore della scala.",
+      nl: "Triller (tr of tr~~~): snelle, gelijkmatige afwisseling tussen de genoteerde hoofdnoot en de eerstvolgende hogere toonladdertrap.",
+      no: "Trille (tr eller tr~~~): rask, jevn veksling mellom hovedtonen og skalatrinnet rett over den.",
       pl: "Tryl (tr lub tr~~~): szybka, równa zmiana między zapisanym dźwiękiem a wyższym stopniem gamy.",
       uk: "Трель (tr або tr~~~): швидке рівномірне чергування основної ноти з сусідньою вищою.",
       ur: "ٹرل (tr): لکھے ہوئے نوٹ اور اس کے فوراً اوپر والے سُر کے درمیان تیز ردوبدل۔",
       tr: "Tril (tr veya tr~~~): Yazılı ana nota ile dizideki bir üst basamağı arasında hızlı ve düzenli gidip gelme.",
-      ar: "تريل (tr أو tr~~~): تبديل سريع ومنتظم بين النغمة الأساسية المكتوبة والدرجة السلمية التي تعلوها مباشرة."
+      ar: "تريل (tr أو tr~~~): تبديل سريع ومنتظم بين النغمة الأساسية المكتوبة والدرجة السلمية التي تعلوها مباشرة.",
+      sv: "Drill (tr eller tr~~~): snabb, jämn växling mellan den noterade tonen och skaltonen direkt ovanför.",
+      el: "Τρίλια (tr ή tr~~~): γρήγορη, ομοιόμορφη εναλλαγή ανάμεσα στη γραμμένη νότα και την αμέσως ψηλότερη βαθμίδα της κλίμακας."
     },
     tip: {
       de: "Eine Wellenlinie zeigt genau an, wie lange getrillert wird.",
@@ -1822,11 +2394,15 @@ const NOTATION_TERMS_I18N = {
       fr: "La ligne ondulée indique exactement la durée du trille.",
       es: "La línea ondulada indica cuánto dura exactamente el trino.",
       it: "La linea ondulata mostra con precisione la durata del trillo.",
+      nl: "Een golflijn geeft precies aan hoe lang de triller duurt.",
+      no: "En bølgelinje viser nøyaktig hvor lenge trillen varer.",
       pl: "Falista linia precyzyjnie pokazuje czas trwania trylu.",
       uk: "Хвиляста лінія точно показує тривалість трелі.",
       ur: "لہراتی ہوئی لکیر بتاتی ہے کہ ٹرل کتنی دیر تک جاری رہے گا۔",
       tr: "Dalgalı çizgi trilin tam olarak ne kadar süreceğini gösterir.",
-      ar: "يُبيّن الخط المتموج بدقة طول المدة التي يستمر فيها التريل."
+      ar: "يُبيّن الخط المتموج بدقة طول المدة التي يستمر فيها التريل.",
+      sv: "En våglinje visar exakt hur länge drillen pågår.",
+      el: "Μια κυματιστή γραμμή δείχνει ακριβώς πόσο κρατά η τρίλια."
     }
   },
   "mordent": {
@@ -1836,11 +2412,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Mordant / Pincé",
       es: "Mordente",
       it: "Mordente",
+      nl: "Mordent / praller",
+      no: "Mordent / pralltrille",
       pl: "Mordent / Praltriller",
       uk: "Мордент / Прал-трель",
       ur: "مورڈنٹ",
       tr: "Mordan",
-      ar: "المُردنت"
+      ar: "المُردنت",
+      sv: "Mordent / pralldrill",
+      el: "Μορντέντε / Αντεστραμμένο μορντέντε"
     },
     short: {
       de: "Kurzer Wechsel zur Nachbarnote",
@@ -1848,11 +2428,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Ornement bref (mordant)",
       es: "Adorno breve (mordente)",
       it: "Abbellimento breve (mordente)",
+      nl: "Korte wisseling naar de buurnoot",
+      no: "Kort én-stegs forsiringsfigur",
       pl: "Krótka ozdoba (mordent)",
       uk: "Коротка прикраса (мордент)",
       ur: "پڑوسی سُر کا تیز جھٹکا (مورڈنٹ)",
       tr: "Komşu sesle kısa süsleme",
-      ar: "تبديل خاطف مع النغمة المجاورة"
+      ar: "تبديل خاطف مع النغمة المجاورة",
+      sv: "Kort växling till grannton",
+      el: "Γρήγορη εναλλαγή με διπλανή νότα"
     },
     desc: {
       de: "Pralltriller (ohne Strich: Hauptnote–oberer Nachbar–Hauptnote) und Mordent (mit senkrechtem Strich: Hauptnote–unterer Nachbar–Hauptnote).",
@@ -1860,11 +2444,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Mordant supérieur (sans trait : note–supérieure–note) et inférieur (barré : note–inférieure–note).",
       es: "Mordente superior (sin barra: nota–superior–nota) e inferior (con barra: nota–inferior–nota).",
       it: "Mordente superiore (senza taglio: nota–superiore–nota) e inferiore (tagliato: nota–inferiore–nota).",
+      nl: "Praller (zonder streepje: hoofdnoot–bovenbuurnoot–hoofdnoot) en mordent (met verticaal streepje: hoofdnoot–onderbuurnoot–hoofdnoot).",
+      no: "Pralltrille (uten loddrett strek: hoved–over–hoved) og mordent (med loddrett strek: hoved–under–hoved).",
       pl: "Mordent górny (bez kreski: główna–górna–główna) i dolny (przekreślony: główna–dolna–główna).",
       uk: "Верхній мордент (без риски: головна–верхня–головна) і нижній (перекреслений: головна–нижня–головна).",
       ur: "مورڈنٹ: بغیر لکیر کے اوپر والے سُر کو چھو کر واپسی؛ عمودی لکیر کے ساتھ نیچے والے سُر کو چھو کر واپسی۔",
       tr: "Üst mordan (çizgisiz: ana ses–üst komşu–ana ses) ve alt mordan (dikey çizgili: ana ses–alt komşu–ana ses).",
-      ar: "موردنت علوي (بلا خط عمودي: الأساسية–المجاورة العليا–الأساسية) وموردنت سفلي (بخط عمودي قاطع: الأساسية–المجاورة السفلى–الأساسية)."
+      ar: "موردنت علوي (بلا خط عمودي: الأساسية–المجاورة العليا–الأساسية) وموردنت سفلي (بخط عمودي قاطع: الأساسية–المجاورة السفلى–الأساسية).",
+      sv: "Pralldrill (utan lodrätt streck: huvudton–övre–huvudton) och mordent (med lodrätt streck: huvudton–undre–huvudton).",
+      el: "Πάνω μορντέντε (χωρίς κάθετη γραμμή: κύρια–πάνω–κύρια) και κάτω μορντέντε (με κάθετη γραμμή: κύρια–κάτω–κύρια)."
     },
     tip: {
       de: "Eselsbrücke: Der Strich geht nach UNTEN durch → unterer Mordent!",
@@ -1872,11 +2460,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Astuce : la barre descend à travers le signe → mordant inférieur !",
       es: "Truco: la barra baja cruzando el signo → mordente inferior.",
       it: "Trucco: il taglio scende attraverso il segno → mordente inferiore!",
+      nl: "Ezelsbruggetje: het streepje gaat naar BENEDEN door → lage mordent!",
+      no: "Huskeregel: streken kutter NED gjennom tegnet → nedre nabotone (mordent)!",
       pl: "Skojarzenie: kreska tnie w DÓŁ → mordent dolny!",
       uk: "Підказка: риска перетинає ВНИЗ → нижній мордент!",
       ur: "یاد رکھنے کا طریقہ: عمودی لکیر نیچے جاتی ہے ← نیچے والا مورڈنٹ!",
       tr: "İpucu: Dikey çizgi AŞAĞI doğru keser → alt mordan!",
-      ar: "حيلة للحفظ: الخط يقطع العلامة نحو الأسفل ← موردنت سفلي!"
+      ar: "حيلة للحفظ: الخط يقطع العلامة نحو الأسفل ← موردنت سفلي!",
+      sv: "Minnesregel: strecket skär NEDÅT genom tecknet → den undre grannen!",
+      el: "Για να το θυμάσαι: η γραμμή κόβει προς τα ΚΑΤΩ → κάτω μορντέντε!"
     }
   },
   "turn": {
@@ -1886,11 +2478,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Gruppetto",
       es: "Grupeto",
       it: "Gruppetto",
+      nl: "Dubbelslag",
+      no: "Dobbeltslag (turn)",
       pl: "Obiegnik",
       uk: "Групето",
       ur: "ٹرن (گروپیٹو)",
       tr: "Grupetto",
-      ar: "الدورة (غروبيتو)"
+      ar: "الدورة (غروبيتو)",
+      sv: "Dubbelslag",
+      el: "Γκρουπέτο"
     },
     short: {
       de: "Doppelschlag (um die Note)",
@@ -1898,11 +2494,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Gruppetto (autour de la note)",
       es: "Grupeto (rodeando la nota)",
       it: "Gruppetto (intorno alla nota)",
+      nl: "Dubbelslag (om de noot heen)",
+      no: "Dobbeltslag (rundt hovedtonen)",
       pl: "Obiegnik (wokół nuty)",
       uk: "Групето (навколо ноти)",
       ur: "ٹرن (سُر کے گرد گھماؤ)",
       tr: "Gruppetto (notanın etrafında dönüş)",
-      ar: "التفاف زخرفي حول النغمة"
+      ar: "التفاف زخرفي حول النغمة",
+      sv: "Dubbelslag (runt tonen)",
+      el: "Γκρουπέτο (γύρω από τη νότα)"
     },
     desc: {
       de: "Doppelschlag / Gruppetto (liegendes S): Umspielt den Hauptton fließend – oberer Nachbar → Hauptton → unterer Nachbar → Hauptton.",
@@ -1910,11 +2510,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Gruppetto (S couché) : brode autour de la note — supérieure → principale → inférieure → principale.",
       es: "Grupeto (S tumbada): rodea la nota — superior → principal → inferior → principal.",
       it: "Gruppetto (S coricata): gira attorno alla nota — superiore → principale → inferiore → principale.",
+      nl: "Dubbelslag / gruppetto (liggende S): omspeelt de hoofdnoot vloeiend — bovenbuurnoot → hoofdnoot → onderbuurnoot → hoofdnoot.",
+      no: "Dobbeltslag / gruppetto (liggende S): slynger seg mykt rundt tonen – øvre nabotone → hovedtone → nedre nabotone → hovedtone.",
       pl: "Obiegnik (leżące S): okrąża dźwięk — górny → główny → dolny → główny.",
       uk: "Групето (лежаче S): оплітає ноту — верхня → головна → нижня → головна.",
       ur: "ٹرن (لیٹا ہوا S): اوپر والا سُر ← اصل ← نیچے والا سُر ← اصل۔",
       tr: "Gruppetto / Çift çarpma (yatay S): Ana sesin etrafını akıcı biçimde dolaşır — üst komşu → ana ses → alt komşu → ana ses.",
-      ar: "تيرن / غروبيتو (حرف S مائل أفقياً): يلتف بسلاسة حول النغمة الأساسية — المجاورة العليا ← الأساسية ← المجاورة السفلى ← الأساسية."
+      ar: "تيرن / غروبيتو (حرف S مائل أفقياً): يلتف بسلاسة حول النغمة الأساسية — المجاورة العليا ← الأساسية ← المجاورة السفلى ← الأساسية.",
+      sv: "Dubbelslag / gruppetto (liggande S): slingrar sig mjukt runt tonen – övre granntonen → huvudtonen → undre granntonen → huvudtonen.",
+      el: "Γκρουπέτο (πλαγιαστό S): τυλίγεται ομαλά γύρω από τη νότα: πάνω γειτονική → κύρια → κάτω γειτονική → κύρια."
     },
     tip: {
       de: "Die Kurve des Zeichens malt exakt die Melodielinie: erst hoch, dann runter, zurück.",
@@ -1922,11 +2526,15 @@ const NOTATION_TERMS_I18N = {
       fr: "La courbe du signe dessine le mouvement : haut, bas, retour.",
       es: "La curva dibuja literalmente el giro: sube, baja y vuelve.",
       it: "La curva disegna il percorso: su, giù e ritorno.",
+      nl: "De bocht van het teken tekent precies de melodielijn: eerst omhoog, dan omlaag, en terug.",
+      no: "S-kurven tegner bokstavelig talt melodiveien: opp, ned og tilbake.",
       pl: "Kształt litery S rysuje ruch melodii: w górę, w dół i powrót.",
       uk: "Крива символу буквально малює рух: угору, вниз і назад.",
       ur: "علامت کی شکل ہی دھن کا راستہ دکھاتی ہے: اوپر، نیچے، پھر واپس۔",
       tr: "İşaretin S kıvrımı ezginin yolunu birebir çizer: önce yukarı, sonra aşağı, sonra geri.",
-      ar: "يرسم انحناء العلامة مسار اللحن بدقة: صعوداً ثم هبوطاً ثم عودة."
+      ar: "يرسم انحناء العلامة مسار اللحن بدقة: صعوداً ثم هبوطاً ثم عودة.",
+      sv: "S-kurvan ritar faktiskt melodins väg: upp, ner och tillbaka.",
+      el: "Η καμπύλη S σχεδιάζει κυριολεκτικά τη μελωδική διαδρομή: πάνω, κάτω και πίσω."
     }
   },
   "grace-note": {
@@ -1936,11 +2544,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Note d’agrément",
       es: "Nota de adorno",
       it: "Acciaccatura / Appoggiatura",
+      nl: "Voorslag",
+      no: "Forslag",
       pl: "Przednutka",
       uk: "Форшлаг",
       ur: "گریس نوٹ",
       tr: "Süs notası",
-      ar: "النغمة الزخرفية"
+      ar: "النغمة الزخرفية",
+      sv: "Förslag",
+      el: "Αποτζιατούρα"
     },
     short: {
       de: "Kurzer Vorschlag vor Zielton",
@@ -1948,11 +2560,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Petite note d’ornement",
       es: "Nota de adorno (apoyatura)",
       it: "Acciaccatura / appoggiatura",
+      nl: "Korte voorslag vóór de hoofdnoot",
+      no: "Forslag før hovedtonen",
       pl: "Krótka przednutka",
       uk: "Короткий форшлаг",
       ur: "مختصر سجاوٹی نوٹ (گریس نوٹ)",
       tr: "Ana notadan önce kısa çarpma",
-      ar: "نغمة زخرفية قصيرة قبل الهدف"
+      ar: "نغمة زخرفية قصيرة قبل الهدف",
+      sv: "Kort förslag före huvudtonen",
+      el: "Μικρή νότα πριν από την κύρια"
     },
     desc: {
       de: "Vorschlag: Klein gedruckte Verzierungsnote. Mit Querstrich (Acciaccatura) blitzschnell vor/auf dem Schlag; ohne Strich (Appoggiatura) melodiös betont.",
@@ -1960,11 +2576,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Petite note : barrée (acciaccatura), très vive ; non barrée (appoggiatura), plus appuyée sur le temps.",
       es: "Nota de adorno: tachada (acciaccatura), muy rápida; sin tachar (apoyatura), apoyada expresivamente.",
       it: "Acciaccatura (tagliata): rapidissima; appoggiatura (non tagliata): appoggiata espressivamente sul battito.",
+      nl: "Voorslag: klein gedrukte versieringsnoot. Met dwarsstreepje (acciaccatura) bliksemsnel vóór/op de tel; zonder streepje (appoggiatura) melodieus benadrukt op de tel.",
+      no: "Forslag: liten forsiringsnote. Med strek (kort forslag / acciaccatura) spilles lynraskt; uten strek (langt forslag / appoggiatura) lener seg uttrykksfullt på slaget.",
       pl: "Przednutka: przekreślona (krótka) — błyskawiczna; nieprzekreślona (długa) — śpiewnie podkreślona.",
       uk: "Форшлаг: перекреслений — миттєвий короткий; неперекреслений — виразний довгий на долю.",
       ur: "گریس نوٹ: لکیر کے ساتھ انتہائی تیز جھٹکا؛ بغیر لکیر کے پُراثر اور ذرا طویل۔",
       tr: "Çarpma / Ön nota: Küçük yazılan süsleme notası. Üzerinde eğik çizgi varsa (Acciaccatura) şimşek gibi hızlı; çizgisizse (Appoggiatura) ezgisel ve vurgulu çalınır.",
-      ar: "نغمة الزخرفة (Grace note): نغمة صغيرة مطبوعة للزينة. المشطوبة (Acciaccatura) تُعزف بسرعة خاطفة؛ وغير المشطوبة (Appoggiatura) تُؤدى بتعبير واضح على النبضة."
+      ar: "نغمة الزخرفة (Grace note): نغمة صغيرة مطبوعة للزينة. المشطوبة (Acciaccatura) تُعزف بسرعة خاطفة؛ وغير المشطوبة (Appoggiatura) تُؤدى بتعبير واضح على النبضة.",
+      sv: "Förslag: en liten prydnadsnot. Genomstruken (acciaccatura) spelas blixtsnabbt; utan streck (appoggiatura) lutar den sig uttrycksfullt mot slaget.",
+      el: "Μικρή διακοσμητική νότα. Με γραμμή (acciaccatura) παίζεται αστραπιαία· χωρίς γραμμή (appoggiatura) στηρίζεται εκφραστικά πάνω στον χτύπο."
     },
     tip: {
       de: "Der kleine Vorschlag zählt nicht extra zur Taktlänge – er „leiht“ sich seine Zeit.",
@@ -1972,11 +2592,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Elle ne compte pas dans la mesure : elle emprunte sa durée.",
       es: "No suma pulsos al compás: toma prestado su tiempo.",
       it: "Non aggiunge battiti alla misura: prende tempo in prestito.",
+      nl: "De kleine voorslag telt niet extra mee voor de maatduur — hij “leent” zijn tijd.",
+      no: "Forslagsnoter legger ikke til ekstra slag i takten – de låner tid.",
       pl: "Nie dodaje wartości do taktu — pożycza czas od sąsiedniej nuty.",
       uk: "Не додає зайвої тривалості до такту — позичає час.",
       ur: "یہ بار کی گنتی میں اضافی وقت نہیں لیتا بلکہ ساتھ والے نوٹ سے وقت ادھار لیتا ہے۔",
       tr: "Küçük çarpma notası ölçüye ekstra vuruş eklemez — süresini komşu notadan ödünç alır.",
-      ar: "لا تضيف نغمة الزخرفة نبضات زائدة إلى المازورة — بل «تستعير» زمنها."
+      ar: "لا تضيف نغمة الزخرفة نبضات زائدة إلى المازورة — بل «تستعير» زمنها.",
+      sv: "Förslag ger inga extra slag i takten – de lånar tid.",
+      el: "Αυτές οι νότες δεν προσθέτουν χτύπους στο μέτρο, δανείζονται χρόνο."
     }
   },
   "arpeggio": {
@@ -1986,11 +2610,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Égrener l’accord (arpège)",
       es: "Desplegar el acorde (arpegio)",
       it: "Suonare l’accordo arpeggiato",
+      nl: "Akkoord gebroken uitrollen",
+      no: "Bryt akkorden tone for tone",
       pl: "Rozłożyć akord (arpeggio)",
       uk: "Розкласти акорд (арпеджіо)",
       ur: "کورڈ کے سُروں کو یکے بعد دیگرے بجانا",
       tr: "Akoru kırarak sırayla çal",
-      ar: "عزف نغمات التآلف متتابعة"
+      ar: "عزف نغمات التآلف متتابعة",
+      sv: "Bryt ackordet ton för ton",
+      el: "Άπλωμα συγχορδίας νότα νότα"
     },
     desc: {
       de: "Arpeggio (senkrechte Wellenlinie vor einem Akkord): Die Töne klingen rasch nacheinander (standardmäßig von unten nach oben) statt exakt gleichzeitig – wie auf einer Harfe.",
@@ -1998,11 +2626,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Arpège (ligne ondulée verticale) : jouer les notes de l’accord rapidement l’une après l’autre, comme à la harpe.",
       es: "Arpegio (onda vertical ante el acorde): tocar las notas rápidamente una tras otra (de abajo arriba), como en un arpa.",
       it: "Arpeggio (linea ondulata verticale): suonare le note in rapida successione dal basso verso l’alto, come sull’arpa.",
+      nl: "Arpeggio (verticale golflijn vóór een akkoord): speel de akkoordtonen snel na elkaar (standaard van onder naar boven) in plaats van precies tegelijk — zoals op een harp.",
+      no: "Arpeggio (loddrett bølgelinje foran en akkord): rull akkordtonene raskt etter hverandre (nedenfra og opp som standard), som på harpe.",
       pl: "Arpeggio (pionowa fala przed akordem): rozłożyć dźwięki akordu szybko od dołu do góry jak na harfie.",
       uk: "Арпеджіо (вертикальна хвиля перед акордом): швидко перебрати звуки акорду знизу вгору, мов на арфі.",
       ur: "آرپیجیو (کورڈ سے پہلے عمودی لہر): کورڈ کے نوٹ ایک ساتھ کے بجائے نیچے سے اوپر تیزی سے ہارپ کی طرح بجانا۔",
       tr: "Arpej (akorun önünde dikey dalgalı çizgi): Sesler aynı anda değil, arp çalar gibi hızla art arda (varsayılan olarak aşağıdan yukarıya) duyulur.",
-      ar: "أربيجيو (خط متموج عمودي قبل التآلف): تُعزف نغمات التآلف بسرعة الواحدة تلو الأخرى (افتراضياً من الأسفل إلى الأعلى) مثل آلة الهارب."
+      ar: "أربيجيو (خط متموج عمودي قبل التآلف): تُعزف نغمات التآلف بسرعة الواحدة تلو الأخرى (افتراضياً من الأسفل إلى الأعلى) مثل آلة الهارب.",
+      sv: "Arpeggio (lodrät våglinje före ett ackord): spela ackordtonerna snabbt efter varandra (oftast nerifrån och upp), som på en harpa.",
+      el: "Αρπισμός (κάθετη κυματιστή γραμμή πριν από συγχορδία): οι νότες παίζονται γρήγορα η μία μετά την άλλη (συνήθως από κάτω προς τα πάνω), σαν άρπα."
     },
     tip: {
       de: "Zeigt ein Pfeil nach unten, wird der Akkord von oben nach unten abgerollt.",
@@ -2010,11 +2642,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Une flèche vers le bas indique un arpège de haut en bas.",
       es: "Una flecha hacia abajo indica arpegiar de arriba abajo.",
       it: "Una freccia verso il basso indica di arpeggiare dall’alto in basso.",
+      nl: "Wijst er een pijl omlaag, dan wordt het akkoord van boven naar beneden gebroken gespeeld.",
+      no: "En pil nedover på bølgen ruller akkorden ovenfra og ned.",
       pl: "Strzałka w dół oznacza rozłożenie akordu od góry do dołu.",
       uk: "Стрілка вниз означає перебір акорду зверху донизу.",
       ur: "نیچے کی طرف تیر ہو تو اوپر سے نیچے کی طرف بجاتے ہیں۔",
       tr: "Dalgalı çizgide aşağı yönlü ok varsa akor yukarıdan aşağıya doğru kırılır.",
-      ar: "إذا ظهر سهم يشير إلى الأسفل، يُعزف التآلف متتابعاً من الأعلى إلى الأسفل."
+      ar: "إذا ظهر سهم يشير إلى الأسفل، يُعزف التآلف متتابعاً من الأعلى إلى الأسفل.",
+      sv: "En nedåtpil på våglinjen betyder att ackordet bryts uppifrån och ner.",
+      el: "Ένα βέλος προς τα κάτω στη γραμμή απλώνει τη συγχορδία από πάνω προς τα κάτω."
     }
   },
   "glissando": {
@@ -2024,11 +2660,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Glisser jusqu’à la note cible",
       es: "Deslizar hacia la nota destino",
       it: "Scivolare verso la nota",
+      nl: "Naadloos naar de doelnoot glijden",
+      no: "Gli jevnt til måltonen",
       pl: "Płynnie prześlizgnąć się",
       uk: "Плавно ковзнути до ноти",
       ur: "ایک سُر سے دوسرے تک پھسلنا",
       tr: "Hedef sese kesintisiz kay",
-      ar: "انزلاق سلس نحو النغمة الهدف"
+      ar: "انزلاق سلس نحو النغمة الهدف",
+      sv: "Glid sömlöst till måltonen",
+      el: "Γλίστρημα ως τη νότα-στόχο"
     },
     desc: {
       de: "Glissando (schräge Linie/Welle mit „gliss.“): Schnelles Gleiten über alle dazwischenliegenden Töne hinweg bis zur Zielnote.",
@@ -2036,11 +2676,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Glissando (ligne oblique avec « gliss. ») : glissement rapide sur toutes les hauteurs intermédiaires.",
       es: "Glissando (línea oblicua con «gliss.»): deslizamiento rápido por todas las notas intermedias.",
       it: "Glissando (linea obliqua con «gliss.»): scivolamento rapido su tutti i suoni intermedi.",
+      nl: "Glissando (schuine lijn/golflijn met “gliss.”): snel glijden over alle tussenliggende tonen heen tot aan de doelnoot.",
+      no: "Glissando (skrå linje/bølge med «gliss.»): rask glidning gjennom alle tonehøyder mellom start- og måltone.",
       pl: "Glissando (ukośna linia z „gliss.”): szybki prześlizg po wszystkich dźwiękach pośrednich.",
       uk: "Глісандо (похила лінія з «gliss.»): швидке ковзання по всіх проміжних звуках.",
       ur: "گلیسانڈو (ترچھی لکیر): درمیان کے تمام سُروں پر تیزی سے پھسلتے ہوئے اگلے نوٹ تک جانا۔",
       tr: "Glissando («gliss.» yazılı eğik çizgi/dalga): Başlangıçtan hedef notaya kadar aradaki tüm seslerin üzerinden hızla kayarak geçme.",
-      ar: "غليساندو (خط مائل أو متموج مع «gliss.»): انزلاق سريع عبر جميع النغمات الواقعة بين البداية والنغمة الهدف."
+      ar: "غليساندو (خط مائل أو متموج مع «gliss.»): انزلاق سريع عبر جميع النغمات الواقعة بين البداية والنغمة الهدف.",
+      sv: "Glissando (snedstreck eller våglinje med ”gliss.”): snabb glidning över alla tonhöjder mellan start och mål.",
+      el: "Glissando (πλάγια ή κυματιστή γραμμή με «gliss.»): γρήγορο γλίστρημα από όλα τα ύψη ανάμεσα στην αρχή και τον στόχο."
     },
     tip: {
       de: "Auf Posaune/Geige stufenlos, auf Klavier/Harfe als rascher Tasten- oder Saitenlauf.",
@@ -2048,11 +2692,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Continu au trombone/violon ; balayage rapide au piano ou à la harpe.",
       es: "Continuo en trombón/violín; barrido veloz en piano o arpa.",
       it: "Continuo su trombone/violino; rapida corsa su pianoforte o arpa.",
+      nl: "Op trombone/viool traploos; op piano/harp als een snelle glijbeweging over de toetsen of snaren.",
+      no: "Trinnløst på trombone og fiolin; raskt sveip over tangenter eller strenger på piano og harpe.",
       pl: "Płynne na puzonie/skrzypcach; szybki przebieg po klawiszach na fortepianie.",
       uk: "Плавне на тромбоні/скрипці; швидкий пробіг по клавішах на фортепіано.",
       ur: "وائلن/ٹرومبون پر مسلسل پھسلن، پیانو پر تیز دوڑ۔",
       tr: "Trombon/kemanda kesintisiz; piyano/arpta tuşlar veya teller üzerinde hızlı bir kaydırma olarak duyulur.",
-      ar: "يكون متصلاً بلا درجات على الترومبون والكمان، وكمسح سريع للمفاتيح أو الأوتار على البيانو والهارب."
+      ar: "يكون متصلاً بلا درجات على الترومبون والكمان، وكمسح سريع للمفاتيح أو الأوتار على البيانو والهارب.",
+      sv: "Steglöst på trombon och violin; ett snabbt svep över tangenter eller strängar på piano och harpa.",
+      el: "Συνεχές στο τρομπόνι και στο βιολί· γρήγορο πέρασμα πάνω από πλήκτρα ή χορδές στο πιάνο και στην άρπα."
     }
   },
   "tremolo": {
@@ -2062,11 +2710,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Répétition très rapide (trémolo)",
       es: "Repetición rapidísima (trémolo)",
       it: "Ripetizione rapidissima (tremolo)",
+      nl: "Zeer snelle toonherhaling",
+      no: "Rask gjentakelse / dirring",
       pl: "Bardzo szybkie powtarzanie",
       uk: "Дуже швидке повторення (тремоло)",
       ur: "ایک ہی سُر کی تیز تکرار (ٹریمولو)",
       tr: "Çok hızlı ses tekrarı",
-      ar: "تكرار سريع جداً للنغمة"
+      ar: "تكرار سريع جداً للنغمة",
+      sv: "Mycket snabb tonupprepning",
+      el: "Πολύ γρήγορη επανάληψη νότας"
     },
     desc: {
       de: "Tremolo (schräge Balken am Notenhals oder zwischen 2 Tönen): Flirrend schnelle Wiederholung eines Tons oder Wechsels zwischen zwei Tönen.",
@@ -2074,11 +2726,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Trémolo (barres obliques) : répétition frémissante d’une note ou alternance rapide entre deux notes.",
       es: "Trémolo (barras oblicuas): repetición vibrante y veloz de una nota o alternancia entre dos.",
       it: "Tremolo (tratti obliqui): ripetizione rapidissima e vibrante di una nota o alternanza fra due.",
+      nl: "Tremolo (schuine balkjes op de nootstok of tussen 2 noten): sidderend snelle herhaling van één toon of afwisseling tussen twee tonen.",
+      no: "Tremolo (skrå streker på notehalsen eller mellom to noter): flimrende, rask gjentakelse av én tone eller veksling mellom to toner.",
       pl: "Tremolo (ukośne belki): migoczące, bardzo szybkie powtarzanie jednego dźwięku lub dwóch na przemian.",
       uk: "Тремоло (похилі ребра): мерехтливе швидке повторення однієї ноти або чергування двох.",
       ur: "ٹریمولو (ترچھی لکیریں): ایک نوٹ یا دو نوٹوں کی کپکپاتی ہوئی انتہائی تیز تکرار۔",
       tr: "Tremolo (nota sapında veya iki nota arasında eğik çizgiler): Tek bir sesin ya da iki ses arasındaki geçişin titreşimli, çok hızlı tekrarı.",
-      ar: "تريمولو (شرطات مائلة على ساق النغمة أو بين نغمتين): تكرار خاطف مرتعش لنغمة واحدة أو تبديل سريع بين نغمتين."
+      ar: "تريمولو (شرطات مائلة على ساق النغمة أو بين نغمتين): تكرار خاطف مرتعش لنغمة واحدة أو تبديل سريع بين نغمتين.",
+      sv: "Tremolo (snedstreck på ett skaft eller mellan två noter): skimrande, snabb upprepning av en ton eller växling mellan två toner.",
+      el: "Tremolo (πλάγιες γραμμές στο στέλεχος ή ανάμεσα σε δύο νότες): τρεμάμενη, γρήγορη επανάληψη μίας νότας ή εναλλαγή δύο νοτών."
     },
     tip: {
       de: "Drei Balken bedeuten meist „so schnell und flirrend wie möglich“ (unmeasured tremolo).",
@@ -2086,11 +2742,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Trois barres signifient généralement un trémolo non mesuré, aussi rapide que possible.",
       es: "Tres barras suelen indicar un trémolo libre lo más rápido posible.",
       it: "Tre tagli indicano di solito un tremolo libero il più rapido possibile.",
+      nl: "Drie streepjes betekenen meestal “zo snel en trillend mogelijk” (ongemeten tremolo).",
+      no: "Tre streker betyr vanligvis «så raskt og flimrende som mulig» (umålt).",
       pl: "Trzy kreski oznaczają zwykle niemierzone tremolo — jak najszybciej.",
       uk: "Три риски зазвичай означають вільне, максимально швидке тремоло.",
       ur: "تین لکیروں کا مطلب عموماً جتنا ممکن ہو اتنی تیز تکرار ہے۔",
       tr: "Üç eğik çizgi genellikle «mümkün olduğunca hızlı ve titreşimli» (ölçüsüz tremolo) anlamına gelir.",
-      ar: "تعني ثلاث شرطات غالباً «بأقصى سرعة وارتعاش ممكن» (تريمولو غير مقيس)."
+      ar: "تعني ثلاث شرطات غالباً «بأقصى سرعة وارتعاش ممكن» (تريمولو غير مقيس).",
+      sv: "Tre streck betyder oftast ”så snabbt och skimrande som möjligt” (omätt).",
+      el: "Τρεις γραμμές σημαίνουν συνήθως «όσο πιο γρήγορα και τρεμάμενα γίνεται» (χωρίς μέτρημα)."
     }
   },
   "octave-8va": {
@@ -2100,11 +2760,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Jouer une octave plus haut",
       es: "Tocar una octava más alta",
       it: "Suonare un’ottava sopra",
+      nl: "Een octaaf hoger spelen",
+      no: "Spill én oktav høyere",
       pl: "Zagrać oktawę wyżej",
       uk: "Грати на октаву вище",
       ur: "ایک آکٹیو اونچا بجانا",
       tr: "Bir oktav tiz çal",
-      ar: "العزف أعلى بأوكتاف واحد"
+      ar: "العزف أعلى بأوكتاف واحد",
+      sv: "Spela en oktav högre",
+      el: "Μία οκτάβα ψηλότερα"
     },
     desc: {
       de: "Ottava alta (8va ---- über dem System): Alle Noten unter der gestrichelten Linie klingen eine volle Oktave höher als notiert – spart unlesbare Hilfslinien!",
@@ -2112,11 +2776,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Ottava alta (8va ---- au-dessus) : jouer toutes les notes sous le pointillé une octave plus haut.",
       es: "Ottava alta (8va ---- arriba): tocar una octava más aguda todo lo abarcado por la línea discontinua.",
       it: "Ottava alta (8va ---- sopra): suonare un’ottava sopra finché dura la linea tratteggiata.",
+      nl: "Ottava alta (8va ---- boven de notenbalk): alle noten onder de stippellijn klinken een heel octaaf hoger dan genoteerd — bespaart onleesbare hulplijntjes!",
+      no: "Ottava alta (8va ---- over notesystemet): spill alle noter under den stiplede klammen én oktav høyere – sparer masse hjelpelinjer.",
       pl: "Ottava alta (8va ---- nad pięciolinią): grać oktawę wyżej aż do końca przerywanej linii.",
       uk: "Октавою вище (8va ---- над станом): грати на октаву вище до кінця пунктирної лінії.",
       ur: "آکٹیو بالا (8va): نقطہ دار لکیر کے نیچے تمام نوٹ ایک آکٹیو اونچے بجائے جاتے ہیں۔",
       tr: "Ottava alta (dizeğin üstünde 8va ----): Kesikli çizginin altındaki tüm notalar yazılandan bir oktav daha tiz çalınır — okunması zor ek çizgilerden kurtarır!",
-      ar: "أوتافا ألتا (8va ---- فوق المدرج): جميع النغمات تحت الخط المتقطع تُعزف أعلى بأوكتاف كامل مما هو مكتوب — لتجنب ازدحام الخطوط الإضافية!"
+      ar: "أوتافا ألتا (8va ---- فوق المدرج): جميع النغمات تحت الخط المتقطع تُعزف أعلى بأوكتاف كامل مما هو مكتوب — لتجنب ازدحام الخطوط الإضافية!",
+      sv: "Ottava alta (8va ---- över notsystemet): spela alla noter under den streckade klammern en oktav högre – så slipper man mängder av hjälplinjer.",
+      el: "Ottava alta (8va ---- πάνω από το πεντάγραμμο): παίξε όλες τις νότες κάτω από τη διακεκομμένη γραμμή μία οκτάβα ψηλότερα. Έτσι αποφεύγονται πολλές βοηθητικές γραμμές."
     },
     tip: {
       de: "Am Ende der Klammer – oder beim Wort „loco“ – spielt man wieder normal wie notiert.",
@@ -2124,11 +2792,15 @@ const NOTATION_TERMS_I18N = {
       fr: "À la fin du crochet (ou au mot « loco »), on revient à la hauteur écrite.",
       es: "Al terminar la línea (o con «loco»), se vuelve a la altura escrita.",
       it: "Alla fine della linea (o con «loco») si torna all’altezza scritta.",
+      nl: "Aan het einde van de haak — of bij het woord “loco” — speel je weer op de genoteerde hoogte.",
+      no: "Når klammen slutter – eller «loco» står der – spilles tonene igjen som notert.",
       pl: "Na końcu klamry (lub przy „loco”) wracasz do zapisanej wysokości.",
       uk: "Наприкінці дужки (або за словом «loco») повертаєшся до записаної висоти.",
       ur: "لکیر ختم ہونے یا ’loco‘ لکھنے پر عام اونچائی پر واپس آ جاتے ہیں۔",
       tr: "Çizgi bittiğinde — veya «loco» yazısını gördüğünde — yeniden yazılı perdeden çalınır.",
-      ar: "عند نهاية القوس — أو عند ظهور كلمة «loco» — تعود للعزف في الطبقة المكتوبة."
+      ar: "عند نهاية القوس — أو عند ظهور كلمة «loco» — تعود للعزف في الطبقة المكتوبة.",
+      sv: "När klammern slutar – eller vid ”loco” – gäller åter noterad tonhöjd.",
+      el: "Όταν τελειώνει η γραμμή ή εμφανίζεται το «loco», επιστρέφεις στο γραμμένο ύψος."
     }
   },
   "octave-8vb": {
@@ -2138,11 +2810,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Jouer une octave plus bas",
       es: "Tocar una octava más baja",
       it: "Suonare un’ottava sotto",
+      nl: "Een octaaf lager spelen",
+      no: "Spill én oktav lavere",
       pl: "Zagrać oktawę niżej",
       uk: "Грати на октаву нижче",
       ur: "ایک آکٹیو نیچا بجانا",
       tr: "Bir oktav pes çal",
-      ar: "العزف أخفض بأوكتاف واحد"
+      ar: "العزف أخفض بأوكتاف واحد",
+      sv: "Spela en oktav lägre",
+      el: "Μία οκτάβα χαμηλότερα"
     },
     desc: {
       de: "Ottava bassa (8vb ---- unter dem System): Alle Noten über der gestrichelten Linie klingen eine volle Oktave tiefer. „loco“ hebt die Versetzung wieder auf.",
@@ -2150,11 +2826,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Ottava bassa (8vb ---- en dessous) : jouer une octave plus bas. « loco » annule la transposition.",
       es: "Ottava bassa (8vb ---- debajo): tocar una octava más grave. «loco» devuelve a la altura normal.",
       it: "Ottava bassa (8vb ---- sotto): suonare un’ottava sotto. «loco» riporta all’altezza scritta.",
+      nl: "Ottava bassa (8vb ---- onder de notenbalk): alle noten boven de stippellijn klinken een heel octaaf lager. “loco” heft de verplaatsing weer op.",
+      no: "Ottava bassa (8vb ---- under notesystemet): spill de innrammede notene én oktav lavere. «loco» opphever forskyvningen.",
       pl: "Ottava bassa (8vb ---- pod pięciolinią): grać oktawę niżej. „loco” przywraca zwykłą wysokość.",
       uk: "Октавою нижче (8vb ---- під станом): грати на октаву нижче. «loco» скасовує перенесення.",
       ur: "آکٹیو زیریں (8vb): تمام نشان زدہ نوٹ ایک آکٹیو نیچے بجائے جاتے ہیں۔ ’loco‘ اسے ختم کرتا ہے۔",
       tr: "Ottava bassa (dizeğin altında 8vb ----): Kesikli çizginin üstündeki tüm notalar bir oktav daha pes çalınır. «loco» bu kaydırmayı iptal eder.",
-      ar: "أوتافا باسا (8vb ---- تحت المدرج): جميع النغمات فوق الخط المتقطع تُعزف أخفض بأوكتاف كامل. وتُلغي كلمة «loco» هذا التحويل."
+      ar: "أوتافا باسا (8vb ---- تحت المدرج): جميع النغمات فوق الخط المتقطع تُعزف أخفض بأوكتاف كامل. وتُلغي كلمة «loco» هذا التحويل.",
+      sv: "Ottava bassa (8vb ---- under notsystemet): spela noterna inom klammern en oktav lägre. ”loco” upphäver det.",
+      el: "Ottava bassa (8vb ---- κάτω από το πεντάγραμμο): παίξε τις σημειωμένες νότες μία οκτάβα χαμηλότερα. Το «loco» το ακυρώνει."
     },
     tip: {
       de: "Merke: a = alta (oben), b = bassa (unten).",
@@ -2162,11 +2842,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Mémo : a = alta (haut), b = bassa (bas).",
       es: "Regla: a = alta (arriba), b = bassa (abajo).",
       it: "Facile: a = alta (sopra), b = bassa (sotto).",
+      nl: "Onthoud: a = alta (boven), b = bassa (onder).",
+      no: "Enkel huskeregel: a = alta (over), b = bassa (under).",
       pl: "Łatwo zapamiętać: a = alta (góra), b = bassa (dół).",
       uk: "Легко запам’ятати: a = alta (угору), b = bassa (униз).",
       ur: "آسان نشانی: a = اوپر (alta)، b = نیچے (bassa)۔",
       tr: "Kolay ipucu: a = alta (yukarı), b = bassa (aşağı).",
-      ar: "تذكّر: a = alta (أعلى)، وb = bassa (أسفل)."
+      ar: "تذكّر: a = alta (أعلى)، وb = bassa (أسفل).",
+      sv: "Kom ihåg: a = alta (ovan), b = bassa (under).",
+      el: "Εύκολα: a = alta (πάνω), b = bassa (κάτω)."
     }
   },
   "pedal": {
@@ -2176,11 +2860,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Signe de pédale",
       es: "Signo de pedal",
       it: "Segno di pedale",
+      nl: "Pedaalteken",
+      no: "Pedaltegn",
       pl: "Znak pedału",
       uk: "Позначення педалі",
       ur: "پیڈل کا نشان",
       tr: "Pedal işareti",
-      ar: "علامة الدواسة"
+      ar: "علامة الدواسة",
+      sv: "Pedaltecken",
+      el: "Ένδειξη πεντάλ"
     },
     short: {
       de: "Klavier-Haltepedal treten / lösen",
@@ -2188,11 +2876,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Enfoncer / relâcher la pédale",
       es: "Pisar y soltar el pedal",
       it: "Abbassare / rilasciare il pedale",
+      nl: "Sustainpedaal van de piano indrukken / loslaten",
+      no: "Trykk ned og slipp sustainpedal",
       pl: "Wcisnąć / puścić pedał",
       uk: "Натиснути / відпустити педаль",
       ur: "سسٹین پیڈل دبانا اور چھوڑنا",
       tr: "Piyano uzatma pedalına bas / bırak",
-      ar: "الضغط على دواسة الإدامة وتحريرها"
+      ar: "الضغط على دواسة الإدامة وتحريرها",
+      sv: "Trampa ner / släpp högerpedalen",
+      el: "Πάτημα / άφημα πεντάλ διαρκείας"
     },
     desc: {
       de: "Ped. (Haltepedal drücken) bis * (Pedal loslassen) – modern auch als eckige Linie mit Kerbe für den Pedalwechsel.",
@@ -2200,11 +2892,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Ped. (enfoncer la pédale forte) jusqu’à * (relâcher) — aussi noté par un crochet avec encoches.",
       es: "Ped. (pisar pedal de resonancia) hasta * (soltar) — también como corchete con muescas.",
       it: "Ped. (abbassare il pedale di risonanza) fino a * (rilasciare) — anche a linea con tacche.",
+      nl: "Ped. (rechterpedaal indrukken) tot * (pedaal loslaten) — modern ook als een hoekige lijn met inkepingen voor een pedaalwissel.",
+      no: "Ped. (trykk ned sustainpedalen) til * (slipp pedalen) – skrives også som en vannrett klamme med hakk for pedalskifter.",
       pl: "Ped. (nacisnąć prawy pedał) do znaku * (puścić) — lub jako klamra ze zmianami.",
       uk: "Ped. (натиснути праву педаль) до * (відпустити) — або ламана лінія змін педалі.",
       ur: "Ped. پر سسٹین پیڈل دبایا جاتا ہے اور * پر چھوڑا جاتا ہے۔",
       tr: "Ped. (uzatma pedalına bas) ve * (pedalı bırak) — modern notasyonda pedal değişimleri için çentikli köşeli çizgiyle de yazılır.",
-      ar: "Ped. (الضغط على دواسة الإدامة في البيانو) حتى * (رفع الدواسة) — وتُكتب حديثاً أيضاً كخط أفقي بسنون لتغيير الدواسة."
+      ar: "Ped. (الضغط على دواسة الإدامة في البيانو) حتى * (رفع الدواسة) — وتُكتب حديثاً أيضاً كخط أفقي بسنون لتغيير الدواسة.",
+      sv: "Ped. (trampa ner pedalen) till * (släpp pedalen) – skrivs även som en vågrät klammer med hack vid pedalbyte.",
+      el: "Ped. (πάτα το πεντάλ διαρκείας) ως το * (άφησε το πεντάλ), και ως οριζόντια γραμμή με εγκοπές για τις αλλαγές."
     },
     tip: {
       de: "Ohne Pedalwechsel verschwimmen verschiedene Harmonien ineinander.",
@@ -2212,11 +2908,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Changer la pédale à chaque harmonie évite que les accords ne se brouillent.",
       es: "Cambiar el pedal en cada armonía evita que los acordes se emborronen.",
       it: "Cambiare pedale a ogni armonia mantiene gli accordi puliti.",
+      nl: "Zonder pedaalwissel lopen verschillende harmonieën in elkaar over.",
+      no: "Å skifte pedal på hver nye harmoni holder akkordene klare og rene.",
       pl: "Zmiana pedału przy nowej harmonii zapobiega zlewaniu się akordów.",
       uk: "Зміна педалі на новій гармонії зберігає чистоту звучання.",
       ur: "ہر نئے کورڈ پر پیڈل بدلنے سے آواز صاف رہتی ہے۔",
       tr: "Her yeni armonide pedalı yenilemezsen akorlar birbirine karışıp bulanıklaşır.",
-      ar: "دون تغيير الدواسة عند كل تآلف جديد تتداخل الهارمونيات وتتشوش."
+      ar: "دون تغيير الدواسة عند كل تآلف جديد تتداخل الهارمونيات وتتشوش.",
+      sv: "Byt pedal vid varje ny harmoni så förblir ackorden klara och rena.",
+      el: "Αν αλλάζεις πεντάλ σε κάθε νέα αρμονία, οι συγχορδίες μένουν καθαρές."
     }
   },
   "pizzicato": {
@@ -2226,11 +2926,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Pincer les cordes (pizz.)",
       es: "Pulsar cuerdas con dedos",
       it: "Pizzicare le corde",
+      nl: "Snaren tokkelen (in plaats van strijken)",
+      no: "Knips strengene (i stedet for bue)",
       pl: "Szarpnąć struny palcami",
       uk: "Щипком (піцикато)",
       ur: "تاروں کو انگلی سے چھیڑنا (پزی کاٹو)",
       tr: "Telleri parmakla çek (yay yerine)",
-      ar: "نقر الأوتار (بدلاً من القوس)"
+      ar: "نقر الأوتار (بدلاً من القوس)",
+      sv: "Knäpp på strängarna (utan stråke)",
+      el: "Τσίμπημα χορδών (χωρίς δοξάρι)"
     },
     desc: {
       de: "Pizzicato (pizz.): Streichinstrumente zupfen die Saiten mit den Fingern statt mit dem Bogen. Das Wort „arco“ bedeutet: wieder mit dem Bogen streichen!",
@@ -2238,11 +2942,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Pizzicato (pizz.) : les cordes pincent avec les doigts. « arco » indique de reprendre l’archet.",
       es: "Pizzicato (pizz.): las cuerdas pulsan con los dedos. «arco» indica volver a usar el arco.",
       it: "Pizzicato (pizz.): gli archi pizzicano le corde con le dita. «arco» richiama l’uso dell’archetto.",
+      nl: "Pizzicato (pizz.): strijkers tokkelen de snaren met hun vingers in plaats van met de strijkstok. Het woord “arco” betekent: weer met de strijkstok spelen!",
+      no: "Pizzicato (pizz.): strykere knipser strengene med fingrene. «arco» betyr at de går tilbake til å spille med bue.",
       pl: "Pizzicato (pizz.): smyczkowcy szarpią struny palcami. „arco” oznacza powrót do smyczka.",
       uk: "Піцикато (pizz.): струнні грають щипком пальців. «arco» означає повернутися до смичка.",
       ur: "پزی کاٹو (pizz.): کمان کے بجائے انگلی سے تار چھیڑنا؛ ’arco‘ دوبارہ کمان سے بجانے کا اشارہ ہے۔",
       tr: "Pizzicato (pizz.): Yaylı çalgılar telleri yayla değil parmakla çekerek çalar. «arco» ise yeniden yayla çalmaya dön anlamına gelir!",
-      ar: "بيتسيكاتو (pizz.): ينقر عازفو الآلات الوترية الأوتار بأصابعهم بدلاً من استخدام القوس. وتعني كلمة «arco»: العودة إلى العزف بالقوس!"
+      ar: "بيتسيكاتو (pizz.): ينقر عازفو الآلات الوترية الأوتار بأصابعهم بدلاً من استخدام القوس. وتعني كلمة «arco»: العودة إلى العزف بالقوس!",
+      sv: "Pizzicato (pizz.): stråkmusiker knäpper på strängarna med fingrarna. Vid ”arco” spelar de med stråke igen.",
+      el: "Pizzicato (pizz.): στα έγχορδα τσιμπάς τις χορδές με τα δάχτυλα. Το «arco» σημαίνει επιστροφή στο δοξάρι."
     },
     tip: {
       de: "Merkpaar: pizz. = zupfen ↔ arco = Bogen.",
@@ -2250,11 +2958,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Paire clé : pizz. = pincer ↔ arco = archet.",
       es: "Pareja clave: pizz. = pulsar ↔ arco = arco.",
       it: "Coppia chiave: pizz. = pizzicare ↔ arco = archetto.",
+      nl: "Onthoudpaar: pizz. = tokkelen ↔ arco = strijkstok.",
+      no: "Nøkkelpar: pizz. = knipse ↔ arco = bue.",
       pl: "Para: pizz. = szarpać ↔ arco = smyczek.",
       uk: "Пара: pizz. = щипком ↔ arco = смичком.",
       ur: "جوڑا یاد رکھیں: pizz. = انگلی سے چھیڑنا ↔ arco = کمان سے بجانا۔",
       tr: "İkili kural: pizz. = parmakla çek ↔ arco = yayla çal.",
-      ar: "ثنائي مهم للحفظ: pizz. = نقر ↔ arco = قوس."
+      ar: "ثنائي مهم للحفظ: pizz. = نقر ↔ arco = قوس.",
+      sv: "Minnespar: pizz. = knäppa ↔ arco = stråke.",
+      el: "Το ζευγάρι: pizz. = τσίμπημα ↔ arco = δοξάρι."
     }
   },
   "con-sordino": {
@@ -2264,23 +2976,31 @@ const NOTATION_TERMS_I18N = {
       fr: "Avec sourdine",
       es: "Con sordina (amortiguado)",
       it: "Con sordina",
+      nl: "Met demper spelen",
+      no: "Spill med demper (sordin)",
       pl: "Z tłumikiem (con sordino)",
       uk: "З сурдиною (приглушено)",
       ur: "میوٹ (دھیمی رکاوٹ) کے ساتھ",
       tr: "Sürdinli (susturuculu) çal",
-      ar: "العزف باستخدام كاتم الصوت"
+      ar: "العزف باستخدام كاتم الصوت",
+      sv: "Spela med sordin",
+      el: "Με σουρντίνα"
     },
     desc: {
       de: "Con sordino (con sord.): Mit Dämpfer auf Steg (Streicher) oder im Schalltrichter (Blechbläser) – weicher, samtiger Klang. Aufhebung: senza sordino.",
-      en: "Con sordino (con sord.): attach a mute to soften and color the tone (strings or brass). Cancelled by “senza sordino”.",
+      en: "Con sordino (con sord.): attach a mute to soften and color the tone (strings or brass). Canceled by “senza sordino”.",
       fr: "Con sordino : utiliser la sourdine pour adoucir et colorer le timbre. Annulé par « senza sordino ».",
       es: "Con sordino: colocar la sordina para suavizar y cambiar el timbre. Se quita con «senza sordino».",
       it: "Con sordino: applicare la sordina per velare il timbro. Si toglie con «senza sordino».",
+      nl: "Con sordino (con sord.): met demper op de kam (strijkers) of in de beker (koperblazers) — een zachtere, fluwelige klank. Opgeheven door “senza sordino”.",
+      no: "Con sordino (con sord.): sett på demper for å myke opp og farge klangen (strykere eller messing). Oppheves med «senza sordino».",
       pl: "Con sordino: założyć tłumik dla miękkiej, przyciemnionej barwy. Zdjęcie: „senza sordino”.",
       uk: "Кон сурдіно: грати із сурдиною для м’якого приглушеного тембру. Скасування: «senza sordino».",
       ur: "کون سورڈینو: آواز کو نرم اور مخملی بنانے کے لیے میوٹ لگانا؛ ’senza sordino‘ پر ہٹا دیا جاتا ہے۔",
       tr: "Con sordino (con sord.): Köprüye (yaylılar) veya kalak içine (bakır üflemeliler) sürdin takarak daha yumuşak, kadifemsi bir tını elde edilir. İptali: senza sordino.",
-      ar: "كون سوردينو (con sord.): وضع كاتم الصوت على الفرس (للوترية) أو في البوق (للنحاسية) للحصول على صوت أنعم ومخملي. الإلغاء: senza sordino."
+      ar: "كون سوردينو (con sord.): وضع كاتم الصوت على الفرس (للوترية) أو في البوق (للنحاسية) للحصول على صوت أنعم ومخملي. الإلغاء: senza sordino.",
+      sv: "Con sordino (con sord.): sätt på en sordin som mjukar upp och färgar tonen (stråkar eller bleckblås). Upphävs av ”senza sordino”.",
+      el: "Con sordino (con sord.): βάλε σουρντίνα για πιο απαλό, χρωματισμένο ήχο (έγχορδα ή χάλκινα). Ακυρώνεται με το «senza sordino»."
     },
     tip: {
       de: "con = mit, senza = ohne.",
@@ -2288,11 +3008,15 @@ const NOTATION_TERMS_I18N = {
       fr: "con = avec, senza = sans.",
       es: "con = con, senza = sin.",
       it: "con = con, senza = senza.",
+      nl: "con = met, senza = zonder.",
+      no: "con = med, senza = uten.",
       pl: "con = z, senza = bez.",
       uk: "con = з, senza = без.",
       ur: "con = ساتھ، senza = بغیر۔",
       tr: "con = ile, senza = olmadan.",
-      ar: "con = مع، senza = بدون."
+      ar: "con = مع، senza = بدون.",
+      sv: "con = med, senza = utan.",
+      el: "con = με, senza = χωρίς."
     }
   },
   "tutti-solo": {
@@ -2302,23 +3026,31 @@ const NOTATION_TERMS_I18N = {
       fr: "Tous ensemble vs soliste",
       es: "Todos juntos vs. solista",
       it: "Tutti insieme vs. solista",
+      nl: "Allemaal samen vs. één speler",
+      no: "Alle sammen vs. én utøver",
       pl: "Wszyscy razem vs. solo",
       uk: "Усі разом проти соло",
       ur: "سب مل کر بمقابلہ اکیلا فنکار",
       tr: "Herkes birlikte vs. tek çalgıcı",
-      ar: "الجميع معاً مقابل عازف منفرد"
+      ar: "الجميع معاً مقابل عازف منفرد",
+      sv: "Alla tillsammans eller en ensam",
+      el: "Όλοι μαζί ή ένας μόνος"
     },
     desc: {
       de: "Solo = eine einzelne Stimme tritt hervor; Tutti = das ganze Ensemble/Orchester spielt wieder zusammen. Divisi (div.) teilt eine Gruppe auf mehrere Stimmen auf (Aufhebung: unis.).",
-      en: "Solo = one player takes the lead; Tutti = the full ensemble plays together again. Divisi (div.) splits a section into multiple parts (cancelled by unis.).",
+      en: "Solo = one player takes the lead; Tutti = the full ensemble plays together again. Divisi (div.) splits a section into multiple parts (canceled by unis.).",
       fr: "Solo = un seul musicien ; Tutti = tout l’ensemble joue. Divisi (div.) divise un pupitre en plusieurs voix (annulé par unis.).",
       es: "Solo = un intérprete; Tutti = todo el conjunto. Divisi (div.) divide una sección en varias voces (vuelve con unis.).",
       it: "Solo = un singolo esecutore; Tutti = l’intero organico. Divisi (div.) separa una sezione in più parti (annullato da unis.).",
+      nl: "Solo = één speler treedt op de voorgrond; Tutti = het hele ensemble speelt weer samen. Divisi (div.) splitst een groep in meerdere partijen (opgeheven door unis.).",
+      no: "Solo = én utøver leder an; Tutti = hele ensemblet spiller sammen igjen. Divisi (div.) deler en stemmegruppe i flere stemmer (oppheves av unis.).",
       pl: "Solo = jeden wykonawca; Tutti = cały zespół razem. Divisi (div.) dzieli sekcję na głosy (powrót: unis.).",
       uk: "Solo = один виконавець; Tutti = увесь склад разом. Divisi (div.) ділить групу на кілька партій (повернення: unis.).",
       ur: "Solo = اکیلا فنکار؛ Tutti = پورا آرکسٹرا مل کر؛ Divisi = گروپ کو الگ حصوں میں بانٹنا۔",
       tr: "Solo = tek bir ses öne çıkar; Tutti = tüm topluluk/orkestra yeniden birlikte çalar. Divisi (div.) bir grubu birden fazla partiye böler (iptali: unis.).",
-      ar: "Solo = يتقدم صوت واحد منفرد؛ Tutti = تعزف الفرقة/الأوركسترا بأكملها معاً مجدداً. أما Divisi (div.) فتقسّم المجموعة إلى عدة أصوات (وتُلغى بـ unis.)."
+      ar: "Solo = يتقدم صوت واحد منفرد؛ Tutti = تعزف الفرقة/الأوركسترا بأكملها معاً مجدداً. أما Divisi (div.) فتقسّم المجموعة إلى عدة أصوات (وتُلغى بـ unis.).",
+      sv: "Solo = en person tar ledningen; tutti = hela ensemblen spelar tillsammans igen. Divisi (div.) delar en stämma i flera (upphävs av unis.).",
+      el: "Solo = ένας παίζει μόνος μπροστά· Tutti = παίζει ξανά όλο το σύνολο. Το Divisi (div.) χωρίζει μια ομάδα σε περισσότερες φωνές (ακυρώνεται με το unis.)."
     },
     tip: {
       de: "Tutti bedeutet wörtlich „alle“.",
@@ -2326,11 +3058,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Tutti signifie littéralement « tous ».",
       es: "Tutti significa literalmente «todos».",
       it: "Tutti significa letteralmente l’intero gruppo.",
+      nl: "Tutti betekent in het Italiaans letterlijk “allen”.",
+      no: "Tutti betyr bokstavelig «alle» på italiensk.",
       pl: "Tutti znaczy dosłownie „wszyscy”.",
       uk: "Tutti буквально означає «усі».",
       ur: "Tutti کا لفظی مطلب ’سب‘ ہے۔",
       tr: "Tutti İtalyancada tam olarak «hepsi» demektir.",
-      ar: "تعني Tutti حرفياً «الجميع» بالإيطالية."
+      ar: "تعني Tutti حرفياً «الجميع» بالإيطالية.",
+      sv: "Tutti betyder ordagrant ”alla”.",
+      el: "Tutti σημαίνει κυριολεκτικά «όλοι» στα ιταλικά."
     }
   },
   "attacca": {
@@ -2340,11 +3076,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Enchaîner sans pause",
       es: "Enlazar sin pausa",
       it: "Attaccare subito senza pausa",
+      nl: "Direct doorgaan zonder pauze",
+      no: "Gå rett videre uten pause",
       pl: "Przejść dalej bez przerwy",
       uk: "Перейти далі без паузи",
       ur: "بغیر وقفے کے فوراً اگلا حصہ",
       tr: "Ara vermeden doğrudan geç",
-      ar: "المتابعة مباشرةً دون توقف"
+      ar: "المتابعة مباشرةً دون توقف",
+      sv: "Direkt vidare utan paus",
+      el: "Συνέχεια χωρίς διακοπή"
     },
     desc: {
       de: "Attacca (am Ende eines Satzes oder Abschnitts): Der nächste Satz beginnt unmittelbar ohne Unterbrechung.",
@@ -2352,11 +3092,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Attacca (en fin de mouvement) : enchaîner immédiatement le mouvement suivant sans silence.",
       es: "Attacca (al final de un movimiento): pasar de inmediato al siguiente sin detenerse.",
       it: "Attacca (a fine movimento): iniziare subito il movimento successivo senza pausa.",
+      nl: "Attacca (aan het einde van een deel of sectie): het volgende deel begint direct zonder onderbreking.",
+      no: "Attacca (på slutten av en sats eller del): begynn rett på neste sats uten opphold.",
       pl: "Attacca (na końcu części): rozpocząć kolejną część natychmiast, bez przerwy.",
       uk: "Атака (наприкінці частини): почати наступну частину негайно, без паузи.",
       ur: "اٹاکا (حصے کے آخر میں): بغیر رکے فوراً اگلا حصہ شروع کرنا۔",
       tr: "Attacca (bir bölümün veya kısmın sonunda): Bir sonraki bölüm hiç duraklamadan hemen başlar.",
-      ar: "أتاكا (في نهاية حركة أو قسم): تبدأ الحركة التالية فوراً دون أي فاصل أو توقف."
+      ar: "أتاكا (في نهاية حركة أو قسم): تبدأ الحركة التالية فوراً دون أي فاصل أو توقف.",
+      sv: "Attacca (i slutet av en sats eller del): gå rakt in i nästa sats utan att stanna.",
+      el: "Attacca (στο τέλος ενός μέρους ή τμήματος): πέρασε αμέσως στο επόμενο μέρος χωρίς παύση."
     },
     tip: {
       de: "Verhindert Applaus- oder Atempausen zwischen eng verbundenen Sätzen.",
@@ -2364,11 +3108,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Préserve la tension dramatique entre deux mouvements liés.",
       es: "Mantiene intacta la tensión entre movimientos unidos.",
       it: "Mantiene intatta la tensione tra movimenti collegati.",
+      nl: "Voorkomt applaus- of adempauzes tussen nauw verbonden delen en houdt de spanning vast.",
+      no: "Holder den dramatiske spenningen ubrutt mellom sammenhengende satser.",
       pl: "Utrzymuje napięcie między bezpośrednio powiązanymi częściami.",
       uk: "Зберігає напругу між тісно пов’язаними частинами.",
       ur: "دو جڑے ہوئے حصوں کے درمیان تسلسل برقرار رکھتا ہے۔",
       tr: "Birbirine bağlı bölümler arasında alkış veya nefes boşluğu oluşmasını önler.",
-      ar: "تحافظ على التدفق الدرامي وتمنع وقفات التصفيق بين الحركات المترابطة."
+      ar: "تحافظ على التدفق الدرامي وتمنع وقفات التصفيق بين الحركات المترابطة.",
+      sv: "Håller den dramatiska spänningen obruten mellan satserna.",
+      el: "Κρατά αδιάκοπη τη δραματική ορμή ανάμεσα σε συνδεδεμένα μέρη."
     }
   },
   "simile": {
@@ -2378,11 +3126,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Continuer de la même façon",
       es: "Seguir de la misma manera",
       it: "Continuare nello stesso modo",
+      nl: "Op dezelfde manier doorgaan",
+      no: "Fortsett på samme måte",
       pl: "Grać dalej w ten sam sposób",
       uk: "Продовжувати так само",
       ur: "اسی انداز میں جاری رکھنا",
       tr: "Aynı biçimde devam et",
-      ar: "الاستمرار بالطريقة نفسها"
+      ar: "الاستمرار بالطريقة نفسها",
+      sv: "Fortsätt på samma sätt",
+      el: "Συνέχεια με τον ίδιο τρόπο"
     },
     desc: {
       de: "Simile (sim.): Behalte die gerade eingeführte Spielweise (z. B. Staccato, Pedalwechsel oder Bogenmuster) weiter bei, auch wenn sie nicht mehr über jeder Note steht.",
@@ -2390,11 +3142,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Simile (sim.) : poursuivre la même articulation ou pédalisation sans qu’elle soit répétée sur chaque note.",
       es: "Simile (sim.): mantener la articulación o patrón recién indicado aunque deje de escribirse en cada nota.",
       it: "Simile (sim.): mantenere l’articolazione o il pedale appena indicati anche se non più ristampati.",
+      nl: "Simile (sim.): houd de zojuist ingezette speelwijze (bijv. staccato, pedaalwisseling of streekpatroon) vast, ook al staat die niet meer boven elke noot.",
+      no: "Simile (sim.): fortsett med samme artikulasjon, pedalbruk eller spillemåte selv om tegnene ikke lenger skrives ut.",
       pl: "Simile (sim.): utrzymywać ten sam sposób gry (np. staccato, pedał), mimo braku dalszych znaków.",
       uk: "Сіміле (sim.): продовжувати той самий штрих чи педаль, хоча значки вже не повторюються.",
       ur: "سیمیلی (sim.): پہلے سے جاری انداز (مثلاً اسٹاکاٹو یا پیڈل) کو جاری رکھنا چاہے نشان دوبارہ نہ لکھا ہو۔",
       tr: "Simile (sim.): Az önce başlayan çalım biçimini (ör. staccato, pedal değişimi veya yay kalıbı) artık her notada yazılı olmasa da sürdür.",
-      ar: "سيميلي (sim.): واصل تطبيق أسلوب العزف الذي بدأ للتو (مثل Staccato أو تبديل الدواسة أو نمط القوس) حتى مع عدم تكرار العلامات فوق كل نغمة."
+      ar: "سيميلي (sim.): واصل تطبيق أسلوب العزف الذي بدأ للتو (مثل Staccato أو تبديل الدواسة أو نمط القوس) حتى مع عدم تكرار العلامات فوق كل نغمة.",
+      sv: "Simile (sim.): fortsätt med samma artikulation, pedal eller mönster även om tecknen inte längre skrivs ut.",
+      el: "Simile (sim.): συνέχισε με την ίδια άρθρωση, το ίδιο πεντάλ ή μοτίβο, ακόμη κι όταν οι ενδείξεις δεν γράφονται πια."
     },
     tip: {
       de: "Hält das Notenbild sauber und übersichtlich!",
@@ -2402,11 +3158,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Allège la partition et la rend plus lisible !",
       es: "¡Mantiene la partitura limpia y fácil de leer!",
       it: "Mantiene lo spartito pulito e leggibile!",
+      nl: "Houdt het notenbeeld rustig en overzichtelijk!",
+      no: "Holder notebildet ryddig og oversiktlig!",
       pl: "Dzięki temu zapis nutowy pozostaje przejrzysty!",
       uk: "Робить нотний текст чистим і зручним для читання!",
       ur: "اس سے نوٹیشن صاف اور پڑھنے میں آسان رہتی ہے۔",
       tr: "Nota sayfasını temiz ve okunaklı tutar!",
-      ar: "تحافظ على نظافة المدونة الموسيقية ووضوحها!"
+      ar: "تحافظ على نظافة المدونة الموسيقية ووضوحها!",
+      sv: "Håller notbilden ren och överskådlig!",
+      el: "Κρατά την παρτιτούρα καθαρή και ευανάγνωστη!"
     }
   },
 
@@ -2418,11 +3178,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Barres de reprise",
       es: "Signos de repetición",
       it: "Segni di ritornello",
+      nl: "Herhalingstekens",
+      no: "Repetisjonstegn",
       pl: "Znaki repetycji",
       uk: "Знаки репризи",
       ur: "دہرانے کے نشان",
       tr: "Tekrar işaretleri",
-      ar: "علامات الإعادة"
+      ar: "علامات الإعادة",
+      sv: "Repristecken",
+      el: "Σημεία επανάληψης"
     },
     short: {
       de: "Abschnitt wiederholen",
@@ -2430,11 +3194,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Répéter le passage",
       es: "Repetir la sección",
       it: "Ripetere la sezione",
+      nl: "Sectie herhalen",
+      no: "Gjenta avsnittet",
       pl: "Powtórzyć fragment",
       uk: "Повторити розділ",
       ur: "اس حصے کو دہرانا",
       tr: "Bölümü tekrarla",
-      ar: "تكرار المقطع"
+      ar: "تكرار المقطع",
+      sv: "Upprepa avsnittet",
+      el: "Επανάληψη του τμήματος"
     },
     desc: {
       de: "Wiederholungszeichen (Doppelstrich mit 2 Punkten |: … :|): Beim Erreichen von :| springst du zurück zum öffnenden |: (oder ganz an den Anfang, wenn keins steht).",
@@ -2442,11 +3210,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Barres de reprise (|: … :|) : en arrivant à :|, revenir à |: (ou au début du morceau s’il n’y en a pas).",
       es: "Barras de repetición (|: … :|): al llegar a :|, volver a |: (o al inicio de la obra si no hay apertura).",
       it: "Ritornello (|: … :|): arrivato a :|, si torna al segno |: (oppure all’inizio del brano).",
+      nl: "Herhalingstekens (dubbele maatstreep met twee punten |: … :|): zodra je bij :| komt, spring je terug naar het openende |: (of helemaal naar het begin als dat er niet staat).",
+      no: "Repetisjonstegn (taktstrek med to prikker |: … :|): når du kommer til :|, hopp tilbake til |: (eller helt til starten hvis det ikke finnes noe åpningstegn).",
       pl: "Znaki repetycji (|: … :|): po dojściu do :| wracasz do |: (lub na sam początek utworu).",
       uk: "Знаки репризи (|: … :|): дійшовши до :|, повертайся до |: (або на початок твору).",
       ur: "دہرانے کی علامت (|: … :|): :| پر پہنچ کر |: (یا دھن کے آغاز) پر واپس جانا۔",
       tr: "Tekrar işareti / Röpriz (iki noktalı çift çizgi |: … :|): :| işaretine gelince açılan |: işaretine (yoksa en başa) geri dön.",
-      ar: "علامات التكرار (خط مزدوج بنقطتين |: … :|): عند الوصول إلى :| تقفز عائداً إلى علامة البداية |: (أو إلى بداية المقطوعة إذا لم توجد)."
+      ar: "علامات التكرار (خط مزدوج بنقطتين |: … :|): عند الوصول إلى :| تقفز عائداً إلى علامة البداية |: (أو إلى بداية المقطوعة إذا لم توجد).",
+      sv: "Repristecken (taktstreck med två punkter |: … :|): vid :| går du tillbaka till |: (eller till början om det saknas).",
+      el: "Σημεία επανάληψης (διαστολή με δύο τελείες |: … :|): όταν φτάσεις στο :|, γύρισε στο |: που άνοιξε (ή στην αρχή, αν δεν υπάρχει)."
     },
     tip: {
       de: "Die Punkte zeigen immer in Richtung des zu wiederholenden Abschnitts!",
@@ -2454,11 +3226,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Les deux points sont toujours tournés vers le passage à répéter !",
       es: "¡Los dos puntos siempre miran hacia el interior de la sección repetida!",
       it: "I due punti guardano sempre verso la parte da ripetere!",
+      nl: "De twee punten wijzen altijd naar het gedeelte dat herhaald moet worden!",
+      no: "De to prikkene peker alltid innover mot delen som skal gjentas!",
       pl: "Kropki zawsze patrzą w stronę powtarzanego odcinka!",
       uk: "Крапки завжди дивляться всередину розділу, що повторюється!",
       ur: "دونوں نقطے ہمیشہ دہرائے جانے والے حصے کے اندر کی طرف ہوتے ہیں!",
       tr: "İki nokta her zaman tekrar edilecek bölümün iç tarafına bakar!",
-      ar: "تتجه النقطتان دائماً نحو الداخل باتجاه المقطع المطلوب تكراره!"
+      ar: "تتجه النقطتان دائماً نحو الداخل باتجاه المقطع المطلوب تكراره!",
+      sv: "De två punkterna pekar alltid in mot avsnittet som upprepas!",
+      el: "Οι δύο τελείες κοιτούν πάντα προς τα μέσα, προς το τμήμα που επαναλαμβάνεται!"
     }
   },
   "volta-brackets": {
@@ -2468,11 +3244,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Crochets de reprise (1re / 2e fois)",
       es: "Casillas de repetición",
       it: "Caselle di volta",
+      nl: "Volta-haken",
+      no: "Volter (1. og 2. hus)",
       pl: "Volty (1. / 2. zakończenie)",
       uk: "Вольти",
       ur: "وولٹا بریکٹ",
       tr: "Volta parantezleri",
-      ar: "أقواس النهايات (فولتا)"
+      ar: "أقواس النهايات (فولتا)",
+      sv: "Voltor",
+      el: "Αγκύλες volta"
     },
     short: {
       de: "1. & 2. Durchgang (Klammern)",
@@ -2480,11 +3260,15 @@ const NOTATION_TERMS_I18N = {
       fr: "1re et 2e fins (boîtes)",
       es: "1.ª y 2.ª casillas (finales)",
       it: "Prima e seconda volta",
+      nl: "1e & 2e keer (volta’s)",
+      no: "1. og 2. hus (volter)",
       pl: "1. i 2. volta (zakończenia)",
       uk: "1-ша та 2-га вольти",
       ur: "پہلا اور دوسرا اختتام (وولٹا)",
       tr: "1. ve 2. dolap (geçişler)",
-      ar: "النهاية الأولى والثانية (الأقواس)"
+      ar: "النهاية الأولى والثانية (الأقواس)",
+      sv: "1:a och 2:a gången (klamrar)",
+      el: "1ο και 2ο τελείωμα (volta)"
     },
     desc: {
       de: "Voltenklammern (1. und 2. Haus): Im ersten Durchgang spielst du Klammer 1 und wiederholst; im zweiten Durchgang überspringst du Klammer 1 komplett und gehst direkt in Klammer 2.",
@@ -2492,11 +3276,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Boîtes de reprise (1. / 2.) : la 1re fois on joue la case 1 puis on reprend ; la 2e fois on saute la 1 pour aller directement en 2.",
       es: "Casillas de repetición (1. / 2.): la 1.ª vez se toca la 1 y se repite; la 2.ª vez se salta la 1 y se pasa directo a la 2.",
       it: "Caselle di prima e seconda volta: la prima volta si suona la 1 e si ripete; la seconda si salta la 1 e si entra nella 2.",
+      nl: "Volta-haken (1e en 2e keer): de eerste keer speel je haak 1 en herhaal je; de tweede keer sla je haak 1 helemaal over en ga je direct door naar haak 2.",
+      no: "Volter (1. og 2. hus): første gang spiller du hus 1 og gjentar; andre gang hopper du helt over hus 1 og går rett inn i hus 2.",
       pl: "Volty (1. i 2.): za pierwszym razem grasz 1. i wracasz; za drugim pomijasz 1. i skaczesz prosto do 2.",
       uk: "Вольти (1. і 2.): вперше граєш 1-шу й повторюєш; вдруге перестрибуєш 1-шу одразу у 2-гу.",
       ur: "وولٹا بریکٹ (1. اور 2.): پہلی بار 1. بجا کر دہرائیں؛ دوسری بار 1. چھوڑ کر سیدھا 2. بجائیں۔",
       tr: "Dolaplar (1. ve 2. volta): İlk geçişte 1. dolabı çalıp tekrar edersin; ikinci geçişte 1. dolabı tamamen atlayıp doğrudan 2. dolaba geçersin.",
-      ar: "أقواس الفولتا (النهاية 1 و2): في المرة الأولى تعزف القوس 1 ثم تكرر؛ وفي المرة الثانية تتخطى القوس 1 تماماً وتنتقل مباشرةً إلى القوس 2."
+      ar: "أقواس الفولتا (النهاية 1 و2): في المرة الأولى تعزف القوس 1 ثم تكرر؛ وفي المرة الثانية تتخطى القوس 1 تماماً وتنتقل مباشرةً إلى القوس 2.",
+      sv: "Voltor (klamrar 1 och 2): första gången spelar du klammer 1 och upprepar; andra gången hoppar du över klammer 1 helt och går direkt till klammer 2.",
+      el: "Αγκύλες volta (1ο και 2ο τελείωμα): την πρώτη φορά παίξε την αγκύλη 1 και επανάλαβε· τη δεύτερη προσπέρασε τελείως την αγκύλη 1 και πήγαινε κατευθείαν στην αγκύλη 2."
     },
     tip: {
       de: "Klassischer Ablauf: A → B (1.) → A → C (2.).",
@@ -2504,11 +3292,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Parcours type : A → B (1.) → A → C (2.).",
       es: "Recorrido típico: A → B (1.ª) → A → C (2.ª).",
       it: "Percorso classico: A → B (1.) → A → C (2.).",
+      nl: "Klassiek verloop: A → B (1e) → A → C (2e).",
+      no: "Klassisk forløp: A → B (1. hus) → A → C (2. hus).",
       pl: "Klasyczny przebieg: A → B (1.) → A → C (2.).",
       uk: "Класичний хід: A → B (1.) → A → C (2.).",
       ur: "عام ترتیب: A ← B (1.) ← A ← C (2.)۔",
       tr: "Klasik akış: A → B (1.) → A → C (2.).",
-      ar: "المسار الكلاسيكي: A ← B (1.) ← A ← C (2.)."
+      ar: "المسار الكلاسيكي: A ← B (1.) ← A ← C (2.).",
+      sv: "Klassisk ordning: A → B (1:a) → A → C (2:a).",
+      el: "Η κλασική διαδρομή: A → B (1η) → A → C (2η)."
     }
   },
   "double-barline": {
@@ -2518,11 +3310,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Double barre",
       es: "Doble barra",
       it: "Doppia stanghetta",
+      nl: "Dubbele maatstreep",
+      no: "Dobbel taktstrek",
       pl: "Podwójna kreska taktowa",
       uk: "Подвійна тактова риска",
       ur: "دوہری بار لائن",
       tr: "Çift ölçü çizgisi",
-      ar: "الخط المزدوج"
+      ar: "الخط المزدوج",
+      sv: "Dubbelstreck",
+      el: "Διπλή διαστολή"
     },
     short: {
       de: "Neuer Formabschnitt beginnt",
@@ -2530,11 +3326,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Sépare deux sections",
       es: "Marca una nueva sección",
       it: "Segna una nuova sezione",
+      nl: "Nieuw vormdeel begint",
+      no: "Markerer ny del",
       pl: "Początek nowej sekcji",
       uk: "Межа нового розділу",
       ur: "نئے حصے کی ابتدا",
       tr: "Yeni form bölümü başlar",
-      ar: "بداية قسم موسيقي جديد"
+      ar: "بداية قسم موسيقي جديد",
+      sv: "Ett nytt avsnitt börjar",
+      el: "Αρχή νέου τμήματος"
     },
     desc: {
       de: "Doppelstrich (zwei gleich dünne Linien ||): Gliedert das Stück optisch in neue Formteile, Tonart- oder Taktwechsel – beendet das Stück aber NICHT.",
@@ -2542,11 +3342,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Double barre (deux traits fins ||) : sépare deux sections ou annonce un changement d’armure/mesure, sans terminer le morceau.",
       es: "Doble barra (dos líneas finas ||): separa secciones o cambios de tonalidad/compás, pero NO termina la pieza.",
       it: "Doppia stanghetta (due linee sottili ||): separa sezioni o cambi di tonalità/tempo, ma NON chiude il brano.",
+      nl: "Dubbele maatstreep (twee even dunne lijnen ||): verdeelt het stuk visueel in nieuwe delen, toonsoort- of maatsoortwisselingen – maar beëindigt het stuk NIET.",
+      no: "Dobbel taktstrek (to tynne streker ||): skiller visuelt musikalske deler, toneartskifter eller taktartskifter – avslutter IKKE stykket.",
       pl: "Podwójna kreska (dwie cienkie linie ||): oddziela części lub zmianę tonacji/metrum, ale NIE kończy utworu.",
       uk: "Подвійна риска (дві тонкі лінії ||): відділяє розділи або зміну тональності, але НЕ завершує твір.",
       ur: "ڈبل بار لائن (دو پتلی لکیریں ||): نئے حصے یا تبدیلی کی علامت، دھن کا اختتام نہیں۔",
       tr: "Çift ölçü çizgisi (iki ince çizgi ||): Eseri görsel olarak yeni bölümlere, ton veya ölçü değişimlerine ayırır — ancak eseri BİTİRMEZ.",
-      ar: "خط المازورة المزدوج (خطان رفيعان متساويان ||): يفصل بصرياً بين الأقسام الموسيقية أو عند تغير المقام أو الوزن — لكنه لا يُنهي المقطوعة."
+      ar: "خط المازورة المزدوج (خطان رفيعان متساويان ||): يفصل بصرياً بين الأقسام الموسيقية أو عند تغير المقام أو الوزن — لكنه لا يُنهي المقطوعة.",
+      sv: "Dubbelstreck (två tunna linjer ||): skiljer avsnitt, tonartsbyten eller taktartsbyten åt – avslutar INTE stycket.",
+      el: "Διπλή διαστολή (δύο λεπτές γραμμές ||): χωρίζει οπτικά τμήματα, αλλαγές τονικότητας ή μέτρου. ΔΕΝ τελειώνει το κομμάτι."
     },
     tip: {
       de: "Dünn + dünn = neuer Abschnitt; dünn + DICK = Schlussstrich!",
@@ -2554,11 +3358,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Fin + fin = nouvelle section ; fin + ÉPAIS = barre finale !",
       es: "Fina + fina = nueva sección; fina + GRUESA = final.",
       it: "Sottile + sottile = nuova sezione; sottile + SPESSA = fine!",
+      nl: "Dun + dun = nieuw deel; dun + DIK = slotstreep!",
+      no: "Tynn + tynn = ny del; tynn + TYKK = endelig slutt!",
       pl: "Cienka + cienka = nowa sekcja; cienka + GRUBA = koniec!",
       uk: "Тонка + тонка = новий розділ; тонка + ТОВСТА = кінець!",
       ur: "پتلی + پتلی = نیا حصہ؛ پتلی + موٹی = اختتام!",
       tr: "İnce + ince = yeni bölüm; ince + KALIN = bitiş çizgisi!",
-      ar: "رفيع + رفيع = قسم جديد؛ رفيع + سميك = خط النهاية!"
+      ar: "رفيع + رفيع = قسم جديد؛ رفيع + سميك = خط النهاية!",
+      sv: "Tunt + tunt = nytt avsnitt; tunt + TJOCKT = slut!",
+      el: "Λεπτή + λεπτή = νέο τμήμα· λεπτή + ΧΟΝΤΡΗ = οριστικό τέλος!"
     }
   },
   "final-barline": {
@@ -2568,11 +3376,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Double barre finale",
       es: "Doble barra final",
       it: "Doppia stanghetta finale",
+      nl: "Slotstreep",
+      no: "Sluttstrek",
       pl: "Kreska końcowa",
       uk: "Заключна тактова риска",
       ur: "اختتامی بار لائن",
       tr: "Bitiş çizgisi",
-      ar: "خط النهاية"
+      ar: "خط النهاية",
+      sv: "Slutstreck",
+      el: "Τελική διαστολή"
     },
     short: {
       de: "Endgültiges Stückende",
@@ -2580,11 +3392,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Fin définitive du morceau",
       es: "Final definitivo de la obra",
       it: "Fine definitiva del brano",
+      nl: "Definitief einde van het stuk",
+      no: "Endelig slutt på stykket",
       pl: "Ostateczny koniec utworu",
       uk: "Остаточний кінець твору",
       ur: "دھن کا حتمی اختتام",
       tr: "Eserin kesin sonu",
-      ar: "النهاية التامة للمقطوعة"
+      ar: "النهاية التامة للمقطوعة",
+      sv: "Styckets slut",
+      el: "Οριστικό τέλος του κομματιού"
     },
     desc: {
       de: "Schlussstrich (dünne Linie + dicke Linie): Zeigt eindeutig das vollständige Ende eines Stückes oder Satzes an.",
@@ -2592,11 +3408,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Barre finale (un trait fin + un trait épais) : marque la fin complète d’un morceau ou d’un mouvement.",
       es: "Barra final (línea fina + línea gruesa): indica de forma definitiva el final de la pieza.",
       it: "Stanghetta finale (linea sottile + linea spessa): indica la conclusione definitiva del brano.",
+      nl: "Slotstreep (dunne lijn + dikke lijn): geeft onmiskenbaar het volledige einde van een stuk of deel aan.",
+      no: "Sluttstrek (én tynn + én tykk strek): markerer umiskjennelig den endelige slutten på et stykke eller en sats.",
       pl: "Kreska końcowa (cienka + gruba linia): jednoznacznie kończy utwór lub jego część.",
       uk: "Заключна риска (тонка + товста лінія): однозначно позначає кінець твору чи частини.",
       ur: "آخری بار لائن (پتلی + موٹی لکیر): دھن کے مکمل اختتام کی واضح نشانی۔",
       tr: "Bitiş çizgisi (bir ince + bir kalın çizgi): Bir eserin veya bölümün tamamen sona erdiğini kesin biçimde gösterir.",
-      ar: "خط النهاية (خط رفيع + خط سميك): يدل بوضوح قاطع على الانتهاء الكامل للمقطوعة أو الحركة."
+      ar: "خط النهاية (خط رفيع + خط سميك): يدل بوضوح قاطع على الانتهاء الكامل للمقطوعة أو الحركة.",
+      sv: "Slutstreck (en tunn och en tjock linje): visar tydligt att ett stycke eller en sats är helt slut.",
+      el: "Τελική διαστολή (μία λεπτή + μία χοντρή γραμμή): δείχνει ξεκάθαρα το πλήρες τέλος ενός κομματιού ή μέρους."
     },
     tip: {
       de: "Keine Punkte dran → einfach zu Ende (nicht wiederholen).",
@@ -2604,11 +3424,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Sans points → le morceau s’arrête là (pas de reprise).",
       es: "Sin puntos → termina aquí sin repetir.",
       it: "Senza punti → finisce qui senza ritornello.",
+      nl: "Geen punten eraan → gewoon afgelopen (niet herhalen).",
+      no: "Ingen prikker ved streken → rett og slett ferdig (ingen repetisjon).",
       pl: "Bez kropek → utwór po prostu się kończy.",
       uk: "Без крапок → твір завершується без повтору.",
       ur: "بغیر نقطوں کے ← یہیں اختتام (دہرانا نہیں)۔",
       tr: "Yanında nokta yok → sadece biter (tekrar yok).",
-      ar: "لا توجد نقاط بجانبه ← انتهت المقطوعة ببساطة (بلا تكرار)."
+      ar: "لا توجد نقاط بجانبه ← انتهت المقطوعة ببساطة (بلا تكرار).",
+      sv: "Inga punkter → helt enkelt slut (ingen repris).",
+      el: "Χωρίς τελείες → απλώς τέλος (καμία επανάληψη)."
     }
   },
   "sim-bar": {
@@ -2618,11 +3442,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Répétition de mesure",
       es: "Repetición de compás",
       it: "Ripetizione di battuta",
+      nl: "Maatherhaling",
+      no: "Taktgjentakelse",
       pl: "Powtórzenie taktu",
       uk: "Повтор такту",
       ur: "بار دہرائیں",
       tr: "Ölçü tekrarı",
-      ar: "تكرار المازورة"
+      ar: "تكرار المازورة",
+      sv: "Taktrepetition",
+      el: "Επανάληψη μέτρου"
     },
     short: {
       de: "Vorherigen Takt wiederholen",
@@ -2630,11 +3458,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Répéter la mesure précédente",
       es: "Repetir el compás anterior",
       it: "Ripetere la battuta precedente",
+      nl: "Vorige maat herhalen",
+      no: "Gjenta forrige takt",
       pl: "Powtórzyć poprzedni takt",
       uk: "Повторити попередній такт",
       ur: "پچھلا بار دوبارہ بجانا",
       tr: "Önceki ölçüyü tekrarla",
-      ar: "تكرار المازورة السابقة"
+      ar: "تكرار المازورة السابقة",
+      sv: "Upprepa föregående takt",
+      el: "Επανάληψη του προηγούμενου μέτρου"
     },
     desc: {
       de: "Taktwiederholung / „Faulenzer“ (schräger Strich mit 2 Punkten im Takt): Spiele exakt denselben Inhalt wie im direkt vorhergehenden Takt noch einmal.",
@@ -2642,11 +3474,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Signe de répétition de mesure (%) : rejouer exactement la mesure qui précède.",
       es: "Repetición de compás (%): tocar exactamente igual que el compás anterior.",
       it: "Ripetizione di battuta (%): rieseguire esattamente la battuta precedente.",
+      nl: "Maatherhaling (schuine streep met 2 punten in de maat): speel precies dezelfde noten en hetzelfde ritme nog een keer als in de direct voorafgaande maat.",
+      no: "Taktgjentakelsestegn (skråstrek med to prikker midt i takten): spill nøyaktig de samme tonene/rytmen som i takten rett før.",
       pl: "Znak powtórzenia taktu (%): zagraj dokładnie to samo co w poprzednim takcie.",
       uk: "Знак повтору такту (%): зіграй точно те саме, що в попередньому такті.",
       ur: "ایک بار دہرانے کا نشان (%): بالکل پچھلے بار کو دوبارہ بجانا۔",
       tr: "Ölçü tekrarı (ölçü ortasında iki noktalı eğik çizgi): Bir önceki ölçünün birebir aynı nota ve ritmini tekrar çal.",
-      ar: "علامة تكرار المازورة (شرطة مائلة بنقطتين وسط المازورة): اعزف المحتوى نفسه تماماً كما في المازورة السابقة مباشرة."
+      ar: "علامة تكرار المازورة (شرطة مائلة بنقطتين وسط المازورة): اعزف المحتوى نفسه تماماً كما في المازورة السابقة مباشرة.",
+      sv: "Taktrepetition (snedstreck med två punkter mitt i takten): spela exakt samma toner och rytm som i takten före.",
+      el: "Επανάληψη ενός μέτρου (πλάγια γραμμή με δύο τελείες στη μέση του μέτρου): παίξε ακριβώς τις ίδιες νότες και τον ίδιο ρυθμό με το προηγούμενο μέτρο."
     },
     tip: {
       de: "Besonders beliebt in Pop-, Jazz- und Schlagzeug-/Bass-Sheets!",
@@ -2654,11 +3490,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Très courant dans les grilles pop, jazz, batterie et basse !",
       es: "¡Muy común en partituras de pop, jazz, batería y bajo!",
       it: "Molto usato in partiture pop, jazz, batteria e basso!",
+      nl: "Heel gebruikelijk in pop-, jazz-, drum- en baspartijen!",
+      no: "Svært vanlig i pop-, jazz-, tromme- og bassnoter!",
       pl: "Bardzo częste w nutach popowych, jazzowych i perkusyjnych!",
       uk: "Дуже популярне в поп-, джаз-, бас- і барабанних партіях!",
       ur: "پاپ، جاز، ڈرم اور باس چارٹس میں بکثرت استعمال ہوتا ہے۔",
       tr: "Pop, caz, davul ve bas notalarında çok sık kullanılır!",
-      ar: "شائعة جداً في مدونات البوب والجاز والإيقاع والباص!"
+      ar: "شائعة جداً في مدونات البوب والجاز والإيقاع والباص!",
+      sv: "Mycket vanligt i noter för pop, jazz, trummor och bas!",
+      el: "Πολύ συνηθισμένο σε παρτιτούρες pop, τζαζ, ντραμς και μπάσου!"
     }
   },
   "multi-rest": {
@@ -2668,11 +3508,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Pause de plusieurs mesures",
       es: "Silencio de varios compases",
       it: "Pausa di più battute",
+      nl: "Meermaatsrust",
+      no: "Flertaktspause",
       pl: "Pauza wielotaktowa",
       uk: "Багатотактова пауза",
       ur: "کئی باروں کا وقفہ",
       tr: "Çok ölçülü sus",
-      ar: "سكتة متعددة المازورات"
+      ar: "سكتة متعددة المازورات",
+      sv: "Flertaktspaus",
+      el: "Παύση πολλών μέτρων"
     },
     short: {
       de: "Mehrere Takte pausieren",
@@ -2680,11 +3524,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Compter plusieurs mesures de silence",
       es: "Pausa de varios compases",
       it: "Pausa di più battute",
+      nl: "Meerdere maten rust houden",
+      no: "Pause i flere takter",
       pl: "Pauza wielotaktowa",
       uk: "Пауза на кілька тактів",
       ur: "کئی بار کا مسلسل وقفہ",
       tr: "Birden fazla ölçü sus",
-      ar: "سكتة لعدة موازير"
+      ar: "سكتة لعدة موازير",
+      sv: "Paus i flera takter",
+      el: "Παύση για πολλά μέτρα"
     },
     desc: {
       de: "Mehrtaktpause (dicker waagerechter Balken mit Zahl darüber, z. B. 8): Du pausierst exakt die angegebene Anzahl voller Takte.",
@@ -2692,11 +3540,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Mesures à compter (barre épaisse surmontée d’un chiffre, ex. 8) : garder le silence pendant ce nombre exact de mesures.",
       es: "Silencio de varios compases (barra gruesa con un número, p. ej. 8): esperar ese número exacto de compases.",
       it: "Pausa multipla (barra spessa con numero sopra, es. 8): tacere per quel numero esatto di battute.",
+      nl: "Meermaatsrust (dikke horizontale balk met een cijfer erboven, bijv. 8): je houdt precies het aangegeven aantal volle maten rust.",
+      no: "Flertaktspause (tykk vannrett bjelke med et tall over, f.eks. 8): ha pause i nøyaktig så mange hele takter.",
       pl: "Pauza wielotaktowa (gruba belka z liczbą, np. 8): pauzujesz dokładnie tyle pełnych taktów.",
       uk: "Багатотактова пауза (товста риска з числом, напр. 8): пауза рівно на вказану кількість тактів.",
       ur: "ملٹی بار ریسٹ (موٹی لکیر کے اوپر عدد، مثلاً 8): ٹھیک اتنے ہی پورے بار خاموش رہنا۔",
       tr: "Çoklu ölçü susu (üzerinde sayı bulunan kalın yatay çubuk, ör. 8): Belirtilen sayı kadar tam ölçü boyunca sus.",
-      ar: "سكتة متعددة الموازير (عارضة أفقية سميكة فوقها رقم، مثل 8): تتوقف عن العزف لعدد الموازير الكاملة المذكور بدقة."
+      ar: "سكتة متعددة الموازير (عارضة أفقية سميكة فوقها رقم، مثل 8): تتوقف عن العزف لعدد الموازير الكاملة المذكور بدقة.",
+      sv: "Flertaktspaus (tjockt vågrätt streck med en siffra ovanför, t.ex. 8): var tyst i exakt så många hela takter.",
+      el: "Παύση πολλών μέτρων (χοντρή οριζόντια γραμμή με αριθμό από πάνω, π.χ. 8): κάνε παύση για ακριβώς τόσα ολόκληρα μέτρα."
     },
     tip: {
       de: "Profi-Tipp: Zähle „1-2-3-4, 2-2-3-4, 3-2-3-4 …“, damit du den Einsatz nicht verpasst!",
@@ -2704,11 +3556,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Astuce : compte « 1-2-3-4, 2-2-3-4, 3-2-3-4… » pour ne jamais rater l’entrée !",
       es: "Truco: cuenta «1-2-3-4, 2-2-3-4, 3-2-3-4…» para no perder la entrada.",
       it: "Trucco: conta «1-2-3-4, 2-2-3-4, 3-2-3-4…» per non perdere l’attacco!",
+      nl: "Tip: tel “1-2-3-4, 2-2-3-4, 3-2-3-4 …” zodat je je inzet nooit mist!",
+      no: "Profftips: tell «1-2-3-4, 2-2-3-4, 3-2-3-4…» så mister du aldri innsatsen!",
       pl: "Wskazówka: licz „1-2-3-4, 2-2-3-4, 3-2-3-4…”, aby nie przegapić wejścia!",
       uk: "Порада: рахуй «1-2-3-4, 2-2-3-4, 3-2-3-4…», щоб точно вступити!",
       ur: "مشورہ: ’1-2-3-4، 2-2-3-4…‘ گنیں تاکہ اپنا وقت نہ چوکیں!",
       tr: "Usta ipucu: Girişini kaçırmamak için «1-2-3-4, 2-2-3-4, 3-2-3-4…» diye say!",
-      ar: "نصيحة احترافية: عُدّ «1-2-3-4، 2-2-3-4، 3-2-3-4 …» كي لا يفوتك موعد الدخول!"
+      ar: "نصيحة احترافية: عُدّ «1-2-3-4، 2-2-3-4، 3-2-3-4 …» كي لا يفوتك موعد الدخول!",
+      sv: "Proffstips: räkna ”1-2-3-4, 2-2-3-4, 3-2-3-4 …” så missar du aldrig din insats!",
+      el: "Συμβουλή: μέτρα «1-2-3-4, 2-2-3-4, 3-2-3-4…» και δεν θα χάσεις ποτέ την είσοδό σου!"
     }
   },
   "gp-tacet": {
@@ -2718,11 +3574,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Pause générale / Tacet",
       es: "Pausa general / Tacet",
       it: "Pausa generale / Tacet",
+      nl: "Generale pauze / Tacet",
+      no: "Generalpause / tacet",
       pl: "Pauza generalna / Tacet",
       uk: "Генеральна пауза / Tacet",
       ur: "جنرل پاز / Tacet",
       tr: "Genel sus / Tacet",
-      ar: "الوقفة العامة / Tacet"
+      ar: "الوقفة العامة / Tacet",
+      sv: "Generalpaus / tacet",
+      el: "Γενική παύση / Tacet"
     },
     short: {
       de: "Alle schweigen / Stimme pausiert",
@@ -2730,23 +3590,31 @@ const NOTATION_TERMS_I18N = {
       fr: "Silence général / tacet",
       es: "Silencio general / tacet",
       it: "Pausa generale / tacet",
+      nl: "Iedereen zwijgt / partij speelt niet",
+      no: "Full ensemblestillhet / tacet",
       pl: "Pauza generalna / tacet",
       uk: "Генеральна пауза / tacet",
       ur: "مکمل اجتماعی خاموشی / ٹاسیٹ",
       tr: "Herkes susar / parti susar",
-      ar: "صمت عام / توقف الصوت"
+      ar: "صمت عام / توقف الصوت",
+      sv: "Alla tystnar / stämman vilar",
+      el: "Σιωπούν όλοι / σιωπά μία φωνή"
     },
     desc: {
       de: "Generalpause (G.P.): Das gesamte Ensemble schweigt gleichzeitig. „tacet“ heißt, dass dein Instrument für einen ganzen Satz oder Abschnitt komplett pausiert.",
       en: "General pause (G.P.): the entire ensemble falls completely silent. “tacet” means your instrument does not play for an entire movement or section.",
-      fr: "Pause générale (G.P.) : tout l’ensemble se tait. « tacet » signifie que votre instrument ne joue pas pendant toute une section.",
+      fr: "Pause générale (G.P.) : tout l’ensemble se tait. « tacet » signifie que ton instrument ne joue pas pendant toute une section.",
       es: "Pausa general (G.P.): todo el conjunto guarda silencio. «tacet» indica que tu instrumento no toca en todo un movimiento.",
       it: "Pausa generale (G.P.): tace tutto l’organico. «tacet» indica che il tuo strumento non suona per un’intera sezione.",
+      nl: "Generale pauze (G.P.): het hele ensemble zwijgt tegelijkertijd. “tacet” betekent dat jouw instrument een heel deel of een hele sectie helemaal stil is.",
+      no: "Generalpause (G.P.): hele ensemblet er helt stille. «tacet» betyr at instrumentet ditt ikke spiller i en hel sats eller del.",
       pl: "Pauza generalna (G.P.): milknie cały zespół. „tacet” oznacza, że twój instrument milczy przez całą część.",
       uk: "Генеральна пауза (G.P.): мовчить увесь оркестр. «tacet» означає, що твій інструмент не грає всю частину.",
       ur: "جنرل پاز (G.P.): پورا آرکسٹرا خاموش ہو جاتا ہے؛ ’tacet‘ یعنی آپ کا ساز پورے حصے میں خاموش رہے گا۔",
       tr: "Genel sus (G.P.): Tüm topluluk aynı anda susar. «tacet» ise senin çalgının bütün bir bölüm boyunca hiç çalmayacağı anlamına gelir.",
-      ar: "سكتة عامة (G.P.): تصمت الفرقة بأكملها في اللحظة نفسها. أما «tacet» فتعني أن آلتك لا تعزف طوال حركة أو قسم كامل."
+      ar: "سكتة عامة (G.P.): تصمت الفرقة بأكملها في اللحظة نفسها. أما «tacet» فتعني أن آلتك لا تعزف طوال حركة أو قسم كامل.",
+      sv: "Generalpaus (G.P.): hela ensemblen är helt tyst. ”tacet” betyder att ditt instrument inte spelar under en hel sats eller ett helt avsnitt.",
+      el: "Γενική παύση (G.P.): όλο το σύνολο σιωπά τελείως. «tacet» σημαίνει ότι το όργανό σου δεν παίζει σε ολόκληρο μέρος ή τμήμα."
     },
     tip: {
       de: "Lateinisch „tacet“ = „er/sie schweigt“.",
@@ -2754,11 +3622,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Du latin « tacet » = « il se tait ».",
       es: "Del latín «tacet» = «calla».",
       it: "Dal latino «tacet» = «tace».",
+      nl: "Latijn “tacet” = “hij/zij zwijgt”.",
+      no: "Latin «tacet» = «tier».",
       pl: "Po łacinie „tacet” = „milczy”.",
       uk: "З латини «tacet» = «мовчить».",
       ur: "لاطینی لفظ tacet کا مطلب ’خاموش ہے‘۔",
       tr: "Latince «tacet» = «susar» demektir.",
-      ar: "كلمة «tacet» باللاتينية تعني «يصمت»."
+      ar: "كلمة «tacet» باللاتينية تعني «يصمت».",
+      sv: "Latinets ”tacet” = ”den tiger”.",
+      el: "Λατινικό «tacet» = «σιωπά»."
     }
   },
   "da-capo": {
@@ -2768,11 +3640,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Revenir au tout début",
       es: "Volver al principio",
       it: "Tornare dall’inizio",
+      nl: "Terug naar het begin van het stuk",
+      no: "Tilbake helt til starten",
       pl: "Powrót na sam początek",
       uk: "Повернутися на самий початок",
       ur: "بالکل آغاز پر واپس جائیں",
       tr: "Eserin en başına dön",
-      ar: "العودة إلى بداية المقطوعة"
+      ar: "العودة إلى بداية المقطوعة",
+      sv: "Tillbaka till styckets början",
+      el: "Επιστροφή στην αρχή του κομματιού"
     },
     desc: {
       de: "Da Capo (D.C., wörtlich „vom Kopf“): Springe ganz zurück an Takt 1 des Stückes und spiele ab dort noch einmal.",
@@ -2780,11 +3656,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Da Capo (D.C., « de la tête ») : revenir tout au début (mesure 1) et rejouer.",
       es: "Da Capo (D.C., «desde la cabeza»): volver al compás 1 de la obra y tocar de nuevo.",
       it: "Da Capo (D.C.): ricominciare dalla primissima battuta del brano.",
+      nl: "Da Capo (D.C., letterlijk “vanaf het hoofd”): spring helemaal terug naar maat 1 van het stuk en speel vanaf daar opnieuw.",
+      no: "Da Capo (D.C., bokstavelig «fra hodet»): hopp helt tilbake til takt 1 av stykket og spill videre derfra.",
       pl: "Da Capo (D.C., „od głowy”): wróć na sam początek utworu (takt 1).",
       uk: "Да капо (D.C., «від голови»): повернися до першого такту твору й грай спочатку.",
       ur: "دا کاپو (D.C.، لفظی مطلب ’سر سے‘): دھن کے پہلے بار پر واپس جا کر دوبارہ بجائیں۔",
       tr: "Da Capo (D.C., kelime anlamı «baştan»): Eserin 1. ölçüsüne kadar geri dön ve oradan yeniden çal.",
-      ar: "دا كابو (D.C.، حرفياً «من الرأس»): اقفز عائداً إلى المازورة 1 في بداية المقطوعة وأعد العزف من هناك."
+      ar: "دا كابو (D.C.، حرفياً «من الرأس»): اقفز عائداً إلى المازورة 1 في بداية المقطوعة وأعد العزف من هناك.",
+      sv: "Da capo (D.C., ordagrant ”från huvudet”): hoppa tillbaka till takt 1 och spela därifrån igen.",
+      el: "Da Capo (D.C., κυριολεκτικά «από την κεφαλή»): γύρισε στο μέτρο 1 του κομματιού και παίξε ξανά από εκεί."
     },
     tip: {
       de: "D.C. springt IMMER ganz nach vorne (Takt 1) – im Gegensatz zu D.S. (Segno)!",
@@ -2792,11 +3672,15 @@ const NOTATION_TERMS_I18N = {
       fr: "D.C. renvoie TOUJOURS au début — contrairement à D.S. qui renvoie au Segno !",
       es: "D.C. SIEMPRE vuelve al principio, a diferencia de D.S. (al Segno).",
       it: "D.C. torna SEMPRE all’inizio, a differenza di D.S. (al Segno)!",
+      nl: "D.C. springt ALTIJD helemaal terug naar voren (maat 1) – in tegenstelling tot D.S. (Segno)!",
+      no: "D.C. hopper ALLTID til takt 1 – i motsetning til D.S., som hopper til Segno-tegnet!",
       pl: "D.C. ZAWSZE wraca na początek — w przeciwieństwie do D.S. (do znaku Segno)!",
       uk: "D.C. ЗАВЖДИ повертає на початок — на відміну від D.S. (до знака Segno)!",
       ur: "D.C. ہمیشہ بالکل شروع (بار 1) پر جاتا ہے، جبکہ D.S. سیگنو کی طرف!",
       tr: "D.C. HER ZAMAN en başa (1. ölçüye) döner — D.S. (Segno) ise işarete döner!",
-      ar: "تقفز D.C. دائماً إلى البداية تماماً (المازورة 1) — بخلاف D.S. (Segno)!"
+      ar: "تقفز D.C. دائماً إلى البداية تماماً (المازورة 1) — بخلاف D.S. (Segno)!",
+      sv: "D.C. hoppar ALLTID till takt 1 – till skillnad från D.S., som hoppar till segnotecknet!",
+      el: "Το D.C. πηγαίνει ΠΑΝΤΑ στο μέτρο 1, σε αντίθεση με το D.S., που πηγαίνει στο σύμβολο Segno!"
     }
   },
   "dal-segno": {
@@ -2806,11 +3690,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Revenir au signe Segno",
       es: "Volver al signo Segno",
       it: "Tornare al segno Segno",
+      nl: "Terug naar het Segno-teken",
+      no: "Hopp tilbake til Segno-tegnet",
       pl: "Powrót do znaku Segno",
       uk: "Повернутися до знака Segno",
       ur: "سیگنو (Segno) کی علامت پر واپسی",
       tr: "Segno işaretine geri dön",
-      ar: "العودة إلى علامة Segno"
+      ar: "العودة إلى علامة Segno",
+      sv: "Tillbaka till segnotecknet",
+      el: "Επιστροφή στο σύμβολο Segno"
     },
     desc: {
       de: "Dal Segno (D.S., „vom Zeichen“): Springe nicht an Takt 1, sondern exakt dorthin zurück, wo das verzierte S-Zeichen (Segno) im Notenbild steht.",
@@ -2818,11 +3706,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Dal Segno (D.S., « depuis le signe ») : ne pas revenir au début, mais au signe Segno dans la partition.",
       es: "Dal Segno (D.S., «desde el signo»): no volver al inicio, sino al signo Segno en la partitura.",
       it: "Dal Segno (D.S.): tornare esattamente al punto segnato dal simbolo Segno, non all’inizio.",
+      nl: "Dal Segno (D.S., “vanaf het teken”): spring niet terug naar maat 1, maar precies naar de plek waar het versierde S-teken (Segno) in de bladmuziek staat.",
+      no: "Dal Segno (D.S., «fra tegnet»): ikke gå til takt 1 – hopp tilbake til det snirklete S-lignende Segno-tegnet i notene.",
       pl: "Dal Segno (D.S., „od znaku”): nie wracaj na początek, tylko do znaku Segno w nutach.",
       uk: "Даль сеньйо (D.S., «від знака»): повертайся не на початок, а до знака Segno в нотах.",
       ur: "دال سیگنو (D.S.): آغاز پر نہیں بلکہ نوٹیشن میں بنے ہوئے خاص Segno نشان پر واپس جائیں۔",
       tr: "Dal Segno (D.S., «işaretten»): 1. ölçüye değil, nota sayfasında süslü S işaretinin (Segno) bulunduğu yere geri dön.",
-      ar: "دال سينييو (D.S.، «من العلامة»): لا تعد إلى المازورة 1، بل اقفز مباشرة إلى موضع علامة S المزخرفة (Segno) في المدونة."
+      ar: "دال سينييو (D.S.، «من العلامة»): لا تعد إلى المازورة 1، بل اقفز مباشرة إلى موضع علامة S المزخرفة (Segno) في المدونة.",
+      sv: "Dal segno (D.S., ”från tecknet”): gå inte till takt 1 utan tillbaka till det utsirade, S-liknande segnotecknet i noterna.",
+      el: "Dal Segno (D.S., «από το σημείο»): μη γυρίσεις στο μέτρο 1, αλλά στο διακοσμητικό σύμβολο Segno που μοιάζει με S."
     },
     tip: {
       de: "Ideal, wenn ein Stück ein kurzes Intro hat, das nicht wiederholt werden soll!",
@@ -2830,11 +3722,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Idéal quand un morceau possède une intro qu’on ne rejoue pas !",
       es: "¡Ideal cuando la obra tiene una intro que no se debe repetir!",
       it: "Perfetto quando un brano ha un’introduzione da non ripetere!",
+      nl: "Ideaal als een stuk een kort intro heeft dat niet herhaald moet worden!",
+      no: "Perfekt når en låt har en intro som ikke skal gjentas!",
       pl: "Świetne, gdy utwór ma wstęp, którego nie trzeba powtarzać!",
       uk: "Ідеально, коли у твору є вступ, який не треба повторювати!",
       ur: "جب دھن کا انٹرو دوبارہ نہ بجانا ہو تو یہ بہترین طریقہ ہے!",
       tr: "Tekrar edilmemesi gereken kısa bir girişi (intro) olan parçalar için idealdir!",
-      ar: "مثالية عندما تحتوي المقطوعة على مقدمة قصيرة لا يُراد تكرارها!"
+      ar: "مثالية عندما تحتوي المقطوعة على مقدمة قصيرة لا يُراد تكرارها!",
+      sv: "Perfekt när en låt har ett intro som inte ska upprepas!",
+      el: "Ιδανικό όταν ένα τραγούδι έχει εισαγωγή που δεν επαναλαμβάνεται!"
     }
   },
   "segno": {
@@ -2844,11 +3740,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Point de repère pour D.S.",
       es: "Marca de destino para D.S.",
       it: "Segno di rientro per D.S.",
+      nl: "Bestemming voor Dal Segno (D.S.)",
+      no: "Målmerke for Dal Segno",
       pl: "Cel skoku dla Dal Segno",
       uk: "Мітка повернення для D.S.",
       ur: "دال سیگنو (D.S.) کے لیے واپسی کا نشان",
       tr: "Dal Segno (D.S.) dönüş hedefi",
-      ar: "نقطة العودة لـ Dal Segno (D.S.)"
+      ar: "نقطة العودة لـ Dal Segno (D.S.)",
+      sv: "Hoppmål för dal segno (D.S.)",
+      el: "Προορισμός για το Dal Segno"
     },
     desc: {
       de: "Segno (durchgestrichenes S mit zwei Punkten): Beim ersten Durchgang spielst du einfach darüber hinweg; später springst du bei „D.S.“ genau hierher zurück.",
@@ -2856,11 +3756,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Segno (S barré avec deux points) : on le traverse la 1re fois, puis on y revient lorsqu’on lit « D.S. ».",
       es: "Segno (S tachada con dos puntos): la primera vez se sigue de largo; al leer «D.S.» se vuelve justo aquí.",
       it: "Segno (S tagliata con due punti): al primo passaggio si prosegue; quando si incontra «D.S.» si torna qui.",
+      nl: "Segno (doorgestreepte S met twee punten): de eerste keer speel je er gewoon overheen; later, bij “D.S.”, spring je precies naar deze plek terug.",
+      no: "Segno (snirklete S med skråstrek og to prikker): spill rett forbi første gang; senere, når du ser «D.S.», hopper du rett tilbake hit.",
       pl: "Segno (przekreślone S z kropkami): za pierwszym razem przechodzisz obok; później na „D.S.” wracasz dokładnie tutaj.",
       uk: "Сеньйо (перекреслене S з крапками): вперше проходиш повз; пізніше при «D.S.» повертаєшся саме сюди.",
       ur: "سیگنو (نقطوں اور لکیر والا S): پہلی بار سیدھے گزر جائیں؛ بعد میں D.S. دیکھ کر ٹھیک یہاں واپس آئیں۔",
       tr: "Segno (iki noktalı, üzeri çizili süslü S): İlk geçişte üzerinden normalce geçersin; ileride «D.S.» görünce tam buraya geri dönersin.",
-      ar: "سينييو (حرف S مشطوب بنقطتين): في المرور الأول تتجاوزه ببساطة؛ ولاحقاً عند رؤية «D.S.» تقفز عائداً إلى هذا الموضع تحديداً."
+      ar: "سينييو (حرف S مشطوب بنقطتين): في المرور الأول تتجاوزه ببساطة؛ ولاحقاً عند رؤية «D.S.» تقفز عائداً إلى هذا الموضع تحديداً.",
+      sv: "Segno (utsirat, genomstruket S med två punkter): spela bara förbi första gången; när du senare ser ”D.S.” hoppar du direkt hit.",
+      el: "Segno (διακοσμητικό S με γραμμή και δύο τελείες): την πρώτη φορά το προσπερνάς· αργότερα, όταν δεις «D.S.», γυρίζεις κατευθείαν εδώ."
     },
     tip: {
       de: "„Segno“ heißt auf Italienisch schlicht „Zeichen“.",
@@ -2868,11 +3772,15 @@ const NOTATION_TERMS_I18N = {
       fr: "« Segno » signifie simplement « signe » en italien.",
       es: "«Segno» significa simplemente «signo» en italiano.",
       it: "In italiano significa proprio «segno di riferimento».",
+      nl: "“Segno” betekent in het Italiaans gewoon “teken”.",
+      no: "«Segno» betyr rett og slett «tegn» på italiensk.",
       pl: "„Segno” znaczy po włosku po prostu „znak”.",
       uk: "«Segno» італійською означає просто «знак».",
       ur: "اطالوی میں Segno کا مطلب محض ’نشان‘ ہے۔",
       tr: "«Segno» İtalyancada kısaca «işaret» demektir.",
-      ar: "تعني «Segno» بالإيطالية ببساطة «العلامة»."
+      ar: "تعني «Segno» بالإيطالية ببساطة «العلامة».",
+      sv: "”Segno” betyder helt enkelt ”tecken” på italienska.",
+      el: "«Segno» σημαίνει απλώς «σημάδι» στα ιταλικά."
     }
   },
   "coda": {
@@ -2882,11 +3790,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Saut vers la fin (Coda)",
       es: "Salto a la sección final (Coda)",
       it: "Salto alla sezione finale (Coda)",
+      nl: "Sprong naar het slotdeel (Coda)",
+      no: "Hopp til avslutningsdelen (Coda)",
       pl: "Skok do zakończenia (Coda)",
       uk: "Стрибок у фінальний розділ (Coda)",
       ur: "اختتامی حصے (کوڈا) کی طرف چھلانگ",
       tr: "Bitiş bölümüne (Koda) atla",
-      ar: "القفز إلى الخاتمة (Coda)"
+      ar: "القفز إلى الخاتمة (Coda)",
+      sv: "Hopp till slutdelen (coda)",
+      el: "Μετάβαση στο τελικό τμήμα (Coda)"
     },
     desc: {
       de: "Coda (Oval mit Fadenkreuz): Kennzeichnet den Ausstiegspunkt („al Coda“ / „to Coda“) UND den eigenen Schlussabschnitt am Ende des Notenblatts. Wird erst nach dem D.C.-/D.S.-Rücksprung ausgelöst!",
@@ -2894,11 +3806,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Coda (ovale en cible) : indique le point de sortie (« al Coda ») ET le bloc final. On ne saute vers la Coda qu’après le retour D.C./D.S. !",
       es: "Coda (óvalo con cruz): señala el punto de salto («al Coda») Y el bloque final. ¡Solo se salta tras volver por D.C./D.S.!",
       it: "Coda (ovale crociato): segna il punto d’uscita («al Coda») E la sezione finale. Scatta solo dopo il ritorno D.C./D.S.!",
+      nl: "Coda (ovaal met kruisdraad): markeert zowel het uitstappunt (“al Coda” / “to Coda”) ALS het aparte slotgedeelte onderaan de bladmuziek. Wordt pas actief NA de sprong terug via D.C. of D.S.!",
+      no: "Coda (oval med siktekors): markerer både uthoppspunktet («til Coda») OG den avsluttende delen nederst. Utløses først ETTER et D.C./D.S.-tilbakehopp!",
       pl: "Coda (owal z krzyżykiem): oznacza punkt wyjścia („al Coda”) ORAZ finałowy odcinek. Działa dopiero po powrocie D.C./D.S.!",
       uk: "Кода (овал із перехрестям): позначає точку переходу («al Coda») І фінальний розділ. Спрацьовує лише після повернення D.C./D.S.!",
       ur: "کوڈا (کراس والا دائرہ): نکلنے کی جگہ اور آخری حصے دونوں کو ظاہر کرتا ہے — صرف D.C./D.S. واپسی کے بعد فعال ہوتا ہے!",
       tr: "Koda / Coda (artı işaretli oval): Hem çıkış noktasını («al Coda» / «to Coda») HEM DE sayfanın sonundaki bağımsız bitiş bölümünü gösterir. Yalnızca D.C./D.S. dönüşünden SONRA devreye girer!",
-      ar: "كودا (شكل بيضوي بتقاطع): تحدد نقطة الخروج («al Coda» / «to Coda») وأيضاً مقطع الخاتمة المستقل في نهاية المدونة. لا تُفعَّل إلا بعد العودة عبر D.C. أو D.S.!"
+      ar: "كودا (شكل بيضوي بتقاطع): تحدد نقطة الخروج («al Coda» / «to Coda») وأيضاً مقطع الخاتمة المستقل في نهاية المدونة. لا تُفعَّل إلا بعد العودة عبر D.C. أو D.S.!",
+      sv: "Coda (oval med kors): markerar både hoppstället (”to Coda”) OCH den fristående slutdelen längst ner. Gäller först EFTER återhoppet med D.C./D.S.!",
+      el: "Coda (οβάλ με σταυρό): σημειώνει και το σημείο εξόδου («to Coda») ΚΑΙ το ξεχωριστό τελικό τμήμα κάτω. Ισχύει μόνο ΜΕΤΑ την επιστροφή με D.C./D.S.!"
     },
     tip: {
       de: "Wichtigste Falle: Beim allerersten Durchgang das erste Coda-Zeichen ignorieren und normal weiterspielen!",
@@ -2906,11 +3822,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Piège classique : au premier passage, ignore le signe Coda et continue !",
       es: "Regla clave: ¡en la primera vuelta ignora el signo Coda y sigue adelante!",
       it: "Regola d’oro: al primo passaggio ignora il segno Coda e vai avanti!",
+      nl: "Belangrijkste valkuil: negeer bij de allereerste keer het eerste Coda-teken en speel gewoon door!",
+      no: "Viktig regel: første gang du spiller forbi, ignorer det første Coda-tegnet og spill videre!",
       pl: "Najważniejsza zasada: za pierwszym razem zignoruj znak Cody i graj dalej!",
       uk: "Головне правило: у першому проході ігноруй знак Коди й грай далі!",
       ur: "اہم اصول: پہلی بار گزرتے ہوئے پہلے کوڈا نشان کو نظر انداز کر کے آگے بڑھیں!",
       tr: "En önemli kural: İlk geçişte ilk Coda işaretini görmezden gel ve normal çalmaya devam et!",
-      ar: "أهم قاعدة: في المرور الأول تجاهل علامة Coda الأولى وواصل العزف بشكل طبيعي!"
+      ar: "أهم قاعدة: في المرور الأول تجاهل علامة Coda الأولى وواصل العزف بشكل طبيعي!",
+      sv: "Viktig regel: första gången ignorerar du det första codatecknet och spelar vidare!",
+      el: "Βασικός κανόνας: στο πρώτο πέρασμα αγνόησε το πρώτο σύμβολο Coda και συνέχισε!"
     }
   },
   "fine": {
@@ -2920,11 +3840,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Fin (après le retour)",
       es: "Fin (tras la repetición)",
       it: "Fine (dopo il ritorno)",
+      nl: "Einde (na terugspringen)",
+      no: "Slutt (etter tilbakehopp)",
       pl: "Koniec (po powrocie)",
       uk: "Кінець (після повернення)",
       ur: "اختتام (واپسی کے بعد)",
       tr: "Son (geri dönüşten sonra)",
-      ar: "النهاية (بعد العودة)"
+      ar: "النهاية (بعد العودة)",
+      sv: "Slut (efter återhopp)",
+      el: "Τέλος (μετά την επιστροφή)"
     },
     desc: {
       de: "Fine („Ende“): Markiert das tatsächliche Stückende mitten im Notenblatt – gilt aber erst, nachdem du per D.C. al Fine oder D.S. al Fine zurückgesprungen bist.",
@@ -2932,11 +3856,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Fine (« fin ») : indique l’arrêt définitif au milieu de la partition, uniquement après un retour D.C. ou D.S. al Fine.",
       es: "Fine («fin»): señala el final real en medio de la partitura, solo tras volver con D.C. o D.S. al Fine.",
       it: "Fine: segna la conclusione effettiva all’interno dello spartito, valida solo dopo D.C. o D.S. al Fine.",
+      nl: "Fine (“einde”): markeert het daadwerkelijke einde midden in de bladmuziek – maar geldt pas nadat je via D.C. al Fine of D.S. al Fine bent teruggesprongen.",
+      no: "Fine («slutt»): markerer den virkelige slutten midt i et notebilde – stopper først stykket etter at du har hoppet tilbake via D.C. eller D.S. al Fine.",
       pl: "Fine („koniec”): kończy utwór w środku zapisu — ale dopiero po powrocie przez D.C. lub D.S. al Fine.",
       uk: "Фіне («кінець»): зупиняє твір посеред нот, але лише після повернення за D.C. чи D.S. al Fine.",
       ur: "فینے (اختتام): نوٹیشن کے درمیان حقیقی اختتام، جو صرف D.C. یا D.S. واپسی کے بعد لاگو ہوتا ہے۔",
       tr: "Fine («son»): Nota sayfasının ortasındaki gerçek bitiş noktasını gösterir — ancak yalnızca D.C. al Fine veya D.S. al Fine ile geri döndükten sonra geçerlidir.",
-      ar: "فيني («النهاية»): تحدد النهاية الفعلية للمقطوعة في وسط المدونة — لكنها لا تُنهي العزف إلا بعد أن تكون قد عدت عبر D.C. al Fine أو D.S. al Fine."
+      ar: "فيني («النهاية»): تحدد النهاية الفعلية للمقطوعة في وسط المدونة — لكنها لا تُنهي العزف إلا بعد أن تكون قد عدت عبر D.C. al Fine أو D.S. al Fine.",
+      sv: "Fine (”slut”): markerar det verkliga slutet mitt i noterna – stycket slutar här först när du har hoppat tillbaka via D.C. eller D.S. al Fine.",
+      el: "Fine («τέλος»): σημειώνει το πραγματικό τέλος στη μέση της παρτιτούρας. Σταματά το κομμάτι μόνο αφού έχεις επιστρέψει με D.C. ή D.S. al Fine."
     },
     tip: {
       de: "Beim ersten Mal liest man einfach über „Fine“ hinweg!",
@@ -2944,11 +3872,15 @@ const NOTATION_TERMS_I18N = {
       fr: "La première fois, on passe sans s’arrêter sur « Fine » !",
       es: "¡La primera vez se pasa de largo sobre «Fine»!",
       it: "Al primo passaggio si prosegue oltre «Fine»!",
+      nl: "De eerste keer speel je gewoon langs “Fine” heen!",
+      no: "Spill rett forbi «Fine» første gang du ser det!",
       pl: "Za pierwszym razem grasz dalej mimo napisu „Fine”!",
       uk: "Першого разу просто грай далі повз слово «Fine»!",
       ur: "پہلی بار ’Fine‘ پر رکنا نہیں بلکہ آگے بڑھنا ہے!",
       tr: "İlk geçişte «Fine» yazısının üzerinden normalce geçilir!",
-      ar: "في المرور الأول تعزف متجاوزاً كلمة «Fine» دون توقف!"
+      ar: "في المرور الأول تعزف متجاوزاً كلمة «Fine» دون توقف!",
+      sv: "Första gången spelar du bara rakt förbi ”Fine”!",
+      el: "Την πρώτη φορά που βλέπεις το «Fine», συνέχισε να παίζεις!"
     }
   },
   "dc-al-fine": {
@@ -2958,11 +3890,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Au début, puis arrêt à « Fine »",
       es: "Al principio y parar en «Fine»",
       it: "Da capo fino a «Fine»",
+      nl: "Naar het begin, dan tot “Fine”",
+      no: "Tilbake til start, stopp ved «Fine»",
       pl: "Na początek i koniec przy „Fine”",
       uk: "На початок і стоп на «Fine»",
       ur: "آغاز پر جائیں اور Fine پر رکیں",
       tr: "Başa dön, «Fine»da bitir",
-      ar: "إلى البداية، ثم حتى «Fine»"
+      ar: "إلى البداية، ثم حتى «Fine»",
+      sv: "Till början, sedan till ”Fine”",
+      el: "Στην αρχή και μετά ως το «Fine»"
     },
     desc: {
       de: "Da Capo al Fine: Springe ganz an den Anfang (Takt 1) zurück und spiele bis zur Markierung „Fine“ – dort ist Schluss.",
@@ -2970,11 +3906,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Da Capo al Fine : revenir à la mesure 1 et jouer jusqu’au mot « Fine », où le morceau se termine.",
       es: "Da Capo al Fine: volver al compás 1 y tocar hasta «Fine», donde termina la pieza.",
       it: "Da Capo al Fine: tornare all’inizio e suonare fino alla scritta «Fine», dove il brano si chiude.",
+      nl: "Da Capo al Fine: spring helemaal terug naar het begin (maat 1) en speel tot aan de aanduiding “Fine” – daar eindigt het stuk.",
+      no: "Da Capo al Fine: hopp tilbake til takt 1 og spill til du kommer til ordet «Fine», der stykket slutter.",
       pl: "Da Capo al Fine: wróć do taktu 1 i graj aż do napisu „Fine”, gdzie utwór się kończy.",
       uk: "Да капо аль фіне: повернися до такту 1 і грай до позначки «Fine», де твір закінчується.",
       ur: "دا کاپو ال فینے: پہلے بار پر واپس جائیں اور Fine تک بجا کر ختم کریں۔",
       tr: "Da Capo al Fine: En başa (1. ölçüye) geri dön ve «Fine» işaretine kadar çalıp orada bitir.",
-      ar: "Da Capo al Fine: اقفز عائداً إلى البداية (المازورة 1) واعزف حتى تصل إلى علامة «Fine» — وهناك تنتهي المقطوعة."
+      ar: "Da Capo al Fine: اقفز عائداً إلى البداية (المازورة 1) واعزف حتى تصل إلى علامة «Fine» — وهناك تنتهي المقطوعة.",
+      sv: "Da capo al fine: hoppa tillbaka till takt 1 och spela till ordet ”Fine”, där stycket slutar.",
+      el: "Da Capo al Fine: γύρισε στο μέτρο 1 και παίξε ως τη λέξη «Fine», όπου τελειώνει το κομμάτι."
     },
     tip: {
       de: "Typisch für dreiteilige A–B–A-Liedformen (Menuett, Trio, Pop-Formen).",
@@ -2982,11 +3922,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Raccourci classique pour la forme A–B–A sans réimprimer A.",
       es: "Atajo clásico para la forma A–B–A sin reimprimir la parte A.",
       it: "Classica scorciatoia per la forma A–B–A senza ristampare A.",
+      nl: "Typisch voor driedelige A–B–A-vormen (menuet, trio, popvormen).",
+      no: "Klassisk snarvei for tredelt A–B–A-form uten å trykke A-delen på nytt.",
       pl: "Klasyczny skrót dla formy A–B–A bez ponownego drukowania części A.",
       uk: "Класичний запис форми A–B–A без повторного друку частини A.",
       ur: "A-B-A فارم لکھنے کا آسان طریقہ تاکہ حصہ A دوبارہ نہ چھاپنا پڑے۔",
       tr: "Üç bölmeli A–B–A formları için (Menuet, Trio, pop şarkıları) klasik kısayoldur.",
-      ar: "شائعة في القوالب الثلاثية A–B–A (المينويت، التريو، وقوالب البوب)."
+      ar: "شائعة في القوالب الثلاثية A–B–A (المينويت، التريو، وقوالب البوب).",
+      sv: "Klassisk genväg för formen A–B–A utan att trycka del A två gånger.",
+      el: "Κλασική συντομογραφία για την τριμερή μορφή A–B–A, χωρίς να ξανατυπωθεί το τμήμα A."
     }
   },
   "ds-al-coda": {
@@ -2996,11 +3940,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Au Segno, puis saut à la Coda",
       es: "Al Segno y saltar a la Coda",
       it: "Al Segno, poi salto alla Coda",
+      nl: "Naar het Segno, dan naar de Coda",
+      no: "Tilbake til Segno, hopp til Coda",
       pl: "Do Segno, potem skok do Cody",
       uk: "До Segno, потім стрибок у Коду",
       ur: "سیگنو پر واپسی، پھر کوڈا میں چھلانگ",
       tr: "Segno'ya dön, sonra Koda'ya atla",
-      ar: "إلى Segno، ثم إلى Coda"
+      ar: "إلى Segno، ثم إلى Coda",
+      sv: "Till segno, sedan till codan",
+      el: "Στο Segno και μετά στην Coda"
     },
     desc: {
       de: "Dal Segno al Coda: Springe zurück zum Segno-Zeichen, spiele bis „al Coda / to Coda“ und springe von dort direkt in den Coda-Schlussteil!",
@@ -3008,11 +3956,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Dal Segno al Coda : revenir au Segno, jouer jusqu’à « al Coda », puis sauter directement dans la Coda finale !",
       es: "Dal Segno al Coda: volver al Segno, tocar hasta «al Coda» y saltar directamente a la sección Coda final.",
       it: "Dal Segno al Coda: tornare al Segno, suonare fino a «al Coda» e saltare direttamente alla Coda finale!",
+      nl: "Dal Segno al Coda: spring terug naar het Segno-teken, speel tot “al Coda / to Coda” en spring vanaf daar direct naar het Coda-slotdeel!",
+      no: "Dal Segno al Coda: hopp tilbake til Segno-tegnet, spill til «til Coda», og hopp så rett inn i den avsluttende Coda-delen!",
       pl: "Dal Segno al Coda: wróć do Segno, graj do „al Coda”, a stamtąd przeskocz prosto do finałowej Cody!",
       uk: "Даль сеньйо аль кода: повернися до Segno, грай до «al Coda», а звідти стрибай прямо у фінальну Коду!",
       ur: "دال سیگنو ال کوڈا: سیگنو پر واپس جائیں، ’to Coda‘ تک بجائیں اور وہاں سے سیدھا آخری کوڈا حصے میں چھلانگ لگائیں!",
       tr: "Dal Segno al Coda: Segno işaretine geri dön, «al Coda / to Coda» noktasına kadar çal ve oradan doğrudan Koda bitiş bölümüne atla!",
-      ar: "Dal Segno al Coda: اقفز عائداً إلى علامة Segno، اعزف حتى «al Coda / to Coda»، ثم اقفز مباشرة إلى قسم الخاتمة (Coda)!"
+      ar: "Dal Segno al Coda: اقفز عائداً إلى علامة Segno، اعزف حتى «al Coda / to Coda»، ثم اقفز مباشرة إلى قسم الخاتمة (Coda)!",
+      sv: "Dal segno al coda: hoppa tillbaka till segnotecknet, spela till ”to Coda” och hoppa sedan direkt till slutdelen!",
+      el: "Dal Segno al Coda: γύρισε στο σύμβολο Segno, παίξε ως το «to Coda» και μετά πήγαινε κατευθείαν στο τελικό τμήμα Coda!"
     },
     tip: {
       de: "Der häufigste Wegweiser in Pop-, Film- und Musical-Noten!",
@@ -3020,11 +3972,15 @@ const NOTATION_TERMS_I18N = {
       fr: "L’itinéraire le plus courant dans les partitions pop, film et comédie musicale !",
       es: "¡La hoja de ruta más usada en partituras de pop, cine y musicales!",
       it: "Il percorso più diffuso negli spartiti pop, colonne sonore e musical!",
+      nl: "De meest voorkomende wegwijzer in pop-, film- en musicalbladmuziek!",
+      no: "Den aller vanligste veiviseren i pop-, film- og musikalnoter!",
       pl: "Najczęstsza nawigacja w nutach popowych, filmowych i musicalowych!",
       uk: "Найчастіший маршрут у поп-, кіно- та мюзиклових партитурах!",
       ur: "پاپ، فلمی اور میوزیکل نوٹیشن میں سب سے زیادہ استعمال ہونے والا راستہ!",
       tr: "Pop, film ve müzikal notalarındaki en yaygın yol haritasıdır!",
-      ar: "خريطة التنقل الأكثر شيوعاً في مدونات البوب والأفلام والمسرحيات الغنائية!"
+      ar: "خريطة التنقل الأكثر شيوعاً في مدونات البوب والأفلام والمسرحيات الغنائية!",
+      sv: "Den vanligaste vägvisaren i pop-, film- och musikalnoter!",
+      el: "Η πιο συνηθισμένη διαδρομή σε παρτιτούρες pop, κινηματογράφου και μιούζικαλ!"
     }
   },
   "dc-al-coda": {
@@ -3034,11 +3990,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Au début, puis saut à la Coda",
       es: "Al principio y saltar a la Coda",
       it: "Da capo, poi salto alla Coda",
+      nl: "Naar het begin, dan naar de Coda",
+      no: "Tilbake til start, hopp til Coda",
       pl: "Na początek, potem skok do Cody",
       uk: "На початок, потім у Коду",
       ur: "آغاز پر واپسی، پھر کوڈا میں چھلانگ",
       tr: "Başa dön, sonra Koda'ya atla",
-      ar: "إلى البداية، ثم إلى Coda"
+      ar: "إلى البداية، ثم إلى Coda",
+      sv: "Till början, sedan till codan",
+      el: "Στην αρχή και μετά στην Coda"
     },
     desc: {
       de: "Da Capo al Coda: Springe ganz an den Anfang (Takt 1), spiele bis zum Coda-Ausstieg und springe dann direkt in den Schlussblock (Coda).",
@@ -3046,11 +4006,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Da Capo al Coda : revenir au début (mesure 1), jouer jusqu’au signe de sortie, puis sauter vers la Coda.",
       es: "Da Capo al Coda: volver al compás 1, tocar hasta la salida y saltar a la sección Coda final.",
       it: "Da Capo al Coda: tornare all’inizio, suonare fino al rimando e saltare direttamente alla Coda finale.",
+      nl: "Da Capo al Coda: spring helemaal terug naar het begin (maat 1), speel tot het Coda-teken en spring dan direct naar het slotgedeelte (Coda).",
+      no: "Da Capo al Coda: hopp helt tilbake til takt 1, spill til Coda-uthoppet, og hopp så inn i den avsluttende Coda-delen.",
       pl: "Da Capo al Coda: wróć do taktu 1, graj do wyjścia na Codę i przeskocz do zakończenia.",
       uk: "Да капо аль кода: повернися до такту 1, грай до виходу й стрибай у фінальну Коду.",
       ur: "دا کاپو ال کوڈا: پہلے بار پر واپس جائیں، کوڈا نشان تک بجائیں اور پھر آخری کوڈا حصے پر جائیں۔",
       tr: "Da Capo al Coda: En başa (1. ölçüye) geri dön, Koda çıkış işaretine kadar çal ve oradan doğrudan Koda bitiş bölümüne atla.",
-      ar: "Da Capo al Coda: اقفز عائداً إلى البداية تماماً (المازورة 1)، اعزف حتى نقطة الخروج إلى Coda، ثم اقفز مباشرة إلى مقطع الخاتمة (Coda)."
+      ar: "Da Capo al Coda: اقفز عائداً إلى البداية تماماً (المازورة 1)، اعزف حتى نقطة الخروج إلى Coda، ثم اقفز مباشرة إلى مقطع الخاتمة (Coda).",
+      sv: "Da capo al coda: hoppa hela vägen tillbaka till takt 1, spela till codatecknet och hoppa sedan till slutdelen.",
+      el: "Da Capo al Coda: γύρισε στο μέτρο 1, παίξε ως το σύμβολο εξόδου Coda και μετά πήγαινε στο τελικό τμήμα Coda."
     },
     tip: {
       de: "Gleich wie D.S. al Coda – nur startest du den Rücksprung bei Takt 1 statt beim Segno.",
@@ -3058,11 +4022,15 @@ const NOTATION_TERMS_I18N = {
       fr: "Comme D.S. al Coda, mais le retour se fait à la mesure 1 au lieu du Segno.",
       es: "Igual que D.S. al Coda, solo que vuelves al compás 1 en vez del Segno.",
       it: "Come D.S. al Coda, ma si rientra da battuta 1 anziché dal Segno.",
+      nl: "Net als D.S. al Coda — alleen spring je terug naar maat 1 in plaats van naar een Segno.",
+      no: "Akkurat som D.S. al Coda – bare at du hopper tilbake til takt 1 i stedet for et Segno.",
       pl: "Tak samo jak D.S. al Coda — tylko wracasz do taktu 1 zamiast do Segno.",
       uk: "Так само, як D.S. al Coda, але повертаєшся на такт 1 замість Segno.",
       ur: "بالکل D.S. al Coda جیسا، بس سیگنو کے بجائے بار 1 پر واپسی ہوتی ہے۔",
       tr: "D.S. al Coda ile aynıdır — tek farkı, Segno yerine 1. ölçüye dönmendir.",
-      ar: "مثل D.S. al Coda تماماً — لكنك تعود إلى المازورة 1 بدلاً من علامة Segno."
+      ar: "مثل D.S. al Coda تماماً — لكنك تعود إلى المازورة 1 بدلاً من علامة Segno.",
+      sv: "Precis som D.S. al Coda – fast du hoppar till takt 1 i stället för till ett segno.",
+      el: "Όπως το D.S. al Coda, μόνο που γυρίζεις στο μέτρο 1 αντί για το Segno."
     }
   }
 };
@@ -3075,11 +4043,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Barres de reprise (|: … :|)",
       es: "Barras de repetición (|: … :|)",
       it: "Ritornello (|: … :|)",
+      nl: "Herhalingstekens (|: … :|)",
+      no: "Repetisjonstegn (|: … :|)",
       pl: "Znaki repetycji (|: … :|)",
       uk: "Знаки репризи (|: … :|)",
       ur: "دہرانے کی علامات (|: … :|)",
       tr: "Tekrar İşaretleri (|: … :|)",
-      ar: "علامات التكرار (|: … :|)"
+      ar: "علامات التكرار (|: … :|)",
+      sv: "Repristecken (|: … :|)",
+      el: "Σημεία επανάληψης (|: … :|)"
     },
     prompt: {
       de: "In welcher Reihenfolge werden die Abschnitte gespielt?",
@@ -3087,11 +4059,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Dans quel ordre joue-t-on les sections ?",
       es: "¿En qué orden se tocan las secciones?",
       it: "In quale ordine si suonano le sezioni?",
+      nl: "In welke volgorde worden de delen gespeeld?",
+      no: "Repetisjonstegn (|: … :|)",
       pl: "W jakiej kolejności grane są odcinki?",
       uk: "У якому порядку виконуються розділи?",
       ur: "یہ حصے کس ترتیب سے بجائے جائیں گے؟",
       tr: "Bölümler hangi sırayla çalınır?",
-      ar: "بأي ترتيب تُعزف الأقسام؟"
+      ar: "بأي ترتيب تُعزف الأقسام؟",
+      sv: "I vilken ordning spelas avsnitten?",
+      el: "Με ποια σειρά παίζονται τα τμήματα;"
     },
     desc: {
       de: "B und C stehen zwischen |: und :| – sie werden zweimal gespielt, bevor es weiter zu D geht.",
@@ -3099,11 +4075,15 @@ const NOTATION_FLOW_I18N = {
       fr: "B et C sont encadrés par |: et :| — ils se jouent deux fois avant de passer à D.",
       es: "B y C están entre |: y :| — se tocan dos veces antes de pasar a D.",
       it: "B e C sono racchiusi tra |: e :| — si suonano due volte prima di passare a D.",
+      nl: "B en C staan tussen |: en :| — ze worden twee keer gespeeld voordat je doorgaat naar D.",
+      no: "B og C står mellom |: og :| – de gjentas én gang før du går videre til D.",
       pl: "B i C leżą między |: a :| — grasz je dwukrotnie, a potem przechodzisz do D.",
       uk: "B і C стоять між |: та :| — вони граються двічі, а потім іде D.",
       ur: "B اور C دہرانے کی علامت کے درمیان ہیں — یہ دو بار بجتے ہیں اور پھر D آتا ہے۔",
       tr: "B ve C bölümleri |: ile :| arasında yer alır — D'ye geçmeden önce iki kez çalınırlar.",
-      ar: "يقع القسمان B وC بين |: و:| — لذلك يُعزفان مرتين قبل الانتقال إلى D."
+      ar: "يقع القسمان B وC بين |: و:| — لذلك يُعزفان مرتين قبل الانتقال إلى D.",
+      sv: "B och C står mellan |: och :| – de upprepas en gång innan det går vidare till D.",
+      el: "Το B και το C βρίσκονται ανάμεσα στο |: και το :|, άρα επαναλαμβάνονται μία φορά πριν συνεχίσει στο D."
     }
   },
   "flow-volta": {
@@ -3113,11 +4093,15 @@ const NOTATION_FLOW_I18N = {
       fr: "1re et 2e fins (Voltas)",
       es: "1.ª y 2.ª casillas (Voltas)",
       it: "Prima e seconda volta",
+      nl: "Volta’s (1e & 2e slot)",
+      no: "1. og 2. hus (volter)",
       pl: "1. i 2. volta",
       uk: "1-ша та 2-га вольти",
       ur: "پہلا اور دوسرا وولٹا",
       tr: "Dolaplar (1. ve 2. Dolap)",
-      ar: "أقواس الفولتا (النهاية 1 و2)"
+      ar: "أقواس الفولتا (النهاية 1 و2)",
+      sv: "Voltor (1:a och 2:a gången)",
+      el: "1ο και 2ο τελείωμα (volta)"
     },
     prompt: {
       de: "Welche Spielreihenfolge ergibt sich mit Klammer 1. und 2.?",
@@ -3125,11 +4109,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Quel ordre obtiens-tu avec les cases 1. et 2. ?",
       es: "¿Qué orden resulta con las casillas 1.ª y 2.ª?",
       it: "Quale ordine risulta con le caselle 1. e 2.?",
+      nl: "Welke speelvolgorde ontstaat er met 1e en 2e volta?",
+      no: "1. og 2. hus (volter)",
       pl: "Jaka kolejność wynika z klamer 1. i 2.?",
       uk: "Який порядок дають 1-ша та 2-га вольти?",
       ur: "بریکٹ 1. اور 2. کے ساتھ بجانے کی ترتیب کیا ہوگی؟",
       tr: "1. ve 2. dolapla birlikte çalım sırası nasıl olur?",
-      ar: "ما ترتيب العزف الناتج عن القوسين 1. و2.؟"
+      ar: "ما ترتيب العزف الناتج عن القوسين 1. و2.؟",
+      sv: "Vilken spelordning ger klamrarna 1 och 2?",
+      el: "Ποια σειρά προκύπτει από το 1ο και το 2ο τελείωμα;"
     },
     desc: {
       de: "Erst A → B (1. Klammer), dann zurück zu A, Klammer 1 überspringen und direkt in C (2. Klammer).",
@@ -3137,11 +4125,15 @@ const NOTATION_FLOW_I18N = {
       fr: "D’abord A → B (1.), retour à A, on saute la 1 pour aller directement en C (2.).",
       es: "Primero A → B (1.ª), luego vuelve a A, salta la 1.ª y entra directo en C (2.ª).",
       it: "Prima A → B (1.), poi ritorno ad A, salto della 1 e ingresso diretto in C (2.).",
+      nl: "Eerst A → B (1e volta), dan terug naar A, volta 1 overslaan en direct door naar C (2e volta).",
+      no: "Først A → B (1. hus), så tilbake til A, hopp over hus 1 og gå rett til C (2. hus).",
       pl: "Najpierw A → B (1.), powrót do A, pominięcie 1. i skok prosto do C (2.).",
       uk: "Спершу A → B (1.), повернення до A, пропуск 1-ї і перехід у C (2.).",
       ur: "پہلے A ← B (1.)، پھر A پر واپسی، 1. کو چھوڑ کر سیدھا C (2.)۔",
       tr: "Önce A → B (1. dolap), sonra A'ya dönüş, 1. dolabı atlayıp doğrudan C'ye (2. dolap) geçiş.",
-      ar: "أولاً A ← B (القوس 1)، ثم العودة إلى A، وتخطي القوس 1 والانتقال مباشرة إلى C (القوس 2)."
+      ar: "أولاً A ← B (القوس 1)، ثم العودة إلى A، وتخطي القوس 1 والانتقال مباشرة إلى C (القوس 2).",
+      sv: "Först A → B (klammer 1), sedan tillbaka till A, hoppa över klammer 1 och gå direkt till C (klammer 2).",
+      el: "Πρώτα A → B (1ο τελείωμα), μετά πίσω στο A, προσπερνάς την αγκύλη 1 και πηγαίνεις κατευθείαν στο C (2ο τελείωμα)."
     }
   },
   "flow-dc-fine": {
@@ -3151,11 +4143,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Da Capo al Fine (D.C. al Fine)",
       es: "Da Capo al Fine (D.C. al Fine)",
       it: "Da Capo al Fine (D.C. al Fine)",
+      nl: "Da Capo al Fine (D.C. al Fine)",
+      no: "Da Capo al Fine (D.C. al Fine)",
       pl: "Da Capo al Fine (D.C. al Fine)",
       uk: "Da Capo al Fine (D.C. al Fine)",
       ur: "Da Capo al Fine (D.C. al Fine)",
       tr: "Da Capo al Fine (D.C. al Fine)",
-      ar: "Da Capo al Fine (D.C. al Fine)"
+      ar: "Da Capo al Fine (D.C. al Fine)",
+      sv: "Da capo al fine (D.C. al Fine)",
+      el: "Da Capo al Fine (D.C. al Fine)"
     },
     prompt: {
       de: "Wie lautet der vollständige Ablauf mit D.C. al Fine?",
@@ -3163,11 +4159,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Quel est le parcours complet avec D.C. al Fine ?",
       es: "¿Cuál es el recorrido completo con D.C. al Fine?",
       it: "Qual è il percorso completo con D.C. al Fine?",
+      nl: "Wat is de volledige speelvolgorde bij D.C. al Fine?",
+      no: "Da Capo al Fine (D.C. al Fine)",
       pl: "Jaki jest pełny przebieg z D.C. al Fine?",
       uk: "Який повний порядок виконання з D.C. al Fine?",
       ur: "D.C. al Fine کے ساتھ مکمل ترتیب کیا ہوگی؟",
       tr: "D.C. al Fine ile tam çalım sırası nedir?",
-      ar: "ما الترتيب الكامل للعزف مع D.C. al Fine؟"
+      ar: "ما الترتيب الكامل للعزف مع D.C. al Fine؟",
+      sv: "Hur ser hela förloppet ut med D.C. al Fine?",
+      el: "Ποια είναι η πλήρης σειρά με D.C. al Fine;"
     },
     desc: {
       de: "Erst A → B → C („Fine“ ignorieren!), bei D.C. ganz zurück zu A und bei „Fine“ nach B beenden.",
@@ -3175,11 +4175,15 @@ const NOTATION_FLOW_I18N = {
       fr: "D’abord A → B → C (ignorer « Fine »), retour au début A sur D.C., puis arrêt à « Fine » après B.",
       es: "Primero A → B → C (ignorar «Fine»), volver a A en D.C. y terminar en «Fine» tras B.",
       it: "Prima A → B → C (ignorare «Fine»), ritorno ad A su D.C. e conclusione a «Fine» dopo B.",
+      nl: "Eerst A → B → C (“Fine” de eerste keer negeren!), bij D.C. helemaal terug naar A en stoppen bij “Fine” na B.",
+      no: "Spill A → B → C (ignorer «Fine» første gang), hopp tilbake til A ved D.C., og stopp ved «Fine» etter B.",
       pl: "Najpierw A → B → C (pomiń „Fine”), na D.C. wróć do A i zakończ na „Fine” po B.",
       uk: "Спершу A → B → C (ігноруй «Fine»), на D.C. повернись до A й зупинись на «Fine» після B.",
       ur: "پہلے A ← B ← C (پہلی بار Fine نظر انداز)، D.C. پر A میں واپسی اور B کے بعد Fine پر اختتام۔",
       tr: "Önce A → B → C (ilk geçişte «Fine»ı yok say!), D.C. ile en başa A'ya dön ve B'den sonra «Fine»da bitir.",
-      ar: "أولاً A ← B ← C (تجاهل «Fine» في المرة الأولى!)، ثم العودة إلى البداية A عند D.C. والتوقف عند «Fine» بعد B."
+      ar: "أولاً A ← B ← C (تجاهل «Fine» في المرة الأولى!)، ثم العودة إلى البداية A عند D.C. والتوقف عند «Fine» بعد B.",
+      sv: "Spela A → B → C (ignorera ”Fine” första gången), hoppa tillbaka till A vid D.C. och sluta vid ”Fine” efter B.",
+      el: "Παίξε A → B → C (αγνόησε το «Fine» στο 1ο πέρασμα), γύρισε στο A με το D.C. και σταμάτησε στο «Fine» μετά το B."
     }
   },
   "flow-ds-fine": {
@@ -3189,11 +4193,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Dal Segno al Fine (D.S. al Fine)",
       es: "Dal Segno al Fine (D.S. al Fine)",
       it: "Dal Segno al Fine (D.S. al Fine)",
+      nl: "Dal Segno al Fine (D.S. al Fine)",
+      no: "Dal Segno al Fine (D.S. al Fine)",
       pl: "Dal Segno al Fine (D.S. al Fine)",
       uk: "Dal Segno al Fine (D.S. al Fine)",
       ur: "Dal Segno al Fine (D.S. al Fine)",
       tr: "Dal Segno al Fine (D.S. al Fine)",
-      ar: "Dal Segno al Fine (D.S. al Fine)"
+      ar: "Dal Segno al Fine (D.S. al Fine)",
+      sv: "Dal segno al fine (D.S. al Fine)",
+      el: "Dal Segno al Fine (D.S. al Fine)"
     },
     prompt: {
       de: "Wie lautet der Ablauf mit Segno und D.S. al Fine?",
@@ -3201,11 +4209,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Quel est l’ordre avec le Segno et D.S. al Fine ?",
       es: "¿Cuál es el orden con Segno y D.S. al Fine?",
       it: "Qual è l’ordine con Segno e D.S. al Fine?",
+      nl: "Wat is de speelvolgorde met Segno en D.S. al Fine?",
+      no: "Dal Segno al Fine (D.S. al Fine)",
       pl: "Jaki jest przebieg z Segno i D.S. al Fine?",
       uk: "Який порядок із Segno та D.S. al Fine?",
       ur: "Segno اور D.S. al Fine کے ساتھ ترتیب کیا ہوگی؟",
       tr: "Segno ve D.S. al Fine ile çalım sırası nedir?",
-      ar: "ما ترتيب العزف مع Segno وD.S. al Fine؟"
+      ar: "ما ترتيب العزف مع Segno وD.S. al Fine؟",
+      sv: "Hur ser förloppet ut med segno och D.S. al Fine?",
+      el: "Ποια είναι η σειρά με Segno και D.S. al Fine;"
     },
     desc: {
       de: "Erst A → B → C → D, bei D.S. zurück zum Segno bei B (Intro A entfällt!), und nach C bei „Fine“ Schluss.",
@@ -3213,11 +4225,15 @@ const NOTATION_FLOW_I18N = {
       fr: "D’abord A → B → C → D, retour au Segno en B (sans rejouer A), puis arrêt à « Fine » après C.",
       es: "Primero A → B → C → D, volver al Segno en B (sin repetir A) y terminar en «Fine» tras C.",
       it: "Prima A → B → C → D, ritorno al Segno su B (saltando A) e stop a «Fine» dopo C.",
+      nl: "Eerst A → B → C → D, bij D.S. terug naar het Segno bij B (intro A vervalt!), en na C eindigen bij “Fine”.",
+      no: "Spill A → B → C → D, hopp tilbake til Segno ved B (hopp over intro A), og avslutt ved «Fine» etter C.",
       pl: "Najpierw A → B → C → D, powrót do Segno w B (bez wstępu A) i koniec na „Fine” po C.",
       uk: "Спершу A → B → C → D, повернення до Segno на B (без вступу A) і фінал на «Fine» після C.",
       ur: "پہلے A ← B ← C ← D، پھر D.S. پر B (سیگنو) میں واپسی (A چھوڑ کر) اور C کے بعد Fine پر اختتام۔",
       tr: "Önce A → B → C → D, D.S. ile B'deki Segno'ya geri dön (A girişi tekrarlanmaz!) ve C'den sonra «Fine»da bitir.",
-      ar: "أولاً A ← B ← C ← D، ثم العودة عند D.S. إلى علامة Segno في B (دون إعادة المقدمة A!)، والانتهاء عند «Fine» بعد C."
+      ar: "أولاً A ← B ← C ← D، ثم العودة عند D.S. إلى علامة Segno في B (دون إعادة المقدمة A!)، والانتهاء عند «Fine» بعد C.",
+      sv: "Spela A → B → C → D, hoppa tillbaka till segno vid B (utan introt A) och sluta vid ”Fine” efter C.",
+      el: "Παίξε A → B → C → D, γύρισε στο Segno στο B (χωρίς την εισαγωγή A) και τελείωσε στο «Fine» μετά το C."
     }
   },
   "flow-ds-coda": {
@@ -3227,11 +4243,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Dal Segno al Coda (D.S. al Coda)",
       es: "Dal Segno al Coda (D.S. al Coda)",
       it: "Dal Segno al Coda (D.S. al Coda)",
+      nl: "Dal Segno al Coda (D.S. al Coda)",
+      no: "Dal Segno al Coda (D.S. al Coda)",
       pl: "Dal Segno al Coda (D.S. al Coda)",
       uk: "Dal Segno al Coda (D.S. al Coda)",
       ur: "Dal Segno al Coda (D.S. al Coda)",
       tr: "Dal Segno al Coda (D.S. al Coda)",
-      ar: "Dal Segno al Coda (D.S. al Coda)"
+      ar: "Dal Segno al Coda (D.S. al Coda)",
+      sv: "Dal segno al coda (D.S. al Coda)",
+      el: "Dal Segno al Coda (D.S. al Coda)"
     },
     prompt: {
       de: "Welcher Ablauf entsteht durch Segno, D.S. al Coda & Coda?",
@@ -3239,11 +4259,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Quel parcours créent Segno, D.S. al Coda et la Coda ?",
       es: "¿Qué recorrido generan Segno, D.S. al Coda y la Coda?",
       it: "Che percorso creano Segno, D.S. al Coda e Coda?",
+      nl: "Welke volgorde ontstaat door Segno, D.S. al Coda & Coda?",
+      no: "Dal Segno al Coda (D.S. al Coda)",
       pl: "Jaki przebieg dają Segno, D.S. al Coda i Coda?",
       uk: "Який маршрут задають Segno, D.S. al Coda та Кода?",
       ur: "Segno، D.S. al Coda اور Coda سے کون سی ترتیب بنتی ہے؟",
       tr: "Segno, D.S. al Coda ve Koda nasıl bir sıra oluşturur?",
-      ar: "ما الترتيب الذي ينتج عن Segno وD.S. al Coda وCoda؟"
+      ar: "ما الترتيب الذي ينتج عن Segno وD.S. al Coda وCoda؟",
+      sv: "Vilken ordning ger segno, D.S. al Coda och coda?",
+      el: "Ποια σειρά προκύπτει με Segno, D.S. al Coda και Coda;"
     },
     desc: {
       de: "Erst A → B → C (ersten Coda-Ausstieg ignorieren!), dann bei D.S. zurück zum Segno bei B, am Ende von B in die Coda D springen!",
@@ -3251,11 +4275,15 @@ const NOTATION_FLOW_I18N = {
       fr: "D’abord A → B → C (ignorer « al Coda »), retour au Segno en B, puis saut direct de la fin de B vers la Coda D !",
       es: "Primero A → B → C (ignorar «al Coda»), volver al Segno en B y saltar desde el final de B directo a la Coda D.",
       it: "Prima A → B → C (ignorare «al Coda»), ritorno al Segno su B e poi salto diretto nella Coda D!",
+      nl: "Eerst A → B → C (eerste keer “to Coda” negeren!), dan bij D.S. terug naar het Segno bij B en aan het einde van B direct naar Coda D springen!",
+      no: "Først A → B → C (ignorer «til Coda» første gang), hopp tilbake til Segno ved B, og hopp så fra slutten av B rett inn i Coda D!",
       pl: "Najpierw A → B → C (pomiń „al Coda”), powrót do Segno w B, a na końcu B skok prosto do Cody D!",
       uk: "Спершу A → B → C (ігноруй «al Coda»), повернення до Segno на B, а наприкінці B стрибок у Коду D!",
       ur: "پہلے A ← B ← C (پہلا کوڈا چھوڑ کر)، پھر سیگنو B پر واپسی اور B کے آخر سے سیدھا کوڈا D میں!",
       tr: "Önce A → B → C (ilk Koda çıkışını yok say!), sonra D.S. ile B'deki Segno'ya dön, B'nin sonunda doğrudan Koda D'ye atla!",
-      ar: "أولاً A ← B ← C (تجاهل خروج Coda الأول!)، ثم العودة عند D.S. إلى Segno في B، وفي نهاية B القفز مباشرة إلى الخاتمة Coda D!"
+      ar: "أولاً A ← B ← C (تجاهل خروج Coda الأول!)، ثم العودة عند D.S. إلى Segno في B، وفي نهاية B القفز مباشرة إلى الخاتمة Coda D!",
+      sv: "Först A → B → C (ignorera ”to Coda” första gången), tillbaka till segno vid B och sedan från slutet av B direkt till codan D!",
+      el: "Πρώτα A → B → C (αγνόησε το «to Coda» στο 1ο πέρασμα), γύρισε στο Segno στο B και μετά, από το τέλος του B, πήγαινε κατευθείαν στην Coda D!"
     }
   },
   "flow-dc-coda": {
@@ -3265,11 +4293,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Da Capo al Coda (D.C. al Coda)",
       es: "Da Capo al Coda (D.C. al Coda)",
       it: "Da Capo al Coda (D.C. al Coda)",
+      nl: "Da Capo al Coda (D.C. al Coda)",
+      no: "Da Capo al Coda (D.C. al Coda)",
       pl: "Da Capo al Coda (D.C. al Coda)",
       uk: "Da Capo al Coda (D.C. al Coda)",
       ur: "Da Capo al Coda (D.C. al Coda)",
       tr: "Da Capo al Coda (D.C. al Coda)",
-      ar: "Da Capo al Coda (D.C. al Coda)"
+      ar: "Da Capo al Coda (D.C. al Coda)",
+      sv: "Da capo al coda (D.C. al Coda)",
+      el: "Da Capo al Coda (D.C. al Coda)"
     },
     prompt: {
       de: "In welcher Reihenfolge spielst du bei D.C. al Coda?",
@@ -3277,11 +4309,15 @@ const NOTATION_FLOW_I18N = {
       fr: "Dans quel ordre joues-tu avec D.C. al Coda ?",
       es: "¿En qué orden tocas con D.C. al Coda?",
       it: "In che ordine suoni con D.C. al Coda?",
+      nl: "In welke volgorde speel je bij D.C. al Coda?",
+      no: "Da Capo al Coda (D.C. al Coda)",
       pl: "W jakiej kolejności grasz przy D.C. al Coda?",
       uk: "У якому порядку грають при D.C. al Coda?",
       ur: "D.C. al Coda میں بجانے کی ترتیب کیا ہوگی؟",
       tr: "D.C. al Coda ile hangi sırayla çalarsın?",
-      ar: "بأي ترتيب تعزف عند وجود D.C. al Coda؟"
+      ar: "بأي ترتيب تعزف عند وجود D.C. al Coda؟",
+      sv: "I vilken ordning spelar du vid D.C. al Coda?",
+      el: "Με ποια σειρά παίζεις με D.C. al Coda;"
     },
     desc: {
       de: "Erst A → B → C, bei D.C. ganz zurück an den Anfang A und am Ende von A direkt in die Coda D springen!",
@@ -3289,30 +4325,34 @@ const NOTATION_FLOW_I18N = {
       fr: "D’abord A → B → C, retour au début A sur D.C., puis saut direct de la fin de A vers la Coda D !",
       es: "Primero A → B → C, volver al inicio A en D.C. y saltar desde el final de A directo a la Coda D.",
       it: "Prima A → B → C, ritorno all’inizio A su D.C. e salto diretto dalla fine di A alla Coda D!",
+      nl: "Eerst A → B → C, bij D.C. helemaal terug naar het begin (A) en aan het einde van A direct naar Coda D springen!",
+      no: "Først A → B → C, hopp tilbake til takt 1 (A) ved D.C., og hopp så fra slutten av A rett inn i Coda D!",
       pl: "Najpierw A → B → C, na D.C. powrót na początek A i skok z końca A prosto do Cody D!",
       uk: "Спершу A → B → C, на D.C. повернення на початок A і стрибок із кінця A в Коду D!",
       ur: "پہلے A ← B ← C، پھر D.C. پر آغاز A میں واپسی اور A کے آخر سے سیدھا کوڈا D میں!",
       tr: "Önce A → B → C, D.C. ile en başa A'ya dön ve A'nın sonunda doğrudan Koda D'ye atla!",
-      ar: "أولاً A ← B ← C، ثم العودة عند D.C. إلى البداية تماماً A، وفي نهاية A القفز مباشرة إلى الخاتمة Coda D!"
+      ar: "أولاً A ← B ← C، ثم العودة عند D.C. إلى البداية تماماً A، وفي نهاية A القفز مباشرة إلى الخاتمة Coda D!",
+      sv: "Först A → B → C, vid D.C. tillbaka till takt 1 (A) och från slutet av A direkt till codan D!",
+      el: "Πρώτα A → B → C, γύρισε στο μέτρο 1 (A) με το D.C. και μετά, από το τέλος του A, πήγαινε κατευθείαν στην Coda D!"
     }
   }
 };
 
 const NOTATION_REF_UI_I18N = {
   filterAll: {
-    de: "Alle", en: "All", fr: "Tout", es: "Todo", it: "Tutto", pl: "Wszystkie", uk: "Усі", ur: "سب", tr: "Tümü", ar: "الكل"
+    de: "Alle", en: "All", fr: "Tout", es: "Todo", it: "Tutto", nl: "Alle", no: "Alle", pl: "Wszystkie", uk: "Усі", ur: "سب", tr: "Tümü", ar: "الكل", sv: "Alla", el: "Όλα"
   },
   filterDynamics: {
-    de: "Dynamik", en: "Dynamics", fr: "Nuances", es: "Dinámica", it: "Dinamica", pl: "Dynamika", uk: "Динаміка", ur: "آواز کی سطح", tr: "Gürlük", ar: "الشدة الصوتية"
+    de: "Dynamik", en: "Dynamics", fr: "Nuances", es: "Dinámica", it: "Dinamica", nl: "Dynamiek", no: "Dynamikk", pl: "Dynamika", uk: "Динаміка", ur: "آواز کی سطح", tr: "Gürlük", ar: "الشدة الصوتية", sv: "Dynamik", el: "Δυναμική"
   },
   filterTempo: {
-    de: "Tempo & Charakter", en: "Tempo & Character", fr: "Tempo & caractère", es: "Tempo y carácter", it: "Tempo e carattere", pl: "Tempo i charakter", uk: "Темп і характер", ur: "رفتار اور انداز", tr: "Tempo ve Karakter", ar: "السرعة والطابع"
+    de: "Tempo & Charakter", en: "Tempo & Character", fr: "Tempo & caractère", es: "Tempo y carácter", it: "Tempo e carattere", nl: "Tempo & karakter", no: "Tempo & karakter", pl: "Tempo i charakter", uk: "Темп і характер", ur: "رفتار اور انداز", tr: "Tempo ve Karakter", ar: "السرعة والطابع", sv: "Tempo och karaktär", el: "Τέμπο και χαρακτήρας"
   },
   filterArticulation: {
-    de: "Artikulation & Spiel", en: "Articulation & Play", fr: "Articulation & jeu", es: "Articulación y toque", it: "Articolazione e stile", pl: "Artykulacja i gra", uk: "Артикуляція й гра", ur: "ادائیگی اور اسلوب", tr: "Artikülasyon ve Çalım", ar: "الأداء والعزف"
+    de: "Artikulation & Spiel", en: "Articulation & Play", fr: "Articulation & jeu", es: "Articulación y toque", it: "Articolazione e stile", nl: "Articulatie & spel", no: "Artikulasjon & spill", pl: "Artykulacja i gra", uk: "Артикуляція й гра", ur: "ادائیگی اور اسلوب", tr: "Artikülasyon ve Çalım", ar: "الأداء والعزف", sv: "Artikulation och spelsätt", el: "Άρθρωση και παίξιμο"
   },
   filterNavigation: {
-    de: "Ablauf & Form", en: "Form & Roadmaps", fr: "Structure & reprises", es: "Estructura y saltos", it: "Struttura e ritornelli", pl: "Przebieg i forma", uk: "Форма й повтори", ur: "ترتیب اور علامات", tr: "Akış ve Form", ar: "التسلسل والقالب"
+    de: "Ablauf & Form", en: "Form & Roadmaps", fr: "Structure & reprises", es: "Estructura y saltos", it: "Struttura e ritornelli", nl: "Vorm & verloop", no: "Forløp & form", pl: "Przebieg i forma", uk: "Форма й повтори", ur: "ترتیب اور علامات", tr: "Akış ve Form", ar: "التسلسل والقالب", sv: "Förlopp och form", el: "Μορφή και πορεία"
   },
   searchPlaceholder: {
     de: "Begriff oder Symbol suchen (z. B. Coda, sfz, rit., legato)…",
@@ -3320,14 +4360,18 @@ const NOTATION_REF_UI_I18N = {
     fr: "Chercher un terme ou symbole (ex. Coda, sfz, rit., legato)…",
     es: "Buscar término o símbolo (ej. Coda, sfz, rit., legato)…",
     it: "Cerca termine o simbolo (es. Coda, sfz, rit., legato)…",
+    nl: "Zoek een term of symbool (bijv. Coda, sfz, rit., legato)…",
+    no: "Søk etter begrep eller symbol (f.eks. Coda, sfz, rit., legato)…",
     pl: "Szukaj pojęcia lub symbolu (np. Coda, sfz, rit., legato)…",
     uk: "Пошук терміна або символу (напр. Coda, sfz, rit., legato)…",
     ur: "اصطلاح یا علامت تلاش کریں (مثلاً Coda, sfz, rit., legato)…",
     tr: "Terim veya sembol ara (ör. Coda, sfz, rit., legato)…",
-    ar: "ابحث عن مصطلح أو رمز (مثل Coda، sfz، rit.، legato)…"
+    ar: "ابحث عن مصطلح أو رمز (مثل Coda، sfz، rit.، legato)…",
+    sv: "Sök begrepp eller tecken (t.ex. coda, sfz, rit., legato) …",
+    el: "Όρος ή σύμβολο (π.χ. Coda, sfz, rit., legato)…"
   },
   searchClear: {
-    de: "Zurücksetzen", en: "Clear", fr: "Effacer", es: "Limpiar", it: "Cancella", pl: "Wyczyść", uk: "Очистити", ur: "صاف کریں", tr: "Sıfırla", ar: "مسح"
+    de: "Zurücksetzen", en: "Clear", fr: "Effacer", es: "Limpiar", it: "Cancella", nl: "Wissen", no: "Tøm", pl: "Wyczyść", uk: "Очистити", ur: "صاف کریں", tr: "Sıfırla", ar: "مسح", sv: "Rensa", el: "Καθαρισμός"
   },
   noResults: {
     de: "Kein passender Begriff gefunden. Probier ein kürzeres Stichwort wie „coda“, „p“, „rit.“ oder „legato“.",
@@ -3335,20 +4379,24 @@ const NOTATION_REF_UI_I18N = {
     fr: "Aucun terme trouvé. Essaie un mot plus court comme « coda », « p », « rit. » ou « legato ».",
     es: "No se encontró ningún término. Prueba con algo más corto como «coda», «p», «rit.» o «legato».",
     it: "Nessun termine trovato. Prova una parola più breve come «coda», «p», «rit.» o «legato».",
+    nl: "Geen passende term gevonden. Probeer een korter zoekwoord zoals “coda”, “p”, “rit.” of “legato”.",
+    no: "Ingen treff funnet. Prøv et kortere søkeord som «coda», «p», «rit.» eller «legato».",
     pl: "Nie znaleziono pasującego pojęcia. Spróbuj krótszego hasła, np. „coda”, „p”, „rit.” lub „legato”.",
     uk: "Нічого не знайдено. Спробуй коротше слово, як-от «coda», «p», «rit.» або «legato».",
     ur: "کوئی نتیجہ نہیں ملا۔ مختصر لفظ آزمائیں جیسے coda، p، rit. یا legato۔",
     tr: "Eşleşen terim bulunamadı. «coda», «p», «rit.» veya «legato» gibi daha kısa bir kelime dene.",
-    ar: "لم يُعثر على مصطلح مطابق. جرّب كلمة أقصر مثل «coda» أو «p» أو «rit.» أو «legato»."
+    ar: "لم يُعثر على مصطلح مطابق. جرّب كلمة أقصر مثل «coda» أو «p» أو «rit.» أو «legato».",
+    sv: "Inget begrepp hittades. Prova ett kortare sökord som ”coda”, ”p”, ”rit.” eller ”legato”.",
+    el: "Δεν βρέθηκε όρος. Δοκίμασε μια πιο σύντομη λέξη, όπως «coda», «p», «rit.» ή «legato»."
   },
   listenBtn: {
-    de: "▶ Anhören", en: "▶ Listen", fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", pl: "▶ Posłuchaj", uk: "▶ Послухати", ur: "▶ سنیں", tr: "▶ Dinle", ar: "▶ استماع"
+    de: "▶ Anhören", en: "▶ Listen", fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", nl: "▶ Beluisteren", no: "▶ Lytt", pl: "▶ Posłuchaj", uk: "▶ Послухати", ur: "▶ سنیں", tr: "▶ Dinle", ar: "▶ استماع", sv: "▶ Lyssna", el: "▶ Άκου"
   },
   groupCount: {
-    de: "Begriffe: {n}", en: "Terms: {n}", fr: "Termes : {n}", es: "Términos: {n}", it: "Termini: {n}", pl: "Pojęcia: {n}", uk: "Терміни: {n}", ur: "اصطلاحات: {n}", tr: "Terim: {n}", ar: "المصطلحات: {n}"
+    de: "Begriffe: {n}", en: "Terms: {n}", fr: "Termes : {n}", es: "Términos: {n}", it: "Termini: {n}", nl: "Termen: {n}", no: "Begreper: {n}", pl: "Pojęcia: {n}", uk: "Терміни: {n}", ur: "اصطلاحات: {n}", tr: "Terim: {n}", ar: "المصطلحات: {n}", sv: "Begrepp: {n}", el: "Όροι: {n}"
   },
   introTag: {
-    de: "Nachschlagewerk", en: "Reference Guide", fr: "Guide de référence", es: "Guía de referencia", it: "Guida di riferimento", pl: "Kompendium", uk: "Довідник", ur: "حوالہ گائیڈ", tr: "Başvuru Rehberi", ar: "دليل مرجعي"
+    de: "Nachschlagewerk", en: "Reference Guide", fr: "Guide de référence", es: "Guía de referencia", it: "Guida di riferimento", nl: "Naslagwerk", no: "Oppslagsverk", pl: "Kompendium", uk: "Довідник", ur: "حوالہ گائیڈ", tr: "Başvuru Rehberi", ar: "دليل مرجعي", sv: "Uppslagsverk", el: "Υλικό αναφοράς"
   },
   introChip: {
     de: "Dynamik • Tempo • Artikulation • Ablauf",
@@ -3356,11 +4404,15 @@ const NOTATION_REF_UI_I18N = {
     fr: "Nuances • Tempo • Articulation • Forme",
     es: "Dinámica • Tempo • Articulación • Forma",
     it: "Dinamica • Tempo • Articolazione • Forma",
+    nl: "Dynamiek • Tempo • Articulatie • Vorm",
+    no: "Dynamikk • Tempo • Artikulasjon • Form",
     pl: "Dynamika • Tempo • Artykulacja • Forma",
     uk: "Динаміка • Темп • Артикуляція • Форма",
     ur: "آواز • رفتار • ادائیگی • ترتیب",
     tr: "Gürlük • Tempo • Artikülasyon • Akış",
-    ar: "الشدة • السرعة • الأداء • التسلسل"
+    ar: "الشدة • السرعة • الأداء • التسلسل",
+    sv: "Dynamik • Tempo • Artikulation • Förlopp",
+    el: "Δυναμική • Τέμπο • Άρθρωση • Μορφή"
   },
   introTitle: {
     de: "Mehr als nur Tonhöhen: So erwachen Noten zum Leben",
@@ -3368,11 +4420,15 @@ const NOTATION_REF_UI_I18N = {
     fr: "Bien plus que des hauteurs : comment la partition prend vie",
     es: "Más que alturas: cómo cobran vida las notas",
     it: "Oltre le altezze: come lo spartito prende vita",
+    nl: "Meer dan alleen toonhoogtes: zo komen noten tot leven",
+    no: "Mer enn tonehøyder: slik blir notene levende",
     pl: "Więcej niż wysokość dźwięku: jak nuty ożywają",
     uk: "Більше ніж висота нот: як партитура оживає",
     ur: "صرف سُروں سے بڑھ کر: نوٹیشن میں جان کیسے آتی ہے",
     tr: "Sadece ses yüksekliğinden fazlası: Notalar nasıl canlanır",
-    ar: "أكثر من مجرد طبقات صوتية: هكذا تنبض النوتات بالحياة"
+    ar: "أكثر من مجرد طبقات صوتية: هكذا تنبض النوتات بالحياة",
+    sv: "Mer än tonhöjder: så får noterna liv",
+    el: "Κάτι παραπάνω από ύψη: πώς ζωντανεύουν οι νότες"
   },
   introBody: {
     de: "Notenköpfe zeigen Tonhöhe und Rhythmus – erst Dynamik, Tempo, Artikulation und Ablaufzeichen verraten, wie laut, schnell, gebunden oder in welcher Reihenfolge Musik gespielt wird. Die meisten Begriffe stammen historisch aus dem Italienischen und gelten weltweit in jeder Partitur.",
@@ -3380,14 +4436,18 @@ const NOTATION_REF_UI_I18N = {
     fr: "Les notes indiquent la hauteur et le rythme — ce sont les nuances, le tempo, l’articulation et les signes de reprise qui disent comment interpréter la musique. La plupart viennent de l’italien et forment un langage universel.",
     es: "Las notas indican altura y ritmo; son la dinámica, el tempo, la articulación y los signos de estructura los que muestran cómo interpretar la música. Casi todos provienen del italiano y se entienden en todo el mundo.",
     it: "Le note mostrano altezza e ritmo; sono dinamica, tempo, articolazione e segni di struttura a guidare l’interpretazione. La maggior parte dei termini proviene dall’italiano ed è universale.",
+    nl: "Notenkoppen geven toonhoogte en ritme aan — pas dynamiek, tempo, articulatie en herhalingstekens vertellen hoe luid, snel, gebonden of in welke volgorde muziek wordt gespeeld. De meeste termen komen historisch uit het Italiaans en gelden wereldwijd in elke partituur.",
+    no: "Notehoder viser tonehøyde og rytme – det er dynamikk, tempo, artikulasjon og forløpstegn som forteller hvor sterkt, raskt, bundet eller i hvilken rekkefølge musikken utfolder seg. De fleste begrepene kommer fra italiensk og fungerer som et fellesspråk i noter verden over.",
     pl: "Nuty określają wysokość i rytm — dopiero dynamika, tempo, artykulacja i znaki nawigacyjne mówią, jak zagrać muzykę. Większość pojęć pochodzi z włoskiego i obowiązuje na całym świecie.",
     uk: "Ноти задають висоту й ритм — а динаміка, темп, артикуляція та знаки форми підказують, як саме грати музику. Більшість термінів походить з італійської та зрозуміла в усьому світі.",
     ur: "نوٹس صرف سُر اور تال بتاتے ہیں؛ آواز کی بلندی، رفتار، ادائیگی اور ترتیب کی علامات موسیقی میں اصل روح پھونکتی ہیں۔ زیادہ تر اصطلاحات اطالوی زبان سے ہیں اور دنیا بھر میں یکساں سمجھی جاتی ہیں۔",
     tr: "Nota başları yalnızca perdeyi ve ritmi gösterir — müziğin ne kadar güçlü, hızlı, bağlı veya hangi sırayla çalınacağını gürlük, tempo, artikülasyon ve akış işaretleri belirler. Çoğu terim tarihsel olarak İtalyancadan gelir ve dünyanın her yerindeki partisyonlarda ortak bir dil olarak kullanılır.",
-    ar: "تُظهر رؤوس النوتات الطبقة الصوتية والإيقاع فقط — لكن علامات الشدة والسرعة والأداء والتسلسل هي التي تخبرك بمدى قوة الصوت وسرعته وترابطه وترتيب عزفه. تعود معظم هذه المصطلحات تاريخياً إلى الإيطالية وتُعدّ لغة عالمية مشتركة في كل مدونة موسيقية."
+    ar: "تُظهر رؤوس النوتات الطبقة الصوتية والإيقاع فقط — لكن علامات الشدة والسرعة والأداء والتسلسل هي التي تخبرك بمدى قوة الصوت وسرعته وترابطه وترتيب عزفه. تعود معظم هذه المصطلحات تاريخياً إلى الإيطالية وتُعدّ لغة عالمية مشتركة في كل مدونة موسيقية.",
+    sv: "Nothuvuden visar tonhöjd och rytm – men det är dynamik, tempo, artikulation och hopptecken som berättar hur starkt, snabbt, bundet eller i vilken ordning musiken spelas. De flesta begreppen kommer från italienskan och är ett gemensamt språk i noter över hela världen.",
+    el: "Οι κεφαλές δείχνουν ύψος και ρυθμό. Η δυναμική, το τέμπο, η άρθρωση και τα σημάδια πορείας σού λένε πόσο δυνατά, γρήγορα, δεμένα ή με ποια σειρά ξετυλίγεται η μουσική. Οι περισσότεροι όροι είναι ιταλικοί και λειτουργούν σαν παγκόσμια γλώσσα στις παρτιτούρες όλου του κόσμου."
   },
   dynScaleTag: {
-    de: "1. Dynamik-Leiter", en: "1. Dynamics Ladder", fr: "1. Échelle des nuances", es: "1. Escala dinámica", it: "1. Scala dinamica", pl: "1. Skala dynamiki", uk: "1. Шкала динаміки", ur: "1. آواز کی سیڑھی", tr: "1. Gürlük Merdiveni", ar: "1. سلم الشدة الصوتية"
+    de: "1. Dynamik-Leiter", en: "1. Dynamics Ladder", fr: "1. Échelle des nuances", es: "1. Escala dinámica", it: "1. Scala dinamica", nl: "1. Dynamiekladder", no: "1. Dynamikkstige", pl: "1. Skala dynamiki", uk: "1. Шкала динаміки", ur: "1. آواز کی سیڑھی", tr: "1. Gürlük Merdiveni", ar: "1. سلم الشدة الصوتية", sv: "1. Dynamikskala", el: "1. Κλίμακα δυναμικής"
   },
   dynScaleTitle: {
     de: "Von flüsterleise (ppp) bis Klanggewalt (fff)",
@@ -3395,11 +4455,15 @@ const NOTATION_REF_UI_I18N = {
     fr: "Du murmure (ppp) à la pleine puissance (fff)",
     es: "Del susurro (ppp) a la máxima potencia (fff)",
     it: "Dal sussurro (ppp) alla massima potenza (fff)",
+    nl: "Van fluisterstil (ppp) tot volle kracht (fff)",
+    no: "Fra hviskestille (ppp) til full kraft (fff)",
     pl: "Od szeptu (ppp) po pełną moc (fff)",
     uk: "Від шепоту (ppp) до повної потужності (fff)",
     ur: "سرگوشی (ppp) سے انتہائی قوت (fff) تک",
     tr: "Fısıltıdan (ppp) tam ses gücüne (fff)",
-    ar: "من الهمس الخافت (ppp) إلى أقصى قوة صوتية (fff)"
+    ar: "من الهمس الخافت (ppp) إلى أقصى قوة صوتية (fff)",
+    sv: "Från viskande svagt (ppp) till full kraft (fff)",
+    el: "Από ψίθυρο (ppp) ως την πλήρη δύναμη (fff)"
   },
   dynScaleBtn: {
     de: "▶ Dynamik-Leiter (pp → ff) hören",
@@ -3407,14 +4471,18 @@ const NOTATION_REF_UI_I18N = {
     fr: "▶ Écouter l’échelle (pp → ff)",
     es: "▶ Escuchar escala (pp → ff)",
     it: "▶ Ascolta la scala (pp → ff)",
+    nl: "▶ Dynamiekladder (pp → ff) beluisteren",
+    no: "▶ Hør dynamikkstigen (pp → ff)",
     pl: "▶ Posłuchaj skali (pp → ff)",
     uk: "▶ Послухати шкалу (pp → ff)",
     ur: "▶ آواز کی سیڑھی (pp → ff) سنیں",
     tr: "▶ Gürlük merdivenini (pp → ff) dinle",
-    ar: "▶ سماع سلم الشدة (pp ← ff)"
+    ar: "▶ سماع سلم الشدة (pp ← ff)",
+    sv: "▶ Hör dynamikskalan (pp → ff)",
+    el: "▶ Άκου την κλίμακα δυναμικής (pp → ff)"
   },
   tempoScaleTag: {
-    de: "2. Tempo-Spektrum", en: "2. Tempo Spectrum", fr: "2. Spectre des tempos", es: "2. Espectro de tempo", it: "2. Spettro dei tempi", pl: "2. Spektrum temp", uk: "2. Спектр темпів", ur: "2. رفتار کا پیمانہ", tr: "2. Tempo Yelpazesi", ar: "2. طيف السرعات الإيقاعية"
+    de: "2. Tempo-Spektrum", en: "2. Tempo Spectrum", fr: "2. Spectre des tempos", es: "2. Espectro de tempo", it: "2. Spettro dei tempi", nl: "2. Tempospectrum", no: "2. Tempospekter", pl: "2. Spektrum temp", uk: "2. Спектр темпів", ur: "2. رفتار کا پیمانہ", tr: "2. Tempo Yelpazesi", ar: "2. طيف السرعات الإيقاعية", sv: "2. Tempospektrum", el: "2. Φάσμα τέμπο"
   },
   tempoScaleTitle: {
     de: "Dieselbe Melodie in 6 klassischen Grundtempi",
@@ -3422,14 +4490,18 @@ const NOTATION_REF_UI_I18N = {
     fr: "La même mélodie dans 6 tempos classiques",
     es: "La misma melodía en 6 tempos clásicos",
     it: "La stessa melodia in 6 tempi classici",
+    nl: "Dezelfde melodie in 6 klassieke basistempo’s",
+    no: "Den samme melodien i 6 klassiske grunntempoer",
     pl: "Ta sama melodia w 6 klasycznych tempach",
     uk: "Одна мелодія у 6 класичних темпах",
     ur: "ایک ہی دھن 6 کلاسیکی رفتاروں میں",
     tr: "Aynı melodi 6 klasik temel tempoda",
-    ar: "اللحن نفسه في 6 سرعات كلاسيكية أساسية"
+    ar: "اللحن نفسه في 6 سرعات كلاسيكية أساسية",
+    sv: "Samma melodi i 6 klassiska grundtempon",
+    el: "Η ίδια μελωδία σε 6 κλασικά βασικά τέμπι"
   },
   flowGuideTag: {
-    de: "4. Navigieren im Notenblatt", en: "4. Navigating a Score", fr: "4. Naviguer dans la partition", es: "4. Navegar por la partitura", it: "4. Orientarsi nello spartito", pl: "4. Nawigacja w nutach", uk: "4. Навігація в партитурі", ur: "4. نوٹیشن میں راستہ", tr: "4. Nota Sayfasında Yol Bulma", ar: "4. التنقل في المدونة الموسيقية"
+    de: "4. Navigieren im Notenblatt", en: "4. Navigating a Score", fr: "4. Naviguer dans la partition", es: "4. Navegar por la partitura", it: "4. Orientarsi nello spartito", nl: "4. Navigeren in de bladmuziek", no: "4. Finne fram i et notebilde", pl: "4. Nawigacja w nutach", uk: "4. Навігація в партитурі", ur: "4. نوٹیشن میں راستہ", tr: "4. Nota Sayfasında Yol Bulma", ar: "4. التنقل في المدونة الموسيقية", sv: "4. Hitta rätt i noterna", el: "4. Πλοήγηση στην παρτιτούρα"
   },
   flowGuideTitle: {
     de: "So funktionieren Wiederholungen, Volten, Segno & Coda",
@@ -3437,14 +4509,18 @@ const NOTATION_REF_UI_I18N = {
     fr: "Comment fonctionnent reprises, voltas, Segno et Coda",
     es: "Cómo funcionan repeticiones, casillas, Segno y Coda",
     it: "Come funzionano ritornelli, volte, Segno e Coda",
+    nl: "Zo werken herhalingen, volta’s, Segno & Coda stap voor stap",
+    no: "Slik fungerer repetisjoner, volter, Segno og Coda steg for steg",
     pl: "Jak działają repetycje, volty, Segno i Coda",
     uk: "Як працюють репризи, вольти, Segno та Кода",
     ur: "دہرائی، وولٹا، سیگنو اور کوڈا کیسے کام کرتے ہیں",
     tr: "Tekrarlar, dolaplar, Segno ve Koda adım adım nasıl çalışır",
-    ar: "كيف تعمل علامات التكرار والفولتا وSegno وCoda خطوة بخطوة"
+    ar: "كيف تعمل علامات التكرار والفولتا وSegno وCoda خطوة بخطوة",
+    sv: "Så fungerar repriser, voltor, segno och coda",
+    el: "Πώς λειτουργούν επαναλήψεις, volta, Segno και Coda, βήμα βήμα"
   },
   flowOrderLabel: {
-    de: "Spielreihenfolge:", en: "Play order:", fr: "Ordre de jeu :", es: "Orden de ejecución:", it: "Ordine di esecuzione:", pl: "Kolejność gry:", uk: "Порядок гри:", ur: "بجانے کی ترتیب:", tr: "Çalım sırası:", ar: "ترتيب العزف:"
+    de: "Spielreihenfolge:", en: "Play order:", fr: "Ordre de jeu :", es: "Orden de ejecución:", it: "Ordine di esecuzione:", nl: "Speelvolgorde:", no: "Spillerekkefølge:", pl: "Kolejność gry:", uk: "Порядок гри:", ur: "بجانے کی ترتیب:", tr: "Çalım sırası:", ar: "ترتيب العزف:", sv: "Spelordning:", el: "Σειρά παιξίματος:"
   },
   practiceCta: {
     de: "Direkt üben: Symbole & Spielanweisungen →",
@@ -3452,11 +4528,15 @@ const NOTATION_REF_UI_I18N = {
     fr: "S’entraîner : Symboles & indications →",
     es: "Practicar: Símbolos e indicaciones →",
     it: "Allenati: Simboli e indicazioni →",
+    nl: "Direct oefenen: Symbolen & speelaanwijzingen →",
+    no: "Øv nå: Symboler & uttrykk →",
     pl: "Ćwicz teraz: Symbole i oznaczenia →",
     uk: "Тренувати: Символи й позначення →",
     ur: "ابھی مشق کریں: علامات اور ہدایات ←",
     tr: "Hemen çalış: Semboller ve Çalım İşaretleri →",
-    ar: "تدرّب الآن: الرموز وإرشادات العزف ←"
+    ar: "تدرّب الآن: الرموز وإرشادات العزف ←",
+    sv: "Öva direkt: Symboler och spelanvisningar →",
+    el: "Εξασκήσου τώρα: Σύμβολα και ενδείξεις →"
   },
   backToClefsLink: {
     de: "Auch im Wissens-Hub: Notenschrift, Schlüssel & Vorzeichen →",
@@ -3464,22 +4544,26 @@ const NOTATION_REF_UI_I18N = {
     fr: "Aussi dans le guide : Portée, clés et armures →",
     es: "También en la guía: Pentagrama, claves y armaduras →",
     it: "Anche nella guida: Pentagramma, chiavi e alterazioni →",
+    nl: "Ook in het Kenniscentrum: Notenschrift, sleutels & voortekens →",
+    no: "Også i kunnskapsdelen: Notesystem, nøkler & fortegn →",
     pl: "Zobacz też: Pięciolinia, klucze i znaki przykluczowe →",
     uk: "Див. також: Нотний стан, ключі та знаки альтерації →",
     ur: "یہ بھی دیکھیں: نوٹیشن، کلیفس اور کلیدی علامات ←",
     tr: "Bilgi Merkezi'nde de var: Nota Yazısı, Anahtarlar ve Donanım →",
-    ar: "أيضاً في مركز المعرفة: التدوين الموسيقي والمفاتيح وعلامات التحويل ←"
+    ar: "أيضاً في مركز المعرفة: التدوين الموسيقي والمفاتيح وعلامات التحويل ←",
+    sv: "Också i kunskapsdelen: Notsystem, klaver och fasta förtecken →",
+    el: "Και στις Γνώσεις: Πεντάγραμμο, κλειδιά και οπλισμοί →"
   },
   secDynamics: {
-    de: "Dynamik & Lautstärke", en: "Dynamics & Volume", fr: "Nuances et volume", es: "Dinámica y volumen", it: "Dinamica e volume", pl: "Dynamika i głośność", uk: "Динаміка та гучність", ur: "آواز کی سطح (ڈائنامکس)", tr: "Gürlük ve Ses Düzeyi", ar: "الشدة ومستوى الصوت"
+    de: "Dynamik & Lautstärke", en: "Dynamics & Volume", fr: "Nuances et volume", es: "Dinámica y volumen", it: "Dinamica e volume", nl: "Dynamiek & volume", no: "Dynamikk & lydstyrke", pl: "Dynamika i głośność", uk: "Динаміка та гучність", ur: "آواز کی سطح (ڈائنامکس)", tr: "Gürlük ve Ses Düzeyi", ar: "الشدة ومستوى الصوت", sv: "Dynamik och styrka", el: "Δυναμική και ένταση"
   },
   secTempo: {
-    de: "Tempo, Agogik & Ausdruck", en: "Tempo, Agogics & Character", fr: "Tempo, agogique et caractère", es: "Tempo, agógica y carácter", it: "Tempo, agogica e carattere", pl: "Tempo, agogika i charakter", uk: "Темп, агогіка й характер", ur: "رفتار اور تاثرات", tr: "Tempo, Agogik ve İfade", ar: "السرعة والمرونة الزمنية والتعبير"
+    de: "Tempo, Agogik & Ausdruck", en: "Tempo, Agogics & Character", fr: "Tempo, agogique et caractère", es: "Tempo, agógica y carácter", it: "Tempo, agogica e carattere", nl: "Tempo, agogiek & expressie", no: "Tempo, agogikk & karakter", pl: "Tempo, agogika i charakter", uk: "Темп, агогіка й характер", ur: "رفتار اور تاثرات", tr: "Tempo, Agogik ve İfade", ar: "السرعة والمرونة الزمنية والتعبير", sv: "Tempo, agogik och uttryck", el: "Τέμπο, αγωγική και χαρακτήρας"
   },
   secArticulation: {
-    de: "Artikulation, Verzierungen & Spielweisen", en: "Articulation, Ornaments & Playing Styles", fr: "Articulation, ornements et modes de jeu", es: "Articulación, adornos y modos de toque", it: "Articolazione, abbellimenti e tecniche", pl: "Artykulacja, ozdobniki i sposoby gry", uk: "Артикуляція, мелізми та прийоми гри", ur: "ادائیگی، سجاوٹ اور بجانے کے انداز", tr: "Artikülasyon, Süslemeler ve Çalım Teknikleri", ar: "الأداء والزخارف وأساليب العزف"
+    de: "Artikulation, Verzierungen & Spielweisen", en: "Articulation, Ornaments & Playing Styles", fr: "Articulation, ornements et modes de jeu", es: "Articulación, adornos y modos de toque", it: "Articolazione, abbellimenti e tecniche", nl: "Articulatie, versieringen & speelwijzen", no: "Artikulasjon, forsiringer & spillemåter", pl: "Artykulacja, ozdobniki i sposoby gry", uk: "Артикуляція, мелізми та прийоми гри", ur: "ادائیگی، سجاوٹ اور بجانے کے انداز", tr: "Artikülasyon, Süslemeler ve Çalım Teknikleri", ar: "الأداء والزخارف وأساليب العزف", sv: "Artikulation, ornament och spelsätt", el: "Άρθρωση, στολίδια και τρόποι παιξίματος"
   },
   secNavigation: {
-    de: "Ablauf, Taktstriche & Sprungzeichen", en: "Form, Barlines & Jump Signs", fr: "Structure, barres et renvois", es: "Estructura, barras y saltos", it: "Struttura, stanghette e rimandi", pl: "Forma, kreski taktowe i znaki skoku", uk: "Форма, тактові риски та знаки переходів", ur: "ترتیب، بار لائنز اور چھلانگ کی علامات", tr: "Akış, Ölçü Çizgileri ve Atlama İşaretleri", ar: "التسلسل وخطوط المازورة وعلامات القفز"
+    de: "Ablauf, Taktstriche & Sprungzeichen", en: "Form, Barlines & Jump Signs", fr: "Structure, barres et renvois", es: "Estructura, barras y saltos", it: "Struttura, stanghette e rimandi", nl: "Verloop, maatstrepen & sprongtekens", no: "Form, taktstreker & hopptegn", pl: "Forma, kreski taktowe i znaki skoku", uk: "Форма, тактові риски та знаки переходів", ur: "ترتیب، بار لائنز اور چھلانگ کی علامات", tr: "Akış, Ölçü Çizgileri ve Atlama İşaretleri", ar: "التسلسل وخطوط المازورة وعلامات القفز", sv: "Förlopp, taktstreck och hopptecken", el: "Μορφή, διαστολές και σημάδια μετάβασης"
   }
 };

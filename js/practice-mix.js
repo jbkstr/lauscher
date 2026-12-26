@@ -102,6 +102,9 @@ function applyFullExerciseConfigToState(cfg) {
     state.settings.rhythmTapReadMode = Boolean(clean.rhythmTapReadMode);
     state.settings.rhythmTapClick = clean.rhythmTapClick !== false;
   }
+  if (RHYTHM_DICTATION_GUIDED_MODES.includes(mode)) {
+    state.settings.rhythmDictationGuided = Boolean(clean.rhythmDictationGuided);
+  }
   if (mode.startsWith("modes-")) {
     state.settings.modesRoot = clean.modesRoot || "auto";
     state.settings.modesRootPad = Boolean(clean.modesRootPad);
@@ -109,6 +112,7 @@ function applyFullExerciseConfigToState(cfg) {
   if (CHORD_ROOT_MODES.includes(mode)) {
     state.settings.chordRoot = clean.chordRoot || "0";
   }
+  if (hasTabInstrumentChoice(mode, clean.level)) state.settings.tabInstrument = clean.tabInstrument || "guitar";
 
   const hasCustomBpm = Boolean(clean.bpm && clean.bpm >= 55 && doesExerciseModeSupportBpm(mode));
   if (hasCustomBpm) {
@@ -445,7 +449,7 @@ function tickPracticeMix() {
         completePracticeMix();
       } else {
         generateExercise();
-        if (state.currentView === "exercise" && !isNotationMode(state.settings.mode)) {
+        if (state.currentView === "exercise" && !startsExerciseSilently(state.settings.mode)) {
           playSequence();
         }
       }
@@ -558,7 +562,7 @@ function startPracticeMix(mix, returnView = state.currentView === "home" ? "home
   showPracticeMixStepToast(0);
 
   const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
-  if (!tutorialOpen && state.currentView === "exercise" && !isNotationMode(state.settings.mode)) {
+  if (!tutorialOpen && state.currentView === "exercise" && !startsExerciseSilently(state.settings.mode)) {
     playSequence();
   }
   return true;
@@ -705,7 +709,7 @@ function handlePracticeMixNotationAdvance(ex, feedbackKind) {
   }
   generateExercise();
   const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
-  if (!tutorialOpen && state.currentView === "exercise" && !isNotationMode(state.settings.mode)) {
+  if (!tutorialOpen && state.currentView === "exercise" && !startsExerciseSilently(state.settings.mode)) {
     playSequence();
   }
   return true;
@@ -737,7 +741,7 @@ function buildPracticeMixHighlight(r) {
     try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
     if (label) {
       return {
-        text: tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label }),
+        text: tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognized {item} on the first try both times after a mix-up.", { item: label }),
         more: [],
         perfectStepIdx: -1
       };
@@ -1162,6 +1166,7 @@ function initPracticeMixControls() {
     const level = document.getElementById("mixLevelSelect")?.value || 1;
     const bpm = parseInt(document.getElementById("mixBpmSelect")?.value || "0", 10);
     const added = addStepToMixEditor({
+      tabInstrument: getTabInstrument(), // zählt nur, wo es Gitarre und Bass gibt
       mode,
       level,
       melodyRange: mode === "melody" ? level : "do-fa",

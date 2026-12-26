@@ -301,7 +301,7 @@
 .metro-bpm-slider {
   flex: 1;
   min-width: 0;
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
   cursor: pointer;
 }
 
@@ -401,15 +401,15 @@
   min-width: 0;
   height: 22px;
   cursor: pointer;
-  accent-color: var(--raccoon-dark);
+  --range-accent: var(--raccoon-dark);
 }
 
 .metro-mix-slider--accent {
-  accent-color: var(--peach-strong);
+  --range-accent: var(--peach-strong);
 }
 
 .metro-mix-slider--normal {
-  accent-color: var(--sage-strong);
+  --range-accent: var(--sage-strong);
 }
 
 .metro-mix-val {
@@ -1038,7 +1038,8 @@
 }
 
 [dir="rtl"] .bars-grid .bar-label,
-[dir="rtl"] .metro-beat-state-lbl {
+[dir="rtl"] .metro-beat-state-lbl,
+[dir="rtl"] .k-ratio-chip {
   unicode-bidi: plaintext;
 }
 
@@ -1083,43 +1084,43 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 0.35rem 0.25rem 0.2rem;
+  padding: 0.2rem 0.25rem 0.1rem;
 }
 
 .about-app-name {
-  font-size: 1.55rem;
+  font-size: 1.42rem;
   font-weight: 800;
   color: var(--raccoon-dark);
   letter-spacing: -0.02em;
-  line-height: 1.18;
-  margin: 0 0 0.18rem;
+  line-height: 1.16;
+  margin: 0 0 0.12rem;
 }
 
 .about-app-tagline {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--raccoon-muted);
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.42rem;
 }
 
 .about-version-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.68rem;
+  padding: 0.18rem 0.65rem;
   border-radius: var(--radius-pill);
   background-color: var(--surface-warm);
   border: 1px solid var(--border-strong);
   font-size: 0.7rem;
   font-weight: 800;
   color: var(--raccoon-mid);
-  margin-bottom: 0.78rem;
+  margin-bottom: 0.58rem;
 }
 
 .about-app-desc {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--raccoon-mid);
-  line-height: 1.5;
+  line-height: 1.44;
   max-width: 40ch;
   margin: 0;
 }
@@ -1738,6 +1739,11 @@
     margin-block: auto;
     inset-inline-start: 0.28rem;
   }
+  /* Karte hier nur 44 px hoch: Sticker muss auch gedreht und beim Posenwechsel hineinpassen */
+  #centralStageCard.is-midi-play:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+    width: 32px;
+    height: 32px;
+  }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-sub,
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-main {
     padding-inline: 2.15rem;
@@ -1924,9 +1930,9 @@
 /* Flaches Querformat (z. B. 568×320): Beschriftung & Regler je Spalte in einer Zeile, Prozentwert aus */
 @media (orientation: landscape) and (max-height: 400px) {
   #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-strip {
-    margin-top: 0.18rem;
-    padding-top: 0.18rem;
-    padding-bottom: 0.12rem;
+    /* Auch nach dem Einblenden der Fehlerrückmeldung Platz für die Bühne lassen. */
+    margin-top: 1px;
+    padding-block: 1px 0;
     gap: 0.55rem;
   }
   #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-control {
@@ -2299,7 +2305,7 @@
 }
 /* Notreserve fit-4: Fehler-Karte einzeilig – Hörpaar ohne Beschriftung („▶ P5 · Quinte“ / „▶ ?“),
    daneben Bass & „Warum?“. Die Hinweiszeile entfällt; die gewählte Kachel trägt ihr ✗, die Bühne
-   sagt „Knapp daneben“ und #a11yAnnouncer liest die Antwort vor. */
+   sagt „Noch nicht ganz“ und #a11yAnnouncer liest die Antwort vor. */
 #viewExercise.fit-3.fit-4 #feedbackContainer {
   padding: 0.2rem 0.3rem;
 }
@@ -2310,9 +2316,17 @@
   gap: 0.24rem;
 }
 #viewExercise.fit-3.fit-4 .feedback-text,
-#viewExercise.fit-3.fit-4 .feedback-pair-kicker,
 #viewExercise.fit-3.fit-4 .feedback-pair-name {
   display: none;
+}
+/* Nur optisch weg: „Gesucht“ bleibt der Name des Knopfs, auf dem sonst nur „?“ steht */
+#viewExercise.fit-3.fit-4 .feedback-pair-kicker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 #viewExercise.fit-3.fit-4 .feedback-pair {
   flex: 1 1 auto;
@@ -2322,6 +2336,10 @@
   min-height: 28px;
   gap: 0.3rem;
   padding: 0.1rem 0.4rem;
+}
+/* Neben „?“ braucht nur die eigene Wahl Platz für lange Namen */
+#viewExercise.fit-3.fit-4 .feedback-pair-btn.is-chosen {
+  flex-grow: 1.6;
 }
 #viewExercise.fit-3.fit-4 .feedback-pair-label {
   font-size: 0.68rem;
@@ -2342,6 +2360,14 @@
   padding: 0.1rem 0.36rem;
   font-size: 0.63rem;
 }
+/* Bass & „Warum? (mit Lösung)“ brechen hier auf zwei Zeilen um, sonst bleibt dem Hörpaar daneben kein Platz */
+#viewExercise.fit-3.fit-4 #feedbackContainer .feedback-tools .btn-tool {
+  max-width: 4.8rem;
+  padding-inline: 0.2rem;
+}
+#viewExercise.fit-3.fit-4 #feedbackContainer .feedback-tools .btn-tool.btn-why-sound {
+  white-space: normal;
+}
 
 /* Allerletzte Reserve (sollte praktisch nie greifen): lieber scrollen als Antworten abschneiden */
 #viewExercise.fit-overflow {
@@ -2359,8 +2385,8 @@
 .melody-staff-svg {
   max-height: 128px;
 }
+.melody-staff-note[role="button"] { cursor: pointer; }
 .melody-staff-note {
-  cursor: pointer;
   transition: color 0.18s ease, opacity 0.18s ease;
 }
 .melody-staff-note.is-pending {
@@ -4783,6 +4809,11 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
 }
 
+/* Neben dem Saitennamen ist kein Platz für einen breiteren Kreis */
+.fb-nut-btn.is-wide {
+  font-size: 0.52rem;
+}
+
 /* Töne außerhalb der gewählten Lage: hohl statt durchsichtig, damit der Tonname lesbar bleibt */
 .fb-nut-btn.is-dimmed {
   background-color: var(--fb-nut-bg);
@@ -4852,6 +4883,13 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
   pointer-events: none;
   transition: transform 0.12s ease, opacity 0.14s ease, box-shadow 0.12s ease;
+}
+
+/* Lange Namen wie „Heses“: Der Punkt wird breiter statt die Schrift kleiner */
+.fb-dot.is-wide {
+  width: auto;
+  padding: 0 3px;
+  border-radius: 13px;
 }
 
 .fb-dot.is-root {
@@ -5032,17 +5070,8 @@
   color: var(--raccoon-muted);
 }
 
-.fb-mini-select {
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  background-color: var(--surface-warm);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-pill);
-  padding: 0.22rem 0.62rem;
-  cursor: pointer;
-  max-width: 158px;
+.fb-mini-dropdown {
+  width: 172px;
 }
 
 /* 12 Grundtöne (6 × 2 Raster) */
@@ -5186,10 +5215,6 @@
   background-color: var(--lilac);
   border-color: var(--lilac-strong);
   color: var(--raccoon-dark);
-}
-
-.fb-bass-select {
-  width: 100%;
 }
 
 /* Farblegende */
@@ -5895,6 +5920,15 @@
 
 .nns-matrix-table tbody tr.is-current-key .nns-sticky-col {
   background: var(--peach-soft);
+}
+
+/* Die ganze Zeilenhöhe ist antippbar, auch die unterste Zeile der Matrix. */
+.nns-matrix-table tbody :is(th, td) {
+  padding-block: 0;
+}
+
+.nns-matrix-table :is(.nns-row-key-btn, .nns-cell-btn) {
+  min-height: 44px;
 }
 
 .nns-row-key-btn {

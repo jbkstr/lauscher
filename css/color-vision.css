@@ -1,0 +1,673 @@
+/* ==========================================
+   THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „Themes für Farbsehschwächen“)
+   Richtig und Falsch laufen in der App über --sage ↔ --peach und --status-ok ↔ --status-err. In den übrigen Themes sind
+   das meist Grün und Orange/Rot, bei einer Farbsehschwäche also fast derselbe Ton. Hier gilt:
+   1. Farben: Diese Paare unterscheiden sich in Farbton UND Helligkeit, gemessen unter der jeweiligen Farbsehschwäche
+      (scripts/tests/lib/color-vision.js, Wächter in guards-css.test.js). Beim Ändern beide Blöcke (hell/dunkel) pflegen.
+   2. Feste Farben anderer Dateien, die einen Zustand zeigen, auf Theme-Variablen umstellen.
+   3. Formen: falsch = gestrichelter Rand, unvollständig = gepunktet (wie in css/forced-colors.css).
+   ========================================== */
+
+/* --- 1. Farben --- */
+
+/* Rotsehschwäche & Rotblindheit (Protanomalie, Protanopie) – Hell
+   Rot wirkt dunkel bis schwarz. Königsblau gegen Sonnengelb, Fehler in Orange statt Rot, dritte Farbe Graphit. */
+:root[data-theme="cvd-protan"] {
+  --bg-base: #F3F6FB;
+  --surface-white: #FFFFFF;
+  --surface-warm: #E8EEF6;
+  --surface-hover: #DCE4EF;
+
+  --sage: #A9CDF7;
+  --sage-soft: #E3EFFD;
+  --sage-strong: #0A4A94;
+  --peach: #FFE08A;
+  --peach-soft: #FFF5D6;
+  --peach-strong: #6E4600;
+  --lilac: #CBD0D9;
+  --lilac-soft: #ECEEF2;
+  --lilac-strong: #39404D;
+
+  --icon-ink: #17202E;
+  --raccoon-dark: #1F2A3C;
+  --raccoon-mid: #46536A;
+  --raccoon-muted: #566378;
+  --border-soft: rgba(31, 42, 60, 0.14);
+  --border-strong: rgba(31, 42, 60, 0.3);
+  --tint-subtle: rgba(31, 42, 60, 0.09);
+  --tint-subtle-soft: rgba(31, 42, 60, 0.06);
+
+  --btn-primary-bg: #0A4A94;
+  --btn-primary-fg: #FFFFFF;
+  --on-strong-accent: #FFFFFF;
+  --mute-bg: #FFEBD1;
+  --mute-border: rgba(192, 74, 0, 0.5);
+  --dot-idle-bg: #BCC3CD;
+  --piano-white-active-bg: #FFFFFF;
+  --piano-white-active-ink: #17202E;
+  --piano-black-bg-top: #2C3748;
+  --piano-black-bg-bottom: #161D2A;
+  --piano-black-border: #10151E;
+  --piano-black-out-bg: #8F949E;
+  --piano-black-out-border: #626A77;
+  --piano-black-solfege-bg: #F3F6FB;
+  --piano-black-solfege-ink: #1F2A3C;
+  --key-wrong-bg: #FFD08A;
+  --key-wrong-ink: #1F2A3C;
+  --backdrop-scrim: rgba(31, 42, 60, 0.5);
+
+  --status-ok: #2F7FD6;
+  --status-warn: #A8801A;
+  --status-err: #C04A00;
+  --status-ok-text: #0A55A8;
+  --status-warn-text: #735200;
+  --status-err-text: #8F3600;
+
+  --shadow-card: 0 4px 16px rgba(31, 42, 60, 0.07);
+  --shadow-float: 0 12px 30px rgba(31, 42, 60, 0.16);
+  --tactile-edge: rgba(31, 42, 60, 0.15);
+  --tactile-edge-solid: rgba(31, 42, 60, 0.25);
+
+  --fb-board-bg: #F4F6FA;
+  --fb-board-box-bg: rgba(169, 205, 247, 0.34);
+  --fb-nut-bg: #E8EEF6;
+  --fb-nut-wire: #566378;
+  --fb-fret-wire: rgba(31, 42, 60, 0.34);
+  --fb-string-color: #7F8895;
+  --fb-string-wound: #5B6574;
+  --fb-inlay-color: rgba(31, 42, 60, 0.17);
+  --fb-root-bg: #8A5200;
+  --fb-root-fg: #FFFFFF;
+  --fb-tone-bg: #0A4A94;
+  --fb-tone-fg: #FFFFFF;
+  --fb-char-bg: #5E6775;
+  --fb-char-fg: #FFFFFF;
+  --fb-barre-bg: rgba(10, 74, 148, 0.26);
+  --fb-barre-border: rgba(10, 74, 148, 0.6);
+}
+
+/* Rotsehschwäche & Rotblindheit – Dunkel: helles Orange statt Rot, das auf dunklem Grund verschwinden würde */
+:root[data-theme="cvd-protan"][data-appearance="dark"] {
+  --bg-base: #171C26;
+  --surface-white: #202735;
+  --surface-warm: #2A3344;
+  --surface-hover: #354055;
+
+  --sage: #1F4F8C;
+  --sage-soft: #1B3456;
+  --sage-strong: #A3CCFF;
+  --peach: #5E4A12;
+  --peach-soft: #362D14;
+  --peach-strong: #FFD95C;
+  --lilac: #4A5160;
+  --lilac-soft: #2D323D;
+  --lilac-strong: #D5DAE3;
+
+  --icon-ink: #F1F4FA;
+  --raccoon-dark: #EAEFF8;
+  --raccoon-mid: #B9C3D4;
+  --raccoon-muted: #A2AEC1;
+  --border-soft: rgba(234, 239, 248, 0.14);
+  --border-strong: rgba(234, 239, 248, 0.3);
+  --tint-subtle: rgba(234, 239, 248, 0.09);
+  --tint-subtle-soft: rgba(234, 239, 248, 0.06);
+
+  --btn-primary-bg: #A3CCFF;
+  --btn-primary-fg: #0E1A2B;
+  --on-strong-accent: #101722;
+  --mute-bg: #4A3414;
+  --mute-border: rgba(255, 155, 69, 0.5);
+  --dot-idle-bg: #545C6C;
+  --piano-white-active-bg: #EAEFF8;
+  --piano-white-active-ink: #101722;
+  --piano-black-bg-top: #181D28;
+  --piano-black-bg-bottom: #0E1117;
+  --piano-black-border: #090B0F;
+  --piano-black-out-bg: #596376;
+  --piano-black-out-border: #354055;
+  --piano-black-solfege-bg: #2A3344;
+  --piano-black-solfege-ink: #EAEFF8;
+  --key-wrong-bg: #6B4A0E;
+  --key-wrong-ink: #FFF0CF;
+  --backdrop-scrim: rgba(9, 11, 15, 0.72);
+
+  --status-ok: #6FAEFF;
+  --status-warn: #FFE27A;
+  --status-err: #FF9B45;
+  --status-ok-text: #8FC0FF;
+  --status-warn-text: #FFE27A;
+  --status-err-text: #FFA95E;
+
+  --shadow-card: 0 4px 16px rgba(9, 11, 15, 0.34);
+  --shadow-float: 0 12px 30px rgba(9, 11, 15, 0.5);
+  --tactile-edge: rgba(9, 11, 15, 0.45);
+  --tactile-edge-solid: rgba(9, 11, 15, 0.5);
+
+  --fb-board-bg: #202735;
+  --fb-board-box-bg: rgba(111, 174, 255, 0.15);
+  --fb-nut-bg: #2A3344;
+  --fb-nut-wire: #A2AEC1;
+  --fb-fret-wire: rgba(234, 239, 248, 0.24);
+  --fb-string-color: #8E95A2;
+  --fb-string-wound: #B0B7C2;
+  --fb-inlay-color: rgba(234, 239, 248, 0.17);
+  --fb-root-bg: #FFD95C;
+  --fb-root-fg: #0D0F15;
+  --fb-tone-bg: #6FAEFF;
+  --fb-tone-fg: #0D0F15;
+  --fb-char-bg: #D5DAE3;
+  --fb-char-fg: #0D0F15;
+  --fb-barre-bg: rgba(111, 174, 255, 0.26);
+  --fb-barre-border: rgba(111, 174, 255, 0.6);
+}
+
+/* Grünsehschwäche & Grünblindheit (Deuteranomalie, Deuteranopie) – Hell
+   Helligkeiten bleiben normal, Rot, Grün und Braun fallen zusammen. Himmelblau gegen Zinnober-Orange, dritte Farbe Pflaume. */
+:root[data-theme="cvd-deutan"] {
+  --bg-base: #FBF7F0;
+  --surface-white: #FFFFFF;
+  --surface-warm: #F3ECE0;
+  --surface-hover: #E9DFCF;
+
+  --sage: #A6D3F2;
+  --sage-soft: #E2F1FB;
+  --sage-strong: #00508A;
+  --peach: #FFC994;
+  --peach-soft: #FFEEDC;
+  --peach-strong: #8A3300;
+  --lilac: #DCC9DA;
+  --lilac-soft: #F5EDF4;
+  --lilac-strong: #4F2348;
+
+  --icon-ink: #1C2430;
+  --raccoon-dark: #26303E;
+  --raccoon-mid: #4C5767;
+  --raccoon-muted: #58616F;
+  --border-soft: rgba(38, 48, 62, 0.14);
+  --border-strong: rgba(38, 48, 62, 0.3);
+  --tint-subtle: rgba(38, 48, 62, 0.09);
+  --tint-subtle-soft: rgba(38, 48, 62, 0.06);
+
+  --btn-primary-bg: #00508A;
+  --btn-primary-fg: #FFFFFF;
+  --on-strong-accent: #FFFFFF;
+  --mute-bg: #FFE4CC;
+  --mute-border: rgba(174, 55, 0, 0.5);
+  --dot-idle-bg: #C6C3BC;
+  --piano-white-active-bg: #FFFFFF;
+  --piano-white-active-ink: #1C2430;
+  --piano-black-bg-top: #333C4A;
+  --piano-black-bg-bottom: #1B222B;
+  --piano-black-border: #13181F;
+  --piano-black-out-bg: #92989E;
+  --piano-black-out-border: #676E78;
+  --piano-black-solfege-bg: #FBF7F0;
+  --piano-black-solfege-ink: #26303E;
+  --key-wrong-bg: #FFC39B;
+  --key-wrong-ink: #26303E;
+  --backdrop-scrim: rgba(38, 48, 62, 0.5);
+
+  --status-ok: #0072B2;
+  --status-warn: #A68000;
+  --status-err: #AE3700;
+  --status-ok-text: #005A92;
+  --status-warn-text: #6E5400;
+  --status-err-text: #9A3600;
+
+  --shadow-card: 0 4px 16px rgba(38, 48, 62, 0.07);
+  --shadow-float: 0 12px 30px rgba(38, 48, 62, 0.16);
+  --tactile-edge: rgba(38, 48, 62, 0.15);
+  --tactile-edge-solid: rgba(38, 48, 62, 0.25);
+
+  --fb-board-bg: #F9F6F0;
+  --fb-board-box-bg: rgba(166, 211, 242, 0.34);
+  --fb-nut-bg: #F3ECE0;
+  --fb-nut-wire: #58616F;
+  --fb-fret-wire: rgba(38, 48, 62, 0.34);
+  --fb-string-color: #888A8C;
+  --fb-string-wound: #64686F;
+  --fb-inlay-color: rgba(38, 48, 62, 0.17);
+  --fb-root-bg: #B84E00;
+  --fb-root-fg: #FFFFFF;
+  --fb-tone-bg: #00508A;
+  --fb-tone-fg: #FFFFFF;
+  --fb-char-bg: #87507D;
+  --fb-char-fg: #FFFFFF;
+  --fb-barre-bg: rgba(0, 80, 138, 0.26);
+  --fb-barre-border: rgba(0, 80, 138, 0.6);
+}
+
+/* Grünsehschwäche & Grünblindheit – Dunkel */
+:root[data-theme="cvd-deutan"][data-appearance="dark"] {
+  --bg-base: #1D1B1A;
+  --surface-white: #272523;
+  --surface-warm: #32302D;
+  --surface-hover: #3E3B37;
+
+  --sage: #15507A;
+  --sage-soft: #17344A;
+  --sage-strong: #8CCBF5;
+  --peach: #7A3E12;
+  --peach-soft: #40271A;
+  --peach-strong: #FFBE85;
+  --lilac: #573A53;
+  --lilac-soft: #352632;
+  --lilac-strong: #F1D3EC;
+
+  --icon-ink: #F6F3EE;
+  --raccoon-dark: #F0ECE6;
+  --raccoon-mid: #C4BEB5;
+  --raccoon-muted: #ADA69D;
+  --border-soft: rgba(240, 236, 230, 0.14);
+  --border-strong: rgba(240, 236, 230, 0.3);
+  --tint-subtle: rgba(240, 236, 230, 0.09);
+  --tint-subtle-soft: rgba(240, 236, 230, 0.06);
+
+  --btn-primary-bg: #8CCBF5;
+  --btn-primary-fg: #0C1B26;
+  --on-strong-accent: #15181B;
+  --mute-bg: #4D2C17;
+  --mute-border: rgba(242, 122, 51, 0.5);
+  --dot-idle-bg: #5C5956;
+  --piano-white-active-bg: #F0ECE6;
+  --piano-white-active-ink: #15181B;
+  --piano-black-bg-top: #1D1C1A;
+  --piano-black-bg-bottom: #111010;
+  --piano-black-border: #0C0B0A;
+  --piano-black-out-bg: #625E5A;
+  --piano-black-out-border: #3E3B37;
+  --piano-black-solfege-bg: #32302D;
+  --piano-black-solfege-ink: #F0ECE6;
+  --key-wrong-bg: #6E3310;
+  --key-wrong-ink: #FFE6D3;
+  --backdrop-scrim: rgba(12, 11, 10, 0.72);
+
+  --status-ok: #56B4E9;
+  --status-warn: #FFE873;
+  --status-err: #F27A33;
+  --status-ok-text: #7CC5F0;
+  --status-warn-text: #FFE873;
+  --status-err-text: #FF9F60;
+
+  --shadow-card: 0 4px 16px rgba(12, 11, 10, 0.34);
+  --shadow-float: 0 12px 30px rgba(12, 11, 10, 0.5);
+  --tactile-edge: rgba(12, 11, 10, 0.45);
+  --tactile-edge-solid: rgba(12, 11, 10, 0.5);
+
+  --fb-board-bg: #272523;
+  --fb-board-box-bg: rgba(86, 180, 233, 0.15);
+  --fb-nut-bg: #32302D;
+  --fb-nut-wire: #ADA69D;
+  --fb-fret-wire: rgba(240, 236, 230, 0.24);
+  --fb-string-color: #95928D;
+  --fb-string-wound: #B7B4AE;
+  --fb-inlay-color: rgba(240, 236, 230, 0.17);
+  --fb-root-bg: #FF9F60;
+  --fb-root-fg: #100F0E;
+  --fb-tone-bg: #56B4E9;
+  --fb-tone-fg: #100F0E;
+  --fb-char-bg: #F3DDEF;
+  --fb-char-fg: #100F0E;
+  --fb-barre-bg: rgba(86, 180, 233, 0.26);
+  --fb-barre-border: rgba(86, 180, 233, 0.6);
+}
+
+/* Blausehschwäche & Blaublindheit (Tritanomalie, Tritanopie) – Hell
+   Blau und Grün sowie Gelb und Rosa fallen zusammen, Rot und Türkis bleiben klar getrennt. Dritte Farbe Neutralgrau. */
+:root[data-theme="cvd-tritan"] {
+  --bg-base: #F6F6F5;
+  --surface-white: #FFFFFF;
+  --surface-warm: #ECECEA;
+  --surface-hover: #E0E0DD;
+
+  --sage: #A5E3DA;
+  --sage-soft: #E0F6F2;
+  --sage-strong: #00574E;
+  --peach: #FFC2C2;
+  --peach-soft: #FFECEC;
+  --peach-strong: #9C1230;
+  --lilac: #D3D3CF;
+  --lilac-soft: #F0F0EE;
+  --lilac-strong: #3E3E3B;
+
+  --icon-ink: #1D2022;
+  --raccoon-dark: #25292B;
+  --raccoon-mid: #4D5355;
+  --raccoon-muted: #5C6264;
+  --border-soft: rgba(37, 41, 43, 0.14);
+  --border-strong: rgba(37, 41, 43, 0.3);
+  --tint-subtle: rgba(37, 41, 43, 0.09);
+  --tint-subtle-soft: rgba(37, 41, 43, 0.06);
+
+  --btn-primary-bg: #00574E;
+  --btn-primary-fg: #FFFFFF;
+  --on-strong-accent: #FFFFFF;
+  --mute-bg: #FFE1E1;
+  --mute-border: rgba(211, 35, 68, 0.5);
+  --dot-idle-bg: #C0C1C0;
+  --piano-white-active-bg: #FFFFFF;
+  --piano-white-active-ink: #1D2022;
+  --piano-black-bg-top: #323638;
+  --piano-black-bg-bottom: #1A1D1E;
+  --piano-black-border: #121416;
+  --piano-black-out-bg: #929495;
+  --piano-black-out-border: #66696B;
+  --piano-black-solfege-bg: #F6F6F5;
+  --piano-black-solfege-ink: #25292B;
+  --key-wrong-bg: #FFB3B3;
+  --key-wrong-ink: #25292B;
+  --backdrop-scrim: rgba(37, 41, 43, 0.5);
+
+  --status-ok: #008577;
+  --status-warn: #B86F00;
+  --status-err: #D32344;
+  --status-ok-text: #00685D;
+  --status-warn-text: #7A4A00;
+  --status-err-text: #AD1535;
+
+  --shadow-card: 0 4px 16px rgba(37, 41, 43, 0.07);
+  --shadow-float: 0 12px 30px rgba(37, 41, 43, 0.16);
+  --tactile-edge: rgba(37, 41, 43, 0.15);
+  --tactile-edge-solid: rgba(37, 41, 43, 0.25);
+
+  --fb-board-bg: #F6F6F4;
+  --fb-board-box-bg: rgba(165, 227, 218, 0.34);
+  --fb-nut-bg: #ECECEA;
+  --fb-nut-wire: #5C6264;
+  --fb-fret-wire: rgba(37, 41, 43, 0.34);
+  --fb-string-color: #858787;
+  --fb-string-wound: #616464;
+  --fb-inlay-color: rgba(37, 41, 43, 0.17);
+  --fb-root-bg: #C21F3E;
+  --fb-root-fg: #FFFFFF;
+  --fb-tone-bg: #00574E;
+  --fb-tone-fg: #FFFFFF;
+  --fb-char-bg: #6A6A66;
+  --fb-char-fg: #FFFFFF;
+  --fb-barre-bg: rgba(0, 87, 78, 0.26);
+  --fb-barre-border: rgba(0, 87, 78, 0.6);
+}
+
+/* Blausehschwäche & Blaublindheit – Dunkel */
+:root[data-theme="cvd-tritan"][data-appearance="dark"] {
+  --bg-base: #191B1C;
+  --surface-white: #232627;
+  --surface-warm: #2E3233;
+  --surface-hover: #393E3F;
+
+  --sage: #0E5A52;
+  --sage-soft: #15393A;
+  --sage-strong: #7FE3D5;
+  --peach: #7A2438;
+  --peach-soft: #412128;
+  --peach-strong: #FFB3BC;
+  --lilac: #4C4F50;
+  --lilac-soft: #303334;
+  --lilac-strong: #D9DCDC;
+
+  --icon-ink: #F3F5F5;
+  --raccoon-dark: #ECEFEF;
+  --raccoon-mid: #BDC3C3;
+  --raccoon-muted: #A2A9A9;
+  --border-soft: rgba(236, 239, 239, 0.14);
+  --border-strong: rgba(236, 239, 239, 0.3);
+  --tint-subtle: rgba(236, 239, 239, 0.09);
+  --tint-subtle-soft: rgba(236, 239, 239, 0.06);
+
+  --btn-primary-bg: #7FE3D5;
+  --btn-primary-fg: #0A1D1B;
+  --on-strong-accent: #13191A;
+  --mute-bg: #4A222B;
+  --mute-border: rgba(255, 122, 140, 0.5);
+  --dot-idle-bg: #585C5C;
+  --piano-white-active-bg: #ECEFEF;
+  --piano-white-active-ink: #13191A;
+  --piano-black-bg-top: #1A1C1D;
+  --piano-black-bg-bottom: #0F1011;
+  --piano-black-border: #0A0B0B;
+  --piano-black-out-bg: #5D6162;
+  --piano-black-out-border: #393E3F;
+  --piano-black-solfege-bg: #2E3233;
+  --piano-black-solfege-ink: #ECEFEF;
+  --key-wrong-bg: #7A2438;
+  --key-wrong-ink: #FFE3E6;
+  --backdrop-scrim: rgba(10, 11, 11, 0.72);
+
+  --status-ok: #35C4B1;
+  --status-warn: #FFDDA6;
+  --status-err: #FF7A8C;
+  --status-ok-text: #5AD3C2;
+  --status-warn-text: #FFDDA6;
+  --status-err-text: #FF94A2;
+
+  --shadow-card: 0 4px 16px rgba(10, 11, 11, 0.34);
+  --shadow-float: 0 12px 30px rgba(10, 11, 11, 0.5);
+  --tactile-edge: rgba(10, 11, 11, 0.45);
+  --tactile-edge-solid: rgba(10, 11, 11, 0.5);
+
+  --fb-board-bg: #232627;
+  --fb-board-box-bg: rgba(53, 196, 177, 0.15);
+  --fb-nut-bg: #2E3233;
+  --fb-nut-wire: #A2A9A9;
+  --fb-fret-wire: rgba(236, 239, 239, 0.24);
+  --fb-string-color: #919495;
+  --fb-string-wound: #B3B6B7;
+  --fb-inlay-color: rgba(236, 239, 239, 0.17);
+  --fb-root-bg: #FF8D9C;
+  --fb-root-fg: #0E0F0F;
+  --fb-tone-bg: #35C4B1;
+  --fb-tone-fg: #0E0F0F;
+  --fb-char-bg: #E6E8E8;
+  --fb-char-fg: #0E0F0F;
+  --fb-barre-bg: rgba(53, 196, 177, 0.26);
+  --fb-barre-border: rgba(53, 196, 177, 0.6);
+}
+
+/* Ganz ohne Farbsehen (Achromatopsie) – Hell
+   Reine Graustufen: Stäbchen sehen Rot fast schwarz und Blau hell, nur Grau wirkt so hell wie berechnet. Gedämpfter
+   Grund statt Weiß, weil Helles blendet. Richtig ist die dunkelste, Falsch die hellste Fläche. */
+:root[data-theme="cvd-achromat"] {
+  --bg-base: #DEDDDA;
+  --surface-white: #ECEBE8;
+  --surface-warm: #D3D2CF;
+  --surface-hover: #C7C6C2;
+
+  --sage: #A09F9C;
+  --sage-soft: #C4C3C0;
+  --sage-strong: #0E0E0D;
+  --peach: #F9F8F6;
+  --peach-soft: #F4F3F0;
+  --peach-strong: #4A4947;
+  --lilac: #C4C3C0;
+  --lilac-soft: #E0DFDC;
+  --lilac-strong: #2F2E2D;
+
+  --icon-ink: #0E0E0D;
+  --raccoon-dark: #161615;
+  --raccoon-mid: #363534;
+  --raccoon-muted: #42413F;
+  --border-soft: rgba(22, 22, 21, 0.2);
+  --border-strong: rgba(22, 22, 21, 0.45);
+  --tint-subtle: rgba(22, 22, 21, 0.09);
+  --tint-subtle-soft: rgba(22, 22, 21, 0.06);
+
+  --btn-primary-bg: #1C1B1A;
+  --btn-primary-fg: #F3F2EF;
+  --on-strong-accent: #F7F6F4;
+  --mute-bg: #F7F6F4;
+  --mute-border: rgba(74, 73, 71, 0.5);
+  --dot-idle-bg: #A9A9A6;
+  --piano-white-active-bg: #ECEBE8;
+  --piano-white-active-ink: #0E0E0D;
+  --piano-black-bg-top: #242423;
+  --piano-black-bg-bottom: #0F0F0F;
+  --piano-black-border: #0B0B0A;
+  --piano-black-out-bg: #81807E;
+  --piano-black-out-border: #565654;
+  --piano-black-solfege-bg: #DEDDDA;
+  --piano-black-solfege-ink: #161615;
+  --key-wrong-bg: #FBFAF8;
+  --key-wrong-ink: #0E0E0D;
+  --backdrop-scrim: rgba(22, 22, 21, 0.5);
+
+  --status-ok: #0E0E0D;
+  --status-warn: #757471;
+  --status-err: #4A4947;
+  --status-ok-text: #0E0E0D;
+  --status-warn-text: #42413F;
+  --status-err-text: #3A3937;
+
+  --shadow-card: 0 4px 16px rgba(22, 22, 21, 0.07);
+  --shadow-float: 0 12px 30px rgba(22, 22, 21, 0.16);
+  --tactile-edge: rgba(22, 22, 21, 0.15);
+  --tactile-edge-solid: rgba(22, 22, 21, 0.25);
+
+  --fb-board-bg: #E0DEDC;
+  --fb-board-box-bg: rgba(160, 159, 156, 0.34);
+  --fb-nut-bg: #D3D2CF;
+  --fb-nut-wire: #42413F;
+  --fb-fret-wire: rgba(22, 22, 21, 0.34);
+  --fb-string-color: #71706E;
+  --fb-string-wound: #4F4E4D;
+  --fb-inlay-color: rgba(22, 22, 21, 0.17);
+  --fb-root-bg: #0E0E0D;
+  --fb-root-fg: #FFFFFF;
+  --fb-tone-bg: #62615E;
+  --fb-tone-fg: #FFFFFF;
+  --fb-char-bg: #393837;
+  --fb-char-fg: #FFFFFF;
+  --fb-barre-bg: rgba(98, 97, 94, 0.26);
+  --fb-barre-border: rgba(98, 97, 94, 0.6);
+}
+
+/* Ganz ohne Farbsehen – Dunkel: Richtig ist die hellste, Falsch die dunkelste Fläche; Schrift bewusst nicht reinweiß */
+:root[data-theme="cvd-achromat"][data-appearance="dark"] {
+  --bg-base: #141414;
+  --surface-white: #1E1E1D;
+  --surface-warm: #292928;
+  --surface-hover: #353433;
+
+  --sage: #5A5958;
+  --sage-soft: #3A3938;
+  --sage-strong: #EFEEEB;
+  --peach: #0F0F0F;
+  --peach-soft: #171716;
+  --peach-strong: #A3A29F;
+  --lilac: #403F3E;
+  --lilac-soft: #2C2B2A;
+  --lilac-strong: #CBCAC7;
+
+  --icon-ink: #E9E8E5;
+  --raccoon-dark: #E1E0DD;
+  --raccoon-mid: #BDBCB9;
+  --raccoon-muted: #A9A8A5;
+  --border-soft: rgba(225, 224, 221, 0.2);
+  --border-strong: rgba(225, 224, 221, 0.45);
+  --tint-subtle: rgba(225, 224, 221, 0.09);
+  --tint-subtle-soft: rgba(225, 224, 221, 0.06);
+
+  --btn-primary-bg: #D8D7D4;
+  --btn-primary-fg: #141414;
+  --on-strong-accent: #141414;
+  --mute-bg: #141414;
+  --mute-border: rgba(176, 175, 172, 0.5);
+  --dot-idle-bg: #515150;
+  --piano-white-active-bg: #E1E0DD;
+  --piano-white-active-ink: #141414;
+  --piano-black-bg-top: #161616;
+  --piano-black-bg-bottom: #0C0C0C;
+  --piano-black-border: #080808;
+  --piano-black-out-bg: #575655;
+  --piano-black-out-border: #353433;
+  --piano-black-solfege-bg: #292928;
+  --piano-black-solfege-ink: #E1E0DD;
+  --key-wrong-bg: #0D0D0D;
+  --key-wrong-ink: #E9E8E5;
+  --backdrop-scrim: rgba(8, 8, 8, 0.72);
+
+  --status-ok: #F2F1EE;
+  --status-warn: #7F7E7B;
+  --status-err: #B0AFAC;
+  --status-ok-text: #F2F1EE;
+  --status-warn-text: #A9A8A5;
+  --status-err-text: #C9C8C5;
+
+  --shadow-card: 0 4px 16px rgba(8, 8, 8, 0.34);
+  --shadow-float: 0 12px 30px rgba(8, 8, 8, 0.5);
+  --tactile-edge: rgba(8, 8, 8, 0.45);
+  --tactile-edge-solid: rgba(8, 8, 8, 0.5);
+
+  --fb-board-bg: #1E1E1D;
+  --fb-board-box-bg: rgba(242, 241, 238, 0.15);
+  --fb-nut-bg: #292928;
+  --fb-nut-wire: #A9A8A5;
+  --fb-fret-wire: rgba(225, 224, 221, 0.24);
+  --fb-string-color: #898886;
+  --fb-string-wound: #AAA9A7;
+  --fb-inlay-color: rgba(225, 224, 221, 0.17);
+  --fb-root-bg: #EFEEEB;
+  --fb-root-fg: #141414;
+  --fb-tone-bg: #8B8A87;
+  --fb-tone-fg: #141414;
+  --fb-char-bg: #BDBCB9;
+  --fb-char-fg: #141414;
+  --fb-barre-bg: rgba(139, 138, 135, 0.26);
+  --fb-barre-border: rgba(139, 138, 135, 0.6);
+}
+
+/* --- 2. Feste Farben --- */
+:root[data-theme^="cvd-"] :is(.piano-white-key, .piano-black-key).key-wrong {
+  background: var(--key-wrong-bg) !important;
+}
+
+/* Bildschirm-Klaviatur im Dunkelmodus: Tasten bleiben hell, daher der kräftige Akzentton statt festem Grün/Flieder */
+:root[data-theme^="cvd-"][data-appearance="dark"] .midi-fallback-kb .piano-white-key.is-done {
+  background: var(--sage-strong);
+}
+
+:root[data-theme^="cvd-"][data-appearance="dark"] .midi-fallback-kb .piano-white-key.is-selected {
+  background: var(--lilac-strong);
+}
+
+/* --- 3. Formen ---
+   Kacheln, Tasten und Notenfelder tragen ihren farbigen Ring als box-shadow: Er weicht der gestrichelten Linie an derselben Stelle.
+   Felder mit eigener Auswahl (Takt- und Positionsknöpfe) behalten ihn, dort liegt die Linie innen daneben. */
+:root[data-theme^="cvd-"] :is(.btn-wrong, .key-wrong, .is-wrong, .is-error, .rhythm-tap-missed):not(svg *, :focus-visible) {
+  outline: 2px dashed currentColor;
+  outline-offset: -4px;
+}
+
+:root[data-theme^="cvd-"] #viewExercise :is(.degree-btn.btn-wrong, .notation-staff-panel.is-wrong, .rhythm-entry-panel.is-wrong):not(:focus-visible) {
+  border-color: transparent;
+  box-shadow: none !important;
+  outline-color: var(--status-err-text);
+  outline-offset: -2px;
+}
+
+/* Das ✗ in der Ecke rückt neben die Linie */
+:root[data-theme^="cvd-"] :is(.cd-pos-card, .cd-pos-nav-btn).entry-status-btn.is-wrong::after {
+  top: 5px;
+  inset-inline-end: 8px;
+}
+
+/* Punkte unter den Positionen im Akkordfolgen-Diktat: falsch = eckig */
+:root[data-theme^="cvd-"] .cd-dot.is-err {
+  border-radius: 1px;
+}
+
+:root[data-theme^="cvd-"] .is-invalid:not(.is-wrong, svg *, :focus-visible) {
+  outline: 2px dotted currentColor;
+  outline-offset: -4px;
+}
+
+:root[data-theme^="cvd-"] :is(.rhythm-entry-bar, .melody-dict-bar, .tv-staff-band).is-wrong :is(.rhythm-entry-bar-bg, .melody-dict-bar-bg, .tv-band-bg),
+:root[data-theme^="cvd-"] .notation-keysig-zone.is-wrong .notation-keysig-box,
+:root[data-theme^="cvd-"] .cd-col-highlight.is-wrong,
+:root[data-theme^="cvd-"] :is(.ivis-arc, .ivis-pill, .ivis-chord-bracket).is-wrong {
+  stroke-dasharray: 7 4;
+}
+
+:root[data-theme^="cvd-"] :is(.rhythm-entry-bar, .melody-dict-bar, .tv-staff-band).is-invalid :is(.rhythm-entry-bar-bg, .melody-dict-bar-bg, .tv-band-bg) {
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}

@@ -62,12 +62,6 @@ import java.util.concurrent.ConcurrentHashMap;
                 Manifest.permission.BLUETOOTH_SCAN,
                 Manifest.permission.BLUETOOTH_CONNECT
             }
-        ),
-        @Permission(
-            alias = "bluetoothLegacy",
-            strings = {
-                Manifest.permission.ACCESS_FINE_LOCATION
-            }
         )
     }
 )
@@ -113,6 +107,18 @@ public class MidiInputPlugin extends Plugin {
     private ScanCallback activeBleCallback = null;
     private volatile boolean bleScanning = false;
     private Runnable bleScanStopRunnable = null;
+    // Trackt, ob tatsächlich CC 122 = 0 (Local Control Off) an mindestens ein Gerät gesendet wurde
+    private volatile boolean didSendLocalControlOff = false;
+
+    /** Pro-Output-Port-Framer für paketübergreifende MIDI-1.0-Nachrichten (v. a. BLE-MIDI). */
+    private static final class MidiPortFramer {
+        int runningStatus = 0;
+        int pendingStatus = 0;
+        int expectedData = 0;
+        int collectedData = 0;
+        int pendingData1 = 0;
+        boolean inSysEx = false;
+    }
 
     @PluginMethod
     public void isSupported(PluginCall call) {
@@ -121,6 +127,7 @@ public class MidiInputPlugin extends Plugin {
         boolean bleSupported = hasBleSupport();
         ret.put("supported", supported);
         ret.put("bluetoothSupported", supported && bleSupported);
+        ret.put("bluetoothMode", (supported && bleSupported) ? "scan" : "none");
         call.resolve(ret);
     }
 
@@ -145,8 +152,11 @@ public class MidiInputPlugin extends Plugin {
 
         openAllKnownDevices(mgr);
 
+        boolean bleSupported = hasBleSupport();
         JSObject ret = new JSObject();
         ret.put("started", true);
+        ret.put("bluetoothSupported", bleSupported);
+        ret.put("bluetoothMode", bleSupported ? "scan" : "none");
         ret.put("devices", buildDeviceListJson());
         call.resolve(ret);
     }
@@ -154,7 +164,9 @@ public class MidiInputPlugin extends Plugin {
     @PluginMethod
     public void stop(PluginCall call) {
         stopBleScanInternal();
-        closeAllDevices(true, true);
+        boolean shouldRestore = didSendLocalControlOff;
+        didSendLocalControlOff = false;
+        closeAllDevices(shouldRestore, true);
         synchronized (lock) {
             if (started && midiManager != null && deviceCallback != null) {
                 try {
@@ -195,6 +207,9 @@ public class MidiInputPlugin extends Plugin {
         }
 
         int sentCount = sendBytesToDevices(targetDeviceId, bytes);
+        if (sentCount > 0) {
+            trackLocalControlState(bytes);
+        }
         JSObject ret = new JSObject();
         ret.put("sent", sentCount);
         call.resolve(ret);
@@ -203,12 +218,11 @@ public class MidiInputPlugin extends Plugin {
     @PluginMethod
     public void scanBluetoothDevices(PluginCall call) {
         if (!hasMidiSupport() || !hasBleSupport()) {
-            call.reject("Bluetooth MIDI not supported on this device", "UNSUPPORTED");
+            call.reject("Bluetooth MIDI scan requires Android 12 or higher", "UNSUPPORTED");
             return;
         }
         if (!hasBluetoothScanPermission()) {
-            String alias = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? "bluetooth" : "bluetoothLegacy";
-            requestPermissionForAlias(alias, call, "handleBleScanPermission");
+            requestPermissionForAlias("bluetooth", call, "handleBleScanPermission");
             return;
         }
         startBleScanInternal(call);
@@ -233,14 +247,17 @@ public class MidiInputPlugin extends Plugin {
 
     @PluginMethod
     public void connectBluetoothDevice(PluginCall call) {
+        if (!hasMidiSupport() || !hasBleSupport()) {
+            call.reject("Bluetooth MIDI scan requires Android 12 or higher", "UNSUPPORTED");
+            return;
+        }
         String address = call.getString("address", "");
         if (address == null || address.isEmpty()) {
             call.reject("Missing Bluetooth device address", "INVALID_ARGS");
             return;
         }
         if (!hasBluetoothScanPermission()) {
-            String alias = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? "bluetooth" : "bluetoothLegacy";
-            requestPermissionForAlias(alias, call, "handleBleConnectPermission");
+            requestPermissionForAlias("bluetooth", call, "handleBleConnectPermission");
             return;
         }
         connectBluetoothDeviceInternal(address, call);
@@ -257,10 +274,28 @@ public class MidiInputPlugin extends Plugin {
     }
 
     @Override
+    protected void handleOnPause() {
+        stopBleScanInternal();
+        if (didSendLocalControlOff) {
+            didSendLocalControlOff = false;
+            List<OpenMidiConn> snapshot;
+            synchronized (lock) {
+                snapshot = new ArrayList<>(connections.values());
+            }
+            for (OpenMidiConn conn : snapshot) {
+                sendLocalControlRestore(conn);
+            }
+        }
+        super.handleOnPause();
+    }
+
+    @Override
     protected void handleOnDestroy() {
         stopBleScanInternal();
+        boolean shouldRestore = didSendLocalControlOff;
+        didSendLocalControlOff = false;
         // UI-Thread beim Beenden nie per Thread.sleep blockieren
-        closeAllDevices(true, false);
+        closeAllDevices(shouldRestore, false);
         synchronized (lock) {
             if (started && midiManager != null && deviceCallback != null) {
                 try {
@@ -283,6 +318,8 @@ public class MidiInputPlugin extends Plugin {
     }
 
     private boolean hasBleSupport() {
+        // BLE-MIDI-Suche erst ab Android 12 (API 31, BLUETOOTH_SCAN mit neverForLocation, ohne Standort)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false;
         Context ctx = getContext();
         if (ctx == null) return false;
         PackageManager pm = ctx.getPackageManager();
@@ -290,10 +327,8 @@ public class MidiInputPlugin extends Plugin {
     }
 
     private boolean hasBluetoothScanPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            return getPermissionState("bluetooth") == PermissionState.GRANTED;
-        }
-        return getPermissionState("bluetoothLegacy") == PermissionState.GRANTED;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false;
+        return getPermissionState("bluetooth") == PermissionState.GRANTED;
     }
 
     private MidiManager getMidiManager() {
@@ -384,7 +419,9 @@ public class MidiInputPlugin extends Plugin {
         mgr.openDevice(info, device -> {
             if (device == null) {
                 synchronized (lock) {
-                    connections.remove(id);
+                    if (connections.get(id) == conn) {
+                        connections.remove(id);
+                    }
                 }
                 emitDevicesChanged();
                 return;
@@ -403,11 +440,11 @@ public class MidiInputPlugin extends Plugin {
                 for (int i = 0; i < outCount; i++) {
                     MidiOutputPort outPort = device.openOutputPort(i);
                     if (outPort != null) {
-                        final int[] portRunningStatus = new int[] { 0 };
+                        final MidiPortFramer framer = new MidiPortFramer();
                         outPort.connect(new MidiReceiver() {
                             @Override
                             public void onSend(byte[] msg, int offset, int count, long timestamp) {
-                                handleIncomingMidiPacket(conn, portRunningStatus, msg, offset, count, timestamp);
+                                handleIncomingMidiPacket(conn, framer, msg, offset, count, timestamp);
                             }
                         });
                         conn.outputPorts.add(outPort);
@@ -434,13 +471,13 @@ public class MidiInputPlugin extends Plugin {
     }
 
     /**
-     * Zerlegt eingehende MIDI-Byte-Pakete (inkl. Running Status, eingeschobenen Realtime-Bytes
-     * nach MIDI-1.0-Spec & mehreren Events pro Paket) in saubere Kurznachrichten und reicht
-     * Note-On/Off sowie CC-Events an JavaScript weiter.
+     * Zerlegt eingehende MIDI-Byte-Pakete per Pro-Port-Framer (inkl. über mehrere onSend()-Aufrufe
+     * geteilter Nachrichten, Running Status, SysEx und eingeschobener Realtime-Bytes 0xF8..0xFF)
+     * in saubere Kurznachrichten und reicht Note-On/Off sowie CC-Events an JavaScript weiter.
      */
     private void handleIncomingMidiPacket(
         OpenMidiConn conn,
-        int[] portRunningStatus,
+        MidiPortFramer framer,
         byte[] msg,
         int offset,
         int count,
@@ -448,113 +485,136 @@ public class MidiInputPlugin extends Plugin {
     ) {
         if (msg == null || count <= 0) return;
         int end = Math.min(msg.length, offset + count);
-        int i = offset;
 
-        while (i < end) {
-            int b = msg[i] & 0xFF;
+        synchronized (framer) {
+            for (int i = offset; i < end; i++) {
+                int b = msg[i] & 0xFF;
 
-            // Echtzeit-Nachrichten (0xF8..0xFF: Clock, Active Sensing etc.) überspringen,
-            // ohne Running Status zu löschen
-            if (b >= 0xF8) {
-                i++;
-                continue;
-            }
-
-            // SysEx (0xF0 ... 0xF7) überspringen; Realtime-Bytes im Innern ignorieren,
-            // bei unerwartetem Non-Realtime-Statusbyte (0x80..0xF6) sofort resynchronisieren
-            if (b == 0xF0) {
-                portRunningStatus[0] = 0;
-                i++;
-                while (i < end) {
-                    int sb = msg[i] & 0xFF;
-                    if (sb >= 0xF8) {
-                        i++;
-                        continue;
-                    }
-                    if (sb == 0xF7) {
-                        i++;
-                        break;
-                    }
-                    if ((sb & 0x80) != 0) {
-                        break;
-                    }
-                    i++;
-                }
-                continue;
-            }
-
-            // System-Common-Nachrichten (0xF1..0xF7) überspringen (inkl. Realtime-Filter & Resync)
-            if (b >= 0xF1) {
-                portRunningStatus[0] = 0;
-                int commonDataLen = (b == 0xF1 || b == 0xF3) ? 1 : (b == 0xF2 ? 2 : 0);
-                i++;
-                int skipped = 0;
-                while (skipped < commonDataLen && i < end) {
-                    int db = msg[i] & 0xFF;
-                    if (db >= 0xF8) {
-                        i++;
-                        continue;
-                    }
-                    if ((db & 0x80) != 0) {
-                        break;
-                    }
-                    skipped++;
-                    i++;
-                }
-                continue;
-            }
-
-            int status;
-            if ((b & 0x80) != 0) {
-                status = b;
-                portRunningStatus[0] = status;
-                i++;
-            } else {
-                status = portRunningStatus[0];
-                if (status == 0) {
-                    i++;
+                // Echtzeit-Nachrichten (0xF8..0xFF: Clock, Active Sensing etc.) überspringen,
+                // ohne Running Status, SysEx oder laufende Datenbytes zu stören
+                if (b >= 0xF8) {
                     continue;
                 }
-            }
 
+                // SysEx-Ende (0xF7)
+                if (b == 0xF7) {
+                    framer.inSysEx = false;
+                    framer.runningStatus = 0;
+                    framer.pendingStatus = 0;
+                    framer.expectedData = 0;
+                    framer.collectedData = 0;
+                    continue;
+                }
+
+                // SysEx-Start (0xF0)
+                if (b == 0xF0) {
+                    framer.inSysEx = true;
+                    framer.runningStatus = 0;
+                    framer.pendingStatus = 0;
+                    framer.expectedData = 0;
+                    framer.collectedData = 0;
+                    continue;
+                }
+
+                // Sonstiges Statusbyte (0x80..0xF6): beendet ggf. laufendes SysEx / unvollständige Nachricht
+                if ((b & 0x80) != 0) {
+                    framer.inSysEx = false;
+                    framer.collectedData = 0;
+                    if (b >= 0xF1) {
+                        // System Common (0xF1..0xF6) löscht Running Status
+                        framer.runningStatus = 0;
+                        int commonLen = (b == 0xF1 || b == 0xF3) ? 1 : (b == 0xF2 ? 2 : 0);
+                        framer.pendingStatus = commonLen > 0 ? b : 0;
+                        framer.expectedData = commonLen;
+                    } else {
+                        // Channel Voice (0x80..0xEF)
+                        framer.runningStatus = b;
+                        framer.pendingStatus = b;
+                        int high = b & 0xF0;
+                        framer.expectedData = (high == 0xC0 || high == 0xD0) ? 1 : 2;
+                    }
+                    continue;
+                }
+
+                // Datenbyte (0x00..0x7F)
+                if (framer.inSysEx) {
+                    continue;
+                }
+
+                if (framer.pendingStatus == 0) {
+                    if (framer.runningStatus == 0) {
+                        continue;
+                    }
+                    framer.pendingStatus = framer.runningStatus;
+                    int high = framer.pendingStatus & 0xF0;
+                    framer.expectedData = (high == 0xC0 || high == 0xD0) ? 1 : 2;
+                    framer.collectedData = 0;
+                }
+
+                if (framer.expectedData == 1) {
+                    // 1-Datenbyte-Nachricht abgeschlossen (Program Change, Channel Pressure, MTC, Song Select)
+                    framer.pendingStatus = 0;
+                    framer.expectedData = 0;
+                    framer.collectedData = 0;
+                    continue;
+                }
+
+                if (framer.collectedData == 0) {
+                    framer.pendingData1 = b;
+                    framer.collectedData = 1;
+                    continue;
+                }
+
+                int status = framer.pendingStatus;
+                int d1 = framer.pendingData1;
+                int d2 = b;
+                framer.pendingStatus = 0;
+                framer.expectedData = 0;
+                framer.collectedData = 0;
+
+                // Nur Kanal-Nachrichten weiterleiten, die Lauscher nutzt (Note-Off, Note-On, CC)
+                int high = status & 0xF0;
+                if (high == 0x80 || high == 0x90 || high == 0xB0) {
+                    JSObject payload = new JSObject();
+                    payload.put("status", status);
+                    payload.put("data1", d1);
+                    payload.put("data2", d2);
+                    payload.put("deviceId", conn.id);
+                    payload.put("deviceName", conn.name);
+                    payload.put("timestamp", timestamp);
+                    notifyListeners("midiMessage", payload);
+                }
+            }
+        }
+    }
+
+    /** Merkt sich anhand gesendeter CC-122-Bytes, ob Local Control Off aktiv ist. */
+    private void trackLocalControlState(byte[] bytes) {
+        if (bytes == null || bytes.length < 3) return;
+        for (int i = 0; i + 2 < bytes.length; ) {
+            int status = bytes[i] & 0xFF;
+            if ((status & 0x80) == 0) {
+                i++;
+                continue;
+            }
             int high = status & 0xF0;
-            int dataLen = (high == 0xC0 || high == 0xD0) ? 1 : 2;
-            int d1 = 0;
-            int d2 = 0;
-            int collected = 0;
-            boolean resync = false;
-
-            while (collected < dataLen && i < end) {
-                int db = msg[i] & 0xFF;
-                if (db >= 0xF8) {
-                    // Echtzeit-Byte mitten zwischen Status-/Datenbytes ignorieren
-                    i++;
-                    continue;
+            if (high == 0xB0) {
+                int cc = bytes[i + 1] & 0xFF;
+                int val = bytes[i + 2] & 0xFF;
+                if (cc == 122) {
+                    if (val == 0) {
+                        didSendLocalControlOff = true;
+                    } else if (val == 127) {
+                        didSendLocalControlOff = false;
+                    }
                 }
-                if ((db & 0x80) != 0) {
-                    // Unerwartetes Statusbyte -> ab hier neu parsen
-                    resync = true;
-                    break;
-                }
-                if (collected == 0) d1 = db;
-                else d2 = db;
-                collected++;
+                i += 3;
+            } else if (high == 0xC0 || high == 0xD0) {
+                i += 2;
+            } else if (high >= 0x80 && high <= 0xE0) {
+                i += 3;
+            } else {
                 i++;
-            }
-
-            if (resync) continue;
-            if (collected < dataLen) break;
-
-            // Nur Kanal-Nachrichten weiterleiten, die Lauscher nutzt (Note-Off, Note-On, CC)
-            if (high == 0x80 || high == 0x90 || high == 0xB0) {
-                JSObject payload = new JSObject();
-                payload.put("status", status);
-                payload.put("data1", d1);
-                payload.put("data2", d2);
-                payload.put("deviceId", conn.id);
-                payload.put("deviceName", conn.name);
-                payload.put("timestamp", timestamp);
-                notifyListeners("midiMessage", payload);
             }
         }
     }
@@ -586,8 +646,13 @@ public class MidiInputPlugin extends Plugin {
 
     private void closeSingleDevice(String id, boolean restoreLocalControl) {
         OpenMidiConn conn;
+        boolean emptyAfter;
         synchronized (lock) {
             conn = connections.remove(id);
+            emptyAfter = connections.isEmpty();
+        }
+        if (emptyAfter) {
+            didSendLocalControlOff = false;
         }
         if (conn == null) return;
         List<OpenMidiConn> single = new ArrayList<>();
@@ -638,7 +703,8 @@ public class MidiInputPlugin extends Plugin {
                         }
                     }
                 }, "lauscher-midi-close");
-                closer.setDaemon(true);
+                // Kein Daemon-Thread: Android soll den kurzen BLE-Flush beim Schließen nicht vorzeitig abbrechen
+                closer.setDaemon(false);
                 closer.start();
                 return;
             }
@@ -809,7 +875,21 @@ public class MidiInputPlugin extends Plugin {
             bleScanning = true;
             bleScanStopRunnable = stopRunnable;
         }
-        scanner.startScan(Collections.singletonList(filter), settings, callback);
+        try {
+            scanner.startScan(Collections.singletonList(filter), settings, callback);
+        } catch (Exception e) {
+            synchronized (bleLock) {
+                bleScanning = false;
+                activeBleCallback = null;
+                activeBleScanner = null;
+                bleScanStopRunnable = null;
+            }
+            JSObject payload = new JSObject();
+            payload.put("scanning", false);
+            notifyListeners("bleScanState", payload);
+            call.reject("Could not start Bluetooth MIDI scan: " + e.getMessage(), "SCAN_FAILED");
+            return;
+        }
 
         // Suche nach 12 Sekunden automatisch beenden (spart Akku)
         mainHandler.postDelayed(stopRunnable, 12000);

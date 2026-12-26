@@ -89,6 +89,7 @@ function getLevelDisplayForMix(mode, level) {
   }
   if (isChordQualityMode(mode)) {
     const lbl = getChordQualityLevelShortLabels()[level];
+    if (isExerciseEntryLevel(mode, level)) return tf("Einstieg ({lbl})", "Starter level ({lbl})", { lbl });
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
   if (mode === "chord-inversions") {
@@ -99,10 +100,15 @@ function getLevelDisplayForMix(mode, level) {
     const lbl = getChordTypeInversionLevelShortLabels()[level];
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
+  if (isCadenceMode(mode)) {
+    return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: getCadenceLevelTag(level) });
+  }
   if (isCadenceEndingMode(mode)) {
     const lbl = getCadenceEndingLevelShortLabels()[level];
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
+  const rhythmLevelTag = getRhythmLevelTag(mode, level);
+  if (rhythmLevelTag) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: rhythmLevelTag });
   const registeredLevelLabel = typeof getExerciseModeLevelLabel === "function"
     ? getExerciseModeLevelLabel(mode, level)
     : "";
@@ -165,7 +171,7 @@ function formatMixSubtitle(mix) {
   const lvlText = getLevelDisplayForMix(mix.mode, mix.level);
   const notKeyMode = isNotationStaffMode(mix.mode) ? normalizeNotationKeyMode(mix.notationKeyMode) : "none";
   const notKeyText = notKeyMode !== "none" ? ` • ${getLocalizedExerciseNotationKeyLabel(mix.mode, mix.level, notKeyMode, true)}` : "";
-  const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !isNotationMode(mix.mode) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
+  const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !startsExerciseSilently(mix.mode, mix.level) && (!isTabMode(mix.mode) || doesExerciseModeSupportBpm(mix.mode)) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
   return `${modeLabel} • ${lvlText}${notKeyText}${bpmText}`;
 }
 
@@ -186,7 +192,7 @@ function applyModeAndLevelFromConfig(cfg) {
     state.setSolfegeDifficulty(cfg.level || 1);
   } else if (isSingMatchMode(mode)) {
     state.setSingMatchLevel(mode, cfg.level);
-  } else if (isAuralMode(mode) || isPhraseListeningMode(mode) || mode === "jazz-voicings" || mode === "jazz-progressions" || mode === "jazz-phrases" || mode === "voice-listening" || mode === "cadence-dictation") {
+  } else if (isAuralMode(mode) || isTabMode(mode) || isPhraseListeningMode(mode) || mode === "jazz-voicings" || mode === "jazz-progressions" || mode === "jazz-phrases" || mode === "voice-listening" || mode === "cadence-dictation") {
     state.settings[getExerciseModeLevelSettingKey(mode)] = getExerciseModeSpec(mode).levels.includes(Number(cfg.level)) ? Number(cfg.level) : 1;
     state.updateHeaderSubtext();
     state.updateQuickStartLabel();
@@ -407,6 +413,7 @@ function renderHomeQuickMixBar() {
 function markPracticeStarted() {
   if (!state.profile || state.profile.hasPracticed !== false) return;
   state.profile.hasPracticed = true;
+  rememberPracticeProgress();
   saveUserProfile(state.profile);
   state.updateQuickStartLabel();
 }
@@ -506,12 +513,13 @@ function syncHomeFocusHighlights() {
   }
 }
 
-// Einstieg für neue Nutzer: Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
-// mit Stufe 1 des ersten Schwerpunkts statt mit dem App-Standard (Kadenzen). Allround → Intervalle aufwärts,
+// Einstieg für neue Nutzer ohne Lernpfad (mit Pfad: getHomeFirstPathStep in js/learning-paths.js):
+// Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
+// mit der Einstiegsstufe des ersten Schwerpunkts statt mit dem App-Standard (Kadenzen). Allround → Intervalle aufwärts,
 // wie der empfohlene Startpunkt im Onboarding.
 const HOME_FRESH_START_BY_CATEGORY = {
   interval:   s => { s.setMode("interval-melodic"); s.setIntervalDifficulty(1); },
-  chords:     s => { s.setMode("chord-arp-up"); s.setChordDifficulty(1); },
+  chords:     s => { s.setMode("chord-arp-up"); s.setChordDifficulty(CHORD_ENTRY_LEVEL); },
   cadence:    s => { s.setMode("cadence"); s.setDifficulty(1); s.setCadencePos("last"); },
   solfege:    s => { s.setMode("solfege"); s.setSolfegeDifficulty(1); },
   rhythm:     s => s.setRhythmLevel("rhythm-meter", 1, false),
@@ -522,11 +530,11 @@ const HOME_FRESH_START_BY_CATEGORY = {
 
 function applyHomeFreshStartSuggestion() {
   const profile = state?.profile;
-  if (!profile || profile.hasPracticed !== false || state.exam?.active) return;
-  // Vor der ersten Übung lässt sich eine Übung nur im Onboarding bewusst wählen („Empfohlener Startpunkt“).
-  // Der App-Standard „cadence“ wird beim Start automatisch als Übungsstand gemerkt und zählt nicht als Wahl.
+  if (!profile || state.exam?.active) return;
+  // Gemerkt wird eine Übung erst, wenn sie geöffnet, in den Kategorien eingestellt oder im Onboarding als
+  // „Empfohlener Startpunkt“ gewählt wurde. Ältere Versionen merkten sich schon beim Start den App-Standard „cadence“.
   const savedMode = profile.practice?.mode;
-  if (savedMode && savedMode !== "cadence") return;
+  if (savedMode && (savedMode !== "cadence" || profile.hasPracticed !== false)) return;
   const explorerHidden = (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled())
     ? EXPLORER_MODE_POLICY.hiddenCategories
     : [];
@@ -538,16 +546,10 @@ function applyHomeFreshStartSuggestion() {
 function renderHomeProfileGreeting() {
   applyHomeFreshStartSuggestion();
   state.updateQuickStartLabel();
-  rotateMascotSlot("heroMascotSvg", "idle", {
-    slot: "hero",
-    keepIfSameMood: state.currentView !== "home",
-    forceRotate: state.currentView === "home"
-  });
-
-  refreshCurrentQuoteLocalization();
   renderHomeQuickMixBar();
   syncHomeFocusHighlights();
   if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
+  renderPracticeStatsNotice();
   if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
   if (typeof renderHomeLearningPathRow === "function") renderHomeLearningPathRow();
 }
@@ -564,6 +566,9 @@ function syncBreakReminderControls() {
   }
   if (typeof syncStageStickerControls === "function") {
     syncStageStickerControls();
+  }
+  if (typeof syncTransparencyControls === "function") {
+    syncTransparencyControls();
   }
   if (typeof syncTempoDisplaySettingsUI === "function") {
     syncTempoDisplaySettingsUI();
@@ -1187,6 +1192,78 @@ function renderProfileSingleDropdown({
   restoreProfileDropdownFocus(containerEl, key, focusSnapshot);
 }
 
+// ---------- Auswahlfelder außerhalb des Kontos (Griffbrett, Prüfungen, Farbdesigner) ----------
+// Gleiche Liste wie im Konto, aber schwebend über dem Inhalt (.field-dropdown-host). Schlüssel beginnen mit "field-".
+const _fieldDropdowns = new Map(); // Schlüssel → letzte Angaben, damit sich jedes Feld selbst neu zeichnen kann
+
+/** options: [{ key, label, hint? }]; onSelect läuft nur, wenn sich die Auswahl ändert. */
+function renderFieldDropdown(config) {
+  const { containerEl, key, onSelect } = config;
+  if (!containerEl) return;
+  _fieldDropdowns.set(key, config);
+  renderProfileSingleDropdown({
+    ...config,
+    onToggle: renderFieldDropdowns,
+    onSelect: (nextKey) => {
+      const changed = String(nextKey) !== String(config.selectedKey);
+      renderFieldDropdown({ ...config, selectedKey: nextKey });
+      if (changed) onSelect?.(nextKey);
+    }
+  });
+  if (_openProfileDropdownKey === key) placeFieldDropdownMenu(containerEl);
+}
+
+function renderFieldDropdowns() {
+  _fieldDropdowns.forEach((config, key) => {
+    if (config.containerEl.isConnected === false) _fieldDropdowns.delete(key);
+    else renderFieldDropdown(config);
+  });
+}
+
+function isFieldDropdownKey(key) {
+  return String(key || "").startsWith("field-");
+}
+
+/** true = es war eine Liste offen */
+function closeFieldDropdown() {
+  if (!isFieldDropdownKey(_openProfileDropdownKey)) return false;
+  _openProfileDropdownKey = null;
+  renderFieldDropdowns();
+  return true;
+}
+
+// Sichtbarer Bereich für die Liste: Bildschirm, begrenzt durch Eltern, die abschneiden oder scrollen
+function getFieldDropdownBounds(host) {
+  const bounds = { top: 0, left: 0, right: window.innerWidth, bottom: window.innerHeight };
+  for (let el = host.parentElement; el && el !== document.body; el = el.parentElement) {
+    if (!/auto|scroll|hidden|clip/.test(getComputedStyle(el).overflowY)) continue;
+    const rect = el.getBoundingClientRect();
+    bounds.top = Math.max(bounds.top, rect.top);
+    bounds.left = Math.max(bounds.left, rect.left);
+    bounds.right = Math.min(bounds.right, rect.right);
+    bounds.bottom = Math.min(bounds.bottom, rect.bottom);
+  }
+  return bounds;
+}
+
+// Die Liste klappt nach unten auf, bei zu wenig Platz nach oben, und scrollt innen statt über den Rand zu ragen
+function placeFieldDropdownMenu(host) {
+  const menu = host.querySelector(".multi-dropdown-menu");
+  const trigger = host.querySelector(".multi-dropdown-trigger");
+  if (!menu?.getBoundingClientRect || !trigger?.getBoundingClientRect || typeof getComputedStyle !== "function") return;
+  const gap = 14; // Abstand zum Feld und Luft zum Rand
+  const bounds = getFieldDropdownBounds(host);
+  const field = trigger.getBoundingClientRect();
+  const below = bounds.bottom - field.bottom - gap;
+  const above = field.top - bounds.top - gap;
+  const wanted = Math.min(menu.scrollHeight + 2, 320);
+  const opensUp = below < wanted && above > below;
+  menu.classList.toggle("is-up", opensUp);
+  menu.style.maxHeight = `${Math.round(Math.max(132, Math.min(320, opensUp ? above : below)))}px`;
+  const rect = menu.getBoundingClientRect();
+  menu.classList.toggle("is-end", rect.left < bounds.left || rect.right > bounds.right);
+}
+
 function renderSettingsLanguageDropdown(lang = state?.settings?.language || "de") {
   const host = document.getElementById("settingsLanguageDropdown");
   const active = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(lang) : "de";
@@ -1496,6 +1573,8 @@ function bindProfileDropdownOutsideCloser() {
         if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
       } else if (prevKey === "category-progress-reset") {
         if (typeof renderCategoryProgressResetDropdown === "function") renderCategoryProgressResetDropdown();
+      } else if (isFieldDropdownKey(prevKey)) {
+        renderFieldDropdowns();
       } else {
         renderProfileAccountView();
       }
@@ -1734,6 +1813,7 @@ function handleAccountSheetHidden() {
   if (state.customThemeEditor?.open) {
     closeCustomThemeEditor(true);
   }
+  closeFieldDropdown();
   const openKey = String(_openProfileDropdownKey || "");
   if (openKey && (PROFILE_EDIT_DROPDOWN_KEYS.has(openKey) || openKey.startsWith("mix-"))) {
     _openProfileDropdownKey = null;
@@ -1966,6 +2046,7 @@ function renderProfileAccountView(options = {}) {
   if (typeof renderSpaceOverviewCard === "function") renderSpaceOverviewCard();
   if (typeof renderSpaceLearningPathSection === "function") renderSpaceLearningPathSection();
   if (typeof syncProgressHintsSettingsUI === "function") syncProgressHintsSettingsUI();
+  renderPracticeStatsSettings();
   if (typeof syncCategoryDetailsUI === "function") syncCategoryDetailsUI();
   renderProfileMixes();
   renderMixCreatorDropdowns();
@@ -2115,7 +2196,7 @@ function renderCustomThemeMiniPreview() {
   const ed = state.customThemeEditor;
   const built = buildDerivedCustomThemeVars(ed.colors);
   const v = built.cssVars;
-  const previewName = (ed.name || "").trim() || tr("Vorschau", "Preview", { fr: "Aperçu", it: "Anteprima", tr: "Önizleme", ar: "معاينة" });
+  const previewName = (ed.name || "").trim() || tr("Vorschau", "Preview", { fr: "Aperçu", it: "Anteprima", no: "Forhåndsvisning", tr: "Önizleme", ar: "معاينة" });
 
   wrap.style.backgroundColor = v["--bg-base"];
   wrap.style.borderColor = v["--border-strong"];
@@ -2124,7 +2205,7 @@ function renderCustomThemeMiniPreview() {
     <div class="theme-mini-card" style="background:${escapeHtml(v["--surface-white"])};border:1px solid ${escapeHtml(v["--border-soft"])};">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
         <strong style="font-size:0.8rem;color:${escapeHtml(v["--raccoon-dark"])};">${escapeHtml(previewName)}</strong>
-        <span style="font-size:0.68rem;color:${escapeHtml(v["--raccoon-mid"])};">${tr("Live-Vorschau", "Live Preview", { fr: "Aperçu en direct", it: "Anteprima dal vivo", tr: "Canlı önizleme", ar: "معاينة مباشرة" })}</span>
+        <span style="font-size:0.68rem;color:${escapeHtml(v["--raccoon-mid"])};">${tr("Live-Vorschau", "Live Preview", { fr: "Aperçu en direct", it: "Anteprima dal vivo", no: "Forhåndsvisning i sanntid", tr: "Canlı önizleme", ar: "معاينة مباشرة" })}</span>
       </div>
       <div class="theme-mini-badges">
         <span class="theme-mini-pill" style="background:${escapeHtml(v["--sage"])};color:${escapeHtml(v["--sage-strong"])};">${tr("Tonika / Salbei", "Tonic / Sage")}</span>
@@ -2159,31 +2240,31 @@ function renderCustomThemeContrastReport(report) {
   const minRatio = typeof CUSTOM_THEME_MIN_TEXT_CONTRAST === "number" ? CUSTOM_THEME_MIN_TEXT_CONTRAST : 4.5;
   const stateText = {
     ok: tr("gut lesbar", "easy to read", {
-      fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", pl: "dobrze czytelny",
-      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة"
+      fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", nl: "goed leesbaar", no: "godt lesbar", pl: "dobrze czytelny",
+      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة", sv: "lätt att läsa", el: "ευανάγνωστο"
     }),
     adjusted: tr("angepasst", "adjusted", {
-      fr: "ajusté", es: "ajustado", it: "regolato", pl: "dopasowany",
-      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل"
+      fr: "ajusté", es: "ajustado", it: "regolato", nl: "aangepast", no: "tilpasset", pl: "dopasowany",
+      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل", sv: "anpassad", el: "προσαρμοσμένο"
     }),
     low: tr("schwer lesbar", "hard to read", {
-      fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", pl: "słabo czytelny",
-      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة"
+      fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", nl: "moeilijk leesbaar", no: "vanskelig å lese", pl: "słabo czytelny",
+      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة", sv: "svår att läsa", el: "δυσανάγνωστο"
     })
   };
   const rows = [
     {
       label: tr("Haupttext", "Main text", {
-        fr: "Texte principal", es: "Texto principal", it: "Testo principale", pl: "Tekst główny",
-        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي"
+        fr: "Texte principal", es: "Texto principal", it: "Testo principale", nl: "Hoofdtekst", no: "Hovedtekst", pl: "Tekst główny",
+        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي", sv: "Huvudtext", el: "Κύριο κείμενο"
       }),
       part: report.mainText
     },
     { label: tr("Nebentext", "Secondary text"), part: report.secondaryText },
     {
       label: tr("Statustexte", "Status text", {
-        fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", pl: "Teksty statusu",
-        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة"
+        fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", nl: "Statusteksten", no: "Statustekster", pl: "Teksty statusu",
+        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة", sv: "Statustexter", el: "Κείμενα κατάστασης"
       }),
       part: report.statusText
     }
@@ -2202,12 +2283,15 @@ function renderCustomThemeContrastReport(report) {
       {
         fr: "Le texte principal se distingue à peine du fond – choisis une couleur plus foncée ou plus claire.",
         es: "El texto principal apenas se distingue del fondo: elige un color más oscuro o más claro.",
-        it: "Il testo principale si distingue appena dallo sfondo: scegli un colore più scuro o più chiaro.",
+        it: "Il testo principale si distingue appena dallo sfondo: scegli un colore più scuro o più chiaro.", nl: "De hoofdtekst steekt nauwelijks af tegen de achtergrond – kies een donkerdere of lichtere kleur.",
+        no: "Hovedteksten skiller seg knapt fra bakgrunnen – velg en mørkere eller lysere farge.",
         pl: "Tekst główny ledwo odróżnia się od tła – wybierz ciemniejszy lub jaśniejszy kolor.",
         tr: "Ana metin arka plandan zor ayırt ediliyor – daha koyu veya daha açık bir renk seç.",
         uk: "Основний текст ледве вирізняється на тлі – обери темніший або світліший колір.",
         ur: "مرکزی متن پس منظر سے مشکل سے الگ دکھائی دیتا ہے – گہرا یا ہلکا رنگ چنیں۔",
-        ar: "النص الرئيسي بالكاد يظهر على الخلفية – اختر لونًا أغمق أو أفتح."
+        ar: "النص الرئيسي بالكاد يظهر على الخلفية – اختر لونًا أغمق أو أفتح.",
+        sv: "Huvudtexten syns knappt mot bakgrunden – välj en mörkare eller ljusare färg.",
+        el: "Το κύριο κείμενο μόλις ξεχωρίζει από το φόντο. Διάλεξε πιο σκούρο ή πιο ανοιχτό χρώμα."
       }
     ));
   }
@@ -2218,18 +2302,21 @@ function renderCustomThemeContrastReport(report) {
       {
         fr: "Lauscher ajuste automatiquement les couleurs de texte trop peu contrastées pour qu’elles restent lisibles. Les surfaces gardent ta couleur.",
         es: "Lauscher ajusta automáticamente los colores de texto con poco contraste para que sigan siendo legibles. Las superficies conservan tu color.",
-        it: "Lauscher regola automaticamente i colori del testo con poco contrasto, così resta leggibile. Le superfici mantengono il tuo colore.",
+        it: "Lauscher regola automaticamente i colori del testo con poco contrasto, così resta leggibile. Le superfici mantengono il tuo colore.", nl: "Tekstkleuren met te weinig contrast past Lauscher automatisch aan, zodat teksten leesbaar blijven. Vlakken behouden jouw kleur.",
+        no: "Lauscher tilpasser automatisk tekstfarger med for lav kontrast slik at teksten forblir lesbar. Flatene beholder fargen din.",
         pl: "Lauscher automatycznie dopasowuje kolory tekstu o zbyt małym kontraście, aby pozostał czytelny. Powierzchnie zachowują twój kolor.",
         tr: "Lauscher, kontrastı düşük metin renklerini okunur kalsın diye otomatik olarak ayarlar. Yüzeyler senin rengini korur.",
         uk: "Lauscher автоматично коригує кольори тексту із замалим контрастом, щоб текст залишався читабельним. Поверхні зберігають твій колір.",
         ur: "Lauscher کم کنٹراسٹ والے متن کے رنگ خود بخود درست کرتا ہے تاکہ متن پڑھنے کے قابل رہے۔ سطحیں تمہارا رنگ برقرار رکھتی ہیں۔",
-        ar: "يضبط Lauscher تلقائيًا ألوان النص ذات التباين المنخفض لتبقى مقروءة. تحتفظ الأسطح بلونك."
+        ar: "يضبط Lauscher تلقائيًا ألوان النص ذات التباين المنخفض لتبقى مقروءة. تحتفظ الأسطح بلونك.",
+        sv: "Lauscher justerar automatiskt textfärger med för låg kontrast så att texten går att läsa. Ytorna behåller din färg.",
+        el: "Ο Lauscher προσαρμόζει αυτόματα τα χρώματα κειμένου με μικρή αντίθεση, ώστε να διαβάζονται. Οι επιφάνειες κρατούν το χρώμα σου."
       }
     ));
   }
   const heading = tr("Lesbarkeit", "Readability", {
-    fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", pl: "Czytelność",
-    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة"
+    fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", nl: "Leesbaarheid", no: "Lesbarhet", pl: "Czytelność",
+    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة", sv: "Läsbarhet", el: "Αναγνωσιμότητα"
   });
   wrap.innerHTML = `
     <div class="theme-contrast-head">${escapeHtml(heading)}</div>
@@ -2437,6 +2524,43 @@ function selectCustomThemeEditorSlot(slotIndex) {
   ed.pickerHsv = rgbToHsv(activeRgba);
 }
 
+const CUSTOM_THEME_TEMPLATE_SPECS = [
+  { key: "waldlichtung-light",    i18nKey: "space.tplForestLight",  fallback: "Folk • Hell" },
+  { key: "waldlichtung-dark",     i18nKey: "space.tplForestDark",   fallback: "Folk • Dunkel" },
+  { key: "morgentau-light",       i18nKey: "space.tplCoastLight",   fallback: "Klassik • Hell" },
+  { key: "morgentau-dark",        i18nKey: "space.tplCoastDark",    fallback: "Klassik • Dunkel" },
+  { key: "abenddaemmerung-light", i18nKey: "space.tplDuskLight",    fallback: "Jazz • Hell" },
+  { key: "abenddaemmerung-dark",  i18nKey: "space.tplDuskDark",     fallback: "Jazz • Dunkel" },
+  { key: "ambient-light",         i18nKey: "space.tplAmbientLight", fallback: "Ambient • Hell" },
+  { key: "ambient-dark",          i18nKey: "space.tplAmbientDark",  fallback: "Ambient • Dunkel" },
+  { key: "metal-dark",            i18nKey: "space.tplMetal",        fallback: "Metal • Dunkel" }
+];
+let _customThemeTemplateKey = CUSTOM_THEME_TEMPLATE_SPECS[0].key;
+
+// Die Metal-Vorlage gibt es im Entdecker-Modus nicht
+function getCustomThemeTemplateOptions() {
+  const explorer = typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled();
+  return CUSTOM_THEME_TEMPLATE_SPECS
+    .filter(spec => !explorer || spec.key !== "metal-dark")
+    .map(spec => ({ key: spec.key, label: getStaticI18nText(spec.i18nKey) || spec.fallback }));
+}
+
+function getSelectedCustomThemeTemplateKey() {
+  const options = getCustomThemeTemplateOptions();
+  return options.some(opt => opt.key === _customThemeTemplateKey) ? _customThemeTemplateKey : options[0].key;
+}
+
+function renderCustomThemeTemplateDropdown() {
+  renderFieldDropdown({
+    containerEl: document.getElementById("customThemeTemplateDropdown"),
+    key: "field-theme-template",
+    ariaLabelledBy: "customThemeTemplateLabel",
+    options: getCustomThemeTemplateOptions(),
+    selectedKey: getSelectedCustomThemeTemplateKey(),
+    onSelect: (nextKey) => { _customThemeTemplateKey = nextKey; }
+  });
+}
+
 function renderCustomThemeEditor() {
   const edEl = document.getElementById("customThemeEditor");
   if (!edEl) return;
@@ -2509,6 +2633,7 @@ function renderCustomThemeEditor() {
     });
   }
 
+  renderCustomThemeTemplateDropdown();
   syncActiveRoleDrawer();
   syncColorPickerUI();
   if (ed.livePreview) {
@@ -2842,6 +2967,8 @@ function applyImportedDisplayPrefs(display) {
 }
 
 // ---------- Profil-Sicherung (Export) ----------
+// iOS-App: „Profil sichern“ (und beschädigte Profilkopien) öffnen direkt das System-Teilen-Menü
+// (z. B. „In Dateien sichern“), ohne in den privaten App-Ordner (DOCUMENTS) zu schreiben.
 // Android-App & mobile Browser mit Web Share: Auswahl zwischen lokalem Speichern
 // (Android: Dokumente/Lauscher/…, Browser: Download) und System-Teilen-Menü.
 // Desktop: direkter lokaler Download mit In-App-Bestätigung.
@@ -2850,6 +2977,13 @@ function getCapacitorNativePlugin(name) {
   const cap = window.Capacitor;
   if (!cap || typeof cap.isNativePlatform !== "function" || !cap.isNativePlatform()) return null;
   return cap.Plugins?.[name] || null;
+}
+
+function isNativeIOSProfileApp() {
+  if (typeof window === "undefined") return false;
+  const cap = window.Capacitor;
+  if (!cap || typeof cap.isNativePlatform !== "function" || !cap.isNativePlatform()) return false;
+  return typeof cap.getPlatform === "function" && cap.getPlatform() === "ios";
 }
 
 // ---------- Speicher-Persistenz (Safari/iOS) ----------
@@ -2888,6 +3022,24 @@ function getProfileBackupFileName(prefix = "") {
   const d = new Date();
   const pad = n => String(n).padStart(2, "0");
   return `lauscher-profil-${prefix}${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+}
+
+// Beim Teilen liegt die Sicherung als Datei im App-Cache. Die Ziel-App (Mail, Messenger, Cloud) liest sie
+// teils erst nach dem Schließen des Teilen-Menüs, deshalb wird sie nicht sofort, sondern beim nächsten
+// Start bzw. Zurückkehren nach dieser Frist gelöscht. Der App-Reset löscht sofort (all: true).
+const SHARED_BACKUP_KEEP_MS = 60 * 60 * 1000;
+
+async function cleanupSharedProfileBackups({ all = false } = {}) {
+  const fs = getCapacitorNativePlugin("Filesystem");
+  if (typeof fs?.readdir !== "function" || typeof fs.deleteFile !== "function") return;
+  try {
+    const { files } = await fs.readdir({ path: "", directory: "CACHE" });
+    for (const file of files || []) {
+      if (!/^lauscher-profil-.*\.json$/.test(file?.name || "")) continue;
+      if (!all && Date.now() - Number(file.mtime) < SHARED_BACKUP_KEEP_MS) continue;
+      await fs.deleteFile({ path: file.name, directory: "CACHE" }).catch(() => {});
+    }
+  } catch (_) {}
 }
 
 function isShareCancelError(err) {
@@ -2968,6 +3120,9 @@ function saveProfileBackupLocally() {
 }
 
 async function saveProfileBackupLocallyNow(json = buildVerifiedProfileBackupJSON(), fileName = getProfileBackupFileName()) {
+  if (isNativeIOSProfileApp()) {
+    return shareProfileBackupNow(json, fileName);
+  }
   hideProfileExportChooser();
   const failMsg = tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again.");
   if (!json) {
@@ -3033,7 +3188,7 @@ async function saveProfileBackupLocallyNow(json = buildVerifiedProfileBackupJSON
       }
     } catch (err) {
       if (isShareCancelError(err)) {
-        setSpaceBackupStatus(tr("Sicherung abgebrochen – es wurde nichts gespeichert.", "Backup cancelled – nothing was saved."), true, { toast: false });
+        setSpaceBackupStatus(tr("Sicherung abgebrochen – es wurde nichts gespeichert.", "Backup canceled – nothing was saved."), true, { toast: false });
         return;
       }
     }
@@ -3052,22 +3207,20 @@ async function saveProfileBackupLocallyNow(json = buildVerifiedProfileBackupJSON
 }
 
 function shareProfileBackup() {
-  return runProfileBackupOnce(shareProfileBackupNow);
+  return runProfileBackupOnce(() => shareProfileBackupNow());
 }
 
-async function shareProfileBackupNow() {
+async function shareProfileBackupNow(json = buildVerifiedProfileBackupJSON(), fileName = getProfileBackupFileName()) {
   hideProfileExportChooser();
-  const json = buildVerifiedProfileBackupJSON();
+  const failMsg = tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again.");
   if (!json) {
-    setSpaceBackupStatus(tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again."), true);
+    setSpaceBackupStatus(failMsg, true);
     return;
   }
-  const fileName = getProfileBackupFileName();
   const shareTitle = tr("Lauscher-Profil sichern", "Back up Lauscher profile");
   const sharedMsg = `✓ ${tf("Profil-Sicherung geteilt ({file})", "Profile backup shared ({file})", { file: fileName })}`;
   const sharedToast = `✓ ${tr("Profil-Sicherung geteilt", "Profile backup shared")}`;
-  const cancelMsg = tr("Sicherung abgebrochen – es wurde nichts gespeichert.", "Backup cancelled – nothing was saved.");
-  const failMsg = tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again.");
+  const cancelMsg = tr("Sicherung abgebrochen – es wurde nichts gespeichert.", "Backup canceled – nothing was saved.");
 
   const fsPlugin = getCapacitorNativePlugin("Filesystem");
   const sharePlugin = getCapacitorNativePlugin("Share");
@@ -3083,6 +3236,11 @@ async function shareProfileBackupNow() {
         setSpaceBackupStatus(failMsg, true);
       }
     }
+    return;
+  }
+
+  if (isNativeIOSProfileApp()) {
+    setSpaceBackupStatus(failMsg, true);
     return;
   }
 
@@ -3103,10 +3261,15 @@ async function shareProfileBackupNow() {
   }
 
   // Teilen nicht möglich: lokal speichern (läuft noch im selben Doppeltipp-Schutz)
-  await saveProfileBackupLocallyNow();
+  await saveProfileBackupLocallyNow(json, fileName);
 }
 
 async function exportUserProfileBackup() {
+  if (isNativeIOSProfileApp()) {
+    hideProfileExportChooser();
+    await shareProfileBackup();
+    return;
+  }
   if (canShareProfileBackup()) {
     const chooser = document.getElementById("spaceBackupExportChooser");
     const btn = document.getElementById("exportProfileBtn");
@@ -3266,6 +3429,9 @@ function commitProfileImport(prepared) {
   };
 
   const next = prepared.profile;
+  // Die Übungsstatistik einer Sicherung kommt nur mit, wenn sie hier eingeschaltet ist oder ausdrücklich gewählt wurde.
+  // An der Entscheidung dieses Geräts ändert ein Import nie etwas
+  if (!isPracticeStatsEnabled() && !prepared.includeStats) stripPracticeStats(next);
   let hasPractice = false;
   try {
     if (typeof localStorage === "undefined") {
@@ -3308,6 +3474,9 @@ function commitProfileImport(prepared) {
 
     for (const [key, serialized] of writes) {
       localStorage.setItem(key, serialized);
+    }
+    if (typeof notePersistedProfileRaw === "function") {
+      notePersistedProfileRaw(writes[0][1]);
     }
     // Ein beschädigter alter Stand ist damit bewusst ersetzt, es steht keine Kopie mehr aus
     _profileRescuePending = false;
@@ -3448,6 +3617,9 @@ function openProfileImportConfirm(prepared) {
   setText("profileImportExams", String(meta.examCount || 0));
   setText("profileImportMilestones", String(meta.milestoneCount || 0));
   document.getElementById("profileImportNewerHint")?.classList.toggle("hidden", !meta.isNewer);
+  document.getElementById("profileImportStatsRow")?.classList
+    .toggle("hidden", isPracticeStatsEnabled() || !hasStoredPracticeStats(prepared.profile));
+  document.getElementById("profileImportStatsSwitch")?.setAttribute("aria-checked", "false");
   // Im Willkommens-Assistenten gibt es noch kein Profil zum Ersetzen: passender Text & Knopf
   const fromWelcome = typeof isWelcomeOnboardingOpen === "function" && isWelcomeOnboardingOpen();
   backdrop.classList.toggle("is-welcome", fromWelcome);
@@ -3470,6 +3642,7 @@ function confirmPendingProfileImport() {
   }
   // Doppeltipp: der zweite Tipp findet nichts mehr vor
   if (!prepared) return;
+  prepared.includeStats = document.getElementById("profileImportStatsSwitch")?.getAttribute("aria-checked") === "true";
   finishProfileImport(prepared);
 }
 
@@ -3575,7 +3748,7 @@ function deleteProfileRescueCopy() {
   if (!copy) return;
   clearProfileRescueCopy();
   // Übernommenen Stand gleich speichern, sonst fiele das beschädigte Profil beim nächsten Start erneut auf
-  saveUserProfile(state.profile);
+  saveUserProfile(state.profile, { forceOverwrite: true });
   renderProfileRescueHint();
   showUndoToast(tr("Kopie gelöscht.", "Copy deleted."), () => {
     try { localStorage.setItem(PROFILE_RESCUE_STORAGE_KEY, copy); } catch (_err) {}
@@ -3622,12 +3795,15 @@ function getProfileResetConfirmLabel(secondsLeft = 0) {
   const base = tr("Endgültig zurücksetzen", "Permanently reset", {
     fr: "Réinitialiser définitivement",
     es: "Restablecer definitivamente",
-    it: "Reimposta definitivamente",
+    it: "Reimposta definitivamente", nl: "Definitief resetten",
+    no: "Tilbakestill permanent",
     pl: "Zresetuj na stałe",
     tr: "Kalıcı olarak sıfırla",
     uk: "Остаточно скинути",
     ur: "مستقل طور پر ری سیٹ کریں",
-    ar: "إعادة التعيين نهائياً"
+    ar: "إعادة التعيين نهائياً",
+    sv: "Återställ permanent",
+    el: "Οριστική επαναφορά"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3640,7 +3816,7 @@ function armProfileResetConfirm() {
 
   const btn = document.getElementById("resetProfileBtn");
   const label = document.getElementById("resetProfileBtnLabel");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση" });
   if (label) label.textContent = cancelLabel;
   btn?.classList.add("is-cancel-mode");
 
@@ -3652,14 +3828,17 @@ function armProfileResetConfirm() {
       "Profil wirklich zurücksetzen? Name, Übungsstand, Prüfungsverlauf, Meilensteine und eigene Themes gehen verloren – das lässt sich nicht rückgängig machen. Tipp: Sichere vorher dein Profil oben über „Profil sichern“.",
       "Really reset your profile? Name, practice progress, exam history, milestones and custom themes will be lost – this cannot be undone. Tip: back up your profile first using “Back Up Profile” above.",
       {
-        fr: "Vraiment réinitialiser le profil ? Nom, progression, examens, étapes et thèmes personnalisés seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil ci-dessus.",
-        es: "¿De verdad quieres restablecer tu perfil? Se perderán el nombre, el progreso, los exámenes, los hitos y los temas propios, y no se puede deshacer. Consejo: guarda antes tu perfil arriba.",
-        it: "Vuoi davvero ripristinare il profilo? Nome, progressi, esami, traguardi e temi personalizzati andranno persi: non si può annullare. Consiglio: salva prima il profilo qui sopra.",
-        pl: "Na pewno wyczyścić profil? Imię, postępy, egzaminy, kamienie milowe i własne motywy zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil powyżej.",
-        tr: "Profili gerçekten sıfırlamak istiyor musun? İsim, alıştırma durumu, sınav geçmişi, kilometre taşları ve özel temalar kaybolacak – geri alınamaz. İpucu: Önce yukarıdan profilini yedekle.",
+        fr: "Vraiment réinitialiser le profil ? Nom, progression, examens, jalons et thèmes personnalisés seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil ci-dessus.",
+        es: "¿De verdad quieres restablecer tu perfil? Se perderán el nombre, el progreso, los exámenes, los logros y los temas propios, y no se puede deshacer. Consejo: guarda antes tu perfil arriba.",
+        it: "Vuoi davvero ripristinare il profilo? Nome, progressi, esami, traguardi e temi personalizzati andranno persi: non si può annullare. Consiglio: salva prima il profilo qui sopra.", nl: "Profiel echt resetten? Naam, voortgang, examens, mijlpalen en eigen thema’s gaan verloren – dit kan niet ongedaan worden gemaakt. Tip: sla hierboven eerst je profiel op.",
+        no: "Vil du virkelig tilbakestille profilen? Navn, fremgang, prøver, milepæler og egne temaer går tapt – dette kan ikke angres. Tips: Lagre profilen din ovenfor først.",
+        pl: "Na pewno wyczyścić profil? Imię, postępy, egzaminy, osiągnięcia i własne motywy zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil powyżej.",
+        tr: "Profili gerçekten sıfırlamak istiyor musun? İsim, alıştırma durumu, sınav geçmişi, dönüm noktaları ve özel temalar kaybolacak – geri alınamaz. İpucu: Önce yukarıdan profilini yedekle.",
         uk: "Справді скинути профіль? Ім’я, прогрес, історію іспитів, досягнення та власні теми буде втрачено – це не можна скасувати. Порада: спершу збережи профіль вище.",
         ur: "کیا واقعی پروفائل ری سیٹ کرنا ہے؟ نام، مشق کی پیش رفت، امتحانات، سنگ میل اور ذاتی تھیمز ختم ہو جائیں گے – یہ واپس نہیں ہو سکتا۔ مشورہ: پہلے اوپر پروفائل محفوظ کریں۔",
-        ar: "هل تريد حقاً إعادة ضبط الملف الشخصي؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى."
+        ar: "هل تريد حقاً إعادة ضبط الملف الشخصي؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى.",
+        sv: "Vill du verkligen återställa profilen? Namn, framsteg, provhistorik, milstolpar och egna teman försvinner – det går inte att ångra. Tips: spara först profilen med ”Säkerhetskopiera profil” ovan.",
+        el: "Θέλεις σίγουρα να επαναφέρεις το προφίλ; Όνομα, πρόοδος, ιστορικό εξετάσεων, ορόσημα και δικά σου θέματα θα χαθούν, και αυτό δεν αναιρείται. Συμβουλή: κράτα πρώτα αντίγραφο με το «Αντίγραφο προφίλ» πιο πάνω."
       }
     );
   }
@@ -3698,6 +3877,7 @@ function disarmProfileResetConfirm() {
 
 function resetUserProfile() {
   if (isHearingComparisonActive()) setModalVisibility(null);
+  state.heroQuoteContext = null;
   state.profile = createDefaultProfile();
   if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
   // Schwächen-Gewichte sind mit dem neuen Profil leer; das Sitzungs-Gedächtnis ebenfalls leeren
@@ -3713,7 +3893,9 @@ function resetUserProfile() {
     if (!state.profile.intervalNotationManual) state.profile.intervalNotation = "intl";
   }
   clearProfileRescueCopy();
-  saveUserProfile(state.profile);
+  const hadStatsOn = isPracticeStatsEnabled();
+  storePracticeStatsChoice(false);
+  saveUserProfile(state.profile, { forceOverwrite: true });
   if (state.customThemeEditor) state.customThemeEditor.open = false;
   if (CUSTOM_THEME_SLOT_IDS.includes(state.settings.theme)) {
     state.settings.theme = "waldlichtung";
@@ -3736,7 +3918,9 @@ function resetUserProfile() {
   disarmProfileResetConfirm();
   disarmAppResetConfirm();
   setSettingsAppResetStatus("");
-  setSpaceBackupStatus(tr("Lokales Profil auf Standardwerte zurückgesetzt.", "Local profile reset to defaults."));
+  setSpaceBackupStatus(hadStatsOn
+    ? tr("Lokales Profil auf Standardwerte zurückgesetzt. Die Übungsstatistik ist jetzt ausgeschaltet.", "Local profile reset to defaults. Practice statistics are now turned off.")
+    : tr("Lokales Profil auf Standardwerte zurückgesetzt.", "Local profile reset to defaults."));
 }
 
 // App-Reset: zweistufig. Der eigentliche Lösch-Knopf liegt unterhalb (andere Stelle)
@@ -3754,12 +3938,15 @@ function getAppResetConfirmLabel(secondsLeft = 0) {
   const base = tr("Endgültig alles löschen", "Permanently delete everything", {
     fr: "Tout effacer définitivement",
     es: "Borrar todo definitivamente",
-    it: "Elimina tutto definitivamente",
+    it: "Elimina tutto definitivamente", nl: "Alles definitief wissen",
+    no: "Slett alt permanent",
     pl: "Usuń wszystko na stałe",
     tr: "Her şeyi kalıcı olarak sil",
     uk: "Остаточно видалити все",
     ur: "سب کچھ مستقل طور پر حذف کریں",
-    ar: "حذف كل شيء نهائياً"
+    ar: "حذف كل شيء نهائياً",
+    sv: "Radera allt permanent",
+    el: "Οριστική διαγραφή όλων"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3773,7 +3960,7 @@ function armAppResetConfirm() {
   const btn = document.getElementById("appResetBtn");
   const titleEl = document.getElementById("appResetBtnTitle");
   const subEl = document.getElementById("appResetBtnSub");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση" });
   if (titleEl) {
     titleEl.textContent = cancelLabel;
     subEl?.classList.add("hidden");
@@ -3791,12 +3978,15 @@ function armAppResetConfirm() {
       {
         fr: "Vraiment tout effacer ? Réglages, thèmes et profil seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil dans Compte → Sauvegarde.",
         es: "¿De verdad quieres borrarlo todo? Se perderán los ajustes, los temas y el perfil, y no se puede deshacer. Consejo: guarda antes tu perfil en Cuenta → Copia de seguridad.",
-        it: "Vuoi davvero eliminare tutto? Impostazioni, temi e profilo andranno persi: l’operazione non si può annullare. Consiglio: salva prima il tuo profilo in Account → Backup.",
+        it: "Vuoi davvero eliminare tutto? Impostazioni, temi e profilo andranno persi: l’operazione non si può annullare. Consiglio: salva prima il tuo profilo in Account → Backup.", nl: "Echt alles wissen? Instellingen, thema's en profiel gaan verloren – dit kun je niet ongedaan maken. Tip: maak eerst een back-up van je profiel via Account → Back-up.",
+        no: "Vil du virkelig slette alt? Innstillinger, temaer og profil går tapt – dette kan ikke angres. Tips: Ta sikkerhetskopi av profilen din under Konto → Sikkerhetskopi først.",
         pl: "Na pewno usunąć wszystko? Ustawienia, motywy i profil zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil w Konto → Kopia zapasowa.",
         tr: "Her şeyi gerçekten silmek istiyor musun? Ayarlar, temalar ve profilin kaybolacak – bu işlem geri alınamaz. İpucu: Önce Hesap → Yedekleme altından profilini yedekle.",
         uk: "Справді видалити все? Налаштування, теми й профіль буде втрачено – це не можна скасувати. Порада: спершу збережи профіль у Профіль → Резервна копія.",
-        ur: "کیا واقعی سب کچھ حذف کرنا ہے؟ سیٹنگز، تھیمز اور پروفائل ختم ہو جائیں گے – اسے واپس نہیں کیا جا سکتا۔ مشورہ: پہلے اکاؤنٹ → بیک اپ میں اپنا پروفائل محفوظ کریں۔",
-        ar: "هل تريد حقاً حذف كل شيء؟ ستُفقد الإعدادات والسمات والملف الشخصي – ولا يمكن التراجع عن هذا الإجراء. نصيحة: احفظ ملفك أولاً من الحساب ← النسخ الاحتياطي."
+        ur: "کیا واقعی سب کچھ حذف کرنا ہے؟ سیٹنگز، تھیمز اور پروفائل ختم ہو جائیں گے – اسے واپس نہیں کیا جا سکتا۔ مشورہ: پہلے اکاؤنٹ ← بیک اپ میں اپنا پروفائل محفوظ کریں۔",
+        ar: "هل تريد حقاً حذف كل شيء؟ ستُفقد الإعدادات والسمات والملف الشخصي – ولا يمكن التراجع عن هذا الإجراء. نصيحة: احفظ ملفك أولاً من الحساب ← النسخ الاحتياطي.",
+        sv: "Vill du verkligen radera allt? Inställningar, teman och din profil försvinner – det går inte att ångra. Tips: säkerhetskopiera först profilen under Konto → Säkerhetskopiering.",
+        el: "Θέλεις σίγουρα να τα διαγράψεις όλα; Ρυθμίσεις, θέματα και το προφίλ σου θα χαθούν, και αυτό δεν αναιρείται. Συμβουλή: κράτα πρώτα αντίγραφο του προφίλ σου στον λογαριασμό → «Αντίγραφο και επαναφορά προφίλ»."
       }
     );
   }
@@ -3842,9 +4032,13 @@ function disarmAppResetConfirm() {
 function performFullAppReset() {
   if (isHearingComparisonActive()) setModalVisibility(null);
   if (typeof stopMetronome === "function") stopMetronome();
-  audioEngine?.stopPlayback?.();
-  state.isPlaying = false;
-  updatePlayButtonUI?.(false);
+  if (typeof stopPlayback === "function") {
+    stopPlayback();
+  } else {
+    audioEngine?.stopPlayback?.();
+    state.isPlaying = false;
+    updatePlayButtonUI?.(false);
+  }
 
   state.appResetConfirmArmed = false;
   state.resetConfirmArmed = false;
@@ -3853,6 +4047,7 @@ function performFullAppReset() {
   state.streakState = { count: 0, activeNoticeMilestone: 0, scopeKey: null };
   if (typeof renderStageStreakUI === "function") renderStageStreakUI();
 
+  state.heroQuoteContext = null;
   state.profile = createDefaultProfile();
   if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
   // Wie beim Erststart: Hell/Dunkel des Systems übernehmen
@@ -3881,12 +4076,15 @@ function performFullAppReset() {
     // Auf eingeschränkten WebViews ignorieren
   }
   clearProfileRescueCopy();
+  forgetPracticeStatsChoice();
   if (typeof clearNativeStorageMirror === "function") {
     clearNativeStorageMirror();
   }
-  // Gerätespezifische Einstellungen (MIDI, Tap-Latenz, Vibration, lokale Erinnerungen) und laufende Prüfung beim Reset leeren
+  cleanupSharedProfileBackups({ all: true });
+  // Gerätespezifische Einstellungen (MIDI, Tap-Latenz, Vibration, Tastenkürzel, lokale Erinnerungen) und laufende Prüfung beim Reset leeren
   if (typeof clearActiveExamSession === "function") clearActiveExamSession();
   setExerciseHaptics(false);
+  setKeyShortcutsEnabled(true);
   resetClosingMusicHistory();
   resetListeningPauseHistory();
   if (typeof resetMidiForAppReset === "function") resetMidiForAppReset();
@@ -3925,14 +4123,77 @@ function performFullAppReset() {
   if (typeof resetMetronomeStateToDefault === "function") resetMetronomeStateToDefault();
   state.updateQuickStartLabel();
   renderKnowledgeHub();
-  pickRandomQuote();
   generateExercise();
-  // generateExercise() legt das Profil neu an – damit ein Neustart mitten im Onboarding
-  // es nicht überspringt, „Onboarding offen“ ausdrücklich speichern
+  // Damit ein Neustart mitten im Onboarding es nicht überspringt, „Onboarding offen“ ausdrücklich speichern
   saveVisualPrefs(state.settings.appearance, state.settings.theme, "de", true, true, false);
 
   setModalVisibility(null);
   switchView("home", { animate: false, skipHistoryPush: true });
   replaceAppHistory(null);
   openFirstRunOnboarding();
+}
+
+// ---------- MULTI-TAB-SCHUTZ (storage-Event, B-19) ----------
+let _crossTabSyncBound = false;
+let _lastCrossTabToastAt = 0;
+
+/**
+ * Verarbeitet Profil-Änderungen aus einem anderen Browser-Tab, damit paralleles Üben
+ * in mehreren Tabs keinen Fortschritt still überschreibt.
+ */
+function handleExternalProfileStorageChange(rawValue) {
+  if (typeof rawValue !== "string" || !rawValue) return false;
+  if (typeof getLastPersistedProfileRaw === "function" && rawValue === getLastPersistedProfileRaw()) {
+    return false;
+  }
+  let incoming = null;
+  try {
+    incoming = readStoredUserProfile(JSON.parse(rawValue));
+  } catch (_err) {
+    return false;
+  }
+  const now = Date.now();
+  const canToast = now - _lastCrossTabToastAt > 4000;
+  const busyInSession = Boolean(state?.exam?.active || state?.customThemeEditor?.open);
+  if (busyInSession) {
+    // Laufende Prüfung oder Theme-Bearbeitung nicht unterbrechen: _lastPersistedProfileJson bleibt bewusst
+    // auf dem eigenen Stand, sodass saveUserProfile() beim nächsten Speichern beide Stände zusammenführt.
+    if (canToast && typeof showAppToast === "function") {
+      _lastCrossTabToastAt = now;
+      showAppToast(tr(
+        "Anderer Tab hat dein Profil geändert – Fortschritt wird beim Speichern zusammengeführt.",
+        "Another tab updated your profile — progress will be merged when saving."
+      ));
+    }
+    return false;
+  }
+  state.profile = incoming;
+  if (typeof notePersistedProfileRaw === "function") notePersistedProfileRaw(rawValue);
+  if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
+  try {
+    if (typeof renderHomeProfileGreeting === "function") renderHomeProfileGreeting();
+    if (typeof renderHomeQuickMixBar === "function") renderHomeQuickMixBar();
+    if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
+    if (state.currentView === "space" && typeof renderProfileAccountView === "function") {
+      renderProfileAccountView();
+    }
+    if (state.currentView === "category" && typeof markExerciseNodeProgress === "function") {
+      const catContent = document.getElementById("categoryPageContent");
+      if (catContent) markExerciseNodeProgress(catContent);
+    }
+  } catch (_syncErr) {}
+  if (canToast && typeof showAppToast === "function") {
+    _lastCrossTabToastAt = now;
+    showAppToast(tr("Profil aus anderem Tab übernommen.", "Profile synced from another tab."));
+  }
+  return true;
+}
+
+function initCrossTabProfileSync() {
+  if (_crossTabSyncBound || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+  _crossTabSyncBound = true;
+  window.addEventListener("storage", (event) => {
+    if (!event || event.key !== PERSONAL_PROFILE_STORAGE_KEY) return;
+    handleExternalProfileStorageChange(event.newValue);
+  });
 }

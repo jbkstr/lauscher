@@ -42,16 +42,19 @@ WEB_RE = re.compile(
 JS_LOGIC_RE = re.compile(r"^(app\.js|audio\.js|i18n\.js|knowledge\.js|js/.+\.js)$")
 TEXT_RE = re.compile(r"^(i18n/[^/]+\.js|knowledge\.js|knowledge/.+\.js|legal\.js)$")
 CSS_RE = re.compile(r"^css/.+\.css$")
-AUDIO_RE = re.compile(r"^(audio\.js|js/(tuner|tuner-dsp|pitch-capture|sing-match|sing-melody|sing-sight|aural|sing-voice|jazz-harmony|jazz-voicings|jazz-progressions|jazz-phrases|voice-dictation|voice-listening|notation-two-voice|cadence-dictation|intonation|soundstage|drone|metronome|midi-play)\.js|samples/.+)$")
-EXERCISE_LAYOUT_RE = re.compile(r"^(css/.+\.css|index\.html|js/(jazz-voicings|jazz-progressions|jazz-phrases|exercises|exercise-stage|exercise-notation|playback|notation|notation-two-voice|cadence-dictation|sing-match|sing-melody|sing-sight|aural|sing-voice|voice-listening|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-help|mascot-fx)\.js)$")
+AUDIO_RE = re.compile(r"^(audio\.js|js/(tuner|tuner-dsp|pitch-capture|sing-match|sing-melody|sing-sight|aural|sing-voice|jazz-harmony|jazz-voicings|jazz-progressions|jazz-phrases|tab-read|tab-ear|tab-phrases|tab-symbols|tab-chords|tab-input|tab-place|tab-dictation|tablature|voice-dictation|voice-listening|notation-two-voice|cadence-dictation|intonation|soundstage|drone|metronome|midi-play)\.js|samples/.+)$")
+EXERCISE_LAYOUT_RE = re.compile(r"^(css/.+\.css|index\.html|js/(jazz-voicings|jazz-progressions|jazz-phrases|tab-read|tab-ear|tab-symbols|tab-chords|tab-input|tab-place|tab-dictation|exercises|exercise-stage|exercise-notation|playback|notation|notation-two-voice|cadence-dictation|sing-match|sing-melody|sing-sight|aural|sing-voice|voice-listening|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-help|mascot-fx)\.js)$")
 TEST_INFRA_RE = re.compile(r"^scripts/(run-tests\.js|tests/lib/.+)$")
 TEST_FILE_RE = re.compile(r"^scripts/tests/[^/]+\.test\.js$")
 # context.py samt Hilfsmodulen und Test. Der Test nutzt den echten Suite-Katalog, daher zählen auch Testdateien dazu.
 CONTEXT_TOOL_RE = re.compile(
-    r"^scripts/((context|build-map|stylesheets|test-scope)\.py|tests/(test_context\.py|lib/.+|[^/]+\.test\.js)|run-tests\.js)$"
+    r"^scripts/((context|build-map|stylesheets|test-scope|glossary)\.py|tests/(test_context\.py|lib/.+|[^/]+\.test\.js)|run-tests\.js)$"
+)
+GLOSSARY_TOOL_RE = re.compile(
+    r"^(i18n/glossary\.json|scripts/(glossary|i18n-batch|knowledge-batch)\.py|scripts/tests/test_glossary\.py)$"
 )
 IGNORED_RE = re.compile(r"^(docs/|\.claude/|.*\.md$|LICENSE|\.gitignore$|\.github/)")
-NATIVE_RE = re.compile(r"^(android/|ios/|scripts/android/|scripts/sync-(android|ios)\.sh$|capacitor\.config)")
+NATIVE_RE = re.compile(r"^(android/|ios/|scripts/(android|ios)/|scripts/sync-(android|ios)\.sh$|capacitor\.config)")
 BUILD_SCRIPT_CHECKS = {
     "scripts/build-sw.py": "python3 scripts/build-sw.py --check",
     "scripts/build-i18n.py": "python3 scripts/build-i18n.py --check",
@@ -60,7 +63,12 @@ BUILD_SCRIPT_CHECKS = {
     "scripts/check_identifiers.py": "python3 scripts/check-project.py --no-tests",
     "scripts/text-layout-smoke.js": "runLauscherTextSmokeSelfTest() im Browser (muss ok: true liefern)",
     "scripts/browser-smoke.js": "runLauscherSmoke({ modes: […] }) mit 1–2 Modi im Browser",
+    "scripts/a11y-smoke.js": "python3 scripts/browser-check.py --a11y --self-test",
 }
+A11Y_HINT = (
+    "Neue oder geänderte Bedienelemente: python3 scripts/browser-check.py --a11y --mode MODUS oder --screen ANSICHT,"
+    " Ergebnis in den Abschlussbericht"
+)
 
 
 def git(*args):
@@ -166,6 +174,8 @@ def classify(path):
         kinds.append("Tests")
     if NATIVE_RE.match(path):
         kinds.append("Native")
+    if path == "i18n/glossary.json":
+        return ["Glossar"]
     if path.startswith("scripts/") and not kinds:
         kinds.append("Skript")
     if path.startswith(("css/fonts/", "css/icons/", "icons/")):
@@ -259,6 +269,8 @@ def main():
             steps.append("Browser: python3 scripts/browser-check.py " + target)
         elif js_logic:
             steps.append("Browser: betroffene Ansicht öffnen, Konsole fehlerfrei (Mobilbreite, dunkles Theme, RTL je nach Änderung)")
+        if css_changed or js_logic:
+            steps.append(A11Y_HINT)
 
     for s in dict.fromkeys(steps):
         print(f"    {s}")

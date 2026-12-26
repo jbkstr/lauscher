@@ -166,6 +166,30 @@ class ContextTest(unittest.TestCase):
         self.assertIn("css/main.css:1:", rx_out)
         self.assertIn("js/learning-paths.js:1:", rx_out)
 
+    def test_glossary_query(self):
+        self.put(
+            "i18n/glossary.json",
+            '{\n'
+            '  "version": 1,\n'
+            '  "languages": {\n'
+            '    "de": {"name": "Deutsch", "htmlLang": "de", "dir": "ltr", "defaultNotation": "de", "tone": "du", "brand": "Lauscher", "notes": "Klar."},\n'
+            '    "en": {"name": "English", "htmlLang": "en", "dir": "ltr", "defaultNotation": "intl", "tone": "you", "brand": "Lauscher", "notes": "US."},\n'
+            '    "no": {"name": "Norsk", "htmlLang": "nb", "dir": "ltr", "defaultNotation": "de", "tone": "du", "brand": "Lauscher", "notes": "Bokmål."}\n'
+            '  },\n'
+            '  "terms": {\n'
+            '    "ui.exercise": {"category": "ui", "note": "Übung", "translations": {"de": "Übung", "en": "Exercise", "no": "Øvelse"}}\n'
+            '  }\n'
+            '}\n',
+        )
+        default_out = self.query("--glossary")
+        self.assertIn('de="Übung"', default_out)
+        self.assertIn('en="Exercise"', default_out)
+        self.assertNotIn('no="Øvelse"', default_out)
+
+        no_out = self.query("--glossary", "no")
+        self.assertIn('no="Øvelse"', no_out)
+        self.assertIn("Norsk", no_out)
+
 
 if __name__ == "__main__":
     unittest.main()

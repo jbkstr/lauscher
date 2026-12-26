@@ -10,7 +10,9 @@ const { scanValue } = require("./lib/invariants.js");
 
 // „… treffen“ startet das Mikrofon (eigene Tests in der Suite sing); Notensymbole spielen bewusst nichts (Tipp statt Klang)
 const SKIP_PLAYBACK_KINDS = new Set(["sing"]);
-const SILENT_MODES = new Set(["notation-symbols"]);
+// „Spielzeichen“ klingen erst in Stufe 3 „Nach Gehör“
+// „Griffe setzen“ spielt bei Akkorden nur den eigenen Griff, ohne gesetzte Töne also nichts
+const isSilentMode = (mode, level) => mode === "notation-symbols" || (mode === "tab-symbols" && level !== 3) || (mode === "tab-place" && level > 2);
 // Dauerklang bis zum Stopp bzw. bis zum Auto-Stopp der echten Engine (120 s Rauschen, Stereobild-Schleife) –
 // ohne AudioContext meldet die Engine das Ende nicht, isPlaying bleibt hier also absichtlich true
 const CONTINUOUS_MODES = new Set(["prod-eq-noise", "prod-soundstage"]);
@@ -254,6 +256,95 @@ module.exports = (t) => {
     assert.equal(sb.finishRhythmTapRound().passed, true);
   });
 
+  t.test("Nachklopfen: Die Toleranz in Millisekunden steht erst ab Stufe 3", (ctx) => {
+    const { state } = setup(ctx);
+    for (const level of [1, 2, 3, 4]) {
+      setModeLevel(state, "rhythm-tap", level);
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      const shown = level >= 3;
+      assert.equal(/±\d+\u00a0ms/.test(sb.getRhythmTapHeaderBadge(ex)), shown, `Kopfzeile Stufe ${level}`);
+      assert.equal(sb.getRhythmTapHeaderBadge(ex).startsWith(ex.meterKey), true);
+      assert.equal(sb.getRhythmTapToleranceText(ex) !== "", shown, `Zeitstrahl Stufe ${level}`);
+    }
+  });
+
+  t.test("Nachklopfen: Ein Schlag auf die nächste Eins und gleichmäßig verspäteter Ton kosten nichts", () => {
+    const beat = 667;
+    const evaluate = (beats, taps, tolerance = 115) =>
+      sb.evaluateRhythmTaps(beats.map((b, i) => ({ relMs: Math.round(b * beat), beatIdx: i })), taps, tolerance, { barMs: 4 * beat });
+    const all = [0, 1, 2, 3].map(b => b * beat);
+    assert.equal(evaluate([0, 1, 2, 3], [...all, 4 * beat - 40]).passed, true);
+    assert.equal(evaluate([0, 1, 2, 3], [...all, 3.5 * beat]).passed, false);
+    // In einer Pause am Taktende bleibt der Schlag falsch
+    assert.equal(evaluate([0, 1, 2], all).extraCount, 1);
+    const late = evaluate([0, 1, 2, 3], all.map(t => t + 200));
+    assert.equal(late.passed, true);
+    assert.equal(late.closeCount, 4);
+    assert.equal(late.avgDiffMs, 200);
+    assert.equal(evaluate([0, 1, 2, 3], all.map(t => t + beat / 2)).passed, false);
+    assert.equal(evaluate([0, 1, 2, 3], all.slice(1)).missedCount, 1);
+    // Triolen: Der Ausgleich darf nie bis zur nächsten Note reichen
+    const triplet = [0, 1, 4 / 3, 5 / 3, 2, 3];
+    assert.equal(evaluate(triplet, triplet.map(b => (b + 1 / 3) * beat), 70).passed, false);
+  });
+
+  t.test("Nachklopfen: Der Hinweis nennt zu früh, zu spät, fehlende und zu viele Schläge", () => {
+    const beat = 667;
+    const diagnose = (beats, taps) => {
+      const res = sb.evaluateRhythmTaps(beats.map(b => ({ relMs: b * beat, beatIdx: b })), taps.map(b => b * beat), 80, { barMs: 4 * beat });
+      const found = sb.diagnoseRhythmTaps(res, beat);
+      return { kind: found.kind, found, hint: found.kind && sb.getRhythmTapHint(found) };
+    };
+    const all = [0, 1, 2, 3];
+    assert.equal(diagnose(all, all).kind, null);
+    assert.equal(diagnose(all, []).kind, "empty");
+    const early = diagnose(all, [0, 1, 1.65, 3]);
+    assert.equal(early.kind, "early");
+    assert.match(early.hint, /^Zu früh bei Schlag 3\./);
+    assert.deepEqual([1, 2].map(i => sb.getRhythmTapMissLabel(early.found, i)), ["Verpasst", "Zu früh"]);
+    const late = diagnose(all, [0, 1.35, 2, 3]);
+    assert.equal(late.kind, "late");
+    assert.match(late.hint, /^Zu spät bei Schlag 2\./);
+    assert.equal(diagnose(all, [0, 1.35, 1.65, 3]).kind, "mixed");
+    assert.equal(diagnose(all, [0, 1, 2]).kind, "missing");
+    assert.equal(diagnose([0, 1, 2], all).kind, "extra");
+  });
+
+  t.test("Nachklopfen: Nach der Runde startet die Leertaste nicht aus Versehen neu, Abbruch setzt das Feld zurück", async (ctx) => {
+    const { state } = setup(ctx);
+    setModeLevel(state, "rhythm-tap", 1);
+    state.settings.rhythmTapAutoNext = false;
+    sb.generateExercise();
+    assert.equal(sb.isRhythmTapStartLocked(), false);
+    const el = id => sb.document.getElementById(id);
+    const playRound = async (isClean) => {
+      await sb.playSequence();
+      const session = state.rhythmTapSession;
+      session.phase = "listen";
+      if (isClean) for (const event of session.expectedEvents) sb.handleRhythmTapInput(event.relMs);
+      sb.finishRhythmTapRound();
+      return session;
+    };
+    let session = await playRound(true);
+    assert.ok(el("skipBtn").classList.contains("is-next-ready"));
+    assert.equal(sb.isRhythmTapStartLocked(), true);
+    ctx.clock.advance(session.beatMs + 1);
+    assert.equal(sb.isRhythmTapStartLocked(), false);
+    state.settings.rhythmTapAutoNext = true;
+    assert.equal(sb.isRhythmTapStartLocked(), true);
+
+    session = await playRound(false);
+    assert.equal(el("skipBtn").classList.contains("is-next-ready"), false);
+    ctx.clock.advance(session.beatMs + 1);
+    assert.equal(sb.isRhythmTapStartLocked(), false);
+
+    await sb.playSequence();
+    el("rhythmPadTitle").textContent = "Vorzähler: 1";
+    sb.stopPlayback();
+    assert.equal(el("rhythmPadTitle").textContent, "Bereit zum Klopfen");
+  });
+
   for (const source of ["Zeitstempel", "gemeldete Latenz", "Kalibrierung"]) {
     t.test(`Nachklopfen mit Bluetooth: letzte Triole bei 260 ms Verzögerung (${source})`, async (ctx) => {
       const { state, timers, engine } = setup(ctx);
@@ -350,14 +441,14 @@ module.exports = (t) => {
         await Promise.resolve();
         timers.runAll({ maxMs: 120000, maxTimers: 20000 });
         const sounds = spy.soundCalls().length;
-        if (!SILENT_MODES.has(mode) && sounds === 0) problems.push(`${label}: playSequence erzeugt keinen Klang`);
-        if (SILENT_MODES.has(mode) && sounds > 0) problems.push(`${label}: sollte stumm bleiben, spielt ${sounds}×`);
+        if (!isSilentMode(mode, level) && sounds === 0) problems.push(`${label}: playSequence erzeugt keinen Klang`);
+        if (isSilentMode(mode, level) && sounds > 0) problems.push(`${label}: sollte stumm bleiben, spielt ${sounds}×`);
         problems.push(...soundArgProblems(spy, label, noteToMidi));
         if (state.isPlaying && !CONTINUOUS_MODES.has(mode)) problems.push(`${label}: isPlaying bleibt nach Ende der Wiedergabe true (Abspielknopf hängt)`);
         played += sounds > 0 ? 1 : 0;
 
         // 2. Abspielen, mittendrin stoppen → keine Timer mehr, kein Klang mehr
-        if (SILENT_MODES.has(mode) || spec.kind === "midi") continue;
+        if (isSilentMode(mode, level) || spec.kind === "midi") continue;
         state.currentView = "exercise";
         await sb.playSequence();
         timers.advance(250);
@@ -372,6 +463,59 @@ module.exports = (t) => {
     }
     assert.ok(played >= 25, `zu wenige Modi spielten hörbar (${played})`);
     assert.deepStrictEqual(problems.slice(0, 40), [], problems.slice(0, 40).join("\n"));
+  });
+
+  t.test("Bühne: Wer einen eigenen Text zeigt, behält ihn nach einem Stopp (Diktate nach der Einführung)", (ctx) => {
+    const { state } = setup(ctx);
+    const stage = () => ["stageSubtext", "stageMainText", "stageFunctionText"].map(id => sb.document.getElementById(id).textContent);
+    // Reihenfolge wie in renderUI(): erst die gemeinsame Bühne, dann die Ansicht der Übung
+    sb.renderUI = () => {
+      const ex = state.currentExercise;
+      sb.resetCentralStage();
+      sb.getExerciseModeHandler(ex.type, "render")?.({ ex, btnGrid: sb.document.getElementById("degreeButtonsGrid") });
+    };
+    const problems = [];
+    const checked = new Set();
+    for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) {
+      const levels = sb.getExerciseModeSpec(mode).levels || [1];
+      for (const level of levels) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const before = stage();
+        // Das Schließen der Einführung und die Taste „Stopp“ rufen beide stopPlayback() auf
+        sb.stopPlayback();
+        const after = stage();
+        // „STATUS / Bereit“ ist der gemeinsame Ruhetext, der Name wechselt sich dort ab. Der Hinweis darunter bleibt
+        if (before[0] === "STATUS") before[1] = after[1];
+        else checked.add(mode);
+        if (JSON.stringify(after) !== JSON.stringify(before)) problems.push(`${mode} Stufe ${level}: „${before.join(" | ")}“ wird zu „${after.join(" | ")}“`);
+      }
+    }
+    for (const mode of ["notation-two-voice", "cadence-dictation", "voice-listening", "notation-melody-dictation"]) {
+      assert.ok(checked.has(mode), `${mode} zeigt vor dem Abspielen nur „Bereit“`);
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  t.test("Notendiktate: Nach einem Stopp ist kein Takt mehr als laufend markiert", async (ctx) => {
+    const { state, timers } = setup(ctx);
+    // Der Test-DOM kennt keine Selektoren, die markierten Takte stehen deshalb hier
+    const marked = new Set();
+    const query = sb.document.querySelectorAll;
+    sb.document.querySelectorAll = sel => (sel === "#barsGrid .is-playing" ? [...marked].map(el => ({ classList: { remove: () => marked.delete(el) } })) : query.call(sb.document, sel));
+    for (const mode of ["notation-melody-dictation", "notation-rhythm-entry", "notation-two-voice"]) {
+      for (const level of sb.getExerciseModeSpec(mode).levels) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const ex = state.currentExercise;
+        await sb.playSequence();
+        for (let i = 0; i < 200 && ex.playingBar == null; i++) timers.advance(100);
+        assert.equal(ex.playingBar, 0, `${mode} Stufe ${level}: Takt 1 läuft`);
+        marked.add("bar");
+        sb.stopPlayback();
+        assert.deepEqual([ex.playingBar, marked.size], [null, 0], `${mode} Stufe ${level}: nach Stopp`);
+      }
+    }
   });
 
   t.test("Regression: Nur-Hören mit EQ-Rauschen schaltet Flat → Boost und läuft weiter (listenOnlyCycleToken)", { tier: "standard" }, async (ctx) => {
@@ -409,10 +553,10 @@ module.exports = (t) => {
         state.currentView = "exercise";
         sb.generateExercise();
         const ex = state.currentExercise;
-        // Nur Übungen mit einfacher Auswahl und Hörpaar (keine Diktat-/Notations-/Stereobild-Mechanik)
+        // Nur Übungen mit einfacher Auswahl und Hörpaar (keine Diktat-/Notations-/Tabulatur-/Stereobild-Mechanik)
         if (!Array.isArray(ex.choices) || ex.choices.length < 2 || ex.isNotationSymbols || ex.isChordReading
             || ex.type === "rhythm-dictation" || ex.type === "melody" || ex.type === "solfege" || ex.type === "prod-soundstage"
-            || ex.isNotationReading || String(ex.type).startsWith("notation")) continue;
+            || ex.isNotationReading || sb.isTabMode(ex.type) || String(ex.type).startsWith("notation")) continue;
         const target = ex.targetItem && ex.targetItem.key;
         const wrong = ex.choices.find(k => k !== target);
         if (!wrong) continue;
@@ -505,6 +649,56 @@ module.exports = (t) => {
     }
   });
 
+  t.test("Einführungen: Nach dem Beispiel gilt es als gehört und „Weiter“ wird zum Hauptknopf, nach einem Stopp nicht", async (ctx) => {
+    const { state, timers } = setup(ctx);
+    const tutorial = getLex("_exTutorial");
+    const problems = [];
+    const groups = new Set();
+    // Beim Neuzeichnen muss der Tastaturfokus im Kasten bleiben: vorher merken, danach zurücksetzen
+    const coach = ctx.dom().el("stageTutorialCoach");
+    const remember = sb.rememberTutorialFocus;
+    let focus = [];
+    sb.rememberTutorialFocus = () => {
+      coach.innerHTML = "";
+      return () => focus.push(coach.innerHTML !== "");
+    };
+    const heardWithin = async (sec) => {
+      for (let i = 0; i < sec * 4 && !tutorial.guidedHeard; i++) {
+        timers.advance(250);
+        await Promise.resolve();
+      }
+      return tutorial.guidedHeard;
+    };
+    try {
+      for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) for (const level of sb.getExerciseModeSpec(mode).levels || [1]) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const group = sb.getTutorialGroupId(state.currentExercise);
+        const recipe = sb.getTutorialRecipe(group);
+        if (!recipe || groups.has(group) || recipe.guided.mode === "rhythm-lupe" || recipe.guided.skipListenAudio) continue;
+        groups.add(group);
+        sb.startGuidedTutorialStep(group, state.currentExercise);
+        // Notenlesen, Singen und MIDI warten nicht auf das Ende, dort steht „Weiter“ gleich bereit
+        if (!recipe.guided.playPrompt) {
+          timers.advance(600);
+          await Promise.resolve();
+          sb.stopPlayback({ preserveStage: true });
+          if (await heardWithin(30)) problems.push(`${group}: gilt nach einem Stopp als gehört`);
+        }
+        focus = [];
+        sb.playGuidedDemoAudio(state.currentExercise, recipe);
+        if (!await heardWithin(60)) problems.push(`${group}: „Weiter“ bleibt nach dem Anhören Nebenknopf`);
+        else if (!focus.length || focus.includes(false)) problems.push(`${group}: Tastaturfokus geht nach dem Anhören verloren`);
+        sb.stopExerciseTutorial();
+      }
+    } finally {
+      sb.stopExerciseTutorial();
+      sb.rememberTutorialFocus = remember;
+    }
+    assert.ok(groups.size > 25 && groups.has("notation-two-voice") && groups.has("tab-chords"), [...groups].join(", "));
+    assert.deepEqual(problems, []);
+  });
+
   t.test("Tutorial-Vorspiel: jede Mechanik spielt hörbar und verstummt beim Hintergrund-Stopp sofort", { tier: "standard" }, async (ctx) => {
     const { state, timers, engine, spy } = setup(ctx);
     const noteToMidi = getLex("noteToMidi");
@@ -536,7 +730,7 @@ module.exports = (t) => {
           continue;
         }
         if (!isRunning()) { problems.push(`${label}: Tutorial läuft nach dem Start nicht`); continue; }
-        if (group !== "notation-symbols" && spy.soundCalls().length === 0) problems.push(`${label}: Vorspiel bleibt 10 s stumm`);
+        if (!isSilentMode(group) && spy.soundCalls().length === 0) problems.push(`${label}: Vorspiel bleibt 10 s stumm`);
         problems.push(...soundArgProblems(spy, label, noteToMidi));
         sb.stopAllAudioSessionsForBackground();
         if (isRunning()) problems.push(`${label}: Tutorial läuft nach dem Hintergrund-Stopp weiter`);

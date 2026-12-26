@@ -5,13 +5,13 @@ passenden Aufruf für die Browser-Konsole aus.
 
   python3 scripts/text-smoke-scope.py               # gegen main
   python3 scripts/text-smoke-scope.py --base v0.12.0-beta
-  python3 scripts/text-smoke-scope.py --all-langs   # bei Layout-Änderungen alle 10 statt der Stress-Auswahl
+  python3 scripts/text-smoke-scope.py --all-langs   # bei Layout-Änderungen alle 12 statt der Stress-Auswahl
 
 Regeln:
   - Übersetzungsdateien (i18n/*.js): genau die Sprachen der geänderten Zeilen
     (geänderte deutsche Schlüssel zählen als "de").
   - Layout & Code (css/*.css, index.html, js/*.js …): Stress-Auswahl de, fr, pl, uk, ar, ur
-    (Quelle, lange Wörter, kyrillisch, beide RTL-Schriften) – mit --all-langs alle 10.
+    (Quelle, lange Wörter, kyrillisch, beide RTL-Schriften) – mit --all-langs alle 12.
   - Gruppen nach Datei; unbekannte Dateien oder globale Dateien → alle Gruppen.
 """
 import argparse
@@ -22,18 +22,18 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ALL_LANGS = ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]
+ALL_LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]
 STRESS_LANGS = ["de", "fr", "pl", "uk", "ar", "ur"]
-ALL_GROUPS = ["main", "tools", "knowledge", "knowledge-detail", "legal", "categories", "exams",
+ALL_GROUPS = ["main", "welcome", "tools", "knowledge", "knowledge-detail", "legal", "categories", "exams",
               "paths", "account", "settings", "modals", "exercise"]
 # Grobe Laufzeit je Sprache bei 360×640 in Sekunden (gemessen Dez. 2026)
-GROUP_SECONDS = {"main": 3, "tools": 8, "knowledge": 3, "knowledge-detail": 60, "legal": 6,
+GROUP_SECONDS = {"main": 3, "welcome": 10, "tools": 8, "knowledge": 3, "knowledge-detail": 60, "legal": 6,
                  "categories": 12, "exams": 5, "paths": 4, "account": 5, "settings": 5, "modals": 2, "exercise": 60}
 
 TOOLS = {"metronome", "tuner", "tuner-dsp", "freeplay", "fretboard", "nashville", "capo", "drone",
          "transpose", "piano-guide", "warmup"}
 EXERCISE = {"exercises", "exercise-stage", "exercise-notation", "playback", "generators", "sing-match", "sing-melody", "sing-sight",
-            "voice-dictation", "voice-listening", "notation-two-voice", "cadence-dictation", "soundstage", "intonation", "midi-play", "tutorial", "notation", "pitch-capture"}
+            "voice-dictation", "voice-listening", "tab-read", "tab-ear", "tab-phrases", "tab-symbols", "tab-chords", "tab-input", "tab-place", "tab-dictation", "notation-two-voice", "cadence-dictation", "soundstage", "intonation", "midi-play", "tutorial", "notation", "pitch-capture"}
 JS_GROUPS = {
     "categories": ["categories"],
     "exam": ["exams"],
@@ -41,15 +41,16 @@ JS_GROUPS = {
     "practice-insights": ["account", "main"],
     "achievements": ["account"],
     "navigation": ["settings", "modals", "main"],
-    "onboarding": ["main"],
+    "onboarding": ["welcome", "main"],
     "daily-round": ["modals", "main"],
     **dict.fromkeys(["closing-music", "closing-music-score", "closing-music-performance",
                      "listening-pause", "listening-pause-score", "listening-pause-performance"], ["modals"]),
     "hearing-comparison": ["modals", "paths", "account"],
     "hearing-comparison-plan": ["modals", "paths", "account"],
     "hearing-comparison-storage": ["modals", "paths", "account"],
-    "learning-paths": ["paths", "main", "account"],
+    "learning-paths": ["paths", "welcome", "main", "account"],
     "homework": ["modals"],
+    "settings-share": ["settings", "modals", "welcome"],
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],
     "knowledge-bridge": ["knowledge-detail", "exercise", "tools"],
     "notation-terms": ["knowledge-detail", "exercise"],
@@ -65,7 +66,7 @@ I18N_GROUPS = {
     "achievements": ["account"],
     "notation-terms": ["knowledge-detail", "exercise"],
 }
-LANG_LINE_RE = re.compile(r'^[+-]\s*"?(de|en|fr|es|it|pl|tr|uk|ur|ar)"?\s*:')
+LANG_LINE_RE = re.compile(r'^[+-]\s*"?(de|en|fr|es|it|pl|tr|uk|ur|ar|nl|no|sv|el)"?\s*:')
 
 
 def git(*args):

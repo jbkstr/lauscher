@@ -19,7 +19,7 @@ module.exports = (t) => {
     const achI18n = getLex("ACHIEVEMENTS_I18N");
     const titleI18n = getLex("ACHIEVEMENT_TITLES_I18N");
     const uiI18n = getLex("ACHIEVEMENTS_UI_I18N");
-    const langs = ["de", "en", "fr", "es", "it", "pl", "uk", "ur", "tr", "ar"];
+    const langs = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "uk", "ur", "tr", "ar", "sv", "el"];
 
     assert.equal(catalog.length, 61, "Erwartet 61 Meilensteine im Katalog");
     assert.deepEqual(Array.from(catalog.filter(item => item.retired), item => item.id), ["day-time-60", "day-time-120", "solved-50"]);
@@ -235,7 +235,7 @@ module.exports = (t) => {
     assert.ok(unlocked()["exam-five-total"]);
   });
 
-  t.test("Auslaufende Meilensteine: nicht mehr erreichbar, sichtbar nur für alle, die sie haben, und weiter mitgezählt", { tier: "fast" }, (ctx) => {
+  t.test("Auslaufende Meilensteine: nicht mehr erreichbar, sichtbar nur für alle, die sie haben, und weiter mitgezählt", { practiceStats: true, tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     const data = state.profile.achievements;
     Object.assign(data.stats, { solvedCount: 5000, bestPracticeDaySeconds: 3 * 3600 });
@@ -251,7 +251,7 @@ module.exports = (t) => {
     assert.equal(sb.sanitizeAchievementsData(plain(data)).unlocked["day-time-120"], 1700000000000);
   });
 
-  t.test("Klang-Meister: bleibt allen erhalten, die ihn hatten, sonst gibt es ihn für sichere Stufen in fünf Kategorien", { tier: "fast" }, (ctx) => {
+  t.test("Klang-Meister: bleibt allen erhalten, die ihn hatten, sonst gibt es ihn für sichere Stufen in fünf Kategorien", { practiceStats: true, tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     const TITLE = "title-grandmaster";
     const hasTitle = profile => {

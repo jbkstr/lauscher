@@ -59,12 +59,12 @@ module.exports = (t) => {
       assert.ok(!pools[lvl].includes("6") && !pools[lvl].includes("m6"), `Stufe ${lvl} ohne Sext-Akkorde`);
     }
 
-    // Registry: Stufe 5 für alle drei Akkordtyp-Modi, Entdecker-Grenze & Tagesrunde unverändert
+    // Registry: Einstieg (6) vor Stufe 1 und Stufe 5 für alle drei Akkordtyp-Modi, Entdecker-Grenze unverändert
     const registry = getLex("EXERCISE_MODE_REGISTRY");
     for (const mode of ["chord-arp-up", "chord-arp-down", "interval-chords"]) {
-      assert.deepEqual([...registry[mode].levels], [1, 2, 3, 4, 5]);
+      assert.deepEqual([...registry[mode].levels], [6, 1, 2, 3, 4, 5]);
       assert.equal(registry[mode].explorerMaxLevel, 2);
-      assert.deepEqual([...registry[mode].dailyRoundLevels], [1, 2, 3, 4]);
+      assert.deepEqual([...registry[mode].dailyRoundLevels], [6, 1, 2, 3, 4]);
       assert.equal(sb.isExplorerCategoryNodeAllowed({ dataset: { launchChord: mode, chordLvl: "5" } }, "chords"), false);
       assert.equal(sb.isExplorerCategoryNodeAllowed({ dataset: { launchChord: mode, chordLvl: "2" } }, "chords"), true);
     }
@@ -103,6 +103,60 @@ module.exports = (t) => {
         assert.equal(ex.chordLevel, 5);
       }
       assert.ok(seen.has("6") && seen.has("m6"), `${mode}: Sixte ajoutée kommt vor`);
+    }
+  });
+
+  t.test("Einstieg „Dur oder Moll“: nur zwei Klänge, eigener Name und eigener Schlüssel in allen drei Akkordübungen", (ctx) => {
+    const state = ctx.resetAppState();
+    const entry = getLex("CHORD_ENTRY_LEVEL");
+    assert.deepEqual([...getLex("CHORD_LEVEL_POOLS")[entry]], ["maj", "min"]);
+    for (const mode of ["chord-arp-up", "chord-arp-down", "interval-chords"]) {
+      assert.equal(sb.isExerciseEntryLevel(mode, String(entry)), true);
+      assert.equal(sb.isExerciseEntryLevel(mode, 1), false);
+      state.setMode(mode);
+      state.setChordDifficulty(entry);
+      const seen = new Set();
+      for (let i = 0; i < 40; i++) {
+        sb.generateExercise();
+        seen.add(state.currentExercise.targetItem.key);
+        assert.deepEqual([...state.currentExercise.choices], ["maj", "min"], mode);
+      }
+      assert.deepEqual([...seen].sort(), ["maj", "min"], mode);
+
+      // Der Name verrät nie die angehängte Nummer
+      const key = sb.getPracticeNodeKeyFromSettings();
+      assert.equal(key, `${mode}:${entry}`);
+      assert.equal(sb.getLevelDisplayForMix(mode, entry), "Einstieg (Dur oder Moll)");
+      assert.equal(sb.describePracticeNode(key).level, "Einstieg (Dur oder Moll)");
+      for (const long of [true, false]) assert.match(state.getModeSummaryText(long), /Einstieg \(Dur oder Moll\)$/);
+
+      // Hausaufgabe und gemerkte Übung behalten die Stufe
+      const decoded = sb.parseHomeworkHash(sb.encodeHomeworkHash({ mode, level: entry }));
+      assert.equal(decoded.level, entry);
+      assert.equal(sb.sanitizeExerciseConfig({ mode, level: entry }).level, entry);
+    }
+    assert.equal(sb.isExerciseEntryLevel("chord-inversions", entry), false, "nur Übungen mit eigener Einstiegsstufe");
+  });
+
+  t.test("Einstieg „Dur oder Moll“: steht vor Stufe 1 und schickt niemanden zurück", (ctx) => {
+    const state = ctx.resetAppState();
+    const today = sb.getLevelStatsDay();
+    const mastered = [30, 0xFFFFF, today, 3, 1, 0, 0, 0];
+    const started = [5, 0b11111, today, 1, 0, 0, 0, 0];
+    const next = levelStats => {
+      state.profile.levelStats = levelStats;
+      return sb.getDailyRoundNextLevel("chord-arp-up");
+    };
+    assert.equal(next({}), 6);
+    assert.equal(next({ "chord-arp-up:6": started }), 6);
+    assert.equal(next({ "chord-arp-up:6": mastered }), 1);
+    assert.equal(next({ "chord-arp-up:1": started }), 1, "wer schon auf Stufe 1 übt, bleibt dort");
+    assert.equal(next({ "chord-arp-up:1": mastered }), 2);
+    assert.equal(next({ "chord-arp-down:1": mastered }), 6, "jede Übung zählt für sich");
+    // Der Einstieg deckt keine Stufe ab, jede andere Stufe deckt ihn ab
+    for (let lvl = 1; lvl <= 5; lvl++) {
+      assert.equal(sb.doesPracticeNodeCover("chord-arp-up:6", `chord-arp-up:${lvl}`), false);
+      assert.equal(sb.doesPracticeNodeCover(`chord-arp-up:${lvl}`, "chord-arp-up:6"), true);
     }
   });
 

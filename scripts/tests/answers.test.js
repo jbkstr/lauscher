@@ -226,6 +226,38 @@ module.exports = (t) => {
         }
       };
     }
+    if (type === "tab-dictation") {
+      const write = change => {
+        ex.beats.forEach((beat, i) => {
+          const { s, f } = beat.notes[0];
+          if (sb.isTabDictationOpen(ex, i)) sb.handleAnswer(change && i === ex.beats.length - 1 ? `0-${ex.from + (s === 0 && f === ex.from ? 1 : 0)}` : `${s}-${f}`, null);
+        });
+        sb.handleAnswer("check", null);
+      };
+      return { name: type, async correct() { write(false); }, async wrong() { write(true); } };
+    }
+    if (type === "tab-place") {
+      const tap = ({ s, f }) => { if (!ex.isSolved) sb.handleAnswer(`${s}-${f}`, null); };
+      return {
+        name: type,
+        async correct() {
+          if (!ex.isChord) { ex.spots.forEach(tap); return; }
+          sb.clearTabPlaceStrings(ex);
+          ex.grip.forEach((f, s) => { if (f >= 0) tap({ s, f }); });
+          sb.handleAnswer("check", null);
+        },
+        async wrong() {
+          if (!ex.isChord) {
+            const isSpot = f => ex.spots.some(spot => spot.s === 0 && spot.f === f);
+            tap({ s: 0, f: isSpot(ex.from) ? ex.from + 1 : ex.from });
+            return;
+          }
+          // Ein einzelner Ton ist nie ein Akkord
+          tap({ s: 0, f: ex.from });
+          sb.handleAnswer("check", null);
+        }
+      };
+    }
     if (type === "jazz-progressions") {
       return {
         name: type,
@@ -383,6 +415,13 @@ module.exports = (t) => {
         name: `${type}/zonen`,
         async correct() { sb.handleSoundstageZoneAnswer(ex.targetItem.key, null); },
         async wrong() { sb.handleSoundstageZoneAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
+    if (ex.isTabKeyboard) {
+      return {
+        name: "tab/klaviatur",
+        async correct() { sb.handleAnswer(ex.targetItem.key, null); },
+        async wrong() { sb.handleAnswer(String((ex.targetItem.pc + 1) % 12), null); },
       };
     }
     if (Array.isArray(ex.choices) && ex.choices.length > 1 && ex.targetItem) {
@@ -603,16 +642,17 @@ module.exports = (t) => {
       said.length = 0;
       await act();
       const last = said[said.length - 1] || ["(keine Ansage)"];
-      assert.match(last[0], pattern, label);
+      assert.match(last[0], pattern, `${label}: ${last[0]}`);
       assert.strictEqual(last[1], timing, `${label}: ${last[0]}`);
     };
 
     let mech = mechanicFor(start("solfege", 1));
-    await expectSaid("Solfège falsch", mech.wrong, /^Noch nicht ganz\. .+\? Nein\./);
+    await expectSaid("Solfège falsch", mech.wrong, /^Noch nicht ganz\. .+ ist es nicht\./);
     await expectSaid("Solfège richtig", mech.correct, /^Richtig! .+\. \S+\.$/);
 
     mech = mechanicFor(start("notation-treble", 1));
-    await expectSaid("Notenlesen falsch", mech.wrong, /^Noch nicht ganz\. .+\? Nein\./);
+    await expectSaid("Notenlesen falsch", mech.wrong, /^Noch nicht ganz\. .+ ist es nicht\./);
+    assert.match(sb.document.getElementById("stageFunctionText").textContent, /^(Genau diese Linie|Auf der \d\. Linie liegt|Beachte das )/);
     const note = state.currentExercise.targetItem.displayName;
     await expectSaid("Notenlesen richtig", mech.correct, /^Richtig gelesen! /);
     assert.ok(said[0][0].includes(note), `nennt die gelesene Note ${note}, nicht schon die nächste: ${said[0][0]}`);
@@ -637,7 +677,7 @@ module.exports = (t) => {
       state.rhythmTapSession = { expectedEvents: [{ relMs: 0, beatIdx: 0 }, { relMs: 600, beatIdx: 1 }], tapsMs, beatMs: 600, phase: "tap" };
       sb.finishRhythmTapRound();
     };
-    await expectSaid("Klopfen daneben", tap([]), /^Nochmal versuchen\. 0\/2 Treffer\./);
+    await expectSaid("Klopfen daneben", tap([]), /^Noch nicht ganz\. 0\/2/);
     await expectSaid("Klopfen getroffen", tap([0, 600]), /^Perfekt getroffen! 2\/2\.$/);
 
     const sung = (res) => () => sb.applySingMatchResult(start("sing-interval", 1), res);

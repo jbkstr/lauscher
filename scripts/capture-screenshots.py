@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 """
-Lauscher • Automatisierte Screenshot-Datenbank (App & Webapp, DE & EN)
+Lauscher • Automatisierte Screenshot-Bibliothek 3.0 (App, iPad & Webapp, DE & EN + weitere Sprachen)
 
 Startet einen lokalen statischen Webserver und steuert Google Chrome im
 Headless-Modus direkt über das Chrome DevTools Protocol (CDP) – ganz ohne
 npm, Playwright oder externe Python-Pakete.
 
-Erzeugt eine übersichtliche, marketing-orientierte Screenshot-Datenbank:
+Erzeugt eine kuratierte, interaktive Roh-Screenshot-Bibliothek („App in Aktion“):
   screenshots/
-    gallery.html           (filterbare Übersicht mit Lightbox)
-    manifest.json          (Metadaten: Version, Commit, Theme, Sprache, Viewport)
+    gallery.html           (filterbare Übersicht mit Hell/Dunkel-Modus, Store-/Neu-Filtern & Vergleichs-Lightbox)
+    manifest.json          (Metadaten: Version, Commit, Theme, Sprache, Viewport, Qualitätsprüfung)
     de/app/*.png           (Smartphone Hochformat 390×844 @3x = 1170×2532)
     de/app-landscape/*.png (Smartphone Querformat 844×390 @3x = 2532×1170)
+    de/ipad/*.png          (iPad Hochformat 1024×1366 @2x = 2048×2732)
+    de/ipad-landscape/*.png(iPad Querformat 1366×1024 @2x = 2732×2048, optional)
     de/webapp/*.png        (Desktop/Tablet Querformat 1200×800 @2x = 2400×1600)
-    en/app/*.png
-    en/app-landscape/*.png
-    en/webapp/*.png
+    en/...
 
 Aufruf:
   python3 scripts/capture-screenshots.py
-  python3 scripts/capture-screenshots.py --langs de,en --platforms app,app-landscape,webapp
-  python3 scripts/capture-screenshots.py --shots 01,02,14 --out screenshots
+  python3 scripts/capture-screenshots.py --langs de,en --platforms app,ipad,webapp
+  python3 scripts/capture-screenshots.py --shots 01,02,05,06,18,26,30 --out screenshots
 """
 
 from __future__ import annotations
@@ -28,7 +28,6 @@ from __future__ import annotations
 import argparse
 import base64
 import functools
-import hashlib
 import http.server
 import json
 import os
@@ -38,7 +37,6 @@ import socket
 import socketserver
 import struct
 import subprocess
-import sys
 import tempfile
 import threading
 import time
@@ -62,6 +60,8 @@ PLATFORMS = {
     "app": {
         "label_de": "App (Hochformat)",
         "label_en": "App (Portrait)",
+        "short_de": "App Hoch",
+        "short_en": "Phone",
         "width": 390,
         "height": 844,
         "scale": 3,
@@ -71,15 +71,41 @@ PLATFORMS = {
     "app-landscape": {
         "label_de": "App (Querformat)",
         "label_en": "App (Landscape)",
+        "short_de": "App Quer",
+        "short_en": "Landscape",
         "width": 844,
         "height": 390,
         "scale": 3,
         "mobile": True,
         "native_mock": True,
     },
+    "ipad": {
+        "label_de": "iPad (Hochformat)",
+        "label_en": "iPad (Portrait)",
+        "short_de": "iPad Hoch",
+        "short_en": "iPad",
+        "width": 1024,
+        "height": 1366,
+        "scale": 2,
+        "mobile": True,
+        "native_mock": True,
+    },
+    "ipad-landscape": {
+        "label_de": "iPad (Querformat)",
+        "label_en": "iPad (Landscape)",
+        "short_de": "iPad Quer",
+        "short_en": "iPad Land.",
+        "width": 1366,
+        "height": 1024,
+        "scale": 2,
+        "mobile": True,
+        "native_mock": True,
+    },
     "webapp": {
         "label_de": "Webapp (Querformat)",
         "label_en": "Web App (Landscape)",
+        "short_de": "Webapp",
+        "short_en": "Web App",
         "width": 1200,
         "height": 800,
         "scale": 2,
@@ -94,143 +120,362 @@ THEME_LABELS = {
     "abenddaemmerung": {"de": "Jazz", "en": "Jazz"},
     "ambient": {"de": "Ambient", "en": "Ambient"},
     "metal": {"de": "Metal", "en": "Metal"},
+    "konzertsaal": {"de": "Konzertsaal", "en": "Concert Hall"},
+    "mitternacht": {"de": "Mitternacht", "en": "Midnight"},
+    "analogstudio": {"de": "Analogstudio", "en": "Analog Studio"},
+    "klangkosmos": {"de": "Klangkosmos", "en": "Sound Cosmos"},
+    "cvd-protan": {"de": "Rotschwäche", "en": "Red-weak"},
+    "cvd-deutan": {"de": "Grünschwäche", "en": "Green-weak"},
+    "cvd-tritan": {"de": "Blauschwäche", "en": "Blue-weak"},
+    "cvd-achromat": {"de": "Ohne Farbe", "en": "No Color"},
+}
+
+CATEGORY_LABELS = {
+    "start": {"de": "Start & Tagesrunde", "en": "Home & Daily Round"},
+    "exercises": {"de": "Gehörbildung & Notation", "en": "Ear Training & Notation"},
+    "tablature": {"de": "Tabulatur & Gitarre", "en": "Tablature & Guitar"},
+    "paths": {"de": "Lernpfade & Fortschritt", "en": "Learning Paths & Progress"},
+    "tools": {"de": "Praxis-Werkzeuge", "en": "Practice Tools"},
+    "knowledge": {"de": "Wissen & Unterricht", "en": "Knowledge & Teaching"},
+    "themes": {"de": "Themes & Barrierefreiheit", "en": "Themes & Accessibility"},
+    "audio": {"de": "Klang & Mixer", "en": "Sound & Mixer"},
+    "account": {"de": "Konto & Statistik", "en": "Account & Stats"},
 }
 
 SHOTS = [
+    # --- 1. Start & Tagesrunde ---
     {
         "id": "01",
         "slug": "home_hero_folk_light",
         "category": "start",
         "theme": "waldlichtung",
         "appearance": "light",
-        "title_de": "Startseite & Trainings-Fokus",
-        "title_en": "Home Screen & Training Focus",
-        "caption_de": "Ruhiger Einstieg mit Waschbär-Maskottchen, motivierenden Sprüchen, Fokus-Markierungen (Dein ★ Fokus) und Weiterüben-Button.",
-        "caption_en": "Calm home hub featuring the Lauscher mascot, curated listening tips, personal focus badges, and quick continue action.",
-        "marketing_tag": "Hero / Store #1",
+        "title_de": "Startseite mit Lauschebär, Sprechblase & Tagesrunde",
+        "title_en": "Home Screen with Mascot, Speech Bubble & Daily Round",
+        "caption_de": "Neue Startseite mit Lauschebär links, Sprechblase über geschwungener Notenlinie und Wechselpfeil, aktivem Lernpfad („Songs nach Gehör“), Tagesrunde und schwebender Rauchglas-Kapsel.",
+        "caption_en": "Updated home screen with the raccoon on the left, speech bubble over a curved note line, active learning path (“Songs by Ear”), daily round, and floating frosted-glass bar.",
+        "marketing_tag": "Hero / Store",
+        "store_candidate": True,
+        "is_new": True,
     },
     {
         "id": "02",
+        "slug": "home_scroll_graphite_dark",
+        "category": "start",
+        "theme": "waldlichtung",
+        "appearance": "dark",
+        "title_de": "Rauchglas-Kapsel & Scroll-Tiefe (Dunkel-Folk Graphit)",
+        "title_en": "Frosted-Glass Capsule & Scroll Depth (Dark Folk Graphite)",
+        "caption_de": "Leicht gescrollte Startseite im neuen tiefen Graphit-Dunkelmodus: zeigt die Lichtbrechung am Rand der Rauchglas-Kapsel, den weichen Header-Fade und alle Übungsbereiche.",
+        "caption_en": "Slightly scrolled home view in the deeper graphite Dark Folk palette: highlights frosted-glass refraction along the capsule rim, soft header fade, and calm category cards.",
+        "marketing_tag": "Rauchglas / Dark",
+        "store_candidate": True,
+        "is_new": True,
+    },
+    {
+        "id": "03",
+        "slug": "daily_round_summary_folk_light",
+        "category": "start",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "Tagesrunde · Persönlicher Rückblick & Zugabe",
+        "title_en": "Daily Round · Personal Summary & Encore",
+        "caption_de": "Abgeschlossene Tagesrunde mit konkretem persönlichem Lernerfolg, grünem Wochen-Übestreifen und freiwilliger musikalischer Zugabe.",
+        "caption_en": "Completed daily round highlighting a real personal milestone, weekly practice strip, and optional musical encore.",
+        "marketing_tag": "Daily Round / Store",
+        "store_candidate": True,
+        "is_new": False,
+    },
+    {
+        "id": "04",
+        "slug": "explorer_mode_home_folk_light",
+        "category": "start",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "Entdecker-Modus (Kinder & Einsteiger)",
+        "title_en": "Explorer Mode (Kids & Beginners)",
+        "caption_de": "Aufgeräumter Einstieg ohne Profi-Bereiche – mit kindgerechtem Lernpfad, angepasster Startseiten-Karte und optionaler 4-stelliger Eltern-PIN.",
+        "caption_en": "Focused beginner view hiding advanced areas — with a kid-friendly learning path, tailored home cards, and optional 4-digit parent PIN.",
+        "marketing_tag": "Kids & Beginners",
+        "store_candidate": False,
+        "is_new": False,
+    },
+
+    # --- 2. Gehörbildung, Diktat & Notation ---
+    {
+        "id": "05",
         "slug": "cadence_in_action_folk_light",
         "category": "exercises",
         "theme": "waldlichtung",
         "appearance": "light",
-        "title_de": "Kadenz-Übung in Aktion (Gelöst)",
-        "title_en": "Cadence Training in Action (Solved)",
-        "caption_de": "Aktive 4-Takt-Kadenz mit direktem grünem Feedback, aufgedeckter Stufe, Streak-Zähler und anpassbarer Tonart.",
-        "caption_en": "Active 4-bar harmonic cadence with instant green feedback, revealed chord degree, streak counter, and customizable key.",
-        "marketing_tag": "Core Feature / Store #2",
+        "title_de": "Kadenz in Aktion (Gelöst, Bühnen-Sticker & Glas-Transport)",
+        "title_en": "Cadence in Action (Solved, Stage Sticker & Glass Bar)",
+        "caption_de": "Aktive 4-Takt-Kadenz mit Funktionsnamen in der zweiten Kachelzeile, echten ♭/♯-Zeichen, sauber überstehendem Bühnen-Sticker, „Warum?“-Brücke und Glas-Transportkapsel.",
+        "caption_en": "Active 4-bar cadence with function labels on the second tile line, true ♭/♯ symbols, crisp stage sticker overlap, “Why?” bridge, and floating glass transport capsule.",
+        "marketing_tag": "Core Feature / Store",
+        "store_candidate": True,
+        "is_new": False,
     },
     {
-        "id": "03",
+        "id": "06",
+        "slug": "glass_menu_ambient_light",
+        "category": "exercises",
+        "theme": "ambient",
+        "appearance": "light",
+        "title_de": "Durchscheinendes Glas-Menü im Ambient-Theme",
+        "title_en": "Translucent Glass Menu in Ambient Theme",
+        "caption_de": "Übungsansicht im Ambient-Theme mit geöffnetem Glas-Auswahlmenü für die Tonart – schwebend über Bühne und Maskottchen-Sticker.",
+        "caption_en": "Exercise view in the Ambient theme with an open translucent glass key menu floating cleanly above the stage and mascot sticker.",
+        "marketing_tag": "Ambient / Glass UI",
+        "store_candidate": True,
+        "is_new": True,
+    },
+    {
+        "id": "07",
         "slug": "solfege_keyboard_klassik_light",
         "category": "exercises",
         "theme": "morgentau",
         "appearance": "light",
         "title_de": "Solfège mit interaktiver Klaviatur",
         "title_en": "Solfège with Interactive Keyboard",
-        "caption_de": "Tonstufen (Do–Re–Mi) im tonalen Kontext direkt auf der interaktiven Klaviatur erleben – hier im Theme Klassik.",
-        "caption_en": "Experience scale degrees (Do–Re–Mi) directly on an interactive piano keyboard — shown in the Classical theme.",
-        "marketing_tag": "Interactive Keyboard / Store #3",
+        "caption_de": "Tonstufen (Do–Re–Mi) im tonalen Kontext direkt auf der interaktiven Klaviatur erleben – mit aktiv getroffener Taste im Theme Klassik.",
+        "caption_en": "Experience scale degrees (Do–Re–Mi) directly on an interactive piano keyboard — active solved key in the Classical theme.",
+        "marketing_tag": "Interactive Keyboard",
+        "store_candidate": False,
+        "is_new": False,
     },
     {
-        "id": "04",
+        "id": "08",
         "slug": "notation_chords_klassik_light",
         "category": "exercises",
         "theme": "morgentau",
         "appearance": "light",
         "title_de": "Notenlesen & Akkorde im Notensystem",
         "title_en": "Sight-Reading & Chords on the Staff",
-        "caption_de": "Gestochen scharfes SVG-Notensystem mit Dreiklängen, Umkehrungen und sofortiger visueller wie akustischer Rückmeldung.",
+        "caption_de": "Gestochen scharfes SVG-Notensystem mit Dreiklängen und Umkehrungen samt sofortiger visueller wie akustischer Rückmeldung.",
         "caption_en": "Crisp vector staff notation for triads and inversions with instant visual and musical feedback.",
         "marketing_tag": "Music Reading",
+        "store_candidate": False,
+        "is_new": False,
     },
     {
-        "id": "05",
+        "id": "09",
+        "slug": "melody_dictation_action_klassik_light",
+        "category": "exercises",
+        "theme": "morgentau",
+        "appearance": "light",
+        "title_de": "Freies Melodiediktat mit Noten-Editor & Takt-Prüfung",
+        "title_en": "Free Melody Dictation with Staff Editor & Per-Bar Check",
+        "caption_de": "Selbst notierte Takte im SVG-Notensystem mit Takt-Prüfung (Takt 1 bestätigt, gezielter Hinweis für Takt 2) und Noten-Steuerleiste.",
+        "caption_en": "Self-written bars on the SVG staff with per-bar checking (bar 1 confirmed, targeted hint for bar 2) and notation toolbar.",
+        "marketing_tag": "Free Dictation / Store",
+        "store_candidate": True,
+        "is_new": False,
+    },
+    {
+        "id": "10",
+        "slug": "two_voice_dictation_klassik_dark",
+        "category": "exercises",
+        "theme": "morgentau",
+        "appearance": "dark",
+        "title_de": "Zweistimmdiktat mit Violin- & Bassschlüssel",
+        "title_en": "Two-Voice Dictation with Treble & Bass Clefs",
+        "caption_de": "Zweistimmiges Diktat im Klassik-Dunkelmodus mit Violin- und Bassschlüssel, geprüfter Ober- und Unterstimme sowie separater Stimm-Steuerung.",
+        "caption_en": "Two-voice dictation in the dark Classical theme showing treble and bass staves, verified upper and lower voices, and individual voice playback controls.",
+        "marketing_tag": "Two-Voice / Store",
+        "store_candidate": True,
+        "is_new": True,
+    },
+    {
+        "id": "11",
         "slug": "rhythm_dictation_jazz_dark",
         "category": "exercises",
         "theme": "abenddaemmerung",
         "appearance": "dark",
-        "title_de": "Rhythmus-Training im Dunkelmodus",
-        "title_en": "Rhythm Training in Dark Mode",
-        "caption_de": "Gezeichnete Rhythmus-Notation mit direkter Auflösung – im augenschonenden Jazz-Dunkelmodus.",
-        "caption_en": "Hand-crafted rhythm notation with instant answer feedback in the dark Jazz theme.",
+        "title_de": "Rhythmus-Diktat mitten in der Eingabe",
+        "title_en": "Rhythm Dictation Mid-Input (Dark Mode)",
+        "caption_de": "Gezeichnete Rhythmus-Notation im 4-Schlag-Raster mit bereits gelösten Schlägen – im augenschonenden Jazz-Dunkelmodus.",
+        "caption_en": "Hand-crafted rhythm notation with solved beats building up live in the dark Jazz theme.",
         "marketing_tag": "Dark Mode / Rhythm",
+        "store_candidate": False,
+        "is_new": False,
     },
     {
-        "id": "06",
-        "slug": "exam_result_review_folk_light",
+        "id": "12",
+        "slug": "jazz_phrases_swing_jazz_dark",
         "category": "exercises",
-        "theme": "waldlichtung",
-        "appearance": "light",
-        "title_de": "Prüfungs-Auswertung & Hör-Rückschau",
-        "title_en": "Exam Results & Audio Review",
-        "caption_de": "Kategorie-Prüfung mit detaillierter Auswertung und direkter A/B-Hör-Rückschau für knifflige Aufgaben.",
-        "caption_en": "Structured category exam with score summary and side-by-side audio review for missed items.",
-        "marketing_tag": "Exam Mode / Store #4",
+        "theme": "abenddaemmerung",
+        "appearance": "dark",
+        "title_de": "Jazzphrasen mit Swing im Jazz-Dunkelmodus",
+        "title_en": "Jazz Phrases with Swing (Dark Jazz Theme)",
+        "caption_de": "Kurzes Jazz-Motiv mit Swing-Hinweis, drei Notenbildern zum Vergleichen und direkter musikalischer Auflösung.",
+        "caption_en": "Short jazz motif with swing cue, three rhythmic staff options to compare, and instant musical feedback.",
+        "marketing_tag": "Jazz & Swing",
+        "store_candidate": False,
+        "is_new": False,
     },
     {
-        "id": "07",
+        "id": "13",
+        "slug": "soundstage_mix_analog_dark",
+        "category": "exercises",
+        "theme": "analogstudio",
+        "appearance": "dark",
+        "title_de": "Soundstage · Band-Mix im Stereo-Panorama",
+        "title_en": "Soundstage · Band Mix Stereo Panorama",
+        "caption_de": "Echter Band-Loop im Stereo-Halbkreis aufgelöst – alle Instrumente im Panorama plus eigener Tipp-Vergleich im Analogstudio-Theme.",
+        "caption_en": "Full band loop revealed on a stereo semicircle panorama with all instrument positions and user-guess comparison in Analog Studio.",
+        "marketing_tag": "Band Loops / Store",
+        "store_candidate": True,
+        "is_new": False,
+    },
+    {
+        "id": "14",
         "slug": "warmup_arpeggio_folk_light",
         "category": "exercises",
         "theme": "waldlichtung",
         "appearance": "light",
         "title_de": "Einsing-Helfer mit Live-Klaviatur",
         "title_en": "Vocal Warmup with Live Keyboard",
-        "caption_de": "Geführtes Einsingen mit Arpeggio-Führung, Halbton-Steuerung und mitlaufender Live-Klaviatur.",
-        "caption_en": "Guided vocal warmup with arpeggio cues, semitone transpose controls, and live animated keyboard.",
+        "caption_de": "Laufendes Einsingen mit Arpeggio-Führung, Stimmumfang-Steuerung, leuchtender Live-Klaviatur und einheitlicher Transport-Glaskapsel.",
+        "caption_en": "Active vocal warmup with arpeggio guide, vocal range controls, illuminated live keyboard, and unified glass transport bar.",
         "marketing_tag": "Vocal Warmup",
+        "store_candidate": False,
+        "is_new": False,
     },
     {
-        "id": "08",
+        "id": "15",
+        "slug": "exam_result_review_folk_light",
+        "category": "exercises",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "Prüfungs-Auswertung („Bestanden“ + Hör-Rückschau)",
+        "title_en": "Exam Results (“Passed” + Audio Review)",
+        "caption_de": "Bestandene Kategorie-Prüfung (80 %) mit klarer „Gelöst“-Auswertung und direkter A/B-Hör-Rückschau („Deine Wahl“ vs. „Gesucht“).",
+        "caption_en": "Passed category exam (80%) with clear “Solved” breakdown and direct side-by-side audio review for missed questions.",
+        "marketing_tag": "Exam Mode",
+        "store_candidate": False,
+        "is_new": False,
+    },
+
+    # --- 3. Tabulatur & Gitarre ---
+    {
+        "id": "16",
+        "slug": "fretboard_as_tab_folk_light",
+        "category": "tablature",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "Gitarren-Griffbrett mit „Als Tab“-Ansicht",
+        "title_en": "Guitar Fretboard with “As Tab” View",
+        "caption_de": "Akkorde und Tonleitern gleichzeitig auf dem Griffbrett, im Notensystem und als Tabulatur mit Spiel-Marker, korrekter Enharmonik und In-App-Dropdowns.",
+        "caption_en": "Chords and scales shown simultaneously on the guitar neck, staff, and live tablature with moving playhead, proper spelling, and in-app dropdowns.",
+        "marketing_tag": "Guitar & Tab / Store",
+        "store_candidate": True,
+        "is_new": False,
+    },
+    {
+        "id": "17",
+        "slug": "tab_ear_compare_folk_light",
+        "category": "tablature",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "Tab nach Gehör · Aktiver A/B-Fehlervergleich",
+        "title_en": "Tab by Ear · Active A/B Comparison",
+        "caption_de": "Gitarren-Riff mit Rhythmus im direkten Hörvergleich: „Deine Wahl“ gegen „Gesucht“ mit markierter Abweichung und Hörtipp.",
+        "caption_en": "Guitar riff with rhythm in active A/B comparison: “Your pick” vs. “Target” with highlighted mismatch and listening cue.",
+        "marketing_tag": "Tablature / Store",
+        "store_candidate": True,
+        "is_new": False,
+    },
+    {
+        "id": "18",
+        "slug": "tab_place_chord_metal_dark",
+        "category": "tablature",
+        "theme": "metal",
+        "appearance": "dark",
+        "title_de": "Griffe setzen inkl. ×-Dämpfung (Metal)",
+        "title_en": "Find the Frets with × Muted String (Metal)",
+        "caption_de": "Offener D-Dur-Akkord auf dem 5-Bund-Tab-Griffbrett gesetzt und geprüft – samt × für nicht gespielte tiefe Saite, 0-Leersaite und Metal-Dunkel-Look.",
+        "caption_en": "Open D major chord placed and verified on the 5-fret tab board — showing the × muted low string, 0 open string, and dark Metal styling.",
+        "marketing_tag": "Interactive Tab / Store",
+        "store_candidate": True,
+        "is_new": True,
+    },
+
+    # --- 4. Lernpfade & Fortschritt ---
+    {
+        "id": "19",
+        "slug": "learning_path_detail_folk_light",
+        "category": "paths",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "Lernpfad „Songs nach Gehör“ im Fortschritt",
+        "title_en": "Learning Path “Songs by Ear” in Progress",
+        "caption_de": "Einer von 11 strukturierten Lernpfaden mit abgehakten Etappen, Fortschrittsbalken, Einstiegs-Stufe „Dur oder Moll“ und „Mein Hörvergleich“.",
+        "caption_en": "One of 11 structured learning paths showing completed stages, progress bar, starter level “Major or minor”, and built-in “My Listening Check”.",
+        "marketing_tag": "Learning Paths / Store",
+        "store_candidate": True,
+        "is_new": False,
+    },
+    {
+        "id": "20",
+        "slug": "hearing_comparison_result_folk_light",
+        "category": "paths",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "Mein Hörvergleich (Vorher-Nachher 7/12 → 10/12)",
+        "title_en": "My Listening Check (Before & After 7/12 → 10/12)",
+        "caption_de": "Echter persönlicher Vorher-Nachher-Vergleich mit zwei Daten und hörbarem Rückblick auf einen früher verwechselten Akkord.",
+        "caption_en": "Personal before-and-after listening check across two dates with an audio replay of a chord you previously mixed up.",
+        "marketing_tag": "Measurable Progress",
+        "store_candidate": False,
+        "is_new": False,
+    },
+
+    # --- 5. Praxis-Werkzeuge ---
+    {
+        "id": "21",
         "slug": "tools_hub_jazz_light",
         "category": "tools",
         "theme": "abenddaemmerung",
         "appearance": "light",
-        "title_de": "Werkzeugkasten (7 Praxis-Tools)",
-        "title_en": "Practice Toolkit (7 Tools)",
-        "caption_de": "Metronom, Quintenzirkel, Freies Spiel, Tuner, Griffbrett, Kapodaster-Übersetzer und Nashville-Zahlensystem griffbereit in einer App.",
-        "caption_en": "Metronome, circle of fifths, free play, chromatic tuner, fretboard, capo translator, and Nashville number system in one place.",
-        "marketing_tag": "Toolkit Overview",
+        "title_de": "Werkzeugkasten (10 Praxis-Tools)",
+        "title_en": "Practice Toolkit (10 Tools)",
+        "caption_de": "Alle 10 Praxis-Werkzeuge an einem Ort: Metronom, Stimmgerät, Bordun, Freies Spiel, Klaviatur-Guide, Griffbrett („Als Tab“), Quintenzirkel, Kapodaster, Transponierer und Nashville.",
+        "caption_en": "All 10 practice tools in one place: metronome, tuner, drone, free play, keyboard guide, fretboard (“As Tab”), circle of fifths, capo, transposer, and Nashville.",
+        "marketing_tag": "Toolkit / Store",
+        "store_candidate": True,
+        "is_new": False,
     },
     {
-        "id": "09",
+        "id": "22",
         "slug": "metronome_active_folk_light",
         "category": "tools",
         "theme": "waldlichtung",
         "appearance": "light",
-        "title_de": "Praxis-Metronom in Aktion",
-        "title_en": "Practice Metronome in Action",
-        "caption_de": "Laufendes Metronom mit Tap-Tempo, Betonungsmustern, Unterteilungen und klarem visuellem Beat-Impuls.",
-        "caption_en": "Active metronome with tap tempo, custom beat accents, subdivisions, and clear visual beat pulse.",
-        "marketing_tag": "Metronome / Store #5",
+        "title_de": "Praxis-Metronom in Aktion (108 BPM)",
+        "title_en": "Practice Metronome in Action (108 BPM)",
+        "caption_de": "Laufendes Metronom mit Tap-Tempo, Betonungsmustern, Unterteilungen und klarem visuellem Akzent-Impuls auf Schlag 1.",
+        "caption_en": "Active metronome with tap tempo, custom beat accents, subdivisions, and crisp visual downbeat pulse.",
+        "marketing_tag": "Metronome",
+        "store_candidate": False,
+        "is_new": False,
     },
     {
-        "id": "10",
-        "slug": "fretboard_metal_dark",
+        "id": "23",
+        "slug": "tuner_live_folk_dark",
         "category": "tools",
-        "theme": "metal",
+        "theme": "waldlichtung",
         "appearance": "dark",
-        "title_de": "Gitarren-Griffbrett im Metal-Theme",
-        "title_en": "Guitar Fretboard in Metal Theme",
-        "caption_de": "Interaktives Griffbrett für Akkorde, Lagen und Tonleitern – im tiefschwarzen, kantigen Metal-Look.",
-        "caption_en": "Interactive guitar fretboard for chord voicings, positions, and scales in the sleek dark Metal theme.",
-        "marketing_tag": "Guitar / Metal Theme",
+        "title_de": "Chromatisches Stimmgerät live auf A4 (Graphit-Dunkel)",
+        "title_en": "Chromatic Tuner Live Locked on A4 (Dark Graphite)",
+        "caption_de": "Live-Stimmgerät sauber eingerastet (A4 · 440,0 Hz · +0,4 ct) mit Zeigerinstrument, Spektrum und Saitenwahl im neuen Graphit-Dunkelmodus.",
+        "caption_en": "Live chromatic tuner locked in tune (A4 · 440.0 Hz · +0.4 ct) with needle gauge, spectrum view, and string selector in the deeper graphite dark mode.",
+        "marketing_tag": "Live Tuner / Store",
+        "store_candidate": True,
+        "is_new": False,
     },
     {
-        "id": "11",
-        "slug": "nashville_capo_klassik_dark",
-        "category": "tools",
-        "theme": "morgentau",
-        "appearance": "dark",
-        "title_de": "Nashville-Zahlensystem (12-Tonarten-Matrix)",
-        "title_en": "Nashville Number System (12-Key Matrix)",
-        "caption_de": "Tonarten-Diagramm mit hörbaren Stufen-Akkorden und kompletter 12-Tonarten-Matrix für Band & Songwriting.",
-        "caption_en": "Interactive chord degree chart with playable chords and full 12-key matrix for bands and songwriters.",
-        "marketing_tag": "Nashville / Unique Selling Point",
-    },
-    {
-        "id": "12",
+        "id": "24",
         "slug": "circle_of_fifths_jazz_light",
         "category": "tools",
         "theme": "abenddaemmerung",
@@ -239,67 +484,153 @@ SHOTS = [
         "title_en": "Interactive Circle of Fifths",
         "caption_de": "Visuelles Klangrad mit Dur-/Moll-Parallelen, Vorzeichen und hörbaren Stufen-Akkorden im Jazz-Theme.",
         "caption_en": "Visual interactive circle of fifths with major/minor rings, key signatures, and playable diatonic chords.",
-        "marketing_tag": "Theory Visual / Store #6",
+        "marketing_tag": "Theory Visual",
+        "store_candidate": False,
+        "is_new": False,
     },
     {
-        "id": "13",
-        "slug": "knowledge_article_folk_dark",
+        "id": "25",
+        "slug": "nashville_capo_klassik_dark",
+        "category": "tools",
+        "theme": "morgentau",
+        "appearance": "dark",
+        "title_de": "Nashville-Zahlensystem (12-Tonarten-Matrix)",
+        "title_en": "Nashville Number System (12-Key Matrix)",
+        "caption_de": "Tonarten-Diagramm mit Kapodaster-Übersetzer, hörbaren Stufen-Akkorden und vergrößerter 12-Tonarten-Matrix für Band & Songwriting.",
+        "caption_en": "Interactive chord degree chart with capo translator, playable chords, and larger-target 12-key matrix for bands and songwriters.",
+        "marketing_tag": "Nashville / USP",
+        "store_candidate": False,
+        "is_new": False,
+    },
+
+    # --- 6. Wissen & Unterricht ---
+    {
+        "id": "26",
+        "slug": "piano_comping_article_folk_light",
         "category": "knowledge",
         "theme": "waldlichtung",
-        "appearance": "dark",
-        "title_de": "Wissensartikel mit Hörbeispielen",
-        "title_en": "Knowledge Article with Audio Demos",
-        "caption_de": "Tiefgehende Musiktheorie-Artikel in 10 Sprachen mit direkt abspielbaren Klangbeispielen.",
-        "caption_en": "In-depth music theory articles across 10 languages with playable interactive audio examples.",
-        "marketing_tag": "Editorial Depth",
+        "appearance": "light",
+        "title_de": "Klavier-Artikel „Vom Akkordblatt zum Song“ (Live-Groove)",
+        "title_en": "Piano Article “From Chord Sheet to Song” (Live Groove)",
+        "caption_de": "Interaktiver Wissensartikel in 13 Sprachen mit leuchtender Live-Klaviatur und 16tel-Taktraster, die rechte und linke Hand beim Anhören direkt mitzeigen.",
+        "caption_en": "Interactive Knowledge article in 13 languages featuring an illuminated keyboard and 16th-note beat grid showing both hands live as you listen.",
+        "marketing_tag": "Interactive Theory / Store",
+        "store_candidate": True,
+        "is_new": True,
     },
     {
-        "id": "14",
+        "id": "27",
+        "slug": "knowledge_hub_search_ambient_dark",
+        "category": "knowledge",
+        "theme": "ambient",
+        "appearance": "dark",
+        "title_de": "Wissens-Hub & Glaspillen-Suche (Ambient Dunkel)",
+        "title_en": "Knowledge Hub & Glass Pill Search (Dark Ambient)",
+        "caption_de": "24 Wissensartikel und Nachschlagekarten in 13 Sprachen – mit einheitlicher Glaspillen-Suche, Live-Treffern und Hervorhebung im Ambient-Dunkelmodus.",
+        "caption_en": "24 theory articles and reference cards in 13 languages — featuring the unified glass-pill search bar with live highlighted matches in dark Ambient.",
+        "marketing_tag": "Knowledge & Search",
+        "store_candidate": False,
+        "is_new": True,
+    },
+    {
+        "id": "28",
+        "slug": "why_sound_bridge_folk_light",
+        "category": "knowledge",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "Wissensbrücke „Warum klingt das so?“",
+        "title_en": "Knowledge Bridge “Why Does It Sound Like That?”",
+        "caption_de": "Direkt aus der Übung geöffnet: vergleicht deine gewählte Antwort mit dem gesuchten Klang – samt Erklärung und Abspielknöpfen.",
+        "caption_en": "Opened straight from an active exercise: compares your pick with the target sound, complete with explanation and audio buttons.",
+        "marketing_tag": "Hear & Understand / Store",
+        "store_candidate": True,
+        "is_new": False,
+    },
+    {
+        "id": "29",
+        "slug": "homework_qr_share_folk_light",
+        "category": "knowledge",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "QR-Hausaufgaben für den Musikunterricht",
+        "title_en": "QR Homework Links for Music Lessons",
+        "caption_de": "Übungen und Mixe direkt als QR-Code oder Link mit Schülerinnen und Schülern teilen – ganz ohne Login oder Server.",
+        "caption_en": "Share exercises and practice mixes directly with students via QR code or link — zero logins, zero servers.",
+        "marketing_tag": "Teaching & Classroom",
+        "store_candidate": False,
+        "is_new": False,
+    },
+    {
+        "id": "30",
+        "slug": "settings_share_setup_folk_light",
+        "category": "knowledge",
+        "theme": "waldlichtung",
+        "appearance": "light",
+        "title_de": "Einstellungen teilen (Unterricht & Eltern-Setup)",
+        "title_en": "Share Settings (Teaching & Parent Setup)",
+        "caption_de": "App-Setup aus Entdecker-Modus, Instrumenten, Lernpfad und Lernhilfen als Link/QR-Code zusammenstellen – mit Glas-Segmenten & In-App-Dropdown.",
+        "caption_en": "Bundle Explorer Mode, instruments, learning path, and practice aids into a shareable QR/link — styled with glass segments and in-app dropdowns.",
+        "marketing_tag": "Share Setup / Store",
+        "store_candidate": True,
+        "is_new": True,
+    },
+
+    # --- 7. Themes, Barrierefreiheit, Klang & Konto ---
+    {
+        "id": "31",
         "slug": "home_metal_mascot_dark",
         "category": "themes",
         "theme": "metal",
         "appearance": "dark",
-        "title_de": "Metal-Theme & Metal-Lauscher",
-        "title_en": "Metal Theme & Metal Mascot",
-        "caption_de": "Das eigenständige Metal-Theme bringt 33 eigene Metal-Lauscher-Posen und kantiges Dark-UI mit.",
-        "caption_en": "The dedicated Metal theme switches live to 33 custom Metal mascot poses and a sharp obsidian UI.",
-        "marketing_tag": "Branding / Theme Showcase",
+        "title_de": "Metal-Theme & Metal-HD-Lauscher (Neue Startseite)",
+        "title_en": "Metal Theme & Metal HD Mascot (New Home)",
+        "caption_de": "Das eigenständige Metal-Theme zeigt den Metal-HD-Lauschebär links neben seiner Sprechblase im kantigen Obsidian-UI samt Rauchglas-Kapsel.",
+        "caption_en": "The dedicated Metal theme places the custom Metal HD mascot next to its speech bubble in a sharp obsidian UI with frosted-glass bar.",
+        "marketing_tag": "Branding / Store",
+        "store_candidate": True,
+        "is_new": False,
     },
     {
-        "id": "15",
+        "id": "32",
+        "slug": "color_vision_themes_deutan_light",
+        "category": "themes",
+        "theme": "cvd-deutan",
+        "appearance": "light",
+        "title_de": "Farbsehschwäche-Themes (Grünschwäche aktiv)",
+        "title_en": "Color Vision Themes (Green-Weak Active)",
+        "caption_de": "Vier geprüfte Farbsehschwäche-Themes (Protan, Deutan, Tritan, Achromatopsie) mit Live-Vorschau, Helligkeitskontrast und Mustern – plus 13 Sprachen.",
+        "caption_en": "Four tested color-vision themes (protan, deutan, tritan, achromatopsia) with live preview, luminance contrast, and dashed patterns — plus 13 languages.",
+        "marketing_tag": "Accessibility / Store",
+        "store_candidate": True,
+        "is_new": False,
+    },
+    {
+        "id": "33",
         "slug": "mixer_reverb_folk_light",
         "category": "audio",
         "theme": "waldlichtung",
         "appearance": "light",
-        "title_de": "Instrumenten-Mixer & Raumhall",
-        "title_en": "Instrument Mixer & Room Reverb",
-        "caption_de": "7 gesampelte Instrumente mit Raumcharakter (Trocken, Natürlich, Konzertsaal) und individuellem Hall-Anteil.",
-        "caption_en": "7 sampled instruments with selectable room ambience (Dry, Natural, Concert Hall) and per-instrument reverb.",
-        "marketing_tag": "Audio Quality",
+        "title_de": "Instrumenten-Mixer, satinierte Regler & Raumhall",
+        "title_en": "Instrument Mixer, Satin Sliders & Reverb",
+        "caption_de": "7 gesampelte Instrumente, drei Klavierklänge und individueller Raumhall – mit den neuen satinierten Glas-Reglern, 100 % offline erzeugt.",
+        "caption_en": "7 sampled instruments, three piano voicings, and per-instrument room reverb — featuring the new satin glass sliders, 100% offline.",
+        "marketing_tag": "Audio & Glass Sliders",
+        "store_candidate": False,
+        "is_new": False,
     },
     {
-        "id": "16",
-        "slug": "explorer_mode_home_folk_light",
-        "category": "start",
-        "theme": "waldlichtung",
-        "appearance": "light",
-        "title_de": "Entdecker-Modus (Kinder & Einsteiger)",
-        "title_en": "Explorer Mode (Kids & Beginners)",
-        "caption_de": "Aufgeräumter Einstieg ohne Profi-Bereiche (Modi, Studio, Nashville) und mit optionaler 4-stelliger Eltern-PIN.",
-        "caption_en": "Focused beginner view hiding advanced areas (Modes, Studio, Nashville) with an optional 4-digit parent PIN.",
-        "marketing_tag": "Kids & Beginners",
-    },
-    {
-        "id": "17",
+        "id": "34",
         "slug": "account_profile_folk_light",
         "category": "account",
         "theme": "waldlichtung",
         "appearance": "light",
-        "title_de": "Mein Konto (Profil, Mixe & Vorlieben)",
-        "title_en": "My Account (Profile, Mixes & Preferences)",
-        "caption_de": "Persönliches Musiker-Profil, Prüfungsverlauf, Meilensteine, eigene Übe-Mixe und Farbdesigner – 100 % lokal.",
-        "caption_en": "Personal musician profile, exam history, milestones, practice mixes, and custom theme designer — 100% local.",
+        "title_de": "Mein Konto (Kalender, Knifflig & Meilensteine)",
+        "title_en": "My Account (Calendar, Tricky Spots & Milestones)",
+        "caption_de": "Persönlicher Übe-Kalender, Wochenziel, „Gerade knifflig“-Übersicht, Meilensteine, eigene Mixe und Farbdesigner – 100 % lokal ohne Login.",
+        "caption_en": "Personal practice calendar, weekly goal, tricky-spots list, milestones, practice mixes, and theme designer — 100% local, zero login.",
         "marketing_tag": "Local Account",
+        "store_candidate": False,
+        "is_new": False,
     },
 ]
 
@@ -443,10 +774,10 @@ class SimpleCDPClient:
                 data = bytes(b ^ mask_key[i & 3] for i, b in enumerate(data))
             if opcode == 0x8:
                 raise ConnectionError("WebSocket vom Server geschlossen")
-            if opcode == 0x9:  # Ping -> Pong
+            if opcode == 0x9:
                 self._send_frame(data, opcode=0xA)
                 continue
-            if opcode == 0xA:  # Pong
+            if opcode == 0xA:
                 continue
             fragments.append(data)
             if fin:
@@ -482,6 +813,7 @@ class SimpleCDPClient:
 
 
 def build_init_script(lang: str, native_mock: bool) -> str:
+    """Erzeugt ein realistisches, aktiv genutztes Demo-Profil (Tagesrunde, Lernpfad, Kalender, Hörvergleich)."""
     user_name = "Lena" if lang == "de" else "Alex"
     visual = {
         "appearance": "light",
@@ -493,27 +825,12 @@ def build_init_script(lang: str, native_mock: bool) -> str:
         "explorerMode": False,
         "explorerPinHash": "",
     }
-    profile = {
-        "name": user_name,
-        "role": "guitar",
-        "focus": "harmony",
-        "focuses": ["harmony"],
-        "goalMinutes": 10,
-        "hasPracticed": True,
-        "showHomeQuickMixes": False,
-        "exerciseTutorials": False,
-        "singAlongTips": False,
-        "singAlongIntroDone": True,
-        "modesRootHintSeen": True,
-        "cadenceKeyHintSeen": True,
-        "examHistory": [],
-    }
     native_js = ""
     if native_mock:
         native_js = """
         window.Capacitor = {
           isNativePlatform: () => true,
-          getPlatform: () => "android",
+          getPlatform: () => "ios",
           Plugins: {}
         };
         """
@@ -523,10 +840,179 @@ def build_init_script(lang: str, native_mock: bool) -> str:
       window.addEventListener("error", (e) => {{
         window.__shotErrors.push(`${{e.filename || ""}}:${{e.lineno || 0}} ${{e.message || e}}`);
       }});
+      window.addEventListener("unhandledrejection", (e) => {{
+        window.__shotErrors.push(`unhandledrejection: ${{String(e.reason || e)}}`);
+      }});
+
+      const now = new Date();
+      const todayIdx = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      const dayKey = (offsetDays) => {{
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${{y}}-${{m}}-${{day}}`;
+      }};
+
+      const practiceDayList = [];
+      const practiceDayCounts = {{}};
+      const practiceDaySeconds = {{}};
+      const practiceDayLog = {{}};
+      [
+        [-18, 12, 480], [-16, 15, 660], [-14, 18, 780], [-11, 14, 540],
+        [-10, 22, 960], [-8, 12, 480], [-6, 16, 720], [-4, 14, 600],
+        [-3, 18, 840], [-1, 16, 660], [0, 12, 540]
+      ].forEach(([off, done, secs]) => {{
+        const k = dayKey(off);
+        practiceDayList.push(k);
+        practiceDayCounts[k] = done;
+        practiceDaySeconds[k] = secs;
+        practiceDayLog[k] = {{ count: done, seconds: secs, modes: ["interval-chords", "cadence", "tab-ear"] }};
+      }});
+
+      const orderA = [0, 3, 7, 1, 5, 10, 2, 8, 4, 6, 9, 11];
+      const majorIdsA = [0, 3, 5, 7, 8, 10];
+      const answersA = orderA.map((id, idx) => {{
+        const truth = majorIdsA.includes(id) ? "major" : "minor";
+        if ([1, 3, 6, 8, 10].includes(idx)) return truth === "major" ? "minor" : "major";
+        return truth;
+      }});
+      const orderB = [2, 5, 0, 9, 3, 11, 7, 4, 1, 8, 6, 10];
+      const answersB = orderB.map((id, idx) => {{
+        const truth = majorIdsA.includes(id) ? "minor" : "major";
+        if ([4, 9].includes(idx)) return truth === "major" ? "minor" : "major";
+        return truth;
+      }});
+
+      const unlockedIds = [
+        "first-sound", "category-explorer", "knowledge-reader", "tool-explorer",
+        "mastered-first", "mastered-five", "streak-5", "streak-10", "tritone-tamer",
+        "interval-all-directions", "cadence-minor-ear", "rhythm-allrounder",
+        "exam-first", "exam-five-total", "path-first-stage",
+        "days-3", "days-7", "days-21", "day-time-15", "solved-50", "solved-250",
+        "soundstage-ear", "chord-sight-reader", "sing-session"
+      ];
+      const unlockedMap = {{}};
+      unlockedIds.forEach((id, i) => {{ unlockedMap[id] = Date.now() - (24 - i) * 86400000; }});
+
+      const mastered = (dayOff) => [20, 1048575, todayIdx + dayOff, 3, 1, 0, todayIdx + dayOff + 14, 0];
+      const practiced = (dayOff) => [8, 191, todayIdx + dayOff];
+
+      const profile = {{
+        schemaVersion: 26,
+        name: {json.dumps(user_name)},
+        role: "hobby",
+        instruments: ["Klavier", "Gitarre"],
+        focus: "harmony",
+        focuses: ["harmony", "rhythm"],
+        notation: {json.dumps("de" if lang == "de" else "en")},
+        notationManual: false,
+        intervalNotation: {json.dumps("de" if lang == "de" else "en")},
+        intervalNotationManual: false,
+        hasPracticed: true,
+        showHomeQuickMixes: false,
+        exerciseTutorials: false,
+        singAlongTips: false,
+        singAlongIntroDone: true,
+        modesRootHintSeen: true,
+        chordRootHintSeen: true,
+        cadenceKeyHintSeen: true,
+        showAchievements: false,
+        showProgressHints: true,
+        weeklyGoalDays: 4,
+        dailyRoundLength: 12,
+        learningPath: {{ activeId: "songs-by-ear", startedDay: todayIdx - 14 }},
+        hearingComparisons: {{
+          majorMinor: {{
+            baseline: {{ day: todayIdx - 10, planVersion: 1, variant: "A", order: orderA, answers: answersA }},
+            followUp: {{ day: todayIdx, planVersion: 1, variant: "B", order: orderB, answers: answersB }}
+          }}
+        }},
+        levelStats: {{
+          "chord-arp-up:0": mastered(-13),
+          "chord-arp-up:1": mastered(-11),
+          "interval-chords:0": mastered(-12),
+          "interval-chords:1": mastered(-9),
+          "interval-melodic:1": mastered(-7),
+          "cadence:1": mastered(-5),
+          "cadence:1:last": mastered(-5),
+          "cadence:2:last": practiced(-1),
+          "cadence-minor:1:last": practiced(-2),
+          "tab-read:1": mastered(-6),
+          "tab-read:2": mastered(-4),
+          "tab-ear:1": mastered(-3),
+          "tab-ear:2": practiced(-1),
+          "rhythm-dictation:1": mastered(-5),
+          "rhythm-dictation:2": practiced(-1)
+        }},
+        reviewWeights: {{
+          "interval-melodic": {{ "m6": [3.4, todayIdx - 1], "tritone": [2.8, todayIdx - 2] }},
+          "interval-chords": {{ "dim": [3.2, todayIdx - 1], "m7b5": [2.5, todayIdx - 2] }},
+          "cadence": {{ "VI": [2.9, todayIdx - 1] }}
+        }},
+        reviewConfusions: {{
+          "interval-melodic": {{ "m6->M6": [3, todayIdx - 1] }},
+          "interval-chords": {{ "dim->min": [3, todayIdx - 1] }}
+        }},
+        examHistory: [
+          {{
+            id: "ex_demo_1",
+            examId: "cadence_l1",
+            category: "cadence",
+            title: {json.dumps("Kadenzen · Stufe 1" if lang == "de" else "Cadences · Level 1")},
+            score: 9,
+            total: 10,
+            pct: 90,
+            durationSec: 142,
+            passed: true,
+            strict: false,
+            timestamp: Date.now() - 4 * 86400000
+          }},
+          {{
+            id: "ex_demo_2",
+            examId: "interval_l1",
+            category: "interval",
+            title: {json.dumps("Intervalle · Stufe 1" if lang == "de" else "Intervals · Level 1")},
+            score: 8,
+            total: 10,
+            pct: 80,
+            durationSec: 128,
+            passed: true,
+            strict: false,
+            timestamp: Date.now() - 2 * 86400000
+          }}
+        ],
+        mixes: [
+          {{
+            id: "mix_demo_week",
+            name: {json.dumps("Wochen-Mix: Gehör & Gitarre" if lang == "de" else "Weekly Mix: Ear & Guitar")},
+            items: [
+              {{ mode: "interval-chords", level: 1, count: 4 }},
+              {{ mode: "cadence", level: 2, count: 4 }},
+              {{ mode: "tab-ear", level: 3, count: 4 }}
+            ]
+          }}
+        ],
+        achievements: {{
+          unlocked: unlockedMap,
+          stats: {{
+            practiceDays: practiceDayList,
+            practiceDayCounts: practiceDayCounts,
+            practiceDaySeconds: practiceDaySeconds,
+            practiceDayLog: practiceDayLog,
+            bestPracticeDaySeconds: 960,
+            solvedCount: 286,
+            dailyRoundsCompleted: 8,
+            knowledgeSeen: ["article:art-piano-comping", "article:art-4chords", "article:art-functional"]
+          }}
+        }}
+      }};
+
       try {{
         localStorage.clear();
+        localStorage.setItem("lauschebaer_practice_stats_v1", "on");
         localStorage.setItem("lauschebaer_visual_prefs_v1", {json.dumps(json.dumps(visual))});
-        localStorage.setItem("lauschebaer_profile_v1", {json.dumps(json.dumps(profile))});
+        localStorage.setItem("lauschebaer_profile_v1", JSON.stringify(profile));
       }} catch (_e) {{}}
       {native_js}
     }})();
@@ -538,6 +1024,7 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
     (async () => {{
       const wait = (ms) => new Promise(r => setTimeout(r, ms));
       const raf2 = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      window.__shotErrors = [];
 
       // Splash & Onboarding sicher ausblenden
       document.getElementById("startupSplash")?.remove();
@@ -555,66 +1042,114 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         audioEngine.playPercussion = () => {{}};
         audioEngine.triggerPercussion = () => {{}};
         audioEngine.playRootPad = () => {{}};
+        audioEngine.playIntonationCue = () => {{}};
+        audioEngine.playMelody = () => {{}};
       }}
+
+      // Laufende Zustände, Popovers, Dropdowns & Modals sauber zurücksetzen
       if (typeof stopPlayback === "function") stopPlayback();
       if (typeof stopMetronome === "function" && state?.metronome?.running) stopMetronome();
+      if (typeof stopTunerSession === "function") try {{ stopTunerSession(); }} catch (_e) {{}}
       if (typeof clearWarmupTimers === "function") clearWarmupTimers();
+      if (typeof clearFretboardTimers === "function") clearFretboardTimers();
       if (typeof stopExerciseTutorial === "function") stopExerciseTutorial({{ silent: true }});
-      if (typeof closeAllModals === "function") closeAllModals();
-      document.getElementById("mixerBackdrop")?.classList.add("modal-hidden");
-      document.getElementById("settingsBackdrop")?.classList.add("modal-hidden");
-      document.getElementById("aboutBackdrop")?.classList.add("modal-hidden");
-      document.getElementById("explorerPinBackdrop")?.classList.add("modal-hidden");
+      if (typeof closeWhySoundModal === "function") try {{ closeWhySoundModal(); }} catch (_e) {{}}
+      if (typeof closeSettingsSubView === "function") try {{ closeSettingsSubView(); }} catch (_e) {{}}
+      if (typeof closeFieldDropdown === "function") try {{ closeFieldDropdown(); }} catch (_e) {{}}
+      if (typeof closeTransientPopovers === "function") try {{ closeTransientPopovers(); }} catch (_e) {{}}
+      if (typeof setModalVisibility === "function") setModalVisibility(null);
+      document.querySelectorAll(".modal-backdrop").forEach(el => el.classList.add("modal-hidden"));
 
-      // Meilenstein-Toasts im Screenshot-Modus ausblenden, damit sie im Querformat keine Buttons verdecken
-      const allowMilestoneToast = false;
+      // Wissenssuche sauber leeren (falls vorheriger Shot gesucht hat)
+      const kSearch = document.getElementById("knowledgeSearchInput");
+      if (kSearch && kSearch.value) {{
+        kSearch.value = "";
+        kSearch.dispatchEvent(new Event("input", {{ bubbles: true }}));
+      }}
+
+      // Meilenstein-Toasts im Screenshot-Modus ausblenden
       const hideAppToast = () => {{
         const t = document.getElementById("appToast");
         if (t) {{
-          t.classList.remove("is-visible", "is-success", "is-error");
+          t.classList.remove("is-visible", "is-success", "is-error", "has-action");
           t.classList.add("hidden");
           t.textContent = "";
         }}
       }};
       hideAppToast();
 
-      // Profil-State konsistent setzen (Fokus-Badges, keine störenden Erst-Hinweise/Tutorials)
+      // Profil-State stabilisieren
       if (state.profile) {{
         state.profile.name = {json.dumps("Lena" if lang == "de" else "Alex")};
         state.profile.focus = "harmony";
-        state.profile.focuses = ["harmony"];
+        state.profile.focuses = ["harmony", "rhythm"];
         state.profile.hasPracticed = true;
         state.profile.exerciseTutorials = false;
         state.profile.singAlongTips = false;
         state.profile.singAlongIntroDone = true;
         state.profile.modesRootHintSeen = true;
+        state.profile.chordRootHintSeen = true;
         state.profile.cadenceKeyHintSeen = true;
-        state.profile.showAchievements = allowMilestoneToast;
+        state.profile.showAchievements = false;
+        state.profile.showProgressHints = true;
       }}
       if (typeof dismissModesRootHint === "function") dismissModesRootHint(true);
       if (typeof dismissCadenceKeyHint === "function") dismissCadenceKeyHint(true);
 
-      // Entdecker-Modus nur für Shot 16 aktivieren, sonst sauber deaktivieren
-      const wantExplorer = {json.dumps(shot_id == "16")};
+      // Entdecker-Modus nur für Shot 04 aktivieren
+      const wantExplorer = {json.dumps(shot_id == "04")};
       state.settings.explorerMode = wantExplorer;
       state.settings.explorerPinHash = wantExplorer && typeof hashExplorerPin === "function" ? hashExplorerPin("2580") : "";
       if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
 
-      // Theme, Appearance & Sprache setzen
+      // Sprache, Theme & Appearance sauber setzen (inkl. Lazy-Sprachpaket für alle 13 Sprachen)
+      const ensureI18nReady = (code) => new Promise(resolve => {{
+        if (typeof ensureI18nLanguageLoaded !== "function") return resolve(true);
+        let settled = false;
+        const done = () => {{ if (!settled) {{ settled = true; resolve(true); }} }};
+        const started = ensureI18nLanguageLoaded(code, done);
+        if (!started) done();
+        setTimeout(done, 2500);
+      }});
+
       state.settings.language = {json.dumps(lang)};
       state.settings.theme = {json.dumps(theme)};
       state.settings.appearance = {json.dumps(appearance)};
       state.settings.autoNextAfterCorrect = false;
       state.settings.playCorrectAnswerAudio = false;
       state.settings.onboardingDone = true;
-      if (typeof applyAppLanguage === "function") applyAppLanguage({json.dumps(lang)}, false);
+      await ensureI18nReady({json.dumps(lang)});
+      if (typeof refreshLanguageDependentUI === "function") {{
+        refreshLanguageDependentUI({json.dumps(lang)});
+      }} else if (typeof applyStaticDomLanguage === "function") {{
+        applyStaticDomLanguage({json.dumps(lang)});
+      }}
       if (typeof applyThemeAndAppearance === "function") {{
         applyThemeAndAppearance({json.dumps(theme)}, {json.dumps(appearance)});
       }} else {{
         document.documentElement.setAttribute("data-theme", {json.dumps(theme)});
         document.documentElement.setAttribute("data-appearance", {json.dumps(appearance)});
       }}
-      if (typeof refreshMascotsForCurrentTheme === "function") refreshMascotsForCurrentTheme();
+
+      // Lazy-Bundles sicher abwarten (HD-Maskottchen, Metal-HD, Wissen)
+      if ({json.dumps(theme == "metal")}) {{
+        if (typeof loadMascotMetalBundle === "function") await loadMascotMetalBundle();
+        if (typeof loadMascotMetalHdBundle === "function") await loadMascotMetalHdBundle();
+      }} else {{
+        if (typeof loadMascotHdBundle === "function") await loadMascotHdBundle();
+      }}
+      if (typeof refreshAllVisibleMascotsForTheme === "function") {{
+        refreshAllVisibleMascotsForTheme(true);
+      }}
+
+      const ensureKnowledgeReady = () => new Promise(resolve => {{
+        if (typeof ensureKnowledgeLanguageLoaded !== "function") return resolve(true);
+        let settled = false;
+        const done = () => {{ if (!settled) {{ settled = true; resolve(true); }} }};
+        const started = ensureKnowledgeLanguageLoaded({json.dumps(lang)}, done);
+        if (!started) done();
+        setTimeout(done, 2500);
+      }});
 
       // Sauberer Ausgangszustand
       if (state.exam?.active && typeof cleanupActiveExamState === "function") {{
@@ -623,7 +1158,7 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
       state.streakState = {{ count: 0, activeNoticeMilestone: 0, scopeKey: null }};
 
       const findChoiceButton = (targetKey, targetSymbol) => {{
-        const btns = Array.from(document.querySelectorAll("#optionsGrid button, .degrees-grid button, .degree-btn"));
+        const btns = Array.from(document.querySelectorAll("#optionsGrid button, #degreeButtonsGrid button, .degrees-grid button, .degree-btn"));
         const norm = (s) => String(s || "").trim().toLowerCase();
         const exactSym = norm(targetSymbol);
         const exactKey = norm(targetKey);
@@ -642,16 +1177,87 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         }}) || btns[0] || null;
       }};
 
-      const shotId = {json.dumps(shot_id)};
+      // Deterministische, aussagekräftige Sprechblase auf der Startseite (ohne Zufall)
+      const setDeterministicHeroThought = (preferTip = true) => {{
+        if (typeof LAUSCHEBAER_QUOTES === "undefined" || !Array.isArray(LAUSCHEBAER_QUOTES)) return;
+        const targetMode = state.settings.mode || "cadence";
+        let idx = -1;
+        if (preferTip) {{
+          idx = LAUSCHEBAER_QUOTES.findIndex(q => Array.isArray(q.modes) && q.modes.includes(targetMode));
+          if (idx < 0) idx = LAUSCHEBAER_QUOTES.findIndex(q => q.badge === "hero.listen");
+        }}
+        if (idx < 0) idx = 0;
+        state.currentQuoteIndex = idx;
+        state.heroQuoteContext = "continue:" + targetMode;
+        const item = typeof getLocalizedQuote === "function" ? getLocalizedQuote(idx) : null;
+        if (item) {{
+          const badgeEl = document.getElementById("quoteCategoryBadge");
+          const textEl = document.getElementById("heroQuoteText");
+          if (badgeEl) badgeEl.textContent = item.cat;
+          if (textEl) textEl.textContent = item.text;
+        }}
+        if (typeof rotateMascotSlot === "function") {{
+          const mood = LAUSCHEBAER_QUOTES[idx]?.badge === "hero.listen" ? "listening" : "idle";
+          rotateMascotSlot("heroMascotSvg", mood, {{ slot: "hero", forceRotate: true, animate: false }});
+        }}
+      }};
 
-      if (shotId === "01" || shotId === "14") {{
-        state.currentQuoteIndex = shotId === "01" ? 0 : 84;
+      const shotId = {json.dumps(shot_id)};
+      let customScrollApplied = false;
+
+      if (shotId === "01" || shotId === "02" || shotId === "31") {{
+        state.settings.mode = "cadence";
         switchView("home", {{ skipHistoryPush: true }});
-        if (typeof refreshCurrentQuoteLocalization === "function") refreshCurrentQuoteLocalization();
         if (typeof syncHomeFocusHighlights === "function") syncHomeFocusHighlights();
-        if (typeof renderHomeMascot === "function") renderHomeMascot();
-        document.querySelector(".main-content")?.scrollTo(0, 0);
-      }} else if (shotId === "02") {{
+        if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
+        if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
+        setDeterministicHeroThought(shotId !== "31");
+        if (shotId === "02") {{
+          // Gezielter Scroll-Zustand, damit Rauchglas-Lichtbrechung an der Kapsel & Header-Fade klar sichtbar sind
+          await raf2();
+          const scroller = document.querySelector(".main-content") || document.getElementById("viewHome");
+          if (scroller) {{
+            const maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+            scroller.scrollTop = Math.min(maxScroll, Math.round(window.innerWidth < 700 ? 225 : 175));
+            scroller.dispatchEvent(new Event("scroll", {{ bubbles: true }}));
+          }}
+          if (typeof syncHeadFade === "function") syncHeadFade();
+          customScrollApplied = true;
+        }}
+
+      }} else if (shotId === "03") {{
+        switchView("home", {{ skipHistoryPush: true }});
+        await raf2();
+        if (typeof openDailyRoundSummary === "function") {{
+          openDailyRoundSummary({{
+            kind: "daily",
+            completed: true,
+            done: 12,
+            firstTry: 10,
+            hasEncore: true,
+            encoreTopic: "majorMinor",
+            notes: {json.dumps(
+              [
+                "Den Moll-Dreiklang hast du zuletzt zweimal auf Anhieb erkannt.",
+                "Aufwärmen: alle 4 Klänge sofort erkannt.",
+                "Kadenzen Stufe 2: 3 von 4 auf Anhieb."
+              ] if lang == "de" else [
+                "You recognised the minor triad twice in a row on the first try.",
+                "Warm-up: all 4 sounds right on the first try.",
+                "Cadences Level 2: 3 of 4 on the first try."
+              ]
+            )}
+          }});
+        }}
+
+      }} else if (shotId === "04") {{
+        switchView("home", {{ skipHistoryPush: true }});
+        if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
+        if (typeof syncHomeFocusHighlights === "function") syncHomeFocusHighlights();
+        setDeterministicHeroThought(false);
+
+      }} else if (shotId === "05") {{
+        await ensureKnowledgeReady();
         state.settings.mode = "cadence";
         state.settings.difficulty = 2;
         state.settings.cadencePos = "last";
@@ -665,7 +1271,27 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         if (matchBtn && typeof handleAnswer === "function" && targetKey) {{
           handleAnswer(targetKey, matchBtn);
         }}
-      }} else if (shotId === "03") {{
+
+      }} else if (shotId === "06") {{
+        // Ambient-Theme + geöffnetes durchscheinendes Glas-Menü (#inlineKeyPopover) über Bühne & Sticker
+        state.settings.mode = "cadence";
+        state.settings.difficulty = 2;
+        state.settings.cadencePos = "last";
+        state.settings.keyMode = "easy";
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        document.querySelectorAll("#inlineKeyPopover .popover-pill-btn").forEach(b => {{
+          b.classList.toggle("active", b.dataset.keymode === "easy");
+        }});
+        const keyBtn = document.getElementById("moduleKeyBtn");
+        if (keyBtn && !keyBtn.classList.contains("hidden")) {{
+          keyBtn.click();
+        }} else {{
+          const bpmBtn = document.getElementById("moduleBpmBtn");
+          if (bpmBtn) bpmBtn.click();
+        }}
+
+      }} else if (shotId === "07") {{
         state.settings.mode = "solfege";
         state.settings.solfegeDifficulty = 2;
         switchView("exercise", {{ skipHistoryPush: true }});
@@ -674,9 +1300,10 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         const keyBtn = (targetMidi != null && document.getElementById(`solfegeKey_${{targetMidi}}`)) ||
                        document.querySelector("#solfegeKeyboardWrap .piano-white-key.key-in-scale");
         if (keyBtn) keyBtn.click();
-      }} else if (shotId === "04") {{
+
+      }} else if (shotId === "08") {{
         state.settings.mode = "notation-chords";
-        state.settings.notationDifficulty = 1;
+        state.settings.notationDifficulty = 2;
         switchView("exercise", {{ skipHistoryPush: true }});
         const ex = state.currentExercise;
         const targetKey = ex?.targetItem?.key || ex?.correctKey;
@@ -687,14 +1314,53 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         }} else if (matchBtn) {{
           matchBtn.click();
         }}
-      }} else if (shotId === "05") {{
+
+      }} else if (shotId === "09") {{
+        state.settings.mode = "notation-melody-dictation";
+        state.settings.notationDifficulty = 2;
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        const ex = state.currentExercise;
+        if (ex && Array.isArray(ex.targetBars) && typeof cloneMelodyDictBars === "function") {{
+          ex.draftBars = cloneMelodyDictBars(ex.targetBars);
+          const barIdx = ex.draftBars.length > 1 ? 1 : 0;
+          const bar = ex.draftBars[barIdx];
+          if (Array.isArray(bar) && bar.length > 0) {{
+            const lastNote = [...bar].reverse().find(ev => !ev.isRest && Number.isFinite(ev.step));
+            if (lastNote) lastNote.step += 1;
+          }}
+          if (typeof finishMelodyDictation === "function") {{
+            finishMelodyDictation(ex, false);
+          }}
+        }}
+
+      }} else if (shotId === "10") {{
+        // Zweistimmiges Diktat (Stufe 2): beide Systeme (Violin- & Bassschlüssel) vollständig gelöst
+        state.settings.mode = "notation-two-voice";
+        state.settings.notationTwoVoiceLevel = 2;
+        state.settings.notationDifficulty = 2;
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        const ex = state.currentExercise;
+        if (ex && ex.isTwoVoiceDictation && ex.score?.voices && ex.editor?.drafts && typeof cloneMelodyDictBars === "function") {{
+          const req = Array.isArray(ex.requiredVoices) && ex.requiredVoices.length ? ex.requiredVoices : ["upper"];
+          for (const vid of req) {{
+            if (ex.score.voices[vid]?.bars) {{
+              ex.editor.drafts[vid] = cloneMelodyDictBars(ex.score.voices[vid].bars);
+            }}
+          }}
+          if (typeof finishTwoVoiceDictation === "function") {{
+            finishTwoVoiceDictation(ex, false);
+          }}
+        }}
+
+      }} else if (shotId === "11") {{
         state.settings.mode = "rhythm-dictation";
-        state.settings.rhythmDifficulty = 2;
+        state.settings.rhythmDictationDifficulty = 2;
         switchView("exercise", {{ skipHistoryPush: true }});
         const ex = state.currentExercise;
-        // Erste zwei Schläge richtig lösen, damit Notenbild im 4-Schlag-Raster live in Aktion zu sehen ist
         for (let step = 0; step < 2; step++) {{
-          const beatKey = ex?.beats?.[step]?.key || ex?.targetCells?.[step]?.key || ex?.cells?.[step]?.key;
+          const beatKey = ex?.rhythmSlots?.[step]?.cell?.key || ex?.beats?.[step]?.key;
           const matchBtn = findChoiceButton(beatKey, beatKey);
           if (beatKey && typeof handleAnswer === "function") {{
             handleAnswer(beatKey, matchBtn);
@@ -702,21 +1368,56 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
             matchBtn.click();
           }}
         }}
-      }} else if (shotId === "06") {{
+
+      }} else if (shotId === "12") {{
+        state.settings.mode = "jazz-phrases";
+        state.settings.jazzPhraseLevel = 1;
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        const ex = state.currentExercise;
+        const targetKey = ex?.targetItem?.key;
+        if (targetKey && typeof evaluateJazzPhraseChoice === "function") {{
+          const btn = document.querySelector(`[data-choice="${{targetKey}}"], [data-jazz-choice="${{targetKey}}"]`);
+          evaluateJazzPhraseChoice(ex, targetKey, btn, {{}});
+        }}
+
+      }} else if (shotId === "13") {{
+        state.settings.mode = "prod-soundstage";
+        state.settings.prodSoundstageDifficulty = 3;
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        const ex = state.currentExercise;
+        if (ex && ex.targetItem && typeof handleSoundstageSliderSubmit === "function") {{
+          const targetPct = Math.round((Number(ex.targetItem.pan) || 0) * 100);
+          const guessPct = Math.max(-100, Math.min(100, targetPct + (targetPct > 0 ? -12 : 12)));
+          ex.sliderPct = guessPct;
+          const slider = document.getElementById("soundstagePanSlider");
+          if (slider) slider.value = String(guessPct);
+          handleSoundstageSliderSubmit();
+        }}
+
+      }} else if (shotId === "14") {{
+        openWarmupView("arpeggio-focus", {{ returnView: "home" }});
+        state.warmup.stepIndex = 1;
+        state.warmup.status = "running";
+        renderWarmupView();
+        updateWarmupKeyboardHighlights(60, [60, 64, 67, 72]);
+
+      }} else if (shotId === "15") {{
         startCategoryExam("cadence", "cadence_l2");
-        if (state.exam) state.exam.startedAt = Date.now() - 164000;
+        if (state.exam) state.exam.startedWallMs = Date.now() - 158000;
         await raf2();
         const totalQ = state.exam?.totalQuestions || 10;
         for (let i = 0; i < totalQ && state.exam?.active; i++) {{
           const ex = state.currentExercise;
           const targetKey = ex?.targetItem?.key;
           const targetSym = ex?.targetItem?.symbol || ex?.targetItem?.label || targetKey;
-          const btns = Array.from(document.querySelectorAll("#optionsGrid button, .degrees-grid button, .degree-btn"));
+          const btns = Array.from(document.querySelectorAll("#optionsGrid button, #degreeButtonsGrid button, .degrees-grid button, .degree-btn"));
           const rightBtn = findChoiceButton(targetKey, targetSym);
           const wrongBtn = btns.find(b => b !== rightBtn);
           const wantWrong = (i === 1 || i === 5) && wrongBtn;
           if (wantWrong && typeof handleAnswer === "function") {{
-            const altKey = ex?.options?.find(o => o.key !== targetKey)?.key || "IV";
+            const altKey = ex?.choices?.find(o => o.key !== targetKey)?.key || ex?.options?.find(o => o.key !== targetKey)?.key || "IV";
             handleAnswer(altKey, wrongBtn);
           }} else if (rightBtn && typeof handleAnswer === "function" && targetKey) {{
             handleAnswer(targetKey, rightBtn);
@@ -726,21 +1427,85 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
           if (state.exam?.active && state.exam.currentIdx < state.exam.totalQuestions - 1 && typeof advanceExamQuestion === "function") {{
             advanceExamQuestion();
           }} else if (state.exam?.active && typeof completeCategoryExam === "function") {{
+            state.exam.startedWallMs = Date.now() - 158000;
             completeCategoryExam();
           }}
         }}
         document.querySelector("#viewExamResult")?.scrollTo(0, 0);
-        document.querySelector(".main-content")?.scrollTo(0, 0);
-      }} else if (shotId === "07") {{
-        openWarmupView("arpeggio-focus", {{ returnView: "home" }});
-        state.warmup.stepIndex = 1;
-        state.warmup.status = "running";
-        renderWarmupView();
-        updateWarmupKeyboardHighlights(60, [60, 64, 67, 72]);
-      }} else if (shotId === "08") {{
+
+      }} else if (shotId === "16") {{
+        if (state.profile) state.profile.fretboardTab = true;
+        openFretboardView("tools");
+        await raf2();
+        const tabBtn = document.getElementById("fbTabToggleBtn");
+        if (tabBtn && tabBtn.getAttribute("aria-pressed") !== "true") {{
+          tabBtn.click();
+          await raf2();
+        }}
+        if (typeof markFretboardTabBeat === "function") markFretboardTabBeat(2, 5000);
+        if (typeof pulseFretboardPosition === "function") pulseFretboardPosition(3, 2, 5000, 5000);
+
+      }} else if (shotId === "17") {{
+        state.settings.mode = "tab-ear";
+        state.settings.tabEarLevel = 3;
+        state.settings.tabInstrument = "guitar";
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        const ex = state.currentExercise;
+        const wrongKey = ex?.choices?.find(k => k !== ex?.targetItem?.key);
+        if (wrongKey && typeof evaluateTabEarAnswer === "function") {{
+          evaluateTabEarAnswer(ex, wrongKey, null);
+        }}
+
+      }} else if (shotId === "18") {{
+        // Griffe setzen (Stufe 3): Deterministischer D-Dur-Akkord inkl. × auf tiefer E-Saite & 0 auf D-Saite!
+        state.settings.mode = "tab-place";
+        state.settings.tabPlaceLevel = 3;
+        state.settings.tabInstrument = "guitar";
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        if (typeof buildTabPlaceExercise === "function" && typeof listTabPlaceGrips === "function" && typeof cycleTabPlaceNote === "function") {{
+          const grips = listTabPlaceGrips("2:maj", 3) || [];
+          const pick = grips[0];
+          if (pick) {{
+            const ex = buildTabPlaceExercise(3, "2:maj", {{ from: pick.from, grip: pick.frets }});
+            state.currentExercise = ex;
+            if (typeof renderTabPlaceExercise === "function") renderTabPlaceExercise({{ ex }});
+            if (typeof refreshTabPlaceView === "function") refreshTabPlaceView(ex);
+            await raf2();
+            pick.frets.forEach((f, s) => {{
+              if (f >= 0) {{
+                cycleTabPlaceNote(ex, {{ s, f }});
+              }} else if (s === 0) {{
+                // Zweimal tippen setzt das neue ×-Dämpfsymbol auf der ungespielten tiefen E-Saite
+                cycleTabPlaceNote(ex, {{ s, f: 0 }});
+                cycleTabPlaceNote(ex, {{ s, f: 0 }});
+              }}
+            }});
+            if (typeof checkTabPlaceChord === "function") {{
+              checkTabPlaceChord(ex, null, {{}});
+            }}
+          }}
+        }}
+
+      }} else if (shotId === "19") {{
+        if (typeof openLearningPathDetail === "function") {{
+          openLearningPathDetail("songs-by-ear");
+        }} else {{
+          switchView("paths", {{ skipHistoryPush: true }});
+        }}
+
+      }} else if (shotId === "20") {{
+        switchView("space", {{ skipHistoryPush: true }});
+        await raf2();
+        if (typeof openHearingComparisonResult === "function") {{
+          openHearingComparisonResult("majorMinor");
+        }}
+
+      }} else if (shotId === "21") {{
         switchView("tools", {{ skipHistoryPush: true }});
-        document.querySelector(".main-content")?.scrollTo(0, 0);
-      }} else if (shotId === "09") {{
+
+      }} else if (shotId === "22") {{
         openMetronomeView("tools");
         setMetronomeBpm(108);
         state.metronome.running = true;
@@ -752,38 +1517,156 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         }});
         document.getElementById("metroTapCircle")?.classList.add("is-beat-accent");
         document.getElementById("metroPendulumTrack")?.classList.add("swing-right", "is-accent-hit");
-        document.querySelector(".main-content")?.scrollTo(0, 0);
-      }} else if (shotId === "10") {{
-        openFretboardView("tools");
-        document.querySelector(".main-content")?.scrollTo(0, 0);
-      }} else if (shotId === "11") {{
+
+      }} else if (shotId === "23") {{
+        if (typeof openTunerView === "function") {{
+          openTunerView("tools");
+        }} else {{
+          switchView("tuner", {{ skipHistoryPush: true }});
+        }}
+        await raf2();
+        if (typeof _tuner === "object" && _tuner) {{
+          _tuner.running = true;
+          _tuner.starting = false;
+          _tuner.smoothCents = 0.4;
+          _tuner.displayMidi = 69;
+          _tuner.lastFreq = 440.1;
+          _tuner.lastClarity = 0.96;
+        }}
+        const display = document.getElementById("tunerDisplay");
+        if (display) {{
+          display.classList.remove("is-idle", "is-quiet", "is-flat", "is-sharp");
+          display.classList.add("is-in-tune", "is-running");
+        }}
+        if (typeof syncTunerStartButton === "function") syncTunerStartButton();
+        const statusEl = document.getElementById("tunerStatus");
+        if (statusEl) {{
+          statusEl.textContent = {json.dumps("Mikrofon aktiv · Sauber auf A4 eingestimmt (100 % lokal)" if lang == "de" else "Microphone active · In tune on A4 (100% local)")};
+        }}
+        if (typeof buildTunerGauge === "function") buildTunerGauge();
+        if (typeof renderTunerReadout === "function") {{
+          renderTunerReadout({{ midi: 69, freq: 440.1, cents: 0.4, flat: false, tol: 4 }});
+        }}
+        if (typeof setTunerNeedle === "function") setTunerNeedle(0.4);
+        if (typeof drawTunerSpectrum === "function") drawTunerSpectrum(440.1, 440.0, true);
+
+      }} else if (shotId === "24") {{
+        state.circleOfFifthsState = {{ idx: 2, ringMode: "major", tab: "chords" }};
+        switchView("circle", {{ skipHistoryPush: true }});
+
+      }} else if (shotId === "25") {{
         openNashvilleView("tools");
         state.nashvilleState = {{ keyIdx: 7, mode: "major", capoKeyIdx: 9, capoMode: "major", capoFret: 2 }};
         renderNashvilleView();
-        document.querySelector(".main-content")?.scrollTo(0, 0);
-      }} else if (shotId === "12") {{
-        state.circleOfFifthsState = {{ idx: 2, ringMode: "major", tab: "chords" }};
-        switchView("circle", {{ skipHistoryPush: true }});
-        document.querySelector(".main-content")?.scrollTo(0, 0);
-      }} else if (shotId === "13") {{
-        openKnowledgeArticle("art-4chords");
-        document.querySelector(".main-content")?.scrollTo(0, 0);
-      }} else if (shotId === "15") {{
+
+      }} else if (shotId === "26") {{
+        // Interaktiver Klavier-Artikel „Vom Akkordblatt zum Song“ mitten im Groove-Beispiel mit leuchtenden Tasten
+        await ensureKnowledgeReady();
+        openKnowledgeArticle("art-piano-comping");
+        await raf2();
+        const fig = document.querySelector('[data-comping-figure="groove"]') || document.querySelector('[data-comping-figure]');
+        if (fig) {{
+          const key = fig.dataset.compingFigure || "groove";
+          if (typeof showPianoCompingBar === "function") showPianoCompingBar(fig, key, 0);
+          if (typeof markPianoCompingStep === "function") markPianoCompingStep(fig, 4);
+          await raf2();
+          fig.scrollIntoView({{ block: "center", behavior: "instant" }});
+          if (typeof syncHeadFade === "function") syncHeadFade();
+          customScrollApplied = true;
+        }}
+
+      }} else if (shotId === "27") {{
+        // Wissens-Hub im Ambient-Dunkelmodus mit aktiver Glaspillen-Suche & hervorgehobenen Treffern
+        await ensureKnowledgeReady();
+        switchView("knowledge", {{ skipHistoryPush: true }});
+        await raf2();
+        const inp = document.getElementById("knowledgeSearchInput");
+        if (inp) {{
+          inp.value = {json.dumps("Kadenz" if lang == "de" else "Cadence")};
+          inp.dispatchEvent(new Event("input", {{ bubbles: true }}));
+        }}
+
+      }} else if (shotId === "28") {{
+        await ensureKnowledgeReady();
+        state.settings.mode = "interval-melodic";
+        state.settings.intervalDifficulty = 4;
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        const ex = state.currentExercise;
+        const targetKey = ex?.targetItem?.key;
+        const targetSemis = ex?.targetItem?.semitones;
+        const pool = (ex?.choices || ex?.options || []).map(o => (typeof o === "string" ? o : o?.key)).filter(Boolean);
+        const wrongKey = pool.find(k => {{
+          if (k === targetKey) return false;
+          const d = typeof getLocalizedIntervalDef === "function" ? getLocalizedIntervalDef(k) : null;
+          return d && Number.isFinite(targetSemis) && Math.abs(d.semitones - targetSemis) === 1;
+        }}) || pool.find(k => k !== targetKey);
+        if (wrongKey && typeof handleAnswer === "function") {{
+          const wrongBtn = findChoiceButton(wrongKey, wrongKey);
+          handleAnswer(wrongKey, wrongBtn);
+          await raf2();
+        }}
+        if (typeof openWhySoundModal === "function") {{
+          openWhySoundModal();
+        }}
+
+      }} else if (shotId === "29") {{
+        switchView("space", {{ skipHistoryPush: true }});
+        await raf2();
+        if (typeof openHomeworkShareForMix === "function") {{
+          openHomeworkShareForMix("mix_demo_week");
+        }} else if (typeof openHomeworkShareModal === "function") {{
+          openHomeworkShareModal({{ kind: "exercise", mode: "tab-ear", level: 3 }});
+        }}
+
+      }} else if (shotId === "30") {{
+        // Neue Unteransicht „Einstellungen teilen“ mit Unterrichts-/Eltern-Setup, Glas-Segmenten & In-App-Dropdown
         switchView("home", {{ skipHistoryPush: true }});
-        document.getElementById("openMixerBtn")?.click();
+        await raf2();
+        if (typeof openSettingsModal === "function") openSettingsModal();
+        await wait(60);
+        if (typeof openSettingsSubView === "function") openSettingsSubView("share-settings");
+        await raf2();
+        const titleInput = document.getElementById("settingsShareTitleInput");
+        if (titleInput) {{
+          titleInput.value = {json.dumps("Gitarren-Einstieg · Gruppe A" if lang == "de" else "Guitar Starter · Group A")};
+          titleInput.dispatchEvent(new Event("input", {{ bubbles: true }}));
+        }}
+        if (typeof setSettingsShareValue === "function") {{
+          setSettingsShareValue("instruments", ["Gitarre"]);
+          setSettingsShareValue("path", "tabs-read");
+        }}
+
+      }} else if (shotId === "32") {{
+        switchView("home", {{ skipHistoryPush: true }});
+        await raf2();
+        if (typeof openSettingsModal === "function") openSettingsModal();
+        await wait(60);
+        if (typeof openSettingsSubView === "function") openSettingsSubView("color-vision");
+
+      }} else if (shotId === "33") {{
+        switchView("home", {{ skipHistoryPush: true }});
+        openMixerModal();
         await wait(60);
         document.getElementById("mixerTabReverbBtn")?.click();
-      }} else if (shotId === "16") {{
-        state.currentQuoteIndex = 0;
-        switchView("home", {{ skipHistoryPush: true }});
-        if (typeof refreshCurrentQuoteLocalization === "function") refreshCurrentQuoteLocalization();
-        if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
-        if (typeof syncHomeFocusHighlights === "function") syncHomeFocusHighlights();
-      }} else if (shotId === "17") {{
+
+      }} else if (shotId === "34") {{
         switchView("space", {{ skipHistoryPush: true }});
+        if (typeof renderProfileAccountView === "function") renderProfileAccountView();
+        if (typeof renderPracticeCalendar === "function") renderPracticeCalendar();
+        if (typeof renderSpaceTrickyList === "function") renderSpaceTrickyList();
       }}
 
-      document.querySelectorAll(".view-container, .main-content").forEach(el => {{ el.scrollTop = 0; }});
+      if (!customScrollApplied) {{
+        document.querySelectorAll(".view-container, .main-content").forEach(el => {{ el.scrollTop = 0; }});
+      }}
+      // Bei Griffbrett „Als Tab“ leicht nach unten scrollen, damit Tabulatur + Spiel-Marker voll im Bild stehen
+      if (shotId === "16" && window.innerHeight < 1000) {{
+        const tabStrip = document.getElementById("fbTabStrip");
+        if (tabStrip) {{
+          tabStrip.scrollIntoView({{ block: "end", behavior: "instant" }});
+        }}
+      }}
       await document.fonts.ready;
       window.dispatchEvent(new Event("resize"));
       await raf2();
@@ -793,15 +1676,48 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
       if (typeof syncExerciseLandscapeDock === "function" && state.currentView === "warmup") {{
         syncExerciseLandscapeDock(document.getElementById("viewWarmup"));
       }}
+      if (typeof syncHeadFade === "function") syncHeadFade();
+
+      // Sichtbare Bilder (Maskottchen/HD) vollständig dekodieren lassen und kurze Feedback-Pulse ausschwingen lassen
+      const visibleImgs = Array.from(document.querySelectorAll("img")).filter(img => img.src && img.offsetParent !== null);
+      await Promise.all(visibleImgs.map(img => img.decode ? img.decode().catch(() => {{}}) : Promise.resolve()));
+      if (document.activeElement && typeof document.activeElement.blur === "function") {{
+        document.activeElement.blur();
+      }}
       await raf2();
-      if (!allowMilestoneToast) hideAppToast();
-      await wait(160);
-      if (!allowMilestoneToast) hideAppToast();
+      hideAppToast();
+      await wait(420);
+      hideAppToast();
+
+      // Automatische Qualitätsprüfung pro Shot
+      const brokenImages = visibleImgs.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.id || img.alt || img.src.slice(0, 48));
+      const openModal = typeof getOpenModalName === "function" ? getOpenModalName() : null;
+      let capsuleOverlap = false;
+      if (!openModal && state.currentView === "exercise") {{
+        const bar = document.querySelector("#exerciseActionBar, .exercise-transport-bar, .exercise-bottom-bar");
+        const btns = Array.from(document.querySelectorAll("#optionsGrid button, #degreeButtonsGrid button, #solfegeKeyboardWrap button")).filter(el => el.offsetParent !== null);
+        if (bar && btns.length) {{
+          const br = bar.getBoundingClientRect();
+          if (br.height > 0 && br.top > window.innerHeight * 0.5) {{
+            capsuleOverlap = btns.some(b => b.getBoundingClientRect().bottom > br.top + 4);
+          }}
+        }}
+      }}
+      const activeEl = openModal
+        ? document.querySelector(".modal-backdrop:not(.modal-hidden) .modal-dialog")
+        : document.querySelector("#viewExercise:not(.hidden), .view-container:not(.hidden), [id^='view']:not(.hidden)");
+      const emptyView = !activeEl || activeEl.getBoundingClientRect().height < 40;
+
       return {{
         view: state.currentView,
+        modal: openModal,
         theme: document.documentElement.getAttribute("data-theme"),
         appearance: document.documentElement.getAttribute("data-appearance"),
-        lang: document.documentElement.getAttribute("lang")
+        lang: document.documentElement.getAttribute("lang"),
+        errors: (window.__shotErrors || []).slice(-5),
+        brokenImages,
+        capsuleOverlap,
+        emptyView
       }};
     }})();
     """
@@ -810,22 +1726,70 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
 def generate_gallery_html(manifest: dict, out_dir: Path):
     items_json = json.dumps(manifest["items"], ensure_ascii=False)
     meta = manifest["meta"]
-    html = f"""<!doctype html>
-<html lang="de">
+
+    used_langs = sorted({it["lang"] for it in manifest["items"]})
+    used_plats = [p for p in PLATFORMS if any(it["platform"] == p for it in manifest["items"])]
+    used_cats = [c for c in CATEGORY_LABELS if any(it["category"] == c for it in manifest["items"])]
+    used_themes = [t for t in THEME_LABELS if any(it["theme"] == t for it in manifest["items"])]
+    plat_short_map = {p: PLATFORMS[p]["short_de"] for p in used_plats}
+
+    lang_pills = "".join(f'<button class="pill" data-val="{l}">{l.upper()}</button>' for l in used_langs)
+    plat_pills = "".join(
+        f'<button class="pill" data-val="{p}">{PLATFORMS[p]["label_de"]}</button>' for p in used_plats
+    )
+    cat_pills = "".join(
+        f'<button class="pill" data-val="{c}">{CATEGORY_LABELS[c]["de"]}</button>' for c in used_cats
+    )
+    theme_pills = "".join(
+        f'<button class="pill" data-val="{t}">{THEME_LABELS[t]["de"]}</button>' for t in used_themes
+    )
+
+    page = f"""<!doctype html>
+<html lang="de" data-ui-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lauscher • Screenshot-Datenbank ({meta['version']['name']})</title>
+  <title>Lauscher • Screenshot-Bibliothek 3.0 ({meta['version']['name']})</title>
   <style>
     :root {{
       --bg: #FAF7F2;
       --card: #FFFFFF;
       --warm: #F3EFE6;
-      --ink: #2E3147;
-      --muted: #666B82;
+      --thumb: #E8E3D9;
+      --thumb-dark: #16181F;
+      --ink: #25293E;
+      --muted: #5F657C;
       --sage: #2E6F4E;
-      --sage-soft: #E5F4EB;
-      --border: rgba(46, 49, 71, 0.13);
+      --sage-soft: #E3F3EA;
+      --amber: #9C4A1A;
+      --amber-soft: #FBE9DC;
+      --lilac: #4F3F8F;
+      --lilac-soft: #ECE8FA;
+      --warn: #B42318;
+      --warn-soft: #FEECEB;
+      --border: rgba(37, 41, 62, 0.13);
+      --shadow: 0 4px 18px rgba(37, 41, 62, 0.06);
+      --shadow-hover: 0 12px 28px rgba(37, 41, 62, 0.12);
+    }}
+    html[data-ui-theme="dark"] {{
+      --bg: #15181E;
+      --card: #1E222B;
+      --warm: #272C37;
+      --thumb: #2A2F3A;
+      --thumb-dark: #101218;
+      --ink: #EEF0F6;
+      --muted: #A3A9BC;
+      --sage: #7ED4A8;
+      --sage-soft: rgba(126, 212, 168, 0.16);
+      --amber: #F5B584;
+      --amber-soft: rgba(245, 181, 132, 0.16);
+      --lilac: #C5BAFF;
+      --lilac-soft: rgba(197, 186, 255, 0.16);
+      --warn: #FF8E85;
+      --warn-soft: rgba(255, 142, 133, 0.16);
+      --border: rgba(238, 240, 246, 0.12);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+      --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.48);
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
@@ -834,42 +1798,67 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
       color: var(--ink);
       line-height: 1.45;
       padding: 24px;
+      transition: background 0.18s ease, color 0.18s ease;
     }}
+    header, .toolbar, .status-bar, .grid {{ max-width: 1480px; margin-left: auto; margin-right: auto; }}
     header {{
-      max-width: 1380px;
-      margin: 0 auto 20px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
       gap: 12px;
     }}
-    h1 {{ font-size: 1.55rem; font-weight: 800; }}
-    .meta {{ font-size: 0.86rem; color: var(--muted); }}
+    h1 {{ font-size: 1.55rem; font-weight: 800; letter-spacing: -0.015em; }}
+    .meta {{ font-size: 0.84rem; color: var(--muted); margin-top: 3px; }}
+    .header-actions {{ display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }}
+    .ui-btn {{
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }}
+    .ui-btn:hover {{ border-color: var(--sage); }}
     .toolbar {{
-      max-width: 1380px;
-      margin: 0 auto 22px;
+      margin-bottom: 18px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px 16px;
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }}
+    .toolbar-row {{
+      display: flex;
       flex-wrap: wrap;
-      gap: 12px 18px;
+      gap: 10px 18px;
       align-items: center;
-      box-shadow: 0 4px 14px rgba(46, 49, 71, 0.05);
     }}
     .filter-group {{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }}
-    .filter-label {{ font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-right: 4px; }}
+    .filter-label {{
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 2px;
+    }}
     .pill {{
       border: 1.5px solid var(--border);
       background: var(--warm);
       color: var(--ink);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.82rem;
+      padding: 4px 11px;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }}
     .pill.active {{
       background: var(--sage-soft);
@@ -878,60 +1867,73 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
     }}
     .search {{
       margin-left: auto;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.85rem;
-      min-width: 210px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      min-width: 240px;
       background: var(--bg);
       color: var(--ink);
     }}
-    .count-bar {{
-      max-width: 1380px;
-      margin: 0 auto 14px;
-      font-size: 0.85rem;
+    .status-bar {{
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
       color: var(--muted);
       font-weight: 600;
     }}
+    .qa-summary {{ display: flex; gap: 8px; flex-wrap: wrap; }}
+    .qa-chip {{
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }}
+    .qa-chip.warn {{ background: var(--warn-soft); color: var(--warn); }}
     .grid {{
-      max-width: 1380px;
-      margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 18px;
     }}
     .card {{
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 16px rgba(46, 49, 71, 0.06);
+      box-shadow: var(--shadow);
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }}
-    .card:hover {{ transform: translateY(-2px); box-shadow: 0 10px 26px rgba(46, 49, 71, 0.11); }}
+    .card:hover {{ transform: translateY(-2px); box-shadow: var(--shadow-hover); }}
     .thumb-wrap {{
-      background: #E8E3D9;
+      background: var(--thumb);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 14px;
       cursor: zoom-in;
-      height: 290px;
+      height: 300px;
+      position: relative;
     }}
-    .card[data-appearance="dark"] .thumb-wrap {{ background: #191B22; }}
+    .card[data-appearance="dark"] .thumb-wrap {{ background: var(--thumb-dark); }}
     .thumb-wrap img {{
       max-width: 100%;
       max-height: 100%;
-      border-radius: 10px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      border-radius: 11px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
       object-fit: contain;
     }}
-    .card-body {{ padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }}
+    .card-body {{ padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 7px; flex: 1; }}
     .badges {{ display: flex; flex-wrap: wrap; gap: 5px; }}
     .badge {{
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
@@ -939,112 +1941,238 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
       color: var(--ink);
     }}
     .badge.tag {{ background: var(--sage-soft); color: var(--sage); }}
-    .card-title {{ font-size: 0.96rem; font-weight: 800; }}
-    .card-caption {{ font-size: 0.82rem; color: var(--muted); flex: 1; }}
-    .card-path {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); word-break: break-all; }}
+    .badge.new {{ background: var(--lilac-soft); color: var(--lilac); }}
+    .badge.store {{ background: var(--amber-soft); color: var(--amber); }}
+    .badge.warn {{ background: var(--warn-soft); color: var(--warn); }}
+    .card-title {{ font-size: 0.95rem; font-weight: 800; }}
+    .card-caption {{ font-size: 0.81rem; color: var(--muted); flex: 1; }}
+    .card-foot {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }}
+    .card-path {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }}
+    .copy-btn {{
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--warm);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }}
+    .copy-btn:hover {{ border-color: var(--sage); color: var(--sage); }}
     .lightbox {{
       position: fixed;
       inset: 0;
-      background: rgba(15, 17, 26, 0.88);
+      background: rgba(11, 13, 20, 0.92);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       flex-direction: column;
       gap: 12px;
-      padding: 24px;
+      padding: 20px 24px;
       z-index: 100;
     }}
     .lightbox.open {{ display: flex; }}
-    .lightbox img {{
-      max-width: 92vw;
-      max-height: 82vh;
-      border-radius: 12px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    .lb-top {{
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }}
-    .lightbox-meta {{ color: #F2F4F8; text-align: center; max-width: 780px; }}
-    .lightbox-meta strong {{ display: block; font-size: 1rem; margin-bottom: 4px; }}
-    .lightbox-meta span {{ font-size: 0.85rem; color: #C2C8D6; }}
-    .lb-close {{
-      position: fixed;
-      top: 18px;
-      right: 22px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    .lb-switchers {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
+    .lb-pill {{
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #F2F4F8;
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }}
+    .lb-pill.active {{ background: #2E6F4E; border-color: #7ED4A8; color: #FFFFFF; }}
+    .lb-actions {{ display: flex; gap: 8px; align-items: center; }}
+    .lb-stage {{
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }}
+    .lightbox img {{
+      max-width: 92vw;
+      max-height: 74vh;
+      border-radius: 12px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
+    }}
+    .lightbox-meta {{ color: #F2F4F8; text-align: center; max-width: 860px; }}
+    .lightbox-meta strong {{ display: block; font-size: 0.98rem; margin-bottom: 3px; }}
+    .lightbox-meta span {{ font-size: 0.83rem; color: #C2C8D6; }}
+    .lightbox-sub {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.73rem; color: #9BA3B8; margin-top: 4px; }}
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Lauscher • Screenshot-Datenbank</h1>
+      <h1>Lauscher • Screenshot-Bibliothek 3.0</h1>
       <div class="meta">Version {meta['version']['name']} (Build {meta['version']['build']}) • Commit <code>{meta['gitCommit']}</code> • Erstellt: {meta['generatedAt']}</div>
+    </div>
+    <div class="header-actions">
+      <button id="resetFiltersBtn" class="ui-btn" type="button">Filter zurücksetzen</button>
+      <button id="uiThemeToggle" class="ui-btn" type="button">Dunkelmodus</button>
     </div>
   </header>
 
   <section class="toolbar">
-    <div class="filter-group" data-filter="lang">
-      <span class="filter-label">Sprache</span>
-      <button class="pill active" data-val="all">Alle</button>
-      <button class="pill" data-val="de">DE</button>
-      <button class="pill" data-val="en">EN</button>
+    <div class="toolbar-row">
+      <div class="filter-group" data-filter="lang">
+        <span class="filter-label">Sprache</span>
+        <button class="pill active" data-val="all">Alle</button>
+        {lang_pills}
+      </div>
+      <div class="filter-group" data-filter="platform">
+        <span class="filter-label">Format</span>
+        <button class="pill active" data-val="all">Alle</button>
+        {plat_pills}
+      </div>
+      <div class="filter-group" data-filter="appearance">
+        <span class="filter-label">Modus</span>
+        <button class="pill active" data-val="all">Alle</button>
+        <button class="pill" data-val="light">Hell</button>
+        <button class="pill" data-val="dark">Dunkel</button>
+      </div>
+      <div class="filter-group" data-filter="highlight">
+        <span class="filter-label">Fokus</span>
+        <button class="pill active" data-val="all">Alle</button>
+        <button class="pill" data-val="store">Store-Kandidaten</button>
+        <button class="pill" data-val="new">Neu im Update</button>
+        <button class="pill" data-val="issues">Nur Auffälligkeiten</button>
+      </div>
+      <input id="searchInput" class="search" type="search" placeholder="Suchen (z. B. Rauchglas, Klavier, Ambient, QR)…">
     </div>
-    <div class="filter-group" data-filter="platform">
-      <span class="filter-label">Format</span>
-      <button class="pill active" data-val="all">Alle</button>
-      <button class="pill" data-val="app">App (Hoch)</button>
-      <button class="pill" data-val="app-landscape">App (Quer)</button>
-      <button class="pill" data-val="webapp">Webapp</button>
+    <div class="toolbar-row">
+      <div class="filter-group" data-filter="category">
+        <span class="filter-label">Bereich</span>
+        <button class="pill active" data-val="all">Alle</button>
+        {cat_pills}
+      </div>
+      <div class="filter-group" data-filter="theme">
+        <span class="filter-label">Theme</span>
+        <button class="pill active" data-val="all">Alle</button>
+        {theme_pills}
+      </div>
     </div>
-    <div class="filter-group" data-filter="theme">
-      <span class="filter-label">Theme</span>
-      <button class="pill active" data-val="all">Alle</button>
-      <button class="pill" data-val="waldlichtung">Folk</button>
-      <button class="pill" data-val="morgentau">Klassik</button>
-      <button class="pill" data-val="abenddaemmerung">Jazz</button>
-      <button class="pill" data-val="ambient">Ambient</button>
-      <button class="pill" data-val="metal">Metal</button>
-    </div>
-    <input id="searchInput" class="search" type="search" placeholder="Suchen (z. B. Metronom, Metal, Exam)…">
   </section>
 
-  <div id="countBar" class="count-bar"></div>
+  <div class="status-bar">
+    <div id="countBar"></div>
+    <div id="qaSummary" class="qa-summary"></div>
+  </div>
   <main id="grid" class="grid"></main>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
-    <button id="lbClose" class="lb-close" type="button">Schließen (Esc)</button>
-    <img id="lbImg" alt="">
+    <div class="lb-top">
+      <div id="lbSwitchers" class="lb-switchers"></div>
+      <div class="lb-actions">
+        <button id="lbCopyPath" class="lb-pill" type="button">Pfad kopieren</button>
+        <a id="lbOpenRaw" class="lb-pill" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Original</a>
+        <button id="lbClose" class="lb-pill" type="button">Schließen (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" alt="">
+    </div>
     <div class="lightbox-meta">
       <strong id="lbTitle"></strong>
       <span id="lbCaption"></span>
+      <div id="lbSub" class="lightbox-sub"></div>
     </div>
   </div>
 
   <script>
     const ITEMS = {items_json};
-    const filters = {{ lang: "all", platform: "all", theme: "all", q: "" }};
+    const PLAT_SHORT = {json.dumps(plat_short_map, ensure_ascii=False)};
+    const filters = {{ lang: "all", platform: "all", appearance: "all", highlight: "all", category: "all", theme: "all", q: "" }};
     let visibleItems = ITEMS;
-    let lbIndex = -1;
+    let lbItem = null;
+
+    function hasIssues(it) {{
+      const q = it.qa || {{}};
+      return (q.errors && q.errors.length > 0) || (q.brokenImages && q.brokenImages.length > 0) || Boolean(q.emptyView) || Boolean(q.capsuleOverlap);
+    }}
+
+    function issueText(it) {{
+      const q = it.qa || {{}};
+      const parts = [];
+      if (q.errors?.length) parts.push(`${{q.errors.length}} JS-Fehler`);
+      if (q.brokenImages?.length) parts.push(`${{q.brokenImages.length}} Bild(er)`);
+      if (q.capsuleOverlap) parts.push("Kapsel-Überdeckung");
+      if (q.emptyView) parts.push("Leere Ansicht");
+      return parts.join(" · ");
+    }}
+
+    function copyText(text, btn) {{
+      if (navigator.clipboard?.writeText) {{
+        navigator.clipboard.writeText(text).then(() => {{
+          if (!btn) return;
+          const prev = btn.textContent;
+          btn.textContent = "Kopiert ✓";
+          setTimeout(() => {{ btn.textContent = prev; }}, 1200);
+        }}).catch(() => {{}});
+      }}
+    }}
 
     function render() {{
       const q = filters.q.trim().toLowerCase();
       visibleItems = ITEMS.filter(it => {{
         if (filters.lang !== "all" && it.lang !== filters.lang) return false;
         if (filters.platform !== "all" && it.platform !== filters.platform) return false;
+        if (filters.appearance !== "all" && it.appearance !== filters.appearance) return false;
+        if (filters.highlight === "store" && !it.storeCandidate) return false;
+        if (filters.highlight === "new" && !it.isNew) return false;
+        if (filters.highlight === "issues" && !hasIssues(it)) return false;
+        if (filters.category !== "all" && it.category !== filters.category) return false;
         if (filters.theme !== "all" && it.theme !== filters.theme) return false;
         if (q) {{
-          const hay = [it.title, it.caption, it.file, it.themeLabel, it.marketingTag, it.category].join(" ").toLowerCase();
+          const hay = [it.id, it.title, it.caption, it.file, it.themeLabel, it.marketingTag, it.category, it.platformLabel].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }}
         return true;
       }});
+
+      const totalIssues = ITEMS.filter(hasIssues).length;
+      const storeCount = ITEMS.filter(it => it.storeCandidate).length;
       document.getElementById("countBar").textContent = `${{visibleItems.length}} von ${{ITEMS.length}} Screenshots angezeigt`;
+      document.getElementById("qaSummary").innerHTML =
+        `<span class="qa-chip">${{storeCount}} Store-Kandidaten</span>` +
+        (totalIssues === 0
+          ? `<span class="qa-chip">✓ Alle ${{ITEMS.length}} fehlerfrei geprüft</span>`
+          : `<span class="qa-chip warn">⚠ ${{totalIssues}} mit Prüfhinweis</span>`);
+
       const grid = document.getElementById("grid");
-      grid.innerHTML = visibleItems.map((it, idx) => `
+      grid.innerHTML = visibleItems.map((it, idx) => {{
+        const warn = hasIssues(it);
+        return `
         <article class="card" data-appearance="${{it.appearance}}">
           <div class="thumb-wrap" data-open="${{idx}}">
             <img src="${{it.file}}" alt="${{it.title}}" loading="lazy">
@@ -1052,34 +2180,74 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
           <div class="card-body">
             <div class="badges">
               <span class="badge">${{it.lang.toUpperCase()}}</span>
-              <span class="badge">${{it.platform === "app" ? "App · Hoch" : (it.platform === "app-landscape" ? "App · Quer" : "Webapp · Quer")}}</span>
+              <span class="badge">${{it.platformLabel}}</span>
               <span class="badge">${{it.themeLabel}} · ${{it.appearance === "dark" ? "Dunkel" : "Hell"}}</span>
+              ${{it.isNew ? '<span class="badge new">Neu</span>' : ''}}
+              ${{it.storeCandidate ? '<span class="badge store">Store</span>' : ''}}
               <span class="badge tag">${{it.marketingTag}}</span>
+              ${{warn ? `<span class="badge warn">⚠ ${{issueText(it)}}</span>` : ''}}
             </div>
             <div class="card-title">${{it.id}} · ${{it.title}}</div>
             <div class="card-caption">${{it.caption}}</div>
-            <div class="card-path">${{it.file}} (${{it.pixelWidth}}×${{it.pixelHeight}})</div>
+            <div class="card-foot">
+              <div class="card-path" title="${{it.file}}">${{it.file}} (${{it.pixelWidth}}×${{it.pixelHeight}})</div>
+              <button class="copy-btn" type="button" data-copy="${{it.file}}">Pfad</button>
+            </div>
           </div>
-        </article>
-      `).join("");
+        </article>`;
+      }}).join("");
+
       grid.querySelectorAll("[data-open]").forEach(el => {{
-        el.addEventListener("click", () => openLightbox(Number(el.dataset.open)));
+        el.addEventListener("click", () => openLightboxByItem(visibleItems[Number(el.dataset.open)]));
+      }});
+      grid.querySelectorAll("[data-copy]").forEach(btn => {{
+        btn.addEventListener("click", (e) => {{
+          e.stopPropagation();
+          copyText(btn.dataset.copy, btn);
+        }});
       }});
     }}
 
-    function openLightbox(idx) {{
-      if (idx < 0 || idx >= visibleItems.length) return;
-      lbIndex = idx;
-      const it = visibleItems[idx];
+    function openLightboxByItem(it) {{
+      if (!it) return;
+      lbItem = it;
       document.getElementById("lbImg").src = it.file;
-      document.getElementById("lbTitle").textContent = `${{it.id}} · ${{it.title}} (${{it.lang.toUpperCase()}} · ${{it.platform}} · ${{it.themeLabel}})`;
+      document.getElementById("lbTitle").textContent = `${{it.id}} · ${{it.title}} (${{it.lang.toUpperCase()}} · ${{it.platformLabel}} · ${{it.themeLabel}} · ${{it.appearance === "dark" ? "Dunkel" : "Hell"}})`;
       document.getElementById("lbCaption").textContent = it.caption;
+      const kb = Math.round((it.sizeBytes || 0) / 1024);
+      document.getElementById("lbSub").textContent = `${{it.file}} • ${{it.pixelWidth}}×${{it.pixelHeight}} px • ${{kb}} KB` + (hasIssues(it) ? ` • ⚠ ${{issueText(it)}}` : " • ✓ Geprüft");
+      document.getElementById("lbOpenRaw").href = it.file;
+
+      // Direkt-Vergleich zwischen Formaten und Sprachen desselben Shots
+      const siblings = ITEMS.filter(x => x.id === it.id);
+      const langs = [...new Set(siblings.map(x => x.lang))];
+      const plats = [...new Set(siblings.filter(x => x.lang === it.lang).map(x => x.platform))];
+      const sw = document.getElementById("lbSwitchers");
+      const langHtml = langs.map(l => `<button type="button" class="lb-pill ${{l === it.lang ? 'active' : ''}}" data-lb-lang="${{l}}">${{l.toUpperCase()}}</button>`).join("");
+      const platHtml = plats.map(p => `<button type="button" class="lb-pill ${{p === it.platform ? 'active' : ''}}" data-lb-plat="${{p}}">${{PLAT_SHORT[p] || p}}</button>`).join("");
+      sw.innerHTML = langHtml + '<span style="opacity:.35;color:#fff;margin:0 2px;">|</span>' + platHtml;
+      sw.querySelectorAll("[data-lb-lang]").forEach(b => b.addEventListener("click", () => {{
+        const target = siblings.find(x => x.lang === b.dataset.lbLang && x.platform === it.platform) || siblings.find(x => x.lang === b.dataset.lbLang);
+        if (target) openLightboxByItem(target);
+      }}));
+      sw.querySelectorAll("[data-lb-plat]").forEach(b => b.addEventListener("click", () => {{
+        const target = siblings.find(x => x.lang === it.lang && x.platform === b.dataset.lbPlat);
+        if (target) openLightboxByItem(target);
+      }}));
+
       document.getElementById("lightbox").classList.add("open");
     }}
 
     function closeLightbox() {{
       document.getElementById("lightbox").classList.remove("open");
-      lbIndex = -1;
+      lbItem = null;
+    }}
+
+    function stepLightbox(delta) {{
+      if (!lbItem || !visibleItems.length) return;
+      const curIdx = visibleItems.findIndex(x => x.file === lbItem.file);
+      const nextIdx = curIdx < 0 ? 0 : (curIdx + delta + visibleItems.length) % visibleItems.length;
+      openLightboxByItem(visibleItems[nextIdx]);
     }}
 
     document.querySelectorAll(".filter-group").forEach(grp => {{
@@ -1096,15 +2264,32 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
       filters.q = e.target.value;
       render();
     }});
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {{
+      Object.assign(filters, {{ lang: "all", platform: "all", appearance: "all", highlight: "all", category: "all", theme: "all", q: "" }});
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".filter-group").forEach(grp => {{
+        grp.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b.dataset.val === "all"));
+      }});
+      render();
+    }});
+    const themeToggle = document.getElementById("uiThemeToggle");
+    themeToggle.addEventListener("click", () => {{
+      const isDark = document.documentElement.getAttribute("data-ui-theme") === "dark";
+      document.documentElement.setAttribute("data-ui-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "Dunkelmodus" : "Hellmodus";
+    }});
+    document.getElementById("lbCopyPath").addEventListener("click", function () {{
+      if (lbItem) copyText(lbItem.file, this);
+    }});
     document.getElementById("lbClose").addEventListener("click", closeLightbox);
     document.getElementById("lightbox").addEventListener("click", e => {{
       if (e.target.id === "lightbox") closeLightbox();
     }});
     document.addEventListener("keydown", e => {{
-      if (lbIndex < 0) return;
+      if (!lbItem) return;
       if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowRight") openLightbox((lbIndex + 1) % visibleItems.length);
-      else if (e.key === "ArrowLeft") openLightbox((lbIndex - 1 + visibleItems.length) % visibleItems.length);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
     }});
 
     render();
@@ -1112,7 +2297,7 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
 </body>
 </html>
 """
-    (out_dir / "gallery.html").write_text(html, encoding="utf-8")
+    (out_dir / "gallery.html").write_text(page, encoding="utf-8")
 
 
 def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: list[str], shot_filter: set[str] | None):
@@ -1138,7 +2323,7 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
         "--disable-background-networking",
         "--disable-sync",
         "--metrics-recording-only",
-        "--window-size=1200,900",
+        "--window-size=1400,1400",
         "about:blank",
     ]
     chrome_proc = subprocess.Popen(
@@ -1146,8 +2331,8 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
     )
 
     items = []
+    qa_warnings = []
     try:
-        # Warten bis DevTools JSON-Endpoint bereit ist
         ws_url = None
         deadline = time.time() + 15.0
         while time.time() < deadline:
@@ -1178,7 +2363,6 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
                     target_dir = out_dir / lang / plat_key
                     target_dir.mkdir(parents=True, exist_ok=True)
 
-                    # Viewport setzen
                     is_landscape = plat["width"] > plat["height"]
                     cdp.call(
                         "Emulation.setDeviceMetricsOverride",
@@ -1193,12 +2377,8 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
                             },
                         },
                     )
-                    if plat["mobile"]:
-                        cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": True})
-                    else:
-                        cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": False})
+                    cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": bool(plat["mobile"])})
 
-                    # Init-Skript registrieren (localStorage + ggf. Capacitor-Mock) und frisch laden
                     init_res = cdp.call(
                         "Page.addScriptToEvaluateOnNewDocument",
                         {"source": build_init_script(lang, plat["native_mock"])},
@@ -1206,7 +2386,6 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
                     init_script_id = init_res.get("identifier")
 
                     cdp.call("Page.navigate", {"url": f"{base_url}?shot_ctx={lang}_{plat_key}"})
-                    # Warten bis App-Init komplett durch ist
                     ready_deadline = time.time() + 25.0
                     is_ready = False
                     while time.time() < ready_deadline:
@@ -1235,20 +2414,33 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
                         png_bytes = base64.b64decode(shot_data["data"])
                         (target_dir / fname).write_bytes(png_bytes)
 
+                        qa = {
+                            "errors": info.get("errors", []) if isinstance(info, dict) else [],
+                            "brokenImages": info.get("brokenImages", []) if isinstance(info, dict) else [],
+                            "capsuleOverlap": bool(info.get("capsuleOverlap")) if isinstance(info, dict) else False,
+                            "emptyView": bool(info.get("emptyView")) if isinstance(info, dict) else False,
+                        }
+                        if qa["errors"] or qa["brokenImages"] or qa["capsuleOverlap"] or qa["emptyView"]:
+                            qa_warnings.append((rel_path, qa))
+
+                        theme_meta = THEME_LABELS.get(shot["theme"], {"de": shot["theme"], "en": shot["theme"]})
+                        lang_key = lang if lang in ("de", "en") else "en"
                         items.append(
                             {
                                 "id": shot["id"],
                                 "slug": shot["slug"],
                                 "lang": lang,
                                 "platform": plat_key,
-                                "platformLabel": plat[f"label_{lang}"],
+                                "platformLabel": plat[f"label_{lang_key}"],
                                 "category": shot["category"],
                                 "theme": shot["theme"],
-                                "themeLabel": THEME_LABELS[shot["theme"]][lang],
+                                "themeLabel": theme_meta.get(lang_key, theme_meta["de"]),
                                 "appearance": shot["appearance"],
-                                "title": shot[f"title_{lang}"],
-                                "caption": shot[f"caption_{lang}"],
+                                "title": shot[f"title_{lang_key}"],
+                                "caption": shot[f"caption_{lang_key}"],
                                 "marketingTag": shot["marketing_tag"],
+                                "storeCandidate": bool(shot.get("store_candidate")),
+                                "isNew": bool(shot.get("is_new")),
                                 "file": rel_path,
                                 "viewportWidth": plat["width"],
                                 "viewportHeight": plat["height"],
@@ -1257,9 +2449,13 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
                                 "pixelHeight": plat["height"] * plat["scale"],
                                 "sizeBytes": len(png_bytes),
                                 "capturedView": info.get("view") if isinstance(info, dict) else "",
+                                "capturedModal": info.get("modal") if isinstance(info, dict) else None,
+                                "qa": qa,
                             }
                         )
-                        print(f"[{done:02d}/{total:02d}] ✓ {rel_path} ({len(png_bytes) // 1024} KB)")
+                        modal_str = f" [modal:{info.get('modal')}]" if isinstance(info, dict) and info.get("modal") else ""
+                        warn_str = " ⚠" if (qa["errors"] or qa["brokenImages"] or qa["capsuleOverlap"] or qa["emptyView"]) else ""
+                        print(f"[{done:03d}/{total:03d}] ✓ {rel_path} ({len(png_bytes) // 1024} KB){modal_str}{warn_str}")
 
                     if init_script_id:
                         cdp.call("Page.removeScriptToEvaluateOnNewDocument", {"identifier": init_script_id})
@@ -1272,6 +2468,7 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
         except Exception:
             chrome_proc.kill()
         server.shutdown()
+        server.server_close()
         shutil.rmtree(user_data_dir, ignore_errors=True)
 
     manifest = {
@@ -1283,22 +2480,31 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
             "langs": langs,
             "platforms": platforms,
             "totalScreenshots": len(items),
+            "warningsCount": len(qa_warnings),
         },
         "items": items,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     generate_gallery_html(manifest, out_dir)
-    print(f"\n✓ Screenshot-Datenbank erstellt: {out_dir}")
+    print(f"\n✓ Screenshot-Bibliothek 3.0 erstellt: {out_dir}")
     print(f"  → {len(items)} PNGs, manifest.json & gallery.html")
+    if qa_warnings:
+        print(f"\n⚠ Prüfhinweise während der Aufnahme ({len(qa_warnings)}):")
+        for rel_path, qa in qa_warnings:
+            print(f"  - {rel_path}: {qa}")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Erzeugt die Lauscher Screenshot-Datenbank (DE & EN, App & Webapp).")
+    parser = argparse.ArgumentParser(description="Erzeugt die Lauscher Screenshot-Bibliothek 3.0 (DE & EN, App, iPad & Webapp).")
     parser.add_argument("--out", default="screenshots", help="Zielordner (Standard: screenshots)")
     parser.add_argument("--langs", default="de,en", help="Sprachen kommagetrennt (Standard: de,en)")
-    parser.add_argument("--platforms", default="app,app-landscape,webapp", help="Plattformen kommagetrennt (Standard: app,app-landscape,webapp)")
-    parser.add_argument("--shots", default="", help="Optionale Shot-IDs z. B. 01,02,14")
+    parser.add_argument(
+        "--platforms",
+        default="app,app-landscape,ipad,webapp",
+        help="Plattformen kommagetrennt: app,app-landscape,ipad,ipad-landscape,webapp (Standard: app,app-landscape,ipad,webapp)",
+    )
+    parser.add_argument("--shots", default="", help="Optionale Shot-IDs z. B. 01,02,06,18,26")
     parser.add_argument("--chrome", default="", help="Optionaler Pfad zu Chrome/Chromium")
     args = parser.parse_args()
 
@@ -1308,6 +2514,8 @@ def main():
         out_dir = ROOT / out_dir
     langs = [x.strip() for x in args.langs.split(",") if x.strip()]
     platforms = [x.strip() for x in args.platforms.split(",") if x.strip() in PLATFORMS]
+    if not platforms:
+        raise ValueError(f"Keine gültige Plattform in --platforms. Verfügbar: {', '.join(PLATFORMS)}")
     shot_filter = {x.strip().zfill(2) for x in args.shots.split(",") if x.strip()} if args.shots else None
 
     capture_matrix(chrome_bin, out_dir, langs, platforms, shot_filter)

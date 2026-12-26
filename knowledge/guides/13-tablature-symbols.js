@@ -1,0 +1,728 @@
+// Lauscher • Wissen – guides/13-tablature-symbols
+"use strict";
+
+registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
+  tagClass: "tag-lilac",
+  tag: text({
+    "de": "Anleitung • Tabulatur",
+    "en": "How It Works • Tablature",
+    "fr": "Mode d’emploi • Tablature",
+    "es": "Instrucciones • Tablatura",
+    "it": "Istruzioni • Tablatura",
+    "nl": "Handleiding • Tabulatuur",
+    "no": "Veiledning • Tabulatur",
+    "pl": "Instrukcja • Tabulatura",
+    "tr": "Rehber • Tablatür",
+    "uk": "Як це працює • Табулатура",
+    "ur": "طریقہ کار • ٹیبلیچر",
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur",
+    el: "Οδηγός • Ταμπλατούρα"
+  }),
+  title: text({
+    "de": "So funktionieren „Spielzeichen“",
+    "en": "How “Playing Symbols” works",
+    "fr": "Comment fonctionnent les « Signes de jeu »",
+    "es": "Cómo funcionan los «Signos de ejecución»",
+    "it": "Come funzionano i «Segni di esecuzione»",
+    "nl": "Zo werkt “Speeltekens”",
+    "no": "Slik fungerer «Spilletegn»",
+    "pl": "Jak działają „Znaki wykonawcze”",
+    "tr": "“Çalış İşaretleri” nasıl işler?",
+    "uk": "Як працюють «Знаки виконання»",
+    "ur": "«بجانے کی علامتیں» کیسے کام کرتی ہیں",
+    "ar": "كيف يعمل تمرين «علامات العزف»",
+    sv: "Så fungerar ”Speltecken”",
+    el: "Πώς λειτουργούν τα «Σύμβολα παιξίματος»"
+  }),
+  lead: text({
+    "de": "Zahlen sagen, wo du greifst. Zeichen sagen, wie der Ton gespielt wird. Hier lernst du beide Formen: gedruckt und so, wie sie in Internet-Tabs stehen.",
+    "en": "Numbers tell you where to put your fingers. Signs tell you how to play the note. Here you learn both forms: in print and the way they look in internet tabs.",
+    "fr": "Les chiffres disent où poser les doigts. Les signes disent comment jouer la note. Ici, tu apprends les deux formes : imprimée et telle qu’on la trouve sur Internet.",
+    "es": "Los números dicen dónde pisar. Los signos dicen cómo se toca la nota. Aquí aprendes las dos formas: impresa y tal como aparece en las tablaturas de internet.",
+    "it": "I numeri dicono dove premere. I segni dicono come si suona la nota. Qui impari entrambe le forme: stampata e come appare nelle tablature in internet.",
+    "nl": "Cijfers vertellen waar je je vingers zet. Tekens vertellen hoe de noot wordt gespeeld. Hier leer je beide vormen: gedrukt en zoals ze in tabs van internet staan.",
+    "no": "Tall forteller hvor du tar grep. Tegn forteller hvordan tonen spilles. Her lærer du begge formene: trykte noter og slik de ser ut i internett-tabs.",
+    "pl": "Liczby mówią, gdzie przycisnąć strunę. Znaki mówią, jak zagrać dźwięk. Tutaj poznasz obie formy: drukowaną i taką, jaką widać w tabulaturach internetowych.",
+    "tr": "Sayılar nereye basacağını söyler. İşaretler sesin nasıl çalınacağını söyler. Burada iki biçimi de öğrenirsin: basılı olanı ve internet tablarındaki yazımı.",
+    "uk": "Цифри кажуть, де притискати струну. Знаки кажуть, як зіграти звук. Тут ти вивчиш обидві форми: друковану й таку, як в інтернет-табулатурах.",
+    "ur": "اعداد بتاتے ہیں کہ تار کہاں دبانا ہے۔ علامتیں بتاتی ہیں کہ سُر کیسے بجایا جائے۔ یہاں آپ دونوں شکلیں سیکھتے ہیں: چھپی ہوئی، اور وہ جو انٹرنیٹ ٹیب میں ہوتی ہے۔",
+    "ar": "تخبرك الأرقام أين تضغط. وتخبرك العلامات كيف تُعزف النغمة. هنا تتعلّم الشكلين: المطبوع، وكما يظهر في تابلاتشر الإنترنت.",
+    sv: "Siffror talar om var du ska sätta fingrarna. Tecken talar om hur du spelar tonen. Här lär du dig båda formerna: i tryck och som de ser ut i tabbar på nätet.",
+    el: "Οι αριθμοί δείχνουν πού πιάνεις. Τα σύμβολα δείχνουν πώς παίζεις τη νότα. Εδώ μαθαίνεις και τις δύο μορφές: την έντυπη και αυτή του διαδικτύου."
+  }),
+  sections: html({
+    de: `
+      <h3>So läuft eine Runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lesen:</strong> Mal siehst du ein Zeichen und suchst die Bedeutung, mal ist es umgekehrt. <strong>Hinweis</strong> gibt dir einen Tipp.</li>
+        <li><strong>2. Antworten:</strong> Danach steht der Name des Zeichens auf der Bühne, und du hörst, wie es klingt. Vorher würde beides die Lösung verraten.</li>
+        <li><strong>3. Fehler:</strong> Du erfährst, zu welchem Zeichen deine Wahl gehört, und kannst es noch einmal versuchen. Beide kommen später wieder.</li>
+      </ul>
+
+      <h3>Stufe 1: Grundzeichen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Leersaite</strong> <code>0</code>: Du spielst die Saite, ohne sie zu greifen.</li>
+        <li><strong>Abgedämpfter Ton</strong> <code>x</code>: Die Greifhand berührt die Saite nur. Es klickt, ohne klaren Ton.</li>
+        <li><strong>Zahlen übereinander:</strong> Alle Töne werden gleichzeitig angeschlagen.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Du schlägst nur den ersten Ton an. Für den zweiten schlägt ein Greiffinger auf die Saite.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Du ziehst den Finger ab, und der tiefere Ton klingt.</li>
+        <li><strong>Slide</strong> <code>5/7</code> und <code>7&#92;5</code>: Der Finger rutscht auf der Saite zum nächsten Bund, hinauf oder hinunter.</li>
+        <li><strong>Bending</strong> <code>7b8</code>: Du ziehst die Saite zur Seite, bis der Ton steigt.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: Der Greiffinger bewegt die Saite leicht, der Ton bebt.</li>
+      </ul>
+
+      <h3>Stufe 2: Weitere Zeichen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Halbton-Bending</strong> <code>7b8</code>: Der Pfeil trägt ½. Du ziehst einen Halbton hoch, so weit wie ein Bund.</li>
+        <li><strong>Ganzton-Bending</strong> <code>7b9</code>: Der Pfeil trägt „full“. Du ziehst einen Ganzton hoch, so weit wie zwei Bünde.</li>
+        <li><strong>Bending mit Release</strong> <code>7b9r7</code>: Du ziehst hoch und lässt die Saite wieder zurück.</li>
+        <li><strong>Palm Mute</strong> <code>PM---</code>: Der Handballen liegt am Steg leicht auf den Saiten. Es klingt kurz und dumpf. Die Strichlinie zeigt, wie lange.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Die Töne klingen weiter und überlappen sich.</li>
+        <li><strong>Flageolett</strong> <code>&lt;12&gt;</code>: Du berührst die Saite genau über dem Bundstäbchen und drückst sie nicht herunter. Der Ton klingt hell wie eine Glocke.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Ein Finger der Anschlagshand schlägt auf den Bund.</li>
+        <li><strong>Triller</strong> <code>5tr7</code>: Du wechselst schnell zwischen zwei Tönen.</li>
+        <li><strong>Abschlag</strong> <code>d</code>: Du schlägst nach unten an, zum Boden hin. Gedruckt ist das Zeichen eckig und unten offen.</li>
+        <li><strong>Aufschlag</strong> <code>u</code>: Du schlägst nach oben an. Gedruckt sieht das Zeichen aus wie ein V.</li>
+        <li><strong>Zahl in Klammern</strong> <code>(5)</code>: Der Ton klingt nur weiter, oder du spielst ihn leise. Was gemeint ist, steht in der Legende.</li>
+      </ul>
+
+      <h3>Stufe 3: Nach Gehör</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hören:</strong> Diesmal hörst du die Spielweise und suchst das passende Zeichen. Alle vier Antworten beginnen auf demselben Bund.</li>
+        <li><strong>Zwei Töne:</strong> Beim Hammer-on springt der zweite Ton ohne Anschlag hoch, beim Slide rutscht er Bund für Bund, beim Bending steigt er ohne Stufen.</li>
+        <li><strong>Ein Ton:</strong> Bleibt er stehen, bebt er, oder steigt er um einen oder zwei Bünde?</li>
+        <li><strong>Vergleichen:</strong> Nach einem Fehler spielst du mit <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Klänge ab.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Keine feste Norm</h4>
+        <p>Tabs sind nicht einheitlich. Dasselbe Zeichen kann anders aussehen oder etwas anderes heißen. Oft steht am Anfang oder Ende eine Legende, und die gilt.</p>
+      </div>
+    `,
+    en: `
+      <h3>How a round works</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Read:</strong> Sometimes you see a sign and look for its meaning, sometimes it is the other way round. <strong>Hint</strong> gives you a tip.</li>
+        <li><strong>2. Answer:</strong> The stage then shows the name of the sign, and you hear what it sounds like. Before that, both would give the answer away.</li>
+        <li><strong>3. Mistakes:</strong> You find out which sign your pick belongs to and can try again. Both come back later.</li>
+      </ul>
+
+      <h3>Level 1: Basic symbols</h3>
+      <ul class="article-steps-list">
+        <li><strong>Open string</strong> <code>0</code>: You play the string without fretting it.</li>
+        <li><strong>Muted note</strong> <code>x</code>: The fretting hand only touches the string. You hear a click, not a clear note.</li>
+        <li><strong>Stacked numbers:</strong> You pluck all the notes at the same time.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: You pluck only the first note. For the second, a fretting finger strikes the string.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: You pull the finger off, and the lower note sounds.</li>
+        <li><strong>Slide</strong> <code>5/7</code> and <code>7&#92;5</code>: The finger slides along the string to the next fret, up or down.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: You push the string sideways until the pitch rises.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: The fretting finger moves the string slightly, and the note wavers.</li>
+      </ul>
+
+      <h3>Level 2: More symbols</h3>
+      <ul class="article-steps-list">
+        <li><strong>Half-step bend</strong> <code>7b8</code>: The arrow says ½. You bend up by a half step, as far as one fret.</li>
+        <li><strong>Whole-step bend</strong> <code>7b9</code>: The arrow says “full”. You bend up by a whole step, as far as two frets.</li>
+        <li><strong>Bend and release</strong> <code>7b9r7</code>: You bend up and let the string back down.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: The side of your picking hand rests lightly on the strings at the bridge. The sound is short and muffled. The dashed line shows for how long.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: The notes keep sounding and overlap.</li>
+        <li><strong>Natural harmonic</strong> <code>&lt;12&gt;</code>: You touch the string right above the fret wire without pressing it down. The note is bright, like a bell.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: A finger of the picking hand strikes the fret.</li>
+        <li><strong>Trill</strong> <code>5tr7</code>: You switch quickly between two notes.</li>
+        <li><strong>Downstroke</strong> <code>d</code>: You strike downwards, towards the floor. In print the sign is square and open at the bottom.</li>
+        <li><strong>Upstroke</strong> <code>u</code>: You strike upwards. In print the sign looks like a V.</li>
+        <li><strong>Number in brackets</strong> <code>(5)</code>: The note just keeps ringing, or you play it softly. The key in the tab tells you which.</li>
+      </ul>
+
+      <h3>Level 3: By ear</h3>
+      <ul class="article-steps-list">
+        <li><strong>Listen:</strong> This time you hear the technique and look for the matching sign. All four answers start on the same fret.</li>
+        <li><strong>Two notes:</strong> With a hammer-on the second note jumps up without a pluck, with a slide it moves fret by fret, and with a bend it rises without steps.</li>
+        <li><strong>One note:</strong> Does it stay, does it waver, or does it rise by one fret or two?</li>
+        <li><strong>Compare:</strong> After a mistake, <strong>Your pick</strong> and <strong>Target</strong> play both sounds.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>No fixed standard</h4>
+        <p>Tabs are not consistent. The same sign can look different or mean something else. There is often a key at the beginning or end, and that is what counts.</p>
+      </div>
+    `,
+    fr: `
+      <h3>Déroulement d’une série</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lis :</strong> Tantôt tu vois un signe et tu cherches sa signification, tantôt c’est l’inverse. <strong>Indice</strong> te donne un conseil.</li>
+        <li><strong>2. Réponds :</strong> Le nom du signe apparaît ensuite sur la scène et tu entends comment il sonne. Avant, les deux trahiraient la réponse.</li>
+        <li><strong>3. Erreurs :</strong> Tu apprends à quel signe correspond ton choix et tu peux réessayer. Les deux reviennent plus tard.</li>
+      </ul>
+
+      <h3>Niveau 1 : signes de base</h3>
+      <ul class="article-steps-list">
+        <li><strong>Corde à vide</strong> <code>0</code> : Tu joues la corde sans appuyer dessus.</li>
+        <li><strong>Note étouffée</strong> <code>x</code> : La main du manche ne fait qu’effleurer la corde. On entend un clic, sans note claire.</li>
+        <li><strong>Chiffres superposés :</strong> Toutes les notes se jouent en même temps.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code> : Tu ne joues que la première note. Pour la seconde, un doigt de la main du manche frappe la corde.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code> : Tu retires le doigt, et la note plus grave sonne.</li>
+        <li><strong>Slide</strong> <code>5/7</code> et <code>7&#92;5</code> : Le doigt glisse sur la corde jusqu’à la case suivante, vers le haut ou vers le bas.</li>
+        <li><strong>Bend</strong> <code>7b8</code> : Tu pousses la corde sur le côté jusqu’à ce que la note monte.</li>
+        <li><strong>Vibrato</strong> <code>7~</code> : Le doigt qui appuie bouge légèrement la corde, la note ondule.</li>
+      </ul>
+
+      <h3>Niveau 2 : autres signes</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bend d’un demi-ton</strong> <code>7b8</code> : La flèche porte ½. Tu montes d’un demi-ton, soit une case.</li>
+        <li><strong>Bend d’un ton</strong> <code>7b9</code> : La flèche porte « full ». Tu montes d’un ton entier, soit deux cases.</li>
+        <li><strong>Bend et release</strong> <code>7b9r7</code> : Tu pousses la corde, puis tu la laisses revenir.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code> : Le tranchant de la main repose légèrement sur les cordes, près du chevalet. Le son est court et mat. Les tirets montrent combien de temps.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code> : Les notes continuent de sonner et se chevauchent.</li>
+        <li><strong>Harmonique naturelle</strong> <code>&lt;12&gt;</code> : Tu effleures la corde juste au-dessus de la frette, sans l’enfoncer. La note est claire comme une cloche.</li>
+        <li><strong>Tapping</strong> <code>12t</code> : Un doigt de la main qui joue frappe la case.</li>
+        <li><strong>Trille</strong> <code>5tr7</code> : Tu alternes rapidement entre deux notes.</li>
+        <li><strong>Coup vers le bas</strong> <code>d</code> : Tu attaques la corde vers le bas, en direction du sol. Imprimé, le signe est carré et ouvert en bas.</li>
+        <li><strong>Coup vers le haut</strong> <code>u</code> : Tu attaques la corde vers le haut. Imprimé, le signe ressemble à un V.</li>
+        <li><strong>Chiffre entre parenthèses</strong> <code>(5)</code> : La note continue seulement de sonner, ou tu la joues doucement. La légende te dit ce qui s’applique.</li>
+      </ul>
+
+      <h3>Niveau 3 : à l’oreille</h3>
+      <ul class="article-steps-list">
+        <li><strong>Écoute :</strong> Cette fois, tu entends la technique et tu cherches le signe qui convient. Les quatre réponses commencent sur la même case.</li>
+        <li><strong>Deux notes :</strong> Avec le hammer-on, la seconde note saute vers le haut sans attaque. Avec le slide, elle glisse case par case. Avec le bend, elle monte sans paliers.</li>
+        <li><strong>Une note :</strong> Reste-t-elle stable, ondule-t-elle, ou monte-t-elle d’une ou de deux cases ?</li>
+        <li><strong>Compare :</strong> Après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> jouent les deux sons.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Pas de norme fixe</h4>
+        <p>Les tablatures ne sont pas uniformes. Le même signe peut avoir un autre aspect ou un autre sens. On trouve souvent une légende au début ou à la fin, et c’est elle qui compte.</p>
+      </div>
+    `,
+    es: `
+      <h3>Cómo es una ronda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lee:</strong> Unas veces ves un signo y buscas su significado; otras, al revés. <strong>Pista</strong> te da una ayuda.</li>
+        <li><strong>2. Responde:</strong> Después aparece el nombre del signo en el escenario y oyes cómo suena. Antes, ambas cosas delatarían la solución.</li>
+        <li><strong>3. Errores:</strong> Descubres a qué signo corresponde tu elección y puedes intentarlo otra vez. Los dos vuelven más tarde.</li>
+      </ul>
+
+      <h3>Nivel 1: signos básicos</h3>
+      <ul class="article-steps-list">
+        <li><strong>Cuerda al aire</strong> <code>0</code>: Tocas la cuerda sin pisarla.</li>
+        <li><strong>Nota apagada</strong> <code>x</code>: La mano del mástil solo roza la cuerda. Se oye un clic, sin nota clara.</li>
+        <li><strong>Números superpuestos:</strong> Todas las notas se tocan a la vez.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Solo pulsas la primera nota. Para la segunda, un dedo de la mano del mástil golpea la cuerda.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Retiras el dedo y suena la nota más grave.</li>
+        <li><strong>Slide</strong> <code>5/7</code> y <code>7&#92;5</code>: El dedo se desliza por la cuerda hasta el siguiente traste, hacia arriba o hacia abajo.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: Empujas la cuerda hacia un lado hasta que la nota sube.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: El dedo que pisa mueve ligeramente la cuerda y la nota ondula.</li>
+      </ul>
+
+      <h3>Nivel 2: más signos</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bend de medio tono</strong> <code>7b8</code>: La flecha lleva ½. Subes un semitono, lo mismo que un traste.</li>
+        <li><strong>Bend de un tono</strong> <code>7b9</code>: La flecha lleva «full». Subes un tono entero, lo mismo que dos trastes.</li>
+        <li><strong>Bend y release</strong> <code>7b9r7</code>: Subes la cuerda y la dejas volver.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: El canto de la mano descansa suavemente sobre las cuerdas, junto al puente. Suena corto y apagado. La línea discontinua muestra cuánto dura.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Las notas siguen sonando y se superponen.</li>
+        <li><strong>Armónico natural</strong> <code>&lt;12&gt;</code>: Rozas la cuerda justo encima de la barra del traste, sin presionarla. La nota suena clara como una campana.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Un dedo de la mano que pulsa golpea el traste.</li>
+        <li><strong>Trino</strong> <code>5tr7</code>: Alternas rápido entre dos notas.</li>
+        <li><strong>Púa hacia abajo</strong> <code>d</code>: Atacas la cuerda hacia abajo, hacia el suelo. Impreso, el signo es cuadrado y está abierto por abajo.</li>
+        <li><strong>Púa hacia arriba</strong> <code>u</code>: Atacas la cuerda hacia arriba. Impreso, el signo parece una V.</li>
+        <li><strong>Número entre paréntesis</strong> <code>(5)</code>: La nota solo sigue sonando, o la tocas suave. La leyenda te dice cuál de las dos vale.</li>
+      </ul>
+
+      <h3>Nivel 3: de oído</h3>
+      <ul class="article-steps-list">
+        <li><strong>Escucha:</strong> Esta vez oyes la técnica y buscas el signo que encaja. Las cuatro respuestas empiezan en el mismo traste.</li>
+        <li><strong>Dos notas:</strong> En el hammer-on, la segunda nota salta hacia arriba sin pulsación. En el slide se desliza traste a traste. En el bend sube sin escalones.</li>
+        <li><strong>Una nota:</strong> ¿Se mantiene, ondula o sube uno o dos trastes?</li>
+        <li><strong>Compara:</strong> Después de un error, <strong>Tu elección</strong> y <strong>Buscada</strong> reproducen los dos sonidos.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Sin norma fija</h4>
+        <p>Las tablaturas no son uniformes. El mismo signo puede verse distinto o significar otra cosa. A menudo hay una leyenda al principio o al final, y es la que vale.</p>
+      </div>
+    `,
+    it: `
+      <h3>Come si svolge un turno</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Leggi:</strong> A volte vedi un segno e cerchi il significato, a volte è il contrario. <strong>Indizio</strong> ti dà un suggerimento.</li>
+        <li><strong>2. Rispondi:</strong> Poi il nome del segno appare sul palco e senti come suona. Prima, entrambi rivelerebbero la soluzione.</li>
+        <li><strong>3. Errori:</strong> Scopri a quale segno appartiene la tua scelta e puoi riprovare. Entrambi ritornano più avanti.</li>
+      </ul>
+
+      <h3>Livello 1: segni di base</h3>
+      <ul class="article-steps-list">
+        <li><strong>Corda a vuoto</strong> <code>0</code>: Suoni la corda senza premerla.</li>
+        <li><strong>Nota stoppata</strong> <code>x</code>: La mano sul manico sfiora soltanto la corda. Senti un clic, senza una nota chiara.</li>
+        <li><strong>Numeri sovrapposti:</strong> Tutte le note si suonano insieme.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Pizzichi solo la prima nota. Per la seconda, un dito della mano sul manico batte sulla corda.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Togli il dito e suona la nota più grave.</li>
+        <li><strong>Slide</strong> <code>5/7</code> e <code>7&#92;5</code>: Il dito scivola sulla corda fino al tasto successivo, verso l’alto o verso il basso.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: Spingi la corda di lato finché la nota sale.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: Il dito che preme muove leggermente la corda e la nota oscilla.</li>
+      </ul>
+
+      <h3>Livello 2: altri segni</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bend di un semitono</strong> <code>7b8</code>: La freccia porta ½. Sali di un semitono, quanto un tasto.</li>
+        <li><strong>Bend di un tono</strong> <code>7b9</code>: La freccia porta «full». Sali di un tono intero, quanto due tasti.</li>
+        <li><strong>Bend e release</strong> <code>7b9r7</code>: Tiri la corda e poi la lasci tornare.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Il taglio della mano poggia leggermente sulle corde vicino al ponte. Il suono è breve e smorzato. La linea tratteggiata mostra per quanto tempo.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Le note continuano a suonare e si sovrappongono.</li>
+        <li><strong>Armonico naturale</strong> <code>&lt;12&gt;</code>: Sfiori la corda proprio sopra la barretta del tasto, senza premerla. La nota è limpida come una campana.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Un dito della mano che plettra batte sul tasto.</li>
+        <li><strong>Trillo</strong> <code>5tr7</code>: Alterni velocemente due note.</li>
+        <li><strong>Pennata in giù</strong> <code>d</code>: Colpisci la corda verso il basso, verso il pavimento. Stampato, il segno è squadrato e aperto in basso.</li>
+        <li><strong>Pennata in su</strong> <code>u</code>: Colpisci la corda verso l’alto. Stampato, il segno sembra una V.</li>
+        <li><strong>Numero tra parentesi</strong> <code>(5)</code>: La nota continua soltanto a suonare, oppure la suoni piano. La legenda ti dice quale delle due vale.</li>
+      </ul>
+
+      <h3>Livello 3: a orecchio</h3>
+      <ul class="article-steps-list">
+        <li><strong>Ascolta:</strong> Questa volta senti la tecnica e cerchi il segno giusto. Tutte e quattro le risposte iniziano sullo stesso tasto.</li>
+        <li><strong>Due note:</strong> Con l’hammer-on la seconda nota salta in su senza essere pizzicata. Con lo slide scivola tasto dopo tasto. Con il bend sale senza gradini.</li>
+        <li><strong>Una nota:</strong> Resta ferma, oscilla o sale di uno o due tasti?</li>
+        <li><strong>Confronta:</strong> Dopo un errore, <strong>La tua scelta</strong> e <strong>Cercato</strong> riproducono i due suoni.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Nessuna norma fissa</h4>
+        <p>Le tablature non sono uniformi. Lo stesso segno può avere un altro aspetto o un altro significato. Spesso all’inizio o alla fine c’è una legenda, ed è quella che vale.</p>
+      </div>
+    `,
+    nl: `
+      <h3>Zo verloopt een ronde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lezen:</strong> Soms zie je een teken en zoek je de betekenis, soms is het andersom. <strong>Hint</strong> geeft je een tip.</li>
+        <li><strong>2. Antwoorden:</strong> Het podium toont dan de naam van het teken en je hoort hoe het klinkt. Vooraf zou dat allebei de oplossing verraden.</li>
+        <li><strong>3. Fouten:</strong> Je krijgt te zien bij welk teken jouw keuze hoort en kunt het opnieuw proberen. Beide komen later terug.</li>
+      </ul>
+
+      <h3>Niveau 1: Basistekens</h3>
+      <ul class="article-steps-list">
+        <li><strong>Losse snaar</strong> <code>0</code>: Je speelt de snaar zonder deze in te drukken.</li>
+        <li><strong>Gedempte toon</strong> <code>x</code>: De greephand raakt de snaar alleen maar aan. Je hoort een klik, geen duidelijke toon.</li>
+        <li><strong>Cijfers boven elkaar:</strong> Je slaat alle tonen tegelijkertijd aan.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Je slaat alleen de eerste toon aan. Voor de tweede hamert een vinger op de hals op de snaar.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Je trekt de vinger weg en de lagere toon klinkt.</li>
+        <li><strong>Slide</strong> <code>5/7</code> en <code>7&#92;5</code>: De vinger glijdt over de snaar naar de volgende fret, omhoog of omlaag.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: Je drukt de snaar opzij totdat de toonhoogte stijgt.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: De vinger op de toets beweegt de snaar lichtjes en de toon trilt.</li>
+      </ul>
+
+      <h3>Niveau 2: Meer tekens</h3>
+      <ul class="article-steps-list">
+        <li><strong>Halvetoons-bend</strong> <code>7b8</code>: Bij de pijl staat ½. Je drukt een halve toon omhoog, net zo ver als één fret.</li>
+        <li><strong>Heletoons-bend</strong> <code>7b9</code>: Bij de pijl staat “full”. Je drukt een hele toon omhoog, net zo ver als twee frets.</li>
+        <li><strong>Bend en release</strong> <code>7b9r7</code>: Je drukt omhoog en laat de snaar weer terugzakken.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: De zijkant van je aanslaghand rust lichtjes op de snaren bij de brug. De klank is kort en gedempt. De stippellijn geeft aan hoe lang.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: De tonen blijven doorklinken en overlappen elkaar.</li>
+        <li><strong>Flageolet</strong> <code>&lt;12&gt;</code>: Je raakt de snaar precies boven het fretdraadje aan zonder deze in te drukken. De toon klinkt helder als een belletje.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Een vinger van de aanslaghand tikt op de fret.</li>
+        <li><strong>Triller</strong> <code>5tr7</code>: Je wisselt snel tussen twee tonen.</li>
+        <li><strong>Neerslag</strong> <code>d</code>: Je slaat omlaag aan, richting de vloer. In drukwerk is het teken hoekig en aan de onderkant open.</li>
+        <li><strong>Opslag</strong> <code>u</code>: Je slaat omhoog aan. In drukwerk ziet het teken eruit als een V.</li>
+        <li><strong>Cijfer tussen haakjes</strong> <code>(5)</code>: De toon klinkt alleen maar door, of je speelt hem zacht. De legenda in de tab vertelt wat er bedoeld wordt.</li>
+      </ul>
+
+      <h3>Niveau 3: Op gehoor</h3>
+      <ul class="article-steps-list">
+        <li><strong>Luisteren:</strong> Deze keer hoor je de speelwijze en zoek je het bijpassende teken. Alle vier de antwoorden beginnen op dezelfde fret.</li>
+        <li><strong>Twee tonen:</strong> Bij een hammer-on springt de tweede toon zonder aanslag omhoog, bij een slide glijdt hij fret voor fret, en bij een bend stijgt hij traploos.</li>
+        <li><strong>Eén toon:</strong> Blijft hij stabiel, trilt hij, of stijgt hij één of twee frets?</li>
+        <li><strong>Vergelijken:</strong> Na een fout speel je met <strong>Jouw keuze</strong> en <strong>Gezocht</strong> beide klanken af.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Geen vaste norm</h4>
+        <p>Tabs zijn niet uniform. Hetzelfde teken kan er anders uitzien of iets anders betekenen. Vaak staat er aan het begin of einde een legenda, en die is bepalend.</p>
+      </div>
+    `,
+    no: `
+      <h3>Slik går en runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lese:</strong> Noen ganger ser du et tegn og leter etter betydningen, andre ganger er det omvendt. <strong>Hint</strong> gir deg et tips.</li>
+        <li><strong>2. Svare:</strong> Etterpå står navnet på tegnet på scenen, og du hører hvordan det låter. På forhånd ville begge deler røpet løsningen.</li>
+        <li><strong>3. Feil:</strong> Du får vite hvilket tegn valget ditt hører til, og kan prøve én gang til. Begge kommer tilbake senere.</li>
+      </ul>
+
+      <h3>Nivå 1: Grunntegn</h3>
+      <ul class="article-steps-list">
+        <li><strong>Åpen streng</strong> <code>0</code>: Du spiller strengen uten å trykke den ned.</li>
+        <li><strong>Dempet tone</strong> <code>x</code>: Grepshånden bare berører strengen. Det klikker, uten klar tone.</li>
+        <li><strong>Tall oppå hverandre:</strong> Alle toner slås an samtidig.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Du slår bare an den første tonen. For den andre slår en grepsfinger ned på strengen.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Du trekker fingeren av, og den dypere tonen klinger.</li>
+        <li><strong>Slide</strong> <code>5/7</code> og <code>7&#92;5</code>: Fingeren glir langs strengen til neste bånd, opp eller ned.</li>
+        <li><strong>Bending</strong> <code>7b8</code>: Du drar strengen til siden til tonen stiger.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: Grepsfingeren beveger strengen lett, så tonen dirrer.</li>
+      </ul>
+
+      <h3>Nivå 2: Flere tegn</h3>
+      <ul class="article-steps-list">
+        <li><strong>Halvtone-bend</strong> <code>7b8</code>: Pilen bærer ½. Du bender én halvtone opp, så langt som ett bånd.</li>
+        <li><strong>Heltone-bend</strong> <code>7b9</code>: Pilen bærer «full». Du bender én heltone opp, så langt som to bånd.</li>
+        <li><strong>Bend med release</strong> <code>7b9r7</code>: Du bender opp og slipper strengen tilbake igjen.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Håndbaken ligger lett på strengene ved stolen. Det låter kort og dempet. Den stiplede linjen viser hvor lenge.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Tonene klinger videre og overlapper hverandre.</li>
+        <li><strong>Flageolett</strong> <code>&lt;12&gt;</code>: Du berører strengen rett over båndstaven uten å trykke den ned. Tonen klinger lyst som en klokke.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: En finger på anslagshånden slår ned på båndet.</li>
+        <li><strong>Trille</strong> <code>5tr7</code>: Du veksler raskt mellom to toner.</li>
+        <li><strong>Nedslag</strong> <code>d</code>: Du slår an nedover, mot gulvet. På trykk er tegnet kantete og åpent nederst.</li>
+        <li><strong>Oppslag</strong> <code>u</code>: Du slår an oppover. På trykk ser tegnet ut som en V.</li>
+        <li><strong>Tall i parentes</strong> <code>(5)</code>: Tonen klinger bare videre, eller du spiller den svakt. Hva som menes, står i tegnforklaringen.</li>
+      </ul>
+
+      <h3>Nivå 3: Etter gehør</h3>
+      <ul class="article-steps-list">
+        <li><strong>Lytte:</strong> Denne gangen hører du spillemåten og leter etter riktig tegn. Alle fire svar begynner på samme bånd.</li>
+        <li><strong>To toner:</strong> Ved hammer-on hopper den andre tonen opp uten anslag, ved slide glir den bånd for bånd, ved bend stiger den uten trinn.</li>
+        <li><strong>Én tone:</strong> Blir den stående, dirrer den, eller stiger den med ett eller to bånd?</li>
+        <li><strong>Sammenligne:</strong> Etter en feil spiller du av begge lydene med <strong>Ditt valg</strong> og <strong>Fasit</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ingen fast norm</h4>
+        <p>Tabs er ikke ensartede. Det samme tegnet kan se annerledes ut eller bety noe annet. Ofte står det en tegnforklaring i starten eller slutten, og den gjelder.</p>
+      </div>
+    `,
+    pl: `
+      <h3>Jak przebiega runda</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Przeczytaj:</strong> Raz widzisz znak i szukasz jego znaczenia, innym razem jest odwrotnie. <strong>Podpowiedź</strong> daje ci wskazówkę.</li>
+        <li><strong>2. Odpowiedz:</strong> Potem na scenie pojawia się nazwa znaku i słyszysz, jak on brzmi. Wcześniej jedno i drugie zdradziłoby rozwiązanie.</li>
+        <li><strong>3. Błędy:</strong> Dowiadujesz się, do którego znaku należy twój wybór, i możesz spróbować jeszcze raz. Oba wrócą później.</li>
+      </ul>
+
+      <h3>Poziom 1: znaki podstawowe</h3>
+      <ul class="article-steps-list">
+        <li><strong>Pusta struna</strong> <code>0</code>: Grasz strunę bez przyciskania.</li>
+        <li><strong>Stłumiony dźwięk</strong> <code>x</code>: Dłoń na gryfie tylko dotyka struny. Słychać kliknięcie, bez wyraźnego dźwięku.</li>
+        <li><strong>Liczby jedna nad drugą:</strong> Wszystkie dźwięki grasz jednocześnie.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Uderzasz tylko pierwszy dźwięk. Drugi powstaje, gdy palec na gryfie uderza w strunę.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Odrywasz palec i brzmi niższy dźwięk.</li>
+        <li><strong>Slide</strong> <code>5/7</code> i <code>7&#92;5</code>: Palec ślizga się po strunie do następnego progu, w górę albo w dół.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: Podciągasz strunę w bok, aż dźwięk się podniesie.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: Palec na gryfie lekko porusza struną i dźwięk faluje.</li>
+      </ul>
+
+      <h3>Poziom 2: kolejne znaki</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bend o półton</strong> <code>7b8</code>: Przy strzałce stoi ½. Podciągasz o półton, czyli tyle, co jeden próg.</li>
+        <li><strong>Bend o cały ton</strong> <code>7b9</code>: Przy strzałce stoi „full”. Podciągasz o cały ton, czyli tyle, co dwa progi.</li>
+        <li><strong>Bend i release</strong> <code>7b9r7</code>: Podciągasz strunę i puszczasz ją z powrotem.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Krawędź dłoni leży lekko na strunach przy mostku. Brzmi to krótko i głucho. Linia przerywana pokazuje, jak długo.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Dźwięki brzmią dalej i nakładają się na siebie.</li>
+        <li><strong>Flażolet naturalny</strong> <code>&lt;12&gt;</code>: Dotykasz struny dokładnie nad progiem i nie dociskasz jej. Dźwięk jest jasny jak dzwonek.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Palec dłoni uderzającej struny stuka w próg.</li>
+        <li><strong>Tryl</strong> <code>5tr7</code>: Szybko zmieniasz dwa dźwięki.</li>
+        <li><strong>Uderzenie w dół</strong> <code>d</code>: Uderzasz strunę w dół, w stronę podłogi. W druku znak jest kanciasty i otwarty u dołu.</li>
+        <li><strong>Uderzenie w górę</strong> <code>u</code>: Uderzasz strunę w górę. W druku znak wygląda jak V.</li>
+        <li><strong>Liczba w nawiasie</strong> <code>(5)</code>: Dźwięk tylko brzmi dalej albo grasz go cicho. Co z tego obowiązuje, mówi legenda.</li>
+      </ul>
+
+      <h3>Poziom 3: ze słuchu</h3>
+      <ul class="article-steps-list">
+        <li><strong>Słuchaj:</strong> Tym razem słyszysz technikę i szukasz pasującego znaku. Wszystkie cztery odpowiedzi zaczynają się na tym samym progu.</li>
+        <li><strong>Dwa dźwięki:</strong> Przy hammer-on drugi dźwięk przeskakuje w górę bez uderzenia. Przy slide ślizga się próg po progu. Przy bendzie podnosi się płynnie, bez stopni.</li>
+        <li><strong>Jeden dźwięk:</strong> Stoi w miejscu, faluje, czy podnosi się o jeden albo dwa progi?</li>
+        <li><strong>Porównaj:</strong> Po błędzie <strong>Twój wybór</strong> i <strong>Szukane</strong> odtwarzają oba brzmienia.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Brak stałej normy</h4>
+        <p>Tabulatury nie są jednolite. Ten sam znak może wyglądać inaczej albo znaczyć coś innego. Na początku lub na końcu często jest legenda i to ona obowiązuje.</p>
+      </div>
+    `,
+    tr: `
+      <h3>Bir tur nasıl ilerler?</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Oku:</strong> Bazen bir işaret görür ve anlamını ararsın, bazen de tam tersi olur. <strong>İpucu</strong> sana yardımcı olur.</li>
+        <li><strong>2. Cevapla:</strong> Ardından işaretin adı sahnede görünür ve nasıl duyulduğunu işitirsin. Daha önce ikisi de cevabı ele verirdi.</li>
+        <li><strong>3. Hatalar:</strong> Seçiminin hangi işarete ait olduğunu öğrenirsin ve yeniden deneyebilirsin. İkisi de daha sonra yeniden gelir.</li>
+      </ul>
+
+      <h3>Seviye 1: Temel işaretler</h3>
+      <ul class="article-steps-list">
+        <li><strong>Boş tel</strong> <code>0</code>: Teli, üzerine basmadan çalarsın.</li>
+        <li><strong>Susturulmuş ses</strong> <code>x</code>: Saptaki el tele yalnızca dokunur. Net bir ses değil, tık sesi duyulur.</li>
+        <li><strong>Üst üste sayılar:</strong> Bütün sesler aynı anda çalınır.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Yalnızca ilk sesi çalarsın. İkincisi için saptaki elin bir parmağı tele vurur.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Parmağını çekip kaldırırsın ve daha pes ses tınlar.</li>
+        <li><strong>Slide</strong> <code>5/7</code> ve <code>7&#92;5</code>: Parmak tel üzerinde sonraki perdeye kayar, yukarı ya da aşağı.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: Ses tizleşene kadar teli yana doğru itersin.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: Basan parmak teli hafifçe oynatır, ses dalgalanır.</li>
+      </ul>
+
+      <h3>Seviye 2: Diğer işaretler</h3>
+      <ul class="article-steps-list">
+        <li><strong>Yarım ses bend</strong> <code>7b8</code>: Okun üstünde ½ yazar. Yarım ses yukarı itersin, yani bir perde kadar.</li>
+        <li><strong>Tam ses bend</strong> <code>7b9</code>: Okun üstünde “full” yazar. Tam ses yukarı itersin, yani iki perde kadar.</li>
+        <li><strong>Bend ve release</strong> <code>7b9r7</code>: Teli iter ve yeniden geri bırakırsın.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Elinin kenarı köprünün yanında tellere hafifçe dayanır. Ses kısa ve boğuk çıkar. Kesik çizgi ne kadar sürdüğünü gösterir.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Sesler tınlamaya devam eder ve üst üste biner.</li>
+        <li><strong>Doğal flajöle</strong> <code>&lt;12&gt;</code>: Tele tam perde telinin üstünde dokunur, aşağı bastırmazsın. Ses çan gibi parlak çıkar.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Vuran elin bir parmağı perdeye vurur.</li>
+        <li><strong>Tril</strong> <code>5tr7</code>: İki ses arasında hızla gidip gelirsin.</li>
+        <li><strong>Aşağı vuruş</strong> <code>d</code>: Tele aşağı, yere doğru vurursun. Basılı işaret köşelidir ve altı açıktır.</li>
+        <li><strong>Yukarı vuruş</strong> <code>u</code>: Tele yukarı doğru vurursun. Basılı işaret V harfine benzer.</li>
+        <li><strong>Parantez içinde sayı</strong> <code>(5)</code>: Ses yalnızca tınlamaya devam eder ya da onu hafif çalarsın. Hangisinin geçerli olduğunu işaret açıklaması söyler.</li>
+      </ul>
+
+      <h3>Seviye 3: Kulaktan</h3>
+      <ul class="article-steps-list">
+        <li><strong>Dinle:</strong> Bu kez tekniği duyar ve uyan işareti ararsın. Dört cevap da aynı perdede başlar.</li>
+        <li><strong>İki ses:</strong> Hammer-on’da ikinci ses yeni bir vuruş olmadan yukarı sıçrar. Slide’da perde perde kayar. Bend’de basamaksız yükselir.</li>
+        <li><strong>Tek ses:</strong> Sabit mi kalıyor, dalgalanıyor mu, yoksa bir ya da iki perde yükseliyor mu?</li>
+        <li><strong>Karşılaştır:</strong> Bir hatadan sonra <strong>Seçimin</strong> ve <strong>Aranan</strong> iki sesi de çalar.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Kesin bir kural yok</h4>
+        <p>Tablar tek tip değildir. Aynı işaret farklı görünebilir ya da başka bir anlama gelebilir. Çoğu zaman başta ya da sonda bir işaret açıklaması bulunur ve geçerli olan odur.</p>
+      </div>
+    `,
+    uk: `
+      <h3>Як проходить раунд</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Читай:</strong> Іноді ти бачиш знак і шукаєш його значення, а іноді навпаки. <strong>Підказка</strong> дає пораду.</li>
+        <li><strong>2. Відповідай:</strong> Після цього на сцені з’являється назва знака, і ти чуєш, як він звучить. Раніше і те, і те видало б відповідь.</li>
+        <li><strong>3. Помилки:</strong> Ти дізнаєшся, якому знаку відповідає твій вибір, і можеш спробувати ще раз. Обидва повернуться пізніше.</li>
+      </ul>
+
+      <h3>Рівень 1: основні знаки</h3>
+      <ul class="article-steps-list">
+        <li><strong>Відкрита струна</strong> <code>0</code>: Ти граєш струну, не притискаючи її.</li>
+        <li><strong>Приглушений звук</strong> <code>x</code>: Рука на грифі лише торкається струни. Чути клацання без чіткого звуку.</li>
+        <li><strong>Цифри одна над одною:</strong> Усі звуки граються одночасно.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Ти щипаєш лише перший звук. Для другого палець на грифі вдаряє по струні.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Ти зриваєш палець, і звучить нижчий звук.</li>
+        <li><strong>Slide</strong> <code>5/7</code> і <code>7&#92;5</code>: Палець ковзає струною до наступного ладу, вгору або вниз.</li>
+        <li><strong>Бенд</strong> <code>7b8</code>: Ти відтягуєш струну вбік, доки звук не стане вищим.</li>
+        <li><strong>Вібрато</strong> <code>7~</code>: Палець на грифі злегка рухає струну, і звук коливається.</li>
+      </ul>
+
+      <h3>Рівень 2: інші знаки</h3>
+      <ul class="article-steps-list">
+        <li><strong>Бенд на півтон</strong> <code>7b8</code>: Біля стрілки стоїть ½. Ти підтягуєш на півтон, тобто на один лад.</li>
+        <li><strong>Бенд на цілий тон</strong> <code>7b9</code>: Біля стрілки стоїть «full». Ти підтягуєш на цілий тон, тобто на два лади.</li>
+        <li><strong>Бенд із release</strong> <code>7b9r7</code>: Ти підтягуєш струну й відпускаєш її назад.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Ребро долоні злегка лежить на струнах біля підставки. Звук короткий і глухий. Пунктир показує, як довго.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Звуки тривають далі й накладаються один на одного.</li>
+        <li><strong>Натуральний флажолет</strong> <code>&lt;12&gt;</code>: Ти торкаєшся струни точно над порожком і не притискаєш її. Звук ясний, наче дзвіночок.</li>
+        <li><strong>Теппінг</strong> <code>12t</code>: Палець руки, що б’є по струнах, ударяє по ладу.</li>
+        <li><strong>Трель</strong> <code>5tr7</code>: Ти швидко чергуєш два звуки.</li>
+        <li><strong>Удар униз</strong> <code>d</code>: Ти вдаряєш по струні вниз, у бік підлоги. У друці знак квадратний і відкритий знизу.</li>
+        <li><strong>Удар угору</strong> <code>u</code>: Ти вдаряєш по струні вгору. У друці знак схожий на V.</li>
+        <li><strong>Цифра в дужках</strong> <code>(5)</code>: Звук лише триває далі, або ти граєш його тихо. Що саме мається на увазі, каже пояснення знаків.</li>
+      </ul>
+
+      <h3>Рівень 3: на слух</h3>
+      <ul class="article-steps-list">
+        <li><strong>Слухай:</strong> Цього разу ти чуєш техніку й шукаєш відповідний знак. Усі чотири відповіді починаються на тому самому ладу.</li>
+        <li><strong>Два звуки:</strong> У hammer-on другий звук стрибає вгору без щипка. У slide він ковзає лад за ладом. У бенді підвищується плавно, без сходинок.</li>
+        <li><strong>Один звук:</strong> Він стоїть на місці, коливається чи підвищується на один або два лади?</li>
+        <li><strong>Порівнюй:</strong> Після помилки <strong>Твій вибір</strong> і <strong>Шукаємо</strong> відтворюють обидва звучання.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Єдиного стандарту немає</h4>
+        <p>Табулатури не мають єдиного стандарту. Той самий знак може виглядати інакше або означати щось інше. На початку або в кінці часто є пояснення знаків, і діє саме воно.</p>
+      </div>
+    `,
+    ur: `
+      <h3>ایک راؤنڈ کیسے چلتا ہے</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. پڑھیں:</strong> کبھی آپ علامت دیکھ کر اس کا مطلب ڈھونڈتے ہیں، کبھی اس کے برعکس۔ <strong>اشارہ</strong> آپ کو مدد دیتا ہے۔</li>
+        <li><strong>2. جواب دیں:</strong> اس کے بعد علامت کا نام اسٹیج پر آتا ہے اور آپ سنتے ہیں کہ وہ کیسی سنائی دیتی ہے۔ پہلے دونوں سے جواب ظاہر ہو جاتا۔</li>
+        <li><strong>3. غلطیاں:</strong> آپ کو معلوم ہوتا ہے کہ آپ کا انتخاب کس علامت کا ہے، اور آپ دوبارہ کوشش کر سکتے ہیں۔ دونوں بعد میں پھر آتی ہیں۔</li>
+      </ul>
+
+      <h3>لیول 1: بنیادی علامتیں</h3>
+      <ul class="article-steps-list">
+        <li><strong>کھلا تار</strong> <code>0</code>: آپ تار کو دبائے بغیر بجاتے ہیں۔</li>
+        <li><strong>دبا ہوا سُر</strong> <code>x</code>: گردن والا ہاتھ تار کو صرف چھوتا ہے۔ صاف سُر کے بجائے ٹک کی آواز آتی ہے۔</li>
+        <li><strong>اوپر تلے اعداد:</strong> سب سُر ایک ساتھ بجائے جاتے ہیں۔</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: آپ صرف پہلا سُر چھیڑتے ہیں۔ دوسرے کے لیے گردن والے ہاتھ کی انگلی تار پر ضرب لگاتی ہے۔</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: آپ انگلی کھینچ کر ہٹاتے ہیں تو نیچا سُر بجتا ہے۔</li>
+        <li><strong>Slide</strong> <code>5/7</code> اور <code>7&#92;5</code>: انگلی تار پر پھسل کر اگلے فریٹ تک جاتی ہے، اوپر یا نیچے۔</li>
+        <li><strong>Bend</strong> <code>7b8</code>: آپ تار کو ایک طرف دھکیلتے ہیں یہاں تک کہ سُر اونچا ہو جائے۔</li>
+        <li><strong>وائبریٹو</strong> <code>7~</code>: دبانے والی انگلی تار کو ہلکا سا ہلاتی ہے اور سُر لہراتا ہے۔</li>
+      </ul>
+
+      <h3>لیول 2: مزید علامتیں</h3>
+      <ul class="article-steps-list">
+        <li><strong>آدھے سُر کا bend</strong> <code>7b8</code>: تیر پر ½ لکھا ہوتا ہے۔ آپ سُر کو ایک سیمی ٹون اونچا کرتے ہیں، یعنی ایک فریٹ جتنا۔</li>
+        <li><strong>پورے سُر کا bend</strong> <code>7b9</code>: تیر پر «full» لکھا ہوتا ہے۔ آپ سُر کو ایک پورا ٹون اونچا کرتے ہیں، یعنی دو فریٹ جتنا۔</li>
+        <li><strong>Bend اور release</strong> <code>7b9r7</code>: آپ تار کو دھکیلتے ہیں اور پھر واپس چھوڑ دیتے ہیں۔</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: ہتھیلی کا کنارہ برج کے پاس تاروں پر ہلکا سا ٹکا ہوتا ہے۔ آواز مختصر اور دبی ہوئی آتی ہے۔ ٹوٹی ہوئی لکیر بتاتی ہے کہ کب تک۔</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: سُر بجتے رہتے ہیں اور ایک دوسرے میں گھل جاتے ہیں۔</li>
+        <li><strong>قدرتی ہارمونک</strong> <code>&lt;12&gt;</code>: آپ تار کو عین فریٹ کی پتری کے اوپر چھوتے ہیں اور نیچے نہیں دباتے۔ سُر گھنٹی کی طرح صاف بجتا ہے۔</li>
+        <li><strong>Tapping</strong> <code>12t</code>: چھیڑنے والے ہاتھ کی انگلی فریٹ پر ضرب لگاتی ہے۔</li>
+        <li><strong>ٹرل</strong> <code>5tr7</code>: آپ دو سُروں کے بیچ تیزی سے بدلتے ہیں۔</li>
+        <li><strong>نیچے کی ضرب</strong> <code>d</code>: آپ تار پر نیچے، یعنی فرش کی طرف ضرب لگاتے ہیں۔ چھپی ہوئی علامت چوکور اور نیچے سے کھلی ہوتی ہے۔</li>
+        <li><strong>اوپر کی ضرب</strong> <code>u</code>: آپ تار پر اوپر کی طرف ضرب لگاتے ہیں۔ چھپی ہوئی علامت V جیسی دکھتی ہے۔</li>
+        <li><strong>قوسین میں عدد</strong> <code>(5)</code>: سُر صرف بجتا رہتا ہے، یا آپ اسے ہلکا بجاتے ہیں۔ کیا مراد ہے، یہ علامتوں کی وضاحت میں لکھا ہوتا ہے۔</li>
+      </ul>
+
+      <h3>لیول 3: سُن کر</h3>
+      <ul class="article-steps-list">
+        <li><strong>سنیں:</strong> اس بار آپ تکنیک سنتے ہیں اور درست علامت ڈھونڈتے ہیں۔ چاروں جواب ایک ہی فریٹ سے شروع ہوتے ہیں۔</li>
+        <li><strong>دو سُر:</strong> Hammer-on میں دوسرا سُر بغیر چھیڑے اوپر چھلانگ لگاتا ہے، slide میں فریٹ بہ فریٹ پھسلتا ہے، اور bend میں بغیر سیڑھیوں کے ہموار اوپر جاتا ہے۔</li>
+        <li><strong>ایک سُر:</strong> کیا وہ ٹھہرا رہتا ہے، لہراتا ہے، یا ایک یا دو فریٹ اونچا ہوتا ہے؟</li>
+        <li><strong>موازنہ کریں:</strong> غلطی کے بعد <strong>آپ کا انتخاب</strong> اور <strong>مطلوبہ</strong> دونوں آوازیں بجاتے ہیں۔</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>کوئی مقررہ معیار نہیں</h4>
+        <p>ٹیب یکساں نہیں ہوتے۔ ایک ہی علامت مختلف دکھ سکتی ہے یا اس کا مطلب کچھ اور ہو سکتا ہے۔ شروع یا آخر میں اکثر علامتوں کی وضاحت ہوتی ہے، اور وہی معتبر ہے۔</p>
+      </div>
+    `,
+    ar: `
+      <h3>كيف تسير الجولة</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. اقرأ:</strong> أحيانًا ترى علامة وتبحث عن معناها، وأحيانًا يكون العكس. <strong>تلميح</strong> يعطيك إرشادًا.</li>
+        <li><strong>2. أجب:</strong> بعد ذلك يظهر اسم العلامة على المنصة وتسمع صوتها. ولو حدث ذلك من قبل لانكشف الحل.</li>
+        <li><strong>3. الأخطاء:</strong> تعرف إلى أي علامة ينتمي اختيارك، ويمكنك المحاولة مرة أخرى. وستعود العلامتان لاحقًا.</li>
+      </ul>
+
+      <h3>المستوى 1: العلامات الأساسية</h3>
+      <ul class="article-steps-list">
+        <li><strong>وتر مطلق</strong> <code>0</code>: تعزف الوتر دون الضغط عليه.</li>
+        <li><strong>نغمة مكتومة</strong> <code>x</code>: تلمس اليد التي على الرقبة الوتر فقط. تسمع نقرة دون نغمة واضحة.</li>
+        <li><strong>أرقام فوق بعضها:</strong> تُعزف كل النغمات في وقت واحد.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: تنقر النغمة الأولى فقط. وللثانية يطرق إصبع من اليد التي على الرقبة الوتر.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: تسحب الإصبع عن الوتر فترنّ النغمة الأغلظ.</li>
+        <li><strong>Slide</strong> <code>5/7</code> و <code>7&#92;5</code>: ينزلق الإصبع على الوتر إلى الحاجز التالي، صعودًا أو هبوطًا.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: تدفع الوتر جانبًا حتى ترتفع النغمة.</li>
+        <li><strong>فيبراتو</strong> <code>7~</code>: يحرّك الإصبع الضاغط الوتر قليلًا فتتموّج النغمة.</li>
+      </ul>
+
+      <h3>المستوى 2: علامات أخرى</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bend بنصف بُعد</strong> <code>7b8</code>: يحمل السهم ½. ترفع النغمة بنصف بُعد، أي بقدر حاجز واحد.</li>
+        <li><strong>Bend ببُعد كامل</strong> <code>7b9</code>: يحمل السهم «full». ترفع النغمة ببُعد كامل، أي بقدر حاجزين.</li>
+        <li><strong>Bend ثم release</strong> <code>7b9r7</code>: تدفع الوتر ثم تتركه يعود.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: تستند حافة الكف بخفة على الأوتار قرب الجسر. يأتي الصوت قصيرًا ومكتومًا. ويبيّن الخط المتقطّع المدة.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: تستمر النغمات في الرنين وتتداخل.</li>
+        <li><strong>هارمونيك طبيعي</strong> <code>&lt;12&gt;</code>: تلمس الوتر فوق الحاجز مباشرة دون أن تضغطه. تأتي النغمة صافية كالجرس.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: يطرق إصبع من يد النقر على الحاجز.</li>
+        <li><strong>ترِلّ</strong> <code>5tr7</code>: تبدّل بسرعة بين نغمتين.</li>
+        <li><strong>ضربة إلى الأسفل</strong> <code>d</code>: تضرب الوتر نحو الأسفل، باتجاه الأرض. العلامة المطبوعة مربّعة ومفتوحة من الأسفل.</li>
+        <li><strong>ضربة إلى الأعلى</strong> <code>u</code>: تضرب الوتر نحو الأعلى. تشبه العلامة المطبوعة حرف V.</li>
+        <li><strong>رقم بين قوسين</strong> <code>(5)</code>: تستمر النغمة في الرنين فقط، أو تعزفها بخفوت. شرح العلامات يخبرك أيّهما المقصود.</li>
+      </ul>
+
+      <h3>المستوى 3: بالسمع</h3>
+      <ul class="article-steps-list">
+        <li><strong>استمع:</strong> هذه المرة تسمع التقنية وتبحث عن العلامة المناسبة. تبدأ الإجابات الأربع من الحاجز نفسه.</li>
+        <li><strong>نغمتان:</strong> في الـ hammer-on تقفز النغمة الثانية إلى الأعلى دون نقرة، وفي الـ slide تنزلق حاجزًا بعد حاجز، وفي الـ bend ترتفع بسلاسة دون درجات.</li>
+        <li><strong>نغمة واحدة:</strong> هل تثبت أم تتموّج أم ترتفع بمقدار حاجز أو حاجزين؟</li>
+        <li><strong>قارن:</strong> بعد الخطأ يشغّل الزران <strong>اختيارك</strong> و<strong>مطلوب</strong> الصوتين.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>لا معيار ثابت</h4>
+        <p>التابلاتشر غير موحّد. قد تبدو العلامة نفسها مختلفة أو تعني شيئًا آخر. كثيرًا ما تجد شرحًا للعلامات في البداية أو النهاية، وهو المرجع.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Så går en omgång till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Läs:</strong> Ibland ser du ett tecken och söker betydelsen, ibland är det tvärtom. <strong>Ledtråd</strong> ger dig ett tips.</li>
+        <li><strong>2. Svara:</strong> Sedan visas tecknets namn och du får höra hur det låter. Innan dess skulle båda avslöja lösningen.</li>
+        <li><strong>3. Fel:</strong> Du får veta vilket tecken ditt val hör till och kan försöka igen. Båda kommer tillbaka senare.</li>
+      </ul>
+
+      <h3>Nivå 1: grundtecken</h3>
+      <ul class="article-steps-list">
+        <li><strong>Lös sträng</strong> <code>0</code>: Du spelar strängen utan att trycka ner den.</li>
+        <li><strong>Dämpad ton</strong> <code>x</code>: Greppfingrarna rör bara vid strängen. Det klickar till, utan klar ton.</li>
+        <li><strong>Siffror ovanpå varandra:</strong> Alla toner slås an samtidigt.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Du slår bara an den första tonen. För den andra slår ett greppfinger ner på strängen.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Du drar av fingret, och den lägre tonen klingar.</li>
+        <li><strong>Slide</strong> <code>5/7</code> och <code>7&#92;5</code>: Fingret glider på strängen till nästa band, uppåt eller nedåt.</li>
+        <li><strong>Bending</strong> <code>7b8</code>: Du drar strängen åt sidan tills tonen stiger.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: Greppfingret rör strängen lite fram och tillbaka, så att tonen darrar.</li>
+      </ul>
+
+      <h3>Nivå 2: fler tecken</h3>
+      <ul class="article-steps-list">
+        <li><strong>Halvtonsbending</strong> <code>7b8</code>: Pilen är märkt ½. Du drar upp en halvton, lika mycket som ett band.</li>
+        <li><strong>Heltonsbending</strong> <code>7b9</code>: Pilen är märkt ”full”. Du drar upp en helton, lika mycket som två band.</li>
+        <li><strong>Bending med release</strong> <code>7b9r7</code>: Du drar upp och släpper tillbaka strängen igen.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Handflatans kant vilar lätt på strängarna vid stallet. Det låter kort och dovt. Den streckade linjen visar hur länge.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Tonerna får klinga ut och överlappar varandra.</li>
+        <li><strong>Flageolett</strong> <code>&lt;12&gt;</code>: Du rör vid strängen precis ovanför bandstaven utan att trycka ner den. Tonen klingar ljust som en klocka.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Ett finger på anslagshanden slår ner på bandet.</li>
+        <li><strong>Drill</strong> <code>5tr7</code>: Du växlar snabbt mellan två toner.</li>
+        <li><strong>Nedslag</strong> <code>d</code>: Du slår an nedåt, mot golvet. I tryck är tecknet kantigt och öppet nedtill.</li>
+        <li><strong>Uppslag</strong> <code>u</code>: Du slår an uppåt. I tryck ser tecknet ut som ett V.</li>
+        <li><strong>Siffra inom parentes</strong> <code>(5)</code>: Tonen klingar bara vidare, eller så spelar du den svagt. Vad som menas står i teckenförklaringen.</li>
+      </ul>
+
+      <h3>Nivå 3: på gehör</h3>
+      <ul class="article-steps-list">
+        <li><strong>Lyssna:</strong> Den här gången hör du spelsättet och söker tecknet som passar. Alla fyra svaren börjar på samma band.</li>
+        <li><strong>Två toner:</strong> Vid hammer-on hoppar den andra tonen upp utan anslag, vid slide glider den band för band, vid bending stiger den steglöst.</li>
+        <li><strong>En ton:</strong> Ligger den still, darrar den eller stiger den ett eller två band?</li>
+        <li><strong>Jämför:</strong> Efter ett fel spelar du upp båda klangerna med <strong>Ditt val</strong> och <strong>Rätt svar</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ingen fast standard</h4>
+        <p>Tabbar är inte enhetliga. Samma tecken kan se olika ut eller betyda något annat. Ofta finns en teckenförklaring i början eller slutet, och då är det den som gäller.</p>
+      </div>
+    `,
+    el: `
+      <h3>Πώς λειτουργεί ένας γύρος</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Διάβασε:</strong> Άλλοτε βλέπεις ένα σύμβολο και ψάχνεις τη σημασία του, άλλοτε το αντίστροφο. Η <strong>Υπόδειξη</strong> σου δίνει ένα στοιχείο.</li>
+        <li><strong>2. Απάντησε:</strong> Μετά η σκηνή δείχνει το όνομα του συμβόλου και ακούς πώς ηχεί. Πιο πριν και τα δύο θα πρόδιδαν τη λύση.</li>
+        <li><strong>3. Λάθη:</strong> Μαθαίνεις σε ποιο σύμβολο ανήκει η επιλογή σου και δοκιμάζεις ξανά. Και τα δύο επιστρέφουν αργότερα.</li>
+      </ul>
+
+      <h3>Επίπεδο 1: Βασικά σύμβολα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Ανοιχτή χορδή</strong> <code>0</code>: Παίζεις τη χορδή χωρίς να πατάς τάστο.</li>
+        <li><strong>Βουβή νότα</strong> <code>x</code>: Το αριστερό χέρι ακουμπά μόνο τη χορδή. Ακούς ένα κλικ και όχι καθαρή νότα.</li>
+        <li><strong>Αριθμοί ο ένας πάνω από τον άλλο:</strong> Παίζεις όλες τις νότες μαζί.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Χτυπάς με την πένα μόνο την πρώτη νότα. Για τη δεύτερη πέφτει στη χορδή ένα δάχτυλο του αριστερού χεριού.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Τραβάς το δάχτυλο από τη χορδή και ηχεί η χαμηλότερη νότα.</li>
+        <li><strong>Slide</strong> <code>5/7</code> και <code>7&#92;5</code>: Το δάχτυλο γλιστρά πάνω στη χορδή ως το επόμενο τάστο, προς τα πάνω ή προς τα κάτω.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: Σπρώχνεις τη χορδή στο πλάι, μέχρι να ανέβει το ύψος.</li>
+        <li><strong>Βιμπράτο</strong> <code>7~</code>: Το δάχτυλο κουνά ελαφρά τη χορδή και η νότα κυματίζει.</li>
+      </ul>
+
+      <h3>Επίπεδο 2: Περισσότερα σύμβολα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bend κατά ημιτόνιο</strong> <code>7b8</code>: Στο βέλος γράφει ½. Τραβάς τη χορδή ένα ημιτόνιο πιο πάνω, όσο ένα τάστο.</li>
+        <li><strong>Bend κατά τόνο</strong> <code>7b9</code>: Στο βέλος γράφει «full». Τραβάς τη χορδή έναν τόνο πιο πάνω, όσο δύο τάστα.</li>
+        <li><strong>Bend με release</strong> <code>7b9r7</code>: Τραβάς τη χορδή και την αφήνεις πάλι πίσω.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Το πλάι του χεριού με την πένα ακουμπά ελαφρά στις χορδές, στον καβαλάρη. Ο ήχος είναι κοντός και πνιχτός. Η διακεκομμένη γραμμή δείχνει για πόσο.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Οι νότες συνεχίζουν να ηχούν και μπλέκονται.</li>
+        <li><strong>Φυσική αρμονική</strong> <code>&lt;12&gt;</code>: Αγγίζεις τη χορδή ακριβώς πάνω από το σύρμα του τάστου, χωρίς να την πιέζεις. Η νότα είναι φωτεινή σαν καμπανάκι.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Ένα δάχτυλο του χεριού με την πένα χτυπά το τάστο.</li>
+        <li><strong>Τρίλια</strong> <code>5tr7</code>: Εναλλάσσεις γρήγορα δύο νότες.</li>
+        <li><strong>Πενιά κάτω</strong> <code>d</code>: Χτυπάς προς τα κάτω, προς το πάτωμα. Στα τυπωμένα το σύμβολο είναι τετράγωνο και ανοιχτό κάτω.</li>
+        <li><strong>Πενιά πάνω</strong> <code>u</code>: Χτυπάς προς τα πάνω. Στα τυπωμένα το σύμβολο μοιάζει με V.</li>
+        <li><strong>Αριθμός σε παρένθεση</strong> <code>(5)</code>: Η νότα απλώς συνεχίζει να ηχεί ή την παίζεις σιγά. Τι από τα δύο ισχύει γράφεται στο υπόμνημα.</li>
+      </ul>
+
+      <h3>Επίπεδο 3: Με το αυτί</h3>
+      <ul class="article-steps-list">
+        <li><strong>Άκου:</strong> Τώρα ακούς την τεχνική και ψάχνεις το σύμβολο που ταιριάζει. Και οι τέσσερις απαντήσεις ξεκινούν από το ίδιο τάστο.</li>
+        <li><strong>Δύο νότες:</strong> Στο hammer-on η δεύτερη νότα πηδά πιο πάνω χωρίς πενιά, στο slide πηγαίνει τάστο τάστο και στο bend ανεβαίνει χωρίς σκαλοπάτια.</li>
+        <li><strong>Μία νότα:</strong> Μένει, κυματίζει ή ανεβαίνει ένα ή δύο τάστα;</li>
+        <li><strong>Σύγκρινε:</strong> Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τους δύο ήχους.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Δεν υπάρχει σταθερός κανόνας</h4>
+        <p>Οι ταμπλατούρες δεν γράφονται όλες ίδια. Το ίδιο σύμβολο μπορεί να μοιάζει διαφορετικό ή να σημαίνει κάτι άλλο. Συχνά υπάρχει στην αρχή ή στο τέλος ένα υπόμνημα και αυτό ισχύει.</p>
+      </div>
+    `
+  })
+});

@@ -122,6 +122,9 @@ const LAUSCHER_ICON_PATHS = (() => {
     "type-dictation": nh(4.8, 19.5) + `<path d="M7.3 19V8.5"/><g transform="translate(8 1) scale(.66)"><path vector-effect="non-scaling-stroke" d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path vector-effect="non-scaling-stroke" d="m15 5 4 4"/></g>`,
     "type-tap": `<circle cx="12" cy="12.5" r="5.6" opacity=".7"/><circle cx="12" cy="12.5" r="9.3" opacity=".4"/>` + dot(12, 12.5, 2.6),
     "type-tap-read": nh(4.8, 18.5) + `<path d="M7.3 18V5.5"/><circle cx="16.8" cy="13" r="4.4" opacity=".7"/><circle cx="16.8" cy="13" r="6.9" opacity=".4"/>` + dot(16.8, 13, 2),
+    // Vier Linien, an den Bundzahlen unterbrochen wie im Tab-Bild (js/tablature.js)
+    "type-tab": `<path d="M2 4.5H22M2 9.5H5.2M12.4 9.5H22M2 14.5H11.6M18.8 14.5H22M2 19.5H22" stroke-width="1.2"/>` +
+      [[8.8, 13, 2], [15.2, 18, 0]].map(([x, y, t]) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="800" font-size="9.6" fill="currentColor" stroke="none">${t}</text>`).join(""),
     "type-custom": `<path d="M3.5 6.2L5.2 7.9L8.3 4.6M3.5 12.2L5.2 13.9L8.3 10.6M11.5 6.2H20.5M11.5 12.2H20.5M11.5 18.2H20.5"/><circle cx="5.6" cy="18.2" r="1.9" stroke-width="1.7"/>`,
 
     /* ---------- Singen ---------- */
@@ -150,9 +153,14 @@ const LAUSCHER_ICON_PATHS = (() => {
     "nav-tools": `<path d="M3.5 3.5H20.5L19 11H5Z"/><path d="M7.2 6.1H16.8M7.7 8.5H16.3" stroke-width="1.3" opacity=".6"/><path d="M12 11V18M12 18L6.5 21.5M12 18L17.5 21.5"/>`,
     "nav-knowledge": `<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>`,
     "nav-space": `<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
+    // „Nochmal“: fast geschlossener Kreis mit gefüllter Pfeilspitze (Uhrzeigersinn, wird in RTL nicht gespiegelt)
+    "ui-replay": `<path d="M18.4 5.9A8.8 8.8 0 1 0 20.3 14.9"/><path d="M21 3.9V9.3H15.6Z" fill="currentColor" stroke-width="2"/>`,
     "ui-help": `<circle cx="12" cy="12" r="9.5"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-2.92 2.6-2.92 4"/>` + dot(12, 17.2, 1.15),
     "ui-volume": `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`,
     "ui-settings": `<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>`,
+    // Auge mit halb gefüllter Iris: Themes für Farbsehschwächen
+    "color-vision": `<path d="M2.4 12S6 5.6 12 5.6S21.6 12 21.6 12S18 18.4 12 18.4S2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3.3"/>` +
+      `<path d="M12 8.7A3.3 3.3 0 0 1 12 15.3Z" fill="currentColor" stroke="none"/>`,
     "daily-round": `<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10H21M8 3V7M16 3V7"/><path d="M8.5 15.5L11 18L15.5 13.2"/>`,
     "minor-chord": dot(7.5, 7, 2.2) + dot(7.5, 12.5, 2.2) + dot(7.5, 18, 2.2) +
       `<path d="M15 3.5V19.5"/><path d="M15 19.5C18.6 18 20.5 16.3 20.5 14.4C20.5 12.6 18.6 11.8 16.8 12.8L15 13.9"/>`,

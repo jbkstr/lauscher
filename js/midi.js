@@ -1,7 +1,7 @@
 // =====================================================
 // MIDI-EINGABE & GERÄTESTEUERUNG (js/midi.js)
 // Unterstützt USB-MIDI & Bluetooth-LE-MIDI über:
-//  1) Natives Android-Plugin (MidiInputPlugin.java via Capacitor)
+//  1) Natives Plugin (Android MidiInputPlugin.java & iOS/iPadOS/macOS CoreMIDI MidiInputPlugin.swift via Capacitor)
 //  2) Web MIDI API (Chrome, Edge, Firefox, Brave, Opera)
 // Sendet auf Wunsch CC 122 = 0 (Local Control Off), damit das
 // Digitalpiano stumm bleibt und stattdessen die App-Klänge erklingen,
@@ -42,8 +42,11 @@ const _midi = {
   bleScanning: false,
   bleFoundDevices: [],       // [{ address, name }]
   bleStatusText: "",
+  nativeBluetoothMode: "scan", // "scan" (Android BLE-Scan) | "picker" (Apple CoreAudioKit-Dialog) | "none"
+  nativePlatform: "",        // "android" | "ios" | "macos" | ""
   chipPulseTimer: 0,
   localControlApplied: false,
+  inBackground: false,       // App verlassen bzw. Seite verdeckt: Anschläge ignorieren
   notationChordHeld: new Set()
 };
 
@@ -447,6 +450,8 @@ function clearMidiHeldNotes() {
 // ---------- Local Control (CC 122 = 0 Aus / 127 Ein) ----------
 
 function shouldSilenceExternalKeyboard() {
+  // Im Hintergrund klingt die App nicht mit, das Keyboard muss dann selbst klingen (auch bei neu erkannten Geräten)
+  if (isMidiPausedInBackground()) return false;
   return Boolean(_midi.prefs.enabled && _midi.prefs.appSound && _midi.prefs.localControlOff);
 }
 
@@ -492,8 +497,18 @@ function applyMidiLocalControl(silenceKeyboard) {
   // Kanal 0 (MIDI-Kanal 1) ist Standard bei fast allen Digitalpianos;
   // zusätzlich senden wir es kompakt auf allen 16 Kanälen bei Local Control Off/On,
   // falls ein Keyboard auf einem anderen Sendekanal steht.
-  for (let ch = 0; ch < 16; ch++) {
-    sendMidiRawMessage([0xB0 | ch, 122, value]);
+  if (_midi.transport === "native") {
+    const batch = new Array(48);
+    for (let ch = 0; ch < 16; ch++) {
+      batch[ch * 3] = 0xB0 | ch;
+      batch[ch * 3 + 1] = 122;
+      batch[ch * 3 + 2] = value;
+    }
+    sendMidiRawMessage(batch);
+  } else {
+    for (let ch = 0; ch < 16; ch++) {
+      sendMidiRawMessage([0xB0 | ch, 122, value]);
+    }
   }
   _midi.localControlApplied = Boolean(silenceKeyboard);
 }
@@ -808,7 +823,17 @@ async function rescanMidiDevices({ userInitiated = true } = {}) {
     if (plugin && typeof plugin.start === "function") {
       try {
         const res = await plugin.start();
-        updateNativeDeviceList(res?.devices || []);
+        applyNativeMidiCapabilities(res);
+        updateNativeDeviceList(res?.devices || [], { forceLocalControl: userInitiated });
+        if (userInitiated && typeof showAppToast === "function") {
+          const n = getSelectedMidiDevices().length;
+          showAppToast(
+            n > 0
+              ? tf("{n} Keyboard(s) gefunden", "{n} keyboard(s) found", { n })
+              : tr("Kein Keyboard gefunden – ist es eingeschaltet und per Kabel oder Bluetooth verbunden?", "No keyboard found — is it switched on and connected by cable or Bluetooth?"),
+            n > 0 ? "success" : "error"
+          );
+        }
         return true;
       } catch (e) {}
     }
@@ -832,6 +857,24 @@ async function rescanMidiDevices({ userInitiated = true } = {}) {
     return ok;
   }
   return false;
+}
+
+function applyNativeMidiCapabilities(info) {
+  const capPlatform = typeof window !== "undefined" ? String(window.Capacitor?.getPlatform?.() || "") : "";
+  if (info && typeof info.platform === "string" && info.platform) {
+    _midi.nativePlatform = info.platform;
+  } else if (!_midi.nativePlatform && capPlatform) {
+    _midi.nativePlatform = capPlatform;
+  }
+  if (info && typeof info.bluetoothMode === "string" && info.bluetoothMode) {
+    _midi.nativeBluetoothMode = info.bluetoothMode;
+  } else if (info && info.bluetoothSupported === false) {
+    _midi.nativeBluetoothMode = "none";
+  } else if (_midi.nativePlatform === "ios" || _midi.nativePlatform === "macos") {
+    _midi.nativeBluetoothMode = "picker";
+  } else {
+    _midi.nativeBluetoothMode = "scan";
+  }
 }
 
 async function enableNativeMidiTransport() {
@@ -870,8 +913,22 @@ async function enableNativeMidiTransport() {
   }
 
   try {
+    if (typeof plugin.isSupported === "function") {
+      try {
+        const support = await plugin.isSupported();
+        applyNativeMidiCapabilities(support);
+        if (support && support.supported === false) {
+          _midi.status = "unsupported";
+          _midi.prefs.enabled = false;
+          saveMidiPrefs();
+          syncAllMidiUI();
+          return false;
+        }
+      } catch (e) {}
+    }
     const res = await plugin.start();
-    updateNativeDeviceList(res?.devices || []);
+    applyNativeMidiCapabilities(res);
+    updateNativeDeviceList(res?.devices || [], { forceLocalControl: true });
     return true;
   } catch (err) {
     _midi.status = err?.code === "PERMISSION_DENIED" ? "permission-denied" : "unsupported";
@@ -882,7 +939,7 @@ async function enableNativeMidiTransport() {
   }
 }
 
-function updateNativeDeviceList(rawDevices) {
+function updateNativeDeviceList(rawDevices, options = {}) {
   const list = Array.isArray(rawDevices) ? rawDevices.map(d => ({
     id: String(d.id || ""),
     name: String(d.name || "MIDI").trim(),
@@ -891,19 +948,63 @@ function updateNativeDeviceList(rawDevices) {
     hasInput: d.hasInput !== false,
     hasOutput: Boolean(d.hasOutput)
   })) : [];
+  const prevDevices = _midi.devices;
+  const changed = haveMidiDeviceListsChanged(prevDevices, list);
+  const inputDevices = list.filter(d => d.hasInput !== false);
   _midi.devices = list;
-  _midi.status = list.length > 0 ? "connected" : "ready";
-  if (list.length > 0 && shouldSilenceExternalKeyboard()) {
+  _midi.status = inputDevices.length > 0 ? "connected" : "ready";
+  if (inputDevices.length > 0 && shouldSilenceExternalKeyboard() && (changed || options.forceLocalControl || !_midi.localControlApplied)) {
     applyMidiLocalControl(true);
   }
-  syncAllMidiUI();
+  if (inputDevices.length === 0) {
+    _midi.localControlApplied = false;
+  }
+  syncAllMidiUI({ devicesChanged: changed });
 }
 
-// ---------- Native Android BLE-MIDI Suche & Verbindung ----------
+// ---------- Native BLE-MIDI Suche & Verbindung (Android-Scan & Apple-Systemdialog) ----------
 
 async function startNativeBleScan() {
   const plugin = getNativeMidiPlugin();
-  if (!plugin || typeof plugin.scanBluetoothDevices !== "function") return;
+  if (!plugin) return;
+
+  // iOS / iPadOS / macOS: Apple-Systemdialog (CoreAudioKit CABTMIDICentralViewController) öffnen
+  if (_midi.nativeBluetoothMode === "picker") {
+    const openFn = typeof plugin.openBluetoothPicker === "function"
+      ? () => plugin.openBluetoothPicker()
+      : (typeof plugin.scanBluetoothDevices === "function" ? () => plugin.scanBluetoothDevices() : null);
+    if (!openFn) return;
+    _midi.bleFoundDevices = [];
+    _midi.bleStatusText = "";
+    _midi.bleScanning = true;
+    renderMidiBleDevicesUI();
+    try {
+      const res = await openFn();
+      _midi.bleScanning = false;
+      if (Array.isArray(res?.devices)) {
+        updateNativeDeviceList(res.devices);
+      } else {
+        renderMidiBleDevicesUI();
+      }
+    } catch (err) {
+      _midi.bleScanning = false;
+      const code = String(err?.code || "");
+      if (code === "BLUETOOTH_OFF") {
+        _midi.bleStatusText = tr("Bitte schalte Bluetooth auf deinem Gerät ein.", "Please turn on Bluetooth on your device.");
+      } else if (code === "PERMISSION_DENIED") {
+        _midi.bleStatusText = tr(
+          "Bluetooth-Berechtigung verweigert – erlaube Bluetooth für Lauscher in den Systemeinstellungen.",
+          "Bluetooth permission denied — allow Bluetooth for Lauscher in system settings."
+        );
+      } else {
+        _midi.bleStatusText = tr("Bluetooth-Suche konnte nicht gestartet werden.", "Could not start Bluetooth scan.");
+      }
+      renderMidiBleDevicesUI();
+    }
+    return;
+  }
+
+  if (typeof plugin.scanBluetoothDevices !== "function") return;
   _midi.bleFoundDevices = [];
   _midi.bleStatusText = tr("Suche nach Keyboards und Digitalpianos per Bluetooth …", "Searching for Bluetooth keyboards and digital pianos …");
   _midi.bleScanning = true;
@@ -956,6 +1057,10 @@ async function connectNativeBleDevice(address, name) {
 
 function handleParsedMidiEvent(msg, deviceId, deviceName) {
   if (!msg) return;
+  // Android und Desktop-Browser liefern MIDI auch nach dem Verlassen der App weiter. Neue Anschläge dann verwerfen;
+  // Loslassen (Taste/Pedal) weiter verarbeiten, damit nach der Rückkehr keine Taste als gedrückt hängen bleibt.
+  if (isMidiPausedInBackground() &&
+      (msg.type === "noteon" || (msg.type === "cc" && msg.value >= 64))) return;
   const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
 
   if (msg.type === "cc") {
@@ -1368,7 +1473,7 @@ function handleSolfegeMidiNoteOn(ex, midi, velocity) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tr("NICHT IN DER TONLEITER", "OUTSIDE THE SCALE");
-    document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)}? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(formatMidiNoteDisplay(midi));
     document.getElementById("stageFunctionText").textContent = tr("Dieser Ton gehört nicht zur aktuellen Tonleiter.", "That note is not in the current scale.");
     announceStageFeedback();
   }
@@ -1405,7 +1510,7 @@ function handleMelodyMidiNoteOn(ex, midi, velocity) {
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tr("NICHT IN DER TONLEITER", "OUTSIDE THE SCALE");
-    document.getElementById("stageMainText").textContent = `${formatMidiNoteDisplay(midi)}? ${tr("Nein", "No")}`;
+    document.getElementById("stageMainText").textContent = wrongAnswerText(formatMidiNoteDisplay(midi));
     document.getElementById("stageFunctionText").textContent = tr("Dieser Ton gehört nicht zur aktuellen Tonleiter.", "That note is not in the current scale.");
     announceStageFeedback();
   }
@@ -1436,8 +1541,8 @@ function getMidiStatusSummaryText() {
       );
     }
     return tr(
-      "Dein aktueller Browser unterstützt kein Web MIDI (z. B. Safari/iOS). Nutze Chrome, Edge oder Firefox am Computer oder die Lauscher Android-App.",
-      "Your current browser does not support Web MIDI (e.g. Safari/iOS). Use Chrome, Edge or Firefox on desktop, or the Lauscher Android app."
+      "Dein aktueller Browser unterstützt kein Web MIDI (z. B. Safari/iOS). Nutze Chrome, Edge oder Firefox am Computer oder die Lauscher App (Android/iOS).",
+      "Your current browser does not support Web MIDI (e.g. Safari/iOS). Use Chrome, Edge or Firefox on desktop, or the Lauscher app (Android/iOS)."
     );
   }
   // Vor „Ausgeschaltet“ prüfen: Nach einer Ablehnung ist MIDI wieder aus, der Grund soll aber sichtbar sein
@@ -1464,6 +1569,12 @@ function getMidiStatusSummaryText() {
   }
   const devs = getSelectedMidiDevices();
   if (devs.length === 0) {
+    if (_midi.transport === "native" && _midi.nativePlatform === "macos") {
+      return tr(
+        "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel, Bluetooth oder über Audio-MIDI-Setup.",
+        "Waiting for your keyboard … Switch it on and connect it with a USB cable, Bluetooth, or via Audio MIDI Setup."
+      );
+    }
     return _midi.transport === "native"
       ? tr("Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel oder Bluetooth.", "Waiting for your keyboard … Switch it on and connect it with a USB cable or Bluetooth.")
       : tr("Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel – oder kopple es in den Bluetooth-Einstellungen deines Geräts.", "Waiting for your keyboard … Switch it on and connect it with a USB cable — or pair it in your device’s Bluetooth settings.");
@@ -1521,15 +1632,24 @@ function renderMidiBleDevicesUI() {
   const wrap = document.getElementById("midiBleWrap");
   if (!wrap) return;
   const isNative = _midi.transport === "native";
-  wrap.classList.toggle("hidden", !isNative || !_midi.prefs.enabled);
-  if (!isNative || !_midi.prefs.enabled) return;
+  const showBle = isNative && _midi.prefs.enabled && _midi.nativeBluetoothMode !== "none";
+  wrap.classList.toggle("hidden", !showBle);
+  if (!showBle) return;
 
+  const isPicker = _midi.nativeBluetoothMode === "picker";
   const scanBtn = document.getElementById("midiBleScanBtn");
   if (scanBtn) {
-    scanBtn.textContent = _midi.bleScanning
-      ? tr("Suche stoppen", "Stop scan")
-      : tr("Keyboard per Bluetooth suchen", "Find keyboard via Bluetooth");
-    scanBtn.classList.toggle("active", _midi.bleScanning);
+    if (isPicker) {
+      scanBtn.textContent = tr("Keyboard per Bluetooth suchen", "Find keyboard via Bluetooth");
+      scanBtn.classList.remove("active");
+      scanBtn.disabled = _midi.bleScanning;
+    } else {
+      scanBtn.textContent = _midi.bleScanning
+        ? tr("Suche stoppen", "Stop scan")
+        : tr("Keyboard per Bluetooth suchen", "Find keyboard via Bluetooth");
+      scanBtn.classList.toggle("active", _midi.bleScanning);
+      scanBtn.disabled = false;
+    }
   }
   const statusEl = document.getElementById("midiBleStatus");
   if (statusEl) {
@@ -1581,14 +1701,14 @@ function syncMidiSettingsUI(options = {}) {
     const offTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.autoNextOff") : "Aus";
     if (connected) {
       midiRowVal.textContent = tr("Verbunden", "Connected", {
-        fr: "Connecté", es: "Conectado", it: "Connesso", pl: "Połączono",
-        tr: "Bağlı", uk: "Підключено", ur: "منسلک", ar: "متصل"
+        fr: "Connecté", es: "Conectado", it: "Connesso", nl: "Verbonden", no: "Tilkoblet", pl: "Połączono",
+        tr: "Bağlı", uk: "Підключено", ur: "منسلک", ar: "متصل", sv: "Ansluten", el: "Συνδέθηκε"
       });
     } else if (_midi.prefs.enabled) {
       midiRowVal.textContent = unsupported
         ? tr("Nicht verfügbar", "Unavailable", {
-          fr: "Indisponible", es: "No disponible", it: "Non disponibile", pl: "Niedostępne",
-          tr: "Kullanılamıyor", uk: "Недоступно", ur: "دستیاب نہیں", ar: "غير متوفر"
+          fr: "Indisponible", es: "No disponible", it: "Non disponibile", nl: "Niet beschikbaar", no: "Ikke tilgjengelig", pl: "Niedostępne",
+          tr: "Kullanılamıyor", uk: "Недоступно", ur: "دستیاب نہیں", ar: "غير متوفر", sv: "Inte tillgänglig", el: "Μη διαθέσιμο"
         })
         : tr("Bereit", "Ready");
     } else {
@@ -1625,8 +1745,8 @@ function syncMidiSettingsUI(options = {}) {
     ffHint.classList.toggle("hidden", !showFfHint);
     if (showFfHint) {
       ffHint.textContent = tr(
-        "Hinweis für Firefox: Firefox macht Web MIDI leider umständlich (eigenes Berechtigungs-Add-on, kein MIDI in lokalen Dateien, oft kein Plug & Play nach Browserstart). Für reibungsloses MIDI am Computer empfehlen wir Chrome, Edge oder Brave – oder die Lauscher Android-App.",
-        "Note for Firefox: Firefox makes Web MIDI cumbersome (requires a site-permission add-on, blocks local files, and often misses keyboards plugged in after startup). For smooth plug-and-play MIDI on desktop, we recommend Chrome, Edge or Brave — or the Lauscher Android app."
+        "Hinweis für Firefox: Firefox macht Web MIDI leider umständlich (eigenes Berechtigungs-Add-on, kein MIDI in lokalen Dateien, oft kein Plug & Play nach Browserstart). Für reibungsloses MIDI am Computer empfehlen wir Chrome, Edge oder Brave – oder die Lauscher App.",
+        "Note for Firefox: Firefox makes Web MIDI cumbersome (requires a site-permission add-on, blocks local files, and often misses keyboards plugged in after startup). For smooth plug-and-play MIDI on desktop, we recommend Chrome, Edge or Brave — or the Lauscher app."
       );
     }
   }
@@ -1846,7 +1966,12 @@ function syncAllMidiUI(options = {}) {
 
 // ---------- App-Lebenszyklus (Hintergrund / Vordergrund / Start) ----------
 
+function isMidiPausedInBackground() {
+  return _midi.inBackground || (typeof document !== "undefined" && document.visibilityState === "hidden");
+}
+
 function onMidiAppBackground() {
+  _midi.inBackground = true;
   stopNativeBleScan();
   stopWebMidiPollTimer();
   clearMidiHeldNotes();
@@ -1856,7 +1981,22 @@ function onMidiAppBackground() {
 }
 
 function onMidiAppForeground() {
+  _midi.inBackground = false;
   if (!_midi.prefs.enabled) return;
+  if (_midi.transport === "native") {
+    const plugin = getNativeMidiPlugin();
+    if (plugin && typeof plugin.getDevices === "function") {
+      Promise.resolve(plugin.getDevices()).then(res => {
+        if (_midi.prefs.enabled && Array.isArray(res?.devices)) {
+          updateNativeDeviceList(res.devices, { forceLocalControl: true });
+        }
+      }).catch(() => {});
+    }
+    if (shouldSilenceExternalKeyboard() && _midi.devices.length > 0) {
+      applyMidiLocalControl(true);
+    }
+    return;
+  }
   if (_midi.transport === "web") {
     syncWebMidiPollTimer();
     if (_midi.devices.length === 0 && (_midi.webAccess || _midi.permissionState === "granted") &&
@@ -1966,6 +2106,10 @@ function initMidiModule() {
   if (typeof window !== "undefined") {
     window.addEventListener("pagehide", () => {
       onMidiAppBackground();
+    });
+    // Aus dem Zurück/Vor-Cache des Browsers wiederhergestellte Seite
+    window.addEventListener("pageshow", (ev) => {
+      if (ev?.persisted) onMidiAppForeground();
     });
     window.addEventListener("focus", () => {
       if (_midi.prefs.enabled && _midi.transport === "web" && _midi.devices.length === 0 &&

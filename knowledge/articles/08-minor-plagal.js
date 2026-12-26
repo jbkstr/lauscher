@@ -11,11 +11,15 @@ registerArticle({
     "fr": "L’effet frisson : Sous-dominante mineure iv → I",
     "es": "El efecto escalofrío: subdominante menor iv → I",
     "it": "L’effetto brivido: sottodominante minore iv → I",
+    "nl": "De kippenveltruc: mineur-subdominant (iv → I)",
+    "no": "Gåsehudtrikset: Mollsubdominant (iv → I)",
     "pl": "Chwyt na gęsią skórkę: molowe iv → I",
     "tr": "Tüyleri diken diken eden etki: minör subdominant iv → I",
     "uk": "Хід до мурашок: мінорна iv → I",
     "ur": "رونگٹے کھڑے کرنے والی چال: مائنر iv → I",
-    "ar": "حركة القشعريرة: الصغير iv → I"
+    "ar": "حركة القشعريرة: الصغير iv → I",
+    sv: "Gåshudstricket: moll-iv → I",
+    el: "Η κίνηση που φέρνει ανατριχίλα: iv → I"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -23,11 +27,15 @@ registerArticle({
     "fr": "Des Beatles à Radiohead & Disney : quand le majeur devient doux-amer",
     "es": "De los Beatles a Radiohead y Disney: cuando el mayor se vuelve agridulce",
     "it": "Dai Beatles ai Radiohead e a Disney: quando il maggiore si fa agrodolce",
+    "nl": "Van The Beatles tot Radiohead & Disney: als majeur even bitterzoet wordt",
+    "no": "Fra The Beatles til Radiohead og Disney: Når dur blir kortvarig vemodig",
     "pl": "Od The Beatles po Radiohead i Disneya: jak dur nabiera słodkiej nostalgii",
     "tr": "Beatles'tan Radiohead'e ve Disney'e: majör tatlı-acıya dönüştüğünde",
     "uk": "Від The Beatles до Radiohead і Disney: як мажор раптом набуває солодкої ностальгії",
     "ur": "دی بیٹلز سے ریڈیو ہیڈ اور ڈزنی تک: جب میجر ہارمونی میٹھی اداسی میں ڈھل جائے",
-    "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر"
+    "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر",
+    sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt",
+    el: "Από τους Beatles ως τους Radiohead και την Disney: η μείζονα γίνεται γλυκόπικρη"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Secret de composition",
     "es": "Secreto de composición",
     "it": "Segreto di composizione",
+    "nl": "Songwriting-geheim",
+    "no": "Låtskriverhemmelighet",
     "pl": "Sekret songwritingu",
     "tr": "Beste sırrı",
     "uk": "Секрет сонграйтингу",
     "ur": "کمپوزیشن کا راز",
-    "ar": "سرّ التأليف"
+    "ar": "سرّ التأليف",
+    sv: "Låtskrivarhemlighet",
+    el: "Μυστικό τραγουδοποιίας"
   }),
   render: articleBody(html({
     de: `
@@ -82,7 +94,7 @@ registerArticle({
 
         <h3>What Happens in IV → iv → I?</h3>
         <p>
-          In C Major, the Subdominant is an <strong>F Major triad (F – A – C)</strong>. Lower its middle note <strong>A</strong> down a half step to <strong>Ab</strong> and it turns into <strong>F Minor (iv)</strong>. That borrowed <strong>Ab</strong> comes from C parallel minor and glides seamlessly downward onto <strong>G</strong> in C Major (creating a velvety chromatic line: <strong>A → Ab → G</strong>).
+          In C Major, the Subdominant is an <strong>F Major triad (F – A – C)</strong>. Lower its middle note <strong>A</strong> down a semitone to <strong>Ab</strong> and it turns into <strong>F Minor (iv)</strong>. That borrowed <strong>Ab</strong> comes from C parallel minor and glides seamlessly downward onto <strong>G</strong> in C Major (creating a velvety chromatic line: <strong>A → Ab → G</strong>).
         </p>
 
         <div class="article-highlight-box">
@@ -108,16 +120,16 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Couleur harmonique</span>
         <h2>Le changement d’accord le plus touchant de la pop ?</h2>
         <p class="article-lead">
-          Imaginez un après-midi d’été ensoleillé (Tonique majeure <strong>I</strong>), un nuage clair qui passe (Sous-dominante <strong>IV</strong>) — puis l’instant d’après une lumière dorée et nostalgique juste avant que le soleil ne revienne.
+          Imagine un après-midi d’été ensoleillé (Tonique majeure <strong>I</strong>), un nuage clair qui passe (Sous-dominante <strong>IV</strong>) — puis l’instant d’après une lumière dorée et nostalgique juste avant que le soleil ne revienne.
         </p>
 
         <h3>Que se passe-t-il dans IV → iv → I ?</h3>
         <p>
-          En Do majeur, la sous-dominante est un <strong>Fa majeur (Fa – La – Do)</strong>. Abaissez sa tierce <strong>La</strong> d’un demi-ton vers <strong>Lab</strong> et l’accord devient <strong>Fa mineur (iv)</strong>. Ce <strong>Lab</strong> emprunté au mode de Do mineur glisse ensuite tout naturellement vers <strong>Sol</strong> sur la tonique (dessinant une ligne chromatique soyeuse : <strong>La → Lab → Sol</strong>).
+          En Do majeur, la sous-dominante est un <strong>Fa majeur (Fa – La – Do)</strong>. Abaisse sa tierce <strong>La</strong> d’un demi-ton vers <strong>Lab</strong> et l’accord devient <strong>Fa mineur (iv)</strong>. Ce <strong>Lab</strong> emprunté au mode de Do mineur glisse ensuite tout naturellement vers <strong>Sol</strong> sur la tonique (dessinant une ligne chromatique soyeuse : <strong>La → Lab → Sol</strong>).
         </p>
 
         <div class="article-highlight-box">
-          <h4>Écoutez la comparaison directe :</h4>
+          <h4>Écoute la comparaison directe :</h4>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="plagal-major">▶ Classique : Do – Fa – Do</button>
             <button class="btn-tool" data-play-custom="plagal-minor">▶ Touche mineure : Do – Fa – Fam – Do</button>
@@ -193,6 +205,68 @@ registerArticle({
           <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (alla fine del pre-ritornello)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>Innumerevoli finali dell’età d’oro di <strong>Disney &amp; Pixar</strong></li>
+        </ul>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonische kleur</span>
+        <h2>De meest ontroerende akkoordwisseling uit de popmuziek?</h2>
+        <p class="article-lead">
+          Stel je een zonnige zomermiddag voor (majeur-tonica <strong>I</strong>), er drijft een lichte wolk voorbij (subdominant <strong>IV</strong>) — en voor één weemoedig moment kleurt het licht goudkleurig en nostalgisch voordat de zon weer doorbreekt.
+        </p>
+
+        <h3>Wat gebeurt er bij IV → iv → I?</h3>
+        <p>
+          In C-majeur is de subdominant een <strong>F-majeurdrieklank (F – A – C)</strong>. Verlaag de middelste noot <strong>A</strong> met een halve toon naar <strong>As</strong> en hij verandert in <strong>F-mineur (iv)</strong>. Die geleende <strong>As</strong> komt uit het gelijknamige C-mineur en glijdt daarna naadloos omlaag naar de <strong>G</strong> van C-majeur (wat een fluweelzachte chromatische lijn oplevert: <strong>A → As → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Luister naar de directe vergelijking:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Standaard: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Mineurtruc: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Iconische nummers met deze wending</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – “In My Life”</strong></li>
+          <li><strong>Radiohead – “Creep”</strong> (de hele couplet- en refreinreeks: G – B – C – Cm)</li>
+          <li><strong>Oasis – “Don’t Look Back in Anger”</strong> (precies aan het eind van de pre-chorus)</li>
+          <li><strong>Green Day – “Wake Me Up When September Ends”</strong></li>
+          <li>Talloze <strong>Disney- &amp; Pixar-finales</strong> uit de gouden tijd</li>
+        </ul>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmoniske farger</span>
+        <h2>Pophistoriens vakreste akkordskifte?</h2>
+        <p class="article-lead">
+          Se for deg en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominant <strong>IV</strong>) – og plutselig farges himmelen gyllen og vemodig et lite øyeblikk før solen bryter gjennom igjen.
+        </p>
+
+        <h3>Hva skjer i IV → iv → I?</h3>
+        <p>
+          I C-dur er subdominanten en <strong>F-dur-treklang (F – A – C)</strong>. Hvis vi nå senker den midterste tonen <strong>A</strong> med én halvtone ned til <strong>Ass</strong>, blir den til <strong>F-moll (iv)</strong>. Denne tonen <strong>Ass</strong> er «lånt» fra C-moll og glir deretter silkemykt videre ned til <strong>G</strong> i C-dur-akkorden (<strong>A → Ass → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hør den direkte sammenligningen:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Vanlig: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Med molltriks: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Kjente låter med akkurat denne effekten</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – «In My Life»</strong></li>
+          <li><strong>Radiohead – «Creep»</strong> (hele verset og refrenget: G – H – C – Cm)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (rett før slutten av før-refrenget)</li>
+          <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
+          <li>Utallige klassiske finaler fra <strong>Disney og Pixar</strong></li>
         </ul>
       </div>
     `,
@@ -292,7 +366,7 @@ registerArticle({
     ur: `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">ہارمونک رنگت</span>
-        <h2>پاپ موسیقی کا سب سے دل گداز کارڈ موڑ؟</h2>
+        <h2>پاپ موسیقی کا سب سے دل گداز کورڈ موڑ؟</h2>
         <p class="article-lead">
           تصور کریں دھوپ بھرا دوپہر (میجر ٹانک <strong>I</strong>)، سامنے ایک روشن بادل آتا ہے (سب ڈومیننٹ <strong>IV</strong>) — اور لمحہ بھر کو روشنی سنہری یادوں میں بدل کر دوبارہ دھوپ لوٹ آتی ہے۔
         </p>
@@ -348,6 +422,67 @@ registerArticle({
           <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (في نهاية ما قبل اللازمة مباشرةً)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>عدد لا يُحصى من خاتمات <strong>ديزني وبيكسار</strong> الكلاسيكية</li>
+        </ul>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmoniska färger</span>
+        <h2>Pophistoriens vackraste ackordbyte?</h2>
+        <p class="article-lead">
+          Tänk dig en varm sommardag (durtonika <strong>I</strong>), ett ljust moln drar in (subdominant <strong>IV</strong>), och plötsligt färgas himlen en stund gyllene och melankolisk innan solen bryter fram igen.
+        </p>
+
+        <h3>Vad händer vid IV → iv → I?</h3>
+        <p>
+          I C-dur är subdominanten ett <strong>F-durackord (F – A – C)</strong>. Sänker vi mittentonen <strong>A</strong> en halvton till <strong>Ass</strong> blir det <strong>f-moll (iv)</strong>. Tonen <strong>Ass</strong> är ”lånad” från c-moll och glider sedan mjukt vidare ner till <strong>G</strong> i C-durackordet (<strong>A → Ass → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Jämför direkt:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Vanligt: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Med molltricket: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Kända låtar med just den effekten</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – ”In My Life”</strong></li>
+          <li><strong>Radiohead – ”Creep”</strong> (alla verser och refrängen: G – B – C – Cm)</li>
+          <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (före refrängens slut)</li>
+          <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
+        </ul>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Χρώμα της αρμονίας</span>
+        <h2>Η πιο συγκινητική αλλαγή συγχορδίας της ποπ;</h2>
+        <p class="article-lead">
+          Φαντάσου ένα ηλιόλουστο καλοκαιρινό απόγευμα (μείζονα τονική <strong>I</strong>) και ένα φωτεινό σύννεφο που περνά (υποδεσπόζουσα <strong>IV</strong>). Για μια στιγμή το φως γίνεται χρυσαφί και νοσταλγικό, πριν γυρίσει ο ήλιος.
+        </p>
+
+        <h3>Τι συμβαίνει στο IV → iv → I;</h3>
+        <p>
+          Στη Ντο μείζονα η υποδεσπόζουσα είναι η <strong>συγχορδία F (φα – λα – ντο)</strong>. Αν κατεβάσεις τη μεσαία νότα <strong>λα</strong> ένα ημιτόνιο, στη <strong>λα♭</strong>, γίνεται <strong>Fm (iv)</strong>. Η <strong>λα♭</strong> είναι δανεική από την ομώνυμη Ντο ελάσσονα και γλιστρά απρόσκοπτα προς τα κάτω, στη <strong>σολ</strong> της Ντο μείζονας (μια βελούδινη χρωματική γραμμή: <strong>λα → λα♭ → σολ</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Άκου την άμεση σύγκριση:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Συνηθισμένα: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Με την ελάσσονα: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Διάσημα τραγούδια χτισμένα σε αυτή την κίνηση</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – «In My Life»</strong></li>
+          <li><strong>Radiohead – «Creep»</strong> (όλη η λούπα κουπλέ και ρεφρέν: G – B – C – Cm)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (ακριβώς στο τέλος του προ-ρεφρέν)</li>
+          <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
+          <li>Αμέτρητα <strong>φινάλε της Disney και της Pixar</strong></li>
         </ul>
       </div>
     `

@@ -32,6 +32,8 @@
   <link rel="stylesheet" href="css/tutorials-notation-themes.css">
   <link rel="stylesheet" href="css/input-landscape-tools.css">
   <link rel="stylesheet" href="css/account-categories-hubs.css">
+  <link rel="stylesheet" href="css/tablature.css">
+  <link rel="stylesheet" href="css/color-vision.css">
   <link rel="stylesheet" href="css/exercise-fit-touch.css">
   <link rel="stylesheet" href="css/forced-colors.css">
   <script>
@@ -47,22 +49,26 @@
         if (prefs && prefs.explorerMode === true) {
           document.documentElement.setAttribute("data-explorer-mode", "1");
         }
-        var lang = (prefs.language === "ar" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "pl" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
-        document.documentElement.lang = lang;
+        var lang = (prefs.language === "ar" || prefs.language === "el" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
+        document.documentElement.lang = (lang === "no") ? "nb" : lang;
         document.documentElement.dir = (lang === "ur" || lang === "ar") ? "rtl" : "ltr";
         document.documentElement.setAttribute("data-lang", lang);
         if (lang === "en") document.title = "Lauscher • Listen a little closer.";
         else if (lang === "es") document.title = "Lauscher • Escucha un poco más de cerca.";
         else if (lang === "fr") document.title = "Lauscher • Écouter d’un peu plus près.";
         else if (lang === "it") document.title = "Lauscher • Ascolta un po’ più da vicino.";
+        else if (lang === "nl") document.title = "Lauscher • Luister iets aandachtiger.";
+        else if (lang === "no") document.title = "Lauscher • Lytt litt nøyere.";
         else if (lang === "pl") document.title = "Lauscher • Wsłuchaj się uważniej.";
         else if (lang === "tr") document.title = "Lauscher • Biraz daha dikkatli dinle.";
         else if (lang === "uk") document.title = "Lauscher • Прислухайся трохи уважніше.";
         else if (lang === "ur") document.title = "Lauscher • ذرا غور سے سنیں۔";
         else if (lang === "ar") document.title = "Lauscher • استمع بتركيز أكبر.";
+        else if (lang === "sv") document.title = "Lauscher • Lyssna lite noggrannare.";
+        else if (lang === "el") document.title = "Lauscher • Άκου λίγο πιο προσεκτικά.";
         // Ohne gespeicherte Wahl: wie das Gerät (gleicher Standard wie loadVisualPrefs in js/catalogs.js).
         var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : "system";
-        var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos");
+        var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos" || prefs.theme === "cvd-protan" || prefs.theme === "cvd-deutan" || prefs.theme === "cvd-tritan" || prefs.theme === "cvd-achromat");
         var isCustomTheme = (prefs.theme === "custom_1" || prefs.theme === "custom_2" || prefs.theme === "custom_3");
         var theme = (isBuiltInTheme || isCustomTheme) ? prefs.theme : "waldlichtung";
         if (prefs && prefs.explorerMode === true && theme === "metal") {
@@ -113,7 +119,7 @@
         var meta = document.getElementById("metaThemeColor");
         if (meta) {
           var metaColors = {
-            waldlichtung: { light: "#FAF7F2", dark: "#212329" },
+            waldlichtung: { light: "#FAF7F2", dark: "#191C21" },
             morgentau: { light: "#F3F8FA", dark: "#1E232A" },
             abenddaemmerung: { light: "#F7F4F8", dark: "#22202A" },
             ambient: { light: "#F4F5F7", dark: "#16181C" },
@@ -121,7 +127,11 @@
             konzertsaal: { light: "#F5F1EA", dark: "#11100F" },
             mitternacht: { light: "#0A0F1F", dark: "#0A0F1F" },
             analogstudio: { light: "#E3E1DB", dark: "#111214" },
-            klangkosmos: { light: "#0A0817", dark: "#0A0817" }
+            klangkosmos: { light: "#0A0817", dark: "#0A0817" },
+            "cvd-protan": { light: "#F3F6FB", dark: "#171C26" },
+            "cvd-deutan": { light: "#FBF7F0", dark: "#1D1B1A" },
+            "cvd-tritan": { light: "#F6F6F5", dark: "#191B1C" },
+            "cvd-achromat": { light: "#DEDDDA", dark: "#141414" }
           };
           meta.setAttribute("content", appliedCustomBg || (metaColors[theme] && metaColors[theme][effective]) || "#FAF7F2");
         }
@@ -171,15 +181,11 @@
     })();
   </script>
 
-  <!-- Maskottchen-Grafiken früh laden, damit Startseite & Assistent sofort den aktuellen Lauschebär zeigen
-       (nicht erst, wenn alle Klang-Bundles und app.js geladen sind) -->
-  <script src="samples/mascot-bundle.js"></script>
-  <!-- Metal-Posen (~720 KB): erst nachladen, wenn das Metal-Theme aktiv ist oder gewählt wird (loadMascotMetalBundle).
-       Build-, Sync-, SW- und Prüfskripte finden die Datei über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
+  <!-- Metal-Posen (~704 KB) & HD-Posen (Standard ~2,4 MB, Metal ~1,9 MB) laden nur nach Bedarf bzw. nach dem Start.
+       Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
   <script type="text/plain" data-lazy-mascot="metal" data-lazy-src="samples/mascot-metal-bundle.js"></script>
-  <!-- HD-Posen (~2,4 MB) für große Anzeigen: lädt loadMascotHdBundle (js/catalogs.js) nach dem Start im Hintergrund.
-       Build-, Sync-, SW- und Prüfskripte finden die Datei über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
   <script type="text/plain" data-lazy-mascot="hd" data-lazy-src="samples/mascot-hd-bundle.js"></script>
+  <script type="text/plain" data-lazy-mascot="metal-hd" data-lazy-src="samples/mascot-metal-hd-bundle.js"></script>
 
   <!-- Erststart-Einrichtung: Schritt-für-Schritt-Assistent (Sprache, Look, Profil, Schwerpunkt & Begrüßung) -->
   <div id="welcomeOnboarding" class="welcome-onboarding hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeLangTitle">
@@ -198,8 +204,8 @@
           <div id="welcomeLangMascot" class="splash-mascot"></div>
         </div>
         <h1 id="welcomeLangTitle" class="welcome-brand-title">Lauscher</h1>
-        <p class="welcome-lang-sub">Sprache wählen · Language · Langue · Мова</p>
-        <div id="welcomeLangList" class="welcome-lang-list" role="list"></div>
+        <p id="welcomeLangSub" class="welcome-lang-sub">Sprache wählen · Language · Langue · Мова</p>
+        <div id="welcomeLangList" class="welcome-lang-list" role="group" aria-labelledby="welcomeLangSub"></div>
       </div>
 
       <!-- Seite 2: Eigenes Musiker-Profil -->
@@ -219,6 +225,16 @@
           <p id="welcomeRestoreStatus" class="welcome-restore-status hidden" role="alert"></p>
         </div>
 
+        <!-- Link mit geteilten Einstellungen in der installierten App: Der Browser könnte ihn hier nicht öffnen -->
+        <div class="welcome-paste-link">
+          <button type="button" id="welcomePasteLinkBtn" class="welcome-path-more-btn" aria-expanded="false" aria-controls="welcomePasteLinkForm" data-i18n="welcome.pasteLinkBtn">Link mit Einstellungen bekommen?</button>
+          <form id="welcomePasteLinkForm" class="welcome-paste-link-form hidden" novalidate>
+            <input type="text" inputmode="url" id="welcomePasteLinkInput" class="account-input shared-link-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" aria-label="Link einfügen" data-i18n-aria="settings.pasteLinkTitle" aria-describedby="welcomePasteLinkStatus">
+            <button type="submit" id="welcomePasteLinkSubmitBtn" class="btn-tool" data-i18n="settings.pasteLinkBtn">Link öffnen</button>
+            <p id="welcomePasteLinkStatus" class="shared-link-status hidden" role="alert"></p>
+          </form>
+        </div>
+
         <div class="welcome-panel">
           <div class="welcome-field">
             <label class="account-label" for="welcomeProfileNameInput" data-i18n="space.nameLabel">Dein Name (optional)</label>
@@ -236,44 +252,50 @@
         </div>
       </div>
 
-      <!-- Seite 4: Lernschwerpunkt -->
+      <!-- Seite 3: Einstieg. Erst nur die Frage, darunter erscheint, was zur Antwort passt (js/onboarding.js: chooseWelcomeStart) -->
       <div id="welcomeStepFocus" class="welcome-step hidden">
-        <h2 id="welcomeFocusTitle" class="welcome-step-title" data-i18n="welcome.focusTitle">Dein Lernschwerpunkt</h2>
-        <p id="welcomeFocusSub" class="welcome-step-sub" data-i18n="welcome.focusSub">Worauf möchtest du dich zuerst konzentrieren?</p>
+        <h2 id="welcomeFocusTitle" class="welcome-step-title" data-i18n="welcome.startTitle">Wie möchtest du anfangen?</h2>
+        <p id="welcomeFocusSub" class="welcome-step-sub" data-i18n="welcome.startSub">Die Auswahl ist freiwillig. Du kannst sie später ändern.</p>
 
         <div class="welcome-panel">
-          <div id="welcomeBeginnerOptInCard" class="welcome-beginner-optin-card">
-            <div class="welcome-beginner-optin-head">
-              <span class="k-card-tag tag-sage" data-i18n="welcome.beginnerOptInBadge">Einsteiger-Tour</span>
-              <strong data-i18n="welcome.beginnerOptInTitle">Komplett neu in der Musikwelt?</strong>
-            </div>
-            <p class="welcome-beginner-optin-desc" data-i18n="welcome.beginnerOptInDesc">Möchtest du vor dem Start in 3 kurzen Schritten erfahren, was Intervalle, Akkorde &amp; Kadenzen sind und womit du am besten anfängst?</p>
-            <div class="btn-group welcome-beginner-optin-group" role="group" aria-label="Einsteiger-Einführung" data-i18n-aria="welcome.beginnerOptInBadge">
-              <button type="button" id="welcomeBeginnerOptInNoBtn" class="opt-btn active" data-welcome-beginner-optin="no" aria-pressed="true" data-i18n="welcome.beginnerOptInNo">Direkt starten</button>
-              <button type="button" id="welcomeBeginnerOptInYesBtn" class="opt-btn" data-welcome-beginner-optin="yes" aria-pressed="false" data-i18n="welcome.beginnerOptInYes">Ja, Einführung starten</button>
-            </div>
+          <div class="welcome-focus-grid" role="group" aria-labelledby="welcomeFocusTitle">
+            <button type="button" id="welcomeStartNewBtn" class="welcome-choice-card" data-welcome-start="new" aria-pressed="false">
+              <strong data-i18n="welcome.startNewTitle">Ich fange gerade erst an</strong>
+              <span data-i18n="welcome.startNewDesc">Kurze Einsteiger-Tour und leichte Lernpfade</span>
+            </button>
+            <button type="button" id="welcomeStartKnownBtn" class="welcome-choice-card" data-welcome-start="known" aria-pressed="false">
+              <strong data-i18n="welcome.startKnownTitle">Ich weiß, was ich üben will</strong>
+              <span data-i18n="welcome.startKnownDesc">Eigener Schwerpunkt und passende Lernpfade</span>
+            </button>
           </div>
 
-          <div id="welcomeExplorerCard" class="welcome-explorer-card">
-            <div class="welcome-beginner-optin-head">
-              <span class="k-card-tag tag-peach" data-i18n="explorer.badge">Entdecker-Modus</span>
-              <strong data-i18n="explorer.welcomeTitle">Für Kinder &amp; Musik-Einsteiger</strong>
+          <div id="welcomeExplorerCard" class="welcome-block hidden">
+            <div class="welcome-block-head">
+              <strong data-i18n="explorer.badge">Entdecker-Modus</strong>
+              <span data-i18n="explorer.welcomeTitle">Für Kinder &amp; Musik-Einsteiger</span>
+              <span data-i18n="explorer.welcomeDesc">Zeigt nur die wichtigsten Übungen und leichte Prüfungen. Eine Eltern-PIN kannst du später in den Einstellungen festlegen.</span>
             </div>
-            <p class="welcome-beginner-optin-desc" data-i18n="explorer.welcomeDesc">Zeigt nur die wichtigsten Übungen und leichte Prüfungen. Eine Eltern-PIN kannst du später in den Einstellungen festlegen.</p>
-            <div class="btn-group welcome-beginner-optin-group" role="group" aria-label="Entdecker-Modus" data-i18n-aria="explorer.badge">
+            <div class="btn-group" role="group" aria-label="Entdecker-Modus" data-i18n-aria="explorer.badge">
               <button type="button" id="welcomeExplorerOffBtn" class="opt-btn active" aria-pressed="true" data-i18n="explorer.optAll">Alle Inhalte</button>
               <button type="button" id="welcomeExplorerOnBtn" class="opt-btn" aria-pressed="false" data-i18n="explorer.optOn">Entdecker-Modus</button>
             </div>
           </div>
 
-          <div id="welcomeFocusList" class="welcome-focus-grid" role="group" aria-labelledby="welcomeFocusTitle"></div>
+          <div id="welcomeFocusWrap" class="welcome-block hidden">
+            <div class="welcome-block-head">
+              <strong id="welcomeFocusListTitle" data-i18n="welcome.focusTitle">Dein Lernschwerpunkt</strong>
+              <span data-i18n="welcome.focusSub">Worauf möchtest du dich zuerst konzentrieren?</span>
+            </div>
+            <div id="welcomeFocusList" class="profile-pills-wrap welcome-pills-wrap" role="group" aria-labelledby="welcomeFocusListTitle"></div>
+          </div>
 
-          <div id="welcomePathWrap" class="welcome-path-wrap">
-            <div class="welcome-path-head">
+          <div id="welcomePathWrap" class="welcome-block hidden">
+            <div class="welcome-block-head">
               <strong data-i18n="welcome.pathsTitle">Ein konkretes Ziel? (optional)</strong>
               <span data-i18n="welcome.pathsSub">Ein Lernpfad führt dich in Etappen dorthin. Du findest ihn später auf der Startseite und kannst jederzeit wechseln.</span>
             </div>
             <div id="welcomePathList" class="welcome-focus-grid welcome-path-grid" role="group" aria-label="Lernpfade" data-i18n-aria="home.pathsHeading"></div>
+            <button type="button" id="welcomePathMoreBtn" class="welcome-path-more-btn hidden" aria-controls="welcomePathList"></button>
           </div>
         </div>
 
@@ -283,9 +305,27 @@
         </div>
       </div>
 
+      <!-- Statt Profil und Schwerpunkt, wenn Lauscher über einen Link mit geteilten Einstellungen geöffnet wurde (js/onboarding.js) -->
+      <div id="welcomeStepShared" class="welcome-step hidden">
+        <h2 id="welcomeSharedTitle" class="welcome-step-title" data-i18n="welcome.sharedTitle">Für dich eingestellt</h2>
+        <p id="welcomeSharedSub" class="welcome-step-sub" data-i18n="welcome.sharedSub">Jemand hat dir passende Einstellungen für Lauscher geschickt. Du kannst später alles ändern.</p>
+        <div class="welcome-panel shared-settings-panel">
+          <strong id="welcomeSharedCustomTitle" class="homework-summary-title hidden"></strong>
+          <dl id="welcomeSharedList" class="shared-settings-list"></dl>
+        </div>
+        <div id="welcomeSharedAppHint" class="shared-settings-app-hint hidden">
+          <p data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
+          <button type="button" id="welcomeSharedCopyBtn" class="btn-tool" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+        </div>
+        <div class="welcome-nav-row">
+          <button type="button" id="welcomeSharedDeclineBtn" class="btn-tool welcome-back-btn" data-i18n="welcome.sharedDeclineBtn">Selbst einrichten</button>
+          <button type="button" id="welcomeSharedApplyBtn" class="btn-primary-action welcome-next-btn" data-i18n="settingsReceive.applyBtn">Übernehmen</button>
+        </div>
+      </div>
+
       <!-- Optionaler Einsteiger-Step 1: Grundbegriffe der Musik -->
       <div id="welcomeStepBeginner1" class="welcome-step hidden">
-        <span class="k-card-tag tag-sage welcome-beginner-step-pill" data-i18n="welcome.begStep1Tag">Einsteiger-Einführung • 1 / 3</span>
+        <span class="k-card-tag tag-sage welcome-beginner-step-pill" data-i18n="welcome.begStep1Tag">Einsteiger-Tour • 1 / 3</span>
         <h2 id="welcomeBeginner1Title" class="welcome-step-title" data-i18n="welcome.begStep1Title">Die Bausteine der Musik – leicht erklärt</h2>
         <p id="welcomeBeginner1Sub" class="welcome-step-sub" data-i18n="welcome.begStep1Sub">Was für Musiker selbstverständlich klingt, besteht aus vier einfachen Grundideen:</p>
 
@@ -312,26 +352,27 @@
           <button type="button" id="welcomeBeginner1BackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
           <button type="button" id="welcomeBeginner1NextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
         </div>
+        <button type="button" id="welcomeSkipTourBtn" class="welcome-legal-link welcome-skip-tour-btn" data-i18n="welcome.skipTourBtn">Tour überspringen</button>
       </div>
 
       <!-- Optionaler Einsteiger-Step 2: Sinnvolle Übungen für den Anfang -->
       <div id="welcomeStepBeginner2" class="welcome-step hidden">
-        <span class="k-card-tag tag-peach welcome-beginner-step-pill" data-i18n="welcome.begStep2Tag">Einsteiger-Einführung • 2 / 3</span>
+        <span class="k-card-tag tag-peach welcome-beginner-step-pill" data-i18n="welcome.begStep2Tag">Einsteiger-Tour • 2 / 3</span>
         <h2 id="welcomeBeginner2Title" class="welcome-step-title" data-i18n="welcome.begStep2Title">Was ist am Anfang sinnvoll zu üben?</h2>
         <p id="welcomeBeginner2Sub" class="welcome-step-sub" data-i18n="welcome.begStep2Sub">Du musst nicht alles auf einmal ausprobieren. Mit diesen 3 Schritten gelingt der Einstieg ganz entspannt:</p>
 
         <div class="welcome-panel welcome-beginner-panel">
           <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begTip1Title">1. Intervalle (Stufe 1) &amp; der „Nur hören“-Modus</strong>
-            <p data-i18n="welcome.begTip1Desc">Starte mit „Intervalle • Stufe 1 (Grundlagen)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte oben im Modul ruhig zuerst den „Nur hören“-Modus ein, um den Klängen ohne Abfrage-Druck zu lauschen.</p>
+            <strong data-i18n="welcome.begTip1Title">1. Intervalle (Stufe 1) &amp; „Nur hören“</strong>
+            <p data-i18n="welcome.begTip1Desc">Starte mit „Intervalle • Stufe 1 (Einsteiger)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte ruhig zuerst „Nur hören“ über den Antworten ein, um den Klängen ohne Abfrage-Druck zu lauschen.</p>
           </div>
           <div class="welcome-beginner-card">
             <strong data-i18n="welcome.begTip2Title">2. Akkorde (Dur vs. Moll) &amp; Rhythmus-Puls</strong>
-            <p data-i18n="welcome.begTip2Desc">Achte bei „Akkorde • Stufe 1“ nur auf dein Bauchgefühl: Klingt der Akkord eher hell (Dur) oder weich und nachdenklich (Moll)? Im Modul „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.</p>
+            <p data-i18n="welcome.begTip2Desc">Im Einstieg „Dur oder Moll“ bei den Akkorden zählt nur dein Bauchgefühl: Klingt es eher hell (Dur) oder weich und nachdenklich (Moll)? Unter „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.</p>
           </div>
           <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begTip3Title">3. Kurze Melodien (Do – Fa) &amp; der Wissens-Hub</strong>
-            <p data-i18n="welcome.begTip3Desc">In „Melodien • Stufe 1“ baust du kleine Tonfolgen aus nur 4 Tönen nach. Und wann immer dir ein Begriff neu ist, tippe unten in der Leiste auf das Buch-Symbol (Wissen) – dort ist alles mit Klangbeispielen zum Antippen erklärt.</p>
+            <strong data-i18n="welcome.begTip3Title">3. Kurze Melodien (Do – Fa) &amp; „Wissen“</strong>
+            <p data-i18n="welcome.begTip3Desc">Unter „Melodien“ baust du auf „Stufe 1: Do – Fa“ kleine Tonfolgen aus nur 4 Tönen nach. Und wann immer dir ein Begriff neu ist, tippe unten in der Leiste auf das Buch-Symbol („Wissen“) – dort ist alles mit Klangbeispielen zum Antippen erklärt.</p>
           </div>
           <button type="button" id="welcomeApplyBeginnerSetupBtn" class="btn-tool welcome-beginner-preset-btn" data-i18n="welcome.begApplyPresetBtn">Empfohlenen Startpunkt (Intervalle • Stufe 1) auswählen</button>
         </div>
@@ -344,7 +385,7 @@
 
       <!-- Optionaler Einsteiger-Step 3: Ermutigung & Dranbleiben -->
       <div id="welcomeStepBeginner3" class="welcome-step hidden">
-        <span class="k-card-tag tag-lilac welcome-beginner-step-pill" data-i18n="welcome.begStep3Tag">Einsteiger-Einführung • 3 / 3</span>
+        <span class="k-card-tag tag-lilac welcome-beginner-step-pill" data-i18n="welcome.begStep3Tag">Einsteiger-Tour • 3 / 3</span>
         <h2 id="welcomeBeginner3Title" class="welcome-step-title" data-i18n="welcome.begStep3Title">Lass dich am Anfang nicht erschlagen!</h2>
         <p id="welcomeBeginner3Sub" class="welcome-step-sub" data-i18n="welcome.begStep3Sub">Ein ehrlicher Hinweis, bevor du deinen ersten Ton abspielst:</p>
 
@@ -355,17 +396,36 @@
           </div>
           <div class="welcome-beginner-card">
             <strong data-i18n="welcome.begEncourage2Title">Das Geheimnis ist einfach, entspannt am Ball zu bleiben</strong>
-            <p data-i18n="welcome.begEncourage2Desc">Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Schon 5 ruhige Minuten alle paar Tage reichen aus. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Hör-Vergleich für dein Ohr.</p>
+            <p data-i18n="welcome.begEncourage2Desc">Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Schon 5 ruhige Minuten alle paar Tage reichen aus. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Vergleich für dein Ohr.</p>
           </div>
           <div class="welcome-beginner-card">
             <strong data-i18n="welcome.begEncourage3Title">Nimm dir Zeit &amp; nutze alle Hörhilfen</strong>
-            <p data-i18n="welcome.begEncourage3Desc">Nutze jederzeit „Grundton hören“, „Ton nochmal“ oder die A/B-Vergleiche. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!</p>
+            <p data-i18n="welcome.begEncourage3Desc">Hör dir den „Ausgangston“ jederzeit noch einmal an und vergleiche nach einem falschen Tipp deine Wahl mit der Lösung. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!</p>
           </div>
         </div>
 
         <div class="welcome-nav-row">
           <button type="button" id="welcomeBeginner3BackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
           <button type="button" id="welcomeBeginner3NextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
+        </div>
+      </div>
+
+      <!-- Freiwillige Übungsstatistik: ohne Tipp bleibt sie aus (js/practice-stats.js) -->
+      <div id="welcomeStepStats" class="welcome-step hidden">
+        <h2 id="welcomeStatsTitle" class="welcome-step-title" data-i18n="welcome.statsTitle">Deine Übungsstatistik</h2>
+        <p id="welcomeStatsSub" class="welcome-step-sub" data-i18n="welcome.statsSub">Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.</p>
+
+        <div class="welcome-panel">
+          <div class="btn-group" role="group" aria-labelledby="welcomeStatsTitle" aria-describedby="welcomeStatsNote">
+            <button type="button" class="opt-btn active" data-welcome-stats="off" aria-pressed="true" data-i18n="welcome.statsOptOff">Ohne Statistik</button>
+            <button type="button" class="opt-btn" data-welcome-stats="on" aria-pressed="false" data-i18n="welcome.statsOptOn">Mit Statistik</button>
+          </div>
+          <p id="welcomeStatsNote" class="settings-hint" data-i18n="welcome.statsNote">Dein Lernfortschritt bleibt auch ohne diese Statistik erhalten. Du kannst deine Entscheidung jederzeit in den Einstellungen ändern.</p>
+        </div>
+
+        <div class="welcome-nav-row">
+          <button type="button" id="welcomeStatsBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
+          <button type="button" id="welcomeStatsNextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
         </div>
       </div>
 
@@ -403,6 +463,7 @@
               <button type="button" class="k-filter-pill active" data-reminder-time-preset="18:30">18:30</button>
               <button type="button" class="k-filter-pill" data-reminder-time-preset="20:00">20:00</button>
             </div>
+            <p class="settings-hint reminder-time-hint" data-i18n="settings.localReminderTimeHint">Am leichtesten wird es zur Gewohnheit, wenn du etwas Festes wählst, zum Beispiel nach dem Frühstück oder vor dem Instrument.</p>
           </div>
           <p id="welcomeReminderStatusNote" class="settings-hint reminder-status-note hidden" role="status" aria-live="polite"></p>
         </div>
@@ -422,7 +483,7 @@
         <h2 id="welcomeGreetTitle" class="welcome-greet-title"></h2>
         <p id="welcomeGreetBody" class="welcome-greet-body"></p>
         <div class="welcome-greet-actions">
-          <button type="button" id="welcomeGreetBeginnerBtn" class="btn-tool welcome-greet-beginner-btn" data-i18n="welcome.greetBeginnerBtn">Komplett neu in der Musik? Kurze Einführung starten</button>
+          <button type="button" id="welcomeGreetBeginnerBtn" class="btn-tool welcome-greet-beginner-btn" data-i18n="welcome.greetBeginnerBtn">Komplett neu in der Musik? Einsteiger-Tour starten</button>
           <div class="welcome-nav-row welcome-greet-nav-row">
             <button type="button" id="welcomeGreetBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
             <button id="welcomeContinueBtn" type="button" class="btn-primary-action welcome-next-btn welcome-continue-btn"></button>
@@ -433,6 +494,12 @@
           <p id="welcomeRedirectHint" class="welcome-redirect-hint"></p>
         </div>
       </div>
+
+      <nav class="welcome-legal-footer" aria-label="Rechtliches" data-i18n-aria="about.legalHeading">
+        <button type="button" class="welcome-legal-link" data-welcome-legal="imprint" data-i18n="about.linkImprint">Impressum</button>
+        <span class="welcome-legal-sep" aria-hidden="true">·</span>
+        <button type="button" class="welcome-legal-link" data-welcome-legal="privacy" data-i18n="about.linkPrivacy">Datenschutz</button>
+      </nav>
     </div>
   </div>
 
@@ -461,7 +528,7 @@
         </div>
       </div>
 
-      <!-- Rechts: Streak-Pille (in Übungen), Hausaufgabe teilen, Lautstärke & Einstellungen -->
+      <!-- Rechts: Streak-Pille (in Übungen), Hausaufgabe teilen, Info & Einstellungen -->
       <div class="header-actions">
         <div id="stageStreakPill" class="stage-streak-pill hidden" aria-live="polite"></div>
         <button id="shareHomeworkHeaderBtn" type="button" class="icon-btn hidden" title="Als Hausaufgabe teilen (Link & QR-Code)" aria-label="Als Hausaufgabe teilen" data-i18n-title="homework.headerBtnTitle" data-i18n-aria="homework.headerBtnAria">
@@ -481,13 +548,14 @@
           </svg>
         </button>
 
-        <button id="openMixerBtn" class="icon-btn" title="Lautstärke" aria-label="Lautstärke" data-i18n-title="header.mixerTitle" data-i18n-aria="header.mixerTitle">
-          <svg id="masterVolIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        <button id="openAboutBtn" type="button" class="icon-btn" title="Info, Hilfe &amp; Rechtliches" aria-label="Info, Hilfe &amp; Rechtliches" data-i18n-title="header.aboutTitle" data-i18n-aria="header.aboutAria">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4M12 8h.01"/>
           </svg>
         </button>
 
-        <button id="openSettingsBtn" class="icon-btn" title="Einstellungen, Sprache & Theme" aria-label="Einstellungen" data-i18n-title="header.settingsTitle" data-i18n-aria="header.settingsAria">
+        <button id="openSettingsBtn" class="icon-btn" title="Einstellungen, Lautstärke &amp; Theme" aria-label="Einstellungen" data-i18n-title="header.settingsTitle" data-i18n-aria="header.settingsAria">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
@@ -538,19 +606,33 @@
       
       <section class="hero-card">
         <div class="hero-top">
+          <svg class="hero-staff" viewBox="0 0 360 120" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroStaffInk">
+                <stop stop-color="var(--sage-strong)" stop-opacity="0"/>
+                <stop offset=".35" stop-color="var(--sage-strong)" stop-opacity=".45"/>
+                <stop offset="1" stop-color="var(--peach-strong)" stop-opacity=".24"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#heroStaffInk)" stroke-linecap="round" stroke-width="1.15">
+              <path d="M12 96 Q124 119 189 94 T294 82 Q333 93 367 55"/>
+              <path d="M12 100 Q124 125 192 99 T294 88 Q333 99 367 60"/>
+              <path d="M12 104 Q124 131 194 104 T294 94 Q333 105 367 65"/>
+            </g>
+            <g transform="translate(184 101) rotate(7)" fill="var(--peach-strong)">
+              <ellipse rx="4.3" ry="3" transform="rotate(-27)"/>
+              <path d="M3 -1v-15q5 3 6 6t-1 5q0-4-3-6V0Z"/>
+            </g>
+          </svg>
           <button id="heroMascotBtn" type="button" class="hero-mascot-btn" title="Tippe für einen neuen Gedanken" data-i18n-title="home.refreshQuoteTitle" aria-label="Tippe für einen neuen Gedanken" data-i18n-aria="home.refreshQuoteTitle">
-            <div class="hero-mascot-avatar" id="heroMascotSvg"></div>
+            <span class="hero-mascot-avatar" id="heroMascotSvg" aria-hidden="true"></span>
           </button>
           <div class="hero-bubble">
-            <span id="quoteCategoryBadge" class="quote-badge">Willkommen</span>
-            <p id="heroQuoteText" class="hero-quote-text">
-              „Schön, dass du da bist! Heute entdecken wir, wie Musik Geschichten erzählt.“
-            </p>
-            <div class="hero-bubble-footer">
-              <button id="refreshQuoteBtn" type="button" class="hero-quote-new-btn" title="Tippe für einen neuen Gedanken" data-i18n-title="home.refreshQuoteTitle">
-                <span data-i18n="home.newQuote">Neuer Gedanke</span><svg class="inline-glyph inline-glyph-after" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.5v4.6h-4.6"/></svg>
-              </button>
-            </div>
+            <span id="quoteCategoryBadge" class="quote-badge"></span>
+            <p id="heroQuoteText" class="hero-quote-text"></p>
+            <button id="refreshQuoteBtn" type="button" class="hero-quote-new-btn" title="Tippe für einen neuen Gedanken" data-i18n-title="home.refreshQuoteTitle" aria-label="Neuer Gedanke" data-i18n-aria="home.newQuote">
+              <svg data-icon="ui-replay" width="16" height="16" aria-hidden="true"></svg>
+            </button>
           </div>
         </div>
 
@@ -597,6 +679,17 @@
           </span>
           <span id="homeTrickyAction" class="home-tricky-action"></span>
         </button>
+        </div>
+      </section>
+
+      <!-- Einmaliger Hinweis für bestehende Profile: Übungsstatistik ist jetzt freiwillig (js/practice-stats.js) -->
+      <section id="homePracticeStatsNotice" class="home-stats-notice hidden" aria-labelledby="homePracticeStatsNoticeTitle">
+        <h2 id="homePracticeStatsNoticeTitle" class="home-stats-notice-title" data-i18n="home.statsNoticeTitle">Übungsstatistik: Du entscheidest</h2>
+        <p data-i18n="home.statsNoticeText">Lauscher speichert Übungstage und Übezeit nur noch, wenn du das möchtest. Zurzeit ist die Übungsstatistik ausgeschaltet. Dein Lernfortschritt bleibt in jedem Fall erhalten, und du kannst deine Wahl jederzeit in den Einstellungen ändern.</p>
+        <p id="homePracticeStatsNoticeKept" data-i18n="home.statsNoticeKept">Deine bisherige Statistik bleibt gespeichert, bis du sie in den Einstellungen löschst.</p>
+        <div class="home-stats-notice-actions">
+          <button type="button" class="btn-tool" data-stats-notice="off" data-i18n="home.statsNoticeOff">Ausgeschaltet lassen</button>
+          <button type="button" class="btn-tool" data-stats-notice="on" data-i18n="home.statsNoticeOn">Einschalten</button>
         </div>
       </section>
 
@@ -694,7 +787,7 @@
           </span>
           <span class="cat-text-box">
             <span class="cat-title" data-i18n="home.catNotation">Notation</span>
-            <span class="cat-desc" data-i18n="home.catNotationDesc">Violin-, Bass- &amp; Altschlüssel</span>
+            <span class="cat-desc" data-i18n="home.catNotationDesc">Noten lesen, Diktate &amp; Tabulatur</span>
           </span>
           <span class="cat-chevron">›</span>
         </button>
@@ -898,7 +991,7 @@
               </div>
               <span class="tool-hub-body">
                 <span class="tool-hub-title" data-i18n="tools.fretboardTitle">Griffbrett</span>
-                <span class="tool-hub-sub" data-i18n="tools.fretboardSub">Gitarren-Akkorde, Lagen, Rückwärtssuche &amp; Tonleitern</span>
+                <span class="tool-hub-sub" data-i18n="tools.fretboardSub">Gitarren-Akkorde, Umkehrsuche &amp; Tonleitern, auch als Tab</span>
               </span>
               <svg class="tool-row-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
@@ -1171,6 +1264,17 @@
               </span>
               <svg class="k-row-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
+
+            <button type="button" class="ref-hub-card" data-open-ref="tablature">
+              <div class="ref-hub-icon badge-lilac">
+                <svg width="24" height="24" data-icon="type-tab"></svg>
+              </div>
+              <span class="ref-hub-body">
+                <span class="ref-hub-title" data-i18n="knowledge.refTablature">Tabulatur</span>
+                <span class="ref-hub-sub" data-i18n="knowledge.refTablatureSub">Tabs lesen: Linien, Zahlen, Rhythmus &amp; Spielzeichen</span>
+              </span>
+              <svg class="k-row-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
         </section>
 
@@ -1440,9 +1544,18 @@
       <section class="account-section" id="spaceOverviewCard">
         <div class="account-sec-head">
           <h3 data-i18n="space.overviewTitle">Dein Übe-Überblick</h3>
-          <span class="account-sec-hint" data-i18n="space.calTapHint">Tag antippen für Details</span>
+          <span id="spaceCalendarTapHint" class="account-sec-hint" data-i18n="space.calTapHint">Tag antippen für Details</span>
         </div>
         <div class="account-card account-card-group">
+          <!-- Nur bei ausgeschalteter Übungsstatistik (js/practice-stats.js) -->
+          <button type="button" id="spacePracticeStatsBtn" class="account-row hidden">
+            <span class="account-row-tile tile-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span>
+            <span class="account-row-text">
+              <span class="account-row-title" data-i18n="space.statsOffTitle">Übungsstatistik ist ausgeschaltet</span>
+              <span class="account-row-sub" data-i18n="space.statsOffSub">Dein Lernfortschritt wird trotzdem gespeichert. Ändern kannst du das in den Einstellungen.</span>
+            </span>
+            <svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
           <div id="spacePracticeCalendar" class="practice-cal"></div>
           <div id="spaceWeeklyGoalWrap" class="space-weekly-goal">
             <div class="space-weekly-goal-head">
@@ -1679,7 +1792,7 @@
               <button id="moduleBpmBtn" class="module-chip-btn chip-lilac" title="Tempo-Schieberegler öffnen" data-i18n-title="ex.bpmBtnTitle" aria-controls="inlineBpmPopover" aria-expanded="false">90 BPM</button>
             </div>
           </div>
-          <span id="targetBarBadge" class="module-badge">Ziel: Takt 4</span>
+          <span id="targetBarBadge" class="module-badge">Gesucht: Takt 4</span>
         </div>
 
         <!-- Direkt ausklappbarer Tempo-Schieberegler (für alle Übungsmodule) -->
@@ -1800,6 +1913,8 @@
           <span id="stageFunctionText" class="stage-desc">Drücke unten auf Abspielen</span>
           <div id="stageIntervalVisual" class="stage-interval-visual hidden" dir="ltr" aria-hidden="true"></div>
           <div id="stageSoundstageVisual" class="stage-soundstage-visual hidden"></div>
+          <!-- Tab-Diktat (js/tab-dictation.js), nur dort sichtbar (css/tablature.css) -->
+          <div id="stageTabSheet" class="stage-tab-sheet" dir="ltr"></div>
           <div id="stageTutorialCoach" class="stage-tutorial-coach hidden" aria-live="polite"></div>
         </div>
       </div>
@@ -1827,8 +1942,8 @@
             </div>
             <span id="feedbackText" class="feedback-text"></span>
             <div class="feedback-tools">
-              <button id="btnDiagBass" class="btn-tool" data-i18n="ex.diagBass">Bass / Grundton</button>
-              <button id="btnWhySound" class="btn-tool btn-why-sound hidden" type="button" title="Warum klingt das so?" data-i18n-title="whySound.heading" data-i18n="whySound.btn">Warum?</button>
+              <button id="btnDiagBass" class="btn-tool" data-i18n="ex.diagBass">Grundton</button>
+              <button id="btnWhySound" class="btn-tool btn-why-sound hidden" type="button" title="Warum klingt das so?" data-i18n-title="whySound.heading" data-i18n="whySound.btn">Warum? (mit Lösung)</button>
             </div>
           </div>
         </div>
@@ -1837,7 +1952,7 @@
           <button id="solfegeKeyBtn" class="tonic-btn key-ref-btn hidden" title="Aktuelle Tonart (Tippen für Tonika-Akkord)" data-i18n-title="ex.solfegeKeyTitle">
             <span id="solfegeKeyBtnLabel">C-Dur</span>
           </button>
-          <button id="tonicRefBtn" class="tonic-btn" title="Tonika / Grundton anspielen" data-i18n-title="ex.tonicBtnTitle">
+          <button id="tonicRefBtn" class="tonic-btn" title="Tonika anspielen" data-i18n-title="ex.tonicBtnTitle">
             <span class="tonic-dot"></span>
             <span id="tonicRefLabel">Tonika (I)</span>
           </button>
@@ -1851,7 +1966,7 @@
         </div>
 
         <div class="input-header">
-          <span id="inputPromptText" class="input-prompt" role="heading" aria-level="2" tabindex="-1">Tippe Stufe für Takt 4:</span>
+          <span id="inputPromptText" class="input-prompt" role="heading" aria-level="2" tabindex="-1">Welcher Akkord steht in Takt 4?</span>
           <div class="input-header-actions">
             <button id="answerSoundToggleBtn" type="button" class="answer-sound-btn hidden" aria-pressed="true" title="Abspielen der richtigen Note ein-/ausschalten (Aus = stumm zur nächsten Note)" data-i18n-title="ex.answerSoundTitle">
               <svg class="answer-sound-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1875,7 +1990,7 @@
                 <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
                 <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
               </svg>
-              <span id="listenOnlyBtnLabel" data-i18n="ex.listenOnly">Nur Hören</span>
+              <span id="listenOnlyBtnLabel" data-i18n="ex.listenOnly">Nur hören</span>
             </button>
           </div>
         </div>
@@ -2415,8 +2530,14 @@
 
         <div class="fb-neck-footer">
           <span id="fbNeckHint" class="fb-neck-hint">Tippe auf Bünde, Leersaiten (◯) oder ✕ zum Abwandeln.</span>
-          <span id="fbFretReadout" class="fb-fret-readout">x · 3 · 2 · 0 · 1 · 0</span>
+          <div class="fb-neck-readouts">
+            <span id="fbFretReadout" class="fb-fret-readout">x · 3 · 2 · 0 · 1 · 0</span>
+            <button id="fbTabToggleBtn" type="button" class="k-filter-pill fb-tab-toggle" aria-pressed="false" aria-controls="fbTabStrip" data-i18n="fb.asTabBtn">Als Tab</button>
+          </div>
         </div>
+
+        <!-- Aktueller Griff bzw. Tonleiter als Tabulatur (Schalter „Als Tab“) -->
+        <div id="fbTabStrip" class="fb-tab-strip hidden"></div>
 
         <!-- Schnellwahl der gefundenen Lagen im Akkord-Modus -->
         <div id="fbVoicingPills" class="fb-voicing-pills"></div>
@@ -2428,8 +2549,8 @@
           <div class="fb-param-head">
             <span class="fb-param-label" data-i18n="fb.rootLabel">Grundton</span>
             <div class="fb-inline-tuning-wrap">
-              <label class="fb-inline-select-label" for="fbTuningSelect" data-i18n="fb.tuningLabel">Stimmung</label>
-              <select id="fbTuningSelect" class="fb-mini-select" aria-label="Stimmung" data-i18n-aria="fb.tuningLabel"></select>
+              <span id="fbTuningLabel" class="fb-inline-select-label" data-i18n="fb.tuningLabel">Stimmung</span>
+              <div id="fbTuningDropdown" class="field-dropdown-host fb-mini-dropdown"></div>
             </div>
           </div>
           <div id="fbChordRootGrid" class="fb-root-grid"></div>
@@ -2441,8 +2562,8 @@
         </div>
 
         <div class="fb-param-block fb-bass-row">
-          <label class="fb-param-label" for="fbBassSelect" data-i18n="fb.bassLabel">Basston (Umkehrung / Slash-Akkord)</label>
-          <select id="fbBassSelect" class="account-select fb-bass-select"></select>
+          <span id="fbBassLabel" class="fb-param-label" data-i18n="fb.bassLabel">Basston (Umkehrung / Slash-Akkord)</span>
+          <div id="fbBassDropdown" class="field-dropdown-host"></div>
         </div>
       </section>
 
@@ -2451,12 +2572,12 @@
         <div class="fb-param-head">
           <div>
             <h3 class="freeplay-section-title" data-i18n="fb.reverseCardTitle">Eigene Griffe entschlüsseln</h3>
-            <p class="freeplay-section-sub" data-i18n="fb.reverseCardSub">Tippe Bünde auf dem Griffbrett an – links am Sattel wechselst du zwischen Leersaite (◯) und gedämpft (✕).</p>
+            <p class="freeplay-section-sub" data-i18n="fb.reverseCardSub">Tippe Bünde auf dem Griffbrett an – links am Sattel wechselst du zwischen Leersaite (◯) und gedämpft (✕).</p>
           </div>
         </div>
         <div class="fb-param-block fb-bass-row">
-          <label class="fb-param-label" for="fbReverseTuningSelect" data-i18n="fb.tuningLabel">Stimmung</label>
-          <select id="fbReverseTuningSelect" class="account-select fb-bass-select"></select>
+          <span id="fbReverseTuningLabel" class="fb-param-label" data-i18n="fb.tuningLabel">Stimmung</span>
+          <div id="fbReverseTuningDropdown" class="field-dropdown-host"></div>
         </div>
         <div class="fb-legend-row">
           <span class="fb-legend-item"><span class="fb-legend-dot is-root"></span><span data-i18n="fb.legendRoot">Grundton (1)</span></span>
@@ -2471,8 +2592,8 @@
           <div class="fb-param-head">
             <span class="fb-param-label" data-i18n="fb.scaleRootLabel">Grundton der Tonleiter</span>
             <div class="fb-inline-tuning-wrap">
-              <label class="fb-inline-select-label" for="fbScaleTuningSelect" data-i18n="fb.tuningLabel">Stimmung</label>
-              <select id="fbScaleTuningSelect" class="fb-mini-select" aria-label="Stimmung" data-i18n-aria="fb.tuningLabel"></select>
+              <span id="fbScaleTuningLabel" class="fb-inline-select-label" data-i18n="fb.tuningLabel">Stimmung</span>
+              <div id="fbScaleTuningDropdown" class="field-dropdown-host fb-mini-dropdown"></div>
             </div>
           </div>
           <div id="fbScaleRootGrid" class="fb-root-grid"></div>
@@ -2507,6 +2628,8 @@
             <button type="button" class="k-filter-pill freeplay-bridge-btn" data-fb-jump="modes" data-explorer-hide="1" data-i18n="fb.jumpModes">Tonleitern &amp; Modi →</button>
             <button type="button" class="k-filter-pill freeplay-bridge-btn" data-fb-jump="chords" data-i18n="freeplay.jumpChords">Akkorde →</button>
             <button type="button" class="k-filter-pill freeplay-bridge-btn" data-fb-jump="interval" data-i18n="freeplay.jumpIntervals">Intervalle →</button>
+            <button type="button" class="k-filter-pill freeplay-bridge-btn" data-fb-jump="notation" data-fb-jump-tab="tab-place" data-explorer-hide="1" data-i18n="fb.jumpTabPlace">Griffe setzen →</button>
+            <button type="button" class="k-filter-pill freeplay-bridge-btn" data-fb-jump="notation" data-fb-jump-section="tab-read" data-explorer-hide="1" data-i18n="fb.jumpTablature">Tabulatur →</button>
           </div>
         </div>
       </section>
@@ -2789,9 +2912,23 @@
        Bleibt beim Ansichtswechsel ruhig stehen – nur der Inhalt blendet sanft um.
        Liegt direkt unterhalb von .app-shell auf body-Ebene (width: 100%, eigene Safe-Area-Paddings).
        ===================================================== -->
+  <!-- Nur der Hintergrund wird gebrochen. Rot/Grün verschieben ihn am Rand,
+       Blau mischt diesen schmalen Bereich in die weichgezeichnete Mitte. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="capsuleLens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="capsuleLensMap" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="36" xChannelSelector="R" yChannelSelector="G" result="bent"/>
+        <feColorMatrix in="map" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="edge"/>
+        <feComposite in="bent" in2="edge" operator="in" result="rim"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="11" edgeMode="duplicate" result="center"/>
+        <feComposite in="rim" in2="center" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
   <div id="appBottomBar" class="app-bottom-bar">
     <nav id="bottomNav" class="bottom-nav" aria-label="Hauptnavigation" data-i18n-aria="nav.mainAria">
-      <button class="nav-tab active" data-nav="home" title="Startseite" aria-label="Startseite" data-i18n-title="nav.home" data-i18n-aria="nav.home">
+      <button class="nav-tab active" data-nav="home" aria-current="page" title="Startseite" aria-label="Startseite" data-i18n-title="nav.home" data-i18n-aria="nav.home">
         <span class="nav-icon-pill">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9.5L12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V9.5z"/>
@@ -3028,6 +3165,36 @@
         <!-- Hauptansicht der App-Einstellungen -->
         <div id="settingsMainPane" class="settings-main-pane">
 
+          <!-- 0. Lautstärke & Klang -->
+          <div class="settings-block" id="settingsGroupVolume">
+            <div class="settings-sec-head">
+              <h4 data-i18n="settings.groupVolume">Lautstärke &amp; Klang</h4>
+            </div>
+            <div class="settings-card">
+              <div class="settings-field settings-volume-field">
+                <div class="settings-field-head">
+                  <b data-i18n="header.masterVolTitle">Master-Lautstärke</b>
+                </div>
+                <div class="tempo-control-row mixer-master-row settings-master-row">
+                  <button id="settingsMasterMuteToggle" type="button" class="mute-btn" title="Stummschalten" data-i18n-title="header.muteTitle">An</button>
+                  <input type="range" id="settingsMasterVolSlider" min="0" max="1" step="0.01" value="0.67" aria-label="Master-Lautstärke" data-i18n-aria="header.masterVolTitle">
+                  <span id="settingsMasterVolVal" class="vol-percent">67%</span>
+                </div>
+              </div>
+              <button type="button" id="settingsOpenMixerBtn" class="settings-row settings-row-compact settings-row-btn">
+                <span class="settings-tile t-sage" aria-hidden="true">
+                  <svg width="20" height="20" data-icon="ui-volume"></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.mixerRowTitle">Instrumenten-Mix &amp;&nbsp;Hall</b>
+                  <span data-i18n="settings.mixerRowSub">Instrumente, Klavierklang &amp;&nbsp;Raumhall</span>
+                </div>
+                <span id="settingsMixerRowVal" class="settings-row-val"></span>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
           <!-- 1. Entdecker-Modus -->
           <div class="settings-block" id="explorerModeSettingsSection">
             <div class="settings-card">
@@ -3133,7 +3300,7 @@
               <div class="settings-row settings-switch-row">
                 <div class="settings-row-txt">
                   <b id="progressHintsSwitchLabel" data-i18n="space.progressHints">Fortschrittshinweise</b>
-                  <span data-i18n="settings.progressHintsShortSub">Knifflige Paare &amp; Stand auf Kacheln</span>
+                  <span data-i18n="settings.progressHintsShortSub">Knifflige Paare, Serie &amp; Stand auf Kacheln</span>
                 </div>
                 <button type="button" id="progressHintsSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="progressHintsSwitchLabel" data-progress-hints-switch="1"></button>
               </div>
@@ -3307,6 +3474,14 @@
                 <button type="button" id="stageStickerSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="stageStickerSwitchLabel" data-stage-sticker-switch="1"></button>
               </div>
 
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="transparencySwitchLabel" data-i18n="settings.transparencyShort">Transparenz reduzieren</b>
+                  <span data-i18n="settings.transparencyShortSub">Untere Leiste deckend statt aus Glas</span>
+                </div>
+                <button type="button" id="transparencySwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="transparencySwitchLabel" data-transparency-switch="1"></button>
+              </div>
+
               <div class="settings-field">
                 <div class="settings-field-head">
                   <b data-i18n="settings.themeShort">Farbschema</b>
@@ -3472,6 +3647,19 @@
                   </button>
                 </div>
 
+                <!-- Themes für Farbsehschwächen: eigene Unter-Ansicht, Palette in css/color-vision.css -->
+                <button id="settingsColorVisionRow" class="settings-row settings-row-btn settings-color-vision-row" type="button" data-settings-sub-open="color-vision">
+                  <span class="settings-tile t-sage" aria-hidden="true">
+                    <svg data-icon="color-vision"></svg>
+                  </span>
+                  <span class="settings-row-txt">
+                    <b data-i18n="settings.colorVisionTitle">Themes für Farbsehschwächen</b>
+                    <span id="settingsColorVisionSub" data-i18n="settings.colorVisionShortSub">Für Rot, Grün, Blau oder ganz ohne Farben</span>
+                    <span id="settingsColorVisionActive" class="settings-color-vision-active hidden"></span>
+                  </span>
+                  <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+
                 <div id="settingsCustomThemeWrap" class="hidden">
                   <div class="settings-sub-cap">
                     <span data-i18n="settings.customThemesCap">Eigene Themes</span>
@@ -3488,6 +3676,26 @@
               <h4 data-i18n="settings.groupAppData">App &amp; Daten</h4>
             </div>
             <div class="settings-card">
+              <button type="button" id="settingsShareRow" class="settings-row settings-row-compact settings-row-btn" data-settings-sub-open="share-settings">
+                <span class="settings-tile t-peach" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v2M14 20h2M20 20h-1"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.shareTitle">Einstellungen teilen</b>
+                  <span data-i18n="settings.shareSub">Per QR-Code oder Link, z.&nbsp;B. für Schüler oder Eltern</span>
+                </div>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" id="settingsPasteLinkRow" class="settings-row settings-row-compact settings-row-btn" data-settings-sub-open="paste-link">
+                <span class="settings-tile t-lilac" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.pasteLinkTitle">Link einfügen</b>
+                  <span data-i18n="settings.pasteLinkSub">Geteilte Einstellungen oder Hausaufgabe öffnen</span>
+                </div>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
               <button id="settingsManageMixesBtn" class="settings-row settings-row-compact settings-row-btn" type="button">
                 <span class="settings-tile t-sage" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="17.5" cy="15.5" r="3"/></svg>
@@ -3499,15 +3707,22 @@
                 <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
               </button>
 
-              <button type="button" class="settings-row settings-row-compact settings-row-btn" id="openAboutFromSettingsBtn">
-                <span class="settings-tile t-grey" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <!-- Freiwillige Übungsstatistik (js/practice-stats.js) -->
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="practiceStatsSwitchLabel" data-i18n="settings.practiceStats">Übungsstatistik speichern</b>
+                  <span id="practiceStatsHint" role="status"></span>
+                </div>
+                <button type="button" id="practiceStatsSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="practiceStatsSwitchLabel" aria-describedby="practiceStatsHint"></button>
+              </div>
+              <button id="practiceStatsDeleteBtn" type="button" class="settings-row settings-row-compact settings-row-btn settings-row-danger hidden">
+                <span class="settings-tile t-danger" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.2 11v5M13.8 11v5"/></svg>
                 </span>
                 <div class="settings-row-txt">
-                  <b data-i18n="settings.aboutRowTitle">Über Lauscher</b>
-                  <span id="settingsAboutSubtitle">Version 0.30.1-beta</span>
+                  <b data-i18n="settings.practiceStatsDelete">Bisherige Statistik löschen</b>
+                  <span data-i18n="settings.practiceStatsDeleteSub">Lernfortschritt, Prüfungen und Meilensteine bleiben erhalten.</span>
                 </div>
-                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
               </button>
 
               <button id="appResetBtn" type="button" class="settings-row settings-row-compact settings-row-btn settings-row-danger">
@@ -3537,6 +3752,40 @@
 
         <!-- Unter-Ansichten im selben Einstellungs-Fenster -->
         <div id="settingsSubPane" class="settings-sub-pane hidden">
+
+          <!-- Sub: Einstellungen teilen (js/settings-share.js) -->
+          <div class="settings-sub-panel hidden" data-settings-sub="share-settings">
+            <p class="settings-sub-intro" data-i18n="settings.shareIntro">Wähle, wie Lauscher bei der anderen Person eingestellt sein soll. Deine eigene App bleibt, wie sie ist.</p>
+            <div class="settings-card">
+              <div class="settings-field">
+                <div class="settings-field-head">
+                  <label class="settings-share-label" for="settingsShareTitleInput" data-i18n="settings.shareNameLabel">Titel (optional)</label>
+                </div>
+                <input type="text" id="settingsShareTitleInput" class="account-input" maxlength="32" autocomplete="off" placeholder="z. B. Für den Anfang" data-i18n-placeholder="settings.shareNamePlaceholder" aria-describedby="settingsShareTitleHint">
+                <span id="settingsShareTitleHint" class="settings-share-note" data-i18n="settings.shareNameHint">Der Titel steht im Link. Schreib keine persönlichen Angaben hinein.</span>
+              </div>
+            </div>
+            <div id="settingsShareForm" class="settings-share-form"></div>
+            <div class="settings-share-actions">
+              <button type="button" id="settingsShareCreateBtn" class="btn-primary-action" data-i18n="settings.shareCreateBtn">QR-Code &amp; Link anzeigen</button>
+              <button type="button" id="settingsShareResetBtn" class="btn-secondary-action hidden" data-i18n="settings.shareResetBtn">Zurück auf meine Einstellungen</button>
+            </div>
+          </div>
+
+          <!-- Sub: Link einfügen (js/settings-share.js) -->
+          <div class="settings-sub-panel hidden" data-settings-sub="paste-link">
+            <p class="settings-sub-intro" data-i18n="settings.pasteLinkIntro">Hast du einen Lauscher-Link bekommen? Kopiere ihn und füge ihn hier ein. Das klappt mit geteilten Einstellungen, Hausaufgaben und Lernpfaden.</p>
+            <form id="settingsPasteLinkForm" class="settings-card" novalidate>
+              <div class="settings-field">
+                <div class="settings-field-head">
+                  <label class="settings-share-label" for="settingsPasteLinkInput" data-i18n="settings.pasteLinkLabel">Link</label>
+                </div>
+                <input type="text" inputmode="url" id="settingsPasteLinkInput" class="account-input shared-link-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" aria-describedby="settingsPasteLinkStatus">
+                <p id="settingsPasteLinkStatus" class="shared-link-status hidden" role="alert"></p>
+                <button type="submit" id="settingsPasteLinkBtn" class="btn-primary-action" data-i18n="settings.pasteLinkBtn">Link öffnen</button>
+              </div>
+            </form>
+          </div>
 
           <!-- Sub 1: Eltern-PIN -->
           <div class="settings-sub-panel hidden" data-settings-sub="explorer-pin" id="explorerPinSettingsBox">
@@ -3616,8 +3865,10 @@
                   <button type="button" class="k-filter-pill active" data-reminder-time-preset="18:30">18:30</button>
                   <button type="button" class="k-filter-pill" data-reminder-time-preset="20:00">20:00</button>
                 </div>
+                <p class="settings-hint reminder-time-hint" data-i18n="settings.localReminderTimeHint">Am leichtesten wird es zur Gewohnheit, wenn du etwas Festes wählst, zum Beispiel nach dem Frühstück oder vor dem Instrument.</p>
               </div>
             </div>
+            <p id="localReminderRhythmHint" class="settings-hint hidden" data-i18n="settings.localReminderRhythmHint">Hast du an dem Tag schon geübt, kommt keine Erinnerung. Öffnest du Lauscher länger nicht, werden sie seltener und hören nach sechs Wochen auf.</p>
             <p id="localReminderStatusNote" class="settings-hint reminder-status-note hidden" role="status" aria-live="polite"></p>
           </div>
 
@@ -3712,16 +3963,96 @@
               <option value="es">Español</option>
               <option value="fr">Français</option>
               <option value="it">Italiano</option>
-              <option value="nl" disabled>Nederlands (demnächst)</option>
-              <option value="no" disabled>Norsk (demnächst)</option>
+              <option value="nl">Nederlands</option>
+              <option value="no">Norsk</option>
               <option value="pl">Polski</option>
-              <option value="sv" disabled>Svenska (demnächst)</option>
+              <option value="sv">Svenska</option>
               <option value="tr">Türkçe</option>
-              <option value="el" disabled>Ελληνικά (demnächst)</option>
+              <option value="el">Ελληνικά</option>
               <option value="uk">Українська</option>
               <option value="ur">اردو</option>
               <option value="ar">العربية</option>
             </select>
+          </div>
+
+          <!-- Sub 7: Themes für Farbsehschwächen -->
+          <div class="settings-sub-panel hidden" data-settings-sub="color-vision">
+            <p class="settings-sub-intro" data-i18n="settings.colorVisionIntro">Jedes Theme trennt Richtig und Falsch über Farbe und Helligkeit. Fehler bekommen zusätzlich einen gestrichelten Rand.</p>
+            <div class="settings-card settings-color-vision-sample">
+              <b data-i18n="settings.colorVisionSampleTitle">So sieht es gerade aus</b>
+              <div class="settings-color-vision-tiles">
+                <span class="settings-color-vision-tile is-right"><span data-i18n="settings.colorVisionSampleRight">Richtig</span> <span aria-hidden="true">✓</span></span>
+                <span class="settings-color-vision-tile is-false"><span data-i18n="settings.colorVisionSampleWrong">Falsch</span> <span aria-hidden="true">✗</span></span>
+              </div>
+              <p data-i18n="settings.colorVisionSampleHint">Unsicher, welches passt? Tippe alle an und nimm das Theme, bei dem du die beiden Felder am leichtesten unterscheidest.</p>
+            </div>
+            <div class="settings-theme-grid is-single" id="colorVisionThemeList">
+              <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="cvd-protan">
+                <div class="settings-theme-top">
+                  <div class="theme-swatches">
+                    <span class="swatch-dot" data-swatch="0" style="background:#F3F6FB;"></span>
+                    <span class="swatch-dot" data-swatch="1" style="background:#A9CDF7;"></span>
+                    <span class="swatch-dot" data-swatch="2" style="background:#FFE08A;"></span>
+                    <span class="swatch-dot" data-swatch="3" style="background:#CBD0D9;"></span>
+                  </div>
+                  <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                </div>
+                <div class="theme-info">
+                  <span class="theme-name" data-i18n="settings.themeProtan">Rotsehschwäche</span>
+                  <span class="settings-theme-desc" data-i18n="settings.themeProtanDesc">Rot wirkt dunkel und fast wie Grün (Protanomalie, Protanopie)</span>
+                  <span class="theme-status"></span>
+                </div>
+              </button>
+              <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="cvd-deutan">
+                <div class="settings-theme-top">
+                  <div class="theme-swatches">
+                    <span class="swatch-dot" data-swatch="0" style="background:#FBF7F0;"></span>
+                    <span class="swatch-dot" data-swatch="1" style="background:#A6D3F2;"></span>
+                    <span class="swatch-dot" data-swatch="2" style="background:#FFC994;"></span>
+                    <span class="swatch-dot" data-swatch="3" style="background:#DCC9DA;"></span>
+                  </div>
+                  <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                </div>
+                <div class="theme-info">
+                  <span class="theme-name" data-i18n="settings.themeDeutan">Grünsehschwäche</span>
+                  <span class="settings-theme-desc" data-i18n="settings.themeDeutanDesc">Grün und Rot verschwimmen, die häufigste Form (Deuteranomalie, Deuteranopie)</span>
+                  <span class="theme-status"></span>
+                </div>
+              </button>
+              <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="cvd-tritan">
+                <div class="settings-theme-top">
+                  <div class="theme-swatches">
+                    <span class="swatch-dot" data-swatch="0" style="background:#F6F6F5;"></span>
+                    <span class="swatch-dot" data-swatch="1" style="background:#A5E3DA;"></span>
+                    <span class="swatch-dot" data-swatch="2" style="background:#FFC2C2;"></span>
+                    <span class="swatch-dot" data-swatch="3" style="background:#D3D3CF;"></span>
+                  </div>
+                  <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                </div>
+                <div class="theme-info">
+                  <span class="theme-name" data-i18n="settings.themeTritan">Blausehschwäche</span>
+                  <span class="settings-theme-desc" data-i18n="settings.themeTritanDesc">Blau wirkt wie Grün, Gelb wie Rosa, oft erst im Alter (Tritanomalie, Tritanopie)</span>
+                  <span class="theme-status"></span>
+                </div>
+              </button>
+              <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="cvd-achromat">
+                <div class="settings-theme-top">
+                  <div class="theme-swatches">
+                    <span class="swatch-dot" data-swatch="0" style="background:#DEDDDA;"></span>
+                    <span class="swatch-dot" data-swatch="1" style="background:#A09F9C;"></span>
+                    <span class="swatch-dot" data-swatch="2" style="background:#F9F8F6;"></span>
+                    <span class="swatch-dot" data-swatch="3" style="background:#C4C3C0;"></span>
+                  </div>
+                  <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                </div>
+                <div class="theme-info">
+                  <span class="theme-name" data-i18n="settings.themeAchromat">Ohne Farben</span>
+                  <span class="settings-theme-desc" data-i18n="settings.themeAchromatDesc">Nur Graustufen und wenig Blendung (Achromatopsie)</span>
+                  <span class="theme-status"></span>
+                </div>
+              </button>
+            </div>
+            <p class="settings-sub-intro" data-i18n="settings.colorVisionBackHint">Hell und Dunkel gelten wie gewohnt. Ein anderes Farbschema wählst du in der Übersicht.</p>
           </div>
 
         </div><!-- /#settingsSubPane -->
@@ -3829,6 +4160,30 @@
           <button id="homeworkStartLaunchBtn" type="button" class="btn-primary-action homework-launch-btn" data-i18n="homework.startLaunchBtn">▶ Loslegen</button>
           <button id="homeworkStartSaveMixBtn" type="button" class="btn-secondary-action" data-i18n="homework.saveExerciseBtn">Übung merken</button>
           <button id="homeworkStartLaterBtn" type="button" class="theme-unlock-later" data-i18n="homework.laterBtn">Später</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Eigenständiges Modal: geteilte Einstellungen ansehen und übernehmen (js/settings-share.js) -->
+  <div id="settingsReceiveBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="settingsReceiveHeading" aria-describedby="settingsReceiveIntro">
+    <div class="modal-dialog homework-modal-dialog">
+      <div class="modal-header">
+        <h3 id="settingsReceiveHeading" data-i18n="settingsReceive.heading">Geteilte Einstellungen</h3>
+        <button id="closeSettingsReceiveBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body homework-modal-body">
+        <strong id="settingsReceiveCustomTitle" class="homework-summary-title hidden"></strong>
+        <p id="settingsReceiveIntro" class="homework-modal-intro"></p>
+        <dl id="settingsReceiveList" class="shared-settings-list"></dl>
+        <p id="settingsReceiveNote" class="homework-modal-intro" data-i18n="settingsReceive.note">Dein Name, dein Übungsstand und deine Ergebnisse bleiben, wie sie sind.</p>
+        <div id="settingsReceiveAppHint" class="shared-settings-app-hint hidden">
+          <p data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
+          <button type="button" id="settingsReceiveCopyBtn" class="btn-tool" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+        </div>
+        <div class="homework-start-actions">
+          <button id="settingsReceiveApplyBtn" type="button" class="btn-primary-action" data-i18n="settingsReceive.applyBtn">Übernehmen</button>
+          <button id="settingsReceiveCancelBtn" type="button" class="btn-secondary-action"></button>
         </div>
       </div>
     </div>
@@ -3956,7 +4311,7 @@
           <p id="dailyRoundSummaryFirstTry" class="daily-round-first-try hidden"></p>
           <button type="button" id="dailyRoundEncoreBtn" class="btn-secondary-action hidden"></button>
           <ul id="dailyRoundSummaryNotes" class="daily-round-notes"></ul>
-          <div class="daily-round-week-wrap">
+          <div id="dailyRoundWeekWrap" class="daily-round-week-wrap">
             <span class="account-label" data-i18n="dailyRound.weekLabel">Deine Woche</span>
             <ol id="dailyRoundWeek" class="daily-round-week"></ol>
             <p id="dailyRoundWeekGoal" class="daily-round-week-goal hidden"></p>
@@ -4103,7 +4458,7 @@
             </button>
             <div id="mixBuilderCatalogPanel" class="mix-catalog-panel hidden">
               <div class="account-field">
-                <span class="account-label" id="mixModeLabel" data-i18n="space.mixModuleLabel">Übungsmodul</span>
+                <span class="account-label" id="mixModeLabel" data-i18n="space.mixModuleLabel">Übung</span>
                 <div id="mixModeDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
                 <select id="mixModeSelect" class="account-select hidden" aria-hidden="true" tabindex="-1"></select>
               </div>
@@ -4153,19 +4508,9 @@
               <input id="customThemeNameInput" class="account-input" type="text" maxlength="28" placeholder="z. B. Studio Warm" data-i18n-placeholder="space.customThemeNamePlaceholder">
             </div>
             <div class="account-field">
-              <label class="account-label" for="customThemeTemplateSelect" data-i18n="space.templateLabel">Basis-Vorlage</label>
+              <span id="customThemeTemplateLabel" class="account-label" data-i18n="space.templateLabel">Basis-Vorlage</span>
               <div class="cp-template-row">
-                <select id="customThemeTemplateSelect" class="account-select">
-                  <option value="waldlichtung-light" data-i18n="space.tplForestLight">Folk • Hell</option>
-                  <option value="waldlichtung-dark" data-i18n="space.tplForestDark">Folk • Dunkel</option>
-                  <option value="morgentau-light" data-i18n="space.tplCoastLight">Klassik • Hell</option>
-                  <option value="morgentau-dark" data-i18n="space.tplCoastDark">Klassik • Dunkel</option>
-                  <option value="abenddaemmerung-light" data-i18n="space.tplDuskLight">Jazz • Hell</option>
-                  <option value="abenddaemmerung-dark" data-i18n="space.tplDuskDark">Jazz • Dunkel</option>
-                  <option value="ambient-light" data-i18n="space.tplAmbientLight">Ambient • Hell</option>
-                  <option value="ambient-dark" data-i18n="space.tplAmbientDark">Ambient • Dunkel</option>
-                  <option value="metal-dark" data-i18n="space.tplMetal">Metal • Dunkel</option>
-                </select>
+                <div id="customThemeTemplateDropdown" class="field-dropdown-host"></div>
                 <button id="customThemeLoadTemplateBtn" type="button" class="btn-tool" data-i18n="space.loadTemplateBtn">Laden</button>
               </div>
             </div>
@@ -4264,7 +4609,7 @@
               </span>
               <div class="account-privacy-info-copy">
                 <strong class="account-privacy-info-title" data-i18n="space.privacyInfoLocalTitle">100 % lokal auf deinem Gerät</strong>
-                <p class="account-privacy-info-text" data-i18n="space.privacyInfoLocalBody">Kein Konto, kein Server, kein Tracking – dein Profil, dein Übungsstand und alle Einstellungen bleiben ausschließlich auf diesem Gerät. Mikrofon-Eingaben werden nur live ausgewertet und nie gespeichert.</p>
+                <p class="account-privacy-info-text" data-i18n="space.privacyInfoLocalBody">Kein Konto, kein eigener Server, kein Tracking – Lauscher speichert Profil, Übungsstand und Einstellungen lokal auf deinem Gerät (Geräte-Backups oder eigene Sicherungen ausgenommen). Mikrofon-Eingaben werden nur live ausgewertet und nicht als Ton gespeichert.</p>
               </div>
             </div>
             <div class="account-privacy-info-row">
@@ -4273,7 +4618,7 @@
               </span>
               <div class="account-privacy-info-copy">
                 <strong class="account-privacy-info-title" data-i18n="space.privacyInfoBackupTitle">Was „Profil sichern“ enthält</strong>
-                <p class="account-privacy-info-text" data-i18n="space.privacyInfoBackupBody">Eine einzige Sicherungsdatei (.json) mit allem für den Gerätewechsel: Name &amp; Instrumente, Übungsstand &amp; Serien, Prüfungsverlauf, Meilensteine, eigene Mixe, eigene Themes, Erinnerungen und Darstellung.</p>
+                <p class="account-privacy-info-text" data-i18n="space.privacyInfoBackupBody">Eine unverschlüsselte Sicherungsdatei (.json) für den Gerätewechsel: Name &amp; Instrumente, Übungsstand, Prüfungsverlauf, Meilensteine, eine gespeicherte Übungsstatistik, eigene Mixe, eigene Themes, Erinnerungen und Darstellung (ohne Eltern-PIN).</p>
               </div>
             </div>
             <div class="account-privacy-info-row">
@@ -4282,7 +4627,7 @@
               </span>
               <div class="account-privacy-info-copy">
                 <strong class="account-privacy-info-title" data-i18n="space.privacyInfoTransferTitle">Gerätewechsel &amp; Wiederherstellen</strong>
-                <p class="account-privacy-info-text" data-i18n="space.privacyInfoTransferBody">Öffne Lauscher auf dem neuen Gerät und tippe auf „Profil laden“ – dein gesamter Stand ist sofort wieder da. Die Datei lässt sich bequem direkt über „Teilen“ übertragen.</p>
+                <p class="account-privacy-info-text" data-i18n="space.privacyInfoTransferBody">Öffne Lauscher auf dem neuen Gerät und tippe auf „Profil laden“ – dein Profil und Lernstand sind sofort wieder da. Die Übungsstatistik bleibt dort ausgeschaltet, bis du sie einschaltest. Die Datei lässt sich direkt über „Teilen“ übertragen.</p>
               </div>
             </div>
             <div class="account-privacy-info-row">
@@ -4338,6 +4683,14 @@
           </dl>
         </div>
         <p id="profileImportNewerHint" class="profile-import-note is-warn hidden" data-i18n="profileImport.newerHint">Diese Sicherung stammt aus einer neueren Lauscher-Version. Was diese Version noch nicht kennt, wird nicht übernommen.</p>
+        <!-- Nur wenn die Sicherung eine Übungsstatistik enthält und sie auf diesem Gerät ausgeschaltet ist -->
+        <div id="profileImportStatsRow" class="profile-import-stats-row hidden">
+          <span class="profile-import-stats-copy">
+            <strong id="profileImportStatsLabel" data-i18n="profileImport.statsLabel">Übungsstatistik mit laden</strong>
+            <span id="profileImportStatsHint" class="profile-import-note" data-i18n="profileImport.statsHint">Die Sicherung enthält Übungstage und Übezeiten. Mit dem Schalter lädst du sie mit. Neue Übungstage speichert Lauscher trotzdem erst, wenn du die Statistik in den Einstellungen einschaltest.</span>
+          </span>
+          <button type="button" id="profileImportStatsSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="profileImportStatsLabel" aria-describedby="profileImportStatsHint"></button>
+        </div>
         <p class="profile-import-note profile-import-replace-only" data-i18n="profileImport.tip">Tipp: Sichere vorher dein aktuelles Profil, wenn du es behalten möchtest.</p>
         <div class="profile-import-actions">
           <button id="profileImportCancelBtn" type="button" class="btn-secondary-action" data-i18n="profileImport.cancelBtn">Abbrechen</button>
@@ -4379,8 +4732,59 @@
           </button>
         </div>
 
+        <div class="settings-section about-links-section about-legal-section">
+          <h4 data-i18n="about.legalHeading">Rechtliches</h4>
+          <div class="about-links-list">
+            <button type="button" class="about-link-btn" data-about-action="imprint">
+              <span class="about-link-icon badge-sage" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 16v-4M12 8h.01"/>
+                </svg>
+              </span>
+              <span class="about-link-label" data-i18n="about.linkImprint">Impressum</span>
+              <span class="about-link-chevron" aria-hidden="true">›</span>
+            </button>
+
+            <button type="button" class="about-link-btn" data-about-action="privacy">
+              <span class="about-link-icon badge-sage" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </span>
+              <span class="about-link-label" data-i18n="about.linkPrivacy">Datenschutz</span>
+              <span class="about-link-chevron" aria-hidden="true">›</span>
+            </button>
+
+            <button type="button" class="about-link-btn" data-about-action="terms">
+              <span class="about-link-icon badge-peach" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </span>
+              <span class="about-link-label" data-i18n="about.linkTerms">Nutzungsbedingungen</span>
+              <span class="about-link-chevron" aria-hidden="true">›</span>
+            </button>
+
+            <button type="button" class="about-link-btn" data-about-action="licenses">
+              <span class="about-link-icon badge-lilac" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </span>
+              <span class="about-link-label" data-i18n="about.linkLicenses">Lizenzen</span>
+              <span class="about-link-chevron" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
         <div class="settings-section about-links-section">
-          <h4 data-i18n="about.linksHeading">Kontakt &amp; Rechtliches</h4>
+          <h4 data-i18n="about.contactHeading">Kontakt &amp; Teilen</h4>
           <div class="about-links-list">
             <button type="button" class="about-link-btn" data-about-action="contact">
               <span class="about-link-icon badge-sage" aria-hidden="true">
@@ -4447,41 +4851,6 @@
                 </svg>
               </span>
               <span class="about-link-label" data-i18n="about.linkDonate">Lauscher unterstützen</span>
-              <span class="about-link-chevron" aria-hidden="true">›</span>
-            </button>
-
-            <button type="button" class="about-link-btn" data-about-action="privacy">
-              <span class="about-link-icon badge-sage" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="M9 12l2 2 4-4"/>
-                </svg>
-              </span>
-              <span class="about-link-label" data-i18n="about.linkPrivacy">Datenschutz</span>
-              <span class="about-link-chevron" aria-hidden="true">›</span>
-            </button>
-
-            <button type="button" class="about-link-btn" data-about-action="terms">
-              <span class="about-link-icon badge-peach" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                  <polyline points="14 2 14 8 20 8"/>
-                  <line x1="16" y1="13" x2="8" y2="13"/>
-                  <line x1="16" y1="17" x2="8" y2="17"/>
-                </svg>
-              </span>
-              <span class="about-link-label" data-i18n="about.linkTerms">Nutzungsbedingungen</span>
-              <span class="about-link-chevron" aria-hidden="true">›</span>
-            </button>
-
-            <button type="button" class="about-link-btn" data-about-action="licenses">
-              <span class="about-link-icon badge-lilac" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"/>
-                  <polyline points="8 6 2 12 8 18"/>
-                </svg>
-              </span>
-              <span class="about-link-label" data-i18n="about.linkLicenses">Lizenzen</span>
               <span class="about-link-chevron" aria-hidden="true">›</span>
             </button>
           </div>
@@ -4566,7 +4935,7 @@
               <ul class="about-help-bullets">
                 <li data-i18n="about.helpExChoose">Wähle auf der Startseite eine Kategorie, dann einen Aufgabentyp und eine Stufe – Stufe&nbsp;1 startet immer leicht.</li>
                 <li data-i18n="about.helpExDock">Unten steuerst du den Klang: „Abspielen“ wiederholt die Aufgabe, das Schleifen-Symbol spielt sie fortlaufend und der Pfeil rechts springt weiter.</li>
-                <li data-i18n="about.helpExPills">Über die kleinen Pillen oben passt du Tempo, Instrument, Lernhilfen oder den Modus „Nur Hören“ an.</li>
+                <li data-i18n="about.helpExPills">Über die kleinen Pillen oben passt du Tempo, Instrument, Lernhilfen oder den Modus „Nur hören“ an.</li>
                 <li data-i18n="about.helpExDemo">Neu in einer Übung? Tipp oben auf „Demo“ für eine kurze Vormach-Runde mit Klangbeispielen.</li>
               </ul>
             </article>
@@ -4589,17 +4958,17 @@
               </div>
               <ul class="about-help-icon-list">
                 <li>
-                  <span class="about-help-mini-icon badge-sage" aria-hidden="true"><svg width="15" height="15" data-icon="ui-volume"></svg></span>
+                  <span class="about-help-mini-icon badge-sage" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span>
                   <div class="about-help-item-copy">
-                    <strong data-i18n="header.mixerTitle">Lautstärke</strong>
-                    <span data-i18n="about.helpTopVolume">Gesamtlautstärke, Stummschaltung, Instrumenten-Mix und Raumhall.</span>
+                    <strong data-i18n="about.title">Über Lauscher</strong>
+                    <span data-i18n="about.helpTopAbout">Hilfe, Kontakt, Impressum &amp; Datenschutz jederzeit mit einem Tipp erreichbar.</span>
                   </div>
                 </li>
                 <li>
                   <span class="about-help-mini-icon badge-lilac" aria-hidden="true"><svg width="15" height="15" data-icon="ui-settings"></svg></span>
                   <div class="about-help-item-copy">
                     <strong data-i18n="header.settingsAria">Einstellungen</strong>
-                    <span data-i18n="about.helpTopSettings">Sprache (10&nbsp;Sprachen), Farbschema &amp; Hell/Dunkel, Entdecker-Modus für Kinder und Einsteiger, Tempo-Anzeige und MIDI-Keyboard.</span>
+                    <span data-i18n="about.helpTopSettings">Lautstärke &amp; Instrumenten-Mix, Sprache (10&nbsp;Sprachen), Farbschema &amp; Hell/Dunkel, Entdecker-Modus für Kinder und Einsteiger, Tempo-Anzeige und MIDI-Keyboard.</span>
                   </div>
                 </li>
               </ul>
@@ -4610,7 +4979,7 @@
                 <span class="about-help-step badge-peach" aria-hidden="true">5</span>
                 <h3 class="about-help-card-title" data-i18n="about.helpLocalTitle">Privat, offline &amp; Profil sichern</h3>
               </div>
-              <p class="about-help-text" data-i18n="about.helpLocalDesc">Lauscher braucht weder Anmeldung noch Internet – alle Daten bleiben auf deinem Gerät. Im Konto kannst du dein Profil jederzeit als Datei sichern und auf einem anderen Gerät wieder laden.</p>
+              <p class="about-help-text" data-i18n="about.helpLocalDesc">Lauscher braucht keine Anmeldung und funktioniert nach dem ersten Laden auch offline. Dein Profil und deine Ergebnisse liegen auf deinem Gerät und werden nicht an den Entwickler geschickt. Im Konto kannst du dein Profil jederzeit als Datei sichern und auf einem anderen Gerät wieder laden.</p>
             </article>
 
             <div class="about-help-note">
@@ -4638,9 +5007,12 @@
     </svg>
   </div>
 
-  <!-- Instrument-Samples (~12 MB) blockieren den Start nicht: audio.js lädt sie sofort im Hintergrund nach
-       (startSamplePackBundleLoading). Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src;
-       das Mobile-Bundle bettet sie normal ein. -->
+  <!-- Maskottchen-Kleinposen (~858 KB) erst am Body-Ende laden, damit das HTML-Parsing und der Startbildschirm
+       (samples/mascot-splash-bundle.js) sofort frei laufen; vor DOMContentLoaded steht alles für die Startseite bereit. -->
+  <script src="samples/mascot-bundle.js"></script>
+  <!-- Instrument-Samples (~12 MB) blockieren den Start nicht: audio.js lädt Welle 1 erst nach dem ersten Paint
+       und inaktive Stems auf iOS/Low-RAM nur noch bei Bedarf. Build-, Sync-, SW- und Prüfskripte finden sie über
+       data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
   <script type="text/plain" data-lazy-sample="piano" data-lazy-src="samples/piano-bundle.js"></script>
   <script type="text/plain" data-lazy-sample="percussion" data-lazy-src="samples/percussion-bundle.js"></script>
   <script type="text/plain" data-lazy-sample="guitar" data-lazy-src="samples/guitar-bundle.js"></script>
@@ -4659,32 +5031,43 @@
   <script type="text/plain" data-lazy-i18n="fr" data-lazy-src="i18n/dist/lang-fr.js"></script>
   <script type="text/plain" data-lazy-i18n="es" data-lazy-src="i18n/dist/lang-es.js"></script>
   <script type="text/plain" data-lazy-i18n="it" data-lazy-src="i18n/dist/lang-it.js"></script>
+  <script type="text/plain" data-lazy-i18n="nl" data-lazy-src="i18n/dist/lang-nl.js"></script>
+  <script type="text/plain" data-lazy-i18n="no" data-lazy-src="i18n/dist/lang-no.js"></script>
   <script type="text/plain" data-lazy-i18n="pl" data-lazy-src="i18n/dist/lang-pl.js"></script>
   <script type="text/plain" data-lazy-i18n="tr" data-lazy-src="i18n/dist/lang-tr.js"></script>
   <script type="text/plain" data-lazy-i18n="uk" data-lazy-src="i18n/dist/lang-uk.js"></script>
   <script type="text/plain" data-lazy-i18n="ur" data-lazy-src="i18n/dist/lang-ur.js"></script>
   <script type="text/plain" data-lazy-i18n="ar" data-lazy-src="i18n/dist/lang-ar.js"></script>
+  <script type="text/plain" data-lazy-i18n="sv" data-lazy-src="i18n/dist/lang-sv.js"></script>
+  <script type="text/plain" data-lazy-i18n="el" data-lazy-src="i18n/dist/lang-el.js"></script>
   <script src="knowledge.js"></script>
-  <script src="knowledge/dist/knowledge-de.js"></script>
-  <script src="knowledge/dist/knowledge-en.js"></script>
-  <!-- Wissens-Sprachen außer DE/EN werden nur bei Bedarf geladen (ensureKnowledgeLanguageLoaded in knowledge.js).
-       Build-, Sync-, SW- und Prüfskripte finden die Dateien trotzdem über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
+  <!-- Alle Wissens-Sprachen (inkl. DE/EN) laden erst nach dem Start im Hintergrund bzw. beim Öffnen von
+       Wissen/Hilfe (ensureKnowledgeLanguageLoaded in knowledge.js). So lädt ein DE-Nutzer kein EN-Wissen und der
+       Kaltstart bleibt schlank. Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src; das Mobile-Bundle bettet sie ein. -->
+  <script type="text/plain" data-lazy-lang="de" data-lazy-src="knowledge/dist/knowledge-de.js"></script>
+  <script type="text/plain" data-lazy-lang="en" data-lazy-src="knowledge/dist/knowledge-en.js"></script>
   <script type="text/plain" data-lazy-lang="fr" data-lazy-src="knowledge/dist/knowledge-fr.js"></script>
   <script type="text/plain" data-lazy-lang="es" data-lazy-src="knowledge/dist/knowledge-es.js"></script>
   <script type="text/plain" data-lazy-lang="it" data-lazy-src="knowledge/dist/knowledge-it.js"></script>
+  <script type="text/plain" data-lazy-lang="nl" data-lazy-src="knowledge/dist/knowledge-nl.js"></script>
+  <script type="text/plain" data-lazy-lang="no" data-lazy-src="knowledge/dist/knowledge-no.js"></script>
   <script type="text/plain" data-lazy-lang="pl" data-lazy-src="knowledge/dist/knowledge-pl.js"></script>
   <script type="text/plain" data-lazy-lang="tr" data-lazy-src="knowledge/dist/knowledge-tr.js"></script>
   <script type="text/plain" data-lazy-lang="uk" data-lazy-src="knowledge/dist/knowledge-uk.js"></script>
   <script type="text/plain" data-lazy-lang="ur" data-lazy-src="knowledge/dist/knowledge-ur.js"></script>
   <script type="text/plain" data-lazy-lang="ar" data-lazy-src="knowledge/dist/knowledge-ar.js"></script>
+  <script type="text/plain" data-lazy-lang="sv" data-lazy-src="knowledge/dist/knowledge-sv.js"></script>
+  <script type="text/plain" data-lazy-lang="el" data-lazy-src="knowledge/dist/knowledge-el.js"></script>
   <script src="version.js"></script>
-  <script src="legal.js"></script>
+  <!-- Rechtstexte (~107 KB) erst beim Öffnen von „Über Lauscher“ / Rechtliches nachladen (ensureLegalScriptLoaded) -->
+  <script type="text/plain" data-lazy-module="legal" data-lazy-src="legal.js"></script>
   <script src="js/music-utils.js"></script>
   <script src="js/themes-mascot.js"></script>
   <script src="js/hearing-comparison-plan.js"></script>
   <script src="js/hearing-comparison-storage.js"></script>
   <script src="js/catalogs.js"></script>
   <script src="js/achievements.js"></script>
+  <script src="js/practice-stats.js"></script>
   <script src="js/tuner-dsp.js"></script>
   <script src="js/state.js"></script>
   <script src="js/notation.js"></script>
@@ -4706,6 +5089,7 @@
   <script src="js/notation-entry.js"></script>
   <script src="js/notation-chord-entry.js"></script>
   <script src="js/exercises.js"></script>
+  <script src="js/glass-controls.js"></script>
   <script src="js/exercise-stage.js"></script>
   <script src="js/exercise-notation.js"></script>
   <script src="js/playback.js"></script>
@@ -4727,6 +5111,14 @@
   <script src="js/jazz-phrases.js"></script>
   <script src="js/notation-two-voice.js"></script>
   <script src="js/cadence-dictation.js"></script>
+  <script src="js/tab-read.js"></script>
+  <script src="js/tab-phrases.js"></script>
+  <script src="js/tab-ear.js"></script>
+  <script src="js/tab-symbols.js"></script>
+  <script src="js/tab-chords.js"></script>
+  <script src="js/tab-input.js"></script>
+  <script src="js/tab-place.js"></script>
+  <script src="js/tab-dictation.js"></script>
   <script src="js/tutorial.js"></script>
   <script src="js/profile.js"></script>
   <script src="app.js"></script>
@@ -4744,6 +5136,7 @@
   <script src="js/midi-play.js"></script>
   <script src="js/haptics.js"></script>
   <script src="js/freeplay.js"></script>
+  <script src="js/tablature.js"></script>
   <script src="js/fretboard.js"></script>
   <script src="js/nashville.js"></script>
   <script src="js/capo.js"></script>
@@ -4751,6 +5144,7 @@
   <script src="js/intonation.js"></script>
   <script src="js/transpose.js"></script>
   <script src="js/piano-guide.js"></script>
+  <script src="js/piano-comping.js"></script>
   <script src="js/onboarding.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/hearing-comparison.js"></script>
@@ -4769,6 +5163,7 @@
   <script src="js/reminders.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/explorer.js"></script>
+  <script src="js/settings-share.js"></script>
   <script src="js/knowledge-bridge.js"></script>
 
 </body>

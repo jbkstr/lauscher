@@ -11,23 +11,31 @@ registerArticle({
     "fr": "Magnétisme musical : Note sensible & Triton",
     "es": "Magnetismo musical: nota sensible y tritono",
     "it": "Magnetismo musicale: sensibile e tritono",
+    "nl": "Magnetisme in het oor: leidtoon & tritonus",
+    "no": "Magnetisme i øret: Ledetone og tritonus",
     "pl": "Muzyczny magnetyzm: dźwięk prowadzący i tryton",
     "tr": "Müzikal mıknatıs: yeden ses ve triton",
     "uk": "Музичний магнетизм: ввідний тон і тритон",
     "ur": "موسیقی کی کشش: لیڈنگ ٹون اور ٹرائی ٹون",
-    "ar": "المغناطيسية الموسيقية: النغمة الحساسة والترايتون"
+    "ar": "المغناطيسية الموسيقية: النغمة الحساسة والترايتون",
+    sv: "Magnetism i örat: ledton & tritonus",
+    el: "Μουσικός μαγνητισμός: προσαγωγέας και τρίτονο"
   }),
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
-    "en": "How two half steps make your brain crave resolution",
-    "fr": "Comment deux demi-tons donnent à votre cerveau envie de se résoudre",
+    "en": "How two semitones make your brain crave resolution",
+    "fr": "Comment deux demi-tons donnent à ton cerveau envie de se résoudre",
     "es": "Cómo dos semitonos hacen que tu cerebro quiera resolver",
     "it": "Come due semitoni fanno venire al cervello la voglia di risolvere",
+    "nl": "Hoe twee halve tonen je brein laten verlangen naar oplossing",
+    "no": "Hvordan to halvtoner får hjernen vår til å lengte etter oppløsning",
     "pl": "Jak dwa kroki półtonowe zmuszają mózg do wyczekiwania rozwiązania",
     "tr": "İki yarım tonun beynimizde nasıl güçlü bir çözülme isteği yarattığı",
     "uk": "Як два кроки на півтон змушують мозок жадати розв’язання",
     "ur": "کیسے دو باریک آدھے قدم دماغ کو گھر لوٹنے کی تڑپ دیتے ہیں",
-    "ar": "كيف يجعل نصفا نغمة دماغك يتوق بشدة إلى الحلّ"
+    "ar": "كيف يجعل نصفا نغمة دماغك يتوق بشدة إلى الحلّ",
+    sv: "Så får två halvtoner hjärnan att längta efter upplösning",
+    el: "Πώς δύο ημιτόνια κάνουν το μυαλό σου να λαχταρά τη λύση"
   }),
   tag: text({
     "de": "Spannung & Auflösung",
@@ -35,11 +43,15 @@ registerArticle({
     "fr": "Tension & Détente",
     "es": "Tensión & distensión",
     "it": "Tensione & distensione",
+    "nl": "Spanning & oplossing",
+    "no": "Spenning og oppløsning",
     "pl": "Napięcie i rozwiązanie",
     "tr": "Gerilim & çözülme",
     "uk": "Напруга й розв’язання",
     "ur": "تناؤ اور حل",
-    "ar": "التوتر والانفراج"
+    "ar": "التوتر والانفراج",
+    sv: "Spänning & upplösning",
+    el: "Ένταση και λύση"
   }),
   render: articleBody(html({
     de: `
@@ -79,7 +91,7 @@ registerArticle({
         <span class="k-card-tag tag-sage">Harmonic Gravity</span>
         <h2>Why Does Music Pull Us Home Like Gravity?</h2>
         <p class="article-lead">
-          When we listen to tonal music, we don’t hear pitches as isolated dots — we feel magnetic forces between them. Two tiny half-step mechanisms do most of the heavy lifting.
+          When we listen to tonal music, we don’t hear pitches as isolated dots — we feel magnetic forces between them. Two tiny semitone mechanisms do most of the heavy lifting.
         </p>
 
         <h3>1. The Leading Tone (7 → 1)</h3>
@@ -96,8 +108,8 @@ registerArticle({
           Add the minor 7th (<strong>F</strong>) to the Dominant chord (G Major) to form <strong>G7</strong>, and suddenly two notes clash across a <strong>tritone</strong>:
         </p>
         <ul class="article-steps-list">
-          <li><strong>B</strong> (7th degree) wants to pull up a half step to <strong>C</strong>.</li>
-          <li><strong>F</strong> (4th degree) wants to melt down a half step to <strong>E</strong>.</li>
+          <li><strong>B</strong> (7th degree) wants to pull up a semitone to <strong>C</strong>.</li>
+          <li><strong>F</strong> (4th degree) wants to melt down a semitone to <strong>E</strong>.</li>
         </ul>
         <div class="article-highlight-box">
           <h4>Hear both guide tones collapse inward:</h4>
@@ -116,7 +128,7 @@ registerArticle({
 
         <h3>1. La note sensible (7 → 1)</h3>
         <p>
-          Dans une gamme majeure, un seul demi-ton sépare le 7e degré (<strong>Si</strong> en Do majeur) de la Tonique aiguë (<strong>Do</strong>). Jouez la gamme de Do jusqu’au Si et arrêtez-vous là : votre oreille réclame littéralement la note finale :
+          Dans une gamme majeure, un seul demi-ton sépare le 7e degré (<strong>Si</strong> en Do majeur) de la Tonique aiguë (<strong>Do</strong>). Joue la gamme de Do jusqu’au Si et arrête-toi là : ton oreille réclame littéralement la note finale :
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-custom="scale-unresolved">▶ Gamme arrêtée sur Si (Irrésolu !)</button>
@@ -125,7 +137,7 @@ registerArticle({
 
         <h3>2. Le pincement du triton (V7 → I)</h3>
         <p>
-          Ajoutez la septième mineure (<strong>Fa</strong>) à l’accord de Dominante (Sol majeur) pour obtenir <strong>Sol7</strong> : soudain deux notes s’affrontent à distance de <strong>triton</strong> :
+          Ajoute la septième mineure (<strong>Fa</strong>) à l’accord de Dominante (Sol majeur) pour obtenir <strong>Sol7</strong> : soudain deux notes s’affrontent à distance de <strong>triton</strong> :
         </p>
         <ul class="article-steps-list">
           <li><strong>Si</strong> (7e degré) veut monter d’un demi-ton vers <strong>Do</strong>.</li>
@@ -199,6 +211,70 @@ registerArticle({
           <h4>Ascolta come le due note guida convergono verso l’interno:</h4>
           <p>Prima Fa e Si vibrano insieme in una tensione viva, poi si richiudono su Mi e Do (distensione pura):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ Risoluzione del tritono (Fa+Si → Mi+Do)</button>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonische zwaartekracht</span>
+        <h2>Waarom trekt muziek ons aan als een magneet?</h2>
+        <p class="article-lead">
+          Wanneer we naar muziek luisteren, horen we tonen niet los van elkaar, maar voelen we krachten tussen hen – bijna als zwaartekracht of magnetisme. Twee kleine halve-toonmechanismen zijn daar vooral verantwoordelijk voor.
+        </p>
+
+        <h3>1. De leidtoon (7 → 1)</h3>
+        <p>
+          In een majeurtoonladder zit er tussen de 7e trap (in C majeur de <strong>B</strong>) en de bovenste grondtoon (<strong>C</strong>) maar één halve toonafstand. Speel je een toonladder van C tot B en stop je plotseling, dan vraagt je oor bijna dwingend om die laatste noot:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Toonladder tot B (onopgelost!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Oplossing B → C beluisteren</button>
+        </div>
+
+        <h3>2. Het inklappen van de tritonus (V7 → I)</h3>
+        <p>
+          Voeg de kleine septiem (de <strong>F</strong>) toe aan het dominantakkoord (G majeur) om <strong>G7</strong> te maken, en ineens schuren twee tonen tegen elkaar op een afstand van een <strong>tritonus</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li>De <strong>B</strong> (7e trap) wil een halve toon omhoog naar de <strong>C</strong>.</li>
+          <li>De <strong>F</strong> (4e trap) wil een halve toon omlaag naar de <strong>E</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Luister hoe beide tonen naar binnen toe inklappen:</h4>
+          <p>Eerst klinken F en B samen (spanning), daarna vallen ze naar binnen op E en C (pure ontspanning):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Tritonus-inklapping (F+B → E+C) beluisteren</button>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonisk tyngdekraft</span>
+        <h2>Hvorfor trekker musikk oss mot seg som en magnet?</h2>
+        <p class="article-lead">
+          Når vi lytter til tonal musikk, oppfatter vi ikke toner isolert, men kjenner krefter mellom dem – nesten som tyngdekraft eller magnetisme. To fenomener står for det meste av denne kraften.
+        </p>
+
+        <h3>1. Ledetonen (7 → 1)</h3>
+        <p>
+          I en durskala ligger det bare ett eneste halvtonetrinn mellom den 7. tonen (i C-dur er det <strong>H</strong>) og den øvre grunntonen (<strong>C</strong>). Spiller du en skala fra C opp til H og stopper brått, protesterer øret nærmest av seg selv:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala til H (uoppløst!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Hør oppløsning H → C</button>
+        </div>
+
+        <h3>2. Tritonuskollapsen (V7 → I)</h3>
+        <p>
+          Enda sterkere blir dragningen når vi legger til den lille septimen (<strong>F</strong>) på dominanten (G-dur). Nå møtes to tangenter i akkorden <strong>G7</strong> som gnisser mot hverandre i avstanden til en <strong>tritonus</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>H</strong> (7. trinn) vil en halvtone opp til <strong>C</strong>.</li>
+          <li><strong>F</strong> (4. trinn) vil en halvtone ned til <strong>E</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Hør begge tonene isolert idet de faller innover:</h4>
+          <p>Først klinger F og H sammen (skarp spenning), deretter faller de innover mot E og C (ren forløsning):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Hør tritonuskollaps (F+H → E+C)</button>
         </div>
       </div>
     `,
@@ -317,7 +393,7 @@ registerArticle({
 
         <h3>2. ٹرائی ٹون کا ملاپ (V7 → I)</h3>
         <p>
-          ڈومیننٹ کارڈ (G میجر) میں مائنر سیونتھ (<strong>F</strong>) شامل کر کے <strong>G7</strong> بنائیں تو دو نوٹ آپس میں <strong>ٹرائی ٹون</strong> پر ٹکراتے ہیں:
+          ڈومیننٹ کورڈ (G میجر) میں مائنر سیونتھ (<strong>F</strong>) شامل کر کے <strong>G7</strong> بنائیں تو دو نوٹ آپس میں <strong>ٹرائی ٹون</strong> پر ٹکراتے ہیں:
         </p>
         <ul class="article-steps-list">
           <li><strong>B</strong> (ساتواں درجہ) آدھا قدم اوپر <strong>C</strong> کی طرف کھنچنا چاہتا ہے۔</li>
@@ -359,6 +435,70 @@ registerArticle({
           <h4>استمع للنغمتين الدليليتين وهما تنطبقان للداخل:</h4>
           <p>أولاً ترنّ F و B معاً في توتر حاد، ثم تنضغطان للداخل نحو E و C (انفراج نقي):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ استمع لانطباق الترايتون (F+B → E+C)</button>
+        </div>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonisk tyngdkraft</span>
+        <h2>Varför drar musiken i oss som en magnet?</h2>
+        <p class="article-lead">
+          När vi hör musik uppfattar vi inte tonerna var för sig, utan vi känner krafter mellan dem, nästan som tyngdkraft eller magnetism. Två fenomen är de viktigaste orsakerna.
+        </p>
+
+        <h3>1. Ledtonen (7 → 1)</h3>
+        <p>
+          I en durskala är det bara en enda halvton mellan den sjunde tonen (i C-dur <strong>B</strong>) och den höga grundtonen (<strong>C</strong>). Spelar du en skala från C till B och plötsligt stannar gör örat rent av uppror:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala till B (oupplöst!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Lyssna på upplösningen B → C</button>
+        </div>
+
+        <h3>2. Tritonusens kollaps (V7 → I)</h3>
+        <p>
+          Draget blir ännu starkare när vi lägger till den lilla septiman (<strong>F</strong>) till dominanten (G-dur). Nu möts i ackordet <strong>G7</strong> två toner som skaver mot varandra på <strong>tritonusavstånd</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>B</strong> (7:e steget) vill en halvton uppåt till <strong>C</strong>.</li>
+          <li><strong>F</strong> (4:e steget) vill en halvton nedåt till <strong>E</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Hör de två tonerna för sig när de faller inåt:</h4>
+          <p>Först klingar F och B tillsammans (spänning), sedan faller de inåt till E och C (förlösning):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Lyssna på tritonusens kollaps (F+B → E+C)</button>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Αρμονική βαρύτητα</span>
+        <h2>Γιατί η μουσική μάς τραβά στο σπίτι σαν βαρύτητα;</h2>
+        <p class="article-lead">
+          Όταν ακούμε τονική μουσική, δεν ακούμε τις νότες σαν απομονωμένες κουκκίδες. Νιώθουμε μαγνητικές δυνάμεις ανάμεσά τους. Τη μεγαλύτερη δουλειά την κάνουν δύο μικροί μηχανισμοί με ημιτόνια.
+        </p>
+
+        <h3>1. Ο προσαγωγέας (7 → 1)</h3>
+        <p>
+          Στη μείζονα κλίμακα μόλις ένα ημιτόνιο χωρίζει την 7η βαθμίδα (τη <strong>σι</strong> στη Ντο μείζονα) από την πάνω τονική (<strong>ντο</strong>). Αν παίξεις μια κλίμακα από ντο ως σι και σταματήσεις εκεί, το αυτί σου σχεδόν απαιτεί την τελευταία νότα:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Κλίμακα που σταματά στη σι (άλυτη!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Άκου τη λύση σι → ντο</button>
+        </div>
+
+        <h3>2. Το τρίτονο που κλείνει (V7 → I)</h3>
+        <p>
+          Πρόσθεσε στη συγχορδία της δεσπόζουσας (G) τη μικρή εβδόμη (<strong>φα</strong>) και γίνεται <strong>G7</strong>. Ξαφνικά δύο νότες συγκρούονται σε απόσταση <strong>τριτόνου</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li>Η <strong>σι</strong> (7η βαθμίδα) θέλει να ανέβει ένα ημιτόνιο, στη <strong>ντο</strong>.</li>
+          <li>Η <strong>φα</strong> (4η βαθμίδα) θέλει να λιώσει ένα ημιτόνιο πιο κάτω, στη <strong>μι</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Άκου και τις δύο νότες-οδηγούς να κλείνουν προς τα μέσα:</h4>
+          <p>Πρώτα ηχούν μαζί φα και σι με έντονη τριβή και μετά κλείνουν στο μι και στο ντο (καθαρή λύση):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Άκου το τρίτονο που κλείνει (φα+σι → μι+ντο)</button>
         </div>
       </div>
     `

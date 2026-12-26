@@ -55,6 +55,8 @@
       --status-ok-text: var(--hc-ink) !important;
       --status-warn-text: var(--hc-ink) !important;
       --status-err-text: var(--hc-ink) !important;
+      --piano-white-active-bg: var(--hc-paper) !important;
+      --piano-white-active-ink: var(--hc-ink) !important;
       --piano-black-bg-top: var(--hc-paper) !important;
       --piano-black-bg-bottom: var(--hc-paper) !important;
       --piano-black-border: var(--hc-ink) !important;
@@ -68,9 +70,14 @@
       --lilac: var(--hc-accent) !important;
       --lilac-strong: var(--hc-accent) !important;
       --status-ok: var(--hc-accent) !important;
-      --piano-white-active-bg: var(--hc-accent) !important;
-      --piano-white-active-ink: var(--hc-on-accent) !important;
       --on-strong-accent: var(--hc-on-accent) !important;
+    }
+
+    /* Hilfslinie nach einem Fehler: kräftiger als die übrigen Notenlinien */
+    .notation-marked-line {
+      stroke: var(--hc-accent) !important;
+      stroke-width: 3.5 !important;
+      opacity: 1 !important;
     }
 
     /* Takte, Stimmen und Akkordspalten im Notenbild: aktiv = kräftiger Rand, falsch = gestrichelt, unvollständig = gepunktet */
@@ -99,6 +106,33 @@
       opacity: 1 !important;
       fill: none !important;
     }
+    /* Kleine Klaviatur: gefüllt sind nur Grundton und Ziel, auf den Tasten dazwischen steht der Punkt */
+    .ikb-black.is-step {
+      fill: var(--hc-paper) !important;
+    }
+    /* Klavierbegleitung im Artikel: gegriffene Tasten dick umrandet, klingende Tasten und Schläge gefüllt */
+    .comping-key:is(.is-right, .is-left):not(.is-extra) rect {
+      fill: var(--hc-paper) !important;
+      stroke-width: 2.5 !important;
+    }
+    .comping-key:is(.is-right, .is-left):not(.is-extra) text {
+      fill: var(--hc-ink) !important;
+    }
+    .comping-key.is-playing:is(.is-right, .is-left) rect {
+      fill: var(--hc-accent) !important;
+    }
+    .comping-key.is-playing:is(.is-right, .is-left) text {
+      fill: var(--hc-on-accent) !important;
+    }
+    .comping-hit.is-playing {
+      forced-color-adjust: none !important;
+      background: var(--hc-accent) !important;
+    }
+
+    /* Vollbild mit Verlauf als Grund: Ohne eigene Fläche schiene die Startseite durch */
+    .welcome-onboarding {
+      background: Canvas !important;
+    }
 
     /* --- 2. Ränder & Anzeigen --- */
     :is(button, summary, select, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"]):not(svg *, :focus-visible,
@@ -114,8 +148,44 @@
       outline-offset: 3px !important;
     }
 
+    /* Glas-Kapsel unten: deckend mit Umriss */
+    #bottomNav::before, #bottomNav::after {
+      content: none !important;
+    }
+    #appBottomBar > :is(#bottomNav, .dock-bar) {
+      background: var(--hc-paper) !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      outline: 2px solid var(--hc-ink) !important;
+      outline-offset: 0 !important;
+    }
+
+    :is(.knowledge-search-input, .nts-search-input):not(:focus) {
+      outline: 1px solid var(--hc-ink) !important;
+      outline-offset: -1px !important;
+    }
+
+    /* Regler: Spur als Umriss, Knopf gefüllt */
+    input[type="range"]::-webkit-slider-runnable-track {
+      background: var(--hc-paper) !important;
+      outline: 1px solid var(--hc-ink) !important;
+    }
+    input[type="range"]::-moz-range-track {
+      background: var(--hc-paper) !important;
+      outline: 1px solid var(--hc-ink) !important;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      forced-color-adjust: none !important;
+      background: var(--hc-accent) !important;
+    }
+    input[type="range"]::-moz-range-thumb {
+      forced-color-adjust: none !important;
+      background: var(--hc-accent) !important;
+    }
+
     /* Fenster, die sich sonst nur per Schatten vom Untergrund abheben */
-    :is(.module-inline-popover, .ex-tutorial-card):not(:focus-visible) {
+    .ex-tutorial-card,
+    .module-inline-popover:not(:focus-visible) {
       outline: 2px solid CanvasText !important;
       outline-offset: -1px !important;
     }
@@ -182,7 +252,7 @@
     }
 
     /* --- 3. Zustände --- */
-    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
+    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot, .aural-slot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
       [aria-current]:not([aria-current="false"]), .active, .is-active, .is-selected, .is-on, .is-current, .is-playing, .is-pressed, .is-hit,
       .btn-active, .btn-correct, .key-correct, .key-exam-recorded, .exam-choice-recorded, .bar-active, .is-correct, .is-ok, .is-done, .is-recorded,
       .rhythm-tap-exact) {
@@ -197,17 +267,81 @@
       box-shadow: none !important;
       text-shadow: none !important;
     }
-    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
+    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot, .aural-slot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
       [aria-current]:not([aria-current="false"]), .active, .is-active, .is-selected, .is-on, .is-current, .is-playing, .is-pressed, .is-hit,
       .btn-active, .btn-correct, .key-correct, .key-exam-recorded, .exam-choice-recorded, .bar-active, .is-correct, .is-ok, .is-done, .is-recorded,
       .rhythm-tap-exact) :not(svg, svg *, .tonic-dot, .listen-only-dot, .meter-dot, .cd-dot, .midi-dot, .practice-cal-exam-dot, .ss-cast-dot, .category-details-mini-switch, .theme-swatches,
       .theme-swatches *),
-    :is(button, .bar-card):not(svg *):is(.btn-correct, .key-correct, .is-correct, .is-ok)::after {
+    :is(button, .bar-card):not(svg *):is(.btn-correct, .key-correct, .is-correct, .is-ok, .welcome-choice-card.active)::after {
       background: transparent !important;
       color: inherit !important;
       border-color: currentColor !important;
       box-shadow: none !important;
       text-shadow: none !important;
+    }
+
+    /* Griffbrett zum Antippen: Nur der Punkt ist gefüllt, das Feld bleibt frei, sonst verschwänden Saite und Bundstäbe */
+    #viewExercise .tab-input button.tab-input-cell {
+      border: 0 !important;
+      border-right: 2px solid CanvasText !important;
+      background: transparent !important;
+      color: CanvasText !important;
+    }
+    #viewExercise .tab-input button.tab-input-cell.is-open {
+      border-right-width: 5px !important;
+    }
+    /* Ein Rahmen um jedes Feld sähe aus wie weitere Saiten, deshalb nur am Feld mit Fokus */
+    #viewExercise .tab-input button.tab-input-cell {
+      outline: 0 !important;
+    }
+    #viewExercise .tab-input button.tab-input-cell:focus-visible {
+      outline: 3px solid Highlight !important;
+      outline-offset: -3px !important;
+    }
+    #viewExercise .tab-input .tab-input-dot {
+      forced-color-adjust: none !important;
+      border: 2px solid CanvasText !important;
+      background: Canvas !important;
+      color: CanvasText !important;
+    }
+    #viewExercise .tab-input .tab-input-dot small {
+      background: transparent !important;
+      color: inherit !important;
+    }
+    #viewExercise .tab-input .tab-input-dot:is(.is-set, .is-ok, .is-show) {
+      border-color: Highlight !important;
+      /* Highlight ist je nach System durchscheinend, die Saite darunter nicht zeigen */
+      background: linear-gradient(Highlight, Highlight), Canvas !important;
+      color: HighlightText !important;
+    }
+    #viewExercise .tab-input .tab-input-dot.is-err {
+      border-style: dashed !important;
+    }
+    #viewExercise .tab-input .tab-input-dot.is-mute {
+      border-color: Canvas !important;
+    }
+    /* Tab-Diktat: Rahmen statt Füllung, sonst verschwänden Linien und Zahlen darüber */
+    #viewExercise .tab-dict-sheet button.tab-dict-slot {
+      forced-color-adjust: none !important;
+      border: 0 !important;
+      outline: 0 !important;
+      background: transparent !important;
+    }
+    #viewExercise .tab-dict-sheet button.tab-dict-slot.is-current {
+      outline: 3px solid Highlight !important;
+      outline-offset: -3px !important;
+    }
+    #viewExercise .tab-dict-sheet button.tab-dict-slot.is-playing {
+      outline: 3px dotted CanvasText !important;
+      outline-offset: -3px !important;
+    }
+    #viewExercise .tab-dict-sheet button.tab-dict-slot:focus-visible {
+      outline: 4px double CanvasText !important;
+      outline-offset: 0 !important;
+    }
+    .tab-input-cell.has-inlay::before {
+      forced-color-adjust: none !important;
+      background: GrayText !important;
     }
 
     :is(.btn-wrong, .key-wrong, .is-wrong, .is-invalid, .is-error, .rhythm-tap-missed, [aria-invalid="true"]):not(svg *):not(:focus-visible) {
@@ -224,7 +358,7 @@
       outline: 3px solid Highlight !important;
     }
     /* auf gefüllten Knöpfen hebt sich Highlight nicht ab */
-    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
+    :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot, .aural-slot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
       [aria-current]:not([aria-current="false"]), .active, .is-active, .is-selected, .is-on, .is-current, .is-playing, .is-pressed, .is-hit,
       .btn-active, .btn-correct, .key-correct, .key-exam-recorded, .exam-choice-recorded, .bar-active, .is-correct, .is-ok, .is-done, .is-recorded,
       .rhythm-tap-exact):focus-visible {

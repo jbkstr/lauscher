@@ -211,11 +211,10 @@
 }
 
 /* Temporäre Einstellungs-Popovers im Übungsmodul schweben als Overlay unter dem Kopf,
-   damit Öffnen und Schließen weder die Modulhöhe noch das Fit-Layout (Notensystem/Kacheln) verschieben */
-#exerciseModuleCard {
-  z-index: 20;
-}
-
+   damit Öffnen und Schließen weder die Modulhöhe noch das Fit-Layout (Notensystem/Kacheln) verschieben.
+   #exerciseModuleCard selbst bekommt bewusst keinen eigenen z-index (kein Stacking Context), damit der
+   Bühnen-Sticker (.stage-wrapper, z-index: 2) immer über dem Aufgabenmodul liegt und nicht abgeschnitten
+   wird, während Popovers (z-index: 35) und Hinweis-Blasen (.modes-root-hint-bubble, z-index: 30) darüber bleiben. */
 #exerciseModuleCard > .module-inline-popover {
   position: absolute;
   top: 3.2rem;
@@ -242,7 +241,7 @@
 .module-inline-popover input[type="range"] {
   flex: 1;
   min-width: 110px;
-  accent-color: var(--pop-accent);
+  --range-accent: var(--pop-accent);
   cursor: pointer;
 }
 
@@ -1539,6 +1538,25 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 100%;
+}
+
+/* Kadenzen: Namen wie „Doppeldominante“ und „Leitton im Bass“ stehen in schmalen Kacheln zweizeilig statt mit „…“ */
+.degrees-grid.grid-cadence .degree-label {
+  white-space: normal;
+  text-overflow: clip;
+  text-align: center;
+  line-height: 1.1;
+  font-size: 0.75rem;
+}
+
+/* Eng gesetzt passen auch zwei Zeilen in die Kacheln der Stufen mit 50 und 44 px. Sonst rutscht 568×320 in die Notstufe mit 31 px */
+#viewExercise:is(.fit-2, .fit-3):not(.fit-4) .degrees-grid.grid-cadence .degree-btn {
+  padding-block: 3px;
+}
+
+#viewExercise:is(.fit-2, .fit-3):not(.fit-4) .degrees-grid.grid-cadence :is(.degree-roman, .degree-label) {
+  margin-top: 0;
+  line-height: 1;
 }
 
 .degree-step {
