@@ -6,7 +6,7 @@
  * öffentlichen Seiten imprint.html, privacy.html, terms.html und licenses.html.
  *
  * Vom Betreiber freigegeben, ohne anwaltliche Prüfung: Impressum und Datenschutz am 23.12.2026,
- * Nutzungsbedingungen am 24.12.2026. Offen und bei Änderungen zu beachten:
+ * Nutzungsbedingungen am 26.12.2026. Offen und bei Änderungen zu beachten:
  *  - Bei Änderungen das Datum („Stand“) anpassen.
  *  - Ko-fi erst wieder beschreiben (DE + EN), wenn ABOUT_SUPPORT_ENABLED (js/navigation.js) an ist.
  *  - Nutzungsbedingungen: Die Haftung (§§ 521, 523, 524 BGB) passt nur, solange Lauscher nichts kostet und
@@ -506,7 +506,7 @@ const LAUSCHER_LEGAL_DOCS = {
   terms: {
     de: {
       title: "Nutzungsbedingungen",
-      updated: "Stand: 24.12.2026",
+      updated: "Stand: 26.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
 <p>Hier steht, wie du die App <strong>Lauscher</strong> nutzen darfst und was du von ihr erwarten kannst. Diese Nutzungsbedingungen gelten für die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (auch als Einzeldatei „lauscher-mobile.html“), die Android-App und, sobald verfügbar, die iOS-App.</p>
@@ -541,7 +541,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <ul>
   <li>die App oder Teile davon verkaufen, vermieten oder als eigenes oder kommerzielles Produkt anbieten;</li>
   <li>Urheber-, Namens- oder Lizenzhinweise entfernen oder verändern;</li>
-  <li>veränderte Fassungen, zum Beispiel veränderte APK-Dateien, unter dem Namen „Lauscher“ verbreiten.</li>
+  <li>veränderte Fassungen, zum Beispiel veränderte APK-Dateien, verbreiten, auch unter einem anderen Namen.</li>
 </ul>
 <p>Rechte, die dir das Gesetz auch ohne meine Zustimmung gibt, bleiben bestehen (zum Beispiel nach §§ 69d und 69e UrhG). Der Quellcode ist auf GitHub öffentlich einsehbar, steht aber insgesamt nicht unter einer Open-Source-Lizenz. Was du dort mit öffentlichen Repositories tun darfst, etwa sie ansehen und auf GitHub kopieren („Fork“), regeln zusätzlich die Nutzungsbedingungen von GitHub.</p>
 <p>Einige Bestandteile stehen unter freien Lizenzen, zum Beispiel die Schriftarten, die verwendeten Bibliotheken sowie die Klavier- und Gitarrenklänge. Für sie gelten die jeweiligen Lizenzbedingungen. Diese gehen den Nutzungsbedingungen vor. Du findest sie unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
@@ -590,7 +590,7 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Terms of Use",
-      updated: "Last updated: 24 December 2026",
+      updated: "Last updated: 26 December 2026",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
@@ -626,7 +626,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <ul>
   <li>selling or renting out the app or parts of it, or offering them as your own or a commercial product;</li>
   <li>removing or changing copyright, name or license notices;</li>
-  <li>distributing modified versions, such as modified APK files, under the name “Lauscher”.</li>
+  <li>distributing modified versions, such as modified APK files, even under a different name.</li>
 </ul>
 <p>Rights that the law gives you without my consent remain in place (for example under Sections 69d and 69e of the German Copyright Act, UrhG). The source code is publicly visible on GitHub, but as a whole it is not under an open-source license. What you may do there with public repositories, such as viewing and forking them on GitHub, is also governed by GitHub’s terms of service.</p>
 <p>Some components are under free licenses, for example the fonts, the libraries used, and the piano and guitar sounds. Their own license terms apply and take precedence over these terms. You can find them under <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>

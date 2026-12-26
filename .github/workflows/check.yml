@@ -1,0 +1,50 @@
+# Lauscher • Pull Requests vor dem Merge prüfen.
+# Baut und prüft wie pages.yml, veröffentlicht aber nichts. Geprüft wird der Stand, der nach dem
+# Merge auf main läge. Die privaten Klänge sind dafür nicht nötig: Platzhalter reichen, so braucht
+# der Lauf keine Zugangsdaten und funktioniert auch bei Pull Requests aus Forks.
+name: Prüfung
+
+on:
+  # Ohne Pfadfilter: Als Pflicht-Check bliebe ein übersprungener Lauf sonst ewig „ausstehend“.
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Ein neuer Push ersetzt den laufenden Check desselben Pull Requests
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Dieser Name steht in den Regeln für main als Pflicht-Check, beim Umbenennen dort anpassen
+    name: Projekt-Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Quellcode holen
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Platzhalter für die privaten Klänge anlegen
+        run: |
+          for i in bass brass guitar percussion piano strings voice; do
+            echo '"use strict";' > "samples/$i-bundle.js"
+          done
+
+      - name: Pakete bauen
+        run: |
+          python3 scripts/build-i18n.py
+          python3 scripts/build-knowledge.py
+          python3 scripts/build-sw.py
+
+      - name: Projekt-Check mit Logik-Tests
+        run: python3 scripts/check-project.py --no-bundle
+
+      # Laufen auch nach einem Fehler oben, damit ein Lauf gleich alles zeigt
+      - name: Tests der Prüf- und Übersetzungswerkzeuge
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest scripts/tests/test_*.py
