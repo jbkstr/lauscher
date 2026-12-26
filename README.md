@@ -1,8 +1,10 @@
 # Lauscher • Ear Training, Music Theory & Studio Listening
 
-**Lauscher** (*Listen a little closer.*) is an ad-free, tracker-free web app for ear training, music theory, sight-reading, singing and studio listening. It runs entirely in the browser: no backend, no login, no analytics, no third-party requests. The web version only contacts its own address on GitHub Pages to load and update itself. It installs as an offline-capable PWA and also ships as native Android and iOS apps (Capacitor).
+**Lauscher** (*Listen a little closer.*) is an ad-free, tracker-free web app for ear training, music theory, sight-reading, singing and studio listening. It runs entirely in the browser: no backend, no login, no analytics, no third-party requests. The web version only contacts its own address on GitHub Pages to load and update itself. It installs as an offline-capable PWA, and there are native Android and iOS apps built with Capacitor.
 
-Web app: **https://jbkstr.github.io/lauscher/**
+**Web app:** https://jbkstr.github.io/lauscher/ · **Android (APK):** [Releases](https://github.com/jbkstr/lauscher/releases) · **What's new:** [Changelog](CHANGELOG.md)
+
+The source code is public for viewing, but it is not open source. See [License](#license).
 
 ---
 
@@ -18,6 +20,7 @@ Web app: **https://jbkstr.github.io/lauscher/**
 - [Run Locally & Test](#run-locally--test)
 - [Browser Support](#browser-support)
 - [Deployment & Native Apps](#deployment--native-apps)
+- [License](#license)
 
 ---
 
@@ -28,13 +31,13 @@ Web app: **https://jbkstr.github.io/lauscher/**
 Every category has graded levels, listening aids (A/B comparison, root/bass reveal, tonic context, visual interval/chord helpers), interactive **4-stage walkthrough tutorials**, a **Listen-Only Mode** and tempo control (in BPM or descriptive words):
 
 1. **Intervals** – melodic (ascending/descending) and harmonic intervals, root-pad drone training, custom interval pools, the **Intonation Trainer** (just vs. detuned intervals and cent deviations), plus **Sing Intervals** (microphone) and **Play Intervals** (MIDI or on-screen keyboard).
-2. **Chords** – chord quality and inversions from triads to seventh chords and extensions, plus **Play Chords** with bass-note checking for inversions.
-3. **Cadences** – harmonic functions and progressions in major and minor (secondary dominants, tritone substitution, Neapolitan), selectable meter and target bar.
+2. **Chords** – chord quality and inversions from triads to seventh chords and extensions, jazz voicings, plus **Play Chords** with bass-note checking for inversions.
+3. **Cadences** – harmonic functions and progressions in major and minor (secondary dominants, tritone substitution, Neapolitan), selectable meter and target bar, cadence types, modulation, jazz progressions and chord progression dictation.
 4. **Solfège** – all 7 scale degrees (`Do–Ti` / `1–7`) in a harmonic context on an interactive keyboard, plus **Sing Degrees**.
 5. **Scales & Modes** – church modes, harmonic/melodic minor and pentatonics, characteristic colour tones, modal vamps, plus **Play Scales & Modes**.
-6. **Melodies** – from short tetrachords to full dictation of pitch and rhythm, shown on a real staff.
+6. **Melodies** – from short tetrachords to longer phrases, spotting wrong notes, picking out and singing single voices, jazz phrases and **Sing Melodies**.
 7. **Rhythm** – meters, rhythm dictation, tap-back and tap-from-notation (latency-compensated), groove, accents and micro-timing.
-8. **Notation & Sight-Reading** – treble, bass and alto clef, ledger lines, key signatures, chord reading, grand staff and notation symbols, plus reading guitar and bass tablature, matching tabs by ear, learning the playing symbols, recognizing chords, placing notes and chords on a fretboard and writing down phrases you hear as a tab.
+8. **Notation & Sight-Reading** – treble, bass, alto and tenor clef, ledger lines, key signatures, reading and building intervals and chords, grand staff, notation symbols, rhythm, melody and two-voice dictation and sight-singing, plus reading guitar and bass tablature, matching tabs by ear, learning the playing symbols, recognizing chords, placing notes and chords on a fretboard and writing down phrases you hear as a tab.
 9. **Production** – sine frequency recognition, pink-noise EQ boosts with loudness matching and A/B bypass, plus **Soundstage & Stereo Panorama** with multi-instrument band arrangements.
 
 **Category exams** for all 9 categories: 10/20/50 questions, instant or blind feedback, configurable replay limits, partial credit, audio review afterwards, spaced refresh reminders and a local exam history.
@@ -51,6 +54,7 @@ Every category has graded levels, listening aids (A/B comparison, root/bass reve
 - **Practice Insights:** local practice calendar coloured by active practice time, weekly goal tracking, plus **Tricky Spots** and targeted comparison drills for frequently confused items.
 - **Invisible session memory:** items you got wrong come back within the next few exercises (paired with contrasting items) until you answer them right.
 - **Homework Links & Offline QR Codes:** teachers can share exact exercise setups as a URL or an offline-generated QR code — no server required.
+- **Share Settings:** put together app settings such as Explorer Mode, instruments, focus, learning path and learning aids and pass them on by QR code or link. The recipient sees what would change first and can undo it. Names, PINs and practice data are never included.
 - **Explorer Mode:** kid- and beginner-friendly simplified mode with optional parent PIN lock and plain-word tempo labels instead of BPM.
 - **In-app Help & Local Reminders:** beginner-friendly help guide inside *About Lauscher*, plus optional local practice reminders in the native Android/iOS apps.
 
@@ -73,7 +77,7 @@ The **Tools** tab holds standalone utilities:
 
 ## Knowledge Hub
 
-The **Knowledge** tab contains interactive theory modules with playable audio examples — including intervals, chords, cadences, **counterpoint**, **intonation**, sound physics, solfège, rhythm (with an interactive **Rhythm Wheel**), modes, keys, note names & octaves, circle of fifths, notation and guitar and bass tablature — plus an **Instruments** encyclopedia (8 families with pitch-range charts, A/B listening comparisons and multi-instrument ensemble demos) and a notation symbol reference, all in 14 languages. Direct *"Why does this sound like that?"* and *"Train your ear now"* bridges connect theory and exercises.
+The **Knowledge** tab contains interactive theory modules with playable audio examples — including intervals, chords, cadences, **counterpoint**, **intonation**, sound physics, solfège, rhythm (with an interactive **Rhythm Wheel**), piano accompaniment from a chord sheet, modes, keys, note names & octaves, circle of fifths, notation and guitar and bass tablature — plus an **Instruments** encyclopedia (8 families with pitch-range charts, A/B listening comparisons and multi-instrument ensemble demos) and a notation symbol reference, all in 14 languages. Direct *"Why does this sound like that?"* and *"Train your ear now"* bridges connect theory and exercises.
 
 ---
 
@@ -105,14 +109,14 @@ All JavaScript files are classic scripts that `index.html` loads in a fixed orde
 | [`index.html`](index.html) | Markup for all views, modals and navigation, plus a small inline script that applies theme and language before the first paint |
 | [`css/`](css/) | Stylesheets in `index.html` order, themes via CSS variables and `data-theme` / `data-appearance` / `data-lang`, plus fixed-height `.fit-*` exercise layout rules |
 | [`app.js`](app.js) | Entry point: initialisation on `DOMContentLoaded`, audio unlock and PWA update lifecycle |
-| [`js/`](js/) | App modules — e.g. `catalogs.js` (`EXERCISE_MODE_REGISTRY` & profile migration), `state.js`, `generators.js`, `exercises.js`, `playback.js`, `exam.js`, `daily-round.js`, `closing-music.js`, `listening-pause.js`, `learning-paths.js`, `practice-mix.js`, `practice-insights.js`, `homework.js`, `explorer.js`, `tutorial.js`, `tuner.js`, `midi.js`, `sing-match.js`, `soundstage.js`, `intonation.js`, `freeplay.js`, `fretboard.js`, `tablature.js`, `warmup.js` |
+| [`js/`](js/) | App modules — e.g. `catalogs.js` (`EXERCISE_MODE_REGISTRY` & profile migration), `state.js`, `generators.js`, `exercises.js`, `playback.js`, `exam.js`, `daily-round.js`, `closing-music.js`, `listening-pause.js`, `learning-paths.js`, `practice-mix.js`, `practice-insights.js`, `homework.js`, `settings-share.js`, `explorer.js`, `tutorial.js`, `tuner.js`, `midi.js`, `sing-match.js`, `soundstage.js`, `intonation.js`, `freeplay.js`, `fretboard.js`, `tablature.js`, `warmup.js` |
 | [`audio.js`](audio.js) | WebAudio engine |
 | [`i18n.js`](i18n.js) + [`i18n/`](i18n/) | Translation runtime; co-located sources in `i18n/*.js` compiled to lazy-loaded `i18n/dist/lang-xx.js` bundles via `scripts/build-i18n.py` |
 | [`knowledge.js`](knowledge.js) + [`knowledge/`](knowledge/) | Shared renderers and topic sources compiled to `knowledge/dist/knowledge-xx.js`. German and English load at startup, other languages on demand. |
 | [`legal.js`](legal.js) | Legal notice, privacy policy, terms and open-source licenses (also used by `imprint.html`, `privacy.html`, `terms.html`, `licenses.html`) |
 | [`version.js`](version.js) | Single source of the version name and build number |
 | [`sw.js`](sw.js), [`manifest.webmanifest`](manifest.webmanifest) | PWA: offline cache and install manifest (`sw.js` is generated by `scripts/build-sw.py`) |
-| [`css/fonts/`](css/fonts/) | App fonts **Lauscher Sans** and **Lauscher Display** (SIL Open Font License) |
+| [`css/fonts/`](css/fonts/) | App fonts **Lauscher Sans**, **Lauscher Sans Greek** and **Lauscher Display** (SIL Open Font License) |
 | `samples/` | Instrument bundles (`*-bundle.js`, Base64, from the private samples repo) and HD mascot graphics |
 | [`dev/`](dev/) | Loadable developer profile ([`lauscher-dev-profile.json`](dev/lauscher-dev-profile.json)) that unlocks all milestones, titles and bonus themes for testing |
 | [`scripts/`](scripts/) | Project check, logic tests (`run-tests.js`), browser layout & text smoke tests (`browser-smoke.js`, `text-layout-smoke.js`), i18n/SW/mobile-bundle builders, Android & iOS Capacitor sync, version bump and sample tooling |
@@ -135,13 +139,15 @@ In a fresh checkout, fetch the samples first (needs access to the private sample
 scripts/samples.sh pull
 ```
 
-**Project check & logic tests** (file references, JS syntax, global name collisions, undefined names, dead DOM IDs, 10-language parity, PWA files, bundle status and 109 Node-VM logic tests):
+**Project check & logic tests** (file references, JS syntax, global name collisions, undefined names, dead DOM IDs, translations in all 14 languages, glossary, color contrast, PWA files, bundle status and more than 900 Node-VM logic tests):
 
 ```bash
 python3 scripts/check-project.py          # full check incl. logic tests
 python3 scripts/check-project.py --strict # fail on any translation/knowledge gap
 python3 scripts/check-project.py --no-tests # fast check for CSS/text-only edits
 ```
+
+`python3 scripts/finish.py` runs the builds and checks that match your changes in one go (`--quick` while you work).
 
 **Browser smoke tests (local):** `scripts/browser-smoke.js` checks fixed-height non-scrolling exercise layouts across mobile & landscape viewports; `scripts/text-layout-smoke.js` checks visible text across all views and languages for clipping, overflow and untranslated strings. `python3 scripts/browser-check.py --a11y` measures names, states, keyboard access, focus, announcements, tap areas, contrast in every theme and reduced motion (`scripts/a11y-smoke.js`).
 
@@ -163,7 +169,16 @@ The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mi
 
 ## Deployment & Native Apps
 
-- **GitHub Pages:** every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It runs the project check, fetches the samples with a read-only deploy key and publishes the app. Nothing goes live if the check fails.
+- **Pull requests:** [`.github/workflows/check.yml`](.github/workflows/check.yml) builds the packages and runs the project check and the tooling tests on every pull request. It uses placeholders instead of the private samples, so it needs no credentials.
+- **GitHub Pages:** every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It fetches the samples with a read-only deploy key, runs the project check and publishes the app. Nothing goes live if the check fails.
 - **Android:** the Capacitor project lives outside this repo. [`scripts/sync-android.sh`](scripts/sync-android.sh) copies the web files, installs the native plugins (raw-audio tuner, MIDI, local reminders, file system, share) and syncs the project.
 - **iOS:** the Capacitor project also lives outside this repo. [`scripts/sync-ios.sh`](scripts/sync-ios.sh) copies the web files, installs the iOS plugins (including CoreMIDI for USB & Bluetooth LE MIDI on iOS/iPadOS/Apple Silicon macOS, local reminders and audio-session integration) and syncs the Xcode project.
 - **Versions:** bumped only with `python3 scripts/bump-version.py`; see [`CHANGELOG.md`](CHANGELOG.md).
+
+---
+
+## License
+
+Copyright © 2026 Jens Strauch. All rights reserved.
+
+The source code is public for viewing only. Copying, modifying, distributing, publishing or using it commercially, in whole or in part, requires written permission. [`LICENSE.md`](LICENSE.md) has the full text in German and English. Fonts, sounds and libraries by others are covered by their own licenses, listed under [Licenses](https://jbkstr.github.io/lauscher/licenses.html?lang=en). Using the app is covered by the [Terms of Use](https://jbkstr.github.io/lauscher/terms.html?lang=en).
