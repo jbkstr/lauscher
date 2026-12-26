@@ -64,6 +64,75 @@
   font-display: swap;
 }
 
+/* Griechische Buchstaben für Lauscher Sans (aus Commissioner, SIL OFL 1.1, fonts/LauscherSansGreek/OFL.txt, gebaut mit
+   scripts/build-greek-font.py). Lädt nur bei griechischem Text. Das Δ bleibt bei Lauscher Sans, weil es auch in
+   Akkordsymbolen aller Sprachen vorkommt. Die Gewichtsbereiche müssen genau denen oben entsprechen, sonst nimmt der
+   Browser je Gewicht nur einen der beiden Zeichensätze. */
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-0393, U+0395-03FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-0393, U+0395-03FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-0393, U+0395-03FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-0393, U+0395-03FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0370-0393, U+0395-03FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0370-0393, U+0395-03FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0370-0393, U+0395-03FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0370-0393, U+0395-03FF;
+}
+
 /* =====================================================
    ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
    Angepasster Fork von Ysabeau (wght=700, Versalziffern lnum, 1,08× optisch an

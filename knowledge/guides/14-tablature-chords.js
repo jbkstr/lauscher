@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
-    sv: "Guide • Tabulatur"
+    sv: "Guide • Tabulatur",
+    el: "Οδηγός • Ταμπλατούρα"
   }),
   title: text({
     "de": "So funktioniert „Akkorde im Tab“",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "uk": "Як працюють «Акорди в табулатурі»",
     "ur": "«ٹیب میں کورڈز» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «التآلفات في التابلاتشر»",
-    sv: "Så fungerar ”Ackord i tabb”"
+    sv: "Så fungerar ”Ackord i tabb”",
+    el: "Πώς λειτουργούν οι «Συγχορδίες στην ταμπλατούρα»"
   }),
   lead: text({
     "de": "Ein Akkord steht im Tab als Zahlenbild. Hier lernst du, dieses Bild auf einen Blick zu erkennen, statt jede Zahl einzeln zu lesen.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "uk": "У табулатурі акорд утворює малюнок із цифр. Тут ти вчишся впізнавати його з першого погляду, а не читати кожну цифру окремо.",
     "ur": "ٹیب میں کورڈ اعداد کی ایک شکل بناتا ہے۔ یہاں آپ ہر عدد الگ پڑھنے کے بجائے اس شکل کو ایک نظر میں پہچاننا سیکھتے ہیں۔",
     "ar": "في التابلاتشر يرسم التآلف شكلًا من الأرقام. هنا تتعلّم التعرّف على هذا الشكل بنظرة واحدة، بدل قراءة كل رقم وحده.",
-    sv: "I en tabb är ett ackord ett mönster av siffror. Här lär du dig känna igen mönstret med en enda blick i stället för att läsa varje siffra."
+    sv: "I en tabb är ett ackord ett mönster av siffror. Här lär du dig känna igen mönstret med en enda blick i stället för att läsa varje siffra.",
+    el: "Στην ταμπλατούρα μια συγχορδία είναι μια εικόνα από αριθμούς. Εδώ μαθαίνεις να την αναγνωρίζεις με μια ματιά, χωρίς να διαβάζεις κάθε αριθμό."
   }),
   sections: html({
     de: `
@@ -424,6 +427,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>Ett ackord, många grepp</h4>
         <p>Varje ackord går att ta på flera ställen. På nivå 1 till 3 ser du alltid samma grepp, på nivå 4 vissa ackord på två ställen. Fler hittar du på greppbrädan under ”Verktyg”.</p>
+      </div>
+    `,
+    el: `
+      <h3>Πώς λειτουργεί ένας γύρος</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Κοίτα:</strong> Τους αριθμούς που είναι ο ένας πάνω στον άλλο τους παίζεις μαζί, αυτούς που είναι δίπλα δίπλα τον έναν μετά τον άλλο. Μια γραμμή χωρίς αριθμό σημαίνει ότι η χορδή μένει βουβή.</li>
+        <li><strong>2. Άκου, αν θέλεις:</strong> Το <strong>Άκου τη συγχορδία</strong> παίζει τη συγχορδία. Έτσι ακούς κι αν είναι μείζονα ή ελάσσονα.</li>
+        <li><strong>3. Απάντησε:</strong> Πάτησε το όνομα που ταιριάζει. Μετά η σκηνή σου λέει τις νότες της συγχορδίας.</li>
+        <li><strong>4. Λάθη:</strong> Η σκηνή σου λέει από τι αναγνωρίζεις τη συγχορδία που διάλεξες. Με την <strong>Επιλογή σου</strong> και τον <strong>Στόχο</strong> συγκρίνεις πώς ακούγονται.</li>
+      </ul>
+
+      <h3>Τα τέσσερα επίπεδα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1, ανοιχτές συγχορδίες:</strong> Οκτώ συγχορδίες με ανοιχτές χορδές, πρώτα μαζί και μετά νότα νότα.</li>
+        <li><strong>Επίπεδο 2, συγχορδίες με εβδόμη:</strong> Οκτώ ανοιχτές συγχορδίες με εβδόμη, που βάζει ένταση στον ήχο.</li>
+        <li><strong>Επίπεδο 3, σπασμένες συγχορδίες:</strong> Συγχορδίες από τα επίπεδα 1 και 2 σε αρπισμό. Ένωσε στο μυαλό σου τους αριθμούς πάλι σε μία συγχορδία.</li>
+        <li><strong>Επίπεδο 4, μπαρέ και power chords:</strong> Αυτά τα σχήματα μετακινούνται και μαζί τους αλλάζει και το όνομα. Ένα power chord έχει μόνο θεμέλιο και πέμπτη, γι’ αυτό δεν είναι ούτε μείζονα ούτε ελάσσονα.</li>
+      </ul>
+
+      <h3>Τι να προσέχεις</h3>
+      <ul class="article-steps-list">
+        <li><strong>Ο πιο χαμηλός αριθμός:</strong> Σε κάθε συγχορδία αυτής της άσκησης η πιο χαμηλή νότα είναι η θεμέλιος.</li>
+        <li><strong>Ίδιοι αριθμοί, άλλες χορδές:</strong> Η E και η Am έχουν σχεδόν το ίδιο σχήμα. Στην Am βρίσκεται μία γραμμή πιο πάνω.</li>
+        <li><strong>Μείζονα ή ελάσσονα:</strong> Η διαφορά είναι ένας μόνο αριθμός, ένα τάστο δίπλα.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Μία συγχορδία, πολλά σχήματα</h4>
+        <p>Κάθε συγχορδία παίζεται σε πολλά σημεία. Στα επίπεδα 1 έως 3 βλέπεις πάντα το ίδιο σχήμα, στο επίπεδο 4 μερικές συγχορδίες εμφανίζονται σε δύο σημεία. Περισσότερα θα βρεις στην ταστιέρα, στα «Εργαλεία».</p>
       </div>
     `
   })

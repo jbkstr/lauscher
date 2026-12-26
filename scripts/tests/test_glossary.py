@@ -85,7 +85,7 @@ class GlossaryUnitTest(unittest.TestCase):
         errors, warnings, stats = glossary.validate_glossary(REPO_ROOT)
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
-        self.assertGreaterEqual(stats["languages"], 13)
+        self.assertGreaterEqual(stats["languages"], 14)
         self.assertGreaterEqual(stats["terms"], 120)
 
     def test_repo_app_texts_match_glossary(self):
@@ -97,6 +97,8 @@ class GlossaryUnitTest(unittest.TestCase):
         for lang, text in (
             ("no", "Leietonen går opp til grunntonen."),
             ("no", "Alle moduser"),
+            ("el", "Άκουσε τη σκάλα."),
+            ("el", "Διαλέξτε το κλειδί της συγχορδίας, αν θέλετε."),
             ("ur", "تین سُری کارڈ"),
             ("ur", "کارڈز سنیں"),
             ("uk", "без вступного тону"),
@@ -285,6 +287,11 @@ class GlossaryUnitTest(unittest.TestCase):
 
             labels = glossary.official_labels(root, ["Öffne die Übung „Kadenzen“."], ["ja"])
             self.assertEqual(labels, {"Kadenzen": {"ja": "カデンツ"}})
+
+    def test_greek_capitals_match_without_accents(self):
+        self.assertTrue(glossary._same_word("Ελάσσονα", glossary._label("ΕΛΑΣΣΟΝΑ")))
+        self.assertTrue(glossary._same_word("Όχι ακριβώς", glossary._label("ΟΧΙ ΑΚΡΙΒΩΣ!")))
+        self.assertFalse(glossary._same_word("Μείζονα", glossary._label("ΕΛΑΣΣΟΝΑ")))
 
     def test_cli_check_and_json_output(self):
         res = subprocess.run([sys.executable, str(SCRIPTS / "glossary.py"), "--check"],

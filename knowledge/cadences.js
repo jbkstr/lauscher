@@ -18,7 +18,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Класичний автентичний каданс",
       "ur": "کلاسیکی مستند کیڈنس (Authentic)",
       "ar": "القفلة الأصيلة الكلاسيكية",
-      sv: "Den klassiska helkadensen"
+      sv: "Den klassiska helkadensen",
+      el: "Η κλασική τέλεια πτώση"
     }),
     formula: "I – IV – V – I",
     tag: text({
@@ -34,7 +35,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Основа й дім",
       "ur": "بنیاد اور گھر",
       "ar": "الأساس والقرار",
-      sv: "Bas & ankare"
+      sv: "Bas & ankare",
+      el: "Βάση και άγκυρα"
     }),
     tagClass: "tag-sage",
     bars: ["I", "IV", "V", "I"],
@@ -51,7 +53,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Розповідає завершену чотиритактову історію: **I (Тоніка)** позначає дім. **IV (Субдомінанта)** відчиняє двері у подорож. **V (Домінанта)** створює максимальне тяжіння своїм ввідним тоном, а **I** упевнено повертає спокій.",
       "ur": "چار بار کی مکمل کہانی سناتا ہے: **I (ٹانک)** گھر دکھاتا ہے۔ **IV (سب ڈومیننٹ)** دروازہ کھول کر باہر قدم رکھتا ہے۔ **V (ڈومیننٹ)** لیڈنگ ٹون سے کشش پیدا کرتا ہے، اور **I** سب کو سکون سے گھر لے آتا ہے۔",
       "ar": "تروي قصة كاملة في أربع موازير: **I (درجة القرار / التونيك)** تقدّم البيت. **IV (تحت المسيطرة)** تفتح الباب وتخطو إلى الخارج. **V (المسيطرة)** تبني ذروة الشدّ الهارموني بنغمتها الحساسة، ثم تعيد **I** كل شيء إلى السكون بوضوح تام.",
-      sv: "Berättar en hel historia på fyra takter: **I (tonika)** visar var hemma är. **IV (subdominant)** öppnar dörren och går ut. **V (dominant)** bygger med sin ledton upp den största spänningen, och **I** låter allt landa tryggt igen."
+      sv: "Berättar en hel historia på fyra takter: **I (tonika)** visar var hemma är. **IV (subdominant)** öppnar dörren och går ut. **V (dominant)** bygger med sin ledton upp den största spänningen, och **I** låter allt landa tryggt igen.",
+      el: "Λέει μια ολόκληρη ιστορία σε τέσσερα μέτρα: η **I (τονική)** δείχνει το σπίτι. Η **IV (υποδεσπόζουσα)** ανοίγει την πόρτα και βγαίνει έξω. Η **V (δεσπόζουσα)** χτίζει με τον προσαγωγέα της τη μεγαλύτερη ένταση και η **I** φέρνει τα πάντα σε ηρεμία."
     }),
     songs: [
       text({
@@ -67,7 +70,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Twist and Shout» — The Beatles (I – IV – V)",
         "ur": "«Twist and Shout» – دی بیٹلز (I – IV – V)",
         "ar": "«Twist and Shout» – The Beatles (I – IV – V)",
-        sv: "”Twist and Shout” – The Beatles (I – IV – V)"
+        sv: "”Twist and Shout” – The Beatles (I – IV – V)",
+        el: "«Twist and Shout» – The Beatles (I – IV – V)"
       }),
       text({
         "de": "„La Bamba“ – Ritchie Valens",
@@ -82,7 +86,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«La Bamba» — Річі Валенс",
         "ur": "«La Bamba» – رچی ویلنس",
         "ar": "«La Bamba» – Ritchie Valens",
-        sv: "”La Bamba” – Ritchie Valens"
+        sv: "”La Bamba” – Ritchie Valens",
+        el: "«La Bamba» – Ritchie Valens"
       }),
       text({
         "de": "„Three Little Birds“ – Bob Marley",
@@ -97,7 +102,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Three Little Birds» — Боб Марлі",
         "ur": "«Three Little Birds» – باب مارلے",
         "ar": "«Three Little Birds» – Bob Marley",
-        sv: "”Three Little Birds” – Bob Marley"
+        sv: "”Three Little Birds” – Bob Marley",
+        el: "«Three Little Birds» – Bob Marley"
       }),
       text({
         "de": "Fast jedes klassische Kinder- und Volkslied",
@@ -112,7 +118,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "Сотні народних пісень та класичної музики",
         "ur": "ان گنت لوک گیت اور کلاسک دھنیں",
         "ar": "عدد لا يُحصى من الأغاني الشعبية والكلاسيكيات الخالدة",
-        sv: "Otaliga folkvisor och tidlösa klassiker"
+        sv: "Otaliga folkvisor och tidlösa klassiker",
+        el: "Αμέτρητα παραδοσιακά τραγούδια και διαχρονικά στάνταρ"
       })
     ]
   },
@@ -132,7 +139,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Плагальний каданс («Амінь»-завершення)",
       "ur": "پلیگل کیڈنس («آمین» اختتام)",
       "ar": "القفلة البلاغالية (نهاية «آمين»)",
-      sv: "Plagalkadensen (”Amen-slutet”)"
+      sv: "Plagalkadensen (”Amen-slutet”)",
+      el: "Η πλάγια πτώση (κατάληξη του «Αμήν»)"
     }),
     formula: "I – IV – I",
     tag: text({
@@ -148,7 +156,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Теплий і врочистий",
       "ur": "گرم اور پروقار",
       "ar": "دافئ ووقور",
-      sv: "Varmt & högtidligt"
+      sv: "Varmt & högtidligt",
+      el: "Ζεστή και επίσημη"
     }),
     tagClass: "tag-sage",
     bars: ["I", "IV", "I"],
@@ -165,7 +174,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "На відміну від напруженої Домінанти (**V**), акорд **IV** не має гострого ввідного тону, що рветься до прими. Тому хід **IV → I** не вривається драматично, а тихо й світло опускається додому — класичне хорове «Амінь».",
       "ur": "تند و تیز ڈومیننٹ (**V**) کے برعکس **IV** کورڈ میں تیز لیڈنگ ٹون نہیں ہوتا۔ اس لیے **IV → I** کا سفر ڈرامائی جھٹکے کے بغیر نرمی اور گرمائش سے گھر بیٹھتا ہے۔",
       "ar": "على عكس الدرجة المسيطرة المتوترة (**V**)، يفتقر تآلف **IV** إلى نغمة حساسة حادة تشدّه بقوة نحو القرار. لذلك لا يندفع الانتقال **IV → I** بعنف درامي نحو البيت — بل يستقر بدفء ولطف، تماماً كما يُغنّى «آمين» في ختام الترانيم.",
-      sv: "Till skillnad från den spända dominanten (**V**) saknar **IV**-ackordet en vass ledton som drar tillbaka mot grundtonen. Därför känns **IV → I** inte som en dramatisk smäll utan som en varm, mjuk landning, välkänd som ”Amen” i slutet av psalmer."
+      sv: "Till skillnad från den spända dominanten (**V**) saknar **IV**-ackordet en vass ledton som drar tillbaka mot grundtonen. Därför känns **IV → I** inte som en dramatisk smäll utan som en varm, mjuk landning, välkänd som ”Amen” i slutet av psalmer.",
+      el: "Σε αντίθεση με τη δεσπόζουσα (**V**), η **IV** δεν έχει προσαγωγέα που να τραβά προς τη θεμέλιο. Έτσι η κίνηση **IV → I** δεν λύνεται δραματικά, αλλά κατακάθεται ζεστά και απαλά, όπως το «Αμήν» στο τέλος πολλών ύμνων."
     }),
     songs: [
       text({
@@ -181,7 +191,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Hey Jude» — The Beatles (довге «На-на-на» ♭VII–IV–I)",
         "ur": "«Hey Jude» – دی بیٹلز (طویل اختتامی حصہ ⁦♭VII–IV–I⁩ کے ساتھ)",
         "ar": "«Hey Jude» – The Beatles (الخاتمة الطويلة «Na-na-na» مع ⁦♭VII–IV–I⁩)",
-        sv: "”Hey Jude” – The Beatles (det långa ”Na-na-na”-slutet med ♭VII–IV–I)"
+        sv: "”Hey Jude” – The Beatles (det långa ”Na-na-na”-slutet med ♭VII–IV–I)",
+        el: "«Hey Jude» – The Beatles (μεγάλο φινάλε «Na-na-na» με ♭VII–IV–I)"
       }),
       text({
         "de": "„Let It Be“ – The Beatles (Zwischenspiel F–C)",
@@ -196,7 +207,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Let It Be» — The Beatles (інтерлюдія F–C)",
         "ur": "«Let It Be» – دی بیٹلز (F–C وقفہ)",
         "ar": "«Let It Be» – The Beatles (الفاصل الموسيقي F–C)",
-        sv: "”Let It Be” – The Beatles (mellanspelet F–C)"
+        sv: "”Let It Be” – The Beatles (mellanspelet F–C)",
+        el: "«Let It Be» – The Beatles (ιντερλούδιο F–C)"
       }),
       text({
         "de": "Traditionelle Gospel- und Kirchenschlüsse („Amen“)",
@@ -211,7 +223,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "Церковні гімни та госпел-фінали («Amen»)",
         "ur": "روایتی گاسپل اور دعاؤں کے اختتامی «آمین» کورڈز",
         "ar": "نهايات موسيقى الغوسبل والترانيم التقليدية («آمين»)",
-        sv: "Traditionell gospel och psalmslut (”Amen”)"
+        sv: "Traditionell gospel och psalmslut (”Amen”)",
+        el: "Καταλήξεις γκόσπελ και εκκλησιαστικών ύμνων («Αμήν»)"
       })
     ]
   },
@@ -231,7 +244,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Половинний каданс (Відкрите запитання)",
       "ur": "ہاف کیڈنس (کھلا سوال)",
       "ar": "نصف القفلة (السؤال المفتوح)",
-      sv: "Halvkadensen (öppen fråga)"
+      sv: "Halvkadensen (öppen fråga)",
+      el: "Η μισή πτώση (ανοιχτή ερώτηση)"
     }),
     formula: "I – IV – ii – V",
     tag: text({
@@ -247,7 +261,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Підвішена напруга",
       "ur": "معلق تناؤ",
       "ar": "توتر معلّق",
-      sv: "Spänningsbåge"
+      sv: "Spänningsbåge",
+      el: "Ένταση στον αέρα"
     }),
     tagClass: "tag-peach",
     bars: ["I", "IV", "ii", "V"],
@@ -264,7 +279,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Зупинка посеред фрази просто на **Домінанті (V)** працює як двокрапка в тексті: «…⁠зачекай, зараз почнеться найголовніше!» Перед приспівом таке зависання робить повернення **I** неймовірно вибуховим.",
       "ur": "درمیان ہی میں **ڈومیننٹ (V)** پر ٹھہر جانا موسیقی کے کوما یا سوالیہ نشان جیسا ہے: «…⁠ٹھہرو، اصل حصہ اب آتا ہے!» پری کورس میں اس کا استعمال کورس کو دھماکے دار بنا دیتا ہے۔",
       "ar": "التوقف في منتصف الجملة مباشرةً على **الدرجة المسيطرة (V)** يعمل مثل نقطتين رأسيتين في الموسيقى: «…⁠ترقّب، ها هو قادم!» وفي المقطع أو ما قبل اللازمة، تجعل نصف القفلة دخول اللازمة على **I** يبدو مبهجاً للغاية.",
-      sv: "Att stanna mitt i frasen på **dominanten (V)** fungerar som ett musikaliskt kolon: ”…⁠vänta, nu kommer det!” I en vers eller brygga gör halvkadensen att refrängen på **I** känns befriande."
+      sv: "Att stanna mitt i frasen på **dominanten (V)** fungerar som ett musikaliskt kolon: ”…⁠vänta, nu kommer det!” I en vers eller brygga gör halvkadensen att refrängen på **I** känns befriande.",
+      el: "Όταν μια φράση σταματά ακριβώς στη **δεσπόζουσα (V)**, λειτουργεί σαν μουσική άνω και κάτω τελεία: «…⁠περίμενε, έρχεται!» Σε ένα κουπλέ ή προ-ρεφρέν, η μισή πτώση κάνει την είσοδο του ρεφρέν στην **I** να μοιάζει απελευθερωτική."
     }),
     songs: [
       text({
@@ -280,7 +296,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "Класичні сонатні теми (Моцарт, Гайдн)",
         "ur": "کلاسیکی سوناٹا تھیمز (موزارٹ، ہائیڈن)",
         "ar": "موضوعات السوناتا الكلاسيكية (موتسارت، هايدن)",
-        sv: "Klassiska sonatteman (Mozart, Haydn)"
+        sv: "Klassiska sonatteman (Mozart, Haydn)",
+        el: "Θέματα από κλασικές σονάτες (Μότσαρτ, Χάυντν)"
       }),
       text({
         "de": "Fast jeder Pop-Pre-Chorus vor dem großen Refrain-Drop",
@@ -295,7 +312,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "Майже кожен поп-брідж перед вступом приспіву",
         "ur": "تقریباً ہر پاپ پری کورس جو کورس سے عین پہلے رکتا ہے",
         "ar": "تقريباً كل مقطع تمهيدي (Pre-Chorus) في البوب قبل دخول اللازمة",
-        sv: "Nästan varje brygga i pop precis innan refrängen släpps loss"
+        sv: "Nästan varje brygga i pop precis innan refrängen släpps loss",
+        el: "Σχεδόν κάθε προ-ρεφρέν της ποπ λίγο πριν από το ρεφρέν"
       }),
       text({
         "de": "„Yesterday“ – The Beatles (Phrasenende auf der Dominante)",
@@ -310,7 +328,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Yesterday» — The Beatles (пауза на домінанті)",
         "ur": "«Yesterday» – دی بیٹلز (ڈومیننٹ پر معلق فریز)",
         "ar": "«Yesterday» – The Beatles (نهاية الجملة المعلّقة على الدرجة المسيطرة)",
-        sv: "”Yesterday” – The Beatles (frasslut som svävar på dominanten)"
+        sv: "”Yesterday” – The Beatles (frasslut som svävar på dominanten)",
+        el: "«Yesterday» – The Beatles (τέλος φράσης στη δεσπόζουσα)"
       })
     ]
   },
@@ -330,7 +349,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Секвенція Пахельбеля",
       "ur": "پاخیل بیل سلسلہ (Pachelbel)",
       "ar": "تتابع باخيلبيل",
-      sv: "Pachelbelföljden"
+      sv: "Pachelbelföljden",
+      el: "Η διαδοχή του Πάχελμπελ"
     }),
     formula: "I – V – vi – iii – IV – I – IV – V",
     tag: text({
@@ -346,7 +366,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Від бароко до поп-хітів",
       "ur": "باروک تا پاپ",
       "ar": "من الباروك إلى البوب",
-      sv: "Barock till pop"
+      sv: "Barock till pop",
+      el: "Από το μπαρόκ στην ποπ"
     }),
     tagClass: "tag-lilac",
     bars: ["I", "V", "vi", "iii", "IV", "I", "IV", "V"],
@@ -365,7 +386,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Геніальна басова лінія приблизно 1700 року: бас крокує і перекидається чіткими сходинками (**C → G → A → E → F → C → F → G**). Кожна ланка плавно підхоплює попередню, утворюючи безкінечно плавне 8-тактове коло.",
       "ur": "تقریباً 1700ء کی باس لائن کا کمال: باس نیچے اترتا اور صفائی سے چھلانگ لگاتا ہے (**C → G → A → E → F → C → F → G**)۔ آٹھ بار کا یہ چکر بیک وقت پُرسکون اور مسلسل رواں لگتا ہے۔",
       "ar": "عبقرية في خط الباس من حوالي عام 1700: يهبط الباس ويقفز بسلاسة فائقة (**C → G → A → E → F → C → F → G**). كل حلقة تتشابك بانسيابية مع التالية، فتكوّن دورة من ثماني موازير تبدو هادئة ومندفعة إلى الأمام بلا نهاية.",
-      sv: "En genial baslinje från tiden runt 1700: basen faller omväxlande en kvart och stiger en sekund (**C → G → A → E → F → C**), innan **F → G** leder tillbaka till tonikan. Varje steg hakar i nästa utan skarv, så att hela åttataktskedjan låter både lugnande och oändligt framåtdrivande."
+      sv: "En genial baslinje från tiden runt 1700: basen faller omväxlande en kvart och stiger en sekund (**C → G → A → E → F → C**), innan **F → G** leder tillbaka till tonikan. Varje steg hakar i nästa utan skarv, så att hela åttataktskedjan låter både lugnande och oändligt framåtdrivande.",
+      el: "Μια ιδιοφυής γραμμή μπάσου από το 1700 περίπου: το μπάσο κατεβαίνει με καθαρά βήματα και πηδήματα (**C → G → A → E → F → C → F → G**). Κάθε κρίκος δένει με τον επόμενο και φτιάχνει μια λούπα οκτώ μέτρων που ακούγεται γαλήνια και ταυτόχρονα προχωρά ασταμάτητα."
     }),
     songs: [
       text({
@@ -381,7 +403,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Канон ре мажор» — Йоганн Пахельбель",
         "ur": "«Canon in D» – یوہان پاخیل بیل",
         "ar": "«Canon in D» – يوهان باخيلبيل",
-        sv: "”Kanon i D” – Johann Pachelbel"
+        sv: "”Kanon i D” – Johann Pachelbel",
+        el: "«Κανόνας σε Ρε» – Γιόχαν Πάχελμπελ"
       }),
       text({
         "de": "„Basket Case“ – Green Day",
@@ -396,7 +419,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Basket Case» — Green Day",
         "ur": "«Basket Case» – گرین ڈے",
         "ar": "«Basket Case» – Green Day",
-        sv: "”Basket Case” – Green Day"
+        sv: "”Basket Case” – Green Day",
+        el: "«Basket Case» – Green Day"
       }),
       text({
         "de": "„Memories“ – Maroon 5",
@@ -411,7 +435,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Memories» — Maroon 5",
         "ur": "«Memories» – میرون 5",
         "ar": "«Memories» – Maroon 5",
-        sv: "”Memories” – Maroon 5"
+        sv: "”Memories” – Maroon 5",
+        el: "«Memories» – Maroon 5"
       }),
       text({
         "de": "„Go West“ – Village People / Pet Shop Boys",
@@ -426,7 +451,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Go West» — Village People / Pet Shop Boys",
         "ur": "«Go West» – ولیج پیپل / پیٹ شاپ بوائز",
         "ar": "«Go West» – Village People / Pet Shop Boys",
-        sv: "”Go West” – Village People / Pet Shop Boys"
+        sv: "”Go West” – Village People / Pet Shop Boys",
+        el: "«Go West» – Village People / Pet Shop Boys"
       })
     ]
   },
@@ -446,7 +472,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Поп-формула з 4 акордів",
       "ur": "مشہور «4-کورڈ» پاپ فارمولا",
       "ar": "تتابع البوب الشهير ذو التآلفات الأربعة",
-      sv: "Pophymnen med fyra ackord"
+      sv: "Pophymnen med fyra ackord",
+      el: "Ο ποπ ύμνος των 4 συγχορδιών"
     }),
     formula: "I – V – vi – IV",
     tag: text({
@@ -462,7 +489,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Класика поп-музики",
       "ur": "پاپ کلاسک",
       "ar": "كلاسيكي البوب",
-      sv: "Popklassiker"
+      sv: "Popklassiker",
+      el: "Κλασικό της ποπ"
     }),
     tagClass: "tag-peach",
     bars: ["I", "V", "vi", "IV"],
@@ -479,7 +507,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Ймовірно, найуспішніший зворот останніх 50 років! Його таємниця: усередині схований **перерваний зворот (V → vi)**, який миттєво додає теплого щему. А відкрита **IV** наприкінці дозволяє приспіву кружляти без кінця.",
       "ur": "شاید پچھلی نصف صدی کا کامیاب ترین سلسلہ! اس کا راز بیچ میں چھپا **دھوکا دہی کیڈنس (V → vi)** ہے جو فوری جذباتی کَسک دیتا ہے، اور کھلے **IV** پر رکنا اسے بار بار دوہرانے کے قابل بناتا ہے۔",
       "ar": "ربما يكون أنجح تتابع هارموني في آخر 50 عاماً! سرّه: في منتصفه تختبئ **قفلة مخادعة (V → vi)** تمنح شحنة عاطفية فورية. والختام على **IV** المفتوح يبقيه دون استقرار تام فتدور اللازمة بسلاسة إلى الأبد.",
-      sv: "Kanske de senaste 50 årens mest framgångsrika ackordföljd! Hemligheten: mitt i den finns en **bedräglig kadens (V → vi)** som direkt ger en känslomässig stöt. Och eftersom **IV** på slutet lämnar allt öppet kan refrängen gå runt i all oändlighet."
+      sv: "Kanske de senaste 50 årens mest framgångsrika ackordföljd! Hemligheten: mitt i den finns en **bedräglig kadens (V → vi)** som direkt ger en känslomässig stöt. Och eftersom **IV** på slutet lämnar allt öppet kan refrängen gå runt i all oändlighet.",
+      el: "Ίσως η πιο πετυχημένη διαδοχή των τελευταίων 50 χρόνων! Το μυστικό της: στη μέση κρύβεται μια **απατηλή πτώση (V → vi)** που συγκινεί αμέσως. Και επειδή τελειώνει στην ανοιχτή **IV**, το ρεφρέν γυρίζει σαν λούπα χωρίς να κουράζει."
     }),
     songs: [
       text({
@@ -495,7 +524,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Let It Be» — The Beatles (куплет)",
         "ur": "«Let It Be» – دی بیٹلز (بند)",
         "ar": "«Let It Be» – The Beatles (المقطع)",
-        sv: "”Let It Be” – The Beatles (vers)"
+        sv: "”Let It Be” – The Beatles (vers)",
+        el: "«Let It Be» – The Beatles (κουπλέ)"
       }),
       text({
         "de": "„Someone Like You“ – Adele (Refrain)",
@@ -510,7 +540,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Someone Like You» — Адель (приспів)",
         "ur": "«Someone Like You» – ایڈیل (کورس)",
         "ar": "«Someone Like You» – Adele (اللازمة)",
-        sv: "”Someone Like You” – Adele (refräng)"
+        sv: "”Someone Like You” – Adele (refräng)",
+        el: "«Someone Like You» – Adele (ρεφρέν)"
       }),
       text({
         "de": "„With or Without You“ – U2",
@@ -525,7 +556,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«With or Without You» — U2",
         "ur": "«With or Without You» – U2",
         "ar": "«With or Without You» – U2",
-        sv: "”With or Without You” – U2"
+        sv: "”With or Without You” – U2",
+        el: "«With or Without You» – U2"
       }),
       text({
         "de": "„No Woman, No Cry“ – Bob Marley",
@@ -540,7 +572,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«No Woman, No Cry» — Боб Марлі",
         "ur": "«No Woman, No Cry» – باب مارلے",
         "ar": "«No Woman, No Cry» – Bob Marley",
-        sv: "”No Woman, No Cry” – Bob Marley"
+        sv: "”No Woman, No Cry” – Bob Marley",
+        el: "«No Woman, No Cry» – Bob Marley"
       }),
       text({
         "de": "„Don’t Stop Believin’“ – Journey",
@@ -555,7 +588,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Don’t Stop Believin’» — Journey",
         "ur": "«Don’t Stop Believin’» – جرنی",
         "ar": "«Don’t Stop Believin’» – Journey",
-        sv: "”Don’t Stop Believin’” – Journey"
+        sv: "”Don’t Stop Believin’” – Journey",
+        el: "«Don’t Stop Believin’» – Journey"
       })
     ]
   },
@@ -575,7 +609,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Послідовність 50-х / Ду-воп",
       "ur": "50ء کی دہائی / ڈو-ووپ سلسلہ",
       "ar": "تتابع الخمسينيات / دو-ووب",
-      sv: "50-tals-/doo-wop-följden"
+      sv: "50-tals-/doo-wop-följden",
+      el: "Η διαδοχή των ’50s / Doo-Wop"
     }),
     formula: "I – vi – IV – V",
     tag: text({
@@ -591,7 +626,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Соул і ретро",
       "ur": "سول اور ریٹرو",
       "ar": "سول وريترو",
-      sv: "Soul & retro"
+      sv: "Soul & retro",
+      el: "Soul και ρετρό"
     }),
     tagClass: "tag-lilac",
     bars: ["I", "vi", "IV", "V"],
@@ -608,7 +644,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Із ясної Тоніки (**I**) гармонія м’яко зісковзує у **паралельний мінор (vi)** — адже в них аж два спільні звуки! Звідти **IV** і **V** створюють теплу ностальгійну хвилю назад у перший такт.",
       "ur": "روشن ٹانک (**I**) سے ہارمونی نرمی سے اپنے **متوازی مائنر (vi)** میں سرک جاتی ہے — دونوں میں دو نوٹ ایک جیسے ہوتے ہیں! وہاں سے **IV** اور **V** پرانی یادوں بھری کشش سے دوبارہ پہلے بار پر لاتے ہیں۔",
       "ar": "من درجة القرار المشرقة (**I**)، تنزلق الهارمونية برقة إلى **الصغير النسبي (vi)** — وهما يشتركان في نغمتين بالضبط! ومن هناك، يبني **IV** و **V** جاذبية حنين لا تُقاوم للعودة إلى المازورة الأولى.",
-      sv: "Från den ljusa tonikan (**I**) glider harmoniken ömt ner i sin **parallelltonart i moll (vi)** – de delar hela två toner! Därifrån bygger **IV** och **V** upp ett nostalgiskt drag tillbaka till början som är svårt att motstå."
+      sv: "Från den ljusa tonikan (**I**) glider harmoniken ömt ner i sin **parallelltonart i moll (vi)** – de delar hela två toner! Därifrån bygger **IV** och **V** upp ett nostalgiskt drag tillbaka till början som är svårt att motstå.",
+      el: "Από τη φωτεινή τονική (**I**) η αρμονία γλιστρά τρυφερά στη **σχετική ελάσσονα (vi)**, που μοιράζεται δύο ίδιες νότες! Από εκεί η **IV** και η **V** χτίζουν μια ακαταμάχητη νοσταλγική έλξη πίσω στο πρώτο μέτρο."
     }),
     songs: [
       text({
@@ -624,7 +661,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Stand By Me» — Бен І. Кінг",
         "ur": "«Stand By Me» – بین ای کنگ",
         "ar": "«Stand By Me» – Ben E. King",
-        sv: "”Stand By Me” – Ben E. King"
+        sv: "”Stand By Me” – Ben E. King",
+        el: "«Stand By Me» – Ben E. King"
       }),
       text({
         "de": "„Every Breath You Take“ – The Police",
@@ -639,7 +677,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Every Breath You Take» — The Police",
         "ur": "«Every Breath You Take» – دی پولیس",
         "ar": "«Every Breath You Take» – The Police",
-        sv: "”Every Breath You Take” – The Police"
+        sv: "”Every Breath You Take” – The Police",
+        el: "«Every Breath You Take» – The Police"
       }),
       text({
         "de": "„Unchained Melody“ – The Righteous Brothers",
@@ -654,7 +693,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Unchained Melody» — The Righteous Brothers",
         "ur": "«Unchained Melody» – دی رائچس برادرز",
         "ar": "«Unchained Melody» – The Righteous Brothers",
-        sv: "”Unchained Melody” – The Righteous Brothers"
+        sv: "”Unchained Melody” – The Righteous Brothers",
+        el: "«Unchained Melody» – The Righteous Brothers"
       }),
       text({
         "de": "„Happiness Is a Warm Gun“ – The Beatles (Outro)",
@@ -669,7 +709,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Happiness Is a Warm Gun» — The Beatles (фінал)",
         "ur": "«Happiness Is a Warm Gun» – دی بیٹلز",
         "ar": "«Happiness Is a Warm Gun» – The Beatles (الخاتمة)",
-        sv: "”Happiness Is a Warm Gun” – The Beatles (outro)"
+        sv: "”Happiness Is a Warm Gun” – The Beatles (outro)",
+        el: "«Happiness Is a Warm Gun» – The Beatles (φινάλε)"
       })
     ]
   },
@@ -689,7 +730,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Емоційна петля з мінору",
       "ur": "جذباتی مائنر آغاز لوپ",
       "ar": "الدورة العاطفية البادئة بالصغير",
-      sv: "Den känslosamma mollstarten"
+      sv: "Den känslosamma mollstarten",
+      el: "Η συναισθηματική λούπα με αρχή σε ελάσσονα"
     }),
     formula: "vi – IV – I – V",
     tag: text({
@@ -705,7 +747,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Меланхолія і драйв",
       "ur": "اداسی اور رفتار",
       "ar": "شجن واندفاع",
-      sv: "Melankoli & kraft"
+      sv: "Melankoli & kraft",
+      el: "Μελαγχολία και δύναμη"
     }),
     tagClass: "tag-lilac",
     bars: ["vi", "IV", "I", "V"],
@@ -722,7 +765,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Ось хитрий фокус: це ті самі чотири акорди, що й у «I – V – vi – IV» — просто цикл починається з **паралельного мінору (vi)**! Старт із мінору миттєво перетворює сонячний настрій на драму, зберігаючи потужний підйом через **I** і **V**.",
       "ur": "یہیں اصل چال ہے: یہ وہی «I – V – vi – IV» کے چار کورڈز ہیں — بس گھما کر **متوازی مائنر (vi)** سے شروع کیے گئے ہیں! مائنر آغاز پورے موڈ کو دھوپ سے گہری شدت میں بدل دیتا ہے۔",
       "ar": "إليك المفاجأة: هذه هي التآلفات الأربعة نفسها في «I – V – vi – IV» — لكنها أُديرت لتبدأ من **الصغير النسبي (vi)**! البدء بالصغير يقلب المزاج بالكامل من التفاؤل المشرق إلى الكثافة العاطفية مع استمرار الاندفاع القوي عبر **I** و **V**.",
-      sv: "Det fina är att det är exakt samma fyra ackord som i ”I – V – vi – IV”, bara förskjutna så att de börjar i **parallelltonarten (vi)**! Mollstarten vänder hela stämningen från solig optimism till grubblande intensitet, medan **I** och **V** ändå driver på med full kraft."
+      sv: "Det fina är att det är exakt samma fyra ackord som i ”I – V – vi – IV”, bara förskjutna så att de börjar i **parallelltonarten (vi)**! Mollstarten vänder hela stämningen från solig optimism till grubblande intensitet, medan **I** och **V** ändå driver på med full kraft.",
+      el: "Το ωραίο είναι ότι πρόκειται για τις ίδιες ακριβώς τέσσερις συγχορδίες με το «I – V – vi – IV», απλώς με αρχή στη **σχετική ελάσσονα (vi)**! Το ξεκίνημα σε ελάσσονα αλλάζει τη διάθεση από φωτεινή αισιοδοξία σε στοχαστική ένταση, που όμως προχωρά με δύναμη μέσα από την **I** και τη **V**."
     }),
     songs: [
       text({
@@ -738,7 +782,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Zombie» — The Cranberries (Em – C – G – D)",
         "ur": "«Zombie» – دی کرین بیریز (Em – C – G – D)",
         "ar": "«Zombie» – The Cranberries (Em – C – G – D)",
-        sv: "”Zombie” – The Cranberries (Em – C – G – D)"
+        sv: "”Zombie” – The Cranberries (Em – C – G – D)",
+        el: "«Zombie» – The Cranberries (Em – C – G – D)"
       }),
       text({
         "de": "„Save Tonight“ – Eagle-Eye Cherry",
@@ -753,7 +798,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Save Tonight» — Eagle-Eye Cherry",
         "ur": "«Save Tonight» – ایگل آئی چیری",
         "ar": "«Save Tonight» – Eagle-Eye Cherry",
-        sv: "”Save Tonight” – Eagle-Eye Cherry"
+        sv: "”Save Tonight” – Eagle-Eye Cherry",
+        el: "«Save Tonight» – Eagle-Eye Cherry"
       }),
       text({
         "de": "„Numb“ – Linkin Park",
@@ -768,7 +814,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Numb» — Linkin Park",
         "ur": "«Numb» – لنکن پارک",
         "ar": "«Numb» – Linkin Park",
-        sv: "”Numb” – Linkin Park"
+        sv: "”Numb” – Linkin Park",
+        el: "«Numb» – Linkin Park"
       }),
       text({
         "de": "„Despacito“ – Luis Fonsi",
@@ -783,7 +830,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Despacito» — Луїс Фонсі",
         "ur": "«Despacito» – لوئس فونسی",
         "ar": "«Despacito» – Luis Fonsi",
-        sv: "”Despacito” – Luis Fonsi"
+        sv: "”Despacito” – Luis Fonsi",
+        el: "«Despacito» – Luis Fonsi"
       })
     ]
   },
@@ -803,7 +851,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Гірко-солодка мінорна субдомінанта",
       "ur": "میٹھا اور اداس مائنر سب ڈومیننٹ",
       "ar": "تحت المسيطرة الصغير الحلو والمُر",
-      sv: "Den nostalgiska mollsubdominanten"
+      sv: "Den nostalgiska mollsubdominanten",
+      el: "Η γλυκόπικρη ελάσσονα υποδεσπόζουσα"
     }),
     formula: "I – IV – iv – I",
     tag: text({
@@ -819,7 +868,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Кіно й ностальгія",
       "ur": "سنیما اور یادیں",
       "ar": "سينما وحنين",
-      sv: "Bitterljuvt & Hollywood"
+      sv: "Bitterljuvt & Hollywood",
+      el: "Σινεμά και νοσταλγία"
     }),
     tagClass: "tag-peach",
     bars: ["I", "IV", "iv", "I"],
@@ -836,7 +886,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Один із найзворушливіших прийомів гармонії: спершу ми впевнено крокуємо на **IV (фа мажор)**, а потім цей самий акорд тане в **iv (фа мінор)** — запозичення з однойменного мінору. Усередині голосів **A** плавно опускається до **Ab** і далі в **G** на тоніці.",
       "ur": "ہارمونی کا سب سے دل چھو لینے والا موڑ: پہلے ہم پُرامید **IV (F میجر)** پر جاتے ہیں، پھر وہی کورڈ پگھل کر **iv (F مائنر)** بن جاتا ہے — جس کے اندر **A** آدھا قدم اتر کر **Ab** اور پھر **G** پر ٹک جاتا ہے۔",
       "ar": "واحدة من أكثر الحركات الهارمونية إثارة للمشاعر: ننطلق أولاً بتفاؤل نحو **IV (فا كبير)**، ثم يذوب التآلف نفسه فوراً إلى **iv (فا صغير)** — وهي حركة تُعرف بـ *الاستعارة النمطية* (مقتبسة من سلم دو الصغير). داخل التآلف، تنزلق **A** نصف خطوة إلى **Ab** ثم تذوب في **G** على درجة القرار.",
-      sv: "Ett av harmonilärans mest rörande knep: först går det optimistiskt till **IV (F-dur)**, men sedan färgas just det ackordet om till **iv (f-moll)**. Det kallas *modal interchange*, ett lån från c-moll. Tonen **A** sjunker då en halvton till **Ass** och dras ömt vidare till tonikans **G**."
+      sv: "Ett av harmonilärans mest rörande knep: först går det optimistiskt till **IV (F-dur)**, men sedan färgas just det ackordet om till **iv (f-moll)**. Det kallas *modal interchange*, ett lån från c-moll. Tonen **A** sjunker då en halvton till **Ass** och dras ömt vidare till tonikans **G**.",
+      el: "Μία από τις πιο συγκινητικές κινήσεις της αρμονίας: πρώτα πάμε αισιόδοξα στη **IV (F)** και μετά η ίδια συγχορδία γίνεται **iv (Fm)**. Αυτό λέγεται *τροπική ανταλλαγή* (δάνειο από την Ντο ελάσσονα). Μέσα στη συγχορδία η **λα** γλιστρά ένα ημιτόνιο κάτω στη **λα♭** και λιώνει στη **σολ** της τονικής."
     }),
     songs: [
       text({
@@ -852,7 +903,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«In My Life» — The Beatles",
         "ur": "«In My Life» – دی بیٹلز",
         "ar": "«In My Life» – The Beatles",
-        sv: "”In My Life” – The Beatles"
+        sv: "”In My Life” – The Beatles",
+        el: "«In My Life» – The Beatles"
       }),
       text({
         "de": "„Don’t Look Back in Anger“ – Oasis (Pre-Chorus F → Fm → C)",
@@ -867,7 +919,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Don’t Look Back in Anger» — Oasis (перехід F → Fm → C)",
         "ur": "«Don’t Look Back in Anger» – اویسس (F → Fm → C)",
         "ar": "«Don’t Look Back in Anger» – Oasis (ما قبل اللازمة F → Fm → C)",
-        sv: "”Don’t Look Back in Anger” – Oasis (bryggan F → Fm → C)"
+        sv: "”Don’t Look Back in Anger” – Oasis (bryggan F → Fm → C)",
+        el: "«Don’t Look Back in Anger» – Oasis (προ-ρεφρέν F → Fm → C)"
       }),
       text({
         "de": "„Wake Me Up When September Ends“ – Green Day",
@@ -882,7 +935,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Wake Me Up When September Ends» — Green Day",
         "ur": "«Wake Me Up When September Ends» – گرین ڈے",
         "ar": "«Wake Me Up When September Ends» – Green Day",
-        sv: "”Wake Me Up When September Ends” – Green Day"
+        sv: "”Wake Me Up When September Ends” – Green Day",
+        el: "«Wake Me Up When September Ends» – Green Day"
       }),
       text({
         "de": "Klassische Disney-Balladen & alte Filmabspänne",
@@ -897,7 +951,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "Золота класика балад Disney та кіномузики",
         "ur": "کلاسک ڈزنی بیلڈز اور سنہری فلمی اختتام",
         "ar": "أغاني ديزني الكلاسيكية وخاتمات أفلام العصر الذهبي",
-        sv: "Klassiska Disneyballader & slut i gamla Hollywoodfilmer"
+        sv: "Klassiska Disneyballader & slut i gamla Hollywoodfilmer",
+        el: "Κλασικές μπαλάντες της Disney και φινάλε παλιών ταινιών"
       })
     ]
   },
@@ -917,7 +972,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Хроматичний хід («Creep»)",
       "ur": "کرومیٹک سُر چڑھاؤ («Creep»)",
       "ar": "الصعود الكروماتي الداخلي («Creep»)",
-      sv: "Den kromatiska stegringen (”Creep”)"
+      sv: "Den kromatiska stegringen (”Creep”)",
+      el: "Η χρωματική ανάβαση («Creep»)"
     }),
     formula: "I – III7 – IV – iv",
     tag: text({
@@ -933,7 +989,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Класика туги",
       "ur": "دل گرفتہ کلاسک",
       "ar": "كلاسيكي الشجن",
-      sv: "Hjärtesorgsklassiker"
+      sv: "Hjärtesorgsklassiker",
+      el: "Κλασικό για ραγισμένες καρδιές"
     }),
     tagClass: "tag-lilac",
     bars: ["I", "III7", "IV", "iv"],
@@ -950,7 +1007,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Прислухайся до внутрішнього голосу: **C (I)** тримає ноту **G**; несподіваний мажорний **E7 (III7)** піднімає її до **G#**; **F (IV)** веде ще вище до **A**; а **Fm (iv)** опускає до щемливої **Ab**. Ця нитка (**G → G# → A → Ab**) тримає всю магію.",
       "ur": "اندرونی آواز سنیں: **C (I)** میں **G** ہے؛ غیر متوقع میجر **E7 (III7)** اسے **G#** پر اٹھاتا ہے؛ **F (IV)** میں **A** بنتا ہے؛ اور **Fm (iv)** درد کے ساتھ **Ab** پر اتر آتا ہے۔ یہ باریک لکیر (**G → G# → A → Ab**) پورا جادو کرتی ہے۔",
       "ar": "أصغِ إلى الصوت الداخلي الخفي: يحتفظ **C (I)** بنغمة **G**؛ ويرفعها التآلف الكبير غير المتوقع **E7 (III7)** إلى **G#**؛ ويصعد بها **F (IV)** إلى **A**؛ ثم يُسقطها **Fm (iv)** بشجن إلى **Ab**. هذا الخيط الكروماتي الرقيق (**G → G# → A → Ab**) يُمسك التتابع بأكمله.",
-      sv: "Lyssna efter den dolda innerstämman: i C-dur (**I**) ligger **G**, det oväntade durackordet **E7 (III7)** lyfter det till **Giss**, **F-dur (IV)** stiger vidare till **A** och **f-moll (iv)** låter det vemodigt sjunka till **Ass**. En diskret melodilinje (**G → Giss → A → Ass**) håller ihop hela låten känslomässigt."
+      sv: "Lyssna efter den dolda innerstämman: i C-dur (**I**) ligger **G**, det oväntade durackordet **E7 (III7)** lyfter det till **Giss**, **F-dur (IV)** stiger vidare till **A** och **f-moll (iv)** låter det vemodigt sjunka till **Ass**. En diskret melodilinje (**G → Giss → A → Ass**) håller ihop hela låten känslomässigt.",
+      el: "Πρόσεξε την κρυμμένη εσωτερική φωνή: η **C (I)** κρατά τη **σολ**, η αναπάντεχη μείζονα **E7 (III7)** την ανεβάζει στη **σολ♯**, η **F (IV)** ανεβαίνει στη **λα** και η **Fm (iv)** πέφτει με συγκίνηση στη **λα♭**. Αυτό το λεπτό χρωματικό νήμα (**σολ → σολ♯ → λα → λα♭**) κρατά ενωμένη όλη τη διαδοχή."
     }),
     songs: [
       text({
@@ -966,7 +1024,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Creep» — Radiohead",
         "ur": "«Creep» – ریڈیو ہیڈ",
         "ar": "«Creep» – Radiohead",
-        sv: "”Creep” – Radiohead"
+        sv: "”Creep” – Radiohead",
+        el: "«Creep» – Radiohead"
       }),
       text({
         "de": "„The Air That I Breathe“ – The Hollies",
@@ -981,7 +1040,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«The Air That I Breathe» — The Hollies",
         "ur": "«The Air That I Breathe» – دی ہولیز",
         "ar": "«The Air That I Breathe» – The Hollies",
-        sv: "”The Air That I Breathe” – The Hollies"
+        sv: "”The Air That I Breathe” – The Hollies",
+        el: "«The Air That I Breathe» – The Hollies"
       }),
       text({
         "de": "„Get Free“ – Lana Del Rey",
@@ -996,7 +1056,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Get Free» — Лана Дель Рей",
         "ur": "«Get Free» – لانا ڈیل رے",
         "ar": "«Get Free» – Lana Del Rey",
-        sv: "”Get Free” – Lana Del Rey"
+        sv: "”Get Free” – Lana Del Rey",
+        el: "«Get Free» – Lana Del Rey"
       })
     ]
   },
@@ -1016,7 +1077,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "«Королівська дорога» (Ōdō Shinkō)",
       "ur": "«شاہی راستہ» (Ōdō Shinkō)",
       "ar": "«الطريق الملكي» (Ōdō Shinkō)",
-      sv: "”Royal Road” (Ōdō shinkō)"
+      sv: "”Royal Road” (Ōdō shinkō)",
+      el: "Ο «βασιλικός δρόμος» (Ōdō Shinkō)"
     }),
     formula: "IV – V – iii – vi",
     tag: text({
@@ -1032,7 +1094,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "J-Pop і саундтрек аніме",
       "ur": "جے پاپ اور اینیمے",
       "ar": "بوب ياباني وأنيمي",
-      sv: "J-pop- & animehymn"
+      sv: "J-pop- & animehymn",
+      el: "Ύμνος της J-Pop και των anime"
     }),
     tagClass: "tag-sage",
     bars: ["IV", "V", "iii", "vi"],
@@ -1049,7 +1112,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Улюблений японський зворот: музика стартує вже в русі з **IV**, розганяється через **V**, але оминає **I**, ковзаючи через **iii** у **vi**. Відмова від прямої зупинки створює безперервний окрилений політ.",
       "ur": "جاپانی پاپ موسیقی میں کورڈ سلسلوں کا شاہی راستہ کہلاتا ہے: یہ سیدھا **IV** پر دوڑ شروع کرتا ہے، **V** سے گزرتا ہے، اور **I** کو چکمہ دے کر **iii** اور **vi** پر پھسل جاتا ہے — جس سے مسلسل اڑان کا احساس رہتا ہے۔",
       "ar": "يُحتفى به في البوب الياباني باعتباره الطريق الملكي لتتابعات التآلفات: ينطلق مباشرةً في الحركة من **IV**، ويمرّ مسرعاً بـ **V**، ثم يتجاوز **I** تماماً لينساب عبر **iii** و **vi**. تجنّب الاستقرار التام يولّد ذلك الزخم المحلّق الذي لا يهدأ.",
-      sv: "I japansk pop kallas den här ackordföljden för kungsvägen: den startar mitt i rörelsen på **IV**, rusar förbi **V**, väjer helt för **I** och glider i stället genom **iii** och **vi**. Just för att den aldrig löser upp helt får den sin andlösa, svävande soundtrackkänsla."
+      sv: "I japansk pop kallas den här ackordföljden för kungsvägen: den startar mitt i rörelsen på **IV**, rusar förbi **V**, väjer helt för **I** och glider i stället genom **iii** och **vi**. Just för att den aldrig löser upp helt får den sin andlösa, svävande soundtrackkänsla.",
+      el: "Στην ιαπωνική ποπ θεωρείται ο βασιλικός δρόμος των διαδοχών: ξεκινά κατευθείαν με κίνηση στη **IV**, περνά με φόρα από τη **V** και αντί για την **I** γλιστρά στη **iii** και τη **vi**. Επειδή αποφεύγει την πλήρη λύση, αποκτά την ορμή που κόβει την ανάσα, σαν σε σάουντρακ."
     }),
     songs: [
       text({
@@ -1065,7 +1129,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Stay With Me» — Мікі Мацубара (City Pop)",
         "ur": "«Stay With Me» – مکی ماتسوبارا (City Pop)",
         "ar": "«Stay With Me» – Miki Matsubara (City Pop)",
-        sv: "”Stay With Me” – Miki Matsubara (city pop)"
+        sv: "”Stay With Me” – Miki Matsubara (city pop)",
+        el: "«Stay With Me» – Miki Matsubara (City Pop)"
       }),
       text({
         "de": "„Never Gonna Give You Up“ – Rick Astley (Refrain)",
@@ -1080,7 +1145,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Never Gonna Give You Up» — Рік Естлі (приспів)",
         "ur": "«Never Gonna Give You Up» – رک ایسٹلی (کورس)",
         "ar": "«Never Gonna Give You Up» – Rick Astley (اللازمة)",
-        sv: "”Never Gonna Give You Up” – Rick Astley (refräng)"
+        sv: "”Never Gonna Give You Up” – Rick Astley (refräng)",
+        el: "«Never Gonna Give You Up» – Rick Astley (ρεφρέν)"
       }),
       text({
         "de": "Unzählige Anime-Openings & Nintendo-Soundtracks (z. B. Mario Kart / Zelda)",
@@ -1095,7 +1161,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "Сотні саундтреків аніме та ігор Nintendo",
         "ur": "بے شمار اینیمے اوپننگز اور زیلڈا / ماریو کارٹ تھیمز",
         "ar": "عدد لا يُحصى من شارات الأنيمي وألحان نينتندو (مثل Mario Kart / Zelda)",
-        sv: "Otaliga animeintron & Nintendoteman (t.ex. Mario Kart / Zelda)"
+        sv: "Otaliga animeintron & Nintendoteman (t.ex. Mario Kart / Zelda)",
+        el: "Αμέτρητα τραγούδια έναρξης anime και θέματα της Nintendo (π.χ. Mario Kart / Zelda)"
       })
     ]
   },
@@ -1115,7 +1182,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Затримання на домінанті (sus4)",
       "ur": "سسپینڈڈ ڈومیننٹ حل (sus4)",
       "ar": "حلّ الدرجة المسيطرة المعلّقة (sus4)",
-      sv: "Förhållningen som löser upp sig (sus4)"
+      sv: "Förhållningen som löser upp sig (sus4)",
+      el: "Η λύση της καθυστέρησης (sus4)"
     }),
     formula: "I – IV – Vsus4 – V – I",
     tag: text({
@@ -1131,7 +1199,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Шляхетне затримання",
       "ur": "نفیس تعلیق",
       "ar": "تعليق أنيق",
-      sv: "Elegant spänning"
+      sv: "Elegant spänning",
+      el: "Κομψή ένταση"
     }),
     tagClass: "tag-sage",
     bars: ["I", "IV", "Vsus4", "V", "I"],
@@ -1148,7 +1217,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "В акорді **Vsus4** велику терцію домінанти (**B** в акорді G) тимчасово замінює чиста кварта (**C**). Це прозоре, дзвінке зависання чисто опускається на півтон (**C → B**) у справжню **V**, а далі розв’язується в **I**.",
       "ur": "**Vsus4** پر ڈومیننٹ کا میجر تھرڈ (G کورڈ میں **B**) روک کر اس کی جگہ فورتھ (**C**) بجایا جاتا ہے۔ یہ دھاتی چمک نرمی سے آدھا قدم نیچے (**C → B**) اتر کر خالص **V** اور پھر **I** بن جاتی ہے۔",
       "ar": "في **Vsus4**، تُؤجَّل الثالثة الكبيرة للدرجة المسيطرة (**B** في تآلف G) وتحلّ محلها الرابعة (**C**). ثم يذوب هذا التعليق المتلألئ بسلاسة نصف خطوة إلى الأسفل (**C → B**) نحو **V** النقي قبل أن ينفرج إلى **I**.",
-      sv: "I **Vsus4** hålls dominantackordets stora ters (**B** i G-dur) tillbaka en stund och ersätts av kvarten (**C**). Det ger en svävande, metallisk spänning som i nästa slag löses upp med det lilla steget **C → B** till den riktiga dominanten **V** och sedan till **I**."
+      sv: "I **Vsus4** hålls dominantackordets stora ters (**B** i G-dur) tillbaka en stund och ersätts av kvarten (**C**). Det ger en svävande, metallisk spänning som i nästa slag löses upp med det lilla steget **C → B** till den riktiga dominanten **V** och sedan till **I**.",
+      el: "Στη **Vsus4** η μεγάλη τρίτη της δεσπόζουσας (η **σι** σε μια συγχορδία G) κρατιέται πίσω και τη θέση της παίρνει η τετάρτη (**ντο**). Αυτή η λαμπερή, σχεδόν μεταλλική καθυστέρηση κατεβαίνει ένα ημιτόνιο (**ντο → σι**), γίνεται καθαρή **V** και μετά λύνεται στην **I**."
     }),
     songs: [
       text({
@@ -1164,7 +1234,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Crazy Little Thing Called Love» — Queen",
         "ur": "«Crazy Little Thing Called Love» – کوئین",
         "ar": "«Crazy Little Thing Called Love» – Queen",
-        sv: "”Crazy Little Thing Called Love” – Queen"
+        sv: "”Crazy Little Thing Called Love” – Queen",
+        el: "«Crazy Little Thing Called Love» – Queen"
       }),
       text({
         "de": "„Pinball Wizard“ – The Who",
@@ -1179,7 +1250,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Pinball Wizard» — The Who",
         "ur": "«Pinball Wizard» – دی ہو",
         "ar": "«Pinball Wizard» – The Who",
-        sv: "”Pinball Wizard” – The Who"
+        sv: "”Pinball Wizard” – The Who",
+        el: "«Pinball Wizard» – The Who"
       }),
       text({
         "de": "„The Scientist“ / Piano-Hymnen von Coldplay",
@@ -1194,7 +1266,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«The Scientist» / фортепіанні гімни Coldplay",
         "ur": "«The Scientist» / کولڈ پلے پیانو نغمے",
         "ar": "«The Scientist» وأناشيد البيانو لفرقة Coldplay",
-        sv: "”The Scientist” / Coldplays pianohymner"
+        sv: "”The Scientist” / Coldplays pianohymner",
+        el: "«The Scientist» / ύμνοι των Coldplay στο πιάνο"
       })
     ]
   },
@@ -1214,7 +1287,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Перерваний каданс",
       "ur": "دھوکا دہی کیڈنس (Deceptive)",
       "ar": "القفلة المخادعة",
-      sv: "Den bedrägliga kadensen"
+      sv: "Den bedrägliga kadensen",
+      el: "Η απατηλή πτώση"
     }),
     formula: "I – IV – V – vi",
     tag: text({
@@ -1230,7 +1304,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Емоційний поворот",
       "ur": "جذباتی موڑ",
       "ar": "انعطافة عاطفية",
-      sv: "Känslosam vändning"
+      sv: "Känslosam vändning",
+      el: "Συναισθηματική ανατροπή"
     }),
     tagClass: "tag-lilac",
     bars: ["I", "IV", "V", "vi"],
@@ -1247,7 +1322,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Після **I – IV – V** мозок на 100% чекає урочистого **I**. Ввідний тон справді доходить до C — але бас унизу підставляє **A** замість C (виходить **ля мінор**). Миттєвий сюрприз із мурашками!",
       "ur": "**I – IV – V** کے بعد دماغ سو فیصد فاتحانہ **I** میجر کی توقع کر رہا ہوتا ہے۔ اوپری سُر C پر جاتا بھی ہے — مگر نیچے باس C کے بجائے **A** بجا کر **A مائنر** میں بدل دیتا ہے۔ فوری حیرت!",
       "ar": "بعد **I – IV – V**، يكون دماغك مهيّأً بنسبة 100% لتوقع وصول منتصر إلى **I** الكبير. تحلّ النغمة الحساسة فعلاً إلى C — لكن في الأسفل يضع الباس نغمة **A** بدلاً من C (فينتج **لا صغير**). مفاجأة فورية تبعث القشعريرة!",
-      sv: "Efter **I – IV – V** är hjärnan 100 % inställd på att få höra det förlösande durackordet **I**. Ledtonen löses visserligen upp till grundtonen C, men under den lägger basen ett **A** i stället för ett **C** (a-moll i stället för C-dur). Resultatet blir ett oväntat, eftertänksamt gåshudsögonblick."
+      sv: "Efter **I – IV – V** är hjärnan 100 % inställd på att få höra det förlösande durackordet **I**. Ledtonen löses visserligen upp till grundtonen C, men under den lägger basen ett **A** i stället för ett **C** (a-moll i stället för C-dur). Resultatet blir ett oväntat, eftertänksamt gåshudsögonblick.",
+      el: "Μετά το **I – IV – V** το μυαλό σου περιμένει με σιγουριά μια θριαμβευτική **I** σε μείζονα. Ο προσαγωγέας λύνεται πράγματι στη ντο, αλλά από κάτω το μπάσο παίζει **λα** αντί για ντο (και βγαίνει **Am**). Μια έκπληξη που φέρνει ανατριχίλα!"
     }),
     songs: [
       text({
@@ -1263,7 +1339,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Hallelujah» — Леонард Коен (на словах «the minor fall, the major lift…»)",
         "ur": "«Hallelujah» – لیونارڈ کوہن (“the minor fall, the major lift…”)",
         "ar": "«Hallelujah» – Leonard Cohen (تحديداً عند «the minor fall, the major lift…»)",
-        sv: "”Hallelujah” – Leonard Cohen (precis vid ”the minor fall, the major lift…”)"
+        sv: "”Hallelujah” – Leonard Cohen (precis vid ”the minor fall, the major lift…”)",
+        el: "«Hallelujah» – Leonard Cohen (ακριβώς στο «the minor fall, the major lift…»)"
       }),
       text({
         "de": "„Livin’ on a Prayer“ – Bon Jovi",
@@ -1278,7 +1355,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Livin’ on a Prayer» — Bon Jovi",
         "ur": "«Livin’ on a Prayer» – بون جووی",
         "ar": "«Livin’ on a Prayer» – Bon Jovi",
-        sv: "”Livin’ on a Prayer” – Bon Jovi"
+        sv: "”Livin’ on a Prayer” – Bon Jovi",
+        el: "«Livin’ on a Prayer» – Bon Jovi"
       }),
       text({
         "de": "Zahlreiche Filmmusik-Höhepunkte (Hans Zimmer, John Williams)",
@@ -1293,7 +1371,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "Кульмінації симфонічних кіносаундтреків (Ганс Циммер, Джон Вільямс)",
         "ur": "بڑے فلمی عروج (ہانس زمر، جان ولیمز)",
         "ar": "ذروات الموسيقى التصويرية الكبرى (هانز زيمر، جون ويليامز)",
-        sv: "Filmmusikens stora höjdpunkter (Hans Zimmer, John Williams)"
+        sv: "Filmmusikens stora höjdpunkter (Hans Zimmer, John Williams)",
+        el: "Μεγάλες κορυφώσεις κινηματογραφικής μουσικής (Hans Zimmer, John Williams)"
       })
     ]
   },
@@ -1313,7 +1392,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "«Каданс Маріо» (Фанфара перемоги)",
       "ur": "«ماریو کیڈنس» (فتح کی گونج)",
       "ar": "«قفلة ماريو» (نغمة الانتصار)",
-      sv: "”Mariokadensen” (segerfanfar)"
+      sv: "”Mariokadensen” (segerfanfar)",
+      el: "Η «πτώση του Mario» (φανφάρα της νίκης)"
     }),
     formula: "I – ♭VI – ♭VII – I",
     tag: text({
@@ -1329,7 +1409,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Відеоігрова фанфара",
       "ur": "گیم فین فیئر",
       "ar": "نغمة ألعاب الفيديو",
-      sv: "Tv-spel & fanfar"
+      sv: "Tv-spel & fanfar",
+      el: "Βιντεοπαιχνίδι και φανφάρα"
     }),
     tagClass: "tag-peach",
     bars: ["I", "bVI", "bVII", "I"],
@@ -1346,7 +1427,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Два яскраві мажорні тризвуки з однойменного мінору — **♭VI (ля♭ мажор)** і **♭VII (сі♭ мажор)** — впевнено крокують цілими тонами вгору (**Ab → Bb → C**), даруючи чистий тріумф і завершення рівня!",
       "ur": "متوازی مائنر سے لیے گئے دو نڈر میجر کورڈز — **⁦♭VI⁩ (Ab میجر)** اور **⁦♭VII⁩ (Bb میجر)** — پورے قدموں سے چڑھتے ہوئے (**Ab → Bb → C**) فتح، مہم جوئی اور لیول مکمل ہونے کی خوشی بکھیرتے ہیں!",
       "ar": "تآلفان كبيران جريئان مستعاران مباشرةً من السلم الصغير الموازي — **⁦♭VI⁩ (لا بيمول كبير)** و **⁦♭VII⁩ (سي بيمول كبير)** — يصعدان بخطوات كاملة (**Ab → Bb → C**)، ليمنحا دفعة فورية من الانتصار والمغامرة وإتمام المرحلة!",
-      sv: "Här dyker två kraftiga durackord från mollvärlden plötsligt upp: **♭VI (Ass-dur)** och **♭VII (Bess-dur)**. När basen hjältemodigt marscherar uppåt i heltonssteg (**Ass → Bess → C**) kommer direkt den där triumferande känslan av seger, äventyr och avklarad bana!"
+      sv: "Här dyker två kraftiga durackord från mollvärlden plötsligt upp: **♭VI (Ass-dur)** och **♭VII (Bess-dur)**. När basen hjältemodigt marscherar uppåt i heltonssteg (**Ass → Bess → C**) kommer direkt den där triumferande känslan av seger, äventyr och avklarad bana!",
+      el: "Δύο δυνατές μείζονες συγχορδίες δανεισμένες από την ομώνυμη ελάσσονα, η **♭VI (A♭)** και η **♭VII (B♭)**, ανεβαίνουν με βήματα ενός τόνου (**A♭ → B♭ → C**) και φέρνουν αμέσως την αίσθηση της νίκης, της περιπέτειας και της πίστας που ολοκληρώθηκε!"
     }),
     songs: [
       text({
@@ -1362,7 +1444,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Super Mario Bros.» — фанфара завершення рівня (Nintendo)",
         "ur": "«Super Mario Bros.» – لیول مکمل ہونے کا نغمہ (نن ٹینڈو)",
         "ar": "«Super Mario Bros.» – نغمة إنهاء المرحلة (Nintendo)",
-        sv: "”Super Mario Bros.” – fanfaren när banan är klar (Nintendo)"
+        sv: "”Super Mario Bros.” – fanfaren när banan är klar (Nintendo)",
+        el: "«Super Mario Bros.» – φανφάρα τέλους πίστας (Nintendo)"
       }),
       text({
         "de": "„With a Little Help from My Friends“ – The Beatles / Joe Cocker (Schluss)",
@@ -1377,7 +1460,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«With a Little Help from My Friends» — The Beatles / Джо Кокер (фінал)",
         "ur": "«With a Little Help from My Friends» – دی بیٹلز / جو کوکر",
         "ar": "«With a Little Help from My Friends» – The Beatles / Joe Cocker (النهاية)",
-        sv: "”With a Little Help from My Friends” – The Beatles / Joe Cocker (slutet)"
+        sv: "”With a Little Help from My Friends” – The Beatles / Joe Cocker (slutet)",
+        el: "«With a Little Help from My Friends» – The Beatles / Joe Cocker (φινάλε)"
       }),
       text({
         "de": "„P.S. I Love You“ – The Beatles & klassische Rock-Outros",
@@ -1392,7 +1476,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«P.S. I Love You» — The Beatles та стадіонні рок-коди",
         "ur": "«P.S. I Love You» – دی بیٹلز اور کلاسک راک اختتام",
         "ar": "«P.S. I Love You» – The Beatles وخاتمات روك الملاعب الكلاسيكية",
-        sv: "”P.S. I Love You” – The Beatles & klassiska arenarockslut"
+        sv: "”P.S. I Love You” – The Beatles & klassiska arenarockslut",
+        el: "«P.S. I Love You» – The Beatles και κλασικά φινάλε ροκ συναυλιών"
       })
     ]
   },
@@ -1412,7 +1497,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Міксолідійський рок-каданс",
       "ur": "اسٹیڈیم راک کیڈنس (مکسولیڈین)",
       "ar": "قفلة روك الملاعب (الميكسوليدي)",
-      sv: "Arenarockskadensen (mixolydisk)"
+      sv: "Arenarockskadensen (mixolydisk)",
+      el: "Η πτώση των σταδίων (μιξολύδια)"
     }),
     formula: "I – ♭VII – IV – I",
     tag: text({
@@ -1428,7 +1514,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Роковий драйв",
       "ur": "راک اور انداز",
       "ar": "روك وثقة",
-      sv: "Rock & groove"
+      sv: "Rock & groove",
+      el: "Ροκ και γκρουβ"
     }),
     tagClass: "tag-sage",
     bars: ["I", "bVII", "IV", "I"],
@@ -1445,7 +1532,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Жодного книжного ввідного тону: заміна V на **♭VII (Bb у тональності C)** надає тоніці земної міксолідійської зухвалості. Від **I** легко падаєш на тон нижче до **♭VII** і могутньо повертаєшся крізь **IV**.",
       "ur": "نہ کوئی کلاسیکی لیڈنگ ٹون، نہ نصابی سختی: V کی جگہ **⁦♭VII⁩ (C میں Bb میجر)** لانے سے بے باک مکسولیڈین راک چال پیدا ہوتی ہے اور **IV** سے ہوتے ہوئے طاقت سے گھر واپسی ہوتی ہے۔",
       "ar": "بلا نغمة حساسة كلاسيكية وبلا رسمية أكاديمية: استبدال V بـ **⁦♭VII⁩ (سي بيمول كبير في دو)** يمنح درجة القرار خطوة روك ميكسوليدية متمردة وأصيلة. تهبط بسلاسة خطوة كاملة من **I** إلى **⁦♭VII⁩** وتعود بقوة إلى البيت عبر **IV**.",
-      sv: "Ingen vass ledton, inget stelt slut ur läroboken: med **♭VII (Bess-dur, med bess i stället för ledtonen b)** får C-dur en jordig, rebellisk rockkaraktär (mixolydisk skala). Från **I** faller du avslappnat en helton till **♭VII** och rullar sedan tungt hem via **IV**."
+      sv: "Ingen vass ledton, inget stelt slut ur läroboken: med **♭VII (Bess-dur, med bess i stället för ledtonen b)** får C-dur en jordig, rebellisk rockkaraktär (mixolydisk skala). Från **I** faller du avslappnat en helton till **♭VII** och rullar sedan tungt hem via **IV**.",
+      el: "Χωρίς κλασικό προσαγωγέα και χωρίς ακαδημαϊκή αυστηρότητα: όταν τη θέση της V παίρνει η **♭VII (B♭ σε Ντο μείζονα)**, η τονική αποκτά έναν γήινο, επαναστατικό μιξολύδιο χαρακτήρα. Πέφτεις άνετα έναν τόνο από την **I** στη **♭VII** και γυρίζεις με δύναμη στο σπίτι μέσα από την **IV**."
     }),
     songs: [
       text({
@@ -1461,7 +1549,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Sweet Child o’ Mine» — Guns N’ Roses",
         "ur": "«Sweet Child o’ Mine» – گنز اینڈ روزز",
         "ar": "«Sweet Child o’ Mine» – Guns N’ Roses",
-        sv: "”Sweet Child o’ Mine” – Guns N’ Roses"
+        sv: "”Sweet Child o’ Mine” – Guns N’ Roses",
+        el: "«Sweet Child o’ Mine» – Guns N’ Roses"
       }),
       text({
         "de": "„Sympathy for the Devil“ – The Rolling Stones",
@@ -1476,7 +1565,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Sympathy for the Devil» — The Rolling Stones",
         "ur": "«Sympathy for the Devil» – دی رولنگ اسٹونز",
         "ar": "«Sympathy for the Devil» – The Rolling Stones",
-        sv: "”Sympathy for the Devil” – The Rolling Stones"
+        sv: "”Sympathy for the Devil” – The Rolling Stones",
+        el: "«Sympathy for the Devil» – The Rolling Stones"
       }),
       text({
         "de": "„Hey Jude“ – The Beatles (Refrain-Outro)",
@@ -1491,7 +1581,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Hey Jude» — The Beatles (фінал)",
         "ur": "«Hey Jude» – دی بیٹلز (اختتامی ویمپ)",
         "ar": "«Hey Jude» – The Beatles (مقطع اللازمة المتكرر)",
-        sv: "”Hey Jude” – The Beatles (slutrefrängen)"
+        sv: "”Hey Jude” – The Beatles (slutrefrängen)",
+        el: "«Hey Jude» – The Beatles (λούπα του φινάλε)"
       }),
       text({
         "de": "„Royals“ – Lorde",
@@ -1506,7 +1597,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Royals» — Lorde",
         "ur": "«Royals» – لورڈ",
         "ar": "«Royals» – Lorde",
-        sv: "”Royals” – Lorde"
+        sv: "”Royals” – Lorde",
+        el: "«Royals» – Lorde"
       })
     ]
   },
@@ -1526,7 +1618,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Андалузький каданс",
       "ur": "اندلسی کیڈنس (Andalusian)",
       "ar": "القفلة الأندلسية",
-      sv: "Den andalusiska kadensen"
+      sv: "Den andalusiska kadensen",
+      el: "Η ανδαλουσιανή πτώση"
     }),
     formula: "vi – V – IV – III7",
     tag: text({
@@ -1542,7 +1635,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Фламенко й драма",
       "ur": "فلیمنکو اور ڈرامہ",
       "ar": "فلامنكو ودراما",
-      sv: "Flamenco & drama"
+      sv: "Flamenco & drama",
+      el: "Φλαμένκο και δράμα"
     }),
     tagClass: "tag-peach",
     bars: ["vi", "V", "IV", "III7"],
@@ -1559,7 +1653,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Століття пристрасті в чотирьох акордах: бас невпинно спускається сходинками (**A → G → F → E**), перш ніж спалахнути вогняним мажорним домінантсептакордом **E7 (III7)**, що приковує увагу перед новим колом.",
       "ur": "چار کورڈز میں صدیوں کا جوش: باس لگاتار قدم بہ قدم نیچے اترتا ہے (**A → G → F → E**) اور پھر شعلہ دار **E7 (III7)** پر بھڑک اٹھتا ہے، جس سے پورا چکر دوبارہ شروع ہونے کے لیے بے تاب ہو جاتا ہے۔",
       "ar": "قرون من الشغف في أربعة تآلفات: يهبط الباس بإصرار خطوةً تلو الأخرى (**A → G → F → E**) قبل أن يشتعل على الدرجة المسيطرة الكبيرة النارية **E7 (III7)**، مما يجذب الانتباه بحدة لتكرار الدورة.",
-      sv: "I århundraden själva sinnebilden för passion och drama: basen glider obevekligt nedåt steg för steg (**A → G → F → E**), tills det eldiga durackordet **E7 (III7)** riktar blicken uppåt igen och tänder kretsloppet på nytt."
+      sv: "I århundraden själva sinnebilden för passion och drama: basen glider obevekligt nedåt steg för steg (**A → G → F → E**), tills det eldiga durackordet **E7 (III7)** riktar blicken uppåt igen och tänder kretsloppet på nytt.",
+      el: "Αιώνες πάθους σε τέσσερις συγχορδίες: το μπάσο κατεβαίνει ασταμάτητα βήμα βήμα (**A → G → F → E**) και φτάνει στη φλογερή μείζονα δεσπόζουσα **E7 (III7)**, που τραβά αμέσως πίσω στην αρχή του κύκλου."
     }),
     songs: [
       text({
@@ -1575,7 +1670,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Hit the Road Jack» — Рей Чарльз",
         "ur": "«Hit the Road Jack» – رے چارلس",
         "ar": "«Hit the Road Jack» – Ray Charles",
-        sv: "”Hit the Road Jack” – Ray Charles"
+        sv: "”Hit the Road Jack” – Ray Charles",
+        el: "«Hit the Road Jack» – Ray Charles"
       }),
       text({
         "de": "„Smooth Criminal“ – Michael Jackson",
@@ -1590,7 +1686,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Smooth Criminal» — Майкл Джексон",
         "ur": "«Smooth Criminal» – مائیکل جیکسن",
         "ar": "«Smooth Criminal» – Michael Jackson",
-        sv: "”Smooth Criminal” – Michael Jackson"
+        sv: "”Smooth Criminal” – Michael Jackson",
+        el: "«Smooth Criminal» – Michael Jackson"
       }),
       text({
         "de": "„Sultans of Swing“ – Dire Straits (Ende des Verses)",
@@ -1605,7 +1702,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Sultans of Swing» — Dire Straits (фінал куплету)",
         "ur": "«Sultans of Swing» – ڈائر اسٹریٹس",
         "ar": "«Sultans of Swing» – Dire Straits (نهاية المقطع)",
-        sv: "”Sultans of Swing” – Dire Straits (versslut)"
+        sv: "”Sultans of Swing” – Dire Straits (versslut)",
+        el: "«Sultans of Swing» – Dire Straits (τέλος του κουπλέ)"
       }),
       text({
         "de": "„Stairway to Heaven“ – Led Zeppelin (Rock-Finale)",
@@ -1620,7 +1718,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Stairway to Heaven» — Led Zeppelin (фінальне гітарне соло)",
         "ur": "«Stairway to Heaven» – لیڈ زیپلن (راک اختتام)",
         "ar": "«Stairway to Heaven» – Led Zeppelin (خاتمة الروك)",
-        sv: "”Stairway to Heaven” – Led Zeppelin (rockfinalen)"
+        sv: "”Stairway to Heaven” – Led Zeppelin (rockfinalen)",
+        el: "«Stairway to Heaven» – Led Zeppelin (ροκ φινάλε)"
       })
     ]
   },
@@ -1640,7 +1739,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Джазовий зворот ii–V–I",
       "ur": "جاز ii–V–I ٹرن اراؤنڈ",
       "ar": "دورة الجاز ii–V–I",
-      sv: "Jazzens turnaround"
+      sv: "Jazzens turnaround",
+      el: "Το turnaround της τζαζ: ii–V–I"
     }),
     formula: "ii – V7 – I – I",
     tag: text({
@@ -1656,7 +1756,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Джаз і соул",
       "ur": "جاز اور سول",
       "ar": "جاز وسول",
-      sv: "Jazz & groove"
+      sv: "Jazz & groove",
+      el: "Τζαζ και γκρουβ"
     }),
     tagClass: "tag-sage",
     bars: ["ii", "V7", "I", "I"],
@@ -1673,7 +1774,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "У джазі й соулі м’який мінорний II ступінь (**ii**, Dm у до мажорі) замінює IV. У русі **ii → V7 → I** бас щоразу падає на чисту квінту (D → G → C) — найпотужніший природний рух основ у гармонії.",
       "ur": "جاز اور سول میں نرم مائنر سپرٹانک (**ii**، یعنی C میں Dm) IV کی جگہ لیتا ہے۔ **ii → V7 → I** میں ہر تبدیلی پر باس خالص ففتھ نیچے اترتا ہے (D → G → C) — مغربی ہارمونی کی مضبوط ترین حرکت۔",
       "ar": "في الجاز والسول، تحلّ الدرجة الثانية الصغيرة الدافئة (**ii**، Dm في دو) محل IV. والانتقال **ii → V7 → I** يُسقط الباس بمقدار خامسة تامة عند كل تغيير تآلف (D → G → C) — وهي أقوى حركة جذور طبيعية في الهارموني الغربي.",
-      sv: "I jazz och soul ersätter den mjuka subdominantparallellen (**ii**, i C-dur: Dm) ofta den vanliga IV. Från **ii** till **V7** till **I** faller basen en ren kvint i varje steg (D → G → C), den mest naturliga tyngdkraften i västerländsk musik."
+      sv: "I jazz och soul ersätter den mjuka subdominantparallellen (**ii**, i C-dur: Dm) ofta den vanliga IV. Från **ii** till **V7** till **I** faller basen en ren kvint i varje steg (D → G → C), den mest naturliga tyngdkraften i västerländsk musik.",
+      el: "Στην τζαζ και στη soul η ζεστή ελάσσονα συγχορδία της δεύτερης βαθμίδας (**ii**, Dm σε Ντο μείζονα) παίρνει τη θέση της IV. Στο **ii → V7 → I** το μπάσο κατεβαίνει σε κάθε αλλαγή κατά μια καθαρή πέμπτη (ρε → σολ → ντο), την πιο δυνατή φυσική κίνηση θεμελίων στη δυτική αρμονία."
     }),
     songs: [
       text({
@@ -1689,7 +1791,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Sunday Morning» — Maroon 5 (майже вся пісня на ii – V7 – I!)",
         "ur": "«Sunday Morning» – میرون 5 (تقریباً پورا گانا ii – V7 – I ہے!)",
         "ar": "«Sunday Morning» – Maroon 5 (الأغنية بأكملها تقريباً ii – V7 – I!)",
-        sv: "”Sunday Morning” – Maroon 5 (nästan hela låten är ii – V7 – I!)"
+        sv: "”Sunday Morning” – Maroon 5 (nästan hela låten är ii – V7 – I!)",
+        el: "«Sunday Morning» – Maroon 5 (σχεδόν όλο το τραγούδι είναι ii – V7 – I!)"
       }),
       text({
         "de": "„Autumn Leaves“ – Jazz-Standard",
@@ -1704,7 +1807,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Autumn Leaves» — джазовий стандарт",
         "ur": "«Autumn Leaves» – جاز اسٹینڈرڈ",
         "ar": "«Autumn Leaves» – معيار جاز",
-        sv: "”Autumn Leaves” – jazzstandard"
+        sv: "”Autumn Leaves” – jazzstandard",
+        el: "«Autumn Leaves» – στάνταρ της τζαζ"
       }),
       text({
         "de": "„Fly Me to the Moon“ – Frank Sinatra",
@@ -1719,7 +1823,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Fly Me to the Moon» — Френк Сінатра",
         "ur": "«Fly Me to the Moon» – فرینک سناٹرا",
         "ar": "«Fly Me to the Moon» – فرانك سيناترا",
-        sv: "”Fly Me to the Moon” – Frank Sinatra"
+        sv: "”Fly Me to the Moon” – Frank Sinatra",
+        el: "«Fly Me to the Moon» – Frank Sinatra"
       })
     ]
   },
@@ -1739,7 +1844,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Свінговий стандарт (I–vi–ii–V)",
       "ur": "سوئنگ اسٹینڈرڈ (I–vi–ii–V)",
       "ar": "معيار السوينغ (I–vi–ii–V)",
-      sv: "Swingstandarden (I–vi–ii–V)"
+      sv: "Swingstandarden (I–vi–ii–V)",
+      el: "Το στάνταρ του swing (I–vi–ii–V)"
     }),
     formula: "Imaj7 – vi – ii – V7 – Imaj7",
     tag: text({
@@ -1755,7 +1861,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Свінг і стандарти",
       "ur": "سوئنگ اور اسٹینڈرڈز",
       "ar": "سوينغ ومعايير",
-      sv: "Swing & standards"
+      sv: "Swing & standards",
+      el: "Swing και στάνταρ"
     }),
     tagClass: "tag-lilac",
     bars: ["Imaj7", "vi", "ii", "V7", "Imaj7"],
@@ -1772,7 +1879,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Старший джазовий брат ду-вопу: додавання великої септими до **Imaj7 (Cmaj7)** надає дому оксамитового полиску, перед тим як **vi → ii → V7** плавно прокотиться кварто-квінтовим колом.",
       "ur": "50ء کے ڈو-ووپ کا بالغ جاز رشتہ دار: **Imaj7 (Cmaj7)** میں میجر سیونتھ کی مخملی چمک آتی ہے، جس کے بعد **vi → ii → V7** سرکل آف ففتھس پر پھسلتا ہوا گھر لوٹتا ہے۔",
       "ar": "النسخة الجازية الناضجة من دو-ووب الخمسينيات: إضافة السابعة الكبيرة إلى **Imaj7 (Cmaj7)** تمنح درجة القرار بريقاً مخملياً قبل أن ينساب **vi → ii → V7** بنعومة حول دائرة الخامسات.",
-      sv: "50-talsföljdens vuxna jazzsyster: den stora septiman i **Imaj7 (Cmaj7)** ger hemmet en skimrande glans, innan **vi → ii → V7** svänger silkeslent genom takten längs kvintcirkeln."
+      sv: "50-talsföljdens vuxna jazzsyster: den stora septiman i **Imaj7 (Cmaj7)** ger hemmet en skimrande glans, innan **vi → ii → V7** svänger silkeslent genom takten längs kvintcirkeln.",
+      el: "Η ώριμη εκδοχή του doo-wop των ’50s στην τζαζ: με τη μεγάλη εβδόμη στην **Imaj7 (Cmaj7)** το σπίτι αποκτά βελούδινη λάμψη και μετά το **vi → ii → V7** γλιστρά ομαλά στον κύκλο των πεμπτών."
     }),
     songs: [
       text({
@@ -1788,7 +1896,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«I Got Rhythm» — Джордж Гершвін (Rhythm Changes)",
         "ur": "«I Got Rhythm» – جارج گرشون (Rhythm Changes)",
         "ar": "«I Got Rhythm» – جورج غيرشوين (Rhythm Changes)",
-        sv: "”I Got Rhythm” – George Gershwin (rhythm changes)"
+        sv: "”I Got Rhythm” – George Gershwin (rhythm changes)",
+        el: "«I Got Rhythm» – George Gershwin (Rhythm Changes)"
       }),
       text({
         "de": "„Blue Moon“ – Richard Rodgers",
@@ -1803,7 +1912,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Blue Moon» — Річард Роджерс",
         "ur": "«Blue Moon» – رچرڈ راجرز",
         "ar": "«Blue Moon» – ريتشارد رودجرز",
-        sv: "”Blue Moon” – Richard Rodgers"
+        sv: "”Blue Moon” – Richard Rodgers",
+        el: "«Blue Moon» – Richard Rodgers"
       }),
       text({
         "de": "„Heart and Soul“ – Hoagy Carmichael",
@@ -1818,7 +1928,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Heart and Soul» — Хоґі Кармайкл",
         "ur": "«Heart and Soul» – ہوگی کارمائیکل",
         "ar": "«Heart and Soul» – هوغي كارمايكل",
-        sv: "”Heart and Soul” – Hoagy Carmichael"
+        sv: "”Heart and Soul” – Hoagy Carmichael",
+        el: "«Heart and Soul» – Hoagy Carmichael"
       })
     ]
   },
@@ -1838,7 +1949,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Тритонова заміна",
       "ur": "ٹرائی ٹون متبادل (⁦♭II7⁩)",
       "ar": "استبدال الترايتون",
-      sv: "Tritonussubstitutionen"
+      sv: "Tritonussubstitutionen",
+      el: "Η αντικατάσταση τριτόνου"
     }),
     formula: "ii – ♭II7 – I – I",
     tag: text({
@@ -1854,7 +1966,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Таємна зброя джазу",
       "ur": "جاز کا خفیہ ہتھیار",
       "ar": "سلاح الجاز السري",
-      sv: "Jazzens hemliga vapen"
+      sv: "Jazzens hemliga vapen",
+      el: "Μυστικό όπλο της τζαζ"
     }),
     tagClass: "tag-peach",
     bars: ["ii", "bII7", "I", "I"],
@@ -1871,7 +1984,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Чому **Db7 (♭II7)** легко підміняє **G7 (V7)** у до мажорі? Тому що обидва септакорди містять точно той самий **тритон** напрямних звуків (**F і B/Cb**)! Водночас бас спускається бездоганною хроматичною лінією: **D → Db → C**.",
       "ur": "C میجر میں **Db7 (⁦♭II7⁩)** کیسے **G7 (V7)** کی جگہ لے سکتا ہے؟ کیونکہ دونوں میں عین ایک جیسے **ٹرائی ٹون** رہنما سُر (**F اور B/Cb**) موجود ہوتے ہیں! اس دوران باس کرومیٹک انداز میں سیدھا اترتا ہے: **D → Db → C**۔",
       "ar": "كيف يمكن لـ **Db7 (⁦♭II7⁩)** أن يحلّ محل **G7 (V7)** في دو الكبير؟ لأن التآلفين يشتركان في نغمتَي **الترايتون** الدليليتين نفسيهما (**F و B/Cb**)! وفي الأثناء، ينزلق الباس كروماتياً مباشرةً نحو القرار: **D → Db → C**.",
-      sv: "Varför får du i C-dur byta **G7 (V7)** mot **D♭7 (♭II7)**? För att båda ackorden bär på exakt samma **tritonus (F och B / Cess)**! Samtidigt glider basen mjukt nedåt i halvtonssteg: **D → Dess → C**."
+      sv: "Varför får du i C-dur byta **G7 (V7)** mot **D♭7 (♭II7)**? För att båda ackorden bär på exakt samma **tritonus (F och B / Cess)**! Samtidigt glider basen mjukt nedåt i halvtonssteg: **D → Dess → C**.",
+      el: "Πώς μπορεί η **D♭7 (♭II7)** να αντικαταστήσει τη **G7 (V7)** σε Ντο μείζονα; Γιατί και οι δύο συγχορδίες έχουν τις ίδιες νότες-οδηγούς σε **τρίτονο** (**φα και σι/ντο♭**)! Ταυτόχρονα το μπάσο γλιστρά χρωματικά κατευθείαν στο σπίτι: **ρε → ρε♭ → ντο**."
     }),
     songs: [
       text({
@@ -1887,7 +2001,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«The Girl from Ipanema» — Антоніу Карлус Жобім",
         "ur": "«The Girl from Ipanema» – انتونیو کارلوس جوبم",
         "ar": "«The Girl from Ipanema» – أنطونيو كارلوس جوبيم",
-        sv: "”The Girl from Ipanema” – Antônio Carlos Jobim"
+        sv: "”The Girl from Ipanema” – Antônio Carlos Jobim",
+        el: "«The Girl from Ipanema» – Antônio Carlos Jobim"
       }),
       text({
         "de": "Typische Schlusswendungen in Lo-Fi Hip-Hop, Neo-Soul und Gospel",
@@ -1902,7 +2017,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "Фірмові кадансові кінцівки в lo-fi hip-hop, нео-соулі та госпелі",
         "ur": "لو فائی ہپ ہاپ، نیو سول اور گاسپل کے مخصوص اختتامی موڑ",
         "ar": "الختامات المميزة في اللو-فاي هيب هوب والنيو-سول والغوسبل",
-        sv: "Typiska slutvändningar i lo-fi-hiphop, neosoul och gospel"
+        sv: "Typiska slutvändningar i lo-fi-hiphop, neosoul och gospel",
+        el: "Χαρακτηριστικά κλεισίματα στο lo-fi hip-hop, στη neo-soul και στο γκόσπελ"
       })
     ]
   },
@@ -1922,7 +2038,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Домінантний блюзовий каданс",
       "ur": "ڈومیننٹ بلوز کیڈنس",
       "ar": "قفلة البلوز الدومينانت",
-      sv: "Blueskadensen (dominantblues)"
+      sv: "Blueskadensen (dominantblues)",
+      el: "Η πτώση του μπλουζ (με συγχορδίες 7)"
     }),
     formula: "I7 – IV7 – I7 – V7 – IV7 – I7",
     tag: text({
@@ -1938,7 +2055,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Блюз і рок-н-рол",
       "ur": "بلوز اور راک اینڈ رول",
       "ar": "بلوز وروك أند رول",
-      sv: "Blues & rock’n’roll"
+      sv: "Blues & rock’n’roll",
+      el: "Μπλουζ και rock’n’roll"
     }),
     tagClass: "tag-peach",
     bars: ["I7", "IV7", "I7", "V7", "IV7", "I7"],
@@ -1955,7 +2073,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Класична теорія берегла септакорд лише для V ступеня. Блюз порушив це правило й приправив кожен головний акорд (**I7, IV7, V7**) пряним тертям великої терції та малої септими — чистий характер блюзу.",
       "ur": "کلاسیکی ہارمونی سیونتھ کورڈ صرف V کے لیے رکھتی ہے۔ بلوز یہ قاعدہ توڑ کر ہر مرکزی کورڈ (**I7, IV7, V7**) میں میجر تھرڈ اور فلیٹ سیونتھ کی کھردری چمک شامل کر دیتا ہے — خالص بلوز انداز۔",
       "ar": "تقصر الهارمونية الكلاسيكية تآلفات الدومينانت السباعية على الدرجة V وحدها. لكن البلوز يكسر هذه القاعدة ويُتبّل كل تآلف رئيسي (**I7, IV7, V7**) بالاحتكاك الخشن بين الثالثة الكبيرة والسابعة المخفضة — روح البلوز الخالصة.",
-      sv: "I klassisk harmonilära hör dominantseptimackord bara hemma på V. Bluesen struntar i den regeln och kryddar alla tre huvudackorden (**I7, IV7, V7**) med den sträva friktionen mellan stor ters och liten septima. Ren bluesattityd."
+      sv: "I klassisk harmonilära hör dominantseptimackord bara hemma på V. Bluesen struntar i den regeln och kryddar alla tre huvudackorden (**I7, IV7, V7**) med den sträva friktionen mellan stor ters och liten septima. Ren bluesattityd.",
+      el: "Η κλασική αρμονία κρατά τις συγχορδίες με μικρή εβδόμη τύπου δεσπόζουσας μόνο για τη V. Το μπλουζ πετά αυτόν τον κανόνα από το παράθυρο και δίνει σε κάθε κύρια συγχορδία (**I7, IV7, V7**) την τραχιά τριβή ανάμεσα σε μεγάλη τρίτη και μικρή εβδόμη. Καθαρό μπλουζ!"
     }),
     songs: [
       text({
@@ -1971,7 +2090,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Johnny B. Goode» — Чак Беррі",
         "ur": "«Johnny B. Goode» – چک بیری",
         "ar": "«Johnny B. Goode» – تشاك بيري",
-        sv: "”Johnny B. Goode” – Chuck Berry"
+        sv: "”Johnny B. Goode” – Chuck Berry",
+        el: "«Johnny B. Goode» – Chuck Berry"
       }),
       text({
         "de": "„Hound Dog“ – Elvis Presley",
@@ -1986,7 +2106,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Hound Dog» — Елвіс Преслі",
         "ur": "«Hound Dog» – ایلوس پریسلے",
         "ar": "«Hound Dog» – إلفيس بريسلي",
-        sv: "”Hound Dog” – Elvis Presley"
+        sv: "”Hound Dog” – Elvis Presley",
+        el: "«Hound Dog» – Elvis Presley"
       }),
       text({
         "de": "„Sweet Home Chicago“ – Robert Johnson / Blues Brothers",
@@ -2001,7 +2122,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "uk": "«Sweet Home Chicago» — Роберт Джонсон / The Blues Brothers",
         "ur": "«Sweet Home Chicago» – رابرٹ جانسن / دی بلوز برادرز",
         "ar": "«Sweet Home Chicago» – روبرت جونسون / The Blues Brothers",
-        sv: "”Sweet Home Chicago” – Robert Johnson / The Blues Brothers"
+        sv: "”Sweet Home Chicago” – Robert Johnson / The Blues Brothers",
+        el: "«Sweet Home Chicago» – Robert Johnson / The Blues Brothers"
       })
     ]
   }

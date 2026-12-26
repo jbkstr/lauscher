@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "uk": "Як це працює • Мелодії",
     "ur": "طریقہ کار • دھنیں",
     "ar": "كيف يعمل • الألحان",
-    sv: "Guide • Melodier"
+    sv: "Guide • Melodier",
+    el: "Οδηγός • Μελωδίες"
   }),
   title: text({
     "de": "So funktioniert das Melodie-Training",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "uk": "Як працює мелодичне тренування",
     "ur": "دھنوں کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب الألحان",
-    sv: "Så fungerar meloditräningen"
+    sv: "Så fungerar meloditräningen",
+    el: "Πώς λειτουργεί η εξάσκηση στις μελωδίες"
   }),
   lead: text({
     "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Nach einer kurzen Kadenz und einem Takt Einzähler hörst du eine Phrase und löst sie Ton für Ton. Dazu kommen Übungen zum Vergleichen, zum Heraushören einzelner Stimmen und zum Singen.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "uk": "Поєднай ладовий слух із ритмом просто на нотному стані: після короткого кадансу й такту відліку ти чуєш фразу та розв’язуєш її нота за нотою. Інші вправи вчать порівнювати, стежити за окремими голосами й співати.",
     "ur": "اپنی سولفیج سماعت کو ردھم کے ساتھ براہِ راست اسٹاف پر جوڑیں: ایک مختصر کیڈنس اور ایک بار گنتی کے بعد آپ ایک فقرہ سنتے اور اسے سُر بہ سُر حل کرتے ہیں۔ دوسری مشقیں موازنہ کرنا، ایک آواز کا پیچھا کرنا اور گانا سکھاتی ہیں۔",
     "ar": "ادمج أذن الصولفيج مع الإحساس بالإيقاع مباشرةً على المدرج: بعد قفلة قصيرة ومازورة عدّ تسمع جملة وتحلّها نغمة بعد نغمة. وفي تمارين أخرى تقارن الجمل وتتبع صوتاً واحداً وتغني.",
-    sv: "Kombinera ditt solfègeöra med riktig musikalisk frasering direkt i ett notsystem med fem linjer: efter en kort kadens och en takts inräkning hör du en fras och löser den ton för ton. I andra övningar jämför du fraser, följer enskilda stämmor och sjunger."
+    sv: "Kombinera ditt solfègeöra med riktig musikalisk frasering direkt i ett notsystem med fem linjer: efter en kort kadens och en takts inräkning hör du en fras och löser den ton för ton. I andra övningar jämför du fraser, följer enskilda stämmor och sjunger.",
+    el: "Συνδύασε το αυτί του σολφέζ με αληθινές μουσικές φράσεις, κατευθείαν στο πεντάγραμμο: μετά από μια σύντομη πτώση και ένα μέτρο προμέτρημα ακούς μια φράση και τη λύνεις νότα νότα. Σε άλλες ασκήσεις συγκρίνεις φράσεις, ακολουθείς μία φωνή και τραγουδάς."
   }),
   sections: html({
     de: `
@@ -476,6 +479,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Jazzfraser:</strong> Korta jazzmotiv, från att känna igen och komplettera till swingdiktat.</li>
         <li><strong>Sjung efter en stämma:</strong> Hör flera stämmor och sjung sedan den efterfrågade ensam. Bara tonföljden räknas.</li>
         <li><strong>Träffa melodier:</strong> Lauscher spelar en kort melodi, och du sjunger efter. Via mikrofonen får du återkoppling på varje ton.</li>
+      </ul>
+    `,
+    el: `
+      <h3>Μελωδίες με το αυτί</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Πτώση, προμέτρημα και πεντάγραμμο:</strong> Μια σταθερή διαδοχή 4 συγχορδιών (<code>I – vi – IV – V</code>) στερεώνει την τονικότητα στο αυτί σου. Ακολουθούν 1 μέτρο προμέτρημα και μια σύντομη φράση, κατευθείαν στο πεντάγραμμο.</li>
+        <li><strong>2. Διάλεξε τρόπο:</strong> Στη σελίδα της κατηγορίας διάλεξε <strong>Ρυθμική μελωδία</strong> (οι αξίες φαίνονται στο πεντάγραμμο και βρίσκεις το ύψος), <strong>Πλήρης υπαγόρευση</strong> (βρίσκεις το ύψος στα πλήκτρα <em>και</em> την αξία από κάτω, <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code>, με όποια σειρά θέλεις) ή <strong>Ομοιόμορφη (βασικά)</strong> (ίσα μισά για ήρεμη αρχή).</li>
+        <li><strong>3. Βήμα βήμα στο πεντάγραμμο:</strong> Μόλις βρεις ολόκληρη μια νότα, εμφανίζεται κάτω από το πεντάγραμμο το <strong>όνομά της στο σολφέζ</strong> (ή ο αριθμός βαθμίδας <code>1–7</code>) και συνεχίζεις στο επόμενο ερωτηματικό.</li>
+        <li><strong>4. Άκου ξανά ή πάτησε νότες:</strong> Με το <strong>▶ Αναπαραγωγή</strong> ακούς όποτε θέλεις ξανά όλη τη φράση, ενώ οι λυμένες νότες μένουν ορατές. Το <strong>Η νότα ξανά</strong> (ή το πάτημα σε μια λυμένη ή στην τωρινή νότα στο πεντάγραμμο) παίζει μόνο αυτή τη νότα με έναν σύντομο παλμό αναφοράς.</li>
+      </ul>
+
+      <h3>Επίπεδα, τονικότητες και χειρισμός</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1: Do–Fa:</strong> Σύντομες φράσεις από το κάτω τετράχορδο (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Επίπεδο 2: Sol–Do:</strong> Σύντομες φράσεις στην πάνω περιοχή με την ένταση (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Επίπεδο 3: Όλη η τονικότητα:</strong> Και οι επτά βαθμίδες του σολφέζ (από <code>Do</code> ως <code>Do</code>).</li>
+        <li><strong>Επίπεδο 4: Αρμονική ελάσσονα:</strong> Η ελάσσονα κλίμακα με υψωμένο προσαγωγέα (<code>Ti</code>).</li>
+        <li><strong>Επίπεδα 5 και 6: Μεγάλες φράσεις:</strong> Περισσότερες νότες και πηδήματα τρίφωνης, πρώτα σε μείζονα και μετά σε αρμονική ελάσσονα.</li>
+        <li><strong>Τονικότητα και έκταση:</strong> Πάνω από τη λίστα των επιπέδων διάλεξε <strong>Ντο μείζονα / Ντο ελάσσονα</strong> ή <strong>Τυχαίες τονικότητες</strong> και <strong>1 οκτάβα</strong> ή <strong>Πολλές οκτάβες</strong>. Η πρόοδος μετρά χωριστά για κάθε συνδυασμό. Το «Εξάσκηση και σε» σε ένα επίπεδο δείχνει τους άλλους συνδυασμούς που ξέρεις ήδη.</li>
+        <li><strong>Βοήθειες:</strong> Πάνω από το πεντάγραμμο ρυθμίζεις <strong>τονικότητα</strong>, <strong>Παλμός: Ναι/Όχι</strong> και <strong>τέμπο (BPM)</strong>. Από κάτω βρίσκονται <strong>Τονική (Do)</strong>, <strong>Αυτόματα επόμενο</strong> (κάτω αριστερά), <strong>Μόνο ακρόαση</strong> και <strong>εξέταση κατηγορίας</strong>.</li>
+      </ul>
+
+      <h3>Σύγκριση φράσεων και αναγνώριση χαρακτηριστικών</h3>
+      <p><strong>Βρες την αλλαγή:</strong> Σύγκρινε το A με το B. Στο επίπεδο 3 κάθε δύο χτύποι είναι ένα μέτρο. Στο επίπεδο 5 ακούς μόνο μία εκδοχή. Μέτρα από αριστερά και βρες τη λάθος νότα στην παρτιτούρα.</p>
+      <p><strong>Μουσικά χαρακτηριστικά:</strong> Η φράση δυναμώνει ή σιγανεύει; Πρόσεξε τα κενά για την άρθρωση και την απόσταση ανάμεσα στις νότες για το τέμπο. Η τρίτη πάνω από την τελευταία νότα σε βοηθά να ξεχωρίσεις μείζονα από ελάσσονα.</p>
+
+      <h3>Πολλές φωνές, τζαζ και τραγούδι</h3>
+      <ul class="article-steps-list">
+        <li><strong>Άκου τις φωνές:</strong> Πολλές φωνές ηχούν μαζί. Διάλεξε τις νότες της φωνής που ζητείται.</li>
+        <li><strong>Δύο ερωτήσεις ακρόασης:</strong> Άκου μια φράση και απάντησε και στις δύο ερωτήσεις πριν από τον έλεγχο.</li>
+        <li><strong>Φράσεις της τζαζ:</strong> Σύντομα μοτίβα της τζαζ, από την αναγνώριση και τη συμπλήρωση ως την υπαγόρευση με swing.</li>
+        <li><strong>Τραγούδησε μία φωνή:</strong> Άκου πολλές φωνές και μετά τραγούδησε μόνο αυτή που ζητείται. Μετρά μόνο η σειρά των υψών.</li>
+        <li><strong>Τραγούδησε μελωδίες:</strong> Ο Lauscher παίζει μια σύντομη μελωδία και την τραγουδάς. Το μικρόφωνο σου δείχνει πώς πήγε κάθε νότα.</li>
       </ul>
     `
   })

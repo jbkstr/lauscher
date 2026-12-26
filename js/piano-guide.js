@@ -144,27 +144,27 @@ function getPianoInversionLabel(invIdx) {
     return tr("Grundstellung", "Root Position", {
       fr: "État fondamental", es: "Posición fundamental", it: "Stato fondamentale", nl: "Grondligging", no: "Grunnstilling",
       pl: "Postać zasadnicza", tr: "Kök pozisyonu", uk: "Основний вид",
-      ur: "بنیادی پوزیشن", ar: "الوضع الأساسي", sv: "Grundläge"
+      ur: "بنیادی پوزیشن", ar: "الوضع الأساسي", sv: "Grundläge", el: "Ευθεία κατάσταση"
     });
   }
   if (invIdx === 1) {
     return tr("1. Umkehrung", "1st Inversion", {
       fr: "1er renversement", es: "1.ª inversión", it: "1° rivolto", nl: "1e omkering", no: "1. omvending",
       pl: "1. przewrót", tr: "1. Çevrim", uk: "1-ше обернення",
-      ur: "پہلی الٹ پوزیشن", ar: "الانقلاب الأول", sv: "1:a omvändningen"
+      ur: "پہلی الٹ پوزیشن", ar: "الانقلاب الأول", sv: "1:a omvändningen", el: "1η αναστροφή"
     });
   }
   if (invIdx === 2) {
     return tr("2. Umkehrung", "2nd Inversion", {
       fr: "2e renversement", es: "2.ª inversión", it: "2° rivolto", nl: "2e omkering", no: "2. omvending",
       pl: "2. przewrót", tr: "2. Çevrim", uk: "2-ге обернення",
-      ur: "دوسری الٹ پوزیشن", ar: "الانقلاب الثاني", sv: "2:a omvändningen"
+      ur: "دوسری الٹ پوزیشن", ar: "الانقلاب الثاني", sv: "2:a omvändningen", el: "2η αναστροφή"
     });
   }
   return tr("3. Umkehrung", "3rd Inversion", {
     fr: "3e renversement", es: "3.ª inversión", it: "3° rivolto", nl: "3e omkering", no: "3. omvending",
     pl: "3. przewrót", tr: "3. Çevrim", uk: "3-тє обернення",
-    ur: "تیسری الٹ پوزیشن", ar: "الانقلاب الثالث", sv: "3:e omvändningen"
+    ur: "تیسری الٹ پوزیشن", ar: "الانقلاب الثالث", sv: "3:e omvändningen", el: "3η αναστροφή"
   });
 }
 
@@ -468,7 +468,7 @@ function renderPianoGuideKeyboard(keyMeta, letters = FREEPLAY_ROOT_LETTERS) {
     <div class="freeplay-kb pg-kb" role="group" aria-label="${escapeHtml(tr("Klaviatur C3 bis E5", "Piano keyboard C3 to E5", {
       fr: "Clavier de Do3 à Mi5", es: "Teclado de Do3 a Mi5", it: "Tastiera da Do3 a Mi5", nl: "Klavier C3 tot E5", no: "Klaviatur C3 til E5",
       pl: "Klawiatura od C3 do E5", tr: "C3 – E5 Piyano Klavyesi", uk: "Клавіатура від C3 до E5",
-      ur: "پیانو کی بورڈ C3 سے E5", ar: "لوحة مفاتيح البيانو من C3 إلى E5", sv: "Klaviatur C3 till E5"
+      ur: "پیانو کی بورڈ C3 سے E5", ar: "لوحة مفاتيح البيانو من C3 إلى E5", sv: "Klaviatur C3 till E5", el: "Πλήκτρα πιάνου C3 έως E5"
     }))}">
       ${whites.join("")}
       ${blacks.join("")}

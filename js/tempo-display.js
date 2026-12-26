@@ -21,11 +21,11 @@ function isTempoBpmDisplayEnabled() {
 // Wortstufen 0–4 (sehr langsam … sehr schnell); auch das Nur-Hören-Tempo beim Notenlesen nutzt sie.
 function getTempoStepWord(step) {
   switch (step) {
-    case 0: return tr("Sehr langsam", "Very slow", { fr: "Très lent", es: "Muy lento", it: "Molto lento", nl: "Zeer langzaam", no: "Svært sakte", pl: "Bardzo wolno", tr: "Çok yavaş", uk: "Дуже повільно", ur: "بہت آہستہ", ar: "بطيء جداً", sv: "Mycket långsamt" });
-    case 1: return tr("Langsam", "Slow", { fr: "Lent", es: "Lento", it: "Lento", nl: "Langzaam", no: "Sakte", pl: "Wolno", tr: "Yavaş", uk: "Повільно", ur: "آہستہ", ar: "بطيء", sv: "Långsamt" });
-    case 3: return tr("Schnell", "Fast", { fr: "Rapide", es: "Rápido", it: "Veloce", nl: "Snel", no: "Raskt", pl: "Szybko", tr: "Hızlı", uk: "Швидко", ur: "تیز", ar: "سريع", sv: "Snabbt" });
-    case 4: return tr("Sehr schnell", "Very fast", { fr: "Très rapide", es: "Muy rápido", it: "Molto veloce", nl: "Zeer snel", no: "Svært raskt", pl: "Bardzo szybko", tr: "Çok hızlı", uk: "Дуже швидко", ur: "بہت تیز", ar: "سريع جداً", sv: "Mycket snabbt" });
-    default: return tr("Mittel", "Medium", { fr: "Moyen", es: "Medio", it: "Medio", nl: "Gemiddeld", no: "Middels", pl: "Średnio", tr: "Orta", uk: "Середньо", ur: "درمیانہ", ar: "متوسط", sv: "Medel" });
+    case 0: return tr("Sehr langsam", "Very slow", { fr: "Très lent", es: "Muy lento", it: "Molto lento", nl: "Zeer langzaam", no: "Svært sakte", pl: "Bardzo wolno", tr: "Çok yavaş", uk: "Дуже повільно", ur: "بہت آہستہ", ar: "بطيء جداً", sv: "Mycket långsamt", el: "Πολύ αργά" });
+    case 1: return tr("Langsam", "Slow", { fr: "Lent", es: "Lento", it: "Lento", nl: "Langzaam", no: "Sakte", pl: "Wolno", tr: "Yavaş", uk: "Повільно", ur: "آہستہ", ar: "بطيء", sv: "Långsamt", el: "Αργά" });
+    case 3: return tr("Schnell", "Fast", { fr: "Rapide", es: "Rápido", it: "Veloce", nl: "Snel", no: "Raskt", pl: "Szybko", tr: "Hızlı", uk: "Швидко", ur: "تیز", ar: "سريع", sv: "Snabbt", el: "Γρήγορα" });
+    case 4: return tr("Sehr schnell", "Very fast", { fr: "Très rapide", es: "Muy rápido", it: "Molto veloce", nl: "Zeer snel", no: "Svært raskt", pl: "Bardzo szybko", tr: "Çok hızlı", uk: "Дуже швидко", ur: "بہت تیز", ar: "سريع جداً", sv: "Mycket snabbt", el: "Πολύ γρήγορα" });
+    default: return tr("Mittel", "Medium", { fr: "Moyen", es: "Medio", it: "Medio", nl: "Gemiddeld", no: "Middels", pl: "Średnio", tr: "Orta", uk: "Середньо", ur: "درمیانہ", ar: "متوسط", sv: "Medel", el: "Μέση" });
   }
 }
 

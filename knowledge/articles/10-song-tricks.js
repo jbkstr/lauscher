@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Шпаргалка мелодій для інтервалів",
     "ur": "انٹرولز پہچاننے کے لیے مشہور دھنوں کے اشارے",
     "ar": "أفضل الأغاني الدليلية لتمييز المسافات",
-    sv: "De bästa låtarna att känna igen intervall med"
+    sv: "De bästa låtarna att känna igen intervall med",
+    el: "Τα καλύτερα τραγούδια για να αναγνωρίζεις διαστήματα"
   }),
   subtitle: text({
     "de": "Vom Kuckucksruf über Star Wars bis zu den Simpsons",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Відомі початки пісень — висхідні й низхідні підказки з першого тону",
     "ur": "Jaws کے سسپنس سے لے کر Star Wars اور The Simpsons تک",
     "ar": "من لحن Jaws إلى Star Wars و The Simpsons",
-    sv: "Från hajmotivet till Star Wars och Simpsons"
+    sv: "Från hajmotivet till Star Wars och Simpsons",
+    el: "Από το μοτίβο του «Jaws» ως το Star Wars και τους Simpsons"
   }),
   tag: text({
     "de": "Praxis-Guide",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Пам’ятки",
     "ur": "عملی رہنمائی",
     "ar": "دليل التمرين",
-    sv: "Praktisk guide"
+    sv: "Praktisk guide",
+    el: "Πρακτικός οδηγός"
   }),
   render: variants({
     de: () => `
@@ -1022,6 +1025,81 @@ registerArticle({
               <span>Somewhere Over the Rainbow</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P8">▶ Lyssna</button>
+          </div>
+        </div>
+      </div>
+    `,
+    el: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Άγκυρες μνήμης</span>
+        <h2>Αναγνώρισε αμέσως διαστήματα από γνωστές αρχές τραγουδιών</h2>
+        <p class="article-lead">
+          Ο πιο γρήγορος δρόμος για να αναγνωρίσεις ένα πήδημα είναι να το δέσεις με τις δύο πρώτες νότες μιας αξέχαστης μελωδίας. Εδώ είναι το σκονάκι σου για ανιόντα διαστήματα:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μικρή δευτέρα (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Θέμα του «Jaws» / Pink Panther</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μεγάλη δευτέρα (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Frère Jacques</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μικρή τρίτη (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μεγάλη τρίτη (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Καθαρή τετάρτη (P4)</strong>
+              <span>Harry Potter / Here Comes the Bride</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Τρίτονο (TT)</strong>
+              <span>The Simpsons («The Simp-sons») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Καθαρή πέμπτη (P5)</strong>
+              <span>Star Wars / Φεγγαράκι μου λαμπρό</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μεγάλη έκτη (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Άκου</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Καθαρή οκτάβα (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Άκου</button>
           </div>
         </div>
       </div>

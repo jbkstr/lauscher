@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
-    sv: "Guide • Tabulatur"
+    sv: "Guide • Tabulatur",
+    el: "Οδηγός • Ταμπλατούρα"
   }),
   title: text({
     "de": "So funktioniert „Griffe setzen“",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "uk": "Як працює «Пошук ладів»",
     "ur": "«انگلیاں رکھنا» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «وضع الأصابع»",
-    sv: "Så fungerar ”Sätt greppen”"
+    sv: "Så fungerar ”Sätt greppen”",
+    el: "Πώς λειτουργεί το «Βρες τα τάστα»"
   }),
   lead: text({
     "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "uk": "Тут ти ставиш усе самостійно: читаєш ноту або акорд і торкаєшся струни та ладу на грифі.",
     "ur": "یہاں آپ خود رکھتے ہیں: ایک سُر یا کورڈ پڑھیں اور فریٹ بورڈ پر تار اور فریٹ پر ٹیپ کریں۔",
     "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار.",
-    sv: "Här är det du som placerar: du läser en ton eller ett ackord och trycker på sträng och band på greppbrädan."
+    sv: "Här är det du som placerar: du läser en ton eller ett ackord och trycker på sträng och band på greppbrädan.",
+    el: "Εδώ τοποθετείς εσύ: διαβάζεις μια νότα ή μια συγχορδία και πατάς χορδή και τάστο στην ταστιέρα."
   }),
   sections: html({
     de: `
@@ -463,6 +466,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>Med tangentbordet</h4>
         <p>Med piltangenterna rör du dig över greppbrädan, Enter eller mellanslag trycker på fältet och Delete tömmer strängen. Är kortkommandon påslagna sätter en siffra bandet direkt på den aktuella strängen.</p>
+      </div>
+    `,
+    el: `
+      <h3>Πώς λειτουργεί ένας γύρος</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Διάβασε:</strong> Η σκηνή λέει μια νότα ή μια συγχορδία. Η ταστιέρα είναι όπως στην ταμπλατούρα, με την ψηλή χορδή επάνω.</li>
+        <li><strong>2. Βάλε:</strong> Πάτησε χορδή και τάστο. Κάθε νότα ηχεί. Στις συγχορδίες ένα δεύτερο πάτημα κάνει τη νότα <strong>X</strong>: αυτή τη χορδή δεν την παίζεις. Το τρίτο πάτημα αδειάζει ξανά τη θέση. Αν πατήσεις άλλο τάστο στην ίδια χορδή, μετακινείς το δάχτυλο.</li>
+        <li><strong>3. Έλεγξε:</strong> Οι νότες μετρούν αμέσως. Στις συγχορδίες πάτησε <strong>Έλεγχος</strong> όταν είναι έτοιμο το σχήμα σου.</li>
+        <li><strong>4. Λάθη:</strong> Σημειώνεται μόνο ό,τι δεν ταιριάζει. Μετά με τον <strong>Στόχο</strong> ακούς πώς πρέπει να ηχεί η συγχορδία. Με το <strong>Επόμενο</strong> βλέπεις τη λύση.</li>
+      </ul>
+
+      <h3>Τα πέντε επίπεδα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1, μία νότα:</strong> Φυσικές νότες ως το τάστο 4. Αρκεί ένα σωστό σημείο και μετά οι δακτύλιοι σου δείχνουν τα υπόλοιπα.</li>
+        <li><strong>Επίπεδο 2, όλα τα σημεία:</strong> Και οι δώδεκα νότες, σε τμήματα ως το τάστο 12. Εδώ ψάχνεις κάθε σημείο όπου βρίσκεται η νότα.</li>
+        <li><strong>Επίπεδο 3, ανοιχτές συγχορδίες:</strong> Οκτώ συγχορδίες με ανοιχτές χορδές.</li>
+        <li><strong>Επίπεδο 4, συγχορδίες με εβδόμη:</strong> Οκτώ ανοιχτές συγχορδίες με εβδόμη.</li>
+        <li><strong>Επίπεδο 5, μπαρέ και power chords:</strong> Σχήματα που μετακινούνται ως το τάστο 9, χωρίς ανοιχτές χορδές.</li>
+      </ul>
+      <p>Τα επίπεδα 1 και 2 υπάρχουν και για μπάσο, τα επίπεδα με συγχορδίες μόνο για κιθάρα.</p>
+
+      <h3>Πότε μετρά ένα σχήμα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Μόνο νότες της συγχορδίας:</strong> Καμία νότα δεν είναι ξένη και καμία δεν λείπει. Στις συγχορδίες με εβδόμη μπορεί να λείπει η πέμπτη, όπως στη συνηθισμένη C7.</li>
+        <li><strong>Η θεμέλιος κάτω:</strong> Η πιο χαμηλή νότα είναι η θεμέλιος.</li>
+        <li><strong>Να παίζεται:</strong> Φτάνουν τέσσερα δάχτυλα. Δεν χρειάζεται να είναι το πιο γνωστό σχήμα και συχνά αρκούν τρεις χορδές.</li>
+        <li><strong>Βουβές χορδές:</strong> Μια χορδή με X και μια χορδή που δεν άγγιξες μετρούν το ίδιο, δεν ηχεί καμία. Το X σε βοηθά να σκεφτείς, αλλά δεν είναι υποχρεωτικό. Μια ανοιχτή χορδή που ηχεί έχει το 0.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Με πληκτρολόγιο</h4>
+        <p>Με τα βέλη κινείσαι στην ταστιέρα, με Enter ή πλήκτρο διαστήματος πατάς το σημείο και με Delete αδειάζεις τη χορδή. Αν είναι ενεργές οι συντομεύσεις πληκτρολογίου, ένας αριθμός βάζει αυτό το τάστο στην τωρινή χορδή.</p>
       </div>
     `
   })

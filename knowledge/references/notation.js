@@ -2802,5 +2802,219 @@ registerRenderers("notation", {
       </div>
     </article>
   `;
+},
+  el: function renderNotationReferenceHTML_EL() {
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Το πεντάγραμμο</span>
+        <span class="k-ratio-chip">Γραμμές και διαστήματα</span>
+      </div>
+      <h4>Πώς γράφονται στο χαρτί το ύψος και ο χρόνος</h4>
+      <p>
+        Η σημειογραφία μοιάζει με διάγραμμα: ο <strong>κάθετος άξονας</strong> δείχνει το τονικό ύψος (πιο πάνω στο χαρτί = υψηλότερη συχνότητα, πιο κάτω = βαθύτερος ήχος) και ο <strong>οριζόντιος άξονας</strong> προχωρά στον χρόνο από αριστερά προς τα δεξιά.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Μέτρα πάντα από κάτω προς τα πάνω:</strong> Κάθε πεντάγραμμο έχει <strong>5 γραμμές</strong> (1η κάτω, 5η πάνω) και ανάμεσά τους <strong>4 διαστήματα</strong>.</li>
+        <li><strong>Εναλλάξ γραμμή – διάστημα – γραμμή:</strong> Από μια γραμμή στο αμέσως επόμενο διάστημα προχωράς ακριβώς <strong>ένα όνομα νότας</strong>, πάνω ή κάτω (<code>ντο → ρε → μι → φα → σολ → λα → σι</code>).</li>
+        <li><strong>Γιατί υπάρχουν τα κλειδιά:</strong> Οι πέντε γραμμές μόνες τους δεν έχουν ονόματα. Το <strong>κλειδί</strong> δένει μια συγκεκριμένη νότα αναφοράς σε μια γραμμή και έτσι βρίσκουν όλες οι γειτονικές τη θέση τους.</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. Ονόματα νοτών και οκτάβες</span>
+        <span class="k-ratio-chip" dir="ltr">Ντο2 • Ντο3 • Ντο4 • Ντο5</span>
+      </div>
+      <h4>Ποιο ντο; Αριθμοί οκτάβας, μεσαίο ντο και c'</h4>
+      <p>
+        Τα επτά ονόματα <code>ντο ρε μι φα σολ λα σι</code> επαναλαμβάνονται σε όλα τα πλήκτρα. Ένα όνομα μόνο του λέει λοιπόν <em>ποιο</em> πλήκτρο του σχεδίου εννοείς, όχι <em>πού</em> βρίσκεται. Με την οκτάβα ορίζεις ακριβώς ένα πλήκτρο: το <code>Ντο4</code> δεν είναι ένα οποιοδήποτε ντο, είναι το μεσαίο ντο.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Κάθε οκτάβα αρχίζει από ντο:</strong> Κάθε αριθμός οκτάβας ισχύει από <code>ντο</code> ως <code>σι</code> και αλλάζει μόνο στο επόμενο ντο. Γι’ αυτό το <code>Σι3</code> βρίσκεται ακριβώς <em>κάτω</em> από το <code>Ντο4</code> και όχι πάνω.</li>
+        <li><strong>Επιστημονική γραφή:</strong> Το μεσαίο ντο είναι <code>Ντο4</code> (διεθνώς C4) και το λα του κουρδίσματος <code>Λα4</code> (A4) = 440 Hz. Μία οκτάβα πιο πάνω είναι το <code>Ντο5</code>, μία πιο κάτω το <code>Ντο3</code>. Το πιάνο φτάνει από <code>Λα0</code> ως <code>Ντο8</code>.</li>
+        <li><strong>Γραφή Helmholtz (γερμανικά και παλιότερα αγγλικά κείμενα):</strong> Κεφαλαία και πεζά γράμματα με τόνους. <code>C</code> (μεγάλη οκτάβα) = Ντο2, <code>c</code> (μικρή οκτάβα) = Ντο3, <code>c'</code> (με έναν τόνο) = Ντο4, <code>c''</code> (με δύο) = Ντο5, <code>c'''</code> (με τρεις) = Ντο6. Κάτω από τη μεγάλη οκτάβα έρχονται <code>C₁</code> (κόντρα, = Ντο1) και <code>C₂</code> (σουμπκόντρα, = Ντο0).</li>
+        <li><strong>Γιατί κεφαλαία και πεζά;</strong> Τα ονόματα έρχονται από την παλιά γερμανική ταμπλατούρα για εκκλησιαστικό όργανο: οι χαμηλές νότες γράφονταν με κεφαλαία, οι ψηλότερες με πεζά και κάθε επόμενη οκτάβα έπαιρνε μία γραμμή πάνω από το γράμμα. Πρακτικός κανόνας για τα πεζά: αριθμός τόνων + 3 = αριθμός οκτάβας.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Κλειδί του φα: Ντο2, Ντο3, Ντο4</h5>
+          <p>Τρία ντο, με μία οκτάβα απόσταση: <code>Ντο2</code> στη 2η βοηθητική γραμμή κάτω, <code>Ντο3</code> στο 2ο διάστημα και <code>Ντο4</code> στην 1η βοηθητική γραμμή πάνω.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ Ντο2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ Ντο3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Ντο4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Κλειδί του σολ: Ντο4, Ντο5, Ντο6</h5>
+          <p>Το κλειδί του σολ συνεχίζει: <code>Ντο4</code> στην 1η βοηθητική γραμμή κάτω, <code>Ντο5</code> στο 3ο διάστημα και <code>Ντο6</code> στη 2η βοηθητική γραμμή πάνω.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Ντο4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ Ντο5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ Ντο6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Όλες οι οκτάβες του πιάνου με μια ματιά:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Οκτάβα 0</strong> (σουμπκόντρα, <code>C₂ – B₂</code>): μόνο τα τρία πιο χαμηλά πλήκτρα του πιάνου, από το <code>Λα0</code> (27,5 Hz).</li>
+        <li><strong>Οκτάβα 1</strong> (κόντρα, <code>C₁ – B₁</code>): οι πιο βαθιές νότες του μπάσου, π.χ. το χαμηλό <code>Μι1</code> στο κοντραμπάσο και στο ηλεκτρικό μπάσο (41 Hz).</li>
+        <li><strong>Οκτάβα 2</strong> (μεγάλη, <code>C – B</code>): π.χ. η χορδή ντο του τσέλο και το χαμηλό <code>Μι2</code> της κιθάρας.</li>
+        <li><strong>Οκτάβα 3</strong> (μικρή, <code>c – b</code>): ο πυρήνας των ανδρικών φωνών. Η πιο χαμηλή νότα του βιολιού είναι το <code>Σολ3</code>.</li>
+        <li><strong>Οκτάβα 4</strong> (ένας τόνος, <code>c' – b'</code>): το μεσαίο ντο και ο τόνος αναφοράς <code>Λα4</code> = 440 Hz.</li>
+        <li><strong>Οκτάβα 5</strong> (δύο τόνοι, <code>c'' – b''</code>): ψηλές γυναικείες φωνές, φλάουτο και βιολί.</li>
+        <li><strong>Οκτάβα 6</strong> (τρεις τόνοι, <code>c''' – b'''</code>): πίκολο και οι πιο ψηλές νότες της σοπράνο. Η Βασίλισσα της Νύχτας φτάνει ως το <code>Φα6</code>.</li>
+        <li><strong>Οκτάβα 7</strong> (τέσσερις τόνοι, <code>c'''' – b''''</code>). Μετά μένει μόνο το <code>Ντο8</code>, το πιο ψηλό πλήκτρο του πιάνου.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Σε αυτή την εφαρμογή:</strong> Οι ετικέτες κάτω από τις νότες ακολουθούν τη ρύθμιση «Ονομασία των φθόγγων»: το «Διεθνής» δείχνει <code>Ντο4</code>, <code>Φα♯5</code>, <code>Σι2</code>, το «Γερμανική» <code>c'</code>, <code>fis''</code>, <code>H</code>.</div>
+        <div><strong>Προσοχή σε keyboards και DAW:</strong> Μερικά προγράμματα και όργανα (π.χ. το Ableton Live ή τα keyboards της Yamaha) ονομάζουν το μεσαίο ντο <code>C3</code> και όχι <code>C4</code>. Ο αριθμός MIDI είναι ξεκάθαρος: το μεσαίο ντο είναι πάντα η νότα 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Τα 3 βασικά κλειδιά (και ειδικά κλειδιά)</span>
+        <span class="k-ratio-chip">Σολ • Φα • Ντο</span>
+      </div>
+      <h4>Τρία παράθυρα στα ίδια πλήκτρα</h4>
+      <p>
+        Η πορτοκαλί γραμμή που φωτίζεται δείχνει τη <strong>νότα αναφοράς</strong> κάθε κλειδιού. Αν θυμάσαι αυτό το ένα σημείο, διαβάζεις γρήγορα κάθε άλλη γραμμή και κάθε διάστημα.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>Κλειδί του σολ</h5>
+          <p>Η σπείρα στη μέση τυλίγεται γύρω από τη <strong>2η γραμμή από κάτω = Σολ4</strong>. Για φωνή (σοπράνο/άλτο), βιολί, φλάουτο, τρομπέτα, κιθάρα και το δεξί χέρι στο πιάνο.</p>
+          <p><strong>Για να τα θυμάσαι (από κάτω προς τα πάνω):</strong> Γραμμές <em>Μι4 – Σολ4 – Σι4 – Ρε5 – Φα5</em> («Μια σοφή σαύρα ρωτά φίλους»). Διαστήματα <em>Φα4 – Λα4 – Ντο5 – Μι5</em> («Φίλος λαγός ντύνεται μόνος»).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Άκου το Σολ4</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>Κλειδί του φα</h5>
+          <p>Οι δύο τελείες αγκαλιάζουν την <strong>4η γραμμή από κάτω = Φα3</strong>. Για το αριστερό χέρι στο πιάνο, τσέλο, κοντραμπάσο, ηλεκτρικό μπάσο, τρομπόνι, φαγκότο και βαθιές φωνές.</p>
+          <p><strong>Για να τα θυμάσαι (από κάτω προς τα πάνω):</strong> Γραμμές <em>Σολ2 – Σι2 – Ρε3 – Φα3 – Λα3</em> («Σοφή σαύρα ρωτά φίλο λαγό»). Διαστήματα <em>Λα2 – Ντο3 – Μι3 – Σολ3</em> («Λαγός ντύνεται με σακάκι»).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Άκου το Φα3</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>Κλειδί του άλτο (κλειδί του ντο)</h5>
+          <p>Η εσοχή στη μέση δείχνει ακριβώς την <strong>3η γραμμή (στο κέντρο) = μεσαίο ντο (Ντο4)</strong>. Το κλειδί της βιόλας και παλιότερων παρτιτούρων για φωνές και σύνολα.</p>
+          <p><strong>Κόλπο με τη συμμετρία:</strong> Το <code>Ντο4</code> είναι ακριβώς στη μέση. Προς τα πάνω βρίσκεις <em>Μι4</em> (4η γραμμή) και <em>Σολ4</em> (5η), προς τα κάτω <em>Λα3</em> (2η) και <em>Φα3</em> (1η).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Άκου το Ντο4</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>Το ίδιο μεσαίο ντο (Ντο4) ενώνει και τα τρία κλειδιά:</strong> Στο <strong>κλειδί του σολ</strong> βρίσκεται στην 1η βοηθητική γραμμή <em>κάτω</em>, στο <strong>κλειδί του άλτο</strong> ακριβώς <em>στη μέση (3η γραμμή)</em> και στο <strong>κλειδί του φα</strong> στην 1η βοηθητική γραμμή <em>πάνω</em>!</div>
+        <div><strong>Ειδικά κλειδιά:</strong> Το <strong>κλειδί του τενόρου</strong> είναι το ίδιο κλειδί του ντο στην 4η γραμμή, για ψηλά σημεία στο τσέλο, στο φαγκότο και στο τρομπόνι. Τα κλειδιά με οκτάβα (κλειδί του σολ με μικρό 8 κάτω ή πάνω) μεταφέρουν την κιθάρα ή το πίκολο κατά μία οκτάβα, χωρίς πολλές βοηθητικές γραμμές.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Ανάγνωση ως 3 βοηθητικές γραμμές</span>
+        <span class="k-ratio-chip">±3 βοηθητικές γραμμές</span>
+      </div>
+      <h4>Πάνω και κάτω από το πεντάγραμμο χωρίς αργό μέτρημα</h4>
+      <p>
+        Όταν οι νότες ανεβαίνουν πάνω από την 5η γραμμή ή κατεβαίνουν κάτω από την 1η, μικρές οριζόντιες γραμμές, οι <strong>βοηθητικές γραμμές</strong>, επεκτείνουν το πεντάγραμμο μόνο σε εκείνο το σημείο. Εδώ εξασκείς ως <strong>3 βοηθητικές γραμμές και προς τις δύο κατευθύνσεις</strong>, όσο χρειάζεται για αληθινές παρτιτούρες ορχήστρας, μπάντας και πιάνου.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>Κλειδί του σολ: ±3 βοηθητικές γραμμές</h5>
+          <p>Αριστερά: 3η, 2η και 1η βοηθητική γραμμή κάτω (<code>Φα3 – Λα3 – Ντο4</code>). Στη μέση: 3η γραμμή <code>Σι4</code>. Δεξιά: 1η, 2η και 3η βοηθητική γραμμή πάνω (<code>Λα5 – Ντο6 – Μι6</code>).</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>Κλειδί του φα: βαθιά κάτω και ψηλά πάνω</h5>
+          <p>Κάτω από το πεντάγραμμο: 3 βοηθητικές γραμμές φτάνουν από <code>Μι2 – Ντο2</code> ως το χαμηλό <code>Λα1</code>. Πάνω από το πεντάγραμμο: πέρα από το μεσαίο ντο (<code>Ντο4</code>) ως το <code>Μι4</code> και το <code>Σολ4</code>.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>Μάθε 2 «σημαδούρες» έξω από το πεντάγραμμο:</strong> Μη μετράς κάθε γραμμή από την αρχή. Θυμήσου την 1η και τη 2η βοηθητική γραμμή (π.χ. <code>Ντο4</code> και <code>Λα3</code> κάτω, <code>Λα5</code> και <code>Ντο6</code> πάνω στο κλειδί του σολ) και διάβασε από εκεί τις διπλανές νότες.</li>
+        <li><strong>Πρόσεξε τα πηδήματα από γραμμή σε γραμμή:</strong> Από μια βοηθητική γραμμή στην επόμενη είναι πάντα μια <strong>τρίτη</strong> (όπως ακριβώς στοιβάζεις τρίφωνες!).</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Αλλοιώσεις και συστήματα ονομάτων</span>
+        <span class="k-ratio-chip">♯ • ♭ • B και H</span>
+      </div>
+      <h4>Μαύρα πλήκτρα, εναρμόνιες νότες, διεθνή και γερμανικά ονόματα</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ Φα4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ Φα♯4 / Σολ♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ Σι♭4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>Δίεση (<code>♯</code>):</strong> Ανεβάζει τη νότα κατά <strong>1 ημιτόνιο</strong> (ένα πλήκτρο δεξιά). Η <code>φα</code> γίνεται <code>φα♯</code>.</li>
+            <li><strong>Ύφεση (<code>♭</code>):</strong> Κατεβάζει τη νότα κατά <strong>1 ημιτόνιο</strong> (ένα πλήκτρο αριστερά). Η <code>σολ</code> γίνεται <code>σολ♭</code>.</li>
+            <li><strong>Εναρμόνιες νότες:</strong> Στο πιάνο η <code>φα♯</code> και η <code>σολ♭</code> είναι ακριβώς το ίδιο πλήκτρο. Η γραφή στο χαρτί σου λέει προς ποια κατεύθυνση λύνεται η αρμονία.</li>
+            <li><strong>Προσοχή με τα γερμανικά ονόματα:</strong> Σε γερμανικές παρτιτούρες η σι λέγεται <strong>H</strong> και η σι♭ λέγεται <strong>B</strong>! Στα διεθνή γράμματα η σι είναι B και η σι♭ είναι B♭. Στις <em>Ρυθμίσεις εφαρμογής</em> αλλάζεις όποτε θέλεις την ονομασία.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Οπλισμός και πρώτη ανάγνωση</span>
+        <span class="k-ratio-chip">Σταθερά ♯/♭ + ♮</span>
+      </div>
+      <h4>Όταν οι αλλοιώσεις ισχύουν σε όλο το πεντάγραμμο</h4>
+      <p>
+        Αντί να γράφεται ένα <code>♯</code> ή ένα <code>♭</code> μπροστά από κάθε νότα, ο οπλισμός μπαίνει αμέσως <strong>μετά το κλειδί</strong> και αλλάζει αυτόματα αυτές τις νότες σε <strong>όλες τις οκτάβες</strong>, εκτός αν τις ακυρώσει μια αναίρεση (<code>♮</code>).
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>Τονικότητες με διέσεις (σειρά: φα♯ – ντο♯ – σολ♯ – ρε♯ – λα♯ – μι♯)</h5>
+          <p>Στη <strong>Ρε μείζονα (2♯)</strong> κάθε γραμμένη <code>φα</code> παίζεται <code>φα♯</code> και κάθε <code>ντο</code> παίζεται <code>ντο♯</code>. Μόνο η <code>♮</code> πριν από την τρίτη νότα φέρνει πίσω τη λευκή <code>φα</code>.</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>Τονικότητες με υφέσεις (σειρά: σι♭ – μι♭ – λα♭ – ρε♭ – σολ♭ – ντο♭)</h5>
+          <p>Στη <strong>Μι♭ μείζονα (3♭)</strong> οι <code>σι♭</code>, <code>μι♭</code> και <code>λα♭</code> ισχύουν από την αρχή σε κάθε γραμμή και διάστημα που ταιριάζει, μέχρι να τις ακυρώσει μια αναίρεση (<code>♮</code>).</p>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

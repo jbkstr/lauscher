@@ -1921,7 +1921,7 @@ function generateProdToneExercise() {
 
 function formatEqParamsLabel(boostDb, q) {
   const commaLabel = `+${String(boostDb).replace(".", ",")} dB • Q ${String(q).replace(".", ",")}`;
-  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, no: commaLabel, pl: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}`, sv: `+${boostDb} dB • Q ${q}` });
+  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, no: commaLabel, pl: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}`, sv: `+${boostDb} dB • Q ${q}`, el: commaLabel });
 }
 
 function generateProdEqNoiseExercise() {
@@ -1980,7 +1980,7 @@ function getModesRootDisplayName(rootMidi) {
 
 function getModesRootSettingLabel(setting = getModesRootSetting()) {
   if (setting === "random") return tr("Zufall", "Random");
-  if (setting === "auto") return tr("Automatisch", "Automatic", { fr: "Automatique", es: "Automático", it: "Automatico", nl: "Automatisch", no: "Automatisk", pl: "Automatycznie", tr: "Otomatik", uk: "Автоматично", ur: "خودکار", ar: "تلقائي", sv: "Automatiskt" });
+  if (setting === "auto") return tr("Automatisch", "Automatic", { fr: "Automatique", es: "Automático", it: "Automatico", nl: "Automatisch", no: "Automatisk", pl: "Automatycznie", tr: "Otomatik", uk: "Автоматично", ur: "خودکار", ar: "تلقائي", sv: "Automatiskt", el: "Αυτόματα" });
   return getModesRootDisplayName(MODES_ROOT_MIDI_BY_PC[Number(setting)]);
 }
 
@@ -2159,7 +2159,7 @@ function renderModesRootPopover() {
   if (isChordRootSelectableMode(exType)) {
     const currentChordRoot = getChordRootSetting();
     const chordRootOptions = [...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
-    const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:" });
+    const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:" });
     const chordRootHint = tr(
       "„Zufall“: nach jeder Aufgabe ein neuer Grundton.",
       "“Random”: a new root after every task.",
@@ -2173,7 +2173,8 @@ function renderModesRootPopover() {
         uk: "«Випадково»: нова тоніка після кожного завдання.",
         ur: "„بے ترتیب“: ہر سوال کے بعد نیا بنیادی سُر۔",
         ar: "«عشوائي»: نغمة أساسية جديدة بعد كل تمرين.",
-        sv: "”Slump”: en ny grundton efter varje uppgift."
+        sv: "”Slump”: en ny grundton efter varje uppgift.",
+        el: "«Τυχαία»: νέα θεμέλιος μετά από κάθε άσκηση."
       }
     );
     pop.innerHTML = `
@@ -2198,7 +2199,7 @@ function renderModesRootPopover() {
   }
   const current = getModesRootSetting();
   const options = ["auto", ...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
-  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:" });
+  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:" });
   const hint = tr(
     "„Automatisch“: C auf den Stufen 1–2, wechselnd auf Stufe 3.",
     "“Automatic”: C on levels 1–2, changing on level 3.",
@@ -2212,7 +2213,8 @@ function renderModesRootPopover() {
       uk: "«Автоматично»: C на рівнях 1–2, змінна на рівні 3.",
       ur: "„خودکار“: لیول 1–2 پر C، لیول 3 پر بدلتا ہوا۔",
       ar: "«تلقائي»: النغمة C في المستويين 1–2، ومتغيرة في المستوى 3.",
-      sv: "”Automatiskt”: C på nivå 1–2, växlande på nivå 3."
+      sv: "”Automatiskt”: C på nivå 1–2, växlande på nivå 3.",
+      el: "«Αυτόματα»: Ντο στα επίπεδα 1–2, εναλλαγή στο επίπεδο 3."
     }
   );
   pop.innerHTML = `

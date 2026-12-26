@@ -1126,6 +1126,8 @@ function handleRhythmTapInput(overrideRelMs = null, inputPoint = null, inputEven
       subEl.textContent = `${session.tapsMs.length} ${session.tapsMs.length === 1 ? "frappe enregistrée" : "frappes enregistrées"}`;
     } else if (lang === "no") {
       subEl.textContent = `${session.tapsMs.length} slag registrert`;
+    } else if (lang === "el") {
+      subEl.textContent = session.tapsMs.length === 1 ? "Καταγράφηκε 1 χτύπημα" : `Καταγράφηκαν ${session.tapsMs.length} χτυπήματα`;
     } else if (lang === "sv") {
       subEl.textContent = `${session.tapsMs.length} ${session.tapsMs.length === 1 ? "tryck registrerat" : "tryck registrerade"}`;
     } else if (lang === "en") {
@@ -2356,7 +2358,7 @@ function playModesSequence(ctx) {
     document.getElementById("barCard_1")?.classList.remove("bar-active");
     setCentralStageMode("stage-playing");
     updateStageMascot("listening");
-    document.getElementById("stageSubtext").textContent = tf("PHASE 1 • {k}", "PHASE 1 • {k}", { k: ex.keyName.toUpperCase() });
+    document.getElementById("stageSubtext").textContent = tf("PHASE 1 • {k}", "PHASE 1 • {k}", { k: toAppUpperCase(ex.keyName) });
     document.getElementById("stageMainText").textContent = `${ex.rootLabel}5`;
     document.getElementById("stageFunctionText").textContent =
       tr("Neutrale Grundton-Quinte (ohne Terz) – gleich erklingt der Modus…", "Neutral open fifth (no 3rd) — target mode coming up…");

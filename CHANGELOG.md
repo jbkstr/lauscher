@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Norwegian (`no`, Norsk / Bokmål) is now available as the 13th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
 - Dutch (`nl`, Nederlands) is now available as the 11th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
 - Swedish (`sv`, Svenska) is now available as the 12th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section. Note names follow current Swedish teaching (B and B♭, in Knowledge texts B and Bess); the traditional H and B with Swedish forms such as Fiss and Ess can be selected in the settings.
+- Greek (`el`, Ελληνικά) is now available as the 14th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section. Keys are named Ντο μείζονα or Λα ελάσσονα, chord symbols keep their letters (C, Am), and the memory phrases for lines, spaces and strings are written for Greek note names. The app font now includes Greek letters.
 - New article "Piano: from chord sheet to song" under "Knowledge" for everyone who knows the chords but doesn't sound like the song yet. The same four chords grow layer by layer: bass line, open-sounding chords, a groove shared by both hands, early chord changes, fills, verse and chorus, plus four typical song types. Every example has a small keyboard and a beat chart that follow along while you listen.
 
 **Improved**
@@ -30,6 +31,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - In Ukrainian, the leading tone is now "ввідний тон" everywhere. In Dutch, semitones are now always "halve tonen".
 - Norwegian music terms have been reviewed for teaching. The leading tone is now "ledetone", note names use the Norwegian spelling (Fiss, Ess, Ass), beats are "svevning", chord spacing is "tett leie" and "spredt leie", and transposing instruments are in B and Ess. Difficulty levels are now called "nivå", so they no longer get mixed up with scale degrees ("trinn").
 - In Norwegian, more than 400 texts that still appeared in English are now translated, including the whole vocal warm-up, all exam levels, the interactive circle of fifths and the names of chords, modes and tunings. Exercises now have the same name on the tile, in lists and in the instructions.
+- The "Solfège" heading in exercises and exams now appears in your language, as it already did on the Home screen, for example "Solfeo" in Spanish and "Solfeggio" in Italian.
 - In Norwegian, intervals now use the international short forms (m3, M3) by default, and the vowel exercise in the vocal warm-up uses Norwegian vowels.
 - In Dutch, the same 400+ texts that still appeared in English are now translated, and the vowel exercise in the vocal warm-up uses Dutch vowels.
 - After you closed the card for a homework link with "Later", it no longer opens again right away.

@@ -3529,7 +3529,7 @@ function getCategoryTitle(categoryKey) {
     interval: tr("Intervalle", "Intervals"),
     chords: tr("Akkorde", "Chords"),
     melody: tr("Melodien", "Melodies"),
-    solfege: "Solfège",
+    solfege: tr("Solfège", "Solfège"),
     rhythm: tr("Rhythmus", "Rhythm"),
     notation: tr("Notation", "Notation"),
     production: tr("Produktion", "Production"),

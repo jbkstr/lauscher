@@ -34,7 +34,7 @@ const nested = `tr("raw", "raw") ${({
 tr(`static`, `static`);
 tr(`dynamic ${tr("F", "F")}`, "dynamic");
 tr("inline", "inline", {fr: `${`${1}`} )`, es: "", it: "", pl: "",
-    tr: "", uk: "", ur: "", ar: "", nl: "", no: "", sv: ""});
+    tr: "", uk: "", ur: "", ar: "", nl: "", no: "", sv: "", el: ""});
 tr("G", "G");
 ''', encoding="utf-8")
         payload = json.loads(self.command("extract"))

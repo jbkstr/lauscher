@@ -1996,5 +1996,154 @@ registerRenderers("keys", {
       <p class="k-tip"><strong>Tonarternas klangkaraktär:</strong> Före den moderna liksvävande stämningen lät varje tonart märkbart olika genom lätt ojämna terser och kvinter (<em>Dess-dur sammetsmjuk</em>, <em>D-dur strålande</em>). I dag är alla 12 tonarter matematiskt exakt lika, men deras särskilda karaktär präglas fortfarande av <strong>röstens och instrumentens lägen</strong> (lösa strängar, resonanser och invanda voicings).</p>
     </article>
   `;
+},
+  el: function renderKeysReferenceHTML_EL(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_EL
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_EL.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_EL.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Βασική ιδέα</span>
+        <span class="k-ratio-chip">Τονικότητα και οπλισμός</span>
+      </div>
+      <h4>Κλίμακα και τονικότητα: τι κάνει μια τονικότητα;</h4>
+      <p>
+        Μια <strong>κλίμακα</strong> είναι απλώς νότες στη σειρά ανάλογα με το ύψος (π.χ. ντο–ρε–μι–φα–σολ–λα–σι–ντο). Μια <strong>τονικότητα</strong> περιγράφει όλο το <em>μαγνητικό πεδίο</em> γύρω από μια νότα-σπίτι: ορίζει το σημείο ηρεμίας (<strong>τονική / θεμέλιος</strong>), το είδος (φωτεινή <strong>μείζονα</strong> ή βαθιά <strong>ελάσσονα</strong>) και ποιες νότες μένουν υψωμένες (♯) ή χαμηλωμένες (♭) με τον <strong>οπλισμό</strong>.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Γιατί υπάρχει ο οπλισμός;</strong> Κάθε μείζονα κλίμακα χρειάζεται την ίδια ακριβώς σειρά βημάτων: <code>Τ – Τ – Η – Τ – Τ – Τ – Η</code> (ημιτόνια ανάμεσα σε 3–4 και 7–8). Αν ξεκινήσεις από <code>σολ</code> αντί για ντο, η 7η βαθμίδα (<code>φα</code>) είναι πολύ χαμηλά. Όταν γίνει <code>φα♯</code>, αποκτά ξανά τον αληθινό προσαγωγέα.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Οπλισμός και τυχαίες αλλοιώσεις</strong> Ο <strong>οπλισμός</strong> γράφεται δίπλα στο κλειδί και ισχύει σε όλο το κομμάτι. Μια <strong>τυχαία αλλοίωση</strong> μέσα στο μέτρο ισχύει μόνο ως τη διαστολή και δίνει προσωρινό χρώμα.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Με τα μάτια και με τα αυτιά:</strong> Άνοιξε τον διαδραστικό κύκλο των πεμπτών με ζωντανές συγχορδίες και μετατροπίες.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Άνοιγμα κύκλου των πεμπτών →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Η λογική του κύκλου των πεμπτών</span>
+        <span class="k-ratio-chip">3:2 → 12 τονικά κέντρα</span>
+      </div>
+      <h4>Γιατί και οι 12 τονικότητες μπαίνουν σε ένα ρολόι</h4>
+      <p>
+        Αμέσως μετά την οκτάβα (2:1) η <strong>καθαρή πέμπτη (3:2)</strong> είναι ο πιο στενός αρμονικός δεσμός στη μουσική. Αν προχωράς δεξιόστροφα με πέμπτες (<code>Ντο → Σολ → Ρε → Λα → Μι → Σι → Φα♯</code>), κάθε τονικότητα προσθέτει μία <strong>δίεση (♯)</strong>. Αν προχωράς αριστερόστροφα με τετάρτες (<code>Ντο → Φα → Σι♭ → Μι♭ → Λα♭ → Ρε♭ → Σολ♭</code>), κάθε βήμα προσθέτει μία <strong>ύφεση (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Δεξιόστροφα: τονικότητες με διέσεις (♯)</h5>
+          <p><strong>Σειρά τονικοτήτων:</strong> <em>Σολ, Ρε, Λα, Μι, Σι, Φα♯</em>.<br><strong>Σειρά διέσεων:</strong> <code>φα♯ – ντο♯ – σολ♯ – ρε♯ – λα♯ – μι♯</code> (στιχάκι: «<em>Φα-Ντο-Σολ / Ρε-Λα-Μι-Σι</em>». Η νεότερη δίεση είναι πάντα η 7η βαθμίδα, ο προσαγωγέας!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Αριστερόστροφα: τονικότητες με υφέσεις (♭)</h5>
+          <p><strong>Σειρά τονικοτήτων:</strong> <em>Φα, Σι♭, Μι♭, Λα♭, Ρε♭, Σολ♭</em>.<br><strong>Σειρά υφέσεων:</strong> <code>σι♭ – μι♭ – λα♭ – ρε♭ – σολ♭ – ντο♭</code> («<em>Σι-Μι-Λα-Ρε / Σολ-Ντο-Φα</em>»). Κόλπο: η <strong>προτελευταία ύφεση</strong> δίνει το όνομα της μείζονας τονικής!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Πυθαγόρειο κόμμα και εναρμόνιες:</strong> Αν στοιβάξεις 12 φυσικές πέμπτες 3:2, ξεπερνάς τις 7 οκτάβες κατά ~23,5 σεντς (το <em>πυθαγόρειο κόμμα</em>). Το σημερινό <strong>συγκερασμένο κούρδισμα με 12 ημιτόνια</strong> μοιράζει αυτή τη διαφορά ίσα και στα 12 βήματα. Έτσι η <code>Φα♯ μείζονα</code> (6♯) και η <code>Σολ♭ μείζονα</code> (6♭) συναντιούνται στα ίδια ακριβώς πλήκτρα.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Πλήρης άτλας των 12 τονικοτήτων</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Φίλτρο τονικοτήτων με βάση τον οπλισμό">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Και οι 12 τονικότητες</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">Ντο / Λα (χωρίς ♯/♭)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Διέσεις (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Υφέσεις (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} και σχετική ${k.minorName}</h4>
+          <p><strong>Οπλισμός:</strong> ${k.accidentalList}</p>
+          <p><strong>Διατονικές τρίφωνες:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="μείζονα">▶ ${k.majorName}, πτώση</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="ελάσσονα">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Τα 3 πρόσωπα της ελάσσονας</span>
+        <span class="k-ratio-chip">Γιατί η ελάσσονα έχει 3 κλίμακες</span>
+      </div>
+      <h4>Φυσική, αρμονική και μελωδική ελάσσονα (εδώ σε Λα ελάσσονα)</h4>
+      <p>
+        Η μείζονα κρατά ένα ξεκάθαρο σχήμα. Η ελάσσονα χρησιμοποιεί τρεις μορφές που συμπληρώνονται, γιατί στη φυσική ελάσσονα λείπει το στενό ημιτόνιο προς την τονική (το <code>σολ → λα</code> είναι ολόκληρος τόνος και τραβά ήπια, όχι κοφτερά όπως το <code>σολ♯ → λα</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Φυσική ελάσσονα (αιολικός):</strong> Έχει ακριβώς τον οπλισμό της σχετικής μείζονας (<code>λα–σι–ντο–ρε–μι–φα–σολ–λα</code>). Λαϊκή, φυσική, γήινη.</li>
+        <li><strong>Αρμονική ελάσσονα:</strong> Υψώνει την 7η βαθμίδα (<code>σολ → σολ♯</code>), ώστε η συγχορδία V να γίνει ορμητική <strong>μείζονα δεσπόζουσα (E7)</strong>. Αφήνει ένα εξωτικό πήδημα 3 ημιτονίων ανάμεσα σε <code>φα</code> και <code>σολ♯</code>.</li>
+        <li><strong>Μελωδική ελάσσονα:</strong> Εξομαλύνει αυτό το πήδημα για ρευστές γραμμές στη φωνή και στο μπάσο, υψώνοντας στην άνοδο και την 6η (<code>φα → φα♯, σολ → σολ♯</code>). Στην κλασική μουσική η κάθοδος γυρίζει συχνά στη φυσική ελάσσονα, ενώ η τζαζ παίζει την υψωμένη κλίμακα και προς τις δύο κατευθύνσεις.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Φυσική Λα ελάσσονα</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Αρμονική Λα ελάσσονα</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Μελωδική Λα ελάσσονα</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Συγγένεια τονικοτήτων και μετατροπία</span>
+        <span class="k-ratio-chip">Αλλαγή τονικότητας</span>
+      </div>
+      <h4>Πώς συγγενεύουν οι τονικότητες και πώς περνάς ομαλά από τη μία στην άλλη</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Σχετική ελάσσονα / μείζονα (3 ημιτόνια απόσταση)</strong> Έχουν ακριβώς τις ίδιες νότες και τον ίδιο οπλισμό: <code>Ντο μείζονα ↔ Λα ελάσσονα</code>, <code>Σολ μείζονα ↔ Μι ελάσσονα</code>. Η αλλαγή του κέντρου μοιάζει αβίαστη και φυσική.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Ομώνυμη μείζονα / ελάσσονα (ίδια θεμέλιος)</strong> Κρατούν την ίδια νότα-σπίτι και αλλάζουν το χρώμα από μείζονα σε ελάσσονα: <code>Ντο μείζονα ↔ Ντο ελάσσονα</code> (διαφορά 3 υφέσεις!). Δίνουν δραματικές αλλαγές διάθεσης, όπως η φωτεινή «τρίτη της Πικαρδίας».
+        </div>
+        <div class="physics-fact-item">
+          <strong>Συγγενικές τονικότητες (γείτονες στον κύκλο)</strong> Οι γείτονες ένα βήμα δεξιόστροφα ή αριστερόστροφα (<code>Ντο μείζονα ↔ Σολ</code> ή <code>Φα</code>) διαφέρουν σε μία μόνο νότα. Κοινές συγχορδίες (όπως η <code>Am</code>) τις γεφυρώνουν αόρατα.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Χρωματικές μέσες και απότομο ανέβασμα</strong> Ένα βήμα τρίτης (<code>Ντο → Λα♭</code> ή <code>Μι</code>) αλλάζει πολλές αλλοιώσεις μαζί και φέρνει αμέσως κινηματογραφική μαγεία. Ένα απευθείας ανέβασμα κατά ημιτόνιο ή τόνο στα τελευταία ρεφρέν δίνει έκρηξη ενέργειας.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Ομώνυμες C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Βήμα τρίτης C → A♭ → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Μεταφερόμενα όργανα και χρώμα της τονικότητας</span>
+        <span class="k-ratio-chip">Στο σύνολο</span>
+      </div>
+      <h4>Γιατί τα πνευστά διαβάζουν άλλον οπλισμό από το πιάνο</h4>
+      <p>
+        Το πιάνο, τα έγχορδα και το φλάουτο διαβάζουν τον <strong>πραγματικό ήχο (σε Ντο)</strong>. Πολλά πνευστά μεταφέρουν, ώστε η ίδια γραμμένη νότα να έχει την ίδια δακτυλοθεσία σε μικρά και μεγάλα όργανα:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Όργανα σε Σι♭ (τρομπέτα, κλαρινέτο, τενόρο σαξόφωνο):</strong> Μια γραμμένη <code>ντο</code> ηχεί ως <code>σι♭</code> (μια μεγάλη δευτέρα πιο χαμηλά στην τρομπέτα και στο κλαρινέτο. Το τενόρο ηχεί μία οκτάβα ακόμη πιο χαμηλά, δηλαδή μια μεγάλη ενάτη). Όταν η μπάντα παίζει σε <code>Σι♭ μείζονα (2♭)</code>, η τρομπέτα διαβάζει καθαρή <code>Ντο μείζονα (χωρίς οπλισμό)</code>!</li>
+        <li><strong>Όργανα σε Μι♭ (άλτο και βαρύτονο σαξόφωνο):</strong> Μια γραμμένη <code>ντο</code> ηχεί ως <code>μι♭</code> (μια μεγάλη έκτη πιο χαμηλά στο άλτο, το βαρύτονο ηχεί μία οκτάβα ακόμη πιο χαμηλά). Όταν το σύνολο παίζει σε <code>Μι♭ μείζονα (3♭)</code>, το άλτο κινείται άνετα σε <code>Ντο μείζονα</code>.</li>
+        <li><strong>Όργανα σε Φα (γαλλικό κόρνο, αγγλικό κόρνο):</strong> Μια γραμμένη <code>ντο</code> ηχεί μια καθαρή πέμπτη πιο χαμηλά, ως <code>φα</code>.</li>
+      </ul>
+      <p class="k-tip"><strong>«Προσωπικότητα» των τονικοτήτων:</strong> Πριν από το συγκερασμένο κούρδισμα τα άνισα διαστήματα έδιναν σε κάθε τονικότητα τη δική της γεύση (ζεστή <em>Ρε♭</em>, λαμπερή <em>Ρε</em>). Σήμερα και οι 12 έχουν τα ίδια μαθηματικά. Τα πραγματικά όργανα όμως τις χρωματίζουν ακόμη διαφορετικά, με τις ανοιχτές χορδές, την ακουστική των πνευστών και την άνετη έκταση της φωνής.</p>
+    </article>
+  `;
 }
 });

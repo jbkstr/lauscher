@@ -892,7 +892,7 @@ function getCadenceEndingFeelHint(endingKey) {
     // Eigene Übersetzungen: Der gemeinsame Eintrag „Offen“ meint eine noch nicht gelöste Aufgabe („En attente“)
     case "half":      return tr("Offen", "Open", {
       fr: "Ouverte", es: "Abierta", it: "Aperta", nl: "Open", no: "Åpen", pl: "Otwarta",
-      tr: "Açık", uk: "Відкрито", ur: "کھلا", ar: "مفتوحة", sv: "Öppet"
+      tr: "Açık", uk: "Відкрито", ur: "کھلا", ar: "مفتوحة", sv: "Öppet", el: "Ανοιχτά"
     });
     case "deceptive": return tr("Überraschung", "Surprise");
     case "plagal":    return tr("Amen", "Amen");

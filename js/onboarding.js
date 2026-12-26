@@ -210,7 +210,7 @@ function renderWelcomeLanguageList() {
   if (!listEl || typeof document.createElement !== "function") return;
   const codes = typeof getAvailableLanguages === "function"
     ? getAvailableLanguages()
-    : ["de", "en", "es", "fr", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"];
+    : ["de", "en", "es", "fr", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"];
   listEl.innerHTML = "";
   codes.forEach(code => {
     const cfg = typeof APP_LANGUAGES !== "undefined" ? (APP_LANGUAGES[code] || {}) : {};

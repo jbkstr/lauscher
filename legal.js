@@ -51,6 +51,13 @@ Original copyright notice & full license text:
 
 Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau)`;
 
+const LAUSCHER_OFL_GREEK_HEADER = `Lauscher Sans Greek — Customized derivative for Lauscher (2026)
+Based on Commissioner by Kostas Bartsokas (https://github.com/kosbarts/Commissioner),
+licensed under the SIL Open Font License, Version 1.1.
+Full license text: see SIL Open Font License Version 1.1 below / in Lauscher Sans.
+
+Copyright 2019 The Commissioner Project Authors (https://github.com/kosbarts/Commissioner)`;
+
 const LAUSCHER_OFL_1_1_TEXT = `Lauscher Sans — Customized derivative for Lauscher (2026)
 Based on Andika 7.000 by SIL International (https://software.sil.org/andika/),
 licensed under the SIL Open Font License, Version 1.1.
@@ -670,7 +677,7 @@ const LAUSCHER_LEGAL_DOCS = {
   licenses: {
     de: {
       title: "Lizenzen",
-      updated: "Stand: 24.12.2026",
+      updated: "Stand: 26.12.2026",
       html: `
 <p>Alle von <strong>Lauscher</strong> verwendeten Open-Source-Komponenten gehören zum App-Paket. Die Web-Version lädt sie von derselben Adresse wie die App. Hier findest du die Komponenten mit ihren Lizenzhinweisen.</p>
 
@@ -699,6 +706,19 @@ const LAUSCHER_LEGAL_DOCS = {
     <details class="legal-license-details">
       <summary>Lizenzhinweis anzeigen (SIL OFL 1.1)</summary>
       <div class="legal-license-text">${LAUSCHER_OFL_DISPLAY_HEADER}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Sans Greek (griechische Zeichen, abgeleitet von Commissioner)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Griechische Zeichen der App-Schriftart (aufrecht + kursiv, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Abgeleitet von Commissioner, Copyright © 2019 The Commissioner Project Authors / Kostas Bartsokas (<a href="https://github.com/kosbarts/Commissioner" target="_blank" rel="noopener">github.com/<wbr>kosbarts/<wbr>Commissioner</a>), lizenziert unter der SIL Open Font License 1.1. <strong>Bearbeitet:</strong> Für Lauscher wurden nur die griechischen Zeichen übernommen, die Strichstärken auf 400 bis 700 begrenzt, die Zeilenmetriken an Lauscher Sans angeglichen und die Schrift als WOFF2 komprimiert.</p>
+    <details class="legal-license-details">
+      <summary>Lizenzhinweis anzeigen (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_GREEK_HEADER}</div>
     </details>
   </article>
 
@@ -760,7 +780,7 @@ ${LAUSCHER_MIT_BODY}</div>
     },
     en: {
       title: "Licenses",
-      updated: "Last updated: 24 December 2026",
+      updated: "Last updated: 26 December 2026",
       langNotice: "Original license texts of third-party components are binding in their English wording.",
       html: `
 <p>All open-source components used by <strong>Lauscher</strong> are bundled with the app. The web version loads them from the same website as the app. They are listed below with their license notices.</p>
@@ -790,6 +810,19 @@ ${LAUSCHER_MIT_BODY}</div>
     <details class="legal-license-details">
       <summary>Show license notice (SIL OFL 1.1)</summary>
       <div class="legal-license-text">${LAUSCHER_OFL_DISPLAY_HEADER}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Sans Greek (Greek characters, derived from Commissioner)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Greek characters of the app typeface (upright + italic, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Derived from Commissioner, Copyright © 2019 The Commissioner Project Authors / Kostas Bartsokas (<a href="https://github.com/kosbarts/Commissioner" target="_blank" rel="noopener">github.com/<wbr>kosbarts/<wbr>Commissioner</a>), licensed under the SIL Open Font License 1.1. <strong>Modified:</strong> for Lauscher, only the Greek characters were kept, weights were limited to 400–700, vertical metrics were matched to Lauscher Sans and the font was compressed as WOFF2.</p>
+    <details class="legal-license-details">
+      <summary>Show license notice (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_GREEK_HEADER}</div>
     </details>
   </article>
 

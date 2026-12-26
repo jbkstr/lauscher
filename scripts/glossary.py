@@ -630,8 +630,13 @@ def _inline_translations(root: Path, lang: str) -> list[str]:
     return found
 
 
+# Griechische Großschreibung verliert die Akzente (Ελάσσονα → ΕΛΑΣΣΟΝΑ), im Vergleich zählen sie deshalb nicht.
+_GREEK_ACCENTS = str.maketrans("άέήίόύώΐΰ", "αεηιουωϊϋ")
+
+
 def _label(text: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _normalize(text))).strip(" .:!¡")
+    plain = re.sub(r"<[^>]+>", "", _normalize(text)).translate(_GREEK_ACCENTS)
+    return re.sub(r"\s+", " ", plain).strip(" .:!¡")
 
 
 def _same_word(form: str, label: str) -> bool:

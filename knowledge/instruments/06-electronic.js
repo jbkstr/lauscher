@@ -15,7 +15,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
     "uk": "Електроніка і студія",
     "ur": "الیکٹرانک اور اسٹوڈیو ساز",
     "ar": "الآلات الإلكترونية والاستوديو",
-    sv: "Moderna & elektroniska instrument"
+    sv: "Moderna & elektroniska instrument",
+    el: "Ηλεκτρονικά όργανα και όργανα στούντιο"
   }),
   subtitle: text({
     "de": "Synthesizer-Bausteine, FM, Sampler, Effekte & DAW",
@@ -30,7 +31,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
     "uk": "Модулі синтезаторів, FM, семплери, ефекти та DAW",
     "ur": "سنتھیسائزر کے حصے، FM، سیمپلرز، ایفیکٹس اور DAW",
     "ar": "مكونات السنثسايزر، FM، السامبلر، المؤثرات والـ DAW",
-    sv: "Syntens byggstenar, FM, samplers, effekter & DAW"
+    sv: "Syntens byggstenar, FM, samplers, effekter & DAW",
+    el: "Δομικά στοιχεία του συνθεσάιζερ, FM, sampler, εφέ και DAW"
   }),
   icon: variants({de: "inst-electronic"}),
   intro: {
@@ -47,7 +49,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       "uk": "Саунд-дизайн і продакшн",
       "ur": "ساؤنڈ ڈیزائن اور پروڈکشن",
       "ar": "تصميم الصوت والإنتاج",
-      sv: "Ljuddesign & produktion"
+      sv: "Ljuddesign & produktion",
+      el: "Σχεδιασμός ήχου και παραγωγή"
     }),
     tagClass: "tag-sage",
     chip: text({
@@ -63,7 +66,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       "uk": "Електрофонія й цифра",
       "ur": "برقی اور ڈیجیٹل",
       "ar": "آلات إلكترونية ورقمية",
-      sv: "Elektrofoner & digitalt"
+      sv: "Elektrofoner & digitalt",
+      el: "Ηλεκτρόφωνα και ψηφιακά"
     }),
     heading: text({
       "de": "Vom Naturinstrument zur freien Konstruktion der Klangwelle",
@@ -78,7 +82,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       "uk": "Від фізичного резонансу до прямого ліплення звукових хвиль",
       "ur": "طبعی گونج سے براہِ راست موجوں کی تراش خراش تک",
       "ar": "من الرنين الفيزيائي إلى نحت الموجات الصوتية مباشرة",
-      sv: "Från fysisk resonans till fritt formade vågformer"
+      sv: "Från fysisk resonans till fritt formade vågformer",
+      el: "Από τον φυσικό συντονισμό στο άμεσο πλάσιμο της κυματομορφής"
     }),
     body: text({
       "de": "Bei akustischen Instrumenten gibt die Physik von Holz, Messing oder Fell die Klangfarbe weitgehend vor. Elektronische Klangerzeuger beginnen dagegen beim elektrischen Signal oder mathematischen Wellenformen: Du baust selbst, wie viele Obertöne vorhanden sind, wie schnell der Ton einschwingt und wie er sich im Raum bewegt.",
@@ -93,7 +98,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       "uk": "Акустичні інструменти отримують тембр від дерева, міді чи шкіри. Електронні інструменти стартують із чистої напруги або цифрової хвилі — дозволяючи тобі точно ліпити кількість обертонів, швидкість атаки та розвиток звуку в часі.",
       "ur": "ایکوسٹک ساز لکڑی یا پیتل سے رنگ پاتے ہیں، جبکہ الیکٹرانک ساز براہِ راست برقی وولٹیج یا ڈیجیٹل موجوں سے شروع ہوتے ہیں — یوں آپ خود طے کرتے ہیں کہ کتنے اوورٹونز ہوں، حملہ کتنا تیز ہو اور آواز وقت کے ساتھ کیسے بدلے۔",
       "ar": "تستمد الآلات الأكوستيكية طابعها من الخشب أو النحاس أو الجلد المشدود. أما الآلات الإلكترونية فتبدأ من موجات كهربائية أو رقمية خام، مما يتيح لك تشكيل ثراء التوافقيات، وسرعة البداية، وتطور الطابع الصوتي عبر الزمن بدقة تامة.",
-      sv: "Akustiska instrument får sin klang av trä, mässing eller skinn. Elektroniska instrument börjar med rena spänningar eller digitala vågformer. Då bestämmer du exakt hur många övertoner som finns, hur snabbt en ton börjar och hur den förändras över tid."
+      sv: "Akustiska instrument får sin klang av trä, mässing eller skinn. Elektroniska instrument börjar med rena spänningar eller digitala vågformer. Då bestämmer du exakt hur många övertoner som finns, hur snabbt en ton börjar och hur den förändras över tid.",
+      el: "Τα ακουστικά όργανα παίρνουν το ηχόχρωμά τους από το ξύλο, τον ορείχαλκο ή το δέρμα. Τα ηλεκτρονικά ξεκινούν από ηλεκτρικές τάσεις ή ψηφιακές κυματομορφές. Έτσι ορίζεις ακριβώς πόσοι αρμονικοί υπάρχουν, πόσο γρήγορα ξεκινά μια νότα και πώς εξελίσσεται στον χρόνο."
     })
   },
   items: [
@@ -111,7 +117,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Субтрактивні синтезатори (аналогові та віртуальні)",
         "ur": "سب ٹریکٹو سنتھیسائزرز (Analog & Virtual Analog)",
         "ar": "السنثسايزر الطرحي (التناظري والافتراضي)",
-        sv: "Subtraktiva syntar (analoga & virtuellt analoga)"
+        sv: "Subtraktiva syntar (analoga & virtuellt analoga)",
+        el: "Αφαιρετικά συνθεσάιζερ (αναλογικά και εικονικά αναλογικά)"
       }),
       icon: variants({de: "inst-synth-analog"}),
       tag: text({
@@ -127,7 +134,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Осцилятор + Фільтр + Огинаюча",
         "ur": "آسیلیٹر + فلٹر + اینویلوپ",
         "ar": "مذبذب + مرشح + غلاف (ADSR)",
-        sv: "Oscillator + filter + envelope"
+        sv: "Oscillator + filter + envelope",
+        el: "Ταλαντωτής + φίλτρο + περιβάλλουσα"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -143,7 +151,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Весь чутний спектр (від 20 Гц саб-басу до ультраверху)",
         "ur": "پوری قابلِ سماعت حد (20 Hz سب تا بلند چمک)",
         "ar": "الطيف السمعي الكامل (من 20 Hz حتى أعلى الترددات)",
-        sv: "Valfritt (subbas 20 Hz till ultrahöga toner)"
+        sv: "Valfritt (subbas 20 Hz till ultrahöga toner)",
+        el: "Όλο το ακουστό φάσμα (από υπομπάσα 20 Hz ως πολύ ψηλά)"
       }),
       tuning: text({
         "de": "Volt/Oktave oder MIDI (inkl. Mikrotonalität)",
@@ -158,7 +167,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Volt/Octave або MIDI (до мікротоніки)",
         "ur": "Volt/Octave یا MIDI",
         "ar": "فولت/أوكتاف أو MIDI (بما في ذلك الميكروتونال)",
-        sv: "Volt/oktav eller MIDI (även mikrotonalt)"
+        sv: "Volt/oktav eller MIDI (även mikrotonalt)",
+        el: "Βολτ/οκτάβα ή MIDI (και μικροτονικά)"
       }),
       role: text({
         "de": "Fette Bässe, Sägezahn-Leads, warme Flächenpads",
@@ -173,7 +183,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Могутні баси, лід-синти й теплі аналогові педи",
         "ur": "وزنی باس، تیز لیڈز اور وسیع اینالاگ پیڈز",
         "ar": "خطوط باص ضخمة، ألحان ليد حادة، وبادات تناظرية مخملية",
-        sv: "Tunga basar, sågtandssolon, fylliga analoga mattor"
+        sv: "Tunga basar, sågtandssolon, fylliga analoga mattor",
+        el: "Τεράστια μπάσα, lead με πριονωτό κύμα, πλούσια αναλογικά χαλιά"
       }),
       earTip: text({
         "de": "Satter, obertonreicher Grundklang, der sich durch Öffnen und Schließen des Resonanz-Filters fließend von dumpf nach strahlend verwandelt.",
@@ -188,7 +199,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Насичений обертонами базовий тембр, який при відкриванні й закриванні резонансного фільтра плавно змінюється від глухого до сяючого.",
         "ur": "اوورٹونز سے بھری گہری بنیاد جو ریزوننس فلٹر کھلنے اور بند ہونے پر دبے ہوئے رنگ سے چمکدار روشنی میں ڈھلتی ہے۔",
         "ar": "صوت أساسي غني بالتوافقيات يتحول بسلاسة من داكن مكتوم إلى مشرق متوهج مع فتح وإغلاق مرشح الرنين.",
-        sv: "Fyllig, övertonsrik kärna som glider från mörkt och dovt till strålande när resonansfiltret öppnas och stängs."
+        sv: "Fyllig, övertonsrik kärna som glider från mörkt och dovt till strålande när resonansfiltret öppnas och stängs.",
+        el: "Πλούσιος πυρήνας γεμάτος αρμονικούς, που περνά ομαλά από το σκούρο και πνιχτό στο λαμπερό όσο ανοίγει και κλείνει το φίλτρο με τον συντονισμό του."
       }),
       desc: text({
         "de": "Das berühmteste Prinzip seit dem Minimoog: <strong>1. Oszillator (VCO)</strong> erzeugt obertonreiche Grundwellen wie <em>Sägezahn</em> (alle Obertöne – fett & streicherartig), <em>Rechteck/Puls</em> (Rechteck nur ungeradzahlige, schmaler Puls auch gerade – hohl bis nasal) oder <em>Dreieck/Sinus</em> (weich/sub). <strong>2. Filter (VCF)</strong> schneidet per <em>Cutoff</em> und <em>Resonanz</em> Obertöne ab („Wow“-Filterfahrten!). <strong>3. Hüllkurve (ADSR)</strong> regelt Attack, Decay, Sustain und Release.",
@@ -203,7 +215,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Класична архітектура Minimoog: <strong>1. Осцилятор (VCO)</strong> генерує багаті на обертони форми — <em>пилу</em> (усі обертони: жирно й по-струнному), <em>меандр/квадрат</em> (непарні: порожнисто й дерев’янисто) чи <em>трикутник/синус</em> (чисто). <strong>2. Фільтр (VCF)</strong> вирізає яскравість через <em>Cutoff</em> і <em>Resonance</em>! <strong>3. Огинаюча (ADSR)</strong> формує Attack, Decay, Sustain і Release.",
         "ur": "کلاسک Minimoog ڈھانچہ: <strong>1. آسیلیٹر (VCO)</strong> خام موجیں بناتا ہے جیسے <em>Sawtooth</em> یا <em>Square</em>؛ <strong>2. فلٹر (VCF)</strong> <em>Cutoff</em> اور <em>Resonance</em> سے چمک تراشتا ہے؛ اور <strong>3. ADSR اینویلوپ</strong> آغاز و اختتام کی رفتار طے کرتا ہے۔",
         "ar": "البنية الكلاسيكية التي اشتهر بها Minimoog: يولّد <strong>1. المذبذب (VCO)</strong> موجات خام غنية مثل <em>سن المنشار</em> (كل التوافقيات: عريض وشبيه بالوتريات)، أو <em>الموجة المربعة</em> (المربعة توافقيات فردية فقط، والنبضية الضيقة تضيف الزوجية: من المجوف إلى الأنفي)، أو <em>المثلث/الجيب</em> (نقي/ساب). وينحت <strong>2. المرشح (VCF)</strong> البريق عبر <em>التردد القاطع (Cutoff)</em> و<em>الرنين (Resonance)</em>! ويشكّل <strong>3. الغلاف (ADSR)</strong> البداية، الهبوط، الاستدامة، والتلاشي.",
-        sv: "Den klassiska Minimoog-arkitekturen: <strong>1. Oscillatorn (VCO)</strong> skapar övertonsrika råvågor som <em>sågtand</em> (alla övertoner, fet &amp; stråklik), <em>fyrkant/puls</em> (fyrkant: bara udda övertoner, smalare puls även jämna, ihåligt till nasalt) eller <em>triangel/sinus</em> (rent/sub). <strong>2. Filtret (VCF)</strong> formar ljusheten med <em>cutoff</em> och <em>resonans</em>! <strong>3. Envelopen (ADSR)</strong> styr attack, decay, sustain och release."
+        sv: "Den klassiska Minimoog-arkitekturen: <strong>1. Oscillatorn (VCO)</strong> skapar övertonsrika råvågor som <em>sågtand</em> (alla övertoner, fet &amp; stråklik), <em>fyrkant/puls</em> (fyrkant: bara udda övertoner, smalare puls även jämna, ihåligt till nasalt) eller <em>triangel/sinus</em> (rent/sub). <strong>2. Filtret (VCF)</strong> formar ljusheten med <em>cutoff</em> och <em>resonans</em>! <strong>3. Envelopen (ADSR)</strong> styr attack, decay, sustain och release.",
+        el: "Η κλασική δομή του Minimoog: <strong>1. Ταλαντωτής (VCO)</strong>: γεννά ακατέργαστες κυματομορφές πλούσιες σε αρμονικούς, όπως <em>πριονωτή</em> (όλοι οι αρμονικοί, παχιά, σαν έγχορδα), <em>τετράγωνη/παλμός</em> (τετράγωνη: μόνο περιττοί αρμονικοί, στενότερος παλμός: και άρτιοι, από κούφια ως ένρινη) ή <em>τριγωνική/ημίτονο</em> (καθαρή/υπομπάσα). <strong>2. Φίλτρο (VCF)</strong>: πλάθει τη φωτεινότητα με <em>cutoff</em> και <em>resonance</em>! <strong>3. Περιβάλλουσα (ADSR)</strong>: διαμορφώνει attack, decay, sustain και release."
       }),
       demos: [
         {
@@ -220,7 +233,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "Пилоподібний лід (Legato)",
             "ur": "Sawtooth لیڈ (Legato)",
             "ar": "ليد سن المنشار (Legato)",
-            sv: "Sågtandslead (legato)"
+            sv: "Sågtandslead (legato)",
+            el: "Lead με πριονωτό κύμα (legato)"
           }),
           style: "synth-saw",
           notes: "C3,E3,G3,B3,C4",
@@ -242,7 +256,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "Розгортка фільтра (Cutoff + резонанс)",
             "ur": "فلٹر سوئپ (Cutoff + ریزوننس)",
             "ar": "حركة المرشح (Cutoff + رنين)",
-            sv: "Filtersvep (cutoff + resonans)"
+            sv: "Filtersvep (cutoff + resonans)",
+            el: "Sweep φίλτρου (cutoff + resonance)"
           }),
           style: "synth-filter",
           notes: "C2,G2,C3,E3",
@@ -263,7 +278,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "Теплий аналоговий пед",
             "ur": "گرم اینالاگ پیڈ",
             "ar": "باد تناظري دافئ",
-            sv: "Varm analog matta"
+            sv: "Varm analog matta",
+            el: "Ζεστό αναλογικό χαλί"
           }),
           style: "synth-pad",
           notes: "C3,G3,B3,D4,E4",
@@ -286,7 +302,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "FM-, таблично-хвильовий та гранулярний синтез",
         "ur": "FM، ویو ٹیبل اور گرینولر سنتھیسس",
         "ar": "التوليف الترددي (FM) والموجات المجدولة (Wavetable) والحبيبي (Granular)",
-        sv: "FM-, wavetable- & granulärsyntes"
+        sv: "FM-, wavetable- & granulärsyntes",
+        el: "Σύνθεση FM, wavetable και granular"
       }),
       icon: variants({de: "inst-synth-fm"}),
       tag: text({
@@ -302,7 +319,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Цифрові звукові світи",
         "ur": "ڈیجیٹل آواز کی دنیا",
         "ar": "عوالم صوتية رقمية",
-        sv: "Digitala ljudvärldar"
+        sv: "Digitala ljudvärldar",
+        el: "Ψηφιακοί κόσμοι ήχου"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -318,7 +336,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Від скляних дзвонів до живих кінематографічних текстур",
         "ur": "صاف سُروں سے فلمی ماحول تک",
         "ar": "من النغمات البلورية إلى الملامس السينمائية المتحركة",
-        sv: "Rena toner till filmiska texturer i förändring"
+        sv: "Rena toner till filmiska texturer i förändring",
+        el: "Από καθαρούς ήχους ως κινηματογραφικές υφές που εξελίσσονται"
       }),
       tuning: text({
         "de": "Digital exakt / frei stimmbar",
@@ -333,7 +352,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Посемплова точність / мікроналаштування",
         "ur": "مائیکرو سیکنڈ درستگی",
         "ar": "دقيق على مستوى العينة / قابل للضبط الميكروتوني",
-        sv: "Digitalt exakt / fritt stämbart"
+        sv: "Digitalt exakt / fritt stämbart",
+        el: "Ψηφιακή ακρίβεια / ελεύθερο κούρδισμα"
       }),
       role: text({
         "de": "80er-Glocken-E-Pianos, EDM-Bässe & Film-Sounddesign",
@@ -348,7 +368,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Дзвонові електропіано 80-х, сучасний бас і ембієнт",
         "ur": "80ء کی شیشے جیسی گھنٹیاں، جدید باس اور ساؤنڈ اسکیپس",
         "ar": "أجراس زجاجية وبيانو كهربائي من الثمانينيات، باص حديث وبادات",
-        sv: "80-talets glasklockor & elpianon, moderna basar & ljudlandskap"
+        sv: "80-talets glasklockor & elpianon, moderna basar & ljudlandskap",
+        el: "Γυάλινες καμπάνες και ηλεκτρικά πιάνα των ’80s, μοντέρνα μπάσα και ηχοτοπία"
       }),
       earTip: text({
         "de": "Glasklare, glockige oder metallisch schimmernde Obertöne, die sich im Einschwingmoment blitzschnell verändern.",
@@ -363,7 +384,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Кришталеві, дзвонові або металево-мерехтливі обертони, що миттєво змінюються в момент атаки.",
         "ur": "شیشے جیسے صاف، گھنٹی نما یا دھاتی جھلملاتے اوورٹونز جو آواز کے پہلے لمحے میں تیزی سے بدلتے ہیں۔",
         "ar": "توافقيات بلورية جرسية أو معدنية متلألئة تتبدل بسرعة خاطفة في لحظة انطلاق الصوت.",
-        sv: "Glasartade, klockliknande eller metalliskt skimrande övertoner som förändras snabbt i ansatsen."
+        sv: "Glasartade, klockliknande eller metalliskt skimrande övertoner som förändras snabbt i ansatsen.",
+        el: "Γυάλινοι, καμπανιστοί ή μεταλλικοί αρμονικοί που αλλάζουν γρήγορα στην αρχή της νότας."
       }),
       desc: text({
         "de": "<strong>FM-Synthese</strong> (berühmt durch den Yamaha DX7) moduliert die Frequenz einer Welle mit einer zweiten hörbaren Welle – so entstehen komplexe metallische Glocken, crispe E-Pianos und zupfige Slap-Bässe ohne Filter. <strong>Wavetable-Synths</strong> morphen nahtlos zwischen gespeicherten Einzelwellenformen, während <strong>Granular-Synthese</strong> Aufnahmen in winzige Klangkörnchen („Grains“, 10–50 ms) zerlegt und neu schichtet.",
@@ -378,7 +400,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "<strong>FM-синтез</strong> (легендарний Yamaha DX7) модулює швидкість однієї хвилі іншою на аудіочастотах — народжуючи крижані металеві дзвони, чіткі електропіано 80-х і пружні слеп-баси навіть без фільтра. <strong>Wavetable-синти</strong> плавно морфують між кадрами хвиль, а <strong>Гранулярний синтез</strong> ріже запис на 10–50 мс зерна й тче мерехтливі хмари.",
         "ur": "<strong>FM سنتھیسس</strong> (مشہور Yamaha DX7) ایک موج کی رفتار کو دوسری موج سے آڈیو اسپیڈ پر بدلتی ہے — جس سے برفیلی گھنٹیاں اور ربڑی باس بنتا ہے۔ <strong>ویو ٹیبل</strong> موجوں کی شکلوں میں ہموار تیرتا ہے اور <strong>گرینولر</strong> ریکارڈنگ کے ننھے ٹکڑوں (10–50 ms) سے بادل بُنتا ہے۔",
         "ar": "يعدّل <strong>توليف FM</strong> (الأسطوري في Yamaha DX7) تردد موجة بأخرى بسرعة سمعية، مولّداً أجراساً معدنية باردة وبيانو ثمانينيات وباصاً قوياً دون مرشح. وتنزلق أجهزة <strong>Wavetable</strong> بسلاسة بين أشكال موجية متحولة، بينما يقطّع <strong>التوليف الحبيبي</strong> التسجيلات إلى ذرات (10–50 ms) لينسج سحباً صوتية ساحرة.",
-        sv: "<strong>FM-syntes</strong> (legendarisk i Yamaha DX7) låter en vågform modulera en annan i ljudfrekvens. Det ger iskalla metallklockor, tydliga 80-talselpianon och gummiaktiga slapbasar helt utan filter. <strong>Wavetablesyntar</strong> glider mjukt mellan olika vågformer, medan <strong>granulärsyntar</strong> hackar inspelningar i små korn på 10–50 ms och väver nya skimrande moln av dem."
+        sv: "<strong>FM-syntes</strong> (legendarisk i Yamaha DX7) låter en vågform modulera en annan i ljudfrekvens. Det ger iskalla metallklockor, tydliga 80-talselpianon och gummiaktiga slapbasar helt utan filter. <strong>Wavetablesyntar</strong> glider mjukt mellan olika vågformer, medan <strong>granulärsyntar</strong> hackar inspelningar i små korn på 10–50 ms och väver nya skimrande moln av dem.",
+        el: "Η <strong>σύνθεση FM</strong> (θρυλική στο Yamaha DX7) διαμορφώνει πολύ γρήγορα τη συχνότητα ενός κύματος με ένα άλλο. Έτσι, χωρίς κανένα φίλτρο, γεννά παγωμένες μεταλλικές καμπάνες, κοφτά ηλεκτρικά πιάνα των ’80s και λαστιχένια slap μπάσα. Τα <strong>wavetable</strong> συνθεσάιζερ γλιστρούν ομαλά ανάμεσα σε διαφορετικά κύματα, ενώ τα <strong>granular</strong> κόβουν ηχογραφήσεις σε μικροσκοπικούς κόκκους 10–50 ms και τους υφαίνουν ξανά σε λαμπερά σύννεφα."
       }),
       demos: [
         {
@@ -395,7 +418,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "FM-дзвони / характер DX7",
             "ur": "FM گھنٹیاں / DX7 رنگ",
             "ar": "أجراس FM / طابع DX7",
-            sv: "FM-klockor / DX7-karaktär"
+            sv: "FM-klockor / DX7-karaktär",
+            el: "Καμπάνες FM / χαρακτήρας DX7"
           }),
           style: "fm-bell",
           notes: "C5,G4,E5,B4,C5",
@@ -417,7 +441,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "Об’ємний невагомий пед",
             "ur": "تیرتا ہوا پیڈ وائسنگ",
             "ar": "باد عائم غني بالتوافقيات",
-            sv: "Svävande matta"
+            sv: "Svävande matta",
+            el: "Αιωρούμενο voicing για χαλί"
           }),
           style: "synth-pad",
           notes: "A2,E3,G3,B3,D4",
@@ -440,7 +465,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Семплери, Меллотрон і драм-машини (808 / 909 / MPC)",
         "ur": "سیمپلرز، میلّوٹرون اور ڈرم مشینز (808 / 909 / MPC)",
         "ar": "السامبلر والميلوترون وآلات الإيقاع (808 / 909 / MPC)",
-        sv: "Samplers, Mellotron & trummaskiner (808 / 909 / MPC)"
+        sv: "Samplers, Mellotron & trummaskiner (808 / 909 / MPC)",
+        el: "Sampler, Mellotron και ρυθμομηχανές (808 / 909 / MPC)"
       }),
       icon: variants({de: "inst-drum-machine"}),
       tag: text({
@@ -456,7 +482,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Семплінг і покроковий секвенсер",
         "ur": "سیمپلنگ اور اسٹیپ سیکوئنسنگ",
         "ar": "أخذ العينات ومنظم الخطوات",
-        sv: "Sampling & stegsekvenser"
+        sv: "Sampling & stegsekvenser",
+        el: "Sampling και step sequencing"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -472,7 +499,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Весь висотний діапазон через ресемплінг",
         "ur": "ری سیمپلنگ سے مکمل رینج",
         "ar": "مدى كروماتي كامل عبر إعادة المعاينة",
-        sv: "Hela registret genom pitch shifting"
+        sv: "Hela registret genom pitch shifting",
+        el: "Όλο το εύρος με αλλαγή ταχύτητας των δειγμάτων"
       }),
       tuning: text({
         "de": "Chromatisch spielbar über Tastatur & Pads",
@@ -487,7 +515,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Хроматична гра на клавішах і педах",
         "ur": "کنجیوں اور پیڈز سے کرومیٹک",
         "ar": "قابل للعزف الكروماتي عبر المفاتيح والبادات",
-        sv: "Spelas kromatiskt med tangenter & pads"
+        sv: "Spelas kromatiskt med tangenter & pads",
+        el: "Χρωματικό παίξιμο με πλήκτρα και pads"
       }),
       role: text({
         "de": "Hip-Hop, House, Techno, Pop-Beats & Orchester-Mockups",
@@ -502,7 +531,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Хіп-хоп, хаус, техно, поп-біти й оркестрові макети",
         "ur": "ہپ ہاپ، ہاؤس، ٹیکنو، پاپ بیٹس اور آرکسٹرا ماک اپس",
         "ar": "إيقاعات الهيب هوب والهاوس والتكنو والبوب والنماذج الأوركسترالية",
-        sv: "Hiphop, house, techno, popbeats & orkesterskisser"
+        sv: "Hiphop, house, techno, popbeats & orkesterskisser",
+        el: "Hip-hop, house, techno, ποπ ρυθμοί και ορχηστρικά mockup"
       }),
       earTip: text({
         "de": "Die 808-Sub-Bass-Linie hörst du als runden, tiefen Sinus-Druck mit kurzem Kick-Stoß ganz am Anfang.",
@@ -517,7 +547,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Лінія саб-басу 808 відчувається як округлий, глибокий синусоїдальний тиск із коротким поштовхом бочки на старті.",
         "ur": "808 سب باس لائن گول، گہرے سائن دباؤ کی طرح سنائی دیتی ہے جس کے بالکل شروع میں مختصر کِک کی ضرب ہو۔",
         "ar": "تسمع خط ساب-باص 808 كضغط جيبي عميق ومستدير تسبقه دفعة كيك قصيرة في البداية.",
-        sv: "En 808-subbas känner du igen på den runda, djupa sinustyngden med en kort kick i början."
+        sv: "En 808-subbas känner du igen på den runda, djupa sinustyngden med en kort kick i början.",
+        el: "Μια γραμμή υπομπάσου 808 την αναγνωρίζεις από το στρογγυλό, βαθύ ημίτονο με το σύντομο χτύπημα του kick ακριβώς στην αρχή."
       }),
       desc: text({
         "de": "Ein <strong>Sampler</strong> nimmt beliebige reale Klänge (Chöre, Schallplatten, Alltagsgeräusche) auf und macht sie chromatisch spielbar (Vorläufer war das analoge Tonband-<em>Mellotron</em>, bekannt u. a. durch die Beatles!). Legendäre <strong>Drumcomputer</strong> wie die Roland <em>TR-808</em> schufen ikonische elektronische Kicks, Claps und Cowbells – die abklingende 808-Kick-Sinuswelle dient im Hip-Hop und Trap heute direkt als spielbare Sub-Bass-Melodie!",
@@ -532,7 +563,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "<strong>Семплер</strong> записує будь-який звук світу — хор, вініловий брейк, кроки — і розкладає на клавіші (прадідом був плівковий <em>Mellotron</em>!). Класичні драм-машини на кшталт Roland <em>TR-808</em> подарували культові снейри, клепи й ковбели — а подовжений синусний кік 808 став саб-бас мелодіями хіп-хопу й трепу!",
         "ur": "<strong>سیمپلر</strong> کسی بھی حقیقی آواز کو قید کر کے کی بورڈ پر پھیلا دیتا ہے۔ مشہور <em>TR-808</em> ڈرم مشین کی طویل سائن کِک آج جدید ہپ ہاپ اور ٹریپ موسیقی کی بنیادی 808 باس لائن بن چکی ہے!",
         "ar": "يلتقط <strong>السامبلر</strong> أي صوت واقعي (كورالات، مقاطع فينيل، أصوات يومية) ويوزعه على لوحة المفاتيح (وسبقه <em>الميلوترون</em> ذو الأشرطة المغناطيسية!). ومنحتنا آلات إيقاع أيقونية مثل Roland <em>TR-808</em> سنير وتصفيقاً وكاوبيل صناعية، وإطالة نغمة الكيك الجيبية فيها ولّدت خطوط الساب-باص الشهيرة في الهيب هوب والتراب.",
-        sv: "En <strong>sampler</strong> spelar in vilket ljud som helst, som körer, vinylbreaks eller fotsteg, och lägger ut det över klaviaturen (redan bandbaserade <em>Mellotron</em> var en föregångare!). Klassiska trummaskiner som Roland <em>TR-808</em> gav oss ikoniska syntetiska virvlar, handklapp och koskällor. Låter du dess sinuskick klinga ut länge får du subbasmelodierna i modern hiphop och trap!"
+        sv: "En <strong>sampler</strong> spelar in vilket ljud som helst, som körer, vinylbreaks eller fotsteg, och lägger ut det över klaviaturen (redan bandbaserade <em>Mellotron</em> var en föregångare!). Klassiska trummaskiner som Roland <em>TR-808</em> gav oss ikoniska syntetiska virvlar, handklapp och koskällor. Låter du dess sinuskick klinga ut länge får du subbasmelodierna i modern hiphop och trap!",
+        el: "Ένα <strong>sampler</strong> πιάνει κάθε αληθινό ήχο (χορωδίες, κομμάτια από βινύλια, βήματα) και τον απλώνει στα πλήκτρα. Πρόδρομός του ήταν το <em>Mellotron</em> με τις ταινίες! Κλασικές ρυθμομηχανές όπως η Roland <em>TR-808</em> χάρισαν εμβληματικά συνθετικά snare, clap και cowbell. Και αν αφήσεις το ημίτονο του kick να κρατήσει, γίνεται το υπομπάσο του σύγχρονου hip-hop και της trap!"
       }),
       demos: [
         {
@@ -549,7 +581,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "Почути лінію саб-басу 808",
             "ur": "808 سب باس لائن سنیں",
             "ar": "استمع لخط ساب-باص 808",
-            sv: "Lyssna på 808-subbas"
+            sv: "Lyssna på 808-subbas",
+            el: "Άκου τη γραμμή υπομπάσου 808"
           }),
           style: "sub-808",
           notes: "C2,C2,Eb2,G2,C2",
@@ -573,7 +606,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Ефекти й формування звуку (Reverb, Delay, Chorus, Drive)",
         "ur": "ایفیکٹس اور آواز کی تراش خراش (Reverb، Delay، Chorus، Drive)",
         "ar": "المؤثرات وتشكيل الصوت (Reverb وDelay وChorus وDrive)",
-        sv: "Effekter & ljudformning (reverb, delay, chorus, drive)"
+        sv: "Effekter & ljudformning (reverb, delay, chorus, drive)",
+        el: "Εφέ και πλάσιμο ήχου (reverb, delay, chorus, drive)"
       }),
       icon: variants({de: "inst-effects-pedal"}),
       tag: text({
@@ -589,7 +623,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Простір, рух і насичення",
         "ur": "فضا، حرکت اور گرمائش",
         "ar": "الفضاء والحركة والتشبع",
-        sv: "Rum, rörelse & mättnad"
+        sv: "Rum, rörelse & mättnad",
+        el: "Χώρος, κίνηση και κορεσμός"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -605,7 +640,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Після будь-якого сигналу — акустичного чи електронного",
         "ur": "ہر سگنل کے بعد — ایکوسٹک ہو یا الیکٹرانک",
         "ar": "خلف أي إشارة — أكوستيكية كانت أو إلكترونية",
-        sv: "Efter vilken signal som helst, akustisk eller elektronisk"
+        sv: "Efter vilken signal som helst, akustisk eller elektronisk",
+        el: "Μετά από κάθε σήμα, ακουστικό ή ηλεκτρονικό"
       }),
       tuning: text({
         "de": "Dry / Wet-Mischverhältnis",
@@ -620,7 +656,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Баланс сухого й обробленого (Dry / Wet)",
         "ur": "Dry / Wet کا توازن",
         "ar": "نسبة المزج بين الجاف والمعالَج (Dry / Wet)",
-        sv: "Blandning av torrt/vått (dry/wet)"
+        sv: "Blandning av torrt/vått (dry/wet)",
+        el: "Αναλογία dry / wet"
       }),
       role: text({
         "de": "Räumliche Tiefe, rhythmische Echos & Klangcharakter",
@@ -635,7 +672,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Просторова глибина, ритмічна луна й характер тембру",
         "ur": "کمرے کی گہرائی، تال دار گونج اور آواز کا کردار",
         "ar": "العمق المكاني، الأصداء الإيقاعية وهوية الصوت",
-        sv: "Rumsligt djup, rytmiska ekon & klangfärg"
+        sv: "Rumsligt djup, rytmiska ekon & klangfärg",
+        el: "Βάθος χώρου, ρυθμικές ηχώ και ηχόχρωμα"
       }),
       earTip: text({
         "de": "Hall legt eine weiche Raumfahne um den Ton; Delay wiederholt ihn klar als rhythmisches Echo.",
@@ -650,7 +688,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Реверберація огортає звук м’яким просторовим шлейфом; ділей виразно повторює його як ритмічну луну.",
         "ur": "ریورب آواز کے گرد نرم فضائی گونج کی چادر پھیلاتا ہے؛ ڈیلے اسی سُر کو صاف تال دار بازگشت میں دہراتا ہے۔",
         "ar": "يحيط الريفيرب الصوت بذيل مكاني ناعم؛ بينما يكرره الديلاي بوضوح كصدى إيقاعي منتظم.",
-        sv: "Reverb lägger en mjuk efterklang runt tonen, delay upprepar den tydligt som ett rytmiskt eko."
+        sv: "Reverb lägger en mjuk efterklang runt tonen, delay upprepar den tydligt som ett rytmiskt eko.",
+        el: "Η αντήχηση τυλίγει τη νότα σε μια ομαλή ουρά του χώρου, το delay την επαναλαμβάνει καθαρά ως ρυθμική ηχώ."
       }),
       desc: text({
         "de": "Effekte sind längst eigenständige Instrumente: <strong>Reverb (Hall)</strong> simuliert echte Räume von der Wohnzimmer-Kammer bis zur Kathedrale. <strong>Delay (Echo)</strong> erzeugt rhythmische Wiederholungen. <strong>Chorus & Phaser</strong> schweben durch winzige Zeit- und Phasenverschiebungen, während <strong>Saturation / Overdrive</strong> warme Obertöne hinzufügt.",
@@ -665,7 +704,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Ефекти давно стали повноцінними інструментами: <strong>Reverb (реверберація)</strong> відтворює реальні простори від кімнати до собору. <strong>Delay (луна)</strong> створює ритмічні повтори. <strong>Chorus і Phaser</strong> додають плинного руху за рахунок мікрозатримок і зсувів фази, а <strong>Saturation / Overdrive</strong> збагачує звук теплими обертонами.",
         "ur": "ایفیکٹس اب خود باقاعدہ ساز بن چکے ہیں: <strong>Reverb (ریورب)</strong> چھوٹے کمرے سے بڑے ہال تک حقیقی فضا بناتا ہے۔ <strong>Delay (بازگشت)</strong> تال کے مطابق تکرار پیدا کرتا ہے۔ <strong>Chorus اور Phaser</strong> معمولی وقت و فیز کے فرق سے لہریں لاتے ہیں، جبکہ <strong>Saturation / Overdrive</strong> گرم اوورٹونز شامل کرتا ہے۔",
         "ar": "أصبحت المؤثرات آلات قائمة بذاتها: يحاكي <strong>الريفيرب (Reverb)</strong> فضاءات حقيقية من الغرفة الصغيرة إلى الكاتدرائية. ويصنع <strong>الديلاي (Delay)</strong> تكرارات إيقاعية. ويضيف <strong>Chorus وPhaser</strong> حركة عائمة عبر إزاحات زمنية وطورية دقيقة، بينما يمنح <strong>Saturation / Overdrive</strong> دفئاً وتوافقيات إضافية.",
-        sv: "Effekter har blivit egna instrument: <strong>reverb</strong> efterliknar riktiga rum, från mysiga till stora katedraler. <strong>Delay</strong> skapar rytmiska ekon. <strong>Chorus &amp; phaser</strong> skimrar genom små tids- och fasförskjutningar, medan <strong>mättnad / overdrive</strong> ger varm harmonisk strävhet."
+        sv: "Effekter har blivit egna instrument: <strong>reverb</strong> efterliknar riktiga rum, från mysiga till stora katedraler. <strong>Delay</strong> skapar rytmiska ekon. <strong>Chorus &amp; phaser</strong> skimrar genom små tids- och fasförskjutningar, medan <strong>mättnad / overdrive</strong> ger varm harmonisk strävhet.",
+        el: "Τα εφέ έχουν γίνει όργανα από μόνα τους: η <strong>αντήχηση (reverb)</strong> προσομοιώνει αληθινούς χώρους, από ζεστά δωμάτια ως τεράστιους καθεδρικούς ναούς. Το <strong>delay</strong> φτιάχνει ρυθμικές ηχώ. Το <strong>chorus και το phaser</strong> λάμπουν με μικρές μετατοπίσεις χρόνου και φάσης, ενώ ο <strong>κορεσμός / overdrive</strong> προσθέτει ζεστή αρμονική τραχύτητα."
       }),
       demos: [
         {
@@ -682,7 +722,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "Сухий звук (Dry)",
             "ur": "خشک آواز (Dry)",
             "ar": "صوت جاف (Dry)",
-            sv: "Torr signal (dry)"
+            sv: "Torr signal (dry)",
+            el: "Στεγνό (dry)"
           }),
           style: "fx-dry",
           notes: "A3,C4,E4,A4",
@@ -704,7 +745,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "+ Ревер (Reverb)",
             "ur": "+ ریورب (Reverb)",
             "ar": "+ ريفيرب (Reverb)",
-            sv: "+ efterklang (reverb)"
+            sv: "+ efterklang (reverb)",
+            el: "+ Αντήχηση (reverb)"
           }),
           style: "fx-reverb",
           notes: "A3,C4,E4,A4",
@@ -726,7 +768,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "+ Луна (Delay)",
             "ur": "+ بازگشت (Delay)",
             "ar": "+ صدى (Delay)",
-            sv: "+ eko (delay)"
+            sv: "+ eko (delay)",
+            el: "+ Ηχώ (delay)"
           }),
           style: "fx-delay",
           notes: "A3,C4,E4,A4",
@@ -750,7 +793,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "DAW, віртуальні інструменти та студійне зведення",
         "ur": "DAW، ورچوئل ساز اور اسٹوڈیو مکس",
         "ar": "محطة العمل الصوتية (DAW)، الآلات الافتراضية وميكس الاستوديو",
-        sv: "DAW, virtuella instrument & studiomix"
+        sv: "DAW, virtuella instrument & studiomix",
+        el: "DAW, εικονικά όργανα και μίξη στο στούντιο"
       }),
       icon: variants({de: "inst-daw"}),
       tag: text({
@@ -766,7 +810,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Сучасна студія в комп’ютері",
         "ur": "جدید اسٹوڈیو ورک بینچ",
         "ar": "ورشة الاستوديو الحديث",
-        sv: "Den moderna studions arbetsbänk"
+        sv: "Den moderna studions arbetsbänk",
+        el: "Ο σύγχρονος πάγκος εργασίας του στούντιο"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -782,7 +827,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Повне цифрове середовище продакшну",
         "ur": "کمپیوٹر پر مبنی موسیقی کا ماحول",
         "ar": "بيئة موسيقية حاسوبية متكاملة",
-        sv: "Programvara (studion i datorn)"
+        sv: "Programvara (studion i datorn)",
+        el: "Μουσικό περιβάλλον στον υπολογιστή"
       }),
       tuning: text({
         "de": "Echtzeit-Pitch & Automation",
@@ -797,7 +843,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Корекція висоти й автоматизація в реальному часі",
         "ur": "لائیو پِچ اور آٹومیشن",
         "ar": "ضبط طبقة وأتمتة بالزمن الحقيقي",
-        sv: "Tonhöjd & automation i realtid"
+        sv: "Tonhöjd & automation i realtid",
+        el: "Τονικό ύψος σε πραγματικό χρόνο και αυτοματισμοί"
       }),
       role: text({
         "de": "Komposition, Arrangement, Mixing & Mastering",
@@ -812,7 +859,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Композиція, аранжування, зведення й мастеринг",
         "ur": "کمپوزنگ، ارینجمنٹ، مکسنگ اور ماسٹرنگ",
         "ar": "التأليف، التوزيع، الميكس، والماسترينغ",
-        sv: "Komponera, arrangera, mixa & mastra"
+        sv: "Komponera, arrangera, mixa & mastra",
+        el: "Σύνθεση, ενορχήστρωση, μίξη και mastering"
       }),
       earTip: text({
         "de": "Gute Mixes wirken aufgeräumt, weil EQ, Kompression und Panorama jedem Klang seinen klaren Platz geben.",
@@ -827,7 +875,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Якісний мікс звучить охайно, бо еквалайзер, компресія й панорама відводять кожному інструменту чітке місце.",
         "ur": "اچھا مکس صاف ستھرا لگتا ہے کیونکہ EQ، کمپریسر اور پینوراما ہر آواز کو اس کی واضح جگہ دیتے ہیں۔",
         "ar": "يبدو الميكس المتقن منظماً لأن المعادل والضاغط والتوزيع المجسم يمنح كل صوت مكانه الواضح.",
-        sv: "En bra mix känns ren och öppen, eftersom EQ, kompression och panorering ger varje ljud sin egen plats."
+        sv: "En bra mix känns ren och öppen, eftersom EQ, kompression och panorering ger varje ljud sin egen plats.",
+        el: "Οι καλές μίξεις ακούγονται καθαρές και ανοιχτές, γιατί EQ, συμπίεση και πανόραμα δίνουν σε κάθε ήχο τη δική του θέση."
       }),
       desc: text({
         "de": "Heute ersetzt eine <em>Digital Audio Workstation (DAW)</em> ganze Bandmaschinen und Tonstudios: Über <strong>MIDI</strong> steuert man präzise Notenwerte und Dynamik an Software-Synthesizer oder gigantische Orchester-Sample-Libraries. Im Mix formen <strong>Equalizer (EQ)</strong> die Frequenzräume, <strong>Kompressoren</strong> bändigen Lautstärkesprünge, und <strong>Automation</strong> hält den Song lebendig.",
@@ -842,7 +891,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         "uk": "Сучасна <em>Digital Audio Workstation (DAW)</em> вміщує магнітофони, стійки приладів і цілі віртуальні оркестри на одному екрані. По <strong>MIDI</strong> ти керуєш програмними синтами чи гігабайтними бібліотеками, а у зведенні чистиш простір <strong>Еквалайзером (EQ)</strong>, приборкуєш перепади гучності <strong>Компресором</strong> і оживляєш трек <strong>автоматизацією</strong>.",
         "ur": "جدید <em>DAW</em> پوری ورچوئل اسٹوڈیو کو ایک اسکرین میں سمیٹ لیتی ہے۔ <strong>MIDI</strong> کے ذریعے آپ سافٹ ویئر سنتھ بجاتے ہیں اور پھر <strong>EQ</strong>، <strong>کمپریسر</strong> اور <strong>آٹومیشن</strong> سے مکس کو جاندار بناتے ہیں۔",
         "ar": "تجمع <em>محطة العمل الصوتية الرقمية (DAW)</em> أجهزة التسجيل ورفوف المعالجات وأوركسترات افتراضية كاملة في شاشة واحدة. عبر <strong>MIDI</strong> تقود أجهزة السنث البرمجية ومكتبات العينات، وتنحت المساحة بـ<strong>المعادل (EQ)</strong>، وتضبط القوة بـ<strong>الضاغط (Compressor)</strong>، وتبقي الأغنية حية بـ<strong>الأتمتة (Automation)</strong>.",
-        sv: "En modern <em>Digital Audio Workstation (DAW)</em> samlar bandmaskiner, rackar med studioutrustning och hela virtuella orkestrar på en skärm. Via <strong>MIDI</strong> styr du mjukvarusyntar eller samplingsbibliotek på många gigabyte. Sedan formar du frekvensutrymmet med <strong>equalizer (EQ)</strong>, tämjer toppar med <strong>kompressorer</strong> och håller låten levande med <strong>automation</strong>."
+        sv: "En modern <em>Digital Audio Workstation (DAW)</em> samlar bandmaskiner, rackar med studioutrustning och hela virtuella orkestrar på en skärm. Via <strong>MIDI</strong> styr du mjukvarusyntar eller samplingsbibliotek på många gigabyte. Sedan formar du frekvensutrymmet med <strong>equalizer (EQ)</strong>, tämjer toppar med <strong>kompressorer</strong> och håller låten levande med <strong>automation</strong>.",
+        el: "Ένα σύγχρονο <em>Digital Audio Workstation (DAW)</em> χωρά σε μία οθόνη μαγνητόφωνα, ράφια με συσκευές και ολόκληρες εικονικές ορχήστρες. Με το <strong>MIDI</strong> οδηγείς συνθεσάιζερ ή βιβλιοθήκες δειγμάτων πολλών gigabyte, με τα <strong>equalizer (EQ)</strong> μοιράζεις τον χώρο των συχνοτήτων, με τους <strong>συμπιεστές</strong> ημερεύεις τις κορυφές και με τους <strong>αυτοματισμούς</strong> κρατάς το τραγούδι ζωντανό."
       }),
       demos: [
         {
@@ -859,7 +909,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             "uk": "Почути теплий шар синтезатора",
             "ur": "گرم سنتھ پرت سنیں",
             "ar": "استمع لطبقة سنث دافئة",
-            sv: "Lyssna på en varm syntklang"
+            sv: "Lyssna på en varm syntklang",
+            el: "Άκου ζεστό στρώμα συνθεσάιζερ"
           }),
           style: "synth-pad",
           notes: "F2,C3,A3,E4",
@@ -883,7 +934,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       "uk": "4 базові блоки кожного синтезатора",
       "ur": "ہر سنتھیسائزر کے 4 بنیادی حصے",
       "ar": "المكوّنات الأربعة الأساسية لكل سنثسايزر",
-      sv: "De 4 grundstenarna i varje synt"
+      sv: "De 4 grundstenarna i varje synt",
+      el: "Τα 4 βασικά δομικά στοιχεία κάθε συνθεσάιζερ"
     }),
     facts: [
       {
@@ -900,7 +952,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           "uk": "1. Осцилятор (OSC)",
           "ur": "1. آسیلیٹر (OSC)",
           "ar": "1. المذبذب (OSC)",
-          sv: "1. Oscillator (OSC)"
+          sv: "1. Oscillator (OSC)",
+          el: "1. Ταλαντωτής (OSC)"
         }),
         text: text({
           "de": "Liefert die rohe Grundwelle (Sinus, Dreieck, Sägezahn, Rechteck) und bestimmt Tonhöhe und Ausgangs-Obertongehalt.",
@@ -915,7 +968,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           "uk": "Генерує сиру вихідну хвилю (синус, трикутник, пила, прямокутник) і визначає висоту та початковий набір обертонів.",
           "ur": "خام بنیادی موج (سائن، مثلث، آری دندانے، مربع) بناتا ہے اور پِچ و ابتدائی اوورٹونز طے کرتا ہے۔",
           "ar": "يولّد الموجة الخام (جيبية، مثلثة، سن منشار، مربعة) ويحدد طبقة الصوت ومحتواه التوافقي الأولي.",
-          sv: "Skapar råvågen (sinus, triangel, sågtand, fyrkant) och bestämmer tonhöjd och övertoner från början."
+          sv: "Skapar råvågen (sinus, triangel, sågtand, fyrkant) och bestämmer tonhöjd och övertoner från början.",
+          el: "Γεννά την αρχική κυματομορφή (ημίτονο, τριγωνική, πριονωτή, τετράγωνη) και ορίζει τονικό ύψος και αρχικούς αρμονικούς."
         })
       },
       {
@@ -932,7 +986,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           "uk": "2. Фільтр (VCF)",
           "ur": "2. فلٹر (VCF)",
           "ar": "2. المرشح (VCF)",
-          sv: "2. Filter (VCF)"
+          sv: "2. Filter (VCF)",
+          el: "2. Φίλτρο (VCF)"
         }),
         text: text({
           "de": "Formt die Helligkeit wie ein Bildhauer: Ein Tiefpass nimmt Höhen weg, <em>Resonanz</em> betont die Grenzfrequenz.",
@@ -947,7 +1002,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           "uk": "Ліпить яскравість, мов скульптор: фільтр низьких частот прибирає верхи, а <em>резонанс</em> підкреслює частоту зрізу.",
           "ur": "سنگ تراش کی طرح آواز کی چمک کاٹتا ہے: لو-پاس اونچی فریکوئنسی کم کرتا ہے اور <em>ریزوننس</em> کٹ آف نقطے کو نمایاں کرتا ہے۔",
           "ar": "ينحت إشراق الصوت كالنحات: يقص مرشح التمرير المنخفض الترددات العليا، بينما يبرز <em>الرنين</em> نقطة القطع.",
-          sv: "Formar ljusheten som en mejsel: ett lågpassfilter tar bort höjden, medan <em>resonans</em> förstärker gränsfrekvensen."
+          sv: "Formar ljusheten som en mejsel: ett lågpassfilter tar bort höjden, medan <em>resonans</em> förstärker gränsfrekvensen.",
+          el: "Σμιλεύει τη φωτεινότητα σαν σμίλη: ένα low-pass κόβει τα πρίμα, ενώ το <em>resonance</em> τονίζει τη συχνότητα αποκοπής."
         })
       },
       {
@@ -964,7 +1020,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           "uk": "3. Огинаюча (ADSR)",
           "ur": "3. اینویلوپ (ADSR)",
           "ar": "3. الغلاف (ADSR)",
-          sv: "3. Envelope (ADSR)"
+          sv: "3. Envelope (ADSR)",
+          el: "3. Περιβάλλουσα (ADSR)"
         }),
         text: text({
           "de": "Legt den zeitlichen Verlauf fest: <em>Attack</em> (Einschwingen), <em>Decay</em> (Abfall), <em>Sustain</em> (Haltepegel), <em>Release</em> (Ausklang).",
@@ -979,7 +1036,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           "uk": "Задає розвиток звуку в часі: <em>Attack</em> (наростання), <em>Decay</em> (спад), <em>Sustain</em> (рівень утримання), <em>Release</em> (згасання).",
           "ur": "وقت کے ساتھ آواز کا سفر طے کرتا ہے: <em>Attack</em> (ابھار)، <em>Decay</em> (اتار)، <em>Sustain</em> (ٹھہراؤ)، <em>Release</em> (بجھنا)۔",
           "ar": "يرسم تطور الصوت عبر الزمن: <em>Attack</em> (البداية)، <em>Decay</em> (الهبوط)، <em>Sustain</em> (الثبات)، و<em>Release</em> (التلاشي).",
-          sv: "Formar volym eller filter över tid: <em>attack</em> (ansats), <em>decay</em> (sjunker), <em>sustain</em> (hållnivå) och <em>release</em> (klingar ut)."
+          sv: "Formar volym eller filter över tid: <em>attack</em> (ansats), <em>decay</em> (sjunker), <em>sustain</em> (hållnivå) och <em>release</em> (klingar ut).",
+          el: "Πλάθει ένταση ή φίλτρο στον χρόνο: <em>attack</em> (άνοδος), <em>decay</em> (πτώση), <em>sustain</em> (στάθμη όσο κρατάς) και <em>release</em> (σβήσιμο)."
         })
       },
       {
@@ -996,7 +1054,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           "uk": "4. LFO (модуляція)",
           "ur": "4. LFO (ماڈیولیشن)",
           "ar": "4. المذبذب البطيء (LFO)",
-          sv: "4. LFO (modulation)"
+          sv: "4. LFO (modulation)",
+          el: "4. LFO (διαμόρφωση)"
         }),
         text: text({
           "de": "Ein unhörbar langsamer Oszillator (0,1–10 Hz), der Tonhöhe (Vibrato), Lautstärke (Tremolo) oder Filter rhythmisch bewegt.",
@@ -1011,7 +1070,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           "uk": "Нечутно повільний осцилятор (0,1–10 Гц), що ритмічно розгойдує висоту (вібрато), гучність (тремоло) або зріз фільтра.",
           "ur": "نہایت دھیمی موج (0.1–10 Hz) جو پِچ (وائبراٹو)، والیوم (ٹریمولو) یا فلٹر کو تال کے ساتھ جھلاتی رہتی ہے۔",
           "ar": "مذبذب بطيء غير مسموع (0.1–10 Hz) يحرك الطبقة (فيبراتو) أو الشدة (تريمولو) أو المرشح بنبض إيقاعي منتظم.",
-          sv: "En långsam, ohörbar oscillator (0,1–10 Hz) som rytmiskt rör tonhöjd (vibrato), volym (tremolo) eller filtrets cutoff."
+          sv: "En långsam, ohörbar oscillator (0,1–10 Hz) som rytmiskt rör tonhöjd (vibrato), volym (tremolo) eller filtrets cutoff.",
+          el: "Ένας αργός ταλαντωτής που δεν ακούγεται (0,1–10 Hz) και κουνά ρυθμικά το τονικό ύψος (βιμπράτο), την ένταση (tremolo) ή το φίλτρο."
         })
       }
     ]

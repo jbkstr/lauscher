@@ -18,7 +18,8 @@ registerColocatedQuotes({
     ur: "خوش آمدید",
     tr: "Hoş geldin",
     ar: "أهلًا بك",
-    sv: "Välkommen"
+    sv: "Välkommen",
+    el: "Καλώς ήρθες"
   },
   "hero.listen": {
     de: "Hörimpuls",
@@ -33,7 +34,8 @@ registerColocatedQuotes({
     ur: "ذرا سنیے",
     tr: "Dinleme ipucu",
     ar: "فكرة للاستماع",
-    sv: "Lyssningstips"
+    sv: "Lyssningstips",
+    el: "Άκου προσεκτικά"
   },
   "hero.practice": {
     de: "Übetipp",
@@ -48,7 +50,8 @@ registerColocatedQuotes({
     ur: "مشق کا مشورہ",
     tr: "Çalışma ipucu",
     ar: "نصيحة للتمرّن",
-    sv: "Övningstips"
+    sv: "Övningstips",
+    el: "Συμβουλή εξάσκησης"
   },
   "hero.pause": {
     de: "Kleine Pause",
@@ -63,7 +66,8 @@ registerColocatedQuotes({
     ur: "چھوٹا سا وقفہ",
     tr: "Kısa mola",
     ar: "استراحة قصيرة",
-    sv: "En liten paus"
+    sv: "En liten paus",
+    el: "Μικρό διάλειμμα"
   },
   "hero.discover": {
     de: "Zum Entdecken",
@@ -78,7 +82,8 @@ registerColocatedQuotes({
     ur: "کچھ نیا",
     tr: "Keşfet",
     ar: "للاكتشاف",
-    sv: "Att upptäcka"
+    sv: "Att upptäcka",
+    el: "Για εξερεύνηση"
   },
   "hero.ears": {
     badge: "hero.welcome",
@@ -94,7 +99,8 @@ registerColocatedQuotes({
     ur: "میرے کان تو جاگ گئے ہیں۔ آج کیا سنیں؟",
     tr: "Kulaklarım çoktan uyandı. Bugün ne dinleyelim?",
     ar: "أذناي مستيقظتان منذ الآن. ماذا نسمع اليوم؟",
-    sv: "Mina öron är redan vakna. Vad ska vi lyssna på i dag?"
+    sv: "Mina öron är redan vakna. Vad ska vi lyssna på i dag?",
+    el: "Τα αυτιά μου ξύπνησαν ήδη. Τι θα ακούσουμε σήμερα;"
   },
   "hero.company": {
     badge: "hero.welcome",
@@ -110,7 +116,8 @@ registerColocatedQuotes({
     ur: "آپ آ گئے، بہت اچھا لگا۔ میں بھی ساتھ سن رہا ہوں۔",
     tr: "İyi ki geldin. Ben de seninle dinliyorum.",
     ar: "ما أجمل وجودك هنا! أستمع معك.",
-    sv: "Vad fint att du är här. Jag lyssnar med dig."
+    sv: "Vad fint att du är här. Jag lyssnar med dig.",
+    el: "Χαίρομαι που ήρθες. Ακούω κι εγώ μαζί σου."
   },
   "hero.paws": {
     badge: "hero.welcome",
@@ -126,7 +133,8 @@ registerColocatedQuotes({
     ur: "کان کھڑے، پنجے ڈھیلے۔ تیار ہیں؟",
     tr: "Kulaklar dik, patiler gevşek. Hazır mısın?",
     ar: "أذناي منتصبتان وكفّاي مسترخيتان. هل نبدأ؟",
-    sv: "Spetsade öron, avslappnade tassar. Redo?"
+    sv: "Spetsade öron, avslappnade tassar. Redo?",
+    el: "Αυτιά όρθια, πατούσες χαλαρές. Πάμε;"
   },
   "hero.time": {
     badge: "hero.welcome",
@@ -142,7 +150,8 @@ registerColocatedQuotes({
     ur: "آج بس چند سُروں کا وقت ہے؟ میں آپ کے ساتھ ہوں۔",
     tr: "Bugün sadece birkaç nota için mi vaktin var? Ben varım.",
     ar: "لا وقت اليوم إلّا لبضع نغمات؟ أنا معك.",
-    sv: "Bara tid för några toner i dag? Jag är med."
+    sv: "Bara tid för några toner i dag? Jag är med.",
+    el: "Έχεις χρόνο μόνο για λίγες νότες σήμερα; Είμαι μέσα."
   },
   "hero.breath": {
     badge: "hero.pause",
@@ -158,7 +167,8 @@ registerColocatedQuotes({
     ur: "میں کندھے ڈھیلے چھوڑ کر پہلے سانس باہر نکالتا ہوں۔",
     tr: "Omuzlarımı gevşetip önce bir nefes veriyorum.",
     ar: "أُرخي كتفيّ وأُخرج الهواء بهدوء.",
-    sv: "Jag sänker axlarna och andas ut."
+    sv: "Jag sänker axlarna och andas ut.",
+    el: "Χαλαρώνω τους ώμους και πρώτα βγάζω μια ανάσα."
   },
   "hero.quiet": {
     badge: "hero.pause",
@@ -174,7 +184,8 @@ registerColocatedQuotes({
     ur: "شش۔ ابھی پس منظر میں کون سی آواز سنائی دے رہی ہے؟",
     tr: "Şşşt. Şu an arka planda hangi sesi duyuyorsun?",
     ar: "هسّ. أي صوت تسمع في الخلفية الآن؟",
-    sv: "Sch. Vilket ljud hör du i bakgrunden just nu?"
+    sv: "Sch. Vilket ljud hör du i bakgrunden just nu?",
+    el: "Σσσ. Ποιον ήχο ακούς τώρα στο βάθος;"
   },
   "hero.song": {
     badge: "hero.discover",
@@ -190,7 +201,8 @@ registerColocatedQuotes({
     ur: "اگلی بار اپنا پسندیدہ گانا سنتے وقت صرف بیس پر دھیان دیں۔",
     tr: "En sevdiğin şarkı çalarken bir de sadece bası takip et.",
     ar: "حين تسمع أغنيتك المفضّلة، جرّب تتبّع صوت الباص وحده.",
-    sv: "Prova att följa bara basen nästa gång du hör din favoritlåt."
+    sv: "Prova att följa bara basen nästa gång du hör din favoritlåt.",
+    el: "Όταν παίζει το αγαπημένο σου τραγούδι, ακολούθησε μόνο το μπάσο."
   },
   "hero.memory": {
     badge: "hero.discover",
@@ -206,7 +218,8 @@ registerColocatedQuotes({
     ur: "کسی گانے کا خیال کریں۔ کیا اس کی ابتدا ذہن میں سنائی دے رہی ہے؟",
     tr: "Bir şarkı düşün. Başlangıcı şimdiden kulağında çalıyor mu?",
     ar: "فكّر في أغنية. هل تسمع بدايتها في ذهنك الآن؟",
-    sv: "Tänk på en sång. Hör du redan början i huvudet?"
+    sv: "Tänk på en sång. Hör du redan början i huvudet?",
+    el: "Σκέψου ένα τραγούδι. Ακούς ήδη την αρχή στο μυαλό σου;"
   },
   "hero.echo": {
     badge: "hero.discover",
@@ -222,7 +235,8 @@ registerColocatedQuotes({
     ur: "اپنے نام کے ہر ہجے پر تالی بجائیں۔ کیسی تال بنتی ہے؟",
     tr: "Adının hecelerini el çırparak söyle. Nasıl bir ritim çıkıyor?",
     ar: "صفّق مع مقاطع اسمك. ما الإيقاع الذي تسمعه؟",
-    sv: "Klappa stavelserna i ditt namn. Vilken rytm blir det?"
+    sv: "Klappa stavelserna i ditt namn. Vilken rytm blir det?",
+    el: "Χτύπα τις συλλαβές του ονόματός σου. Τι ρυθμός βγαίνει;"
   },
   "hero.sounds": {
     badge: "hero.discover",
@@ -238,7 +252,8 @@ registerColocatedQuotes({
     ur: "آنکھیں بند ہوں تو جانی پہچانی آواز کیسے پہچانتے ہیں؟",
     tr: "Gözlerin kapalıyken tanıdık bir sesi nasıl ayırt ediyorsun?",
     ar: "كيف تميّز صوتًا مألوفًا وعيناك مغمضتان؟",
-    sv: "Hur känner du igen en välbekant röst när du blundar?"
+    sv: "Hur känner du igen en välbekant röst när du blundar?",
+    el: "Με κλειστά μάτια, από τι αναγνωρίζεις μια γνωστή φωνή;"
   },
   "hero.small": {
     badge: "hero.practice",
@@ -254,7 +269,8 @@ registerColocatedQuotes({
     ur: "ایک چھوٹا سا قدم کافی ہے۔ ہمارے پاس وقت ہے۔",
     tr: "Küçük bir adım yeter. Vaktimiz var.",
     ar: "تكفي خطوة صغيرة. لدينا وقت.",
-    sv: "Ett litet steg räcker. Vi har gott om tid."
+    sv: "Ett litet steg räcker. Vi har gott om tid.",
+    el: "Ένα μικρό βήμα φτάνει. Έχουμε χρόνο."
   },
   "hero.interval": {
     badge: "hero.listen",
@@ -271,7 +287,8 @@ registerColocatedQuotes({
     ur: "میں پہلا سُر گنگناتا ہوں۔ دوسرے سُر تک کتنی چھلانگ ہے؟",
     tr: "İlk sesi mırıldanıyorum. İkinci sese ne kadar sıçrıyoruz?",
     ar: "أُدندن النغمة الأولى. ما حجم القفزة إلى الثانية؟",
-    sv: "Jag nynnar med i första tonen. Hur stort är språnget till nästa?"
+    sv: "Jag nynnar med i första tonen. Hur stort är språnget till nästa?",
+    el: "Μουρμουρίζω την πρώτη νότα. Πόσο μακριά πηδά η δεύτερη;"
   },
   "hero.distance": {
     badge: "hero.listen",
@@ -288,7 +305,8 @@ registerColocatedQuotes({
     ur: "دونوں سُر ایک دوسرے کے قریب ہیں یا دُور؟",
     tr: "İki ses birbirine yakın mı, uzak mı?",
     ar: "هل النغمتان متقاربتان أم متباعدتان؟",
-    sv: "Ligger tonerna nära varandra eller långt ifrån varandra?"
+    sv: "Ligger tonerna nära varandra eller långt ifrån varandra?",
+    el: "Οι δύο νότες είναι κοντά ή μακριά η μία από την άλλη;"
   },
   "hero.together": {
     badge: "hero.listen",
@@ -305,7 +323,8 @@ registerColocatedQuotes({
     ur: "ایک ساتھ بجنے والے دو سُروں میں سے اونچا سُر گنگنا سکتے ہیں؟",
     tr: "Aynı anda duyduğun iki sesten tiz olanı mırıldanabilir misin?",
     ar: "هل تستطيع دندنة النغمة الأكثر حدّة من بين النغمتين اللتين تسمعهما معًا؟",
-    sv: "Kan du nynna den högre av de två tonerna som klingar samtidigt?"
+    sv: "Kan du nynna den högre av de två tonerna som klingar samtidigt?",
+    el: "Μπορείς να μουρμουρίσεις την πιο ψηλή από τις δύο νότες που ακούς μαζί;"
   },
   "hero.tuning": {
     badge: "hero.listen",
@@ -322,7 +341,8 @@ registerColocatedQuotes({
     ur: "پہلے پس منظر کی آواز سنیں۔ اگلا سُر اس کے ساتھ کیسا لگتا ہے؟",
     tr: "Önce arka plandaki sesi dinle. Sonraki ses ona nasıl uyuyor?",
     ar: "استمع أولًا إلى الصوت في الخلفية. كيف تنسجم معه النغمة التالية؟",
-    sv: "Lyssna först på ljudet i bakgrunden. Hur passar nästa ton in?"
+    sv: "Lyssna först på ljudet i bakgrunden. Hur passar nästa ton in?",
+    el: "Άκου πρώτα τον ήχο στο βάθος. Πώς ταιριάζει η επόμενη νότα;"
   },
   "hero.chord": {
     badge: "hero.listen",
@@ -339,7 +359,8 @@ registerColocatedQuotes({
     ur: "آپ ایک لفظ میں اس کورڈ کو کیسے بیان کریں گے؟",
     tr: "Bu akoru tek kelimeyle nasıl anlatırsın?",
     ar: "بأي كلمة تصف هذا التآلف؟",
-    sv: "Vilket ord skulle du välja för att beskriva ackordet?"
+    sv: "Vilket ord skulle du välja för att beskriva ackordet?",
+    el: "Με ποια μία λέξη θα περιέγραφες αυτή τη συγχορδία;"
   },
   "hero.arpeggio": {
     badge: "hero.listen",
@@ -356,7 +377,8 @@ registerColocatedQuotes({
     ur: "تصور کریں کہ کورڈ کے سارے سُر ایک ساتھ بج رہے ہیں۔",
     tr: "Akorun tüm seslerinin aynı anda duyulduğunu hayal et.",
     ar: "تخيّل أن نغمات التآلف كلها تصدر معًا.",
-    sv: "Föreställ dig att alla tonerna i ackordet klingar samtidigt."
+    sv: "Föreställ dig att alla tonerna i ackordet klingar samtidigt.",
+    el: "Φαντάσου όλες τις νότες της συγχορδίας να ηχούν μαζί."
   },
   "hero.bass": {
     badge: "hero.listen",
@@ -373,7 +395,8 @@ registerColocatedQuotes({
     ur: "میرے کان کھڑے ہیں۔ کورڈ کا سب سے نیچا سُر کہاں ہے؟",
     tr: "Kulak kesildim. Akorun en pes sesi nerede saklı?",
     ar: "أُرهف سمعي. أين تختبئ أغلظ نغمة في التآلف؟",
-    sv: "Jag spetsar öronen. Var i ackordet hör du den lägsta tonen?"
+    sv: "Jag spetsar öronen. Var i ackordet hör du den lägsta tonen?",
+    el: "Τεντώνω τα αυτιά για την πιο χαμηλή νότα. Ποια θέση έχει στη συγχορδία;"
   },
   "hero.ending": {
     badge: "hero.listen",
@@ -390,7 +413,8 @@ registerColocatedQuotes({
     ur: "کیا یہ اختتام لگتا ہے؟ یا ابھی ایک اور کورڈ کی توقع ہے؟",
     tr: "Sence bitti mi? Yoksa bir akor daha mı bekliyorsun?",
     ar: "هل تبدو هذه نهاية؟ أم تتوقّع تآلفًا آخر؟",
-    sv: "Låter det som ett slut? Eller väntar du på ett ackord till?"
+    sv: "Låter det som ett slut? Eller väntar du på ett ackord till?",
+    el: "Ακούγεται σαν τέλος; Ή περιμένεις ακόμη μία συγχορδία;"
   },
   "hero.movement": {
     badge: "hero.listen",
@@ -407,7 +431,8 @@ registerColocatedQuotes({
     ur: "میں بیس کو سنتا ہوں۔ کہاں ایک ہی سُر رہتا ہے اور کہاں بدلتا ہے؟",
     tr: "Bası takip ediyorum. Nerede aynı seste kalıyor, nerede hareket ediyor?",
     ar: "أتتبّع صوت الباص. أين يبقى على النغمة نفسها وأين يتحرّك؟",
-    sv: "Jag följer basen. Var ligger den kvar på samma ton och var rör den sig?"
+    sv: "Jag följer basen. Var ligger den kvar på samma ton och var rör den sig?",
+    el: "Ακολουθώ το μπάσο. Πού μένει στη θέση του και πού κινείται;"
   },
   "hero.center": {
     badge: "hero.listen",
@@ -424,7 +449,8 @@ registerColocatedQuotes({
     ur: "ٹانک کو ذہن میں رکھیں۔ اگلا سُر اس کے ساتھ کیسا لگتا ہے؟",
     tr: "Toniği aklında tut. Sonraki ses onunla birlikte nasıl tınlıyor?",
     ar: "احتفظ بدرجة القرار في ذهنك. كيف تبدو النغمة التالية معها؟",
-    sv: "Håll kvar grundtonen i tankarna. Hur låter nästa ton tillsammans med den?"
+    sv: "Håll kvar grundtonen i tankarna. Hur låter nästa ton tillsammans med den?",
+    el: "Κράτα την τονική στο μυαλό σου. Πώς ακούγεται δίπλα της η επόμενη νότα;"
   },
   "hero.contour": {
     badge: "hero.listen",
@@ -441,7 +467,8 @@ registerColocatedQuotes({
     ur: "انگلی سے ہوا میں دُھن بنائیں۔ یہ کہاں رُخ بدلتی ہے؟",
     tr: "Melodiyi parmağınla havaya çiz. Nerede yön değiştiriyor?",
     ar: "ارسم اللحن بإصبعك في الهواء. أين يغيّر اتجاهه؟",
-    sv: "Rita melodin i luften med fingret. Var vänder den?"
+    sv: "Rita melodin i luften med fingret. Var vänder den?",
+    el: "Ζωγράφισε τη μελωδία στον αέρα με το δάχτυλο. Πού αλλάζει κατεύθυνση;"
   },
   "hero.hum": {
     badge: "hero.listen",
@@ -458,7 +485,8 @@ registerColocatedQuotes({
     ur: "میں دل ہی دل میں آگے گنگناتا ہوں۔ دُھن کیسے ختم ہوتی ہے؟",
     tr: "İçimden mırıldanmaya devam ediyorum. Melodi nasıl bitiyor?",
     ar: "أُكمل الدندنة في ذهني. كيف ينتهي اللحن؟",
-    sv: "Jag nynnar vidare i huvudet. Hur slutar melodin?"
+    sv: "Jag nynnar vidare i huvudet. Hur slutar melodin?",
+    el: "Συνεχίζω την αρχή στο μυαλό μου. Πώς τελειώνει η μελωδία;"
   },
   "hero.voices": {
     badge: "hero.listen",
@@ -475,7 +503,8 @@ registerColocatedQuotes({
     ur: "میں پہلے ایک آواز پر دھیان دیتا ہوں۔ تب دوسری آواز کیا کر رہی ہے؟",
     tr: "Önce bir sesi takip ediyorum. O sırada diğeri ne yapıyor?",
     ar: "أتتبّع أولًا صوتًا واحدًا. ماذا يفعل الآخر في هذه الأثناء؟",
-    sv: "Jag följer en stämma först. Vad gör den andra under tiden?"
+    sv: "Jag följer en stämma först. Vad gör den andra under tiden?",
+    el: "Ακολουθώ πρώτα τη μία φωνή. Τι κάνει η άλλη στο μεταξύ;"
   },
   "hero.pulse": {
     badge: "hero.practice",
@@ -492,7 +521,8 @@ registerColocatedQuotes({
     ur: "میں پنجے سے نبض کے ساتھ تھاپ دیتا ہوں۔ وقفوں میں بھی۔",
     tr: "Patimle nabzı tutuyorum. Suslarda bile.",
     ar: "أتابع النبض بكفّي حتى أثناء السكتات.",
-    sv: "Min tass håller pulsen. Även i pauserna."
+    sv: "Min tass håller pulsen. Även i pauserna.",
+    el: "Η πατούσα μου κρατά τον παλμό. Και στις παύσεις."
   },
   "hero.beat": {
     badge: "hero.practice",
@@ -509,7 +539,8 @@ registerColocatedQuotes({
     ur: "تال کے ساتھ جھومیں۔ پہلی ضرب کہاں محسوس ہوتی ہے؟",
     tr: "Tempo tutarak sallan. İlk vuruşu nerede hissediyorsun?",
     ar: "تمايل مع الإيقاع. أين تشعر بالضربة الأولى؟",
-    sv: "Gunga i takt. Var känner du ettan?"
+    sv: "Gunga i takt. Var känner du ettan?",
+    el: "Λικνίσου με τον ρυθμό. Πού νιώθεις το ένα;"
   },
   "hero.eq": {
     badge: "hero.listen",
@@ -526,7 +557,8 @@ registerColocatedQuotes({
     ur: "پہلے شور کو ای کیو کے بغیر سنیں۔ ای کیو لگانے سے کیا ابھرتا ہے؟",
     tr: "Önce gürültüyü EQ olmadan dinle. EQ ile ne öne çıkıyor?",
     ar: "استمع إلى الضجيج أولًا من دون معادلة. ما الذي يبرز عند تشغيل معادل الصوت؟",
-    sv: "Lyssna först på bruset utan EQ. Vad träder fram med EQ?"
+    sv: "Lyssna först på bruset utan EQ. Vad träder fram med EQ?",
+    el: "Άκου πρώτα τον θόρυβο ουδέτερο. Τι βγαίνει μπροστά με το EQ;"
   },
   "hero.stereo": {
     badge: "hero.listen",
@@ -543,7 +575,8 @@ registerColocatedQuotes({
     ur: "بینڈ کا تصور کریں۔ جس ساز کو آپ ڈھونڈ رہے ہیں وہ کہاں ہے؟",
     tr: "Grubu gözünde canlandır. Aradığın çalgı nerede?",
     ar: "تخيّل الفرقة أمامك. أين الآلة التي تبحث عنها؟",
-    sv: "Tänk dig bandet framför dig. Var står instrumentet du letar efter?"
+    sv: "Tänk dig bandet framför dig. Var står instrumentet du letar efter?",
+    el: "Φαντάσου την μπάντα. Πού στέκεται το όργανο που ψάχνεις;"
   },
   "hero.tone": {
     badge: "hero.listen",
@@ -560,7 +593,8 @@ registerColocatedQuotes({
     ur: "میں پہلے سُر کی اونچائی کا اندازہ لگاتا ہوں۔ نیچا، درمیانہ یا اونچا؟",
     tr: "Önce sesin kabaca nerede olduğuna bakıyorum. Pes mi, orta mı, tiz mi?",
     ar: "أقدّر طبقة النغمة أولًا. هل هي غليظة أم متوسّطة أم حادّة؟",
-    sv: "Jag lyssnar först efter ungefär var tonen ligger. Lågt, i mitten eller högt?"
+    sv: "Jag lyssnar först efter ungefär var tonen ligger. Lågt, i mitten eller högt?",
+    el: "Πρώτα μαντεύω χοντρικά. Ακούγεται χαμηλά, στη μέση ή ψηλά;"
   },
   "hero.clef": {
     badge: "hero.practice",
@@ -577,7 +611,8 @@ registerColocatedQuotes({
     ur: "اس کلیف میں کوئی نوٹ پہچانتے ہیں؟ وہیں سے گننا شروع کریں۔",
     tr: "Bu anahtarda bildiğin bir nota var mı? Oradan başlayarak say.",
     ar: "هل تعرف نغمة في هذا المفتاح؟ ابدأ العدّ منها.",
-    sv: "Känner du igen en not i den här klaven? Räkna vidare därifrån."
+    sv: "Känner du igen en not i den här klaven? Räkna vidare därifrån.",
+    el: "Ξέρεις μία νότα σε αυτό το κλειδί; Μέτρα από εκεί."
   },
   "hero.read": {
     badge: "hero.practice",
@@ -594,7 +629,8 @@ registerColocatedQuotes({
     ur: "نوٹوں کے نام گنتے وقت پہلا نام بھی گنیں۔",
     tr: "Nota adlarını sayarken ilkini de say.",
     ar: "عند عدّ أسماء النغمات، احسب الأولى أيضًا.",
-    sv: "När du räknar notnamn räknar du med det första också."
+    sv: "När du räknar notnamn räknar du med det första också.",
+    el: "Μέτρα τα ονόματα από την πρώτη νότα. Αυτή μετρά ως ένα."
   },
   "hero.spelling": {
     badge: "hero.practice",
@@ -611,7 +647,8 @@ registerColocatedQuotes({
     ur: "سب سے نیچے کون سا نوٹ ہے؟ ضروری نہیں کہ وہ بنیادی سُر ہو۔",
     tr: "En altta hangi nota var? Kök ses olmak zorunda değil.",
     ar: "أي نغمة في الأسفل؟ ليست بالضرورة النغمة الأساسية للتآلف.",
-    sv: "Vilken not står längst ner? Det behöver inte vara grundtonen."
+    sv: "Vilken not står längst ner? Det behöver inte vara grundtonen.",
+    el: "Ποια νότα είναι κάτω κάτω; Δεν είναι πάντα η θεμέλιος."
   },
   "hero.key": {
     badge: "hero.practice",
@@ -628,7 +665,8 @@ registerColocatedQuotes({
     ur: "کی سگنیچر سے کون سے نوٹ بدلتے ہیں؟ باری باری دیکھیں۔",
     tr: "Donanım hangi notaları değiştiriyor? Sırayla gözden geçir.",
     ar: "ما النغمات التي يغيّرها دليل السلم؟ راجعها واحدة تلو الأخرى.",
-    sv: "Vilka toner ändras av de fasta förtecknen? Ta en i taget."
+    sv: "Vilka toner ändras av de fasta förtecknen? Ta en i taget.",
+    el: "Ποιες νότες αλλάζει ο οπλισμός; Πάρε τες μία μία."
   },
   "hero.meter": {
     badge: "hero.practice",
@@ -645,7 +683,8 @@ registerColocatedQuotes({
     ur: "پہلے نیچے کا عدد دیکھیں۔ یہ نوٹ کے کس دورانیے کو ظاہر کرتا ہے؟",
     tr: "Önce alttaki sayıya bak. Hangi nota değerini gösteriyor?",
     ar: "انظر أولًا إلى الرقم السفلي. إلى أي قيمة زمنية يشير؟",
-    sv: "Titta först på den nedre siffran. Vilket notvärde står den för?"
+    sv: "Titta först på den nedre siffran. Vilket notvärde står den för?",
+    el: "Κοίτα πρώτα τον κάτω αριθμό. Ποια αξία νότας δείχνει;"
   },
   "hero.symbols": {
     badge: "hero.practice",
@@ -662,7 +701,8 @@ registerColocatedQuotes({
     ur: "یہ نشان دیکھ کر آپ بجانے کا انداز کیسے بدلیں گے؟",
     tr: "Bu işareti görünce çalışında neyi değiştirirsin?",
     ar: "ما الذي تغيّره في عزفك عندما ترى هذه العلامة؟",
-    sv: "Vad gör du annorlunda när du spelar och ser det här tecknet?"
+    sv: "Vad gör du annorlunda när du spelar och ser det här tecknet?",
+    el: "Τι θα άλλαζες στο παίξιμό σου όταν βλέπεις αυτό το σημάδι;"
   },
   "hero.tabs": {
     badge: "hero.practice",
@@ -679,7 +719,8 @@ registerColocatedQuotes({
     ur: "ٹیبلیچر میں لکیر تار کو اور عدد فریٹ کو ظاہر کرتا ہے۔",
     tr: "Tablatürde çizgi teli, sayı perdeyi gösterir.",
     ar: "في التابلاتشر يدلّ الخط على الوتر والرقم على العتبة.",
-    sv: "I tabulatur visar linjen strängen och siffran bandet."
+    sv: "I tabulatur visar linjen strängen och siffran bandet.",
+    el: "Στην ταμπλατούρα η γραμμή δείχνει τη χορδή και ο αριθμός το τάστο."
   },
   "hero.sing": {
     badge: "hero.practice",
@@ -696,7 +737,8 @@ registerColocatedQuotes({
     ur: "سُر گانے سے پہلے اسے دل ہی دل میں سنیں۔",
     tr: "Sesi söylemeden önce içinden duy.",
     ar: "تخيّل النغمة في صمت قبل أن تغنّيها.",
-    sv: "Hör tonen inom dig innan du sjunger den."
+    sv: "Hör tonen inom dig innan du sjunger den.",
+    el: "Φαντάσου πρώτα σιωπηλά τη νότα και μετά τραγούδησέ τη."
   },
   "hero.keys": {
     badge: "hero.practice",
@@ -713,6 +755,7 @@ registerColocatedQuotes({
     ur: "کیز دبانے سے پہلے آواز کا تصور کریں۔",
     tr: "Tuşlara basmadan önce sesi hayal et.",
     ar: "تخيّل الصوت قبل الضغط على المفاتيح.",
-    sv: "Tänk dig hur det låter innan du trycker på tangenterna."
+    sv: "Tänk dig hur det låter innan du trycker på tangenterna.",
+    el: "Πριν πατήσεις τα πλήκτρα, φαντάσου τον ήχο."
   }
 });

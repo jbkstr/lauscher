@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Система цифр Нешвілла",
     "ur": "نیش وِل نمبر سسٹم",
     "ar": "نظام أرقام ناشفيل (Nashville Number System)",
-    sv: "Nashvillesystemet"
+    sv: "Nashvillesystemet",
+    el: "Το σύστημα αριθμών του Νάσβιλ"
   }),
   subtitle: text({
     "de": "Wie Ziffern statt Akkordnamen ganze Bands sekundenschnell transponieren lassen",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Як цифри замість назв акордів дозволяють гурту миттєво транспонувати пісню",
     "ur": "کس طرح کورڈ کے ناموں کے بجائے ہندسے پورے بینڈ کو لمحوں میں اسکیل بدلنے دیتے ہیں",
     "ar": "كيف تتيح أرقام درجات السلم لفرقة استوديو كاملة تغيير السلم في ثوانٍ",
-    sv: "Så transponerar ett helt studioband på några sekunder med siffror för skalstegen"
+    sv: "Så transponerar ett helt studioband på några sekunder med siffror för skalstegen",
+    el: "Πώς οι αριθμοί των βαθμίδων επιτρέπουν σε μια ολόκληρη μπάντα στούντιο να αλλάξει τονικότητα σε δευτερόλεπτα"
   }),
   tag: text({
     "de": "Praxis & Studio",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Студія та практика",
     "ur": "اسٹوڈیو اور مشق",
     "ar": "الاستوديو والتطبيق",
-    sv: "Praktik & studio"
+    sv: "Praktik & studio",
+    el: "Πράξη και στούντιο"
   }),
   render: articleBody(html({
     de: `
@@ -1739,6 +1742,156 @@ registerArticle({
           </p>
           <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Öppna Nashvilleverktyget</button>
           <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Öppna Capoöversättaren</button>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Πράξη στο στούντιο και αρμονία</span>
+        <h2>Το σύστημα αριθμών του Νάσβιλ (NNS)</h2>
+        <p class="article-lead">
+          Φαντάσου μια ηχογράφηση: πέντε μουσικοί ακούν ένα τραγούδι για πρώτη φορά, γράφουν μέσα σε τρία λεπτά μία σελίδα με αριθμούς όπως <strong>1 – 5 – 6- – 4</strong>, και όταν η τραγουδίστρια λέει <em>«Πάμε έναν τόνο πιο κάτω!»</em>, κανείς δεν αλλάζει ούτε ένα ψηφίο. Αυτή είναι η μαγεία του <strong>συστήματος αριθμών του Νάσβιλ</strong>.
+        </p>
+
+        <h3>1. Πώς ξεκίνησε;</h3>
+        <p>
+          Το σύστημα γεννήθηκε στο <strong>Νάσβιλ στα τέλη της δεκαετίας του 1950</strong>, στη διάσημη <em>Music Row</em>:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Neal Matthews Jr. και The Jordanaires (τέλη δεκαετίας του 1950):</strong> Συνόδευαν τον Elvis Presley και αμέτρητα αστέρια της κάντρι και έπρεπε κάθε μέρα να προσαρμόζουν τις φωνές σε άλλους τραγουδιστές και σε αλλαγές τονικότητας της τελευταίας στιγμής. Ο Neal Matthews άρχισε να γράφει τις συγχορδίες ως απλούς αριθμούς βαθμίδων και όχι με σταθερά γράμματα.
+          </li>
+          <li>
+            <strong>Charlie McCoy και η ρυθμική ομάδα των στούντιο (δεκαετία του 1960):</strong> Ο δεξιοτέχνης της φυσαρμόνικας και πολυοργανίστας <strong>Charlie McCoy</strong> πήρε την ιδέα και την εξέλιξε σε ολόκληρη γλώσσα για ρυθμικές ομάδες (κιθάρα, μπάσο, πιάνο, pedal steel, ντραμς). Σε σφιχτές ηχογραφήσεις 3 ωρών οι θρυλικοί μουσικοί των στούντιο του Νάσβιλ (η <em>Nashville A-Team</em>) έγραφαν συχνά τρία ή τέσσερα τραγούδια χωρίς ούτε μία τυπωμένη παρτιτούρα.
+          </li>
+          <li>
+            <strong>Από σημείωση στούντιο σε παγκόσμιο πρότυπο:</strong> Επειδή ένα φύλλο λειτουργεί αμέσως και στις 12 τονικότητες, το σύστημα ξεπέρασε την κάντρι και απλώθηκε σε ποπ, ροκ, γκόσπελ, εκκλησιαστική μουσική και μπάντες σε περιοδεία σε όλο τον κόσμο.
+          </li>
+        </ul>
+
+        <h3>2. Πώς λειτουργεί;</h3>
+        <p>
+          Αντί για σταθερά γράμματα συγχορδιών (όπως <em>G, C, D, Em</em>) αριθμείς τις <strong>7 βαθμίδες της μείζονας κλίμακας</strong> από το <strong>1 ως το 7</strong>. Η τονικότητα γράφεται μόνο μία φορά στην κορυφή της σελίδας (π.χ. <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5: οι τρεις μείζονες συγχορδίες (τονική, υποδεσπόζουσα, δεσπόζουσα)</strong>
+              <span>Γράφονται ως σκέτοι αριθμοί: στη Ντο μείζονα είναι <strong>C (1)</strong>, <strong>F (4)</strong> και <strong>G (5)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6-: οι τρεις ελάσσονες συγχορδίες</strong>
+              <span>Ένα μείον (<strong>-</strong>) ή ένα <strong>m</strong> δείχνει την ελάσσονα: στη Ντο μείζονα <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> και <strong>Am (6-)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7°: η ελαττωμένη βαθμίδα (ή 5/7)</strong>
+              <span>Η 7η βαθμίδα είναι από τη φύση της ελαττωμένη (στη Ντο μείζονα: <strong>B°</strong>). Στην ποπ και στην κάντρι τα στούντιο προτιμούν συχνά τη συγχορδία σε πρώτη αναστροφή <strong>5/7</strong> (G/B).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Αριθμοί και λατινικά νούμερα (I – V – vi – IV)</h4>
+          <p>
+            Η αρμονική σημασία είναι ίδια: <strong>I – V – vi – IV</strong> και <strong>1 – 5 – 6- – 4</strong> περιγράφουν τις ίδιες ακριβώς συγχορδίες. Στη γρήγορη ζωή του στούντιο κερδίζουν οι αραβικοί αριθμοί. Γράφονται πιο γρήγορα με το χέρι και διαβάζονται χωρίς λάθος σε ένα μισοσκότεινο αναλόγιο (κανείς δεν μπερδεύει το <code>4</code> με το <code>6-</code>, ενώ το χειρόγραφο <code>iv</code> μοιάζει επικίνδυνα με το <code>vi</code>).
+          </p>
+        </div>
+
+        <h3>3. Τα βασικά σύμβολα (στενογραφία του στούντιο)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">Μείον (ή m) = ελάσσονα συγχορδία</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">Κάθετος = συγχορδία με άλλο μπάσο</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">Υπογράμμιση = 2 συγχορδίες στο ίδιο μέτρο (split bar)</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">Ρόμβος = χτύπα μία φορά και άσε να ηχεί</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">Κύκλος = ελαττωμένη τρίφωνη</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">Push = πρόωρος χτύπος (συγκοπή)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Ένας αριθμός = ένα ολόκληρο μέτρο:</strong> Το <code>1 4 5 1</code> δίνει σε κάθε συγχορδία ένα ολόκληρο μέτρο (συνήθως 4 χτύπους).
+          </li>
+          <li>
+            <strong>Υπογράμμιση = μοιρασμένο μέτρο:</strong> Δύο αριθμοί υπογραμμισμένοι μαζί (<u>4 &nbsp; 5</u>) μοιράζονται ένα μέτρο (2 χτύποι ο καθένας).
+          </li>
+          <li>
+            <strong>Τραγούδια σε ελάσσονα στο NNS:</strong> Πολλοί μουσικοί του Νάσβιλ γράφουν και τα ελάσσονα τραγούδια σε σχέση με τη <em>σχετική μείζονα</em>. Ένα τραγούδι σε Λα ελάσσονα γράφεται συχνά κάτω από το «Key: C» ως <strong>6- – 4 – 1 – 5</strong>, ώστε να μένουν ίδια τα γνωστά μοτίβα.
+          </li>
+        </ul>
+
+        <h3>4. Συνηθισμένα χρώματα του στούντιο και συγχορδίες με κάθετο</h3>
+        <p>
+          Πέρα από τις 7 διατονικές συγχορδίες, αυτά τα έξι βασικά του στούντιο εμφανίζονται κάθε μέρα σε φύλλα κάντρι, ποπ και γκόσπελ (εδώ σε <strong>Ντο μείζονα</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E): πρώτη αναστροφή με μπάσο που περπατά</strong>
+              <span>Ενώνει ομαλά <strong>1 → 1/3 → 4</strong> (C → C/E → F) με μελωδικό μπάσο προς τα πάνω (ντο → μι → φα).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G): γκόσπελ και ποπ καθυστέρηση (9sus4)</strong>
+              <span>Ζεστή, αιωρούμενη ένταση λίγο πριν από τη λύση, σήμα κατατεθέν σε κλασικές μπαλάντες ποπ και soul.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/B): προσαγωγέας στο μπάσο προς το 1</strong>
+              <span>Στις μπάντες αντικαθιστά συχνά την ελαττωμένη 7° και οδηγεί κλασικές καθόδους όπως <strong>1 → 5/7 → 6-</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B♭): δανεική συγχορδία από το ροκ και την κάντρι του Νότου</strong>
+              <span>Δανεική από τον μιξολύδιο (<strong>1 – ♭7 – 4 – 1</strong>), δίνει αμέσως τσαμπουκά και ώθηση.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm): ελάσσονα υποδεσπόζουσα</strong>
+              <span>Η κίνηση <strong>4 → 4- → 1</strong> (F → Fm → C) δίνει γλυκόπικρη, κινηματογραφική ζεστασιά.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (D αντί για Dm): παρενθετική δεσπόζουσα → 5</strong>
+              <span>Χωρίς το μείον, η μείζονα <strong>2</strong> γέρνει ανυπόμονα προς τη συγχορδία <strong>5</strong> (D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Εξερεύνησέ το ζωντανά στο διαδραστικό διάγραμμα</h4>
+          <p>
+            Στο <strong>σύστημα αριθμών του Νάσβιλ</strong> διάλεξε μία από τις 12 τονικότητες και παίξε κάθε βαθμίδα. Με τον ξεχωριστό <strong>μεταφραστή καποτάστο</strong> μετατρέπεις άμεσα τονικότητα που ακούγεται, τάστο του καποτάστο και σχήματα συγχορδιών:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Άνοιξε το διάγραμμα του Νάσβιλ</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Άνοιξε τον μεταφραστή καποτάστο</button>
         </div>
       </div>
     `

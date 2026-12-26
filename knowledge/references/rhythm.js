@@ -1623,5 +1623,129 @@ registerRenderers("rhythm", {
       </div>
     </article>
   `;
+},
+  el: function renderRhythmReferenceHTML_EL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Χτύπος και μέτρο</span>
+        <span class="k-ratio-chip">Μέτρο</span>
+      </div>
+      <h4>Τι κρατά κάθε κομμάτι ενωμένο στον χρόνο</h4>
+      <p>
+        Σχεδόν όλη η μουσική ανασαίνει με έναν σταθερό χτύπο καρδιάς, τον <strong>παλμό</strong>. Πόσο γρήγορα κινείται το μετράμε σε <strong>BPM</strong> (<em>beats per minute</em>, χτύποι το λεπτό). Το <strong>μέτρο</strong> βάζει αυτούς τους χτύπους σε ομάδες που επαναλαμβάνονται. Πιο καθαρά το νιώθεις στον τονισμένο <strong>πρώτο χτύπο (το 1)</strong>.
+      </p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Μέτρο 4/4</strong>
+          <span>Τέσσερα τέταρτα σε κάθε μέτρο (<strong>1</strong>–2–3–4). Η ραχοκοκαλιά σχεδόν όλης της ποπ, του ροκ, του χιπ χοπ και της funk.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Μέτρο 3/4 (βαλς)</strong>
+          <span>Τρία τέταρτα σε κάθε μέτρο (<strong>1</strong>–2–3). Γυρίζει κυκλικά (<em>Γαλάζιος Δούναβης</em>, <em>Piano Man</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Μέτρο 6/8 (σύνθετο διμερές)</strong>
+          <span>Έξι όγδοα σε δύο κυλιστές ομάδες των τριών (<strong>1</strong>-2-3-<strong>4</strong>-5-6): η αίσθηση των μεγάλων μπαλάντων (<em>Nothing Else Matters</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Μέτρο 5/4 (ασύμμετρο)</strong>
+          <span>Ασύμμετρη ομάδα 3 + 2 (ή 2 + 3), γνωστή από το κλασικό της τζαζ <em>Take Five</em> του Dave Brubeck και το θέμα του <em>Mission: Impossible</em>.</span>
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 βαλς</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 κυλιστό</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 ασύμμετρο (3+2)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Αξίες νοτών και υποδιαιρέσεις</span>
+        <span class="k-ratio-chip">1 · 2 · 3 · 4</span>
+      </div>
+      <h4>Πώς μοιράζεται ένας χτύπος</h4>
+      <p>
+        Ενώ το kick κρατά τον σταθερό κύριο παλμό, οι μουσικοί κόβουν κάθε χτύπο σε μικρότερα κομμάτια (<strong>υποδιαίρεση</strong>). Μια <strong>στιγμή</strong> μετά τη νότα τη μακραίνει κατά το μισό της αξίας της και δίνει το χαρακτηριστικό «μακρύ-κοντό».
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Ολόκληρα και μισά:</strong> Μακριές νότες που κρατούν 4 ή 2 χτύπους.</li>
+        <li><strong>Τέταρτα:</strong> Ακριβώς σε κάθε κύριο παλμό (<em>1 – 2 – 3 – 4</em>).</li>
+        <li><strong>Όγδοα:</strong> Δύο ίσα χτυπήματα σε κάθε χτύπο (<em>1-και – 2-και</em>).</li>
+        <li><strong>Τρίηχα:</strong> Τρεις ίσες νότες μέσα σε έναν χτύπο (<em>τρί-η-χο – τρί-η-χο</em>).</li>
+        <li><strong>Δέκατα έκτα:</strong> Τέσσερα κοφτά χτυπήματα σε κάθε χτύπο (<em>1-ε-και-α</em>), ο κινητήρας πίσω από τα γκρουβ της funk και τα hi-hat της trap.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Τέταρτα (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Όγδοα (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Τρίηχα (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Δέκατα έκτα (4×)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Ο τροχός του ρυθμού</span>
+        <span class="k-ratio-chip">9 μοτίβα · 1 χτύπος</span>
+      </div>
+      <h4>Άκου κάθε υποδιαίρεση πάνω στον ίδιο σταθερό παλμό</h4>
+      <p>
+        Στη μέση βρίσκεται ο σταθερός παλμός των τετάρτων. Πάτησε ένα μοτίβο γύρω γύρω και αλλάζει ομαλά στον επόμενο χτύπο ή άνοιξε την <strong>Αυτόματη περιήγηση</strong> δεξιόστροφα.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Γκρουβ, backbeat και swing</span>
+        <span class="k-ratio-chip">Στον χτύπο και off-beat</span>
+      </div>
+      <h4>Γιατί το ίδιο 4/4 μπορεί να έχει εντελώς άλλο γκρουβ</h4>
+      <p>
+        Αν ένας ρυθμός βαδίζει άκαμπτα ή σε κάνει αμέσως να κουνάς το κεφάλι, εξαρτάται από το πού πέφτουν οι τονισμοί:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Εμβατήριο και backbeat (2 και 4)</h5>
+          <p>Όταν τονίζεις τους χτύπους <strong>1 και 3</strong>, ακούγεται σαν εμβατήριο φιλαρμονικής. Βάλε το snare στο <strong>2 και στο 4</strong> (το <em>backbeat</em>) και γεννιούνται η ποπ, το ροκ και η soul!</p>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Εμβατήριο (1 και 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 και 4)</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Συγκοπή και swing / shuffle</h5>
+          <p>Η <strong>συγκοπή</strong> μεταφέρει τον τονισμό στα αδύναμα σημεία (στο «και»). Στο <strong>swing</strong> τα όγδοα κυλούν άνισα (περίπου 2:1 σαν τρίηχο και όχι ίσια 1:1).</p>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Γκρουβ με συγκοπές</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Αίσθηση swing</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Πολυρυθμία και τραγούδια-άγκυρες</span>
+        <span class="k-ratio-chip">3 εναντίον 2</span>
+      </div>
+      <h4>Δύο ρολόγια μαζί και γνωστά τραγούδια</h4>
+      <p>
+        Η <strong>πολυρυθμία</strong> βάζει δύο διαφορετικούς παλμούς τον έναν πάνω στον άλλο, με πιο γνωστό το <strong>3 εναντίον 2</strong> (το woodblock χωρίζει το μέτρο σε 3, ενώ το μπάσο τύμπανο χτυπά 2 ίσους χτύπους στον ίδιο χρόνο). Θυμάσαι τη φυσική και τον ήχο; Η ίδια αναλογία <code>3:2</code> στο τονικό ύψος είναι μια καθαρή πέμπτη!
+      </p>
+      <div class="k-meta-box">
+        <strong>Δέσε τα μέτρα με αξέχαστα τραγούδια:</strong>
+        <ul class="k-physics-list" style="margin-top:0.25rem;">
+          <li><strong>Μέτρο 4/4:</strong> «We Will Rock You» (Queen) • «Billie Jean» (Michael Jackson)</li>
+          <li><strong>Μέτρο 3/4:</strong> «Piano Man» (Billy Joel) • Κλασικό βιεννέζικο βαλς</li>
+          <li><strong>Μέτρο 6/8:</strong> «Nothing Else Matters» (Metallica) • «We Are the Champions» (Queen)</li>
+          <li><strong>Μέτρο 5/4:</strong> «Take Five» (Dave Brubeck) • «Mission: Impossible»</li>
+        </ul>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Άκου την πολυρυθμία «3 εναντίον 2»</button>
+      </div>
+    </article>
+  `;
 }
 });

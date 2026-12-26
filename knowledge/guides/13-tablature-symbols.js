@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
-    sv: "Guide • Tabulatur"
+    sv: "Guide • Tabulatur",
+    el: "Οδηγός • Ταμπλατούρα"
   }),
   title: text({
     "de": "So funktionieren „Spielzeichen“",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "uk": "Як працюють «Знаки виконання»",
     "ur": "«بجانے کی علامتیں» کیسے کام کرتی ہیں",
     "ar": "كيف يعمل تمرين «علامات العزف»",
-    sv: "Så fungerar ”Speltecken”"
+    sv: "Så fungerar ”Speltecken”",
+    el: "Πώς λειτουργούν τα «Σύμβολα παιξίματος»"
   }),
   lead: text({
     "de": "Zahlen sagen, wo du greifst. Zeichen sagen, wie der Ton gespielt wird. Hier lernst du beide Formen: gedruckt und so, wie sie in Internet-Tabs stehen.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "uk": "Цифри кажуть, де притискати струну. Знаки кажуть, як зіграти звук. Тут ти вивчиш обидві форми: друковану й таку, як в інтернет-табулатурах.",
     "ur": "اعداد بتاتے ہیں کہ تار کہاں دبانا ہے۔ علامتیں بتاتی ہیں کہ سُر کیسے بجایا جائے۔ یہاں آپ دونوں شکلیں سیکھتے ہیں: چھپی ہوئی، اور وہ جو انٹرنیٹ ٹیب میں ہوتی ہے۔",
     "ar": "تخبرك الأرقام أين تضغط. وتخبرك العلامات كيف تُعزف النغمة. هنا تتعلّم الشكلين: المطبوع، وكما يظهر في تابلاتشر الإنترنت.",
-    sv: "Siffror talar om var du ska sätta fingrarna. Tecken talar om hur du spelar tonen. Här lär du dig båda formerna: i tryck och som de ser ut i tabbar på nätet."
+    sv: "Siffror talar om var du ska sätta fingrarna. Tecken talar om hur du spelar tonen. Här lär du dig båda formerna: i tryck och som de ser ut i tabbar på nätet.",
+    el: "Οι αριθμοί δείχνουν πού πιάνεις. Τα σύμβολα δείχνουν πώς παίζεις τη νότα. Εδώ μαθαίνεις και τις δύο μορφές: την έντυπη και αυτή του διαδικτύου."
   }),
   sections: html({
     de: `
@@ -671,6 +674,54 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <div class="article-highlight-box">
         <h4>Ingen fast standard</h4>
         <p>Tabbar är inte enhetliga. Samma tecken kan se olika ut eller betyda något annat. Ofta finns en teckenförklaring i början eller slutet, och då är det den som gäller.</p>
+      </div>
+    `,
+    el: `
+      <h3>Πώς λειτουργεί ένας γύρος</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Διάβασε:</strong> Άλλοτε βλέπεις ένα σύμβολο και ψάχνεις τη σημασία του, άλλοτε το αντίστροφο. Η <strong>Υπόδειξη</strong> σου δίνει ένα στοιχείο.</li>
+        <li><strong>2. Απάντησε:</strong> Μετά η σκηνή δείχνει το όνομα του συμβόλου και ακούς πώς ηχεί. Πιο πριν και τα δύο θα πρόδιδαν τη λύση.</li>
+        <li><strong>3. Λάθη:</strong> Μαθαίνεις σε ποιο σύμβολο ανήκει η επιλογή σου και δοκιμάζεις ξανά. Και τα δύο επιστρέφουν αργότερα.</li>
+      </ul>
+
+      <h3>Επίπεδο 1: Βασικά σύμβολα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Ανοιχτή χορδή</strong> <code>0</code>: Παίζεις τη χορδή χωρίς να πατάς τάστο.</li>
+        <li><strong>Βουβή νότα</strong> <code>x</code>: Το αριστερό χέρι ακουμπά μόνο τη χορδή. Ακούς ένα κλικ και όχι καθαρή νότα.</li>
+        <li><strong>Αριθμοί ο ένας πάνω από τον άλλο:</strong> Παίζεις όλες τις νότες μαζί.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Χτυπάς με την πένα μόνο την πρώτη νότα. Για τη δεύτερη πέφτει στη χορδή ένα δάχτυλο του αριστερού χεριού.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Τραβάς το δάχτυλο από τη χορδή και ηχεί η χαμηλότερη νότα.</li>
+        <li><strong>Slide</strong> <code>5/7</code> και <code>7&#92;5</code>: Το δάχτυλο γλιστρά πάνω στη χορδή ως το επόμενο τάστο, προς τα πάνω ή προς τα κάτω.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: Σπρώχνεις τη χορδή στο πλάι, μέχρι να ανέβει το ύψος.</li>
+        <li><strong>Βιμπράτο</strong> <code>7~</code>: Το δάχτυλο κουνά ελαφρά τη χορδή και η νότα κυματίζει.</li>
+      </ul>
+
+      <h3>Επίπεδο 2: Περισσότερα σύμβολα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bend κατά ημιτόνιο</strong> <code>7b8</code>: Στο βέλος γράφει ½. Τραβάς τη χορδή ένα ημιτόνιο πιο πάνω, όσο ένα τάστο.</li>
+        <li><strong>Bend κατά τόνο</strong> <code>7b9</code>: Στο βέλος γράφει «full». Τραβάς τη χορδή έναν τόνο πιο πάνω, όσο δύο τάστα.</li>
+        <li><strong>Bend με release</strong> <code>7b9r7</code>: Τραβάς τη χορδή και την αφήνεις πάλι πίσω.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Το πλάι του χεριού με την πένα ακουμπά ελαφρά στις χορδές, στον καβαλάρη. Ο ήχος είναι κοντός και πνιχτός. Η διακεκομμένη γραμμή δείχνει για πόσο.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Οι νότες συνεχίζουν να ηχούν και μπλέκονται.</li>
+        <li><strong>Φυσική αρμονική</strong> <code>&lt;12&gt;</code>: Αγγίζεις τη χορδή ακριβώς πάνω από το σύρμα του τάστου, χωρίς να την πιέζεις. Η νότα είναι φωτεινή σαν καμπανάκι.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Ένα δάχτυλο του χεριού με την πένα χτυπά το τάστο.</li>
+        <li><strong>Τρίλια</strong> <code>5tr7</code>: Εναλλάσσεις γρήγορα δύο νότες.</li>
+        <li><strong>Πενιά κάτω</strong> <code>d</code>: Χτυπάς προς τα κάτω, προς το πάτωμα. Στα τυπωμένα το σύμβολο είναι τετράγωνο και ανοιχτό κάτω.</li>
+        <li><strong>Πενιά πάνω</strong> <code>u</code>: Χτυπάς προς τα πάνω. Στα τυπωμένα το σύμβολο μοιάζει με V.</li>
+        <li><strong>Αριθμός σε παρένθεση</strong> <code>(5)</code>: Η νότα απλώς συνεχίζει να ηχεί ή την παίζεις σιγά. Τι από τα δύο ισχύει γράφεται στο υπόμνημα.</li>
+      </ul>
+
+      <h3>Επίπεδο 3: Με το αυτί</h3>
+      <ul class="article-steps-list">
+        <li><strong>Άκου:</strong> Τώρα ακούς την τεχνική και ψάχνεις το σύμβολο που ταιριάζει. Και οι τέσσερις απαντήσεις ξεκινούν από το ίδιο τάστο.</li>
+        <li><strong>Δύο νότες:</strong> Στο hammer-on η δεύτερη νότα πηδά πιο πάνω χωρίς πενιά, στο slide πηγαίνει τάστο τάστο και στο bend ανεβαίνει χωρίς σκαλοπάτια.</li>
+        <li><strong>Μία νότα:</strong> Μένει, κυματίζει ή ανεβαίνει ένα ή δύο τάστα;</li>
+        <li><strong>Σύγκρινε:</strong> Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τους δύο ήχους.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Δεν υπάρχει σταθερός κανόνας</h4>
+        <p>Οι ταμπλατούρες δεν γράφονται όλες ίδια. Το ίδιο σύμβολο μπορεί να μοιάζει διαφορετικό ή να σημαίνει κάτι άλλο. Συχνά υπάρχει στην αρχή ή στο τέλος ένα υπόμνημα και αυτό ισχύει.</p>
       </div>
     `
   })

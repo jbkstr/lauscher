@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Слухання джазових послідовностей",
     "ur": "جاز پروگریشنز سننا",
     "ar": "سماع تتابعات الجاز",
-    sv: "Hör ackordföljder i jazz"
+    sv: "Hör ackordföljder i jazz",
+    el: "Άκου διαδοχές της τζαζ"
   }),
   subtitle: text({
     "de": "Vom ii–V–I zum Turnaround und zur Tritonussubstitution",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Від ii–V–I до зворотів turnaround і тритонової заміни",
     "ur": "ii–V–I سے ٹرن اراؤنڈز اور ٹرائی ٹون متبادل تک",
     "ar": "من ii–V–I إلى التتابعات الختامية (turnarounds) واستبدال الترايتون",
-    sv: "Från ii–V–I till turnarounds och tritonussubstitution"
+    sv: "Från ii–V–I till turnarounds och tritonussubstitution",
+    el: "Από το ii–V–I ως τα turnaround και την αντικατάσταση τριτόνου"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Джазова гармонія",
     "ur": "جاز ہارمنی",
     "ar": "هارمونية الجاز",
-    sv: "Jazzharmonik"
+    sv: "Jazzharmonik",
+    el: "Αρμονία της τζαζ"
   }),
   render: articleBody(html({
     de: `
@@ -336,6 +339,28 @@ registerArticle({
         <p>Byt G7 mot Dess7 (♭II7). Grundtonerna G och Dess ligger en tritonus ifrån varandra. De båda ledtonerna B och F från G7 finns kvar i klangen. I Dess7 heter B nu Cess. Ters och septima byter roll. Basen går i två halvtonssteg från D via Dess till C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Dess7 – Cmaj7</button>
+      </div>`,
+    el: `
+      <div class="article-body">
+        <h2>Δύο δρόμοι προς τη Ντο μείζονα</h2>
+        <p class="article-lead">Ακολούθησε το μπάσο. Ξεκινά από ρε ή από φα; Και οι δύο διαδοχές γυρίζουν μέσα από τη G7 στην τονική Cmaj7. Αυτά τα παραδείγματα ξεκινούν αμέσως. Στην άσκηση ακούς πρώτα την τονική για προσανατολισμό.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Η Dm7 στηρίζεται στη δεύτερη βαθμίδα. Τη διαδοχή ii7–V7–Imaj7 τη λέμε σύντομα ii–V–I. Η φα της Dm7 μένει στη G7 και μετά κατεβαίνει ένα ημιτόνιο στη μι. Στο δεύτερο παράδειγμα το μπάσο ξεκινά από την τέταρτη βαθμίδα.</p>
+        </div>
+        <h3>Σε ελάσσονα</h3>
+        <p>Πάνω από τη ρε ακούς τώρα φα, λα♭ και ντο. Η ελαττωμένη πέμπτη λα♭ κάνει τη Dm7 ημιελαττωμένη (iiø7). Σύγκρινέ τη με την Fm7 (iv7). Εδώ η G7 λύνεται σε μια απλή ελάσσονα τρίφωνη, τη Cm.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>Ένα turnaround γυρίζει στην αρχή</h3>
+        <p>Παίξε τη διαδοχή δύο φορές στη σειρά. Το ανοιχτό τέλος στη G7 τραβά πίσω στη Cmaj7. Στο δεύτερο παράδειγμα η τρίτη της Am7 ανεβαίνει από ντο σε ντο♯. Έτσι η vi7 γίνεται η παρενθετική δεσπόζουσα A7 (VI7), που οδηγεί στη Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Αντικατάσταση τριτόνου</h3>
+        <p>Βάλε στη θέση της G7 τη D♭7 (♭II7). Οι θεμέλιοι σολ και ρε♭ απέχουν ένα τρίτονο. Και οι δύο νότες-οδηγοί της G7, η σι και η φα, ακούγονται ακόμη. Στη D♭7 γράφουμε τη σι ως ντο♭. Η τρίτη και η εβδόμη αλλάζουν ρόλους. Το μπάσο κατεβαίνει με δύο ημιτόνια, από τη ρε μέσα από τη ρε♭ στη ντο.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`
   }))
 });

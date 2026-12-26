@@ -394,5 +394,39 @@ registerRenderers("rhythmInstruments", {
       ` : ""}
     </article>
   `).join("");
+},
+  el: function renderRhythmInstrumentsHTML_EL(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_EL
+    : RHYTHM_INSTRUMENTS_DATA_EL.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Πώς μοιράζονται τα κρουστά ένα γκρουβ (μοίρασμα συχνοτήτων):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Κάθε όργανο έχει τη δική του λωρίδα, ώστε το γκρουβ να μένει καθαρό: το <strong>kick</strong> κάτω, το <strong>snare</strong> σκάει στη μέση, το <strong>hi-hat και το shaker</strong> λάμπουν επάνω.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Γκρουβ μπάντας (kick + snare + hi-hat + shaker)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Ρόλος:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
 }
 });

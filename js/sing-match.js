@@ -1168,13 +1168,13 @@ function syncSingMatchStage(ex = state.currentExercise) {
     setSingMatchStageText(tr("MIKROFON", "MICROPHONE"), tr("Kein Zugriff", "No access"), _singMatch.micError);
   } else if (isSingSequenceTask(ex.singTask)) {
     setSingMatchStageText(
-      getSingMatchModeTitle(ex.type).toUpperCase(),
+      toAppUpperCase(getSingMatchModeTitle(ex.type)),
       ex.singTask.taskMain,
       ex.singTask.ensemble ? singVoiceHint() : ex.singTask.promptKind === "start-note" ? singSightHint() : tf("Drück ▶ – Lauscher spielt {n} Töne vor, dann singst du sie nach.", "Press ▶ — Lauscher plays {n} notes, then you sing them back.", { n: ex.singTask.targetMidis.length })
     );
   } else {
     setSingMatchStageText(
-      getSingMatchModeTitle(ex.type).toUpperCase(),
+      toAppUpperCase(getSingMatchModeTitle(ex.type)),
       ex.singTask.taskMain,
       tr("Drück ▶ – Lauscher spielt vor, dann singst du.", "Press ▶ — Lauscher plays first, then you sing.")
     );

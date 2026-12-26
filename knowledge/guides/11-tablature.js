@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
-    sv: "Guide • Tabulatur"
+    sv: "Guide • Tabulatur",
+    el: "Οδηγός • Ταμπλατούρα"
   }),
   title: text({
     "de": "So funktioniert „Tabs lesen“",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "uk": "Як працює «Читання табулатури»",
     "ur": "«ٹیب پڑھنا» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «قراءة التابلاتشر»",
-    sv: "Så fungerar ”Läsa tabbar”"
+    sv: "Så fungerar ”Läsa tabbar”",
+    el: "Πώς λειτουργεί η «Ανάγνωση ταμπλατούρας»"
   }),
   lead: text({
     "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "uk": "Табулатура показує, де притискати струни. Тут ти вчишся називати струну й ноту.",
     "ur": "ٹیب دکھاتا ہے کہ انگلیاں کہاں رکھنی ہیں۔ یہاں آپ تار اور سُر کا نام بتانا سیکھتے ہیں۔",
     "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة.",
-    sv: "En tabb visar var du ska spela. Här lär du dig att namnge strängen och tonen."
+    sv: "En tabb visar var du ska spela. Här lär du dig att namnge strängen och tonen.",
+    el: "Η ταμπλατούρα δείχνει πού πιάνεις. Εδώ μαθαίνεις να λες τη χορδή και τη νότα."
   }),
   sections: html({
     de: `
@@ -359,6 +362,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>Öva utan ljud</h4>
         <p>Med <strong>Notljud: på/av</strong> ovanför svaren stänger du av tonen efter svaret. <strong>Bara lyssna</strong> spelar upp siffrorna en efter en och säger lösningen.</p>
+      </div>
+    `,
+    el: `
+      <h3>Πώς λειτουργεί ένας γύρος</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Κοίτα τον πρώτο αριθμό:</strong> Η ερώτηση αφορά πάντα τον πρώτο, έντονο αριθμό. Οι θαμποί αριθμοί έρχονται μετά.</li>
+        <li><strong>2. Απάντησε:</strong> Στο επίπεδο 1 πατάς τη χορδή, από το επίπεδο 2 τη νότα στα πλήκτρα. Η οκτάβα δεν παίζει ρόλο.</li>
+        <li><strong>3. Άκου:</strong> Μετά από σωστή απάντηση ηχεί η νότα και η σειρά προχωρά. Με το <strong>Άκου τη νότα</strong> την ακούς από πριν.</li>
+        <li><strong>4. Λάθη:</strong> Η σκηνή σου δείχνει πώς μετράς ως τη λύση. Το ίδιο σημείο επιστρέφει αργότερα.</li>
+      </ul>
+
+      <h3>Τα τέσσερα επίπεδα</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Επίπεδο 1, γραμμές και χορδές:</strong> Η ψηλή χορδή μι είναι επάνω, η χαμηλή χορδή μι κάτω. Η 1η χορδή είναι η πιο ψηλή.</li>
+        <li data-tab-instrument="bass"><strong>Επίπεδο 1, γραμμές και χορδές:</strong> Η ψηλή χορδή σολ είναι επάνω, η χαμηλή χορδή μι κάτω. Η 1η χορδή είναι η πιο ψηλή.</li>
+        <li><strong>Επίπεδο 2, νότες ως το τάστο 3:</strong> Μέτρα από την ανοιχτή χορδή προς τα πάνω, κάθε τάστο είναι ένα ημιτόνιο.</li>
+        <li><strong>Επίπεδο 3, πρώτη θέση με ♯ και ♭:</strong> Τώρα μπαίνουν όλες οι νότες ως το τάστο 4.</li>
+        <li data-tab-instrument="guitar"><strong>Επίπεδο 4, τάστα 5 έως 12:</strong> Το τάστο 5 ακούγεται όπως η επόμενη ψηλότερη ανοιχτή χορδή, στη χορδή σολ είναι το τάστο 4. Στο τάστο 12 ξανάρχεται η νότα της ίδιας της χορδής.</li>
+        <li data-tab-instrument="bass"><strong>Επίπεδο 4, τάστα 5 έως 12:</strong> Το τάστο 5 ακούγεται όπως η επόμενη ψηλότερη ανοιχτή χορδή. Στο τάστο 12 ξανάρχεται η νότα της ίδιας της χορδής.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Εξάσκηση χωρίς ήχο</h4>
+        <p>Με το <strong>Ήχος νοτών: Ναι/Όχι</strong> πάνω από τις απαντήσεις κλείνεις τη νότα μετά από κάθε απάντηση. Το <strong>Μόνο ακρόαση</strong> παίζει τους αριθμούς τον έναν μετά τον άλλο και σου λέει τη λύση.</p>
       </div>
     `
   })

@@ -2,7 +2,7 @@
 """Lauscher • Batch-Werkzeug für DE+EN-first-Übersetzungen (i18n/*.js).
 
 Ermöglicht es, neue Features zuerst sauber in DE + EN zu bauen (mit `finish.py --dev`)
-und danach alle noch offenen Einträge für die 11 Zielsprachen (fr, es, it, nl, no, pl, uk, ur, tr, ar, sv)
+und danach alle noch offenen Einträge für die 12 Zielsprachen (fr, es, it, nl, no, pl, uk, ur, tr, ar, sv, el)
 als kompaktes JSON zu extrahieren, in einem Rutsch (z. B. über ein schnelles Modell)
 zu übersetzen und sicher, formatierungstreu und platzhalter-geprüft wieder einzupflegen.
 
@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glossary  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET_LANGS = ("fr", "es", "it", "nl", "no", "pl", "uk", "ur", "tr", "ar", "sv")
+TARGET_LANGS = ("fr", "es", "it", "nl", "no", "pl", "uk", "ur", "tr", "ar", "sv", "el")
 ALL_LANGS = ("de", "en") + TARGET_LANGS
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}")
 SUSPICIOUS_RE = re.compile(r"\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}")

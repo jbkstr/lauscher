@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
-    sv: "Guide • Tabulatur"
+    sv: "Guide • Tabulatur",
+    el: "Οδηγός • Ταμπλατούρα"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "uk": "Як працює «Табулатура на слух»",
     "ur": "«سُن کر ٹیب» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»",
-    sv: "Så fungerar ”Tabb på gehör”"
+    sv: "Så fungerar ”Tabb på gehör”",
+    el: "Πώς λειτουργεί η «Ταμπλατούρα με το αυτί»"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "uk": "Ти чуєш коротку фразу й перевіряєш, яка табулатура їй відповідає. Так ти помітиш хибну цифру і в табулатурах з інтернету.",
     "ur": "آپ ایک مختصر جملہ سنتے ہیں اور دیکھتے ہیں کہ کون سا ٹیب اس کے مطابق ہے۔ اس طرح آپ انٹرنیٹ کے ٹیب میں بھی غلط عدد پہچان لیتے ہیں۔",
     "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت.",
-    sv: "Du hör en kort fras och kontrollerar vilken tabb som passar. Så märker du också när en siffra i en tabb från nätet inte stämmer."
+    sv: "Du hör en kort fras och kontrollerar vilken tabb som passar. Så märker du också när en siffra i en tabb från nätet inte stämmer.",
+    el: "Ακούς μια σύντομη φράση και ελέγχεις ποια ταμπλατούρα ταιριάζει. Έτσι καταλαβαίνεις και πότε ένας αριθμός σε μια ταμπλατούρα από το διαδίκτυο είναι λάθος."
   }),
   sections: html({
     de: `
@@ -398,6 +401,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>Hör låga toner bra</h4>
         <p>Använd helst hörlurar. Ur mobilens högtalare hörs låga bastoner bara svagt.</p>
+      </div>
+    `,
+    el: `
+      <h3>Πώς λειτουργεί ένας γύρος</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Άκου:</strong> Πάτησε <strong>Αναπαραγωγή</strong>. Και οι τρεις ταμπλατούρες ξεκινούν από το ίδιο σημείο. Η <strong>Πρώτη νότα</strong> παίζει μόνο την πρώτη νότα, η <strong>Φράση</strong> τα παίζει όλα ξανά.</li>
+        <li><strong>2. Σύγκρινε:</strong> Βρες τα σημεία όπου διαφέρουν οι ταμπλατούρες και άκου προσεκτικά ακριβώς εκεί.</li>
+        <li><strong>3. Απάντησε:</strong> Πάτησε την ταμπλατούρα που ταιριάζει. Μετά η φράση ηχεί άλλη μία φορά και μια ένδειξη την ακολουθεί. Με ένα πάτημα συνεχίζεις αμέσως.</li>
+        <li><strong>4. Λάθη:</strong> Ο αριθμός που διαφέρει παίρνει πλαίσιο. Με την <strong>Επιλογή σου</strong> και τον <strong>Στόχο</strong> τα ακούς και τα δύο δίπλα δίπλα. Η ίδια φράση επιστρέφει αργότερα.</li>
+      </ul>
+
+      <h3>Τα τέσσερα επίπεδα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1, πάνω ή κάτω:</strong> Τρεις ή τέσσερις νότες. Μετρά πού ανεβαίνει και πού κατεβαίνει η μελωδία.</li>
+        <li><strong>Επίπεδο 2, ακριβώς το σωστό τάστο:</strong> Πέντε νότες. Ένας αριθμός είναι ένα ή δύο τάστα δίπλα ή έχουν αλλάξει θέση δύο νότες.</li>
+        <li><strong>Επίπεδο 3, ριφ με ρυθμό:</strong> Ένα μέτρο μετά από τέσσερα σιγανά κλικ. Οι ουρές και οι γραμμές δείχνουν ποιες νότες είναι κοντές.</li>
+        <li><strong>Επίπεδο 4, βρες το λάθος:</strong> Τώρα υπάρχει μόνο μία ταμπλατούρα και ένας αριθμός της είναι λάθος. Βρες τη νότα που ακούγεται διαφορετική. Η πρώτη είναι πάντα σωστή. Μετά από λάθος σύγκρινε το <strong>Όπως γράφει</strong> με το <strong>Όπως παίχτηκε</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Πολύ γρήγορα;</h4>
+        <p>Χαμήλωσε το τέμπο. Βοηθά και το μουρμούρισμα: όταν τραγουδάς μια νότα, ακούς πιο εύκολα αν η επόμενη είναι πιο ψηλά ή πιο χαμηλά.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Για να ακούς τις χαμηλές νότες</h4>
+        <p>Εδώ βοηθούν πολύ τα ακουστικά. Τα ηχεία του κινητού παίζουν τις βαθιές νότες του μπάσου μόνο σιγά.</p>
       </div>
     `
   })

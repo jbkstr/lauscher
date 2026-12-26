@@ -8,6 +8,8 @@ import tempfile
 import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SCRIPTS))
+from knowledge_sources import LANGS  # noqa: E402
 
 
 class KnowledgeBatchTest(unittest.TestCase):
@@ -46,7 +48,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "test", {
             self.assertEqual(len(items), 2)
             payload["entries"] = items
             for item in items:
-                self.assertEqual(len(item["translations"]), 8)
+                self.assertEqual(set(item["translations"]), set(LANGS) - {"de", "en"})
                 item["translations"] = dict.fromkeys(item["translations"], item["en"])
 
             def apply(*args, success=True):
