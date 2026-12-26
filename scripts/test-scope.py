@@ -48,7 +48,10 @@ TEST_INFRA_RE = re.compile(r"^scripts/(run-tests\.js|tests/lib/.+)$")
 TEST_FILE_RE = re.compile(r"^scripts/tests/[^/]+\.test\.js$")
 # context.py samt Hilfsmodulen und Test. Der Test nutzt den echten Suite-Katalog, daher zählen auch Testdateien dazu.
 CONTEXT_TOOL_RE = re.compile(
-    r"^scripts/((context|build-map|stylesheets|test-scope)\.py|tests/(test_context\.py|lib/.+|[^/]+\.test\.js)|run-tests\.js)$"
+    r"^scripts/((context|build-map|stylesheets|test-scope|glossary)\.py|tests/(test_context\.py|lib/.+|[^/]+\.test\.js)|run-tests\.js)$"
+)
+GLOSSARY_TOOL_RE = re.compile(
+    r"^(i18n/glossary\.json|scripts/(glossary|i18n-batch|knowledge-batch)\.py|scripts/tests/test_glossary\.py)$"
 )
 IGNORED_RE = re.compile(r"^(docs/|\.claude/|.*\.md$|LICENSE|\.gitignore$|\.github/)")
 NATIVE_RE = re.compile(r"^(android/|ios/|scripts/(android|ios)/|scripts/sync-(android|ios)\.sh$|capacitor\.config)")
@@ -171,6 +174,8 @@ def classify(path):
         kinds.append("Tests")
     if NATIVE_RE.match(path):
         kinds.append("Native")
+    if path == "i18n/glossary.json":
+        return ["Glossar"]
     if path.startswith("scripts/") and not kinds:
         kinds.append("Skript")
     if path.startswith(("css/fonts/", "css/icons/", "icons/")):

@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from knowledge_sources import ROOT, entries, source_files
+import glossary
 
 
 def pending(root):
@@ -15,12 +16,24 @@ def pending(root):
             for path in source_files(root) for entry in entries(path) if entry.missing()}
 
 
-def extract(cards):
-    return {"entries": [
+def extract(cards, root=ROOT):
+    payload = {"entries": [
         {"key": key, "de": card.values["de"], "en": card.values["en"],
          "translations": dict.fromkeys(card.missing(), "")}
         for key, card in cards.items()
     ]}
+    if cards and glossary.glossary_path(root).is_file():
+        missing_langs = []
+        for card in cards.values():
+            for lang in card.missing():
+                if lang not in missing_langs:
+                    missing_langs.append(lang)
+        if missing_langs:
+            try:
+                payload["glossary"] = glossary.subset_for_languages(glossary.load_glossary(root), missing_langs)
+            except (OSError, ValueError):
+                pass
+    return payload
 
 
 def validate(card, lang, value):
@@ -66,6 +79,25 @@ def apply(root, cards, payload, args):
         if updates:
             edits.setdefault(card.path, []).append((card, updates))
 
+    glossary_notes = []
+    if edits and glossary.glossary_path(root).is_file():
+        try:
+            g_data = glossary.load_glossary(root)
+            for path, group in edits.items():
+                rel = path.relative_to(root)
+                for card, updates in group:
+                    for lang, val in updates.items():
+                        for msg in glossary.find_avoid_warnings(g_data, lang, val):
+                            glossary_notes.append(f"{rel}#{card.index} [{lang}]: {msg}")
+        except (OSError, ValueError):
+            pass
+    if glossary_notes:
+        print(f"⚠ {len(glossary_notes)} Glossar-Hinweis(e) (kein Blocker – bitte kurz prüfen):")
+        for note in glossary_notes[:20]:
+            print(f"  - {note}")
+        if len(glossary_notes) > 20:
+            print(f"  … und {len(glossary_notes) - 20} weitere.")
+
     originals = {path: path.read_text(encoding="utf-8") for path in edits}
     changed = {}
     for path, group in edits.items():
@@ -105,7 +137,7 @@ def main():
         for key, card in cards.items():
             print(key, ", ".join(card.missing()))
     elif args.command == "extract":
-        output = json.dumps(extract(cards), ensure_ascii=False, separators=(",", ":"))
+        output = json.dumps(extract(cards, root), ensure_ascii=False, separators=(",", ":"))
         if args.out:
             args.out.write_text(output + "\n", encoding="utf-8")
         else:

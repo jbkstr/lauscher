@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Musik- und UI-Glossar (`asian_languages_translation`):** `i18n/glossary.json` (13 Sprachen, 67 Begriffe), `scripts/glossary.py` samt Tests sowie Anbindung an `context.py --glossary`, `i18n-batch.py`, `knowledge-batch.py`, `check-project.py`, `test-scope.py`, `finish.py` und `.claude/rules/i18n.md` fertig. Offen: Pull Request nach Rückfrage.
 
 ## Offen am Mac
 
