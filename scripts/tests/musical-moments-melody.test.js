@@ -369,4 +369,27 @@ module.exports = (t) => {
     assert.equal(restarts, 0);
     assert.equal(sb.getNextPulseSec(sb.getAudioClockSec() - 3, 0.6), 0, "kam die Lösung später, geht es gleich los");
   });
+
+  t.test("Puls und Echo: Die Runde endet beim Ziel, der Groove übernimmt den Puls auf dem nächsten Schlag", LEX, (ctx) => {
+    for (const level of [1, 3]) {
+      const env = setup(ctx, "aural-pulse", level);
+      const { ex, engine, state } = env;
+      state.master.volume = 1;
+      state.master.muted = false;
+      const start = sb.getAudioClockSec() - ex.tapEndMs / 1000;
+      const beatSec = ex.beat / 1000;
+      const taps = [...ex.expected].slice(0, level === 1 ? 8 : undefined);
+      ex.pulseSession = { start, extra: 0, taps, id: engine.playbackId, ready: true, feedback: "", score: sb.scoreAuralTaps(ex, taps) };
+      sb.endAuralRound(ex);
+      assert.ok(ex.isSolved, `Stufe ${level}`);
+      assert.equal(sb.isSuccessEchoActive(), true, `Stufe ${level}`);
+      const first = Math.min(...env.echoCalls().map(c => c.args[4].atTime));
+      const beats = (first - start) / beatSec;
+      const wait = first - sb.getAudioClockSec();
+      assert.ok(near(beats, Math.round(beats), 0.03), `Stufe ${level}: Einsatz auf Schlag ${beats}`);
+      assert.ok(wait > 0.1 && wait < beatSec + 0.15, `Stufe ${level}: Lücke ${wait} s`);
+      assert.ok(env.msUntilNext() < 8500, `Stufe ${level}`);
+      engine.stopPlayback();
+    }
+  });
 };

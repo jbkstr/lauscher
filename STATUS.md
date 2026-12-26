@@ -18,7 +18,9 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Klingende Antwort für Melodie und Rhythmus** · Account 1 · Zweig `claude/reward-plan-schritt-6-5a112b`
+  - Fertig: neun Übungen samt „Puls und Echo“, Klang vom Nutzer am 26.12.2026 freigegeben, Stand von PR 122 übernommen, Logik-, Layout- und A11y-Prüfungen ohne Fehler
+  - Fehlt: zwei neue Bühnentexte und `settings.answerSoundHint` in den zwölf übrigen Sprachen, Sync nach iOS und Android, Gerätetest, Pull Request
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
