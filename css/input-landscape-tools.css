@@ -2059,6 +2059,8 @@ html.is-pinch-zoomed .view-container {
 #settingsReceiveApplyBtn {
   min-height: 46px;
   align-items: center;
+  font-size: 0.88rem;
+  font-weight: 800;
   text-align: center;
 }
 

@@ -337,7 +337,7 @@
       d.getElementById("welcomePathMoreBtn").click();
     });
     for (const n of [1, 2, 3]) welcome(`tour-${n}`, `welcomeStepBeginner${n}`, () => w.setWelcomeBeginnerIntroOptIn(true));
-    const sharedSettings = { kind: "settings", title: "Für den Anfang", values: { ...w.readCurrentSharedSettings(), explorer: true, round: 6,
+    const sharedSettings = { kind: "settings", title: "Piano 1", values: { ...w.readCurrentSharedSettings(), explorer: true, round: 6,
       path: "first-year", instruments: ["Klavier", "Gesang"], focuses: ["allround"], hints: true, singPause: true, distance: "keys", breakMinutes: 10 } };
     welcome("shared-settings", "welcomeStepShared", () => w.setWelcomeSharedSettings(sharedSettings));
     welcome("paste-link", "welcomeStepProfile", () => d.getElementById("welcomePasteLinkBtn").click());
