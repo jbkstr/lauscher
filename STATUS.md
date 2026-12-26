@@ -4,21 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 115 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Codex · `main` bei PR 116 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Codex | Lauschebär auf der Weiterüben-Karte mit Sprechblase und Notenlinie, 38 kurze Gedanken in 13 Sprachen, passende Tipps für alle 74 Übungsmodi | [116](https://github.com/jbkstr/lauscher/pull/116) |
 | 26.12.2026 | Account 1 | Glossar bereit für Sprachen ohne Leerzeichen, 128 statt 67 Begriffe, Tonnamen je Verwendung, automatischer Abgleich mit den App-Texten (`glossary.py --audit`), Texte auf Urdu, Französisch, Spanisch, Polnisch, Türkisch, Ukrainisch und Niederländisch berichtigt, Französisch duzt überall, Schlussarten auf Englisch einheitlich amerikanisch | [114](https://github.com/jbkstr/lauscher/pull/114) |
 | 26.12.2026 | Account 1 | Klares Kreispfeil-Icon für „Nochmal hören“ und die anderen Wiederholen-Knöpfe in den Einführungen (Register-Icon `ui-replay`) | [115](https://github.com/jbkstr/lauscher/pull/115) |
 | 26.12.2026 | Gemini | Verbindliches Musik- und UI-Glossar (`i18n/glossary.json`, 13 Sprachen, 67 Begriffe) samt `scripts/glossary.py`, Tests und Anbindung an `context.py`, Batch- und Prüfskripte | [113](https://github.com/jbkstr/lauscher/pull/113) |
 | 26.12.2026 | Account 1 | Norwegisch musikdidaktisch geprüft (Fachbegriffe, Tonnamen, Übungsnamen), je 418 fehlende Texte auf Norwegisch und Niederländisch ergänzt, `check-project.py` meldet solche Lücken jetzt | [112](https://github.com/jbkstr/lauscher/pull/112) |
-| 26.12.2026 | Account 1 | Einstellungen teilen per QR-Code und Link (in allen 13 Sprachen), „Link einfügen“ für die installierte App, geteilte Einstellungen beim ersten Start, Datenschutztext ergänzt | [111](https://github.com/jbkstr/lauscher/pull/111) |
 
 ## Gerade in Arbeit
 
-- Codex · `codex/hero-impulse` · Sprechblase, sitzender Lauschebär und Notenlinie umgesetzt. 38 Gedanken in 13 Sprachen, Zuordnung für alle 74 Übungsmodi, Batch-Werkzeug und Tests fertig. Browser und A11y geprüft. Beim Neustart kann auch eine Begrüßung erscheinen. Offen ist die PR-Freigabe.
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
